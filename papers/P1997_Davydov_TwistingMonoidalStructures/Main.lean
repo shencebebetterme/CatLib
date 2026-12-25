@@ -5,8 +5,12 @@ Created: 2026-12-16 17:12:12 +08:00
 -/
 module
 
+public import CatLib.Algebra.Cosimplicial.GaugeCounterexample
+public import CatLib.Algebra.Cosimplicial.Range
 public import CatLib.CategoryTheory.Abelian.Endomorphisms.FiniteHoms
 public import CatLib.CategoryTheory.Abelian.Endomorphisms.IntegerAction
+public import CatLib.CategoryTheory.Monoidal.TensorNerve.Intervals
+public import CatLib.CategoryTheory.Monoidal.TensorNerve.Linked
 public import CatLib.CategoryTheory.Monoidal.Twisting.TwistedUnit
 public import CatLib.FusionCategory.Deformation.FunctorInfinitesimal
 public import CatLib.FusionCategory.Deformation.InfinitesimalAssociator
@@ -15,7 +19,7 @@ public import CatLib.FusionCategory.Deformation.InfinitesimalAssociator
 
 A. A. Davydov (1997). [Source](https://arxiv.org/abs/q-alg/9703001v1)
 
-Evaluate endomorphisms at a generator, identify tensor and associator twists with nonabelian cocycles, and compare infinitesimal deformations with cohomology.
+Evaluate at a generator, identify tensor and associator twists, construct the cosimplicial algebra in all degrees and determine when gauge preserves cocycles.
 
 [Paper 38 · scope and proofs](../../docs/papers/Fusion.md#p38)
 -/
@@ -152,3 +156,117 @@ open CatLib CatLib.DavydovYetter
 #check Twisting.related_iff_unital
 #check Twisting.ofThreeCycle
 #check Twisting.ofThreeCycle_hom
+
+-- §4. The cosimplicial algebra and group, with all cofaces and codegeneracies.
+#check TensorNerve.Diagram
+#check TensorNerve.Diagram.restrict_comp
+#check TensorNerve.Diagram.image_restrict
+#check TensorNerve.Diagram.extend
+#check TensorNerve.Diagram.extend_natural
+#check TensorNerve.Diagram.extend_extend
+#check TensorNerve.Diagram.adjacent
+#check TensorNerve.act
+#check TensorNerve.act_comp
+#check TensorNerve.actAlg
+#check TensorNerve.automorphisms
+#check TensorNerve.endomorphisms
+#check TensorNerve.coface_apply
+#check TensorNerve.codegeneracy_apply
+
+-- Recover ordinary left-associated powers on tuples of arbitrary length.
+#check TensorNerve.cons
+#check TensorNerve.join
+#check TensorNerve.step
+#check TensorNerve.tuples
+#check TensorNerve.power
+#check TensorNerve.power_three
+#check TensorNerve.powerIso
+#check TensorNerve.powerGroup
+#check TensorNerve.powerAlgebra
+#check TensorNerve.endPower
+#check TensorNerve.autPower
+#check TensorNerve.powerGroup_toEnd
+#check TensorNerve.blocks_entry
+#check TensorNerve.powerAlgebra_apply
+
+-- Linking for arbitrary monoidal functors and for the identity.
+#check TensorNerve.act_commute
+#check TensorNerve.Gap.hom
+#check TensorNerve.act_gap_commute
+#check TensorNerve.act_one
+#check TensorNerve.act_two
+#check TensorNerve.one_commutative
+#check TensorNerve.two_commutative
+#check TensorNerve.group_one_commutative
+#check TensorNerve.group_two_commutative
+
+-- §4, Proposition 2. Linking, subgroups and equivalences in all degrees.
+#check Cosimplicial.Linked
+#check Cosimplicial.linked_one_iff
+#check Cosimplicial.CommutativeTo
+#check Cosimplicial.GroupCommutativeTo
+#check Cosimplicial.CommutativeTo.units
+#check Cosimplicial.Cycle
+#check Cosimplicial.Related
+#check Cosimplicial.cycle_two_iff
+#check Cosimplicial.cycle_three_iff
+#check Cosimplicial.GroupCommutativeTo.mixed
+#check Cosimplicial.linked_of_length
+#check Cosimplicial.linked_gap
+#check Cosimplicial.below_commute
+#check Cosimplicial.linked_parity
+#check Cosimplicial.face_commute
+#check Cosimplicial.product_mul
+#check Cosimplicial.cycles
+#check Cosimplicial.mem_cycles
+#check Cosimplicial.related_equivalence
+#check Cosimplicial.Gauge
+#check Cosimplicial.gauge_equivalence
+
+-- The action with compatible orders and its orbit set, including degree n+1.
+#check Cosimplicial.gauge_one
+#check Cosimplicial.gauge_two
+#check Cosimplicial.gauge_three
+#check Cosimplicial.linked_of_skip
+#check Cosimplicial.alternating_alternating
+#check Cosimplicial.central_faces
+#check Cosimplicial.differential_val
+#check Cosimplicial.cycle_boundary
+#check Cosimplicial.gauge_cycle
+#check Cosimplicial.related_cycle
+#check Cosimplicial.cycleAction
+#check Cosimplicial.Cohomology
+#check Cosimplicial.classOf_eq
+#check Cosimplicial.classOf_eq_iff_orbit
+
+-- The group quotient through degree n and its functoriality.
+#check Cosimplicial.boundary_central
+#check Cosimplicial.CohomologyGroup
+#check Cosimplicial.groupEquiv
+#check Cosimplicial.quotient_eq
+#check Cosimplicial.classMap_one
+#check Cosimplicial.classMap_comp
+#check Cosimplicial.groupMap_eq
+
+-- §4, Proposition 2(3). A three-element monoid and the printed gauge equation.
+#check Cosimplicial.Words.one_commutative
+#check Cosimplicial.Obstruction.square_zero
+#check Cosimplicial.Obstruction.related
+#check Cosimplicial.Obstruction.project_moved
+#check Cosimplicial.Obstruction.defect
+#check Cosimplicial.Obstruction.counterexample
+
+-- The exact range of the printed assertion, over each nonzero coefficient ring.
+#check Cosimplicial.map_cycle_iff
+#check Cosimplicial.map_related
+#check Cosimplicial.linearize
+#check Cosimplicial.basisUnits_injective
+#check Cosimplicial.Marked.commutative
+#check Cosimplicial.Marked.zero
+#check Cosimplicial.Marked.one
+#check Cosimplicial.Marked.two
+#check Cosimplicial.Marked.fail_zero
+#check Cosimplicial.Marked.fail_one
+#check Cosimplicial.Marked.fail_two
+#check Cosimplicial.Marked.obstruction
+#check Cosimplicial.preserves_iff
