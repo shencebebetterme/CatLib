@@ -11,6 +11,10 @@ public import CatLib.Algebra.Cosimplicial.Tangent.Orbits
 public import CatLib.Algebra.Cosimplicial.Tangent.Total
 public import CatLib.CategoryTheory.Abelian.Endomorphisms.FiniteHoms
 public import CatLib.CategoryTheory.Abelian.Endomorphisms.IntegerAction
+public import CatLib.CategoryTheory.Linear.ModuleObjects.AdjunctionExamples
+public import CatLib.CategoryTheory.Linear.ModuleObjects.Infinitesimal
+public import CatLib.CategoryTheory.Linear.ModuleObjects.Polynomial
+public import CatLib.CategoryTheory.Linear.ModuleObjects.PositiveCharacteristic
 public import CatLib.CategoryTheory.Monoidal.TensorNerve.Consecutive
 public import CatLib.CategoryTheory.Monoidal.TensorNerve.PowerClasses
 public import CatLib.CategoryTheory.Monoidal.Twisting.TwistedUnit
@@ -21,7 +25,7 @@ public import CatLib.FusionCategory.Deformation.InfinitesimalAssociator
 
 A. A. Davydov (1997). [Source](https://arxiv.org/abs/q-alg/9703001v1)
 
-Evaluate at a generator, recover twisting classes from all tensor powers, determine the range of gauge preservation and compute the tangent fibre and its graded product.
+Evaluate at a generator, recover twisting classes from all tensor powers, determine the range of gauge preservation, compute the tangent fibre and characterize degree-one base change.
 
 [Paper 38 · scope and proofs](../../docs/papers/Fusion.md#p38)
 -/
@@ -448,3 +452,115 @@ open CatLib CatLib.DavydovYetter
 #check TensorNerve.algebraCoordinates
 #check TensorNerve.powerCohomology
 #check TensorNerve.powerCohomology_cup
+
+-- §5. Module objects, induction and coinduction with finite projective coefficients.
+#check ModuleObjects
+#check ModuleObjects.comm
+#check ModuleObjects.forget
+#check ModuleObjects.lift
+#check ModuleObjects.lift_ρ
+#check ModuleObjects.lift_forget
+#check ModuleObjects.DualFamily
+#check ModuleObjects.DualFamily.ofProjective
+#check ModuleObjects.DualFamily.sum
+#check ModuleObjects.DualFamily.projector
+#check ModuleObjects.DualFamily.idempotent
+#check ModuleObjects.DualFamily.obj
+#check ModuleObjects.DualFamily.ι_desc
+#check ModuleObjects.DualFamily.hom_ext
+#check ModuleObjects.DualFamily.ι_π
+#check ModuleObjects.DualFamily.image_resolution
+#check ModuleObjects.DualFamily.map_ext
+#check ModuleObjects.DualFamily.ι_left
+#check ModuleObjects.DualFamily.free
+#check ModuleObjects.DualFamily.ι_induce
+#check ModuleObjects.DualFamily.freeHom
+#check ModuleObjects.DualFamily.adjunction
+#check ModuleObjects.DualFamily.dual
+#check ModuleObjects.DualFamily.ι_ev
+#check ModuleObjects.DualFamily.collect_ev
+#check ModuleObjects.DualFamily.shift_ev
+#check ModuleObjects.DualFamily.cofree
+#check ModuleObjects.DualFamily.coinduce_ev
+#check ModuleObjects.DualFamily.cofreeHom
+#check ModuleObjects.DualFamily.coadjunction
+
+-- When does the regular module give the right adjoint?
+#check ModuleObjects.DualFamily.changeIso
+#check ModuleObjects.DualFamily.ιEquiv
+#check ModuleObjects.IsFrobenius
+#check ModuleObjects.DualFamily.freeCofreeIso
+#check ModuleObjects.DualFamily.right_of_frobenius
+#check ModuleObjects.DualFamily.right_iff_frobenius
+#check ModuleObjects.frobenius_iff_form
+#check ModuleObjects.SquareZero.dual_frobenius
+#check ModuleObjects.SquareZero.coordinates
+#check ModuleObjects.SquareZero.not_frobenius
+#check ModuleObjects.SquareZero.module_criterion
+#check ModuleObjects.SquareZero.counterexample
+#check ModuleObjects.SquareZero.dual_adjunction
+
+-- §5, Proposition 3 in degree one. Compute the full centralizer.
+#check ModuleObjects.extend
+#check ModuleObjects.scalar_commute
+#check ModuleObjects.baseChange
+#check ModuleObjects.baseChange_app
+#check ModuleObjects.scalarChange_app
+#check ModuleObjects.representation
+#check ModuleObjects.restrict_injective
+#check ModuleObjects.DualFamily.entry_app
+#check ModuleObjects.DualFamily.entry_ext
+#check ModuleObjects.DualFamily.recover
+#check ModuleObjects.DualFamily.recover_tmul
+#check ModuleObjects.DualFamily.reconstruct
+#check ModuleObjects.DualFamily.underlyingEquiv
+#check ModuleObjects.equivariantEquiv
+#check ModuleObjects.centralizer
+#check ModuleObjects.fromCenter
+#check ModuleObjects.rawEquiv_mem
+#check ModuleObjects.centralizerEquiv
+#check ModuleObjects.centralizerEquiv_apply
+#check ModuleObjects.centralizer_criterion
+
+-- Two hypotheses giving the base change isomorphism.
+#check ModuleObjects.exact_test
+#check ModuleObjects.test_tensor
+#check ModuleObjects.fromCenter_bijective
+#check ModuleObjects.flatEquiv
+#check ModuleObjects.flatEquiv_apply
+#check ModuleObjects.projectiveEquiv
+#check ModuleObjects.projectiveEquiv_apply
+#check ModuleObjects.commutative_baseChange
+#check ModuleObjects.Dual.tensorEquiv
+#check ModuleObjects.infinitesimalEquiv
+#check ModuleObjects.infinitesimalEquiv_app
+
+-- Commutative polynomial coefficients and a family of regular modules.
+#check ModuleObjects.Families.hypotheses
+#check ModuleObjects.Families.diagonal
+#check ModuleObjects.Families.diagonal_value
+#check ModuleObjects.Families.tmul_value
+#check ModuleObjects.Families.finite_span
+#check ModuleObjects.Families.finite_of_surjective
+#check ModuleObjects.Families.missing
+#check ModuleObjects.Families.counterexample
+
+-- A test for each linear relation. This also proves necessity of flatness.
+#check ModuleObjects.Relations.Test
+#check ModuleObjects.Relations.coordinates
+#check ModuleObjects.Relations.commutator_v
+#check ModuleObjects.Relations.center_relation
+#check ModuleObjects.Relations.element_mem
+#check ModuleObjects.Relations.trivial_of_image
+#check ModuleObjects.Relations.image_iff
+#check ModuleObjects.Relations.trivial_of_surjective
+#check ModuleObjects.flat_iff_tests
+#check ModuleObjects.flat_iff_finite_free
+#check ModuleObjects.flat_iff_projective
+#check ModuleObjects.surjective_criterion
+#check ModuleObjects.flat_iff_surjective
+#check ModuleObjects.flat_iff_baseChange
+#check ModuleObjects.Relations.torsion_obstruction
+#check ModuleObjects.PositiveCharacteristic.hypotheses
+#check ModuleObjects.PositiveCharacteristic.obstruction
+#check ModuleObjects.PositiveCharacteristic.counterexample
