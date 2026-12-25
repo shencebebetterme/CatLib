@@ -7,11 +7,11 @@ module
 
 public import CatLib.Algebra.Cosimplicial.GaugeCounterexample
 public import CatLib.Algebra.Cosimplicial.Range
-public import CatLib.Algebra.Cosimplicial.Tangent.Orbits
 public import CatLib.Algebra.Cosimplicial.Tangent.Total
 public import CatLib.CategoryTheory.Abelian.Endomorphisms.FiniteHoms
 public import CatLib.CategoryTheory.Abelian.Endomorphisms.IntegerAction
 public import CatLib.CategoryTheory.Linear.ModuleObjects.AdjunctionExamples
+public import CatLib.CategoryTheory.Linear.ModuleObjects.Density.Tangent
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Infinitesimal
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Polynomial
 public import CatLib.CategoryTheory.Linear.ModuleObjects.PositiveCharacteristic
@@ -25,7 +25,7 @@ public import CatLib.FusionCategory.Deformation.InfinitesimalAssociator
 
 A. A. Davydov (1997). [Source](https://arxiv.org/abs/q-alg/9703001v1)
 
-Evaluate at a generator, recover twisting classes from all tensor powers, determine the range of gauge preservation, compute the tangent fibre and characterize degree-one base change.
+Evaluate at a generator, recover twisting classes from all tensor powers, check gauge preservation, compute base change in every degree for commutative finite projective coefficients and identify the tangent fibre.
 
 [Paper 38 · scope and proofs](../../docs/papers/Fusion.md#p38)
 -/
@@ -564,3 +564,165 @@ open CatLib CatLib.DavydovYetter
 #check ModuleObjects.PositiveCharacteristic.hypotheses
 #check ModuleObjects.PositiveCharacteristic.obstruction
 #check ModuleObjects.PositiveCharacteristic.counterexample
+
+-- §5. The balanced tensor product over a commutative finite projective algebra.
+#check ModuleObjects.Balanced.q
+#check ModuleObjects.Balanced.balance
+#check ModuleObjects.Balanced.q_desc
+#check ModuleObjects.Balanced.map_q_epi
+#check ModuleObjects.Balanced.q_descMap
+#check ModuleObjects.Balanced.tensor
+#check ModuleObjects.Balanced.q_action
+#check ModuleObjects.Balanced.q_map
+#check ModuleObjects.Balanced.hom_ext
+#check ModuleObjects.Balanced.l_epi
+#check ModuleObjects.Balanced.r_epi
+#check ModuleObjects.Balanced.l_desc
+#check ModuleObjects.Balanced.r_desc
+#check ModuleObjects.Balanced.associativity
+#check ModuleObjects.Balanced.l_assoc
+#check ModuleObjects.DualFamily.mapIso
+#check ModuleObjects.DualFamily.ι_mapIso
+#check ModuleObjects.Balanced.freeLeft
+#check ModuleObjects.Balanced.freeRight
+#check ModuleObjects.Balanced.unit
+#check ModuleObjects.Balanced.leftUnit
+#check ModuleObjects.Balanced.rightUnit
+#check ModuleObjects.Balanced.assoc_natural
+#check ModuleObjects.Balanced.ll_epi
+#check ModuleObjects.Balanced.pentagon_law
+#check ModuleObjects.Balanced.triangle_law
+#check ModuleObjects.Balanced.monoidal
+#check ModuleObjects.Balanced.q_associator
+#check ModuleObjects.Balanced.q_smul
+#check ModuleObjects.Balanced.preadditive
+#check ModuleObjects.Balanced.linear
+#check ModuleObjects.Balanced.forgetLax
+#check ModuleObjects.Balanced.extension
+#check ModuleObjects.Balanced.adj
+#check ModuleObjects.Balanced.free_ext
+#check ModuleObjects.Balanced.delta_iso
+#check ModuleObjects.Balanced.extensionMonoidal
+#check ModuleObjects.Balanced.extension_μ
+#check ModuleObjects.Balanced.monoidalAdj
+#check ModuleObjects.Balanced.freeIso
+#check ModuleObjects.Balanced.freeComparison
+#check ModuleObjects.Balanced.comparison
+#check ModuleObjects.Balanced.liftTensor
+#check ModuleObjects.Balanced.q_liftTensor
+#check ModuleObjects.Balanced.lift_left
+#check ModuleObjects.Balanced.lift_right
+#check ModuleObjects.Balanced.lift_assoc
+#check ModuleObjects.Balanced.liftMonoidal
+#check ModuleObjects.Balanced.lift_μ
+#check ModuleObjects.Balanced.lift_ε
+#check ModuleObjects.Balanced.freeIso_tensor
+#check ModuleObjects.Balanced.comparisonMonoidal
+
+-- Abelian categories, induced exactness and preservation of colimits.
+#check ModuleObjects.createsColimits
+#check ModuleObjects.preservesFiniteColimits
+#check ModuleObjects.createsLimits
+#check ModuleObjects.preservesFiniteLimits
+#check ModuleObjects.abelian
+#check ModuleObjects.liftRightExact
+#check ModuleObjects.liftLeftExact
+#check ModuleObjects.quotient_preserves
+#check ModuleObjects.Balanced.left_preserves
+#check ModuleObjects.Balanced.right_preserves
+#check ModuleObjects.Balanced.preservesLeft
+#check ModuleObjects.Balanced.preservesRight
+#check ModuleObjects.Balanced.tensorLeft_rightExact
+#check ModuleObjects.Balanced.tensorRight_rightExact
+
+-- Extend transformations off the free objects, one variable at a time.
+#check ModuleObjects.Density.split
+#check ModuleObjects.Density.presentation
+#check ModuleObjects.Density.image
+#check ModuleObjects.Density.mul_commutes
+#check ModuleObjects.Density.expand
+#check ModuleObjects.Density.PreservesScalars
+#check ModuleObjects.Density.all_maps
+#check ModuleObjects.Density.descend
+#check ModuleObjects.Density.descend_free
+#check ModuleObjects.Density.restriction_bijective
+#check ModuleObjects.Density.whiskerLeft_mul
+#check ModuleObjects.Density.mul_whiskerRight
+#check ModuleObjects.Density.pre_equivalence
+#check ModuleObjects.Density.pre_iso_target
+#check ModuleObjects.Density.pre_prod
+#check ModuleObjects.Density.pre_step
+#check ModuleObjects.Density.fixHead
+#check ModuleObjects.Density.fixTail
+#check ModuleObjects.Density.pre_total
+#check ModuleObjects.Density.change
+#check ModuleObjects.Density.change_tmul
+#check ModuleObjects.Density.entry_tmul
+#check ModuleObjects.Density.freeBase
+#check ModuleObjects.Density.freeBase_tmul
+#check ModuleObjects.Density.cochainEquiv
+#check ModuleObjects.Density.cochainEquiv_free
+#check ModuleObjects.Density.cochainEquiv_gen
+
+-- Proposition 3 in all degrees and for all simplex maps.
+#check TensorNerve.Diagram.map_extend
+#check TensorNerve.Diagram.square
+#check Cosimplicial.Tangent.tensor
+#check Cosimplicial.Tangent.AlgebraIso.tensor
+#check ModuleObjects.Density.extend_mul
+#check ModuleObjects.Density.extend_free
+#check ModuleObjects.Density.cochainEquiv_act
+#check ModuleObjects.Density.cochainEquiv_natural
+#check ModuleObjects.Density.diagramBase
+#check ModuleObjects.Density.powerBase
+#check ModuleObjects.Density.powerEquiv
+#check ModuleObjects.Density.powerEquiv_natural
+#check TensorNerve.mapCons
+#check TensorNerve.mapCons_inv
+#check ModuleObjects.Density.presentWord
+#check ModuleObjects.Density.quotient
+#check ModuleObjects.Density.quotient_succ
+#check ModuleObjects.Density.quotient_epi
+#check ModuleObjects.Density.evaluate_word
+#check ModuleObjects.Density.powerProjection
+#check ModuleObjects.Density.powerProjection_epi
+#check ModuleObjects.Density.powerEquiv_app
+#check ModuleObjects.Density.foldProjection
+#check ModuleObjects.Density.fold_commutes
+#check ModuleObjects.Density.powerProjection_zero
+#check ModuleObjects.Density.powerProjection_succ
+#check ModuleObjects.Density.powerProjection_one
+#check ModuleObjects.Density.powerProjection_two
+
+-- Proposition 4 for actual automorphisms after adjoining dual numbers.
+#check Cosimplicial.Tangent.tensorDual
+#check Cosimplicial.Tangent.specialize
+#check Cosimplicial.Tangent.specialize_natural
+#check Cosimplicial.Tangent.Deformation
+#check Cosimplicial.Tangent.expEquiv
+#check Cosimplicial.Tangent.BasedAt
+#check Cosimplicial.Tangent.basedAt_exp
+#check Cosimplicial.Tangent.DeformationSpace
+#check Cosimplicial.Tangent.deformationLinear
+#check Cosimplicial.Tangent.deformation_add
+#check Cosimplicial.Tangent.deformation_smul
+#check Cosimplicial.Tangent.specializeClasses
+#check Cosimplicial.Tangent.specializeClasses_apply
+#check Cosimplicial.Tangent.orbitFibre
+#check Cosimplicial.Tangent.comparison_iff
+#check Cosimplicial.Tangent.comparisonEquiv
+#check ModuleObjects.Density.dualAlgebra
+#check ModuleObjects.Density.dualGroup
+#check ModuleObjects.Density.dualGroup_exp
+#check ModuleObjects.Density.reducePower
+#check ModuleObjects.Density.reducePower_exp
+#check ModuleObjects.Density.exponential
+#check ModuleObjects.Density.exponential_toEnd
+#check ModuleObjects.Density.powerLinear
+#check ModuleObjects.Density.powerLinear_exp
+#check ModuleObjects.Density.PowerFibre
+#check ModuleObjects.Density.powerOrbits
+#check ModuleObjects.Density.powerComparison_iff
+#check ModuleObjects.Density.powerFibreEquiv
+#check ModuleObjects.Density.degreeOne
+#check ModuleObjects.Density.identityTwo
