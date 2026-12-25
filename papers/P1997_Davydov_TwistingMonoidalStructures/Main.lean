@@ -11,10 +11,9 @@ public import CatLib.Algebra.Cosimplicial.Tangent.Total
 public import CatLib.CategoryTheory.Abelian.Endomorphisms.FiniteHoms
 public import CatLib.CategoryTheory.Abelian.Endomorphisms.IntegerAction
 public import CatLib.CategoryTheory.Linear.ModuleObjects.AdjunctionExamples
-public import CatLib.CategoryTheory.Linear.ModuleObjects.Density.Tangent
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Diagonal.Bar.Galois.Move
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Diagonal.Bar.Outer.Components
-public import CatLib.CategoryTheory.Linear.ModuleObjects.Diagonal.Exact
+public import CatLib.CategoryTheory.Linear.ModuleObjects.Diagonal.Bar.Residual.Counterexample
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Infinitesimal
 public import CatLib.CategoryTheory.Linear.ModuleObjects.Polynomial
 public import CatLib.CategoryTheory.Linear.ModuleObjects.PositiveCharacteristic
@@ -28,7 +27,7 @@ public import CatLib.FusionCategory.Deformation.InfinitesimalAssociator
 
 A. A. Davydov (1997). [Source](https://arxiv.org/abs/q-alg/9703001v1)
 
-Evaluate at a generator, recover twisting classes from all tensor powers, check gauge preservation, compute base change in every degree for commutative finite projective coefficients, identify the tangent fibre and recover the bar complex, twists, regular Galois coalgebras and outer automorphism kernel for bialgebra modules.
+Evaluate at a generator, recover twisting classes from all tensor powers, check gauge preservation, compute base change in every degree for commutative finite projective coefficients, compute the tangent fibre and its obstruction to linearity, and recover the bar complex, twists, regular Galois coalgebras and outer automorphism kernel for bialgebra modules.
 
 [Paper 38 · scope and proofs](../../docs/papers/Fusion.md#p38)
 -/
@@ -996,3 +995,56 @@ open CatLib CatLib.DavydovYetter
 #check ModuleObjects.Diagonal.Bar.Outer.underlyingTwo_app
 #check ModuleObjects.Diagonal.Bar.Outer.underlyingTwo_cycle
 #check ModuleObjects.Diagonal.Bar.Outer.forgetH_mk
+
+-- The stabilizer acts in any coordinates. For modules it conjugates primitive elements.
+#check Cosimplicial.Tangent.AlgebraIso.stabilizer
+#check Cosimplicial.Tangent.AlgebraIso.diagonal_map
+#check Cosimplicial.Tangent.AlgebraIso.onCycles_map
+#check Cosimplicial.Tangent.AlgebraIso.equivariant
+#check Cosimplicial.Tangent.AlgebraIso.same_fibre
+#check Cosimplicial.Tangent.AlgebraIso.fibre
+#check Cosimplicial.Tangent.AlgebraIso.fibre_compare
+#check ModuleObjects.Diagonal.Bar.unary_primitive
+#check ModuleObjects.Diagonal.Bar.zero_d
+#check ModuleObjects.Diagonal.Bar.primitiveCycles
+#check ModuleObjects.Diagonal.Bar.primitiveClasses
+#check ModuleObjects.Diagonal.Bar.primitiveEquiv
+#check ModuleObjects.Diagonal.Bar.primitive_cup
+#check ModuleObjects.Diagonal.Bar.primitiveLie
+#check ModuleObjects.Diagonal.Bar.primitiveLieEquiv
+#check ModuleObjects.Diagonal.Bar.Residual.groupLike_diagonal
+#check ModuleObjects.Diagonal.Bar.Residual.onCycles_binary
+#check ModuleObjects.Diagonal.Bar.Residual.primitive_conj
+#check ModuleObjects.Diagonal.Bar.Residual.conjugatePrimitive
+#check ModuleObjects.Diagonal.Bar.Residual.moves_cup
+#check ModuleObjects.Diagonal.Bar.Residual.alternating_d
+#check ModuleObjects.Diagonal.Bar.Residual.alternate
+#check ModuleObjects.Diagonal.Bar.Residual.alternate_cup
+#check ModuleObjects.Diagonal.Bar.Residual.toFull
+#check ModuleObjects.Diagonal.Bar.Residual.barFibre
+#check ModuleObjects.Diagonal.Bar.Residual.barFibre_compare
+#check ModuleObjects.Diagonal.Bar.Residual.pairClass
+#check ModuleObjects.Diagonal.Bar.Residual.same_class
+#check ModuleObjects.Diagonal.Bar.Residual.comparison_zero
+#check ModuleObjects.Diagonal.Bar.Residual.powerAlternate_pair
+
+-- Proposition 4 fails for the full fibre even over a field, already in degree two.
+#check ModuleObjects.Diagonal.Bar.Residual.Free
+#check ModuleObjects.Diagonal.Bar.Residual.evaluate
+#check ModuleObjects.Diagonal.Bar.Residual.hom_ext
+#check ModuleObjects.Diagonal.Bar.Residual.coproduct
+#check ModuleObjects.Diagonal.Bar.Residual.groupLike_g
+#check ModuleObjects.Diagonal.Bar.Residual.primitive_x
+#check ModuleObjects.Diagonal.Bar.Residual.read_letters
+#check ModuleObjects.Diagonal.Bar.Residual.letters_injective
+#check ModuleObjects.Diagonal.Bar.Residual.coefficient_word
+#check ModuleObjects.Diagonal.Bar.Residual.orbit
+#check ModuleObjects.Diagonal.Bar.Residual.orbit_val
+#check ModuleObjects.Diagonal.Bar.Residual.detect_alternation
+#check ModuleObjects.Diagonal.Bar.Residual.family
+#check ModuleObjects.Diagonal.Bar.Residual.coordinate_family
+#check ModuleObjects.Diagonal.Bar.Residual.independent
+#check ModuleObjects.Diagonal.Bar.Residual.same_point
+#check ModuleObjects.Diagonal.Bar.Residual.different
+#check ModuleObjects.Diagonal.Bar.Residual.counterexample
+#check ModuleObjects.Diagonal.Bar.Residual.no_addition
