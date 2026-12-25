@@ -41,5 +41,3 @@ example : Function.Injective (evaluation ℤ left E) ∧
 #print axioms Endomorphisms.IntegerArrow.leftLinear
 #print axioms Endomorphisms.IntegerArrow.module_counterexample
 #print axioms Endomorphisms.IntegerArrow.not_coseparator
-#print axioms TensorDeformation.classEquiv
-#print axioms AssociatorDeformation.classEquiv

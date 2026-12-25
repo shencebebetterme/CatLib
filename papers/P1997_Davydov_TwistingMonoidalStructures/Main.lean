@@ -7,10 +7,12 @@ module
 
 public import CatLib.Algebra.Cosimplicial.GaugeCounterexample
 public import CatLib.Algebra.Cosimplicial.Range
+public import CatLib.Algebra.Cosimplicial.Tangent.Orbits
+public import CatLib.Algebra.Cosimplicial.Tangent.Total
 public import CatLib.CategoryTheory.Abelian.Endomorphisms.FiniteHoms
 public import CatLib.CategoryTheory.Abelian.Endomorphisms.IntegerAction
-public import CatLib.CategoryTheory.Monoidal.TensorNerve.Intervals
-public import CatLib.CategoryTheory.Monoidal.TensorNerve.Linked
+public import CatLib.CategoryTheory.Monoidal.TensorNerve.Consecutive
+public import CatLib.CategoryTheory.Monoidal.TensorNerve.PowerClasses
 public import CatLib.CategoryTheory.Monoidal.Twisting.TwistedUnit
 public import CatLib.FusionCategory.Deformation.FunctorInfinitesimal
 public import CatLib.FusionCategory.Deformation.InfinitesimalAssociator
@@ -19,7 +21,7 @@ public import CatLib.FusionCategory.Deformation.InfinitesimalAssociator
 
 A. A. Davydov (1997). [Source](https://arxiv.org/abs/q-alg/9703001v1)
 
-Evaluate at a generator, identify tensor and associator twists, construct the cosimplicial algebra in all degrees and determine when gauge preserves cocycles.
+Evaluate at a generator, recover twisting classes from all tensor powers, determine the range of gauge preservation and compute the tangent fibre and its graded product.
 
 [Paper 38 · scope and proofs](../../docs/papers/Fusion.md#p38)
 -/
@@ -75,10 +77,6 @@ open CatLib CatLib.DavydovYetter
 #check Endomorphisms.IntegerArrow.leftLinear
 #check Endomorphisms.IntegerArrow.module_counterexample
 #check Endomorphisms.IntegerArrow.not_coseparator
-
--- Proposition 4, degrees two and three, for gauges reducing to the identity.
-#check TensorDeformation.classEquiv
-#check AssociatorDeformation.classEquiv
 
 -- §§3–4. Tensorator coordinates and first and second cocycles without a unit.
 #check Twisting.gaugeAction
@@ -270,3 +268,183 @@ open CatLib CatLib.DavydovYetter
 #check Cosimplicial.Marked.fail_two
 #check Cosimplicial.Marked.obstruction
 #check Cosimplicial.preserves_iff
+
+-- §4. The actual cofaces in degrees one and two.
+#check TensorNerve.Low.unary
+#check TensorNerve.Low.binary
+#check TensorNerve.Low.ternary
+#check TensorNerve.Low.quaternary
+#check TensorNerve.Low.twoIso
+#check TensorNerve.Low.threeIso
+#check TensorNerve.Low.fourIso
+#check TensorNerve.Low.oneAut
+#check TensorNerve.Low.twoAut
+#check TensorNerve.Low.threeAut
+#check TensorNerve.Low.fourAut
+#check TensorNerve.Low.unary_zero
+#check TensorNerve.Low.unary_one
+#check TensorNerve.Low.unary_two
+#check TensorNerve.Low.face10
+#check TensorNerve.Low.face11
+#check TensorNerve.Low.face12
+#check TensorNerve.Low.cycle_one
+#check TensorNerve.Low.binary_zero
+#check TensorNerve.Low.binary_three
+#check TensorNerve.Low.binary_one
+#check TensorNerve.Low.binary_two
+#check TensorNerve.Low.binary_face0
+#check TensorNerve.Low.binary_face1
+#check TensorNerve.Low.binary_face2
+#check TensorNerve.Low.binary_face3
+#check TensorNerve.Low.cycle_two
+#check TensorNerve.Low.gauge_two_iff
+#check TensorNerve.Low.secondEquiv
+#check TensorNerve.Low.structuresEquiv
+#check TensorNerve.Low.identityGroup
+#check TensorNerve.Low.kernelEquiv
+#check TensorNerve.Low.linearKernel
+
+-- The five cofaces and the gauge equation for the associator.
+#check TensorNerve.Low.mul4_first
+#check TensorNerve.Low.mul4_middle_pair
+#check TensorNerve.Low.mul4_last_pair
+#check TensorNerve.Low.triple_spec
+#check TensorNerve.Low.ternary_first
+#check TensorNerve.Low.ternary_face0
+#check TensorNerve.Low.ternary_face4
+#check TensorNerve.Low.ternary_face1
+#check TensorNerve.Low.ternary_face2
+#check TensorNerve.Low.ternary_face3
+#check TensorNerve.Low.cycle_three
+#check TensorNerve.Low.gauge_three_iff
+#check TensorNerve.Low.thirdEquiv
+#check TensorNerve.Low.formsEquiv
+
+-- Changes of universe between diagrams and tuples.
+#check Cosimplicial.GroupIso
+#check Cosimplicial.GroupIso.cycle_iff
+#check Cosimplicial.GroupIso.gauge_iff
+#check Cosimplicial.GroupIso.classes
+#check Cosimplicial.GroupIso.quotient
+#check TensorNerve.groupCoordinates
+#check TensorNerve.unitsCoordinates
+#check TensorNerve.diagramUnits
+#check TensorNerve.Low.powerStructures
+#check TensorNerve.Low.powerStructures_apply
+#check TensorNerve.Low.powerKernel
+#check TensorNerve.Low.powerForms
+
+-- §5. Alternating cofaces and scalar extension to dual numbers.
+#check Cosimplicial.Tangent.complex
+#check Cosimplicial.Tangent.d_apply
+#check Cosimplicial.Tangent.d_d
+#check Cosimplicial.Tangent.H
+#check Cosimplicial.Tangent.cls_eq
+#check Cosimplicial.Tangent.d_eq
+#check Cosimplicial.Tangent.dual
+#check Cosimplicial.Tangent.extend
+#check Cosimplicial.Tangent.extend_commutative
+#check Cosimplicial.Tangent.reduce
+#check Cosimplicial.Tangent.lift
+#check Cosimplicial.Tangent.scale
+#check Cosimplicial.Tangent.exp
+#check Cosimplicial.Tangent.exp_add
+#check Cosimplicial.Tangent.map_exp
+#check Cosimplicial.Tangent.factor
+#check Cosimplicial.Tangent.conjugate
+
+-- Proposition 4 with a fixed trivialization after reduction.
+#check Cosimplicial.Tangent.cycle_exp
+#check Cosimplicial.Tangent.cocycleEquiv
+#check Cosimplicial.Tangent.based_iff
+#check Cosimplicial.Tangent.based_iff_printed
+#check Cosimplicial.Tangent.tangentClass_eq
+#check Cosimplicial.Tangent.Space
+#check Cosimplicial.Tangent.linearEquiv
+#check Cosimplicial.Tangent.linearEquiv_exp
+#check Cosimplicial.Tangent.multiply_val
+#check Cosimplicial.Tangent.of_add
+#check Cosimplicial.Tangent.of_smul
+#check TensorDeformation.classEquiv
+#check AssociatorDeformation.classEquiv
+
+-- The fibre without a chosen trivialization.
+#check Cosimplicial.Tangent.Stabilizer
+#check Cosimplicial.Tangent.act_by_lift
+#check Cosimplicial.Tangent.onCycles
+#check Cosimplicial.Tangent.adjoint_d
+#check Cosimplicial.Tangent.residual
+#check Cosimplicial.Tangent.residual_cls
+#check Cosimplicial.Tangent.gauge_iff_orbit
+#check Cosimplicial.Tangent.reduction
+#check Cosimplicial.Tangent.Fibre
+#check Cosimplicial.Tangent.compare_cls
+#check Cosimplicial.Tangent.compare_surjective
+#check Cosimplicial.Tangent.compare_eq
+#check Cosimplicial.Tangent.fibreEquiv
+#check Cosimplicial.Tangent.compare_bijective_iff
+#check Cosimplicial.Tangent.residual_trivial
+#check Cosimplicial.Tangent.fullEquiv
+
+-- §5. The product on cochains and on cohomology.
+#check Cosimplicial.Tangent.front
+#check Cosimplicial.Tangent.back
+#check Cosimplicial.Tangent.front_early
+#check Cosimplicial.Tangent.back_late
+#check Cosimplicial.Tangent.cup
+#check Cosimplicial.Tangent.cup_assoc
+#check Cosimplicial.Tangent.cup_one
+#check Cosimplicial.Tangent.one_cup
+#check Cosimplicial.Tangent.cup_early
+#check Cosimplicial.Tangent.cup_late
+#check Cosimplicial.Tangent.cup_meet
+#check Cosimplicial.Tangent.leibniz
+#check Cosimplicial.Tangent.cup_closed
+#check Cosimplicial.Tangent.cupZ_left
+#check Cosimplicial.Tangent.cupZ_right
+#check Cosimplicial.Tangent.cupH
+#check Cosimplicial.Tangent.cupH_cls
+#check Cosimplicial.Tangent.cupH_assoc
+#check Cosimplicial.Tangent.cupH_one
+#check Cosimplicial.Tangent.one_cupH
+#check Cosimplicial.Tangent.Homogeneous.total
+#check Cosimplicial.Tangent.Homogeneous.inc_mul
+#check Cosimplicial.Tangent.graded
+#check Cosimplicial.Tangent.cohomology
+#check Cosimplicial.Tangent.includeTerm_mul
+#check Cosimplicial.Tangent.includeClass_mul
+#check Cosimplicial.Tangent.totalD_square
+#check Cosimplicial.Tangent.totalD_product
+
+-- The Lie algebra of derivations and its quotient by the central boundaries.
+#check Cosimplicial.Tangent.one_cycle_iff
+#check Cosimplicial.Tangent.symmetrized
+#check Cosimplicial.Tangent.skew
+#check Cosimplicial.Tangent.commutator_closed
+#check Cosimplicial.Tangent.boundary_central
+#check Cosimplicial.Tangent.derivations
+#check Cosimplicial.Tangent.project_surjective
+#check Cosimplicial.Tangent.central_ideal
+#check Cosimplicial.Tangent.lieEquiv
+#check Cosimplicial.Tangent.project_lie
+#check TensorNerve.Low.oneAlg
+#check TensorNerve.Low.derivation_iff
+
+-- §5. The cup is the tensor product on the original tuple.
+#check TensorNerve.combine
+#check TensorNerve.cup_hom
+#check TensorNerve.dividePower
+#check TensorNerve.cup_power_app
+#check TensorNerve.part_blocks
+#check TensorNerve.concatenate
+#check TensorNerve.cup_tensor
+#check Cosimplicial.Tangent.AlgebraIso
+#check Cosimplicial.Tangent.AlgebraIso.differential
+#check Cosimplicial.Tangent.AlgebraIso.product
+#check Cosimplicial.Tangent.AlgebraIso.cohomology
+#check Cosimplicial.Tangent.AlgebraIso.cohomology_cls
+#check Cosimplicial.Tangent.AlgebraIso.cohomology_one
+#check Cosimplicial.Tangent.AlgebraIso.cohomology_cup
+#check TensorNerve.algebraCoordinates
+#check TensorNerve.powerCohomology
+#check TensorNerve.powerCohomology_cup
