@@ -57,7 +57,7 @@ theorem Respects.comp {H : X ⥤ E} [H.PreservesZeroMorphisms] (h : Respects r H
     Respects r (H ⋙ G) := fun i =>
   Coker.map (h i) (by rw [← H.map_comp,(r i).w,H.map_zero]) G
 
-variable [HasFiniteColimits E] [HasFiniteColimits D]
+variable [HasFiniteColimits E]
   (G : E ⥤ D) [G.PreservesZeroMorphisms]
 
 /-- For a functor preserving zero morphisms it suffices to check a
@@ -70,7 +70,7 @@ theorem preserves_iff :
     exact Coker.map (Coker.ofIsColimit (cokernel.condition f) (cokernelIsCokernel f)) (cokernel.condition f) G
   · intro h
     have : HasZeroObject E := hasZeroObject_of_hasInitial_object
-    have : HasZeroObject D := hasZeroObject_of_hasInitial_object
+    have : HasZeroObject D := (G.map_isZero (isZero_zero E)).hasZeroObject
     have : HasBinaryBiproducts E := HasBinaryBiproducts.of_hasBinaryCoproducts
     have {A B : E} (f : A ⟶ B) : PreservesColimit (parallelPair f 0) G := by
       apply preservesColimit_of_preserves_colimit_cocone (cokernelIsCokernel f)

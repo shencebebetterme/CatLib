@@ -30,7 +30,7 @@ variable (k : Type u) [CommRing k]
   (C D : Type u) [SmallCategory C] [SmallCategory D]
   [Preadditive C] [Preadditive D] [Linear k C] [Linear k D]
   [HasFiniteColimits C] [HasFiniteColimits D]
-  {E : Type v} [Category.{u} E] [Preadditive E] [Linear k E] [HasFiniteColimits E]
+  {E : Type v} [Category.{u} E] [Preadditive E] [Linear k E]
 
 variable {C D} in
 /-- Transport a chosen cokernel diagram into the linear tensor product. -/
