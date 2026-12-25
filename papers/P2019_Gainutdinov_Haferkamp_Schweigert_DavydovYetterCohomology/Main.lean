@@ -9,14 +9,14 @@ public import CatLib.CategoryTheory.Homological.Bar.FreeContraction
 public import CatLib.CategoryTheory.Homological.Bar.HochschildCounterexample
 public import CatLib.CategoryTheory.Homological.Bar.HochschildLow
 public import CatLib.CategoryTheory.Homological.Bar.IntegerEnvelope
-public import CatLib.CategoryTheory.Homological.Bar.Nonhomogeneous
 public import CatLib.CategoryTheory.Homological.Bar.SplitCoefficients
 public import CatLib.CategoryTheory.Homological.Relative.AugmentedScalars
-public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.RelativeIsomorphism
 public import CatLib.FusionCategory.Rigidity.ConventionalComplex
 public import CatLib.FusionCategory.Rigidity.Ocneanu
 public import CatLib.TensorCategory.Center.RelativeRigidRight
+public import CatLib.TensorCategory.DavydovYetter.ActionComponents
 public import CatLib.TensorCategory.DavydovYetter.CoendDifferential
+public import CatLib.TensorCategory.DavydovYetter.DinaturalFaces
 public import CatLib.TensorCategory.DavydovYetter.FiniteAdjunction
 public import CatLib.TensorCategory.DavydovYetter.Hopf.CoregularFormula
 public import CatLib.TensorCategory.DavydovYetter.Hopf.HochschildDY
@@ -142,6 +142,47 @@ open CatLib CatLib.DavydovYetter
 #check RelativeCenter.rightRigidCategory
 #check exists_primitive
 #check Multilinear.ocneanu
+
+-- Equations (3.14)–(3.17). The coend over the full product category.
+#check DavydovYetter.Bar.Inputs.Tuple
+#check DavydovYetter.Bar.Inputs.functor
+#check DavydovYetter.Bar.Inputs.natural_iff
+#check DavydovYetter.Bar.Inputs.dinatural_iff
+#check DavydovYetter.Bar.Inputs.bendEquiv
+#check DavydovYetter.Bar.Inputs.inclusion_dinatural
+#check DavydovYetter.Bar.Inputs.isColimit
+#check DavydovYetter.Bar.Inputs.inclusion_comp
+#check DavydovYetter.Bar.Inputs.inclusion_succ
+
+-- Equations (3.19)–(3.24). Determining the structure maps on coend components.
+#check DavydovYetter.Bar.Inputs.injection
+#check DavydovYetter.Bar.Inputs.unit_formula
+#check DavydovYetter.Bar.Inputs.injection_action
+#check DavydovYetter.Bar.Inputs.crossing_injection
+#check DavydovYetter.Bar.Inputs.injection_ext
+#check DavydovYetter.Bar.Inputs.joint_ext
+#check DavydovYetter.Bar.Inputs.joint_mul
+#check DavydovYetter.Bar.Inputs.unique_multiplication
+#check DavydovYetter.Bar.Inputs.counit_formula
+#check DavydovYetter.Bar.Inputs.comultiplication_formula
+#check DavydovYetter.Bar.Inputs.unique_counit
+#check DavydovYetter.Bar.Inputs.unique_comultiplication
+#check DavydovYetter.Bar.Inputs.unique_action
+#check DavydovYetter.Bar.Inputs.unique_crossing
+#check DavydovYetter.Bar.Inputs.inverse_crossing
+
+-- Lemmas 3.13 and 3.15. Dinatural cochains, including the signs of (3.33) and (3.37).
+#check DavydovYetter.Bar.Inputs.evaluate_reduceCochain
+#check DavydovYetter.Bar.Inputs.separate_mate
+#check DavydovYetter.Bar.Inputs.last_mate
+#check DavydovYetter.Bar.Inputs.bend_prepend
+#check DavydovYetter.Bar.Inputs.bend_boundary
+#check DavydovYetter.Bar.Inputs.dinatD_formula
+#check DavydovYetter.Bar.Inputs.dinatIso
+#check DavydovYetter.Bar.Inputs.dinatIso_apply
+#check DavydovYetter.Bar.Inputs.restrict_d_apply
+#check DavydovYetter.Bar.Inputs.reducedIso
+#check DavydovYetter.Bar.Inputs.reducedIso_apply
 
 -- §4.1. The central monad, the double and the order of the differential.
 #check DavydovYetter.Hopf.doubleSpace_tmul
