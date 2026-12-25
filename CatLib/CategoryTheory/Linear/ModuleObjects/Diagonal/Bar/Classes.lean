@@ -41,6 +41,9 @@ abbrev Twist := {x : (T₂)ˣ // TwistEquation k x ∧ Normalized k x}
 /-- Cohomology defined using all automorphisms on the usual tensor powers. -/
 abbrev H₂ := Cohomology (group_one_commutative U) (le_refl 1)
 
+instance hTwoOne : One (H₂ k H) :=
+  instOneCohomology (group_one_commutative U) (m := 1) (le_refl 1)
+
 def classes : Cohomology (groupComm k H) (le_refl 1) ≃ H₂ k H :=
   (groupComparison k H).classes (groupComm k H) (group_one_commutative U) (le_refl 1) (le_refl 1)
 
