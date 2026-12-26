@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-11 23:21:40 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.QuantumDouble.InducedTest
 public import CatLib.HopfAlgebra.QuantumDouble.DualMap
@@ -34,7 +35,7 @@ product is a perfect pairing. Every other endomorphism has the same
 coefficient as a unique such product. -/
 theorem ordered_bijective : Function.Bijective (ordered k H) := by
   let := FiniteModuleRep.finiteTensorCategory (finite_antipode_bijective k H)
-  let := FiniteModuleRep.rigidCategory (finite_antipode_bijective k H)
+  let := CatLib.FiniteModuleRep.finiteRigid (k := k) (H := H)
   choose E ev bij using fun V : C => exists_end k V
   let P := ofBijective E ev bij
   let Z := centralInductionObj P B

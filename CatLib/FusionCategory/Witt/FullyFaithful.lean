@@ -124,15 +124,15 @@ theorem comp_map_encircle {a : C} (g : 𝟙_ E ⟶ F.obj a) (b b' : C)
     rw [← whisker_exchange_assoc,
       ← leftUnitor_inv_naturality_assoc, rightUnitor_naturality, ← unitors_equal,
       Iso.inv_hom_id_assoc]
-  have hmon : τ b ≫ F.map (Pivotal.monodromy a b) = τ b := by
-    have h : μ F a b ≫ F.map (Pivotal.monodromy a b) =
-        Pivotal.monodromy (F.obj a) (F.obj b) ≫ μ F a b := by
-      simp only [Pivotal.monodromy, F.map_comp, Category.assoc]
+  have hmon : τ b ≫ F.map (CatLib.doubleBraiding a b).hom = τ b := by
+    have h : μ F a b ≫ F.map (CatLib.doubleBraiding a b).hom =
+        (CatLib.doubleBraiding (F.obj a) (F.obj b)).hom ≫ μ F a b := by
+      simp only [CatLib.doubleBraiding, Iso.trans_hom, F.map_comp, Category.assoc]
       rw [Functor.LaxBraided.braided_assoc, Functor.LaxBraided.braided]
     simp only [τ, Category.assoc, h]
-    rw [← Category.assoc (g ▷ F.obj b), Pivotal.monodromy_naturality_left]
-    rw [show Pivotal.monodromy (𝟙_ E) (F.obj b) = 𝟙 _ from
-      Pivotal.monodromy_eq_id_symm _ _ (Pivotal.monodromy_unit_right _), Category.id_comp]
+    rw [← Category.assoc (g ▷ F.obj b), CatLib.doubleBraiding_naturality_left]
+    rw [show (CatLib.doubleBraiding (𝟙_ E) (F.obj b)).hom = 𝟙 _ from
+      CatLib.Centralizes.unit_left _, Category.id_comp]
   have hassoc : τ (b ⊗ b') ≫ F.map (α_ a b b').inv =
       δ F b b' ≫ τ b ▷ F.obj b' ≫ μ F (a ⊗ b) b' := by
     simp only [τ, Category.assoc, comp_whiskerRight]
@@ -144,7 +144,7 @@ theorem comp_map_encircle {a : C} (g : 𝟙_ E ⟶ F.obj a) (b b' : C)
     rw [← cancel_mono (F.map (ρ_ a).hom)]
     simp only [Category.assoc, hone, Functor.Monoidal.ε_η_assoc, ← F.map_comp, Iso.inv_hom_id,
       F.map_id, Category.comp_id]
-  have hmid : τ (b ⊗ b') ≫ F.map (α_ a b b').inv ≫ F.map (Pivotal.monodromy a b ▷ b') ≫
+  have hmid : τ (b ⊗ b') ≫ F.map (α_ a b b').inv ≫ F.map ((CatLib.doubleBraiding a b).hom ▷ b') ≫
       F.map (α_ a b b').hom = τ (b ⊗ b') := by
     rw [reassoc_of% hassoc, ← μ_natural_left_assoc, ← comp_whiskerRight_assoc, hmon,
       ← reassoc_of% hassoc, ← F.map_comp, Iso.inv_hom_id, F.map_id, Category.comp_id]
@@ -192,7 +192,7 @@ theorem eq_zero_of_braided_unit_hom (hC : HasTrivialMugerCenter C) {a : C} [Simp
     intro i
     have h := Pivotal.encircle_eq_smul_of_iso i.rep (X' i) e1.symm
       (Pivotal.encircle_eq_smul_of_monodromy_eq_id_of_rightTrace i.rep (X' i)
-        (Pivotal.monodromy_eq_id_symm _ _ (Pivotal.monodromy_unit_right _)) (hdR i))
+        (CatLib.Centralizes.unit_left _) (hdR i))
     rw [hm] at h
     exact smul_left_injective k (SimpleClass.id_out_ne_zero _) h
   have h2 : ∀ i, m (SimpleClass.of a) i = dR i := by

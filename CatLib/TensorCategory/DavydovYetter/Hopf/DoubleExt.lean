@@ -27,7 +27,7 @@ open FiniteModuleRep Coalgebra WithConv QuantumDouble HopfAlgebra
 open scoped RingTheory.LinearMap
 open HopfDouble
 open scoped CatLib.FiniteVectorSpaces
-attribute [local instance] regularRigid finiteReverseDual
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid finiteReverseDual
 local notation "T" => finiteRelative k (𝟭 (FiniteModuleRep k H))
 attribute [local instance] CatLib.Bar.monadAdditive CatLib.Bar.monadLinear
 local notation "s" => CategoryTheory.Equivalence.inverse (doubleEquivalence k H)

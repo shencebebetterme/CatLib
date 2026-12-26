@@ -29,7 +29,7 @@ local notation "C" => FiniteModuleRep k H
 
 open LeftActionModules LeftActionModules.Braided
 open scoped MonoidalLeftAction MonoidalRightAction
-attribute [local instance] homRigid
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 
 open QuantumDouble
 attribute [local instance] LeftActionModules.rightAction

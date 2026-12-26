@@ -7,7 +7,7 @@ module
 
 public import CatLib.HopfAlgebra.Smash.RestrictionSquare
 public import CatLib.HopfAlgebra.FiniteModuleRep.RestrictionExact
-public import CatLib.HopfAlgebra.FiniteAntipode
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 public import CatLib.HopfAlgebra.FiniteModuleRep.TensorCategory
 public import CatLib.TensorCategory.Exterior.Finite
 public import CatLib.CategoryTheory.Homological.Bar.ChangeBase
@@ -37,8 +37,7 @@ local notation "G" => LeftActionModules.restrictScalars f
 local notation "L" => leftActionMonad (C) A
 local notation "R" => FiniteModuleRep.restrict k s.right
 open Bar
-local instance smashRigid : RigidCategory (FiniteModuleRep k H) :=
-  rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 
 instance toInternal_additive : s.toInternal.Additive where
   map_add := Monad.Algebra.Hom.ext rfl

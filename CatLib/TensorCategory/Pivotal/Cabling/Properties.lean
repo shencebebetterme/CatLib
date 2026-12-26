@@ -24,10 +24,10 @@ structure at `X'` and `X` do), then the evaluation preceded by the inverse braid
 evaluation preceded by the braiding and `t` twice. -/
 theorem braiding_inv_comp_evaluation_of_twist (X X' : C) [ExactPairing X X'] (t : X ≅ X)
     (s : X' ⟶ X')
-    (h1 : s ▷ X ≫ monodromy X' X ≫ ε_ X X' = X' ◁ t.inv ≫ ε_ X X')
+    (h1 : s ▷ X ≫ (CatLib.doubleBraiding X' X).hom ≫ ε_ X X' = X' ◁ t.inv ≫ ε_ X X')
     (h2 : s ▷ X ≫ ε_ X X' = X' ◁ t.hom ≫ ε_ X X') :
     (β_ X' X).inv ≫ ε_ X X' = t.hom ▷ X' ≫ t.hom ▷ X' ≫ (β_ X X').hom ≫ ε_ X X' := by
-  dsimp only [monodromy] at h1
+  dsimp only [CatLib.doubleBraiding, Iso.trans_hom] at h1
   have e1 : (β_ X' X).inv ≫ X' ◁ t.inv ≫ ε_ X X' = (β_ X X').hom ≫ s ▷ X ≫ ε_ X X' := by
     rw [← h1]
     simp

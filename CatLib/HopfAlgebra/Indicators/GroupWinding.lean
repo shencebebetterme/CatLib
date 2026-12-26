@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-24 01:53:03 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.Indicators.AdjointFormula
 public import CatLib.HopfAlgebra.GroupAlgebraIntegral
@@ -50,8 +51,7 @@ variable {G : Type u} [Group G] [Fintype G]
 local notation "B" => MonoidAlgebra k G
 local notation "C" => FiniteModuleRep k (B)
 local notation "ι" => MonoidAlgebra.of k G
-local instance : RigidCategory (FiniteModuleRep k (MonoidAlgebra k G)) :=
-  FiniteModuleRep.rigidCategory (finite_antipode_bijective k (B))
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 variable {I : FiniteModuleRep k (MonoidAlgebra k G) ⥤ Center (FiniteModuleRep k (MonoidAlgebra k G))}
     (a : Center.forget _ ⊣ I)
 local notation "A" => adjoint a

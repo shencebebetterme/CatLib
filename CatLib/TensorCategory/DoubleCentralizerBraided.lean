@@ -160,7 +160,7 @@ theorem isNondegenerate_iff_hasTrivialMugerCenter_of_ne_zero [RightRigidCategory
     exact ⟨_, b, ⟨hb⟩, ⟨eqToIso hpt.symm⟩⟩
   · intro h
     have hcen : ∀ w : SimpleClass C, (∀ u : SimpleClass C,
-        Pivotal.monodromy w.rep u.rep = 𝟙 (w.rep ⊗ u.rep)) → w = SimpleClass.of (𝟙_ C) :=
+        CatLib.Centralizes w.rep u.rep) → w = SimpleClass.of (𝟙_ C) :=
       fun w hw => SimpleClass.eq_of_forall_centralize_of_hasTrivialMugerCenter k h e1 hw
     have hD : ∑ a, dL a * dR a ≠ 0 := by
       rw [globalDim_eq_finsum, finsum_eq_sum_of_fintype] at hnz

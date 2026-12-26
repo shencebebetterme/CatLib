@@ -26,7 +26,7 @@ open FiniteModuleRep Coalgebra WithConv QuantumDouble HopfAlgebra
 open scoped RingTheory.LinearMap
 open HopfDouble
 open scoped CatLib.FiniteVectorSpaces
-attribute [local instance] regularRigid finiteReverseDual
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid finiteReverseDual
 open YetterDrinfeld
 local notation "Z" => RelativeCenter (𝟭 (FiniteModuleRep k H))
 local notation "T" => finiteRelative k (𝟭 (FiniteModuleRep k H))

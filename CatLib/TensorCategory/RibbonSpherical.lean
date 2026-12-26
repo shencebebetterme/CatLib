@@ -26,14 +26,14 @@ omit [RightRigidCategory C] in
 then the evaluation, is the inverse twist on `X` followed by the evaluation. -/
 theorem IsTwist.whiskerRight_app_comp_monodromy_comp_evaluation (h : IsTwist θ) (X X' : C)
     [ExactPairing X X'] :
-    θ.hom.app X' ▷ X ≫ Pivotal.monodromy X' X ≫ ε_ X X' = X' ◁ θ.inv.app X ≫ ε_ X X' := by
+    θ.hom.app X' ▷ X ≫ (CatLib.doubleBraiding X' X).hom ≫ ε_ X X' = X' ◁ θ.inv.app X ≫ ε_ X X' := by
   have hnat : θ.hom.app (X' ⊗ X) ≫ ε_ X X' = ε_ X X' := by
     have := θ.hom.naturality (ε_ X X')
     rw [h.app_unit] at this
     simpa using this.symm
   rw [h X' X] at hnat
   exact Pivotal.whiskerRight_comp_monodromy_comp_evaluation X X' (θ.app X) (θ.hom.app X')
-    (by simpa [Pivotal.monodromy, doubleBraiding] using hnat)
+    (by simpa using hnat)
 
 /-- For a twist `θ`, the trace of an endomorphism `g` of a right dual `X'` of `X` is the loop
 through `X' ⊗ X` closed by the coevaluation of the twisted pairing `(X', X)` and the given
@@ -43,7 +43,7 @@ theorem IsTwist.ribbonTrace_eq_rightTrace_dual (h : IsTwist θ) (X X' : C) [Exac
     ribbonTrace θ g = @Pivotal.rightTrace C _ _ X' X (Pivotal.twistedSwap X X' (θ.app X)) _ g := by
   let _ := Pivotal.twistedSwap X X' (θ.app X)
   have hcore := h.whiskerRight_app_comp_monodromy_comp_evaluation X X'
-  dsimp only [Pivotal.monodromy] at hcore
+  dsimp only [CatLib.doubleBraiding, Iso.trans_hom] at hcore
   dsimp only [Pivotal.rightTrace]
   rw [Pivotal.twistedSwap_coevaluation]
   calc

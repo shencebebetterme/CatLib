@@ -76,9 +76,9 @@ theorem exists_iso_tensor_of_isUnit_det
     (one : I) (e1 : X one ≅ 𝟙_ C) (dual : I → I) (hdual : ∀ i, Nonempty (X' i ≅ X (dual i)))
     (K : Finset I) (hone : one ∈ K) (hKdual : ∀ i ∈ K, dual i ∈ K)
     (hKdec : ∀ y ∈ K, ∀ z ∈ K, ∃ D : Decomposition X (X y ⊗ X z), ∀ j, D.idx j ∈ K)
-    (hKdet : IsUnit (Matrix.of fun i j : K => tr (X i ⊗ X j) (monodromy (X i) (X j))).det)
+    (hKdet : IsUnit (Matrix.of fun i j : K => tr (X i ⊗ X j) (CatLib.doubleBraiding (X i) (X j)).hom).det)
     (z : I) :
-    ∃ y ∈ K, ∃ w, (∀ i ∈ K, monodromy (X w) (X i) = 𝟙 (X w ⊗ X i)) ∧
+    ∃ y ∈ K, ∃ w, (∀ i ∈ K, (CatLib.doubleBraiding (X w) (X i)).hom = 𝟙 (X w ⊗ X i)) ∧
       Nonempty (X z ≅ X y ⊗ X w) := by
   classical
   have h1 : 𝟙 (𝟙_ C) ≠ 0 := by
@@ -89,8 +89,8 @@ theorem exists_iso_tensor_of_isUnit_det
   have hd1 : tr (X one) (𝟙 (X one)) = 1 := by
     rw [trace_id_of_iso tr hcyc e1]
     exact trace_unit_id tr hunit h1
-  let K' : Finset I := Finset.univ.filter fun w => ∀ i ∈ K, monodromy (X w) (X i) = 𝟙 (X w ⊗ X i)
-  have hK' : ∀ w, w ∈ K' ↔ ∀ i ∈ K, monodromy (X w) (X i) = 𝟙 (X w ⊗ X i) := fun w => by
+  let K' : Finset I := Finset.univ.filter fun w => ∀ i ∈ K, (CatLib.doubleBraiding (X w) (X i)).hom = 𝟙 (X w ⊗ X i)
+  have hK' : ∀ w, w ∈ K' ↔ ∀ i ∈ K, (CatLib.doubleBraiding (X w) (X i)).hom = 𝟙 (X w ⊗ X i) := fun w => by
     simp [K']
   have h213 := sum_trace_mul_trace_monodromy X X' tr hcyc hptr hunit hleft o hs hX one e1 dual
     hdual K K' hone hKdual hKdec hK'
@@ -98,7 +98,7 @@ theorem exists_iso_tensor_of_isUnit_det
     trace_id_ne_zero X X' tr hleft o hs hX one e1 dual hdual z (hdec (dual z) z).some
   -- the label level: a constituent `X w` of `X y ⊗ X z` with `y` in `K` centralizes `K`
   obtain ⟨y, hy, w, hw, hN⟩ := ModularData.exists_mem_fusion_ne_zero_of_isUnit_det
-    (Matrix.of fun i j => tr (X i ⊗ X j) (monodromy (X i) (X j)))
+    (Matrix.of fun i j => tr (X i ⊗ X j) (CatLib.doubleBraiding (X i) (X j)).hom)
     (fun i => tr (X i) (𝟙 (X i)))
     (fun y z w => (Module.finrank k (X w ⟶ X y ⊗ X z) : k)) K (fun w => w ∈ K') one hone
     (fun x _ y _ z => trace_monodromy_mul_eq_sum X X' tr hcyc hptr o hs hX x y z (hdec y z).some)

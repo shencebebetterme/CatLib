@@ -60,45 +60,25 @@ end monoidal
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 
-/-- The double braiding of a tensor product `Y ⊗ Z` with `X`, by the hexagon identities. -/
-theorem monodromy_tensor_left (Y Z X : C) :
-    (α_ Y Z X).inv ≫ monodromy (Y ⊗ Z) X ≫ (α_ Y Z X).hom =
-      Y ◁ (β_ Z X).hom ≫ ((α_ Y X Z).inv ≫ monodromy Y X ▷ Z ≫ (α_ Y X Z).hom) ≫
-        Y ◁ (β_ X Z).hom := by
-  simp [monodromy]
-
-/-- If the double braiding of `Y` with `X` is the identity, the double braiding of `Y ⊗ W`
-with `X` is that of `W` with `X`. -/
-theorem monodromy_tensor_left_of_eq_id {Y X : C} (h : monodromy Y X = 𝟙 (Y ⊗ X)) (W : C) :
-    monodromy (Y ⊗ W) X = (α_ Y W X).hom ≫ Y ◁ monodromy W X ≫ (α_ Y W X).inv := by
-  have h1 := monodromy_tensor_left Y W X
-  rw [h] at h1
-  have h2 : monodromy (Y ⊗ W) X =
-      (α_ Y W X).hom ≫ ((α_ Y W X).inv ≫ monodromy (Y ⊗ W) X ≫ (α_ Y W X).hom) ≫
-        (α_ Y W X).inv := by
-    simp
-  rw [h2, h1]
-  simp [monodromy]
-
 variable (X X' Y Y' Z Z' : C) [ExactPairing X X'] [ExactPairing X' X] [ExactPairing Y Y']
   [ExactPairing Y' Y] [ExactPairing Z Z'] [ExactPairing Z' Z]
 
 /-- The endomorphism of `X` obtained by encircling the strand `X` with a loop coloured by `Y`
 closed on the left: the left partial trace over `Y` of the double braiding on `Y ⊗ X`. -/
-def encircleLeft (X : C) : X ⟶ X := leftPartialTrace Y Y' (monodromy Y X)
+def encircleLeft (X : C) : X ⟶ X := leftPartialTrace Y Y' (CatLib.doubleBraiding Y X).hom
 
 /-- A loop on the left coloured `Y ⊗ Z` (with the tensor pairings) is a loop coloured `Y`
 followed by a loop coloured `Z`. -/
 theorem encircleLeft_tensor (X : C) :
     encircleLeft (Y ⊗ Z) (Z' ⊗ Y') X = encircleLeft Y Y' X ≫ encircleLeft Z Z' X := by
-  have h1 : leftPartialTrace Y Y' ((α_ Y Z X).inv ≫ monodromy (Y ⊗ Z) X ≫ (α_ Y Z X).hom) =
+  have h1 : leftPartialTrace Y Y' ((α_ Y Z X).inv ≫ (CatLib.doubleBraiding (Y ⊗ Z) X).hom ≫ (α_ Y Z X).hom) =
       (β_ Z X).hom ≫ encircleLeft Y Y' X ▷ Z ≫ (β_ X Z).hom := by
-    rw [monodromy_tensor_left, leftPartialTrace_comp_left, leftPartialTrace_comp_right,
+    rw [CatLib.doubleBraiding_tensor_left_hom, leftPartialTrace_comp_left, leftPartialTrace_comp_right,
       leftPartialTrace_whiskerRight]
     rfl
   have h3 : (β_ Z X).hom ≫ encircleLeft Y Y' X ▷ Z ≫ (β_ X Z).hom =
-      Z ◁ encircleLeft Y Y' X ≫ monodromy Z X := by
-    simp [monodromy]
+      Z ◁ encircleLeft Y Y' X ≫ (CatLib.doubleBraiding Z X).hom := by
+    simp [CatLib.doubleBraiding]
   rw [encircleLeft, leftPartialTrace_tensor, h1, h3, leftPartialTrace_comp_left]
   rfl
 
@@ -107,7 +87,7 @@ is the left trace of the loop coloured `X` around `Y` and the right trace of the
 `Y` around `X`. -/
 theorem leftTrace_encircle :
     leftTrace Y Y' (encircle X X' Y) = rightTrace X X' (encircleLeft Y Y' X) :=
-  leftTrace_rightPartialTrace X X' Y Y' (monodromy Y X)
+  leftTrace_rightPartialTrace X X' Y Y' (CatLib.doubleBraiding Y X).hom
 
 /-- The left trace (for the tensor pairings) of a loop coloured `X` around a tensor product
 `Y ⊗ Z` is the right trace on `X` of the composite of the loops coloured `Y` and `Z` around
@@ -119,15 +99,15 @@ theorem leftTrace_encircle_tensor :
 
 /-- A loop around `Y ⊗ W` whose colour `X` has trivial double braiding with `Y` only encircles
 `W`. -/
-theorem encircle_tensor_of_monodromy_left_eq_id (h : monodromy Y X = 𝟙 (Y ⊗ X)) (W : C) :
+theorem encircle_tensor_of_monodromy_left_eq_id (h : CatLib.Centralizes Y X) (W : C) :
     encircle X X' (Y ⊗ W) = Y ◁ encircle X X' W := by
   dsimp only [encircle]
-  rw [monodromy_tensor_left_of_eq_id h, rightPartialTrace_whiskerLeft]
+  rw [CatLib.Centralizes.doubleBraiding_tensor_left h, rightPartialTrace_whiskerLeft]
 
 /-- A loop around `Y ⊗ W` whose colour `X` has trivial double braiding with `W` only encircles
 `Y`. -/
 theorem encircle_tensor_of_monodromy_right_eq_id (Y : C) {W : C}
-    (h : monodromy W X = 𝟙 (W ⊗ X)) :
+    (h : CatLib.Centralizes W X) :
     encircle X X' (Y ⊗ W) = encircle X X' Y ▷ W := by
   have h1 := encircle_naturality X X' (β_ Y W).hom
   rw [encircle_tensor_of_monodromy_left_eq_id X X' W h Y] at h1
@@ -140,19 +120,20 @@ theorem encircle_tensor_of_monodromy_right_eq_id (Y : C) {W : C}
 braiding with `Z` and `W` with `Y`, a loop coloured `Y ⊗ Z` (with the tensor pairings) around
 `V ⊗ W` is the tensor product of the loop coloured `Y` around `V` and the loop coloured `Z`
 around `W`. -/
-theorem encircle_tensor_tensor {V W : C} (hVZ : monodromy V Z = 𝟙 (V ⊗ Z))
-    (hWY : monodromy W Y = 𝟙 (W ⊗ Y)) :
+theorem encircle_tensor_tensor {V W : C} (hVZ : CatLib.Centralizes V Z)
+    (hWY : CatLib.Centralizes W Y) :
     encircle (Y ⊗ Z) (Z' ⊗ Y') (V ⊗ W) = encircle Y Y' V ⊗ₘ encircle Z Z' W := by
   rw [encircle_tensor, encircle_tensor_of_monodromy_left_eq_id Z Z' V hVZ W,
     encircle_tensor_of_monodromy_right_eq_id Y Y' V hWY, tensorHom_def']
 
 /-- A loop around a strand `V` that has trivial double braiding with its colour `X` is the
 right dimension of `X`, acting on `V` as an endomorphism of the unit object. -/
-theorem encircle_of_monodromy_eq_id {V : C} (h : monodromy V X = 𝟙 (V ⊗ X)) :
+theorem encircle_of_monodromy_eq_id {V : C} (h : CatLib.Centralizes V X) :
     encircle X X' V = (ρ_ V).inv ≫ V ◁ rightTrace X X' (𝟙 X) ≫ (ρ_ V).hom := by
   have h' := rightPartialTrace_tensorHom X X' (𝟙 V) (𝟙 X)
   rw [Category.id_comp] at h'
   rw [← h']
+  unfold CatLib.Centralizes at h
   simp [encircle, h]
 
 end Pivotal

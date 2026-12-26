@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-23 15:52:03 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Coinvariants
 public import CatLib.HopfAlgebra.HigherIndicators.Index
@@ -25,7 +26,7 @@ section Faithful
 variable (k : Type u) {H : Type u} [Field k] [Ring H] [HopfAlgebra k H]
     [FiniteDimensional k H] [IsSemisimpleRing H] [IsAlgClosed k]
     [Fintype (SimpleClass (FiniteModuleRep k H))]
-local instance indexTestRigid : RigidCategory (FiniteModuleRep k H) := rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 local instance indexTestFusion : FusionCategory k (FiniteModuleRep k H) := semisimpleFusion k H
 variable (X : FiniteModuleRep k H) (h : Function.Injective X.ρ)
 local notation "S" => generated k X
@@ -87,7 +88,7 @@ def swap (X Y : C) : X ⊗ Y ≅ Y ⊗ X := by
       ← TensorProduct.map_comm,flip]
 
 variable [IsAlgClosed k] [CharZero k] [Nontrivial G]
-local instance indexTestRigid : RigidCategory (C) := rigidCategory (finite_antipode_bijective k (H))
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 local instance indexTestFusion : FusionCategory k (C) := semisimpleFusion k (H)
 variable [Fintype (SimpleClass (FiniteModuleRep k (G → k)))]
 local notation "E" => image k (generated k (R))

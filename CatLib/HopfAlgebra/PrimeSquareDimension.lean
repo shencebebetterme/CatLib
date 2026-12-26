@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 04:39:20 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.FusionCategory.Grading.PrimeSquare
 public import CatLib.HopfAlgebra.Descent.Commutativity
@@ -32,7 +33,7 @@ theorem commute_complex (H : Type*) [Ring H] [HopfAlgebra ℂ H] [FiniteDimensio
     [IsSemisimpleRing H] {p : ℕ} (hp : p.Prime) (dim : finrank ℂ H = p^2) (a b : H) :
     Commute a b := by
   let C := FiniteModuleRep ℂ H
-  let := rigidCategory (finite_antipode_bijective ℂ H)
+  let := CatLib.FiniteModuleRep.finiteRigid (k := ℂ) (H := H)
   let := semisimpleFusion ℂ H
   let := SimpleClass.fintype ℂ C
   apply commute_of_pointed ℂ H _ a b
@@ -86,4 +87,3 @@ theorem classification_baseChange (K : Type*) [Field K] [Algebra k K] [IsAlgClos
   exact classification K (K ⊗[k] H) hp ((Module.finrank_baseChange ..).trans dim)
 
 end CatLib.PrimeSquareDimension
-

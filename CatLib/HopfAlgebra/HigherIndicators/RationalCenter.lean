@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-18 19:40:41 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.HigherIndicators.Arithmetic
 public import CatLib.HopfAlgebra.Exponent.SimpleDimension
@@ -31,7 +32,7 @@ universe u
 variable (k H : Type u) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
     [IsAlgClosed k] [IsSemisimpleRing H]
 local notation "C" => FiniteModuleRep k H
-local instance : RigidCategory (C) := rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 local instance : FusionCategory k (C) := semisimpleFusion k H
 variable [CharZero k]
 local notation "Z" => Center (C)

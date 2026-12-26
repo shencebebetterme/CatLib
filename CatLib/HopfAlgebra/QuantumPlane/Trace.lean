@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-24 02:09:34 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.QuantumPlane.Antipode
 public import CatLib.HopfAlgebra.QuantumPlane.Center
@@ -106,8 +107,7 @@ theorem traceOther (h : M ≠ 1) (r : ℤ) :
 open CategoryTheory MonoidalCategory FusionCenter FusionCenter.PivotalPair HigherIndicator
 open FiniteModuleRep HopfAlgebra
 
-local instance : RigidCategory (FiniteModuleRep k (Plane d)) :=
-  FiniteModuleRep.rigidCategory (finite_antipode_bijective k (Plane d))
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 
 variable {I : FiniteModuleRep k (Plane d) ⥤ Center (FiniteModuleRep k (Plane d))}
   (a : Center.forget _ ⊣ I)

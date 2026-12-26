@@ -110,11 +110,11 @@ theorem IsDiagonalCondensation.exists_selfBraidingTrace [AdmitsFusion ℂ M] [Ad
     have hH : (β_ (H.obj (H.objPreimage (LocalMod.free A (T.obj (U₁, U₂)) hVA)))
         (H.obj (j.obj ψ))).hom ≫ (β_ (H.obj (j.obj ψ))
           (H.obj (H.objPreimage (LocalMod.free A (T.obj (U₁, U₂)) hVA)))).hom = c₁ • 𝟙 _ := by
-      have h4 := Pivotal.monodromy_naturality_left t.hom (H.obj (j.obj ψ))
-      have h5 : Pivotal.monodromy (LocalMod.free A (T.obj (U₁, U₂)) hVA) (H.obj (j.obj ψ)) =
+      have h4 := CatLib.doubleBraiding_naturality_left t.hom (H.obj (j.obj ψ))
+      have h5 : (CatLib.doubleBraiding (LocalMod.free A (T.obj (U₁, U₂)) hVA) (H.obj (j.obj ψ))).hom =
           c₁ • 𝟙 _ := hF
       rw [h5, Linear.comp_smul, Category.comp_id] at h4
-      change Pivotal.monodromy _ _ = _
+      change (CatLib.doubleBraiding _ _).hom = _
       rw [← cancel_mono (t.hom ▷ H.obj (j.obj ψ)), ← h4, Linear.smul_comp, Category.id_comp]
     apply H.map_injective
     rw [map_doubleBraiding H, hH, Linear.smul_comp, Linear.comp_smul, Category.id_comp,

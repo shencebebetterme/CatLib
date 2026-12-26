@@ -26,7 +26,7 @@ local notation "D" => WithConv (Module.Dual k H)
 local notation "B" => reconstructed k H
 
 local notation "C" => Center (FiniteModuleRep k H)
-attribute [local instance] repRigid centerRigid repFiniteTensor centerFiniteTensor
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid centerRigid repFiniteTensor centerFiniteTensor
 
 def action (X Y : C) : End (X ⊗ Y) →+* Module.End k (X.1.V ⊗[k] Y.1.V) where
   toFun a := a.asHom.f.hom.hom

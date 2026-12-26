@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-24 00:21:37 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.FiniteModuleRep.RightKernel.Grading
 
@@ -27,7 +28,7 @@ variable {k H : Type u} [Field k] [Ring H] [HopfAlgebra k H]
     [Fintype (SimpleClass (FiniteModuleRep k H))]
 local notation "C" => FiniteModuleRep k H
 local notation "I" => SimpleClass (FiniteModuleRep k H)
-local instance kernelIntersectionRigid : RigidCategory (C) := rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 local instance kernelIntersectionFusion : FusionCategory k (C) := semisimpleFusion k H
 
 namespace rightKernel

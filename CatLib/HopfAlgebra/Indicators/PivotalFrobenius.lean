@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-24 02:16:38 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.Indicators.PivotalFree
 public import CatLib.TensorCategory.Pivotal.Cover.AdjointDuals
@@ -31,8 +32,7 @@ local notation "S" => antipode k (A := H)
 
 
 open Radford RelativeModular
-local instance : RigidCategory (FiniteModuleRep k H) :=
-  FiniteModuleRep.rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 
 omit [FiniteDimensional k H] in
 theorem dominant : IsDominant (U) := by

@@ -8,7 +8,7 @@ module
 public import CatLib.TensorCategory.SchemeAction.Modules.Coefficients
 public import CatLib.HopfAlgebra.FiniteModuleRep.TransposeMonoidal
 public import CatLib.HopfAlgebra.FiniteModuleRep.TensorCategory
-public import CatLib.HopfAlgebra.FiniteAntipode
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 public import CatLib.TensorCategory.Module.ActionFirstExact
 public import Mathlib.CategoryTheory.Monoidal.Action.End
 
@@ -49,7 +49,7 @@ theorem left_exact (V : FiniteModuleRep k H) :
     letI := s.onModules
     PreservesFiniteLimits (actionLeft D V) ∧ PreservesFiniteColimits (actionLeft D V) := by
   let := s.finite
-  let := rigidCategory (finite_antipode_bijective k H)
+  let := CatLib.FiniteModuleRep.finiteRigid (k := k) (H := H)
   let := s.onModules
   exact actionLeft_exact V
 
@@ -65,7 +65,7 @@ theorem linearModule :
     LinearModuleCategory (FiniteModuleRep k H) D k := by
   let := s.comm
   let := s.finite
-  let := rigidCategory (finite_antipode_bijective k H)
+  let := CatLib.FiniteModuleRep.finiteRigid (k := k) (H := H)
   let := ringCategory k H
   let := s.onModules
   have (X : D) : PreservesFiniteLimits (actionRight (FiniteModuleRep k H) X) := s.right_lex X

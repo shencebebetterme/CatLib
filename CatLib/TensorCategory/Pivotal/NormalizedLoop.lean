@@ -142,7 +142,7 @@ theorem exists_smul_encircle_of_iso (hX : ∀ f : X ⟶ X, ∃ c : k, f = c • 
   obtain ⟨c, h1, h2⟩ := exists_smul_rightPartialTrace_of_iso X X' X₂ X₂' hX e
   refine ⟨c, fun V => ?_, ?_⟩
   · dsimp only [encircle]
-    rw [h1, ← Category.assoc, monodromy_naturality_right, Category.assoc,
+    rw [h1, ← Category.assoc, ← CatLib.doubleBraiding_naturality_right, Category.assoc,
       ← MonoidalCategory.whiskerLeft_comp, e.hom_inv_id, MonoidalCategory.whiskerLeft_id,
       Category.comp_id]
   · rw [h2]
@@ -278,8 +278,8 @@ theorem sum_normalized_encircle_mul_eq_zero {ι : Type*} [Fintype ι] (s s' : ι
 /-- For mutually centralizing factors (`V` has trivial double braiding with `Z` and `W` with
 `Y`), the loop coloured `Y ⊗ Z` acts on `V ⊗ W` by the product of the scalars of the loop
 coloured `Y` on `V` and the loop coloured `Z` on `W`. -/
-theorem encircle_tensor_tensor_eq_smul {V W : C} (hVZ : monodromy V Z = 𝟙 (V ⊗ Z))
-    (hWY : monodromy W Y = 𝟙 (W ⊗ Y)) {a b : k} (ha : encircle Y Y' V = a • 𝟙 V)
+theorem encircle_tensor_tensor_eq_smul {V W : C} (hVZ : CatLib.Centralizes V Z)
+    (hWY : CatLib.Centralizes W Y) {a b : k} (ha : encircle Y Y' V = a • 𝟙 V)
     (hb : encircle Z Z' W = b • 𝟙 W) :
     encircle (Y ⊗ Z) (Z' ⊗ Y') (V ⊗ W) = (a * b) • 𝟙 (V ⊗ W) := by
   rw [encircle_tensor_tensor Y Y' Z Z' hVZ hWY, ha, hb]
@@ -332,7 +332,7 @@ theorem exists_leftTrace_encircle_eq (X X' Y Y' Y₂ Y₂' : C) [ExactPairing X 
 /-- A loop around a strand that has trivial double braiding with its colour `X` acts by the
 right dimension of `X`: in the notation of the normalised loop, `m = d`. -/
 theorem encircle_eq_smul_of_monodromy_eq_id_of_rightTrace {V : C}
-    (h : monodromy V X = 𝟙 (V ⊗ X)) {d : k} (hd : rightTrace X X' (𝟙 X) = d • 𝟙 (𝟙_ C)) :
+    (h : CatLib.Centralizes V X) {d : k} (hd : rightTrace X X' (𝟙 X) = d • 𝟙 (𝟙_ C)) :
     encircle X X' V = d • 𝟙 V := by
   rw [encircle_of_monodromy_eq_id X X' h, hd]
   simp

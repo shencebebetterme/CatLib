@@ -22,7 +22,7 @@ set_option maxHeartbeats 1100000
 
 universe u
 variable (k H : Type u) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
-attribute [local instance] repRigid repFiniteTensor
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid repFiniteTensor
 local notation "R" => FiniteModuleRep k H
 local notation "D" => WithConv (Dual k H)
 

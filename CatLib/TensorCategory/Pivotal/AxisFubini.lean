@@ -48,7 +48,7 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 theorem encircleLeft_naturality (Y Y' : C) [ExactPairing Y Y'] [ExactPairing Y' Y] {V W : C}
     (g : V ⟶ W) : g ≫ encircleLeft Y Y' W = encircleLeft Y Y' V ≫ g := by
   dsimp only [encircleLeft]
-  rw [← leftPartialTrace_comp_left, ← leftPartialTrace_comp_right, monodromy_naturality_right]
+  rw [← leftPartialTrace_comp_left, ← leftPartialTrace_comp_right, ← CatLib.doubleBraiding_naturality_right]
 
 /-- The linked loops around two axes are one closed braid on the four strands `X`, `L`, `P`,
 `A`.  Cut after the crossing of `X` over `L`, the morphism under the trace of the loop of `L`
@@ -57,12 +57,12 @@ morphism under the trace of the loop of `P` around `A`, preceded by the double b
 with `L ⊗ A`, cut after the crossing of `P` over `A`. -/
 theorem leftAxisCore_linking (X L P A : C) (g : L ⊗ P ⟶ P ⊗ L) :
     ((β_ X L).hom ▷ P ≫ (α_ L X P).hom) ▷ A ≫
-      ((α_ L (X ⊗ P) A).hom ≫ L ◁ monodromy (X ⊗ P) A ≫ (α_ L (X ⊗ P) A).inv) ≫
+      ((α_ L (X ⊗ P) A).hom ≫ L ◁ (CatLib.doubleBraiding (X ⊗ P) A).hom ≫ (α_ L (X ⊗ P) A).inv) ≫
       ((α_ L X P).inv ≫ (β_ L X).hom ▷ P ≫ (α_ X L P).hom ≫ X ◁ g ≫ X ◁ (β_ P L).hom ≫
         (α_ X L P).inv) ▷ A =
     (α_ (X ⊗ L) P A).hom ≫ (α_ X L (P ⊗ A)).hom ≫
       (X ◁ (L ◁ (β_ P A).hom ≫ (α_ L A P).inv) ≫
-      ((α_ X (L ⊗ A) P).inv ≫ monodromy X (L ⊗ A) ▷ P ≫ (α_ X (L ⊗ A) P).hom) ≫
+      ((α_ X (L ⊗ A) P).inv ≫ (CatLib.doubleBraiding X (L ⊗ A)).hom ▷ P ≫ (α_ X (L ⊗ A) P).hom) ≫
       X ◁ ((α_ L A P).hom ≫ L ◁ (β_ A P).hom ≫ (α_ L P A).inv ≫ g ▷ A ≫
           (β_ P L).hom ▷ A ≫ (α_ L P A).hom)) ≫
       (α_ X L (P ⊗ A)).inv ≫ (α_ (X ⊗ L) P A).inv := by
@@ -70,14 +70,14 @@ theorem leftAxisCore_linking (X L P A : C) (g : L ⊗ P ⟶ P ⊗ L) :
     _ = 𝟙 _ ⊗≫ ((β_ X L).hom ▷ (P ⊗ A) ≫ (L ⊗ X) ◁ (β_ P A).hom) ⊗≫ L ◁ (β_ X A).hom ▷ P ⊗≫
           L ◁ (β_ A X).hom ▷ P ⊗≫ ((L ⊗ X) ◁ (β_ A P).hom ≫ (β_ L X).hom ▷ (P ⊗ A)) ⊗≫
           X ◁ g ▷ A ⊗≫ X ◁ (β_ P L).hom ▷ A ⊗≫ 𝟙 _ := by
-      rw [monodromy, braiding_tensor_left_hom, braiding_tensor_right_hom]
+      rw [CatLib.doubleBraiding, Iso.trans_hom, braiding_tensor_left_hom, braiding_tensor_right_hom]
       monoidal
     _ = 𝟙 _ ⊗≫ ((X ⊗ L) ◁ (β_ P A).hom ≫ (β_ X L).hom ▷ (A ⊗ P)) ⊗≫ L ◁ (β_ X A).hom ▷ P ⊗≫
           L ◁ (β_ A X).hom ▷ P ⊗≫ ((β_ L X).hom ▷ (A ⊗ P) ≫ (X ⊗ L) ◁ (β_ A P).hom) ⊗≫
           X ◁ g ▷ A ⊗≫ X ◁ (β_ P L).hom ▷ A ⊗≫ 𝟙 _ := by
       rw [whisker_exchange (β_ X L).hom, whisker_exchange (β_ L X).hom]
     _ = _ := by
-      rw [monodromy, braiding_tensor_left_hom, braiding_tensor_right_hom]
+      rw [CatLib.doubleBraiding, Iso.trans_hom, braiding_tensor_left_hom, braiding_tensor_right_hom]
       monoidal
 
 end Pivotal
@@ -115,7 +115,7 @@ theorem IsRibbon.ribbonTrace_encircle_comp_leftAxisLoop (hθ : IsRibbon θ) (X L
     (g : L ⊗ P ⟶ P ⊗ L) :
     ribbonTrace θ (@Pivotal.encircle C _ _ _ A Aᘁ _ (twistedPairing θ A) (X ⊗ P) ≫
         @Pivotal.leftAxisLoop C _ _ _ X P L Lᘁ _ (twistedPairing θ L) g) =
-      ribbonTrace θ (((α_ L (X ⊗ P) A).hom ≫ L ◁ Pivotal.monodromy (X ⊗ P) A ≫
+      ribbonTrace θ (((α_ L (X ⊗ P) A).hom ≫ L ◁ (CatLib.doubleBraiding (X ⊗ P) A).hom ≫
         (α_ L (X ⊗ P) A).inv) ≫ Pivotal.leftAxisCore X P L g ▷ A) := by
   let _ := twistedPairing θ L
   let _ := twistedPairing θ A
@@ -126,7 +126,7 @@ theorem IsRibbon.ribbonTrace_encircle_comp_leftAxisLoop (hθ : IsRibbon θ) (X L
     _ = ribbonTrace θ (L ◁ Pivotal.encircle A Aᘁ (X ⊗ P) ≫ Pivotal.leftAxisCore X P L g) :=
       (hθ.ribbonTrace_eq_ribbonTrace_leftPartialTrace _).symm
     _ = ribbonTrace θ (Pivotal.rightPartialTrace A Aᘁ (((α_ L (X ⊗ P) A).hom ≫
-          L ◁ Pivotal.monodromy (X ⊗ P) A ≫ (α_ L (X ⊗ P) A).inv) ≫
+          L ◁ (CatLib.doubleBraiding (X ⊗ P) A).hom ≫ (α_ L (X ⊗ P) A).inv) ≫
           Pivotal.leftAxisCore X P L g ▷ A)) := by
       rw [Pivotal.rightPartialTrace_comp_right, Pivotal.rightPartialTrace_whiskerLeft]; rfl
     _ = _ := (ribbonTrace_eq_ribbonTrace_rightPartialTrace hθ.1 _).symm
@@ -139,7 +139,7 @@ theorem IsRibbon.ribbonTrace_encircleLeft_comp_rightAxisLoop (hθ : IsRibbon θ)
     (g : L ⊗ P ⟶ P ⊗ L) :
     ribbonTrace θ (@Pivotal.encircleLeft C _ _ _ X Xᘁ _ (twistedPairing θ X) (L ⊗ A) ≫
         @Pivotal.rightAxisLoop C _ _ _ A L P Pᘁ _ (twistedPairing θ P) g) =
-      ribbonTrace θ (((α_ X (L ⊗ A) P).inv ≫ Pivotal.monodromy X (L ⊗ A) ▷ P ≫
+      ribbonTrace θ (((α_ X (L ⊗ A) P).inv ≫ (CatLib.doubleBraiding X (L ⊗ A)).hom ▷ P ≫
         (α_ X (L ⊗ A) P).hom) ≫ X ◁ Pivotal.rightAxisCore A L P g) := by
   let _ := twistedPairing θ X
   let _ := twistedPairing θ P
@@ -150,7 +150,7 @@ theorem IsRibbon.ribbonTrace_encircleLeft_comp_rightAxisLoop (hθ : IsRibbon θ)
     _ = ribbonTrace θ (Pivotal.encircleLeft X Xᘁ (L ⊗ A) ▷ P ≫ Pivotal.rightAxisCore A L P g) :=
       (ribbonTrace_eq_ribbonTrace_rightPartialTrace hθ.1 _).symm
     _ = ribbonTrace θ (Pivotal.leftPartialTrace X Xᘁ (((α_ X (L ⊗ A) P).inv ≫
-          Pivotal.monodromy X (L ⊗ A) ▷ P ≫ (α_ X (L ⊗ A) P).hom) ≫
+          (CatLib.doubleBraiding X (L ⊗ A)).hom ▷ P ≫ (α_ X (L ⊗ A) P).hom) ≫
           X ◁ Pivotal.rightAxisCore A L P g)) := by
       rw [Pivotal.leftPartialTrace_comp_right, Pivotal.leftPartialTrace_whiskerRight]; rfl
     _ = _ := (hθ.ribbonTrace_eq_ribbonTrace_leftPartialTrace _).symm
@@ -172,14 +172,14 @@ theorem IsRibbon.ribbonTrace_leftAxisLoop_comp_encircle (hθ : IsRibbon θ) (X L
   rw [Pivotal.encircle_naturality, Pivotal.encircleLeft_naturality,
     hθ.ribbonTrace_encircle_comp_leftAxisLoop, hθ.ribbonTrace_encircleLeft_comp_rightAxisLoop]
   calc
-    _ = ribbonTrace θ ((((α_ L (X ⊗ P) A).hom ≫ L ◁ Pivotal.monodromy (X ⊗ P) A ≫
+    _ = ribbonTrace θ ((((α_ L (X ⊗ P) A).hom ≫ L ◁ (CatLib.doubleBraiding (X ⊗ P) A).hom ≫
           (α_ L (X ⊗ P) A).inv) ≫
           ((α_ L X P).inv ≫ (β_ L X).hom ▷ P ≫ (α_ X L P).hom ≫ X ◁ g ≫ X ◁ (β_ P L).hom ≫
             (α_ X L P).inv) ▷ A) ≫ ((β_ X L).hom ▷ P ≫ (α_ L X P).hom) ▷ A) := by
       simp only [Pivotal.leftAxisCore, comp_whiskerRight, Category.assoc]
     _ = ribbonTrace θ (((α_ (X ⊗ L) P A) ≪≫ (α_ X L (P ⊗ A))).symm.inv ≫
           (X ◁ (L ◁ (β_ P A).hom ≫ (α_ L A P).inv) ≫
-            ((α_ X (L ⊗ A) P).inv ≫ Pivotal.monodromy X (L ⊗ A) ▷ P ≫
+            ((α_ X (L ⊗ A) P).inv ≫ (CatLib.doubleBraiding X (L ⊗ A)).hom ▷ P ≫
               (α_ X (L ⊗ A) P).hom) ≫
             X ◁ ((α_ L A P).hom ≫ L ◁ (β_ A P).hom ≫ (α_ L P A).inv ≫ g ▷ A ≫
               (β_ P L).hom ▷ A ≫ (α_ L P A).hom)) ≫
@@ -187,7 +187,7 @@ theorem IsRibbon.ribbonTrace_leftAxisLoop_comp_encircle (hθ : IsRibbon θ) (X L
       rw [ribbonTrace_comm, Pivotal.leftAxisCore_linking]
       simp only [Iso.symm_inv, Iso.symm_hom, Iso.trans_hom, Iso.trans_inv, Category.assoc]
     _ = ribbonTrace θ (X ◁ (L ◁ (β_ P A).hom ≫ (α_ L A P).inv) ≫
-          ((α_ X (L ⊗ A) P).inv ≫ Pivotal.monodromy X (L ⊗ A) ▷ P ≫ (α_ X (L ⊗ A) P).hom) ≫
+          ((α_ X (L ⊗ A) P).inv ≫ (CatLib.doubleBraiding X (L ⊗ A)).hom ▷ P ≫ (α_ X (L ⊗ A) P).hom) ≫
           X ◁ ((α_ L A P).hom ≫ L ◁ (β_ A P).hom ≫ (α_ L P A).inv ≫ g ▷ A ≫
             (β_ P L).hom ▷ A ≫ (α_ L P A).hom)) :=
       ribbonTrace_conj θ _ _

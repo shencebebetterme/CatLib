@@ -15,7 +15,7 @@ set_option maxHeartbeats 850000
 
 open FiniteModuleRep HopfDouble
 open scoped CatLib.FiniteVectorSpaces
-attribute [local instance] DavydovYetter.Hopf.regularRigid
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 universe u
 variable (k H : Type u) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
 local notation "P" => finiteRelative k (𝟭 (FiniteModuleRep k H))

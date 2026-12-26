@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-24 01:21:05 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.FusionCategory.Indicators.AdjointDrinfeld
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.ClassMap
@@ -60,8 +61,7 @@ theorem contraction_comul (x : H) : contractionMap (Δ x) = S (S x) := by
 
 variable [FiniteDimensional k H]
 local notation "C" => FiniteModuleRep k H
-local instance : RigidCategory (FiniteModuleRep k H) :=
-  FiniteModuleRep.rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 
 variable {I : FiniteModuleRep k H ⥤ Center (FiniteModuleRep k H)} (a : Center.forget _ ⊣ I)
 local notation "Z" => I.obj (𝟙_ (C))

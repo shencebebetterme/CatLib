@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-11 23:19:13 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.QuantumDouble.OrderedPair
 public import CatLib.HopfAlgebra.QuantumDouble.Regular
@@ -29,8 +30,7 @@ local notation "C" => FiniteModuleRep k H
 local notation "L" => regular k H
 local notation "B" => cofree k H
 
-local instance rigidRep : RigidCategory C :=
-  FiniteModuleRep.rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 
 variable (P : Presentation (FiniteModuleRep k H))
 local notation "Z" => centralInductionObj P B

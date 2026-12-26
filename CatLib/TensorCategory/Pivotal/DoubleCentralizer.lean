@@ -83,7 +83,7 @@ theorem sum_smul_encircle_whiskerRight_comp_monodromy_of_finset (d : I → k)
     (K : Finset I) (hone : one ∈ K) (hKdual : ∀ i ∈ K, dual i ∈ K)
     (hKdec : ∀ y ∈ K, ∀ z ∈ K, ∃ D : Decomposition X (X y ⊗ X z), ∀ j, D.idx j ∈ K)
     (V : C) (u : I) (hu : u ∈ K) :
-    (∑ i ∈ K, d i • encircle (X i) (X' i) V) ▷ X u ≫ monodromy V (X u) =
+    (∑ i ∈ K, d i • encircle (X i) (X' i) V) ▷ X u ≫ (CatLib.doubleBraiding V (X u)).hom =
       (∑ i ∈ K, d i • encircle (X i) (X' i) V) ▷ X u := by
   have hdecK : ∀ y ∈ K, ∀ z ∈ K, Nonempty (Decomposition (fun i : K => X i) (X y ⊗ X z)) :=
     fun y hy z hz => by
@@ -109,8 +109,8 @@ omit [Preadditive C] [Linear k C] [MonoidalPreadditive C] [MonoidalLinear k C]
 /-- The centralizer of a set of indices is closed under duals. -/
 theorem dual_mem_of_forall_monodromy_eq_id (dual : I → I)
     (hdual : ∀ i, Nonempty (X' i ≅ X (dual i))) (K : Finset I) (w : I)
-    (hw : ∀ i ∈ K, monodromy (X w) (X i) = 𝟙 (X w ⊗ X i)) (i : I) (hi : i ∈ K) :
-    monodromy (X (dual w)) (X i) = 𝟙 (X (dual w) ⊗ X i) :=
+    (hw : ∀ i ∈ K, (CatLib.doubleBraiding (X w) (X i)).hom = 𝟙 (X w ⊗ X i)) (i : I) (hi : i ∈ K) :
+    (CatLib.doubleBraiding (X (dual w)) (X i)).hom = 𝟙 (X (dual w) ⊗ X i) :=
   CatLib.Centralizes.of_iso_left (hdual w).some
     (CatLib.Centralizes.dual_left (X := X w) (D := X' w) (hw i hi))
 
@@ -118,10 +118,10 @@ omit [Linear k C] [MonoidalPreadditive C] [MonoidalLinear k C] [∀ i, ExactPair
   [∀ i, ExactPairing (X' i) (X i)] in
 /-- The centralizer of a set of indices is closed under the decomposition of tensor products. -/
 theorem idx_mem_of_forall_monodromy_eq_id (K : Finset I) (y z : I)
-    (hy : ∀ i ∈ K, monodromy (X y) (X i) = 𝟙 (X y ⊗ X i))
-    (hz : ∀ i ∈ K, monodromy (X z) (X i) = 𝟙 (X z ⊗ X i))
+    (hy : ∀ i ∈ K, (CatLib.doubleBraiding (X y) (X i)).hom = 𝟙 (X y ⊗ X i))
+    (hz : ∀ i ∈ K, (CatLib.doubleBraiding (X z) (X i)).hom = 𝟙 (X z ⊗ X i))
     (D : Decomposition X (X y ⊗ X z)) (j : Fin D.n) (i : I) (hi : i ∈ K) :
-    monodromy (X (D.idx j)) (X i) = 𝟙 (X (D.idx j) ⊗ X i) :=
+    (CatLib.doubleBraiding (X (D.idx j)) (X i)).hom = 𝟙 (X (D.idx j) ⊗ X i) :=
   CatLib.Centralizes.of_retract ⟨D.ι j, D.π j, D.ι_π j⟩
     (CatLib.Centralizes.tensor_left (hy i hi) (hz i hi))
 
@@ -130,10 +130,10 @@ omit [Preadditive C] [Linear k C] [MonoidalPreadditive C] [MonoidalLinear k C]
 /-- The unit member of the family centralizes every object, and is centralized by every
 object. -/
 theorem monodromy_one_eq_id (one : I) (e1 : X one ≅ 𝟙_ C) (V : C) :
-    monodromy (X one) V = 𝟙 (X one ⊗ V) ∧ monodromy V (X one) = 𝟙 (V ⊗ X one) := by
-  have h : monodromy V (X one) = 𝟙 (V ⊗ X one) :=
-    monodromy_eq_id_of_iso_right _ e1 (monodromy_unit_right _)
-  exact ⟨monodromy_eq_id_symm _ _ h, h⟩
+    (CatLib.doubleBraiding (X one) V).hom = 𝟙 (X one ⊗ V) ∧ (CatLib.doubleBraiding V (X one)).hom = 𝟙 (V ⊗ X one) := by
+  have h : (CatLib.doubleBraiding V (X one)).hom = 𝟙 (V ⊗ X one) :=
+    CatLib.Centralizes.of_iso_right e1.symm (CatLib.Centralizes.unit_right _)
+  exact ⟨CatLib.Centralizes.symm h, h⟩
 
 end closure
 

@@ -18,7 +18,7 @@ set_option backward.isDefEq.respectTransparency false
 
 universe u
 variable (k H : Type u) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
-attribute [local instance] repRigid repFiniteTensor
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid repFiniteTensor
 
 variable {I : FiniteModuleRep k H ⥤ Center (FiniteModuleRep k H)}
   (a : Center.forget _ ⊣ I) (D : FiniteModuleRep k H)

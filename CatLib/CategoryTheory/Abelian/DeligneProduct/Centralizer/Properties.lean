@@ -60,8 +60,8 @@ theorem isDeligneProduct_tensor_centralizer [Fintype (SimpleClass C)]
     hsplit' i.rep inferInstance
   have hX : ∀ i, 𝟙 (X i) ≠ 0 := SimpleClass.id_out_ne_zero
   have hKdet' : IsUnit (Matrix.of fun i j : Kf =>
-      tr (X i ⊗ X j) (Pivotal.monodromy (X i) (X j))).det := by
-    have hM : (Matrix.of fun i j : Kf => tr (X i ⊗ X j) (Pivotal.monodromy (X i) (X j))) =
+      tr (X i ⊗ X j) (CatLib.doubleBraiding (X i) (X j)).hom).det := by
+    have hM : (Matrix.of fun i j : Kf => tr (X i ⊗ X j) (CatLib.doubleBraiding (X i) (X j)).hom) =
         Matrix.of fun a b : Kf => sMatrix k θ a b := by
       ext i j
       simp only [Matrix.of_apply]

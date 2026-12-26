@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-24 02:14:05 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.FiniteModuleRep.FreeAdjunction
 public import CatLib.HopfAlgebra.Indicators.RegularDual
@@ -80,8 +81,7 @@ theorem natural {X Y : PivotalPair (FiniteModuleRep k H)} (f : X ⟶ Y) (x : X.o
   exact (rightAdjointMate_apply (rightAdjointMate f.val) _ p).trans
     (rightAdjointMate_apply f.val p _)
 
-local instance : RigidCategory (FiniteModuleRep k H) :=
-  FiniteModuleRep.rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 
 variable (k H) in
 def lifted := liftLeft (L)

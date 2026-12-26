@@ -14,7 +14,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 850000
 
 open LeftActionModules LeftActionModules.Braided FiniteModuleRep SmashProductPresentation
-attribute [local instance] SmashProductPresentation.productRigid LeftActionModules.rightAction
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid LeftActionModules.rightAction
 open scoped MonoidalRightAction
 universe u
 variable {k H : Type u} [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]

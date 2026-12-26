@@ -43,7 +43,7 @@ local notation "I" => FiniteModuleRep.unit k (T)
 local notation "J" => FiniteModuleRep.unit k (B)
 open HopfDouble
 open scoped CatLib.FiniteVectorSpaces
-attribute [local instance] regularRigid finiteReverseDual
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid finiteReverseDual
 local notation "P" => finiteRelative k (𝟭 (FiniteModuleRep k H))
 local notation "Z" => RelativeCenter (𝟭 (FiniteModuleRep k H))
 local notation "E" => doubleEquivalence k H

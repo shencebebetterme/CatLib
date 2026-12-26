@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-24 00:36:21 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.Skew.Functions
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Generation
@@ -163,7 +164,7 @@ theorem trivial_leftKernel (gen : Subgroup.closure (Set.range fun f : F => f •
 theorem generates [CharZero k] [IsAlgClosed k]
     (gen : Subgroup.closure (Set.range fun f : F => f • p) = ⊤) :
     let := semisimple k (F := F) (G := G)
-    let := rigidCategory (finite_antipode_bijective k (H))
+    let := finiteRigid (k := k) («H» := H)
     IsTensorGenerator (X) := by
   let := semisimple k (F := F) (G := G)
   exact (leftKernel.tensorGenerator_iff _).mpr (trivial_leftKernel k p gen)

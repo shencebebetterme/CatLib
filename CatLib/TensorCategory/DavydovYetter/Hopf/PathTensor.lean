@@ -31,7 +31,7 @@ open FiniteModuleRep Coalgebra WithConv QuantumDouble HopfAlgebra
 open scoped RingTheory.LinearMap
 open HopfDouble
 open scoped CatLib.FiniteVectorSpaces
-attribute [local instance] regularRigid finiteReverseDual
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid finiteReverseDual
 local notation "V" => FiniteModuleRep.restrict k (ofAlgebra k H)
 attribute [local instance] CatLib.Bar.monadAdditive CatLib.Bar.monadLinear
 local notation "a" => inductionAdjunction k H

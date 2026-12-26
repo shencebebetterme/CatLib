@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-18 16:34:20 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.Indicators.FreeTensor
 
@@ -18,8 +19,7 @@ set_option backward.isDefEq.respectTransparency false
 
 universe u
 variable (k H : Type u) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
-local instance repRigid : RigidCategory (FiniteModuleRep k H) :=
-  FiniteModuleRep.rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 
 local instance repFiniteTensor : FiniteTensorCategory k (FiniteModuleRep k H) :=
   FiniteModuleRep.finiteTensorCategory (finite_antipode_bijective k H)

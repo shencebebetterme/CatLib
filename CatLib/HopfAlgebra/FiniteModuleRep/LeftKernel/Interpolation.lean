@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-23 15:58:46 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Powers
 public import CatLib.HopfAlgebra.FiniteModuleRep.Block
@@ -25,7 +26,7 @@ variable (k : Type u) {H : Type u} [Field k] [Ring H] [HopfAlgebra k H]
     [FiniteDimensional k H] [IsSemisimpleRing H] [IsAlgClosed k]
     [Fintype (SimpleClass (FiniteModuleRep k H))]
 local notation "C" => FiniteModuleRep k H
-local instance interpolationRigid : RigidCategory (C) := rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 local instance interpolationFusion : FusionCategory k (C) := semisimpleFusion k H
 variable (X : FiniteModuleRep k H)
 local notation "S" => generated k X

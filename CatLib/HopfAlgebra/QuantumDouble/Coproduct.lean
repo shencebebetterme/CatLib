@@ -28,7 +28,7 @@ universe u
 variable (k H : Type u) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
 local notation "D" => WithConv (Module.Dual k H)
 
-attribute [local instance] repRigid centerRigid repFiniteTensor centerFiniteTensor
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid centerRigid repFiniteTensor centerFiniteTensor
 
 /-- The ordinary generator acts on the unit by the given counit. -/
 @[simp] theorem counit_ofAlgebra (h : H) :

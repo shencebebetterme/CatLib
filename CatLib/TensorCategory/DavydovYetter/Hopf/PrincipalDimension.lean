@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-25 07:23:41 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.TensorCategory.DavydovYetter.Hopf.XiUnitExt
 public import CatLib.HopfAlgebra.FiniteModuleRep.PrincipalQuotient
@@ -38,7 +39,7 @@ local notation "a" => Diagonal.adjunction k H
 local notation "I" => FiniteModuleRep.unit k (T)
 open HopfDouble
 open scoped CatLib.FiniteVectorSpaces
-attribute [local instance] regularRigid finiteReverseDual
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid finiteReverseDual
 local notation "P" => finiteRelative k (𝟭 (FiniteModuleRep k H))
 local notation "Z" => RelativeCenter (𝟭 (FiniteModuleRep k H))
 local notation "O" => 𝟙_ (Z)
@@ -58,7 +59,7 @@ the unique unit submodule. The additive identity avoids truncated subtraction. -
 theorem principal_finrank (n : ℕ) :
     finrank k ((DY) (n+1)) + finrank k (X ⟶ powers (N) n) =
       finrank k ((K) ⟶ powers (N) n) + finrank k ((I) ⟶ powers (N) n) := by
-  let := rigidCategory (finite_antipode_bijective k (T))
+  let := CatLib.FiniteModuleRep.finiteRigid (k := k) (H := T)
   let := Diagonal.monoidal k H q
   rw [(xiUnitExt k H q hq (n+1)).finrank_eq]
   exact c.sequence.finrank_powers (a) k c.projective

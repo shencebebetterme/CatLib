@@ -25,7 +25,7 @@ Let `C` be a linear monoidal category over a field `k` and let `tr` be a family 
 
 They hold for the scalar-valued trace of a ribbon or spherical category whose unit object has
 only scalar endomorphisms.  From them we derive the properties of the numbers
-`tr (V ⊗ X) (monodromy V X)` (the entries of the S-matrix when `V` and `X` are simple) that do
+`tr (V ⊗ X) (CatLib.doubleBraiding V X).hom` (the entries of the S-matrix when `V` and `X` are simple) that do
 not involve semisimplicity: symmetry, the value for a trivial double braiding, and the
 multiplicativity in `X` when every endomorphism of `V` is a scalar (Etingof–Gelaki–Nikshych–
 Ostrik, Proposition 8.13.11).
@@ -59,36 +59,6 @@ theorem rightPartialTrace_id_unit :
   monoidal
 
 end
-
-section braided
-
-variable [BraidedCategory C]
-
-/-- The double braiding with the unit object is trivial. -/
-theorem monodromy_unit_right (V : C) : monodromy V (𝟙_ C) = 𝟙 (V ⊗ 𝟙_ C) := by
-  simp [monodromy]
-
-/-- Triviality of the double braiding is invariant under isomorphism in the second variable. -/
-theorem monodromy_eq_id_of_iso_right (V : C) {X Y : C} (e : X ≅ Y)
-    (h : monodromy V Y = 𝟙 (V ⊗ Y)) : monodromy V X = 𝟙 (V ⊗ X) := by
-  calc monodromy V X = monodromy V X ≫ V ◁ e.hom ≫ V ◁ e.inv := by
-        rw [← MonoidalCategory.whiskerLeft_comp, e.hom_inv_id, MonoidalCategory.whiskerLeft_id,
-          Category.comp_id]
-    _ = V ◁ e.hom ≫ monodromy V Y ≫ V ◁ e.inv := by
-        rw [← Category.assoc, ← monodromy_naturality_right, Category.assoc]
-    _ = 𝟙 (V ⊗ X) := by
-        rw [h, Category.id_comp, ← MonoidalCategory.whiskerLeft_comp, e.hom_inv_id,
-          MonoidalCategory.whiskerLeft_id]
-
-/-- Triviality of the double braiding is symmetric in the two objects. -/
-theorem monodromy_eq_id_symm (V X : C) (h : monodromy V X = 𝟙 (V ⊗ X)) :
-    monodromy X V = 𝟙 (X ⊗ V) := by
-  have h1 := braiding_comp_monodromy V X
-  rw [h, Category.id_comp] at h1
-  calc monodromy X V = (β_ V X).inv ≫ (β_ V X).hom ≫ monodromy X V := by simp
-    _ = 𝟙 (X ⊗ V) := by rw [h1, Iso.inv_hom_id]
-
-end braided
 
 section cyclic
 
@@ -154,7 +124,7 @@ theorem encircle_eq_smul_of_monodromy_eq_id
     (hcyc : ∀ (A B : C) (f : A ⟶ B) (g : B ⟶ A), tr A (f ≫ g) = tr B (g ≫ f))
     (hptr : ∀ (V : C) (h : V ⊗ X ⟶ V ⊗ X), tr (V ⊗ X) h = tr V (rightPartialTrace X X' h))
     (hunit : ∀ g : 𝟙_ C ⟶ 𝟙_ C, g = tr (𝟙_ C) g • 𝟙 (𝟙_ C)) (V : C)
-    (h : monodromy V X = 𝟙 (V ⊗ X)) : encircle X X' V = tr X (𝟙 X) • 𝟙 V := by
+    (h : CatLib.Centralizes V X) : encircle X X' V = tr X (𝟙 X) • 𝟙 V := by
   rw [encircle, h, rightPartialTrace_id_eq_smul tr X X' hcyc hptr hunit]
 
 /-- If the double braiding of `V` and `X` is trivial, its trace is the product of the traces of
@@ -163,8 +133,8 @@ theorem trace_monodromy_of_monodromy_eq_id
     (hcyc : ∀ (A B : C) (f : A ⟶ B) (g : B ⟶ A), tr A (f ≫ g) = tr B (g ≫ f))
     (hptr : ∀ (V : C) (h : V ⊗ X ⟶ V ⊗ X), tr (V ⊗ X) h = tr V (rightPartialTrace X X' h))
     (hunit : ∀ g : 𝟙_ C ⟶ 𝟙_ C, g = tr (𝟙_ C) g • 𝟙 (𝟙_ C)) (V : C)
-    (h : monodromy V X = 𝟙 (V ⊗ X)) :
-    tr (V ⊗ X) (monodromy V X) = tr V (𝟙 V) * tr X (𝟙 X) := by
+    (h : CatLib.Centralizes V X) :
+    tr (V ⊗ X) (CatLib.doubleBraiding V X).hom = tr V (𝟙 V) * tr X (𝟙 X) := by
   rw [hptr, ← encircle, encircle_eq_smul_of_monodromy_eq_id tr X X' hcyc hptr hunit V h, map_smul,
     smul_eq_mul, mul_comm]
 
@@ -177,7 +147,7 @@ omit [Preadditive C] in
 theorem trace_monodromy_symm [Preadditive C] [Linear k C]
     (tr : ∀ A : C, (A ⟶ A) →ₗ[k] k)
     (hcyc : ∀ (A B : C) (f : A ⟶ B) (g : B ⟶ A), tr A (f ≫ g) = tr B (g ≫ f)) (V W : C) :
-    tr (V ⊗ W) (monodromy V W) = tr (W ⊗ V) (monodromy W V) :=
+    tr (V ⊗ W) (CatLib.doubleBraiding V W).hom = tr (W ⊗ V) (CatLib.doubleBraiding W V).hom :=
   hcyc _ _ (β_ V W).hom (β_ W V).hom
 
 variable (Y Y' : C) [ExactPairing Y Y'] [ExactPairing Y' Y]
@@ -189,19 +159,19 @@ theorem trace_monodromy_tensor
     (hptrX : ∀ (V : C) (h : V ⊗ X ⟶ V ⊗ X), tr (V ⊗ X) h = tr V (rightPartialTrace X X' h))
     (hptrY : ∀ (V : C) (h : V ⊗ Y ⟶ V ⊗ Y), tr (V ⊗ Y) h = tr V (rightPartialTrace Y Y' h))
     (V : C) :
-    tr (V ⊗ (X ⊗ Y)) (monodromy V (X ⊗ Y)) = tr V (encircle Y Y' V ≫ encircle X X' V) := by
+    tr (V ⊗ (X ⊗ Y)) (CatLib.doubleBraiding V (X ⊗ Y)).hom = tr V (encircle Y Y' V ≫ encircle X X' V) := by
   rw [← encircle_tensor, encircle, rightPartialTrace_tensor, ← hptrX, ← hptrY]
   exact (trace_conj tr hcyc (α_ V X Y) _).symm
 
 /-- **Characters from the double braiding.**  If every endomorphism of `V` is a scalar, then
-`tr (monodromy V X) * tr (monodromy V Y) = tr (𝟙 V) * tr (monodromy V (X ⊗ Y))`. -/
+`tr (CatLib.doubleBraiding V X).hom * tr (CatLib.doubleBraiding V Y).hom = tr (𝟙 V) * tr (CatLib.doubleBraiding V (X ⊗ Y)).hom`. -/
 theorem trace_monodromy_mul
     (hcyc : ∀ (A B : C) (f : A ⟶ B) (g : B ⟶ A), tr A (f ≫ g) = tr B (g ≫ f))
     (hptrX : ∀ (V : C) (h : V ⊗ X ⟶ V ⊗ X), tr (V ⊗ X) h = tr V (rightPartialTrace X X' h))
     (hptrY : ∀ (V : C) (h : V ⊗ Y ⟶ V ⊗ Y), tr (V ⊗ Y) h = tr V (rightPartialTrace Y Y' h))
     (V : C) (hV : ∀ f : V ⟶ V, ∃ c : k, f = c • 𝟙 V) :
-    tr (V ⊗ X) (monodromy V X) * tr (V ⊗ Y) (monodromy V Y) =
-      tr V (𝟙 V) * tr (V ⊗ (X ⊗ Y)) (monodromy V (X ⊗ Y)) := by
+    tr (V ⊗ X) (CatLib.doubleBraiding V X).hom * tr (V ⊗ Y) (CatLib.doubleBraiding V Y).hom =
+      tr V (𝟙 V) * tr (V ⊗ (X ⊗ Y)) (CatLib.doubleBraiding V (X ⊗ Y)).hom := by
   obtain ⟨a, ha⟩ := hV (encircle X X' V)
   obtain ⟨b, hb⟩ := hV (encircle Y Y' V)
   rw [trace_monodromy_tensor tr X X' Y Y' hcyc hptrX hptrY, hptrX, hptrY, ← encircle, ← encircle,

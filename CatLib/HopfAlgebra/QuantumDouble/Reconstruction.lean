@@ -5,7 +5,7 @@ Created: 2026-12-11 23:10:22 +08:00
 -/
 module
 
-public import CatLib.HopfAlgebra.FiniteAntipode
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 public import CatLib.HopfAlgebra.FiniteModuleRep.TensorCategory
 public import CatLib.TensorCategory.Center.Finite
 public import CatLib.TensorCategory.Reconstruction.HopfAlgebra
@@ -40,8 +40,7 @@ abbrev reconstructed := End (fiber k H)
 variable [fd : FiniteDimensional k H]
 include fd
 
-local instance repRigid : RigidCategory (FiniteModuleRep k H) :=
-  FiniteModuleRep.rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 
 local instance centerRigid : RigidCategory (Center (FiniteModuleRep k H)) :=
   FusionCenter.centerRigid

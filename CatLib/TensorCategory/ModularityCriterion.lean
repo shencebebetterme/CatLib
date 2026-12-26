@@ -135,7 +135,7 @@ theorem isModular_iff_premodularDim_ne_zero_and_hasTrivialMugerCenter (θ : 𝟭
     exact (endScalar_smul_id_eq hunitEnd _).symm
   have hhaar : ∀ (w : SimpleClass C) (U : C),
       (∑ i, tr (X i) (𝟙 (X i)) • Pivotal.encircle (X i) (X' i) (X w)) ▷ U ≫
-          Pivotal.monodromy (X w) U =
+          (CatLib.doubleBraiding (X w) U).hom =
         (∑ i, tr (X i) (𝟙 (X i)) • Pivotal.encircle (X i) (X' i) (X w)) ▷ U := fun w U =>
     Pivotal.sum_encircle_whiskerRight_comp_monodromy_of_decomposition X X'
       (fun i => tr (X i) (𝟙 (X i))) hsph SimpleClass.homOrthogonal_out
@@ -146,7 +146,7 @@ theorem isModular_iff_premodularDim_ne_zero_and_hasTrivialMugerCenter (θ : 𝟭
     SimpleClass.homOrthogonal_out (fun a => hsplit' a.rep inferInstance)
     SimpleClass.id_out_ne_zero (fun y z => nonempty_decomposition_out k _) one e1 dual
     (fun a => ⟨(hdual a).some.symm⟩) hhaar
-  have hS : sMatrix k θ = Matrix.of fun i j => tr (X i ⊗ X j) (Pivotal.monodromy (X i) (X j)) :=
+  have hS : sMatrix k θ = Matrix.of fun i j => tr (X i ⊗ X j) (CatLib.doubleBraiding (X i) (X j)).hom :=
     rfl
   have hmod : IsModular k θ ↔ IsUnit (sMatrix k θ).det := by
     rw [isUnit_iff_ne_zero, ← Matrix.nondegenerate_iff_det_ne_zero]
@@ -154,7 +154,7 @@ theorem isModular_iff_premodularDim_ne_zero_and_hasTrivialMugerCenter (θ : 𝟭
   have hdim : premodularDim k θ = ∑ i, tr (X i) (𝟙 (X i)) ^ 2 :=
     (ite_eq_left ⟨hF, hθ⟩).trans (finsum_eq_sum_of_fintype _)
   have hZ : HasTrivialMugerCenter C ↔
-      ∀ w, (∀ U : C, Pivotal.monodromy (X w) U = 𝟙 (X w ⊗ U)) → w = one := by
+      ∀ w, (∀ U : C, (CatLib.doubleBraiding (X w) U).hom = 𝟙 (X w ⊗ U)) → w = one := by
     rw [hasTrivialMugerCenter_iff_forall_simple k]
     constructor
     · intro h w hw

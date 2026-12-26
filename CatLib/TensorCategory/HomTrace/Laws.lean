@@ -194,11 +194,11 @@ theorem trace_encircle_comp_eq_sum_trace_rightComp
     (hptr : ∀ (V : C) (h : V ⊗ Y ⟶ V ⊗ Y), tr (V ⊗ Y) h = tr V (rightPartialTrace Y Y' h))
     (h : Z ⟶ Z) :
     tr Z (encircle Y Y' Z ≫ h) =
-      ∑ c, tr (X c ⊗ Y) (monodromy (X c) Y) *
+      ∑ c, tr (X c ⊗ Y) (CatLib.doubleBraiding (X c) Y).hom *
         LinearMap.trace k (X c ⟶ Z) (Linear.rightComp k (X c) h) := by
   rw [D.trace_comp_eq_sum_trace_rightComp o hs hX tr hcyc (encircle Y Y')
     (fun A B f => encircle_naturality Y Y' f) h]
-  exact Finset.sum_congr rfl fun c _ => by rw [hptr (X c) (monodromy (X c) Y), encircle]
+  exact Finset.sum_congr rfl fun c _ => by rw [hptr (X c) (CatLib.doubleBraiding (X c) Y).hom, encircle]
 
 end Pivotal
 

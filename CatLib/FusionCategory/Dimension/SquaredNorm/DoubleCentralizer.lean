@@ -33,7 +33,7 @@ theorem mul_coeff_encircle_comm (i j : I) :
     d i * endScalar k (Pivotal.encircle (X j) (Y j) (X i)) =
       d j * endScalar k (Pivotal.encircle (X i) (Y i) (X j)) := by
   have htr : ∀ a b : I,
-      Pivotal.rightTrace (X a ⊗ X b) (Y b ⊗ Y a) (Pivotal.monodromy (X a) (X b)) =
+      Pivotal.rightTrace (X a ⊗ X b) (Y b ⊗ Y a) (CatLib.doubleBraiding (X a) (X b)).hom =
         (d a * endScalar k (Pivotal.encircle (X b) (Y b) (X a))) • 𝟙 (𝟙_ C) := by
     intro a b
     rw [Pivotal.rightTrace_monodromy]
@@ -80,7 +80,7 @@ theorem sum_mul_coeff_encircle (K : Finset I) (hone : one ∈ K) (hKdual : ∀ i
     rw [hsum] at hkill
     by_contra hne
     refine hu (smul_right_injective _ hne ?_)
-    simpa [CatLib.Centralizes, doubleBraiding, Pivotal.monodromy] using hkill
+    simpa using hkill
 
 include e1 hdual in
 /-- For closed sets `K` and `L` of members of a braided normalised frame, with `M = L ∩ K'` and

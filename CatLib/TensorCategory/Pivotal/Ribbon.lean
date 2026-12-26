@@ -96,7 +96,7 @@ theorem matesAgree_twistedPairing_tensor {θ : 𝟭 C ≅ 𝟭 C} (hθ : IsTwist
       (@ExactPairing.tensor C _ _ Yᘁ Xᘁ Y X (twistedPairing θ Y) (twistedPairing θ X))
       (𝟙 (X ⊗ Y)) :=
   Pivotal.matesAgree_twistedSwap_tensor X Xᘁ Y Yᘁ (X ⊗ Y)ᘁ (θ.app X) (θ.app Y) (θ.app (X ⊗ Y))
-    (by simpa [Pivotal.monodromy, doubleBraiding] using hθ X Y)
+    (by exact hθ X Y)
 
 /-- For a twist `θ`, the trace on `V ⊗ X` computed with the chosen dual of `V ⊗ X` is the
 trace computed with the tensor pairings on `Xᘁ ⊗ Vᘁ`. -/

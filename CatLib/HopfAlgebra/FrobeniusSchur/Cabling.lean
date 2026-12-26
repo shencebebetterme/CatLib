@@ -31,7 +31,7 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 /-- The endomorphism `θ_V` of the second factor of `A ⊗ V` followed by the double braiding of
 `A` and `V`. -/
 def twistedMonodromy (θ : 𝟭 C ≅ 𝟭 C) (A V : C) : End (A ⊗ V) :=
-  End.of <| A ◁ θ.hom.app V ≫ Pivotal.monodromy A V
+  End.of <| A ◁ θ.hom.app V ≫ (CatLib.doubleBraiding A V).hom
 
 /-- For a twist `θ`, the twisted double braiding of `A` and `V` is `θ_{A ⊗ V}` followed by the
 inverse of `θ_A` on the first factor. -/
@@ -40,11 +40,10 @@ theorem twistedMonodromy_eq {θ : 𝟭 C ≅ 𝟭 C} (hθ : IsTwist θ) (A V : C
   have h2 : (θ.hom.app A ⊗ₘ θ.hom.app V) ≫ θ.inv.app A ▷ V = A ◁ θ.hom.app V := by
     simp [tensorHom_def', ← comp_whiskerRight]
   calc
-    (twistedMonodromy θ A V).asHom = Pivotal.monodromy A V ≫ A ◁ θ.hom.app V :=
-      Pivotal.monodromy_naturality_right A (θ.hom.app V)
+    (twistedMonodromy θ A V).asHom = (CatLib.doubleBraiding A V).hom ≫ A ◁ θ.hom.app V :=
+      (CatLib.doubleBraiding_naturality_right A (θ.hom.app V)).symm
     _ = _ := by
       rw [hθ A V, Category.assoc, h2]
-      rfl
 
 variable [RightRigidCategory C]
 

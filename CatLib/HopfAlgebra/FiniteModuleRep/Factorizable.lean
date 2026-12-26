@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-25 07:13:25 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.FiniteModuleRep.IntegralCharacter
 public import CatLib.HopfAlgebra.FiniteModuleRep.Transparent
@@ -35,7 +36,7 @@ local notation "χ" => distinguishedCharacter k H
 Surjectivity of the first contraction of `R₂₁ R` detects the counit on
 that character. The field is arbitrary. -/
 theorem distinguishedCharacter_of_factorizable (hq : q.IsFactorizable) : (χ) = (ε₀) := by
-  let := rigidCategory (finite_antipode_bijective k H)
+  let := CatLib.FiniteModuleRep.finiteRigid (k := k) (H := H)
   let := finiteTensorCategory (finite_antipode_bijective k H)
   let := braidedCategory q
   have h := (Radford.distinguished_centralizes k (distinguished_ofCharacter k H) (L)).symm

@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-24 00:43:41 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.Skew.FreeOrbit
 public import Mathlib.GroupTheory.Perm.Sign
@@ -106,7 +107,7 @@ theorem dimension : Module.finrank k (H) = 48 := by
 in the right center, even for a simple module over a semisimple Hopf algebra. -/
 theorem counterexample [CharZero k] [IsAlgClosed k] :
     let := semisimple k (F := F) (G := G)
-    let := rigidCategory (finite_antipode_bijective k (H))
+    let := finiteRigid (k := k) («H» := H)
     let X := orbit k (F := F) p
     let A := shiftAlgebra k (F := F) p
     IsSemisimpleRing (H) ∧ Module.finrank k (H) = 48 ∧

@@ -44,16 +44,35 @@ theorem braiding_comp_naturality_left {X X' : C} (f : X ⟶ X') (Y : C) :
   simpa only [doubleBraiding, Iso.trans_hom, Category.assoc] using
     doubleBraiding_naturality_left f Y
 
-/-- If `X₁` centralizes `Y`, the double braiding of `X₁ ⊗ X₂` with `Y` is the double braiding
-of `X₂` with `Y`, whiskered by `X₁` and conjugated by the associator. -/
-theorem Centralizes.doubleBraiding_tensor_left {X₁ X₂ Y : C} (h₁ : Centralizes X₁ Y) :
-    (β_ (X₁ ⊗ X₂) Y).hom ≫ (β_ Y (X₁ ⊗ X₂)).hom =
-      (α_ X₁ X₂ Y).hom ≫ X₁ ◁ ((β_ X₂ Y).hom ≫ (β_ Y X₂).hom) ≫ (α_ X₁ X₂ Y).inv := by
-  change (β_ X₁ Y).hom ≫ (β_ Y X₁).hom = 𝟙 _ at h₁
-  rw [braiding_tensor_left_hom, braiding_tensor_right_hom]
-  simp only [Category.assoc, Iso.hom_inv_id_assoc]
-  rw [← comp_whiskerRight_assoc, h₁]
-  simp
+/-- The double braiding with a tensor product, by the hexagon identities. -/
+theorem doubleBraiding_tensor_right_hom (V X Y : C) :
+    (α_ V X Y).hom ≫ (doubleBraiding V (X ⊗ Y)).hom ≫ (α_ V X Y).inv =
+      (β_ V X).hom ▷ Y ≫ ((α_ X V Y).hom ≫ X ◁ (doubleBraiding V Y).hom ≫ (α_ X V Y).inv) ≫
+        (β_ X V).hom ▷ Y := by
+  simp [doubleBraiding]
+
+/-- The double braiding of a tensor product `Y ⊗ Z` with `X`, by the hexagon identities. -/
+theorem doubleBraiding_tensor_left_hom (Y Z X : C) :
+    (α_ Y Z X).inv ≫ (doubleBraiding (Y ⊗ Z) X).hom ≫ (α_ Y Z X).hom =
+      Y ◁ (β_ Z X).hom ≫ ((α_ Y X Z).inv ≫ (doubleBraiding Y X).hom ▷ Z ≫ (α_ Y X Z).hom) ≫
+        Y ◁ (β_ X Z).hom := by
+  simp [doubleBraiding]
+
+/-- Conjugating the double braiding on `V ⊗ X` by the braiding gives the double braiding on
+`X ⊗ V`. -/
+theorem braiding_comp_doubleBraiding (V X : C) :
+    (β_ V X).hom ≫ (doubleBraiding X V).hom = (doubleBraiding V X).hom ≫ (β_ V X).hom := by
+  simp [doubleBraiding]
+
+/-- A transparent first factor drops out of the double braiding. -/
+theorem Centralizes.doubleBraiding_tensor_left {X₁ X₂ Y : C} (h : Centralizes X₁ Y) :
+    (doubleBraiding (X₁ ⊗ X₂) Y).hom =
+      (α_ X₁ X₂ Y).hom ≫ X₁ ◁ (doubleBraiding X₂ Y).hom ≫ (α_ X₁ X₂ Y).inv := by
+  apply (cancel_epi (α_ X₁ X₂ Y).inv).mp
+  apply (cancel_mono (α_ X₁ X₂ Y).hom).mp
+  rw [Category.assoc, doubleBraiding_tensor_left_hom]
+  rw [show (doubleBraiding X₁ Y).hom = 𝟙 _ from h]
+  simp [doubleBraiding]
 
 /-- Centralizing is a symmetric relation, as an equivalence. -/
 theorem centralize_comm {X Y : C} : Centralizes X Y ↔ Centralizes Y X :=

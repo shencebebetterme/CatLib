@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 02:58:17 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.FiniteModuleRep.SemisimpleBlocks
 public import CatLib.HopfAlgebra.IntegralPairingBaseChange
@@ -31,7 +32,7 @@ local notation "I" => SimpleClass (FiniteModuleRep k H)
 
 section Split
 variable [IsAlgClosed k]
-local instance : RigidCategory C := rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 local instance : FusionCategory k C := semisimpleFusion k H
 
 /-- Example 7.21.4: the ordinary trace of the square of the antipode is

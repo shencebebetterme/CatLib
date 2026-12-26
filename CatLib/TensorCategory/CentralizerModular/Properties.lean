@@ -91,16 +91,16 @@ private theorem centralizer_aux (θ : 𝟭 C ≅ 𝟭 C) (hpre : IsPremodular k 
   let one : SimpleClass C := SimpleClass.of (𝟙_ C)
   obtain ⟨e1⟩ : Nonempty (X one ≅ 𝟙_ C) := SimpleClass.rep_iso (𝟙_ C)
   have hS : ∀ i j : SimpleClass C,
-      tr (X i ⊗ X j) (Pivotal.monodromy (X i) (X j)) = sMatrix k θ i j := fun i j => htr _ _
+      tr (X i ⊗ X j) (CatLib.doubleBraiding (X i) (X j)).hom = sMatrix k θ i j := fun i j => htr _ _
   have hSK : ∀ K : Finset (SimpleClass C),
-      (Matrix.of fun i j : K => tr (X i ⊗ X j) (Pivotal.monodromy (X i) (X j))) =
+      (Matrix.of fun i j : K => tr (X i ⊗ X j) (CatLib.doubleBraiding (X i) (X j)).hom) =
         Matrix.of fun a b : K => sMatrix k θ a b := fun K => by
     ext i j
     exact hS i j
   have hdet : IsModular k θ → IsUnit (Matrix.of fun i j =>
-      tr (X i ⊗ X j) (Pivotal.monodromy (X i) (X j))).det := by
+      tr (X i ⊗ X j) (CatLib.doubleBraiding (X i) (X j)).hom).det := by
     rintro ⟨-, _, hnd⟩
-    have h : (Matrix.of fun i j => tr (X i ⊗ X j) (Pivotal.monodromy (X i) (X j))) =
+    have h : (Matrix.of fun i j => tr (X i ⊗ X j) (CatLib.doubleBraiding (X i) (X j)).hom) =
         sMatrix k θ := by
       ext i j
       exact hS i j
@@ -121,18 +121,18 @@ private theorem centralizer_aux (θ : 𝟭 C ≅ 𝟭 C) (hpre : IsPremodular k 
     obtain ⟨Dec⟩ := nonempty_decomposition_out k (y.rep ⊗ z.rep)
     exact ⟨Dec, fun j => (hK _).mpr (D.prop_of_retract ⟨Dec.ι j, Dec.π j, Dec.ι_π j⟩
       (D.prop_tensor ((hK y).mp hy) ((hK z).mp hz)))⟩
-  have hK' : ∀ w, w ∈ K' ↔ ∀ i ∈ K, Pivotal.monodromy (X w) (X i) = 𝟙 (X w ⊗ X i) := by
+  have hK' : ∀ w, w ∈ K' ↔ ∀ i ∈ K, (CatLib.doubleBraiding (X w) (X i)).hom = 𝟙 (X w ⊗ X i) := by
     intro w
     rw [hK'0, centralizer_iff_forall_simpleClass k]
     exact ⟨fun h i hi => h i ((hK i).mp hi), fun h i hi => h i ((hK i).mpr hi)⟩
-  have hK'' : ∀ w, w ∈ K'' ↔ ∀ i ∈ K', Pivotal.monodromy (X w) (X i) = 𝟙 (X w ⊗ X i) := by
+  have hK'' : ∀ w, w ∈ K'' ↔ ∀ i ∈ K', (CatLib.doubleBraiding (X w) (X i)).hom = 𝟙 (X w ⊗ X i) := by
     intro w
     rw [hK''0, centralizer_iff_forall_simpleClass k]
     exact ⟨fun h i hi => h i ((hK'0 i).mp hi), fun h i hi => h i ((hK'0 i).mpr hi)⟩
   have hdec : ∀ y z, Nonempty (Decomposition X (X y ⊗ X z)) := fun y z =>
     nonempty_decomposition_out k _
   have hKdet : IsModularSubcategory k θ D → IsUnit (Matrix.of fun i j : K =>
-      tr (X i ⊗ X j) (Pivotal.monodromy (X i) (X j))).det := fun hm => by
+      tr (X i ⊗ X j) (CatLib.doubleBraiding (X i) (X j)).hom).det := fun hm => by
     rw [hSK]
     exact (isModularSubcategory_iff_isUnit_det k θ D hD hpre K hK).mp hm
   refine ⟨fun hm a ha ha' => ?_, fun hC a ha => ?_, fun hC hm => ?_⟩

@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-24 01:24:19 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.Indicators.Adjoint
 public import CatLib.HopfAlgebra.Indicators.InvariantWords
@@ -40,8 +41,7 @@ theorem fixed_iff (x : H) :
 
 variable [FiniteDimensional k H]
 local notation "C" => FiniteModuleRep k H
-local instance : RigidCategory (FiniteModuleRep k H) :=
-  FiniteModuleRep.rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 
 variable {I : FiniteModuleRep k H ⥤ Center (FiniteModuleRep k H)} (a : Center.forget _ ⊣ I)
 local notation "Z" => I.obj (𝟙_ (C))

@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-23 15:46:35 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Basic
 public import CatLib.HopfAlgebra.FiniteModuleRep.SemisimpleBlocks
@@ -23,7 +24,7 @@ set_option maxHeartbeats 700000
 variable {k H : Type*} [Field k] [IsAlgClosed k] [Ring H] [HopfAlgebra k H]
     [FiniteDimensional k H] [IsSemisimpleRing H]
 local notation "C" => FiniteModuleRep k H
-local instance : RigidCategory (C) := rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 attribute [local instance] semisimpleFusion
 variable (S : ClosedSimpleClasses k (FiniteModuleRep k H))
 local notation "p" => simpleSupportProjector k S.mem

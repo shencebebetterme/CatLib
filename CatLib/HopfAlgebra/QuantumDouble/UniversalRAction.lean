@@ -30,7 +30,7 @@ variable (k H : Type u) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional 
 local notation "B" => reconstructed k H
 local notation "F" => fiber k H
 local notation "C" => Center (FiniteModuleRep k H)
-attribute [local instance] repRigid centerRigid repFiniteTensor centerFiniteTensor
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid centerRigid repFiniteTensor centerFiniteTensor
 
 /-- The canonical unit in the tensor square of the reconstructed double. -/
 def universalR : ((B) ⊗[k] (B))ˣ := canonicalImage k H (ofAlgebra k H) (ofDual k H)

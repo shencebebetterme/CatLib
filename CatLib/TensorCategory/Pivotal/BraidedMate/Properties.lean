@@ -28,8 +28,8 @@ variable [BraidedCategory C]
 /-- The mate of the double braiding of `X` and `Y`, with respect to the tensor pairing, is the
 double braiding of the duals `Y'` and `X'`. -/
 theorem rightMate_monodromy (X X' Y Y' : C) [ExactPairing X X'] [ExactPairing Y Y'] :
-    rightMate (X ⊗ Y) (Y' ⊗ X') (X ⊗ Y) (Y' ⊗ X') (monodromy X Y) = monodromy Y' X' := by
-  dsimp only [monodromy]
+    rightMate (X ⊗ Y) (Y' ⊗ X') (X ⊗ Y) (Y' ⊗ X') (CatLib.doubleBraiding X Y).hom = (CatLib.doubleBraiding Y' X').hom := by
+  dsimp only [CatLib.doubleBraiding, Iso.trans_hom]
   rw [CenterInduction.rightMate_comp (Y' := X' ⊗ Y'),
     rightMate_braiding X X' Y Y', rightMate_braiding Y Y' X X']
 

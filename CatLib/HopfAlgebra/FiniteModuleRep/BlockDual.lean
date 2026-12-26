@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-25 07:19:10 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.FiniteModuleRep.BlockProjector
 
@@ -61,7 +62,7 @@ theorem dual_principal (c : IsRelativeCover (U) (r.i ≫ E))
     (ht : e.hom.hom.hom (ε₁) ∈ leftIntegrals (ε₀))
     (nz : e.hom.hom.hom (ε₁) ≠ (0 : H)) :
     IsRelativeCover (U) ((s₀).i ≫ E) := by
-  let := rigidCategory (finite_antipode_bijective k (B))
+  let := CatLib.FiniteModuleRep.finiteRigid (k := k) (H := B)
   refine (block_cover_iff k H (s₀)).mpr
     ⟨indecomposable_rightDual ((block_cover_iff k H r).mp c).1, ?_⟩
   have fix : endMap k H ((s₀).r ≫ (s₀).i) (e.hom.hom.hom (ε₁)) = e.hom.hom.hom (ε₁) := by

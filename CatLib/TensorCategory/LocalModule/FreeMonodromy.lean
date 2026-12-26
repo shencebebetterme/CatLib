@@ -85,7 +85,7 @@ theorem freeGen_tensorπ_doubleBraiding {V : P} (hV : Centralizes V A) (N : Loca
       (β_ N.X (free A V hV).X).hom ≫ tensorπ (free A V hV) N := tensorπ_braiding _ _
   have e3 : freeGen V hV ▷ N.X ≫ (β_ (free A V hV).X N.X).hom ≫ (β_ N.X (free A V hV).X).hom =
       ((β_ V N.X).hom ≫ (β_ N.X V).hom) ≫ freeGen V hV ▷ N.X :=
-    Pivotal.monodromy_naturality_left (freeGen V hV) N.X
+    CatLib.doubleBraiding_naturality_left (freeGen V hV) N.X
   calc (freeGen V hV ▷ N.X ≫ tensorπ (free A V hV) N) ≫
         ((β_ (free A V hV) N).hom ≫ (β_ N (free A V hV)).hom).1
       = freeGen V hV ▷ N.X ≫ (tensorπ (free A V hV) N ≫ (β_ (free A V hV) N).hom.1) ≫
@@ -107,14 +107,14 @@ double braiding of `V` with `Y ⊗ A` is the scalar `c`. -/
 theorem doubleBraiding_tensor_eq_smul {V Y : P} (hV : Centralizes V A) {c : k}
     (hY : (β_ V Y).hom ≫ (β_ Y V).hom = c • 𝟙 (V ⊗ Y)) :
     (β_ V (Y ⊗ A)).hom ≫ (β_ (Y ⊗ A) V).hom = c • 𝟙 (V ⊗ (Y ⊗ A)) := by
-  have h := Pivotal.monodromy_tensor V Y A
-  have hA : Pivotal.monodromy V A = 𝟙 (V ⊗ A) := hV
+  have h := CatLib.doubleBraiding_tensor_right_hom V Y A
+  have hA : CatLib.Centralizes V A := hV
   rw [hA, MonoidalCategory.whiskerLeft_id, Category.id_comp, Iso.hom_inv_id, Category.id_comp,
     ← comp_whiskerRight, hY, MonoidalLinear.smul_whiskerRight, id_whiskerRight] at h
-  have h2 : Pivotal.monodromy V (Y ⊗ A) =
-      (α_ V Y A).inv ≫ ((α_ V Y A).hom ≫ Pivotal.monodromy V (Y ⊗ A) ≫ (α_ V Y A).inv) ≫
+  have h2 : (CatLib.doubleBraiding V (Y ⊗ A)).hom =
+      (α_ V Y A).inv ≫ ((α_ V Y A).hom ≫ (CatLib.doubleBraiding V (Y ⊗ A)).hom ≫ (α_ V Y A).inv) ≫
         (α_ V Y A).hom := by simp
-  change Pivotal.monodromy V (Y ⊗ A) = _
+  change (CatLib.doubleBraiding V (Y ⊗ A)).hom = _
   rw [h2, h, Linear.smul_comp, Linear.comp_smul, Category.id_comp, Iso.inv_hom_id]
 
 /-- If `V` centralizes `A` and the double braiding of `V` with `Y` is the scalar `c`, then the
@@ -124,11 +124,11 @@ theorem doubleBraiding_gen_eq_smul {V Y : P} (hV : Centralizes V A) {c : k}
     (hY : (β_ V Y).hom ≫ (β_ Y V).hom = c • 𝟙 (V ⊗ Y)) (N₀ : LocalMod A) (v : Y ⟶ N₀.X)
     (hv : IsIso (v ▷ A ≫ N₀.act)) :
     (β_ V N₀.X).hom ≫ (β_ N₀.X V).hom = c • 𝟙 (V ⊗ N₀.X) := by
-  have h1 := Pivotal.monodromy_naturality_right V (v ▷ A ≫ N₀.act)
-  have h2 : Pivotal.monodromy V (Y ⊗ A) = c • 𝟙 (V ⊗ (Y ⊗ A)) :=
+  have h1 := (CatLib.doubleBraiding_naturality_right V (v ▷ A ≫ N₀.act)).symm
+  have h2 : (CatLib.doubleBraiding V (Y ⊗ A)).hom = c • 𝟙 (V ⊗ (Y ⊗ A)) :=
     doubleBraiding_tensor_eq_smul hV hY
   rw [h2, Linear.smul_comp, Category.id_comp] at h1
-  change Pivotal.monodromy V N₀.X = _
+  change (CatLib.doubleBraiding V N₀.X).hom = _
   rw [← cancel_epi (V ◁ (v ▷ A ≫ N₀.act)), h1, Linear.comp_smul, Category.comp_id]
 
 variable [IsCommMonObj A] [HasCoequalizers P]

@@ -26,7 +26,7 @@ open scoped RingTheory.LinearMap
 local notation "A" => ReverseDual k H
 open HopfDouble
 open scoped CatLib.FiniteVectorSpaces
-attribute [local instance] regularRigid finiteReverseDual
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid finiteReverseDual
 attribute [local instance] CatLib.Bar.monadAdditive CatLib.Bar.monadLinear
 
 variable {ι : Type*} [Fintype ι] (b : Module.Basis ι k H) (W : ModuleCat.{u} k)

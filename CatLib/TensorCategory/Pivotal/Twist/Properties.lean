@@ -30,17 +30,17 @@ double braiding and the evaluation compose to the inverse of `tX` followed by th
 evaluation. -/
 theorem whiskerRight_comp_monodromy_comp_evaluation (X X' : C) [ExactPairing X X']
     (tX : X ≅ X) (tX' : X' ⟶ X')
-    (h : monodromy X' X ≫ (tX' ⊗ₘ tX.hom) ≫ ε_ X X' = ε_ X X') :
-    tX' ▷ X ≫ monodromy X' X ≫ ε_ X X' = X' ◁ tX.inv ≫ ε_ X X' := by
-  have hcomm : monodromy X' X ≫ (tX' ⊗ₘ tX.hom) =
-      X' ◁ tX.hom ≫ tX' ▷ X ≫ monodromy X' X := by
-    rw [tensorHom_def', ← Category.assoc, ← monodromy_naturality_right, Category.assoc,
-      ← monodromy_naturality_left]
+    (h : (CatLib.doubleBraiding X' X).hom ≫ (tX' ⊗ₘ tX.hom) ≫ ε_ X X' = ε_ X X') :
+    tX' ▷ X ≫ (CatLib.doubleBraiding X' X).hom ≫ ε_ X X' = X' ◁ tX.inv ≫ ε_ X X' := by
+  have hcomm : (CatLib.doubleBraiding X' X).hom ≫ (tX' ⊗ₘ tX.hom) =
+      X' ◁ tX.hom ≫ tX' ▷ X ≫ (CatLib.doubleBraiding X' X).hom := by
+    rw [tensorHom_def', ← Category.assoc, CatLib.doubleBraiding_naturality_right, Category.assoc,
+      ← CatLib.doubleBraiding_naturality_left]
   rw [← Category.assoc, hcomm] at h
   calc
-    _ = X' ◁ (tX.inv ≫ tX.hom) ≫ tX' ▷ X ≫ monodromy X' X ≫ ε_ X X' := by
+    _ = X' ◁ (tX.inv ≫ tX.hom) ≫ tX' ▷ X ≫ (CatLib.doubleBraiding X' X).hom ≫ ε_ X X' := by
       simp
-    _ = X' ◁ tX.inv ≫ ((X' ◁ tX.hom ≫ tX' ▷ X ≫ monodromy X' X) ≫ ε_ X X') := by
+    _ = X' ◁ tX.inv ≫ ((X' ◁ tX.hom ≫ tX' ▷ X ≫ (CatLib.doubleBraiding X' X).hom) ≫ ε_ X X') := by
       simp
     _ = _ := by rw [h]
 

@@ -7,7 +7,7 @@ module
 
 public import CatLib.HopfAlgebra.FiniteModuleRep.CofreeAdjunction
 public import CatLib.HopfAlgebra.FiniteModuleRep.TensorCategory
-public import CatLib.HopfAlgebra.FiniteAntipode
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 public import CatLib.HopfAlgebra.QuantumDouble.GammaCoaction
 public import CatLib.TensorCategory.DavydovYetter.Adjunction
 
@@ -30,8 +30,7 @@ local notation "U" => forgetFinite k H
 local notation "L" => regular k H
 open Module QuantumDouble WithConv HopfAlgebra
 open scoped RingTheory.LinearMap
-local instance regularRigid : RigidCategory (FiniteModuleRep k H) :=
-  rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 local notation "a" => Sigma.snd (cofreeAdjunction k H)
 local notation "J" => 𝟙_ (RelativeCenter (forgetFinite k H))
 local notation "D" => Module.Dual k H

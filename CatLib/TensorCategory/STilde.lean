@@ -45,7 +45,7 @@ theorem sTildeOf_eq_leftTrace_encircle {X Y : C} (ψX : X ≅ ((Xᘁ : C)ᘁ : C
           (@Pivotal.rightTrace C _ _ Y (Yᘁ : C) _ (exactPairingCongrRight ψY) (𝟙 Y))) := by
   rw [Pivotal.leftTrace_exactPairingCongrRight, Pivotal.leftTrace_exactPairingCongrRight,
     Pivotal.rightTrace_exactPairingCongrRight, Category.comp_id, Category.id_comp]
-  unfold Pivotal.encircle Pivotal.monodromy
+  unfold Pivotal.encircle CatLib.doubleBraiding
   rw [Pivotal.rightPartialTrace_exactPairingCongrRight]
   rfl
 

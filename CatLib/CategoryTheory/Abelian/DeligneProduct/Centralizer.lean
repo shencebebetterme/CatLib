@@ -33,14 +33,14 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C] 
 /-- An object that centralizes every summand of a finite direct sum centralizes the sum. -/
 theorem Centralizes.of_decomposition {V Z : C} (D : Decomposition X Z)
     (h : ∀ j, Centralizes V (X (D.idx j))) : Centralizes V Z := by
-  change Pivotal.monodromy V Z = 𝟙 (V ⊗ Z)
-  calc Pivotal.monodromy V Z = ∑ j, (Pivotal.monodromy V Z ≫ V ◁ D.π j) ≫ V ◁ D.ι j := by
+  change CatLib.Centralizes V Z
+  calc (CatLib.doubleBraiding V Z).hom = ∑ j, ((CatLib.doubleBraiding V Z).hom ≫ V ◁ D.π j) ≫ V ◁ D.ι j := by
         simp only [Category.assoc, ← MonoidalCategory.whiskerLeft_comp]
         rw [← Preadditive.comp_sum, ← whiskerLeft_sum, D.total, MonoidalCategory.whiskerLeft_id,
           Category.comp_id]
     _ = ∑ j, V ◁ D.π j ≫ V ◁ D.ι j := Finset.sum_congr rfl fun j _ => by
-        rw [← Pivotal.monodromy_naturality_right,
-          show Pivotal.monodromy V (X (D.idx j)) = 𝟙 _ from h j, Category.comp_id]
+        rw [CatLib.doubleBraiding_naturality_right,
+          show (CatLib.doubleBraiding V (X (D.idx j))).hom = 𝟙 _ from h j, Category.comp_id]
     _ = 𝟙 (V ⊗ Z) := by
         simp only [← MonoidalCategory.whiskerLeft_comp]
         rw [← whiskerLeft_sum, D.total, MonoidalCategory.whiskerLeft_id]
@@ -104,7 +104,7 @@ theorem IsThickMonoidal.finset_simpleClass [AdmitsFusion k C]
     one ∈ Kf ∧ (∀ i ∈ Kf, dual i ∈ Kf) ∧
       (∀ y ∈ Kf, ∀ z ∈ Kf, ∃ D : Decomposition (fun a : SimpleClass C => a.rep) (y.rep ⊗ z.rep),
         ∀ j, D.idx j ∈ Kf) ∧
-      ∀ W : C, (∀ i ∈ Kf, Pivotal.monodromy W i.rep = 𝟙 (W ⊗ i.rep)) → braidedCentralizer K W := by
+      ∀ W : C, (∀ i ∈ Kf, CatLib.Centralizes W i.rep) → braidedCentralizer K W := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
   have hdec : ∀ Z : C, Nonempty (Decomposition (fun a : SimpleClass C => a.rep) Z) := fun Z =>
@@ -175,9 +175,9 @@ theorem isDeligneProduct_tensor_centralizer_of_encircle [AdmitsFusion k C]
     exact ⟨y.rep, w.rep, (hKf y).mp hy, hcent _ hw, he⟩
   · -- the classes of the simple objects of the braidedCentralizer of `K`
     let K'f : Finset (SimpleClass C) := Finset.univ.filter fun w =>
-      ∀ i ∈ Kf, Pivotal.monodromy w.rep i.rep = 𝟙 (w.rep ⊗ i.rep)
+      ∀ i ∈ Kf, CatLib.Centralizes w.rep i.rep
     have hK'f : ∀ w, w ∈ K'f ↔
-        ∀ i ∈ Kf, Pivotal.monodromy w.rep i.rep = 𝟙 (w.rep ⊗ i.rep) := fun w => by simp [K'f]
+        ∀ i ∈ Kf, CatLib.Centralizes w.rep i.rep := fun w => by simp [K'f]
     have hK'f' : ∀ a, a ∈ K'f ↔ braidedCentralizer K a.rep := fun a =>
       ⟨fun h => hcent _ ((hK'f a).mp h), fun h => (hK'f a).mpr fun i hi => h _ ((hKf i).mp hi)⟩
     obtain ⟨e, he⟩ := Pivotal.exists_equiv_prod_of_forall_eq_one

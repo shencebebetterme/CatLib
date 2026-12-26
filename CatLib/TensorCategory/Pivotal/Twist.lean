@@ -92,28 +92,28 @@ def swapEvaluationTensor (X X' Y Y' : C) [ExactPairing X X'] [ExactPairing Y Y']
 swapped evaluations by the double braiding. -/
 theorem monodromy_comp_braiding_comp_tensor_evaluation (X X' Y Y' : C) [ExactPairing X X']
     [ExactPairing Y Y'] :
-    monodromy X Y ▷ (Y' ⊗ X') ≫ (β_ (X ⊗ Y) (Y' ⊗ X')).hom ≫ ε_ (X ⊗ Y) (Y' ⊗ X') =
+    (CatLib.doubleBraiding X Y).hom ▷ (Y' ⊗ X') ≫ (β_ (X ⊗ Y) (Y' ⊗ X')).hom ≫ ε_ (X ⊗ Y) (Y' ⊗ X') =
       swapEvaluationTensor X X' Y Y' := by
   have h1 := braiding_tensor_comp_evaluation X X' Y
   have h2 := braiding_tensor_comp_evaluation Y Y' X
   rw [ExactPairing.tensor_evaluation, braiding_tensor_right_hom]
   dsimp only [swapEvaluationTensor]
   calc
-    _ = 𝟙 _ ⊗≫ monodromy X Y ▷ Y' ▷ X' ⊗≫ (β_ (X ⊗ Y) Y').hom ▷ X' ⊗≫
+    _ = 𝟙 _ ⊗≫ (CatLib.doubleBraiding X Y).hom ▷ Y' ▷ X' ⊗≫ (β_ (X ⊗ Y) Y').hom ▷ X' ⊗≫
           Y' ◁ ((β_ (X ⊗ Y) X').hom ≫ (α_ X' X Y).inv ≫ ε_ X X' ▷ Y ≫ (λ_ Y).hom) ⊗≫
           ε_ Y Y' := by
       monoidal
-    _ = 𝟙 _ ⊗≫ monodromy X Y ▷ Y' ▷ X' ⊗≫ ((β_ (X ⊗ Y) Y').hom ≫ Y' ◁ (β_ Y X).inv) ▷ X' ⊗≫
+    _ = 𝟙 _ ⊗≫ (CatLib.doubleBraiding X Y).hom ▷ Y' ▷ X' ⊗≫ ((β_ (X ⊗ Y) Y').hom ≫ Y' ◁ (β_ Y X).inv) ▷ X' ⊗≫
           (Y' ⊗ Y) ◁ swapEvaluation X X' ⊗≫ ε_ Y Y' := by
       rw [h1]; monoidal
-    _ = 𝟙 _ ⊗≫ (monodromy X Y ≫ (β_ Y X).inv) ▷ Y' ▷ X' ⊗≫ (β_ (Y ⊗ X) Y').hom ▷ X' ⊗≫
+    _ = 𝟙 _ ⊗≫ ((CatLib.doubleBraiding X Y).hom ≫ (β_ Y X).inv) ▷ Y' ▷ X' ⊗≫ (β_ (Y ⊗ X) Y').hom ▷ X' ⊗≫
           ((Y' ⊗ Y) ◁ swapEvaluation X X' ≫ ε_ Y Y' ▷ 𝟙_ C) ⊗≫ 𝟙 _ := by
       rw [← braiding_naturality_left]; monoidal
     _ = 𝟙 _ ⊗≫ (β_ X Y).hom ▷ Y' ▷ X' ⊗≫
           ((β_ (Y ⊗ X) Y').hom ≫ (α_ Y' Y X).inv ≫ ε_ Y Y' ▷ X ≫ (λ_ X).hom) ▷ X' ⊗≫
           swapEvaluation X X' := by
       rw [whisker_exchange]
-      simp only [monodromy, Category.assoc, Iso.hom_inv_id, Category.comp_id]
+      simp only [CatLib.doubleBraiding, Iso.trans_hom, Category.assoc, Iso.hom_inv_id, Category.comp_id]
       monoidal
     _ = 𝟙 _ ⊗≫ ((β_ X Y).hom ≫ (β_ X Y).inv) ▷ Y' ▷ X' ⊗≫ X ◁ swapEvaluation Y Y' ▷ X' ⊗≫
           swapEvaluation X X' := by
@@ -166,16 +166,16 @@ swapped pairings of `Y` and of `X` give the same identification of `Y' ⊗ X'` w
 original pairings do: the two mates of the identity of `X ⊗ Y` agree. -/
 theorem matesAgree_twistedSwap_tensor (X X' Y Y' Z : C) [ExactPairing X X'] [ExactPairing Y Y']
     [ExactPairing (X ⊗ Y) Z] (tX : X ≅ X) (tY : Y ≅ Y) (tXY : X ⊗ Y ≅ X ⊗ Y)
-    (h : tXY.hom = monodromy X Y ≫ (tX.hom ⊗ₘ tY.hom)) :
+    (h : tXY.hom = (CatLib.doubleBraiding X Y).hom ≫ (tX.hom ⊗ₘ tY.hom)) :
     @MatesAgree C _ _ (X ⊗ Y) Z (X ⊗ Y) (Y' ⊗ X') _ (twistedSwap (X ⊗ Y) Z tXY) _
       (@ExactPairing.tensor C _ _ Y' X' Y X (twistedSwap Y Y' tY) (twistedSwap X X' tX))
       (𝟙 (X ⊗ Y)) := by
   let _ := twistedSwap X X' tX
   let _ := twistedSwap Y Y' tY
   let _ := twistedSwap (X ⊗ Y) Z tXY
-  have hcomm : monodromy X Y ≫ (tX.hom ⊗ₘ tY.hom) = (tX.hom ⊗ₘ tY.hom) ≫ monodromy X Y := by
-    rw [tensorHom_def, Category.assoc, monodromy_naturality_right, ← Category.assoc,
-      ← Category.assoc, monodromy_naturality_left]
+  have hcomm : (CatLib.doubleBraiding X Y).hom ≫ (tX.hom ⊗ₘ tY.hom) = (tX.hom ⊗ₘ tY.hom) ≫ (CatLib.doubleBraiding X Y).hom := by
+    rw [tensorHom_def, Category.assoc, ← CatLib.doubleBraiding_naturality_right, ← Category.assoc,
+      ← Category.assoc, CatLib.doubleBraiding_naturality_left]
   apply eq_of_whiskerLeft_comp_evaluation_eq (X := X ⊗ Y) (X' := Z)
   rw [leftMate_evaluation (X ⊗ Y) Z (X ⊗ Y) (Y' ⊗ X') (𝟙 (X ⊗ Y)), twistedSwap_evaluation,
     ExactPairing.tensor_evaluation, twistedSwap_evaluation, twistedSwap_evaluation,
@@ -188,7 +188,7 @@ theorem matesAgree_twistedSwap_tensor (X X' Y Y' Z : C) [ExactPairing X X'] [Exa
     _ = tXY.hom ▷ (Y' ⊗ X') ≫ (β_ (X ⊗ Y) (Y' ⊗ X')).hom ≫
           (rightMate (X ⊗ Y) Z (X ⊗ Y) (Y' ⊗ X') (𝟙 (X ⊗ Y)) ▷ (X ⊗ Y) ≫ ε_ (X ⊗ Y) Z) := by
       rw [braiding_naturality_right]; simp
-    _ = (tX.hom ⊗ₘ tY.hom) ▷ (Y' ⊗ X') ≫ (monodromy X Y ▷ (Y' ⊗ X') ≫
+    _ = (tX.hom ⊗ₘ tY.hom) ▷ (Y' ⊗ X') ≫ ((CatLib.doubleBraiding X Y).hom ▷ (Y' ⊗ X') ≫
           (β_ (X ⊗ Y) (Y' ⊗ X')).hom ≫ ε_ (X ⊗ Y) (Y' ⊗ X')) := by
       rw [rightMate_evaluation (X ⊗ Y) Z (X ⊗ Y) (Y' ⊗ X') (𝟙 (X ⊗ Y)), h, hcomm]; simp
     _ = (tX.hom ⊗ₘ tY.hom) ▷ (Y' ⊗ X') ≫ swapEvaluationTensor X X' Y Y' := by

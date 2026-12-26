@@ -31,7 +31,7 @@ entry of `X`, `Y`: `s_{Y', X'} = s_{X, Y}`. -/
 theorem sPairing_of_exactPairing (h : IsRibbon θ) (X X' Y Y' : C) [ExactPairing X X']
     [ExactPairing Y Y'] : sPairing θ Y' X' = sPairing θ X Y := by
   have hm := Pivotal.rightMate_monodromy X X' Y Y'
-  have := ribbonTrace_rightMate h (X ⊗ Y) (Y' ⊗ X') (Pivotal.monodromy X Y)
+  have := ribbonTrace_rightMate h (X ⊗ Y) (Y' ⊗ X') (CatLib.doubleBraiding X Y).hom
   rw [hm] at this
   exact this
 

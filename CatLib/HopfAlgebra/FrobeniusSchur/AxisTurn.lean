@@ -50,15 +50,14 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 braiding of `L` and `A` is `θ_{L ⊗ A}` followed by the inverse of `θ_A` on the second
 factor. -/
 theorem IsTwist.whiskerRight_app_comp_monodromy {θ : 𝟭 C ≅ 𝟭 C} (hθ : IsTwist θ) (L A : C) :
-    θ.hom.app L ▷ A ≫ Pivotal.monodromy L A = θ.hom.app (L ⊗ A) ≫ L ◁ θ.inv.app A := by
+    θ.hom.app L ▷ A ≫ (CatLib.doubleBraiding L A).hom = θ.hom.app (L ⊗ A) ≫ L ◁ θ.inv.app A := by
   have h2 : (θ.hom.app L ⊗ₘ θ.hom.app A) ≫ L ◁ θ.inv.app A = θ.hom.app L ▷ A := by
     simp [MonoidalCategory.tensorHom_def, ← MonoidalCategory.whiskerLeft_comp]
   calc
-    _ = Pivotal.monodromy L A ≫ θ.hom.app L ▷ A :=
-      Pivotal.monodromy_naturality_left (θ.hom.app L) A
+    _ = (CatLib.doubleBraiding L A).hom ≫ θ.hom.app L ▷ A :=
+      CatLib.doubleBraiding_naturality_left (θ.hom.app L) A
     _ = _ := by
       rw [hθ L A, Category.assoc, h2]
-      rfl
 
 variable [RightRigidCategory C] {θ : 𝟭 C ≅ 𝟭 C}
 
@@ -106,7 +105,7 @@ theorem IsTwist.rightAxisLoop_coupleRight (hθ : IsTwist θ) (A : C) {L P₁ P�
 through the identity of `P ⊗ P` is `θ_P` followed by the double braiding of `X` and `P`. -/
 theorem IsRibbon.leftAxisLoop_id (hθ : IsRibbon θ) (X P : C) :
     @Pivotal.leftAxisLoop C _ _ _ X P P Pᘁ _ (twistedPairing θ P) (𝟙 (P ⊗ P)) =
-      X ◁ θ.hom.app P ≫ Pivotal.monodromy X P := by
+      X ◁ θ.hom.app P ≫ (CatLib.doubleBraiding X P).hom := by
   let _ := twistedPairing θ P
   rw [Pivotal.leftAxisLoop_id, hθ.leftPartialTrace_braiding_self]
 
@@ -115,10 +114,10 @@ itself through the identity of `L ⊗ L` is `θ_L` followed by the double braidi
 `A`. -/
 theorem rightAxisLoop_id_twistedPairing (θ : 𝟭 C ≅ 𝟭 C) (A L : C) :
     @Pivotal.rightAxisLoop C _ _ _ A L L Lᘁ _ (twistedPairing θ L) (𝟙 (L ⊗ L)) =
-      θ.hom.app L ▷ A ≫ Pivotal.monodromy L A := by
+      θ.hom.app L ▷ A ≫ (CatLib.doubleBraiding L A).hom := by
   let _ := twistedPairing θ L
   rw [Pivotal.rightAxisLoop_id]
-  exact congrArg (fun f => f ▷ A ≫ Pivotal.monodromy L A)
+  exact congrArg (fun f => f ▷ A ≫ (CatLib.doubleBraiding L A).hom)
     (Pivotal.rightPartialTrace_braiding_self L Lᘁ (θ.app L))
 
 /-- For a ribbon structure, the loop of the unit object around an axis on the left, through

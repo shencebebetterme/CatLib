@@ -64,10 +64,10 @@ theorem tensorHomLinear_bijective_of_forall_eq_one
     (one : I) (e1 : X one ≅ 𝟙_ C) (dual : I → I) (hdual : ∀ i, Nonempty (X' i ≅ X (dual i)))
     (K : Finset I) (hKdual : ∀ i ∈ K, dual i ∈ K)
     (hKdec : ∀ y ∈ K, ∀ z ∈ K, ∃ D : Decomposition X (X y ⊗ X z), ∀ j, D.idx j ∈ K)
-    (hZ : ∀ w ∈ K, (∀ u ∈ K, monodromy (X w) (X u) = 𝟙 (X w ⊗ X u)) → w = one)
+    (hZ : ∀ w ∈ K, (∀ u ∈ K, (CatLib.doubleBraiding (X w) (X u)).hom = 𝟙 (X w ⊗ X u)) → w = one)
     (a b : I) (ha : a ∈ K) (hb : b ∈ K) (w w' : I)
-    (hw : ∀ i ∈ K, monodromy (X w) (X i) = 𝟙 (X w ⊗ X i))
-    (hw' : ∀ i ∈ K, monodromy (X w') (X i) = 𝟙 (X w' ⊗ X i)) :
+    (hw : ∀ i ∈ K, (CatLib.doubleBraiding (X w) (X i)).hom = 𝟙 (X w ⊗ X i))
+    (hw' : ∀ i ∈ K, (CatLib.doubleBraiding (X w') (X i)).hom = 𝟙 (X w' ⊗ X i)) :
     Function.Bijective (tensorHomLinear k (X a) (X b) (X w) (X w')) := by
   let _ : ExactPairing (X b) (X (dual b)) := exactPairingCongrRight (hdual b).some.symm
   let _ : ExactPairing (X w) (X (dual w)) := exactPairingCongrRight (hdual w).some.symm
@@ -91,8 +91,8 @@ theorem exists_iso_tensor_of_ne_zero
     (one : I) (e1 : X one ≅ 𝟙_ C) (dual : I → I) (hdual : ∀ i, Nonempty (X' i ≅ X (dual i)))
     (K : Finset I) (hKdual : ∀ i ∈ K, dual i ∈ K)
     (hKdec : ∀ y ∈ K, ∀ z ∈ K, ∃ D : Decomposition X (X y ⊗ X z), ∀ j, D.idx j ∈ K)
-    (hZ : ∀ w ∈ K, (∀ u ∈ K, monodromy (X w) (X u) = 𝟙 (X w ⊗ X u)) → w = one)
-    (y : I) (hy : y ∈ K) (w : I) (hw : ∀ i ∈ K, monodromy (X w) (X i) = 𝟙 (X w ⊗ X i))
+    (hZ : ∀ w ∈ K, (∀ u ∈ K, (CatLib.doubleBraiding (X w) (X u)).hom = 𝟙 (X w ⊗ X u)) → w = one)
+    (y : I) (hy : y ∈ K) (w : I) (hw : ∀ i ∈ K, (CatLib.doubleBraiding (X w) (X i)).hom = 𝟙 (X w ⊗ X i))
     (z : I) (f : X w ⟶ X y ⊗ X z) (hf : f ≠ 0) : Nonempty (X z ≅ X (dual y) ⊗ X w) := by
   -- bend `f` to a nonzero morphism `X (dual y) ⊗ X w ⟶ X z`
   let _ : ExactPairing (X y) (X (dual y)) := exactPairingCongrRight (hdual y).some.symm
@@ -131,8 +131,8 @@ theorem id_tensor_ne_zero_of_forall_eq_one
     (one : I) (e1 : X one ≅ 𝟙_ C) (dual : I → I) (hdual : ∀ i, Nonempty (X' i ≅ X (dual i)))
     (K : Finset I) (hKdual : ∀ i ∈ K, dual i ∈ K)
     (hKdec : ∀ y ∈ K, ∀ z ∈ K, ∃ D : Decomposition X (X y ⊗ X z), ∀ j, D.idx j ∈ K)
-    (hZ : ∀ w ∈ K, (∀ u ∈ K, monodromy (X w) (X u) = 𝟙 (X w ⊗ X u)) → w = one)
-    (y : I) (hy : y ∈ K) (w : I) (hw : ∀ i ∈ K, monodromy (X w) (X i) = 𝟙 (X w ⊗ X i)) :
+    (hZ : ∀ w ∈ K, (∀ u ∈ K, (CatLib.doubleBraiding (X w) (X u)).hom = 𝟙 (X w ⊗ X u)) → w = one)
+    (y : I) (hy : y ∈ K) (w : I) (hw : ∀ i ∈ K, (CatLib.doubleBraiding (X w) (X i)).hom = 𝟙 (X w ⊗ X i)) :
     𝟙 (X y ⊗ X w) ≠ 0 := by
   intro h0
   have hinj := (tensorHomLinear_bijective_of_forall_eq_one X X' o hs hX hdec one e1 dual hdual K
@@ -153,8 +153,8 @@ theorem exists_iso_tensor_of_forall_eq_one
     (one : I) (e1 : X one ≅ 𝟙_ C) (dual : I → I) (hdual : ∀ i, Nonempty (X' i ≅ X (dual i)))
     (K : Finset I) (hKdual : ∀ i ∈ K, dual i ∈ K)
     (hKdec : ∀ y ∈ K, ∀ z ∈ K, ∃ D : Decomposition X (X y ⊗ X z), ∀ j, D.idx j ∈ K)
-    (hZ : ∀ w ∈ K, (∀ u ∈ K, monodromy (X w) (X u) = 𝟙 (X w ⊗ X u)) → w = one)
-    (y : I) (hy : y ∈ K) (w : I) (hw : ∀ i ∈ K, monodromy (X w) (X i) = 𝟙 (X w ⊗ X i)) :
+    (hZ : ∀ w ∈ K, (∀ u ∈ K, (CatLib.doubleBraiding (X w) (X u)).hom = 𝟙 (X w ⊗ X u)) → w = one)
+    (y : I) (hy : y ∈ K) (w : I) (hw : ∀ i ∈ K, (CatLib.doubleBraiding (X w) (X i)).hom = 𝟙 (X w ⊗ X i)) :
     ∃ z, Nonempty (X z ≅ X y ⊗ X w) := by
   obtain ⟨z, ⟨e⟩⟩ := (hdec y w).some.exists_iso_of_scalarEnd
     (exists_eq_smul_id_tensor_of_surjective (tensorHomLinear_bijective_of_forall_eq_one X X' o hs
@@ -173,10 +173,10 @@ theorem eq_and_eq_of_iso_tensor_of_forall_eq_one
     (one : I) (e1 : X one ≅ 𝟙_ C) (dual : I → I) (hdual : ∀ i, Nonempty (X' i ≅ X (dual i)))
     (K : Finset I) (hKdual : ∀ i ∈ K, dual i ∈ K)
     (hKdec : ∀ y ∈ K, ∀ z ∈ K, ∃ D : Decomposition X (X y ⊗ X z), ∀ j, D.idx j ∈ K)
-    (hZ : ∀ w ∈ K, (∀ u ∈ K, monodromy (X w) (X u) = 𝟙 (X w ⊗ X u)) → w = one)
+    (hZ : ∀ w ∈ K, (∀ u ∈ K, (CatLib.doubleBraiding (X w) (X u)).hom = 𝟙 (X w ⊗ X u)) → w = one)
     (y y' : I) (hy : y ∈ K) (hy' : y' ∈ K) (w w' : I)
-    (hw : ∀ i ∈ K, monodromy (X w) (X i) = 𝟙 (X w ⊗ X i))
-    (hw' : ∀ i ∈ K, monodromy (X w') (X i) = 𝟙 (X w' ⊗ X i))
+    (hw : ∀ i ∈ K, (CatLib.doubleBraiding (X w) (X i)).hom = 𝟙 (X w ⊗ X i))
+    (hw' : ∀ i ∈ K, (CatLib.doubleBraiding (X w') (X i)).hom = 𝟙 (X w' ⊗ X i))
     (e : X y ⊗ X w ≅ X y' ⊗ X w') : y = y' ∧ w = w' := by
   have hsurj := (tensorHomLinear_bijective_of_forall_eq_one X X' o hs hX hdec one e1 dual hdual
     K hKdual hKdec hZ y y' hy hy' w w' hw hw').2
@@ -207,9 +207,9 @@ theorem exists_equiv_prod_of_forall_eq_one
     (one : I) (e1 : X one ≅ 𝟙_ C) (dual : I → I) (hdual : ∀ i, Nonempty (X' i ≅ X (dual i)))
     (K : Finset I) (hKdual : ∀ i ∈ K, dual i ∈ K)
     (hKdec : ∀ y ∈ K, ∀ z ∈ K, ∃ D : Decomposition X (X y ⊗ X z), ∀ j, D.idx j ∈ K)
-    (hZ : ∀ w ∈ K, (∀ u ∈ K, monodromy (X w) (X u) = 𝟙 (X w ⊗ X u)) → w = one)
-    (K' : Finset I) (hK' : ∀ w, w ∈ K' ↔ ∀ i ∈ K, monodromy (X w) (X i) = 𝟙 (X w ⊗ X i))
-    (hgen : ∀ z, ∃ y ∈ K, ∃ w, (∀ i ∈ K, monodromy (X w) (X i) = 𝟙 (X w ⊗ X i)) ∧
+    (hZ : ∀ w ∈ K, (∀ u ∈ K, (CatLib.doubleBraiding (X w) (X u)).hom = 𝟙 (X w ⊗ X u)) → w = one)
+    (K' : Finset I) (hK' : ∀ w, w ∈ K' ↔ ∀ i ∈ K, (CatLib.doubleBraiding (X w) (X i)).hom = 𝟙 (X w ⊗ X i))
+    (hgen : ∀ z, ∃ y ∈ K, ∃ w, (∀ i ∈ K, (CatLib.doubleBraiding (X w) (X i)).hom = 𝟙 (X w ⊗ X i)) ∧
       Nonempty (X z ≅ X y ⊗ X w)) :
     ∃ e : K × K' ≃ I, ∀ p : K × K', Nonempty (X (e p) ≅ X p.1 ⊗ X p.2) := by
   choose f hf using fun p : K × K' => exists_iso_tensor_of_forall_eq_one X X' o hs hX hdec one
@@ -247,8 +247,8 @@ theorem exists_iso_tensor_of_isUnit_det_encircle
     (m : I → I → k) (hm : ∀ v i, encircle (X i) (X' i) (X v) = m v i • 𝟙 (X v))
     (dR : I → k) (hdR : ∀ i, rightTrace (X i) (X' i) (𝟙 (X i)) = dR i • 𝟙 (𝟙_ C))
     (hKdet : IsUnit (Matrix.of fun v i : K => m v i / dR i).det) :
-    (∀ w ∈ K, (∀ u ∈ K, monodromy (X w) (X u) = 𝟙 (X w ⊗ X u)) → w = one) ∧
-      ∀ z, ∃ y ∈ K, ∃ w, (∀ i ∈ K, monodromy (X w) (X i) = 𝟙 (X w ⊗ X i)) ∧
+    (∀ w ∈ K, (∀ u ∈ K, (CatLib.doubleBraiding (X w) (X u)).hom = 𝟙 (X w ⊗ X u)) → w = one) ∧
+      ∀ z, ∃ y ∈ K, ∃ w, (∀ i ∈ K, (CatLib.doubleBraiding (X w) (X i)).hom = 𝟙 (X w ⊗ X i)) ∧
         Nonempty (X z ≅ X y ⊗ X w) := by
   have h1 : 𝟙 (𝟙_ C) ≠ 0 := by
     intro h
@@ -268,7 +268,7 @@ theorem exists_iso_tensor_of_isUnit_det_encircle
     rightTrace_id_ne_zero o hs hX e1 (X i) (X' i) (hs i) (hX i) (hdec _).some
       (by rw [hdR i, hi, zero_smul])
   -- a loop around a strand that centralizes its colour is the right dimension of the colour
-  have hm1 : ∀ v i, monodromy (X v) (X i) = 𝟙 (X v ⊗ X i) → m v i = dR i := by
+  have hm1 : ∀ v i, (CatLib.doubleBraiding (X v) (X i)).hom = 𝟙 (X v ⊗ X i) → m v i = dR i := by
     intro v i h
     have h2 := hm v i
     rw [encircle, h, rightPartialTrace_id, hdR i] at h2
@@ -278,7 +278,7 @@ theorem exists_iso_tensor_of_isUnit_det_encircle
     rcases smul_eq_zero.mp h3 with h4 | h4
     · exact (sub_eq_zero.mp h4).symm
     · exact absurd h4 (hX v)
-  have hZ : ∀ w ∈ K, (∀ u ∈ K, monodromy (X w) (X u) = 𝟙 (X w ⊗ X u)) → w = one := by
+  have hZ : ∀ w ∈ K, (∀ u ∈ K, (CatLib.doubleBraiding (X w) (X u)).hom = 𝟙 (X w ⊗ X u)) → w = one := by
     intro w hw hwc
     by_contra hne
     have hrow : (Matrix.of fun v i : K => m v i / dR i) ⟨w, hw⟩ =
@@ -292,7 +292,7 @@ theorem exists_iso_tensor_of_isUnit_det_encircle
   push Not at hcon
   -- no summand of `X y ⊗ X z` with `y` in `K` centralizes `K`
   have hnot : ∀ y ∈ K, ∀ (D : Decomposition X (X y ⊗ X z)) (j : Fin D.n),
-      ¬ ∀ i ∈ K, monodromy (X (D.idx j)) (X i) = 𝟙 (X (D.idx j) ⊗ X i) := by
+      ¬ ∀ i ∈ K, (CatLib.doubleBraiding (X (D.idx j)) (X i)).hom = 𝟙 (X (D.idx j) ⊗ X i) := by
     intro y hy D j hc
     have hι : D.ι j ≠ 0 := by
       intro h0
@@ -302,7 +302,7 @@ theorem exists_iso_tensor_of_isUnit_det_encircle
       hdual K hKdual hKdec hZ y hy (D.idx j) hc z (D.ι j) hι
     exact (hcon (dual y) (hKdual y hy) (D.idx j) hc).false e
   -- the weighted sum of the loops coloured by `K` vanishes on such a summand
-  have hvan : ∀ w, (¬ ∀ i ∈ K, monodromy (X w) (X i) = 𝟙 (X w ⊗ X i)) →
+  have hvan : ∀ w, (¬ ∀ i ∈ K, (CatLib.doubleBraiding (X w) (X i)).hom = 𝟙 (X w ⊗ X i)) →
       ∑ i ∈ K, dL i * m w i = 0 := by
     intro w hw
     obtain ⟨u, hu⟩ := not_forall.mp hw
@@ -316,7 +316,7 @@ theorem exists_iso_tensor_of_isUnit_det_encircle
     rw [hsum] at hkill
     by_contra hne
     apply hu
-    have h2 : (∑ i ∈ K, dL i * m w i) • monodromy (X w) (X u) =
+    have h2 : (∑ i ∈ K, dL i * m w i) • (CatLib.doubleBraiding (X w) (X u)).hom =
         (∑ i ∈ K, dL i * m w i) • 𝟙 (X w ⊗ X u) := by
       simpa using hkill
     exact smul_right_injective _ hne h2

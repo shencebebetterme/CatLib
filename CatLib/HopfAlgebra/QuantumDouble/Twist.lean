@@ -22,7 +22,7 @@ set_option maxRecDepth 4096
 set_option synthInstance.maxSize 8192
 universe u
 variable (k H : Type u) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
-attribute [local instance] repRigid centerRigid repFiniteTensor centerFiniteTensor
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid centerRigid repFiniteTensor centerFiniteTensor
 local notation "B" => reconstructed k H
 local notation "C" => Center (FiniteModuleRep k H)
 

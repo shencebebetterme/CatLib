@@ -106,13 +106,13 @@ theorem sum_encircle_whiskerRight_comp_monodromy_of_decomposition (d : ι → k)
     (hdim : ∀ i, Nonempty (Decomposition s (s' i ⊗ s i)))
     (U : C) (hU : ∀ j, Nonempty (Decomposition s (U ⊗ s j)))
     (hU' : ∀ i, Nonempty (Decomposition s (s' i ⊗ U))) (V : C) :
-    (∑ i, d i • encircle (s i) (s' i) V) ▷ U ≫ monodromy V U =
+    (∑ i, d i • encircle (s i) (s' i) V) ▷ U ≫ (CatLib.doubleBraiding V U).hom =
       (∑ i, d i • encircle (s i) (s' i) V) ▷ U := by
   have h := sum_rightPartialTrace_natural_of_decomposition s s' d hd o hend h0 hu hdual hdim U
-    hU hU' V (fun W => monodromy V W) (fun f => monodromy_naturality_right V f)
+    hU hU' V (fun W => (CatLib.doubleBraiding V W).hom) (fun f => (CatLib.doubleBraiding_naturality_right V f).symm)
   simp only [rightPartialTrace_monodromy_tensor] at h
-  calc (∑ i, d i • encircle (s i) (s' i) V) ▷ U ≫ monodromy V U
-      = ∑ i, d i • (encircle (s i) (s' i) V ▷ U ≫ monodromy V U) := by
+  calc (∑ i, d i • encircle (s i) (s' i) V) ▷ U ≫ (CatLib.doubleBraiding V U).hom
+      = ∑ i, d i • (encircle (s i) (s' i) V ▷ U ≫ (CatLib.doubleBraiding V U).hom) := by
         simp [sum_whiskerRight, Preadditive.sum_comp]
     _ = _ := h
 

@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-25 07:31:47 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.Smash.Adjunction
 public import CatLib.HopfAlgebra.Smash.Canonical
@@ -27,8 +28,7 @@ local notation "C" => FiniteModuleRep k H
 
 open LeftActionModules LeftActionModules.Braided
 open scoped MonoidalLeftAction MonoidalRightAction
-local instance productRigid : RigidCategory (FiniteModuleRep k H) :=
-  rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 variable [BraidedCategory (FiniteModuleRep k H)]
   {A B : FiniteModuleRep k H} [MonObj A] [MonObj B]
   {D E G : Type*} [Ring D] [Algebra k D] [Ring E] [Algebra k E] [Ring G] [Algebra k G]

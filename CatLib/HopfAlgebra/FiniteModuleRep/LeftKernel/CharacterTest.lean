@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-23 16:12:04 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.IntegralTest
 public import CatLib.HopfAlgebra.Transport
@@ -23,7 +24,7 @@ universe u
 variable {𝕜 H : Type u} [Field 𝕜] [IsAlgClosed 𝕜] [CharZero 𝕜] [Ring H] [HopfAlgebra 𝕜 H] [FiniteDimensional 𝕜 H]
     [IsSemisimpleRing H] [Fintype (SimpleClass (FiniteModuleRep 𝕜 H))]
 local notation "C" => FiniteModuleRep 𝕜 H
-local instance characterTestRigid : RigidCategory (C) := rigidCategory (finite_antipode_bijective 𝕜 H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 local instance characterTestFusion : FusionCategory 𝕜 (C) := semisimpleFusion 𝕜 H
 local notation "K" => fusionMatrixAlgebra («C» := FiniteModuleRep 𝕜 H) 𝕜
 

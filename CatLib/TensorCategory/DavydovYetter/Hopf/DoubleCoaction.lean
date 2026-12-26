@@ -28,7 +28,7 @@ open scoped RingTheory.LinearMap
 local notation "A" => ReverseDual k H
 open HopfDouble
 open scoped CatLib.FiniteVectorSpaces
-attribute [local instance] regularRigid finiteReverseDual
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid finiteReverseDual
 local notation "X₀" => RelativeCenter (𝟭 (FiniteModuleRep k H))
 local notation "F" => CategoryTheory.Equivalence.functor (doubleEquivalence k H)
 local notation "Y" => Bar.centralPush (forgetFinite k H)

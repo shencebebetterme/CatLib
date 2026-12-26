@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 02:56:30 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.FiniteModuleRep.BlockRank
 public import CatLib.HopfAlgebra.FiniteModuleRep.BidualTrace
@@ -41,7 +42,7 @@ theorem simpleBlocks_apply (a : H) (i : I) (x : i.rep.V) :
     simpleBlocks k H a i x = i.rep.ρ a x :=
   simpleBlockEquiv_apply k H (semisimpleModules k H) a i x
 
-local instance : RigidCategory C := rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 @[instance_reducible] def semisimpleFusion : FusionCategory k C := by
   let := finiteTensorCategory (finite_antipode_bijective k H)
   let : Finite I := FiniteAbelianCategory.finite_simples (k := k)

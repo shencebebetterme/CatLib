@@ -28,7 +28,7 @@ local notation "C" => FiniteModuleRep k H
 local notation "L" => regular k H
 local notation "D" => reconstructed k H
 local notation "U" => fiber k H
-attribute [local instance] repRigid centerRigid repFiniteTensor centerFiniteTensor
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid centerRigid repFiniteTensor centerFiniteTensor
 variable [BraidedCategory (FiniteModuleRep k H)]
 local notation "G" => Center.ofBraided (C)
 local notation "Z" => CategoryTheory.Functor.obj (G) (L)

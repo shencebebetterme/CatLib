@@ -29,7 +29,7 @@ local notation "U" => forgetFinite k H
 local notation "L" => regular k H
 open Module QuantumDouble WithConv HopfAlgebra
 open scoped RingTheory.LinearMap
-attribute [local instance] regularRigid
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 local notation "J" => 𝟙_ (RelativeCenter (forgetFinite k H))
 local notation "D" => Module.Dual k H
 local notation "Q" => coregular k H

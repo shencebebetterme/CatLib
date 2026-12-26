@@ -25,7 +25,7 @@ set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 8192
 universe u
 variable (k H : Type u) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
-attribute [local instance] repRigid centerRigid repFiniteTensor centerFiniteTensor
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid centerRigid repFiniteTensor centerFiniteTensor
 
 section
 variable {A : Type u} [Ring A] [HopfAlgebra k A] [FiniteDimensional k A]

@@ -115,14 +115,14 @@ theorem leftAxisLoop_coupleLeft (X : C) {P : C} (L₁ L₁' L₂ L₂' : C) [Exa
 of `X` and `P`. -/
 theorem leftAxisLoop_id (X P P' : C) [ExactPairing P P'] [ExactPairing P' P] :
     leftAxisLoop X P P P' (𝟙 (P ⊗ P)) =
-      X ◁ leftPartialTrace P P' (β_ P P).hom ≫ monodromy X P := by
+      X ◁ leftPartialTrace P P' (β_ P P).hom ≫ (CatLib.doubleBraiding X P).hom := by
   have h : leftAxisCore X P P (𝟙 (P ⊗ P)) =
       P ◁ (β_ X P).hom ≫ ((α_ P P X).inv ≫ (β_ P P).hom ▷ X ≫ (α_ P P X).hom) ≫
         P ◁ (β_ P X).hom := by
     dsimp only [leftAxisCore]
     rw [MonoidalCategory.whiskerLeft_id, Category.id_comp, yang_baxter P X P]
     simp only [Category.assoc]
-  dsimp only [leftAxisLoop, monodromy]
+  dsimp only [leftAxisLoop, CatLib.doubleBraiding, Iso.trans_hom]
   rw [h, leftPartialTrace_comp_left, leftPartialTrace_comp_right, leftPartialTrace_whiskerRight,
     ← braiding_naturality_right_assoc]
 
@@ -197,7 +197,7 @@ theorem rightAxisLoop_coupleRight (A : C) {L : C} (P₁ P₁' P₂ P₂' : C) [E
 of `L` and `A`. -/
 theorem rightAxisLoop_id (A L L' : C) [ExactPairing L L'] [ExactPairing L' L] :
     rightAxisLoop A L L L' (𝟙 (L ⊗ L)) =
-      rightPartialTrace L L' (β_ L L).hom ▷ A ≫ monodromy L A := by
+      rightPartialTrace L L' (β_ L L).hom ▷ A ≫ (CatLib.doubleBraiding L A).hom := by
   have h : rightAxisCore A L L (𝟙 (L ⊗ L)) =
       (β_ L A).hom ▷ L ≫ ((α_ A L L).hom ≫ A ◁ (β_ L L).hom ≫ (α_ A L L).inv) ≫
         (β_ A L).hom ▷ L := by
@@ -210,7 +210,7 @@ theorem rightAxisLoop_id (A L L' : C) [ExactPairing L L'] [ExactPairing L' L] :
         simp only [Category.assoc]
       _ = _ := by
         rw [← hyb]; simp
-  dsimp only [rightAxisLoop, monodromy]
+  dsimp only [rightAxisLoop, CatLib.doubleBraiding, Iso.trans_hom]
   rw [h, rightPartialTrace_comp_left, rightPartialTrace_comp_right, rightPartialTrace_whiskerLeft,
     braiding_naturality_left_assoc]
 

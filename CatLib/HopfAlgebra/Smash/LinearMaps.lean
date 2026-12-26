@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-25 07:34:34 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.Smash.Equivalence
 public import CatLib.HopfAlgebra.FiniteModuleRep.TensorCategory
@@ -30,8 +31,7 @@ local notation "C" => FiniteModuleRep k H
 
 open LeftActionModules LeftActionModules.Braided
 open scoped MonoidalLeftAction MonoidalRightAction
-local instance homRigid : RigidCategory (FiniteModuleRep k H) :=
-  rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 
 open QuantumDouble
 attribute [local instance] LeftActionModules.rightAction

@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 03:54:34 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.SemisimpleFourth
 public import CatLib.FusionCategory.Finiteness.HopfFusionTables
@@ -46,7 +47,7 @@ theorem involution_eq_one_of_trace {k V : Type*} [Field k] [CharZero k]
 section Complex
 variable (H : Type*) [Ring H] [HopfAlgebra ℂ H] [FiniteDimensional ℂ H] [IsSemisimpleRing H]
 local notation "RepH" => FiniteModuleRep ℂ H
-local instance : RigidCategory RepH := rigidCategory (finite_antipode_bijective ℂ H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 attribute [local instance] semisimpleFusion
 
 /-- The trace of the squared antipode of a complex semisimple Hopf algebra

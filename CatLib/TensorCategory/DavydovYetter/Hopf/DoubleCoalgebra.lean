@@ -28,7 +28,7 @@ local notation "A" => ReverseDual k H
 local notation "B" => reconstructed k H
 open HopfDouble
 open scoped CatLib.FiniteVectorSpaces
-attribute [local instance] regularRigid finiteReverseDual
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid finiteReverseDual
 
 attribute [local instance] hopfCop dualCopHopfAlgebra
 attribute [local instance] reverseHopf

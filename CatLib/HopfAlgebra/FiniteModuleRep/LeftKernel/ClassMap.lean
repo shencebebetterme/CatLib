@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-23 16:14:13 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.IntegralTest
 public import CatLib.HopfAlgebra.HigherIndicators.InducedCharacter
@@ -131,7 +132,7 @@ open CentralEnd
 theorem exists_classMap :
     ∃ (W : Center (C)) (q : W.1 ⟶ 𝟙_ (C)), Function.Bijective (classMap q) := by
   let := FiniteModuleRep.finiteTensorCategory (finite_antipode_bijective k H)
-  let := FiniteModuleRep.rigidCategory (finite_antipode_bijective k H)
+  let := CatLib.FiniteModuleRep.finiteRigid (k := k) (H := H)
   choose E ev bij using fun V : C => exists_end k V
   let P := ofBijective E ev bij
   let B := 𝟙_ (C)

@@ -13,7 +13,7 @@ public import CatLib.HopfAlgebra.Sweedler.CartanCounterexample
 @[expose] public section
 namespace CatLib.Sweedler
 open CategoryTheory Limits
-attribute [local instance] HopfIndicator.repRigid HopfIndicator.repFiniteTensor
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid HopfIndicator.repFiniteTensor
 
 /-- The pointwise radical fails to be right exact even in finite tensor categories. -/
 theorem radical_counterexample (k : Type*) [Field k] [IsAlgClosed k] :

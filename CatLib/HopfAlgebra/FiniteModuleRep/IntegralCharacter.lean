@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-25 07:05:22 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.HopfAlgebra.IntegralPairingRight
 public import CatLib.HopfAlgebra.QuasiRep.Hopf
@@ -48,8 +49,7 @@ theorem unimodular_iff_character :
     HasCoincidentIntegrals (𝜀) ↔ (χ) = (𝜀) :=
   hasCoincidentIntegrals_iff _ (finrank_leftIntegrals k H) (finrank_rightIntegrals k H)
 
-local instance integralRigid : RigidCategory (FiniteModuleRep k H) :=
-  rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 
 local instance integralRep : FiniteTensorCategory k (FiniteModuleRep k H) :=
   finiteTensorCategory (finite_antipode_bijective k H)

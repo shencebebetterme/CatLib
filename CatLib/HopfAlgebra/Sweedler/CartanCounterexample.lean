@@ -54,7 +54,7 @@ omit [CharZero k] in
 theorem nonsemisimple : ¬∀ X : RepH, IsFiniteSemisimple X :=
   fun ss => no_inner_inverse k (exists_generalizedInverse k (H) ss (x k))
 
-attribute [local instance] HopfIndicator.repRigid HopfIndicator.repFiniteTensor
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid HopfIndicator.repFiniteTensor
 variable [IsAlgClosed k]
 
 /-- Shimizu, arXiv:1702.02425v1, Theorem 5.8. For the representation

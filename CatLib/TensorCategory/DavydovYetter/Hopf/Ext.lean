@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-25 04:42:10 +08:00
 -/
 module
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 
 public import CatLib.TensorCategory.DavydovYetter.Hopf.Action
 public import CatLib.TensorCategory.DavydovYetter.ModelExt
@@ -42,8 +43,7 @@ local notation "D" => WithConv (Module.Dual k H)
 attribute [local instance] finiteReverseDual
 open Abelian HopfDouble
 open scoped CatLib.FiniteVectorSpaces
-local instance repRigid : RigidCategory (FiniteModuleRep k H) :=
-  rigidCategory (finite_antipode_bijective k H)
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid
 local notation "B" => FiniteModuleRep k (ReverseDual k H)
 local notation "P" => finiteRelative k (forgetFinite k H)
 local notation "DY" => fun X Y n => HomologicalComplex.homology

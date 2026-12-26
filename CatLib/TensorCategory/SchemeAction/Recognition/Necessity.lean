@@ -7,7 +7,7 @@ module
 
 public import CatLib.TensorCategory.SchemeAction.Recognition.Detect
 public import CatLib.HopfAlgebra.FiniteModuleRep.TensorCategory
-public import CatLib.HopfAlgebra.FiniteAntipode
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 public import CatLib.TensorCategory.Module.ExactActionProjectives
 
 /-! # Exactness and cocommutativity from equivariantization -/
@@ -43,7 +43,7 @@ theorem necessary (r : Lift k H F) [r.comparison.IsEquivalence] (d : Tests k H D
     PreservesFiniteLimits a.toMonad.toFunctor ∧ PreservesFiniteColimits a.toMonad.toFunctor ∧
       Bimonad.Cocommutative a.toMonad := by
   let := a.leftAdjointOplaxMonoidal
-  let := rigidCategory (finite_antipode_bijective k H)
+  let := CatLib.FiniteModuleRep.finiteRigid (k := k) (H := H)
   let i : (M).toFunctor ≅ a.toMonad.toFunctor := asIso (r.free a)
   have : PreservesFiniteLimits (M).toFunctor := (actionLeft_exact («M» := D) (A)).1
   have : PreservesFiniteColimits (M).toFunctor := (actionLeft_exact («M» := D) (A)).2

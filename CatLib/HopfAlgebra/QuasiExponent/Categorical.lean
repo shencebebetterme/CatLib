@@ -19,7 +19,7 @@ set_option synthInstance.maxSize 8192
 set_option maxHeartbeats 800000
 universe u
 variable (k H : Type u) [Field k] [CharZero k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
-attribute [local instance] repRigid centerRigid repFiniteTensor centerFiniteTensor
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid centerRigid repFiniteTensor centerFiniteTensor
 
 /-- Etingof's Proposition 6.1 over arbitrary characteristic-zero fields. -/
 theorem categorical : quasiExponent (FiniteModuleRep k H) = qexp k H := by

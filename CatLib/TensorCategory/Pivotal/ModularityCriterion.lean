@@ -23,7 +23,7 @@ objects of a pre-modular category:
 * `e1 : X one ≅ 𝟙_ C` and `hdual i : Nonempty (X' i ≅ X (dual i))`.
 
 Let `tr` be a cyclic trace as in `CatLib.FusionCategory.Lemmas.Pivotal.CyclicTrace`.  The numbers
-`tr (X i ⊗ X j) (monodromy (X i) (X j))` form the S-matrix and `tr (X i) (𝟙 (X i))` are the
+`tr (X i ⊗ X j) (CatLib.doubleBraiding (X i) (X j)).hom` form the S-matrix and `tr (X i) (𝟙 (X i))` are the
 dimensions.  This file proves
 
 * `Pivotal.trace_monodromy_mul_eq_sum`: formula (8.49) of Etingof–Gelaki–Nikshych–Ostrik, that
@@ -53,20 +53,20 @@ of the double braidings of `V` with the summands. -/
 theorem trace_monodromy_eq_sum_of_decomposition
     (hcyc : ∀ (A B : C) (f : A ⟶ B) (g : B ⟶ A), tr A (f ≫ g) = tr B (g ≫ f))
     {Z : C} (D : Decomposition X Z) (V : C) :
-    tr (V ⊗ Z) (monodromy V Z) =
-      ∑ j, tr (V ⊗ X (D.idx j)) (monodromy V (X (D.idx j))) := by
-  calc tr (V ⊗ Z) (monodromy V Z)
-      = tr (V ⊗ Z) (∑ j, (monodromy V Z ≫ V ◁ D.π j) ≫ V ◁ D.ι j) := by
+    tr (V ⊗ Z) (CatLib.doubleBraiding V Z).hom =
+      ∑ j, tr (V ⊗ X (D.idx j)) (CatLib.doubleBraiding V (X (D.idx j))).hom := by
+  calc tr (V ⊗ Z) (CatLib.doubleBraiding V Z).hom
+      = tr (V ⊗ Z) (∑ j, ((CatLib.doubleBraiding V Z).hom ≫ V ◁ D.π j) ≫ V ◁ D.ι j) := by
         congr 1
         simp only [Category.assoc, ← MonoidalCategory.whiskerLeft_comp]
         rw [← Preadditive.comp_sum, ← whiskerLeft_sum, D.total, MonoidalCategory.whiskerLeft_id,
           Category.comp_id]
-    _ = ∑ j, tr (V ⊗ X (D.idx j)) (V ◁ D.ι j ≫ monodromy V Z ≫ V ◁ D.π j) := by
+    _ = ∑ j, tr (V ⊗ X (D.idx j)) (V ◁ D.ι j ≫ (CatLib.doubleBraiding V Z).hom ≫ V ◁ D.π j) := by
         rw [map_sum]
         exact Finset.sum_congr rfl fun j _ => hcyc _ _ _ _
-    _ = ∑ j, tr (V ⊗ X (D.idx j)) (monodromy V (X (D.idx j))) := by
+    _ = ∑ j, tr (V ⊗ X (D.idx j)) (CatLib.doubleBraiding V (X (D.idx j))).hom := by
         refine Finset.sum_congr rfl fun j _ => ?_
-        rw [← Category.assoc, monodromy_naturality_right, Category.assoc,
+        rw [← Category.assoc, ← CatLib.doubleBraiding_naturality_right, Category.assoc,
           ← MonoidalCategory.whiskerLeft_comp, D.ι_π, MonoidalCategory.whiskerLeft_id,
           Category.comp_id]
 
@@ -86,13 +86,13 @@ theorem trace_monodromy_mul_eq_sum
       tr (V ⊗ X i) h = tr V (rightPartialTrace (X i) (X' i) h))
     (o : HomOrthogonal X) (hs : ∀ i (f : X i ⟶ X i), ∃ c : k, f = c • 𝟙 (X i))
     (hX : ∀ i, 𝟙 (X i) ≠ 0) (x y z : I) (D : Decomposition X (X y ⊗ X z)) :
-    tr (X x ⊗ X y) (monodromy (X x) (X y)) * tr (X x ⊗ X z) (monodromy (X x) (X z)) =
+    tr (X x ⊗ X y) (CatLib.doubleBraiding (X x) (X y)).hom * tr (X x ⊗ X z) (CatLib.doubleBraiding (X x) (X z)).hom =
       tr (X x) (𝟙 (X x)) * ∑ w, (Module.finrank k (X w ⟶ X y ⊗ X z) : k) *
-        tr (X x ⊗ X w) (monodromy (X x) (X w)) := by
+        tr (X x ⊗ X w) (CatLib.doubleBraiding (X x) (X w)).hom := by
   rw [trace_monodromy_mul tr (X y) (X' y) (X z) (X' z) hcyc (hptr y) (hptr z) (X x) (hs x),
     trace_monodromy_eq_sum_of_decomposition X tr hcyc D (X x)]
   congr 1
-  rw [D.sum_idx o hs hX fun w => tr (X x ⊗ X w) (monodromy (X x) (X w))]
+  rw [D.sum_idx o hs hX fun w => tr (X x ⊗ X w) (CatLib.doubleBraiding (X x) (X w)).hom]
   exact Finset.sum_congr rfl fun w _ => nsmul_eq_mul _ _
 
 /-- **Modularity criterion for a family of simple objects** (Müger; Etingof–Gelaki–Nikshych–
@@ -114,11 +114,11 @@ theorem isUnit_det_trace_monodromy_iff
     (hX : ∀ i, 𝟙 (X i) ≠ 0) (hdec : ∀ y z, Nonempty (Decomposition X (X y ⊗ X z)))
     (one : I) (e1 : X one ≅ 𝟙_ C) (dual : I → I) (hdual : ∀ i, Nonempty (X' i ≅ X (dual i)))
     (hhaar : ∀ (w : I) (U : C),
-      (∑ i, tr (X i) (𝟙 (X i)) • encircle (X i) (X' i) (X w)) ▷ U ≫ monodromy (X w) U =
+      (∑ i, tr (X i) (𝟙 (X i)) • encircle (X i) (X' i) (X w)) ▷ U ≫ (CatLib.doubleBraiding (X w) U).hom =
         (∑ i, tr (X i) (𝟙 (X i)) • encircle (X i) (X' i) (X w)) ▷ U) :
-    IsUnit (Matrix.of fun i j => tr (X i ⊗ X j) (monodromy (X i) (X j))).det ↔
+    IsUnit (Matrix.of fun i j => tr (X i ⊗ X j) (CatLib.doubleBraiding (X i) (X j)).hom).det ↔
       ∑ i, tr (X i) (𝟙 (X i)) ^ 2 ≠ 0 ∧
-        ∀ w, (∀ U : C, monodromy (X w) U = 𝟙 (X w ⊗ U)) → w = one := by
+        ∀ w, (∀ U : C, (CatLib.doubleBraiding (X w) U).hom = 𝟙 (X w ⊗ U)) → w = one := by
   have h1 : 𝟙 (𝟙_ C) ≠ 0 := by
     intro h
     apply hX one
@@ -127,13 +127,13 @@ theorem isUnit_det_trace_monodromy_iff
   have hd1 : tr (X one) (𝟙 (X one)) = 1 := by
     rw [trace_id_of_iso tr hcyc e1]
     exact trace_unit_id tr hunit h1
-  have hmono1 : ∀ x, monodromy (X x) (X one) = 𝟙 (X x ⊗ X one) := fun x =>
-    monodromy_eq_id_of_iso_right _ e1 (monodromy_unit_right _)
+  have hmono1 : ∀ x, (CatLib.doubleBraiding (X x) (X one)).hom = 𝟙 (X x ⊗ X one) := fun x =>
+    CatLib.Centralizes.of_iso_right e1.symm (CatLib.Centralizes.unit_right _)
   refine ModularData.isUnit_det_iff_sum_dim_sq_ne_zero_and_transparent_eq_one
     (N := fun y z w => Module.finrank k (X w ⟶ X y ⊗ X z)) (dual := dual) (one := one)
-    (S := Matrix.of fun i j => tr (X i ⊗ X j) (monodromy (X i) (X j)))
+    (S := Matrix.of fun i j => tr (X i ⊗ X j) (CatLib.doubleBraiding (X i) (X j)).hom)
     (d := fun i => tr (X i) (𝟙 (X i)))
-    (fun w => ∀ U : C, monodromy (X w) U = 𝟙 (X w ⊗ U))
+    (fun w => ∀ U : C, (CatLib.doubleBraiding (X w) U).hom = 𝟙 (X w ⊗ U))
     (dualIndex_involutive o hX dual hdual)
     (fun y z => by
       rw [← finrank_unit_hom_tensor_family o hs hX dual hdual y z]
@@ -146,7 +146,7 @@ theorem isUnit_det_trace_monodromy_iff
       (hmono1 x), hd1, mul_one]
   · simp only [Matrix.of_apply]
     exact trace_monodromy_of_monodromy_eq_id tr (X w) (X' w) hcyc (hptr w) hunit (X x)
-      (monodromy_eq_id_symm _ _ (hw (X x)))
+      (CatLib.Centralizes.symm (hw (X x)))
   · obtain ⟨U, hU⟩ := not_forall.mp hw
     obtain ⟨κ, hκ⟩ := hs w (∑ i, tr (X i) (𝟙 (X i)) • encircle (X i) (X' i) (X w))
     have hK := hhaar w U
@@ -154,10 +154,10 @@ theorem isUnit_det_trace_monodromy_iff
     have hκ0 : κ = 0 := by
       by_contra hne
       apply hU
-      have h2 : κ • monodromy (X w) U = κ • 𝟙 (X w ⊗ U) := by
+      have h2 : κ • (CatLib.doubleBraiding (X w) U).hom = κ • 𝟙 (X w ⊗ U) := by
         simpa using hK
       exact smul_right_injective _ hne h2
-    have hsum : ∑ x, tr (X x) (𝟙 (X x)) * tr (X x ⊗ X w) (monodromy (X x) (X w)) =
+    have hsum : ∑ x, tr (X x) (𝟙 (X x)) * tr (X x ⊗ X w) (CatLib.doubleBraiding (X x) (X w)).hom =
         tr (X w) (∑ i, tr (X i) (𝟙 (X i)) • encircle (X i) (X' i) (X w)) := by
       rw [map_sum]
       refine Finset.sum_congr rfl fun x _ => ?_

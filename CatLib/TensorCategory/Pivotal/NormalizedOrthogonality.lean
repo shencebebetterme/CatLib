@@ -99,7 +99,7 @@ variable {k : Type*} [Field k] {C : Type u} [Category.{v} C] [MonoidalCategory C
   (m : I → I → k) (hm : ∀ v i, encircle (X i) (X' i) (X v) = m v i • 𝟙 (X v))
   (dL dR : I → k) (hdL : ∀ i, leftTrace (X i) (X' i) (𝟙 (X i)) = dL i • 𝟙 (𝟙_ C))
   (hdR : ∀ i, rightTrace (X i) (X' i) (𝟙 (X i)) = dR i • 𝟙 (𝟙_ C))
-  (hcen : ∀ w, (∀ u, monodromy (X w) (X u) = 𝟙 (X w ⊗ X u)) → w = one)
+  (hcen : ∀ w, (∀ u, (CatLib.doubleBraiding (X w) (X u)).hom = 𝟙 (X w ⊗ X u)) → w = one)
 
 include o hX hdual in
 omit [Fintype I] [DecidableEq I] [Linear k C] [MonoidalLinear k C] [BraidedCategory C]
@@ -119,7 +119,7 @@ include hX hm hdR in
 omit [Fintype I] [DecidableEq I] in
 /-- A loop around a strand that centralizes its colour is the right dimension of the colour. -/
 theorem loop_eq_rightDim_of_monodromy_eq_id (v i : I)
-    (h : monodromy (X v) (X i) = 𝟙 (X v ⊗ X i)) : m v i = dR i := by
+    (h : (CatLib.doubleBraiding (X v) (X i)).hom = 𝟙 (X v ⊗ X i)) : m v i = dR i := by
   have h2 := hm v i
   rw [encircle, h, rightPartialTrace_id, hdR i] at h2
   have h3 : (dR i - m v i) • 𝟙 (X v) = 0 := by
@@ -135,7 +135,7 @@ omit [Fintype I] [DecidableEq I] in
 on a member of the family that does not centralize that set. -/
 theorem sum_loop_eq_zero (K : Finset I) (hone : one ∈ K) (hKdual : ∀ i ∈ K, dual i ∈ K)
     (hKdec : ∀ y ∈ K, ∀ z ∈ K, ∃ D : Decomposition X (X y ⊗ X z), ∀ j, D.idx j ∈ K)
-    (w : I) (hw : ¬ ∀ i ∈ K, monodromy (X w) (X i) = 𝟙 (X w ⊗ X i)) :
+    (w : I) (hw : ¬ ∀ i ∈ K, (CatLib.doubleBraiding (X w) (X i)).hom = 𝟙 (X w ⊗ X i)) :
     ∑ i ∈ K, dL i * m w i = 0 := by
   obtain ⟨u, hu⟩ := not_forall.mp hw
   obtain ⟨huK, hu⟩ := Classical.not_imp.mp hu
@@ -148,7 +148,7 @@ theorem sum_loop_eq_zero (K : Finset I) (hone : one ∈ K) (hKdual : ∀ i ∈ K
   rw [hsum] at hkill
   by_contra hne
   apply hu
-  have h2 : (∑ i ∈ K, dL i * m w i) • monodromy (X w) (X u) =
+  have h2 : (∑ i ∈ K, dL i * m w i) • (CatLib.doubleBraiding (X w) (X u)).hom =
       (∑ i ∈ K, dL i * m w i) • 𝟙 (X w ⊗ X u) := by
     simpa using hkill
   exact smul_right_injective _ hne h2
@@ -368,13 +368,13 @@ theorem mem_of_forall_monodromy_eq_id
     (hpos : ∀ S : Finset I, S.Nonempty → ∑ i ∈ S, dL i * dR i ≠ 0)
     (K : Finset I) (hone : one ∈ K) (hKdual : ∀ i ∈ K, dual i ∈ K)
     (hKdec : ∀ y ∈ K, ∀ z ∈ K, ∃ D : Decomposition X (X y ⊗ X z), ∀ j, D.idx j ∈ K) (z : I)
-    (hz : ∀ v, (∀ i ∈ K, monodromy (X v) (X i) = 𝟙 (X v ⊗ X i)) →
-      monodromy (X v) (X z) = 𝟙 (X v ⊗ X z)) : z ∈ K := by
+    (hz : ∀ v, (∀ i ∈ K, (CatLib.doubleBraiding (X v) (X i)).hom = 𝟙 (X v ⊗ X i)) →
+      (CatLib.doubleBraiding (X v) (X z)).hom = 𝟙 (X v ⊗ X z)) : z ∈ K := by
   classical
   by_contra hzK
   let K' : Finset I :=
-    Finset.univ.filter fun v => ∀ i ∈ K, monodromy (X v) (X i) = 𝟙 (X v ⊗ X i)
-  have hmem : ∀ v, v ∈ K' ↔ ∀ i ∈ K, monodromy (X v) (X i) = 𝟙 (X v ⊗ X i) := fun v => by
+    Finset.univ.filter fun v => ∀ i ∈ K, (CatLib.doubleBraiding (X v) (X i)).hom = 𝟙 (X v ⊗ X i)
+  have hmem : ∀ v, v ∈ K' ↔ ∀ i ∈ K, (CatLib.doubleBraiding (X v) (X i)).hom = 𝟙 (X v ⊗ X i) := fun v => by
     simp [K']
   have hR := rightDim_ne_zero X X' o hs hX hdec one e1 dR hdR
   have hL := leftDim_ne_zero X X' o hs hX hdec one e1 dL hdL

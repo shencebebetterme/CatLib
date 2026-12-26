@@ -26,7 +26,7 @@ local notation "T" => Units.val (canonical k H)
 
 open CategoryTheory MonoidalCategory BraidingPeriod FiniteModuleRep
 local notation "C" => Center (FiniteModuleRep k H)
-attribute [local instance] repRigid centerRigid repFiniteTensor centerFiniteTensor
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid centerRigid repFiniteTensor centerFiniteTensor
 set_option maxHeartbeats 900000
 local notation "Δ" => Bialgebra.comulAlgHom k (B)
 

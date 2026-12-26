@@ -31,7 +31,7 @@ local notation "D" => WithConv (Module.Dual k H)
 local notation "B" => reconstructed k H
 open HopfDouble
 open scoped CatLib.FiniteVectorSpaces
-attribute [local instance] regularRigid finiteReverseDual
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid finiteReverseDual
 local notation "C" => FiniteModuleRep k H
 local notation "X₀" => RelativeCenter (𝟭 (FiniteModuleRep k H))
 local notation "Y₀" => FiniteModuleRep k (reconstructed k H)

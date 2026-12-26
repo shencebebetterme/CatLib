@@ -46,7 +46,7 @@ and `X'` of a twist). If the left and the right dimension of `X` with respect to
 `(X', X)` twisted by `t` agree and are not zero, then `a' = a`. -/
 theorem eq_of_leftTrace_id_eq_rightTrace_id_twistedSwap (X X' : C) [ExactPairing X X']
     (t : X ≅ X) (a a' : k) (ht : t.hom = a • 𝟙 X)
-    (hη : η_ X X' ≫ monodromy X X' ≫ (t.hom ⊗ₘ (a' • 𝟙 X')) = η_ X X')
+    (hη : η_ X X' ≫ (CatLib.doubleBraiding X X').hom ≫ (t.hom ⊗ₘ (a' • 𝟙 X')) = η_ X X')
     (hsph : @leftTrace C _ _ X X' _ (twistedSwap X X' t) (𝟙 X) =
       @rightTrace C _ _ X X' _ (twistedSwap X X' t) (𝟙 X))
     (hdim : @rightTrace C _ _ X X' _ (twistedSwap X X' t) (𝟙 X) ≠ 0) : a' = a := by
@@ -73,7 +73,7 @@ theorem eq_of_leftTrace_id_eq_rightTrace_id_twistedSwap (X X' : C) [ExactPairing
     have h := congrArg (fun f => f ≫ (β_ X' X).inv ≫ ε_ X X') hη
     have hs : (a • 𝟙 X ⊗ₘ a' • 𝟙 X') = (a * a') • 𝟙 (X ⊗ X') := by
       simp [MonoidalCategory.tensorHom_def, smul_smul, mul_comm]
-    simp only [monodromy, ht, hs] at h
+    simp only [CatLib.doubleBraiding, ht, hs] at h
     rw [← h]
     simp
   have h2 : η_ X X' ≫ (β_ X' X).inv ≫ ε_ X X' =
@@ -127,11 +127,11 @@ theorem IsTwist.rightAdjointMate_app_of_simple [AdmitsTensor k C] [HasSimpleBipr
   obtain ⟨a, ha⟩ := hsplit X inferInstance (θ.hom.app X)
   obtain ⟨a', ha'⟩ := Pivotal.scalarEnd_dual X (Xᘁ : C) (hsplit X inferInstance)
     (θ.hom.app (Xᘁ : C))
-  have hη : η_ X (Xᘁ : C) ≫ Pivotal.monodromy X (Xᘁ : C) ≫
+  have hη : η_ X (Xᘁ : C) ≫ (CatLib.doubleBraiding X (Xᘁ : C)).hom ≫
       ((θ.app X).hom ⊗ₘ (a' • 𝟙 (Xᘁ : C))) = η_ X (Xᘁ : C) := by
     have hnat := θ.hom.naturality (η_ X (Xᘁ : C))
     rw [hθ.app_unit, hθ X (Xᘁ : C), ha'] at hnat
-    simpa [Pivotal.monodromy, doubleBraiding] using hnat
+    simpa using hnat
   have hdim : @Pivotal.rightTrace C _ _ X Xᘁ _ (twistedPairing θ X) (𝟙 X) ≠ 0 := by
     let _ := twistedPairing θ X
     exact rightTrace_id_ne_zero_of_simple k hsplit X (Xᘁ : C)

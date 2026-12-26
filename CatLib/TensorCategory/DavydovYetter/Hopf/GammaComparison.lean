@@ -26,7 +26,7 @@ open scoped RingTheory.LinearMap
 local notation "A" => ReverseDual k H
 open HopfDouble
 open scoped CatLib.FiniteVectorSpaces
-attribute [local instance] regularRigid finiteReverseDual
+attribute [local instance] CatLib.FiniteModuleRep.finiteRigid finiteReverseDual
 local notation "X₀" => RelativeCenter (𝟭 (FiniteModuleRep k H))
 local notation "T" => finiteRelative k (𝟭 (FiniteModuleRep k H))
 local notation "V" => FiniteModuleRep.restrict k (ofAlgebra k H)

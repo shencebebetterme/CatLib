@@ -256,15 +256,15 @@ omit [Preadditive C] [MonoidalPreadditive C] in
 `Y` around `V`, followed by the double braiding of `V` with `U`. -/
 theorem rightPartialTrace_monodromy_tensor (Y Y' : C) [ExactPairing Y Y'] [ExactPairing Y' Y]
     (V U : C) :
-    rightPartialTrace Y Y' ((α_ V U Y).hom ≫ monodromy V (U ⊗ Y) ≫ (α_ V U Y).inv) =
-      encircle Y Y' V ▷ U ≫ monodromy V U := by
-  have h1 : rightPartialTrace Y Y' ((α_ V U Y).hom ≫ monodromy V (U ⊗ Y) ≫ (α_ V U Y).inv) =
+    rightPartialTrace Y Y' ((α_ V U Y).hom ≫ (CatLib.doubleBraiding V (U ⊗ Y)).hom ≫ (α_ V U Y).inv) =
+      encircle Y Y' V ▷ U ≫ (CatLib.doubleBraiding V U).hom := by
+  have h1 : rightPartialTrace Y Y' ((α_ V U Y).hom ≫ (CatLib.doubleBraiding V (U ⊗ Y)).hom ≫ (α_ V U Y).inv) =
       (β_ V U).hom ≫ U ◁ encircle Y Y' V ≫ (β_ U V).hom := by
-    rw [monodromy_tensor, rightPartialTrace_comp_left, rightPartialTrace_comp_right,
+    rw [CatLib.doubleBraiding_tensor_right_hom, rightPartialTrace_comp_left, rightPartialTrace_comp_right,
       rightPartialTrace_whiskerLeft]
     rfl
   rw [h1]
-  simp [monodromy]
+  simp [CatLib.doubleBraiding]
 
 end braided
 
