@@ -69,8 +69,8 @@ example (k G H : Type u) [Field k] [CommGroup G] [CommGroup H] (f : G →* H) :
 -- The matrix model even permits three independent universes.
 example {k G H : Type*} [Field k] [CommGroup G] [CommGroup H] (f : G →* H)
     (v : cocycles G kˣ) (w : cocycles H kˣ) (h : ∀ a, v.val.2 a a = w.val.2 (f a) (f a)) :
-    ∃ (F : CatLib.TensorCategory.VecG k (QuantumTopology.matrixGrading v) ⥤
-             CatLib.TensorCategory.VecG k (QuantumTopology.matrixGrading w))
+    ∃ (F : CatLib.TensorCategory.VecG k (AbelianThreeCocycle.associator v) ⥤
+             CatLib.TensorCategory.VecG k (AbelianThreeCocycle.associator w))
       (_ : F.Additive) (_ : F.Linear k) (_ : F.Braided),
       ∀ Y, F.essImage Y ↔ ∀ i, Y.deg i ∈ Set.range f := by
   obtain ⟨F,a,l,b,_,_,support,_⟩ := QuantumTopology.pushforward_on_degrees v w f h

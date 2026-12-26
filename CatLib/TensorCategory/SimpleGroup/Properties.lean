@@ -116,7 +116,7 @@ open groupCohomology
 
 section Single
 
-variable (k : Type u₁) [Field k] {G : Type v₁} [Group G] (ω : mulCocycles₃ G kˣ)
+variable (k : Type u₁) [Field k] {G : Type v₁} [Group G] (ω : associatorCocycles G kˣ)
 
 /-- The one-dimensional objects `δ_g` of the category of `G`-graded vector spaces over a
 field, `G` finite, identify `G` with the group of isomorphism classes of simple objects. -/

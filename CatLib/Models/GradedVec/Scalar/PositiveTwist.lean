@@ -43,7 +43,7 @@ variable {G : Type v}
 
 section Norm
 
-variable [CommGroup G] {ω : mulCocycles₃ G ℂˣ} (ψ : G → G → ℂˣ)
+variable [CommGroup G] {ω : associatorCocycles G ℂˣ} (ψ : G → G → ℂˣ)
   (h : ∀ a b c, ω.1 a b c * ψ b c * ψ a (b * c) = ω.1 a b c * ψ a b * ψ (a * b) c)
 
 /-- The isomorphism `δ_a ⊗ δ_b ≅ δ_{ab}` with scalar one. -/
@@ -175,9 +175,9 @@ noncomputable def latticeTwist (a b : Multiplicative (ℤ × ℤ)) : ℂˣ :=
 
 /-- The lattice twist is a 2-cocycle. -/
 theorem latticeTwist_cocycle (a b c : Multiplicative (ℤ × ℤ)) :
-    (1 : mulCocycles₃ (Multiplicative (ℤ × ℤ)) ℂˣ).1 a b c * latticeTwist b c *
+    (1 : associatorCocycles (Multiplicative (ℤ × ℤ)) ℂˣ).1 a b c * latticeTwist b c *
         latticeTwist a (b * c) =
-      (1 : mulCocycles₃ (Multiplicative (ℤ × ℤ)) ℂˣ).1 a b c * latticeTwist a b *
+      (1 : associatorCocycles (Multiplicative (ℤ × ℤ)) ℂˣ).1 a b c * latticeTwist a b *
         latticeTwist (a * b) c := by
   apply Units.ext
   simp only [latticeTwist, Units.val_mul, Units.val_mk0, mul_assoc, ← Complex.ofReal_mul,
@@ -188,8 +188,8 @@ theorem latticeTwist_cocycle (a b c : Multiplicative (ℤ × ℤ)) :
 /-- The twist of the category of `ℤ × ℤ`-graded vector spaces by `exp (a₁ b₂)` is not
 monoidally isomorphic to any unitary monoidal functor. -/
 theorem not_iso_isUnitaryMonoidalFunctor_latticeTwist
-    (G' : VecG ℂ (1 : mulCocycles₃ (Multiplicative (ℤ × ℤ)) ℂˣ) ⥤
-      VecG ℂ (1 : mulCocycles₃ (Multiplicative (ℤ × ℤ)) ℂˣ)) [G'.Monoidal]
+    (G' : VecG ℂ (1 : associatorCocycles (Multiplicative (ℤ × ℤ)) ℂˣ) ⥤
+      VecG ℂ (1 : associatorCocycles (Multiplicative (ℤ × ℤ)) ℂˣ)) [G'.Monoidal]
     (hG : CatLib.Unitary.IsUnitary G') (e : relabel 1 ≅ G') :
     letI := relabelMonoidal latticeTwist latticeTwist_cocycle
     ¬ NatTrans.IsMonoidal e.hom := by

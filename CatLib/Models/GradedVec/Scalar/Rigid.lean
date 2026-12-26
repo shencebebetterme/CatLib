@@ -17,13 +17,13 @@ universe u v
 
 open CategoryTheory MonoidalCategory
 
-namespace groupCohomology.IsMulCocycle₃B
+namespace CatLib.IsAssociatorCocycle
 
 variable {G M : Type*} [Group G] [CommGroup M] {ω : G → G → G → M}
 
 /-- The relation between the values of a 3-cocycle that makes the two zigzag identities of
 the duality of `Vec_G^ω` agree. -/
-theorem map_inv_zigzag (h : IsMulCocycle₃B ω) (g : G) :
+theorem map_inv_zigzag (h : IsAssociatorCocycle ω) (g : G) :
     ω g g⁻¹ g * ω g⁻¹ g g⁻¹ * (ω 1 1 g * ω g 1 1) * (ω 1 1 g⁻¹ * ω g⁻¹ 1 1) = 1 := by
   have h1 := h g g⁻¹ g g⁻¹
   have h2 := h 1 1 g g⁻¹
@@ -40,19 +40,19 @@ theorem map_inv_zigzag (h : IsMulCocycle₃B ω) (g : G) :
   simp only [ofMul_mul, ofMul_one] at h1 h2 h3 h4 h5 ⊢
   linear_combination (norm := abel) -h1 - h2 - h3 - h4 + h5 + h5
 
-end groupCohomology.IsMulCocycle₃B
+end CatLib.IsAssociatorCocycle
 
 namespace CatLib.TensorCategory
 
 namespace VecG
 
 variable {k : Type u} [CommRing k] {G : Type v} [Group G]
-  {ω : groupCohomology.mulCocycles₃ G kˣ}
+  {ω : CatLib.associatorCocycles G kˣ}
 
 attribute [local ext (iff := false)] hom_ext
 
 /-- The scalar of the evaluation `X* ⊗ X ⟶ 𝟙` on a basis vector of degree `g`. -/
-def evScalar (ω : groupCohomology.mulCocycles₃ G kˣ) (g : G) : kˣ :=
+def evScalar (ω : CatLib.associatorCocycles G kˣ) (g : G) : kˣ :=
   (ω.1 g g⁻¹ g)⁻¹ * ((ω.1 1 1 g)⁻¹ * (ω.1 g 1 1)⁻¹)
 
 theorem mul_evScalar (g : G) :
@@ -61,7 +61,7 @@ theorem mul_evScalar (g : G) :
 
 theorem inv_mul_evScalar (g : G) :
     (ω.1 g⁻¹ g g⁻¹)⁻¹ * evScalar ω g = ω.1 g⁻¹ 1 1 * ω.1 1 1 g⁻¹ := by
-  have h := groupCohomology.IsMulCocycle₃B.map_inv_zigzag ω.2 g
+  have h := CatLib.IsAssociatorCocycle.map_inv_zigzag ω.2 g
   unfold evScalar
   apply Additive.ofMul.injective
   have h := congrArg Additive.ofMul h
@@ -159,7 +159,7 @@ theorem coev_ev (X : VecG k ω) :
 
 /-- The scalar of the evaluation `X ⊗ X* ⟶ 𝟙` of the left duality on a basis vector of
 degree `g`. -/
-def evLScalar (ω : groupCohomology.mulCocycles₃ G kˣ) (g : G) : kˣ :=
+def evLScalar (ω : CatLib.associatorCocycles G kˣ) (g : G) : kˣ :=
   (ω.1 g⁻¹ g g⁻¹)⁻¹ * ((ω.1 1 1 g⁻¹)⁻¹ * (ω.1 g⁻¹ 1 1)⁻¹)
 
 theorem mul_evLScalar (g : G) :
@@ -168,7 +168,7 @@ theorem mul_evLScalar (g : G) :
 
 theorem inv_mul_evLScalar (g : G) :
     (ω.1 g g⁻¹ g)⁻¹ * evLScalar ω g = ω.1 g 1 1 * ω.1 1 1 g := by
-  have h := groupCohomology.IsMulCocycle₃B.map_inv_zigzag ω.2 g
+  have h := CatLib.IsAssociatorCocycle.map_inv_zigzag ω.2 g
   unfold evLScalar
   apply Additive.ofMul.injective
   have h := congrArg Additive.ofMul h

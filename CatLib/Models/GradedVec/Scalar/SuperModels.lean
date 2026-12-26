@@ -7,7 +7,7 @@ module
 Graded vector spaces in the matrix model: braidings given by signs, and super vector spaces,
 the toric code and the three fermion category as pointed braided categories.
 -/
-public import CatLib.GroupTheory.AbelianThreeCocycle.Cyclic
+public import CatLib.GroupTheory.AbelianThirdCohomology
 public import CatLib.Models.GradedVec.Scalar.PushforwardBraided
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
@@ -47,10 +47,12 @@ variable {A : Type v} [AddCommGroup A]
 /-- The abelian 3-cocycle on `Multiplicative A` of a biadditive form `B` with values in
 `ℤ/2`: trivial first component and second component `(-1)^(B a b)`. -/
 def signCocycle (B : A → A → ZMod 2) (hl : ∀ a b x, B (a + b) x = B a x + B b x)
-    (hr : ∀ x a b, B x (a + b) = B x a + B x b) : mulAbelianCocycles₃ (Multiplicative A) kˣ :=
-  mulAbelianCocycles₃.ofBicharacter (fun a b => zsign k (B a.toAdd b.toAdd))
-    (fun a b x => by rw [toAdd_mul, hl, zsign_add])
-    (fun x a b => by rw [toAdd_mul, hr, zsign_add])
+    (hr : ∀ x a b, B x (a + b) = B x a + B x b) : AbelianThreeCocycle.cocycles (Multiplicative A) kˣ :=
+  AbelianThreeCocycle.ofBicharacter (MonoidHom.mk'
+    (fun a => MonoidHom.mk' (fun b => zsign k (B a.toAdd b.toAdd))
+      (fun x y => by rw [toAdd_mul, hr, zsign_add]))
+    (fun a b => MonoidHom.ext fun x => by
+      simp only [MonoidHom.mk'_apply, MonoidHom.mul_apply, toAdd_mul, hl, zsign_add]))
 
 variable {k}
 
@@ -84,7 +86,7 @@ variable (k : Type u) [CommRing k]
 
 /-- The abelian 3-cocycle of the model of super vector spaces: `ℤ/2` with trivial associator
 and braiding `(-1)^(a b)`. -/
-def sVecCocycle : mulAbelianCocycles₃ (Multiplicative (ZMod 2)) kˣ :=
+def sVecCocycle : AbelianThreeCocycle.cocycles (Multiplicative (ZMod 2)) kˣ :=
   signCocycle k (fun a b => a * b) (fun a b x => add_mul a b x) (fun x a b => mul_add x a b)
 
 variable {k}

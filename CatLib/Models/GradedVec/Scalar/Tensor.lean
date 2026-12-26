@@ -31,7 +31,7 @@ namespace CatLib.TensorCategory
 namespace VecG
 
 variable {k : Type u} [Field k] {G : Type v} [Group G]
-  {ω : groupCohomology.mulCocycles₃ G kˣ}
+  {ω : CatLib.associatorCocycles G kˣ}
 
 /-- For every group `G` and every field `k`, the category `Vec_G^ω` is a tensor category. -/
 theorem isTensor : AdmitsTensor k (VecG k ω) :=

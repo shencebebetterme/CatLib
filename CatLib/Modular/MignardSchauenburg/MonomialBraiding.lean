@@ -27,7 +27,7 @@ namespace VecG
 
 open Center
 
-variable {k : Type u} [CommRing k] {G : Type v} [Group G] {ω : mulCocycles₃ G kˣ}
+variable {k : Type u} [CommRing k] {G : Type v} [Group G] {ω : associatorCocycles G kˣ}
 
 /-- A degree-preserving matrix that intertwines the matrices at lines, as a morphism of the
 centre. -/

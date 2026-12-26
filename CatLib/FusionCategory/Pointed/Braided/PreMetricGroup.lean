@@ -31,10 +31,10 @@ Route: the self-braiding scalars form a quadratic form (`exists_preMetricGroup_o
 Lemma 8.4.2, from the double braiding); each category has a skeletal model with classes matched
 (`IsGroupOfSimples.exists_isBraidedEquivalence_to_vecG`, for Exercises 8.4.3 and 8.4.8); cocycles
 with equal diagonals are cohomologous by the injectivity in the theorem of Eilenberg and Mac Lane,
-8.4.9 (`IsAbelianMulCocycle₃.exists_coboundary_of_diag_eq_one`), hence by Exercise 8.4.6 their
+8.4.9 (`AbelianThreeCocycle.exists_boundary`), hence by Exercise 8.4.6 their
 models are braided equivalent (`VecG.isBraidedEquivalent_of_diag_eq`); an equivalence preserves
 the scalars (`IsBraidedEquivalence.exists_mulEquiv_braiding_self`); every form occurs by the
-surjectivity in 8.4.9 (`exists_isAbelianMulCocycle₃_diag_eq`).
+surjectivity in 8.4.9 (`AbelianThreeCocycle.exists_laws_of_quadratic`).
 Departure: the bijection is obtained from these facts and not from the equivalence with the
 category of pre-metric groups of the source, so that Exercise 8.4.13, which shows that functor
 faithful, is not needed. The injectivity is proved on cocycles, in place of the braided functor to
@@ -66,7 +66,7 @@ theorem pointedBraidedFusion_classified_by_preMetricGroup_proved (k : Type w) [F
     exact isBraidedEquivalent_iff_exists_mulEquiv_of_models ha hb
       (fun g => hq g _ ⟨Iso.refl _⟩) (fun h => hr h _ ⟨Iso.refl _⟩) hF hFfix hF' hFfix'
   · obtain ⟨ζ, hf, hs, hq⟩ := VecG.exists_braiding_self_eq_of_preMetricGroup P
-    exact ⟨VecG k (mulAbelianCocycles₃.toCocycle ζ), inferInstance, inferInstance, inferInstance,
+    exact ⟨VecG k (AbelianThreeCocycle.associator ζ), inferInstance, inferInstance, inferInstance,
       inferInstance, inferInstance, hf, hs.isPointed, _, hs, hq⟩
 
 end CatLib.TensorCategory

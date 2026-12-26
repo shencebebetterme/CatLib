@@ -26,7 +26,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 600000
 
 section Graded
-variable {G : Type*} [Group G] (ω : mulCocycles₃ G ℂˣ)
+variable {G : Type*} [Group G] (ω : associatorCocycles G ℂˣ)
 local notation "V" => CatLib.TensorCategory.VecG ℂ ω
 
 /-- The Hilbert adjoint on homogeneous matrices with its complete C*-norm. -/
@@ -63,7 +63,7 @@ theorem polar [IsUnitaryCocycle ω] (F : V ⥤ V) [F.Monoidal] [F.IsEquivalence]
 end Graded
 
 abbrev lattice := Multiplicative (ℤ × ℤ)
-abbrev trivial : mulCocycles₃ lattice ℂˣ := 1
+abbrev trivial : associatorCocycles lattice ℂˣ := 1
 abbrev Space := CatLib.TensorCategory.VecG ℂ trivial
 
 theorem infinite : Infinite (SimpleClass Space) :=

@@ -28,14 +28,14 @@ open groupCohomology
 simple objects and braid with themselves by the values of the form. -/
 theorem exists_braiding_self_eq_of_preMetricGroup {k : Type u} [Field k] [IsAlgClosed k]
     (P : PreMetricGroup.{v₁} kˣ) :
-    ∃ ζ : mulAbelianCocycles₃ (Multiplicative P.carrier) kˣ,
-      AdmitsFusion k (VecG k (mulAbelianCocycles₃.toCocycle ζ)) ∧
-      IsGroupOfSimples (fun g => single k (mulAbelianCocycles₃.toCocycle ζ) g) ∧
-      ∀ g (X : VecG k (mulAbelianCocycles₃.toCocycle ζ)),
-        Nonempty (X ≅ single k (mulAbelianCocycles₃.toCocycle ζ) g) →
+    ∃ ζ : AbelianThreeCocycle.cocycles (Multiplicative P.carrier) kˣ,
+      AdmitsFusion k (VecG k (AbelianThreeCocycle.associator ζ)) ∧
+      IsGroupOfSimples (fun g => single k (AbelianThreeCocycle.associator ζ) g) ∧
+      ∀ g (X : VecG k (AbelianThreeCocycle.associator ζ)),
+        Nonempty (X ≅ single k (AbelianThreeCocycle.associator ζ) g) →
         (β_ X X).hom = (((P.form g.toAdd).toMul : kˣ) : k) • 𝟙 (X ⊗ X) := by
   have : Finite (Multiplicative P.carrier) := inferInstanceAs (Finite P.carrier)
-  obtain ⟨ω, c, h, hc⟩ := exists_isAbelianMulCocycle₃_diag_eq
+  obtain ⟨ω, c, h, hc⟩ := AbelianThreeCocycle.exists_laws_of_quadratic
     (fun x n hn => Units.exists_pow_eq_of_isAlgClosed x n hn)
     (fun a : Multiplicative P.carrier => (P.form a.toAdd).toMul)
     (fun a => congrArg Additive.toMul (P.form.map_neg a.toAdd))

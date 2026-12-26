@@ -32,7 +32,7 @@ namespace CatLib.TensorCategory
 
 namespace VecG
 
-variable {G : Type v} [Group G] {ω : groupCohomology.mulCocycles₃ G ℂˣ}
+variable {G : Type v} [Group G] {ω : CatLib.associatorCocycles G ℂˣ}
 
 /-- Every `f ≫ f†` for a morphism `f` of `Vec_G^ω` is `g ≫ g†` for a self-adjoint endomorphism `g`
 of the source of `f`. -/

@@ -29,7 +29,7 @@ namespace CatLib.TensorCategory
 namespace VecG
 
 variable {k : Type u} [Field k] {G : Type v} [Group G]
-  {ω : groupCohomology.mulCocycles₃ G kˣ}
+  {ω : CatLib.associatorCocycles G kˣ}
 
 /-- For a finite group `G` and a field `k`, the category `Vec_G^ω` is a fusion category. -/
 instance isFusion [Finite G] : AdmitsFusion k (VecG k ω) :=

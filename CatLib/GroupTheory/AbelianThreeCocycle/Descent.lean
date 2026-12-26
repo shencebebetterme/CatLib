@@ -23,9 +23,9 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 * `exists_coboundary_cyclic`: on every cyclic group, by descent from the integers.
 -/
 
-namespace groupCohomology
+namespace CatLib.AbelianThreeCocycle
 
-namespace AddAbelianCocycle
+namespace AdditiveCocycle
 
 variable {X Y M : Type*} [AddCommGroup X] [AddCommGroup Y] [AddCommGroup M]
 
@@ -239,6 +239,6 @@ theorem exists_coboundary_cyclic {ω : Y → Y → Y → M} {c : Y → Y → M} 
   obtain ⟨q, rfl⟩ := AddSubgroup.mem_closure_singleton.1 hb'
   exact hκ' p q
 
-end AddAbelianCocycle
+end AdditiveCocycle
 
-end groupCohomology
+end CatLib.AbelianThreeCocycle

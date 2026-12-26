@@ -29,7 +29,7 @@ variable {G : Type v} [Group G]
 
 section Adjoint
 
-variable {ω : groupCohomology.mulCocycles₃ G ℂˣ}
+variable {ω : CatLib.associatorCocycles G ℂˣ}
 
 /-- The adjoint of a morphism: the conjugate transpose of its matrix. -/
 def adjoint {X Y : VecG ℂ ω} (f : X ⟶ Y) : Y ⟶ X :=
@@ -84,7 +84,7 @@ theorem adjoint_tensorHom {W X Y Z : VecG ℂ ω} (f : W ⟶ X) (g : Y ⟶ Z) :
 end Adjoint
 
 /-- A 3-cocycle with complex values of absolute value one. -/
-class IsUnitaryCocycle (ω : groupCohomology.mulCocycles₃ G ℂˣ) : Prop where
+class IsUnitaryCocycle (ω : CatLib.associatorCocycles G ℂˣ) : Prop where
   norm_eq_one : ∀ a b c : G, ‖(ω.1 a b c : ℂ)‖ = 1
 
 theorem star_val_eq_inv {u : ℂˣ} (h : ‖(u : ℂ)‖ = 1) : star (u : ℂ) = ((u⁻¹ : ℂˣ) : ℂ) := by
@@ -94,14 +94,14 @@ theorem star_val_eq_inv {u : ℂˣ} (h : ‖(u : ℂ)‖ = 1) : star (u : ℂ) =
 theorem star_inv_val_eq {u : ℂˣ} (h : ‖(u : ℂ)‖ = 1) : star ((u⁻¹ : ℂˣ) : ℂ) = u := by
   rw [← star_val_eq_inv h, star_star]
 
-instance isUnitaryCocycle_one : IsUnitaryCocycle (1 : groupCohomology.mulCocycles₃ G ℂˣ) where
+instance isUnitaryCocycle_one : IsUnitaryCocycle (1 : CatLib.associatorCocycles G ℂˣ) where
   norm_eq_one _ _ _ := by
     change ‖((1 : ℂˣ) : ℂ)‖ = 1
     rw [Units.val_one, norm_one]
 
 section Unitary
 
-variable {ω : groupCohomology.mulCocycles₃ G ℂˣ}
+variable {ω : CatLib.associatorCocycles G ℂˣ}
 
 /-- The associator of `Vec_G^ω` is unitary exactly when the values of `ω` have absolute
 value one; this is the direction used for the unitary structure. -/

@@ -27,7 +27,7 @@ namespace VecG
 
 open Center
 
-variable {k : Type u} [CommRing k] {G : Type v} [Group G] {ω : mulCocycles₃ G kˣ}
+variable {k : Type u} [CommRing k] {G : Type v} [Group G] {ω : associatorCocycles G kˣ}
 
 /-- The matrix of the underlying morphism of a morphism of the centre. -/
 noncomputable abbrev centerMat {X Y : Center (VecG k ω)} (f : X ⟶ Y) :
@@ -117,7 +117,7 @@ theorem centerMat_isShift {η X : Center (VecG k ω)} {φ : η ⊗ X ⟶ X}
 open scoped Classical in
 /-- A polynomial in an endomorphism with a diagonal matrix has the diagonal matrix of the values
 of the polynomial. -/
-theorem centerMat_aeval {k : Type u} [Field k] {ω : mulCocycles₃ G kˣ}
+theorem centerMat_aeval {k : Type u} [Field k] {ω : associatorCocycles G kˣ}
     {X : Center (VecG k ω)} (R : End X) (r : centerι X → k)
     (hR : ∀ p q, centerMat R.asHom p q = if p = q then r p else 0) (P : Polynomial k)
     (p q : centerι X) :

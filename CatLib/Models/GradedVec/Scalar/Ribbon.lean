@@ -29,7 +29,7 @@ open CategoryTheory MonoidalCategory
 namespace CatLib.TensorCategory.VecG
 open groupCohomology
 
-theorem id_unit_ne_zero {k : Type u} [Field k] {G : Type v} [Group G] (ω : mulCocycles₃ G kˣ) :
+theorem id_unit_ne_zero {k : Type u} [Field k] {G : Type v} [Group G] (ω : associatorCocycles G kˣ) :
     𝟙 (𝟙_ (VecG k ω)) ≠ 0 :=
   id_single_ne_zero (ω := ω) 1
 

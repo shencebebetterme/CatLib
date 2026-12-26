@@ -35,12 +35,12 @@ theorem IsSlightlyDegenerate.exists_simple_fermion (h : IsSlightlyDegenerate k C
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   obtain ⟨F, _, ⟨_, _, _, _, _⟩, _⟩ := h
   have : MonoidalPreadditive C := AdmitsMultitensor.monoidalPreadditive k
-  let f : VecG k (mulAbelianCocycles₃.toCocycle (VecG.sVecCocycle k)) :=
+  let f : VecG k (AbelianThreeCocycle.associator (VecG.sVecCocycle k)) :=
     VecG.single k _ (Multiplicative.ofAdd 1)
   let X' : (mugerCenter C).FullSubcategory := F.objPreimage f
   let e : F.obj X' ≅ f := F.objObjPreimageIso f
   have h1 : (β_ (F.obj X') (F.obj X')).hom = -𝟙 _ :=
-    braiding_self_eq_neg_id_of_iso (C := VecG k (mulAbelianCocycles₃.toCocycle
+    braiding_self_eq_neg_id_of_iso (C := VecG k (AbelianThreeCocycle.associator
       (VecG.sVecCocycle k))) e (VecG.braiding_single_sVec k)
   have h2 : (β_ X' X').hom = -𝟙 _ := braiding_self_eq_neg_id_of_map (k := k) F h1
   have hs : Simple X' := by
@@ -52,14 +52,14 @@ theorem IsSlightlyDegenerate.exists_simple_fermion (h : IsSlightlyDegenerate k C
     rw [Functor.map_neg, CategoryTheory.Functor.map_id] at h3
     exact h3
   · obtain ⟨t⟩ := VecG.nonempty_single_tensor_single_iso (k := k)
-      (ω := mulAbelianCocycles₃.toCocycle (VecG.sVecCocycle k)) (Multiplicative.ofAdd 1)
+      (ω := AbelianThreeCocycle.associator (VecG.sVecCocycle k)) (Multiplicative.ofAdd 1)
       (Multiplicative.ofAdd 1)
     let i : F.obj (X' ⊗ X') ≅ F.obj (𝟙_ _) :=
       (Functor.Monoidal.μIso F X' X').symm ≪≫ (e ⊗ᵢ e) ≪≫ t ≪≫ Functor.Monoidal.εIso F
     exact ⟨(mugerCenter C).ι.mapIso (F.preimageIso i)⟩
   · rintro ⟨j⟩
     let j' : X' ≅ 𝟙_ _ := (mugerCenter C).ι.preimageIso j
-    have h4 : Nonempty (VecG.single k (mulAbelianCocycles₃.toCocycle (VecG.sVecCocycle k))
+    have h4 : Nonempty (VecG.single k (AbelianThreeCocycle.associator (VecG.sVecCocycle k))
         (Multiplicative.ofAdd (1 : ZMod 2)) ≅ VecG.single k _ 1) :=
       ⟨e.symm ≪≫ F.mapIso j' ≪≫ (Functor.Monoidal.εIso F).symm⟩
     exact absurd (congrArg Multiplicative.toAdd (VecG.single_iso_iff.1 h4)) (by decide)

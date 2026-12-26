@@ -24,14 +24,14 @@ open groupCohomology Center
 variable {k : Type u} [CommRing k] {G : Type v₂} [CommGroup G]
 
 /-- The matrix of a composite through a tensor product, as a double sum. -/
-theorem mat_comp_tensor_apply {H : Type v₁} [Group H] {ω : mulCocycles₃ H kˣ} {W Z : VecG k ω}
+theorem mat_comp_tensor_apply {H : Type v₁} [Group H] {ω : associatorCocycles H kˣ} {W Z : VecG k ω}
     (A B : VecG k ω) (f : W ⟶ A ⊗ B) (g : A ⊗ B ⟶ Z) (w : W.ι) (z : Z.ι) :
     mat (f ≫ g) w z = ∑ a : A.ι, ∑ b : B.ι, mat f w (a, b) * mat g (a, b) z := by
   rw [mat_comp_apply]
   exact Fintype.sum_prod_type _
 
 /-- The matrix of a composite through a triple tensor product, as a triple sum. -/
-theorem mat_comp_tensor₃_apply {H : Type v₁} [Group H] {ω : mulCocycles₃ H kˣ}
+theorem mat_comp_tensor₃_apply {H : Type v₁} [Group H] {ω : associatorCocycles H kˣ}
     {W Z : VecG k ω} (A B C : VecG k ω) (f : W ⟶ (A ⊗ B) ⊗ C) (g : (A ⊗ B) ⊗ C ⟶ Z) (w : W.ι)
     (z : Z.ι) :
     mat (f ≫ g) w z =

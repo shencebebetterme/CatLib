@@ -73,11 +73,11 @@ namespace VecG
 
 open Center
 
-variable {k : Type u} [Field k] {G : Type v} [Group G] {ω : mulCocycles₃ G kˣ}
+variable {k : Type u} [Field k] {G : Type v} [Group G] {ω : associatorCocycles G kˣ}
 
 /-- The twist of the pivotal structure that the centre of `Vec_G^ω` inherits. -/
 noncomputable abbrev centerTwist (k : Type u) [Field k] {G : Type v} [Group G]
-    (ω : mulCocycles₃ G kˣ) : 𝟭 (Center (VecG k ω)) ≅ 𝟭 (Center (VecG k ω)) :=
+    (ω : associatorCocycles G kˣ) : 𝟭 (Center (VecG k ω)) ≅ 𝟭 (Center (VecG k ω)) :=
   pivotalTwist (Center (VecG k ω)) pivotalIso pivotalIso_naturality
 
 /-- A central object with a basis vector is not zero. -/

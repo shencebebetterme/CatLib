@@ -32,7 +32,7 @@ namespace CatLib.TensorCategory
 
 namespace VecG
 
-variable {G : Type v} [Group G] (ω : groupCohomology.mulCocycles₃ G ℂˣ)
+variable {G : Type v} [Group G] (ω : CatLib.associatorCocycles G ℂˣ)
 
 /-- For every group, `Vec_G^ω` over the complex numbers is a semisimple C*-category. -/
 theorem isSemisimpleCStarCategory : IsSemisimpleCStarCategory (VecG ℂ ω) :=
@@ -67,7 +67,7 @@ theorem exists_semisimpleCStarTensor_equivalence_not_unitary :
           ∀ (G : C' ⥤ C') [G.Monoidal] (η : F ≅ G),
             IsUnitaryMonoidalEquivalence G → ¬ NatTrans.IsMonoidal η.hom := by
   let := relabelMonoidal latticeTwist latticeTwist_cocycle
-  refine ⟨VecG ℂ (1 : groupCohomology.mulCocycles₃ (Multiplicative (ℤ × ℤ)) ℂˣ), inferInstance,
+  refine ⟨VecG ℂ (1 : CatLib.associatorCocycles (Multiplicative (ℤ × ℤ)) ℂˣ), inferInstance,
     inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, isCStarTensorCategory 1,
     isSemisimpleCStarCategory 1, isTensor, ?_, relabel 1, inferInstance,
     IsFaithfulExactLinear.of_isEquivalence _, inferInstance, ?_⟩

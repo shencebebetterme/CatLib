@@ -52,7 +52,7 @@ theorem half_signs [CharZero k] (a b : Multiplicative (ZMod 2)) :
     simp [VecG.sVecCocycle_braid, h1, VecG.zsign_zero, VecG.zsign_one] <;> norm_num
 
 /-- Super vector spaces, as graded vector spaces. -/
-abbrev SVec := VecG k (mulAbelianCocycles₃.toCocycle (VecG.sVecCocycle k))
+abbrev SVec := VecG k (AbelianThreeCocycle.associator (VecG.sVecCocycle k))
 
 /-- The parity involution of super vector spaces. -/
 def parityMap : 𝟭 (SVec k) ⟶ 𝟭 (SVec k) where

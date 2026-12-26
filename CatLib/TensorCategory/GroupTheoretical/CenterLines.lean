@@ -24,7 +24,7 @@ namespace VecG
 
 open Center ToricCenter
 
-variable {k : Type u} [CommRing k] {G : Type v} [Group G] {ω : mulCocycles₃ G kˣ}
+variable {k : Type u} [CommRing k] {G : Type v} [Group G] {ω : associatorCocycles G kˣ}
 
 /-- The matrix of a left whiskering. -/
 theorem mat_whiskerLeft_apply (W : VecG k ω) {X Y : VecG k ω} (f : X ⟶ Y) (w w' : W.ι)
@@ -64,7 +64,7 @@ noncomputable def centerLineMat (X : Center (VecG k ω)) (g : G) :
   Matrix.of fun i j => mat (X.2.β (single k ω g)).hom (i, PUnit.unit) (PUnit.unit, j)
 
 /-- The scalar that makes the matrices of a central object of degree `1` multiplicative. -/
-def lineNorm (ω : mulCocycles₃ G kˣ) (g : G) : kˣ :=
+def lineNorm (ω : associatorCocycles G kˣ) (g : G) : kˣ :=
   ω.1 1 1 g * ω.1 g 1 1
 
 /-- The half-braiding at any object, in terms of the matrices at lines. -/

@@ -26,14 +26,14 @@ namespace VecG
 section Iso
 
 variable {k : Type u} [CommRing k] {G : Type v} [Group G]
-  {ω : groupCohomology.mulCocycles₃ G kˣ}
+  {ω : CatLib.associatorCocycles G kˣ}
 
 end Iso
 
 section Traces
 
 variable {k : Type u} [CommRing k] {G : Type v} [Group G]
-  {ω : groupCohomology.mulCocycles₃ G kˣ}
+  {ω : CatLib.associatorCocycles G kˣ}
 
 /-- The scalars of the evaluations of the two dualities of `Vec_G^ω` are inverse to each
 other. -/
@@ -137,7 +137,7 @@ end Traces
 
 section Scalars
 
-variable {k : Type u} [Field k] {G : Type v} [Group G] {ω : groupCohomology.mulCocycles₃ G kˣ}
+variable {k : Type u} [Field k] {G : Type v} [Group G] {ω : CatLib.associatorCocycles G kˣ}
 
 /-- Over a field, the scalar dimension of an object is the number of its basis vectors. -/
 theorem scalarDim_eq (X : VecG k ω) :

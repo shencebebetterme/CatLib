@@ -15,18 +15,6 @@ public import Mathlib.GroupTheory.OrderOfElement
 
 namespace groupCohomology
 
-section Bicharacter
-
-variable {G A : Type*} [CommGroup G] [CommGroup A]
-
-/-- The abelian 3-cocycle `(1, c)` of a bicharacter `c`. -/
-def mulAbelianCocycles₃.ofBicharacter (c : G → G → A)
-    (hl : ∀ a b d : G, c (a * b) d = c a d * c b d)
-    (hr : ∀ a b d : G, c a (b * d) = c a b * c a d) : mulAbelianCocycles₃ G A :=
-  ⟨(1, c), (isAbelianMulCocycle₃_one_left_iff c).2 ⟨hl, hr⟩⟩
-
-end Bicharacter
-
 variable {A : Type*} [CommGroup A]
 
 section Cyclic

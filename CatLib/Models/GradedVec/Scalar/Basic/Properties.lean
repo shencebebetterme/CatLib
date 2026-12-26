@@ -22,7 +22,7 @@ namespace CatLib.TensorCategory
 namespace VecG
 
 variable {k : Type u} [CommRing k] {G : Type v} [Group G]
-  {ω : groupCohomology.mulCocycles₃ G kˣ} {X Y : VecG k ω}
+  {ω : CatLib.associatorCocycles G kˣ} {X Y : VecG k ω}
 
 theorem deg_eq_of_mat_ne_zero (f : X ⟶ Y) {i : X.ι} {j : Y.ι} (h : mat f i j ≠ 0) :
     X.deg i = Y.deg j := by

@@ -26,7 +26,7 @@ open groupCohomology
 
 section Fusion
 
-variable {G : Type v} [Group G] {ω : mulCocycles₃ G ℂˣ}
+variable {G : Type v} [Group G] {ω : associatorCocycles G ℂˣ}
 
 /-- The dagger of `Vec_G^ω` over the complex numbers: the conjugate transpose. -/
 instance instDaggerCategory : DaggerCategory (VecG ℂ ω) :=

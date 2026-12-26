@@ -3,11 +3,20 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.GroupTheory.Cocycle3
+public import Mathlib.GroupTheory.Solvable
+public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import Mathlib.GroupTheory.Abelianization.Finite
+public import Mathlib.Algebra.Category.FGModuleCat.Basic
+public import CatLib.Models.GradedVec.Scalar.Pushforward
+public import CatLib.Models.GradedVec.Scalar.Fusion
+public import CatLib.TensorCategory.SubcategoryLift
+public import CatLib.TensorCategory.Grading.Laws
+public import CatLib.TensorCategory.Equivalence.Tensor
 /-
 The coordinate functor of graded vector spaces; graded vector spaces over a trivial group.
 -/
 public import CatLib.TensorCategory.Vec
-public import CatLib.Models.GradedVec.Scalar.Comap
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.StdBasis
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
@@ -28,7 +37,7 @@ open groupCohomology
 
 section Coordinates
 
-variable {k : Type u} [CommRing k] {G : Type v} [Group G] (ω : mulCocycles₃ G kˣ)
+variable {k : Type u} [CommRing k] {G : Type v} [Group G] (ω : associatorCocycles G kˣ)
 
 /-- The coordinate functor of `Vec_G^ω`: an object goes to the space of functions on its
 basis vectors, a morphism to the linear map given by its matrix acting on row vectors. It
@@ -80,7 +89,7 @@ theorem piTensorEquiv_tmul {I J : Type} [Fintype I] [DecidableEq I] [Fintype J]
   obtain ⟨i, j⟩ := p
   simp [piTensorEquiv, mul_comm]
 
-variable {G : Type v} [Group G] (ω : mulCocycles₃ G kˣ)
+variable {G : Type v} [Group G] (ω : associatorCocycles G kˣ)
 
 /-- The comparison `𝟙 ≅ F 𝟙` of the coordinate functor. -/
 noncomputable def toModuleCatε :

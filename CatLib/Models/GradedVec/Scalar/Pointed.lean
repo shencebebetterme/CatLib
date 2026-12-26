@@ -26,7 +26,7 @@ namespace CatLib.TensorCategory
 namespace VecG
 
 variable (k : Type u) [Field k] {G : Type v} [Group G] [Finite G]
-  (ω : groupCohomology.mulCocycles₃ G kˣ)
+  (ω : CatLib.associatorCocycles G kˣ)
 
 /-- The one-dimensional object of degree `g` has Frobenius–Perron dimension `1`: its tensor
 product with the one-dimensional object of degree `g⁻¹` is the unit object. -/

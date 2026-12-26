@@ -28,13 +28,13 @@ variable {k : Type u} [Field k]
 
 /-- If a braided equivalence `F : C ⥤ Vec_G^(ω,c)` takes each `x g` to `δ_g`, then the scalar
 `c g g` is the self-braiding scalar of `x g`. -/
-theorem IsBraidedEquivalence.diag_eq_of_fix {ζ : mulAbelianCocycles₃ G kˣ}
-    {F : C ⥤ VecG k (mulAbelianCocycles₃.toCocycle ζ)} [F.Braided]
+theorem IsBraidedEquivalence.diag_eq_of_fix {ζ : AbelianThreeCocycle.cocycles G kˣ}
+    {F : C ⥤ VecG k (AbelianThreeCocycle.associator ζ)} [F.Braided]
     (hF : IsBraidedEquivalence k F) (hx : IsGroupOfSimples x)
     (hq : ∀ g, (β_ (x g) (x g)).hom = (q g : k) • 𝟙 (x g ⊗ x g))
-    (hfix : ∀ g, Nonempty (F.obj (x g) ≅ VecG.single k (mulAbelianCocycles₃.toCocycle ζ) g))
+    (hfix : ∀ g, Nonempty (F.obj (x g) ≅ VecG.single k (AbelianThreeCocycle.associator ζ) g))
     (g : G) : ζ.1.2 g g = q g := by
-  have hy := VecG.isGroupOfSimples_single k (mulAbelianCocycles₃.toCocycle ζ)
+  have hy := VecG.isGroupOfSimples_single k (AbelianThreeCocycle.associator ζ)
   obtain ⟨e, he, hs⟩ := hF.exists_mulEquiv_braiding_self hx hy hq
     (r := fun g => ζ.1.2 g g) (VecG.braiding_single_self ζ)
   have hg : e g = g := hy.eq_of_iso ((he g).some.symm ≪≫ (hfix g).some)
@@ -49,20 +49,20 @@ theorem isBraidedEquivalent_iff_exists_mulEquiv_of_models
     (hx : IsGroupOfSimples x) (hy : IsGroupOfSimples y)
     (hq : ∀ g, (β_ (x g) (x g)).hom = (q g : k) • 𝟙 (x g ⊗ x g))
     (hr : ∀ h, (β_ (y h) (y h)).hom = (r h : k) • 𝟙 (y h ⊗ y h))
-    {ζ : mulAbelianCocycles₃ G kˣ} {F : C ⥤ VecG k (mulAbelianCocycles₃.toCocycle ζ)} [F.Braided]
+    {ζ : AbelianThreeCocycle.cocycles G kˣ} {F : C ⥤ VecG k (AbelianThreeCocycle.associator ζ)} [F.Braided]
     (hF : IsBraidedEquivalence k F)
-    (hFfix : ∀ g, Nonempty (F.obj (x g) ≅ VecG.single k (mulAbelianCocycles₃.toCocycle ζ) g))
-    {ζ' : mulAbelianCocycles₃ H kˣ} {F' : D ⥤ VecG k (mulAbelianCocycles₃.toCocycle ζ')}
+    (hFfix : ∀ g, Nonempty (F.obj (x g) ≅ VecG.single k (AbelianThreeCocycle.associator ζ) g))
+    {ζ' : AbelianThreeCocycle.cocycles H kˣ} {F' : D ⥤ VecG k (AbelianThreeCocycle.associator ζ')}
     [F'.Braided] (hF' : IsBraidedEquivalence k F')
-    (hFfix' : ∀ h, Nonempty (F'.obj (y h) ≅ VecG.single k (mulAbelianCocycles₃.toCocycle ζ') h)) :
+    (hFfix' : ∀ h, Nonempty (F'.obj (y h) ≅ VecG.single k (AbelianThreeCocycle.associator ζ') h)) :
     IsBraidedEquivalent k C D ↔ ∃ e : G ≃* H, ∀ g, r (e g) = q g := by
   refine ⟨fun ⟨E, hB, hE⟩ => ?_, fun ⟨e, he⟩ => ?_⟩
   · obtain ⟨e, -, he⟩ :=
       IsBraidedEquivalence.exists_mulEquiv_braiding_self (F := E) hE hx hy hq hr
     exact ⟨e, he⟩
-  · have h₁ : IsBraidedEquivalent k C (VecG k (mulAbelianCocycles₃.toCocycle ζ)) :=
+  · have h₁ : IsBraidedEquivalent k C (VecG k (AbelianThreeCocycle.associator ζ)) :=
       ⟨F, inferInstance, hF⟩
-    have h₂ : IsBraidedEquivalent k D (VecG k (mulAbelianCocycles₃.toCocycle ζ')) :=
+    have h₂ : IsBraidedEquivalent k D (VecG k (AbelianThreeCocycle.associator ζ')) :=
       ⟨F', inferInstance, hF'⟩
     refine (h₁.trans (VecG.isBraidedEquivalent_of_diag_eq e fun g => ?_)).trans h₂.symm
     rw [hF'.diag_eq_of_fix hy hr hFfix', hF.diag_eq_of_fix hx hq hFfix, he]

@@ -48,13 +48,11 @@ theorem exists_order55 :
         ¬ Nonempty (LinearBraidedEquivalence ℂ (Rep h n) (Rep t m)) := by
   obtain ⟨φ, hφ, ft, ω, η, a, b, ⟨r, s⟩, same, ne⟩ :=
     CatLib.TensorCategory.MignardSchauenburg.exists_cocycles_order55
-  have n := QuantumTopology.normalized (ω := ω) a
-  have m := QuantumTopology.normalized (ω := η) b
-  refine ⟨φ, hφ, ?_, ft, ω.val, η.val, QuantumTopology.cocycle ω, n,
-    QuantumTopology.cocycle η, m, (QuantumTopology.TwistedCenter.rank n).trans r,
-    (QuantumTopology.TwistedCenter.rank m).trans s,
-    QuantumTopology.TwistedCenter.same n m same,
-    QuantumTopology.TwistedCenter.inequivalent n m ne⟩
+  refine ⟨φ, hφ, ?_, ft, ω.val, η.val, ω.property, a,
+    η.property, b, (QuantumTopology.TwistedCenter.rank (ω := ω) a).trans r,
+    (QuantumTopology.TwistedCenter.rank (ω := η) b).trans s,
+    QuantumTopology.TwistedCenter.same a b same,
+    QuantumTopology.TwistedCenter.inequivalent a b ne⟩
   rw [SemidirectProduct.card]
   change Nat.card (ZMod 11) * Nat.card (ZMod 5) = 55
   simp only [Nat.card_eq_fintype_card, ZMod.card]
@@ -72,10 +70,9 @@ theorem exists_family (d : ℕ) :
   let := Fintype.ofFinite G
   let w (i : Fin d) := CatLib.TensorCategory.MignardSchauenburg.inflCocycle π ((i.val + 1) ^ 2)
   have n (i) : IsNormalizedAssociator (w i).val :=
-    QuantumTopology.normalized (ω := w i)
-      (CatLib.TensorCategory.MignardSchauenburg.isNormalizedMulCocycle₃_inflCocycle π _)
+    TensorCategory.MignardSchauenburg.normalized_inflCocycle π _
   exact ⟨G, inferInstance, inferInstance, fun i => (w i).val,
-    fun i => QuantumTopology.cocycle (w i), n,
+    fun i => (w i).property, n,
     fun i j => QuantumTopology.TwistedCenter.same (n i) (n j) (same i j),
     fun i j hij => QuantumTopology.TwistedCenter.inequivalent (n i) (n j) (ne i j hij)⟩
 

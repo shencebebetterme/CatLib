@@ -7,7 +7,8 @@ module
 
 public import CatLib.GroupTheory.AbelianThirdCohomology
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
-import CatLib.GroupTheory.AbelianThreeCocycle.EilenbergMacLane
+public import CatLib.GroupTheory.AbelianThreeCocycle.Trivial
+import CatLib.GroupTheory.AbelianThreeCocycle.Lift
 
 /-! # Eilenberg–Mac Lane trace without finiteness of the grading group
 
@@ -26,27 +27,9 @@ variable {G A : Type*} [CommGroup G] [CommGroup A]
 /-- The diagonal detects boundaries, even for an infinite grading group. -/
 theorem exists_boundary_iff (v : cocycles G A) :
     (∃ j, boundary G A j = v) ↔ ∀ x, v.val.2 x x = 1 := by
-  have h : Laws v.val.1 v.val.2 := v.property
-  rw [← groupCohomology.exists_coboundary_iff_diag_eq_one
-    (ω := v.val.1) (c := v.val.2) ⟨h.pentagon, h.hexagon_right, h.hexagon_left⟩]
-  constructor
-  · rintro ⟨j,rfl⟩
-    exact ⟨j, fun x y z => by
-      change associatorCoboundary j x y z = _
-      simp only [associatorCoboundary, div_eq_mul_inv, mul_inv]
-      ac_rfl, fun x y => div_eq_mul_inv _ _⟩
-  · rintro ⟨j,hω,hc⟩
-    refine ⟨j, Subtype.ext (Prod.ext ?_ ?_)⟩
-    · funext x y z
-      change associatorCoboundary j x y z = v.val.1 x y z
-      rw [hω]
-      simp only [associatorCoboundary, div_eq_mul_inv, mul_inv]
-      ac_rfl
-    · exact funext fun x => funext fun y => (div_eq_mul_inv _ _).trans (hc x y).symm
-
-theorem exists_boundary (v : cocycles G A) (diag : ∀ x, v.val.2 x x = 1) :
-    ∃ j, boundary G A j = v :=
-  (exists_boundary_iff v).mpr diag
+  refine ⟨?_, exists_boundary v⟩
+  rintro ⟨j,rfl⟩ x
+  exact div_self' (j x x)
 
 /-- A single cochain removes the associator and the braiding. -/
 theorem exists_gauge_iff (v w : cocycles G A) :
@@ -75,14 +58,34 @@ theorem class_eq_iff_diagonal (v w : cocycles G A) :
       ∀ x, v.val.2 x x = w.val.2 x x :=
   ((trace_injective (G := G) (A := A)).eq_iff).symm.trans (Subtype.ext_iff.trans funext_iff)
 
+/-- The associator and braiding equations of a braided tensorator on
+degree lines admit a common solution exactly when the diagonals agree. -/
+theorem cochain_iff_diagonal (ζ ζ' : cocycles G A) :
+    (∃ ψ : G → G → A,
+      (∀ a b c, ζ'.1.1 a b c * ψ b c * ψ a (b * c) = ζ.1.1 a b c * ψ a b * ψ (a * b) c) ∧
+      ∀ a b, ψ a b * ζ.1.2 a b = ζ'.1.2 a b * ψ b a) ↔
+      ∀ a, ζ.1.2 a a = ζ'.1.2 a a := by
+  constructor
+  · rintro ⟨ψ, -, h⟩ a
+    exact mul_left_cancel ((h a a).trans (mul_comm _ _))
+  · intro h
+    obtain ⟨ψ, rfl⟩ := (exists_gauge_iff ζ ζ').mpr h
+    refine ⟨ψ, fun a b c => ?_, fun a b => ?_⟩
+    · change _ = ζ'.val.1 a b c * associatorCoboundary ψ a b c * ψ a b * ψ (a * b) c
+      apply Additive.ofMul.injective
+      simp only [associatorCoboundary, ofMul_mul, ofMul_div]
+      abel
+    · change ψ a b * (ζ'.val.2 a b * (ψ b a / ψ a b)) = _
+      rw [mul_left_comm, mul_div_cancel]
+
 variable (roots : ∀ (x : A) (n : ℕ), n ≠ 0 → ∃ y, y ^ n = x)
 
 include roots in
 theorem exists_cocycle_of_divisible (q : quadraticForms G A) :
     ∃ v : cocycles G A, ∀ x, v.val.2 x x = q.val x := by
-  obtain ⟨ω,c,⟨p,h₁,h₂⟩,e⟩ :=
-    groupCohomology.exists_isAbelianMulCocycle₃_diag_eq roots q.val q.property.1 q.property.2
-  exact ⟨⟨(ω,c), show Laws ω c from ⟨p,h₁,h₂⟩⟩,e⟩
+  obtain ⟨ω,c,h,e⟩ :=
+    exists_laws_of_quadratic roots q.val q.property.1 q.property.2
+  exact ⟨⟨(ω,c), h⟩,e⟩
 
 include roots in
 theorem trace_surjective_of_divisible : Function.Surjective (trace G A) := by

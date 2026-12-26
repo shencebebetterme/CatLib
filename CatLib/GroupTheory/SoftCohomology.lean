@@ -5,6 +5,7 @@ Created: 2026-12-18 02:55:43 +08:00
 -/
 module
 
+public import CatLib.GroupTheory.Cocycle3
 public import CatLib.GroupTheory.ThirdAlternation
 
 /-! # The soft subgroup of third cohomology -/
@@ -19,12 +20,6 @@ variable {G A : Type u} [CommGroup G] [CommGroup A] {ω η : G → G → G → A
 namespace IsAssociatorCocycle
 variable (h : IsAssociatorCocycle ω) (g : IsAssociatorCocycle η)
 include h g
-
-theorem mul : IsAssociatorCocycle (ω * η) := by
-  intro a b c d
-  simp only [Pi.mul_apply]
-  rw [mul_mul_mul_comm,h,g]
-  ac_rfl
 
 theorem cohomologyClass_mul_pair :
     (h.mul g).cohomologyClass = h.cohomologyClass + g.cohomologyClass := by

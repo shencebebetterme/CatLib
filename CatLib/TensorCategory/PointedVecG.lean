@@ -219,7 +219,7 @@ theorem whiskerLeft_unitIso_comp_mulIso (a : G) :
 
 /-- The associativity scalars of a group family, as a 3-cocycle with values in the units of the
 ground field. -/
-noncomputable def cocycle : groupCohomology.mulCocycles₃ G kˣ :=
+noncomputable def cocycle : CatLib.associatorCocycles G kˣ :=
   ⟨P.ω, fun a b c d => (P.ω_cocycle a b c d).symm⟩
 
 /-! ### Direct sums of members and morphisms given by matrices -/

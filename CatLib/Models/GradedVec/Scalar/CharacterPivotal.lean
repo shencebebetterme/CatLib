@@ -20,7 +20,7 @@ namespace CatLib.TensorCategory
 namespace VecG
 
 variable {k : Type u} [CommRing k] {G : Type v} [Group G]
-  {ω : groupCohomology.mulCocycles₃ G kˣ}
+  {ω : CatLib.associatorCocycles G kˣ}
 
 /-- The automorphism of an object of `Vec_G^ω` given by a character `χ` of `G`: the basis
 vector `i` is multiplied by the value of `χ` at the degree of `i`. -/

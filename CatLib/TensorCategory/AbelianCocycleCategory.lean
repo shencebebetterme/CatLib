@@ -19,10 +19,10 @@ namespace AbelianCocycleCategory
 /-- The type of objects, with the linear, monoidal and braided structure of the graded vector
 spaces of an abelian 3-cocycle, as one package. -/
 def bundle (k : Type w) [CommRing k] {G : Type x} [CommGroup G]
-    (ζ : mulAbelianCocycles₃ G kˣ) :
+    (ζ : AbelianThreeCocycle.cocycles G kˣ) :
     Σ' (C : Type (max 1 x)) (_ : Category.{w} C) (_ : Preadditive C) (_ : Linear k C)
       (_ : MonoidalCategory C), BraidedCategory C :=
-  ⟨VecG k (mulAbelianCocycles₃.toCocycle ζ), inferInstance, inferInstance, inferInstance,
+  ⟨VecG k (AbelianThreeCocycle.associator ζ), inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance⟩
 
 end AbelianCocycleCategory
@@ -38,12 +38,12 @@ Convention: the matrix model `CatLib.TensorCategory.VecG` of the category is use
 
 See more: egno-tensor-categories p.221 -/
 abbrev AbelianCocycleCategory (k : Type w) [CommRing k] {G : Type x} [CommGroup G]
-    (ζ : mulAbelianCocycles₃ G kˣ) : Type (max 1 x) :=
+    (ζ : AbelianThreeCocycle.cocycles G kˣ) : Type (max 1 x) :=
   (AbelianCocycleCategory.bundle k ζ).1
 
 namespace AbelianCocycleCategory
 
-variable {k : Type w} [CommRing k] {G : Type x} [CommGroup G] (ζ : mulAbelianCocycles₃ G kˣ)
+variable {k : Type w} [CommRing k] {G : Type x} [CommGroup G] (ζ : AbelianThreeCocycle.cocycles G kˣ)
 
 instance instCategory : Category.{w} (AbelianCocycleCategory k ζ) := (bundle k ζ).2.1
 
@@ -63,7 +63,7 @@ end AbelianCocycleCategory
 
 See more: egno-tensor-categories p.221 -/
 def AbelianCocycleCategory.delta {k : Type w} [CommRing k] {G : Type x} [CommGroup G]
-    (ζ : mulAbelianCocycles₃ G kˣ) (g : G) : AbelianCocycleCategory k ζ :=
-  VecG.single k (mulAbelianCocycles₃.toCocycle ζ) g
+    (ζ : AbelianThreeCocycle.cocycles G kˣ) (g : G) : AbelianCocycleCategory k ζ :=
+  VecG.single k (AbelianThreeCocycle.associator ζ) g
 
 end CatLib.TensorCategory

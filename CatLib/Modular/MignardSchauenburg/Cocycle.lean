@@ -75,7 +75,7 @@ variable {G : Type*} [Group G] (π : G →* Multiplicative (ZMod p))
 
 /-- The inflation along `π` of the `u`-th power of the standard 3-cocycle of the cyclic group of
 order `p`. -/
-def inflCocycle (u : ℕ) : mulCocycles₃ G ℂˣ :=
+def inflCocycle (u : ℕ) : associatorCocycles G ℂˣ :=
   VecG.inflatedCocycle π (inflRoot p u) (inflRoot_pow_sq p u)
 
 /-- The scalar of the half-braiding in the sector of `d` at `g` is the root of unity with

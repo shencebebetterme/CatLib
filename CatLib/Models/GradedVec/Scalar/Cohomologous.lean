@@ -25,7 +25,7 @@ open CategoryTheory MonoidalCategory
 section Cohomologous
 
 variable {k : Type u} [CommRing k] {G : Type v} [Group G]
-  {ω : groupCohomology.mulCocycles₃ G kˣ} (ω' : groupCohomology.mulCocycles₃ G kˣ)
+  {ω : CatLib.associatorCocycles G kˣ} (ω' : CatLib.associatorCocycles G kˣ)
 
 /-- The same basis, read as an object of the category of another cocycle. -/
 abbrev relabelObj (X : VecG k ω) : VecG k ω' := Obj.of k ω' X.ι X.deg

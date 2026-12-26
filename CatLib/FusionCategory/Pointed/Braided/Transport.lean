@@ -3,7 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.GroupTheory.AbelianCohomologyComap
+public import CatLib.GroupTheory.AbelianThreeCocycle.Basic
+public import CatLib.GroupTheory.AbelianTracePullback
 public import CatLib.TensorCategory.UnitScalar
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
 public import CatLib.TensorCategory.InvertibleSimple
@@ -30,13 +31,13 @@ variable {k : Type u} [Field k] {H : Type w'} [CommGroup H] {G : Type w} [CommGr
 
 /-- Relabelling the degrees along an isomorphism of groups `e` is a braided equivalence from the
 category of the pulled back abelian 3-cocycle, taking `δ_h` to `δ_{e h}`. -/
-theorem exists_isBraidedEquivalence_comap (e : H ≃* G) (ζ : mulAbelianCocycles₃ G kˣ) :
-    ∃ (F : VecG k (mulAbelianCocycles₃.toCocycle (mulAbelianCocycles₃.comap e.toMonoidHom ζ)) ⥤
-        VecG k (mulAbelianCocycles₃.toCocycle ζ)) (_ : F.Braided),
+theorem exists_isBraidedEquivalence_comap (e : H ≃* G) (ζ : AbelianThreeCocycle.cocycles G kˣ) :
+    ∃ (F : VecG k (AbelianThreeCocycle.associator (AbelianThreeCocycle.pull e.toMonoidHom ζ)) ⥤
+        VecG k (AbelianThreeCocycle.associator ζ)) (_ : F.Braided),
       IsBraidedEquivalence k F ∧
         ∀ h, Nonempty (F.obj (single k _ h) ≅
-          single k (mulAbelianCocycles₃.toCocycle ζ) (e h)) := by
-  let φ : AbelianCocycleHom (mulAbelianCocycles₃.comap e.toMonoidHom ζ) ζ :=
+          single k (AbelianThreeCocycle.associator ζ) (e h)) := by
+  let φ : AbelianCocycleHom (AbelianThreeCocycle.pull e.toMonoidHom ζ) ζ :=
     { toMonoidHom := e.toMonoidHom
       map_cocycle := fun _ _ _ => rfl
       map_braid := fun _ _ => rfl }

@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.GroupTheory.AbelianCocycle
+public import CatLib.GroupTheory.AbelianThreeCocycle
 public import Mathlib.Algebra.Category.Grp.Injective
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 public import Mathlib.LinearAlgebra.FreeModule.PID
@@ -33,7 +33,7 @@ changing its diagonal.  For a set-theoretic section `s : A → F` with
   a free `ℤ`-module with divisible values is antisymmetrised from the whole module.
 * `BilinearLift.exists_diag_eq_and_vanish_on_ker`: the pullback of a quadratic form to a free
   abelian group is the diagonal of a bilinear form vanishing on pairs of relations.
-* `groupCohomology.exists_isAbelianMulCocycle₃_diag_eq`: every quadratic form with divisible
+* `CatLib.AbelianThreeCocycle.exists_laws_of_quadratic`: every quadratic form with divisible
   values is the diagonal of an abelian 3-cocycle.
 -/
 
@@ -197,17 +197,17 @@ theorem exists_diag_eq_and_vanish_on_ker [DivisibleBy M ℤ] (q : A → M)
 
 end BilinearLift
 
-namespace groupCohomology
+namespace CatLib.AbelianThreeCocycle
 
 /-- Every quadratic form on an abelian group with values in a divisible abelian group is the
 diagonal `a ↦ c (a, a)` of an abelian 3-cocycle `(ω, c)`. -/
-theorem exists_isAbelianMulCocycle₃_diag_eq {A M : Type*} [CommGroup A] [CommGroup M]
+theorem exists_laws_of_quadratic {A M : Type*} [CommGroup A] [CommGroup M]
     (hdiv : ∀ (x : M) (n : ℕ), n ≠ 0 → ∃ y, y ^ n = x) (q : A → M)
     (hinv : ∀ a, q a⁻¹ = q a)
     (hb : ∀ a b d, q (a * b * d) / (q (a * b) * q d) =
       q (a * d) / (q a * q d) * (q (b * d) / (q b * q d))) :
     ∃ (ω : A → A → A → M) (c : A → A → M),
-      IsAbelianMulCocycle₃ ω c ∧ ∀ a, c a a = q a := by
+      Laws ω c ∧ ∀ a, c a a = q a := by
   have hnat : ∀ {n : ℕ}, n ≠ 0 → Function.Surjective fun x : Additive M => n • x := fun hn x =>
     let ⟨y, hy⟩ := hdiv x.toMul _ hn
     ⟨Additive.ofMul y, congrArg Additive.ofMul hy⟩
@@ -259,4 +259,4 @@ theorem exists_isAbelianMulCocycle₃_diag_eq {A M : Type*} [CommGroup A] [CommG
     rw [hs] at h
     exact congrArg Additive.toMul h
 
-end groupCohomology
+end CatLib.AbelianThreeCocycle

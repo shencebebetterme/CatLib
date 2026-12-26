@@ -3,13 +3,22 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.GroupTheory.Cocycle3
+public import Mathlib.GroupTheory.Solvable
+public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import Mathlib.GroupTheory.Abelianization.Finite
+public import Mathlib.Algebra.Category.FGModuleCat.Basic
+public import CatLib.Models.GradedVec.Scalar.Pushforward
+public import CatLib.Models.GradedVec.Scalar.Fusion
+public import CatLib.TensorCategory.SubcategoryLift
+public import CatLib.TensorCategory.Grading.Laws
+public import CatLib.TensorCategory.Equivalence.Tensor
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Muger
 /-
 Central objects of graded vector spaces twisted by an inflated cocycle of a cyclic group.
 -/
 public import CatLib.GroupTheory.AbelianThreeCocycle.Cyclic
 public import CatLib.TensorCategory.GroupTheoretical.CenterLines
-public import CatLib.Models.GradedVec.Scalar.Comap
 public import Mathlib.Data.Matrix.Basis
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 
@@ -41,8 +50,8 @@ section Scalars
 
 /-- The associator scalars of the cyclic group satisfy the cocycle equation as soon as
 `ξ ^ (n * n) = 1`. -/
-theorem isMulCocycle₃_cyclicAssoc {A : Type*} [CommGroup A] (ξ : A) (h : ξ ^ (n * n) = 1) :
-    IsMulCocycle₃B (cyclicAssoc (n := n) ξ) := by
+theorem isAssociatorCocycle_cyclicAssoc {A : Type*} [CommGroup A] (ξ : A) (h : ξ ^ (n * n) = 1) :
+    IsAssociatorCocycle (cyclicAssoc (n := n) ξ) := by
   intro a b c d
   simp only [cyclicAssoc, ← pow_add]
   have hab := val_toAdd_mul a b
@@ -55,8 +64,8 @@ theorem isMulCocycle₃_cyclicAssoc {A : Type*} [CommGroup A] (ξ : A) (h : ξ ^
 variable (π : G →* Multiplicative (ZMod n)) (ζ : kˣ) (hζ : ζ ^ (n * n) = 1)
 
 /-- The inflation along `π` of the 3-cocycle of `ζ` on the cyclic group. -/
-def inflatedCocycle : mulCocycles₃ G kˣ :=
-  mulCocycles₃.comap π ⟨cyclicAssoc ζ, mem_mulCocycles₃.2 (isMulCocycle₃_cyclicAssoc ζ hζ)⟩
+def inflatedCocycle : associatorCocycles G kˣ :=
+  associatorCocycles.comap π ⟨cyclicAssoc ζ, mem_associatorCocycles.2 (isAssociatorCocycle_cyclicAssoc ζ hζ)⟩
 
 /-- The scalar of the half-braiding of a line of degree `d` at the line of degree `g`. -/
 def inflatedScalar (d g : G) : kˣ :=

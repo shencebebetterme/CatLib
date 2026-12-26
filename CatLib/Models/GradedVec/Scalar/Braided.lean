@@ -3,10 +3,10 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.GroupTheory.AbelianThreeCocycle.Basic
 /-
 The braiding of graded vector spaces given by an abelian 3-cocycle.
 -/
-public import CatLib.GroupTheory.AbelianCocycle
 public import CatLib.Models.GradedVec.Scalar
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
@@ -22,7 +22,7 @@ abelian 3-cocycle.
 
 ## Main definitions
 
-* `groupCohomology.mulAbelianCocycles₃.toCocycle`: the 3-cocycle `ω` of `(ω, c)`.
+* `AbelianThreeCocycle.associator`: the 3-cocycle `ω` of `(ω, c)`.
 * `CatLib.TensorCategory.VecG.braidedCategory ζ`: the braided structure on `VecG k ζ.toCocycle`, an
   instance.
 -/
@@ -30,17 +30,6 @@ abelian 3-cocycle.
 universe u v
 
 open CategoryTheory MonoidalCategory
-
-namespace groupCohomology
-
-variable {G A : Type*} [CommGroup G] [CommGroup A]
-
-/-- The 3-cocycle of an abelian 3-cocycle `(ω, c)`: its first component `ω`, as an element of
-the group of 3-cocycles. -/
-def mulAbelianCocycles₃.toCocycle (ζ : mulAbelianCocycles₃ G A) : mulCocycles₃ G A :=
-  ⟨ζ.1.1, ζ.2.1⟩
-
-end groupCohomology
 
 namespace CatLib.TensorCategory
 
@@ -52,7 +41,7 @@ variable {k : Type u} [CommRing k] {G : Type v} [CommGroup G]
 
 section Scalars
 
-variable {ω : mulCocycles₃ G kˣ}
+variable {ω : associatorCocycles G kˣ}
 
 theorem degPreserving_prodComm (X Y : VecG k ω) :
     Obj.DegPreserving (X ⊗ Y) (Y ⊗ X) (Equiv.prodComm X.ι Y.ι) :=
@@ -83,7 +72,7 @@ theorem braidingIso_naturality (c : G → G → kˣ) {X₁ Y₁ X₂ Y₂ : VecG
     · simp [mat_eq_zero g h2]
   · simp [mat_eq_zero f h1]
 
-theorem braidingIso_hexagon_forward {c : G → G → kˣ} (h : IsAbelianMulCocycle₃ ω.1 c)
+theorem braidingIso_hexagon_forward {c : G → G → kˣ} (h : AbelianThreeCocycle.Laws ω.1 c)
     (X Y Z : VecG k ω) :
     (α_ X Y Z).hom ≫ (braidingIso c X (Y ⊗ Z)).hom ≫ (α_ Y Z X).hom =
       (braidingIso c X Y).hom ▷ Z ≫ (α_ Y X Z).hom ≫ Y ◁ (braidingIso c X Z).hom := by
@@ -93,7 +82,7 @@ theorem braidingIso_hexagon_forward {c : G → G → kˣ} (h : IsAbelianMulCocyc
     mono_comp_mono]
   refine mono_congr (fun _ => rfl) ?_
   rintro ⟨⟨x, y⟩, z⟩
-  have h₁ := congrArg Units.val (h.2.1 (X.deg x) (Y.deg y) (Z.deg z))
+  have h₁ := congrArg Units.val (h.hexagon_right (X.deg x) (Y.deg y) (Z.deg z))
   simp only [Units.val_mul] at h₁
   change (ω.1 (X.deg x) (Y.deg y) (Z.deg z) : k) *
       ((c (X.deg x) (Y.deg y * Z.deg z) : k) * (ω.1 (Y.deg y) (Z.deg z) (X.deg x) : k)) =
@@ -101,7 +90,7 @@ theorem braidingIso_hexagon_forward {c : G → G → kˣ} (h : IsAbelianMulCocyc
       ((ω.1 (Y.deg y) (X.deg x) (Z.deg z) : k) * (c (X.deg x) (Z.deg z) : k))
   linear_combination h₁
 
-theorem braidingIso_hexagon_reverse {c : G → G → kˣ} (h : IsAbelianMulCocycle₃ ω.1 c)
+theorem braidingIso_hexagon_reverse {c : G → G → kˣ} (h : AbelianThreeCocycle.Laws ω.1 c)
     (X Y Z : VecG k ω) :
     (α_ X Y Z).inv ≫ (braidingIso c (X ⊗ Y) Z).hom ≫ (α_ Z X Y).inv =
       X ◁ (braidingIso c Y Z).hom ≫ (α_ X Z Y).inv ≫ (braidingIso c X Z).hom ▷ Y := by
@@ -111,7 +100,7 @@ theorem braidingIso_hexagon_reverse {c : G → G → kˣ} (h : IsAbelianMulCocyc
     mono_comp_mono]
   refine mono_congr (fun _ => rfl) ?_
   rintro ⟨x, y, z⟩
-  have h₁ := congrArg Units.val (h.2.2 (X.deg x) (Y.deg y) (Z.deg z))
+  have h₁ := congrArg Units.val (h.hexagon_left (X.deg x) (Y.deg y) (Z.deg z))
   simp only [Units.val_mul] at h₁
   change (((ω.1 (X.deg x) (Y.deg y) (Z.deg z))⁻¹ : kˣ) : k) *
       ((c (X.deg x * Y.deg y) (Z.deg z) : k) *
@@ -123,7 +112,7 @@ theorem braidingIso_hexagon_reverse {c : G → G → kˣ} (h : IsAbelianMulCocyc
 /-- The braided structure on `VecG k ω` with braiding scalars `c`, for a pair `(ω, c)` that is
 an abelian 3-cocycle. -/
 @[reducible]
-def braidedOfScalars (c : G → G → kˣ) (h : IsAbelianMulCocycle₃ ω.1 c) :
+def braidedOfScalars (c : G → G → kˣ) (h : AbelianThreeCocycle.Laws ω.1 c) :
     BraidedCategory (VecG k ω) where
   braiding := braidingIso c
   braiding_naturality_right X _ _ f := braidingIso_naturality c (𝟙 X) f
@@ -144,8 +133,8 @@ Convention: graded vector spaces are taken in the matrix model `VecG`, given by 
 
 See more: dgno-braided-fusion-i p.90
 See more: dgno-braided-fusion-i p.91 -/
-instance braidedCategory (ζ : mulAbelianCocycles₃ G kˣ) :
-    BraidedCategory (VecG k (mulAbelianCocycles₃.toCocycle ζ)) :=
+instance braidedCategory (ζ : AbelianThreeCocycle.cocycles G kˣ) :
+    BraidedCategory (VecG k (AbelianThreeCocycle.associator ζ)) :=
   braidedOfScalars ζ.1.2 ζ.2
 
 end VecG

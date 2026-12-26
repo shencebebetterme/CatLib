@@ -49,11 +49,11 @@ namespace CatLib.TensorCategory
 
 namespace VecG
 
-open CategoryTheory MonoidalCategory groupCohomology groupCohomology.mulAbelianCocycles₃
+open CategoryTheory MonoidalCategory groupCohomology
 
 section Simple
 
-variable {k : Type u} [Field k] {G : Type v} [Group G] (ω : mulCocycles₃ G kˣ)
+variable {k : Type u} [Field k] {G : Type v} [Group G] (ω : associatorCocycles G kˣ)
 
 /-- Every simple object of `Vec_G^ω` is isomorphic to the one-dimensional object of exactly
 one degree. -/

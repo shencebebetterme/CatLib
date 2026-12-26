@@ -44,7 +44,7 @@ namespace CatLib.TensorCategory
 namespace VecG
 
 variable {k : Type u} [CommRing k] {G : Type v} [Group G]
-  {ω : groupCohomology.mulCocycles₃ G kˣ}
+  {ω : CatLib.associatorCocycles G kˣ}
 
 /-! ### Entries of whiskered composites -/
 
@@ -309,7 +309,7 @@ theorem degPreserving_dualTensor (X Y : VecG k ω) :
 
 /-- The scalar of the comparison `Y* ⊗ X* ⟶ (X ⊗ Y)*` on a pair of basis vectors of degrees
 `h⁻¹` and `g⁻¹`. -/
-def dualTensorScalar (ω : groupCohomology.mulCocycles₃ G kˣ) (g h : G) : kˣ :=
+def dualTensorScalar (ω : CatLib.associatorCocycles G kˣ) (g h : G) : kˣ :=
   ω.1 g 1 1 * ω.1 g h h⁻¹ * (ω.1 (g * h) h⁻¹ g⁻¹)⁻¹
 
 /-- The cocycle identity behind the compatibility of the plain evaluations with the tensor
@@ -317,8 +317,8 @@ product: the cocycle equation at `(g, h, h⁻¹, g⁻¹)`. -/
 theorem dualTensorScalar_eq (g h : G) :
     dualTensorScalar ω g h =
       ω.1 g h (h⁻¹ * g⁻¹) * (ω.1 h h⁻¹ g⁻¹)⁻¹ * (ω.1 1 1 g⁻¹)⁻¹ := by
-  have h1 := groupCohomology.mem_mulCocycles₃.1 ω.2 g h h⁻¹ g⁻¹
-  have h2 := groupCohomology.IsMulCocycle₃B.map_one_mid ω.2 g g⁻¹
+  have h1 := CatLib.mem_associatorCocycles.1 ω.2 g h h⁻¹ g⁻¹
+  have h2 := CatLib.IsAssociatorCocycle.map_one_mid ω.2 g g⁻¹
   rw [mul_inv_cancel] at h1
   unfold dualTensorScalar
   apply Additive.ofMul.injective
@@ -508,7 +508,7 @@ Convention: matrix model `VecG` over a commutative ring, duals of its rigid stru
 
 See more: egno-tensor-categories p.91 -/
 instance VecG.pivotalCategory {k : Type u} [CommRing k] {G : Type v} [Group G]
-    (ω : groupCohomology.mulCocycles₃ G kˣ) : PivotalStructure (VecG k ω) :=
+    (ω : CatLib.associatorCocycles G kˣ) : PivotalStructure (VecG k ω) :=
   ChosenPivotal.ofLeftDualPairings VecG.pivotalPairing
     (fun f => VecG.whiskerRight_comp_pivotalEv f)
     VecG.whiskerLeft_rightDualTensorIso_inv_comp_pivotalEv

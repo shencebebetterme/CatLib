@@ -20,9 +20,9 @@ two make `ω (h, ·, ·)` vanish, the third makes the braiding with `H` vanish, 
 `ω (·, h, ·)` vanish.
 -/
 
-namespace groupCohomology
+namespace CatLib.AbelianThreeCocycle
 
-namespace AddAbelianCocycle
+namespace AdditiveCocycle
 
 variable {X M : Type*} [AddCommGroup X] [AddCommGroup M] {H : AddSubgroup X}
   {ω : X → X → X → M} {c : X → X → M}
@@ -278,6 +278,6 @@ theorem exists_inflation (h : Eqns ω c) (hn : Normalized ω) (hd : DiagZero c)
   · simpa only [dAssoc_add, sub_add_eq_sub_sub] using hw x x' y y' z z' hx hy hz
   · simpa only [dBraid_add, sub_add_eq_sub_sub] using hb x x' y y' hx hy
 
-end AddAbelianCocycle
+end AdditiveCocycle
 
-end groupCohomology
+end CatLib.AbelianThreeCocycle

@@ -76,7 +76,7 @@ theorem paritySign_mul_self (g : Multiplicative (ZMod 2)) :
 
 /-- The signs of the degrees on the matrix model of `ℤ/2`-graded vector spaces. -/
 def signInvolution : IdInvolution
-    (VecG k (groupCohomology.mulAbelianCocycles₃.toCocycle (sVecCocycle k))) where
+    (VecG k (AbelianThreeCocycle.associator (sVecCocycle k))) where
   app X := mono (Equiv.refl X.ι) (Obj.DegPreserving.refl X) (fun i => paritySign k (X.deg i))
   naturality {X Y} f := by
     apply hom_ext
@@ -91,7 +91,7 @@ def signInvolution : IdInvolution
     exact mono_congr (fun _ => rfl) fun i => paritySign_mul_self k _
 
 theorem signInvolution_tensor (X Y : VecG k
-    (groupCohomology.mulAbelianCocycles₃.toCocycle (sVecCocycle k))) :
+    (AbelianThreeCocycle.associator (sVecCocycle k))) :
     (signInvolution k).app (X ⊗ Y) =
       ((signInvolution k).app X ⊗ₘ (signInvolution k).app Y) := by
   dsimp only [signInvolution]
@@ -102,14 +102,14 @@ theorem signInvolution_tensor (X Y : VecG k
     fun p => paritySign_mul k _ _
 
 theorem signInvolution_unit : (signInvolution k).app (𝟙_ _) =
-    𝟙 (𝟙_ (VecG k (groupCohomology.mulAbelianCocycles₃.toCocycle (sVecCocycle k)))) := by
+    𝟙 (𝟙_ (VecG k (AbelianThreeCocycle.associator (sVecCocycle k)))) := by
   dsimp only [signInvolution]
   rw [VecG.id_eq_mono]
   exact mono_congr (fun _ => rfl) fun _ => paritySign_one k
 
 /-- The parity automorphism on the matrix model of `ℤ/2`-graded vector spaces. -/
 def parityVec : MonoidalInvolution
-    (VecG k (groupCohomology.mulAbelianCocycles₃.toCocycle (sVecCocycle k))) where
+    (VecG k (AbelianThreeCocycle.associator (sVecCocycle k))) where
   toIdInvolution := signInvolution k
   tensor := signInvolution_tensor k
   unit := signInvolution_unit k

@@ -21,16 +21,16 @@ variable (k : Type u) [CommRing k]
 
 /-- The braiding of the odd line of the model of super vector spaces with itself is `-𝟙`. -/
 theorem braiding_single_sVec :
-    (β_ (single k (mulAbelianCocycles₃.toCocycle (sVecCocycle k)) (Multiplicative.ofAdd 1))
-      (single k (mulAbelianCocycles₃.toCocycle (sVecCocycle k)) (Multiplicative.ofAdd 1))).hom =
+    (β_ (single k (AbelianThreeCocycle.associator (sVecCocycle k)) (Multiplicative.ofAdd 1))
+      (single k (AbelianThreeCocycle.associator (sVecCocycle k)) (Multiplicative.ofAdd 1))).hom =
       -𝟙 _ := by
   refine hom_ext fun p q => ?_
   obtain ⟨⟨⟩, ⟨⟩⟩ := p
   obtain ⟨⟨⟩, ⟨⟩⟩ := q
   rw [mat_neg_apply]
   refine (mat_braiding_hom_swap (ζ := sVecCocycle k)
-    (single k (mulAbelianCocycles₃.toCocycle (sVecCocycle k)) (Multiplicative.ofAdd 1))
-    (single k (mulAbelianCocycles₃.toCocycle (sVecCocycle k)) (Multiplicative.ofAdd 1))
+    (single k (AbelianThreeCocycle.associator (sVecCocycle k)) (Multiplicative.ofAdd 1))
+    (single k (AbelianThreeCocycle.associator (sVecCocycle k)) (Multiplicative.ofAdd 1))
     PUnit.unit PUnit.unit).trans ?_
   rw [sVecCocycle_braid]
   have h : zsign k ((Multiplicative.toAdd (Multiplicative.ofAdd (1 : ZMod 2))) *

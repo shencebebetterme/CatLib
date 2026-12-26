@@ -35,7 +35,7 @@ theorem eq_one_or_eq_zmodTwoGen (a : Multiplicative (ZMod 2)) : a = 1 ∨ a = zm
 
 variable {k : Type u} [Field k]
 
-variable {ω : groupCohomology.mulCocycles₃ (Multiplicative (ZMod 2)) kˣ}
+variable {ω : CatLib.associatorCocycles (Multiplicative (ZMod 2)) kˣ}
 
 /-- The morphism from an object to the one-dimensional object of degree `a` that reads off the
 coordinate along the basis vector `j`; it is zero when `j` does not have degree `a`. -/

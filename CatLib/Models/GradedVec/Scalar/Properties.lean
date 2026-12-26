@@ -4,10 +4,10 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 Additional results from quantum-topology, TensorCat.VecG.
 -/
 module
+public import CatLib.GroupTheory.Cocycle3
 /-
 Graded vector spaces with associator twisted by a 3-cocycle, in the matrix model.
 -/
-public import CatLib.GroupTheory.Cocycle3.Properties
 public import CatLib.Models.GradedVec.Scalar
 
 @[expose] public section
@@ -26,7 +26,7 @@ namespace VecG
 /-! ### Objects -/
 
 variable {k : Type u} [CommRing k] {G : Type v} [Group G]
-  {ω : groupCohomology.mulCocycles₃ G kˣ}
+  {ω : CatLib.associatorCocycles G kˣ}
 
 /-! ### The category -/
 
@@ -51,7 +51,7 @@ end VecG
 namespace VecG
 
 variable (k : Type u) [CommRing k] {G : Type v} [Group G]
-  (ω : groupCohomology.mulCocycles₃ G kˣ)
+  (ω : CatLib.associatorCocycles G kˣ)
 
 variable {k} {ω}
 

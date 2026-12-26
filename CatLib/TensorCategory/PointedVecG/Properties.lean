@@ -32,7 +32,7 @@ finite group `G`: the group of isomorphism classes of its simple objects. -/
 theorem exists_isTensorEquivalent_vecG_of_isPointed {k : Type w} [Field k] [IsAlgClosed k]
     {D : Type u} [Category.{v} D] [Preadditive D] [Linear k D] [MonoidalCategory D]
     [AdmitsFusion k D] (hD : CatLib.IsPointedTensorCategory (C := D)) :
-    ∃ (G : Type u) (_ : Group G) (_ : Finite G) (ω : groupCohomology.mulCocycles₃ G kˣ),
+    ∃ (G : Type u) (_ : Group G) (_ : Finite G) (ω : CatLib.associatorCocycles G kˣ),
       IsTensorEquivalent k (VecG k ω) D := by
   obtain ⟨a, rfl⟩ := AdmitsLocallyFinite.abelian (k := k) (C := D)
   have : HasFiniteBiproducts D := Abelian.hasFiniteBiproducts

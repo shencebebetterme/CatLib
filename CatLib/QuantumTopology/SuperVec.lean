@@ -32,9 +32,9 @@ set_option backward.isDefEq.respectTransparency false
 theorem superVecEquivalenceOnOdd :
     ∃ E : LinearBraidedEquivalence ℂ (SVec ℂ) (CatLib.TensorCategory.SuperVec ℂ).1,
       Nonempty (E.equiv.functor.obj (SVec.oddLine ℂ) ≅
-        single ℂ (mulAbelianCocycles₃.toCocycle (sVecCocycle ℂ))
+        single ℂ (AbelianThreeCocycle.associator (sVecCocycle ℂ))
           (Multiplicative.ofAdd (1 : ZMod 2))) := by
-  let ω := mulAbelianCocycles₃.toCocycle (sVecCocycle ℂ)
+  let ω := AbelianThreeCocycle.associator (sVecCocycle ℂ)
   let := AdmitsFusion.withDuals ℂ (CatLib.TensorCategory.VecG ℂ ω)
   let := BraidedFusionCategory.ofExisting ℂ (CatLib.TensorCategory.VecG ℂ ω)
   let d := Multiplicative.ofAdd (1 : ZMod 2)

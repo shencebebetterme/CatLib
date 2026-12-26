@@ -19,12 +19,12 @@ namespace CatLib.TensorCategory
 
 namespace VecG
 
-variable {k : Type u₁} [Field k] {G : Type w} [CommGroup G] {ω : mulCocycles₃ G kˣ}
+variable {k : Type u₁} [Field k] {G : Type w} [CommGroup G] {ω : associatorCocycles G kˣ}
 
 /-- If the exchange multiplied by `c` is a braiding of `Vec_G^ω`, then `(ω, c)` is an abelian
 3-cocycle. -/
-theorem isAbelianMulCocycle₃_of_braiding [B : BraidedCategory (VecG k ω)] (c : G → G → kˣ)
-    (hB : ∀ X Y : VecG k ω, β_ X Y = braidingIso c X Y) : IsAbelianMulCocycle₃ ω.1 c := by
+theorem laws_of_braiding [B : BraidedCategory (VecG k ω)] (c : G → G → kˣ)
+    (hB : ∀ X Y : VecG k ω, β_ X Y = braidingIso c X Y) : AbelianThreeCocycle.Laws ω.1 c := by
   refine ⟨ω.2, fun a b d => Units.ext ?_, fun a b d => Units.ext ?_⟩
   · have h := BraidedCategory.hexagon_forward (single k ω a) (single k ω b) (single k ω d)
     simp only [hB] at h
@@ -57,13 +57,13 @@ theorem isAbelianMulCocycle₃_of_braiding [B : BraidedCategory (VecG k ω)] (c 
 scalars of an abelian 3-cocycle over `ω` to the braiding is a braided equivalence. -/
 theorem exists_isBraidedEquivalence_of_cocycle_eq {C : Type u} [Category.{v} C] [Preadditive C]
     [Linear k C] [MonoidalCategory C] [BraidedCategory C] {x : G → C}
-    (ζ : mulAbelianCocycles₃ G kˣ) (hω : mulAbelianCocycles₃.toCocycle ζ = ω)
+    (ζ : AbelianThreeCocycle.cocycles G kˣ) (hω : AbelianThreeCocycle.associator ζ = ω)
     (F : VecG k ω ⥤ C) [F.Monoidal] [F.Additive] [F.Linear k] [F.IsEquivalence]
     (hF : ∀ X Y : VecG k ω, Functor.LaxMonoidal.μ F X Y ≫
         F.map (braidingIso ζ.1.2 X Y).hom =
       (β_ (F.obj X) (F.obj Y)).hom ≫ Functor.LaxMonoidal.μ F Y X)
     (hx : ∀ g, Nonempty (F.obj (single k ω g) ≅ x g)) :
-    ∃ (F' : VecG k (mulAbelianCocycles₃.toCocycle ζ) ⥤ C) (_ : F'.Braided),
+    ∃ (F' : VecG k (AbelianThreeCocycle.associator ζ) ⥤ C) (_ : F'.Braided),
       IsBraidedEquivalence k F' ∧ ∀ g, Nonempty (F'.obj (single k _ g) ≅ x g) := by
   subst hω
   let hB : F.Braided := { braided := hF }
@@ -80,7 +80,7 @@ variable {k : Type u₁} [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C]
 /-- A pointed braided fusion category over an algebraically closed field with group of simple
 objects `G` is the image of a skeletal model by a braided equivalence taking `δ_g` to `x g`. -/
 theorem exists_isBraidedEquivalence_vecG (hx : IsGroupOfSimples x) :
-    ∃ (ζ : mulAbelianCocycles₃ G kˣ) (F : VecG k (mulAbelianCocycles₃.toCocycle ζ) ⥤ C)
+    ∃ (ζ : AbelianThreeCocycle.cocycles G kˣ) (F : VecG k (AbelianThreeCocycle.associator ζ) ⥤ C)
       (_ : F.Braided), IsBraidedEquivalence k F ∧
         ∀ g, Nonempty (F.obj (VecG.single k _ g) ≅ x g) := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
@@ -112,10 +112,10 @@ theorem exists_isBraidedEquivalence_vecG (hx : IsGroupOfSimples x) :
         Functor.LaxMonoidal.μ P.vecFunctor Y X :=
     fun X Y => P.tensorator_comp_matHom_braiding c hc X.deg Y.deg
   -- the hexagon axioms of `C` make `(ω, c)` an abelian cocycle
-  have hζ : IsAbelianMulCocycle₃ P.cocycle.1 c := by
+  have hζ : AbelianThreeCocycle.Laws P.cocycle.1 c := by
     let B : BraidedCategory (VecG k P.cocycle) :=
       BraidedCategory.ofFaithful P.vecFunctor (VecG.braidingIso c) hcomp
-    exact VecG.isAbelianMulCocycle₃_of_braiding c fun _ _ => rfl
+    exact VecG.laws_of_braiding c fun _ _ => rfl
   have hzero : ∀ a b : G, a ≠ b → ∀ f : P.obj a ⟶ P.obj b, f = 0 := by
     intro a b hab f
     by_contra hf
@@ -130,7 +130,7 @@ theorem exists_isBraidedEquivalence_vecG (hx : IsGroupOfSimples x) :
     exact ⟨n, a, ⟨biproduct.mapIso (fun j => (ha j).some.symm) ≪≫
       (biproduct.uniqueUpToIso S hb).symm ≪≫ i.symm⟩⟩
   have := P.vecFunctor_isEquivalence hzero hsum
-  let ζ : mulAbelianCocycles₃ G kˣ := ⟨(P.cocycle.1, c), hζ⟩
+  let ζ : AbelianThreeCocycle.cocycles G kˣ := ⟨(P.cocycle.1, c), hζ⟩
   exact ⟨ζ, VecG.exists_isBraidedEquivalence_of_cocycle_eq (ω := P.cocycle) ζ rfl P.vecFunctor hcomp
     fun g => ⟨biproductUniqueIso fun _ : PUnit => x g⟩⟩
 

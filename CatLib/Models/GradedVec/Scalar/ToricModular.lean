@@ -27,7 +27,7 @@ open groupCohomology
 
 section Dimension
 
-variable (k : Type u) [Field k] {G : Type v} [Group G] (ω : mulCocycles₃ G kˣ)
+variable (k : Type u) [Field k] {G : Type v} [Group G] (ω : associatorCocycles G kˣ)
 
 /-- Every representative of a class of simple objects of `Vec_G^ω` has dimension `1`. -/
 theorem scalarDim_simpleClass_out (a : SimpleClass (VecG k ω)) :
@@ -59,7 +59,7 @@ end Dimension
 section Double
 
 variable (k : Type u) [Field k] [IsAlgClosed k] {G : Type v} [Group G] [Finite G]
-  (ω : mulCocycles₃ G kˣ)
+  (ω : associatorCocycles G kˣ)
 
 /-- **The twisted quantum double of a finite group is modular.** Over an algebraically closed
 field in which the order of the finite group `G` is invertible, the Drinfeld centre of
@@ -80,13 +80,13 @@ end Double
 
 section CentralCharge
 
-variable {G : Type v} [Group G] [Finite G] (ω : mulCocycles₃ G ℂˣ)
+variable {G : Type v} [Group G] [Finite G] (ω : associatorCocycles G ℂˣ)
 
 end CentralCharge
 
 section Trace
 
-variable {k : Type u} [Field k] {G : Type v} [Group G] {ω : mulCocycles₃ G kˣ}
+variable {k : Type u} [Field k] {G : Type v} [Group G] {ω : associatorCocycles G kˣ}
 
 /-- The right trace of an endomorphism of an object of the Drinfeld centre of `Vec_G^ω`, for
 the pivotal structure that the centre inherits, is the trace of the matrix of the underlying

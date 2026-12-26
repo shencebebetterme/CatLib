@@ -6,6 +6,7 @@ module
 /-
 Abelian 3-cocycles with trivial self-braidings are coboundaries.
 -/
+public import CatLib.GroupTheory.AbelianThirdCohomology
 public import CatLib.GroupTheory.AbelianThreeCocycle.Descent
 public import CatLib.GroupTheory.AbelianThreeCocycle.Inflation
 public import Mathlib.GroupTheory.QuotientGroup.Basic
@@ -19,14 +20,14 @@ An abelian 3-cocycle `(ω, c)` with `c (a, a) = 1` for all `a` is an abelian cob
 abelian group and every group of values. A maximal pair of a subgroup and a trivialisation on
 it is found by Zorn's lemma; one more element is added by inflation from a cyclic quotient.
 
-* `AddAbelianCocycle.exists_coboundary`: the statement written additively.
-* `IsAbelianMulCocycle₃.exists_coboundary_of_diag_eq_one`: the statement for
-  `groupCohomology.IsAbelianMulCocycle₃`.
+* `AdditiveCocycle.exists_coboundary`: the statement written additively.
+* `exists_boundary`: the statement for
+  `CatLib.AbelianThreeCocycle.Laws`.
 -/
 
-namespace groupCohomology
+namespace CatLib.AbelianThreeCocycle
 
-namespace AddAbelianCocycle
+namespace AdditiveCocycle
 
 variable {X M : Type*} [AddCommGroup X] [AddCommGroup M]
 
@@ -247,23 +248,27 @@ theorem exists_coboundary (h : Eqns ω c) (hd : DiagZero c) :
     rw [dBraid_add]
     linear_combination (norm := abel) h₁
 
-end AddAbelianCocycle
+end AdditiveCocycle
 
 /-- An abelian 3-cocycle `(ω, c)` with `c (a, a) = 1` for every `a` is the abelian coboundary of
 some 2-cochain. -/
-theorem IsAbelianMulCocycle₃.exists_coboundary_of_diag_eq_one {G A : Type*} [CommGroup G]
-    [CommGroup A] {ω : G → G → G → A} {c : G → G → A} (h : IsAbelianMulCocycle₃ ω c)
-    (hd : ∀ a, c a a = 1) :
-    ∃ κ : G → G → A,
-      (∀ a b d, ω a b d = κ b d * (κ (a * b) d)⁻¹ * κ a (b * d) * (κ a b)⁻¹) ∧
-      ∀ a b, c a b = κ b a * (κ a b)⁻¹ := by
-  obtain ⟨κ, hω, hc⟩ := AddAbelianCocycle.exists_coboundary (AddAbelianCocycle.eqns_ofMul h)
+theorem exists_boundary {G A : Type*} [CommGroup G] [CommGroup A]
+    (v : cocycles G A) (hd : ∀ a, v.val.2 a a = 1) : ∃ j, boundary G A j = v := by
+  have h : Laws v.val.1 v.val.2 := v.property
+  obtain ⟨κ, hω, hc⟩ := AdditiveCocycle.exists_coboundary (AdditiveCocycle.eqns_ofMul h)
     fun a => by simp [hd a.toMul]
-  refine ⟨fun a b => (κ (Additive.ofMul a) (Additive.ofMul b)).toMul,
-    fun a b d => Additive.ofMul.injective ?_, fun a b => Additive.ofMul.injective ?_⟩
-  · simpa [AddAbelianCocycle.dAssoc, sub_eq_add_neg] using
-      hω (Additive.ofMul a) (Additive.ofMul b) (Additive.ofMul d)
-  · simpa [AddAbelianCocycle.dBraid, sub_eq_add_neg] using
-      hc (Additive.ofMul a) (Additive.ofMul b)
+  let j (a b : G) := (κ (Additive.ofMul a) (Additive.ofMul b)).toMul
+  refine ⟨j, Subtype.ext (Prod.ext ?_ ?_)⟩
+  · funext a b d
+    change associatorCoboundary j a b d = v.val.1 a b d
+    apply Additive.ofMul.injective
+    simp only [associatorCoboundary, j, ofMul_mul, ofMul_div, ofMul_toMul]
+    have he := hω (Additive.ofMul a) (Additive.ofMul b) (Additive.ofMul d)
+    simp only [AdditiveCocycle.dAssoc, toMul_ofMul] at he
+    linear_combination (norm := abel) -he
+  · funext a b
+    change j b a / j a b = v.val.2 a b
+    apply Additive.ofMul.injective
+    simpa [j, AdditiveCocycle.dBraid] using (hc (Additive.ofMul a) (Additive.ofMul b)).symm
 
-end groupCohomology
+end CatLib.AbelianThreeCocycle

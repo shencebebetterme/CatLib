@@ -64,15 +64,15 @@ intertwines the braiding with the exchange of factors multiplied by the braiding
 abelian 3-cocycle is a braided equivalence, once the associator of the graded vector spaces is
 the 3-cocycle of the abelian 3-cocycle. -/
 theorem isBraidedEquivalent_vecG_of_cocycle_eq {k : Type w} [Field k] {G : Type} [CommGroup G]
-    (ζ : mulAbelianCocycles₃ G kˣ) {ω : mulCocycles₃ G kˣ}
-    (hω : mulAbelianCocycles₃.toCocycle ζ = ω)
+    (ζ : AbelianThreeCocycle.cocycles G kˣ) {ω : associatorCocycles G kˣ}
+    (hω : AbelianThreeCocycle.associator ζ = ω)
     {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]
     [BraidedCategory C] (F : VecG k ω ⥤ C) [F.Monoidal] [F.Additive] [F.Linear k]
     [F.IsEquivalence]
     (hF : ∀ X Y : VecG k ω, Functor.LaxMonoidal.μ F X Y ≫
         F.map (VecG.braidingIso ζ.1.2 X Y).hom =
       (β_ (F.obj X) (F.obj Y)).hom ≫ Functor.LaxMonoidal.μ F Y X) :
-    IsBraidedEquivalent k (VecG k (mulAbelianCocycles₃.toCocycle ζ)) C := by
+    IsBraidedEquivalent k (VecG k (AbelianThreeCocycle.associator ζ)) C := by
   subst hω
   let hB : F.Braided := { braided := hF }
   exact ⟨F, hB, IsFaithfulExactLinear.of_isEquivalence F, inferInstance⟩
@@ -87,7 +87,7 @@ to the graded vector spaces with the braiding given by `c`. No unit law is assum
 constraint of the equivalence is a scalar multiple of `e`. -/
 theorem isBraidedEquivalent_vecG_of_pointedSystem
     {k : Type w} [Field k] {G : Type} [CommGroup G]
-    (ζ : mulAbelianCocycles₃ G kˣ) (hζ : ∀ g h l : G, ζ.1.1 g h l = 1)
+    (ζ : AbelianThreeCocycle.cocycles G kˣ) (hζ : ∀ g h l : G, ζ.1.1 g h l = 1)
     {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]
     [BraidedCategory C] [AdmitsFusion k C]
     (x : G → C) (hx : ∀ g, Simple (x g))
@@ -102,7 +102,7 @@ theorem isBraidedEquivalent_vecG_of_pointedSystem
           eqToHom (by rw [mul_assoc]))
     (hbraid : ∀ g h : G, (β_ (x g) (x h)).hom ≫ (m h g).hom =
       ((ζ.1.2 g h : kˣ) : k) • ((m g h).hom ≫ eqToHom (by rw [mul_comm]))) :
-    IsBraidedEquivalent k (VecG k (mulAbelianCocycles₃.toCocycle ζ)) C := by
+    IsBraidedEquivalent k (VecG k (AbelianThreeCocycle.associator ζ)) C := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := C)
   have := AdmitsLocallyFinite.hasFiniteBiproducts k C
@@ -116,7 +116,7 @@ theorem isBraidedEquivalent_vecG_of_pointedSystem
   have hone : ∀ g h l : G, P.ω g h l = 1 := P.ω_eq_one_of_assoc fun g h l => by
     rw [P.eqHom_of_eq (mul_assoc g h l).symm]
     exact hassoc g h l
-  have hcoc : mulAbelianCocycles₃.toCocycle ζ = P.cocycle :=
+  have hcoc : AbelianThreeCocycle.associator ζ = P.cocycle :=
     Subtype.ext (funext fun g => funext fun h => funext fun l => (hζ g h l).trans (hone g h l).symm)
   have hzero : ∀ a b : G, a ≠ b → ∀ f : P.obj a ⟶ P.obj b, f = 0 := by
     intro a b hab f

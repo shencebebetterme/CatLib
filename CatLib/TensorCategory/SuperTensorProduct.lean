@@ -22,6 +22,6 @@ open CategoryTheory MonoidalCategory Limits groupCohomology
 /-- The odd line of the category `sVec` of super vector spaces over `k`: the super vector
 space with one basis vector, of odd degree. -/
 abbrev SuperVec.fermionLine (k : Type w) [Field k] : (SuperVec k).1 :=
-  VecG.single k (mulAbelianCocycles₃.toCocycle (VecG.sVecCocycle k)) (Multiplicative.ofAdd 1)
+  VecG.single k (AbelianThreeCocycle.associator (VecG.sVecCocycle k)) (Multiplicative.ofAdd 1)
 
 end CatLib.TensorCategory

@@ -24,7 +24,7 @@ namespace CatLib.TensorCategory
 namespace VecG
 
 variable {k : Type u} [CommRing k] {G : Type v} [Group G]
-  {ω : groupCohomology.mulCocycles₃ G kˣ}
+  {ω : CatLib.associatorCocycles G kˣ}
 
 attribute [local ext (iff := false)] hom_ext
 
@@ -222,7 +222,7 @@ end Single
 section Field
 
 variable {k : Type u} [Field k] {G : Type v} [Group G]
-  {ω : groupCohomology.mulCocycles₃ G kˣ}
+  {ω : CatLib.associatorCocycles G kˣ}
 
 /-- The one-dimensional objects of distinct degrees are not isomorphic. -/
 theorem single_iso_iff {g h : G} : Nonempty (single k ω g ≅ single k ω h) ↔ g = h := by
@@ -306,7 +306,7 @@ namespace CatLib.TensorCategory
 namespace VecG
 
 variable {k : Type u} [Field k] {G : Type v} [Group G]
-  {ω : groupCohomology.mulCocycles₃ G kˣ}
+  {ω : CatLib.associatorCocycles G kˣ}
 
 /-- The morphisms between two objects form a finite-dimensional vector space. -/
 theorem finite_hom (X Y : VecG k ω) : Module.Finite k (X ⟶ Y) :=

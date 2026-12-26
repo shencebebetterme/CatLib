@@ -67,7 +67,7 @@ section Fusion
 open CategoryTheory.Limits
 
 variable {k : Type u} [Field k] {G : Type v} [Group G]
-  {ω : groupCohomology.mulCocycles₃ G kˣ}
+  {ω : CatLib.associatorCocycles G kˣ}
 
 /-- There are no non-zero morphisms between one-dimensional objects of distinct degrees. -/
 theorem homOrthogonal_single : HomOrthogonal (fun g : G => single k ω g) := by

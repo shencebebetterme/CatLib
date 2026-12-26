@@ -20,7 +20,7 @@ namespace CatLib.TensorCategory
 namespace VecG
 
 variable {k : Type u} [CommRing k] {G : Type v} [Group G]
-  {ω : groupCohomology.mulCocycles₃ G kˣ} {X Y : VecG k ω}
+  {ω : CatLib.associatorCocycles G kˣ} {X Y : VecG k ω}
 
 @[simp]
 theorem mat_id_apply (X : VecG k ω) (i j : X.ι) : mat (𝟙 X) i j = if i = j then 1 else 0 :=

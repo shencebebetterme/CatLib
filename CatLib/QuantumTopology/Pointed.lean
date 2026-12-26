@@ -4,11 +4,12 @@ Authors: shence
 Created: 2026-12-26 19:09:53 +08:00
 -/
 module
+public import CatLib.GroupTheory.AbelianThreeCocycle.EilenbergMacLane
+public import CatLib.GroupTheory.AbelianTracePullback
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
 public import CatLib.Modular.MugerNondegeneracy
 public import CatLib.TensorCategory.BraidedAutoequivalence
 
-public import CatLib.QuantumTopology.AbelianCohomology
 public import CatLib.QuantumTopology.GradedPushforward
 public import CatLib.FusionCategory.Pointed.BraidedReconstruction
 public import CatLib.TensorCategory.SimpleClassDuality
@@ -55,10 +56,10 @@ variable {k G H : Type*} [Field k] [CommGroup G] [CommGroup H]
 finiteness or splitting assumptions on their labels. -/
 theorem lift_on_presentations {v : cocycles G kˣ} {w : cocycles H kˣ}
     {x : G → C} {y : H → D}
-    (A : LinearBraidedEquivalence k C (CatLib.TensorCategory.VecG k (matrixGrading v)))
-    (B : LinearBraidedEquivalence k D (CatLib.TensorCategory.VecG k (matrixGrading w)))
-    (s : ∀ g, Nonempty (A.equiv.functor.obj (x g) ≅ single k (matrixGrading v) g))
-    (t : ∀ h, Nonempty (B.equiv.functor.obj (y h) ≅ single k (matrixGrading w) h))
+    (A : LinearBraidedEquivalence k C (CatLib.TensorCategory.VecG k (AbelianThreeCocycle.associator v)))
+    (B : LinearBraidedEquivalence k D (CatLib.TensorCategory.VecG k (AbelianThreeCocycle.associator w)))
+    (s : ∀ g, Nonempty (A.equiv.functor.obj (x g) ≅ single k (AbelianThreeCocycle.associator v) g))
+    (t : ∀ h, Nonempty (B.equiv.functor.obj (y h) ≅ single k (AbelianThreeCocycle.associator w) h))
     (f : G →* H) (d : ∀ g, v.val.2 g g = w.val.2 (f g) (f g)) :
     ∃ (F : C ⥤ D) (_ : F.Additive) (_ : F.Linear k) (_ : F.Braided), F.Faithful ∧
       (∀ g, Nonempty (F.obj (x g) ≅ y (f g))) ∧
@@ -110,36 +111,34 @@ theorem exists_equivalence_delta [IsAlgClosed k] [Finite G]
     (v : cocycles G kˣ) (x : G → C) (hx : CatLib.TensorCategory.IsGroupOfSimples x)
     (hq : ∀ g, (β_ (x g) (x g)).hom = (v.val.2 g g : k) • 𝟙 _) :
     ∃ E : LinearBraidedEquivalence k C
-        (CatLib.TensorCategory.AbelianCocycleCategory k (abelianCocycles G kˣ v)),
-      ∀ g, Nonempty (E.equiv.functor.obj (x g) ≅ delta (abelianCocycles G kˣ v) g) := by
+        (CatLib.TensorCategory.AbelianCocycleCategory k v),
+      ∀ g, Nonempty (E.equiv.functor.obj (x g) ≅ delta v g) := by
   have h := CatLib.TensorCategory.pointedBraidedFusion_classified_by_abelianCohomology_proved k G
   obtain ⟨ζ,F,b,hF,fixF⟩ := h.2.1 C x (AdmitsFusion.ofExisting k C) hx
   have diag := CatLib.TensorCategory.IsBraidedEquivalence.diag_eq_of_fix (F := F) (ζ := ζ)
     (q := fun g => v.val.2 g g) hF hx hq fixF
-  have cls := congrArg (abelianCohomology G kˣ)
-    ((class_eq_iff_diagonal ((abelianCocycles G kˣ).symm ζ) v).mpr diag)
-  simp only [abelianCohomology_mk, MulEquiv.apply_symm_apply] at cls
+  have cls := (class_eq_iff_diagonal ζ v).mpr diag
   obtain ⟨T,c,hT,fixT⟩ := (h.2.2.1 _ _).mpr cls
   let := hF.2
   let := hT.2
   let E : LinearBraidedEquivalence k C (CatLib.TensorCategory.AbelianCocycleCategory k ζ) :=
     { equiv := F.asEquivalence, braided := b, additive := hF.1.1, linear := hF.1.2 }
   let E' : LinearBraidedEquivalence k (CatLib.TensorCategory.AbelianCocycleCategory k ζ)
-      (CatLib.TensorCategory.AbelianCocycleCategory k (abelianCocycles G kˣ v)) :=
+      (CatLib.TensorCategory.AbelianCocycleCategory k v) :=
     { equiv := T.asEquivalence, braided := c, additive := hT.1.1, linear := hT.1.2 }
   exact ⟨E.trans E', fun g => ⟨T.mapIso (fixF g).some ≪≫ (fixT g).some⟩⟩
 
 /-- Choose a matrix model with the given labels and the given diagonal. -/
 theorem presentation_on_simples [IsAlgClosed k] {x : G → C} {q : G → kˣ}
     (hx : CatLib.TensorCategory.IsGroupOfSimples x) (hq : ∀ g, (β_ (x g) (x g)).hom = (q g : k) • 𝟙 _) :
-    ∃ (v : cocycles G kˣ) (E : LinearBraidedEquivalence k C (CatLib.TensorCategory.VecG k (matrixGrading v))),
-      (∀ g, Nonempty (E.equiv.functor.obj (x g) ≅ CatLib.TensorCategory.VecG.single k (matrixGrading v) g)) ∧
+    ∃ (v : cocycles G kˣ) (E : LinearBraidedEquivalence k C (CatLib.TensorCategory.VecG k (AbelianThreeCocycle.associator v))),
+      (∀ g, Nonempty (E.equiv.functor.obj (x g) ≅ CatLib.TensorCategory.VecG.single k (AbelianThreeCocycle.associator v) g)) ∧
       ∀ g, v.val.2 g g = q g := by
   let := hx.2.2.2.2
   have h := CatLib.TensorCategory.pointedBraidedFusion_classified_by_abelianCohomology_proved k G
   obtain ⟨ζ,F,b,hF,t⟩ := h.2.1 C x (AdmitsFusion.ofExisting k C) hx
   let := hF.2
-  exact ⟨(abelianCocycles G kˣ).symm ζ,
+  exact ⟨ζ,
     { equiv := F.asEquivalence, braided := b, additive := hF.1.1, linear := hF.1.2 },
     t,CatLib.TensorCategory.IsBraidedEquivalence.diag_eq_of_fix (F := F) (ζ := ζ) hF hx hq t⟩
 
@@ -231,11 +230,11 @@ need not be algebraically closed, and the grading group may be infinite. -/
 theorem graded_equivalence_delta (v : cocycles G kˣ) :
     letI := twistedBraiding v.property
     ∃ E : LinearBraidedEquivalence k (Vec v)
-        (CatLib.TensorCategory.AbelianCocycleCategory k (abelianCocycles G kˣ v)),
-      ∀ g, Nonempty (E.equiv.functor.obj (line k g) ≅ delta (abelianCocycles G kˣ v) g) := by
+        (CatLib.TensorCategory.AbelianCocycleCategory k v),
+      ∀ g, Nonempty (E.equiv.functor.obj (line k g) ≅ delta v g) := by
   let := twistedBraiding v.property
-  let ζ := abelianCocycles G kˣ v
-  let ω := groupCohomology.mulAbelianCocycles₃.toCocycle ζ
+  let ζ := v
+  let ω := AbelianThreeCocycle.associator ζ
   obtain ⟨E,lin,⟨m⟩,i⟩ := gradedEquivalence ω
   let add := Functor.additive_of_preserves_binary_products E.functor
   let T : Vec v ≌ CatLib.TensorCategory.AbelianCocycleCategory k ζ := E

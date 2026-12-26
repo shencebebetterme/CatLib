@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.GroupTheory.AssociatorNormalization
 public import CatLib.TensorCategory.Modular
 /-
 The two inflated cocycles on the group of order 55.
@@ -18,7 +19,7 @@ open CatLib
 
 * `isModular_centerTwist`, `isPositiveTwist_centerTwist`: the centre of a twisted
   finite group is modular and its inherited twist is positive.
-* `isNormalizedMulCocycle₃_inflCocycle`: the inflated cocycles are normalised.
+* `normalized_inflCocycle`: the inflated cocycles are normalised.
 * `exists_cocycles_order55`: on `ℤ/11 ⋊ ℤ/5`, with the generator multiplying by `3`, there are
   two normalised cocycles whose centres have `49` classes of simple objects, the same modular
   data and no braided equivalence.
@@ -31,7 +32,7 @@ namespace CatLib.TensorCategory
 
 namespace VecG
 
-variable {G : Type} [Group G] [Finite G] (ω : mulCocycles₃ G ℂˣ)
+variable {G : Type} [Group G] [Finite G] (ω : associatorCocycles G ℂˣ)
 
 /-- The centre of a twisted finite group is a modular tensor category. -/
 theorem isModular_centerTwist : IsModular ℂ (centerTwist ℂ ω) :=
@@ -51,11 +52,11 @@ namespace MignardSchauenburg
 open VecG
 
 /-- The inflated cocycles are normalised. -/
-theorem isNormalizedMulCocycle₃_inflCocycle {G : Type} [Group G] {p : ℕ} [NeZero p]
+theorem normalized_inflCocycle {G : Type} [Group G] {p : ℕ} [NeZero p]
     (π : G →* Multiplicative (ZMod p)) (u : ℕ) :
-    IsNormalizedMulCocycle₃ fun a b c => (inflCocycle π u).1 a b c :=
-  ⟨mem_mulCocycles₃.1 (inflCocycle π u).2,
-    fun _ _ => inflatedCocycle_of_map_eq_one_mid π _ _ (map_one π) _ _⟩
+    IsNormalizedAssociator fun a b c => (inflCocycle π u).1 a b c :=
+  (mem_associatorCocycles.mp (inflCocycle π u).2).normalized_of_middle
+    (fun _ _ => inflatedCocycle_of_map_eq_one_mid π _ _ (map_one π) _ _)
 
 /-- For a frame with `p = 5` and `q = 11` the cocycles of `1` and `4` have `49` classes each, the
 same modular data and no braided equivalence. -/
@@ -85,9 +86,9 @@ theorem exists_cocycles_order55 :
       (∀ a : ZMod 11,
         φ (Multiplicative.ofAdd 1) (Multiplicative.ofAdd a) = Multiplicative.ofAdd (3 * a)) ∧
       ∃ (_ : Fintype (Multiplicative (ZMod 11) ⋊[φ] Multiplicative (ZMod 5)))
-        (ω ω' : mulCocycles₃ (Multiplicative (ZMod 11) ⋊[φ] Multiplicative (ZMod 5)) ℂˣ),
-        IsNormalizedMulCocycle₃ (fun a b c => ω.1 a b c) ∧
-        IsNormalizedMulCocycle₃ (fun a b c => ω'.1 a b c) ∧
+        (ω ω' : associatorCocycles (Multiplicative (ZMod 11) ⋊[φ] Multiplicative (ZMod 5)) ℂˣ),
+        IsNormalizedAssociator (fun a b c => ω.1 a b c) ∧
+        IsNormalizedAssociator (fun a b c => ω'.1 a b c) ∧
         (simpleRank (Center (VecG ℂ ω)) = 49 ∧ simpleRank (Center (VecG ℂ ω')) = 49) ∧
         HaveSameModularData ℂ (centerTwist ℂ ω) (centerTwist ℂ ω') ∧
         ¬IsBraidedEquivalent ℂ (Center (VecG ℂ ω)) (Center (VecG ℂ ω')) := by
@@ -99,8 +100,8 @@ theorem exists_cocycles_order55 :
   let _ : Finite (Multiplicative (ZMod 11) ⋊[powerAut n hn] Multiplicative (ZMod 5)) :=
     Finite.of_equiv _ (semidirectCoord _).symm
   refine ⟨powerAut n hn, fun a => Multiplicative.toAdd.injective ?_,
-    Fintype.ofEquiv _ (semidirectCoord _).symm, _, _, isNormalizedMulCocycle₃_inflCocycle _ _,
-    isNormalizedMulCocycle₃_inflCocycle _ _,
+    Fintype.ofEquiv _ (semidirectCoord _).symm, _, _, normalized_inflCocycle _ _,
+    normalized_inflCocycle _ _,
     Frame.inflCocycle_one_four (Frame.ofSemidirect (powerAut n hn) n hn hn1
       (toAdd_powerAut n hn))⟩
   rw [toAdd_powerAut, toAdd_ofAdd, ZMod.val_one, pow_one, toAdd_ofAdd, toAdd_ofAdd]

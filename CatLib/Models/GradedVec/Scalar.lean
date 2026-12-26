@@ -124,12 +124,12 @@ end Matrices
 
 /-- A one-point type that records the ground ring and the cocycle in the type of objects. -/
 def Tag (k : Type u) [CommRing k] {G : Type v} [Group G]
-    (_ω : groupCohomology.mulCocycles₃ G kˣ) : Type :=
+    (_ω : CatLib.associatorCocycles G kˣ) : Type :=
   PUnit
 
 /-- The point of `Tag k ω`. -/
 def Tag.mk (k : Type u) [CommRing k] {G : Type v} [Group G]
-    (ω : groupCohomology.mulCocycles₃ G kˣ) : Tag k ω :=
+    (ω : CatLib.associatorCocycles G kˣ) : Tag k ω :=
   PUnit.unit
 
 /-- The objects of the matrix model of `Vec_G^ω`: finite `G`-graded sets, each the basis of
@@ -137,11 +137,11 @@ a finite direct sum of the one-dimensional objects `δ_g`. The second component 
 and only records the ground ring and the cocycle, which fix the morphisms and the
 associator. -/
 abbrev Obj (k : Type u) [CommRing k] {G : Type v} [Group G]
-    (ω : groupCohomology.mulCocycles₃ G kˣ) : Type (max 1 v) :=
+    (ω : CatLib.associatorCocycles G kˣ) : Type (max 1 v) :=
   FinGradedSet G × Tag k ω
 
 variable {k : Type u} [CommRing k] {G : Type v} [Group G]
-  {ω : groupCohomology.mulCocycles₃ G kˣ}
+  {ω : CatLib.associatorCocycles G kˣ}
 
 namespace Obj
 
@@ -153,7 +153,7 @@ abbrev deg (X : Obj k ω) : X.ι → G := X.1.deg
 
 /-- The object with a given index type and degree map. -/
 abbrev of (k : Type u) [CommRing k] {G : Type v} [Group G]
-    (ω : groupCohomology.mulCocycles₃ G kˣ) (ι : Type) [Fintype ι] [DecidableEq ι]
+    (ω : CatLib.associatorCocycles G kˣ) (ι : Type) [Fintype ι] [DecidableEq ι]
     (deg : ι → G) : Obj k ω :=
   (⟨ι, deg⟩, Tag.mk k ω)
 
@@ -504,7 +504,7 @@ theorem pentagon' (W X Y Z : Obj k ω) :
   simp only [associator, monoIso_hom, id_eq_mono, tensorHom_mono_mono, mono_comp_mono]
   refine mono_congr (fun _ => rfl) ?_
   rintro ⟨⟨⟨w, x⟩, y⟩, z⟩
-  have h := congrArg Units.val (groupCohomology.mem_mulCocycles₃.1 ω.2 (W.deg w) (X.deg x) (Y.deg y) (Z.deg z))
+  have h := congrArg Units.val (CatLib.mem_associatorCocycles.1 ω.2 (W.deg w) (X.deg x) (Y.deg y) (Z.deg z))
   simp only [Units.val_mul] at h
   change (ω.1 (W.deg w) (X.deg x) (Y.deg y) : k) * 1 *
       ((ω.1 (W.deg w) (X.deg x * Y.deg y) (Z.deg z) : k) *
@@ -522,7 +522,7 @@ theorem triangle' (X Y : Obj k ω) :
   refine mono_congr (fun _ => rfl) ?_
   rintro ⟨⟨x, u⟩, y⟩
   have h := congrArg Units.val
-    (groupCohomology.IsMulCocycle₃B.map_one_mid ω.2 (X.deg x) (Y.deg y))
+    (CatLib.IsAssociatorCocycle.map_one_mid ω.2 (X.deg x) (Y.deg y))
   simp only [Units.val_mul] at h
   change (ω.1 (X.deg x) 1 (Y.deg y) : k) * (1 * (((ω.1 1 1 (Y.deg y))⁻¹ : kˣ) : k)) =
     (ω.1 (X.deg x) 1 1 : k) * 1
@@ -627,7 +627,7 @@ the additive and `k`-linear structures on morphisms, and the monoidal structure 
 associator given by `ω`. -/
 @[reducible]
 def bundle (k : Type u) [CommRing k] {G : Type v} [Group G]
-    (ω : groupCohomology.mulCocycles₃ G kˣ) :
+    (ω : CatLib.associatorCocycles G kˣ) :
     (C : Type (max 1 v)) × (_ : Category.{u} C) × (_ : Preadditive C) × (_ : Linear k C) ×
       MonoidalCategory C :=
   ⟨Obj k ω, Obj.instCategory, Obj.instPreadditive, Obj.instLinear,
@@ -657,13 +657,13 @@ Convention: the category is the package `VecG.bundle`: objects, morphisms, linea
 
 See more: egno-tensor-categories p.45 -/
 abbrev VecG (k : Type u) [CommRing k] {G : Type v} [Group G]
-    (ω : groupCohomology.mulCocycles₃ G kˣ) : Type (max 1 v) :=
+    (ω : CatLib.associatorCocycles G kˣ) : Type (max 1 v) :=
   (VecG.bundle k ω).1
 
 namespace VecG
 
 variable (k : Type u) [CommRing k] {G : Type v} [Group G]
-  (ω : groupCohomology.mulCocycles₃ G kˣ)
+  (ω : CatLib.associatorCocycles G kˣ)
 
 instance instCategory : Category.{u} (VecG k ω) := (bundle k ω).2.1
 

@@ -35,26 +35,26 @@ open CategoryTheory MonoidalCategory groupCohomology
 /-- For cohomologous abelian 3-cocycles the relabelling functor is a braided equivalence
 `Vec_G^(ω,c) ⥤ Vec_G^(ω',c')`; it takes `δ_g` to `δ_g`. -/
 theorem exists_isBraidedEquivalence_of_cohomologous {k : Type u} [Field k] {G : Type v}
-    [CommGroup G] {ζ ζ' : mulAbelianCocycles₃ G kˣ} (ψ : G → G → kˣ)
+    [CommGroup G] {ζ ζ' : AbelianThreeCocycle.cocycles G kˣ} (ψ : G → G → kˣ)
     (h : ∀ a b c, ζ'.1.1 a b c * ψ b c * ψ a (b * c) = ζ.1.1 a b c * ψ a b * ψ (a * b) c)
     (hc : ∀ a b, ψ a b * ζ.1.2 a b = ζ'.1.2 a b * ψ b a) :
-    ∃ (F : VecG k (mulAbelianCocycles₃.toCocycle ζ) ⥤ VecG k (mulAbelianCocycles₃.toCocycle ζ'))
+    ∃ (F : VecG k (AbelianThreeCocycle.associator ζ) ⥤ VecG k (AbelianThreeCocycle.associator ζ'))
       (_ : F.Braided), IsBraidedEquivalence k F ∧
-        ∀ g, Nonempty (F.obj (single k (mulAbelianCocycles₃.toCocycle ζ) g) ≅
-          single k (mulAbelianCocycles₃.toCocycle ζ') g) := by
-  let hM : (relabel (ω := mulAbelianCocycles₃.toCocycle ζ)
-      (mulAbelianCocycles₃.toCocycle ζ')).Monoidal :=
-    relabelMonoidal (ω := mulAbelianCocycles₃.toCocycle ζ)
-      (ω' := mulAbelianCocycles₃.toCocycle ζ') ψ h
-  let hB : (relabel (ω := mulAbelianCocycles₃.toCocycle ζ)
-      (mulAbelianCocycles₃.toCocycle ζ')).Braided :=
+        ∀ g, Nonempty (F.obj (single k (AbelianThreeCocycle.associator ζ) g) ≅
+          single k (AbelianThreeCocycle.associator ζ') g) := by
+  let hM : (relabel (ω := AbelianThreeCocycle.associator ζ)
+      (AbelianThreeCocycle.associator ζ')).Monoidal :=
+    relabelMonoidal (ω := AbelianThreeCocycle.associator ζ)
+      (ω' := AbelianThreeCocycle.associator ζ') ψ h
+  let hB : (relabel (ω := AbelianThreeCocycle.associator ζ)
+      (AbelianThreeCocycle.associator ζ')).Braided :=
     { hM with
       braided := fun X Y => by
-        change (tensorator (ω' := mulAbelianCocycles₃.toCocycle ζ') ψ X Y).hom ≫
-            relabelMap (mulAbelianCocycles₃.toCocycle ζ') (braidingIso ζ.1.2 X Y).hom =
-          (braidingIso ζ'.1.2 (relabelObj (mulAbelianCocycles₃.toCocycle ζ') X)
-            (relabelObj (mulAbelianCocycles₃.toCocycle ζ') Y)).hom ≫
-            (tensorator (ω' := mulAbelianCocycles₃.toCocycle ζ') ψ Y X).hom
+        change (tensorator (ω' := AbelianThreeCocycle.associator ζ') ψ X Y).hom ≫
+            relabelMap (AbelianThreeCocycle.associator ζ') (braidingIso ζ.1.2 X Y).hom =
+          (braidingIso ζ'.1.2 (relabelObj (AbelianThreeCocycle.associator ζ') X)
+            (relabelObj (AbelianThreeCocycle.associator ζ') Y)).hom ≫
+            (tensorator (ω' := AbelianThreeCocycle.associator ζ') ψ Y X).hom
         rw [tensorator_hom, tensorator_hom, braidingIso_hom, braidingIso_hom, relabelMap_mono,
           mono_comp_mono, mono_comp_mono]
         refine mono_congr ?_ ?_
@@ -64,18 +64,18 @@ theorem exists_isBraidedEquivalence_of_cohomologous {k : Type u} [Field k] {G : 
           change (ψ (X.deg x) (Y.deg y) : k) * (ζ.1.2 (X.deg x) (Y.deg y) : k) =
             (ζ'.1.2 (X.deg x) (Y.deg y) : k) * (ψ (Y.deg y) (X.deg x) : k)
           rw [← Units.val_mul, ← Units.val_mul, hc] }
-  exact ⟨relabel (mulAbelianCocycles₃.toCocycle ζ'), hB,
+  exact ⟨relabel (AbelianThreeCocycle.associator ζ'), hB,
     ⟨IsFaithfulExactLinear.of_isEquivalence _, inferInstance⟩, fun _ => ⟨Iso.refl _⟩⟩
 
 /-- Cohomologous abelian 3-cocycles give braided equivalent categories: over a field `k`, if
 the abelian 3-cocycles `(ω, c)` and `(ω', c')` differ by the coboundary of a 2-cochain `ψ`,
 then `Vec_G^(ω,c)` and `Vec_G^(ω',c')` are braided equivalent. -/
 theorem isBraidedEquivalent_of_cohomologous {k : Type u} [Field k] {G : Type v} [CommGroup G]
-    {ζ ζ' : mulAbelianCocycles₃ G kˣ} (ψ : G → G → kˣ)
+    {ζ ζ' : AbelianThreeCocycle.cocycles G kˣ} (ψ : G → G → kˣ)
     (h : ∀ a b c, ζ'.1.1 a b c * ψ b c * ψ a (b * c) = ζ.1.1 a b c * ψ a b * ψ (a * b) c)
     (hc : ∀ a b, ψ a b * ζ.1.2 a b = ζ'.1.2 a b * ψ b a) :
-    IsBraidedEquivalent k (VecG k (mulAbelianCocycles₃.toCocycle ζ))
-      (VecG k (mulAbelianCocycles₃.toCocycle ζ')) := by
+    IsBraidedEquivalent k (VecG k (AbelianThreeCocycle.associator ζ))
+      (VecG k (AbelianThreeCocycle.associator ζ')) := by
   obtain ⟨F, hB, hF, -⟩ := exists_isBraidedEquivalence_of_cohomologous ψ h hc
   exact ⟨F, hB, hF⟩
 

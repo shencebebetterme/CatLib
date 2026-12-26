@@ -25,13 +25,13 @@ variable {k : Type u} [CommRing k] {H : Type v₁} [Group H] {G : Type v₂} [Gr
 
 /-- A homomorphism of groups compatible with 3-cocycles: the cocycle of the target,
 restricted along the homomorphism, is the cocycle of the source. -/
-structure CocycleHom (ωH : groupCohomology.mulCocycles₃ H kˣ)
-    (ωG : groupCohomology.mulCocycles₃ G kˣ) where
+structure CocycleHom (ωH : CatLib.associatorCocycles H kˣ)
+    (ωG : CatLib.associatorCocycles G kˣ) where
   /-- The underlying homomorphism. -/
   toMonoidHom : H →* G
   map_cocycle : ∀ a b c : H, ωG.1 (toMonoidHom a) (toMonoidHom b) (toMonoidHom c) = ωH.1 a b c
 
-variable {ωH : groupCohomology.mulCocycles₃ H kˣ} {ωG : groupCohomology.mulCocycles₃ G kˣ}
+variable {ωH : CatLib.associatorCocycles H kˣ} {ωG : CatLib.associatorCocycles G kˣ}
 
 theorem CocycleHom.map_one_one (φ : CocycleHom ωH ωG) (g : H) :
     ωG.1 1 1 (φ.toMonoidHom g) = ωH.1 1 1 g := by

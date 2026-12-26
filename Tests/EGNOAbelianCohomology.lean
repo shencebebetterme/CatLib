@@ -5,7 +5,8 @@ Created: 2026-12-12 01:50:08 +08:00
 -/
 import CatLib.GroupTheory.AbelianTraceKernel
 import CatLib.GroupTheory.SymmetricMultiplier
-import CatLib.QuantumTopology.AbelianCohomology
+import CatLib.GroupTheory.AbelianTracePullback
+import CatLib.GroupTheory.AbelianThreeCocycle.EilenbergMacLane
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Tactic.NormNum
 
@@ -61,5 +62,6 @@ example {k : Type*} [Field k] [IsAlgClosed k] (z : Cohomology G kˣ) :
   (traceEquivUnits G k).symm_apply_apply _
 
 #print axioms traceEquivUnits
-#print axioms QuantumTopology.abelianTrace_comparison
-#print axioms QuantumTopology.abelianCohomology_pullClass
+#print axioms traceEquivOfDivisible
+#print axioms cochain_iff_diagonal
+#print axioms trace_pullClass

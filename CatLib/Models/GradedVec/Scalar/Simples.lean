@@ -28,7 +28,7 @@ namespace VecG
 section Classes
 
 variable (k : Type u) [Field k] {G : Type v} [Group G]
-  (ω : groupCohomology.mulCocycles₃ G kˣ)
+  (ω : CatLib.associatorCocycles G kˣ)
 
 /-- The isomorphism classes of simple objects of `Vec_G^ω` are the elements of the group:
 `g` corresponds to the class of the one-dimensional object of degree `g`. -/
@@ -62,7 +62,7 @@ theorem rank_eq : simpleRank (VecG k ω) = Nat.card G :=
 end Classes
 
 variable {k : Type u} [Field k] {G : Type v} [Group G]
-  {ω : groupCohomology.mulCocycles₃ G kˣ}
+  {ω : CatLib.associatorCocycles G kˣ}
 
 /-- The tensor product of the one-dimensional objects of degrees `g` and `h` is the
 one-dimensional object of degree `g * h`. -/

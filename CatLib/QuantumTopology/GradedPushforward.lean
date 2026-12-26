@@ -4,8 +4,8 @@ Authors: shence
 Created: 2026-12-26 19:53:06 +08:00
 -/
 module
+public import CatLib.GroupTheory.AbelianThreeCocycle.EilenbergMacLane
 
-public import CatLib.QuantumTopology.AbelianCohomology
 public import CatLib.GroupTheory.AbelianTracePullback
 public import CatLib.TensorCategory.AbelianCocycleCategory
 public import CatLib.Models.GradedVec.Scalar.Simples
@@ -32,13 +32,10 @@ set_option maxHeartbeats 500000
 variable {k G H : Type*} [Field k] [CommGroup G] [CommGroup H]
   (v : cocycles G kˣ) (w : cocycles H kˣ) (f : G →* H)
 
-abbrev matrixGrading {k G : Type*} [Field k] [CommGroup G] (v : cocycles G kˣ) :=
-  mulAbelianCocycles₃.toCocycle (abelianCocycles G kˣ v)
-
-local notation "V" => CatLib.TensorCategory.VecG k (matrixGrading v)
-local notation "W" => CatLib.TensorCategory.VecG k (matrixGrading w)
-local notation "x" => single k (matrixGrading v)
-local notation "y" => single k (matrixGrading w)
+local notation "V" => CatLib.TensorCategory.VecG k (AbelianThreeCocycle.associator v)
+local notation "W" => CatLib.TensorCategory.VecG k (AbelianThreeCocycle.associator w)
+local notation "x" => single k (AbelianThreeCocycle.associator v)
+local notation "y" => single k (AbelianThreeCocycle.associator w)
 
 /-- The essential image consists exactly of the objects supported on the
 image subgroup. Fullness and essential surjectivity can both be read off
@@ -48,10 +45,10 @@ theorem pushforward_on_degrees (h : ∀ a, v.val.2 a a = w.val.2 (f a) (f a)) :
       (∀ a, Nonempty (F.obj (x a) ≅ y (f a))) ∧
       (∀ Y, F.essImage Y ↔ ∀ i, Y.deg i ∈ Set.range f) ∧
       (F.Full ↔ Function.Injective f) ∧ (F.EssSurj ↔ Function.Surjective f) := by
-  let ζ := abelianCocycles G kˣ v
-  let η := abelianCocycles H kˣ w
-  let θ := mulAbelianCocycles₃.comap f η
-  obtain ⟨ψ,p,q⟩ := mulAbelianCocycles₃.exists_cochain_of_diag_eq (ζ := ζ) (ζ' := θ) h
+  let ζ := v
+  let η := w
+  let θ := AbelianThreeCocycle.pull f η
+  obtain ⟨ψ,p,q⟩ := (cochain_iff_diagonal ζ θ).mpr h
   obtain ⟨E,b,⟨⟨a,l,_⟩,e⟩,s⟩ :=
     exists_isBraidedEquivalence_of_cohomologous (ζ := ζ) (ζ' := θ) ψ p q
   let φ : AbelianCocycleHom θ η :=
@@ -85,8 +82,8 @@ theorem functor_on_delta_iff :
   constructor
   · rintro ⟨F,add,lin,br,m⟩ a
     have eq := (CatLib.TensorCategory.map_braiding_self_eq_smul F
-      (braiding_single_self (abelianCocycles G kˣ v) a)).symm.trans
-      (braiding_self_of_iso_single (abelianCocycles H kˣ w) (m a).some)
+      (braiding_single_self v a)).symm.trans
+      (braiding_self_of_iso_single w (m a).some)
     have ne : 𝟙 (F.obj (x a) ⊗ F.obj (x a)) ≠ 0 := by
       intro h
       let i : F.obj (x a) ⊗ F.obj (x a) ≅ y (f a * f a) :=

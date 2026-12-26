@@ -45,7 +45,7 @@ theorem SuperVec.isFusion : AdmitsFusion k (SuperVec k).1 :=
 theorem SuperVec.nonempty_fermionLine_tensor_iso_unit :
     Nonempty (SuperVec.fermionLine k ⊗ SuperVec.fermionLine k ≅ 𝟙_ (SuperVec k).1) := by
   obtain ⟨t⟩ := VecG.nonempty_single_tensor_single_iso (k := k)
-    (ω := mulAbelianCocycles₃.toCocycle (VecG.sVecCocycle k)) (Multiplicative.ofAdd (1 : ZMod 2))
+    (ω := AbelianThreeCocycle.associator (VecG.sVecCocycle k)) (Multiplicative.ofAdd (1 : ZMod 2))
     (Multiplicative.ofAdd (1 : ZMod 2))
   exact ⟨t⟩
 

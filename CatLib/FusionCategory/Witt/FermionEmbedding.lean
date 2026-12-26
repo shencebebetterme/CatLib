@@ -169,7 +169,7 @@ theorem exists_superVec_embedding {ψ : M} (hψ : Simple ψ) (hψ1 : IsEmpty (ψ
         exact ObjectProperty.hom_ext _ hβ
   obtain ⟨G, hGb, hGt, hGe⟩ := VecG.isBraidedEquivalent_of_diag_eq (MulEquiv.refl _)
     (ζ := VecG.sVecCocycle k) (ζ' := ζ) fun g => Units.ext (hdiag g)
-  let G' : (SuperVec k).1 ⥤ VecG k (mulAbelianCocycles₃.toCocycle ζ) := G
+  let G' : (SuperVec k).1 ⥤ VecG k (AbelianThreeCocycle.associator ζ) := G
   let hG' : G'.Braided := hGb
   have : G'.Additive := hGt.additive
   have : G'.Linear k := hGt.linear

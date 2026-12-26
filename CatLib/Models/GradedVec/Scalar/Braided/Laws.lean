@@ -23,22 +23,22 @@ namespace VecG
 open groupCohomology
 
 variable {k : Type u} [CommRing k] {G : Type v} [CommGroup G]
-  {ζ : mulAbelianCocycles₃ G kˣ}
+  {ζ : AbelianThreeCocycle.cocycles G kˣ}
 
 /-- The braiding as a monomial morphism. -/
-theorem braiding_hom_eq (X Y : VecG k (mulAbelianCocycles₃.toCocycle ζ)) :
+theorem braiding_hom_eq (X Y : VecG k (AbelianThreeCocycle.associator ζ)) :
     (β_ X Y).hom = mono (Equiv.prodComm X.ι Y.ι) (degPreserving_prodComm X Y)
       (fun p : X.ι × Y.ι => (ζ.1.2 (X.deg p.1) (Y.deg p.2) : k)) := rfl
 
 /-- The entries of the braiding. -/
-theorem mat_braiding_hom (X Y : VecG k (mulAbelianCocycles₃.toCocycle ζ)) (p : X.ι × Y.ι)
+theorem mat_braiding_hom (X Y : VecG k (AbelianThreeCocycle.associator ζ)) (p : X.ι × Y.ι)
     (q : Y.ι × X.ι) :
     mat (β_ X Y).hom p q =
       if (p.2, p.1) = q then (ζ.1.2 (X.deg p.1) (Y.deg p.2) : k) else 0 := rfl
 
 /-- The double braiding multiplies the basis vector `(i, j)` by
 `c (deg i) (deg j) * c (deg j) (deg i)`. -/
-theorem double_braiding_eq (X Y : VecG k (mulAbelianCocycles₃.toCocycle ζ)) :
+theorem double_braiding_eq (X Y : VecG k (AbelianThreeCocycle.associator ζ)) :
     (β_ X Y).hom ≫ (β_ Y X).hom =
       mono (Equiv.refl (X.ι × Y.ι)) (Obj.DegPreserving.refl (X ⊗ Y))
         (fun p : X.ι × Y.ι =>

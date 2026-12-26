@@ -96,12 +96,12 @@ open groupCohomology
 
 section Braided
 
-variable {k : Type u₁} [Field k] {G : Type v₁} [CommGroup G] (ζ : mulAbelianCocycles₃ G kˣ)
+variable {k : Type u₁} [Field k] {G : Type v₁} [CommGroup G] (ζ : AbelianThreeCocycle.cocycles G kˣ)
 
 /-- The braiding of the one-dimensional object `δ_g` with itself is the scalar `c g g`. -/
 theorem braiding_single_self (g : G) :
-    (β_ (single k (mulAbelianCocycles₃.toCocycle ζ) g)
-      (single k (mulAbelianCocycles₃.toCocycle ζ) g)).hom =
+    (β_ (single k (AbelianThreeCocycle.associator ζ) g)
+      (single k (AbelianThreeCocycle.associator ζ) g)).hom =
       (ζ.1.2 g g : k) • 𝟙 _ := by
   apply hom_ext
   rintro ⟨⟨⟩, ⟨⟩⟩ ⟨⟨⟩, ⟨⟩⟩
@@ -109,8 +109,8 @@ theorem braiding_single_self (g : G) :
 
 /-- The braiding with itself of an object isomorphic to the one-dimensional object `δ_g` is
 the scalar `c g g`. -/
-theorem braiding_self_of_iso_single {X : VecG k (mulAbelianCocycles₃.toCocycle ζ)} {g : G}
-    (e : X ≅ single k (mulAbelianCocycles₃.toCocycle ζ) g) :
+theorem braiding_self_of_iso_single {X : VecG k (AbelianThreeCocycle.associator ζ)} {g : G}
+    (e : X ≅ single k (AbelianThreeCocycle.associator ζ) g) :
     (β_ X X).hom = (ζ.1.2 g g : k) • 𝟙 (X ⊗ X) := by
   have h := BraidedCategory.braiding_naturality e.hom e.hom
   have h2 : (β_ X X).hom = (e.hom ⊗ₘ e.hom) ≫ (β_ _ _).hom ≫ (e.inv ⊗ₘ e.inv) := by

@@ -31,7 +31,7 @@ namespace CatLib.TensorCategory
 
 namespace VecG
 
-variable {G : Type v} [Group G] (ω : groupCohomology.mulCocycles₃ G ℂˣ)
+variable {G : Type v} [Group G] (ω : CatLib.associatorCocycles G ℂˣ)
 
 /-- For every group, the conjugate transpose of `Vec_G^ω` is C*-positive. -/
 theorem isCStarPositive : IsCStarPositive (VecG ℂ ω) :=
@@ -46,7 +46,7 @@ theorem isCStarCat : PositiveDagger (VecG ℂ ω) :=
 /-- For every group and every field, every object of `Vec_G^ω` is a finite direct sum of simple
 objects. -/
 theorem isSemisimple {k : Type*} [Field k] {H : Type v} [Group H]
-    (η : groupCohomology.mulCocycles₃ H kˣ) : HasSimpleBiproducts (VecG k η) :=
+    (η : CatLib.associatorCocycles H kˣ) : HasSimpleBiproducts (VecG k η) :=
   SemisimpleAbelian.isSemisimple_of_family (single k η)
     (fun _ _ f => or_iff_not_imp_left.2 fun hf => isIso_of_ne_zero_single f hf) exists_bicone_single
 

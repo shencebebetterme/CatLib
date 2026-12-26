@@ -27,7 +27,7 @@ variable {k : Type u₁} [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C]
 /-- A pointed braided fusion category over an algebraically closed field with group of simple
 objects `G` has a braided equivalence to a skeletal model that takes `x g` to `δ_g`. -/
 theorem exists_isBraidedEquivalence_to_vecG (hx : IsGroupOfSimples x) :
-    ∃ (ζ : mulAbelianCocycles₃ G kˣ) (F : C ⥤ VecG k (mulAbelianCocycles₃.toCocycle ζ))
+    ∃ (ζ : AbelianThreeCocycle.cocycles G kˣ) (F : C ⥤ VecG k (AbelianThreeCocycle.associator ζ))
       (_ : F.Braided), IsBraidedEquivalence k F ∧
         ∀ g, Nonempty (F.obj (x g) ≅ VecG.single k _ g) := by
   obtain ⟨ζ, F, hB, ⟨hT, hE⟩, hg⟩ := hx.exists_isBraidedEquivalence_vecG (k := k)

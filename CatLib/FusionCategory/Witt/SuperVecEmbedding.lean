@@ -45,10 +45,10 @@ namespace SuperVec
 /-- A simple super vector space is the unit object or the odd line. -/
 theorem iso_unit_or_fermionLine_of_simple (X : (SuperVec k).1) [Simple X] :
     Nonempty (X ≅ 𝟙_ (SuperVec k).1) ∨ Nonempty (X ≅ fermionLine k) := by
-  let Y : VecG k (mulAbelianCocycles₃.toCocycle (VecG.sVecCocycle k)) := X
+  let Y : VecG k (AbelianThreeCocycle.associator (VecG.sVecCocycle k)) := X
   have : Simple Y := ‹Simple X›
   obtain ⟨g, hg⟩ := (VecG.simpleClassEquiv k
-    (mulAbelianCocycles₃.toCocycle (VecG.sVecCocycle k))).surjective (SimpleClass.of Y)
+    (AbelianThreeCocycle.associator (VecG.sVecCocycle k))).surjective (SimpleClass.of Y)
   obtain ⟨e⟩ := (SimpleClass.of_eq_iff).1 ((VecG.simpleClassEquiv_apply k _ g) ▸ hg)
   have hcases : ∀ g : Multiplicative (ZMod 2), g = 1 ∨ g = Multiplicative.ofAdd 1 := by decide
   rcases hcases g with rfl | rfl

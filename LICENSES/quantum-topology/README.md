@@ -109,8 +109,8 @@ be checked together in [ModularRankFiniteness](../../results/ModularRankFinitene
 
 * R606 supplies the unrestricted kernel argument and the divisible-coefficient
   construction in [abelian cohomology](../../CatLib/GroupTheory/AbelianTraceGeneral.lean).
-  The [quotient comparison](../../CatLib/QuantumTopology/AbelianCohomology.lean)
-  intertwines both trace and pullback. The finite cyclic construction remains
+  The [pullback on cohomology classes](../../CatLib/GroupTheory/AbelianTracePullback.lean)
+  commutes with the trace. The finite cyclic construction remains
   available for arbitrary coefficients.
 * [R605](../../CatLib/QuantumTopology/Pointed.lean) identifies homogeneous
   lines in CatLib's graded model with the delta objects of the matrix model.

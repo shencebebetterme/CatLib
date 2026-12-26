@@ -22,7 +22,7 @@ open CategoryTheory MonoidalCategory CatLib.TensorCategory.VecG groupCohomology
 open MultiplierGauge
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 400000
-variable {G : Type*} [Group G] (ω : mulCocycles₃ G ℂˣ)
+variable {G : Type*} [Group G] (ω : associatorCocycles G ℂˣ)
 
 local notation "V" => CatLib.TensorCategory.VecG ℂ ω
 local notation "R" => relabel (ω := ω) ω
@@ -100,7 +100,7 @@ theorem unitary (h : Coherent ω ψ) (u : ∀ a b, ‖(ψ a b : ℂ)‖ = 1) :
     exact adjoint_diagonal _ _ _ fun _ => u _ _
 
 section Abelian
-variable {H : Type*} [CommGroup H] {w : mulCocycles₃ H ℂˣ} {ξ : H → H → ℂˣ}
+variable {H : Type*} [CommGroup H] {w : associatorCocycles H ℂˣ} {ξ : H → H → ℂˣ}
 
 /-- The obstruction is precisely the nonsymmetric part of the absolute
 value. The witness is additive, complex linear and an equivalence. -/

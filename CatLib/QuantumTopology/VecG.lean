@@ -32,14 +32,7 @@ open scoped Classical
 universe u
 variable {G k : Type u} [Group G] [Field k]
 
-theorem cocycle (ω : mulCocycles₃ G kˣ) : IsAssociatorCocycle ω.val :=
-  (mem_mulCocycles₃.mp ω.property)
-
-theorem normalized {ω : mulCocycles₃ G kˣ} (h : IsNormalizedMulCocycle₃ ω.val) :
-    IsNormalizedAssociator ω.val :=
-  (cocycle ω).normalized_of_middle h.2
-
-variable (ω : mulCocycles₃ G kˣ)
+variable (ω : associatorCocycles G kˣ)
 local notation "M" => CatLib.TensorCategory.VecG k ω
 local notation "L" => single k ω
 
@@ -91,7 +84,7 @@ theorem graded_split :
 /-- A linear tensor equivalence taking each homogeneous line to the
 one-entry matrix object of that degree. -/
 theorem gradedEquivalence :
-    ∃ E : TwistedGradedVec ω.val (cocycle ω) ≌ M, E.functor.Linear k ∧
+    ∃ E : TwistedGradedVec ω.val (mem_associatorCocycles.mp ω.property) ≌ M, E.functor.Linear k ∧
       Nonempty E.functor.Monoidal ∧ ∀ a, Nonempty (E.functor.obj (GradedVec.line k a) ≅ L a) := by
   let := CatLib.TensorCategory.VecG.isTensor (k := k) (ω := ω)
   let := CatLib.TensorCategory.VecG.isSemisimple ω
@@ -101,11 +94,11 @@ theorem gradedEquivalence :
     (nonempty_out_simpleClassEquiv_iso k ω a).some
   exact PointedFusionCategory.reconstructWithVerticesOfSplit (L) (vertex ω) (vertex_assoc ω)
     (graded_split ω) (fun X => (hasSimpleBiproduct_iff X).mp
-      (CatLib.HasSimpleBiproducts.decompose X)) (cocycle ω) e i (Iso.refl _)
+      (CatLib.HasSimpleBiproducts.decompose X)) (mem_associatorCocycles.mp ω.property) e i (Iso.refl _)
 
 /-- Lift the fixed-cocycle equivalence to the braided centers. -/
 def gradedCenterEquivalence :
-    LinearBraidedEquivalence k (Center (TwistedGradedVec ω.val (cocycle ω))) (Center (M)) := by
+    LinearBraidedEquivalence k (Center (TwistedGradedVec ω.val (mem_associatorCocycles.mp ω.property))) (Center (M)) := by
   let E := (gradedEquivalence ω).choose
   let lin : E.functor.Linear k := (gradedEquivalence ω).choose_spec.1
   let mon : E.functor.Monoidal := (gradedEquivalence ω).choose_spec.2.1.some

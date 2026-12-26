@@ -118,7 +118,7 @@ theorem koszulSign_ofAdd_one_injective {a b : Multiplicative (ZMod 2)}
   · norm_num at h
   · norm_num at h
 
-variable {ω : mulCocycles₃ (Multiplicative (ZMod 2)) ℂˣ}
+variable {ω : associatorCocycles (Multiplicative (ZMod 2)) ℂˣ}
 
 /-- The action of an element `g` of `ℤ/2` on an object of `Vec_{ℤ/2}^ω`: the basis vector `i`
 is multiplied by the Koszul sign of `g` and the degree of `i`. -/
@@ -304,10 +304,10 @@ theorem toLinearMapRight'_parityHom_apply (g : Multiplicative (ZMod 2)) (X : Vec
 /-- For an abelian 3-cocycle `(ω, c)` on `ℤ/2` with `ω` constant equal to `1` and `c` the
 Koszul sign, the functor to super vector spaces is braided. -/
 @[instance_reducible]
-def toSVecBraided (ζ : mulAbelianCocycles₃ (Multiplicative (ZMod 2)) ℂˣ)
+def toSVecBraided (ζ : AbelianThreeCocycle.cocycles (Multiplicative (ZMod 2)) ℂˣ)
     (hω : ∀ a b c, ζ.1.1 a b c = 1) (hc : ∀ a b, (ζ.1.2 a b : ℂ) = koszulSign a b) :
-    (toSVec (mulAbelianCocycles₃.toCocycle ζ)).Braided :=
-  letI := toSVecMonoidal (ω := mulAbelianCocycles₃.toCocycle ζ) hω
+    (toSVec (AbelianThreeCocycle.associator ζ)).Braided :=
+  letI := toSVecMonoidal (ω := AbelianThreeCocycle.associator ζ) hω
   { braided := fun X Y => by
       apply Action.Hom.ext
       apply FGModuleCat.hom_ext
@@ -316,14 +316,14 @@ def toSVecBraided (ζ : mulAbelianCocycles₃ (Multiplicative (ZMod 2)) ℂˣ)
       funext (q : Y.ι × X.ι)
       change Matrix.toLinearMapRight' (mat (β_ X Y).hom) (piTensorEquiv X.ι Y.ι (x ⊗ₜ[ℂ] y)) q =
         piTensorEquiv Y.ι X.ι
-          ((β_ ((toSVec (mulAbelianCocycles₃.toCocycle ζ)).obj X)
-            ((toSVec (mulAbelianCocycles₃.toCocycle ζ)).obj Y)).hom.hom.hom.hom (x ⊗ₜ[ℂ] y)) q
+          ((β_ ((toSVec (AbelianThreeCocycle.associator ζ)).obj X)
+            ((toSVec (AbelianThreeCocycle.associator ζ)).obj Y)).hom.hom.hom.hom (x ⊗ₜ[ℂ] y)) q
       refine (toLinearMapRight'_monomial_apply (Equiv.prodComm X.ι Y.ι)
         (fun p => (ζ.1.2 (X.deg p.1) (Y.deg p.2) : ℂ)) _ q).trans ?_
       obtain ⟨j, i⟩ := q
       refine Eq.trans ?_ (congrArg (fun t => piTensorEquiv Y.ι X.ι t (j, i))
-        (SVec.braiding_hom_tmul ((toSVec (mulAbelianCocycles₃.toCocycle ζ)).obj X)
-          ((toSVec (mulAbelianCocycles₃.toCocycle ζ)).obj Y) x y).symm)
+        (SVec.braiding_hom_tmul ((toSVec (AbelianThreeCocycle.associator ζ)).obj X)
+          ((toSVec (AbelianThreeCocycle.associator ζ)).obj Y) x y).symm)
       change _ = piTensorEquiv Y.ι X.ι ((2⁻¹ : ℂ) • (y ⊗ₜ[ℂ] x +
         y ⊗ₜ[ℂ] Matrix.toLinearMapRight' (mat (parityHom (Multiplicative.ofAdd 1) X)) x +
         Matrix.toLinearMapRight' (mat (parityHom (Multiplicative.ofAdd 1) Y)) y ⊗ₜ[ℂ] x -
@@ -414,11 +414,11 @@ Koszul sign (`c(a, b) = -1` when `a` and `b` are both the generator, and `1` oth
 braided category `Vec_{ℤ/2}^{(ω, c)}` of graded vector spaces in the matrix model is braided
 equivalent to the category of super vector spaces. -/
 theorem isBraidedEquivalent_sVec_of_koszulSign
-    (ζ : mulAbelianCocycles₃ (Multiplicative (ZMod 2)) ℂˣ)
+    (ζ : AbelianThreeCocycle.cocycles (Multiplicative (ZMod 2)) ℂˣ)
     (hω : ∀ a b c, ζ.1.1 a b c = 1) (hc : ∀ a b, (ζ.1.2 a b : ℂ) = koszulSign a b) :
-    IsBraidedEquivalent ℂ (VecG ℂ (mulAbelianCocycles₃.toCocycle ζ)) SVec.1 :=
+    IsBraidedEquivalent ℂ (VecG ℂ (AbelianThreeCocycle.associator ζ)) SVec.1 :=
   letI := toSVecBraided ζ hω hc
-  ⟨toSVec (mulAbelianCocycles₃.toCocycle ζ), inferInstance,
+  ⟨toSVec (AbelianThreeCocycle.associator ζ), inferInstance,
     IsFaithfulExactLinear.of_isEquivalence _, inferInstance⟩
 
 /-! ### The model of super vector spaces -/
@@ -439,7 +439,7 @@ theorem sVecCocycle_braid_eq_koszulSign (a b : Multiplicative (ZMod 2)) :
 and braiding `c(a, b) = (-1)^(a b)`, is braided equivalent to the category `SVec` of super
 vector spaces, by the functor `CatLib.TensorCategory.VecG.toSVec`. -/
 theorem isBraidedEquivalent_sVec :
-    IsBraidedEquivalent ℂ (VecG ℂ (mulAbelianCocycles₃.toCocycle (sVecCocycle ℂ))) SVec.1 :=
+    IsBraidedEquivalent ℂ (VecG ℂ (AbelianThreeCocycle.associator (sVecCocycle ℂ))) SVec.1 :=
   isBraidedEquivalent_sVec_of_koszulSign (sVecCocycle ℂ) (fun _ _ _ => rfl)
     sVecCocycle_braid_eq_koszulSign
 

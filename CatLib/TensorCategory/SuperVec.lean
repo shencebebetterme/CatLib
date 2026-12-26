@@ -34,7 +34,7 @@ open CategoryTheory MonoidalCategory groupCohomology
 /-- In the category of `ℤ/2`-graded vector spaces with the Koszul sign, exchanging two factors
 twice is the identity: the two signs are equal. -/
 theorem VecG.braiding_comp_braiding_sVecCocycle (k : Type u) [CommRing k]
-    (X Y : VecG k (mulAbelianCocycles₃.toCocycle (VecG.sVecCocycle k))) :
+    (X Y : VecG k (AbelianThreeCocycle.associator (VecG.sVecCocycle k))) :
     (β_ X Y).hom ≫ (β_ Y X).hom = 𝟙 (X ⊗ Y) := by
   rw [VecG.double_braiding_eq, VecG.id_eq_mono]
   exact VecG.mono_congr (fun _ => rfl) fun p => by
@@ -57,7 +57,7 @@ See more: egno-tensor-categories p.214 -/
 def SuperVec (k : Type u) [Field k] :
     (C : Type 1) × (_ : Category.{u} C) × (_ : Preadditive C) × (_ : Linear k C) ×
       (_ : MonoidalCategory C) × SymmetricCategory C :=
-  ⟨VecG k (mulAbelianCocycles₃.toCocycle (VecG.sVecCocycle k)), inferInstance, inferInstance,
+  ⟨VecG k (AbelianThreeCocycle.associator (VecG.sVecCocycle k)), inferInstance, inferInstance,
     inferInstance, inferInstance,
     { toBraidedCategory := VecG.braidedCategory (VecG.sVecCocycle k)
       symmetry := VecG.braiding_comp_braiding_sVecCocycle k }⟩

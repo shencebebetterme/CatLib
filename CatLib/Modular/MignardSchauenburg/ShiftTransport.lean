@@ -33,7 +33,7 @@ namespace VecG
 
 open Center
 
-variable {k : Type u} [Field k] {G : Type v} [Group G] {ω : mulCocycles₃ G kˣ}
+variable {k : Type u} [Field k] {G : Type v} [Group G] {ω : associatorCocycles G kˣ}
 
 /-- The data of a diagonal morphism `φ : η ⊗ X ⟶ X` out of a one-dimensional `η` that acts
 trivially at the degrees of `X`, with non-zero scalars `c`. -/
@@ -75,7 +75,7 @@ theorem IsDiagonalAction.centerMat_shift {η X : Center (VecG k ω)} {φ : η �
     rw [ite_eq_right fun h' => hpq (Prod.ext h'.1 h'.2)] at e
     exact (mul_eq_zero.mp e).resolve_left (h.ne_zero p.2)
 
-variable {G' : Type v'} [Group G'] {ω' : mulCocycles₃ G' kˣ}
+variable {G' : Type v'} [Group G'] {ω' : associatorCocycles G' kˣ}
 
 open scoped Classical in
 /-- A polynomial dependence of the double braiding on the ratios of a diagonal action is carried

@@ -21,7 +21,7 @@ universe u v
 open CategoryTheory MonoidalCategory
 
 variable {k : Type u} [CommRing k] {G : Type v} [Group G]
-  {ω ω' : groupCohomology.mulCocycles₃ G kˣ}
+  {ω ω' : CatLib.associatorCocycles G kˣ}
 
 /-- The matrix entry of a composite through an object with one basis vector. -/
 theorem mat_comp_of_forall_eq {X Y Z : VecG k ω} (f : X ⟶ Y) (g : Y ⟶ Z) (i : X.ι)

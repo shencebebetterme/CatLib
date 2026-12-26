@@ -6,7 +6,7 @@ module
 /-
 Changing an additively written abelian 3-cocycle by coboundaries.
 -/
-public import CatLib.GroupTheory.AbelianCocycle
+public import CatLib.GroupTheory.AbelianThreeCocycle
 
 @[expose] public section
 /-!
@@ -14,14 +14,14 @@ public import CatLib.GroupTheory.AbelianCocycle
 
 To compute with abelian 3-cocycles it is convenient to write both the group and the values
 additively. This file gives the equations in that notation, the link with
-`groupCohomology.IsAbelianMulCocycle₃`, and their behaviour under the change by the coboundary
+`CatLib.AbelianThreeCocycle.Laws`, and their behaviour under the change by the coboundary
 of a 2-cochain `κ`, `dκ (a, b, d) = κ (b, d) - κ (a + b, d) + κ (a, b + d) - κ (a, b)` and
 `sκ (a, b) = κ (b, a) - κ (a, b)`.
 -/
 
-namespace groupCohomology
+namespace CatLib.AbelianThreeCocycle
 
-namespace AddAbelianCocycle
+namespace AdditiveCocycle
 
 variable {X M : Type*} [AddCommGroup X] [AddCommGroup M]
 
@@ -58,15 +58,15 @@ def DiagZero (c : X → X → M) : Prop :=
 
 /-- An abelian 3-cocycle satisfies the equations in additive notation. -/
 theorem eqns_ofMul {G A : Type*} [CommGroup G] [CommGroup A] {ω : G → G → G → A}
-    {c : G → G → A} (h : IsAbelianMulCocycle₃ ω c) :
+    {c : G → G → A} (h : Laws ω c) :
     Eqns (fun a b d : Additive G => Additive.ofMul (ω a.toMul b.toMul d.toMul))
       (fun a b : Additive G => Additive.ofMul (c a.toMul b.toMul)) where
   pentagon a b d e := by
-    simpa using congrArg Additive.ofMul (h.1 a.toMul b.toMul d.toMul e.toMul)
+    simpa using congrArg Additive.ofMul (h.pentagon a.toMul b.toMul d.toMul e.toMul)
   hexagon₁ a b d := by
-    simpa using congrArg Additive.ofMul (h.2.1 a.toMul b.toMul d.toMul)
+    simpa using congrArg Additive.ofMul (h.hexagon_right a.toMul b.toMul d.toMul)
   hexagon₂ a b d := by
-    simpa using congrArg Additive.ofMul (h.2.2 a.toMul b.toMul d.toMul)
+    simpa using congrArg Additive.ofMul (h.hexagon_left a.toMul b.toMul d.toMul)
 
 section Coboundary
 
@@ -182,6 +182,6 @@ theorem exists_normalized (h : Eqns ω c) :
     simp only [add_zero, hm] at h₁
     linear_combination (norm := abel) -h₁
 
-end AddAbelianCocycle
+end AdditiveCocycle
 
-end groupCohomology
+end CatLib.AbelianThreeCocycle
