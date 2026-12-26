@@ -33,3 +33,10 @@ example (P : QuasiFiberTensorCategory k) :
 #print axioms CatLib.QuasiFiberTensorCategory.classification
 #print axioms CatLib.QuasiFiberTensorCategory.classification_mk
 #print axioms CatLib.QuasiFiberTensorCategory.classification_symm_mk
+
+example (A B : FiniteQuasiHopfAlgebra k) (h : A.representations ≈ B.representations) :
+    Nonempty (A.Q.GaugeEquiv B.Q) :=
+  (FiniteQuasiHopfAlgebra.equivalent_iff A B).mpr h
+
+#print axioms QuasiBialgebra.gauge_iff_tensorEquivalent
+#print axioms FiniteQuasiHopfAlgebra.class_eq_iff

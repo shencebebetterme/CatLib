@@ -29,3 +29,11 @@ example (A : FiniteQuasiBialgebra k) :
 #print axioms QuasiFiberPair.representations_endQuasiBialgebra
 #print axioms FiniteQuasiBialgebra.endQuasiBialgebra_representations
 #print axioms QuasiFiberPair.classification
+
+-- Reading a class equality back as one normalized twist.
+example (A B : FiniteQuasiBialgebra k) (h : (⟦A⟧ : FiniteQuasiBialgebra.Classes k) = ⟦B⟧) :
+    Nonempty (A.Q.GaugeEquiv B.Q) :=
+  (FiniteQuasiBialgebra.class_eq_iff A B).mp h
+
+#print axioms QuasiBialgebra.gauge_iff_quasiFiberEquivalent
+#print axioms FiniteQuasiBialgebra.gauge_iff

@@ -5,7 +5,7 @@ Created: 2026-12-11 20:41:47 +08:00
 -/
 module
 
-public import CatLib.HopfAlgebra.QuasiGauge
+public import CatLib.TensorCategory.Reconstruction.Quasi.GaugeCriterion
 public import CatLib.HopfAlgebra.FiniteModuleRep.TensorCategory
 public import CatLib.HopfAlgebra.QuasiRep.RingCategory
 public import CatLib.TensorCategory.Reconstruction.Quasi.Comparison
@@ -74,18 +74,6 @@ namespace FiniteQuasiBialgebra
 attribute [instance] ring algebra finite
 variable {k : Type w} [Field k]
 
-/-- A generating step is an isomorphism with a twist of the target.
-The equivalence relation allows any chain of isomorphisms and twists. -/
-def gauge (A B : FiniteQuasiBialgebra k) : Prop := Nonempty (A.Q.GaugeEquiv B.Q)
-
-instance : Setoid (FiniteQuasiBialgebra k) where
-  r := Relation.EqvGen gauge
-  iseqv := Relation.EqvGen.is_equivalence _
-
-/-- Finite-dimensional quasi-bialgebras up to twists and algebra isomorphisms. -/
-abbrev Classes (k : Type w) [Field k] :=
-  Quotient (inferInstance : Setoid (FiniteQuasiBialgebra k))
-
 /-- Finite representations, with associativity given by the action of Φ. -/
 def representations (A : FiniteQuasiBialgebra k) : QuasiFiberPair k where
   C := FiniteModuleRep k A.A
@@ -96,6 +84,29 @@ def representations (A : FiniteQuasiBialgebra k) : QuasiFiberPair k where
   F := FiniteModuleRep.forget k A.A
   J := A.Q.quasiFiberStructure
   normalized := A.Q.quasiFiberStructure_isNormalized
+
+/-- A single normalized twist and a single algebra isomorphism. -/
+def gauge (A B : FiniteQuasiBialgebra k) : Prop := Nonempty (A.Q.GaugeEquiv B.Q)
+
+theorem gauge_iff (A B : FiniteQuasiBialgebra k) :
+    gauge A B ↔ A.representations ≈ B.representations :=
+  A.Q.gauge_iff_quasiFiberEquivalent B.Q
+
+instance : Setoid (FiniteQuasiBialgebra k) where
+  r := gauge
+  iseqv := {
+    refl A := (gauge_iff A A).mpr (Setoid.refl _)
+    symm := fun {A B} h => (gauge_iff B A).mpr (Setoid.symm ((gauge_iff A B).mp h))
+    trans := fun {A B C} h t => (gauge_iff A C).mpr
+      (Setoid.trans ((gauge_iff A B).mp h) ((gauge_iff B C).mp t)) }
+
+/-- Finite-dimensional quasi-bialgebras up to twists and algebra isomorphisms. -/
+abbrev Classes (k : Type w) [Field k] :=
+  Quotient (inferInstance : Setoid (FiniteQuasiBialgebra k))
+
+theorem class_eq_iff (A B : FiniteQuasiBialgebra k) :
+    (⟦A⟧ : Classes k) = ⟦B⟧ ↔ Nonempty (A.Q.GaugeEquiv B.Q) :=
+  Quotient.eq
 
 end FiniteQuasiBialgebra
 

@@ -7,7 +7,7 @@ module
 
 public import CatLib.HopfAlgebra.FiniteModuleRep.Fiber
 public import CatLib.HopfAlgebra.FiniteModuleRep.TensorCategory
-public import CatLib.HopfAlgebra.QuasiGauge
+public import CatLib.HopfAlgebra.QuasiGaugeTransport
 public import CatLib.HopfAlgebra.QuasiRep.RingCategory
 public import CatLib.TensorCategory.Reconstruction.Quasi.Bialgebra
 
@@ -101,6 +101,15 @@ theorem recover_associator :
   erw [MonoidalCategory.whiskerLeft_id X.V (Y.V ⊗ Z.V), MonoidalCategory.id_whiskerRight]
   rfl
 
+/-- Reconstruction in the regular representation coordinates is strict. -/
+def recoverStrict :
+    letI := Q.monoidalCategory
+    letI := finiteAbelianOfLarge k H
+    Q.StrictIso (quasiBialgebra k U Q.quasiFiberStructure Q.quasiFiberStructure_isNormalized) := by
+  letI := Q.monoidalCategory
+  letI := finiteAbelianOfLarge k H
+  exact ⟨e, Q.recover_counit, Q.recover_delta, Q.recover_associator⟩
+
 /-- EGNO 5.12.7. Recovery uses the regular representation isomorphism and the identity twist. -/
 def recover :
     letI := Q.monoidalCategory
@@ -108,7 +117,8 @@ def recover :
     Q.GaugeEquiv (quasiBialgebra k U Q.quasiFiberStructure Q.quasiFiberStructure_isNormalized) := by
   letI := Q.monoidalCategory
   letI := finiteAbelianOfLarge k H
-  exact GaugeEquiv.ofAlgEquiv Q _ e Q.recover_counit Q.recover_delta Q.recover_associator
+  let i := Q.recoverStrict
+  exact GaugeEquiv.ofAlgEquiv Q _ i.e i.counit i.delta i.associator
 
 end QuasiBialgebra
 end CatLib

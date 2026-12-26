@@ -93,11 +93,17 @@ def representations (A : FiniteQuasiHopfAlgebra k) : QuasiFiberTensorCategory k 
   toQuasiFiberPair := A.toFiniteQuasiBialgebra.representations
   rigid := A.isQuasiHopf.choose.rigidCategory A.isQuasiHopf.choose_spec
 
+theorem class_eq_iff (A B : FiniteQuasiHopfAlgebra k) :
+    (⟦A⟧ : Classes k) = ⟦B⟧ ↔ Nonempty (A.Q.GaugeEquiv B.Q) :=
+  Quotient.eq
+
+theorem equivalent_iff (A B : FiniteQuasiHopfAlgebra k) :
+    A ≈ B ↔ A.representations ≈ B.representations :=
+  A.Q.gauge_iff_tensorEquivalent B.Q A.isQuasiHopf
+
 theorem representations_congr {A B : FiniteQuasiHopfAlgebra k} (h : A ≈ B) :
     A.representations ≈ B.representations :=
-  (QuasiFiberTensorCategory.equivalent_iff _ _).mpr
-    (FiniteQuasiBialgebra.representations_congr (A := A.toFiniteQuasiBialgebra)
-      (B := B.toFiniteQuasiBialgebra) h)
+  (equivalent_iff A B).mp h
 
 end FiniteQuasiHopfAlgebra
 

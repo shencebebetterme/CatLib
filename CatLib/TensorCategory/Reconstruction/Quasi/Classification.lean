@@ -23,23 +23,13 @@ variable {k : Type w} [Field k]
 namespace FiniteQuasiBialgebra
 
 theorem representations_congr {A B : FiniteQuasiBialgebra k} (h : A ≈ B) :
-    A.representations ≈ B.representations := by
-  change Relation.EqvGen gauge A B at h
-  induction h with
-  | rel A B h =>
-    obtain ⟨e⟩ := h
-    let := A.Q.monoidalCategory
-    let := B.Q.monoidalCategory
-    exact e.quasiFiberEquivalent.symm
-  | refl => exact Setoid.refl _
-  | symm _ _ _ ih => exact Setoid.symm ih
-  | trans _ _ _ _ _ ih ij => exact Setoid.trans ih ij
+    A.representations ≈ B.representations :=
+  (gauge_iff A B).mp h
 
 /-- The regular action recovers each of the three structure maps. -/
 theorem endQuasiBialgebra_representations (A : FiniteQuasiBialgebra k) :
     A.representations.endQuasiBialgebra ≈ A :=
-  Setoid.symm (Relation.EqvGen.rel _ _ (show gauge A A.representations.endQuasiBialgebra from
-    ⟨A.Q.recover⟩))
+  Setoid.symm (show gauge A A.representations.endQuasiBialgebra from ⟨A.Q.recover⟩)
 
 end FiniteQuasiBialgebra
 
@@ -47,8 +37,7 @@ namespace QuasiFiberPair
 
 theorem endQuasiBialgebra_congr {P Q : QuasiFiberPair k} (h : P ≈ Q) :
     P.endQuasiBialgebra ≈ Q.endQuasiBialgebra :=
-  Relation.EqvGen.rel _ _ (FiberEnd.gaugeEquiv_of_quasiFiberEquivalent Q.J P.J
-    Q.normalized P.normalized (Setoid.symm h))
+  FiberEnd.gaugeEquiv_of_quasiFiberEquivalent Q.J P.J Q.normalized P.normalized (Setoid.symm h)
 
 /-- EGNO (5.26). Taking the endomorphism quasi-bialgebra and taking the
 representation category with its forgetful functor are inverse on classes. -/
