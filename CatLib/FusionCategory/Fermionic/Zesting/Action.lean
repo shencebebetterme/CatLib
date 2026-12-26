@@ -6,6 +6,7 @@ Created: 2026-12-22 06:19:58 +08:00
 module
 
 public import CatLib.FusionCategory.Fermionic.Zesting.TwoSteps
+public import CatLib.FusionCategory.Fermionic.Zesting.Classification
 public import Mathlib.Dynamics.PeriodicPts.Defs
 
 /-! # The free order-eight action on marked modular closures -/
@@ -41,12 +42,8 @@ theorem four_iterates : Realizes 4 1 (-1) B := by
 /-- The eighth iterate returns to the same closure by a braided equivalence
 with a monoidal comparison of the embeddings of the base. -/
 theorem periodic (x : Classes B) : Function.IsPeriodicPt zest 8 x := by
-  have q := four_iterates (B := B)
-  have e : Realizes 8 1 1 B := by simpa only [neg_mul_neg,one_mul] using q.add q
-  induction x using Quotient.ind with
-  | _ M =>
-    obtain ⟨N,⟨s⟩,h⟩ := e M
-    exact h.trans s.trivial.symm
+  apply invariant_injective
+  rw [invariant_iterate, primitive.pow_eq_one, one_mul]
 
 instance action : AddAction (ZMod 8) (Classes B) where
   vadd n x := zest^[n.val] x
@@ -62,6 +59,30 @@ instance free : IsCancelVAdd (ZMod 8) (Classes B) where
   right_cancel' a b x e := by
     have t : (⟨a.val,a.val_lt⟩ : Fin 8) = ⟨b.val,b.val_lt⟩ := eight_distinct x e
     exact ZMod.val_injective 8 (congrArg Fin.val t)
+
+/-- Inclusion of the even residues in the full Ising cycle. -/
+def even : ZMod 8 →+ ZMod 16 where
+  toFun n := 2 * (n.val : ZMod 16)
+  map_zero' := rfl
+  map_add' := by decide
+
+theorem forget_action (n : ZMod 8) (x : Classes B) :
+    forget (n +ᵥ x) = even n +ᵥ forget x :=
+  forget_iterate n.val x
+
+theorem even_injective : Function.Injective even := by
+  change ∀ ⦃x y : ZMod 8⦄, even x = even y → x = y
+  decide
+
+/-- Two marked unitary closures are in the same zesting orbit precisely
+when their relative Ising exponent is even. -/
+theorem orbit_iff (x y : Classes B) :
+    (∃ n : ZMod 8, n +ᵥ x = y) ↔ (forget y -ᵥ forget x : ZMod 16).val % 2 = 0 := by
+  have h : ∀ m : ZMod 16, (∃ n : ZMod 8, even n = m) ↔ m.val % 2 = 0 := by decide
+  rw [← h]
+  exact exists_congr fun n => by
+    rw [← forget_injective.eq_iff, forget_action]
+    exact (Equiv.vaddConst (forget x)).eq_symm_apply.symm
 
 end Marked
 end CatLib.Fermionic.Zest

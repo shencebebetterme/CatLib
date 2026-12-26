@@ -332,3 +332,23 @@ example {B : SuperWitt.Model ℂ} {X Y : Witt.Model ℂ}
 #print axioms Fermionic.ribbon_sixteen
 #print axioms Fermionic.UnitaryExtends.exhausts
 #print axioms Fermionic.split_products
+
+section
+open Fermionic.Zest.Marked
+variable {B : SuperWitt.Model ℂ}
+
+example (M : Fermionic.Zest.Marked B) : Nat.card (Classes B) = 16 := card M
+
+example (x y : Classes B) : invariant x = invariant y ↔ x = y :=
+  invariant_injective.eq_iff
+
+example (x : Classes B) : forget (zest x) = (2 : ZMod 16) +ᵥ forget x := forget_zest x
+
+example (x y : Classes B) :
+    (∃ n : ZMod 8, n +ᵥ x = y) ↔ (forget y -ᵥ forget x : ZMod 16).val % 2 = 0 :=
+  orbit_iff x y
+
+#print axioms Fermionic.Zest.Marked.classesEquiv
+#print axioms Fermionic.Zest.Marked.invariant_injective
+#print axioms Fermionic.Zest.Marked.orbit_iff
+end

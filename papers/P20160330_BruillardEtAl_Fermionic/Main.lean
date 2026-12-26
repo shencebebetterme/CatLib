@@ -291,3 +291,13 @@ open CatLib
 #check Fermionic.Zest.Marked.action
 #check Fermionic.Zest.Marked.generator
 #check Fermionic.Zest.Marked.free
+
+-- The eight-step zesting action is the even subgroup of the sixteen-fold way.
+#check Fermionic.Zest.Marked.classesEquiv
+#check Fermionic.Zest.Marked.card
+#check Fermionic.Zest.Marked.charge_shift_iff
+#check Fermionic.Zest.Marked.invariant_injective
+#check Fermionic.Zest.Marked.forget_zest
+#check Fermionic.Zest.Marked.forget_action
+#check Fermionic.Zest.Marked.even_injective
+#check Fermionic.Zest.Marked.orbit_iff

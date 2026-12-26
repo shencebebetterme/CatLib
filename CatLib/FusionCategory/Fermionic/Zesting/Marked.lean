@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Fermionic.Zesting.ChangeMarking
 public import CatLib.FusionCategory.Fermionic.Zesting.Closure
+public import CatLib.FusionCategory.Fermionic.Classes
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 
 /-! # Zesting on equivalence classes of marked modular closures -/
@@ -33,12 +34,25 @@ structure Marked (B : SuperWitt.Model ℂ) where
 namespace Marked
 variable (M : Marked B)
 
-def setoid (B : SuperWitt.Model ℂ) : Setoid (Marked B) where
-  r M N := M.i.Over N.i
-  iseqv := ⟨fun _ => .refl _,fun h => h.symm,fun a b => a.trans b⟩
+/-- Retain the embedding and forget the unitarity and positivity witnesses. -/
+def toExtension : Extension B := ⟨M.X, M.i, M.minimal⟩
+
+def setoid (B : SuperWitt.Model ℂ) : Setoid (Marked B) :=
+  Setoid.comap toExtension (Extension.setoid B)
 
 abbrev Classes (B : SuperWitt.Model ℂ) := Quotient (setoid B)
 def cls : Classes B := Quotient.mk _ M
+
+def forget : Classes B → Extension.Classes B :=
+  Quotient.map toExtension (fun _ _ h => h)
+
+@[simp] theorem forget_cls : forget M.cls = M.toExtension.cls := rfl
+
+theorem forget_injective : Function.Injective (forget (B := B)) := by
+  intro x y
+  induction x using Quotient.ind with | _ M => ?_
+  induction y using Quotient.ind with | _ N => ?_
+  exact fun h => Quotient.sound (Extension.cls_eq_iff.mp h)
 
 def step : Marked B where
   X := model M.i

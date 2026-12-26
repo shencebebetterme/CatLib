@@ -21,19 +21,27 @@ set_option backward.defeqAttrib.useBackward true
 set_option maxHeartbeats 1200000
 variable {B : SuperWitt.Model ℂ} {X Y Z : Witt.Model ℂ}
 
+theorem Extends.rotate_positive (t : Extends B X) (x : HasUnitary X)
+    (p : IsPseudoUnitary X.C) (n : ℕ) :
+    ∃ U : Witt.Model ℂ, Extends B U ∧ HasUnitary U ∧ IsPseudoUnitary U.C ∧
+      classOf U = classOf X + n • classOf Ising.model := by
+  obtain ⟨I,u,f,d,q⟩ := unitary_generator
+  induction n with
+  | zero => exact ⟨X,t,x,p,by simp⟩
+  | succ n ih =>
+    obtain ⟨V,v,b,a,w⟩ := ih
+    obtain ⟨U,r,c,s,e⟩ := v.shift_positive b a u f d
+    exact ⟨U,r,c,s,by rw [e,w,q,add_assoc,add_smul,one_smul]⟩
+
 namespace UnitaryExtends
 variable [CStarCategory B.C] [UnitaryMonoidalCategory B.C]
 
 theorem rotate (h : UnitaryExtends B X) (n : ℕ) :
     ∃ U : Witt.Model ℂ, UnitaryExtends B U ∧
       classOf U = classOf X + n • classOf Ising.model := by
-  obtain ⟨I,u,f,d,q⟩ := unitary_generator
-  induction n with
-  | zero => exact ⟨X,h,by simp⟩
-  | succ n ih =>
-    obtain ⟨V,v,w⟩ := ih
-    obtain ⟨U,r,e⟩ := v.shift u f d
-    exact ⟨U,r,by rw [e,w,q,add_assoc,add_smul,one_smul]⟩
+  obtain ⟨t,x,p⟩ := unitary_iff.mp h
+  obtain ⟨U,r,u,a,e⟩ := t.rotate_positive x p n
+  exact ⟨U,unitary_iff.mpr ⟨r,u,a⟩,e⟩
 
 /-- Theorem 3.13. The targets have unitary modular ribbons and the
 embeddings preserve daggers and twists and have unitary constraints. -/
