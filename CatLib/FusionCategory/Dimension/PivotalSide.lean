@@ -50,7 +50,8 @@ theorem dim_unit (a : PivotalSide) : a.dim k p (fusionUnitClass k).rep = 1 := by
   let e := fusionUnitClassRepIso (C := C) k
   cases a
   · exact (congrArg _ (pivotalDimension_iso p e)).trans (pivotalDimension_unit_over k p)
-  · exact (congrArg _ (pivotalDimension_iso p ((dualIso e).symm ≪≫ unitRightDual))).trans
+  · let := RightRigidCategory.rightDual (𝟙_ C)
+    exact (congrArg _ (pivotalDimension_iso p ((dualIso e).symm ≪≫ unitRightDual))).trans
       (pivotalDimension_unit_over k p)
 
 /-- Interchange the two pivotal traces. -/
