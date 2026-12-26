@@ -73,7 +73,7 @@ theorem selected_comparison :
   let : E.functor.Monoidal := (inferInstance : ((O) ⋙ K).Monoidal)
   let := E.inverseMonoidal
   have u : MonoidallyIsomorphic (J) (((J) ⋙ E.inverse) ⋙ E.functor) :=
-    (rightUnitor (J)).symm.trans (((counit E).symm.whiskerLeft _).trans (assoc _ _ _).symm)
+    (MonoidallyIsomorphic.rightUnitor (J)).symm.trans (((counit E).symm.whiskerLeft _).trans (assoc _ _ _).symm)
   exact u.trans (assoc ((J) ⋙ E.inverse) (O) (K)).symm
 
 theorem selected_translation :

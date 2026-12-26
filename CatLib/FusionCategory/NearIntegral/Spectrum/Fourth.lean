@@ -113,7 +113,7 @@ theorem square_term (i : L) :
   have ne : E i ≠ 0 := mul_ne_zero (W.nz z) ((map_ne_zero W.σ).mpr nd)
   rw [pair_fourth nd ne,← mul_assoc,W.cubic_term h]
   rcases (ordinary_nonneg (ρ:=ρ) i).eq_or_lt with a|a
-  · simp [← a]
+  · simp only [← a, Int.cast_zero, zero_pow (by decide : 2 ≠ 0), zero_mul, mul_zero]
   · rw [← (W.trace_eq h i a).1, sub_add_cancel,mul_assoc (G^2)]
 
 /-- The fourth moment counts the dimension of the endomorphisms of z ⊗ z. -/

@@ -30,7 +30,7 @@ set_option maxHeartbeats 800000
 abbrev S := W (.C 3) 4
 
 /-- The simple classes in their Dynkin labels. -/
-abbrev labels : Label ≃ SimpleClass S := (quantumModel (.C 3) 4).labels
+abbrev labels := (quantumModel (.C 3) 4).labels
 
 /-- The vector representation, corresponding to one box. -/
 def vector : Label := TypeC.exterior (by decide) (by decide) 1
@@ -38,7 +38,9 @@ def vector : Label := TypeC.exterior (by decide) (by decide) 1
 /-- The class of the full rectangle. -/
 def J : SimpleClass S := labels rectangle
 
-theorem labels_empty : labels empty = fusionUnitClass ℂ := quantumModel_labels_vacuum (.C 3) 4
+theorem labels_empty : labels empty = fusionUnitClass ℂ := by
+  unfold labels empty
+  exact quantumModel_labels_vacuum _ _
 
 theorem J_ne_unit : J ≠ fusionUnitClass ℂ := by
   rw [← labels_empty]

@@ -44,7 +44,7 @@ theorem pointed_induction (i : I) (hi : i ≠ ρ) (hu : i ≠ u) :
   let t (l : I) : l.rep ⊗ (u).rep ≅ l.rep :=
     (Iso.refl _ ⊗ᵢ fusionUnitClassRepIso ℂ) ≪≫ (ρ_ _)
   have one : ∑ b : L, coeff b i * vacuum b = 1 := by
-    rw [e,sum_eq_single ρ]
+    rw [e,sum_eq_single_of_mem ρ (mem_univ _)]
     · rw [(Linear.homCongr ℂ (Iso.refl _) (t ρ)).finrank_eq,
         ← simple_hom_finrank_swap ℂ ρ.rep (i.rep ⊗ ρ.rep)]
       exact h.ordinary_one pt hi
@@ -57,7 +57,6 @@ theorem pointed_induction (i : I) (hi : i ≠ ρ) (hu : i ≠ u) :
         ((fusionUnitClassRepIso ℂ).symm ⊗ᵢ Iso.refl _)
       rw [(Linear.homCongr ℂ (Iso.refl _) w).finrank_eq]
       exact f.finrank_eq.symm.trans (by simp [simpleClass_hom_finrank,hu])
-    · simp
   obtain ⟨b,_,hb⟩ := (sum_pos_iff_of_nonneg (fun _ _ => Nat.zero_le _)).mp
     (show 0 < ∑ b : L, coeff b i * vacuum b by omega)
   have le : coeff b i * vacuum b ≤ 1 :=

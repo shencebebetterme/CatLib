@@ -122,7 +122,7 @@ private theorem square_aux {T : Type*} [Category* T] [BraidedFusionCategory ℂ 
   have o := sMatrix_orthogonality R hm (fusionUnitClass ℂ) j
   simp only [sMatrix_vacuum,ribbonTrace_id_eq_ribbonSimpleDimension] at o
   rw [mul_sub,categorical_verlinde R hm,sum_sub_distrib,o]
-  split_ifs <;> simp
+  split_ifs <;> simp only [mul_one, mul_zero]
 
 variable {U : ClosedSimpleClasses ℂ C} (mem : ∀ i, U.mem i ↔ i ≠ ρ)
 local notation "T" => U.tensorPreimage (Center.forget C)
