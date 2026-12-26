@@ -22,7 +22,7 @@ example {C : Type u} [Category.{v} C] [FusionCategory ℂ C]
     fusionGlobalFPDim (C := C) ℂ ≤ weaklyIntegralDimensionBound (Nat.card (SimpleClass C)) :=
   weaklyIntegral_globalFPDim_le_of_rank_le hw le_rfl
 
-example {I : Type*} (C : I → Type u) [∀ i, Category.{0} (C i)]
+example {I : Type*} (C : I → Type u) [∀ i, Category.{v} (C i)]
     [∀ i, FusionCategory ℂ (C i)] (hw : ∀ i, IsWeaklyIntegralFusion (C := C i) ℂ)
     (r : ℕ) (hr : ∀ i, Nat.card (SimpleClass (C i)) ≤ r) :
     ∃ T : Finset I, ∀ i, ∃ j ∈ T, ∃ E : C j ≌ C i,

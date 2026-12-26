@@ -162,7 +162,7 @@ theorem finite_weaklyIntegral_dimensions_of_rank_le {r : ℕ} {I : Type w} {C : 
   exact ⟨D,h,hD.symm⟩
 
 section Family
-variable {I : Type w} (C : I → Type u) [∀ i, Category.{0} (C i)] [∀ i, FusionCategory ℂ (C i)]
+variable {I : Type w} (C : I → Type u) [∀ i, Category.{v} (C i)] [∀ i, FusionCategory ℂ (C i)]
 
 /-- Bounded rank gives a finite list of tensor representatives among the
 members of any weakly integral family. -/

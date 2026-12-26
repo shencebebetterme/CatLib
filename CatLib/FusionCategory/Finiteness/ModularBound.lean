@@ -24,7 +24,7 @@ Corollary 3.13 and Lemma 3.14.
 noncomputable section
 namespace CatLib
 open CategoryTheory
-universe u w
+universe u w v
 
 /-- Each multiplication matrix has row sums at most `n B`. Thus the sum
 of the squared spectral radii of all `n` matrices is at most `n (n B)²`. -/
@@ -51,7 +51,7 @@ theorem fusionGlobalFPDim_le_of_rank_and_multiplicity (k : Type*) [Field k] [IsA
   exact_mod_cast Nat.mul_le_mul hr (Nat.pow_le_pow_left (Nat.mul_le_mul_right B hr) 2)
 
 variable (k : Type) [Field k] [IsAlgClosed k] [CharZero k] {I : Type w}
-    (C : I → Type u) [∀ i, Category.{0} (C i)] [∀ i, FusionCategory k (C i)]
+    (C : I → Type u) [∀ i, Category.{v} (C i)] [∀ i, FusionCategory k (C i)]
 
 /-- A single bound `FPdim(Cᵢ) ≤ D` gives finitely many tensor equivalence
 classes without specifying the rank. The representatives belong to the family. -/

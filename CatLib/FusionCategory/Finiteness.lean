@@ -7,11 +7,11 @@ module
 
 public import CatLib.FusionCategory.Deformation.ModuleAction
 public import CatLib.FusionCategory.Deformation.MultifusionAssociatorRigidity
+public import CatLib.FusionCategory.Finiteness.BraidedRank
 public import CatLib.FusionCategory.Finiteness.DiagonalBlocks
 public import CatLib.FusionCategory.Finiteness.FixedRankModules
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.IndecomposableCategorifications
-public import CatLib.FusionCategory.Finiteness.IntegralRank
 public import CatLib.FusionCategory.Finiteness.MoritaClasses
 public import CatLib.FusionCategory.Finiteness.MoritaPreimage
 public import CatLib.FusionCategory.Finiteness.PointedDual

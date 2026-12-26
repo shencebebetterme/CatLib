@@ -83,7 +83,7 @@ theorem finite_modular_dimensions_of_bounded_rows
   exact modular_globalFPDim_mem_candidates (r i) (hm i) (hr i)
 
 section Family
-variable {I : Type w} {C : I → Type u} [∀ i, Category.{0} (C i)]
+variable {I : Type w} {C : I → Type u} [∀ i, Category.{v} (C i)]
     [∀ i, FusionCategory ℂ (C i)] [∀ i, BraidedCategory (C i)]
     (r : ∀ i, RibbonStructure (C i)) (hm : ∀ i, (r i).IsModular ℂ)
     (hr : ∀ i, Nat.card (SimpleClass (C i)) ≤ N)

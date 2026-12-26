@@ -45,6 +45,16 @@ theorem finite_ribbonChoices (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [
   unfold RibbonChoices
   infer_instance
 
+/-- Transport just the braiding to the source of a fully faithful tensor functor. -/
+theorem exists_braidingChoice {C D : Type*} [Category* C] [Category* D]
+    [MonoidalCategory C] [MonoidalCategory D] [BraidedCategory D] (F : C ⥤ D)
+    [F.Monoidal] [F.Full] [F.Faithful] :
+    ∃ b : BraidedCategory C, letI := b; Nonempty F.Braided := by
+  let b := BraidedCategory.ofFullyFaithful F
+  let br : F.Braided := {
+    braided X Y := by simp +instances [b,BraidedCategory.ofFullyFaithful,BraidedCategory.ofFaithful] }
+  exact ⟨b,⟨br⟩⟩
+
 /-- Pull the braiding and ribbon twist back along a linear tensor equivalence.
 The same functor becomes braided and preserves all twist components. -/
 theorem exists_ribbonChoices {C D : Type*} [Category* C] [Category* D]
@@ -53,9 +63,7 @@ theorem exists_ribbonChoices {C D : Type*} [Category* C] [Category* D]
     [F.Monoidal] [F.Full] [F.Faithful] :
     ∃ s : RibbonChoices C, letI := s.1
       Nonempty F.Braided ∧ ∀ X, F.map (s.2.θ.hom.app X) = r.θ.hom.app (F.obj X) := by
-  let b := BraidedCategory.ofFullyFaithful F
-  let br : F.Braided := {
-    braided X Y := by simp +instances [b,BraidedCategory.ofFullyFaithful,BraidedCategory.ofFaithful] }
+  obtain ⟨b,⟨br⟩⟩ := exists_braidingChoice F
   exact ⟨⟨b,r.pullback F⟩,⟨br⟩,r.map_pullback F⟩
 
 namespace PointedRank

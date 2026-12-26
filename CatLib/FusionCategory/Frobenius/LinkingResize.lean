@@ -42,17 +42,8 @@ end
 /-- Finite lists of simple representatives parametrize the objects up to
 isomorphism, and each Hom is equivalent to a finite power of ℂ. -/
 theorem essentiallySmall (C : Type*) [Category* C] [MultifusionCategory ℂ C] :
-    EssentiallySmall.{0} C := by
-  classical
-  let := FiniteAbelianCategory.finite_simples (k := ℂ) (C := C)
-  let obj (a : Σ n : ℕ, Fin n → SimpleClass C) : Skeleton C :=
-    toSkeleton (⨁ fun j => (a.2 j).rep)
-  refine (essentiallySmall_iff C).mpr ⟨small_of_surjective (f := obj) ?_,
-    ⟨fun x y => ⟨_, ⟨(Module.finBasis ℂ (x ⟶ y)).equivFun.toEquiv⟩⟩⟩⟩
-  intro X
-  obtain ⟨n, V, ⟨iso⟩⟩ :=
-    (IsMultifusionCategory.semisimple (k := ℂ) ((fromSkeleton C).obj X)).exists_rep_decomposition
-  exact ⟨⟨n, V⟩, toSkeleton_eq_iff.mpr ⟨iso.symm⟩⟩
+    EssentiallySmall.{0} C :=
+  MultifusionCategory.essentiallySmall ℂ C
 
 /-- Transport the multifusion structure to a linear tensor model in the universes
 of CatLib's matrix Deligne product. -/

@@ -25,10 +25,10 @@ arXiv:1310.7050, §3.
 noncomputable section
 namespace CatLib
 open CategoryTheory
-universe u w
+universe u w v
 
 section Family
-variable {n : ℕ} {I : Type w} {C : I → Type u} [∀ i, Category.{0} (C i)]
+variable {n : ℕ} {I : Type w} {C : I → Type u} [∀ i, Category.{v} (C i)]
     [∀ i, FusionCategory ℂ (C i)] [∀ i, BraidedCategory (C i)]
     (r : ∀ i, RibbonStructure (C i)) (hm : ∀ i, (r i).IsModular ℂ)
     (e : ∀ i, Fin n ≃ SimpleClass (C i))

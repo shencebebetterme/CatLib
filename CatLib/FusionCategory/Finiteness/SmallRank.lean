@@ -27,7 +27,7 @@ Rowell and Wang, *Rank-finiteness for modular categories*, §3.
 noncomputable section
 namespace CatLib
 open CategoryTheory
-universe u w
+universe u w v
 
 section SmallRank
 variable {C : Type*} [Category* C] [FusionCategory ℂ C]
@@ -81,7 +81,7 @@ theorem fusionGlobalFPDim_le_of_rank_le_three (hr : Nat.card (SimpleClass C) ≤
 end SmallRank
 
 section Family
-variable {I : Type w} (C : I → Type u) [∀ i, Category.{0} (C i)]
+variable {I : Type w} (C : I → Type u) [∀ i, Category.{v} (C i)]
     [∀ i, FusionCategory ℂ (C i)]
 
 /-- For complex fusion categories of rank at most three, tensor representatives

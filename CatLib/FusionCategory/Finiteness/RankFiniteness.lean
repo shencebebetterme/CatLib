@@ -66,7 +66,7 @@ theorem finite_modular_dimensions_of_rank_le {I : Type w} {C : I → Type u}
     (Set.range fun i => fusionGlobalFPDim (C := C i) ℂ).Finite :=
   finite_modular_dimensions_of_bounded_rows r hm hr fun n _ => rankSolutions_finite n
 
-variable {I : Type w} {C : I → Type u} [∀ i, Category.{0} (C i)]
+variable {I : Type w} {C : I → Type u} [∀ i, Category.{v} (C i)]
     [∀ i, FusionCategory ℂ (C i)] [∀ i, BraidedCategory (C i)]
     (r : ∀ i, RibbonStructure (C i)) (hm : ∀ i, (r i).IsModular ℂ)
     (hr : ∀ i, Nat.card (SimpleClass (C i)) ≤ N)

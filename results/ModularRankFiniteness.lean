@@ -5,13 +5,27 @@ Created: 2026-12-11 12:38:35 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Finiteness.RankFiniteness
+public import CatLib.FusionCategory.Finiteness.BraidedRank
 public import CatLib.FusionCategory.Finiteness.RankSubspaces
 public import CatLib.FusionCategory.Finiteness.SmallRank
 
-/-! # Rank-finiteness of complex modular categories -/
+/-! # Rank finiteness of complex braided, ribbon and modular categories -/
 
 open CatLib CatLib.FusionCenter
+
+-- No twist or nondegeneracy assumption on the braided input.
+#check ClosedSimpleClasses.rank_sup_le
+#check ClosedSimpleClasses.rank_le_centralizer_mul_fpDim
+#check rank_center_le_of_braided_spherical
+#check CanonicalCover.rank_le
+#check braided_globalFPDim_le_of_rank_le
+#check finite_braided_dimensions_of_rank_le
+#check finite_braided_quotient_iff_bounded_dimension
+#check finite_braided_family_of_rank_le
+#check finite_braided_quotient_of_rank_le
+#check BraidedRankModel.finite
+#check finite_ribbon_family_of_rank_le
+#check finite_ribbon_quotient_of_rank_le
 
 -- A model records a numbering. The equivalence relation forgets the
 -- numbering and preserves the linear tensor structure, braiding and twist.
