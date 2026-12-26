@@ -33,6 +33,8 @@ open CatLib.TwoCategory.StateSum
 /-! ## Oriented singular PL four-manifolds -/
 
 open CatLib.TwoCategory.Gray
+#check IsPrefusion.stateSum_dimension_eq
+#check IsPrefusion.stateSum_dimension_ne_zero
 #check IsPrefusion.stateSum
 #check IsPrefusion.stateSum_dual_basis
 #check IsPrefusion.stateSumWith_independent

@@ -5,7 +5,7 @@ Created: 2026-12-26 13:34:06 +08:00
 -/
 module
 
-public import CatLib.QuantumTopology.Prefusion
+public import CatLib.QuantumTopology.ComponentDimension
 public import CatLib.QuantumTopology.Surface
 public import Canon.DouglasReutter.Invariant
 public import Canon.DouglasReutter.SingularManifold
@@ -45,9 +45,18 @@ variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] [∀ X Y : B, Linear
     (hU : U.complex.IsSingularCombinatorialManifold 4)
     (o : T.Orientation 4) (o' : U.Orientation 4)
 
-include h P in
-theorem stateSum_dimension_ne_zero : Bicategory.dim B k ≠ 0 :=
-  h.semistrict.bicategoryDim_ne_zero P
+include h in
+/-- The vertex normalization is exactly the intrinsic CatLib dimension. -/
+theorem stateSum_dimension_eq :
+    letI := h.finite
+    Bicategory.dim B k = dimension k B := by
+  let := h.finite
+  exact FinitePresemisimple.dimension_eq k B
+
+include h in
+theorem stateSum_dimension_ne_zero : Bicategory.dim B k ≠ 0 := by
+  let := h.finite
+  exact h.stateSum_dimension_eq ▸ h.dimension_ne_zero
 
 include hT o in
 theorem tetrahedra_bound (t : T.Simplex 3) :

@@ -189,6 +189,9 @@ example (m : (Surface.ofStrict S).MateCoherence) (r : (Surface.ofStrict S).Ribbo
 #print axioms FinitePresemisimple.isSimple_iff
 #print axioms Gray.IsPrefusion.semistrict
 #print axioms Surface.isSpherical_of_mates
+#print axioms FinitePresemisimple.componentDim_eq
+#print axioms Gray.IsPrefusion.stateSum_dimension_eq
+#print axioms Gray.IsPrefusion.stateSum_dimension_ne_zero
 #print axioms Gray.IsPrefusion.stateSum_dual_basis
 #print axioms Gray.IsPrefusion.stateSumWith_bistellar
 #print axioms Gray.IsPrefusion.stateSum_pl

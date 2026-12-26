@@ -17,10 +17,29 @@ the chosen biproduct of each decomposition and sends a simple isomorphism
 class to the CatLib label of its representative.
 -/
 
-public section
+@[expose] public section
 attribute [local instance] CategoryTheory.Abelian.hasFiniteBiproducts
 namespace CatLib.QuantumTopology
 open CategoryTheory Limits
+
+/-- Labels obtained by restricting the quotient of all objects to simple
+classes agree with the quotient formed inside the simple objects. -/
+noncomputable def quotientLabels (C : Type*) [Category C] [HasZeroMorphisms C] :
+    {x : Quotient (isIsomorphicSetoid C) // Simple x.out} ≃ SimpleClass C where
+  toFun x := @SimpleClass.of C _ _ x.1.out x.2
+  invFun i := by
+    let a : Quotient (isIsomorphicSetoid C) := ⟦i.rep⟧
+    have e : Nonempty (a.out ≅ i.rep) := Quotient.exact (Quotient.out_eq a)
+    exact ⟨a, Simple.of_iso e.some⟩
+  left_inv x := by
+    have := x.2
+    apply Subtype.ext
+    exact (Quotient.sound (s := isIsomorphicSetoid C) ⟨SimpleClass.repOfIso x.1.out⟩).trans (Quotient.out_eq x.1)
+  right_inv i := by
+    let a : Quotient (isIsomorphicSetoid C) := ⟦i.rep⟧
+    have e : Nonempty (a.out ≅ i.rep) := Quotient.exact (Quotient.out_eq a)
+    have := Simple.of_iso e.some
+    exact (SimpleClass.of_eq_iff.mpr e).trans (SimpleClass.of_rep i)
 
 variable (k : Type*) [Field k]
 
@@ -38,13 +57,7 @@ theorem finiteSemisimple (C : Type*) [Category C] [Abelian C] [Linear k C]
   finiteDimensional_hom := LocallyFinite.hom_finite (k := k)
   finite_simpleClasses := by
     let := SimpleClass.fintype k C
-    refine Finite.of_injective (fun x => @SimpleClass.of C _ _ x.1.out x.2) ?_
-    intro x y e
-    have := x.2
-    have := y.2
-    apply Subtype.ext
-    rw [← Quotient.out_eq x.1, ← Quotient.out_eq y.1]
-    exact Quotient.sound (SimpleClass.of_eq_iff.mp e)
+    exact Finite.of_equiv (SimpleClass C) (quotientLabels C).symm
 
 end CatLib.QuantumTopology
 
