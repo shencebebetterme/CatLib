@@ -5,7 +5,8 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 module
 
 public import CatLib.TensorCategory.Existence
-public import CatLib.TensorCategory.ChevalleyCriterion
+public import CatLib.TensorCategory.Duality.Simplicity
+public import CatLib.TensorCategory.Semisimple.SimpleTensorUnit
 public import CatLib.CategoryTheory.Abelian.SimpleEquivalence
 
 /-! # Unit and duality on the simple skeleton
