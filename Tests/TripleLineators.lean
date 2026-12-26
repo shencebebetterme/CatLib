@@ -21,7 +21,7 @@ example (G : BalancedGenerators C D I X) (h : G.IsDense k) (hJ : rightExactLinea
     (hA : rightExactLinear k X X (MonoidalLeftAction.actionLeft X A))
     (hB : rightExactLinear k X X (MonoidalRightAction.actionRight X B))
     (test : ∀ i, InterchangeAt J A (G.obj i) B) : ∀ x, InterchangeAt J A x B :=
-  interchange_of_generators J G.obj h.ext hJ A B hA hB test
+  interchange_of_generators J G.obj h.ext hJ A B hA hB hA hB test
 
 #print axioms BalancedGenerators.IsDense.liftIso
 #print axioms leftLinearOfGenerators

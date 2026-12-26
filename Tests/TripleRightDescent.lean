@@ -59,7 +59,7 @@ example :
           α.hom.app (m,n,p ⊙ᵣ A) =
         α.hom.app (m,n,p) ⊵ᵣ A ≫ (S.outer.rightIso m (np n p) A).hom ≫
           (S.tensor.obj.second m).map (W.outer.rightIso n p A).hom :=
-  U.exists_triple_right V W S rightM rightL rightX J hJ α bal₁ bal₂
+  U.exists_triple_right V W S rightM rightL rightX rightX J hJ α bal₁ bal₂
 
 #print axioms CatLib.SliceLineator.associativity
 #print axioms CatLib.BalancedBifunctor.TripleRight.naturality

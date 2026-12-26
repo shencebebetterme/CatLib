@@ -12,7 +12,7 @@ open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 
-example (hk : 2 ≤ k) (a : Weight E₈ k) (ha : E₈.level a.val = k) :
+example {k : ℕ} (hk : 2 ≤ k) (a : Weight E₈ k) (ha : E₈.level a.val = k) :
     ∃ n : ℕ, ∃ W : Fin n → E₈.TypeOneModules k,
       Nonempty (a.integrableModule ⊗ (TypeE8.adjoint hk).integrableModule ≅ ⨁ W) ∧
       ∃ i, ∀ j, j ≠ i → Simple (W j) := by
