@@ -75,3 +75,9 @@ It constructs the charged component inside the Drinfeld center, corrects
 the associator and braiding, and proves the centralizer and global dimension
 identities. This file can be imported separately from the classification
 of the sixteen extensions.
+
+CatLib's [super vector spaces](../../CatLib/QuantumTopology/SuperVec.lean)
+agree with the graded matrix category by their self-braiding forms.
+[Minimality](../../CatLib/QuantumTopology/MinimalExtension.lean) compares the
+centralizers for the given embedding. [The resulting existence theorem](../../CatLib/FusionCategory/SuperWitt/ExtensionExistence.lean)
+gives the two dimension identities and the surjection onto the super-Witt group.

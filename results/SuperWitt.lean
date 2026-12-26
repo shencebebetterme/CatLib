@@ -43,3 +43,10 @@ public import CatLib.Witt
 #check CatLib.SuperWitt.isMinimalExtension_iff
 #check CatLib.SuperWitt.baseChange_of_minimalExtension
 #check CatLib.SuperWitt.baseChange_eq_zero_of_fpDim_four
+
+-- Over the complex numbers every generator has a minimal extension.
+#check CatLib.SuperCenter.exists_minimalExtension
+#check CatLib.SuperWitt.Model.exists_minimalExtension
+#check CatLib.SuperWitt.baseChange_surjective
+#check CatLib.SuperWitt.exists_split_representative
+#check CatLib.SuperWitt.classOf_surjective

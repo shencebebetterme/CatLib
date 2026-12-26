@@ -123,7 +123,7 @@ For `Bᵢⱼ = dim Hom(i,U(j))`, Lean proves `T B = B T₀`, `S B = dim(A) B S�
 
 **§5.3, Proposition 5.13.** The assignment `[C] ↦ [C ⊠ sVec]` gives a homomorphism from the ordinary to the super-Witt group. It tracks a class after introducing a transparent fermion. [`SuperWitt.baseChange`](../../CatLib/FusionCategory/SuperWitt/Hom.lean) descends through the group relations using relative products and centers in the [super-Witt presentation](../../CatLib/FusionCategory/SuperWitt/Presentation.lean). The codomain is defined by generators and relations. An equivalence between equality in this presentation and the geometric stable equivalence relation would require another proof.
 
-[`baseChange_of_minimalExtension`](../../CatLib/FusionCategory/SuperWitt/MinimalExtension.lean) recovers the class of a slightly degenerate category from a minimal extension. In particular, dimension-four extensions of `sVec` lie in the kernel. This does not establish the full kernel computation in Proposition 5.14 or the decomposition in Theorem 4.13.
+[`baseChange_of_minimalExtension`](../../CatLib/FusionCategory/SuperWitt/MinimalExtension.lean) recovers the class of a slightly degenerate category from a minimal extension. The [Johnson-Freyd–Reutter theorem](../../CatLib/FusionCategory/SuperWitt/ExtensionExistence.lean) now supplies such an extension over ℂ, so the map is surjective and every class has a split representative. Dimension-four extensions of `sVec` lie in the kernel. This does not establish the full kernel computation in Proposition 5.14 or the decomposition in Theorem 4.13.
 
 ## Finite symmetry, twisted doubles and condensation
 

@@ -3,7 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-11 00:27:43 +08:00
 -/
-import CatLib.FusionCategory.SuperWitt.MinimalExtension
+import CatLib.FusionCategory.SuperWitt.ExtensionExistence
 
 /-! The ordinary-to-super homomorphism on products, equivalences and centers. -/
 
@@ -45,3 +45,14 @@ example (B : Model k) (j : LinearBraidedEmbedding k B.C X.C)
 #print axioms baseChange_of_minimalExtension
 #print axioms baseChange_eq_complement
 #print axioms baseChange_eq_zero_of_fpDim_four
+
+example (B : Model ℂ) : ∃ (U : Witt.Model ℂ) (i : LinearBraidedEmbedding ℂ B.C U.C),
+    IsMinimalExtension B U i ∧ baseChange ℂ (Witt.classOf U) = classOf B := by
+  obtain ⟨U,i,h,_⟩ := B.exists_minimalExtension
+  exact ⟨U,i,h,baseChange_of_minimalExtension i h⟩
+
+#print axioms SuperCenter.exists_minimalExtension
+#print axioms Model.exists_minimalExtension
+#print axioms baseChange_surjective
+#print axioms exists_split_representative
+#print axioms classOf_surjective

@@ -5,6 +5,7 @@ Created: 2026-12-16 17:24:03 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.SuperWitt.ExtensionExistence
 public import CatLib.TwoCategory.Center.Characters
 public import CatLib.TwoCategory.Center.Transparency
 public import CatLib.TwoCategory.Gray.Braided.Fusion
@@ -20,12 +21,18 @@ public import CatLib.TwoCategory.Pairing.Trace
 
 Theo Johnson-Freyd and David Reutter (2021). [Source](https://arxiv.org/abs/2105.15167)
 
-Identify the double slide with the framed pairing, detect transparent objects in finite abelian scalar centers and factor the pointed matrix.
+Prove existence of minimal nondegenerate extensions over ℂ and surjectivity onto the super-Witt group. The higher center calculations identify the double slide with the framed pairing.
 
 [Paper 98 · scope and proofs](../../docs/papers/HigherCenters.md#p98)
 -/
 
 open CategoryTheory CatLib CatLib.TwoCategory
+
+#check SuperCenter.exists_minimalExtension
+#check SuperWitt.Model.exists_minimalExtension
+#check SuperWitt.Model.exists_lift
+#check SuperWitt.baseChange_surjective
+#check SuperWitt.exists_split_representative
 
 #check Pairing.braiding
 #check Pairing.normalized
