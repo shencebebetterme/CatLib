@@ -8,7 +8,6 @@ module
 public import CatLib.FusionCategory.Finiteness.ModularEquivalence
 public import CatLib.FusionCategory.Finiteness.Categorifications
 public import CatLib.FusionCategory.Grothendieck.TableRingEquiv
-public import CatLib.FusionCategory.Resize
 
 /-! # Finite fusion rules and finite ribbon equivalence classes
 
@@ -26,14 +25,13 @@ namespace CatLib
 open CategoryTheory
 universe u w v
 
-section Small
-variable (k : Type) [Field k] [IsAlgClosed k] [CharZero k] {n : ℕ} {I : Type w}
-    {C : I → Type u} [∀ i, Category.{0} (C i)] [∀ i, FusionCategory k (C i)]
+variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] {n : ℕ} {I : Type w}
+    {C : I → Type u} [∀ i, Category.{v} (C i)] [∀ i, FusionCategory k (C i)]
     (e : ∀ i, Fin n ≃ SimpleClass (C i))
 
 /-- Equal numbered tables identify both categories as categorifications
 of the same based ring. Use a finite cover on each fiber and take the union. -/
-private theorem small_tensor_family_of_finite_tables
+theorem finite_tensor_family_of_finite_tables
     (h : (Set.range fun i => categoryTable k (e i)).Finite) :
     ∃ T : Finset I, ∀ i, ∃ j ∈ T, ∃ E : C j ≌ C i,
       E.functor.Linear k ∧ Nonempty E.functor.Monoidal := by
@@ -49,39 +47,7 @@ private theorem small_tensor_family_of_finite_tables
     rw [j.property]
     exact ⟨Equiv.refl _,fun _ _ _ => rfl⟩
   let Q : ∀ j : J, Categorification ht.basedRingData k (C j) := fun j => (cat j).some
-  obtain ⟨T,cover⟩ := Categorification.finite_family (X := fun j : J => C j) Q
-  refine ⟨T,fun i => ?_⟩
-  obtain ⟨j,hj,E,lin,mon,_⟩ := cover i
-  exact ⟨j,hj,E,lin,mon⟩
-
-end Small
-
-variable (k : Type) [Field k] [IsAlgClosed k] [CharZero k] {n : ℕ} {I : Type w}
-    {C : I → Type u} [∀ i, Category.{v} (C i)] [∀ i, FusionCategory k (C i)]
-    (e : ∀ i, Fin n ≃ SimpleClass (C i))
-
-/-- Finitely many fusion tables give finitely many tensor representatives
-in the original family. The small models are used only in the application
-of categorification finiteness. -/
-theorem finite_tensor_family_of_finite_tables
-    (h : (Set.range fun i => categoryTable k (e i)).Finite) :
-    ∃ T : Finset I, ∀ i, ∃ j ∈ T, ∃ E : C j ≌ C i,
-      E.functor.Linear k ∧ Nonempty E.functor.Monoidal := by
-  classical
-  choose D cat fus F lin mon using fun i => FusionCategory.exists_standard_model k (C i)
-  let add (i) : (F i).functor.Additive := Functor.additive_of_preserves_binary_products _
-  let tensor (i) := (mon i).some
-  let b (i) := (e i).trans (SimpleClass.equivOfEquivalence (F i))
-  have hb : (Set.range fun i => categoryTable k (b i)).Finite := by
-    simp only [b, categoryTable_of_equivalence]
-    exact h
-  obtain ⟨T,ht⟩ := small_tensor_family_of_finite_tables k b hb
-  refine ⟨T, fun i => ?_⟩
-  obtain ⟨j,hj,E,hE,⟨mE⟩⟩ := ht i
-  let := (F i).inverseMonoidal
-  let := Equivalence.inverseLinear (R := k) (F i)
-  exact ⟨j,hj, (F j).trans (E.trans (F i).symm),
-    inferInstanceAs (((F j).functor ⋙ E.functor ⋙ (F i).inverse).Linear k), ⟨inferInstance⟩⟩
+  exact Categorification.finite_multifusion_family (C := fun j : J => C j) Q
 
 variable [∀ i, BraidedCategory (C i)] (r : ∀ i, RibbonStructure (C i))
 

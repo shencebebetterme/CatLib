@@ -128,7 +128,7 @@ example (h : ∀ j, (F j).associator.InfinitesimallyRigid) :
 
 example (h : ∀ {C : Type u} [Category.{0} C] [FusionCategory k C]
     (Q : Categorification B k C), Q.associator.InfinitesimallyRigid) :
-    Finite (Quotient (Categorification.modelSetoid.{u} B k)) :=
+    Finite (Quotient (Categorification.modelSetoid.{u,0} B k)) :=
   Categorification.finite_quotient_of_infinitesimallyRigid B k h
 
 #print axioms Categorification.basedEquivalent_of_mem_orbit

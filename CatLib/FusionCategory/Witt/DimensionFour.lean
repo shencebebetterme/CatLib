@@ -199,8 +199,7 @@ theorem class_zero_of_charge_one_of_four (hr : PositiveRibbon r)
   have c := hr.self_braiding_eq_id i hd (by
     rw [← twistScalar_smul_id ℂ r i, ht, one_smul]
     rfl)
-  have ne : ¬ Nonempty (i.rep ≅ 𝟙_ X.C) := fun e => hi (by
-    simpa [fusionUnitClass] using SimpleClass.of_eq_iff.mpr e)
+  have ne : ¬ Nonempty (i.rep ≅ 𝟙_ X.C) := fun e => hi ((SimpleClass.eq_fusionUnitClass_iff ℂ).mpr e)
   by_cases pair : Nonempty (i.rep ⊗ i.rep ≅ 𝟙_ X.C)
   · exact zero_of_boson (X := X) i.rep hd ne pair.some c dim
   let e := simpleClassEquivTensorUnits pt

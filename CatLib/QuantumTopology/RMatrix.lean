@@ -6,8 +6,8 @@ Created: 2026-12-26 16:31:46 +08:00
 module
 
 public import CatLib.HopfAlgebra.Quantum.UniversalRMatrix
-public import Canon.Hopf.Quasitriangular
-import Canon.RingTheory.HopfAlgebra.LarsonSweedler.Proofs
+public import CatLib.HopfAlgebra.Quasitriangular
+import CatLib.HopfAlgebra.LarsonSweedler.Theorems
 
 /-! # Universal R-matrices on either bracketing of the tensor cube
 

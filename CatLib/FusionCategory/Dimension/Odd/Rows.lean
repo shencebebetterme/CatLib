@@ -65,7 +65,7 @@ theorem dual_row (b : L) (i : I) : D.row b (fusionDualClass ℂ i) = conj (D.row
     let e := Equiv.ofBijective _ (fusionDualClass_involutive (C:=Center C) ℂ).bijective
     simpa only [show fusionDualClass ℂ (e.symm j) = j from e.apply_symm_apply j] using this (e.symm j)
   intro j
-  have e : (fusionDualClass ℂ i).rep ≅ (i.repᘁ : C) := @SimpleClass.repOfIso _ _ _ (i.repᘁ : C) (simple_rightDual ℂ i.rep)
+  have e : (fusionDualClass ℂ i).rep ≅ (i.repᘁ : C) := fusionDualClassRepIso ℂ i
   have m : coeff (fusionDualClass ℂ j) (fusionDualClass ℂ i) = coeff j i := by
     unfold coeff
     rw [hom_finrank_symmetric ℂ,hom_finrank_symmetric ℂ i.rep,

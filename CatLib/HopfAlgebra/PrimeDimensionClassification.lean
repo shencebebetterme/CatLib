@@ -7,7 +7,7 @@ module
 
 public import CatLib.HopfAlgebra.PrimeDimensionCharacters
 public import CatLib.HopfAlgebra.Descent.Commutativity
-import Canon.RingTheory.HopfAlgebra.PrimeDimension.Proofs
+import CatLib.HopfAlgebra.PrimeDimension.Theorems
 
 /-! # Prime-dimensional Hopf algebras over characteristic-zero fields
 
@@ -101,4 +101,3 @@ def kacZhu_baseChange (K : Type*) [Field K] [Algebra k K] [IsAlgClosed K]
   exact kacZhu K (K ⊗[k] H) (rank.symm ▸ hp)
 
 end CatLib.PrimeDimension
-

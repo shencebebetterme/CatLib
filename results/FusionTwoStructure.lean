@@ -53,3 +53,8 @@ open CategoryTheory CatLib CatLib.TwoCategory
 #check Structural.Rigidity.finite_bounded_rank
 #check Structural.Rigidity.formal_rigidity
 #check Structural.Rigidity.formal_map_rigidity
+
+#check loopDim_arithmetic
+#check componentDim_arithmetic
+#check dimension_mem_maxCyclotomicReal
+#check dimension_cyclotomic

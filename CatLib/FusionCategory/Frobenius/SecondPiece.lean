@@ -101,8 +101,7 @@ theorem of_second_pair (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)
     (small : mass Perron.f (T 1) < 650) :
     IsIntegral ℤ (categoricalDimOfIso ℂ s ^ 2 / squaredNormOfIso ℂ (s x)) := by
   have dx : δ x = x := by
-    let := simple_rightDual ℂ x.rep
-    simpa only [fusionDualClass,SimpleClass.of_rep] using SimpleClass.of_eq_iff.mpr ⟨sd.symm⟩
+    exact SimpleClass.eq_of_iso (fusionDualClassRepIso ℂ x ≪≫ sd.symm)
   rw [second_piece x gen dx (generator_nontrivial x gen two)] at pair
   exact Perron.of_first_pair_below_650 s two ne pair weak small
 

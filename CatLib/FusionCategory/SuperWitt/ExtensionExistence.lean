@@ -10,7 +10,7 @@ public import CatLib.FusionCategory.Dimension.Intrinsic
 import CatLib.FusionCategory.Witt.Product
 import CatLib.QuantumTopology.GlobalDimension
 import CatLib.QuantumTopology.MinimalExtension
-import Canon.ModularExtension.MinimalClasses.Existence
+import CatLib.FusionCategory.ModularExtension.MinimalClasses.Existence
 
 /-! # Minimal nondegenerate extensions and surjectivity onto the super-Witt group
 
@@ -41,13 +41,13 @@ theorem SuperCenter.exists_minimalExtension {C : Type u} [Category.{v} C]
       (∀ W, (s.F ⋙ i.F).essImage W ↔ ∀ V, Centralizes (i.F.obj V) W) ∧
       fusionGlobalFPDim (C := D) ℂ = 2 * fusionGlobalFPDim (C := C) ℂ ∧
       FusionCategory.intrinsicDim ℂ D = 2 * FusionCategory.intrinsicDim ℂ C := by
-  let := QuantumTopology.isFusion ℂ C
+  let := AdmitsFusion.ofExisting ℂ C
   have h := (QuantumTopology.slightlyDegenerate_iff (C := C)).mpr ⟨s⟩
   obtain ⟨D,cat,add,lin,mon,br,rr,fd,F,b,t,_,_,m,_,c,_,d⟩ :=
-    TensorCat.exists_minimal_nondegenerate_extension_of_isSlightlyDegenerate_proved h
-  obtain ⟨r⟩ := TensorCat.IsMultitensor.rigid (k := ℂ) (C := D)
+    CatLib.TensorCategory.exists_minimal_nondegenerate_extension_of_isSlightlyDegenerate_proved h
+  obtain ⟨r⟩ := CatLib.AdmitsMultitensor.hasDuals (k := ℂ) (C := D)
   let : RigidCategory D := { r with toRightRigidCategory := rr }
-  let := QuantumTopology.fusion ℂ D
+  let := AdmitsFusion.withDuals ℂ D
   let := BraidedFusionCategory.ofExisting ℂ D
   have nd : IsMugerNondegenerate D := QuantumTopology.trivialMuger_iff.mp t
   let := m.full

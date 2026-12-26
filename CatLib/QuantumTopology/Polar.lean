@@ -6,7 +6,7 @@ Created: 2026-12-26 19:43:32 +08:00
 module
 
 public import CatLib.QuantumTopology.CStarTensor
-import Canon.TensorCat.Unitary.CStarTensor.Proofs
+import CatLib.FusionCategory.Unitarity.Linear.CStarTensor.Theorems
 
 /-! # Unitary and positive monoidal representatives
 
@@ -33,9 +33,7 @@ def PositiveRepresentative (P : D ⥤ D) [P.Monoidal] : Prop :=
     @NatTrans.IsMonoidal _ _ _ _ _ _ P (𝟭 D) i.hom _ M.toLaxMonoidal
 
 theorem positiveRepresentative_iff (P : D ⥤ D) [P.Monoidal] :
-    letI := tensorDagger D
-    TensorCat.IsPositiveMonoidalAutoequivalence P ↔ PositiveRepresentative P := by
-  let := tensorDagger D
+    CatLib.TensorCategory.IsPositiveMonoidalAutoequivalence P ↔ PositiveRepresentative P := by
   constructor
   · rintro ⟨M,h,i,t⟩
     refine ⟨M,i,fun X Y => ?_,t⟩
@@ -53,15 +51,13 @@ theorem polar_representatives
     ∃ (G : C ⥤ D) (_ : G.Monoidal) (P : D ⥤ D) (_ : P.Monoidal) (i : F ≅ G ⋙ P),
       G.Additive ∧ G.Linear ℂ ∧ G.IsEquivalence ∧ IsUnitary G ∧ UnitaryEssSurj G ∧
       P.IsEquivalence ∧ PositiveRepresentative P ∧ NatTrans.IsMonoidal i.hom := by
-  let := tensorDagger C
-  let := tensorDagger D
   let := isCStarTensor C
   let := isCStarTensor D
   let := semisimpleCStar C s
   let := semisimpleCStar D t
   obtain ⟨G,m,P,n,i,u,p,h⟩ :=
-    (TensorCat.semisimpleCStarTensor_polarDecomposition_proved (C := C) (D := D)).1 F
-  obtain ⟨a,l,e,b,r⟩ := (unitaryEquivalence_iff G).mp u
+    (CatLib.TensorCategory.semisimpleCStarTensor_polarDecomposition_proved (C := C) (D := D)).1 F
+  obtain ⟨a,l,e,b,r⟩ := u
   have q := (positiveRepresentative_iff P).mp p
   refine ⟨G,m,P,n,i,a,l,e,b,r,?_,q,h⟩
   obtain ⟨_,j,_⟩ := q

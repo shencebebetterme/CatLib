@@ -48,7 +48,7 @@ omit [Fintype (SimpleClass (Center C))] in
 theorem dual_vacuum (b : L) : vacuum (fusionDualClass ℂ b) = vacuum b := by
   rw [vacuum_eq,vacuum_eq]
   let e : (fusionDualClass ℂ b).rep ≅ (b.repᘁ : Center C) :=
-    @SimpleClass.repOfIso _ _ _ _ (simple_rightDual ℂ b.rep)
+    fusionDualClassRepIso ℂ b
   exact (Linear.homCongr ℂ unitRightDual.symm ((Center.forget C).mapIso e)).finrank_eq.trans
     (rightDual_hom_finrank ℂ (𝟙_ C) b.rep.1)
 

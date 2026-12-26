@@ -94,7 +94,7 @@ private theorem dual_iff (i j : SimpleClass C) :
   rw [← Module.finrank_pos_iff (R := k)]
   have h := tau_mul_simple k (IsMultifusionCategory.semisimple k) i j
   rw [← of_tensor, tau_of k (IsMultifusionCategory.semisimple k)] at h
-  change i = dualClass k (IsMultifusionCategory.semisimple k) j ↔ _
+  rw [SimpleClass.dual_eq_fusionDualClass] at h
   split at h <;> simp_all
 
 /-- Duality of diagonal labels is ambient duality. A nonzero evaluation to

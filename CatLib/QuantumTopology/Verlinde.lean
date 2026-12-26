@@ -5,15 +5,17 @@ Created: 2026-12-26 17:45:16 +08:00
 -/
 module
 
-public import CatLib.QuantumTopology.FusionRules
+public import CatLib.FusionCategory.Grothendieck.FusionDuality
+public import CatLib.TensorCategory.SimpleClassDuality
+public import CatLib.TensorCategory.Braided.Fusion
+public import CatLib.TensorCategory.UnitScalar
 public import CatLib.QuantumTopology.RibbonMatrix
-public import Canon.TensorCat.Verlinde.Proofs
+public import CatLib.Modular.Verlinde.Diagonalization.Theorems
 
-/-! # The two categorical Verlinde identities (R565–566)
+/-! # The Verlinde identities on the simple basis
 
-Transport the premodular product and the normalized modular formula across
-the label equivalence. The output index of the latter is dualized before
-the change of variables.
+The normalized formula dualizes the output index. Both identities use the
+simple representatives of the fusion matrices.
 -/
 
 public section
@@ -32,12 +34,11 @@ local notation "d" => ribbonSimpleDimensionOver k r
 theorem verlindeProduct (a i j : L) :
     S a i * S a j = d a * ∑ l : L, (fusionMultiplicity k i.rep j.rep l.rep : k) * S a l := by
   let := BraidedFusionCategory.ofExisting k C
-  let := isFusion k C
-  let := Fintype.ofEquiv _ (labels C)
-  have h := (TensorCat.verlinde_formula_premodular_proved r.θ (premodular k r)).1
-    (labels C a) (labels C i) (labels C j)
-  rw [entry, entry, dimension, ← Equiv.sum_comp (labels C)] at h
-  simpa only [fusionCoeff, entry] using h
+  let := AdmitsFusion.ofExisting k C
+  have h := (CatLib.TensorCategory.verlinde_formula_premodular_proved r.θ (premodular k r)).1
+    a i j
+  rw [entry, entry, dimension] at h
+  simpa only [entry] using h
 
 theorem verlindeNormalized (hm : r.IsModular k) {δ : k} (hδ : δ ^ 2 = ∑ i : L, d i ^ 2)
     (i j m : L) :
@@ -45,11 +46,10 @@ theorem verlindeNormalized (hm : r.IsModular k) {δ : k} (hδ : δ ^ 2 = ∑ i :
       ∑ a : L, S i a / δ * (S j a / δ) * (S (fusionDualClass k m) a / δ) /
         (S (fusionUnitClass k) a / δ) := by
   let := BraidedFusionCategory.ofExisting k C
-  let := isFusion k C
-  let := Fintype.ofEquiv _ (labels C)
-  have h := (TensorCat.verlinde_formula_proved r.θ ((modularCriterion k r).mpr hm) δ
-    (hδ.trans (premodularDim k r).symm)).2.2.2.2.2 (labels C i) (labels C j) (labels C m)
-  rw [fusionCoeff, ← Equiv.sum_comp (labels C), ← labelUnit, ← labelDual] at h
-  simpa only [entry] using h
+  let := AdmitsFusion.ofExisting k C
+  have h := (CatLib.TensorCategory.verlinde_formula_proved r.θ ((modularCriterion k r).mpr hm) δ
+    (hδ.trans (premodularDim k r).symm)).2.2.2.2.2 i j m
+  rw [SimpleClass.dual_eq_fusionDualClass] at h
+  simpa only [entry, fusionUnitClass, SimpleClass.unit] using h
 
 end CatLib.QuantumTopology

@@ -8,7 +8,7 @@ module
 public import CatLib.QuantumTopology.GaussSums
 public import CatLib.QuantumTopology.GlobalDimension
 public import CatLib.Modular.SplitCriterion
-import Canon.TensorCat.AndersonMooreVafa.Proofs
+import CatLib.Modular.Vafa.Theorems
 
 /-! # The Anderson–Moore–Vafa bounds (R567)
 
@@ -36,19 +36,17 @@ theorem andersonMooreVafa {z : k} (hz : z ^ 2 = D) :
           IsIntegral ℤ (4 * (Fintype.card I : k) * z ^ 5 /
             (orderOf (positiveGaussSum k r / z) : k))) := by
   let := BraidedFusionCategory.ofExisting k C
-  let := isFusion k C
-  let := Fintype.ofEquiv _ (labels C)
+  let := AdmitsFusion.ofExisting k C
   have d := (globalDim k C).trans (r.intrinsicDim_eq_sum k)
-  have h := TensorCat.anderson_moore_vafa_proved r.θ (premodular k r) z (hz.trans d.symm)
-  have e : TensorCat.globalDim k C ^ 2 * z = z ^ 5 := by rw [d, ← hz]; ring
+  have h := CatLib.TensorCategory.anderson_moore_vafa_proved r.θ (premodular k r) z (hz.trans d.symm)
+  have e : CatLib.TensorCategory.globalDim k C ^ 2 * z = z ^ 5 := by rw [d, ← hz]; ring
   refine ⟨d ▸ h.1, ?_, ?_⟩
   · intro i
-    have t := h.2.1 (labels C i)
+    have t := h.2.1 i
     rwa [twist, e] at t
   · intro hm
     have g := (h.2.2 ((modularCriterion k r).mpr hm)).2
-    rw [gaussSum_one, e, ← Fintype.card_congr (labels C),
-      mul_right_comm (4 : k)] at g
+    rw [gaussSum_one, e, mul_right_comm (4 : k)] at g
     exact g
 
 end CatLib.QuantumTopology

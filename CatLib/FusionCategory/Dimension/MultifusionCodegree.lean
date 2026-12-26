@@ -39,7 +39,9 @@ theorem GrothendieckRing.multifusionBasis_apply (i : SimpleClass C) :
 
 omit [Fintype (SimpleClass C)] in
 theorem GrothendieckRing.multifusionBasis_dual (i : SimpleClass C) :
-    (multifusionBasis k C).dual i = fusionDualClass k i := rfl
+    (multifusionBasis k C).dual i = fusionDualClass k i :=
+  letI := AdmitsMultifusion.ofExisting k C
+  SimpleClass.dual_eq_fusionDualClass k i
 
 /-- The scalar of the Schur element is unchanged by restriction to any
 simple unit summand whose projector is nonzero. -/
@@ -50,9 +52,11 @@ theorem BlockMorita.diagonalRepresentation_codegree {U : C} [Simple U] (u : Retr
     Codegree.formal (multifusionBasis k (Block u u)) (diagonalRepresentation k u ρ) =
       Codegree.formal (multifusionBasis k C) ρ := by
   refine Codegree.formal_corner _ ρ ?_ _ (projector_idempotent k u ρ) ne _
-    (diagonalRepresentation k u ρ) (diagonalLabels k u) (diagonalLabels_dual k u) ?_ ?_ ?_
+    (diagonalRepresentation k u ρ) (diagonalLabels k u) ?_ ?_ ?_ ?_
   · simp only [multifusionBasis_apply]
     exact irr
+  · intro j
+    rw [multifusionBasis_dual, multifusionBasis_dual, diagonalLabels_dual]
   · intro j
     rw [multifusionBasis_apply, multifusionBasis_apply, diagonalRepresentation_simple]
   · intro j

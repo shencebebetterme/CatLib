@@ -7,8 +7,8 @@ module
 
 public import CatLib.QuantumTopology.RMatrix
 public import CatLib.HopfAlgebra.Transport
-public import Canon.Hopf.Ribbon
-import Canon.Lemmas.Hopf.Ribbon
+public import CatLib.HopfAlgebra.Ribbon
+import CatLib.HopfAlgebra.Ribbon.Laws
 
 /-! # Ribbon elements and isomorphisms of quasitriangular Hopf algebras
 

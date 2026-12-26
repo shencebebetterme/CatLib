@@ -77,8 +77,7 @@ theorem cross_of_failure (s : ∀ i : I, i.rep ≅ (doubleDual C).obj i.rep)
     ∃ V ⊆ bad C x, ∃ l, CrossObstruction x V l := by
   obtain ⟨V,sub,l,prime,pr,obs,edges,test⟩ := SignedElimination.simultaneous s x fail
   have dx : δ x = x := by
-    let := simple_rightDual ℂ x.rep
-    simpa only [fusionDualClass,SimpleClass.of_rep] using SimpleClass.of_eq_iff.mpr ⟨sd.symm⟩
+    exact SimpleClass.eq_of_iso (fusionDualClassRepIso ℂ x ≪≫ sd.symm)
   have odd := generator_nontrivial x gen two
   have first := second_piece x gen dx odd
   refine ⟨V,sub,l,prime,pr,obs,edges,test,first,fun _ _ pair => pair_dual s pair dx fail,?_,?_⟩

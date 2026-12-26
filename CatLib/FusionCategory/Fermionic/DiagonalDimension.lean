@@ -51,7 +51,7 @@ private theorem image_dim {C D : Type 1} [Category.{0} C] [Category.{0} D]
 theorem block_sum : fusionFPDim ℂ (⨁ block i j p) = fusionGlobalFPDim (C := B.C) ℂ := by
   rw [fusionFPDim_biproduct, fusionGlobalFPDim_numbering ℂ (Equiv.refl (SimpleClass B.C))]
   refine Finset.sum_congr rfl fun a _ => ?_
-  let e := @SimpleClass.repOfIso _ _ _ (a.repᘁ) (simple_rightDual ℂ a.rep)
+  let e := fusionDualClassRepIso ℂ a
   have dual : fusionFPDim ℂ (fusionDualClass ℂ a).rep = fusionFPDim ℂ a.rep :=
     (fusionFPDim_iso ℂ e).trans (fusionFPDim_dual_rep ℂ a)
   rw [block, fusionFPDim_tensor, image_dim p.F, image_dim p.G, image_dim i.F, image_dim j.F]

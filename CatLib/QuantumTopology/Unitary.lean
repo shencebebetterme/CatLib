@@ -5,11 +5,13 @@ Created: 2026-12-26 15:06:44 +08:00
 -/
 module
 
-public import CatLib.QuantumTopology.Fusion
-public import CatLib.QuantumTopology.CStar
+public import CatLib.TensorCategory.SimpleClassDuality
+public import CatLib.TensorCategory.Braided.Fusion
+public import CatLib.TensorCategory.UnitScalar
+public import CatLib.CategoryTheory.Dagger.AdmitsNorm
 public import CatLib.FusionCategory.Unitarity.Braiding.Inverse
-public import Canon.Lemmas.TensorCat.Unitary
-import Canon.Lemmas.TensorCat.Unitarise.SemisimpleCStarBridge
+public import CatLib.FusionCategory.Unitarity.Linear
+import CatLib.FusionCategory.Unitarity.Lifting.SemisimpleCStarBridge
 
 /-! # Positive daggers and C*-structures on fusion categories
 
@@ -27,52 +29,35 @@ variable (C : Type*) [Category* C]
 
 /-- The algebraic unitary fusion axioms before choosing a braiding. -/
 theorem isUnitaryFusion [UnitaryFusionCategory C] :
-    letI := isFusion ℂ C
-    letI := tensorDagger C
-    TensorCat.IsUnitaryFusion C := by
-  let := isFusion ℂ C
-  let := tensorDagger C
-  exact {
-    eq_zero_of_dagger_comp_self := fun f => (CStarCategory.dagger_comp_eq_zero_iff f).mp
-    exists_comp_dagger_eq := CStarCategory.comp_dagger_positive
-    dagger_tensorHom := UnitaryMonoidalCategory.tensor_dagger
-    dagger_associator := UnitaryMonoidalCategory.associator_unitary
-    dagger_leftUnitor := UnitaryMonoidalCategory.leftUnitor_unitary
-    dagger_rightUnitor := UnitaryMonoidalCategory.rightUnitor_unitary }
+    letI := AdmitsFusion.ofExisting ℂ C
+    CatLib.TensorCategory.IsUnitaryFusion C := by
+  let := AdmitsFusion.ofExisting ℂ C
+  exact { toPositiveDagger := inferInstance, toUnitaryMonoidalCategory := inferInstance }
 
 theorem isUnitaryBraided [UnitaryFusionCategory C] [BraidedCategory C] :
-    letI := isFusion ℂ C
-    letI := tensorDagger C
-    TensorCat.IsUnitaryBraidedFusion C := by
-  let := isFusion ℂ C
-  let := tensorDagger C
+    letI := AdmitsFusion.ofExisting ℂ C
+    CatLib.TensorCategory.IsUnitaryBraidedFusion C := by
+  let := AdmitsFusion.ofExisting ℂ C
   exact { isUnitaryFusion C with dagger_braiding := Unitary.automatic_braiding }
 
 section ToCatLib
-variable [Preadditive C] [Linear ℂ C] [TensorCat.DaggerCategory C]
-variable [MonoidalCategory C] [TensorCat.IsFusion ℂ C] [TensorCat.IsUnitaryFusion C]
+variable [Preadditive C] [Linear ℂ C] [CatLib.DaggerCategory C] [DaggerLinear C]
+variable [MonoidalCategory C] [CatLib.AdmitsFusion ℂ C] [CatLib.TensorCategory.IsUnitaryFusion C]
 
 /-- Complete the given positive dagger, keeping the category, tensor product,
 morphisms and dagger fixed. -/
 theorem exists_cstar :
-    ∃ c : CStarCategory C, c.toDaggerCategory = underlyingDagger C := by
-  let : TensorCat.IsCStarCat C :=
-    ⟨TensorCat.IsUnitaryFusion.eq_zero_of_dagger_comp_self,
-      fun ⦃_ _⦄ f => TensorCat.IsUnitaryFusion.exists_comp_dagger_eq f⟩
-  let := TensorCat.IsSemisimpleCStarCategory.of_isCStarCat C
-  exact cstar_of_norm C
+    ∃ c : CStarCategory C, c.toDaggerCategory = (inferInstance : DaggerCategory C) := by
+  have := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := C)
+  let := CatLib.TensorCategory.IsSemisimpleCStarCategory.of_isCStarCat C
+  exact AdmitsCStarNorm.exists_compatible
 
 theorem exists_unitary :
-    ∃ _ : CStarCategory C, UnitaryMonoidalCategory C := by
+    ∃ c : CStarCategory C, @UnitaryMonoidalCategory C _ _ c.toDaggerCategory := by
   obtain ⟨c,h⟩ := exists_cstar C
   refine ⟨c, ?_⟩
   rw [h]
-  let : DaggerCategory C := underlyingDagger C
-  exact {
-    tensor_dagger := TensorCat.IsUnitaryFusion.dagger_tensorHom
-    associator_unitary := TensorCat.IsUnitaryFusion.dagger_associator
-    leftUnitor_unitary := TensorCat.IsUnitaryFusion.dagger_leftUnitor
-    rightUnitor_unitary := TensorCat.IsUnitaryFusion.dagger_rightUnitor }
+  infer_instance
 
 end ToCatLib
 end CatLib.QuantumTopology

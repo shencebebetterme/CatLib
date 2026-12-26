@@ -9,9 +9,9 @@ public import CatLib.HopfAlgebra.Transport
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Algebra.Algebra.Subalgebra.MulOpposite
-public import Canon.RingTheory.HopfAlgebra.HopfSubalgebra
-public import Canon.RingTheory.HopfAlgebra.RestrictedStructure
-import Canon.RingTheory.HopfAlgebra.NicholsZoeller.Proofs
+public import CatLib.HopfAlgebra.HopfSubalgebra
+public import CatLib.HopfAlgebra.RestrictedStructure
+import CatLib.HopfAlgebra.NicholsZoeller.Theorems
 import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.LinearAlgebra.Dimension.Finite
 

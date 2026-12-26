@@ -99,7 +99,7 @@ theorem twist_divisor (odd : Odd N) {d : ℤ} (ne : d ≠ 0)
     exact ((it.pow 2).sub it).mul (isIntegral_intCast _)
   have sd : fusionDualClass ℂ ρ = ρ := h.basedRing.selfDual
   have e : ρ.rep ≅ (ρ.repᘁ : C) := eqToIso (congrArg SimpleClass.rep sd.symm) ≪≫
-    @SimpleClass.repOfIso _ _ _ (ρ.repᘁ : C) (simple_rightDual ℂ ρ.rep)
+    fusionDualClassRepIso ℂ ρ
   have v : secondIndicator p ρ.rep ^ 2 = 1 := by
     rcases secondIndicator_selfDual p _ e with t|t <;> rw [t] <;> norm_num
   apply dvd_cast (pow_ne_zero 2 ne)

@@ -73,7 +73,7 @@ theorem label_of_unit {x : SimpleClass D} {f : L.obj x.rep ⟶ 𝟙_ T} (hf : f 
     exact Simple.not_isZero _ (IsZero.of_mono_eq_zero p h)
   let := FusionCategory.simpleUnit (C := D) k
   let := isIso_of_hom_simple hp
-  simpa only [SimpleClass.of_rep, fusionUnitClass] using (SimpleClass.of_eq_iff.mpr ⟨asIso (L.preimage p)⟩)
+  exact (SimpleClass.eq_fusionUnitClass_iff k).mpr ⟨asIso (L.preimage p)⟩
 
 omit [F.Additive] [L.Full] in
 include tensor simple unit in

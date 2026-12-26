@@ -8,7 +8,7 @@ module
 public import CatLib.QuantumTopology.MultifusionTwo
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Tensor
 public import CatLib.CategoryTheory.Abelian.Subquotients
-import Canon.Lemmas.FurtherProofs.MultifusionClassification.Centre.Dominant
+import CatLib.TwoCategory.Classification.Centre.Dominant
 
 /-! # Central loops detect the Müger centre
 
@@ -20,7 +20,7 @@ works with different universes for the field and the 2-category.
 @[expose] public section
 noncomputable section
 namespace CatLib.TwoCategory.Gray.IsMultifusion
-open CategoryTheory Bicategory HigherFusion MonoidalCategory
+open CategoryTheory Bicategory CatLib.TwoCategory MonoidalCategory
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1500000
@@ -40,10 +40,10 @@ abbrev loopEval : h.CentralLoop ⥤ EndMonoidal G.unit :=
   LinearGrayCat.CentralEnd.eval (D := h.grayCat) 0
 
 theorem loopCenter :
-    TensorCat.mugerCenter (h.grayCat.EndUnit 0) =
+    CatLib.TensorCategory.mugerCenter (h.grayCat.EndUnit 0) =
       braidedCentralizer (⊤ : ObjectProperty (EndMonoidal G.unit)) :=
   congrArg (fun b : BraidedCategory (EndMonoidal G.unit) =>
-    @TensorCat.mugerCenter _ _ _ b) h.endUnitBraided
+    @CatLib.TensorCategory.mugerCenter _ _ _ b) h.endUnitBraided
 
 theorem centralizes_eval (z : h.CentralLoop) (Y : EndMonoidal G.unit) :
     Centralizes (h.loopEval.obj z) Y := by
@@ -68,11 +68,11 @@ theorem transparent_iff_retract (X : EndMonoidal G.unit) :
     (∀ Y, Centralizes X Y) ↔ ∃ z : h.CentralLoop, Nonempty (Retract X (h.loopEval.obj z)) := by
   constructor
   · intro hx
-    have mem : TensorCat.mugerCenter (h.grayCat.EndUnit 0) X := by
+    have mem : CatLib.TensorCategory.mugerCenter (h.grayCat.EndUnit 0) X := by
       rw [h.loopCenter]
       exact fun Y _ => hx Y
     obtain ⟨z, i, p, hip⟩ :=
-      FurtherProofs.MultifusionClassification.exists_retract_of_mugerCenter
+      CatLib.HigherCategory.MultifusionClassification.exists_retract_of_mugerCenter
         (D := h.grayCat) (l := 0) (fun a b => by
           obtain rfl := Subsingleton.elim a 0
           obtain rfl := Subsingleton.elim b 0

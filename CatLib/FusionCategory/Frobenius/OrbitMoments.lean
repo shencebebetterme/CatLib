@@ -169,7 +169,7 @@ theorem induction_moments (p : PivotalStructure C) (hs : p.IsSpherical)
       by_contra hf
       let : Simple (𝟙_ C) := FusionCategory.simpleUnit ℂ
       have : IsIso f := (isIso_iff_nonzero f).mpr hf
-      exact unit (by simpa [fusionUnitClass] using SimpleClass.of_eq_iff.mpr ⟨(asIso f).symm⟩))
+      exact unit ((SimpleClass.eq_fusionUnitClass_iff ℂ).mpr ⟨(asIso f).symm⟩))
     have one := spec 1
     simp only [pow_one] at one
     exact one.trans ((congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := Center C)).symm e).trans

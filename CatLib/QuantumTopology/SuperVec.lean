@@ -4,13 +4,14 @@ Authors: shence
 Created: 2026-12-26 14:03:25 +08:00
 -/
 module
+public import CatLib.TensorCategory.Functor.Equivalence.Laws
 
 public import CatLib.FusionCategory.Fermionic.OddLine
 public import CatLib.QuantumTopology.Braided
 public import CatLib.QuantumTopology.VecG
-public import Canon.TensorCat.SlightlyDegenerate
-import Canon.Lemmas.TensorCat.VecG.SimpleFamily
-import Canon.Lemmas.TensorCat.VecG.SuperLine
+public import CatLib.TensorCategory.SlightlyDegenerate
+import CatLib.Models.GradedVec.Scalar.SimpleFamily
+import CatLib.Models.GradedVec.Scalar.SuperLine
 
 /-! # Super vector spaces and slight degeneracy
 
@@ -23,18 +24,18 @@ the braiding, including its sign, and does not choose a pivotal structure.
 @[expose] public section
 noncomputable section
 namespace CatLib.QuantumTopology
-open CategoryTheory MonoidalCategory TensorCat.VecG groupCohomology
+open CategoryTheory MonoidalCategory CatLib.TensorCategory.VecG groupCohomology
 set_option backward.isDefEq.respectTransparency false
 
 /-- The odd representation goes to the degree-one simple of the matrix model. -/
 theorem superVecEquivalenceOnOdd :
-    ∃ E : LinearBraidedEquivalence ℂ (SVec ℂ) (TensorCat.SuperVec ℂ).1,
+    ∃ E : LinearBraidedEquivalence ℂ (SVec ℂ) (CatLib.TensorCategory.SuperVec ℂ).1,
       Nonempty (E.equiv.functor.obj (SVec.oddLine ℂ) ≅
         single ℂ (mulAbelianCocycles₃.toCocycle (sVecCocycle ℂ))
           (Multiplicative.ofAdd (1 : ZMod 2))) := by
   let ω := mulAbelianCocycles₃.toCocycle (sVecCocycle ℂ)
-  let := fusion ℂ (TensorCat.VecG ℂ ω)
-  let := BraidedFusionCategory.ofExisting ℂ (TensorCat.VecG ℂ ω)
+  let := AdmitsFusion.withDuals ℂ (CatLib.TensorCategory.VecG ℂ ω)
+  let := BraidedFusionCategory.ofExisting ℂ (CatLib.TensorCategory.VecG ℂ ω)
   let d := Multiplicative.ofAdd (1 : ZMod 2)
   have f : IsFermion (single ℂ ω d) :=
     ⟨by
@@ -50,7 +51,7 @@ theorem superVecEquivalenceOnOdd :
 
 /-- Identify the representation and homogeneous matrix models of sVec. -/
 theorem superVecEquivalence :
-    Nonempty (LinearBraidedEquivalence ℂ (SVec ℂ) (TensorCat.SuperVec ℂ).1) :=
+    Nonempty (LinearBraidedEquivalence ℂ (SVec ℂ) (CatLib.TensorCategory.SuperVec ℂ).1) :=
   superVecEquivalenceOnOdd.nonempty
 
 variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
@@ -58,8 +59,8 @@ variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
 /-- A specified CatLib embedding identifies its domain with the whole
 Müger center, including the zero object and nonsimple sums. -/
 def superCenterEquivalence (s : SuperCenter ℂ C) :
-    LinearBraidedEquivalence ℂ (SVec ℂ) (TensorCat.mugerCenter C).FullSubcategory := by
-  let P := TensorCat.mugerCenter C
+    LinearBraidedEquivalence ℂ (SVec ℂ) (CatLib.TensorCategory.mugerCenter C).FullSubcategory := by
+  let P := CatLib.TensorCategory.mugerCenter C
   have h (X) : P (s.F.obj X) :=
     (mugerCenter_iff _).mpr ((s.transparent _).mp (s.F.obj_mem_essImage X))
   let j := s.toLinearBraidedEmbedding.restrict P h
@@ -75,12 +76,12 @@ def superCenterEquivalence (s : SuperCenter ℂ C) :
 /-- The existence of a specified super center and the matrix formulation
 of slight degeneracy are equivalent on the original category. -/
 theorem slightlyDegenerate_iff :
-    letI := isFusion ℂ C
-    TensorCat.IsSlightlyDegenerate ℂ C ↔ IsSlightlyDegenerate ℂ C := by
-  let := isFusion ℂ C
-  let P := TensorCat.mugerCenter C
+    letI := AdmitsFusion.ofExisting ℂ C
+    CatLib.TensorCategory.IsSlightlyDegenerate ℂ C ↔ IsSlightlyDegenerate ℂ C := by
+  let := AdmitsFusion.ofExisting ℂ C
+  let P := CatLib.TensorCategory.mugerCenter C
   obtain ⟨E⟩ := superVecEquivalence
-  rw [TensorCat.IsSlightlyDegenerate, braided_iff]
+  rw [CatLib.TensorCategory.IsSlightlyDegenerate, TensorCategory.isBraidedEquivalent_iff_nonempty]
   constructor
   · rintro ⟨e⟩
     let a := E.trans e.symm

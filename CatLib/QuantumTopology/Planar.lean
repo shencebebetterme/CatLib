@@ -6,8 +6,8 @@ Created: 2026-12-26 13:37:57 +08:00
 module
 
 public import CatLib.TwoCategory.StateSum.Pivotal.Composition
-public import Canon.Lemmas.Bicategory.Biadjunction.Pivotal
-import Canon.Lemmas.DouglasReutter.Dimension.FactorisationWeight
+public import CatLib.CategoryTheory.Bicategory.Biadjunction.Pivotal
+import CatLib.TwoCategory.StateSum.Dimension.FactorisationWeight
 
 /-! # Planar pivots and the two closures of a strand
 

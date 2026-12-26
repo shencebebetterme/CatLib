@@ -7,7 +7,7 @@ module
 
 public import CatLib.GroupTheory.AbelianThirdCohomology
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Canon.Lemmas.AbelianCocycle.EilenbergMacLane
+import CatLib.GroupTheory.AbelianThreeCocycle.EilenbergMacLane
 
 /-! # Eilenberg–Mac Lane trace without finiteness of the grading group
 

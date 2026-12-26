@@ -166,7 +166,7 @@ section SingularPL
 open TriangulationB
 
 variable [CharZero k] (h : Gray.IsPrefusion k G)
-    {P : G.semistrict.PlanarPivotal} (S : SemistrictMonoidal.Pivotal P)
+    {P : G.actions.PlanarPivotal} (S : TensorActions.Pivotal P)
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {T : TriangulationB X} {U : TriangulationB Y}
     (hT : T.complex.IsSingularCombinatorialManifold 4)
@@ -175,7 +175,7 @@ variable [CharZero k] (h : Gray.IsPrefusion k G)
 
 -- Labels and triangulations are allowed to vary at the same time.
 example (hS : S.IsSpherical) (e : IsOrientedPLHomeomorphic o o')
-    (Ω Ω' : DouglasReutter.Skeleton G.semistrict) :
+    (Ω Ω' : DouglasReutter.Skeleton G.actions) :
     h.stateSumWith S hS hT o Ω = h.stateSumWith S hS hU o' Ω' := by
   rw [← h.stateSum_eq S hS hT o Ω, ← h.stateSum_eq S hS hU o' Ω']
   exact h.stateSum_pl S hS hT hU o o' e
@@ -183,11 +183,11 @@ example (hS : S.IsSpherical) (e : IsOrientedPLHomeomorphic o o')
 -- The client may supply CatLib's open mate and ribbon laws.
 include hT in
 example (m : (Surface.ofStrict S).MateCoherence) (r : (Surface.ofStrict S).Ribbon) :
-    ∃! z : k, ∀ Ω, DouglasReutter.IsStateSum h.semistrict S Ω o z :=
+    ∃! z : k, ∀ Ω, DouglasReutter.IsStateSum h.tensorActions S Ω o z :=
   h.existsUnique_stateSum S (Surface.isSpherical_of_mates S h m r) hT o
 
 #print axioms FinitePresemisimple.isSimple_iff
-#print axioms Gray.IsPrefusion.semistrict
+#print axioms Gray.IsPrefusion.tensorActions
 #print axioms Surface.isSpherical_of_mates
 #print axioms FinitePresemisimple.componentDim_eq
 #print axioms Gray.IsPrefusion.stateSum_dimension_eq

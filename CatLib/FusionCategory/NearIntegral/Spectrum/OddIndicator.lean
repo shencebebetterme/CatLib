@@ -103,7 +103,7 @@ theorem exceptional_indicator_one (odd : Odd N) (hs : p.IsSpherical)
     (small : (κ:ℤ)^2+4*N < (m+2)^2 * (a:ℤ)) : secondIndicator p ρ.rep = 1 := by
   have sd : fusionDualClass ℂ ρ = ρ := h.basedRing.selfDual
   have e : ρ.rep ≅ (ρ.repᘁ : C) := eqToIso (congrArg SimpleClass.rep sd.symm) ≪≫
-    @SimpleClass.repOfIso _ _ _ (ρ.repᘁ : C) (simple_rightDual ℂ ρ.rep)
+    fusionDualClassRepIso ℂ ρ
   exact (secondIndicator_selfDual p _ e).resolve_right fun neg =>
     small.not_ge (h.exceptional_sign_bound p odd hs irr km sf sq neg oa dvd)
 

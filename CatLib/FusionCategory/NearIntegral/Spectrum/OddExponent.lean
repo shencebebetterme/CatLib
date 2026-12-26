@@ -104,7 +104,7 @@ theorem odd_parameter (odd : Odd (κ:ℤ)) : m = 1 ∧ secondIndicator p ρ.rep 
   have e := mul_right_cancel₀ (pow_ne_zero 2 (sub_ne_zero.mpr (Ne.symm W.ne))) eq
   have sd : fusionDualClass ℂ ρ = ρ := h.basedRing.selfDual
   have iso : ρ.rep ≅ (ρ.repᘁ : C) := eqToIso (congrArg SimpleClass.rep sd.symm) ≪≫
-    @SimpleClass.repOfIso _ _ _ (ρ.repᘁ : C) (simple_rightDual ℂ ρ.rep)
+    fusionDualClassRepIso ℂ ρ
   rcases secondIndicator_selfDual p _ iso with s|s
   · rw [s] at e ⊢
     have a : (m:ℂ) = 1 := by linear_combination -e / 16

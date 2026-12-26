@@ -12,7 +12,7 @@ public import CatLib.FusionCategory.Center.SphericalModularity
 public import CatLib.FusionCategory.Center.BraidedPairTwist
 public import CatLib.FusionCategory.Center.DimensionComparison
 import CatLib.QuantumTopology.ModularMatrices
-import Canon.Lemmas.TensorCat.Cyclotomic
+import CatLib.Modular.Cyclotomic
 
 /-! # One cyclotomic field for all ribbon data
 
@@ -41,10 +41,9 @@ local notation "N" => ribbonTwistLevelOver k r
 theorem sMatrix_mem_levelField (hm : r.IsModular k) (i j : I) :
     r.sMatrix k i j ∈ indicatorValueField k N := by
   let := BraidedFusionCategory.ofExisting k C
-  let := Fintype.ofEquiv _ (QuantumTopology.labels C)
   have h := ((QuantumTopology.modularCriterion k r).mpr hm).sMatrix_mem_adjoin k
-    (QuantumTopology.labels C i) (QuantumTopology.labels C j)
-  rw [QuantumTopology.entry, ← TensorCat.twistMatrix, QuantumTopology.twistOrder,
+    i j
+  rw [QuantumTopology.entry, ← CatLib.TensorCategory.twistMatrix, QuantumTopology.twistOrder,
     orderOf_twistMatrix_over] at h
   exact h
 

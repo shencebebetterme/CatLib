@@ -10,7 +10,7 @@ public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.GroupTheory.AbelianTraceKernel
 public import CatLib.GroupTheory.AbelianTracePullback
 public import CatLib.TensorCategory.BraidedAutoequivalence
-import Canon.Lemmas.TensorCat.PointedBraided.Transport
+import CatLib.FusionCategory.Pointed.Braided.Transport
 
 /-! # Realization and classification of the braided graded models
 
@@ -165,7 +165,7 @@ theorem image_self_line (v : cocycles G kˣ) {C : Type*} [Category* C]
       (β_ (F.obj (line k a)) (F.obj (line k a))).hom = (v.val.2 a a : k) • 𝟙 (F.obj (line k a) ⊗ F.obj (line k a)) := by
   let := twistedBraiding v.property
   intro F _ _ _ a
-  exact TensorCat.map_braiding_self_eq_smul F (self_line v a)
+  exact CatLib.TensorCategory.map_braiding_self_eq_smul F (self_line v a)
 
 /-- A faithful braided realization detects the diagonal from the
 self-crossings in its target. -/

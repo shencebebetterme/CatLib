@@ -5,11 +5,11 @@ Created: 2026-12-26 15:27:28 +08:00
 -/
 module
 
-public import CatLib.QuantumTopology.Gray
+public import CatLib.TwoCategory.Gray.TensorActions
 public import CatLib.QuantumTopology.Semisimple
 public import CatLib.TwoCategory.Gray.ExchangeForward
 public import CatLib.TwoCategory.Fusion
-public import Canon.HigherFusion.FusionTwo.Classification.WeakEquivalence
+public import CatLib.TwoCategory.Classification.WeakEquivalence
 
 /-! # The one-object Gray category of a linear Gray monoid
 
@@ -21,7 +21,7 @@ and the specified exchange isomorphism.
 @[expose] public section
 noncomputable section
 namespace CatLib.TwoCategory.Gray
-open CategoryTheory Bicategory HigherFusion
+open CategoryTheory Bicategory CatLib.TwoCategory
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1400000
 universe w u
@@ -40,20 +40,12 @@ namespace TensorLinear
 variable {k B} {G : MonoidStructure B} (h : TensorLinear k G)
 
 def left (A : B) : LinearTwoFun (linearTwoCat k B) (linearTwoCat k B) (G.obj A) where
-  map := G.leftAction A
+  toStrictHomAction := G.actions.actLeft A
   linear X Y := ⟨h.left_add A X Y, h.left_linear A X Y⟩
-  map_id := G.map_id_id A
-  map_comp := G.L_comp A
-  map_whiskerLeft := map_whiskerLeft (G.tensoringLeft A)
-  map_whiskerRight := map_whiskerRight (G.tensoringLeft A)
 
 def right (A : B) : LinearTwoFun (linearTwoCat k B) (linearTwoCat k B) (fun X => G.obj X A) where
-  map := G.rightAction A
+  toStrictHomAction := G.actions.actRight A
   linear X Y := ⟨h.right_add A X Y, h.right_linear A X Y⟩
-  map_id X := G.map_id_id X A
-  map_comp f g := G.R_comp f g A
-  map_whiskerLeft := map_whiskerLeft (G.tensoringRight A)
-  map_whiskerRight := map_whiskerRight (G.tensoringRight A)
 
 /-- A linear Gray monoid as a linear Gray category on one object. -/
 def grayCat : LinearGrayCat.{w,u} k (Fin 1) where

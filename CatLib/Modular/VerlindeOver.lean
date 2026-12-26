@@ -55,7 +55,7 @@ theorem sMatrix_vacuum_over (i : L) : S u i = d i := by
 /-- Spherical duality preserves the dimension of a simple class. -/
 theorem ribbonSimpleDimension_dual_over (i : L) : d (fusionDualClass k i) = d i := by
   let p := r.toBraidingTwist.toPivotal
-  let e := @SimpleClass.repOfIso _ _ _ (i.repᘁ) (simple_rightDual k i.rep)
+  let e := fusionDualClassRepIso k i
   exact congrArg (TensorCategory.unitEndEquiv (k := k) (C := C)).symm
     ((pivotalDimension_iso p e).trans (r.isSpherical i.rep).symm)
 

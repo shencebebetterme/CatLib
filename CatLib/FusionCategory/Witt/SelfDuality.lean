@@ -28,7 +28,7 @@ theorem dual_fixed_image {D : Type*} [Category* D] [FusionCategory k D]
     (dualHom k (of (H.obj i.rep))).unop = of (H.obj i.rep) := by
   rw [dualHom_of,MulOpposite.unop_op]
   let e : (fusionDualClass k i).rep ≅ (i.repᘁ : D) :=
-    @SimpleClass.repOfIso _ _ _ _ (simple_rightDual k i.rep)
+    fusionDualClassRepIso k i
   let d : H.obj (i.repᘁ : D) ≅ (H.obj i.rep)ᘁ :=
     rightDualIso (mapExactPairing H i.rep (i.repᘁ)) HasRightDual.exact
   exact of_iso (d.symm ≪≫ H.mapIso (e.symm ≪≫ eqToIso (congrArg SimpleClass.rep h)))

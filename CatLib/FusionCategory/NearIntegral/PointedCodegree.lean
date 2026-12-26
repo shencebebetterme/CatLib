@@ -44,7 +44,7 @@ theorem pointed_average (χ : GrothendieckRing C →+* ℂ) :
     χ (V) = (N : ℂ) + χ (of ρ.rep) ^ 2 := by
   have sd : fusionDualClass ℂ ρ = ρ := h.basedRing.selfDual
   let e : (ρ.repᘁ : C) ≅ ρ.rep :=
-    (@SimpleClass.repOfIso _ _ _ (ρ.repᘁ) (simple_rightDual ℂ ρ.rep)).symm ≪≫
+    (fusionDualClassRepIso ℂ ρ).symm ≪≫
       eqToIso (congrArg SimpleClass.rep sd)
   rw [averageUnit_eq_sum,map_sum,← sum_erase_add _ _ (mem_univ ρ),Int.cast_sum,
     of_iso e,map_mul,sq]

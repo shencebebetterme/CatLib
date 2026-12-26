@@ -7,7 +7,8 @@ module
 
 public import CatLib.QuantumTopology.CStarTensor
 public import CatLib.TensorCategory.BraidedAutoequivalence
-import Canon.TensorCat.Unitary.Uniqueness.Proofs
+import CatLib.FusionCategory.Unitarity.Linear.Uniqueness.Theorems
+import CatLib.TensorCategory.Functor.Equivalence.Laws
 
 /-! # Reutter's unitary lifts in fusion categories (R731, R732, R734)
 
@@ -29,14 +30,12 @@ variable [UnitaryFusionCategory C] [UnitaryFusionCategory D]
 theorem replace_equivalence (F : C ⥤ D) [F.Monoidal] [F.IsEquivalence] [F.Additive] [F.Linear ℂ] :
     ∃ (G : C ⥤ D) (_ : G.Monoidal) (i : F ≅ G), G.IsEquivalence ∧ G.Additive ∧
       G.Linear ℂ ∧ i.hom.IsMonoidal ∧ IsUnitary G ∧ UnitaryEssSurj G := by
-  let := isFusion ℂ C
-  let := isFusion ℂ D
-  let := tensorDagger C
-  let := tensorDagger D
-  let := isCStarFusion C
-  let := isCStarFusion D
-  obtain ⟨G,m,i,h,c⟩ := TensorCat.exists_monoidalIso_isUnitaryMonoidalEquivalence_proved F
-  obtain ⟨a,l,e,u,s⟩ := (unitaryEquivalence_iff G).mp h
+  let := AdmitsFusion.ofExisting ℂ C
+  let := AdmitsFusion.ofExisting ℂ D
+  let := isUnitaryFusion C
+  let := isUnitaryFusion D
+  obtain ⟨G,m,i,h,c⟩ := CatLib.TensorCategory.exists_monoidalIso_isUnitaryMonoidalEquivalence_proved F
+  obtain ⟨a,l,e,u,s⟩ := h
   exact ⟨G,m,i,e,a,l,c,u,s⟩
 
 /-- R732. The common underlying fusion category requires no dagger. -/
@@ -45,21 +44,17 @@ theorem unique_over {A : Type*} [Category* A] [FusionCategory ℂ A]
     [F.Additive] [T.Additive] [F.Linear ℂ] [T.Linear ℂ] :
     ∃ (G : C ⥤ D) (_ : G.Monoidal),
       G.IsEquivalence ∧ G.Additive ∧ G.Linear ℂ ∧ IsUnitary G ∧ UnitaryEssSurj G := by
-  let := isFusion ℂ A
-  let := isFusion ℂ C
-  let := isFusion ℂ D
-  let := tensorDagger C
-  let := tensorDagger D
-  let := isCStarFusion C
-  let := isCStarFusion D
-  have hf : TensorCat.IsTensorEquivalent ℂ A C :=
-    ⟨F,inferInstance,⟨inferInstance,inferInstance,inferInstance,inferInstance,inferInstance⟩,
-      inferInstance⟩
-  have ht : TensorCat.IsTensorEquivalent ℂ A D :=
-    ⟨T,inferInstance,⟨inferInstance,inferInstance,inferInstance,inferInstance,inferInstance⟩,
-      inferInstance⟩
-  obtain ⟨G,m,h⟩ := TensorCat.exists_isUnitaryMonoidalEquivalence_of_isTensorEquivalent_proved hf ht
-  obtain ⟨a,l,e,u,s⟩ := (unitaryEquivalence_iff G).mp h
+  let := AdmitsFusion.ofExisting ℂ A
+  let := AdmitsFusion.ofExisting ℂ C
+  let := AdmitsFusion.ofExisting ℂ D
+  let := isUnitaryFusion C
+  let := isUnitaryFusion D
+  have hf : CatLib.TensorCategory.IsTensorEquivalent ℂ A C :=
+    ⟨F, inferInstance, IsFaithfulExactLinear.of_isEquivalence F, inferInstance⟩
+  have ht : CatLib.TensorCategory.IsTensorEquivalent ℂ A D :=
+    ⟨T, inferInstance, IsFaithfulExactLinear.of_isEquivalence T, inferInstance⟩
+  obtain ⟨G,m,h⟩ := CatLib.TensorCategory.exists_isUnitaryMonoidalEquivalence_of_isTensorEquivalent_proved hf ht
+  obtain ⟨a,l,e,u,s⟩ := h
   exact ⟨G,m,e,a,l,u,s⟩
 
 variable [BraidedCategory C] [BraidedCategory D]
@@ -69,16 +64,14 @@ dagger of the braiding. -/
 theorem replace_braided (F : C ⥤ D) [F.Braided] [F.IsEquivalence] [F.Additive] [F.Linear ℂ] :
     ∃ (G : C ⥤ D) (_ : G.Braided) (i : F ≅ G), G.IsEquivalence ∧ G.Additive ∧
       G.Linear ℂ ∧ i.hom.IsMonoidal ∧ IsUnitary G ∧ UnitaryEssSurj G := by
-  let := isFusion ℂ C
-  let := isFusion ℂ D
-  let := tensorDagger C
-  let := tensorDagger D
-  let := isCStarFusion C
-  let := isCStarFusion D
+  let := AdmitsFusion.ofExisting ℂ C
+  let := AdmitsFusion.ofExisting ℂ D
+  let := isUnitaryFusion C
+  let := isUnitaryFusion D
   let := isUnitaryBraided C
   let := isUnitaryBraided D
-  obtain ⟨G,b,i,h,c⟩ := TensorCat.exists_monoidalIso_isUnitaryBraidedEquivalence_proved F
-  obtain ⟨a,l,e,u,s⟩ := (unitaryEquivalence_iff G).mp h
+  obtain ⟨G,b,i,h,c⟩ := CatLib.TensorCategory.exists_monoidalIso_isUnitaryBraidedEquivalence_proved F
+  obtain ⟨a,l,e,u,s⟩ := h
   exact ⟨G,b,i,e,a,l,c,u,s⟩
 
 /-- A lift on the bundled braided equivalence, ready to compose with

@@ -87,8 +87,7 @@ theorem induction_data (sd : SelfDualSimples C) (e : Fin 4 ≃ SimpleClass C) (h
       by_contra hf
       let : Simple (𝟙_ C) := FusionCategory.simpleUnit ℂ
       have : IsIso f := (isIso_iff_nonzero f).mpr hf
-      have he : e i=fusionUnitClass ℂ := by
-        simpa [fusionUnitClass] using SimpleClass.of_eq_iff.mpr ⟨(asIso f).symm⟩
+      have he : e i=fusionUnitClass ℂ := (SimpleClass.eq_fusionUnitClass_iff ℂ).mpr ⟨(asIso f).symm⟩
       exact hi (e.injective (he.trans hu.symm)))
     have zero : RankThree.inductionTwistTrace r (e i) 1=0 := by
       have h := (congrArg (TensorCategory.unitEndEquiv (k:=ℂ) (C:=Center C)).symm t).trans (map_zero _)

@@ -23,7 +23,7 @@ See Etingof, Nikshych and Ostrik, *On fusion categories*, Theorem 2.30.
 noncomputable section
 namespace CatLib
 open CategoryTheory FusionMultiplicity
-universe u
+universe u v
 
 variable {I M k : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] [Field k]
 
@@ -97,10 +97,11 @@ theorem finite_family_of_infinitesimallyRigid {J : Type*}
     obtain ⟨j,hj,ho⟩ := cover i
     exact ⟨j,hj,(F j).basedEquivalent_of_mem_orbit (F i) ho⟩
 
-/-- All categorifications of `B` with objects in the chosen universe and
-small morphism spaces. The second component records the basis labelling. -/
-abbrev Model (B : BasedRingData I R) (k : Type) [Field k] :=
-  Σ X : FusionModel.{u,0,0} k, Categorification B k X.carrier
+set_option linter.checkUnivs false in
+/-- All categorifications of `B` with objects and morphisms in assigned
+universes. The second component records the basis labelling. -/
+abbrev Model {I : Type*} (B : BasedRingData I R) (k : Type*) [Field k] :=
+  Σ X : FusionModel.{u,v,_} k, Categorification B k X.carrier
 
 /-- The finite family theorem applied to all categorifications. Its
 representatives are actual fusion categories carrying identifications
@@ -108,10 +109,10 @@ of their Grothendieck rings with the prescribed based ring. -/
 theorem finite_of_infinitesimallyRigid (B : BasedRingData I R) (k : Type) [Field k] [IsAlgClosed k]
     (h : ∀ {X : Type u} [Category.{0} X] [FusionCategory k X]
       (Q : Categorification B k X), Q.associator.InfinitesimallyRigid) :
-    ∃ T : Finset (Model.{u} B k), ∀ {X : Type u} [Category.{0} X] [FusionCategory k X]
+    ∃ T : Finset (Model.{u,0} B k), ∀ {X : Type u} [Category.{0} X] [FusionCategory k X]
       (Q : Categorification B k X), ∃ P ∈ T, P.2.BasedEquivalent Q := by
   obtain ⟨T,cover⟩ := finite_family_of_infinitesimallyRigid
-    (X := fun i : Model.{u} B k => i.1.carrier) (fun i => i.2) (fun i => h i.2)
+    (X := fun i : Model.{u,0} B k => i.1.carrier) (fun i => i.2) (fun i => h i.2)
   refine ⟨T,?_⟩
   intro X _ _ Q
   exact cover ⟨⟨X⟩,Q⟩
@@ -119,7 +120,8 @@ theorem finite_of_infinitesimallyRigid (B : BasedRingData I R) (k : Type) [Field
 
 /-- Based tensor-equivalence classes retain the chosen identification
 of the simple classes with the basis of `B`. -/
-def modelSetoid (B : BasedRingData I R) (k : Type) [Field k] : Setoid (Model.{u} B k) where
+def modelSetoid {I : Type*} (B : BasedRingData I R) (k : Type*) [Field k] :
+    Setoid (Model.{u,v} B k) where
   r P Q := P.2.BasedEquivalent Q.2
   iseqv := ⟨fun P => BasedEquivalent.refl P.2,fun h => BasedEquivalent.symm h,
     fun h g => BasedEquivalent.trans h g⟩
@@ -130,9 +132,9 @@ theorem finite_quotient_of_infinitesimallyRigid (B : BasedRingData I R) (k : Typ
     [Field k] [IsAlgClosed k]
     (h : ∀ {X : Type u} [Category.{0} X] [FusionCategory k X]
       (Q : Categorification B k X), Q.associator.InfinitesimallyRigid) :
-    Finite (Quotient (modelSetoid.{u} B k)) := by
+    Finite (Quotient (modelSetoid.{u,0} B k)) := by
   obtain ⟨T,cover⟩ := finite_of_infinitesimallyRigid B k h
-  apply Finite.of_surjective (fun x : T => Quotient.mk (modelSetoid.{u} B k) x.val)
+  apply Finite.of_surjective (fun x : T => Quotient.mk (modelSetoid.{u,0} B k) x.val)
   intro q
   obtain ⟨Q,rfl⟩ := Quotient.exists_rep q
   obtain ⟨P,hP,e⟩ := cover Q.2

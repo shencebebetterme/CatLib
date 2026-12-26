@@ -12,7 +12,7 @@ public import CatLib.FusionCategory.Center.PivotalDimensionSquare
 public import CatLib.TensorCategory.Ribbon.Spherical
 import CatLib.QuantumTopology.Braided
 import CatLib.QuantumTopology.RibbonMatrix
-import Canon.TensorCat.ModularityCriterion.Proofs
+import CatLib.TensorCategory.ModularityCriterion.Theorems
 
 /-! # The split Müger criterion in arbitrary characteristic
 
@@ -56,7 +56,7 @@ theorem RibbonStructure.isModular_iff_of_split [Fintype (SimpleClass C)] (s : Is
       IsMugerNondegenerate C := by
   rw [← QuantumTopology.modularCriterion, ← QuantumTopology.premodularDim,
     ← QuantumTopology.trivialMuger_iff]
-  exact TensorCat.isModular_iff_premodularDim_ne_zero_and_hasTrivialMugerCenter
+  exact CatLib.TensorCategory.isModular_iff_premodularDim_ne_zero_and_hasTrivialMugerCenter
     k r.θ (QuantumTopology.premodular k r) (fun X h => @s X h)
 
 /-- The intrinsic dimension computes the same sum for any ribbon structure. -/

@@ -79,7 +79,7 @@ theorem braiding_of_scalar (cen : HasScalarDoubleBraiding k X Y) :
     Nonempty (BraidedCategory C) := by
   have sd : fusionDualClass k ρ = ρ := h.basedRing.selfDual
   have e : ρ.rep ≅ (ρ.repᘁ : C) := eqToIso (congrArg SimpleClass.rep sd.symm) ≪≫
-    @SimpleClass.repOfIso _ _ _ (ρ.repᘁ : C) (simple_rightDual k ρ.rep)
+    fusionDualClassRepIso k ρ
   have a : 0 < Module.finrank k (ρ.rep ⟶ (Y.1ᘁ : C)) := by
     rw [(Linear.homCongr k e (Iso.refl _)).finrank_eq,rightDual_hom_finrank]
     exact Module.finrank_pos_iff_exists_ne_zero.mpr ⟨g,fun z => id_nonzero ρ.rep

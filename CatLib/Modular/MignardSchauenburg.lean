@@ -8,7 +8,7 @@ module
 public import CatLib.Models.GradedVec.Twist.DoubleData
 public import Mathlib.GroupTheory.SemidirectProduct
 import CatLib.QuantumTopology.TwistedCenter
-import Canon.TensorCat.SameModularData.Proofs
+import CatLib.Modular.MignardSchauenburg.Families.Theorems
 
 /-! # Modular categories are not determined by their modular data
 
@@ -47,7 +47,7 @@ theorem exists_order55 :
         Nonempty (LabelDataEquiv ω η) ∧
         ¬ Nonempty (LinearBraidedEquivalence ℂ (Rep h n) (Rep t m)) := by
   obtain ⟨φ, hφ, ft, ω, η, a, b, ⟨r, s⟩, same, ne⟩ :=
-    TensorCat.MignardSchauenburg.exists_cocycles_order55
+    CatLib.TensorCategory.MignardSchauenburg.exists_cocycles_order55
   have n := QuantumTopology.normalized (ω := ω) a
   have m := QuantumTopology.normalized (ω := η) b
   refine ⟨φ, hφ, ?_, ft, ω.val, η.val, QuantumTopology.cocycle ω, n,
@@ -68,12 +68,12 @@ theorem exists_family (d : ℕ) :
       (∀ i j, Nonempty (LabelDataEquiv (ω i) (ω j))) ∧
       ∀ i j, i ≠ j → ¬ Nonempty
         (LinearBraidedEquivalence ℂ (Rep (h i) (n i)) (Rep (h j) (n j))) := by
-  obtain ⟨p, _, G, _, _, π, same, ne⟩ := TensorCat.exists_inflated_family d
+  obtain ⟨p, _, G, _, _, π, same, ne⟩ := CatLib.TensorCategory.exists_inflated_family d
   let := Fintype.ofFinite G
-  let w (i : Fin d) := TensorCat.MignardSchauenburg.inflCocycle π ((i.val + 1) ^ 2)
+  let w (i : Fin d) := CatLib.TensorCategory.MignardSchauenburg.inflCocycle π ((i.val + 1) ^ 2)
   have n (i) : IsNormalizedAssociator (w i).val :=
     QuantumTopology.normalized (ω := w i)
-      (TensorCat.MignardSchauenburg.isNormalizedMulCocycle₃_inflCocycle π _)
+      (CatLib.TensorCategory.MignardSchauenburg.isNormalizedMulCocycle₃_inflCocycle π _)
   exact ⟨G, inferInstance, inferInstance, fun i => (w i).val,
     fun i => QuantumTopology.cocycle (w i), n,
     fun i j => QuantumTopology.TwistedCenter.same (n i) (n j) (same i j),

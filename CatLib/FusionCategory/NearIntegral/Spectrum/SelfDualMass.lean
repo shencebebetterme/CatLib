@@ -66,12 +66,11 @@ theorem square_indicator (odd : Odd (κ:ℤ)) (i : L) :
   dsimp only
   rw [W.odd_square h odd]
   have t : Nonempty (i.rep ≅ (i.repᘁ : Center C)) ↔ dual i = i := by
-    let := simple_rightDual ℂ i.rep
     constructor
     · rintro ⟨e⟩
-      simpa only [fusionDualClass,SimpleClass.of_rep] using SimpleClass.of_eq_iff.mpr ⟨e.symm⟩
+      exact SimpleClass.eq_of_iso (fusionDualClassRepIso ℂ i ≪≫ e.symm)
     · intro e
-      exact ⟨eqToIso (congrArg SimpleClass.rep e.symm) ≪≫ SimpleClass.repOfIso _⟩
+      exact ⟨eqToIso (congrArg SimpleClass.rep e.symm) ≪≫ fusionDualClassRepIso ℂ i⟩
   simp [t]
 
 omit h in

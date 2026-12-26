@@ -7,9 +7,9 @@ module
 
 public import CatLib.FusionCategory.Fermionic.Classes
 import CatLib.QuantumTopology.Marked
-import Canon.Lemmas.ModularExtension.Relative.Torsor
-import Canon.Lemmas.ModularExtension.Minimal.Classes
-import Canon.Lemmas.ModularExtension.Minimal.Torsor
+import CatLib.FusionCategory.ModularExtension.Relative.Torsor
+import CatLib.FusionCategory.ModularExtension.Minimal.Classes
+import CatLib.FusionCategory.ModularExtension.Minimal.Torsor
 
 /-! # Sixteen marked minimal extensions
 
@@ -26,10 +26,10 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 950000
 variable {B : SuperWitt.Model ℂ}
 
-open TensorCat MinimalExtension StandardForms.GaloisSignature in
+open CatLib.TensorCategory MinimalExtension StandardForms.GaloisSignature in
 private theorem card_minimal (C : Type*) [Category.{0} C] [Preadditive C] [Linear ℂ C]
-    [MonoidalCategory C] [BraidedCategory C] [IsFusion ℂ C]
-    (hC : TensorCat.IsSlightlyDegenerate ℂ C) (x : MinimalMext C) :
+    [MonoidalCategory C] [BraidedCategory C] [AdmitsFusion ℂ C]
+    (hC : CatLib.TensorCategory.IsSlightlyDegenerate ℂ C) (x : MinimalMext C) :
     Nat.card (MinimalMext C) = 16 := by
   obtain ⟨η, b, a, l, f, t, e⟩ := hC.exists_embedding_sVec
   have hη : IsBraidedFusionOver ℂ η := ⟨inferInstance, inferInstance, a, l, f, t, e.symm⟩
@@ -47,7 +47,7 @@ private theorem card_minimal (C : Type*) [Category.{0} C] [Preadditive C] [Linea
 /-- Sixteen extensions up to equivalence over the given base, without
 assuming an initial extension or a unitary structure. -/
 theorem card (B : SuperWitt.Model ℂ) : Nat.card (Classes B) = 16 := by
-  let := isFusion ℂ B.C
+  let := AdmitsFusion.ofExisting ℂ B.C
   exact (Nat.card_congr (minimalClasses B)).trans
     (card_minimal B.C (slightlyDegenerate_iff.mpr ⟨B.base⟩) (minimalClasses B (origin B).cls))
 

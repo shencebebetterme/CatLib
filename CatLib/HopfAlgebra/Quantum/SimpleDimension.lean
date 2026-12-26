@@ -7,10 +7,10 @@ module
 
 public import CatLib.QuantumTopology.RMatrix
 public import CatLib.HopfAlgebra.Quantum.Factorizability
-public import Canon.Hopf.Ribbon
-public import Canon.RingTheory.HopfAlgebra.Kaplansky
+public import CatLib.HopfAlgebra.Ribbon
+public import CatLib.HopfAlgebra.Kaplansky
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Canon.RingTheory.HopfAlgebra.Kaplansky.Proofs
+import CatLib.HopfAlgebra.Kaplansky.Theorems
 
 /-! # Divisibility for simple modules over quasitriangular Hopf algebras
 

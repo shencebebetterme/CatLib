@@ -37,8 +37,7 @@ def pairEigenvalue (x y : I) := ∑ k, N x x k * evenRow x y k
 
 theorem even_unit {x y : I} (ne : x ≠ y) (sd : x.rep ≅ x.repᘁ) : evenRow x y (fusionUnitClass ℂ) = 1 := by
   have dx : fusionDualClass ℂ x = x := by
-    let := simple_rightDual ℂ x.rep
-    simpa only [fusionDualClass,SimpleClass.of_rep] using SimpleClass.of_eq_iff.mpr ⟨sd.symm⟩
+    exact SimpleClass.eq_of_iso (fusionDualClassRepIso ℂ x ≪≫ sd.symm)
   have eq (i : I) : N (fusionUnitClass ℂ) x i = if i = x then 1 else 0 := by
     rw [N,fusionMultiplicity_swap_outer _ _ _ sd]
     have e := fusionMultiplicity_unit ℂ i x

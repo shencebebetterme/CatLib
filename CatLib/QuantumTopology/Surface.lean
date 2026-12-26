@@ -5,12 +5,12 @@ Created: 2026-12-26 13:41:09 +08:00
 -/
 module
 
-public import CatLib.QuantumTopology.Gray
+public import CatLib.TwoCategory.Gray.TensorActions
 public import CatLib.QuantumTopology.Planar
 public import CatLib.TwoCategory.StateSum.Pivotal.InvolutiveSurface
 public import CatLib.TwoCategory.StateSum.Pivotal.RibbonSpherical
-public import Canon.CategoryTheory.Bicategory.Semistrict.Prefusion
-import Canon.Lemmas.DouglasReutter.Dimension.FactorisationWeight
+public import CatLib.TwoCategory.Gray.Prefusion
+import CatLib.TwoCategory.StateSum.Dimension.FactorisationWeight
 
 /-! # The CatLib surface attached to semistrict pivotal data
 
@@ -22,7 +22,7 @@ closures are exactly the front and back traces used in the 10j action.
 @[expose] public section
 noncomputable section
 namespace CatLib.TwoCategory.StateSum
-open CategoryTheory Bicategory Gray SemistrictMonoidal
+open CategoryTheory Bicategory Gray TensorActions
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 
@@ -70,7 +70,7 @@ theorem adjunction_eq (F : StrictPseudofunctor B B) (f : X ⟶ Y)
     simp only [Pseudofunctor.mapAdjunction, F.mapId_eq_eqToIso, F.mapComp_eq_eqToIso,
       eqToIso.hom, eqToIso.inv]
 
-variable [Strict B] {G : MonoidStructure B} (Q : G.semistrict.PlanarPivotal)
+variable [Strict B] {G : MonoidStructure B} (Q : G.actions.PlanarPivotal)
 
 def ofStrictLeft (A : B) : Preserves (ofStrict Q.toPlanarPivotal) (leftTensor G A) :=
   preservesOfRight _ _ (Q.dual_tensorLeft A) fun f =>
@@ -85,7 +85,7 @@ def ofStrictRight (A : B) : Preserves (ofStrict Q.toPlanarPivotal) (rightTensor 
 end Planar
 
 namespace Surface
-variable [Strict B] {G : MonoidStructure B} {P : G.semistrict.PlanarPivotal}
+variable [Strict B] {G : MonoidStructure B} {P : G.actions.PlanarPivotal}
     (S : Pivotal P) {X Y : B} {f : X ⟶ Y}
 
 /-- The same folds and cusps, now on the cubical tensor. -/

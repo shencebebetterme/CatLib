@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 20:27:22 +08:00
 -/
 import CatLib.TwoCategory.Structural.Dimension.Components
+import CatLib.TwoCategory.Structural.Dimension.Cyclotomic
 import CatLib.TwoCategory.Structural.Dimension.Fusion
 import CatLib.TwoCategory.Structural.Dimension.Pointed
 import Mathlib.Data.ZMod.Basic
@@ -121,3 +122,8 @@ open CatLib CatLib.TwoCategory
 #print axioms TwoCategory.ModCat.dimension_of_morita
 #print axioms TwoCategory.ModCat.dimension_twisted
 #print axioms TwoCategory.ModCat.dimension_graded_mul_twisted
+
+#print axioms CatLib.FusionCategory.intrinsicDim_arithmetic
+#print axioms CatLib.TwoCategory.loopDim_arithmetic
+#print axioms CatLib.TwoCategory.componentDim_arithmetic
+#print axioms CatLib.TwoCategory.dimension_cyclotomic

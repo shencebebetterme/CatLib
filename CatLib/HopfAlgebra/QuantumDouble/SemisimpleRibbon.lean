@@ -7,7 +7,7 @@ module
 
 public import CatLib.HopfAlgebra.QuantumDouble.Ribbon
 public import CatLib.HopfAlgebra.LarsonRadfordInvolutive
-import Canon.Lemmas.Hopf.Integral
+import CatLib.HopfAlgebra.Integral.Laws
 
 /-! # The ribbon obstruction for a semisimple and cosemisimple algebra
 

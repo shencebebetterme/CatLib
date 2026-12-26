@@ -6,7 +6,7 @@ Created: 2026-12-26 17:00:41 +08:00
 module
 
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Coend
-public import Canon.CategoryTheory.Monad.CentralHopfMonad.Centralizer
+public import CatLib.TensorCategory.Center.Monad.Centralizer
 
 /-! # The central coend in either bracketing
 

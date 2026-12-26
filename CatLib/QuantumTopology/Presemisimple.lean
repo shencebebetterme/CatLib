@@ -10,7 +10,7 @@ public import CatLib.TwoCategory.ObjectEquivalence
 public import CatLib.TwoCategory.Prefusion
 public import CatLib.TwoCategory.SimpleInclusion
 public import CatLib.TwoCategory.SummandInclusion
-public import Canon.Lemmas.Bicategory.Presemisimple.SimpleIdentity
+public import CatLib.CategoryTheory.Bicategory.Presemisimple.SimpleIdentity
 
 /-! # From decompositions to Douglas–Reutter presemisimplicity
 

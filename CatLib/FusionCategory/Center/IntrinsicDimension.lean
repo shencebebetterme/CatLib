@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Center.Fusion
 import CatLib.QuantumTopology.GlobalDimension
-import Canon.TensorCat.DrinfeldCenterDim.Proofs
+import CatLib.TensorCategory.DrinfeldCenterDim.Theorems
 
 /-! # The intrinsic dimension of a fusion center (R510, EGNO 9.3.4)
 
@@ -25,14 +25,14 @@ set_option maxHeartbeats 550000
 
 variable (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* C] [FusionCategory k C]
 
-private theorem centerDim [P : Preadditive (TensorCat.DrinfeldCenter C)]
-    [L : Linear k (TensorCat.DrinfeldCenter C)] [R : RightRigidCategory (TensorCat.DrinfeldCenter C)]
-    (h : TensorCat.DrinfeldCenter.IsInherited k C) (hZ : TensorCat.IsFusion k (TensorCat.DrinfeldCenter C)) :
-    TensorCat.globalDim k (TensorCat.DrinfeldCenter C) = TensorCat.globalDim k C ^ 2 := by
-  obtain rfl : P = TensorCat.DrinfeldCenter.instPreadditive := h.preadditive_eq
-  obtain rfl : L = TensorCat.DrinfeldCenter.instLinear k := h.linear_eq
-  let := QuantumTopology.isFusion k C
-  exact TensorCat.globalDim_drinfeldCenter_of_isFusion k C
+private theorem centerDim [P : Preadditive (CatLib.TensorCategory.DrinfeldCenter C)]
+    [L : Linear k (CatLib.TensorCategory.DrinfeldCenter C)] [R : RightRigidCategory (CatLib.TensorCategory.DrinfeldCenter C)]
+    (h : CatLib.TensorCategory.DrinfeldCenter.IsInherited k C) (hZ : CatLib.AdmitsFusion k (CatLib.TensorCategory.DrinfeldCenter C)) :
+    CatLib.TensorCategory.globalDim k (CatLib.TensorCategory.DrinfeldCenter C) = CatLib.TensorCategory.globalDim k C ^ 2 := by
+  obtain rfl : P = CatLib.TensorCategory.DrinfeldCenter.instPreadditive := h.preadditive_eq
+  obtain rfl : L = CatLib.TensorCategory.DrinfeldCenter.instLinear k := h.linear_eq
+  let := AdmitsFusion.ofExisting k C
+  exact CatLib.TensorCategory.globalDim_drinfeldCenter_of_isFusion k C
 
 /-- In any characteristic, a fusion center has dimension equal to the
 square of the intrinsic dimension of its underlying fusion category. -/
@@ -45,7 +45,7 @@ theorem FusionCategory.intrinsicDim_center_of_isFusion [IsFusionCategory k (Cent
     (inferInstanceAs (Linear k (Center C))) (centerRigid (C := C)).toRightRigidCategory
     ?_ ?_
   · exact ⟨fun f g => rfl, fun r f => rfl⟩
-  · exact QuantumTopology.isFusion k (Center C)
+  · exact AdmitsFusion.ofExisting k (Center C)
 
 theorem FusionCategory.intrinsicDim_center_of_ne_zero (h : intrinsicDim k C ≠ 0) :
     letI := fusionCategory_center_of_intrinsicDim_ne_zero k C h

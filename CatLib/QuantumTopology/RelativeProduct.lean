@@ -8,8 +8,8 @@ module
 public import CatLib.QuantumTopology.Marked
 public import CatLib.QuantumTopology.FPDimension
 public import CatLib.FusionCategory.Witt.ThreeFactors
-public import Canon.Lemmas.ModularExtension.Relative.Product
-import Canon.Lemmas.ModularExtension.Relative.ProductExists
+public import CatLib.FusionCategory.ModularExtension.Relative.Product
+import CatLib.FusionCategory.ModularExtension.Relative.ProductExists
 import CatLib.FusionCategory.Center.FPDimension
 
 /-! # Relative products over super vector spaces and addition in the Witt group
@@ -31,21 +31,21 @@ set_option synthInstance.maxHeartbeats 120000
 variable {B : SuperWitt.Model ℂ}
 
 theorem fusionOver (B : SuperWitt.Model ℂ) : IsBraidedFusionOver ℂ B.base.F := by
-  refine ⟨isFusion ℂ (SVec ℂ), isFusion ℂ B.C, B.base.additive, B.base.linear,
+  refine ⟨AdmitsFusion.ofExisting ℂ (SVec ℂ), AdmitsFusion.ofExisting ℂ B.C, B.base.additive, B.base.linear,
     B.base.ff.full, B.base.ff.faithful, ?_⟩
   exact funext fun X => propext ((B.base.transparent X).trans (mugerCenter_iff X).symm)
 
 /-- A central embedding stays fully faithful before forgetting the half-braidings. -/
 private def embedding {M : Type 1} [Category.{0} M] [Preadditive M] [Linear ℂ M]
     [MonoidalCategory M] [BraidedCategory M] {F : Type 1} [Category.{0} F]
-    [FusionCategory ℂ F] (a : M ⥤ TensorCat.DrinfeldCenter F) [a.Braided]
-    (h : TensorCat.IsCentralEmbedding a) : LinearBraidedEmbedding ℂ M (center ℂ F).C := by
+    [FusionCategory ℂ F] (a : M ⥤ CatLib.TensorCategory.DrinfeldCenter F) [a.Braided]
+    (h : CatLib.TensorCategory.IsCentralEmbedding a) : LinearBraidedEmbedding ℂ M (center ℂ F).C := by
   have := h.full
   have := h.faithful
   have := h.additive
   have := h.linear
-  let U := TensorCat.DrinfeldCenter.forget F
-  have : (TensorCat.DrinfeldCenter.forget F).Faithful :=
+  let U := CatLib.TensorCategory.DrinfeldCenter.forget F
+  have : (CatLib.TensorCategory.DrinfeldCenter.forget F).Faithful :=
     inferInstanceAs (Center.forget F).Faithful
   exact {
     F := a
@@ -55,17 +55,17 @@ private def embedding {M : Type 1} [Category.{0} M] [Preadditive M] [Linear ℂ 
       (congrArg U.map (a.map_smul x f))⟩
     braided := inferInstanceAs a.Braided
     ff := Functor.FullyFaithful.ofCompFaithful
-      (Functor.FullyFaithful.ofFullyFaithful (a ⋙ TensorCat.DrinfeldCenter.forget F)) }
+      (Functor.FullyFaithful.ofFullyFaithful (a ⋙ CatLib.TensorCategory.DrinfeldCenter.forget F)) }
 
 variable (M : Extension B) (N : Extension (SuperWitt.sVec ℂ)) (Z : Extension B)
 
 /-- The gluing condition for the actual marked embeddings. -/
 abbrev RelativeProduct : Prop :=
-  FurtherTheorems.IsRelativeProduct B.base.F (𝟭 (SVec ℂ)) M.i.F N.i.F Z.i.F
+  CatLib.FusionCategory.IsRelativeProduct B.base.F (𝟭 (SVec ℂ)) M.i.F N.i.F Z.i.F
     (B.base.F ⋙ Z.i.F)
 
 theorem exists_relativeProduct : ∃ Z : Extension B, RelativeProduct M N Z := by
-  obtain ⟨U, hu⟩ := FurtherTheorems.exists_isRelativeProduct (fusionOver B)
+  obtain ⟨U, hu⟩ := CatLib.FusionCategory.exists_isRelativeProduct (fusionOver B)
     (minimalExtension M) (minimalExtension N)
   obtain ⟨Z, rfl⟩ := minimalExtension_surjective B U
   exact ⟨Z, hu⟩
@@ -75,31 +75,31 @@ Both the ambient category and the comparison of markings may change. -/
 theorem RelativeProduct.of_over {M : Extension B} {N : Extension (SuperWitt.sVec ℂ)}
     {U Z : Extension B} (h : RelativeProduct M N U) (e : U.i.Over Z.i) :
     RelativeProduct M N Z := by
-  let := isFusion ℂ (SVec ℂ)
+  let := AdmitsFusion.ofExisting ℂ (SVec ℂ)
   have := B.base.ff.full
   have := B.base.ff.faithful
-  let := isFusion ℂ M.X.C
-  let := isFusion ℂ N.X.C
+  let := AdmitsFusion.ofExisting ℂ M.X.C
+  let := AdmitsFusion.ofExisting ℂ N.X.C
   have := M.i.ff.full
   have := M.i.ff.faithful
   have := N.i.ff.full
   have := N.i.ff.faithful
   obtain ⟨P, _, _, _, _, _, _, _, _, _, _, _, _, T, _, _, _, hd, he⟩ :=
     h.exists_isEquivalentExtension_glue
-  exact FurtherTheorems.isRelativeProduct_of_isEquivalentExtension_glue (fusionOver B)
+  exact CatLib.FusionCategory.isRelativeProduct_of_isEquivalentExtension_glue (fusionOver B)
     (minimalExtension M).isMinimalExtension (minimalExtension N).isMinimalExtension
     T hd (he.trans ((equivalentExtension_iff U.i Z.i).mpr e))
 
 theorem relativeProduct_witt (h : RelativeProduct M N Z) :
     classOf M.X + classOf N.X = classOf Z.X := by
-  let := isFusion ℂ B.C
-  let := isFusion ℂ (SVec ℂ)
+  let := AdmitsFusion.ofExisting ℂ B.C
+  let := AdmitsFusion.ofExisting ℂ (SVec ℂ)
   have := B.base.ff.full
   have := B.base.ff.faithful
   obtain ⟨F, cat, pre, lin, mon, mp, ml, hf, a, ba, b, bb, z, bz, t⟩ :=
     h.exists_isCentralTriple
-  obtain ⟨r⟩ := TensorCat.IsMultitensor.rigid (k := ℂ) (C := F)
-  let := fusion ℂ F
+  obtain ⟨r⟩ := CatLib.AdmitsMultitensor.hasDuals (k := ℂ) (C := F)
+  let := AdmitsFusion.withDuals ℂ F
   let i := embedding a t.isCentralEmbedding_left
   let j := embedding b t.isCentralEmbedding_right
   let l : LinearBraidedEmbedding ℂ Z.X.reverse.C (center ℂ F).C :=

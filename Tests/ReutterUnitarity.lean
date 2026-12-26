@@ -136,7 +136,7 @@ open CatLib CatLib.Unitary
 #print axioms Modules.replace_equivalence
 #print axioms QuantumTopology.moduleTransformation_iff
 #print axioms MultiplierGauge.exists_unitary_gauge_iff
-#print axioms QuantumTopology.GradedTwist.exists_unitary_replacement_iff
+#print axioms QuantumTopology.GradedTwist.unitarizable_iff
 #print axioms QuantumTopology.GradedTwist.lattice_obstruction
 
 section

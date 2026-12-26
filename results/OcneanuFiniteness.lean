@@ -6,6 +6,7 @@ Created: 2026-12-11 12:38:35 +08:00
 module
 
 public import CatLib.FusionCategory.Finiteness.Categorifications
+public import CatLib.FusionCategory.Finiteness.MultifusionRealizations
 public import CatLib.FusionCategory.Finiteness.OpenGauge
 public import CatLib.FusionCategory.Finiteness.GrothendieckMaps
 public import CatLib.FusionCategory.Finiteness.Pivotal
@@ -75,3 +76,10 @@ open CatLib CatLib.FusionMultiplicity CatLib.FusionMultiplicity.Rules
 #check LinearAction.moduleEquivalenceOfModelIso
 #check SemisimpleModuleModel.finite_family
 #check SemisimpleModuleModel.finite_classes
+
+-- Marked and unmarked versions for arbitrary object and Hom universes.
+#check Categorification.exists_basis_bound
+#check Categorification.finite_multifusion_classes
+#check Categorification.finite_multifusion_categorifications
+#check Categorification.finite_based_multifusion_family
+#check Categorification.SemisimpleModel.finite_classes

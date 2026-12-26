@@ -85,7 +85,7 @@ theorem condensation_vacuum (i : SimpleClass X.C) (j : SimpleClass (LocalModules
     (Center.forget (RightModules A)).mapIso (w.simplePairs.2 i j) ≪≫
       whiskerRightIso ((inductionForgetIso A).app i.rep) j.rep.obj
   let d : (fusionDualClass ℂ i).rep ≅ (i.repᘁ : X.C) :=
-    @SimpleClass.repOfIso _ _ _ _ (simple_rightDual ℂ _)
+    fusionDualClassRepIso ℂ _
   change (Restriction.vacuum (C := RightModules A) Z : ℂ) =
     (Module.finrank ℂ ((fusionDualClass ℂ i).rep ⟶ j.rep.obj.A) : ℂ)
   rw [Restriction.vacuum_eq]

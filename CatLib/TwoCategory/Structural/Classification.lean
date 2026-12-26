@@ -7,8 +7,8 @@ module
 
 public import CatLib.TwoCategory.Structural.CenterDiagram
 public import CatLib.TensorCategory.Semisimple.Faithful
-public import Canon.HigherFusion.FusionTwo.Classification.WittClass
-import Canon.HigherFusion.FusionTwo.Classification.Proofs
+public import CatLib.TwoCategory.Classification.WittClass
+import CatLib.TwoCategory.Classification.Theorems
 
 /-! # The classification of marked multifusion 2-categories
 
@@ -21,7 +21,7 @@ equivalences, so the pullback is a homotopy pullback.
 @[expose] public section
 noncomputable section
 namespace CatLib.TwoCategory.Gray
-open CategoryTheory Bicategory HigherFusion
+open CategoryTheory Bicategory CatLib.TwoCategory
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 universe u
@@ -62,8 +62,8 @@ theorem classification (k : Type u) [Field k] [IsAlgClosed k] [CharZero k] :
   obtain ⟨B, W, kb, kw, v, w, Br, equivB, equivW, isClass, unique, compare⟩ :=
     (multifusionTwoCategory_classification_proved k).2.2
   refine ⟨{ B, W, v, w, Br, equivB, equivW, isClass, unique }, fun D => ?_⟩
-  let := QuantumTopology.isMultifusion k D.E
-  let := QuantumTopology.isMultifusion k D.F
+  let := AdmitsMultifusion.ofExisting k D.E
+  let := AdmitsMultifusion.ofExisting k D.F
   exact compare D.E D.F D.π D.faithful D.simple_dominant
 
 end WittModel

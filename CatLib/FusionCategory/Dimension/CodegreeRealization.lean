@@ -40,9 +40,10 @@ theorem FusionCategory.complexCodegree_isDNumber [FusionCategory k C] [Fintype (
       f.toRingHom ((multifusionBasis k C).basis i) = (multifusionBasis ℂ D).basis (g i) := by
     rw [multifusionBasis_apply, multifusionBasis_apply]
     exact eq i
-  have dual (i : SimpleClass C) : g (fusionDualClass k i) = fusionDualClass ℂ (g i) :=
-    BasedRingData.dual_embedding (multifusionBasis k C) (multifusionBasis ℂ D)
-      f.toRingHom g.toEmbedding onBasis i
+  have dual (i : SimpleClass C) : g (fusionDualClass k i) = fusionDualClass ℂ (g i) := by
+    simpa only [multifusionBasis_dual, Equiv.toEmbedding_apply] using
+      BasedRingData.dual_embedding (multifusionBasis k C) (multifusionBasis ℂ D)
+        f.toRingHom g.toEmbedding onBasis i
   have image (i : SimpleClass C) : σ (of (g i).rep) = ρ (of i.rep) := by
     rw [← eq]
     exact congrArg ρ (f.symm_apply_apply _)

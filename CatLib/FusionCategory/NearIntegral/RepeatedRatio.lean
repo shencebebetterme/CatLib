@@ -46,7 +46,7 @@ theorem ordinary_average : ∃ X : C, averageUnit = of X + of ρ.rep * of ρ.rep
     fusionFPDim ℂ X = (N : ℝ) := by
   have sd : fusionDualClass ℂ ρ = ρ := h.basedRing.selfDual
   let e : (ρ.repᘁ : C) ≅ ρ.rep :=
-    (@SimpleClass.repOfIso _ _ _ (ρ.repᘁ) (simple_rightDual ℂ ρ.rep)).symm ≪≫
+    (fusionDualClassRepIso ℂ ρ).symm ≪≫
       eqToIso (congrArg SimpleClass.rep sd)
   let T := univ.erase ρ
   let X := ⨁ fun i : T => i.val.rep ⊗ (i.val.repᘁ : C)

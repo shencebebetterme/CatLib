@@ -34,7 +34,7 @@ theorem square : Nonempty (J.rep ⊗ J.rep ≅ 𝟙_ (SU2 4)) := by
   have inv := tensorInvertible_of_fusionFPDim_sq ℂ J (by rw [dim,one_pow])
   let := (inv.pairing_isIso (J.repᘁ : SU2 4)).2
   let t : (fusionDualClass ℂ J).rep ≅ (J.repᘁ : SU2 4) :=
-    @SimpleClass.repOfIso _ _ _ _ (simple_rightDual ℂ J.rep)
+    fusionDualClassRepIso ℂ J
   let u : J.rep ≅ (J.repᘁ : SU2 4) :=
     eqToIso (congrArg SimpleClass.rep (label_dual 4 4).symm) ≪≫ t
   exact ⟨whiskerLeftIso J.rep u ≪≫ (asIso (η_ J.rep (J.repᘁ : SU2 4))).symm⟩

@@ -4,11 +4,12 @@ Authors: shence
 Created: 2026-12-26 12:31:38 +08:00
 -/
 module
+public import CatLib.TensorCategory.Functor.Equivalence.Laws
 
 public import CatLib.QuantumTopology.VecG
 public import CatLib.QuantumTopology.Ribbon
 public import CatLib.Models.GradedVec.Twist.DoubleData
-public import Canon.Lemmas.TensorCat.MignardSchauenburg.OrderFiftyFive
+public import CatLib.Modular.MignardSchauenburg.OrderFiftyFive
 
 /-! # Transport from the matrix center to the representations of the twisted double
 
@@ -21,7 +22,7 @@ braided equivalence, without identifying those duals.
 noncomputable section
 namespace CatLib.QuantumTopology.TwistedCenter
 open CategoryTheory FusionCenter TwistedGradedVec TwistedDouble
-open groupCohomology TensorCat.VecG
+open groupCohomology CatLib.TensorCategory.VecG
 open scoped Classical
 attribute [local instance] centerRigid fusionCategory_center FusionCategory.center
   braidedFusionCenter braidedFusionRep
@@ -30,11 +31,11 @@ set_option maxHeartbeats 1200000
 
 variable {G : Type} [Group G] [Fintype G] (ω : mulCocycles₃ G ℂˣ)
 
-local notation "Z" w => TensorCat.DrinfeldCenter (TensorCat.VecG ℂ w)
+local notation "Z" w => CatLib.TensorCategory.DrinfeldCenter (CatLib.TensorCategory.VecG ℂ w)
 
 local instance matrixFusion : BraidedFusionCategory ℂ (Z ω) := by
-  let : TensorCat.IsFusion ℂ (Z ω) := (isModularTensorCategory_centerTwist ω).1.1
-  let := fusion ℂ (Z ω)
+  let : CatLib.AdmitsFusion ℂ (Z ω) := (isModularTensorCategory_centerTwist ω).1.1
+  let := AdmitsFusion.withDuals ℂ (Z ω)
   exact BraidedFusionCategory.ofExisting ℂ _
 
 def matrixRibbon : RibbonStructure (Z ω) :=
@@ -60,22 +61,22 @@ variable {ω} {η : mulCocycles₃ G ℂˣ} (n : IsNormalizedAssociator ω.val)
   (m : IsNormalizedAssociator η.val)
 
 theorem rank :
-    Nat.card (SimpleClass (Rep (cocycle ω) n)) = TensorCat.rank (Z ω) := by
+    Nat.card (SimpleClass (Rep (cocycle ω) n)) = CatLib.simpleRank (Z ω) := by
   let F := (centerComparison (cocycle ω) n).symm.trans (comparison ω)
-  exact Nat.card_congr ((SimpleClass.equivOfEquivalence F.equiv).trans (labels _))
+  exact Nat.card_congr (SimpleClass.equivOfEquivalence F.equiv)
 
 include n m in
-theorem same (h : TensorCat.HaveSameModularData ℂ (centerTwist ℂ ω) (centerTwist ℂ η)) :
+theorem same (h : CatLib.TensorCategory.HaveSameModularData ℂ (centerTwist ℂ ω) (centerTwist ℂ η)) :
     Nonempty (LabelDataEquiv ω.val η.val) := by
   obtain ⟨e⟩ := sameData (matrixPositive ω) (matrixPositive η) (matrixModular η) h
   exact ⟨LabelDataEquiv.ofCenter (cocycle ω) n (cocycle η) m
     (((data ω).trans e).trans (data η).symm)⟩
 
-theorem inequivalent (h : ¬ TensorCat.IsBraidedEquivalent ℂ (Z ω) (Z η)) :
+theorem inequivalent (h : ¬ CatLib.TensorCategory.IsBraidedEquivalent ℂ (Z ω) (Z η)) :
     ¬ Nonempty (LinearBraidedEquivalence ℂ (Rep (cocycle ω) n) (Rep (cocycle η) m)) := by
   rintro ⟨E⟩
   let F := (comparison ω).symm.trans (centerComparison (cocycle ω) n)
   let H := (comparison η).symm.trans (centerComparison (cocycle η) m)
-  exact h ((braided_iff ℂ _ _).mpr ⟨(F.trans E).trans H.symm⟩)
+  exact h ((TensorCategory.isBraidedEquivalent_iff_nonempty ℂ _ _).mpr ⟨(F.trans E).trans H.symm⟩)
 
 end CatLib.QuantumTopology.TwistedCenter

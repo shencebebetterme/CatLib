@@ -5,13 +5,15 @@ Created: 2026-12-26 12:25:57 +08:00
 -/
 module
 
-public import CatLib.QuantumTopology.Fusion
+public import CatLib.TensorCategory.SimpleClassDuality
+public import CatLib.TensorCategory.Braided.Fusion
+public import CatLib.TensorCategory.UnitScalar
 public import CatLib.FusionCategory.Pointed.VertexReconstruction
 public import CatLib.GroupTheory.AssociatorNormalization
 public import CatLib.TensorCategory.Module.MoritaTensorEquivalence
-public import Canon.Lemmas.TensorCat.VecG.Simples
-public import Canon.Lemmas.TensorCat.VecG.Fusion
-public import Canon.Lemmas.TensorCat.VecG.CStarPositive
+public import CatLib.Models.GradedVec.Scalar.Simples
+public import CatLib.Models.GradedVec.Scalar.Fusion
+public import CatLib.Models.GradedVec.Scalar.CStarPositive
 
 /-! # A fixed-cocycle equivalence for the two models of graded vector spaces
 
@@ -24,7 +26,7 @@ vertices therefore supplies an equivalence for that very cocycle.
 @[expose] public section
 noncomputable section
 namespace CatLib.QuantumTopology
-open CategoryTheory MonoidalCategory TensorCat.VecG groupCohomology
+open CategoryTheory MonoidalCategory CatLib.TensorCategory.VecG groupCohomology
 open scoped Classical
 
 universe u
@@ -38,7 +40,7 @@ theorem normalized {ω : mulCocycles₃ G kˣ} (h : IsNormalizedMulCocycle₃ ω
   (cocycle ω).normalized_of_middle h.2
 
 variable (ω : mulCocycles₃ G kˣ)
-local notation "M" => TensorCat.VecG k ω
+local notation "M" => CatLib.TensorCategory.VecG k ω
 local notation "L" => single k ω
 
 def vertex (a b : G) {d : G} (p : a * b = d) : L d ≅ L a ⊗ L b :=
@@ -65,13 +67,13 @@ theorem vertex_assoc (a b c : G) :
 /-- The category of homogeneous matrices is split over its original
 field, by computing the single matrix entry of an endomorphism. -/
 theorem graded_split :
-    letI := TensorCat.VecG.isTensor (k := k) (ω := ω)
-    letI := TensorCat.VecG.isSemisimple ω
-    letI := semisimpleTensor k (M)
+    letI := CatLib.TensorCategory.VecG.isTensor (k := k) (ω := ω)
+    letI := CatLib.TensorCategory.VecG.isSemisimple ω
+    letI := AdmitsTensor.withDuals k (M)
     IsSplit k (M) := by
-  let := TensorCat.VecG.isTensor (k := k) (ω := ω)
-  let := TensorCat.VecG.isSemisimple ω
-  let := semisimpleTensor k (M)
+  let := CatLib.TensorCategory.VecG.isTensor (k := k) (ω := ω)
+  let := CatLib.TensorCategory.VecG.isSemisimple ω
+  let := AdmitsTensor.withDuals k (M)
   intro X hX
   obtain ⟨i,hi⟩ := exists_iso_single_of_simple (ω := ω) X
   apply bijective_algebraMap_end_of_iso (asIso (incl X i))
@@ -91,15 +93,15 @@ one-entry matrix object of that degree. -/
 theorem gradedEquivalence :
     ∃ E : TwistedGradedVec ω.val (cocycle ω) ≌ M, E.functor.Linear k ∧
       Nonempty E.functor.Monoidal ∧ ∀ a, Nonempty (E.functor.obj (GradedVec.line k a) ≅ L a) := by
-  let := TensorCat.VecG.isTensor (k := k) (ω := ω)
-  let := TensorCat.VecG.isSemisimple ω
-  let := semisimpleTensor k (M)
-  let e := (simpleClassEquiv k ω).trans (labels (M)).symm
+  let := CatLib.TensorCategory.VecG.isTensor (k := k) (ω := ω)
+  let := CatLib.TensorCategory.VecG.isSemisimple ω
+  let := AdmitsTensor.withDuals k (M)
+  let e := simpleClassEquiv k ω
   let i (a : G) : (e a).rep ≅ L a :=
-    SimpleClass.repOfIso _ ≪≫ (nonempty_out_simpleClassEquiv_iso k ω a).some
+    (nonempty_out_simpleClassEquiv_iso k ω a).some
   exact PointedFusionCategory.reconstructWithVerticesOfSplit (L) (vertex ω) (vertex_assoc ω)
-    (graded_split ω) (fun X => (semisimple_iff (M) X).mp
-      (TensorCat.IsSemisimple.isSemisimpleObject X)) (cocycle ω) e i (Iso.refl _)
+    (graded_split ω) (fun X => (hasSimpleBiproduct_iff X).mp
+      (CatLib.HasSimpleBiproducts.decompose X)) (cocycle ω) e i (Iso.refl _)
 
 /-- Lift the fixed-cocycle equivalence to the braided centers. -/
 def gradedCenterEquivalence :

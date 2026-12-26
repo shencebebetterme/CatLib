@@ -7,9 +7,9 @@ module
 
 public import CatLib.QuantumTopology.ComponentDimension
 public import CatLib.QuantumTopology.Surface
-public import Canon.DouglasReutter.Invariant
-public import Canon.DouglasReutter.SingularManifold
-import Canon.DouglasReutter.SingularManifold.Proofs
+public import CatLib.TwoCategory.StateSum.Pachner.Invariant
+public import CatLib.TwoCategory.StateSum.SingularManifold
+import CatLib.TwoCategory.StateSum.SingularManifold.Theorems
 
 /-! # The Douglas–Reutter invariant of oriented singular four-manifolds
 
@@ -22,7 +22,7 @@ PL homeomorphisms compare *arbitrary* skeletons of simple labels.
 @[expose] public section
 noncomputable section
 namespace CatLib.TwoCategory.Gray
-open CategoryTheory Bicategory SemistrictMonoidal TriangulationB
+open CategoryTheory Bicategory TensorActions TriangulationB
 open DouglasReutter (IsStateSum)
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance 2000] CategoryStruct.toQuiver Bicategory.toCategoryStruct
@@ -32,12 +32,12 @@ variable {B : Type*} [Bicategory B] [Strict B] [∀ X Y : B, Abelian (X ⟶ Y)]
 
 /-- A single skeleton suffices for every triangulation. -/
 theorem MonoidStructure.hasSkeleton (G : MonoidStructure B) :
-    Nonempty (DouglasReutter.Skeleton G.semistrict) :=
-  DouglasReutter.nonempty_skeleton_semistrictMonoidal G.semistrict
+    Nonempty (DouglasReutter.Skeleton G.actions) :=
+  DouglasReutter.nonempty_skeleton_semistrictMonoidal G.actions
 
 namespace IsPrefusion
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] [∀ X Y : B, Linear k (X ⟶ Y)]
-    (h : Gray.IsPrefusion k G) {P : G.semistrict.PlanarPivotal}
+    (h : Gray.IsPrefusion k G) {P : G.actions.PlanarPivotal}
     (S : Pivotal P) (hS : S.IsSpherical)
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {T : TriangulationB X} {U : TriangulationB Y}
@@ -64,12 +64,12 @@ theorem tetrahedra_bound (t : T.Simplex 3) :
   DouglasReutter.Locality.card_simplex_le_two hT o t
 
 /-- Evaluation with a prescribed set of simple representatives. -/
-def stateSumWith (Ω : DouglasReutter.Skeleton G.semistrict) : k :=
-  DouglasReutter.stateSum h.semistrict S hS (tetrahedra_bound hT o) Ω o
+def stateSumWith (Ω : DouglasReutter.Skeleton G.actions) : k :=
+  DouglasReutter.stateSum h.tensorActions S hS (tetrahedra_bound hT o) Ω o
 
 /-- Characterise the computed scalar, eliminating the existential side conditions. -/
-theorem isStateSum_iff (Ω : DouglasReutter.Skeleton G.semistrict) (z : k) :
-    IsStateSum h.semistrict S Ω o z ↔ z = h.stateSumWith S hS hT o Ω := by
+theorem isStateSum_iff (Ω : DouglasReutter.Skeleton G.actions) (z : k) :
+    IsStateSum h.tensorActions S Ω o z ↔ z = h.stateSumWith S hS hT o Ω := by
   constructor
   · rintro ⟨_, _, e⟩
     exact e
@@ -77,33 +77,33 @@ theorem isStateSum_iff (Ω : DouglasReutter.Skeleton G.semistrict) (z : k) :
 
 /-- The three bistellar moves and changes of vertex order preserve the scalar. -/
 theorem stateSumWith_bistellar (e : IsOrientedBistellarEquivalent o o')
-    (Ω Ω' : DouglasReutter.Skeleton G.semistrict) :
+    (Ω Ω' : DouglasReutter.Skeleton G.actions) :
     h.stateSumWith S hS hT o Ω = h.stateSumWith S hS hU o' Ω' := by
   obtain ⟨z, a, b⟩ :=
     (DouglasReutter.exists_isStateSum_of_isOrientedBistellarEquivalent_proved
-      S h.semistrict hS).2 T U hT hU o o' e Ω Ω'
+      S h.tensorActions hS).2 T U hT hU o o' e Ω Ω'
   exact ((h.isStateSum_iff S hS hT o Ω z).mp a).symm.trans
     ((h.isStateSum_iff S hS hU o' Ω' z).mp b)
 
 /-- The representatives may vary even on a fixed triangulation. -/
-theorem stateSumWith_independent (Ω Ω' : DouglasReutter.Skeleton G.semistrict) :
+theorem stateSumWith_independent (Ω Ω' : DouglasReutter.Skeleton G.actions) :
     h.stateSumWith S hS hT o Ω = h.stateSumWith S hS hT o Ω' :=
   h.stateSumWith_bistellar S hS hT hT o o .refl Ω Ω'
 
 /-- Independence of the triangulation and the choice of simple representatives. -/
 theorem stateSumWith_pl (e : IsOrientedPLHomeomorphic o o')
-    (Ω Ω' : DouglasReutter.Skeleton G.semistrict) :
+    (Ω Ω' : DouglasReutter.Skeleton G.actions) :
     h.stateSumWith S hS hT o Ω = h.stateSumWith S hS hU o' Ω' := by
   obtain ⟨z, a, b⟩ :=
     (DouglasReutter.exists_isStateSum_of_isOrientedPLHomeomorphic_proved
-      S h.semistrict hS).2.2 T U hT hU o o' e Ω Ω'
+      S h.tensorActions hS).2.2 T U hT hU o o' e Ω Ω'
   exact ((h.isStateSum_iff S hS hT o Ω z).mp a).symm.trans
     ((h.isStateSum_iff S hS hU o' Ω' z).mp b)
 
 /-- The four-manifold invariant, with no choice of labels in its arguments. -/
 def stateSum : k := h.stateSumWith S hS hT o G.hasSkeleton.some
 
-theorem stateSum_eq (Ω : DouglasReutter.Skeleton G.semistrict) :
+theorem stateSum_eq (Ω : DouglasReutter.Skeleton G.actions) :
     h.stateSum S hS hT o = h.stateSumWith S hS hT o Ω :=
   h.stateSumWith_independent S hS hT o _ _
 
@@ -114,32 +114,32 @@ theorem stateSum_pl (e : IsOrientedPLHomeomorphic o o') :
 include hS hT in
 /-- One and only one number satisfies the state sum condition for every skeleton. -/
 theorem existsUnique_stateSum :
-    ∃! z : k, ∀ Ω, IsStateSum h.semistrict S Ω o z := by
+    ∃! z : k, ∀ Ω, IsStateSum h.tensorActions S Ω o z := by
   refine ⟨h.stateSum S hS hT o, fun Ω => (h.isStateSum_iff S hS hT o Ω _).mpr
     (h.stateSum_eq S hS hT o Ω), fun z hz => ?_⟩
   exact (h.isStateSum_iff S hS hT o G.hasSkeleton.some z).mp (hz _)
 
 omit [IsAlgClosed k] [CharZero k] in
 include h in
-theorem finite_states (Ω : DouglasReutter.Skeleton G.semistrict) :
-    Finite {Γ : DouglasReutter.State G.semistrict T.complex.toPreAbstractSimplicialComplex //
+theorem finite_states (Ω : DouglasReutter.Skeleton G.actions) :
+    Finite {Γ : DouglasReutter.State G.actions T.complex.toPreAbstractSimplicialComplex //
       Γ.IsIn Ω} :=
-  DouglasReutter.finite_isIn h.semistrict Ω
+  DouglasReutter.finite_isIn h.tensorActions Ω
 
 /-- Any basis in each positive associator space and any dual family in the
 negative space evaluate the same invariant, for any choice of labels. -/
-theorem stateSum_dual_basis (Ω : DouglasReutter.Skeleton G.semistrict)
-    (e : ∀ (Γ : DouglasReutter.State G.semistrict T.complex.toPreAbstractSimplicialComplex)
+theorem stateSum_dual_basis (Ω : DouglasReutter.Skeleton G.actions)
+    (e : ∀ (Γ : DouglasReutter.State G.actions T.complex.toPreAbstractSimplicialComplex)
       (κ : T.complex.toPreAbstractSimplicialComplex.OrdTetrahedron),
       Module.Basis (Fin (Module.finrank k (Γ.AssocSpace true κ))) k (Γ.AssocSpace true κ))
-    (d : ∀ (Γ : DouglasReutter.State G.semistrict T.complex.toPreAbstractSimplicialComplex)
+    (d : ∀ (Γ : DouglasReutter.State G.actions T.complex.toPreAbstractSimplicialComplex)
       (κ : T.complex.toPreAbstractSimplicialComplex.OrdTetrahedron),
       Fin (Module.finrank k (Γ.AssocSpace true κ)) → Γ.AssocSpace false κ)
-    (hd : ∀ (Γ : DouglasReutter.State G.semistrict T.complex.toPreAbstractSimplicialComplex)
-      κ i j, Γ.pairing h.semistrict S κ (d Γ κ i) (e Γ κ j) = if i = j then 1 else 0) :
-    DouglasReutter.stateSumWith h.semistrict S Ω o e d = h.stateSum S hS hT o := by
+    (hd : ∀ (Γ : DouglasReutter.State G.actions T.complex.toPreAbstractSimplicialComplex)
+      κ i j, Γ.pairing h.tensorActions S κ (d Γ κ i) (e Γ κ j) = if i = j then 1 else 0) :
+    DouglasReutter.stateSumWith h.tensorActions S Ω o e d = h.stateSum S hS hT o := by
   rw [h.stateSum_eq S hS hT o Ω]
-  exact DouglasReutter.stateSumWith_eq_stateSum h.semistrict S hS
+  exact DouglasReutter.stateSumWith_eq_stateSum h.tensorActions S hS
     (tetrahedra_bound hT o) Ω o e d hd
 
 open StateSum.Surface in

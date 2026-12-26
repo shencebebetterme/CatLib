@@ -65,7 +65,7 @@ theorem block_count (i : I) (hi : i ≠ ρ) :
       fusionMultiplicity ℂ i.rep ρ.rep ρ.rep := by
   have sd : fusionDualClass ℂ ρ = ρ := h.basedRing.selfDual
   let e : (ρ.repᘁ : C) ≅ ρ.rep :=
-    (@SimpleClass.repOfIso _ _ _ (ρ.repᘁ) (simple_rightDual ℂ ρ.rep)).symm ≪≫
+    (fusionDualClassRepIso ℂ ρ).symm ≪≫
       eqToIso (congrArg SimpleClass.rep sd)
   rw [(Linear.homCongr ℂ (Iso.refl i.rep) (tensorIso (ρ_ ρ.rep) e)).finrank_eq]
   exact_mod_cast (h.square_multiplicity hi).trans (h.fusion_natural hi)

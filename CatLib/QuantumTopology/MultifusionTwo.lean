@@ -8,7 +8,7 @@ module
 public import CatLib.QuantumTopology.FiniteTwo
 public import CatLib.QuantumTopology.LinearGray
 public import CatLib.TwoCategory.Gray.LoopInterchange
-public import Canon.HigherFusion.FusionTwo.Classification.Multifusion
+public import CatLib.TwoCategory.Classification.Multifusion
 
 /-! # The classification model of a CatLib multifusion 2-category
 
@@ -32,7 +32,7 @@ theorem TensorLinear.loop_braiding [LocallyFiniteSemisimple k B] (h : TensorLine
     (f g : G.unit ⟶ G.unit) :
     (h.grayCat.endUnitBraided 0).braiding f g = G.braided.braiding f g := by
   apply Iso.ext
-  exact eq_of_heq (((h.grayCat.grayMonoid 0).endUnitBraiding_inv g f).trans
+  exact eq_of_heq (((h.grayCat.tensorActions 0).endUnitBraiding_inv g f).trans
     (G.braiding_heq f g).symm)
 
 theorem TensorLinear.endUnitBraided [LocallyFiniteSemisimple k B] (h : TensorLinear k G) :
@@ -49,7 +49,7 @@ theorem TensorLinear.endUnitBraided [LocallyFiniteSemisimple k B] (h : TensorLin
 namespace IsMultifusion
 
 /-- The single-object presentation used by the classification theorem. -/
-abbrev grayCat (h : IsMultifusion k G) : HigherFusion.LinearGrayCat.{w,u} k (Fin 1) :=
+abbrev grayCat (h : IsMultifusion k G) : CatLib.TwoCategory.LinearGrayCat.{w,u} k (Fin 1) :=
   letI := h.finite
   h.linear.grayCat
 

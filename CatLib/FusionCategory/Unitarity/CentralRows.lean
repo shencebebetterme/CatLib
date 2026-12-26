@@ -55,7 +55,9 @@ theorem functionalAction_adjoint {Z : Center C} (h : IsUnitaryCenter Z) (i : I)
   let X := (Q.indices i).rep
   let := simple_rightDual ℂ X
   let e : (Q.indices (B.dual i)).rep ≅ (Xᘁ : C) := by
-    rw [Q.indices_dualClass ℂ]; exact SimpleClass.repOfIso _
+    let := AdmitsMultitensor.ofExisting ℂ C
+    rw [Q.indices_dualClass ℂ, SimpleClass.dual_eq_fusionDualClass]
+    exact fusionDualClassRepIso ℂ _
   have dim : pivotalDimension ℂ p (Xᘁ : C) = (fusionFPDim ℂ X : ℂ) := by
     rw [← CharacterProjector.pivotalCharacter_of, ← GrothendieckRing.of_iso e,
       CharacterProjector.pivotalCharacter_of,hp,fusionFPDim_iso ℂ e]

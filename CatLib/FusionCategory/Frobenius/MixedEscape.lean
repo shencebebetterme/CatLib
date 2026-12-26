@@ -75,8 +75,7 @@ theorem deep_multiplicity (p : PivotalStructure C) (hs : p.IsSpherical)
       ∃ j ∉ piece C (n+1) x, (B).Occurs z x j := by
   obtain ⟨V,_,l,h⟩ := cross_of_failure s x gen sd two fail
   have dx : δ x = x := by
-    let := simple_rightDual ℂ x.rep
-    simpa only [fusionDualClass,SimpleClass.of_rep] using SimpleClass.of_eq_iff.mpr ⟨sd.symm⟩
+    exact SimpleClass.eq_of_iso (fusionDualClassRepIso ℂ x ≪≫ sd.symm)
   obtain ⟨z,zo,hit,_,esc⟩ := h.deep_mixing dx pair deep
   refine ⟨z,zo,?_,esc⟩
   have ne : x ≠ y := by

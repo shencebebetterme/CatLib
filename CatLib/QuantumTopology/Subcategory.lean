@@ -11,10 +11,10 @@ public import CatLib.QuantumTopology.Braided
 public import CatLib.FusionCategory.Dimension.IntrinsicNonzero
 import CatLib.QuantumTopology.GlobalDimension
 public import CatLib.QuantumTopology.RibbonMatrix
-public import Canon.TensorCat.Subcategory
-public import Canon.TensorCat.ModularSubcategory
-public import Canon.TensorCat.Nondegenerate
-import Canon.Lemmas.TensorCat.DoubleCentralizerBraided
+public import CatLib.FusionCategory.Subcategory
+public import CatLib.TensorCategory.ModularSubcategory
+public import CatLib.TensorCategory.Nondegenerate
+import CatLib.TensorCategory.DoubleCentralizerBraided
 
 /-! # Full fusion subcategories and their restricted twists -/
 
@@ -31,22 +31,22 @@ variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Braide
 dimension be nonzero. No ribbon structure is required. -/
 theorem nondegenerate_iff_of_ne_zero (k : Type*) [Field k] [IsAlgClosed k]
     (C : Type*) [Category* C] [BraidedFusionCategory k C] (h : FusionCategory.intrinsicDim k C ≠ 0) :
-    TensorCat.IsNondegenerate k C ↔ IsMugerNondegenerate C := by
-  let := isFusion k C
+    CatLib.TensorCategory.IsNondegenerate k C ↔ IsMugerNondegenerate C := by
+  let := AdmitsFusion.ofExisting k C
   rw [← globalDim] at h
-  exact (TensorCat.isNondegenerate_iff_hasTrivialMugerCenter_of_ne_zero k h).trans trivialMuger_iff
+  exact (CatLib.TensorCategory.isNondegenerate_iff_hasTrivialMugerCenter_of_ne_zero k h).trans trivialMuger_iff
 
 theorem nondegenerate_iff (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
     (C : Type*) [Category* C] [BraidedFusionCategory k C] :
-    TensorCat.IsNondegenerate k C ↔ IsMugerNondegenerate C :=
+    CatLib.TensorCategory.IsNondegenerate k C ↔ IsMugerNondegenerate C :=
   nondegenerate_iff_of_ne_zero k C (FusionCategory.intrinsicDim_ne_zero k C)
 
 variable [Fintype (SimpleClass C)] (S : ClosedSimpleClasses k C)
 
 theorem fusionSubcategory :
-    letI := isFusion k C
-    TensorCat.IsFusionSubcategory k S.property := by
-  let := isFusion k C
+    letI := AdmitsFusion.ofExisting k C
+    CatLib.TensorCategory.IsFusionSubcategory k S.property := by
+  let := AdmitsFusion.ofExisting k C
   refine { (inferInstance : S.property.IsMonoidal) with
     of_retract := fun e h => S.property.prop_of_mono e.i h
     prop_biprod := ?_ }
@@ -55,11 +55,11 @@ theorem fusionSubcategory :
     (S.property.prop_prod X Y hx hy)
 
 omit [Fintype (SimpleClass C)] in
-theorem centralizer_eq : S.centralizer.property = TensorCat.centralizer S.property :=
+theorem centralizer_eq : S.centralizer.property = CatLib.TensorCategory.centralizer S.property :=
   centralizerClasses_property k S.property
 
 theorem restrictTwist (r : RibbonStructure C) :
-    TensorCat.restrictTwist S.property r.θ = (S.restrictRibbon r).θ := rfl
+    CatLib.TensorCategory.restrictTwist S.property r.θ = (S.restrictRibbon r).θ := rfl
 
 private theorem pairing_eq {D : Type*} [Category* D] [MonoidalCategory D] {X Y : D}
     {p q : ExactPairing X Y} (h : p.coevaluation' = q.coevaluation')
@@ -82,9 +82,9 @@ theorem rightRigid_eq (h : ∀ X : C, S.property X → S.property Xᘁ) :
   · exact ObjectProperty.hom_ext _ (S.evaluation_hom X).symm
 
 theorem modularSubcategory_iff (r : RibbonStructure C) :
-    TensorCat.IsModularSubcategory k r.θ S.property ↔ (S.restrictRibbon r).IsModular k := by
+    CatLib.TensorCategory.IsModularSubcategory k r.θ S.property ↔ (S.restrictRibbon r).IsModular k := by
   let := BraidedFusionCategory.ofExisting k S.Category
-  let := isFusion k C
+  let := AdmitsFusion.ofExisting k C
   rw [← modularCriterion]
   constructor
   · rintro ⟨_, _, _, d, h⟩

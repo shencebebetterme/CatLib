@@ -8,10 +8,10 @@ module
 public import CatLib.HopfAlgebra.Exponent.Drinfeld
 public import CatLib.HopfAlgebra.LarsonRadfordInvolutive
 public import CatLib.QuantumTopology.RMatrix
-public import Canon.RingTheory.HopfAlgebra.SweedlerPower
-import Canon.RingTheory.HopfAlgebra.SweedlerPower.Proofs.CubeBound
-import Canon.RingTheory.HopfAlgebra.SweedlerPower.Proofs.Triangular
-import Canon.RingTheory.HopfAlgebra.FrobeniusSchur.Proofs.Cauchy
+public import CatLib.HopfAlgebra.SweedlerPower
+import CatLib.HopfAlgebra.SweedlerPower.CubeBound
+import CatLib.HopfAlgebra.SweedlerPower.Triangular
+import CatLib.HopfAlgebra.FrobeniusSchur.Cauchy
 
 /-! # Convolution period and the order of the Drinfeld element
 

@@ -6,11 +6,12 @@ Created: 2026-12-26 15:42:51 +08:00
 module
 
 public import CatLib.TwoCategory.Structural.CentralLoops
-public import CatLib.QuantumTopology.Fusion
+public import CatLib.TensorCategory.SimpleClassDuality
+public import CatLib.TensorCategory.Braided.Fusion
+public import CatLib.TensorCategory.UnitScalar
 public import CatLib.CategoryTheory.Semisimple.Dominance
-public import Canon.HigherFusion.FusionTwo.Classification.Spec
-public import Canon.TensorCat.Dominant
-import Canon.HigherFusion.FusionTwo.Classification.Proofs
+public import CatLib.TwoCategory.Classification.Spec
+import CatLib.TwoCategory.Classification.Theorems
 
 /-! # Centre diagrams for multifusion 2-categories
 
@@ -22,7 +23,7 @@ On super fibre functors the variance reverses.
 @[expose] public section
 noncomputable section
 namespace CatLib.TwoCategory.Gray
-open CategoryTheory Bicategory HigherFusion
+open CategoryTheory Bicategory CatLib.TwoCategory
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 160000
@@ -51,7 +52,7 @@ attribute [instance] catE mulE symE catF mulF symF braided additive linear faith
 
 variable {k : Type u} [Field k] (D : CenterDiagram k)
 
-theorem simple_dominant : TensorCat.IsDominant D.π :=
+theorem simple_dominant : DominantBySimpleSubobjects D.π :=
   (isDominant_iff_simples D.π (IsMultifusionCategory.semisimple (k := k))).mp D.dominant
 
 /-- The classifying space of 2-categories with both centres marked and with
@@ -136,10 +137,10 @@ theorem exists_marking (h : IsMultifusion k G) :
   obtain ⟨E, cE, pE, lE, mE, sE, F, cF, pF, lF, mF, sF, π, bp, ap, lp, J,
       e, f, faithful, dominant, ⟨q⟩⟩ :=
     ((multifusionTwoCategory_classification_proved k).1 h.grayCat h.multifusion).2
-  obtain ⟨rE⟩ := TensorCat.IsMultitensor.rigid (k := k) (C := E)
-  obtain ⟨rF⟩ := TensorCat.IsMultitensor.rigid (k := k) (C := F)
-  let := QuantumTopology.multifusion k E
-  let := QuantumTopology.multifusion k F
+  obtain ⟨rE⟩ := CatLib.AdmitsMultitensor.hasDuals (k := k) (C := E)
+  obtain ⟨rF⟩ := CatLib.AdmitsMultitensor.hasDuals (k := k) (C := F)
+  let := AdmitsMultifusion.withDuals k E
+  let := AdmitsMultifusion.withDuals k F
   have d : CatLib.IsDominant π :=
     (isDominant_iff_simples π (IsMultifusionCategory.semisimple (k := k))).mpr dominant
   exact ⟨{ E, F, π, faithful, dominant := d }, ⟨⟨J, q⟩⟩⟩
@@ -148,8 +149,8 @@ theorem exists_marking (h : IsMultifusion k G) :
 along the diagram. Restriction reflects equality of morphisms. -/
 theorem Marking.restriction (m : h.Marking D) :
     D.restriction.EssSurj ∧ D.restriction.Faithful := by
-  let := QuantumTopology.isMultifusion k D.E
-  let := QuantumTopology.isMultifusion k D.F
+  let := AdmitsMultifusion.ofExisting k D.E
+  let := AdmitsMultifusion.ofExisting k D.F
   exact (multifusionTwoCategory_classification_proved k).2.1 D.E D.F D.π
     ⟨m.point.1, ⟨m.point.2⟩⟩
 

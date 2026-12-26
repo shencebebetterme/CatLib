@@ -8,7 +8,7 @@ module
 public import CatLib.QuantumTopology.GaussSums
 public import CatLib.Modular.IntegerGaussSumOver
 public import CatLib.Modular.ProjectiveCongruenceOver
-public import Canon.Lemmas.TensorCat.DeligneGaussSum.Additional
+public import CatLib.TensorCategory.DeligneGaussSum.Properties
 
 /-! # Ribbon dimensions and twists in a Deligne product (R569)
 
@@ -30,7 +30,7 @@ variable {k : Type*} [Field k] [IsAlgClosed k]
     [FusionCategory k C] [BraidedCategory C] [FusionCategory k D] [BraidedCategory D] [FusionCategory k E] [BraidedCategory E]
     [Fintype (SimpleClass C)] [Fintype (SimpleClass D)] [Fintype (SimpleClass E)]
     {T : C × D ⥤ E} [T.Monoidal] (r : RibbonStructure C) (s : RibbonStructure D)
-    (t : RibbonStructure E) (hp : TensorCat.IsDeligneProduct k T) (hb : TensorCat.IsProdBraided T)
+    (t : RibbonStructure E) (hp : CatLib.TensorCategory.IsDeligneProduct k T) (hb : CatLib.TensorCategory.IsProdBraided T)
     (ht : ∀ X Y, t.θ.hom.app (T.obj (X,Y)) = T.map (r.θ.hom.app X ×ₘ s.θ.hom.app Y))
 
 private theorem zeroCount {A : Type*} [Fintype A] (f : A → ℕ) :
@@ -49,15 +49,12 @@ theorem sumDeligne {M : Type*} [AddCommMonoid M] (f : k → k → M) :
   let := BraidedFusionCategory.ofExisting k C
   let := BraidedFusionCategory.ofExisting k D
   let := BraidedFusionCategory.ofExisting k E
-  let := isFusion k C
-  let := isFusion k D
-  let := Fintype.ofEquiv _ (labels C)
-  let := Fintype.ofEquiv _ (labels D)
-  let := Fintype.ofEquiv _ (labels E)
-  have a := TensorCat.finsum_twistScalar_ribbonScalarDim_eq_sum_of_isDeligneProduct
+  let := AdmitsFusion.ofExisting k C
+  let := AdmitsFusion.ofExisting k D
+  have a := CatLib.TensorCategory.finsum_twistScalar_ribbonScalarDim_eq_sum_of_isDeligneProduct
     (θ := r.θ) (θ' := s.θ) (θE := t.θ) hp hb ht f
-  rw [finsum_eq_sum_of_fintype, ← Equiv.sum_comp (labels E), ← Equiv.sum_comp (labels C)] at a
-  simp_rw [← Equiv.sum_comp (labels D), twist, dimension] at a
+  rw [finsum_eq_sum_of_fintype] at a
+  simp_rw [twist, dimension] at a
   exact a
 
 /-- All signed higher Gauss sums multiply. -/

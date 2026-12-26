@@ -6,8 +6,8 @@ Created: 2026-12-26 17:14:56 +08:00
 module
 
 public import CatLib.QuantumTopology.AlgebraBraiding
-public import Canon.Lemmas.Hopf.DoubleCenter.InductionBraiding
-public import Canon.Lemmas.Hopf.DoubleCenter.InductionHopf
+public import CatLib.HopfAlgebra.DoubleCenter.InductionBraiding
+public import CatLib.HopfAlgebra.DoubleCenter.InductionHopf
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.Strict
 
 /-! # Induction as a quasitriangular Hopf monad

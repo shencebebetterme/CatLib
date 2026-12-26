@@ -8,7 +8,7 @@ module
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Hopf
 public import CatLib.CategoryTheory.Monoidal.Bimonad.FusionRigidity
 public import CatLib.CategoryTheory.Monoidal.Bimonad.RMatrix.Classification
-public import Canon.CategoryTheory.Monad.HopfMonad
+public import CatLib.CategoryTheory.Monad.HopfMonad
 
 /-! # Two descriptions of a Hopf monad
 

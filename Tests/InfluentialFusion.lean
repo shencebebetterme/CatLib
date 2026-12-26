@@ -25,7 +25,7 @@ universe u
 
 -- 27. Finiteness counts tensor equivalence classes including decomposable units.
 example {I : Type} [Finite I] {R : Type*} [Ring R] (B : BasedRingData I R) :
-    Finite (Quotient (Categorification.multifusionRealizationSetoid.{u} B ℂ)) :=
+    Finite (Quotient (Categorification.multifusionRealizationSetoid.{u,0} B ℂ)) :=
   Categorification.finite_multifusion_categorifications B ℂ
 
 section Grading

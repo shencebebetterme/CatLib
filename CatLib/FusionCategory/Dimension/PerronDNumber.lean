@@ -25,7 +25,7 @@ theorem perron_codegree [Fintype (SimpleClass C)] :
       ((algebraMap ℂ (Module.End ℂ ℂ)).comp (Complex.ofRealHom.comp (fusionFPCharacter k))) =
       (fusionGlobalFPDim (C := C) k : ℂ) := by
   have dual (i : SimpleClass C) : fusionFPDim k (fusionDualClass k i).rep = fusionFPDim k i.rep :=
-    (fusionFPDim_iso k (@SimpleClass.repOfIso _ _ _ (i.repᘁ : C) (simple_rightDual k i.rep))).trans
+    (fusionFPDim_iso k (fusionDualClassRepIso k i)).trans
       (fusionFPDim_dual_rep k i)
   rw [fusionGlobalFPDim_numbering k (Equiv.refl (SimpleClass C))]
   simp only [Codegree.formal, multifusionBasis_apply, multifusionBasis_dual,

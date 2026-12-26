@@ -9,7 +9,7 @@ public import CatLib.HopfAlgebra.Quantum.SimpleDimension
 public import CatLib.HopfAlgebra.QuantumDouble.UniversalRFactorizable
 public import CatLib.HopfAlgebra.QuantumDouble.Semisimple
 public import CatLib.HopfAlgebra.CosemisimpleCharZero
-import Canon.Lemmas.Hopf.DoubleInvolutory
+import CatLib.HopfAlgebra.DoubleInvolutory
 
 /-! # Simple dimensions of both CatLib models of the quantum double
 

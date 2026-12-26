@@ -6,7 +6,7 @@ Created: 2026-12-26 19:32:00 +08:00
 module
 
 public import CatLib.GroupTheory.UnitaryMultiplierGauge
-public import Canon.Lemmas.TensorCat.VecG.PositiveTwist
+public import CatLib.Models.GradedVec.Scalar.PositiveTwist
 
 /-! # Sharp unitarization criterion for diagonal tensorators (R733)
 
@@ -18,13 +18,13 @@ The comparison acts on a homogeneous summand by a positive real scalar.
 @[expose] public section
 noncomputable section
 namespace CatLib.QuantumTopology.GradedTwist
-open CategoryTheory MonoidalCategory TensorCat.VecG groupCohomology
+open CategoryTheory MonoidalCategory CatLib.TensorCategory.VecG groupCohomology
 open MultiplierGauge
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 400000
 variable {G : Type*} [Group G] (ω : mulCocycles₃ G ℂˣ)
 
-local notation "V" => TensorCat.VecG ℂ ω
+local notation "V" => CatLib.TensorCategory.VecG ℂ ω
 local notation "R" => relabel (ω := ω) ω
 
 /-- The tensor constraint of the identity on graded matrices is a multiplier. -/
@@ -87,17 +87,17 @@ theorem adjoint_diagonal {X Y : V} (e : X.ι ≃ Y.ι) (he : Obj.DegPreserving X
 
 theorem unitary (h : Coherent ω ψ) (u : ∀ a b, ‖(ψ a b : ℂ)‖ = 1) :
     letI := relabelMonoidal ψ h
-    TensorCat.IsUnitaryMonoidalFunctor R := by
+    CatLib.Unitary.IsUnitary R := by
   let := relabelMonoidal ψ h
-  refine ⟨fun ⦃_ _⦄ _ => rfl,fun X Y => ?_,?_⟩
-  · change adjoint (tensorator (ω' := ω) ψ X Y).hom = (tensorator ψ X Y).inv
-    unfold tensorator
-    exact adjoint_diagonal _ _ _ fun _ => u _ _
+  refine ⟨fun _ => rfl,?_,fun X Y => ?_⟩
   · change adjoint (unitComparison (ω := ω) (ω' := ω) ψ).hom = (unitComparison ψ).inv
     unfold unitComparison
     apply adjoint_diagonal
     intro i
     simp [u]
+  · change adjoint (tensorator (ω' := ω) ψ X Y).hom = (tensorator ψ X Y).inv
+    unfold tensorator
+    exact adjoint_diagonal _ _ _ fun _ => u _ _
 
 section Abelian
 variable {H : Type*} [CommGroup H] {w : mulCocycles₃ H ℂˣ} {ξ : H → H → ℂˣ}
@@ -105,9 +105,9 @@ variable {H : Type*} [CommGroup H] {w : mulCocycles₃ H ℂˣ} {ξ : H → H �
 /-- The obstruction is precisely the nonsymmetric part of the absolute
 value. The witness is additive, complex linear and an equivalence. -/
 theorem unitarizable_iff (h : Coherent w ξ) :
-    (∃ (F : TensorCat.VecG ℂ w ⥤ TensorCat.VecG ℂ w) (_ : F.Monoidal)
+    (∃ (F : CatLib.TensorCategory.VecG ℂ w ⥤ CatLib.TensorCategory.VecG ℂ w) (_ : F.Monoidal)
         (i : relabel w ≅ F), F.Additive ∧ F.Linear ℂ ∧ F.IsEquivalence ∧
-        TensorCat.IsUnitaryMonoidalFunctor F ∧
+        CatLib.Unitary.IsUnitary F ∧
         (letI := relabelMonoidal ξ h; NatTrans.IsMonoidal i.hom)) ↔
       ∀ a b, ‖(ξ a b : ℂ)‖ = ‖(ξ b a : ℂ)‖ := by
   constructor

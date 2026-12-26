@@ -5,6 +5,7 @@ Created: 2026-12-12 05:13:06 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Finiteness.BasedClasses
 public import CatLib.FusionCategory.Finiteness.DisconnectedBlocks
 public import CatLib.FusionCategory.Finiteness.BoundedIndecomposable
 
@@ -103,30 +104,3 @@ theorem finite_multifusion_of_bounds {J : Type w} (C : J → Type u)
   finite_below k B r C hr hb
 
 end CatLib.BlockMorita
-
-namespace CatLib.Categorification
-open CategoryTheory
-universe u w
-
-/-- The finiteness assertion of EGNO 9.1.4 for arbitrary multifusion categories,
-including zero categories, disconnected categories, and decomposable tensor units. -/
-theorem finite_multifusion_family {I k : Type} [Finite I] [Field k] [IsAlgClosed k] [CharZero k]
-    {R : Type*} [Ring R] {B : BasedRingData I R} {J : Type w} {C : J → Type u}
-    [∀ j, Category.{0} (C j)] [∀ j, MultifusionCategory k (C j)] (Q : ∀ j, Categorification B k (C j)) :
-    ∃ T : Finset J, ∀ j, ∃ i ∈ T, ∃ e : C i ≌ C j, e.functor.Linear k ∧ Nonempty e.functor.Monoidal := by
-  classical
-  let := Fintype.ofFinite I
-  let b := Finset.univ.sup fun p : I × I × I => (B.coeff p.1 p.2.1 p.2.2).toNat
-  apply BlockMorita.finite_multifusion_of_bounds k C (r := Nat.card I) (B := b)
-  · exact fun j => (Nat.card_congr (Q j).indices.symm).le
-  · intro j l m n
-    let q := Q j
-    obtain ⟨a,rfl⟩ := q.indices.surjective l
-    obtain ⟨c,rfl⟩ := q.indices.surjective m
-    obtain ⟨d,rfl⟩ := q.indices.surjective n
-    have eq := congrArg Int.toNat (q.coeff_eq_finrank k a c d)
-    change Module.finrank k _ ≤ _
-    exact (show Module.finrank k _ = (B.coeff a c d).toNat from eq.symm).le.trans <|
-      Finset.le_sup (f := fun p : I × I × I => (B.coeff p.1 p.2.1 p.2.2).toNat) (Finset.mem_univ (a,c,d))
-
-end CatLib.Categorification

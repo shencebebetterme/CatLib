@@ -5,9 +5,9 @@ Created: 2026-12-26 13:30:16 +08:00
 -/
 module
 
-public import CatLib.QuantumTopology.Gray
+public import CatLib.TwoCategory.Gray.TensorActions
 public import CatLib.QuantumTopology.Presemisimple
-public import Canon.CategoryTheory.Bicategory.Semistrict.Prefusion
+public import CatLib.TwoCategory.Gray.Prefusion
 
 /-! # Prefusion for a CatLib Gray monoid
 
@@ -23,7 +23,7 @@ set_option backward.isDefEq.respectTransparency false
 variable {B : Type*} [Bicategory B]
 
 theorem Gray.MonoidStructure.DualPair.isRightDual [Strict B] {G : Gray.MonoidStructure B}
-    {X Y : B} (d : G.DualPair X Y) : G.semistrict.IsRightDual X Y :=
+    {X Y : B} (d : G.DualPair X Y) : G.actions.IsRightDual X Y :=
   ⟨d.ev, d.coev, ⟨d.zigIso⟩, ⟨d.zagIso⟩⟩
 
 variable (k : Type*) [Field k] [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)]
@@ -46,7 +46,7 @@ variable [Strict B] {G : MonoidStructure B} {k}
 
 /-- All the hypotheses used by the Douglas–Reutter prefusion calculus,
 including the finiteness of the quotient by object equivalences. -/
-theorem IsPrefusion.semistrict (h : Gray.IsPrefusion k G) : G.semistrict.IsPrefusion k := by
+theorem IsPrefusion.tensorActions (h : Gray.IsPrefusion k G) : G.actions.IsPrefusion k := by
   let := h.finite
   refine {
     locallyLinear := LocallyFiniteSemisimple.bicategoryLocallyLinear k

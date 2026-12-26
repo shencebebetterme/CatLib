@@ -8,7 +8,7 @@ module
 public import CatLib.QuantumTopology.CentralMonad
 public import CatLib.QuantumTopology.InductionMonad
 public import CatLib.QuantumTopology.DrinfeldDouble
-public import Canon.Hopf.DrinfeldDoubleInclusion.Proofs
+public import CatLib.HopfAlgebra.DrinfeldDoubleInclusion.Theorems
 
 /-! # The central monad is induction to the Drinfeld double
 
@@ -31,7 +31,7 @@ variable (k H : Type u) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional 
 @[instance_reducible] def oppositeRigid : RigidCategory (FDRep k H)ᴹᵒᵖ :=
   letI : LeftRigidCategory (FDRep k H) := FDRep.rigidCategory.toLeftRigidCategory
   letI := MonoidalOpposite.rightRigidCategory (FDRep k H)
-  letI := TensorCat.leftRigidCategoryMop (FDRep k H)
+  letI := CatLib.TensorCategory.leftRigidCategoryMop (FDRep k H)
   {}
 
 theorem induction_hopf :

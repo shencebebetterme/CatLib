@@ -8,7 +8,7 @@ module
 public import CatLib.QuantumTopology.Presemisimple
 public import CatLib.TwoCategory.Generator
 public import CatLib.TwoCategory.Condensation.Splitting
-public import Canon.CategoryTheory.Bicategory.Linear.FiniteSemisimpleTwoCategory
+public import CatLib.CategoryTheory.Bicategory.Linear.FiniteSemisimpleTwoCategory
 
 /-! # Finite semisimple 2-categories and splitting separable monads
 

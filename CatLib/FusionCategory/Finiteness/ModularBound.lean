@@ -50,7 +50,7 @@ theorem fusionGlobalFPDim_le_of_rank_and_multiplicity (k : Type*) [Field k] [IsA
     (fun i j l => hb (e i) (e j) (e l))).trans
   exact_mod_cast Nat.mul_le_mul hr (Nat.pow_le_pow_left (Nat.mul_le_mul_right B hr) 2)
 
-variable (k : Type) [Field k] [IsAlgClosed k] [CharZero k] {I : Type w}
+variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] {I : Type w}
     (C : I → Type u) [∀ i, Category.{v} (C i)] [∀ i, FusionCategory k (C i)]
 
 /-- A single bound `FPdim(Cᵢ) ≤ D` gives finitely many tensor equivalence

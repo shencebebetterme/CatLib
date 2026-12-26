@@ -77,8 +77,7 @@ theorem second_eq_dual {i j : SimpleClass C} (g : 𝟙_ C ⟶ i.rep ⊗ j.rep) (
     apply (cancel_epi (ρ_ (i.repᘁ : C)).inv).mp
     simpa [f] using h
   let := isIso_of_hom_simple nz
-  simpa only [SimpleClass.of_rep, fusionDualClass] using
-    SimpleClass.of_eq_iff.mpr ⟨(asIso f).symm⟩
+  exact SimpleClass.eq_of_iso ((asIso f).symm ≪≫ (fusionDualClassRepIso k i).symm)
 
 /-- The first-coordinate relation on simple classes of a Deligne product. -/
 def leftLabels : TensorRelation k C Q where

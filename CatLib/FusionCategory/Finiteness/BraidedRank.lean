@@ -61,7 +61,7 @@ theorem finite_family_of_tensor_representatives [IsAlgClosed k] (T : Finset I)
 end LinearBraidedEquivalence
 
 section Dimension
-variable (k : Type) [Field k] [IsAlgClosed k] [CharZero k] {I : Type w} (C : I → Type u)
+variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] {I : Type w} (C : I → Type u)
   [∀ i, Category.{v} (C i)] [∀ i, FusionCategory k (C i)] [∀ i, BraidedCategory (C i)]
 
 /-- A common upper bound on FP dimensions is equivalent to finiteness

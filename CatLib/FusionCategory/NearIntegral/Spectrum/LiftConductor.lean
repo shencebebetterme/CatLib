@@ -121,7 +121,7 @@ theorem nonselfdual_lift (irr : ¬ IsWeaklyIntegralFusion (C:=C) ℂ) (odd : Odd
   intro eq
   let t : i.rep.1 ≅ (i.rep.1ᘁ : C) := (Center.forget C).mapIso
     (eqToIso (congrArg SimpleClass.rep eq.symm) ≪≫
-    @SimpleClass.repOfIso _ _ _ (i.repᘁ : Center C) (simple_rightDual ℂ i.rep))
+    fusionDualClassRepIso ℂ i)
   obtain ⟨p,hs⟩ := h.spherical_and_pseudoUnitary_conjugate.1
   have two := h.ordinary_indicator_zero p odd y hy ny
   rw [secondIndicator_iso p e] at two

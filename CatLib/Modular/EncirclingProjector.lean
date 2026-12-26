@@ -93,8 +93,7 @@ theorem dimension_encircling_pair (i : L) :
       by_contra nz
       let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
       have : IsIso (f ≫ pivotalCap p i.rep) := (isIso_iff_nonzero _).mpr nz
-      exact ne (by simpa [fusionUnitClass] using
-        SimpleClass.of_eq_iff.mpr ⟨asIso (f ≫ pivotalCap p i.rep)⟩)
+      exact ne ((SimpleClass.eq_fusionUnitClass_iff k).mpr ⟨asIso (f ≫ pivotalCap p i.rep)⟩)
     rw [← Category.assoc, hb, zero_comp, zero_comp, smul_zero]
 
 end CatLib.FusionCenter

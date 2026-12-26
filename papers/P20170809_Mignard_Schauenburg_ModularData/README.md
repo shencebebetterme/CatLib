@@ -24,8 +24,8 @@ The [Lean reader](Main.lean) collects the statements. The
 
 ## Proof and conventions
 
-The [matrix calculation](../../upstream/quantum-topology/Canon/Lemmas/TensorCat/MignardSchauenburg/OrderFiftyFive.lean)
-and [family construction](../../upstream/quantum-topology/Canon/TensorCat/SameModularData/Proofs.lean)
+The [matrix calculation](../../CatLib/Modular/MignardSchauenburg/OrderFiftyFive.lean)
+and [family construction](../../CatLib/Modular/MignardSchauenburg/Families/Theorems.lean)
 are adapted from quantum-topology R1102–1103. In the family the cocycles
 are inflated from a cyclic quotient with exponents `(i + 1)²`.
 The category on homogeneous basis vectors is compared with CatLib's

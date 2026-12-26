@@ -7,12 +7,12 @@ module
 
 public import CatLib.QuantumTopology.AbelianCohomology
 public import CatLib.GroupTheory.AbelianTracePullback
-public import Canon.TensorCat.AbelianCocycleCategory
-public import Canon.Lemmas.TensorCat.VecG.Simples
-import Canon.Lemmas.TensorCat.PointedBraided.Realisation
-import Canon.Lemmas.TensorCat.PointedBraided.Transport
-import Canon.Lemmas.TensorCat.VecG.CohomologousBraided
-import Canon.Lemmas.TensorCat.SimpleGroup
+public import CatLib.TensorCategory.AbelianCocycleCategory
+public import CatLib.Models.GradedVec.Scalar.Simples
+import CatLib.FusionCategory.Pointed.Braided.Realisation
+import CatLib.FusionCategory.Pointed.Braided.Transport
+import CatLib.Models.GradedVec.Scalar.CohomologousBraided
+import CatLib.TensorCategory.SimpleGroup.Laws
 
 /-! # Braided pushforwards with prescribed action on degrees
 
@@ -25,7 +25,7 @@ including when several degrees coalesce.
 noncomputable section
 namespace CatLib.QuantumTopology
 open CategoryTheory MonoidalCategory AbelianThreeCocycle
-open TensorCat.VecG groupCohomology
+open CatLib.TensorCategory.VecG groupCohomology
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 500000
 
@@ -35,8 +35,8 @@ variable {k G H : Type*} [Field k] [CommGroup G] [CommGroup H]
 abbrev matrixGrading {k G : Type*} [Field k] [CommGroup G] (v : cocycles G kˣ) :=
   mulAbelianCocycles₃.toCocycle (abelianCocycles G kˣ v)
 
-local notation "V" => TensorCat.VecG k (matrixGrading v)
-local notation "W" => TensorCat.VecG k (matrixGrading w)
+local notation "V" => CatLib.TensorCategory.VecG k (matrixGrading v)
+local notation "W" => CatLib.TensorCategory.VecG k (matrixGrading w)
 local notation "x" => single k (matrixGrading v)
 local notation "y" => single k (matrixGrading w)
 
@@ -84,7 +84,7 @@ theorem functor_on_delta_iff :
   rw [class_eq_pullClass_iff]
   constructor
   · rintro ⟨F,add,lin,br,m⟩ a
-    have eq := (TensorCat.map_braiding_self_eq_smul F
+    have eq := (CatLib.TensorCategory.map_braiding_self_eq_smul F
       (braiding_single_self (abelianCocycles G kˣ v) a)).symm.trans
       (braiding_self_of_iso_single (abelianCocycles H kˣ w) (m a).some)
     have ne : 𝟙 (F.obj (x a) ⊗ F.obj (x a)) ≠ 0 := by

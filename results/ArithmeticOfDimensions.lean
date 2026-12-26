@@ -9,6 +9,7 @@ public import CatLib.NumberTheory.OstrikDNumber
 public import CatLib.NumberTheory.KroneckerWeber
 public import CatLib.FusionCategory.Dimension.GaloisConjugate
 public import CatLib.FusionCategory.Dimension.GaloisDimension
+public import CatLib.FusionCategory.Dimension.IntrinsicCyclotomic
 public import CatLib.FusionCategory.Dimension.SphericalGlobalDNumber
 public import CatLib.FusionCategory.Dimension.CharacterDNumber
 public import CatLib.FusionCategory.Dimension.PositiveCharacter
@@ -89,3 +90,7 @@ objects in complex fusion categories. Here `σ` denotes a field automorphism.
 #check CatLib.Frobenius.exceptionalPlaces_finite
 #check CatLib.Frobenius.divisibility_of_exceptional_traces
 #check CatLib.Frobenius.graded_divisibility_sqrt
+
+#check CatLib.FusionCategory.intrinsicDim_arithmetic
+#check CatLib.FusionCategory.intrinsicDim_cyclotomic
+#check CatLib.FusionCategory.categoricalDimOfIso_arithmetic

@@ -33,11 +33,11 @@ variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] {X Y Z : Model k}
     (t : RibbonStructure Z.C)
 local notation "extProd" => p.F.prod p.G ⋙ tensor Z.C
 
-private theorem deligne : TensorCat.IsDeligneProduct k extProd :=
+private theorem deligne : CatLib.TensorCategory.IsDeligneProduct k extProd :=
   QuantumTopology.pairDeligne k p.F p.G p.ff p.gg p.centralizer X.nd
 
 omit [IsAlgClosed k] [CharZero k] in
-private theorem prodBraided : TensorCat.IsProdBraided extProd :=
+private theorem prodBraided : CatLib.TensorCategory.IsProdBraided extProd :=
   QuantumTopology.pairProdBraided k p.F p.G fun V W =>
     (p.centralizer _).mp (p.G.obj_mem_essImage W) V
 

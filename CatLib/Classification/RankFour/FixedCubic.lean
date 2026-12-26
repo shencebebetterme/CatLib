@@ -95,8 +95,7 @@ theorem spherical_of_invertible_of_independent_dimensions (sd : SelfDualSimples 
   obtain ⟨pair,out⟩ := two_double_constituents n B low norm
   have Gne : G ≠ fusionUnitClass ℂ := by
     have ep := signedObjectIso sd false (fusionUnitClass ℂ) ≪≫ positiveUnitIso sd
-    have unitClass : L (false,fusionUnitClass ℂ) = fusionUnitClass ℂ := by
-      simpa [fusionUnitClass] using (SimpleClass.of_eq_iff.mpr ⟨ep⟩)
+    have unitClass : L (false,fusionUnitClass ℂ) = fusionUnitClass ℂ := (SimpleClass.eq_fusionUnitClass_iff ℂ).mpr ⟨ep⟩
     exact fun h => gu (congrArg Prod.snd (L.injective (h.trans unitClass.symm)))
   let term (z : SimpleClass (Center (Cover sd))) := (n z:ℂ)*twistScalar ℂ R z*pivotalDimension ℂ P z.rep.1
   have moment : ∑ z, term z = 0 := by

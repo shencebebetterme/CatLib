@@ -102,6 +102,8 @@ end Partition
 #print axioms TenJ.Edge.of_eq_iff
 #print axioms TenJ.Edge.count_pos
 #print axioms TenJ.Edge.weight_ne_zero
+#print axioms TenJ.Edge.sphere_mul_weight_real
+#print axioms TenJ.Edge.weights_cyclotomic
 #print axioms TenJ.Edge.weighted_spheres
 #print axioms colorFintype
 #print axioms Geometry.network

@@ -6,7 +6,7 @@ Created: 2026-12-26 14:00:34 +08:00
 module
 
 public import CatLib.FusionCategory.Pointed.PreMetricIdentification
-import Canon.Lemmas.TensorCat.SimpleGroup.Additional
+import CatLib.TensorCategory.SimpleGroup.Properties
 
 /-! # Lifting isometries of the actual groups of invertible objects
 

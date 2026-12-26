@@ -161,7 +161,7 @@ theorem index_one (sf : Squarefree (m^2*N+4)) (odd : Odd N) (le : 3*P ≤ N)
   rw [h.ordinary_indicator p odd,mul_one] at t
   have sd : fusionDualClass ℂ ρ = ρ := h.basedRing.selfDual
   have e : ρ.rep ≅ (ρ.repᘁ : C) := eqToIso (congrArg SimpleClass.rep sd.symm) ≪≫
-    @SimpleClass.repOfIso _ _ _ (ρ.repᘁ : C) (simple_rightDual ℂ ρ.rep)
+    fusionDualClassRepIso ℂ ρ
   have sqv : R^2 = ((P:ℤ):ℂ)*d*((m^2*N+4:ℤ):ℂ) := by
     rw [W.radical_square,index,Int.cast_mul,Int.cast_mul]
   have dn : (d:ℂ) ≠ 0 := by exact_mod_cast dp.ne'

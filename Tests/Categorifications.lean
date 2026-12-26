@@ -8,19 +8,19 @@ import CatLib.FusionCategory.Finiteness.Categorifications
 /-! # Standalone client for Ocneanu finiteness with and without a marking -/
 
 open CategoryTheory CatLib CatLib.Categorification
-universe u
+universe u v
 
-variable {I : Type} [Finite I] {R : Type*} [Ring R] (B : BasedRingData I R)
-    (k : Type) [Field k] [IsAlgClosed k] [CharZero k]
+variable {I : Type*} {R : Type*} [Ring R] (B : BasedRingData I R)
+    (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
 
-example : Finite (Quotient (realizationSetoid.{u} B k)) :=
+example : Finite (Quotient (realizationSetoid.{u,v} B k)) :=
   finite_categorifications B k
 
-example : Finite (Quotient (modelSetoid.{u} B k)) :=
+example : Finite (Quotient (modelSetoid.{u,v} B k)) :=
   finite_based_classes B k
 
 example {J : Type*} {X : J → Type u}
-    [∀ i, Category.{0} (X i)] [∀ i, FusionCategory k (X i)]
+    [∀ i, Category.{v} (X i)] [∀ i, FusionCategory k (X i)]
     (F : ∀ i, Categorification B k (X i)) :
     ∃ T : Finset J, ∀ i, ∃ j ∈ T, (F j).BasedEquivalent (F i) :=
   finite_family F

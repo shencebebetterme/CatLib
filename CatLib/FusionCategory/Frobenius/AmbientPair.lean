@@ -177,8 +177,7 @@ theorem deep_large (weak : IsWeaklyIntegralFusion (C := C) ℂ)
     ∃ z ∉ T n, (B).Occurs y x z ∧ 10 ≤ f z ∧ ∃ j ∉ piece C (n+1) x, (B).Occurs z x j := by
   obtain ⟨V,_,l,h⟩ := cross_of_failure s x gen sd two fail
   have dx : δ x = x := by
-    let := simple_rightDual ℂ x.rep
-    simpa only [fusionDualClass,SimpleClass.of_rep] using SimpleClass.of_eq_iff.mpr ⟨sd.symm⟩
+    exact SimpleClass.eq_of_iso (fusionDualClassRepIso ℂ x ≪≫ sd.symm)
   obtain ⟨z,zo,hit,_,i,off,esc⟩ := h.deep_mixing dx pair deep
   refine ⟨z,zo,hit,?_,i,off,esc⟩
   have zy := ((B).occurs_right_dual z x y).mpr (by change (B).Occurs y (δ x) z; rwa [dx])

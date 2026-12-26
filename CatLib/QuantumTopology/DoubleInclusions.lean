@@ -6,9 +6,9 @@ Created: 2026-12-26 16:53:12 +08:00
 module
 
 public import CatLib.HopfAlgebra.QuantumDouble.UniversalR
-public import Canon.Hopf.DrinfeldDoubleInclusion
-public import Canon.Lemmas.Hopf.DoubleCenter.Action
-import Canon.Lemmas.Hopf.DoubleFactorizable
+public import CatLib.HopfAlgebra.DrinfeldDoubleInclusion
+public import CatLib.HopfAlgebra.DoubleCenter.Action
+import CatLib.HopfAlgebra.DoubleFactorizable
 
 /-! # The two generating Hopf subalgebras in the tensor-product model
 

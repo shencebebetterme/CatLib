@@ -112,7 +112,7 @@ open CatLib.TwoCategory.StateSum.TenJ
 
 /- Theorem 3.3.13. Singular oriented PL four-manifolds and arbitrary label skeletons. -/
 #check FinitePresemisimple.isSimple_iff
-#check Gray.IsPrefusion.semistrict
+#check Gray.IsPrefusion.tensorActions
 #check Surface.ofStrict_frontCap
 #check Surface.ofStrict_backCap
 #check Surface.isSpherical_of_mates

@@ -53,7 +53,7 @@ omit [Fintype L] in
 theorem reciprocity (a i j : L) :
     fusionMultiplicity ℂ i.rep j.rep a.rep =
       Module.finrank ℂ (j.rep ⟶ a.rep ⊗ (fusionDualClass ℂ i).rep) := by
-  let e := @SimpleClass.repOfIso _ _ _ (i.repᘁ : Z) (simple_rightDual ℂ i.rep)
+  let e := fusionDualClassRepIso ℂ i
   rw [fusionMultiplicity,← (tensorLeftHomLinearEquiv ℂ a.rep i.rep (i.repᘁ : Z) j.rep).finrank_eq,
     ← simple_hom_finrank_swap ℂ j.rep]
   exact (Linear.homCongr ℂ (Iso.refl j.rep)

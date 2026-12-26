@@ -8,10 +8,10 @@ module
 public import CatLib.QuantumTopology.CStarTensor
 public import CatLib.FusionCategory.Unitarity.Actions
 public import CatLib.TensorCategory.Module.ModuleEquivalence
-public import Canon.CategoryTheory.Monoidal.Module.Transformation
-public import Canon.TensorCat.CStarModule
-public import Canon.TensorCat.Unitary.ModuleEquivalence
-import Canon.TensorCat.Unitary.ModuleEquivalence.Proofs
+public import CatLib.TensorCategory.Module.Transformation
+public import CatLib.TensorCategory.UnitaryEquivalence
+public import CatLib.FusionCategory.Unitarity.Linear.ModuleEquivalence
+import CatLib.FusionCategory.Unitarity.Linear.ModuleEquivalence.Theorems
 
 /-! # Comparing module actions and lifting equivalences
 
@@ -34,8 +34,8 @@ variable (k C M : Type*) [Field k] [Category* C] [Category* M]
   [MonoidalCategory C] [Abelian C] [Linear k C] [Abelian M] [Linear k M]
   [MonoidalLeftAction C M] [LinearModuleCategory C M k]
 
-theorem isModuleCategory : TensorCat.IsModuleCategory k C M where
-  toIsLocallyFinite := locallyFinite (C := M) k
+theorem isModuleCategory : CatLib.TensorCategory.IsModuleCategory k C M where
+  toAdmitsLocallyFinite := AdmitsLocallyFinite.ofExisting (C := M) k
   add_actionHomLeft {_ _} f g m := by
     let := Functor.additive_of_preserves_binary_products (actionRight C m)
     exact (actionRight C m).map_add
@@ -63,26 +63,15 @@ theorem isCStarModule (C M : Type*) [Category* C] [Category* M] [UnitaryFusionCa
     [Abelian M] [Linear ℂ M] [CStarCategory M] [MonoidalLeftAction C M]
     [DaggerAction C M] [FiniteAbelianCategory ℂ M] [LinearModuleCategory C M ℂ]
     (ss : ∀ m : M, IsFiniteSemisimple m) :
-    letI := isFusion ℂ C
-    letI := tensorDagger C
-    letI := isCStarFusion C
-    letI := tensorDagger M
-    TensorCat.IsCStarModuleCategory C M := by
-  let := isFusion ℂ C
-  let := tensorDagger C
-  let := isCStarFusion C
-  let := tensorDagger M
+    letI := AdmitsFusion.ofExisting ℂ C
+    letI := isUnitaryFusion C
+    CatLib.TensorCategory.IsUnitaryModuleCategory C M := by
+  let := AdmitsFusion.ofExisting ℂ C
+  let := isUnitaryFusion C
   refine { isModuleCategory ℂ C M with
-    finite_semisimple := ⟨finiteAbelian (C := M) ℂ, ⟨fun m => (semisimple_iff M m).mpr (ss m)⟩⟩
-    eq_zero_of_dagger_comp_self := fun f => (CStarCategory.dagger_comp_eq_zero_iff f).mp
-    cstarPositive := fun ⦃_ _⦄ f => CStarCategory.comp_dagger_positive f
-    dagger_actionAssocIso := DaggerAction.assoc
-    dagger_actionUnitIso := DaggerAction.unit
-    dagger_actionHom := ?_ }
-  intro X Y m n f g
-  change dagger (f ⊙ₗₘ g) = dagger f ⊙ₗₘ dagger g
-  rw [actionHom_def, DaggerCategory.dagger_comp, DaggerAction.acting, DaggerAction.acted,
-    actionHom_def']
+    finite_semisimple := ⟨AdmitsFiniteAbelian.ofExisting (C := M) ℂ, ⟨fun m => (hasSimpleBiproduct_iff m).mpr (ss m)⟩⟩
+    positive := inferInstance
+    toDaggerAction := inferInstance }
 
 end CatLib.QuantumTopology
 
@@ -102,17 +91,14 @@ theorem replace_equivalence {C M N : Type*} [Category* C] [Category* M] [Categor
     ∃ G : ModuleEquivalence C M N, Nonempty (E.toModuleFunctor ≅ G.toModuleFunctor) ∧
       G.toFunctor.Additive ∧ G.toFunctor.Linear ℂ ∧ UnitaryEssSurj G.toFunctor ∧
       PreservesDagger G.toFunctor ∧ ∀ (X : C) (m : M), IsUnitaryIso (μₗIso G.toFunctor X m) := by
-  let := isFusion ℂ C
-  let := tensorDagger C
-  let := isCStarFusion C
-  let := tensorDagger M
-  let := tensorDagger N
+  let := AdmitsFusion.ofExisting ℂ C
+  let := isUnitaryFusion C
   let := isCStarModule C M sM
   let := isCStarModule C N sN
   let := Functor.additive_of_preserves_binary_products E.toFunctor
   let := ModuleFunctor.linearOfAction ℂ E.toModuleFunctor
   obtain ⟨G,L,i,⟨a,l,e,p,u⟩,q⟩ :=
-    (TensorCat.exists_moduleIso_isUnitaryModuleEquivalence_proved (C := C) (M := M) (N := N)).1 E.toFunctor
+    (CatLib.TensorCategory.exists_moduleIso_isUnitaryModuleEquivalence_proved (C := C) (M := M) (N := N)).1 E.toFunctor
   let H : ModuleEquivalence C M N := { toFunctor := G, linear := L }
   have h := (moduleTransformation_iff C i.hom).mp q
   exact ⟨H,⟨ModuleFunctor.isoMk i h (IsModuleNatTrans.inv i h)⟩,a,l,unitaryEssSurj G,

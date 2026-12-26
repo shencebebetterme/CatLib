@@ -59,3 +59,7 @@ open CatLib.TwoCategory.Gray
 #check Transfer.matrix_append
 #check Transfer.relative_append
 #check Transfer.relative_move
+
+#check TenJ.Edge.sphere_mul_weight
+#check TenJ.Edge.sphere_mul_weight_real
+#check TenJ.Edge.weights_cyclotomic

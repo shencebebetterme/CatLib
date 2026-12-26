@@ -105,7 +105,7 @@ theorem odd_simple (i : I) : Odd (D.d i) := by
     exact_mod_cast t.symm
   let f (l : I) := Module.finrank ℂ (l.rep ⟶ Z) * D.d l
   have h (l : I) : f (fusionDualClass ℂ l) = f l := by
-    let a : (fusionDualClass ℂ l).rep ≅ (l.repᘁ : C) := @SimpleClass.repOfIso _ _ _ (l.repᘁ : C) (simple_rightDual ℂ l.rep)
+    let a : (fusionDualClass ℂ l).rep ≅ (l.repᘁ : C) := fusionDualClassRepIso ℂ l
     let b : (Zᘁ : C) ≅ Z := rightDualTensorIso i.rep X ≪≫ whiskerRightIso (D.p.iso.app i.rep).symm X
     unfold f
     rw [D.dual,(Linear.homCongr ℂ a b.symm).finrank_eq,rightDual_hom_finrank]

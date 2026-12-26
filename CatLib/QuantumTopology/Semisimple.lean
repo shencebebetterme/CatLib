@@ -6,9 +6,9 @@ Created: 2026-12-26 13:22:27 +08:00
 module
 
 public import CatLib.TwoCategory.Semisimple
-public import Canon.CategoryTheory.Bicategory.Linear.Additive
-public import Canon.CategoryTheory.Bicategory.Linear.Basic
-public import Canon.CategoryTheory.Monoidal.Fusion.GlobalDimension
+public import CatLib.CategoryTheory.Bicategory.Linear.Additive
+public import CatLib.CategoryTheory.Bicategory.Linear.Basic
+public import CatLib.FusionCategory.GlobalDimension
 
 /-! # Finite semisimplicity of the original hom categories
 

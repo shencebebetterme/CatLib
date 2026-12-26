@@ -6,9 +6,9 @@ Created: 2026-12-26 19:14:55 +08:00
 module
 
 public import CatLib.QuantumTopology.Pointed
-public import Canon.TensorCat.PreMetricGroupOf
-import Canon.TensorCat.PointedBraided.Proofs.PreMetricGroup
-import Canon.TensorCat.PointedBraided.Proofs.NonDegeneracy
+public import CatLib.TensorCategory.PreMetricGroupOf
+import CatLib.FusionCategory.Pointed.Braided.PreMetricGroup
+import CatLib.FusionCategory.Pointed.Braided.NonDegeneracy
 
 /-! # The intrinsic pre-metric group of a pointed category (R607–608)
 
@@ -88,7 +88,7 @@ theorem self_fusionForm (x : (Skeleton C)ˣ) :
 /-- The relation in R607 holds for the particular form constructed by CatLib. -/
 theorem preMetricGroupOf :
     letI := finiteUnits k C
-    TensorCat.IsPreMetricGroupOf k C (fusionForm k C).asPreMetricGroup := by
+    CatLib.TensorCategory.IsPreMetricGroupOf k C (fusionForm k C).asPreMetricGroup := by
   let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
   exact ⟨rep, units_groupOfSimples k C, fun _ _ i =>
     self_spec_of_iso (split_of_isAlgClosed C k) i.some⟩
@@ -96,7 +96,7 @@ theorem preMetricGroupOf :
 theorem centralizes_rep_iff (x y : (Skeleton C)ˣ) :
     letI := finiteUnits k C
     Centralizes (rep x) (rep y) ↔ polarization (fusionForm k C).q x y = 1 := by
-  let := isFusion k C
+  let := AdmitsFusion.ofExisting k C
   let := finiteUnits k C
   rw [polarization, div_eq_one]
   exact (units_groupOfSimples k C).centralize_iff_polar_eq_one (q := (fusionForm k C).q)
@@ -105,7 +105,7 @@ theorem centralizes_rep_iff (x y : (Skeleton C)ˣ) :
 theorem transparent_rep_iff (x : (Skeleton C)ˣ) :
     letI := finiteUnits k C
     (∀ Y, Centralizes (rep x) Y) ↔ ∀ y, polarization (fusionForm k C).q x y = 1 := by
-  let := isFusion k C
+  let := AdmitsFusion.ofExisting k C
   let := finiteUnits k C
   simp only [← mugerCenter_iff, polarization, div_eq_one]
   exact (units_groupOfSimples k C).mugerCenter_iff_radical (q := (fusionForm k C).q)
@@ -114,7 +114,7 @@ theorem transparent_rep_iff (x : (Skeleton C)ˣ) :
 theorem metric_iff_muger :
     letI := finiteUnits k C
     (fusionForm k C).IsMetric ↔ IsMugerNondegenerate C := by
-  let := isFusion k C
+  let := AdmitsFusion.ofExisting k C
   let := finiteUnits k C
   obtain ⟨x,hx,hq⟩ := preMetricGroupOf k C
   rw [PreMetricForm.isMetric_iff_injective, ← trivialMuger_iff]

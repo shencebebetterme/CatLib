@@ -39,7 +39,7 @@ The [prefusion comparison](../../CatLib/QuantumTopology/Prefusion.lean) builds t
 * `h.stateSumWith_bistellar` combines the three move identities with order independence. Applying it to the reflexive chain gives independence of the skeleton.
 * `h.stateSumWith_pl` uses singular Pachner equivalence. `h.existsUnique_stateSum` characterizes the resulting number simultaneously for every skeleton.
 
-The [proofs adapted from quantum-topology](../../upstream/quantum-topology/Canon/DouglasReutter/SingularManifold/Proofs.lean) sum directly over a triangulation. The earlier `TenJ.Geometry.partition` takes an arbitrary oriented array. Equality with that array calculation for an incidence realization is a separate comparison. The proof above bypasses the unfinished transport argument for Lemma 4.1.5.
+The [proofs adapted from quantum-topology](../../CatLib/TwoCategory/StateSum/SingularManifold/Theorems.lean) sum directly over a triangulation. The earlier `TenJ.Geometry.partition` takes an arbitrary oriented array. Equality with that array calculation for an incidence realization is a separate comparison. The proof above bypasses the unfinished transport argument for Lemma 4.1.5.
 
 ## Appendix B
 

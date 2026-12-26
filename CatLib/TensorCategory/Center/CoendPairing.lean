@@ -7,10 +7,10 @@ module
 
 public import CatLib.TensorCategory.Center.FiniteCentralizer
 public import CatLib.TensorCategory.Center.FiniteMugerCriterion
-import CatLib.QuantumTopology.Abelian
+import CatLib.CategoryTheory.Abelian.Compatible
 import CatLib.QuantumTopology.Braided
-import Canon.Lemmas.TensorCat.Shimizu.DualTranslation
-import Canon.Lemmas.TensorCat.Shimizu.Nondegenerate
+import CatLib.TensorCategory.Center.Shimizu.DualTranslation
+import CatLib.TensorCategory.Center.Shimizu.Nondegenerate
 
 /-! # The canonical Hopf pairing and Shimizu's nondegeneracy theorem
 
@@ -45,9 +45,9 @@ def pairingMap (ω : F ⊗ F ⟶ 𝟙_ C) (a : 𝟙_ C ⟶ F) : F ⟶ 𝟙_ C :=
 
 theorem bijective_pairingMap_of_isIso [HasRightDual F] {ω : F ⊗ F ⟶ 𝟙_ C}
     (h : IsIso (pairingTranspose ω)) : Function.Bijective (pairingMap ω) := by
-  apply TensorCat.isWeaklyFactorizablePairing_of_isNondegeneratePairing
-  simpa only [pairingTranspose, tensorRightHomEquiv, TensorCat.IsNondegeneratePairing,
-    TensorCat.pairingTranspose, Equiv.coe_fn_mk, Category.assoc] using h
+  apply CatLib.TensorCategory.isWeaklyFactorizablePairing_of_isNondegeneratePairing
+  simpa only [pairingTranspose, tensorRightHomEquiv, CatLib.TensorCategory.IsNondegeneratePairing,
+    CatLib.TensorCategory.pairingTranspose, Equiv.coe_fn_mk, Category.assoc] using h
 
 variable [RightRigidCategory C] [BraidedCategory C]
 
@@ -65,7 +65,7 @@ local notation "H" => HopfDouble.integrand (𝟭 C) (𝟭 C)
 variable [HasCoend (HopfDouble.integrand (𝟭 C) (𝟭 C))]
 
 omit [BraidedCategory C] in
-private theorem dualCoend : TensorCat.IsRightDualCoend (coend H) (coend.ι H) := by
+private theorem dualCoend : CatLib.TensorCategory.IsRightDualCoend (coend H) (coend.ι H) := by
   refine ⟨fun _ _ f => coend.condition H f, ?_⟩
   intro Z g hg
   refine ⟨coend.desc (F := H) g hg,coend.ι_desc (F := H) g hg,fun f hf => ?_⟩
@@ -75,7 +75,7 @@ private theorem dualCoend : TensorCat.IsRightDualCoend (coend H) (coend.ι H) :=
 pairing with the specified values on the components. -/
 theorem existsUnique_coendPairing :
     ∃! ω, IsCoendPairing (coend.ι H) ω := by
-  obtain ⟨ω,hω,hu⟩ := TensorCat.existsUnique_isRightCoendPairing (dualCoend (C := C))
+  obtain ⟨ω,hω,hu⟩ := CatLib.TensorCategory.existsUnique_isRightCoendPairing (dualCoend (C := C))
   exact ⟨ω,hω.2,fun f hf => hu f ⟨dualCoend,hf⟩⟩
 
 variable (C) in
@@ -99,26 +99,26 @@ local notation "ω" => coendPairing C
 Müger center. This direction needs no dimension comparison of the two Hom spaces. -/
 theorem isMugerNondegenerate_of_injective_pairingMap
     (h : Function.Injective (pairingMap ω)) : IsMugerNondegenerate C := by
-  let := QuantumTopology.finiteAbelian (C := C) k
+  let := AdmitsFiniteAbelian.ofExisting (C := C) k
   let : Simple (𝟙_ C) := RingCategory.simpleUnit k
-  obtain ⟨hc,hp⟩ := (TensorCat.isRightCoendPairing_iff_isLeftCoendPairing
+  obtain ⟨hc,hp⟩ := (CatLib.TensorCategory.isRightCoendPairing_iff_isLeftCoendPairing
     (dualCoend (C := C)) ω).mp ⟨dualCoend, coendPairing_spec⟩
-  exact QuantumTopology.trivialMuger_iff.mp (TensorCat.hasTrivialMugerCenter_of_injective_pairing
+  exact QuantumTopology.trivialMuger_iff.mp (CatLib.TensorCategory.hasTrivialMugerCenter_of_injective_pairing
     (k := k) hc hp h)
 
 /-- The transpose of the canonical Hopf pairing is invertible if the Müger
 center is trivial. We only need an auxiliary factorization functor here. -/
 theorem isIso_pairingTranspose_of_isMugerNondegenerate
     (h : IsMugerNondegenerate C) : IsIso (pairingTranspose ω) := by
-  let := QuantumTopology.finiteAbelian (C := C) k
+  let := AdmitsFiniteAbelian.ofExisting (C := C) k
   let : Simple (𝟙_ C) := RingCategory.simpleUnit k
-  obtain ⟨hc,hp⟩ := (TensorCat.isRightCoendPairing_iff_isLeftCoendPairing
+  obtain ⟨hc,hp⟩ := (CatLib.TensorCategory.isRightCoendPairing_iff_isLeftCoendPairing
     (dualCoend (C := C)) ω).mp ⟨dualCoend, coendPairing_spec⟩
   obtain ⟨P,_,_,_,T,G,hG⟩ :=
-    TensorCat.exists_isFactorizationFunctor (k := k) (C := C) ⟨inferInstance⟩
+    CatLib.TensorCategory.exists_isFactorizationFunctor (k := k) (C := C) ⟨inferInstance⟩
   have hω := hG.isNondegeneratePairing_of_hasTrivialMugerCenter (QuantumTopology.trivialMuger_iff.mpr h) hc hp
-  simpa only [pairingTranspose, tensorRightHomEquiv, TensorCat.IsNondegeneratePairing,
-    TensorCat.pairingTranspose, Equiv.coe_fn_mk, Category.assoc] using hω
+  simpa only [pairingTranspose, tensorRightHomEquiv, CatLib.TensorCategory.IsNondegeneratePairing,
+    CatLib.TensorCategory.pairingTranspose, Equiv.coe_fn_mk, Category.assoc] using hω
 
 /-- The pairing criterion without a choice of Deligne product. -/
 theorem isIso_pairingTranspose_iff_muger :

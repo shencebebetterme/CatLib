@@ -71,6 +71,7 @@ theorem connected_two {H : C} (sd : Hᘁ ≅ H)
     have a : j ≫ e.hom ≫ biprod.fst = 0 := by
       by_contra hn
       let := isIso_of_hom_simple hn
+      let := RightRigidCategory.rightDual (𝟙_ C)
       exact ne ⟨(semisimple_iso_doubleDual ℂ (IsMultifusionCategory.semisimple (k := ℂ)) g).some ≪≫
         (dualIso (asIso (j ≫ e.hom ≫ biprod.fst))).symm ≪≫ unitRightDual⟩
     have b : j ≫ e.hom ≫ biprod.snd ≠ 0 := by

@@ -7,9 +7,9 @@ module
 
 public import CatLib.HopfAlgebra.AntipodePeriod
 public import CatLib.HopfAlgebra.QuasiRep.CoincidentIntegrals
-public import Canon.RingTheory.Frobenius.Trace
+public import CatLib.RingTheory.Frobenius.Trace
 public import Mathlib.RingTheory.SimpleModule.Basic
-import Canon.RingTheory.HopfAlgebra.LarsonSweedler.Proofs
+import CatLib.HopfAlgebra.LarsonSweedler.Theorems
 
 /-! # Integral lines, Maschke's criterion and Radford's character
 

@@ -19,6 +19,7 @@ public import CatLib.FusionCategory.Dimension.CondensationField
 public import CatLib.FusionCategory.Dimension.CoprimeLink
 public import CatLib.FusionCategory.Dimension.GoldenModule
 public import CatLib.FusionCategory.Dimension.IntegralSubcategory
+public import CatLib.FusionCategory.Dimension.IntrinsicCyclotomic
 public import CatLib.FusionCategory.Dimension.Join
 public import CatLib.FusionCategory.Dimension.MoritaCategorical
 public import CatLib.FusionCategory.Dimension.MugerDecomposition

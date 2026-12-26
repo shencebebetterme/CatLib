@@ -97,6 +97,6 @@ pseudo-unitarity condition compares two dimensions of a complex fusion category.
 -- symmetry of the absolute values is necessary and sufficient to remove it.
 #check CatLib.Unitary.polar_representatives
 #check CatLib.MultiplierGauge.exists_positive_gauge
-#check CatLib.QuantumTopology.GradedTwist.exists_unitary_replacement_iff
+#check CatLib.QuantumTopology.GradedTwist.unitarizable_iff
 #check CatLib.QuantumTopology.GradedTwist.infinite
 #check CatLib.QuantumTopology.GradedTwist.lattice_obstruction

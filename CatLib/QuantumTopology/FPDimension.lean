@@ -5,10 +5,12 @@ Created: 2026-12-26 15:51:26 +08:00
 -/
 module
 
-public import CatLib.QuantumTopology.Fusion
+public import CatLib.TensorCategory.SimpleClassDuality
+public import CatLib.TensorCategory.Braided.Fusion
+public import CatLib.TensorCategory.UnitScalar
 public import CatLib.FusionCategory.Dimension.FPCharacter
-public import Canon.TensorCat.FPdim
-import Canon.Lemmas.TensorCat.FPdimValues
+public import CatLib.TensorCategory.FrobeniusPerron
+import CatLib.TensorCategory.FPdimValues
 
 /-! # Frobenius–Perron dimensions in the two Grothendieck models
 
@@ -24,29 +26,27 @@ set_option backward.isDefEq.respectTransparency false
 
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
 
-theorem fpDim (X : C) : TensorCat.FPdim X = fusionFPDim k X := by
-  let := isFusion k C
+theorem fpDim (X : C) : CatLib.TensorCategory.FPdim X = fusionFPDim k X := by
+  let := AdmitsFusion.ofExisting k C
   let χ : GrothendieckRing C →+* ℝ :=
-    GrothendieckRing.lift TensorCat.FPdim TensorCat.FrobeniusPerron.FPdim_eq_of_iso
-      (fun _ h => TensorCat.FrobeniusPerron.FPdim_shortExact k h) (TensorCat.FrobeniusPerron.FPdim_tensor k)
-      (TensorCat.FrobeniusPerron.FPdim_unit k)
-  have hχ (Y : C) : χ (GrothendieckRing.of Y) = TensorCat.FPdim Y :=
+    GrothendieckRing.lift CatLib.TensorCategory.FPdim CatLib.TensorCategory.FrobeniusPerron.FPdim_eq_of_iso
+      (fun _ h => CatLib.TensorCategory.FrobeniusPerron.FPdim_shortExact k h) (CatLib.TensorCategory.FrobeniusPerron.FPdim_tensor k)
+      (CatLib.TensorCategory.FrobeniusPerron.FPdim_unit k)
+  have hχ (Y : C) : χ (GrothendieckRing.of Y) = CatLib.TensorCategory.FPdim Y :=
     GrothendieckRing.lift_of _ _ _ _ _ _
   rw [← hχ]
-  exact fusionFPDim_unique k χ (fun i => (hχ i.rep).symm ▸ TensorCat.FrobeniusPerron.FPdim_nonneg i.rep) X
+  exact fusionFPDim_unique k χ (fun i => (hχ i.rep).symm ▸ CatLib.TensorCategory.FrobeniusPerron.FPdim_nonneg i.rep) X
 
 theorem fpDimCat (C : Type*) [Category* C] [FusionCategory k C] :
-    letI := isFusion k C
-    TensorCat.FPdimCat k C = fusionGlobalFPDim (C := C) k := by
-  let := isFusion k C
+    letI := AdmitsFusion.ofExisting k C
+    CatLib.TensorCategory.FPdimCat k C = fusionGlobalFPDim (C := C) k := by
+  let := AdmitsFusion.ofExisting k C
   let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
   let := Fintype.ofFinite (SimpleClass C)
-  let := Fintype.ofEquiv _ (labels C)
-  rw [TensorCat.FPdimCat, finsum_eq_sum_of_fintype,
+  rw [CatLib.TensorCategory.FPdimCat, finsum_eq_sum_of_fintype,
     fusionGlobalFPDim_numbering k (Equiv.refl (SimpleClass C))]
-  symm
-  exact Fintype.sum_equiv (labels C) _ _ fun i => by
+  exact Finset.sum_congr rfl fun i _ => by
     dsimp only [Equiv.refl_apply]
-    rw [TensorCat.FrobeniusPerron.FPdim_eq_of_iso (labelIso C i), fpDim k]
+    rw [fpDim k]
 
 end CatLib.QuantumTopology

@@ -11,12 +11,12 @@ import CatLib.QuantumTopology.MinimalExtension
 import CatLib.QuantumTopology.Ribbon
 import CatLib.QuantumTopology.Unitary
 import CatLib.FusionCategory.Witt.Positive
-import Canon.Other.Proofs.Lemmas.Category.ModularExtension.OddAmbient.Extension
-import Canon.Other.Proofs.Lemmas.Category.ModularExtension.OddAmbient.Scalars
-import Canon.Other.Proofs.Lemmas.Category.ModularExtension.OddAmbientOfCentre
-import Canon.Bridge.Proofs.ModularExtension
-import Canon.Bridge.Proofs.TensorCat.Unitary
-import Canon.Lemmas.TensorCat.VecG.SVecBridge
+import CatLib.FusionCategory.ModularExtension.OddAmbient.Extension
+import CatLib.FusionCategory.ModularExtension.OddAmbient.Scalars
+import CatLib.FusionCategory.ModularExtension.OddAmbientOfCentre
+import CatLib.FusionCategory.ModularExtension.Comparison
+import CatLib.FusionCategory.Unitarity.Linear.Comparison
+import CatLib.Models.GradedVec.Scalar.SVecBridge
 
 /-! # Unitary minimal extensions
 
@@ -44,25 +44,24 @@ theorem SuperCenter.exists_unitaryMinimalExtension {C : Type u} [Category.{v} C]
       IsMugerNondegenerate D ∧
       (∀ W, i.F.essImage W ↔ ∀ V, Centralizes (i.F.obj (s.F.obj V)) W) := by
   let := UnitaryFusionCategory.ofExisting C
-  let := isFusion ℂ C
-  let := tensorDagger C
+  let := AdmitsFusion.ofExisting ℂ C
   let := isUnitaryBraided C
   obtain ⟨r,hr⟩ := pseudoUnitary_iff_positiveRibbon.mp (Unitary.pseudoUnitary C)
-  have h : TensorCat.IsSuperModular C r.θ := by
-    refine ⟨⟨isFusion ℂ C, isRibbon r⟩, ?_,
-      ((slightlyDegenerate_iff (C := C)).mpr ⟨s⟩).trans TensorCat.VecG.isBraidedEquivalent_sVec⟩
+  have h : CatLib.TensorCategory.IsSuperModular C r.θ := by
+    refine ⟨⟨AdmitsFusion.ofExisting ℂ C, isRibbon r⟩, ?_,
+      ((slightlyDegenerate_iff (C := C)).mpr ⟨s⟩).trans CatLib.TensorCategory.VecG.isBraidedEquivalent_sVec⟩
     intro X hX
-    obtain ⟨t,pos,e⟩ := ((positive_iff r).mpr hr).2 (TensorCat.SimpleClass.mk X)
+    obtain ⟨t,pos,e⟩ := ((positive_iff r).mpr hr).2 (CatLib.SimpleClass.of X)
     refine ⟨t,pos,?_⟩
     rw [RingHom.id_apply] at e
-    rw [← e, TensorCat.ribbonScalarDim, TensorCat.ribbonScalarDim,
-      TensorCat.ribbonDim, TensorCat.ribbonDim, QuantumTopology.trace, QuantumTopology.trace,
-      endScalar, endScalar]
-    obtain ⟨j⟩ := TensorCat.SimpleClass.nonempty_out_mk_iso X
+    rw [← e, CatLib.TensorCategory.ribbonScalarDim, CatLib.TensorCategory.ribbonScalarDim,
+      CatLib.TensorCategory.ribbonDim, CatLib.TensorCategory.ribbonDim, QuantumTopology.trace, QuantumTopology.trace,
+      TensorCategory.endScalar_eq_unitEndEquiv, TensorCategory.endScalar_eq_unitEndEquiv]
+    obtain ⟨j⟩ := CatLib.SimpleClass.rep_iso X
     have z := r.trace_conjugate j (𝟙 _)
     rw [Category.id_comp, Iso.inv_hom_id] at z
     exact congrArg (TensorCategory.unitEndEquiv C ℂ).symm z
-  let := TensorCat.toOtherRibbonCategory r.θ (isRibbon r)
+  let := CatLib.TensorCategory.toOtherRibbonCategory r.θ (isRibbon r)
   have hb := h.toOtherSuperModular
   have := hb.1
   obtain ⟨A⟩ := hb.nonempty_oddAmbient
@@ -77,9 +76,9 @@ theorem SuperCenter.exists_unitaryMinimalExtension {C : Type u} [Category.{v} C]
   have := M.inclFull
   have := M.inclFaithful
   have := M.isModular
-  let := TensorCat.IsFusion.of_otherFusionCategory ℂ M.carrier
-  obtain ⟨d,m⟩ := TensorCat.exists_isUnitaryModular_of_other U
-  have hm : TensorCat.IsMinimalExtension M.incl := {
+  let := CatLib.AdmitsFusion.ofExisting ℂ M.carrier
+  obtain ⟨d,dl,m⟩ := CatLib.TensorCategory.UnitaryStructure.exists_isUnitaryModular U
+  have hm : CatLib.TensorCategory.IsMinimalExtension M.incl := {
     isFusion := inferInstance
     hasTrivialMugerCenter := m.hasTrivialMugerCenter
     additive := inferInstance
@@ -88,7 +87,7 @@ theorem SuperCenter.exists_unitaryMinimalExtension {C : Type u} [Category.{v} C]
     faithful := inferInstance
     centralizer_map_mugerCenter := M.centralizer_eq }
   obtain ⟨c,u⟩ := QuantumTopology.exists_unitary M.carrier
-  let := QuantumTopology.fusion ℂ M.carrier
+  let := AdmitsFusion.withDuals ℂ M.carrier
   let := BraidedFusionCategory.ofExisting ℂ M.carrier
   have nd : IsMugerNondegenerate M.carrier := trivialMuger_iff.mp m.hasTrivialMugerCenter
   let i : LinearBraidedEmbedding ℂ C M.carrier :=

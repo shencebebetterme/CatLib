@@ -8,8 +8,8 @@ module
 public import CatLib.QuantumTopology.Centralizer
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Identity
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.CentralizerBimonad
-public import Canon.CategoryTheory.Monad.CentralHopfMonad.Proofs.Quasitriangular
-public import Canon.CategoryTheory.Monad.CentralHopfMonad.Proofs.CentreIso
+public import CatLib.TensorCategory.Center.Monad.Quasitriangular
+public import CatLib.TensorCategory.Center.Monad.CentreIso
 
 /-! # Identify the central bimonad with CatLib's centralizer of the identity
 

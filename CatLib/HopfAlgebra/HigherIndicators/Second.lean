@@ -7,10 +7,10 @@ module
 
 public import CatLib.HopfAlgebra.HigherIndicators.Definition
 public import CatLib.HopfAlgebra.IntegralLines
-public import Canon.RingTheory.HopfAlgebra.FrobeniusSchur
-public import Canon.Hopf.Irreducible
+public import CatLib.HopfAlgebra.FrobeniusSchur
+public import CatLib.HopfAlgebra.Irreducible
 public import Mathlib.Analysis.Complex.Polynomial.Basic
-import Canon.RingTheory.HopfAlgebra.FrobeniusSchur.Proofs.Indicator
+import CatLib.HopfAlgebra.FrobeniusSchur.CauchyIndicator
 
 /-! # Second indicators of simple modules
 

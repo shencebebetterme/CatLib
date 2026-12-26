@@ -63,7 +63,7 @@ include c d sc sd hc hd
 simple objects of the chosen Deligne model and move the decomposition
 through the extension and its universal comparison. -/
 theorem deligneOfLift (h : (T.lift H).obj.IsEquivalence) :
-    TensorCat.IsDeligneProduct k H.obj := by
+    CatLib.TensorCategory.IsDeligneProduct k H.obj := by
   let L := (T.lift H).obj
   let : L.Additive := rightExactFunctor_le_additiveFunctor _ _ _ (T.lift H).property.1
   let b := simpleEquiv c d sc sd hc hd T
@@ -87,7 +87,7 @@ theorem deligneOfLift (h : (T.lift H).obj.IsEquivalence) :
       L.objObjPreimageIso Z⟩⟩
 
 theorem deligne_iff_lift :
-    TensorCat.IsDeligneProduct k H.obj ↔ (T.lift H).obj.IsEquivalence :=
+    CatLib.TensorCategory.IsDeligneProduct k H.obj ↔ (T.lift H).obj.IsEquivalence :=
   ⟨deligneLift T H c d sc sd hc hd, deligneOfLift T H c d sc sd hc hd⟩
 
 end CatLib.QuantumTopology

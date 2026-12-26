@@ -5,12 +5,12 @@ Created: 2026-12-26 16:22:05 +08:00
 -/
 module
 
-public import Canon.Hopf.Modulus
+public import CatLib.HopfAlgebra.Modulus
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.RingTheory.HopfAlgebra.Basic
-import Canon.Hopf.Modulus.Proofs
-import Canon.RingTheory.HopfAlgebra.AntipodeOrder.Proofs
+import CatLib.HopfAlgebra.Modulus.Theorems
+import CatLib.HopfAlgebra.AntipodeOrder.Theorems
 
 /-! # Radford's formula from integrals
 

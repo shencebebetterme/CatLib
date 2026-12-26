@@ -31,7 +31,7 @@ variable (k : Type u) [Field k] [IsAlgClosed k] {C D E : Type (u+1)}
 
 theorem pairDeligne [CharZero k] (ff : F.FullyFaithful) (gg : G.FullyFaithful)
     (test : ∀ W, G.essImage W ↔ ∀ X, Centralizes (F.obj X) W) (nd : IsMugerNondegenerate C) :
-    TensorCat.IsDeligneProduct k (F.prod G ⋙ tensor E) := by
+    CatLib.TensorCategory.IsDeligneProduct k (F.prod G ⋙ tensor E) := by
   let T := ofMultifusion k C D
   exact deligneOfLift T (pairBilinear k F G) (labelEquiv k C) (labelEquiv k D)
     (split_of_isAlgClosed _ k) (split_of_isAlgClosed _ k)
@@ -40,7 +40,7 @@ theorem pairDeligne [CharZero k] (ff : F.FullyFaithful) (gg : G.FullyFaithful)
 
 omit [F.Additive] [F.Linear k] [G.Additive] [G.Linear k] [IsAlgClosed k] in
 theorem pairProdBraided (h : ∀ X Y, Centralizes (F.obj X) (G.obj Y)) :
-    TensorCat.IsProdBraided (F.prod G ⋙ tensor E) := by
+    CatLib.TensorCategory.IsProdBraided (F.prod G ⋙ tensor E) := by
   let := pairBraided F G h
   exact fun X X' Y Y' => Functor.LaxBraided.braided (F := F.prod G ⋙ tensor E) (X,Y) (X',Y')
 

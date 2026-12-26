@@ -7,8 +7,8 @@ module
 
 public import CatLib.FusionCategory.Fermionic.Classes
 public import CatLib.QuantumTopology.MinimalExtension
-public import Canon.ModularExtension.MinimalClasses
-import Canon.Lemmas.ModularExtension.Relative.Torsor
+public import CatLib.FusionCategory.ModularExtension.MinimalClasses
+import CatLib.FusionCategory.ModularExtension.Relative.Torsor
 
 /-! # Comparing the marked extension relations and their quotients -/
 
@@ -23,7 +23,7 @@ variable {B : SuperWitt.Model ℂ}
 
 theorem equivalentExtension_iff {X Y : Witt.Model ℂ}
     (i : LinearBraidedEmbedding ℂ B.C X.C) (j : LinearBraidedEmbedding ℂ B.C Y.C) :
-    TensorCat.IsEquivalentExtension i.F j.F ↔ i.Over j := by
+    CatLib.TensorCategory.IsEquivalentExtension i.F j.F ↔ i.Over j := by
   constructor
   · rintro ⟨F, b, he, ha, hl, t, ht⟩
     exact ⟨{ equiv := F.asEquivalence, braided := b, additive := ha, linear := hl }, t, ht⟩
@@ -31,16 +31,16 @@ theorem equivalentExtension_iff {X Y : Witt.Model ℂ}
     exact ⟨e.equiv.functor, e.braided, inferInstance, e.additive, e.linear, t, ht⟩
 
 /-- Forget the chosen categorical structures, retaining the given marking. -/
-def minimalExtension (M : Extension B) : TensorCat.MinimalExtension B.C :=
+def minimalExtension (M : Extension B) : CatLib.TensorCategory.MinimalExtension B.C :=
   ⟨M.X.C, M.i.F, (isMinimalExtension_iff M.i).mpr M.minimal⟩
 
 /-- The equivalence relation remembers the monoidal comparison of the markings. -/
 theorem minimalClass_eq_iff (M N : Extension B) :
-    (Quot.mk _ (minimalExtension M) : TensorCat.MinimalMext B.C) =
+    (Quot.mk _ (minimalExtension M) : CatLib.TensorCategory.MinimalMext B.C) =
       Quot.mk _ (minimalExtension N) ↔ M.i.Over N.i :=
-  TensorCat.MinimalMext.mk_eq_iff.trans (equivalentExtension_iff M.i N.i)
+  CatLib.TensorCategory.MinimalMext.mk_eq_iff.trans (equivalentExtension_iff M.i N.i)
 
-def minimalClass : Extension.Classes B → TensorCat.MinimalMext B.C :=
+def minimalClass : Extension.Classes B → CatLib.TensorCategory.MinimalMext B.C :=
   Quotient.lift (fun M => Quot.mk _ (minimalExtension M)) fun M N h =>
     (minimalClass_eq_iff M N).mpr h
 
@@ -49,8 +49,8 @@ embedding. Choosing duals supplies the CatLib fusion structure. -/
 theorem minimalExtension_surjective (B : SuperWitt.Model ℂ) :
     Function.Surjective (minimalExtension (B := B)) := by
   intro E
-  obtain ⟨r⟩ := TensorCat.IsMultitensor.rigid (k := ℂ) (C := E.carrier)
-  let := fusion ℂ E.carrier
+  obtain ⟨r⟩ := CatLib.AdmitsMultitensor.hasDuals (k := ℂ) (C := E.carrier)
+  let := AdmitsFusion.withDuals ℂ E.carrier
   let := BraidedFusionCategory.ofExisting ℂ E.carrier
   let X : Witt.Model ℂ := ⟨E.carrier, trivialMuger_iff.mp E.isMinimalExtension.hasTrivialMugerCenter⟩
   let i : LinearBraidedEmbedding ℂ B.C X.C :=
@@ -59,7 +59,7 @@ theorem minimalExtension_surjective (B : SuperWitt.Model ℂ) :
 
 /-- Equivalence of the two marked quotients. -/
 def minimalClasses (B : SuperWitt.Model ℂ) :
-    Extension.Classes B ≃ TensorCat.MinimalMext B.C :=
+    Extension.Classes B ≃ CatLib.TensorCategory.MinimalMext B.C :=
   Equiv.ofBijective minimalClass (by
     constructor
     · intro x y

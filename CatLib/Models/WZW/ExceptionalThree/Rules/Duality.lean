@@ -51,7 +51,7 @@ theorem central_fixed (i : SimpleClass V)
   have w := p.central_self_dual all_self_dual four_self_dual _ h
   apply class_inj
   rw [dualHom_of,MulOpposite.unop_op] at w
-  exact (of_iso (@SimpleClass.repOfIso _ _ _ _ (simple_rightDual ℂ i.rep))).trans w
+  exact (of_iso (fusionDualClassRepIso ℂ i)).trans w
 
 attribute [local instance] xuFusion
 

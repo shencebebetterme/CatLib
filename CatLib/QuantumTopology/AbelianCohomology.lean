@@ -6,9 +6,9 @@ Created: 2026-12-26 19:06:08 +08:00
 module
 
 public import CatLib.GroupTheory.AbelianTracePullback
-public import Canon.GroupCohomology.AbelianCohomologyComap
-public import Canon.Algebra.QuadraticForm.MulQuadraticForms
-import Canon.GroupCohomology.AbelianCohomology.Proofs
+public import CatLib.GroupTheory.AbelianCohomologyComap
+public import CatLib.Algebra.QuadraticForm.MulQuadraticForms
+import CatLib.GroupTheory.AbelianCohomology.Theorems
 
 /-! # The two models of abelian third cohomology (R605–606)
 

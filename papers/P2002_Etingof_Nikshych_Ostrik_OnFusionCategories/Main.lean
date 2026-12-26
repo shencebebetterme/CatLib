@@ -28,4 +28,6 @@ open CatLib CatLib.DavydovYetter
 #check tensor_formal_rigidity
 #check Categorification.finite_categorifications
 #check Categorification.finite_multifusion_categorifications
+#check Categorification.finite_based_multifusion_family
+#check Categorification.SemisimpleModel.finite_classes
 #check finite_tensorFunctors_to_multifusion

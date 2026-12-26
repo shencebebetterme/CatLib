@@ -71,6 +71,7 @@ theorem fibonacci_path (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj 
   let e := pairClasses ℂ C F
   let one := fusionUnitClass (C := C) ℂ
   let h := fusionUnitClassRepIso (C := C) ℂ
+  let := RightRigidCategory.rightDual (𝟙_ C)
   let sd : one.rep ≅ one.repᘁ := h ≪≫ (FusionCenter.unitRightDual (C := C)).symm ≪≫ dualIso h
   let td := a ≪≫ tauSelfDual ≪≫ dualIso a
   have repeatHit (x : SimpleClass C) (hx : x.rep ≅ x.repᘁ) :

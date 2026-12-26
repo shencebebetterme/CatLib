@@ -6,12 +6,11 @@ Created: 2026-12-26 18:30:10 +08:00
 module
 
 public import CatLib.Modular.ProjectiveCongruenceOver
-public import CatLib.Modular.ReindexProjective
 public import CatLib.Modular.IntegerGaussSumOver
-public import Canon.FieldTheory.MaxCyclotomic
+public import CatLib.NumberTheory.Cyclotomic.Maximal
 import CatLib.QuantumTopology.ModularMatrices
-import Canon.TensorCat.ModularGroupRep.Proofs
-import Canon.TensorCat.TwistGaussSum.Proofs
+import CatLib.Modular.Representation.Group.Theorems
+import CatLib.TensorCategory.TwistGaussSum.Theorems
 
 /-! # Cyclotomic modular data over the ground field (R568–569)
 
@@ -51,7 +50,7 @@ theorem cyclotomicConj_ribbonDimension (i : I) {z : K} (hz : (z : k) = d i) :
     cyclotomicConj k z = z := by
   let := BraidedFusionCategory.ofExisting k C
   exact (QuantumTopology.premodular k r).cyclotomicConj_ribbonScalarDim k
-    (QuantumTopology.labels C i) (hz.trans (QuantumTopology.dimension k r i).symm)
+    i (hz.trans (QuantumTopology.dimension k r i).symm)
 
 /-- No modularity or matrix inversion is required for cyclotomicity of S. -/
 theorem sMatrix_mem_maxCyclotomic (i j : I) : r.sMatrix k i j ∈ K := by
@@ -134,29 +133,10 @@ theorem exists_cyclotomic_projective_representation (hm : r.IsModular k) (ι : K
         ∃! ρ : SL(2, ℤ) →* PGL(I,ℂ),
           ρ ModularGroup.S = ProjGenLinGroup.mk A ∧ ρ ModularGroup.T = ProjGenLinGroup.mk B := by
   let := BraidedFusionCategory.ofExisting k C
-  let e := QuantumTopology.labels C
-  let := Fintype.ofEquiv _ e
-  obtain ⟨s, b, D, z, hs, hb, hd, hz, he, A, B, ha, hc, ρ, ⟨hS,hT⟩, _⟩ :=
-    (TensorCat.modular_projective_representation_proved r.θ
+  obtain ⟨s, b, D, z, hs, hb, hd, hz, he, rep⟩ :=
+    (TensorCategory.modular_projective_representation_proved r.θ
       ((QuantumTopology.modularCriterion k r).mpr hm)).2.2 ι
-  refine ⟨s.submatrix e e, b.submatrix e e, D, z, ?_, ?_,
-    hd.trans (QuantumTopology.premodularDim k r), hz, he, reindexGL ℂ e.symm A,
-    reindexGL ℂ e.symm B, ?_, ?_, (reindexPGL ℂ e.symm).toMonoidHom.comp ρ, ⟨?_, ?_⟩, ?_⟩
-  · change (s.map (K).subtype).submatrix e e = _
-    rw [hs]
-    exact QuantumTopology.matrixS k r
-  · change (b.map (K).subtype).submatrix e e = _
-    rw [hb]
-    exact QuantumTopology.matrixT k r
-  · rw [reindexGL_val,ha]; rfl
-  · rw [reindexGL_val,hc]; rfl
-  · rw [MonoidHom.comp_apply, hS]; rfl
-  · rw [MonoidHom.comp_apply, hT]; rfl
-  · rintro ψ ⟨a,b'⟩
-    apply MonoidHom.eq_of_eqOn_dense SpecialLinearGroup.SL2Z_generators
-    rintro g (rfl|hg)
-    · rw [a, MonoidHom.comp_apply, hS]; rfl
-    · obtain rfl := Set.mem_singleton_iff.mp hg
-      rw [b', MonoidHom.comp_apply, hT]; rfl
+  exact ⟨s, b, D, z, hs.trans (QuantumTopology.matrixS k r), hb.trans (QuantumTopology.matrixT k r),
+    hd.trans (QuantumTopology.premodularDim k r), hz, he, rep⟩
 
 end CatLib.FusionCenter

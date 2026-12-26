@@ -6,10 +6,13 @@ Created: 2026-12-26 18:18:48 +08:00
 module
 
 public import CatLib.QuantumTopology.GaussSums
-public import CatLib.QuantumTopology.FusionRules
+public import CatLib.FusionCategory.Grothendieck.FusionDuality
+public import CatLib.TensorCategory.SimpleClassDuality
+public import CatLib.TensorCategory.Braided.Fusion
+public import CatLib.TensorCategory.UnitScalar
 public import CatLib.Modular.SplitCriterion
-public import Canon.Lemmas.TensorCat.ModularRep
-import Canon.TensorCat.ModularGroupRep.Proofs
+public import CatLib.Modular.Representation.Calculations
+import CatLib.Modular.Representation.Group.Theorems
 
 /-! # Both modular matrix conventions on the actual simple labels
 
@@ -30,59 +33,36 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 local notation "L" => SimpleClass C
 local notation "S" => r.sMatrix k
 local notation "t" => twistScalar k r
-local notation "J" => TensorCat.SimpleClass C
-local notation "R" => Matrix.reindexAlgEquiv k k (Equiv.symm (labels C))
 
-section Matrices
-variable [Fintype (TensorCat.SimpleClass C)] [DecidableEq (TensorCat.SimpleClass C)]
-
-omit [IsAlgClosed k] in
-theorem matrixS : R (TensorCat.sMatrix k r.θ) = S :=
-  Matrix.ext fun i j => entry k r i j
-
-theorem matrixDualS : R (TensorCat.dualSMatrix k r.θ) =
+theorem matrixDualS : TensorCategory.dualSMatrix k r.θ =
     Matrix.of fun i j : L => S (fusionDualClass k i) j := by
-  let := isFusion k C
+  let := AdmitsFusion.ofExisting k C
   ext i j
-  change TensorCat.dualSMatrix k r.θ (labels C i) (labels C j) = S _ _
-  rw [TensorCat.dualSMatrix_apply_eq_sMatrix, ← labelDual, entry]
+  rw [TensorCategory.dualSMatrix_apply_eq_sMatrix, SimpleClass.dual_eq_fusionDualClass, entry]
+  rfl
 
-theorem matrixT : R (TensorCat.tMatrix k r.θ) = diagonal (fun i : L => (t i)⁻¹) := by
-  change (diagonal fun a : J => (TensorCat.twistScalar k r.θ a.out)⁻¹).submatrix (labels C) (labels C) = _
-  rw [submatrix_diagonal_equiv]
-  exact congrArg diagonal (funext fun i => congrArg Inv.inv (twist k r i))
+theorem matrixT : TensorCategory.tMatrix k r.θ = diagonal (fun i : L => (t i)⁻¹) :=
+  congrArg diagonal (funext fun i => congrArg Inv.inv (twist k r i))
 
-theorem matrixTwist : R (TensorCat.twistMatrix k r.θ) = diagonal t := by
-  change (diagonal fun a : J => TensorCat.twistScalar k r.θ a.out).submatrix (labels C) (labels C) = _
-  rw [submatrix_diagonal_equiv]
-  exact congrArg diagonal (funext (twist k r))
+theorem matrixTwist : TensorCategory.twistMatrix k r.θ = diagonal t :=
+  congrArg diagonal (funext (twist k r))
 
-theorem twistOrder :
-    orderOf (TensorCat.twistMatrix k r.θ) = orderOf (diagonal t) := by
-  rw [← matrixTwist k r]
-  exact (orderOf_injective (R).toMonoidHom (R).injective _).symm
-
-end Matrices
+theorem twistOrder : orderOf (TensorCategory.twistMatrix k r.θ) = orderOf (diagonal t) :=
+  congrArg orderOf (matrixTwist k r)
 
 /-- The two unnormalized relations over the ground field (R568). -/
 theorem modularRelations (h : r.IsModular k) :
     (S * diagonal (fun i : L => (t i)⁻¹)) ^ 3 = negativeGaussSum k r • S ^ 2 ∧
       S ^ 4 = (∑ i : L, ribbonSimpleDimensionOver k r i ^ 2) ^ 2 • (1 : Matrix L L k) := by
-  let := Fintype.ofEquiv _ (labels C)
-  have m := TensorCat.modular_projective_representation_proved r.θ ((modularCriterion k r).mpr h)
-  have c := congrArg R m.1
-  have d := congrArg R m.2.1
-  rw [map_pow, map_mul, map_smul, map_pow, matrixS, matrixT, gaussSum_neg_one] at c
-  rw [map_pow, map_smul, map_one, matrixS, premodularDim] at d
-  exact ⟨c,d⟩
+  have m := CatLib.TensorCategory.modular_projective_representation_proved r.θ ((modularCriterion k r).mpr h)
+  exact ⟨by simpa only [matrixS, matrixT, gaussSum_neg_one] using m.1,
+    by simpa only [matrixS, premodularDim] using m.2.1⟩
 
 /-- Positive twists give a second cubic identity with the other Gauss sum. -/
 theorem dualModularRelation (h : r.IsModular k) :
     let U := Matrix.of fun i j : L => S (fusionDualClass k i) j
     (U * diagonal t) ^ 3 = positiveGaussSum k r • U ^ 2 := by
-  let := Fintype.ofEquiv _ (labels C)
-  have c := congrArg R (((modularCriterion k r).mpr h).dualSMatrix_mul_twistMatrix_pow_three k)
-  rw [map_pow, map_mul, map_smul, map_pow, matrixDualS, matrixTwist, gaussSum_one] at c
-  exact c
+  simpa only [matrixDualS, matrixTwist, gaussSum_one] using
+    ((modularCriterion k r).mpr h).dualSMatrix_mul_twistMatrix_pow_three k
 
 end CatLib.QuantumTopology

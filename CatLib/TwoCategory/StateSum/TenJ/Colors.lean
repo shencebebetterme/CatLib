@@ -7,6 +7,7 @@ module
 
 public import CatLib.TwoCategory.StateSum.TenJ.Spherical
 public import CatLib.TwoCategory.Structural.Dimension.Presemisimple
+public import CatLib.TwoCategory.Structural.Dimension.Cyclotomic
 
 /-! # The skeletal colours and local normalization factors
 
@@ -103,6 +104,32 @@ theorem weight_ne_zero (x : Edge B) : x.weight k S h ≠ 0 := by
   exact inv_ne_zero (mul_ne_zero (mul_ne_zero (x.sphere_ne_zero k S h)
     (loopDim_ne_zero k x.obj)) (Nat.cast_ne_zero.mpr (x.count_pos k).ne'))
 
+omit [CharZero k] in
+/-- The sphere cancels in the local factor before summing over colours. -/
+theorem sphere_mul_weight (x : Edge B) :
+    x.sphere k S h * x.weight k S h =
+      (loopDim k x.obj)⁻¹ * (x.count k : k)⁻¹ := by
+  rw [weight, mul_inv, mul_inv, ← mul_assoc, ← mul_assoc,
+    mul_inv_cancel₀ (x.sphere_ne_zero k S h), one_mul]
+
+/-- The normalized local factor lies in the real cyclotomic field,
+independently of the chosen sphere evaluation. -/
+theorem sphere_mul_weight_real (x : Edge B) :
+    x.sphere k S h * x.weight k S h ∈ maxCyclotomicReal k := by
+  rw [sphere_mul_weight]
+  exact mul_mem (inv_mem (loopDim_arithmetic k x.obj).1) (inv_mem (natCast_mem _ _))
+
+/-- One finite cyclotomic field contains the global normalization, its
+inverse, and every normalized edge factor. -/
+theorem weights_cyclotomic :
+    ∃ n : ℕ, n ≠ 0 ∧ dimension k B ∈ indicatorValueField k n ∧
+      (dimension k B)⁻¹ ∈ indicatorValueField k n ∧
+      ∀ x : Edge B, x.sphere k S h * x.weight k S h ∈ indicatorValueField k n := by
+  obtain ⟨n, hn, d, _, m⟩ := dimension_cyclotomic k B
+  refine ⟨n, hn, d, inv_mem d, fun x => ?_⟩
+  rw [sphere_mul_weight]
+  exact mul_mem (inv_mem (m x.obj)) (inv_mem (natCast_mem _ _))
+
 /-- The component multiplicity cancels exactly in the sum of edge weights
 against their sphere evaluations. Each component contributes once. -/
 theorem weighted_spheres [Fintype (Edge B)] :
@@ -119,8 +146,7 @@ theorem weighted_spheres [Fintype (Edge B)] :
       rw [x.property, Nat.card_eq_fintype_card]
     have d : loopDim k x.val.obj = componentDim k c :=
       congrArg (componentDim k) x.property
-    rw [weight, hx, d, mul_inv, mul_inv, ← mul_assoc, ← mul_assoc,
-      mul_inv_cancel₀ (x.val.sphere_ne_zero k S h), one_mul]
+    rw [sphere_mul_weight, hx, d]
   rw [Finset.sum_congr rfl (fun x _ => e x), Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   obtain ⟨x,hx⟩ := onto k c
   let : Nonempty I := ⟨⟨x,hx⟩⟩

@@ -9,9 +9,9 @@ public import CatLib.QuantumTopology.Deligne
 public import CatLib.QuantumTopology.Pivotal
 public import CatLib.QuantumTopology.RibbonMatrix
 public import CatLib.FusionCategory.Center.NondegeneratePairs
-public import Canon.TensorCat.ProdBraided
-public import Canon.Lemmas.CategoryTheory.DualityFunctor.Additional
-import Canon.TensorCat.DrinfeldCenterFactorization.Proofs
+public import CatLib.TensorCategory.ProdBraided
+public import CatLib.CategoryTheory.DualityFunctor.Properties
+import CatLib.TensorCategory.DrinfeldCenterFactorization.Theorems
 
 /-! # Factorization by the two central sections of a modular category (R507)
 
@@ -22,26 +22,26 @@ braiding. Both external functors reduce to Mathlib's central embeddings.
 public section
 namespace CatLib.QuantumTopology
 open CategoryTheory MonoidalCategory FusionCenter
-open CategoryTheory.PivotalCategoryB (pivotalIso pivotalIso_naturality)
+open CatLib.ChosenPivotal (pivotalIso pivotalIso_naturality)
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 650000
 
 theorem pairBraided (C : Type*) [Category* C] [MonoidalCategory C] [BraidedCategory C] :
-    @TensorCat.IsProdBraided C _ _ _ C _ _ (reverseBraiding C) (Center C) _ _ _
+    @CatLib.TensorCategory.IsProdBraided C _ _ _ C _ _ (reverseBraiding C) (Center C) _ _ _
       (((Center.ofBraided C).prod (reverseBraided (A := C))) ⋙ tensor (Center C)) _ :=
-  TensorCat.DrinfeldCenter.isProdBraided_ofBraided_ofReverseBraided
+  CatLib.TensorCategory.DrinfeldCenter.isProdBraided_ofBraided_ofReverseBraided
 
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [BraidedFusionCategory k C]
 
 theorem centerProduct (r : RibbonStructure C) (hm : r.IsModular k) :
-    TensorCat.IsDeligneProduct k
+    CatLib.TensorCategory.IsDeligneProduct k
       (((Center.ofBraided C).prod (reverseBraided (A := C))) ⋙ tensor (Center C)) := by
-  let := pivotal r.toBraidingTwist.toPivotal
-  let := (spherical_iff _).mpr r.isTraceSpherical
-  have h : TensorCat.IsModular k (TensorCat.pivotalTwist C pivotalIso pivotalIso_naturality) := by
+  let := r.toBraidingTwist.toPivotal
+  have : TraceSpherical C := ⟨r.isTraceSpherical⟩
+  have h : CatLib.TensorCategory.IsModular k (CatLib.TensorCategory.pivotalTwist C pivotalIso pivotalIso_naturality) := by
     rw [ribbon_pivotalTwist r]
     exact (modularCriterion k r).mpr hm
-  have e := TensorCat.isDeligneProduct_drinfeldCenter_of_isModular_proved h
+  have e := CatLib.TensorCategory.isDeligneProduct_drinfeldCenter_of_isModular_proved h
   exact (@e.2 (inferInstanceAs (Preadditive (Center C))) (inferInstanceAs (Linear k (Center C)))
     ⟨fun f g => rfl, fun a f => rfl⟩).1
 
@@ -51,7 +51,7 @@ open MonoidalOpposite Opposite
 The order of tensor factors in the target of duality is reversed. -/
 theorem centerOppositeProduct (r : RibbonStructure C) (hm : r.IsModular k) :
     letI := Linear.opLinear k C
-    TensorCat.IsDeligneProduct k
+    CatLib.TensorCategory.IsDeligneProduct k
       (((Center.ofBraided C).prod (rightDualOpFunctor C ⋙ unmopFunctor C ⋙
         reverseBraided (A := C))) ⋙ tensor (Center C)) := by
   let := Linear.opLinear k C
