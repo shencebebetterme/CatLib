@@ -6,6 +6,7 @@ Created: 2026-12-11 00:56:55 +08:00
 module
 
 public import CatLib.Witt
+public import CatLib.FusionCategory.Fermionic.Fiber
 
 /-! # Slightly degenerate categories and the super-Witt group -/
 
@@ -50,3 +51,9 @@ public import CatLib.Witt
 #check CatLib.SuperWitt.baseChange_surjective
 #check CatLib.SuperWitt.exists_split_representative
 #check CatLib.SuperWitt.classOf_surjective
+
+-- Witt classes of extensions, without a chosen initial extension.
+#check CatLib.Fermionic.exists_extension
+#check CatLib.Fermionic.sixteen
+#check CatLib.Fermionic.realizedEquiv
+#check CatLib.Fermionic.card_realized

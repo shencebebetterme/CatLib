@@ -33,7 +33,7 @@ theorem four_class (dim : fusionGlobalFPDim (C := X.C) ℂ = 4) (h : X.HasFermio
   exact ⟨⟨n,hn⟩, ((FermionicFour.of_ribbon (X := X) h dim hr e.symm).class_eq y).trans d⟩
 
 /-- Witt classes of actual minimal extensions form one full coset.
-The theorem starts with an extension and concerns Witt classes. -/
+The chosen origin specifies the coordinates in the coset. -/
 theorem Extends.spectrum (x : Extends B X) (c : WittGroup ℂ) :
     (∃ Y : Witt.Model ℂ, Extends B Y ∧ classOf Y = c) ↔
       ∃! i : Fin 16, c = classOf X + i.val • classOf Ising.model := by
@@ -47,19 +47,36 @@ theorem Extends.spectrum (x : Extends B X) (c : WittGroup ℂ) :
   · rintro ⟨i,rfl,_⟩
     exact x.rotate i.val
 
-/-- The canonical map from the sixteen choices to realized Witt classes
-is a bijection, without any choice of representatives in the codomain. -/
-def Extends.equiv (x : Extends B X) : Fin 16 ≃
-    {c : WittGroup ℂ // ∃ Y : Witt.Model ℂ, Extends B Y ∧ classOf Y = c} := by
-  let f : Fin 16 → {c : WittGroup ℂ // ∃ Y : Witt.Model ℂ, Extends B Y ∧ classOf Y = c} :=
-    fun i => ⟨classOf X + i.val • classOf Ising.model, x.rotate i.val⟩
-  refine Equiv.ofBijective f ⟨fun i j h => distinct (add_left_cancel (congrArg Subtype.val h)), ?_⟩
+/-- Coordinates for any family with the prescribed realized spectrum. -/
+def equivOfSpectrum {P : Witt.Model ℂ → Prop} (x : WittGroup ℂ)
+    (spectrum : ∀ c : WittGroup ℂ, (∃ Y, P Y ∧ classOf Y = c) ↔
+      ∃! i : Fin 16, c = x + i.val • classOf Ising.model) :
+    Fin 16 ≃ {c : WittGroup ℂ // ∃ Y, P Y ∧ classOf Y = c} := by
+  let f (i : Fin 16) := x + i.val • classOf Ising.model
+  have unique (i : Fin 16) : ∃! j : Fin 16, f i = x + j.val • classOf Ising.model :=
+    ⟨i,rfl,fun j h => distinct (add_left_cancel h.symm)⟩
+  refine Equiv.ofBijective (fun i => ⟨f i,(spectrum _).mpr (unique i)⟩)
+    ⟨fun _ _ h => distinct (add_left_cancel (congrArg Subtype.val h)),?_⟩
   intro c
-  obtain ⟨i,hi,_⟩ := (x.spectrum c.val).mp c.property
-  exact ⟨i,Subtype.ext hi.symm⟩
+  obtain ⟨i,h,_⟩ := (spectrum c.val).mp c.property
+  exact ⟨i,Subtype.ext h.symm⟩
 
-theorem Extends.card (x : Extends B X) :
-    Nat.card {c : WittGroup ℂ // ∃ Y : Witt.Model ℂ, Extends B Y ∧ classOf Y = c} = 16 :=
+/-- Witt classes of targets of actual minimal extensions of the fixed base. -/
+abbrev Realized (B : SuperWitt.Model ℂ) :=
+  {c : WittGroup ℂ // ∃ Y : Witt.Model ℂ, Extends B Y ∧ classOf Y = c}
+
+/-- A coordinate chart with the given origin. -/
+def Extends.equiv (x : Extends B X) : Fin 16 ≃ Realized B :=
+  equivOfSpectrum (classOf X) x.spectrum
+
+theorem Extends.card (x : Extends B X) : Nat.card (Realized B) = 16 :=
   (Nat.card_congr x.equiv.symm).trans (Nat.card_fin 16)
+
+/-- Choose the origin supplied by existence of minimal extensions. -/
+def realizedEquiv (B : SuperWitt.Model ℂ) : Fin 16 ≃ Realized B :=
+  (exists_extension B).choose_spec.equiv
+
+theorem card_realized (B : SuperWitt.Model ℂ) : Nat.card (Realized B) = 16 :=
+  (Nat.card_congr (realizedEquiv B).symm).trans (Nat.card_fin 16)
 
 end CatLib.Fermionic

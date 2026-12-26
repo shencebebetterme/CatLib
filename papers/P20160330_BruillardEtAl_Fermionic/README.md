@@ -40,6 +40,12 @@ The [unitary Deligne product](../../CatLib/FusionCategory/Unitarity/Deligne.lean
 
 ## The sixteen Witt classes
 
+For every slightly degenerate braided fusion category over ℂ the
+[existence theorem](../../CatLib/FusionCategory/SuperWitt/ExtensionExistence.lean)
+supplies the initial extension. The resulting `Fermionic.card_realized` takes
+only the base category with its specified super center. If an origin is already
+available, `Extends.equiv` gives coordinates relative to that origin.
+
 The extension results use linear braided embeddings of complex braided fusion categories. Minimality means that the embedded category is the centralizer of its copy of sVec. Equivalently the ambient Frobenius–Perron dimension is twice that of the subcategory.
 
 - [Theorem 3.13](../../CatLib/FusionCategory/Fermionic/Extension.lean) uses the order-two boson given by the pair of fermions, its connected étale algebra and free local induction. The [Hom calculation](../../CatLib/FusionCategory/Fermionic/Induction.lean) proves full faithfulness. [Repeated Ising shifts](../../CatLib/FusionCategory/Fermionic/Sixteen.lean) realize sixteen distinct Witt classes. The central charge calculation uses positive ribbons.
@@ -57,4 +63,4 @@ At level two the even sector has dimension two, so the transparent sVec embeddin
 
 For [Corollary 3.12](../../CatLib/FusionCategory/Fermionic/SplitClosures.lean), take the Deligne products of the modular factor with these sixteen categories. Conversely, in any closure the centralizer of the modular factor has dimension four, and the inclusion reflects the fermion. This proves the count up to braided equivalence for split categories. With unitary structures and positive ribbon on the modular factor, the products give unitary representatives, and the equivalences respect positive twists.
 
-In general the count assumes one minimal extension. It does not establish existence for every super-modular category or classify extensions up to equivalence over the base. Conjecture 3.9 is outside this claim. The reader leaves out the twisted-double examples and the individual fusion tables in §3.7.
+The unconditional count above concerns Witt classes of algebraic extensions. The unitary construction requires a unitary realization of one extension. Equivalence over the base additionally remembers the marking. The reader leaves out the twisted-double examples and the individual fusion tables in §3.7.

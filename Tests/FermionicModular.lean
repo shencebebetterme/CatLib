@@ -86,6 +86,8 @@ open CatLib
 #print axioms Fermionic.distinct
 #print axioms Fermionic.Extends.rotate
 #print axioms Fermionic.Extends.sixteen
+#print axioms Fermionic.exists_extension
+#print axioms Fermionic.sixteen
 
 -- Theorem 3.14. Compare arbitrary minimal extensions by their common diagonal.
 #print axioms Fermionic.Extends.baseChange
@@ -102,6 +104,8 @@ open CatLib
 #print axioms Fermionic.Extends.spectrum
 #print axioms Fermionic.Extends.equiv
 #print axioms Fermionic.Extends.card
+#print axioms Fermionic.realizedEquiv
+#print axioms Fermionic.card_realized
 
 -- Theorem 3.1. The split criterion.
 #print axioms Fermionic.Split
@@ -284,3 +288,11 @@ open CatLib
 #print axioms Fermionic.Zest.Marked.action
 #print axioms Fermionic.Zest.Marked.generator
 #print axioms Fermionic.Zest.Marked.free
+
+example (B : SuperWitt.Model ℂ) :
+    Nat.card {c : WittGroup ℂ // ∃ Y, Fermionic.Extends B Y ∧ Witt.classOf Y = c} = 16 :=
+  Fermionic.card_realized B
+
+example (B : SuperWitt.Model ℂ) :
+    ∃ U : Fin 16 → Witt.Model ℂ, (∀ i, Fermionic.Extends B (U i)) ∧
+      Function.Injective (fun i => Witt.classOf (U i)) := Fermionic.sixteen B

@@ -40,10 +40,8 @@ embeddings preserve daggers and twists and have unitary constraints. -/
 theorem sixteen (h : UnitaryExtends B X) :
     ∃ U : Fin 16 → Witt.Model ℂ, (∀ i, UnitaryExtends B (U i)) ∧
       (∀ i, classOf (U i) = classOf X + i.val • classOf Ising.model) ∧
-      Function.Injective (fun i => classOf (U i)) := by
-  choose U e d using fun i : Fin 16 => h.rotate i.val
-  refine ⟨U,e,d,fun i j eq => distinct ?_⟩
-  exact add_left_cancel ((d i).symm.trans (eq.trans (d j)))
+      Function.Injective (fun i => classOf (U i)) :=
+  sixteen_of_rotate (classOf X) h.rotate
 
 /-- Theorem 3.14. The constructed unitary closures exhaust even the
 Witt classes of algebraic minimal extensions. -/
@@ -57,13 +55,8 @@ theorem spectrum (h : UnitaryExtends B X) (c : WittGroup ℂ) :
   exact h.rotate i.val
 
 def equiv (h : UnitaryExtends B X) : Fin 16 ≃
-    {c : WittGroup ℂ // ∃ Y : Witt.Model ℂ, UnitaryExtends B Y ∧ classOf Y = c} := by
-  let f : Fin 16 → {c : WittGroup ℂ // ∃ Y : Witt.Model ℂ, UnitaryExtends B Y ∧ classOf Y = c} :=
-    fun i => ⟨classOf X + i.val • classOf Ising.model, h.rotate i.val⟩
-  refine Equiv.ofBijective f ⟨fun i j eq => distinct (add_left_cancel (congrArg Subtype.val eq)), ?_⟩
-  intro c
-  obtain ⟨i,hi,_⟩ := (h.spectrum c.val).mp c.property
-  exact ⟨i,Subtype.ext hi.symm⟩
+    {c : WittGroup ℂ // ∃ Y : Witt.Model ℂ, UnitaryExtends B Y ∧ classOf Y = c} :=
+  equivOfSpectrum (classOf X) h.spectrum
 
 theorem card (h : UnitaryExtends B X) :
     Nat.card {c : WittGroup ℂ // ∃ Y : Witt.Model ℂ, UnitaryExtends B Y ∧ classOf Y = c} = 16 :=

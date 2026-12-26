@@ -86,6 +86,8 @@ open CatLib
 #check Fermionic.distinct
 #check Fermionic.Extends.rotate
 #check Fermionic.Extends.sixteen
+#check Fermionic.exists_extension
+#check Fermionic.sixteen
 
 -- Theorem 3.14. Compare arbitrary minimal extensions by their common diagonal.
 #check Fermionic.Extends.baseChange
@@ -102,6 +104,8 @@ open CatLib
 #check Fermionic.Extends.spectrum
 #check Fermionic.Extends.equiv
 #check Fermionic.Extends.card
+#check Fermionic.realizedEquiv
+#check Fermionic.card_realized
 
 -- Theorem 3.1. The split criterion.
 #check Fermionic.Split
