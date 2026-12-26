@@ -53,3 +53,16 @@ and [ribbon comparison](../../CatLib/QuantumTopology/Ribbon.lean) transfer
 these proofs to [right modules of the twisted double](../../CatLib/Modular/MignardSchauenburg.lean).
 The [paper guide](../../papers/P20170809_Mignard_Schauenburg_ModularData/README.md)
 describes the normalization and the consequences for rank finiteness.
+
+## Four-dimensional state sum
+
+R1501 and R1502 give the [oriented bistellar and PL invariance proofs](Canon/DouglasReutter/SingularManifold/Proofs.lean).
+They combine the local (3,3), (2,4) and (1,5) calculations with vertex exchanges,
+a comparison of skeletons and the singular version of Pachner's theorem.
+The [formula](Canon/DouglasReutter/Invariant.lean) sums over object, 1-morphism
+and basis labels. It applies to spherical prefusion 2-categories over an algebraically
+closed field of characteristic zero.
+
+The PL arguments use [CatLib's finite barycentric coordinates](../../CatLib/Topology/Barycentric.lean).
+The scalar identification of endomorphisms of the unit factors through
+`End.linearEquiv` so the trace and its pairing act on the original hom spaces.
