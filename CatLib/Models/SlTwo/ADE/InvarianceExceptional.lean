@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import Canon.Lemmas.ModularInvariant.SlTwo.Invariant
+public import CatLib.Models.SlTwo.ADE.Invariant
 
 @[expose] public section
 /-!
@@ -15,13 +15,13 @@ computation with integers; at `n = 18` it also uses `sin (π / 2) = 2 sin (π / 
 
 ## Main results
 
-* `ModularInvariant.SlTwo.isInvariant_candE6`, `ModularInvariant.SlTwo.isInvariant_candE7`,
-  `ModularInvariant.SlTwo.isInvariant_candE8`: the exceptional candidates are invariants.
+* `CatLib.SlTwo.Height.isInvariant_candE6`, `CatLib.SlTwo.Height.isInvariant_candE7`,
+  `CatLib.SlTwo.Height.isInvariant_candE8`: the exceptional candidates are invariants.
 -/
 
 open Finset
 
-namespace ModularInvariant.SlTwo
+namespace CatLib.SlTwo.Height
 
 /-- The coefficient of the value at `j ≤ n / 2` in the value at `x` of the kernel. -/
 def coord (n : ℕ) (x : ℤ) (j : ℕ) : ℤ :=
@@ -142,4 +142,4 @@ theorem isInvariant_candE7 : IsInvariant 18 candE7 := by
     rw [show ((9 : ℕ) : ℤ) = 9 from rfl, show ((3 : ℕ) : ℤ) = 3 from rfl, sn_eighteen_nine]
     linear_combination sn 18 3 * h39'
 
-end ModularInvariant.SlTwo
+end CatLib.SlTwo.Height

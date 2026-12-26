@@ -73,7 +73,7 @@ example : {Z | IsInvariant 4 Z}.ncard = 2 := (invariant_ncard 4).trans (by decid
 example : {Z | IsInvariant 10 Z}.ncard = 3 := (invariant_ncard 10).trans (by decide)
 example : {Z | IsInvariant 16 Z}.ncard = 3 := (invariant_ncard 16).trans (by decide)
 example : {Z | IsInvariant 28 Z}.ncard = 3 := (invariant_ncard 28).trans (by decide)
-example : IsInvariant 16 AffineSl2.exceptionalE7 := ADE.E7.invariant
+example : IsInvariant 16 exceptionalE7 := ADE.E7.invariant
 
 example (k : ℕ) [Fintype (SimpleClass (SU2 k))] :
     {Z | (RibbonCategory.ribbon (C := SU2 k)).IsInvariant ℂ Z}.ncard = invariantCount k :=

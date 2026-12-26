@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import Canon.Lemmas.ModularInvariant.SlTwo.Matrix
+public import CatLib.Models.SlTwo.ADE.Matrix
 
 @[expose] public section
 /-!
@@ -14,18 +14,18 @@ shifted labels.
 
 ## Main results
 
-* `ModularInvariant.SlTwo.toMatrix_candA`, `ModularInvariant.SlTwo.toMatrix_candD`,
-  `ModularInvariant.SlTwo.toMatrix_candE6`, `ModularInvariant.SlTwo.toMatrix_candE7`,
-  `ModularInvariant.SlTwo.toMatrix_candE8`.
+* `CatLib.SlTwo.Height.toMatrix_candA`, `CatLib.SlTwo.Height.toMatrix_candD`,
+  `CatLib.SlTwo.Height.toMatrix_candE6`, `CatLib.SlTwo.Height.toMatrix_candE7`,
+  `CatLib.SlTwo.Height.toMatrix_candE8`.
 -/
 
 open Matrix
 
-namespace ModularInvariant.SlTwo
+namespace CatLib.SlTwo.Height
 
 /-- An indicator vector at a label. -/
 theorem labelVector_mul_labelVector (k : ℕ) (J K : Finset ℕ) (a b : Fin (k + 1)) :
-    AffineSl2.labelVector k J a * AffineSl2.labelVector k K b =
+    CatLib.SlTwo.labelVector k J a * CatLib.SlTwo.labelVector k K b =
       (block (J.image (· + 1)) (K.image (· + 1)) (a + 1) (b + 1) : ℂ) :=
   ite_mem_mul_ite_mem J K a b
 
@@ -35,32 +35,32 @@ theorem toMatrix_candA (k : ℕ) : toMatrix k candA = 1 := by
 
 /-- Type `D` at even levels. -/
 theorem toMatrix_candD {k : ℕ} (hk : Even k) :
-    toMatrix k (candD (k + 2)) = AffineSl2.dSeriesMatrix k := by
+    toMatrix k (candD (k + 2)) = CatLib.SlTwo.dSeriesMatrix k := by
   ext a b
   obtain ⟨j, rfl⟩ := hk
-  simp only [toMatrix, candD, AffineSl2.dSeriesMatrix, Matrix.of_apply, Fin.ext_iff,
+  simp only [toMatrix, candD, CatLib.SlTwo.dSeriesMatrix, Matrix.of_apply, Fin.ext_iff,
     Nat.even_iff, Nat.dvd_iff_mod_eq_zero]
   split_ifs <;> (try push_cast) <;> first | omega | norm_num
 
 /-- Type `E₆`. -/
-theorem toMatrix_candE6 : toMatrix 10 candE6 = AffineSl2.exceptionalE6 := by
+theorem toMatrix_candE6 : toMatrix 10 candE6 = CatLib.SlTwo.exceptionalE6 := by
   ext a b
-  simp only [toMatrix, candE6, AffineSl2.exceptionalE6, Matrix.of_apply, Matrix.add_apply,
+  simp only [toMatrix, candE6, CatLib.SlTwo.exceptionalE6, Matrix.of_apply, Matrix.add_apply,
     Matrix.vecMulVec_apply, labelVector_mul_labelVector, Int.cast_add]
   simp [Finset.image_insert, Finset.image_singleton]
 
 /-- Type `E₇`. -/
-theorem toMatrix_candE7 : toMatrix 16 candE7 = AffineSl2.exceptionalE7 := by
+theorem toMatrix_candE7 : toMatrix 16 candE7 = CatLib.SlTwo.exceptionalE7 := by
   ext a b
-  simp only [toMatrix, candE7, AffineSl2.exceptionalE7, Matrix.of_apply, Matrix.add_apply,
+  simp only [toMatrix, candE7, CatLib.SlTwo.exceptionalE7, Matrix.of_apply, Matrix.add_apply,
     Matrix.vecMulVec_apply, labelVector_mul_labelVector, Int.cast_add]
   simp [Finset.image_insert, Finset.image_singleton]
 
 /-- Type `E₈`. -/
-theorem toMatrix_candE8 : toMatrix 28 candE8 = AffineSl2.exceptionalE8 := by
+theorem toMatrix_candE8 : toMatrix 28 candE8 = CatLib.SlTwo.exceptionalE8 := by
   ext a b
-  simp only [toMatrix, candE8, AffineSl2.exceptionalE8, Matrix.of_apply, Matrix.add_apply,
+  simp only [toMatrix, candE8, CatLib.SlTwo.exceptionalE8, Matrix.of_apply, Matrix.add_apply,
     Matrix.vecMulVec_apply, labelVector_mul_labelVector, Int.cast_add]
   simp [Finset.image_insert, Finset.image_singleton]
 
-end ModularInvariant.SlTwo
+end CatLib.SlTwo.Height

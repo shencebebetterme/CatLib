@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import Canon.Lemmas.ModularInvariant.SlTwo.VacuumRow
+public import CatLib.Models.SlTwo.ADE.VacuumRow
 
 @[expose] public section
 /-!
@@ -15,12 +15,12 @@ further entries, and the Galois symmetry copies the row of the vacuum to the uni
 
 ## Main results
 
-* `ModularInvariant.SlTwo.IsInvariant.eq_candE6`, `ModularInvariant.SlTwo.IsInvariant.eq_candE8`
+* `CatLib.SlTwo.Height.IsInvariant.eq_candE6`, `CatLib.SlTwo.Height.IsInvariant.eq_candE8`
 -/
 
 open Finset
 
-namespace ModularInvariant.SlTwo.IsInvariant
+namespace CatLib.SlTwo.Height.IsInvariant
 
 variable {n : ℕ} {Z : ℕ → ℕ → ℤ}
 
@@ -225,4 +225,4 @@ theorem eq_candE8 (hZ : IsInvariant 30 Z) (h11 : Z 1 11 = 1) (h19 : Z 1 19 = 1)
   · exact h19
   · exact h29
 
-end ModularInvariant.SlTwo.IsInvariant
+end CatLib.SlTwo.Height.IsInvariant

@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import Canon.Lemmas.ModularInvariant.SlTwo.Invariant
+public import CatLib.Models.SlTwo.ADE.Invariant
 
 @[expose] public section
 /-!
@@ -14,14 +14,14 @@ With this, the identity and the candidate of type `D` commute with the kernel.
 
 ## Main results
 
-* `ModularInvariant.SlTwo.isInvariant_candA`: the identity is an invariant.
-* `ModularInvariant.SlTwo.isInvariant_candD`: the candidate of type `D` is an invariant for even
+* `CatLib.SlTwo.Height.isInvariant_candA`: the identity is an invariant.
+* `CatLib.SlTwo.Height.isInvariant_candD`: the candidate of type `D` is an invariant for even
   `n ≥ 4`.
 -/
 
 open Finset
 
-namespace ModularInvariant.SlTwo
+namespace CatLib.SlTwo.Height
 
 variable {n : ℕ}
 
@@ -122,4 +122,4 @@ theorem isInvariant_candD (hn : n % 2 = 0) (h₄ : 4 ≤ n) : IsInvariant n (can
           sn_natCast_sub_mul ha.le hn0, sn_mul_natCast_sub hb.le hn0] <;>
         simp_all
 
-end ModularInvariant.SlTwo
+end CatLib.SlTwo.Height

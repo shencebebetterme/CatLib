@@ -5,122 +5,122 @@ Created: 2026-12-26 20:01:45 +08:00
 -/
 module
 
-public import CatLib.Modular.Invariant
-public import CatLib.Models.SlTwo.Crossing
-public import Canon.AffineSl2.ModularInvariant
-import Canon.AffineSl2.ModularInvariant.Proofs.Invariance
-import Canon.AffineSl2.ModularInvariant.Proofs.Classification
+public import CatLib.Models.SlTwo.ADE.Matrices
+import CatLib.Models.SlTwo.ADE.MatrixCandidates
+import CatLib.Models.SlTwo.ADE.Classification
+import CatLib.Models.SlTwo.ADE.Invariance
+import CatLib.Models.SlTwo.ADE.InvarianceExceptional
 
-/-! # ADE classification for the modular data of SU(2)
+/-! # ADE classification of the physical invariants of SU(2)
 
-The categorical Hopf matrix has vacuum entry one. Kac–Peterson uses a
-unitary matrix and a common phase in the translation generator. We compare
-both generators before transferring the classification (R813–816).
+The shifted labels classify positive levels. Here we work with the
+categorical normalization, include level zero and remove the coincidence
+at level two before counting the distinct matrices.
 -/
 
 @[expose] public section
 noncomputable section
 namespace CatLib.SlTwo
 open Matrix
-open scoped Real
 set_option backward.isDefEq.respectTransparency false
 
-/-- Invariants in the normalization used by the ribbon category. -/
-abbrev IsInvariant (k : ℕ) (Z : Matrix (Weight k) (Weight k) ℂ) :=
-  IsModularInvariant 0 (complexS k) (twist k) Z
-
-/-- The common scalar in the translation matrix, from central charge
-`3 k / (k + 2)`. -/
-def vacuumPhase (k : ℕ) : ℂ := Complex.exp (-π * Complex.I * k / (4 * ((k : ℂ) + 2)))
-
-theorem affine_sMatrix (k : ℕ) :
-    AffineSl2.sMatrix k = (sineMatrix k 0 0 : ℂ) • complexS k := by
-  ext a b
-  change (↑(Real.sqrt (2 / ((k : ℝ) + 2)) *
-    Real.sin (π * (((a.val : ℝ) + 1) * ((b.val : ℝ) + 1)) / ((k : ℝ) + 2))) : ℂ) =
-      (sineMatrix k 0 0 : ℂ) * (sMatrix k a b : ℂ)
-  rw [← Complex.ofReal_mul,sMatrix_def,mul_div_cancel₀ _ (sineMatrix_zero_zero_ne_zero k),
-    sineMatrix_def,mul_assoc π]
-
-theorem affine_tMatrix (k : ℕ) :
-    AffineSl2.tMatrix k = diagonal fun a => vacuumPhase k * twist k a := by
-  unfold AffineSl2.tMatrix
-  congr 1
-  funext a
-  rw [vacuumPhase,twist_def,← Complex.exp_add]
-  congr 1
-  have n : (k : ℂ) + 2 ≠ 0 := by exact_mod_cast (by omega : k + 2 ≠ 0)
-  field_simp
-  ring
-
-/-- Equivalent tests for a physical invariant. -/
-theorem affine_invariant_iff (k : ℕ) (Z : Matrix (Weight k) (Weight k) ℂ) :
-    AffineSl2.IsModularInvariant k Z ↔ IsInvariant k Z := by
-  have n : (sineMatrix k 0 0 : ℂ) ≠ 0 := by exact_mod_cast sineMatrix_zero_zero_ne_zero k
-  rw [IsInvariant,← IsModularInvariant.scale_iff (b := vacuumPhase k) n (Complex.exp_ne_zero _),
-    ← affine_sMatrix]
-  constructor
-  · intro h
-    refine ⟨h.exists_natCast,h.vacuum,h.mul_sMatrix.symm,IsModularInvariant.diagonal_iff.mp ?_⟩
-    rw [← affine_tMatrix]
-    exact h.mul_tMatrix.symm
-  · intro h
-    exact ⟨h.multiplicity,h.vacuum,h.commute.eq.symm,by rw [affine_tMatrix]; exact h.diagonal.eq.symm⟩
+open Height in
+/-- The three exceptional invariants and explicit separation from A and D.
+The shifted-weight classification and separation arguments are adapted from
+quantum-topology 4934c65, © 2026 Anthropic PBC, Apache-2.0 (R813–816). -/
+theorem exceptional_invariants :
+    (SlTwo.IsInvariant 10 exceptionalE6 ∧ exceptionalE6 ≠ 1 ∧
+        exceptionalE6 ≠ dSeriesMatrix 10) ∧
+      (SlTwo.IsInvariant 16 exceptionalE7 ∧ exceptionalE7 ≠ 1 ∧
+        exceptionalE7 ≠ dSeriesMatrix 16) ∧
+      SlTwo.IsInvariant 28 exceptionalE8 ∧ exceptionalE8 ≠ 1 ∧
+        exceptionalE8 ≠ dSeriesMatrix 28 := by
+  rw [← toMatrix_candD (k := 10) (by decide), ← toMatrix_candD (k := 16) (by decide),
+    ← toMatrix_candD (k := 28) (by decide), ← toMatrix_candA, ← toMatrix_candA, ← toMatrix_candA,
+    ← toMatrix_candE6, ← toMatrix_candE7, ← toMatrix_candE8]
+  have key : ∀ {k : ℕ} {z w : ℕ → ℕ → ℤ} (a b : Fin (k + 1)),
+      z (a + 1) (b + 1) ≠ w (a + 1) (b + 1) →
+      toMatrix k z ≠ toMatrix k w := by
+    intro k z w a b h e
+    have e' := congrFun (congrFun e a) b
+    simp only [toMatrix, Matrix.of_apply] at e'
+    exact h (by exact_mod_cast e')
+  exact ⟨⟨invariant_toMatrix isInvariant_candE6,
+      key ⟨0, by norm_num⟩ ⟨6, by norm_num⟩ (by decide),
+      key ⟨0, by norm_num⟩ ⟨6, by norm_num⟩ (by decide)⟩,
+    ⟨invariant_toMatrix isInvariant_candE7,
+      key ⟨2, by norm_num⟩ ⟨8, by norm_num⟩ (by decide),
+      key ⟨2, by norm_num⟩ ⟨8, by norm_num⟩ (by decide)⟩,
+    invariant_toMatrix isInvariant_candE8,
+      key ⟨0, by norm_num⟩ ⟨10, by norm_num⟩ (by decide),
+      key ⟨0, by norm_num⟩ ⟨10, by norm_num⟩ (by decide)⟩
 
 /-- Level two is the coincidence D₃ = A₃. -/
-theorem dSeries_two : AffineSl2.dSeriesMatrix 2 = 1 := by
+theorem dSeries_two : dSeriesMatrix 2 = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    norm_num [AffineSl2.dSeriesMatrix,Matrix.one_apply,Nat.even_iff]
+    norm_num [dSeriesMatrix,Matrix.one_apply,Nat.even_iff]
 
 /-- At all higher even levels the spin-1/2 label distinguishes D from A. -/
-theorem dSeries_ne_one (k : ℕ) (hk : 4 ≤ k) : AffineSl2.dSeriesMatrix k ≠ 1 := by
+theorem dSeries_ne_one (k : ℕ) (hk : 4 ≤ k) : dSeriesMatrix k ≠ 1 := by
   let i : Weight k := ⟨1,by omega⟩
   intro h
   have e := congrFun (congrFun h i) i
   have p : (1 : ℕ) + 1 ≠ k := by omega
-  simp [AffineSl2.dSeriesMatrix,i,p] at e
+  simp [dSeriesMatrix,i,p] at e
 
 /-- The distinct possibilities, including the trivial level. The D series
 starts at level four so that no matrix is listed twice. -/
 inductive ADE : (k : ℕ) → Matrix (Weight k) (Weight k) ℂ → Prop
   | A (k : ℕ) : ADE k 1
-  | D (k : ℕ) (hk : 4 ≤ k) (even : Even k) : ADE k (AffineSl2.dSeriesMatrix k)
-  | E6 : ADE 10 AffineSl2.exceptionalE6
-  | E7 : ADE 16 AffineSl2.exceptionalE7
-  | E8 : ADE 28 AffineSl2.exceptionalE8
+  | D (k : ℕ) (hk : 4 ≤ k) (even : Even k) : ADE k (dSeriesMatrix k)
+  | E6 : ADE 10 exceptionalE6
+  | E7 : ADE 16 exceptionalE7
+  | E8 : ADE 28 exceptionalE8
 
+open Height in
 theorem ADE.invariant {k : ℕ} {Z : Matrix (Weight k) (Weight k) ℂ} (h : ADE k Z) :
-    IsInvariant k Z := by
+    SlTwo.IsInvariant k Z := by
   cases h with
-  | A k =>
-    by_cases hk : 1 ≤ k
-    · exact (affine_invariant_iff _ _).mp (AffineSl2.isModularInvariant_one_proved k hk)
-    exact IsModularInvariant.one _ _ _
+  | A k => exact IsModularInvariant.one _ _ _
   | D k hk even =>
-    exact (affine_invariant_iff _ _).mp
-      (AffineSl2.isModularInvariant_dSeriesMatrix_proved k (by omega) even)
-  | E6 => exact (affine_invariant_iff _ _).mp AffineSl2.isModularInvariant_exceptional_proved.1.1
-  | E7 => exact (affine_invariant_iff _ _).mp AffineSl2.isModularInvariant_exceptional_proved.2.1.1
-  | E8 => exact (affine_invariant_iff _ _).mp AffineSl2.isModularInvariant_exceptional_proved.2.2.1
+    rw [← toMatrix_candD even]
+    exact invariant_toMatrix (isInvariant_candD (by rw [Nat.even_iff] at even; omega) (by omega))
+  | E6 => exact exceptional_invariants.1.1
+  | E7 => exact exceptional_invariants.2.1.1
+  | E8 => exact exceptional_invariants.2.2.1
 
-/-- Cappelli–Itzykson–Zuber classification, at every natural level. -/
+open Height in
+/-- Cappelli–Itzykson–Zuber classification, including levels zero and two. -/
 theorem invariant_iff_ade (k : ℕ) (Z : Matrix (Weight k) (Weight k) ℂ) :
-    IsInvariant k Z ↔ ADE k Z := by
-  refine ⟨fun h => ?_,ADE.invariant⟩
+    SlTwo.IsInvariant k Z ↔ ADE k Z := by
+  refine ⟨fun h => ?_, ADE.invariant⟩
   by_cases hk : 1 ≤ k
-  · have ht := (affine_invariant_iff k Z).mpr h
-    rcases AffineSl2.isModularInvariant_classification_proved k hk Z ht with
-      rfl | ⟨he,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
-    · exact .A _
-    · by_cases hd : 4 ≤ k
+  · obtain ⟨z, hz, rfl⟩ := of_invariant h
+    obtain ⟨C, hC, hzC⟩ := hz.classification (by omega)
+    have e : toMatrix k z = toMatrix k C := by
+      ext a b
+      simp [toMatrix, hzC (a + 1) (b + 1) (by omega) (by omega) (by omega) (by omega)]
+    rw [e]
+    rcases hC with rfl | ⟨h2, rfl⟩ | ⟨l, rfl⟩ | ⟨l, rfl⟩ | ⟨l, rfl⟩
+    · rw [toMatrix_candA]
+      exact .A _
+    · have he : Even k := Nat.even_iff.2 (by omega)
+      rw [toMatrix_candD he]
+      by_cases hd : 4 ≤ k
       · exact .D k hd he
       obtain rfl : k = 2 := by rw [Nat.even_iff] at he; omega
       rw [dSeries_two]
       exact .A _
-    · exact .E6
-    · exact .E7
-    · exact .E8
+    · obtain rfl : k = 10 := by omega
+      rw [toMatrix_candE6]
+      exact .E6
+    · obtain rfl : k = 16 := by omega
+      rw [toMatrix_candE7]
+      exact .E7
+    · obtain rfl : k = 28 := by omega
+      rw [toMatrix_candE8]
+      exact .E8
   obtain rfl : k = 0 := by omega
   have e : Z = 1 := by
     ext i j
@@ -134,7 +134,6 @@ each have A, D and one exceptional matrix. -/
 def invariantCount (k : ℕ) : ℕ :=
   if k = 10 ∨ k = 16 ∨ k = 28 then 3 else if 4 ≤ k ∧ Even k then 2 else 1
 
-open AffineSl2 in
 theorem invariants_nonexceptional (k : ℕ) (hn : ¬ (k = 10 ∨ k = 16 ∨ k = 28)) :
     {Z | IsInvariant k Z} =
       if 4 ≤ k ∧ Even k then {dSeriesMatrix k, 1} else {1} := by
@@ -160,7 +159,6 @@ theorem invariants_nonexceptional (k : ℕ) (hn : ¬ (k = 10 ∨ k = 16 ∨ k = 
       rw [h]
       exact .A _
 
-open AffineSl2 in
 private theorem ncard_exceptional (k : ℕ) (hk : 4 ≤ k) (E : Matrix (Weight k) (Weight k) ℂ)
     (h : E ≠ 1 ∧ E ≠ dSeriesMatrix k)
     (he : Even k) (e : ADE k E)
@@ -177,12 +175,11 @@ private theorem ncard_exceptional (k : ℕ) (hk : 4 ≤ k) (E : Matrix (Weight k
     · exact .A _
   rw [s,Set.ncard_insert_of_notMem (by simp [h.1,h.2]),Set.ncard_pair (dSeries_ne_one k hk)]
 
-open AffineSl2 in
 theorem invariant_ncard (k : ℕ) : {Z | IsInvariant k Z}.ncard = invariantCount k := by
   unfold invariantCount
   split
   · rename_i p
-    obtain ⟨a,b,c⟩ := isModularInvariant_exceptional_proved
+    obtain ⟨a,b,c⟩ := exceptional_invariants
     rcases p with rfl|rfl|rfl
     · exact ncard_exceptional 10 (by decide) _ a.2 (by decide) .E6
         fun _ h => by cases h <;> simp

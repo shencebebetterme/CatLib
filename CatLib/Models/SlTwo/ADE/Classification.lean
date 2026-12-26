@@ -3,9 +3,9 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import Canon.Lemmas.ModularInvariant.SlTwo.Exceptional
-public import Canon.Lemmas.ModularInvariant.SlTwo.Extension
-public import Canon.Lemmas.ModularInvariant.SlTwo.Permutation
+public import CatLib.Models.SlTwo.ADE.Exceptional
+public import CatLib.Models.SlTwo.ADE.Extension
+public import CatLib.Models.SlTwo.ADE.Permutation
 
 @[expose] public section
 /-!
@@ -13,11 +13,11 @@ public import Canon.Lemmas.ModularInvariant.SlTwo.Permutation
 
 ## Main results
 
-* `ModularInvariant.SlTwo.IsInvariant.classification`: every invariant is of type `A`, `D` or one
+* `CatLib.SlTwo.Height.IsInvariant.classification`: every invariant is of type `A`, `D` or one
   of `E₆`, `E₇`, `E₈`.
 -/
 
-namespace ModularInvariant.SlTwo.IsInvariant
+namespace CatLib.SlTwo.Height.IsInvariant
 
 /-- Every invariant agrees on the labels `0 < a, b < n` with one of the candidates. -/
 theorem classification {n : ℕ} {Z : ℕ → ℕ → ℤ} (hZ : IsInvariant n Z) (hn : 2 < n) :
@@ -37,4 +37,4 @@ theorem classification {n : ℕ} {Z : ℕ → ℕ → ℤ} (hZ : IsInvariant n Z
   · exact ⟨candE8, .inr (.inr (.inr (.inr ⟨rfl, rfl⟩))),
       fun _ _ ha₀ ha hb₀ hb => hZ.eq_candE8 h11 h19 h29 h ha₀ ha hb₀ hb⟩
 
-end ModularInvariant.SlTwo.IsInvariant
+end CatLib.SlTwo.Height.IsInvariant

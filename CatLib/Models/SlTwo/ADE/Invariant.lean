@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import Canon.Lemmas.ModularInvariant.SlTwo.SignRule
+public import CatLib.Models.SlTwo.ADE.SignRule
 
 @[expose] public section
 /-!
@@ -15,14 +15,14 @@ the Galois symmetry and the shape of the first row and column.
 
 ## Main results
 
-* `ModularInvariant.SlTwo.IsInvariant.galois`: multiplication of both labels by a unit.
-* `ModularInvariant.SlTwo.IsInvariant.one_apply_cases`: the support of the first row.
-* `ModularInvariant.SlTwo.IsInvariant.apply_one_eq`: the first column equals the first row.
+* `CatLib.SlTwo.Height.IsInvariant.galois`: multiplication of both labels by a unit.
+* `CatLib.SlTwo.Height.IsInvariant.one_apply_cases`: the support of the first row.
+* `CatLib.SlTwo.Height.IsInvariant.apply_one_eq`: the first column equals the first row.
 -/
 
 open Finset
 
-namespace ModularInvariant.SlTwo
+namespace CatLib.SlTwo.Height
 
 /-- The conditions of a modular invariant on the shifted labels `0 < a < n`. -/
 structure IsInvariant (n : ℕ) (Z : ℕ → ℕ → ℤ) : Prop where
@@ -251,4 +251,4 @@ theorem vecMul_sn (hZ : IsInvariant n Z) {b : ℕ} (hb₀ : 0 < b) (hb : b < n) 
 
 end IsInvariant
 
-end ModularInvariant.SlTwo
+end CatLib.SlTwo.Height

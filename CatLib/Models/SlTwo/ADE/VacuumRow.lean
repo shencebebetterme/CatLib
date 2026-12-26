@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import Canon.Lemmas.ModularInvariant.SlTwo.Invariant
+public import CatLib.Models.SlTwo.ADE.Invariant
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 @[expose] public section
@@ -16,13 +16,13 @@ against the vacuum eigenvector `sin (π c / n)` leaves four patterns: a single e
 
 ## Main results
 
-* `ModularInvariant.SlTwo.IsInvariant.vacuumRow_cases`: the four patterns.
-* `ModularInvariant.SlTwo.IsInvariant.column_eq_zero`: a vanishing sum kills a column.
+* `CatLib.SlTwo.Height.IsInvariant.vacuumRow_cases`: the four patterns.
+* `CatLib.SlTwo.Height.IsInvariant.column_eq_zero`: a vanishing sum kills a column.
 -/
 
 open Finset
 
-namespace ModularInvariant.SlTwo
+namespace CatLib.SlTwo.Height
 
 variable {n : ℕ}
 
@@ -242,4 +242,4 @@ theorem vacuumRow_cases (hZ : IsInvariant n Z) (hn : 2 < n) :
 
 end IsInvariant
 
-end ModularInvariant.SlTwo
+end CatLib.SlTwo.Height

@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import Canon.Lemmas.ModularInvariant.SlTwo.Invariant
+public import CatLib.Models.SlTwo.ADE.Invariant
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Data.Matrix.Mul
 
@@ -16,13 +16,13 @@ an invariant commutes with every multiple of the matrix of the sine kernel.
 
 ## Main results
 
-* `ModularInvariant.SlTwo.toMatrix_commute_sine`: commutation with the sine matrix.
-* `ModularInvariant.SlTwo.ite_mem_mul_ite_mem`: products of indicators as blocks on shifted labels.
+* `CatLib.SlTwo.Height.toMatrix_commute_sine`: commutation with the sine matrix.
+* `CatLib.SlTwo.Height.ite_mem_mul_ite_mem`: products of indicators as blocks on shifted labels.
 -/
 
 open Finset Matrix
 
-namespace ModularInvariant.SlTwo
+namespace CatLib.SlTwo.Height
 
 /-- The matrix on the labels `0, …, k` of a function on shifted labels. -/
 def toMatrix (k : ℕ) (z : ℕ → ℕ → ℤ) : Matrix (Fin (k + 1)) (Fin (k + 1)) ℂ :=
@@ -59,4 +59,4 @@ theorem toMatrix_commute_sine {k : ℕ} {z : ℕ → ℕ → ℤ} (h : IsInvaria
   simp only [Complex.ofReal_sum, mul_sum, Complex.ofReal_mul, Complex.ofReal_intCast] at this
   refine Eq.trans ?_ (this.trans ?_) <;> exact sum_congr rfl fun c _ => by push_cast; ring
 
-end ModularInvariant.SlTwo
+end CatLib.SlTwo.Height

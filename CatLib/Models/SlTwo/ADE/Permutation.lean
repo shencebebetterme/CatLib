@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import Canon.Lemmas.ModularInvariant.SlTwo.VacuumRow
+public import CatLib.Models.SlTwo.ADE.VacuumRow
 
 @[expose] public section
 /-!
@@ -14,12 +14,12 @@ diagonal one or, for `n ≡ 0 (mod 4)`, the permutation of type `D`.
 
 ## Main results
 
-* `ModularInvariant.SlTwo.IsInvariant.eq_candA_or_candD_of_single`
+* `CatLib.SlTwo.Height.IsInvariant.eq_candA_or_candD_of_single`
 -/
 
 open Finset
 
-namespace ModularInvariant.SlTwo.IsInvariant
+namespace CatLib.SlTwo.Height.IsInvariant
 
 variable {n : ℕ} {Z : ℕ → ℕ → ℤ}
 
@@ -208,4 +208,4 @@ theorem eq_candA_or_candD_of_single (hZ : IsInvariant n Z) (hn : 2 < n)
     rw [hπb]
     exact if_congr eq_comm rfl rfl
 
-end ModularInvariant.SlTwo.IsInvariant
+end CatLib.SlTwo.Height.IsInvariant

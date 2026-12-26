@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import Canon.Lemmas.ModularInvariant.SlTwo.SineKernel
+public import CatLib.Models.SlTwo.ADE.SineKernel
 public import Mathlib.Algebra.Ring.Int.Parity
 public import Mathlib.Data.Nat.Log
 public import Mathlib.Data.ZMod.Units
@@ -19,10 +19,10 @@ For a modular invariant of affine `sl₂` at level `n - 2`, a non-zero entry `Z 
 
 ## Main results
 
-* `ModularInvariant.SlTwo.eq_of_sameSign`: the list of such numbers.
+* `CatLib.SlTwo.Height.eq_of_sameSign`: the list of such numbers.
 -/
 
-namespace ModularInvariant.SlTwo
+namespace CatLib.SlTwo.Height
 
 variable {n : ℕ}
 
@@ -604,4 +604,4 @@ theorem eq_of_sameSign {b : ℕ} (hb₀ : 0 < b) (hbn : b < n) (hb : b * b ≡ 1
           (sameSign_two_mul_sub hbn hodd hs)
         exact .inr (.inr (.inr (by omega)))
 
-end ModularInvariant.SlTwo
+end CatLib.SlTwo.Height

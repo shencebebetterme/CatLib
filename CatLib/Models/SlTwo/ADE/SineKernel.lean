@@ -19,14 +19,14 @@ integer coefficients under multiplication of the arguments by a number prime to 
 
 ## Main results
 
-* `ModularInvariant.SlTwo.sn_mul_eq`: reduction of the argument.
-* `ModularInvariant.SlTwo.sum_sn_mul_sn`: orthogonality.
-* `ModularInvariant.SlTwo.sum_sn_mul_eq_zero_of_coprime`: the Galois action on relations.
+* `CatLib.SlTwo.Height.sn_mul_eq`: reduction of the argument.
+* `CatLib.SlTwo.Height.sum_sn_mul_sn`: orthogonality.
+* `CatLib.SlTwo.Height.sum_sn_mul_eq_zero_of_coprime`: the Galois action on relations.
 -/
 
 open Finset Polynomial Real
 
-namespace ModularInvariant.SlTwo
+namespace CatLib.SlTwo.Height
 
 variable {n : ℕ}
 
@@ -303,4 +303,4 @@ theorem sum_sn_mul_eq_zero_of_coprime {ι : Type*} (hn : n ≠ 0) {h : ℕ} (hh 
     simpa [Complex.I_ne_zero] using h2
   exact_mod_cast h3
 
-end ModularInvariant.SlTwo
+end CatLib.SlTwo.Height

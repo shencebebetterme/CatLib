@@ -6,6 +6,7 @@ Created: 2026-12-26 20:04:54 +08:00
 module
 
 public import CatLib.Models.SlTwo.ADE
+public import CatLib.Modular.Invariant
 public import CatLib.Models.SlTwo.Adjoint
 public import CatLib.Modular.PositiveTwist
 

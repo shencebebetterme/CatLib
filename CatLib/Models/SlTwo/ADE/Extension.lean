@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import Canon.Lemmas.ModularInvariant.SlTwo.VacuumRow
+public import CatLib.Models.SlTwo.ADE.VacuumRow
 
 @[expose] public section
 /-!
@@ -14,12 +14,12 @@ extension of type `D` or, at `n = 18`, of type `E₇`.
 
 ## Main results
 
-* `ModularInvariant.SlTwo.IsInvariant.eq_candD_or_candE7_of_pair`
+* `CatLib.SlTwo.Height.IsInvariant.eq_candD_or_candE7_of_pair`
 -/
 
 open Finset
 
-namespace ModularInvariant.SlTwo
+namespace CatLib.SlTwo.Height
 
 /-- The two hypotheses on the row of the vacuum of an extension of type `D`. -/
 structure HasPairRow (n : ℕ) (Z : ℕ → ℕ → ℤ) : Prop where
@@ -428,4 +428,4 @@ theorem eq_candD_or_candE7_of_pair (hZ : IsInvariant n Z) (h : HasPairRow n Z) :
 
 end IsInvariant
 
-end ModularInvariant.SlTwo
+end CatLib.SlTwo.Height
