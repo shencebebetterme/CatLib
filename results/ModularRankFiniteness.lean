@@ -31,6 +31,16 @@ open CatLib CatLib.FusionCenter
 #check finite_ribbon_quotient_iff_bounded_dimension
 #check finite_ribbon_quotient_iff_bounded_rank_and_multiplicity
 
+-- The class equation works for weakly integral fusion categories without
+-- any braiding, and for ribbon categories with a degenerate braiding.
+#check Restriction.vacuum_class_equation
+#check Restriction.vacuum_fpDim_dvd
+#check weaklyIntegral_globalFPDim_le_of_rank_le
+#check finite_weaklyIntegral_dimensions_of_rank_le
+#check finite_weaklyIntegral_tensor_family
+#check finite_weaklyIntegral_ribbon_family
+#check finite_weaklyIntegral_ribbon_quotient
+
 -- Independent proofs for weakly integral categories and small ranks.
 #check ModularRankModel.finite_weaklyIntegral
 #check ModularRankModel.finite_of_rank_le_three

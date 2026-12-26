@@ -5,7 +5,7 @@ Created: 2026-12-11 12:07:16 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Finiteness.ModularTables
+public import CatLib.FusionCategory.Finiteness.IntegralRank
 public import CatLib.FusionCategory.Finiteness.RankCriterion
 public import CatLib.TensorCategory.Ribbon.Hierarchy
 
@@ -46,15 +46,15 @@ theorem finite_modular_quotient_of_finite_rankSolutions (h : (rankSolutions n).F
   exact Set.mem_biUnion hv ht
 
 include hm e in
+set_option linter.unusedSectionVars false in
 /-- At fixed rank, weakly integral modular categories admit finitely
-many representatives up to linear ribbon equivalence. -/
+many representatives up to linear ribbon equivalence. We keep the modularity
+argument for compatibility with clients of the fixed-rank API. -/
 theorem finite_weaklyIntegral_modular_family (hw : ∀ i, IsWeaklyIntegralFusion (C := C i) ℂ) :
     ∃ T : Finset I, ∀ i, ∃ j ∈ T, RibbonStructure.EquivalentOver ℂ (r j) (r i) := by
-  let ft (i : I) := Fintype.ofEquiv (Fin n) (e i)
-  apply finite_ribbon_family_of_finite_tables ℂ e r
-  apply (boundedFusionTables_finite n (modularDimensionBound n)).subset
-  rintro _ ⟨i,rfl⟩
-  exact weaklyIntegral_modular_table_mem (r i) (hm i) (hw i) (e i)
+  apply finite_weaklyIntegral_ribbon_family r (r := n) hw
+  intro i
+  exact le_of_eq ((Nat.card_congr (e i).symm).trans (Nat.card_fin n))
 
 include hm e in
 /-- Equivalence classes are counted with the braiding and the twist.
