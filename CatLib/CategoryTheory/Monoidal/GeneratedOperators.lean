@@ -5,7 +5,7 @@ Created: 2026-12-12 16:47:24 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Monoidal.TensorGenerators
+public import CatLib.CategoryTheory.Monoidal.TensorGeneratorDescent
 public import CatLib.CategoryTheory.Monoidal.OperatorWords
 public import Mathlib.CategoryTheory.Monoidal.Mon
 
