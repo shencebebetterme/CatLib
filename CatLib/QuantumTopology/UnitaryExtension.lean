@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.SuperWitt.MinimalExtension
 public import CatLib.FusionCategory.Unitarity.PseudoUnitary
-import CatLib.TensorCategory.SlightlyDegenerate
+import CatLib.FusionCategory.SuperWitt.Basic
 import CatLib.FusionCategory.SuperWitt.MinimalExtension
 import CatLib.QuantumTopology.Ribbon
 import CatLib.QuantumTopology.Unitary

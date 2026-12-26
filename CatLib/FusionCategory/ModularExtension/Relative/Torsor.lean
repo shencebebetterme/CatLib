@@ -12,7 +12,7 @@ public import CatLib.CategoryTheory.Semisimple.BiadditiveExtension
 /-! # The minimal extensions over a symmetric fusion category form a group and torsors -/
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open CatLib.FusionCategory StandardForms.GaloisSignature
+open CatLib.FusionCategory
 
 universe v u w u₁
 
@@ -47,33 +47,33 @@ theorem isEquivalentExtension_division
   obtain ⟨⟨_, _, _, _, _, _, -⟩, -⟩ := id h
   exact h.isEquivalentExtension_right E₃.isMinimalExtension h' h₁ h₃
 
-/-- Division is possible. -/
-theorem exists_division (hη : IsBraidedFusionOver ℂ η) (E₁ E₃ : MinimalExtension C) :
-    ∃ E₂ : MinimalExtension E, IsRelativeProduct η (𝟭 E) E₁.ι E₂.ι E₃.ι (η ⋙ E₃.ι) := by
-  obtain ⟨_, _, _, _, _, _, hη⟩ := hη
-  exact IsRelativeProduct.exists_right hη.symm E₁.isMinimalExtension E₃.isMinimalExtension
+/-- Division is possible for any marking of the symmetric base. -/
+theorem exists_division [AdmitsFusion ℂ E] [AdmitsFusion ℂ C]
+    (s : MugerCenterEmbedding ℂ E C) (E₁ E₃ : MinimalExtension C) :
+    ∃ E₂ : MinimalExtension E, IsRelativeProduct s.F (𝟭 E) E₁.ι E₂.ι E₃.ι (s.F ⋙ E₃.ι) := by
+  have := s.ff.full
+  have := s.ff.faithful
+  exact IsRelativeProduct.exists_right s.essImage_eq.symm E₁.isMinimalExtension E₃.isMinimalExtension
 
 end Facts
 
 /-- **The relative product as a relation on classes**: some extensions in the classes `x` and `g`
 have a relative product in the class `y`. -/
-def productRel (η : E ⥤ C) [η.Braided] (x : MinimalMext C) (g : MinimalMext E)
+def productRel (s : MugerCenterEmbedding ℂ E C) (x : MinimalMext C) (g : MinimalMext E)
     (y : MinimalMext C) : Prop :=
   ∃ (E₁ E₃ : MinimalExtension C) (E₂ : MinimalExtension E), Quotient.mk _ E₁ = x ∧ Quotient.mk _ E₂ = g ∧
-    Quotient.mk _ E₃ = y ∧ IsRelativeProduct η (𝟭 E) E₁.ι E₂.ι E₃.ι (η ⋙ E₃.ι)
+    Quotient.mk _ E₃ = y ∧ IsRelativeProduct s.F (𝟭 E) E₁.ι E₂.ι E₃.ι (s.F ⋙ E₃.ι)
 
 section Rel
 
-variable (hη : IsBraidedFusionOver ℂ η)
-
-include hη
+variable [AdmitsFusion ℂ E] [AdmitsFusion ℂ C] (s : MugerCenterEmbedding ℂ E C)
 
 /-- A class of extensions of `C` and one of extensions of `E` have exactly one product. -/
 theorem existsUnique_productRel (x : MinimalMext C) (g : MinimalMext E) :
-    ∃! y, productRel η x g y := by
+    ∃! y, productRel s x g y := by
   induction x using Quotient.ind with | _ E₁ => ?_
   induction g using Quotient.ind with | _ E₂ => ?_
-  obtain ⟨E₃, h⟩ := exists_isRelativeProduct hη E₁ E₂
+  obtain ⟨E₃, h⟩ := exists_isRelativeProduct s E₁ E₂
   refine ⟨Quotient.mk _ E₃, ⟨E₁, E₃, E₂, rfl, rfl, rfl, h⟩, ?_⟩
   rintro _ ⟨E₁', E₃', E₂', h₁, h₂, rfl, h'⟩
   exact MinimalMext.mk_eq_iff.2 (isEquivalentExtension_product h' h (MinimalMext.mk_eq_iff.1 h₁)
@@ -81,14 +81,33 @@ theorem existsUnique_productRel (x : MinimalMext C) (g : MinimalMext E) :
 
 /-- Two classes of extensions of `C` have exactly one quotient. -/
 theorem existsUnique_productRel_div (x y : MinimalMext C) :
-    ∃! g : MinimalMext E, productRel η x g y := by
+    ∃! g : MinimalMext E, productRel s x g y := by
   induction x using Quotient.ind with | _ E₁ => ?_
   induction y using Quotient.ind with | _ E₃ => ?_
-  obtain ⟨E₂, h⟩ := exists_division hη E₁ E₃
+  obtain ⟨E₂, h⟩ := exists_division s E₁ E₃
   refine ⟨Quotient.mk _ E₂, ⟨E₁, E₃, E₂, rfl, rfl, rfl, h⟩, ?_⟩
   rintro _ ⟨E₁', E₃', E₂', h₁, rfl, h₃, h'⟩
   exact MinimalMext.mk_eq_iff.2 (isEquivalentExtension_division h' h
     (MinimalMext.mk_eq_iff.1 h₁) (MinimalMext.mk_eq_iff.1 h₃))
+
+/-- Fixing one extension identifies all other extensions of the same category
+with the extensions of the symmetric base. Its inverse is relative division. -/
+noncomputable def productEquiv (x : MinimalMext C) : MinimalMext E ≃ MinimalMext C where
+  toFun g := (existsUnique_productRel s x g).exists.choose
+  invFun y := (existsUnique_productRel_div s x y).exists.choose
+  left_inv g := by
+    let h := existsUnique_productRel s x g
+    let h' := existsUnique_productRel_div s x h.exists.choose
+    exact h'.unique h'.exists.choose_spec h.exists.choose_spec
+  right_inv y := by
+    let h := existsUnique_productRel_div s x y
+    let h' := existsUnique_productRel s x h.exists.choose
+    exact h'.unique h'.exists.choose_spec h.exists.choose_spec
+
+theorem productEquiv_apply_iff (x : MinimalMext C) (g : MinimalMext E) (y : MinimalMext C) :
+    productEquiv s x g = y ↔ productRel s x g y :=
+  ⟨fun h => h ▸ (existsUnique_productRel s x g).exists.choose_spec,
+    (existsUnique_productRel s x g).unique (existsUnique_productRel s x g).exists.choose_spec⟩
 
 end Rel
 

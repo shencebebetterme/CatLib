@@ -9,7 +9,7 @@ public import CatLib.FusionCategory.ModularExtension.Laws
 public import CatLib.CategoryTheory.Semisimple.Abelian.FullSubcategory
 public import CatLib.Models.GradedVec.Scalar.SimpleFamily
 public import CatLib.Models.GradedVec.Scalar.SuperLine
-public import CatLib.TensorCategory.SlightlyDegenerate
+public import CatLib.FusionCategory.SuperWitt.Basic
 
 @[expose] public section
 open CatLib

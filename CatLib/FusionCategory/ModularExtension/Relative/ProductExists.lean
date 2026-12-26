@@ -72,15 +72,17 @@ theorem full_and_faithful_freeFunctor_glue :
 
 end Free
 
-open StandardForms.GaloisSignature in
 /-- **Relative products exist.**  A minimal extension of `C` and a minimal extension of its Müger
 centre `E` have a relative product over `E` that is a minimal extension of `C`. -/
 theorem exists_isRelativeProduct {E : Type u₀} [Category.{v} E] [Preadditive E] [Linear ℂ E]
     [MonoidalCategory E] [SymmetricCategory E] {C : Type u} [Category.{v} C] [Preadditive C]
-    [Linear ℂ C] [MonoidalCategory C] [BraidedCategory C] {η : E ⥤ C} [η.Braided]
-    (hη : IsBraidedFusionOver ℂ η) (E₁ : MinimalExtension C) (E₂ : MinimalExtension E) :
-    ∃ E₃ : MinimalExtension C, IsRelativeProduct η (𝟭 E) E₁.ι E₂.ι E₃.ι (η ⋙ E₃.ι) := by
-  obtain ⟨_, _, _, _, _, _, h⟩ := id hη
+    [Linear ℂ C] [MonoidalCategory C] [BraidedCategory C] [AdmitsFusion ℂ E] [AdmitsFusion ℂ C]
+    (s : MugerCenterEmbedding ℂ E C) (E₁ : MinimalExtension C) (E₂ : MinimalExtension E) :
+    ∃ E₃ : MinimalExtension C, IsRelativeProduct s.F (𝟭 E) E₁.ι E₂.ι E₃.ι (s.F ⋙ E₃.ι) := by
+  let η := s.F
+  have := s.ff.full
+  have := s.ff.faithful
+  have h := s.essImage_eq
   have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := E)
   have := AdmitsMultitensor.monoidalLinear (k := ℂ) (C := E)
   let _ : RigidCategory E := AdmitsMultitensor.rigidCategory ℂ E
@@ -115,7 +117,7 @@ theorem exists_isRelativeProduct {E : Type u₀} [Category.{v} E] [Preadditive E
     refine mul_right_cancel₀ (pow_ne_zero 2 (FPdimCat_pos ℂ E).ne') (h3.trans ?_)
     ring
   obtain ⟨E₃, e⟩ := hj.exists_minimalExtension_isEquivalentExtension
-  exact ⟨E₃, isRelativeProduct_of_isEquivalentExtension_glue hη E₁.isMinimalExtension
+  exact ⟨E₃, isRelativeProduct_of_isEquivalentExtension_glue s.isBraidedFusionOver E₁.isMinimalExtension
     E₂.isMinimalExtension T hd e.symm⟩
 
 end CatLib.FusionCategory

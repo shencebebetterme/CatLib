@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-10 23:58:23 +08:00
 -/
 module
+public import CatLib.FusionCategory.MugerCenterEmbedding
 
 public import CatLib.FusionCategory.BraidedEmbedding
 public import CatLib.Models.SuperVectorSpaces
@@ -38,13 +39,19 @@ theorem SVec.globalFPDim [IsAlgClosed k] : fusionGlobalFPDim (C := SVec k) k = 2
 
 /-- A specified equivalence between `sVec` and the Müger center, given as
 a fully faithful braided functor into the ambient category. -/
-structure SuperCenter (C : Type*) [Category* C] [MonoidalCategory C] [BraidedCategory C]
-    [Preadditive C] [Linear k C] extends LinearBraidedEmbedding k (SVec k) C where
-  transparent : ∀ W, F.essImage W ↔ ∀ V, Centralizes W V
+abbrev SuperCenter (C : Type*) [Category* C] [MonoidalCategory C] [BraidedCategory C]
+    [Preadditive C] [Linear k C] := MugerCenterEmbedding k (SVec k) C
 
 /-- Slight degeneracy means that `C′ ≃ᵇʳ sVec`. -/
 def IsSlightlyDegenerate (C : Type*) [Category* C] [MonoidalCategory C] [BraidedCategory C]
     [Preadditive C] [Linear k C] : Prop := Nonempty (SuperCenter k C)
+
+/-- A choice of a super center exists exactly when the Müger center is equivalent to sVec. -/
+theorem SuperCenter.slightlyDegenerate_iff {k C : Type*} [Field k] [CharZero k] [Category* C]
+    [Preadditive C] [Linear k C] [MonoidalCategory C] [BraidedCategory C] :
+    IsSlightlyDegenerate k C ↔
+      TensorCategory.IsBraidedEquivalent k (mugerCenter C).FullSubcategory (SVec k) :=
+  MugerCenterEmbedding.nonempty_iff
 
 namespace SuperWitt
 

@@ -16,7 +16,7 @@ open CatLib
 /-! # Products and quotients of minimal extensions -/
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open CatLib.TensorCategory CatLib.TensorCategory.LocalMod CatLib.FusionCategory.RelativeProduct StandardForms.GaloisSignature
+open CatLib.TensorCategory CatLib.TensorCategory.LocalMod CatLib.FusionCategory.RelativeProduct
 
 universe v u₀ u u₁ u₂ u₃ u₄ u₅ u₆
 

@@ -4,7 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 public import CatLib.TensorCategory.GlobalDim
-public import CatLib.TensorCategory.SlightlyDegenerate
+public import CatLib.FusionCategory.SuperWitt.Basic
 
 @[expose] public section
 open CatLib

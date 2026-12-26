@@ -3,17 +3,17 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.FusionCategory.MugerCenterEmbedding
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
 public import CatLib.TensorCategory.Existence
 public import CatLib.TensorCategory.Center.Fusion
 
 @[expose] public section
-open CatLib
 /-! # Fusion categories and braided fusion categories over a symmetric fusion category -/
 
 universe w v v₁ u u₁
 
-namespace StandardForms.GaloisSignature
+namespace CatLib
 
 open CategoryTheory MonoidalCategory CatLib.TensorCategory
 
@@ -44,4 +44,27 @@ structure IsBraidedFusionOver (k : Type w) [Field k] {E : Type u₁} [Category.{
   /-- The image of `E` is the Müger centre. -/
   essImage_eq : e.essImage = mugerCenter C
 
-end StandardForms.GaloisSignature
+section
+variable {k E C : Type*} [Field k] [Category* E] [Category* C]
+    [MonoidalCategory E] [SymmetricCategory E] [MonoidalCategory C] [BraidedCategory C]
+    [Preadditive E] [Linear k E] [Preadditive C] [Linear k C]
+
+/-- Read a marked center as a statement about its underlying functor. -/
+theorem MugerCenterEmbedding.isBraidedFusionOver (s : MugerCenterEmbedding k E C)
+    [AdmitsFusion k E] [AdmitsFusion k C] : IsBraidedFusionOver k s.F :=
+  ⟨inferInstance, inferInstance, s.additive, s.linear, s.ff.full, s.ff.faithful, s.essImage_eq⟩
+
+/-- Recover the marking without changing the functor or its braiding. -/
+noncomputable def IsBraidedFusionOver.embedding {F : E ⥤ C} [F.Braided]
+    (h : IsBraidedFusionOver k F) : MugerCenterEmbedding k E C := by
+  have := h.full
+  have := h.faithful
+  exact {
+    F := F
+    additive := h.additive
+    linear := h.linear
+    ff := Functor.FullyFaithful.ofFullyFaithful F
+    transparent := fun W => by rw [h.essImage_eq, mugerCenter_iff] }
+
+end
+end CatLib

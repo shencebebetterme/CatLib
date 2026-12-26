@@ -24,17 +24,11 @@ attribute [local instance] CatLib.FusionCenter.centerRigid
 noncomputable section
 namespace CatLib.Fermionic.Extension
 open CategoryTheory Witt
-open StandardForms.GaloisSignature
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2500000
 set_option synthInstance.maxHeartbeats 120000
 
 variable {B : SuperWitt.Model ℂ}
-
-theorem fusionOver (B : SuperWitt.Model ℂ) : IsBraidedFusionOver ℂ B.base.F := by
-  refine ⟨AdmitsFusion.ofExisting ℂ (SVec ℂ), AdmitsFusion.ofExisting ℂ B.C, B.base.additive, B.base.linear,
-    B.base.ff.full, B.base.ff.faithful, ?_⟩
-  exact funext fun X => propext ((B.base.transparent X).trans mugerCenter_iff.symm)
 
 /-- A central embedding stays fully faithful before forgetting the half-braidings. -/
 private def embedding {M : Type 1} [Category.{0} M] [Preadditive M] [Linear ℂ M]
@@ -66,14 +60,15 @@ abbrev RelativeProduct : Prop :=
     (B.base.F ⋙ Z.i.F)
 
 theorem exists_relativeProduct : ∃ Z : Extension B, RelativeProduct M N Z := by
-  exact CatLib.FusionCategory.exists_isRelativeProduct (fusionOver B) M N
+  let := AdmitsFusion.ofExisting ℂ B.C
+  exact CatLib.FusionCategory.exists_isRelativeProduct B.base M N
 
 /-- Transport the gluing presentation along an equivalence over the base.
 Both the ambient category and the comparison of markings may change. -/
 theorem RelativeProduct.of_over {M : Extension B} {N : Extension (SuperWitt.sVec ℂ)}
     {U Z : Extension B} (h : RelativeProduct M N U) (e : U.i.Over Z.i) :
     RelativeProduct M N Z := by
-  let := AdmitsFusion.ofExisting ℂ (SVec ℂ)
+  let := AdmitsFusion.ofExisting ℂ B.C
   have := B.base.ff.full
   have := B.base.ff.faithful
   let := AdmitsFusion.ofExisting ℂ M.X.C
@@ -84,7 +79,7 @@ theorem RelativeProduct.of_over {M : Extension B} {N : Extension (SuperWitt.sVec
   have := N.i.ff.faithful
   obtain ⟨P, _, _, _, _, _, _, _, _, _, _, _, _, T, _, _, _, hd, he⟩ :=
     h.exists_isEquivalentExtension_glue
-  exact CatLib.FusionCategory.isRelativeProduct_of_isEquivalentExtension_glue (fusionOver B)
+  exact CatLib.FusionCategory.isRelativeProduct_of_isEquivalentExtension_glue B.base.isBraidedFusionOver
     M.isMinimalExtension N.isMinimalExtension
     T hd (he.trans e)
 

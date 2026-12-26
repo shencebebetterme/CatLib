@@ -15,7 +15,7 @@ public import CatLib.Models.GradedVec.Scalar.SVecBridge
 public import CatLib.TensorCategory.WeaklyIntegralGrading
 public import CatLib.TensorCategory.Condensable
 public import CatLib.TensorCategory.LocalModule.Braided
-public import CatLib.TensorCategory.SlightlyDegenerate
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
 public import Mathlib.Algebra.CharP.CharAndCard
 public import Mathlib.Algebra.CharP.Lemmas
 public import Mathlib.Algebra.Group.Units.Equiv

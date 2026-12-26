@@ -22,43 +22,6 @@ braided fusion categories*, §5, and the minimal extension problem in §3.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.SuperCenter
-open CategoryTheory
-variable {k : Type*} [Field k] [CharZero k] {C D : Type*} [Category* C] [Category* D]
-    [MonoidalCategory C] [BraidedCategory C] [MonoidalCategory D] [BraidedCategory D]
-    [Preadditive C] [Linear k C] [Preadditive D] [Linear k D]
-    (s : SuperCenter k C) (i : LinearBraidedEmbedding k C D)
-
-/-- The chosen super center and the whole Müger center have the same image. -/
-theorem map_mugerCenter :
-    (CatLib.mugerCenter C).map i.F = (s.F ⋙ i.F).essImage := by
-  funext W
-  apply propext
-  constructor
-  · rintro ⟨V,h,⟨e⟩⟩
-    obtain ⟨X,⟨t⟩⟩ := (s.transparent _).mpr (mugerCenter_iff.mp h)
-    exact ⟨X,⟨i.F.mapIso t ≪≫ e⟩⟩
-  · rintro ⟨V,e⟩
-    exact ⟨s.F.obj V, mugerCenter_iff.mpr
-      ((s.transparent _).mp (s.F.obj_mem_essImage V)), e⟩
-
-/-- Test minimality by centralizing the specified copy of super vector spaces. -/
-theorem minimal_iff : i.IsMinimal ↔
-    ∀ W, i.F.essImage W ↔ ∀ V, Centralizes (i.F.obj (s.F.obj V)) W := by
-  rw [LinearBraidedEmbedding.IsMinimal, map_mugerCenter s i]
-  exact ⟨fun h W => h ▸ FusionImage.centralizer_essImage (s.F ⋙ i.F) W, fun h =>
-    funext fun W => propext ((FusionImage.centralizer_essImage _ W).trans (h W).symm)⟩
-
-/-- Test the complementary centralizer condition on objects of the source. -/
-theorem centralizerImage
-    (h : CatLib.braidedCentralizer i.F.essImage = (CatLib.mugerCenter C).map i.F) (W : D) :
-    (s.F ⋙ i.F).essImage W ↔ ∀ V, Centralizes (i.F.obj V) W := by
-  rw [← map_mugerCenter, ← h]
-  exact FusionImage.centralizer_essImage i.F W
-
-
-end CatLib.SuperCenter
-
 namespace CatLib.SuperWitt
 open CategoryTheory MonoidalCategory FusionCenter
 attribute [local instance] Abelian.hasFiniteBiproducts centerRigid

@@ -13,7 +13,7 @@ open CatLib
 /-! # Relative products and free modules over the canonical algebra -/
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open CatLib.TensorCategory CatLib.TensorCategory.LocalMod CatLib.FusionCategory.RelativeProduct StandardForms.GaloisSignature
+open CatLib.TensorCategory CatLib.TensorCategory.LocalMod CatLib.FusionCategory.RelativeProduct
 
 universe v u₀ u u' u₁ u₂ u₃
 

@@ -8,7 +8,6 @@ module
 public import CatLib.FusionCategory.Fermionic.Classes
 import CatLib.FusionCategory.ModularExtension.Relative.Torsor
 import CatLib.FusionCategory.ModularExtension.Minimal.Classes
-import CatLib.FusionCategory.Fermionic.Gluing
 
 /-! # Sixteen marked minimal extensions
 
@@ -25,22 +24,11 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 950000
 variable {B : SuperWitt.Model ℂ}
 
-open CatLib.TensorCategory MinimalExtension StandardForms.GaloisSignature in
+open CatLib.TensorCategory MinimalExtension in
 /-- Sixteen extensions up to equivalence over the given base. -/
 theorem card (B : SuperWitt.Model ℂ) : Nat.card (Classes B) = 16 := by
-  let η := B.base.F
-  have hη := fusionOver B
-  let x := (origin B).cls
-  let g := fun u => (existsUnique_productRel hη x u).exists.choose
-  have hg (u) : productRel η x u (g u) := (existsUnique_productRel hη x u).exists.choose_spec
-  have bij : Function.Bijective g := by
-    constructor
-    · intro u v h
-      exact (existsUnique_productRel_div hη x (g v)).unique (h ▸ hg u) (hg v)
-    · intro y
-      obtain ⟨u, hu, _⟩ := existsUnique_productRel_div hη x y
-      exact ⟨u, (existsUnique_productRel hη x u).unique (hg u) hu⟩
-  exact (Nat.card_congr (Equiv.ofBijective g bij).symm).trans card_minimalMext_sVec
+  let := AdmitsFusion.ofExisting ℂ B.C
+  exact (Nat.card_congr (productEquiv B.base (origin B).cls).symm).trans card_minimalMext_sVec
 
 instance : Finite (Classes B) := Nat.finite_of_card_ne_zero ((card B).symm ▸ by decide)
 

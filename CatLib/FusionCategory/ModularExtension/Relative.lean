@@ -6,7 +6,7 @@ module
 public import CatLib.CategoryTheory.ConstMonoidal
 public import CatLib.FusionCategory.ModularExtension.Basic
 public import CatLib.FusionCategory.ModularExtension.GluingAlgebra
-public import CatLib.TwoCategory.GaloisSignature
+public import CatLib.FusionCategory.ModularExtension.Over
 public import CatLib.TensorCategory.Condensable
 public import CatLib.TensorCategory.LocalModule.Braided
 public import CatLib.TensorCategory.ProdBraided
@@ -34,7 +34,6 @@ universe v u₀ u u' u₁ u₂ u₃
 namespace CatLib.FusionCategory
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CatLib.TensorCategory Published3
-  StandardForms.GaloisSignature
 
 /-- The category `Z`, with the functors `j : C ⥤ Z` and `l : D ⥤ Z`, is a **relative product** over
 the symmetric fusion category `E` of the minimal extension `(M, ι)` of `C` and the minimal extension
