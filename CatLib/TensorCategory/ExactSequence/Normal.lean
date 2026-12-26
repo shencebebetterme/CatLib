@@ -6,7 +6,7 @@ Created: 2026-12-18 09:12:55 +08:00
 module
 
 public import CatLib.TensorCategory.ExactSequence.Trivial
-public import CatLib.CategoryTheory.Abelian.Subquotients
+public import CatLib.CategoryTheory.Semisimple.Dominance
 
 /-! # Normal functors and exact sequences of tensor categories -/
 
@@ -29,16 +29,6 @@ The factorization condition on maps out of the unit tests maximality. -/
 def IsNormalTensorFunctor (F : C ⥤ D) : Prop :=
   ∀ X, ∃ (A : C) (i : A ⟶ X), Mono i ∧ Mono (F.map i) ∧ tensorKernel F A ∧
     ∀ f : 𝟙_ D ⟶ F.obj X, ∃ g, g ≫ F.map i = f
-
-/-- Dominance by subobjects, as required in Definition 2.2. -/
-def DominantBySubobjects (F : C ⥤ D) : Prop := ∀ Y, ∃ X, ∃ i : Y ⟶ F.obj X, Mono i
-
-omit [Abelian C] [Abelian D] [MonoidalCategory D] in
-theorem DominantBySubobjects.dominant {F : C ⥤ D} (h : DominantBySubobjects F) :
-    IsDominant F := by
-  intro Y
-  obtain ⟨X,i,m⟩ := h Y
-  exact ⟨X,Y,i,𝟙 _,m,inferInstance⟩
 
 /-- Exactness of a pair of tensor functors, with the equivalence onto the
 kernel expressed by full faithfulness and equality of object properties. -/
