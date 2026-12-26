@@ -7,7 +7,7 @@ module
 
 public import CatLib.TensorCategory.Tannaka.Super
 public import CatLib.TensorCategory.Braided.SymmetricFusion
-public import Mathlib.Data.ZMod.Basic
+public import CatLib.Models.SuperVectorSpaces.ParityGroup
 
 /-! # The symmetric fusion category of super vector spaces
 
@@ -25,24 +25,6 @@ open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency false
 universe u
 
-namespace SuperVectorSpaces
-
-/-- The group `ℤ/2` in the universe of the scalar field. -/
-abbrev ParityGroup := ULift.{u} (Multiplicative (ZMod 2))
-
-/-- The generator acts as `+1` on even vectors and `−1` on odd vectors. -/
-def generator : ParityGroup.{u} := ⟨Multiplicative.ofAdd 1⟩
-
-theorem generator_sq : generator.{u} * generator = 1 := by
-  apply ULift.ext
-  change (Multiplicative.ofAdd (1 : ZMod 2)) * Multiplicative.ofAdd 1 = 1
-  decide
-
-theorem eq_one_or_generator (g : ParityGroup.{u}) : g = 1 ∨ g = generator := by
-  have h : ∀ x : Multiplicative (ZMod 2), x = 1 ∨ x = Multiplicative.ofAdd 1 := by decide
-  exact (h g.down).imp (fun e => ULift.ext e) (fun e => ULift.ext e)
-
-end SuperVectorSpaces
 open SuperVectorSpaces
 
 /-- Finite-dimensional super vector spaces and parity-preserving linear maps. -/
@@ -66,8 +48,7 @@ def sign : Representation k ParityGroup.{u} k where
   toFun g := if g = 1 then 1 else -1
   map_one' := by simp
   map_mul' g h := by
-    have ne : generator.{u} ≠ 1 := fun e =>
-      (by decide : Multiplicative.ofAdd (1 : ZMod 2) ≠ 1) (congrArg ULift.down e)
+    have ne := generator_ne_one.{u}
     rcases eq_one_or_generator g with rfl|rfl <;> rcases eq_one_or_generator h with rfl|rfl <;>
       simp [generator_sq,ne]
     apply LinearMap.ext
@@ -80,23 +61,28 @@ def oddLine : SVec k := FDRep.of (sign k)
 
 variable [CharZero k]
 
+/-- The parity operator is the action of the nonidentity element of the parity group. -/
+def parity : Parity (SVec k) :=
+  Tannaka.groupParity (FGModuleCat k) generator.{u} (fun g => mul_comm g _) generator_sq
+
+theorem parity_unit : (parity k).app (𝟙_ (SVec k)) = 𝟙 _ :=
+  rfl
+
 /-- The parity automorphism on the odd line is the negative identity. -/
 theorem parity_oddLine :
-    (Tannaka.groupParity (FGModuleCat k) generator.{u} (fun g => mul_comm g _) generator_sq).app
-      (FDRep.of (sign k)) = -𝟙 _ := by
+    (parity k).app (oddLine k) = -𝟙 _ := by
   apply Action.hom_ext
   apply InducedCategory.hom_ext
   apply ModuleCat.hom_ext
   change sign k generator = -1
-  have ne : generator.{u} ≠ 1 := fun e =>
-    (by decide : Multiplicative.ofAdd (1 : ZMod 2) ≠ 1) (congrArg ULift.down e)
+  have ne := generator_ne_one.{u}
   simp [sign,ne]
 
 /-- Two odd lines cross with a minus sign. -/
 theorem oddLine_crossing :
     (β_ (oddLine k) (oddLine k)).hom = -𝟙 _ := by
   let L : FDRep k ParityGroup.{u} := FDRep.of (sign k)
-  let z := Tannaka.groupParity (FGModuleCat k) generator.{u} (fun g => mul_comm g _) generator_sq
+  let z := parity k
   have zL : z.app L = -𝟙 L := parity_oddLine k
   have p : Parity.even k (z.app L) = 0 := by simp [Parity.even,zL]
   have q : Parity.odd k (z.app L) = 𝟙 L := by

@@ -143,16 +143,16 @@ theorem IsSuperModular.exists_simple_fermion (h : IsSuperModular B θ) :
       ∀ c : B, Simple c → mugerCenter B c → Nonempty (c ≅ 𝟙_ B) ∨ Nonempty (c ≅ ψ) := by
   have := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := B)
   obtain ⟨F, _, ⟨_, _, _, _, _⟩, _⟩ := h.2.2
-  let X' : (mugerCenter B).FullSubcategory := F.objPreimage SVec.fermion
-  let e : F.obj X' ≅ SVec.fermion := F.objObjPreimageIso SVec.fermion
+  let X' : (mugerCenter B).FullSubcategory := F.objPreimage (SVec.oddLine ℂ)
+  let e : F.obj X' ≅ (SVec.oddLine ℂ) := F.objObjPreimageIso (SVec.oddLine ℂ)
   have h1 : (β_ (F.obj X') (F.obj X')).hom = -𝟙 _ :=
-    braiding_self_eq_neg_id_of_iso e SVec.braiding_fermion_fermion
+    braiding_self_eq_neg_id_of_iso e (SVec.oddLine_crossing ℂ)
   have h2 : (β_ X' X').hom = -𝟙 _ := braiding_self_eq_neg_id_of_map (k := ℂ) F h1
   refine ⟨X'.obj, X'.property, ?_, ?_, ?_⟩
   · have h3 := congrArg (mugerCenter B).ι.map h2
     rw [Functor.map_neg, CategoryTheory.Functor.map_id] at h3
     exact h3
-  · obtain ⟨t⟩ := SVec.nonempty_fermion_tensor_fermion_iso_unit
+  · obtain ⟨t⟩ := Fermionic.oddLine.square
     let i : F.obj (X' ⊗ X') ≅ F.obj (𝟙_ _) :=
       (Functor.Monoidal.μIso F X' X').symm ≪≫ (e ⊗ᵢ e) ≪≫ t ≪≫ Functor.Monoidal.εIso F
     exact ⟨(mugerCenter B).ι.mapIso (F.preimageIso i)⟩
@@ -161,7 +161,7 @@ theorem IsSuperModular.exists_simple_fermion (h : IsSuperModular B θ) :
     have hY : Simple Y :=
       (SemisimpleAbelian.simple_fullSubcategory_iff ℂ (mugerCenter B) Y).2 hc
     have hFY : Simple (F.obj Y) := simple_obj F Y
-    rcases SVec.nonempty_iso_unit_or_fermion_of_simple (F.obj Y) with ⟨⟨φ⟩⟩ | ⟨⟨φ⟩⟩
+    rcases SVec.simple_iso_unit_or_odd ℂ (F.obj Y) with ⟨⟨φ⟩⟩ | ⟨⟨φ⟩⟩
     · exact Or.inl ⟨(mugerCenter B).ι.mapIso (F.preimageIso (φ ≪≫ Functor.Monoidal.εIso F))⟩
     · exact Or.inr ⟨(mugerCenter B).ι.mapIso (F.preimageIso (φ ≪≫ e.symm))⟩
 

@@ -9,6 +9,7 @@ public import CatLib.HigherCategory.Cobordism.Equivariant.Kan
 public import CatLib.TwoCategory.Classification.Parity.Laws
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-! # Spaces of maps of superspaces are homotopy invariant -/
 
 open CategoryTheory MonoidalCategory Simplicial Opposite HigherCat CatLib.TwoCategory
@@ -22,12 +23,12 @@ instance grpObjBZTwo : GrpObj BZTwo.{u}.X where
   inv := 𝟙 _
   left_inv := by
     ext n x
-    exact CategoryTheory.Functor.ext (fun _ => rfl) fun i j f => (Parity.mul_self _).trans
-      (show 𝟙 (SingleObj.star Parity.{u}) = 𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _ by simp only [Category.id_comp])
+    exact CategoryTheory.Functor.ext (fun _ => rfl) fun i j f => (ParityGroup.mul_self _).trans
+      (show 𝟙 (SingleObj.star ParityGroup.{u}) = 𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _ by simp only [Category.id_comp])
   right_inv := by
     ext n x
-    exact CategoryTheory.Functor.ext (fun _ => rfl) fun i j f => (Parity.mul_self _).trans
-      (show 𝟙 (SingleObj.star Parity.{u}) = 𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _ by simp only [Category.id_comp])
+    exact CategoryTheory.Functor.ext (fun _ => rfl) fun i j f => (ParityGroup.mul_self _).trans
+      (show 𝟙 (SingleObj.star ParityGroup.{u}) = 𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _ by simp only [Category.id_comp])
 
 /-- `Bℤ/2` acts freely on the product of its universal space with a superspace. -/
 theorem isLevelwiseFree_universalSpace_tensor (X : Superspace.{u}) :

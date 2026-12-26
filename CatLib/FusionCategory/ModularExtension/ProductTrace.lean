@@ -59,22 +59,22 @@ the braiding of `U₃` with itself on `j c ⟶ U₃ ⊗ U₃` is
 and the dimension of `j c ⟶ U₃ ⊗ U₃` is given by the same formula in the dimensions of the
 corresponding spaces of morphisms of `M` and `K`. -/
 theorem IsDiagonalCondensation.exists_selfBraidingTrace [AdmitsFusion ℂ M] [AdmitsFusion ℂ K]
-    {ι : B ⥤ M} [ι.Monoidal] {ι' : SVec.1 ⥤ K} {j : B ⥤ Z} [j.Monoidal] {ψ : B}
+    {ι : B ⥤ M} [ι.Monoidal] {ι' : (SVec ℂ) ⥤ K} {j : B ⥤ Z} [j.Monoidal] {ψ : B}
     (h : IsDiagonalCondensation ι ι' j ψ) (U₁ : M) (U₂ : K) {c₁ c₂ : ℂ} (hc : c₁ * c₂ = 1)
     (h₁ : (β_ U₁ (ι.obj ψ)).hom ≫ (β_ (ι.obj ψ) U₁).hom = c₁ • 𝟙 (U₁ ⊗ ι.obj ψ))
-    (h₂ : (β_ U₂ (ι'.obj SVec.fermion)).hom ≫ (β_ (ι'.obj SVec.fermion) U₂).hom =
-      c₂ • 𝟙 (U₂ ⊗ ι'.obj SVec.fermion)) :
+    (h₂ : (β_ U₂ (ι'.obj (SVec.oddLine ℂ))).hom ≫ (β_ (ι'.obj (SVec.oddLine ℂ)) U₂).hom =
+      c₂ • 𝟙 (U₂ ⊗ ι'.obj (SVec.oddLine ℂ))) :
     ∃ U₃ : Z,
       (β_ U₃ (j.obj ψ)).hom ≫ (β_ (j.obj ψ) U₃).hom = c₁ • 𝟙 (U₃ ⊗ j.obj ψ) ∧
       ∀ c : B,
         selfBraidingTrace ℂ (j.obj c) U₃ =
             selfBraidingTrace ℂ (ι.obj c) U₁ * selfBraidingTrace ℂ (𝟙_ K) U₂ +
               selfBraidingTrace ℂ (ι.obj c ⊗ ι.obj ψ) U₁ *
-                selfBraidingTrace ℂ (ι'.obj SVec.fermion) U₂ ∧
+                selfBraidingTrace ℂ (ι'.obj (SVec.oddLine ℂ)) U₂ ∧
           Module.finrank ℂ (j.obj c ⟶ U₃ ⊗ U₃) =
             Module.finrank ℂ (ι.obj c ⟶ U₁ ⊗ U₁) * Module.finrank ℂ (𝟙_ K ⟶ U₂ ⊗ U₂) +
               Module.finrank ℂ (ι.obj c ⊗ ι.obj ψ ⟶ U₁ ⊗ U₁) *
-                Module.finrank ℂ (ι'.obj SVec.fermion ⟶ U₂ ⊗ U₂) := by
+                Module.finrank ℂ (ι'.obj (SVec.oddLine ℂ) ⟶ U₂ ⊗ U₂) := by
   obtain ⟨P, _, _, _, _, _, _, _, _, _, _, T, _, hT, hT', A, _, _, -, ⟨b, e, ⟨hb⟩, -, φ, -⟩, H, _,
     hHe, hHa, hHl, u, -, hiso⟩ := h
   have hP : AdmitsFusion ℂ P := hT.isFusion
@@ -82,7 +82,7 @@ theorem IsDiagonalCondensation.exists_selfBraidingTrace [AdmitsFusion ℂ M] [Ad
   have hfinM : ∀ Y W : M, Module.Finite ℂ (Y ⟶ W) := fun Y W => AdmitsLocallyFinite.finite_hom Y W
   have hfinK : ∀ Y W : K, Module.Finite ℂ (Y ⟶ W) := fun Y W => AdmitsLocallyFinite.finite_hom Y W
   -- the object `V = U₁ ⊠ U₂` centralizes the algebra
-  have hVX : Centralizes (T.obj (U₁, U₂)) (T.obj (ι.obj ψ, ι'.obj SVec.fermion)) := by
+  have hVX : Centralizes (T.obj (U₁, U₂)) (T.obj (ι.obj ψ, ι'.obj (SVec.oddLine ℂ))) := by
     have h3 := hT.doubleBraiding_eq_smul hT' h₁ h₂
     rw [hc, one_smul] at h3
     exact h3
@@ -127,10 +127,10 @@ theorem IsDiagonalCondensation.exists_selfBraidingTrace [AdmitsFusion ℂ M] [Ad
       hVA
     have e4 := hT.selfBraidingTrace hT' (ι.obj c) U₁ (𝟙_ K) U₂
     have e5 := selfBraidingTrace_congr ℂ
-      (Functor.Monoidal.μIso T (ι.obj c, 𝟙_ K) (ι.obj ψ, ι'.obj SVec.fermion) ≪≫
-        T.mapIso (Iso.prod (Iso.refl (ι.obj c ⊗ ι.obj ψ)) (λ_ (ι'.obj SVec.fermion))))
+      (Functor.Monoidal.μIso T (ι.obj c, 𝟙_ K) (ι.obj ψ, ι'.obj (SVec.oddLine ℂ)) ≪≫
+        T.mapIso (Iso.prod (Iso.refl (ι.obj c ⊗ ι.obj ψ)) (λ_ (ι'.obj (SVec.oddLine ℂ)))))
       (Iso.refl (T.obj (U₁, U₂)))
-    have e6 := hT.selfBraidingTrace hT' (ι.obj c ⊗ ι.obj ψ) U₁ (ι'.obj SVec.fermion) U₂
+    have e6 := hT.selfBraidingTrace hT' (ι.obj c ⊗ ι.obj ψ) U₁ (ι'.obj (SVec.oddLine ℂ)) U₂
     rw [← e1, e2, e3, ← e4, ← e6, ← e5]
     rfl
   · -- the dimension
@@ -142,10 +142,10 @@ theorem IsDiagonalCondensation.exists_selfBraidingTrace [AdmitsFusion ℂ M] [Ad
       hVA
     have e4 := hT.finrank_hom_tensor (ι.obj c) U₁ U₁ (𝟙_ K) U₂ U₂
     have e5 := (Linear.homCongr ℂ
-      (Functor.Monoidal.μIso T (ι.obj c, 𝟙_ K) (ι.obj ψ, ι'.obj SVec.fermion) ≪≫
-        T.mapIso (Iso.prod (Iso.refl (ι.obj c ⊗ ι.obj ψ)) (λ_ (ι'.obj SVec.fermion))))
+      (Functor.Monoidal.μIso T (ι.obj c, 𝟙_ K) (ι.obj ψ, ι'.obj (SVec.oddLine ℂ)) ≪≫
+        T.mapIso (Iso.prod (Iso.refl (ι.obj c ⊗ ι.obj ψ)) (λ_ (ι'.obj (SVec.oddLine ℂ)))))
       (Iso.refl (T.obj (U₁, U₂) ⊗ T.obj (U₁, U₂)))).finrank_eq
-    have e6 := hT.finrank_hom_tensor (ι.obj c ⊗ ι.obj ψ) U₁ U₁ (ι'.obj SVec.fermion) U₂ U₂
+    have e6 := hT.finrank_hom_tensor (ι.obj c ⊗ ι.obj ψ) U₁ U₁ (ι'.obj (SVec.oddLine ℂ)) U₂ U₂
     rw [← e1, e2, e3, ← e4, ← e6, ← e5]
     rfl
 

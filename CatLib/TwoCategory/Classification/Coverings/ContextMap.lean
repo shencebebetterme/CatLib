@@ -11,6 +11,7 @@ public import CatLib.TwoCategory.Classification.Contexts
 public import CatLib.TwoCategory.Classification.Coverings.CoveringSpace
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # Contexts as numbered coverings with lifts
 
@@ -194,13 +195,13 @@ def toCoveringSimplex {n : SimplexCategory} (x : ComposableArrows (Context k) n.
 
 /-! ### The parity -/
 
-theorem parityAction_pow (z : Parity.{u + 1}) (X : Context k) :
+theorem parityAction_pow (z : ParityGroup.{u + 1}) (X : Context k) :
     parityAction.pow z X = ⟨𝟙 X.objects,
       (WittContext.parityAction X.objects.last).pow z X.toWittContext⟩ := by
   unfold IdInvolution.pow
   split <;> rfl
 
-theorem restrictHom_pow {X Y : Context k} (f : X ⟶ Y) (z : Parity.{u + 1}) {T : ℕ}
+theorem restrictHom_pow {X Y : Context k} (f : X ⟶ Y) (z : ParityGroup.{u + 1}) {T : ℕ}
     {r : Fin (T + 1) → Fin (X.objects.last + 1)} {r' : Fin (T + 1) → Fin (Y.objects.last + 1)}
     (h : Equiv.toFun f.1 ∘ r = r') (h' : Equiv.toFun (f ≫ parityAction.pow z Y).1 ∘ r = r') :
     restrictHom (f ≫ parityAction.pow z Y) h' = restrictHom f h ≫

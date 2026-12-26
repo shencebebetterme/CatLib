@@ -9,6 +9,7 @@ public import CatLib.TwoCategory.Classification.Sections.Probe
 public import CatLib.TwoCategory.Classification.Sections.VerticesEquivalence
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # Equivariant functors and sections over flags
 
@@ -52,7 +53,7 @@ theorem familyValue_comp_pullElement {W W' : Superspace.{max w v}} (e : θ.super
 
 /-- Signs are taken out of the values of equivariant functors. -/
 theorem EquivariantFunctor.map_comp_pow {F G : EquivariantFunctor τ θ} (η : F ⟶ G) {x y : Q}
-    (f : x ⟶ y) (z : Parity.{max w v}) :
+    (f : x ⟶ y) (z : ParityGroup.{max w v}) :
     F.obj.map ((f ≫ τ.pow z y) ≫ 𝟙 y) ≫ η.hom.app y =
       (F.obj.map f ≫ η.hom.app y) ≫ θ.pow z _ := by
   rw [Category.comp_id, F.obj.map_comp, F.map_pow, Category.assoc, Category.assoc, θ.pow_naturality]

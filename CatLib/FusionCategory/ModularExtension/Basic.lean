@@ -6,7 +6,7 @@ module
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
 public import CatLib.TensorCategory.Functor.Equivalence
 public import CatLib.TensorCategory.Modular
-public import CatLib.TensorCategory.SVec
+public import CatLib.Models.SuperVectorSpaces
 public import CatLib.FusionCategory.Unitarity.Linear
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
@@ -26,7 +26,7 @@ def IsSuperModular (B : Type u) [Category.{v} B] [Preadditive B] [Linear ℂ B]
     [DaggerCategory B] [DaggerLinear B] [IsUnitaryBraidedFusion B] (θ : 𝟭 B ≅ 𝟭 B) : Prop :=
   IsPremodular ℂ θ ∧
     (∀ X : B, Simple X → ∃ r : ℝ, 0 < r ∧ ribbonScalarDim ℂ θ X = (r : ℂ)) ∧
-    IsBraidedEquivalent ℂ (mugerCenter B).FullSubcategory SVec.1
+    IsBraidedEquivalent ℂ (mugerCenter B).FullSubcategory (SVec ℂ)
 
 /-- A braided monoidal functor `ι : B ⥤ M` is a **minimal non-degenerate extension** of the
 braided category `B`, for short a minimal extension, when `M` is a non-degenerate braided fusion

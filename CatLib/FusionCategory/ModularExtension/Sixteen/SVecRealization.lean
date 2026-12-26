@@ -12,7 +12,7 @@ public import CatLib.FusionCategory.FSymbol.Normalized
 public import CatLib.FusionCategory.FSymbol.OfSimples
 public import CatLib.FusionCategory.FSymbol.Restrict
 public import CatLib.FusionCategory.ModularExtension.Sixteen.Data
-public import CatLib.TensorCategory.SVec.Laws
+public import CatLib.Models.SuperVectorSpaces.Fusion
 
 @[expose] public section
 open CatLib
@@ -125,13 +125,13 @@ open Module
 
 /-- The simple super vector space of a degree: the unit object in degree `0` and the fermion in
 degree `1`. -/
-noncomputable def svecObj (x : ZMod 2) : SVec.1 :=
-  if x = 0 then 𝟙_ SVec.1 else SVec.fermion
+noncomputable def svecObj (x : ZMod 2) : (SVec ℂ) :=
+  if x = 0 then 𝟙_ (SVec ℂ) else (SVec.oddLine ℂ)
 
-theorem svecObj_zero : svecObj 0 = 𝟙_ SVec.1 :=
+theorem svecObj_zero : svecObj 0 = 𝟙_ (SVec ℂ) :=
   ite_eq_left rfl
 
-theorem svecObj_one : svecObj 1 = SVec.fermion :=
+theorem svecObj_one : svecObj 1 = (SVec.oddLine ℂ) :=
   ite_eq_right (by decide)
 
 theorem zmod_two_cases (x : ZMod 2) : x = 0 ∨ x = 1 := by
@@ -156,7 +156,7 @@ theorem nonempty_svecObj_tensor_iso (s t : ZMod 2) :
     · rw [svecObj_zero, add_zero]
       exact ⟨ρ_ _⟩
     · rw [show (1 : ZMod 2) + 1 = 0 from rfl, svecObj_one, svecObj_zero]
-      exact SVec.nonempty_fermion_tensor_fermion_iso_unit
+      exact Fermionic.oddLine.square
 
 /-- The simple super vector spaces of two different degrees are not isomorphic. -/
 theorem eq_of_nonempty_svecObj_iso {s t : ZMod 2} (h : Nonempty (svecObj s ≅ svecObj t)) :
@@ -165,19 +165,19 @@ theorem eq_of_nonempty_svecObj_iso {s t : ZMod 2} (h : Nonempty (svecObj s ≅ s
   rcases zmod_two_cases s with rfl | rfl <;> rcases zmod_two_cases t with rfl | rfl
   · rfl
   · rw [svecObj_zero, svecObj_one] at e
-    exact absurd ⟨e.symm⟩ SVec.not_nonempty_fermion_iso_unit
+    exact absurd ⟨e.symm⟩ (SVec.oddLine_not_unit ℂ)
   · rw [svecObj_zero, svecObj_one] at e
-    exact absurd ⟨e⟩ SVec.not_nonempty_fermion_iso_unit
+    exact absurd ⟨e⟩ (SVec.oddLine_not_unit ℂ)
   · rfl
 
 /-- The category of super vector spaces has a unital realisation of the fusion rules of
 `ZMod 2` by the unit object and the fermion, which generates it and has trivial F-symbols and
 the Koszul sign as R-symbols. -/
 theorem exists_svecRealization :
-    ∃ (R : FSymbol.Realization ℂ SVec.1 (groupFusion (ZMod 2))) (ε : 𝟙_ SVec.1 ≅ R.X 0),
+    ∃ (R : FSymbol.Realization ℂ (SVec ℂ) (groupFusion (ZMod 2))) (ε : 𝟙_ (SVec ℂ) ≅ R.X 0),
       R.IsUnital 0 ε ∧ R.Generates ∧ R.fSymbol = svecF ∧ R.rSymbol = svecR ∧ R.X = svecObj := by
-  have := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := SVec.fst)
-  have := fun X Y : SVec.1 => AdmitsLocallyFinite.finite_hom (k := ℂ) X Y
+  have := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := (SVec ℂ))
+  have := fun X Y : (SVec ℂ) => AdmitsLocallyFinite.finite_hom (k := ℂ) X Y
   have hone : ∀ s t u : ZMod 2, groupFusion (ZMod 2) s t u →
       finrank ℂ (svecObj u ⟶ svecObj s ⊗ svecObj t) = 1 := by
     intro s t u h
@@ -197,17 +197,17 @@ theorem exists_svecRealization :
     (N := groupFusion (ZMod 2)) svecObj simple_svecObj
     (fun s t h => eq_of_nonempty_svecObj_iso h)
     (fun Z hZ => by
-      rcases SVec.nonempty_iso_unit_or_fermion_of_simple Z with ⟨⟨i⟩⟩ | ⟨⟨i⟩⟩
+      rcases SVec.simple_iso_unit_or_odd ℂ Z with ⟨⟨i⟩⟩ | ⟨⟨i⟩⟩
       · exact ⟨0, ⟨i ≪≫ eqToIso svecObj_zero.symm⟩⟩
       · exact ⟨1, ⟨i ≪≫ eqToIso svecObj_one.symm⟩⟩)
     0 ⟨eqToIso svecObj_zero.symm⟩
     (fun s t => by rw [groupFusion, zero_add])
     (fun s t => by rw [groupFusion, add_zero])
     hone hzero
-  have h1 : R.X 1 = SVec.fermion := by rw [hX, svecObj_one]
+  have h1 : R.X 1 = (SVec.oddLine ℂ) := by rw [hX, svecObj_one]
   have hβ : (β_ (R.X 1) (R.X 1)).hom = -𝟙 (R.X 1 ⊗ R.X 1) := by
     rw [h1]
-    exact SVec.braiding_fermion_fermion
+    exact (SVec.oddLine_crossing ℂ)
   have hr : R.rSymbol 1 1 0 = -1 := by
     rw [FSymbol.Realization.rSymbol, hβ, Preadditive.neg_comp, Preadditive.comp_neg,
       Category.id_comp, R.v_w 1 1 0 (by decide), ← neg_one_smul ℂ (𝟙 (R.X 0)), R.coeff_smul_id]
@@ -216,12 +216,12 @@ theorem exists_svecRealization :
 
 /-- The realisation of the fusion rules of `ZMod 2` in the category of super vector spaces, by
 the unit object and the fermion, with trivial F-symbols and the Koszul sign as R-symbols. -/
-noncomputable def svecRealization : FSymbol.Realization ℂ SVec.1 (groupFusion (ZMod 2)) :=
+noncomputable def svecRealization : FSymbol.Realization ℂ (SVec ℂ) (groupFusion (ZMod 2)) :=
   exists_svecRealization.choose
 
 /-- The identification of the unit object with the object of the label `0` of the realisation
 of super vector spaces. -/
-noncomputable def svecRealizationUnit : 𝟙_ SVec.1 ≅ svecRealization.X 0 :=
+noncomputable def svecRealizationUnit : 𝟙_ (SVec ℂ) ≅ svecRealization.X 0 :=
   exists_svecRealization.choose_spec.choose
 
 theorem svecRealization_isUnital : svecRealization.IsUnital 0 svecRealizationUnit :=
@@ -239,7 +239,7 @@ theorem svecRealization_rSymbol : svecRealization.rSymbol = svecR :=
 theorem svecRealization_X : svecRealization.X = svecObj :=
   exists_svecRealization.choose_spec.choose_spec.2.2.2.2
 
-theorem svecRealization_X_one : svecRealization.X 1 = SVec.fermion := by
+theorem svecRealization_X_one : svecRealization.X 1 = (SVec.oddLine ℂ) := by
   rw [svecRealization_X, svecObj_one]
 
 end SVec
@@ -253,7 +253,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalC
 /-- The functor from super vector spaces to a category with a realisation of the fusion rules
 of `ZMod 2`: the unit object and the fermion go to objects isomorphic to `Q.X 0` and `Q.X 1`,
 and a morphism to the morphism with the same coefficients. -/
-noncomputable def svecEmbedding : SVec.1 ⥤ C :=
+noncomputable def svecEmbedding : (SVec ℂ) ⥤ C :=
   FSymbol.transferFunctor svecRealization Q svecRealization_generates
 
 instance svecEmbedding_additive : (svecEmbedding Q).Additive :=
@@ -280,7 +280,7 @@ noncomputable def svecEmbeddingBraided {ε : 𝟙_ C ≅ Q.X 0} (hu : Q.IsUnital
     svecRealization_isUnital hu
 
 /-- The image of the fermion is isomorphic to the object of the label `1`. -/
-noncomputable def svecEmbeddingObjFermion : (svecEmbedding Q).obj SVec.fermion ≅ Q.X 1 :=
+noncomputable def svecEmbeddingObjFermion : (svecEmbedding Q).obj (SVec.oddLine ℂ) ≅ Q.X 1 :=
   (svecEmbedding Q).mapIso (eqToIso svecRealization_X_one.symm) ≪≫
     FSymbol.transferFunctorObjIso svecRealization Q svecRealization_generates
       (svecRealization.single 1) (Q.single 1)
@@ -290,7 +290,7 @@ omit [MonoidalPreadditive C] [MonoidalLinear ℂ C] [BraidedCategory C] in
 image of the functor from super vector spaces. -/
 theorem essImage_svecEmbedding {I : ZMod 2 → Type} [∀ s, Fintype (I s)] {Y : C}
     (d : Q.Decomp I Y) : (svecEmbedding Q).essImage Y := by
-  have : HasFiniteBiproducts SVec.1 := AdmitsLocallyFinite.hasFiniteBiproducts ℂ SVec.1
+  have : HasFiniteBiproducts (SVec ℂ) := AdmitsLocallyFinite.hasFiniteBiproducts ℂ (SVec ℂ)
   exact ⟨svecRealization.sumObj I, ⟨FSymbol.transferFunctorObjIso svecRealization Q
     svecRealization_generates (svecRealization.sumDecomp I) d⟩⟩
 

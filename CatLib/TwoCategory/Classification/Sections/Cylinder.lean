@@ -6,6 +6,7 @@ module
 public import CatLib.TwoCategory.Classification.Sections.Simplices
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # Simplices of a cylinder on a nerve
 
@@ -77,10 +78,10 @@ def baseVertex (Z : (ActionSimplex BZTwo.{u}.X)ᵒᵖ ⥤ Type u) (n : SimplexCa
 variable {Q : Type w} [Category.{v} Q] (τ : IdInvolution Q)
 
 /-- Signs of composable morphisms collect to one sign. -/
-theorem comp_pow_comp_pow {x y z : Q} (f : x ⟶ y) (g : y ⟶ z) (r s t : Parity.{max w v}) :
+theorem comp_pow_comp_pow {x y z : Q} (f : x ⟶ y) (g : y ⟶ z) (r s t : ParityGroup.{max w v}) :
     (f ≫ τ.pow r y) ≫ (g ≫ τ.pow (s * r) z) ≫ τ.pow t z = (f ≫ g) ≫ τ.pow (t * s) z := by
   rw [Category.assoc, Category.assoc, ← τ.pow_naturality_assoc r g, ← τ.pow_mul, ← τ.pow_mul,
-    mul_assoc, mul_assoc, Parity.mul_self, mul_one, Category.assoc]
+    mul_assoc, mul_assoc, ParityGroup.mul_self, mul_one, Category.assoc]
 
 /-- The first vertex of the simplices of the nerve of a category. -/
 noncomputable def nerveVertex :

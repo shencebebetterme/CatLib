@@ -51,7 +51,7 @@ there are
   monoidal natural transformation `u` from `c ↦ T (ι c, 𝟙)` to the underlying object of
   `H (j c)` such that the module map `T (ι c, 𝟙) ⊗ A ⟶ H (j c)` induced by `u` is an
   isomorphism for every `c`. -/
-def IsDiagonalCondensation (ι : B ⥤ M) [ι.Monoidal] (ι' : SVec.1 ⥤ K) (j : B ⥤ Z)
+def IsDiagonalCondensation (ι : B ⥤ M) [ι.Monoidal] (ι' : (SVec ℂ) ⥤ K) (j : B ⥤ Z)
     [j.Monoidal] (ψ : B) : Prop :=
   ∃ (P : Type (max u₁ u₂)) (_ : Category.{0} P) (_ : Preadditive P) (_ : Linear ℂ P)
     (_ : MonoidalCategory P) (_ : BraidedCategory P) (_ : MonoidalPreadditive P)
@@ -62,9 +62,9 @@ def IsDiagonalCondensation (ι : B ⥤ M) [ι.Monoidal] (ι' : SVec.1 ⥤ K) (j 
     IsDeligneProduct ℂ T ∧ IsProdBraided T ∧
     ∃ (A : P) (_ : MonObj A) (_ : IsCommMonObj A),
       IsCondensable ℂ A ∧
-      (∃ (b : BinaryBicone (𝟙_ P) (T.obj (ι.obj ψ, ι'.obj SVec.fermion))) (e : A ≅ b.pt),
+      (∃ (b : BinaryBicone (𝟙_ P) (T.obj (ι.obj ψ, ι'.obj (SVec.oddLine ℂ)))) (e : A ≅ b.pt),
         Nonempty b.IsBilimit ∧ η[A] ≫ e.hom = b.inl ∧
-        ∃ φ : T.obj (ι.obj ψ, ι'.obj SVec.fermion) ⊗ T.obj (ι.obj ψ, ι'.obj SVec.fermion) ≅ 𝟙_ P,
+        ∃ φ : T.obj (ι.obj ψ, ι'.obj (SVec.oddLine ℂ)) ⊗ T.obj (ι.obj ψ, ι'.obj (SVec.oddLine ℂ)) ≅ 𝟙_ P,
           ((b.inr ≫ e.inv) ⊗ₘ (b.inr ≫ e.inv)) ≫ μ[A] = φ.hom ≫ η[A]) ∧
       ∃ (H : Z ⥤ LocalMod A) (_ : H.Braided),
         H.IsEquivalence ∧ H.Additive ∧ H.Linear ℂ ∧

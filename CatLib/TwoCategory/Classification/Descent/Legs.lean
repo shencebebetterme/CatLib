@@ -9,6 +9,7 @@ public import CatLib.TwoCategory.Classification.Descent.Slices
 public import CatLib.TwoCategory.Classification.Sections.RestrictedMaps
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 open CatLib
 /-!
 # The base changes of coherent sections over the orbits
@@ -39,7 +40,7 @@ variable {k : Type u} [Field k] {E : Type (u + 1)} [Category.{u} E] [Preadditive
   [MonoidalCategory E] [SymmetricCategory E] (P : FreeModel k E)
 
 variable {P} in
-theorem proj_map_pow (z : Parity.{u}) (p : P.Obj) :
+theorem proj_map_pow (z : ParityGroup.{u}) (p : P.Obj) :
     (Orbits.proj P.parity).map (P.parity.pow z p) = 𝟙 _ := by
   unfold IdInvolution.pow
   split

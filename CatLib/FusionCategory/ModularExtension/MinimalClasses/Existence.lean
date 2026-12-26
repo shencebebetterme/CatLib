@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.SlightlyDegenerate.Laws
 public import CatLib.FusionCategory.ModularExtension.ChargedTruncation.CentreTruncation
 public import CatLib.FusionCategory.ModularExtension.ChargedTruncation.Coherence
 public import CatLib.FusionCategory.ModularExtension.ChargedTruncation.Extension
@@ -36,7 +37,7 @@ pentagon and the hexagons hold for `λ² τ = 1` and `μ² = λ k`. These steps 
 `CatLib.TwoCategory.exists_selfDual_charged`, `CatLib.TwoCategory.exists_isCharged_drinfeldCenter`, the
 coherence `CatLib.TwoCategory.Truncation.IsCharged.exists_isCoherent` of charged data, and
 `CatLib.TwoCategory.exists_extension_of_isCharged`. -/
-theorem exists_minimal_nondegenerate_extension_of_isSlightlyDegenerate_proved {C : Type u}
+theorem _root_.CatLib.IsSlightlyDegenerate.exists_minimal_extension {C : Type u}
     [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [BraidedCategory C]
     [RightRigidCategory C] [AdmitsFusion ℂ C] (hC : IsSlightlyDegenerate ℂ C) :
     ∃ (M : Type u) (_ : Category.{v} M) (_ : Preadditive M) (_ : Linear ℂ M)

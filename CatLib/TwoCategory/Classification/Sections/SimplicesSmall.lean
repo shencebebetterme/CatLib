@@ -7,6 +7,7 @@ public import CatLib.TwoCategory.Classification.Sections.Simplices
 public import Mathlib.CategoryTheory.EssentiallySmall
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # The size of the category of simplices
 
@@ -20,8 +21,8 @@ open CategoryTheory Opposite CatLib.TwoCategory
 namespace CatLib.HigherCategory.MultifusionClassification
 
 instance (m n : SignedSimplex) : Finite (m ⟶ n : Type t) :=
-  have : Finite Parity.{t} := inferInstanceAs (Finite (ULift (ZMod 2)))
-  inferInstanceAs (Finite ((Fin (m.of.len + 1) → Parity.{t}) × (m.of ⟶ n.of)))
+  have : Finite ParityGroup.{t} := inferInstanceAs (Finite (ULift (ZMod 2)))
+  inferInstanceAs (Finite ((Fin (m.of.len + 1) → ParityGroup.{t}) × (m.of ⟶ n.of)))
 
 variable (X : (ActionSimplex BZTwo.{t}.X)ᵒᵖ ⥤ Type t)
 

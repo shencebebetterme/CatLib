@@ -359,24 +359,24 @@ end PointedGroups
 section Fermion
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
-  [BraidedCategory C] (ι : SVec.1 ⥤ C) [ι.Braided]
+  [BraidedCategory C] (ι : (SVec ℂ) ⥤ C) [ι.Braided]
 
 omit [Preadditive C] [Linear ℂ C] in
 /-- The image of the fermion under a monoidal functor squares to the unit object. -/
 theorem nonempty_map_fermion_tensor_iso_unit :
-    Nonempty (ι.obj SVec.fermion ⊗ ι.obj SVec.fermion ≅ 𝟙_ C) := by
-  obtain ⟨e⟩ := SVec.nonempty_fermion_tensor_fermion_iso_unit
+    Nonempty (ι.obj (SVec.oddLine ℂ) ⊗ ι.obj (SVec.oddLine ℂ) ≅ 𝟙_ C) := by
+  obtain ⟨e⟩ := Fermionic.oddLine.square
   exact ⟨Functor.Monoidal.μIso ι _ _ ≪≫ ι.mapIso e ≪≫ (Functor.Monoidal.εIso ι).symm⟩
 
 omit [Linear ℂ C] in
 /-- The image of the fermion under an additive braided functor has self-braiding `-1`. -/
 theorem braiding_map_fermion [ι.Additive] :
-    (β_ (ι.obj SVec.fermion) (ι.obj SVec.fermion)).hom =
-      -𝟙 (ι.obj SVec.fermion ⊗ ι.obj SVec.fermion) := by
-  have h := Functor.Braided.braided (F := ι) SVec.fermion SVec.fermion
-  rw [SVec.braiding_fermion_fermion, Functor.map_neg, CategoryTheory.Functor.map_id,
+    (β_ (ι.obj (SVec.oddLine ℂ)) (ι.obj (SVec.oddLine ℂ))).hom =
+      -𝟙 (ι.obj (SVec.oddLine ℂ) ⊗ ι.obj (SVec.oddLine ℂ)) := by
+  have h := Functor.Braided.braided (F := ι) (SVec.oddLine ℂ) (SVec.oddLine ℂ)
+  rw [(SVec.oddLine_crossing ℂ), Functor.map_neg, CategoryTheory.Functor.map_id,
     Preadditive.comp_neg, Category.comp_id] at h
-  have h2 := congrArg (fun t => t ≫ Functor.OplaxMonoidal.δ ι SVec.fermion SVec.fermion) h
+  have h2 := congrArg (fun t => t ≫ Functor.OplaxMonoidal.δ ι (SVec.oddLine ℂ) (SVec.oddLine ℂ)) h
   simp only [Category.assoc, Functor.Monoidal.μ_δ, Category.comp_id, Preadditive.neg_comp] at h2
   exact h2.symm
 
@@ -385,22 +385,22 @@ variable {ι}
 /-- The endomorphisms of the image of the fermion under a linear fully faithful functor are
 the scalars. -/
 theorem IsMinimalExtension.bijective_algebraMap_end_fermion (hι : IsMinimalExtension ι) :
-    Function.Bijective (algebraMap ℂ (End (ι.obj SVec.fermion))) := by
+    Function.Bijective (algebraMap ℂ (End (ι.obj (SVec.oddLine ℂ)))) := by
   have := hι.additive
   have := hι.linear
   have := hι.full
   have := hι.faithful
-  have h := AdmitsLocallyFinite.bijective_algebraMap_end ℂ SVec.fermion
+  have h := AdmitsLocallyFinite.bijective_algebraMap_end ℂ (SVec.oddLine ℂ)
   have hmap : Function.Bijective
-      (fun f : End SVec.fermion => End.of (ι.map f.asHom)) :=
-    (End.linearEquiv (R := ℂ) (X := ι.obj SVec.fermion)).symm.bijective.comp
+      (fun f : End (SVec.oddLine ℂ) => End.of (ι.map f.asHom)) :=
+    (End.linearEquiv (R := ℂ) (X := ι.obj (SVec.oddLine ℂ))).symm.bijective.comp
       (((Functor.FullyFaithful.ofFullyFaithful ι).map_bijective _ _).comp
-        (End.linearEquiv (R := ℂ) (X := SVec.fermion)).bijective)
-  have hcomp : (algebraMap ℂ (End (ι.obj SVec.fermion)) : ℂ → End (ι.obj SVec.fermion)) =
-      (fun f : End SVec.fermion => End.of (ι.map f.asHom)) ∘ algebraMap ℂ (End SVec.fermion) := by
+        (End.linearEquiv (R := ℂ) (X := (SVec.oddLine ℂ))).bijective)
+  have hcomp : (algebraMap ℂ (End (ι.obj (SVec.oddLine ℂ))) : ℂ → End (ι.obj (SVec.oddLine ℂ))) =
+      (fun f : End (SVec.oddLine ℂ) => End.of (ι.map f.asHom)) ∘ algebraMap ℂ (End (SVec.oddLine ℂ)) := by
     funext a
     apply End.ext
-    change _ = ι.map ((algebraMap ℂ (End SVec.fermion)) a).asHom
+    change _ = ι.map ((algebraMap ℂ (End (SVec.oddLine ℂ))) a).asHom
     simp only [algebraMap_end_apply, Functor.map_smul,
       CategoryTheory.Functor.map_id]
   rw [hcomp]
@@ -409,36 +409,36 @@ theorem IsMinimalExtension.bijective_algebraMap_end_fermion (hι : IsMinimalExte
 /-- The image of the fermion in a minimal extension of super vector spaces is not isomorphic
 to the unit object. -/
 theorem IsMinimalExtension.isEmpty_fermion_iso_unit (hι : IsMinimalExtension ι) :
-    IsEmpty (ι.obj SVec.fermion ≅ 𝟙_ C) := by
+    IsEmpty (ι.obj (SVec.oddLine ℂ) ≅ 𝟙_ C) := by
   have := hι.full
   have := hι.faithful
-  refine ⟨fun e => SVec.not_nonempty_fermion_iso_unit ⟨?_⟩⟩
+  refine ⟨fun e => (SVec.oddLine_not_unit ℂ) ⟨?_⟩⟩
   exact ι.preimageIso (e ≪≫ Functor.Monoidal.εIso ι)
 
 /-- In a minimal extension of super vector spaces inside a fusion category, a simple object
 that centralizes the image of the fermion is the unit object or the image of the fermion. -/
 theorem IsMinimalExtension.nonempty_iso_of_centralize_fermion [AdmitsFusion ℂ C]
     (hι : IsMinimalExtension ι) {X : C} (hX : Simple X)
-    (h : Centralizes X (ι.obj SVec.fermion)) :
-    Nonempty (X ≅ 𝟙_ C) ∨ Nonempty (X ≅ ι.obj SVec.fermion) := by
-  have := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := SVec.fst)
+    (h : Centralizes X (ι.obj (SVec.oddLine ℂ))) :
+    Nonempty (X ≅ 𝟙_ C) ∨ Nonempty (X ≅ ι.obj (SVec.oddLine ℂ)) := by
+  have := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := (SVec ℂ))
   have := hι.additive
   have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := C)
-  have key : ∀ Y : SVec.1, ∃ (n : ℕ) (S : Fin n → SVec.1) (b : Bicone fun i => ι.obj (S i)),
-      (∀ i, Nonempty (S i ≅ 𝟙_ SVec.1) ∨ Nonempty (S i ≅ SVec.fermion)) ∧
+  have key : ∀ Y : (SVec ℂ), ∃ (n : ℕ) (S : Fin n → (SVec ℂ)) (b : Bicone fun i => ι.obj (S i)),
+      (∀ i, Nonempty (S i ≅ 𝟙_ (SVec ℂ)) ∨ Nonempty (S i ≅ (SVec.oddLine ℂ))) ∧
         Nonempty b.IsBilimit ∧ Nonempty (ι.obj Y ≅ b.pt) := by
     intro Y
     obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := CatLib.HasSimpleBiproducts.decompose Y
     exact ⟨n, S, ι.mapBicone b, fun i => have := hS i;
-      SVec.nonempty_iso_unit_or_fermion_of_simple (S i), ⟨isBilimitOfPreserves ι hb⟩,
+      SVec.simple_iso_unit_or_odd ℂ (S i), ⟨isBilimitOfPreserves ι hb⟩,
       ⟨ι.mapIso e⟩⟩
-  have hcen : ∀ i : SVec.1, (Nonempty (i ≅ 𝟙_ SVec.1) ∨ Nonempty (i ≅ SVec.fermion)) →
+  have hcen : ∀ i : (SVec ℂ), (Nonempty (i ≅ 𝟙_ (SVec ℂ)) ∨ Nonempty (i ≅ (SVec.oddLine ℂ))) →
       Centralizes (ι.obj i) X := by
     rintro i (⟨⟨e⟩⟩ | ⟨⟨e⟩⟩)
     · exact (Centralizes.unit_left X).of_iso_left
         (Functor.Monoidal.εIso ι ≪≫ ι.mapIso e.symm)
     · exact h.symm.of_iso_left (ι.mapIso e.symm)
-  have hmem : braidedCentralizer ((mugerCenter SVec.1).map ι) X := by
+  have hmem : braidedCentralizer ((mugerCenter (SVec ℂ)).map ι) X := by
     rw [centralizer_iff]
     rintro Y' ⟨Y, -, ⟨e'⟩⟩
     obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := key Y

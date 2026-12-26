@@ -10,6 +10,7 @@ public import CatLib.TwoCategory.Classification.Coverings.CoveringSpace
 public import CatLib.TwoCategory.Classification.StrictMaps
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # Maps from a numbered covering and from its selections
 
@@ -43,7 +44,7 @@ noncomputable def selectionMap :
   IdInvolution.superspaceMap (Selection.ofElements s) fun _ => rfl
 
 include hs in
-theorem map_pow_eq_id (z : Parity.{max w v}) (q : Q) : s.map (τ.pow z q) = 𝟙 (s.obj q) := by
+theorem map_pow_eq_id (z : ParityGroup.{max w v}) (q : Q) : s.map (τ.pow z q) = 𝟙 (s.obj q) := by
   unfold IdInvolution.pow
   split
   · exact s.map_id q

@@ -10,6 +10,7 @@ public import CatLib.HigherCategory.NerveEquivalence
 public import Mathlib.CategoryTheory.Category.ULift
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # The category with one object and the morphisms `ℤ/2`
 
@@ -39,7 +40,7 @@ structure FreePoint : Type w
 namespace FreePoint
 
 instance : Category.{v} FreePoint.{w} where
-  Hom _ _ := Parity.{v}
+  Hom _ _ := ParityGroup.{v}
   id _ := 1
   comp f g := f * g
   id_comp := one_mul
@@ -48,13 +49,13 @@ instance : Category.{v} FreePoint.{w} where
 
 /-- The involution that exchanges the two morphisms. -/
 def involution : IdInvolution.{v} FreePoint.{w} where
-  app _ := (Parity.odd : Parity.{v})
-  naturality f := mul_comm (G := Parity.{v}) f Parity.odd
-  square _ := Parity.mul_self _
+  app _ := (CatLib.SuperVectorSpaces.generator : ParityGroup.{v})
+  naturality f := mul_comm (G := ParityGroup.{v}) f CatLib.SuperVectorSpaces.generator
+  square _ := ParityGroup.mul_self _
 
 /-- The powers of the involution. -/
-theorem pow_eq (z : Parity.{max w v}) (x : FreePoint.{w}) :
-    involution.{v, w}.pow z x = (ULift.up z.down : Parity.{v}) := by
+theorem pow_eq (z : ParityGroup.{max w v}) (x : FreePoint.{w}) :
+    involution.{v, w}.pow z x = (ULift.up z.down : ParityGroup.{v}) := by
   have h : ∀ z : Multiplicative (ZMod 2), z = 1 ∨ z = Multiplicative.ofAdd 1 := by
     unfold Multiplicative; decide
   obtain ⟨z⟩ := z
@@ -65,15 +66,15 @@ theorem pow_eq (z : Parity.{max w v}) (x : FreePoint.{w}) :
 /-- The involution is free. -/
 theorem comp_app_ne {x y : FreePoint.{w}} (f : (x ⟶ y : Type v)) : f ≫ involution.app y ≠ f := by
   intro h
-  have h' : (Parity.odd : Parity.{v}) = 1 :=
-    mul_left_cancel (G := Parity.{v}) (a := f) (h.trans (mul_one (M := Parity.{v}) f).symm)
+  have h' : (CatLib.SuperVectorSpaces.generator : ParityGroup.{v}) = 1 :=
+    mul_left_cancel (G := ParityGroup.{v}) (a := f) (h.trans (mul_one (M := ParityGroup.{v}) f).symm)
   exact absurd (congrArg ULift.down h') (by decide)
 
 instance : Small.{u} FreePoint.{w} :=
   small_of_injective (β := Unit) (f := fun _ => ()) fun _ _ _ => rfl
 
 instance : LocallySmall.{u, v} FreePoint.{w} where
-  hom_small _ _ := inferInstanceAs (Small.{u} Parity.{v})
+  hom_small _ _ := inferInstanceAs (Small.{u} ParityGroup.{v})
 
 /-- The constant string. -/
 def string (n : SimplexCategoryᵒᵖ) : (nerve FreePoint.{w} : SSet.{max w v}).obj n :=
@@ -82,7 +83,7 @@ def string (n : SimplexCategoryᵒᵖ) : (nerve FreePoint.{w} : SSet.{max w v}).
 /-- The elements of `ℤ/2` of the morphisms. -/
 def signs : FreePoint.{w} ⥤ ParityCat.{max w v} where
   obj _ := SingleObj.star _
-  map {x y} (f : (x ⟶ y : Type v)) := (ULift.up f.down : Parity.{max w v})
+  map {x y} (f : (x ⟶ y : Type v)) := (ULift.up f.down : ParityGroup.{max w v})
   map_comp f g := congrArg ULift.up (mul_comm f.down g.down)
 
 /-- Every string is the constant one, changed by one string of signs. -/
@@ -93,12 +94,12 @@ theorem bijective_smulApp_string (n : SimplexCategoryᵒᵖ) :
     c ⋙ signs.{v, w}, fun g => CategoryTheory.Functor.ext (fun _ => rfl) fun i j f => ?_,
     fun c => CategoryTheory.Functor.ext (fun _ => rfl) fun i j f => ?_⟩ <;>
   refine Eq.trans ?_ ((Category.id_comp _).trans (Category.comp_id _)).symm
-  · have h (z : Parity.{max w v}) :
-        (ULift.up ((1 : Parity.{v}) * involution.pow z ⟨⟩).down : Parity.{max w v}) = z := by
+  · have h (z : ParityGroup.{max w v}) :
+        (ULift.up ((1 : ParityGroup.{v}) * involution.pow z ⟨⟩).down : ParityGroup.{max w v}) = z := by
       rw [pow_eq, one_mul]
     exact h _
-  · have h (z : Parity.{v}) :
-        (1 : Parity.{v}) * involution.pow (ULift.up z.down) ⟨⟩ = z := by
+  · have h (z : ParityGroup.{v}) :
+        (1 : ParityGroup.{v}) * involution.pow (ULift.up z.down) ⟨⟩ = z := by
       rw [pow_eq, one_mul]
     exact h _
 

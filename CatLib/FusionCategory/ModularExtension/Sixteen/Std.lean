@@ -90,7 +90,7 @@ open Classical in
 /-- The standard modular extension of the category of super vector spaces with the sixteenth
 root of unity `ξ`: the matrix model of the Ising data when `ξ ^ 8 = -1`, of the cyclic data
 when `ξ ^ 4 = -1` and of the Klein data when `ξ ^ 4 = 1`. -/
-noncomputable def std (ξ : {ξ : ℂ // ξ ^ 16 = 1}) : ModularExtension SVec.1 :=
+noncomputable def std (ξ : {ξ : ℂ // ξ ^ 16 = 1}) : ModularExtension (SVec ℂ) :=
   if h8 : ξ.1 ^ 8 = -1 then Model.extension (isingExtensionData h8)
   else if h4 : ξ.1 ^ 4 = -1 then Model.extension (cyclicExtensionData h4)
   else Model.extension (kleinExtensionData

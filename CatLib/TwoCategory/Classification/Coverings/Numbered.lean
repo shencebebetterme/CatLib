@@ -18,6 +18,7 @@ public import CatLib.HigherCategory.NerveIsofibration
 public import CatLib.HigherCategory.ToComponents
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-! # Equivariant functors with a given numbering -/
 
 universe v u w
@@ -91,7 +92,7 @@ theorem areEquivalent_nerve_costructuredArrow {Q V : Type w} [Category.{v} Q] [C
   have hθ (x : V) : n.map (θ.app x) = 𝟙 (n.obj x) := by
     let ζ : ComposableArrows ParityCat.{max w v} 1 := ComposableArrows.mk₁
       (X₀ := SingleObj.star _) (X₁ := SingleObj.star _)
-      (ULift.up (Multiplicative.ofAdd (1 : ZMod 2)) : Parity.{max w v})
+      (ULift.up (Multiplicative.ofAdd (1 : ZMod 2)) : ParityGroup.{max w v})
     have h := (isModHom_iff_smulApp BZTwo.{max w v}.X θ.superspace.X numbersSpace.X (e ≫ p).hom).1
       inferInstance (op ⦋1⦌) ζ (ComposableArrows.mk₁ (𝟙 x))
     have h' := Functor.congr_hom (congrArg ULift.down (((hn _ _).symm.trans h).trans

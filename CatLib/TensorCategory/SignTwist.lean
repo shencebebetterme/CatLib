@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Tannaka.Parity
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 public import Mathlib.CategoryTheory.Monoidal.Linear
 public import Mathlib.Tactic.Module
@@ -77,6 +78,18 @@ acts by `-1` on the tensor product of their `-1`-eigenspaces and by `1` on the t
 products of the other three pairs of eigenspaces. -/
 def signTwist {X Y : C} (s : X ⟶ X) (t : Y ⟶ Y) : X ⊗ Y ⟶ X ⊗ Y :=
   signPoly k (s ▷ Y) (X ◁ t)
+
+/-- In a linear monoidal category the projector formula for parity is the
+polynomial in the two commuting whiskerings. -/
+theorem parity_sign_eq_signTwist [MonoidalPreadditive C] [MonoidalLinear k C]
+    {X Y : C} (p : X ⟶ X) (q : Y ⟶ Y) :
+    Parity.sign k p q = signTwist k p q := by
+  have subR (a b : X ⟶ X) : (a-b) ▷ Y = a ▷ Y - b ▷ Y := (tensorRight Y).map_sub
+  simp only [Parity.sign, Parity.even, Parity.odd, tensorHom_def, signTwist, signPoly,
+    MonoidalLinear.smul_whiskerRight, MonoidalPreadditive.add_whiskerRight, subR,
+    Linear.smul_comp, Preadditive.sub_comp, id_whiskerRight, whiskerLeft_id,
+    Category.comp_id, Category.id_comp, smul_add, smul_sub]
+  abel
 
 variable {X Y Z : C}
 

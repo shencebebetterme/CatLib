@@ -36,7 +36,7 @@ variable {M : Type u} [Category.{v} M] [Preadditive M] [Linear ℂ M] [MonoidalC
   [MonoidalPreadditive M] [MonoidalLinear ℂ M] [BraidedCategory M]
   {M' : Type u'} [Category.{v'} M'] [Preadditive M'] [Linear ℂ M'] [MonoidalCategory M']
   [MonoidalPreadditive M'] [MonoidalLinear ℂ M'] [BraidedCategory M']
-  [HasFiniteBiproducts M] [HasFiniteBiproducts M'] {ι : SVec.1 ⥤ M} {ι' : SVec.1 ⥤ M'}
+  [HasFiniteBiproducts M] [HasFiniteBiproducts M'] {ι : (SVec ℂ) ⥤ M} {ι' : (SVec ℂ) ⥤ M'}
 
 /-- Two functors from `sVec` whose targets are of the same standard type are related by a
 linear braided equivalence of the targets that carries the image of the fermion to the image of
@@ -45,7 +45,7 @@ theorem IsStandard.exists_braided_equivalence {S : Type} [Fintype S] [DecidableE
     {N : S → S → S → Prop} [∀ s t u, Decidable (N s t u)] {F : S → S → S → S → S → S → ℂ}
     {R : S → S → S → ℂ} {e p : S} (h : IsStandard N F R e p ι) (h' : IsStandard N F R e p ι') :
     ∃ (G : M ⥤ M') (_ : G.Braided) (_ : G.Additive), G.Linear ℂ ∧ G.IsEquivalence ∧
-      Nonempty (G.obj (ι.obj SVec.fermion) ≅ ι'.obj SVec.fermion) := by
+      Nonempty (G.obj (ι.obj (SVec.oddLine ℂ)) ≅ ι'.obj (SVec.oddLine ℂ)) := by
   obtain ⟨Q, ε, hu, hg, hF, hR, ⟨i⟩⟩ := h
   obtain ⟨Q', ε', hu', hg', hF', hR', ⟨i'⟩⟩ := h'
   obtain ⟨G, hB, hA, hL, hE, hX⟩ := FSymbol.exists_braided_equivalence Q Q'
@@ -58,7 +58,7 @@ equivalence of the targets that carries the image of the fermion to the image of
 fermion. -/
 theorem HasType.exists_braided_equivalence {ξ : ℂ} (h : HasType ξ ι) (h' : HasType ξ ι') :
     ∃ (G : M ⥤ M') (_ : G.Braided) (_ : G.Additive), G.Linear ℂ ∧ G.IsEquivalence ∧
-      Nonempty (G.obj (ι.obj SVec.fermion) ≅ ι'.obj SVec.fermion) := by
+      Nonempty (G.obj (ι.obj (SVec.oddLine ℂ)) ≅ ι'.obj (SVec.oddLine ℂ)) := by
   have h8 : ξ ^ 4 = -1 ∨ ξ ^ 4 = 1 → ξ ^ 8 ≠ -1 := by
     intro h4 h8
     have h48 : ξ ^ 8 = (ξ ^ 4) ^ 2 := by ring
@@ -83,7 +83,7 @@ extensions. -/
 theorem HasType.isEquivalentExtension {M : Type u} [Category.{v} M] [Preadditive M]
     [Linear ℂ M] [MonoidalCategory M] [BraidedCategory M] {M' : Type u'} [Category.{v'} M']
     [Preadditive M'] [Linear ℂ M'] [MonoidalCategory M'] [BraidedCategory M']
-    {ι : SVec.1 ⥤ M} [ι.Braided] {ι' : SVec.1 ⥤ M'} [ι'.Braided] (hι : IsMinimalExtension ι)
+    {ι : (SVec ℂ) ⥤ M} [ι.Braided] {ι' : (SVec ℂ) ⥤ M'} [ι'.Braided] (hι : IsMinimalExtension ι)
     (hι' : IsMinimalExtension ι') {ξ : ℂ} (h : HasType ξ ι) (h' : HasType ξ ι') :
     LinearBraidedEquivalence.Over ℂ ι ι' := by
   have hF : AdmitsFusion ℂ M := hι.isFusion

@@ -7,7 +7,7 @@ public import CatLib.TensorCategory.Pivotal.Linear
 public import CatLib.TensorCategory.Pivotal.Twist
 public import CatLib.TensorCategory.CentralizerFunctor
 public import CatLib.TensorCategory.Equivalence.Simples
-public import CatLib.TensorCategory.SVec.Laws
+public import CatLib.Models.SuperVectorSpaces.Fusion
 public import CatLib.FusionCategory.Unitarity.Linear
 public import CatLib.FusionCategory.ModularExtension.Basic
 

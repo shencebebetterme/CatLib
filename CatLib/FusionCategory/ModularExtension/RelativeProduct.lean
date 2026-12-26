@@ -57,10 +57,10 @@ def IsRelativeProductOverSVec {B : Type u} [Category.{0} B] [Preadditive B] [Lin
     {Z : Type u₃} [Category.{0} Z] [Preadditive Z] [Linear ℂ Z] [MonoidalCategory Z]
     [BraidedCategory Z]
     (ι : B ⥤ M) [ι.Braided] [ι.Additive] [ι.Linear ℂ] [ι.Full] [ι.Faithful]
-    (κ : SVec.1 ⥤ N) [κ.Braided] [κ.Additive] [κ.Linear ℂ] [κ.Full] [κ.Faithful]
+    (κ : (SVec ℂ) ⥤ N) [κ.Braided] [κ.Additive] [κ.Linear ℂ] [κ.Full] [κ.Faithful]
     (j : B ⥤ Z) [j.Braided] : Prop :=
-  ∃ (η : SVec.1 ⥤ B) (_ : η.Braided),
+  ∃ (η : (SVec ℂ) ⥤ B) (_ : η.Braided),
     η.Additive ∧ η.Linear ℂ ∧ η.Full ∧ η.Faithful ∧ mugerCenter B = η.essImage ∧
-      IsDiagonalCondensation ι κ j (η.obj SVec.fermion)
+      IsDiagonalCondensation ι κ j (η.obj (SVec.oddLine ℂ))
 
 end CatLib.TensorCategory

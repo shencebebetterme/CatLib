@@ -196,7 +196,7 @@ noncomputable def fermionRealization : Realization ℂ (Model h) (groupFusion (Z
 
 /-- The embedding of the category of super vector spaces in the matrix model: the fermion goes
 to the simple object of the fermion label. -/
-noncomputable def ι : SVec.1 ⥤ Model h :=
+noncomputable def ι : (SVec ℂ) ⥤ Model h :=
   svecEmbedding (fermionRealization h)
 
 /-- The embedding of super vector spaces in the matrix model is additive. -/
@@ -226,7 +226,7 @@ noncomputable instance ι_braided : (ι h).Braided :=
         h.braid_fermion))
 
 /-- The image of the fermion in the matrix model is the simple object of the fermion label. -/
-noncomputable def ιObjFermion : (ι h).obj SVec.fermion ≅ (realization h).X p :=
+noncomputable def ιObjFermion : (ι h).obj (SVec.oddLine ℂ) ≅ (realization h).X p :=
   svecEmbeddingObjFermion (fermionRealization h)
 
 /-- The embedding of super vector spaces in the matrix model is a minimal extension: an object
@@ -244,7 +244,7 @@ theorem isMinimalExtension : IsMinimalExtension (ι h) where
     constructor
     · intro hY
       have hp : Centralizes Y ((realization h).X p) :=
-        (hY _ ⟨SVec.fermion, by rw [SVec.mugerCenter_eq_top]; trivial,
+        (hY _ ⟨(SVec.oddLine ℂ), by rw [SVec.mugerCenter_eq_top]; trivial,
           ⟨Iso.refl _⟩⟩).of_iso_right (ιObjFermion h)
       let d := (realization_generates h).decomp Y
       refine essImage_svecEmbedding _ (svecRestrictDecomp (realization h)
@@ -255,13 +255,13 @@ theorem isMinimalExtension : IsMinimalExtension (ι h) where
         (realization_v_braiding h p s u) hne
         (Centralizes.of_retract ⟨d.ι s i, d.π s i, d.ι_π s i⟩ hp)
     · rintro ⟨Z, ⟨i⟩⟩ W ⟨X, -, ⟨j⟩⟩
-      have hZ : mugerCenter SVec.1 Z := by
+      have hZ : mugerCenter (SVec ℂ) Z := by
         rw [SVec.mugerCenter_eq_top]
         trivial
       exact ((Centralizes.map (ι h) (hZ X trivial)).of_iso_left i).of_iso_right j
 
 /-- The matrix model, as a modular extension of the category of super vector spaces. -/
-noncomputable def extension : ModularExtension SVec.1 where
+noncomputable def extension : ModularExtension (SVec ℂ) where
   carrier := Model h
   ι := ι h
   isMinimalExtension := isMinimalExtension h

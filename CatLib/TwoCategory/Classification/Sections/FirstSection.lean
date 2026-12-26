@@ -6,6 +6,7 @@ module
 public import CatLib.TwoCategory.Classification.Sections.FlagSections
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # Strings of morphisms and sections over their flags
 
@@ -43,12 +44,12 @@ noncomputable def vertexCone {k : ℕ} (C : ComposableArrows V k) :
 
 /-- Signs along a string of morphisms, through a vertex in the middle. -/
 theorem string_map_comp_pow {k : ℕ} (C : ComposableArrows V k) {a i j : Fin (k + 1)} (h : i = j)
-    (ha : a ≤ j) (r s : Parity.{max w v}) :
+    (ha : a ≤ j) (r s : ParityGroup.{max w v}) :
     (C.map (homOfLE (Fin.zero_le i)) ≫ θ.pow s _) ≫ eqToHom (congrArg C.obj h) =
       (C.map (homOfLE (Fin.zero_le a)) ≫ θ.pow r _) ≫ C.map (homOfLE ha) ≫ θ.pow (s * r) _ := by
   subst h
   rw [eqToHom_refl, Category.comp_id, Category.assoc, ← θ.pow_naturality_assoc, ← θ.pow_mul,
-    mul_assoc, Parity.mul_self, mul_one, ← C.map_comp_assoc]
+    mul_assoc, ParityGroup.mul_self, mul_one, ← C.map_comp_assoc]
   rfl
 
 variable (θ) in

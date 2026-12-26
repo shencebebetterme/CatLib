@@ -453,12 +453,12 @@ end Braiding
 section Extension
 
 variable {M : Type u} [Category.{v} M] [Preadditive M] [Linear ℂ M] [MonoidalCategory M]
-  [BraidedCategory M] {ι : SVec.1 ⥤ M}
+  [BraidedCategory M] {ι : (SVec ℂ) ⥤ M}
 
 /-- An object is odd for a functor from super vector spaces exactly when it anticentralizes
 the image of the fermion. -/
 theorem isOdd_iff_anticentralize (X : M) :
-    IsOdd ι X ↔ Anticentralize (ι.obj SVec.fermion) X := by
+    IsOdd ι X ↔ Anticentralize (ι.obj (SVec.oddLine ℂ)) X := by
   unfold IsOdd Anticentralize
   rw [neg_smul, one_smul]
 
@@ -467,16 +467,16 @@ variable [ι.Braided]
 /-- The image of the fermion in a minimal extension of super vector spaces is a simple
 object. -/
 theorem _root_.CatLib.TensorCategory.IsMinimalExtension.simple_fermion (hι : IsMinimalExtension ι) :
-    Simple (ι.obj SVec.fermion) :=
+    Simple (ι.obj (SVec.oddLine ℂ)) :=
   have := hι.isFusion
   haveI := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := M)
-  (HasSimpleBiproducts.decompose (ι.obj SVec.fermion)).simple_of_bijective ℂ
+  (HasSimpleBiproducts.decompose (ι.obj (SVec.oddLine ℂ))).simple_of_bijective ℂ
     hι.bijective_algebraMap_end_fermion
 
 /-- The image of the fermion in a minimal extension of super vector spaces centralizes
 itself: its braiding with itself is `-1`. -/
 theorem _root_.CatLib.TensorCategory.IsMinimalExtension.centralize_fermion (hι : IsMinimalExtension ι) :
-    Centralizes (ι.obj SVec.fermion) (ι.obj SVec.fermion) := by
+    Centralizes (ι.obj (SVec.oddLine ℂ)) (ι.obj (SVec.oddLine ℂ)) := by
   have := hι.additive
   simp only [Centralizes, doubleBraiding, Iso.trans_hom]
   rw [braiding_map_fermion ι]
@@ -489,13 +489,13 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.isEmpty_iso_unit_of_isOd
   have := hι.isFusion
   obtain ⟨e⟩ := nonempty_map_fermion_tensor_iso_unit ι
   exact ⟨fun i => ((isOdd_iff_anticentralize X).1 ho).not_centralize e
-    ((Centralizes.unit_right (ι.obj SVec.fermion)).of_iso_right i.symm)⟩
+    ((Centralizes.unit_right (ι.obj (SVec.oddLine ℂ))).of_iso_right i.symm)⟩
 
 /-- An odd simple object of a minimal extension of super vector spaces is not isomorphic to
 the image of the fermion. -/
 theorem _root_.CatLib.TensorCategory.IsMinimalExtension.isEmpty_iso_fermion_of_isOdd
     (hι : IsMinimalExtension ι) {X : M} [Simple X] (ho : IsOdd ι X) :
-    IsEmpty (X ≅ ι.obj SVec.fermion) := by
+    IsEmpty (X ≅ ι.obj (SVec.oddLine ℂ)) := by
   have := hι.isFusion
   obtain ⟨e⟩ := nonempty_map_fermion_tensor_iso_unit ι
   exact ⟨fun i => ((isOdd_iff_anticentralize X).1 ho).not_centralize e
@@ -509,17 +509,17 @@ and `ψ ⊗ a` (pointed type). -/
 theorem _root_.CatLib.TensorCategory.IsMinimalExtension.exists_ising_or_pointed
     (hι : IsMinimalExtension ι) :
     (∃ σ : M, Simple σ ∧ IsOdd ι σ ∧ IsEmpty (σ ≅ 𝟙_ M) ∧
-        IsEmpty (σ ≅ ι.obj SVec.fermion) ∧
+        IsEmpty (σ ≅ ι.obj (SVec.oddLine ℂ)) ∧
         (∀ Y : M, Simple Y →
-          Nonempty (Y ≅ 𝟙_ M) ∨ Nonempty (Y ≅ ι.obj SVec.fermion) ∨ Nonempty (Y ≅ σ)) ∧
-        Nonempty (ι.obj SVec.fermion ⊗ σ ≅ σ) ∧
-        ∃ b : BinaryBicone (𝟙_ M) (ι.obj SVec.fermion),
+          Nonempty (Y ≅ 𝟙_ M) ∨ Nonempty (Y ≅ ι.obj (SVec.oddLine ℂ)) ∨ Nonempty (Y ≅ σ)) ∧
+        Nonempty (ι.obj (SVec.oddLine ℂ) ⊗ σ ≅ σ) ∧
+        ∃ b : BinaryBicone (𝟙_ M) (ι.obj (SVec.oddLine ℂ)),
           Nonempty b.IsBilimit ∧ Nonempty (σ ⊗ σ ≅ b.pt)) ∨
       (∃ a : M, Simple a ∧ IsOdd ι a ∧ IsEmpty (a ≅ 𝟙_ M) ∧
-        IsEmpty (a ≅ ι.obj SVec.fermion) ∧ IsEmpty (ι.obj SVec.fermion ⊗ a ≅ a) ∧
+        IsEmpty (a ≅ ι.obj (SVec.oddLine ℂ)) ∧ IsEmpty (ι.obj (SVec.oddLine ℂ) ⊗ a ≅ a) ∧
         (∀ Y : M, Simple Y →
-          Nonempty (Y ≅ 𝟙_ M) ∨ Nonempty (Y ≅ ι.obj SVec.fermion) ∨ Nonempty (Y ≅ a) ∨
-            Nonempty (Y ≅ ι.obj SVec.fermion ⊗ a)) ∧
+          Nonempty (Y ≅ 𝟙_ M) ∨ Nonempty (Y ≅ ι.obj (SVec.oddLine ℂ)) ∨ Nonempty (Y ≅ a) ∨
+            Nonempty (Y ≅ ι.obj (SVec.oddLine ℂ) ⊗ a)) ∧
         CatLib.IsTensorInvertible a) := by
   have := hι.isFusion
   have := hι.simple_fermion
@@ -532,7 +532,7 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.exists_ising_or_pointed
 spaces is isomorphic to the unit object or to the image of the fermion. -/
 theorem _root_.CatLib.TensorCategory.IsMinimalExtension.nonempty_tensor_self_iso_of_isOdd
     (hι : IsMinimalExtension ι) {a : M} [Simple a] (ho : IsOdd ι a) (hinv : CatLib.IsTensorInvertible a) :
-    Nonempty (a ⊗ a ≅ 𝟙_ M) ∨ Nonempty (a ⊗ a ≅ ι.obj SVec.fermion) := by
+    Nonempty (a ⊗ a ≅ 𝟙_ M) ∨ Nonempty (a ⊗ a ≅ ι.obj (SVec.oddLine ℂ)) := by
   have := hι.isFusion
   have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := M)
   have := AdmitsMultitensor.monoidalLinear (k := ℂ) (C := M)
@@ -543,7 +543,7 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.nonempty_tensor_self_iso
 /-- There is no non-zero morphism from the unit object to the image of the fermion in a
 minimal extension of super vector spaces. -/
 theorem _root_.CatLib.TensorCategory.IsMinimalExtension.hom_unit_fermion_eq_zero
-    (hι : IsMinimalExtension ι) (g : 𝟙_ M ⟶ ι.obj SVec.fermion) : g = 0 := by
+    (hι : IsMinimalExtension ι) (g : 𝟙_ M ⟶ ι.obj (SVec.oddLine ℂ)) : g = 0 := by
   have := hι.isFusion
   have := hι.simple_fermion
   have := AdmitsLocallyFinite.hasKernels ℂ M
@@ -555,7 +555,7 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.hom_unit_fermion_eq_zero
 /-- There is no non-zero morphism from the image of the fermion to the unit object in a
 minimal extension of super vector spaces. -/
 theorem _root_.CatLib.TensorCategory.IsMinimalExtension.hom_fermion_unit_eq_zero
-    (hι : IsMinimalExtension ι) (g : ι.obj SVec.fermion ⟶ 𝟙_ M) : g = 0 := by
+    (hι : IsMinimalExtension ι) (g : ι.obj (SVec.oddLine ℂ) ⟶ 𝟙_ M) : g = 0 := by
   have := hι.isFusion
   have := hι.simple_fermion
   have := AdmitsLocallyFinite.hasKernels ℂ M
@@ -572,8 +572,8 @@ the extension satisfies `ξ √2 = r₁ + r₂`. -/
 theorem _root_.CatLib.TensorCategory.IsMinimalExtension.mul_sqrt_two_eq_of_bicone
     (hι : IsMinimalExtension ι) {σ₀ : M} [Simple σ₀] (ho₀ : IsOdd ι σ₀)
     (hall : ∀ Y : M, Simple Y →
-      Nonempty (Y ≅ 𝟙_ M) ∨ Nonempty (Y ≅ ι.obj SVec.fermion) ∨ Nonempty (Y ≅ σ₀))
-    (b : BinaryBicone (𝟙_ M) (ι.obj SVec.fermion)) (hb : b.IsBilimit) (t : σ₀ ⊗ σ₀ ≅ b.pt)
+      Nonempty (Y ≅ 𝟙_ M) ∨ Nonempty (Y ≅ ι.obj (SVec.oddLine ℂ)) ∨ Nonempty (Y ≅ σ₀))
+    (b : BinaryBicone (𝟙_ M) (ι.obj (SVec.oddLine ℂ))) (hb : b.IsBilimit) (t : σ₀ ⊗ σ₀ ≅ b.pt)
     {r₁ r₂ : ℂ} (h₁ : (b.inl ≫ t.inv) ≫ (β_ σ₀ σ₀).hom = r₁ • (b.inl ≫ t.inv))
     (h₂ : (b.inr ≫ t.inv) ≫ (β_ σ₀ σ₀).hom = r₂ • (b.inr ≫ t.inv)) {ξ : ℂ}
     (h : IsInvariant ι ξ) : ξ * ((Real.sqrt 2 : ℝ) : ℂ) = r₁ + r₂ := by
@@ -595,7 +595,7 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.mul_sqrt_two_eq_of_bicon
     rw [← b.inl_fst, h2, h0, zero_comp, zero_comp]
   have hj₀ : b.inr ≫ t.inv ≠ 0 := by
     intro h0
-    apply id_nonzero (ι.obj SVec.fermion)
+    apply id_nonzero (ι.obj (SVec.oddLine ℂ))
     have h2 : b.inr = (b.inr ≫ t.inv) ≫ t.hom := by simp
     rw [← b.inr_snd, h2, h0, zero_comp, zero_comp]
   rcases h with ⟨a, ha, hoa, hβ⟩ | ⟨σ, i, j, s₁, s₂, hσ, hoσ, hi, hj, hs₁, hs₂, hξ⟩
@@ -607,7 +607,7 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.mul_sqrt_two_eq_of_bicon
     · exact not_isZero_tensor_of_isFusion ℂ (Simple.not_isZero σ₀) (Simple.not_isZero (𝟙_ M))
         ((IsZero.iff_id_eq_zero _).2 h0)
     · exact not_isZero_tensor_of_isFusion ℂ (Simple.not_isZero σ₀)
-        (Simple.not_isZero (ι.obj SVec.fermion)) ((IsZero.iff_id_eq_zero _).2 h0)
+        (Simple.not_isZero (ι.obj (SVec.oddLine ℂ))) ((IsZero.iff_id_eq_zero _).2 h0)
   · obtain ⟨φ⟩ := hiso σ hσ hoσ
     have e₁ : s₁ = r₁ := eq_of_comp_eq_smul (b.inl ≫ t.inv)
       (exists_eq_smul_inl_comp b hb t (AdmitsLocallyFinite.bijective_algebraMap_end ℂ (𝟙_ M))
@@ -615,7 +615,7 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.mul_sqrt_two_eq_of_bicon
       (comp_tensorHom_comp_braiding φ hs₁) h₁
     have e₂ : s₂ = r₂ := eq_of_comp_eq_smul (b.inr ≫ t.inv)
       (exists_eq_smul_inr_comp b hb t
-        (AdmitsLocallyFinite.bijective_algebraMap_end ℂ (ι.obj SVec.fermion))
+        (AdmitsLocallyFinite.bijective_algebraMap_end ℂ (ι.obj (SVec.oddLine ℂ)))
         hι.hom_fermion_unit_eq_zero) (β_ σ₀ σ₀).hom (comp_tensorHom_ne_zero φ hj) hj₀
       (comp_tensorHom_comp_braiding φ hs₂) h₂
     rw [hξ, e₁, e₂]
@@ -627,8 +627,8 @@ scalar `c`, every invariant of the extension is `c`. -/
 theorem _root_.CatLib.TensorCategory.IsMinimalExtension.eq_of_braiding_self_eq_smul
     (hι : IsMinimalExtension ι) {a₀ : M} [Simple a₀] (ho₀ : IsOdd ι a₀) (hinv : CatLib.IsTensorInvertible a₀)
     (hall : ∀ Y : M, Simple Y →
-      Nonempty (Y ≅ 𝟙_ M) ∨ Nonempty (Y ≅ ι.obj SVec.fermion) ∨ Nonempty (Y ≅ a₀) ∨
-        Nonempty (Y ≅ ι.obj SVec.fermion ⊗ a₀))
+      Nonempty (Y ≅ 𝟙_ M) ∨ Nonempty (Y ≅ ι.obj (SVec.oddLine ℂ)) ∨ Nonempty (Y ≅ a₀) ∨
+        Nonempty (Y ≅ ι.obj (SVec.oddLine ℂ) ⊗ a₀))
     {c : ℂ} (hc : (β_ a₀ a₀).hom = c • 𝟙 (a₀ ⊗ a₀)) {ξ : ℂ} (h : IsInvariant ι ξ) : ξ = c := by
   have := hι.isFusion
   have hsf := hι.simple_fermion
@@ -638,17 +638,17 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.eq_of_braiding_self_eq_s
   have := AdmitsLocallyFinite.hasKernels ℂ M
   have h1s : Simple (𝟙_ M) := AdmitsTensor.simple_unit ℂ M
   obtain ⟨e⟩ := nonempty_map_fermion_tensor_iso_unit ι
-  have hinvψ : CatLib.IsTensorInvertible (ι.obj SVec.fermion) :=
+  have hinvψ : CatLib.IsTensorInvertible (ι.obj (SVec.oddLine ℂ)) :=
     ⟨_, ⟨e⟩, ⟨e⟩⟩
-  have hβψ : (β_ (ι.obj SVec.fermion) (ι.obj SVec.fermion)).hom =
-      (-1 : ℂ) • 𝟙 (ι.obj SVec.fermion ⊗ ι.obj SVec.fermion) := by
+  have hβψ : (β_ (ι.obj (SVec.oddLine ℂ)) (ι.obj (SVec.oddLine ℂ))).hom =
+      (-1 : ℂ) • 𝟙 (ι.obj (SVec.oddLine ℂ) ⊗ ι.obj (SVec.oddLine ℂ)) := by
     rw [braiding_map_fermion ι, neg_smul, one_smul]
-  have hψa : (β_ (ι.obj SVec.fermion ⊗ a₀) (ι.obj SVec.fermion ⊗ a₀)).hom =
-      c • 𝟙 ((ι.obj SVec.fermion ⊗ a₀) ⊗ (ι.obj SVec.fermion ⊗ a₀)) := by
+  have hψa : (β_ (ι.obj (SVec.oddLine ℂ) ⊗ a₀) (ι.obj (SVec.oddLine ℂ) ⊗ a₀)).hom =
+      c • 𝟙 ((ι.obj (SVec.oddLine ℂ) ⊗ a₀) ⊗ (ι.obj (SVec.oddLine ℂ) ⊗ a₀)) := by
     have h1 := braiding_tensor_self_of_smul hβψ hc ((isOdd_iff_anticentralize a₀).1 ho₀)
     rwa [show (-1 * c * -1 : ℂ) = c by ring] at h1
   have hiso : ∀ X : M, Simple X → IsOdd ι X →
-      Nonempty (X ≅ a₀) ∨ Nonempty (X ≅ ι.obj SVec.fermion ⊗ a₀) := by
+      Nonempty (X ≅ a₀) ∨ Nonempty (X ≅ ι.obj (SVec.oddLine ℂ) ⊗ a₀) := by
     intro X hX hoX
     rcases hall X hX with ⟨⟨u⟩⟩ | ⟨⟨u⟩⟩ | h
     · exact ((hι.isEmpty_iso_unit_of_isOdd hoX).false u).elim
@@ -670,10 +670,10 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.eq_of_braiding_self_eq_s
       · have := hinv.simple_tensor a₀
         exact Simple.of_iso (φ ⊗ᵢ φ)
       · have := hinvψ.simple_tensor a₀
-        have := hinvψ.simple_tensor_right (ι.obj SVec.fermion ⊗ a₀)
-        have := hinv.simple_tensor_right ((ι.obj SVec.fermion ⊗ a₀) ⊗ ι.obj SVec.fermion)
+        have := hinvψ.simple_tensor_right (ι.obj (SVec.oddLine ℂ) ⊗ a₀)
+        have := hinv.simple_tensor_right ((ι.obj (SVec.oddLine ℂ) ⊗ a₀) ⊗ ι.obj (SVec.oddLine ℂ))
         exact Simple.of_iso ((φ ⊗ᵢ φ) ≪≫
-          (α_ (ι.obj SVec.fermion ⊗ a₀) (ι.obj SVec.fermion) a₀).symm)
+          (α_ (ι.obj (SVec.oddLine ℂ) ⊗ a₀) (ι.obj (SVec.oddLine ℂ)) a₀).symm)
     have := isIso_of_hom_simple hi
     have := isIso_of_hom_simple hj
     exact hι.isEmpty_fermion_iso_unit.false (asIso j ≪≫ (asIso i).symm)
@@ -700,14 +700,14 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.exists_isInvariant (hι 
       rw [← b.inl_fst, h2, h0, zero_comp, zero_comp]
     have hj : b.inr ≫ t.inv ≠ 0 := by
       intro h0
-      apply id_nonzero (ι.obj SVec.fermion)
+      apply id_nonzero (ι.obj (SVec.oddLine ℂ))
       have h2 : b.inr = (b.inr ≫ t.inv) ≫ t.hom := by simp
       rw [← b.inr_snd, h2, h0, zero_comp, zero_comp]
     obtain ⟨r₁, hr₁⟩ := exists_eq_smul_inl_comp b hb t
       (AdmitsLocallyFinite.bijective_algebraMap_end ℂ (𝟙_ M)) hι.hom_unit_fermion_eq_zero
       ((b.inl ≫ t.inv) ≫ (β_ σ σ).hom)
     obtain ⟨r₂, hr₂⟩ := exists_eq_smul_inr_comp b hb t
-      (AdmitsLocallyFinite.bijective_algebraMap_end ℂ (ι.obj SVec.fermion))
+      (AdmitsLocallyFinite.bijective_algebraMap_end ℂ (ι.obj (SVec.oddLine ℂ)))
       hι.hom_fermion_unit_eq_zero ((b.inr ≫ t.inv) ≫ (β_ σ σ).hom)
     exact ⟨(r₁ + r₂) / ((Real.sqrt 2 : ℝ) : ℂ), Or.inr ⟨σ, b.inl ≫ t.inv, b.inr ≫ t.inv, r₁, r₂,
       hσ, ho, hi, hj, hr₁, hr₂, div_mul_cancel₀ _ hs2⟩⟩
@@ -732,7 +732,7 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.isInvariant_unique (hι 
       (AdmitsLocallyFinite.bijective_algebraMap_end ℂ (𝟙_ M)) hι.hom_unit_fermion_eq_zero
       ((b.inl ≫ t.inv) ≫ (β_ σ₀ σ₀).hom)
     obtain ⟨r₂, hr₂⟩ := exists_eq_smul_inr_comp b hb t
-      (AdmitsLocallyFinite.bijective_algebraMap_end ℂ (ι.obj SVec.fermion))
+      (AdmitsLocallyFinite.bijective_algebraMap_end ℂ (ι.obj (SVec.oddLine ℂ)))
       hι.hom_fermion_unit_eq_zero ((b.inr ≫ t.inv) ≫ (β_ σ₀ σ₀).hom)
     exact mul_right_cancel₀ hs2
       ((hι.mul_sqrt_two_eq_of_bicone ho₀ hall b hb t hr₁ hr₂ h).trans
@@ -760,7 +760,7 @@ fermion, on which the braiding of `σ` with itself acts by the scalars `r₁` an
 `ξ √2 = r₁ + r₂`, whatever the choices. -/
 theorem _root_.CatLib.TensorCategory.IsMinimalExtension.mul_sqrt_two_eq_of_isInvariant
     (hι : IsMinimalExtension ι) {ξ : ℂ} (h : IsInvariant ι ξ) {σ : M} [Simple σ]
-    (ho : IsOdd ι σ) {i : 𝟙_ M ⟶ σ ⊗ σ} {j : ι.obj SVec.fermion ⟶ σ ⊗ σ} {r₁ r₂ : ℂ}
+    (ho : IsOdd ι σ) {i : 𝟙_ M ⟶ σ ⊗ σ} {j : ι.obj (SVec.oddLine ℂ) ⟶ σ ⊗ σ} {r₁ r₂ : ℂ}
     (hi : i ≠ 0) (hj : j ≠ 0) (h₁ : i ≫ (β_ σ σ).hom = r₁ • i)
     (h₂ : j ≫ (β_ σ σ).hom = r₂ • j) : ξ * ((Real.sqrt 2 : ℝ) : ℂ) = r₁ + r₂ := by
   have hs2 : ((Real.sqrt 2 : ℝ) : ℂ) ≠ 0 := by

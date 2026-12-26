@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.SVec
+public import CatLib.Models.SuperVectorSpaces
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.CategoryTheory.Simple
@@ -46,18 +46,18 @@ variable {M : Type u} [Category.{v} M] [Preadditive M] [Linear ℂ M] [MonoidalC
 
 /-- An object `X` is odd for a functor `ι` from super vector spaces when its double braiding
 with the image of the fermion is `-1`. -/
-def IsOdd (ι : SVec.1 ⥤ M) (X : M) : Prop :=
-  (β_ (ι.obj SVec.fermion) X).hom ≫ (β_ X (ι.obj SVec.fermion)).hom =
-    -𝟙 (ι.obj SVec.fermion ⊗ X)
+def IsOdd (ι : (SVec ℂ) ⥤ M) (X : M) : Prop :=
+  (β_ (ι.obj (SVec.oddLine ℂ)) X).hom ≫ (β_ X (ι.obj (SVec.oddLine ℂ))).hom =
+    -𝟙 (ι.obj (SVec.oddLine ℂ) ⊗ X)
 
 /-- The complex number `ξ` is the braiding invariant of the functor `ι` from super vector
 spaces to a braided category: either some odd simple object `a` has braiding `ξ` with itself,
 or some odd simple object `σ` has non-zero morphisms `i` from the unit object and `j` from the
 image of the fermion to `σ ⊗ σ` on which the braiding of `σ` with itself acts by scalars `r₁`
 and `r₂` with `ξ √2 = r₁ + r₂`. -/
-def IsInvariant (ι : SVec.1 ⥤ M) (ξ : ℂ) : Prop :=
+def IsInvariant (ι : (SVec ℂ) ⥤ M) (ξ : ℂ) : Prop :=
   (∃ a : M, Simple a ∧ IsOdd ι a ∧ (β_ a a).hom = ξ • 𝟙 (a ⊗ a)) ∨
-    ∃ (σ : M) (i : 𝟙_ M ⟶ σ ⊗ σ) (j : ι.obj SVec.fermion ⟶ σ ⊗ σ) (r₁ r₂ : ℂ),
+    ∃ (σ : M) (i : 𝟙_ M ⟶ σ ⊗ σ) (j : ι.obj (SVec.oddLine ℂ) ⟶ σ ⊗ σ) (r₁ r₂ : ℂ),
       Simple σ ∧ IsOdd ι σ ∧ i ≠ 0 ∧ j ≠ 0 ∧ i ≫ (β_ σ σ).hom = r₁ • i ∧
         j ≫ (β_ σ σ).hom = r₂ • j ∧ ξ * (Real.sqrt 2 : ℝ) = r₁ + r₂
 

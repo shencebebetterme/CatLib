@@ -33,9 +33,9 @@ variable {M : Type u} [Category.{v} M] [Preadditive M] [Linear ℂ M] [MonoidalC
 
 /-- An object whose double braiding with an object isomorphic to the image of the fermion is
 `-1` is odd. -/
-theorem isOdd_of_iso {ι : SVec.1 ⥤ M} {A X : M} (φ : A ≅ ι.obj SVec.fermion)
+theorem isOdd_of_iso {ι : (SVec ℂ) ⥤ M} {A X : M} (φ : A ≅ ι.obj (SVec.oddLine ℂ))
     (h : (β_ A X).hom ≫ (β_ X A).hom = (-1 : ℂ) • 𝟙 (A ⊗ X)) : IsOdd ι X := by
-  have key : (β_ (ι.obj SVec.fermion) X).hom ≫ (β_ X (ι.obj SVec.fermion)).hom =
+  have key : (β_ (ι.obj (SVec.oddLine ℂ)) X).hom ≫ (β_ X (ι.obj (SVec.oddLine ℂ))).hom =
       φ.inv ▷ X ≫ ((β_ A X).hom ≫ (β_ X A).hom) ≫ φ.hom ▷ X := by
     rw [Category.assoc, BraidedCategory.braiding_naturality_left_assoc,
       BraidedCategory.braiding_naturality_right_assoc, ← comp_whiskerRight, φ.inv_hom_id,
@@ -47,7 +47,7 @@ theorem isOdd_of_iso {ι : SVec.1 ⥤ M} {A X : M} (φ : A ≅ ι.obj SVec.fermi
 `c p a c a p = -1` for the fermion label `p` and a label `a`, the invariant is `c a a`. -/
 theorem IsStandard.isInvariant_of_group {G : Type} [Fintype G] [AddCommGroup G]
     [DecidableEq G] {F : G → G → G → G → G → G → ℂ} {c : G → G → ℂ} {p a : G} {ξ : ℂ}
-    {ι : SVec.1 ⥤ M} (h : IsStandard (groupFusion G) F (groupR c) 0 p ι)
+    {ι : (SVec ℂ) ⥤ M} (h : IsStandard (groupFusion G) F (groupR c) 0 p ι)
     (hodd : c p a * c a p = -1) (hself : c a a = ξ) : IsInvariant ι ξ := by
   obtain ⟨Q, ε, -, hg, -, hR, ⟨φ⟩⟩ := h
   refine Or.inl ⟨Q.X a, Q.simple hg a, isOdd_of_iso φ ?_, ?_⟩
@@ -60,7 +60,7 @@ theorem IsStandard.isInvariant_of_group {G : Type} [Fintype G] [AddCommGroup G]
     rw [hR, groupR, ite_eq_left hu₁, hself]
 
 /-- The invariant of a functor of cyclic type with parameter `κ` is `κ`, when `κ ^ 4 = -1`. -/
-theorem IsCyclicType.isInvariant {κ : ℂ} {ι : SVec.1 ⥤ M} (hκ : κ ^ 4 = -1)
+theorem IsCyclicType.isInvariant {κ : ℂ} {ι : (SVec ℂ) ⥤ M} (hκ : κ ^ 4 = -1)
     (h : IsCyclicType κ ι) : IsInvariant ι κ := by
   refine IsStandard.isInvariant_of_group (a := 1) h ?_ ?_
   · have h2 : (2 : ZMod 4).val = 2 := rfl
@@ -71,14 +71,14 @@ theorem IsCyclicType.isInvariant {κ : ℂ} {ι : SVec.1 ⥤ M} (hκ : κ ^ 4 = 
     rw [cyclicBraid, h1, mul_one, pow_one]
 
 /-- The invariant of a functor of Klein type with parameter `κ` is `κ`. -/
-theorem IsKleinType.isInvariant {κ : ℂ} {ι : SVec.1 ⥤ M} (h : IsKleinType κ ι) :
+theorem IsKleinType.isInvariant {κ : ℂ} {ι : (SVec ℂ) ⥤ M} (h : IsKleinType κ ι) :
     IsInvariant ι κ := by
   refine IsStandard.isInvariant_of_group (a := (1, 0)) h ?_ ?_
   · simp [kleinBraid]
   · simp [kleinBraid]
 
 /-- The invariant of a functor of Ising type with parameter `ξ` is `ξ`, when `ξ ^ 8 = -1`. -/
-theorem IsIsingType.isInvariant {ξ : ℂ} {ι : SVec.1 ⥤ M} (hξ : ξ ^ 8 = -1)
+theorem IsIsingType.isInvariant {ξ : ℂ} {ι : (SVec ℂ) ⥤ M} (hξ : ξ ^ 8 = -1)
     (h : IsIsingType ξ ι) : IsInvariant ι ξ := by
   obtain ⟨Q, ε, -, hg, -, hR, ⟨φ⟩⟩ := h
   have hne : ∀ s, 𝟙 (Q.X s) ≠ 0 := fun s h0 => by
@@ -129,14 +129,14 @@ theorem IsIsingType.isInvariant {ξ : ℂ} {ι : SVec.1 ⥤ M} (hξ : ξ ^ 8 = -
 
 /-- The braiding invariant of a functor from super vector spaces of the standard type of `ξ`
 is `ξ`. -/
-theorem HasType.isInvariant {ξ : ℂ} {ι : SVec.1 ⥤ M} (h : HasType ξ ι) : IsInvariant ι ξ := by
+theorem HasType.isInvariant {ξ : ℂ} {ι : (SVec ℂ) ⥤ M} (h : HasType ξ ι) : IsInvariant ι ξ := by
   rcases h with ⟨hξ, h⟩ | ⟨hξ, h⟩ | ⟨-, h⟩
   · exact h.isInvariant hξ
   · exact h.isInvariant hξ
   · exact h.isInvariant
 
 /-- The parameter of a standard type is a sixteenth root of unity. -/
-theorem HasType.pow_sixteen {ξ : ℂ} {ι : SVec.1 ⥤ M} (h : HasType ξ ι) : ξ ^ 16 = 1 := by
+theorem HasType.pow_sixteen {ξ : ℂ} {ι : (SVec ℂ) ⥤ M} (h : HasType ξ ι) : ξ ^ 16 = 1 := by
   rcases h with ⟨hξ, -⟩ | ⟨hξ, -⟩ | ⟨hξ, -⟩
   · linear_combination (ξ ^ 8 - 1) * hξ
   · linear_combination (ξ ^ 12 - ξ ^ 8 + ξ ^ 4 - 1) * hξ

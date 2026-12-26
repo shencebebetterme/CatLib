@@ -3,46 +3,65 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
-public import CatLib.TensorCategory.Functor.Equivalence
-public import CatLib.TensorCategory.SuperVec
+public import CatLib.TensorCategory.Functor.Equivalence.Laws
+public import CatLib.FusionCategory.SuperWitt.Basic
 
-@[expose] public section
-open CatLib
-/-!
-# Slightly degenerate braided fusion categories
+/-! # Specifying the Müger center of a slightly degenerate braided category
 
-The Müger centre `C'` of a braided fusion category `C` is the full subcategory of the objects
-that centralize every object of `C`; it is a symmetric fusion category.  The category `C` is
-non-degenerate when `C'` is trivial, and it is slightly degenerate when `C'` is as small as a
-non-trivial centre without bosons can be: the category `sVec` of super vector spaces.
-
-## Main definition
-
-* `CatLib.TensorCategory.IsSlightlyDegenerate k C`: the Müger centre of the braided fusion category `C`
-  over `k` is braided equivalent to the category `CatLib.TensorCategory.SuperVec k` of super vector spaces.
+In characteristic zero a marking of the super center gives the equivalence with
+parity representations. Its inverse reconstructs a marking. No rigidity or
+finiteness assumptions on the ambient category enter this argument.
 -/
 
-universe w v u
+@[expose] public section
+noncomputable section
+namespace CatLib.SuperCenter
+open CategoryTheory
+set_option backward.isDefEq.respectTransparency false
 
-namespace CatLib.TensorCategory
+variable {k : Type*} [Field k] [CharZero k] {C : Type*} [Category* C]
+    [Preadditive C] [Linear k C] [MonoidalCategory C] [BraidedCategory C]
 
-open CategoryTheory MonoidalCategory
+/-- A specified embedding identifies its domain with the whole
+Müger center, including the zero object and nonsimple sums. -/
+def equivalence (s : SuperCenter k C) :
+    LinearBraidedEquivalence k (SVec k) (CatLib.mugerCenter C).FullSubcategory := by
+  let P := CatLib.mugerCenter C
+  have h (X) : P (s.F.obj X) :=
+    mugerCenter_iff.mpr ((s.transparent _).mp (s.F.obj_mem_essImage X))
+  let j := s.toLinearBraidedEmbedding.restrict P h
+  let := j.ff.full
+  let := j.ff.faithful
+  have : j.F.EssSurj := ⟨fun W =>
+    (s.toLinearBraidedEmbedding.restrict_essImage P h W).mpr
+      ((s.transparent W.obj).mpr (mugerCenter_iff.mp W.property))⟩
+  let : j.F.IsEquivalence := {}
+  exact { equiv := j.F.asEquivalence, additive := j.additive, linear := j.linear,
+          braided := j.braided }
 
-/-- A braided fusion category `C` over a field `k` is slightly degenerate when its Müger
-centre `C'`, the full braided subcategory of the objects of `C` that centralize every object
-of `C`, is equivalent to the category `sVec` of super vector spaces over `k` as a symmetric
-fusion category: some braided tensor functor from `C'` to `CatLib.TensorCategory.SuperVec k` is an
-equivalence of categories.
+/-- A category is slightly degenerate if and only if its Müger center is
+braided equivalent to super vector spaces. -/
+theorem slightlyDegenerate_iff :
+    IsSlightlyDegenerate k C ↔
+      TensorCategory.IsBraidedEquivalent k (mugerCenter C).FullSubcategory (SVec k) := by
+  rw [TensorCategory.isBraidedEquivalent_iff_nonempty]
+  let P := mugerCenter C
+  constructor
+  · rintro ⟨s⟩
+    exact ⟨s.equivalence.symm⟩
+  · rintro ⟨e⟩
+    let a := e.symm
+    let F := a.equiv.functor
+    let j : LinearBraidedEmbedding k (SVec k) C :=
+      { F := F ⋙ P.ι, ff := a.equiv.fullyFaithfulFunctor.comp P.fullyFaithfulι }
+    refine ⟨{ j with transparent := fun W => ?_ }⟩
+    constructor
+    · rintro ⟨V,⟨t⟩⟩ Z
+      exact ((mugerCenter_iff.mp (F.obj V).property Z).symm.of_mono_right t.inv).symm
+    · intro h
+      let X : P.FullSubcategory := ⟨W,mugerCenter_iff.mpr h⟩
+      exact ⟨F.objPreimage X,⟨P.ι.mapIso (F.objObjPreimageIso X)⟩⟩
 
-Convention: the field `k` may be any field, not only an algebraically closed one of characteristic `0`; in characteristic `2`, outside the source's domain, the braiding of `CatLib.TensorCategory.SuperVec k` is the exchange of the two factors without sign.
-
-See more: egno-tensor-categories p.335
-See more: eno-weakly-group-theoretical p.6
-See more: egno-tensor-categories p.335
-See more: eno-weakly-group-theoretical p.6 -/
-def IsSlightlyDegenerate (k : Type w) [Field k] (C : Type u) [Category.{v} C] [Preadditive C]
-    [Linear k C] [MonoidalCategory C] [BraidedCategory C] [AdmitsFusion k C] : Prop :=
-  IsBraidedEquivalent k (mugerCenter C).FullSubcategory (SuperVec k).1
-
-end CatLib.TensorCategory
+end CatLib.SuperCenter

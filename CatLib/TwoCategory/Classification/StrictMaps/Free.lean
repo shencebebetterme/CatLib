@@ -10,6 +10,7 @@ public import CatLib.HigherCategory.Cobordism.Equivariant
 public import CatLib.TwoCategory.Classification.Superspace
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # Free superspaces
 
@@ -29,8 +30,8 @@ variable {Q : Type w} [Category.{v} Q] {τ : IdInvolution Q}
 
 /-- The powers of a free involution are different. -/
 theorem comp_pow_injective (hτ : ∀ ⦃x y : Q⦄ (f : x ⟶ y), f ≫ τ.app y ≠ f) {x y : Q} (f : x ⟶ y) :
-    Function.Injective fun z : Parity.{max w v} => f ≫ τ.pow z y := by
-  have h2 (z z' : Parity.{max w v}) (hz : z ≠ 1) (hz' : z' ≠ 1) : z = z' := by
+    Function.Injective fun z : ParityGroup.{max w v} => f ≫ τ.pow z y := by
+  have h2 (z z' : ParityGroup.{max w v}) (hz : z ≠ 1) (hz' : z' ≠ 1) : z = z' := by
     obtain ⟨z⟩ := z
     obtain ⟨z'⟩ := z'
     have : ∀ a b : Multiplicative (ZMod 2), a ≠ 1 → b ≠ 1 → a = b := by

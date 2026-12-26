@@ -8,6 +8,7 @@ public import CatLib.TwoCategory.Classification.Sections.KanFlags
 public import CatLib.TwoCategory.Classification.Sections.Small
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # Sections over the simplices of the space of flags
 
@@ -52,13 +53,13 @@ noncomputable def flagSign {m n : SignedSimplexᵒᵖ} (f : m ⟶ n) (F : Flags 
       ((flagElements θ).map f F : Flags n.unop.of.len ⥤ V) where
   app y := θ.pow (f.unop.1 (Flags.last _ y)) _
   naturality y y' g := by
-    have key {a b : V} (h : a ⟶ b) (s t : Parity.{max w v}) :
+    have key {a b : V} (h : a ⟶ b) (s t : ParityGroup.{max w v}) :
         h ≫ θ.pow t b = θ.pow s a ≫ h ≫ θ.pow (t * s) b := by
-      rw [← θ.pow_naturality_assoc, ← θ.pow_mul, mul_assoc, Parity.mul_self, mul_one]
+      rw [← θ.pow_naturality_assoc, ← θ.pow_mul, mul_assoc, ParityGroup.mul_self, mul_one]
     exact key _ _ _
 
 /-- Signs are compatible with equalities of objects. -/
-theorem pow_comp_eqToHom {a b : V} (h : a = b) (s t : Parity.{max w v}) :
+theorem pow_comp_eqToHom {a b : V} (h : a = b) (s t : ParityGroup.{max w v}) :
     (θ.pow s a ≫ θ.pow t a) ≫ eqToHom h = eqToHom h ≫ θ.pow (t * s) b := by
   subst h
   rw [← θ.pow_mul, eqToHom_refl, Category.comp_id, Category.id_comp]
@@ -93,6 +94,6 @@ theorem flagSections_map_involution
     ((Functor.leftUnitor x.2).hom ≫ onFunctor θ x.2) (Flags.functor_ext Flags.map_id)
     ((simplicesInvolution _).app x).2 fun y => ?_).trans (S.map_onFunctor _ x.2)
   refine Eq.trans ?_ (congrArg (_ ≫ ·) ((θ.pow_odd _).trans (Category.id_comp _).symm))
-  exact (θ.pow_naturality Parity.odd _).symm
+  exact (θ.pow_naturality CatLib.SuperVectorSpaces.generator _).symm
 
 end CatLib.HigherCategory.MultifusionClassification

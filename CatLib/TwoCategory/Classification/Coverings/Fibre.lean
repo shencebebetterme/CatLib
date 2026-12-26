@@ -9,6 +9,7 @@ Strict lifts of a numbered covering are the maps that classify it.
 public import CatLib.TwoCategory.Classification.Coverings.Selections
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # Strict lifts as a fibre
 
@@ -224,12 +225,12 @@ theorem fibreSimplex_congr {n c : SimplexCategoryᵒᵖ}
   subst hb hw
   rfl
 
-theorem coveringInvolution_pow (z : Parity.{max w v}) (y : (s ⋙ Numbers.elements).Elements) :
+theorem coveringInvolution_pow (z : ParityGroup.{max w v}) (y : (s ⋙ Numbers.elements).Elements) :
     ((coveringInvolution τ s hs).pow z y).1 = τ.pow z y.1 := by
   unfold IdInvolution.pow
   split <;> rfl
 
-theorem selectionInvolution_pow (z : Parity.{max w v}) (y : Selection s) :
+theorem selectionInvolution_pow (z : ParityGroup.{max w v}) (y : Selection s) :
     (selectionInvolution τ s).pow z y = τ.pow z y.base := by
   unfold IdInvolution.pow
   split <;> rfl

@@ -14,7 +14,7 @@ open CategoryTheory Sixteen
 
 namespace MinimalExtension
 
-variable (E : MinimalExtension SVec.1)
+variable (E : MinimalExtension (SVec ℂ))
 
 /-- The braiding invariant of a minimal extension of `sVec`, as a sixteenth root of unity. -/
 noncomputable def invariantRoot : rootsOfUnity 16 ℂ :=
@@ -34,7 +34,7 @@ theorem invariantRoot_eq {ξ : rootsOfUnity 16 ℂ} (h : IsInvariant E.ι ((ξ :
   Subtype.ext (Units.ext (E.isMinimalExtension.isInvariant_unique E.isInvariant_invariantRoot h))
 
 /-- Equivalent minimal extensions of `sVec` have the same invariant root. -/
-theorem invariantRoot_congr {E' : MinimalExtension SVec.1}
+theorem invariantRoot_congr {E' : MinimalExtension (SVec ℂ)}
     (h : LinearBraidedEquivalence.Over ℂ E.ι E'.ι) : E.invariantRoot = E'.invariantRoot :=
   (invariantRoot_eq (E.isInvariant_invariantRoot.of_isEquivalentExtension h)).symm
 
@@ -42,7 +42,7 @@ variable (E)
 
 /-- The invariant root as a function of classes separates them and takes every value. -/
 theorem bijective_invariantRoot :
-    Function.Bijective (Quotient.lift (s := setoid SVec.1) (fun E : MinimalExtension SVec.1 => E.invariantRoot)
+    Function.Bijective (Quotient.lift (s := setoid (SVec ℂ)) (fun E : MinimalExtension (SVec ℂ) => E.invariantRoot)
       fun _ _ => invariantRoot_congr) := by
   constructor
   · intro x y h
@@ -60,11 +60,11 @@ theorem bijective_invariantRoot :
       invariantRoot_eq (hasType_std ⟨_, hζ⟩).isInvariant⟩
 
 /-- The invariant root as a bijection from the classes onto the sixteenth roots of unity. -/
-noncomputable def classEquiv : MinimalMext SVec.1 ≃ rootsOfUnity 16 ℂ :=
+noncomputable def classEquiv : MinimalMext (SVec ℂ) ≃ rootsOfUnity 16 ℂ :=
   Equiv.ofBijective _ bijective_invariantRoot
 
 /-- There are sixteen classes of minimal extensions of `sVec`. -/
-theorem card_minimalMext_sVec : Nat.card (MinimalMext SVec.1) = 16 := by
+theorem card_minimalMext_sVec : Nat.card (MinimalMext (SVec ℂ)) = 16 := by
   rw [Nat.card_congr classEquiv, Complex.card_rootsOfUnity 16]
 
 end MinimalExtension

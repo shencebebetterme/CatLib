@@ -41,19 +41,19 @@ variable {M : Type u} [Category.{v} M] [Preadditive M] [Linear ℂ M] [MonoidalC
 omit [Linear ℂ M] [Linear ℂ M'] in
 /-- A braided additive functor `F` maps an object that is odd for `ι` to an object that is odd
 for `ι'`, when `F` carries the image of the fermion under `ι` to its image under `ι'`. -/
-theorem IsOdd.map {ι : SVec.1 ⥤ M} {ι' : SVec.1 ⥤ M'} (F : M ⥤ M') [F.Braided] [F.Additive]
-    (e : F.obj (ι.obj SVec.fermion) ≅ ι'.obj SVec.fermion) {X : M} (h : IsOdd ι X) :
+theorem IsOdd.map {ι : (SVec ℂ) ⥤ M} {ι' : (SVec ℂ) ⥤ M'} (F : M ⥤ M') [F.Braided] [F.Additive]
+    (e : F.obj (ι.obj (SVec.oddLine ℂ)) ≅ ι'.obj (SVec.oddLine ℂ)) {X : M} (h : IsOdd ι X) :
     IsOdd ι' (F.obj X) := by
   unfold IsOdd at h ⊢
-  have h1 : (β_ (F.obj (ι.obj SVec.fermion)) (F.obj X)).hom ≫
-      (β_ (F.obj X) (F.obj (ι.obj SVec.fermion))).hom = -𝟙 _ := by
+  have h1 : (β_ (F.obj (ι.obj (SVec.oddLine ℂ))) (F.obj X)).hom ≫
+      (β_ (F.obj X) (F.obj (ι.obj (SVec.oddLine ℂ)))).hom = -𝟙 _ := by
     rw [braiding_map, braiding_map, Category.assoc, Category.assoc,
       Functor.Monoidal.δ_μ_assoc, ← F.map_comp_assoc, h, F.map_neg, F.map_id,
       Preadditive.neg_comp, Preadditive.comp_neg, Category.id_comp, Functor.Monoidal.μ_δ]
-  have h2 : (β_ (ι'.obj SVec.fermion) (F.obj X)).hom ≫
-      (β_ (F.obj X) (ι'.obj SVec.fermion)).hom =
-      e.inv ▷ F.obj X ≫ ((β_ (F.obj (ι.obj SVec.fermion)) (F.obj X)).hom ≫
-        (β_ (F.obj X) (F.obj (ι.obj SVec.fermion))).hom) ≫ e.hom ▷ F.obj X := by
+  have h2 : (β_ (ι'.obj (SVec.oddLine ℂ)) (F.obj X)).hom ≫
+      (β_ (F.obj X) (ι'.obj (SVec.oddLine ℂ))).hom =
+      e.inv ▷ F.obj X ≫ ((β_ (F.obj (ι.obj (SVec.oddLine ℂ))) (F.obj X)).hom ≫
+        (β_ (F.obj X) (F.obj (ι.obj (SVec.oddLine ℂ)))).hom) ≫ e.hom ▷ F.obj X := by
     rw [Category.assoc, BraidedCategory.braiding_naturality_left_assoc,
       BraidedCategory.braiding_naturality_right_assoc, ← comp_whiskerRight, e.inv_hom_id,
       id_whiskerRight, Category.comp_id]
@@ -62,9 +62,9 @@ theorem IsOdd.map {ι : SVec.1 ⥤ M} {ι' : SVec.1 ⥤ M'} (F : M ⥤ M') [F.Br
 
 /-- A `ℂ`-linear braided equivalence that carries the image of the fermion under `ι` to its
 image under `ι'` carries a braiding invariant of `ι` to a braiding invariant of `ι'`. -/
-theorem IsInvariant.map {ι : SVec.1 ⥤ M} {ι' : SVec.1 ⥤ M'} (F : M ⥤ M') [F.Braided]
+theorem IsInvariant.map {ι : (SVec ℂ) ⥤ M} {ι' : (SVec ℂ) ⥤ M'} (F : M ⥤ M') [F.Braided]
     [F.IsEquivalence] [F.Additive] [F.Linear ℂ]
-    (e : F.obj (ι.obj SVec.fermion) ≅ ι'.obj SVec.fermion) {ξ : ℂ} (h : IsInvariant ι ξ) :
+    (e : F.obj (ι.obj (SVec.oddLine ℂ)) ≅ ι'.obj (SVec.oddLine ℂ)) {ξ : ℂ} (h : IsInvariant ι ξ) :
     IsInvariant ι' ξ := by
   rcases h with ⟨a, ha, hodd, hβ⟩ | ⟨σ, i, j, r₁, r₂, hσ, hodd, hi, hj, hiβ, hjβ, hξ⟩
   · refine Or.inl ⟨F.obj a, simple_obj F a, hodd.map F e, ?_⟩
@@ -88,11 +88,11 @@ theorem IsInvariant.map {ι : SVec.1 ⥤ M} {ι' : SVec.1 ⥤ M'} (F : M ⥤ M')
         ← F.map_comp_assoc, hjβ, F.map_smul, Linear.smul_comp, Linear.comp_smul]
 
 /-- Equivalent extensions of `sVec` have the same braiding invariants. -/
-theorem IsInvariant.of_isEquivalentExtension {ι : SVec.1 ⥤ M} [ι.Braided] {ι' : SVec.1 ⥤ M'}
+theorem IsInvariant.of_isEquivalentExtension {ι : (SVec ℂ) ⥤ M} [ι.Braided] {ι' : (SVec ℂ) ⥤ M'}
     [ι'.Braided] (h : LinearBraidedEquivalence.Over ℂ ι ι') {ξ : ℂ} (hξ : IsInvariant ι ξ) :
     IsInvariant ι' ξ := by
   obtain ⟨F, hF, hE, hA, hL, e, -⟩ := LinearBraidedEquivalence.Over.iff_exists_functor.mp h
-  exact hξ.map F (e.app SVec.fermion)
+  exact hξ.map F (e.app (SVec.oddLine ℂ))
 
 end Sixteen
 

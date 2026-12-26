@@ -39,7 +39,7 @@ open CategoryTheory MonoidalCategory Limits
 universe v u
 
 variable {M : Type u} [Category.{v} M] [Preadditive M] [Linear ℂ M] [MonoidalCategory M]
-  [BraidedCategory M] {ι : SVec.1 ⥤ M}
+  [BraidedCategory M] {ι : (SVec ℂ) ⥤ M}
 
 /-- A retract of an odd object is odd. -/
 theorem IsOdd.of_retract {X X' : M} (r : Retract X' X) (h : IsOdd ι X) : IsOdd ι X' :=
@@ -62,9 +62,9 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.exists_finrank_selfBraid
     (hι : IsMinimalExtension ι) {ξ : ℂ} (h : IsInvariant ι ξ) :
     ∃ N : ℕ,
       (∀ S S' : M, Simple S → Simple S' → IsOdd ι S → IsOdd ι S' →
-        Module.finrank ℂ (𝟙_ M ⟶ S ⊗ S') + Module.finrank ℂ (ι.obj SVec.fermion ⟶ S ⊗ S') = N) ∧
+        Module.finrank ℂ (𝟙_ M ⟶ S ⊗ S') + Module.finrank ℂ (ι.obj (SVec.oddLine ℂ) ⟶ S ⊗ S') = N) ∧
       ∀ S : M, Simple S → IsOdd ι S →
-        selfBraidingTrace ℂ (𝟙_ M) S + selfBraidingTrace ℂ (ι.obj SVec.fermion) S =
+        selfBraidingTrace ℂ (𝟙_ M) S + selfBraidingTrace ℂ (ι.obj (SVec.oddLine ℂ)) S =
           ξ * ((Real.sqrt (N : ℝ) : ℝ) : ℂ) := by
   have := hι.isFusion
   have hsf := hι.simple_fermion
@@ -90,13 +90,13 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.exists_finrank_selfBraid
       rw [← b.inl_fst, h2, h0, zero_comp, zero_comp]
     have hj : b.inr ≫ t.inv ≠ 0 := by
       intro h0
-      apply id_nonzero (ι.obj SVec.fermion)
+      apply id_nonzero (ι.obj (SVec.oddLine ℂ))
       have h2 : b.inr = (b.inr ≫ t.inv) ≫ t.hom := by simp
       rw [← b.inr_snd, h2, h0, zero_comp, zero_comp]
     have hspan₁ := exists_eq_smul_inl_comp b hb t
       (AdmitsLocallyFinite.bijective_algebraMap_end ℂ (𝟙_ M)) hι.hom_unit_fermion_eq_zero
     have hspan₂ := exists_eq_smul_inr_comp b hb t
-      (AdmitsLocallyFinite.bijective_algebraMap_end ℂ (ι.obj SVec.fermion))
+      (AdmitsLocallyFinite.bijective_algebraMap_end ℂ (ι.obj (SVec.oddLine ℂ)))
       hι.hom_fermion_unit_eq_zero
     obtain ⟨r₁, hr₁⟩ := hspan₁ ((b.inl ≫ t.inv) ≫ (β_ σ σ).hom)
     obtain ⟨r₂, hr₂⟩ := hspan₂ ((b.inr ≫ t.inv) ≫ (β_ σ σ).hom)
@@ -104,7 +104,7 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.exists_finrank_selfBraid
       finrank_eq_one _ hi fun w => by
         obtain ⟨c, hc⟩ := hspan₁ w
         exact ⟨c, hc.symm⟩
-    have hd₂ : Module.finrank ℂ (ι.obj SVec.fermion ⟶ σ ⊗ σ) = 1 :=
+    have hd₂ : Module.finrank ℂ (ι.obj (SVec.oddLine ℂ) ⟶ σ ⊗ σ) = 1 :=
       finrank_eq_one _ hj fun w => by
         obtain ⟨c, hc⟩ := hspan₂ w
         exact ⟨c, hc.symm⟩
@@ -112,18 +112,18 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.exists_finrank_selfBraid
     · obtain ⟨φ⟩ := hiso S hS hoS
       obtain ⟨φ'⟩ := hiso S' hS' hoS'
       rw [(Linear.homCongr ℂ (Iso.refl (𝟙_ M)) (φ ⊗ᵢ φ')).finrank_eq,
-        (Linear.homCongr ℂ (Iso.refl (ι.obj SVec.fermion)) (φ ⊗ᵢ φ')).finrank_eq, hd₁, hd₂]
+        (Linear.homCongr ℂ (Iso.refl (ι.obj (SVec.oddLine ℂ))) (φ ⊗ᵢ φ')).finrank_eq, hd₁, hd₂]
     · obtain ⟨φ⟩ := hiso S hS hoS
       rw [selfBraidingTrace_congr ℂ (Iso.refl (𝟙_ M)) φ,
-        selfBraidingTrace_congr ℂ (Iso.refl (ι.obj SVec.fermion)) φ,
+        selfBraidingTrace_congr ℂ (Iso.refl (ι.obj (SVec.oddLine ℂ))) φ,
         selfBraidingTrace_of_comp_braiding_eq_smul ℂ hi hspan₁ hr₁,
         selfBraidingTrace_of_comp_braiding_eq_smul ℂ hj hspan₂ hr₂, Nat.cast_ofNat]
       exact (hι.mul_sqrt_two_eq_of_isInvariant h ho hi hj hr₁ hr₂).symm
   · -- pointed type
-    have hinvψ : CatLib.IsTensorInvertible (ι.obj SVec.fermion) :=
+    have hinvψ : CatLib.IsTensorInvertible (ι.obj (SVec.oddLine ℂ)) :=
       ⟨_, ⟨eψ⟩, ⟨eψ⟩⟩
     have hiso : ∀ X : M, Simple X → IsOdd ι X →
-        Nonempty (X ≅ a) ∨ Nonempty (X ≅ ι.obj SVec.fermion ⊗ a) := by
+        Nonempty (X ≅ a) ∨ Nonempty (X ≅ ι.obj (SVec.oddLine ℂ) ⊗ a) := by
       intro X hX hoX
       rcases hall X hX with ⟨⟨u⟩⟩ | ⟨⟨u⟩⟩ | h
       · exact ((hι.isEmpty_iso_unit_of_isOdd hoX).false u).elim
@@ -136,16 +136,16 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.exists_finrank_selfBraid
         exact Simple.of_iso (whiskerRightIso φ S')
       · have := hinv.simple_tensor S'
         have := hinvψ.simple_tensor (a ⊗ S')
-        exact Simple.of_iso (whiskerRightIso φ S' ≪≫ α_ (ι.obj SVec.fermion) a S')
+        exact Simple.of_iso (whiskerRightIso φ S' ≪≫ α_ (ι.obj (SVec.oddLine ℂ)) a S')
     have hone : ∀ S S' : M, Simple S → Simple S' → IsOdd ι S → IsOdd ι S' →
-        Module.finrank ℂ (𝟙_ M ⟶ S ⊗ S') + Module.finrank ℂ (ι.obj SVec.fermion ⟶ S ⊗ S') = 1 := by
+        Module.finrank ℂ (𝟙_ M ⟶ S ⊗ S') + Module.finrank ℂ (ι.obj (SVec.oddLine ℂ) ⟶ S ⊗ S') = 1 := by
       intro S S' hS hS' hoS hoS'
       have hs := hss S S' hS hS' hoS
-      have hc : Centralizes (ι.obj SVec.fermion) (S ⊗ S') :=
+      have hc : Centralizes (ι.obj (SVec.oddLine ℂ)) (S ⊗ S') :=
         ((isOdd_iff_anticentralize S).1 hoS).centralize_tensor
           ((isOdd_iff_anticentralize S').1 hoS')
       rw [finrank_hom_simple_simple ℂ (𝟙_ M) (S ⊗ S'),
-        finrank_hom_simple_simple ℂ (ι.obj SVec.fermion) (S ⊗ S')]
+        finrank_hom_simple_simple ℂ (ι.obj (SVec.oddLine ℂ)) (S ⊗ S')]
       rcases hι.nonempty_iso_of_centralize_fermion hs hc.symm with ⟨⟨u⟩⟩ | ⟨⟨u⟩⟩
       · rw [ite_eq_left ⟨u.symm⟩, ite_eq_right fun ⟨u'⟩ => hι.isEmpty_fermion_iso_unit.false (u' ≪≫ u)]
       · rw [ite_eq_right fun ⟨u'⟩ => hι.isEmpty_fermion_iso_unit.false (u.symm ≪≫ u'.symm),
@@ -166,9 +166,9 @@ morphisms from `𝟙` and from `ψ` to `U ⊗ U` add up to `ξ √n`, where `n` 
 dimensions of these two spaces of morphisms. -/
 theorem _root_.CatLib.TensorCategory.IsMinimalExtension.selfBraidingTrace_add_eq_mul_sqrt
     (hι : IsMinimalExtension ι) {ξ : ℂ} (h : IsInvariant ι ξ) {U : M} (hU : IsOdd ι U) :
-    selfBraidingTrace ℂ (𝟙_ M) U + selfBraidingTrace ℂ (ι.obj SVec.fermion) U =
+    selfBraidingTrace ℂ (𝟙_ M) U + selfBraidingTrace ℂ (ι.obj (SVec.oddLine ℂ)) U =
       ξ * ((Real.sqrt ((Module.finrank ℂ (𝟙_ M ⟶ U ⊗ U) +
-        Module.finrank ℂ (ι.obj SVec.fermion ⟶ U ⊗ U) : ℕ) : ℝ) : ℝ) : ℂ) := by
+        Module.finrank ℂ (ι.obj (SVec.oddLine ℂ) ⟶ U ⊗ U) : ℕ) : ℝ) : ℝ) : ℂ) := by
   have := hι.isFusion
   have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := M)
   have hfin : ∀ Y W : M, Module.Finite ℂ (Y ⟶ W) := fun Y W => AdmitsLocallyFinite.finite_hom Y W
@@ -178,21 +178,21 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.selfBraidingTrace_add_eq
   have hoS : ∀ a, IsOdd ι (S a) := fun a =>
     (hU.of_iso e).of_retract ⟨b.ι a, b.π a, bicone_ι_π_self b a⟩
   rw [selfBraidingTrace_congr ℂ (Iso.refl (𝟙_ M)) e,
-    selfBraidingTrace_congr ℂ (Iso.refl (ι.obj SVec.fermion)) e,
+    selfBraidingTrace_congr ℂ (Iso.refl (ι.obj (SVec.oddLine ℂ))) e,
     (Linear.homCongr ℂ (Iso.refl (𝟙_ M)) (e ⊗ᵢ e)).finrank_eq,
-    (Linear.homCongr ℂ (Iso.refl (ι.obj SVec.fermion)) (e ⊗ᵢ e)).finrank_eq,
+    (Linear.homCongr ℂ (Iso.refl (ι.obj (SVec.oddLine ℂ))) (e ⊗ᵢ e)).finrank_eq,
     selfBraidingTrace_of_isBilimit ℂ b hb, selfBraidingTrace_of_isBilimit ℂ b hb,
     finrank_hom_tensor_of_isBilimit ℂ b hb, finrank_hom_tensor_of_isBilimit ℂ b hb,
     ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
   have h1 : ∑ a, (selfBraidingTrace ℂ (𝟙_ M) (S a) +
-      selfBraidingTrace ℂ (ι.obj SVec.fermion) (S a)) =
+      selfBraidingTrace ℂ (ι.obj (SVec.oddLine ℂ)) (S a)) =
       (n : ℂ) * (ξ * ((Real.sqrt (N : ℝ) : ℝ) : ℂ)) := by
     rw [Finset.sum_congr rfl fun a _ => hτ (S a) (hS a) (hoS a), Finset.sum_const,
       Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   have h2 : ∑ a, (∑ c, Module.finrank ℂ (𝟙_ M ⟶ S a ⊗ S c) +
-      ∑ c, Module.finrank ℂ (ι.obj SVec.fermion ⟶ S a ⊗ S c)) = n * n * N := by
+      ∑ c, Module.finrank ℂ (ι.obj (SVec.oddLine ℂ) ⟶ S a ⊗ S c)) = n * n * N := by
     have h3 : ∀ a, ∑ c, Module.finrank ℂ (𝟙_ M ⟶ S a ⊗ S c) +
-        ∑ c, Module.finrank ℂ (ι.obj SVec.fermion ⟶ S a ⊗ S c) = n * N := by
+        ∑ c, Module.finrank ℂ (ι.obj (SVec.oddLine ℂ) ⟶ S a ⊗ S c) = n * N := by
       intro a
       rw [← Finset.sum_add_distrib,
         Finset.sum_congr rfl fun c _ => hN (S a) (S c) (hS a) (hS c) (hoS a) (hoS c),

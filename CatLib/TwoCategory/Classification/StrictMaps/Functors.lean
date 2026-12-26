@@ -10,6 +10,7 @@ public import CatLib.TwoCategory.Classification.Sections.FamilyMap
 public import CatLib.TwoCategory.Classification.StrictMaps
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # Strictly equivariant maps of nerves
 
@@ -111,7 +112,7 @@ theorem stringValue_eq {m n : SimplexCategory} (b : m ⟶ n)
 
 /-- The nontrivial element of `ℤ/2` acts by the involution. -/
 theorem pow_ofAdd_one (θ : IdInvolution V) (X : V) :
-    θ.pow (ULift.up (Multiplicative.ofAdd (1 : ZMod 2)) : Parity.{max w v}) X = θ.app X :=
+    θ.pow (ULift.up (Multiplicative.ofAdd (1 : ZMod 2)) : ParityGroup.{max w v}) X = θ.app X :=
   if_neg fun h => absurd (congrArg ULift.down h) (by decide)
 
 /-- Strictly equivariant maps of nerves are equivariant functors. -/
@@ -147,7 +148,7 @@ theorem isIso_familyValue {Y : Superspace.{max w v}} (e : θ.superspace ⟶ Y) [
     have hK (i : Fin (n.unop.len + 1)) (q : Q) :
         ((Functor.curry.obj H).obj i).map (τ.app q) =
           θ.app (((Functor.curry.obj H).obj i).obj q) := by
-      let z : Parity.{max w v} := ULift.up (Multiplicative.ofAdd (1 : ZMod 2))
+      let z : ParityGroup.{max w v} := ULift.up (Multiplicative.ofAdd (1 : ZMod 2))
       let ζ : ComposableArrows ParityCat.{max w v} 1 :=
         ComposableArrows.mk₁ (X₀ := SingleObj.star _) (X₁ := SingleObj.star _) z
       let b : n ⟶ op ⦋1⦌ := (SimplexCategory.const ⦋1⦌ n.unop i).op

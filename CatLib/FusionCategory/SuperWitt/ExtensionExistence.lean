@@ -8,7 +8,6 @@ module
 public import CatLib.FusionCategory.SuperWitt.MinimalExtension
 public import CatLib.FusionCategory.Dimension.Intrinsic
 import CatLib.FusionCategory.Witt.Product
-import CatLib.FusionCategory.SuperWitt.SlightlyDegenerate
 import CatLib.FusionCategory.ModularExtension.MinimalClasses.Existence
 
 /-! # Minimal nondegenerate extensions and surjectivity onto the super-Witt group
@@ -41,9 +40,9 @@ theorem SuperCenter.exists_minimalExtension {C : Type u} [Category.{v} C]
       fusionGlobalFPDim (C := D) ℂ = 2 * fusionGlobalFPDim (C := C) ℂ ∧
       TensorCategory.globalDim ℂ D = 2 * TensorCategory.globalDim ℂ C := by
   let := AdmitsFusion.ofExisting ℂ C
-  have h := (SuperCenter.slightlyDegenerate_iff (C := C)).mpr ⟨s⟩
+  have h : IsSlightlyDegenerate ℂ C := ⟨s⟩
   obtain ⟨D,cat,add,lin,mon,br,rr,fd,F,b,t,_,_,m,_,c,_,d⟩ :=
-    CatLib.TensorCategory.exists_minimal_nondegenerate_extension_of_isSlightlyDegenerate_proved h
+    h.exists_minimal_extension
   obtain ⟨r⟩ := CatLib.AdmitsMultitensor.hasDuals (k := ℂ) (C := D)
   let : RigidCategory D := { r with toRightRigidCategory := rr }
   let := AdmitsFusion.withDuals ℂ D

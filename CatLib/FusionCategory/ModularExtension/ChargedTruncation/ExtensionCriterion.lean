@@ -175,7 +175,7 @@ theorem exists_extension_of_forall_charged (hC : IsSlightlyDegenerate ℂ C) :
     have := AdmitsLocallyFinite.hasFiniteBiproducts ℂ C
     exact (isFusionSubcategory_iff_isThickMonoidal ℂ _).2 (isThickMonoidal_essImage ι')
   · refine (isBraidedEquivalent_fullSubcategory_of_essImage ℂ ((mugerCenter C).ι ⋙ ι')
-      (braidedCentralizer ι'.essImage) ?_).symm.trans hC
+      (braidedCentralizer ι'.essImage) ?_).symm.trans (IsSlightlyDegenerate.iff_matrix.mp hC)
     rw [hcent]
     ext Y
     exact ⟨fun ⟨X, e⟩ => ⟨X.obj, X.property, e⟩, fun ⟨X, hX, e⟩ => ⟨⟨X, hX⟩, e⟩⟩

@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.BraidedEquivalenceBicategory
 public import CatLib.TwoCategory.Classification.SVectNondegenerate
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # The superspace `BMF1C^ndeg(sVect)`
 
@@ -40,10 +41,10 @@ variable (k : Type u) [Field k]
 
 open scoped Classical in
 /-- The power of the parity automorphism of `sVect` by an element of `ℤ/2`. -/
-def parityPow (z : Parity.{u + 1}) : 𝟭 (SuperVec k).1 ≅ 𝟭 (SuperVec k).1 :=
+def parityPow (z : ParityGroup.{u + 1}) : 𝟭 (SuperVec k).1 ≅ 𝟭 (SuperVec k).1 :=
   if z = 1 then Iso.refl _ else (parity k).natIso
 
-instance parityPow_isMonoidal (z : Parity.{u + 1}) : NatTrans.IsMonoidal (parityPow k z).hom := by
+instance parityPow_isMonoidal (z : ParityGroup.{u + 1}) : NatTrans.IsMonoidal (parityPow k z).hom := by
   unfold parityPow
   split
   · exact inferInstanceAs (NatTrans.IsMonoidal (𝟙 (𝟭 (SuperVec k).1)))
@@ -51,19 +52,19 @@ instance parityPow_isMonoidal (z : Parity.{u + 1}) : NatTrans.IsMonoidal (parity
 
 theorem parityPow_one : parityPow k 1 = Iso.refl _ := if_pos rfl
 
-theorem parityPow_mul (a b : Parity.{u + 1}) :
+theorem parityPow_mul (a b : ParityGroup.{u + 1}) :
     parityPow k (a * b) = parityPow k a ≪≫ parityPow k b := by
   have h : ∀ z : Multiplicative (ZMod 2), z = 1 ∨ z = Multiplicative.ofAdd 1 := by
     unfold Multiplicative; decide
-  have hne : (ULift.up (Multiplicative.ofAdd (1 : ZMod 2)) : Parity.{u + 1}) ≠ 1 := fun h' =>
+  have hne : (ULift.up (Multiplicative.ofAdd (1 : ZMod 2)) : ParityGroup.{u + 1}) ≠ 1 := fun h' =>
     absurd (congrArg ULift.down h') (by decide)
   obtain ⟨a⟩ := a
   obtain ⟨b⟩ := b
   rcases h a with rfl | rfl <;> rcases h b with rfl | rfl
-  · rw [show (ULift.up 1 : Parity.{u + 1}) = 1 from rfl]; simp [parityPow_one]
-  · rw [show (ULift.up 1 : Parity.{u + 1}) = 1 from rfl]; simp [parityPow_one]
-  · rw [show (ULift.up 1 : Parity.{u + 1}) = 1 from rfl]; simp [parityPow_one]
-  · rw [show (ULift.up (Multiplicative.ofAdd (1 : ZMod 2)) : Parity.{u + 1}) *
+  · rw [show (ULift.up 1 : ParityGroup.{u + 1}) = 1 from rfl]; simp [parityPow_one]
+  · rw [show (ULift.up 1 : ParityGroup.{u + 1}) = 1 from rfl]; simp [parityPow_one]
+  · rw [show (ULift.up 1 : ParityGroup.{u + 1}) = 1 from rfl]; simp [parityPow_one]
+  · rw [show (ULift.up (Multiplicative.ofAdd (1 : ZMod 2)) : ParityGroup.{u + 1}) *
         ULift.up (Multiplicative.ofAdd 1) = 1 from ULift.ext (by decide), parityPow_one]
     unfold parityPow
     rw [if_neg hne]
@@ -87,11 +88,11 @@ instance laxMonoidalFunctorOf {A B : SVectNondegenerate k}
   f.of.obj.laxMonoidal
 
 /-- An identification of a Müger centre with `sVect`, precomposed with a power of the parity. -/
-def parityIso (z : Parity.{u + 1}) (A : SVectNondegenerate k) : A.embedding ≅ A.embedding :=
+def parityIso (z : ParityGroup.{u + 1}) (A : SVectNondegenerate k) : A.embedding ≅ A.embedding :=
   (Functor.leftUnitor A.embedding).symm ≪≫ Functor.isoWhiskerRight (parityPow k z) A.embedding ≪≫
     Functor.leftUnitor A.embedding
 
-theorem parityIso_app (z : Parity.{u + 1}) (A : SVectNondegenerate k) (e : (SuperVec k).1) :
+theorem parityIso_app (z : ParityGroup.{u + 1}) (A : SVectNondegenerate k) (e : (SuperVec k).1) :
     (parityIso z A).hom.app e = A.embedding.map ((parityPow k z).hom.app e) :=
   (Category.id_comp _).trans (Category.comp_id _)
 
@@ -183,7 +184,7 @@ theorem comp_smulIso {i j l : Fin (n + 1)} (p : i ≤ j) (q : j ≤ l) (e : (Sup
   have hz : parityPow k (z.map (homOfLE (p.trans q))) =
       parityPow k (z.map (homOfLE p)) ≪≫ parityPow k (z.map (homOfLE q)) := by
     rw [show z.map (homOfLE (p.trans q)) =
-        (@id Parity.{u + 1} (z.map (homOfLE q)) * @id Parity.{u + 1} (z.map (homOfLE p))) from
+        (@id ParityGroup.{u + 1} (z.map (homOfLE q)) * @id ParityGroup.{u + 1} (z.map (homOfLE p))) from
       (congrArg z.map (Subsingleton.elim _ _)).trans (z.map_comp (homOfLE p) (homOfLE q)),
       mul_comm, parityPow_mul]
     rfl
@@ -208,12 +209,12 @@ def smul : NondegenerateSimplex k (Fin (n + 1)) where
 end Action
 
 theorem one_smul {n : ℕ} (x : NondegenerateSimplex k (Fin (n + 1))) :
-    smul ((Functor.const _).obj (SingleObj.star Parity.{u + 1})) x = x :=
+    smul ((Functor.const _).obj (SingleObj.star ParityGroup.{u + 1})) x = x :=
   ext' rfl (fun _ => HEq.rfl) (fun {i j} p => heq_of_eq <| by
     ext e
     refine (congrArg (_ ≫ ·) (parityIso_app _ _ e)).trans ?_
-    rw [show ((Functor.const (Fin (n + 1))).obj (SingleObj.star Parity.{u + 1})).map (homOfLE p) =
-      (1 : Parity.{u + 1}) from rfl, parityPow_one]
+    rw [show ((Functor.const (Fin (n + 1))).obj (SingleObj.star ParityGroup.{u + 1})).map (homOfLE p) =
+      (1 : ParityGroup.{u + 1}) from rfl, parityPow_one]
     exact (congrArg (_ ≫ ·) ((x.obj j).embedding.map_id e)).trans (Category.comp_id _))
     fun _ _ => HEq.rfl
 
@@ -227,7 +228,7 @@ theorem mul_smul {n : ℕ} (z w : ComposableArrows ParityCat.{u + 1} n)
       (parityIso_app (w.map (homOfLE p)) (x.obj j) e))
       (parityIso_app (z.map (homOfLE p)) (x.obj j) e)).symm
     rw [show (Functor.prod' z w ⋙ ParityCat.mulFunctor).map (homOfLE p) =
-      (@id Parity.{u + 1} (z.map (homOfLE p)) * @id Parity.{u + 1} (w.map (homOfLE p))) from rfl,
+      (@id ParityGroup.{u + 1} (z.map (homOfLE p)) * @id ParityGroup.{u + 1} (w.map (homOfLE p))) from rfl,
       mul_comm, parityPow_mul]
     exact (congrArg (_ ≫ ·) ((x.obj j).embedding.map_comp _ _)).trans (Category.assoc _ _ _).symm)
     fun _ _ => HEq.rfl
@@ -306,13 +307,13 @@ theorem Hom.toEquivalenceComp_assoc {D : SVectNondegenerate k} (f : A ⟶ B) (g 
   exact (Category.id_comp _).symm
 
 /-- A power of the parity does not change the underlying equivalence. -/
-theorem Hom.toEquivalence_comp_pow (f : A ⟶ B) (z : Parity.{u + 1}) :
+theorem Hom.toEquivalence_comp_pow (f : A ⟶ B) (z : ParityGroup.{u + 1}) :
     toEquivalence (f ≫ (parityAction (k := k)).pow z B) = toEquivalence f := by
   refine Eq.trans ?_ (congrArg toEquivalence (Category.comp_id f))
   unfold IdInvolution.pow
   split <;> rfl
 
-theorem Hom.iso_comp_pow (f : A ⟶ B) (z : Parity.{u + 1}) :
+theorem Hom.iso_comp_pow (f : A ⟶ B) (z : ParityGroup.{u + 1}) :
     HEq (Hom.iso (f ≫ (parityAction (k := k)).pow z B)) (Hom.iso f ≪≫ parityIso z B) := by
   by_cases h : z = 1
   · subst h

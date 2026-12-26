@@ -3,6 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.SuperVec
+public import CatLib.Models.GradedVec.Scalar.SVecBridge
 public import CatLib.FusionCategory.ModularExtension.Laws
 public import CatLib.CategoryTheory.Semisimple.Abelian.FullSubcategory
 public import CatLib.Models.GradedVec.Scalar.SimpleFamily
@@ -28,7 +30,8 @@ variable {k : Type w} [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [L
 simple transparent object whose self-braiding is `-𝟙`, with `δ ⊗ δ ≅ 𝟙` and `δ` not
 isomorphic to the unit object.  It is the object of the Müger centre that corresponds to the
 odd line, and every simple transparent object is isomorphic to the unit object or to `δ`. -/
-theorem IsSlightlyDegenerate.exists_simple_fermion (h : IsSlightlyDegenerate k C) :
+theorem IsBraidedEquivalent.exists_simple_fermion
+    (h : IsBraidedEquivalent k (mugerCenter C).FullSubcategory (SuperVec k).1) :
     ∃ δ : C, mugerCenter C δ ∧ Simple δ ∧ (β_ δ δ).hom = -𝟙 (δ ⊗ δ) ∧
       Nonempty (δ ⊗ δ ≅ 𝟙_ C) ∧ ¬ Nonempty (δ ≅ 𝟙_ C) ∧
       ∀ X : C, mugerCenter C X → Simple X → Nonempty (X ≅ 𝟙_ C) ∨ Nonempty (X ≅ δ) := by
@@ -77,3 +80,26 @@ theorem IsSlightlyDegenerate.exists_simple_fermion (h : IsSlightlyDegenerate k C
 end Fermion
 
 end CatLib.TensorCategory
+
+namespace CatLib.IsSlightlyDegenerate
+open CategoryTheory MonoidalCategory TensorCategory
+variable {C : Type*} [Category* C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [BraidedCategory C]
+
+/-- The matrix formulation in the complex case follows by identifying the action
+of the parity generator on homogeneous coordinates. -/
+theorem iff_matrix :
+    IsSlightlyDegenerate ℂ C ↔
+      IsBraidedEquivalent ℂ (mugerCenter C).FullSubcategory (SuperVec ℂ).1 := by
+  rw [SuperCenter.slightlyDegenerate_iff]
+  exact ⟨fun h => h.trans VecG.isBraidedEquivalent_sVec.symm,
+    fun h => h.trans VecG.isBraidedEquivalent_sVec⟩
+
+/-- The odd line generates the transparent simples together with the tensor unit. -/
+theorem exists_simple_fermion [AdmitsFusion ℂ C] (h : IsSlightlyDegenerate ℂ C) :
+    ∃ δ : C, mugerCenter C δ ∧ Simple δ ∧ (β_ δ δ).hom = -𝟙 (δ ⊗ δ) ∧
+      Nonempty (δ ⊗ δ ≅ 𝟙_ C) ∧ ¬ Nonempty (δ ≅ 𝟙_ C) ∧
+      ∀ X : C, mugerCenter C X → Simple X → Nonempty (X ≅ 𝟙_ C) ∨ Nonempty (X ≅ δ) :=
+  (iff_matrix.mp h).exists_simple_fermion
+
+end CatLib.IsSlightlyDegenerate

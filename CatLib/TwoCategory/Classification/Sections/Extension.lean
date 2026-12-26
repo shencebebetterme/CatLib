@@ -8,6 +8,7 @@ public import CatLib.TwoCategory.Classification.Sections.Slice
 public import CatLib.TwoCategory.Classification.Sections.Small
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # Extension of equivariant functors
 
@@ -36,7 +37,7 @@ variable {C : Type w'} [Category.{v'} C] {θ : IdInvolution C}
 
 /-- An equivariant functor out of a small category carries the action to the action. -/
 theorem map_pow_small {P : Type max w' v'} [SmallCategory P] {σ : IdInvolution P} {p : P ⥤ C}
-    (hp : ∀ x, p.map (σ.app x) = θ.app (p.obj x)) (z : Parity.{max w' v'}) (x : P) :
+    (hp : ∀ x, p.map (σ.app x) = θ.app (p.obj x)) (z : ParityGroup.{max w' v'}) (x : P) :
     p.map (σ.pow z x) = θ.pow z (p.obj x) := by
   unfold IdInvolution.pow
   split
@@ -58,20 +59,20 @@ def Sign.abs {x y : Q} (f : x ⟶ y) : x ⟶ y := f ≫ τ.pow (s.sign f) y
 
 /-- It is positive. -/
 theorem Sign.sign_abs {x y : Q} (f : x ⟶ y) : s.sign (s.abs f) = 1 :=
-  (s.sign_pow f _).trans (Parity.mul_self _)
+  (s.sign_pow f _).trans (ParityGroup.mul_self _)
 
 /-- A morphism from its positive partner. -/
 theorem Sign.abs_comp_pow {x y : Q} (f : x ⟶ y) : s.abs f ≫ τ.pow (s.sign f) y = f := by
-  rw [abs, Category.assoc, τ.pow_comp_pow, Parity.mul_self, τ.pow_one, Category.comp_id]
+  rw [abs, Category.assoc, τ.pow_comp_pow, ParityGroup.mul_self, τ.pow_one, Category.comp_id]
 
 /-- A positive morphism is the positive one of its pair. -/
 theorem Sign.abs_of_sign {x y : Q} {f : x ⟶ y} (hf : s.sign f = 1) : s.abs f = f := by
   rw [abs, hf, τ.pow_one, Category.comp_id]
 
 /-- Partners have the same positive partner. -/
-theorem Sign.abs_pow {x y : Q} (f : x ⟶ y) (z : Parity.{max w' v'}) :
+theorem Sign.abs_pow {x y : Q} (f : x ⟶ y) (z : ParityGroup.{max w' v'}) :
     s.abs (f ≫ τ.pow z y) = s.abs f := by
-  rw [abs, abs, s.sign_pow, Category.assoc, τ.pow_comp_pow, mul_left_comm, Parity.mul_self, mul_one]
+  rw [abs, abs, s.sign_pow, Category.assoc, τ.pow_comp_pow, mul_left_comm, ParityGroup.mul_self, mul_one]
 
 /-- The positive partner of a composite only depends on that of a factor. -/
 theorem Sign.abs_comp_abs {x y t : Q} (f : x ⟶ y) (g : y ⟶ t) :
@@ -85,7 +86,7 @@ theorem Sign.sign_comp_abs {x y t : Q} (f : x ⟶ y) (g : y ⟶ t) :
 
 /-- The partner of a positive morphism is not positive. -/
 theorem Sign.sign_app_comp {x y : Q} {f : x ⟶ y} (hf : s.sign f = 1) :
-    s.sign (τ.app x ≫ f) = Parity.odd := by
+    s.sign (τ.app x ≫ f) = CatLib.SuperVectorSpaces.generator := by
   rw [← τ.naturality, ← τ.pow_odd, s.sign_pow, hf, one_mul]
 
 /-- The positive partner of the partner of a positive morphism. -/
@@ -116,14 +117,14 @@ def precompose (u : a ⟶ a') : PositiveSlice s p a' ⥤ PositiveSlice s p a whe
   map {x y} g := ⟨g.1 ≫ σ.pow (s.sign (u ≫ x.hom) * s.sign (u ≫ y.hom)) y.right, by
     simp only [Sign.abs]
     rw [p.map_comp, IdInvolution.map_pow_small hp, Category.assoc, ← τ.pow_naturality_assoc,
-      τ.pow_comp_pow, Parity.mul_mul_self, Category.assoc, reassoc_of% g.2, Category.assoc]⟩
+      τ.pow_comp_pow, ParityGroup.mul_mul_self, Category.assoc, reassoc_of% g.2, Category.assoc]⟩
   map_id x := Subtype.ext (by
     change 𝟙 x.right ≫ σ.pow _ _ = 𝟙 x.right
-    rw [Parity.mul_self, σ.pow_one, Category.comp_id])
+    rw [ParityGroup.mul_self, σ.pow_one, Category.comp_id])
   map_comp {x y z} f g := Subtype.ext (by
     change (f.1 ≫ g.1) ≫ σ.pow _ _ = (f.1 ≫ σ.pow _ _) ≫ g.1 ≫ σ.pow _ _
     rw [Category.assoc, Category.assoc, ← σ.pow_naturality_assoc, σ.pow_comp_pow, mul_assoc,
-      Parity.mul_mul_self])
+      ParityGroup.mul_mul_self])
 
 /-- Functors to a slice are equal if their values are. -/
 theorem functor_ext {R : Type*} [Category* R] {F G : R ⥤ PositiveSlice s p a}
@@ -155,14 +156,14 @@ theorem precompose_comp (u : a ⟶ a') (u' : a' ⟶ a'') :
         s.sign (u ≫ s.abs (u' ≫ y.hom))) _) ≫ 𝟙 _
       rw [s.sign_comp_abs, s.sign_comp_abs, Category.id_comp, Category.comp_id, Category.assoc,
         Category.assoc, Category.assoc, σ.pow_comp_pow, mul_mul_mul_comm (s.sign (u ≫ u' ≫ x.hom)),
-        mul_left_comm, Parity.mul_self, mul_one]
+        mul_left_comm, ParityGroup.mul_self, mul_one]
 
 /-- Precomposition with the involution. -/
 theorem precompose_app (a : Q) : precompose (s := s) hp (τ.app a) = 𝟭 _ :=
   functor_ext (fun x => mk_eq (s.abs_app_comp x.sign_hom) _ _)
     fun {x y} f => by
       change f.1 ≫ σ.pow _ _ = 𝟙 _ ≫ f.1 ≫ 𝟙 _
-      rw [s.sign_app_comp x.sign_hom, s.sign_app_comp y.sign_hom, Parity.mul_self, σ.pow_one,
+      rw [s.sign_app_comp x.sign_hom, s.sign_app_comp y.sign_hom, ParityGroup.mul_self, σ.pow_one,
         Category.id_comp]
 
 instance [Small.{u} P] [LocallySmall.{u} Q] (a : Q) : Small.{u} (PositiveSlice s p a) :=
@@ -182,7 +183,7 @@ def precomposeHom (F : P ⥤ V) (u : a ⟶ a') :
   app x := F.map (σ.pow (s.sign (u ≫ x.hom)) x.right)
   naturality x y g := by
     change F.map (g.1 ≫ σ.pow _ _) ≫ F.map (σ.pow _ _) = F.map (σ.pow _ _) ≫ F.map g.1
-    rw [← F.map_comp, ← F.map_comp, Category.assoc, σ.pow_comp_pow, mul_assoc, Parity.mul_self,
+    rw [← F.map_comp, ← F.map_comp, Category.assoc, σ.pow_comp_pow, mul_assoc, ParityGroup.mul_self,
       mul_one, σ.pow_naturality]
 
 end PositiveSlice
@@ -218,7 +219,7 @@ def EquivariantFunctor.extendObj (F : P ⥤ V) : Q ⥤ V where
       F.map (σ.pow (s.sign (u ≫ s.abs (u' ≫ x.hom))) x.right) ≫
         F.map (σ.pow (s.sign (u' ≫ x.hom)) x.right)
     rw [Category.id_comp, Category.id_comp, ← F.map_comp, σ.pow_comp_pow, s.sign_comp_abs,
-      mul_assoc, Parity.mul_self, mul_one, Category.assoc]).trans (S.map_comp _ _ _ _ _ _ _).symm
+      mul_assoc, ParityGroup.mul_self, mul_one, Category.assoc]).trans (S.map_comp _ _ _ _ _ _ _).symm
 
 /-- **Extension of equivariant functors** along a functor with contractible slices. -/
 def EquivariantFunctor.extend : EquivariantFunctor σ θ ⥤ EquivariantFunctor τ θ where

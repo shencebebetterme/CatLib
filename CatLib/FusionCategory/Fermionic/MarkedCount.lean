@@ -6,10 +6,9 @@ Created: 2026-12-26 14:40:51 +08:00
 module
 
 public import CatLib.FusionCategory.Fermionic.Classes
-import CatLib.FusionCategory.SuperWitt.SlightlyDegenerate
 import CatLib.FusionCategory.ModularExtension.Relative.Torsor
 import CatLib.FusionCategory.ModularExtension.Minimal.Classes
-import CatLib.FusionCategory.ModularExtension.Minimal.Torsor
+import CatLib.FusionCategory.Fermionic.Gluing
 
 /-! # Sixteen marked minimal extensions
 
@@ -27,12 +26,11 @@ set_option maxHeartbeats 950000
 variable {B : SuperWitt.Model ℂ}
 
 open CatLib.TensorCategory MinimalExtension StandardForms.GaloisSignature in
-private theorem card_minimal (C : Type*) [Category.{0} C] [Preadditive C] [Linear ℂ C]
-    [MonoidalCategory C] [BraidedCategory C] [AdmitsFusion ℂ C]
-    (hC : CatLib.TensorCategory.IsSlightlyDegenerate ℂ C) (x : MinimalMext C) :
-    Nat.card (MinimalMext C) = 16 := by
-  obtain ⟨η, b, a, l, f, t, e⟩ := hC.exists_embedding_sVec
-  have hη : IsBraidedFusionOver ℂ η := ⟨inferInstance, inferInstance, a, l, f, t, e.symm⟩
+/-- Sixteen extensions up to equivalence over the given base. -/
+theorem card (B : SuperWitt.Model ℂ) : Nat.card (Classes B) = 16 := by
+  let η := B.base.F
+  have hη := fusionOver B
+  let x := (origin B).cls
   let g := fun u => (existsUnique_productRel hη x u).exists.choose
   have hg (u) : productRel η x u (g u) := (existsUnique_productRel hη x u).exists.choose_spec
   have bij : Function.Bijective g := by
@@ -43,12 +41,6 @@ private theorem card_minimal (C : Type*) [Category.{0} C] [Preadditive C] [Linea
       obtain ⟨u, hu, _⟩ := existsUnique_productRel_div hη x y
       exact ⟨u, (existsUnique_productRel hη x u).unique (hg u) hu⟩
   exact (Nat.card_congr (Equiv.ofBijective g bij).symm).trans card_minimalMext_sVec
-
-/-- Sixteen extensions up to equivalence over the given base, without
-assuming an initial extension or a unitary structure. -/
-theorem card (B : SuperWitt.Model ℂ) : Nat.card (Classes B) = 16 := by
-  let := AdmitsFusion.ofExisting ℂ B.C
-  exact card_minimal B.C (SuperCenter.slightlyDegenerate_iff.mpr ⟨B.base⟩) (origin B).cls
 
 instance : Finite (Classes B) := Nat.finite_of_card_ne_zero ((card B).symm ▸ by decide)
 

@@ -6,6 +6,7 @@ module
 public import CatLib.TwoCategory.Classification.Kan.SuperspaceReplacement
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # Natural transformations give homotopies of maps of superspaces
 
@@ -28,7 +29,7 @@ variable {C D : Type u} [Category.{v} C] [Category.{v} D] {θ : IdInvolution C}
   {η : IdInvolution D} {F G : C ⥤ D}
 
 /-- A functor that carries one involution to another carries powers to powers. -/
-theorem map_pow (hF : ∀ X, F.map (θ.app X) = η.app (F.obj X)) (z : Parity.{max u v}) (X : C) :
+theorem map_pow (hF : ∀ X, F.map (θ.app X) = η.app (F.obj X)) (z : ParityGroup.{max u v}) (X : C) :
     F.map (θ.pow z X) = η.pow z (F.obj X) := by
   unfold pow
   split
@@ -41,7 +42,7 @@ theorem homotopic_superspaceMap (α : F ⟶ G) (hF : ∀ X, F.map (θ.app X) = �
     (w : η.superspace ⟶ W) :
     Superspace.Homotopic (superspaceMap F hF ≫ w) (superspaceMap G hG ≫ w) := by
   let A : Fin 2 ⥤ C ⥤ D := ComposableArrows.mk₁ α
-  have hA (z : Parity.{max u v}) (i : Fin 2) (X : C) :
+  have hA (z : ParityGroup.{max u v}) (i : Fin 2) (X : C) :
       (A.obj i).map (θ.pow z X) = η.pow z ((A.obj i).obj X) := by
     fin_cases i
     · exact map_pow hF z X

@@ -7,6 +7,7 @@ public import CatLib.HigherCategory.EquivariantHomotopy
 public import CatLib.TwoCategory.Classification.BZTwo
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # Maps of superspaces
 
@@ -42,7 +43,7 @@ noncomputable def superspaceMap {D : Type u} [Category.{v} D] {θ : IdInvolution
     isModHom := ⟨by
       ext n x
       exact CategoryTheory.Functor.ext (fun _ => rfl) fun i j f => by
-        have hp : ∀ (z : Parity.{max u v}) (X : C), F.map (θ.pow z X) = η.pow z (F.obj X) := by
+        have hp : ∀ (z : ParityGroup.{max u v}) (X : C), F.map (θ.pow z X) = η.pow z (F.obj X) := by
           intro z X
           unfold pow
           split <;> simp [h]

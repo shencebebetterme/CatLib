@@ -6,6 +6,7 @@ module
 public import CatLib.TwoCategory.Classification.EquivariantFunctor
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # Families of objects of a superspace
 
@@ -28,7 +29,7 @@ variable {Q V : Type w} [Category.{v} Q] [Category.{v} V] {τ : IdInvolution Q}
   {θ : IdInvolution V}
 
 /-- Equivariant functors carry the powers of one involution to those of the other. -/
-theorem EquivariantFunctor.map_pow (F : EquivariantFunctor τ θ) (z : Parity.{max w v}) (q : Q) :
+theorem EquivariantFunctor.map_pow (F : EquivariantFunctor τ θ) (z : ParityGroup.{max w v}) (q : Q) :
     F.obj.map (τ.pow z q) = θ.pow z (F.obj.obj q) := by
   unfold IdInvolution.pow
   split

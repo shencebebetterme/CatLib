@@ -6,6 +6,7 @@ module
 public import CatLib.TwoCategory.Classification.EquivariantFunctor
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # Positive slices of an equivariant functor
 
@@ -31,15 +32,15 @@ namespace CatLib.HigherCategory.MultifusionClassification
 /-- A sign of the morphisms, which an involution changes and which is positive on identities. -/
 structure Sign {Q : Type w} [Category.{v} Q] (τ : IdInvolution Q) where
   /-- The sign of a morphism. -/
-  sign {x y : Q} (f : x ⟶ y) : Parity.{max w v}
-  sign_pow {x y : Q} (f : x ⟶ y) (z : Parity.{max w v}) : sign (f ≫ τ.pow z y) = sign f * z
+  sign {x y : Q} (f : x ⟶ y) : ParityGroup.{max w v}
+  sign_pow {x y : Q} (f : x ⟶ y) (z : ParityGroup.{max w v}) : sign (f ≫ τ.pow z y) = sign f * z
   sign_id (x : Q) : sign (𝟙 x) = 1
 
 open Classical in
 /-- A free involution has a sign. -/
 theorem nonempty_sign {Q : Type w} [Category.{v} Q] {τ : IdInvolution Q}
     (hτ : ∀ ⦃x y : Q⦄ (f : x ⟶ y), f ≫ τ.app y ≠ f) : Nonempty (Sign τ) := by
-  obtain ⟨ε, hε, hε', h2⟩ : ∃ ε : Parity.{max w v}, ε ≠ 1 ∧ (∀ z, z = 1 ∨ z = ε) ∧ ε * ε = 1 := by
+  obtain ⟨ε, hε, hε', h2⟩ : ∃ ε : ParityGroup.{max w v}, ε ≠ 1 ∧ (∀ z, z = 1 ∨ z = ε) ∧ ε * ε = 1 := by
     refine ⟨ULift.up (Multiplicative.ofAdd 1), fun h => absurd (congrArg ULift.down h) (by decide),
       fun ⟨z⟩ => ?_, ULift.ext (by decide)⟩
     have h : ∀ z : Multiplicative (ZMod 2), z = 1 ∨ z = Multiplicative.ofAdd 1 := by
@@ -64,7 +65,7 @@ theorem nonempty_sign {Q : Type w} [Category.{v} Q] {τ : IdInvolution Q}
     Quotient.exact (s := ⟨r, he⟩) (Quotient.out_eq _)
   have hc' {x y : Q} (f : x ⟶ y) : c (f ≫ τ.app y) = c f :=
     congrArg Quotient.out (Quotient.sound (s := ⟨r, he⟩) (.inr (hr f).symm))
-  let t {x y : Q} (f : x ⟶ y) : Parity.{max w v} := if f = c f then 1 else ε
+  let t {x y : Q} (f : x ⟶ y) : ParityGroup.{max w v} := if f = c f then 1 else ε
   have ht {x y : Q} (f : x ⟶ y) : t (f ≫ τ.app y) = t f * ε := by
     rcases hc f with h | h
     · have h3 : f ≫ τ.app y ≠ c (f ≫ τ.app y) := fun h' => hτ f (h'.trans ((hc' f).trans h.symm))

@@ -9,6 +9,7 @@ public import CatLib.TwoCategory.Classification.Sections.Involutive
 public import Mathlib.CategoryTheory.Elements
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # The category of simplices of a superspace
 
@@ -40,16 +41,16 @@ structure SignedSimplex where
 namespace SignedSimplex
 
 /-- The differences of signs at the vertices. -/
-def differences {n : ℕ} (p : Fin (n + 1) → Parity.{u}) : ComposableArrows ParityCat.{u} n where
+def differences {n : ℕ} (p : Fin (n + 1) → ParityGroup.{u}) : ComposableArrows ParityCat.{u} n where
   obj _ := SingleObj.star _
-  map {i j} _ := (p j * p i : Parity)
-  map_id i := Parity.mul_self (p i)
+  map {i j} _ := (p j * p i : ParityGroup)
+  map_id i := ParityGroup.mul_self (p i)
   map_comp {i j k} _ _ := by
     change p k * p i = (p k * p j) * (p j * p i)
-    rw [mul_assoc, ← mul_assoc (p j), Parity.mul_self, one_mul]
+    rw [mul_assoc, ← mul_assoc (p j), ParityGroup.mul_self, one_mul]
 
 instance : Category.{u} SignedSimplex where
-  Hom m n := (Fin (m.of.len + 1) → Parity.{u}) × (m.of ⟶ n.of)
+  Hom m n := (Fin (m.of.len + 1) → ParityGroup.{u}) × (m.of ⟶ n.of)
   id m := (1, 𝟙 m.of)
   comp f g := (f.1 * g.1 ∘ f.2.toOrderHom, f.2 ≫ g.2)
   id_comp f := Prod.ext (one_mul _) (Category.id_comp f.2)
@@ -62,7 +63,7 @@ def toAction : SignedSimplex ⥤ ActionSimplex BZTwo.{u}.X where
   map f := (differences f.1, f.2)
   map_id n := Prod.ext (CategoryTheory.Functor.ext (fun _ => rfl) fun i j _ => by
     simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
-    exact one_mul (1 : Parity)) rfl
+    exact one_mul (1 : ParityGroup)) rfl
   map_comp f g := Prod.ext (CategoryTheory.Functor.ext (fun _ => rfl) fun i j _ => by
     simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
     exact mul_mul_mul_comm (f.1 j) _ (f.1 i) _) rfl
@@ -76,23 +77,23 @@ variable (X : (ActionSimplex BZTwo.{u}.X)ᵒᵖ ⥤ Type u)
 abbrev Simplices : Type u := (SignedSimplex.toAction.op ⋙ X).Elements
 
 /-- The same sign at all vertices. -/
-def SignedSimplex.constant (n : SignedSimplex) (z : Parity.{u}) : n ⟶ n := (fun _ => z, 𝟙 n.of)
+def SignedSimplex.constant (n : SignedSimplex) (z : ParityGroup.{u}) : n ⟶ n := (fun _ => z, 𝟙 n.of)
 
-theorem SignedSimplex.toAction_constant (n : SignedSimplex) (z : Parity.{u}) :
+theorem SignedSimplex.toAction_constant (n : SignedSimplex) (z : ParityGroup.{u}) :
     toAction.map (n.constant z) = 𝟙 _ :=
   Prod.ext (CategoryTheory.Functor.ext (fun _ => rfl) fun i j _ => by
     simp only [eqToHom_refl, Category.id_comp, Category.comp_id]
-    exact Parity.mul_self z) rfl
+    exact ParityGroup.mul_self z) rfl
 
 /-- The involution of the category of simplices. -/
 noncomputable def simplicesInvolution : IdInvolution (Simplices X) where
-  app x := ⟨(x.1.unop.constant Parity.odd).op,
+  app x := ⟨(x.1.unop.constant CatLib.SuperVectorSpaces.generator).op,
     (ConcreteCategory.congr_hom (congrArg (fun f => X.map f.op)
       (x.1.unop.toAction_constant _)) x.2).trans (X.map_id_apply _ x.2)⟩
   naturality f := Functor.Elements.hom_ext (Quiver.Hom.unop_inj
     (Prod.ext (mul_comm _ f.1.unop.1) ((Category.id_comp _).trans (Category.comp_id _).symm)))
   square _ := Functor.Elements.hom_ext (Quiver.Hom.unop_inj
-    (Prod.ext (funext fun _ => Parity.mul_self _) (Category.comp_id _)))
+    (Prod.ext (funext fun _ => ParityGroup.mul_self _) (Category.comp_id _)))
 
 /-- The categories of simplices, with their involutions. -/
 noncomputable def simplices : ((ActionSimplex BZTwo.{u}.X)ᵒᵖ ⥤ Type u) ⥤ InvolutiveCat.{u} where

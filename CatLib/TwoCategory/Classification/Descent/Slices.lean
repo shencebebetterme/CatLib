@@ -8,6 +8,7 @@ public import CatLib.TwoCategory.Classification.Sections.CentredSections
 public import CatLib.TwoCategory.Classification.Sections.Restriction
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # Families over the slices of a free model
 
@@ -79,14 +80,14 @@ variable {D} (hD : ∀ p, D.map (P.parity.app p) = SuperMultifusion.parityAction
 
 include hD
 
-theorem restrictFamily_map_pow (z : Parity.{u}) (p : P.Obj) :
+theorem restrictFamily_map_pow (z : ParityGroup.{u}) (p : P.Obj) :
     (restrictFamily P D).map (P.parity.pow z p) = 𝟙 _ := by
   unfold IdInvolution.pow
   split
   · exact (restrictFamily P D).map_id p
   · exact restrictFamily_map_parity P D p (hD p)
 
-theorem restrictAlong_inv_pow {p q : P.Obj} (g : p ⟶ q) (z : Parity.{u}) :
+theorem restrictAlong_inv_pow {p q : P.Obj} (g : p ⟶ q) (z : ParityGroup.{u}) :
     (restrictAlong.map (Groupoid.inv (P.fiber.map g))).app (D.obj q).toCentralCat ≫
         (restrictOver (P.fiber.obj p).functor).map (D.map (P.parity.pow z q)).1 =
       (restrictAlong.map (Groupoid.inv (P.fiber.map (g ≫ P.parity.pow z q)))).app

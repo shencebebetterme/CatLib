@@ -8,6 +8,7 @@ public import CatLib.TwoCategory.Classification.WittVertices
 public import CatLib.TwoCategory.WittContextUnits
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-! # The Witt space of braided fusion categories over super vector spaces -/
 
 universe u
@@ -38,7 +39,7 @@ def diagonal : SSet.{u + 1} where
   map_comp _ _ := rfl
 
 /-- Restriction commutes with the action of an element of `ℤ/2`. -/
-theorem reindex_map_pow {m n : ℕ} (f : Fin (m + 1) → Fin (n + 1)) (z : Parity.{u + 1})
+theorem reindex_map_pow {m n : ℕ} (f : Fin (m + 1) → Fin (n + 1)) (z : ParityGroup.{u + 1})
     (X : WittContext.{u, u} k n) :
     (WittContext.reindex f).map ((parityAction n).pow z X) =
       (parityAction m).pow z ((WittContext.reindex f).obj X) := by

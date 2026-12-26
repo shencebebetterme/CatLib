@@ -12,6 +12,7 @@ public import CatLib.HigherCategory.Cofinal.WeakEquivalence
 public import CatLib.TwoCategory.Classification.Spec.FreeModel
 
 @[expose] public section
+open CatLib.SuperVectorSpaces (ParityGroup)
 /-!
 # Functors to groupoids with contractible slices
 
@@ -77,7 +78,7 @@ noncomputable def superspaceMap {C D : Type (max w v)} [Category.{v} C] [SmallCa
   isModHom := ⟨by
     ext n x
     exact CategoryTheory.Functor.ext (fun _ => rfl) fun i j f => by
-      have hp (z : Parity.{max w v}) (X : C) : F.map (θ.pow z X) = η.pow z (F.obj X) := by
+      have hp (z : ParityGroup.{max w v}) (X : C) : F.map (θ.pow z X) = η.pow z (F.obj X) := by
         unfold IdInvolution.pow
         split <;> simp [h]
       exact ((F.map_comp _ _).trans (congrArg (_ ≫ ·) (hp _ _))).trans

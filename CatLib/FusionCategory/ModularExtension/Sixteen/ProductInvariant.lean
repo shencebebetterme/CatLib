@@ -22,13 +22,13 @@ universe u u₁ u₂ u₃
 section Extension
 
 variable {M : Type u} [Category.{0} M] [Preadditive M] [Linear ℂ M] [MonoidalCategory M]
-  [BraidedCategory M] {ι : SVec.1 ⥤ M}
+  [BraidedCategory M] {ι : (SVec ℂ) ⥤ M}
 
 /-- The double braiding of an odd object with the image of the fermion is `-1`, the odd object
 being the first factor. -/
 theorem IsOdd.doubleBraiding_eq_smul {X : M} (h : IsOdd ι X) :
-    (β_ X (ι.obj SVec.fermion)).hom ≫ (β_ (ι.obj SVec.fermion) X).hom =
-      (-1 : ℂ) • 𝟙 (X ⊗ ι.obj SVec.fermion) :=
+    (β_ X (ι.obj (SVec.oddLine ℂ))).hom ≫ (β_ (ι.obj (SVec.oddLine ℂ)) X).hom =
+      (-1 : ℂ) • 𝟙 (X ⊗ ι.obj (SVec.oddLine ℂ)) :=
   doubleBraiding_symm_of_smul ((isOdd_iff_anticentralize X).1 h)
 
 variable [ι.Braided]
@@ -40,7 +40,7 @@ tensor square is `𝟙` or `ψ`. -/
 theorem _root_.CatLib.TensorCategory.IsMinimalExtension.exists_isOdd_finrank_ne_zero
     (hι : IsMinimalExtension ι) :
     ∃ U : M, IsOdd ι U ∧
-      Module.finrank ℂ (𝟙_ M ⟶ U ⊗ U) + Module.finrank ℂ (ι.obj SVec.fermion ⟶ U ⊗ U) ≠ 0 := by
+      Module.finrank ℂ (𝟙_ M ⟶ U ⊗ U) + Module.finrank ℂ (ι.obj (SVec.oddLine ℂ) ⟶ U ⊗ U) ≠ 0 := by
   have := hι.isFusion
   have hsf := hι.simple_fermion
   have h1s : Simple (𝟙_ M) := AdmitsTensor.simple_unit ℂ M
@@ -57,7 +57,7 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.exists_isOdd_finrank_ne_
     rcases hι.nonempty_tensor_self_iso_of_isOdd ho hinv with ⟨⟨e⟩⟩ | ⟨⟨e⟩⟩
     · refine key e.inv (fun h => id_nonzero (𝟙_ M) ?_) (Nat.add_eq_zero_iff.1 h0).1
       rw [← e.inv_hom_id, h, zero_comp]
-    · refine key e.inv (fun h => id_nonzero (ι.obj SVec.fermion) ?_) (Nat.add_eq_zero_iff.1 h0).2
+    · refine key e.inv (fun h => id_nonzero (ι.obj (SVec.oddLine ℂ)) ?_) (Nat.add_eq_zero_iff.1 h0).2
       rw [← e.inv_hom_id, h, zero_comp]
 
 end Extension
@@ -73,9 +73,9 @@ theorem _root_.CatLib.TensorCategory.IsDiagonalCondensation.isInvariant_mul
     [BraidedCategory K]
     {Z : Type u₃} [Category.{0} Z] [Preadditive Z] [Linear ℂ Z] [MonoidalCategory Z]
     [BraidedCategory Z]
-    {ι : SVec.1 ⥤ M} [ι.Braided] {ι' : SVec.1 ⥤ K} [ι'.Braided] {j : SVec.1 ⥤ Z} [j.Braided]
+    {ι : (SVec ℂ) ⥤ M} [ι.Braided] {ι' : (SVec ℂ) ⥤ K} [ι'.Braided] {j : (SVec ℂ) ⥤ Z} [j.Braided]
     (hι₁ : IsMinimalExtension ι) (hι₂ : IsMinimalExtension ι') (hj : IsMinimalExtension j)
-    (hd : IsDiagonalCondensation ι ι' j SVec.fermion) {ξ₁ ξ₂ : ℂ} (h₁ : IsInvariant ι ξ₁)
+    (hd : IsDiagonalCondensation ι ι' j (SVec.oddLine ℂ)) {ξ₁ ξ₂ : ℂ} (h₁ : IsInvariant ι ξ₁)
     (h₂ : IsInvariant ι' ξ₂) : IsInvariant j (ξ₁ * ξ₂) := by
   have := hι₁.isFusion
   have := hι₂.isFusion
@@ -88,12 +88,12 @@ theorem _root_.CatLib.TensorCategory.IsDiagonalCondensation.isInvariant_mul
   obtain ⟨ξ₃, h₃⟩ := hj.exists_isInvariant
   -- the isomorphisms that identify the sources of the morphism spaces
   obtain ⟨e₁⟩ := nonempty_map_fermion_tensor_iso_unit ι
-  let u₁ : ι.obj (𝟙_ SVec.1) ≅ 𝟙_ M := (Functor.Monoidal.εIso ι).symm
-  let u₃ : j.obj (𝟙_ SVec.1) ≅ 𝟙_ Z := (Functor.Monoidal.εIso j).symm
-  let v₁ : ι.obj (𝟙_ SVec.1) ⊗ ι.obj SVec.fermion ≅ ι.obj SVec.fermion :=
+  let u₁ : ι.obj (𝟙_ (SVec ℂ)) ≅ 𝟙_ M := (Functor.Monoidal.εIso ι).symm
+  let u₃ : j.obj (𝟙_ (SVec ℂ)) ≅ 𝟙_ Z := (Functor.Monoidal.εIso j).symm
+  let v₁ : ι.obj (𝟙_ (SVec ℂ)) ⊗ ι.obj (SVec.oddLine ℂ) ≅ ι.obj (SVec.oddLine ℂ) :=
     whiskerRightIso u₁ _ ≪≫ λ_ _
-  obtain ⟨ht1, hr1⟩ := hf (𝟙_ SVec.1)
-  obtain ⟨htf, hrf⟩ := hf SVec.fermion
+  obtain ⟨ht1, hr1⟩ := hf (𝟙_ (SVec ℂ))
+  obtain ⟨htf, hrf⟩ := hf (SVec.oddLine ℂ)
   rw [selfBraidingTrace_congr ℂ u₃ (Iso.refl U₃), selfBraidingTrace_congr ℂ u₁ (Iso.refl U₁),
     selfBraidingTrace_congr ℂ v₁ (Iso.refl U₁)] at ht1
   rw [selfBraidingTrace_congr ℂ e₁ (Iso.refl U₁)] at htf
@@ -107,21 +107,21 @@ theorem _root_.CatLib.TensorCategory.IsDiagonalCondensation.isInvariant_mul
   have k₃ := hj.selfBraidingTrace_add_eq_mul_sqrt h₃
     ((isOdd_iff_anticentralize U₃).2 (doubleBraiding_symm_of_smul ho₃))
   have hmul : Module.finrank ℂ (𝟙_ Z ⟶ U₃ ⊗ U₃) +
-      Module.finrank ℂ (j.obj SVec.fermion ⟶ U₃ ⊗ U₃) =
+      Module.finrank ℂ (j.obj (SVec.oddLine ℂ) ⟶ U₃ ⊗ U₃) =
       (Module.finrank ℂ (𝟙_ M ⟶ U₁ ⊗ U₁) +
-        Module.finrank ℂ (ι.obj SVec.fermion ⟶ U₁ ⊗ U₁)) *
+        Module.finrank ℂ (ι.obj (SVec.oddLine ℂ) ⟶ U₁ ⊗ U₁)) *
       (Module.finrank ℂ (𝟙_ K ⟶ U₂ ⊗ U₂) +
-        Module.finrank ℂ (ι'.obj SVec.fermion ⟶ U₂ ⊗ U₂)) := by
+        Module.finrank ℂ (ι'.obj (SVec.oddLine ℂ) ⟶ U₂ ⊗ U₂)) := by
     rw [hr1, hrf]
     ring
   have hξ : ξ₃ = ξ₁ * ξ₂ := by
     rw [ht1, htf, hmul, Nat.cast_mul, Real.sqrt_mul (Nat.cast_nonneg _), Complex.ofReal_mul] at k₃
     have hs₁ : ((Real.sqrt ((Module.finrank ℂ (𝟙_ M ⟶ U₁ ⊗ U₁) +
-        Module.finrank ℂ (ι.obj SVec.fermion ⟶ U₁ ⊗ U₁) : ℕ) : ℝ) : ℝ) : ℂ) ≠ 0 := by
+        Module.finrank ℂ (ι.obj (SVec.oddLine ℂ) ⟶ U₁ ⊗ U₁) : ℕ) : ℝ) : ℝ) : ℂ) ≠ 0 := by
       rw [Ne, Complex.ofReal_eq_zero]
       exact (Real.sqrt_pos.2 (Nat.cast_pos.2 (Nat.pos_of_ne_zero hn₁))).ne'
     have hs₂ : ((Real.sqrt ((Module.finrank ℂ (𝟙_ K ⟶ U₂ ⊗ U₂) +
-        Module.finrank ℂ (ι'.obj SVec.fermion ⟶ U₂ ⊗ U₂) : ℕ) : ℝ) : ℝ) : ℂ) ≠ 0 := by
+        Module.finrank ℂ (ι'.obj (SVec.oddLine ℂ) ⟶ U₂ ⊗ U₂) : ℕ) : ℝ) : ℝ) : ℂ) ≠ 0 := by
       rw [Ne, Complex.ofReal_eq_zero]
       exact (Real.sqrt_pos.2 (Nat.cast_pos.2 (Nat.pos_of_ne_zero hn₂))).ne'
     refine mul_right_cancel₀ (mul_ne_zero hs₁ hs₂) ?_

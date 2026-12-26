@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.SuperWitt.MinimalExtension
 public import CatLib.FusionCategory.Unitarity.PseudoUnitary
-import CatLib.FusionCategory.SuperWitt.SlightlyDegenerate
+import CatLib.TensorCategory.SlightlyDegenerate
 import CatLib.FusionCategory.SuperWitt.MinimalExtension
 import CatLib.QuantumTopology.Ribbon
 import CatLib.QuantumTopology.Unitary
@@ -17,7 +17,6 @@ import CatLib.FusionCategory.ModularExtension.OddAmbient.Scalars
 import CatLib.FusionCategory.ModularExtension.OddAmbientOfCentre
 import CatLib.FusionCategory.ModularExtension.Comparison
 import CatLib.FusionCategory.Unitarity.Linear.Comparison
-import CatLib.Models.GradedVec.Scalar.SVecBridge
 
 /-! # Unitary minimal extensions
 
@@ -50,7 +49,7 @@ theorem SuperCenter.exists_unitaryMinimalExtension {C : Type u} [Category.{v} C]
   obtain ⟨r,hr⟩ := pseudoUnitary_iff_positiveRibbon.mp (Unitary.pseudoUnitary C)
   have h : CatLib.TensorCategory.IsSuperModular C r.θ := by
     refine ⟨⟨AdmitsFusion.ofExisting ℂ C, r.isRibbonTwist⟩, ?_,
-      ((slightlyDegenerate_iff (C := C)).mpr ⟨s⟩).trans CatLib.TensorCategory.VecG.isBraidedEquivalent_sVec⟩
+      (slightlyDegenerate_iff (C := C) (k := ℂ)).mp ⟨s⟩⟩
     intro X hX
     obtain ⟨t,pos,e⟩ := ((positive_iff r).mpr hr).2 (CatLib.SimpleClass.of X)
     refine ⟨t,pos,?_⟩
