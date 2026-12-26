@@ -158,6 +158,16 @@ instance leftModuleAction : MonoidalLeftAction C (RightModules A) where
     apply Monad.Algebra.Hom.ext
     simp [tensorHom, tensorModuleAssoc, tensorModuleUnit]
 
+open MonoidalLeftAction
+
+theorem actionHomLeft_f {X Y : C} (f : X ⟶ Y) (M : RightModules A) :
+    (f ⊵ₗ M).f = f ▷ M.A :=
+  tensorHom_id _ _
+
+theorem actionHomRight_f (X : C) {M N : RightModules A} (g : M ⟶ N) :
+    (X ⊴ₗ g).f = X ◁ g.f :=
+  id_tensorHom _ _
+
 end RightModules
 
 end CatLib

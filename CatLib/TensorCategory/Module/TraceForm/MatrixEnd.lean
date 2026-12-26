@@ -36,8 +36,8 @@ def proj : W ⟶ H :=
 theorem uncurry {X : C} (f : X ⟶ H) :
     (tensorRightHomEquiv X J D J).symm (f ≫ inc a) = (a.homEquiv f).f := by
   rw [tensorRightHomEquiv_symm_naturality,inc,Equiv.symm_apply_apply,a.homEquiv_eq]
-  change f ▷ (J) ≫ a.eval.f = (f ⊗ₘ 𝟙 (J)) ≫ a.eval.f
-  rw [tensorHom_id]
+  change _ = (f ⊵ₗ M).f ≫ a.eval.f
+  rw [RightModules.actionHomLeft_f]
 
 theorem projected {X : C} (f : X ⟶ W) :
     a.homEquiv (f ≫ proj h a) = averageHom h (tensorModule A X M) M
@@ -48,8 +48,7 @@ theorem projected {X : C} (f : X ⟶ W) :
     rw [comp_actionHomLeft,Category.assoc]
   rw [nat,proj,Equiv.apply_symm_apply]
   erw [← averageHom_pre h (K := M) (f ⊵ₗ M)]
-  have w : (f ⊵ₗ M).f = f ▷ (J) := tensorHom_id _ _
-  erw [w,applyMatrix,← tensorRightHomEquiv_symm_naturality,Category.comp_id]
+  erw [RightModules.actionHomLeft_f, applyMatrix,← tensorRightHomEquiv_symm_naturality,Category.comp_id]
   rfl
 
 @[reassoc (attr := simp)] theorem split : inc a ≫ proj h a = 𝟙 H := by

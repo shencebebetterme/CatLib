@@ -56,31 +56,31 @@ theorem isSeparableAlgebra_unmopAlgebra {R : Mon Aᴹᵒᵖ} (h : IsSeparableAlg
 
 /-- A right module in the monoidal opposite as a left module. -/
 @[reducible]
-def leftModOfRightModMop (R : Mon Aᴹᵒᵖ) (N : RightMod R.X) : Mod A (unmopAlgebra R).X :=
-  letI : ModObj (unmopAlgebra R).X (unmop N.X) :=
-    { smul := N.act.unmop
-      one_smul := congrArg Quiver.Hom.unmop N.act_one
-      mul_smul := congrArg Quiver.Hom.unmop N.act_mul }
-  ⟨unmop N.X⟩
+def leftModOfRightModMop (R : Mon Aᴹᵒᵖ) (N : RightModules R.X) : Mod A (unmopAlgebra R).X :=
+  letI : ModObj (unmopAlgebra R).X (unmop N.A) :=
+    { smul := N.a.unmop
+      one_smul := congrArg Quiver.Hom.unmop N.action.unit
+      mul_smul := congrArg Quiver.Hom.unmop N.action.assoc }
+  ⟨unmop N.A⟩
 
 /-- Right modules in the monoidal opposite as left modules. -/
-def rightModMopToLeftMod (R : Mon Aᴹᵒᵖ) : RightMod R.X ⥤ Mod A (unmopAlgebra R).X where
+def rightModMopToLeftMod (R : Mon Aᴹᵒᵖ) : RightModules R.X ⥤ Mod A (unmopAlgebra R).X where
   obj N := leftModOfRightModMop R N
-  map f := Mod.Hom.mk' f.1.unmop (congrArg Quiver.Hom.unmop f.2)
+  map f := Mod.Hom.mk' f.f.unmop (congrArg Quiver.Hom.unmop f.h.symm)
   map_id _ := Mod.hom_ext _ _ rfl
   map_comp _ _ := Mod.hom_ext _ _ rfl
 
 /-- Right modules in the monoidal opposite are the left modules. -/
 theorem rightModMopToLeftMod_isEquivalence (R : Mon Aᴹᵒᵖ) :
     (rightModMopToLeftMod R).IsEquivalence where
-  faithful := ⟨fun h => RightMod.hom_ext (Quiver.Hom.unmop_inj (congrArg Mod.Hom.hom h))⟩
-  full := ⟨fun g => ⟨⟨g.hom.mop, Quiver.Hom.unmop_inj g.isModHom.smul_hom⟩,
+  faithful := ⟨fun h => Monad.Algebra.Hom.ext (Quiver.Hom.unmop_inj (congrArg Mod.Hom.hom h))⟩
+  full := ⟨fun g => ⟨⟨g.hom.mop, (Quiver.Hom.unmop_inj g.isModHom.smul_hom).symm⟩,
     Mod.hom_ext _ _ rfl⟩⟩
   essSurj := ⟨fun Y =>
-    ⟨{ X := mop Y.X
+    ⟨RightModules.ofAction (X := mop Y.X) {
        act := (ModObj.smul (M := (unmopAlgebra R).X) (X := Y.X)).mop
-       act_one := Quiver.Hom.unmop_inj (ModObj.one_smul_self (unmopAlgebra R).X Y.X)
-       act_mul := Quiver.Hom.unmop_inj (ModObj.mul_smul_self (unmopAlgebra R).X Y.X) },
+       unit := Quiver.Hom.unmop_inj (ModObj.one_smul_self (unmopAlgebra R).X Y.X)
+       assoc := Quiver.Hom.unmop_inj (ModObj.mul_smul_self (unmopAlgebra R).X Y.X) },
       ⟨Iso.refl _⟩⟩⟩
 
 attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
@@ -89,35 +89,39 @@ attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
 @[instance_reducible]
 def rightModMopToLeftModLeftLinear (R : Mon Aᴹᵒᵖ) :
     (rightModMopToLeftMod R).LeftLinear Aᴹᵒᵖ where
-  μₗ c N := Mod.Hom.mk' (𝟙 (unmop N.X ⊗ unmop c)) (by
+  μₗ c N := Mod.Hom.mk' (𝟙 (unmop N.A ⊗ unmop c)) (by
     change _ ≫ 𝟙 _ = _ ◁ 𝟙 _ ≫ _
     erw [Category.comp_id, whiskerLeft_id, Category.id_comp]
     rfl)
-  δₗ c N := Mod.Hom.mk' (𝟙 (unmop N.X ⊗ unmop c)) (by
+  δₗ c N := Mod.Hom.mk' (𝟙 (unmop N.A ⊗ unmop c)) (by
     change _ ≫ 𝟙 _ = _ ◁ 𝟙 _ ≫ _
     erw [Category.comp_id, whiskerLeft_id, Category.id_comp]
     rfl)
   μₗ_naturality_left {c c'} f N := Mod.hom_ext _ _
-    ((Category.comp_id _).trans (Category.id_comp _).symm)
+    ((Category.comp_id _).trans ((congrArg Quiver.Hom.unmop
+      (RightModules.actionHomLeft_f R.X f N)).symm.trans (Category.id_comp _).symm))
   μₗ_naturality_right c _ _ f := Mod.hom_ext _ _
-    ((Category.comp_id _).trans (Category.id_comp _).symm)
+    ((Category.comp_id _).trans ((congrArg Quiver.Hom.unmop
+      (RightModules.actionHomRight_f R.X c f)).symm.trans (Category.id_comp _).symm))
   μₗ_associativity c c' N := Mod.hom_ext _ _ (by
-    change 𝟙 _ ≫ (α_ (unmop N.X) (unmop c') (unmop c)).inv =
-      (α_ (unmop N.X) (unmop c') (unmop c)).inv ≫ 𝟙 (unmop N.X ⊗ unmop c') ▷ unmop c ≫ 𝟙 _
+    change 𝟙 _ ≫ (α_ (unmop N.A) (unmop c') (unmop c)).inv =
+      (α_ (unmop N.A) (unmop c') (unmop c)).inv ≫ 𝟙 (unmop N.A ⊗ unmop c') ▷ unmop c ≫ 𝟙 _
     rw [id_whiskerRight, Category.id_comp, Category.comp_id, Category.comp_id])
   μₗ_unitality N := Mod.hom_ext _ _ (by
-    change (ρ_ (unmop N.X)).hom = 𝟙 _ ≫ (ρ_ (unmop N.X)).hom
+    change (ρ_ (unmop N.A)).hom = 𝟙 _ ≫ (ρ_ (unmop N.A)).hom
     rw [Category.id_comp])
   δₗ_naturality_left {c c'} f N := Mod.hom_ext _ _
-    ((Category.comp_id _).trans (Category.id_comp _).symm)
+    ((Category.comp_id _).trans ((congrArg Quiver.Hom.unmop
+      (RightModules.actionHomLeft_f R.X f N)).trans (Category.id_comp _).symm))
   δₗ_naturality_right c _ _ f := Mod.hom_ext _ _
-    ((Category.comp_id _).trans (Category.id_comp _).symm)
+    ((Category.comp_id _).trans ((congrArg Quiver.Hom.unmop
+      (RightModules.actionHomRight_f R.X c f)).trans (Category.id_comp _).symm))
   δₗ_associativity c c' N := Mod.hom_ext _ _ (by
-    change 𝟙 _ ≫ (α_ (unmop N.X) (unmop c') (unmop c)).inv =
-      (α_ (unmop N.X) (unmop c') (unmop c)).inv ≫ 𝟙 _ ≫ 𝟙 (unmop N.X ⊗ unmop c') ▷ unmop c
+    change 𝟙 _ ≫ (α_ (unmop N.A) (unmop c') (unmop c)).inv =
+      (α_ (unmop N.A) (unmop c') (unmop c)).inv ≫ 𝟙 _ ≫ 𝟙 (unmop N.A ⊗ unmop c') ▷ unmop c
     rw [id_whiskerRight, Category.id_comp, Category.comp_id, Category.comp_id])
   δₗ_unitality_inv N := Mod.hom_ext _ _ (by
-    change (ρ_ (unmop N.X)).inv = (ρ_ (unmop N.X)).inv ≫ 𝟙 _
+    change (ρ_ (unmop N.A)).inv = (ρ_ (unmop N.A)).inv ≫ 𝟙 _
     rw [Category.comp_id])
   μₗ_comp_δₗ c N := Mod.hom_ext _ _ (Category.comp_id _)
   δₗ_comp_μₗ c N := Mod.hom_ext _ _ (Category.comp_id _)
@@ -154,11 +158,11 @@ theorem exists_isSeparableAlgebra_leftMod_equivalence [AdmitsFiniteAbelian k M] 
   refine ⟨unmopAlgebra R, isSeparableAlgebra_unmopAlgebra hR, F ⋙ rightModMopToLeftMod R,
     rightLinearOfMop _, ⟨fun {X Y f g} => ?_⟩, fun {X Y} f r => ?_, inferInstance⟩
   · refine Mod.hom_ext _ _ ?_
-    change (F.map (f + g)).1.unmop = (F.map f).1.unmop + (F.map g).1.unmop
+    change (F.map (f + g)).f.unmop = (F.map f).f.unmop + (F.map g).f.unmop
     rw [hadd.map_add]
     exact (unmopFunctor A).map_add
   · refine Mod.hom_ext _ _ ?_
-    change (F.map (r • f)).1.unmop = r • (F.map f).1.unmop
+    change (F.map (r • f)).f.unmop = r • (F.map f).f.unmop
     rw [hlin.map_smul]
     exact (unmopFunctor A).map_smul (R := k) _ _
 

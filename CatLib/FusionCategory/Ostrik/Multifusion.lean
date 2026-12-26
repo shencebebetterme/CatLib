@@ -140,7 +140,7 @@ to the category of right modules of a separable algebra. -/
 theorem exists_isSeparableAlgebra_rightMod_equivalence_of_isMultifusion [MonoidalLinear k C]
     [AdmitsFiniteAbelian k M] [HasSimpleBiproducts M] :
     ∃ A : Mon C, IsSeparableAlgebra A.X ∧
-      ∃ (F : M ⥤ CatLib.TensorCategory.RightMod A.X) (_ : F.LeftLinear C) (_ : F.Additive),
+      ∃ (F : M ⥤ CatLib.RightModules A.X) (_ : F.LeftLinear C) (_ : F.Additive),
         F.Linear k ∧ F.IsEquivalence := by
   obtain ⟨m, hgen⟩ := exists_generator_of_isFiniteAbelian k (C := C) (M := M)
   have ih : ∀ n : M, InternalHom C m n := fun n => (nonempty_internalHom k m n).some

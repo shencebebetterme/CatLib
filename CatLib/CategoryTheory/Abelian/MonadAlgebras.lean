@@ -6,7 +6,7 @@ Created: 2026-12-09 22:19:09 +08:00
 module
 
 public import CatLib.CategoryTheory.Abelian.ConservativeFunctor
-public import Mathlib.Algebra.Group.TransferInstance
+public import Mathlib.CategoryTheory.Preadditive.EilenbergMoore
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.CategoryTheory.Monad.Limits
 public import Mathlib.CategoryTheory.Limits.Preserves.Creates.Finite
@@ -40,16 +40,13 @@ def homSubgroup (P Q : T.Algebra) : AddSubgroup (P.A ⟶ Q.A) where
     rw [Functor.map_neg, Preadditive.neg_comp, Preadditive.comp_neg, hf]
 
 /-- The underlying map identifies algebra maps with the intertwining subgroup. -/
-def homEquiv (P Q : T.Algebra) : (P ⟶ Q) ≃ homSubgroup T P Q where
+def homEquiv (P Q : T.Algebra) : (P ⟶ Q) ≃+ homSubgroup T P Q where
   toFun f := ⟨f.f, f.h⟩
   invFun f := ⟨f.1, f.2⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_add' _ _ := rfl
 
-instance : Preadditive T.Algebra where
-  homGroup P Q := (homEquiv T P Q).addCommGroup
-  add_comp _ _ _ f g h := Monad.Algebra.Hom.ext (Preadditive.add_comp _ _ _ f.f g.f h.f)
-  comp_add _ _ _ f g h := Monad.Algebra.Hom.ext (Preadditive.comp_add _ _ _ f.f g.f h.f)
-
-instance : T.forget.Additive where map_add := by intros; rfl
 end
 
 variable [Abelian C] [(T : C ⥤ C).Additive] [PreservesFiniteColimits (T : C ⥤ C)]
