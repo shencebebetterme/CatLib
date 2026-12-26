@@ -5,11 +5,11 @@ Created: 2026-12-11 12:38:35 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Finiteness.BraidedRank
+public import CatLib.FusionCategory.Finiteness.CrossedRank
 public import CatLib.FusionCategory.Finiteness.RankSubspaces
 public import CatLib.FusionCategory.Finiteness.SmallRank
 
-/-! # Rank finiteness of complex braided, ribbon and modular categories -/
+/-! # Rank finiteness of braided, crossed braided, ribbon and modular categories -/
 
 open CatLib CatLib.FusionCenter
 
@@ -24,6 +24,18 @@ open CatLib CatLib.FusionCenter
 #check finite_braided_family_of_rank_le
 #check finite_braided_quotient_of_rank_le
 #check BraidedRankModel.finite
+#check BraidedRankModel.finite_over
+#check BraidedRankModel.exists_bound
+#check finite_braided_family_of_rank_le_over
+#check finite_ribbon_family_of_rank_le_over
+
+-- A fixed finite symmetry group. No faithfulness assumption on the grading.
+#check EquivariantObject.rank_le
+#check Gauging.Marked.finite_family_of_rank_le
+#check Gauging.Crossed.finite_family_of_rank_le
+#check Gauging.Crossed.finite_classes_of_rank_le
+#check Gauging.Crossed.exists_bound
+
 #check finite_ribbon_family_of_rank_le
 #check finite_ribbon_quotient_of_rank_le
 
@@ -52,6 +64,9 @@ open CatLib CatLib.FusionCenter
 #check weaklyIntegral_globalFPDim_le_of_rank_le
 #check finite_weaklyIntegral_dimensions_of_rank_le
 #check finite_weaklyIntegral_tensor_family
+#check finite_weaklyIntegral_tensor_family_over
+#check finite_weaklyIntegral_quotient_over
+#check exists_bound_weaklyIntegral
 #check finite_weaklyIntegral_ribbon_family
 #check finite_weaklyIntegral_ribbon_quotient
 

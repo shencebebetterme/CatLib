@@ -7,6 +7,8 @@ module
 
 public import CatLib.FusionCategory.Finiteness.NumberFieldRecoupling
 public import CatLib.FusionCategory.GoodReduction.Existence
+public import CatLib.FusionCategory.Resize
+public import CatLib.FusionCategory.Grothendieck.EquivalentTables
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-! # Number-field forms and complex realizations (EGNO 9.1.8)
@@ -76,7 +78,7 @@ theorem FusionCategory.exists_numberField_form (k : Type) [Field k] [IsAlgClosed
 /-- The numbered table can be realized over any algebraically closed
 field of characteristic zero. Only the number field of definition needs
 to embed in that field. -/
-theorem FusionCategory.exists_field_categoryTable (k L : Type)
+private theorem exists_field_categoryTable_small (k L : Type)
     [Field k] [IsAlgClosed k] [CharZero k] [Field L] [IsAlgClosed L] [CharZero L]
     {C : Type*} [Category.{0} C] [FusionCategory k C]
     {n : ℕ} (e : Fin n ≃ SimpleClass C) :
@@ -90,9 +92,24 @@ theorem FusionCategory.exists_field_categoryTable (k L : Type)
   exact ⟨B.Space, inferInstance, B.fusion, B.data.numbering (Equiv.refl _),
     Q.table_eq_of_rigidForm B (Equiv.refl _)⟩
 
+/-- The numbered table can be realized over any algebraically closed
+field of characteristic zero. Only the number field of definition needs
+to embed in that field. -/
+theorem FusionCategory.exists_field_categoryTable (k L : Type)
+    [Field k] [IsAlgClosed k] [CharZero k] [Field L] [IsAlgClosed L] [CharZero L]
+    {C : Type*} [Category* C] [FusionCategory k C]
+    {n : ℕ} (e : Fin n ≃ SimpleClass C) :
+    ∃ (D : Type 1) (_ : Category.{0} D) (_ : FusionCategory L D)
+      (f : Fin n ≃ SimpleClass D), categoryTable k e = categoryTable L f := by
+  obtain ⟨M,c,f,E,lin,⟨mon⟩⟩ := FusionCategory.exists_standard_model k C
+  let := Functor.additive_of_preserves_binary_products E.functor
+  obtain ⟨D,c',f',d,h⟩ := exists_field_categoryTable_small k L
+    (e.trans (SimpleClass.equivOfEquivalence E))
+  exact ⟨D,c',f',d,(categoryTable_of_equivalence E e).symm.trans h⟩
+
 /-- Complex realization with equality of the original numbered fusion table. -/
 theorem FusionCategory.exists_complex_categoryTable (k : Type)
-    [Field k] [IsAlgClosed k] [CharZero k] {C : Type*} [Category.{0} C] [FusionCategory k C]
+    [Field k] [IsAlgClosed k] [CharZero k] {C : Type*} [Category* C] [FusionCategory k C]
     {n : ℕ} (e : Fin n ≃ SimpleClass C) :
     ∃ (D : Type 1) (_ : Category.{0} D) (_ : FusionCategory ℂ D)
       (f : Fin n ≃ SimpleClass D), categoryTable k e = categoryTable ℂ f :=

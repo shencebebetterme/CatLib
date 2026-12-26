@@ -25,11 +25,11 @@ open CategoryTheory
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 variable (k : Type) [Field k] [IsAlgClosed k] [CharZero k]
-    {C : Type*} [Category.{0} C] [FusionCategory k C]
+    {C : Type*} [Category* C] [FusionCategory k C]
 
 /-- Simultaneous transfer of the multiplicities, FP dimensions and
 pointedness of a fusion category to a complex model. -/
-theorem FusionCategory.exists_complex_simpleClasses (C : Type*) [Category.{0} C]
+theorem FusionCategory.exists_complex_simpleClasses (C : Type*) [Category* C]
     [FusionCategory k C] :
     ∃ (D : Type 1) (_ : Category.{0} D) (_ : FusionCategory ℂ D)
       (e : SimpleClass C ≃ SimpleClass D),
@@ -88,7 +88,8 @@ end FusionGrading
 
 /-- EGNO 9.14.5. The cocycle and the tensor equivalence are both defined
 over the given field. -/
-theorem PointedFusionCategory.primePresentation_of_charZero {p : ℕ} (hp : p.Prime)
+theorem PointedFusionCategory.primePresentation_of_charZero {C : Type*} [Category.{0} C]
+    [FusionCategory k C] {p : ℕ} (hp : p.Prime)
     (dim : fusionGlobalFPDim (C := C) k = (p : ℝ)) :
     ∃ (ω : Multiplicative (ZMod p) → Multiplicative (ZMod p) → Multiplicative (ZMod p) → kˣ)
       (hω : IsAssociatorCocycle ω) (E : TwistedGradedVec ω hω ≌ C),

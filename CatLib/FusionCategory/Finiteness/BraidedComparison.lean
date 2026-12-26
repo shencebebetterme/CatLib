@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Finiteness.CommonBraidedForm
 public import CatLib.FusionCategory.NondegenerateImage
 public import CatLib.FusionCategory.DrinfeldDimension
+public import CatLib.FusionCategory.Grothendieck.TableDimension
 
 /-! # Braided invariants over a common field of definition
 
@@ -94,6 +95,24 @@ theorem drinfeld_int (i : SimpleClass C) (n : ℤ) :
   (r.left.drinfeld_int (r.leftIso i) n).trans (r.right.drinfeld_int (r.rightIso i) n).symm
 
 variable [IsAlgClosed k] [IsAlgClosed l]
+
+omit [IsAlgClosed k] [IsAlgClosed l] in
+theorem table {n : ℕ} (e : Fin n ≃ SimpleClass C) :
+    categoryTable k e = categoryTable l (e.trans r.labels) :=
+  funext fun i => funext fun j => funext fun t => r.multiplicity (e i) (e j) (e t)
+
+theorem globalFPDim : fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) l := by
+  let := SimpleClass.fintype k C
+  let e := (Fintype.equivFin (SimpleClass C)).symm
+  rw [← categoryTable_globalFPDim k e, r.table, categoryTable_globalFPDim]
+
+theorem fpDim (i : SimpleClass C) :
+    fusionFPDim k i.rep = fusionFPDim l (r.labels i).rep := by
+  let := SimpleClass.fintype k C
+  let e := (Fintype.equivFin (SimpleClass C)).symm
+  obtain ⟨j,rfl⟩ := e.surjective i
+  rw [← categoryTable_fpDim k e, r.table, categoryTable_fpDim]
+  rfl
 
 theorem unit : r.labels (fusionUnitClass k) = fusionUnitClass l := by
   let i := fusionUnitClass (C := C) k

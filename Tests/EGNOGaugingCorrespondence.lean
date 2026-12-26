@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 15:24:36 +08:00
 -/
 import CatLib.TensorCategory.Crossed.GaugingCorrespondence
+import CatLib.TensorCategory.Crossed.EquivalenceOperations
 
 /-! EGNO 8.24.3 at the level of equivalence classes. -/
 
@@ -24,6 +25,7 @@ example (Y : Marked.{v,w} k G) :
   isReduction_deequivariantize Y
 
 #check correspondence
+#print axioms Crossed.mk_eq_iff
 #print axioms CatLib.GaloisAlgebra.isTwistedLocal_map
 #print axioms CatLib.GaloisAlgebra.crossing_map
 #print axioms CatLib.GaloisAlgebra.crossed_equivalence_of_baseChange

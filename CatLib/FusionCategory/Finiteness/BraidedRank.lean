@@ -119,19 +119,19 @@ theorem finite_ribbon_family_of_rank_le (hr : ∀ i, Nat.card (SimpleClass (C i)
 
 end Rank
 
-/-- All complex braided fusion categories of rank n, in fixed universes. -/
-structure BraidedRankModel (n : ℕ) where
+/-- All braided fusion categories of rank n, in fixed universes. -/
+structure BraidedRankModel (n : ℕ) (k : Type := ℂ) [Field k] where
   carrier : Type u
   [category : Category.{v} carrier]
-  [braided : BraidedFusionCategory ℂ carrier]
+  [braided : BraidedFusionCategory k carrier]
   rank : Nat.card (SimpleClass carrier) = n
 
 attribute [instance] BraidedRankModel.category BraidedRankModel.braided
 
 namespace BraidedRankModel
 
-def braidedSetoid (n : ℕ) : Setoid (BraidedRankModel.{u,v} n) :=
-  LinearBraidedEquivalence.familySetoid ℂ (fun X => X.carrier)
+def braidedSetoid (n : ℕ) (k : Type := ℂ) [Field k] : Setoid (BraidedRankModel.{u,v} n k) :=
+  LinearBraidedEquivalence.familySetoid k (fun X => X.carrier)
 
 /-- **Braided rank finiteness.** The set of all equivalence classes at
 a prescribed rank is finite. -/

@@ -7,7 +7,6 @@ module
 
 public import CatLib.FusionCategory.Finiteness.BraidedComparison
 public import CatLib.FusionCategory.Dimension.TwoPrimeInvertible
-public import CatLib.FusionCategory.Grothendieck.TableDimension
 
 /-! # Braided Burnside arguments over arbitrary fields of characteristic zero
 
@@ -32,24 +31,6 @@ variable {k l : Type} [Field k] [Field l] [IsAlgClosed k] [IsAlgClosed l]
 namespace CommonBraidedForm
 variable (r : CommonBraidedForm k l C D)
 include r
-
-omit [IsAlgClosed k] [IsAlgClosed l] in
-theorem table {n : ℕ} (e : Fin n ≃ SimpleClass C) :
-    categoryTable k e = categoryTable l (e.trans r.labels) :=
-  funext fun i => funext fun j => funext fun t => r.multiplicity (e i) (e j) (e t)
-
-theorem globalFPDim : fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) l := by
-  let := SimpleClass.fintype k C
-  let e := (Fintype.equivFin (SimpleClass C)).symm
-  rw [← categoryTable_globalFPDim k e, r.table, categoryTable_globalFPDim]
-
-theorem fpDim (i : SimpleClass C) :
-    fusionFPDim k i.rep = fusionFPDim l (r.labels i).rep := by
-  let := SimpleClass.fintype k C
-  let e := (Fintype.equivFin (SimpleClass C)).symm
-  obtain ⟨j,rfl⟩ := e.surjective i
-  rw [← categoryTable_fpDim k e, r.table, categoryTable_fpDim]
-  rfl
 
 theorem integral (h : IsIntegralFusion (C := C) k) : IsIntegralFusion (C := D) l := by
   let := SimpleClass.fintype l D

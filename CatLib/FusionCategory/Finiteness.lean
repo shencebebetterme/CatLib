@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Deformation.ModuleAction
 public import CatLib.FusionCategory.Deformation.MultifusionAssociatorRigidity
-public import CatLib.FusionCategory.Finiteness.BraidedRank
+public import CatLib.FusionCategory.Finiteness.CrossedRank
 public import CatLib.FusionCategory.Finiteness.DiagonalBlocks
 public import CatLib.FusionCategory.Finiteness.FixedRankModules
 public import CatLib.FusionCategory.Finiteness.HopfNumberField

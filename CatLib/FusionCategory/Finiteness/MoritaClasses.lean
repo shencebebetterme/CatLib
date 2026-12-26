@@ -6,6 +6,7 @@ Created: 2026-12-15 12:56:14 +08:00
 module
 
 public import CatLib.FusionCategory.Finiteness.ModuleRestriction
+public import CatLib.FusionCategory.Finiteness.TensorClasses
 public import CatLib.FusionCategory.BimoduleMorita
 public import CatLib.FusionCategory.MoritaAlgebraPresentation
 public import CatLib.FusionCategory.Pointed.GroupTheoreticalPresentation
@@ -33,21 +34,7 @@ set_option maxHeartbeats 1200000
 universe u
 variable (k : Type) [Field k]
 
-/-- Linear monoidal equivalence of fusion categories. -/
-def FusionModel.tensorSetoid : Setoid (FusionModel.{u,0,0} k) where
-  r P Q := ∃ E : P.carrier ≌ Q.carrier, E.functor.Linear k ∧ Nonempty E.functor.Monoidal
-  iseqv := by
-    constructor
-    · intro P
-      exact ⟨CategoryTheory.Equivalence.refl,
-        inferInstanceAs ((𝟭 P.carrier).Linear k), ⟨inferInstanceAs (𝟭 P.carrier).Monoidal⟩⟩
-    · rintro P Q ⟨E,lin,⟨mon⟩⟩
-      let := E.inverseMonoidal
-      exact ⟨E.symm, inferInstanceAs (E.inverse.Linear k), ⟨inferInstance⟩⟩
-    · rintro P Q S ⟨E,lin,⟨mon⟩⟩ ⟨F,lin',⟨mon'⟩⟩
-      exact ⟨E.trans F, inferInstanceAs ((E.functor ⋙ F.functor).Linear k), ⟨inferInstance⟩⟩
-
-abbrev TensorClass := Quotient (FusionModel.tensorSetoid.{u} k)
+abbrev TensorClass := Quotient (FusionModel.tensorSetoid.{u,0,0} k)
 
 variable {k}
 

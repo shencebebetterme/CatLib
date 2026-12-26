@@ -26,13 +26,10 @@ section Inverse
 variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
   [BraidedCategory C] [BraidedCategory D]
 
-/-- The monoidal quasi-inverse of a braided equivalence preserves the braiding.
-Apply the forward functor to the braiding equation and cancel its tensorator. -/
-@[instance_reducible] def inverseBraided (e : C ≌ D) [e.functor.Braided] :
-    letI := e.inverseMonoidal
-    e.inverse.Braided := by
-  letI := e.inverseMonoidal
-  letI : e.counitIso.hom.IsMonoidal := inferInstanceAs e.counit.IsMonoidal
+/-- The chosen monoidal structure on the inverse can be arbitrary, provided
+the counit is monoidal. This applies in particular to equivariantizations. -/
+@[instance_reducible] def inverseBraidedOfCounit (e : C ≌ D) [e.functor.Braided]
+    [e.inverse.Monoidal] [e.counitIso.hom.IsMonoidal] : e.inverse.Braided := by
   letI : e.counitIso.symm.hom.IsMonoidal := inferInstanceAs e.counitIso.inv.IsMonoidal
   letI : (e.inverse ⋙ e.functor).LaxBraided := Functor.LaxBraided.ofNatIso e.counitIso.symm
   refine { (inferInstance : e.inverse.Monoidal) with braided := ?_ }
@@ -43,6 +40,16 @@ Apply the forward functor to the braiding equation and cancel its tensorator. -/
   have h := Functor.LaxBraided.braided (F := e.inverse ⋙ e.functor) X Y
   change (_ ≫ e.functor.map (μ e.inverse X Y)) ≫ _ = _ ≫ _ ≫ e.functor.map (μ e.inverse Y X) at h
   simpa only [Category.assoc, Functor.comp_obj, Functor.comp_map] using h
+
+/-- The monoidal quasi-inverse of a braided equivalence preserves the braiding.
+The inverse is equipped with the canonical tensor structure. -/
+@[instance_reducible] def inverseBraided (e : C ≌ D) [e.functor.Braided] :
+    letI := e.inverseMonoidal
+    e.inverse.Braided := by
+  letI := e.inverseMonoidal
+  letI : e.counitIso.hom.IsMonoidal := inferInstanceAs e.counit.IsMonoidal
+  exact inverseBraidedOfCounit e
+
 end Inverse
 
 variable (k : Type*) [CommSemiring k] (C D : Type*) [Category* C] [Category* D]
