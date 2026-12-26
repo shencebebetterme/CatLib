@@ -25,7 +25,7 @@ variable (k H : Type*) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k
 /-- The order of the group of group-like elements divides the dimension of H. -/
 theorem card_groupLike_dvd_finrank : Nat.card (GroupLike k H) ∣ Module.finrank k H := by
   rw [← Module.finrank_eq_nat_card_basis (MonoidAlgebra.basis (GroupLike k H) k)]
-  exact finrank_dvd_of_injective_bialgHom_of_field k liftGroupLikeBialgHom
+  exact hopf_embedding_finrank_dvd k liftGroupLikeBialgHom
     (liftGroupLikeBialgHom_injective k H)
 
 /-- Every subgroup of the group of group-like elements satisfies the same divisibility. -/

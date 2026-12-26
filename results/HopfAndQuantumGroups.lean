@@ -9,6 +9,7 @@ public import CatLib.HopfAlgebra.AntipodeComultiplication
 public import CatLib.HopfAlgebra.FiniteDualCoalgebra
 public import CatLib.HopfAlgebra.GroupAlgebraIntegral
 public import CatLib.HopfAlgebra.GrouplikeLines
+public import CatLib.HopfAlgebra.SubalgebraFreeness
 public import CatLib.HopfAlgebra.Quantum.FiberGauge
 public import CatLib.HopfAlgebra.Quantum.QuantumGroup
 public import CatLib.HopfAlgebra.Quantum.TwistedDoubleR
@@ -41,6 +42,13 @@ twisted double illustrates how an associator modifies coassociativity.
 
 -- For a Hopf algebra over a commutative semiring, `Δ ∘ S = (S ⊗ S) ∘ flip ∘ Δ`.
 #check CatLib.comul_antipode_reverse
+
+-- The image of every Hopf map admits restricted structure. For an embedding
+-- both actions on the ambient algebra are free with the same multiplicity.
+#check CatLib.isHopfSubalgebra_range
+#check CatLib.hopf_image_freeness
+#check CatLib.hopf_embedding_bases
+#check CatLib.hopf_embedding_finrank_dvd
 
 -- For finite G over any field, `∑ g : G, single g 1` is a two-sided integral in `k[G]`.
 #check CatLib.groupAlgebra_sum_mem_integrals

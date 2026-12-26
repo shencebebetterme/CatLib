@@ -6,16 +6,18 @@ Created: 2026-12-11 21:04:54 +08:00
 module
 
 public import CatLib.HopfAlgebra.QuasiRep.NicholsZoeller
+public import CatLib.HopfAlgebra.SubalgebraFreeness
 public import CatLib.HopfAlgebra.FiniteModuleRep.DescendBasis
 public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
-/-! # Descent of Nichols–Zoeller freeness (EGNO 6.2.6)
+/-! # Nichols–Zoeller freeness over any field (EGNO 6.2.6)
 
-Extending scalars preserves both injectivity and dimension. Noether–Deuring
-also descends the isomorphism of modules over the Hopf subalgebra.
+The image of the bialgebra embedding acts by restriction on both sides.
+The coaction rank argument computes both multiplicities over the original
+field. The base-change lemmas remain available for descent arguments.
 -/
 
 @[expose] public section
@@ -47,9 +49,8 @@ theorem finrank_dvd_of_baseChange (K : Type*) [Field K] [Algebra k K]
 /-- Nichols–Zoeller divisibility for a Hopf subalgebra over an arbitrary field.
 Its finite dimension follows from injectivity into the ambient algebra. -/
 theorem finrank_dvd_of_injective_bialgHom_of_field [FiniteDimensional k H]
-    (f : B →ₐc[k] H) (hf : Function.Injective f) : Module.finrank k B ∣ Module.finrank k H := by
-  apply finrank_dvd_of_baseChange k (AlgebraicClosure k) f hf
-  exact fun g hg => finrank_dvd_of_injective_bialgHom (AlgebraicClosure k) g hg
+    (f : B →ₐc[k] H) (hf : Function.Injective f) : Module.finrank k B ∣ Module.finrank k H :=
+  hopf_embedding_finrank_dvd k f hf
 
 /-- A finite-dimensional Hopf algebra over any field admits a left basis
 over every Hopf subalgebra, of cardinality the ratio of the dimensions. -/
@@ -58,23 +59,14 @@ theorem exists_basis_of_injective_bialgHom [FiniteDimensional k H]
     letI := Module.compHom H f.toAlgHom.toRingHom
     ∃ n : ℕ, 0 < n ∧ Module.finrank k H = Module.finrank k B * n ∧
       Nonempty (H ≃ₗ[B] (Fin n → B)) := by
-  let := Module.compHom H f.toAlgHom.toRingHom
-  let : FiniteDimensional k B := FiniteDimensional.of_injective f.toLinearMap hf
-  let K := AlgebraicClosure k
-  let g := Bialgebra.TensorProduct.map (BialgHom.id K K) f
-  let j := QuasiBialgebra.Embedding.ofBialgHom K g (bialgHom_baseChange_injective k K f hf)
-  obtain ⟨n,pos,dim,eq⟩ := j.exists_free_basis
-    (QuasiBialgebra.ofBialgebra_isQuasiHopf K _) (QuasiBialgebra.ofBialgebra_isQuasiHopf K _)
-  rw [Module.finrank_baseChange,Module.finrank_baseChange] at dim
-  exact ⟨n,pos,dim,FiniteModuleRep.descend_basis f.toAlgHom g.toAlgHom (fun _ => rfl) eq⟩
+  obtain ⟨n, hn, h, L, _⟩ := hopf_embedding_bases k f hf
+  exact ⟨n, hn, h, L⟩
 
 /-- Nichols–Zoeller freeness without a splitting-field assumption. -/
 theorem free_of_injective_bialgHom_of_field [FiniteDimensional k H]
     (f : B →ₐc[k] H) (hf : Function.Injective f) :
     letI := Module.compHom H f.toAlgHom.toRingHom
-    Module.Free B H := by
-  let := Module.compHom H f.toAlgHom.toRingHom
-  obtain ⟨_,_,_,⟨e⟩⟩ := exists_basis_of_injective_bialgHom k f hf
-  exact Module.Free.of_equiv e.symm
+    Module.Free B H :=
+  hopf_embedding_free_left k f hf
 
 end CatLib
