@@ -49,10 +49,10 @@ include hff in
 image unless it is zero. -/
 theorem not_centralize_of_charged {s : M} (hs : 𝟙 s ≠ 0)
     (h : (β_ (ι.obj f) s).hom ≫ (β_ s (ι.obj f)).hom = -𝟙 (ι.obj f ⊗ s)) :
-    ¬ Centralize (ι.obj f) s := by
+    ¬ Centralizes (ι.obj f) s := by
   have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := M)
   intro h'
-  rw [Centralize, h, neg_eq_iff_add_eq_zero, ← two_smul ℂ, smul_eq_zero] at h'
+  rw [centralize_iff, h, neg_eq_iff_add_eq_zero, ← two_smul ℂ, smul_eq_zero] at h'
   have h0 : 𝟙 (ι.obj f ⊗ s) = 0 := h'.resolve_left two_ne_zero
   obtain ⟨t⟩ := hff
   let e : ι.obj f ⊗ ι.obj f ⊗ s ≅ s := (α_ _ _ _).symm ≪≫
@@ -72,14 +72,14 @@ include hff hf' hcase hex in
 fermion, and there is one, then `M` has trivial Müger centre and the centralizer of the image
 is the image of the Müger centre. -/
 theorem hasTrivialMugerCenter_and_centralizer_eq_of_forall_charged :
-    HasTrivialMugerCenter M ∧ centralizer ι.essImage = (mugerCenter C).map ι := by
+    HasTrivialMugerCenter M ∧ braidedCentralizer ι.essImage = (mugerCenter C).map ι := by
   have := AdmitsTensor.simple_unit ℂ M
   have hne : ∀ s : M, Simple s → 𝟙 s ≠ 0 := fun s _ => id_nonzero s
   -- a simple object centralizing the image is `ι` of a transparent object
-  have key : ∀ s : M, Simple s → centralizer ι.essImage s → (mugerCenter C).map ι s := by
+  have key : ∀ s : M, Simple s → braidedCentralizer ι.essImage s → (mugerCenter C).map ι s := by
     intro s hs hc
     rcases hcase s hs with ⟨V, ⟨e⟩⟩ | h
-    · exact ⟨V, (mugerCenter_iff C).2 fun W => Centralize.of_map ι
+    · exact ⟨V, mugerCenter_iff.2 fun W => Centralizes.of_map ι
         ((hc _ (ι.obj_mem_essImage W)).of_iso_left e.symm), ⟨e⟩⟩
     · exact absurd (hc _ (ι.obj_mem_essImage f)).symm
         (not_centralize_of_charged hff ι (hne s hs) h)
@@ -103,7 +103,7 @@ theorem hasTrivialMugerCenter_and_centralizer_eq_of_forall_charged :
     · obtain ⟨s₀, hs₀, hn⟩ := hex
       refine absurd ?_ (not_centralize_of_charged hff ι (hne s₀ hs₀)
         ((hcase s₀ hs₀).resolve_left hn))
-      exact ((mugerCenter_iff M).1 hm s₀).of_iso_left (e.symm ≪≫ ι.mapIso t)
+      exact (mugerCenter_iff.1 hm s₀).of_iso_left (e.symm ≪≫ ι.mapIso t)
   · have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := C)
     have := isFusion_mugerCenter ℂ (C := C)
     have : HasFiniteBiproducts (mugerCenter C).FullSubcategory :=
@@ -121,7 +121,7 @@ theorem hasTrivialMugerCenter_and_centralizer_eq_of_forall_charged :
       exact IsThickMonoidal.prop_of_decomposition _ D fun j =>
         key _ inferInstance (centralizer_of_retract ⟨D.ι j, D.π j, D.ι_π j⟩ hX)
     · rintro _ ⟨Y, hY, ⟨y⟩⟩ _ ⟨X, ⟨x⟩⟩
-      exact ((Centralize.map ι ((mugerCenter_iff C).1 hY X)).of_iso_left y).of_iso_right x
+      exact ((Centralizes.map ι (mugerCenter_iff.1 hY X)).of_iso_left y).of_iso_right x
 
 include hff hf' hcase hex in
 /-- If every simple object of `M` outside the image has double braiding `-1` with the image of
@@ -133,8 +133,8 @@ theorem exists_extension_of_forall_charged (hC : IsSlightlyDegenerate ℂ C) :
       (_ : AdmitsFusion ℂ M) (ι : C ⥤ M) (_ : ι.Braided),
       HasTrivialMugerCenter M ∧ IsFaithfulExactLinear ℂ ι ∧ ι.Full ∧
         IsMinimalExtension ι ∧ IsFusionSubcategory ℂ ι.essImage ∧
-        centralizer ι.essImage = (mugerCenter C).map ι ∧
-        IsBraidedEquivalent ℂ (centralizer ι.essImage).FullSubcategory (SuperVec ℂ).1 ∧
+        braidedCentralizer ι.essImage = (mugerCenter C).map ι ∧
+        IsBraidedEquivalent ℂ (braidedCentralizer ι.essImage).FullSubcategory (SuperVec ℂ).1 ∧
         globalDim ℂ M = 2 * globalDim ℂ C := by
   obtain ⟨M₀, iC, iP, iL, iM, hF, G, hGm, hGt, hGe⟩ :=
     exists_small_isFusion_isTensorEquivalent.{0, v, u} ℂ M
@@ -175,7 +175,7 @@ theorem exists_extension_of_forall_charged (hC : IsSlightlyDegenerate ℂ C) :
     have := AdmitsLocallyFinite.hasFiniteBiproducts ℂ C
     exact (isFusionSubcategory_iff_isThickMonoidal ℂ _).2 (isThickMonoidal_essImage ι')
   · refine (isBraidedEquivalent_fullSubcategory_of_essImage ℂ ((mugerCenter C).ι ⋙ ι')
-      (centralizer ι'.essImage) ?_).symm.trans hC
+      (braidedCentralizer ι'.essImage) ?_).symm.trans hC
     rw [hcent]
     ext Y
     exact ⟨fun ⟨X, e⟩ => ⟨X.obj, X.property, e⟩, fun ⟨X, hX, e⟩ => ⟨⟨X, hX⟩, e⟩⟩

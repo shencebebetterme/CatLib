@@ -115,7 +115,7 @@ variable (hqF : ∀ X : C, qdim k (F.obj X) = qdim k X)
   (hS : IsUnit (sMatrix k M)) (hdim : globalDim k M = globalDim k C ^ 2)
   (hcen : ∀ X Y : C, Centralizes (F.obj X) (G.obj Y))
   (hFG : ∀ X Y : SimpleClass C, Nonempty (F.obj X.rep ≅ G.obj Y.rep) →
-    X = Y ∧ muegerCentre C X.rep)
+    X = Y ∧ mugerCenter C X.rep)
   {e : SimpleClass C} (he : SimpleClass.mapOfFull k F e = SimpleClass.mapOfFull k G e) (hne : e ≠ SimpleClass.unit C k)
   (hshare : ∀ a ∈ sharedClasses (k := k) F G, a = SimpleClass.unit C k ∨ a = e)
   (hχ1 : χ (SimpleClass.unit C k) = 1) (hχe : χ e = -1) (hsum : ∑ Z, χ Z * χ Z ≠ 0)

@@ -109,7 +109,7 @@ theorem halfBraiding_unit (z : D.CentralEnd) (i : ι) :
 /-- The value of a central endomorphism centralises every endomorphism of the unit, so that it
 braids by either of the two interchanges. -/
 theorem mugerCenter_app (z : D.CentralEnd) (i : ι) :
-    CatLib.TensorCategory.mugerCenter (D.EndUnit i) (z.app i) := by
+    CatLib.mugerCenter (D.EndUnit i) (z.app i) := by
   intro f _
   have hs := heq_of_square (z.halfBraiding (D.unit i)).hom (z.halfBraiding (D.unit i)).hom
     (actRight_unit_obj i _) (actLeft_unit_obj i _) (actRight_unit_obj i _) (actLeft_unit_obj i _)

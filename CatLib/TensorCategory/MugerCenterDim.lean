@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
 /-
 The global dimension of the Müger centre of a braided fusion category.
 -/
@@ -14,7 +15,6 @@ public import CatLib.TensorCategory.FusionSubcategory
 public import CatLib.TensorCategory.GlobalDimSpherical
 public import CatLib.TensorCategory.MugerCenterSimple
 public import CatLib.TensorCategory.SubcategoryCentralizer
-public import CatLib.TensorCategory.Centralizer.Subcategory
 public import Mathlib.Algebra.Category.FGModuleCat.Abelian
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat

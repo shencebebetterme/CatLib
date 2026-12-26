@@ -52,7 +52,8 @@ theorem minimalExtension_surjective (B : SuperWitt.Model ℂ) :
   obtain ⟨r⟩ := CatLib.AdmitsMultitensor.hasDuals (k := ℂ) (C := E.carrier)
   let := AdmitsFusion.withDuals ℂ E.carrier
   let := BraidedFusionCategory.ofExisting ℂ E.carrier
-  let X : Witt.Model ℂ := ⟨E.carrier, trivialMuger_iff.mp E.isMinimalExtension.hasTrivialMugerCenter⟩
+  let : Limits.HasFiniteBiproducts E.carrier := Abelian.hasFiniteBiproducts
+  let X : Witt.Model ℂ := ⟨E.carrier, hasTrivialMugerCenter_iff_isMugerNondegenerate.mp E.isMinimalExtension.hasTrivialMugerCenter⟩
   let i : LinearBraidedEmbedding ℂ B.C X.C :=
     { F := E.ι, ff := Functor.FullyFaithful.ofFullyFaithful E.ι }
   exact ⟨⟨X, i, (isMinimalExtension_iff i).mp E.isMinimalExtension⟩, rfl⟩

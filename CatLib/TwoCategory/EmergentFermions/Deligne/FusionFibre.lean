@@ -39,11 +39,11 @@ variable (k : Type v) [Field k] [IsAlgClosed k] [CharZero k] {E : Type u} [Categ
   [Preadditive E] [Linear k E] [MonoidalCategory E] [BraidedCategory E] [AdmitsFusion k E]
 
 /-- **Every symmetric fusion category has a super fibre functor.** -/
-theorem exists_isSuperFibre (hsym : ∀ X Y : E, Centralize X Y) :
+theorem exists_isSuperFibre (hsym : ∀ X Y : E, Centralizes X Y) :
     ∃ (V : E ⥤ ModuleCat.{v} k) (_ : V.Monoidal) (θ : 𝟭 E ⟶ 𝟭 E), IsSuperFibre k V θ := by
   obtain ⟨A, _, S, _, _, _, _, _, _, F, _, hA, _, _, hF, hFA, hani', -⟩ :=
     exists_anisotropic_functor.{v, u, v, u} k (E := E)
-  have hS (X Y : S) : Centralize X Y := by
+  have hS (X Y : S) : Centralizes X Y := by
     obtain ⟨X', ⟨r⟩⟩ := hF X
     obtain ⟨Y', ⟨t⟩⟩ := hF Y
     exact ((((hsym X' Y').map F).of_retract r).symm.of_retract t).symm

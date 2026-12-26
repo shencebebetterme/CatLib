@@ -34,7 +34,7 @@ variable {B : SuperWitt.Model ℂ}
 theorem fusionOver (B : SuperWitt.Model ℂ) : IsBraidedFusionOver ℂ B.base.F := by
   refine ⟨AdmitsFusion.ofExisting ℂ (SVec ℂ), AdmitsFusion.ofExisting ℂ B.C, B.base.additive, B.base.linear,
     B.base.ff.full, B.base.ff.faithful, ?_⟩
-  exact funext fun X => propext ((B.base.transparent X).trans (mugerCenter_iff X).symm)
+  exact funext fun X => propext ((B.base.transparent X).trans mugerCenter_iff.symm)
 
 /-- A central embedding stays fully faithful before forgetting the half-braidings. -/
 private def embedding {M : Type 1} [Category.{0} M] [Preadditive M] [Linear ℂ M]

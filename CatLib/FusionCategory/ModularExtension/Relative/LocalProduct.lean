@@ -36,8 +36,9 @@ namespace CatLib.FusionCategory.RelativeProduct
 theorem centralize_free {C : Type u₁} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
     [HasCoequalizers C] [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
     [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)] {A : C} [MonObj A] [IsCommMonObj A]
-    {V : C} (hV : Centralize V A) {N : LocalMod A} (h : Centralize V N.X) :
-    Centralize (free A V hV) N := by
+    {V : C} (hV : Centralizes V A) {N : LocalMod A} (h : Centralizes V N.X) :
+    Centralizes (free A V hV) N := by
+  rw [centralize_iff] at h ⊢
   have := isIso_freeGen_whiskerRight_tensorπ V hV N
   have h1 : tensorπ (free A V hV) N ≫ (β_ (free A V hV) N).hom.1 =
       (β_ (free A V hV).X N.X).hom ≫ tensorπ N (free A V hV) := tensorπ_braiding _ _

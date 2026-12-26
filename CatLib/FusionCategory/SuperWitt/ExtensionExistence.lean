@@ -49,7 +49,7 @@ theorem SuperCenter.exists_minimalExtension {C : Type u} [Category.{v} C]
   let : RigidCategory D := { r with toRightRigidCategory := rr }
   let := AdmitsFusion.withDuals ℂ D
   let := BraidedFusionCategory.ofExisting ℂ D
-  have nd : IsMugerNondegenerate D := QuantumTopology.trivialMuger_iff.mp t
+  have nd : IsMugerNondegenerate D := CatLib.hasTrivialMugerCenter_iff_isMugerNondegenerate.mp t
   let := m.full
   let := m.faithful
   let i : LinearBraidedEmbedding ℂ C D :=

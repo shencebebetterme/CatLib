@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-10 00:11:51 +08:00
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Closure
 
 public import CatLib.TensorCategory.Braided.Twist
 public import CatLib.TensorCategory.Condensation.ModuleTensor
@@ -42,11 +43,6 @@ theorem isLocalModule_of_centralizes (M : RightModules A) (h : Centralizes M.A A
     IsLocalModule A M := by
   change (doubleBraiding M.A A).hom = 𝟙 _ at h
   simp [IsLocalModule, h]
-
-/-- Monodromy is natural on the module strand, even for arrows between different carriers. -/
-@[reassoc] theorem doubleBraiding_naturality_left {X Y : C} (f : X ⟶ Y) (A : C) :
-    f ▷ A ≫ (doubleBraiding Y A).hom = (doubleBraiding X A).hom ≫ f ▷ A := by
-  simp [doubleBraiding]
 
 /-- A submodule of a local module is local when its underlying inclusion is monic. -/
 theorem isLocalModule_of_mono {M N : RightModules A} (f : M ⟶ N) [Mono f.f]

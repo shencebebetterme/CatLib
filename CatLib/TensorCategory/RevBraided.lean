@@ -85,7 +85,7 @@ variable [MonoidalCategory M] [BraidedCategory M]
 
 /-- Two objects centralize each other for the reverse braiding if and only if they do for the
 braiding. -/
-theorem centralize_iff (X Y : RevBraided M) : Centralize X Y ↔ Centralize (C := M) X Y := by
+theorem centralize_iff (X Y : RevBraided M) : Centralizes X Y ↔ Centralizes (C := M) X Y := by
   let b : ∀ A B : M, A ⊗ B ≅ B ⊗ A := fun A B => @BraidedCategory.braiding M _ _ _ A B
   change (b Y X).inv ≫ (b X Y).inv = 𝟙 _ ↔ (b X Y).hom ≫ (b Y X).hom = 𝟙 _
   constructor
@@ -99,7 +99,7 @@ theorem centralize_iff (X Y : RevBraided M) : Centralize X Y ↔ Centralize (C :
 /-- The centralizer of a class of objects for the reverse braiding is its centralizer for the
 braiding. -/
 theorem centralizer_eq (P : ObjectProperty M) :
-    centralizer (C := RevBraided M) P = centralizer (C := M) P := by
+    braidedCentralizer (C := RevBraided M) P = braidedCentralizer (C := M) P := by
   funext X
   exact propext (forall_congr' fun Y => imp_congr_right fun _ => centralize_iff X Y)
 

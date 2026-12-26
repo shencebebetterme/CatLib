@@ -3,8 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Muger
 public import CatLib.TensorCategory.Existence
-public import CatLib.TensorCategory.Centralizer
 public import CatLib.TensorCategory.Center.Fusion
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
@@ -85,12 +85,12 @@ structure IsWittEquivalenceOver (k : Type w) [Field k] {E : Type u} [Category.{v
   braided_right (b b' : B) :
     μ R b b' ≫ R.map (β_ b' b).inv = (β_ (R.obj b) (R.obj b')).hom ≫ μ R b' b
   /-- The images of `A` and `B` centralise each other. -/
-  centralize (a : A) (b : B) : Centralize (L.obj a) (R.obj b)
+  centralize (a : A) (b : B) : Centralizes (L.obj a) (R.obj b)
   /-- The identification of the two functors from `E` is monoidal. -/
   isMonoidal : NatTrans.IsMonoidal α.hom
   /-- The functor from `E` is an equivalence with its image. -/
   fullyFaithful : (eA ⋙ L).Full ∧ (eA ⋙ L).Faithful
   /-- Its image is the centraliser of the images of `A` and `B`. -/
-  essImage_eq : (eA ⋙ L).essImage = centralizer (L.essImage ⊔ R.essImage)
+  essImage_eq : (eA ⋙ L).essImage = braidedCentralizer (L.essImage ⊔ R.essImage)
 
 end CatLib.TensorCategory

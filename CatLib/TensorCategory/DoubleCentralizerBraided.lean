@@ -73,7 +73,7 @@ include k in
 trivial. -/
 theorem _root_.CatLib.SimpleClass.eq_of_forall_centralize_of_hasTrivialMugerCenter
     (h : HasTrivialMugerCenter C) {one a : SimpleClass C} (e1 : one.rep ≅ 𝟙_ C)
-    (ha : ∀ b : SimpleClass C, Centralize a.rep b.rep) : a = one := by
+    (ha : ∀ b : SimpleClass C, Centralizes a.rep b.rep) : a = one := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
   have hM : mugerCenter C a.rep :=
@@ -198,15 +198,15 @@ characteristic zero, a fusion subcategory is the centralizer of its centralizer.
 theorem centralizer_centralizer_of_hasTrivialMugerCenter (h : HasTrivialMugerCenter C)
     (P : ObjectProperty C) [IsThickMonoidal P]
     (hP : ∀ X X' : C, ExactPairing X X' → P X → P X') :
-    centralizer (centralizer P) = P := by
+    braidedCentralizer (braidedCentralizer P) = P := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := C)
   have := AdmitsLocallyFinite.hasFiniteBiproducts k C
-  refine le_antisymm (fun Y hY => ?_) (le_centralizer_centralizer P)
+  refine le_antisymm (fun Y hY => ?_) (le_doubleCentralizer P)
   obtain ⟨DY⟩ := nonempty_decomposition_out k Y
   refine IsThickMonoidal.prop_of_decomposition P DY fun j => ?_
-  have hz : centralizer (centralizer P) (DY.idx j).rep :=
+  have hz : braidedCentralizer (braidedCentralizer P) (DY.idx j).rep :=
     centralizer_of_retract ⟨DY.ι j, DY.π j, DY.ι_π j⟩ hY
   have hsplit := AdmitsLocallyFinite.exists_eq_smul_id_of_simple k (C := C)
   have hfin : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C

@@ -70,8 +70,8 @@ theorem exists_three_factors (hM : HasTrivialMugerCenter M) (hN : HasTrivialMuge
       (m : M ⥤ R) (_ : m.Braided) (n : N ⥤ R) (_ : n.Braided) (q : Q ⥤ R) (_ : q.Braided),
       HasTrivialMugerCenter R ∧ FPdimCat ℂ R = FPdimCat ℂ M * FPdimCat ℂ N * FPdimCat ℂ Q ∧
       m.Additive ∧ m.Linear ℂ ∧ n.Additive ∧ n.Linear ℂ ∧ q.Additive ∧ q.Linear ℂ ∧
-      (∀ x y, Centralize (m.obj x) (n.obj y)) ∧ (∀ x y, Centralize (m.obj x) (q.obj y)) ∧
-      ∀ x y, Centralize (n.obj x) (q.obj y) := by
+      (∀ x y, Centralizes (m.obj x) (n.obj y)) ∧ (∀ x y, Centralizes (m.obj x) (q.obj y)) ∧
+      ∀ x y, Centralizes (n.obj x) (q.obj y) := by
   obtain ⟨P, _, _, _, _, _, _, T, _, hT, hb, hP⟩ := exists_isDeligneProduct hM hN
   obtain ⟨R, _, _, _, _, _, _, S, _, hS, hb', hR⟩ := exists_isDeligneProduct hP hQ
   have : Fact (IsProdBraided T) := ⟨hb⟩
@@ -90,7 +90,7 @@ theorem exists_three_factors (hM : HasTrivialMugerCenter M) (hN : HasTrivialMuge
     inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     fun x y => ?_, fun x y => PrTensorLemmas.centralize_sectL_sectR hb' _ _,
     fun x y => PrTensorLemmas.centralize_sectL_sectR hb' _ _⟩
-  exact Centralize.map (fstFunctor S) (PrTensorLemmas.centralize_sectL_sectR hb x y)
+  exact Centralizes.map (fstFunctor S) (PrTensorLemmas.centralize_sectL_sectR hb x y)
 
 end Factors
 
@@ -101,10 +101,10 @@ theorem centralize_obj_of_isDeligneProduct {P : Type u₃} [Category.{v} P] [Pre
     [Linear ℂ P] {R : Type u₄} [Category.{v} R] [Preadditive R] [MonoidalCategory R]
     [BraidedCategory R] [MonoidalPreadditive R] {T : M × N ⥤ P} (hT : IsDeligneProduct ℂ T)
     (Φ : P ⥤ R) [Φ.Additive] {F : M ⥤ R} {G : N ⥤ R} (e : T ⋙ Φ ≅ F.prod G ⋙ tensor R) {Z : R}
-    (hF : ∀ x, Centralize (F.obj x) Z) (hG : ∀ y, Centralize (G.obj y) Z) (X : P) :
-    Centralize (Φ.obj X) Z := by
+    (hF : ∀ x, Centralizes (F.obj x) Z) (hG : ∀ y, Centralizes (G.obj y) Z) (X : P) :
+    Centralizes (Φ.obj X) Z := by
   obtain ⟨n, x, y, b, ⟨hb⟩, ⟨i⟩⟩ := hT.exists_biproduct X
-  exact Centralize.of_iso_left (Φ.mapIso i) (Centralize.of_isBilimit (isBilimitOfPreserves Φ hb)
-    fun j => Centralize.of_iso_left (e.app (x j, y j)).symm ((hF (x j)).tensor_left (hG (y j))))
+  exact Centralizes.of_iso_left (Φ.mapIso i) (Centralizes.of_isBilimit (isBilimitOfPreserves Φ hb)
+    fun j => Centralizes.of_iso_left (e.app (x j, y j)).symm ((hF (x j)).tensor_left (hG (y j))))
 
 end CatLib.FusionCategory.RelativeProduct

@@ -23,6 +23,21 @@ namespace CatLib
 variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
 variable {X Y Z : C}
 
+/-- Naturality of monodromy in its first variable. -/
+@[reassoc] theorem doubleBraiding_naturality_left {X Y : C} (f : X ⟶ Y) (A : C) :
+    f ▷ A ≫ (doubleBraiding Y A).hom = (doubleBraiding X A).hom ≫ f ▷ A := by
+  simp [doubleBraiding]
+
+theorem Centralizes.of_mono_left (h : Centralizes Z Y) (f : X ⟶ Z) [Mono (f ▷ Y)] :
+    Centralizes X Y := by
+  apply (cancel_mono (f ▷ Y)).mp
+  rw [← doubleBraiding_naturality_left, h, Category.comp_id, Category.id_comp]
+
+theorem Centralizes.of_epi_left (h : Centralizes X Y) (f : X ⟶ Z) [Epi (f ▷ Y)] :
+    Centralizes Z Y := by
+  apply (cancel_epi (f ▷ Y)).mp
+  rw [doubleBraiding_naturality_left, h, Category.id_comp, Category.comp_id]
+
 /-- Naturality of monodromy when a map is inserted on the second strand. -/
 theorem doubleBraiding_naturality_right (X : C) (f : Y ⟶ Z) :
     (doubleBraiding X Y).hom ≫ X ◁ f = X ◁ f ≫ (doubleBraiding X Z).hom := by

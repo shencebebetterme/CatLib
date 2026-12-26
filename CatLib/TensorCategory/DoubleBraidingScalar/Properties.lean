@@ -53,7 +53,7 @@ theorem exists_doubleBraiding_eq_smul (h : RealisesFusionRules k N L) (z : ι)
     · exact id_nonzero _ h1
   refine ⟨m, fun a => (hm a).symm, ?_, fun a b c hc => ?_⟩
   · obtain ⟨e⟩ := h.unit_iso
-    have h1 : Centralize (L z) (L 0) := (centralize_unit_right (L z)).of_iso_right e.symm
+    have h1 : Centralizes (L z) (L 0) := (Centralizes.unit_right (L z)).of_iso_right e.symm
     refine hinj 0 _ _ ?_
     rw [hm 0, one_smul]
     exact h1

@@ -58,7 +58,7 @@ centralizes the set, and zero otherwise. -/
 theorem sum_mul_coeff_encircle (K : Finset I) (hone : one ∈ K) (hKdual : ∀ i ∈ K, dual i ∈ K)
     (hKdec : ∀ y ∈ K, ∀ z ∈ K, ∃ D : Decomposition X (X y ⊗ X z), ∀ j, D.idx j ∈ K) (w : I) :
     ∑ i ∈ K, d i * endScalar k (Pivotal.encircle (X i) (Y i) (X w)) =
-      if ∀ i ∈ K, CatLib.TensorCategory.Centralize (X w) (X i) then ∑ i ∈ K, d i ^ 2 else 0 := by
+      if ∀ i ∈ K, CatLib.Centralizes (X w) (X i) then ∑ i ∈ K, d i ^ 2 else 0 := by
   split_ifs with hw
   · refine Finset.sum_congr rfl fun i hi => ?_
     have hl : Pivotal.encircle (X i) (Y i) (X w) = d i • 𝟙 (X w) := by
@@ -80,7 +80,7 @@ theorem sum_mul_coeff_encircle (K : Finset I) (hone : one ∈ K) (hKdual : ∀ i
     rw [hsum] at hkill
     by_contra hne
     refine hu (smul_right_injective _ hne ?_)
-    simpa [CatLib.TensorCategory.Centralize, Pivotal.monodromy] using hkill
+    simpa [CatLib.Centralizes, doubleBraiding, Pivotal.monodromy] using hkill
 
 include e1 hdual in
 /-- For closed sets `K` and `L` of members of a braided normalised frame, with `M = L ∩ K'` and
@@ -91,18 +91,18 @@ theorem dimSq_mul_dimSq_centralizer (K L : Finset I)
     (hone' : one ∈ L) (hLdual : ∀ i ∈ L, dual i ∈ L)
     (hLdec : ∀ y ∈ L, ∀ z ∈ L, ∃ D : Decomposition X (X y ⊗ X z), ∀ j, D.idx j ∈ L)
     (M N : Finset I)
-    (hM : ∀ w, w ∈ M ↔ w ∈ L ∧ ∀ i ∈ K, CatLib.TensorCategory.Centralize (X w) (X i))
-    (hN : ∀ w, w ∈ N ↔ w ∈ K ∧ ∀ i ∈ L, CatLib.TensorCategory.Centralize (X w) (X i)) :
+    (hM : ∀ w, w ∈ M ↔ w ∈ L ∧ ∀ i ∈ K, CatLib.Centralizes (X w) (X i))
+    (hN : ∀ w, w ∈ N ↔ w ∈ K ∧ ∀ i ∈ L, CatLib.Centralizes (X w) (X i)) :
     (∑ i ∈ K, d i ^ 2) * ∑ w ∈ M, d w ^ 2 = (∑ i ∈ L, d i ^ 2) * ∑ w ∈ N, d w ^ 2 := by
   classical
-  obtain rfl : M = L.filter fun w => ∀ i ∈ K, CatLib.TensorCategory.Centralize (X w) (X i) :=
+  obtain rfl : M = L.filter fun w => ∀ i ∈ K, CatLib.Centralizes (X w) (X i) :=
     Finset.ext fun w => by simp [hM]
-  obtain rfl : N = K.filter fun w => ∀ i ∈ L, CatLib.TensorCategory.Centralize (X w) (X i) :=
+  obtain rfl : N = K.filter fun w => ∀ i ∈ L, CatLib.Centralizes (X w) (X i) :=
     Finset.ext fun w => by simp [hN]
   have aux : ∀ (A B : Finset I), one ∈ A → (∀ i ∈ A, dual i ∈ A) →
       (∀ y ∈ A, ∀ z ∈ A, ∃ D : Decomposition X (X y ⊗ X z), ∀ j, D.idx j ∈ A) →
       (∑ i ∈ A, d i ^ 2) *
-          ∑ w ∈ B.filter (fun w => ∀ i ∈ A, CatLib.TensorCategory.Centralize (X w) (X i)), d w ^ 2 =
+          ∑ w ∈ B.filter (fun w => ∀ i ∈ A, CatLib.Centralizes (X w) (X i)), d w ^ 2 =
         ∑ w ∈ B, ∑ i ∈ A, d i * d w * (d w * endScalar k (Pivotal.encircle (X i) (Y i) (X w))) := by
     intro A B hA hAdual hAdec
     rw [Finset.sum_filter, Finset.mul_sum]

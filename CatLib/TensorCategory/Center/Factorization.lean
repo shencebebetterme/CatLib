@@ -155,11 +155,11 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 /-- An object `Y` of the Drinfeld centre centralizes the image of `X` under `Center.ofBraided C` if and
 only if its half-braiding at `X` is the inverse of the braiding of `X` with `Y`. -/
 theorem centralize_obj_ofBraided_iff (Y : Center C) (X : C) :
-    Centralize Y ((Center.ofBraided C).obj X) ↔
+    Centralizes Y ((Center.ofBraided C).obj X) ↔
       (Y.2.β X).hom = (β_ X ((Center.forget C).obj Y)).inv := by
   have key : (Center.forget C).map ((β_ Y ((Center.ofBraided C).obj X)).hom ≫ (β_ ((Center.ofBraided C).obj X) Y).hom)
       = (Y.2.β X).hom ≫ (β_ X ((Center.forget C).obj Y)).hom := rfl
-  unfold Centralize
+  simp only [Centralizes, doubleBraiding, Iso.trans_hom]
   constructor
   · intro h
     rw [h] at key
@@ -172,13 +172,13 @@ theorem centralize_obj_ofBraided_iff (Y : Center C) (X : C) :
 /-- An object of the Drinfeld centre centralizes the essential image of `Center.ofBraided C` if and only
 if its half-braiding is the inverse braiding. -/
 theorem centralizer_essImage_ofBraided_iff (Y : Center C) :
-    centralizer (Center.ofBraided C).essImage Y ↔
+    braidedCentralizer (Center.ofBraided C).essImage Y ↔
       ∀ U : C, (Y.2.β U).hom = (β_ U ((Center.forget C).obj Y)).inv := by
   constructor
   · intro h U
     exact (centralize_obj_ofBraided_iff Y U).mp (h _ ((Center.ofBraided C).obj_mem_essImage U))
   · intro h W hW
-    exact Centralize.of_iso_right hW.getIso ((centralize_obj_ofBraided_iff Y _).mpr (h _))
+    exact Centralizes.of_iso_right hW.getIso ((centralize_obj_ofBraided_iff Y _).mpr (h _))
 
 end Braided
 

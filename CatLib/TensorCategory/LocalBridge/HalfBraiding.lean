@@ -138,7 +138,7 @@ theorem halfBraiding_β_hom_f (hA : IsSeparableAlgebra A) (N : LocalMod A) (U : 
 local module `N`, with the half-braiding of `N`, is an object of the Drinfeld centre of the
 retracts of free modules that centralizes the image of the central functor. -/
 theorem centralizer_mk (hA : IsSeparableAlgebra A) (N : LocalMod A) :
-    centralizer (ProjMod.central A).essImage
+    braidedCentralizer (ProjMod.central A).essImage
       (Sigma.mk ((toProjMod hA).obj N) (halfBraiding hA N)) := by
   apply (Center.centralizer_essImage_iff (ProjMod.central A)
     (⟨_, halfBraiding hA N⟩ : Center (ProjMod A))).mpr

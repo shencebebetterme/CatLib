@@ -3,9 +3,9 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
 public import CatLib.TensorCategory.LocalModule.FreeTrace
 public import CatLib.TensorCategory.SelfBraidingTrace
-public import CatLib.TensorCategory.Centralizer.Subcategory
 
 @[expose] public section
 /-!
@@ -43,12 +43,12 @@ variable (A) in
 /-- The free module functor `V ↦ V ⊗ A` on the full subcategory of the objects that centralize
 the commutative algebra `A`; it is a braided monoidal functor to the local `A`-modules. -/
 noncomputable abbrev freeCentralizer :
-    (centralizer fun Y : P => Y = A).FullSubcategory ⥤ LocalMod A :=
-  freeFunctor (centralizer fun Y : P => Y = A).ι fun d => d.property A rfl
+    (braidedCentralizer fun Y : P => Y = A).FullSubcategory ⥤ LocalMod A :=
+  freeFunctor (braidedCentralizer fun Y : P => Y = A).ι fun d => d.property A rfl
 
 /-- An object that centralizes `A`, as an object of the centralizer of `A`. -/
-abbrev centralizerMk (V : P) (hV : Centralize V A) :
-    (centralizer fun Y : P => Y = A).FullSubcategory :=
+abbrev centralizerMk (V : P) (hV : Centralizes V A) :
+    (braidedCentralizer fun Y : P => Y = A).FullSubcategory :=
   ⟨V, fun Y hY => by rw [show Y = A from hY]; exact hV⟩
 
 open Functor.LaxMonoidal Functor.OplaxMonoidal in
@@ -60,7 +60,7 @@ post-composition with `g` on `Y ⟶ d ⊗ d` and on `Y ⊗ X ⟶ d ⊗ d`. -/
 theorem trace_rightComp_freeCentralizer_tensor (hfin : ∀ Y Z : P, Module.Finite k (Y ⟶ Z))
     {X : P} (b : BinaryBicone (𝟙_ P) X) (hb : b.IsBilimit) (e : A ≅ b.pt) (φ : X ⊗ X ≅ 𝟙_ P)
     (N₀ : LocalMod A) {Y : P} (v : Y ⟶ N₀.X) (hv : IsIso (v ▷ A ≫ N₀.act))
-    (d : (centralizer fun Y : P => Y = A).FullSubcategory) (g : d ⊗ d ⟶ d ⊗ d) :
+    (d : (braidedCentralizer fun Y : P => Y = A).FullSubcategory) (g : d ⊗ d ⟶ d ⊗ d) :
     LinearMap.trace k (N₀ ⟶ (freeCentralizer A).obj d ⊗ (freeCentralizer A).obj d)
         (Linear.rightComp k N₀
           (μ (freeCentralizer A) d d ≫ (freeCentralizer A).map g ≫ δ (freeCentralizer A) d d)) =
@@ -83,7 +83,7 @@ the braiding of the free module `V ⊗ A` with itself on the module maps
 theorem selfBraidingTrace_free (hfin : ∀ Y Z : P, Module.Finite k (Y ⟶ Z)) {X : P}
     (b : BinaryBicone (𝟙_ P) X) (hb : b.IsBilimit) (e : A ≅ b.pt) (φ : X ⊗ X ≅ 𝟙_ P)
     (N₀ : LocalMod A) {Y : P} (v : Y ⟶ N₀.X) (hv : IsIso (v ▷ A ≫ N₀.act)) {V : P}
-    (hV : Centralize V A) :
+    (hV : Centralizes V A) :
     selfBraidingTrace k N₀ (free A V hV) =
       selfBraidingTrace k Y V + selfBraidingTrace k (Y ⊗ X) V := by
   have h := trace_rightComp_freeCentralizer_tensor hfin b hb e φ N₀ v hv (centralizerMk V hV)
@@ -99,7 +99,7 @@ of the spaces of morphisms `Y ⟶ V ⊗ V` and `Y ⊗ X ⟶ V ⊗ V`. -/
 theorem finrank_hom_free_tensor [CharZero k] (hfin : ∀ Y Z : P, Module.Finite k (Y ⟶ Z))
     {X : P} (b : BinaryBicone (𝟙_ P) X) (hb : b.IsBilimit) (e : A ≅ b.pt) (φ : X ⊗ X ≅ 𝟙_ P)
     (N₀ : LocalMod A) {Y : P} (v : Y ⟶ N₀.X) (hv : IsIso (v ▷ A ≫ N₀.act)) {V : P}
-    (hV : Centralize V A) :
+    (hV : Centralizes V A) :
     Module.finrank k (N₀ ⟶ free A V hV ⊗ free A V hV) =
       Module.finrank k (Y ⟶ V ⊗ V) + Module.finrank k (Y ⊗ X ⟶ V ⊗ V) := by
   have h := trace_rightComp_freeCentralizer_tensor hfin b hb e φ N₀ v hv (centralizerMk V hV)

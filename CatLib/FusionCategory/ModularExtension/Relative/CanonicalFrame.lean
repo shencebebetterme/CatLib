@@ -84,10 +84,10 @@ theorem isCentralEmbedding_snd [AdmitsFusion ℂ M₁] [ι₁.Full] :
 omit [MonoidalLinear ℂ P] in
 /-- The two central embeddings have values that centralize each other. -/
 theorem centralize_fst_snd (X : RevBraided M₁) (Y : M₂) :
-    Centralize ((fstFunctor T ⋙ ProjMod.central (canonicalAlgebra ι₁ ι₂ T)).obj X)
+    Centralizes ((fstFunctor T ⋙ ProjMod.central (canonicalAlgebra ι₁ ι₂ T)).obj X)
       ((sndFunctor T ⋙ ProjMod.central (canonicalAlgebra ι₁ ι₂ T)).obj Y) :=
-  Centralize.map (ProjMod.central (canonicalAlgebra ι₁ ι₂ T))
-    (hb.out.centralize_obj_obj (centralize_unit_right X) (centralize_unit_left Y))
+  Centralizes.map (ProjMod.central (canonicalAlgebra ι₁ ι₂ T))
+    (hb.out.centralize_obj_obj (Centralizes.unit_right X) (Centralizes.unit_left Y))
 
 omit [MonoidalLinear ℂ P] in
 /-- The two central embeddings agree on `B`. -/

@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.Centralizer.Subcategory
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
 public import CatLib.TensorCategory.Functor.Equivalence
 public import CatLib.TensorCategory.Modular
 public import CatLib.TensorCategory.SVec
@@ -53,7 +53,7 @@ structure IsMinimalExtension {B : Type u₁} [Category.{v₁} B] [Preadditive B]
   linear : ι.Linear ℂ
   full : ι.Full
   faithful : ι.Faithful
-  centralizer_map_mugerCenter : centralizer ((mugerCenter B).map ι) = ι.essImage
+  centralizer_map_mugerCenter : braidedCentralizer ((mugerCenter B).map ι) = ι.essImage
 
 /-- A modular extension of a braided `ℂ`-linear monoidal category `B`, also called a minimal
 modular extension: a unitary modular category `M` with a braided monoidal functor

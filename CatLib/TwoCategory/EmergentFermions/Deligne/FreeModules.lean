@@ -36,7 +36,7 @@ variable (k : Type v) [Field k] {E : Type u} [Category.{v} E]
 include k in
 /-- The free module functor of a transparent connected étale algebra. -/
 theorem exists_free_functor (A : E) [MonObj A] [IsCommMonObj A] (hA : IsCondensable k A)
-    (h : ∀ X : E, Centralize X A) :
+    (h : ∀ X : E, Centralizes X A) :
     ∃ (S : Type (max u v)) (_ : Category.{v} S) (_ : Preadditive S) (_ : Linear k S)
       (_ : MonoidalCategory S) (_ : BraidedCategory S) (_ : AdmitsFusion k S) (F : E ⥤ S)
       (_ : F.Braided), F.Additive ∧ F.Linear k ∧
@@ -75,7 +75,7 @@ theorem exists_anisotropic_functor [IsAlgClosed k] [CharZero k] :
       (F : E ⥤ S) (_ : F.Braided), IsCondensable k A ∧ F.Additive ∧ F.Linear k ∧
         (∀ Y : S, ∃ X : E, Nonempty (Retract Y (F.obj X))) ∧
         (∀ X : E, Module.finrank k (X ⟶ A) = Module.finrank k (F.obj X ⟶ 𝟙_ S)) ∧
-        (∀ (B : S) [MonObj B], IsCondensable k B → (∀ Y, Centralize Y B) → Nonempty (B ≅ 𝟙_ S)) ∧
+        (∀ (B : S) [MonObj B], IsCondensable k B → (∀ Y, Centralizes Y B) → Nonempty (B ≅ 𝟙_ S)) ∧
         ∀ (Q : Type u') [Category.{v'} Q] [Preadditive Q] [Linear k Q] [MonoidalCategory Q]
           [BraidedCategory Q] [AdmitsFusion k Q] (Φ : E ⥤ Q) [Φ.Braided] [Φ.Additive] [Φ.Linear k],
           FPdimCat k S ≤ FPdimCat k Q := by

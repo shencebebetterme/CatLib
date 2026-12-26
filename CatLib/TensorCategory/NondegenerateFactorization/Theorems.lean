@@ -62,9 +62,9 @@ theorem isDeligneProduct_tensor_centralizer_of_isNondegenerate_proved
     {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]
     [BraidedCategory C] [AdmitsFusion k C] (K : ObjectProperty C) [IsFusionSubcategory k K]
     (hK : IsNondegenerate k K.FullSubcategory) :
-    (IsDeligneProduct k ((K.ι.prod (centralizer K).ι) ⋙ tensor C) ∧
-        IsProdBraided ((K.ι.prod (centralizer K).ι) ⋙ tensor C)) ∧
-      (IsNondegenerate k C ↔ IsNondegenerate k (centralizer K).FullSubcategory) := by
+    (IsDeligneProduct k ((K.ι.prod (braidedCentralizer K).ι) ⋙ tensor C) ∧
+        IsProdBraided ((K.ι.prod (braidedCentralizer K).ι) ⋙ tensor C)) ∧
+      (IsNondegenerate k C ↔ IsNondegenerate k (braidedCentralizer K).FullSubcategory) := by
   classical
   have : IsThickMonoidal K := IsFusionSubcategory.isThickMonoidal k K
   have hsplit : ∀ X : C, Simple X → ∀ f : X ⟶ X, ∃ c : k, f = c • 𝟙 X :=

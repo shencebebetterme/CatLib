@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.Centralizer
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Muger
 public import Mathlib.CategoryTheory.Monoidal.Linear
 public import Mathlib.CategoryTheory.Monoidal.Mon
 
@@ -52,7 +52,7 @@ variable [BraidedCategory C] [IsCommMonObj A]
 
 /-- The double braiding with `A` does not change the action of `A` on `X ⊗ A` when `X`
 centralizes `A`. -/
-theorem free_act_local (h : Centralize X A) :
+theorem free_act_local (h : Centralizes X A) :
     (β_ (X ⊗ A) A).hom ≫ (β_ A (X ⊗ A)).hom ≫ (α_ X A A).hom ≫ X ◁ μ[A] =
       (α_ X A A).hom ≫ X ◁ μ[A] := by
   have h' : (β_ X A).hom ≫ (β_ A X).hom = 𝟙 (X ⊗ A) := h

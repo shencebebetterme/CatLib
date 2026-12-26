@@ -98,7 +98,7 @@ theorem IsCharged.exists_whiskerRight_eq_of_simple {c : Z} [Simple c] (hc : T.in
   push Not at h0
   obtain ⟨a, hsa, ha, hne⟩ := h0
   -- the double braiding of `c` with `D` is trivial
-  have hcent : ∀ e, T.inD e → Centralize c e := by
+  have hcent : ∀ e, T.inD e → Centralizes c e := by
     intro e he
     have hM : ((β_ e a).hom ≫ (β_ a e).hom) ≫ φ (e ⊗ a) =
         φ (e ⊗ a) ≫ c ◁ ((β_ e a).hom ≫ (β_ a e).hom) :=
@@ -173,7 +173,7 @@ theorem IsCharged.exists_whiskerRight_eq_of_simple {c : Z} [Simple c] (hc : T.in
             rw [hs, whiskerLeft_id, Category.id_comp]
         _ = e ◁ s ≫ e ◁ ψ := by rw [whiskerLeft_comp, Category.assoc, hψM]
         _ = 𝟙 (e ⊗ c) := by rw [← whiskerLeft_comp, hs, whiskerLeft_id]
-    unfold Centralize
+    simp only [Centralizes, doubleBraiding, Iso.trans_hom]
     rw [← cancel_epi (β_ e c).hom, reassoc_of% h5, Category.comp_id]
   rcases hT.eq_unit_or_fermion c inferInstance hc hcent with ⟨⟨u⟩⟩ | ⟨⟨u⟩⟩
   · -- the unit object: a natural scalar, constant on the connected part

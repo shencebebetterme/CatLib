@@ -93,19 +93,19 @@ omit [CharZero k] in
 vector spaces whose image contains its centralizer. -/
 theorem exists_superVec_embedding {ψ : M} (hψ : Simple ψ) (hψ1 : IsEmpty (ψ ≅ 𝟙_ M))
     (hψψ : Nonempty (ψ ⊗ ψ ≅ 𝟙_ M)) (hβ : (β_ ψ ψ).hom = (-1 : k) • 𝟙 (ψ ⊗ ψ))
-    (hc : ∀ Y : M, Simple Y → Centralize Y ψ → Nonempty (Y ≅ 𝟙_ M) ∨ Nonempty (Y ≅ ψ)) :
+    (hc : ∀ Y : M, Simple Y → Centralizes Y ψ → Nonempty (Y ≅ 𝟙_ M) ∨ Nonempty (Y ≅ ψ)) :
     ∃ (s : (SuperVec k).1 ⥤ M) (_ : s.Braided), s.Additive ∧ s.Linear k ∧ s.Full ∧ s.Faithful ∧
-      centralizer s.essImage ≤ s.essImage := by
+      braidedCentralizer s.essImage ≤ s.essImage := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := M)
   classical
   let _ : RigidCategory M := AdmitsMultitensor.rigidCategory k M
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := M)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := M)
   let P : ObjectProperty M := fun X => Nonempty (X ≅ ψ)
-  let K : ObjectProperty M := centralizer P
+  let K : ObjectProperty M := braidedCentralizer P
   have hK : AdmitsFusion k K.FullSubcategory := IsThickMonoidal.isFusion_fullSubcategory k K
   have hψK : K ψ := fun Y ⟨e⟩ => by
-    refine Centralize.of_iso_right e.symm ?_
+    refine Centralizes.of_iso_right e.symm ?_
     rw [centralize_iff, hβ, Linear.smul_comp, Linear.comp_smul, Category.comp_id, smul_smul]
     simp
   let ψK : K.FullSubcategory := ⟨ψ, hψK⟩

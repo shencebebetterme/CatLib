@@ -3,13 +3,13 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Properties
 /-
 The double centralizer theorem for a family of simple objects with two-sided duals and a cyclic
 trace.
 -/
 public import CatLib.TensorCategory.Pivotal.HaarDecomposition
 public import CatLib.TensorCategory.Pivotal.ModularityCriterion
-public import CatLib.TensorCategory.Centralizer.Laws
 public import Mathlib.Data.Matrix.Mul
 
 @[expose] public section
@@ -111,8 +111,8 @@ theorem dual_mem_of_forall_monodromy_eq_id (dual : I → I)
     (hdual : ∀ i, Nonempty (X' i ≅ X (dual i))) (K : Finset I) (w : I)
     (hw : ∀ i ∈ K, monodromy (X w) (X i) = 𝟙 (X w ⊗ X i)) (i : I) (hi : i ∈ K) :
     monodromy (X (dual w)) (X i) = 𝟙 (X (dual w) ⊗ X i) :=
-  CatLib.TensorCategory.Centralize.of_iso_left (hdual w).some
-    (CatLib.TensorCategory.Centralize.of_exactPairing (X := X w) (X' := X' w) (hw i hi))
+  CatLib.Centralizes.of_iso_left (hdual w).some
+    (CatLib.Centralizes.dual_left (X := X w) (D := X' w) (hw i hi))
 
 omit [Linear k C] [MonoidalPreadditive C] [MonoidalLinear k C] [∀ i, ExactPairing (X i) (X' i)]
   [∀ i, ExactPairing (X' i) (X i)] in
@@ -122,8 +122,8 @@ theorem idx_mem_of_forall_monodromy_eq_id (K : Finset I) (y z : I)
     (hz : ∀ i ∈ K, monodromy (X z) (X i) = 𝟙 (X z ⊗ X i))
     (D : Decomposition X (X y ⊗ X z)) (j : Fin D.n) (i : I) (hi : i ∈ K) :
     monodromy (X (D.idx j)) (X i) = 𝟙 (X (D.idx j) ⊗ X i) :=
-  CatLib.TensorCategory.Centralize.of_retract ⟨D.ι j, D.π j, D.ι_π j⟩
-    (CatLib.TensorCategory.Centralize.tensor_left (hy i hi) (hz i hi))
+  CatLib.Centralizes.of_retract ⟨D.ι j, D.π j, D.ι_π j⟩
+    (CatLib.Centralizes.tensor_left (hy i hi) (hz i hi))
 
 omit [Preadditive C] [Linear k C] [MonoidalPreadditive C] [MonoidalLinear k C]
   [∀ i, ExactPairing (X i) (X' i)] [∀ i, ExactPairing (X' i) (X i)] in

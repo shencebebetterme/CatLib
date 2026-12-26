@@ -191,8 +191,8 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C] [BraidedCatego
 direct product braiding centralize each other: the double braiding of `T (X, 𝟙)` and
 `T (𝟙, Y)` is an identity. -/
 theorem centralize_sectL_sectR (hT : CatLib.TensorCategory.IsProdBraided T) (X : C) (Y : D) :
-    CatLib.TensorCategory.Centralize (T.obj (X, 𝟙_ D)) (T.obj (𝟙_ C, Y)) := by
-  unfold CatLib.TensorCategory.Centralize
+    CatLib.Centralizes (T.obj (X, 𝟙_ D)) (T.obj (𝟙_ C, Y)) := by
+  unfold CatLib.Centralizes
   have h1 := hT X (𝟙_ C) (𝟙_ D) Y
   have h2 := hT (𝟙_ C) X Y (𝟙_ D)
   have h3 : ((β_ (T.obj (X, 𝟙_ D)) (T.obj (𝟙_ C, Y))).hom ≫
@@ -201,7 +201,7 @@ theorem centralize_sectL_sectR (hT : CatLib.TensorCategory.IsProdBraided T) (X :
     rw [Category.assoc, ← h2, ← Category.assoc, ← h1, Category.assoc, ← T.map_comp]
     have h4 : Prod.mkHom (β_ X (𝟙_ C)).hom (β_ (𝟙_ D) Y).hom ≫
         Prod.mkHom (β_ (𝟙_ C) X).hom (β_ Y (𝟙_ D)).hom = 𝟙 ((X, 𝟙_ D) ⊗ (𝟙_ C, Y)) :=
-      Prod.ext (CatLib.TensorCategory.centralize_unit_right X) (CatLib.TensorCategory.centralize_unit_left Y)
+      Prod.ext (CatLib.Centralizes.unit_right X) (CatLib.Centralizes.unit_left Y)
     rw [h4, T.map_id, Category.comp_id, Category.id_comp]
   exact (cancel_mono (μ T (X, 𝟙_ D) (𝟙_ C, Y))).mp h3
 

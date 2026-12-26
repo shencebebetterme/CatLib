@@ -117,7 +117,7 @@ theorem metric_iff_muger :
   let := AdmitsFusion.ofExisting k C
   let := finiteUnits k C
   obtain ⟨x,hx,hq⟩ := preMetricGroupOf k C
-  rw [PreMetricForm.isMetric_iff_injective, ← trivialMuger_iff]
+  rw [PreMetricForm.isMetric_iff_injective, ← hasTrivialMugerCenter_iff_isMugerNondegenerate]
   exact (hx.hasTrivialMugerCenter_iff_polarNondegenerate (fusionForm k C).asQuadraticMap
     (fun g => hq g _ ⟨Iso.refl _⟩)).symm
 

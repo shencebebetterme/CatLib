@@ -112,7 +112,7 @@ end Monoidal
 section Functor
 
 variable {D : Type u₁} [Category.{v₁} D] [MonoidalCategory D] (G : D ⥤ C) [G.Monoidal]
-  (h : ∀ d, Centralize (G.obj d) A)
+  (h : ∀ d, Centralizes (G.obj d) A)
 
 omit [HasCoequalizers C] [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
   [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)] in

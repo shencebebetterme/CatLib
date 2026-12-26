@@ -3,8 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
 public import CatLib.CategoryTheory.Semisimple.Schur
-public import CatLib.TensorCategory.MuegerCentre.Basic
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 
 @[expose] public section
@@ -20,30 +20,17 @@ centralizers in a full braided subcategory with those in the ambient category.
 
 open CategoryTheory MonoidalCategory Limits
 
-namespace CatLib.FusionCategory
+namespace CatLib
 
 universe v u
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 
-/-- Centralizing only depends on the isomorphism class of the first object. -/
-theorem Centralizes.of_iso_left {X X' Y : C} (e : X ≅ X') (h : Centralizes X Y) :
-    Centralizes X' Y :=
-  (h.symm.of_iso_right e).symm
-
 /-- An object that centralizes each summand of a biproduct centralizes the biproduct. -/
 theorem Centralizes.of_isBilimit_right [Preadditive C] [MonoidalPreadditive C] {J : Type*}
     [Fintype J] {f : J → C} {b : Bicone f} (hb : b.IsBilimit) {X : C}
-    (h : ∀ j, Centralizes X (f j)) : Centralizes X b.pt := by
-  have total : X ◁ 𝟙 b.pt = ∑ j, X ◁ b.π j ≫ X ◁ b.ι j := by
-    rw [← IsBilimit.total hb, whiskerLeft_sum]
-    exact Finset.sum_congr rfl fun j _ => whiskerLeft_comp X _ _
-  unfold Centralizes
-  rw [← Category.id_comp (_ ≫ _), ← whiskerLeft_id, total, Preadditive.sum_comp]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [Category.assoc, Centralizes.whiskerLeft_comp_monodromy X (b.ι j),
-    ← Category.assoc (β_ X _).hom,
-    show (β_ X (f j)).hom ≫ (β_ (f j) X).hom = 𝟙 _ from h j, Category.id_comp]
+    (h : ∀ j, Centralizes X (f j)) : Centralizes X b.pt :=
+  (Centralizes.of_isBilimit hb fun j => (h j).symm).symm
 
 section Semisimple
 
@@ -57,21 +44,21 @@ theorem Centralizes.of_forall_simple {X : C} (h : ∀ Y : C, Simple Y → Centra
   exact (Centralizes.of_isBilimit_right hb fun i => h _ (hf i)).of_iso_right e.symm
 
 /-- In a semisimple category transparency can be tested on the simple objects. -/
-theorem muegerCentre_iff_simple {X : C} :
-    muegerCentre C X ↔ ∀ Y : C, Simple Y → Centralizes X Y :=
-  ⟨fun h Y _ => muegerCentre_iff.mp h Y,
-    fun h => muegerCentre_iff.mpr (Centralizes.of_forall_simple h)⟩
+theorem mugerCenter_iff_simple {X : C} :
+    mugerCenter C X ↔ ∀ Y : C, Simple Y → Centralizes X Y :=
+  ⟨fun h Y _ => mugerCenter_iff.mp h Y,
+    fun h => mugerCenter_iff.mpr (Centralizes.of_forall_simple h)⟩
 
 omit [MonoidalPreadditive C] in
 /-- A semisimple category has trivial Müger centre if its only simple transparent object is the
 unit, up to isomorphism. -/
-theorem hasTrivialMuegerCentre_of_simple
-    (h : ∀ X : C, Simple X → muegerCentre C X → Nonempty (X ≅ 𝟙_ C)) :
-    HasTrivialMuegerCentre C := by
+theorem hasTrivialMugerCenter_of_simple
+    (h : ∀ X : C, Simple X → mugerCenter C X → Nonempty (X ≅ 𝟙_ C)) :
+    HasTrivialMugerCenter C := by
   intro X hX
   obtain ⟨n, f, b, hf, ⟨hb⟩, ⟨e⟩⟩ := HasSimpleBiproducts.decompose X
   have hi : ∀ i, Nonempty (f i ≅ 𝟙_ C) := fun i =>
-    h _ (hf i) ((muegerCentre C).prop_of_retract
+    h _ (hf i) ((mugerCenter C).prop_of_retract
       ⟨b.ι i ≫ e.inv, e.hom ≫ b.π i, by simp [b.ι_π]⟩ hX)
   let u : ∀ i, f i ≅ 𝟙_ C := fun i => (hi i).some
   refine ⟨n,
@@ -87,10 +74,10 @@ theorem hasTrivialMuegerCentre_of_simple
 omit [MonoidalPreadditive C] in
 /-- In a semisimple category with simple unit, the Müger centre is trivial exactly when every
 simple transparent object is isomorphic to the unit. -/
-theorem hasTrivialMuegerCentre_iff_simple [HasKernels C] [Simple (𝟙_ C)] :
-    HasTrivialMuegerCentre C ↔
-      ∀ X : C, Simple X → muegerCentre C X → Nonempty (X ≅ 𝟙_ C) := by
-  refine ⟨fun h X hX hX' => ?_, hasTrivialMuegerCentre_of_simple⟩
+theorem hasTrivialMugerCenter_iff_simple [HasKernels C] [Simple (𝟙_ C)] :
+    HasTrivialMugerCenter C ↔
+      ∀ X : C, Simple X → mugerCenter C X → Nonempty (X ≅ 𝟙_ C) := by
+  refine ⟨fun h X hX hX' => ?_, hasTrivialMugerCenter_of_simple⟩
   obtain ⟨n, b, ⟨hb⟩, ⟨e⟩⟩ := h X hX'
   by_contra hne
   refine id_nonzero X ?_
@@ -116,12 +103,12 @@ theorem centralizes_fullSubcategory_iff (X Y : P.FullSubcategory) :
 
 /-- An object is transparent in a full monoidal subcategory exactly when it lies in the
 centralizer of that subcategory. -/
-theorem muegerCentre_fullSubcategory_iff (X : P.FullSubcategory) :
-    muegerCentre P.FullSubcategory X ↔ centralizer P X.obj :=
-  ⟨fun h Y hY => (centralizes_fullSubcategory_iff X ⟨Y, hY⟩).mp (muegerCentre_iff.mp h ⟨Y, hY⟩),
-    fun h => muegerCentre_iff.mpr fun Y =>
+theorem mugerCenter_fullSubcategory_iff (X : P.FullSubcategory) :
+    mugerCenter P.FullSubcategory X ↔ braidedCentralizer P X.obj :=
+  ⟨fun h Y hY => (centralizes_fullSubcategory_iff X ⟨Y, hY⟩).mp (mugerCenter_iff.mp h ⟨Y, hY⟩),
+    fun h => mugerCenter_iff.mpr fun Y =>
       (centralizes_fullSubcategory_iff X Y).mpr (h Y.obj Y.property)⟩
 
 end FullSubcategory
 
-end CatLib.FusionCategory
+end CatLib

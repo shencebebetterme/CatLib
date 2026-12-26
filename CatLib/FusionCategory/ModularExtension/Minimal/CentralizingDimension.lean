@@ -68,7 +68,7 @@ norms of the simple objects in `D` and of those centralizing `D` is the global d
 theorem sum_squaredNorm_mul_sum_centralizer [BraidedCategory M] [Fintype (SimpleClass M)]
     (hM : HasTrivialMugerCenter M) (D : ObjectProperty M) [IsThickMonoidal D] :
     (∑ a ∈ Finset.univ.filter (fun a : SimpleClass M => D a.rep), squaredNorm k a.rep) *
-        ∑ a ∈ Finset.univ.filter (fun a : SimpleClass M => centralizer D a.rep),
+        ∑ a ∈ Finset.univ.filter (fun a : SimpleClass M => braidedCentralizer D a.rep),
           squaredNorm k a.rep =
       globalDim k M := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := M)
@@ -105,7 +105,7 @@ theorem sum_squaredNorm_mul_sum_centralizer [BraidedCategory M] [Fintype (Simple
     (Finset.mem_univ _) (fun i _ => Finset.mem_univ _)
     (fun y _ z _ => ⟨(nonempty_decomposition_out k (y.rep ⊗ z.rep)).some,
       fun j => Finset.mem_univ _⟩)
-    (Finset.univ.filter fun a => centralizer D a.rep) {one} (fun w => ?_) (fun w => ?_)
+    (Finset.univ.filter fun a => braidedCentralizer D a.rep) {one} (fun w => ?_) (fun w => ?_)
   · rw [globalDim_eq_finsum, finsum_eq_sum_of_fintype]
     simp only [hsq]
     rw [key, Finset.sum_singleton, h1, mul_one]
@@ -116,7 +116,7 @@ theorem sum_squaredNorm_mul_sum_centralizer [BraidedCategory M] [Fintype (Simple
     · rintro rfl
       exact ⟨Finset.mem_filter.2 ⟨Finset.mem_univ _,
         IsThickMonoidal.prop_of_iso D e1.symm D.prop_unit⟩,
-        fun i _ => (centralize_unit_left (X i)).of_iso_left e1.symm⟩
+        fun i _ => (Centralizes.unit_left (X i)).of_iso_left e1.symm⟩
     · rintro ⟨-, hw⟩
       obtain ⟨e⟩ := (hasTrivialMugerCenter_iff_forall_simple k).1 hM w.rep inferInstance
         fun V _ => (centralizer_iff_forall_simpleClass k (⊤ : ObjectProperty M) _).2

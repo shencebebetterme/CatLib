@@ -4,6 +4,9 @@ Authors: shence
 Created: 2026-12-26 19:09:53 +08:00
 -/
 module
+public import CatLib.TensorCategory.Functor.Equivalence.Laws
+public import CatLib.Modular.MugerNondegeneracy
+public import CatLib.TensorCategory.BraidedAutoequivalence
 
 public import CatLib.QuantumTopology.AbelianCohomology
 public import CatLib.QuantumTopology.GradedPushforward
@@ -11,7 +14,6 @@ public import CatLib.FusionCategory.Pointed.BraidedReconstruction
 public import CatLib.TensorCategory.SimpleClassDuality
 public import CatLib.TensorCategory.Braided.Fusion
 public import CatLib.TensorCategory.UnitScalar
-public import CatLib.QuantumTopology.Braided
 public import CatLib.FusionCategory.Pointed.BraidedQuadratic
 public import CatLib.Models.GradedVec.Twist.BraidedClassification
 public import CatLib.Models.GradedVec.TwistedFusion

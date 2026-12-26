@@ -3,9 +3,9 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Simple
 public import CatLib.TensorCategory.Center.Semisimple.Induction.Fusion
 public import CatLib.TensorCategory.Center.Semisimple.Induction.Twist
-public import CatLib.TensorCategory.MuegerCentre.Families
 
 @[expose] public section
 attribute [local instance] CatLib.FusionCenter.centerRigid
@@ -35,13 +35,13 @@ variable {k : Type w} [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [A
 
 include k in
 /-- The Müger centre of the centre is trivial. -/
-theorem hasTrivialMuegerCentre : HasTrivialMuegerCentre (Center C) := by
+theorem hasTrivialMuegerCentre : HasTrivialMugerCenter (Center C) := by
   have := FiniteAbelianCategory.finite_simples (k := k) (C := C)
   let := Fintype.ofFinite (SimpleClass C)
   have := IsMultifusionCategory.schur k (C := Center C)
   have := simple_unit k (C := Center C)
   obtain ⟨u, e, -, hI⟩ := exists_isInduced_rep (k := k) (C := C)
-  refine hasTrivialMuegerCentre_of_simple fun W _ hW => ?_
+  refine hasTrivialMugerCenter_of_simple fun W _ hW => ?_
   obtain ⟨hhom, n, a, v, htot⟩ := exists_total_of_muegerCentre hI W hW
   obtain ⟨j, hj⟩ : ∃ j, v j ≠ 0 := by
     by_contra hall

@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Image
 public import CatLib.CategoryTheory.Monoidal.InversePairing
 public import CatLib.FusionCategory.ModularExtension.OddAmbient.OddPart
 
@@ -94,7 +95,7 @@ theorem nonempty_iso_unit_of_natural {a : A.carrier} [Simple a] (ha : A.even.pro
       rw [← comp_whiskerRight, ← hr, r.retract, id_whiskerRight]
     have h'' := congrArg (· ≫ r.r ▷ b) h'
     simp only [Category.assoc, hr', Category.comp_id, zero_comp, sub_eq_zero] at h''
-    rw [Centralizes, h'', Iso.hom_inv_id]
+    rw [centralize_iff, h'', Iso.hom_inv_id]
   obtain ⟨a₀, ⟨e⟩⟩ := ha
   have hsc : HasScalarEnd ℂ a₀ := by
     have := Simple.of_iso e
@@ -104,14 +105,9 @@ theorem nonempty_iso_unit_of_natural {a : A.carrier} [Simple a] (ha : A.even.pro
     · simp [A.incl.map_smul, HasScalarEnd.smul_id]
   have := IsMultifusionCategory.schur ℂ (C := B)
   have : Simple a₀ := simple_of_hasScalarEnd (k := ℂ) a₀
-  have htr : muegerCentre B a₀ := muegerCentre_iff.2 fun c => by
-    refine A.incl.map_injective ?_
-    have hc : Centralizes (A.incl.obj a₀) (A.incl.obj c) :=
-      Centralizes.of_iso_left e.symm (hcen _ (A.even_prop_obj c))
-    rw [← cancel_epi (Functor.LaxMonoidal.μ A.incl a₀ c)]
-    simp only [Functor.map_comp, Functor.map_braiding, Category.assoc]
-    simp [reassoc_of% (show (β_ (A.incl.obj a₀) (A.incl.obj c)).hom ≫
-        (β_ (A.incl.obj c) (A.incl.obj a₀)).hom = 𝟙 _ from hc)]
+  have htr : mugerCenter B a₀ := mugerCenter_iff.2 fun c => by
+    exact Centralizes.of_map A.incl
+      (Centralizes.of_iso_left e.symm (hcen _ (A.even_prop_obj c)))
   rcases A.eq_or_of_muegerCentre a₀ ‹Simple a₀› htr with h1 | h1
   on_goal 1 => obtain ⟨i⟩ := h1
   on_goal 2 => obtain ⟨i⟩ := h1

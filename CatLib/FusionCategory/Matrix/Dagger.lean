@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Properties
 /-
 The dagger of the matrix model `CatLib.FusionCategory.FusionMat.Basic` over the complex numbers: the conjugate
 transpose, and its compatibility with the tensor product, the associativity morphisms, the unit
@@ -10,7 +11,6 @@ morphisms and the braiding when the F-symbols and the R-symbols are unitary. The
 category over the complex numbers is a unitary modular category.
 -/
 public import CatLib.FusionCategory.Matrix.Braiding
-public import CatLib.TensorCategory.Centralizer.Laws
 public import CatLib.FusionCategory.Unitarity.Lifting.CStarOfPositive
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
@@ -174,9 +174,9 @@ each other. -/
 theorem not_centralize {s t u : S} (h : N s t u) {c c' : k}
     (hc : R.v s t u ≫ (β_ (R.X s) (R.X t)).hom = c • R.v t s u)
     (hc' : R.v t s u ≫ (β_ (R.X t) (R.X s)).hom = c' • R.v s t u) (hne : c * c' ≠ 1) :
-    ¬ Centralize (R.X s) (R.X t) := by
+    ¬ Centralizes (R.X s) (R.X t) := by
   intro hcen
-  unfold Centralize at hcen
+  simp only [Centralizes, doubleBraiding, Iso.trans_hom] at hcen
   have h1 : R.v s t u = (c * c') • R.v s t u := by
     conv_lhs => rw [← Category.comp_id (R.v s t u), ← hcen, reassoc_of% hc, Linear.smul_comp,
       hc', smul_smul]
@@ -192,14 +192,14 @@ theorem not_centralize {s t u : S} (h : N s t u) {c c' : k}
 has trivial Müger centre as soon as every object of the realisation other than the unit object
 fails to centralize some object. -/
 theorem hasTrivialMugerCenter {e : S} (ε : 𝟙_ C ≅ R.X e) (hg : R.Generates)
-    (hne : ∀ s, s ≠ e → ∃ Z : C, ¬ Centralize (R.X s) Z) : HasTrivialMugerCenter C := by
+    (hne : ∀ s, s ≠ e → ∃ Z : C, ¬ Centralizes (R.X s) Z) : HasTrivialMugerCenter C := by
   intro X hX
   obtain ⟨n, l, ι, π, h1, h2, h3⟩ := hg X
   have hl : ∀ a, l a = e := by
     intro a
     by_contra hla
     obtain ⟨Z, hZ⟩ := hne _ hla
-    exact hZ (Centralize.of_retract ⟨ι a, π a, h1 a⟩ (hX Z trivial))
+    exact hZ (Centralizes.of_retract ⟨ι a, π a, h1 a⟩ (hX Z trivial))
   let b : Bicone (fun _ : Fin n => 𝟙_ C) :=
     { pt := X
       π := fun a => π a ≫ eqToHom (by rw [hl a]) ≫ ε.inv

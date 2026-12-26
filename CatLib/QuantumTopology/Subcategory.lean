@@ -4,10 +4,12 @@ Authors: shence
 Created: 2026-12-26 17:55:04 +08:00
 -/
 module
+public import CatLib.TensorCategory.Functor.Equivalence.Laws
+public import CatLib.Modular.MugerNondegeneracy
+public import CatLib.TensorCategory.BraidedAutoequivalence
 
 public import CatLib.FusionCategory.MugerLattice
 public import CatLib.FusionCategory.ClosedSimpleRibbon
-public import CatLib.QuantumTopology.Braided
 public import CatLib.FusionCategory.Dimension.IntrinsicNonzero
 import CatLib.QuantumTopology.GlobalDimension
 public import CatLib.QuantumTopology.RibbonMatrix
@@ -34,7 +36,7 @@ theorem nondegenerate_iff_of_ne_zero (k : Type*) [Field k] [IsAlgClosed k]
     CatLib.TensorCategory.IsNondegenerate k C ↔ IsMugerNondegenerate C := by
   let := AdmitsFusion.ofExisting k C
   rw [← globalDim] at h
-  exact (CatLib.TensorCategory.isNondegenerate_iff_hasTrivialMugerCenter_of_ne_zero k h).trans trivialMuger_iff
+  exact (CatLib.TensorCategory.isNondegenerate_iff_hasTrivialMugerCenter_of_ne_zero k h).trans hasTrivialMugerCenter_iff_isMugerNondegenerate
 
 theorem nondegenerate_iff (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
     (C : Type*) [Category* C] [BraidedFusionCategory k C] :
@@ -55,7 +57,7 @@ theorem fusionSubcategory :
     (S.property.prop_prod X Y hx hy)
 
 omit [Fintype (SimpleClass C)] in
-theorem centralizer_eq : S.centralizer.property = CatLib.TensorCategory.centralizer S.property :=
+theorem centralizer_eq : S.centralizer.property = CatLib.braidedCentralizer S.property :=
   centralizerClasses_property k S.property
 
 theorem restrictTwist (r : RibbonStructure C) :

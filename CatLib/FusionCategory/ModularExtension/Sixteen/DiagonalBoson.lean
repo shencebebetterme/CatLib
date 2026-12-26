@@ -29,13 +29,13 @@ variable {M : Type u₁} [Category.{v} M] [MonoidalCategory M] [BraidedCategory 
 objects `T (x, y)` and `T (x', y')` centralize each other when `x` and `x'` do in `M` and `y`
 and `y'` do in `K`. -/
 theorem IsProdBraided.centralize_obj_obj (hT : IsProdBraided T) {x x' : M} {y y' : K}
-    (hx : Centralize x x') (hy : Centralize y y') :
-    Centralize (T.obj (x, y)) (T.obj (x', y')) := by
+    (hx : Centralizes x x') (hy : Centralizes y y') :
+    Centralizes (T.obj (x, y)) (T.obj (x', y')) := by
   have h1 := hT x x' y y'
   have h2 := hT x' x y' y
   have h3 : Prod.mkHom (β_ x x').hom (β_ y y').hom ≫ Prod.mkHom (β_ x' x).hom (β_ y' y).hom =
       𝟙 ((x, y) ⊗ (x', y') : M × K) := Prod.ext hx hy
-  unfold Centralize
+  simp only [Centralizes, doubleBraiding, Iso.trans_hom]
   rw [← cancel_mono (μ T (x, y) (x', y')), Category.assoc, ← h2, ← reassoc_of% h1, ← T.map_comp,
     h3, T.map_id, Category.comp_id, Category.id_comp]
 

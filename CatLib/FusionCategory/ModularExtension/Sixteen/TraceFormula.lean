@@ -141,7 +141,7 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.exists_finrank_selfBraid
         Module.finrank ℂ (𝟙_ M ⟶ S ⊗ S') + Module.finrank ℂ (ι.obj SVec.fermion ⟶ S ⊗ S') = 1 := by
       intro S S' hS hS' hoS hoS'
       have hs := hss S S' hS hS' hoS
-      have hc : Centralize (ι.obj SVec.fermion) (S ⊗ S') :=
+      have hc : Centralizes (ι.obj SVec.fermion) (S ⊗ S') :=
         ((isOdd_iff_anticentralize S).1 hoS).centralize_tensor
           ((isOdd_iff_anticentralize S').1 hoS')
       rw [finrank_hom_simple_simple ℂ (𝟙_ M) (S ⊗ S'),

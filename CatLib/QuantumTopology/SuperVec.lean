@@ -4,10 +4,11 @@ Authors: shence
 Created: 2026-12-26 14:03:25 +08:00
 -/
 module
+public import CatLib.Modular.MugerNondegeneracy
+public import CatLib.TensorCategory.BraidedAutoequivalence
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
 
 public import CatLib.FusionCategory.Fermionic.OddLine
-public import CatLib.QuantumTopology.Braided
 public import CatLib.QuantumTopology.VecG
 public import CatLib.TensorCategory.SlightlyDegenerate
 import CatLib.Models.GradedVec.Scalar.SimpleFamily
@@ -59,16 +60,16 @@ variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
 /-- A specified CatLib embedding identifies its domain with the whole
 Müger center, including the zero object and nonsimple sums. -/
 def superCenterEquivalence (s : SuperCenter ℂ C) :
-    LinearBraidedEquivalence ℂ (SVec ℂ) (CatLib.TensorCategory.mugerCenter C).FullSubcategory := by
-  let P := CatLib.TensorCategory.mugerCenter C
+    LinearBraidedEquivalence ℂ (SVec ℂ) (CatLib.mugerCenter C).FullSubcategory := by
+  let P := CatLib.mugerCenter C
   have h (X) : P (s.F.obj X) :=
-    (mugerCenter_iff _).mpr ((s.transparent _).mp (s.F.obj_mem_essImage X))
+    mugerCenter_iff.mpr ((s.transparent _).mp (s.F.obj_mem_essImage X))
   let j := s.toLinearBraidedEmbedding.restrict P h
   let := j.ff.full
   let := j.ff.faithful
   have : j.F.EssSurj := ⟨fun W =>
     (s.toLinearBraidedEmbedding.restrict_essImage P h W).mpr
-      ((s.transparent W.obj).mpr ((mugerCenter_iff _).mp W.property))⟩
+      ((s.transparent W.obj).mpr (mugerCenter_iff.mp W.property))⟩
   let : j.F.IsEquivalence := {}
   exact { equiv := j.F.asEquivalence, additive := j.additive, linear := j.linear,
           braided := j.braided }
@@ -79,7 +80,7 @@ theorem slightlyDegenerate_iff :
     letI := AdmitsFusion.ofExisting ℂ C
     CatLib.TensorCategory.IsSlightlyDegenerate ℂ C ↔ IsSlightlyDegenerate ℂ C := by
   let := AdmitsFusion.ofExisting ℂ C
-  let P := CatLib.TensorCategory.mugerCenter C
+  let P := CatLib.mugerCenter C
   obtain ⟨E⟩ := superVecEquivalence
   rw [CatLib.TensorCategory.IsSlightlyDegenerate, TensorCategory.isBraidedEquivalent_iff_nonempty]
   constructor
@@ -91,9 +92,9 @@ theorem slightlyDegenerate_iff :
     refine ⟨{ j with transparent := fun W => ?_ }⟩
     constructor
     · rintro ⟨V,⟨t⟩⟩ Z
-      exact (((mugerCenter_iff _).mp (F.obj V).property Z).symm.of_mono_right t.inv).symm
+      exact ((mugerCenter_iff.mp (F.obj V).property Z).symm.of_mono_right t.inv).symm
     · intro h
-      let X : P.FullSubcategory := ⟨W,(mugerCenter_iff _).mpr h⟩
+      let X : P.FullSubcategory := ⟨W,mugerCenter_iff.mpr h⟩
       exact ⟨F.objPreimage X,⟨P.ι.mapIso (F.objObjPreimageIso X)⟩⟩
   · rintro ⟨s⟩
     exact ⟨(superCenterEquivalence s).symm.trans E⟩

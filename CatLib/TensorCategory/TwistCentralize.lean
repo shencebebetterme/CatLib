@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.Centralizer
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Muger
 public import CatLib.TensorCategory.Ribbon.Properties
 
 @[expose] public section
@@ -35,9 +35,9 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 /-- A twist is multiplicative on two objects, `θ_{X ⊗ Y} = θ_X ⊗ θ_Y`, if and only if the two
 objects centralize each other. -/
 theorem IsTwist.app_tensor_eq_iff_centralize {θ : 𝟭 C ≅ 𝟭 C} (hθ : IsTwist θ) (X Y : C) :
-    θ.hom.app (X ⊗ Y) = (θ.hom.app X ⊗ₘ θ.hom.app Y) ↔ Centralize X Y := by
+    θ.hom.app (X ⊗ Y) = (θ.hom.app X ⊗ₘ θ.hom.app Y) ↔ Centralizes X Y := by
   have hiso : IsIso (θ.hom.app X ⊗ₘ θ.hom.app Y) := inferInstance
-  unfold Centralize
+  simp only [Centralizes, doubleBraiding, Iso.trans_hom]
   rw [hθ X Y, doubleBraiding, Iso.trans_hom]
   constructor
   · intro h
@@ -48,7 +48,7 @@ theorem IsTwist.app_tensor_eq_iff_centralize {θ : 𝟭 C ≅ 𝟭 C} (hθ : IsT
 /-- A twist is multiplicative on two objects that centralize each other:
 `θ_{X ⊗ Y} = θ_X ⊗ θ_Y`. -/
 theorem IsTwist.app_tensor_of_centralize {θ : 𝟭 C ≅ 𝟭 C} (hθ : IsTwist θ) {X Y : C}
-    (h : Centralize X Y) : θ.hom.app (X ⊗ Y) = (θ.hom.app X ⊗ₘ θ.hom.app Y) :=
+    (h : Centralizes X Y) : θ.hom.app (X ⊗ Y) = (θ.hom.app X ⊗ₘ θ.hom.app Y) :=
   (hθ.app_tensor_eq_iff_centralize X Y).mpr h
 
 end CatLib.TensorCategory

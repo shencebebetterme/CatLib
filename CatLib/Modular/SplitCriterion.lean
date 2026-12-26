@@ -4,13 +4,14 @@ Authors: shence
 Created: 2026-12-26 17:31:08 +08:00
 -/
 module
+public import CatLib.TensorCategory.Functor.Equivalence.Laws
+public import CatLib.TensorCategory.BraidedAutoequivalence
 
 public import CatLib.Modular.HopfLinkCharacters
 public import CatLib.Modular.MugerNondegeneracy
 public import CatLib.FusionCategory.Dimension.IntrinsicNonzero
 public import CatLib.FusionCategory.Center.PivotalDimensionSquare
 public import CatLib.TensorCategory.Ribbon.Spherical
-import CatLib.QuantumTopology.Braided
 import CatLib.QuantumTopology.RibbonMatrix
 import CatLib.TensorCategory.ModularityCriterion.Theorems
 
@@ -55,7 +56,7 @@ theorem RibbonStructure.isModular_iff_of_split [Fintype (SimpleClass C)] (s : Is
     r.IsModular k ↔ (∑ i : SimpleClass C, ribbonSimpleDimensionOver k r i ^ 2) ≠ 0 ∧
       IsMugerNondegenerate C := by
   rw [← QuantumTopology.modularCriterion, ← QuantumTopology.premodularDim,
-    ← QuantumTopology.trivialMuger_iff]
+    ← CatLib.hasTrivialMugerCenter_iff_isMugerNondegenerate]
   exact CatLib.TensorCategory.isModular_iff_premodularDim_ne_zero_and_hasTrivialMugerCenter
     k r.θ (QuantumTopology.premodular k r) (fun X h => @s X h)
 

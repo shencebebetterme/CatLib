@@ -56,7 +56,7 @@ structure MinimalModularExtension where
   [inclFull : incl.Full]
   [inclFaithful : incl.Faithful]
   /-- The extension is minimal: the centralizer of the image of the Müger centre is the image. -/
-  centralizer_eq : centralizer ((muegerCentre B).map incl) = incl.essImage
+  centralizer_eq : braidedCentralizer ((mugerCenter B).map incl) = incl.essImage
 
 namespace MinimalModularExtension
 

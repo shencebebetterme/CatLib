@@ -58,8 +58,8 @@ theorem isDeligneProduct_tensor_centralizer_of_isNondegenerate_fullSubcategory
     {k : Type w} [Field k] [IsAlgClosed k] {E : Type u} [Category.{v} E] [Preadditive E]
     [Linear k E] [MonoidalCategory E] [BraidedCategory E] [AdmitsFusion k E] (K : ObjectProperty E)
     [IsThickMonoidal K] (hK : IsNondegenerate k K.FullSubcategory) :
-    IsDeligneProduct k ((K.ι.prod (centralizer K).ι) ⋙ tensor E) ∧
-      (IsNondegenerate k E ↔ IsNondegenerate k (centralizer K).FullSubcategory) := by
+    IsDeligneProduct k ((K.ι.prod (braidedCentralizer K).ι) ⋙ tensor E) ∧
+      (IsNondegenerate k E ↔ IsNondegenerate k (braidedCentralizer K).FullSubcategory) := by
   classical
   have hsplit : ∀ X : E, Simple X → ∀ f : X ⟶ X, ∃ c : k, f = c • 𝟙 X :=
     AdmitsLocallyFinite.exists_eq_smul_id_of_simple k
@@ -104,10 +104,10 @@ algebra `A` of a braided fusion category `C` with trivial Müger centre the func
 central functor, exhibits the Drinfeld centre of `ProjMod A` as their Deligne product, and `K'`
 is a fusion category with trivial Müger centre. -/
 theorem factorization_central (hM : HasTrivialMugerCenter C) (hA : IsCondensable k A) :
-    IsDeligneProduct k (((central A).prod (centralizer (central A).essImage).ι) ⋙
+    IsDeligneProduct k (((central A).prod (braidedCentralizer (central A).essImage).ι) ⋙
         tensor (Center (ProjMod A))) ∧
-      AdmitsFusion k (centralizer (central A).essImage).FullSubcategory ∧
-      HasTrivialMugerCenter (centralizer (central A).essImage).FullSubcategory := by
+      AdmitsFusion k (braidedCentralizer (central A).essImage).FullSubcategory ∧
+      HasTrivialMugerCenter (braidedCentralizer (central A).essImage).FullSubcategory := by
   obtain ⟨hZ, hZM⟩ := isFusion_drinfeldCenter k hA
   have := central_full hM hA.2.2
   have := central_faithful_of_finrank_eq_one hA.2.2
@@ -121,7 +121,7 @@ theorem factorization_central (hM : HasTrivialMugerCenter C) (hA : IsCondensable
     exact h.hasTrivialMugerCenter_iff.mp hM
   obtain ⟨hT, hiff⟩ := isDeligneProduct_tensor_centralizer_of_isNondegenerate_fullSubcategory
     (central A).essImage ((isNondegenerate_iff_hasTrivialMugerCenter k).mpr hKM)
-  have hK'F : AdmitsFusion k (centralizer (central A).essImage).FullSubcategory :=
+  have hK'F : AdmitsFusion k (braidedCentralizer (central A).essImage).FullSubcategory :=
     IsThickMonoidal.isFusion_fullSubcategory k _
   refine ⟨?_, hK'F, (isNondegenerate_iff_hasTrivialMugerCenter k).mp
     (hiff.mp ((isNondegenerate_iff_hasTrivialMugerCenter k).mpr hZM))⟩
@@ -173,8 +173,8 @@ theorem isDeligneProduct_central_prod_centerLift (hM : HasTrivialMugerCenter C)
   have : IsIdempotentComplete C :=
     SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite (k := k)
   obtain ⟨hT, -, -⟩ := ProjMod.factorization_central k hM hA
-  let L : LocalMod A ⥤ (centralizer (ProjMod.central A).essImage).FullSubcategory :=
-    (centralizer (ProjMod.central A).essImage).lift (centerLift hA.2.1)
+  let L : LocalMod A ⥤ (braidedCentralizer (ProjMod.central A).essImage).FullSubcategory :=
+    (braidedCentralizer (ProjMod.central A).essImage).lift (centerLift hA.2.1)
       (centralizer_centerLift hA.2.1)
   have : L.Additive := toCentralizer_additive hA.2.1
   have : L.Linear k := toCentralizer_linear k hA.2.1

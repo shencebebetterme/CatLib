@@ -243,7 +243,7 @@ theorem isMinimalExtension : IsMinimalExtension (ι h) where
     ext Y
     constructor
     · intro hY
-      have hp : Centralize Y ((realization h).X p) :=
+      have hp : Centralizes Y ((realization h).X p) :=
         (hY _ ⟨SVec.fermion, by rw [SVec.mugerCenter_eq_top]; trivial,
           ⟨Iso.refl _⟩⟩).of_iso_right (ιObjFermion h)
       let d := (realization_generates h).decomp Y
@@ -253,12 +253,12 @@ theorem isMinimalExtension : IsMinimalExtension (ι h) where
       obtain ⟨u, hN, hne⟩ := h.centralizer s hse hsp
       exact (realization h).not_centralize hN (realization_v_braiding h s p u)
         (realization_v_braiding h p s u) hne
-        (Centralize.of_retract ⟨d.ι s i, d.π s i, d.ι_π s i⟩ hp)
+        (Centralizes.of_retract ⟨d.ι s i, d.π s i, d.ι_π s i⟩ hp)
     · rintro ⟨Z, ⟨i⟩⟩ W ⟨X, -, ⟨j⟩⟩
       have hZ : mugerCenter SVec.1 Z := by
         rw [SVec.mugerCenter_eq_top]
         trivial
-      exact ((Centralize.map (ι h) (hZ X trivial)).of_iso_left i).of_iso_right j
+      exact ((Centralizes.map (ι h) (hZ X trivial)).of_iso_left i).of_iso_right j
 
 /-- The matrix model, as a modular extension of the category of super vector spaces. -/
 noncomputable def extension : ModularExtension SVec.1 where

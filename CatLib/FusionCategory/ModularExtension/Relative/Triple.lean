@@ -61,9 +61,9 @@ structure IsCentralTriple (η : E ⥤ C) [η.Braided] (ι : C ⥤ M) [ι.Braided
   isCentralEmbedding_left : IsCentralEmbedding a
   isCentralEmbedding_right : IsCentralEmbedding b
   isCentralEmbedding_rev : IsCentralEmbedding z
-  centralize_left_right : ∀ X Y, Centralize (a.obj X) (b.obj Y)
-  centralize_left_rev : ∀ X Y, Centralize (a.obj X) (z.obj Y)
-  centralize_right_rev : ∀ X Y, Centralize (b.obj X) (z.obj Y)
+  centralize_left_right : ∀ X Y, Centralizes (a.obj X) (b.obj Y)
+  centralize_left_rev : ∀ X Y, Centralizes (a.obj X) (z.obj Y)
+  centralize_right_rev : ∀ X Y, Centralizes (b.obj X) (z.obj Y)
   monoidallyIso_rev : MonoidallyIso (ι ⋙ a ⋙ Center.forget F)
     (RevBraided.toRev j ⋙ z ⋙ Center.forget F)
   monoidallyIso_right : MonoidallyIso (η ⋙ ι ⋙ a ⋙ Center.forget F)

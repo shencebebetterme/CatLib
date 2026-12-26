@@ -4,12 +4,14 @@ Authors: shence
 Created: 2026-12-26 12:23:44 +08:00
 -/
 module
+public import CatLib.TensorCategory.Functor.Equivalence.Laws
+public import CatLib.Modular.MugerNondegeneracy
+public import CatLib.TensorCategory.BraidedAutoequivalence
 
 public import CatLib.QuantumTopology.RibbonMatrix
 public import CatLib.Modular.DataEquiv
 public import CatLib.TensorCategory.GaussSum
 public import CatLib.Modular.MignardSchauenburg.Families
-public import CatLib.QuantumTopology.Braided
 
 /-! # Ribbon traces and unnormalized modular data across the two conventions
 

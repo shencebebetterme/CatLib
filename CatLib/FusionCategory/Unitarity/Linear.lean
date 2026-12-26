@@ -3,10 +3,10 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Muger
 public import CatLib.TensorCategory.Unitary.Coherence
 public import CatLib.CategoryTheory.Dagger.Positive
 public import CatLib.TensorCategory.Existence
-public import CatLib.TensorCategory.Centralizer
 public import Mathlib.Algebra.Module.LinearMap.Defs
 public import Mathlib.Basic.Complex.Basic
 

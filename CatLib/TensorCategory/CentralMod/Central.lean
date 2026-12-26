@@ -3,9 +3,9 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Muger
 public import CatLib.CategoryTheory.KaroubiCenter
 public import CatLib.TensorCategory.CentralMod.Fusion
-public import CatLib.TensorCategory.Centralizer
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -38,7 +38,7 @@ variable {M : Type u} [Category.{v} M] [MonoidalCategory M] {L : Center M} [MonO
 
 /-- The half-braiding of an object that centralizes `L` is natural for all morphisms of free
 modules over the underlying algebra of `L`. -/
-theorem whiskerLeft_comp_inc_halfBraiding {T : Center M} (hT : Centralize T L)
+theorem whiskerLeft_comp_inc_halfBraiding {T : Center M} (hT : Centralizes T L)
     {W W' : FreeMod L.1} (g : W ⟶ W') :
     (of T.1 : FreeMod L.1) ◁ g ≫
         inc (T.2.β W'.obj).hom =
@@ -60,7 +60,7 @@ theorem whiskerLeft_comp_inc_halfBraiding {T : Center M} (hT : Centralize T L)
 variable [IsCommMonObj L]
 
 /-- The half-braiding of the free module on an object that centralizes `L`. -/
-def liftHalfBraiding {T : Center M} (hT : Centralize T L) :
+def liftHalfBraiding {T : Center M} (hT : Centralizes T L) :
     HalfBraiding (of T.1 : FreeMod L.1) where
   β W := FreeMod.incIso (T.2.β W.obj)
   monoidal U U' := by
@@ -70,7 +70,7 @@ def liftHalfBraiding {T : Center M} (hT : Centralize T L) :
   naturality f := whiskerLeft_comp_inc_halfBraiding hT f
 
 variable {D : Type u₁} [Category.{v₁} D] (G : D ⥤ Center M)
-  (h : ∀ d, Centralize (G.obj d) L)
+  (h : ∀ d, Centralizes (G.obj d) L)
 
 variable (L) in
 /-- The composite of `G` with the forgetful functor and the free module functor. -/

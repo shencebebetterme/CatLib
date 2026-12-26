@@ -70,13 +70,13 @@ theorem exists_isCharged_drinfeldCenter {f : C} (hf : mugerCenter C f) [Simple f
   · exact (Center.forget _).map_injective
       (hβ.trans (by rw [Functor.map_neg, CategoryTheory.Functor.map_id]; rfl))
   · rintro c hc ⟨V, ⟨e⟩⟩ hcent
-    have hV : mugerCenter C V := (mugerCenter_iff C).2 fun W => Centralize.of_map F
+    have hV : mugerCenter C V := mugerCenter_iff.2 fun W => Centralizes.of_map F
       ((hcent _ (F.obj_mem_essImage W)).of_iso_left e.symm)
     have : Simple V := (hsimple V).1 (Simple.of_iso e)
     rcases hf' V hV inferInstance with ⟨⟨i⟩⟩ | ⟨⟨i⟩⟩
     · exact Or.inl ⟨e.symm ≪≫ F.mapIso i ≪≫ (Functor.Monoidal.εIso F).symm⟩
     · exact Or.inr ⟨e.symm ≪≫ F.mapIso i⟩
   · rintro _ ⟨W, ⟨e⟩⟩
-    exact (Centralize.map F ((mugerCenter_iff C).1 hf W)).of_iso_right e
+    exact (Centralizes.map F (mugerCenter_iff.1 hf W)).of_iso_right e
 
 end CatLib.TwoCategory

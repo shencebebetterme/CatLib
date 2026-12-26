@@ -163,7 +163,7 @@ theorem IsOdd.monodromy {N : A.carrier} (hN : A.IsOdd N) :
   have hMi : ∀ i, (β_ (M i) g).hom ≫ (β_ g (M i)).hom = -𝟙 _ := fun i => by
     obtain ⟨b, ⟨t⟩⟩ := exists_retract_of_isOdd (hN.of_retract ⟨s i, p i, hsp i⟩)
     have hb : Centralizes (A.incl.obj b) g :=
-      ((muegerCentre_iff.1 A.muegerCentre_fermion b).symm).map A.incl
+      ((mugerCenter_iff.1 A.muegerCentre_fermion b).symm).map A.incl
     have h := hnat t.i
     rw [monodromy_tensor_eq_neg hb A.monodromy_odd, Preadditive.comp_neg, Category.comp_id] at h
     calc (β_ (M i) g).hom ≫ (β_ g (M i)).hom
@@ -186,7 +186,7 @@ theorem not_isOdd_of_even {S : A.carrier} [Simple S] (hS : A.even.prop S) : ¬ A
   intro h
   obtain ⟨b, ⟨e⟩⟩ := (A.even_prop_iff S).1 hS
   have hc : Centralizes S (A.incl.obj A.fermion) :=
-    ((((muegerCentre_iff.1 A.muegerCentre_fermion b).symm).map A.incl).symm.of_iso_right e).symm
+    ((((mugerCenter_iff.1 A.muegerCentre_fermion b).symm).map A.incl).symm.of_iso_right e).symm
   have h1 := h.monodromy
   rw [show (β_ S (A.incl.obj A.fermion)).hom ≫ (β_ (A.incl.obj A.fermion) S).hom = 𝟙 _ from hc]
     at h1

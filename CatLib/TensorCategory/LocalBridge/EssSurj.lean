@@ -217,7 +217,7 @@ an object of the Drinfeld centre of the retracts of free `A`-modules that centra
 of the central functor, with underlying retract `(X, p)`.  Then the idempotent `X ⊗ A ⟶ X ⊗ A`
 of `C` given by `p` absorbs the double braiding of `X` with `A`. -/
 theorem doubleBraiding_comp_undMap_of_centralizer {Z : Center (ProjMod A)}
-    (hZ : centralizer (central A).essImage Z) :
+    (hZ : braidedCentralizer (central A).essImage Z) :
     (β_ Z.1.X.obj A).hom ≫
         (β_ A Z.1.X.obj).hom ≫
         FreeMod.undMap Z.1.p =
@@ -359,7 +359,7 @@ underlying retract of a free module of every object of the Drinfeld centre of
 `CatLib.TensorCategory.ProjMod A` that centralizes the image of the central functor is isomorphic to the
 retract given by a local `A`-module. -/
 theorem exists_toProjMod_iso_of_centralizer [IsIdempotentComplete C] (hA : IsSeparableAlgebra A)
-    {Z : Center (ProjMod A)} (hZ : centralizer (ProjMod.central A).essImage Z) :
+    {Z : Center (ProjMod A)} (hZ : braidedCentralizer (ProjMod.central A).essImage Z) :
     ∃ N : LocalMod A,
       Nonempty ((toProjMod hA).obj N ≅ Z.1) := by
   have hloc := ProjMod.doubleBraiding_comp_undMap_of_centralizer hZ

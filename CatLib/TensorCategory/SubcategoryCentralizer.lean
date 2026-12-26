@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.Centralizer.Laws
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Properties
 public import CatLib.TensorCategory.ThickMonoidal
 
 @[expose] public section
@@ -28,7 +28,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C]
 /-- The centralizer of a class of objects of a braided monoidal preadditive category is a
 fusion subcategory. -/
 instance isThickMonoidal_centralizer (P : ObjectProperty C) :
-    IsThickMonoidal (centralizer P) where
+    IsThickMonoidal (braidedCentralizer P) where
   prop_unit := centralizer_unit P
   prop_tensor _ _ h₁ h₂ := centralizer_tensor h₁ h₂
   of_retract r h := centralizer_of_retract r h

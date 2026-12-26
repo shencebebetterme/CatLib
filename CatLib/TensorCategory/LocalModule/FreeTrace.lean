@@ -149,7 +149,7 @@ module maps from `N₀` to the free module `W ⊗ A` is the sum of the traces of
 with `g` on `Y ⟶ W` and on `Y ⊗ X ⟶ W`. -/
 theorem trace_rightComp_free {X : P} (b : BinaryBicone (𝟙_ P) X) (hb : b.IsBilimit)
     (e : A ≅ b.pt) (φ : X ⊗ X ≅ 𝟙_ P) (N₀ : LocalMod A) {Y : P}
-    (v : Y ⟶ N₀.X) (hv : IsIso (v ▷ A ≫ N₀.act)) {W : P} (hW : Centralize W A) (g : W ⟶ W)
+    (v : Y ⟶ N₀.X) (hv : IsIso (v ▷ A ≫ N₀.act)) {W : P} (hW : Centralizes W A) (g : W ⟶ W)
     (m : free A W hW ⟶ free A W hW) (hm : m.1 = g ▷ A) [Module.Finite k (Y ⟶ W)]
     [Module.Finite k (Y ⟶ W ⊗ X)] :
     LinearMap.trace k (N₀ ⟶ free A W hW) (Linear.rightComp k N₀ m) =

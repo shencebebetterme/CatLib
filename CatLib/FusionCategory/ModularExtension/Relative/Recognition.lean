@@ -60,8 +60,8 @@ theorem RelativeProduct.IsCondensation.exists_isEquivalentExtension {P : Type u�
     [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
     [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorRight X)] {t : C ⥤ P} [t.Braided] {A : P}
     [MonObj A] [IsCommMonObj A] (h : IsCondensation t A j) :
-    ∃ hd : ∀ c, Centralize (t.obj c) A, IsEquivalentExtension (freeFunctor t hd) j := by
-  have hd (c : C) : Centralize (t.obj c) A := by
+    ∃ hd : ∀ c, Centralizes (t.obj c) A, IsEquivalentExtension (freeFunctor t hd) j := by
+  have hd (c : C) : Centralizes (t.obj c) A := by
     obtain ⟨H, _, -, -, -, u, -, hu⟩ := h
     exact centralize_of_isIso (hu c)
   have : NatTrans.IsMonoidal (freeFunctor t hd).rightUnitor.symm.hom :=
@@ -86,7 +86,7 @@ theorem IsRelativeProduct.exists_isEquivalentExtension_glue {l : E ⥤ Z} [l.Bra
       (_ : HasCoequalizers P) (_ : ∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorLeft X))
       (_ : ∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorRight X))
       (T : M × N ⥤ P) (_ : T.Monoidal) (_ : Fact (IsDeligneProduct ℂ T))
-      (_ : Fact (IsProdBraided T)) (hd : ∀ c, Centralize ((ι ⋙ fstFunctor T).obj c)
+      (_ : Fact (IsProdBraided T)) (hd : ∀ c, Centralizes ((ι ⋙ fstFunctor T).obj c)
         (glue (η ⋙ ι) κ T)), IsEquivalentExtension (freeFunctor (ι ⋙ fstFunctor T) hd) j := by
   obtain ⟨-, -, -, -, P, _, _, _, _, _, _, _, _, _, _, T, _, hT, hb, A, _, _, hA, hg, H, _, h1, h2,
     h3, ⟨u, hu, hu'⟩, -⟩ := h
@@ -148,7 +148,7 @@ theorem isRelativeProduct_of_isEquivalentExtension_glue (hη : IsBraidedFusionOv
     [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
     [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorRight X)] (T : M × N ⥤ P) [T.Monoidal]
     [hT : Fact (IsDeligneProduct ℂ T)] [hb : Fact (IsProdBraided T)]
-    (hd : ∀ c, Centralize ((ι ⋙ fstFunctor T).obj c) (glue (η ⋙ ι) κ T))
+    (hd : ∀ c, Centralizes ((ι ⋙ fstFunctor T).obj c) (glue (η ⋙ ι) κ T))
     (e : IsEquivalentExtension (freeFunctor (ι ⋙ fstFunctor T) hd) j) :
     IsRelativeProduct η (𝟭 E) ι κ j (η ⋙ j) := by
   have := hT.out.isFusion

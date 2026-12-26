@@ -39,10 +39,10 @@ every simple object is transparent. -/
 theorem mugerCenter_of_forall_simple (k : Type w) [Field k] {C : Type u} [Category.{v} C]
     [Preadditive C] [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [BraidedCategory C]
     [AdmitsLocallyFinite k C] [HasSimpleBiproducts C] {X : C}
-    (h : ∀ S : C, Simple S → Centralize X S) : mugerCenter C X := by
+    (h : ∀ S : C, Simple S → Centralizes X S) : mugerCenter C X := by
   rw [mugerCenter_iff]
   intro Y
   obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := CatLib.HasSimpleBiproducts.decompose Y
-  exact ((Centralize.of_isBilimit hb fun j => (h (S j) (hS j)).symm).of_iso_left e.symm).symm
+  exact ((Centralizes.of_isBilimit hb fun j => (h (S j) (hS j)).symm).of_iso_left e.symm).symm
 
 end CatLib.TensorCategory

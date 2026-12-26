@@ -79,7 +79,7 @@ theorem hasTrivialMugerCenter_of_injective_pairing {F : C} {i : ∀ X : C, X ⊗
     (fun X => by rw [← Category.assoc, hθ, hθ']) (fun X => Category.comp_id _)
   -- a unit object and an element of its leg with evaluation `1`
   obtain ⟨O, ⟨eO⟩⟩ : ∃ O : C, Nonempty (O ≅ 𝟙_ C) := ⟨_, ⟨Iso.refl _⟩⟩
-  have hO : mugerCenter C O := fun Z _ => (centralize_unit_left Z).of_iso_left eO.symm
+  have hO : mugerCenter C O := fun Z _ => (Centralizes.unit_left Z).of_iso_left eO.symm
   have : Simple O := Simple.of_iso eO
   obtain ⟨g, hg, -⟩ := existsUnique_whiskerLeft_evaluation
     (X := O) (Y := 𝟙_ C) ((ρ_ O).hom ≫ eO.hom)
@@ -194,7 +194,7 @@ theorem hasTrivialMugerCenter_of_injective_pairing {F : C} {i : ∀ X : C, X ⊗
   -- apply the previous step to the right dual of `X`
   obtain ⟨X', ⟨pX⟩⟩ : ∃ X' : C, Nonempty (ExactPairing X X') := ⟨(Xᘁ : C), ⟨inferInstance⟩⟩
   have hX' : mugerCenter C X' := fun Y hY =>
-    (hX Y hY).of_exactPairing (X' := X')
+    (hX Y hY).dual_left (D := X')
   let W : C := (ᘁX' : C)
   let eW : W ≅ X := leftDualIso (Y := X') HasLeftDual.exact pX
   have hzero : j X' ≫ cokernel.π (j O) = 0 := by

@@ -3,12 +3,12 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Muger
 /-
 Functors from a Deligne square into the centre, from their values on pairs of objects.
 -/
 public import CatLib.TensorCategory.Module.Dual.DeligneSlices
 public import CatLib.TensorCategory.Center.Shimizu.CentreExact
-public import CatLib.TensorCategory.Centralizer
 public import CatLib.TensorCategory.Center.Fusion
 
 @[expose] public section

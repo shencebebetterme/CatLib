@@ -44,8 +44,8 @@ theorem exists_minimal_nondegenerate_extension_of_isSlightlyDegenerate_proved {C
       (_ : AdmitsFusion ℂ M) (ι : C ⥤ M) (_ : ι.Braided),
       HasTrivialMugerCenter M ∧ IsFaithfulExactLinear ℂ ι ∧ ι.Full ∧
         IsMinimalExtension ι ∧ IsFusionSubcategory ℂ ι.essImage ∧
-        centralizer ι.essImage = (mugerCenter C).map ι ∧
-        IsBraidedEquivalent ℂ (centralizer ι.essImage).FullSubcategory (SuperVec ℂ).1 ∧
+        braidedCentralizer ι.essImage = (mugerCenter C).map ι ∧
+        IsBraidedEquivalent ℂ (braidedCentralizer ι.essImage).FullSubcategory (SuperVec ℂ).1 ∧
         globalDim ℂ M = 2 * globalDim ℂ C := by
   have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := C)
   have := AdmitsMultitensor.monoidalLinear (k := ℂ) (C := C)

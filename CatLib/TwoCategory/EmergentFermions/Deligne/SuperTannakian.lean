@@ -65,7 +65,7 @@ variable (k : Type v) [Field k] [IsAlgClosed k] [CharZero k] {E : Type u} [Categ
   [Preadditive E] [Linear k E] [MonoidalCategory E] [BraidedCategory E] [AdmitsFusion k E]
 
 /-- **Deligne's theorem for symmetric fusion categories.** -/
-theorem isSupergroupRep_of_symmetric (hsym : ∀ X Y : E, Centralize X Y) :
+theorem isSupergroupRep_of_symmetric (hsym : ∀ X Y : E, Centralizes X Y) :
     CatLib.TwoCategory.IsSupergroupRep k E := by
   obtain ⟨ab, rfl⟩ := AdmitsLocallyFinite.abelian (k := k) (C := E)
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := E)

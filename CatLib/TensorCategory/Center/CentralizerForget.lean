@@ -51,7 +51,7 @@ variable {F : Type u} [Category.{v} F] [MonoidalCategory F] {A : Type u₁} [Cat
 image of `α` commutes with their half-braidings. -/
 theorem whiskerRight_comp_halfBraiding_of_centralizer_essImage
     (hdom : ∀ U : F, ∃ X : A, Nonempty (Retract U ((α.obj X).1)))
-    {Y Y' : Center F} (hY : centralizer α.essImage Y) (hY' : centralizer α.essImage Y')
+    {Y Y' : Center F} (hY : braidedCentralizer α.essImage Y) (hY' : braidedCentralizer α.essImage Y')
     (g : Y.1 ⟶ Y'.1) (U : F) :
     g ▷ U ≫ (Y'.2.β U).hom = (Y.2.β U).hom ≫ U ◁ g := by
   obtain ⟨X, ⟨r⟩⟩ := hdom U
@@ -84,7 +84,7 @@ theorem whiskerRight_comp_halfBraiding_of_centralizer_essImage
 image of `α` is the underlying morphism of a morphism of the centre. -/
 theorem exists_map_eq_of_centralizer_essImage
     (hdom : ∀ U : F, ∃ X : A, Nonempty (Retract U ((α.obj X).1)))
-    {Y Y' : Center F} (hY : centralizer α.essImage Y) (hY' : centralizer α.essImage Y')
+    {Y Y' : Center F} (hY : braidedCentralizer α.essImage Y) (hY' : braidedCentralizer α.essImage Y')
     (g : Y.1 ⟶ Y'.1) : ∃ φ : Y ⟶ Y', (Center.forget F).map φ = g :=
   ⟨Center.Hom.mk g (whiskerRight_comp_halfBraiding_of_centralizer_essImage α hdom hY hY' g), rfl⟩
 
@@ -93,7 +93,7 @@ isomorphism of `F` between the underlying objects of two objects of the Drinfeld
 centralize the image of `α` is the underlying morphism of an isomorphism of the centre. -/
 theorem exists_iso_of_centralizer_essImage
     (hdom : ∀ U : F, ∃ X : A, Nonempty (Retract U ((α.obj X).1)))
-    {Y Y' : Center F} (hY : centralizer α.essImage Y) (hY' : centralizer α.essImage Y')
+    {Y Y' : Center F} (hY : braidedCentralizer α.essImage Y) (hY' : braidedCentralizer α.essImage Y')
     (i : Y.1 ≅ Y'.1) : ∃ φ : Y ≅ Y', (Center.forget F).map φ.hom = i.hom := by
   obtain ⟨a, ha⟩ := exists_map_eq_of_centralizer_essImage α hdom hY hY' i.hom
   obtain ⟨b, hb⟩ := exists_map_eq_of_centralizer_essImage α hdom hY' hY i.inv

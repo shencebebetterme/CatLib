@@ -3,11 +3,11 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Simple
 public import CatLib.TensorCategory.PivotalTrace
 public import CatLib.TensorCategory.Semisimple.Criteria
 public import CatLib.Modular.Simple
 public import CatLib.Modular.SplitFamily
-public import CatLib.TensorCategory.MuegerCentre.Families
 public import CatLib.TensorCategory.Sliding
 
 @[expose] public section
@@ -102,7 +102,7 @@ variable [∀ s : SimpleClass C, HasScalarEnd k s.rep] [Finite (SimpleClass C)]
 
 /-- A weighted column sum of the S-matrix vanishes off the Müger centre. -/
 theorem muegerCentre_of_sum_qdim_mul_sMatrix_ne_zero (t : SimpleClass C)
-    (h : ∑ s : SimpleClass C, qdim k s.rep * sMatrix k C s t ≠ 0) : muegerCentre C t.rep := by
+    (h : ∑ s : SimpleClass C, qdim k s.rep * sMatrix k C s t ≠ 0) : mugerCenter C t.rep := by
   let _ : ∀ s : SimpleClass C, ExactPairing (s.repᘁ : C) s.rep := fun s => pivotalPairing s.rep
   let E := ∑ s : SimpleClass C,
     qdim k s.rep • loopLeft s.rep (s.repᘁ : C) ((β_ s.rep t.rep).hom ≫ (β_ t.rep s.rep).hom)
@@ -116,7 +116,7 @@ theorem muegerCentre_of_sum_qdim_mul_sMatrix_ne_zero (t : SimpleClass C)
         refine Finset.sum_congr rfl fun s _ => ?_
         rw [map_smul, loopLeft_pivotal, scalarTrace_leftPartialTrace, smul_eq_mul]
         rfl
-  rw [muegerCentre_iff]
+  rw [mugerCenter_iff]
   intro U
   have := IsMultifusionCategory.schur k (C := C)
   have key := smul_monodromy_sub_id_eq_zero (isSplittingFamily_simpleRep k)

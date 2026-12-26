@@ -40,7 +40,7 @@ a monoidal isomorphism `Φ (T (X, Y)) ≅ F X ⊗ G Y`. -/
 theorem IsDeligneProduct.exists_braided_extension_iso {T : C × D ⥤ R} [T.Monoidal]
     (hT : IsDeligneProduct k T) (hb : IsProdBraided T) (F : C ⥤ M) [F.Braided] [F.Additive]
     [F.Linear k] (G : D ⥤ M) [G.Braided] [G.Additive] [G.Linear k]
-    (h : ∀ X Y, Centralize (F.obj X) (G.obj Y)) :
+    (h : ∀ X Y, Centralizes (F.obj X) (G.obj Y)) :
     ∃ (Φ : R ⥤ M) (_ : Φ.Braided) (_ : Φ.Additive) (_ : Φ.Linear k)
       (e : T ⋙ Φ ≅ F.prod G ⋙ tensor M), NatTrans.IsMonoidal e.hom := by
   have := hT.hasFiniteBiproducts

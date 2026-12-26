@@ -63,15 +63,15 @@ noncomputable def centerLift (hA : IsSeparableAlgebra A) :
 /-- The image of a local module in the centre of the retracts of free modules centralizes the
 image of the central functor. -/
 theorem centralizer_centerLift (hA : IsSeparableAlgebra A) (N : LocalMod A) :
-    centralizer (ProjMod.central A).essImage ((centerLift hA).obj N) :=
+    braidedCentralizer (ProjMod.central A).essImage ((centerLift hA).obj N) :=
   centralizer_mk hA N
 
 /-- The functor from the local modules over a commutative separable algebra `A` to the
 centralizer of the image of the central functor in the Drinfeld centre of the retracts of free
 `A`-modules, the centralizer being taken with the reverse braiding. -/
 noncomputable def toCentralizer (hA : IsSeparableAlgebra A) :
-    LocalMod A ⥤ RevBraided (centralizer (ProjMod.central A).essImage).FullSubcategory :=
-  (centralizer (ProjMod.central A).essImage).lift (centerLift hA) (centralizer_centerLift hA)
+    LocalMod A ⥤ RevBraided (braidedCentralizer (ProjMod.central A).essImage).FullSubcategory :=
+  (braidedCentralizer (ProjMod.central A).essImage).lift (centerLift hA) (centralizer_centerLift hA)
 
 instance toCentralizer_faithful (hA : IsSeparableAlgebra A) : (toCentralizer hA).Faithful where
   map_injective {M N} _ _ h := (toProjMod hA).map_injective
@@ -90,7 +90,7 @@ instance toCentralizer_essSurj [IsIdempotentComplete C] (hA : IsSeparableAlgebra
     obtain ⟨N, ⟨i⟩⟩ := exists_toProjMod_iso_of_centralizer hA Z.property
     obtain ⟨φ, -⟩ := Center.exists_iso_of_centralizer_essImage (ProjMod.central A)
       ProjMod.exists_retract_forget_central (centralizer_centerLift hA N) Z.property i
-    exact ⟨N, ⟨(centralizer (ProjMod.central A).essImage).isoMk φ⟩⟩
+    exact ⟨N, ⟨(braidedCentralizer (ProjMod.central A).essImage).isoMk φ⟩⟩
 
 /-- When idempotents split in `C`, the local modules over a commutative separable algebra `A`
 are the centralizer of the image of the central functor in the Drinfeld centre of the retracts
@@ -108,7 +108,7 @@ instance centerLift_additive (hA : IsSeparableAlgebra A) : (centerLift hA).Addit
     exact Functor.map_add _)
 
 instance toCentralizer_additive (hA : IsSeparableAlgebra A) : (toCentralizer hA).Additive :=
-  SubcategoryLift.additive (centralizer (ProjMod.central A).essImage) (centerLift hA)
+  SubcategoryLift.additive (braidedCentralizer (ProjMod.central A).essImage) (centerLift hA)
     (centralizer_centerLift hA)
 
 variable (k : Type*) [Field k] [Linear k C] [MonoidalLinear k C]
@@ -119,7 +119,7 @@ instance centerLift_linear (hA : IsSeparableAlgebra A) : (centerLift hA).Linear 
     exact Functor.map_smul _ _ _)
 
 instance toCentralizer_linear (hA : IsSeparableAlgebra A) : (toCentralizer hA).Linear k :=
-  SubcategoryLift.linear (centralizer (ProjMod.central A).essImage) (centerLift hA)
+  SubcategoryLift.linear (braidedCentralizer (ProjMod.central A).essImage) (centerLift hA)
     (centralizer_centerLift hA)
 
 end Linear

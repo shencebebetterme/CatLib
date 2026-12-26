@@ -4,11 +4,13 @@ Authors: shence
 Created: 2026-12-26 11:12:28 +08:00
 -/
 module
+public import CatLib.TensorCategory.Functor.Equivalence.Laws
+public import CatLib.Modular.MugerNondegeneracy
+public import CatLib.TensorCategory.BraidedAutoequivalence
 
 public import CatLib.TensorCategory.Center.FiniteCentralizer
 public import CatLib.TensorCategory.Center.FiniteMugerCriterion
 import CatLib.CategoryTheory.Abelian.Compatible
-import CatLib.QuantumTopology.Braided
 import CatLib.TensorCategory.Center.Shimizu.DualTranslation
 import CatLib.TensorCategory.Center.Shimizu.Nondegenerate
 
@@ -103,7 +105,7 @@ theorem isMugerNondegenerate_of_injective_pairingMap
   let : Simple (𝟙_ C) := RingCategory.simpleUnit k
   obtain ⟨hc,hp⟩ := (CatLib.TensorCategory.isRightCoendPairing_iff_isLeftCoendPairing
     (dualCoend (C := C)) ω).mp ⟨dualCoend, coendPairing_spec⟩
-  exact QuantumTopology.trivialMuger_iff.mp (CatLib.TensorCategory.hasTrivialMugerCenter_of_injective_pairing
+  exact CatLib.hasTrivialMugerCenter_iff_isMugerNondegenerate.mp (CatLib.TensorCategory.hasTrivialMugerCenter_of_injective_pairing
     (k := k) hc hp h)
 
 /-- The transpose of the canonical Hopf pairing is invertible if the Müger
@@ -116,7 +118,7 @@ theorem isIso_pairingTranspose_of_isMugerNondegenerate
     (dualCoend (C := C)) ω).mp ⟨dualCoend, coendPairing_spec⟩
   obtain ⟨P,_,_,_,T,G,hG⟩ :=
     CatLib.TensorCategory.exists_isFactorizationFunctor (k := k) (C := C) ⟨inferInstance⟩
-  have hω := hG.isNondegeneratePairing_of_hasTrivialMugerCenter (QuantumTopology.trivialMuger_iff.mpr h) hc hp
+  have hω := hG.isNondegeneratePairing_of_hasTrivialMugerCenter (CatLib.hasTrivialMugerCenter_iff_isMugerNondegenerate.mpr h) hc hp
   simpa only [pairingTranspose, tensorRightHomEquiv, CatLib.TensorCategory.IsNondegeneratePairing,
     CatLib.TensorCategory.pairingTranspose, Equiv.coe_fn_mk, Category.assoc] using hω
 

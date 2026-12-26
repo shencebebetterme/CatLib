@@ -59,7 +59,7 @@ theorem isIso_map_act {P' : Type u₁} [Category.{v₁} P'] [MonoidalCategory P'
   infer_instance
 
 /-- An object that freely generates a local module centralizes the algebra. -/
-theorem centralize_of_isIso (h : IsIso (x ▷ A ≫ M.act)) : Centralize X A := by
+theorem centralize_of_isIso (h : IsIso (x ▷ A ≫ M.act)) : Centralizes X A := by
   change (β_ X A).hom ≫ (β_ A X).hom = 𝟙 _
   rw [← cancel_mono (x ▷ A ≫ M.act), Category.id_comp, Category.assoc,
     ← BraidedCategory.braiding_naturality_right_assoc,

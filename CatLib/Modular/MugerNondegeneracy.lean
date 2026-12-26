@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-09 18:14:36 +08:00
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Muger
 
 public import CatLib.CategoryTheory.Monoidal.SumOfUnits
 public import CatLib.FusionCategory.MugerCentralizer
@@ -46,6 +47,28 @@ only sums of units are transparent. -/
 def IsMugerNondegenerate (C : Type*) [Category* C] [MonoidalCategory C] [BraidedCategory C]
     [HasZeroMorphisms C] [HasFiniteBiproducts C] : Prop :=
   braidedCentralizer (⊤ : ObjectProperty C) = IsSumOfTensorUnits
+
+/-- In the presence of finite biproducts, triviality is equality with the
+subcategory of sums of tensor units. -/
+theorem hasTrivialMugerCenter_iff_isMugerNondegenerate {C : Type*} [Category* C]
+    [Preadditive C] [MonoidalCategory C] [BraidedCategory C] [HasFiniteBiproducts C]
+    [MonoidalPreadditive C] :
+    HasTrivialMugerCenter C ↔ IsMugerNondegenerate C := by
+  constructor
+  · intro h
+    funext X
+    apply propext
+    constructor
+    · intro hx
+      obtain ⟨n,b,⟨hb⟩,⟨e⟩⟩ := h X hx
+      exact ⟨n,⟨e ≪≫ biproduct.uniqueUpToIso _ hb⟩⟩
+    · rintro ⟨n,⟨e⟩⟩ Y _
+      exact ((Centralizes.biproduct_right (fun _ : Fin n => 𝟙_ C)
+        (fun _ => (Centralizes.unit_left Y).symm)).of_mono_right e.hom).symm
+  · intro h X hx
+    have hx' : IsSumOfTensorUnits X := le_of_eq h X hx
+    obtain ⟨n,he⟩ := hx'
+    exact ⟨n,biproduct.bicone _,⟨biproduct.isBilimit _⟩,he⟩
 
 variable (k : Type*) [Field k] {C : Type*} [Category* C] [BraidedFusionCategory k C]
 

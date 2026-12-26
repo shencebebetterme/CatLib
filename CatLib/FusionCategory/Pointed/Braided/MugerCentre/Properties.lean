@@ -36,8 +36,8 @@ variable {k : Type w} [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [P
 is `1` at their classes. -/
 theorem centralize_iff_polar_eq_one (hx : IsGroupOfSimples x)
     (hq : ∀ g, (β_ (x g) (x g)).hom = (q g : k) • 𝟙 (x g ⊗ x g)) (g h : G) :
-    Centralize (x g) (x h) ↔ q (g * h) = q g * q h := by
-  rw [CatLib.TensorCategory.centralize_iff, hx.doubleBraiding_eq_polar hq g h]
+    Centralizes (x g) (x h) ↔ q (g * h) = q g * q h := by
+  rw [CatLib.centralize_iff, hx.doubleBraiding_eq_polar hq g h]
   constructor
   · intro e
     exact div_eq_one.1 (Units.ext (hx.smul_id_tensor_injective (k := k) g h
@@ -51,7 +51,7 @@ theorem mugerCenter_iff_radical (hx : IsGroupOfSimples x)
     mugerCenter C (x g) ↔ ∀ h, q (g * h) = q g * q h := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   constructor
-  · exact fun hg h => (hx.centralize_iff_polar_eq_one hq g h).1 ((mugerCenter_iff C).1 hg _)
+  · exact fun hg h => (hx.centralize_iff_polar_eq_one hq g h).1 (mugerCenter_iff.1 hg _)
   · intro hg
     have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
     refine mugerCenter_of_forall_simple k fun S hS => ?_

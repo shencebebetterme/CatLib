@@ -23,7 +23,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [Linear ℂ C] [MonoidalCateg
 
 namespace IsFermion
 
-variable (hpos : HasPositiveDimensions C) (hf : IsFermion f) (hc : muegerCentre C f)
+variable (hpos : HasPositiveDimensions C) (hf : IsFermion f) (hc : mugerCenter C f)
 
 include hpos hf hc
 
@@ -36,7 +36,7 @@ theorem isEmpty_tensor_iso_of_twistScalar_eq (X Y : C) [Simple X] [Simple Y]
   have := hf.isInvertibleObject.simple_tensor_right X
   have h := endScalar_catTrace_twist_tensor (k := ℂ) X f
   rw [endScalar_catTrace_twist, qdim_tensor, hf.qdim_eq_one hpos, mul_one,
-    hopfLinkScalar_of_centralizes ℂ ((muegerCentre_iff.1 hc X).symm), hf.qdim_eq_one hpos,
+    hopfLinkScalar_of_centralizes ℂ ((mugerCenter_iff.1 hc X).symm), hf.qdim_eq_one hpos,
     hf.twistScalar_eq hpos, twistScalar_congr e, hY] at h
   have h' : (2 : ℂ) * (twistScalar ℂ X * qdim ℂ X) = 0 := by linear_combination h
   exact mul_ne_zero two_ne_zero (mul_ne_zero (twistScalar_ne_zero X) (qdim_simple_ne_zero X)) h'

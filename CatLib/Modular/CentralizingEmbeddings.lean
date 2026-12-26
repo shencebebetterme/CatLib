@@ -217,7 +217,7 @@ variable [CharZero k] (hqG : ∀ X : C, qdim k (G.obj X) = qdim k X)
   (hS : IsUnit (sMatrix k M)) (hdim : globalDim k M = globalDim k C ^ 2)
   (hcen : ∀ X Y : C, Centralizes (F.obj X) (G.obj Y))
   (hFG : ∀ X Y : SimpleClass C, Nonempty (F.obj X.rep ≅ G.obj Y.rep) →
-    X = Y ∧ muegerCentre C X.rep)
+    X = Y ∧ mugerCenter C X.rep)
 
 open scoped Classical in
 /-- The classes of the source with the same image under the two functors. -/
@@ -253,7 +253,7 @@ theorem centralizes_of_shared {e : SimpleClass C} (he : e ∈ sharedClasses (k :
   obtain ⟨i, hi⟩ := Module.finrank_pos_iff_exists_ne_zero.1 (Nat.pos_of_ne_zero hXY)
   have := mono_of_nonzero_from_simple hi
   obtain ⟨r, -⟩ := HasSimpleBiproducts.exists_retract_of_mono i
-  exact (hX.tensor_right hY).of_retract_right r
+  exact ((hX.tensor_right hY).symm.of_retract r).symm
 
 omit [BraidedCategory C] [RibbonStructure C] [F.Monoidal] [G.Monoidal]
   [CharZero k] in
@@ -265,7 +265,7 @@ theorem sMatrix_shared_eq {e : SimpleClass C} (he : e ∈ sharedClasses (k := k)
     sMatrix k M (SimpleClass.dual k z) (SimpleClass.mapOfFull k F e) =
       qdim k z.rep * qdim k (SimpleClass.mapOfFull k F e).rep := by
   obtain ⟨a⟩ := (SimpleClass.dual_eq_iff k z _).1 rfl
-  have h := ((centralizes_of_shared F G hcen he hz).exactPairing z.rep (z.repᘁ : M)).of_iso_right a
+  have h := ((centralizes_of_shared F G hcen he hz).symm.dual_left (D := (z.repᘁ : M))).symm.of_iso_right a
   rw [sMatrix_comm, sMatrix, Matrix.of_apply, hopfLinkScalar_of_centralizes (k := k) h,
     qdim_dualClass, mul_comm]
 

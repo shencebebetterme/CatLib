@@ -38,8 +38,8 @@ variable {B : Type u} [Category.{v} B] [Abelian B] [Linear ℂ B] [MonoidalCateg
 
 /-- An odd object of the centre of a super-modular category gives an odd ambient. -/
 theorem nonempty_oddAmbient_of_center (hB : IsSuperModular B) {f : B} (hf : IsFermion f)
-    (hfm : muegerCentre B f)
-    (heq : ∀ b : B, Simple b → muegerCentre B b → Nonempty (b ≅ 𝟙_ B) ∨ Nonempty (b ≅ f))
+    (hfm : mugerCenter B f)
+    (heq : ∀ b : B, Simple b → mugerCenter B b → Nonempty (b ≅ 𝟙_ B) ∨ Nonempty (b ≅ f))
     (x : Center B) (hx : Simple x)
     (hmon : (β_ x ((Center.ofBraided B).obj f)).hom ≫
       (β_ ((Center.ofBraided B).obj f) x).hom = -𝟙 _)

@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.Centralizer.Laws
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Properties
 public import CatLib.TensorCategory.Center.Fusion
 
 @[expose] public section
@@ -27,14 +27,14 @@ open CategoryTheory.Center
 variable {F : Type u} [Category.{v} F] [MonoidalCategory F]
 
 /-- The half-braidings of objects that centralize each other are inverse. -/
-theorem halfBraiding_comp_halfBraiding {V W : Center F} (h : Centralize V W) :
+theorem halfBraiding_comp_halfBraiding {V W : Center F} (h : Centralizes V W) :
     (V.2.β W.1).hom ≫ (W.2.β V.1).hom = 𝟙 _ :=
   congrArg (Center.forget F).map h
 
 /-- **Three centralizing pairs give the fourth.** -/
 theorem centralize_of_forget_iso {V V' W W' : Center F}
     (i : V.1 ≅ V'.1) (k : W.1 ≅ W'.1)
-    (h : Centralize V W) (h₁ : Centralize V W') (h₂ : Centralize V' W) : Centralize V' W' := by
+    (h : Centralizes V W) (h₁ : Centralizes V W') (h₂ : Centralizes V' W) : Centralizes V' W' := by
   let U := fun Z : Center F => Z.1
   have e₁ : i.hom ▷ U W ≫ (V'.2.β (U W)).hom =
       (V.2.β (U W)).hom ≫ U W ◁ i.hom := by

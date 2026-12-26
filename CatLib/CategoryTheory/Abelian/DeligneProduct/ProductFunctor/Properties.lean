@@ -26,8 +26,8 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C] [BraidedCatego
 functor `(X, Y) ↦ X ⊗ Y` from the product of the full subcategories on `K` and on its
 centralizer is braided for the direct product braiding. -/
 theorem isProdBraided_tensor_centralizer (K : ObjectProperty C) [K.IsMonoidal] :
-    IsProdBraided ((K.ι.prod (centralizer K).ι) ⋙ tensor C) :=
-  isProdBraided_prod_comp_tensor K.ι (centralizer K).ι fun X Y =>
+    IsProdBraided ((K.ι.prod (braidedCentralizer K).ι) ⋙ tensor C) :=
+  isProdBraided_prod_comp_tensor K.ι (braidedCentralizer K).ι fun X Y =>
     (Y.property X.obj X.property).symm
 
 end Braided

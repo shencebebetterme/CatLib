@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Image
 public import CatLib.CategoryTheory.Monoidal.Duality.MapPairing
 /-
 Twists, ribbon structures and traces under braided monoidal functors that preserve the
@@ -51,15 +52,6 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C] [BraidedCatego
   {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D] [BraidedCategory D]
   (F : C ⥤ D) [F.Braided] {θ : 𝟭 C ≅ 𝟭 C} {θ' : 𝟭 D ≅ 𝟭 D}
 
-/-- A braided monoidal functor carries the double braiding of `X` and `Y` to the double
-braiding of `F X` and `F Y`, up to the tensorator of `F`. -/
-theorem map_braiding_comp_braiding (X Y : C) :
-    F.map ((β_ X Y).hom ≫ (β_ Y X).hom) =
-      δ F X Y ≫ ((β_ (F.obj X) (F.obj Y)).hom ≫ (β_ (F.obj Y) (F.obj X)).hom) ≫ μ F X Y := by
-  simp only [Category.assoc, Functor.map_comp]
-  rw [← Functor.LaxBraided.braided, ← Functor.LaxBraided.braided_assoc,
-    Functor.Monoidal.δ_μ_assoc]
-
 /-- For a functor that preserves the twists, the twist of `F X ⊗ F Y` is the image of the
 twist of `X ⊗ Y`, up to the tensorator of `F`. -/
 theorem PreservesTwist.app_tensor (h : PreservesTwist F θ θ') (X Y : C) :
@@ -79,7 +71,7 @@ theorem IsTwist.of_preservesTwist [F.Faithful] (h : PreservesTwist F θ θ')
   rw [hθ'.app_tensor (F.obj X) (F.obj Y), ← h X, ← h Y] at h1
   have h2 : F.map (θ.hom.app (X ⊗ Y)) = δ F X Y ≫ (μ F X Y ≫ F.map (θ.hom.app (X ⊗ Y)) ≫
       δ F X Y) ≫ μ F X Y := by simp
-  rw [h2, ← h1, doubleBraiding, Iso.trans_hom, F.map_comp, map_braiding_comp_braiding]
+  rw [h2, ← h1, doubleBraiding, Iso.trans_hom, F.map_comp, map_doubleBraiding]
   simp
 
 /-- An essentially surjective braided monoidal functor that preserves the twists carries
@@ -91,7 +83,7 @@ theorem IsTwist.map_of_essSurj [F.EssSurj] (h : PreservesTwist F θ θ') (hθ : 
         (θ'.hom.app (F.obj X) ⊗ₘ θ'.hom.app (F.obj Y)) := by
     intro X Y
     rw [h.app_tensor F X Y, hθ X Y, doubleBraiding, Iso.trans_hom, F.map_comp,
-      map_braiding_comp_braiding, ← h X, ← h Y]
+      map_doubleBraiding, ← h X, ← h Y]
     simp only [Category.assoc, Functor.Monoidal.μ_δ_assoc]
     rw [← Functor.LaxMonoidal.μ_natural_assoc]
     dsimp only [Functor.id_obj]
@@ -202,7 +194,7 @@ theorem sPairing_map (h : PreservesTwist F θ θ') (X Y : C) :
   have hc := ribbonTrace_conj θ' (Functor.Monoidal.μIso F X Y)
     ((β_ (F.obj X) (F.obj Y)).hom ≫ (β_ (F.obj Y) (F.obj X)).hom)
   rw [Functor.Monoidal.μIso_inv, Functor.Monoidal.μIso_hom,
-    ← map_braiding_comp_braiding F X Y, ribbonTrace_map F h] at hc
+    ← map_doubleBraiding F X Y, ribbonTrace_map F h] at hc
   exact hc.symm
 
 end Ribbon

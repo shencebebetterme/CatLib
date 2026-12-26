@@ -3,12 +3,12 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Muger
 /-
 The Müger centre of the Drinfeld centre.
 -/
 public import CatLib.TensorCategory.Center.Averaging.InductionCoend
 public import CatLib.TensorCategory.Center.Averaging.Transparent
-public import CatLib.TensorCategory.Centralizer
 public import CatLib.TensorCategory.Center.Fusion
 
 @[expose] public section
@@ -18,7 +18,7 @@ public import CatLib.TensorCategory.Center.Fusion
 `CatLib.FusionCategory.Lemmas.Center.Transparent` shows that an object of Mathlib's centre `Center C` whose
 double braiding with every object is the identity is a finite direct sum of copies of the
 unit object, as soon as every object of `C` carries a free half-braiding. This file restates
-the result for the notions of the library: `CatLib.TensorCategory.HasTrivialMugerCenter` of
+the result for the notions of the library: `CatLib.HasTrivialMugerCenter` of
 `CategoryTheory.Center C`. The free half-braidings are supplied by conjugation coends
 (`CategoryTheory.ConjCoend`), which exist in a finite split semisimple rigid category.
 -/

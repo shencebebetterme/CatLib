@@ -79,7 +79,7 @@ theorem centralRight_braided (x : D.hom i j) (z z' : D.EndUnit i) :
 
 /-- The images of the two actions centralise each other. -/
 theorem centralize_centralLeft_centralRight (x : D.hom i j) (z : D.EndUnit j) (z' : D.EndUnit i) :
-    Centralize ((D.centralLeft x).obj z) ((D.centralRight x).obj z') :=
+    Centralizes ((D.centralLeft x).obj z) ((D.centralRight x).obj z') :=
   (Center.forget _).map_injective ((congrArg ((D.swapLeft z ((D.actRight x).obj z')).hom ≫ ·)
     (D.swapRight_actLeft x z z')).trans (D.swapLeft z ((D.actRight x).obj z')).hom_inv_id)
 

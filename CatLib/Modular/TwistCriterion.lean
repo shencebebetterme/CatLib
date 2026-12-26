@@ -24,7 +24,7 @@ variable (k : Type w) [Field k] [IsAlgClosed k] [CharZero k] {C : Type u} [Categ
 /-- A pre-modular category in characteristic zero without non-trivial transparent simple objects
 is modular. -/
 theorem isModularCategory_of_not_muegerCentre
-    (h : ∀ X : C, Simple X → ¬ Nonempty (X ≅ 𝟙_ C) → ¬ muegerCentre C X) :
+    (h : ∀ X : C, Simple X → ¬ Nonempty (X ≅ 𝟙_ C) → ¬ mugerCenter C X) :
     IsModularCategory k C where
   isUnit_sMatrix := by
     have := IsMultifusionCategory.schur k (C := C)
@@ -32,7 +32,7 @@ theorem isModularCategory_of_not_muegerCentre
     refine (isUnit_sMatrix_iff k).2 ⟨?_, ?_⟩
     · rw [← globalDim_eq_sum_qdim_sq]
       exact globalDim_ne_zero_of_charZero k
-    · exact hasTrivialMuegerCentre_of_simple fun X hX hmX => by
+    · exact hasTrivialMugerCenter_of_simple fun X hX hmX => by
         by_contra hne
         exact h X hX hne hmX
 

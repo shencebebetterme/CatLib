@@ -56,8 +56,8 @@ theorem doubleBraiding_comp_bend {Y Y' E Q : C} [ExactPairing E Y'] (h : Y ⟶ Q
     ((β_ (Y ⊗ E) U).hom ≫ (β_ U (Y ⊗ E)).hom) ≫ ((tensorRightHomEquiv Y E Y' Q).symm h) ▷ U =
       ((tensorRightHomEquiv Y E Y' Q).symm h) ▷ U := by
   have hε : ((β_ (Y' ⊗ E) U).hom ≫ (β_ U (Y' ⊗ E)).hom) ≫ ε_ E Y' ▷ U = ε_ E Y' ▷ U := by
-    have h1 : (β_ (𝟙_ C) U).hom ≫ (β_ U (𝟙_ C)).hom = 𝟙 _ := centralize_unit_left U
-    rw [Category.assoc, ← doubleBraiding_naturality_left, h1, Category.comp_id]
+    have h1 : (β_ (𝟙_ C) U).hom ≫ (β_ U (𝟙_ C)).hom = 𝟙 _ := Centralizes.unit_left U
+    rw [Category.assoc, ← braiding_comp_naturality_left, h1, Category.comp_id]
   change _ ≫ (h ▷ E ≫ (α_ Q Y' E).hom ≫ Q ◁ ε_ E Y' ≫ (ρ_ Q).hom) ▷ U =
     (h ▷ E ≫ (α_ Q Y' E).hom ≫ Q ◁ ε_ E Y' ≫ (ρ_ Q).hom) ▷ U
   rw [doubleBraiding_tensor_obj]
@@ -140,7 +140,7 @@ theorem exists_mugerCenter_factor {A B : C} (g : A ⟶ B)
       Abelian.factorThruImage g ▷ U := by
     rw [← cancel_mono (Abelian.image.ι g ▷ U), Category.assoc, ← comp_whiskerRight,
       Abelian.image.fac, hg]
-  rw [Category.assoc, ← doubleBraiding_naturality_left] at h1
+  rw [Category.assoc, ← braiding_comp_naturality_left] at h1
   exact (cancel_epi (Abelian.factorThruImage g ▷ U)).1 (h1.trans (Category.comp_id _).symm)
 
 /-- If the Müger centre is trivial, a morphism `f : X ⊗ Y ⟶ X' ⊗ Y'` that takes the double

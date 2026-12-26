@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Closure
 /-
 Double braidings that are scalar multiples of the identity.
 -/
@@ -26,9 +27,10 @@ variable {k : Type w} [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [L
 
 omit [Field k] [Preadditive C] [Linear k C] [MonoidalPreadditive C] [MonoidalLinear k C] in
 /-- The double braiding is natural in its second argument. -/
-theorem doubleBraiding_naturality_right (X : C) {Y Y' : C} (f : Y ⟶ Y') :
+theorem braiding_comp_naturality_right (X : C) {Y Y' : C} (f : Y ⟶ Y') :
     X ◁ f ≫ (β_ X Y').hom ≫ (β_ Y' X).hom = (β_ X Y).hom ≫ (β_ Y X).hom ≫ X ◁ f := by
-  rw [braiding_naturality_right_assoc, braiding_naturality_left]
+  simpa only [doubleBraiding, Iso.trans_hom, Category.assoc] using
+    (CatLib.doubleBraiding_naturality_right X f).symm
 
 /-- If the double braidings of `X` with `Y₁` and with `Y₂` are the scalars `a` and `b`, the
 double braiding of `X` with `Y₁ ⊗ Y₂` is the scalar `a * b`. -/
@@ -56,7 +58,7 @@ theorem doubleBraiding_of_retract_of_smul {X Y Y' : C} {a : k} (r : Retract Y' Y
     rw [r.retract]
     simp
   rw [h1, whiskerLeft_comp, ← Category.assoc, ← Category.assoc, Category.assoc (β_ X Y').hom,
-    ← doubleBraiding_naturality_right, Category.assoc, Category.assoc, reassoc_of% h]
+    ← braiding_comp_naturality_right, Category.assoc, Category.assoc, reassoc_of% h]
   rw [Linear.smul_comp, Linear.comp_smul, Category.id_comp, ← whiskerLeft_comp, r.retract,
     whiskerLeft_id]
 

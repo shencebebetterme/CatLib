@@ -3,8 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Properties
 public import CatLib.TensorCategory.Center.LeftDual
-public import CatLib.TensorCategory.Centralizer.Laws
 public import CatLib.TensorCategory.DualCoendTensor
 public import CatLib.TensorCategory.CoendPairing
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero

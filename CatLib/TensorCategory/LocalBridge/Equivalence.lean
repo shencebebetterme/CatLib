@@ -118,7 +118,7 @@ noncomputable def centerLiftBraided (hA : IsSeparableAlgebra A) :
 is monoidal, with the structure morphisms of `toProjMod hA`. -/
 noncomputable instance toCentralizerMonoidal (hA : IsSeparableAlgebra A) :
     (toCentralizer hA).Monoidal :=
-  SubcategoryLift.monoidal (centralizer (ProjMod.central A).essImage) (centerLift hA)
+  SubcategoryLift.monoidal (braidedCentralizer (ProjMod.central A).essImage) (centerLift hA)
     (centralizer_centerLift hA)
 
 /-- The functor from the local modules to the centralizer of the image of the central functor,
@@ -130,7 +130,7 @@ noncomputable instance toCentralizerBraided (hA : IsSeparableAlgebra A) :
         (β_ ((centerLift hA).obj Y) ((centerLift hA).obj X)).hom ≫
           Functor.LaxMonoidal.μ (centerLift hA) X Y :=
       (centerLiftBraided hA).braided Y X
-    refine ObjectProperty.hom_ext (centralizer (ProjMod.central A).essImage) ?_
+    refine ObjectProperty.hom_ext (braidedCentralizer (ProjMod.central A).essImage) ?_
     change Functor.LaxMonoidal.μ (centerLift hA) X Y ≫ (centerLift hA).map (β_ X Y).hom =
       (β_ ((centerLift hA).obj Y) ((centerLift hA).obj X)).inv ≫
         Functor.LaxMonoidal.μ (centerLift hA) Y X
@@ -138,7 +138,7 @@ noncomputable instance toCentralizerBraided (hA : IsSeparableAlgebra A) :
       CategoryTheory.Functor.map_id, Category.comp_id]
 
 variable {D : Type u₁} [Category.{v₁} D] [MonoidalCategory D] [BraidedCategory D] (G : D ⥤ C)
-  [G.Braided] (h : ∀ d, Centralize (G.obj d) A)
+  [G.Braided] (h : ∀ d, Centralizes (G.obj d) A)
 
 end LocalMod
 

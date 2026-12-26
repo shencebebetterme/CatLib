@@ -27,33 +27,33 @@ variable {C D : Type*} [Category* C] [Category* D] [BraidedFusionCategory ℂ C]
     [BraidedFusionCategory ℂ D] (s : SuperCenter ℂ C) (i : LinearBraidedEmbedding ℂ C D)
 
 theorem map_mugerCenter :
-    (CatLib.TensorCategory.mugerCenter C).map i.F = (s.F ⋙ i.F).essImage := by
+    (CatLib.mugerCenter C).map i.F = (s.F ⋙ i.F).essImage := by
   funext W
   apply propext
   constructor
   · rintro ⟨V,h,⟨e⟩⟩
-    obtain ⟨X,⟨t⟩⟩ := (s.transparent _).mpr ((mugerCenter_iff _).mp h)
+    obtain ⟨X,⟨t⟩⟩ := (s.transparent _).mpr (mugerCenter_iff.mp h)
     exact ⟨X,⟨i.F.mapIso t ≪≫ e⟩⟩
   · rintro ⟨V,e⟩
-    exact ⟨s.F.obj V, (mugerCenter_iff _).mpr
+    exact ⟨s.F.obj V, mugerCenter_iff.mpr
       ((s.transparent _).mp (s.F.obj_mem_essImage V)), e⟩
 
 theorem minimal_iff (nd : IsMugerNondegenerate D) :
     CatLib.TensorCategory.IsMinimalExtension i.F ↔
       ∀ W, i.F.essImage W ↔ ∀ V, Centralizes (i.F.obj (s.F.obj V)) W := by
-  have eq : CatLib.TensorCategory.centralizer ((CatLib.TensorCategory.mugerCenter C).map i.F) = i.F.essImage ↔
+  have eq : CatLib.braidedCentralizer ((CatLib.mugerCenter C).map i.F) = i.F.essImage ↔
       ∀ W, i.F.essImage W ↔ ∀ V, Centralizes (i.F.obj (s.F.obj V)) W := by
     rw [map_mugerCenter s i]
     change braidedCentralizer (s.F ⋙ i.F).essImage = i.F.essImage ↔ _
     exact ⟨fun h W => h ▸ FusionImage.centralizer_essImage (s.F ⋙ i.F) W, fun h =>
       funext fun W => propext ((FusionImage.centralizer_essImage _ W).trans (h W).symm)⟩
   exact ⟨fun h => eq.mp h.centralizer_map_mugerCenter, fun h =>
-    ⟨AdmitsFusion.ofExisting ℂ D, trivialMuger_iff.mpr nd, i.additive, i.linear, i.ff.full, i.ff.faithful,
+    ⟨AdmitsFusion.ofExisting ℂ D, hasTrivialMugerCenter_iff_isMugerNondegenerate.mpr nd, i.additive, i.linear, i.ff.full, i.ff.faithful,
       eq.mpr h⟩⟩
 
 /-- The complementary centralizer identifies the copy of sVec inside the target. -/
 theorem centralizerImage
-    (h : CatLib.TensorCategory.centralizer i.F.essImage = (CatLib.TensorCategory.mugerCenter C).map i.F) (W : D) :
+    (h : CatLib.braidedCentralizer i.F.essImage = (CatLib.mugerCenter C).map i.F) (W : D) :
     (s.F ⋙ i.F).essImage W ↔ ∀ V, Centralizes (i.F.obj V) W := by
   rw [← map_mugerCenter, ← h]
   exact FusionImage.centralizer_essImage i.F W

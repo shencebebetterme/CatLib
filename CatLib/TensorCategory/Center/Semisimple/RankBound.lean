@@ -59,13 +59,13 @@ omit [MonoidalPreadditive C] [RigidCategory C] in
 /-- An object whose images by the braiding and by the inverse braiding are isomorphic is
 transparent, when it is simple. -/
 theorem muegerCentre_of_iso_ofBraidedInv {X Y : C} [Simple X]
-    (e : (ofBraided C).obj X ≅ (CatLib.FusionCenter.reverseBraided (A := C)).obj Y) : muegerCentre C X := by
-  rw [muegerCentre_iff]
+    (e : (ofBraided C).obj X ≅ (CatLib.FusionCenter.reverseBraided (A := C)).obj Y) : mugerCenter C X := by
+  rw [mugerCenter_iff]
   intro U
   obtain ⟨f, hf, hfiso⟩ : ∃ f : X ⟶ Y,
       f ▷ U ≫ (β_ U Y).inv = (β_ X U).hom ≫ U ◁ f ∧ IsIso f :=
     ⟨e.hom.f, e.hom.comm U, ((Center.forget C).mapIso e).isIso_hom⟩
-  rw [Centralizes, ← cancel_mono (f ▷ U), Category.assoc, Category.id_comp,
+  rw [centralize_iff, ← cancel_mono (f ▷ U), Category.assoc, Category.id_comp,
     ← BraidedCategory.braiding_naturality_right, ← Category.assoc, ← hf, Category.assoc,
     Iso.inv_hom_id, Category.comp_id]
 

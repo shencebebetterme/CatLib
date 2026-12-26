@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Muger
 /-
 Graded vector spaces in the matrix model: centralizers and the Müger centre for the braiding
 of an abelian 3-cocycle, and the braided functor induced by a homomorphism of groups.
@@ -11,7 +12,6 @@ public import CatLib.GroupTheory.AbelianThreeCocycle.Basic
 public import CatLib.Models.GradedVec.Scalar.Braided.Laws
 public import CatLib.Models.GradedVec.Scalar.Fusion
 public import CatLib.Models.GradedVec.Scalar.Pushforward
-public import CatLib.TensorCategory.Centralizer
 
 @[expose] public section
 /-! # Centralizers in the braided category `Vec_G^(ω,c)` -/

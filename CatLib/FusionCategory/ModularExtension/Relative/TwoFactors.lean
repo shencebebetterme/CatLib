@@ -61,14 +61,14 @@ theorem exists_localMod (hR : HasTrivialMugerCenter R) {η : E ⥤ C} [η.Braide
     [θ.Braided] {ι : C ⥤ M} [ι.Braided] {κ : D ⥤ N} [κ.Braided] {j : C ⥤ Z} [j.Braided] {l : D ⥤ Z}
     [l.Braided] (h : IsRelativeProduct η θ ι κ j l) (F : M ⥤ R) [F.Braided] [F.Additive]
     [F.Linear ℂ] (G : N ⥤ R) [G.Braided] [G.Additive] [G.Linear ℂ] (L : Q ⥤ R) [L.Braided]
-    [L.Additive] [L.Linear ℂ] (hFG : ∀ x y, Centralize (F.obj x) (G.obj y))
-    (hFL : ∀ x y, Centralize (F.obj x) (L.obj y)) (hGL : ∀ x y, Centralize (G.obj x) (L.obj y))
+    [L.Additive] [L.Linear ℂ] (hFG : ∀ x y, Centralizes (F.obj x) (G.obj y))
+    (hFL : ∀ x y, Centralizes (F.obj x) (L.obj y)) (hGL : ∀ x y, Centralizes (G.obj x) (L.obj y))
     (hd : FPdimCat ℂ R = FPdimCat ℂ M * FPdimCat ℂ N * FPdimCat ℂ Q) :
     HasTrivialMugerCenter Z ∧ ∃ (A : R) (_ : MonObj A) (_ : IsCommMonObj A)
       (_ : AdmitsFusion ℂ (LocalMod A)) (a : Z ⥤ LocalMod A) (_ : a.Braided) (_ : a.Additive)
       (_ : a.Linear ℂ) (b : Q ⥤ LocalMod A) (_ : b.Braided) (_ : b.Additive) (_ : b.Linear ℂ),
       FPdimCat ℂ (LocalMod A) = FPdimCat ℂ Z * FPdimCat ℂ Q ∧
-      (∀ x y, Centralize (a.obj x) (b.obj y)) ∧
+      (∀ x y, Centralizes (a.obj x) (b.obj y)) ∧
       IsFreeOn L A b ∧ IsFreeOn (ι ⋙ F) A (j ⋙ a) ∧ IsFreeOn (κ ⋙ G) A (l ⋙ a) ∧
       IsGlue ((η ⋙ ι ⋙ F).prod (θ ⋙ κ ⋙ G) ⋙ tensor R) A := by
   obtain ⟨⟨_, _, _, _, _, _, _⟩, ⟨_, _, _, _, _, _, _⟩, ⟨_, hM, _, _, _, _, _⟩,
@@ -77,9 +77,9 @@ theorem exists_localMod (hR : HasTrivialMugerCenter R) {η : E ⥤ C} [η.Braide
   have hP : AdmitsFusion ℂ P := hT.isFusion
   have := hT.hasFiniteBiproducts
   obtain ⟨Φ, _, _, _, e, _⟩ := hT.exists_braided_extension_iso hb F G hFG
-  have hs (y : Q) (X : P) : Centralize (Φ.obj X) (L.obj y) :=
+  have hs (y : Q) (X : P) : Centralizes (Φ.obj X) (L.obj y) :=
     centralize_obj_of_isDeligneProduct hT Φ e (fun x => hFL x y) (fun x => hGL x y) X
-  have hs' (y : Q) : Centralize (L.obj y) (Φ.obj A) := (hs y A).symm
+  have hs' (y : Q) : Centralizes (L.obj y) (Φ.obj A) := (hs y A).symm
   let _ : RigidCategory P := AdmitsMultitensor.rigidCategory ℂ P
   have hPm : HasTrivialMugerCenter P := hasTrivialMugerCenter_of_isDeligneProduct hT hb hM hN
   have := LocalMod.isFusion_of_isNondegenerate ℂ hPm hA

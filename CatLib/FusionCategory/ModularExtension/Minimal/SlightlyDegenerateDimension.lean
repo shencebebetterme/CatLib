@@ -119,7 +119,7 @@ theorem isMinimalExtension_iff_of_isSlightlyDegenerate (hC : IsSlightlyDegenerat
     (ι : C ⥤ M) [ι.Braided] [ι.Additive] [ι.Linear ℂ] [ι.Full] [ι.Faithful]
     (hM : HasTrivialMugerCenter M) :
     (IsMinimalExtension ι ↔ IsMinimalModularExtension ι) ∧
-      (IsMinimalExtension ι ↔ centralizer ι.essImage = (mugerCenter C).map ι) := by
+      (IsMinimalExtension ι ↔ braidedCentralizer ι.essImage = (mugerCenter C).map ι) := by
   classical
   have hfin : Finite (SimpleClass M) := SimpleClass.finite_of_admits ℂ M
   let _ : Fintype (SimpleClass M) := Fintype.ofFinite _
@@ -160,10 +160,10 @@ theorem isMinimalExtension_iff_of_isSlightlyDegenerate (hC : IsSlightlyDegenerat
     (ef.symm ≪≫ eqToIso (congrArg SimpleClass.rep h.symm) ≪≫ e1 ≪≫ Functor.Monoidal.εIso ι)⟩
   -- the four sets of simple objects
   let K : Finset (SimpleClass M) := Finset.univ.filter fun a => ι.essImage a.rep
-  let K' : Finset (SimpleClass M) := Finset.univ.filter fun a => centralizer ι.essImage a.rep
+  let K' : Finset (SimpleClass M) := Finset.univ.filter fun a => braidedCentralizer ι.essImage a.rep
   let L : Finset (SimpleClass M) := Finset.univ.filter fun a => (mugerCenter C).map ι a.rep
   let L' : Finset (SimpleClass M) :=
-    Finset.univ.filter fun a => centralizer ((mugerCenter C).map ι) a.rep
+    Finset.univ.filter fun a => braidedCentralizer ((mugerCenter C).map ι) a.rep
   have := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := C)
   have hL : L = {one, f} := by
     ext w
@@ -198,26 +198,26 @@ theorem isMinimalExtension_iff_of_isSlightlyDegenerate (hC : IsSlightlyDegenerat
   have hLL : 2 * ∑ a ∈ L', squaredNorm ℂ a.rep = globalDim ℂ M := by
     rw [← hLsum]
     exact sum_squaredNorm_mul_sum_centralizer ℂ hM ((mugerCenter C).map ι)
-  have hDZ : ι.essImage ≤ centralizer ((mugerCenter C).map ι) := by
+  have hDZ : ι.essImage ≤ braidedCentralizer ((mugerCenter C).map ι) := by
     rintro _ ⟨X, ⟨x⟩⟩ _ ⟨Y, hY, ⟨y⟩⟩
-    exact ((Centralize.map ι (((mugerCenter_iff C).1 hY X).symm)).of_iso_left x).of_iso_right y
-  have hZD : (mugerCenter C).map ι ≤ centralizer ι.essImage := by
+    exact ((Centralizes.map ι ((mugerCenter_iff.1 hY X).symm)).of_iso_left x).of_iso_right y
+  have hZD : (mugerCenter C).map ι ≤ braidedCentralizer ι.essImage := by
     rintro _ ⟨Y, hY, ⟨y⟩⟩ _ ⟨X, ⟨x⟩⟩
-    exact ((Centralize.map ι ((mugerCenter_iff C).1 hY X)).of_iso_left y).of_iso_right x
+    exact ((Centralizes.map ι (mugerCenter_iff.1 hY X)).of_iso_left y).of_iso_right x
   have hC0 : globalDim ℂ C ≠ 0 := by
     rw [globalDim_eq_sum_essImage ι]
     exact sum_squaredNorm_ne_zero ℂ _ ⟨one, Finset.mem_filter.2 ⟨Finset.mem_univ _,
       ι.essImage.prop_of_iso e1.symm ⟨𝟙_ C, ⟨(Functor.Monoidal.εIso ι).symm⟩⟩⟩⟩
   -- a subcategory contained in a centralizer is it when the dimensions agree
   have := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := M)
-  have key : ∀ (D E : ObjectProperty M) [IsThickMonoidal D], D ≤ centralizer E →
-      (centralizer E = D ↔
-        ∑ a ∈ Finset.univ.filter (fun a : SimpleClass M => centralizer E a.rep),
+  have key : ∀ (D E : ObjectProperty M) [IsThickMonoidal D], D ≤ braidedCentralizer E →
+      (braidedCentralizer E = D ↔
+        ∑ a ∈ Finset.univ.filter (fun a : SimpleClass M => braidedCentralizer E a.rep),
             squaredNorm ℂ a.rep =
           ∑ a ∈ Finset.univ.filter (fun a : SimpleClass M => D a.rep), squaredNorm ℂ a.rep) := by
     intro D E _ hle
     have hsub : (Finset.univ.filter fun a : SimpleClass M => D a.rep) ⊆
-        Finset.univ.filter fun a : SimpleClass M => centralizer E a.rep := fun a ha =>
+        Finset.univ.filter fun a : SimpleClass M => braidedCentralizer E a.rep := fun a ha =>
       Finset.mem_filter.2 ⟨Finset.mem_univ _, hle _ (Finset.mem_filter.1 ha).2⟩
     constructor
     · intro h
@@ -228,20 +228,20 @@ theorem isMinimalExtension_iff_of_isSlightlyDegenerate (hC : IsSlightlyDegenerat
       obtain ⟨Dec⟩ := nonempty_decomposition_out ℂ V
       refine IsThickMonoidal.prop_of_decomposition D Dec fun j => ?_
       by_contra hj
-      have hjE : centralizer E (Dec.idx j).rep :=
+      have hjE : braidedCentralizer E (Dec.idx j).rep :=
         centralizer_of_retract ⟨Dec.ι j, Dec.π j, Dec.ι_π j⟩ hV
       exact sum_squaredNorm_ne_zero ℂ _ ⟨Dec.idx j, Finset.mem_sdiff.2 ⟨Finset.mem_filter.2
           ⟨Finset.mem_univ _, hjE⟩,
           fun h' => hj (Finset.mem_filter.1 h').2⟩⟩ (add_eq_right.1 h)
-  have hmin : centralizer ((mugerCenter C).map ι) = ι.essImage ↔
+  have hmin : braidedCentralizer ((mugerCenter C).map ι) = ι.essImage ↔
       globalDim ℂ M = 2 * globalDim ℂ C := by
     rw [key ι.essImage _ hDZ, ← hLL, ← globalDim_eq_sum_essImage ι]
     exact ⟨fun h => congrArg _ h, fun h => mul_left_cancel₀ two_ne_zero h⟩
-  have hcen : centralizer ι.essImage = (mugerCenter C).map ι ↔
+  have hcen : braidedCentralizer ι.essImage = (mugerCenter C).map ι ↔
       globalDim ℂ M = 2 * globalDim ℂ C := by
     rw [key _ _ hZD, hLsum, ← hKK, mul_comm 2 (globalDim ℂ C)]
     exact ⟨fun h => congrArg _ h, fun h => mul_left_cancel₀ hC0 h⟩
-  have hiff : IsMinimalExtension ι ↔ centralizer ((mugerCenter C).map ι) = ι.essImage :=
+  have hiff : IsMinimalExtension ι ↔ braidedCentralizer ((mugerCenter C).map ι) = ι.essImage :=
     ⟨fun h => h.centralizer_map_mugerCenter, fun h => ⟨‹_›, hM, ‹_›, ‹_›, ‹_›, ‹_›, h⟩⟩
   exact ⟨hiff.trans (hmin.trans ⟨fun h => ⟨hC, hM, ‹_›, ‹_›, ‹_›, ‹_›, h⟩,
     fun h => h.globalDim_eq⟩), hiff.trans (hmin.trans hcen.symm)⟩

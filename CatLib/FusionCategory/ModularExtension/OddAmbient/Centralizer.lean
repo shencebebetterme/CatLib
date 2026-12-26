@@ -33,10 +33,10 @@ namespace OddAmbient
 variable {A : OddAmbient B}
 
 /-- An object coming from `B` centralizes the image of a transparent object. -/
-theorem centralizes_of_muegerCentre {b : B} (hb : muegerCentre B b) {X : A.carrier}
+theorem centralizes_of_muegerCentre {b : B} (hb : mugerCenter B b) {X : A.carrier}
     (hX : A.even.prop X) : Centralizes X (A.incl.obj b) := by
   obtain ⟨c, ⟨e⟩⟩ := (A.even_prop_iff X).1 hX
-  exact .of_iso_left e ((muegerCentre_iff.1 hb c).symm.map A.incl)
+  exact .of_iso_left e ((mugerCenter_iff.1 hb c).symm.map A.incl)
 
 omit [RigidCategory B] in
 /-- An odd object centralizing the fermion is zero. -/
@@ -61,8 +61,8 @@ theorem even_iff_centralizes_fermion {X : A.carrier} (hX : A.inExtension X) :
     A.even.prop X ↔ Centralizes X (A.incl.obj A.fermion) := by
   refine ⟨centralizes_of_muegerCentre A.muegerCentre_fermion, fun h => ?_⟩
   obtain ⟨O, i, p, hO, hip, hpi⟩ := inExtension_iff.1 hX
-  have hret : centralizer (fun Y => Y = A.incl.obj A.fermion) O :=
-    (centralizer fun Y => Y = A.incl.obj A.fermion).prop_of_retract ⟨i, p, hip⟩
+  have hret : braidedCentralizer (fun Y => Y = A.incl.obj A.fermion) O :=
+    (braidedCentralizer fun Y => Y = A.incl.obj A.fermion).prop_of_retract ⟨i, p, hip⟩
       fun _ hY => hY ▸ h
   have hO0 : 𝟙 O = 0 := hO.id_eq_zero_of_centralizes (hret _ rfl)
   have hodd : A.oddProj X = 0 := by
@@ -73,7 +73,7 @@ theorem even_iff_centralizes_fermion {X : A.carrier} (hX : A.inExtension X) :
 /-- An object of the extension comes from `B` exactly if it centralizes the image of the Müger
 centre of `B`. -/
 theorem even_iff_forall_centralizes {X : A.carrier} (hX : A.inExtension X) :
-    A.even.prop X ↔ ∀ b, muegerCentre B b → Centralizes X (A.incl.obj b) :=
+    A.even.prop X ↔ ∀ b, mugerCenter B b → Centralizes X (A.incl.obj b) :=
   ⟨fun h _ hb => centralizes_of_muegerCentre hb h,
     fun h => (even_iff_centralizes_fermion hX).2 (h _ A.muegerCentre_fermion)⟩
 
@@ -142,8 +142,8 @@ theorem nonempty_iso_unit_of_braidHom_comp_braidHom_eq_id {S : A.carrier} [Simpl
   have : Simple (A.incl.obj b) := Simple.of_iso e
   have hc : ∀ Y, A.IsHomogeneous Y → Centralizes (A.incl.obj b) Y := fun Y hY =>
     .of_iso_left e.symm ((K.braidHom_comp_braidHom_eq_id_iff_left hSe).1 (h Y hY))
-  have hb : muegerCentre B b :=
-    muegerCentre_iff.2 fun c => (hc _ (.inl (A.even_prop_obj c))).of_map
+  have hb : mugerCenter B b :=
+    mugerCenter_iff.2 fun c => (hc _ (.inl (A.even_prop_obj c))).of_map
   rcases A.eq_or_of_muegerCentre b (A.simple_of_simple_incl b) hb with ⟨⟨i⟩⟩ | ⟨⟨i⟩⟩
   · exact ⟨e.symm ≪≫ A.incl.mapIso i ≪≫ (Functor.Monoidal.εIso A.incl).symm⟩
   · have hf : Centralizes A.odd (A.incl.obj A.fermion) :=
@@ -181,6 +181,7 @@ theorem inclExtension_essImage_iff (X : K.Extension) :
 /-- Centralizing in the extension, in terms of the deformed braiding. -/
 theorem centralizes_iff (X Y : K.Extension) :
     Centralizes X Y ↔ K.braidHom X.obj Y.obj ≫ K.braidHom Y.obj X.obj = 𝟙 _ := by
+  rw [centralize_iff]
   refine ⟨fun h => ?_, fun h => K.hom_ext ?_⟩
   · have := congrArg (·.hom) h
     simpa using this
@@ -188,7 +189,7 @@ theorem centralizes_iff (X Y : K.Extension) :
 
 /-- The objects centralizing the image of the Müger centre of `B` are those coming from `B`. -/
 theorem centralizer_inclExtension :
-    centralizer ((muegerCentre B).map K.inclExtension) = K.inclExtension.essImage := by
+    braidedCentralizer ((mugerCenter B).map K.inclExtension) = K.inclExtension.essImage := by
   ext X
   rw [K.inclExtension_essImage_iff, even_iff_forall_centralizes X.property]
   refine ⟨fun h b hb' => ?_, fun h Y ⟨b, hb', ⟨e⟩⟩ => ?_⟩
@@ -199,11 +200,11 @@ theorem centralizer_inclExtension :
 
 /-- The only transparent simple object of the extension is the unit. -/
 theorem not_muegerCentre (X : K.Extension) (hX : Simple X)
-    (h : ¬ Nonempty (X ≅ 𝟙_ K.Extension)) : ¬ muegerCentre K.Extension X := fun hm => by
+    (h : ¬ Nonempty (X ≅ 𝟙_ K.Extension)) : ¬ mugerCenter K.Extension X := fun hm => by
   have := K.simple_obj X
   obtain ⟨e⟩ := K.nonempty_iso_unit_of_braidHom_comp_braidHom_eq_id X.property fun Y hY =>
     (K.centralizes_iff X (K.ofObj Y (hY.elim inExtension_of_even IsOdd.inExtension))).1
-      (muegerCentre_iff.1 hm _)
+      (mugerCenter_iff.1 hm _)
   exact h ⟨InducedCategory.isoMk e⟩
 
 end Coefficients

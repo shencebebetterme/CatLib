@@ -3,8 +3,9 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Image
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
-public import CatLib.TensorCategory.Centralizer.Subcategory
 public import Mathlib.CategoryTheory.EssentialImage
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero
 
@@ -21,41 +22,13 @@ open CategoryTheory CategoryTheory.Limits MonoidalCategory Functor.LaxMonoidal
 variable {B : Type u₁} [Category.{v₁} B] [MonoidalCategory B] [BraidedCategory B]
   {M : Type u₂} [Category.{v₂} M] [MonoidalCategory M] [BraidedCategory M]
 
-/-- A braided monoidal functor carries the double braiding of `X` and `Y` to the double
-braiding of `F X` and `F Y`, conjugated by the tensorator of `F`. -/
-theorem map_doubleBraiding (F : B ⥤ M) [F.Braided] (X Y : B) :
-    F.map ((β_ X Y).hom ≫ (β_ Y X).hom) =
-      δ F X Y ≫ ((β_ (F.obj X) (F.obj Y)).hom ≫ (β_ (F.obj Y) (F.obj X)).hom) ≫ μ F X Y := by
-  simp only [Category.assoc, Functor.map_comp]
-  rw [← Functor.LaxBraided.braided, ← Functor.LaxBraided.braided_assoc,
-    Functor.Monoidal.δ_μ_assoc]
-
-/-- A braided monoidal functor preserves the relation of centralizing. -/
-theorem Centralize.map (F : B ⥤ M) [F.Braided] {X Y : B} (h : Centralize X Y) :
-    Centralize (F.obj X) (F.obj Y) := by
-  have h1 := map_doubleBraiding F X Y
-  rw [h, F.map_id] at h1
-  unfold Centralize
-  have h2 : μ F X Y ≫ 𝟙 (F.obj (X ⊗ Y)) ≫ δ F X Y =
-      μ F X Y ≫ (δ F X Y ≫ ((β_ (F.obj X) (F.obj Y)).hom ≫ (β_ (F.obj Y) (F.obj X)).hom) ≫
-        μ F X Y) ≫ δ F X Y := by rw [h1]
-  simp only [Category.id_comp, Category.assoc, Functor.Monoidal.μ_δ, Category.comp_id,
-    Functor.Monoidal.μ_δ_assoc] at h2
-  exact h2.symm
-
-/-- A faithful braided monoidal functor reflects the relation of centralizing. -/
-theorem Centralize.of_map (F : B ⥤ M) [F.Braided] [F.Faithful] {X Y : B}
-    (h : Centralize (F.obj X) (F.obj Y)) : Centralize X Y := by
-  apply F.map_injective
-  rw [map_doubleBraiding, h, F.map_id, Category.id_comp, Functor.Monoidal.δ_μ]
-
 /-- An essentially surjective braided functor carries transparent objects to transparent
 objects. -/
 theorem mugerCenter_map_of_essSurj (F : B ⥤ M) [F.Braided] [F.EssSurj] {X : B}
     (hX : mugerCenter B X) : mugerCenter M (F.obj X) := by
   rw [mugerCenter_iff]
   intro Y
-  exact (Centralize.map F ((mugerCenter_iff B).1 hX (F.objPreimage Y))).of_iso_right
+  exact (Centralizes.map F (mugerCenter_iff.1 hX (F.objPreimage Y))).of_iso_right
     (F.objObjPreimageIso Y)
 
 /-- A faithful braided functor reflects transparency of objects when it is essentially
@@ -64,7 +37,7 @@ theorem mugerCenter_of_map (F : B ⥤ M) [F.Braided] [F.Faithful] {X : B}
     (hX : mugerCenter M (F.obj X)) : mugerCenter B X := by
   rw [mugerCenter_iff]
   intro Y
-  exact Centralize.of_map F ((mugerCenter_iff M).1 hX (F.obj Y))
+  exact Centralizes.of_map F (mugerCenter_iff.1 hX (F.obj Y))
 
 section Preadditive
 

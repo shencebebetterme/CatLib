@@ -49,7 +49,7 @@ variable {E : Type u₀} [Category.{v} E] [Preadditive E] [Linear ℂ E] [Monoid
   (ι : C ⥤ M) [ι.Braided] [ι.Additive] [ι.Linear ℂ] [ι.Full] [ι.Faithful]
   (κ : E ⥤ N) [κ.Braided] [κ.Additive] [κ.Linear ℂ] [κ.Full]
   (T : M × N ⥤ P) [T.Monoidal] [hT : Fact (IsDeligneProduct ℂ T)] [hb : Fact (IsProdBraided T)]
-  (hd : ∀ c, Centralize ((ι ⋙ fstFunctor T).obj c) (glue (η ⋙ ι) κ T))
+  (hd : ∀ c, Centralizes ((ι ⋙ fstFunctor T).obj c) (glue (η ⋙ ι) κ T))
 
 /-- The free local modules over the canonical algebra are full and faithful on `C`. -/
 theorem full_and_faithful_freeFunctor_glue :
@@ -97,10 +97,10 @@ theorem exists_isRelativeProduct {E : Type u₀} [Category.{v} E] [Preadditive E
   have : Fact (IsProdBraided T) := ⟨hb⟩
   have := hT.additive_fstFunctor
   have := hT.linear_fstFunctor
-  have hd (c : C) : Centralize ((E₁.ι ⋙ fstFunctor T).obj c) (glue (η ⋙ E₁.ι) E₂.ι T) :=
+  have hd (c : C) : Centralizes ((E₁.ι ⋙ fstFunctor T).obj c) (glue (η ⋙ E₁.ι) E₂.ι T) :=
     have hb' : IsProdBraided (revRev T) := hb
     canonicalAlgebra.centralize_fst (RevBraided.toRev (η ⋙ E₁.ι)) E₂.ι hb' fun b =>
-      Centralize.map E₁.ι ((h ▸ η.obj_mem_essImage b : mugerCenter C (η.obj b)) c trivial).symm
+      Centralizes.map E₁.ι ((h ▸ η.obj_mem_essImage b : mugerCenter C (η.obj b)) c trivial).symm
   have hA := isCondensable_glue (η ⋙ E₁.ι) E₂.ι T hb
   have := LocalMod.isFusion_of_isNondegenerate ℂ hP hA
   obtain ⟨_, _⟩ := full_and_faithful_freeFunctor_glue η E₁.ι E₂.ι T hd

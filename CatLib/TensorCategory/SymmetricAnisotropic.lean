@@ -54,7 +54,7 @@ open scoped CentralMod in
 include k in
 /-- In a completely anisotropic symmetric fusion category a commutative separable algebra
 receives no morphism from a simple object other than the unit object. -/
-theorem hom_eq_zero_of_symmetric_of_anisotropic (hsym : ∀ X Y : S, Centralize X Y)
+theorem hom_eq_zero_of_symmetric_of_anisotropic (hsym : ∀ X Y : S, Centralizes X Y)
     (hA : ∀ (E : S) [MonObj E], IsCondensable k E → Nonempty (E ≅ 𝟙_ S))
     (A : S) [MonObj A] [IsCommMonObj A] (hsep : IsSeparableAlgebra A) (x : S) [Simple x]
     (hx : ¬ Nonempty (x ≅ 𝟙_ S)) (f : x ⟶ A) : f = 0 := by
@@ -65,7 +65,7 @@ theorem hom_eq_zero_of_symmetric_of_anisotropic (hsym : ∀ X Y : S, Centralize 
   have := Center.linear_ofBraided (C := S) k
   let L : Center S := (Center.ofBraided S).obj A
   have hL : IsCommMonObj L := inferInstance
-  have hG : ∀ y, Centralize ((Center.ofBraided S).obj y) L := fun y =>
+  have hG : ∀ y, Centralizes ((Center.ofBraided S).obj y) L := fun y =>
     (hsym y A).map _
   have hM : AdmitsMultifusion k (ProjMod L.1) :=
     CentralMod.isMultifusion L k
@@ -111,7 +111,7 @@ include k in
 /-- In a completely anisotropic symmetric fusion category the simple objects are invertible: the
 sum of the `X* ⊗ X` over the simple objects `X` is a commutative separable algebra, so each
 `X* ⊗ X` is a multiple of the unit object. -/
-theorem isInvertible_of_symmetric_of_anisotropic (hsym : ∀ X Y : S, Centralize X Y)
+theorem isInvertible_of_symmetric_of_anisotropic (hsym : ∀ X Y : S, Centralizes X Y)
     (hA : ∀ (E : S) [MonObj E], IsCondensable k E → Nonempty (E ≅ 𝟙_ S))
     (x : S) [Simple x] : CatLib.IsTensorInvertible x := by
   classical
@@ -196,7 +196,7 @@ include k in
 /-- In a completely anisotropic symmetric fusion category an invertible object that braids
 trivially with itself is the unit object: otherwise its powers make a commutative separable
 algebra. -/
-theorem nonempty_iso_unit_of_braiding_eq_id (hsym : ∀ X Y : S, Centralize X Y)
+theorem nonempty_iso_unit_of_braiding_eq_id (hsym : ∀ X Y : S, Centralizes X Y)
     (hA : ∀ (E : S) [MonObj E], IsCondensable k E → Nonempty (E ≅ 𝟙_ S))
     {z : S} (hz : CatLib.IsTensorInvertible z) (hβ : (β_ z z).hom = 𝟙 (z ⊗ z)) :
     Nonempty (z ≅ 𝟙_ S) := by
@@ -227,7 +227,7 @@ theorem nonempty_iso_unit_of_braiding_eq_id (hsym : ∀ X Y : S, Centralize X Y)
 include k in
 /-- **A completely anisotropic symmetric fusion category is `Vec` or `sVec`**: any two simple
 objects other than the unit object are isomorphic. -/
-theorem nonempty_iso_of_symmetric_of_anisotropic (hsym : ∀ X Y : S, Centralize X Y)
+theorem nonempty_iso_of_symmetric_of_anisotropic (hsym : ∀ X Y : S, Centralizes X Y)
     (hA : ∀ (E : S) [MonObj E], IsCondensable k E → Nonempty (E ≅ 𝟙_ S))
     (x y : S) [Simple x] [Simple y] (hx : ¬ Nonempty (x ≅ 𝟙_ S))
     (hy : ¬ Nonempty (y ≅ 𝟙_ S)) : Nonempty (x ≅ y) := by
@@ -244,7 +244,7 @@ theorem nonempty_iso_of_symmetric_of_anisotropic (hsym : ∀ X Y : S, Centralize
     have hcc : c * c = 1 := by
       have h : (c * c - 1) • 𝟙 (z ⊗ z) = 0 := by
         rw [sub_smul, one_smul, sub_eq_zero]
-        refine Eq.trans ?_ (hsym z z)
+        refine Eq.trans ?_ (centralize_iff.mp (hsym z z))
         rw [hc, Linear.smul_comp, Linear.comp_smul, Category.id_comp, smul_smul]
       exact sub_eq_zero.1 ((smul_eq_zero.1 h).resolve_right (id_nonzero _))
     obtain rfl | rfl := mul_self_eq_one_iff.1 hcc

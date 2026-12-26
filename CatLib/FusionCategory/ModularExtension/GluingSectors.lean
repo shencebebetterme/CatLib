@@ -3,12 +3,12 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Image
 public import CatLib.FusionCategory.ModularExtension
 public import CatLib.TensorCategory.ReverseBraided
 public import CatLib.TensorCategory.DeligneProduct.Existence
 public import CatLib.TensorCategory.Embedding
 public import CatLib.Modular.FermionCentralizer
-public import CatLib.TensorCategory.MuegerCentre.Image
 public import CatLib.TensorCategory.Ribbon.Balanced.FunctorDim
 public import CatLib.TensorCategory.Rigidity.SimpleDuals
 public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma

@@ -136,15 +136,15 @@ variable {C : Type u₁} [Category.{v} C] [MonoidalCategory C] [BraidedCategory 
 
 /-- The underlying module of an object of the centralizer of the central functor. -/
 noncomputable def centralizerForget :
-    RevBraided (centralizer (ProjMod.central B).essImage).FullSubcategory ⥤ ProjMod B :=
-  RevBraided.ι (centralizer (ProjMod.central B).essImage) ⋙ Center.forget (ProjMod B)
+    RevBraided (braidedCentralizer (ProjMod.central B).essImage).FullSubcategory ⥤ ProjMod B :=
+  RevBraided.ι (braidedCentralizer (ProjMod.central B).essImage) ⋙ Center.forget (ProjMod B)
 
 noncomputable instance : (centralizerForget B).Monoidal :=
-  inferInstanceAs (RevBraided.ι (centralizer (ProjMod.central B).essImage) ⋙
+  inferInstanceAs (RevBraided.ι (braidedCentralizer (ProjMod.central B).essImage) ⋙
     Center.forget (ProjMod B)).Monoidal
 
 instance : (centralizerForget B).Faithful :=
-  inferInstanceAs (RevBraided.ι (centralizer (ProjMod.central B).essImage) ⋙
+  inferInstanceAs (RevBraided.ι (braidedCentralizer (ProjMod.central B).essImage) ⋙
     Center.forget (ProjMod B)).Faithful
 
 instance : (centralizerForget B).Full where
@@ -168,9 +168,9 @@ theorem isEquivalentExtension_of_centralize (hP : HasTrivialMugerCenter P)
     (hK : MonoidallyIso (ProjMod.free A ⋙ K) (G ⋙ Center.forget F))
     (w : RevBraided W ⥤ Center F) [w.Braided] [w.Additive] [w.Linear ℂ]
     [(w ⋙ Center.forget F).Full] [(w ⋙ Center.forget F).Faithful]
-    (hw : ∀ X Y, Centralize (G.obj X) (w.obj Y))
+    (hw : ∀ X Y, Centralizes (G.obj X) (w.obj Y))
     (hdim : FPdimCat ℂ P ≤ FPdimCat ℂ W * FPdim A ^ 2) (d : D ⥤ P) [d.Braided]
-    (hd : ∀ c, Centralize (d.obj c) A) (j : D ⥤ W) [j.Braided]
+    (hd : ∀ c, Centralizes (d.obj c) A) (j : D ⥤ W) [j.Braided]
     (hj : MonoidallyIso (d ⋙ G ⋙ Center.forget F)
       (RevBraided.toRev j ⋙ w ⋙ Center.forget F)) :
     IsEquivalentExtension (freeFunctor d hd) j := by
@@ -191,11 +191,11 @@ theorem isEquivalentExtension_of_centralize (hP : HasTrivialMugerCenter P)
     refine (MonoidallyIso.assoc _ _ _).trans (((MonoidallyIso.unit E).comp_left _).trans ?_)
     exact (MonoidallyIso.comp_id _).trans (ProjMod.monoidallyIso_central A).symm
   obtain ⟨t, -⟩ := h₁
-  let S := centralizer α.essImage
+  let S := braidedCentralizer α.essImage
   let w' : RevBraided W ⥤ Center (ProjMod A) := w ⋙ Z
   have hw' (Y : RevBraided W) : S (w'.obj Y) := fun X hX =>
-    (Centralize.of_iso_right hX.getIso
-      (Centralize.of_iso_left (t.app _) (Centralize.map Z (hw _ Y))).symm)
+    (Centralizes.of_iso_right hX.getIso
+      (Centralizes.of_iso_left (t.app _) (Centralizes.map Z (hw _ Y))).symm)
   have : IsIdempotentComplete P :=
     SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite (k := ℂ)
   have hsep : IsSeparableAlgebra A := hA.2.1

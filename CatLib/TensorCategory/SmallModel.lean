@@ -3,12 +3,12 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Image
 public import CatLib.TensorCategory.Semisimple.Criteria
 public import CatLib.FusionCategory.Equivalence
 public import CatLib.TensorCategory.PositiveDimensions
 public import CatLib.TensorCategory.DeligneProduct.Existence
 public import CatLib.Modular.Integrality
-public import CatLib.TensorCategory.MuegerCentre.Image
 public import CatLib.TensorCategory.Ribbon.Balanced.FunctorDim
 public import CatLib.TensorCategory.Ribbon.Balanced.Pullback
 public import Mathlib.Analysis.Complex.Polynomial.Basic
@@ -95,14 +95,14 @@ theorem exists_smallModel_of_equivalence {m n : ℕ} {s : Fin m → D} {i₀ : F
   · have : Finite (SimpleClass P) := FiniteAbelianCategory.finite_simples (k := ℂ)
     have : Finite (SimpleClass D) := FiniteAbelianCategory.finite_simples (k := ℂ)
     refine { isUnit_sMatrix := fun {_} => (isUnit_sMatrix_iff ℂ).2 ⟨sphericalDim_ne_zero, ?_⟩ }
-    have ht := hasTrivialMuegerCentre_of_isUnit_sMatrix ℂ hD.isUnit_sMatrix
+    have ht := hasTrivialMugerCenter_of_isUnit_sMatrix ℂ hD.isUnit_sMatrix
     have := simple_unit ℂ (C := D)
-    refine hasTrivialMuegerCentre_of_simple fun X _ hc => ?_
+    refine hasTrivialMugerCenter_of_simple fun X _ hc => ?_
     have : Simple (G.obj X) := simple_obj G X
-    have hGX : muegerCentre D (G.obj X) := muegerCentre_iff.2 fun Y =>
-      (((muegerCentre_iff.1 hc) (G.objPreimage Y)).map G).of_iso_right
+    have hGX : mugerCenter D (G.obj X) := mugerCenter_iff.2 fun Y =>
+      (((mugerCenter_iff.1 hc) (G.objPreimage Y)).map G).of_iso_right
         (G.objObjPreimageIso Y)
-    obtain ⟨i⟩ := hasTrivialMuegerCentre_iff_simple.1 ht (G.obj X) inferInstance hGX
+    obtain ⟨i⟩ := hasTrivialMugerCenter_iff_simple.1 ht (G.obj X) inferInstance hGX
     exact ⟨G.preimageIso (i ≪≫ Functor.Monoidal.εIso G)⟩
   · have : Simple (G.obj X) := simple_obj G X
     obtain ⟨r, hr, he⟩ := hD (G.obj X) inferInstance

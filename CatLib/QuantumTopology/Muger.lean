@@ -29,7 +29,7 @@ section Braided
 variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
     (P Q : ObjectProperty C)
 
-theorem productBraided [P.IsMonoidal] [Q.IsMonoidal] (e : Q = CatLib.TensorCategory.centralizer P) :
+theorem productBraided [P.IsMonoidal] [Q.IsMonoidal] (e : Q = CatLib.braidedCentralizer P) :
     CatLib.TensorCategory.IsProdBraided ((P.ι.prod Q.ι) ⋙ tensor C) := by
   subst Q
   exact CatLib.TensorCategory.isProdBraided_tensor_centralizer P
@@ -37,7 +37,7 @@ theorem productBraided [P.IsMonoidal] [Q.IsMonoidal] (e : Q = CatLib.TensorCateg
 variable {k : Type*} [Field k] [Preadditive C] [Linear k C]
 
 private theorem productNondegenerate [IsAlgClosed k] [CatLib.AdmitsFusion k C]
-    [CatLib.TensorCategory.IsFusionSubcategory k P] [Q.IsMonoidal] (e : Q = CatLib.TensorCategory.centralizer P)
+    [CatLib.TensorCategory.IsFusionSubcategory k P] [Q.IsMonoidal] (e : Q = CatLib.braidedCentralizer P)
     (h : CatLib.TensorCategory.IsNondegenerate k P.FullSubcategory) :
     CatLib.TensorCategory.IsDeligneProduct k ((P.ι.prod Q.ι) ⋙ tensor C) ∧
       (CatLib.TensorCategory.IsNondegenerate k C ↔ CatLib.TensorCategory.IsNondegenerate k Q.FullSubcategory) := by
@@ -45,7 +45,7 @@ private theorem productNondegenerate [IsAlgClosed k] [CatLib.AdmitsFusion k C]
   obtain ⟨⟨p, _⟩, n⟩ := CatLib.TensorCategory.isDeligneProduct_tensor_centralizer_of_isNondegenerate_proved P h
   exact ⟨p, n⟩
 
-private theorem productModular [RightRigidCategory C] (e : Q = CatLib.TensorCategory.centralizer P)
+private theorem productModular [RightRigidCategory C] (e : Q = CatLib.braidedCentralizer P)
     (θ : 𝟭 C ≅ 𝟭 C) (h : CatLib.TensorCategory.IsPremodular k θ)
     (split : ∀ X : C, Simple X → Function.Bijective (algebraMap k (End X)))
     (hp : CatLib.TensorCategory.IsModularSubcategory k θ P) :

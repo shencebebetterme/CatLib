@@ -42,7 +42,7 @@ centralize each other extend to a braided functor on the product. -/
 theorem IsDeligneProduct.exists_extension_monoidallyIso {T : C × D ⥤ P} [T.Monoidal]
     (hT : IsDeligneProduct k T) (hb : IsProdBraided T) (K : C ⥤ Z) [K.Braided] [K.Additive]
     [K.Linear k] (L : D ⥤ Z) [L.Braided] [L.Additive] [L.Linear k]
-    (h : ∀ X Y, Centralize (K.obj X) (L.obj Y)) :
+    (h : ∀ X Y, Centralizes (K.obj X) (L.obj Y)) :
     ∃ (Φ : P ⥤ Z) (_ : Φ.Braided), Φ.Additive ∧ Φ.Linear k ∧
       MonoidallyIso (T ⋙ Φ) (K.prod L ⋙ tensor Z) := by
   have := hT.hasFiniteBiproducts

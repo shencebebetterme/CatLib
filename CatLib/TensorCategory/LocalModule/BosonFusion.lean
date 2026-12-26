@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
 public import CatLib.CategoryTheory.Monoidal.Duality.MapPairing
 public import CatLib.TensorCategory.Bimodule.FreeRetract
 public import CatLib.TensorCategory.Bimodule.Regular
@@ -12,7 +13,6 @@ public import CatLib.TensorCategory.ExactPairingRetract
 public import CatLib.TensorCategory.LocalModule.Biproducts
 public import CatLib.TensorCategory.LocalModule.FreeFunctor
 public import CatLib.TensorCategory.LocalModule.MonoidalLinear
-public import CatLib.TensorCategory.Centralizer.Subcategory
 public import CatLib.TensorCategory.Condensable
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
@@ -93,7 +93,7 @@ theorem exists_comp_comp_eq (hA : IsSeparableAlgebra A)
 the algebra is a retract of the free module on its underlying object: the action map
 `N ⊗ A ⟶ N` has a section that is a module map. -/
 theorem exists_retract_free (hA : IsSeparableAlgebra A) (N : LocalMod A)
-    (h : Centralize N.X A) :
+    (h : Centralizes N.X A) :
     ∃ (i : N ⟶ free A N.X h) (r : free A N.X h ⟶ N), i ≫ r = 𝟙 N := by
   obtain ⟨i, h1, h2⟩ := Bimod.exists_section_actRight (A := Mon.mk A) (B := Mon.mk A) hA
     N.toBimod
@@ -183,16 +183,16 @@ split idempotents have left and right duals when the underlying object of every 
 centralizes `A`: a local module is a retract of the free module on its underlying object `Y`,
 and the free module on `Y` is dual to the free modules on the duals of `Y`. -/
 theorem nonempty_rigidCategory [RigidCategory C] [IsIdempotentComplete C]
-    (hA : IsSeparableAlgebra A) (hloc : ∀ N : LocalMod A, Centralize N.X A) :
+    (hA : IsSeparableAlgebra A) (hloc : ∀ N : LocalMod A, Centralizes N.X A) :
     Nonempty (RigidCategory (LocalMod A)) := by
   have := isIdempotentComplete (C := C) A
   let Q : ObjectProperty C := fun Y => Y = A
-  let G : (centralizer Q).FullSubcategory ⥤ C := (centralizer Q).ι
-  have hG : ∀ d, Centralize (G.obj d) A := fun d => d.property A rfl
-  let F : (centralizer Q).FullSubcategory ⥤ LocalMod A := freeFunctor G hG
+  let G : (braidedCentralizer Q).FullSubcategory ⥤ C := (braidedCentralizer Q).ι
+  have hG : ∀ d, Centralizes (G.obj d) A := fun d => d.property A rfl
+  let F : (braidedCentralizer Q).FullSubcategory ⥤ LocalMod A := freeFunctor G hG
   have hR : ∀ N : LocalMod A, Nonempty (HasRightDual N) := by
     intro N
-    let d : (centralizer Q).FullSubcategory :=
+    let d : (braidedCentralizer Q).FullSubcategory :=
       ⟨N.X, fun Y hY => by rw [show Y = A from hY]; exact hloc N⟩
     obtain ⟨i, r, hir⟩ := exists_retract_free hA N (hloc N)
     let _ : ExactPairing (F.obj d) (F.obj dᘁ) := CatLib.mapExactPairing F d dᘁ
@@ -200,7 +200,7 @@ theorem nonempty_rigidCategory [RigidCategory C] [IsIdempotentComplete C]
     exact HasRightDual.nonempty_of_retract (Z := F.obj d) i r hir
   have hL : ∀ N : LocalMod A, Nonempty (HasLeftDual N) := by
     intro N
-    let d : (centralizer Q).FullSubcategory :=
+    let d : (braidedCentralizer Q).FullSubcategory :=
       ⟨N.X, fun Y hY => by rw [show Y = A from hY]; exact hloc N⟩
     obtain ⟨i, r, hir⟩ := exists_retract_free hA N (hloc N)
     let _ : ExactPairing (F.obj (ᘁd)) (F.obj d) := CatLib.mapExactPairing F (ᘁd) d
@@ -219,12 +219,12 @@ include k in
 /-- In a braided fusion category, let the underlying object of every local module over the
 commutative algebra `A` centralize `A`.  Then finitely many local modules (the free modules on
 the simple objects that centralize `A`) map non-trivially to every non-zero local module. -/
-theorem exists_generators [IsCommMonObj A] (hloc : ∀ N : LocalMod A, Centralize N.X A) :
+theorem exists_generators [IsCommMonObj A] (hloc : ∀ N : LocalMod A, Centralizes N.X A) :
     ∃ (J : Type) (_ : Finite J) (G : J → LocalMod A),
       ∀ N : LocalMod A, 𝟙 N ≠ 0 → ∃ (j : J) (f : G j ⟶ N), f ≠ 0 := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   obtain ⟨n, S, -, hS⟩ := AdmitsFiniteAbelian.simple_representatives (k := k) (C := C)
-  refine ⟨{ j : Fin n // Centralize (S j) A }, inferInstance, fun j => free A (S j.1) j.2,
+  refine ⟨{ j : Fin n // Centralizes (S j) A }, inferInstance, fun j => free A (S j.1) j.2,
     fun N hN => ?_⟩
   obtain ⟨m, T, b, hT, ⟨hb⟩, ⟨e⟩⟩ := CatLib.HasSimpleBiproducts.decompose N.X
   have hX : 𝟙 N.X ≠ 0 := fun h => hN (hom_ext h)
@@ -240,7 +240,7 @@ theorem exists_generators [IsCommMonObj A] (hloc : ∀ N : LocalMod A, Centraliz
   -- a simple object of the list is a direct summand of the underlying object
   have hret : (φ.inv ≫ b.ι ⟨0, hm⟩ ≫ e.inv) ≫ e.hom ≫ b.π ⟨0, hm⟩ ≫ φ.hom = 𝟙 (S j) := by
     simp
-  have hj : Centralize (S j) A := Centralize.of_retract ⟨_, _, hret⟩ (hloc N)
+  have hj : Centralizes (S j) A := Centralizes.of_retract ⟨_, _, hret⟩ (hloc N)
   have hg : φ.inv ≫ b.ι ⟨0, hm⟩ ≫ e.inv ≠ 0 := by
     intro h
     rw [h, zero_comp] at hret
@@ -260,7 +260,7 @@ category form a fusion category, provided the underlying object of every local m
 centralizes `A`. -/
 theorem isFusion_of_centralize (A : C) [MonObj A] [IsCommMonObj A] (hsep : IsSeparableAlgebra A)
     (hconn : Module.finrank k (𝟙_ C ⟶ A) = 1)
-    (hloc : ∀ N : LocalMod A, Centralize N.X A) : AdmitsFusion k (LocalMod A) := by
+    (hloc : ∀ N : LocalMod A, Centralizes N.X A) : AdmitsFusion k (LocalMod A) := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   have hbi : HasFiniteBiproducts C := AdmitsLocallyFinite.hasFiniteBiproducts k C
   have hic : IsIdempotentComplete C := by
@@ -282,7 +282,7 @@ theorem isFusion_of_centralize (A : C) [MonObj A] [IsCommMonObj A] (hsep : IsSep
 /-- The local modules over a condensable algebra `A` of a braided fusion category form a
 fusion category, provided the underlying object of every local module centralizes `A`. -/
 theorem isFusion_of_isCondensable (A : C) [MonObj A] [IsCommMonObj A] (hA : IsCondensable k A)
-    (hloc : ∀ N : LocalMod A, Centralize N.X A) : AdmitsFusion k (LocalMod A) :=
+    (hloc : ∀ N : LocalMod A, Centralizes N.X A) : AdmitsFusion k (LocalMod A) :=
   isFusion_of_centralize k A hA.2.1 hA.2.2 hloc
 
 end Fusion

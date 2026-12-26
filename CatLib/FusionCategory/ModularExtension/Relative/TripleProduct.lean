@@ -77,13 +77,13 @@ algebra. -/
 theorem isEquivalentExtension_glue [MonoidalPreadditive E] [MonoidalLinear ℂ E]
     [RightRigidCategory E] [η.Additive] [η.Linear ℂ] [κ.Additive] [κ.Linear ℂ] [κ.Full]
     (h : IsCentralTriple η ι κ j a b z) (hM : HasTrivialMugerCenter M)
-    (hN : HasTrivialMugerCenter N) (hι : centralizer ι.essImage ≤ (η ⋙ ι).essImage)
+    (hN : HasTrivialMugerCenter N) (hι : braidedCentralizer ι.essImage ≤ (η ⋙ ι).essImage)
     (dM : FPdimCat ℂ M = FPdimCat ℂ C * FPdimCat ℂ E)
     (dN : FPdimCat ℂ N = FPdimCat ℂ E * FPdimCat ℂ E)
     (dZ : FPdimCat ℂ Z = FPdimCat ℂ C * FPdimCat ℂ E)
     (T : M × N ⥤ P) [T.Monoidal] [hT : Fact (IsDeligneProduct ℂ T)] [hb : Fact (IsProdBraided T)]
     {A : P} [MonObj A] [IsCommMonObj A] (hA : IsCondensable ℂ A) (i : glue (η ⋙ ι) κ T ≅ A)
-    [IsMonHom i.hom] (hd : ∀ c, Centralize ((ι ⋙ fstFunctor T).obj c) A) :
+    [IsMonHom i.hom] (hd : ∀ c, Centralizes ((ι ⋙ fstFunctor T).obj c) A) :
     IsEquivalentExtension (freeFunctor (ι ⋙ fstFunctor T) hd) j := by
   have : Fact (IsProdBraided (revRev T)) := hb
   let _ : (RevBraided.toRev (RevBraided.toRev ι)).Braided := inferInstanceAs ι.Braided
@@ -106,14 +106,14 @@ local modules over the canonical algebra of `C`. -/
 theorem isEquivalentExtension_canonicalAlgebra [MonoidalPreadditive C] [MonoidalLinear ℂ C]
     [RightRigidCategory C] [j.Additive] [j.Linear ℂ] [ι.Full] (h : IsCentralTriple η ι κ j a b z)
     (hM : HasTrivialMugerCenter M) (hZ : HasTrivialMugerCenter Z)
-    (hι : centralizer (η ⋙ ι).essImage ≤ ι.essImage)
+    (hι : braidedCentralizer (η ⋙ ι).essImage ≤ ι.essImage)
     (dM : FPdimCat ℂ M = FPdimCat ℂ C * FPdimCat ℂ E)
     (dN : FPdimCat ℂ N = FPdimCat ℂ E * FPdimCat ℂ E)
     (dZ : FPdimCat ℂ Z = FPdimCat ℂ C * FPdimCat ℂ E)
     (T : RevBraided Z × M ⥤ P) [T.Monoidal] [hT : Fact (IsDeligneProduct ℂ T)]
     [hb : Fact (IsProdBraided T)] {A : P} [MonObj A] [IsCommMonObj A] (hA : IsCondensable ℂ A)
     (i : canonicalAlgebra j ι T ≅ A) [IsMonHom i.hom]
-    (hd : ∀ c, Centralize (((η ⋙ ι) ⋙ sndFunctor T).obj c) A) :
+    (hd : ∀ c, Centralizes (((η ⋙ ι) ⋙ sndFunctor T).obj c) A) :
     IsEquivalentExtension (freeFunctor ((η ⋙ ι) ⋙ sndFunctor T) hd) (RevBraided.toRev κ) := by
   refine canonicalAlgebra.isEquivalentExtension_snd j ι T hZ hM hA i z h.isCentralEmbedding_rev a
     h.isCentralEmbedding_left (RevBraided.ofRevRev b)

@@ -136,7 +136,7 @@ theorem exists_doubleBraiding_eq_smul_of_tensor_self_iso_unit {f : C} (e : f ⊗
   refine ⟨c, ?_, hc.symm⟩
   have h2 := doubleBraiding_tensor_right_of_smul hc.symm hc.symm
   have h3 : (β_ X (f ⊗ f)).hom ≫ (β_ (f ⊗ f) X).hom = 𝟙 _ :=
-    (centralize_unit_right X).of_iso_right e.symm
+    (Centralizes.unit_right X).of_iso_right e.symm
   rw [h3] at h2
   have hne : 𝟙 (X ⊗ (f ⊗ f)) ≠ 0 := by
     intro h0
@@ -419,7 +419,7 @@ theorem IsMinimalExtension.isEmpty_fermion_iso_unit (hι : IsMinimalExtension ι
 that centralizes the image of the fermion is the unit object or the image of the fermion. -/
 theorem IsMinimalExtension.nonempty_iso_of_centralize_fermion [AdmitsFusion ℂ C]
     (hι : IsMinimalExtension ι) {X : C} (hX : Simple X)
-    (h : Centralize X (ι.obj SVec.fermion)) :
+    (h : Centralizes X (ι.obj SVec.fermion)) :
     Nonempty (X ≅ 𝟙_ C) ∨ Nonempty (X ≅ ι.obj SVec.fermion) := by
   have := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := SVec.fst)
   have := hι.additive
@@ -433,16 +433,16 @@ theorem IsMinimalExtension.nonempty_iso_of_centralize_fermion [AdmitsFusion ℂ 
       SVec.nonempty_iso_unit_or_fermion_of_simple (S i), ⟨isBilimitOfPreserves ι hb⟩,
       ⟨ι.mapIso e⟩⟩
   have hcen : ∀ i : SVec.1, (Nonempty (i ≅ 𝟙_ SVec.1) ∨ Nonempty (i ≅ SVec.fermion)) →
-      Centralize (ι.obj i) X := by
+      Centralizes (ι.obj i) X := by
     rintro i (⟨⟨e⟩⟩ | ⟨⟨e⟩⟩)
-    · exact (centralize_unit_left X).of_iso_left
+    · exact (Centralizes.unit_left X).of_iso_left
         (Functor.Monoidal.εIso ι ≪≫ ι.mapIso e.symm)
     · exact h.symm.of_iso_left (ι.mapIso e.symm)
-  have hmem : centralizer ((mugerCenter SVec.1).map ι) X := by
+  have hmem : braidedCentralizer ((mugerCenter SVec.1).map ι) X := by
     rw [centralizer_iff]
     rintro Y' ⟨Y, -, ⟨e'⟩⟩
     obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := key Y
-    exact (((Centralize.of_isBilimit hb fun j => hcen (S j) (hS j)).of_iso_left
+    exact (((Centralizes.of_isBilimit hb fun j => hcen (S j) (hS j)).of_iso_left
       (e.symm ≪≫ e')).symm)
   rw [hι.centralizer_map_mugerCenter] at hmem
   obtain ⟨Y, ⟨e'⟩⟩ := hmem

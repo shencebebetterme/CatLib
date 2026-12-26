@@ -82,17 +82,17 @@ theorem IsDiagonalCondensation.exists_selfBraidingTrace [AdmitsFusion ℂ M] [Ad
   have hfinM : ∀ Y W : M, Module.Finite ℂ (Y ⟶ W) := fun Y W => AdmitsLocallyFinite.finite_hom Y W
   have hfinK : ∀ Y W : K, Module.Finite ℂ (Y ⟶ W) := fun Y W => AdmitsLocallyFinite.finite_hom Y W
   -- the object `V = U₁ ⊠ U₂` centralizes the algebra
-  have hVX : Centralize (T.obj (U₁, U₂)) (T.obj (ι.obj ψ, ι'.obj SVec.fermion)) := by
+  have hVX : Centralizes (T.obj (U₁, U₂)) (T.obj (ι.obj ψ, ι'.obj SVec.fermion)) := by
     have h3 := hT.doubleBraiding_eq_smul hT' h₁ h₂
     rw [hc, one_smul] at h3
     exact h3
-  have hVb : Centralize (T.obj (U₁, U₂)) b.pt := by
+  have hVb : Centralizes (T.obj (U₁, U₂)) b.pt := by
     have hb' : b.toBicone.IsBilimit := b.toBiconeIsBilimit.symm hb
-    refine (Centralize.of_isBilimit hb' (Y := T.obj (U₁, U₂)) fun i => ?_).symm
+    refine (Centralizes.of_isBilimit hb' (Y := T.obj (U₁, U₂)) fun i => ?_).symm
     rcases i with _ | _
-    · exact centralize_unit_left _
+    · exact Centralizes.unit_left _
     · exact hVX.symm
-  have hVA : Centralize (T.obj (U₁, U₂)) A := hVb.of_iso_right e.symm
+  have hVA : Centralizes (T.obj (U₁, U₂)) A := hVb.of_iso_right e.symm
   have : H.Full := hHe.full
   have : H.Faithful := hHe.faithful
   have : H.EssSurj := hHe.essSurj
@@ -102,7 +102,7 @@ theorem IsDiagonalCondensation.exists_selfBraidingTrace [AdmitsFusion ℂ M] [Ad
   · -- the double braiding with `j ψ`
     have hY : (β_ U₂ (𝟙_ K)).hom ≫ (β_ (𝟙_ K) U₂).hom = (1 : ℂ) • 𝟙 (U₂ ⊗ 𝟙_ K) := by
       rw [one_smul]
-      exact centralize_unit_right U₂
+      exact Centralizes.unit_right U₂
     have hVY := hT.doubleBraiding_eq_smul hT' h₁ hY
     rw [mul_one] at hVY
     have hN := LocalMod.doubleBraiding_gen_eq_smul hVA hVY (H.obj (j.obj ψ)) (u.app ψ) (hiso ψ)

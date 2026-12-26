@@ -56,8 +56,8 @@ structure OddAmbient where
   /-- The fermion of `B`. -/
   fermion : B
   isFermion_fermion : IsFermion fermion
-  muegerCentre_fermion : muegerCentre B fermion
-  eq_or_of_muegerCentre : ∀ b : B, Simple b → muegerCentre B b →
+  muegerCentre_fermion : mugerCenter B fermion
+  eq_or_of_muegerCentre : ∀ b : B, Simple b → mugerCenter B b →
     Nonempty (b ≅ 𝟙_ B) ∨ Nonempty (b ≅ fermion)
   /-- The odd object. -/
   odd : carrier

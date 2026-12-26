@@ -47,7 +47,7 @@ category is twice that of `P`. -/
 theorem FPdimCat_eq_two_mul_of_centralizes (hC : HasTrivialMugerCenter C) {g : C}
     (e : g ⊗ g ≅ 𝟙_ C) (hg : IsEmpty (g ≅ 𝟙_ C)) (P : ObjectProperty C) [IsThickMonoidal P]
     [AdmitsFusion k P.FullSubcategory]
-    (hP : ∀ X : C, Simple X → (P X ↔ Centralize X g)) :
+    (hP : ∀ X : C, Simple X → (P X ↔ Centralizes X g)) :
     FPdimCat k C = 2 * FPdimCat k P.FullSubcategory := by
   classical
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
@@ -72,7 +72,7 @@ theorem FPdimCat_eq_two_mul_of_centralizes (hC : HasTrivialMugerCenter C) {g : C
   have hsq : ∀ a, m a * m a = 1 := fun a => by
     have h2 := doubleBraiding_tensor_right_of_smul (hsymm a) (hsymm a)
     have h3 : (β_ a.rep (g ⊗ g)).hom ≫ (β_ (g ⊗ g) a.rep).hom = 𝟙 _ :=
-      (centralize_unit_right a.rep).of_iso_right e.symm
+      (Centralizes.unit_right a.rep).of_iso_right e.symm
     rw [h3] at h2
     have h5 : 𝟙 (a.rep ⊗ (g ⊗ g)) ≠ 0 := fun h0 => by
       apply SimpleClass.id_out_ne_zero a
@@ -106,13 +106,13 @@ theorem FPdimCat_eq_two_mul_of_centralizes (hC : HasTrivialMugerCenter C) {g : C
     obtain ⟨f, hf⟩ := hc
     change deg c = deg a
     rw [show c = a from by_contra fun hne => hf (SimpleClass.homOrthogonal_out.eq_zero hne f)]
-  have hcent : ∀ a, Centralize a.rep g ↔ m a = 1 := fun a => by
+  have hcent : ∀ a, Centralizes a.rep g ↔ m a = 1 := fun a => by
     refine ⟨fun h => ?_, fun h => ?_⟩
     · have h0 : (m a - 1) • 𝟙 (g ⊗ a.rep) = 0 := by
         rw [sub_smul, ← hm a, one_smul, show (β_ g a.rep).hom ≫ (β_ a.rep g).hom = 𝟙 _ from h.symm,
           sub_self]
       exact sub_eq_zero.1 ((smul_eq_zero.1 h0).resolve_right (hne a))
-    · exact Centralize.symm (by rw [Centralize, hm a, h, one_smul])
+    · exact Centralizes.symm (by rw [centralize_iff, hm a, h, one_smul])
   have hex' : ∃ a, m a ≠ 1 := by
     by_contra hall
     push Not at hall

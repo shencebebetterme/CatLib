@@ -31,8 +31,8 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C] 
   [MonoidalPreadditive C] {I : Type*} {X : I → C}
 
 /-- An object that centralizes every summand of a finite direct sum centralizes the sum. -/
-theorem Centralize.of_decomposition {V Z : C} (D : Decomposition X Z)
-    (h : ∀ j, Centralize V (X (D.idx j))) : Centralize V Z := by
+theorem Centralizes.of_decomposition {V Z : C} (D : Decomposition X Z)
+    (h : ∀ j, Centralizes V (X (D.idx j))) : Centralizes V Z := by
   change Pivotal.monodromy V Z = 𝟙 (V ⊗ Z)
   calc Pivotal.monodromy V Z = ∑ j, (Pivotal.monodromy V Z ≫ V ◁ D.π j) ≫ V ◁ D.ι j := by
         simp only [Category.assoc, ← MonoidalCategory.whiskerLeft_comp]
@@ -61,9 +61,9 @@ the product of `K` and its centralizer exhibits `C` as their Deligne product. -/
 theorem isDeligneProduct_tensor_centralizer_of_forall [AdmitsFusion k C]
     (hsplit : ∀ X : C, Simple X → ∀ f : X ⟶ X, ∃ c : k, f = c • 𝟙 X)
     (K : ObjectProperty C) [IsThickMonoidal K]
-    (hZ : ∀ w : SimpleClass C, K w.rep → centralizer K w.rep → Nonempty (w.rep ≅ 𝟙_ C))
-    (hgen : ∀ z : SimpleClass C, ∃ Y W : C, K Y ∧ centralizer K W ∧ Nonempty (z.rep ≅ Y ⊗ W)) :
-    IsDeligneProduct k ((K.ι.prod (centralizer K).ι) ⋙ tensor C) := by
+    (hZ : ∀ w : SimpleClass C, K w.rep → braidedCentralizer K w.rep → Nonempty (w.rep ≅ 𝟙_ C))
+    (hgen : ∀ z : SimpleClass C, ∃ Y W : C, K Y ∧ braidedCentralizer K W ∧ Nonempty (z.rep ≅ Y ⊗ W)) :
+    IsDeligneProduct k ((K.ι.prod (braidedCentralizer K).ι) ⋙ tensor C) := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   have hsimple1 : Simple (𝟙_ C) := simple_unit_of_isSemisimple k
   let _ := AdmitsMultitensor.rigidCategory k C
@@ -79,7 +79,7 @@ theorem isDeligneProduct_tensor_centralizer_of_forall [AdmitsFusion k C]
     nonempty_decomposition_out k Z
   refine ⟨Abelian.hasFiniteBiproducts, fun A A' B B' => ?_, fun Z => ?_⟩
   · refine exists_homEquiv_tensor_of_objectProperty o hs SimpleClass.id_out_ne_zero e1 hdec K
-      (centralizer K) (fun i hi hi' => ?_) ?_ ?_ A A' B B'
+      (braidedCentralizer K) (fun i hi hi' => ?_) ?_ ?_ A A' B B'
     · obtain ⟨e⟩ := hZ i hi hi'
       exact SimpleClass.eq_of_nonempty_rep_iso ⟨e ≪≫ e1.symm⟩
     · intro Y Y' hY hY'
@@ -87,7 +87,7 @@ theorem isDeligneProduct_tensor_centralizer_of_forall [AdmitsFusion k C]
         (IsThickMonoidal.prop_rightDual_of_split k K hsplit hY') hY⟩
     · intro Y Y' hY hY'
       exact ⟨Yᘁ, ⟨inferInstance⟩, centralizer_tensor hY' (centralizer_of_exactPairing hY)⟩
-  · exact exists_biproduct_tensor_of_objectProperty hdec K (centralizer K) hgen Z
+  · exact exists_biproduct_tensor_of_objectProperty hdec K (braidedCentralizer K) hgen Z
 
 /-- The classes of the simple objects of a fusion subcategory `K` of a fusion category with
 split simple objects form a set of indices as in the theorems on families of simple objects:
@@ -104,7 +104,7 @@ theorem IsThickMonoidal.finset_simpleClass [AdmitsFusion k C]
     one ∈ Kf ∧ (∀ i ∈ Kf, dual i ∈ Kf) ∧
       (∀ y ∈ Kf, ∀ z ∈ Kf, ∃ D : Decomposition (fun a : SimpleClass C => a.rep) (y.rep ⊗ z.rep),
         ∀ j, D.idx j ∈ Kf) ∧
-      ∀ W : C, (∀ i ∈ Kf, Pivotal.monodromy W i.rep = 𝟙 (W ⊗ i.rep)) → centralizer K W := by
+      ∀ W : C, (∀ i ∈ Kf, Pivotal.monodromy W i.rep = 𝟙 (W ⊗ i.rep)) → braidedCentralizer K W := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
   have hdec : ∀ Z : C, Nonempty (Decomposition (fun a : SimpleClass C => a.rep) Z) := fun Z =>
@@ -116,7 +116,7 @@ theorem IsThickMonoidal.finset_simpleClass [AdmitsFusion k C]
     fun y hy z hz => ⟨(hdec _).some, fun j => (hKf _).mpr
       (K.prop_of_retract ⟨(hdec _).some.ι j, (hdec _).some.π j, (hdec _).some.ι_π j⟩
         (ObjectProperty.prop_tensor ((hKf y).mp hy) ((hKf z).mp hz)))⟩,
-    fun W hW Y hY => Centralize.of_decomposition (hdec Y).some fun j => hW _ ((hKf _).mpr
+    fun W hW Y hY => Centralizes.of_decomposition (hdec Y).some fun j => hW _ ((hKf _).mpr
       (K.prop_of_retract ⟨(hdec Y).some.ι j, (hdec Y).some.π j, (hdec Y).some.ι_π j⟩ hY))⟩
 
 /-- **A braided fusion category is the product of a non-degenerate subcategory and its
@@ -140,8 +140,8 @@ theorem isDeligneProduct_tensor_centralizer_of_encircle [AdmitsFusion k C]
     (dR : SimpleClass C → k)
     (hdR : ∀ i : SimpleClass C, Pivotal.rightTrace i.rep (X' i) (𝟙 i.rep) = dR i • 𝟙 (𝟙_ C))
     (hKdet : IsUnit (Matrix.of fun v i : Kf => m v i / dR i).det) :
-    IsDeligneProduct k ((K.ι.prod (centralizer K).ι) ⋙ tensor C) ∧
-      ∃ φ : {a : SimpleClass C // K a.rep} × {a : SimpleClass C // centralizer K a.rep} ≃
+    IsDeligneProduct k ((K.ι.prod (braidedCentralizer K).ι) ⋙ tensor C) ∧
+      ∃ φ : {a : SimpleClass C // K a.rep} × {a : SimpleClass C // braidedCentralizer K a.rep} ≃
           SimpleClass C,
         ∀ y w, Nonempty ((φ (y, w)).rep ≅ y.1.rep ⊗ w.1.rep) := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
@@ -173,12 +173,12 @@ theorem isDeligneProduct_tensor_centralizer_of_encircle [AdmitsFusion k C]
     exact ⟨e1⟩
   · obtain ⟨y, hy, w, hw, he⟩ := hgen z
     exact ⟨y.rep, w.rep, (hKf y).mp hy, hcent _ hw, he⟩
-  · -- the classes of the simple objects of the centralizer of `K`
+  · -- the classes of the simple objects of the braidedCentralizer of `K`
     let K'f : Finset (SimpleClass C) := Finset.univ.filter fun w =>
       ∀ i ∈ Kf, Pivotal.monodromy w.rep i.rep = 𝟙 (w.rep ⊗ i.rep)
     have hK'f : ∀ w, w ∈ K'f ↔
         ∀ i ∈ Kf, Pivotal.monodromy w.rep i.rep = 𝟙 (w.rep ⊗ i.rep) := fun w => by simp [K'f]
-    have hK'f' : ∀ a, a ∈ K'f ↔ centralizer K a.rep := fun a =>
+    have hK'f' : ∀ a, a ∈ K'f ↔ braidedCentralizer K a.rep := fun a =>
       ⟨fun h => hcent _ ((hK'f a).mp h), fun h => (hK'f a).mpr fun i hi => h _ ((hKf i).mp hi)⟩
     obtain ⟨e, he⟩ := Pivotal.exists_equiv_prod_of_forall_eq_one
       (fun a : SimpleClass C => a.rep) X' o hs SimpleClass.id_out_ne_zero (fun y z => hdec _)

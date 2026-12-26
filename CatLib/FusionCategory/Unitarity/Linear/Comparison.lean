@@ -67,7 +67,7 @@ theorem UnitaryStructure.exists_isUnitaryModular (U : CatLib.FusionCategory.Unit
   obtain ⟨d, dl, h⟩ := UnitaryStructure.exists_isUnitaryBraidedFusion U
   exact ⟨d, dl,
     { h with
-      hasTrivialMugerCenter := CatLib.FusionCategory.hasTrivialMuegerCentre_of_isUnit_sMatrix ℂ
+      hasTrivialMugerCenter := CatLib.FusionCategory.hasTrivialMugerCenter_of_isUnit_sMatrix ℂ
         (CatLib.FusionCategory.IsModularCategory.isUnit_sMatrix (k := ℂ) (C := C)) }⟩
 
 end CatLib.TensorCategory

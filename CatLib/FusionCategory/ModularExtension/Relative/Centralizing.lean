@@ -43,9 +43,9 @@ omit [MonoidalCategory M₁] [BraidedCategory M₁] [MonoidalCategory M₂] [Bra
   [T.Monoidal] in
 /-- An object centralizes the canonical algebra when it centralizes the objects `T (ι₁ x, ι₂ y)`. -/
 theorem centralize_of_forall {X : P}
-    (h : ∀ x y : B, Centralize X (T.obj ((RevBraided.toRev ι₁).obj x, ι₂.obj y))) :
-    Centralize X (canonicalAlgebra ι₁ ι₂ T) := by
-  refine (Centralize.of_sum_comp_eq_id
+    (h : ∀ x y : B, Centralizes X (T.obj ((RevBraided.toRev ι₁).obj x, ι₂.obj y))) :
+    Centralizes X (canonicalAlgebra ι₁ ι₂ T) := by
+  refine (Centralizes.of_sum_comp_eq_id
     (fun c => prj (pairFunctor ι₁ ι₂ T) (fun c : SimpleClass B => c.rep) (fun c => (c.rep)ᘁ) c)
     (fun c => inj (pairFunctor ι₁ ι₂ T) (fun c : SimpleClass B => c.rep) (fun c => (c.rep)ᘁ) c)
     (prj_inj_total _ _ _) fun c => ?_).symm
@@ -56,13 +56,13 @@ variable (hb : IsProdBraided T)
 include hb
 
 /-- The objects `T (X, 𝟙)` that centralize the canonical algebra. -/
-theorem centralize_fst {X : RevBraided M₁} (h : ∀ b, Centralize X ((RevBraided.toRev ι₁).obj b)) :
-    Centralize ((fstFunctor T).obj X) (canonicalAlgebra ι₁ ι₂ T) :=
-  centralize_of_forall ι₁ ι₂ fun x _ => hb.centralize_obj_obj (h x) (centralize_unit_left _)
+theorem centralize_fst {X : RevBraided M₁} (h : ∀ b, Centralizes X ((RevBraided.toRev ι₁).obj b)) :
+    Centralizes ((fstFunctor T).obj X) (canonicalAlgebra ι₁ ι₂ T) :=
+  centralize_of_forall ι₁ ι₂ fun x _ => hb.centralize_obj_obj (h x) (Centralizes.unit_left _)
 
 /-- The objects `T (𝟙, Y)` that centralize the canonical algebra. -/
-theorem centralize_snd {Y : M₂} (h : ∀ b, Centralize Y (ι₂.obj b)) :
-    Centralize ((sndFunctor T).obj Y) (canonicalAlgebra ι₁ ι₂ T) :=
-  centralize_of_forall ι₁ ι₂ fun _ y => hb.centralize_obj_obj (centralize_unit_left _) (h y)
+theorem centralize_snd {Y : M₂} (h : ∀ b, Centralizes Y (ι₂.obj b)) :
+    Centralizes ((sndFunctor T).obj Y) (canonicalAlgebra ι₁ ι₂ T) :=
+  centralize_of_forall ι₁ ι₂ fun _ y => hb.centralize_obj_obj (Centralizes.unit_left _) (h y)
 
 end CatLib.TensorCategory.canonicalAlgebra

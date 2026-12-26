@@ -40,10 +40,10 @@ abbrev loopEval : h.CentralLoop ⥤ EndMonoidal G.unit :=
   LinearGrayCat.CentralEnd.eval (D := h.grayCat) 0
 
 theorem loopCenter :
-    CatLib.TensorCategory.mugerCenter (h.grayCat.EndUnit 0) =
+    CatLib.mugerCenter (h.grayCat.EndUnit 0) =
       braidedCentralizer (⊤ : ObjectProperty (EndMonoidal G.unit)) :=
   congrArg (fun b : BraidedCategory (EndMonoidal G.unit) =>
-    @CatLib.TensorCategory.mugerCenter _ _ _ b) h.endUnitBraided
+    @CatLib.mugerCenter _ _ _ b) h.endUnitBraided
 
 theorem centralizes_eval (z : h.CentralLoop) (Y : EndMonoidal G.unit) :
     Centralizes (h.loopEval.obj z) Y := by
@@ -68,7 +68,7 @@ theorem transparent_iff_retract (X : EndMonoidal G.unit) :
     (∀ Y, Centralizes X Y) ↔ ∃ z : h.CentralLoop, Nonempty (Retract X (h.loopEval.obj z)) := by
   constructor
   · intro hx
-    have mem : CatLib.TensorCategory.mugerCenter (h.grayCat.EndUnit 0) X := by
+    have mem : CatLib.mugerCenter (h.grayCat.EndUnit 0) X := by
       rw [h.loopCenter]
       exact fun Y _ => hx Y
     obtain ⟨z, i, p, hip⟩ :=

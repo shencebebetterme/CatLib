@@ -185,7 +185,7 @@ theorem exists_equivalence [ι₂.Full] (hA : IsCondensable ℂ A) (i : canonica
     [x₁.Linear ℂ] [(x₁ ⋙ Center.forget F).Full] [(x₁ ⋙ Center.forget F).Faithful]
     (x₂ : M₂ ⥤ Center F) [x₂.Braided] [x₂.Additive] [x₂.Linear ℂ]
     [(x₂ ⋙ Center.forget F).Full] [(x₂ ⋙ Center.forget F).Faithful]
-    (hc : ∀ X Y, Centralize (x₁.obj X) (x₂.obj Y))
+    (hc : ∀ X Y, Centralizes (x₁.obj X) (x₂.obj Y))
     (hσ : MonoidallyIso (RevBraided.toRev ι₁ ⋙ x₁ ⋙ Center.forget F)
       (ι₂ ⋙ x₂ ⋙ Center.forget F))
     (hJ : ∀ X Y, Nonempty ((x₁ ⋙ Center.forget F).obj X ≅

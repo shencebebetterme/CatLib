@@ -67,11 +67,11 @@ open CategoryTheory.Center
 half-braiding of `Y` at the underlying object of `W` is the inverse of the half-braiding of `W`
 at the underlying object of `Y`. -/
 theorem centralize_iff_halfBraiding (Y W : Center F) :
-    Centralize Y W ↔
+    Centralizes Y W ↔
       (Y.2.β ((Center.forget F).obj W)).hom = (W.2.β ((Center.forget F).obj Y)).inv := by
   have key : (Center.forget F).map ((β_ Y W).hom ≫ (β_ W Y).hom) =
       (Y.2.β ((Center.forget F).obj W)).hom ≫ (W.2.β ((Center.forget F).obj Y)).hom := rfl
-  unfold Centralize
+  simp only [Centralizes, doubleBraiding, Iso.trans_hom]
   constructor
   · intro h
     rw [h] at key
@@ -87,14 +87,14 @@ underlying object of `α X` is the inverse of the half-braiding of `α X` at the
 object of `Y`. -/
 theorem centralizer_essImage_iff {A : Type u₁} [Category.{v₁} A] (α : A ⥤ Center F)
     (Y : Center F) :
-    centralizer α.essImage Y ↔ ∀ X : A,
+    braidedCentralizer α.essImage Y ↔ ∀ X : A,
       (Y.2.β ((Center.forget F).obj (α.obj X))).hom =
         ((α.obj X).2.β ((Center.forget F).obj Y)).inv := by
   constructor
   · intro h X
     exact (centralize_iff_halfBraiding Y (α.obj X)).mp (h _ (α.obj_mem_essImage X))
   · intro h W hW
-    exact Centralize.of_iso_right hW.getIso ((centralize_iff_halfBraiding Y _).mpr (h _))
+    exact Centralizes.of_iso_right hW.getIso ((centralize_iff_halfBraiding Y _).mpr (h _))
 
 end Center
 

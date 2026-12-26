@@ -184,9 +184,9 @@ a simple self-dual object `w` with double braiding `-1` with `f`, there is a tru
 charged for `f` and has `P` as its first part. -/
 theorem exists_isCharged (P : ObjectProperty Z) [IsThickMonoidal P] {f w : Z} (hf : P f)
     [Simple f] (hβ : (β_ f f).hom = -𝟙 (f ⊗ f)) (hff : Nonempty (f ⊗ f ≅ 𝟙_ Z))
-    (hcent : ∀ c : Z, Simple c → P c → (∀ e, P e → Centralize c e) →
+    (hcent : ∀ c : Z, Simple c → P c → (∀ e, P e → Centralizes c e) →
       Nonempty (c ≅ 𝟙_ Z) ∨ Nonempty (c ≅ f))
-    (hfP : ∀ e, P e → Centralize f e) [Simple w]
+    (hfP : ∀ e, P e → Centralizes f e) [Simple w]
     (hw : (β_ f w).hom ≫ (β_ w f).hom = -𝟙 (f ⊗ w)) (hdual : Nonempty ((wᘁ : Z) ≅ w)) :
     ∃ T : Truncation Z, T.IsCharged f ∧ ∀ a, T.inD a ↔ P a := by
   have := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := Z)
@@ -349,7 +349,7 @@ theorem exists_isCharged (P : ObjectProperty Z) [IsThickMonoidal P] {f w : Z} (h
           simp
       _ = ∑ j, (-1 : ℂ) • f ◁ (D.π j ≫ D.ι j) := by
           refine Finset.sum_congr rfl fun j _ => ?_
-          rw [doubleBraiding_naturality_right, reassoc_of% hMS inferInstance (hj j)]
+          rw [TensorCategory.braiding_comp_naturality_right, reassoc_of% hMS inferInstance (hj j)]
           simp
       _ = -𝟙 (f ⊗ a) := by
           rw [← Finset.smul_sum, ← whiskerLeft_sum, D.total]

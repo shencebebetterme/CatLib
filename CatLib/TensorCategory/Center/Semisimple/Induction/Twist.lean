@@ -3,8 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Muger
 public import CatLib.TensorCategory.Center.Semisimple.Ribbon
-public import CatLib.TensorCategory.MuegerCentre
 public import CatLib.TensorCategory.Center.Semisimple.Induction.Trace
 
 @[expose] public section
@@ -38,7 +38,7 @@ omit [PivotalStructure C] in
 whose embeddings are morphisms of the centre. -/
 theorem exists_total_of_muegerCentre {ψ : ∀ i, s i ≅ (((s i)ᘁ)ᘁ : C)}
     (hI : ∀ X : C, ∃ Y i p, IsInduced h e ψ δ X Y i p)
-    (W : Center C) (hW : muegerCentre (Center C) W) :
+    (W : Center C) (hW : mugerCenter (Center C) W) :
     (∀ v : 𝟙_ C ⟶ W.1, ∃ f : 𝟙_ (Center C) ⟶ W, f.f = v) ∧
       ∃ (n : ℕ) (a : Fin n → (W.1 ⟶ 𝟙_ C)) (v : Fin n → (𝟙_ C ⟶ W.1)),
         ∑ j, a j ≫ v j = 𝟙 W.1 := by

@@ -130,7 +130,7 @@ noncomputable def toProjModIsoFree (hA : IsSeparableAlgebra A) (M : LocalMod A) 
 section Functor
 
 variable [IsCommMonObj A]
-variable {D : Type u₁} [Category.{v₁} D] (G : D ⥤ C) (h : ∀ d, Centralize (G.obj d) A)
+variable {D : Type u₁} [Category.{v₁} D] (G : D ⥤ C) (h : ∀ d, Centralizes (G.obj d) A)
 
 /-- The image of the free local module on `G d` among the retracts of free modules is the
 free module on `G d`. -/

@@ -46,13 +46,13 @@ variable {E : Type u₁} [Category.{v₁} E] [Preadditive E] [Linear ℂ E] [Mon
 omit [Preadditive E] [Linear ℂ E] [MonoidalCategory E] [BraidedCategory E] [AdmitsFusion ℂ E] in
 /-- In a minimal extension the category is the centralizer of its Müger centre. -/
 theorem IsMinimalExtension.centralizer_comp_essImage (hι : IsMinimalExtension ι)
-    (h : mugerCenter C = η.essImage) : centralizer (η ⋙ ι).essImage = ι.essImage :=
+    (h : mugerCenter C = η.essImage) : braidedCentralizer (η ⋙ ι).essImage = ι.essImage :=
   map_mugerCenter_eq_essImage h ι ▸ hι.centralizer_map_mugerCenter
 
 /-- In a minimal extension the Müger centre is the centralizer of the category. -/
 theorem IsMinimalExtension.centralizer_essImage [η.Braided] [η.Additive] [η.Full] [η.Faithful]
     (hι : IsMinimalExtension ι) (h : mugerCenter C = η.essImage) :
-    centralizer ι.essImage = (η ⋙ ι).essImage := by
+    braidedCentralizer ι.essImage = (η ⋙ ι).essImage := by
   obtain ⟨_, hM, _, _, _, _, -⟩ := id hι
   let _ := AdmitsLocallyFinite.toAbelian ℂ E
   have : IsThickMonoidal (η ⋙ ι).essImage := isThickMonoidal_essImage (η ⋙ ι)
@@ -72,25 +72,25 @@ theorem isMinimalExtension_iff_FPdimCat_eq [AdmitsFusion ℂ C] [AdmitsFusion �
   let P := (η ⋙ ι).essImage
   have : IsThickMonoidal P := isThickMonoidal_essImage (η ⋙ ι)
   have := IsThickMonoidal.isFusion_fullSubcategory ℂ P
-  have := IsThickMonoidal.isFusion_fullSubcategory ℂ (centralizer P)
-  have hι (X : C) : centralizer P (ι.obj X) := fun Y ⟨Z, ⟨e⟩⟩ =>
-    (Centralize.map ι ((mugerCenter_iff C).1 (h ▸ η.obj_mem_essImage Z) X).symm).of_iso_right e
+  have := IsThickMonoidal.isFusion_fullSubcategory ℂ (braidedCentralizer P)
+  have hι (X : C) : braidedCentralizer P (ι.obj X) := fun Y ⟨Z, ⟨e⟩⟩ =>
+    (Centralizes.map ι (mugerCenter_iff.1 (h ▸ η.obj_mem_essImage Z) X).symm).of_iso_right e
   have hP := FPdimCat_mul_FPdimCat_centralizer ℂ hM P fun X ⟨Z, ⟨e⟩⟩ =>
-    (centralizer P).prop_of_iso e (hι (η.obj Z))
+    (braidedCentralizer P).prop_of_iso e (hι (η.obj Z))
   rw [← FPdimCat_eq_of_isTensorEquivalent ℂ (SubcategoryLift.isTensorEquivalent P (η ⋙ ι)
     (η ⋙ ι).obj_mem_essImage fun _ h => h), mul_comm] at hP
   have h0 : FPdimCat ℂ E ≠ 0 := (zero_lt_one.trans_le (one_le_FPdimCat_of_isFusion ℂ E)).ne'
   rw [← hP, mul_left_inj' h0]
   refine ⟨fun hm => ?_, fun hd => ⟨‹_›, hM, ‹_›, ‹_›, ‹_›, ‹_›, ?_⟩⟩
-  · exact (FPdimCat_eq_of_isTensorEquivalent ℂ (SubcategoryLift.isTensorEquivalent (centralizer P) ι
+  · exact (FPdimCat_eq_of_isTensorEquivalent ℂ (SubcategoryLift.isTensorEquivalent (braidedCentralizer P) ι
       hι (hm.centralizer_comp_essImage h).le)).symm
   · rw [map_mugerCenter_eq_essImage h]
-    let L := (centralizer P).lift ι hι
-    let _ : L.Monoidal := SubcategoryLift.monoidal (centralizer P) ι hι
-    have : L.Additive := SubcategoryLift.additive (centralizer P) ι hι
-    have : L.Linear ℂ := SubcategoryLift.linear (centralizer P) ι hι
+    let L := (braidedCentralizer P).lift ι hι
+    let _ : L.Monoidal := SubcategoryLift.monoidal (braidedCentralizer P) ι hι
+    have : L.Additive := SubcategoryLift.additive (braidedCentralizer P) ι hι
+    have : L.Linear ℂ := SubcategoryLift.linear (braidedCentralizer P) ι hι
     have := essSurj_of_FPdimCat_le ℂ L hd.le
-    refine le_antisymm (fun Y hY => ?_) fun Y ⟨X, ⟨e⟩⟩ => (centralizer P).prop_of_iso e (hι X)
-    exact ⟨_, ⟨(centralizer P).ι.mapIso (L.objObjPreimageIso ⟨Y, hY⟩)⟩⟩
+    refine le_antisymm (fun Y hY => ?_) fun Y ⟨X, ⟨e⟩⟩ => (braidedCentralizer P).prop_of_iso e (hι X)
+    exact ⟨_, ⟨(braidedCentralizer P).ι.mapIso (L.objObjPreimageIso ⟨Y, hY⟩)⟩⟩
 
 end CatLib.TensorCategory

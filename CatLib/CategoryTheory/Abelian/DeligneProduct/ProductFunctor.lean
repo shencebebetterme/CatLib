@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.Centralizer.Subcategory
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
 public import CatLib.TensorCategory.Deligne
 public import CatLib.TensorCategory.ProdBraided
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
@@ -26,12 +26,12 @@ variable {E : Type u₃} [Category.{v₃} E] [MonoidalCategory E] [BraidedCatego
 /-- In a braided monoidal category, if `A` and `B'` centralize each other then the interchange
 `tensorμ`, followed by the braidings of `A` with `A'` and of `B` with `B'`, is the braiding of
 `A ⊗ B` with `A' ⊗ B'` followed by the interchange. -/
-theorem tensorμ_comp_tensorHom_braiding {A B A' B' : E} (h : Centralize A B') :
+theorem tensorμ_comp_tensorHom_braiding {A B A' B' : E} (h : Centralizes A B') :
     tensorμ A B A' B' ≫ ((β_ A A').hom ⊗ₘ (β_ B B').hom) =
       (β_ (A ⊗ B) (A' ⊗ B')).hom ≫ tensorμ A' B' A B := by
   have h' : A' ◁ (β_ A B').hom ▷ B ≫ A' ◁ (β_ B' A).hom ▷ B = 𝟙 _ := by
     rw [← MonoidalCategory.whiskerLeft_comp, ← comp_whiskerRight]
-    unfold Centralize at h
+    simp only [Centralizes, doubleBraiding, Iso.trans_hom] at h
     rw [h, id_whiskerRight, MonoidalCategory.whiskerLeft_id]
   have hR : (β_ (A ⊗ B) (A' ⊗ B')).hom ≫ tensorμ A' B' A B =
       𝟙 _ ⊗≫ A ◁ (β_ B A').hom ▷ B' ⊗≫ (β_ A A').hom ▷ B ▷ B' ⊗≫ A' ◁ A ◁ (β_ B B').hom ⊗≫
@@ -52,7 +52,7 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C] [BraidedCatego
 `F : C ⥤ E` and `G : D ⥤ E` are braided functors and every `F X` centralizes every `G Y`, then
 the functor `(X, Y) ↦ F X ⊗ G Y` is braided for the direct product braiding of `C × D`. -/
 theorem isProdBraided_prod_comp_tensor (F : C ⥤ E) (G : D ⥤ E) [F.Braided] [G.Braided]
-    (h : ∀ (X : C) (Y : D), Centralize (F.obj X) (G.obj Y)) :
+    (h : ∀ (X : C) (Y : D), Centralizes (F.obj X) (G.obj Y)) :
     IsProdBraided ((F.prod G) ⋙ tensor E) := by
   intro X X' Y Y'
   have hμ : ∀ (X X' : C) (Y Y' : D), μ ((F.prod G) ⋙ tensor E) (X, Y) (X', Y') =

@@ -3,12 +3,12 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Image
 public import CatLib.TensorCategory.Semisimple.Criteria
 public import CatLib.FusionCategory.Equivalence
 public import CatLib.FusionCategory.Unitarity.Spherical
 public import CatLib.Modular.Integrality
 public import CatLib.Modular.MuegerCriterion
-public import CatLib.TensorCategory.MuegerCentre.Image
 public import CatLib.TensorCategory.Ribbon.Balanced.Pullback
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.CategoryTheory.Abelian.Transfer
@@ -135,12 +135,12 @@ theorem exists_inducedModel_isUnitary (hD : IsModularCategory ℂ D) {O : Type w
   have : Finite (SimpleClass C) := FiniteAbelianCategory.finite_simples (k := ℂ)
   have hM : IsModularCategory ℂ C := by
     refine { isUnit_sMatrix := fun {_} => (isUnit_sMatrix_iff ℂ).2 ⟨sphericalDim_ne_zero, ?_⟩ }
-    have ht := hasTrivialMuegerCentre_of_isUnit_sMatrix ℂ hD.isUnit_sMatrix
-    refine hasTrivialMuegerCentre_of_simple fun X _ hc => ?_
+    have ht := hasTrivialMugerCenter_of_isUnit_sMatrix ℂ hD.isUnit_sMatrix
+    refine hasTrivialMugerCenter_of_simple fun X _ hc => ?_
     have : Simple (F.obj X) := simple_obj F X
-    have hFX : muegerCentre D (F.obj X) := muegerCentre_iff.2 fun Y =>
-      (((muegerCentre_iff.1 hc) (F.objPreimage Y)).map F).of_iso_right (F.objObjPreimageIso Y)
-    obtain ⟨i⟩ := hasTrivialMuegerCentre_iff_simple.1 ht (F.obj X) inferInstance hFX
+    have hFX : mugerCenter D (F.obj X) := mugerCenter_iff.2 fun Y =>
+      (((mugerCenter_iff.1 hc) (F.objPreimage Y)).map F).of_iso_right (F.objObjPreimageIso Y)
+    obtain ⟨i⟩ := hasTrivialMugerCenter_iff_simple.1 ht (F.obj X) inferInstance hFX
     exact ⟨F.preimageIso (i ≪≫ Functor.Monoidal.εIso F)⟩
   refine ⟨C, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, inferInstance, inferInstance, hM, inferInstance, F,

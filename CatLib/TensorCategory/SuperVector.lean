@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.MuegerCentre.Basic
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
 public import Mathlib.CategoryTheory.Monoidal.Preadditive
 public import Mathlib.CategoryTheory.Simple
 
@@ -38,7 +38,7 @@ transparent simple object is isomorphic to the unit or to `f`. It is the form ta
 
 -/
 def HasSuperVectorMuegerCentre : Prop :=
-  ∃ f : C, IsFermion f ∧ muegerCentre C f ∧
-    ∀ X : C, Simple X → muegerCentre C X → Nonempty (X ≅ 𝟙_ C) ∨ Nonempty (X ≅ f)
+  ∃ f : C, IsFermion f ∧ mugerCenter C f ∧
+    ∀ X : C, Simple X → mugerCenter C X → Nonempty (X ≅ 𝟙_ C) ∨ Nonempty (X ≅ f)
 
 end CatLib.FusionCategory

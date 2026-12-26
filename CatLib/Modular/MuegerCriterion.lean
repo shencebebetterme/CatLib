@@ -31,26 +31,26 @@ variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Abelian C] [Linea
 
 omit [∀ s : SimpleClass C, HasScalarEnd k s.rep] [Finite (SimpleClass C)] [TraceSpherical C] in
 /-- The row of an object of the Müger centre is its dimension times the row of dimensions. -/
-theorem sMatrix_apply_of_muegerCentre (s t : SimpleClass C) (h : muegerCentre C s.rep) :
+theorem sMatrix_apply_of_muegerCentre (s t : SimpleClass C) (h : mugerCenter C s.rep) :
     sMatrix k C s t = qdim k s.rep * qdim k t.rep :=
-  hopfLinkScalar_of_centralizes k (muegerCentre_iff.1 h t.rep)
+  hopfLinkScalar_of_centralizes k (mugerCenter_iff.1 h t.rep)
 
 omit [∀ (s : SimpleClass C), HasScalarEnd k s.rep] [TraceSpherical C] in
 /-- An invertible S-matrix forces a trivial Müger centre. -/
-theorem hasTrivialMuegerCentre_of_isUnit_sMatrix (h : IsUnit (sMatrix k C)) :
-    HasTrivialMuegerCentre C := by
+theorem hasTrivialMugerCenter_of_isUnit_sMatrix (h : IsUnit (sMatrix k C)) :
+    HasTrivialMugerCenter C := by
   classical
   have := simple_unit k (C := C)
   have := IsMultifusionCategory.schur k (C := C)
-  refine hasTrivialMuegerCentre_of_simple fun X _ hX => ?_
+  refine hasTrivialMugerCenter_of_simple fun X _ hX => ?_
   obtain ⟨e⟩ := SimpleClass.rep_iso X
   obtain ⟨e₁⟩ := SimpleClass.rep_iso (𝟙_ C)
   by_contra hne
   have hst : SimpleClass.of X ≠ SimpleClass.of (𝟙_ C) := fun he =>
     hne (SimpleClass.of_eq_iff.1 he)
-  have hX' : muegerCentre C (SimpleClass.of X).rep := (muegerCentre C).prop_of_iso e.symm hX
-  have hu : muegerCentre C (SimpleClass.of (𝟙_ C)).rep :=
-    (muegerCentre C).prop_of_iso e₁.symm (muegerCentre C).prop_unit
+  have hX' : mugerCenter C (SimpleClass.of X).rep := (mugerCenter C).prop_of_iso e.symm hX
+  have hu : mugerCenter C (SimpleClass.of (𝟙_ C)).rep :=
+    (mugerCenter C).prop_of_iso e₁.symm (mugerCenter C).prop_unit
   set v : SimpleClass C → k :=
     Pi.single (SimpleClass.of X) 1 -
       Pi.single (SimpleClass.of (𝟙_ C)) (qdim k (SimpleClass.of X).rep)
@@ -92,7 +92,7 @@ theorem finrank_unit_tensor_rep (σ : SimpleClass C → SimpleClass C)
 
 /-- With a trivial Müger centre the square of the S-matrix is the sum of the squared dimensions
 times the matrix of the duality permutation. -/
-theorem sMatrix_mul_self [DecidableEq (SimpleClass C)] (hC : HasTrivialMuegerCentre C)
+theorem sMatrix_mul_self [DecidableEq (SimpleClass C)] (hC : HasTrivialMugerCenter C)
     (σ : SimpleClass C → SimpleClass C) (hσ : ∀ s, Nonempty ((σ s).rep ≅ (s.repᘁ : C))) :
     sMatrix k C * sMatrix k C =
       (∑ s : SimpleClass C, qdim k s.rep ^ 2) •
@@ -101,8 +101,8 @@ theorem sMatrix_mul_self [DecidableEq (SimpleClass C)] (hC : HasTrivialMuegerCen
   have := simple_unit k (C := C)
   obtain ⟨e₁⟩ := SimpleClass.rep_iso (𝟙_ C)
   set u := SimpleClass.of (𝟙_ C)
-  have hu : muegerCentre C u.rep :=
-    (muegerCentre C).prop_of_iso e₁.symm (muegerCentre C).prop_unit
+  have hu : mugerCenter C u.rep :=
+    (mugerCenter C).prop_of_iso e₁.symm (mugerCenter C).prop_unit
   have := IsMultifusionCategory.schur k (C := C)
   have horth : ∀ i : SimpleClass C, (∑ t : SimpleClass C, qdim k t.rep * sMatrix k C i t) =
       if i = u then ∑ s : SimpleClass C, qdim k s.rep ^ 2 else 0 := by
@@ -114,7 +114,7 @@ theorem sMatrix_mul_self [DecidableEq (SimpleClass C)] (hC : HasTrivialMuegerCen
         sq]
     · by_contra hne
       rw [Finset.sum_congr rfl fun t _ => by rw [sMatrix_comm i t]] at hne
-      obtain ⟨e⟩ := (hasTrivialMuegerCentre_iff_simple.1 hC) i.rep inferInstance
+      obtain ⟨e⟩ := (hasTrivialMugerCenter_iff_simple.1 hC) i.rep inferInstance
         (muegerCentre_of_sum_qdim_mul_sMatrix_ne_zero k i hne)
       exact hi (SimpleClass.eq_of_iso (e ≪≫ e₁.symm))
   ext r s
@@ -149,12 +149,12 @@ theorem dualClass_map_injective (σ : SimpleClass C → SimpleClass C)
 squared dimensions is non-zero. -/
 theorem isUnit_sMatrix_iff :
     IsUnit (sMatrix k C) ↔
-      (∑ s : SimpleClass C, qdim k s.rep ^ 2) ≠ 0 ∧ HasTrivialMuegerCentre C := by
+      (∑ s : SimpleClass C, qdim k s.rep ^ 2) ≠ 0 ∧ HasTrivialMugerCenter C := by
   classical
   choose σ hσ using exists_dualClass k (C := C)
   have hbij := Finite.injective_iff_bijective.1 (dualClass_map_injective σ hσ)
   refine ⟨fun h => ?_, fun ⟨hd, hC⟩ => ?_⟩
-  · have hC := hasTrivialMuegerCentre_of_isUnit_sMatrix k h
+  · have hC := hasTrivialMugerCenter_of_isUnit_sMatrix k h
     refine ⟨fun hd => ?_, hC⟩
     have hsq := h.mul h
     rw [sMatrix_mul_self k hC σ hσ, hd, zero_smul] at hsq

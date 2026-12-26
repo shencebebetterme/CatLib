@@ -3,11 +3,11 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
 public import CatLib.TwoCategory.Classification.Multifusion
 public import CatLib.TwoCategory.UnitEnd
 public import CatLib.CategoryTheory.Semisimple.Abelian.FullSubcategory
 public import CatLib.TensorCategory.SubcategoryCentralizer
-public import CatLib.TensorCategory.Centralizer.Subcategory
 
 @[expose] public section
 open CatLib

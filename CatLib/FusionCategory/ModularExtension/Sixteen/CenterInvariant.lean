@@ -103,7 +103,7 @@ theorem isMinimalExtension_ofBraided_sVec :
     · rintro ⟨X, -, ⟨i⟩⟩
       exact ⟨X, ⟨i⟩⟩
     · rintro ⟨X, ⟨i⟩⟩
-      exact ⟨X, (mugerCenter_iff SVec.1).2 fun Z => SymmetricCategory.symmetry X Z, ⟨i⟩⟩
+      exact ⟨X, mugerCenter_iff.2 fun Z => SymmetricCategory.symmetry X Z, ⟨i⟩⟩
   refine
     { isFusion := hZ
       hasTrivialMugerCenter := hZ'

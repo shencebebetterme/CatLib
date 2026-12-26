@@ -57,13 +57,13 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 
 /-- The images of `Center.ofBraided C` and of `CatLib.FusionCenter.reverseBraided (A := C)` centralize each other. -/
 theorem centralize_ofBraided_ofReverseBraided (X Y : C) :
-    Centralize ((Center.ofBraided C).obj X) ((CatLib.FusionCenter.reverseBraided (A := C)).obj Y) :=
+    Centralizes ((Center.ofBraided C).obj X) ((CatLib.FusionCenter.reverseBraided (A := C)).obj Y) :=
   ((centralize_obj_ofBraided_iff ((CatLib.FusionCenter.reverseBraided (A := C)).obj Y) X).mpr rfl).symm
 
 /-- The objects of the Drinfeld centre that centralize the essential image of `Center.ofBraided C` are
 those of the essential image of `CatLib.FusionCenter.reverseBraided (A := C)` (Müger, Proposition 7.3). -/
 theorem centralizer_essImage_ofBraided :
-    centralizer (Center.ofBraided C).essImage = (CatLib.FusionCenter.reverseBraided (A := C)).essImage := by
+    braidedCentralizer (Center.ofBraided C).essImage = (CatLib.FusionCenter.reverseBraided (A := C)).essImage := by
   funext Y
   apply propext
   rw [centralizer_essImage_ofBraided_iff]
@@ -255,19 +255,19 @@ theorem isDeligneProduct_ofBraided_ofReverseBraided
   have hKdet := (isModular_restrictTwist_iff_isUnit_det k θZ K hKdual hZ Kf hKf).mp hmod
   have hD := isDeligneProduct_tensor_centralizer k θZ hZ hsplit K Kf hKf hKdet
   -- the equivalence of `C` with the centralizer of the image of `Center.ofBraided C`
-  have hcent : ∀ Y : C, centralizer K ((CatLib.FusionCenter.reverseBraided (A := C)).obj Y) := fun Y => by
+  have hcent : ∀ Y : C, braidedCentralizer K ((CatLib.FusionCenter.reverseBraided (A := C)).obj Y) := fun Y => by
     rw [centralizer_essImage_ofBraided]
     exact (CatLib.FusionCenter.reverseBraided (A := C)).obj_mem_essImage Y
-  let J₀ : C ⥤ (centralizer K).FullSubcategory := (centralizer K).lift (CatLib.FusionCenter.reverseBraided (A := C)) hcent
-  have hJ₀a : J₀.Additive := SubcategoryLift.additive (centralizer K) (CatLib.FusionCenter.reverseBraided (A := C)) _
-  have hJ₀l : J₀.Linear k := SubcategoryLift.linear (centralizer K) (CatLib.FusionCenter.reverseBraided (A := C)) _
+  let J₀ : C ⥤ (braidedCentralizer K).FullSubcategory := (braidedCentralizer K).lift (CatLib.FusionCenter.reverseBraided (A := C)) hcent
+  have hJ₀a : J₀.Additive := SubcategoryLift.additive (braidedCentralizer K) (CatLib.FusionCenter.reverseBraided (A := C)) _
+  have hJ₀l : J₀.Linear k := SubcategoryLift.linear (braidedCentralizer K) (CatLib.FusionCenter.reverseBraided (A := C)) _
   have hJ₀f : J₀.Faithful := inferInstance
   have hJ₀u : J₀.Full := inferInstance
   have hJ₀e : J₀.EssSurj := ⟨fun W => by
     have hW : (CatLib.FusionCenter.reverseBraided (A := C)).essImage W.obj := by
       rw [← centralizer_essImage_ofBraided]
       exact W.property
-    exact ⟨hW.witness, ⟨(centralizer K).isoMk hW.getIso⟩⟩⟩
+    exact ⟨hW.witness, ⟨(braidedCentralizer K).isoMk hW.getIso⟩⟩⟩
   exact hD.prod_comp k I₀ J₀
 
 end Factorization

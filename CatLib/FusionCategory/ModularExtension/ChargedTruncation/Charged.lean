@@ -3,8 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Muger
 public import CatLib.FusionCategory.ModularExtension.ChargedTruncation.Truncation
-public import CatLib.TensorCategory.Centralizer
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 public import Mathlib.CategoryTheory.Simple
 
@@ -46,7 +46,7 @@ structure IsCharged [RightRigidCategory Z] (f : Z) : Prop where
   simple_fermion : Simple f
   braiding_fermion : (β_ f f).hom = -𝟙 (f ⊗ f)
   fermion_tensor : Nonempty (f ⊗ f ≅ 𝟙_ Z)
-  eq_unit_or_fermion (c : Z) : Simple c → T.inD c → (∀ e, T.inD e → CatLib.TensorCategory.Centralize c e) →
+  eq_unit_or_fermion (c : Z) : Simple c → T.inD c → (∀ e, T.inD e → CatLib.Centralizes c e) →
     Nonempty (c ≅ 𝟙_ Z) ∨ Nonempty (c ≅ f)
   monodromy_fermion (a : Z) : T.inX a → (β_ f a).hom ≫ (β_ a f).hom = -𝟙 (f ⊗ a)
   connected (a b : Z) : Simple a → Simple b → T.inX a → T.inX b →

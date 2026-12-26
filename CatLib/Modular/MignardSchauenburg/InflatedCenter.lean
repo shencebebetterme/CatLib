@@ -3,13 +3,13 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Muger
 /-
 Central objects of graded vector spaces twisted by an inflated cocycle of a cyclic group.
 -/
 public import CatLib.GroupTheory.AbelianThreeCocycle.Cyclic
 public import CatLib.TensorCategory.GroupTheoretical.CenterLines
 public import CatLib.Models.GradedVec.Scalar.Comap
-public import CatLib.TensorCategory.Centralizer
 public import Mathlib.Data.Matrix.Basis
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 

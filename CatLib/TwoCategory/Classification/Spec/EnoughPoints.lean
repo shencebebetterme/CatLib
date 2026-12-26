@@ -74,11 +74,11 @@ theorem exists_braided_of_forall_iso_unit (k : Type w) [Field k] [IsAlgClosed k]
 /-- A symmetric fusion category has a braided functor to super vector spaces. -/
 theorem exists_braided_superVec (k : Type v) [Field k] [IsAlgClosed k] [CharZero k] {E : Type u}
     [Category.{v} E] [Preadditive E] [Linear k E] [MonoidalCategory E] [BraidedCategory E]
-    [AdmitsFusion k E] (hsym : ∀ X Y : E, Centralize X Y) :
+    [AdmitsFusion k E] (hsym : ∀ X Y : E, Centralizes X Y) :
     ∃ (G : E ⥤ (SuperVec k).1) (_ : G.Braided), G.Additive ∧ G.Linear k := by
   obtain ⟨A, _, S, _, _, _, _, _, _, F, _, hA, _, _, hF, -, hani, -⟩ :=
     exists_anisotropic_functor.{v, u, v, u} k (E := E)
-  have hS (X Y : S) : Centralize X Y := by
+  have hS (X Y : S) : Centralizes X Y := by
     obtain ⟨X', ⟨r⟩⟩ := hF X
     obtain ⟨Y', ⟨t⟩⟩ := hF Y
     exact ((((hsym X' Y').map F).of_retract r).symm.of_retract t).symm

@@ -58,14 +58,14 @@ theorem isModularSubcategory_centralizer_and_isDeligneProduct_proved
     (θ : 𝟭 C ≅ 𝟭 C) (hC : IsModular k θ)
     (hsplit : ∀ X : C, Simple X → Function.Bijective (algebraMap k (End X)))
     (D : ObjectProperty C) [D.IsMonoidal] (hD : IsModularSubcategory k θ D) :
-    IsModularSubcategory k θ (centralizer D) ∧
-      IsDeligneProduct k ((D.ι.prod (centralizer D).ι) ⋙ tensor C) ∧
-      IsProdBraided ((D.ι.prod (centralizer D).ι) ⋙ tensor C) ∧
-      ∀ (Y : D.FullSubcategory) (X : (centralizer D).FullSubcategory),
-        θ.hom.app (((D.ι.prod (centralizer D).ι) ⋙ tensor C).obj (Y, X)) =
-          ((D.ι.prod (centralizer D).ι) ⋙ tensor C).map
+    IsModularSubcategory k θ (braidedCentralizer D) ∧
+      IsDeligneProduct k ((D.ι.prod (braidedCentralizer D).ι) ⋙ tensor C) ∧
+      IsProdBraided ((D.ι.prod (braidedCentralizer D).ι) ⋙ tensor C) ∧
+      ∀ (Y : D.FullSubcategory) (X : (braidedCentralizer D).FullSubcategory),
+        θ.hom.app (((D.ι.prod (braidedCentralizer D).ι) ⋙ tensor C).obj (Y, X)) =
+          ((D.ι.prod (braidedCentralizer D).ι) ⋙ tensor C).map
             (Prod.mkHom ((restrictTwist D θ).hom.app Y)
-              ((restrictTwist (centralizer D) θ).hom.app X)) := by
+              ((restrictTwist (braidedCentralizer D) θ).hom.app X)) := by
   classical
   obtain ⟨hfus, hdual, -⟩ := (isModularSubcategory_iff_isThickMonoidal k θ D).1 hD
   obtain ⟨hfin, -⟩ := hC.2

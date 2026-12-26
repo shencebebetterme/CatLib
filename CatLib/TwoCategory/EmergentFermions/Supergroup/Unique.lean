@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
 /-
 The finite supergroup of a category of representations is unique.
 -/
@@ -15,7 +16,6 @@ public import CatLib.TwoCategory.EmergentFermions.Supergroup.GroupHom
 public import CatLib.TwoCategory.EmergentFermions.Supergroup.SignedTrace
 public import CatLib.TwoCategory.UnitEnd
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
-public import CatLib.TensorCategory.Centralizer.Subcategory
 public import Mathlib.Algebra.Group.Int.Units
 public import Mathlib.Algebra.Group.PUnit
 public import Mathlib.Algebra.GroupWithZero.Units.Fintype

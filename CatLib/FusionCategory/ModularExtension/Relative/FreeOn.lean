@@ -243,7 +243,7 @@ theorem tensor (h : IsFreeOn t A G) {D' : Type u₂} [Category.{v₂} D'] [Monoi
   exact h1
 
 /-- The free module functor is a functor of free modules. -/
-theorem free {t : D ⥤ P} [t.Monoidal] (h : ∀ d, Centralize (t.obj d) A) :
+theorem free {t : D ⥤ P} [t.Monoidal] (h : ∀ d, Centralizes (t.obj d) A) :
     IsFreeOn t A (freeFunctor t h) :=
   ⟨freeUnit t h, inferInstance, fun d => isIso_freeGen_whiskerRight_act (t.obj d) (h d)⟩
 

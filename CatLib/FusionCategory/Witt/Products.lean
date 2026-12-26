@@ -53,7 +53,7 @@ Frobenius–Perron dimension of `P` is the product of those of `C` and `D`, then
 `P` is non-degenerate if `D` is. -/
 theorem isDeligneProduct_of_FPdimCat_eq_mul_of_fullyFaithful (i : C ⥤ P) (j : D ⥤ P) [i.Braided]
     [i.Additive] [i.Linear k] [j.Braided] [j.Additive] [j.Linear k] [j.Full] [j.Faithful]
-    (hC : HasTrivialMugerCenter C) (h : ∀ X Y, Centralize (i.obj X) (j.obj Y))
+    (hC : HasTrivialMugerCenter C) (h : ∀ X Y, Centralizes (i.obj X) (j.obj Y))
     (hd : FPdimCat k P = FPdimCat k C * FPdimCat k D) :
     IsDeligneProduct k (i.prod j ⋙ tensor P) ∧ IsProdBraided (i.prod j ⋙ tensor P) ∧
       (HasTrivialMugerCenter D → HasTrivialMugerCenter P) := by
@@ -73,13 +73,13 @@ theorem isDeligneProduct_of_FPdimCat_eq_mul_of_fullyFaithful (i : C ⥤ P) (j : 
     hCK.hasTrivialMugerCenter_iff.mp hC
   obtain ⟨hT, hiff⟩ := isDeligneProduct_tensor_centralizer_of_isNondegenerate_fullSubcategory
     i.essImage ((isNondegenerate_iff_hasTrivialMugerCenter k).mpr hKM)
-  have hLF : AdmitsFusion k (centralizer i.essImage).FullSubcategory :=
+  have hLF : AdmitsFusion k (braidedCentralizer i.essImage).FullSubcategory :=
     IsThickMonoidal.isFusion_fullSubcategory k _
-  have hmem : ∀ Y, centralizer i.essImage (j.obj Y) := by
+  have hmem : ∀ Y, braidedCentralizer i.essImage (j.obj Y) := by
     rintro Y W ⟨X, ⟨e⟩⟩
-    exact Centralize.of_iso_right e (h X Y).symm
+    exact Centralizes.of_iso_right e (h X Y).symm
   let I₀ : C ⥤ i.essImage.FullSubcategory := i.essImage.lift i i.obj_mem_essImage
-  let J₀ : D ⥤ (centralizer i.essImage).FullSubcategory := (centralizer i.essImage).lift j hmem
+  let J₀ : D ⥤ (braidedCentralizer i.essImage).FullSubcategory := (braidedCentralizer i.essImage).lift j hmem
   let hJm : J₀.Monoidal := SubcategoryLift.monoidal _ j hmem
   have hI₀a : I₀.Additive := SubcategoryLift.additive _ i _
   have hI₀l : I₀.Linear k := SubcategoryLift.linear _ i _
@@ -88,7 +88,7 @@ theorem isDeligneProduct_of_FPdimCat_eq_mul_of_fullyFaithful (i : C ⥤ P) (j : 
   have hJa : J₀.Additive := SubcategoryLift.additive _ j _
   have hJl : J₀.Linear k := SubcategoryLift.linear _ j _
   have hdims : FPdimCat k P =
-      FPdimCat k C * FPdimCat k (centralizer i.essImage).FullSubcategory := by
+      FPdimCat k C * FPdimCat k (braidedCentralizer i.essImage).FullSubcategory := by
     rw [FPdimCat_eq_of_isTensorEquivalent k hCK.isTensorEquivalent]
     exact hT.FPdimCat_eq_mul
   have hJe : J₀.EssSurj := essSurj_of_FPdimCat_le k J₀
@@ -110,7 +110,7 @@ categories exhibit a product, which is then non-degenerate, as soon as the Frobe
 dimensions multiply. -/
 theorem isDeligneProduct_of_FPdimCat_eq_mul (i : C ⥤ P) (j : D ⥤ P) [i.Braided] [i.Additive]
     [i.Linear k] [j.Braided] [j.Additive] [j.Linear k] (hC : HasTrivialMugerCenter C)
-    (hD : HasTrivialMugerCenter D) (h : ∀ X Y, Centralize (i.obj X) (j.obj Y))
+    (hD : HasTrivialMugerCenter D) (h : ∀ X Y, Centralizes (i.obj X) (j.obj Y))
     (hd : FPdimCat k P = FPdimCat k C * FPdimCat k D) :
     IsDeligneProduct k (i.prod j ⋙ tensor P) ∧ IsProdBraided (i.prod j ⋙ tensor P) ∧
       HasTrivialMugerCenter P := by

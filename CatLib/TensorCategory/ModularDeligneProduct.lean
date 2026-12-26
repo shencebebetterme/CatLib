@@ -77,10 +77,11 @@ theorem IsProdBraided.mugerCenter_left (hb : IsProdBraided T) (hT : IsDelignePro
     {X : C} {Y : D} (hY : 𝟙 Y ≠ 0) (h : mugerCenter E (T.obj (X, Y))) : mugerCenter C X := by
   rw [mugerCenter_iff] at h ⊢
   intro X'
+  rw [centralize_iff]
   have h1 := hb.doubleBraiding X X' Y (𝟙_ D)
   have h2 : (β_ (T.obj (X, Y)) (T.obj (X', 𝟙_ D))).hom ≫
       (β_ (T.obj (X', 𝟙_ D)) (T.obj (X, Y))).hom = 𝟙 _ := h _
-  have h3 : (β_ Y (𝟙_ D)).hom ≫ (β_ (𝟙_ D) Y).hom = 𝟙 (Y ⊗ 𝟙_ D) := centralize_unit_right Y
+  have h3 : (β_ Y (𝟙_ D)).hom ≫ (β_ (𝟙_ D) Y).hom = 𝟙 (Y ⊗ 𝟙_ D) := Centralizes.unit_right Y
   rw [h2, Category.id_comp, h3] at h1
   have hne : 𝟙 (Y ⊗ 𝟙_ D) ≠ 0 := fun h0 => hY (by
     rw [← (ρ_ Y).inv_hom_id, ← Category.id_comp (ρ_ Y).hom, h0, zero_comp, comp_zero])
@@ -94,10 +95,11 @@ theorem IsProdBraided.mugerCenter_right (hb : IsProdBraided T) (hT : IsDelignePr
     {X : C} {Y : D} (hX : 𝟙 X ≠ 0) (h : mugerCenter E (T.obj (X, Y))) : mugerCenter D Y := by
   rw [mugerCenter_iff] at h ⊢
   intro Y'
+  rw [centralize_iff]
   have h1 := hb.doubleBraiding X (𝟙_ C) Y Y'
   have h2 : (β_ (T.obj (X, Y)) (T.obj (𝟙_ C, Y'))).hom ≫
       (β_ (T.obj (𝟙_ C, Y')) (T.obj (X, Y))).hom = 𝟙 _ := h _
-  have h3 : (β_ X (𝟙_ C)).hom ≫ (β_ (𝟙_ C) X).hom = 𝟙 (X ⊗ 𝟙_ C) := centralize_unit_right X
+  have h3 : (β_ X (𝟙_ C)).hom ≫ (β_ (𝟙_ C) X).hom = 𝟙 (X ⊗ 𝟙_ C) := Centralizes.unit_right X
   rw [h2, Category.id_comp, h3] at h1
   have hne : 𝟙 (X ⊗ 𝟙_ C) ≠ 0 := fun h0 => hX (by
     rw [← (ρ_ X).inv_hom_id, ← Category.id_comp (ρ_ X).hom, h0, zero_comp, comp_zero])

@@ -89,7 +89,7 @@ theorem SuperCenter.exists_unitaryMinimalExtension {C : Type u} [Category.{v} C]
   obtain ⟨c,u⟩ := QuantumTopology.exists_unitary M.carrier
   let := AdmitsFusion.withDuals ℂ M.carrier
   let := BraidedFusionCategory.ofExisting ℂ M.carrier
-  have nd : IsMugerNondegenerate M.carrier := trivialMuger_iff.mp m.hasTrivialMugerCenter
+  have nd : IsMugerNondegenerate M.carrier := hasTrivialMugerCenter_iff_isMugerNondegenerate.mp m.hasTrivialMugerCenter
   let i : LinearBraidedEmbedding ℂ C M.carrier :=
     { F := M.incl, ff := Functor.FullyFaithful.ofFullyFaithful M.incl }
   exact ⟨M.carrier,inferInstance,inferInstance,c,u,i,nd,(minimal_iff s i nd).mp hm⟩

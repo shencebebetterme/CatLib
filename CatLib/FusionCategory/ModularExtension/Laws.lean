@@ -53,18 +53,18 @@ theorem IsMinimalExtension.comp_equivalence
   ext Y
   constructor
   · intro hY
-    have hX : centralizer ((mugerCenter B).map ι) (F.objPreimage Y) := by
+    have hX : braidedCentralizer ((mugerCenter B).map ι) (F.objPreimage Y) := by
       rintro W ⟨Z, hZ, ⟨i⟩⟩
-      apply Centralize.of_map F
+      apply Centralizes.of_map F
       exact (hY (F.obj W) ⟨Z, hZ, ⟨F.mapIso i⟩⟩).of_iso_left (F.objObjPreimageIso Y).symm
     rw [h.centralizer_map_mugerCenter] at hX
     obtain ⟨b, ⟨e⟩⟩ := hX
     exact ⟨b, ⟨F.mapIso e ≪≫ F.objObjPreimageIso Y⟩⟩
   · rintro ⟨b, ⟨e⟩⟩ W ⟨Z, hZ, ⟨i⟩⟩
-    have hb : centralizer ((mugerCenter B).map ι) (ι.obj b) := by
+    have hb : braidedCentralizer ((mugerCenter B).map ι) (ι.obj b) := by
       rw [h.centralizer_map_mugerCenter]
       exact ⟨b, ⟨Iso.refl _⟩⟩
-    exact ((Centralize.map F (hb (ι.obj Z) ((mugerCenter B).prop_map_obj ι hZ))).of_iso_left
+    exact ((Centralizes.map F (hb (ι.obj Z) ((mugerCenter B).prop_map_obj ι hZ))).of_iso_left
       e).of_iso_right i
 
 end Transport

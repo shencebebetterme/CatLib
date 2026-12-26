@@ -49,7 +49,7 @@ variable {E : Type u₀} [Category.{v₀} E] [Preadditive E] [Linear ℂ E] [Mon
 theorem isCentralTriple_glue [MonoidalPreadditive E] [MonoidalLinear ℂ E] [RightRigidCategory E]
     [η.Additive] [η.Linear ℂ] [η.Full] {κ : E ⥤ N} [κ.Braided] [κ.Additive] [κ.Linear ℂ] [κ.Full]
     (T : M × N ⥤ P) [T.Monoidal] [hT : Fact (IsDeligneProduct ℂ T)] [hb : Fact (IsProdBraided T)]
-    (hd : ∀ c, Centralize ((ι ⋙ fstFunctor T).obj c) (glue (η ⋙ ι) κ T))
+    (hd : ∀ c, Centralizes ((ι ⋙ fstFunctor T).obj c) (glue (η ⋙ ι) κ T))
     (hL : IsSeparableAlgebra (glue (η ⋙ ι) κ T)) [AdmitsFusion ℂ (ProjMod (glue (η ⋙ ι) κ T))]
     (hdim : FPdimCat ℂ M * FPdimCat ℂ N = FPdimCat ℂ C * FPdimCat ℂ E ^ 3) :
     IsCentralTriple η ι κ (freeFunctor (ι ⋙ fstFunctor T) hd)
@@ -85,7 +85,7 @@ theorem isCentralTriple_canonicalAlgebra [MonoidalPreadditive C] [MonoidalLinear
     [MonoidalCategory Z] [BraidedCategory Z] [AdmitsFusion ℂ Z] {j : C ⥤ Z} [j.Braided] [j.Additive]
     [j.Linear ℂ] [j.Full] (T : RevBraided Z × M ⥤ P) [T.Monoidal]
     [hT : Fact (IsDeligneProduct ℂ T)] [hb : Fact (IsProdBraided T)]
-    (hd : ∀ c, Centralize (((η ⋙ ι) ⋙ sndFunctor T).obj c) (canonicalAlgebra j ι T))
+    (hd : ∀ c, Centralizes (((η ⋙ ι) ⋙ sndFunctor T).obj c) (canonicalAlgebra j ι T))
     (hL : IsSeparableAlgebra (canonicalAlgebra j ι T))
     [AdmitsFusion ℂ (ProjMod (canonicalAlgebra j ι T))]
     (hdim : FPdimCat ℂ Z * FPdimCat ℂ M = FPdimCat ℂ C ^ 2 * FPdimCat ℂ E ^ 2) :

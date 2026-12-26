@@ -54,36 +54,36 @@ variable [IsCommMonObj A]
 
 /-- The generators of the free module on `X`: the morphism `X ⟶ X ⊗ A` given by the unit of
 `A`. -/
-def freeGen (X : C) (h : Centralize X A) : X ⟶ (free A X h).X :=
+def freeGen (X : C) (h : Centralizes X A) : X ⟶ (free A X h).X :=
   (ρ_ X).inv ≫ X ◁ η[A]
 
 /-- On a free module the generators followed by the action are the identity of `X ⊗ A`, so an
 isomorphism. -/
-theorem isIso_freeGen_whiskerRight_act (X : C) (h : Centralize X A) :
+theorem isIso_freeGen_whiskerRight_act (X : C) (h : Centralizes X A) :
     IsIso (freeGen X h ▷ A ≫ (free A X h).act) :=
   ⟨⟨𝟙 (X ⊗ A), (Category.comp_id _).trans (unit_whiskerRight_mul X),
     (Category.id_comp _).trans (unit_whiskerRight_mul X)⟩⟩
 
 /-- The module map out of the free module on `X` induced by a morphism `g` from `X` to the
 underlying object of a local module: `g ⊗ A` followed by the action. -/
-def freeDesc {X : C} (h : Centralize X A) (N : LocalMod A) (g : X ⟶ N.X) : free A X h ⟶ N :=
+def freeDesc {X : C} (h : Centralizes X A) (N : LocalMod A) (g : X ⟶ N.X) : free A X h ⟶ N :=
   ⟨g ▷ A ≫ N.act, by
     change ((α_ X A A).hom ≫ X ◁ μ[A]) ≫ g ▷ A ≫ N.act = (g ▷ A ≫ N.act) ▷ A ≫ N.act
     rw [Category.assoc, whisker_exchange_assoc, N.act_mul, comp_whiskerRight, Category.assoc,
       associator_inv_naturality_left_assoc, Iso.hom_inv_id_assoc]⟩
 
 @[reassoc (attr := simp)]
-theorem freeGen_freeDesc {X : C} (h : Centralize X A) (N : LocalMod A) (g : X ⟶ N.X) :
+theorem freeGen_freeDesc {X : C} (h : Centralizes X A) (N : LocalMod A) (g : X ⟶ N.X) :
     freeGen X h ≫ (freeDesc h N g).1 = g :=
   unit_whiskerRight_act N g
 
 /-- A module map out of a free module is induced by its restriction to the generators. -/
-theorem eq_freeDesc {X : C} (h : Centralize X A) {N : LocalMod A} (f : free A X h ⟶ N) :
+theorem eq_freeDesc {X : C} (h : Centralizes X A) {N : LocalMod A} (f : free A X h ⟶ N) :
     f = freeDesc h N (freeGen X h ≫ f.1) :=
   hom_ext (eq_unit_comp_whiskerRight_act X N.act f.1 f.2)
 
 /-- Module maps out of a free module that agree on the generators are equal. -/
-theorem free_hom_ext {X : C} (h : Centralize X A) {N : LocalMod A} {f f' : free A X h ⟶ N}
+theorem free_hom_ext {X : C} (h : Centralizes X A) {N : LocalMod A} {f f' : free A X h ⟶ N}
     (w : freeGen X h ≫ f.1 = freeGen X h ≫ f'.1) : f = f' := by
   rw [eq_freeDesc h f, eq_freeDesc h f', w]
 
@@ -102,7 +102,7 @@ variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 /-- The tensor product over `A` of the free module on `X` with a local module `N` is `X ⊗ N`:
 the morphism `X ⊗ N ⟶ (X ⊗ A) ⊗_A N` given by the generators is an isomorphism.  Its inverse
 is induced by the left action of `A` on `N`. -/
-theorem isIso_freeGen_whiskerRight_tensorπ (X : C) (h : Centralize X A) (N : LocalMod A) :
+theorem isIso_freeGen_whiskerRight_tensorπ (X : C) (h : Centralizes X A) (N : LocalMod A) :
     IsIso (freeGen X h ▷ N.X ≫ tensorπ (free A X h) N) := by
   obtain ⟨l, hl⟩ : ∃ l : A ⊗ N.X ⟶ N.X, l = (β_ A N.X).hom ≫ N.act := ⟨_, rfl⟩
   have hl1 : η[A] ▷ N.X ≫ l = (λ_ N.X).hom := by
@@ -209,7 +209,7 @@ section Functor
 
 open MonObj
 
-variable {D : Type u₁} [Category.{v₁} D] (G : D ⥤ C) (h : ∀ d, Centralize (G.obj d) A)
+variable {D : Type u₁} [Category.{v₁} D] (G : D ⥤ C) (h : ∀ d, Centralizes (G.obj d) A)
 
 /-- The free module functor `d ↦ G d ⊗ A` of a functor `G` whose values centralize `A`. -/
 def freeFunctor : D ⥤ LocalMod A where
@@ -284,7 +284,7 @@ variable [HasCoequalizers C]
 variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
 variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 variable {D : Type u₁} [Category.{v₁} D] [MonoidalCategory D] (G : D ⥤ C) [G.Monoidal]
-  (h : ∀ d, Centralize (G.obj d) A)
+  (h : ∀ d, Centralizes (G.obj d) A)
 
 open Functor.OplaxMonoidal
 
@@ -431,7 +431,7 @@ variable [HasCoequalizers C]
 variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
 variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 variable {D : Type u₁} [Category.{v₁} D] [MonoidalCategory D] [BraidedCategory D] (G : D ⥤ C)
-  [G.Braided] (h : ∀ d, Centralize (G.obj d) A)
+  [G.Braided] (h : ∀ d, Centralizes (G.obj d) A)
 
 open Functor.OplaxMonoidal
 
@@ -458,7 +458,7 @@ end Braided
 
 section Linear
 
-variable {D : Type u₁} [Category.{v₁} D] (G : D ⥤ C) (h : ∀ d, Centralize (G.obj d) A)
+variable {D : Type u₁} [Category.{v₁} D] (G : D ⥤ C) (h : ∀ d, Centralizes (G.obj d) A)
 variable [Preadditive C] [MonoidalPreadditive C] [Preadditive D]
 
 instance freeFunctor_additive [G.Additive] : (freeFunctor G h).Additive where

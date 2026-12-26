@@ -201,7 +201,7 @@ include η₀ θ₀ S₀ R₀ in
 /-- **The centralizer of the right action is the left action.** -/
 theorem essImage_centralLeft [IsIdempotentComplete (D.EndUnit j)] (hq : η₀ ≫ θ₀ = 𝟙 _)
     (h : S₀ ≫ R₀ = 𝟙 _) :
-    (D.centralLeft x).essImage = centralizer (D.centralRight x).essImage := by
+    (D.centralLeft x).essImage = braidedCentralizer (D.centralRight x).essImage := by
   have key (z : x ⟶ x) (H : HalfBraid z)
       (hR : ∀ a, H.iso ((D.actRight x).obj a) = (D.swapRight a z).symm) :
       ∃ (b : D.EndUnit j) (φ : z ≅ (D.actLeft x).obj b),
@@ -233,12 +233,12 @@ theorem essImage_comp_centralLeft [IsIdempotentComplete (D.EndUnit j)] (hq : η�
     (h : S₀ ≫ R₀ = 𝟙 _) {E : Type u₁} [Category.{v₁} E] (J : E ⥤ D.EndUnit j)
     (hJ : J.essImage = mugerCenter (D.EndUnit j)) :
     (J ⋙ D.centralLeft x).essImage =
-      centralizer ((D.centralLeft x).essImage ⊔ (D.centralRight x).essImage) := by
+      braidedCentralizer ((D.centralLeft x).essImage ⊔ (D.centralRight x).essImage) := by
   have := centralLeft_faithful D (x := x) h
   ext Z
   constructor
   · rintro ⟨e, ⟨φ⟩⟩ Y hY
-    refine Centralize.of_iso_left φ ?_
+    refine Centralizes.of_iso_left φ ?_
     rcases hY with ⟨b, ⟨ψ⟩⟩ | ⟨a, ⟨ψ⟩⟩
     · have he : mugerCenter (D.EndUnit j) (J.obj e) := hJ ▸ J.obj_mem_essImage e
       exact ((he b trivial).map (D.centralLeft x)).of_iso_right ψ
@@ -249,7 +249,7 @@ theorem essImage_comp_centralLeft [IsIdempotentComplete (D.EndUnit j)] (hq : η�
       exact fun Y hY => hZ Y (Or.inr hY)
     obtain ⟨e, ⟨ψ⟩⟩ : J.essImage b := by
       rw [hJ]
-      exact fun a _ => Centralize.of_map (D.centralLeft x)
+      exact fun a _ => Centralizes.of_map (D.centralLeft x)
         ((hZ _ (Or.inl ⟨a, ⟨Iso.refl _⟩⟩)).of_iso_left φ.symm)
     exact ⟨e, ⟨(D.centralLeft x).mapIso ψ ≪≫ φ⟩⟩
 

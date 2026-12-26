@@ -91,10 +91,10 @@ theorem centralize_glue (hη : mugerCenter C = η.essImage) [RightRigidCategory 
     [Category.{v} P] [Preadditive P] [MonoidalCategory P] [BraidedCategory P]
     [MonoidalPreadditive P] [HasFiniteBiproducts P] {T : M × N ⥤ P} [T.Monoidal]
     (hb : IsProdBraided T) (c : C) :
-    Centralize ((ι ⋙ fstFunctor T).obj c) (glue (η ⋙ ι) κ T) :=
+    Centralizes ((ι ⋙ fstFunctor T).obj c) (glue (η ⋙ ι) κ T) :=
   canonicalAlgebra.centralize_fst (RevBraided.toRev (η ⋙ ι)) κ
-    (show IsProdBraided (revRev T) from hb) (X := ι.obj c) fun e => Centralize.map ι
-      (((mugerCenter_iff C).1 (hη ▸ η.obj_mem_essImage e) c).symm)
+    (show IsProdBraided (revRev T) from hb) (X := ι.obj c) fun e => Centralizes.map ι
+      ((mugerCenter_iff.1 (hη ▸ η.obj_mem_essImage e) c).symm)
 
 /-- **A central triple makes a relative product.** -/
 theorem of_isCentralTriple (hη : mugerCenter C = η.essImage) (hι : IsMinimalExtension ι)
@@ -169,9 +169,9 @@ theorem centralize_canonicalAlgebra (hη : mugerCenter C = η.essImage) [RightRi
     {P : Type u₄} [Category.{v} P] [Preadditive P] [MonoidalCategory P] [BraidedCategory P]
     [MonoidalPreadditive P] [HasFiniteBiproducts P] {T : RevBraided Z × M ⥤ P} [T.Monoidal]
     (hb : IsProdBraided T) (e : E) :
-    Centralize (((η ⋙ ι) ⋙ sndFunctor T).obj e) (canonicalAlgebra j ι T) :=
-  canonicalAlgebra.centralize_snd j ι hb fun c => Centralize.map ι
-    ((mugerCenter_iff C).1 (hη ▸ η.obj_mem_essImage e) c)
+    Centralizes (((η ⋙ ι) ⋙ sndFunctor T).obj e) (canonicalAlgebra j ι T) :=
+  canonicalAlgebra.centralize_snd j ι hb fun c => Centralizes.map ι
+    (mugerCenter_iff.1 (hη ▸ η.obj_mem_essImage e) c)
 
 /-- **Cancellation**: two extensions of the symmetric category with equivalent products with an
 extension of `C` are equivalent. -/

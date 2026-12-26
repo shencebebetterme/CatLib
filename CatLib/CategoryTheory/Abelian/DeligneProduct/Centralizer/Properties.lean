@@ -35,7 +35,7 @@ theorem isDeligneProduct_tensor_centralizer [Fintype (SimpleClass C)]
     (K : ObjectProperty C) [IsThickMonoidal K] (Kf : Finset (SimpleClass C))
     (hKf : ∀ a, a ∈ Kf ↔ K a.rep)
     (hKdet : IsUnit (Matrix.of fun a b : Kf => sMatrix k θ a b).det) :
-    IsDeligneProduct k ((K.ι.prod (centralizer K).ι) ⋙ tensor C) := by
+    IsDeligneProduct k ((K.ι.prod (braidedCentralizer K).ι) ⋙ tensor C) := by
   have hF : AdmitsFusion k C := hC.1
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   have hsimple1 : Simple (𝟙_ C) := simple_unit_of_isSemisimple k

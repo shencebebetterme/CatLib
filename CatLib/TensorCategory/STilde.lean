@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
 public import CatLib.TensorCategory.Ribbon.Balancing
 public import CatLib.TensorCategory.Ribbon
 public import CatLib.TensorCategory.PivotalOfDuals
@@ -14,7 +15,6 @@ public import CatLib.TensorCategory.Pivotal.NormalizedLoop
 public import CatLib.TensorCategory.FusionSubcategory
 public import CatLib.TensorCategory.SubcategoryCentralizer
 public import CatLib.TensorCategory.SubcategoryModular
-public import CatLib.TensorCategory.Centralizer.Subcategory
 public import CatLib.TensorCategory.Nondegenerate
 
 @[expose] public section
@@ -219,8 +219,8 @@ the products `y ⊗ w` and `y₁ ⊗ w₁` of representatives of classes, where 
 and `w` centralizes `y₁`. Then `s̃_{a,b} = s̃_{y,y₁} * s̃_{w,w₁}`. -/
 theorem sTildeMatrix_eq_mul_of_iso_tensor
     {a b y y₁ w w₁ : SimpleClass C} (ea : a.rep ≅ y.rep ⊗ w.rep)
-    (eb : b.rep ≅ y₁.rep ⊗ w₁.rep) (h₁ : Centralize y.rep w₁.rep)
-    (h₂ : Centralize w.rep y₁.rep) :
+    (eb : b.rep ≅ y₁.rep ⊗ w₁.rep) (h₁ : Centralizes y.rep w₁.rep)
+    (h₂ : Centralizes w.rep y₁.rep) :
     sTildeMatrix k C a b = sTildeMatrix k C y y₁ * sTildeMatrix k C w w₁ := by
   have hsplit := AdmitsLocallyFinite.exists_eq_smul_id_of_simple k (C := C)
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
@@ -249,7 +249,7 @@ and a class of simple objects in `L` onto the classes of simple objects. Then `S
 non-degenerate if and only if its blocks on `K` and on `L` are. -/
 theorem sTildeMatrix_nondegenerate_iff_of_equiv_prod
     [Finite (SimpleClass C)] (K L : ObjectProperty C)
-    (hKL : ∀ X Y : C, K X → L Y → Centralize X Y)
+    (hKL : ∀ X Y : C, K X → L Y → Centralizes X Y)
     (φ : {a : SimpleClass C // K a.rep} × {a : SimpleClass C // L a.rep} ≃ SimpleClass C)
     (hφ : ∀ y w, Nonempty ((φ (y, w)).rep ≅ y.1.rep ⊗ w.1.rep)) :
     (sTildeMatrix k C).Nondegenerate ↔
@@ -373,7 +373,7 @@ simple objects in `K` and a class of simple objects in `L` onto the classes of s
 `C`, then `C` is non-degenerate if and only if `K` and `L` are. -/
 theorem isNondegenerate_iff_of_equiv_prod
     (K L : ObjectProperty C) [IsThickMonoidal K] [IsThickMonoidal L]
-    (hKL : ∀ X Y : C, K X → L Y → Centralize X Y)
+    (hKL : ∀ X Y : C, K X → L Y → Centralizes X Y)
     (φ : {a : SimpleClass C // K a.rep} × {a : SimpleClass C // L a.rep} ≃ SimpleClass C)
     (hφ : ∀ y w, Nonempty ((φ (y, w)).rep ≅ y.1.rep ⊗ w.1.rep)) :
     IsNondegenerate k C ↔
@@ -392,12 +392,12 @@ of simple objects of `C`, then `C` is non-degenerate if and only if the centrali
 is. -/
 theorem isNondegenerate_iff_isNondegenerate_centralizer
     (K : ObjectProperty C) [IsThickMonoidal K] (hK : IsNondegenerate k K.FullSubcategory)
-    (φ : {a : SimpleClass C // K a.rep} × {a : SimpleClass C // centralizer K a.rep} ≃
+    (φ : {a : SimpleClass C // K a.rep} × {a : SimpleClass C // braidedCentralizer K a.rep} ≃
       SimpleClass C)
     (hφ : ∀ y w, Nonempty ((φ (y, w)).rep ≅ y.1.rep ⊗ w.1.rep)) :
-    IsNondegenerate k C ↔ IsNondegenerate k (centralizer K).FullSubcategory := by
+    IsNondegenerate k C ↔ IsNondegenerate k (braidedCentralizer K).FullSubcategory := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
-  rw [isNondegenerate_iff_of_equiv_prod k K (centralizer K)
+  rw [isNondegenerate_iff_of_equiv_prod k K (braidedCentralizer K)
     (fun X Y hX hY => (hY X hX).symm) φ hφ]
   exact and_iff_right hK
 

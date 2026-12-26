@@ -32,12 +32,12 @@ centralizes the chosen representatives of the classes of simple objects that lie
 theorem centralizer_iff_forall_simpleClass (k : Type w) [Field k] [Linear k C]
     [AdmitsLocallyFinite k C] [BraidedCategory C] [HasSimpleBiproducts C]
     [MonoidalPreadditive C] (P : ObjectProperty C) [P.IsStableUnderRetracts] (X : C) :
-    centralizer P X ↔ ∀ a : SimpleClass C, P a.rep → Centralize X a.rep := by
+    braidedCentralizer P X ↔ ∀ a : SimpleClass C, P a.rep → Centralizes X a.rep := by
   refine ⟨fun h a ha => h a.rep ha, fun h Y hY => ?_⟩
   obtain ⟨D⟩ := nonempty_decomposition_out k Y
   obtain ⟨b, hpt, ⟨hb⟩⟩ := D.exists_bicone
   rw [← hpt]
-  exact (Centralize.of_isBilimit hb fun j =>
+  exact (Centralizes.of_isBilimit hb fun j =>
     (h (D.idx j) (P.prop_of_retract ⟨D.ι j, D.π j, D.ι_π j⟩ hY)).symm).symm
 
 /-- A fusion subcategory of a category with finite direct sums contains an object as soon as

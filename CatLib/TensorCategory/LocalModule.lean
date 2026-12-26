@@ -109,7 +109,7 @@ with `A` is the identity and `A` is commutative.
 
 See more: egno-tensor-categories p.229
 See more: lan-kong-wen-modular-extensions p.9 -/
-def free (A : C) [MonObj A] [IsCommMonObj A] (X : C) (h : Centralize X A) : LocalMod A where
+def free (A : C) [MonObj A] [IsCommMonObj A] (X : C) (h : Centralizes X A) : LocalMod A where
   X := X ⊗ A
   act := (α_ X A A).hom ≫ X ◁ μ[A]
   act_one := free_act_one A X

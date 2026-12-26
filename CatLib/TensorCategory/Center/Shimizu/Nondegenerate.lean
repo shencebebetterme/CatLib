@@ -203,7 +203,7 @@ theorem exists_pairing_data (hG : IsFactorizationFunctor k T G) {F : C}
   have : Simple O := Simple.of_iso eO
   have hO : ∀ Z : C, (β_ Z O).hom ≫ (β_ O Z).hom = 𝟙 _ := fun Z => by
     have h1 : (β_ O Z).hom ≫ (β_ Z O).hom = 𝟙 _ :=
-      (centralize_unit_left Z).of_iso_left eO.symm
+      (Centralizes.unit_left Z).of_iso_left eO.symm
     rw [← cancel_epi (β_ O Z).hom, reassoc_of% h1, Category.comp_id]
   have : Epi (ε_ (ᘁO : C) O) := by
     refine epi_of_nonzero_to_simple fun h0 => id_nonzero O ?_

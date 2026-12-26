@@ -97,7 +97,7 @@ theorem kink_of_iso {X X' Y Y' : C} [ExactPairing X X'] [ExactPairing X' X] [Exa
 /-- Tensoring on an object with self-braiding `-1` and trivial double braiding changes the sign
 of the scaled self-braiding. -/
 theorem kink_tensor {f f' b b' : C} [ExactPairing f f'] [ExactPairing f' f] [ExactPairing b b']
-    [ExactPairing b' b] (hff : (β_ f f).hom = -𝟙 (f ⊗ f)) (hfb : Centralize f b) {z : k}
+    [ExactPairing b' b] (hff : (β_ f f).hom = -𝟙 (f ⊗ f)) (hfb : Centralizes f b) {z : k}
     (h : rightPartialTrace b b' (β_ b b).hom = z • rightPartialTrace b b' (𝟙 (b ⊗ b))) :
     rightPartialTrace (f ⊗ b) (b' ⊗ f') (β_ (f ⊗ b) (f ⊗ b)).hom =
       (-z) • rightPartialTrace (f ⊗ b) (b' ⊗ f') (𝟙 ((f ⊗ b) ⊗ (f ⊗ b))) := by
@@ -216,7 +216,7 @@ theorem not_nonempty_rightDual_iso_tensor (h2 : (2 : k) ≠ 0) {f : C} (t : f �
     exact mul_right_cancel₀ (hN.ne_zero a) (mul_right_cancel₀ (hN.ne_zero a)
       (hN.splitUnit.smul_id_injective h).symm)
   subst hzz
-  have h1 := kink_tensor (f' := f) hff ((mugerCenter_iff C).1 hf X) hz
+  have h1 := kink_tensor (f' := f) hff (mugerCenter_iff.1 hf X) hz
   have h3 := kink_of_iso (X' := X' ⊗ f) (Y' := X) hX e'.symm h1
   rw [hz', hd'] at h3
   simp only [smul_smul] at h3

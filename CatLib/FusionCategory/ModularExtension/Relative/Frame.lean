@@ -78,15 +78,15 @@ theorem isEquivalentExtension_freeFunctor (hM₁ : HasTrivialMugerCenter M₁)
     (hx₁ : IsCentralEmbedding x₁) (x₂ : M₂ ⥤ Center F) [x₂.Braided]
     (hx₂ : IsCentralEmbedding x₂) (w : RevBraided W ⥤ Center F) [w.Braided]
     (hw : IsCentralEmbedding w)
-    (hc : ∀ X Y, Centralize (x₁.obj X) (x₂.obj Y)) (hw₁ : ∀ X Y, Centralize (x₁.obj X) (w.obj Y))
-    (hw₂ : ∀ X Y, Centralize (x₂.obj X) (w.obj Y))
+    (hc : ∀ X Y, Centralizes (x₁.obj X) (x₂.obj Y)) (hw₁ : ∀ X Y, Centralizes (x₁.obj X) (w.obj Y))
+    (hw₂ : ∀ X Y, Centralizes (x₂.obj X) (w.obj Y))
     (hσ : MonoidallyIso (RevBraided.toRev ι₁ ⋙ x₁ ⋙ Center.forget F)
       (ι₂ ⋙ x₂ ⋙ Center.forget F))
     (hJ : ∀ X Y, Nonempty ((x₁ ⋙ Center.forget F).obj X ≅
       (x₂ ⋙ Center.forget F).obj Y) → ∃ b : B, Nonempty (Y ≅ ι₂.obj b))
     (hF : FPdimCat ℂ F * FPdimCat ℂ B ≤ FPdimCat ℂ M₁ * FPdimCat ℂ M₂)
     (hW : FPdimCat ℂ M₁ * FPdimCat ℂ M₂ ≤ FPdimCat ℂ W * FPdimCat ℂ B ^ 2)
-    (d : D ⥤ P) [d.Braided] (hd : ∀ c, Centralize (d.obj c) A) (j : D ⥤ W) [j.Braided]
+    (d : D ⥤ P) [d.Braided] (hd : ∀ c, Centralizes (d.obj c) A) (j : D ⥤ W) [j.Braided]
     (hj : ∀ (Φ : P ⥤ Center F) [Φ.Braided], MonoidallyIso (fstFunctor T ⋙ Φ) x₁ →
       MonoidallyIso (sndFunctor T ⋙ Φ) x₂ → MonoidallyIso (d ⋙ Φ ⋙ Center.forget F)
         (RevBraided.toRev j ⋙ w ⋙ Center.forget F)) :
@@ -99,9 +99,9 @@ theorem isEquivalentExtension_freeFunctor (hM₁ : HasTrivialMugerCenter M₁)
   let _ : RightRigidCategory P := (AdmitsMultitensor.rigidCategory ℂ P).toRightRigidCategory
   have hP : HasTrivialMugerCenter P := hasTrivialMugerCenter_of_isDeligneProduct hT.out hb.out
     (RevBraided.hasTrivialMugerCenter_iff.2 hM₁) hM₂
-  have hw (X : P) (Y : RevBraided W) : Centralize (Φ.obj X) (w.obj Y) := by
+  have hw (X : P) (Y : RevBraided W) : Centralizes (Φ.obj X) (w.obj Y) := by
     obtain ⟨n, a, b, p, q, hpq⟩ := hT.out.exists_sum_comp_eq_id X
-    refine Centralize.of_sum_comp_eq_id (fun l => Φ.map (p l)) (fun l => Φ.map (q l)) ?_ fun l => ?_
+    refine Centralizes.of_sum_comp_eq_id (fun l => Φ.map (p l)) (fun l => Φ.map (q l)) ?_ fun l => ?_
     · simp only [← Φ.map_comp, ← Φ.map_sum, hpq, Φ.map_id]
     · obtain ⟨θ, _⟩ := hΦ
       exact .of_iso_left (θ.app (a l, b l)).symm ((hw₁ _ _).tensor_left (hw₂ _ _))
@@ -117,15 +117,15 @@ theorem isEquivalentExtension_fst (hM₁ : HasTrivialMugerCenter M₁)
     (hx₁ : IsCentralEmbedding x₁) (x₂ : M₂ ⥤ Center F) [x₂.Braided]
     (hx₂ : IsCentralEmbedding x₂) (w : RevBraided W ⥤ Center F) [w.Braided]
     (hw : IsCentralEmbedding w)
-    (hc : ∀ X Y, Centralize (x₁.obj X) (x₂.obj Y)) (hw₁ : ∀ X Y, Centralize (x₁.obj X) (w.obj Y))
-    (hw₂ : ∀ X Y, Centralize (x₂.obj X) (w.obj Y))
+    (hc : ∀ X Y, Centralizes (x₁.obj X) (x₂.obj Y)) (hw₁ : ∀ X Y, Centralizes (x₁.obj X) (w.obj Y))
+    (hw₂ : ∀ X Y, Centralizes (x₂.obj X) (w.obj Y))
     (hσ : MonoidallyIso (RevBraided.toRev ι₁ ⋙ x₁ ⋙ Center.forget F)
       (ι₂ ⋙ x₂ ⋙ Center.forget F))
     (hF : FPdimCat ℂ F * FPdimCat ℂ B ≤ FPdimCat ℂ M₁ * FPdimCat ℂ M₂)
     (hW : FPdimCat ℂ M₁ * FPdimCat ℂ M₂ ≤ FPdimCat ℂ W * FPdimCat ℂ B ^ 2)
     (d : D ⥤ RevBraided M₁) [d.Braided]
-    (hι : centralizer d.essImage ≤ (RevBraided.toRev ι₁).essImage)
-    (hd : ∀ c, Centralize ((d ⋙ fstFunctor T).obj c) A) (j : D ⥤ W) [j.Braided]
+    (hι : braidedCentralizer d.essImage ≤ (RevBraided.toRev ι₁).essImage)
+    (hd : ∀ c, Centralizes ((d ⋙ fstFunctor T).obj c) A) (j : D ⥤ W) [j.Braided]
     (hj : MonoidallyIso (d ⋙ x₁ ⋙ Center.forget F)
       (RevBraided.toRev j ⋙ w ⋙ Center.forget F)) :
     IsEquivalentExtension (freeFunctor (d ⋙ fstFunctor T) hd) j := by
@@ -152,14 +152,14 @@ theorem isEquivalentExtension_snd (hM₁ : HasTrivialMugerCenter M₁)
     (hx₁ : IsCentralEmbedding x₁) (x₂ : M₂ ⥤ Center F) [x₂.Braided]
     (hx₂ : IsCentralEmbedding x₂) (w : RevBraided W ⥤ Center F) [w.Braided]
     (hw : IsCentralEmbedding w)
-    (hc : ∀ X Y, Centralize (x₁.obj X) (x₂.obj Y)) (hw₁ : ∀ X Y, Centralize (x₁.obj X) (w.obj Y))
-    (hw₂ : ∀ X Y, Centralize (x₂.obj X) (w.obj Y))
+    (hc : ∀ X Y, Centralizes (x₁.obj X) (x₂.obj Y)) (hw₁ : ∀ X Y, Centralizes (x₁.obj X) (w.obj Y))
+    (hw₂ : ∀ X Y, Centralizes (x₂.obj X) (w.obj Y))
     (hσ : MonoidallyIso (RevBraided.toRev ι₁ ⋙ x₁ ⋙ Center.forget F)
       (ι₂ ⋙ x₂ ⋙ Center.forget F))
     (hF : FPdimCat ℂ F * FPdimCat ℂ B ≤ FPdimCat ℂ M₁ * FPdimCat ℂ M₂)
     (hW : FPdimCat ℂ M₁ * FPdimCat ℂ M₂ ≤ FPdimCat ℂ W * FPdimCat ℂ B ^ 2)
-    (d : D ⥤ M₂) [d.Braided] (hι : centralizer d.essImage ≤ ι₂.essImage)
-    (hd : ∀ c, Centralize ((d ⋙ sndFunctor T).obj c) A) (j : D ⥤ W) [j.Braided]
+    (d : D ⥤ M₂) [d.Braided] (hι : braidedCentralizer d.essImage ≤ ι₂.essImage)
+    (hd : ∀ c, Centralizes ((d ⋙ sndFunctor T).obj c) A) (j : D ⥤ W) [j.Braided]
     (hj : MonoidallyIso (d ⋙ x₂ ⋙ Center.forget F)
       (RevBraided.toRev j ⋙ w ⋙ Center.forget F)) :
     IsEquivalentExtension (freeFunctor (d ⋙ sndFunctor T) hd) j := by

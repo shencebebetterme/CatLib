@@ -47,7 +47,7 @@ theorem eq_zero_of_doubleBraiding_ne [MonoidalPreadditive C] [MonoidalLinear ℂ
     (hX : (β_ f X).hom ≫ (β_ X f).hom = a • 𝟙 (f ⊗ X))
     (hY : (β_ f Y).hom ≫ (β_ Y f).hom = b • 𝟙 (f ⊗ Y)) (g : X ⟶ Y) : g = 0 := by
   apply eq_zero_of_whiskerLeft_eq_zero e
-  have h := doubleBraiding_naturality_right f g
+  have h := TensorCategory.braiding_comp_naturality_right f g
   rw [hY, ← Category.assoc, hX, Linear.comp_smul, Linear.smul_comp, Category.comp_id,
     Category.id_comp] at h
   have h2 : (b - a) • (f ◁ g) = 0 := by rw [sub_smul, h, sub_self]
@@ -60,7 +60,7 @@ variable [AdmitsFusion ℂ C]
 /-- The double braiding of an object `f` with `f ⊗ f ≅ 𝟙` and a simple object is `1` or
 `-1`: a simple object centralizes `f` or anticentralizes it. -/
 theorem centralize_or_anticentralize {f : C} (e : f ⊗ f ≅ 𝟙_ C) (X : C) [Simple X] :
-    Centralize f X ∨ Anticentralize f X := by
+    Centralizes f X ∨ Anticentralize f X := by
   obtain ⟨c, hc1, hc2⟩ := exists_doubleBraiding_eq_smul_of_tensor_self_iso_unit e X
   have h := doubleBraiding_symm_of_smul hc2
   rcases mul_self_eq_one_iff.1 hc1 with rfl | rfl
@@ -73,7 +73,7 @@ theorem centralize_or_anticentralize {f : C} (e : f ⊗ f ≅ 𝟙_ C) (X : C) [
 /-- A simple object does not both centralize and anticentralize an object `f` with
 `f ⊗ f ≅ 𝟙`. -/
 theorem Anticentralize.not_centralize {f X : C} (e : f ⊗ f ≅ 𝟙_ C) [Simple X]
-    (h : Anticentralize f X) : ¬ Centralize f X := by
+    (h : Anticentralize f X) : ¬ Centralizes f X := by
   have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := C)
   have := AdmitsMultitensor.monoidalLinear (k := ℂ) (C := C)
   intro hc
@@ -87,7 +87,7 @@ omit [AdmitsFusion ℂ C] in
 double braiding of `f` with `X ⊗ Y` is `a * b`; here for `a = b = -1`: the tensor product of
 two objects anticentralizing `f` centralizes `f`. -/
 theorem Anticentralize.centralize_tensor [MonoidalPreadditive C] [MonoidalLinear ℂ C] {f X Y : C}
-    (hX : Anticentralize f X) (hY : Anticentralize f Y) : Centralize f (X ⊗ Y) := by
+    (hX : Anticentralize f X) (hY : Anticentralize f Y) : Centralizes f (X ⊗ Y) := by
   have h := doubleBraiding_tensor_right_of_smul hX hY
   rw [show ((-1 : ℂ) * -1) = 1 by norm_num, one_smul] at h
   exact h
@@ -107,7 +107,7 @@ theorem Anticentralize.of_exactPairing {f X X' : C} (e : f ⊗ f ≅ 𝟙_ C) [S
     have h1 := doubleBraiding_tensor_right_of_smul hc' h
     have hu : (β_ f (𝟙_ C)).hom ≫ (β_ (𝟙_ C) f).hom = (1 : ℂ) • 𝟙 (f ⊗ 𝟙_ C) := by
       rw [one_smul]
-      exact centralize_unit_right f
+      exact Centralizes.unit_right f
     have h0 : ε_ X X' = 0 :=
       eq_zero_of_doubleBraiding_ne e (by norm_num : ((1 : ℂ) * -1) ≠ 1) h1 hu _
     have h2 := ExactPairing.evaluation_coevaluation X X'
@@ -127,21 +127,21 @@ theorem exists_simple_anticentralize {f : C} [Simple f] (e : f ⊗ f ≅ 𝟙_ C
   have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := C)
   by_contra hcon
   push Not at hcon
-  have hall : ∀ Y : C, Centralize f Y := by
+  have hall : ∀ Y : C, Centralizes f Y := by
     intro Y
     obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨i⟩⟩ := CatLib.HasSimpleBiproducts.decompose Y
-    have hj : ∀ j, Centralize (S j) f := fun j =>
+    have hj : ∀ j, Centralizes (S j) f := fun j =>
       have := hS j
       ((centralize_or_anticentralize e (S j)).resolve_right (hcon (S j) (hS j))).symm
-    exact (Centralize.of_isBilimit hb hj).symm.of_iso_right i.symm
-  obtain ⟨n, b, ⟨hb⟩, ⟨i⟩⟩ := hM f ((mugerCenter_iff C).2 hall)
+    exact (Centralizes.of_isBilimit hb hj).symm.of_iso_right i.symm
+  obtain ⟨n, b, ⟨hb⟩, ⟨i⟩⟩ := hM f (mugerCenter_iff.2 hall)
   obtain ⟨j, ⟨u⟩⟩ := exists_iso_of_simple_of_bicone b hb i
   exact hne.false u
 
 /-- The space of morphisms from an object anticentralizing `f` to an object centralizing `f`
 has dimension `0`. -/
 theorem Anticentralize.finrank_hom_eq_zero {f X Y : C} (e : f ⊗ f ≅ 𝟙_ C) (hX : Anticentralize f X)
-    (hY : Centralize f Y) : Module.finrank ℂ (X ⟶ Y) = 0 := by
+    (hY : Centralizes f Y) : Module.finrank ℂ (X ⟶ Y) = 0 := by
   have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := C)
   have := AdmitsMultitensor.monoidalLinear (k := ℂ) (C := C)
   have hY' : (β_ f Y).hom ≫ (β_ Y f).hom = (1 : ℂ) • 𝟙 (f ⊗ Y) := by
@@ -156,7 +156,7 @@ theorem Anticentralize.finrank_hom_eq_zero {f X Y : C} (e : f ⊗ f ≅ 𝟙_ C)
 isomorphic to `𝟙` or to `f`, and let `X` be a simple object anticentralizing `f`.  Then every
 simple object anticentralizing `f` is isomorphic to `X` or to `f ⊗ X`. -/
 theorem Anticentralize.nonempty_iso_or {f X Y : C} (e : f ⊗ f ≅ 𝟙_ C)
-    (hcen : ∀ Z : C, Simple Z → Centralize Z f → Nonempty (Z ≅ 𝟙_ C) ∨ Nonempty (Z ≅ f))
+    (hcen : ∀ Z : C, Simple Z → Centralizes Z f → Nonempty (Z ≅ 𝟙_ C) ∨ Nonempty (Z ≅ f))
     [Simple X] [Simple Y] (hX : Anticentralize f X) (hY : Anticentralize f Y) :
     Nonempty (Y ≅ X) ∨ Nonempty (Y ≅ f ⊗ X) := by
   have := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := C)
@@ -168,12 +168,12 @@ theorem Anticentralize.nonempty_iso_or {f X Y : C} (e : f ⊗ f ≅ 𝟙_ C)
   have hinv : CatLib.IsTensorInvertible f := ⟨f, ⟨e⟩, ⟨e⟩⟩
   have hs : Simple (Xᘁ) := simple_of_exactPairing_left ℂ X (Xᘁ)
   have hX' : Anticentralize f (Xᘁ) := hX.of_exactPairing e
-  have hev : Centralize f (Y ⊗ Xᘁ) := hY.centralize_tensor hX'
+  have hev : Centralizes f (Y ⊗ Xᘁ) := hY.centralize_tensor hX'
   have hnz : ¬ IsZero (Y ⊗ Xᘁ) :=
     not_isZero_tensor_of_isFusion ℂ (Simple.not_isZero Y) (Simple.not_isZero (Xᘁ))
   obtain ⟨Z, hZ, i, p, hip⟩ :=
     (HasSimpleBiproducts.decompose (Y ⊗ Xᘁ)).exists_simple_retract hnz
-  have hZc : Centralize f Z := by
+  have hZc : Centralizes f Z := by
     have h1 : (β_ f (Y ⊗ Xᘁ)).hom ≫ (β_ (Y ⊗ Xᘁ) f).hom = (1 : ℂ) • 𝟙 (f ⊗ (Y ⊗ Xᘁ)) := by
       rw [one_smul]
       exact hev
@@ -211,8 +211,8 @@ trivial Müger centre and `f` a simple object, not isomorphic to the unit object
 anticentralizing `f` and `f ⊗ a`.  No pivotal structure enters: the proof only uses the parity
 of the simple objects, the sign of their double braiding with `f`. -/
 theorem exists_ising_or_pointed {f : C} [Simple f] (e : f ⊗ f ≅ 𝟙_ C)
-    (hne : IsEmpty (f ≅ 𝟙_ C)) (hff : Centralize f f)
-    (hcen : ∀ Z : C, Simple Z → Centralize Z f → Nonempty (Z ≅ 𝟙_ C) ∨ Nonempty (Z ≅ f))
+    (hne : IsEmpty (f ≅ 𝟙_ C)) (hff : Centralizes f f)
+    (hcen : ∀ Z : C, Simple Z → Centralizes Z f → Nonempty (Z ≅ 𝟙_ C) ∨ Nonempty (Z ≅ f))
     (hM : HasTrivialMugerCenter C) :
     (∃ σ : C, Simple σ ∧ Anticentralize f σ ∧ IsEmpty (σ ≅ 𝟙_ C) ∧ IsEmpty (σ ≅ f) ∧
         (∀ Y : C, Simple Y → Nonempty (Y ≅ 𝟙_ C) ∨ Nonempty (Y ≅ f) ∨ Nonempty (Y ≅ σ)) ∧
@@ -238,7 +238,7 @@ theorem exists_ising_or_pointed {f : C} [Simple f] (e : f ⊗ f ≅ 𝟙_ C)
   have hsf : Simple (f ⊗ X) := hinv.simple_tensor X
   have hs' : Simple (Xᘁ) := simple_of_exactPairing_left ℂ X (Xᘁ)
   have hX' : Anticentralize f (Xᘁ) := hXo.of_exactPairing e
-  have hu1 : Centralize f (𝟙_ C) := centralize_unit_right f
+  have hu1 : Centralizes f (𝟙_ C) := Centralizes.unit_right f
   have hnot1 : IsEmpty (X ≅ 𝟙_ C) :=
     ⟨fun i => hXo.not_centralize e (hu1.of_iso_right i.symm)⟩
   have hnotf : IsEmpty (X ≅ f) :=
@@ -432,7 +432,7 @@ theorem false_of_braiding_self_eq_smul {f σ : C} {ξ : ℂ}
   have h3 := doubleBraiding_of_retract_of_smul r₁ h2
   have h4 := doubleBraiding_of_retract_of_smul r₂ h2
   have h5 : (β_ σ f).hom ≫ (β_ f σ).hom = (-1 : ℂ) • 𝟙 (σ ⊗ f) := doubleBraiding_symm_of_smul ho
-  have h6 : (β_ σ (𝟙_ C)).hom ≫ (β_ (𝟙_ C) σ).hom = 𝟙 _ := centralize_unit_right σ
+  have h6 : (β_ σ (𝟙_ C)).hom ≫ (β_ (𝟙_ C) σ).hom = 𝟙 _ := Centralizes.unit_right σ
   have e1 : ξ * ξ * (ξ * ξ) = 1 := by
     by_contra hne
     apply h1
@@ -476,9 +476,9 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.simple_fermion (hι : Is
 /-- The image of the fermion in a minimal extension of super vector spaces centralizes
 itself: its braiding with itself is `-1`. -/
 theorem _root_.CatLib.TensorCategory.IsMinimalExtension.centralize_fermion (hι : IsMinimalExtension ι) :
-    Centralize (ι.obj SVec.fermion) (ι.obj SVec.fermion) := by
+    Centralizes (ι.obj SVec.fermion) (ι.obj SVec.fermion) := by
   have := hι.additive
-  unfold Centralize
+  simp only [Centralizes, doubleBraiding, Iso.trans_hom]
   rw [braiding_map_fermion ι]
   simp
 
@@ -489,7 +489,7 @@ theorem _root_.CatLib.TensorCategory.IsMinimalExtension.isEmpty_iso_unit_of_isOd
   have := hι.isFusion
   obtain ⟨e⟩ := nonempty_map_fermion_tensor_iso_unit ι
   exact ⟨fun i => ((isOdd_iff_anticentralize X).1 ho).not_centralize e
-    ((centralize_unit_right (ι.obj SVec.fermion)).of_iso_right i.symm)⟩
+    ((Centralizes.unit_right (ι.obj SVec.fermion)).of_iso_right i.symm)⟩
 
 /-- An odd simple object of a minimal extension of super vector spaces is not isomorphic to
 the image of the fermion. -/

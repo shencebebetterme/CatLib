@@ -4,6 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 Additional results from quantum-topology, Lemmas.Pivotal.DoubleCentralizer.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Properties
 /-
 The double centralizer theorem for a family of simple objects with two-sided duals and a cyclic
 trace.
@@ -11,7 +12,6 @@ trace.
 public import CatLib.Modular.Data.DoubleCentralizer
 public import CatLib.TensorCategory.Pivotal.DoubleCentralizer
 import all CatLib.TensorCategory.Pivotal.DoubleCentralizer
-public import CatLib.TensorCategory.Centralizer.Properties
 
 @[expose] public section
 /-! # The double centralizer theorem for a family of simple objects -/

@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-11 01:09:50 +08:00
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Image
 
 public import CatLib.CategoryTheory.Monoidal.InvertibleMap
 public import CatLib.FusionCategory.Center.IdentityAut
@@ -28,13 +29,6 @@ section
 variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
 
 variable [BraidedCategory C] [BraidedCategory D]
-
-/-- The tensorator of a lax braided functor intertwines the two monodromies. -/
-@[reassoc] theorem μ_map_doubleBraiding (F : C ⥤ D) [F.LaxBraided] (X Y : C) :
-    μ F X Y ≫ F.map (doubleBraiding X Y).hom =
-      (doubleBraiding (F.obj X) (F.obj Y)).hom ≫ μ F X Y := by
-  simp only [doubleBraiding, Iso.trans_hom, F.map_comp, Category.assoc,
-    Functor.LaxBraided.braided_assoc, Functor.LaxBraided.braided]
 
 namespace TensorIdentityAut
 

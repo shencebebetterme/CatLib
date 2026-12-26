@@ -43,7 +43,7 @@ theorem revLift_embedding [Preadditive P] [Linear ℂ P] [MonoidalPreadditive P]
 
 /-- The image of a local module in the centre centralizes the values of the central functor. -/
 theorem centralize_revLift (hA : IsSeparableAlgebra A) (X : P) (Y : RevBraided (LocalMod A)) :
-    Centralize ((ProjMod.central A).obj X) ((revLift hA).obj Y) :=
+    Centralizes ((ProjMod.central A).obj X) ((revLift hA).obj Y) :=
   (centralizer_centerLift hA Y _ ((ProjMod.central A).obj_mem_essImage X)).symm
 
 variable [HasCoequalizers P] [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
@@ -54,7 +54,7 @@ noncomputable instance (hA : IsSeparableAlgebra A) : (revLift hA).Braided :=
 
 /-- The free local modules along a functor `d` are the free modules on its values. -/
 theorem freeFunctor_revLift {D : Type u₁} [Category.{v₁} D] [MonoidalCategory D] [BraidedCategory D]
-    (d : D ⥤ P) [d.Braided] (hd : ∀ c, Centralize (d.obj c) A) (hA : IsSeparableAlgebra A) :
+    (d : D ⥤ P) [d.Braided] (hd : ∀ c, Centralizes (d.obj c) A) (hA : IsSeparableAlgebra A) :
     MonoidallyIso (d ⋙ ProjMod.central A ⋙ Center.forget (ProjMod A))
       (RevBraided.toRev (freeFunctor d hd) ⋙ revLift hA ⋙ Center.forget (ProjMod A)) := by
   let r : RevBraided (LocalMod A) ⥤ ProjMod A := toProjMod hA

@@ -63,10 +63,10 @@ private theorem centralizer_aux (θ : 𝟭 C ≅ 𝟭 C) (hpre : IsPremodular k 
     (hsplit : ∀ X : C, Simple X → Function.Bijective (algebraMap k (End X)))
     (D : ObjectProperty C) [IsThickMonoidal D] (hD : ∀ X : C, D X → D Xᘁ) :
     (IsModularSubcategory k θ D →
-        ∀ a : SimpleClass C, D a.rep → centralizer D a.rep → Nonempty (a.rep ≅ 𝟙_ C)) ∧
-      (IsModular k θ → ∀ a : SimpleClass C, centralizer (centralizer D) a.rep → D a.rep) ∧
+        ∀ a : SimpleClass C, D a.rep → braidedCentralizer D a.rep → Nonempty (a.rep ≅ 𝟙_ C)) ∧
+      (IsModular k θ → ∀ a : SimpleClass C, braidedCentralizer (braidedCentralizer D) a.rep → D a.rep) ∧
       (IsModular k θ → IsModularSubcategory k θ D →
-        IsModularSubcategory k θ (centralizer D)) := by
+        IsModularSubcategory k θ (braidedCentralizer D)) := by
   classical
   have hF := hpre.1
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
@@ -107,12 +107,12 @@ private theorem centralizer_aux (θ : 𝟭 C ≅ 𝟭 C) (hpre : IsPremodular k 
     rw [h, isUnit_iff_ne_zero, ← Matrix.nondegenerate_iff_det_ne_zero]
     exact hnd
   let K : Finset (SimpleClass C) := Finset.univ.filter fun a => D a.rep
-  let K' : Finset (SimpleClass C) := Finset.univ.filter fun a => centralizer D a.rep
+  let K' : Finset (SimpleClass C) := Finset.univ.filter fun a => braidedCentralizer D a.rep
   let K'' : Finset (SimpleClass C) :=
-    Finset.univ.filter fun a => centralizer (centralizer D) a.rep
+    Finset.univ.filter fun a => braidedCentralizer (braidedCentralizer D) a.rep
   have hK : ∀ a, a ∈ K ↔ D a.rep := fun a => by simp [K]
-  have hK'0 : ∀ a, a ∈ K' ↔ centralizer D a.rep := fun a => by simp [K']
-  have hK''0 : ∀ a, a ∈ K'' ↔ centralizer (centralizer D) a.rep := fun a => by simp [K'']
+  have hK'0 : ∀ a, a ∈ K' ↔ braidedCentralizer D a.rep := fun a => by simp [K']
+  have hK''0 : ∀ a, a ∈ K'' ↔ braidedCentralizer (braidedCentralizer D) a.rep := fun a => by simp [K'']
   have hone : one ∈ K := (hK one).mpr (IsThickMonoidal.prop_of_iso D e1.symm D.prop_unit)
   have hKdual : ∀ i ∈ K, dual i ∈ K := fun i hi =>
     (hK _).mpr (IsThickMonoidal.prop_of_iso D (hdual i).some (hD _ ((hK i).mp hi)))
@@ -152,7 +152,7 @@ private theorem centralizer_aux (θ : 𝟭 C ≅ 𝟭 C) (hpre : IsPremodular k 
       SimpleClass.id_out_ne_zero hdec one e1 dual hdual (hdet hC) K K' hone hKdual hKdec hK'
       (hKdet hm)
     rw [hSK] at h
-    exact (isModularSubcategory_iff_isUnit_det k θ (centralizer D)
+    exact (isModularSubcategory_iff_isUnit_det k θ (braidedCentralizer D)
       (fun X hX => centralizer_of_exactPairing hX) hpre K' hK'0).mpr h
 
 /-- **The double centralizer theorem** (Müger, *On the structure of modular categories*,
@@ -161,8 +161,8 @@ centralizer of a fusion subcategory closed under duals is the subcategory itself
 theorem centralizer_centralizer_eq_of_isModular (θ : 𝟭 C ≅ 𝟭 C) (hC : IsModular k θ)
     (hsplit : ∀ X : C, Simple X → Function.Bijective (algebraMap k (End X)))
     (D : ObjectProperty C) [IsThickMonoidal D] (hD : ∀ X : C, D X → D Xᘁ) :
-    centralizer (centralizer D) = D := by
-  refine le_antisymm (fun Y hY => ?_) (le_centralizer_centralizer D)
+    braidedCentralizer (braidedCentralizer D) = D := by
+  refine le_antisymm (fun Y hY => ?_) (le_doubleCentralizer D)
   have hF := hC.1.1
   have := AdmitsLocallyFinite.hasFiniteBiproducts k C
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
@@ -177,7 +177,7 @@ category with split simple objects. -/
 theorem IsModularSubcategory.centralizer (θ : 𝟭 C ≅ 𝟭 C) (hC : IsModular k θ)
     (hsplit : ∀ X : C, Simple X → Function.Bijective (algebraMap k (End X)))
     (D : ObjectProperty C) (hm : IsModularSubcategory k θ D) :
-    IsModularSubcategory k θ (centralizer D) := by
+    IsModularSubcategory k θ (braidedCentralizer D) := by
   obtain ⟨_, hD, -⟩ := (isModularSubcategory_iff_isThickMonoidal k θ D).1 hm
   exact (centralizer_aux k θ hC.1 hsplit D hD).2.2 hC hm
 

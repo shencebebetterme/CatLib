@@ -3,10 +3,10 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Properties
 /-
 Transparent objects under the pairing of the coend.
 -/
-public import CatLib.TensorCategory.Centralizer.Laws
 public import CatLib.TensorCategory.CoendPairing
 public import Mathlib.CategoryTheory.Monoidal.Linear
 public import Mathlib.CategoryTheory.Preadditive.Schur
@@ -41,19 +41,14 @@ monomorphisms. -/
 theorem mugerCenter_of_mono {X X' : C} (hX : mugerCenter C X) (f : X' ⟶ X) [Mono f]
     (hmono : ∀ Y : C, Mono (Y ◁ f) ∧ Mono (f ▷ Y)) : mugerCenter C X' := fun Y hY => by
   have := (hmono Y).2
-  refine (cancel_mono (f ▷ Y)).1 ?_
-  rw [Category.id_comp, Category.assoc]
-  conv_lhs => rw [← doubleBraiding_naturality_left f Y, hX Y hY]
-  exact Category.comp_id _
+  exact (hX Y hY).of_mono_left f
 
 /-- A quotient of a transparent object is transparent when tensoring preserves
 epimorphisms. -/
 theorem mugerCenter_of_epi {X X' : C} (hX : mugerCenter C X) (f : X ⟶ X') [Epi f]
     (hepi : ∀ Y : C, Epi (f ▷ Y)) : mugerCenter C X' := fun Y hY => by
   have := hepi Y
-  refine (cancel_epi (f ▷ Y)).1 ?_
-  rw [doubleBraiding_naturality_left f Y, ← Category.assoc, hX Y hY, Category.comp_id]
-  exact Category.id_comp _
+  exact (hX Y hY).of_epi_left f
 
 end Closure
 

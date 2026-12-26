@@ -61,7 +61,7 @@ universe v u
 variable {B : Type u} [Category.{v} B] [Abelian B] [Linear ℂ B] [MonoidalCategory B]
   [MonoidalPreadditive B] [MonoidalLinear ℂ B] [RigidCategory B] [BraidedCategory B]
   [RibbonStructure B] [IsFusionCategory ℂ B] {f : B}
-  (hpos : HasPositiveDimensions B) (hf : IsFermion f) (hc : muegerCentre B f)
+  (hpos : HasPositiveDimensions B) (hf : IsFermion f) (hc : mugerCenter B f)
 
 include hpos hf hc
 
@@ -109,7 +109,7 @@ theorem exists_character [Finite (SimpleClass B)] [Simple f] :
 the centre braids twice with the fermion by `-1`, is moved by it, and has itself or its product
 with the fermion as dual. -/
 theorem exists_odd_selfDual_center
-    (hB : ∀ s : B, Simple s → muegerCentre B s →
+    (hB : ∀ s : B, Simple s → mugerCenter B s →
       Nonempty (s ≅ 𝟙_ B) ∨ Nonempty (s ≅ f)) :
     ∃ x : Center B, Simple x ∧
       (β_ x ((Center.ofBraided B).obj f)).hom ≫
@@ -151,7 +151,7 @@ theorem exists_odd_selfDual_center
   set e := SimpleClass.of f
   obtain ⟨r⟩ := SimpleClass.rep_iso f
   have hbr : ∀ U, (β_ f U).hom = (β_ U f).inv := fun U =>
-    (Iso.comp_hom_eq_id _).1 (muegerCentre_iff.1 hc U)
+    (Iso.comp_hom_eq_id _).1 (mugerCenter_iff.1 hc U)
   let J : F.obj f ≅ G.obj f := @Center.isoMk B _ _ (F.obj f) (G.obj f)
     ⟨𝟙 f, fun U => by
       change 𝟙 f ▷ U ≫ (β_ U f).inv = (β_ f U).hom ≫ U ◁ 𝟙 f
@@ -171,7 +171,7 @@ theorem exists_odd_selfDual_center
     ⟨r.symm ≪≫ eqToIso (congrArg SimpleClass.rep h) ≪≫
       (nonempty_unitClass_iso (k := ℂ)).some⟩
   have hFG : ∀ X Y : SimpleClass B, Nonempty (F.obj X.rep ≅ G.obj Y.rep) →
-      X = Y ∧ muegerCentre B X.rep := fun X Y ⟨i⟩ =>
+      X = Y ∧ mugerCenter B X.rep := fun X Y ⟨i⟩ =>
     ⟨SimpleClass.eq_of_iso ((Center.forget B).mapIso i),
       Center.muegerCentre_of_iso_ofBraidedInv i⟩
   have hshare : ∀ s ∈ sharedClasses (k := ℂ) F G, s = SimpleClass.unit B ℂ ∨ s = e :=

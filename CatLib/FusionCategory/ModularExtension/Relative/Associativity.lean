@@ -60,7 +60,7 @@ theorem exists_isCondensation_of_isFreeOn {η : E ⥤ C} [η.Braided] {θ : E �
     [AdmitsFusion ℂ (LocalMod A)] (a : M ⥤ LocalMod A) [a.Braided] [a.Additive] [a.Linear ℂ]
     (b : N ⥤ LocalMod A) [b.Braided] [b.Additive] [b.Linear ℂ]
     (hd : FPdimCat ℂ (LocalMod A) = FPdimCat ℂ M * FPdimCat ℂ N)
-    (hab : ∀ x y, Centralize (a.obj x) (b.obj y)) {t : C ⥤ R} [t.Monoidal]
+    (hab : ∀ x y, Centralizes (a.obj x) (b.obj y)) {t : C ⥤ R} [t.Monoidal]
     (ht : IsFreeOn t A (ι ⋙ a)) {p q : E ⥤ R} [p.Monoidal] [p.Additive] [p.Linear ℂ]
     [q.Monoidal] [q.Additive] [q.Linear ℂ] (hp : IsFreeOn p A (η ⋙ ι ⋙ a))
     (hq : IsFreeOn q A (θ ⋙ κ ⋙ b)) {A' : R} [MonObj A'] (hA' : IsGlue (p.prod q ⋙ tensor R) A') :

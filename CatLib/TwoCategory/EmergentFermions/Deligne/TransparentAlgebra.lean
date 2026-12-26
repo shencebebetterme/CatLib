@@ -34,7 +34,7 @@ universe w v u v' u'
 
 namespace CatLib.HigherCategory.EmergentFermions
 
-section Centralize
+section Centralizes
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C] {D : Type u'}
   [Category.{v'} D] [MonoidalCategory D] [BraidedCategory D]
@@ -42,9 +42,9 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C] 
 /-- An object that represents `X ↦ Hom (F X, T)` for a braided functor `F` and an object `T` that
 centralizes the images of `F` centralizes every object with a left dual. -/
 theorem centralize_of_injective (F : C ⥤ D) [F.Braided] {T : D}
-    (hT : ∀ X, Centralize T (F.obj X)) {R : C} (e : F.obj R ⟶ T)
+    (hT : ∀ X, Centralizes T (F.obj X)) {R : C} (e : F.obj R ⟶ T)
     (he : ∀ X, Function.Injective fun g : X ⟶ R => F.map g ≫ e) (Y Z : C) [ExactPairing Z Y] :
-    Centralize R Y := by
+    Centralizes R Y := by
   refine (tensorRightHomEquiv (R ⊗ Y) Z Y R).symm.injective (he _ ?_)
   have h1 {W : C} (g : W ⟶ R ⊗ Y) : F.map ((tensorRightHomEquiv W Z Y R).symm g) ≫ e =
       Functor.OplaxMonoidal.δ F W Z ≫ (F.map g ≫ Functor.OplaxMonoidal.δ F R Y ≫
@@ -58,13 +58,13 @@ theorem centralize_of_injective (F : C ⥤ D) [F.Braided] {T : D}
       ← whisker_exchange_assoc, rightUnitor_naturality]
   have h2 : F.map ((β_ R Y).hom ≫ (β_ Y R).hom) ≫ Functor.OplaxMonoidal.δ F R Y ≫ e ▷ F.obj Y =
       F.map (𝟙 _) ≫ Functor.OplaxMonoidal.δ F R Y ≫ e ▷ F.obj Y := by
-    have h3 := doubleBraiding_naturality_left e (F.obj Y)
-    rw [hT, Category.comp_id] at h3
+    have h3 := braiding_comp_naturality_left e (F.obj Y)
+    rw [centralize_iff.mp (hT Y), Category.comp_id] at h3
     rw [map_doubleBraiding, F.map_id, Category.id_comp, Category.assoc, Category.assoc,
       Functor.Monoidal.μ_δ_assoc, Category.assoc, ← h3]
   exact (h1 _).trans (h2 ▸ (h1 _).symm)
 
-end Centralize
+end Centralizes
 
 variable (k : Type w) [Field k] [IsAlgClosed k] {B : Type u} [Category.{v} B] [Preadditive B]
   [Linear k B] [MonoidalCategory B] [BraidedCategory B] [AdmitsFusion k B]
@@ -74,7 +74,7 @@ theorem centralize_of_finrank_eq {Q : Type u'} [Category.{v'} Q] [Preadditive Q]
     [MonoidalCategory Q] [BraidedCategory Q] [AdmitsFusion k Q] (F : B ⥤ Q) [F.Braided] [F.Additive]
     [F.Linear k] {A : B}
     (hA : ∀ X : B, Module.finrank k (X ⟶ A) = Module.finrank k (F.obj X ⟶ 𝟙_ Q)) (Y : B) :
-    Centralize A Y := by
+    Centralizes A Y := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := B)
   have := AdmitsLocallyFinite.hasKernels k B
   have := fun X Y : B => AdmitsLocallyFinite.finite_hom (k := k) X Y
@@ -84,11 +84,11 @@ theorem centralize_of_finrank_eq {Q : Type u'} [Category.{v'} Q] [Preadditive Q]
   obtain ⟨R, ψ, hψ, hnat⟩ := exists_bijective_of_isSemisimple k F (𝟙_ Q)
   have he : ∀ X, (fun g : X ⟶ R => F.map g ≫ ψ R (𝟙 R)) = ψ X := fun X => funext fun g => by
     rw [← hnat, Category.comp_id]
-  have hR := centralize_of_injective F (fun X => centralize_unit_left (F.obj X)) (ψ R (𝟙 R))
+  have hR := centralize_of_injective F (fun X => Centralizes.unit_left (F.obj X)) (ψ R (𝟙 R))
     (fun X => he X ▸ (hψ X).1) Y (ᘁY : B)
   -- the simple summands of `A` are summands of `R`
   obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := CatLib.HasSimpleBiproducts.decompose A
-  refine (Centralize.of_isBilimit hb fun i => ?_).of_iso_left e.symm
+  refine (Centralizes.of_isBilimit hb fun i => ?_).of_iso_left e.symm
   have := hS i
   have h1 : 0 < Module.finrank k (S i ⟶ A) := Module.finrank_pos_iff_exists_ne_zero.2
     ⟨b.ι i ≫ e.inv, fun h => id_nonzero (S i) (by
@@ -107,16 +107,16 @@ theorem centralize_of_finrank_eq {Q : Type u'} [Category.{v'} Q] [Preadditive Q]
 
 /-- Some transparent connected étale algebra has the largest dimension. -/
 theorem exists_isCondensable_transparent :
-    ∃ (T : B) (_ : MonObj T), IsCondensable k T ∧ (∀ Y, Centralize T Y) ∧
-      ∀ (A : B) [MonObj A], IsCondensable k A → (∀ Y, Centralize A Y) → FPdim A ≤ FPdim T := by
+    ∃ (T : B) (_ : MonObj T), IsCondensable k T ∧ (∀ Y, Centralizes T Y) ∧
+      ∀ (A : B) [MonObj A], IsCondensable k A → (∀ Y, Centralizes A Y) → FPdim A ≤ FPdim T := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := B)
   have : AdmitsFusion k (mugerCenter B).FullSubcategory :=
     IsThickMonoidal.isFusion_fullSubcategory k (mugerCenter B)
   obtain ⟨T, _, hT, hmax⟩ :=
     CatLib.TwoCategory.exists_isCondensable_maximal k (C := (mugerCenter B).FullSubcategory)
   refine ⟨(mugerCenter B).ι.obj T, inferInstance, isCondensable_map T k (mugerCenter B).ι hT,
-    (mugerCenter_iff B).1 T.property, fun A _ hA hAt => ?_⟩
-  have hA' : mugerCenter B A := (mugerCenter_iff B).2 hAt
+    mugerCenter_iff.1 T.property, fun A _ hA hAt => ?_⟩
+  have hA' : mugerCenter B A := mugerCenter_iff.2 hAt
   let _ := monObjFullSubcategory (mugerCenter B) A hA'
   have h := hmax ⟨A, hA'⟩ ⟨⟨ObjectProperty.hom_ext _ ?_⟩, ?_, ?_⟩
   · rwa [FPdim_fullSubcategory k (mugerCenter B), FPdim_fullSubcategory k (mugerCenter B)] at h
@@ -129,7 +129,7 @@ theorem exists_isCondensable_transparent :
 /-- A braided functor goes to a category that is not smaller than the quotient of `B` by a largest
 transparent algebra. -/
 theorem le_FPdimCat_of_transparent [CharZero k] {A : B}
-    (hmax : ∀ (A' : B) [MonObj A'], IsCondensable k A' → (∀ Y, Centralize A' Y) →
+    (hmax : ∀ (A' : B) [MonObj A'], IsCondensable k A' → (∀ Y, Centralizes A' Y) →
       FPdim A' ≤ FPdim A) {r : ℝ} (hr : FPdimCat k B = r * FPdim A)
     {Q : Type u'} [Category.{v'} Q] [Preadditive Q] [Linear k Q] [MonoidalCategory Q]
     [BraidedCategory Q] [AdmitsFusion k Q] (F : B ⥤ Q) [F.Braided] [F.Additive] [F.Linear k] :

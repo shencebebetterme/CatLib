@@ -63,8 +63,9 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C] 
 /-- An object that centralizes the algebra centralizes the local modules that are centralized by the
 free module on it. -/
 theorem centralize_of_centralize_free {A : C} [MonObj A] [IsCommMonObj A] {V : C}
-    (hV : Centralize V A) (N : LocalMod A) (h : Centralize (free A V hV) N) :
-    Centralize V N.X := by
+    (hV : Centralizes V A) (N : LocalMod A) (h : Centralizes (free A V hV) N) :
+    Centralizes V N.X := by
+  rw [centralize_iff]
   have hi := isIso_freeGen_whiskerRight_tensorπ V hV N
   refine (cancel_mono (freeGen V hV ▷ N.X ≫ tensorπ (free A V hV) N)).1 ?_
   have h1 : tensorπ (free A V hV) N ≫ (β_ (free A V hV) N).hom.1 =
@@ -73,7 +74,7 @@ theorem centralize_of_centralize_free {A : C} [MonObj A] [IsCommMonObj A] {V : C
       (β_ N.X (free A V hV).X).hom ≫ tensorπ (free A V hV) N := tensorπ_braiding _ _
   have h3 : (β_ (free A V hV) N).hom.1 ≫ (β_ N (free A V hV)).hom.1 = 𝟙 _ :=
     congrArg Subtype.val h
-  rw [Category.id_comp, Category.assoc, ← reassoc_of% doubleBraiding_naturality_left, ← h2,
+  rw [Category.id_comp, Category.assoc, ← reassoc_of% braiding_comp_naturality_left, ← h2,
     ← reassoc_of% h1, h3]
   exact congrArg (_ ≫ ·) (Category.comp_id _)
 
@@ -84,7 +85,7 @@ variable (k : Type w) [Field k] [Preadditive C] [Linear k C] [MonoidalPreadditiv
 /-- The maps from a free module to the unit object, if the algebra is a value of a full
 embedding. -/
 theorem finrank_hom_freeFunctor {A : C} [MonObj A] [IsCommMonObj A]
-    (h : ∀ d, Centralize (G.obj d) A) {B : D} (i : G.obj B ≅ A) (X : D) :
+    (h : ∀ d, Centralizes (G.obj d) A) {B : D} (i : G.obj B ≅ A) (X : D) :
     Module.finrank k (X ⟶ B) =
       Module.finrank k ((freeFunctor G h).obj X ⟶ 𝟙_ (LocalMod A)) := by
   let l : ((freeFunctor G h).obj X ⟶ 𝟙_ (LocalMod A)) ≃ₗ[k] (G.obj X ⟶ A) :=
@@ -104,12 +105,12 @@ end LocalMod
 theorem centralizer_of_forall_simple (k : Type w) [Field k] {N : Type u} [Category.{v} N]
     [Preadditive N] [Linear k N] [MonoidalCategory N] [BraidedCategory N] [AdmitsFusion k N]
     (K : ObjectProperty N) [IsThickMonoidal K] [AdmitsFusion k K.FullSubcategory] {X : N}
-    (h : ∀ Y : K.FullSubcategory, Simple Y → Centralize X Y.obj) : centralizer K X := by
+    (h : ∀ Y : K.FullSubcategory, Simple Y → Centralizes X Y.obj) : braidedCentralizer K X := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := N)
   intro Y hY
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := K.FullSubcategory)
   obtain ⟨m, a, i, p, hp⟩ := exists_simpleClass_decomposition k (⟨Y, hY⟩ : K.FullSubcategory)
-  refine (Centralize.of_sum_comp_eq_id (fun j => (p j).hom) (fun j => (i j).hom) ?_
+  refine (Centralizes.of_sum_comp_eq_id (fun j => (p j).hom) (fun j => (i j).hom) ?_
     fun j => (h (a j).rep inferInstance).symm).symm
   exact (K.ι.map_sum _ _).symm.trans (congrArg K.ι.map hp)
 
@@ -122,9 +123,9 @@ theorem nonempty_iso_unit_of_transparent {E : Type u₁} [Category.{v₁} E] [Pr
     [Linear k E] [MonoidalCategory E] [BraidedCategory E] [AdmitsFusion k E] {S : Type u}
     [Category.{v} S] [Preadditive S] [Linear k S] [MonoidalCategory S] [BraidedCategory S]
     [AdmitsFusion k S] (F : E ⥤ S) [F.Braided] [F.Additive] [F.Linear k] {A : E}
-    (hA : ∀ (A' : E) [MonObj A'], IsCondensable k A' → (∀ Y, Centralize A' Y) → FPdim A' ≤ FPdim A)
+    (hA : ∀ (A' : E) [MonObj A'], IsCondensable k A' → (∀ Y, Centralizes A' Y) → FPdim A' ≤ FPdim A)
     (hd : FPdimCat k E = FPdimCat k S * FPdim A) (B : S) [MonObj B] (hB : IsCondensable k B)
-    (h : ∀ Y, Centralize Y B) : Nonempty (B ≅ 𝟙_ S) := by
+    (h : ∀ Y, Centralizes Y B) : Nonempty (B ≅ 𝟙_ S) := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := S)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := S)
   have := AdmitsMultitensor.hasCoequalizers k S
@@ -148,14 +149,14 @@ theorem nonempty_iso_unit_of_transparent {E : Type u₁} [Category.{v₁} E] [Pr
 theorem FPdimCat_mul_FPdimCat_centralizer_of_anisotropic {N : Type u} [Category.{v} N]
     [Preadditive N] [Linear k N] [MonoidalCategory N] [BraidedCategory N] [AdmitsFusion k N]
     (hN : HasTrivialMugerCenter N) (K : ObjectProperty N) [IsThickMonoidal K]
-    [AdmitsFusion k K.FullSubcategory] [AdmitsFusion k (centralizer K).FullSubcategory]
-    (hK : K ≤ centralizer K)
+    [AdmitsFusion k K.FullSubcategory] [AdmitsFusion k (braidedCentralizer K).FullSubcategory]
+    (hK : K ≤ braidedCentralizer K)
     (hA : ∀ (B : K.FullSubcategory) [MonObj B], IsCondensable k B → Nonempty (B ≅ 𝟙_ _)) :
-    FPdimCat k K.FullSubcategory * FPdimCat k (centralizer K).FullSubcategory = FPdimCat k N := by
+    FPdimCat k K.FullSubcategory * FPdimCat k (braidedCentralizer K).FullSubcategory = FPdimCat k N := by
   classical
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := N)
-  have hsym : ∀ X Y : K.FullSubcategory, Centralize X Y := fun X Y =>
-    Centralize.of_map K.ι (hK X.obj X.property Y.obj Y.property)
+  have hsym : ∀ X Y : K.FullSubcategory, Centralizes X Y := fun X Y =>
+    Centralizes.of_map K.ι (hK X.obj X.property Y.obj Y.property)
   have hfin : Finite (SimpleClass K.FullSubcategory) := SimpleClass.finite_of_admits k _
   let _ : Fintype (SimpleClass K.FullSubcategory) := Fintype.ofFinite _
   have h1 : FPdimCat k K.FullSubcategory = Fintype.card (SimpleClass K.FullSubcategory) := by
@@ -173,7 +174,7 @@ theorem FPdimCat_mul_FPdimCat_centralizer_of_anisotropic {N : Type u} [Category.
     let _ : Fintype (SimpleClass N) := Fintype.ofFinite _
     rw [h1, h2, Nat.cast_one, one_mul, FPdimCat_fullSubcategory, FPdimCat, finsum_eq_sum_of_fintype]
     refine Finset.sum_congr rfl fun a _ => ite_eq_left (centralizer_of_forall_simple k K fun Y hY => ?_)
-    exact (centralize_unit_right a.rep).of_iso_right (K.ι.mapIso (h Y hY).some).symm
+    exact (Centralizes.unit_right a.rep).of_iso_right (K.ι.mapIso (h Y hY).some).symm
   · push Not at h
     obtain ⟨g, hg, hg1⟩ := h
     have hgY (Y : K.FullSubcategory) (_ : Simple Y) : Nonempty (Y ≅ 𝟙_ _) ∨ Nonempty (Y ≅ g) :=
@@ -193,22 +194,22 @@ theorem FPdimCat_mul_FPdimCat_centralizer_of_anisotropic {N : Type u} [Category.
     obtain ⟨i⟩ : Nonempty (g' ≅ g) := (hgY g' inferInstance).resolve_left fun ⟨i⟩ =>
       hg1.false ((ρ_ g).symm ≪≫ whiskerLeftIso g i.symm ≪≫ e)
     rw [h1, h2, FPdimCat_eq_two_mul_of_centralizes k hN (g := g.obj)
-      (K.ι.mapIso (whiskerLeftIso g i.symm ≪≫ e)) ⟨fun i => hg1.false (K.isoMk i)⟩ (centralizer K)
+      (K.ι.mapIso (whiskerLeftIso g i.symm ≪≫ e)) ⟨fun i => hg1.false (K.isoMk i)⟩ (braidedCentralizer K)
         fun X _ => ?_]
     · norm_cast
     · refine ⟨fun hX => hX g.obj g.property, fun hX => ?_⟩
       refine centralizer_of_forall_simple k K fun Y hY => ?_
       obtain ⟨⟨i⟩⟩ | ⟨⟨i⟩⟩ := hgY Y hY
-      · exact (centralize_unit_right X).of_iso_right (K.ι.mapIso i).symm
+      · exact (Centralizes.unit_right X).of_iso_right (K.ι.mapIso i).symm
       · exact hX.of_iso_right (K.ι.mapIso i).symm
 
 /-- **The dimension of the centralizer of a symmetric subcategory.** -/
 theorem FPdimCat_mul_FPdimCat_centralizer {M : Type u} [Category.{v} M] [Preadditive M]
     [Linear k M] [MonoidalCategory M] [BraidedCategory M] [AdmitsFusion k M]
     (hM : HasTrivialMugerCenter M) (P : ObjectProperty M) [IsThickMonoidal P]
-    [AdmitsFusion k P.FullSubcategory] [AdmitsFusion k (centralizer P).FullSubcategory]
-    (hP : P ≤ centralizer P) :
-    FPdimCat k P.FullSubcategory * FPdimCat k (centralizer P).FullSubcategory = FPdimCat k M := by
+    [AdmitsFusion k P.FullSubcategory] [AdmitsFusion k (braidedCentralizer P).FullSubcategory]
+    (hP : P ≤ braidedCentralizer P) :
+    FPdimCat k P.FullSubcategory * FPdimCat k (braidedCentralizer P).FullSubcategory = FPdimCat k M := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := M)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := M)
   have := AdmitsMultitensor.hasCoequalizers k M
@@ -224,36 +225,36 @@ theorem FPdimCat_mul_FPdimCat_centralizer {M : Type u} [Category.{v} M] [Preaddi
   have hA : IsCondensable k A := isCondensable_map T k P.ι hT
   have : IsCommMonObj A := hA.1
   have : AdmitsFusion k (LocalMod A) := LocalMod.isFusion_of_isNondegenerate k hM hA
-  have h (X : P.FullSubcategory) : Centralize (P.ι.obj X) A := hP _ X.property _ T.property
-  have h' (X : (centralizer P).FullSubcategory) : Centralize ((centralizer P).ι.obj X) A :=
+  have h (X : P.FullSubcategory) : Centralizes (P.ι.obj X) A := hP _ X.property _ T.property
+  have h' (X : (braidedCentralizer P).FullSubcategory) : Centralizes ((braidedCentralizer P).ι.obj X) A :=
     X.property _ T.property
   let F := LocalMod.freeFunctor P.ι h
-  let F' := LocalMod.freeFunctor (centralizer P).ι h'
+  let F' := LocalMod.freeFunctor (braidedCentralizer P).ι h'
   let K : ObjectProperty (LocalMod A) := fun Y => ∃ X, Nonempty (Retract Y (F.obj X))
   have hK : IsThickMonoidal K := isThickMonoidal_retract_obj F
   have := IsThickMonoidal.isFusion_fullSubcategory k K
-  have := IsThickMonoidal.isFusion_fullSubcategory k (centralizer K)
-  have hFF' (X : P.FullSubcategory) (Y : (centralizer P).FullSubcategory) :
-      Centralize (F'.obj Y) (F.obj X) := by
-    let G := centralizer fun Z : M => Z = A
-    have hG (Z : G.FullSubcategory) : Centralize (G.ι.obj Z) A := Z.property A rfl
+  have := IsThickMonoidal.isFusion_fullSubcategory k (braidedCentralizer K)
+  have hFF' (X : P.FullSubcategory) (Y : (braidedCentralizer P).FullSubcategory) :
+      Centralizes (F'.obj Y) (F.obj X) := by
+    let G := braidedCentralizer fun Z : M => Z = A
+    have hG (Z : G.FullSubcategory) : Centralizes (G.ι.obj Z) A := Z.property A rfl
     let X' : G.FullSubcategory := ⟨X.obj, fun _ e => e ▸ h X⟩
     let Y' : G.FullSubcategory := ⟨Y.obj, fun _ e => e ▸ h' Y⟩
-    exact Centralize.map (X := Y') (Y := X') (LocalMod.freeFunctor G.ι hG)
-      (Centralize.of_map G.ι (Y.property _ X.property))
-  have hKK : K ≤ centralizer K := fun Y ⟨X, ⟨r⟩⟩ Y' ⟨X', ⟨r'⟩⟩ =>
-    .of_retract r (Centralize.of_retract r' (Centralize.map F
-      (Centralize.of_map P.ι (hP _ X'.property _ X.property)))).symm
+    exact Centralizes.map (X := Y') (Y := X') (LocalMod.freeFunctor G.ι hG)
+      (Centralizes.of_map G.ι (Y.property _ X.property))
+  have hKK : K ≤ braidedCentralizer K := fun Y ⟨X, ⟨r⟩⟩ Y' ⟨X', ⟨r'⟩⟩ =>
+    .of_retract r (Centralizes.of_retract r' (Centralizes.map F
+      (Centralizes.of_map P.ι (hP _ X'.property _ X.property)))).symm
   have h1 : FPdimCat k P.FullSubcategory = FPdimCat k K.FullSubcategory * FPdim T :=
     FPdimCat_eq_mul_FPdim_of_retract k F T (LocalMod.finrank_hom_freeFunctor k P.ι h (Iso.refl A)) K
       (fun X => ⟨X, ⟨.refl _⟩⟩) fun _ hY => hY
-  let T' : (centralizer P).FullSubcategory := ⟨A, hP A T.property⟩
-  have h2 : FPdimCat k (centralizer P).FullSubcategory =
-      FPdimCat k (centralizer K).FullSubcategory * FPdim T' := by
+  let T' : (braidedCentralizer P).FullSubcategory := ⟨A, hP A T.property⟩
+  have h2 : FPdimCat k (braidedCentralizer P).FullSubcategory =
+      FPdimCat k (braidedCentralizer K).FullSubcategory * FPdim T' := by
     refine FPdimCat_eq_mul_FPdim_of_retract k F' T'
-      (LocalMod.finrank_hom_freeFunctor k (centralizer P).ι h' (Iso.refl A)) (centralizer K)
-      (fun Y Z ⟨X, ⟨r⟩⟩ => (Centralize.of_retract r (hFF' X Y).symm).symm) fun N hN => ?_
-    have hN' : centralizer P N.X := fun Z hZ =>
+      (LocalMod.finrank_hom_freeFunctor k (braidedCentralizer P).ι h' (Iso.refl A)) (braidedCentralizer K)
+      (fun Y Z ⟨X, ⟨r⟩⟩ => (Centralizes.of_retract r (hFF' X Y).symm).symm) fun N hN => ?_
+    have hN' : braidedCentralizer P N.X := fun Z hZ =>
       (LocalMod.centralize_of_centralize_free (h ⟨Z, hZ⟩) N
         (hN _ ⟨⟨Z, hZ⟩, ⟨.refl _⟩⟩).symm).symm
     obtain ⟨i, r, hir⟩ := LocalMod.exists_retract_free hA.2.1 N (h' ⟨N.X, hN'⟩)
@@ -266,8 +267,8 @@ theorem FPdimCat_mul_FPdimCat_centralizer {M : Type u} [Category.{v} M] [Preaddi
   have h3 := FPdimCat_mul_FPdimCat_centralizer_of_anisotropic k
     (LocalMod.hasTrivialMugerCenter k hM hA) K hKK fun B _ hB =>
       nonempty_iso_unit_of_transparent k (K.lift F fun X => ⟨X, ⟨.refl _⟩⟩) hmax h1 B hB
-        fun Y => Centralize.of_map K.ι (hKK _ Y.property _ B.property)
-  rw [h1, h2, FPdim_fullSubcategory k P, FPdim_fullSubcategory k (centralizer P),
+        fun Y => Centralizes.of_map K.ι (hKK _ Y.property _ B.property)
+  rw [h1, h2, FPdim_fullSubcategory k P, FPdim_fullSubcategory k (braidedCentralizer P),
     ← LocalMod.FPdimCat_mul_FPdim_sq k hM hA, ← h3]
   change _ * FPdim A * (_ * FPdim A) = _
   ring
