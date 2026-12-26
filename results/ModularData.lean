@@ -15,6 +15,7 @@ public import CatLib.Modular.LatticeCharacter
 public import CatLib.Modular.AffineCharacters
 public import CatLib.Models.SlTwo.WeylString
 public import CatLib.Modular.OrientedVerlinde
+public import CatLib.Modular.Invariant
 public import CatLib.Modular.ProjectiveCongruenceOver
 public import CatLib.Modular.RibbonLevelField
 public import CatLib.Modular.ReverseRibbonData
@@ -194,3 +195,8 @@ with the rescaled categorical trace of the double braiding.
 #check CatLib.FusionCenter.map_integerGaussSumOver_neg
 #check CatLib.FusionCenter.reverseRibbon_integerGaussSumOver
 #check CatLib.FusionCenter.reverseRibbon_level
+
+#check CatLib.IsModularInvariant.reindex_iff
+#check CatLib.IsModularInvariant.scale_iff
+#check CatLib.FusionCenter.modularDatumOfRibbon_invariant_iff
+#check CatLib.FusionCenter.ribbon_invariant_parity

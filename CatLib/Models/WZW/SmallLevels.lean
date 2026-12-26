@@ -77,15 +77,22 @@ theorem twist_line (a : Label k) :
         (2 * ((k : ℂ) + 2))) • 𝟙 (line k a) :=
   SlTwo.SU2.twist_line k _
 
+/-- Rank-one conformal twists in highest-weight coordinates. -/
+theorem twist_eq (a : Label k) : a.twist = SlTwo.twist k (Weight.equivA1 k a) := by
+  rw [Weight.twist, Weight.casimir_A1, DynkinType.dualCoxeter_A,SlTwo.twist_def]
+  apply congrArg Complex.exp
+  change _ = Real.pi * Complex.I * ((a.val 0 : ℂ) * ((a.val 0 : ℂ) + 2)) /
+    (2 * ((k : ℂ) + 2))
+  rw [div_mul_eq_div_div]
+  push_cast
+  ring
+
 /-- The Racah ribbon realizes the twist computed from the basic form. -/
 theorem twist_casimir (a : Label k) :
     (RibbonCategory.ribbon (C := Category k)).θ.hom.app (line k a) =
       a.twist • 𝟙 (line k a) := by
-  rw [twist_line, Weight.twist, Weight.casimir_A1, DynkinType.dualCoxeter_A]
-  apply congrArg (fun z : ℂ => Complex.exp z • 𝟙 (line k a))
-  rw [div_mul_eq_div_div]
-  push_cast
-  ring
+  rw [twist_eq]
+  exact SlTwo.SU2.twist_line k _
 
 /-- In Dynkin coordinates the categorical matrix is the vacuum-normalized sine matrix. -/
 theorem sMatrix_eq (a b : Label k) :

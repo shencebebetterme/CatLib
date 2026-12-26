@@ -111,3 +111,10 @@ open CatLib.SlTwo
 #check LevelTwo.spinSquare
 #check LevelTwo.twist_spin
 #check fusion_fibonacci
+
+#check invariant_iff_ade
+#check invariant_ncard
+#check SU2.invariant_iff_ade
+#check SU2.invariant_ncard
+#check SU2.hilbert_invariant_iff_ade
+#check SU2.hilbert_invariant_ncard

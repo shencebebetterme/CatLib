@@ -5,6 +5,7 @@ Created: 2026-12-14 23:30:27 +08:00
 -/
 module
 
+public import CatLib.Models.WZW.Invariant
 public import CatLib.Models.WZW.SymplecticFour.Gauss
 public import CatLib.Models.WZW.SymplecticFour.Local
 
@@ -57,18 +58,6 @@ theorem Witt.Model.dimRoot_conjugate_of_positive (X : Witt.Model ℂ) (σ : ℂ 
   rw [eq, sq, map_pow, e, ← Complex.ofReal_pow, Complex.ofReal_re, Real.sqrt_sq hx.le]
 
 namespace WZW
-
-/-- The Schur scalar of the model twist in its Dynkin labelling. -/
-theorem Model.twistScalar_eq {t : DynkinType} {k : ℕ} (m : Model t k) (a : Weight t k) :
-    twistScalar ℂ (RibbonCategory.ribbon (C := m.C)) (m.labels a) = a.twist := by
-  let e := m.repIso a
-  apply smul_left_injective ℂ (id_nonzero (m.labels a).rep)
-  dsimp only
-  rw [twistScalar_smul_id]
-  apply (cancel_mono e.hom).mp
-  have ht := (RibbonCategory.ribbon (C := m.C)).θ.hom.naturality e.hom
-  simpa only [Functor.id_map, Functor.id_obj, m.twist, Linear.smul_comp, Linear.comp_smul,
-    Category.comp_id, Category.id_comp] using ht.symm
 
 namespace SymplecticFour
 

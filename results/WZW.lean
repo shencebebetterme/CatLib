@@ -401,3 +401,10 @@ The ambient trace calculation allows a negligible complement in each product.
 #check CatLib.WZW.SymplecticFour.adjointAlgebra_etale
 #check CatLib.WZW.SymplecticFour.class_eq_ising
 #check CatLib.Ising.model21_class
+
+#check quantumModel_invariant_iff
+#check quantumModel_invariant_ncard
+#check A1.invariant_iff_ade
+#check A1.invariant_ncard
+#check A1.quantum_invariant_iff_ade
+#check A1.quantum_invariant_ncard

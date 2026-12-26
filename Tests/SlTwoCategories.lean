@@ -6,6 +6,7 @@ Created: 2026-12-10 20:33:22 +08:00
 import CatLib.Models.SlTwo.LevelOne
 import CatLib.Models.SlTwo.LevelTwoCategory
 import CatLib.Models.SlTwo.Unitary
+import CatLib.Models.SlTwo.CategoricalADE
 
 /-! # Client tests for the recoupling construction of `SU(2)ₖ`
 
@@ -62,3 +63,25 @@ example : UMTC LevelTwo.data.HilbertCategory := LevelTwo.data.unitaryModular Lev
 #print axioms RecouplingData.unitaryModular
 #print axioms LevelOne.modular
 #print axioms LevelTwo.modular
+
+-- D₃ coincides with A₃. Higher even levels acquire a second invariant,
+-- with one additional invariant for each exceptional diagram.
+example : {Z | IsInvariant 0 Z}.ncard = 1 := (invariant_ncard 0).trans (by decide)
+example : {Z | IsInvariant 2 Z}.ncard = 1 := (invariant_ncard 2).trans (by decide)
+example : {Z | IsInvariant 3 Z}.ncard = 1 := (invariant_ncard 3).trans (by decide)
+example : {Z | IsInvariant 4 Z}.ncard = 2 := (invariant_ncard 4).trans (by decide)
+example : {Z | IsInvariant 10 Z}.ncard = 3 := (invariant_ncard 10).trans (by decide)
+example : {Z | IsInvariant 16 Z}.ncard = 3 := (invariant_ncard 16).trans (by decide)
+example : {Z | IsInvariant 28 Z}.ncard = 3 := (invariant_ncard 28).trans (by decide)
+example : IsInvariant 16 AffineSl2.exceptionalE7 := ADE.E7.invariant
+
+example (k : ℕ) [Fintype (SimpleClass (SU2 k))] :
+    {Z | (RibbonCategory.ribbon (C := SU2 k)).IsInvariant ℂ Z}.ncard = invariantCount k :=
+  SU2.invariant_ncard k
+
+example (k : ℕ) [Fintype (SimpleClass (SU2.Hilbert k))] :
+    {Z | (RibbonCategory.ribbon (C := SU2.Hilbert k)).IsInvariant ℂ Z}.ncard = invariantCount k :=
+  SU2.hilbert_invariant_ncard k
+
+#print axioms SU2.invariant_iff_ade
+#print axioms SU2.hilbert_invariant_ncard

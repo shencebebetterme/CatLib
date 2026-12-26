@@ -7,6 +7,7 @@ module
 
 public import CatLib.Modular.WZW
 public import CatLib.Models.WZW.A1QuantumModel
+public import CatLib.Models.WZW.ADE
 public import CatLib.Models.WZW.QuantumSingleton
 public import CatLib.Models.WZW.OddOrthogonal.Ising
 public import CatLib.Models.WZW.SymplecticFour.Anisotropy

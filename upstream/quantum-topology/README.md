@@ -266,3 +266,13 @@ of the superspaces of nondegenerate categories and Witt contexts.
 
 Files named `Additional.lean` extend the corresponding upstream module with
 selected declarations that were not needed in an earlier group of proofs.
+
+## Modular invariants
+
+[The ADE classification](../../CatLib/Models/SlTwo/ADE.lean) uses R813–816
+after removing the common vacuum phase and rescaling the Hopf matrix. CatLib
+counts distinct invariants at every level, including the coincidence of
+D₃ and A₃. The result transports to the [ribbon and Hilbert models](../../CatLib/Models/SlTwo/CategoricalADE.lean)
+and the [A₁ weight-lattice model](../../CatLib/Models/WZW/ADE.lean).
+[General transport](../../CatLib/Modular/Invariant.lean) also accounts for
+the inverse twist convention of the modular datum.

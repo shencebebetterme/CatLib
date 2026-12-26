@@ -6,6 +6,7 @@ Created: 2026-12-10 21:17:46 +08:00
 module
 
 public import CatLib.Models.SlTwo.SU2
+public import CatLib.Models.SlTwo.CategoricalADE
 public import CatLib.Models.SlTwo.WeylString
 public import CatLib.Models.SlTwo.GenericParameter
 public import CatLib.Models.SlTwo.GenericClebschGordan
