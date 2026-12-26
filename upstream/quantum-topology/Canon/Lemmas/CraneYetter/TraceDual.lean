@@ -21,4 +21,9 @@ theorem finite_ordTriangle_of_finite {V : Type*} [LinearOrder V] [Finite V]
     (K : PreAbstractSimplicialComplex V) : Finite K.OrdTriangle :=
   Finite.of_injective (fun t : K.OrdTriangle => t.1) fun _ _ h => Subtype.ext h
 
+/-- A complex on finitely many ordered vertices has finitely many ordered tetrahedra. -/
+theorem finite_ordTetrahedron_of_finite {V : Type*} [LinearOrder V] [Finite V]
+    (K : PreAbstractSimplicialComplex V) : Finite K.OrdTetrahedron :=
+  Finite.of_injective (fun t : K.OrdTetrahedron => t.1) fun _ _ h => Subtype.ext h
+
 end CraneYetter

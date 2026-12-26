@@ -7,7 +7,32 @@ public import Canon.DouglasReutter.TenJ
 public import Canon.Lemmas.Bicategory.Semistrict.TraceNondegenerate
 
 @[expose] public section
-/-! # The state sum of Douglas and Reutter -/
+/-!
+# The state sum of Douglas and Reutter
+
+For a spherical prefusion 2-category with a simplicial skeleton and an oriented triangulation
+with ordered vertices, Douglas and Reutter sum, over the states `Γ` with values in the
+skeleton, the product of a scalar for every vertex, edge and triangle with the 10j action
+`Z(Γ)` of the canonical associated state of `Γ`.
+
+The canonical associated state is the tensor product over the tetrahedra `κ` of the copairings
+`∑ᵢ eᵢ ⊗ eⁱ`, for a basis `eᵢ` of `V⁺(Γ, κ)` and the family `eⁱ` of `V⁻(Γ, κ)` dual to it under
+the pairing, and the 10j action is the tensor product of the 10j symbols of the 4-simplices.
+So `Z(Γ)` is the sum, over the choices of an index `c κ` at every tetrahedron `κ`, of the
+product over the 4-simplices `ξ` of the 10j symbol of `ξ` on the vectors `e_{c κ}` and
+`e^{c κ}` of its five faces `κ`.
+
+The pairing is perfect, so every basis has exactly one dual family.  In an oriented
+triangulation in which no tetrahedron lies on more than two 4-simplices, a tetrahedron gets
+`e_{c κ}` in one symbol and `e^{c κ}` in the other, or enters no symbol, and `Z(Γ)` does not
+depend on the bases (`DouglasReutter.State.action_eq_of_dual`).  The state sum is then a number
+that is formed with any bases.
+
+## Main definitions
+
+* `DouglasReutter.stateSum`: the state sum `Z_C(K)_{o,ω}`.
+* `DouglasReutter.IsStateSum`: the scalar `z` is the state sum of an oriented triangulation.
+-/
 
 namespace DouglasReutter
 
@@ -73,6 +98,17 @@ noncomputable def State.dualFamily (Γ : State M T.complex.toPreAbstractSimplici
     (e : Module.Basis ι k (Γ.AssocSpace true κ)) (i : ι) : Γ.AssocSpace false κ :=
   have := Γ.isPerfPair_pairing h S κ
   (Γ.pairing h S κ).toPerfPair.symm (e.coord i)
+
+/-- The dual family pairs with its basis by the Kronecker delta. -/
+theorem State.pairing_dualFamily (Γ : State M T.complex.toPreAbstractSimplicialComplex)
+    (κ : T.complex.toPreAbstractSimplicialComplex.OrdTetrahedron)
+    {ι : Type*} [DecidableEq ι] (e : Module.Basis ι k (Γ.AssocSpace true κ)) (i j : ι) :
+    Γ.pairing h S κ (Γ.dualFamily h S κ e i) (e j) = if i = j then 1 else 0 := by
+  have := Γ.isPerfPair_pairing h S κ
+  refine (LinearMap.congr_fun ((Γ.pairing h S κ).apply_symm_toPerfPair_self (e.coord i))
+    (e j)).trans ((e.coord_apply i (e j)).trans ?_)
+  rw [e.repr_self, Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 /-- The sum
 `∑_Γ ∏_v dim(C)⁻¹ ∏_e (dim Γ(e) · dim End(Γ(e)) · n(Γ(e)))⁻¹ ∏_s dim Γ(s) · Z(Γ)`

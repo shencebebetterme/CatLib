@@ -38,6 +38,17 @@ variable {T : TriangulationB X} {d : ℕ}
 def vertex (s : T.Simplex d) : Fin (d + 1) ↪o Fin T.numVertices :=
   s.1.orderEmbOfFin s.2.2
 
+/-- The `i`-th face of a `(d + 1)`-simplex: the `d`-simplex left when the `i`-th vertex, in
+increasing order, is removed. -/
+def face (s : T.Simplex (d + 1)) (i : Fin (d + 2)) : T.Simplex d :=
+  ⟨s.1.erase (s.vertex i),
+    (T.complex.isRelLowerSet_faces s.2.1).2 (Finset.erase_subset _ _)
+      (Finset.card_pos.1 (lt_of_lt_of_eq (Nat.succ_pos d)
+        (((Finset.card_erase_of_mem (Finset.orderEmbOfFin_mem s.1 s.2.2 i)).trans
+          (congrArg (· - 1) s.2.2)).symm))),
+    (Finset.card_erase_of_mem (Finset.orderEmbOfFin_mem s.1 s.2.2 i)).trans
+      (congrArg (· - 1) s.2.2)⟩
+
 end Simplex
 
 /-- An **orientation** of the `d`-dimensional triangulation `T`, in combinatorial form: a sign

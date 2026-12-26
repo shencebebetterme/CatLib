@@ -39,6 +39,15 @@ theorem simplex_eq_of_vertex_eq {d : ℕ} {s s' : T.Simplex d}
   rw [← image_vertex s, ← image_vertex s']
   exact Finset.image_congr fun i _ => h i
 
+/-- The vertices of the `i`-th face of a simplex, in increasing order, are the vertices of
+the simplex other than the `i`-th. -/
+theorem vertex_face {d : ℕ} (s : T.Simplex (d + 1)) (i : Fin (d + 2)) (j : Fin (d + 1)) :
+    (s.face i).vertex j = s.vertex (i.succAbove j) :=
+  vertex_eq_of_strictMono (s.face i) (fun j => s.vertex (i.succAbove j))
+    (s.vertex.strictMono.comp (Fin.strictMono_succAbove i))
+    (fun j => Finset.mem_erase.2
+      ⟨fun h => Fin.succAbove_ne i j (s.vertex.injective h), Finset.orderEmbOfFin_mem _ _ _⟩) j
+
 /-- The image of a function on `Fin 5`. -/
 theorem image_univ_five {α : Type*} [DecidableEq α] (f : Fin 5 → α) :
     Finset.univ.image f = {f 0, f 1, f 2, f 3, f 4} := by
@@ -151,6 +160,19 @@ def ordTetrahedronEquiv :
       (fun i => Finset.mem_image_of_mem _ (Finset.mem_univ i))
     change (_, _, _, _) = (tetFun τ 0, tetFun τ 1, tetFun τ 2, tetFun τ 3)
     rw [h 0, h 1, h 2, h 3]
+
+/-- The five faces of the ordered 4-simplex of a simplex are the ordered tetrahedra of its
+faces. -/
+theorem face_ordFourSimplexEquiv (s : T.Simplex 4) :
+    (ordFourSimplexEquiv s).face0 = ordTetrahedronEquiv (s.face 0) ∧
+      (ordFourSimplexEquiv s).face1 = ordTetrahedronEquiv (s.face 1) ∧
+      (ordFourSimplexEquiv s).face2 = ordTetrahedronEquiv (s.face 2) ∧
+      (ordFourSimplexEquiv s).face3 = ordTetrahedronEquiv (s.face 3) ∧
+      (ordFourSimplexEquiv s).face4 = ordTetrahedronEquiv (s.face 4) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> refine Subtype.ext ?_ <;>
+    change (_, _, _, _) = ((s.face _).vertex 0, (s.face _).vertex 1, (s.face _).vertex 2,
+      (s.face _).vertex 3) <;>
+    rw [vertex_face, vertex_face, vertex_face, vertex_face] <;> rfl
 
 /-- The ordered 4-simplex of a simplex belongs to the set `P` of the 4-simplices of sign `1`
 exactly when the simplex has sign `1`. -/
