@@ -23,7 +23,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 
 /-- A unitary closure with all choices made, including its marking. -/
-structure UnitaryClosure (B : SuperWitt.Model ℂ) [CStarCategory B.C] extends Extension B where
+structure UnitaryClosure (B : SuperWitt.Model ℂ) [CStarCategory B.C] extends toExtension : Extension B where
   [cstar : CStarCategory X.C]
   [monoidal : UnitaryMonoidalCategory X.C]
   ribbon : RibbonStructure X.C

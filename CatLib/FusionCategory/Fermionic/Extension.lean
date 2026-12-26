@@ -93,7 +93,7 @@ theorem diagonal_with (h : Extends B X) (p : Witt.Product X Y Z)
     ring
   intro V
   have a : Centralizes (p.F.obj f) (p.F.obj (i.F.obj V)) :=
-    (p.leftEmbedding.centralizes _ _).mpr ((hi _).mp (i.F.obj_mem_essImage V) _)
+    (p.leftEmbedding.centralizes _ _).mpr (((B.base.minimal_iff i).mp hi _).mp (i.F.obj_mem_essImage V) _)
   have b := (p.centralizer _).mp (p.G.obj_mem_essImage g) (i.F.obj V)
   exact IsFermion.centralizes_sum (a.tensor_left b.symm).symm
 

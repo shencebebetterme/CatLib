@@ -29,7 +29,7 @@ theorem forget_action_glue (n : ZMod 8) (x : Classes B) :
 
 theorem relativeProduct_step (M : Marked B) (N : Extension (SuperWitt.sVec ℂ))
     (h : Extension.isingIndex N.cls = 2) :
-    QuantumTopology.RelativeProduct M.toExtension N M.step.toExtension := by
+    Fermionic.Extension.RelativeProduct M.toExtension N M.step.toExtension := by
   rw [← Extension.glue_eq_iff, Extension.glue, h]
   exact (forget_zest M.cls).symm
 
@@ -52,14 +52,14 @@ def glueEquiv (x : Classes B) : Extension.Classes (SuperWitt.sVec ℂ) ≃ Class
 induction maps in the local module category. -/
 theorem glueEquiv_eq_iff (M : UnitaryClosure B) (N : Extension (SuperWitt.sVec ℂ))
     (Z : UnitaryClosure B) :
-    glueEquiv M.cls N.cls = Z.cls ↔ QuantumTopology.RelativeProduct M.toExtension N Z.toExtension := by
+    glueEquiv M.cls N.cls = Z.cls ↔ Fermionic.Extension.RelativeProduct M.toExtension N Z.toExtension := by
   rw [← (classesEquiv B).injective.eq_iff]
   change forget (glueEquiv M.cls N.cls) = forget Z.cls ↔ _
   rw [forget_glueEquiv, forget_cls, forget_cls, Extension.glue_eq_iff]
 
 theorem exists_relativeProduct (M : UnitaryClosure B) (N : Extension (SuperWitt.sVec ℂ)) :
-    ∃ Z : UnitaryClosure B, QuantumTopology.RelativeProduct M.toExtension N Z.toExtension ∧
-      ∀ U : UnitaryClosure B, QuantumTopology.RelativeProduct M.toExtension N U.toExtension →
+    ∃ Z : UnitaryClosure B, Fermionic.Extension.RelativeProduct M.toExtension N Z.toExtension ∧
+      ∀ U : UnitaryClosure B, Fermionic.Extension.RelativeProduct M.toExtension N U.toExtension →
         Z.Equivalent U := by
   obtain ⟨Z, e⟩ := Quotient.exists_rep (glueEquiv M.cls N.cls)
   exact ⟨Z, (glueEquiv_eq_iff M N Z).mp e.symm,

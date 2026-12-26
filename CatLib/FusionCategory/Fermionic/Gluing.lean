@@ -6,7 +6,7 @@ Created: 2026-12-26 15:56:13 +08:00
 module
 public import CatLib.FusionCategory.Dimension.FPCharacter
 
-public import CatLib.QuantumTopology.Marked
+public import CatLib.FusionCategory.Fermionic.Classes
 public import CatLib.FusionCategory.Witt.ThreeFactors
 public import CatLib.FusionCategory.ModularExtension.Relative.Product
 import CatLib.FusionCategory.ModularExtension.Relative.ProductExists
@@ -22,8 +22,8 @@ braiding and hence contributes the negative of the output class.
 @[expose] public section
 attribute [local instance] CatLib.FusionCenter.centerRigid
 noncomputable section
-namespace CatLib.QuantumTopology
-open CategoryTheory Fermionic Witt
+namespace CatLib.Fermionic.Extension
+open CategoryTheory Witt
 open StandardForms.GaloisSignature
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2500000
@@ -66,10 +66,7 @@ abbrev RelativeProduct : Prop :=
     (B.base.F ⋙ Z.i.F)
 
 theorem exists_relativeProduct : ∃ Z : Extension B, RelativeProduct M N Z := by
-  obtain ⟨U, hu⟩ := CatLib.FusionCategory.exists_isRelativeProduct (fusionOver B)
-    (minimalExtension M) (minimalExtension N)
-  obtain ⟨Z, rfl⟩ := minimalExtension_surjective B U
-  exact ⟨Z, hu⟩
+  exact CatLib.FusionCategory.exists_isRelativeProduct (fusionOver B) M N
 
 /-- Transport the gluing presentation along an equivalence over the base.
 Both the ambient category and the comparison of markings may change. -/
@@ -88,7 +85,7 @@ theorem RelativeProduct.of_over {M : Extension B} {N : Extension (SuperWitt.sVec
   obtain ⟨P, _, _, _, _, _, _, _, _, _, _, _, _, T, _, _, _, hd, he⟩ :=
     h.exists_isEquivalentExtension_glue
   exact CatLib.FusionCategory.isRelativeProduct_of_isEquivalentExtension_glue (fusionOver B)
-    (minimalExtension M).isMinimalExtension (minimalExtension N).isMinimalExtension
+    M.isMinimalExtension N.isMinimalExtension
     T hd (he.trans e)
 
 theorem relativeProduct_witt (h : RelativeProduct M N Z) :
@@ -121,4 +118,4 @@ theorem relativeProduct_witt (h : RelativeProduct M N Z) :
   rw [reverse_class, center_zero, ← sub_eq_add_neg] at e
   exact sub_eq_zero.mp e
 
-end CatLib.QuantumTopology
+end CatLib.Fermionic.Extension

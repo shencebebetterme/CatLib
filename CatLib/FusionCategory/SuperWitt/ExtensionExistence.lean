@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.SuperWitt.MinimalExtension
 public import CatLib.FusionCategory.Dimension.Intrinsic
 import CatLib.FusionCategory.Witt.Product
-import CatLib.QuantumTopology.MinimalExtension
+import CatLib.FusionCategory.SuperWitt.SlightlyDegenerate
 import CatLib.FusionCategory.ModularExtension.MinimalClasses.Existence
 
 /-! # Minimal nondegenerate extensions and surjectivity onto the super-Witt group
@@ -41,7 +41,7 @@ theorem SuperCenter.exists_minimalExtension {C : Type u} [Category.{v} C]
       fusionGlobalFPDim (C := D) ℂ = 2 * fusionGlobalFPDim (C := C) ℂ ∧
       TensorCategory.globalDim ℂ D = 2 * TensorCategory.globalDim ℂ C := by
   let := AdmitsFusion.ofExisting ℂ C
-  have h := (QuantumTopology.slightlyDegenerate_iff (C := C)).mpr ⟨s⟩
+  have h := (SuperCenter.slightlyDegenerate_iff (C := C)).mpr ⟨s⟩
   obtain ⟨D,cat,add,lin,mon,br,rr,fd,F,b,t,_,_,m,_,c,_,d⟩ :=
     CatLib.TensorCategory.exists_minimal_nondegenerate_extension_of_isSlightlyDegenerate_proved h
   obtain ⟨r⟩ := CatLib.AdmitsMultitensor.hasDuals (k := ℂ) (C := D)
@@ -54,8 +54,8 @@ theorem SuperCenter.exists_minimalExtension {C : Type u} [Category.{v} C]
   let i : LinearBraidedEmbedding ℂ C D :=
     { F := F, additive := m.additive, linear := m.linear, braided := b,
       ff := Functor.FullyFaithful.ofFullyFaithful F }
-  have minimal := (QuantumTopology.minimal_iff s i nd).mp m
-  refine ⟨D,cat,inferInstance,i,nd,minimal,QuantumTopology.centralizerImage s i c,
+  have minimal := (s.minimal_iff i).mp m.centralizer_map_mugerCenter
+  refine ⟨D,cat,inferInstance,i,nd,minimal,s.centralizerImage i c,
     ((s.minimal_iff_fpDim i nd).mp minimal).symm, ?_⟩
   exact d
 
@@ -68,7 +68,7 @@ theorem Model.exists_minimalExtension (B : Model ℂ) :
       fusionGlobalFPDim (C := U.C) ℂ = 2 * fusionGlobalFPDim (C := B.C) ℂ ∧
       TensorCategory.globalDim ℂ U.C = 2 * TensorCategory.globalDim ℂ B.C := by
   obtain ⟨D,cat,fus,i,nd,h,_,f,d⟩ := B.base.exists_minimalExtension
-  exact ⟨⟨D,nd⟩,i,h,f,d⟩
+  exact ⟨⟨D,nd⟩,i,(B.base.minimal_iff i).mpr h,f,d⟩
 
 /-- Each generator lifts through the standard scalar-extension map. -/
 theorem Model.exists_lift (B : Model ℂ) :

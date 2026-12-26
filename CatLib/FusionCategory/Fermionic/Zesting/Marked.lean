@@ -38,7 +38,7 @@ variable (M : Marked B)
 def toExtension : Extension B := ⟨M.X, M.i, M.minimal⟩
 
 def setoid (B : SuperWitt.Model ℂ) : Setoid (Marked B) :=
-  Setoid.comap toExtension (Extension.setoid B)
+  Setoid.comap toExtension (TensorCategory.MinimalExtension.setoid B.C)
 
 abbrev Classes (B : SuperWitt.Model ℂ) := Quotient (setoid B)
 def cls : Classes B := Quotient.mk _ M

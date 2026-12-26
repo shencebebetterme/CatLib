@@ -76,7 +76,7 @@ theorem half_iff_four (h : SuperWitt.IsMinimalExtension B X i) : Half B ↔ Four
   rintro ⟨E,j,d,⟨U,⟨e⟩⟩⟩
   obtain ⟨D,a,test,p⟩ := complement (X := X) (Y := E) j
   have mem (V : D.C) : i.F.essImage (a.F.obj V) := by
-    apply (h _).mpr
+    apply ((B.base.minimal_iff i).mp h _).mpr
     exact centralizes_sVec (B.base.toLinearBraidedEmbedding.trans i) _
       ((((test _).mp (a.F.obj_mem_essImage V) U).symm.of_mono_right e.inv).symm)
   refine ⟨D,restrict i a mem,?_⟩

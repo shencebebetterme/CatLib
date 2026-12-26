@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-10 23:21:37 +08:00
 -/
 module
+public import CatLib.FusionCategory.NondegenerateBraided
 
 public import CatLib.FusionCategory.Center.Condensation
 public import CatLib.TensorCategory.BraidedAutoequivalence
@@ -37,18 +38,12 @@ variable (k : Type u) [Field k]
 
 /-- A generator carries the category, its tensor product and its braiding.
 The condition is `C′ = Vec` inside `C`. -/
-structure Model where
-  C : Type (u+1)
-  [cat : Category.{u} C]
-  [fusion : BraidedFusionCategory k C]
-  nd : IsMugerNondegenerate C
-
-attribute [instance] Model.cat Model.fusion
+abbrev Model := NondegenerateBraidedFusion.{u+1,u,u} k
 
 /-- The generator attached to `C` with its existing monoidal and braided structures. -/
 abbrev ofCategory (C : Type (u+1)) [Category.{u} C] [FusionCategory k C] [BraidedCategory C]
     (nd : IsMugerNondegenerate C) : Model k :=
-  @Model.mk k _ C _ (BraidedFusionCategory.ofExisting k C) nd
+  @NondegenerateBraidedFusion.mk k _ C _ (BraidedFusionCategory.ofExisting k C) nd
 
 variable {k}
 

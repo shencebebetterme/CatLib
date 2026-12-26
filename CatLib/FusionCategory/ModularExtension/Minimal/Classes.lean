@@ -42,21 +42,21 @@ variable (E)
 
 /-- The invariant root as a function of classes separates them and takes every value. -/
 theorem bijective_invariantRoot :
-    Function.Bijective (Quot.lift (fun E : MinimalExtension SVec.1 => E.invariantRoot)
+    Function.Bijective (Quotient.lift (s := setoid SVec.1) (fun E : MinimalExtension SVec.1 => E.invariantRoot)
       fun _ _ => invariantRoot_congr) := by
   constructor
   · intro x y h
-    induction x using Quot.ind with | _ E₁ => ?_
-    induction y using Quot.ind with | _ E₂ => ?_
+    induction x using Quotient.ind with | _ E₁ => ?_
+    induction y using Quotient.ind with | _ E₂ => ?_
     have h' : E₁.invariantRoot = E₂.invariantRoot := h
-    exact Quot.sound (HasType.isEquivalentExtension E₁.isMinimalExtension E₂.isMinimalExtension
+    exact Quotient.sound (HasType.isEquivalentExtension E₁.isMinimalExtension E₂.isMinimalExtension
       (E₁.isMinimalExtension.hasType E₁.isInvariant_invariantRoot)
       (E₂.isMinimalExtension.hasType (h' ▸ E₂.isInvariant_invariantRoot)))
   · intro ζ
     have hζ : ((ζ : ℂˣ) : ℂ) ^ 16 = 1 := by
       rw [← Units.val_pow_eq_pow_val, (mem_rootsOfUnity 16 (ζ : ℂˣ)).1 ζ.2, Units.val_one]
     letI := (std ⟨_, hζ⟩).braided
-    exact ⟨Quot.mk _ ⟨(std ⟨_, hζ⟩).carrier, (std ⟨_, hζ⟩).ι, (std ⟨_, hζ⟩).isMinimalExtension⟩,
+    exact ⟨Quotient.mk _ (ofFunctor (std ⟨_, hζ⟩).ι (std ⟨_, hζ⟩).isMinimalExtension),
       invariantRoot_eq (hasType_std ⟨_, hζ⟩).isInvariant⟩
 
 /-- The invariant root as a bijection from the classes onto the sixteenth roots of unity. -/

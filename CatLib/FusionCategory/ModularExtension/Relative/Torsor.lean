@@ -18,14 +18,6 @@ universe v u w u₁
 
 namespace CatLib.TensorCategory
 
-/-- Minimal extensions have the same class exactly when they are equivalent. -/
-theorem MinimalMext.mk_eq_iff {B : Type u} [Category.{v} B] [Preadditive B] [Linear ℂ B]
-    [MonoidalCategory B] [BraidedCategory B] {E₁ E₂ : MinimalExtension B} :
-    (Quot.mk _ E₁ : MinimalMext B) = Quot.mk _ E₂ ↔ LinearBraidedEquivalence.Over ℂ E₁.ι E₂.ι :=
-  have h : Equivalence fun E₁ E₂ : MinimalExtension B => LinearBraidedEquivalence.Over ℂ E₁.ι E₂.ι :=
-    ⟨fun _ => .refl _, .symm, .trans⟩
-  ⟨fun h' => h.eqvGen_iff.1 (Quot.eqvGen_exact h'), fun h' => Quot.sound h'⟩
-
 variable {E : Type w} [Category.{v} E] [Preadditive E] [Linear ℂ E] [MonoidalCategory E]
   [SymmetricCategory E]
   {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
@@ -67,8 +59,8 @@ end Facts
 have a relative product in the class `y`. -/
 def productRel (η : E ⥤ C) [η.Braided] (x : MinimalMext C) (g : MinimalMext E)
     (y : MinimalMext C) : Prop :=
-  ∃ (E₁ E₃ : MinimalExtension C) (E₂ : MinimalExtension E), Quot.mk _ E₁ = x ∧ Quot.mk _ E₂ = g ∧
-    Quot.mk _ E₃ = y ∧ IsRelativeProduct η (𝟭 E) E₁.ι E₂.ι E₃.ι (η ⋙ E₃.ι)
+  ∃ (E₁ E₃ : MinimalExtension C) (E₂ : MinimalExtension E), Quotient.mk _ E₁ = x ∧ Quotient.mk _ E₂ = g ∧
+    Quotient.mk _ E₃ = y ∧ IsRelativeProduct η (𝟭 E) E₁.ι E₂.ι E₃.ι (η ⋙ E₃.ι)
 
 section Rel
 
@@ -79,10 +71,10 @@ include hη
 /-- A class of extensions of `C` and one of extensions of `E` have exactly one product. -/
 theorem existsUnique_productRel (x : MinimalMext C) (g : MinimalMext E) :
     ∃! y, productRel η x g y := by
-  induction x using Quot.ind with | _ E₁ => ?_
-  induction g using Quot.ind with | _ E₂ => ?_
+  induction x using Quotient.ind with | _ E₁ => ?_
+  induction g using Quotient.ind with | _ E₂ => ?_
   obtain ⟨E₃, h⟩ := exists_isRelativeProduct hη E₁ E₂
-  refine ⟨Quot.mk _ E₃, ⟨E₁, E₃, E₂, rfl, rfl, rfl, h⟩, ?_⟩
+  refine ⟨Quotient.mk _ E₃, ⟨E₁, E₃, E₂, rfl, rfl, rfl, h⟩, ?_⟩
   rintro _ ⟨E₁', E₃', E₂', h₁, h₂, rfl, h'⟩
   exact MinimalMext.mk_eq_iff.2 (isEquivalentExtension_product h' h (MinimalMext.mk_eq_iff.1 h₁)
     (MinimalMext.mk_eq_iff.1 h₂))
@@ -90,10 +82,10 @@ theorem existsUnique_productRel (x : MinimalMext C) (g : MinimalMext E) :
 /-- Two classes of extensions of `C` have exactly one quotient. -/
 theorem existsUnique_productRel_div (x y : MinimalMext C) :
     ∃! g : MinimalMext E, productRel η x g y := by
-  induction x using Quot.ind with | _ E₁ => ?_
-  induction y using Quot.ind with | _ E₃ => ?_
+  induction x using Quotient.ind with | _ E₁ => ?_
+  induction y using Quotient.ind with | _ E₃ => ?_
   obtain ⟨E₂, h⟩ := exists_division hη E₁ E₃
-  refine ⟨Quot.mk _ E₂, ⟨E₁, E₃, E₂, rfl, rfl, rfl, h⟩, ?_⟩
+  refine ⟨Quotient.mk _ E₂, ⟨E₁, E₃, E₂, rfl, rfl, rfl, h⟩, ?_⟩
   rintro _ ⟨E₁', E₃', E₂', h₁, rfl, h₃, h'⟩
   exact MinimalMext.mk_eq_iff.2 (isEquivalentExtension_division h' h
     (MinimalMext.mk_eq_iff.1 h₁) (MinimalMext.mk_eq_iff.1 h₃))

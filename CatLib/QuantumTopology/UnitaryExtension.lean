@@ -7,7 +7,8 @@ module
 
 public import CatLib.FusionCategory.SuperWitt.MinimalExtension
 public import CatLib.FusionCategory.Unitarity.PseudoUnitary
-import CatLib.QuantumTopology.MinimalExtension
+import CatLib.FusionCategory.SuperWitt.SlightlyDegenerate
+import CatLib.FusionCategory.SuperWitt.MinimalExtension
 import CatLib.QuantumTopology.Ribbon
 import CatLib.QuantumTopology.Unitary
 import CatLib.FusionCategory.Witt.Positive
@@ -78,20 +79,12 @@ theorem SuperCenter.exists_unitaryMinimalExtension {C : Type u} [Category.{v} C]
   have := M.isModular
   let := CatLib.AdmitsFusion.ofExisting ℂ M.carrier
   obtain ⟨d,dl,m⟩ := CatLib.TensorCategory.UnitaryStructure.exists_isUnitaryModular U
-  have hm : CatLib.TensorCategory.IsMinimalExtension M.incl := {
-    isFusion := inferInstance
-    hasTrivialMugerCenter := m.hasTrivialMugerCenter
-    additive := inferInstance
-    linear := inferInstance
-    full := inferInstance
-    faithful := inferInstance
-    centralizer_map_mugerCenter := M.centralizer_eq }
   obtain ⟨c,u⟩ := QuantumTopology.exists_unitary M.carrier
   let := AdmitsFusion.withDuals ℂ M.carrier
   let := BraidedFusionCategory.ofExisting ℂ M.carrier
   have nd : IsMugerNondegenerate M.carrier := hasTrivialMugerCenter_iff_isMugerNondegenerate.mp m.hasTrivialMugerCenter
   let i : LinearBraidedEmbedding ℂ C M.carrier :=
     { F := M.incl, ff := Functor.FullyFaithful.ofFullyFaithful M.incl }
-  exact ⟨M.carrier,inferInstance,inferInstance,c,u,i,nd,(minimal_iff s i nd).mp hm⟩
+  exact ⟨M.carrier,inferInstance,inferInstance,c,u,i,nd,(s.minimal_iff i).mp M.centralizer_eq⟩
 
 end CatLib

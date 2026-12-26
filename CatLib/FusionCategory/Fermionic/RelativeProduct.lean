@@ -6,7 +6,7 @@ Created: 2026-12-26 15:59:03 +08:00
 module
 
 public import CatLib.FusionCategory.Fermionic.Torsor
-public import CatLib.QuantumTopology.RelativeProduct
+public import CatLib.FusionCategory.Fermionic.Gluing
 public import Mathlib.Algebra.Group.TransferInstance
 
 /-! # The relative product realizes the Ising action
@@ -19,7 +19,6 @@ category agrees with translation in the Witt fibre.
 @[expose] public section
 noncomputable section
 namespace CatLib.Fermionic.Extension
-open QuantumTopology
 set_option backward.isDefEq.respectTransparency false
 
 variable {B : SuperWitt.Model ℂ}

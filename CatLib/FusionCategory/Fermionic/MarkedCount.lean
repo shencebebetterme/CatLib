@@ -6,7 +6,7 @@ Created: 2026-12-26 14:40:51 +08:00
 module
 
 public import CatLib.FusionCategory.Fermionic.Classes
-import CatLib.QuantumTopology.Marked
+import CatLib.FusionCategory.SuperWitt.SlightlyDegenerate
 import CatLib.FusionCategory.ModularExtension.Relative.Torsor
 import CatLib.FusionCategory.ModularExtension.Minimal.Classes
 import CatLib.FusionCategory.ModularExtension.Minimal.Torsor
@@ -21,7 +21,7 @@ forgetting the marking and passing to the Witt class loses no information.
 public section
 noncomputable section
 namespace CatLib.Fermionic.Extension
-open CategoryTheory QuantumTopology
+open CategoryTheory
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 950000
 variable {B : SuperWitt.Model ℂ}
@@ -48,8 +48,7 @@ private theorem card_minimal (C : Type*) [Category.{0} C] [Preadditive C] [Linea
 assuming an initial extension or a unitary structure. -/
 theorem card (B : SuperWitt.Model ℂ) : Nat.card (Classes B) = 16 := by
   let := AdmitsFusion.ofExisting ℂ B.C
-  exact (Nat.card_congr (minimalClasses B)).trans
-    (card_minimal B.C (slightlyDegenerate_iff.mpr ⟨B.base⟩) (minimalClasses B (origin B).cls))
+  exact card_minimal B.C (SuperCenter.slightlyDegenerate_iff.mpr ⟨B.base⟩) (origin B).cls
 
 instance : Finite (Classes B) := Nat.finite_of_card_ne_zero ((card B).symm ▸ by decide)
 

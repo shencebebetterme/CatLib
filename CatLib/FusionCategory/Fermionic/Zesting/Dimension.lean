@@ -41,13 +41,13 @@ theorem pseudoUnitary (pu : IsPseudoUnitary X.C) : IsPseudoUnitary (model i).C :
   let c (l : SimpleClass (model i).C) := drinfeldIso l.rep
   refine ⟨c,?_⟩
   rw [global i h,← t,FusionImage.categoricalDim_mul_of_centralizer ℂ j.F j.ff i.F i.ff
-    X.nd h a b e]
+    X.nd ((B.base.minimal_iff i).mp h) a b e]
   exact FusionImage.categoricalDim_mul_of_centralizer ℂ g.F g.ff (marking i).F
-    (marking i).ff (model i).nd (minimal i h) a b c
+    (marking i).ff (model i).nd ((B.base.minimal_iff (marking i)).mp (minimal i h)) a b c
 
 theorem fpEven (Y : Piece (isFermion i)) (t : Centralizes (fermion i) Y.obj) :
     fusionFPDim ℂ ((F).obj Y) = fusionFPDim ℂ Y.obj := by
-  obtain ⟨V,⟨e⟩⟩ := (h Y.obj).mpr (centralizes_sVec (B.base.toLinearBraidedEmbedding.trans i) _ t)
+  obtain ⟨V,⟨e⟩⟩ := ((B.base.minimal_iff i).mp h Y.obj).mpr (centralizes_sVec (B.base.toLinearBraidedEmbedding.trans i) _ t)
   let q : (marking i).F.obj V ≅ (F).obj Y :=
     (F).mapIso (Piece.iso (X := even (H) _ (neutral i V)) e)
   rw [← fusionFPDim_iso ℂ q,← fusionFPDim_iso ℂ e,

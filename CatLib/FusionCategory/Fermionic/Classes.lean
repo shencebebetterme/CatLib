@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-26 14:37:30 +08:00
 -/
 module
+public import CatLib.FusionCategory.ModularExtension.MinimalClasses
 
 public import CatLib.FusionCategory.Fermionic.Kernel
 public import CatLib.FusionCategory.MarkedEquivalence
@@ -19,27 +20,18 @@ noncomputable section
 namespace CatLib.Fermionic
 
 /-- A minimal nondegenerate extension with its embedding. -/
-structure Extension (B : SuperWitt.Model ℂ) where
-  X : Witt.Model ℂ
-  i : LinearBraidedEmbedding ℂ B.C X.C
-  minimal : SuperWitt.IsMinimalExtension B X i
+abbrev Extension (B : SuperWitt.Model ℂ) := TensorCategory.MinimalExtension B.C
 
 namespace Extension
 variable {B : SuperWitt.Model ℂ}
 
 theorem extendsBase (M : Extension B) : Extends B M.X := ⟨M.i, M.minimal⟩
 
-def setoid (B : SuperWitt.Model ℂ) : Setoid (Extension B) where
-  r M N := M.i.Over N.i
-  iseqv := ⟨fun _ => .refl _, fun e => e.symm, fun e f => e.trans f⟩
-
-/-- Classes of algebraic minimal extensions over the specified base. -/
-abbrev Classes (B : SuperWitt.Model ℂ) := Quotient (setoid B)
-
-def cls (M : Extension B) : Classes B := Quotient.mk _ M
+/-- The same marked quotient as for a general braided base. -/
+abbrev Classes (B : SuperWitt.Model ℂ) := TensorCategory.MinimalMext B.C
 
 theorem cls_eq_iff {M N : Extension B} : M.cls = N.cls ↔ M.i.Over N.i :=
-  Quotient.eq
+  TensorCategory.MinimalMext.mk_eq_iff
 
 /-- Choose a minimal extension using the existence theorem. -/
 def origin (B : SuperWitt.Model ℂ) : Extension B :=
@@ -60,7 +52,7 @@ def witt : Classes B → WittGroup ℂ := Quotient.lift (fun M => Witt.classOf M
 @[simp] theorem baseChange_witt (x : Classes B) :
     SuperWitt.baseChange ℂ (witt x) = SuperWitt.classOf B := by
   induction x using Quotient.ind with
-  | _ M => exact M.extendsBase.baseChange
+  | _ M => exact (extendsBase (B := B) M).baseChange
 
 /-- The underlying Witt-class fiber of the extension problem. -/
 abbrev Fiber (B : SuperWitt.Model ℂ) :=
@@ -72,7 +64,7 @@ theorem toFiber_surjective (B : SuperWitt.Model ℂ) :
     Function.Surjective (toFiber (B := B)) := by
   rintro ⟨x,h⟩
   obtain ⟨X,⟨i,hi⟩,e⟩ := (SuperWitt.baseChange_eq_classOf_iff B x).mp h
-  exact ⟨cls ⟨X,i,hi⟩, Subtype.ext e⟩
+  exact ⟨TensorCategory.MinimalExtension.cls ⟨X,i,hi⟩, Subtype.ext e⟩
 
 end Extension
 end CatLib.Fermionic

@@ -36,6 +36,7 @@ theorem minimal (h : SuperWitt.IsMinimalExtension B X i) :
     SuperWitt.IsMinimalExtension B (model i) (marking i) := by
   let F := includePiece (isFermion i) X.nd
   let J := marking i
+  apply (B.base.minimal_iff (marking i)).mpr
   intro W
   constructor
   · rintro ⟨Y,⟨e⟩⟩ V
@@ -49,7 +50,7 @@ theorem minimal (h : SuperWitt.IsMinimalExtension B X i) :
       (even_centralizes (isFermion i) X.nd _ (neutral i (B.base.F.obj V))
         (label (isFermion i) l)).mp (((t V).of_mono_right u).of_mono_right
           (repIso (isFermion i) X.nd l).inv)
-    obtain ⟨Y,⟨e⟩⟩ := (h l.rep).mpr a
+    obtain ⟨Y,⟨e⟩⟩ := ((B.base.minimal_iff i).mp h l.rep).mpr a
     exact ⟨Y,⟨F.mapIso (Piece.iso (X := even (isFermion i) _ (neutral i Y))
       (Y := label (isFermion i) l) e) ≪≫ (repIso (isFermion i) X.nd l).symm⟩⟩
   obtain ⟨n,v,⟨e⟩⟩ := exists_rep_decomposition ℂ W

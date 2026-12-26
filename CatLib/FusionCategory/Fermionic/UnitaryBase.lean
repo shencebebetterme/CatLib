@@ -56,7 +56,7 @@ theorem Extends.unitary_base (h : Extends B X) (x : HasUnitary X) (p : IsPseudoU
   let w : LinearBraidedEmbedding ℂ D.C X.C :=
     { F := S.property.ι, ff := S.property.fullyFaithfulι }
   have test (V : X.C) : S.property V ↔ i.F.essImage V := by
-    rw [Complement.mem,hi]
+    rw [Complement.mem,(B.base.minimal_iff i).mp hi]
     exact ⟨fun h W => (h W).symm,fun h W => (h W).symm⟩
   obtain ⟨a,b⟩ := unitary_subcategory S
   let : CStarCategory D.C := a

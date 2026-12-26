@@ -43,7 +43,7 @@ theorem IsMinimalExtension.exists_minimalExtension_isEquivalentExtension {B : Ty
   let _ : a.inverse.Braided := CatLib.inverseBraided a
   have : a.functor.Additive := hGt.additive
   have : a.functor.Linear ℂ := hGt.linear
-  exact ⟨⟨D, ι ⋙ a.inverse, h.comp_equivalence a.inverse⟩,
-    (LinearBraidedEquivalence.Over.comp_equivalence ι a.inverse).symm⟩
+  exact ⟨MinimalExtension.ofFunctor (ι ⋙ a.inverse) (h.comp_equivalence a.inverse),
+    (LinearBraidedEquivalence.Over.comp_equivalence (k := ℂ) ι a.inverse).symm⟩
 
 end CatLib.TensorCategory

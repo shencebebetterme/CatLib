@@ -403,13 +403,13 @@ open Fermionic
 variable {B : SuperWitt.Model ℂ}
 
 example (M Z : Extension B) (N : Extension (SuperWitt.sVec ℂ)) :
-    QuantumTopology.RelativeProduct M N Z ↔
+    Fermionic.Extension.RelativeProduct M N Z ↔
       Extension.isingIndex N.cls = Z.cls -ᵥ M.cls :=
   (Extension.glue_eq_iff M N Z).symm.trans (Extension.glue_iff_difference _ _ _)
 
 example (M : Zest.Marked B) (N : Extension (SuperWitt.sVec ℂ))
     (h : Extension.isingIndex N.cls = 2) :
-    QuantumTopology.RelativeProduct M.toExtension N M.step.toExtension :=
+    Fermionic.Extension.RelativeProduct M.toExtension N M.step.toExtension :=
   M.relativeProduct_step N h
 
 example [CStarCategory B.C] [UnitaryMonoidalCategory B.C]

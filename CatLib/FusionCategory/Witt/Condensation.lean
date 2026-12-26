@@ -45,14 +45,18 @@ theorem FusionCenter.reverse_essImage_iff {C : Type*} [Category* C] [MonoidalCat
       exact Iso.ext (w T)
     exact he _ _ fun X => (centralizes_positive_iff _ _).mp (h X).symm
 
+/-- Keep the tensor category and replace the crossing by `c(Y,X)⁻¹`. -/
+abbrev NondegenerateBraidedFusion.reverse {k : Type*} [Field k]
+    (X : NondegenerateBraidedFusion k) : NondegenerateBraidedFusion k := by
+  let nr := nondegenerate_reverse X.nd
+  letI := reverseBraiding X.C
+  exact @NondegenerateBraidedFusion.mk k _ X.C _ (BraidedFusionCategory.ofExisting k X.C) nr
+
 namespace Witt
 variable {k : Type u} [Field k] (X : Model k)
 
-/-- The same tensor category with crossing `cʳᵉᵛ(X,Y) = c(Y,X)⁻¹`. -/
-abbrev Model.reverse : Model k := by
-  let nr := nondegenerate_reverse X.nd
-  letI := reverseBraiding X.C
-  exact ofCategory k X.C nr
+/-- Reverse a Witt generator, keeping it in the same universe. -/
+abbrev Model.reverse : Model k := NondegenerateBraidedFusion.reverse X
 
 variable [IsAlgClosed k] [CharZero k]
 

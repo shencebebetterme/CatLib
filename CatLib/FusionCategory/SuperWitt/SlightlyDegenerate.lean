@@ -24,7 +24,7 @@ the braiding, including its sign, and does not choose a pivotal structure.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.QuantumTopology
+namespace CatLib.SuperCenter
 open CategoryTheory MonoidalCategory CatLib.TensorCategory.VecG groupCohomology
 set_option backward.isDefEq.respectTransparency false
 
@@ -59,7 +59,7 @@ variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
 
 /-- A specified CatLib embedding identifies its domain with the whole
 Müger center, including the zero object and nonsimple sums. -/
-def superCenterEquivalence (s : SuperCenter ℂ C) :
+def equivalence (s : SuperCenter ℂ C) :
     LinearBraidedEquivalence ℂ (SVec ℂ) (CatLib.mugerCenter C).FullSubcategory := by
   let P := CatLib.mugerCenter C
   have h (X) : P (s.F.obj X) :=
@@ -97,6 +97,6 @@ theorem slightlyDegenerate_iff :
       let X : P.FullSubcategory := ⟨W,mugerCenter_iff.mpr h⟩
       exact ⟨F.objPreimage X,⟨P.ι.mapIso (F.objObjPreimageIso X)⟩⟩
   · rintro ⟨s⟩
-    exact ⟨(superCenterEquivalence s).symm.trans E⟩
+    exact ⟨(equivalence s).symm.trans E⟩
 
-end CatLib.QuantumTopology
+end CatLib.SuperCenter

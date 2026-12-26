@@ -27,7 +27,7 @@ variable (B : SuperWitt.Model ℂ) [CStarCategory B.C] [UnitaryMonoidalCategory 
 theorem exists_unitary_extension : ∃ X, UnitaryExtends B X := by
   obtain ⟨D,cat,fus,c,u,i,nd,t⟩ := B.base.exists_unitaryMinimalExtension
   let := UnitaryFusionCategory.ofExisting D
-  exact ⟨⟨D,nd⟩,unitary_iff.mpr ⟨⟨i,t⟩,⟨c,u⟩,Unitary.pseudoUnitary D⟩⟩
+  exact ⟨⟨D,nd⟩,unitary_iff.mpr ⟨⟨i,(B.base.minimal_iff i).mpr t⟩,⟨c,u⟩,Unitary.pseudoUnitary D⟩⟩
 
 /-- The sixteen unitary modular closures exhaust *all* algebraic minimal
 extensions up to braided equivalence preserving the positive twists. -/

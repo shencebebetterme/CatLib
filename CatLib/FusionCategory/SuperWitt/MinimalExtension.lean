@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-11 00:28:35 +08:00
 -/
 module
+public import CatLib.FusionCategory.ModularExtension.Minimality
 
 public import CatLib.FusionCategory.SuperWitt.Hom
 
@@ -21,6 +22,43 @@ braided fusion categories*, §5, and the minimal extension problem in §3.
 
 @[expose] public section
 noncomputable section
+namespace CatLib.SuperCenter
+open CategoryTheory
+variable {k : Type*} [Field k] [CharZero k] {C D : Type*} [Category* C] [Category* D]
+    [MonoidalCategory C] [BraidedCategory C] [MonoidalCategory D] [BraidedCategory D]
+    [Preadditive C] [Linear k C] [Preadditive D] [Linear k D]
+    (s : SuperCenter k C) (i : LinearBraidedEmbedding k C D)
+
+/-- The chosen super center and the whole Müger center have the same image. -/
+theorem map_mugerCenter :
+    (CatLib.mugerCenter C).map i.F = (s.F ⋙ i.F).essImage := by
+  funext W
+  apply propext
+  constructor
+  · rintro ⟨V,h,⟨e⟩⟩
+    obtain ⟨X,⟨t⟩⟩ := (s.transparent _).mpr (mugerCenter_iff.mp h)
+    exact ⟨X,⟨i.F.mapIso t ≪≫ e⟩⟩
+  · rintro ⟨V,e⟩
+    exact ⟨s.F.obj V, mugerCenter_iff.mpr
+      ((s.transparent _).mp (s.F.obj_mem_essImage V)), e⟩
+
+/-- Test minimality by centralizing the specified copy of super vector spaces. -/
+theorem minimal_iff : i.IsMinimal ↔
+    ∀ W, i.F.essImage W ↔ ∀ V, Centralizes (i.F.obj (s.F.obj V)) W := by
+  rw [LinearBraidedEmbedding.IsMinimal, map_mugerCenter s i]
+  exact ⟨fun h W => h ▸ FusionImage.centralizer_essImage (s.F ⋙ i.F) W, fun h =>
+    funext fun W => propext ((FusionImage.centralizer_essImage _ W).trans (h W).symm)⟩
+
+/-- Test the complementary centralizer condition on objects of the source. -/
+theorem centralizerImage
+    (h : CatLib.braidedCentralizer i.F.essImage = (CatLib.mugerCenter C).map i.F) (W : D) :
+    (s.F ⋙ i.F).essImage W ↔ ∀ V, Centralizes (i.F.obj V) W := by
+  rw [← map_mugerCenter, ← h]
+  exact FusionImage.centralizer_essImage i.F W
+
+
+end CatLib.SuperCenter
+
 namespace CatLib.SuperWitt
 open CategoryTheory MonoidalCategory FusionCenter
 attribute [local instance] Abelian.hasFiniteBiproducts centerRigid
@@ -56,8 +94,8 @@ theorem _root_.CatLib.SuperCenter.minimal_iff_fpDim
 
 /-- A nondegenerate extension `i : B ↪ U` is minimal when
 `i(B) = i(sVec)′` in `U`. -/
-def IsMinimalExtension (B : Model k) (U : Witt.Model k) (i : LinearBraidedEmbedding k B.C U.C) : Prop :=
-  ∀ W, i.F.essImage W ↔ ∀ V, Centralizes (i.F.obj (B.base.F.obj V)) W
+abbrev IsMinimalExtension (B : Model k) (U : Witt.Model k) (i : LinearBraidedEmbedding k B.C U.C) : Prop :=
+  i.IsMinimal
 
 variable (i : LinearBraidedEmbedding k B.C U.C)
 
@@ -65,7 +103,7 @@ variable (i : LinearBraidedEmbedding k B.C U.C)
 theorem isMinimalExtension_iff :
     IsMinimalExtension B U i ↔
       2 * fusionGlobalFPDim (C := B.C) k = fusionGlobalFPDim (C := U.C) k :=
-  B.base.minimal_iff_fpDim i U.nd
+  (B.base.minimal_iff i).trans (B.base.minimal_iff_fpDim i U.nd)
 
 /-- The central action on `U` given by the positive section of the embedded `sVec`. -/
 abbrev extensionOver (B : Model k) (U : Witt.Model k) (i : LinearBraidedEmbedding k B.C U.C) :
@@ -83,6 +121,7 @@ theorem extension_decomposition (h : IsMinimalExtension B U i) :
   let := BraidedFusionCategory.ofExisting k (Center U.C)
   let := FiniteAbelianCategory.finite_simples (k := k) (C := Center U.C)
   let := Fintype.ofFinite (SimpleClass (Center U.C))
+  have h := (B.base.minimal_iff i).mp h
   let T := extensionOver B U i
   let S := Complement.sub T.j
   let p := U.centerProduct
