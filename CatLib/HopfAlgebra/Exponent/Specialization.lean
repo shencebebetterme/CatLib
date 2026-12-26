@@ -5,7 +5,7 @@ Created: 2026-12-18 18:18:14 +08:00
 -/
 module
 
-public import CatLib.HopfAlgebra.Exponent.Drinfeld
+public import CatLib.HopfAlgebra.Exponent.Sweedler
 public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 public import Mathlib.RingTheory.Flat.Basic
 
@@ -83,15 +83,18 @@ theorem period_transport {B : Type*} [Ring B] [Bialgebra R B] (f : A ≃ₐc[R] 
   obtain ⟨a,rfl⟩ := (show Function.Surjective f.toBialgHom from f.surjective) x
   rw [ordinary_map, ordinary_map, h]
 
+theorem period_iff_sweedler (k H : Type*) [Field k] [Ring H] [HopfAlgebra k H] (n : ℕ) :
+    Period k H n ↔ sweedlerExponent k H ∣ n := by
+  rw [sweedlerExponent, orderOf_dvd_iff_pow_eq_one, ← WithConv.ofConv_injective.eq_iff]
+  unfold Period ordinary
+  rw [pow_zero]
+
 universe u
 variable (k H : Type u) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
 
 theorem period_iff (h : antipode k (A := H) ^ 2 = 1) (n : ℕ) :
     Period k H n ↔ exponent k H ∣ n := by
   have inv : Function.Involutive (antipode k (A := H)) := fun x => DFunLike.congr_fun h x
-  rw [dvd_iff, ← WithConv.ofConv_injective.eq_iff, power_involutive k H inv]
-  unfold Period ordinary
-  rw [pow_zero]
-  rfl
+  rw [period_iff_sweedler, exponent_eq_sweedler_of_involutive k H inv]
 
 end CatLib.HopfExponent

@@ -8,6 +8,10 @@ module
 public import CatLib.HopfAlgebra.AntipodeComultiplication
 public import CatLib.HopfAlgebra.FiniteDualCoalgebra
 public import CatLib.HopfAlgebra.GroupAlgebraIntegral
+public import CatLib.HopfAlgebra.Exponent.Dimension
+public import CatLib.HopfAlgebra.HigherIndicators.Second
+public import CatLib.HopfAlgebra.PrimeDimensionClassification
+public import CatLib.HopfAlgebra.QuantumDouble.SimpleDimension
 public import CatLib.HopfAlgebra.GrouplikeLines
 public import CatLib.HopfAlgebra.SubalgebraFreeness
 public import CatLib.HopfAlgebra.IntegralPairingNakayama
@@ -63,6 +67,24 @@ twisted double illustrates how an associator modifies coassociativity.
 #check CatLib.HopfModulus.antipode_fourth
 #check CatLib.finite_antipode_order_dvd
 
+-- Classification after splitting and uniqueness, including the antipode.
+#check CatLib.PrimeDimension.kacZhu_baseChange
+#check CatLib.PrimeDimension.cyclic_groupLike
+#check CatLib.PrimeDimension.unique_of_prime
+
+-- The indicator is evaluated on the same normalized integral in every degree.
+#check CatLib.HigherIndicator.indicator_eq
+#check CatLib.HigherIndicator.two_eq_zero_iff
+#check CatLib.HigherIndicator.two_eq_one_iff
+#check CatLib.HigherIndicator.two_trichotomy_and_neg_one
+
+-- The order of the Drinfeld element agrees with the convolution period
+-- when the antipode is involutive.
+#check CatLib.HopfExponent.exponent_eq_sweedler_of_involutive
+#check CatLib.HopfExponent.sweedler_cauchy
+#check CatLib.HopfExponent.sweedler_triangular
+#check CatLib.HopfExponent.cubic_charZero
+
 -- For finite G over any field, `∑ g : G, single g 1` is a two-sided integral in `k[G]`.
 #check CatLib.groupAlgebra_sum_mem_integrals
 
@@ -101,6 +123,13 @@ twisted double illustrates how an associator modifies coassociativity.
 #check CatLib.QuasitriangularStructure.ofCocommutative_isTriangular
 
 -- A ribbon element has `Δ(v) = (v ⊗ v) * (R₂₁ * R)⁻¹`. If `R₂₁ = R⁻¹`, take `v = 1`.
+#check CatLib.QuasitriangularStructure.universalRMatrix
+#check CatLib.QuasitriangularStructure.triangular_iff
+#check CatLib.QuasitriangularStructure.isFactorizable_iff
+#check CatLib.QuasitriangularStructure.simple_finrank_dvd
+#check CatLib.QuasitriangularStructure.sq_simple_finrank_dvd
+#check CatLib.QuantumDouble.simple_finrank_dvd
+#check CatLib.QuantumDouble.simple_presented_finrank_dvd
 #check CatLib.QuasitriangularStructure.RibbonElement
 #check CatLib.QuasitriangularStructure.ribbonOne
 

@@ -11,6 +11,7 @@ import CatLib.HopfAlgebra.Exponent.FiniteOrder
 import CatLib.HopfAlgebra.Exponent.Triangular
 import CatLib.HopfAlgebra.Exponent.SkewPrimitive
 import CatLib.HopfAlgebra.QuantumDouble.Twist
+import CatLib.HopfAlgebra.QuantumDouble.SimpleDimension
 import CatLib.HopfAlgebra.Exponent.Cauchy
 import CatLib.HopfAlgebra.Exponent.AntipodeSquare
 import CatLib.HopfAlgebra.Exponent.Involutivity
@@ -230,3 +231,28 @@ open CatLib
 #print axioms HopfExponent.cosemisimple_base
 #print axioms HopfExponent.braidedCubic_iff
 #print axioms HopfExponent.braidedCubic_charZero
+
+-- The transpose convention for factorizability and the stronger dimension bound.
+example {k H V : Type*} [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
+    [IsAlgClosed k] [CharZero k] [IsSemisimpleRing H] (q : QuasitriangularStructure k H)
+    (h : q.IsFactorizable) [AddCommGroup V] [Module k V] [Module H V]
+    [IsScalarTower k H V] [IsSimpleModule H V] :
+    Module.finrank k V ^ 2 ∣ Module.finrank k H :=
+  q.sq_simple_finrank_dvd V h
+
+example (k H : Type*) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
+    [CharZero k] [IsSemisimpleRing H] :
+    HopfExponent.sweedlerExponent k H ∣ Module.finrank k H ^ 3 :=
+  (HopfExponent.period_iff_sweedler k H _).mp (HopfExponent.cubic_charZero k H)
+
+#print axioms QuasitriangularStructure.ofUniversalRMatrix_universalRMatrix
+#print axioms QuasitriangularStructure.isFactorizable_iff
+#print axioms QuasitriangularStructure.simple_finrank_dvd
+#print axioms QuasitriangularStructure.sq_simple_finrank_dvd
+#print axioms QuantumDouble.factorizable
+#print axioms QuantumDouble.simple_finrank_dvd
+#print axioms QuantumDouble.simple_presented_finrank_dvd
+#print axioms HopfExponent.exponent_eq_sweedler
+#print axioms HopfExponent.sweedler_cauchy
+#print axioms HopfExponent.sweedler_triangular
+#print axioms HopfExponent.power_cube

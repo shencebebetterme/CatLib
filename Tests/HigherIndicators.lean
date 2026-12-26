@@ -6,6 +6,7 @@ Created: 2026-12-18 19:42:30 +08:00
 module
 
 import CatLib.HopfAlgebra.HigherIndicators.Returns
+import CatLib.HopfAlgebra.HigherIndicators.Second
 import CatLib.HopfAlgebra.HigherIndicators.RationalCenter
 import CatLib.HopfAlgebra.HigherIndicators.InducedCharacter
 import CatLib.HopfAlgebra.HigherIndicators.Winding
@@ -236,3 +237,17 @@ open CatLib CatLib.HigherIndicator
 #print axioms HopfImage.innerFaithful_iff_short
 #print axioms HopfImage.innerFaithful_iff_irreducible
 #print axioms HopfImage.order_le_simples
+
+-- The field, Hopf algebra and simple module may live in different universes.
+example (H V : Type*) [Ring H] [HopfAlgebra ℂ H] [FiniteDimensional ℂ H]
+    [IsSemisimpleRing H] [AddCommGroup V] [Module ℂ V] [Module H V]
+    [IsScalarTower ℂ H V] [IsSimpleModule H V] :
+    indicator ℂ (Algebra.lsmul ℂ ℂ V : H →ₐ[ℂ] Module.End ℂ V) 2 = 0 ↔
+      ¬ ∃ e : V ≃ₗ[ℂ] Module.Dual ℂ V,
+        ∀ (a : H) (v w : V), e (a • v) w = e v (HopfAlgebra.antipode ℂ a • w) :=
+  two_eq_zero_iff H V
+
+#print axioms indicator_eq
+#print axioms two_eq_zero_iff
+#print axioms two_eq_one_iff
+#print axioms two_trichotomy_and_neg_one

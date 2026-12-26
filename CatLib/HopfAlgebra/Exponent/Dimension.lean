@@ -20,18 +20,20 @@ set_option backward.isDefEq.respectTransparency false
 
 open IntegralPairing Module
 set_option maxHeartbeats 850000
+/-- Scalar descent of the convolution period does not require an
+identification of the universes of the algebra and its field. -/
+theorem cubic_charZero (k H : Type*) [Field k] [Ring H] [HopfAlgebra k H]
+    [FiniteDimensional k H] [IsSemisimpleRing H] [CharZero k] :
+    Period k H (finrank k H ^ 3) := by
+  let K := AlgebraicClosure k
+  have : IsSemisimpleRing (K ⊗[k] H) := isSemisimpleRing_baseChange k K H
+  apply period_descend k H K
+  rw [period_iff_sweedler, ← Module.finrank_baseChange (R := K)]
+  exact sweedler_cubic K _
+
 universe u
 variable (k H : Type u) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
     [IsSemisimpleRing H]
-
-/-- Scalar descent in characteristic zero. -/
-theorem cubic_charZero [CharZero k] : Period k H (finrank k H ^ 3) := by
-  let K := AlgebraicClosure k
-  have : IsSemisimpleRing (K ⊗[k] H) := isSemisimpleRing_baseChange k K H
-  have inv := antipode_sq_eq_one K (K ⊗[k] H)
-  apply period_descend k H K
-  rw [period_iff _ _ inv, ← Module.finrank_baseChange (R := K)]
-  exact cubic_split K _ inv
 
 /-- A free bialgebra lift suffices for the exponent bound on a special fiber. -/
 theorem cubic_lift (R A : Type u) [CommRing R] [IsDomain R] [CharZero R] [Algebra R k]

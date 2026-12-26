@@ -5,6 +5,7 @@ Created: 2026-12-18 18:54:43 +08:00
 -/
 module
 
+public import CatLib.HopfAlgebra.HigherIndicators.Definition
 public import CatLib.HopfAlgebra.RegularCharacter
 public import CatLib.HopfAlgebra.LarsonRadfordInvolutive
 public import CatLib.HopfAlgebra.QuantumDouble.IntegralRotation
@@ -63,20 +64,7 @@ theorem dim_ne_zero : ((N) : k) ≠ 0 := by
     (by simpa using congrArg (ε) e)⟩
   exact Nat.cast_ne_zero.mpr finrank_pos.ne'
 
-def integral : H := (exists_normalized_leftIntegral_of_isSemisimpleRing (ε)).choose
-
 local notation "I₀" => integral k H
-
-section
-omit [FiniteDimensional k H] [CharZero k]
-
-theorem integral_mem : (I₀) ∈ leftIntegrals (ε) :=
-  (exists_normalized_leftIntegral_of_isSemisimpleRing (ε)).choose_spec.1
-
-theorem integral_norm : (ε) (I₀) = 1 :=
-  (exists_normalized_leftIntegral_of_isSemisimpleRing (ε)).choose_spec.2
-
-end
 
 omit [FiniteDimensional k H] [CharZero k] in
 theorem integral_mul (a : H) : (I₀) * a = (ε) a • (I₀) :=

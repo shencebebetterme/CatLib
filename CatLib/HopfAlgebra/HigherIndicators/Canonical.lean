@@ -109,10 +109,6 @@ theorem regular_exponent :
 
 variable [FiniteDimensional k V]
 
-def character : D := toConv (LinearMap.trace k V ∘ₗ π.toLinearMap)
-
-def indicator (n : ℕ) : k := (character k π).ofConv ((P) n (I₀))
-
 theorem trace_pair (z : H ⊗[k] D) :
     LinearMap.trace k _ (pair π (L) z) = ((N) : k) * (character k π).ofConv (eval k H (I₀) z) := by
   induction z with

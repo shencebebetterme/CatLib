@@ -22,3 +22,13 @@ example (k H : Type*) [Field k] [CharZero k] [Ring H] [HopfAlgebra k H]
 #print axioms CatLib.PrimeDimension.trace_ne_zero_of_involution
 #print axioms CatLib.PrimeDimension.kacZhu
 #print axioms CatLib.PrimeDimension.kacZhu_baseChange
+
+-- The rank equality alone supplies finite-dimensionality.
+example (k H : Type*) [Field k] [CharZero k] [IsAlgClosed k]
+    [Ring H] [HopfAlgebra k H] (hp : (finrank k H).Prime) :
+    Nat.card (GroupLike k H) = finrank k H :=
+  (cyclic_groupLike k H hp).2
+
+#print axioms unique_of_prime
+#print axioms cyclic_groupLike
+#print axioms exists_cyclic_equiv

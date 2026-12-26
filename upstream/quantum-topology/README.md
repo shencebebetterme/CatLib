@@ -114,5 +114,21 @@ of the superspaces of nondegenerate categories and Witt contexts.
   CatLib identifies the character with its own integral character and allows the
   algebra and field to live in independent universes.
 
+## Semisimple Hopf algebras and R-matrices
+
+* R624–627 and R988–989 give the [second indicator](../../CatLib/HopfAlgebra/HigherIndicators/Second.lean),
+  Cauchy's theorem and [Sweedler periods](../../CatLib/HopfAlgebra/Exponent/Sweedler.lean).
+  Uniqueness identifies the two normalized integrals. Involutivity identifies the
+  convolution order with the order of the Drinfeld element. The characteristic-zero
+  cubic period now descends without requiring equal universes.
+* R629–630 give [simple dimension divisibility](../../CatLib/HopfAlgebra/Quantum/SimpleDimension.lean).
+  The [R-matrix comparison](../../CatLib/QuantumTopology/RMatrix.lean) rebrackets the
+  two hexagons, and the two contractions of the monodromy are transposes.
+  [Both CatLib doubles](../../CatLib/HopfAlgebra/QuantumDouble/SimpleDimension.lean)
+  inherit the bound by the dimension of the original Hopf algebra.
+* R798–800 use the group-like generator argument for
+  [prime dimension](../../CatLib/HopfAlgebra/PrimeDimensionClassification.lean).
+  Scalar descent still works over arbitrary characteristic-zero fields.
+
 Files named `Additional.lean` extend the corresponding upstream module with
 selected declarations that were not needed in an earlier group of proofs.
