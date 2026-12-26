@@ -26,3 +26,17 @@ example (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]
 #print axioms CatLib.InternalHochschild.tensorBoundary_threeWord
 #print axioms multifusion_subsingleton_H3
 #print axioms FormalAssociator.multifusion_rigidity
+
+example (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]
+    (C : Type (u+1)) [Category.{u} C] [CatLib.MultifusionCategory k C] (x : FormalMonoidal C) :
+    Nonempty (x.Gauge (FormalMonoidal.trivial C)) :=
+  FormalMonoidal.multifusion_rigidity k C x
+
+example {C : Type*} [Category* C] [MonoidalCategory C] [Preadditive C]
+    [MonoidalPreadditive C] (x : FormalAssociator C) :
+    x.withUnit.toFormalAssociator = x := rfl
+
+#print axioms FormalAssociator.withUnit
+#print axioms FormalMonoidal.existsUnique_unit
+#print axioms FormalMonoidal.gauge_iff
+#print axioms FormalMonoidal.multifusion_rigidity

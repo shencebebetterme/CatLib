@@ -9,7 +9,7 @@ public import CatLib.FusionCategory.Deformation.MultifusionPrimitives
 public import CatLib.FusionCategory.Deformation.MultifusionSecondDifferential
 public import CatLib.FusionCategory.Deformation.MultifusionThirdDifferential
 public import CatLib.FusionCategory.Deformation.InfinitesimalAssociator
-public import CatLib.FusionCategory.Deformation.FormalAssociator
+public import CatLib.FusionCategory.Deformation.FormalGaugeUnit
 
 /-! # Formal rigidity of the associator of a multifusion category -/
 
@@ -64,11 +64,17 @@ theorem AssociatorDeformation.multifusion_rigidity (x y : AssociatorDeformation 
   let := multifusion_subsingleton_H3 k C
   exact AssociatorDeformation.rigidity_of_subsingleton_H3 k x y
 
-/-- The deformation assertion of EGNO 9.1.4. A single formal gauge trivializes
-any power-series deformation of the associator of a multifusion category. -/
-theorem FormalAssociator.multifusion_rigidity (x : FormalAssociator C) :
-    Nonempty (FormalAssociator.Gauge x (FormalAssociator.trivial C)) := by
+/-- Simultaneous rigidity of the associator and both unitors (EGNO
+9.1.4). The formal tensorator and unit comparison reduce to identities. -/
+theorem FormalMonoidal.multifusion_rigidity (x : FormalMonoidal C) :
+    Nonempty (x.Gauge (FormalMonoidal.trivial C)) := by
   let := multifusion_subsingleton_H3 k C
-  exact FormalAssociator.rigidity_of_subsingleton_H3 k x
+  exact FormalMonoidal.rigidity_of_subsingleton_H3 k x
+
+/-- The pentagon alone suffices. Complete the associator by cancellation
+and forget the unit component of the resulting formal gauge. -/
+theorem FormalAssociator.multifusion_rigidity (x : FormalAssociator C) :
+    Nonempty (FormalAssociator.Gauge x (FormalAssociator.trivial C)) :=
+  FormalMonoidal.gauge_iff.mp (FormalMonoidal.multifusion_rigidity k C x.withUnit)
 
 end CatLib.DavydovYetter
