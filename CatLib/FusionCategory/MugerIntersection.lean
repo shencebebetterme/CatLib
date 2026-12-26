@@ -6,6 +6,7 @@ Created: 2026-12-11 14:11:38 +08:00
 module
 
 public import CatLib.FusionCategory.MugerDoubleCentralizer
+import CatLib.QuantumTopology.Muger
 public import CatLib.FusionCategory.Dimension.MugerDecomposition
 public import CatLib.TensorCategory.Crossed.NeutralCenter
 
@@ -58,8 +59,7 @@ theorem doubleCentralizer_of_contains_center (h : (⊤ : Sub).centralizer ≤ S)
 /-- EGNO 8.21.4(ii). If `S` is nondegenerate, its centralizer has the same
 transparent objects as the ambient category. -/
 theorem nondegenerate_centralizer_iff (nd : IsMugerNondegenerate S.Category) :
-    IsMugerNondegenerate S.centralizer.Category ↔ IsMugerNondegenerate C := by
-  rw [S.centralizer.nondegenerate_iff_inf_centralizer, isMugerNondegenerate_iff_centralizer_top k,
-    ← centralizer_sup, S.sup_centralizer_of_nondegenerate nd]
+    IsMugerNondegenerate S.centralizer.Category ↔ IsMugerNondegenerate C :=
+  (QuantumTopology.mugerFactorization S nd).2.symm
 
 end CatLib.ClosedSimpleClasses

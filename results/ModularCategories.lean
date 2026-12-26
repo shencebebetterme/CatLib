@@ -9,7 +9,9 @@ public import CatLib.FusionCategory.Dimension.CentralizerFormula
 public import CatLib.FusionCategory.MugerDecomposition
 public import CatLib.FusionCategory.Center.IntrinsicDimension
 public import CatLib.Modular.MugerCriterion
-public import CatLib.FusionCategory.Center.DeligneFactorization
+public import CatLib.FusionCategory.Center.FactorizableCriterion
+public import CatLib.FusionCategory.Center.NonzeroDimension
+public import CatLib.FusionCategory.MugerModular
 public import CatLib.FusionCategory.Center.SphericalModularity
 
 /-! # Braided fusion categories, modularity and Drinfeld centers
@@ -81,3 +83,19 @@ center of C.
 #check CatLib.fusionCategory_center_of_intrinsicDim_ne_zero
 #check CatLib.FusionCategory.intrinsicDim_center_of_isFusion
 #check CatLib.FusionCategory.intrinsicDim_center_of_ne_zero
+
+-- The intrinsic dimension computes both Gauss sums. The comparison with
+-- duality in the second input uses Hom(Y',Y) and right adjoint mates.
+#check CatLib.FusionCenter.sphericalCenterRibbon_gaussSums_intrinsic
+#check CatLib.FusionCenter.quantumDouble
+#check CatLib.FusionCenter.pairFunctor_homEquiv
+#check CatLib.FusionCenter.pairFunctor_dual_homEquiv
+#check CatLib.FusionCenter.isFactorizable_iff_muger
+#check CatLib.FusionCenter.isEquivalence_pairLift_of_modular
+
+-- For a premodular category a modular subcategory suffices for the
+-- decomposition. If the ambient category is modular so is its centralizer.
+#check CatLib.ClosedSimpleClasses.isEquivalence_multiplicationLift_of_modular
+#check CatLib.ClosedSimpleClasses.modular_centralizer
+#check CatLib.ClosedSimpleClasses.multiplication_homEquiv
+#check CatLib.ClosedSimpleClasses.multiplicationEquivOfNonzero

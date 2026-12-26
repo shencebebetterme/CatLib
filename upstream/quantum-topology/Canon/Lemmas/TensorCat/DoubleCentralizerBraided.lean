@@ -7,6 +7,7 @@ module
 The double centralizer theorem for braided fusion categories, without a ribbon structure.
 -/
 public import Canon.Lemmas.DeligneProduct.Generation
+public import Canon.TensorCat.GlobalDim.Proofs
 public import Canon.Lemmas.Pivotal.NormalizedOrthogonality
 public import Canon.Lemmas.SquaredNorm.Fusion
 public import Canon.Lemmas.TensorCat.CentralizerModular
@@ -89,10 +90,12 @@ theorem SimpleClass.eq_of_forall_centralize_of_hasTrivialMugerCenter
   rw [← Category.comp_id (e.hom ≫ b.π j), ← e1.inv_hom_id, ← Category.assoc,
     SimpleClass.homOrthogonal_out.eq_zero hne ((e.hom ≫ b.π j) ≫ e1.inv), Limits.zero_comp]
 
+omit [CharZero k] in
 open Classical in
-/-- In a braided fusion category over an algebraically closed field of characteristic zero, the
-matrix `S̃` is non-degenerate exactly when the Müger centre is trivial. -/
-theorem isNondegenerate_iff_hasTrivialMugerCenter :
+/-- Nonvanishing of the intrinsic dimension suffices for the normalized
+loop criterion in any characteristic. -/
+theorem isNondegenerate_iff_hasTrivialMugerCenter_of_ne_zero [RightRigidCategory C]
+    (hnz : globalDim k C ≠ 0) :
     IsNondegenerate k C ↔ HasTrivialMugerCenter C := by
   have := IsMultitensor.monoidalPreadditiveB (k := k) (C := C)
   have := IsMultitensor.monoidalLinear (k := k) (C := C)
@@ -102,7 +105,7 @@ theorem isNondegenerate_iff_hasTrivialMugerCenter :
   obtain ⟨ab, rfl⟩ := IsLocallyFinite.abelian (k := k) (C := C)
   let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
   have hsimple1 : Simple (𝟙_ C) := simple_unit_of_isSemisimple k
-  let r : RigidCategory C := IsMultitensor.rigidCategory k C
+  let r : RigidCategory C := BraidedCategory.rigidCategoryOfRightRigidCategory
   let X' : SimpleClass C → C := fun a => (a.out)ᘁ
   let _ : ∀ a : SimpleClass C, ExactPairing (X' a) a.out := fun a =>
     Pivotal.twistedSwap a.out (a.out)ᘁ (Iso.refl _)
@@ -155,8 +158,11 @@ theorem isNondegenerate_iff_hasTrivialMugerCenter :
     have hcen : ∀ w : SimpleClass C, (∀ u : SimpleClass C,
         Pivotal.monodromy w.out u.out = 𝟙 (w.out ⊗ u.out)) → w = SimpleClass.mk (𝟙_ C) :=
       fun w hw => SimpleClass.eq_of_forall_centralize_of_hasTrivialMugerCenter k h e1 hw
-    have hD := sum_leftDim_mul_rightDim_ne_zero k X' dL dR hdL hdR Finset.univ
-      ⟨SimpleClass.mk (𝟙_ C), Finset.mem_univ _⟩
+    have hD : ∑ a, dL a * dR a ≠ 0 := by
+      rw [globalDim_eq_finsum, finsum_eq_sum_of_fintype] at hnz
+      refine ne_of_eq_of_ne ?_ hnz
+      exact Finset.sum_congr rfl fun a _ =>
+        (squaredNorm_eq_mul_of_exactPairing k a.out (X' a) (hdL a) (hdR a)).symm
     have hrow := Pivotal.sum_normalized_mul_dual_column (fun a : SimpleClass C => a.out) X'
       SimpleClass.homOrthogonal_out hs SimpleClass.id_out_ne_zero
       (fun Z => nonempty_decomposition_out k Z) _ e1 dual hdual m hm dL dR hdL hdR hcen hD
@@ -171,6 +177,14 @@ theorem isNondegenerate_iff_hasTrivialMugerCenter :
         _ = _ := by
             rw [hrow i j, Matrix.one_apply, mul_ite, mul_zero, inv_mul_cancel₀ hD]
     exact (Matrix.isUnit_iff_isUnit_det _).mp (IsUnit.of_mul_eq_one_right _ hBM)
+
+open Classical in
+/-- In a braided fusion category over an algebraically closed field of characteristic zero, the
+matrix `S̃` is non-degenerate exactly when the Müger centre is trivial. -/
+theorem isNondegenerate_iff_hasTrivialMugerCenter :
+    IsNondegenerate k C ↔ HasTrivialMugerCenter C := by
+  let r : RigidCategory C := IsMultitensor.rigidCategory k C
+  exact isNondegenerate_iff_hasTrivialMugerCenter_of_ne_zero k (globalDim_ne_zero_proved k C)
 
 open Classical in
 include k in

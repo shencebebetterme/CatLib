@@ -5,7 +5,7 @@ Created: 2026-12-12 02:04:43 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Center.DeligneFactorization
+public import CatLib.FusionCategory.Center.PairFunctor
 public import CatLib.TensorCategory.DeligneTensorLift
 
 /-! # The two canonical central embeddings and their Deligne extension

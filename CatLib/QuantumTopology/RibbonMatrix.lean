@@ -8,6 +8,7 @@ module
 public import CatLib.QuantumTopology.Fusion
 public import CatLib.Modular.HopfLinkCharacters
 public import CatLib.TensorCategory.Ribbon.MonodromyTrace
+public import Canon.Lemmas.TensorCat.TwistScalar
 public import Canon.TensorCat.ModularTensorCategory
 public import Canon.Lemmas.TensorCat.ModularRelations
 
@@ -51,6 +52,12 @@ theorem dimension (i : SimpleClass C) :
   have h := r.trace_conjugate (labelIso C i) (𝟙 _)
   rw [Category.id_comp, Iso.inv_hom_id] at h
   exact congrArg (TensorCategory.unitEndEquiv C k).symm h.symm
+
+theorem twist [IsAlgClosed k] (i : SimpleClass C) :
+    TensorCat.twistScalar k r.θ (labels C i).out = twistScalar k r i := by
+  rw [TensorCat.twistScalar_eq_of_iso k r.θ (labelIso C i), TensorCat.twistScalar,
+    ← twistScalar_smul_id k r i]
+  exact TensorCat.endScalar_smul_id k (id_nonzero i.rep) _
 
 theorem entry (i j : SimpleClass C) :
     TensorCat.sMatrix k r.θ (labels C i) (labels C j) = r.sMatrix k i j := by

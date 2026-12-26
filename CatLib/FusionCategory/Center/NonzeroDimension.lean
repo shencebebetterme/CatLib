@@ -12,12 +12,14 @@ public import CatLib.FusionCategory.Center.MugerNondegenerate
 public import CatLib.Modular.NondegenerateSMatrix
 public import CatLib.Modular.AlgebraicGaussSums
 public import CatLib.TensorCategory.Ribbon.Spherical
+import CatLib.QuantumTopology.CenterRibbon
 
 /-! # Müger's quantum double theorem in arbitrary characteristic
 
 A nonzero intrinsic dimension gives semisimplicity of the center and,
-by the square formula, of its center. The modular Gauss sum product and
-the first inverse twist moment determine both signs over the ground field.
+by the square formula, of its center. Transport the twist in the quantum
+double theorem to the canonical center ribbon and reindex both Gauss sums.
+The first inverse twist moment also computes the negative sum independently.
 -/
 
 @[expose] public section
@@ -53,9 +55,9 @@ theorem sphericalCenterRibbon_modular (h : p.IsSpherical) :
     (sphericalCenterRibbon k p h).IsModular k := by
   let := FusionCategory.ofExisting k (Center C)
   let := BraidedFusionCategory.ofExisting k (Center C)
-  rw [RibbonStructure.isModular_iff_intrinsicDim_and_muger, FusionCategory.intrinsicDim_center_of_isFusion,
-    FusionCategory.intrinsicDim_eq k C (fun i => p.iso.app i.rep)]
-  exact ⟨pow_ne_zero _ nz, isMugerNondegenerate_center_of_fusion k⟩
+  apply (QuantumTopology.modularCriterion k _).mp
+  rw [← FusionCategory.intrinsicDim_eq k C (fun i => p.iso.app i.rep)] at nz
+  exact (QuantumTopology.centerModularGaussSums k p h nz).1
 
 local instance centerFusionForSums : FusionCategory k (Center C) := FusionCategory.ofExisting k _
 
@@ -81,19 +83,28 @@ theorem sphericalCenterRibbon_negative :
     centerDimension_eq_pivotalDimension_over k p _ (centerBraidingTwist_induced p),pow_two,mul_comm]
   rfl
 
+omit [Fintype (SimpleClass C)] in
+/-- Both signs in R562, expressed intrinsically and independently of any
+enumeration of the original category. -/
+theorem sphericalCenterRibbon_gaussSums_intrinsic (h : FusionCategory.intrinsicDim k C ≠ 0) :
+    let r := sphericalCenterRibbon k p hs
+    positiveGaussSum k r = FusionCategory.intrinsicDim k C ∧
+      negativeGaussSum k r = FusionCategory.intrinsicDim k C := by
+  let := BraidedFusionCategory.ofExisting k (Center C)
+  have s := (QuantumTopology.centerModularGaussSums k p hs h).2
+  exact ⟨(QuantumTopology.gaussSum_one k _).symm.trans s.1,
+    (QuantumTopology.gaussSum_neg_one k _).symm.trans s.2⟩
+
 include nz in
+omit [Fintype (SimpleClass C)] in
 /-- Both Gauss sums of the spherical center over any algebraically closed
 field in which the global dimension is nonzero. -/
 theorem sphericalCenterRibbon_gaussSums :
     let r := sphericalCenterRibbon k p hs
     let d := categoricalDimOfIso k (fun i : SimpleClass C => p.iso.app i.rep)
     positiveGaussSum k r = d ∧ negativeGaussSum k r = d := by
-  let := FusionCategory.ofExisting k (Center C)
-  have neg := sphericalCenterRibbon_negative k p hs
-  refine ⟨mul_right_cancel₀ nz ?_,neg⟩
-  have prod := positive_mul_negativeGaussSum k _ (sphericalCenterRibbon_modular k p nz hs)
-  rw [neg,sphericalCenterRibbon_dimension k p hs,pow_two] at prod
-  exact prod
+  rw [← FusionCategory.intrinsicDim_eq k C (fun i => p.iso.app i.rep)] at nz ⊢
+  exact sphericalCenterRibbon_gaussSums_intrinsic k p hs nz
 
 end
 
@@ -120,7 +131,6 @@ theorem quantumDouble :
       positiveGaussSum k r = d ∧ negativeGaussSum k r = d := by
   let := fusion_of_dimension_ne_zero k _ nz
   let := FusionCategory.ofExisting k (Center C)
-  let := SimpleClass.fintype k C
   let := SimpleClass.fintype k (Center C)
   exact ⟨sphericalCenterRibbon_dimension k p hs, sphericalCenterRibbon_gaussSums k p hs nz⟩
 

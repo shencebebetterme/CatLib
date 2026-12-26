@@ -6,6 +6,9 @@ Created: 2026-12-09 19:18:48 +08:00
 module
 
 public import CatLib.FusionCategory.MugerGeneration
+public import CatLib.FusionCategory.Dimension.IntrinsicNonzero
+public import CatLib.FusionCategory.ClosedSimpleRibbon
+import CatLib.QuantumTopology.Muger
 public import CatLib.FusionCategory.Center.NondegenerateFusion
 public import CatLib.FusionCategory.SubcategoryProduct
 public import CatLib.CategoryTheory.Semisimple.DeligneEquivalence
@@ -100,11 +103,42 @@ def multiplicationEquivOfCenter : SimpleClass S.Category × SimpleClass S.centra
 
 end
 
+section
+attribute [local instance] fusionCategory
+open scoped TensorProduct
+
+include nd in
+/-- R160 on all Hom spaces, even in positive characteristic if the
+nondegenerate subcategory has nonzero intrinsic dimension. -/
+theorem multiplication_homEquiv (nz : FusionCategory.intrinsicDim k S.Category ≠ 0)
+    (X X' : S.Category) (Y Y' : S.centralizer.Category) :
+    ∃ e : ((X ⟶ X') ⊗[k] (Y ⟶ Y')) ≃ₗ[k] (X.obj ⊗ Y.obj ⟶ X'.obj ⊗ Y'.obj),
+      ∀ (f : X ⟶ X') (g : Y ⟶ Y'), e (f ⊗ₜ[k] g) = f.hom ⊗ₘ g.hom :=
+  (QuantumTopology.mugerProductOfNonzero S nz nd).exists_homEquiv X X' Y Y'
+
+theorem multiplicationLabel_bijective_of_nonzero (nz : FusionCategory.intrinsicDim k S.Category ≠ 0) :
+    Function.Bijective (S.multiplicationLabel nd) := by
+  obtain ⟨_, _, e, rep⟩ := QuantumTopology.splitDeligne
+    (QuantumTopology.mugerProductOfNonzero S nz nd)
+    (split_of_isAlgClosed _ k) (split_of_isAlgClosed _ k)
+    (IsMultifusionCategory.semisimple (k := k)) (IsMultifusionCategory.semisimple (k := k))
+  have eq : S.multiplicationLabel nd = e := by
+    funext ⟨a,b⟩
+    let : Simple (S.multiplication.obj (a.rep, b.rep)) := S.simple_multiplication nd a b
+    exact (SimpleClass.of_eq_iff.mpr (rep a b)).trans (SimpleClass.of_rep _)
+  exact eq.symm ▸ e.bijective
+
+/-- Factorization on the actual simple labels in arbitrary characteristic.
+The class map is the same one used for the center-based construction. -/
+def multiplicationEquivOfNonzero (nz : FusionCategory.intrinsicDim k S.Category ≠ 0) :
+    SimpleClass S.Category × SimpleClass S.centralizer.Category ≃ SimpleClass C :=
+  Equiv.ofBijective _ (S.multiplicationLabel_bijective_of_nonzero nd nz)
+
 /-- Every ambient simple is uniquely the product of one simple from each factor. -/
-def multiplicationEquiv [CharZero k] : SimpleClass S.Category × SimpleClass S.centralizer.Category ≃ SimpleClass C := by
-  let := S.fusionCategory
-  let := fusionCategory_center k S.Category
-  exact S.multiplicationEquivOfCenter nd
+def multiplicationEquiv [CharZero k] : SimpleClass S.Category × SimpleClass S.centralizer.Category ≃ SimpleClass C :=
+  S.multiplicationEquivOfNonzero nd (FusionCategory.intrinsicDim_ne_zero k S.Category)
+
+end
 
 end CatLib.ClosedSimpleClasses
 
@@ -115,16 +149,17 @@ universe u
 variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [CategoryTheory.Category.{u} C] [BraidedFusionCategory k C]
   [Fintype (SimpleClass C)] (S : ClosedSimpleClasses k C)
 
+theorem multiplication_braided (X Y : S.Category × S.centralizer.Category) :
+    Functor.LaxMonoidal.μ S.multiplication X Y ≫ S.multiplication.map (β_ X Y).hom =
+      (β_ (S.multiplication.obj X) (S.multiplication.obj Y)).hom ≫
+        Functor.LaxMonoidal.μ S.multiplication Y X :=
+  QuantumTopology.productBraided S.property S.centralizer.property (QuantumTopology.centralizer_eq S)
+    X.1 Y.1 X.2 Y.2
+
 /-- Tensor multiplication is braided for the componentwise braiding on the two factors. -/
 @[instance_reducible] def multiplicationBraided : S.multiplication.Braided where
   toMonoidal := inferInstance
-  braided X Y := by
-    have h := (congrFun (centralizerClasses_property k S.property) Y.2.obj).mp Y.2.property X.1.obj X.1.property
-    have eq := tensorμ_braiding_of_centralizes X.1.obj X.2.obj Y.1.obj Y.2.obj ((centralizes_iff_braiding ..).mp h)
-    change (tensorμ _ _ _ _ ≫ (𝟙 _ ⊗ₘ 𝟙 _)) ≫ ((β_ _ _).hom ⊗ₘ (β_ _ _).hom) =
-      (β_ _ _).hom ≫ tensorμ _ _ _ _ ≫ (𝟙 _ ⊗ₘ 𝟙 _)
-    simp only [id_tensorHom_id, Category.comp_id]
-    exact eq
+  braided := S.multiplication_braided
 
 /-- Tensor multiplication restricted to the two full fusion subcategories is separately
 linear and right exact. -/
@@ -166,6 +201,16 @@ def multiplicationEquivOver (nd : IsMugerNondegenerate S.Category) :
 variable (nd : IsMugerNondegenerate S.Category)
   {Q : Type (u+1)} [CategoryTheory.Category.{u} Q] [Abelian Q] [Linear k Q]
   (T : DeligneTensorProduct.{u,u+1} k S.Category S.centralizer.Category Q)
+
+/-- R508 applies already to a premodular ambient category if the given
+subcategory is modular. The functor is the specified Deligne lift. -/
+theorem isEquivalence_multiplicationLift_of_modular (r : RibbonStructure C)
+    (h : (S.restrictRibbon r).IsModular k) : (T.lift S.multiplicationBilinear).obj.IsEquivalence :=
+  QuantumTopology.deligneLift T S.multiplicationBilinear
+    (DeligneTensorProduct.labelEquiv k S.Category) (DeligneTensorProduct.labelEquiv k S.centralizer.Category)
+    (split_of_isAlgClosed _ k) (split_of_isAlgClosed _ k)
+    (IsMultifusionCategory.semisimple (k := k)) (IsMultifusionCategory.semisimple (k := k))
+    (QuantumTopology.premodularFactorization S r h)
 
 include nd in
 /-- The functor on the Deligne product induced by tensor multiplication is an equivalence. -/

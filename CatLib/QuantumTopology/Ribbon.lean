@@ -7,7 +7,6 @@ module
 
 public import CatLib.QuantumTopology.RibbonMatrix
 public import CatLib.Modular.DataEquiv
-public import Canon.Lemmas.TensorCat.TwistScalar
 public import Canon.TensorCat.GaussSum
 public import Canon.TensorCat.SameModularData
 public import CatLib.QuantumTopology.Braided
@@ -24,18 +23,6 @@ noncomputable section
 namespace CatLib.QuantumTopology
 open CategoryTheory Limits MonoidalCategory FusionCenter BraidedFusionTrace
 open scoped Classical
-
-section Data
-variable (k : Type*) [Field k] {C : Type*} [Category* C] [BraidedFusionCategory k C]
-  (r : RibbonStructure C)
-
-theorem twist [IsAlgClosed k] (i : SimpleClass C) :
-    TensorCat.twistScalar k r.θ (labels C i).out = twistScalar k r i := by
-  rw [TensorCat.twistScalar_eq_of_iso k r.θ (labelIso C i), TensorCat.twistScalar,
-    ← twistScalar_smul_id k r i]
-  exact TensorCat.endScalar_smul_id k (id_nonzero i.rep) _
-
-end Data
 
 variable {C D : Type*} [Category* C] [Category* D] [BraidedFusionCategory ℂ C]
   [BraidedFusionCategory ℂ D] {r : RibbonStructure C} {s : RibbonStructure D}

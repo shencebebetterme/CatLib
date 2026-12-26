@@ -5,10 +5,9 @@ Created: 2026-12-09 18:40:14 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Semisimple.DeligneEquivalence
-public import CatLib.CategoryTheory.Monoidal.BraidedProduct
-public import CatLib.FusionCategory.Center.NondegeneratePairs
-public import Mathlib.CategoryTheory.Monoidal.Braided.Transport
+public import CatLib.TensorCategory.Center.FiniteMugerCriterion
+public import CatLib.Modular.HopfLinkCharacters
+import CatLib.QuantumTopology.CenterFactorization
 
 /-! # The factorization functor into the Drinfeld center
 
@@ -22,97 +21,49 @@ noncomputable section
 open CategoryTheory MonoidalCategory
 namespace CatLib.FusionCenter
 
-/-- Multiply the positive central lift of the first input by the reverse lift of the second. -/
-abbrev pairFunctor (C : Type*) [Category* C] [MonoidalCategory C] [BraidedCategory C] :
-    C × C ⥤ Center C :=
-  (Center.ofBraided C).prod (reverseBraided (A := C)) ⋙ tensor (Center C)
+open scoped TensorProduct
+set_option backward.isDefEq.respectTransparency false
 
-section Braiding
-variable (C : Type*) [Category* C] [MonoidalCategory C] [BraidedCategory C]
+/-- The Hom comparison in R507 on arbitrary objects and in all universes. -/
+theorem pairFunctor_homEquiv (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+    [BraidedFusionCategory k C] (r : RibbonStructure C) (hm : r.IsModular k) (X X' Y Y' : C) :
+    ∃ e : ((X ⟶ X') ⊗[k] (Y ⟶ Y')) ≃ₗ[k]
+      ((pairFunctor C).obj (X,Y) ⟶ (pairFunctor C).obj (X',Y')),
+      ∀ (f : X ⟶ X') (g : Y ⟶ Y'), e (f ⊗ₜ[k] g) = (pairFunctor C).map (Prod.mkHom f g) :=
+  (QuantumTopology.centerProduct k r hm).exists_homEquiv X X' Y Y'
 
-/-- Use the given braiding on the first factor and the reversed braiding on the second. -/
-@[instance_reducible] def pairSourceBraiding : BraidedCategory (C × C) :=
-  @productBraiding C C _ _ _ _ _ (reverseBraiding C)
-
-attribute [local instance] pairSourceBraiding
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The tensorator of the factorization bifunctor intertwines the two specified braidings. -/
-@[instance_reducible] def pairFunctorBraided : (pairFunctor C).Braided where
-  toMonoidal := inferInstance
-  braided X Y := by
-    let F := Center.ofBraided C
-    let G := reverseBraided (A := C)
-    have h : (β_ (G.obj Y.2) (F.obj X.1)).hom = (β_ (F.obj X.1) (G.obj Y.2)).inv := by
-      apply (cancel_mono (β_ (F.obj X.1) (G.obj Y.2)).hom).mp
-      rw [Iso.inv_hom_id]
-      apply Center.ext
-      change (β_ X.1 Y.2).inv ≫ (β_ X.1 Y.2).hom = 𝟙 _
-      exact Iso.inv_hom_id _
-    have eq := congrArg Center.Hom.f (tensorμ_braiding_of_centralizes (F.obj X.1) (G.obj X.2)
-      (F.obj Y.1) (G.obj Y.2) h)
-    apply Center.ext
-    change (((tensorμ (F.obj X.1) (G.obj X.2) (F.obj Y.1) (G.obj Y.2)).f ≫
-      (𝟙 _ ⊗ₘ 𝟙 _)) ≫ ((β_ X.1 Y.1).hom ⊗ₘ (β_ Y.2 X.2).inv)) = _ ≫
-      ((tensorμ (F.obj Y.1) (G.obj Y.2) (F.obj X.1) (G.obj X.2)).f ≫ (𝟙 _ ⊗ₘ 𝟙 _))
-    simp only [id_tensorHom_id]
-    erw [Category.comp_id, Category.comp_id]
-    exact eq
-
-end Braiding
+/-- For the ordinary opposite category, use the dual of the second
+input and the mate of each morphism in the opposite direction. -/
+theorem pairFunctor_dual_homEquiv (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+    [BraidedFusionCategory k C] (r : RibbonStructure C) (hm : r.IsModular k) (X X' Y Y' : C) :
+    ∃ e : ((X ⟶ X') ⊗[k] (Y' ⟶ Y)) ≃ₗ[k]
+      ((pairFunctor C).obj (X,Yᘁ) ⟶ (pairFunctor C).obj (X',Y'ᘁ)),
+      ∀ (f : X ⟶ X') (g : Y' ⟶ Y), e (f ⊗ₜ[k] g) = (pairFunctor C).map (Prod.mkHom f (gᘁ)) :=
+  QuantumTopology.centerDualHom k r hm X X' Y Y'
 
 universe u
 variable (k : Type u) [Field k] {C : Type (u+1)} [Category.{u} C] [BraidedFusionCategory k C]
 attribute [local instance] centerRigid Abelian.hasFiniteBiproducts
 
-/-- The two lifts and tensor multiplication give a separately right-exact bilinear functor. -/
-def pairBilinear : RightExactBilinearFunctor k C C (Center C) := by
-  let (X : C) : Projective X := projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) X
-  refine ⟨pairFunctor C, ?_, ?_⟩
-  · intro Y
-    let F := Prod.sectL C Y ⋙ pairFunctor C
-    let : F.Additive := ⟨by
-      intro X Z f g
-      apply Center.ext
-      change (f+g) ⊗ₘ 𝟙 Y = (f ⊗ₘ 𝟙 Y) + (g ⊗ₘ 𝟙 Y)
-      simp⟩
-    let : F.Linear k := ⟨by
-      intro X Z f a
-      apply Center.ext
-      change (a • f) ⊗ₘ 𝟙 Y = a • (f ⊗ₘ 𝟙 Y)
-      simp⟩
-    exact ⟨(exact_of_all_projective F).2, inferInstanceAs (F.Linear k)⟩
-  · intro X
-    let F := Prod.sectR X C ⋙ pairFunctor C
-    let : F.Additive := ⟨by
-      intro Y Z f g
-      apply Center.ext
-      change 𝟙 X ⊗ₘ (f+g) = (𝟙 X ⊗ₘ f) + (𝟙 X ⊗ₘ g)
-      simp⟩
-    let : F.Linear k := ⟨by
-      intro Y Z f a
-      apply Center.ext
-      change 𝟙 X ⊗ₘ (a • f) = a • (𝟙 X ⊗ₘ f)
-      simp⟩
-    exact ⟨(exact_of_all_projective F).2, inferInstanceAs (F.Linear k)⟩
+/-- The same bilinear functor used in the finite tensor category criterion. -/
+abbrev pairBilinear : RightExactBilinearFunctor k C C (Center C) := centralPairBilinear k C
 
-variable [IsAlgClosed k] [CharZero k] {P : Type (u+1)} [Category.{u} P] [Abelian P] [Linear k P]
+variable [IsAlgClosed k] {P : Type (u+1)} [Category.{u} P] [Abelian P] [Linear k P]
   (T : DeligneTensorProduct.{u,u+1} k C C P) (nd : IsMugerNondegenerate C)
 
-include nd in
-/-- On a nondegenerate braided fusion category the canonical Deligne extension is an equivalence. -/
-theorem isEquivalence_pairLift : (T.lift (pairBilinear k)).obj.IsEquivalence := by
-  let := fusionCategory_center k C
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
-  let := Fintype.ofFinite (SimpleClass C)
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := Center C)
-  let := Fintype.ofFinite (SimpleClass (Center C))
-  let c := DeligneTensorProduct.labelEquiv k C
-  exact T.isEquivalence_lift_of_simplePairs (pairBilinear k) c c
-    (split_of_isAlgClosed C k) (split_of_isAlgClosed C k) (split_of_isAlgClosed (Center C) k)
+/-- R507 identifies the universal extension of the two lifts for any modular category. -/
+theorem isEquivalence_pairLift_of_modular (r : RibbonStructure C) (hm : r.IsModular k) :
+    (T.lift (pairBilinear k)).obj.IsEquivalence :=
+  QuantumTopology.deligneLift T (pairBilinear k)
+    (DeligneTensorProduct.labelEquiv k C) (DeligneTensorProduct.labelEquiv k C)
+    (split_of_isAlgClosed _ k) (split_of_isAlgClosed _ k)
     (IsMultifusionCategory.semisimple (k := k)) (IsMultifusionCategory.semisimple (k := k))
-    (IsMultifusionCategory.semisimple (k := k)) ((c.prodCongr c).trans (Nondegenerate.braidedPairEquiv k nd))
-    (fun i j => (Nondegenerate.braidedPairLabelRepIso (K := k) nd (c i) (c j)).symm)
+    (QuantumTopology.centerProduct k r hm)
+
+include nd in
+/-- Trivial Müger center suffices without a pivotal structure in arbitrary characteristic. -/
+theorem isEquivalence_pairLift : (T.lift (pairBilinear k)).obj.IsEquivalence :=
+  factorizable_of_trivialMuger k C T nd
 
 /-- The equivalence of underlying categories induced by the two central sections. -/
 def deligneFactorization : P ≌ Center C :=

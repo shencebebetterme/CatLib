@@ -37,6 +37,26 @@ finite tensor category instances. The supporting proofs are private imports.
   [categorical consequences](../../CatLib/Modular/VerlindeOver.lean) include
   the characteristic polynomial and spectrum of each fusion matrix.
 
+## Centralizers and Drinfeld centers
+
+* [The Deligne product comparison](../../CatLib/QuantumTopology/Deligne.lean)
+  converts Hom tensor isomorphisms and finite biproduct decompositions
+  into the equivalence of the specified right exact lift. R160 applies
+  with nonzero intrinsic dimension of the nondegenerate subcategory. R508
+  gives the [multiplication equivalence](../../CatLib/FusionCategory/MugerDecomposition.lean)
+  for a modular subcategory of a premodular category.
+* [R507](../../CatLib/QuantumTopology/CenterFactorization.lean) treats the
+  reversed braiding and also the ordinary opposite via duality. The lift
+  is definitionally the functor used for finite tensor categories. This
+  also removes the characteristic restriction on factorization without
+  assuming a ribbon structure.
+* [The pivotal comparison](../../CatLib/QuantumTopology/Pivotal.lean)
+  exchanges the names of the two traces. For R505 and R562 the
+  [center comparison](../../CatLib/QuantumTopology/CenterRibbon.lean)
+  identifies the twists through the forgetful functor and changes the
+  chosen duals. Both Gauss sums equal the intrinsic dimension, including
+  in positive characteristic when that dimension is nonzero.
+
 ## Rank finiteness
 
 The following arguments use CatLib's native definitions and proofs. They can
