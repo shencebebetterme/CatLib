@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 20:59:58 +08:00
 -/
 module
+public import CatLib.CategoryTheory.Dagger.Iso
 
 public import CatLib.TwoCategory.StateSum.Unitary.Basic
 public import Mathlib.CategoryTheory.Bicategory.Modification.Pseudo
@@ -22,23 +23,6 @@ noncomputable section
 namespace CatLib
 open CategoryTheory
 open scoped Bicategory CategoryTheory.Prod
-
-namespace IsUnitaryIso
-variable {C : Type*} [Category* C] [DaggerCategory C] {X Y Z : C}
-
-theorem refl (X : C) : IsUnitaryIso (Iso.refl X) := DaggerCategory.dagger_id X
-
-theorem trans {e : X ≅ Y} {d : Y ≅ Z} (he : IsUnitaryIso e) (hd : IsUnitaryIso d) :
-    IsUnitaryIso (e ≪≫ d) := by
-  change dagger (e.hom ≫ d.hom) = _
-  rw [DaggerCategory.dagger_comp,he,hd]
-  rfl
-
-theorem transport (e : X = Y) : IsUnitaryIso (eqToIso e) := by
-  subst e
-  exact refl X
-
-end IsUnitaryIso
 
 namespace TwoCategory
 variable {B C D : Type*} [Bicategory B] [Bicategory C] [Bicategory D]
