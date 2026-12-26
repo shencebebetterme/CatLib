@@ -80,7 +80,7 @@ private theorem shifted_projected (sat : (F : ℤ) = m^2) (y : I) (hy : y ≠ ρ
       (E i ^ 2 / D i - D i - F * E i) * coeff i y + 2*(D i * coeff i y) +
         ((F:ℂ)-2)*(E i * coeff i y) := by
     by_cases e : coeff i y = 0
-    · simp [e]
+    · simp only [e, Nat.cast_zero, mul_zero, add_zero]
     rw [← (W.trace_eq h i (positive_mass h hy e)).1]
     have nd := W.nz i
     have nz := W.nz z

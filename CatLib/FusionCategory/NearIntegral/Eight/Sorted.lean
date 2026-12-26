@@ -82,7 +82,7 @@ theorem sorted (rank : Nat.card (I) = 8) (hu : (u) ≠ ρ) : Nonempty (Sorted (�
     simpa only [le,decide_eq_true_eq] using t
   · rw [perm.length_eq]
     unfold xs
-    rw [length_toList,card_erase_of_mem (by simp [hu]),card_erase_of_mem (mem_univ _),
+    rw [length_toList,card_erase_of_mem (mem_erase.mpr ⟨hu,mem_univ _⟩),card_erase_of_mem (mem_univ _),
       card_univ,← Nat.card_eq_fintype_card,rank]
 
 namespace Sorted
@@ -91,7 +91,7 @@ variable (A : Sorted (ρ:=ρ))
 omit [Fintype (SimpleClass (Center C))] in
 theorem member (l) : l ∈ A.labels ↔ l ≠ (u) ∧ l ≠ ρ := by
   rw [A.perm.mem_iff]
-  simp
+  simp only [mem_toList,mem_erase,mem_univ,and_true]
 
 omit [Fintype (SimpleClass (Center C))] in
 theorem weight_eq (f : I → ℤ) : weight f A.labels = ∑ i ∈ R, f i :=
@@ -113,7 +113,7 @@ theorem possibilities_mem (P : Pattern (ρ:=ρ) p) (hs : p.IsSpherical) (bc : P.
   have size : weight (fun i => i*i) (A.labels.map (n)) = N-1 := by
     have w : weight (fun i => i*i) (A.labels.map (n)) = weight (fun i => n i ^ 2) A.labels := by
       simp [weight,Function.comp_def,sq]
-    rw [w,A.weight_eq,← sum_erase_add (T) _ (show u ∈ T by simp [hu]),du]
+    rw [w,A.weight_eq,← sum_erase_add (T) _ (mem_erase.mpr ⟨hu,mem_univ _⟩),du]
     ring
   have lo := dim_bound _ 1 (by norm_num) pos
   rw [List.length_map,A.len,size] at lo
