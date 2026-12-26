@@ -120,13 +120,12 @@ omit W in
 theorem pure_gram (i b j : L) (a : A i = 0) :
     vacuum b * fusionMultiplicity ℂ i.rep b.rep j.rep ≤ coeff i ρ * coeff j ρ := by
   have q := gram_eq_fusion i j
-  rw [sum_eq_single ρ] at q
+  rw [sum_eq_single_of_mem ρ (mem_univ _)] at q
   · rw [q]
     exact single_le_sum («f»:=fun k : L => vacuum k * fusionMultiplicity ℂ i.rep k.rep j.rep) (fun _ _ => Nat.zero_le _) (mem_univ b)
   · intro y _ hy
     have z0 : coeff i y = 0 := of_not_not fun e => (positive_mass h hy e).ne' a
     rw [z0,zero_mul]
-  · simp
 
 theorem vacuum_bound (i b : L) (a : A i = 0) (v : 0 < vacuum b) :
     ∃ j : L, A j = 0 ∧ vacuum b ≤ coeff i ρ * coeff j ρ := by

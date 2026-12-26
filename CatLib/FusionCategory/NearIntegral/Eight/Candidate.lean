@@ -75,7 +75,7 @@ theorem zero : P.y (u) = 0 := by
 include h in
 theorem sum_value (a : I → ℤ) (φ : K →+* ℂ) (w : ∀ l, (a l : ℂ) = φ (of l.rep)) :
     φ P.ordinaryPart = ((∑ i ∈ R, a i * P.y i : ℤ) : ℂ) := by
-  rw [ordinaryPart,map_sum,← sum_erase_add _ _ (show u ∈ T by simp [(unit_data h).1]),
+  rw [ordinaryPart,map_sum,← sum_erase_add _ _ (mem_erase.mpr ⟨(unit_data h).1, mem_univ u⟩),
     zero h (P:=P),zero_smul,map_zero,add_zero,Int.cast_sum]
   exact sum_congr rfl fun i _ => by rw [Int.cast_mul,w,zsmul_eq_mul,map_mul,map_intCast,mul_comm]
 
@@ -94,7 +94,7 @@ theorem candidate (hs : p.IsSpherical) (bc : P.c ≤ P.b) (ne : P.b ≠ P.c) :
   have mass : weight Label.dy xs = P.t := by
     unfold xs
     rw [W.label_sum,← P.mass,ordinaryMass,
-      ← sum_erase_add _ _ (show u ∈ T by simp [(unit_data h).1])]
+      ← sum_erase_add _ _ (mem_erase.mpr ⟨(unit_data h).1, mem_univ u⟩)]
     change _ = _ + P.y (u) * _
     rw [zero h,zero_mul,add_zero]
     exact sum_congr rfl fun i _ => mul_comm _ _
