@@ -106,6 +106,6 @@ theorem spherical_induction_firstIndicator (p : PivotalStructure C) (h : p.IsSph
   by_contra hn
   let : Simple (𝟙_ C) := FusionCategory.simpleUnit ℂ
   have : IsIso f := (isIso_iff_nonzero f).mpr hn
-  exact hx (by simpa [fusionUnitClass] using SimpleClass.of_eq_iff.mpr ⟨(asIso f).symm⟩)
+  exact hx ((SimpleClass.eq_fusionUnitClass_iff ℂ).mpr ⟨(asIso f).symm⟩)
 
 end CatLib

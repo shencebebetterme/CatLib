@@ -116,7 +116,7 @@ theorem center_gaussSum (p : PivotalStructure C) (h : p.IsSpherical)
       by_contra hf
       let : Simple (𝟙_ C) := FusionCategory.simpleUnit ℂ
       have : IsIso f := (isIso_iff_nonzero f).mpr hf
-      exact hi (by simpa [u, fusionUnitClass] using SimpleClass.of_eq_iff.mpr ⟨(asIso f).symm⟩))
+      exact hi ((SimpleClass.eq_fusionUnitClass_iff ℂ).mpr ⟨(asIso f).symm⟩))
     exact (congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := Center C)).symm e).trans (map_zero _)
   have du : d u = 1 := (congrArg _ (pivotalDimension_iso p (fusionUnitClassRepIso ℂ))).trans (pivotalDimension_unit p)
   have eq := center_gaussSum_pow p r ht 1

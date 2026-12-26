@@ -36,7 +36,7 @@ private theorem hom_from_unit_zero {x : SimpleClass C} (hx : x ≠ fusionUnitCla
   by_contra hn
   let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
   have : IsIso f := (isIso_iff_nonzero f).mpr hn
-  exact hx (by simpa [fusionUnitClass] using SimpleClass.of_eq_iff.mpr ⟨(asIso f).symm⟩)
+  exact hx ((SimpleClass.eq_fusionUnitClass_iff k).mpr ⟨(asIso f).symm⟩)
 
 /-- The inverse twist trace of the nonunit induced simple in rank two vanishes. -/
 theorem Presentation.induction_inverseTrace_zero [RigidCategory (Center C)]

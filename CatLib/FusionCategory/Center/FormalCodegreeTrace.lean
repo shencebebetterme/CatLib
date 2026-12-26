@@ -184,7 +184,7 @@ theorem transfer_block_trace_nonunit (p : PivotalStructure C) (x : SimpleClass C
     let := (isIso_iff_nonzero f).mpr hf
     let e : x.rep ≅ 𝟙_ C := p.iso.app x.rep ≪≫ dualIso (asIso f) ≪≫
       rightDualIso (RightRigidCategory.rightDual (𝟙_ C)).exact exactPairingUnit
-    exact hx (by simpa [fusionUnitClass] using SimpleClass.of_eq_iff.mpr ⟨e⟩)
+    exact hx ((SimpleClass.eq_fusionUnitClass_iff k).mpr ⟨e⟩)
   apply End.ext
   rw [show biproduct.ι W i ≫ g ≫ biproduct.π W i = _ from transfer_block k p x.rep i,
     pivotalTrace_close_right]

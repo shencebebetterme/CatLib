@@ -55,7 +55,7 @@ theorem unitFamily_resolution (S : C) : ∃ n : ℕ, ∃ a : Fin n → (𝟙_ C 
             let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
             by_contra hn
             have : IsIso (f ≫ π j) := (isIso_iff_nonzero _).mpr hn
-            exact h (by simpa [u, B, fusionUnitClass] using SimpleClass.of_eq_iff.mpr ⟨(asIso (f ≫ π j)).symm⟩)
+            exact h ((SimpleClass.eq_fusionUnitClass_iff k).mpr ⟨(asIso (f ≫ π j)).symm⟩)
           simp [a, b, h, ← Category.assoc, z]
       _ = _ := by rw [← Preadditive.comp_sum, total, Category.comp_id]
   · intro V

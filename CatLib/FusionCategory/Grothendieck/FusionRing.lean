@@ -249,6 +249,16 @@ def fusionUnitClass : SimpleClass C :=
 def fusionUnitClassRepIso : (fusionUnitClass (C := C) k).rep ≅ 𝟙_ C :=
   @SimpleClass.repOfIso _ _ _ (𝟙_ C) (FusionCategory.simpleUnit k)
 
+omit [IsAlgClosed k] [Fintype (SimpleClass C)] in
+/-- Recognize the unit label using any isomorphism to the tensor unit. -/
+theorem SimpleClass.eq_fusionUnitClass_iff {i : SimpleClass C} :
+    i = fusionUnitClass k ↔ Nonempty (i.rep ≅ 𝟙_ C) := by
+  constructor
+  · rintro rfl
+    exact ⟨fusionUnitClassRepIso k⟩
+  · rintro ⟨e⟩
+    exact SimpleClass.eq_of_iso (e ≪≫ (fusionUnitClassRepIso k).symm)
+
 /-- Acting on the unit, a simple class `i` has multiplicity one at `i` and zero
 in all other rows. This unit column recovers coefficients of every virtual class. -/
 theorem simpleFusionMatrix_unitColumn (i r : SimpleClass C) :

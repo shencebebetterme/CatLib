@@ -99,7 +99,7 @@ theorem inducedSimple_real_moments (p : PivotalStructure C) (hs : p.IsSpherical)
       by_contra hf
       let : Simple (𝟙_ C) := FusionCategory.simpleUnit ℂ
       have : IsIso f := (isIso_iff_nonzero f).mpr hf
-      exact unit (by simpa [fusionUnitClass] using SimpleClass.of_eq_iff.mpr ⟨(asIso f).symm⟩))
+      exact unit ((SimpleClass.eq_fusionUnitClass_iff ℂ).mpr ⟨(asIso f).symm⟩))
     have tr := (congrArg (TensorCategory.unitEndEquiv (k:=ℂ) (C:=Center C)).symm e).trans (map_zero _)
     simp only [t,FusionCenter.inductionTwistTrace,pow_one]
     exact tr

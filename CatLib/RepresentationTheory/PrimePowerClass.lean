@@ -83,7 +83,7 @@ theorem commutative_of_prime_power_class [IsSimpleGroup G] {p n : ℕ} (prime : 
     intro h
     obtain ⟨e⟩ := iso_unit_of_trivial_action i.rep (MonoidHom.ker_eq_top_iff.mp h)
     apply hi
-    simpa [u,fusionUnitClass] using (SimpleClass.of_eq_iff.mpr ⟨e⟩)
+    exact Finset.mem_singleton.mpr ((SimpleClass.eq_fusionUnitClass_iff ℂ).mpr ⟨e⟩)
   have inj := ρ.ker_eq_bot_iff.mp ((IsSimpleGroup.eq_bot_or_eq_top_of_normal ρ.ker).resolve_right nt)
   have center : g ∈ Subgroup.center G := by
     apply Subgroup.mem_center_iff.mpr

@@ -60,7 +60,7 @@ theorem induction_drinfeld_dimension_simple
     by_contra hf
     let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
     have : IsIso f := (isIso_iff_nonzero f).mpr hf
-    exact hi (by simpa [fusionUnitClass] using SimpleClass.of_eq_iff.mpr ⟨(asIso f).symm⟩)
+    exact hi ((SimpleClass.eq_fusionUnitClass_iff k).mpr ⟨(asIso f).symm⟩)
 
 variable [IsFusionCategory k (Center C)] [Fintype (SimpleClass (Center C))]
 

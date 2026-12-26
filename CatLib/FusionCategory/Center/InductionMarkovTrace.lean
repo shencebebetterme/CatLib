@@ -176,7 +176,7 @@ theorem trace_eq_zero_of_unit_coefficient_zero (p : PivotalStructure C) {V : C}
       let := (isIso_iff_nonzero f).mpr hf
       let e : x.rep ≅ 𝟙_ C := p.iso.app x.rep ≪≫ dualIso (asIso f) ≪≫
         rightDualIso (RightRigidCategory.rightDual (𝟙_ C)).exact exactPairingUnit
-      exact hx (by simpa [u, fusionUnitClass] using SimpleClass.of_eq_iff.mpr ⟨e⟩)
+      exact hx ((SimpleClass.eq_fusionUnitClass_iff k).mpr ⟨e⟩)
   have diag (i : SimpleClass C) : leftQuantumTrace
       ((biproduct.ι W i ≫ t.f ≫ biproduct.π W i) ≫ p.iso.hom.app (W i)) = 0 := by
     have tsum (f : SimpleClass C → (W i ⟶ W i)) :

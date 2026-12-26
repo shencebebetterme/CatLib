@@ -188,7 +188,8 @@ variable (Q : Categorification B k C)
 omit [Fintype (SimpleClass C)] in
 /-- A categorification identifies the specified duality with right duality in `C`. -/
 theorem indices_dual (i : ι) : Q.indices (B.dual i) = fusionDualClass k (Q.indices i) := by
-  exact Q.indices_dualClass k i
+  let := AdmitsMultitensor.ofExisting k C
+  exact (Q.indices_dualClass k i).trans (SimpleClass.dual_eq_fusionDualClass k _)
 
 /-- The action of a prescribed based ring `A ≃ K₀(C)` on the free abelian
 group with basis `Irr(M)`. This structure is local to the choice of action. -/

@@ -83,7 +83,7 @@ theorem unitFamily_app_of_span (V S : C) (a : 𝟙_ C ⟶ S) (b : S ⟶ 𝟙_ C)
       let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
       by_contra hn
       have : IsIso (g ≫ b) := (isIso_iff_nonzero _).mpr hn
-      exact uj (by simpa [fusionUnitClass] using SimpleClass.of_eq_iff.mpr ⟨asIso (g ≫ b)⟩)
+      exact uj ((SimpleClass.eq_fusionUnitClass_iff k).mpr ⟨asIso (g ≫ b)⟩)
     rw [eq, unitFamily_app_other k V j.rep (by simpa using uj), zero_comp,
       ← Category.assoc (V ◁ g), ← whiskerLeft_comp, gb, MonoidalPreadditive.whiskerLeft_zero, zero_comp]
 
