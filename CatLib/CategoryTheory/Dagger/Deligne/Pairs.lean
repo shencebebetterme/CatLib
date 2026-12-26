@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-22 04:22:53 +08:00
 -/
 module
+public import CatLib.CategoryTheory.Dagger.Linear
 
 public import CatLib.CategoryTheory.Linear.MonoidalTensorProduct
 public import CatLib.TensorCategory.Unitary.Basic
@@ -16,22 +17,8 @@ open CategoryTheory MonoidalCategory
 set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
 
-class DaggerLinear (C : Type*) [Category* C] [Preadditive C] [Linear ℂ C] [DaggerCategory C] :
-    Prop where
-  add {X Y : C} (f g : X ⟶ Y) : dagger (f + g) = dagger f + dagger g
-  smul {X Y : C} (z : ℂ) (f : X ⟶ Y) : dagger (z • f) = star z • dagger f
-
-instance (priority := low) {C : Type*} [Category* C] [Preadditive C] [Linear ℂ C]
-    [CStarCategory C] : DaggerLinear C :=
-  ⟨CStarCategory.dagger_add,CStarCategory.dagger_smul⟩
-
 variable {C : Type*} [Category* C] [Preadditive C] [Linear ℂ C] [DaggerCategory C]
   [DaggerLinear C]
-
-def daggerMap (X Y : C) : (X ⟶ Y) →ₗ⋆[ℂ] (Y ⟶ X) where
-  toFun := dagger
-  map_add' := DaggerLinear.add
-  map_smul' := DaggerLinear.smul
 
 namespace LinearTensorProduct
 variable {D : Type*} [Category* D] [Preadditive D] [Linear ℂ D] [DaggerCategory D]

@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-19 03:48:26 +08:00
 -/
 module
+public import CatLib.CategoryTheory.Dagger.Linear
 
 public import CatLib.CategoryTheory.Dagger.Torsion
 public import CatLib.CategoryTheory.Dagger.OrthogonalSplitting
@@ -19,9 +20,6 @@ open CategoryTheory Limits
 set_option backward.isDefEq.respectTransparency false
 
 variable {C : Type*} [Category* C] [Preadditive C] [Linear ℂ C] [CStarCategory C]
-
-@[simp] theorem dagger_zero (X Y : C) : dagger (0 : X ⟶ Y) = 0 := by
-  simpa only [zero_smul, star_zero] using (dagger_smul (0 : ℂ) (0 : X ⟶ Y))
 
 /-- Sums of positive squares are squares on the same object. -/
 theorem add_square {X : C} (a b : X ⟶ X) :
