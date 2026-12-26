@@ -5,7 +5,7 @@ Created: 2026-12-16 17:24:03 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.SuperWitt.ExtensionExistence
+public import CatLib.FusionCategory.Fermionic.Torsor
 public import CatLib.TwoCategory.Center.Characters
 public import CatLib.TwoCategory.Center.Transparency
 public import CatLib.TwoCategory.Gray.Braided.Fusion
@@ -21,7 +21,7 @@ public import CatLib.TwoCategory.Pairing.Trace
 
 Theo Johnson-Freyd and David Reutter (2021). [Source](https://arxiv.org/abs/2105.15167)
 
-Prove existence of minimal nondegenerate extensions over ℂ and surjectivity onto the super-Witt group. The higher center calculations identify the double slide with the framed pairing.
+Prove existence over ℂ, classify the marked extensions by their Witt classes and identify the sixteen-fold action. The higher center calculations identify the double slide with the framed pairing.
 
 [Paper 98 · scope and proofs](../../docs/papers/HigherCenters.md#p98)
 -/
@@ -62,3 +62,12 @@ open CategoryTheory CatLib CatLib.TwoCategory
 #check Gray.BraidedFusion.omega_modular_iff_vec
 #check Gray.BraidedFusion.canonical_modular_iff
 #check Gray.IsFusion.no_braiding_of_nondegenerate_loops
+
+-- Extensions marked by the base embedding.
+#check CatLib.Fermionic.Extension.card
+#check CatLib.Fermionic.Extension.over_iff
+#check CatLib.Fermionic.Extension.over_iff_braided
+#check CatLib.Fermionic.Extension.fiberEquiv
+#check CatLib.Fermionic.Extension.witt_vadd
+#check CatLib.Fermionic.Extension.witt_vsub
+#check CatLib.Fermionic.Extension.enumerate

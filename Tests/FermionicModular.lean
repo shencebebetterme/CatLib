@@ -7,6 +7,7 @@ module
 
 import CatLib.FusionCategory.Fermionic.Duality
 import CatLib.FusionCategory.Fermionic.Fiber
+import CatLib.FusionCategory.Fermionic.Torsor
 import CatLib.FusionCategory.Fermionic.Four
 import CatLib.FusionCategory.Unitarity.Deligne
 import CatLib.FusionCategory.Fermionic.UnitarySixteen
@@ -296,3 +297,29 @@ example (B : SuperWitt.Model ℂ) :
 example (B : SuperWitt.Model ℂ) :
     ∃ U : Fin 16 → Witt.Model ℂ, (∀ i, Fermionic.Extends B (U i)) ∧
       Function.Injective (fun i => Witt.classOf (U i)) := Fermionic.sixteen B
+
+section
+open Fermionic.Extension
+variable {B : SuperWitt.Model ℂ}
+
+example : Nat.card (Classes B) = 16 := card B
+
+example (M N : Fermionic.Extension B) :
+    M.i.Over N.i ↔ Witt.classOf M.X = Witt.classOf N.X := over_iff M.minimal N.minimal
+
+example (M : Fermionic.Extension B) (x : Classes B) :
+    M.enumerate (x -ᵥ M.cls) = x := vsub_vadd x M.cls
+
+example (x : Classes B) (m n : ZMod 16) :
+    m +ᵥ x = n +ᵥ x ↔ m = n := (Equiv.vaddConst x).injective.eq_iff
+
+example (x : Classes B) :
+    witt ((1 : ZMod 16) +ᵥ x) = witt x + Witt.classOf Ising.model := by
+  rw [witt_vadd, show (1 : ZMod 16).val = 1 by decide, one_smul]
+
+#print axioms Fermionic.Extension.card
+#print axioms Fermionic.Extension.over_iff
+#print axioms Fermionic.Extension.fiberEquiv
+#print axioms Fermionic.Extension.enumerate
+#print axioms Fermionic.Extension.witt_vsub
+end

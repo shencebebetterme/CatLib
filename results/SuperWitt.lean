@@ -6,6 +6,7 @@ Created: 2026-12-11 00:56:55 +08:00
 module
 
 public import CatLib.Witt
+public import CatLib.FusionCategory.Fermionic.Torsor
 public import CatLib.FusionCategory.Fermionic.WeakGeneration
 
 /-! # Slightly degenerate categories and the super-Witt group -/
@@ -67,3 +68,12 @@ public import CatLib.FusionCategory.Fermionic.WeakGeneration
 #check CatLib.SuperWitt.isingEquiv
 #check CatLib.SuperWitt.card_fiber
 #check CatLib.SuperWitt.baseChange_eq_classOf_iff
+
+-- Extensions marked by the base embedding.
+#check CatLib.Fermionic.Extension.card
+#check CatLib.Fermionic.Extension.over_iff
+#check CatLib.Fermionic.Extension.over_iff_braided
+#check CatLib.Fermionic.Extension.fiberEquiv
+#check CatLib.Fermionic.Extension.witt_vadd
+#check CatLib.Fermionic.Extension.witt_vsub
+#check CatLib.Fermionic.Extension.enumerate
