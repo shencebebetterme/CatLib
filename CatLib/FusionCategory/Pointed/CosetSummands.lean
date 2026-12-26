@@ -104,7 +104,7 @@ theorem coset_unique [Simple P] [Simple Q] (r : Retract P (V)) (s : Retract Q (V
 
 omit [H.Normal] in
 /-- Multiplication remains nonzero on any two nonzero summands. -/
-theorem product_ne_zero (r : Retract P (V)) (s : Retract Q (V))
+theorem summand_product_ne_zero (r : Retract P (V)) (s : Retract Q (V))
     (hx : HasDegree P x) (hy : HasDegree Q y) :
     (r.i ⊗ₘ s.i) ≫ Bimodule.multiply f ≠ 0 := by
   let a : ((V).X.obj.obj ⟨x⟩) := fun _ => 1
@@ -145,7 +145,7 @@ theorem coset_summands :
   refine ⟨i,fun x => (d _).transport (coset_eq.mpr (out _)),inv,fun g h => ?_⟩
   let := (inv h).isEquivalence_tensorRight
   let : Simple ((i g).rep ⊗ (i h).rep) := simple_obj (tensorRight (i h).rep) (i g).rep
-  have nz := product_ne_zero f (r g) (r h) (d g) (d h)
+  have nz := summand_product_ne_zero f (r g) (r h) (d g) (d h)
   obtain ⟨u,hu⟩ := (IsMultifusionCategory.semisimple (k := k) (V)).simple_map_retract nz
   exact coset_unique f ⟨_,u,hu⟩ (r _) ((d g).mul (d h))
     ((d _).transport (coset_eq.mpr (by rw [map_mul,out,out,out])))

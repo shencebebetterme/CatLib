@@ -168,7 +168,7 @@ open CatLib.GroupTheoreticalCategory
 #check coset_eq
 #check coset_invertible
 #check coset_unique
-#check product_ne_zero
+#check summand_product_ne_zero
 #check coset_summands
 #check GroupTheoreticalCategory.quotientGrading
 #check quotient_neutral

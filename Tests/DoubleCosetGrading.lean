@@ -162,7 +162,7 @@ open CatLib.GroupTheoreticalCategory
 #print axioms coset_eq
 #print axioms coset_invertible
 #print axioms coset_unique
-#print axioms product_ne_zero
+#print axioms summand_product_ne_zero
 #print axioms coset_summands
 #print axioms GroupTheoreticalCategory.quotientGrading
 #print axioms quotient_neutral
