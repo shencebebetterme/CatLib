@@ -51,8 +51,9 @@ private theorem trivial_twist {t : DynkinType} {k : ℕ} (m : Model t k) (a : We
     using ht.symm
 
 /-- The positive WZW twist on the actual simple current is trivial. -/
-theorem J_twist : (RibbonCategory.ribbon (C := S)).θ.hom.app J.rep = 𝟙 _ :=
-  trivial_twist (quantumModel (.C 3) 4) rectangle rectangle_twist
+theorem J_twist : (RibbonCategory.ribbon (C := S)).θ.hom.app J.rep = 𝟙 _ := by
+  unfold J labels S W
+  exact trivial_twist _ _ rectangle_twist
 
 /-- The WZW pivotal dimensions on `S` are Frobenius–Perron dimensions. -/
 theorem S_positive : FusionCenter.PositiveRibbon (RibbonCategory.ribbon (C := S)) :=
