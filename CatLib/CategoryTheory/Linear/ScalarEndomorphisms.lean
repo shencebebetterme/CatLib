@@ -93,6 +93,11 @@ class HasScalarEnd (X : C) : Prop where
 
 variable {k} {X : C}
 
+/-- On a nonzero object, existence of scalars already implies uniqueness. -/
+theorem HasScalarEnd.of_exists_smul (hX : 𝟙 X ≠ 0) (h : ∀ f : X ⟶ X, ∃ a : k, f = a • 𝟙 X) :
+    HasScalarEnd k X :=
+  ⟨smul_left_injective k hX, fun f => (h f).imp fun _ e => e.symm⟩
+
 theorem HasScalarEnd.of_bijective (h : Function.Bijective (algebraMap k (End X))) :
     HasScalarEnd k X :=
   ⟨(End.linearEquiv (R := k) (X := X)).bijective.comp h⟩
