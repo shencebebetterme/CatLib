@@ -5,6 +5,7 @@ Created: 2026-12-11 17:31:32 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Abelian.FiniteModules.Basic
 public import CatLib.CategoryTheory.Abelian.BasicFiber
 public import CatLib.CategoryTheory.Abelian.Filtrations
 public import CatLib.HopfAlgebra.PointedCoend
@@ -39,19 +40,12 @@ instance moduleFiber_linear : (moduleFiber k A).Linear k where
   map_smul _ _ := rfl
 
 /-- Finite-dimensional algebras have finite abelian module categories.
-Use the pairing of A with its linear dual to reuse the rational module proof. -/
+The regular module and its simple quotients give the finite presentation
+criterion directly. -/
 theorem finiteAbelian_fgModuleCat [FiniteDimensional k A] :
     letI := IsNoetherianRing.of_finite k A
-    FiniteAbelianCategory k (FGModuleCat.{u} A) := by
-  let := IsNoetherianRing.of_finite k A
-  let e := Module.evalEquiv k A
-  let H : (ModuleCat.isFG A).FullSubcategory ≌ (finiteRational e).FullSubcategory :=
-    { functor := ObjectProperty.ιOfLE (finiteRational.eq_isFG e).ge
-      inverse := ObjectProperty.ιOfLE (finiteRational.eq_isFG e).le
-      unitIso := Iso.refl _
-      counitIso := Iso.refl _ }
-  have : H.functor.Linear k := ⟨fun _ _ => rfl⟩
-  exact FiniteAbelianCategory.ofLinearEquivalence k H
+    FiniteAbelianCategory k (FGModuleCat.{u} A) :=
+  FiniteModules.finiteAbelian k A
 
 end
 
