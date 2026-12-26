@@ -53,3 +53,31 @@ example {G k : Type*} [CommGroup G] [Finite G] [Field k] (Q : PreMetricForm k G)
 #print axioms QuantumTopology.preMetricGroupOf
 #print axioms QuantumTopology.graded_equivalence_delta
 #print axioms QuantumTopology.muger_iff_perfect
+
+-- This pushforward may collapse degrees, even for infinite gradings over a
+-- field that is not algebraically closed.
+example (k G H : Type u) [Field k] [CommGroup G] [CommGroup H] (f : G →* H) :
+    let v : cocycles G kˣ := 1
+    let w : cocycles H kˣ := 1
+    letI := GradedVec.twistedBraiding v.property
+    letI := GradedVec.twistedBraiding w.property
+    ∃ (F : Vec v ⥤ Vec w) (_ : F.Additive) (_ : F.Linear k) (_ : F.Braided), F.Faithful ∧
+      (∀ a, Nonempty (F.obj (GradedVec.line k a) ≅ GradedVec.line k (f a))) ∧
+      (F.Full ↔ Function.Injective f) ∧ (F.EssSurj ↔ Function.Surjective f) :=
+  QuantumTopology.lift_on_lines 1 1 f fun _ => rfl
+
+-- The matrix model even permits three independent universes.
+example {k G H : Type*} [Field k] [CommGroup G] [CommGroup H] (f : G →* H)
+    (v : cocycles G kˣ) (w : cocycles H kˣ) (h : ∀ a, v.val.2 a a = w.val.2 (f a) (f a)) :
+    ∃ (F : TensorCat.VecG k (QuantumTopology.matrixGrading v) ⥤
+             TensorCat.VecG k (QuantumTopology.matrixGrading w))
+      (_ : F.Additive) (_ : F.Linear k) (_ : F.Braided),
+      ∀ Y, F.essImage Y ↔ ∀ i, Y.deg i ∈ Set.range f := by
+  obtain ⟨F,a,l,b,_,_,support,_⟩ := QuantumTopology.pushforward_on_degrees v w f h
+  exact ⟨F,a,l,b,support⟩
+
+#print axioms PointedFusionCategory.exists_braided_of_presentation
+#print axioms QuantumTopology.functor_on_delta_iff
+#print axioms QuantumTopology.lift_on_lines
+#print axioms QuantumTopology.lift_on_simples
+#print axioms PointedBraiding.exists_functor_on_units_iff

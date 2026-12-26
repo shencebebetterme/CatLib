@@ -238,6 +238,16 @@ of the superspaces of nondegenerate categories and Witt contexts.
   over any field and supplies the coends for Shimizu's criterion and for
   [doubles of right exact Hopf monads](../../CatLib/TensorCategory/Center/CentralMonad.lean).
 
+### Braided functors on graded categories
+
+* The [matrix pushforward](../../CatLib/QuantumTopology/GradedPushforward.lean)
+  extends R605 to arbitrary homomorphisms preserving the diagonal, with
+  independent universes for the two groups and the field. Its essential image
+  consists of exactly the objects supported on the image subgroup.
+* [Transport to graded spaces and pointed categories](../../CatLib/QuantumTopology/Pointed.lean)
+  detects fullness and essential surjectivity. The comparison of the two
+  graded models works for infinite abelian groups over an arbitrary field.
+
 ### Unitarity of tensor and module equivalences
 
 * [R731, R732 and R734](../../CatLib/FusionCategory/Unitarity/Reutter.lean)

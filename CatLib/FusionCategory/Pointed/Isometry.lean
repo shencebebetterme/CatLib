@@ -49,6 +49,20 @@ theorem equivalent_of_form {H : Type u} [CommGroup H] (w : cocycles H kˣ)
     Nonempty (LinearBraidedEquivalence k C (Vec w)) :=
   ((exists_equivalence_on_lines_iff w f).mpr hf).nonempty
 
+/-- Homomorphisms of the groups of invertible classes lift precisely
+when they preserve self-braiding. The group map may have a kernel. -/
+theorem exists_functor_on_units_iff (f : (Skeleton C)ˣ →* (Skeleton D)ˣ) :
+    letI := finiteUnits k C
+    letI := finiteUnits k D
+    (∃ (F : C ⥤ D) (_ : F.Additive) (_ : F.Linear k) (_ : F.Braided),
+      ∀ a, Nonempty (F.obj (rep a) ≅ rep (f a))) ↔
+      ∀ a, (fusionForm k C).q a = (fusionForm k D).q (f a) := by
+  let := finiteUnits k C
+  let := finiteUnits k D
+  exact (exists_functor_on_simples_iff (q := (fusionForm k C).q) (r := (fusionForm k D).q)
+    (units_groupOfSimples k C) (units_groupOfSimples k D) (self_fusionForm k C)
+    (self_fusionForm k D) f).trans (forall_congr' fun _ => eq_comm)
+
 /-- The lift may be required to act by the specified isometry on all
 invertible classes. No identification of the two hom universes is needed. -/
 theorem exists_equivalence_on_units_iff (e : (Skeleton C)ˣ ≃* (Skeleton D)ˣ) :

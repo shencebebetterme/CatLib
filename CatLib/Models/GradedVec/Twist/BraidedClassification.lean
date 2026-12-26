@@ -10,6 +10,7 @@ public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.GroupTheory.AbelianTraceKernel
 public import CatLib.GroupTheory.AbelianTracePullback
 public import CatLib.TensorCategory.BraidedAutoequivalence
+import Canon.Lemmas.TensorCat.PointedBraided.Transport
 
 /-! # Realization and classification of the braided graded models
 
@@ -155,6 +156,39 @@ theorem equivalenceOfIsometry_line (a : cocycles G kˣ) (b : cocycles H kˣ)
   let R := regrade e (Laws.pentagon b.property)
   exact ⟨R.inverse.mapIso (regradeLine e (Laws.pentagon b.property) x).symm ≪≫ R.unitIso.symm.app (line k (e x))⟩
 
+/-- The self-crossing of the image of a line is determined by the source
+cocycle, even if the target is not presented as graded vector spaces. -/
+theorem image_self_line (v : cocycles G kˣ) {C : Type*} [Category* C]
+    [Preadditive C] [Linear k C] [MonoidalCategory C] [BraidedCategory C] :
+    letI := twistedBraiding v.property
+    ∀ (F : Vec v ⥤ C) [F.Additive] [F.Linear k] [F.Braided] (a : G),
+      (β_ (F.obj (line k a)) (F.obj (line k a))).hom = (v.val.2 a a : k) • 𝟙 (F.obj (line k a) ⊗ F.obj (line k a)) := by
+  let := twistedBraiding v.property
+  intro F _ _ _ a
+  exact TensorCat.map_braiding_self_eq_smul F (self_line v a)
+
+/-- A faithful braided realization detects the diagonal from the
+self-crossings in its target. -/
+theorem diagonal_of_image (v : cocycles G kˣ) {C : Type*} [Category* C]
+    [Preadditive C] [Linear k C] [MonoidalCategory C] [BraidedCategory C] :
+    letI := twistedBraiding v.property
+    ∀ (F : Vec v ⥤ C) [F.Additive] [F.Linear k] [F.Faithful] [F.Braided] (a : G) (z : kˣ),
+      (β_ (F.obj (line k a)) (F.obj (line k a))).hom = (z : k) • 𝟙 (F.obj (line k a) ⊗ F.obj (line k a)) →
+      v.val.2 a a = z := by
+  let := twistedBraiding v.property
+  intro F _ _ _ _ a z h
+  let X : Vec v := line k a
+  have ne : 𝟙 (F.obj X ⊗ F.obj X) ≠ 0 := by
+    intro eq
+    have zero := (Limits.IsZero.iff_id_eq_zero _).mpr eq
+    have t : 𝟙 (X ⊗ X) = 0 := by
+      apply F.map_injective
+      rw [F.map_id, F.map_zero]
+      exact (zero.of_iso (Functor.Monoidal.μIso F X X).symm).eq_of_src _ _
+    exact Simple.not_isZero (line k (a*a))
+      (((Limits.IsZero.iff_id_eq_zero _).mpr t).of_iso (tensorLines _ v.property.pentagon a a).symm)
+  exact Units.ext (smul_left_injective k ne ((image_self_line v F a).symm.trans h))
+
 /-- A linear braided functor preserves the diagonal scalar on any line
 whose image is identified with a target line. -/
 theorem diagonal_of_line_iso (v : cocycles G kˣ) (w : cocycles H kˣ) :
@@ -165,12 +199,8 @@ theorem diagonal_of_line_iso (v : cocycles G kˣ) (w : cocycles H kˣ) :
   let := twistedBraiding v.property
   let := twistedBraiding w.property
   intro F _ _ _ a b i
-  let X : Vec v := line k a
   let Y : Vec w := line k b
-  have source : (β_ (F.obj X) (F.obj X)).hom = (v.val.2 a a : k) • 𝟙 _ := by
-    apply (cancel_mono (Functor.LaxMonoidal.μ F X X)).mp
-    rw [← Functor.LaxBraided.braided, self_line, F.map_smul, F.map_id, Linear.comp_smul,
-      Category.comp_id, Linear.smul_comp, Category.id_comp]
+  have source := image_self_line v F a
   have eq := BraidedCategory.braiding_naturality i.hom i.hom
   rw [self_line w b, source, Linear.comp_smul, Linear.smul_comp, Category.comp_id, Category.id_comp] at eq
   have ne : i.hom ⊗ₘ i.hom ≠ 0 := by
