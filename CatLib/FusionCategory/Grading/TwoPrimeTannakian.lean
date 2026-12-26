@@ -30,7 +30,7 @@ set_option maxHeartbeats 750000
 universe u v w
 variable {k : Type w} [Field k] [IsAlgClosed k] [CharZero k]
     {C : Type u} [Category.{v} C] [FusionCategory k C]
-local instance : BraidedFusionCategory k (Center C) := BraidedFusionCategory.ofExisting k _
+local instance gradingCenterBraidedFusion : BraidedFusionCategory k (Center C) := BraidedFusionCategory.ofExisting k _
 
 /-- A nontrivial Tannakian subcategory of Z(C) gives a nontrivially
 graded Morita partner, with no integrality or dimension hypothesis. -/
