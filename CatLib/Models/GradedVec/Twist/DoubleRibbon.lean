@@ -46,6 +46,13 @@ theorem normalizedPivot_simple (X : TwistedGradedVec ω h) [Simple X] :
     pivotalDimension k (normalizedPivot h) X = 1 :=
   (exists_normalized_pivot h).choose_spec.2 X
 
+/-- The sum of squared dimensions of the lines is the group order. -/
+theorem normalizedPivot_sum_sq [Fintype (SimpleClass (TwistedGradedVec ω h))] :
+    ∑ i : SimpleClass (TwistedGradedVec ω h), pivotalDimension k (normalizedPivot h) i.rep ^ 2 =
+      (Fintype.card G : k) := by
+  simp only [normalizedPivot_simple, one_pow, Finset.sum_const, Finset.card_univ,
+    nsmul_eq_mul, mul_one, Fintype.card_congr (degreeClasses h).symm]
+
 /-- Pivotal dimension counts the homogeneous basis vectors, d(V) = ∑_g dim V_g. -/
 theorem pivotalDimension_eq_sum (V : TwistedGradedVec ω h) :
     pivotalDimension k (normalizedPivot h) V =

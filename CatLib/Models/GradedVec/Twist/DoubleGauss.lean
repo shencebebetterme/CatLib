@@ -35,8 +35,7 @@ theorem centerGaussSums :
   have e : ribbonGaussSum (centerRibbon h) = (Fintype.card G : ℂ) := by
     rw [centerGaussSum_eq_dimension (normalizedPivot h) (normalizedPivot_spherical h) (centerRibbon h)
       (centerBraidingTwist_induced (normalizedPivot h))]
-    simp only [normalizedPivot_simple, one_pow, Finset.sum_const, Finset.card_univ,
-      nsmul_eq_mul, mul_one, Fintype.card_congr (degreeClasses h).symm]
+    exact normalizedPivot_sum_sq h
   refine ⟨e, ?_⟩
   have eq := congrArg conj e
   simp only [ribbonGaussSum, map_sum, map_mul, map_pow, ribbonSimpleDimension_real,
@@ -61,7 +60,6 @@ theorem orientedS_label (i j : SimpleLabel ω) :
       (centerClassification h n j) / Fintype.card G = conj (labelS i j) := by
   change (centerRibbon h).sMatrix ℂ (fusionDualClass ℂ (centerClassification h n i))
     (centerClassification h n j) / Fintype.card G = _
-  rw [sMatrix_dual_left, TwistedGradedVec.sMatrix_eq_sum]
-  simp only [labelS, fluxCharacter_label, map_div₀, map_natCast]
+  rw [sMatrix_dual_left, ← sMatrix_div_card_label h n, map_div₀, map_natCast]
 
 end CatLib.TwistedDouble

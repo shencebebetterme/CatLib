@@ -54,6 +54,15 @@ theorem ribbonSimpleDimension_label (i : SimpleLabel ω) :
   rw [Category.id_comp, Iso.inv_hom_id] at eq
   exact eq.symm
 
+/-- The fusion coefficient on a triple of conjugacy-class labels equals
+the multiplicity on the corresponding right modules. -/
+theorem centerMultiplicity_label (i j l : SimpleLabel ω) :
+    fusionMultiplicity ℂ (centerClassification h n i).rep (centerClassification h n j).rep
+        (centerClassification h n l).rep =
+      fusionMultiplicity ℂ (labelModule h n i) (labelModule h n j) (labelModule h n l) :=
+  (fusionMultiplicity_congr ℂ (labelModuleIso h n i) (labelModuleIso h n j)
+    (labelModuleIso h n l)).trans (fusionMultiplicity_map ℂ (braidedCenterEquivalence h n).inverse _ _ _)
+
 /-- The finite sum ∑_a Sᵢₐ Sⱼₐ conj(Sₗₐ) / (dₐ/|G|) uses only class sizes
 and the characters of the specified projective centralizer representations. -/
 def fusionSum [Fintype (SimpleLabel ω)] (i j l : SimpleLabel ω) : ℂ :=
@@ -68,15 +77,8 @@ theorem fusionMultiplicity_label [Fintype (SimpleLabel ω)] (i j l : SimpleLabel
   let e := centerClassification h n
   let := Fintype.ofEquiv G (degreeClasses h)
   let := Fintype.ofEquiv _ e
-  let F := (braidedCenterEquivalence h n).inverse
-  have m : fusionMultiplicity ℂ (e i).rep (e j).rep (e l).rep =
-      fusionMultiplicity ℂ (labelModule h n i) (labelModule h n j) (labelModule h n l) :=
-    (fusionMultiplicity_congr ℂ (labelModuleIso h n i) (labelModuleIso h n j)
-      (labelModuleIso h n l)).trans (fusionMultiplicity_map ℂ F _ _ _)
-  rw [← m, center_verlinde (normalizedPivot h) (normalizedPivot_spherical h)
+  rw [← centerMultiplicity_label, center_verlinde (normalizedPivot h) (normalizedPivot_spherical h)
     (centerRibbon h) (centerBraidingTwist_induced _), ← Equiv.sum_comp e]
-  simp only [e, normalizedS_label, ribbonSimpleDimension_label, normalizedPivot_simple, one_pow,
-    Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one, Fintype.card_congr (degreeClasses h).symm,
-    fusionSum]
+  simp only [e, normalizedS_label, ribbonSimpleDimension_label, normalizedPivot_sum_sq, fusionSum]
 
 end CatLib.TwistedDouble

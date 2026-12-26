@@ -111,8 +111,7 @@ theorem normalizedS_eq_sum [Fintype (SimpleClass (TwistedGradedVec ω h))]
     (i j : SimpleClass (Center (TwistedGradedVec ω h))) :
     centerNormalizedS (normalizedPivot h) (centerRibbon h) i j =
       (∑ a : G, ∑ b : G, fluxCharacter i.rep a b * fluxCharacter j.rep b a) / Fintype.card G := by
-  simp only [centerNormalizedS, Matrix.of_apply, sMatrix_eq_sum, normalizedPivot_simple, one_pow,
-    Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one, Fintype.card_congr (degreeClasses h).symm]
+  simp only [centerNormalizedS, Matrix.of_apply, sMatrix_eq_sum, normalizedPivot_sum_sq]
 
 end Complex
 end CatLib.TwistedGradedVec

@@ -122,13 +122,20 @@ variable {G : Type} [Group G] [Fintype G] {ω : G → G → G → ℂˣ}
 def labelS (i j : SimpleLabel ω) : ℂ :=
   (∑ a : G, ∑ b : G, labelCharacter i a b * labelCharacter j b a) / Fintype.card G
 
+/-- Relate the entry of the unnormalized categorical S-matrix directly to
+the character formula, independently of an enumeration of the simple classes. -/
+theorem sMatrix_div_card_label (i j : SimpleLabel ω) :
+    (centerRibbon h).sMatrix ℂ (centerClassification h n i) (centerClassification h n j) /
+      Fintype.card G = labelS i j := by
+  simp only [sMatrix_eq_sum, fluxCharacter_label, labelS]
+
 /-- Projective characters compute the normalized categorical S-matrix in the
 basis of simples indexed by conjugacy classes and centralizer irreducibles. -/
 theorem normalizedS_label [Fintype (SimpleClass (TwistedGradedVec ω h))]
     (i j : SimpleLabel ω) :
     centerNormalizedS (normalizedPivot h) (centerRibbon h)
       (centerClassification h n i) (centerClassification h n j) = labelS i j := by
-  simp only [normalizedS_eq_sum, fluxCharacter_label, labelS]
+  simp only [centerNormalizedS, Matrix.of_apply, normalizedPivot_sum_sq, sMatrix_div_card_label]
 
 end Complex
 end TwistedDouble
