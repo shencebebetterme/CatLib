@@ -111,10 +111,6 @@ theorem mul'_sepElement (a : n) :
   simp only [map_sum, LinearMap.mul'_apply, Matrix.single_mul_single_same, mul_one]
   exact sum_single_diag
 
-section Twisted
-
-end Twisted
-
 end MatrixWitness
 
 /-! ## The tensor `1 ⊗ 1` of `(k × k) ⊗[k] (k × k)` -/

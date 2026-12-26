@@ -117,6 +117,12 @@ def homMk {X Y : DrinfeldCenter C} (f : (forget C).obj X ⟶ (forget C).obj Y)
     X ⟶ Y :=
   (⟨f, comm⟩ : Center.Hom (show Center C from X) (show Center C from Y))
 
+@[simp]
+theorem forget_map_homMk {X Y : DrinfeldCenter C} (f : (forget C).obj X ⟶ (forget C).obj Y)
+    (comm : ∀ U : C, f ▷ U ≫ (halfBraiding Y U).hom = (halfBraiding X U).hom ≫ U ◁ f) :
+    (forget C).map (homMk f comm) = f :=
+  rfl
+
 /-- Two morphisms of the Drinfeld centre with the same underlying morphism of `C` are equal. -/
 theorem hom_ext {X Y : DrinfeldCenter C} {f g : X ⟶ Y}
     (h : (forget C).map f = (forget C).map g) : f = g :=
@@ -230,13 +236,84 @@ instance instLinear (k : Type w) [Semiring k] [Linear k C] [MonoidalLinear k C] 
 theorem forget_additive : (forget C).Additive :=
   ⟨rfl⟩
 
+/-- The forgetful functor from the Drinfeld centre is linear. -/
+@[instance]
+theorem forget_linear (k : Type w) [Semiring k] [Linear k C] [MonoidalLinear k C] :
+    (forget C).Linear k :=
+  ⟨fun _ _ => rfl⟩
+
+/-- A sum of morphisms of the Drinfeld centre has the sum of the underlying morphisms as its
+underlying morphism. -/
+theorem forget_map_add {X Y : DrinfeldCenter C} (f g : X ⟶ Y) :
+    (forget C).map (f + g) = (forget C).map f + (forget C).map g :=
+  rfl
+
+/-- The zero morphism of the Drinfeld centre has underlying morphism zero. -/
+theorem forget_map_zero (X Y : DrinfeldCenter C) :
+    (forget C).map (0 : X ⟶ Y) = 0 :=
+  rfl
+
+/-- A scalar multiple of a morphism of the Drinfeld centre has the scalar multiple of the
+underlying morphism as its underlying morphism. -/
+theorem forget_map_smul (k : Type w) [Semiring k] [Linear k C] [MonoidalLinear k C]
+    {X Y : DrinfeldCenter C} (r : k) (f : X ⟶ Y) :
+    (forget C).map (r • f) = r • (forget C).map f :=
+  rfl
+
 /-- The tensor product of the Drinfeld centre is additive in each variable. -/
 @[instance]
 theorem monoidalPreadditiveB : MonoidalPreadditive (DrinfeldCenter C) :=
   monoidalPreadditive_of_faithful (forget C)
 
+/-- The tensor product of the Drinfeld centre is linear in each variable. -/
+@[instance]
+theorem monoidalLinear (k : Type w) [Semiring k] [Linear k C] [MonoidalLinear k C] :
+    MonoidalLinear k (DrinfeldCenter C) :=
+  MonoidalLinear.ofFaithful k (forget C)
+
 end Linear
 
 end DrinfeldCenter
+
+section Center
+
+variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
+  [MonoidalPreadditive C]
+
+/-- The preadditive structure of the Drinfeld centre, on Mathlib's `Center C`: for lemma files
+that work with `Center C` directly, as a local instance. -/
+@[instance_reducible]
+def centerPreadditive : Preadditive (Center C) :=
+  DrinfeldCenter.instPreadditive (C := C)
+
+/-- The linear structure of the Drinfeld centre, on Mathlib's `Center C`: for lemma files that
+work with `Center C` directly, as a local instance next to `TensorCat.centerPreadditive`. -/
+@[instance_reducible]
+def centerLinear (k : Type w) [Semiring k] [Linear k C] [MonoidalLinear k C] :
+    @Linear k _ (Center C) _ centerPreadditive :=
+  DrinfeldCenter.instLinear (C := C) k
+
+section
+
+attribute [local instance] centerPreadditive centerLinear
+
+/-- The zero morphism of Mathlib's `Center C` has underlying morphism zero. -/
+theorem center_zero_f (X Y : Center C) : (0 : X ⟶ Y).f = 0 :=
+  DrinfeldCenter.forget_map_zero (C := C) X Y
+
+/-- A sum of two morphisms of Mathlib's `Center C` has the sum of the underlying morphisms as
+its underlying morphism. -/
+theorem center_add_f {X Y : Center C} (f g : X ⟶ Y) : (f + g).f = f.f + g.f :=
+  DrinfeldCenter.forget_map_add (C := C) f g
+
+/-- A scalar multiple of a morphism of Mathlib's `Center C` has the scalar multiple of the
+underlying morphism as its underlying morphism. -/
+theorem center_smul_f (k : Type w) [Semiring k] [Linear k C] [MonoidalLinear k C]
+    {X Y : Center C} (r : k) (f : X ⟶ Y) : (r • f).f = r • f.f :=
+  DrinfeldCenter.forget_map_smul (C := C) k r f
+
+end
+
+end Center
 
 end TensorCat

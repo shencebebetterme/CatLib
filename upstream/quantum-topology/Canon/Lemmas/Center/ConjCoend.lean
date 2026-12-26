@@ -148,6 +148,29 @@ theorem ι_β (Z : C) : K.ι ▷ Z ≫ K.β Z = K.u Z := by
     _ = 𝟙 _ ⊗≫ (K.u (𝟙_ C) ▷ Z ≫ (α_ (𝟙_ C) K.T Z).hom ≫ 𝟙_ C ◁ K.β Z) ⊗≫ 𝟙 _ := by monoidal
     _ = _ := by rw [h]; monoidal
 
+/-- A natural family `V ⊗ Z ⟶ Z ⊗ W` gives a natural family `(V ⊗ Z) ⊗ 𝟙 ⟶ Z ⊗ W`. -/
+theorem desc₀_natural {W : C} (ν : ∀ Z, V ⊗ Z ⟶ Z ⊗ W)
+    (hν : ∀ {Z Z' : C} (f : Z ⟶ Z'), V ◁ f ≫ ν Z' = ν Z ≫ f ▷ W) {Z Z' : C} (f : Z ⟶ Z') :
+    (V ◁ f) ▷ 𝟙_ C ≫ (ρ_ (V ⊗ Z')).hom ≫ ν Z' = ((ρ_ (V ⊗ Z)).hom ≫ ν Z) ≫ f ▷ W := by
+  rw [rightUnitor_naturality_assoc, hν, Category.assoc]
+
+/-- The morphism `T ⟶ W` induced by a natural family `V ⊗ Z ⟶ Z ⊗ W`. -/
+noncomputable def desc₀ {W : C} (ν : ∀ Z, V ⊗ Z ⟶ Z ⊗ W)
+    (hν : ∀ {Z Z' : C} (f : Z ⟶ Z'), V ◁ f ≫ ν Z' = ν Z ≫ f ▷ W) : K.T ⟶ W :=
+  (ρ_ K.T).inv ≫ K.desc (fun Z => (ρ_ (V ⊗ Z)).hom ≫ ν Z) (desc₀_natural ν hν)
+
+/-- The morphism induced by a natural family `V ⊗ Z ⟶ Z ⊗ W` factors that family. -/
+theorem u_desc₀ {W : C} (ν : ∀ Z, V ⊗ Z ⟶ Z ⊗ W)
+    (hν : ∀ {Z Z' : C} (f : Z ⟶ Z'), V ◁ f ≫ ν Z' = ν Z ≫ f ▷ W) (Z : C) :
+    K.u Z ≫ Z ◁ K.desc₀ ν hν = ν Z := by
+  have h := K.u_desc (fun Z => (ρ_ (V ⊗ Z)).hom ≫ ν Z) (desc₀_natural ν hν) Z
+  dsimp only [desc₀]
+  calc
+    _ = (ρ_ (V ⊗ Z)).inv ≫ (K.u Z ▷ 𝟙_ C ≫ (α_ Z K.T (𝟙_ C)).hom ≫
+          Z ◁ K.desc (fun Z => (ρ_ (V ⊗ Z)).hom ≫ ν Z) (desc₀_natural ν hν)) := by
+      monoidal
+    _ = _ := by rw [h]; simp
+
 section Center
 
 variable [LeftRigidCategory C]
@@ -155,6 +178,15 @@ variable [LeftRigidCategory C]
 /-- The half-braiding of a conjugation coend in a category with left duals. -/
 noncomputable def halfBraiding : HalfBraiding K.T :=
   K.laxHalfBraiding.toHalfBraiding
+
+/-- The conjugation coend as an object of the Drinfeld centre. -/
+@[reducible]
+noncomputable def center : Center C :=
+  ⟨K.T, K.halfBraiding⟩
+
+/-- The components of the half-braiding of a conjugation coend are the morphisms `β`. -/
+@[simp]
+theorem halfBraiding_β_hom (U : C) : (K.halfBraiding.β U).hom = K.β U := rfl
 
 end Center
 

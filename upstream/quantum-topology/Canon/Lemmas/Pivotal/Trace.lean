@@ -1,0 +1,132 @@
+/-
+Copyright 2026 Anthropic PBC. Apache-2.0.
+Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
+-/
+module
+/-
+Traces and partial traces with respect to two-sided duals.
+-/
+public import Canon.Lemmas.Pivotal.Mates
+
+@[expose] public section
+/-! # Traces and partial traces for two-sided duals -/
+
+open CategoryTheory MonoidalCategory
+
+universe v u
+
+namespace Pivotal
+
+variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
+
+/-- The right trace of `f : X ⟶ X` with respect to a two-sided dual `X'`:
+`𝟙 ⟶ X ⊗ X' ⟶ X ⊗ X' ⟶ 𝟙`. -/
+def rightTrace (X X' : C) [ExactPairing X X'] [ExactPairing X' X] (f : X ⟶ X) : 𝟙_ C ⟶ 𝟙_ C :=
+  η_ X X' ≫ f ▷ X' ≫ ε_ X' X
+
+/-- The left trace of `f : X ⟶ X` with respect to a two-sided dual `X'`:
+`𝟙 ⟶ X' ⊗ X ⟶ X' ⊗ X ⟶ 𝟙`. -/
+def leftTrace (X X' : C) [ExactPairing X X'] [ExactPairing X' X] (f : X ⟶ X) : 𝟙_ C ⟶ 𝟙_ C :=
+  η_ X' X ≫ X' ◁ f ≫ ε_ X X'
+
+/-- The partial trace over the right tensor factor `X` of `h : V ⊗ X ⟶ W ⊗ X`. -/
+def rightPartialTrace (X X' : C) [ExactPairing X X'] [ExactPairing X' X] {V W : C}
+    (h : V ⊗ X ⟶ W ⊗ X) : V ⟶ W :=
+  (ρ_ V).inv ≫ V ◁ η_ X X' ≫ (α_ V X X').inv ≫ h ▷ X' ≫ (α_ W X X').hom ≫ W ◁ ε_ X' X ≫
+    (ρ_ W).hom
+
+/-- The partial trace over the left tensor factor `X` of `h : X ⊗ V ⟶ X ⊗ W`. -/
+def leftPartialTrace (X X' : C) [ExactPairing X X'] [ExactPairing X' X] {V W : C}
+    (h : X ⊗ V ⟶ X ⊗ W) : V ⟶ W :=
+  (λ_ V).inv ≫ η_ X' X ▷ V ≫ (α_ X' X V).hom ≫ X' ◁ h ≫ (α_ X' X W).inv ≫ ε_ X X' ▷ W ≫
+    (λ_ W).hom
+
+section
+
+variable (X X' Y Y' : C) [ExactPairing X X'] [ExactPairing X' X] [ExactPairing Y Y']
+  [ExactPairing Y' Y]
+
+/-- The right trace on `V ⊗ X`, for the tensor pairings, is the right trace on `V` of the
+partial trace over `X`. -/
+theorem rightTrace_tensor {V V' : C} [ExactPairing V V'] [ExactPairing V' V]
+    (h : V ⊗ X ⟶ V ⊗ X) :
+    rightTrace (V ⊗ X) (X' ⊗ V') h = rightTrace V V' (rightPartialTrace X X' h) := by
+  dsimp only [rightTrace, rightPartialTrace]
+  rw [ExactPairing.tensor_coevaluation, ExactPairing.tensor_evaluation]
+  monoidal
+
+/-- The left trace on `X ⊗ V`, for the tensor pairings, is the left trace on `V` of the
+partial trace over `X`. -/
+theorem leftTrace_tensor {V V' : C} [ExactPairing V V'] [ExactPairing V' V]
+    (h : X ⊗ V ⟶ X ⊗ V) :
+    leftTrace (X ⊗ V) (V' ⊗ X') h = leftTrace V V' (leftPartialTrace X X' h) := by
+  dsimp only [leftTrace, leftPartialTrace]
+  rw [ExactPairing.tensor_coevaluation, ExactPairing.tensor_evaluation]
+  monoidal
+
+/-- The right partial trace commutes with precomposition on the untraced strand. -/
+theorem rightPartialTrace_comp_left {U V W : C} (g : U ⟶ V) (h : V ⊗ X ⟶ W ⊗ X) :
+    rightPartialTrace X X' (g ▷ X ≫ h) = g ≫ rightPartialTrace X X' h := by
+  dsimp only [rightPartialTrace]
+  calc
+    _ = 𝟙 _ ⊗≫ (U ◁ η_ X X' ≫ g ▷ (X ⊗ X')) ⊗≫ h ▷ X' ⊗≫ W ◁ ε_ X' X ⊗≫ 𝟙 _ := by monoidal
+    _ = _ := by rw [whisker_exchange]; monoidal
+
+/-- The right partial trace commutes with postcomposition on the untraced strand. -/
+theorem rightPartialTrace_comp_right {U V W : C} (h : V ⊗ X ⟶ W ⊗ X) (g : W ⟶ U) :
+    rightPartialTrace X X' (h ≫ g ▷ X) = rightPartialTrace X X' h ≫ g := by
+  dsimp only [rightPartialTrace]
+  calc
+    _ = 𝟙 _ ⊗≫ V ◁ η_ X X' ⊗≫ h ▷ X' ⊗≫ (g ▷ (X ⊗ X') ≫ U ◁ ε_ X' X) ⊗≫ 𝟙 _ := by monoidal
+    _ = _ := by rw [← whisker_exchange]; monoidal
+
+/-- The right partial trace over `X ⊗ Y`, for the tensor pairings, is the iterated partial
+trace: first over `Y`, then over `X`. -/
+theorem rightPartialTrace_tensor {V W : C} (h : V ⊗ (X ⊗ Y) ⟶ W ⊗ (X ⊗ Y)) :
+    rightPartialTrace (X ⊗ Y) (Y' ⊗ X') h =
+      rightPartialTrace X X' (rightPartialTrace Y Y' ((α_ V X Y).hom ≫ h ≫ (α_ W X Y).inv)) := by
+  dsimp only [rightPartialTrace]
+  rw [ExactPairing.tensor_coevaluation, ExactPairing.tensor_evaluation]
+  monoidal
+
+/-- The right partial trace of a morphism whiskered on the left by a bystander `Z`. -/
+theorem rightPartialTrace_whiskerLeft {V W : C} (Z : C) (a : V ⊗ X ⟶ W ⊗ X) :
+    rightPartialTrace X X' ((α_ Z V X).hom ≫ Z ◁ a ≫ (α_ Z W X).inv) =
+      Z ◁ rightPartialTrace X X' a := by
+  dsimp only [rightPartialTrace]
+  monoidal
+
+/-- Cyclicity of the right trace: `tr (f ≫ g) = tr (g ≫ f)` when the mates of `f` agree. -/
+theorem rightTrace_cyclic (f : X ⟶ Y) (hf : MatesAgree X X' Y Y' f) (g : Y ⟶ X) :
+    rightTrace X X' (f ≫ g) = rightTrace Y Y' (g ≫ f) := by
+  dsimp only [rightTrace]
+  calc
+    _ = (η_ X X' ≫ f ▷ X') ≫ g ▷ X' ≫ ε_ X' X := by simp
+    _ = η_ Y Y' ≫ (Y ◁ rightMate X X' Y Y' f ≫ g ▷ X') ≫ ε_ X' X := by
+      rw [← coevaluation_rightMate X X' Y Y' f]; simp
+    _ = η_ Y Y' ≫ g ▷ Y' ≫ (X ◁ leftMate X X' Y Y' f ≫ ε_ X' X) := by
+      rw [whisker_exchange, hf]; simp
+    _ = _ := by rw [leftMate_evaluation X X' Y Y' f]; simp
+
+end
+
+section
+
+variable (X X' X'' : C) [ExactPairing X X'] [ExactPairing X' X] [ExactPairing X X'']
+  [ExactPairing X'' X]
+
+/-- The right trace does not depend on the two-sided dual: two duals `X'`, `X''` of `X` for
+which the two mates of the identity of `X` agree give the same trace. -/
+theorem rightTrace_eq_of_matesAgree (h : MatesAgree X X' X X'' (𝟙 X)) (f : X ⟶ X) :
+    rightTrace X X' f = rightTrace X X'' f := by
+  simpa using rightTrace_cyclic X X' X X'' (𝟙 X) h f
+
+end
+
+section
+
+variable (X X' : C) [ExactPairing X X'] [ExactPairing X' X]
+
+end
+
+end Pivotal

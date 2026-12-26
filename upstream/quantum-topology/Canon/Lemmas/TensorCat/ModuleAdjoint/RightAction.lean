@@ -54,10 +54,6 @@ variable {M : Type u₂} [Category.{v₂} M] [MonoidalRightAction D M]
 
 attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
 
-section Dictionary
-
-end Dictionary
-
 variable {F : M ⥤ N} {G : N ⥤ M} (adj : F ⊣ G)
 
 section RightAdjoint

@@ -96,8 +96,4 @@ variable {F G : C ⥤ D} [F.Monoidal] [G.Monoidal] (τ : F ⟶ G) [NatTrans.IsMo
 
 end NatTrans.IsMonoidal
 
-namespace LaxMonoidalFunctor
-
-end LaxMonoidalFunctor
-
 end CategoryTheory

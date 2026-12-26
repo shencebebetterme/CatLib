@@ -1,0 +1,71 @@
+/-
+Copyright 2026 Anthropic PBC. Apache-2.0.
+Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
+-/
+module
+/-
+The double braiding and the encircling operator in a braided monoidal category.
+-/
+public import Canon.Lemmas.Pivotal.Trace
+public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
+
+@[expose] public section
+/-! # Encircling a strand by a loop -/
+
+open CategoryTheory MonoidalCategory
+
+universe v u
+
+namespace Pivotal
+
+variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
+
+/-- The double braiding (monodromy) `c_{X,V} ∘ c_{V,X}` on `V ⊗ X`. -/
+def monodromy (V X : C) : V ⊗ X ⟶ V ⊗ X := (β_ V X).hom ≫ (β_ X V).hom
+
+/-- The double braiding with a tensor product, by the hexagon identities. -/
+theorem monodromy_tensor (V X Y : C) :
+    (α_ V X Y).hom ≫ monodromy V (X ⊗ Y) ≫ (α_ V X Y).inv =
+      (β_ V X).hom ▷ Y ≫ ((α_ X V Y).hom ≫ X ◁ monodromy V Y ≫ (α_ X V Y).inv) ≫
+        (β_ X V).hom ▷ Y := by
+  simp [monodromy]
+
+/-- The double braiding is natural in the second variable. -/
+theorem monodromy_naturality_right (V : C) {X Y : C} (f : X ⟶ Y) :
+    V ◁ f ≫ monodromy V Y = monodromy V X ≫ V ◁ f := by
+  simp [monodromy]
+
+/-- The double braiding is natural in the first variable. -/
+theorem monodromy_naturality_left {V W : C} (g : V ⟶ W) (X : C) :
+    g ▷ X ≫ monodromy W X = monodromy V X ≫ g ▷ X := by
+  simp [monodromy]
+
+/-- Conjugating the double braiding on `V ⊗ X` by the braiding gives the double braiding on
+`X ⊗ V`. -/
+theorem braiding_comp_monodromy (V X : C) :
+    (β_ V X).hom ≫ monodromy X V = monodromy V X ≫ (β_ V X).hom := by
+  simp [monodromy]
+
+variable (X X' Y Y' : C) [ExactPairing X X'] [ExactPairing X' X] [ExactPairing Y Y']
+  [ExactPairing Y' Y]
+
+/-- The endomorphism of `V` obtained by encircling the strand `V` with a loop coloured by `X`:
+the partial trace over `X` of the double braiding on `V ⊗ X`. -/
+def encircle (V : C) : V ⟶ V := rightPartialTrace X X' (monodromy V X)
+
+/-- A loop coloured `X ⊗ Y` (with the tensor pairings) is a loop coloured `Y` followed by a loop
+coloured `X`. -/
+theorem encircle_tensor (V : C) :
+    encircle (X ⊗ Y) (Y' ⊗ X') V = encircle Y Y' V ≫ encircle X X' V := by
+  have h1 : rightPartialTrace Y Y' ((α_ V X Y).hom ≫ monodromy V (X ⊗ Y) ≫ (α_ V X Y).inv) =
+      (β_ V X).hom ≫ X ◁ encircle Y Y' V ≫ (β_ X V).hom := by
+    rw [monodromy_tensor, rightPartialTrace_comp_left, rightPartialTrace_comp_right,
+      rightPartialTrace_whiskerLeft]
+    rfl
+  have h3 : (β_ V X).hom ≫ X ◁ encircle Y Y' V ≫ (β_ X V).hom =
+      encircle Y Y' V ▷ X ≫ monodromy V X := by
+    simp [monodromy]
+  rw [encircle, rightPartialTrace_tensor, h1, h3, rightPartialTrace_comp_left]
+  rfl
+
+end Pivotal

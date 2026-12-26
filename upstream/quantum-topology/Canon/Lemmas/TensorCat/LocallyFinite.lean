@@ -1,0 +1,62 @@
+/-
+Copyright 2026 Anthropic PBC. Apache-2.0.
+Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
+-/
+module
+/-
+The Mathlib structures behind the classes of `Canon.TensorCat.Basic`.
+-/
+public import Canon.TensorCat.Basic
+
+@[expose] public section
+/-! # Structures carried by locally finite and multitensor categories -/
+
+namespace TensorCat
+
+open CategoryTheory CategoryTheory.Limits MonoidalCategory
+
+universe w v u
+
+section Abelian
+
+variable (k : Type w) [Field k] (C : Type u) [Category.{v} C] [inst : Preadditive C]
+  [Linear k C]
+
+/-- The abelian structure of a locally finite category. Its preadditive structure is the
+given one by definition, so that no two additions on morphisms are in play. -/
+@[reducible]
+def IsLocallyFinite.toAbelian [h : IsLocallyFinite k C] : Abelian C :=
+  { inst with
+    normalMonoOfMono := by
+      obtain ⟨a, rfl⟩ := h.abelian
+      exact a.normalMonoOfMono
+    normalEpiOfEpi := by
+      obtain ⟨a, rfl⟩ := h.abelian
+      exact a.normalEpiOfEpi
+    has_finite_products := by
+      obtain ⟨a, rfl⟩ := h.abelian
+      exact a.has_finite_products
+    has_kernels := by
+      obtain ⟨a, rfl⟩ := h.abelian
+      exact a.has_kernels
+    has_cokernels := by
+      obtain ⟨a, rfl⟩ := h.abelian
+      exact a.has_cokernels }
+
+/-- A locally finite category has finite biproducts. -/
+theorem IsLocallyFinite.hasFiniteBiproducts [IsLocallyFinite k C] : HasFiniteBiproducts C :=
+  letI := IsLocallyFinite.toAbelian k C
+  Abelian.hasFiniteBiproducts
+
+end Abelian
+
+section Rigid
+
+variable (k : Type w) [Field k] (C : Type u) [Category.{v} C] [Preadditive C] [Linear k C]
+  [MonoidalCategory C]
+
+variable {C}
+
+end Rigid
+
+end TensorCat

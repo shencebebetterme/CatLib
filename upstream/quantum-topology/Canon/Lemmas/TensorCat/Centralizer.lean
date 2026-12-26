@@ -92,6 +92,16 @@ theorem Centralize.of_exactPairing_left {X X' Y : C} [ExactPairing X' X] (h : Ce
 
 /-! ### Centralizers of classes of objects -/
 
+/-- Centralizers are closed under retracts. -/
+theorem centralizer_of_retract {P : ObjectProperty C} {X X' : C} (r : Retract X' X)
+    (h : centralizer P X) : centralizer P X' :=
+  fun Y hY => (h Y hY).of_retract r
+
+/-- Centralizers are closed under isomorphisms. -/
+theorem centralizer_of_iso {P : ObjectProperty C} {X X' : C} (e : X ≅ X')
+    (h : centralizer P X) : centralizer P X' :=
+  fun Y hY => (h Y hY).of_iso_left e
+
 /-! ### The Müger centre -/
 
 end TensorCat

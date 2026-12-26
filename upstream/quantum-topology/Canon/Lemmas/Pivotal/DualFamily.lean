@@ -7,7 +7,18 @@ public import Canon.Lemmas.Center.Mate
 public import Mathlib.CategoryTheory.Preadditive.HomOrthogonal
 
 @[expose] public section
-/-! # Mates are bijective; duals of Hom-orthogonal families -/
+/-!
+# Mates are bijective; duals of Hom-orthogonal families
+
+For exact pairings `(X, X')` and `(Y, Y')` the mate construction of
+`Canon.Lemmas.Pivotal.Mates` is a bijection between morphisms `X ⟶ Y` and morphisms `Y' ⟶ X'`
+(`Pivotal.rightMateEquiv`), it sends identities to identities, and it is additive and linear
+when the tensor product is. Consequences for a family `X : I → C` with duals `X' : I → C`:
+
+* `Pivotal.homOrthogonal_dual`: if `X` is Hom-orthogonal, so is `X'`;
+* `Pivotal.scalarEnd_dual`: if every endomorphism of `X` is a scalar, the same holds for `X'`;
+* `Pivotal.id_ne_zero_dual`: if `X` is not a zero object, neither is `X'`.
+-/
 
 open CategoryTheory MonoidalCategory
 
@@ -63,9 +74,31 @@ def rightMateEquiv : (X ⟶ Y) ≃ (Y' ⟶ X') where
 
 end
 
+/-- The dual family of a Hom-orthogonal family is Hom-orthogonal. -/
+theorem homOrthogonal_dual {I : Type*} {X X' : I → C} [∀ i, ExactPairing (X i) (X' i)]
+    (o : HomOrthogonal X) : HomOrthogonal X' := fun i j hij =>
+  haveI := o hij.symm
+  (rightMateEquiv (X j) (X' j) (X i) (X' i)).symm.subsingleton
+
 section preadditive
 
 variable [Preadditive C] [MonoidalPreadditive C] (X X' : C) [ExactPairing X X']
+
+/-- If `X` is not a zero object, neither is a dual of `X`. -/
+theorem id_ne_zero_dual (h : 𝟙 X ≠ 0) : 𝟙 X' ≠ 0 := by
+  intro h'
+  apply h
+  rw [← leftMate_rightMate X X' X X' (𝟙 X), CenterInduction.rightMate_id, h']
+  simp [leftMate]
+
+/-- If every endomorphism of `X` is a scalar multiple of the identity, the same holds for a
+dual of `X`. -/
+theorem scalarEnd_dual {k : Type*} [Semiring k] [Linear k C] [MonoidalLinear k C]
+    (hs : ∀ f : X ⟶ X, ∃ c : k, f = c • 𝟙 X) (g : X' ⟶ X') : ∃ c : k, g = c • 𝟙 X' := by
+  obtain ⟨c, hc⟩ := hs (leftMate X' X X' X g)
+  refine ⟨c, ?_⟩
+  rw [← rightMate_leftMate X X' X X' g, hc, ← CenterInduction.rightMate_id X X']
+  simp [rightMate]
 
 end preadditive
 

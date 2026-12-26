@@ -7,17 +7,12 @@ module
 General lemmas on objects of finite length and on semisimple objects.
 -/
 public import Canon.Lemmas.TensorCat.JordanHolder
-public import Canon.TensorCat.Basic
-public import Mathlib.Algebra.BigOperators.Fin
+public import Canon.Lemmas.TensorCat.SemisimpleDirectSum
 public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.Algebra.Polynomial.RingDivision
 public import Mathlib.CategoryTheory.Idempotents.Basic
-public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
-public import Mathlib.CategoryTheory.Preadditive.Biproducts
-public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.FieldTheory.Minpoly.Field
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.RingTheory.PrincipalIdealDomain
 
 @[expose] public section

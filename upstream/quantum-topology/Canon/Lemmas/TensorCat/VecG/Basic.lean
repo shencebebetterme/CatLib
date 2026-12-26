@@ -1,0 +1,56 @@
+/-
+Copyright 2026 Anthropic PBC. Apache-2.0.
+Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
+-/
+module
+/-
+Graded vector spaces in the matrix model: entries of the matrices of morphisms.
+-/
+public import Canon.TensorCat.VecG
+
+@[expose] public section
+/-! # Matrix entries of morphisms of `Vec_G^ω` -/
+
+universe u v
+
+open CategoryTheory
+
+namespace TensorCat
+
+namespace VecG
+
+variable {k : Type u} [CommRing k] {G : Type v} [Group G]
+  {ω : groupCohomology.mulCocycles₃ G kˣ} {X Y : VecG k ω}
+
+@[simp]
+theorem mat_id_apply (X : VecG k ω) (i j : X.ι) : mat (𝟙 X) i j = if i = j then 1 else 0 :=
+  Matrix.one_apply
+
+theorem mat_id_apply_self (X : VecG k ω) (i : X.ι) : mat (𝟙 X) i i = 1 :=
+  Matrix.one_apply_eq i
+
+@[simp]
+theorem mat_zero_apply (i : X.ι) (j : Y.ι) : mat (0 : X ⟶ Y) i j = 0 := rfl
+
+@[simp]
+theorem mat_smul_apply (a : k) (f : X ⟶ Y) (i : X.ι) (j : Y.ι) :
+    mat (a • f) i j = a * mat f i j := rfl
+
+/-- The matrix of a morphism, as a linear map. -/
+def matLinear (X Y : VecG k ω) : (X ⟶ Y) →ₗ[k] Matrix X.ι Y.ι k :=
+  (homSubmodule k X.deg Y.deg).subtype
+
+theorem matLinear_injective : Function.Injective (matLinear X Y) := mat_injective
+
+theorem mat_sum {J : Type*} (s : Finset J) (f : J → (X ⟶ Y)) :
+    mat (∑ j ∈ s, f j) = ∑ j ∈ s, mat (f j) :=
+  map_sum (matLinear X Y) f s
+
+@[simp]
+theorem mat_sum_apply {J : Type*} (s : Finset J) (f : J → (X ⟶ Y)) (i : X.ι) (j : Y.ι) :
+    mat (∑ l ∈ s, f l) i j = ∑ l ∈ s, mat (f l) i j := by
+  rw [mat_sum, Matrix.sum_apply]
+
+end VecG
+
+end TensorCat

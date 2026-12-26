@@ -1,0 +1,67 @@
+/-
+Copyright 2026 Anthropic PBC. Apache-2.0.
+Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
+-/
+module
+/-
+Additivity and linearity of traces and partial traces; traces over decompositions.
+-/
+public import Canon.Lemmas.Pivotal.Trace
+public import Mathlib.CategoryTheory.Monoidal.Linear
+
+@[expose] public section
+/-! # Traces in preadditive and linear monoidal categories -/
+
+open CategoryTheory MonoidalCategory
+
+universe v u
+
+namespace Pivotal
+
+variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
+  [MonoidalPreadditive C]
+
+section additive
+
+variable (X X' : C) [ExactPairing X X'] [ExactPairing X' X]
+
+/-- The right trace is additive. -/
+theorem rightTrace_add (f g : X ⟶ X) :
+    rightTrace X X' (f + g) = rightTrace X X' f + rightTrace X X' g := by
+  simp [rightTrace]
+
+/-- The right partial trace commutes with finite sums. -/
+theorem rightPartialTrace_sum {V W : C} {J : Type*} (s : Finset J) (h : J → (V ⊗ X ⟶ W ⊗ X)) :
+    rightPartialTrace X X' (∑ j ∈ s, h j) = ∑ j ∈ s, rightPartialTrace X X' (h j) := by
+  simp [rightPartialTrace, sum_whiskerRight, Preadditive.comp_sum,
+    Preadditive.sum_comp]
+
+end additive
+
+section linear
+
+variable {k : Type*} [Semiring k] [Linear k C] [MonoidalLinear k C]
+
+variable (X X' : C) [ExactPairing X X'] [ExactPairing X' X]
+
+/-- The right trace is `k`-linear. -/
+theorem rightTrace_smul (a : k) (f : X ⟶ X) :
+    rightTrace X X' (a • f) = a • rightTrace X X' f := by
+  simp [rightTrace]
+
+/-- The left trace is `k`-linear. -/
+theorem leftTrace_smul (a : k) (f : X ⟶ X) :
+    leftTrace X X' (a • f) = a • leftTrace X X' f := by
+  simp [leftTrace]
+
+end linear
+
+section decomposition
+
+variable (X X' : C) [ExactPairing X X'] [ExactPairing X' X]
+variable {J : Type*} (s : Finset J) (Z Z' : J → C) [∀ j, ExactPairing (Z j) (Z' j)]
+  [∀ j, ExactPairing (Z' j) (Z j)]
+
+end decomposition
+
+end Pivotal

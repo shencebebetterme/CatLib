@@ -52,10 +52,6 @@ theorem exists_isFactorizationFunctor (hrig : Nonempty (RigidCategory C)) :
 variable {P : Type (v + 1)} [Category.{v} P] [Preadditive P] [Linear k P]
 variable {T : C ⥤ C ⥤ P} {G : P ⥤ DrinfeldCenter C}
 
-namespace IsFactorizationFunctor
-
-end IsFactorizationFunctor
-
 end Finite
 
 end TensorCat

@@ -8,14 +8,9 @@ Finiteness and semisimplicity of the category of finitely generated modules, and
 numbers.
 -/
 public import Canon.Lemmas.TensorCat.FiniteModules.Basic
-public import Canon.TensorCat.Basic
-public import Mathlib.Algebra.BigOperators.Fin
+public import Canon.Lemmas.TensorCat.SemisimpleDirectSum
 public import Mathlib.Algebra.DualNumber
-public import Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms
-public import Mathlib.CategoryTheory.Preadditive.Biproducts
-public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-public import Mathlib.Logic.Equiv.Fin.Basic
 public import Mathlib.Logic.Small.Basic
 public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.RingTheory.SimpleModule.Basic

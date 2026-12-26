@@ -7,7 +7,7 @@ module
 Duals of simple objects are simple.
 -/
 public import Canon.Lemmas.Pivotal.DualFamily
-public import Canon.TensorCat.Basic
+public import Canon.Lemmas.TensorCat.LocallyFinite
 
 @[expose] public section
 /-! # Duals of simple objects -/

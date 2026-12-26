@@ -10,7 +10,18 @@ two mates of a morphism between objects with two-sided duals agree.
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
 @[expose] public section
-/-! # Mates for arbitrary exact pairings -/
+/-!
+# Mates for arbitrary exact pairings
+
+Mathlib defines adjoint mates only for the chosen duals of `HasRightDual` / `HasLeftDual`.
+Here the dual objects are explicit, so that an object `X'` may serve as a dual of `X` on both
+sides: `ExactPairing X X'` (coevaluation `𝟙 ⟶ X ⊗ X'`, evaluation `X' ⊗ X ⟶ 𝟙`) and
+`ExactPairing X' X` (coevaluation `𝟙 ⟶ X' ⊗ X`, evaluation `X ⊗ X' ⟶ 𝟙`).
+
+A morphism `f : X ⟶ Y` between objects with such two-sided duals has two mates `Y' ⟶ X'`;
+`Pivotal.MatesAgree` says that they coincide. In a pivotal category (two-sided duals chosen
+for all objects, as in Turaev–Virelizier) this holds for every morphism.
+-/
 
 open CategoryTheory MonoidalCategory
 
@@ -30,6 +41,12 @@ def rightMate (X X' Y Y' : C) [ExactPairing X X'] [ExactPairing Y Y'] (f : X ⟶
 (coevaluation `𝟙 ⟶ X' ⊗ X`, evaluation `Y ⊗ Y' ⟶ 𝟙`). -/
 def leftMate (X X' Y Y' : C) [ExactPairing X' X] [ExactPairing Y' Y] (f : X ⟶ Y) : Y' ⟶ X' :=
   (λ_ Y').inv ≫ η_ X' X ▷ Y' ≫ (X' ◁ f) ▷ Y' ≫ (α_ X' Y Y').hom ≫ X' ◁ ε_ Y' Y ≫ (ρ_ X').hom
+
+/-- The two mates of `f : X ⟶ Y`, with respect to two-sided duals `X'` of `X` and `Y'` of `Y`,
+coincide. -/
+def MatesAgree (X X' Y Y' : C) [ExactPairing X X'] [ExactPairing X' X] [ExactPairing Y Y']
+    [ExactPairing Y' Y] (f : X ⟶ Y) : Prop :=
+  rightMate X X' Y Y' f = leftMate X X' Y Y' f
 
 section
 
@@ -76,6 +93,21 @@ theorem coevaluation_leftMate [ExactPairing X' X] [ExactPairing Y' Y] (f : X ⟶
     _ = η_ X' X ⊗≫ ((X' ⊗ X) ◁ η_ Y' Y ≫ (X' ◁ f) ▷ (Y' ⊗ Y)) ⊗≫ X' ◁ ε_ Y' Y ▷ Y ⊗≫ 𝟙 _ := by
       rw [whisker_exchange]; monoidal
     _ = η_ X' X ⊗≫ X' ◁ f ⊗≫ X' ◁ (Y ◁ η_ Y' Y ⊗≫ ε_ Y' Y ▷ Y) ⊗≫ 𝟙 _ := by
+      rw [whisker_exchange]; monoidal
+    _ = _ := by
+      rw [ExactPairing.coevaluation_evaluation'']; monoidal
+
+/-- Sliding `f` through the evaluation `Y ⊗ Y' ⟶ 𝟙` turns it into its left mate. -/
+theorem leftMate_evaluation [ExactPairing X' X] [ExactPairing Y' Y] (f : X ⟶ Y) :
+    X ◁ leftMate X X' Y Y' f ≫ ε_ X' X = f ▷ Y' ≫ ε_ Y' Y := by
+  dsimp only [leftMate]
+  calc
+    _ = 𝟙 _ ⊗≫ X ◁ η_ X' X ▷ Y' ⊗≫ X ◁ X' ◁ f ▷ Y' ⊗≫
+          ((X ⊗ X') ◁ ε_ Y' Y ≫ ε_ X' X ▷ 𝟙_ C) ⊗≫ 𝟙 _ := by
+      monoidal
+    _ = 𝟙 _ ⊗≫ X ◁ η_ X' X ▷ Y' ⊗≫ ((X ⊗ X') ◁ f ≫ ε_ X' X ▷ Y) ▷ Y' ⊗≫ ε_ Y' Y := by
+      rw [whisker_exchange]; monoidal
+    _ = 𝟙 _ ⊗≫ (X ◁ η_ X' X ⊗≫ ε_ X' X ▷ X) ▷ Y' ⊗≫ f ▷ Y' ⊗≫ ε_ Y' Y := by
       rw [whisker_exchange]; monoidal
     _ = _ := by
       rw [ExactPairing.coevaluation_evaluation'']; monoidal

@@ -25,12 +25,6 @@ finite tensor category instances. The supporting proofs are private imports.
 
 ## Rank finiteness
 
-The [weakly integral case](../../CatLib/FusionCategory/Finiteness/IntegralRank.lean)
-is an independent implementation of the R221 class equation argument using
-CatLib's vacuum multiplicities and integral constituents.
-
-## Rank finiteness
-
 The following arguments use CatLib's native definitions and proofs. They can
 be checked together in [ModularRankFiniteness](../../results/ModularRankFiniteness.lean).
 
@@ -45,3 +39,11 @@ be checked together in [ModularRankFiniteness](../../results/ModularRankFinitene
 * R227 uses [gauging and marked categories](../../CatLib/FusionCategory/Finiteness/CrossedRank.lean)
   and [inversion of crossed equivalences](../../CatLib/TensorCategory/Crossed/EquivalenceOperations.lean).
   It requires a fixed finite group and allows nonfaithful gradings.
+
+## Twisted centers
+
+R1102 and R1103 use the graded matrix category, the positive twist of its
+Drinfeld center, and the Mignard–Schauenburg calculations. The two starting
+points are the [order 55 construction](Canon/Lemmas/TensorCat/MignardSchauenburg/OrderFiftyFive.lean)
+and the [family of arbitrary size](Canon/TensorCat/SameModularData/Proofs.lean).
+Only the trace identities required in this calculation are included.
