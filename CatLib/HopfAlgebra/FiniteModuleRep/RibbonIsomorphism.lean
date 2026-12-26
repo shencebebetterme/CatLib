@@ -6,6 +6,7 @@ Created: 2026-12-12 14:27:10 +08:00
 module
 
 public import CatLib.HopfAlgebra.FiniteModuleRep.RibbonRecovery
+public import CatLib.QuantumTopology.HopfRibbon
 public import CatLib.HopfAlgebra.FiniteModuleRep.Restriction
 
 /-! # Isomorphism classes of ribbon elements
@@ -29,26 +30,27 @@ def PreservesR (e : H ≃ₐc[k] H) : Prop :=
 
 variable {q}
 
-theorem PreservesR.symm {e : H ≃ₐc[k] H} (h : q.PreservesR e) : q.PreservesR e.symm := by
-  unfold PreservesR
-  conv_lhs => rw [← show _ = q.R.val from h]
-  rw [TensorProduct.map_map]
-  have t : e.symm.toAlgEquiv.toLinearMap ∘ₗ e.toAlgEquiv.toLinearMap = LinearMap.id :=
-    LinearMap.ext e.symm_apply_apply
-  rw [t, TensorProduct.map_id, LinearMap.id_apply]
+theorem PreservesR.symm {e : H ≃ₐc[k] H} (h : q.PreservesR e) : q.PreservesR e.symm :=
+  MapsR.symm (show MapsR q q e from h)
 
 theorem PreservesR.trans {e f : H ≃ₐc[k] H} (h : q.PreservesR e) (j : q.PreservesR f) :
-    q.PreservesR (e.trans f) := by
-  unfold PreservesR at *
-  change TensorProduct.map (f.toAlgEquiv.toLinearMap ∘ₗ e.toAlgEquiv.toLinearMap)
-    (f.toAlgEquiv.toLinearMap ∘ₗ e.toAlgEquiv.toLinearMap) q.R.val = q.R.val
-  rw [← TensorProduct.map_map, h, j]
+    q.PreservesR (e.trans f) :=
+  MapsR.trans (show MapsR q q e from h) (show MapsR q q f from j)
 
 variable (q)
 
 /-- A quasitriangular Hopf automorphism carries the first ribbon element to the second. -/
 def RibbonIsomorphic (r s : q.RibbonElement) : Prop :=
   ∃ e : H ≃ₐc[k] H, q.PreservesR e ∧ e r.v.val = s.v.val
+
+/-- The orbit relation is equality after transport in the ribbon family. -/
+theorem ribbonIsomorphic_iff_map (r s : q.RibbonElement) :
+    q.RibbonIsomorphic r s ↔ ∃ (e : H ≃ₐc[k] H) (h : MapsR q q e), r.map h = s := by
+  constructor
+  · rintro ⟨e, h, w⟩
+    exact ⟨e, h, RibbonElement.ext_val w⟩
+  · rintro ⟨e, h, rfl⟩
+    exact ⟨e, h, rfl⟩
 
 theorem ribbonIsomorphic_equivalence : Equivalence q.RibbonIsomorphic where
   refl r := ⟨BialgEquiv.refl k H, by

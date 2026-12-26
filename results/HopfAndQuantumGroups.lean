@@ -11,7 +11,7 @@ public import CatLib.HopfAlgebra.GroupAlgebraIntegral
 public import CatLib.HopfAlgebra.Exponent.Dimension
 public import CatLib.HopfAlgebra.HigherIndicators.Second
 public import CatLib.HopfAlgebra.PrimeDimensionClassification
-public import CatLib.HopfAlgebra.QuantumDouble.SimpleDimension
+public import CatLib.HopfAlgebra.QuantumDouble.SemisimpleRibbon
 public import CatLib.HopfAlgebra.GrouplikeLines
 public import CatLib.HopfAlgebra.SubalgebraFreeness
 public import CatLib.HopfAlgebra.IntegralPairingNakayama
@@ -132,6 +132,22 @@ twisted double illustrates how an associator modifies coassociativity.
 #check CatLib.QuantumDouble.simple_presented_finrank_dvd
 #check CatLib.QuasitriangularStructure.RibbonElement
 #check CatLib.QuasitriangularStructure.ribbonOne
+#check CatLib.QuasitriangularStructure.ribbonEquiv
+#check CatLib.QuasitriangularStructure.MapsR.ribbonEquiv
+
+-- The center, the presentation and the tensor product model have the same R.
+#check CatLib.QuantumDouble.bialgebraComparison
+#check CatLib.QuantumDouble.tensorModel
+#check CatLib.QuantumDouble.tensorModel_mapsR
+#check CatLib.QuantumDouble.presentedTensorModel_mapsR
+#check CatLib.QuantumDouble.tensorModel_center_fiberEquivalent
+
+-- Kauffman–Radford on the same distinguished pair as the fourth-power identity.
+#check CatLib.HopfModulus.HasRibbonRoot
+#check CatLib.QuantumDouble.ribbon_iff
+#check CatLib.QuantumDouble.presented_repRibbon_iff
+#check CatLib.HopfModulus.hasRibbonRoot_of_involutive
+#check CatLib.QuantumDouble.hasRepRibbon
 
 /-! ## The twisted quantum double
 

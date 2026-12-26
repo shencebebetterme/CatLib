@@ -60,9 +60,11 @@ variable {k H}
 
 /-- Apply the winding automorphisms attached to the character and its
 convolution inverse on opposite legs of the coproduct. -/
-def wind (m : HopfModulus k H) (x : H) : H :=
-  Hopf.hitRight k (m.character.toLinearMap ∘ₗ antipode k)
-    (Hopf.hitLeft k m.character.toLinearMap x)
+def winding (χ : H →ₐ[k] k) : H →ₗ[k] H :=
+  Hopf.hitRight k (χ.toLinearMap ∘ₗ antipode k) ∘ₗ Hopf.hitLeft k χ.toLinearMap
+
+/-- The winding used in Radford's fourth-power identity. -/
+def wind (m : HopfModulus k H) (x : H) : H := winding m.character x
 
 theorem antipode_fourth (m : HopfModulus k H) (x : H) :
     (antipode k)^[4] x = m.groupLike * m.wind x * (↑m.groupLike⁻¹ : H) := by

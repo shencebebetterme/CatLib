@@ -49,3 +49,13 @@ example (k : Type*) [Field k] :
 #print axioms InvisibleInvolution.infinite_dimensional
 #print axioms InvisibleInvolution.hiddenRibbon
 #print axioms InvisibleInvolution.distinct_classes_same_twist
+
+example {A : Type*} [Ring A] [HopfAlgebra k A] (p : QuasitriangularStructure k A)
+    (e : H ≃ₐc[k] A) (h : MapsR q p e) :
+    (h.ribbonEquiv r).v.val = e r.v.val :=
+  RibbonElement.map_val h r
+
+#print axioms RibbonElement.isRibbonElement
+#print axioms ribbonEquiv
+#print axioms MapsR.ribbonEquiv
+#print axioms ribbonIsomorphic_iff_map

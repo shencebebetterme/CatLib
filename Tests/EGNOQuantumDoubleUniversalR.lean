@@ -5,6 +5,7 @@ Created: 2026-12-12 01:29:20 +08:00
 -/
 import CatLib.HopfAlgebra.QuantumDouble.UniversalRUniqueness
 import CatLib.HopfAlgebra.QuantumDouble.UniversalRFactorizable
+import CatLib.HopfAlgebra.QuantumDouble.SemisimpleRibbon
 
 open CatLib CatLib.QuantumDouble CategoryTheory WithConv
 open scoped TensorProduct RingTheory.LinearMap
@@ -50,3 +51,25 @@ example (h : 1 < Module.finrank k H) : ¬ (quasitriangular k H).IsTriangular :=
 #print axioms drinfeldEquiv_apply
 #print axioms drinfeldMap_bijective
 #print axioms not_isTriangular
+
+-- The two inclusions and their ordered products commute with the comparison.
+example (x : H) (φ : WithConv (Module.Dual k H)) :
+    tensorModel k H (ofDual k H φ * ofAlgebra k H x) =
+      Hopf.DrinfeldDouble.inl k H φ * Hopf.DrinfeldDouble.inr k H x := by
+  rw [map_mul, tensorModel_ofDual, tensorModel_ofAlgebra]
+
+example (m : HopfModulus k H) :
+    Nonempty (presentedQuasitriangular k H).RepRibbon ↔ m.HasRibbonRoot :=
+  presented_repRibbon_iff m
+
+example [CharZero k] [IsSemisimpleRing H] : Nonempty (quasitriangular k H).RibbonElement :=
+  hasRibbon k H
+
+#print axioms bialgebraComparison
+#print axioms tensorModel_mapsR
+#print axioms presentedTensorModel_mapsR
+#print axioms tensorModel_center_fiberEquivalent
+#print axioms ribbon_iff
+#print axioms repRibbon_iff
+#print axioms HopfModulus.hasRibbonRoot_of_involutive
+#print axioms hasRepRibbon

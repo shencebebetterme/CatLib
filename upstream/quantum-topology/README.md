@@ -130,5 +130,17 @@ of the superspaces of nondegenerate categories and Witt contexts.
   [prime dimension](../../CatLib/HopfAlgebra/PrimeDimensionClassification.lean).
   Scalar descent still works over arbitrary characteristic-zero fields.
 
+## Quantum doubles
+
+* The [tensor-product model of R857–859](../../CatLib/QuantumTopology/DrinfeldDouble.lean)
+  uses the order dual then algebra. The comparison with the reconstructed
+  and presented doubles identifies the inclusions, the R-matrices and the
+  underlying vector space functor. Its
+  [ordered realization argument](../../CatLib/HopfAlgebra/QuantumDouble/CanonicalComparison.lean)
+  works for any two bialgebra maps with the specified properties.
+* R860 gives the [Kauffman–Radford criterion](../../CatLib/HopfAlgebra/QuantumDouble/Ribbon.lean)
+  over an arbitrary field. The [semisimple corollary](../../CatLib/HopfAlgebra/QuantumDouble/SemisimpleRibbon.lean)
+  uses the trivial pair of square roots in characteristic zero.
+
 Files named `Additional.lean` extend the corresponding upstream module with
 selected declarations that were not needed in an earlier group of proofs.
