@@ -64,7 +64,8 @@ theorem GrothendieckRing.semisimple_unit_coeff_ne_zero_iff (i : SimpleClass C) :
 /-- The representative of the dual label is isomorphic to the dual representative. -/
 def GrothendieckRing.semisimpleDualRepIso (i : SimpleClass C) :
     ((B).dual i).rep ≅ (i.repᘁ : C) :=
-  @SimpleClass.repOfIso _ _ _ _ (simple_duals_of_semisimple k i.rep (ss _) (ss _)).2
+  letI := AdmitsMultitensor.ofExisting k C
+  ((SimpleClass.dual_eq_iff k i _).mp rfl).some.symm
 
 /-- The support of the based product with the dual gives the constituents
 of the categorical generator of the adjoint subcategory. -/
