@@ -9,6 +9,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 Additional results from the Grothendieck ring file of quantum-topology.
 -/
 module
+public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
 public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.Algebra.RingQuot
@@ -126,6 +127,19 @@ theorem add_induction_on {p : GrothendieckRing C → Prop} (x : GrothendieckRing
       rw [mul_assoc, ← mul_assoc y]
       exact hg _ (fun Z => by rw [mul_assoc]; exact hf y hy Z) X
   simpa using aux x 1 (fun X => by simpa using h_of X) (𝟙_ C)
+
+/-- The braiding commutes two generators. Additive induction then gives
+commutativity on the universal ring, without any finiteness assumptions. -/
+theorem mul_comm_of_braided [BraidedCategory C] (x y : GrothendieckRing C) :
+    x * y = y * x := by
+  induction x using add_induction_on with
+  | h_of X =>
+    induction y using add_induction_on with
+    | h_of Y => rw [← of_tensor, ← of_tensor, of_iso (β_ X Y)]
+    | h_add _ _ h₁ h₂ => rw [mul_add, add_mul, h₁, h₂]
+    | h_neg _ h => rw [mul_neg, neg_mul, h]
+  | h_add _ _ h₁ h₂ => rw [add_mul, mul_add, h₁, h₂]
+  | h_neg _ h => rw [neg_mul, mul_neg, h]
 
 /-- Two additive maps out of the Grothendieck ring that agree on the classes of objects are
 equal. -/
