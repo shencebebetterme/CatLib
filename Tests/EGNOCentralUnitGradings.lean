@@ -8,6 +8,7 @@ import CatLib.FusionCategory.Grading.PrimeDeequivariantization
 open CategoryTheory MonoidalCategory CatLib
 open scoped Classical
 noncomputable section
+universe u
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
 

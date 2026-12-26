@@ -6,6 +6,7 @@ Created: 2026-12-12 04:08:13 +08:00
 import CatLib.FusionCategory.Pointed.TrivialFormFiber
 
 open CatLib CategoryTheory
+universe u v
 
 variable (k : Type u) [Field k] [IsAlgClosed k]
     (C : Type v) [Category.{u} C] [PointedFusionCategory k C] [BraidedCategory C]
