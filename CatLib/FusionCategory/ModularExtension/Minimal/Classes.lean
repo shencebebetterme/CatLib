@@ -35,7 +35,7 @@ theorem invariantRoot_eq {ξ : rootsOfUnity 16 ℂ} (h : IsInvariant E.ι ((ξ :
 
 /-- Equivalent minimal extensions of `sVec` have the same invariant root. -/
 theorem invariantRoot_congr {E' : MinimalExtension SVec.1}
-    (h : IsEquivalentExtension E.ι E'.ι) : E.invariantRoot = E'.invariantRoot :=
+    (h : LinearBraidedEquivalence.Over ℂ E.ι E'.ι) : E.invariantRoot = E'.invariantRoot :=
   (invariantRoot_eq (E.isInvariant_invariantRoot.of_isEquivalentExtension h)).symm
 
 variable (E)

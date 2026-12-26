@@ -97,7 +97,7 @@ theorem isEquivalentExtension_assoc {N' : Type u₄} [Category.{v} N'] [Preaddit
     [jZ'.Braided] {lZ' : E ⥤ Z'} [lZ'.Braided]
     (hY : IsRelativeProduct η (𝟭 E) ι κ jY (η ⋙ jY)) (hZ : IsRelativeProduct η (𝟭 E) jY κ' jZ lZ)
     (hK : IsRelativeProduct (𝟭 E) (𝟭 E) κ κ' jK lK)
-    (hZ' : IsRelativeProduct η (𝟭 E) ι jK jZ' lZ') : IsEquivalentExtension jZ jZ' := by
+    (hZ' : IsRelativeProduct η (𝟭 E) ι jK jZ' lZ') : LinearBraidedEquivalence.Over ℂ jZ jZ' := by
   obtain ⟨⟨_, _, _, _, _, _, _⟩, -, ⟨_, hM, _, _, _, _, _⟩, ⟨_, hN, _, _, _, _, _⟩, -⟩ := id hY
   obtain ⟨-, -, ⟨_, _, _, _, _, _, _⟩, ⟨_, hN', _, _, _, _, _⟩, -⟩ := id hZ
   obtain ⟨-, -, -, ⟨_, _, _, _, _, _, _⟩, -⟩ := id hZ'

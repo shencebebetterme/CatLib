@@ -6,7 +6,7 @@ module
 public import CatLib.FusionCategory.ModularExtension.Sixteen.Data
 public import CatLib.FusionCategory.ModularExtension.Sixteen.EmbeddingIso
 public import CatLib.FusionCategory.ModularExtension.Basic
-public import CatLib.FusionCategory.ModularExtension.EquivalentExtension
+public import CatLib.TensorCategory.BraidedEquivalence.Over
 
 @[expose] public section
 open CatLib
@@ -85,7 +85,7 @@ theorem HasType.isEquivalentExtension {M : Type u} [Category.{v} M] [Preadditive
     [Preadditive M'] [Linear ℂ M'] [MonoidalCategory M'] [BraidedCategory M']
     {ι : SVec.1 ⥤ M} [ι.Braided] {ι' : SVec.1 ⥤ M'} [ι'.Braided] (hι : IsMinimalExtension ι)
     (hι' : IsMinimalExtension ι') {ξ : ℂ} (h : HasType ξ ι) (h' : HasType ξ ι') :
-    IsEquivalentExtension ι ι' := by
+    LinearBraidedEquivalence.Over ℂ ι ι' := by
   have hF : AdmitsFusion ℂ M := hι.isFusion
   have hF' : AdmitsFusion ℂ M' := hι'.isFusion
   have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := M)
@@ -105,6 +105,6 @@ theorem HasType.isEquivalentExtension {M : Type u} [Category.{v} M] [Preadditive
     exact ⟨c, congrArg End.asHom hc.symm⟩
 
   obtain ⟨e, he⟩ := SVec.exists_monoidal_natIso hend (ι ⋙ G) ι' i
-  exact ⟨G, hB, hE, hA, hL, e, he⟩
+  exact LinearBraidedEquivalence.Over.iff_exists_functor.mpr ⟨G, hB, hE, hA, hL, e, he⟩
 
 end CatLib.TensorCategory.Sixteen

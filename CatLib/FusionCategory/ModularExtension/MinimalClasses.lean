@@ -4,7 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 public import CatLib.FusionCategory.ModularExtension.Basic
-public import CatLib.FusionCategory.ModularExtension.EquivalentExtension
+public import CatLib.TensorCategory.BraidedEquivalence.Over
 
 @[expose] public section
 open CatLib
@@ -73,7 +73,7 @@ end MinimalExtension
 /-- The set of equivalence classes of the minimal non-degenerate extensions of `B`: the
 quotient of `CatLib.TensorCategory.MinimalExtension B` by the relation that makes `(M, ι)` and `(M', ι')`
 equivalent when there are a `ℂ`-linear braided monoidal equivalence `F : M ⥤ M'` and a monoidal
-natural isomorphism `ι ⋙ F ≅ ι'`, the relation `CatLib.TensorCategory.IsEquivalentExtension`.
+natural isomorphism `ι ⋙ F ≅ ι'`, the relation `LinearBraidedEquivalence.Over ℂ`.
 
 Convention: `B` may be any braided `ℂ`-linear monoidal category, a braided fusion category in the source; representatives live in the universes of `B`, and no unitarity is asked of them or of the equivalences, as in the source's non-unitary case.
 
@@ -81,6 +81,6 @@ See more: lan-kong-wen-modular-extensions p.15
 See more: lan-kong-wen-modular-extensions p.14 -/
 def MinimalMext (B : Type u) [Category.{v} B] [Preadditive B] [Linear ℂ B] [MonoidalCategory B]
     [BraidedCategory B] : Type (max (u + 1) (v + 1)) :=
-  Quot fun E₁ E₂ : MinimalExtension B => IsEquivalentExtension E₁.ι E₂.ι
+  Quot fun E₁ E₂ : MinimalExtension B => LinearBraidedEquivalence.Over ℂ E₁.ι E₂.ι
 
 end CatLib.TensorCategory

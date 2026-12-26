@@ -23,14 +23,15 @@ universe v u₀ u u₁ u₂ u₃ u₄ u₅ u₆
 namespace CatLib.TensorCategory
 
 /-- Extensions are equivalent when they are with the reverse braidings. -/
-theorem IsEquivalentExtension.of_toRev {E : Type u₀} [Category.{v} E] [MonoidalCategory E]
+theorem _root_.CatLib.LinearBraidedEquivalence.Over.of_toRev {E : Type u₀} [Category.{v} E] [MonoidalCategory E]
     [SymmetricCategory E] {N : Type u₁} [Category.{v} N] [Preadditive N] [Linear ℂ N]
     [MonoidalCategory N] [BraidedCategory N] {N' : Type u₂} [Category.{v} N'] [Preadditive N']
     [Linear ℂ N'] [MonoidalCategory N'] [BraidedCategory N'] {κ : E ⥤ N} [κ.Braided] {κ' : E ⥤ N'}
-    [κ'.Braided] (h : IsEquivalentExtension (RevBraided.toRev κ) (RevBraided.toRev κ')) :
-    IsEquivalentExtension κ κ' := by
-  obtain ⟨G, _, h₁, h₂, h₃, t, ht⟩ := h
-  exact ⟨RevBraided.map G, (inferInstance : (RevBraided.map G).Braided), h₁, h₂, h₃, t, ht⟩
+    [κ'.Braided] (h : LinearBraidedEquivalence.Over ℂ (RevBraided.toRev κ) (RevBraided.toRev κ')) :
+    LinearBraidedEquivalence.Over ℂ κ κ' := by
+  obtain ⟨G, _, h₁, h₂, h₃, t, ht⟩ := LinearBraidedEquivalence.Over.iff_exists_functor.mp h
+  exact LinearBraidedEquivalence.Over.iff_exists_functor.mpr
+    ⟨RevBraided.map G, (inferInstance : (RevBraided.map G).Braided), h₁, h₂, h₃, t, ht⟩
 
 /-- The dimension of a minimal extension. -/
 theorem IsMinimalExtension.FPdimCat_eq {E : Type u₀} [Category.{v} E] [Preadditive E] [Linear ℂ E]
@@ -138,8 +139,8 @@ theorem isEquivalentExtension (h : IsRelativeProduct η (𝟭 E) ι κ j l) {M' 
     [MonoidalCategory N'] [BraidedCategory N'] {κ' : E ⥤ N'} [κ'.Braided] {Z' : Type u₆}
     [Category.{v} Z'] [Preadditive Z'] [Linear ℂ Z'] [MonoidalCategory Z'] [BraidedCategory Z']
     {j' : C ⥤ Z'} [j'.Braided] {l' : E ⥤ Z'} [l'.Braided] (hj' : IsMinimalExtension j')
-    (h' : IsRelativeProduct η (𝟭 E) ι' κ' j' l') (eι : IsEquivalentExtension ι ι')
-    (eκ : IsEquivalentExtension κ κ') : IsEquivalentExtension j j' := by
+    (h' : IsRelativeProduct η (𝟭 E) ι' κ' j' l') (eι : LinearBraidedEquivalence.Over ℂ ι ι')
+    (eκ : LinearBraidedEquivalence.Over ℂ κ κ') : LinearBraidedEquivalence.Over ℂ j j' := by
   obtain ⟨hη, -, hι, hκ, -⟩ := id h
   replace hη := hη.essImage_eq.symm
   obtain ⟨F, _, _, _, _, _, _, _, _, _, _, _, _, _, t⟩ := h'.exists_isCentralTriple
@@ -181,8 +182,8 @@ theorem isEquivalentExtension_right (h : IsRelativeProduct η (𝟭 E) ι κ j l
     [Category.{v} N'] [Preadditive N'] [Linear ℂ N'] [MonoidalCategory N'] [BraidedCategory N']
     {κ' : E ⥤ N'} [κ'.Braided] {Z' : Type u₆} [Category.{v} Z'] [Preadditive Z'] [Linear ℂ Z']
     [MonoidalCategory Z'] [BraidedCategory Z'] {j' : C ⥤ Z'} [j'.Braided] {l' : E ⥤ Z'}
-    [l'.Braided] (h' : IsRelativeProduct η (𝟭 E) ι' κ' j' l') (eι : IsEquivalentExtension ι ι')
-    (ej : IsEquivalentExtension j j') : IsEquivalentExtension κ κ' := by
+    [l'.Braided] (h' : IsRelativeProduct η (𝟭 E) ι' κ' j' l') (eι : LinearBraidedEquivalence.Over ℂ ι ι')
+    (ej : LinearBraidedEquivalence.Over ℂ j j') : LinearBraidedEquivalence.Over ℂ κ κ' := by
   obtain ⟨hη, -, hι, hκ, -⟩ := id h
   replace hη := hη.essImage_eq.symm
   obtain ⟨-, -, -, hκ', -⟩ := id h'

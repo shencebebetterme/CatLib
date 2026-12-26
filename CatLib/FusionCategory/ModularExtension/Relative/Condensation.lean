@@ -3,8 +3,9 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.BraidedEquivalence.Over
+public import CatLib.FusionCategory.ModularExtension.Laws
 public import CatLib.FusionCategory.ModularExtension.Relative.FreeOn
-public import CatLib.FusionCategory.ModularExtension.EquivalentExtension.Laws
 
 @[expose] public section
 /-! # Condensation of an algebra -/
@@ -89,12 +90,12 @@ theorem isEquivalentExtension {D : Type u₁} [Category.{v₁} D] [MonoidalCateg
     [BraidedCategory D] {t : D ⥤ P} [t.LaxMonoidal] {j : D ⥤ Z} [j.Braided]
     (h : IsCondensation t A j) {Z' : Type u₃} [Category.{v₃} Z'] [Preadditive Z'] [Linear ℂ Z']
     [MonoidalCategory Z'] [BraidedCategory Z'] {j' : D ⥤ Z'} [j'.Braided]
-    (h' : IsCondensation t A j') : IsEquivalentExtension j j' := by
+    (h' : IsCondensation t A j') : LinearBraidedEquivalence.Over ℂ j j' := by
   obtain ⟨H, _, _, _, _, h⟩ := h
   obtain ⟨H', _, _, _, _, h'⟩ := h'
   obtain ⟨φ, hφ⟩ := h.exists_iso h'
-  exact ((IsEquivalentExtension.comp_equivalence j H).trans (.of_iso φ)).trans
-    (IsEquivalentExtension.comp_equivalence j' H').symm
+  exact ((LinearBraidedEquivalence.Over.comp_equivalence j H).trans (.of_iso φ)).trans
+    (LinearBraidedEquivalence.Over.comp_equivalence j' H').symm
 
 end IsCondensation
 

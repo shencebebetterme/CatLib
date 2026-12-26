@@ -173,7 +173,7 @@ theorem isEquivalentExtension_of_centralize (hP : HasTrivialMugerCenter P)
     (hd : ∀ c, Centralizes (d.obj c) A) (j : D ⥤ W) [j.Braided]
     (hj : MonoidallyIso (d ⋙ G ⋙ Center.forget F)
       (RevBraided.toRev j ⋙ w ⋙ Center.forget F)) :
-    IsEquivalentExtension (freeFunctor d hd) j := by
+    LinearBraidedEquivalence.Over ℂ (freeFunctor d hd) j := by
   let E : ProjMod A ≌ F := K.asEquivalence
   let _ : E.functor.Monoidal := ‹K.Monoidal›
   let _ : E.inverse.Monoidal := E.inverseMonoidal
@@ -259,7 +259,8 @@ theorem isEquivalentExtension_of_centralize (hP : HasTrivialMugerCenter P)
   have : (c ⋙ Q.inverse).EssSurj := by
     refine essSurj_of_FPdimCat_le ℂ (c ⋙ Q.inverse) (le_of_mul_le_mul_right ?_ hA0)
     rwa [LocalMod.FPdimCat_mul_FPdim_sq ℂ hP hA]
-  refine IsEquivalentExtension.symm ⟨c ⋙ Q.inverse, inferInstance, { }, inferInstance,
+  apply LinearBraidedEquivalence.Over.symm
+  refine LinearBraidedEquivalence.Over.iff_exists_functor.mpr ⟨c ⋙ Q.inverse, inferInstance, { }, inferInstance,
     inferInstance, ?_⟩
   exact (MonoidallyIso.assoc j c Q.inverse).symm.trans ((hjc.comp_right Q.inverse).trans
     ((MonoidallyIso.assoc _ Q.functor Q.inverse).trans (((MonoidallyIso.unit Q).comp_left _).trans

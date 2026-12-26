@@ -3,9 +3,10 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.BraidedEquivalence.Over
+public import CatLib.FusionCategory.ModularExtension.Laws
 public import CatLib.TensorCategory.Center.Factorization
 public import CatLib.TensorCategory.Center.FusionPivotal
-public import CatLib.FusionCategory.ModularExtension.EquivalentExtension.Laws
 public import CatLib.FusionCategory.ModularExtension.Sixteen.Classification
 public import CatLib.TensorCategory.SVecCenter
 

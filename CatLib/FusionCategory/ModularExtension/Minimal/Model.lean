@@ -3,8 +3,9 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.BraidedEquivalence.Over
+public import CatLib.FusionCategory.ModularExtension.Laws
 public import CatLib.TensorCategory.Center.Transport
-public import CatLib.FusionCategory.ModularExtension.EquivalentExtension.Laws
 public import CatLib.TensorCategory.RankFiniteness.Transport
 public import CatLib.TensorCategory.SmallModel.Laws
 public import CatLib.FusionCategory.ModularExtension.MinimalClasses
@@ -31,7 +32,7 @@ theorem IsMinimalExtension.exists_minimalExtension_isEquivalentExtension {B : Ty
     [Category.{v} B] [Preadditive B] [Linear ℂ B] [MonoidalCategory B] [BraidedCategory B]
     {M : Type u₂} [Category.{v} M] [Preadditive M] [Linear ℂ M] [MonoidalCategory M]
     [BraidedCategory M] {ι : B ⥤ M} [ι.Braided] (h : IsMinimalExtension ι) :
-    ∃ E : MinimalExtension B, IsEquivalentExtension E.ι ι := by
+    ∃ E : MinimalExtension B, LinearBraidedEquivalence.Over ℂ E.ι ι := by
   have := h.isFusion
   obtain ⟨D, iD, iP, iL, iM, hF, G, hGm, hGt, hGe⟩ :=
     exists_small_isFusion_isTensorEquivalent.{0, v, u} ℂ M
@@ -43,6 +44,6 @@ theorem IsMinimalExtension.exists_minimalExtension_isEquivalentExtension {B : Ty
   have : a.functor.Additive := hGt.additive
   have : a.functor.Linear ℂ := hGt.linear
   exact ⟨⟨D, ι ⋙ a.inverse, h.comp_equivalence a.inverse⟩,
-    (IsEquivalentExtension.comp_equivalence ι a.inverse).symm⟩
+    (LinearBraidedEquivalence.Over.comp_equivalence ι a.inverse).symm⟩
 
 end CatLib.TensorCategory

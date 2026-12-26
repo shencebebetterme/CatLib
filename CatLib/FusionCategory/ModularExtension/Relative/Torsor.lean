@@ -21,8 +21,8 @@ namespace CatLib.TensorCategory
 /-- Minimal extensions have the same class exactly when they are equivalent. -/
 theorem MinimalMext.mk_eq_iff {B : Type u} [Category.{v} B] [Preadditive B] [Linear ℂ B]
     [MonoidalCategory B] [BraidedCategory B] {E₁ E₂ : MinimalExtension B} :
-    (Quot.mk _ E₁ : MinimalMext B) = Quot.mk _ E₂ ↔ IsEquivalentExtension E₁.ι E₂.ι :=
-  have h : Equivalence fun E₁ E₂ : MinimalExtension B => IsEquivalentExtension E₁.ι E₂.ι :=
+    (Quot.mk _ E₁ : MinimalMext B) = Quot.mk _ E₂ ↔ LinearBraidedEquivalence.Over ℂ E₁.ι E₂.ι :=
+  have h : Equivalence fun E₁ E₂ : MinimalExtension B => LinearBraidedEquivalence.Over ℂ E₁.ι E₂.ι :=
     ⟨fun _ => .refl _, .symm, .trans⟩
   ⟨fun h' => h.eqvGen_iff.1 (Quot.eqvGen_exact h'), fun h' => Quot.sound h'⟩
 
@@ -41,8 +41,8 @@ variable {E₁ E₁' E₃ E₃' : MinimalExtension C} {E₂ E₂' : MinimalExten
 theorem isEquivalentExtension_product
     (h : IsRelativeProduct η (𝟭 E) E₁.ι E₂.ι E₃.ι (η ⋙ E₃.ι))
     (h' : IsRelativeProduct η (𝟭 E) E₁'.ι E₂'.ι E₃'.ι (η ⋙ E₃'.ι))
-    (h₁ : IsEquivalentExtension E₁.ι E₁'.ι) (h₂ : IsEquivalentExtension E₂.ι E₂'.ι) :
-    IsEquivalentExtension E₃.ι E₃'.ι := by
+    (h₁ : LinearBraidedEquivalence.Over ℂ E₁.ι E₁'.ι) (h₂ : LinearBraidedEquivalence.Over ℂ E₂.ι E₂'.ι) :
+    LinearBraidedEquivalence.Over ℂ E₃.ι E₃'.ι := by
   obtain ⟨⟨_, _, _, _, _, _, -⟩, -⟩ := id h
   exact h.isEquivalentExtension E₃'.isMinimalExtension h' h₁ h₂
 
@@ -50,8 +50,8 @@ theorem isEquivalentExtension_product
 theorem isEquivalentExtension_division
     (h : IsRelativeProduct η (𝟭 E) E₁.ι E₂.ι E₃.ι (η ⋙ E₃.ι))
     (h' : IsRelativeProduct η (𝟭 E) E₁'.ι E₂'.ι E₃'.ι (η ⋙ E₃'.ι))
-    (h₁ : IsEquivalentExtension E₁.ι E₁'.ι) (h₃ : IsEquivalentExtension E₃.ι E₃'.ι) :
-    IsEquivalentExtension E₂.ι E₂'.ι := by
+    (h₁ : LinearBraidedEquivalence.Over ℂ E₁.ι E₁'.ι) (h₃ : LinearBraidedEquivalence.Over ℂ E₃.ι E₃'.ι) :
+    LinearBraidedEquivalence.Over ℂ E₂.ι E₂'.ι := by
   obtain ⟨⟨_, _, _, _, _, _, -⟩, -⟩ := id h
   exact h.isEquivalentExtension_right E₃.isMinimalExtension h' h₁ h₃
 

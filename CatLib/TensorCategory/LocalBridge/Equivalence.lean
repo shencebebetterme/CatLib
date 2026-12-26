@@ -3,11 +3,12 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.BraidedEquivalence.Over
+public import CatLib.FusionCategory.ModularExtension.Laws
 /-
 Local modules over a separable commutative algebra and the centralizer of the central functor:
 the braided equivalence and the free local modules.
 -/
-public import CatLib.FusionCategory.ModularExtension.EquivalentExtension.Laws
 public import CatLib.FusionCategory.ModularExtension.Sixteen.Structure
 public import CatLib.TensorCategory.LocalBridge.CenterLift
 public import CatLib.TensorCategory.LocalBridge.FreeMonoidal

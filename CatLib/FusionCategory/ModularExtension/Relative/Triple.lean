@@ -83,9 +83,9 @@ variable {M' : Type u₆} [Category.{v} M'] [Preadditive M'] [Linear ℂ M'] [Mo
 
 /-- The first extension of a central triple may be replaced by an equivalent one. -/
 theorem exists_left (h : IsCentralTriple η ι κ j a b z) {ι' : C ⥤ M'} [ι'.Braided]
-    (e : IsEquivalentExtension ι' ι) :
+    (e : LinearBraidedEquivalence.Over ℂ ι' ι) :
     ∃ (a' : M' ⥤ Center F) (_ : a'.Braided), IsCentralTriple η ι' κ j a' b z := by
-  obtain ⟨G, _, _, _, _, t, ht⟩ := e
+  obtain ⟨G, _, _, _, _, t, ht⟩ := LinearBraidedEquivalence.Over.iff_exists_functor.mp e
   have h₁ := MonoidallyIso.comp_comp ⟨t, ht⟩ a (Center.forget F)
   exact ⟨G ⋙ a, inferInstance, h.isCentralEmbedding_left.comp G, h.isCentralEmbedding_right,
     h.isCentralEmbedding_rev, fun _ _ => h.centralize_left_right _ _,
@@ -94,9 +94,9 @@ theorem exists_left (h : IsCentralTriple η ι κ j a b z) {ι' : C ⥤ M'} [ι'
 
 /-- The second extension of a central triple may be replaced by an equivalent one. -/
 theorem exists_right (h : IsCentralTriple η ι κ j a b z) {κ' : E ⥤ M'} [κ'.Braided]
-    (e : IsEquivalentExtension κ' κ) :
+    (e : LinearBraidedEquivalence.Over ℂ κ' κ) :
     ∃ (b' : M' ⥤ Center F) (_ : b'.Braided), IsCentralTriple η ι κ' j a b' z := by
-  obtain ⟨G, _, _, _, _, t, ht⟩ := e
+  obtain ⟨G, _, _, _, _, t, ht⟩ := LinearBraidedEquivalence.Over.iff_exists_functor.mp e
   have h₁ := MonoidallyIso.comp_comp ⟨t, ht⟩ b (Center.forget F)
   exact ⟨G ⋙ b, inferInstance, h.isCentralEmbedding_left, h.isCentralEmbedding_right.comp G,
     h.isCentralEmbedding_rev, fun _ _ => h.centralize_left_right _ _, h.centralize_left_rev,
@@ -105,10 +105,10 @@ theorem exists_right (h : IsCentralTriple η ι κ j a b z) {κ' : E ⥤ M'} [κ
 
 /-- The third extension of a central triple may be replaced by an equivalent one. -/
 theorem exists_rev (h : IsCentralTriple η ι κ j a b z) {j' : C ⥤ M'} [j'.Braided]
-    (e : IsEquivalentExtension j' j) :
+    (e : LinearBraidedEquivalence.Over ℂ j' j) :
     ∃ (z' : RevBraided M' ⥤ Center F) (_ : z'.Braided),
       IsCentralTriple η ι κ j' a b z' := by
-  obtain ⟨G, _, _, _, _, t, ht⟩ := e
+  obtain ⟨G, _, _, _, _, t, ht⟩ := LinearBraidedEquivalence.Over.iff_exists_functor.mp e
   have h₀ : MonoidallyIso (RevBraided.toRev j' ⋙ RevBraided.map G) (RevBraided.toRev j) := ⟨t, ht⟩
   have h₁ := h₀.comp_comp z (Center.forget F)
   have : (RevBraided.map G).Full := inferInstanceAs G.Full

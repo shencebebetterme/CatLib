@@ -13,7 +13,7 @@ public import CatLib.TensorCategory.ModularDeligneProduct
 public import CatLib.TensorCategory.RankBound
 public import CatLib.FusionCategory.Unitarity.Lifting.CStarOfPositive
 public import CatLib.Models.GradedVec.Scalar.CenterLift
-public import CatLib.FusionCategory.ModularExtension.EquivalentExtension
+public import CatLib.TensorCategory.BraidedEquivalence.Over
 public import CatLib.TensorCategory.InternalHom
 public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.Algebra.Algebra.Subalgebra.Lattice

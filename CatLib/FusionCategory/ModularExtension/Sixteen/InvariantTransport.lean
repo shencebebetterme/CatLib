@@ -4,7 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 public import CatLib.FusionCategory.ModularExtension.Sixteen.Invariant
-public import CatLib.FusionCategory.ModularExtension.EquivalentExtension
+public import CatLib.TensorCategory.BraidedEquivalence.Over
 
 @[expose] public section
 /-!
@@ -89,9 +89,9 @@ theorem IsInvariant.map {ι : SVec.1 ⥤ M} {ι' : SVec.1 ⥤ M'} (F : M ⥤ M')
 
 /-- Equivalent extensions of `sVec` have the same braiding invariants. -/
 theorem IsInvariant.of_isEquivalentExtension {ι : SVec.1 ⥤ M} [ι.Braided] {ι' : SVec.1 ⥤ M'}
-    [ι'.Braided] (h : IsEquivalentExtension ι ι') {ξ : ℂ} (hξ : IsInvariant ι ξ) :
+    [ι'.Braided] (h : LinearBraidedEquivalence.Over ℂ ι ι') {ξ : ℂ} (hξ : IsInvariant ι ξ) :
     IsInvariant ι' ξ := by
-  obtain ⟨F, hF, hE, hA, hL, e, -⟩ := h
+  obtain ⟨F, hF, hE, hA, hL, e, -⟩ := LinearBraidedEquivalence.Over.iff_exists_functor.mp h
   exact hξ.map F (e.app SVec.fermion)
 
 end Sixteen

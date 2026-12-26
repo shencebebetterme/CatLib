@@ -21,16 +21,6 @@ set_option maxHeartbeats 850000
 
 variable {B : SuperWitt.Model ℂ}
 
-theorem equivalentExtension_iff {X Y : Witt.Model ℂ}
-    (i : LinearBraidedEmbedding ℂ B.C X.C) (j : LinearBraidedEmbedding ℂ B.C Y.C) :
-    CatLib.TensorCategory.IsEquivalentExtension i.F j.F ↔ i.Over j := by
-  constructor
-  · rintro ⟨F, b, he, ha, hl, t, ht⟩
-    exact ⟨{ equiv := F.asEquivalence, braided := b, additive := ha, linear := hl }, t, ht⟩
-  · rintro ⟨e, t, ht⟩
-    exact ⟨e.equiv.functor, e.braided, inferInstance, e.additive, e.linear, t, ht⟩
-
-/-- Forget the chosen categorical structures, retaining the given marking. -/
 def minimalExtension (M : Extension B) : CatLib.TensorCategory.MinimalExtension B.C :=
   ⟨M.X.C, M.i.F, (isMinimalExtension_iff M.i).mpr M.minimal⟩
 
@@ -38,7 +28,7 @@ def minimalExtension (M : Extension B) : CatLib.TensorCategory.MinimalExtension 
 theorem minimalClass_eq_iff (M N : Extension B) :
     (Quot.mk _ (minimalExtension M) : CatLib.TensorCategory.MinimalMext B.C) =
       Quot.mk _ (minimalExtension N) ↔ M.i.Over N.i :=
-  CatLib.TensorCategory.MinimalMext.mk_eq_iff.trans (equivalentExtension_iff M.i N.i)
+  CatLib.TensorCategory.MinimalMext.mk_eq_iff
 
 def minimalClass : Extension.Classes B → CatLib.TensorCategory.MinimalMext B.C :=
   Quotient.lift (fun M => Quot.mk _ (minimalExtension M)) fun M N h =>

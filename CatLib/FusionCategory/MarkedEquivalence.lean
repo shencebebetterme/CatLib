@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-22 06:01:11 +08:00
 -/
 module
+public import CatLib.TensorCategory.BraidedEquivalence.Over
 
 public import CatLib.FusionCategory.BraidedEmbedding
 public import CatLib.TensorCategory.Braided.Fusion
@@ -15,42 +16,40 @@ noncomputable section
 namespace CatLib.LinearBraidedEmbedding
 open CategoryTheory MonoidalCategory Limits
 set_option backward.isDefEq.respectTransparency false
+section
+variable {k : Type*} [Field k] {B C D E : Type*}
+    [Category* B] [Category* C] [Category* D] [Category* E]
+    [MonoidalCategory B] [BraidedCategory B] [Preadditive B] [Linear k B]
+    [MonoidalCategory C] [BraidedCategory C] [Preadditive C] [Linear k C]
+    [MonoidalCategory D] [BraidedCategory D] [Preadditive D] [Linear k D]
+    [MonoidalCategory E] [BraidedCategory E] [Preadditive E] [Linear k E]
+
+/-- The equivalence over the base of two linear braided embeddings. -/
+abbrev Over (i : LinearBraidedEmbedding k B C) (j : LinearBraidedEmbedding k B D) : Prop :=
+  LinearBraidedEquivalence.Over k i.F j.F
+
+namespace Over
+variable {i : LinearBraidedEmbedding k B C} {j : LinearBraidedEmbedding k B D}
+    {l : LinearBraidedEmbedding k B E}
+
+theorem refl (i : LinearBraidedEmbedding k B C) : Over i i :=
+  LinearBraidedEquivalence.Over.refl i.F
+
+theorem symm (h : Over i j) : Over j i := LinearBraidedEquivalence.Over.symm h
+
+theorem trans (h : Over i j) (m : Over j l) : Over i l :=
+  LinearBraidedEquivalence.Over.trans h m
+
+end Over
+end
+
+namespace Over
 universe u
 variable {k : Type u} [Field k] {B C D E : Type (u+1)}
   [Category.{u} B] [Category.{u} C] [Category.{u} D] [Category.{u} E]
   [BraidedFusionCategory k B] [BraidedFusionCategory k C] [BraidedFusionCategory k D]
   [BraidedFusionCategory k E]
 variable {i : LinearBraidedEmbedding k B C} {j : LinearBraidedEmbedding k B D}
-    {l : LinearBraidedEmbedding k B E}
-
-/-- An equivalence of the ambient braided categories, with a monoidal
-comparison between the two inclusions of the fixed base. -/
-def Over (i : LinearBraidedEmbedding k B C) (j : LinearBraidedEmbedding k B D) : Prop :=
-  ∃ e : LinearBraidedEquivalence k C D, ∃ a : i.F ⋙ e.equiv.functor ≅ j.F, a.hom.IsMonoidal
-
-namespace Over
-
-theorem refl (i : LinearBraidedEmbedding k B C) : Over i i :=
-  ⟨LinearBraidedEquivalence.refl, i.F.rightUnitor, inferInstanceAs i.F.rightUnitor.hom.IsMonoidal⟩
-
-theorem symm (h : Over i j) : Over j i := by
-  obtain ⟨e,a,ha⟩ := h
-  let := e.equiv.inverseMonoidal
-  let q := Functor.isoWhiskerRight a.symm e.equiv.inverse ≪≫
-    Functor.associator i.F e.equiv.functor e.equiv.inverse ≪≫
-    Functor.isoWhiskerLeft i.F e.equiv.unitIso.symm ≪≫ i.F.rightUnitor
-  refine ⟨e.symm,q,?_⟩
-  exact (inferInstance : NatTrans.IsMonoidal (Functor.whiskerRight a.inv e.equiv.inverse ≫
-    (Functor.associator _ _ _).hom ≫ Functor.whiskerLeft i.F e.equiv.unitIso.inv ≫
-    i.F.rightUnitor.hom))
-
-theorem trans (h : Over i j) (m : Over j l) : Over i l := by
-  obtain ⟨e,a,ha⟩ := h
-  obtain ⟨f,b,hb⟩ := m
-  exact ⟨e.trans f,(Functor.associator i.F _ _).symm ≪≫
-    Functor.isoWhiskerRight a f.equiv.functor ≪≫ b,
-    inferInstanceAs (NatTrans.IsMonoidal ((Functor.associator i.F _ _).inv ≫
-      Functor.whiskerRight a.hom f.equiv.functor ≫ b.hom))⟩
 
 attribute [local instance] Abelian.hasFiniteBiproducts
 

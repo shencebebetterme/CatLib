@@ -90,7 +90,7 @@ theorem isEquivalentExtension_freeFunctor (hM₁ : HasTrivialMugerCenter M₁)
     (hj : ∀ (Φ : P ⥤ Center F) [Φ.Braided], MonoidallyIso (fstFunctor T ⋙ Φ) x₁ →
       MonoidallyIso (sndFunctor T ⋙ Φ) x₂ → MonoidallyIso (d ⋙ Φ ⋙ Center.forget F)
         (RevBraided.toRev j ⋙ w ⋙ Center.forget F)) :
-    IsEquivalentExtension (freeFunctor d hd) j := by
+    LinearBraidedEquivalence.Over ℂ (freeFunctor d hd) j := by
   obtain ⟨_, _, _, _⟩ := hx₁
   obtain ⟨_, _, _, _⟩ := hx₂
   obtain ⟨_, _, _, _⟩ := hw
@@ -128,7 +128,7 @@ theorem isEquivalentExtension_fst (hM₁ : HasTrivialMugerCenter M₁)
     (hd : ∀ c, Centralizes ((d ⋙ fstFunctor T).obj c) A) (j : D ⥤ W) [j.Braided]
     (hj : MonoidallyIso (d ⋙ x₁ ⋙ Center.forget F)
       (RevBraided.toRev j ⋙ w ⋙ Center.forget F)) :
-    IsEquivalentExtension (freeFunctor (d ⋙ fstFunctor T) hd) j := by
+    LinearBraidedEquivalence.Over ℂ (freeFunctor (d ⋙ fstFunctor T) hd) j := by
   let U := Center.forget F
   refine isEquivalentExtension_freeFunctor ι₁ ι₂ T hM₁ hM₂ hA i x₁ hx₁ x₂ hx₂ w hw hc hw₁ hw₂ hσ
     ?_ hF hW _ hd j fun Φ _ h₁ _ => ?_
@@ -162,7 +162,7 @@ theorem isEquivalentExtension_snd (hM₁ : HasTrivialMugerCenter M₁)
     (hd : ∀ c, Centralizes ((d ⋙ sndFunctor T).obj c) A) (j : D ⥤ W) [j.Braided]
     (hj : MonoidallyIso (d ⋙ x₂ ⋙ Center.forget F)
       (RevBraided.toRev j ⋙ w ⋙ Center.forget F)) :
-    IsEquivalentExtension (freeFunctor (d ⋙ sndFunctor T) hd) j := by
+    LinearBraidedEquivalence.Over ℂ (freeFunctor (d ⋙ sndFunctor T) hd) j := by
   let U := Center.forget F
   refine isEquivalentExtension_freeFunctor ι₁ ι₂ T hM₁ hM₂ hA i x₁ hx₁ x₂ hx₂ w hw hc hw₁ hw₂ hσ
     ?_ hF hW _ hd j fun Φ _ _ h₂ => ?_

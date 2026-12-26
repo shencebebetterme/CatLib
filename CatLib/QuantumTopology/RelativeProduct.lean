@@ -89,7 +89,7 @@ theorem RelativeProduct.of_over {M : Extension B} {N : Extension (SuperWitt.sVec
     h.exists_isEquivalentExtension_glue
   exact CatLib.FusionCategory.isRelativeProduct_of_isEquivalentExtension_glue (fusionOver B)
     (minimalExtension M).isMinimalExtension (minimalExtension N).isMinimalExtension
-    T hd (he.trans ((equivalentExtension_iff U.i Z.i).mpr e))
+    T hd (he.trans e)
 
 theorem relativeProduct_witt (h : RelativeProduct M N Z) :
     classOf M.X + classOf N.X = classOf Z.X := by
