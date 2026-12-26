@@ -3,10 +3,10 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.Models.GradedVec.Scalar.Braided
 public import CatLib.FusionCategory.Pointed.Braided.Classification.Properties
 public import CatLib.FusionCategory.Pointed.Braided.Correspondence
 public import CatLib.FusionCategory.Pointed.Braided.PreMetricGroupExists
-public import CatLib.TensorCategory.AbelianCocycleCategory
 public import CatLib.TensorCategory.PreMetricGroupOf
 public import Mathlib.Algebra.CharZero.Defs
 
@@ -44,14 +44,14 @@ theorem pointedBraidedFusion_classified_by_preMetricGroup_proved (k : Type w) [F
     [IsAlgClosed k] :
     (∀ (C : Type u) [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]
       [BraidedCategory C], AdmitsFusion k C → CatLib.IsPointedTensorCategory (C := C) →
-      ∃ P : PreMetricGroup.{0} kˣ, IsPreMetricGroupOf k C P) ∧
+      ∃ P : PreMetricGroup.{0} k, IsPreMetricGroupOf k C P) ∧
     (∀ (C : Type u) [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]
       [BraidedCategory C] (D : Type u') [Category.{v'} D] [Preadditive D] [Linear k D]
       [MonoidalCategory D] [BraidedCategory D], AdmitsFusion k C → CatLib.IsPointedTensorCategory (C := C) → AdmitsFusion k D →
-      CatLib.IsPointedTensorCategory (C := D) → ∀ (P : PreMetricGroup.{x} kˣ) (P' : PreMetricGroup.{x} kˣ),
+      CatLib.IsPointedTensorCategory (C := D) → ∀ (P : PreMetricGroup.{x} k) (P' : PreMetricGroup.{x} k),
         IsPreMetricGroupOf k C P → IsPreMetricGroupOf k D P' →
-          (IsBraidedEquivalent k C D ↔ Nonempty (P.form.IsometryEquiv P'.form))) ∧
-    ∀ P : PreMetricGroup.{x} kˣ,
+          (IsBraidedEquivalent k C D ↔ Nonempty (P.form.asQuadraticMap.IsometryEquiv P'.form.asQuadraticMap))) ∧
+    ∀ P : PreMetricGroup.{x} k,
       ∃ (C : Type (max 1 x)) (_ : Category.{w} C) (_ : Preadditive C) (_ : Linear k C)
         (_ : MonoidalCategory C) (_ : BraidedCategory C),
         AdmitsFusion k C ∧ CatLib.IsPointedTensorCategory (C := C) ∧ IsPreMetricGroupOf k C P := by
@@ -62,7 +62,7 @@ theorem pointedBraidedFusion_classified_by_preMetricGroup_proved (k : Type w) [F
     obtain ⟨b, hb, hr⟩ := hP'
     obtain ⟨ζ, F, _, hF, hFfix⟩ := ha.exists_isBraidedEquivalence_to_vecG (k := k)
     obtain ⟨ζ', F', _, hF', hFfix'⟩ := hb.exists_isBraidedEquivalence_to_vecG (k := k)
-    rw [QuadraticMap.nonempty_isometryEquiv_iff_exists_mulEquiv]
+    rw [PreMetricForm.isometry_iff]
     exact isBraidedEquivalent_iff_exists_mulEquiv_of_models ha hb
       (fun g => hq g _ ⟨Iso.refl _⟩) (fun h => hr h _ ⟨Iso.refl _⟩) hF hFfix hF' hFfix'
   · obtain ⟨ζ, hf, hs, hq⟩ := VecG.exists_braiding_self_eq_of_preMetricGroup P

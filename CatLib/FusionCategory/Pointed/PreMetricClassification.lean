@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Pointed.BraidedModelCategory
 public import CatLib.Models.GradedVec.Twist.BraidedPushforward
-public import CatLib.QuantumTopology.Pointed
+public import CatLib.FusionCategory.Pointed.Braided.PrescribedDegrees
 
 /-! # The category equivalence with finite pre-metric groups (EGNO 8.4.12) -/
 
@@ -23,7 +23,7 @@ namespace AbelianThreeCocycle.FusionModel
 instance : (traceFunctor (k := k)).Full where
   map_surjective {M N} f := by
     obtain ⟨F,add,lin,br,_,lines,_⟩ :=
-      QuantumTopology.lift_on_lines M.cocycle N.cocycle f.val f.property
+      PointedBraiding.lift_on_lines M.cocycle N.cocycle f.val f.property
     let t : PointedBraidedFusion.Arrow M.category N.category := { F := F, additive := add, linear := lin, braided := br }
     exact ⟨Quotient.mk' t, Subtype.ext (@degreeMap_eq k M.G N.G _ _ _ M.cocycle N.cocycle F br.toMonoidal f.val lines)⟩
 

@@ -6,7 +6,7 @@ Created: 2026-12-26 12:31:38 +08:00
 module
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
 
-public import CatLib.QuantumTopology.VecG
+public import CatLib.Models.GradedVec.Scalar.Reconstruction
 public import CatLib.QuantumTopology.Ribbon
 public import CatLib.Models.GradedVec.Twist.DoubleData
 public import CatLib.Modular.MignardSchauenburg.OrderFiftyFive
@@ -20,9 +20,9 @@ braided equivalence, without identifying those duals.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.QuantumTopology.TwistedCenter
+namespace CatLib.TwistedDouble.MatrixModel
 open CategoryTheory FusionCenter TwistedGradedVec TwistedDouble
-open groupCohomology CatLib.TensorCategory.VecG
+open CatLib.TensorCategory.VecG QuantumTopology
 open scoped Classical
 attribute [local instance] centerRigid fusionCategory_center FusionCategory.center
   braidedFusionCenter braidedFusionRep
@@ -44,22 +44,15 @@ def matrixRibbon : RibbonStructure (Z ω) :=
 theorem matrixPositive : PositiveRibbon (matrixRibbon ω) :=
   (positive_iff (matrixRibbon ω)).mp (isPositiveTwist_centerTwist ω)
 
-def comparison :
-    LinearBraidedEquivalence ℂ (Center (TwistedGradedVec ω.val (mem_associatorCocycles.mp ω.property))) (Z ω) where
-  equiv := (gradedCenterEquivalence ω).equiv
-  braided := (gradedCenterEquivalence ω).braided
-  additive := ⟨fun {_ _ f g} => (gradedCenterEquivalence ω).equiv.functor.map_add (f := f) (g := g)⟩
-  linear := ⟨fun f a => (gradedCenterEquivalence ω).equiv.functor.map_smul a f⟩
-
 def data : ModularDataEquiv ℂ (centerRibbon (mem_associatorCocycles.mp ω.property)) (matrixRibbon ω) :=
-  (centerRibbon_positive _).modularDataEquiv (matrixPositive ω) (comparison ω)
+  (centerRibbon_positive _).modularDataEquiv (matrixPositive ω) (gradedCenterEquivalence ω)
 
 variable {ω} {η : associatorCocycles G ℂˣ} (n : IsNormalizedAssociator ω.val)
   (m : IsNormalizedAssociator η.val)
 
 theorem rank :
     Nat.card (SimpleClass (Rep (mem_associatorCocycles.mp ω.property) n)) = CatLib.simpleRank (Z ω) := by
-  let F := (centerComparison (mem_associatorCocycles.mp ω.property) n).symm.trans (comparison ω)
+  let F := (centerComparison (mem_associatorCocycles.mp ω.property) n).symm.trans (gradedCenterEquivalence ω)
   exact Nat.card_congr (SimpleClass.equivOfEquivalence F.equiv)
 
 include n m in
@@ -73,8 +66,8 @@ theorem same (h : CatLib.TensorCategory.HaveSameModularData ℂ (centerTwist ℂ
 theorem inequivalent (h : ¬ CatLib.TensorCategory.IsBraidedEquivalent ℂ (Z ω) (Z η)) :
     ¬ Nonempty (LinearBraidedEquivalence ℂ (Rep (mem_associatorCocycles.mp ω.property) n) (Rep (mem_associatorCocycles.mp η.property) m)) := by
   rintro ⟨E⟩
-  let F := (comparison ω).symm.trans (centerComparison (mem_associatorCocycles.mp ω.property) n)
-  let H := (comparison η).symm.trans (centerComparison (mem_associatorCocycles.mp η.property) m)
+  let F := (gradedCenterEquivalence ω).symm.trans (centerComparison (mem_associatorCocycles.mp ω.property) n)
+  let H := (gradedCenterEquivalence η).symm.trans (centerComparison (mem_associatorCocycles.mp η.property) m)
   exact h ((TensorCategory.isBraidedEquivalent_iff_nonempty ℂ _ _).mpr ⟨(F.trans E).trans H.symm⟩)
 
-end CatLib.QuantumTopology.TwistedCenter
+end CatLib.TwistedDouble.MatrixModel

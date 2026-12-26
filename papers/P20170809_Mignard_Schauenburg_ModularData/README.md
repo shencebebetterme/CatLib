@@ -29,9 +29,9 @@ and [family construction](../../CatLib/Modular/MignardSchauenburg/Families/Theor
 are adapted from quantum-topology R1102–1103. In the family the cocycles
 are inflated from a cyclic quotient with exponents `(i + 1)²`.
 The category on homogeneous basis vectors is compared with CatLib's
-[twisted graded spaces](../../CatLib/QuantumTopology/VecG.lean) by checking
+[twisted graded spaces](../../CatLib/Models/GradedVec/Scalar/Reconstruction.lean) by checking
 the associator on three degree lines. This retains the original cocycle.
-[Positivity](../../CatLib/QuantumTopology/TwistedCenter.lean) identifies
+[Positivity](../../CatLib/Models/GradedVec/Twist/DoubleMatrixModel.lean) identifies
 the twists after passing to the centers.
 
 CatLib's [categorical comparison](../../CatLib/Modular/DataEquiv.lean) uses

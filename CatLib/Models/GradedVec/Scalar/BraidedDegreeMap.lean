@@ -4,10 +4,10 @@ Authors: shence
 Created: 2026-12-26 19:53:06 +08:00
 -/
 module
+public import CatLib.Models.GradedVec.Scalar.Braided
 public import CatLib.GroupTheory.AbelianThreeCocycle.EilenbergMacLane
 
 public import CatLib.GroupTheory.AbelianTracePullback
-public import CatLib.TensorCategory.AbelianCocycleCategory
 public import CatLib.Models.GradedVec.Scalar.Simples
 import CatLib.FusionCategory.Pointed.Braided.Realisation
 import CatLib.FusionCategory.Pointed.Braided.Transport
@@ -23,9 +23,8 @@ including when several degrees coalesce.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.QuantumTopology
+namespace CatLib.TensorCategory.VecG
 open CategoryTheory MonoidalCategory AbelianThreeCocycle
-open CatLib.TensorCategory.VecG groupCohomology
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 500000
 
@@ -45,13 +44,11 @@ theorem pushforward_on_degrees (h : ∀ a, v.val.2 a a = w.val.2 (f a) (f a)) :
       (∀ a, Nonempty (F.obj (x a) ≅ y (f a))) ∧
       (∀ Y, F.essImage Y ↔ ∀ i, Y.deg i ∈ Set.range f) ∧
       (F.Full ↔ Function.Injective f) ∧ (F.EssSurj ↔ Function.Surjective f) := by
-  let ζ := v
-  let η := w
-  let θ := AbelianThreeCocycle.pull f η
-  obtain ⟨ψ,p,q⟩ := (cochain_iff_diagonal ζ θ).mpr h
+  let θ := pull f w
+  obtain ⟨ψ,p,q⟩ := (cochain_iff_diagonal v θ).mpr h
   obtain ⟨E,b,⟨⟨a,l,_⟩,e⟩,s⟩ :=
-    exists_isBraidedEquivalence_of_cohomologous (ζ := ζ) (ζ' := θ) ψ p q
-  let φ : AbelianCocycleHom θ η :=
+    exists_isBraidedEquivalence_of_cohomologous (ζ := v) (ζ' := θ) ψ p q
+  let φ : AbelianCocycleHom θ w :=
     { toMonoidHom := f, map_cocycle := fun _ _ _ => rfl, map_braid := fun _ _ => rfl }
   let P := pushforward φ.toCocycleHom
   let br : P.Braided := pushforward_braided φ
@@ -94,4 +91,4 @@ theorem functor_on_delta_iff :
     obtain ⟨F,a,l,b,_,t,_⟩ := pushforward_on_degrees v w f d
     exact ⟨F,a,l,b,t⟩
 
-end CatLib.QuantumTopology
+end CatLib.TensorCategory.VecG

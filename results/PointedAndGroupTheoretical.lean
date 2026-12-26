@@ -25,14 +25,14 @@ public import CatLib.Models.GradedVec.TwistedDouble
 #check CatLib.AbelianThreeCocycle.braided_equivalent_iff_pullClass
 #check CatLib.PointedBraiding.exists_equivalence_on_units_iff
 #check CatLib.PointedBraiding.braided_equivalent_iff_isometry
-#check CatLib.QuantumTopology.graded_equivalence_delta
-#check CatLib.QuantumTopology.pushforward_on_degrees
-#check CatLib.QuantumTopology.functor_on_delta_iff
-#check CatLib.QuantumTopology.lift_on_lines
-#check CatLib.QuantumTopology.lift_on_simples
+#check CatLib.PointedBraiding.graded_equivalence_delta
+#check CatLib.TensorCategory.VecG.pushforward_on_degrees
+#check CatLib.TensorCategory.VecG.functor_on_delta_iff
+#check CatLib.PointedBraiding.lift_on_lines
+#check CatLib.PointedBraiding.lift_on_simples
 #check CatLib.PointedBraiding.exists_functor_on_units_iff
-#check CatLib.QuantumTopology.transparent_rep_iff
-#check CatLib.QuantumTopology.muger_iff_perfect
+#check CatLib.PointedBraiding.transparent_rep_iff
+#check CatLib.PointedBraiding.muger_iff_perfect
 
 -- The class [ω] belongs to H³(G,kˣ). Equality [ω] = [η] yields a k-linear
 -- tensor equivalence whose tensorator on grades a,b is multiplication by j(a,b).

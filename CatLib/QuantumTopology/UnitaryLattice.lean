@@ -5,7 +5,7 @@ Created: 2026-12-26 19:36:32 +08:00
 -/
 module
 
-public import CatLib.QuantumTopology.VecG
+public import CatLib.Models.GradedVec.Scalar.Reconstruction
 public import CatLib.QuantumTopology.CStarTensor
 public import CatLib.QuantumTopology.UnitaryGrading
 public import CatLib.FusionCategory.Unitarity.Lifting.LatticeExample

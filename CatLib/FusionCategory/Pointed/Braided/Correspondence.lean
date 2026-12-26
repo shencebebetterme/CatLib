@@ -68,19 +68,3 @@ theorem isBraidedEquivalent_iff_exists_mulEquiv_of_models
     rw [hF'.diag_eq_of_fix hy hr hFfix', hF.diag_eq_of_fix hx hq hFfix, he]
 
 end CatLib.TensorCategory
-
-namespace QuadraticMap
-
-/-- An isometry of quadratic forms with multiplicative values is the same as an isomorphism of
-the groups, written multiplicatively, that preserves the values. -/
-theorem nonempty_isometryEquiv_iff_exists_mulEquiv {A B M : Type*} [AddCommGroup A]
-    [AddCommGroup B] [CommGroup M] (Q : QuadraticMap ℤ A (Additive M))
-    (Q' : QuadraticMap ℤ B (Additive M)) :
-    Nonempty (Q.IsometryEquiv Q') ↔ ∃ e : Multiplicative A ≃* Multiplicative B,
-      ∀ g, (Q' (e g).toAdd).toMul = (Q g.toAdd).toMul := by
-  refine ⟨fun ⟨φ⟩ => ⟨φ.toLinearEquiv.toAddEquiv.toMultiplicative,
-    fun g => congrArg Additive.toMul (φ.map_app g.toAdd)⟩, fun ⟨e, he⟩ => ?_⟩
-  exact ⟨⟨(AddEquiv.toMultiplicative.symm e).toIntLinearEquiv,
-    fun a => Additive.toMul.injective (he (Multiplicative.ofAdd a))⟩⟩
-
-end QuadraticMap

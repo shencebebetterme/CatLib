@@ -4,8 +4,9 @@ Authors: shence
 Created: 2026-12-26 19:14:55 +08:00
 -/
 module
+public import CatLib.Algebra.QuadraticForm.MetricGroup
 
-public import CatLib.QuantumTopology.Pointed
+public import CatLib.FusionCategory.Pointed.Braided.PrescribedDegrees
 public import CatLib.TensorCategory.PreMetricGroupOf
 import CatLib.FusionCategory.Pointed.Braided.PreMetricGroup
 import CatLib.FusionCategory.Pointed.Braided.NonDegeneracy
@@ -23,57 +24,7 @@ open CategoryTheory MonoidalCategory
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 400000
 
-namespace PreMetricForm
-variable {G H k : Type*} [CommGroup G] [Finite G] [CommGroup H] [Finite H] [Field k]
-  (Q : PreMetricForm k G)
-
-/-- Additive notation for the same quadratic function. -/
-def asQuadraticMap : QuadraticMap ℤ (Additive G) (Additive kˣ) :=
-  QuadraticMap.ofMul (fun g => Q.q g.toMul) (fun g => Q.inv g.toMul)
-    (fun g h t => Q.polar_mul g.toMul h.toMul t.toMul)
-
-def asPreMetricGroup : _root_.PreMetricGroup kˣ where
-  carrier := Additive G
-  form := Q.asQuadraticMap
-
-@[simp] theorem asQuadraticMap_apply (g : Additive G) :
-    (Q.asQuadraticMap g).toMul = Q.q g.toMul := rfl
-
-@[simp] theorem polarBilin_apply (g h : Additive G) :
-    (Q.asQuadraticMap.polarBilin g h).toMul = polarization Q.q g.toMul h.toMul := by
-  rw [QuadraticMap.polarBilin_apply_apply, QuadraticMap.polar, sub_sub]
-  rfl
-
-theorem isMetric_iff_injective :
-    Q.IsMetric ↔ Function.Injective Q.asQuadraticMap.polarBilin := by
-  rw [injective_iff_map_eq_zero]
-  constructor
-  · intro h g hg
-    apply Additive.toMul.injective
-    apply h
-    intro t
-    refine (Q.polarBilin_apply g (Additive.ofMul t)).symm.trans ?_
-    rw [hg]
-    rfl
-  · intro h g hg
-    exact Additive.ofMul.injective (h (Additive.ofMul g) (LinearMap.ext fun t =>
-      Additive.toMul.injective ((Q.polarBilin_apply _ t).trans (hg t.toMul))))
-
-/-- Trivial radical and perfect pairing agree over every field. -/
-theorem isMetric_iff_bijective :
-    Q.IsMetric ↔ Function.Bijective Q.asQuadraticMap.polarBilin :=
-  Q.isMetric_iff_injective.trans
-    (QuadraticMap.polarNondegenerate_iff_bijective_units Q.asQuadraticMap)
-
-theorem isometry_iff (R : PreMetricForm k H) :
-    Nonempty (Q.asQuadraticMap.IsometryEquiv R.asQuadraticMap) ↔
-      ∃ e : G ≃* H, ∀ g, R.q (e g) = Q.q g :=
-  QuadraticMap.nonempty_isometryEquiv_iff_exists_mulEquiv _ _
-
-end PreMetricForm
-
-namespace QuantumTopology
-open PointedBraiding
+namespace PointedBraiding
 attribute [local instance] Abelian.hasFiniteBiproducts
 variable (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* C]
   [PointedFusionCategory k C] [BraidedCategory C]
@@ -116,10 +67,10 @@ theorem metric_iff_muger :
     (fusionForm k C).IsMetric ↔ IsMugerNondegenerate C := by
   let := AdmitsFusion.ofExisting k C
   let := finiteUnits k C
-  obtain ⟨x,hx,hq⟩ := preMetricGroupOf k C
-  rw [PreMetricForm.isMetric_iff_injective, ← hasTrivialMugerCenter_iff_isMugerNondegenerate]
-  exact (hx.hasTrivialMugerCenter_iff_polarNondegenerate (fusionForm k C).asQuadraticMap
-    (fun g => hq g _ ⟨Iso.refl _⟩)).symm
+  rw [← hasTrivialMugerCenter_iff_isMugerNondegenerate]
+  simp only [PreMetricForm.IsMetric, polarization, div_eq_one]
+  exact ((units_groupOfSimples k C).hasTrivialMugerCenter_iff_radical
+    (q := (fusionForm k C).q) (self_fusionForm k C)).symm
 
 theorem muger_iff_perfect :
     letI := finiteUnits k C
@@ -127,5 +78,5 @@ theorem muger_iff_perfect :
   letI := finiteUnits k C
   (metric_iff_muger k C).symm.trans (PreMetricForm.isMetric_iff_bijective _)
 
-end QuantumTopology
+end PointedBraiding
 end CatLib

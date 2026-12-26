@@ -25,8 +25,8 @@ vertices therefore supplies an equivalence for that very cocycle.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.QuantumTopology
-open CategoryTheory MonoidalCategory CatLib.TensorCategory.VecG groupCohomology
+namespace CatLib.TensorCategory.VecG
+open CategoryTheory MonoidalCategory
 open scoped Classical
 
 universe u
@@ -105,4 +105,4 @@ def gradedCenterEquivalence :
   let : E.functor.Additive := Functor.additive_of_preserves_binary_products _
   exact FusionCenter.linearMapEquivalence (k := k) E.functor
 
-end CatLib.QuantumTopology
+end CatLib.TensorCategory.VecG

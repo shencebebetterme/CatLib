@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.Algebra.QuadraticForm.MetricGroup
+public import CatLib.GroupTheory.PreMetricGroup
 public import CatLib.TensorCategory.SimpleGroup
 public import Mathlib.Algebra.Group.TypeTags.Finite
 public import Mathlib.CategoryTheory.Linear.Basic
@@ -39,9 +39,9 @@ of `P` contains the theorem that the function `q` of a category is a quadratic f
 See more: dgno-braided-fusion-i p.18
 See more: egno-tensor-categories p.221 -/
 def IsPreMetricGroupOf (k : Type w) [Field k] (C : Type u) [Category.{v} C] [Preadditive C]
-    [Linear k C] [MonoidalCategory C] [BraidedCategory C] (P : PreMetricGroup.{x} kˣ) : Prop :=
-  ∃ f : Multiplicative P.carrier → C, IsGroupOfSimples f ∧
-    ∀ (a : Multiplicative P.carrier) (X : C), Nonempty (X ≅ f a) →
-      (β_ X X).hom = ((Additive.toMul (P.form a.toAdd) : kˣ) : k) • 𝟙 (X ⊗ X)
+    [Linear k C] [MonoidalCategory C] [BraidedCategory C] (P : PreMetricGroup.{x} k) : Prop :=
+  ∃ f : P.G → C, IsGroupOfSimples f ∧
+    ∀ (a : P.G) (X : C), Nonempty (X ≅ f a) →
+      (β_ X X).hom = (P.form.q a : k) • 𝟙 (X ⊗ X)
 
 end CatLib.TensorCategory

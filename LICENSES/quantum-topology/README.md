@@ -112,12 +112,12 @@ be checked together in [ModularRankFiniteness](../../results/ModularRankFinitene
   The [pullback on cohomology classes](../../CatLib/GroupTheory/AbelianTracePullback.lean)
   commutes with the trace. The finite cyclic construction remains
   available for arbitrary coefficients.
-* [R605](../../CatLib/QuantumTopology/Pointed.lean) identifies homogeneous
+* [R605](../../CatLib/FusionCategory/Pointed/Braided/PrescribedDegrees.lean) identifies homogeneous
   lines in CatLib's graded model with the delta objects of the matrix model.
   [Lifting an isometry](../../CatLib/FusionCategory/Pointed/Isometry.lean)
   specifies all simple images, including the odd line in the comparison of
   the two models of super vector spaces.
-* [R607–608](../../CatLib/QuantumTopology/PreMetric.lean) use the intrinsic
+* [R607–608](../../CatLib/FusionCategory/Pointed/Braided/IntrinsicForm.lean) use the intrinsic
   group of invertible classes. The radical detects transparency, and the
   polar pairing is perfect exactly when its radical is trivial, in arbitrary
   characteristic.
@@ -130,7 +130,7 @@ points are the [order 55 construction](../../CatLib/Modular/MignardSchauenburg/O
 and the [family of arbitrary size](../../CatLib/Modular/MignardSchauenburg/Families/Theorems.lean).
 Only the trace identities required in this calculation are included.
 
-CatLib's [fixed-cocycle equivalence](../../CatLib/QuantumTopology/VecG.lean)
+CatLib's [fixed-cocycle equivalence](../../CatLib/Models/GradedVec/Scalar/Reconstruction.lean)
 and [ribbon comparison](../../CatLib/QuantumTopology/Ribbon.lean) transfer
 these proofs to [right modules of the twisted double](../../CatLib/Modular/MignardSchauenburg.lean).
 The [paper guide](../../papers/P20170809_Mignard_Schauenburg_ModularData/README.md)
@@ -241,11 +241,11 @@ of the superspaces of nondegenerate categories and Witt contexts.
 
 ### Braided functors on graded categories
 
-* The [matrix pushforward](../../CatLib/QuantumTopology/GradedPushforward.lean)
+* The [matrix pushforward](../../CatLib/Models/GradedVec/Scalar/BraidedDegreeMap.lean)
   extends R605 to arbitrary homomorphisms preserving the diagonal, with
   independent universes for the two groups and the field. Its essential image
   consists of exactly the objects supported on the image subgroup.
-* [Transport to graded spaces and pointed categories](../../CatLib/QuantumTopology/Pointed.lean)
+* [Transport to graded spaces and pointed categories](../../CatLib/FusionCategory/Pointed/Braided/PrescribedDegrees.lean)
   detects fullness and essential surjectivity. The comparison of the two
   graded models works for infinite abelian groups over an arbitrary field.
 

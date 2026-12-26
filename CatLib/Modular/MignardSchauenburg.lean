@@ -7,7 +7,7 @@ module
 
 public import CatLib.Models.GradedVec.Twist.DoubleData
 public import Mathlib.GroupTheory.SemidirectProduct
-import CatLib.QuantumTopology.TwistedCenter
+import CatLib.Models.GradedVec.Twist.DoubleMatrixModel
 import CatLib.Modular.MignardSchauenburg.Families.Theorems
 
 /-! # Modular categories are not determined by their modular data
@@ -49,10 +49,10 @@ theorem exists_order55 :
   obtain ⟨φ, hφ, ft, ω, η, a, b, ⟨r, s⟩, same, ne⟩ :=
     CatLib.TensorCategory.MignardSchauenburg.exists_cocycles_order55
   refine ⟨φ, hφ, ?_, ft, ω.val, η.val, ω.property, a,
-    η.property, b, (QuantumTopology.TwistedCenter.rank (ω := ω) a).trans r,
-    (QuantumTopology.TwistedCenter.rank (ω := η) b).trans s,
-    QuantumTopology.TwistedCenter.same a b same,
-    QuantumTopology.TwistedCenter.inequivalent a b ne⟩
+    η.property, b, (TwistedDouble.MatrixModel.rank (ω := ω) a).trans r,
+    (TwistedDouble.MatrixModel.rank (ω := η) b).trans s,
+    TwistedDouble.MatrixModel.same a b same,
+    TwistedDouble.MatrixModel.inequivalent a b ne⟩
   rw [SemidirectProduct.card]
   change Nat.card (ZMod 11) * Nat.card (ZMod 5) = 55
   simp only [Nat.card_eq_fintype_card, ZMod.card]
@@ -73,7 +73,7 @@ theorem exists_family (d : ℕ) :
     TensorCategory.MignardSchauenburg.normalized_inflCocycle π _
   exact ⟨G, inferInstance, inferInstance, fun i => (w i).val,
     fun i => (w i).property, n,
-    fun i j => QuantumTopology.TwistedCenter.same (n i) (n j) (same i j),
-    fun i j hij => QuantumTopology.TwistedCenter.inequivalent (n i) (n j) (ne i j hij)⟩
+    fun i j => TwistedDouble.MatrixModel.same (n i) (n j) (same i j),
+    fun i j hij => TwistedDouble.MatrixModel.inequivalent (n i) (n j) (ne i j hij)⟩
 
 end CatLib.MignardSchauenburg

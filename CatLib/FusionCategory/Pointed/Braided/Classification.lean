@@ -3,10 +3,10 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.Models.GradedVec.Scalar.Braided
 public import CatLib.GroupTheory.AbelianTracePullback
 public import CatLib.FusionCategory.Pointed.Braided.Classification.Properties
 public import CatLib.FusionCategory.Pointed.Braided.SkeletalModels
-public import CatLib.TensorCategory.AbelianCocycleCategory
 public import CatLib.TensorCategory.PreMetricGroupOf
 public import Mathlib.Algebra.CharZero.Defs
 
@@ -20,7 +20,7 @@ universe w v u x
 
 namespace CatLib.TensorCategory
 
-open CategoryTheory MonoidalCategory groupCohomology AbelianCocycleCategory
+open CategoryTheory MonoidalCategory
 
 /-- Pointed braided fusion categories over an algebraically closed field with a given finite
 group of simple objects are classified by the third abelian cohomology group.
@@ -42,18 +42,18 @@ injectivity gives the orbit statement; its converse is
 theorem pointedBraidedFusion_classified_by_abelianCohomology_proved (k : Type w) [Field k]
     [IsAlgClosed k] (G : Type x) [CommGroup G] [Finite G] :
     (∀ ζ : AbelianThreeCocycle.cocycles G kˣ,
-      AdmitsFusion k (AbelianCocycleCategory k ζ) ∧ IsGroupOfSimples fun g : G => delta ζ g) ∧
+      AdmitsFusion k (VecG k (AbelianThreeCocycle.associator ζ)) ∧ IsGroupOfSimples fun g : G => VecG.single k (AbelianThreeCocycle.associator ζ) g) ∧
     (∀ (C : Type u) [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]
       [BraidedCategory C] (φ : G → C), AdmitsFusion k C → IsGroupOfSimples φ →
-      ∃ (ζ : AbelianThreeCocycle.cocycles G kˣ) (F : C ⥤ AbelianCocycleCategory k ζ)
+      ∃ (ζ : AbelianThreeCocycle.cocycles G kˣ) (F : C ⥤ VecG k (AbelianThreeCocycle.associator ζ))
         (_ : F.Braided), IsBraidedEquivalence k F ∧
-          ∀ g, Nonempty (F.obj (φ g) ≅ delta ζ g)) ∧
+          ∀ g, Nonempty (F.obj (φ g) ≅ VecG.single k (AbelianThreeCocycle.associator ζ) g)) ∧
     (∀ ζ ζ' : AbelianThreeCocycle.cocycles G kˣ,
-      (∃ (F : AbelianCocycleCategory k ζ ⥤ AbelianCocycleCategory k ζ') (_ : F.Braided),
-          IsBraidedEquivalence k F ∧ ∀ g, Nonempty (F.obj (delta ζ g) ≅ delta ζ' g)) ↔
+      (∃ (F : VecG k (AbelianThreeCocycle.associator ζ) ⥤ VecG k (AbelianThreeCocycle.associator ζ')) (_ : F.Braided),
+          IsBraidedEquivalence k F ∧ ∀ g, Nonempty (F.obj (VecG.single k (AbelianThreeCocycle.associator ζ) g) ≅ VecG.single k (AbelianThreeCocycle.associator ζ') g)) ↔
         Eq (α := AbelianThreeCocycle.Cohomology G kˣ) (QuotientGroup.mk ζ) (QuotientGroup.mk ζ')) ∧
     ∀ ζ ζ' : AbelianThreeCocycle.cocycles G kˣ,
-      IsBraidedEquivalent k (AbelianCocycleCategory k ζ) (AbelianCocycleCategory k ζ') ↔
+      IsBraidedEquivalent k (VecG k (AbelianThreeCocycle.associator ζ)) (VecG k (AbelianThreeCocycle.associator ζ')) ↔
         ∃ f : MulAut G, AbelianThreeCocycle.pullClass f.toMonoidHom (QuotientGroup.mk ζ') =
           (QuotientGroup.mk ζ : AbelianThreeCocycle.Cohomology G kˣ) := by
   refine ⟨fun ζ => ⟨VecG.isFusion (k := k) (ω := AbelianThreeCocycle.associator ζ),
@@ -64,9 +64,7 @@ theorem pointedBraidedFusion_classified_by_abelianCohomology_proved (k : Type w)
   · exact (VecG.exists_isBraidedEquivalence_fix_iff ζ ζ').trans
       ((AbelianThreeCocycle.cochain_iff_diagonal ζ ζ').trans
         (AbelianThreeCocycle.class_eq_iff_diagonal ζ ζ').symm)
-  · let := instBraidedCategory ζ
-    let := instBraidedCategory ζ'
-    change IsBraidedEquivalence k F at hF
+  · change IsBraidedEquivalence k F at hF
     obtain ⟨e, -, he⟩ := IsBraidedEquivalence.exists_mulEquiv_braiding_self (k := k) (F := F) hF
       (VecG.isGroupOfSimples_single k (AbelianThreeCocycle.associator ζ))
       (VecG.isGroupOfSimples_single k (AbelianThreeCocycle.associator ζ'))

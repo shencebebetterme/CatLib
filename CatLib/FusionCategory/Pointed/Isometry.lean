@@ -16,7 +16,7 @@ groups need not be given by presentations in the universe of the field.
 
 public section
 namespace CatLib.PointedBraiding
-open CategoryTheory MonoidalCategory AbelianThreeCocycle QuantumTopology
+open CategoryTheory MonoidalCategory AbelianThreeCocycle
 universe u v w
 variable {k : Type u} [Field k] [IsAlgClosed k]
     {C : Type v} [Category* C] [PointedFusionCategory k C] [BraidedCategory C]

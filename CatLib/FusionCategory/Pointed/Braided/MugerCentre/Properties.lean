@@ -15,13 +15,6 @@ open CatLib
 
 universe t t' w v u
 
-/-- On a finite group, with values in the units of a field, the polar form is injective exactly
-when it is bijective onto the homomorphisms to the units. -/
-theorem QuadraticMap.polarNondegenerate_iff_bijective_units {A : Type t} [AddCommGroup A]
-    [Finite A] {k : Type w} [Field k] (Q : QuadraticMap ℤ A (Additive kˣ)) :
-    Q.PolarNondegenerate ↔ Function.Bijective Q.polarBilin :=
-  ⟨fun h => MetricGroupExamples.bijective_of_injective h, fun h => h.1⟩
-
 namespace CatLib.TensorCategory
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
@@ -78,6 +71,15 @@ theorem hasTrivialMugerCenter_iff_radical (hx : IsGroupOfSimples x)
     obtain rfl := hG g ((hx.mugerCenter_iff_radical hq g).1 hg)
     exact ⟨e ≪≫ i⟩
 
+/-- Self-braiding is a pre-metric form on any finite presentation of the simple objects. -/
+theorem exists_preMetricForm {H : Type*} [CommGroup H] [Finite H] {y : H → C}
+    (hy : IsGroupOfSimples y) :
+    ∃ Q : PreMetricForm k H, ∀ (g : H) (X : C), Nonempty (X ≅ y g) →
+      (β_ X X).hom = (Q.q g : k) • 𝟙 (X ⊗ X) := by
+  obtain ⟨q, hq⟩ := hy.exists_units_braiding_self (k := k)
+  have h := fun g => hq g _ ⟨Iso.refl _⟩
+  exact ⟨⟨q, hy.selfBraiding_inv h, hy.polar_mul_left h⟩, hq⟩
+
 variable {A : Type t'} [AddCommGroup A] {x' : Multiplicative A → C}
 
 /-- For a quadratic form on an additively written group of simple objects whose values are the
@@ -106,12 +108,9 @@ written group of their classes, giving the scalar of every simple object of the 
 theorem exists_quadraticMap (hx : IsGroupOfSimples x') :
     ∃ Q : QuadraticMap ℤ A (Additive kˣ), ∀ (g : Multiplicative A) (X : C),
       Nonempty (X ≅ x' g) → (β_ X X).hom = ((Q g.toAdd).toMul : k) • 𝟙 (X ⊗ X) := by
-  obtain ⟨q, hq'⟩ := hx.exists_units_braiding_self (k := k)
-  have hq := fun g => hq' g _ ⟨Iso.refl _⟩
-  refine ⟨QuadraticMap.ofMul (fun a => q (Multiplicative.ofAdd a))
-    (fun a => hx.selfBraiding_inv hq (Multiplicative.ofAdd a))
-    (fun a b c => hx.polar_mul_left hq (Multiplicative.ofAdd a) (Multiplicative.ofAdd b)
-      (Multiplicative.ofAdd c)), fun g X e => hq' g X e⟩
+  let := hx.finite
+  obtain ⟨Q, hQ⟩ := hx.exists_preMetricForm (k := k)
+  exact ⟨Q.asQuadraticMap, hQ⟩
 
 end IsGroupOfSimples
 

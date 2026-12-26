@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 02:29:43 +08:00
 -/
 module
+public import CatLib.GroupTheory.PreMetricGroup
 
 public import CatLib.FusionCategory.Pointed.BraidedFunctorClasses
 public import CatLib.Models.GradedVec.Twist.BraidedDegrees
@@ -22,23 +23,14 @@ namespace CatLib
 open CategoryTheory
 universe u
 
-/-- Finite abelian groups equipped with a units-valued quadratic form. -/
-structure PreMetricGroup (k : Type u) [Field k] where
-  G : Type u
-  [group : CommGroup G]
-  [finite : Finite G]
-  form : PreMetricForm k G
-
-attribute [instance] PreMetricGroup.group PreMetricGroup.finite
-
 namespace PreMetricGroup
 variable {k : Type u} [Field k]
 
 /-- An isometry need not be an isomorphism of the underlying groups. -/
-abbrev Hom (M N : PreMetricGroup k) :=
+abbrev Hom (M N : PreMetricGroup.{u,u} k) :=
   {f : M.G →* N.G // ∀ g, M.form.q g = N.form.q (f g)}
 
-instance : Category (PreMetricGroup k) where
+instance : Category (PreMetricGroup.{u,u} k) where
   Hom := Hom
   id _ := ⟨MonoidHom.id _, fun _ => rfl⟩
   comp f g := ⟨g.val.comp f.val, fun a => (f.property a).trans (g.property _)⟩
@@ -65,7 +57,7 @@ abbrev category (M : FusionModel k) : PointedBraidedFusion k where
   fusion := TwistedGradedVec.pointedFusionStructure _ _
   braiding := twistedBraiding M.cocycle.property
 
-abbrev quadratic (M : FusionModel k) : PreMetricGroup k where
+abbrev quadratic (M : FusionModel k) : PreMetricGroup.{u,u} k where
   G := M.G
   form := Laws.preMetricForm M.cocycle.property
 
@@ -99,7 +91,7 @@ def onDegrees {M N : FusionModel k} (F : Arrow M.category N.category) : M.quadra
 
 /-- The functor sends a cocycle to its diagonal and a braided functor
 to the homomorphism determined by its action on lines. -/
-def traceFunctor : FusionModel k ⥤ PreMetricGroup k where
+def traceFunctor : FusionModel k ⥤ PreMetricGroup.{u,u} k where
   obj := quadratic
   map {M N} := Quotient.lift onDegrees fun F F' ⟨e,_⟩ => by
     let := F.braided.toMonoidal
@@ -135,8 +127,7 @@ instance [IsAlgClosed k] : (traceFunctor (k := k)).Faithful where
 
 instance : (traceFunctor (k := k)).EssSurj where
   mem_essImage T := by
-    let q : quadraticForms T.G kˣ := ⟨T.form.q,T.form.inv,T.form.polar_mul⟩
-    obtain ⟨v,h⟩ := exists_cocycle q
+    obtain ⟨v,h⟩ := exists_cocycle T.form.toQuadraticForm
     let M : FusionModel k := ⟨T.G,v⟩
     refine ⟨M, ⟨?_⟩⟩
     exact { hom := ⟨MonoidHom.id _, fun g => h g⟩

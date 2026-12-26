@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Pointed.Marked.Self
 public import CatLib.Modular.MugerNondegeneracy
-import CatLib.QuantumTopology.PreMetric
+import CatLib.FusionCategory.Pointed.Braided.IntrinsicForm
 public import CatLib.FusionCategory.Pointed.UnitCount
 
 /-! # Detecting nondegeneracy on the actual group of invertible objects -/
@@ -27,7 +27,7 @@ open BraidedCategory
 
 theorem centralizes_units (C : PointedBraidedFusion k) (x y : U C) :
     Centralizes (rep x) (rep y) ↔ polarization (scalar C) x y = 1 :=
-  QuantumTopology.centralizes_rep_iff k C.carrier x y
+  PointedBraiding.centralizes_rep_iff k C.carrier x y
 
 def simpleUnits (C : PointedBraidedFusion k) : SimpleClass C.carrier ≃ U C := by
   let : Simple (𝟙_ C.carrier) := FusionCategory.simpleUnit k
@@ -47,6 +47,6 @@ theorem centralizes_simples (C : PointedBraidedFusion k) (i j : SimpleClass C.ca
 theorem metric_iff (C : PointedBraidedFusion k) :
     (∀ x : U C, (∀ y, polarization (scalar C) x y = 1) → x = 1) ↔
       IsMugerNondegenerate C.carrier :=
-  QuantumTopology.metric_iff_muger k C.carrier
+  PointedBraiding.metric_iff_muger k C.carrier
 
 end CatLib.PointedBraidedFusion

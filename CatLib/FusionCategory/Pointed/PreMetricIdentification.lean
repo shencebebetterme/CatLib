@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Pointed.PreMetricClassification
 public import CatLib.CategoryTheory.Monoidal.InvertibleEquivalence
-public import CatLib.QuantumTopology.PreMetric
+public import CatLib.FusionCategory.Pointed.Braided.IntrinsicForm
 
 /-! # The form of the classification is the actual self-crossing form -/
 
@@ -20,7 +20,7 @@ variable {k : Type u} [Field k] [IsAlgClosed k]
 
 namespace PointedBraiding
 
-open QuantumTopology
+open PointedBraiding
 
 /-- Identify the image of each individual line as well as its self-crossing. -/
 theorem isometry_of_presentation {C : Type v} [Category* C] [PointedFusionCategory k C]

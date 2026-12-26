@@ -9,7 +9,7 @@ public import CatLib.TensorCategory.BraidedAutoequivalence
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
 
 public import CatLib.FusionCategory.Fermionic.OddLine
-public import CatLib.QuantumTopology.VecG
+public import CatLib.Models.GradedVec.Scalar.Reconstruction
 public import CatLib.TensorCategory.SlightlyDegenerate
 import CatLib.Models.GradedVec.Scalar.SimpleFamily
 import CatLib.Models.GradedVec.Scalar.SuperLine

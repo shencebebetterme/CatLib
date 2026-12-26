@@ -3,6 +3,9 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv
+public import CatLib.GroupTheory.MetricGroup.Examples
+public import CatLib.GroupTheory.PreMetricForm
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.Group.AddChar
 public import Mathlib.Algebra.Module.ZMod
@@ -87,17 +90,74 @@ def PolarNondegenerate (Q : QuadraticMap ℤ G (Additive M)) : Prop :=
 
 end QuadraticMap
 
-/-- A pre-metric group with values in a commutative group `M`: a finite abelian group with a
-quadratic form to `M`, the form being kept as a `ℤ`-quadratic map to `Additive M`. The source's
-case is `M = kˣ` for an algebraically closed field `k` of characteristic zero.
-See more: dgno-braided-fusion-i p.17
-See more: dgno-braided-fusion-i p.18 -/
-structure PreMetricGroup (M : Type v) [CommGroup M] where
-  carrier : Type u
-  [addCommGroup : AddCommGroup carrier]
-  [finite : Finite carrier]
-  form : QuadraticMap ℤ carrier (Additive M)
+/-- On a finite group, with values in the units of a field, the polar form is injective exactly
+when it is bijective onto the homomorphisms to the units. -/
+theorem QuadraticMap.polarNondegenerate_iff_bijective_units {A : Type u} [AddCommGroup A]
+    [Finite A] {k : Type v} [Field k] (Q : QuadraticMap ℤ A (Additive kˣ)) :
+    Q.PolarNondegenerate ↔ Function.Bijective Q.polarBilin :=
+  ⟨fun h => MetricGroupExamples.bijective_of_injective h, fun h => h.1⟩
 
-attribute [instance] PreMetricGroup.addCommGroup PreMetricGroup.finite
+namespace QuadraticMap
 
-variable {M : Type v} [CommGroup M]
+/-- An isometry of quadratic forms with multiplicative values is the same as an isomorphism of
+the groups, written multiplicatively, that preserves the values. -/
+theorem nonempty_isometryEquiv_iff_exists_mulEquiv {A B M : Type*} [AddCommGroup A]
+    [AddCommGroup B] [CommGroup M] (Q : QuadraticMap ℤ A (Additive M))
+    (Q' : QuadraticMap ℤ B (Additive M)) :
+    Nonempty (Q.IsometryEquiv Q') ↔ ∃ e : Multiplicative A ≃* Multiplicative B,
+      ∀ g, (Q' (e g).toAdd).toMul = (Q g.toAdd).toMul := by
+  refine ⟨fun ⟨φ⟩ => ⟨φ.toLinearEquiv.toAddEquiv.toMultiplicative,
+    fun g => congrArg Additive.toMul (φ.map_app g.toAdd)⟩, fun ⟨e, he⟩ => ?_⟩
+  exact ⟨⟨(AddEquiv.toMultiplicative.symm e).toIntLinearEquiv,
+    fun a => Additive.toMul.injective (he (Multiplicative.ofAdd a))⟩⟩
+
+end QuadraticMap
+
+noncomputable section
+namespace CatLib
+namespace PreMetricForm
+variable {G H k : Type*} [CommGroup G] [Finite G] [CommGroup H] [Finite H] [Field k]
+  (Q : PreMetricForm k G)
+
+/-- Additive notation for the same quadratic function. -/
+def asQuadraticMap : QuadraticMap ℤ (Additive G) (Additive kˣ) :=
+  QuadraticMap.ofMul (fun g => Q.q g.toMul) (fun g => Q.inv g.toMul)
+    (fun g h t => Q.polar_mul g.toMul h.toMul t.toMul)
+
+@[simp] theorem asQuadraticMap_apply (g : Additive G) :
+    (Q.asQuadraticMap g).toMul = Q.q g.toMul := rfl
+
+@[simp] theorem polarBilin_apply (g h : Additive G) :
+    (Q.asQuadraticMap.polarBilin g h).toMul = polarization Q.q g.toMul h.toMul := by
+  rw [QuadraticMap.polarBilin_apply_apply, QuadraticMap.polar, sub_sub]
+  rfl
+
+theorem isMetric_iff_injective :
+    Q.IsMetric ↔ Function.Injective Q.asQuadraticMap.polarBilin := by
+  rw [injective_iff_map_eq_zero]
+  constructor
+  · intro h g hg
+    apply Additive.toMul.injective
+    apply h
+    intro t
+    refine (Q.polarBilin_apply g (Additive.ofMul t)).symm.trans ?_
+    rw [hg]
+    rfl
+  · intro h g hg
+    exact Additive.ofMul.injective (h (Additive.ofMul g) (LinearMap.ext fun t =>
+      Additive.toMul.injective ((Q.polarBilin_apply _ t).trans (hg t.toMul))))
+
+/-- Trivial radical and perfect pairing agree over every field. -/
+theorem isMetric_iff_bijective :
+    Q.IsMetric ↔ Function.Bijective Q.asQuadraticMap.polarBilin :=
+  Q.isMetric_iff_injective.trans
+    (QuadraticMap.polarNondegenerate_iff_bijective_units Q.asQuadraticMap)
+
+theorem isometry_iff (R : PreMetricForm k H) :
+    Nonempty (Q.asQuadraticMap.IsometryEquiv R.asQuadraticMap) ↔
+      ∃ e : G ≃* H, ∀ g, R.q (e g) = Q.q g :=
+  QuadraticMap.nonempty_isometryEquiv_iff_exists_mulEquiv _ _
+
+end PreMetricForm
+
+end CatLib
