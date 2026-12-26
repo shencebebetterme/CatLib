@@ -174,6 +174,7 @@ theorem trace_eq_zero_of_unit_coefficient_zero (p : PivotalStructure C) {V : C}
       intro f
       by_contra hf
       let := (isIso_iff_nonzero f).mpr hf
+      let := RightRigidCategory.rightDual (𝟙_ C)
       let e : x.rep ≅ 𝟙_ C := p.iso.app x.rep ≪≫ dualIso (asIso f) ≪≫
         rightDualIso (RightRigidCategory.rightDual (𝟙_ C)).exact exactPairingUnit
       exact hx ((SimpleClass.eq_fusionUnitClass_iff k).mpr ⟨e⟩)
