@@ -108,6 +108,13 @@ theorem rightTrace_cyclic (f : X ⟶ Y) (hf : MatesAgree X X' Y Y' f) (g : Y ⟶
       rw [whisker_exchange, hf]; simp
     _ = _ := by rw [leftMate_evaluation X X' Y Y' f]; simp
 
+/-- The right trace of the right mate of an endomorphism, on the dual object (whose two-sided
+dual is `X`), is the left trace of the endomorphism. -/
+theorem rightTrace_rightMate (f : X ⟶ X) :
+    rightTrace X' X (rightMate X X' X X' f) = leftTrace X X' f := by
+  dsimp only [rightTrace, leftTrace]
+  rw [rightMate_evaluation X X' X X' f]
+
 end
 
 section
@@ -126,6 +133,19 @@ end
 section
 
 variable (X X' : C) [ExactPairing X X'] [ExactPairing X' X]
+
+/-- The partial trace of a tensor product `f ⊗ g` over the second factor is `f` followed by
+the trace of `g`, an endomorphism of the unit object acting on the right. -/
+theorem rightPartialTrace_tensorHom {V W : C} (f : V ⟶ W) (g : X ⟶ X) :
+    rightPartialTrace X X' (f ⊗ₘ g) =
+      f ≫ (ρ_ W).inv ≫ W ◁ rightTrace X X' g ≫ (ρ_ W).hom := by
+  dsimp only [rightPartialTrace, rightTrace]
+  rw [tensorHom_def]
+  calc
+    _ = 𝟙 _ ⊗≫ (V ◁ η_ X X' ≫ f ▷ (X ⊗ X')) ⊗≫ W ◁ g ▷ X' ⊗≫ W ◁ ε_ X' X ⊗≫ 𝟙 _ := by
+      monoidal
+    _ = _ := by
+      rw [whisker_exchange]; monoidal
 
 end
 

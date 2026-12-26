@@ -4,11 +4,31 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 public import Canon.Lemmas.Semisimple.SplitDimension
-public import Canon.Lemmas.TensorCat.SimpleClass
-public import Canon.Lemmas.TensorCat.SimpleDual
+public import Canon.Lemmas.TensorCat.FusionRules
 
 @[expose] public section
-/-! # Simple objects with scalar endomorphisms, over an arbitrary field -/
+/-!
+# Simple objects with scalar endomorphisms, over an arbitrary field
+
+The lemmas of `Canon.Lemmas.Semisimple.Split`, `SplitDual` and `SplitDimension` restated for the
+classes of `Canon.TensorCat.Basic` and the family `a ↦ a.out` of chosen representatives of the
+isomorphism classes of simple objects. The ground field `k` is arbitrary. Where the
+endomorphisms of the simple objects have to be scalars, this is the explicit hypothesis
+`hsplit : ∀ X, Simple X → ∀ f : X ⟶ X, ∃ c : k, f = c • 𝟙 X`, which holds over an algebraically
+closed field by Schur's lemma.
+
+* `TensorCat.SimpleClass.homOrthogonal_out`: Schur's lemma for the representatives.
+* `TensorCat.nonempty_decomposition_out`: every object of a semisimple locally finite category is
+  a finite direct sum of representatives, as a `CategoryTheory.Semisimple.Decomposition`.
+* `TensorCat.simple_unit_of_isSemisimple`: the unit object of a semisimple tensor category is
+  simple (no hypothesis on the field or on the simple objects).
+* `TensorCat.SimpleClass.exists_dual_of_split`: a dual of a representative is isomorphic to a
+  representative.
+* `TensorCat.SimpleClass.fusionCoeff_one_of_split`: `N_{yz}^𝟙` is `1` when `z` is the dual class
+  of `y`, and `0` otherwise.
+* `TensorCat.rightTrace_id_ne_zero_of_simple`, `TensorCat.leftTrace_id_ne_zero_of_simple`: the
+  dimensions of a simple object, with respect to any two-sided dual, are not zero.
+-/
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CategoryTheory.Semisimple
 
@@ -135,6 +155,25 @@ theorem SimpleClass.exists_dual_of_split [IsSemisimple C]
     (fun a => nonempty_decomposition_out k (D a))
   exact ⟨σ, fun a => ⟨(hσ a).some.symm⟩⟩
 
+/-- In a multitensor category whose simple objects have scalar endomorphisms, the unit class
+occurs in the product of the classes `y` and `z` once if `z` is the dual class of `y`, and not
+at all otherwise. -/
+theorem SimpleClass.fusionCoeff_one_of_split [DecidableEq (SimpleClass C)]
+    (hsplit : ∀ X : C, Simple X → ∀ f : X ⟶ X, ∃ c : k, f = c • 𝟙 X)
+    (one : SimpleClass C) (hone : Nonempty (one.out ≅ 𝟙_ C))
+    (dual : SimpleClass C → SimpleClass C) (D : SimpleClass C → C)
+    [∀ a : SimpleClass C, ExactPairing a.out (D a)]
+    (hdual : ∀ a, Nonempty ((dual a).out ≅ D a)) (y z : SimpleClass C) :
+    fusionCoeff k y.out z.out one.out = if z = dual y then 1 else 0 := by
+  obtain ⟨a, rfl⟩ := IsLocallyFinite.abelian (k := k) (C := C)
+  have := IsMultitensor.monoidalPreadditiveB (k := k) (C := C)
+  have := IsMultitensor.monoidalLinear (k := k) (C := C)
+  obtain ⟨e⟩ := hone
+  rw [fusionCoeff_congr k (Iso.refl y.out) (Iso.refl z.out) e]
+  exact finrank_unit_hom_tensor_family (k := k) (X := fun a : SimpleClass C => a.out) (X' := D)
+    SimpleClass.homOrthogonal_out (fun a => hsplit a.out inferInstance)
+    SimpleClass.id_out_ne_zero dual (fun a => ⟨(hdual a).some.symm⟩) y z
+
 end Multitensor
 
 section Dimension
@@ -155,6 +194,22 @@ theorem rightTrace_id_ne_zero_of_simple
   obtain ⟨D⟩ := nonempty_decomposition_out k (X ⊗ X')
   obtain ⟨e⟩ := SimpleClass.nonempty_out_mk_iso (𝟙_ C)
   exact Pivotal.rightTrace_id_ne_zero (k := k) SimpleClass.homOrthogonal_out
+    (fun a => hsplit a.out inferInstance) SimpleClass.id_out_ne_zero e X X'
+    (hsplit X inferInstance) (id_nonzero X) D
+
+/-- In a semisimple tensor category whose simple objects have scalar endomorphisms, the left
+dimension of a simple object with respect to a two-sided dual is not zero. -/
+theorem leftTrace_id_ne_zero_of_simple
+    (hsplit : ∀ X : C, Simple X → ∀ f : X ⟶ X, ∃ c : k, f = c • 𝟙 X)
+    (X X' : C) [Simple X] [ExactPairing X X'] [ExactPairing X' X] :
+    Pivotal.leftTrace X X' (𝟙 X) ≠ 0 := by
+  have hunit : Simple (𝟙_ C) := simple_unit_of_isSemisimple k
+  obtain ⟨a, rfl⟩ := IsLocallyFinite.abelian (k := k) (C := C)
+  have := IsMultitensor.monoidalPreadditiveB (k := k) (C := C)
+  have := IsMultitensor.monoidalLinear (k := k) (C := C)
+  obtain ⟨D⟩ := nonempty_decomposition_out k (X' ⊗ X)
+  obtain ⟨e⟩ := SimpleClass.nonempty_out_mk_iso (𝟙_ C)
+  exact Pivotal.leftTrace_id_ne_zero (k := k) SimpleClass.homOrthogonal_out
     (fun a => hsplit a.out inferInstance) SimpleClass.id_out_ne_zero e X X'
     (hsplit X inferInstance) (id_nonzero X) D
 

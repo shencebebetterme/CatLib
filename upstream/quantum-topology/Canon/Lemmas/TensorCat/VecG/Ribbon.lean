@@ -9,6 +9,7 @@ The ribbon structure of graded vector spaces with the braiding of an abelian 3-c
 public import Canon.Lemmas.AbelianCocycle.Cyclic
 public import Canon.Lemmas.Pivotal.Ribbon
 public import Canon.Lemmas.TensorCat.EndScalar
+public import Canon.Lemmas.TensorCat.VecG.Braided
 public import Canon.Lemmas.TensorCat.VecG.Simples
 public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Algebra.CharP.CharAndCard

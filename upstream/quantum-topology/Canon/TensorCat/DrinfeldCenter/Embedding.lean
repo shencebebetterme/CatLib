@@ -7,7 +7,20 @@ public import Canon.TensorCat.DrinfeldCenter
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
 @[expose] public section
-/-! # The two embeddings of a braided category into its Drinfeld centre -/
+/-!
+# The two embeddings of a braided category into its Drinfeld centre
+
+For a braided monoidal category `C` with braiding `c`, an object `X` carries two half-braidings:
+`c_{X,U} : X ⊗ U ≅ U ⊗ X` and `c_{U,X}⁻¹ : X ⊗ U ≅ U ⊗ X`.  They give two functors from `C`
+to its Drinfeld centre, both the identity on morphisms:
+
+* `TensorCat.DrinfeldCenter.ofBraided C`, with `X ↦ (X, c_{X,–})`;
+* `TensorCat.DrinfeldCenter.ofReverseBraided C`, with `Y ↦ (Y, c_{–,Y}⁻¹)`.
+
+Both are monoidal functors whose coherence isomorphisms are identity morphisms of `C`.  The
+first is braided; the second is braided as a functor from `C` with Mathlib's reversed braiding
+`CategoryTheory.reverseBraiding C`, whose value at `X`, `Y` is `c_{Y,X}⁻¹`.
+-/
 
 noncomputable section
 
@@ -45,6 +58,9 @@ an instance after it.
 See more: muger-subfactors-categories-ii p.44 -/
 def ofBraided : C ⥤ DrinfeldCenter C :=
   (ofBraidedBundle C).1
+
+instance ofBraidedBraided : (ofBraided C).Braided :=
+  (ofBraidedBundle C).2
 
 instance ofBraidedMonoidal : (ofBraided C).Monoidal :=
   (ofBraidedBundle C).2.toMonoidal

@@ -59,6 +59,39 @@ theorem rightMate_eq_of_comm (X X' X'' : C) [ExactPairing X X'] [ExactPairing X 
 
 variable [BraidedCategory C]
 
+/-- A strand `Y` crossing a morphism `e : A ⊗ B ⟶ 𝟙` from the left: braiding `A` over `Y` and
+then applying `e` is the same as braiding `B` under `Y` first. -/
+theorem braiding_whiskerRight_comp_cap (A B Y : C) (e : A ⊗ B ⟶ 𝟙_ C) :
+    (β_ A Y).hom ▷ B ≫ (α_ Y A B).hom ≫ Y ◁ e ≫ (ρ_ Y).hom =
+      (α_ A Y B).hom ≫ A ◁ (β_ B Y).inv ≫ (α_ A B Y).inv ≫ e ▷ Y ≫ (λ_ Y).hom := by
+  have h1 : e ▷ Y ≫ (λ_ Y).hom = (β_ (A ⊗ B) Y).hom ≫ Y ◁ e ≫ (ρ_ Y).hom := by
+    rw [← braiding_rightUnitor, braiding_naturality_left_assoc]
+  rw [h1, braiding_tensor_left_hom]
+  simp
+
+/-- The mate of the braiding of `X` and `Y`, with respect to the tensor pairings, is the
+braiding of the duals. -/
+theorem rightMate_braiding (X X' Y Y' : C) [ExactPairing X X'] [ExactPairing Y Y'] :
+    rightMate (X ⊗ Y) (Y' ⊗ X') (Y ⊗ X) (X' ⊗ Y') (β_ X Y).hom = (β_ X' Y').hom := by
+  have h1 := whiskerLeft_braiding_comp_cap Y' Y X (ε_ Y Y')
+  have h2 := braiding_whiskerRight_comp_cap X' X Y' (ε_ X X')
+  apply eq_of_whiskerRight_comp_evaluation_eq (X := X ⊗ Y) (X' := Y' ⊗ X')
+  rw [rightMate_evaluation (X ⊗ Y) (Y' ⊗ X') (Y ⊗ X) (X' ⊗ Y') (β_ X Y).hom,
+    ExactPairing.tensor_evaluation, ExactPairing.tensor_evaluation]
+  calc
+    _ = 𝟙 _ ⊗≫ X' ◁ (Y' ◁ (β_ X Y).hom ≫ (α_ Y' Y X).inv ≫ ε_ Y Y' ▷ X ≫ (λ_ X).hom) ⊗≫
+          ε_ X X' := by
+      monoidal
+    _ = 𝟙 _ ⊗≫ X' ◁ (β_ X Y').inv ▷ Y ⊗≫ ((X' ⊗ X) ◁ ε_ Y Y' ≫ ε_ X X' ▷ 𝟙_ C) ⊗≫ 𝟙 _ := by
+      rw [h1]; monoidal
+    _ = 𝟙 _ ⊗≫ X' ◁ (β_ X Y').inv ▷ Y ⊗≫ (ε_ X X' ▷ (Y' ⊗ Y) ≫ 𝟙_ C ◁ ε_ Y Y') ⊗≫ 𝟙 _ := by
+      rw [whisker_exchange]
+    _ = 𝟙 _ ⊗≫ ((α_ X' Y' X).hom ≫ X' ◁ (β_ X Y').inv ≫ (α_ X' X Y').inv ≫ ε_ X X' ▷ Y' ≫
+          (λ_ Y').hom) ▷ Y ⊗≫ ε_ Y Y' := by
+      monoidal
+    _ = _ := by
+      rw [← h2]; monoidal
+
 /-- The closure of an endomorphism `g` of `X` by the coevaluation and the swapped evaluation
 does not depend on the right dual of `X`. -/
 theorem coevaluation_comp_swapEvaluation_eq (X X' X'' : C) [ExactPairing X X']

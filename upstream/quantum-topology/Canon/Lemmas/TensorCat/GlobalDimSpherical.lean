@@ -1,0 +1,98 @@
+/-
+Copyright 2026 Anthropic PBC. Apache-2.0.
+Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
+-/
+module
+/-
+The global dimension of a fusion category: independence of the duals, and the spherical case.
+-/
+public import Canon.Lemmas.SquaredNorm.Fusion
+public import Canon.TensorCat.GlobalDim
+public import Canon.TensorCat.SemisimpleSpherical
+
+@[expose] public section
+/-! # The global dimension: independence of the duals, and the spherical case -/
+
+open CategoryTheory MonoidalCategory
+
+universe w v u
+
+namespace TensorCat
+
+section Unfold
+
+variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
+  [MonoidalCategory C] [RightRigidCategory C]
+
+/-- The scalar `d₊ d₋` computed with `ψ : X ≅ Xᘁᘁ` is the product of the quantum trace of `ψ`
+and of that of the dual of `ψ⁻¹`. -/
+theorem squaredNormOf_eq [IsFusion k C] {X : C} [Simple X] (ψ : X ≅ ((Xᘁ : C)ᘁ : C)) :
+    squaredNormOf k ψ =
+      endScalar k (quantumTraceB ψ.hom) * endScalar k (quantumTraceB (ψ.invᘁ)) := by
+  unfold squaredNormOf quantumTraceB
+  rw [rightAdjointMate_comp_evaluation]
+
+/-- If every isomorphism of `X` with its double dual gives the same scalar `d₊ d₋` as `ψ`, then
+the squared norm of `X` is that scalar. -/
+theorem squaredNorm_eq_of_forall [IsFusion k C] {X : C} [Simple X] (ψ : X ≅ ((Xᘁ : C)ᘁ : C))
+    (h : ∀ φ : X ≅ ((Xᘁ : C)ᘁ : C), squaredNormOf k φ = squaredNormOf k ψ) :
+    squaredNorm k X = squaredNormOf k ψ := by
+  unfold squaredNorm
+  exact dite_range_eq_singleton_of_forall _ ψ h
+
+/-- The squared norm of a simple object of a fusion category over an algebraically closed field
+is the scalar `d₊ d₋` of any isomorphism with the double dual. -/
+theorem squaredNorm_eq_squaredNormOf [IsAlgClosed k] [IsFusion k C] (X : C) [Simple X]
+    (ψ : X ≅ ((Xᘁ : C)ᘁ : C)) : squaredNorm k X = squaredNormOf k ψ :=
+  squaredNorm_eq_of_forall k ψ fun φ => by
+    rw [squaredNormOf_eq, squaredNormOf_eq]
+    exact endScalar_quantumTrace_mul_eq_of_iso k (Iso.refl X) ψ φ
+
+variable (C) in
+/-- The global dimension of a fusion category is the sum of the squared norms of the
+representatives of the classes of simple objects. -/
+theorem globalDim_eq_finsum [IsFusion k C] :
+    globalDim k C = ∑ᶠ a : SimpleClass C, squaredNorm k a.out := by
+  unfold globalDim
+  exact dite_eq_left ‹IsFusion k C›
+
+end Unfold
+
+section Pairing
+
+variable (k : Type w) [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [Preadditive C]
+  [Linear k C] [MonoidalCategory C]
+
+/-- **The squared norm does not depend on the duals.** In a fusion category over an
+algebraically closed field, with any right duals, the squared norm of a simple object `X` is
+the product of the scalars of the left and the right trace of the identity of `X` with respect
+to any two-sided dual `X'` of `X`. -/
+theorem squaredNorm_eq_mul_of_exactPairing [RightRigidCategory C] [IsFusion k C] (X : C)
+    [Simple X] (X' : C) [ExactPairing X X'] [ExactPairing X' X] {dL dR : k}
+    (hL : Pivotal.leftTrace X X' (𝟙 X) = dL • 𝟙 (𝟙_ C))
+    (hR : Pivotal.rightTrace X X' (𝟙 X) = dR • 𝟙 (𝟙_ C)) : squaredNorm k X = dL * dR := by
+  have := IsMultitensor.monoidalPreadditiveB (k := k) (C := C)
+  have := IsMultitensor.monoidalLinear (k := k) (C := C)
+  have h1 : SquaredNorm.IsSplit k (𝟙_ C) := isSplit_unit k
+  have hX : SquaredNorm.IsSplit k X := isSplit_of_simple k X
+  obtain ⟨ψ⟩ := nonempty_iso_rightDual_rightDual k X
+  have key := @SquaredNorm.rightTrace_mul_leftTrace_eq_of_iso k _ C _ _ _ _ _ _ X (Xᘁ : C) X X'
+    _ (exactPairingCongrRight ψ) _ _ hX h1 (Iso.refl X)
+  rw [squaredNorm_eq_squaredNormOf k X ψ, squaredNormOf_eq,
+    quantumTrace_hom_eq_rightTrace, quantumTrace_mate_inv_eq_leftTrace,
+    ← coeff_eq_endScalar h1, ← coeff_eq_endScalar h1, ← key, hL, hR, h1.coeff_smul_id,
+    h1.coeff_smul_id, mul_comm]
+
+/-- In a fusion category over an algebraically closed field, isomorphic simple objects have the
+same squared norm. -/
+theorem squaredNorm_eq_of_iso [RightRigidCategory C] [IsFusion k C] {X Y : C} [Simple X]
+    [Simple Y] (e : X ≅ Y) : squaredNorm k X = squaredNorm k Y := by
+  obtain ⟨ψ⟩ := nonempty_iso_rightDual_rightDual k X
+  obtain ⟨φ⟩ := nonempty_iso_rightDual_rightDual k Y
+  rw [squaredNorm_eq_squaredNormOf k X ψ, squaredNorm_eq_squaredNormOf k Y φ, squaredNormOf_eq,
+    squaredNormOf_eq]
+  exact (endScalar_quantumTrace_mul_eq_of_iso k e ψ φ).symm
+
+end Pairing
+
+end TensorCat

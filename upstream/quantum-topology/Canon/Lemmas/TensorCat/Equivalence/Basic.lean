@@ -68,4 +68,36 @@ theorem HasFiniteLength.of_map_iso (F : C ⥤ D) [F.IsEquivalence] {X : C}
     exact HasFiniteLength.step (F.map i ≫ e.hom) (e.inv ≫ F.map p) w' inferInstance
       (nonempty_isColimit_cokernelCofork_of_iso hc' e w') (ih (Iso.refl _)) (simple_obj F Z)
 
+set_option backward.isDefEq.respectTransparency.types false in
+set_option backward.defeqAttrib.useBackward true in
+/-- An equivalence of categories with zero morphisms carries a biproduct bicone to a biproduct
+bicone, since it preserves limits and colimits. -/
+theorem nonempty_mapBicone_isBilimit {J : Type*} {S : J → C} (F : C ⥤ D) [F.IsEquivalence]
+    {b : Bicone S} (hb : b.IsBilimit) : Nonempty (F.mapBicone b).IsBilimit :=
+  ⟨{  isLimit :=
+        IsLimit.ofIsoLimit
+          ((IsLimit.postcomposeHomEquiv (Discrete.compNatIsoDiscrete _ _)
+            (F.mapCone b.toCone)).symm (isLimitOfPreserves F hb.isLimit)) <|
+          Cone.ext (Iso.refl _) (by rintro ⟨⟩; simp)
+      isColimit :=
+        IsColimit.ofIsoColimit
+          ((IsColimit.precomposeInvEquiv (Discrete.compNatIsoDiscrete _ _)
+            (F.mapCocone b.toCocone)).symm (isColimitOfPreserves F hb.isColimit)) <|
+          Cocone.ext (Iso.refl _) (by rintro ⟨⟩; simp) }⟩
+
+/-- An equivalence of categories maps semisimple objects to semisimple objects, and so is
+every object isomorphic to such an image. With the identity functor this says that being
+semisimple is invariant under isomorphism. -/
+theorem IsSemisimpleObject.of_map_iso (F : C ⥤ D) [F.IsEquivalence] {X : C}
+    (h : IsSemisimpleObject X) {Y : D} (e : F.obj X ≅ Y) : IsSemisimpleObject Y := by
+  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨f⟩⟩ := h
+  exact ⟨n, F.obj ∘ S, F.mapBicone b, fun i => (have := hS i; simple_obj F (S i)),
+    nonempty_mapBicone_isBilimit F hb, ⟨e.symm ≪≫ F.mapIso f⟩⟩
+
+/-- A category equivalent to a semisimple category is semisimple. -/
+theorem IsSemisimple.of_isEquivalence (F : C ⥤ D) [F.IsEquivalence] [IsSemisimple C] :
+    IsSemisimple D :=
+  ⟨fun Y => (IsSemisimple.isSemisimpleObject (F.inv.obj Y)).of_map_iso F
+    (F.asEquivalence.counitIso.app Y)⟩
+
 end TensorCat

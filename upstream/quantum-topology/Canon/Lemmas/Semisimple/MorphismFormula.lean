@@ -6,7 +6,23 @@ module
 public import Canon.Lemmas.Semisimple.Split
 
 @[expose] public section
-/-! # Dimensions of morphism spaces of finite direct sums of split simple objects -/
+/-!
+# Dimensions of morphism spaces of finite direct sums of split simple objects
+
+Let `C` be a linear category over a field `k` and `X : I → C` a Hom-orthogonal family of nonzero
+objects all of whose endomorphisms are scalars. For an object `Z` with a finite direct sum
+decomposition `D` into members of the family:
+
+* `Decomposition.homEquiv`, `Decomposition.finrank_hom_eq_sum`: morphisms out of `Z` are the
+  families of morphisms out of the summands;
+* `Decomposition.finrank_hom_to`, `Decomposition.finrank_hom_comm`: the dimension of `Z ⟶ X i`
+  is the number of summands of type `i`, which is also the dimension of `X i ⟶ Z`;
+* `Decomposition.exists_retract_of_finrank_ne_zero`: if there is a non-zero morphism
+  `X i ⟶ Z`, then `X i` is a retract of `Z`;
+* `Decomposition.finrank_hom_eq_sum_mul`: the morphism formula
+  `dim (Z ⟶ B) = ∑ i, dim (Z ⟶ X i) * dim (X i ⟶ B)`;
+* `Decomposition.finrank_hom_symm`: `dim (Z ⟶ B) = dim (B ⟶ Z)` for two decomposed objects.
+-/
 
 namespace CategoryTheory.Semisimple
 
@@ -70,6 +86,42 @@ theorem finrank_hom_comm (D : Decomposition X Z) (o : HomOrthogonal X)
     finrank k (Z ⟶ X i) = finrank k (X i ⟶ Z) := by
   classical
   rw [D.finrank_hom_to o hs h0 i, D.finrank_hom o hs h0 i]
+
+/-- If the space of morphisms from a member `X i` of the family to a decomposed object `Z` is
+not zero, then `X i` is a retract of `Z`. -/
+theorem exists_retract_of_finrank_ne_zero (D : Decomposition X Z) (o : HomOrthogonal X)
+    (hs : ∀ i (f : X i ⟶ X i), ∃ c : k, f = c • 𝟙 (X i)) (h0 : ∀ i, 𝟙 (X i) ≠ 0) {i : I}
+    (h : finrank k (X i ⟶ Z) ≠ 0) : ∃ (s : X i ⟶ Z) (r : Z ⟶ X i), s ≫ r = 𝟙 (X i) := by
+  classical
+  rw [D.finrank_hom o hs h0 i] at h
+  obtain ⟨t⟩ := Fintype.card_pos_iff.mp (Nat.pos_of_ne_zero h)
+  exact ⟨D.incl i t, D.proj i t, by rw [D.incl_proj, ite_eq_left rfl]⟩
+
+/-- **The morphism formula.** The dimension of the space of morphisms from a decomposed object
+`Z` to `B` is the sum over the family of the products of the dimensions of `Z ⟶ X i` and of
+`X i ⟶ B`. -/
+theorem finrank_hom_eq_sum_mul [Fintype I] (D : Decomposition X Z) (o : HomOrthogonal X)
+    (hs : ∀ i (f : X i ⟶ X i), ∃ c : k, f = c • 𝟙 (X i)) (h0 : ∀ i, 𝟙 (X i) ≠ 0) (B : C)
+    [∀ i, Module.Finite k (X i ⟶ B)] :
+    finrank k (Z ⟶ B) = ∑ i, finrank k (Z ⟶ X i) * finrank k (X i ⟶ B) := by
+  rw [D.finrank_hom_eq_sum, D.sum_idx o hs h0 fun i => finrank k (X i ⟶ B)]
+  exact Finset.sum_congr rfl fun i _ => by rw [D.finrank_hom_comm o hs h0 i, smul_eq_mul]
+
+/-- The spaces of morphisms between two decomposed objects, in the two directions, have the
+same dimension. -/
+theorem finrank_hom_symm {B : C} (D : Decomposition X Z) (E : Decomposition X B)
+    (o : HomOrthogonal X) (hs : ∀ i (f : X i ⟶ X i), ∃ c : k, f = c • 𝟙 (X i))
+    (h0 : ∀ i, 𝟙 (X i) ≠ 0) : finrank k (Z ⟶ B) = finrank k (B ⟶ Z) := by
+  classical
+  have hB : ∀ i, Module.Finite k (X i ⟶ B) := E.finite_hom o hs h0
+  have hZ : ∀ i, Module.Finite k (X i ⟶ Z) := D.finite_hom o hs h0
+  rw [D.finrank_hom_eq_sum, E.finrank_hom_eq_sum,
+    Finset.sum_congr rfl fun j _ => E.finrank_hom o hs h0 (D.idx j),
+    Finset.sum_congr rfl fun j _ => D.finrank_hom o hs h0 (E.idx j)]
+  simp_rw [Fintype.card_subtype, Finset.card_filter]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun j' _ =>
+    if_congr eq_comm rfl rfl
 
 end Decomposition
 

@@ -23,6 +23,17 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 
 /-! ### The relation `Centralize` -/
 
+/-- If `X` and `Y` centralize each other, the braiding `c_{Y,X}` is the inverse of `c_{X,Y}`. -/
+theorem Centralize.braiding_hom_eq_inv {X Y : C} (h : Centralize X Y) :
+    (β_ Y X).hom = (β_ X Y).inv := by
+  have := (Iso.eq_inv_comp (β_ X Y)).mpr h
+  simpa using this
+
+/-- Centralizing is a symmetric relation. -/
+theorem Centralize.symm {X Y : C} (h : Centralize X Y) : Centralize Y X := by
+  unfold Centralize
+  rw [h.braiding_hom_eq_inv, Iso.inv_hom_id]
+
 /-- The unit object centralizes every object. -/
 theorem centralize_unit_left (Y : C) : Centralize (𝟙_ C) Y := by
   unfold Centralize
@@ -67,6 +78,11 @@ theorem Centralize.of_iso_left {X X' Y : C} (e : X ≅ X') (h : Centralize X Y) 
     Centralize X' Y :=
   h.of_retract ⟨e.inv, e.hom, e.inv_hom_id⟩
 
+/-- An object isomorphic to one centralized by `X` is centralized by `X`. -/
+theorem Centralize.of_iso_right {X Y Y' : C} (e : Y ≅ Y') (h : Centralize X Y) :
+    Centralize X Y' :=
+  (h.symm.of_iso_left e).symm
+
 /-- A right dual of an object centralizing `Y` centralizes `Y`. -/
 theorem Centralize.of_exactPairing {X X' Y : C} [ExactPairing X X'] (h : Centralize X Y) :
     Centralize X' Y := by
@@ -90,7 +106,38 @@ theorem Centralize.of_exactPairing_left {X X' Y : C} [ExactPairing X' X] (h : Ce
   letI : ExactPairing X X' := exactPairing_swap X' X
   h.of_exactPairing
 
+/-- The point of a biproduct of finitely many objects centralizing `Y` centralizes `Y`. -/
+theorem Centralize.of_isBilimit [Preadditive C] [MonoidalPreadditive C] {J : Type*} [Fintype J]
+    {f : J → C} {b : Bicone f} (hb : b.IsBilimit) {Y : C} (h : ∀ j, Centralize (f j) Y) :
+    Centralize b.pt Y := by
+  unfold Centralize
+  have h1 : (β_ b.pt Y).hom ≫ (β_ Y b.pt).hom =
+      (∑ j : J, b.π j ≫ b.ι j) ▷ Y ≫ (β_ b.pt Y).hom ≫ (β_ Y b.pt).hom := by
+    rw [IsBilimit.total hb]
+    simp
+  rw [h1, sum_whiskerRight, Preadditive.sum_comp]
+  have h2 : ∀ j : J, (b.π j ≫ b.ι j) ▷ Y ≫ (β_ b.pt Y).hom ≫ (β_ Y b.pt).hom =
+      (b.π j ≫ b.ι j) ▷ Y := by
+    intro j
+    have hj : (β_ (f j) Y).hom ≫ (β_ Y (f j)).hom = 𝟙 _ := h j
+    rw [comp_whiskerRight, Category.assoc, doubleBraiding_naturality_left, reassoc_of% hj]
+  rw [Finset.sum_congr rfl fun j _ => h2 j, ← sum_whiskerRight, IsBilimit.total hb,
+    id_whiskerRight]
+
 /-! ### Centralizers of classes of objects -/
+
+/-- Taking centralizers reverses inclusions. -/
+theorem centralizer_anti {P Q : ObjectProperty C} (h : P ≤ Q) : centralizer Q ≤ centralizer P :=
+  fun _ hX Y hY => hX Y (h Y hY)
+
+/-- The unit object lies in every centralizer. -/
+theorem centralizer_unit (P : ObjectProperty C) : centralizer P (𝟙_ C) :=
+  fun Y _ => centralize_unit_left Y
+
+/-- Centralizers are closed under tensor products. -/
+theorem centralizer_tensor {P : ObjectProperty C} {X₁ X₂ : C} (h₁ : centralizer P X₁)
+    (h₂ : centralizer P X₂) : centralizer P (X₁ ⊗ X₂) :=
+  fun Y hY => (h₁ Y hY).tensor_left (h₂ Y hY)
 
 /-- Centralizers are closed under retracts. -/
 theorem centralizer_of_retract {P : ObjectProperty C} {X X' : C} (r : Retract X' X)
@@ -102,6 +149,22 @@ theorem centralizer_of_iso {P : ObjectProperty C} {X X' : C} (e : X ≅ X')
     (h : centralizer P X) : centralizer P X' :=
   fun Y hY => (h Y hY).of_iso_left e
 
+/-- Centralizers are closed under finite direct sums. -/
+theorem centralizer_of_isBilimit [Preadditive C] [MonoidalPreadditive C] {P : ObjectProperty C}
+    {J : Type*} [Fintype J] {f : J → C} {b : Bicone f} (hb : b.IsBilimit)
+    (h : ∀ j, centralizer P (f j)) : centralizer P b.pt :=
+  fun Y hY => Centralize.of_isBilimit hb fun j => h j Y hY
+
 /-! ### The Müger centre -/
+
+variable (C) in
+/-- An object is transparent when it centralizes every object. -/
+theorem mugerCenter_iff {X : C} : mugerCenter C X ↔ ∀ Y : C, Centralize X Y :=
+  ⟨fun h Y => h Y trivial, fun h Y _ => h Y⟩
+
+variable (C) in
+/-- The Müger centre is contained in every centralizer. -/
+theorem mugerCenter_le_centralizer (P : ObjectProperty C) : mugerCenter C ≤ centralizer P :=
+  centralizer_anti le_top
 
 end TensorCat

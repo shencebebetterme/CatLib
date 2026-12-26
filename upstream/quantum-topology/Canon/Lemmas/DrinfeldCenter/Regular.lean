@@ -8,19 +8,8 @@ Morphisms of the Drinfeld centre of a spherical fusion category of non-zero dime
 von Neumann regular.
 -/
 public import Canon.Lemmas.DrinfeldCenter.Fusion
-public import Canon.Lemmas.TensorCat.SplitSimple
+public import Canon.Lemmas.SquaredNorm.Fusion
 public import Canon.TensorCat.SemisimpleSpherical
-public import Mathlib.Algebra.Module.BigOperators
-public import Mathlib.Analysis.Complex.Polynomial.Basic
-public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-public import Mathlib.FieldTheory.IsAlgClosed.Basic
-public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-public import Mathlib.LinearAlgebra.Matrix.ToLin
-public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-public import Mathlib.LinearAlgebra.Matrix.Trace
-public import Mathlib.LinearAlgebra.Projection
-public import Mathlib.LinearAlgebra.Trace
 
 @[expose] public section
 /-! # The Drinfeld centre of a spherical fusion category is a fusion category -/
@@ -149,6 +138,62 @@ namespace DrinfeldCenter
 variable (k : Type w) [Field k] [IsAlgClosed k] [CharZero k] {C : Type u} [Category.{v} C]
   [Preadditive C] [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C]
   [MonoidalLinear k C] [IsFusion k C]
+
+include k in
+/-- **Regularity of the Drinfeld centre in characteristic zero.** Let `C` be a fusion category
+over an algebraically closed field of characteristic zero; no pivotal structure is assumed.
+Then for every morphism `φ` of the Drinfeld centre of `C` there is a morphism `ψ` of the centre
+with `φ ≫ ψ ≫ φ = φ`. The averaging argument is applied to the representatives of the classes
+of simple objects with the two-sided duals given by isomorphisms with their double duals; the
+sum of the products of their left and right dimensions is not zero by
+`TensorCat.sum_endScalar_quantumTrace_mul_ne_zero`. -/
+theorem exists_comp_comp_eq_of_isFusion_of_charZero {A B : DrinfeldCenter C} (φ : A ⟶ B) :
+    ∃ ψ : B ⟶ A, φ ≫ ψ ≫ φ = φ := by
+  classical
+  obtain ⟨R⟩ := IsMultitensor.rigid (k := k) (C := C)
+  have hC : IsFusion k C := inferInstance
+  have hsimple : Simple (𝟙_ C) := IsFusion.simple_unit k C
+  have hfin : Finite (SimpleClass C) := SimpleClass.finite_of_isFiniteAbelian k C
+  let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
+  have hunit : Function.Bijective (algebraMap k (End (𝟙_ C))) := hC.unit_end
+  have hne : ∀ a : SimpleClass C, Nonempty (a.out ≅ ((a.outᘁ : C)ᘁ : C)) := fun a =>
+    nonempty_iso_rightDual_rightDual k a.out
+  let ψ : ∀ a : SimpleClass C, a.out ≅ ((a.outᘁ : C)ᘁ : C) := fun a => (hne a).some
+  let s' : SimpleClass C → C := fun a => (a.out)ᘁ
+  let _ : ∀ i : SimpleClass C, ExactPairing (s' i) i.out := fun i => exactPairingCongrRight (ψ i)
+  have hd : ∀ i : SimpleClass C, Pivotal.leftTrace i.out (s' i) (𝟙 _) =
+      endScalar k (quantumTraceB ((ψ i).invᘁ)) • 𝟙 _ := by
+    intro i
+    rw [quantumTrace_mate_inv_eq_leftTrace]
+    exact (endScalar_smul_id_eq hunit _).symm
+  have hd' : ∀ i : SimpleClass C, Pivotal.rightTrace i.out (s' i) (𝟙 _) =
+      endScalar k (quantumTraceB (ψ i).hom) • 𝟙 _ := by
+    intro i
+    rw [quantumTrace_hom_eq_rightTrace]
+    exact (endScalar_smul_id_eq hunit _).symm
+  have hsum : ∑ i : SimpleClass C, endScalar k (quantumTraceB ((ψ i).invᘁ)) *
+      endScalar k (quantumTraceB (ψ i).hom) ≠ 0 := by
+    have := sum_endScalar_quantumTrace_mul_ne_zero k ψ
+    simpa only [mul_comm] using this
+  exact exists_comp_comp_eq_of_dim_ne_zero s' (isSplitSemisimple_out k hC)
+    (fun i => SimpleClass.id_out_ne_zero i)
+    ⟨SimpleClass.mk (𝟙_ C), SimpleClass.nonempty_out_mk_iso (𝟙_ C)⟩ _ _ hd hd' hsum φ
+
+/-- **The Drinfeld centre of a fusion category in characteristic zero is a fusion category.**
+Let `C` be a fusion category over an algebraically closed field of characteristic zero; no
+pivotal structure is assumed. Then the Drinfeld centre of `C` is a fusion category. -/
+theorem isFusion_of_isFusion_of_charZero : IsFusion k (DrinfeldCenter C) := by
+  obtain ⟨R⟩ := IsMultitensor.rigid (k := k) (C := C)
+  have hC : IsFusion k C := inferInstance
+  have hfin : Finite (SimpleClass C) := SimpleClass.finite_of_isFiniteAbelian k C
+  let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
+  have h := isSplitSemisimple_out k hC
+  have hhom : ∀ A B : C, Module.Finite k (A ⟶ B) := fun A B => IsLocallyFinite.finite_hom A B
+  have hunit : Function.Bijective (algebraMap k (End (𝟙_ C))) := hC.unit_end
+  obtain ⟨ab, rfl⟩ := IsLocallyFinite.abelian (k := k) (C := C)
+  have : HasFiniteBiproducts C := Abelian.hasFiniteBiproducts
+  exact isFusion_of_regular h hhom (fun φ => exists_comp_comp_eq_of_isFusion_of_charZero k φ)
+    hunit
 
 end DrinfeldCenter
 

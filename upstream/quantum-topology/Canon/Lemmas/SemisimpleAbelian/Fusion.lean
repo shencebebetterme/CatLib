@@ -404,13 +404,47 @@ theorem eq_zero_or_isIso_of_split
       · rw [inv_mul_cancel₀ hc, one_smul]
   · exact Or.inl (horth i j hij f)
 
+/-- In the split form of the Schur property the morphism spaces between members of the
+family are finite dimensional. -/
+theorem finite_hom_of_split
+    (hend : ∀ i (f : S i ⟶ S i), ∃ c : k, f = c • 𝟙 (S i))
+    (horth : ∀ i j, i ≠ j → ∀ f : S i ⟶ S j, f = 0) (i j : I) :
+    Module.Finite k (S i ⟶ S j) := by
+  by_cases hij : i = j
+  · subst hij
+    refine Module.Finite.of_surjective (LinearMap.toSpanSingleton k _ (𝟙 (S i))) fun f => ?_
+    obtain ⟨c, rfl⟩ := hend i f
+    exact ⟨c, rfl⟩
+  · have : Subsingleton (S i ⟶ S j) :=
+      ⟨fun f g => by rw [horth i j hij f, horth i j hij g]⟩
+    infer_instance
+
 variable [MonoidalCategory C]
+
+/-- Recognition of fusion categories from a finite family of split simple objects, as
+`isMultifusion_of_split_family`, with the endomorphisms of the unit object the scalars. -/
+theorem isFusion_of_split_family [HasFiniteBiproducts C] [Finite I]
+    (hend : ∀ i (f : S i ⟶ S i), ∃ c : k, f = c • 𝟙 (S i))
+    (horth : ∀ i j, i ≠ j → ∀ f : S i ⟶ S j, f = 0)
+    (hdec : ∀ X : C, ∃ (n : ℕ) (c : Fin n → I) (b : Bicone fun a => S (c a)),
+      Nonempty b.IsBilimit ∧ Nonempty (X ≅ b.pt))
+    (hrigid : Nonempty (RigidCategory C)) (hadd : MonoidalPreadditive C)
+    (hlin : MonoidalLinear k C)
+    (hunit : Function.Bijective (algebraMap k (End (𝟙_ C)))) : IsFusion k C :=
+  isFusion_of_family k S (eq_zero_or_isIso_of_split k S hend horth)
+    (finite_hom_of_split k S hend horth) hdec hrigid hadd hlin hunit
 
 end Split
 
 section Converse
 
 variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
+
+/-- Schur's lemma: in a locally finite category the simple objects form a Schur class. -/
+theorem isIso_of_simple_of_isLocallyFinite [IsLocallyFinite k C] {S T : C} (hS : Simple S)
+    (hT : Simple T) (t : S ⟶ T) (ht : t ≠ 0) : IsIso t := by
+  have := IsLocallyFinite.hasKernels k C
+  exact isIso_of_hom_simple ht
 
 end Converse
 

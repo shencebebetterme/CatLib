@@ -66,3 +66,12 @@ closed field of characteristic zero.
 The PL arguments use [CatLib's finite barycentric coordinates](../../CatLib/Topology/Barycentric.lean).
 The scalar identification of endomorphisms of the unit factors through
 `End.linearEquiv` so the trace and its pairing act on the original hom spaces.
+
+## Minimal nondegenerate extensions
+
+The [existence proof](Canon/ModularExtension/MinimalClasses/Existence.lean)
+is selected from R1455 in `Canon.ModularExtension.MinimalClasses.Proofs`.
+It constructs the charged component inside the Drinfeld center, corrects
+the associator and braiding, and proves the centralizer and global dimension
+identities. This file can be imported separately from the classification
+of the sixteen extensions.

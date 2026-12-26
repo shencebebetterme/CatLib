@@ -9,7 +9,25 @@ public import Mathlib.LinearAlgebra.Dimension.Finite
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 @[expose] public section
-/-! # Multiplicities over a family with scalar endomorphisms -/
+/-!
+# Multiplicities over a family with scalar endomorphisms
+
+Let `C` be a linear category over a field `k` and `X : I → C` a Hom-orthogonal family of
+nonzero objects all of whose endomorphisms are scalars (split simple objects; the ground field
+need not be algebraically closed). For an object `Z` with a finite direct sum decomposition `D`
+into members of the family:
+
+* `Decomposition.inclEquiv`: the inclusions of the summands of type `i` form a basis of
+  `X i ⟶ Z`;
+* `Decomposition.finrank_hom`: the dimension of `X i ⟶ Z` is the number of summands of type `i`;
+* `Decomposition.sum_idx`: a sum over the summands of a function of their types is the sum over
+  the types weighted by the dimensions of `X i ⟶ Z`;
+* `Decomposition.cyclic_eq_sum`: a cyclic additive function on endomorphisms is the sum of its
+  values on the diagonal blocks.
+
+Also `finrank_hom_family`: the dimension of `X i ⟶ X j` is `1` for `i = j` and `0` otherwise,
+and `eq_of_iso`: isomorphic members of the family have the same index.
+-/
 
 namespace CategoryTheory.Semisimple
 
@@ -56,6 +74,14 @@ noncomputable def inclEquiv [DecidableEq I] (D : Decomposition X Z) (o : HomOrth
     · intro f
       obtain ⟨c, hc⟩ := D.exists_eq_sum_smul_incl o hs f
       exact ⟨c, hc.symm⟩
+
+/-- The space of morphisms from a member of the family to a decomposed object is finite
+dimensional. -/
+theorem finite_hom (D : Decomposition X Z) (o : HomOrthogonal X)
+    (hs : ∀ i (f : X i ⟶ X i), ∃ c : k, f = c • 𝟙 (X i)) (h0 : ∀ i, 𝟙 (X i) ≠ 0) (i : I) :
+    Module.Finite k (X i ⟶ Z) := by
+  classical
+  exact Module.Finite.equiv (D.inclEquiv o hs h0 i)
 
 /-- The dimension of `X i ⟶ Z` is the number of summands of type `i` in a decomposition
 of `Z`. -/

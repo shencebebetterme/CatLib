@@ -7,6 +7,7 @@ module
 Graded vector spaces in the matrix model: the classes of simple objects, and morphisms from
 the unit object to direct sums of tensor products of one-dimensional objects.
 -/
+public import Canon.Lemmas.Semisimple.TensorClass
 public import Canon.Lemmas.TensorCat.SimpleClass
 public import Canon.Lemmas.TensorCat.VecG.Fusion
 public import Mathlib.Algebra.BigOperators.Finprod

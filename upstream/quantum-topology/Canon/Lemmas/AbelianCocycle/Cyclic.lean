@@ -6,13 +6,9 @@ module
 /-
 Abelian 3-cocycles on cyclic groups.
 -/
-public import Canon.GroupCohomology.Cocycle3
-public import Mathlib.Algebra.Group.Prod
-public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Canon.Lemmas.AbelianCocycle.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.Tactic.Abel
-public import Mathlib.Tactic.LinearCombination
 
 @[expose] public section
 /-! # The abelian 3-cocycles of the cyclic groups -/
@@ -22,6 +18,12 @@ namespace groupCohomology
 section Bicharacter
 
 variable {G A : Type*} [CommGroup G] [CommGroup A]
+
+/-- The abelian 3-cocycle `(1, c)` of a bicharacter `c`. -/
+def mulAbelianCocycles₃.ofBicharacter (c : G → G → A)
+    (hl : ∀ a b d : G, c (a * b) d = c a d * c b d)
+    (hr : ∀ a b d : G, c a (b * d) = c a b * c a d) : mulAbelianCocycles₃ G A :=
+  ⟨(1, c), (isAbelianMulCocycle₃_one_left_iff c).2 ⟨hl, hr⟩⟩
 
 end Bicharacter
 

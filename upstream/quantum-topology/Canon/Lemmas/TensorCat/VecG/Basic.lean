@@ -33,6 +33,9 @@ theorem mat_id_apply_self (X : VecG k ω) (i : X.ι) : mat (𝟙 X) i i = 1 :=
 theorem mat_zero_apply (i : X.ι) (j : Y.ι) : mat (0 : X ⟶ Y) i j = 0 := rfl
 
 @[simp]
+theorem mat_neg_apply (f : X ⟶ Y) (i : X.ι) (j : Y.ι) : mat (-f) i j = -mat f i j := rfl
+
+@[simp]
 theorem mat_smul_apply (a : k) (f : X ⟶ Y) (i : X.ι) (j : Y.ι) :
     mat (a • f) i j = a * mat f i j := rfl
 

@@ -158,6 +158,13 @@ theorem halfBraiding_tensorObj (X Y : DrinfeldCenter C) (U : C) :
         (halfBraiding X U).hom ▷ (forget C).obj Y ≫ (α_ _ _ _).hom :=
   rfl
 
+/-- The braiding of the Drinfeld centre is the half-braiding of its first argument at the
+underlying object of the second. -/
+@[simp]
+theorem forget_map_braiding_hom (X Y : DrinfeldCenter C) :
+    (forget C).map (β_ X Y).hom = (halfBraiding X ((forget C).obj Y)).hom :=
+  rfl
+
 end Monoidal
 
 section Linear

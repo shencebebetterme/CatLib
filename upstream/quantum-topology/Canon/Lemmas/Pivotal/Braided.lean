@@ -68,4 +68,10 @@ theorem encircle_tensor (V : C) :
   rw [encircle, rightPartialTrace_tensor, h1, h3, rightPartialTrace_comp_left]
   rfl
 
+/-- The trace of the double braiding on `V ⊗ X` (for the tensor pairings) is the trace on `V`
+of the encircling operator. -/
+theorem rightTrace_monodromy {V V' : C} [ExactPairing V V'] [ExactPairing V' V] :
+    rightTrace (V ⊗ X) (X' ⊗ V') (monodromy V X) = rightTrace V V' (encircle X X' V) :=
+  rightTrace_tensor X X' _
+
 end Pivotal

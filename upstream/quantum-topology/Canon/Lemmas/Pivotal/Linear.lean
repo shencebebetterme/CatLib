@@ -30,6 +30,12 @@ theorem rightTrace_add (f g : X ⟶ X) :
     rightTrace X X' (f + g) = rightTrace X X' f + rightTrace X X' g := by
   simp [rightTrace]
 
+/-- The right trace commutes with finite sums. -/
+theorem rightTrace_sum {J : Type*} (s : Finset J) (f : J → (X ⟶ X)) :
+    rightTrace X X' (∑ j ∈ s, f j) = ∑ j ∈ s, rightTrace X X' (f j) := by
+  simp [rightTrace, sum_whiskerRight, Preadditive.comp_sum,
+    Preadditive.sum_comp]
+
 /-- The right partial trace commutes with finite sums. -/
 theorem rightPartialTrace_sum {V W : C} {J : Type*} (s : Finset J) (h : J → (V ⊗ X ⟶ W ⊗ X)) :
     rightPartialTrace X X' (∑ j ∈ s, h j) = ∑ j ∈ s, rightPartialTrace X X' (h j) := by
@@ -53,6 +59,11 @@ theorem rightTrace_smul (a : k) (f : X ⟶ X) :
 theorem leftTrace_smul (a : k) (f : X ⟶ X) :
     leftTrace X X' (a • f) = a • leftTrace X X' f := by
   simp [leftTrace]
+
+/-- The right partial trace is `k`-linear. -/
+theorem rightPartialTrace_smul {V W : C} (a : k) (h : V ⊗ X ⟶ W ⊗ X) :
+    rightPartialTrace X X' (a • h) = a • rightPartialTrace X X' h := by
+  simp [rightPartialTrace]
 
 end linear
 
