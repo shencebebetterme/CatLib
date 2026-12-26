@@ -25,14 +25,6 @@ open CategoryTheory Limits Opposite
 set_option backward.isDefEq.respectTransparency false
 universe w v
 
-/-- An additive functor on a semisimple abelian category preserves all finite limits
-and colimits. No finiteness assumption on the set of simple classes is needed. -/
-theorem exact_of_semisimple {C A : Type*} [Category* C] [Abelian C] [Category* A] [Abelian A]
-    (ss : ∀ X : C, IsFiniteSemisimple X) (F : C ⥤ A) [F.Additive] :
-    PreservesFiniteLimits F ∧ PreservesFiniteColimits F := by
-  let (X : C) : Projective X := projective_of_semisimple ss X
-  exact exact_of_all_projective F
-
 variable (k : Type w) [Field k] {C : Type*} [Category* C] [Abelian C] [Linear k C]
   [FiniteAbelianCategory k C] {D : Type*} [Category.{v} D] [Preadditive D] [Linear k D]
   (F : C ⥤ D) [F.Additive] [F.Linear k] (ss : ∀ X : C, IsFiniteSemisimple X)

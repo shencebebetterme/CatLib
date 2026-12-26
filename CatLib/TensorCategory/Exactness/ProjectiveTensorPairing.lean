@@ -18,20 +18,6 @@ namespace CatLib
 
 variable {C : Type*} [Category* C] [Abelian C]
 
-attribute [local instance] Abelian.hasFiniteBiproducts
-
-/-- Objects in a semisimple abelian category are projective. -/
-theorem projective_of_semisimple (hs : ∀ X : C, IsFiniteSemisimple X) (P : C) : Projective P := by
-  obtain ⟨n, v, hv, ⟨e⟩⟩ := hs P
-  have (i : Fin n) : Projective (v i) := @projective_simple_of_semisimple _ _ _ hs _ (hv i)
-  apply Projective.of_iso e.symm
-  constructor
-  intro E Y f p _
-  refine ⟨biproduct.desc (fun i => Projective.factorThru (biproduct.ι v i ≫ f) p), ?_⟩
-  apply biproduct.hom_ext'
-  intro i
-  simp
-
 variable (k : Type*) [Field k] [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C]
   [MultiringCategory k C]
 

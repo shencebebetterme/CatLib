@@ -8,7 +8,7 @@ module
 public import CatLib.CategoryTheory.Abelian.Deligne
 public import CatLib.CategoryTheory.Linear.AdditiveEnvelope
 public import CatLib.CategoryTheory.Linear.TensorProduct
-public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
+public import CatLib.CategoryTheory.Semisimple.Projective
 
 /-! # Recognizing a semisimple Deligne product by its exterior products
 
@@ -21,14 +21,6 @@ objects suffice to establish the right-exact universal property.
 noncomputable section
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
 namespace CatLib
-
-/-- If all objects of an abelian category are projective, every additive functor
-to an abelian category is exact, since it preserves splittings of short exact sequences. -/
-theorem exact_of_all_projective {C A : Type*} [Category* C] [Category* A] [Abelian C] [Abelian A]
-    [∀ X : C, Projective X] (F : C ⥤ A) [F.Additive] :
-    PreservesFiniteLimits F ∧ PreservesFiniteColimits F :=
-  ((F.exact_tfae).out 1 4).mp fun (S : ShortComplex C) (s : S.ShortExact) =>
-    (s.splittingOfProjective.map F).shortExact
 
 namespace DeligneTensorProduct
 universe v u

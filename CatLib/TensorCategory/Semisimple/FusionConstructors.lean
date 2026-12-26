@@ -21,22 +21,6 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe w v u
 
-section
-
-variable {C : Type u} [Category.{v} C] [Abelian C]
-
-/-- If all objects are finite sums of simples, each simple object `X` is projective.
-Pulling an epimorphism back to `X` gives an epimorphism onto `X`. A nonzero simple
-summand of the pullback provides a section and hence the desired lift. -/
-theorem projective_simple_of_semisimple (semisimple : ∀ Y : C, IsFiniteSemisimple Y)
-    (X : C) [Simple X] : Projective X where
-  factors {E Y} f p _ := by
-    have := (semisimple (pullback p f)).isSplitEpi (pullback.snd p f)
-    refine ⟨section_ (pullback.snd p f) ≫ pullback.fst p f, ?_⟩
-    rw [Category.assoc, pullback.condition, ← Category.assoc, IsSplitEpi.id, Category.id_comp]
-
-end
-
 section FixedAmbient
 
 variable (k : Type w) [Field k] (C : Type u) [Category.{v} C] [Abelian C] [Linear k C]

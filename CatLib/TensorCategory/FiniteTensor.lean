@@ -5,7 +5,7 @@ Created: 2026-12-07 16:48:57 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Semisimple.SimpleQuotients
+public import CatLib.CategoryTheory.Semisimple.Projective
 public import CatLib.FusionCategory.Dimension.FrobeniusPerron
 public import CatLib.TensorCategory.Prerequisites
 public import CatLib.FusionCategory.Grothendieck.Grothendieck
@@ -250,12 +250,8 @@ variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [MultifusionCatego
 include k in
 /-- A simple `X` in a multifusion category is a retract of its projective cover,
 because that cover is semisimple. Thus `X` itself is projective. -/
-theorem MultifusionCategory.projective_simple (X : C) [Simple X] : Projective X := by
-  obtain ⟨P, p, hp⟩ := FiniteAbelianCategory.exists_cover (k := k) X
-  have := hp.projective
-  have := hp.epi
-  have := (IsMultifusionCategory.semisimple (k := k) P).isSplitEpi p
-  exact (⟨section_ p, p, by simp⟩ : Retract X P).projective
+theorem MultifusionCategory.projective_simple (X : C) [Simple X] : Projective X :=
+  projective_simple_of_semisimple (IsMultifusionCategory.semisimple k) X
 
 /-- In a multifusion category the identity of each simple is its own projective cover. -/
 def MultifusionCategory.simpleCovers : SimpleProjectiveCovers C where
