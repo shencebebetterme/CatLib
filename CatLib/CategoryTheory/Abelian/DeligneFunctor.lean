@@ -33,9 +33,7 @@ variable {k : Type*} [Field k]
 /-- A natural isomorphism transports both right exactness and linearity. -/
 theorem rightExactLinear_of_iso {F G : C ⥤ D} (h : rightExactLinear k C D F) (e : F ≅ G) :
     rightExactLinear k C D G :=
-  have : PreservesFiniteColimits F := h.1
-  have : F.Linear k := h.2
-  ⟨preservesFiniteColimits_of_natIso e, Functor.linear_of_iso k e⟩
+  (rightExactLinear_iff k).mpr (((rightExactLinear_iff k).mp h).of_iso e)
 
 /-- Separate right exactness and linearity survive precomposition in both variables. -/
 def RightExactBilinearFunctor.precompose (T : RightExactBilinearFunctor k A B Q)

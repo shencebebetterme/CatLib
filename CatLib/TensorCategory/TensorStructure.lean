@@ -4,6 +4,8 @@ Authors: Ce Shen
 Created: 2026-12-07 16:48:57 +08:00
 -/
 module
+public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
+public import CatLib.CategoryTheory.Linear.Exact
 
 public import CatLib.FusionCategory.Grothendieck.Grothendieck
 public import CatLib.TensorCategory.Prerequisites
@@ -73,6 +75,23 @@ class IsTensorFunctor {D : Type*} [Category* D] [Abelian D] [MonoidalCategory D]
     Prop extends F.Faithful, F.Linear k where
   /-- Images under `F` of short exact sequences remain short exact. -/
   exactSeq (S : ShortComplex C) : S.ShortExact → (S.map F).ShortExact
+
+omit [MonoidalPreadditive C] in
+/-- The exactness condition used for preadditive categories agrees with
+the short-exact-sequence formulation for abelian tensor categories. -/
+theorem isTensorFunctor_iff_faithfulExactLinear {D : Type*} [Category* D] [Abelian D]
+    [MonoidalCategory D] (k : Type*) [Field k] [Linear k C] [Linear k D] (F : C ⥤ D)
+    [F.Monoidal] [F.Additive] : IsTensorFunctor k F ↔ IsFaithfulExactLinear k F := by
+  have ex : (∀ S : ShortComplex C, S.ShortExact → (S.map F).ShortExact) ↔
+      PreservesFiniteLimits F ∧ PreservesFiniteColimits F := (Functor.exact_tfae F).out 1 4
+  constructor
+  · intro h
+    obtain ⟨hl, hc⟩ := ex.mp h.exactSeq
+    exact ⟨inferInstance, h.toLinear, h.toFaithful, hl, hc⟩
+  · intro h
+    exact { toFaithful := h.faithful
+            toLinear := h.linear
+            exactSeq := ex.mpr ⟨h.preservesFiniteLimits, h.preservesFiniteColimits⟩ }
 
 /-- The snake identity forces both pairing morphisms to be nonzero if the identity of
 `X` is nonzero. This applies also when the two kinds of dual differ. -/

@@ -4,6 +4,8 @@ Authors: Ce Shen
 Created: 2026-12-07 16:48:57 +08:00
 -/
 module
+public import Mathlib.CategoryTheory.Functor.Currying
+public import CatLib.CategoryTheory.Linear.Exact
 
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.Limits.ExactFunctor
@@ -54,15 +56,27 @@ abbrev RightExactBilinearFunctor := (rightExactBilinear k C D A).FullSubcategory
 
 variable {C D} {P : Type*} [Category* P] [Abelian P] [Linear k P]
 
+/-- Right exactness implies additivity on abelian categories, so the
+preadditive formulation adds no hypothesis here. -/
+theorem rightExactLinear_iff {F : C ⥤ D} :
+    rightExactLinear k C D F ↔ IsRightExactLinear k F :=
+  ⟨fun h => ⟨rightExactFunctor_le_additiveFunctor _ _ _ h.1, h.2, h.1⟩,
+    fun h => ⟨h.2.2, h.2.1⟩⟩
+
+/-- Currying preserves both right exactness and linearity in each variable. -/
+theorem rightExactBilinear_iff {F : C × D ⥤ A} :
+    rightExactBilinear k C D A F ↔ IsRightExactBilinear k (curry.obj F) :=
+  ⟨fun h => ⟨fun X => (rightExactLinear_iff k).mp (h.2 X),
+      fun Y => (rightExactLinear_iff k).mp (h.1 Y)⟩,
+    fun h => ⟨fun Y => (rightExactLinear_iff k).mpr (h.2 Y),
+      fun X => (rightExactLinear_iff k).mpr (h.1 X)⟩⟩
+
 /-- A composition of two right exact linear functors is again right exact and linear. -/
 theorem rightExactLinear_comp {F : C ⥤ P} {G : P ⥤ A}
     (hF : rightExactLinear k C P F) (hG : rightExactLinear k P A G) :
     rightExactLinear k C A (F ⋙ G) := by
-  let : PreservesFiniteColimits F := hF.1
-  let : PreservesFiniteColimits G := hG.1
-  let : F.Linear k := hF.2
-  let : G.Linear k := hG.2
-  exact ⟨inferInstanceAs (PreservesFiniteColimits (F ⋙ G)), inferInstance⟩
+  exact (rightExactLinear_iff k).mpr
+    (((rightExactLinear_iff k).mp hF).comp ((rightExactLinear_iff k).mp hG))
 
 /-- Restriction along the exterior product `T`. On morphisms this is whiskering
 a natural transformation with `T`, so the universal property sees all transformations. -/
