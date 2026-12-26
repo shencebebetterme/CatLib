@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-22 03:55:19 +08:00
 -/
 module
+public import CatLib.TensorCategory.Unitary.Functor
 
 public import CatLib.CategoryTheory.Dagger.Polar.Model
 public import CatLib.FusionCategory.Unitarity.Polar.Factorization
@@ -21,10 +22,6 @@ open Limits
 
 section
 variable {C D : Type*} [Category* C] [Category* D]
-
-/-- Essential surjectivity witnessed by unitary isomorphisms. -/
-def UnitaryEssSurj [DaggerCategory D] (F : C ⥤ D) : Prop :=
-  ∀ Y, ∃ X, ∃ i : F.obj X ≅ Y, IsUnitaryIso i
 
 theorem unitaryEssSurj [Preadditive D] [Linear ℂ D] [CStarCategory D]
     (F : C ⥤ D) [F.EssSurj] : UnitaryEssSurj F :=
