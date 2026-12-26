@@ -54,38 +54,65 @@ end PositiveBasis
 namespace BasedRingData
 variable {ι A : Type*} [Ring A] (B : BasedRingData ι A)
 
+/-- The underlying integral linear map of the anti-isomorphism. -/
+noncomputable def dualLinearMap : A →ₗ[ℤ] A :=
+  (MulOpposite.opAddEquiv.symm.toAddMonoidHom.comp B.anti.toAddMonoidHom).toIntLinearMap
+
+@[simp] theorem dualLinearMap_basis (i : ι) :
+    B.dualLinearMap (B.basis i) = B.basis (B.dual i) := B.anti_basis i
+
+@[simp] theorem dualLinearMap_one : B.dualLinearMap 1 = 1 := by
+  change (B.anti 1).unop = 1
+  rw [map_one, MulOpposite.unop_one]
+
+theorem dualLinearMap_mul (x y : A) :
+    B.dualLinearMap (x * y) = B.dualLinearMap y * B.dualLinearMap x := by
+  change (B.anti (x * y)).unop = _
+  rw [map_mul, MulOpposite.unop_mul]
+  rfl
+
 /-- Taking the dual transports every coefficient along the basis involution. -/
 theorem repr_anti (x : A) (i : ι) :
     B.basis.repr (B.anti x).unop (B.dual i) = B.basis.repr x i := by
-  let T := (MulOpposite.opAddEquiv.symm.toAddMonoidHom.comp B.anti.toAddMonoidHom).toIntLinearMap
-  have eq : (B.basis.coord (B.dual i)).comp T = B.basis.coord i := B.basis.ext fun j => by
+  have eq : (B.basis.coord (B.dual i)).comp B.dualLinearMap = B.basis.coord i := B.basis.ext fun j => by
     change B.basis.repr (B.anti (B.basis j)).unop (B.dual i) = B.basis.repr (B.basis j) i
     simp [B.anti_basis, Finsupp.single_apply, B.dual.injective.eq_iff]
   exact DFunLike.congr_fun eq x
 
 /-- Duality reverses both factors of a constituent. -/
-theorem occurs_dual (i j k : ι) :
-    B.Occurs (B.dual j) (B.dual i) (B.dual k) ↔ B.Occurs i j k := by
+theorem coeff_dual (i j k : ι) :
+    B.coeff (B.dual j) (B.dual i) (B.dual k) = B.coeff i j k := by
   have eq := B.repr_anti (B.basis i * B.basis j) k
   rw [map_mul, MulOpposite.unop_mul, B.anti_basis, B.anti_basis] at eq
-  exact not_congr eq.congr_left
+  exact eq
 
 /-- Frobenius reciprocity, moving the right factor to the other side. -/
-theorem occurs_right_dual (i j k : ι) : B.Occurs i j k ↔ B.Occurs k (B.dual j) i := by
+theorem coeff_right_dual (i j k : ι) : B.coeff i j k = B.coeff k (B.dual j) i := by
   have eq := B.coeff_cyclic i j (B.dual k)
   rw [B.dual_involutive] at eq
-  have d := B.occurs_dual j (B.dual k) (B.dual i)
+  have d := B.coeff_dual j (B.dual k) (B.dual i)
   rw [B.dual_involutive k, B.dual_involutive i] at d
-  exact (not_congr eq.congr_left).trans d.symm
+  exact eq.trans d.symm
 
 /-- Frobenius reciprocity, moving the left factor to the other side. -/
-theorem occurs_left_dual (i j k : ι) : B.Occurs i j k ↔ B.Occurs (B.dual i) k j := by
-  have d := B.occurs_dual i j k
-  have r := B.occurs_right_dual (B.dual j) (B.dual i) (B.dual k)
+theorem coeff_left_dual (i j k : ι) : B.coeff i j k = B.coeff (B.dual i) k j := by
+  have d := B.coeff_dual i j k
+  have r := B.coeff_right_dual (B.dual j) (B.dual i) (B.dual k)
   rw [B.dual_involutive] at r
-  have t := B.occurs_dual (B.dual i) k j
+  have t := B.coeff_dual (B.dual i) k j
   rw [B.dual_involutive i] at t
   exact d.symm.trans (r.trans t)
+
+/-- Duality reverses both factors of a constituent. -/
+theorem occurs_dual (i j k : ι) :
+    B.Occurs (B.dual j) (B.dual i) (B.dual k) ↔ B.Occurs i j k :=
+  not_congr (B.coeff_dual i j k).congr_left
+
+theorem occurs_right_dual (i j k : ι) : B.Occurs i j k ↔ B.Occurs k (B.dual j) i :=
+  not_congr (B.coeff_right_dual i j k).congr_left
+
+theorem occurs_left_dual (i j k : ι) : B.Occurs i j k ↔ B.Occurs (B.dual i) k j :=
+  not_congr (B.coeff_left_dual i j k).congr_left
 
 end BasedRingData
 end CatLib
