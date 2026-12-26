@@ -35,6 +35,15 @@ theorem eq_of_iso {a b : SimpleClass C} (e : a.rep ≅ b.rep) : a = b := by
   rw [← of_rep a, ← of_rep b]
   exact of_eq_iff.mpr ⟨e⟩
 
+theorem rep_iso (X : C) [Simple X] : Nonempty ((of X).rep ≅ X) :=
+  ⟨repOfIso X⟩
+
+theorem eq_of_nonempty_rep_iso {a b : SimpleClass C} (h : Nonempty (a.rep ≅ b.rep)) :
+    a = b := eq_of_iso h.some
+
+theorem of_surjective (a : SimpleClass C) : ∃ (X : C) (_ : Simple X), of X = a :=
+  ⟨a.rep, inferInstance, a.of_rep⟩
+
 theorem exists_rep (a : SimpleClass C) :
     ∃ (X : C) (h : Simple X), a = @of _ _ _ X h :=
   ⟨a.rep, inferInstance, a.of_rep.symm⟩
@@ -47,6 +56,10 @@ end
 end SimpleClass
 
 variable (k : Type w) [Field k] [Preadditive C] [Linear k C] [MonoidalCategory C]
+
+theorem SimpleClass.finite_of_admits (k : Type w) [Field k] (C : Type u) [Category.{v} C]
+    [Preadditive C] [Linear k C] [AdmitsFiniteAbelian k C] : Finite (SimpleClass C) :=
+  AdmitsFiniteAbelian.finite_simples (k := k)
 
 /-- The scalar-unit condition alone suffices, even for infinite rank. -/
 theorem AdmitsTensor.simple_unit (C : Type u) [Category.{v} C] [Preadditive C] [Linear k C]

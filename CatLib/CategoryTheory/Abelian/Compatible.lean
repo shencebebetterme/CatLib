@@ -105,11 +105,15 @@ theorem finite_hom (X Y : C) : Module.Finite k (X ⟶ Y) := h.laws.hom_finite X 
 
 theorem hasFiniteLength (X : C) : HasFiniteLength X := h.laws.finite_length X
 
-variable (k C)
+omit h in
+theorem hasKernels (k : Type w) [Field k] (C : Type u) [Category.{v} C]
+    [Preadditive C] [Linear k C] [AdmitsLocallyFinite k C] :
+    HasKernels C := (toAbelian k C).has_kernels
 
-theorem hasKernels : HasKernels C := (toAbelian k C).has_kernels
-
-theorem hasFiniteBiproducts : HasFiniteBiproducts C :=
+omit h in
+theorem hasFiniteBiproducts (k : Type w) [Field k] (C : Type u) [Category.{v} C]
+    [Preadditive C] [Linear k C] [AdmitsLocallyFinite k C] :
+    HasFiniteBiproducts C :=
   letI := toAbelian k C
   Abelian.hasFiniteBiproducts
 
