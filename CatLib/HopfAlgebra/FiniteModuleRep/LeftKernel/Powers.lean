@@ -5,6 +5,7 @@ Created: 2026-12-23 15:55:26 +08:00
 -/
 module
 
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 public import CatLib.HopfAlgebra.FiniteModuleRep.LeftKernel.Scalar
 
 /-! # The left center acts by scalars on powers -/
@@ -60,8 +61,7 @@ variable {k H : Type*} [Field k] [Ring H] [HopfAlgebra k H]
 def leftCenter (X : FiniteModuleRep k H) : Subalgebra k H := leftKernel (X ⊗ dual X)
 
 variable [IsAlgClosed k] [FiniteDimensional k H] [IsSemisimpleRing H]
-local instance : RigidCategory (FiniteModuleRep k H) := rigidCategory (finite_antipode_bijective k H)
-attribute [local instance] semisimpleFusion
+attribute [local instance] finiteRigid semisimpleFusion
 
 theorem leftKernel.antitone {M N : FiniteModuleRep k H}
     (h : tensorSerreClosure (fun Y => Y = M) N) : leftKernel M ≤ leftKernel N := by

@@ -5,6 +5,7 @@ Created: 2026-12-12 16:39:13 +08:00
 -/
 module
 
+public import CatLib.HopfAlgebra.FiniteModuleRep.FiniteRigid
 public import CatLib.FusionCategory.Witt.IntegralPrimePower
 public import CatLib.HopfAlgebra.QuasiRep.PrimeBlocks
 public import CatLib.HopfAlgebra.FiniteModuleRep.PointedDimension
@@ -51,8 +52,7 @@ end QuasiBialgebra.IsQuasiHopf
 namespace FiniteModuleRep
 variable (k H : Type) [Field k] [IsAlgClosed k] [CharZero k] [Ring H] [HopfAlgebra k H]
     [FiniteDimensional k H] [IsSemisimpleRing H]
-local instance : RigidCategory (FiniteModuleRep k H) := rigidCategory (finite_antipode_bijective k H)
-attribute [local instance] semisimpleFusion
+attribute [local instance] finiteRigid semisimpleFusion
 
 /-- The Hopf case in the ordinary representation category. -/
 theorem groupTheoretical_of_primePower {p n : ℕ} (hp : p.Prime) (dim : finrank k H = p ^ n) :
