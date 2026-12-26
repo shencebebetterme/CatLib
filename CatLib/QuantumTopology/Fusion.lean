@@ -33,9 +33,9 @@ theorem semisimple_iff [Abelian C] (X : C) :
   · rintro ⟨n, V, h, he⟩
     exact ⟨n, V, biproduct.bicone V, h, ⟨biproduct.isBilimit V⟩, he⟩
 
-/-- Package the existential fusion axioms using a given choice of duals. -/
-abbrev fusion [p : Preadditive C] [Linear k C] [MonoidalCategory C]
-    [RigidCategory C] [TensorCat.IsFusion k C] : FusionCategory k C := by
+/-- Package the existential multifusion axioms using a given choice of duals. -/
+abbrev multifusion [p : Preadditive C] [Linear k C] [MonoidalCategory C]
+    [RigidCategory C] [TensorCat.IsMultifusion k C] : MultifusionCategory k C := by
   let : Abelian C := abelian p (TensorCat.IsLocallyFinite.abelian (k := k))
   let := TensorCat.IsMultitensor.monoidalPreadditiveB (k := k) (C := C)
   let := TensorCat.IsMultitensor.monoidalLinear (k := k) (C := C)
@@ -48,16 +48,27 @@ abbrev fusion [p : Preadditive C] [Linear k C] [MonoidalCategory C]
   let := MultitensorCategory.ofExisting k C
   let := TensorCat.SimpleClass.finite_of_isFiniteAbelian k C
   let : Finite (SimpleClass C) := Finite.of_equiv _ (labels C).symm
-  exact FusionCategory.ofSemisimple k C ss (TensorCat.IsFusion.unit_end (k := k))
+  exact MultifusionCategory.ofSemisimple k C ss
+
+/-- The scalar unit axiom upgrades the same structure to a fusion category. -/
+abbrev fusion [p : Preadditive C] [Linear k C] [MonoidalCategory C]
+    [RigidCategory C] [TensorCat.IsFusion k C] : FusionCategory k C := by
+  let := multifusion k C
+  let : IsFusionCategory k C :=
+    { (inferInstance : IsMultifusionCategory k C) with unit_scalars := TensorCat.IsFusion.unit_end (k := k) }
+  exact FusionCategory.ofExisting k C
 
 /-- Project CatLib's chosen structures to the corresponding existence proofs. -/
-theorem isFusion [FusionCategory k C] : TensorCat.IsFusion k C :=
+theorem isMultifusion [MultifusionCategory k C] : TensorCat.IsMultifusion k C :=
   { finiteAbelian (C := C) k with
     rigid := ⟨inferInstance⟩
     monoidalPreadditiveB := inferInstance
     monoidalLinear := inferInstance
     isSemisimpleObject := fun X =>
-      (semisimple_iff C X).mpr (IsMultifusionCategory.semisimple (k := k) X)
+      (semisimple_iff C X).mpr (IsMultifusionCategory.semisimple (k := k) X) }
+
+theorem isFusion [FusionCategory k C] : TensorCat.IsFusion k C :=
+  { isMultifusion k C with
     unit_end := IsFusionCategory.unit_scalars (k := k) }
 
 variable {C} in
