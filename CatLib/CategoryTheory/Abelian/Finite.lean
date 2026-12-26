@@ -65,9 +65,9 @@ theorem SimpleClass.of_eq_iff {X Y : C} [Simple X] [Simple Y] :
 
 end SimpleClasses
 
-section Abelian
+section Series
 
-variable [Abelian C]
+variable [HasZeroMorphisms C]
 
 /-- A Jordan–Hölder filtration of `X` (§1.5). Each step records the short exact
 sequence from the preceding stage to the next, including the simple quotient. -/
@@ -91,6 +91,41 @@ def ObjectCompositionSeries.length {X : C} (s : ObjectCompositionSeries X) : ℕ
 
 /-- The object `X` has finite length when it admits a Jordan–Hölder series (§1.5.3). -/
 def HasFiniteLength (X : C) : Prop := Nonempty (ObjectCompositionSeries X)
+
+/-- Zero objects admit the empty filtration. -/
+theorem HasFiniteLength.zero (X : C) (h : IsZero X) : HasFiniteLength X :=
+  ⟨.zero h⟩
+
+/-- Append a simple quotient to any finite filtration. -/
+theorem HasFiniteLength.snoc {S : ShortComplex C} (hX : HasFiniteLength S.X₁)
+    (hS : S.ShortExact) (hZ : Simple S.X₃) : HasFiniteLength S.X₂ :=
+  hX.map (.snoc S hS hZ)
+
+end Series
+
+section Abelian
+
+variable [Abelian C]
+
+/-- A monomorphism whose cokernel is simple gives one more step in a composition series. -/
+theorem HasFiniteLength.step {X Y Z : C} (i : X ⟶ Y) (p : Y ⟶ Z) (w : i ≫ p = 0)
+    (hi : Mono i) (hp : Nonempty (IsColimit (CokernelCofork.ofπ p w)))
+    (hX : HasFiniteLength X) (hZ : Simple Z) : HasFiniteLength Y :=
+  hX.snoc (S := ShortComplex.mk i p w)
+    (ShortComplex.ShortExact.mk' (ShortComplex.exact_of_g_is_cokernel _ hp.some)
+      hi (epi_of_isColimit_cofork hp.some)) hZ
+
+/-- Induction by a simple quotient, with the maps in the short exact sequence explicit. -/
+@[elab_as_elim]
+theorem HasFiniteLength.induction_on {P : C → Prop} {X : C} (hX : HasFiniteLength X)
+    (zero : ∀ X : C, IsZero X → P X)
+    (step : ∀ {X Y Z : C} (i : X ⟶ Y) (p : Y ⟶ Z) (w : i ≫ p = 0), Mono i →
+      Nonempty (IsColimit (CokernelCofork.ofπ p w)) → HasFiniteLength X → Simple Z → P X → P Y) :
+    P X := by
+  obtain ⟨s⟩ := hX
+  induction s with
+  | zero h => exact zero _ h
+  | snoc S h hz s ih => exact step S.f S.g S.zero h.mono_f ⟨h.gIsCokernel⟩ ⟨s⟩ hz ih
 
 attribute [local instance] Abelian.hasFiniteBiproducts
 
