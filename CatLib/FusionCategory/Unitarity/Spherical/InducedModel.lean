@@ -29,7 +29,7 @@ universe w v u v' u'
 
 variable {D : Type u} [Category.{v} D] [Abelian D] [Linear ℂ D] [MonoidalCategory D]
   [MonoidalPreadditive D] [MonoidalLinear ℂ D] [RigidCategory D] [BraidedCategory D]
-  [RibbonCategory D]
+  [RibbonStructure D]
 
 /-- The category induced along a surjection on isomorphism classes is a modular model, unitary
 for an involution on its morphisms that respects the comparisons. -/
@@ -59,7 +59,7 @@ theorem exists_inducedModel_isUnitary (hD : IsModularCategory ℂ D) {O : Type w
       (μ q p).inv ≫ (β_ (π p) (π q)).inv ≫ (μ p q).hom) :
     ∃ (C : Type w) (_ : Category.{v} C) (_ : Abelian C) (_ : Linear ℂ C) (_ : MonoidalCategory C)
       (_ : MonoidalPreadditive C) (_ : MonoidalLinear ℂ C) (_ : RigidCategory C)
-      (_ : BraidedCategory C) (_ : RibbonCategory C) (_ : IsModularCategory ℂ C)
+      (_ : BraidedCategory C) (_ : RibbonStructure C) (_ : IsModularCategory ℂ C)
       (_ : Finite (SimpleClass C)) (F : C ⥤ D) (_ : F.Monoidal) (_ : F.Additive)
       (_ : F.Linear ℂ),
       F.IsEquivalence ∧ IsRibbonFunctor F ∧ IsUnitary C := by
@@ -121,8 +121,8 @@ theorem exists_inducedModel_isUnitary (hD : IsModularCategory ℂ D) {O : Type w
   let _ : F.Braided :=
     { braided := fun X Y => by
         simp +instances [hB, BraidedCategory.ofFullyFaithful, BraidedCategory.ofFaithful] }
-  let _ : RibbonCategory C := RibbonCategory.pullback F
-  have hF := RibbonCategory.isRibbonFunctor_pullback F
+  let _ : RibbonStructure C := RibbonStructure.pullback inferInstance F
+  have hF := ChosenRibbon.isRibbonFunctor_pullback F
   -- modularity
   have : IsFusionCategory ℂ D := hD.toIsFusionCategory
   have : F.asEquivalence.functor.Additive := ‹F.Additive›

@@ -32,10 +32,10 @@ universe u v w v₁ v₂ u₁ u₂
 variable {k : Type w} [Field k] [IsAlgClosed k]
   {C : Type u₁} [Category.{v₁} C] [Abelian C] [Linear k C] [MonoidalCategory C]
   [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C] [BraidedCategory C]
-  [RibbonCategory C] [IsFusionCategory k C]
+  [RibbonStructure C] [IsFusionCategory k C]
   {D : Type u₂} [Category.{v₂} D] [Abelian D] [Linear k D] [MonoidalCategory D]
   [MonoidalPreadditive D] [MonoidalLinear k D] [RigidCategory D] [BraidedCategory D]
-  [RibbonCategory D] [IsFusionCategory k D]
+  [RibbonStructure D] [IsFusionCategory k D]
 
 /-- A fusion category over an algebraically closed field is split by finitely many members, one of
 them isomorphic to the unit. -/

@@ -131,7 +131,7 @@ theorem IsTwist.rightAdjointMate_app_of_simple [AdmitsTensor k C] [HasSimpleBipr
       ((θ.app X).hom ⊗ₘ (a' • 𝟙 (Xᘁ : C))) = η_ X (Xᘁ : C) := by
     have hnat := θ.hom.naturality (η_ X (Xᘁ : C))
     rw [hθ.app_unit, hθ X (Xᘁ : C), ha'] at hnat
-    simpa [Pivotal.monodromy] using hnat
+    simpa [Pivotal.monodromy, doubleBraiding] using hnat
   have hdim : @Pivotal.rightTrace C _ _ X Xᘁ _ (twistedPairing θ X) (𝟙 X) ≠ 0 := by
     let _ := twistedPairing θ X
     exact rightTrace_id_ne_zero_of_simple k hsplit X (Xᘁ : C)

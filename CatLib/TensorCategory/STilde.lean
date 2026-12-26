@@ -3,12 +3,14 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Ribbon.Balancing
+public import CatLib.TensorCategory.Ribbon
+public import CatLib.TensorCategory.PivotalOfDuals
 /-
 The matrix `S̃` of a braided fusion category: values, independence of choices, subcategories.
 -/
 public import CatLib.LinearAlgebra.Matrix.KroneckerNondegenerate
 public import CatLib.TensorCategory.Pivotal.NormalizedLoop
-public import CatLib.TensorCategory.DrinfeldMorphism
 public import CatLib.TensorCategory.FusionSubcategory
 public import CatLib.TensorCategory.SubcategoryCentralizer
 public import CatLib.TensorCategory.SubcategoryModular
@@ -125,7 +127,7 @@ theorem sTildeMatrix_eq_div (a b : SimpleClass C) {Y₂ Y₂' : C} [ExactPairing
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   have hsplit := AdmitsLocallyFinite.exists_eq_smul_id_of_simple k (C := C)
   have h : Nonempty (a.rep ≅ ((a.repᘁ : C)ᘁ : C)) ∧ Nonempty (b.rep ≅ ((b.repᘁ : C)ᘁ : C)) :=
-    ⟨⟨asIso (drinfeldMorphism a.rep)⟩, ⟨asIso (drinfeldMorphism b.rep)⟩⟩
+    ⟨⟨drinfeldIso a.rep⟩, ⟨drinfeldIso b.rep⟩⟩
   unfold sTildeMatrix
   rw [dite_eq_left h]
   exact sTildeOf_eq_div_of_simple k hsplit _ _ e hm hd
@@ -140,7 +142,7 @@ theorem sTildeMatrix_eq_of_rightRigidCategory
   ext a b
   let p : ExactPairing (@HasRightDual.rightDual C _ _ b.rep (r₁.rightDual b.rep)) b.rep :=
     @exactPairingCongrRight C _ _ _ _ _ (r₁.rightDual _).exact
-      (@asIso _ _ _ _ (@drinfeldMorphism C _ _ _ r₁ b.rep) (@isIso_drinfeldMorphism C _ _ _ r₁ _))
+      (@drinfeldIso C _ _ _ b.rep (r₁.rightDual _) (r₁.rightDual _))
   obtain ⟨m, hm⟩ := hsplit a.rep inferInstance
     (@Pivotal.encircle C _ _ _ b.rep _ (r₁.rightDual b.rep).exact p a.rep)
   obtain ⟨d, hd⟩ := exists_eq_smul_id_of_surjective_algebraMap
@@ -195,7 +197,7 @@ theorem sTildeMatrix_fullSubcategory_apply
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := C)
   let Y : C := (e b).1.rep
-  let _ : ExactPairing (Yᘁ : C) Y := exactPairingCongrRight (asIso (drinfeldMorphism Y))
+  let _ : ExactPairing (Yᘁ : C) Y := exactPairingCongrRight (drinfeldIso Y)
   obtain ⟨m, hm⟩ := hsplit (e a).1.rep inferInstance
     (Pivotal.encircle Y (Yᘁ : C) (e a).1.rep)
   obtain ⟨d, hd⟩ := exists_eq_smul_id_of_surjective_algebraMap
@@ -225,8 +227,8 @@ theorem sTildeMatrix_eq_mul_of_iso_tensor
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := C)
   let Y : C := y₁.rep
   let Z : C := w₁.rep
-  let _ : ExactPairing (Yᘁ : C) Y := exactPairingCongrRight (asIso (drinfeldMorphism Y))
-  let _ : ExactPairing (Zᘁ : C) Z := exactPairingCongrRight (asIso (drinfeldMorphism Z))
+  let _ : ExactPairing (Yᘁ : C) Y := exactPairingCongrRight (drinfeldIso Y)
+  let _ : ExactPairing (Zᘁ : C) Z := exactPairingCongrRight (drinfeldIso Z)
   obtain ⟨mY, hmY⟩ := hsplit y.rep inferInstance (Pivotal.encircle Y (Yᘁ : C) y.rep)
   obtain ⟨mZ, hmZ⟩ := hsplit w.rep inferInstance (Pivotal.encircle Z (Zᘁ : C) w.rep)
   obtain ⟨dY, hdY⟩ := exists_eq_smul_id_of_surjective_algebraMap

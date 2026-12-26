@@ -39,7 +39,7 @@ local instance matrixFusion : BraidedFusionCategory ℂ (Z ω) := by
   exact BraidedFusionCategory.ofExisting ℂ _
 
 def matrixRibbon : RibbonStructure (Z ω) :=
-  ribbon (centerTwist ℂ ω) (isModularTensorCategory_centerTwist ω).1.2
+  RibbonStructure.ofTwist (centerTwist ℂ ω) (isModularTensorCategory_centerTwist ω).1.2
 
 theorem matrixPositive : PositiveRibbon (matrixRibbon ω) :=
   (positive_iff (matrixRibbon ω)).mp (isPositiveTwist_centerTwist ω)

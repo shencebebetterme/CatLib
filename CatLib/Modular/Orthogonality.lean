@@ -27,11 +27,11 @@ universe w v u
 
 variable (k : Type w) [Field k] [IsAlgClosed k] (C : Type u) [Category.{v} C] [Abelian C]
   [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C]
-  [BraidedCategory C] [RibbonCategory C] [IsFusionCategory k C]
+  [BraidedCategory C] [RibbonStructure C] [IsFusionCategory k C]
 
 variable {k C}
 
-omit [BraidedCategory C] [RibbonCategory C] [IsAlgClosed k] in
+omit [BraidedCategory C] [RibbonStructure C] [IsAlgClosed k] in
 /-- The representative of the class of the unit is isomorphic to the unit. -/
 lemma nonempty_unitClass_iso : Nonempty ((SimpleClass.unit C k).rep ≅ 𝟙_ C) :=
   have := simple_unit k (C := C)
@@ -70,7 +70,7 @@ theorem sMatrix_mul_eq_sum (X Y Z : SimpleClass C) :
   haveI := IsMultifusionCategory.schur k (C := C)
   hopfLinkScalar_mul_eq_sum X.rep Y.rep Z.rep
 
-omit [Finite (SimpleClass C)] [RibbonCategory C] in
+omit [Finite (SimpleClass C)] [RibbonStructure C] in
 /-- Rotation of the fusion rules. -/
 theorem multiplicity_rotate (Y Z W : SimpleClass C) :
     LocallyFinite.multiplicity k (Z.rep ⊗ Y.rep) W =
@@ -152,7 +152,7 @@ theorem sum_sMatrix_mul_qdim (hS : IsUnit (sMatrix k C)) (X : SimpleClass C) :
     simp only [sMatrix_unitClass_left, globalDim_eq_sum_qdim_sq, sq]
   · exact sum_sMatrix_mul_qdim_eq_zero X (exists_sMatrix_ne hS hX)
 
-omit [Finite (SimpleClass C)] [RibbonCategory C] [BraidedCategory C] in
+omit [Finite (SimpleClass C)] [RibbonStructure C] [BraidedCategory C] in
 /-- The unit occurs in a product of two simples exactly when they are dual. -/
 theorem multiplicity_unitClass (X Z : SimpleClass C) :
     LocallyFinite.multiplicity k (X.rep ⊗ Z.rep) (SimpleClass.unit C k) =

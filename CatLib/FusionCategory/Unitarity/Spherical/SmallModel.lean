@@ -27,14 +27,14 @@ universe u v v₁ u₁
 
 variable {D : Type u₁} [Category.{v₁} D] [Abelian D] [Linear ℂ D] [MonoidalCategory D]
   [MonoidalPreadditive D] [MonoidalLinear ℂ D] [RigidCategory D] [BraidedCategory D]
-  [RibbonCategory D] [IsFusionCategory ℂ D]
+  [RibbonStructure D] [IsFusionCategory ℂ D]
 
 /-- A unitary ribbon fusion category has a unitary braided equivalent model in any universes, with
 modularity and positive dimensions carried over. -/
 theorem exists_smallModel_isUnitary (hD : IsUnitary D) :
     ∃ (P : Type u) (_ : Category.{v} P) (_ : Abelian P) (_ : Linear ℂ P) (_ : MonoidalCategory P)
       (_ : MonoidalPreadditive P) (_ : MonoidalLinear ℂ P) (_ : RigidCategory P)
-      (_ : IsFusionCategory ℂ P) (_ : BraidedCategory P) (_ : RibbonCategory P)
+      (_ : IsFusionCategory ℂ P) (_ : BraidedCategory P) (_ : RibbonStructure P)
       (E : D ⥤ P) (_ : E.Braided) (_ : E.Additive) (_ : E.Linear ℂ),
       E.IsEquivalence ∧ (IsModularCategory ℂ D → IsModularCategory ℂ P) ∧
         (HasPositiveDimensions D → HasPositiveDimensions P) ∧ IsUnitary P := by

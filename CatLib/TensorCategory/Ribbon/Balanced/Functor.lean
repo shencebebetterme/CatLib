@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Ribbon.Properties
 public import CatLib.TensorCategory.Ribbon.Balanced
 public import Mathlib.CategoryTheory.Monoidal.Functor
 
@@ -25,14 +26,13 @@ the braiding and the twist to the twist.
 
 -/
 structure IsRibbonFunctor {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C] [BraidedCategory C]
-    [RightRigidCategory C] [RibbonCategory C] {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
-    [BraidedCategory D] [RightRigidCategory D] [RibbonCategory D] (F : C ⥤ D) [F.Monoidal] :
+    [RightRigidCategory C] [r : RibbonStructure C] {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
+    [BraidedCategory D] [RightRigidCategory D] [s : RibbonStructure D] (F : C ⥤ D) [F.Monoidal] :
     Prop where
   /-- The braiding goes to the braiding. -/
   map_braiding : ∀ X Y : C,
     μ F X Y ≫ F.map (β_ X Y).hom = (β_ (F.obj X) (F.obj Y)).hom ≫ μ F Y X
   /-- The twist goes to the twist. -/
-  map_twist : ∀ X : C,
-    F.map (RibbonCategory.twist X).hom = (RibbonCategory.twist (F.obj X)).hom
+  map_twist : TensorCategory.PreservesTwist F r.θ s.θ
 
 end CatLib.FusionCategory

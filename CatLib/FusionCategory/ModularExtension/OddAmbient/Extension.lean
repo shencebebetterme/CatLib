@@ -48,27 +48,27 @@ def twistIso (X : K.Extension) : X ≅ X :=
   ObjectProperty.isoMk _
     ⟨K.twistHom X.obj, K.twistInv X.obj, K.twistHom_twistInv X.obj, K.twistInv_twistHom X.obj⟩
 
-instance : RibbonCategory K.Extension where
-  twist := K.twistIso
-  twist_naturality f := K.hom_ext (K.twistHom_naturality f.hom)
-  twist_tensor X Y := K.hom_ext (K.twistHom_prodObj X.property Y.property)
-  twist_rightDual X := K.hom_ext <|
-    (K.twistHom_rightDual X.property).trans (K.rightAdjointMate_hom (K.twistIso X).hom).symm
+instance : RibbonStructure K.Extension :=
+  RibbonStructure.ofComponents K.twistIso
+    (fun f => K.hom_ext (K.twistHom_naturality f.hom))
+    (fun X Y => K.hom_ext (K.twistHom_prodObj X.property Y.property))
+    (fun X => K.hom_ext <|
+      (K.twistHom_rightDual X.property).trans (K.rightAdjointMate_hom (K.twistIso X).hom).symm)
 
 /-- The Drinfeld morphism of the extension is the ambient one scaled on the odd part. -/
 theorem hom_drinfeldMorphism (X : K.Extension) :
-    (drinfeldMorphism X).hom = A.oddScale K.phase X.obj ≫ drinfeldMorphism X.obj := by
-  have h : drinfeldMorphism X = K.homMk (A.oddScale K.phase X.obj ≫ drinfeldMorphism X.obj) :=
+    ((drinfeldIso X).hom).hom = A.oddScale K.phase X.obj ≫ (drinfeldIso X.obj).hom := by
+  have h : (drinfeldIso X).hom = K.homMk (A.oddScale K.phase X.obj ≫ (drinfeldIso X.obj).hom) :=
     whiskerRight_comp_evaluation_injective
-      ((drinfeldMorphism_whiskerRight_comp_evaluation X).trans
+      ((FusionCenter.drinfeldIso_evaluation X).trans
         (K.hom_ext (K.drinfeld_eval X.property)).symm)
   exact congr($(h).hom)
 
 /-- The pivotal structure of the extension is that of the ambient category. -/
 theorem hom_pivotalIso (X : K.Extension) :
     (ChosenPivotal.pivotalIso X).hom.hom =
-      (RibbonCategory.twist X.obj).hom ≫ drinfeldMorphism X.obj := by
-  show K.twistHom X.obj ≫ (drinfeldMorphism X).hom = _
+      (ChosenRibbon.twist X.obj).hom ≫ (drinfeldIso X.obj).hom := by
+  show K.twistHom X.obj ≫ ((drinfeldIso X).hom).hom = _
   rw [K.hom_drinfeldMorphism, twistHom, Category.assoc, A.oddScale_comp_assoc, mul_comm,
     K.phase_mul_conj, A.oddScale_one, Category.id_comp]
 

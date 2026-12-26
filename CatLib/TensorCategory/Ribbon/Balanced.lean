@@ -3,58 +3,66 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
-public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+public import CatLib.TensorCategory.Ribbon
+
+public import CatLib.TensorCategory.Ribbon.Balancing
+public import CatLib.TensorCategory.Pivotal.Chosen
+public import CatLib.TensorCategory.ExactPairing
+
+/-! # Calculations with a chosen ribbon structure
+
+The twist and pivot here come from one `RibbonStructure` on the given
+braided category. A right dual for each object suffices.
+-/
 
 @[expose] public section
-/-!
-# Ribbon categories
+noncomputable section
+open CategoryTheory MonoidalCategory
+namespace CatLib
+attribute [class] RibbonStructure
 
-A twist on a braided right rigid monoidal category, the ribbon condition, and the Drinfeld
-morphism `X ⟶ Xᘁᘁ`. Here `Xᘁ` is Mathlib's right dual, with `η_ X Xᘁ : 𝟙_ C ⟶ X ⊗ Xᘁ` and
-`ε_ X Xᘁ : Xᘁ ⊗ X ⟶ 𝟙_ C`; several books call the same object the left dual of `X`.
--/
-
-open CategoryTheory MonoidalCategory ExactPairing
-
-namespace CatLib.FusionCategory
-
-universe v u
-
-variable (C : Type u) [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
+variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
   [RightRigidCategory C]
 
-/-- A ribbon category: a braided rigid monoidal category with a natural automorphism `θ` of the
-identity functor that measures the failure of the double braiding to be trivial on tensor
-products and is compatible with duality.
+/-- Assemble a ribbon structure from objectwise isomorphisms. -/
+@[instance_reducible] def RibbonStructure.ofComponents (e : ∀ X : C, X ≅ X)
+    (nat : ∀ {X Y : C} (f : X ⟶ Y), f ≫ (e Y).hom = (e X).hom ≫ f)
+    (tensor : ∀ X Y : C, (e (X ⊗ Y)).hom =
+      (β_ X Y).hom ≫ (β_ Y X).hom ≫ ((e X).hom ⊗ₘ (e Y).hom))
+    (dual : ∀ X : C, (e Xᘁ).hom = (e X).homᘁ) : RibbonStructure C where
+  θ := NatIso.ofComponents e (fun f => nat f)
+  tensor X Y := by simpa only [doubleBraiding, Iso.trans_hom, Category.assoc] using! tensor X Y
+  ribbon X := (dual X).symm
 
--/
-class RibbonCategory where
-  /-- The twist at an object. -/
-  twist : ∀ X : C, X ≅ X
-  /-- The twist is natural. -/
-  twist_naturality : ∀ {X Y : C} (f : X ⟶ Y), f ≫ (twist Y).hom = (twist X).hom ≫ f
-  /-- The balancing equation: the twist of a tensor product is the double braiding followed by
-  the twists of the two factors. -/
-  twist_tensor : ∀ X Y : C, (twist (X ⊗ Y)).hom =
-    (β_ X Y).hom ≫ (β_ Y X).hom ≫ ((twist X).hom ⊗ₘ (twist Y).hom)
-  /-- The twist of a dual object is the mate of the twist. -/
-  twist_rightDual : ∀ X : C, (twist Xᘁ).hom = (twist X).homᘁ
+namespace ChosenRibbon
+variable [r : RibbonStructure C]
 
-namespace RibbonCategory
+/-- Component of the balancing automorphism. -/
+abbrev twist (X : C) : X ≅ X := r.θ.app X
 
-attribute [reassoc] twist_naturality twist_tensor
+@[reassoc] theorem twist_naturality {X Y : C} (f : X ⟶ Y) :
+    f ≫ (twist Y).hom = (twist X).hom ≫ f :=
+  r.θ.hom.naturality f
 
-end RibbonCategory
+@[reassoc] theorem twist_tensor (X Y : C) :
+    (twist (X ⊗ Y)).hom =
+      (β_ X Y).hom ≫ (β_ Y X).hom ≫ ((twist X).hom ⊗ₘ (twist Y).hom) :=
+  r.tensor.app_tensor X Y
 
-variable {C}
+theorem twist_rightDual (X : C) : (twist Xᘁ).hom = (twist X).homᘁ :=
+  (r.ribbon X).symm
 
-/-- The Drinfeld morphism of a braided rigid category: create a dual pair `Xᘁ`, `Xᘁᘁ` to the
-right of `X`, cross `X` over `Xᘁ`, and evaluate `Xᘁ` against `X`.
+theorem twist_tensorUnit : twist (𝟙_ C) = Iso.refl _ :=
+  Iso.ext (FusionCenter.twist_tensorUnit r.toBraidingTwist)
 
--/
-def drinfeldMorphism (X : C) : X ⟶ (Xᘁ)ᘁ :=
-  (ρ_ X).inv ≫ X ◁ η_ Xᘁ (Xᘁ)ᘁ ≫ (α_ X Xᘁ (Xᘁ)ᘁ).inv ≫ (β_ X Xᘁ).hom ▷ (Xᘁ)ᘁ ≫
-    ε_ X Xᘁ ▷ (Xᘁ)ᘁ ≫ (λ_ (Xᘁ)ᘁ).hom
+/-- Use the chosen ribbon structure when a pivotal calculation needs a pivot. -/
+instance pivotalCategory : PivotalStructure C := r.toBraidingTwist.toPivotal
 
-end CatLib.FusionCategory
+/-- The categorical dimension induced by a ribbon is its ribbon dimension. -/
+theorem dim_eq_ribbonDim (X : C) :
+    ChosenPivotal.dim X = TensorCategory.ribbonDim r.θ X := by
+  rw [TensorCategory.ribbonDim, TensorCategory.ribbonTrace, Category.id_comp]
+  rfl
+
+end ChosenRibbon
+end CatLib

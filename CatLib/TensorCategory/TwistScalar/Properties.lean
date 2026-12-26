@@ -62,7 +62,7 @@ theorem IsTwist.ribbonTrace_twist_tensor [MonoidalLinear k C] {θ : 𝟭 C ≅ �
       (twistScalar k θ X * twistScalar k θ Y) • ((β_ X Y).hom ≫ (β_ Y X).hom) := by
     rw [← twistScalar_smul_id k θ hX, ← twistScalar_smul_id k θ hY]
     simp [MonoidalCategory.tensorHom_def, smul_smul, mul_comm]
-  rw [h X Y, h1, ribbonTrace_smul]
+  rw [h.app_tensor X Y, h1, ribbonTrace_smul]
   rfl
 
 end Scalar

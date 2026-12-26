@@ -29,26 +29,15 @@ variable [BraidedCategory C]
 
 theorem pivotalTwist (p : PivotalStructure C) :
     letI := p
-    CatLib.TensorCategory.pivotalTwist C pivotalIso pivotalIso_naturality = (pivotalBraidingTwist p).θ := by
-  let := p
-  apply Iso.ext
-  ext X
-  have h : asIso (CatLib.TensorCategory.drinfeldMorphism X) = drinfeldIso X :=
-    Iso.ext (drinfeldIso_hom X).symm
-  change p.iso.hom.app X ≫ (asIso (CatLib.TensorCategory.drinfeldMorphism X)).inv =
-    p.iso.hom.app X ≫ (drinfeldIso X).inv
-  rw [h]
+    CatLib.TensorCategory.pivotalTwist C pivotalIso pivotalIso_naturality = (pivotalBraidingTwist p).θ := rfl
 
 end Pivotal
 
 theorem ribbon_pivotalTwist {C : Type*} [Category* C] [MonoidalCategory C]
-    [BraidedCategory C] [RigidCategory C] (r : RibbonStructure C) :
+    [BraidedCategory C] [RightRigidCategory C] (r : RibbonStructure C) :
     letI := r.toBraidingTwist.toPivotal
-    CatLib.TensorCategory.pivotalTwist C pivotalIso pivotalIso_naturality = r.θ := by
-  let := r.toBraidingTwist.toPivotal
-  rw [pivotalTwist]
-  change (r.θ ≪≫ drinfeldNatIso C) ≪≫ (drinfeldNatIso C).symm = r.θ
-  simp
+    CatLib.TensorCategory.pivotalTwist C pivotalIso pivotalIso_naturality = r.θ :=
+  congrArg BraidingTwist.θ (pivotalBraidingTwist_toPivotal r.toBraidingTwist)
 
 section Spherical
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]

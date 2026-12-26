@@ -75,7 +75,7 @@ theorem amv_equation (θ : 𝟭 C ≅ 𝟭 C) (hθ : IsTwist θ) (T : SimpleClas
     exact HasSimpleBiproduct.exists_decomposition_out (CatLib.HasSimpleBiproducts.decompose (x.rep ⊗ y.rep))
   · intro p q s f
     exact AndersonMooreVafa.comp_braiding_braiding_eq_smul_of_twist (fun X => θ.hom.app X)
-      (fun {X Y} g => by simpa using θ.hom.naturality g) hθ (hT p) (hT q) (hT s) (hT0 p) (hT0 q) f
+      (fun {X Y} g => by simpa using θ.hom.naturality g) hθ.app_tensor (hT p) (hT q) (hT s) (hT0 p) (hT0 q) f
 
 end Fusion
 

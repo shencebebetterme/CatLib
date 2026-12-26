@@ -163,8 +163,8 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C] 
 /-- The forgetful functor sends the Drinfeld morphism of `(X, c_{X,–})`, an object of the
 Drinfeld centre, to the Drinfeld morphism of `X`. -/
 theorem forget_map_drinfeldMorphism_ofBraided (X : C) :
-    (Center.forget C).map (drinfeldMorphism ((Center.ofBraided C).obj X)) = drinfeldMorphism X := by
-  unfold drinfeldMorphism
+    (Center.forget C).map ((drinfeldIso ((Center.ofBraided C).obj X)).hom) = (drinfeldIso X).hom := by
+  rw [drinfeldIso_hom, drinfeldIso_hom]
   simp only [Functor.map_comp, forget_map_whiskerLeft, forget_map_whiskerRight,
     forget_map_associator_inv, forget_map_rightUnitor_inv, forget_map_leftUnitor_hom]
   rfl
@@ -181,7 +181,7 @@ theorem map_pivotalTwist_ofBraided (X : C) :
   have h := congrArg (Center.forget C).map
     (pivotalTwist_hom_app_comp_drinfeldMorphism (Center C) ((Center.ofBraided C).obj X))
   rw [Functor.map_comp, forget_map_drinfeldMorphism_ofBraided] at h
-  exact (cancel_mono (drinfeldMorphism X)).mp
+  exact (cancel_mono ((drinfeldIso X).hom)).mp
     ((pivotalTwist_hom_app_comp_drinfeldMorphism C X).trans h.symm)
 
 end Twist

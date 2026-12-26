@@ -24,15 +24,9 @@ one. -/
 theorem ribbonCategory_pivotalCategory {C : Type u} [Category.{v} C] [MonoidalCategory C]
     [RigidCategory C] [PivotalStructure C] [Preadditive C] [MonoidalPreadditive C] [TraceSpherical C]
     (h : IsNondegenerateSpherical C) :
-    (letI := ribbonCategory h; RibbonCategory.pivotalCategory) =
+    (letI := ribbonCategory h; ChosenRibbon.pivotalCategory) =
       (inferInstance : PivotalStructure (Center C)) := by
-  let := ribbonCategory h
-  have ext : ∀ {P Q : PivotalStructure (Center C)}, P.iso = Q.iso → P = Q := by
-    rintro ⟨p, _⟩ ⟨q, _⟩ rfl
-    rfl
-  apply ext
-  apply Iso.ext
-  exact NatTrans.ext (funext fun X => balancing_comp_drinfeldMorphism X)
+  exact FusionCenter.toPivotal_pivotalBraidingTwist _
 
 variable {k : Type w} [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [Abelian C]
   [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C]

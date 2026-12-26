@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.Ribbon.Balanced.Pivotal
+public import CatLib.TensorCategory.Ribbon.Balanced
 public import CatLib.TensorCategory.PartialTrace.Families
 public import Mathlib.CategoryTheory.Monoidal.Category
 
@@ -18,18 +18,18 @@ namespace CatLib.FusionCategory
 universe v u
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
-  [RightRigidCategory C] [RibbonCategory C]
+  [RightRigidCategory C] [RibbonStructure C]
 
-open RibbonCategory (twist twist_naturality twist_tensor twist_rightDual twist_tensorUnit)
+open ChosenRibbon (twist twist_naturality twist_tensor twist_rightDual twist_tensorUnit)
 
 /-- The pivotal isomorphism of a ribbon category. -/
 lemma pivotalIso_eq (W : C) :
-    ChosenPivotal.pivotalIso W = twist W ≪≫ asIso (drinfeldMorphism W) := rfl
+    ChosenPivotal.pivotalIso W = twist W ≪≫ drinfeldIso W := rfl
 
 /-- The pivotal evaluation of a ribbon category: twist, cross, evaluate. -/
 lemma pivotalEvaluation_eq (W : C) :
     pivotalEvaluation W = (twist W).hom ▷ Wᘁ ≫ (β_ W Wᘁ).hom ≫ ε_ W Wᘁ := by
-  rw [← drinfeldMorphism_whiskerRight_comp_evaluation]
+  rw [← FusionCenter.drinfeldIso_evaluation]
   simp [pivotalEvaluation, pivotalIso_eq]
 
 /-- Closing up a crossing gives the twist. -/

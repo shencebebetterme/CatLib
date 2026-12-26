@@ -32,7 +32,7 @@ lemma pivotalEvaluation_tensor (V W : C) :
     exact (inferInstance : PivotalStructure C).tensor V W
   have inv_eval : (rightDualTensorIso Wᘁ Vᘁ).inv ▷ (Wᘁ ⊗ Vᘁ) ≫ ε_ (Wᘁ ⊗ Vᘁ) (Wᘁ ⊗ Vᘁ)ᘁ =
       ε_ (Wᘁ ⊗ Vᘁ) ((Vᘁ)ᘁ ⊗ (Wᘁ)ᘁ) :=
-    rightDualIso_hom_whiskerRight_comp_evaluation ExactPairing.tensor HasRightDual.exact
+    CatLib.rightDualIso_evaluation ExactPairing.tensor HasRightDual.exact
   calc
     pivotalEvaluation (V ⊗ W)
       = (((ChosenPivotal.pivotalIso V).hom ⊗ₘ (ChosenPivotal.pivotalIso W).hom) ≫
@@ -182,7 +182,7 @@ lemma leftPartialTrace_tensor {X Y : C} (V W : C) (f : (V ⊗ W) ⊗ X ⟶ (V �
         (leftPartialTrace V ((α_ V W X).inv ≫ f ≫ (α_ V W Y).hom)) := by
   have hε : (rightDualTensorIso V W).hom ▷ (V ⊗ W) ≫ ε_ (V ⊗ W) (Wᘁ ⊗ Vᘁ) =
       ε_ (V ⊗ W) (V ⊗ W)ᘁ :=
-    rightDualIso_hom_whiskerRight_comp_evaluation HasRightDual.exact ExactPairing.tensor
+    CatLib.rightDualIso_evaluation HasRightDual.exact ExactPairing.tensor
   calc
     leftPartialTrace (V ⊗ W) f
       = 𝟙 _ ⊗≫ pivotalCoevaluation (V ⊗ W) ▷ X ⊗≫

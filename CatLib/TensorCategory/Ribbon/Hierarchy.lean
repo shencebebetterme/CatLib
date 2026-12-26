@@ -129,7 +129,7 @@ instance ModularFusionCategory.instPremodularCategory {k : Type*} {field : Field
 
 /-- Use an explicit ribbon structure on the tensor product and braiding already chosen. -/
 abbrev PremodularCategory.ofRibbon (k : Type*) [Field k] {C : Type*} [Category* C]
-    [B : BraidedFusionCategory k C] (r : @RibbonStructure C _ B.monoidal B.braided B.rigid) :
+    [B : BraidedFusionCategory k C] (r : @RibbonStructure C _ B.monoidal B.braided B.rigid.toRightRigidCategory) :
     PremodularCategory k C where
   toBraidedFusionCategory := inferInstance
   ribbon := r

@@ -31,31 +31,13 @@ of the right dual. -/
 def twistedPairing (θ : 𝟭 C ≅ 𝟭 C) (X : C) : ExactPairing Xᘁ X :=
   Pivotal.twistedSwap X Xᘁ (θ.app X)
 
-/-- The evaluation of `Xᘁ` after the Drinfeld morphism is the evaluation of `X` after the
-braiding. -/
-theorem drinfeldMorphism_whiskerRight_comp_evaluation (X : C) :
-    drinfeldMorphism X ▷ (Xᘁ : C) ≫ ε_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C) =
-      (β_ X (Xᘁ : C)).hom ≫ ε_ X (Xᘁ : C) := by
-  dsimp only [drinfeldMorphism]
-  calc
-    _ = 𝟙 _ ⊗≫ X ◁ η_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C) ▷ (Xᘁ : C) ⊗≫
-          (((β_ X (Xᘁ : C)).hom ≫ ε_ X (Xᘁ : C)) ▷ (((Xᘁ : C)ᘁ : C) ⊗ (Xᘁ : C)) ≫
-            𝟙_ C ◁ ε_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C)) ⊗≫ 𝟙 _ := by
-      monoidal
-    _ = 𝟙 _ ⊗≫ X ◁ (η_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C) ▷ (Xᘁ : C) ⊗≫
-          (Xᘁ : C) ◁ ε_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C)) ⊗≫
-          ((β_ X (Xᘁ : C)).hom ≫ ε_ X (Xᘁ : C)) := by
-      rw [← whisker_exchange]; monoidal
-    _ = _ := by
-      rw [ExactPairing.evaluation_coevaluation'']; monoidal
-
 /-- The trace with respect to `θ` without double duals: the coevaluation of `X`, then
 `θ_X ∘ f` on the left factor, the braiding, and the evaluation of `X`. -/
 theorem ribbonTrace_eq_braiding_comp_evaluation (θ : 𝟭 C ≅ 𝟭 C) {X : C} (f : X ⟶ X) :
     ribbonTrace θ f =
       η_ X (Xᘁ : C) ≫ (f ≫ θ.hom.app X) ▷ (Xᘁ : C) ≫ (β_ X (Xᘁ : C)).hom ≫ ε_ X (Xᘁ : C) := by
-  dsimp only [ribbonTrace, quantumTraceToDoubleDual, leftQuantumTrace]
-  rw [← drinfeldMorphism_whiskerRight_comp_evaluation]
+  dsimp only [ribbonTrace, leftQuantumTrace]
+  rw [← FusionCenter.drinfeldIso_evaluation]
   simp
 
 /-- The trace with respect to `θ` is the right trace for the two-sided dual `Xᘁ` of `X`, the
@@ -97,20 +79,6 @@ theorem tensorHom_comp_leftUnitor_unit (f g : 𝟙_ C ⟶ 𝟙_ C) :
   rw [tensorHom_def, Category.assoc, leftUnitor_naturality, unitors_equal,
     ← rightUnitor_naturality_assoc]
 
-omit [RightRigidCategory C] in
-/-- A twist is the identity on the unit object: `θ_𝟙 = id`. -/
-theorem IsTwist.app_unit {θ : 𝟭 C ≅ 𝟭 C} (h : IsTwist θ) : θ.hom.app (𝟙_ C) = 𝟙 (𝟙_ C) := by
-  have hβ : (β_ (𝟙_ C) (𝟙_ C)).hom = 𝟙 (𝟙_ C ⊗ 𝟙_ C) := by
-    rw [braiding_tensorUnit_left, unitors_equal, Iso.hom_inv_id]
-  have h1 : θ.hom.app (𝟙_ C ⊗ 𝟙_ C) = θ.hom.app (𝟙_ C) ⊗ₘ θ.hom.app (𝟙_ C) := by
-    rw [h (𝟙_ C) (𝟙_ C), hβ, Category.id_comp, Category.id_comp]
-  have hnat : (λ_ (𝟙_ C)).hom ≫ θ.hom.app (𝟙_ C) =
-      θ.hom.app (𝟙_ C ⊗ 𝟙_ C) ≫ (λ_ (𝟙_ C)).hom := θ.hom.naturality (λ_ (𝟙_ C)).hom
-  rw [h1, tensorHom_comp_leftUnitor_unit] at hnat
-  have h2 : θ.hom.app (𝟙_ C) ≫ 𝟙 (𝟙_ C) = θ.hom.app (𝟙_ C) ≫ θ.hom.app (𝟙_ C) :=
-    (Category.comp_id _).trans ((cancel_epi (λ_ (𝟙_ C)).hom).mp hnat)
-  exact ((cancel_epi (θ.hom.app (𝟙_ C))).mp h2).symm
-
 /-- If `θ` is the identity on the unit object (as for a twist), the unit object has
 dimension `𝟙`. -/
 theorem ribbonDim_unit (θ : 𝟭 C ≅ 𝟭 C) (h : θ.hom.app (𝟙_ C) = 𝟙 (𝟙_ C)) :
@@ -128,7 +96,7 @@ theorem matesAgree_twistedPairing_tensor {θ : 𝟭 C ≅ 𝟭 C} (hθ : IsTwist
       (@ExactPairing.tensor C _ _ Yᘁ Xᘁ Y X (twistedPairing θ Y) (twistedPairing θ X))
       (𝟙 (X ⊗ Y)) :=
   Pivotal.matesAgree_twistedSwap_tensor X Xᘁ Y Yᘁ (X ⊗ Y)ᘁ (θ.app X) (θ.app Y) (θ.app (X ⊗ Y))
-    (by simpa [Pivotal.monodromy] using hθ X Y)
+    (by simpa [Pivotal.monodromy, doubleBraiding] using hθ X Y)
 
 /-- For a twist `θ`, the trace on `V ⊗ X` computed with the chosen dual of `V ⊗ X` is the
 trace computed with the tensor pairings on `Xᘁ ⊗ Vᘁ`. -/

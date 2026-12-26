@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-07 16:48:57 +08:00
 -/
 module
+public import CatLib.TensorCategory.Ribbon.Structure
 
 public import CatLib.FusionCategory.Center.Pivotal
 
@@ -16,33 +17,6 @@ open CatLib
 namespace CatLib.FusionCenter
 
 set_option backward.isDefEq.respectTransparency false
-
-section Braided
-variable {B : Type*} [Category* B] [MonoidalCategory B] [BraidedCategory B] [RightRigidCategory B]
-
-theorem drinfeldIso_evaluation (X : B) :
-    (drinfeldIso X).hom ▷ (Xᘁ : B) ≫ ε_ (Xᘁ : B) ((Xᘁ : B)ᘁ) =
-      (β_ X (Xᘁ : B)).hom ≫ ε_ X (Xᘁ : B) :=
-  rightDualIso_evaluation (BraidedCategory.exactPairing_swap X (Xᘁ : B)) _
-
-/-- The Drinfeld isomorphism is natural, by sliding the map and its mate around
-the crossing and across the evaluation. -/
-theorem drinfeldIso_natural {X Y : B} (f : X ⟶ Y) :
-    f ≫ (drinfeldIso Y).hom = (drinfeldIso X).hom ≫ (doubleDual B).map f := by
-  apply (cancel_mono (λ_ _).inv).mp
-  rw [← tensorRightHomEquiv_whiskerRight_comp_evaluation (f ≫ _),
-    ← tensorRightHomEquiv_whiskerRight_comp_evaluation ((drinfeldIso X).hom ≫ _)]
-  apply congrArg
-  change (f ≫ (drinfeldIso Y).hom) ▷ (Yᘁ : B) ≫ _ =
-    ((drinfeldIso X).hom ≫ (fᘁ)ᘁ) ▷ (Yᘁ : B) ≫ _
-  rw [comp_whiskerRight, comp_whiskerRight, Category.assoc, Category.assoc, drinfeldIso_evaluation,
-    braiding_naturality_left_assoc, ← rightAdjointMate_comp_evaluation, ← braiding_naturality_right_assoc,
-    rightAdjointMate_comp_evaluation (fᘁ), ← whisker_exchange_assoc, drinfeldIso_evaluation]
-
-def drinfeldNatIso (B : Type*) [Category* B] [MonoidalCategory B] [BraidedCategory B] [RightRigidCategory B] :
-    𝟭 B ≅ doubleDual B := NatIso.ofComponents (fun X => drinfeldIso X) (fun f => drinfeldIso_natural f)
-
-end Braided
 
 variable {C : Type*} [Category* C] [MonoidalCategory C] [RigidCategory C]
 attribute [local instance] centerRigid

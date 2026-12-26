@@ -36,7 +36,7 @@ theorem positive_iff (r : RibbonStructure C) :
     rw [RingHom.id_apply, dimension] at e
     exact ⟨x, hx, e⟩
   · intro h
-    refine ⟨⟨AdmitsFusion.ofExisting ℂ C, isRibbon r⟩, ?_⟩
+    refine ⟨⟨AdmitsFusion.ofExisting ℂ C, r.isRibbonTwist⟩, ?_⟩
     intro i
     rw [RingHom.id_apply, dimension]
     exact h i

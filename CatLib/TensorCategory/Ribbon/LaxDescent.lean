@@ -21,22 +21,6 @@ noncomputable section
 namespace CatLib
 open CategoryTheory MonoidalCategory Functor.LaxMonoidal
 
-/-- A ribbon twist slides across any form `v : Y ⊗ X ⟶ 𝟙`. Transposing
-`v` gives a map `Y ⟶ Xᘁ` to which naturality of the twist applies. -/
-theorem RibbonStructure.twist_form {C : Type*} [Category* C] [MonoidalCategory C]
-    [BraidedCategory C] [RigidCategory C] (r : RibbonStructure C) {Y X : C}
-    (v : Y ⊗ X ⟶ 𝟙_ C) :
-    Y ◁ r.θ.hom.app X ≫ v = r.θ.hom.app Y ▷ X ≫ v := by
-  let g := tensorRightHomEquiv Y X (Xᘁ : C) (𝟙_ C) v ≫ (λ_ _).hom
-  have fac : g ▷ X ≫ ε_ X (Xᘁ) = v := by
-    apply (tensorRightHomEquiv Y X (Xᘁ : C) (𝟙_ C)).injective
-    rw [tensorRightHomEquiv_whiskerRight_comp_evaluation]
-    simp only [g, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  erw [← fac, whisker_exchange_assoc g (r.θ.hom.app X),
-    r.twist_evaluation (inferInstance : ExactPairing X (Xᘁ : C)),
-    ← comp_whiskerRight_assoc, ← comp_whiskerRight_assoc]
-  exact congrArg (fun u : Y ⟶ Xᘁ => u ▷ X ≫ ε_ X (Xᘁ)) (r.θ.hom.naturality g)
-
 /-- For a simple projective `S`, any nonzero `ℓ : F(S) ⟶ T` detects maps
 to `S` by `f ↦ ℓ ∘ F(f)`, since each nonzero difference splits onto `S`. -/
 theorem map_comp_injective_of_simple_projective {C D : Type*} [Category* C] [Abelian C]

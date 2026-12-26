@@ -42,7 +42,7 @@ theorem qdim_eq_one_of_sq (h : HasPositiveDimensions C) (X : C) [Simple X]
 
 end Pivotal
 
-variable [BraidedCategory C] [RibbonCategory C] [Finite (SimpleClass C)]
+variable [BraidedCategory C] [RibbonStructure C] [Finite (SimpleClass C)]
 
 end HasPositiveDimensions
 

@@ -3,10 +3,10 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Ribbon.Balanced
 public import CatLib.TensorCategory.Center.PivotalCategory
 public import CatLib.TensorCategory.Spherical
 public import CatLib.TensorCategory.Pivotal.Spherical.Families
-public import CatLib.TensorCategory.Pivotal.Spherical.Balancing
 public import CatLib.TensorCategory.Ribbon.Balanced.Spherical
 
 @[expose] public section
@@ -35,39 +35,22 @@ open CategoryTheory.Center
 
 /-- The balancing of the centre induced by the pivotal structure: the pivotal isomorphism
 followed by the inverse of the Drinfeld morphism. -/
-noncomputable def balancing (X : Center C) : X ≅ X :=
-  pivotalBalancing X
+noncomputable abbrev balancing (X : Center C) : X ≅ X :=
+  (FusionCenter.pivotalBraidingTwist (inferInstance : PivotalStructure (Center C))).θ.app X
 
-theorem balancing_comp_drinfeldMorphism (X : Center C) :
-    (balancing X).hom ≫ drinfeldMorphism X = (pivotalIso X).hom :=
-  pivotalBalancing_comp_drinfeldMorphism X
-
-theorem balancing_naturality {X Y : Center C} (f : X ⟶ Y) :
-    f ≫ (balancing Y).hom = (balancing X).hom ≫ f :=
-  pivotalBalancing_naturality f
-
-theorem balancing_tensor (X Y : Center C) :
-    (balancing (X ⊗ Y)).hom =
-      (β_ X Y).hom ≫ (β_ Y X).hom ≫ ((balancing X).hom ⊗ₘ (balancing Y).hom) :=
-  pivotalBalancing_tensor X Y
-
-theorem balancing_tensorUnit : (balancing (𝟙_ (Center C))).hom = 𝟙 _ := by
-  have n := balancing_naturality (λ_ (𝟙_ (Center C))).hom
-  rw [balancing_tensor] at n
-  have e : (balancing (𝟙_ (Center C))).hom =
-      (balancing (𝟙_ (Center C))).hom ≫ (balancing (𝟙_ (Center C))).hom := by
-    simpa [tensorHom_def, ← unitors_equal, ← unitors_inv_equal] using n
-  exact (cancel_epi (balancing (𝟙_ (Center C))).hom).1
-    (e.symm.trans (Category.comp_id _).symm)
+private theorem balancing_comp_drinfeldMorphism (X : Center C) :
+    (balancing X).hom ≫ (drinfeldIso X).hom = (pivotalIso X).hom := by
+  change ((pivotalIso X).hom ≫ (drinfeldIso X).inv) ≫ (drinfeldIso X).hom = _
+  simp
 
 theorem catTrace_eq_balancing {X : Center C} (g : X.1 ⟶ X.1) :
     ChosenPivotal.leftTrace g = η_ X.1 (X.1)ᘁ ≫ (g ≫ (balancing X).hom.f) ▷ (X.1)ᘁ ≫
       (X.2.β (X.1)ᘁ).hom ≫ ε_ X.1 (X.1)ᘁ := by
-  have hd := congrArg (fun t => t.f) (drinfeldMorphism_whiskerRight_comp_evaluation X)
-  change (drinfeldMorphism X).f ▷ (X.1)ᘁ ≫ ε_ (X.1)ᘁ ((X.1)ᘁ)ᘁ =
+  have hd := congrArg (fun t => t.f) (FusionCenter.drinfeldIso_evaluation X)
+  change ((drinfeldIso X).hom).f ▷ (X.1)ᘁ ≫ ε_ (X.1)ᘁ ((X.1)ᘁ)ᘁ =
     (X.2.β (X.1)ᘁ).hom ≫ ε_ X.1 (X.1)ᘁ at hd
   have hp := congrArg (fun t => t.f) (balancing_comp_drinfeldMorphism X)
-  change (balancing X).hom.f ≫ (drinfeldMorphism X).f = (pivotalIso X.1).hom at hp
+  change (balancing X).hom.f ≫ ((drinfeldIso X).hom).f = (pivotalIso X.1).hom at hp
   rw [ChosenPivotal.leftTrace_formula, quantumTraceToDoubleDual, leftQuantumTrace, ← hp]
   refine congrArg (η_ X.1 (X.1)ᘁ ≫ ·) ?_
   erw [← Category.assoc g, comp_whiskerRight, Category.assoc]
@@ -82,11 +65,11 @@ theorem rightCatTrace_eq_balancing {X : Center C} (g : X.1 ⟶ X.1) :
     change (((Xᘁ : Center C).2).β X.1).hom ≫ (β_ (Xᘁ : Center C) X).inv.f = 𝟙 _ at h
     exact (Iso.hom_comp_eq_id _).1 h
   change η_ (X.1)ᘁ ((X.1)ᘁ)ᘁ = η_ X.1 (X.1)ᘁ ≫ (β_ (Xᘁ : Center C) X).inv.f ≫
-    (X.1)ᘁ ◁ (drinfeldMorphism X).f at hη
+    (X.1)ᘁ ◁ ((drinfeldIso X).hom).f at hη
   rw [hinv] at hη
-  have hp : (drinfeldMorphism X).f ≫ (pivotalIso X.1).inv = (balancing X).inv.f := by
-    have h : drinfeldMorphism X ≫ (pivotalIso X).inv = (balancing X).inv := by
-      simp [balancing, pivotalBalancing]
+  have hp : ((drinfeldIso X).hom).f ≫ (pivotalIso X.1).inv = (balancing X).inv.f := by
+    have h : (drinfeldIso X).hom ≫ (pivotalIso X).inv = (balancing X).inv := by
+      rfl
     exact congrArg (fun t => t.f) h
   have hnat : ∀ {U U' : C} (a : U ⟶ U'), (((Xᘁ : Center C).2).β U).inv ≫ (X.1)ᘁ ◁ a =
       a ▷ (X.1)ᘁ ≫ (((Xᘁ : Center C).2).β U').inv := fun {U U'} a => by
@@ -94,7 +77,7 @@ theorem rightCatTrace_eq_balancing {X : Center C} (g : X.1 ⟶ X.1) :
     exact ((Xᘁ : Center C).2).naturality a
   rw [ChosenPivotal.rightTrace_formula, inverseQuantumTrace, hη]
   erw [Category.assoc, Category.assoc, ← MonoidalCategory.whiskerLeft_comp_assoc]
-  erw [← Category.assoc (drinfeldMorphism X).f, hp, reassoc_of% (hnat ((balancing X).inv.f ≫ g))]
+  erw [← Category.assoc ((drinfeldIso X).hom).f, hp, reassoc_of% (hnat ((balancing X).inv.f ≫ g))]
 
 variable [Preadditive C] [MonoidalPreadditive C] [TraceSpherical C]
 
@@ -107,11 +90,11 @@ theorem balancing_sq_comp_evaluation (h : IsNondegenerateSpherical C) (X : Cente
   set δ := (((Xᘁ : Center C).2).β X.1).inv ≫ ε_ X.1 (X.1)ᘁ with hδ
   set d₀ := (balancing X).hom.f ▷ (X.1)ᘁ ≫ (X.2.β (X.1)ᘁ).hom ≫ ε_ X.1 (X.1)ᘁ with hd₀
   have hp : d₀ = (pivotalIso X.1).hom ▷ (X.1)ᘁ ≫ ε_ (X.1)ᘁ ((X.1)ᘁ)ᘁ := by
-    have hd := congrArg (fun t => t.f) (drinfeldMorphism_whiskerRight_comp_evaluation X)
-    change (drinfeldMorphism X).f ▷ (X.1)ᘁ ≫ ε_ (X.1)ᘁ ((X.1)ᘁ)ᘁ =
+    have hd := congrArg (fun t => t.f) (FusionCenter.drinfeldIso_evaluation X)
+    change ((drinfeldIso X).hom).f ▷ (X.1)ᘁ ≫ ε_ (X.1)ᘁ ((X.1)ᘁ)ᘁ =
       (X.2.β (X.1)ᘁ).hom ≫ ε_ X.1 (X.1)ᘁ at hd
     have hb := congrArg (fun t => t.f) (balancing_comp_drinfeldMorphism X)
-    change (balancing X).hom.f ≫ (drinfeldMorphism X).f = (pivotalIso X.1).hom at hb
+    change (balancing X).hom.f ≫ ((drinfeldIso X).hom).f = (pivotalIso X.1).hom at hb
     rw [hd₀, ← hd, ← hb]
     exact (comp_whiskerRight_assoc _ _ _ _).symm
   obtain ⟨a, ha⟩ : ∃ a : X.1 ⟶ X.1, a ▷ (X.1)ᘁ ≫ d₀ = δ := by
@@ -136,7 +119,7 @@ theorem balancing_sq_comp_evaluation (h : IsNondegenerateSpherical C) (X : Cente
     have h2 := congrArg (fun t => t ≫ (balancing X).hom.f) (sub_eq_zero.1 hzero)
     have hi : (balancing X).inv.f ≫ (balancing X).hom.f = 𝟙 X.1 :=
       congrArg (fun t => t.f) (balancing X).inv_hom_id
-    simpa [hi] using h2
+    simpa only [Category.assoc, hi, Category.comp_id, Category.id_comp] using h2
   rw [← ha, ha', hd₀, comp_whiskerRight, Category.assoc]
 
 /-- The balancing of the dual is the transpose of the balancing. -/
@@ -153,15 +136,17 @@ theorem balancing_rightDual (h : IsNondegenerateSpherical C) (X : Center C) :
     rw [hinv]
     exact balancing_sq_comp_evaluation h X
   rw [Iso.eq_inv_comp] at key
-  have n := balancing_naturality (ε_ X Xᘁ)
-  rw [balancing_tensorUnit, Category.comp_id, balancing_tensor, tensorHom_def] at n
-  simp only [Category.assoc] at n
+  let t := FusionCenter.pivotalBraidingTwist (inferInstance : PivotalStructure (Center C))
+  have n : (ε_ X Xᘁ) ≫ t.θ.hom.app (𝟙_ (Center C)) =
+      t.θ.hom.app (Xᘁ ⊗ X) ≫ ε_ X Xᘁ := t.θ.hom.naturality (ε_ X Xᘁ)
+  rw [t.tensor.app_tensor, FusionCenter.twist_tensorUnit t] at n
+  simp only [Functor.id_obj, Category.comp_id, tensorHom_def, Category.assoc] at n
   conv_lhs at n => rw [← key, BraidedCategory.braiding_naturality_left_assoc]
   rw [cancel_epi, cancel_epi, ← whisker_exchange_assoc] at n
-  rw [MonoidalCategory.whiskerLeft_comp, Category.assoc, cancel_epi] at n
+  rw [MonoidalCategory.whiskerLeft_comp, Category.assoc] at n
   apply whiskerRight_comp_evaluation_injective (X := X)
   rw [rightAdjointMate_comp_evaluation]
-  exact n.symm
+  exact (cancel_epi (Xᘁ ◁ (balancing X).hom)).mp n.symm
 
 /-- The ribbon structure of the Drinfeld centre of a spherical category with non-degenerate trace
 pairing: the twist is the inherited pivotal isomorphism followed by the inverse of the Drinfeld
@@ -169,11 +154,9 @@ morphism, so that the pivotal structure of the ribbon structure is the one inher
 Non-degeneracy of the trace pairing is the form in which semisimplicity is used. -/
 @[instance_reducible]
 noncomputable def ribbonCategory (h : IsNondegenerateSpherical C) :
-    RibbonCategory (Center C) where
-  twist := balancing
-  twist_naturality := balancing_naturality
-  twist_tensor := balancing_tensor
-  twist_rightDual := balancing_rightDual h
+    RibbonStructure (Center C) where
+  toBraidingTwist := FusionCenter.pivotalBraidingTwist inferInstance
+  ribbon X := (balancing_rightDual h X).symm
 
 end Center
 

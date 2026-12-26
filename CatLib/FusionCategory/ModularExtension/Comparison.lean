@@ -3,7 +3,10 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.RibbonCategory
+public import Mathlib.CategoryTheory.Monoidal.Preadditive
+public import CatLib.TensorCategory.QuantumDimension
+public import CatLib.TensorCategory.UnitScalar
+public import CatLib.TensorCategory.Ribbon.Balanced
 public import CatLib.FusionCategory.Unitarity.Linear.Comparison
 public import CatLib.FusionCategory.ModularExtension.Mext.ProductSide
 public import CatLib.FusionCategory.ModularExtension
@@ -103,14 +106,14 @@ variable {B : Type u} [Category.{v} B] [Abelian B] [Linear ℂ B] [MonoidalCateg
 
 /-- A super-modular category in the sense of `CatLib.TensorCategory.IsSuperModular` is one in the sense of
 `CatLib.FusionCategory.IsSuperModular`, for the ribbon category of its ribbon structure. -/
-theorem IsSuperModular.toOtherSuperModular (h : IsSuperModular B θ) :
-    letI := toOtherRibbonCategory θ h.1.2
+theorem IsSuperModular.toUnitarySuperModular (h : IsSuperModular B θ) :
+    letI := RibbonStructure.ofTwist θ h.1.2
     CatLib.FusionCategory.IsSuperModular B := by
-  let _ := toOtherRibbonCategory θ h.1.2
+  let _ := RibbonStructure.ofTwist θ h.1.2
   refine ⟨@AdmitsFusion.laws ℂ _ B _ _ _ _ inferInstance inferInstance, IsUnitaryBraidedFusion.isUnitary B, fun X hX => ?_, ?_⟩
   · obtain ⟨r, hr, hd⟩ := h.2.1 X hX
     refine ⟨r, hr, ?_⟩
-    rw [catDim_toOtherRibbonCategory θ h.1.2 X, ← hd]
+    rw [ChosenRibbon.dim_eq_ribbonDim X, ← hd]
     exact (endScalar_smul_id_eq (AdmitsTensor.unit_scalars (k := ℂ) (C := B)) (ribbonDim θ X)).symm
   · obtain ⟨δ, hδ, hβ, ⟨e⟩, hall⟩ := h.exists_simple_fermion
     have : Simple (𝟙_ B) := AdmitsTensor.simple_unit ℂ B

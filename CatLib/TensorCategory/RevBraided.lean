@@ -3,10 +3,12 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Ribbon.Balancing
+public import CatLib.TensorCategory.Ribbon
+public import CatLib.TensorCategory.PivotalOfDuals
 public import CatLib.CategoryTheory.MonoidalDual
 public import CatLib.TensorCategory.Pivotal.Twist
 public import CatLib.Modular.Vafa
-public import CatLib.TensorCategory.DrinfeldMorphism
 public import CatLib.TensorCategory.SimpleClassSum
 public import CatLib.FusionCategory.Unitarity.Linear.Positive
 public import Mathlib.Algebra.BigOperators.Field

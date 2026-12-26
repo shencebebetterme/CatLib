@@ -47,19 +47,6 @@ def pivotalCentralCharge (p : PivotalStructure C) : ℂ :=
   pivotalGaussSum p /
     (Real.sqrt (categoricalDimOfIso ℂ (fun i : SimpleClass C => p.iso.app i.rep)).re : ℂ)
 
-/-- The twist corresponding to the pivot of a balancing is the original twist. -/
-theorem pivotalBraidingTwist_toPivotal {A : Type*} [Category* A] [MonoidalCategory A]
-    [BraidedCategory A] [RigidCategory A] (t : BraidingTwist A) :
-    pivotalBraidingTwist t.toPivotal = t := by
-  have ext (s t : BraidingTwist A) (h : s.θ = t.θ) : s = t := by
-    cases s
-    cases t
-    cases h
-    rfl
-  apply ext
-  change (t.θ ≪≫ drinfeldNatIso A) ≪≫ (drinfeldNatIso A).symm = _
-  simp
-
 /-- A linear braided equivalence preserves the normalized mixed Gauss sum
 after pulling the balancing back and composing it with the Drinfeld map. -/
 theorem pivotalCentralCharge_pullback (E : LinearBraidedEquivalence ℂ C D)

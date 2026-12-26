@@ -27,9 +27,9 @@ categories.
 -/
 def RibbonTensorEquivalent (k : Type w) [Semiring k]
     (C : Type u₁) [Category.{v₁} C] [Preadditive C] [Linear k C] [MonoidalCategory C]
-    [BraidedCategory C] [RightRigidCategory C] [RibbonCategory C]
+    [BraidedCategory C] [RightRigidCategory C] [RibbonStructure C]
     (D : Type u₂) [Category.{v₂} D] [Preadditive D] [Linear k D] [MonoidalCategory D]
-    [BraidedCategory D] [RightRigidCategory D] [RibbonCategory D] : Prop :=
+    [BraidedCategory D] [RightRigidCategory D] [RibbonStructure D] : Prop :=
   ∃ (F : C ⥤ D) (_ : F.Monoidal),
     IsRibbonFunctor F ∧ F.Additive ∧ Functor.Linear k F ∧ F.IsEquivalence
 

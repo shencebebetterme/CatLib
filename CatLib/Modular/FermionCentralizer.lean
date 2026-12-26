@@ -28,7 +28,7 @@ omit [Linear ℂ C] [MonoidalPreadditive C] [MonoidalLinear ℂ C] [RigidCategor
 theorem IsFermion.isInvertibleObject {f : C} (hf : IsFermion f) : IsTensorInvertible f :=
   ⟨f, hf.tensor_self, hf.tensor_self⟩
 
-variable [RibbonCategory C] [IsFusionCategory ℂ C] {f : C}
+variable [RibbonStructure C] [IsFusionCategory ℂ C] {f : C}
 
 namespace IsFermion
 

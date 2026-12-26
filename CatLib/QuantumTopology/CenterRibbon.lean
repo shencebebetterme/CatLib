@@ -41,11 +41,11 @@ theorem centerTwist (p : PivotalStructure C) [PivotalStructure (Center C)]
   apply Center.ext
   apply (cancel_mono ((Center.forget C).mapIso (drinfeldIso Z)).hom).mp
   have e := centerTwistAut_induced p Z
-  rw [← centerDrinfeldIso_underlying, drinfeldIso_hom] at e
+  rw [← centerDrinfeldIso_underlying] at e
   change _ ≫ (drinfeldIso Z).hom.f = ((centerTwistAut p).hom.app Z).f ≫ (drinfeldIso Z).hom.f
-  rw [drinfeldIso_hom, e, ← h X]
-  have c : ((pivotalIso X).hom ≫ (asIso (CatLib.TensorCategory.drinfeldMorphism X)).inv) ≫
-      (asIso (CatLib.TensorCategory.drinfeldMorphism X)).hom = (pivotalIso X).hom := by simp
+  rw [e, ← h X]
+  have c : ((pivotalIso X).hom ≫ (drinfeldIso X).inv) ≫
+      (drinfeldIso X).hom = (pivotalIso X).hom := by simp
   exact congrArg (Center.forget C).map c
 
 end Comparison

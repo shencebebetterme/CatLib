@@ -52,14 +52,14 @@ end Pivotal
 
 section Ribbon
 
-variable [RightRigidCategory C] [BraidedCategory C] [RibbonCategory C]
+variable [RightRigidCategory C] [BraidedCategory C] [RibbonStructure C]
 
 /-- The scalar by which the twist acts on an object with scalar endomorphisms, for example on a
 simple object over an algebraically closed field.
 
 -/
 noncomputable def twistScalar (X : C) [HasScalarEnd k X] : k :=
-  endScalar k (RibbonCategory.twist X).hom
+  endScalar k (ChosenRibbon.twist X).hom
 
 variable (C) [∀ s : SimpleClass C, HasScalarEnd k s.rep]
 
@@ -79,7 +79,7 @@ S-matrix is invertible.
 -/
 class IsModularCategory (k : Type w) [Field k] (C : Type u) [Category.{v} C] [Abelian C]
     [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
-    [RigidCategory C] [BraidedCategory C] [RibbonCategory C] : Prop
+    [RigidCategory C] [BraidedCategory C] [RibbonStructure C] : Prop
     extends IsFusionCategory k C where
   /-- The S-matrix is invertible. -/
   isUnit_sMatrix : ∀ [Finite (SimpleClass C)], IsUnit (sMatrix k C)

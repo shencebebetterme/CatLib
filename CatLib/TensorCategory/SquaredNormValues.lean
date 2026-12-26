@@ -61,7 +61,7 @@ theorem IsRibbon.endScalar_quantumTrace_mul_eq {θ : 𝟭 C ≅ 𝟭 C} (h : IsR
       endScalar k (ribbonDim θ X) ^ 2 := by
   -- the isomorphism `u_X ∘ θ_X`
   let ψ₀ : X ≅ ((Xᘁ : C)ᘁ : C) := ChosenPivotal.isoOfLeftDualPairing (twistedPairing θ X)
-  have hψ₀ : θ.hom.app X ≫ drinfeldMorphism X = ψ₀.hom := twist_comp_drinfeldMorphism θ X
+  have hψ₀ : θ.hom.app X ≫ (drinfeldIso X).hom = ψ₀.hom := twist_comp_drinfeldMorphism θ X
   -- its two quantum traces are the dimension of `X`
   have hplus : quantumTraceToDoubleDual ψ₀.hom = ribbonDim θ X := by
     rw [← hψ₀]

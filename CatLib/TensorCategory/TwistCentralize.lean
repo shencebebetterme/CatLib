@@ -38,7 +38,7 @@ theorem IsTwist.app_tensor_eq_iff_centralize {θ : 𝟭 C ≅ 𝟭 C} (hθ : IsT
     θ.hom.app (X ⊗ Y) = (θ.hom.app X ⊗ₘ θ.hom.app Y) ↔ Centralize X Y := by
   have hiso : IsIso (θ.hom.app X ⊗ₘ θ.hom.app Y) := inferInstance
   unfold Centralize
-  rw [hθ X Y, ← Category.assoc]
+  rw [hθ X Y, doubleBraiding, Iso.trans_hom]
   constructor
   · intro h
     rw [← cancel_mono (θ.hom.app X ⊗ₘ θ.hom.app Y), h, Category.id_comp]

@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.PivotalTwistBalanced
 public import CatLib.TensorCategory.RibbonOfSpherical
 public import CatLib.TensorCategory.TwistedPairing
 public import CatLib.TensorCategory.PivotalTwist
@@ -45,7 +46,7 @@ theorem pivotalIso_eq_isoOfLeftDualPairing (X : C) :
         pivotalIso pivotalIso_naturality) X) := by
   ext
   rw [← twist_comp_drinfeldMorphism]
-  simp [pivotalTwist]
+  exact (pivotalTwist_hom_app_comp_drinfeldMorphism C X).symm
 
 /-- The left trace for the left duality determined by the twist of a braided pivotal category
 is the left trace of the pivotal structure. -/

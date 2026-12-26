@@ -3,10 +3,12 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Ribbon.Balancing
+public import CatLib.TensorCategory.Ribbon
+public import CatLib.TensorCategory.PivotalOfDuals
 /-
 The automorphism of the identity functor of a natural isomorphism to the double dual.
 -/
-public import CatLib.TensorCategory.DrinfeldMorphism
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -47,11 +49,6 @@ Convention: duals are Mathlib's right duals (EGNO's left duals), and `C` is any 
 noncomputable def pivotalTwist (ψ : ∀ X : C, X ≅ ((Xᘁ : C)ᘁ : C))
     (hψ : ∀ {X Y : C} (f : X ⟶ Y),
       f ≫ (ψ Y).hom = (ψ X).hom ≫ rightAdjointMate (rightAdjointMate f)) : 𝟭 C ≅ 𝟭 C :=
-  NatIso.ofComponents
-    (fun X => ψ X ≪≫ (asIso (drinfeldMorphism X)).symm)
-    (fun {X Y} f => by
-      dsimp
-      rw [← Category.assoc, hψ f, Category.assoc,
-        rightAdjointMate_rightAdjointMate_comp_inv_drinfeldMorphism, Category.assoc])
+  (NatIso.ofComponents ψ (fun f => hψ f) : 𝟭 C ≅ doubleDual C) ≪≫ (FusionCenter.drinfeldNatIso C).symm
 
 end CatLib.TensorCategory

@@ -27,8 +27,8 @@ variable [BraidedCategory C] [BraidedCategory D] [BraidedCategory E]
 
 section Ribbon
 
-variable [RightRigidCategory C] [RibbonCategory C] [RightRigidCategory D] [RibbonCategory D]
-  [RightRigidCategory E] [RibbonCategory E]
+variable [RightRigidCategory C] [RibbonStructure C] [RightRigidCategory D] [RibbonStructure D]
+  [RightRigidCategory E] [RibbonStructure E]
 
 /-- The braided structure of a ribbon functor. -/
 @[instance_reducible]

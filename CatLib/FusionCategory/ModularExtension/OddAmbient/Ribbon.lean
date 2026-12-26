@@ -58,7 +58,7 @@ variable {A} (K : A.Coefficients)
 @[reassoc]
 theorem twistHom_naturality {X Y : A.carrier} (f : X ⟶ Y) :
     f ≫ K.twistHom Y = K.twistHom X ≫ f := by
-  simp [twistHom, RibbonCategory.twist_naturality_assoc, A.oddScale_naturality]
+  simp only [twistHom, ChosenRibbon.twist_naturality_assoc, A.oddScale_naturality, Category.assoc]
 
 /-- The twist of the extension is inverted by `twistInv`. -/
 @[reassoc]
@@ -120,15 +120,15 @@ theorem twistHom_prodObj {X Y : A.carrier} (hX : A.inExtension X) (hY : A.inExte
     K.twistHom (A.prodObj X Y) =
       K.braidHom X Y ≫ K.braidHom Y X ≫ A.prodHom (K.twistHom X) (K.twistHom Y) := by
   have hb : ((β_ X Y).hom ≫ (β_ Y X).hom ≫
-      ((RibbonCategory.twist X).hom ⊗ₘ (RibbonCategory.twist Y).hom)) ≫ A.prodProj X Y =
+      ((ChosenRibbon.twist X).hom ⊗ₘ (ChosenRibbon.twist Y).hom)) ≫ A.prodProj X Y =
         A.prodProj X Y ≫ (β_ X Y).hom ≫ (β_ Y X).hom ≫
-          ((RibbonCategory.twist X).hom ⊗ₘ (RibbonCategory.twist Y).hom) := by
+          ((ChosenRibbon.twist X).hom ⊗ₘ (ChosenRibbon.twist Y).hom) := by
     rw [A.prodProj_braiding_assoc, A.prodProj_braiding_assoc, A.prodProj_naturality]
     simp
   have hs : A.oddScale₂ (K.phase * K.phase) X Y ≫ (β_ X Y).hom ≫ (β_ Y X).hom ≫
-      ((RibbonCategory.twist X).hom ⊗ₘ (RibbonCategory.twist Y).hom) =
+      ((ChosenRibbon.twist X).hom ⊗ₘ (ChosenRibbon.twist Y).hom) =
       ((β_ X Y).hom ≫ (β_ Y X).hom ≫
-        ((RibbonCategory.twist X).hom ⊗ₘ (RibbonCategory.twist Y).hom)) ≫
+        ((ChosenRibbon.twist X).hom ⊗ₘ (ChosenRibbon.twist Y).hom)) ≫
           A.oddScale₂ (K.phase * K.phase) X Y := by
     rw [A.oddScale₂_braiding_assoc A.braided, A.oddScale₂_braiding_assoc A.braided,
         A.oddScale₂_naturality]
@@ -138,15 +138,15 @@ theorem twistHom_prodObj {X Y : A.carrier} (hX : A.inExtension X) (hY : A.inExte
         A.prodι X Y := by
     calc K.twistHom (A.prodObj X Y) ≫ A.prodι X Y
         = (A.prodι X Y ≫ A.prodProj X Y) ≫ ((β_ X Y).hom ≫ (β_ Y X).hom ≫
-            ((RibbonCategory.twist X).hom ⊗ₘ (RibbonCategory.twist Y).hom)) ≫
+            ((ChosenRibbon.twist X).hom ⊗ₘ (ChosenRibbon.twist Y).hom)) ≫
               A.oddScale (conj K.phase) (X ⊗ Y) := by
-          rw [← K.twistHom_naturality, A.prodι_proj, twistHom, RibbonCategory.twist_tensor]
+          rw [← K.twistHom_naturality, A.prodι_proj, twistHom, ChosenRibbon.twist_tensor]
       _ = A.prodι X Y ≫ ((β_ X Y).hom ≫ (β_ Y X).hom ≫
-            ((RibbonCategory.twist X).hom ⊗ₘ (RibbonCategory.twist Y).hom)) ≫
+            ((ChosenRibbon.twist X).hom ⊗ₘ (ChosenRibbon.twist Y).hom)) ≫
               A.prodProj X Y ≫ A.oddScale (conj K.phase) (X ⊗ Y) := by
           simp only [Category.assoc, ← reassoc_of% hb]
       _ = A.prodι X Y ≫ A.oddScale₂ (K.phase * K.phase) X Y ≫ (β_ X Y).hom ≫ (β_ Y X).hom ≫
-            ((RibbonCategory.twist X).hom ⊗ₘ (RibbonCategory.twist Y).hom) ≫
+            ((ChosenRibbon.twist X).hom ⊗ₘ (ChosenRibbon.twist Y).hom) ≫
               (A.oddScale (conj K.phase) X ⊗ₘ A.oddScale (conj K.phase) Y) := by
           rw [K.prodProj_oddScale hX hY]
           simp only [Category.assoc]
@@ -162,7 +162,7 @@ theorem twistHom_prodObj {X Y : A.carrier} (hX : A.inExtension X) (hY : A.inExte
 theorem twistHom_rightDual {X : A.carrier} (hX : A.inExtension X) :
     K.twistHom (Xᘁ : A.carrier) = (K.twistHom X)ᘁ := by
   rw [twistHom, twistHom, comp_rightAdjointMate, A.rightAdjointMate_oddScale _ hX,
-    ← RibbonCategory.twist_rightDual, RibbonCategory.twist_naturality]
+    ← ChosenRibbon.twist_rightDual, ChosenRibbon.twist_naturality]
 
 /-- The evaluation of the extension, with the scalar on the object instead of on its dual. -/
 theorem eval_eq {X : A.carrier} (hX : A.inExtension X) :
@@ -172,14 +172,14 @@ theorem eval_eq {X : A.carrier} (hX : A.inExtension X) :
 
 /-- The Drinfeld morphism of the extension is the ambient one scaled on the odd part. -/
 theorem drinfeld_eval {X : A.carrier} (hX : A.inExtension X) :
-    A.prodHom (A.oddScale K.phase X ≫ drinfeldMorphism X) (𝟙 (Xᘁ : A.carrier)) ≫
+    A.prodHom (A.oddScale K.phase X ≫ (drinfeldIso X).hom) (𝟙 (Xᘁ : A.carrier)) ≫
         K.eval (Xᘁ : A.carrier) =
       K.braidHom X (Xᘁ : A.carrier) ≫ K.eval X := by
   rw [K.eval_eq hX, K.braidHom_prodι_assoc, eval, A.prodHom_prodι_assoc]
   congr 1
   rw [tensorHom_id, ← comp_whiskerRight_assoc, Category.assoc, ← A.oddScale_naturality,
     A.oddScale_comp_assoc, comp_whiskerRight_assoc,
-    drinfeldMorphism_whiskerRight_comp_evaluation, BraidedCategory.braiding_naturality_left_assoc,
+    FusionCenter.drinfeldIso_evaluation, BraidedCategory.braiding_naturality_left_assoc,
     A.oddScale₂_braiding_assoc A.braided, ← A.oddScale_comp,
         MonoidalCategory.whiskerLeft_comp_assoc]
   congr 1
@@ -194,10 +194,10 @@ theorem drinfeld_eval {X : A.carrier} (hX : A.inExtension X) :
 /-- The dimension in the extension of an object coming from `B` is its ambient dimension; that of
 an odd object is multiplied by the inverse of the scalar of the associator. -/
 theorem coev_pivotal_eval (X : A.carrier) :
-    K.coev X ≫ A.prodHom ((RibbonCategory.twist X).hom ≫ drinfeldMorphism X)
+    K.coev X ≫ A.prodHom ((ChosenRibbon.twist X).hom ≫ (drinfeldIso X).hom)
         (𝟙 (Xᘁ : A.carrier)) ≫ K.eval (Xᘁ : A.carrier) =
       η_ X (Xᘁ : A.carrier) ≫ (A.oddScale K.assocScalar⁻¹ X ≫
-        (RibbonCategory.twist X).hom ≫ drinfeldMorphism X) ▷ (Xᘁ : A.carrier) ≫
+        (ChosenRibbon.twist X).hom ≫ (drinfeldIso X).hom) ▷ (Xᘁ : A.carrier) ≫
           ε_ (Xᘁ : A.carrier) ((Xᘁ : A.carrier)ᘁ : A.carrier) := by
   simp only [coev, eval, A.prodHom_prodι_assoc, Category.assoc, A.prodπ_ι_assoc, tensorHom_id]
   rw [A.coevaluation_prodProj_assoc, ← comp_whiskerRight_assoc, ← A.oddScale_naturality]

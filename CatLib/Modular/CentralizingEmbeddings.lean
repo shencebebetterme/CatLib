@@ -60,7 +60,7 @@ section Positive
 
 variable {k : Type w} [Field k] [IsAlgClosed k] [CharZero k] {C : Type u} [Category.{v} C]
   [Abelian C] [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
-  [RigidCategory C] [BraidedCategory C] [RibbonCategory C] [IsFusionCategory k C]
+  [RigidCategory C] [BraidedCategory C] [RibbonStructure C] [IsFusionCategory k C]
   [Finite (SimpleClass C)]
 
 /-- The products of the entries of a row of the S-matrix with those of the dual row do not sum to
@@ -112,7 +112,7 @@ theorem sum_qdim_sq_ne_zero {S : Finset (SimpleClass C)} (hS : S.Nonempty) :
     simp [hne] at h'
   simpa only [hd, sMatrix_unitClass_left, ← sq] using h
 
-omit [CharZero k] [RibbonCategory C] in
+omit [CharZero k] [RibbonStructure C] in
 /-- A function on the classes following the fusion rules is orthogonal to every other one which
 is the same at dual classes. -/
 theorem sum_mul_eq_zero_of_mul_eq_sum (χ g : SimpleClass C → k)
@@ -156,14 +156,14 @@ section Embeddings
 
 variable {k : Type w} [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C]
   [Abelian C] [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
-  [RigidCategory C] [BraidedCategory C] [RibbonCategory C] [IsFusionCategory k C]
+  [RigidCategory C] [BraidedCategory C] [RibbonStructure C] [IsFusionCategory k C]
   [Finite (SimpleClass C)] {M : Type u'} [Category.{v'} M] [Abelian M] [Linear k M]
   [MonoidalCategory M] [MonoidalPreadditive M] [MonoidalLinear k M] [RigidCategory M]
-  [BraidedCategory M] [RibbonCategory M] [IsFusionCategory k M] [Finite (SimpleClass M)]
+  [BraidedCategory M] [RibbonStructure M] [IsFusionCategory k M] [Finite (SimpleClass M)]
   (F G : C ⥤ M) [F.Monoidal] [F.Additive] [F.Linear k] [F.Full] [F.Faithful]
   [G.Monoidal] [G.Additive] [G.Linear k] [G.Full] [G.Faithful]
 
-omit [RibbonCategory C] [BraidedCategory C] in
+omit [RibbonStructure C] [BraidedCategory C] in
 /-- The fusion rules of the source for the entries of a row at the images. -/
 theorem sMatrix_mul_simpleImage (w : SimpleClass M) (Z Y : SimpleClass C) :
     sMatrix k M w (SimpleClass.mapOfFull k F Z) * sMatrix k M w (SimpleClass.mapOfFull k F Y) =
@@ -230,7 +230,7 @@ noncomputable abbrev productClasses : Finset (SimpleClass M) :=
   Finset.univ.filter fun z => ∃ X Y : SimpleClass C,
     LocallyFinite.multiplicity k ((SimpleClass.mapOfFull k F X).rep ⊗ (SimpleClass.mapOfFull k G Y).rep) z ≠ 0
 
-omit [BraidedCategory C] [RibbonCategory C] [RibbonCategory M] [F.Monoidal]
+omit [BraidedCategory C] [RibbonStructure C] [RibbonStructure M] [F.Monoidal]
   [G.Monoidal] [CharZero k] in
 include hcen in
 /-- A shared class centralizes the constituents of the products of the two images. -/
@@ -255,7 +255,7 @@ theorem centralizes_of_shared {e : SimpleClass C} (he : e ∈ sharedClasses (k :
   obtain ⟨r, -⟩ := HasSimpleBiproducts.exists_retract_of_mono i
   exact (hX.tensor_right hY).of_retract_right r
 
-omit [BraidedCategory C] [RibbonCategory C] [F.Monoidal] [G.Monoidal]
+omit [BraidedCategory C] [RibbonStructure C] [F.Monoidal] [G.Monoidal]
   [CharZero k] in
 include hcen in
 /-- At a constituent of a product of the images the row of a shared class is that of the
@@ -269,7 +269,7 @@ theorem sMatrix_shared_eq {e : SimpleClass C} (he : e ∈ sharedClasses (k := k)
   rw [sMatrix_comm, sMatrix, Matrix.of_apply, hopfLinkScalar_of_centralizes (k := k) h,
     qdim_dualClass, mul_comm]
 
-omit [BraidedCategory C] [RibbonCategory C] [BraidedCategory M] [RibbonCategory M]
+omit [BraidedCategory C] [RibbonStructure C] [BraidedCategory M] [RibbonStructure M]
   [Finite (SimpleClass M)] [CharZero k] in
 /-- Shared classes are closed under duality. -/
 theorem dualClass_mem_sharedClasses {e : SimpleClass C} (he : e ∈ sharedClasses (k := k) F G) :

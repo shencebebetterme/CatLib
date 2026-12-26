@@ -23,33 +23,14 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 /-- The inverse of the comparison of the two right duals `X` and `Xᘁᘁ` of `Xᘁ`, where `X` is
 made a right dual of `Xᘁ` by the braiding: the coevaluation of `X` followed by the inverse
 braiding, on the right of `Xᘁᘁ`, and the evaluation of `Xᘁ` on the first two factors. -/
-theorem isoOfLeftDualPairing_exactPairing_swap_inv (X : C) :
-    (ChosenPivotal.isoOfLeftDualPairing (exactPairing_swap X (Xᘁ : C))).inv =
+theorem drinfeldIso_inv (X : C) :
+    (drinfeldIso X).inv =
       (ρ_ ((Xᘁ : C)ᘁ : C)).inv ≫ ((Xᘁ : C)ᘁ : C) ◁ (η_ X (Xᘁ : C) ≫ (β_ (Xᘁ : C) X).inv) ≫
         (α_ ((Xᘁ : C)ᘁ : C) (Xᘁ : C) X).inv ≫ ε_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C) ▷ X ≫ (λ_ X).hom := by
   change (ρ_ ((Xᘁ : C)ᘁ : C)).inv ≫ ((Xᘁ : C)ᘁ : C) ◁ (η_ X (Xᘁ : C) ≫ (β_ (Xᘁ : C) X).inv) ≫
     ((Xᘁ : C)ᘁ : C) ◁ (𝟙 (Xᘁ : C) ▷ X) ≫ (α_ ((Xᘁ : C)ᘁ : C) (Xᘁ : C) X).inv ≫
     ε_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C) ▷ X ≫ (λ_ X).hom = _
   simp
-
-/-- The Drinfeld morphism followed by the composite `Xᘁᘁ ⟶ Xᘁᘁ ⊗ Xᘁ ⊗ X ⟶ X` of the
-coevaluation of `X`, the inverse braiding and the evaluation of `Xᘁ` is the identity of `X`. -/
-theorem drinfeldMorphism_hom_inv_id (X : C) :
-    drinfeldMorphism X ≫ (ρ_ ((Xᘁ : C)ᘁ : C)).inv ≫
-        ((Xᘁ : C)ᘁ : C) ◁ (η_ X (Xᘁ : C) ≫ (β_ (Xᘁ : C) X).inv) ≫
-          (α_ ((Xᘁ : C)ᘁ : C) (Xᘁ : C) X).inv ≫ ε_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C) ▷ X ≫ (λ_ X).hom =
-      𝟙 X := by
-  rw [← isoOfLeftDualPairing_exactPairing_swap_inv, drinfeldMorphism_eq_isoOfLeftDualPairing_hom,
-    Iso.hom_inv_id]
-
-/-- The composite `Xᘁᘁ ⟶ Xᘁᘁ ⊗ Xᘁ ⊗ X ⟶ X` of the coevaluation of `X`, the inverse braiding
-and the evaluation of `Xᘁ`, followed by the Drinfeld morphism, is the identity of `Xᘁᘁ`. -/
-theorem drinfeldMorphism_inv_hom_id (X : C) :
-    ((ρ_ ((Xᘁ : C)ᘁ : C)).inv ≫ ((Xᘁ : C)ᘁ : C) ◁ (η_ X (Xᘁ : C) ≫ (β_ (Xᘁ : C) X).inv) ≫
-        (α_ ((Xᘁ : C)ᘁ : C) (Xᘁ : C) X).inv ≫ ε_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C) ▷ X ≫ (λ_ X).hom) ≫
-      drinfeldMorphism X = 𝟙 ((Xᘁ : C)ᘁ : C) := by
-  rw [← isoOfLeftDualPairing_exactPairing_swap_inv, drinfeldMorphism_eq_isoOfLeftDualPairing_hom,
-    Iso.inv_hom_id]
 
 /-- Morphisms slide through the twisted evaluations as their right mates. -/
 theorem whiskerRight_comp_twistedPairing_evaluation (θ : 𝟭 C ≅ 𝟭 C) {X Y : C} (f : X ⟶ Y) :
@@ -86,19 +67,15 @@ theorem twistedPairing_tensor_evaluation {θ : 𝟭 C ≅ 𝟭 C} (hθ : IsTwist
 
 /-- The composite `u ∘ θ` of a twist and the Drinfeld morphism is natural. -/
 theorem twist_comp_drinfeldMorphism_naturality (θ : 𝟭 C ≅ 𝟭 C) {X Y : C} (f : X ⟶ Y) :
-    f ≫ θ.hom.app Y ≫ drinfeldMorphism Y =
-      (θ.hom.app X ≫ drinfeldMorphism X) ≫ rightAdjointMate (rightAdjointMate f) := by
-  rw [twist_comp_drinfeldMorphism, twist_comp_drinfeldMorphism]
-  exact ChosenPivotal.isoOfLeftDualPairing_naturality (twistedPairing θ)
-    (whiskerRight_comp_twistedPairing_evaluation θ) f
+    f ≫ θ.hom.app Y ≫ (drinfeldIso Y).hom =
+      (θ.hom.app X ≫ (drinfeldIso X).hom) ≫ rightAdjointMate (rightAdjointMate f) := by
+  exact (θ ≪≫ FusionCenter.drinfeldNatIso C).hom.naturality f
 
 /-- For a twist `θ`, the composite `u ∘ θ` with the Drinfeld morphism is compatible with the
 tensor product, through the canonical comparison of double duals. -/
 theorem twist_comp_drinfeldMorphism_tensor {θ : 𝟭 C ≅ 𝟭 C} (hθ : IsTwist θ) (X Y : C) :
-    (θ.hom.app (X ⊗ Y) ≫ drinfeldMorphism (X ⊗ Y)) ≫ (doubleDualTensor X Y).inv =
-      (θ.hom.app X ≫ drinfeldMorphism X) ⊗ₘ (θ.hom.app Y ≫ drinfeldMorphism Y) := by
-  rw [twist_comp_drinfeldMorphism, twist_comp_drinfeldMorphism, twist_comp_drinfeldMorphism]
-  exact ChosenPivotal.isoOfLeftDualPairing_tensor (twistedPairing θ)
-    (twistedPairing_tensor_evaluation hθ) X Y
+    (θ.hom.app (X ⊗ Y) ≫ (drinfeldIso (X ⊗ Y)).hom) ≫ (doubleDualTensor X Y).inv =
+      (θ.hom.app X ≫ (drinfeldIso X).hom) ⊗ₘ (θ.hom.app Y ≫ (drinfeldIso Y).hom) := by
+  exact (BraidingTwist.toPivotal ⟨θ, hθ⟩).tensor_inv X Y
 
 end CatLib.TensorCategory

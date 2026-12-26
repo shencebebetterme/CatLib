@@ -43,7 +43,8 @@ theorem twistedMonodromy_eq {θ : 𝟭 C ≅ 𝟭 C} (hθ : IsTwist θ) (A V : C
     (twistedMonodromy θ A V).asHom = Pivotal.monodromy A V ≫ A ◁ θ.hom.app V :=
       Pivotal.monodromy_naturality_right A (θ.hom.app V)
     _ = _ := by
-      rw [hθ A V, Category.assoc, Category.assoc, h2, Pivotal.monodromy, Category.assoc]
+      rw [hθ A V, Category.assoc, h2]
+      rfl
 
 variable [RightRigidCategory C]
 

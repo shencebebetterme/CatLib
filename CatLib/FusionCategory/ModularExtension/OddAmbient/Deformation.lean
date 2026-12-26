@@ -194,11 +194,11 @@ def braidInv (X Y : A.carrier) : A.prodObj Y X ⟶ A.prodObj X Y :=
 
 /-- The twist of the extension. -/
 def twistHom (X : A.carrier) : X ⟶ X :=
-  (RibbonCategory.twist X).hom ≫ A.oddScale (conj K.phase) X
+  (ChosenRibbon.twist X).hom ≫ A.oddScale (conj K.phase) X
 
 /-- The inverse of the twist of the extension. -/
 def twistInv (X : A.carrier) : X ⟶ X :=
-  A.oddScale K.phase X ≫ (RibbonCategory.twist X).inv
+  A.oddScale K.phase X ≫ (ChosenRibbon.twist X).inv
 
 /-- The coevaluation of the extension. -/
 def coev (_K : A.Coefficients) (X : A.carrier) :

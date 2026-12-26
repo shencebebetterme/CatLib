@@ -42,7 +42,7 @@ def BraidingTwist.pullback (r : BraidingTwist D) (F : C ⥤ D)
     F.map ((r.pullback F).θ.hom.app X) = r.θ.hom.app (F.obj X) := F.map_preimage _
 
 namespace RibbonStructure
-variable [RigidCategory C] [RigidCategory D]
+variable [RightRigidCategory C] [RightRigidCategory D]
     (r : RibbonStructure D) (F : C ⥤ D) [F.Full] [F.Faithful] [F.Braided]
 
 /-- The underlying balancing of the pulled back ribbon structure. -/

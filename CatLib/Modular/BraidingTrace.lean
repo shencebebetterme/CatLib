@@ -22,7 +22,7 @@ variable {k : Type w} [Field k] {C : Type u} [Category.{v} C]
 section Linear
 
 variable [Preadditive C] [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C]
-  [MonoidalLinear k C] [RightRigidCategory C] [BraidedCategory C] [RibbonCategory C]
+  [MonoidalLinear k C] [RightRigidCategory C] [BraidedCategory C] [RibbonStructure C]
   [HasScalarEnd k (𝟙_ C)]
 
 /-- The trace of the self-braiding is the twist times the dimension. -/

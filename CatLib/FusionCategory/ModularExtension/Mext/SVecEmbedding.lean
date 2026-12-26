@@ -3,6 +3,9 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Ribbon.Balancing
+public import CatLib.TensorCategory.Ribbon
+public import CatLib.TensorCategory.PivotalOfDuals
 /-
 The embedding of super vector spaces in a super-modular category, and its fermion.
 -/
@@ -13,7 +16,6 @@ public import CatLib.TensorCategory.Center.Fusion.Laws
 public import CatLib.FusionCategory.FSymbol.OfSimples
 public import CatLib.FusionCategory.ModularExtension.Sixteen.DiagonalBoson
 public import CatLib.TensorCategory.CentralizeSum
-public import CatLib.TensorCategory.DrinfeldMorphism
 public import CatLib.TensorCategory.GlobalDimSpherical
 public import CatLib.TensorCategory.ModularDeligneProduct
 public import CatLib.TensorCategory.SplittingFamily.Laws

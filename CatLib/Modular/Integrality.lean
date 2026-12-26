@@ -20,7 +20,7 @@ universe w v u
 
 variable {k : Type w} [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [Abelian C]
   [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C]
-  [BraidedCategory C] [RibbonCategory C] [IsFusionCategory k C] [Finite (SimpleClass C)]
+  [BraidedCategory C] [RibbonStructure C] [IsFusionCategory k C] [Finite (SimpleClass C)]
 
 /-- In characteristic zero the dimension of a pre-modular category is nonzero. -/
 theorem sphericalDim_ne_zero [CharZero k] : sphericalDim k C ≠ 0 := by

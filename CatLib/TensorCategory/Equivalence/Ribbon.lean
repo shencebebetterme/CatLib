@@ -76,10 +76,10 @@ theorem IsTwist.of_preservesTwist [F.Faithful] (h : PreservesTwist F θ θ')
   intro X Y
   apply F.map_injective
   have h1 := h.app_tensor F X Y
-  rw [hθ' (F.obj X) (F.obj Y), ← h X, ← h Y] at h1
+  rw [hθ'.app_tensor (F.obj X) (F.obj Y), ← h X, ← h Y] at h1
   have h2 : F.map (θ.hom.app (X ⊗ Y)) = δ F X Y ≫ (μ F X Y ≫ F.map (θ.hom.app (X ⊗ Y)) ≫
       δ F X Y) ≫ μ F X Y := by simp
-  rw [h2, ← h1, ← Category.assoc (β_ X Y).hom, F.map_comp, map_braiding_comp_braiding]
+  rw [h2, ← h1, doubleBraiding, Iso.trans_hom, F.map_comp, map_braiding_comp_braiding]
   simp
 
 /-- An essentially surjective braided monoidal functor that preserves the twists carries
@@ -90,7 +90,7 @@ theorem IsTwist.map_of_essSurj [F.EssSurj] (h : PreservesTwist F θ θ') (hθ : 
       (β_ (F.obj X) (F.obj Y)).hom ≫ (β_ (F.obj Y) (F.obj X)).hom ≫
         (θ'.hom.app (F.obj X) ⊗ₘ θ'.hom.app (F.obj Y)) := by
     intro X Y
-    rw [h.app_tensor F X Y, hθ X Y, ← Category.assoc (β_ X Y).hom, F.map_comp,
+    rw [h.app_tensor F X Y, hθ X Y, doubleBraiding, Iso.trans_hom, F.map_comp,
       map_braiding_comp_braiding, ← h X, ← h Y]
     simp only [Category.assoc, Functor.Monoidal.μ_δ_assoc]
     rw [← Functor.LaxMonoidal.μ_natural_assoc]
@@ -106,7 +106,7 @@ theorem IsTwist.map_of_essSurj [F.EssSurj] (h : PreservesTwist F θ θ') (hθ : 
   rw [← cancel_epi (eX.hom ⊗ₘ eY.hom), hn, key]
   simp only [Category.assoc]
   rw [tensorHom_comp_tensorHom, ← hX, ← hY, ← tensorHom_comp_tensorHom]
-  simp
+  simp [doubleBraiding]
 
 end Twist
 

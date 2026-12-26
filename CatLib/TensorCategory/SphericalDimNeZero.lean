@@ -45,8 +45,8 @@ right dimension. -/
 theorem ribbonDim_pivotalTwist (X : C) :
     ribbonDim (pivotalTwist C pivotalIso pivotalIso_naturality) X =
       ChosenPivotal.leftTrace (𝟙 X) := by
-  rw [ribbonDim, ribbonTrace, Category.id_comp, pivotalTwist_hom_app_comp_drinfeldMorphism,
-    quantumTrace_pivotalIso_hom]
+  rw [ribbonDim, ribbonTrace, Category.id_comp, pivotalTwist_hom_app_comp_drinfeldMorphism]
+  exact quantumTrace_pivotalIso_hom X
 
 end Twist
 

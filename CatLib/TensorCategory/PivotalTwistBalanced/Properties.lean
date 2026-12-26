@@ -25,8 +25,8 @@ namespace CatLib.TensorCategory
 theorem IsTwist.symm_reverseBraiding {C : Type u} [Category.{v} C] [MonoidalCategory C]
     [BraidedCategory C] {θ : 𝟭 C ≅ 𝟭 C} (h : IsTwist θ) :
     @IsTwist C _ _ (reverseBraiding C) θ.symm := fun X Y => by
-  change θ.inv.app (X ⊗ Y) = (β_ Y X).inv ≫ (β_ X Y).inv ≫ (θ.inv.app X ⊗ₘ θ.inv.app Y)
-  rw [← cancel_mono (θ.hom.app (X ⊗ Y)), Iso.inv_hom_id_app, h X Y]
+  change θ.inv.app (X ⊗ Y) = ((β_ Y X).inv ≫ (β_ X Y).inv) ≫ (θ.inv.app X ⊗ₘ θ.inv.app Y)
+  rw [Category.assoc, ← cancel_mono (θ.hom.app (X ⊗ Y)), Iso.inv_hom_id_app, h.app_tensor X Y]
   simp only [Category.assoc, Functor.id_obj]
   rw [BraidedCategory.braiding_naturality_assoc, BraidedCategory.braiding_naturality_assoc,
     tensorHom_comp_tensorHom, Iso.inv_hom_id_app, Iso.inv_hom_id_app]

@@ -27,7 +27,7 @@ structure with positive dimensions, and has super vector spaces as its Müger ce
 
 -/
 def IsSuperModular [MonoidalPreadditive B] [MonoidalLinear ℂ B] [RigidCategory B]
-    [RibbonCategory B] : Prop :=
+    [RibbonStructure B] : Prop :=
   IsFusionCategory ℂ B ∧ IsUnitary B ∧ HasPositiveDimensions B ∧ HasSuperVectorMuegerCentre B
 
 /-- A minimal modular extension of a braided category `B`: a modular category, with or without a
@@ -46,7 +46,7 @@ structure MinimalModularExtension where
   [monoidalLinear : MonoidalLinear ℂ carrier]
   [rigid : RigidCategory carrier]
   [braided : BraidedCategory carrier]
-  [ribbon : RibbonCategory carrier]
+  [ribbon : RibbonStructure carrier]
   [isModular : IsModularCategory ℂ carrier]
   /-- The embedding of `B`. -/
   incl : B ⥤ carrier

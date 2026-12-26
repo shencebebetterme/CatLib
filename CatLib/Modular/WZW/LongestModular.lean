@@ -43,6 +43,7 @@ variable {h hw} (hc : h.TensorClosed hw)
 
 local instance (priority := high) : Abelian hc.Supported := hc.ribbonFusion.abelian
 
+set_option maxRecDepth 4096 in
 /-- The double-braid traces are the WZW matrix after normalization by the vacuum. -/
 theorem normalizedS :
     t.normalizedS k (Weight.vacuum t k) (Weight.vacuum t k) •
@@ -52,6 +53,7 @@ theorem normalizedS :
     (Equiv.ofInjective _ (h.projectedAlcoveClasses hw).injective)
     (h.projectedAlcove hw) (h.projectedRepIso hw) _ _ (h.projectedAlcove_hopfLink hw)
 
+set_option maxRecDepth 4096 in
 /-- The quantum-group construction needs no separate assumption on the modular matrix. -/
 @[instance_reducible] def modular : ModularTensorCategory ℂ hc.Supported :=
   simpleSupport.modular ℂ (h.support hw) h.projected_semisimple hc.closed h.projectedRibbon

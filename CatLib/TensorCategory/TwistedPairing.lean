@@ -3,8 +3,10 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Ribbon.Balancing
+public import CatLib.TensorCategory.Ribbon
+public import CatLib.TensorCategory.PivotalOfDuals
 public import CatLib.TensorCategory.Pivotal.Ribbon
-public import CatLib.TensorCategory.DrinfeldMorphism
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -23,11 +25,12 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 the two right duals `X` and `Xᘁᘁ` of `Xᘁ`, where `X` is made a right dual of `Xᘁ` by the
 braiding and `t`. -/
 theorem comp_drinfeldMorphism_eq_rightDualIso_hom (X : C) (t : X ≅ X) :
-    t.hom ≫ drinfeldMorphism X =
+    t.hom ≫ (drinfeldIso X).hom =
       (rightDualIso (Pivotal.twistedSwap X (Xᘁ : C) t) HasRightDual.exact).hom := by
   have h : @ExactPairing.evaluation _ _ _ (Xᘁ : C) X (Pivotal.twistedSwap X (Xᘁ : C) t) =
       t.hom ▷ (Xᘁ : C) ≫ (β_ X (Xᘁ : C)).hom ≫ ε_ X (Xᘁ : C) := rfl
-  dsimp only [drinfeldMorphism, rightDualIso, rightAdjointMate]
+  rw [drinfeldIso_hom]
+  dsimp only [rightDualIso, rightAdjointMate]
   rw [h]
   simp only [comp_whiskerRight, Category.assoc, id_whiskerRight, whiskerLeft_id,
     Category.id_comp]
@@ -46,7 +49,7 @@ theorem comp_drinfeldMorphism_eq_rightDualIso_hom (X : C) (t : X ≅ X) :
 morphism is the comparison of the two right duals `X` and `Xᘁᘁ` of `Xᘁ`, where `X` is made a
 right dual of `Xᘁ` by the pairing twisted by `θ`. -/
 theorem twist_comp_drinfeldMorphism (θ : 𝟭 C ≅ 𝟭 C) (X : C) :
-    θ.hom.app X ≫ drinfeldMorphism X =
+    θ.hom.app X ≫ (drinfeldIso X).hom =
       (ChosenPivotal.isoOfLeftDualPairing (twistedPairing θ X)).hom :=
   comp_drinfeldMorphism_eq_rightDualIso_hom X (θ.app X)
 
@@ -118,44 +121,15 @@ with the Drinfeld morphism is compatible with the tensor product, through the ca
 comparison of double duals. -/
 theorem isTwist_of_comp_drinfeldMorphism_tensor (θ : 𝟭 C ≅ 𝟭 C)
     (hθ : ∀ X Y : C,
-      (θ.hom.app (X ⊗ Y) ≫ drinfeldMorphism (X ⊗ Y)) ≫ (doubleDualTensor X Y).inv =
-        (θ.hom.app X ≫ drinfeldMorphism X) ⊗ₘ (θ.hom.app Y ≫ drinfeldMorphism Y)) :
+      (θ.hom.app (X ⊗ Y) ≫ (drinfeldIso (X ⊗ Y)).hom) ≫ (doubleDualTensor X Y).inv =
+        (θ.hom.app X ≫ (drinfeldIso X).hom) ⊗ₘ (θ.hom.app Y ≫ (drinfeldIso Y).hom)) :
     IsTwist θ := by
-  intro X Y
-  let tXY : X ⊗ Y ≅ X ⊗ Y := (β_ X Y ≪≫ β_ Y X) ≪≫ (θ.app X ⊗ᵢ θ.app Y)
-  have htXY : tXY.hom = Pivotal.monodromy X Y ≫ (θ.hom.app X ⊗ₘ θ.hom.app Y) := by
-    simp [tXY, Pivotal.monodromy]
-  have ht : (X ⊗ Y) ◁ (rightDualTensorIso X Y).inv ≫
-        @ExactPairing.evaluation _ _ _ ((X ⊗ Y)ᘁ : C) (X ⊗ Y)
-          (Pivotal.twistedSwap (X ⊗ Y) ((X ⊗ Y)ᘁ : C) tXY) =
-      @ExactPairing.evaluation _ _ _ ((Yᘁ : C) ⊗ (Xᘁ : C)) (X ⊗ Y)
-        (@ExactPairing.tensor _ _ _ (Yᘁ : C) (Xᘁ : C) Y X (twistedPairing θ Y)
-          (twistedPairing θ X)) := by
-    have h : Pivotal.rightMate (X ⊗ Y) ((X ⊗ Y)ᘁ : C) (X ⊗ Y) ((Yᘁ : C) ⊗ (Xᘁ : C))
-          (𝟙 (X ⊗ Y)) =
-        @Pivotal.leftMate C _ _ (X ⊗ Y) ((X ⊗ Y)ᘁ : C) (X ⊗ Y) ((Yᘁ : C) ⊗ (Xᘁ : C))
-          (Pivotal.twistedSwap (X ⊗ Y) ((X ⊗ Y)ᘁ : C) tXY)
-          (@ExactPairing.tensor _ _ _ (Yᘁ : C) (Xᘁ : C) Y X (twistedPairing θ Y)
-            (twistedPairing θ X)) (𝟙 (X ⊗ Y)) :=
-      Pivotal.matesAgree_twistedSwap_tensor X (Xᘁ : C) Y (Yᘁ : C) ((X ⊗ Y)ᘁ : C) (θ.app X)
-        (θ.app Y) tXY htXY
-    have h' := @Pivotal.leftMate_evaluation C _ _ (X ⊗ Y) ((X ⊗ Y)ᘁ : C) (X ⊗ Y)
-      ((Yᘁ : C) ⊗ (Xᘁ : C)) (Pivotal.twistedSwap (X ⊗ Y) ((X ⊗ Y)ᘁ : C) tXY)
-      (@ExactPairing.tensor _ _ _ (Yᘁ : C) (Xᘁ : C) Y X (twistedPairing θ Y)
-        (twistedPairing θ X)) (𝟙 (X ⊗ Y))
-    rw [id_whiskerRight, Category.id_comp] at h'
-    rw [← h', ← h]
-    rfl
-  have key : tXY.hom ≫ drinfeldMorphism (X ⊗ Y) =
-      θ.hom.app (X ⊗ Y) ≫ drinfeldMorphism (X ⊗ Y) := by
-    rw [← cancel_mono ((doubleDualTensor X Y).inv), hθ X Y,
-      comp_drinfeldMorphism_eq_rightDualIso_hom (X ⊗ Y) tXY, twist_comp_drinfeldMorphism,
-      twist_comp_drinfeldMorphism]
-    exact ChosenPivotal.isoOfLeftDualPairing_tensor_of_evaluation
-      (Pivotal.twistedSwap (X ⊗ Y) ((X ⊗ Y)ᘁ : C) tXY) (twistedPairing θ X) (twistedPairing θ Y)
-      ht
-  rw [← (cancel_mono (drinfeldMorphism (X ⊗ Y))).1 key, htXY]
-  simp [Pivotal.monodromy]
+  let p := PivotalStructure.ofComponents (fun X => θ.app X ≪≫ drinfeldIso X)
+    (fun {X Y} f => (θ ≪≫ FusionCenter.drinfeldNatIso C).hom.naturality f) hθ
+  have e : (FusionCenter.pivotalBraidingTwist p).θ = θ := by
+    change (θ ≪≫ FusionCenter.drinfeldNatIso C) ≪≫ (FusionCenter.drinfeldNatIso C).symm = θ
+    simp
+  exact e ▸ (FusionCenter.pivotalBraidingTwist p).tensor
 
 end Twist
 

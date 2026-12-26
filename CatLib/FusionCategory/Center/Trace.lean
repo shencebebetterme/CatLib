@@ -23,26 +23,6 @@ open CatLib
 
 namespace CatLib.FusionCenter
 
-/-- The balancing identity already normalizes the twist on the tensor unit. -/
-theorem twist_tensorUnit {D : Type*} [Category* D] [MonoidalCategory D] [BraidedCategory D]
-    (t : BraidingTwist D) : t.θ.hom.app (𝟙_ D) = 𝟙 _ := by
-  let f := t.θ.hom.app (𝟙_ D)
-  let u := (λ_ (𝟙_ D)).hom
-  have : IsIso f := inferInstanceAs (IsIso (t.θ.hom.app _))
-  have : IsIso u := inferInstanceAs (IsIso (λ_ (𝟙_ D)).hom)
-  have db : (doubleBraiding (𝟙_ D) (𝟙_ D)).hom = 𝟙 _ := by
-    simp [doubleBraiding, unitors_inv_equal]
-  have h := t.θ.hom.naturality u
-  change u ≫ f = t.θ.hom.app (𝟙_ D ⊗ 𝟙_ D) ≫ u at h
-  rw [t.tensor, db, Category.id_comp, tensorHom_def, Category.assoc] at h
-  change u ≫ f = (f ▷ 𝟙_ D) ≫ ((𝟙_ D) ◁ f) ≫ (λ_ _).hom at h
-  rw [leftUnitor_naturality] at h
-  apply (whiskerRight_iff _ _).mp
-  rw [id_whiskerRight]
-  apply (cancel_mono u).mp
-  apply (cancel_mono f).mp
-  simpa [Category.assoc] using h.symm
-
 /-- Closing the identity ribbon of the tensor unit gives the identity scalar. -/
 theorem ribbonTrace_id_unit {C : Type*} [Category* C] [MonoidalCategory C]
     [BraidedCategory C] [RigidCategory C] (r : RibbonStructure C) : r.trace (𝟙 (𝟙_ C)) = 1 := by

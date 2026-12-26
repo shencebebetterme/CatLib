@@ -63,7 +63,7 @@ theorem leftTrace_twistedPairing_id (hθ : IsTwist θ) (X : C) :
       _ = ((β_ (Xᘁ : C) X).hom ≫ (β_ X (Xᘁ : C)).hom ≫
             (θ.hom.app (Xᘁ : C) ⊗ₘ θ.hom.app X)) ≫ ε_ X (Xᘁ : C) := by
         simp [MonoidalCategory.tensorHom_def]
-      _ = _ := by rw [← hθ (Xᘁ : C) X, hnat]
+      _ = _ := by rw [← hθ.app_tensor (Xᘁ : C) X, hnat]
   dsimp only [ribbonDim]
   rw [ribbonTrace_eq_of_exactPairing θ (Xᘁ : C) X (𝟙 (Xᘁ : C))]
   dsimp only [Pivotal.leftTrace]

@@ -4,10 +4,10 @@ Authors: Ce Shen
 Created: 2026-12-07 16:48:57 +08:00
 -/
 module
+public import CatLib.TensorCategory.Ribbon.Structure
 
 public import CatLib.TensorCategory.Module.ModuleBraided
 public import CatLib.TensorCategory.Pivotal.Basic
-public import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
 public import Mathlib.RingTheory.HopfAlgebra.Basic
 
 /-! # Ribbon traces and the modularity test (EGNO §§8.9–8.15) -/
@@ -22,33 +22,11 @@ namespace CatLib
 
 variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
 
-/-- The Drinfeld isomorphism for `X` compares two right duals of `Xᘁ`: the
-braided pairing with `X`, and the chosen pairing with `Xᘁᘁ`. Its forward map
-uses the book's crossing `c(X,X*)` before evaluation as in (8.30). -/
-def drinfeldIso (X : C) [HasRightDual X] [HasRightDual (Xᘁ : C)] : X ≅ ((Xᘁ : C)ᘁ : C) :=
-  rightDualIso (BraidedCategory.exactPairing_swap X (Xᘁ : C)) (inferInstance : ExactPairing (Xᘁ : C) ((Xᘁ : C)ᘁ : C))
-
-/-- Expanding the dual comparison inserts the coevaluation of `Xᘁ`, crosses
-`X` and its dual, then contracts them, leaving `Xᘁᘁ` (8.30). -/
-theorem drinfeldIso_hom (X : C) [HasRightDual X] [HasRightDual (Xᘁ : C)] :
-    (drinfeldIso X).hom = (ρ_ X).inv ≫ X ◁ η_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C) ≫ (α_ X (Xᘁ : C) ((Xᘁ : C)ᘁ : C)).inv ≫
-      (β_ X (Xᘁ : C)).hom ▷ ((Xᘁ : C)ᘁ : C) ≫ ε_ X (Xᘁ : C) ▷ ((Xᘁ : C)ᘁ : C) ≫ (λ_ ((Xᘁ : C)ᘁ : C)).hom := by
-  change (ρ_ X).inv ≫ X ◁ η_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C) ≫ X ◁ (𝟙 (Xᘁ : C) ▷ ((Xᘁ : C)ᘁ : C)) ≫ (α_ X (Xᘁ : C) ((Xᘁ : C)ᘁ : C)).inv ≫
-      ((β_ X (Xᘁ : C)).hom ≫ ε_ X (Xᘁ : C)) ▷ ((Xᘁ : C)ᘁ : C) ≫ (λ_ ((Xᘁ : C)ᘁ : C)).hom = _
-  simp
-
 /-- For a finite-dimensional Hopf algebra `H/k` the book asks whether iterating
 its antipode `2 * dim H` times always gives the identity (Remark 8.9.10). -/
 def AntipodeTwiceDimensionQuestion (k H : Type*) [Field k] [Ring H] [HopfAlgebra k H]
     [FiniteDimensional k H] : Prop :=
   (HopfAlgebra.antipode k : H → H)^[2 * Module.finrank k H] = id
-
-/-- A ribbon structure is a chosen balancing automorphism compatible with taking
-duals; the carrier refers to the existing rigid and braided structures on `C`. -/
-structure RibbonStructure (C : Type*) [Category* C] [MonoidalCategory C] [BraidedCategory C]
-    [RigidCategory C] extends BraidingTwist C where
-  /-- Taking the dual of each twist gives the twist on the dual object. -/
-  ribbon : toBraidingTwist.IsRibbon
 
 /-- In a rigid symmetric category `C` the identity twist obeys balancing because the two
 successive crossings cancel. Its dual is again the identity. -/
@@ -59,11 +37,6 @@ def symmetricRibbon (C : Type*) [Category* C] [MonoidalCategory C] [SymmetricCat
   ribbon X := by simp
 
 variable [RigidCategory C]
-
-/-- Given the ribbon structure `r`, close the endomorphism `f` using the
-pivotal map obtained by composing the twist and the Drinfeld isomorphism. -/
-def RibbonStructure.trace (r : RibbonStructure C) {X : C} (f : X ⟶ X) : End (𝟙_ C) :=
-  leftQuantumTrace (f ≫ r.θ.hom.app X ≫ (drinfeldIso X).hom)
 
 variable (k : Type*) [Field k] [Abelian C] [Linear k C] [MonoidalPreadditive C] [IsFusionCategory k C]
 

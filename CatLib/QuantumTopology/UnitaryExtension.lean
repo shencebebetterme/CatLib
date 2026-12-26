@@ -48,7 +48,7 @@ theorem SuperCenter.exists_unitaryMinimalExtension {C : Type u} [Category.{v} C]
   let := isUnitaryBraided C
   obtain ⟨r,hr⟩ := pseudoUnitary_iff_positiveRibbon.mp (Unitary.pseudoUnitary C)
   have h : CatLib.TensorCategory.IsSuperModular C r.θ := by
-    refine ⟨⟨AdmitsFusion.ofExisting ℂ C, isRibbon r⟩, ?_,
+    refine ⟨⟨AdmitsFusion.ofExisting ℂ C, r.isRibbonTwist⟩, ?_,
       ((slightlyDegenerate_iff (C := C)).mpr ⟨s⟩).trans CatLib.TensorCategory.VecG.isBraidedEquivalent_sVec⟩
     intro X hX
     obtain ⟨t,pos,e⟩ := ((positive_iff r).mpr hr).2 (CatLib.SimpleClass.of X)
@@ -61,8 +61,8 @@ theorem SuperCenter.exists_unitaryMinimalExtension {C : Type u} [Category.{v} C]
     have z := r.trace_conjugate j (𝟙 _)
     rw [Category.id_comp, Iso.inv_hom_id] at z
     exact congrArg (TensorCategory.unitEndEquiv C ℂ).symm z
-  let := CatLib.TensorCategory.toOtherRibbonCategory r.θ (isRibbon r)
-  have hb := h.toOtherSuperModular
+  let := r
+  have hb := h.toUnitarySuperModular
   have := hb.1
   obtain ⟨A⟩ := hb.nonempty_oddAmbient
   obtain ⟨K⟩ := A.nonempty_coefficients

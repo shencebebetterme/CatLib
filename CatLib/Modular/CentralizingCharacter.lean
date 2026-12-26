@@ -32,10 +32,10 @@ universe w v v' u u'
 
 variable {k : Type w} [Field k] [IsAlgClosed k] [CharZero k] {C : Type u} [Category.{v} C]
   [Abelian C] [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
-  [RigidCategory C] [BraidedCategory C] [RibbonCategory C] [IsFusionCategory k C]
+  [RigidCategory C] [BraidedCategory C] [RibbonStructure C] [IsFusionCategory k C]
   [Finite (SimpleClass C)] {M : Type u'} [Category.{v'} M] [Abelian M] [Linear k M]
   [MonoidalCategory M] [MonoidalPreadditive M] [MonoidalLinear k M] [RigidCategory M]
-  [BraidedCategory M] [RibbonCategory M] [IsFusionCategory k M] [Finite (SimpleClass M)]
+  [BraidedCategory M] [RibbonStructure M] [IsFusionCategory k M] [Finite (SimpleClass M)]
   (F G : C ⥤ M) [F.Monoidal] [F.Additive] [F.Linear k] [F.Full] [F.Faithful]
   [G.Monoidal] [G.Additive] [G.Linear k] [G.Full] [G.Faithful]
 
@@ -56,7 +56,7 @@ variable {χ : SimpleClass C → k}
 include hχ hdual
 
 omit [G.Monoidal] [G.Additive] [G.Linear k] [G.Full] [G.Faithful] [CharZero k]
-  [RibbonCategory C] in
+  [RibbonStructure C] in
 open scoped Classical in
 /-- A character fixed by duality pairs with a row to zero unless the row restricts to it. -/
 theorem sum_mul_sMatrix_simpleImage (y : SimpleClass M) :
@@ -78,7 +78,7 @@ theorem sum_mul_sMatrix_simpleImage (y : SimpleClass M) :
     · rw [div_mul_div_comm, sMatrix_mul_simpleImage F, mul_div_mul_left _ _ hy, Finset.sum_div]
       exact Finset.sum_congr (by ext; simp) fun W _ => by rw [mul_div_assoc]
 
-omit [CharZero k] [RibbonCategory C] in
+omit [CharZero k] [RibbonStructure C] in
 open scoped Classical in
 /-- The pairing of a row with the weights of the classes. -/
 theorem sum_characterWeight_mul_sMatrix (y : SimpleClass M) :
@@ -122,7 +122,7 @@ variable (hqF : ∀ X : C, qdim k (F.obj X) = qdim k X)
   (hfree : ∀ X, LocallyFinite.multiplicity k ((SimpleClass.dual k X).rep ⊗ X.rep) e = 0)
   (hinv : IsTensorInvertible (SimpleClass.mapOfFull k F e).rep)
 
-omit hχ [CharZero k] [BraidedCategory C] [RibbonCategory C] [Finite (SimpleClass C)] in
+omit hχ [CharZero k] [BraidedCategory C] [RibbonStructure C] [Finite (SimpleClass C)] in
 include hS in
 /-- The rows restricting to a self-dual character are closed under duality. -/
 theorem RestrictsTo.dualClass {y : SimpleClass M} (h : RestrictsTo F χ y) :
@@ -130,8 +130,8 @@ theorem RestrictsTo.dualClass {y : SimpleClass M} (h : RestrictsTo F χ y) :
   rw [sMatrix_dualClass_left hS, ← SimpleClass.mapOfFull_dual, h, hdual, qdim_dualClass]
 
 include he hne hshare in
-omit hχ hdual [CharZero k] [BraidedCategory C] [RibbonCategory C] [BraidedCategory M]
-  [RibbonCategory M] [Finite (SimpleClass M)] in
+omit hχ hdual [CharZero k] [BraidedCategory C] [RibbonStructure C] [BraidedCategory M]
+  [RibbonStructure M] [Finite (SimpleClass M)] in
 /-- The shared classes are the unit and `e`. -/
 theorem sharedClasses_eq_pair [DecidableEq (SimpleClass C)] :
     sharedClasses (k := k) F G = {SimpleClass.unit C k, e} := by
@@ -141,7 +141,7 @@ theorem sharedClasses_eq_pair [DecidableEq (SimpleClass C)] :
   rintro (rfl | rfl) <;> simp [sharedClasses, he, SimpleClass.mapOfFull_unit]
 
 include hFG he hne hshare hfree in
-omit hχ hdual [CharZero k] [RibbonCategory C] [RibbonCategory M] in
+omit hχ hdual [CharZero k] [RibbonStructure C] [RibbonStructure M] in
 /-- The product of the images of two classes is simple. -/
 theorem sum_multiplicity_sq_simpleImage (X Y : SimpleClass C) :
     ∑ z, LocallyFinite.multiplicity k ((SimpleClass.mapOfFull k F X).rep ⊗ (SimpleClass.mapOfFull k G Y).rep) z ^ 2 = 1 := by
@@ -191,7 +191,7 @@ theorem sum_multiplicity_sq_simpleImage (X Y : SimpleClass C) :
     · exact hc' (hfree Y)
 
 include hdual hFG he hne hshare hχ1 hχe in
-omit hχ [CharZero k] [RibbonCategory C] [BraidedCategory M] [RibbonCategory M]
+omit hχ [CharZero k] [RibbonStructure C] [BraidedCategory M] [RibbonStructure M]
   [Finite (SimpleClass M)] in
 /-- The weight of the unit is two. -/
 theorem characterWeight_unitClass : characterWeight F G χ (SimpleClass.unit M k) = 2 := by
@@ -222,7 +222,7 @@ theorem characterWeight_unitClass : characterWeight F G χ (SimpleClass.unit M k
       simp only [hX', if_false, Finset.sum_const_zero, if_neg hX]
 
 include hFG he hne hshare hfree in
-omit hχ hdual [CharZero k] [RibbonCategory C] in
+omit hχ hdual [CharZero k] [RibbonStructure C] in
 /-- On a product of the images the rows restricting to `χ` on both are multiples of one vector. -/
 theorem exists_sMatrix_eq_qdim_mul {z : SimpleClass M} (hz : z ∈ productClasses (k := k) F G) :
     ∃ c : k, ∀ y, RestrictsTo F χ y ∧ RestrictsTo G χ y →

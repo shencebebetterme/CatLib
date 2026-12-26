@@ -19,7 +19,7 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [Linear ℂ C] [MonoidalCategory C]
   [MonoidalPreadditive C] [MonoidalLinear ℂ C] [RigidCategory C] [BraidedCategory C]
-  [RibbonCategory C] [IsFusionCategory ℂ C] {f : C}
+  [RibbonStructure C] [IsFusionCategory ℂ C] {f : C}
 
 namespace IsFermion
 

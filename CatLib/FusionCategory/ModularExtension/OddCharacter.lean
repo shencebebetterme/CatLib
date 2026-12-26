@@ -60,7 +60,7 @@ universe v u
 
 variable {B : Type u} [Category.{v} B] [Abelian B] [Linear ℂ B] [MonoidalCategory B]
   [MonoidalPreadditive B] [MonoidalLinear ℂ B] [RigidCategory B] [BraidedCategory B]
-  [RibbonCategory B] [IsFusionCategory ℂ B] {f : B}
+  [RibbonStructure B] [IsFusionCategory ℂ B] {f : B}
   (hpos : HasPositiveDimensions B) (hf : IsFermion f) (hc : muegerCentre B f)
 
 include hpos hf hc
@@ -120,8 +120,8 @@ theorem exists_odd_selfDual_center
   classical
   have : Finite (SimpleClass B) := FiniteAbelianCategory.finite_simples (k := ℂ)
   have := hf.simple
-  let P : PivotalStructure B := RibbonCategory.pivotalCategory
-  have : TraceSpherical B := RibbonCategory.isSpherical
+  let P : PivotalStructure B := ChosenRibbon.pivotalCategory
+  have : TraceSpherical B := ChosenRibbon.isSpherical
   have hdim : globalDim ℂ B ≠ 0 := globalDim_ne_zero_of_charZero ℂ
   have hZ := Center.isFusionCategory_of_globalDim_ne_zero (k := ℂ) (C := B) hdim
   have := FiniteAbelianCategory.finite_simples (C := Center B) ℂ
@@ -129,8 +129,8 @@ theorem exists_odd_selfDual_center
   have := IsMultifusionCategory.schur ℂ (C := Center B)
   have h := isNondegenerateSpherical_of_isFusionCategory ℂ (C := B)
   let R := Center.ribbonCategory h
-  let PZ : PivotalStructure (Center B) := RibbonCategory.pivotalCategory
-  have : TraceSpherical (Center B) := RibbonCategory.isSpherical
+  let PZ : PivotalStructure (Center B) := ChosenRibbon.pivotalCategory
+  have : TraceSpherical (Center B) := ChosenRibbon.isSpherical
   have hP : PZ = _ := Center.ribbonCategory_pivotalCategory h
   have hne : globalDim ℂ (Center B) ≠ 0 := by
     rw [Center.globalDim_eq_sq]; exact pow_ne_zero 2 hdim

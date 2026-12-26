@@ -54,7 +54,7 @@ theorem UnitaryStructure.exists_isUnitaryBraidedFusion {C : Type u} [Category.{v
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [Linear ℂ C] [MonoidalCategory C]
   [MonoidalPreadditive C] [MonoidalLinear ℂ C] [RigidCategory C] [BraidedCategory C]
-  [CatLib.FusionCategory.RibbonCategory C] [CatLib.FusionCategory.IsModularCategory ℂ C]
+  [RibbonStructure C] [CatLib.FusionCategory.IsModularCategory ℂ C]
 
 /-- A modular category with a unitary structure is a unitary modular category, with the dagger of
 that structure multiplied by signs: its Müger centre is trivial because its S-matrix is

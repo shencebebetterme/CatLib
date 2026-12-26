@@ -33,7 +33,7 @@ theorem IsTwist.whiskerRight_app_comp_monodromy_comp_evaluation (h : IsTwist θ)
     simpa using this.symm
   rw [h X' X] at hnat
   exact Pivotal.whiskerRight_comp_monodromy_comp_evaluation X X' (θ.app X) (θ.hom.app X')
-    (by simpa [Pivotal.monodromy] using hnat)
+    (by simpa [Pivotal.monodromy, doubleBraiding] using hnat)
 
 /-- For a twist `θ`, the trace of an endomorphism `g` of a right dual `X'` of `X` is the loop
 through `X' ⊗ X` closed by the coevaluation of the twisted pairing `(X', X)` and the given

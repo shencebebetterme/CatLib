@@ -5,7 +5,7 @@ Created: 2026-12-12 02:22:50 +08:00
 -/
 module
 
-public import CatLib.TensorCategory.Ribbon.Basic
+public import CatLib.TensorCategory.Ribbon.Structure
 
 /-! # The tensor product of two pairings in a braided category
 

@@ -57,7 +57,8 @@ theorem IsTwist.whiskerRight_app_comp_monodromy {θ : 𝟭 C ≅ 𝟭 C} (hθ : 
     _ = Pivotal.monodromy L A ≫ θ.hom.app L ▷ A :=
       Pivotal.monodromy_naturality_left (θ.hom.app L) A
     _ = _ := by
-      rw [hθ L A, Category.assoc, Category.assoc, h2, Pivotal.monodromy, Category.assoc]
+      rw [hθ L A, Category.assoc, h2]
+      rfl
 
 variable [RightRigidCategory C] {θ : 𝟭 C ≅ 𝟭 C}
 

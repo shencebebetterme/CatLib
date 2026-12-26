@@ -27,20 +27,10 @@ open CategoryTheory Limits MonoidalCategory FusionCenter
 open scoped Classical
 
 section Ribbon
-variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C] [RigidCategory C]
-
-def ribbon (θ : 𝟭 C ≅ 𝟭 C) (h : CatLib.TensorCategory.IsRibbon θ) : RibbonStructure C where
-  θ := θ
-  tensor X Y := (h.1 X Y).trans (Category.assoc _ _ _).symm
-  ribbon := h.2
-
-theorem isRibbon (r : RibbonStructure C) : CatLib.TensorCategory.IsRibbon r.θ :=
-  ⟨fun X Y => (r.tensor X Y).trans (Category.assoc _ _ _), r.ribbon⟩
+variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C] [RightRigidCategory C]
 
 theorem trace (r : RibbonStructure C) {X : C} (f : X ⟶ X) :
-    CatLib.TensorCategory.ribbonTrace r.θ f = (r.trace f).asHom := by
-  rw [RibbonStructure.trace, drinfeldIso_hom]
-  rfl
+    CatLib.TensorCategory.ribbonTrace r.θ f = (r.trace f).asHom := rfl
 end Ribbon
 
 section Data
@@ -77,12 +67,12 @@ theorem modular_iff :
     rw [← matrixS]
     exact ((Matrix.isUnit_iff_isUnit_det _).mp h).ne_zero
   · intro h
-    refine ⟨⟨AdmitsFusion.ofExisting k C, isRibbon r⟩, inferInstance, ?_⟩
+    refine ⟨⟨AdmitsFusion.ofExisting k C, r.isRibbonTwist⟩, inferInstance, ?_⟩
     rw [matrixS, Matrix.isUnit_iff_isUnit_det]
     exact isUnit_iff_ne_zero.mpr h
 
 theorem premodular : CatLib.TensorCategory.IsPremodular k r.θ :=
-  ⟨AdmitsFusion.ofExisting k C, isRibbon r⟩
+  ⟨AdmitsFusion.ofExisting k C, r.isRibbonTwist⟩
 
 theorem premodularDim [Fintype (SimpleClass C)] :
     CatLib.TensorCategory.premodularDim k r.θ = ∑ i : SimpleClass C, ribbonSimpleDimensionOver k r i ^ 2 := by

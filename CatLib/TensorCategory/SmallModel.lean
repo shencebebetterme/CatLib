@@ -27,12 +27,12 @@ universe u v v₁ u₁
 
 variable {D : Type u₁} [Category.{v₁} D] [Abelian D] [Linear ℂ D] [MonoidalCategory D]
   [MonoidalPreadditive D] [MonoidalLinear ℂ D] [RigidCategory D] [BraidedCategory D]
-  [RibbonCategory D] [IsFusionCategory ℂ D]
+  [RibbonStructure D] [IsFusionCategory ℂ D]
 
 attribute [local instance] Mat_.linear
 
 omit [Linear ℂ D] [MonoidalCategory D] [MonoidalPreadditive D] [MonoidalLinear ℂ D]
-  [RigidCategory D] [BraidedCategory D] [RibbonCategory D] [IsFusionCategory ℂ D] in
+  [RigidCategory D] [BraidedCategory D] [RibbonStructure D] [IsFusionCategory ℂ D] in
 /-- Formal direct sums in a category with finite biproducts are the category itself. -/
 theorem Mat_.embedding_isEquivalence : (Mat_.embedding D).IsEquivalence := by
   have := Abelian.hasFiniteBiproducts (C := D)
@@ -50,7 +50,7 @@ theorem exists_smallModel_of_equivalence {m n : ℕ} {s : Fin m → D} {i₀ : F
     [e.inverse.Additive] [e.inverse.Linear ℂ] :
     ∃ (P : Type u) (_ : Category.{v} P) (_ : Abelian P) (_ : Linear ℂ P) (_ : MonoidalCategory P)
       (_ : MonoidalPreadditive P) (_ : MonoidalLinear ℂ P) (_ : RigidCategory P)
-      (_ : IsFusionCategory ℂ P) (_ : BraidedCategory P) (_ : RibbonCategory P)
+      (_ : IsFusionCategory ℂ P) (_ : BraidedCategory P) (_ : RibbonStructure P)
       (E : D ⥤ P) (_ : E.Braided) (_ : E.Additive) (_ : E.Linear ℂ),
       E.IsEquivalence ∧ (IsModularCategory ℂ D → IsModularCategory ℂ P) ∧
         (HasPositiveDimensions D → HasPositiveDimensions P) ∧
@@ -80,7 +80,7 @@ theorem exists_smallModel_of_equivalence {m n : ℕ} {s : Fin m → D} {i₀ : F
     (Monoidal.equivalenceTransported e).symm ‹G.Linear ℂ›
   let _ : RigidCategory P :=
     rigidCategoryOfEquivalence (Monoidal.equivalenceTransported e).symm.toAdjunction
-  let _ : RibbonCategory P := RibbonCategory.pullback G
+  let _ : RibbonStructure P := RibbonStructure.pullback inferInstance G
   have : G.asEquivalence.functor.Additive := ‹G.Additive›
   have : G.asEquivalence.functor.Linear ℂ := ‹G.Linear ℂ›
   let : G.asEquivalence.functor.Monoidal := (inferInstance : G.Monoidal)
@@ -108,11 +108,11 @@ theorem exists_smallModel_of_equivalence {m n : ℕ} {s : Fin m → D} {i₀ : F
     obtain ⟨r, hr, he⟩ := hD (G.obj X) inferInstance
     refine ⟨r, hr, G.map_injective ?_⟩
     rw [← cancel_epi (ε G), ← cancel_mono (η G), Category.assoc,
-      (RibbonCategory.isRibbonFunctor_pullback G).map_catDim X, he]
+      (ChosenRibbon.isRibbonFunctor_pullback G).map_catDim X, he]
     erw [G.map_smul, G.map_id, Linear.comp_smul, Linear.smul_comp, Category.comp_id,
       Functor.Monoidal.ε_η]
 
-omit [BraidedCategory D] [RibbonCategory D] in
+omit [BraidedCategory D] [RibbonStructure D] in
 /-- A fusion category is linearly equivalent to a small model of graded spaces. -/
 theorem exists_smallModel_functor :
     ∃ (n : ℕ) (T : @Functor (GradedVect.SmallModel.{u} ℂ (Fin n))

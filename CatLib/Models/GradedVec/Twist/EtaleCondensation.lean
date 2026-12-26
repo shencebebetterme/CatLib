@@ -89,7 +89,7 @@ theorem separable : IsSeparableAlgebraObject (A) := by
   apply FrobeniusPairing.separable_of_drinfeldTrace 𝕜 (P.algebra h n)
   intro eq
   have z : (centerRibbon h).trace (𝟙 (Z)) = 0 := by
-    rw [RibbonStructure.trace,P.twist_eq_id,Category.id_comp,Category.id_comp]
+    rw [RibbonStructure.trace,TensorCategory.ribbonTrace,P.twist_eq_id,Category.id_comp,Category.id_comp]
     exact End.ext eq
   have dim := P.ribbonDimension h n
   change (TensorCategory.unitEndEquiv (k := 𝕜) (C := 𝒵)).symm

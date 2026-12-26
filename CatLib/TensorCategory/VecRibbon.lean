@@ -33,7 +33,7 @@ twist. -/
 theorem isTwist_refl_of_symmetric : IsTwist (Iso.refl (𝟭 C)) := by
   intro X Y
   simp only [Iso.refl_hom, NatTrans.id_app, Functor.id_obj]
-  rw [MonoidalCategory.id_tensorHom_id, Category.comp_id, SymmetricCategory.symmetry]
+  rw [MonoidalCategory.id_tensorHom_id, Category.comp_id, doubleBraiding, Iso.trans_hom, SymmetricCategory.symmetry]
 
 variable [RightRigidCategory C]
 

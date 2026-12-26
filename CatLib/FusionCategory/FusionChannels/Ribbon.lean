@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.FusionChannels.Braiding
 public import CatLib.FusionCategory.FusionChannels.Duality
-public import CatLib.TensorCategory.Ribbon.RibbonTrace
+public import CatLib.TensorCategory.Ribbon.Pairing
 
 /-! # Ribbon twists on self-dual fusion rules
 
@@ -80,20 +80,6 @@ theorem scaleDegrees_pairing (t : I → k)
   simp [equal a b hab]
 
 end CatLib.FusionChannels
-
-namespace CatLib
-
-variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C] [RigidCategory C]
-
-/-- A balancing is ribbon if its two components can slide across every evaluation. -/
-theorem BraidingTwist.isRibbon_of_evaluation (t : BraidingTwist C)
-    (h : ∀ X : C, (Xᘁ : C) ◁ t.θ.hom.app X ≫ ε_ X (Xᘁ) =
-      t.θ.hom.app (Xᘁ : C) ▷ X ≫ ε_ X (Xᘁ)) : t.IsRibbon := by
-  intro X
-  have eq := congrArg (tensorRightHomEquiv (Xᘁ : C) X (Xᘁ : C) (𝟙_ C)) (h X)
-  simpa using eq
-
-end CatLib
 
 /-! ## The ribbon structure and dimensions of simple lines -/
 

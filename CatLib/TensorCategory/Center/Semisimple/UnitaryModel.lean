@@ -80,10 +80,10 @@ the inherited ribbon structure. -/
 theorem hasPositiveDimensions [IsFusionCategory ℂ (Center C)]
     (hpos : HasPositiveDimensions C) (h : IsNondegenerateSpherical C) :
     letI := ribbonCategory h
-    letI : PivotalStructure (Center C) := RibbonCategory.pivotalCategory
+    letI : PivotalStructure (Center C) := ChosenRibbon.pivotalCategory
     HasPositiveDimensions (Center C) := by
   let R := ribbonCategory h
-  let PZ : PivotalStructure (Center C) := RibbonCategory.pivotalCategory
+  let PZ : PivotalStructure (Center C) := ChosenRibbon.pivotalCategory
   have hq : ∀ Z : Center C, qdim ℂ Z = qdim ℂ Z.1 := fun Z => by
     refine Eq.trans ?_ (qdim_center (k := ℂ) Z)
     rw [show PZ = _ from ribbonCategory_pivotalCategory h]
@@ -112,7 +112,7 @@ equivalent to a unitary modular category with positive dimensions. -/
 theorem exists_unitaryModel (hU : U.IsPositiveDefinite) (hpos : HasPositiveDimensions C) :
     ∃ (P : Type u) (_ : Category.{v} P) (_ : Abelian P) (_ : Linear ℂ P) (_ : MonoidalCategory P)
       (_ : MonoidalPreadditive P) (_ : MonoidalLinear ℂ P) (_ : RigidCategory P)
-      (_ : BraidedCategory P) (_ : RibbonCategory P)
+      (_ : BraidedCategory P) (_ : RibbonStructure P)
       (E : Center C ⥤ P) (_ : E.Braided) (_ : E.Additive) (_ : E.Linear ℂ),
       E.IsEquivalence ∧ IsModularCategory ℂ P ∧ HasPositiveDimensions P ∧ IsUnitary P := by
   let := U.toDaggerCategory
@@ -124,8 +124,8 @@ theorem exists_unitaryModel (hU : U.IsPositiveDefinite) (hpos : HasPositiveDimen
   have := FiniteAbelianCategory.finite_simples (C := Center C) ℂ
   have h := isNondegenerateSpherical_of_isFusionCategory ℂ (C := C)
   let R := ribbonCategory h
-  let PZ : PivotalStructure (Center C) := RibbonCategory.pivotalCategory
-  have : TraceSpherical (Center C) := RibbonCategory.isSpherical
+  let PZ : PivotalStructure (Center C) := ChosenRibbon.pivotalCategory
+  have : TraceSpherical (Center C) := ChosenRibbon.isSpherical
   have hne : globalDim ℂ (Center C) ≠ 0 := by
     rw [globalDim_eq_sq]; exact pow_ne_zero 2 hdim
   have hM : IsModularCategory ℂ (Center C) :=

@@ -40,7 +40,7 @@ structure OddAmbient where
   [monoidalLinear : MonoidalLinear ℂ carrier]
   [rigid : RigidCategory carrier]
   [braided : BraidedCategory carrier]
-  [ribbon : RibbonCategory carrier]
+  [ribbon : RibbonStructure carrier]
   [isModular : IsModularCategory ℂ carrier]
   /-- The dagger. -/
   unitary : UnitaryStructure carrier
@@ -96,7 +96,7 @@ noncomputable instance : RigidCategory A.carrier :=
 noncomputable instance : BraidedCategory A.carrier :=
   A.braided
 
-noncomputable instance : RibbonCategory A.carrier :=
+noncomputable instance : RibbonStructure A.carrier :=
   A.ribbon
 
 instance : IsModularCategory ℂ A.carrier :=

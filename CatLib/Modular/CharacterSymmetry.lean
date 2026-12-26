@@ -52,18 +52,18 @@ namespace CatLib.FusionCategory
 
 variable {k : Type w} [Field k] [IsAlgClosed k] [CharZero k] {C : Type u} [Category.{v} C]
   [Abelian C] [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
-  [RigidCategory C] [BraidedCategory C] [RibbonCategory C] [IsFusionCategory k C]
+  [RigidCategory C] [BraidedCategory C] [RibbonStructure C] [IsFusionCategory k C]
   [Finite (SimpleClass C)]
 
 
-omit [CharZero k] [IsAlgClosed k] [BraidedCategory C] [RibbonCategory C]
+omit [CharZero k] [IsAlgClosed k] [BraidedCategory C] [RibbonStructure C]
   [Finite (SimpleClass C)] in
 /-- The class of the unit is the one of the Grothendieck ring. -/
 theorem basis_unitClass_eq_one : CatLib.GrothendieckRing.compositionBasis (C := C) k (SimpleClass.unit C k) = 1 := by
   rw [GrothendieckRing.compositionBasis_apply,
     GrothendieckRing.of_iso (nonempty_unitClass_iso (k := k)).some, GrothendieckRing.of_unit]
 
-omit [CharZero k] [IsAlgClosed k] [BraidedCategory C] [RibbonCategory C] in
+omit [CharZero k] [IsAlgClosed k] [BraidedCategory C] [RibbonStructure C] in
 /-- A product of basis elements has the multiplicities as coefficients. -/
 theorem basis_mul_basis_eq_sum (X Y : SimpleClass C) :
     CatLib.GrothendieckRing.compositionBasis (C := C) k X * CatLib.GrothendieckRing.compositionBasis (C := C) k Y = ∑ W, (LocallyFinite.multiplicity k (X.rep ⊗ Y.rep) W : ℤ) • CatLib.GrothendieckRing.compositionBasis (C := C) k W := by
@@ -72,7 +72,7 @@ theorem basis_mul_basis_eq_sum (X Y : SimpleClass C) :
   conv_lhs => rw [← (CatLib.GrothendieckRing.compositionBasis k).sum_repr (GrothendieckRing.of (X.rep ⊗ Y.rep))]
   exact Finset.sum_congr rfl fun W _ => by rw [GrothendieckRing.compositionBasis_repr_of]
 
-omit [CharZero k] [IsAlgClosed k] [RibbonCategory C] [Finite (SimpleClass C)] in
+omit [CharZero k] [IsAlgClosed k] [RibbonStructure C] [Finite (SimpleClass C)] in
 /-- In a braided category the multiplicities of a product do not depend on the order. -/
 theorem multiplicity_tensor_comm (X Y W : SimpleClass C) :
     LocallyFinite.multiplicity k (X.rep ⊗ Y.rep) W = LocallyFinite.multiplicity k (Y.rep ⊗ X.rep) W :=

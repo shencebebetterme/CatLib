@@ -53,7 +53,7 @@ theorem app_tensor_map_prod [T.Monoidal] (hC : IsTwist θ) (hD : IsTwist θ')
           T.map (Prod.mkHom (θ.hom.app X) (θ'.hom.app Y) ⊗ₘ
             Prod.mkHom (θ.hom.app X') (θ'.hom.app Y')) := by
     rw [← T.map_comp, ← T.map_comp]
-    exact (hθ (X ⊗ X') (Y ⊗ Y')).trans (congrArg T.map (Prod.ext (hC X X') (hD Y Y')))
+    exact (hθ (X ⊗ X') (Y ⊗ Y')).trans (congrArg T.map (Prod.ext (hC.app_tensor X X') (hD.app_tensor Y Y')))
   rw [h1, reassoc_of% (hb X X' Y Y'), reassoc_of% (hb X' X Y' Y), hθ X Y, hθ X' Y']
   simp only [Category.assoc]
   exact congrArg (fun t => (β_ _ _).hom ≫ (β_ _ _).hom ≫ t)
@@ -68,6 +68,7 @@ theorem isTwist_of_isDeligneProduct [MonoidalPreadditive E] [T.Monoidal] (hC : I
       θE.hom.app (T.obj (X, Y)) = T.map (Prod.mkHom (θ.hom.app X) (θ'.hom.app Y))) :
     IsTwist θE := by
   intro Z W
+  rw [doubleBraiding, Iso.trans_hom, Category.assoc]
   obtain ⟨n, X, Y, π, ι, hZ⟩ := hT.exists_sum_comp_eq_id Z
   obtain ⟨m, X', Y', π', ι', hW⟩ := hT.exists_sum_comp_eq_id W
   have hid : 𝟙 (Z ⊗ W) = ∑ i, ∑ j, (π i ⊗ₘ π' j) ≫ (ι i ⊗ₘ ι' j) := by

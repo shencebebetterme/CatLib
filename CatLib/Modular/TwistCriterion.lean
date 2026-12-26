@@ -19,7 +19,7 @@ universe w v u
 
 variable (k : Type w) [Field k] [IsAlgClosed k] [CharZero k] {C : Type u} [Category.{v} C]
   [Abelian C] [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
-  [RigidCategory C] [BraidedCategory C] [RibbonCategory C] [IsFusionCategory k C]
+  [RigidCategory C] [BraidedCategory C] [RibbonStructure C] [IsFusionCategory k C]
 
 /-- A pre-modular category in characteristic zero without non-trivial transparent simple objects
 is modular. -/

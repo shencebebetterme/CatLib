@@ -373,11 +373,8 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 /-- A twist is the twist of the pivotal structure that it determines. -/
 theorem IsTwist.pivotalTwist_twistPivotal (h : IsTwist θ) :
     @pivotalTwist C _ _ _ _ (twistPivotal θ h).iso.app
-      (fun f => (twistPivotal θ h).iso.hom.naturality f) = θ := by
-  ext X
-  have h₁ : (twistPivotal θ h).iso.hom.app X =
-      θ.hom.app X ≫ drinfeldMorphism X := rfl
-  simp [pivotalTwist, h₁]
+      (fun f => (twistPivotal θ h).iso.hom.naturality f) = θ :=
+  congrArg BraidingTwist.θ (FusionCenter.pivotalBraidingTwist_toPivotal ⟨θ, h⟩)
 
 /-- The pivotal structure of a ribbon structure is spherical. -/
 theorem IsRibbon.isSpherical_twistPivotal (h : IsRibbon θ) :

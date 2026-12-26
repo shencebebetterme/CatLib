@@ -60,9 +60,9 @@ theorem eigenvalue_transpose_eq_conj {n : Type*} [Fintype n] (M : n → n → �
 
 variable {k : Type w} [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [Abelian C]
   [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C]
-  [BraidedCategory C] [RibbonCategory C] [IsFusionCategory k C]
+  [BraidedCategory C] [RibbonStructure C] [IsFusionCategory k C]
 
-omit [BraidedCategory C] [RibbonCategory C] in
+omit [BraidedCategory C] [RibbonStructure C] in
 /-- The fusion matrix of a dual class is the transpose. -/
 theorem multiplicity_dualClass_tensor (Y Z W : SimpleClass C) :
     LocallyFinite.multiplicity k ((SimpleClass.dual k Y).rep ⊗ Z.rep) W =

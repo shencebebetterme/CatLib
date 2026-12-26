@@ -34,7 +34,7 @@ universe v u
 
 variable {B : Type u} [Category.{v} B] [Abelian B] [Linear ℂ B] [MonoidalCategory B]
   [MonoidalPreadditive B] [MonoidalLinear ℂ B] [RigidCategory B] [BraidedCategory B]
-  [RibbonCategory B]
+  [RibbonStructure B]
 
 /-- An odd object of the centre of a super-modular category gives an odd ambient. -/
 theorem nonempty_oddAmbient_of_center (hB : IsSuperModular B) {f : B} (hf : IsFermion f)
@@ -48,7 +48,7 @@ theorem nonempty_oddAmbient_of_center (hB : IsSuperModular B) {f : B} (hf : IsFe
       Nonempty ((xᘁ : Center B) ≅ x ⊗ (Center.ofBraided B).obj f)) :
     Nonempty (OddAmbient B) := by
   have := hB.1
-  have : TraceSpherical B := RibbonCategory.isSpherical
+  have : TraceSpherical B := ChosenRibbon.isSpherical
   obtain ⟨U, hU, -⟩ := hB.2.1.exists_isPositiveDefinite
   obtain ⟨P, _, _, _, _, _, _, _, _, _, E, _, _, _, hE, hmod, hpos, hPU⟩ :=
     Center.exists_unitaryModel hU hB.2.2.1
