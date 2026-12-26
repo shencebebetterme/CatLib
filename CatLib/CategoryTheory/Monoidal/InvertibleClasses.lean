@@ -6,7 +6,7 @@ Created: 2026-12-10 10:18:49 +08:00
 module
 
 public import CatLib.CategoryTheory.Abelian.SimpleEquivalence
-public import CatLib.CategoryTheory.Monoidal.Duality.Invertible
+public import CatLib.CategoryTheory.Monoidal.InversePairing
 public import Mathlib.CategoryTheory.Monoidal.Skeleton
 
 /-! # The group of tensor-invertible isomorphism classes
@@ -41,8 +41,7 @@ variable [HasZeroMorphisms C] [Simple (𝟙_ C)]
 
 /-- Tensoring the simple unit by an invertible object X gives a simple object X ⊗ 𝟙 ≅ X. -/
 theorem IsTensorInvertible.simple {X : C} (h : IsTensorInvertible X) : Simple X := by
-  let := h.isEquivalence_tensorLeft
-  let : Simple (X ⊗ 𝟙_ C) := simple_obj (tensorLeft X) (𝟙_ C)
+  have := h.simple_tensor (𝟙_ C)
   exact Simple.of_iso (ρ_ X).symm
 
 /-- In a pointed category, i ↦ [Sᵢ] identifies the set of simples with the group
