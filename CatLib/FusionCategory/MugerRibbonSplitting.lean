@@ -70,6 +70,25 @@ end DeligneTensorProduct
 
 namespace ClosedSimpleClasses
 attribute [local instance] Abelian.hasFiniteBiproducts fusionCategory fusionProductCategory productBraiding
+section
+variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+    [BraidedFusionCategory k C] [Fintype (SimpleClass C)]
+    (S : ClosedSimpleClasses k C) (r : RibbonStructure C)
+
+/-- On a pair of objects in the complementary subcategories, balancing
+reduces the ambient twist to the tensor product of the restricted twists. -/
+theorem multiplication_twist (X : S.Category) (Y : S.centralizer.Category) :
+    S.multiplication.map ((r.pullback S.property.ι).θ.hom.app X ×ₘ
+      (r.pullback S.centralizer.property.ι).θ.hom.app Y) =
+      r.θ.hom.app (X.obj ⊗ Y.obj) := by
+  have h := (congrFun (centralizerClasses_property k S.property) Y.obj).mp
+    Y.property X.obj X.property
+  change S.property.ι.map ((r.pullback S.property.ι).θ.hom.app X) ⊗ₘ
+    S.centralizer.property.ι.map ((r.pullback S.centralizer.property.ι).θ.hom.app Y) = _
+  rw [RibbonStructure.map_pullback, RibbonStructure.map_pullback, r.tensor, h.symm, Category.id_comp]
+  rfl
+end
+
 variable {k : Type u} [Field k] [IsAlgClosed k]
   {C : Type (u+1)} [CategoryTheory.Category.{u} C] [BraidedFusionCategory k C]
   [Fintype (SimpleClass C)] (S : ClosedSimpleClasses k C)
@@ -79,17 +98,6 @@ local notation "T" => ofFusion k S.Category S.centralizer.Category
 local notation "F" => Equivalence.functor (LinearBraidedEquivalence.equiv (S.mugerBraidedEquivalence nd))
 local notation "a" => Iso.hom (BraidingTwist.θ (RibbonStructure.toBraidingTwist (r.pullback S.property.ι)))
 local notation "b" => Iso.hom (BraidingTwist.θ (RibbonStructure.toBraidingTwist (r.pullback S.centralizer.property.ι)))
-
-/-- On a pair of objects in the complementary subcategories, balancing
-reduces the ambient twist to the tensor product of the restricted twists. -/
-theorem multiplication_twist (X : S.Category) (Y : S.centralizer.Category) :
-    S.multiplication.map ((a).app X ×ₘ (b).app Y) =
-      r.θ.hom.app (X.obj ⊗ Y.obj) := by
-  have h := (congrFun (centralizerClasses_property k S.property) Y.obj).mp
-    Y.property X.obj X.property
-  change S.property.ι.map ((a).app X) ⊗ₘ S.centralizer.property.ι.map ((b).app Y) = _
-  rw [RibbonStructure.map_pullback, RibbonStructure.map_pullback, r.tensor, h.symm, Category.id_comp]
-  rfl
 
 /-- Multiplication preserves the independently defined product of the two
 twists on every object of the Deligne product. -/

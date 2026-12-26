@@ -5,6 +5,7 @@ Created: 2026-12-13 22:57:31 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.Ribbon.Reverse
 public import CatLib.FusionCategory.Frobenius.FullFiber
 public import CatLib.TensorCategory.Ribbon.Basic
 
@@ -29,15 +30,7 @@ variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
 
 /-- Reversing the braiding inverts the twist. -/
 def reverseTwist (t : BraidingTwist C) : @BraidingTwist C _ _ (reverseBraiding C) :=
-  @BraidingTwist.mk C _ _ (reverseBraiding C) t.θ.symm (by
-    intro X Y
-    change t.θ.inv.app (X ⊗ Y) = (doubleBraiding X Y).inv ≫ (t.θ.inv.app X ⊗ₘ t.θ.inv.app Y)
-    apply (cancel_epi (t.θ.hom.app (X ⊗ Y))).mp
-    have hn := t.θ.hom.naturality (doubleBraiding X Y).inv
-    simp only [Functor.id_map, Functor.id_obj] at hn
-    rw [Iso.hom_inv_id_app, ← Category.assoc, ← hn]
-    simp only [Functor.id_obj, t.tensor, Iso.inv_hom_id_assoc, tensorHom_comp_tensorHom,
-      Iso.hom_inv_id_app, tensorHom_id, id_whiskerRight])
+  t.reverse
 
 end Reverse
 

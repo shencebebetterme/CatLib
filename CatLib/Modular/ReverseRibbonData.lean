@@ -7,7 +7,10 @@ module
 
 public import CatLib.Modular.RibbonModularRelation
 public import CatLib.TensorCategory.Ribbon.ReversePivotal
-public import CatLib.TensorCategory.Module.ActionEnd.ReverseFourier
+public import CatLib.TensorCategory.Ribbon.Reverse
+public import CatLib.TensorCategory.Braided.Fusion
+public import CatLib.Modular.IntegerGaussSumOver
+public import CatLib.Modular.ProjectiveCongruenceOver
 
 /-! # Ribbon data under reversal of the braiding -/
 
@@ -18,35 +21,64 @@ open CategoryTheory MonoidalCategory BraidedCategory
 open scoped ComplexConjugate
 set_option backward.isDefEq.respectTransparency false
 
+section
+variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+    [FusionCategory k C] [BraidedCategory C] (r : RibbonStructure C)
+
+theorem reverseRibbon_twist_over (i : SimpleClass C) :
+    (let s := r.reverse; letI := reverseBraiding C; twistScalar k s i) = (twistScalar k r i)⁻¹ := by
+  apply smul_left_injective k (id_nonzero i.rep)
+  refine (let s := r.reverse; letI := reverseBraiding C; twistScalar_smul_id k s i).trans ?_
+  exact r.reverse_smul (twistScalar_smul_id k r i).symm (Vafa.twistUnit k r i).ne_zero
+
+theorem reverseRibbon_dimension_over (i : SimpleClass C) :
+    (let s := r.reverse; letI := reverseBraiding C; ribbonSimpleDimensionOver k s i) =
+      ribbonSimpleDimensionOver k r i := by
+  change quantumDimension k (r.θ.inv.app i.rep ≫
+    (@drinfeldIso C _ _ (reverseBraiding C) i.rep _ _).hom) =
+    quantumDimension k (r.θ.hom.app i.rep ≫ (drinfeldIso i.rep).hom)
+  have e := reverseRibbon_twist_over k r i
+  have f : r.θ.inv.app i.rep = (twistScalar k r i)⁻¹ • 𝟙 i.rep := by
+    let s := r.reverse
+    let := reverseBraiding C
+    rw [← e]
+    exact (twistScalar_smul_id k s i).symm
+  erw [reverseDrinfeldIso_hom k r.toBraidingTwist i, balancedTwistScalar_ribbon,
+    balancedTwistScalar_ribbon, ribbonTwist_dual_over, f, ← twistScalar_smul_id k r i,
+    Linear.smul_comp, Linear.smul_comp, Category.id_comp, Category.id_comp, mul_smul,
+    inv_smul_smul₀ (Vafa.twistUnit k r i).ne_zero]
+
+variable [Fintype (SimpleClass C)]
+
+/-- The common twist period is invariant under reversing the braiding. -/
+theorem reverseRibbon_level :
+    (let s := r.reverse; letI := reverseBraiding C; ribbonTwistLevelOver k s) =
+      ribbonTwistLevelOver k r := by
+  have h (n : ℕ) : (let s := r.reverse; letI := reverseBraiding C; ribbonTwistLevelOver k s) ∣ n ↔
+      ribbonTwistLevelOver k r ∣ n := by
+    simp only [ribbonTwistLevelOver_dvd_iff, reverseRibbon_twist_over, inv_pow, inv_eq_one]
+  exact Nat.dvd_antisymm ((h _).mpr dvd_rfl) ((h _).mp dvd_rfl)
+
+/-- Reversal reflects the index of the Gauss sum, in any characteristic. -/
+theorem reverseRibbon_integerGaussSumOver (n : ℤ) :
+    (let s := r.reverse; letI := reverseBraiding C; integerGaussSumOver k s n) =
+      integerGaussSumOver k r (-n) := by
+  simp only [integerGaussSumOver, reverseRibbon_dimension_over, reverseRibbon_twist_over,
+    inv_zpow, zpow_neg]
+
+end
+
 variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
     (r : RibbonStructure C)
 
 theorem reverseRibbon_twist (i : SimpleClass C) :
-    (let s := r.reverse; letI := reverseBraiding C; twistScalar ℂ s i) = (twistScalar ℂ r i)⁻¹ := by
-  apply smul_left_injective ℂ (id_nonzero i.rep)
-  refine (let s := r.reverse; letI := reverseBraiding C; twistScalar_smul_id ℂ s i).trans ?_
-  change r.θ.inv.app i.rep = _
-  apply (cancel_epi (r.θ.hom.app i.rep)).mp
-  erw [Iso.hom_inv_id_app, ← twistScalar_smul_id ℂ r i, Linear.smul_comp, Linear.comp_smul,
-    Category.id_comp, smul_inv_smul₀ (Vafa.twistUnit ℂ r i).ne_zero]
-  rfl
+    (let s := r.reverse; letI := reverseBraiding C; twistScalar ℂ s i) = (twistScalar ℂ r i)⁻¹ :=
+  reverseRibbon_twist_over ℂ r i
 
 theorem reverseRibbon_dimension (i : SimpleClass C) :
     (let s := r.reverse; letI := reverseBraiding C; ribbonSimpleDimension s i) =
-      ribbonSimpleDimension r i := by
-  change quantumDimension ℂ (r.θ.inv.app i.rep ≫
-    (@drinfeldIso C _ _ (reverseBraiding C) i.rep _ _).hom) =
-    quantumDimension ℂ (r.θ.hom.app i.rep ≫ (drinfeldIso i.rep).hom)
-  have e := reverseRibbon_twist r i
-  have f : r.θ.inv.app i.rep = (twistScalar ℂ r i)⁻¹ • 𝟙 i.rep := by
-    let s := r.reverse
-    let := reverseBraiding C
-    rw [← e]
-    exact (twistScalar_smul_id ℂ s i).symm
-  erw [reverseDrinfeldIso_hom ℂ r.toBraidingTwist i, balancedTwistScalar_ribbon,
-    balancedTwistScalar_ribbon, ribbonTwist_dual, f, ← twistScalar_smul_id ℂ r i,
-    Linear.smul_comp, Linear.smul_comp, Category.id_comp, Category.id_comp, mul_smul,
-    inv_smul_smul₀ (Vafa.twistUnit ℂ r i).ne_zero]
+      ribbonSimpleDimension r i :=
+  reverseRibbon_dimension_over ℂ r i
 
 variable [Fintype (SimpleClass C)]
 

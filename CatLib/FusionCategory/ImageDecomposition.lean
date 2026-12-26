@@ -160,34 +160,42 @@ theorem nondegenerate_image (k : Type*) [Field k] [IsAlgClosed k] {C E : Type*}
     exact ((Centralizes.biproduct_right (fun _ : Fin n => 𝟙_ S.Category)
       (fun _ => (Centralizes.unit_left Y).symm)).of_mono_right e.hom).symm
 
+/-- The simple labels of two complementary braided images, before any
+choice of Deligne model. This is also the label system for Witt products. -/
+def pairLabels :
+    Σ e : SimpleClass C × SimpleClass D ≃ SimpleClass E,
+      ∀ i j, (e (i,j)).rep ≅ F.obj i.rep ⊗ G.obj j.rep := by
+  letI := FiniteAbelianCategory.finite_simples (k := k) (C := E)
+  letI := Fintype.ofFinite (SimpleClass E)
+  let S := classes k F ff
+  have h : S.centralizer = classes k G gg := centralizer_eq k F ff G gg test
+  let e := equivalenceToFullImage F ff S.property (property k F ff)
+  let f := equivalenceToFullImage G gg S.centralizer.property (by
+    intro W
+    rw [h]
+    exact property k G gg W)
+  let a := SimpleClass.equivOfEquivalence e
+  let b := SimpleClass.equivOfEquivalence f
+  have nd := nondegenerate_image k F ff nd
+  refine ⟨(a.prodCongr b).trans (S.multiplicationEquiv nd), fun i j => ?_⟩
+  let v := S.property.ι.mapIso (SimpleClass.mapRepIso e.functor i)
+  let w := S.centralizer.property.ι.mapIso (SimpleClass.mapRepIso f.functor j)
+  exact S.multiplicationRepIso nd (a i) (b j) ≪≫ asIso (v.hom ⊗ₘ w.hom)
+
 variable {P : Type (u+1)} [Category.{u} P] [Abelian P] [Linear k P]
   (T : DeligneTensorProduct.{u,u+1} k C D P)
 
 include ff gg nd test in
 /-- Multiplying the two images extends to an equivalence `C ⊠ D ≌ E` for every Deligne model. -/
 theorem isEquivalence_pairLift : (T.lift (pairBilinear k F G)).obj.IsEquivalence := by
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := E)
-  let := Fintype.ofFinite (SimpleClass E)
-  let S := classes k F ff
-  have centerEq : S.centralizer = classes k G gg := centralizer_eq k F ff G gg test
-  let e := equivalenceToFullImage F ff S.property (property k F ff)
-  let t := equivalenceToFullImage G gg S.centralizer.property (by
-    intro Z
-    rw [centerEq]
-    exact property k G gg Z)
   let c := DeligneTensorProduct.labelEquiv k C
   let d := DeligneTensorProduct.labelEquiv k D
-  let a := c.trans (SimpleClass.equivOfEquivalence e)
-  let b := d.trans (SimpleClass.equivOfEquivalence t)
-  have ns := nondegenerate_image k F ff nd
+  let p := pairLabels k F G ff gg test nd
   apply T.isEquivalence_lift_of_simplePairs _ c d
     (split_of_isAlgClosed _ k) (split_of_isAlgClosed _ k) (split_of_isAlgClosed E k)
     (IsMultifusionCategory.semisimple (k := k)) (IsMultifusionCategory.semisimple (k := k))
-    (IsMultifusionCategory.semisimple (k := k)) ((a.prodCongr b).trans (S.multiplicationEquiv ns))
-  intro i j
-  let v := S.property.ι.mapIso (SimpleClass.mapRepIso e.functor (c i))
-  let w := S.centralizer.property.ι.mapIso (SimpleClass.mapRepIso t.functor (d j))
-  exact (asIso (v.inv ⊗ₘ w.inv)) ≪≫ (S.multiplicationRepIso ns (a i) (b j)).symm
+    (IsMultifusionCategory.semisimple (k := k)) ((c.prodCongr d).trans p.1)
+  exact fun i j => (p.2 (c i) (d j)).symm
 
 /-- The equivalence whose restriction to exterior products is `(X,Y) ↦ FX ⊗ GY`. -/
 def decomposition : P ≌ E :=

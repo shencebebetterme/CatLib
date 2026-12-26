@@ -5,39 +5,13 @@ Created: 2026-12-21 16:16:50 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.Ribbon.Reverse
 public import CatLib.TensorCategory.Module.ActionEnd.TurnAdjoint
 
 /-! # Opposite Fourier transforms are projective inverses -/
 
 @[expose] public section
 noncomputable section
-namespace CatLib
-open CategoryTheory MonoidalCategory Category
-
-set_option backward.isDefEq.respectTransparency false
-
-/-- Reversing all crossings inverts the ribbon twist. -/
-def RibbonStructure.reverse {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
-    [RigidCategory C] (r : RibbonStructure C) : @RibbonStructure C _ _ (reverseBraiding C) _ :=
-  @RibbonStructure.mk C _ _ (reverseBraiding C) _
-  (@BraidingTwist.mk C _ _ (reverseBraiding C) r.θ.symm (by
-    intro X Y
-    change r.θ.inv.app (X ⊗ Y) = (doubleBraiding X Y).inv ≫ (r.θ.inv.app X ⊗ₘ r.θ.inv.app Y)
-    apply (cancel_epi (r.θ.hom.app (X ⊗ Y))).mp
-    have e := r.θ.hom.naturality (doubleBraiding X Y).inv
-    simp only [Functor.id_map,Functor.id_obj] at e
-    rw [Iso.hom_inv_id_app,← assoc,← e]
-    simp only [Functor.id_obj,r.tensor,Iso.inv_hom_id_assoc,tensorHom_comp_tensorHom,
-      Iso.hom_inv_id_app,tensorHom_id,id_whiskerRight])) (by
-    intro X
-    change rightAdjointMate (r.θ.inv.app X) = r.θ.inv.app (Xᘁ)
-    apply (cancel_mono (r.θ.hom.app (Xᘁ))).mp
-    erw [Iso.inv_hom_id_app,← r.ribbon,← comp_rightAdjointMate,
-      Iso.hom_inv_id_app,rightAdjointMate_id]
-    rfl)
-
-end CatLib
-
 namespace CatLib.AdjointEnd
 open CategoryTheory MonoidalCategory Category ActionEnd TensorFunctor MonObj
 attribute [local instance] regularLinearModuleCategory Abelian.hasFiniteBiproducts

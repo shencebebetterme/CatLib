@@ -12,6 +12,8 @@ public import CatLib.Modular.AffineCharacters
 public import CatLib.Modular.WeylDimensionProduct
 public import CatLib.Modular.MugerCriterion
 public import CatLib.Modular.PremodularTwistBound
+public import CatLib.Modular.RibbonLevelField
+public import CatLib.Modular.CyclotomicRibbon
 public import CatLib.Modular.VafaCentralChargeBound
 public import CatLib.Modular.ColumnCharge
 public import CatLib.Modular.LinearGalois

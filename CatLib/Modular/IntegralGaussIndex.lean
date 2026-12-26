@@ -32,12 +32,7 @@ local notation "u" => fusionUnitClass (C := C) ℂ
 
 theorem integerGaussSum_neg (n : ℤ) :
     integerGaussSum r (-n) = conj (integerGaussSum r n) := by
-  unfold integerGaussSum
-  rw [map_sum]
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [map_mul,map_pow,ribbonSimpleDimension_real,map_zpow₀,
-    ← Complex.inv_eq_conj (ribbonTwist_norm_one r i),inv_zpow,zpow_neg]
+  exact map_integerGaussSumOver_neg ℂ r (maxCyclotomic ℂ).subtype n
 
 /-- One inverse power automorphism works on every root of the given
 order, including when the exponent is negative. -/

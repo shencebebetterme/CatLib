@@ -11,7 +11,7 @@ public import CatLib.FusionCategory.Center.IntrinsicDimension
 public import CatLib.Modular.MugerCriterion
 public import CatLib.FusionCategory.Center.FactorizableCriterion
 public import CatLib.FusionCategory.Center.NonzeroDimension
-public import CatLib.FusionCategory.MugerModular
+public import CatLib.FusionCategory.MugerGaussSums
 public import CatLib.FusionCategory.Center.SphericalModularity
 
 /-! # Braided fusion categories, modularity and Drinfeld centers
@@ -99,3 +99,7 @@ center of C.
 #check CatLib.ClosedSimpleClasses.modular_centralizer
 #check CatLib.ClosedSimpleClasses.multiplication_homEquiv
 #check CatLib.ClosedSimpleClasses.multiplicationEquivOfNonzero
+#check CatLib.ClosedSimpleClasses.muger_sum_twist_dimension
+#check CatLib.ClosedSimpleClasses.muger_integerGaussSum
+#check CatLib.ClosedSimpleClasses.muger_gaussSums
+#check CatLib.ClosedSimpleClasses.muger_twistLevel

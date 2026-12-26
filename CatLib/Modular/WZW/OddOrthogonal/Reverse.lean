@@ -9,6 +9,7 @@ public import CatLib.Modular.WZW.OddOrthogonal.Skein
 public import CatLib.FusionCategory.Fermionic.Translation
 public import CatLib.FusionCategory.SuperWitt.Reverse
 public import CatLib.FusionCategory.Frobenius.ReverseProductTwist
+public import CatLib.Modular.PositiveTwist
 
 /-! # Reflection of a vector tower across its transparent fermion -/
 
@@ -26,38 +27,21 @@ local notation "T" => twistScalar ℂ r
 variable {n : ℕ} {x : SimpleClass B.C} {q D : ℂ}
 
 def reverseRibbon (r : RibbonStructure B.C) : RibbonStructure B.reverse.C :=
-  ⟨@Frobenius.FullFiber.reverseTwist B.C _ _ inferInstance r.toBraidingTwist, by
-    intro V
-    change rightAdjointMate (r.θ.inv.app V) = r.θ.inv.app (Vᘁ)
-    apply (cancel_mono (r.θ.hom.app (Vᘁ))).mp
-    erw [Iso.inv_hom_id_app, ← r.ribbon, ← comp_rightAdjointMate,
-      Iso.hom_inv_id_app, rightAdjointMate_id]
-    rfl⟩
+  r.reverse
 
 theorem reverse_twist {r : RibbonStructure B.C} {V : B.C} {a : ℂ}
     (ha : r.θ.hom.app V = a • 𝟙 V) (nz : a ≠ 0) :
-    (reverseRibbon (B := B) r).θ.hom.app V = a⁻¹ • 𝟙 V := by
-  change r.θ.inv.app V = _
-  apply (cancel_epi (r.θ.hom.app V)).mp
-  erw [Iso.hom_inv_id_app, ha, Linear.smul_comp, Linear.comp_smul, Category.id_comp,
-    smul_inv_smul₀ nz]
-  rfl
+    (reverseRibbon (B := B) r).θ.hom.app V = a⁻¹ • 𝟙 V :=
+  r.reverse_smul ha nz
 
 theorem reverse_positive {r : RibbonStructure B.C} (hr : PositiveRibbon r) :
-    PositiveRibbon (reverseRibbon (B := B) r) := by
-  let := FusionCategory.simpleUnit (C := B.C) ℂ
-  intro i
-  rw [← ribbonTrace_id_eq_ribbonSimpleDimension]
-  have h := scalar_twist_closure (C := B.reverse.C) (reverseRibbon (B := B) r)
-    i.rep (i.repᘁ : B.C) (reverse_twist (B := B) (twistScalar_smul_id ℂ r i).symm
-      (Vafa.twistUnit ℂ r i).ne_zero)
-  exact smul_left_injective ℂ (id_nonzero (𝟙_ B.C)) (h.symm.trans (hr.reverse_closure i))
+    PositiveRibbon (reverseRibbon (B := B) r) :=
+  hr.reverse
 
 
 theorem reverse_scalar (r : RibbonStructure B.C) (i : L) :
     twistScalar ℂ (reverseRibbon (B:=B) r) i = (twistScalar ℂ r i)⁻¹ :=
-  smul_left_injective ℂ (id_nonzero i.rep) ((twistScalar_smul_id ℂ (reverseRibbon (B:=B) r) i).trans
-    (reverse_twist (B:=B) (twistScalar_smul_id ℂ r i).symm (Phases.nz r i)))
+  reverseRibbon_twist r i
 
 namespace Reflection
 

@@ -17,6 +17,7 @@ public import CatLib.Models.SlTwo.WeylString
 public import CatLib.Modular.OrientedVerlinde
 public import CatLib.Modular.ProjectiveCongruenceOver
 public import CatLib.Modular.RibbonLevelField
+public import CatLib.Modular.ReverseRibbonData
 public import CatLib.Modular.CyclotomicRibbon
 public import CatLib.Modular.FormalCodegree
 public import CatLib.Modular.PremodularTwistBound
@@ -188,3 +189,8 @@ with the rescaled categorical trace of the double braiding.
 #check CatLib.FusionCenter.ribbonData_cyclotomic
 #check CatLib.FusionCenter.gaussSums_cyclotomic
 #check CatLib.FusionCenter.gaussSum_ratio_torsion
+#check CatLib.FusionCenter.integerGaussSumOver_mem_levelField
+#check CatLib.FusionCenter.integerGaussSumOver_mem_centerLevelField
+#check CatLib.FusionCenter.map_integerGaussSumOver_neg
+#check CatLib.FusionCenter.reverseRibbon_integerGaussSumOver
+#check CatLib.FusionCenter.reverseRibbon_level

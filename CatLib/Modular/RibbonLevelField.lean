@@ -6,6 +6,7 @@ Created: 2026-12-26 18:34:35 +08:00
 module
 
 public import CatLib.Modular.ProjectiveCongruenceOver
+public import CatLib.Modular.IntegerGaussSumOver
 public import CatLib.NumberTheory.IndicatorCyclotomicField
 public import CatLib.FusionCategory.Center.SphericalModularity
 public import CatLib.FusionCategory.Center.BraidedPairTwist
@@ -63,8 +64,10 @@ theorem ribbonData_mem_of_period {n : ℕ} (level : N ∣ n)
       negativeGaussSum k r ∈ indicatorValueField k n := by
   let K := indicatorValueField k n
   have twist (i : I) : t i ∈ K := subset_adjoin ℚ _ ((ribbonTwistLevelOver_dvd_iff k r n).mp level i)
-  refine ⟨?_, K.sum_mem (fun i _ => K.mul_mem (twist i) (by rw [sq]; exact K.mul_mem (dim i) (dim i))),
-    K.sum_mem (fun i _ => K.mul_mem (K.inv_mem (twist i)) (by rw [sq]; exact K.mul_mem (dim i) (dim i)))⟩
+  have moment := integerGaussSumOver_mem k r K.toSubfield twist
+    (fun i => by rw [sq]; exact K.mul_mem (dim i) (dim i))
+  rw [← integerGaussSumOver_one, ← integerGaussSumOver_neg_one]
+  refine ⟨?_, moment 1, moment (-1)⟩
   intro i j
   have nz : t i * t j ≠ 0 := mul_ne_zero (Vafa.twistUnit k r i).ne_zero (Vafa.twistUnit k r j).ne_zero
   rw [← mul_div_cancel_left₀ (r.sMatrix k i j) nz, sMatrix_balancing_sum_over]
@@ -117,6 +120,28 @@ theorem centerLevel_data :
     obtain ⟨j,_,hj⟩ := positiveLift_data k r i
     rw [← hj]
     exact ribbonDimension_mem_levelField k u hu j
+
+/-- A single finite extension contains the entire sequence of higher
+Gauss sums. One can use any multiple of the period that accounts for the
+simple dimensions. -/
+theorem integerGaussSumOver_mem_of_period {n : ℕ} (level : N ∣ n)
+    (dim : ∀ i : I, d i ∈ indicatorValueField k n) (m : ℤ) :
+    integerGaussSumOver k r m ∈ indicatorValueField k n :=
+  integerGaussSumOver_mem k r (indicatorValueField k n).toSubfield
+    (fun i => subset_adjoin ℚ _ ((ribbonTwistLevelOver_dvd_iff k r n).mp level i))
+    (fun i => by rw [sq]; exact (indicatorValueField k n).mul_mem (dim i) (dim i)) m
+
+theorem integerGaussSumOver_mem_levelField (hm : r.IsModular k) (m : ℤ) :
+    integerGaussSumOver k r m ∈ indicatorValueField k N :=
+  integerGaussSumOver_mem_of_period k r dvd_rfl (ribbonDimension_mem_levelField k r hm) m
+
+theorem integerGaussSumOver_mem_centerLevelField (m : ℤ) :
+    letI := FusionCategory.center k C
+    letI := SimpleClass.fintype k (Center C)
+    let u := ribbonCenterOfSpherical k r.toBraidingTwist.toPivotal r.isSpherical
+    integerGaussSumOver k r m ∈ indicatorValueField k (ribbonTwistLevelOver k u) := by
+  obtain ⟨level,dim⟩ := centerLevel_data k r
+  exact integerGaussSumOver_mem_of_period k r level dim m
 
 /-- All the data of a premodular category lie in a single cyclotomic
 field over the rationals, in any algebraically closed field of characteristic zero. -/

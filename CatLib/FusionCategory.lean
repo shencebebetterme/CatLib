@@ -123,7 +123,7 @@ public import CatLib.FusionCategory.Indicators.ModularFormula
 public import CatLib.FusionCategory.Indicators.WindingArithmetic
 public import CatLib.FusionCategory.LocalModuleModularity
 public import CatLib.FusionCategory.ModularHeight
-public import CatLib.FusionCategory.MugerRibbonSplitting
+public import CatLib.FusionCategory.MugerGaussSums
 public import CatLib.FusionCategory.Symmetric.NaturalDimension
 public import CatLib.FusionCategory.Unitarity.Equivalences
 public import CatLib.FusionCategory.Unitarity.ModuleEquivalences

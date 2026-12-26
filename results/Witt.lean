@@ -77,6 +77,12 @@ public import CatLib.FusionCategory.BosonAlgebra
 #check CatLib.FusionCenter.pseudoUnitary_center_iff
 #check CatLib.FusionCenter.center_centralCharge
 #check CatLib.Witt.Product.charge_mul
+#check CatLib.Witt.Product.positive_eq_ribbon
+#check CatLib.Witt.Product.ribbon_twistLevel
+#check CatLib.Witt.Product.ribbon_integerGaussSumOver
+#check CatLib.Witt.Product.higherCentralCharge_mul
+#check CatLib.Witt.higherCentralCharge_mul_conj
+#check CatLib.FusionCenter.PositiveRibbon.higherCentralCharge_eq
 #check CatLib.Witt.charge_eq_of_class_eq
 #check CatLib.Witt.charge_eq_one_of_class_zero
 

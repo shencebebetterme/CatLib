@@ -5,6 +5,7 @@ Created: 2026-12-17 18:13:08 +08:00
 -/
 module
 
+public import CatLib.Modular.PositiveTwist
 public import CatLib.FusionCategory.ModularHeight.IsingPair
 public import CatLib.FusionCategory.Witt.ProductPositivity
 public import CatLib.Modular.PositiveInvertible
@@ -27,10 +28,8 @@ variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
     {r : RibbonStructure C}
 
 theorem twist_iso {X Y : C} (e : X ≅ Y) {t : ℂ}
-    (hy : r.θ.hom.app Y = t • 𝟙 Y) : r.θ.hom.app X = t • 𝟙 X := by
-  apply (cancel_mono e.hom).mp
-  erw [← show e.hom ≫ r.θ.hom.app Y = r.θ.hom.app X ≫ e.hom from r.θ.hom.naturality e.hom,
-    hy, Linear.smul_comp, Linear.comp_smul, Category.id_comp, Category.comp_id]
+    (hy : r.θ.hom.app Y = t • 𝟙 Y) : r.θ.hom.app X = t • 𝟙 X :=
+  scalarTwist_iso r e hy
 
 theorem fermion_twist (hr : PositiveRibbon r) {f : C} (hf : IsFermion f) :
     r.θ.hom.app f = (-1 : ℂ) • 𝟙 f := by
@@ -48,9 +47,8 @@ theorem fermion_twist (hr : PositiveRibbon r) {f : C} (hf : IsFermion f) :
 
 theorem twist_pair {S T : C} (c : Centralizes S T) {a b : ℂ}
     (hx : r.θ.hom.app S = a • 𝟙 S) (hy : r.θ.hom.app T = b • 𝟙 T) :
-    r.θ.hom.app (S ⊗ T) = (a*b) • 𝟙 _ := by
-  rw [r.tensor, show (doubleBraiding S T).hom = 𝟙 _ from c, Category.id_comp, hx, hy]
-  simp [MonoidalCategory.tensorHom_def, Linear.comp_smul, smul_smul, mul_comm]
+    r.θ.hom.app (S ⊗ T) = (a*b) • 𝟙 _ :=
+  scalarTwist_tensor r c hx hy
 
 end
 

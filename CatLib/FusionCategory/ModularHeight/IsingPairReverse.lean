@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.ModularHeight.IsingPairProduct
 public import CatLib.TensorCategory.Condensation.ReverseLocal
 public import CatLib.FusionCategory.Dimension.IntrinsicEquivalence
 public import CatLib.FusionCategory.Frobenius.ReverseProductTwist
+public import CatLib.Modular.PositiveTwist
 
 /-! # Reversing the braiding of an Ising extension -/
 
@@ -25,32 +26,16 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 variable {X Y : Witt.Model ℂ}
 
 def reverseRibbon (r : RibbonStructure X.C) : RibbonStructure X.reverse.C :=
-  ⟨@Frobenius.FullFiber.reverseTwist X.C _ _ inferInstance r.toBraidingTwist, by
-    intro V
-    change rightAdjointMate (r.θ.inv.app V) = r.θ.inv.app (Vᘁ)
-    apply (cancel_mono (r.θ.hom.app (Vᘁ))).mp
-    erw [Iso.inv_hom_id_app, ← r.ribbon, ← comp_rightAdjointMate,
-      Iso.hom_inv_id_app, rightAdjointMate_id]
-    rfl⟩
+  r.reverse
 
 theorem reverse_twist {r : RibbonStructure X.C} {V : X.C} {a : ℂ}
     (ha : r.θ.hom.app V = a • 𝟙 V) (nz : a ≠ 0) :
-    (reverseRibbon (X := X) r).θ.hom.app V = a⁻¹ • 𝟙 V := by
-  change r.θ.inv.app V = _
-  apply (cancel_epi (r.θ.hom.app V)).mp
-  erw [Iso.hom_inv_id_app, ha, Linear.smul_comp, Linear.comp_smul, Category.id_comp,
-    smul_inv_smul₀ nz]
-  rfl
+    (reverseRibbon (X := X) r).θ.hom.app V = a⁻¹ • 𝟙 V :=
+  r.reverse_smul ha nz
 
 theorem reverse_positive {r : RibbonStructure X.C} (hr : PositiveRibbon r) :
-    PositiveRibbon (reverseRibbon (X := X) r) := by
-  let := FusionCategory.simpleUnit (C := X.C) ℂ
-  intro i
-  rw [← ribbonTrace_id_eq_ribbonSimpleDimension]
-  have h := scalar_twist_closure (C := X.reverse.C) (reverseRibbon (X := X) r)
-    i.rep (i.repᘁ : X.C) (reverse_twist (X := X) (twistScalar_smul_id ℂ r i).symm
-      (Vafa.twistUnit ℂ r i).ne_zero)
-  exact smul_left_injective ℂ (id_nonzero (𝟙_ X.C)) (h.symm.trans (hr.reverse_closure i))
+    PositiveRibbon (reverseRibbon (X := X) r) :=
+  hr.reverse
 
 variable {a b : ℂ}
 

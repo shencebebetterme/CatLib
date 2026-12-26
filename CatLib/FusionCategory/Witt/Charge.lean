@@ -5,7 +5,8 @@ Created: 2026-12-11 00:01:43 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Witt.SimplePairs
+public import CatLib.FusionCategory.Witt.ProductGaussSums
+public import CatLib.Modular.IntegralGaussIndex
 public import CatLib.FusionCategory.Witt.Condensation
 public import CatLib.Modular.PositiveTwist
 
@@ -36,16 +37,7 @@ theorem twist_at_pair (i : SimpleClass X.C) (j : SimpleClass Y.C) (l : SimpleCla
     (hb : t.θ.hom.app (w.G.obj j.rep) = b • 𝟙 _) :
     twistScalar ℂ t l = a * b := by
   have cm := (w.centralizer _).mp (w.G.obj_mem_essImage j.rep) i.rep
-  have ht : t.θ.hom.app (w.F.obj i.rep ⊗ w.G.obj j.rep) = (a * b) • 𝟙 _ := by
-    rw [t.tensor, show (doubleBraiding _ _).hom = 𝟙 _ from cm, Category.id_comp,ha,hb]
-    simp [MonoidalCategory.tensorHom_def,MonoidalLinear.smul_whiskerRight,MonoidalLinear.whiskerLeft_smul,
-      Linear.comp_smul,mul_smul]
-    exact smul_comm ..
-  have nat := t.θ.hom.naturality e.hom
-  change e.hom ≫ t.θ.hom.app _ = t.θ.hom.app l.rep ≫ e.hom at nat
-  rw [ht, ← twistScalar_smul_id ℂ t l, Linear.smul_comp, Linear.comp_smul] at nat
-  simp only [Functor.id_obj,Category.comp_id,Category.id_comp] at nat
-  exact smul_left_injective ℂ (fun h => id_nonzero l.rep (by simpa [h] using e.hom_inv_id.symm)) nat.symm
+  exact twistScalar_of_iso t l e (scalarTwist_tensor t cm ha hb)
 
 variable [Fintype (SimpleClass X.C)] [Fintype (SimpleClass Y.C)] [Fintype (SimpleClass Z.C)]
 
@@ -69,12 +61,44 @@ theorem gaussSum_of_twists (ht : PositiveRibbon t)
 
 variable {r : RibbonStructure X.C} {s : RibbonStructure Y.C}
 
+omit [Fintype (SimpleClass X.C)] [Fintype (SimpleClass Y.C)] [Fintype (SimpleClass Z.C)] in
+include w in
+/-- The ambient positive ribbon is the product ribbon on all objects. -/
+theorem positive_eq_ribbon (hr : PositiveRibbon r) (hs : PositiveRibbon s) (ht : PositiveRibbon t) :
+    t = w.ribbon r s :=
+  w.eq_ribbon_of_pair r s t (w.twist_pair_of_map r s t
+    (hr.map_app ht w.F w.ff) (hs.map_app ht w.G w.gg))
+
+include w in
+theorem twistLevel_lcm (hr : PositiveRibbon r) (hs : PositiveRibbon s) (ht : PositiveRibbon t) :
+    ribbonTwistLevel t = Nat.lcm (ribbonTwistLevel r) (ribbonTwistLevel s) := by
+  rw [w.positive_eq_ribbon hr hs ht]
+  exact w.ribbon_twistLevel r s
+
+include w in
+/-- All integer indices are allowed, even when a Gauss sum vanishes. -/
+theorem integerGaussSum_mul (hr : PositiveRibbon r) (hs : PositiveRibbon s) (ht : PositiveRibbon t)
+    (n : ℤ) : integerGaussSum t n = integerGaussSum r n * integerGaussSum s n := by
+  rw [w.positive_eq_ribbon hr hs ht]
+  exact w.ribbon_integerGaussSumOver r s n
+
+include w in
+theorem higherGaussSum_mul (hr : PositiveRibbon r) (hs : PositiveRibbon s) (ht : PositiveRibbon t)
+    (n : ℕ) : higherGaussSum t n = higherGaussSum r n * higherGaussSum s n := by
+  simpa only [integerGaussSum_natCast] using w.integerGaussSum_mul hr hs ht n
+
+include w in
+theorem higherCentralCharge_mul (hr : PositiveRibbon r) (hs : PositiveRibbon s)
+    (ht : PositiveRibbon t) (n : ℤ) :
+    higherCentralCharge t n = higherCentralCharge r n * higherCentralCharge s n := by
+  unfold higherCentralCharge
+  rw [w.integerGaussSum_mul hr hs ht, norm_mul, Complex.ofReal_mul, div_mul_div_comm]
+
 include w in
 /-- Positive Gauss sums multiply for a braided Deligne decomposition. -/
 theorem gaussSum_mul (hr : PositiveRibbon r) (hs : PositiveRibbon s) (ht : PositiveRibbon t) :
     ribbonGaussSum t = ribbonGaussSum r * ribbonGaussSum s := by
-  rw [w.gaussSum_of_twists ht _ _ (hr.map_twist ht w.F w.ff) (hs.map_twist ht w.G w.gg)]
-  simp only [ribbonGaussSum,hr _,hs _]
+  simpa only [integerGaussSum_one] using w.integerGaussSum_mul hr hs ht 1
 
 include w in
 /-- `ξ(C ⊠ D) = ξ(C) ξ(D)` for the canonical positive ribbon structures. -/
@@ -89,20 +113,25 @@ section Comparison
 variable [Fintype (SimpleClass X.C)] [Fintype (SimpleClass Y.C)] [Fintype (SimpleClass Z.C)]
     {r : RibbonStructure X.C} {s : RibbonStructure Y.C} {t : RibbonStructure Z.C}
 
+/-- The opposite factor contributes the complex conjugate for every index. -/
+theorem integerGaussSum_mul_conj (w : Product X Y.reverse Z)
+    (hr : PositiveRibbon r) (hs : PositiveRibbon s) (ht : PositiveRibbon t) (n : ℤ) :
+    integerGaussSum t n = integerGaussSum r n * conj (integerGaussSum s n) := by
+  rw [w.integerGaussSum_mul hr (s := s.reverse) hs.reverse ht n, ← integerGaussSum_neg]
+  exact congrArg (integerGaussSum r n * ·) (reverseRibbon_integerGaussSumOver ℂ s n)
+
+theorem higherCentralCharge_mul_conj (w : Product X Y.reverse Z)
+    (hr : PositiveRibbon r) (hs : PositiveRibbon s) (ht : PositiveRibbon t) (n : ℤ) :
+    higherCentralCharge t n = higherCentralCharge r n * conj (higherCentralCharge s n) := by
+  unfold higherCentralCharge
+  rw [integerGaussSum_mul_conj w hr hs ht, norm_mul, Complex.norm_conj, Complex.ofReal_mul,
+    map_div₀, Complex.conj_ofReal, div_mul_div_comm]
+
 /-- A decomposition `Z ≃ X ⊠ Yʳᵉᵛ` gives the conjugate Gauss sum on the second factor. -/
 theorem gaussSum_mul_conj (w : Product X Y.reverse Z)
     (hr : PositiveRibbon r) (hs : PositiveRibbon s) (ht : PositiveRibbon t) :
     ribbonGaussSum t = ribbonGaussSum r * conj (ribbonGaussSum s) := by
-  have ht' (j : SimpleClass Y.C) : t.θ.hom.app (w.G.obj j.rep) =
-      (twistScalar ℂ s j)⁻¹ • 𝟙 _ := by
-    have cl := hs.reverse_closure j
-    exact ht.map_closed_crossing (C := Y.reverse.C) w.G w.gg j.rep (j.repᘁ : Y.C) cl
-  rw [w.gaussSum_of_twists ht (twistScalar ℂ r) (fun j => (twistScalar ℂ s j)⁻¹)
-    (hr.map_twist ht w.F w.ff) ht']
-  unfold ribbonGaussSum
-  rw [map_sum]
-  simp only [map_mul,map_pow,hr _,hs _,Complex.conj_ofReal]
-  simp_rw [Complex.inv_eq_conj (ribbonTwist_norm_one s _)]
+  simpa only [integerGaussSum_one] using integerGaussSum_mul_conj w hr hs ht 1
 
 /-- The central charge of `X ⊠ Yʳᵉᵛ` is the ratio of the two phases. -/
 theorem charge_mul_conj (w : Product X Y.reverse Z)

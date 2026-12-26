@@ -54,25 +54,6 @@ theorem pseudoUnitary_iff_positiveRibbon :
 
 variable {r : RibbonStructure C} {s : RibbonStructure D}
 
-/-- A fully faithful braided functor preserves a positive twist on every object. -/
-theorem PositiveRibbon.map_app (hr : PositiveRibbon r) (hs : PositiveRibbon s)
-    (F : C ⥤ D) [F.Additive] [F.Linear ℂ] [F.Braided] (ff : F.FullyFaithful) (X : C) :
-    F.map (r.θ.hom.app X) = s.θ.hom.app (F.obj X) := by
-  obtain ⟨n,v,⟨e⟩⟩ := exists_rep_decomposition ℂ X
-  let V (i : Fin n) := (v i).rep
-  let E := F.mapIso e ≪≫ F.mapBiproduct V
-  apply (cancel_epi E.inv).mp
-  apply biproduct.hom_ext'
-  intro i
-  let f := biproduct.ι V i ≫ e.inv
-  have hf : biproduct.ι (F.obj ∘ V) i ≫ E.inv = F.map f := by simp [E,f]
-  rw [← Category.assoc, ← Category.assoc, hf]
-  have ht : f ≫ r.θ.hom.app X = r.θ.hom.app (v i).rep ≫ f := r.θ.hom.naturality f
-  have hu : F.map f ≫ s.θ.hom.app (F.obj X) = s.θ.hom.app (F.obj (v i).rep) ≫ F.map f :=
-    s.θ.hom.naturality (F.map f)
-  erw [← F.map_comp, ht, F.map_comp, hu, hr.map_twist hs F ff, ← twistScalar_smul_id ℂ r (v i),
-    F.map_smul, F.map_id]
-
 /-- The positive ribbon twist, when it exists, is unique. -/
 theorem PositiveRibbon.unique_twist {s : RibbonStructure C} (hr : PositiveRibbon r) (hs : PositiveRibbon s) :
     r.θ = s.θ := by
@@ -81,30 +62,35 @@ theorem PositiveRibbon.unique_twist {s : RibbonStructure C} (hr : PositiveRibbon
 
 variable [Fintype (SimpleClass C)] [Fintype (SimpleClass D)]
 
-/-- The positive Gauss sum is invariant under linear braided equivalence. -/
-theorem PositiveRibbon.gaussSum_eq (hr : PositiveRibbon r) (hs : PositiveRibbon s)
-    (E : LinearBraidedEquivalence ℂ C D) : ribbonGaussSum r = ribbonGaussSum s := by
+/-- Braided equivalence preserves the twists and dimensions of positive
+ribbons. This applies to arbitrary functions of the two simple scalars. -/
+theorem PositiveRibbon.sum_twist_dimension_eq (hr : PositiveRibbon r) (hs : PositiveRibbon s)
+    (E : LinearBraidedEquivalence ℂ C D) {M : Type*} [AddCommMonoid M] (g : ℂ → ℂ → M) :
+    (∑ i : SimpleClass C, g (twistScalar ℂ r i) (ribbonSimpleDimension r i)) =
+      ∑ j : SimpleClass D, g (twistScalar ℂ s j) (ribbonSimpleDimension s j) := by
   let e := SimpleClass.equivOfEquivalence E.equiv
   let F := E.equiv.functor
-  unfold ribbonGaussSum
   rw [← Equiv.sum_comp e]
   refine Finset.sum_congr rfl fun i _ => ?_
   let f : (e i).rep ≅ F.obj i.rep := SimpleClass.mapRepIso F i
-  have tw : twistScalar ℂ s (e i) = twistScalar ℂ r i := by
-    have h := s.θ.hom.naturality f.hom
-    change f.hom ≫ s.θ.hom.app (F.obj i.rep) = s.θ.hom.app (e i).rep ≫ f.hom at h
-    rw [hr.map_twist hs F E.equiv.fullyFaithfulFunctor, ← twistScalar_smul_id ℂ s (e i)] at h
-    have nz : f.hom ≠ 0 := by
-      intro z
-      apply id_nonzero (e i).rep
-      rw [← f.hom_inv_id, z, zero_comp]
-    apply smul_left_injective ℂ nz
-    change twistScalar ℂ s (e i) • f.hom = twistScalar ℂ r i • f.hom
-    exact (show _ = (twistScalar ℂ s (e i) • 𝟙 (e i).rep) ≫ f.hom by
-      rw [Linear.smul_comp, Category.id_comp]).trans (h.symm.trans (by
-        rw [Linear.comp_smul, Category.comp_id]))
-  rw [tw, hr i, hs (e i), fusionFPDim_iso ℂ f, fusionFPDim_map ℂ F
-    (fun U V => (Functor.Monoidal.μIso F U V).symm) (Functor.Monoidal.εIso F).symm]
+  rw [twistScalar_of_iso s (e i) f (hr.map_twist hs F E.equiv.fullyFaithfulFunctor i),
+    hr i, hs (e i), fusionFPDim_iso ℂ f, fusionFPDim_map ℂ F
+      (fun U V => (Functor.Monoidal.μIso F U V).symm) (Functor.Monoidal.εIso F).symm]
+
+theorem PositiveRibbon.integerGaussSum_eq (hr : PositiveRibbon r) (hs : PositiveRibbon s)
+    (E : LinearBraidedEquivalence ℂ C D) (n : ℤ) : integerGaussSum r n = integerGaussSum s n :=
+  hr.sum_twist_dimension_eq hs E (fun t d => d ^ 2 * t ^ n)
+
+theorem PositiveRibbon.higherCentralCharge_eq (hr : PositiveRibbon r) (hs : PositiveRibbon s)
+    (E : LinearBraidedEquivalence ℂ C D) (n : ℤ) :
+    higherCentralCharge r n = higherCentralCharge s n := by
+  unfold higherCentralCharge
+  rw [hr.integerGaussSum_eq hs E]
+
+/-- The positive Gauss sum is invariant under linear braided equivalence. -/
+theorem PositiveRibbon.gaussSum_eq (hr : PositiveRibbon r) (hs : PositiveRibbon s)
+    (E : LinearBraidedEquivalence ℂ C D) : ribbonGaussSum r = ribbonGaussSum s :=
+  hr.sum_twist_dimension_eq hs E (fun t d => t * d ^ 2)
 
 theorem PositiveRibbon.charge_eq (hr : PositiveRibbon r) (hs : PositiveRibbon s)
     (E : LinearBraidedEquivalence ℂ C D) : multiplicativeCentralCharge r = multiplicativeCentralCharge s := by

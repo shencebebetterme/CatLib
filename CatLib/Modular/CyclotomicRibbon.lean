@@ -7,6 +7,7 @@ module
 
 public import CatLib.Modular.ProjectiveCongruenceOver
 public import CatLib.Modular.ReindexProjective
+public import CatLib.Modular.IntegerGaussSumOver
 public import Canon.FieldTheory.MaxCyclotomic
 import CatLib.QuantumTopology.ModularMatrices
 import Canon.TensorCat.ModularGroupRep.Proofs
@@ -23,7 +24,7 @@ unique projective action.
 public section
 namespace CatLib.FusionCenter
 open CategoryTheory Matrix
-open scoped Classical MatrixGroups
+open scoped Classical MatrixGroups ComplexConjugate
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
 
@@ -65,6 +66,44 @@ theorem sMatrix_mem_maxCyclotomic (i j : I) : r.sMatrix k i j ∈ K := by
   rw [← mul_div_cancel_left₀ (r.sMatrix k i j) u]
   exact (K).div_mem h
     ((K).mul_mem (twistScalar_cyclotomic k r i) (twistScalar_cyclotomic k r j))
+
+theorem integerGaussSumOver_cyclotomic (n : ℤ) : integerGaussSumOver k r n ∈ K :=
+  integerGaussSumOver_mem k r K (twistScalar_cyclotomic k r)
+    (fun i => (K).pow_mem (ribbonDimension_cyclotomic k r i) 2) n
+
+/-- Cyclotomic conjugation changes the sign of any integer index. -/
+theorem cyclotomicConj_integerGaussSumOver (n : ℤ) {z : K}
+    (hz : (z : k) = integerGaussSumOver k r n) :
+    (cyclotomicConj k z : k) = integerGaussSumOver k r (-n) := by
+  let a (i : I) : K := ⟨d i, ribbonDimension_cyclotomic k r i⟩
+  let b (i : I) : K := ⟨t i, twistScalar_cyclotomic k r i⟩
+  have h : z = ∑ i, a i ^ 2 * b i ^ n := by
+    apply Subtype.ext
+    rw [hz, integerGaussSumOver]
+    push_cast
+    rfl
+  have hd (i) : cyclotomicConj k (a i) = a i := cyclotomicConj_ribbonDimension k r i rfl
+  have ht (i) : cyclotomicConj k (b i) = (b i)⁻¹ := by
+    have he := twistScalar_isOfFinOrder k r i (Vafa.simpleTwist_isOfFinOrder k r i)
+    exact cyclotomicConj.apply_eq_inv he.orderOf_pos.ne' (Subtype.ext (pow_orderOf_eq_one (t i)))
+  rw [h, map_sum, integerGaussSumOver]
+  push_cast
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [map_mul, map_pow, map_zpow₀, hd, ht, _root_.inv_zpow, _root_.zpow_neg]
+  rfl
+
+/-- Compatibility with complex conjugation under every complex embedding.
+The embedding only needs to be defined on the cyclotomic subfield. -/
+theorem map_integerGaussSumOver_neg (ι : (K) →+* ℂ) (n : ℤ) :
+    ι ⟨integerGaussSumOver k r (-n), integerGaussSumOver_cyclotomic k r (-n)⟩ =
+      conj (ι ⟨integerGaussSumOver k r n, integerGaussSumOver_cyclotomic k r n⟩) := by
+  let z : K := ⟨integerGaussSumOver k r n, integerGaussSumOver_cyclotomic k r n⟩
+  have h : cyclotomicConj k z =
+      ⟨integerGaussSumOver k r (-n), integerGaussSumOver_cyclotomic k r (-n)⟩ :=
+    Subtype.ext (cyclotomicConj_integerGaussSumOver k r n rfl)
+  rw [← h]
+  exact RootsOfUnityClosure.map_apply_eq_conj (k := k) (cyclotomicConj k).toRingHom
+    (fun ζ ⟨m,hm,hζ⟩ => cyclotomicConj.apply_eq_inv hm hζ) ι z
 
 /-- Both signs are cyclotomic and are exchanged by cyclotomic conjugation,
 even when the category is degenerate. -/

@@ -77,6 +77,15 @@ finite tensor category instances. The supporting proofs are private imports.
   category's exact twist level in the modular case. In the premodular case,
   the twist level of the spherical center works simultaneously for all
   dimensions, twists, Hopf links and both Gauss sums.
+* [The Deligne comparison](../../CatLib/QuantumTopology/DeligneUniversal.lean)
+  also goes from right exact extensions to the Hom and biproduct description.
+  This lets the [summation formula from R569](../../CatLib/QuantumTopology/DeligneMoments.lean)
+  apply to both [Witt products](../../CatLib/FusionCategory/Witt/ProductGaussSums.lean)
+  and [Müger decompositions](../../CatLib/FusionCategory/MugerGaussSums.lean).
+  All signed higher Gauss sums multiply and the twist level is the least
+  common multiple of the two levels. [Reversing the braiding](../../CatLib/Modular/ReverseRibbonData.lean)
+  negates the index. [Cyclotomic conjugation](../../CatLib/Modular/CyclotomicRibbon.lean)
+  does the same in characteristic zero.
 
 ## Rank finiteness
 

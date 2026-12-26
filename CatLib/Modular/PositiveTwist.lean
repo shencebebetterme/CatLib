@@ -6,11 +6,14 @@ Created: 2026-12-10 23:57:22 +08:00
 module
 
 public import CatLib.Modular.CentralCharge
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Basic
+public import CatLib.Modular.ReverseRibbonData
 public import CatLib.CategoryTheory.Monoidal.Duality.MapPairing
 public import CatLib.FusionCategory.EssentialImage
 public import CatLib.FusionCategory.Dimension.ModuleCategory
 public import CatLib.FusionCategory.Dimension.FPCharacter
 public import CatLib.TensorCategory.Unitary.PseudoUnitary
+import CatLib.CategoryTheory.Semisimple.FiniteNaturalMaps
 
 /-! # Detecting the positive ribbon twist by a closed crossing
 
@@ -47,6 +50,33 @@ theorem crossingClosure_map (F : C ⥤ D) [F.Braided] (X Y : C) [ExactPairing X 
 end
 
 namespace FusionCenter
+
+section Scalar
+variable {k : Type*} [Field k] {C : Type*} [Category* C]
+    [BraidedFusionCategory k C] (r : RibbonStructure C)
+
+/-- Scalar twist equations transport through isomorphisms. -/
+theorem scalarTwist_iso {X Y : C} (e : X ≅ Y) {a : k}
+    (hy : r.θ.hom.app Y = a • 𝟙 Y) : r.θ.hom.app X = a • 𝟙 X := by
+  apply (cancel_mono e.hom).mp
+  erw [← show e.hom ≫ r.θ.hom.app Y = r.θ.hom.app X ≫ e.hom from r.θ.hom.naturality e.hom,
+    hy, Linear.smul_comp, Linear.comp_smul, Category.id_comp, Category.comp_id]
+
+/-- The twist on a tensor product with trivial monodromy. -/
+theorem scalarTwist_tensor {X Y : C} (c : Centralizes X Y) {a b : k}
+    (hx : r.θ.hom.app X = a • 𝟙 X) (hy : r.θ.hom.app Y = b • 𝟙 Y) :
+    r.θ.hom.app (X ⊗ Y) = (a * b) • 𝟙 _ := by
+  rw [r.tensor, show (doubleBraiding X Y).hom = 𝟙 _ from c, Category.id_comp, hx, hy]
+  simp [MonoidalCategory.tensorHom_def, Linear.comp_smul, smul_smul, mul_comm]
+
+theorem twistScalar_of_iso [IsAlgClosed k] (i : SimpleClass C) {Y : C}
+    (e : i.rep ≅ Y) {a : k} (hy : r.θ.hom.app Y = a • 𝟙 Y) :
+    twistScalar k r i = a :=
+  smul_left_injective k (id_nonzero i.rep)
+    ((twistScalar_smul_id k r i).trans (scalarTwist_iso r e hy))
+
+end Scalar
+
 
 variable {C D : Type*} [Category* C] [Category* D] [BraidedFusionCategory ℂ C]
     [BraidedFusionCategory ℂ D] (r : RibbonStructure C)
@@ -126,6 +156,26 @@ theorem PositiveRibbon.map_twist (hr : PositiveRibbon r) (hs : PositiveRibbon s)
     s.θ.hom.app (F.obj i.rep) = twistScalar ℂ r i • 𝟙 (F.obj i.rep) := by
   apply hs.map_closed_crossing F ff _ (i.repᘁ : C)
   rw [scalar_twist_closure r _ _ (twistScalar_smul_id ℂ r i).symm, hr.dimension]
+
+/-- A fully faithful braided functor preserves a positive twist on every object. -/
+theorem PositiveRibbon.map_app (hr : PositiveRibbon r) (hs : PositiveRibbon s)
+    (F : C ⥤ D) [F.Additive] [F.Linear ℂ] [F.Braided] (ff : F.FullyFaithful) (X : C) :
+    F.map (r.θ.hom.app X) = s.θ.hom.app (F.obj X) := by
+  have h : (Functor.whiskerRight r.θ.hom F : F ⟶ F) = Functor.whiskerLeft F s.θ.hom := by
+    apply Semisimple.additive_natTrans_ext (IsMultifusionCategory.semisimple (k := ℂ)) F F
+    intro i
+    change F.map (r.θ.hom.app i.rep) = s.θ.hom.app (F.obj i.rep)
+    rw [hr.map_twist hs F ff, ← twistScalar_smul_id ℂ r i, F.map_smul]
+    exact congrArg (fun u => twistScalar ℂ r i • u) (F.map_id i.rep)
+  exact NatTrans.congr_app h X
+
+/-- Reversal preserves the chosen positive ribbon dimensions. -/
+theorem PositiveRibbon.reverse (hr : PositiveRibbon r) :
+    let t := r.reverse
+    letI := reverseBraiding C
+    letI := BraidedFusionCategory.ofExisting ℂ C
+    PositiveRibbon t :=
+  fun i => (reverseRibbon_dimension r i).trans (hr i)
 
 /-- The inverse twist closes the opposite crossing to the same positive dimension. -/
 theorem PositiveRibbon.reverse_closure (hr : PositiveRibbon r) (i : SimpleClass C) :

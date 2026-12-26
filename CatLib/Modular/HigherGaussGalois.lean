@@ -7,7 +7,7 @@ module
 
 public import CatLib.Modular.HandleFormula
 public import CatLib.Modular.HigherGaussSum
-public import CatLib.Modular.AlgebraicGaussSums
+public import CatLib.Modular.IntegerGaussSumOver
 public import CatLib.FusionCategory.Center.ProjectiveGalois
 public import CatLib.NumberTheory.CyclotomicProjection
 
@@ -35,6 +35,9 @@ local notation "u" => fusionUnitClass (C := C) ℂ
 
 /-- The higher Gauss sum with signed exponent. -/
 def integerGaussSum (n : ℤ) : ℂ := ∑ i : L, d i ^ 2 * t i ^ n
+
+theorem integerGaussSum_eq_over (n : ℤ) :
+    integerGaussSum r n = integerGaussSumOver ℂ r n := rfl
 
 @[simp] theorem integerGaussSum_natCast (n : ℕ) :
     integerGaussSum r n = higherGaussSum r n := by
