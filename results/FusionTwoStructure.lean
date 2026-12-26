@@ -11,6 +11,19 @@ public import CatLib.TwoCategory.Structural
 
 open CategoryTheory CatLib CatLib.TwoCategory
 
+/-! ## Marked multifusion and fusion 2-categories -/
+
+#check Gray.IsMultifusion.transparent_iff_retract
+#check Gray.IsMultifusion.centerEval_faithful
+#check Gray.IsMultifusion.centerEval_dominant
+#check Gray.IsMultifusion.exists_marking
+#check Gray.IsMultifusion.Marking.square
+#check Gray.IsMultifusion.Marking.restriction
+#check Gray.WittModel.classification
+#check Gray.IsMultifusion.classification
+#check Gray.IsFusion.fusion_centers
+#check Gray.IsFusion.classification
+
 /-! ## Connectedness and Morita equivalence -/
 
 -- Comparison at the unit recovers the unit component and detects connectedness.

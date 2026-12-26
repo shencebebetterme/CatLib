@@ -5,6 +5,7 @@ Created: 2026-12-12 20:38:44 +08:00
 -/
 module
 
+public import CatLib.TwoCategory.Structural.Classification
 public import CatLib.TwoCategory.Structural.Connected.Presentation
 public import CatLib.TwoCategory.Structural.Connected.Unit
 public import CatLib.TwoCategory.Structural.Cover.Neutral

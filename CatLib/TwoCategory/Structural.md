@@ -2,12 +2,17 @@
 
 [Import](Structural.lean) · [Paper guide](../../docs/papers/Structural.md) · [Examples and axiom checks](../../Tests/InfluentialStructural.lean)
 
+[Classification](Structural/Classification.lean) compares the space of marked multifusion 2-categories with the homotopy pullback of the Witt-class and restriction maps. The [identifying square](Structural/CenterDiagram.lean) uses a faithful dominant functor between symmetric multifusion categories. For a fusion 2-category both of these are fusion. See [the paper guide](../../docs/papers/Structural.md#p108) for the universe and marking conventions.
+
 Start with the comparison at the tensor unit. For a Gray fusion 2-category `G` over an algebraically closed field of characteristic zero, it sends an object `X` to the module category `G.unit ⟶ X` over the braided fusion category `EndMonoidal G.unit`. The comparison is a biequivalence of underlying bicategories **exactly when the input is connected**. Without connectedness it still reconstructs the entire unit component.
 
 ```lean
 import CatLib.TwoCategory.Structural
 open CategoryTheory CatLib CatLib.TwoCategory
 
+#check Gray.IsMultifusion.transparent_iff_retract
+#check Gray.IsMultifusion.Marking.square
+#check Gray.IsFusion.classification
 #check Gray.IsFusion.componentReconstruction
 #check Gray.IsFusion.regularLoops_functor
 #check Gray.IsFusion.reconstruction_iff

@@ -243,3 +243,41 @@ end StructuralTests
 #print axioms StructuralTests.faithful_left
 #print axioms StructuralTests.cancellation
 #print axioms StructuralTests.folded_vacuum
+
+section Marked
+open CategoryTheory.Bicategory
+universe u
+variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
+    {B : Type u} [Bicategory.{u,u} B] [Strict B]
+    [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)]
+    {G : Gray.MonoidStructure B}
+
+-- Recover both equivalences and the comparison without choosing a Kan model.
+example (h : Gray.IsFusion k G) :
+    letI := G.braided
+    ∃ (D : Gray.CenterDiagram k) (l : D.E ≌ h.toIsMultifusion.CentralLoop)
+      (r : D.F ≌ MugerCenter (EndMonoidal G.unit)),
+      CatLib.IsFusionCategory k D.E ∧ CatLib.IsFusionCategory k D.F ∧
+        Nonempty (l.functor ⋙ h.toIsMultifusion.centerEval ≅ D.π ⋙ r.functor) := by
+  obtain ⟨D, m, _, e, f, _⟩ := h.classification
+  exact ⟨D, m.centralEquiv, m.transparentEquiv, e, f, ⟨m.square⟩⟩
+
+-- The same class map works over two unrelated diagrams.
+example (D D' : Gray.CenterDiagram k) :
+    ∃ M : Gray.WittModel k, Nonempty (D.markedSpace ⟶ M.squares D) ∧
+      Nonempty (D'.markedSpace ⟶ M.squares D') := by
+  obtain ⟨M, hm⟩ := Gray.WittModel.classification k
+  exact ⟨M, ⟨(hm D).choose⟩, ⟨(hm D').choose⟩⟩
+
+end Marked
+
+#print axioms Gray.IsMultifusion.transparent_iff_retract
+#print axioms Gray.IsMultifusion.centerEval_faithful
+#print axioms Gray.IsMultifusion.centerEval_dominant
+#print axioms Gray.IsMultifusion.exists_marking
+#print axioms Gray.IsMultifusion.Marking.square
+#print axioms Gray.IsMultifusion.Marking.restriction
+#print axioms Gray.WittModel.classification
+#print axioms Gray.IsMultifusion.classification
+#print axioms Gray.IsFusion.fusion_centers
+#print axioms Gray.IsFusion.classification
