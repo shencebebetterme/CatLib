@@ -7,6 +7,7 @@ module
 
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Coend
 public import CatLib.TensorCategory.Center.FiniteMugerCriterion
+import CatLib.QuantumTopology.Abelian
 import Canon.Lemmas.TensorCat.Shimizu.DualTranslation
 import Canon.Lemmas.TensorCat.Shimizu.Nondegenerate
 
@@ -33,25 +34,6 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 section Comparison
 variable {C : Type*} [Category* C] [Abelian C]
 
-private theorem finiteLength_of_series {X : C} (s : ObjectCompositionSeries X) :
-    TensorCat.HasFiniteLength X := by
-  induction s with
-  | zero h => exact .zero _ h
-  | snoc S h simple _ ih => exact .step S.f S.g S.zero h.mono_f ⟨h.gIsCokernel⟩ ih simple
-
-private theorem finiteAbelian (k : Type*) [Field k] [Linear k C] [FiniteAbelianCategory k C] :
-    TensorCat.IsFiniteAbelian k C where
-  abelian := ⟨inferInstance, rfl⟩
-  finite_hom := LocallyFinite.hom_finite (k := k)
-  hasFiniteLength X := (LocallyFinite.finite_length (k := k) X).elim finiteLength_of_series
-  enoughProjectives := inferInstance
-  finite_simples := by
-    let := SimpleClass.fintype k C
-    let e := (Fintype.equivFin (SimpleClass C)).symm
-    refine ⟨_,fun i => (e i).rep,fun _ => inferInstance,fun X hX => ?_⟩
-    obtain ⟨i,hi⟩ := e.surjective (SimpleClass.of X)
-    exact ⟨i,⟨by change X ≅ (e i).rep; rw [hi]; exact (SimpleClass.repOfIso X).symm⟩⟩
-
 private theorem trivialMuger_iff [MonoidalCategory C] [BraidedCategory C]
     [MonoidalPreadditive C] :
     TensorCat.HasTrivialMugerCenter C ↔ IsMugerNondegenerate C := by
@@ -76,7 +58,7 @@ end Comparison
 theorem hasCoend_of_finiteTensor (k : Type u) [Field k] [IsAlgClosed k] (C : Type (u+1))
     [Category.{u} C] [FiniteTensorCategory k C] :
     HasCoend (HopfDouble.integrand (𝟭 C) (𝟭 C)) := by
-  let := finiteAbelian (C := C) k
+  let := QuantumTopology.finiteAbelian (C := C) k
   let : Simple (𝟙_ C) := RingCategory.simpleUnit k
   obtain ⟨P,_,_,_,T,_,hT⟩ := TensorCat.IsFiniteAbelian.exists_isDeligneTensorProduct k C C
   obtain ⟨M,hM,_,_,⟨ψ⟩⟩ := hT.exists_multiplication ⟨inferInstance⟩
@@ -159,7 +141,7 @@ local notation "ω" => coendPairing C
 Müger center. This direction needs no dimension comparison of the two Hom spaces. -/
 theorem isMugerNondegenerate_of_injective_pairingMap
     (h : Function.Injective (pairingMap ω)) : IsMugerNondegenerate C := by
-  let := finiteAbelian (C := C) k
+  let := QuantumTopology.finiteAbelian (C := C) k
   let : Simple (𝟙_ C) := RingCategory.simpleUnit k
   obtain ⟨hc,hp⟩ := (TensorCat.isRightCoendPairing_iff_isLeftCoendPairing
     (dualCoend (C := C)) ω).mp ⟨dualCoend, coendPairing_spec⟩
@@ -170,7 +152,7 @@ theorem isMugerNondegenerate_of_injective_pairingMap
 center is trivial. We only need an auxiliary factorization functor here. -/
 theorem isIso_pairingTranspose_of_isMugerNondegenerate
     (h : IsMugerNondegenerate C) : IsIso (pairingTranspose ω) := by
-  let := finiteAbelian (C := C) k
+  let := QuantumTopology.finiteAbelian (C := C) k
   let : Simple (𝟙_ C) := RingCategory.simpleUnit k
   obtain ⟨hc,hp⟩ := (TensorCat.isRightCoendPairing_iff_isLeftCoendPairing
     (dualCoend (C := C)) ω).mp ⟨dualCoend, coendPairing_spec⟩
