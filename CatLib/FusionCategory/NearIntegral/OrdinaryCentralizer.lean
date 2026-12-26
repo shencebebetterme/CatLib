@@ -42,14 +42,13 @@ open ModularDimension
 theorem negative_difference (dim : pivotalDimension ℂ p ρ.rep = (D:ℂ)) (X : C) :
     h.negativeCharacter (of X) - pivotalDimension ℂ p X =
     (Module.finrank ℂ (ρ.rep ⟶ X) : ℂ) * ((κ:ℂ) - 2 * (D:ℂ)) := by
-  rw [of_eq_sum_simples ℂ,map_sum,pivotalDimension_sum_simples,← sum_sub_distrib,sum_eq_single ρ]
+  rw [of_eq_sum_simples ℂ,map_sum,pivotalDimension_sum_simples,← sum_sub_distrib,sum_eq_single_of_mem ρ (mem_univ _)]
   · rw [zsmul_eq_mul,map_mul,map_intCast,Int.cast_natCast,h.negative_exceptional,
       Complex.ofReal_sub,Complex.ofReal_natCast,dim]
     ring
   · intro i _ ne
     rw [zsmul_eq_mul,map_mul,map_intCast,Int.cast_natCast,h.negative_ordinary ne,
       h.pivotal_dimension p ne,sub_self]
-  · simp
 
 variable [Fintype (SimpleClass (Center C))] {U : ClosedSimpleClasses ℂ C}
     (mem : ∀ i, U.mem i ↔ i ≠ ρ)

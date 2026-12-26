@@ -38,7 +38,7 @@ private theorem inverse_right (V : A ⥤ B) [V.Monoidal] [V.IsEquivalence]
   have u : MonoidallyIsomorphic (𝟭 A ⋙ V) V :=
     ⟨V.leftUnitor,inferInstanceAs (NatTrans.IsMonoidal V.leftUnitor.hom)⟩
   exact MonoidallyIsomorphic.cancel V <| (assoc _ _ _).trans <|
-    (w.whiskerLeft _).trans ((rightUnitor V).trans u.symm)
+    (w.whiskerLeft _).trans ((MonoidallyIsomorphic.rightUnitor V).trans u.symm)
 
 private theorem forget_section [BraidedCategory A] :
     MonoidallyIsomorphic (Center.ofBraided A ⋙ Center.forget A) (𝟭 A) := by
