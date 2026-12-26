@@ -63,7 +63,7 @@ include h in
 theorem sum_ordinary (f : I → ℂ) (a : f (u) = 1) (z : f ρ = 0) :
     ∑ i, f i = (∑ i ∈ R, f i) + 1 := by
   rw [← sum_erase_add _ _ (mem_univ ρ),z,add_zero,
-    ← sum_erase_add _ _ (show u ∈ T by simp [(unit_data h).1]),a]
+    ← sum_erase_add _ _ (mem_erase.mpr ⟨(unit_data h).1,mem_univ _⟩),a]
 
 omit [Fintype (SimpleClass (Center C))] in
 include h in

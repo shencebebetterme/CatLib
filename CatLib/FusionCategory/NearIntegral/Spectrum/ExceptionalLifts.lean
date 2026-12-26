@@ -115,12 +115,11 @@ theorem pure_lift (sf : Squarefree (N*(m^2*N+4))) (i : L) (a : A i = 0) :
   have q := hom_finrank_map_eq_sum_simples ℂ (𝟭 C) i.rep.1 i.rep.1
   dsimp only [Functor.id_obj] at q
   have t : Module.finrank ℂ (i.rep.1 ⟶ i.rep.1) = 1 := by
-    rw [q,sum_eq_single ρ]
+    rw [q,sum_eq_single_of_mem ρ (mem_univ _)]
     · rw [← simple_hom_finrank_swap ℂ ρ.rep,show Module.finrank ℂ (ρ.rep ⟶ i.rep.1) = 1 from one]
     · intro j _ ne
       have z : coeff i j = 0 := of_not_not fun e => (positive_mass h ne e).ne' a
       rw [show Module.finrank ℂ (j.rep ⟶ i.rep.1) = 0 from z,zero_mul]
-    · simp
   have := (IsMultifusionCategory.semisimple (k:=ℂ) i.rep.1).simple_of_end_finrank_one ℂ t
   obtain ⟨f,hf⟩ := Module.finrank_pos_iff_exists_ne_zero.mp
     (show 0 < Module.finrank ℂ (ρ.rep ⟶ i.rep.1) from show 0 < coeff i ρ by rw [one]; exact Nat.one_pos)
