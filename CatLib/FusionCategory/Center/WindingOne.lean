@@ -42,7 +42,7 @@ theorem centerWindingOneFormula : CenterWindingOneFormula p r ht := by
   let perm := (fusionDualClass_involutive (C := Center C) ℂ).toPerm δ
   let w := δ i
   let e : (w.repᘁ : Center C) ≅ i.rep :=
-    (@SimpleClass.repOfIso _ _ _ (w.repᘁ : Center C) (simple_rightDual ℂ w.rep)).symm ≪≫
+    (fusionDualClassRepIso ℂ w).symm ≪≫
       eqToIso (congrArg SimpleClass.rep (fusionDualClass_involutive ℂ i))
   have trace := induction_monodromy_inverseTwist_generalizedIndicator p hs r ht w.rep i e (Vᘁ : C) m
   have spectral := induction_inverseTwist_monodromy_spectral p r ht w (Vᘁ : C) (m+1)

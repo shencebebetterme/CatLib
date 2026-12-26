@@ -292,7 +292,7 @@ theorem selfDual_of_real (b : L)
     Nonempty (b.rep.1 ≅ b.rep.1ᘁ) := by
   let a := fusionDualClass ℂ b
   let e := (Center.forget C).mapIso
-    (@SimpleClass.repOfIso _ _ _ (b.repᘁ : Center C) (simple_rightDual ℂ b.rep))
+    (fusionDualClassRepIso ℂ b)
   suffices Nonempty (b.rep.1 ≅ a.rep.1) from this.map fun q => q ≪≫ e
   let (X : C) : Projective X := FusionCategory.projective ℂ _
   apply projective_iso_of_finrank_hom_simple ℂ

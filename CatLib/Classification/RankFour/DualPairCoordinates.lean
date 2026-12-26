@@ -60,7 +60,7 @@ theorem ordinary_coordinates (O : PairForm) (tab : ∀ i j k, (categoryTable ℂ
   have unit : h 0=1 := by simp [h,u,GrothendieckRing.of_iso (fusionUnitClassRepIso (C := C) ℂ),GrothendieckRing.of_unit]
   have pair : h 3 = h 2 := by
     let i := x 2
-    have e : (fusionDualClass ℂ i).rep ≅ (i.repᘁ : C) := @SimpleClass.repOfIso _ _ _ _ (simple_rightDual ℂ _)
+    have e : (fusionDualClass ℂ i).rep ≅ (i.repᘁ : C) := fusionDualClassRepIso ℂ _
     have eq := (congrArg χ (GrothendieckRing.of_iso e)).trans (ModularDimension.character_rightDual χ hχ i.rep)
     change χ (GrothendieckRing.of (fusionDualClass ℂ (x 2)).rep) = h 2 at eq
     rwa [dual] at eq

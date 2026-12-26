@@ -94,7 +94,7 @@ private theorem positiveClass_dual (i : SimpleClass C) :
   let z := SphericalCover.signedRepIso (comparison (C := C)) false (fusionDualClass ℂ i) ≪≫ f ≪≫
     uniformDual C false i.rep ≪≫ dualIso (SphericalCover.signedRepIso (comparison (C := C)) false i)
   let r : (fusionDualClass ℂ (positiveClass C i)).rep ≅ ((positiveClass C i).repᘁ : Cover C) :=
-    @SimpleClass.repOfIso _ _ _ _ (simple_rightDual ℂ _)
+    fusionDualClassRepIso ℂ _
   exact (fusionDualClass ℂ (positiveClass C i)).of_rep.symm.trans
     ((SimpleClass.of_eq_iff.mpr ⟨r ≪≫ z.symm⟩).trans (positiveClass C (fusionDualClass ℂ i)).of_rep)
 

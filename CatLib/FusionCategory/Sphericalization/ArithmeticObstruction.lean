@@ -85,7 +85,7 @@ theorem actual_numericalConditions {r : ℕ} (e : Fin r ≃ SimpleClass C)
     rcases mult with ordinary|signed
     · obtain ⟨χ,row⟩ := ModularDimension.character_of_table e d (unit.trans_ne one_ne_zero) ordinary
       have dual (i : Fin r) : χ (GrothendieckRing.of ((e i).repᘁ : C)) = d (e.symm (fusionDualClass ℂ (e i))) := by
-        let g : (fusionDualClass ℂ (e i)).rep ≅ ((e i).repᘁ : C) := @SimpleClass.repOfIso _ _ _ _ (simple_rightDual ℂ _)
+        let g : (fusionDualClass ℂ (e i)).rep ≅ ((e i).repᘁ : C) := fusionDualClassRepIso ℂ _
         rw [← GrothendieckRing.of_iso g, ← row, e.apply_symm_apply]
       have eq : dualCodegree χ = ∑ i, d i * d (e.symm (fusionDualClass ℂ (e i))) := by
         unfold dualCodegree

@@ -32,7 +32,7 @@ theorem annular_indicator_reciprocity_of_le (Y : C) (a b : ℕ) (h : a ≤ b) (i
       generalizedIndicator p r ht (fusionDualClass ℂ i) Y b ((a+1:ℕ):ℤ) := by
   classical
   let e : (i.repᘁ : Center C) ≅ (fusionDualClass ℂ i).rep :=
-    (@SimpleClass.repOfIso _ _ _ (i.repᘁ : Center C) (simple_rightDual ℂ i.rep)).symm
+    (fusionDualClassRepIso ℂ i).symm
   change ∑ _, _ = _
   rw [annular_word_trace_reciprocity p hs r ht Y a b i,annularTransferLeftLinear_word p r ht Y a b h,
     trace_centralRotation_pow_iso p r ht e]

@@ -47,7 +47,7 @@ private theorem test_lift_simple (t : 𝟭 M ⟶ actionLeft M P) (m : M) (i : Si
     i.rep ⊴ₗ lift k C P t m ≫ test (U) E i.rep m = t.app (i.rep ⊙ₗ m) := by
   let j := fusionDualClass k i
   let e : (j.repᘁ : C) ≅ i.rep :=
-    (@SimpleClass.repOfIso _ _ _ (j.repᘁ : C) (simple_rightDual k j.rep)).symm ≪≫
+    (fusionDualClassRepIso k j).symm ≪≫
       eqToIso (congrArg SimpleClass.rep (fusionDualClass_involutive k i))
   have q : (j.repᘁ : C) ⊴ₗ lift k C P t m ≫ test (U) E (j.repᘁ) m = t.app ((j.repᘁ : C) ⊙ₗ m) := by
     rw [← components_apply, lift, Equiv.apply_symm_apply]

@@ -82,7 +82,7 @@ underlying class and preserves its sign. -/
 def signedObjectDual (b : Bool) (i : SimpleClass C) :
     signedObject C b (fusionDualClass ℂ i) ≅ ((signedObject C b i)ᘁ : Cover C) := by
   let j := comparison (C := C)
-  let base : (fusionDualClass ℂ i).rep ≅ (i.repᘁ : C) := @SimpleClass.repOfIso _ _ _ _ (simple_rightDual ℂ _)
+  let base : (fusionDualClass ℂ i).rep ≅ (i.repᘁ : C) := fusionDualClassRepIso ℂ _
   let uniform (k : SimpleClass C) : signedObject C b k ≅ SphericalCover.uniform j b k.rep :=
     (signedObjectIso C b k).symm ≪≫ SphericalCover.signedRepIso j b k
   exact uniform _ ≪≫ (SphericalCover.uniformFunctor j b).mapIso base ≪≫ uniformDual C b i.rep ≪≫ dualIso (uniform i)

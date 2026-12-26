@@ -65,7 +65,7 @@ def integralClasses (C : Type*) [Category* C] [FusionCategory k C]
   unit := ⟨1, by rw [fusionFPDim_iso k (fusionUnitClassRepIso k), fusionFPDim_unit, Int.cast_one]⟩
   dual i hi := by
     let e : (fusionDualClass k i).rep ≅ (i.repᘁ : C) :=
-      @SimpleClass.repOfIso _ _ _ _ (simple_rightDual k i.rep)
+      fusionDualClassRepIso k i
     simpa only [fusionFPDim_iso k e, fusionFPDim_dual_rep] using hi
   mul i j l hi hj m := by
     obtain ⟨a, ha⟩ := hi

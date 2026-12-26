@@ -73,7 +73,7 @@ theorem ordinaryCodegree_pullback [Fintype (SimpleClass (Cover C))] (χ : Grothe
     rw [val,one_mul]
     cases b <;> rfl
   have dual (i : SimpleClass C) : d (fusionDualClass ℂ i) = χ (GrothendieckRing.of (i.repᘁ : C)) := by
-    let g : (fusionDualClass ℂ i).rep ≅ (i.repᘁ : C) := @SimpleClass.repOfIso _ _ _ _ (simple_rightDual ℂ _)
+    let g : (fusionDualClass ℂ i).rep ≅ (i.repᘁ : C) := fusionDualClassRepIso ℂ _
     exact congrArg χ (GrothendieckRing.of_iso g)
   exact (characterCodegree_of_sectorValues ρ d (fun _ => 1) (by simp) row).trans (by simp only [dual,dualCodegree,d])
 

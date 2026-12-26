@@ -55,7 +55,7 @@ theorem globalFPDim_mem_liftDimensionField (K : Subfield ℂ)
 
 
 theorem simpleDimension_dual (i : SimpleClass C) : simpleDimension C (fusionDualClass ℂ i) = simpleDimension C i := by
-  let e : (fusionDualClass ℂ i).rep ≅ (i.repᘁ : C) := @SimpleClass.repOfIso _ _ _ _ (simple_rightDual ℂ _)
+  let e : (fusionDualClass ℂ i).rep ≅ (i.repᘁ : C) := fusionDualClassRepIso ℂ _
   have eq := quantumDimension_conjugate ℂ e _ _ ((comparison (C := C)).hom.naturality e.hom)
   change simpleDimension C (fusionDualClass ℂ i) = quantumDimension ℂ (comparison.hom.app (i.repᘁ : C)) at eq
   rw [eq, comparison_mate]

@@ -49,7 +49,7 @@ private theorem pairing_twice {W : Type*} [AddCommGroup W] [Module ℂ W] (L : M
   have dual (b i) : ρ (GrothendieckRing.of (fusionDualClass ℂ (e (b,i))).rep) =
       sectorSign signed b • d (fusionDualClass ℂ i) := by
     let X := (e (b,i)).rep
-    let g : (fusionDualClass ℂ (e (b,i))).rep ≅ (Xᘁ : Cover C) := @SimpleClass.repOfIso _ _ _ _ (simple_rightDual ℂ _)
+    let g : (fusionDualClass ℂ (e (b,i))).rep ≅ (Xᘁ : Cover C) := fusionDualClassRepIso ℂ _
     let f := g ≪≫ (dualIso (signedObjectIso C b i)).symm ≪≫ (signedObjectDual C b i).symm
     exact (congrArg ρ (GrothendieckRing.of_iso f)).trans (val b _)
   rw [←e.sum_comp,Fintype.sum_prod_type,Fintype.sum_bool]

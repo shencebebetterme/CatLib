@@ -79,7 +79,7 @@ theorem spherical_of_resigned (b : SimpleClass C → Bool)
   have simpleCase (S : C) [Simple S] : pivotalDimension ℂ p S = pivotalDimension ℂ p (Sᘁ : C) := by
     let i := SimpleClass.of S
     let u : i.rep ≅ S := SimpleClass.repOfIso _
-    let d : (fusionDualClass ℂ i).rep ≅ (i.repᘁ : C) := @SimpleClass.repOfIso _ _ _ _ (simple_rightDual ℂ _)
+    let d : (fusionDualClass ℂ i).rep ≅ (i.repᘁ : C) := fusionDualClassRepIso ℂ _
     exact (iso u).symm.trans (((real i).symm.trans (pivotalDimension_dual_conj p i).symm).trans
       (iso (d ≪≫ (dualIso u).symm)))
   refine ⟨p, fun X => ?_⟩

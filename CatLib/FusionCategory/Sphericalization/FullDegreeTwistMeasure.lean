@@ -58,7 +58,7 @@ theorem selfDualSimples_of_full_degree (full : Module.finrank ℚ (dimensionFiel
     have lt : s.card < Fintype.card (SimpleClass C) := Finset.card_erase_lt_of_mem (Finset.mem_univ i)
     omega
   exact ⟨(eqToIso (congrArg SimpleClass.rep same)).symm ≪≫
-    @SimpleClass.repOfIso _ _ _ (i.repᘁ : C) (simple_rightDual ℂ i.rep)⟩
+    fusionDualClassRepIso ℂ i⟩
 
 /-- For self-dual simples the two choices of sphericalization generate the
 same field. Their chosen dimensions can differ by a sign on each simple. -/

@@ -243,7 +243,7 @@ theorem positiveActionBasis_isBased :
       (Pi.basisFun ℤ L).repr (B.basis i • Pi.basisFun ℤ L t) s
     rw [B.anti_basis,actionOnSimples_entry k ss Q,actionOnSimples_entry k ss Q,indices_dual k Q]
     let X := (Q.indices i).rep
-    let e := @SimpleClass.repOfIso _ _ _ (Xᘁ) (simple_rightDual k X)
+    let e := fusionDualClassRepIso k (Q.indices i)
     have d : moduleActionMatrix (M := M) k (fusionDualClass k (Q.indices i)).rep =
         moduleActionMatrix (M := M) k (Xᘁ) := by
       rw [← moduleActionRepresentation_of k ss,← moduleActionRepresentation_of k ss]

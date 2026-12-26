@@ -61,7 +61,7 @@ theorem of_character (χ : GrothendieckRing C →+* ℂ) : Witness C (dualCodegr
     simp [representationCodegree,e,dualCodegree,mul_comm]
     refine Finset.sum_congr rfl fun i _ => ?_
     let e : (fusionDualClass ℂ i).rep ≅ (i.repᘁ : C) :=
-      @SimpleClass.repOfIso _ _ _ (i.repᘁ : C) (simple_rightDual ℂ i.rep)
+      fusionDualClassRepIso ℂ i
     rw [GrothendieckRing.of_iso e]
   rw [← eq]
   exact of_representation ρ irr

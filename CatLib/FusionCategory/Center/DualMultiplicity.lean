@@ -47,7 +47,7 @@ its induced multiplicity. This also holds for non-simple `V`. -/
 theorem dual_restriction_multiplicity (j : SimpleClass (Center C)) (V : C) :
     Module.finrank k ((fusionDualClass k j).rep.1 ⟶ (Vᘁ : C)) =
       Module.finrank k (j.rep.1 ⟶ V) := by
-  let e := @SimpleClass.repOfIso _ _ _ (j.repᘁ : Center C) (simple_rightDual k j.rep)
+  let e := fusionDualClassRepIso k j
   exact (Linear.homCongr k ((Center.forget C).mapIso e) (Iso.refl (Vᘁ : C))).finrank_eq.trans
     (rightDual_hom_finrank k j.rep.1 V)
 
