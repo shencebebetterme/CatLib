@@ -182,6 +182,7 @@ theorem transfer_block_trace_nonunit (p : PivotalStructure C) (x : SimpleClass C
   have hz (f : 𝟙_ C ⟶ (x.repᘁ : C)) : f = 0 := by
     by_contra hf
     let := (isIso_iff_nonzero f).mpr hf
+    let := RightRigidCategory.rightDual (𝟙_ C)
     let e : x.rep ≅ 𝟙_ C := p.iso.app x.rep ≪≫ dualIso (asIso f) ≪≫
       rightDualIso (RightRigidCategory.rightDual (𝟙_ C)).exact exactPairingUnit
     exact hx ((SimpleClass.eq_fusionUnitClass_iff k).mpr ⟨e⟩)
