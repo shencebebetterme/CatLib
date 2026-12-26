@@ -6,6 +6,7 @@ Created: 2026-12-12 16:11:26 +08:00
 module
 
 public import CatLib.TwoCategory.Sums
+public import CatLib.TwoCategory.ObjectEquivalence
 public import CatLib.TwoCategory.Generator
 public import CatLib.CategoryTheory.Semisimple.SupportedObjects
 public import CatLib.TwoCategory.TwoVect.Rank
@@ -65,25 +66,6 @@ theorem ProductCone.couniversal_of_adjoints {B : Type*} [Bicategory B] [HasAdjoi
         (p.liftπ r i).symm
 
 variable {B : Type*} [Bicategory B] {P Q : B}
-
-/-- Postcomposition with an object equivalence is a local equivalence. -/
-def postcompEquivalence (e : Bicategory.Equivalence P Q) (Z : B) :
-    CategoryTheory.Equivalence (Z ⟶ P) (Z ⟶ Q) :=
-  CategoryTheory.Equivalence.mk (postcomp Z e.hom) (postcomp Z e.inv)
-    ((rightUnitorNatIso Z P).symm ≪≫ (postcomposing Z P P).mapIso e.unit ≪≫
-      (associatorNatIsoLeft Z e.hom e.inv).symm)
-    (associatorNatIsoLeft Z e.inv e.hom ≪≫ (postcomposing Z Q Q).mapIso e.counit ≪≫
-      rightUnitorNatIso Z Q)
-
-/-- Precomposition with the inverse equivalence is a local equivalence. -/
-def precompInvEquivalence (e : Bicategory.Equivalence P Q) (Z : B) :
-    CategoryTheory.Equivalence (P ⟶ Z) (Q ⟶ Z) :=
-  CategoryTheory.Equivalence.mk (precomp Z e.inv) (precomp Z e.hom)
-    ((leftUnitorNatIso P Z).symm ≪≫ (precomposing P P Z).mapIso e.unit ≪≫
-      associatorNatIsoRight e.hom e.inv Z)
-    ((associatorNatIsoRight e.inv e.hom Z).symm ≪≫ (precomposing Q Q Z).mapIso e.counit ≪≫
-      leftUnitorNatIso Q Z)
-
 variable {ι : Type*} {D : ι → B}
 
 /-- Projection and inclusion across a change of apex have the same

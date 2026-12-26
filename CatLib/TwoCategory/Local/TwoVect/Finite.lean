@@ -24,15 +24,6 @@ open CategoryTheory Bicategory MonoidalCategory
 set_option backward.isDefEq.respectTransparency false
 universe u
 
-/-- Object simplicity is invariant under bicategorical equivalence.
-The images of the two identities in `X ⟶ Y` are related by the unitors. -/
-theorem simpleObject_iff_of_equivalence {B : Type*} [Bicategory B]
-    [∀ X Y : B, Abelian (X ⟶ Y)] {X Y : B} (e : Bicategory.Equivalence X Y) :
-    SimpleObject X ↔ SimpleObject Y :=
-  (simple_obj_iff (postcompEquivalence e X).functor (𝟙 X)).symm.trans
-    ((Simple.iff_of_iso (Bicategory.leftUnitor e.hom ≪≫ (Bicategory.rightUnitor e.hom).symm)).trans
-      (simple_obj_iff (precompInvEquivalence (reverse e) Y).functor (𝟙 Y)))
-
 namespace TwoVect.LocalModule
 variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
     {A : TwoVect.{u,u+1} k} [MonoidalCategory A.carrier] [RigidCategory A.carrier]

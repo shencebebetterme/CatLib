@@ -5,8 +5,7 @@ Created: 2026-12-12 19:23:47 +08:00
 -/
 module
 
-public import CatLib.TwoCategory.Components
-public import CatLib.TwoCategory.Condensation.Splitting
+public import CatLib.TwoCategory.SimpleInclusion
 public import CatLib.TwoCategory.Rewriting
 public import CatLib.TwoCategory.TwoVect.Sums
 import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
@@ -85,22 +84,6 @@ theorem unit_isIso_of_rank_one [SimpleObject X] [Simple f]
     change e.hom ≫ t ≫ p = e.hom ≫ t ≫ q
     rw [← Category.assoc, ← Category.assoc, ← he, Linear.smul_comp, Linear.smul_comp, h]
   exact isIso_of_mono_of_epi a.unit
-
-include k in
-/-- The triangle implies that whiskering the counit gives an isomorphism.
-The split counit makes this whiskering faithful. -/
-theorem counit_isIso_of_unit_isIso [SimpleObject Y]
-    (a : Bicategory.Adjunction f g) (hf : ¬ IsZero f) [IsIso a.unit] : IsIso a.counit := by
-  let := counit_isSplitEpi k a hf
-  let c : Condensation X Y := ⟨f,g,⟨section_ a.counit, a.counit, IsSplitEpi.id _⟩⟩
-  have h : IsIso (leftZigzag a.unit a.counit) := by rw [a.left_triangle]; infer_instance
-  have m : Mono (f ◁ a.counit) := by
-    have t : IsIso (f ◁ a.counit) := by
-      simpa only [leftZigzag, bicategoricalComp, isIso_comp_left_iff] using h
-    infer_instance
-  let : Mono a.counit := ⟨fun _ _ eq => c.whiskerLeft_injective
-    ((cancel_mono (f ◁ a.counit)).mp (by rw [← whiskerLeft_comp, ← whiskerLeft_comp, eq]))⟩
-  exact isIso_of_mono_of_epi _
 
 /-- Every simple arrow out of a simple object with rank-one loops and
 into another simple object is an equivalence. -/
