@@ -40,8 +40,10 @@ variable (C) in
 /-- Taking duals reverses the order in a based fusion ring. -/
 def reverse : TensorConstituents k C Cᴹᵒᵖ where
   occurs i x := Nonempty (x.rep.unmop ≅ (i.repᘁ : C))
-  unit := ⟨(unmopEquiv C).functor.mapIso (fusionUnitClassRepIso k) ≪≫
-    FusionCenter.unitRightDual.symm ≪≫ dualIso (fusionUnitClassRepIso k)⟩
+  unit := by
+    let := RightRigidCategory.rightDual (𝟙_ C)
+    exact ⟨(unmopEquiv C).functor.mapIso (fusionUnitClassRepIso k) ≪≫
+      FusionCenter.unitRightDual.symm ≪≫ dualIso (fusionUnitClassRepIso k)⟩
   dual := by
     rintro i x ⟨e⟩
     let := simple_rightDual k i.rep
@@ -69,6 +71,7 @@ def reverse : TensorConstituents k C Cᴹᵒᵖ where
     simpa using congrArg (fun g => b.hom ≫ g ≫ t.inv) h
   from_unit := by
     rintro x ⟨e⟩
+    let := RightRigidCategory.rightDual (𝟙_ C)
     let U := (unmopEquiv C).functor
     let a : U.obj x.rep ≅ U.obj (fusionUnitClass (C := Cᴹᵒᵖ) k).rep :=
       e ≪≫ dualIso (fusionUnitClassRepIso k).symm ≪≫ FusionCenter.unitRightDual ≪≫
