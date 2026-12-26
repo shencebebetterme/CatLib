@@ -5,6 +5,7 @@ Created: 2026-12-11 14:52:12 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.FiniteBiproduct
 public import CatLib.CategoryTheory.Abelian.ProjectiveDecomposition
 public import CatLib.CategoryTheory.Abelian.Filtrations
 
@@ -156,11 +157,7 @@ theorem mapProjectives_apply (Q : C) [Projective Q] :
   let V := fun a : (i : SimpleClass C) × Fin (μ i) => P.obj a.1
   have dim (j : SimpleClass C) : Module.finrank k (F.obj Q ⟶ j.rep) =
       ∑ i, μ i * Module.finrank k (F.obj (P.obj i) ⟶ j.rep) := by
-    have : PreservesBiproduct V F := by
-      -- The finite indexing type can live above the universe of `Type 0`.
-      refine ⟨fun hb => ⟨isBilimitOfTotal _ ?_⟩⟩
-      simp_rw [F.mapBicone_π, F.mapBicone_ι, ← F.map_comp]
-      erw [← F.map_sum, ← F.map_id, IsBilimit.total hb]
+    have := preservesLargeFiniteBiproduct F V
     let e := F.mapIso (P.decomposition k hs Q) ≪≫ F.mapBiproduct V
     rw [((Linear.homCongr k e (Iso.refl j.rep)).trans
       (biproductHomLinearEquiv k (F.obj ∘ V) j.rep)).finrank_eq,

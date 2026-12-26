@@ -5,6 +5,7 @@ Created: 2026-12-17 18:13:35 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.FiniteBiproduct
 public import CatLib.FusionCategory.Witt.GluingFactor
 public import CatLib.FusionCategory.Witt.LagrangianExtension
 
@@ -45,10 +46,7 @@ theorem Model.lift_lagrangian_blocks (Z : Model k) (A : Z.C) [MonObj A]
   let : IsCommMonObj L.X := lag.1.1.1
   let D : CommMon (LocalModules A) := CommMon.mk L.X
   let F := LocalModules.forget A
-  have : PreservesBiproduct B F := by
-    refine ⟨fun hb => ⟨isBilimitOfTotal _ ?_⟩⟩
-    simp_rw [F.mapBicone_π, F.mapBicone_ι, ← F.map_comp]
-    erw [← F.map_sum, ← F.map_id, IsBilimit.total hb]
+  have := preservesLargeFiniteBiproduct F B
   exact ⟨((ambientAlgebra A).obj D).toMon,
     (ambientAlgebra_lagrangian_iff k A h Z.nd D).mpr lag,
     ⟨F.mapIso blocks ≪≫ F.mapBiproduct B ≪≫ biproduct.mapIso e⟩⟩

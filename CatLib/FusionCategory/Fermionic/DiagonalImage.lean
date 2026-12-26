@@ -5,6 +5,7 @@ Created: 2026-12-19 00:28:39 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.FiniteBiproduct
 public import CatLib.FusionCategory.Fermionic.DiagonalAlgebra
 
 /-! # Transporting a diagonal algebra to a product of extensions -/
@@ -34,10 +35,7 @@ private theorem map_algebra {P : Type 1} [Category.{0} P] [BraidedFusionCategory
       Nonempty (A.X ≅ ⨁ fun i : SimpleClass B.C => F.obj i.rep ⊗
         G.obj (fusionDualClass ℂ i).rep) := by
   let := h.1.1
-  have : PreservesBiproduct V R := by
-    refine ⟨fun hb => ⟨isBilimitOfTotal _ ?_⟩⟩
-    simp_rw [R.mapBicone_π, R.mapBicone_ι, ← R.map_comp]
-    erw [← R.map_sum, ← R.map_id, IsBilimit.total hb]
+  have := preservesLargeFiniteBiproduct R V
   exact ⟨R.mapMon.obj L, inferInstanceAs (IsCommMonObj (R.obj L.X)), h.1.2.map R L.X,
     ⟨R.mapIso v ≪≫ R.mapBiproduct V ≪≫ biproduct.mapIso w⟩⟩
 

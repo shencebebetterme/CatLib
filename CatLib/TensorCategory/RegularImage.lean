@@ -5,6 +5,7 @@ Created: 2026-12-11 15:41:51 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.FiniteBiproduct
 public import CatLib.TensorCategory.RegularProjective
 public import Mathlib.CategoryTheory.Preadditive.Projective.Preserves
 
@@ -56,10 +57,7 @@ include k in
 /-- Additivity preserves the finite direct sum even when the finite
 indexing set lives in a higher universe. -/
 theorem preserves_family (F : C ⥤ D) [F.Additive] {ι : Type*} [Fintype ι] (V : ι → C) :
-    PreservesBiproduct V F := by
-  refine ⟨fun hb => ⟨isBilimitOfTotal _ ?_⟩⟩
-  simp_rw [F.mapBicone_π, F.mapBicone_ι, ← F.map_comp]
-  erw [← F.map_sum, ← F.map_id, IsBilimit.total hb]
+    PreservesBiproduct V F := preservesLargeFiniteBiproduct F V
 
 private theorem homFunctional_class (Y : D) (Q : C) [Projective Q] :
     homFunctional k F Y (P.projectiveClass k Q) =

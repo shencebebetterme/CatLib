@@ -5,6 +5,7 @@ Created: 2026-12-12 14:40:19 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.FiniteBiproduct
 public import CatLib.CategoryTheory.Abelian.ProjectiveCoverSums
 public import CatLib.TensorCategory.Distinguished.Dimension
 public import CatLib.TensorCategory.Equivariantization.FPDim
@@ -80,15 +81,6 @@ theorem isProjectiveCover_of_fpDim_le [U.ReflectsIsomorphisms] {P X : M}
   intro R r proj ep
   obtain ⟨g, eg, egq⟩ := hq.factors r proj ep
   exact ⟨g ≫ inv f, inferInstance, by simp [← eq, egq]⟩
-
-/-- Mathlib's finite biproduct preservation class uses small indexing types.
-Here the finite type of summands can live in an arbitrary universe. -/
-theorem preservesLargeFiniteBiproduct {A B : Type*} [Category* A] [Category* B]
-    [Preadditive A] [Preadditive B] (F : A ⥤ B) [F.Additive] {J : Type*} [Fintype J]
-    (V : J → A) : PreservesBiproduct V F := by
-  refine ⟨fun hb => ⟨isBilimitOfTotal _ ?_⟩⟩
-  simp_rw [F.mapBicone_π, F.mapBicone_ι, ← F.map_comp]
-  erw [← F.map_sum, ← F.map_id, IsBilimit.total hb]
 
 set_option maxHeartbeats 800000 in
 /-- The smallest ratio of dimensions is attained on a cover of an indecomposable

@@ -5,6 +5,7 @@ Created: 2026-12-18 11:32:52 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.FiniteBiproduct
 public import CatLib.TensorCategory.Module.Dimension.Internal
 public import CatLib.TensorCategory.Module.Irreducible
 
@@ -36,10 +37,7 @@ theorem projective_sum [Fintype (SimpleClass M)] (Q : SimpleProjectiveCovers M)
     fpDim k (F.obj T) = ∑ j : SimpleClass M,
       (Module.finrank k (T ⟶ j.rep) : ℝ) * fpDim k (F.obj (Q.obj j)) := by
   let V := fun a : (j : SimpleClass M) × Fin (Module.finrank k (T ⟶ j.rep)) => Q.obj a.1
-  have : PreservesBiproduct V F := by
-    refine ⟨fun hb => ⟨isBilimitOfTotal _ ?_⟩⟩
-    simp_rw [F.mapBicone_π,F.mapBicone_ι,← F.map_comp]
-    erw [← F.map_sum,← F.map_id,IsBilimit.total hb]
+  have := preservesLargeFiniteBiproduct F V
   let e := F.mapIso (Q.decomposition k (split_of_isAlgClosed M k) T) ≪≫ F.mapBiproduct V
   rw [fpDim_iso k e,fpDim_biproduct,Fintype.sum_sigma]
   simp [V]
