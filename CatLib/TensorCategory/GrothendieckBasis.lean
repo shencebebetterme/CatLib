@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-11 14:55:24 +08:00
 -/
 module
+public import CatLib.CategoryTheory.Semisimple.CompositionMultiplicity
 public import CatLib.CategoryTheory.Abelian.SeriesCriteria
 
 public import CatLib.CategoryTheory.Abelian.CompositionFactors
@@ -194,6 +195,14 @@ theorem coordinates_count {X : C} (s : ObjectCompositionSeries X) (i : SimpleCla
     by_cases h : SimpleClass.of S.X₃ = i
     · simp [ObjectCompositionSeries.factors, h, ih, add_comm]
     · simp [ObjectCompositionSeries.factors, Ne.symm h, ih]
+
+/-- The basis coordinates of an object are its intrinsic composition multiplicities. -/
+theorem compositionBasis_repr_of (X : C) (i : SimpleClass C) :
+    (compositionBasis k).repr (of X) i = (LocallyFinite.multiplicity k X i : ℤ) := by
+  change coordinates k (of X) i = _
+  have := (LocallyFinite.finite_length (k := k) X).isArtinianObject
+  have := (LocallyFinite.finite_length (k := k) X).isNoetherianObject
+  exact coordinates_count k (HasFiniteLength.of_chain_conditions X).some i
 
 /-- The multiplication of EGNO §4.5 on finitely supported integral
 combinations of the simples, transported through their coordinate map. -/

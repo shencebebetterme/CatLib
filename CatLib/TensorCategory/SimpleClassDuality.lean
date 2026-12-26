@@ -102,5 +102,18 @@ theorem dual_of [AdmitsMultitensor k C] (X Y : C) [Simple X] [Simple Y] [p : Exa
   rw [← of_rep (dual k (of X))]
   exact of_eq_iff.mpr ⟨rightDualIso q q'⟩
 
+/-- The class of any chosen right dual agrees with the dual on the skeleton. -/
+theorem dual_rep [AdmitsMultitensor k C] (a : SimpleClass C) (Y : C)
+    [Simple Y] [ExactPairing a.rep Y] : dual k a = of Y := by
+  simpa using dual_of k a.rep Y
+
+/-- Identify a dual class using an arbitrary representative of the target. -/
+theorem dual_eq_iff [AdmitsMultitensor k C] [RightRigidCategory C] (a b : SimpleClass C) :
+    dual k a = b ↔ Nonempty ((a.repᘁ : C) ≅ b.rep) := by
+  have := AdmitsMultitensor.simple_of_exactPairing k a.rep (a.repᘁ)
+  rw [dual_rep k a (a.repᘁ)]
+  conv_lhs => rhs; rw [← of_rep b]
+  exact of_eq_iff
+
 end SimpleClass
 end CatLib

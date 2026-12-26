@@ -55,9 +55,10 @@ theorem coeff_eq_finrank (a b c : ι) :
   rw [PositiveBasis.coeff, coordinate_eq k Q, map_mul, Q.on_basis, Q.on_basis, ← GrothendieckRing.of_tensor]
   exact GrothendieckRing.coordinates_hom k ss _ _
 
+attribute [local instance] AdmitsMultitensor.ofExisting in
 /-- The based involution matches the actual duality on simple classes. -/
 theorem indices_dualClass (i : ι) :
-    Q.indices (B.dual i) = GrothendieckRing.dualClass k ss (Q.indices i) := by
+    Q.indices (B.dual i) = SimpleClass.dual k (Q.indices i) := by
   apply B.dual_embedding S Q.ringEquiv.toRingHom Q.indices.toEmbedding _ i
   intro j
   exact (Q.on_basis j).trans (GrothendieckRing.compositionBasis_apply k (Q.indices j)).symm

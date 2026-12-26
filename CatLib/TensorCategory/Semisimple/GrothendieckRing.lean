@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-11 15:05:10 +08:00
 -/
 module
+public import CatLib.TensorCategory.SimpleClassDuality
 
 public import CatLib.TensorCategory.SimpleDualPermutation
 public import CatLib.TensorCategory.Semisimple.SemisimpleDuality
@@ -41,18 +42,8 @@ include ss in
 /-- An object's coordinate at the simple `i` is `dim Hom(i.rep, X)`. -/
 theorem coordinates_hom (X : C) (i : SimpleClass C) :
     coordinates k (of X) i = (Module.finrank k (i.rep ⟶ X) : ℤ) := by
-  have := projective_of_semisimple ss i.rep
-  obtain ⟨s⟩ := LocallyFinite.finite_length (k := k) X
-  induction s with
-  | zero hz =>
-    have := (hz.unique_from i.rep).some
-    rw [coordinates_of, objectGrothendieckClass_zero k hz, Module.finrank_zero_of_subsingleton]
-    simp
-  | snoc S h simple prev ih =>
-    rw [of_shortExact S h, map_add, Finsupp.add_apply, ih,
-      finrank_projectiveHom_shortExact k _ S h, Nat.cast_add, coordinates_of k S.X₃,
-      objectGrothendieckClass_simple k S.X₃, finrank_hom_simple_simple k i.rep S.X₃]
-    simp [Finsupp.single_apply, ← SimpleClass.of_eq_iff, eq_comm]
+  change (compositionBasis k).repr (of X) i = _
+  rw [compositionBasis_repr_of, (ss X).multiplicity_eq_finrank_hom k]
 
 include ss in
 /-- The unit-support functional on a simple class counts maps to the unit. -/
@@ -99,7 +90,8 @@ include ss in
 semisimple case. No monoidal identification with the double dual is needed. -/
 theorem dualHom_involutive : Function.Involutive (fun x : R => (dualHom k x).unop) := by
   intro r
-  induction r using GrothendieckRing.induction_on with
+  obtain ⟨x, rfl⟩ := RingQuot.mkRingHom_surjective _ r
+  induction x using FreeRing.induction_on with
   | neg_one => simp
   | of X =>
     change (dualHom k (dualHom k (of X)).unop).unop = of X
@@ -115,27 +107,28 @@ def dualEquiv : R ≃+* Rᵐᵒᵖ where
   left_inv := dualHom_involutive k ss
   right_inv x := MulOpposite.unop_injective (dualHom_involutive k ss x.unop)
 
-/-- The simple class of the right dual of a representative. -/
-def dualClass (i : SimpleClass C) : SimpleClass C :=
-  @SimpleClass.of _ _ _ (i.repᘁ) (simple_duals_of_semisimple k i.rep (ss _) (ss _)).2
+attribute [local instance] AdmitsMultitensor.ofExisting
 
-theorem dualClass_involutive : Function.Involutive (dualClass k ss) := by
+include ss in
+/-- Semisimplicity makes duality involutive even with infinitely many simple classes. -/
+theorem dualClass_involutive : Function.Involutive (SimpleClass.dual (C := C) k) := by
   intro i
-  have e : (dualClass k ss i).rep ≅ (i.repᘁ : C) :=
-    @SimpleClass.repOfIso _ _ _ _ (simple_duals_of_semisimple k i.rep (ss _) (ss _)).2
-  have := (simple_duals_of_semisimple k (dualClass k ss i).rep (ss _) (ss _)).2
-  apply Eq.trans _ i.of_rep
-  exact SimpleClass.of_eq_iff.mpr ⟨(dualIso e).symm ≪≫
-    (semisimple_iso_doubleDual k ss i.rep).some.symm⟩
+  have := (simple_duals_of_semisimple k i.rep (ss _) (ss _)).2
+  rw [SimpleClass.dual_rep k i (i.repᘁ)]
+  have := (simple_duals_of_semisimple k (i.repᘁ : C) (ss _) (ss _)).2
+  rw [SimpleClass.dual_of k (i.repᘁ : C) ((i.repᘁ)ᘁ : C)]
+  exact (SimpleClass.of_eq_iff.mpr ((semisimple_iso_doubleDual k ss i.rep).map Iso.symm)).trans i.of_rep
 
+include ss in
 /-- The pairing of simple basis vectors detects duality of simples. -/
 theorem tau_mul_simple (i j : SimpleClass C) :
-    (B).tau (of i.rep * of j.rep) = if i = dualClass k ss j then 1 else 0 := by
+    (B).tau (of i.rep * of j.rep) = if i = SimpleClass.dual k j then 1 else 0 := by
   have := (simple_duals_of_semisimple k j.rep (ss _) (ss _)).2
   let e := (tensorRightHomLinearEquiv k i.rep j.rep (j.repᘁ) (𝟙_ C)).trans
     (Linear.homCongr k (Iso.refl i.rep) (λ_ (j.repᘁ)))
   rw [← of_tensor, tau_of k ss, e.finrank_eq, finrank_hom_simple_simple k]
-  simp [← SimpleClass.of_eq_iff, dualClass]
+  rw [SimpleClass.dual_rep k j (j.repᘁ)]
+  simp [← SimpleClass.of_eq_iff]
 
 /-- EGNO 4.9.1. The Grothendieck ring of a semisimple multitensor category
 is a based ring, even when there are infinitely many simple classes. -/
@@ -145,14 +138,13 @@ def semisimpleBasedRingData : BasedRingData (SimpleClass C) R where
   dual_involutive := dualClass_involutive k ss
   anti := dualEquiv k ss
   anti_basis i := by
-    change (dualHom k (compositionBasis k i)).unop = compositionBasis k (dualClass k ss i)
+    change (dualHom k (compositionBasis k i)).unop = compositionBasis k (SimpleClass.dual k i)
     rw [compositionBasis_apply, compositionBasis_apply, dualHom_of, MulOpposite.unop_op]
-    exact (of_iso (@SimpleClass.repOfIso _ _ _ _
-      (simple_duals_of_semisimple k i.rep (ss _) (ss _)).2)).symm
+    exact of_iso (SimpleClass.dual_eq_iff k i _ |>.mp rfl).some
   tau_mul i j := by
     change (B).tau (compositionBasis k i * compositionBasis k j) =
-      if i = dualClass k ss j then 1 else 0
-    rw [compositionBasis_apply, compositionBasis_apply, tau_mul_simple]
+      if i = SimpleClass.dual k j then 1 else 0
+    rw [compositionBasis_apply, compositionBasis_apply, tau_mul_simple k ss]
 
 /-- Finite simple rank gives a multifusion ring with the same basis. -/
 theorem semisimpleBasedRingData_isMultifusion [Finite (SimpleClass C)] :
