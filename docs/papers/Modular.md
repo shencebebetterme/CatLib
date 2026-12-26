@@ -170,7 +170,15 @@ For every cube root γ of the multiplicative central charge, [`ribbon_galois_nor
 
 [Lean reader](../../papers/P2013_BruillardEtAl_RankFiniteness/Main.lean)
 
-**Theorems 3.9 and 3.1.** The [categorical Cauchy theorem](../../CatLib/FusionCategory/Dimension/Cauchy.lean) identifies the prime ideals containing `D` with those containing the exponent in the corresponding cyclotomic integer ring. A unit equation and rigidity then give [`ModularRankModel.finite` and `finite_modular_family_of_rank_le`](../../CatLib/FusionCategory/Finiteness/RankFiniteness.lean). The quotient is by complex-linear ribbon equivalence, with small Hom types and arbitrary object universe. No weak integrality or positivity is assumed. This proves finiteness without claiming an explicit enumeration.
+**Theorems 3.9 and 3.1.** The [categorical Cauchy theorem](../../CatLib/FusionCategory/Dimension/Cauchy.lean) identifies the prime ideals containing `D` with those containing the exponent in the corresponding cyclotomic integer ring. A unit equation and rigidity then give [`ModularRankModel.finite` and `finite_modular_family_of_rank_le`](../../CatLib/FusionCategory/Finiteness/RankFiniteness.lean). The quotient is by complex-linear ribbon equivalence. The numbered model uses small Hom types. The family theorem allows independent object and morphism universes. No weak integrality or positivity is assumed. This proves finiteness without claiming an explicit enumeration.
+
+### Related rank results
+
+The [rank finiteness entry point](../../results/ModularRankFiniteness.lean) also checks three extensions to algebraically closed fields of characteristic zero. These use a ground field in `Type`.
+
+* For [weakly integral fusion categories](../../CatLib/FusionCategory/Finiteness/IntegralRank.lean), the class equation for the induced unit gives a bound on FP dimension. The [Hopf algebra application](../../CatLib/FusionCategory/Finiteness/HopfRank.lean) counts simple blocks by the dimension of the center. Quasi-Hopf algebras are classified up to a single normalized twist and algebra isomorphism, and Hopf algebras up to Hopf isomorphism.
+* For [braided categories](../../CatLib/FusionCategory/Finiteness/BraidedBound.lean), sphericalization and a bound on the rank of the Drinfeld center reduce the problem to the modular case. [Transfer to a complex model](../../CatLib/FusionCategory/Finiteness/RankTransfer.lean) preserves both rank and global FP dimension.
+* For a [fixed finite group](../../CatLib/FusionCategory/Finiteness/CrossedRank.lean), equivariantization has rank at most the original rank times the group order. There are finitely many markings by the representation category. The gauging correspondence gives a crossed braided equivalence preserving the grading and action.
 
 ## Checking this collection
 

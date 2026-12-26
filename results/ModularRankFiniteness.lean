@@ -6,6 +6,7 @@ Created: 2026-12-11 12:38:35 +08:00
 module
 
 public import CatLib.FusionCategory.Finiteness.CrossedRank
+public import CatLib.FusionCategory.Finiteness.HopfRank
 public import CatLib.FusionCategory.Finiteness.RankSubspaces
 public import CatLib.FusionCategory.Finiteness.SmallRank
 
@@ -67,6 +68,13 @@ open CatLib CatLib.FusionCenter
 #check finite_weaklyIntegral_tensor_family_over
 #check finite_weaklyIntegral_quotient_over
 #check exists_bound_weaklyIntegral
+
+-- Fixed block count for semisimple quasi-Hopf and ordinary Hopf algebras.
+#check FiniteModuleRep.card_simpleClass_eq_finrank_center
+#check QuasiBialgebra.exists_bound_of_blocks
+#check FiniteQuasiHopfAlgebra.finite_semisimple_rank_classes
+#check FiniteHopfAlgebra.finite_semisimple_rank_classes
+
 #check finite_weaklyIntegral_ribbon_family
 #check finite_weaklyIntegral_ribbon_quotient
 

@@ -31,13 +31,14 @@ theorem isomorphic_of_rep_equivalent {A B : FiniteHopfAlgebra k}
   apply (TensorFiberPair.classification k).symm.injective
   exact Quotient.sound (show A.representations ≈ B.representations from h)
 
-include hd in
-/-- A finite subfamily represents all Hopf isomorphism types in a
-fixed-dimensional family of semisimple Hopf algebras. -/
-theorem finite_semisimple_family :
+/-- Once the linear tensor classes are finite, the possible fiber functors
+give just finitely many Hopf isomorphism classes. -/
+theorem finite_semisimple_family_of_rep_categories
+    (h : ∃ s : Finset J, ∀ j, ∃ i ∈ s, ∃ E : (Rep i) ≌ (Rep j),
+      E.functor.Linear k ∧ Nonempty E.functor.Monoidal) :
     ∃ t : Finset J, ∀ i, ∃ j ∈ t, H i ≈ H j := by
   classical
-  obtain ⟨s,cover⟩ := finite_rep_categories k H hd
+  obtain ⟨s,cover⟩ := h
   choose index mem equiv lin mon using cover
   let p (j : J) : s := ⟨index j, mem j⟩
   apply finite_representatives_of_finite_range p (Set.toFinite _)
@@ -65,6 +66,13 @@ theorem finite_semisimple_family :
     exact (show MonoidallyIsomorphic (F i) (F j) from ⟨f,hf⟩).trans
       (show MonoidallyIsomorphic (𝟭 _ ⋙ F j) (F j) from ⟨(F j).leftUnitor,inferInstance⟩).symm
   exact ⟨j,hj,isomorphic_of_rep_equivalent k ((link i).symm.trans (mid.trans (link j)))⟩
+
+include hd in
+/-- A finite subfamily represents all Hopf isomorphism types in a
+fixed-dimensional family of semisimple Hopf algebras. -/
+theorem finite_semisimple_family :
+    ∃ t : Finset J, ∀ i, ∃ j ∈ t, H i ≈ H j :=
+  finite_semisimple_family_of_rep_categories k H (finite_rep_categories k H hd)
 
 /-- The isomorphism classes of semisimple Hopf algebras of dimension d. -/
 abbrev SemisimpleClasses (d : ℕ) :=

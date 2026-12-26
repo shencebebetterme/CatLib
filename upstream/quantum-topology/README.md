@@ -28,3 +28,20 @@ finite tensor category instances. The supporting proofs are private imports.
 The [weakly integral case](../../CatLib/FusionCategory/Finiteness/IntegralRank.lean)
 is an independent implementation of the R221 class equation argument using
 CatLib's vacuum multiplicities and integral constituents.
+
+## Rank finiteness
+
+The following arguments use CatLib's native definitions and proofs. They can
+be checked together in [ModularRankFiniteness](../../results/ModularRankFiniteness.lean).
+
+* R221 uses the [weighted class equation](../../CatLib/FusionCategory/Finiteness/IntegralRank.lean)
+  and [reconstruction of a single normalized twist](../../CatLib/TensorCategory/Reconstruction/Quasi/GaugeCriterion.lean).
+  The [matrix-block statement](../../CatLib/FusionCategory/Finiteness/HopfRank.lean)
+  allows arbitrary algebra universes.
+* R226 bounds the [rank of the center](../../CatLib/FusionCategory/Finiteness/CenterRank.lean)
+  using the symmetric intersection of the two braided embeddings. A
+  [complex model](../../CatLib/FusionCategory/Finiteness/RankTransfer.lean) transfers
+  the resulting dimension bound to algebraically closed fields of characteristic zero.
+* R227 uses [gauging and marked categories](../../CatLib/FusionCategory/Finiteness/CrossedRank.lean)
+  and [inversion of crossed equivalences](../../CatLib/TensorCategory/Crossed/EquivalenceOperations.lean).
+  It requires a fixed finite group and allows nonfaithful gradings.
