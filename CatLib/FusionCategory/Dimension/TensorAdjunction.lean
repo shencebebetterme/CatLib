@@ -30,24 +30,29 @@ theorem fusionGlobalFPDim_nonneg : 0 ≤ fusionGlobalFPDim (C := C) k := by
   rw [fusionGlobalFPDim_numbering k (Equiv.refl (SimpleClass C))]
   exact Finset.sum_nonneg fun _ _ => sq_nonneg _
 
+/-- Decompose the dimension of a left adjoint image using the matrix
+of the right adjoint. -/
+theorem fusionFPDim_adjoint_row [Fintype (SimpleClass D)]
+    {F : C ⥤ D} {U : D ⥤ C} [F.Additive] [F.Linear k] (adj : F ⊣ U) (i : SimpleClass C) :
+    fusionFPDim k (F.obj i.rep) = ∑ j : SimpleClass D,
+      (Module.finrank k (i.rep ⟶ U.obj j.rep) : ℝ) * fusionFPDim k j.rep := by
+  rw [fusionFPDim_sum_simples]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [simple_hom_finrank_swap k j.rep, ← (FusionCenter.adjointHomLinearEquiv k adj i.rep j.rep).finrank_eq]
+
 /-- A linear adjunction transposes multiplicities. Pairing its two matrices
 with the simple dimensions gives `∑ᵢ dᵢ d(Fi) = ∑ⱼ dⱼ d(Uj)`. -/
 theorem fusionFPDim_adjoint_pairing [Fintype (SimpleClass C)] [Fintype (SimpleClass D)]
     {F : C ⥤ D} {U : D ⥤ C} [F.Additive] [F.Linear k] (adj : F ⊣ U) :
     ∑ i : SimpleClass C, fusionFPDim k (F.obj i.rep) * fusionFPDim k i.rep =
       ∑ j : SimpleClass D, fusionFPDim k j.rep * fusionFPDim k (U.obj j.rep) := by
-  have row (i : SimpleClass C) : fusionFPDim k (F.obj i.rep) =
-      ∑ j : SimpleClass D, (Module.finrank k (i.rep ⟶ U.obj j.rep) : ℝ) * fusionFPDim k j.rep := by
-    rw [fusionFPDim_sum_simples]
-    apply Finset.sum_congr rfl
-    intro j _
-    rw [simple_hom_finrank_swap k j.rep, ← (FusionCenter.adjointHomLinearEquiv k adj i.rep j.rep).finrank_eq]
   calc
     _ = ∑ i : SimpleClass C, ∑ j : SimpleClass D, fusionFPDim k j.rep *
         ((Module.finrank k (i.rep ⟶ U.obj j.rep) : ℝ) * fusionFPDim k i.rep) := by
       apply Finset.sum_congr rfl
       intro i _
-      rw [row]
+      rw [fusionFPDim_adjoint_row k adj i]
       rw [Finset.sum_mul]
       exact Finset.sum_congr rfl fun j _ => by ring
     _ = _ := by

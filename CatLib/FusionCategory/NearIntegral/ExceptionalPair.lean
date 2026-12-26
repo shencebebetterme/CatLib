@@ -59,7 +59,7 @@ theorem exceptional_character (χ : K →+* ℂ) (ne : χ (of ρ.rep) ≠ 0) :
     · intro j _ hj
       change χ ((fusionMultiplicity ℂ i.rep ρ.rep j.rep : ℤ) • of j.rep) = _
       simp [h.no_other_constituent hi hj]
-    · simp
+    · exact fun hn => (hn (Finset.mem_univ ρ)).elim
   refine ⟨fun i hi => by rw [ev _ hi,h.fusion_natural hi,Complex.ofReal_natCast,Int.cast_natCast],?_⟩
   rw [sq,← map_mul,← of_tensor,of_eq_sum_simples ℂ,map_sum]
   simpa only [zsmul_eq_mul,map_mul,map_intCast,map_natCast,Int.cast_natCast,fusionMultiplicity] using

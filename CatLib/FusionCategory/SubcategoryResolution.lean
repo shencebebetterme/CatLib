@@ -18,9 +18,6 @@ set_option backward.isDefEq.respectTransparency false
 variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
 variable (S : ClosedSimpleClasses k C) [Fintype (SimpleClass C)]
 
-/-- The simple labels of S, represented in the ambient category. -/
-abbrev Label := {i : SimpleClass C // S.mem i}
-
 /-- The representative considered as an object of the full subcategory. -/
 def labelObject (i : S.Label) : S.Category := ⟨i.val.rep, (S.simple_rep i.val).mpr i.property⟩
 

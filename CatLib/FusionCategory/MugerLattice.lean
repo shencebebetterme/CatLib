@@ -34,6 +34,15 @@ theorem mem_centralizer_iff_sectionIso [Fintype (SimpleClass C)] (S : Sub) (X : 
   rw [centralizer, centralizerClasses_property, RelativeCenter.sectionIso_iff]
   exact ⟨fun h Y => h Y.obj Y.property, fun h Y hy => h ⟨Y, hy⟩⟩
 
+/-- A subcategory centralizing itself inherits a symmetric braiding. -/
+@[instance_reducible] def symmetricCategoryOfLE [Fintype (SimpleClass C)] (S : Sub)
+    (h : S ≤ S.centralizer) : SymmetricCategory S.Category where
+  symmetry X Y := by
+    apply ObjectProperty.hom_ext
+    have hx := (property_le_iff _ _).mpr h X.obj X.property
+    rw [centralizer,centralizerClasses_property] at hx
+    exact hx Y.obj Y.property
+
 theorem le_centralizer_iff (S T : Sub) : S ≤ T.centralizer ↔ T ≤ S.centralizer := by
   rw [← property_le_iff, ← property_le_iff T, centralizer, centralizer,
     centralizerClasses_property, centralizerClasses_property]

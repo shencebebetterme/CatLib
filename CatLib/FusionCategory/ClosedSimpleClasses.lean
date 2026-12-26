@@ -34,6 +34,9 @@ def property : ObjectProperty C :=
   fun X => ∀ i : SimpleClass C, (∃ f : i.rep ⟶ X, f ≠ 0) → S.mem i
 abbrev Category := S.property.FullSubcategory
 
+/-- The simple labels of S, represented in the ambient category. -/
+abbrev Label := {i : SimpleClass C // S.mem i}
+
 instance : S.property.IsClosedUnderSubobjects where
   prop_of_mono f _ h i := fun ⟨a,ha⟩ => h i ⟨a ≫ f, by
     intro eq
@@ -82,7 +85,7 @@ theorem simple_underlying (A : S.Category) [Simple A] : Simple A.obj := by
   rw [isIso_iff_of_reflects_iso f' P.ι, ne_eq, P.ι.map_eq_zero_iff,Simple.mono_isIso_iff_nonzero]
 
 /-- The simple classes are exactly the specified subset of ambient labels. -/
-def simpleEquiv : SimpleClass (S.Category) ≃ {i // S.mem i} := by
+def simpleEquiv : SimpleClass (S.Category) ≃ S.Label := by
   let P := S.property
   let : P.ι.PreservesMonomorphisms := P.preservesMonomorphisms_ι_of_isNormalEpiCategory
   let right (i : SimpleClass (S.Category)) : Simple i.rep.obj := simple_underlying S i.rep

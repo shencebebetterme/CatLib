@@ -23,12 +23,14 @@ variable {k : Type*} [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Cate
   [FusionCategory k C] [FusionCategory k D] [Fintype (SimpleClass C)] [Fintype (SimpleClass D)]
   (S : ClosedSimpleClasses k C) (T : ClosedSimpleClasses k D)
 
-/-- An additive tensor embedding preserves the FP dimension of a subcategory
-when its essential image is the specified target subcategory. -/
-theorem fpDim_eq_of_embedding (F : C ⥤ D) [F.Additive] [F.Monoidal] (ff : F.FullyFaithful)
+omit [Fintype (SimpleClass C)] [Fintype (SimpleClass D)] in
+/-- The equivalence of supported labels induced by a fully faithful additive
+functor. The witness records the action on representatives. -/
+theorem exists_labelEquiv_of_embedding (F : C ⥤ D) [F.Additive] (ff : F.FullyFaithful)
     (simple : ∀ i : SimpleClass C, Simple (F.obj i.rep))
     (mem : ∀ X, T.property (F.obj X) ↔ S.property X)
-    (surj : ∀ Z, T.property Z → ∃ X, Nonempty (F.obj X ≅ Z)) : T.fpDim = S.fpDim := by
+    (surj : ∀ Z, T.property Z → ∃ X, Nonempty (F.obj X ≅ Z)) :
+    ∃ e : S.Label ≃ T.Label, ∀ i, Nonempty ((e i).val.rep ≅ F.obj i.val.rep) := by
   let := ff.full
   let := ff.faithful
   let (X : C) : Projective X := projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) X
@@ -55,14 +57,28 @@ theorem fpDim_eq_of_embedding (F : C ⥤ D) [F.Additive] [F.Monoidal] (ff : F.Fu
     refine ⟨i,Subtype.ext ?_⟩
     exact (SimpleClass.of_eq_iff.mpr ⟨F.mapIso (SimpleClass.repOfIso X) ≪≫ e⟩).trans j.val.of_rep
   let E := Equiv.ofBijective f ⟨inj,onto⟩
+  exact ⟨E, fun _ => ⟨SimpleClass.repOfIso _⟩⟩
+
+theorem fpDim_eq_of_labelEquiv (F : C ⥤ D) [F.Additive] [F.Monoidal]
+    (E : S.Label ≃ T.Label) (rep : ∀ i, Nonempty ((E i).val.rep ≅ F.obj i.val.rep)) :
+    T.fpDim = S.fpDim := by
   rw [T.fpDim_eq_sum, S.fpDim_eq_sum,
     Finset.sum_subtype _ (by simp : ∀ i, i ∈ Finset.univ.filter T.mem ↔ T.mem i),
     Finset.sum_subtype _ (by simp : ∀ i, i ∈ Finset.univ.filter S.mem ↔ S.mem i)]
   rw [← E.sum_comp (fun j => fusionFPDim k j.val.rep ^ 2)]
   apply Finset.sum_congr rfl
   intro i _
-  have e : (E i).val.rep ≅ F.obj i.val.rep := SimpleClass.repOfIso _
+  obtain ⟨e⟩ := rep i
   rw [fusionFPDim_iso k e, fusionFPDim_map k F (fun X Y => (Functor.Monoidal.μIso F X Y).symm)
     (Functor.Monoidal.εIso F).symm]
+
+/-- An additive tensor embedding preserves the FP dimension of a subcategory
+when its essential image is the specified target subcategory. -/
+theorem fpDim_eq_of_embedding (F : C ⥤ D) [F.Additive] [F.Monoidal] (ff : F.FullyFaithful)
+    (simple : ∀ i : SimpleClass C, Simple (F.obj i.rep))
+    (mem : ∀ X, T.property (F.obj X) ↔ S.property X)
+    (surj : ∀ Z, T.property Z → ∃ X, Nonempty (F.obj X ≅ Z)) : T.fpDim = S.fpDim := by
+  obtain ⟨E,hE⟩ := S.exists_labelEquiv_of_embedding T F ff simple mem surj
+  exact S.fpDim_eq_of_labelEquiv T F E hE
 
 end CatLib.ClosedSimpleClasses

@@ -69,9 +69,13 @@ private theorem negative_eq (Z : Center C) (h : (N).property Z) :
   apply congrArg (fun c : HalfBraiding X => (⟨X,c⟩ : Center C))
   exact halfBraiding_ext _ _ ((negativeClasses_property _).mp h)
 
-theorem fpDim_positiveImage (S : ClosedSimpleClasses k C) : (positiveImage S).fpDim = S.fpDim := by
+omit [Fintype (SimpleClass (Center C))] in
+/-- Simple labels of a positive image, together with their representatives. -/
+theorem positiveImage_labels (S : ClosedSimpleClasses k C) :
+    ∃ e : S.Label ≃ (positiveImage S).Label,
+      ∀ i, Nonempty ((e i).val.rep ≅ (P).obj i.val.rep) := by
   let : (P).Additive := {map_add := by intros; apply Center.ext; rfl}
-  apply S.fpDim_eq_of_embedding _ P (centerOfBraidedFullyFaithful (C := C))
+  apply S.exists_labelEquiv_of_embedding _ P (centerOfBraidedFullyFaithful (C := C))
   · intro i
     let : Simple ((Center.forget C).obj ((P).obj i.rep)) := inferInstanceAs (Simple i.rep)
     exact (Center.forget C).simple_of_simple_obj _
@@ -81,15 +85,20 @@ theorem fpDim_positiveImage (S : ClosedSimpleClasses k C) : (positiveImage S).fp
   · intro Z h
     exact ⟨Z.1,⟨eqToIso (positive_eq Z ((positiveImage_property S Z).mp h).1).symm⟩⟩
 
-theorem fpDim_negativeClasses : (N).fpDim = fusionGlobalFPDim (C := C) k := by
+theorem fpDim_positiveImage (S : ClosedSimpleClasses k C) : (positiveImage S).fpDim = S.fpDim := by
+  let : (P).Additive := {map_add := by intros; apply Center.ext; rfl}
+  obtain ⟨e,he⟩ := positiveImage_labels S
+  exact S.fpDim_eq_of_labelEquiv _ P e he
+
+omit [Fintype (SimpleClass (Center C))] [Fintype (SimpleClass C)] in
+/-- The analogous correspondence for the negative section. -/
+theorem negativeClasses_labels :
+    ∃ e : (⊤ : ClosedSimpleClasses k C).Label ≃ (N).Label,
+      ∀ i, Nonempty ((e i).val.rep ≅ reverseBraided.obj i.val.rep) := by
   let F := reverseBraided (A := C)
   let : F.Additive := {map_add := by intros; apply Center.ext; rfl}
-  let : F.Monoidal := by
-    let := reverseBraiding C
-    exact inferInstanceAs ((Center.ofBraided C).Monoidal)
   let ff : F.FullyFaithful := {preimage f := f.f}
-  rw [← ClosedSimpleClasses.fpDim_top]
-  apply ClosedSimpleClasses.fpDim_eq_of_embedding _ _ F ff
+  apply ClosedSimpleClasses.exists_labelEquiv_of_embedding _ _ F ff
   · intro i
     let : Simple ((Center.forget C).obj (F.obj i.rep)) := inferInstanceAs (Simple i.rep)
     exact (Center.forget C).simple_of_simple_obj _
@@ -98,6 +107,16 @@ theorem fpDim_negativeClasses : (N).fpDim = fusionGlobalFPDim (C := C) k := by
       fun _ => (negativeClasses_property _).mpr (fun _ => rfl)⟩
   · intro Z h
     exact ⟨Z.1,⟨eqToIso (negative_eq Z h).symm⟩⟩
+
+theorem fpDim_negativeClasses : (N).fpDim = fusionGlobalFPDim (C := C) k := by
+  let F := reverseBraided (A := C)
+  let : F.Additive := {map_add := by intros; apply Center.ext; rfl}
+  let : F.Monoidal := by
+    let := reverseBraiding C
+    exact inferInstanceAs ((Center.ofBraided C).Monoidal)
+  obtain ⟨e,he⟩ := negativeClasses_labels (k := k) (C := C)
+  rw [← ClosedSimpleClasses.fpDim_top]
+  exact ClosedSimpleClasses.fpDim_eq_of_labelEquiv _ _ F e he
 
 variable (S : ClosedSimpleClasses k C)
 

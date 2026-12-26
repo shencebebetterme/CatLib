@@ -36,13 +36,7 @@ theorem exists_invertible_of_symmetric_character {C : Type*} [Category* C] [Brai
     ∃ i : SimpleClass C, i ≠ fusionUnitClass ℂ ∧ IsTensorInvertible i.rep := by
   let := SimpleClass.fintype ℂ C
   let := S.fusionCategory
-  let : SymmetricCategory S.Category := by
-    refine { symmetry := ?_ }
-    intro X Y
-    apply ObjectProperty.hom_ext
-    have hx := (ClosedSimpleClasses.property_le_iff _ _).mpr sym X.obj X.property
-    rw [ClosedSimpleClasses.centralizer,centralizerClasses_property] at hx
-    exact hx Y.obj Y.property
+  let := S.symmetricCategoryOfLE sym
   let := SymmetricFusionCategory.ofExisting ℂ S.Category
   obtain ⟨G, _, fin, u, central, square, ⟨E⟩⟩ := exists_super_rep_equivalence S.Category
   let : Finite G := fin
