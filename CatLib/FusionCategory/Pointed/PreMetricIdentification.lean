@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Pointed.PreMetricClassification
 public import CatLib.CategoryTheory.Monoidal.InvertibleEquivalence
+public import CatLib.QuantumTopology.PreMetric
 
 /-! # The form of the classification is the actual self-crossing form -/
 
@@ -19,38 +20,36 @@ variable {k : Type u} [Field k] [IsAlgClosed k]
 
 namespace PointedBraiding
 
+open QuantumTopology
+
+/-- Identify the image of each individual line as well as its self-crossing. -/
+theorem isometry_of_presentation {C : Type v} [Category* C] [PointedFusionCategory k C]
+    [BraidedCategory C] {G : Type u} [CommGroup G] (v : cocycles G kˣ) :
+    letI := finiteUnits k C
+    letI := twistedBraiding v.property
+    ∀ E : LinearBraidedEquivalence k (Vec v) C, ∃ e : G ≃* (Skeleton C)ˣ,
+      (∀ a, Nonempty (E.equiv.functor.obj (line k a) ≅ rep (e a))) ∧
+      ∀ a, (fusionForm k C).q (e a) = v.val.2 a a := by
+  let := finiteUnits k C
+  let := twistedBraiding v.property
+  intro E
+  let e := (gradingGroupEquiv v.val.1 (Laws.pentagon v.property)).trans
+    (Units.mapEquiv (Skeleton.mulEquiv E.equiv))
+  let : Finite G := Finite.of_equiv _ e.symm.toEquiv
+  exact simple_isometry_of_equivalence (q := fun g => v.val.2 g g) (r := (fusionForm k C).q)
+    (line_groupOfSimples v) (units_groupOfSimples k C) (self_line v) (self_fusionForm k C) E
+
 /-- In any graded presentation, the scalar on a homogeneous line is
 the intrinsic self-crossing scalar of the corresponding invertible class. -/
-theorem fusionForm_of_presentation {C : Type v} [Category.{u} C] [PointedFusionCategory k C]
+theorem fusionForm_of_presentation {C : Type v} [Category* C] [PointedFusionCategory k C]
     [BraidedCategory C] {G : Type u} [CommGroup G] (v : cocycles G kˣ) :
     letI := finiteUnits k C
     letI := twistedBraiding v.property
     LinearBraidedEquivalence k (Vec v) C → ∃ e : G ≃* (Skeleton C)ˣ,
       ∀ a, v.val.2 a a = (fusionForm k C).q (e a) := by
-  let := finiteUnits k C
-  let := twistedBraiding v.property
   intro E
-  let F := E.equiv.functor
-  let e := (gradingGroupEquiv v.val.1 (Laws.pentagon v.property)).trans (Units.mapEquiv (Skeleton.mulEquiv E.equiv))
-  refine ⟨e, fun a => ?_⟩
-  let L : Vec v := line k a
-  have eq : toSkeleton (F.obj L) = (e a).val := by
-    change toSkeleton (F.obj L) = Skeleton.mulEquiv E.equiv ((gradingGroupEquiv _ _ a).val)
-    rw [gradingGroupEquiv_val]
-    exact toSkeleton_eq_toSkeleton_iff.mpr ⟨F.mapIso (fromSkeletonToSkeletonIso _).symm⟩
-  have i : Nonempty (F.obj L ≅ rep (e a)) :=
-    toSkeleton_eq_toSkeleton_iff.mp (eq.trans (toSkeleton_fromSkeleton_obj _).symm)
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
-  have eval := self_spec_of_iso (split_of_isAlgClosed C k) i.some
-  have source : (β_ (F.obj L) (F.obj L)).hom = (v.val.2 a a : k) • 𝟙 _ := by
-    apply (cancel_mono (Functor.LaxMonoidal.μ F L L)).mp
-    rw [← Functor.LaxBraided.braided, self_line, F.map_smul, F.map_id, Linear.comp_smul,
-      Category.comp_id, Linear.smul_comp, Category.id_comp]
-  let h := (invertible (e a)).of_iso i.some.symm
-  let : Simple (F.obj L ⊗ F.obj L) := (h.tensor h).simple
-  have ne : 𝟙 (F.obj L ⊗ F.obj L) ≠ 0 := fun z => Simple.not_isZero _
-    ((Limits.IsZero.iff_id_eq_zero _).mpr z)
-  exact Units.ext (smul_left_injective k ne (source.symm.trans eval))
+  obtain ⟨e,_,h⟩ := isometry_of_presentation v E
+  exact ⟨e,fun a => (h a).symm⟩
 
 end PointedBraiding
 namespace PointedBraidedFusion

@@ -50,10 +50,11 @@ local notation "G" => Multiplicative (ZMod 2)
 local notation "p" => Multiplicative.ofAdd (1 : ZMod 2)
 
 /-- In parity coordinates the two self-crossings are exactly 1 and -1. -/
-theorem parityForm :
+theorem parityFormOnOdd :
     letI := PointedFusionCategory.ofExisting ℂ C (h.pointed cover)
     letI := finiteUnits ℂ C
-    ∃ u : G ≃* (Skeleton C)ˣ, ∀ a, (fusionForm ℂ C).q (u a) =
+    ∃ u : G ≃* (Skeleton C)ˣ, Nonempty (f ≅ rep (u p)) ∧
+      ∀ a, (fusionForm ℂ C).q (u a) =
       if a = 1 then 1 else -1 := by
   let := PointedFusionCategory.ofExisting ℂ C (h.pointed cover)
   let := finiteUnits ℂ C
@@ -85,7 +86,10 @@ theorem parityForm :
       · refine ⟨p, uq.trans ?_⟩
         exact (Units.ext ((toSkeleton_fromSkeleton_obj g.val).symm.trans
           (toSkeleton_eq_toSkeleton_iff.mpr a))).symm
-  refine ⟨MulEquiv.ofBijective u bij, fun a => ?_⟩
+  refine ⟨MulEquiv.ofBijective u bij, ?_, fun a => ?_⟩
+  · change Nonempty (f ≅ rep (u p))
+    rw [uq]
+    exact ⟨(fromSkeletonToSkeletonIso _).symm⟩
   change (fusionForm ℂ C).q (u a) = _
   rcases pair a with rfl|rfl
   · rw [map_one, PreMetricForm.q_one, ite_eq_left rfl]
@@ -97,22 +101,42 @@ theorem parityForm :
     ((self_spec_of_iso (split_of_isAlgClosed C ℂ) e).symm.trans
       (by simpa using h.crossing))
 
+/-- The parity form after forgetting the chosen odd object. -/
+theorem parityForm :
+    letI := PointedFusionCategory.ofExisting ℂ C (h.pointed cover)
+    letI := finiteUnits ℂ C
+    ∃ u : G ≃* (Skeleton C)ˣ, ∀ a, (fusionForm ℂ C).q (u a) =
+      if a = 1 then 1 else -1 := by
+  obtain ⟨u,_,hu⟩ := h.parityFormOnOdd cover
+  exact ⟨u,hu⟩
+
 end IsFermion
 
 /-- Recognition by simple objects and the self-crossing of the nontrivial one. -/
-theorem IsFermion.sVecEquivalence {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
+theorem IsFermion.sVecEquivalenceOnOdd {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
     {f : C} (h : IsFermion f)
     (cover : ∀ X : C, Simple X → Nonempty (X ≅ 𝟙_ C) ∨ Nonempty (X ≅ f)) :
-    Nonempty (LinearBraidedEquivalence ℂ (SVec ℂ) C) := by
+    ∃ E : LinearBraidedEquivalence ℂ (SVec ℂ) C,
+      Nonempty (E.equiv.functor.obj (SVec.oddLine ℂ) ≅ f) := by
   have hc := fun (X : SVec ℂ) (_ : Simple X) => SVec.simple_iso_unit_or_odd ℂ X
   let := PointedFusionCategory.ofExisting ℂ (SVec ℂ) (Fermionic.oddLine.pointed hc)
   let := PointedFusionCategory.ofExisting ℂ C (h.pointed cover)
   let := finiteUnits ℂ (SVec ℂ)
   let := finiteUnits ℂ C
-  obtain ⟨e,t⟩ := Fermionic.oddLine.parityForm hc
-  obtain ⟨f,s⟩ := h.parityForm cover
-  refine equivalent_of_isometry (e.symm.trans f) (fun a => ?_)
-  obtain ⟨b,rfl⟩ := e.surjective a
-  rw [t, MulEquiv.trans_apply, e.symm_apply_apply, s]
+  obtain ⟨e,⟨i⟩,t⟩ := Fermionic.oddLine.parityFormOnOdd hc
+  obtain ⟨u,⟨j⟩,s⟩ := h.parityFormOnOdd cover
+  obtain ⟨E,m⟩ := (exists_equivalence_on_units_iff (e.symm.trans u)).mpr (fun a => by
+    obtain ⟨b,rfl⟩ := e.surjective a
+    rw [t, MulEquiv.trans_apply, e.symm_apply_apply, s])
+  have v := m (e (Multiplicative.ofAdd (1 : ZMod 2)))
+  rw [MulEquiv.trans_apply, e.symm_apply_apply] at v
+  exact ⟨E,⟨E.equiv.functor.mapIso i ≪≫ v.some ≪≫ j.symm⟩⟩
+
+/-- Recognition as super vector spaces, in any hom universe. -/
+theorem IsFermion.sVecEquivalence {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
+    {f : C} (h : IsFermion f)
+    (cover : ∀ X : C, Simple X → Nonempty (X ≅ 𝟙_ C) ∨ Nonempty (X ≅ f)) :
+    Nonempty (LinearBraidedEquivalence ℂ (SVec ℂ) C) :=
+  (h.sVecEquivalenceOnOdd cover).nonempty
 
 end CatLib

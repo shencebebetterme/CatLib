@@ -77,9 +77,18 @@ theorem local_isometry :
   exact (twist_label N _).trans ((twist_label 1 (rep 1 a)).symm.trans
     (congrArg (fun x => ((form 1).q x : ℂ)) h))
 
+/-- The local equivalence takes each specified invertible class to the
+corresponding degree, in particular the generator to the degree-one line. -/
+theorem local_equivalence_on_lines :
+    ∃ E : LinearBraidedEquivalence ℂ D (Ambient 1), ∀ a,
+      Nonempty (E.equiv.functor.obj (PointedBraiding.rep (localDegrees N a)) ≅
+        GradedVec.line ℂ a) :=
+  (PointedBraiding.exists_equivalence_on_lines_iff (cocycle 1) (localDegrees N)).mpr
+    (local_isometry N)
+
 /-- The target is the group of order four with quadratic form
 `i ↦ exp(-πi i²/4)`, including its associator and braiding. -/
 theorem local_equivalence : Nonempty (LinearBraidedEquivalence ℂ D (Ambient 1)) :=
-  equivalent_of_form (cocycle 1) (localDegrees N) (local_isometry N)
+  (local_equivalence_on_lines N).nonempty
 
 end CatLib.CyclicMetric

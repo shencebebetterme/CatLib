@@ -26,9 +26,12 @@ namespace CatLib.QuantumTopology
 open CategoryTheory MonoidalCategory TensorCat.VecG groupCohomology
 set_option backward.isDefEq.respectTransparency false
 
-/-- Identify the representation and homogeneous matrix models of sVec. -/
-theorem superVecEquivalence :
-    Nonempty (LinearBraidedEquivalence ℂ (SVec ℂ) (TensorCat.SuperVec ℂ).1) := by
+/-- The odd representation goes to the degree-one simple of the matrix model. -/
+theorem superVecEquivalenceOnOdd :
+    ∃ E : LinearBraidedEquivalence ℂ (SVec ℂ) (TensorCat.SuperVec ℂ).1,
+      Nonempty (E.equiv.functor.obj (SVec.oddLine ℂ) ≅
+        single ℂ (mulAbelianCocycles₃.toCocycle (sVecCocycle ℂ))
+          (Multiplicative.ofAdd (1 : ZMod 2))) := by
   let ω := mulAbelianCocycles₃.toCocycle (sVecCocycle ℂ)
   let := fusion ℂ (TensorCat.VecG ℂ ω)
   let := BraidedFusionCategory.ofExisting ℂ (TensorCat.VecG ℂ ω)
@@ -38,12 +41,17 @@ theorem superVecEquivalence :
       have m := nonempty_single_tensor_single_iso (k := ℂ) (ω := ω) d d
       rw [show d * d = 1 by decide] at m
       exact m, braiding_single_sVec ℂ⟩
-  refine f.sVecEquivalence (fun X h => ?_)
+  refine f.sVecEquivalenceOnOdd (fun X h => ?_)
   obtain ⟨g,e,_⟩ := existsUnique_iso_single_of_simple ω X h
   have pair : ∀ a : Multiplicative (ZMod 2), a = 1 ∨ a = d := by decide
   rcases pair g with rfl|rfl
   · exact Or.inl e
   · exact Or.inr e
+
+/-- Identify the representation and homogeneous matrix models of sVec. -/
+theorem superVecEquivalence :
+    Nonempty (LinearBraidedEquivalence ℂ (SVec ℂ) (TensorCat.SuperVec ℂ).1) :=
+  superVecEquivalenceOnOdd.nonempty
 
 variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
 

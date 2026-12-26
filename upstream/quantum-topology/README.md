@@ -104,6 +104,23 @@ be checked together in [ModularRankFiniteness](../../results/ModularRankFinitene
   and [inversion of crossed equivalences](../../CatLib/TensorCategory/Crossed/EquivalenceOperations.lean).
   It requires a fixed finite group and allows nonfaithful gradings.
 
+## Pointed braided categories
+
+* R606 supplies the unrestricted kernel argument and the divisible-coefficient
+  construction in [abelian cohomology](../../CatLib/GroupTheory/AbelianTraceGeneral.lean).
+  The [quotient comparison](../../CatLib/QuantumTopology/AbelianCohomology.lean)
+  intertwines both trace and pullback. The finite cyclic construction remains
+  available for arbitrary coefficients.
+* [R605](../../CatLib/QuantumTopology/Pointed.lean) identifies homogeneous
+  lines in CatLib's graded model with the delta objects of the matrix model.
+  [Lifting an isometry](../../CatLib/FusionCategory/Pointed/Isometry.lean)
+  specifies all simple images, including the odd line in the comparison of
+  the two models of super vector spaces.
+* [R607–608](../../CatLib/QuantumTopology/PreMetric.lean) use the intrinsic
+  group of invertible classes. The radical detects transparency, and the
+  polar pairing is perfect exactly when its radical is trivial, in arbitrary
+  characteristic.
+
 ## Twisted centers
 
 R1102 and R1103 use the graded matrix category, the positive twist of its

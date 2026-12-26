@@ -5,6 +5,7 @@ Created: 2026-12-12 01:57:51 +08:00
 -/
 module
 
+public import CatLib.GroupTheory.AbelianTraceGeneral
 public import CatLib.GroupTheory.AbelianTraceCyclicKernel
 public import CatLib.GroupTheory.AbelianTraceSurjective
 public import CatLib.CategoryTheory.Monoidal.SkeletalBraiding
@@ -50,7 +51,7 @@ theorem cyclicFactors [Finite G] (P : (G →* G) → Prop) (one : P 1)
   simp [F, inc, pr, MonoidHom.finsetProd_apply, ← map_prod, Finset.prod_apply]
 
 /-- Trivial diagonal implies that the underlying ordinary associator is a coboundary. -/
-theorem exists_associator_cochain [Finite G] (v : cocycles G A)
+theorem exists_associator_cochain_via_cyclic [Finite G] (v : cocycles G A)
     (diag : ∀ x, v.val.2 x x = 1) : ∃ j : G → G → A, v.val.1 = associatorCoboundary j := by
   let P (f : G →* G) := ∃ j : G → G → A, ∀ x y z,
     v.val.1 (f x) (f y) (f z) = associatorCoboundary j x y z
@@ -113,9 +114,9 @@ theorem alternating_commutator [Finite G] (c : G →* G →* A) (diag : ∀ x, c
   exact cyclicFactors P base join axis
 
 /-- A cocycle with trivial trace is an abelian boundary. -/
-theorem exists_boundary [Finite G] (v : cocycles G A) (diag : ∀ x, v.val.2 x x = 1) :
+theorem exists_boundary_via_cyclic [Finite G] (v : cocycles G A) (diag : ∀ x, v.val.2 x x = 1) :
     ∃ j, boundary G A j = v := by
-  obtain ⟨j, hj⟩ := exists_associator_cochain v diag
+  obtain ⟨j, hj⟩ := exists_associator_cochain_via_cyclic v diag
   let w := v / boundary G A j
   have triv (x y z : G) : w.val.1 x y z = 1 := by
     change v.val.1 x y z / associatorCoboundary j x y z = 1
@@ -141,17 +142,20 @@ theorem exists_boundary [Finite G] (v : cocycles G A) (diag : ∀ x, v.val.2 x x
     · exact funext fun x => funext fun y => (hb x y).symm
   exact ⟨l*j, by rw [map_mul, e]; exact div_mul_cancel _ _⟩
 
-theorem trace_injective [Finite G] : Function.Injective (trace G A) := by
-  apply (injective_iff_map_eq_one _).mpr
-  intro z hz
-  induction z using QuotientGroup.induction_on with
-  | H v =>
-    apply (QuotientGroup.eq_one_iff v).mpr
-    exact exists_boundary v (fun x => congrFun (congrArg Subtype.val hz) x)
-
 /-- EGNO 8.4.9. The trace identifies abelian cohomology with quadratic forms
 for every finite abelian grading group and any abelian coefficient group. -/
 def traceEquiv [Finite G] : Cohomology G A ≃* quadraticForms G A :=
   MulEquiv.ofBijective (trace G A) ⟨trace_injective, trace_surjective⟩
+
+/-- On a finite group the cyclic and divisible coefficient constructions
+are the same equivalence, including their inverses. -/
+theorem traceEquiv_eq_of_divisible [Finite G]
+    (roots : ∀ (x : A) (n : ℕ), n ≠ 0 → ∃ y, y ^ n = x) :
+    (traceEquiv : Cohomology G A ≃* quadraticForms G A) = traceEquivOfDivisible G roots :=
+  MulEquiv.ext fun _ => rfl
+
+theorem traceEquiv_eq_units [Finite G] {k : Type*} [Field k] [IsAlgClosed k] :
+    (traceEquiv : Cohomology G kˣ ≃* quadraticForms G kˣ) = traceEquivUnits G k :=
+  MulEquiv.ext fun _ => rfl
 
 end CatLib.AbelianThreeCocycle

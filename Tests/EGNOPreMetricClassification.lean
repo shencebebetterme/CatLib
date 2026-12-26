@@ -3,7 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-12 02:33:58 +08:00
 -/
-import CatLib.FusionCategory.Pointed.PreMetricIdentification
+import CatLib.FusionCategory.Pointed.Isometry
 
 noncomputable section
 open CategoryTheory CatLib CatLib.AbelianThreeCocycle
@@ -11,10 +11,10 @@ open CategoryTheory CatLib CatLib.AbelianThreeCocycle
 universe u
 
 example (k : Type u) [Field k] [IsAlgClosed k] :
-    PointedBraidedFusion k ≌ PreMetricGroup k := PointedBraidedFusion.classification k
+    PointedBraidedFusion k ≌ CatLib.PreMetricGroup k := PointedBraidedFusion.classification k
 
 -- The degree homomorphism may collapse every degree.
-example (k : Type) [Field k] (G : Type) [CommGroup G] [Finite G] :
+example (k : Type) [Field k] (G : Type) [CommGroup G] :
     let v : cocycles G kˣ := 1
     letI := GradedVec.twistedBraiding v.property
     ∃ (F : Vec v ⥤ Vec v) (_ : F.Additive) (_ : F.Linear k) (_ : F.Braided),
@@ -32,3 +32,24 @@ example (k : Type) [Field k] (G : Type) [CommGroup G] [Finite G] :
 #print axioms PointedBraidedFusion.classificationOnModels
 #print axioms PointedBraiding.fusionForm_of_presentation
 #print axioms PointedBraidedFusion.classification_fusionForm
+
+-- Neither the category universes nor their hom universes have to agree.
+example {k C D : Type*} [Field k] [IsAlgClosed k] [Category* C] [Category* D]
+    [PointedFusionCategory k C] [PointedFusionCategory k D] [BraidedCategory C] [BraidedCategory D]
+    (e : (Skeleton C)ˣ ≃* (Skeleton D)ˣ)
+    (h : letI := PointedBraiding.finiteUnits k C
+         letI := PointedBraiding.finiteUnits k D
+         ∀ x, (PointedBraiding.fusionForm k C).q x = (PointedBraiding.fusionForm k D).q (e x)) :
+    ∃ E : LinearBraidedEquivalence k C D, ∀ x, Nonempty
+      (E.equiv.functor.obj (PointedBraiding.rep x) ≅ PointedBraiding.rep (e x)) :=
+  (PointedBraiding.exists_equivalence_on_units_iff e).mpr h
+
+-- Perfectness needs no characteristic or algebraic closure hypothesis.
+example {G k : Type*} [CommGroup G] [Finite G] [Field k] (Q : PreMetricForm k G) (h : Q.IsMetric) :
+    Function.Bijective Q.asQuadraticMap.polarBilin :=
+  Q.isMetric_iff_bijective.mp h
+
+#print axioms PointedBraiding.braided_equivalent_iff_isometry
+#print axioms QuantumTopology.preMetricGroupOf
+#print axioms QuantumTopology.graded_equivalence_delta
+#print axioms QuantumTopology.muger_iff_perfect

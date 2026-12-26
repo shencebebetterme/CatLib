@@ -5,6 +5,7 @@ Created: 2026-12-12 01:50:08 +08:00
 -/
 import CatLib.GroupTheory.AbelianTraceKernel
 import CatLib.GroupTheory.SymmetricMultiplier
+import CatLib.QuantumTopology.AbelianCohomology
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Tactic.NormNum
 
@@ -49,3 +50,16 @@ example [Finite G] (q : quadraticForms G A) : ∃ v : Cohomology G A, trace G A 
 #print axioms traceEquiv
 #print axioms exists_gauge_of_symmetric
 #print axioms boundary_eq_iff
+
+-- No finiteness and no roots are required for injectivity.
+example (v w : cocycles G A) (h : ∀ x, v.val.2 x x = w.val.2 x x) :
+    (QuotientGroup.mk v : Cohomology G A) = QuotientGroup.mk w :=
+  (class_eq_iff_diagonal v w).mpr h
+
+example {k : Type*} [Field k] [IsAlgClosed k] (z : Cohomology G kˣ) :
+    (traceEquivUnits G k).symm (trace G kˣ z) = z :=
+  (traceEquivUnits G k).symm_apply_apply _
+
+#print axioms traceEquivUnits
+#print axioms QuantumTopology.abelianTrace_comparison
+#print axioms QuantumTopology.abelianCohomology_pullClass

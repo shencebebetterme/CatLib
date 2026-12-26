@@ -1,0 +1,43 @@
+/-
+Copyright 2026 Anthropic PBC. Apache-2.0.
+Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
+Additional results from Canon.Lemmas.TensorCat.PointedBraided.Classification.
+-/
+module
+public import Canon.Lemmas.TensorCat.PointedBraided.Classification
+public import Canon.Lemmas.TensorCat.SimpleGroup.Additional
+public import Canon.Lemmas.TensorCat.VecG.PointedSystem.Additional
+
+@[expose] public section
+/-! # Pointed braided fusion categories are skeletal models -/
+
+universe w v u u₁
+
+open CategoryTheory CategoryTheory.Limits MonoidalCategory groupCohomology PointedCenter
+
+namespace TensorCat
+
+namespace IsGroupOfSimples
+
+variable {k : Type u₁} [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [Preadditive C]
+  [Linear k C] [MonoidalCategory C] [BraidedCategory C] [IsFusion k C] {G : Type w} [CommGroup G]
+  {x : G → C}
+
+/-- A pointed braided fusion category over an algebraically closed field with group of simple
+objects `G` has a braided equivalence to a skeletal model that takes `x g` to `δ_g`. -/
+theorem exists_isBraidedEquivalence_to_vecG (hx : IsGroupOfSimples x) :
+    ∃ (ζ : mulAbelianCocycles₃ G kˣ) (F : C ⥤ VecG k (mulAbelianCocycles₃.toCocycle ζ))
+      (_ : F.Braided), IsBraidedEquivalence k F ∧
+        ∀ g, Nonempty (F.obj (x g) ≅ VecG.single k _ g) := by
+  obtain ⟨ζ, F, hB, ⟨hT, hE⟩, hg⟩ := hx.exists_isBraidedEquivalence_vecG (k := k)
+  let e := F.asEquivalence
+  have : e.functor.Additive := hT.additive
+  have : e.functor.Linear k := hT.linear
+  let _ : e.functor.Braided := hB
+  let _ := inverseBraided e
+  refine ⟨ζ, e.inverse, inferInstance, ⟨IsTensorFunctor.of_isEquivalence _, inferInstance⟩,
+    fun g => ⟨e.inverse.mapIso (hg g).some.symm ≪≫ (e.unitIso.app _).symm⟩⟩
+
+end IsGroupOfSimples
+
+end TensorCat

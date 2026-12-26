@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Pointed.Marked.Self
 public import CatLib.Modular.MugerNondegeneracy
+import CatLib.QuantumTopology.PreMetric
 public import CatLib.FusionCategory.Pointed.UnitCount
 
 /-! # Detecting nondegeneracy on the actual group of invertible objects -/
@@ -25,19 +26,8 @@ variable [IsAlgClosed k]
 open BraidedCategory
 
 theorem centralizes_units (C : PointedBraidedFusion k) (x y : U C) :
-    Centralizes (rep x) (rep y) ↔ polarization (scalar C) x y = 1 := by
-  let : Simple (𝟙_ C.carrier) := FusionCategory.simpleUnit k
-  let t := split_of_isAlgClosed C.carrier k
-  have h : polarization (scalar C) x y = monodromy t x y := by
-    change polarization (PointedBraiding.self t) x y = _
-    rw [polarization,self_mul,mul_div_cancel_left,monodromy_comm]
-  change (β_ (rep x) (rep y)).hom ≫ (β_ (rep y) (rep x)).hom = 𝟙 _ ↔ _
-  rw [h,monodromy_spec t]
-  let := ((invertible x).tensor (invertible y)).simple
-  have ne : 𝟙 (rep x ⊗ rep y) ≠ 0 :=
-    fun z => Simple.not_isZero _ ((Limits.IsZero.iff_id_eq_zero _).mpr z)
-  exact ⟨fun e => Units.ext (smul_left_injective k ne (e.trans (one_smul k _).symm)),
-    fun e => by rw [e,Units.val_one,one_smul]⟩
+    Centralizes (rep x) (rep y) ↔ polarization (scalar C) x y = 1 :=
+  QuantumTopology.centralizes_rep_iff k C.carrier x y
 
 def simpleUnits (C : PointedBraidedFusion k) : SimpleClass C.carrier ≃ U C := by
   let : Simple (𝟙_ C.carrier) := FusionCategory.simpleUnit k
@@ -56,18 +46,7 @@ theorem centralizes_simples (C : PointedBraidedFusion k) (i j : SimpleClass C.ca
 
 theorem metric_iff (C : PointedBraidedFusion k) :
     (∀ x : U C, (∀ y, polarization (scalar C) x y = 1) → x = 1) ↔
-      IsMugerNondegenerate C.carrier := by
-  rw [isMugerNondegenerate_iff k]
-  constructor
-  · intro h i hi
-    apply (simpleUnits C).injective
-    rw [simpleUnits_one]
-    apply h
-    intro y
-    obtain ⟨j,rfl⟩ := (simpleUnits C).surjective y
-    exact (centralizes_simples C i j).mp (hi j)
-  · intro h x hx
-    obtain ⟨i,rfl⟩ := (simpleUnits C).surjective x
-    rw [h i (fun j => (centralizes_simples C i j).mpr (hx _)),simpleUnits_one]
+      IsMugerNondegenerate C.carrier :=
+  QuantumTopology.metric_iff_muger k C.carrier
 
 end CatLib.PointedBraidedFusion

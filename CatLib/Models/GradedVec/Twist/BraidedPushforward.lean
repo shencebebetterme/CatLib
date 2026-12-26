@@ -64,15 +64,14 @@ instance (w : cocycles H kˣ) : (cocyclePushforward f w).Linear k :=
 /-- The fullness assertion of EGNO 8.4.12 for actual braided graded vector
 spaces. Every quadratic-form-preserving homomorphism, bijective or otherwise,
 is realized by a linear braided tensor functor on the specified lines. -/
-theorem exists_functor_of_isometry [Finite G] (v : cocycles G kˣ) (w : cocycles H kˣ)
+theorem exists_functor_of_isometry (v : cocycles G kˣ) (w : cocycles H kˣ)
     (t : ∀ a, v.val.2 a a = w.val.2 (f a) (f a)) :
     letI := twistedBraiding v.property
     letI := twistedBraiding w.property
     ∃ (F : Vec v ⥤ Vec w) (_ : F.Additive) (_ : F.Linear k) (_ : F.Braided),
       ∀ a : G, Nonempty (F.obj (line k a) ≅ line k (f a)) := by
   let z := pull f w
-  obtain ⟨j, hj⟩ := exists_boundary (v/z) (fun a => div_eq_one.mpr (t a))
-  have e : v = z * boundary G kˣ j := by rw [hj, mul_comm, div_mul_cancel]
+  obtain ⟨j,e⟩ := (exists_gauge_iff v z).mpr t
   let := twistedBraiding v.property
   let := twistedBraiding w.property
   let := twistedBraiding z.property
@@ -83,5 +82,21 @@ theorem exists_functor_of_isometry [Finite G] (v : cocycles G kˣ) (w : cocycles
   let : K.Braided := pushforwardBraided f w
   refine ⟨E.equiv.functor ⋙ K, inferInstance, inferInstance, inferInstance, fun a => ?_⟩
   exact ⟨(Pushforward.lineIso (k := k) f a).symm⟩
+
+/-- The pullback test also detects existence of a braided functor for
+an arbitrary group map. No injectivity or surjectivity is assumed. -/
+theorem exists_functor_iff_pullClass (v : cocycles G kˣ) (w : cocycles H kˣ) :
+    letI := twistedBraiding v.property
+    letI := twistedBraiding w.property
+    (∃ (F : Vec v ⥤ Vec w) (_ : F.Additive) (_ : F.Linear k) (_ : F.Braided),
+      ∀ a : G, Nonempty (F.obj (line k a) ≅ line k (f a))) ↔
+        (QuotientGroup.mk v : Cohomology G kˣ) = pullClass f (QuotientGroup.mk w) := by
+  let := twistedBraiding v.property
+  let := twistedBraiding w.property
+  rw [class_eq_pullClass_iff]
+  constructor
+  · rintro ⟨F,ha,hl,hb,h⟩ a
+    exact diagonal_of_line_iso v w F a (f a) (h a).some
+  · exact exists_functor_of_isometry f v w
 
 end CatLib.AbelianThreeCocycle

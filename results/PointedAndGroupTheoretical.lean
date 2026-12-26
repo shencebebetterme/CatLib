@@ -6,6 +6,7 @@ Created: 2026-12-10 10:17:04 +08:00
 module
 
 public import CatLib.FusionCategory.Pointed
+public import CatLib.FusionCategory.Pointed.Isometry
 public import CatLib.Models.GradedVec.TwistedDouble
 
 /-! # Pointed and group-theoretical fusion categories -/
@@ -14,6 +15,19 @@ public import CatLib.Models.GradedVec.TwistedDouble
 -- It is a pointed fusion category when G is finite.
 #check CatLib.TwistedGradedVec
 #check CatLib.TwistedGradedVec.pointedFusionStructure
+
+-- Abelian H³, regrading and the intrinsic self-crossing form (R605–608).
+-- The marked statements specify the image of every line or simple.
+#check CatLib.AbelianThreeCocycle.traceEquivUnits
+#check CatLib.AbelianThreeCocycle.class_eq_pullClass_iff
+#check CatLib.AbelianThreeCocycle.exists_functor_iff_pullClass
+#check CatLib.AbelianThreeCocycle.exists_equivalence_on_lines_iff
+#check CatLib.AbelianThreeCocycle.braided_equivalent_iff_pullClass
+#check CatLib.PointedBraiding.exists_equivalence_on_units_iff
+#check CatLib.PointedBraiding.braided_equivalent_iff_isometry
+#check CatLib.QuantumTopology.graded_equivalence_delta
+#check CatLib.QuantumTopology.transparent_rep_iff
+#check CatLib.QuantumTopology.muger_iff_perfect
 
 -- The class [ω] belongs to H³(G,kˣ). Equality [ω] = [η] yields a k-linear
 -- tensor equivalence whose tensorator on grades a,b is multiplication by j(a,b).

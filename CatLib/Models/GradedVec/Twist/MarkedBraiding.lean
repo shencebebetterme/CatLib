@@ -21,15 +21,8 @@ set_option maxHeartbeats 1300000
 set_option maxRecDepth 4000
 universe u v
 variable {G H k : Type u} [CommGroup G] [CommGroup H] [Field k]
-  [IsAlgClosed k] [Finite G]
+  [IsAlgClosed k]
 local notation "L" => GradedVec.line k
-
-omit [IsAlgClosed k] in
-theorem equivalenceOfIsometry_line (a : cocycles G kˣ) (b : cocycles H kˣ)
-    (e : G ≃* H) (t : ∀ x, a.val.2 x x = b.val.2 (e x) (e x)) (x : G) :
-    Nonempty ((equivalenceOfIsometry a b e t).equiv.functor.obj (L x) ≅ L (e x)) := by
-  let R := regrade e (assoc b)
-  exact ⟨R.inverse.mapIso (regradeLine e (assoc b) x).symm ≪≫ R.unitIso.symm.app (L (e x))⟩
 
 variable {C : Type v} [Category.{u} C] [PointedFusionCategory k C] [BraidedCategory C]
   {q : G → kˣ} {X : G → C}
@@ -44,14 +37,14 @@ structure Marking (q : G → kˣ) (X : G → C) where
 namespace Marking
 variable (M : Marking q X)
 
-omit [IsAlgClosed k] [Finite G] in
+omit [IsAlgClosed k] in
 include M in
 theorem cover (Y : C) (h : Simple Y) : ∃ x, Nonempty (X x ≅ Y) := by
   have s := simple_obj M.E.equiv.inverse Y
   obtain ⟨x,⟨i⟩⟩ := @GradedVec.line_iso_simple k _ G (M.E.equiv.inverse.obj Y) s
   exact ⟨x,⟨(M.lines x).some.symm ≪≫ M.E.equiv.functor.mapIso i ≪≫ M.E.equiv.counitIso.app Y⟩⟩
 
-omit [IsAlgClosed k] [Finite G] in
+omit [IsAlgClosed k] in
 include M in
 theorem unique {x y : G} (i : X x ≅ X y) : x = y :=
   (simpleClassEquiv k (G := G)).injective (SimpleClass.of_eq_iff.mpr
@@ -65,7 +58,7 @@ def onLabels (F : LinearBraidedEquivalence k C C) : PointedPicard.orthogonal q :
   exact (diagonal_of_line_iso M.a M.a T.equiv.functor x (e x)
     (maps_line_to_gradingGroupOfEquivalence (assoc M.a) (assoc M.a) T.equiv x).some).symm
 
-omit [IsAlgClosed k] [Finite G] in
+omit [IsAlgClosed k] in
 theorem onLabels_iso (F : LinearBraidedEquivalence k C C) (x : G) :
     Nonempty (F.equiv.functor.obj (X x) ≅ X ((M.onLabels F).val x)) := by
   let T := (M.E.trans F).trans M.E.symm
@@ -73,7 +66,6 @@ theorem onLabels_iso (F : LinearBraidedEquivalence k C C) (x : G) :
   exact ⟨F.equiv.functor.mapIso (M.lines x).some.symm ≪≫ M.E.equiv.counitIso.symm.app _ ≪≫
     M.E.equiv.functor.mapIso i ≪≫ (M.lines _).some⟩
 
-omit [Finite G] in
 theorem onLabels_eq (F T : LinearBraidedEquivalence k C C) :
     M.onLabels F = M.onLabels T ↔ F.Isomorphic T := by
   constructor

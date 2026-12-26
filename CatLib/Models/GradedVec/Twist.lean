@@ -147,11 +147,17 @@ instance : LocallyFinite k (TwistedGradedVec ω hω) := GradedVec.locallyFinite 
 def lineUnitIso : (show TwistedGradedVec ω hω from GradedVec.line k (1 : G)) ≅ 𝟙_ (TwistedGradedVec ω hω) :=
   ObjectProperty.isoMk _ (Discrete.natIso fun i ↦ GradedVec.lineUnitComponent k i.as)
 
+/-- Tensor products of homogeneous lines keep their degree formula under the twist. -/
+def tensorLines (g h : G) :
+    (show TwistedGradedVec ω hω from GradedVec.line k g) ⊗ GradedVec.line k h ≅
+      GradedVec.line k (g * h) :=
+  ObjectProperty.isoMk _ (Discrete.natIso fun i ↦ GradedVec.lineTensorComponent k g h i.as)
+
 /-- Every simple object is tensor-invertible, since a degree-`g` line pairs
 with the degree-`g⁻¹` line. Twisting leaves these tensor products intact. -/
 theorem pointed : IsPointedTensorCategory (C := TwistedGradedVec ω hω) :=
   @GradedVec.simple_tensorInvertible k G _ _ (monoidal ω hω)
-    (fun g h ↦ ObjectProperty.isoMk _ (Discrete.natIso fun i ↦ GradedVec.lineTensorComponent k g h i.as))
+    (tensorLines ω hω)
     (lineUnitIso ω hω)
 
 /-- EGNO 2.10.14. Extending duals of lines over finite biproducts gives both
