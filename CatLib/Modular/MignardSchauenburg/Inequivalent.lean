@@ -7,6 +7,7 @@ public import CatLib.Modular.MignardSchauenburg.BraidedInvariant
 public import CatLib.Modular.MignardSchauenburg.ModularData
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 /-!
 # The centres for different inflated cocycles are not braided equivalent
 
@@ -25,7 +26,7 @@ namespace CatLib.TensorCategory
 
 namespace MignardSchauenburg
 
-open groupCohomology DrinfeldCenter VecG
+open groupCohomology Center VecG
 
 namespace Frame
 
@@ -186,12 +187,12 @@ theorem isOrbitSector_jObj {x y : ZMod q} (hxy : (x, y) ≠ 0) :
 /-- The centres for cocycles different modulo `p` are not braided equivalent when the two
 families exhaust the simple objects. -/
 theorem not_isBraidedEquivalent_of_exists_iso [Finite G] (hp2 : p ≠ 2) {u v : ℕ}
-    (hclass : ∀ Z : DrinfeldCenter (VecG ℂ (inflCocycle F.proj v)), Simple Z →
+    (hclass : ∀ Z : Center (VecG ℂ (inflCocycle F.proj v)), Simple Z →
       (∃ k m, Nonempty (Z ≅ F.pObj v k m)) ∨
         ∃ x y, (x, y) ≠ 0 ∧ Nonempty (Z ≅ F.jObj v x y))
     (huv : (u : ZMod p) ≠ v) :
-    ¬IsBraidedEquivalent ℂ (DrinfeldCenter (VecG ℂ (inflCocycle F.proj u)))
-      (DrinfeldCenter (VecG ℂ (inflCocycle F.proj v))) := by
+    ¬IsBraidedEquivalent ℂ (Center (VecG ℂ (inflCocycle F.proj u)))
+      (Center (VecG ℂ (inflCocycle F.proj v))) := by
   rintro ⟨Φ, hΦ, hT, hE⟩
   have := hT.additive
   have := hT.linear
@@ -221,8 +222,8 @@ theorem not_isBraidedEquivalent_of_exists_iso [Finite G] (hp2 : p ≠ 2) {u v : 
 /-- The centres for two squares different and non-zero modulo `p` are not braided equivalent. -/
 theorem not_isBraidedEquivalent [Finite G] (hp2 : p ≠ 2) {u s : ℕ} (hs : (s : ZMod p) ≠ 0)
     (hus : (u : ZMod p) ≠ ((s ^ 2 : ℕ) : ZMod p)) :
-    ¬IsBraidedEquivalent ℂ (DrinfeldCenter (VecG ℂ (inflCocycle F.proj u)))
-      (DrinfeldCenter (VecG ℂ (inflCocycle F.proj (s ^ 2)))) :=
+    ¬IsBraidedEquivalent ℂ (Center (VecG ℂ (inflCocycle F.proj u)))
+      (Center (VecG ℂ (inflCocycle F.proj (s ^ 2)))) :=
   F.not_isBraidedEquivalent_of_exists_iso hp2
     (fun Z _ => F.exists_iso_pObj_or_jObj hp2 hs Z) hus
 

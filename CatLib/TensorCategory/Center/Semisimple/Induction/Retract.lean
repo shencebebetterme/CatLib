@@ -3,11 +3,12 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.Center.Semisimple.Rigid
+public import CatLib.TensorCategory.Center.Fusion.Rigid
 public import CatLib.TensorCategory.Center.Semisimple.Induction.UnitSwap
 public import Mathlib.CategoryTheory.Idempotents.Basic
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-!
@@ -21,7 +22,8 @@ trip on `Y` is the identity. Such objects exist for every `X` and corepresent
 
 open CategoryTheory MonoidalCategory ExactPairing Limits Module
 
-namespace CatLib.FusionCategory.DrinfeldCenter
+namespace CatLib.FusionCategory.Center
+open CategoryTheory.Center
 
 universe w v u
 
@@ -31,7 +33,7 @@ variable {k : Type*} [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Li
   (e : s u ≅ 𝟙_ C) (ψ : ∀ i, s i ≅ (((s i)ᘁ)ᘁ : C)) (δ : ι → k) (X : C)
 
 /-- The maps `i` and `p` exhibit `Y` as the object of the centre induced from `X`. -/
-structure IsInduced (Y : DrinfeldCenter C) (i : X ⟶ Y.1) (p : Y.1 ⟶ X) : Prop where
+structure IsInduced (Y : Center C) (i : X ⟶ Y.1) (p : Y.1 ⟶ X) : Prop where
   incl_proj : i ≫ p = 𝟙 X
   braiding : ∀ U, i ▷ U ≫ (Y.2.β U).hom ≫ U ◁ p = unitSwap h e X U
   average_eq_id : average s ψ δ (p ≫ i) = 𝟙 Y.1
@@ -41,7 +43,7 @@ variable {ψ δ X}
 /-- Averaging is inverse to restriction along an embedding of `X` whose crossings pass through
 the unit. -/
 theorem incl_comp_average (hu : δ u • quantumTraceToDoubleDual (ψ u).hom = 𝟙 (𝟙_ C))
-    {Y Z : DrinfeldCenter C} {i : X ⟶ Y.1} {p : Y.1 ⟶ X}
+    {Y Z : Center C} {i : X ⟶ Y.1} {p : Y.1 ⟶ X}
     (hb : ∀ U, i ▷ U ≫ (Y.2.β U).hom ≫ U ◁ p = unitSwap h e X U) (g : X ⟶ Z.1) :
     i ≫ average s ψ δ (p ≫ g) = g := by
   have hterm : ∀ j, i ▷ s j ≫ conjBraiding (p ≫ g) (s j) =
@@ -56,12 +58,12 @@ theorem incl_comp_average (hu : δ u • quantumTraceToDoubleDual (ψ u).hom = �
   simp only [average, Preadditive.comp_sum, Linear.comp_smul, hptr]
   rw [Finset.sum_eq_single u]
   · have hγ : (Z.2.β (𝟙_ C)).inv = (λ_ Z.1).hom ≫ (ρ_ Z.1).inv := by
-      rw [← cancel_epi (Z.2.β (𝟙_ C)).hom, Iso.hom_inv_id, halfBraiding_unit]
+      rw [← cancel_epi (Z.2.β (𝟙_ C)).hom, Iso.hom_inv_id, HalfBraiding.β_unit_hom]
       simp
     have hn : e.inv ▷ Z.1 ≫ (Z.2.β (s u)).inv =
         (λ_ Z.1).hom ≫ (ρ_ Z.1).inv ≫ Z.1 ◁ e.inv := by
       rw [Iso.comp_inv_eq]
-      simp only [Category.assoc, Z.2.naturality, halfBraiding_unit]
+      simp only [Category.assoc, Z.2.naturality, HalfBraiding.β_unit_hom]
       simp
     have hg : unitSwap h e X (s u) ≫ s u ◁ g ≫ (Z.2.β (s u)).inv = g ▷ s u := by
       rw [unitSwap_self, crossUnit]
@@ -83,11 +85,11 @@ theorem incl_comp_average (hu : δ u • quantumTraceToDoubleDual (ψ u).hom = �
 theorem averageHom_proj_comp_incl_idem (h1 : 𝟙 (𝟙_ C) ≠ 0)
     (hδ : ∀ j, inverseQuantumTrace (ψ j).inv = δ j • 𝟙 (𝟙_ C))
       (hu : δ u • quantumTraceToDoubleDual (ψ u).hom = 𝟙 (𝟙_ C))
-    {W : DrinfeldCenter C} {i : X ⟶ W.1} {p : W.1 ⟶ X}
+    {W : Center C} {i : X ⟶ W.1} {p : W.1 ⟶ X}
     (hb : ∀ U, i ▷ U ≫ (W.2.β U).hom ≫ U ◁ p = unitSwap h e X U) :
     (averageHom h h1 hδ (p ≫ i) : W ⟶ W) ≫ averageHom h h1 hδ (p ≫ i) =
       averageHom h h1 hδ (p ≫ i) :=
-  hom_ext (by
+  Center.Hom.ext (by
     have := average_comp s ψ δ (𝟙 W) (p ≫ i) (averageHom h h1 hδ (p ≫ i) : W ⟶ W)
     simp only [id_f, Category.id_comp, Category.assoc] at this
     rw [show i ≫ (averageHom h h1 hδ (p ≫ i) : W ⟶ W).f = i from
@@ -96,7 +98,7 @@ theorem averageHom_proj_comp_incl_idem (h1 : 𝟙 (𝟙_ C) ≠ 0)
 
 /-- A retract of an averaged round trip is induced. -/
 theorem IsInduced.of_retract (hu : δ u • quantumTraceToDoubleDual (ψ u).hom = 𝟙 (𝟙_ C))
-    {W Y : DrinfeldCenter C} {i : X ⟶ W.1} {p : W.1 ⟶ X}
+    {W Y : Center C} {i : X ⟶ W.1} {p : W.1 ⟶ X}
     (hip : i ≫ p = 𝟙 X) (hb : ∀ U, i ▷ U ≫ (W.2.β U).hom ≫ U ◁ p = unitSwap h e X U) (a : Y ⟶ W)
     (r : W ⟶ Y) (har : a ≫ r = 𝟙 Y) (hra : r.f ≫ a.f = average s ψ δ (p ≫ i)) :
     IsInduced h e ψ δ X Y (i ≫ r.f) (a.f ≫ p) where
@@ -115,13 +117,13 @@ theorem IsInduced.of_retract (hu : δ u • quantumTraceToDoubleDual (ψ u).hom 
 
 namespace IsInduced
 
-variable {h e} {Y : DrinfeldCenter C} {i : X ⟶ Y.1} {p : Y.1 ⟶ X}
+variable {h e} {Y : Center C} {i : X ⟶ Y.1} {p : Y.1 ⟶ X}
   (H : IsInduced h e ψ δ X Y i p)
 include H
 
 omit [MonoidalPreadditive C] [MonoidalLinear k C] in
 /-- A morphism out of an induced object is the average of its restriction. -/
-theorem average_incl_comp {Z : DrinfeldCenter C} (f : Y ⟶ Z) :
+theorem average_incl_comp {Z : Center C} (f : Y ⟶ Z) :
     average s ψ δ (p ≫ i ≫ f.f) = f.f := by
   have := average_comp s ψ δ (𝟙 Y) (p ≫ i) f
   simpa [H.average_eq_id] using this
@@ -129,19 +131,19 @@ theorem average_incl_comp {Z : DrinfeldCenter C} (f : Y ⟶ Z) :
 /-- Restriction to `X` identifies the morphisms out of an induced object. -/
 noncomputable def homEquiv (h1 : 𝟙 (𝟙_ C) ≠ 0)
     (hδ : ∀ j, inverseQuantumTrace (ψ j).inv = δ j • 𝟙 (𝟙_ C))
-      (hu : δ u • quantumTraceToDoubleDual (ψ u).hom = 𝟙 (𝟙_ C)) (Z : DrinfeldCenter C) :
+      (hu : δ u • quantumTraceToDoubleDual (ψ u).hom = 𝟙 (𝟙_ C)) (Z : Center C) :
     (Y ⟶ Z) ≃ₗ[k] (X ⟶ Z.1) where
   toFun f := i ≫ f.f
   map_add' f f' := by simp
   map_smul' c f := by simp
   invFun g := averageHom h h1 hδ (p ≫ g)
-  left_inv f := hom_ext (H.average_incl_comp f)
+  left_inv f := Center.Hom.ext (H.average_incl_comp f)
   right_inv g := incl_comp_average h e hu H.braiding g
 
 end IsInduced
 
 /-- Every object has an induced object in the centre. -/
-theorem exists_isInduced [HasFiniteBiproducts C] [IsIdempotentComplete (DrinfeldCenter C)]
+theorem exists_isInduced [HasFiniteBiproducts C] [IsIdempotentComplete (Center C)]
     (h1 : 𝟙 (𝟙_ C) ≠ 0) (hδ : ∀ j, inverseQuantumTrace (ψ j).inv = δ j • 𝟙 (𝟙_ C))
     (hδ0 : ∀ j, δ j ≠ 0) (hu : δ u • quantumTraceToDoubleDual (ψ u).hom = 𝟙 (𝟙_ C)) (X : C) :
     ∃ Y i p, IsInduced h e ψ δ X Y i p := by
@@ -151,4 +153,4 @@ theorem exists_isInduced [HasFiniteBiproducts C] [IsIdempotentComplete (Drinfeld
   exact ⟨Y, _, _, .of_retract h e hu (W := inductionObj h ψ δ X h1 hδ hδ0) (unitIncl_unitProj e X)
     hb a r har (congrArg (·.f) hra)⟩
 
-end CatLib.FusionCategory.DrinfeldCenter
+end CatLib.FusionCategory.Center

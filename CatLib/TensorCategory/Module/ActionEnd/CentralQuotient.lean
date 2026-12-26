@@ -23,7 +23,7 @@ theorem central_of_unit_epi {Q : N} [MonObj Q] (Z : Center N) (e : Z.1 ⟶ Q)
   apply (cancel_epi (Z.1 ◁ η[Q])).mp
   rw [whisker_exchange_assoc, MonObj.mul_one, rightUnitor_naturality,
     HalfBraiding.naturality_assoc, ← whisker_exchange_assoc, MonObj.one_mul,
-    leftUnitor_naturality, FusionCenter.halfBraiding_unit, assoc, Iso.inv_hom_id_assoc]
+    leftUnitor_naturality, HalfBraiding.β_unit_hom, assoc, Iso.inv_hom_id_assoc]
 
 def induced {F : B ⥤ N} [F.Monoidal] {I : N ⥤ B} (j : F ⊣ I) (Q : Mon N) : Mon B :=
   letI := j.rightAdjointLaxMonoidal

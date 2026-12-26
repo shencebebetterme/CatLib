@@ -10,6 +10,7 @@ public import CatLib.TensorCategory.Center.Fusion.Laws
 public import CatLib.TensorCategory.Separable
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # Separability from regularity of the Drinfeld centre
@@ -34,16 +35,16 @@ some morphism `ψ` of the centre: the centre is then semisimple. -/
 theorem _root_.CatLib.AdmitsMultifusion.isSeparable_of_regular_center {k : Type w} [Field k] [PerfectField k]
     {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]
     (h : AdmitsMultifusion k C)
-    (hreg : ∀ {X Y : DrinfeldCenter C} (φ : X ⟶ Y), ∃ ψ : Y ⟶ X, φ ≫ ψ ≫ φ = φ) :
+    (hreg : ∀ {X Y : Center C} (φ : X ⟶ Y), ∃ ψ : Y ⟶ X, φ ≫ ψ ≫ φ = φ) :
     IsSeparable k C := by
   have hadd : MonoidalPreadditive C := AdmitsMultitensor.monoidalPreadditive k
   have hlin : MonoidalLinear k C := AdmitsMultitensor.monoidalLinear
   obtain ⟨ab, -⟩ := AdmitsLocallyFinite.abelian (k := k) (C := C)
   have : IsIdempotentComplete C := isIdempotentComplete_of_abelian C
-  have : IsIdempotentComplete (DrinfeldCenter C) := CenterRetract.isIdempotentComplete
-  exact ⟨inferInstance, h, hadd, DrinfeldCenter.instPreadditive, DrinfeldCenter.instLinear k,
-    DrinfeldCenter.isInherited k C,
+  have : IsIdempotentComplete (Center C) := CenterRetract.isIdempotentComplete
+  exact ⟨inferInstance, h, hadd, Center.instPreadditive_catLib, Center.instLinear_catLib k,
+    Center.isInherited k C,
     SemisimpleAbelian.isSemisimple_of_regular k hreg
-      (fun X => DrinfeldCenter.finite_hom (AdmitsLocallyFinite.finite_hom (k := k)) X X)⟩
+      (fun X => Center.finite_hom (AdmitsLocallyFinite.finite_hom (k := k)) X X)⟩
 
 end CatLib.TensorCategory

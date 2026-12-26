@@ -12,6 +12,7 @@ public import CatLib.TensorCategory.GlobalDimPositive
 public import CatLib.TensorCategory.QuantumTrace.Splitting
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-!
@@ -34,7 +35,8 @@ variable {k : Type w} [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [A
   [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C]
   [IsFusionCategory k C]
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 variable (k) in
 /-- The chosen isomorphism of a simple object with its double dual. -/
@@ -64,13 +66,13 @@ theorem sum_simpleDoubleDualIso_eq_globalDim [Fintype (SimpleClass C)] :
 
 /-- The centre of a fusion category of non-zero global dimension is fusion. -/
 theorem isFusionCategory_of_globalDim_ne_zero (hdim : globalDim k C ≠ 0) :
-    IsFusionCategory k (DrinfeldCenter C) := by
+    IsFusionCategory k (Center C) := by
   have := FiniteAbelianCategory.finite_simples (k := k) (C := C)
   let := Fintype.ofFinite (SimpleClass C)
   have hD : ∑ᶠ s : SimpleClass C, endScalar k (inverseQuantumTrace (simpleDoubleDualIso k s).inv) *
       endScalar k (quantumTraceToDoubleDual (simpleDoubleDualIso k s).hom) ≠ 0 := by
     rwa [finsum_eq_sum_of_fintype, sum_simpleDoubleDualIso_eq_globalDim]
-  have hid : (𝟙 (𝟙_ (DrinfeldCenter C)) : 𝟙_ (DrinfeldCenter C) ⟶ _) ≠ 0 := fun h => by
+  have hid : (𝟙 (𝟙_ (Center C)) : 𝟙_ (Center C) ⟶ _) ≠ 0 := fun h => by
     have h' : 𝟙 (𝟙_ C) = 0 := congrArg (·.f) h
     exact (zero_ne_one : (0 : k) ≠ 1)
       ((HasScalarEnd.bijective_smul_id (X := 𝟙_ C)).1 (by simp [h']))
@@ -82,29 +84,29 @@ theorem isFusionCategory_of_globalDim_ne_zero (hdim : globalDim k C ≠ 0) :
         leftQuantumTrace_simpleDoubleDualIso hD,
         fun X => (hasSimpleBiproduct_iff X).mp (HasSimpleBiproducts.decompose X)⟩
   · exact bijective_algebraMap_end_of_forall_exists_smul hid fun f =>
-      ⟨endScalar k (X := 𝟙_ C) f.f, hom_ext (HasScalarEnd.smul_id (X := 𝟙_ C) f.f)⟩
+      ⟨endScalar k (X := 𝟙_ C) f.f, Center.Hom.ext (HasScalarEnd.smul_id (X := 𝟙_ C) f.f)⟩
 
 omit [IsAlgClosed k] in
 /-- An endomorphism of the unit of the centre has the scalar of its underlying morphism. -/
-theorem endScalar_unit_f [IsFusionCategory k (DrinfeldCenter C)]
-    (f : 𝟙_ (DrinfeldCenter C) ⟶ 𝟙_ (DrinfeldCenter C)) :
+theorem endScalar_unit_f [IsFusionCategory k (Center C)]
+    (f : 𝟙_ (Center C) ⟶ 𝟙_ (Center C)) :
     endScalar k f = endScalar k (X := 𝟙_ C) f.f :=
-  HasScalarEnd.endScalar_eq_iff.2 (hom_ext (HasScalarEnd.smul_id (X := 𝟙_ C) f.f).symm)
+  HasScalarEnd.endScalar_eq_iff.2 (Center.Hom.ext (HasScalarEnd.smul_id (X := 𝟙_ C) f.f).symm)
 
 /-- The global dimension of the centre is the square of that of the category. -/
-theorem globalDim_eq_sq [IsFusionCategory k (DrinfeldCenter C)] :
-    globalDim k (DrinfeldCenter C) = globalDim k C ^ 2 := by
+theorem globalDim_eq_sq [IsFusionCategory k (Center C)] :
+    globalDim k (Center C) = globalDim k C ^ 2 := by
   classical
   have := FiniteAbelianCategory.finite_simples (k := k) (C := C)
   let := Fintype.ofFinite (SimpleClass C)
-  have := FiniteAbelianCategory.finite_simples (k := k) (C := DrinfeldCenter C)
-  let := Fintype.ofFinite (SimpleClass (DrinfeldCenter C))
+  have := FiniteAbelianCategory.finite_simples (k := k) (C := Center C)
+  let := Fintype.ofFinite (SimpleClass (Center C))
   have := IsMultifusionCategory.schur k (C := C)
   have := simple_unit k (C := C)
   have := CategoryTheory.Abelian.hasFiniteBiproducts (C := C)
   have hs := isSplittingFamily_simpleRep k (C := C)
-  have := IsMultifusionCategory.schur k (C := (DrinfeldCenter C))
-  have hZ := isSplittingFamily_simpleRep k (C := DrinfeldCenter C)
+  have := IsMultifusionCategory.schur k (C := (Center C))
+  have hZ := isSplittingFamily_simpleRep k (C := Center C)
   have h1 : 𝟙 (𝟙_ C) ≠ 0 := id_nonzero _
   set δ : SimpleClass C → k :=
     fun s => endScalar k (inverseQuantumTrace (simpleDoubleDualIso k s).inv)
@@ -121,12 +123,12 @@ theorem globalDim_eq_sq [IsFusionCategory k (DrinfeldCenter C)] :
       quantumTraceToDoubleDual (simpleDoubleDualIso k (SimpleClass.of (𝟙_ C))).hom = 𝟙 (𝟙_ C) := by
     rw [he, smul_smul, mul_comm, ← hnorm, squaredNorm_congr k eu, squaredNorm_unit, one_smul]
   choose I inc prj H using fun X : C => exists_isInduced hs eu h1 hδ hδ0 hu X
-  let φ : ∀ W : SimpleClass (DrinfeldCenter C), W.rep ≅ ((W.rep)ᘁ)ᘁ := simpleDoubleDualIso k
-  let a : ∀ W : SimpleClass (DrinfeldCenter C), W.rep.1 ≅ ((W.rep.1)ᘁ)ᘁ :=
-    fun W => (forget C).mapIso (φ W)
-  let τ : SimpleClass (DrinfeldCenter C) → SimpleClass C → k := fun W j =>
+  let φ : ∀ W : SimpleClass (Center C), W.rep ≅ ((W.rep)ᘁ)ᘁ := simpleDoubleDualIso k
+  let a : ∀ W : SimpleClass (Center C), W.rep.1 ≅ ((W.rep.1)ᘁ)ᘁ :=
+    fun W => (Center.forget C).mapIso (φ W)
+  let τ : SimpleClass (Center C) → SimpleClass C → k := fun W j =>
     LinearMap.trace k (j.rep ⟶ W.rep.1) (doubleDualConj k (simpleDoubleDualIso k j).hom (a W).inv)
-  let L : SimpleClass (DrinfeldCenter C) → k := fun W => endScalar k (quantumTraceToDoubleDual (φ W).hom)
+  let L : SimpleClass (Center C) → k := fun W => endScalar k (quantumTraceToDoubleDual (φ W).hom)
   have hR : ∀ W, endScalar k (inverseQuantumTrace (φ W).inv) = ∑ j, τ W j * δ j := fun W => by
     rw [endScalar_unit_f]
     change endScalar k (inverseQuantumTrace (a W).inv) = _
@@ -134,10 +136,10 @@ theorem globalDim_eq_sq [IsFusionCategory k (DrinfeldCenter C)] :
     rw [hs.rightQuantumTrace_eq_sum (simpleDoubleDualIso k), Finset.sum_smul]
     exact Finset.sum_congr rfl fun j _ => by rw [hδ, smul_smul]
   have hL : ∀ j, ∑ W, τ W j * L W = (∑ i, δ i * e i) * e j := fun j => by
-    let g : I j.rep ⟶ (((I j.rep)ᘁ)ᘁ : DrinfeldCenter C) :=
-      averageHom (Y := (((I j.rep)ᘁ)ᘁ : DrinfeldCenter C)) hs h1 hδ
+    let g : I j.rep ⟶ (((I j.rep)ᘁ)ᘁ : Center C) :=
+      averageHom (Y := (((I j.rep)ᘁ)ᘁ : Center C)) hs h1 hδ
       (prj j.rep ≫ (simpleDoubleDualIso k j).hom ≫ rightAdjointMate (rightAdjointMate (inc j.rep)))
-    have htr : ∀ W : SimpleClass (DrinfeldCenter C),
+    have htr : ∀ W : SimpleClass (Center C),
         LinearMap.trace k (I j.rep ⟶ W.rep) (doubleDualConj k g (φ W).inv) = τ W j := fun W => by
       let Φ := (H j.rep).homEquiv h1 hδ hu W.rep
       have hconj : doubleDualConj k (simpleDoubleDualIso k j).hom (a W).inv =
@@ -148,7 +150,7 @@ theorem globalDim_eq_sq [IsFusionCategory k (DrinfeldCenter C)] :
         change (simpleDoubleDualIso k j).hom ≫ ((inc j.rep ≫ f.f)ᘁ)ᘁ ≫ (a W).inv =
           inc j.rep ≫ (g ≫ (fᘁ)ᘁ ≫ (φ W).inv).f
         have hg : inc j.rep ≫ g.f = (simpleDoubleDualIso k j).hom ≫ rightAdjointMate (rightAdjointMate (inc j.rep)) :=
-          incl_comp_average hs eu hu (H j.rep).braiding (Z := (((I j.rep)ᘁ)ᘁ : DrinfeldCenter C)) _
+          incl_comp_average hs eu hu (H j.rep).braiding (Z := (((I j.rep)ᘁ)ᘁ : Center C)) _
         change _ = inc j.rep ≫ g.f ≫ (rightAdjointMate (rightAdjointMate f)).f ≫ (a W).inv
         rw [reassoc_of% hg]
         simp only [rightAdjointMate_f, comp_rightAdjointMate, Category.assoc]
@@ -174,7 +176,7 @@ theorem globalDim_eq_sq [IsFusionCategory k (DrinfeldCenter C)] :
             rightAdjointMate_id, rightAdjointMate_id]
         exact (congrArg ((simpleDoubleDualIso k j).hom ≫ ·) hip).trans (Category.comp_id _)
   have hC : globalDim k C = ∑ i, δ i * e i := sum_simpleDoubleDualIso_eq_globalDim.symm
-  calc globalDim k (DrinfeldCenter C) = ∑ W, L W * ∑ j, τ W j * δ j := by
+  calc globalDim k (Center C) = ∑ W, L W * ∑ j, τ W j * δ j := by
         rw [globalDim]
         refine Finset.sum_congr (by ext; simp) fun W _ => ?_
         rw [← hR]
@@ -188,6 +190,6 @@ theorem globalDim_eq_sq [IsFusionCategory k (DrinfeldCenter C)] :
         rw [hC, sq, Finset.mul_sum]
         exact Finset.sum_congr rfl fun j _ => by ring
 
-end DrinfeldCenter
+end Center
 
 end CatLib.FusionCategory

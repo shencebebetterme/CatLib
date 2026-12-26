@@ -30,7 +30,7 @@ def halfBraidingOfSubobject [∀ X : C, Mono (X ◁ i)] : HalfBraiding K := by
     rw [Category.assoc,comm,Category.assoc,← whisker_exchange f i,← Category.assoc (c X),comm,
       Category.assoc,← Z.2.naturality,← Category.assoc,whisker_exchange,Category.assoc]
   · apply (cancel_mono ((𝟙_ C) ◁ i)).mp
-    rw [comm,halfBraiding_unit,Category.assoc,← leftUnitor_inv_naturality,
+    rw [comm,HalfBraiding.β_unit_hom,Category.assoc,← leftUnitor_inv_naturality,
       ← Category.assoc,rightUnitor_naturality,Category.assoc]
   · intro X Y
     apply (cancel_mono ((X ⊗ Y) ◁ i)).mp

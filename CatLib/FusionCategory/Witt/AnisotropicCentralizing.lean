@@ -12,6 +12,7 @@ public import CatLib.TensorCategory.FPdimCatLowerBound
 public import CatLib.FusionCategory.Witt.Products
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-! # Completely anisotropic categories that centralize each other in a Drinfeld centre -/
 
@@ -31,10 +32,10 @@ variable (k : Type w) [Field k] [IsAlgClosed k] [CharZero k]
 include k in
 /-- A central functor out of a category in which every connected étale algebra is the unit is
 full. -/
-theorem full_central_of_anisotropic (i : C ⥤ DrinfeldCenter A) [i.Braided] [i.Additive]
+theorem full_central_of_anisotropic (i : C ⥤ Center A) [i.Braided] [i.Additive]
     [i.Linear k]
     (hC : ∀ (E : C) [MonObj E], IsCondensable k E → Nonempty (E ≅ 𝟙_ C)) :
-    (i ⋙ DrinfeldCenter.forget A).Full := by
+    (i ⋙ Center.forget A).Full := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
   obtain ⟨E, _, hE, hdim⟩ := exists_condensable_of_central k i
   obtain ⟨u⟩ := hC E hE

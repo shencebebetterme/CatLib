@@ -14,6 +14,7 @@ public import CatLib.TensorCategory.Center.Fusion.Rigid
 public import CatLib.TensorCategory.Factorizable
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # The functor from the Deligne square of a braided category to its centre
@@ -44,34 +45,34 @@ variable {C : Type (v + 1)} [Category.{v} C] [Preadditive C] [Linear k C] [Admit
   [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] [BraidedCategory C]
   [RigidCategory C]
 variable {P : Type (v + 1)} [Category.{v} P] [Preadditive P] [Linear k P]
-variable {T : C ⥤ C ⥤ P} {G : P ⥤ DrinfeldCenter C}
+variable {T : C ⥤ C ⥤ P} {G : P ⥤ Center C}
 
 omit [IsAlgClosed k] in
 /-- Forgetting the half-braiding turns the functor `G` into the multiplication functor. -/
 theorem exists_multiplication_iso (hG : IsFactorizationFunctor k T G) {M : P ⥤ C}
     (hM : IsRightExactLinear k M)
     (ψ : T ⋙ (Functor.whiskeringRight C P C).obj M ≅ curriedTensor C) :
-    Nonempty (G ⋙ DrinfeldCenter.forget C ≅ M) := by
+    Nonempty (G ⋙ Center.forget C ≅ M) := by
   obtain ⟨a, ha⟩ := AdmitsLocallyFinite.abelian (k := k) (C := C)
   subst ha
   obtain ⟨φ⟩ := hG.nonempty_iso
-  obtain ⟨-, -, hfc⟩ := DrinfeldCenter.exists_abelian_and_exact_forget C
+  obtain ⟨-, -, hfc⟩ := Center.exists_abelian_and_exact_forget C
   have hT := hG.isDeligneTensorProduct
   have := hG.additive
   have := hG.linear
   have := hG.preservesFiniteColimits
-  have : (DrinfeldCenter.forget C).Additive := ⟨fun {X Y} {f g} => rfl⟩
-  have : (DrinfeldCenter.forget C).Linear k := ⟨fun {X Y} f r => rfl⟩
-  have := comp_preservesFiniteColimits G (DrinfeldCenter.forget C)
-  have hF : IsRightExactLinear k (G ⋙ DrinfeldCenter.forget C) :=
+  have : (Center.forget C).Additive := ⟨fun {X Y} {f g} => rfl⟩
+  have : (Center.forget C).Linear k := ⟨fun {X Y} f r => rfl⟩
+  have := comp_preservesFiniteColimits G (Center.forget C)
+  have hF : IsRightExactLinear k (G ⋙ Center.forget C) :=
     ⟨inferInstance, inferInstance, inferInstance⟩
-  let ζ : ∀ X Y : C, (DrinfeldCenter.forget C).obj (G.obj ((T.obj X).obj Y)) ≅ X ⊗ Y := fun X Y =>
-    (DrinfeldCenter.forget C).mapIso ((φ.app X).app Y)
+  let ζ : ∀ X Y : C, (Center.forget C).obj (G.obj ((T.obj X).obj Y)) ≅ X ⊗ Y := fun X Y =>
+    (Center.forget C).mapIso ((φ.app X).app Y)
   let χ : ∀ X Y : C, M.obj ((T.obj X).obj Y) ≅ X ⊗ Y := fun X Y => (ψ.app X).app Y
-  let e : ∀ x : C × C, (G ⋙ DrinfeldCenter.forget C).obj ((Functor.uncurry.obj T).obj x) ≅
+  let e : ∀ x : C × C, (G ⋙ Center.forget C).obj ((Functor.uncurry.obj T).obj x) ≅
       M.obj ((Functor.uncurry.obj T).obj x) := fun x => ζ x.1 x.2 ≪≫ (χ x.1 x.2).symm
   have hζ : ∀ {X X' Y Y' : C} (f : X ⟶ X') (g : Y ⟶ Y'),
-      (DrinfeldCenter.forget C).map (G.map ((T.map f).app Y ≫ (T.obj X').map g)) ≫
+      (Center.forget C).map (G.map ((T.map f).app Y ≫ (T.obj X').map g)) ≫
         (ζ X' Y').hom = (ζ X Y).hom ≫ f ▷ Y ≫ X' ◁ g := by
     intro X X' Y Y' f g
     have h1 : G.map ((T.map f).app Y) ≫ (φ.hom.app X').app Y =
@@ -84,7 +85,7 @@ theorem exists_multiplication_iso (hG : IsFactorizationFunctor k T G) {M : P ⥤
         (φ.hom.app X).app Y ≫ ((factorizationBifunctor C).map f).app Y ≫
           ((factorizationBifunctor C).obj X').map g := by
       rw [G.map_comp, Category.assoc, h2, reassoc_of% h1]
-    have h' := congrArg (DrinfeldCenter.forget C).map h
+    have h' := congrArg (Center.forget C).map h
     simp only [Functor.map_comp] at h' ⊢
     exact h'
   have hχ : ∀ {X X' Y Y' : C} (f : X ⟶ X') (g : Y ⟶ Y'),
@@ -97,10 +98,10 @@ theorem exists_multiplication_iso (hG : IsFactorizationFunctor k T G) {M : P ⥤
       (ψ.hom.app X').naturality g
     rw [M.map_comp, Category.assoc, h2, reassoc_of% h1]
   have he : ∀ {x y : C × C} (f : x ⟶ y),
-      (G ⋙ DrinfeldCenter.forget C).map ((Functor.uncurry.obj T).map f) ≫ (e y).hom =
+      (G ⋙ Center.forget C).map ((Functor.uncurry.obj T).map f) ≫ (e y).hom =
         (e x).hom ≫ M.map ((Functor.uncurry.obj T).map f) := by
     intro x y f
-    change (DrinfeldCenter.forget C).map (G.map ((T.map f.1).app x.2 ≫ (T.obj y.1).map f.2)) ≫
+    change (Center.forget C).map (G.map ((T.map f.1).app x.2 ≫ (T.obj y.1).map f.2)) ≫
         (ζ y.1 y.2).hom ≫ (χ y.1 y.2).inv =
       ((ζ x.1 x.2).hom ≫ (χ x.1 x.2).inv) ≫
         M.map ((T.map f.1).app x.2 ≫ (T.obj y.1).map f.2)
@@ -143,20 +144,20 @@ theorem exact_and_faithful [Simple (𝟙_ C)] (hG : IsFactorizationFunctor k T G
         ← M.map_comp, Abelian.image.fac, h0, zero_comp, comp_zero]
     rw [← Abelian.image.fac (f - g), (hMzero _ hzero).eq_of_src (Abelian.image.ι (f - g)) 0,
       comp_zero]⟩
-  obtain ⟨⟨az, -⟩, hfl, -⟩ := DrinfeldCenter.exists_abelian_and_exact_forget C
-  have : HasFiniteLimits (DrinfeldCenter C) := @Abelian.hasFiniteLimits _ _ az
-  have : PreservesFiniteLimits (G ⋙ DrinfeldCenter.forget C) :=
+  obtain ⟨⟨az, -⟩, hfl, -⟩ := Center.exists_abelian_and_exact_forget C
+  have : HasFiniteLimits (Center C) := @Abelian.hasFiniteLimits _ _ az
+  have : PreservesFiniteLimits (G ⋙ Center.forget C) :=
     ⟨fun J _ _ => preservesLimitsOfShape_of_natIso e.symm⟩
-  have : (G ⋙ DrinfeldCenter.forget C).Faithful := Functor.Faithful.of_iso e.symm
-  exact ⟨preservesFiniteLimits_of_comp_reflectsIsomorphisms G (DrinfeldCenter.forget C),
-    Functor.Faithful.of_comp G (DrinfeldCenter.forget C)⟩
+  have : (G ⋙ Center.forget C).Faithful := Functor.Faithful.of_iso e.symm
+  exact ⟨preservesFiniteLimits_of_comp_reflectsIsomorphisms G (Center.forget C),
+    Functor.Faithful.of_comp G (Center.forget C)⟩
 
 /-- If every morphism of the centre between the values at two pairs has a sum of tensor products
 as underlying morphism, then `G` is full. -/
 theorem full_of_pairs [Simple (𝟙_ C)] (hG : IsFactorizationFunctor k T G)
     (hpair : ∀ (X Y X' Y' : C)
       (f : ((factorizationBifunctor C).obj X).obj Y ⟶ ((factorizationBifunctor C).obj X').obj Y'),
-      (DrinfeldCenter.forget C).map f ∈ Submodule.span k
+      (Center.forget C).map f ∈ Submodule.span k
         {t : X ⊗ Y ⟶ X' ⊗ Y' | ∃ (a : X ⟶ X') (b : Y ⟶ Y'), t = a ⊗ₘ b}) :
     G.Full := by
   obtain ⟨hlim, hfaith⟩ := hG.exact_and_faithful
@@ -174,7 +175,7 @@ theorem full_of_pairs [Simple (𝟙_ C)] (hG : IsFactorizationFunctor k T G)
     exact ⟨_, ι, ⟨m, n, rfl⟩, hι⟩
   rintro _ _ ⟨x, y, rfl⟩ ⟨x', y', rfl⟩ f
   let c : ((T.obj x).obj y ⟶ (T.obj x').obj y') →ₗ[k] (x ⊗ y ⟶ x' ⊗ y') :=
-    { toFun := fun g => (DrinfeldCenter.forget C).map ((φ.inv.app x).app y ≫ G.map g ≫
+    { toFun := fun g => (Center.forget C).map ((φ.inv.app x).app y ≫ G.map g ≫
         (φ.hom.app x').app y')
       map_add' := fun g g' => by
         rw [G.map_add, Preadditive.add_comp, Preadditive.comp_add]; rfl
@@ -194,26 +195,26 @@ theorem full_of_pairs [Simple (𝟙_ C)] (hG : IsFactorizationFunctor k T G)
             ((factorizationBifunctor C).obj x').map b := by
         rw [G.map_comp, Category.assoc, h2, reassoc_of% h1]
         exact Iso.inv_hom_id_assoc ((φ.app x).app y) _
-      refine (congrArg (DrinfeldCenter.forget C).map h).trans ?_
+      refine (congrArg (Center.forget C).map h).trans ?_
       rw [Functor.map_comp, ht, MonoidalCategory.tensorHom_def]
       rfl⟩
   obtain ⟨g, hg⟩ := hle (hpair x y x' y' ((φ.inv.app x).app y ≫ f ≫ (φ.hom.app x').app y'))
   refine ⟨g, ?_⟩
   have h : (φ.inv.app x).app y ≫ G.map g ≫ (φ.hom.app x').app y' =
       (φ.inv.app x).app y ≫ f ≫ (φ.hom.app x').app y' :=
-    (DrinfeldCenter.forget C).map_injective hg
+    (Center.forget C).map_injective hg
   rw [← cancel_epi ((φ.app x).app y).inv, ← cancel_mono ((φ.app x').app y').hom]
   simpa only [Iso.app_inv, Iso.app_hom, Category.assoc] using h
 
 omit [IsAlgClosed k] [AdmitsFiniteAbelian k C] [RigidCategory C] in
 /-- The unit of the centre is a value of `G` up to isomorphism. -/
 theorem mem_essImage_unit (hG : IsFactorizationFunctor k T G) :
-    G.essImage (𝟙_ (DrinfeldCenter C)) := by
+    G.essImage (𝟙_ (Center C)) := by
   obtain ⟨φ⟩ := hG.nonempty_iso
   exact ⟨(T.obj (𝟙_ C)).obj (𝟙_ C), ⟨(φ.app _).app _ ≪≫
-    ((Functor.Monoidal.εIso (DrinfeldCenter.ofBraided C)).symm ⊗ᵢ
-      (Functor.Monoidal.εIso (DrinfeldCenter.ofReverseBraided C)).symm) ≪≫
-    λ_ (𝟙_ (DrinfeldCenter C))⟩⟩
+    ((Functor.Monoidal.εIso (Center.ofBraided C)).symm ⊗ᵢ
+      (Functor.Monoidal.εIso (CatLib.FusionCenter.reverseBraided (A := C))).symm) ≪≫
+    λ_ (𝟙_ (Center C))⟩⟩
 
 omit [IsAlgClosed k] in
 /-- The tensor product of two values of `G` is a subquotient of a value. -/
@@ -230,38 +231,38 @@ theorem isImageSubquotient_tensor (hG : IsFactorizationFunctor k T G) (N N' : P)
   have hpair : IsImageSubquotient G (G.obj ((T.obj x).obj y) ⊗ G.obj ((T.obj x').obj y')) :=
     (IsImageSubquotient.obj ((T.obj (x ⊗ x')).obj (y ⊗ y'))).of_iso
       ((φ.app _).app _ ≪≫
-        ((Functor.Monoidal.μIso (DrinfeldCenter.ofBraided C) x x').symm ⊗ᵢ
-          (Functor.Monoidal.μIso (DrinfeldCenter.ofReverseBraided C) y y').symm) ≪≫
+        ((Functor.Monoidal.μIso (Center.ofBraided C) x x').symm ⊗ᵢ
+          (Functor.Monoidal.μIso (CatLib.FusionCenter.reverseBraided (A := C)) y y').symm) ≪≫
         (⟨tensorμ _ _ _ _, tensorδ _ _ _ _, tensorμ_tensorδ _ _ _ _, tensorδ_tensorμ _ _ _ _⟩ :
-          (((DrinfeldCenter.ofBraided C).obj x ⊗ (DrinfeldCenter.ofBraided C).obj x') ⊗
-            (DrinfeldCenter.ofReverseBraided C).obj y ⊗
-              (DrinfeldCenter.ofReverseBraided C).obj y') ≅ _) ≪≫
+          (((Center.ofBraided C).obj x ⊗ (Center.ofBraided C).obj x') ⊗
+            (CatLib.FusionCenter.reverseBraided (A := C)).obj y ⊗
+              (CatLib.FusionCenter.reverseBraided (A := C)).obj y') ≅ _) ≪≫
         (((φ.app x).app y).symm ⊗ᵢ ((φ.app x').app y').symm))
   exact hpair.of_epi (G.map π ▷ _ ≫ G.obj N ◁ G.map π')
 
 omit [IsAlgClosed k] in
 /-- The dual of a value of `G` is a subquotient of a value. -/
 theorem isImageSubquotient_rightDual (hG : IsFactorizationFunctor k T G)
-    [Abelian (DrinfeldCenter C)] (N : P) : IsImageSubquotient G ((G.obj N)ᘁ) := by
+    [Abelian (Center C)] (N : P) : IsImageSubquotient G ((G.obj N)ᘁ) := by
   have := hG.preservesFiniteColimits
   obtain ⟨φ⟩ := hG.nonempty_iso
   obtain ⟨x, y, π, hπ⟩ := hG.isDeligneTensorProduct.exists_epi N
   have : Epi (G.map π) := inferInstance
-  let : ExactPairing ((DrinfeldCenter.ofBraided C).obj x) ((DrinfeldCenter.ofBraided C).obj xᘁ) :=
+  let : ExactPairing ((Center.ofBraided C).obj x) ((Center.ofBraided C).obj xᘁ) :=
     CatLib.mapExactPairing _ x xᘁ
-  let : ExactPairing ((DrinfeldCenter.ofReverseBraided C).obj y)
-      ((DrinfeldCenter.ofReverseBraided C).obj yᘁ) :=
+  let : ExactPairing ((CatLib.FusionCenter.reverseBraided (A := C)).obj y)
+      ((CatLib.FusionCenter.reverseBraided (A := C)).obj yᘁ) :=
     CatLib.mapExactPairing _ y yᘁ
   let p : ExactPairing
-      ((DrinfeldCenter.ofBraided C).obj x ⊗ (DrinfeldCenter.ofReverseBraided C).obj y)
-      ((DrinfeldCenter.ofReverseBraided C).obj yᘁ ⊗ (DrinfeldCenter.ofBraided C).obj xᘁ) :=
+      ((Center.ofBraided C).obj x ⊗ (CatLib.FusionCenter.reverseBraided (A := C)).obj y)
+      ((CatLib.FusionCenter.reverseBraided (A := C)).obj yᘁ ⊗ (Center.ofBraided C).obj xᘁ) :=
     ExactPairing.tensor
-  let e : (((DrinfeldCenter.ofBraided C).obj x ⊗
-      (DrinfeldCenter.ofReverseBraided C).obj y)ᘁ : DrinfeldCenter C) ≅
+  let e : (((Center.ofBraided C).obj x ⊗
+      (CatLib.FusionCenter.reverseBraided (A := C)).obj y)ᘁ : Center C) ≅
       G.obj ((T.obj xᘁ).obj yᘁ) :=
     rightDualIso HasRightDual.exact p ≪≫ β_ _ _ ≪≫ ((φ.app _).app _).symm
-  let e' : (((DrinfeldCenter.ofBraided C).obj x ⊗
-      (DrinfeldCenter.ofReverseBraided C).obj y)ᘁ : DrinfeldCenter C) ≅
+  let e' : (((Center.ofBraided C).obj x ⊗
+      (CatLib.FusionCenter.reverseBraided (A := C)).obj y)ᘁ : Center C) ≅
       (G.obj ((T.obj x).obj y))ᘁ :=
     ⟨(((φ.app x).app y).hom)ᘁ, (((φ.app x).app y).inv)ᘁ,
       comp_rightAdjointMate.symm.trans

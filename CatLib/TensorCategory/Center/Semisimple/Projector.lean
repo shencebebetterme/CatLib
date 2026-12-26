@@ -167,10 +167,11 @@ theorem exists_decomposition (h : IsSplittingFamily k s) [Fintype ι] (X : C) :
 
 end IsSplittingFamily
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 variable {ι : Type w} [Fintype ι] (s : ι → C) (ψ : ∀ i, s i ≅ (((s i)ᘁ)ᘁ : C)) (δ : ι → k)
-variable {X Y : DrinfeldCenter C}
+variable {X Y : Center C}
 
 /-- The weighted sum over the members of a family of the loops around `f`. -/
 def average (f : X.1 ⟶ Y.1) : X.1 ⟶ Y.1 :=
@@ -178,7 +179,7 @@ def average (f : X.1 ⟶ Y.1) : X.1 ⟶ Y.1 :=
 
 omit [MonoidalPreadditive C] [MonoidalLinear k C] in
 /-- Averaging commutes with composition by morphisms of the centre on both sides. -/
-theorem average_comp {X' Y' : DrinfeldCenter C} (g : X' ⟶ X) (f : X.1 ⟶ Y.1) (h : Y ⟶ Y') :
+theorem average_comp {X' Y' : Center C} (g : X' ⟶ X) (f : X.1 ⟶ Y.1) (h : Y ⟶ Y') :
     average s ψ δ (g.f ≫ f ≫ h.f) = g.f ≫ average s ψ δ f ≫ h.f := by
   simp [average, conjBraiding_comp, loopVia_naturality, Preadditive.comp_sum, Preadditive.sum_comp]
 
@@ -331,13 +332,13 @@ theorem exists_pseudoInverse (h : IsSplittingFamily k s)
     (hC : ∀ {A B : C} (f : A ⟶ B), ∃ g : B ⟶ A, f ≫ g ≫ f = f) (m : X ⟶ Y) :
     ∃ r : Y ⟶ X, m ≫ r ≫ m = m := by
   obtain ⟨g, hg⟩ := hC m.f
-  refine ⟨(∑ i, δ i * e i)⁻¹ • averageHom h h1 hδ g, DrinfeldCenter.hom_ext ?_⟩
+  refine ⟨(∑ i, δ i * e i)⁻¹ • averageHom h h1 hδ g, Center.Hom.ext ?_⟩
   change m.f ≫ ((∑ i, δ i * e i)⁻¹ • average s ψ δ g) ≫ m.f = m.f
   have := average_comp s ψ δ m g m
   rw [hg, average_hom s ψ δ e he m] at this
   simp only [Linear.smul_comp, Linear.comp_smul]
   rw [← this, smul_smul, inv_mul_cancel₀ hD, one_smul]
 
-end DrinfeldCenter
+end Center
 
 end CatLib.FusionCategory

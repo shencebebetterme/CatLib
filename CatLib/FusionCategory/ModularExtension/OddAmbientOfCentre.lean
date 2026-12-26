@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.ModularExtension.OddAmbient
 public import CatLib.FusionCategory.ModularExtension.OddCharacter
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # Odd ambients from odd objects of the centre
@@ -39,31 +40,31 @@ variable {B : Type u} [Category.{v} B] [Abelian B] [Linear ℂ B] [MonoidalCateg
 theorem nonempty_oddAmbient_of_center (hB : IsSuperModular B) {f : B} (hf : IsFermion f)
     (hfm : muegerCentre B f)
     (heq : ∀ b : B, Simple b → muegerCentre B b → Nonempty (b ≅ 𝟙_ B) ∨ Nonempty (b ≅ f))
-    (x : DrinfeldCenter B) (hx : Simple x)
-    (hmon : (β_ x ((DrinfeldCenter.ofBraided B).obj f)).hom ≫
-      (β_ ((DrinfeldCenter.ofBraided B).obj f) x).hom = -𝟙 _)
-    (hfix : ¬ Nonempty (x ⊗ (DrinfeldCenter.ofBraided B).obj f ≅ x))
-    (hdual : Nonempty ((xᘁ : DrinfeldCenter B) ≅ x) ∨
-      Nonempty ((xᘁ : DrinfeldCenter B) ≅ x ⊗ (DrinfeldCenter.ofBraided B).obj f)) :
+    (x : Center B) (hx : Simple x)
+    (hmon : (β_ x ((Center.ofBraided B).obj f)).hom ≫
+      (β_ ((Center.ofBraided B).obj f) x).hom = -𝟙 _)
+    (hfix : ¬ Nonempty (x ⊗ (Center.ofBraided B).obj f ≅ x))
+    (hdual : Nonempty ((xᘁ : Center B) ≅ x) ∨
+      Nonempty ((xᘁ : Center B) ≅ x ⊗ (Center.ofBraided B).obj f)) :
     Nonempty (OddAmbient B) := by
   have := hB.1
   have : TraceSpherical B := RibbonCategory.isSpherical
   obtain ⟨U, hU, -⟩ := hB.2.1.exists_isPositiveDefinite
   obtain ⟨P, _, _, _, _, _, _, _, _, _, E, _, _, _, hE, hmod, hpos, hPU⟩ :=
-    DrinfeldCenter.exists_unitaryModel hU hB.2.2.1
+    Center.exists_unitaryModel hU hB.2.2.1
   have := hmod.toIsFusionCategory
   obtain ⟨UP, hUP, -⟩ := hPU.exists_isPositiveDefinite
-  have : (DrinfeldCenter.ofBraided B).Additive := ⟨fun {_ _ _ _} => DrinfeldCenter.hom_ext rfl⟩
-  have : (DrinfeldCenter.ofBraided B).Linear ℂ := ⟨fun _ _ => DrinfeldCenter.hom_ext rfl⟩
-  let F := (DrinfeldCenter.ofBraided B).obj f
-  let _ := CatLib.mapExactPairing E x (xᘁ : DrinfeldCenter B)
-  let d : E.obj (xᘁ : DrinfeldCenter B) ≅ ((E.obj x)ᘁ : P) :=
+  have : (Center.ofBraided B).Additive := ⟨fun {_ _ _ _} => Center.Hom.ext rfl⟩
+  have : (Center.ofBraided B).Linear ℂ := ⟨fun _ _ => Center.Hom.ext rfl⟩
+  let F := (Center.ofBraided B).obj f
+  let _ := CatLib.mapExactPairing E x (xᘁ : Center B)
+  let d : E.obj (xᘁ : Center B) ≅ ((E.obj x)ᘁ : P) :=
     rightDualIso inferInstance HasRightDual.exact
   refine ⟨{ carrier := P
             unitary := UP
             isPositiveDefinite := hUP
             hasPositiveDimensions := hpos
-            incl := DrinfeldCenter.ofBraided B ⋙ E
+            incl := Center.ofBraided B ⋙ E
             fermion := f
             isFermion_fermion := hf
             muegerCentre_fermion := hfm

@@ -34,6 +34,7 @@ public import Mathlib.Tactic.Module
 public import Mathlib.Tactic.Ring
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 attribute [local instance] CatLib.AdmitsFusion.ofExisting
 open CatLib
 /-! # Indicators in the cyclotomic field of the exponent -/
@@ -49,10 +50,10 @@ section General
 variable {k : Type w} [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [Abelian C]
   [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C]
   [PivotalStructure C] [TraceSpherical C] [IsFusionCategory k C]
-  [IsFusionCategory k (DrinfeldCenter C)]
+  [IsFusionCategory k (Center C)]
 
 omit [IsAlgClosed k] [TraceSpherical C] [IsFusionCategory k C]
-  [IsFusionCategory k (DrinfeldCenter C)] [Abelian C] [MonoidalPreadditive C] [RigidCategory C]
+  [IsFusionCategory k (Center C)] [Abelian C] [MonoidalPreadditive C] [RigidCategory C]
   [PivotalStructure C] [Linear k C] [MonoidalLinear k C] in
 /-- The inverse of the shift is the shift with the two lengths exchanged. -/
 theorem shiftIso_inv_eq (V : C) (m l : ℕ) : (shiftIso V m l).inv = (shiftIso V l m).hom := by
@@ -60,10 +61,10 @@ theorem shiftIso_inv_eq (V : C) (m l : ℕ) : (shiftIso V m l).inv = (shiftIso V
     shiftIso_eq V l m (c := m + l) (Nat.add_comm l m)]
   simp
 
-omit [TraceSpherical C] [IsFusionCategory k C] [IsFusionCategory k (DrinfeldCenter C)]
+omit [TraceSpherical C] [IsFusionCategory k C] [IsFusionCategory k (Center C)]
   [IsAlgClosed k] in
 /-- The trace of a rotation depends only on the isomorphism class of the object of the centre. -/
-theorem trace_rotationPow_congr {X Y : DrinfeldCenter C} (e : X ≅ Y) (V : C) (n : ℕ) (l : ℤ) :
+theorem trace_rotationPow_congr {X Y : Center C} (e : X ≅ Y) (V : C) (n : ℕ) (l : ℤ) :
     LinearMap.trace k _ (rotationPow k X V n l) = LinearMap.trace k _ (rotationPow k Y V n l) := by
   have hi : e.inv.f ≫ e.hom.f = 𝟙 Y.1 := congrArg (fun f => f.f) e.inv_hom_id
   have hi' : e.hom.f ≫ e.inv.f = 𝟙 X.1 := congrArg (fun f => f.f) e.hom_inv_id
@@ -80,20 +81,20 @@ theorem trace_rotationPow_congr {X Y : DrinfeldCenter C} (e : X ≅ Y) (V : C) (
   exact rotationPow_naturality k e.hom V n l g
 
 /-- The double braidings exchange the rotations by `(m, -l)` and `(l, m)`. -/
-theorem sum_trace_rotationPow_mul_hopfLinkScalar [Finite (SimpleClass (DrinfeldCenter C))]
-    (V : C) (m l : ℕ) (Y : SimpleClass (DrinfeldCenter C)) :
-    ∑ W : SimpleClass (DrinfeldCenter C),
+theorem sum_trace_rotationPow_mul_hopfLinkScalar [Finite (SimpleClass (Center C))]
+    (V : C) (m l : ℕ) (Y : SimpleClass (Center C)) :
+    ∑ W : SimpleClass (Center C),
         LinearMap.trace k _ (rotationPow k W.rep V m (-(l : ℤ))) *
           hopfLinkScalar k W.rep Y.rep =
       globalDim k C * LinearMap.trace k _
         (rotationPow k (SimpleClass.dual k Y).rep V l (m : ℤ)) := by
-  have hb : ∀ W : DrinfeldCenter C, rotationPow k W V m (-(l : ℤ)) =
-      DrinfeldCenter.blockBackward k W (shiftIso V m l).inv := fun W => by
+  have hb : ∀ W : Center C, rotationPow k W V m (-(l : ℤ)) =
+      Center.blockBackward k W (shiftIso V m l).inv := fun W => by
     rw [← rotateBackward_pow_eq_blockBackward]
     rcases l with _ | l
     · exact (pow_zero (rotateForward k W V m)).trans (pow_zero _).symm
     · rfl
-  have h := DrinfeldCenter.sum_hopfLinkScalar_mul_trace_blockBackward (k := k) Y.rep
+  have h := Center.sum_hopfLinkScalar_mul_trace_blockBackward (k := k) Y.rep
     (shiftIso V m l).inv
   rw [shiftIso_inv_eq V m l, ← rotateForward_pow_eq_blockForward] at h
   obtain ⟨e⟩ := (SimpleClass.dual_eq_iff k Y (SimpleClass.dual k Y)).1 rfl

@@ -6,6 +6,7 @@ module
 public import CatLib.TensorCategory.Center.Pivotal
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 /-!
 # The induced pivotal structure on the Drinfeld centre
@@ -19,7 +20,7 @@ morphism of the centre from `(Z, γ)` to its double dual.
 
 ## Main definition
 
-* `CatLib.TensorCategory.DrinfeldCenter.inducedPivotal C`: the induced pivotal structure on the Drinfeld
+* `CatLib.TensorCategory.Center.inducedPivotal C`: the induced pivotal structure on the Drinfeld
   centre of the pivotal category `C`.
 -/
 
@@ -27,7 +28,8 @@ noncomputable section
 
 namespace CatLib.TensorCategory
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 open CategoryTheory MonoidalCategory
 
@@ -47,21 +49,21 @@ Convention: duals are Mathlib's right duals, the left duals of the source, and t
 See more: egno-tensor-categories p.180
 See more: egno-tensor-categories p.180 -/
 instance inducedPivotal (C : Type u) [Category.{v} C] [MonoidalCategory C] [RigidCategory C]
-    [PivotalStructure C] : PivotalStructure (DrinfeldCenter C) :=
+    [PivotalStructure C] : PivotalStructure (Center C) :=
   PivotalStructure.ofComponents
     (fun Z =>
-      { hom := homMk (ChosenPivotal.pivotalIso ((forget C).obj Z)).hom (pivotalIso_hom_comm Z)
-        inv := homMk (ChosenPivotal.pivotalIso ((forget C).obj Z)).inv (pivotalIso_inv_comm Z)
-        hom_inv_id := hom_ext (ChosenPivotal.pivotalIso ((forget C).obj Z)).hom_inv_id
-        inv_hom_id := hom_ext (ChosenPivotal.pivotalIso ((forget C).obj Z)).inv_hom_id })
-    (fun f => hom_ext (by
+      { hom := Center.Hom.mk (ChosenPivotal.pivotalIso ((Center.forget C).obj Z)).hom (pivotalIso_hom_comm Z)
+        inv := Center.Hom.mk (ChosenPivotal.pivotalIso ((Center.forget C).obj Z)).inv (pivotalIso_inv_comm Z)
+        hom_inv_id := (Center.forget _).map_injective (ChosenPivotal.pivotalIso ((Center.forget C).obj Z)).hom_inv_id
+        inv_hom_id := (Center.forget _).map_injective (ChosenPivotal.pivotalIso ((Center.forget C).obj Z)).inv_hom_id })
+    (fun f => (Center.forget _).map_injective (by
         rw [Functor.map_comp, Functor.map_comp, forget_map_rightAdjointMate,
           forget_map_rightAdjointMate]
-        exact ChosenPivotal.pivotalIso_naturality ((forget C).map f)))
-    (fun X Y => hom_ext (by
+        exact ChosenPivotal.pivotalIso_naturality ((Center.forget C).map f)))
+    (fun X Y => (Center.forget _).map_injective (by
         rw [Functor.map_comp, forget_map_doubleDualTensorHom, forget_map_tensorHom]
-        exact ChosenPivotal.pivotalIso_tensor ((forget C).obj X) ((forget C).obj Y)))
+        exact ChosenPivotal.pivotalIso_tensor ((Center.forget C).obj X) ((Center.forget C).obj Y)))
 
-end DrinfeldCenter
+end Center
 
 end CatLib.TensorCategory

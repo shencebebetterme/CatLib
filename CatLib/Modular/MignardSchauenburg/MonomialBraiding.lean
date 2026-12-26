@@ -25,16 +25,16 @@ namespace CatLib.TensorCategory
 
 namespace VecG
 
-open DrinfeldCenter
+open Center
 
 variable {k : Type u} [CommRing k] {G : Type v} [Group G] {ω : mulCocycles₃ G kˣ}
 
 /-- A degree-preserving matrix that intertwines the matrices at lines, as a morphism of the
 centre. -/
-noncomputable def centerHomOfMat {X Y : DrinfeldCenter (VecG k ω)}
+noncomputable def centerHomOfMat {X Y : Center (VecG k ω)}
     (M : Matrix (centerι X) (centerι Y) k) (hdeg : ∀ i j, centerDeg X i ≠ centerDeg Y j → M i j = 0)
     (hcomm : ∀ g, M * centerLineMat Y g = centerLineMat X g * M) : X ⟶ Y :=
-  DrinfeldCenter.homMk (ofMat M hdeg) fun U => hom_ext fun p q => by
+  Center.Hom.mk (ofMat M hdeg) fun U => hom_ext fun p q => by
     classical
     obtain ⟨i, u⟩ := p
     obtain ⟨u', j⟩ := q
@@ -59,7 +59,7 @@ noncomputable def centerHomOfMat {X Y : DrinfeldCenter (VecG k ω)}
 
 /-- A morphism of the centre whose matrix has an inverse that preserves degrees is an
 isomorphism. -/
-theorem isIso_of_centerMat {X Y : DrinfeldCenter (VecG k ω)} (f : X ⟶ Y)
+theorem isIso_of_centerMat {X Y : Center (VecG k ω)} (f : X ⟶ Y)
     (N : Matrix (centerι Y) (centerι X) k)
     (hdeg : ∀ i j, centerDeg Y i ≠ centerDeg X j → N i j = 0)
     (h₁ : centerMat f * N = 1) (h₂ : N * centerMat f = 1) : IsIso f := by
@@ -70,7 +70,7 @@ theorem isIso_of_centerMat {X Y : DrinfeldCenter (VecG k ω)} (f : X ⟶ Y)
       _ = N * (centerLineMat X g * centerMat f) * N := by simp only [Matrix.mul_assoc]
       _ = N * (centerMat f * centerLineMat Y g) * N := by rw [← mat_mul_centerLineMat f g]
       _ = centerLineMat Y g * N := by rw [← Matrix.mul_assoc, h₂, Matrix.one_mul]
-  refine ⟨centerHomOfMat N hdeg hc, DrinfeldCenter.hom_ext ?_, DrinfeldCenter.hom_ext ?_⟩
+  refine ⟨centerHomOfMat N hdeg hc, (Center.forget _).map_injective ?_, (Center.forget _).map_injective ?_⟩
   · rw [Functor.map_comp, CategoryTheory.Functor.map_id]
     refine hom_ext fun i j => ?_
     refine ((congrFun (congrFun (mat_comp _ _) i) j).trans ?_).trans (mat_id_apply _ i j).symm
@@ -83,7 +83,7 @@ theorem isIso_of_centerMat {X Y : DrinfeldCenter (VecG k ω)} (f : X ⟶ Y)
 open scoped Classical in
 /-- The powers of a self-braiding whose matrices at the degrees of the object are monomial with
 one scalar. -/
-theorem centerMat_braiding_pow (X : DrinfeldCenter (VecG k ω)) (c : k)
+theorem centerMat_braiding_pow (X : Center (VecG k ω)) (c : k)
     (h : centerι X → centerι X → centerι X)
     (hX : ∀ i y j, centerLineMat X (centerDeg X y) i j = if h i y = j then c else 0) (n : ℕ)
     (p q : centerι X × centerι X) :
@@ -113,7 +113,7 @@ theorem centerMat_braiding_pow (X : DrinfeldCenter (VecG k ω)) (c : k)
     rw [Function.iterate_succ_apply, mul_ite, mul_zero, ← pow_succ']
 
 /-- An object with an invertible scalar self-braiding has one basis vector. -/
-theorem eq_of_braiding_eq_smul {X : DrinfeldCenter (VecG k ω)} {c : k} (hc : c ≠ 0)
+theorem eq_of_braiding_eq_smul {X : Center (VecG k ω)} {c : k} (hc : c ≠ 0)
     (h : (β_ X X).hom = c • 𝟙 (X ⊗ X)) (i y : centerι X) : i = y := by
   classical
   by_contra hne

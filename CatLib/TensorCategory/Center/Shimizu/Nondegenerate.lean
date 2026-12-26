@@ -16,6 +16,7 @@ public import CatLib.TensorCategory.Center.Shimizu.PairFullness
 public import CatLib.TensorCategory.Center.Shimizu.TransparentTrivial
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-! # Non-degeneracy of the pairing of the coend -/
 
@@ -54,13 +55,13 @@ theorem comp_pairingTranspose {F V : C} [HasRightDual F] (ω : F ⊗ F ⟶ 𝟙_
     ← associator_inv_naturality_left_assoc, whisker_exchange_assoc,
     rightUnitor_inv_naturality_assoc]
 
-open DrinfeldCenter in
+open Center in
 /-- A morphism of the centre over a pairing has a transpose into the dual in the centre. -/
-theorem exists_centre_transpose [RigidCategory C] {L V : DrinfeldCenter C}
+theorem exists_centre_transpose [RigidCategory C] {L V : Center C}
     (e : (forget C).obj V ≅ (forget C).obj L)
-    (ω : (forget C).obj L ⊗ (forget C).obj L ⟶ 𝟙_ C) (Ω : V ⊗ L ⟶ 𝟙_ (DrinfeldCenter C))
+    (ω : (forget C).obj L ⊗ (forget C).obj L ⟶ 𝟙_ C) (Ω : V ⊗ L ⟶ 𝟙_ (Center C))
     (hΩ : (forget C).map Ω = e.hom ▷ (forget C).obj L ≫ ω) :
-    ∃ α : V ⟶ (Lᘁ : DrinfeldCenter C), (forget C).map α = e.hom ≫ pairingTranspose ω := by
+    ∃ α : V ⟶ (Lᘁ : Center C), (forget C).map α = e.hom ≫ pairingTranspose ω := by
   refine ⟨(ρ_ _).inv ≫ _ ◁ η_ L (Lᘁ) ≫ (α_ _ _ _).inv ≫ Ω ▷ _ ≫ (λ_ _).hom, ?_⟩
   simp only [Functor.map_comp, forget_map_rightUnitor_inv, forget_map_whiskerLeft,
     forget_map_associator_inv, forget_map_whiskerRight, forget_map_leftUnitor_hom]
@@ -111,24 +112,24 @@ theorem isIso_of_mono_rightDual {F : C} (f : F ⟶ (Fᘁ : C)) [Mono f] : IsIso 
 namespace IsFactorizationFunctor
 
 variable {P : Type (v + 1)} [Category.{v} P] [Preadditive P] [Linear k P]
-variable {T : C ⥤ C ⥤ P} {G : P ⥤ DrinfeldCenter C}
+variable {T : C ⥤ C ⥤ P} {G : P ⥤ Center C}
 variable [Simple (𝟙_ C)]
 
 omit [IsAlgClosed k] in
-open DrinfeldCenter in
+open Center in
 /-- The coend on the Deligne square lies under the coend of `C`, and the pairing underlies a
 morphism of the centre that no nonzero morphism into the coend on the square kills. -/
 theorem exists_pairing_data (hG : IsFactorizationFunctor k T G) {F : C}
     {i : ∀ X : C, X ⊗ (ᘁX : C) ⟶ F} (h : IsDualCoend (𝟭 C) F i) {ω : F ⊗ F ⟶ 𝟙_ C}
     (hω : ∀ X Y : C, (i X ⊗ₘ i Y) ≫ ω = coendPairingTangle X Y) :
     ∃ (A : P) (e : (forget C).obj (G.obj A) ≅ F)
-      (Ω : G.obj A ⊗ h.centre ⟶ 𝟙_ (DrinfeldCenter C)),
+      (Ω : G.obj A ⊗ h.centre ⟶ 𝟙_ (Center C)),
       (forget C).map Ω = e.hom ▷ F ≫ ω ∧
         ∀ (N : P) (ι : N ⟶ A), ((forget C).map (G.map ι) ≫ e.hom) ▷ F ≫ ω = 0 → ι = 0 := by
   obtain ⟨a, ha⟩ := AdmitsLocallyFinite.abelian (k := k) (C := C)
   subst ha
   obtain ⟨φ⟩ := hG.nonempty_iso
-  obtain ⟨-, -, hfc⟩ := DrinfeldCenter.exists_abelian_and_exact_forget C
+  obtain ⟨-, -, hfc⟩ := Center.exists_abelian_and_exact_forget C
   have := hG.additive
   have := hG.linear
   have := hG.preservesFiniteColimits
@@ -177,8 +178,8 @@ theorem exists_pairing_data (hG : IsFactorizationFunctor k T G) {F : C}
       (fun X => Category.comp_id _),
     (h.2 i h.1).unique (fun X => by rw [← Category.assoc, hθ', hθ])
       (fun X => Category.comp_id _)⟩
-  let q : ∀ X : C, (ofReverseBraided C).obj X ⊗ (ofBraided C).obj (ᘁX : C) ⟶ G.obj A := fun X =>
-    (β_ ((ofBraided C).obj (ᘁX : C)) ((ofReverseBraided C).obj X)).inv ≫
+  let q : ∀ X : C, (CatLib.FusionCenter.reverseBraided (A := C)).obj X ⊗ (ofBraided C).obj (ᘁX : C) ⟶ G.obj A := fun X =>
+    (β_ ((ofBraided C).obj (ᘁX : C)) ((CatLib.FusionCenter.reverseBraided (A := C)).obj X)).inv ≫
       (φ.inv.app (ᘁX : C)).app X ≫ G.map (j X)
   have hq : ∀ X : C, (forget C).map (q X) = i' X := fun X => by
     have h1 : i' X = ((β_ (ᘁX : C) X).inv ≫ (ζ (ᘁX : C) X).inv) ≫
@@ -249,38 +250,38 @@ theorem full_of_hasTrivialMugerCenter (hG : IsFactorizationFunctor k T G)
 /-- When `G` is full, the subquotients of its values are values, and if these are all objects of
 the centre then `G` is an equivalence. -/
 theorem essImage_and_isEquivalence_of_full (hG : IsFactorizationFunctor k T G) [G.Full] :
-    (∀ V : DrinfeldCenter C, IsImageSubquotient G V → G.essImage V) ∧
-      ((∀ V : DrinfeldCenter C, IsImageSubquotient G V) → G.IsEquivalence) := by
+    (∀ V : Center C, IsImageSubquotient G V → G.essImage V) ∧
+      ((∀ V : Center C, IsImageSubquotient G V) → G.IsEquivalence) := by
   obtain ⟨a, ha⟩ := AdmitsLocallyFinite.abelian (k := k) (C := C)
   subst ha
   obtain ⟨b, hb⟩ := hG.isDeligneTensorProduct.abelian
   subst hb
   obtain ⟨hlim, hfaith⟩ := hG.exact_and_faithful
   have := hG.preservesFiniteColimits
-  obtain ⟨⟨az, haz⟩, hfl, hfc⟩ := DrinfeldCenter.exists_abelian_and_exact_forget C
-  let : Abelian (DrinfeldCenter C) := az
-  have : @MonoidalPreadditive (DrinfeldCenter C) _ az.toPreadditive _ := haz ▸ inferInstance
+  obtain ⟨⟨az, haz⟩, hfl, hfc⟩ := Center.exists_abelian_and_exact_forget C
+  let : Abelian (Center C) := az
+  have : @MonoidalPreadditive (Center C) _ az.toPreadditive _ := haz ▸ inferInstance
   -- the unit of the centre is simple
   have hsimple : @Simple _ _
-      (@Preadditive.preadditiveHasZeroMorphisms _ _ DrinfeldCenter.instPreadditive)
-      (𝟙_ (DrinfeldCenter C)) := ⟨fun {Y} f _ => by
-    have : Mono ((DrinfeldCenter.forget C).map f) := inferInstance
+      (@Preadditive.preadditiveHasZeroMorphisms _ _ Center.instPreadditive_catLib)
+      (𝟙_ (Center C)) := ⟨fun {Y} f _ => by
+    have : Mono ((Center.forget C).map f) := inferInstance
     refine ⟨fun hf h0 => ?_, fun hf => ?_⟩
-    · have h1 : 𝟙 (𝟙_ (DrinfeldCenter C)) = 0 := by
+    · have h1 : 𝟙 (𝟙_ (Center C)) = 0 := by
         rw [← IsIso.inv_hom_id f]
         exact (congrArg (inv f ≫ ·) h0).trans comp_zero
       refine id_nonzero (𝟙_ C) ?_
-      exact ((DrinfeldCenter.forget C).map_id _).symm.trans
-        ((congrArg (DrinfeldCenter.forget C).map h1).trans
-          (Functor.map_zero (DrinfeldCenter.forget C) _ _))
-    · have : Simple ((DrinfeldCenter.forget C).obj (𝟙_ (DrinfeldCenter C))) :=
+      exact ((Center.forget C).map_id _).symm.trans
+        ((congrArg (Center.forget C).map h1).trans
+          (Functor.map_zero (Center.forget C) _ _))
+    · have : Simple ((Center.forget C).obj (𝟙_ (Center C))) :=
         inferInstanceAs (Simple (𝟙_ C))
-      have : IsIso ((DrinfeldCenter.forget C).map f) := isIso_of_mono_of_nonzero fun h0 =>
-        hf ((DrinfeldCenter.forget C).map_injective
-          (h0.trans (Functor.map_zero (DrinfeldCenter.forget C) _ _).symm))
-      exact isIso_of_reflects_iso f (DrinfeldCenter.forget C)⟩
+      have : IsIso ((Center.forget C).map f) := isIso_of_mono_of_nonzero fun h0 =>
+        hf ((Center.forget C).map_injective
+          (h0.trans (Functor.map_zero (Center.forget C) _ _).symm))
+      exact isIso_of_reflects_iso f (Center.forget C)⟩
   have : @Simple _ _ (@Preadditive.preadditiveHasZeroMorphisms _ _ az.toPreadditive)
-      (𝟙_ (DrinfeldCenter C)) := haz.symm ▸ hsimple
+      (𝟙_ (Center C)) := haz.symm ▸ hsimple
   -- a projective Artinian object with an epimorphism onto the unit
   obtain ⟨F, i, hF⟩ : ∃ (F : C) (i : ∀ X : C, X ⊗ (ᘁX : C) ⟶ F), IsDualCoend (𝟭 C) F i := by
     obtain ⟨M, hM, -, -, ⟨ψ⟩⟩ := hG.isDeligneTensorProduct.exists_multiplication ⟨inferInstance⟩
@@ -288,21 +289,21 @@ theorem essImage_and_isEquivalence_of_full (hG : IsFactorizationFunctor k T G) [
       exists_coend_on_deligneSquare hG.isDeligneTensorProduct hM ψ
     exact ⟨_, _, hA⟩
   have := AdmitsFiniteAbelian.enoughProjectives (k := k) (C := C)
-  let Y : DrinfeldCenter C := (DrinfeldCenter.ofBraided C).obj (Projective.over (𝟙_ C))
-  have : Projective ((DrinfeldCenter.forget C).obj Y) := Projective.projective_over _
+  let Y : Center C := (Center.ofBraided C).obj (Projective.over (𝟙_ C))
+  have : Projective Y.1 := Projective.projective_over _
   have := hF.projective_centre_tensor Y
   have : ∀ X : C, IsArtinianObject X := fun X =>
     ((hasFiniteLength_iff_isArtinianObject_and_isNoetherianObject X).1
       (AdmitsLocallyFinite.hasFiniteLength (k := k) X)).1
-  have : ∀ X : DrinfeldCenter C, IsArtinianObject X := fun X =>
-    isArtinianObject_of_map (DrinfeldCenter.forget C) X
+  have : ∀ X : Center C, IsArtinianObject X := fun X =>
+    isArtinianObject_of_map (Center.forget C) X
   obtain ⟨p, hp⟩ :=
-    hF.exists_epi_centre_tensor (𝟙_ (DrinfeldCenter C)) (𝟙_ (DrinfeldCenter C)) (Iso.refl _)
-  let q : Y ⟶ 𝟙_ (DrinfeldCenter C) :=
-    (DrinfeldCenter.ofBraided C).map (Projective.π (𝟙_ C)) ≫
-      (Functor.Monoidal.εIso (DrinfeldCenter.ofBraided C)).inv
-  have : Epi ((DrinfeldCenter.ofBraided C).map (Projective.π (𝟙_ C))) :=
-    (DrinfeldCenter.forget C).epi_of_epi_map (Projective.π_epi (𝟙_ C))
+    hF.exists_epi_centre_tensor (𝟙_ (Center C)) (𝟙_ (Center C)) (Iso.refl _)
+  let q : Y ⟶ 𝟙_ (Center C) :=
+    (Center.ofBraided C).map (Projective.π (𝟙_ C)) ≫
+      (Functor.Monoidal.εIso (Center.ofBraided C)).inv
+  have : Epi ((Center.ofBraided C).map (Projective.π (𝟙_ C))) :=
+    (Center.forget C).epi_of_epi_map (Projective.π_epi (𝟙_ C))
   have := epi_whiskerLeft_of_rightRigid hF.centre q
   have hunit := hG.mem_essImage_unit
   exact
@@ -311,7 +312,7 @@ theorem essImage_and_isEquivalence_of_full (hG : IsFactorizationFunctor k T G) [
       fun hall => isEquivalence_of_forall_isImageSubquotient hunit hG.isImageSubquotient_tensor
         hG.isImageSubquotient_rightDual (hF.centre ◁ q ≫ p) hall⟩
 
-open DrinfeldCenter in
+open Center in
 /-- When the Müger centre is trivial the pairing is non-degenerate. -/
 theorem isNondegeneratePairing_of_hasTrivialMugerCenter (hG : IsFactorizationFunctor k T G)
     (hC : HasTrivialMugerCenter C) {F : C} {i : ∀ X : C, X ⊗ (ᘁX : C) ⟶ F}
@@ -324,8 +325,8 @@ theorem isNondegeneratePairing_of_hasTrivialMugerCenter (hG : IsFactorizationFun
   obtain ⟨a, ha⟩ := AdmitsLocallyFinite.abelian (k := k) (C := C)
   subst ha
   have := hG.additive
-  obtain ⟨⟨az, -⟩, hfl, -⟩ := DrinfeldCenter.exists_abelian_and_exact_forget C
-  let : Abelian (DrinfeldCenter C) := az
+  obtain ⟨⟨az, -⟩, hfl, -⟩ := Center.exists_abelian_and_exact_forget C
+  let : Abelian (Center C) := az
   obtain ⟨α, hα⟩ := exists_centre_transpose (L := h.centre) e ω Ω hΩ
   obtain ⟨N, ⟨n⟩⟩ := hess (kernel α) ((IsImageSubquotient.obj A).of_mono (kernel.ι α))
   obtain ⟨ι, hι⟩ := G.map_surjective (n.hom ≫ kernel.ι α)

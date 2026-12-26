@@ -55,7 +55,7 @@ theorem centralizes_representation (Z : EquivariantObject G (Center C)) (V : FDR
   rw [← Category.assoc]
   erw [RegularRep.ι_crossing C V v (carrier Z)]
   simp only [Category.assoc]
-  erw [Z.obj.2.naturality (FiniteCopower.ι k V (𝟙_ C) v), halfBraiding_unit Z.obj]
+  erw [Z.obj.2.naturality (FiniteCopower.ι k V (𝟙_ C) v), Z.obj.2.β_unit_hom]
   simp only [Category.assoc]
   erw [Iso.inv_hom_id_assoc, Iso.hom_inv_id_assoc, Category.comp_id]
 

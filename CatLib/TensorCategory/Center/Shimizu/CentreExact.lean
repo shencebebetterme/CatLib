@@ -25,7 +25,8 @@ universe v u
 
 namespace CatLib.TensorCategory
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 variable (C : Type u) [Category.{v} C] [Abelian C] [MonoidalCategory C] [MonoidalPreadditive C]
   [RigidCategory C]
@@ -33,10 +34,10 @@ variable (C : Type u) [Category.{v} C] [Abelian C] [MonoidalCategory C] [Monoida
 /-- The centre of an abelian rigid category, with the addition of the category, is abelian, and
 the forgetful functor is exact. -/
 theorem exists_abelian_and_exact_forget :
-    (∃ a : Abelian (DrinfeldCenter C), a.toPreadditive = instPreadditive) ∧
-      PreservesFiniteLimits (forget C) ∧ PreservesFiniteColimits (forget C) := by
+    (∃ a : Abelian (Center C), a.toPreadditive = Center.instPreadditive_catLib) ∧
+      PreservesFiniteLimits (Center.forget C) ∧ PreservesFiniteColimits (Center.forget C) := by
   let abZ : Abelian (Center C) := inferInstance
-  have hp : abZ.toPreadditive = (instPreadditive : Preadditive (DrinfeldCenter C)) := by
+  have hp : abZ.toPreadditive = (Center.instPreadditive_catLib : Preadditive (Center C)) := by
     apply Preadditive.ext
     funext X Y
     apply AddCommGroup.ext
@@ -44,6 +45,6 @@ theorem exists_abelian_and_exact_forget :
   exact ⟨⟨abZ, hp⟩, inferInstanceAs (PreservesFiniteLimits (Center.forget C)),
     inferInstanceAs (PreservesFiniteColimits (Center.forget C))⟩
 
-end DrinfeldCenter
+end Center
 
 end CatLib.TensorCategory

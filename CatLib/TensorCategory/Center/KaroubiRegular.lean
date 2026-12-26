@@ -20,7 +20,7 @@ as its image is.
 
 ## Main result
 
-* `CatLib.TensorCategory.DrinfeldCenter.exists_comp_comp_eq_of_karoubi`: if every morphism of the Drinfeld
+* `CatLib.TensorCategory.Center.exists_comp_comp_eq_of_karoubi`: if every morphism of the Drinfeld
   centre of the Karoubi envelope of `D` is regular, so is every morphism of the Drinfeld centre
   of `D`.
 -/
@@ -29,7 +29,8 @@ open CategoryTheory MonoidalCategory CategoryTheory.Idempotents
 
 universe v u
 
-namespace CatLib.TensorCategory.DrinfeldCenter
+namespace CatLib.TensorCategory.Center
+open CategoryTheory.Center
 
 variable {D : Type u} [Category.{v} D] [MonoidalCategory D]
 
@@ -38,10 +39,10 @@ is regular, then every morphism `φ` of the Drinfeld centre of `D` is regular: `
 for some `ψ`. -/
 theorem exists_comp_comp_eq_of_karoubi
     (hreg : letI := Karoubi.monoidalCategory (C := D)
-      ∀ {A B : DrinfeldCenter (Karoubi D)} (φ : A ⟶ B), ∃ ψ : B ⟶ A, φ ≫ ψ ≫ φ = φ)
-    {A B : DrinfeldCenter D} (φ : A ⟶ B) : ∃ ψ : B ⟶ A, φ ≫ ψ ≫ φ = φ := by
+      ∀ {A B : Center (Karoubi D)} (φ : A ⟶ B), ∃ ψ : B ⟶ A, φ ≫ ψ ≫ φ = φ)
+    {A B : Center D} (φ : A ⟶ B) : ∃ ψ : B ⟶ A, φ ≫ ψ ≫ φ = φ := by
   let _ := Karoubi.monoidalCategory (C := D)
-  let F : DrinfeldCenter D ⥤ DrinfeldCenter (Karoubi D) := Karoubi.centerFunctor D
+  let F : Center D ⥤ Center (Karoubi D) := Karoubi.centerFunctor D
   have : F.Full := Karoubi.centerFunctor_full
   have : F.Faithful := Karoubi.centerFunctor_faithful
   obtain ⟨ψ', hψ'⟩ := hreg (F.map φ)
@@ -50,4 +51,4 @@ theorem exists_comp_comp_eq_of_karoubi
   rw [F.map_comp, F.map_comp]
   exact hψ'
 
-end CatLib.TensorCategory.DrinfeldCenter
+end CatLib.TensorCategory.Center

@@ -20,6 +20,7 @@ braiding and hence contributes the negative of the output class.
 -/
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 noncomputable section
 namespace CatLib.QuantumTopology
 open CategoryTheory Fermionic Witt
@@ -38,14 +39,14 @@ theorem fusionOver (B : SuperWitt.Model ℂ) : IsBraidedFusionOver ℂ B.base.F 
 /-- A central embedding stays fully faithful before forgetting the half-braidings. -/
 private def embedding {M : Type 1} [Category.{0} M] [Preadditive M] [Linear ℂ M]
     [MonoidalCategory M] [BraidedCategory M] {F : Type 1} [Category.{0} F]
-    [FusionCategory ℂ F] (a : M ⥤ CatLib.TensorCategory.DrinfeldCenter F) [a.Braided]
+    [FusionCategory ℂ F] (a : M ⥤ CategoryTheory.Center F) [a.Braided]
     (h : CatLib.TensorCategory.IsCentralEmbedding a) : LinearBraidedEmbedding ℂ M (center ℂ F).C := by
   have := h.full
   have := h.faithful
   have := h.additive
   have := h.linear
-  let U := CatLib.TensorCategory.DrinfeldCenter.forget F
-  have : (CatLib.TensorCategory.DrinfeldCenter.forget F).Faithful :=
+  let U := Center.forget F
+  have : (Center.forget F).Faithful :=
     inferInstanceAs (Center.forget F).Faithful
   exact {
     F := a
@@ -55,7 +56,7 @@ private def embedding {M : Type 1} [Category.{0} M] [Preadditive M] [Linear ℂ 
       (congrArg U.map (a.map_smul x f))⟩
     braided := inferInstanceAs a.Braided
     ff := Functor.FullyFaithful.ofCompFaithful
-      (Functor.FullyFaithful.ofFullyFaithful (a ⋙ CatLib.TensorCategory.DrinfeldCenter.forget F)) }
+      (Functor.FullyFaithful.ofFullyFaithful (a ⋙ Center.forget F)) }
 
 variable (M : Extension B) (N : Extension (SuperWitt.sVec ℂ)) (Z : Extension B)
 

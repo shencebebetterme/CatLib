@@ -11,6 +11,7 @@ public import CatLib.TensorCategory.SphericalDimNeZero.Properties
 public import CatLib.TensorCategory.Center.Fusion.Properties
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-!
@@ -39,57 +40,57 @@ category, and modular.
 
 Route: the sources quote Müger's Theorem 1.2, which assumes `dim C ≠ 0`. Semisimplicity of the
 centre (his Theorem 3.16) and the finiteness of its classes of simple objects (his Subsection 4.2)
-are `CatLib.TensorCategory.DrinfeldCenter.isFusion_of_isFusion`, and the spherical pivotal structure of the
+are `CatLib.TensorCategory.Center.isFusion_of_isFusion`, and the spherical pivotal structure of the
 centre lying over that of the category (his Proposition 3.9) is
-`CatLib.TensorCategory.DrinfeldCenter.inducedPivotal` with `CatLib.TensorCategory.DrinfeldCenter.instIsSpherical`.
+`CatLib.TensorCategory.Center.inducedPivotal` with `CatLib.TensorCategory.Center.instIsSpherical`.
 
 Departure: finiteness is not obtained as in his Subsection 4.2, from the fully faithful tensor
 functor `F` from the centre to his category `B`, but from the induction to the centre, since every
 non-zero object of the centre receives a non-zero morphism from the induction of one of the finitely
 many simple objects of the category; modularity is not obtained as in his Section 5, from the
 invertibility of the S-matrix through the tube algebra (Proposition 5.10), but from the triviality
-of the Müger centre of the centre, `CatLib.TensorCategory.DrinfeldCenter.hasTrivialMugerCenter_of_isFusion`, by
+of the Müger centre of the centre, `CatLib.TensorCategory.Center.hasTrivialMugerCenter_of_isFusion`, by
 his criterion Corollary 7.11 in the form
 `CatLib.TensorCategory.isModular_pivotalTwist_of_hasTrivialMugerCenter`; and `dim C ≠ 0` is proved, as
 `ChosenPivotal.categoryDim_out_ne_zero`, from the theorem of Etingof, Nikshych and
 Ostrik that the dimension of a fusion category over a field of characteristic zero is not zero. The
 additive and the linear structure of the centre, which the sources take for granted, are fixed by
-`CatLib.TensorCategory.DrinfeldCenter.IsInherited`: the structure under which the lemmas above are proved is
-inherited, by `CatLib.TensorCategory.DrinfeldCenter.isInherited`, and every inherited pair of structures is that
-one, by `CatLib.TensorCategory.DrinfeldCenter.IsInherited.preadditive_eq` and
-`CatLib.TensorCategory.DrinfeldCenter.IsInherited.linear_eq`. The duals of the centre are those of
-`CatLib.TensorCategory.DrinfeldCenter.instRigidCategory`. -/
+`Center.IsInherited`: the structure under which the lemmas above are proved is
+inherited, by `Center.isInherited`, and every inherited pair of structures is that
+one, by `Center.IsInherited.preadditive_eq` and
+`Center.IsInherited.linear_eq`. The duals of the centre are those of
+`CatLib.FusionCenter.centerRigid`. -/
 theorem isModular_drinfeldCenter_proved (k : Type w) [Field k] [IsAlgClosed k] [CharZero k]
     (C : Type u) [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]
     [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C] [PivotalStructure C]
     [TraceSpherical C] [AdmitsFusion k C] :
-    (∃ (_ : Preadditive (DrinfeldCenter C)) (_ : Linear k (DrinfeldCenter C)),
-        DrinfeldCenter.IsInherited k C) ∧
-      ∀ [Preadditive (DrinfeldCenter C)] [Linear k (DrinfeldCenter C)],
-        DrinfeldCenter.IsInherited k C →
-          (HasSimpleBiproducts (DrinfeldCenter C) ∧ Finite (SimpleClass (DrinfeldCenter C))) ∧
-            (∀ X Y : DrinfeldCenter C, (DrinfeldCenter.forget C).map (β_ X Y).hom =
-              (DrinfeldCenter.halfBraiding X ((DrinfeldCenter.forget C).obj Y)).hom) ∧
-            ∃ _ : PivotalStructure (DrinfeldCenter C),
-              (∀ X : DrinfeldCenter C,
-                (DrinfeldCenter.forget C).map (ChosenPivotal.pivotalIso X).hom =
-                  (ChosenPivotal.pivotalIso ((DrinfeldCenter.forget C).obj X)).hom) ∧
-              TraceSpherical (DrinfeldCenter C) ∧
-                IsModular k (pivotalTwist (DrinfeldCenter C) pivotalIso pivotalIso_naturality) := by
-  refine ⟨⟨DrinfeldCenter.instPreadditive, DrinfeldCenter.instLinear k,
-    DrinfeldCenter.isInherited k C⟩, fun {P} {L} h => ?_⟩
-  obtain rfl : P = DrinfeldCenter.instPreadditive := h.preadditive_eq
-  obtain rfl : L = DrinfeldCenter.instLinear k := h.linear_eq
+    (∃ (_ : Preadditive (Center C)) (_ : Linear k (Center C)),
+        Center.IsInherited k C) ∧
+      ∀ [Preadditive (Center C)] [Linear k (Center C)],
+        Center.IsInherited k C →
+          (HasSimpleBiproducts (Center C) ∧ Finite (SimpleClass (Center C))) ∧
+            (∀ X Y : Center C, (Center.forget C).map (β_ X Y).hom =
+              (X.2.β ((Center.forget C).obj Y)).hom) ∧
+            ∃ _ : PivotalStructure (Center C),
+              (∀ X : Center C,
+                (Center.forget C).map (ChosenPivotal.pivotalIso X).hom =
+                  (ChosenPivotal.pivotalIso ((Center.forget C).obj X)).hom) ∧
+              TraceSpherical (Center C) ∧
+                IsModular k (pivotalTwist (Center C) pivotalIso pivotalIso_naturality) := by
+  refine ⟨⟨Center.instPreadditive_catLib, Center.instLinear_catLib k,
+    Center.isInherited k C⟩, fun {P} {L} h => ?_⟩
+  obtain rfl : P = Center.instPreadditive_catLib := h.preadditive_eq
+  obtain rfl : L = Center.instLinear_catLib k := h.linear_eq
   have hdim : ChosenPivotal.categoryDim k (fun a : SimpleClass C => a.rep) ≠ 0 :=
     ChosenPivotal.categoryDim_out_ne_zero k
-  have hZ : AdmitsFusion k (DrinfeldCenter C) :=
-    DrinfeldCenter.isFusion_of_isFusion k inferInstance hdim
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (DrinfeldCenter C))
-  refine ⟨⟨inferInstance, SimpleClass.finite_of_admits k (DrinfeldCenter C)⟩,
-    DrinfeldCenter.forget_map_braiding_hom, DrinfeldCenter.inducedPivotal C,
-    DrinfeldCenter.forget_map_pivotalIso_hom,
-    DrinfeldCenter.instIsSpherical, ?_⟩
+  have hZ : AdmitsFusion k (Center C) :=
+    Center.isFusion_of_isFusion k inferInstance hdim
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (Center C))
+  refine ⟨⟨inferInstance, SimpleClass.finite_of_admits k (Center C)⟩,
+    Center.forget_map_braiding_hom, Center.inducedPivotal C,
+    Center.forget_map_pivotalIso_hom,
+    Center.instIsSpherical, ?_⟩
   exact isModular_pivotalTwist_of_hasTrivialMugerCenter k
-    (DrinfeldCenter.hasTrivialMugerCenter_of_isFusion k inferInstance)
+    (Center.hasTrivialMugerCenter_of_isFusion k inferInstance)
 
 end CatLib.TensorCategory

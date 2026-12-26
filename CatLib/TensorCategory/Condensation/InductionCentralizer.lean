@@ -139,7 +139,7 @@ theorem local_of_centralizes : IsLocalModule A W.1 := by
   let I := 𝟙_ (RightModules A)
   have h := congrArg (· ≫ (λ_ W.1).hom.f) (quotient_crossing_of_centralizes A I W hW)
   change (tensorQuotient W.1 I ≫ (W.2.β (𝟙_ _)).hom.f) ≫ _ = _ at h
-  rw [FusionCenter.halfBraiding_unit] at h
+  rw [HalfBraiding.β_unit_hom] at h
   change (tensorQuotient W.1 I ≫ (ρ_ W.1).hom.f ≫ (λ_ W.1).inv.f) ≫ _ =
     ((β_ W.1.A A).hom ≫ tensorQuotient I W.1) ≫ _ at h
   have id := congrArg Monad.Algebra.Hom.f (λ_ W.1).inv_hom_id

@@ -10,6 +10,7 @@ public import CatLib.Modular.MignardSchauenburg.Sector
 public import Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 /-!
 # Central objects for a semidirect product of two cyclic groups
 
@@ -34,7 +35,7 @@ namespace CatLib.TensorCategory
 
 namespace MignardSchauenburg
 
-open groupCohomology DrinfeldCenter VecG
+open groupCohomology Center VecG
 
 /-- An identification of `G` with a semidirect product of two cyclic groups. -/
 structure Frame (G : Type) [Group G] (p q : ℕ) where
@@ -217,11 +218,11 @@ theorem jSector_N_apply (x y : ZMod q) (g : G) (i j : ZMod p) :
       (rootChar q ((F.act (-i) : ZMod q) * y * (F.coord g).1) : ℂ) else 0 := rfl
 
 /-- The central object of the first family. -/
-abbrev pObj (u : ℕ) (k m : ZMod p) : DrinfeldCenter (VecG ℂ (inflCocycle F.proj u)) :=
+abbrev pObj (u : ℕ) (k m : ZMod p) : Center (VecG ℂ (inflCocycle F.proj u)) :=
   (F.pSector k m).obj u
 
 /-- The central object of the second family. -/
-abbrev jObj (u : ℕ) (x y : ZMod q) : DrinfeldCenter (VecG ℂ (inflCocycle F.proj u)) :=
+abbrev jObj (u : ℕ) (x y : ZMod q) : Center (VecG ℂ (inflCocycle F.proj u)) :=
   (F.jSector x y).obj u
 
 instance nonempty_pSector (k m : ZMod p) : Nonempty (F.pSector k m).ι :=

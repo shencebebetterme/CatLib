@@ -425,8 +425,8 @@ include hR hdR in
 /-- The weighted evaluation commutes with the half-braidings of the inductions. -/
 theorem biprodEv_comm (U : C) :
     biprodEv (summand X X' V) (summand X X' V') (fun l => (dR l)⁻¹) ▷ U ≫
-        (DrinfeldCenter.halfBraiding (𝟙_ (DrinfeldCenter C)) U).hom =
-      (DrinfeldCenter.halfBraiding (inductionCenter X' V' h ⊗ inductionCenter X' V h) U).hom ≫
+        ((𝟙_ (Center C)).2.β U).hom =
+      ((inductionCenter X' V' h ⊗ inductionCenter X' V h).2.β U).hom ≫
         U ◁ biprodEv (summand X X' V) (summand X X' V') (fun l => (dR l)⁻¹) := by
   change biprodEv (summand X X' V) (summand X X' V') (fun l => (dR l)⁻¹) ▷ U ≫ (λ_ U).hom ≫
       (ρ_ U).inv =
@@ -441,8 +441,8 @@ include hR hdR in
 /-- The weighted coevaluation commutes with the half-braidings of the inductions. -/
 theorem biprodCoev_comm (U : C) :
     biprodCoev (summand X X' V) (summand X X' V') (fun l => (dR l)⁻¹) ▷ U ≫
-        (DrinfeldCenter.halfBraiding (inductionCenter X' V h ⊗ inductionCenter X' V' h) U).hom =
-      (DrinfeldCenter.halfBraiding (𝟙_ (DrinfeldCenter C)) U).hom ≫
+        ((inductionCenter X' V h ⊗ inductionCenter X' V' h).2.β U).hom =
+      ((𝟙_ (Center C)).2.β U).hom ≫
         U ◁ biprodCoev (summand X X' V) (summand X X' V') (fun l => (dR l)⁻¹) := by
   let _ : ExactPairing (indObj X X' V) (indObj X X' V') :=
     biprodPairing (summand X X' V) (summand X X' V') (fun l => (dR l)⁻¹)
@@ -462,15 +462,15 @@ theorem biprodCoev_comm (U : C) :
 weighted evaluation `biprodEv`, the `i`-th weight being the inverse of the right dimension of
 `X i`. -/
 noncomputable def inductionEvaluation :
-    inductionCenter X' V' h ⊗ inductionCenter X' V h ⟶ 𝟙_ (DrinfeldCenter C) :=
-  DrinfeldCenter.homMk (biprodEv (summand X X' V) (summand X X' V') (fun l => (dR l)⁻¹))
+    inductionCenter X' V' h ⊗ inductionCenter X' V h ⟶ 𝟙_ (Center C) :=
+  Center.Hom.mk (biprodEv (summand X X' V) (summand X X' V') (fun l => (dR l)⁻¹))
     (biprodEv_comm X' V V' h dR hR hdR)
 
 /-- The coevaluation of the inductions of `V` and `V'`, a morphism of the Drinfeld centre: the
 weighted coevaluation `biprodCoev`. -/
 noncomputable def inductionCoevaluation :
-    𝟙_ (DrinfeldCenter C) ⟶ inductionCenter X' V h ⊗ inductionCenter X' V' h :=
-  DrinfeldCenter.homMk (biprodCoev (summand X X' V) (summand X X' V') (fun l => (dR l)⁻¹))
+    𝟙_ (Center C) ⟶ inductionCenter X' V h ⊗ inductionCenter X' V' h :=
+  Center.Hom.mk (biprodCoev (summand X X' V) (summand X X' V') (fun l => (dR l)⁻¹))
     (biprodCoev_comm X' V V' h dR hR hdR)
 
 /-- **The dual of an induced object.** The induction of a right dual `V'` of `V` is a right
@@ -481,16 +481,16 @@ noncomputable def inductionPairing :
     ExactPairing (inductionCenter X' V h) (inductionCenter X' V' h) where
   coevaluation' := inductionCoevaluation X' V V' h dR hR hdR
   evaluation' := inductionEvaluation X' V V' h dR hR hdR
-  coevaluation_evaluation' := DrinfeldCenter.hom_ext (by
-    simp only [Functor.map_comp, DrinfeldCenter.forget_map_whiskerLeft,
-      DrinfeldCenter.forget_map_whiskerRight, DrinfeldCenter.forget_map_associator_inv,
-      DrinfeldCenter.forget_map_rightUnitor_hom, DrinfeldCenter.forget_map_leftUnitor_inv]
+  coevaluation_evaluation' := (Center.forget _).map_injective (by
+    simp only [Functor.map_comp, Center.forget_map_whiskerLeft,
+      Center.forget_map_whiskerRight, Center.forget_map_associator_inv,
+      Center.forget_map_rightUnitor_hom, Center.forget_map_leftUnitor_inv]
     exact biprodEv_biprodCoev (summand X X' V) (summand X X' V') _
       (fun l => inv_ne_zero (hdR l)))
-  evaluation_coevaluation' := DrinfeldCenter.hom_ext (by
-    simp only [Functor.map_comp, DrinfeldCenter.forget_map_whiskerLeft,
-      DrinfeldCenter.forget_map_whiskerRight, DrinfeldCenter.forget_map_associator_hom,
-      DrinfeldCenter.forget_map_leftUnitor_hom, DrinfeldCenter.forget_map_rightUnitor_inv]
+  evaluation_coevaluation' := (Center.forget _).map_injective (by
+    simp only [Functor.map_comp, Center.forget_map_whiskerLeft,
+      Center.forget_map_whiskerRight, Center.forget_map_associator_hom,
+      Center.forget_map_leftUnitor_hom, Center.forget_map_rightUnitor_inv]
     exact biprodCoev_biprodEv (summand X X' V) (summand X X' V') _
       (fun l => inv_ne_zero (hdR l)))
 

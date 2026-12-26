@@ -8,6 +8,7 @@ public import CatLib.TensorCategory.CentralMod.Fusion
 public import CatLib.TensorCategory.Centralizer
 
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 /-!
 # The central lift of the objects that centralize a central algebra
 
@@ -30,28 +31,28 @@ namespace CatLib.TensorCategory
 
 namespace CentralMod
 
-open DrinfeldCenter
+open Center
 open FreeMod (of inc)
 
-variable {M : Type u} [Category.{v} M] [MonoidalCategory M] {L : DrinfeldCenter M} [MonObj L]
+variable {M : Type u} [Category.{v} M] [MonoidalCategory M] {L : Center M} [MonObj L]
 
 /-- The half-braiding of an object that centralizes `L` is natural for all morphisms of free
 modules over the underlying algebra of `L`. -/
-theorem whiskerLeft_comp_inc_halfBraiding {T : DrinfeldCenter M} (hT : Centralize T L)
-    {W W' : FreeMod ((forget M).obj L)} (g : W ⟶ W') :
-    (of ((forget M).obj T) : FreeMod ((forget M).obj L)) ◁ g ≫
-        inc (halfBraiding T W'.obj).hom =
-      (inc (halfBraiding T W.obj).hom :
-          (of ((forget M).obj T) : FreeMod ((forget M).obj L)) ⊗ W ⟶ W ⊗ of ((forget M).obj T)) ≫
-        g ▷ (of ((forget M).obj T) : FreeMod ((forget M).obj L)) := by
-  have hc : (halfBraiding T ((forget M).obj L)).hom ≫
-      (halfBraiding L ((forget M).obj T)).hom = 𝟙 _ :=
+theorem whiskerLeft_comp_inc_halfBraiding {T : Center M} (hT : Centralize T L)
+    {W W' : FreeMod L.1} (g : W ⟶ W') :
+    (of T.1 : FreeMod L.1) ◁ g ≫
+        inc (T.2.β W'.obj).hom =
+      (inc (T.2.β W.obj).hom :
+          (of T.1 : FreeMod L.1) ⊗ W ⟶ W ⊗ of T.1) ≫
+        g ▷ (of T.1 : FreeMod L.1) := by
+  have hc : (T.2.β L.1).hom ≫
+      (L.2.β T.1).hom = 𝟙 _ :=
     ((forget M).map_comp (β_ T L).hom (β_ L T).hom).symm.trans
       ((congrArg (forget M).map hT).trans ((forget M).map_id _))
   ext
   simp only [FreeMod.comp_inc_hom, FreeMod.inc_comp_hom, whiskerLeft_hom, whiskerRight_hom,
     slide, tensorObj_obj, Category.assoc]
-  rw [← halfBraiding_naturality_assoc, halfBraiding_tensor]
+  rw [← HalfBraiding.naturality_assoc, HalfBraiding.monoidal]
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
   rw [← MonoidalCategory.whiskerLeft_comp_assoc, hc]
   simp
@@ -59,37 +60,37 @@ theorem whiskerLeft_comp_inc_halfBraiding {T : DrinfeldCenter M} (hT : Centraliz
 variable [IsCommMonObj L]
 
 /-- The half-braiding of the free module on an object that centralizes `L`. -/
-def liftHalfBraiding {T : DrinfeldCenter M} (hT : Centralize T L) :
-    HalfBraiding (of ((forget M).obj T) : FreeMod ((forget M).obj L)) where
-  β W := FreeMod.incIso (halfBraiding T W.obj)
+def liftHalfBraiding {T : Center M} (hT : Centralize T L) :
+    HalfBraiding (of T.1 : FreeMod L.1) where
+  β W := FreeMod.incIso (T.2.β W.obj)
   monoidal U U' := by
     simp only [FreeMod.incIso_hom, associator_eq, FreeMod.incIso_inv, inc_whiskerRight,
       whiskerLeft_inc, ← FreeMod.inc_comp]
-    exact congrArg _ (halfBraiding_tensor T U.obj U'.obj)
+    exact congrArg _ (T.2.monoidal U.obj U'.obj)
   naturality f := whiskerLeft_comp_inc_halfBraiding hT f
 
-variable {D : Type u₁} [Category.{v₁} D] (G : D ⥤ DrinfeldCenter M)
+variable {D : Type u₁} [Category.{v₁} D] (G : D ⥤ Center M)
   (h : ∀ d, Centralize (G.obj d) L)
 
 variable (L) in
 /-- The composite of `G` with the forgetful functor and the free module functor. -/
-abbrev freeComp : D ⥤ FreeMod ((forget M).obj L) :=
-  G ⋙ forget M ⋙ FreeMod.free ((forget M).obj L)
+abbrev freeComp : D ⥤ FreeMod L.1 :=
+  G ⋙ forget M ⋙ FreeMod.free L.1
 
 /-- The half-braidings of the free modules are natural along the morphisms of `D`. -/
-theorem lift_map {p q : D} (f : p ⟶ q) (U : FreeMod ((forget M).obj L)) :
+theorem lift_map {p q : D} (f : p ⟶ q) (U : FreeMod L.1) :
     (freeComp L G).map f ▷ U ≫ ((liftHalfBraiding (h q)).β U).hom =
       ((liftHalfBraiding (h p)).β U).hom ≫ U ◁ (freeComp L G).map f := by
   change (inc ((forget M).map (G.map f)) :
-        (of ((forget M).obj (G.obj p)) : FreeMod ((forget M).obj L)) ⟶ of _) ▷ U ≫
-      inc (halfBraiding (G.obj q) U.obj).hom =
-    inc (halfBraiding (G.obj p) U.obj).hom ≫ U ◁ (inc ((forget M).map (G.map f)) :
-        (of ((forget M).obj (G.obj p)) : FreeMod ((forget M).obj L)) ⟶ of _)
+        (of ((forget M).obj (G.obj p)) : FreeMod L.1) ⟶ of _) ▷ U ≫
+      inc ((G.obj q).2.β U.obj).hom =
+    inc ((G.obj p).2.β U.obj).hom ≫ U ◁ (inc ((forget M).map (G.map f)) :
+        (of ((forget M).obj (G.obj p)) : FreeMod L.1) ⟶ of _)
   rw [inc_whiskerRight, whiskerLeft_inc, ← FreeMod.inc_comp, ← FreeMod.inc_comp]
-  exact congrArg _ (halfBraiding_comm (G.map f) U.obj)
+  exact congrArg _ (Center.Hom.comm (G.map f) U.obj)
 
 /-- The lift of `G` to the Drinfeld centre of the free modules. -/
-def centerFunctor : D ⥤ Center (FreeMod ((forget M).obj L)) :=
+def centerFunctor : D ⥤ Center (FreeMod L.1) :=
   Center.liftFunctor (freeComp L G) (fun d => liftHalfBraiding (h d)) (lift_map G h)
 
 section Monoidal
@@ -100,7 +101,7 @@ variable [MonoidalCategory D] [G.Monoidal]
 theorem freeComp_ε :
     Functor.LaxMonoidal.ε (freeComp L G) =
       (inc ((forget M).map (Functor.LaxMonoidal.ε G)) :
-        (of (𝟙_ M) : FreeMod ((forget M).obj L)) ⟶ of ((forget M).obj (G.obj (𝟙_ D)))) := by
+        (of (𝟙_ M) : FreeMod L.1) ⟶ of ((forget M).obj (G.obj (𝟙_ D)))) := by
   rw [Functor.LaxMonoidal.comp_ε, Functor.LaxMonoidal.comp_ε, free_ε]
   change (𝟙 _ ≫ FreeMod.inc (𝟙 (𝟙_ M))) ≫ FreeMod.inc _ = _
   rw [FreeMod.inc_id, Category.comp_id, Category.id_comp]
@@ -110,32 +111,31 @@ theorem freeComp_μ (p q : D) :
     Functor.LaxMonoidal.μ (freeComp L G) p q =
       (inc ((forget M).map (Functor.LaxMonoidal.μ G p q)) :
         (of ((forget M).obj (G.obj p) ⊗ (forget M).obj (G.obj q)) :
-          FreeMod ((forget M).obj L)) ⟶ of ((forget M).obj (G.obj (p ⊗ q)))) := by
+          FreeMod L.1) ⟶ of ((forget M).obj (G.obj (p ⊗ q)))) := by
   rw [Functor.LaxMonoidal.comp_μ, Functor.LaxMonoidal.comp_μ, free_μ]
   change (𝟙 _ ≫ FreeMod.inc (𝟙 _)) ≫ FreeMod.inc _ = _
   rw [FreeMod.inc_id, Category.comp_id, Category.id_comp]
-  rfl
 
 /-- The half-braidings are compatible with the unit morphism. -/
-theorem lift_ε (U : FreeMod ((forget M).obj L)) :
+theorem lift_ε (U : FreeMod L.1) :
     Functor.LaxMonoidal.ε (freeComp L G) ▷ U ≫ ((liftHalfBraiding (h (𝟙_ D))).β U).hom =
-      ((𝟙_ (Center (FreeMod ((forget M).obj L)))).2.β U).hom ≫
+      ((𝟙_ (Center (FreeMod L.1))).2.β U).hom ≫
         U ◁ Functor.LaxMonoidal.ε (freeComp L G) := by
   have key : ∀ (X U₀ : M) (e : 𝟙_ M ⟶ X) (σ : X ⊗ U₀ ⟶ U₀ ⊗ X),
       e ▷ U₀ ≫ σ = ((λ_ U₀).hom ≫ (ρ_ U₀).inv) ≫ U₀ ◁ e →
-      (inc e : 𝟙_ (FreeMod ((forget M).obj L)) ⟶ of X) ▷ (of U₀) ≫ inc σ =
-        ((λ_ (of U₀ : FreeMod ((forget M).obj L))).hom ≫
-            (ρ_ (of U₀ : FreeMod ((forget M).obj L))).inv) ≫
-          of U₀ ◁ (inc e : 𝟙_ (FreeMod ((forget M).obj L)) ⟶ of X) := by
+      (inc e : 𝟙_ (FreeMod L.1) ⟶ of X) ▷ (of U₀) ≫ inc σ =
+        ((λ_ (of U₀ : FreeMod L.1)).hom ≫
+            (ρ_ (of U₀ : FreeMod L.1)).inv) ≫
+          of U₀ ◁ (inc e : 𝟙_ (FreeMod L.1) ⟶ of X) := by
     intro X U₀ e σ he
     rw [inc_whiskerRight, whiskerLeft_inc, leftUnitor_eq, rightUnitor_eq, FreeMod.incIso_hom,
       FreeMod.incIso_inv, ← FreeMod.inc_comp, ← FreeMod.inc_comp, ← FreeMod.inc_comp]
     exact congrArg _ he
   rw [freeComp_ε]
-  exact key _ U.obj _ _ (halfBraiding_comm (Functor.LaxMonoidal.ε G) U.obj)
+  exact key _ U.obj _ _ (Center.Hom.comm (Functor.LaxMonoidal.ε G) U.obj)
 
 /-- The half-braidings are compatible with the tensor morphisms. -/
-theorem lift_μ (p q : D) (U : FreeMod ((forget M).obj L)) :
+theorem lift_μ (p q : D) (U : FreeMod L.1) :
     Functor.LaxMonoidal.μ (freeComp L G) p q ▷ U ≫ ((liftHalfBraiding (h (p ⊗ q))).β U).hom =
       ((α_ ((freeComp L G).obj p) ((freeComp L G).obj q) U).hom ≫
         (freeComp L G).obj p ◁ ((liftHalfBraiding (h q)).β U).hom ≫
@@ -147,13 +147,13 @@ theorem lift_μ (p q : D) (U : FreeMod ((forget M).obj L)) :
       (σQ : Q ⊗ U₀ ⟶ U₀ ⊗ Q),
       e ▷ U₀ ≫ σ = ((α_ P Q U₀).hom ≫ P ◁ σQ ≫ (α_ P U₀ Q).inv ≫ σP ▷ Q ≫
         (α_ U₀ P Q).hom) ≫ U₀ ◁ e →
-      (inc e : (of P ⊗ of Q : FreeMod ((forget M).obj L)) ⟶ of R) ▷ (of U₀) ≫ inc σ =
-        ((α_ (of P : FreeMod ((forget M).obj L)) (of Q) (of U₀)).hom ≫
-          of P ◁ (inc σQ : (of Q ⊗ of U₀ : FreeMod ((forget M).obj L)) ⟶ of U₀ ⊗ of Q) ≫
-          (α_ (of P : FreeMod ((forget M).obj L)) (of U₀) (of Q)).inv ≫
-          (inc σP : (of P ⊗ of U₀ : FreeMod ((forget M).obj L)) ⟶ of U₀ ⊗ of P) ▷ of Q ≫
-          (α_ (of U₀ : FreeMod ((forget M).obj L)) (of P) (of Q)).hom) ≫
-        of U₀ ◁ (inc e : (of P ⊗ of Q : FreeMod ((forget M).obj L)) ⟶ of R) := by
+      (inc e : (of P ⊗ of Q : FreeMod L.1) ⟶ of R) ▷ (of U₀) ≫ inc σ =
+        ((α_ (of P : FreeMod L.1) (of Q) (of U₀)).hom ≫
+          of P ◁ (inc σQ : (of Q ⊗ of U₀ : FreeMod L.1) ⟶ of U₀ ⊗ of Q) ≫
+          (α_ (of P : FreeMod L.1) (of U₀) (of Q)).inv ≫
+          (inc σP : (of P ⊗ of U₀ : FreeMod L.1) ⟶ of U₀ ⊗ of P) ▷ of Q ≫
+          (α_ (of U₀ : FreeMod L.1) (of P) (of Q)).hom) ≫
+        of U₀ ◁ (inc e : (of P ⊗ of Q : FreeMod L.1) ⟶ of R) := by
     intro P Q R U₀ e σ σP σQ he
     rw [associator_eq, associator_eq, associator_eq, FreeMod.incIso_hom, FreeMod.incIso_inv,
       FreeMod.incIso_hom, inc_whiskerRight, whiskerLeft_inc, whiskerLeft_inc, inc_whiskerRight,
@@ -161,7 +161,7 @@ theorem lift_μ (p q : D) (U : FreeMod ((forget M).obj L)) :
       ← FreeMod.inc_comp, ← FreeMod.inc_comp]
     exact congrArg _ he
   rw [freeComp_μ]
-  exact key _ _ _ U.obj _ _ _ _ (halfBraiding_comm (Functor.LaxMonoidal.μ G p q) U.obj)
+  exact key _ _ _ U.obj _ _ _ _ (Center.Hom.comm (Functor.LaxMonoidal.μ G p q) U.obj)
 
 /-- The lift is monoidal, with the structure morphisms of `G`. -/
 instance centerFunctorMonoidal : (centerFunctor G h).Monoidal :=
@@ -182,7 +182,7 @@ theorem lift_braided (p q : D) :
   rw [freeComp_μ, freeComp_μ]
   change inc ((forget M).map (Functor.LaxMonoidal.μ G p q)) ≫
       inc ((forget M).map (G.map (β_ p q).hom)) =
-    inc (halfBraiding (G.obj p) ((forget M).obj (G.obj q))).hom ≫
+    inc ((G.obj p).2.β ((forget M).obj (G.obj q))).hom ≫
       inc ((forget M).map (Functor.LaxMonoidal.μ G q p))
   exact (FreeMod.inc_comp _ _).symm.trans ((congrArg _ (((forget M).map_comp _ _).symm.trans
     ((congrArg (forget M).map (Functor.LaxBraided.braided (F := G) p q)).trans
@@ -196,19 +196,19 @@ instance centerFunctorBraided : (centerFunctor G h).Braided :=
 end Braided
 
 /-- The lift of `G` to the Drinfeld centre of the retracts of free modules. -/
-def central : D ⥤ DrinfeldCenter (ProjMod ((forget M).obj L)) :=
-  centerFunctor G h ⋙ Karoubi.centerFunctor (FreeMod ((forget M).obj L))
+def central : D ⥤ Center (ProjMod L.1) :=
+  centerFunctor G h ⋙ Karoubi.centerFunctor (FreeMod L.1)
 
 /-- The lift to the centre of the retracts is monoidal when `G` is. -/
 instance centralMonoidal [MonoidalCategory D] [G.Monoidal] : (central G h).Monoidal :=
   inferInstanceAs
-    (centerFunctor G h ⋙ Karoubi.centerFunctor (FreeMod ((forget M).obj L))).Monoidal
+    (centerFunctor G h ⋙ Karoubi.centerFunctor (FreeMod L.1)).Monoidal
 
 /-- The lift to the centre of the retracts is braided when `G` is. -/
 instance centralBraided [MonoidalCategory D] [BraidedCategory D] [G.Braided] :
     (central G h).Braided :=
   inferInstanceAs
-    (centerFunctor G h ⋙ Karoubi.centerFunctor (FreeMod ((forget M).obj L))).Braided
+    (centerFunctor G h ⋙ Karoubi.centerFunctor (FreeMod L.1)).Braided
 
 section Linear
 
@@ -216,7 +216,7 @@ variable [Preadditive M] [MonoidalPreadditive M] [Preadditive D] [G.Additive]
 
 /-- The lift to the centre of the retracts is additive when `G` is. -/
 instance central_additive : (central G h).Additive where
-  map_add {X Y f g} := DrinfeldCenter.hom_ext (by
+  map_add {X Y f g} := (Center.forget _).map_injective (by
     change (free L).map ((forget M).map (G.map (f + g))) =
       (free L).map ((forget M).map (G.map f)) + (free L).map ((forget M).map (G.map g))
     rw [Functor.map_add, Functor.map_add, Functor.map_add])
@@ -225,7 +225,7 @@ variable (k : Type w) [Field k] [Linear k M] [MonoidalLinear k M] [Linear k D] [
 
 /-- The lift to the centre of the retracts is linear when `G` is. -/
 instance central_linear : (central G h).Linear k where
-  map_smul {X Y} f c := DrinfeldCenter.hom_ext (by
+  map_smul {X Y} f c := (Center.forget _).map_injective (by
     change (free L).map ((forget M).map (G.map (c • f))) =
       c • (free L).map ((forget M).map (G.map f))
     rw [Functor.map_smul, Functor.map_smul, Functor.map_smul])

@@ -7,6 +7,7 @@ public import CatLib.TensorCategory.TwistOrderCenter
 public import Mathlib.RingTheory.Algebraic.Basic
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # The Anderson-Moore-Vafa theorem: proof
@@ -40,9 +41,9 @@ against every character `χ` of the fusion ring in place of the dimensions
 (`ModularData.isIntegral_sq_codegree_mul_div_orderOf_of_amv`): the order `n` of the twist of `m`
 divides `f(χ)^2 χ(m)`, where `f(χ) = ∑ χ(x) χ(x*)` is the formal codegree. By a theorem of Ostrik
 `f(χ)` divides `D` (`ModularData.codegree_ne_zero_and_isIntegral_div_codegree`, proved through the
-modular data of the Drinfeld centre, `CatLib.TensorCategory.DrinfeldCenter.isModular_pivotalTwist`, and the
+modular data of the Drinfeld centre, `CatLib.TensorCategory.Center.isModular_pivotalTwist`, and the
 multiplicities of the forgetful functor, `CenterInduction.forgetMult`), and the characters obtained
-from the S-matrix of the centre along the embedding `CatLib.TensorCategory.DrinfeldCenter.ofBraidedClass`
+from the S-matrix of the centre along the embedding `CatLib.TensorCategory.Center.ofBraidedClass`
 satisfy the second orthogonality relation `∑ χ(m) χ(m*) / f(χ) = 1`
 (`ModularData.exists_finset_sum_mul_dual_div_codegree`). Together these give that `n^2` divides
 `D^5` (`ModularData.isIntegral_pow_five_div_sq_orderOf_of_center`,

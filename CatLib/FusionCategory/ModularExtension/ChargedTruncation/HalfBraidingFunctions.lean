@@ -9,9 +9,11 @@ Functions on the simple objects read from half-braidings.
 public import CatLib.TensorCategory.Center.Averaging.InductionCount
 public import CatLib.TensorCategory.Center.FusionPivotal
 public import CatLib.TensorCategory.GlobalDimSpherical
-public import CatLib.TensorCategory.Center.Fusion.Embedding
+public import CatLib.TensorCategory.Center.Fusion
 
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # Functions on the simple objects read from half-braidings
@@ -42,12 +44,12 @@ namespace CatLib.TwoCategory
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 /-- The endomorphism of `U` given by putting in `w`, carrying it across and taking it out. -/
-def halfBraidingEnd (w : DrinfeldCenter C) (i : 𝟙_ C ⟶ (DrinfeldCenter.forget C).obj w)
-    (p : (DrinfeldCenter.forget C).obj w ⟶ 𝟙_ C) (U : C) : U ⟶ U :=
-  (λ_ U).inv ≫ i ▷ U ≫ (DrinfeldCenter.halfBraiding w U).hom ≫ U ◁ p ≫ (ρ_ U).hom
+def halfBraidingEnd (w : Center C) (i : 𝟙_ C ⟶ w.1)
+    (p : w.1 ⟶ 𝟙_ C) (U : C) : U ⟶ U :=
+  (λ_ U).inv ≫ i ▷ U ≫ (w.2.β U).hom ≫ U ◁ p ≫ (ρ_ U).hom
 
-variable {w : DrinfeldCenter C} (i : 𝟙_ C ⟶ (DrinfeldCenter.forget C).obj w)
-  (p : (DrinfeldCenter.forget C).obj w ⟶ 𝟙_ C)
+variable {w : Center C} (i : 𝟙_ C ⟶ w.1)
+  (p : w.1 ⟶ 𝟙_ C)
 
 /-- The endomorphism is natural in the object. -/
 @[reassoc]
@@ -55,31 +57,31 @@ theorem halfBraidingEnd_naturality {U U' : C} (g : U ⟶ U') :
     g ≫ halfBraidingEnd w i p U' = halfBraidingEnd w i p U ≫ g := by
   simp only [halfBraidingEnd, Category.assoc]
   rw [leftUnitor_inv_naturality_assoc, whisker_exchange_assoc,
-    DrinfeldCenter.halfBraiding_naturality_assoc, ← whisker_exchange_assoc,
+    HalfBraiding.naturality_assoc, ← whisker_exchange_assoc,
     rightUnitor_naturality]
 
 /-- The endomorphism is natural in `w`. -/
-theorem halfBraidingEnd_map {v : DrinfeldCenter C} (t : w ⟶ v)
-    (q : (DrinfeldCenter.forget C).obj v ⟶ 𝟙_ C) (U : C) :
-    halfBraidingEnd v (i ≫ (DrinfeldCenter.forget C).map t) q U =
-      halfBraidingEnd w i ((DrinfeldCenter.forget C).map t ≫ q) U := by
+theorem halfBraidingEnd_map {v : Center C} (t : w ⟶ v)
+    (q : v.1 ⟶ 𝟙_ C) (U : C) :
+    halfBraidingEnd v (i ≫ t.f) q U =
+      halfBraidingEnd w i (t.f ≫ q) U := by
   simp only [halfBraidingEnd, comp_whiskerRight, MonoidalCategory.whiskerLeft_comp, Category.assoc]
-  rw [DrinfeldCenter.halfBraiding_comm_assoc]
+  rw [Center.Hom.comm_assoc]
 
 /-- The component on `b' ⊗ 𝟙 ⊗ b` of the morphism out of the induction of the unit given by
 `i`, followed by `p`, is the endomorphism closed by the evaluation. -/
 theorem adjComp_comp_eq (U U' : C) [ExactPairing U U'] :
     adjComp (show Center C from w).2 i U U' ≫ p =
       U' ◁ ((λ_ U).hom ≫ halfBraidingEnd w i p U) ≫ ε_ U U' := by
-  change (U' ◁ (i ▷ U ≫ (DrinfeldCenter.halfBraiding w U).hom) ≫
-      (α_ U' U ((DrinfeldCenter.forget C).obj w)).inv ≫
-        ε_ U U' ▷ (DrinfeldCenter.forget C).obj w ≫
-          (λ_ ((DrinfeldCenter.forget C).obj w)).hom) ≫ p = _
+  change (U' ◁ (i ▷ U ≫ (w.2.β U).hom) ≫
+      (α_ U' U (w.1)).inv ≫
+        ε_ U U' ▷ w.1 ≫
+          (λ_ (w.1)).hom) ≫ p = _
   simp only [halfBraidingEnd, Iso.hom_inv_id_assoc]
   calc
-    _ = U' ◁ i ▷ U ≫ U' ◁ (DrinfeldCenter.halfBraiding w U).hom ≫
-          (α_ U' U ((DrinfeldCenter.forget C).obj w)).inv ≫
-            (ε_ U U' ▷ (DrinfeldCenter.forget C).obj w ≫ 𝟙_ C ◁ p) ≫ (λ_ _).hom := by monoidal
+    _ = U' ◁ i ▷ U ≫ U' ◁ (w.2.β U).hom ≫
+          (α_ U' U (w.1)).inv ≫
+            (ε_ U U' ▷ w.1 ≫ 𝟙_ C ◁ p) ≫ (λ_ _).hom := by monoidal
     _ = _ := by
       rw [← whisker_exchange]; monoidal
 
@@ -102,26 +104,26 @@ theorem bent_pairing_eq (T T' : C) [ExactPairing T T'] {V : C} (K : V ⟶ T ⊗ 
 
 section Duality
 
-variable (w' : DrinfeldCenter C) [ExactPairing w w']
+variable (w' : Center C) [ExactPairing w w']
 
-attribute [local instance] forgetPairing
+local instance : ExactPairing w.1 w'.1 := CategoryTheory.Center.forgetPairing w w'
 
 /-- The half-braiding of a dual, closed by the evaluation, is the inverse half-braiding closed by
 the evaluation. -/
 theorem halfBraiding_dual_evaluation (U : C) :
-    (DrinfeldCenter.halfBraiding w' U).hom ▷ (DrinfeldCenter.forget C).obj w ≫ (α_ _ _ _).hom ≫
-        U ◁ ε_ ((DrinfeldCenter.forget C).obj w) ((DrinfeldCenter.forget C).obj w') =
-      (α_ _ _ _).hom ≫ (DrinfeldCenter.forget C).obj w' ◁
-          (DrinfeldCenter.halfBraiding w U).inv ≫ (α_ _ _ _).inv ≫
-        ε_ ((DrinfeldCenter.forget C).obj w) ((DrinfeldCenter.forget C).obj w') ▷ U ≫
+    (w'.2.β U).hom ▷ w.1 ≫ (α_ _ _ _).hom ≫
+        U ◁ ε_ (w.1) (w'.1) =
+      (α_ _ _ _).hom ≫ w'.1 ◁
+          (w.2.β U).inv ≫ (α_ _ _ _).inv ≫
+        ε_ (w.1) (w'.1) ▷ U ≫
           (λ_ U).hom ≫ (ρ_ U).inv := by
-  let T := (DrinfeldCenter.forget C).obj w
-  let T' := (DrinfeldCenter.forget C).obj w'
+  let T := w.1
+  let T' := w'.1
   have h : ε_ T T' ▷ U ≫ (λ_ U).hom ≫ (ρ_ U).inv =
-      ((α_ T' T U).hom ≫ T' ◁ (DrinfeldCenter.halfBraiding w U).hom ≫ (α_ T' U T).inv ≫
-        (DrinfeldCenter.halfBraiding w' U).hom ▷ T ≫ (α_ U T' T).hom) ≫ U ◁ ε_ T T' :=
-    DrinfeldCenter.halfBraiding_comm (ε_ w w') U
-  change _ = (α_ T' U T).hom ≫ T' ◁ (DrinfeldCenter.halfBraiding w U).inv ≫ (α_ T' T U).inv ≫
+      ((α_ T' T U).hom ≫ T' ◁ (w.2.β U).hom ≫ (α_ T' U T).inv ≫
+        (w'.2.β U).hom ▷ T ≫ (α_ U T' T).hom) ≫ U ◁ ε_ T T' :=
+    Center.Hom.comm (ε_ w w') U
+  change _ = (α_ T' U T).hom ≫ T' ◁ (w.2.β U).inv ≫ (α_ T' T U).inv ≫
     ε_ T T' ▷ U ≫ (λ_ U).hom ≫ (ρ_ U).inv
   rw [h]
   simp only [Category.assoc, Iso.inv_hom_id_assoc, Iso.hom_inv_id_assoc,
@@ -132,22 +134,22 @@ theorem halfBraiding_dual_evaluation (U : C) :
 inverse half-braiding. -/
 theorem halfBraidingEnd_dual_eq (V : C) :
     halfBraidingEnd w'
-        (η_ ((DrinfeldCenter.forget C).obj w) ((DrinfeldCenter.forget C).obj w') ≫
-          p ▷ (DrinfeldCenter.forget C).obj w' ≫ (λ_ _).hom)
-        ((ρ_ _).inv ≫ (DrinfeldCenter.forget C).obj w' ◁ i ≫
-          ε_ ((DrinfeldCenter.forget C).obj w) ((DrinfeldCenter.forget C).obj w')) V =
-      (ρ_ V).inv ≫ V ◁ i ≫ (DrinfeldCenter.halfBraiding w V).inv ≫ p ▷ V ≫ (λ_ V).hom := by
-  let T := (DrinfeldCenter.forget C).obj w
-  let T' := (DrinfeldCenter.forget C).obj w'
+        (η_ (w.1) (w'.1) ≫
+          p ▷ w'.1 ≫ (λ_ _).hom)
+        ((ρ_ _).inv ≫ w'.1 ◁ i ≫
+          ε_ (w.1) (w'.1)) V =
+      (ρ_ V).inv ≫ V ◁ i ≫ (w.2.β V).inv ≫ p ▷ V ≫ (λ_ V).hom := by
+  let T := w.1
+  let T' := w'.1
   have h := halfBraiding_dual_evaluation w' (w := w) V
-  have e : (DrinfeldCenter.halfBraiding w' V).hom ≫ V ◁ ((ρ_ T').inv ≫ T' ◁ i ≫ ε_ T T') ≫
+  have e : (w'.2.β V).hom ≫ V ◁ ((ρ_ T').inv ≫ T' ◁ i ≫ ε_ T T') ≫
       (ρ_ V).hom =
-      T' ◁ ((ρ_ V).inv ≫ V ◁ i ≫ (DrinfeldCenter.halfBraiding w V).inv) ≫
+      T' ◁ ((ρ_ V).inv ≫ V ◁ i ≫ (w.2.β V).inv) ≫
         (α_ _ _ _).inv ≫ ε_ T T' ▷ V ≫ (λ_ V).hom := by
     calc
-      _ = (ρ_ (T' ⊗ V)).inv ≫ ((DrinfeldCenter.halfBraiding w' V).hom ▷ 𝟙_ C ≫ (V ⊗ T') ◁ i) ≫
+      _ = (ρ_ (T' ⊗ V)).inv ≫ ((w'.2.β V).hom ▷ 𝟙_ C ≫ (V ⊗ T') ◁ i) ≫
             (α_ _ _ _).hom ≫ V ◁ ε_ T T' ≫ (ρ_ V).hom := by monoidal
-      _ = (ρ_ (T' ⊗ V)).inv ≫ (T' ⊗ V) ◁ i ≫ ((DrinfeldCenter.halfBraiding w' V).hom ▷ T ≫
+      _ = (ρ_ (T' ⊗ V)).inv ≫ (T' ⊗ V) ◁ i ≫ ((w'.2.β V).hom ▷ T ≫
             (α_ _ _ _).hom ≫ V ◁ ε_ T T') ≫ (ρ_ V).hom := by
         rw [← whisker_exchange]
         simp only [Category.assoc]
@@ -157,25 +159,25 @@ theorem halfBraidingEnd_dual_eq (V : C) :
         monoidal
   simp only [halfBraidingEnd]
   rw [e]
-  exact (bent_pairing_eq T T' ((ρ_ V).inv ≫ V ◁ i ≫ (DrinfeldCenter.halfBraiding w V).inv) p).trans
+  exact (bent_pairing_eq T T' ((ρ_ V).inv ≫ V ◁ i ≫ (w.2.β V).inv) p).trans
     (by simp only [Category.assoc])
 
 /-- **Duality.** The endomorphism of a dual of `w` at a dual of `U` is the mate of that of `w`
 at `U`. -/
 theorem halfBraidingEnd_dual (U U' : C) [ExactPairing U U'] :
     halfBraidingEnd w'
-        (η_ ((DrinfeldCenter.forget C).obj w) ((DrinfeldCenter.forget C).obj w') ≫
-          p ▷ (DrinfeldCenter.forget C).obj w' ≫ (λ_ _).hom)
-        ((ρ_ _).inv ≫ (DrinfeldCenter.forget C).obj w' ◁ i ≫
-          ε_ ((DrinfeldCenter.forget C).obj w) ((DrinfeldCenter.forget C).obj w')) U' =
+        (η_ (w.1) (w'.1) ≫
+          p ▷ w'.1 ≫ (λ_ _).hom)
+        ((ρ_ _).inv ≫ w'.1 ◁ i ≫
+          ε_ (w.1) (w'.1)) U' =
       rightMate U U' U U' (halfBraidingEnd w i p U) := by
   apply eq_rightMate_of_evaluation
   rw [halfBraidingEnd_dual_eq]
-  let T := (DrinfeldCenter.forget C).obj w
-  let γ := DrinfeldCenter.halfBraiding w
-  have hn := DrinfeldCenter.halfBraiding_naturality w (ε_ U U')
+  let T := w.1
+  let γ := w.2.β
+  have hn := w.2.naturality (ε_ U U')
   have hu : (γ (𝟙_ C)).hom = (ρ_ T).hom ≫ (λ_ T).inv := HalfBraiding.β_unit_hom _
-  rw [DrinfeldCenter.halfBraiding_tensor, hu] at hn
+  rw [HalfBraiding.monoidal, hu] at hn
   have key : U' ◁ (γ U).hom ≫ (α_ _ _ _).inv ≫ ε_ U U' ▷ T =
       (α_ _ _ _).inv ≫ (γ U').inv ▷ U ≫ (α_ _ _ _).hom ≫ T ◁ ε_ U U' ≫ (ρ_ T).hom ≫
         (λ_ T).inv := by
@@ -207,15 +209,15 @@ variable [Preadditive C] [MonoidalPreadditive C] {k : Type*} [Field k] [Linear k
 /-- If `f` has double braiding `s` with `w`, the endomorphism at `f ⊗ U` is `s` times that at
 `U`, whiskered by `f`. -/
 theorem halfBraidingEnd_tensor_of_monodromy (f U : C) (s : k)
-    (hs : (β_ ((DrinfeldCenter.ofBraided C).obj f) w).hom ≫
-        (β_ w ((DrinfeldCenter.ofBraided C).obj f)).hom = s • 𝟙 _) :
+    (hs : (β_ ((Center.ofBraided C).obj f) w).hom ≫
+        (β_ w ((Center.ofBraided C).obj f)).hom = s • 𝟙 _) :
     halfBraidingEnd w i p (f ⊗ U) = s • f ◁ halfBraidingEnd w i p U := by
-  let T := (DrinfeldCenter.forget C).obj w
-  let γ := DrinfeldCenter.halfBraiding w
+  let T := w.1
+  let γ := w.2.β
   have h : (β_ f T).hom ≫ (γ f).hom = s • 𝟙 (f ⊗ T) := by
-    have := congrArg (fun g => (DrinfeldCenter.forget C).map g) hs
-    simp only [Functor.map_comp, DrinfeldCenter.forget_map_braiding_hom,
-      DrinfeldCenter.forget_map_smul, CategoryTheory.Functor.map_id] at this
+    have := congrArg (fun g => (Center.forget C).map g) hs
+    simp only [Functor.map_comp, Center.forget_map_braiding_hom,
+      Center.forget_map_smul, CategoryTheory.Functor.map_id] at this
     exact this
   have hγ : (γ f).hom = s • (β_ f T).inv := by
     rw [← Iso.inv_hom_id_assoc (β_ f T) (γ f).hom, h, Linear.comp_smul, Category.comp_id]
@@ -229,7 +231,7 @@ theorem halfBraidingEnd_tensor_of_monodromy (f U : C) (s : k)
     _ = (λ_ (f ⊗ U)).inv ≫ (α_ _ _ _).inv ≫ (i ▷ f ≫ (γ f).hom) ▷ U ≫ (α_ _ _ _).hom ≫
           f ◁ ((γ U).hom ≫ U ◁ p ≫ (ρ_ U).hom) := by
       simp only [halfBraidingEnd]
-      rw [DrinfeldCenter.halfBraiding_tensor]
+      rw [HalfBraiding.monoidal]
       monoidal
     _ = _ := by
       rw [hif]
@@ -253,8 +255,8 @@ theorem existsUnique_eq_smul_id (b : SimpleClass C) (g : b.rep ⟶ b.rep) :
   exact ⟨z, hz, fun z' h => smul_left_injective ℂ (SimpleClass.id_out_ne_zero b) (h.symm.trans hz)⟩
 
 /-- The scalar of `halfBraidingEnd` at a class of simple objects. -/
-def halfBraidingScalar (w : DrinfeldCenter C) (i : 𝟙_ C ⟶ (DrinfeldCenter.forget C).obj w)
-    (p : (DrinfeldCenter.forget C).obj w ⟶ 𝟙_ C) (b : SimpleClass C) : ℂ :=
+def halfBraidingScalar (w : Center C) (i : 𝟙_ C ⟶ w.1)
+    (p : w.1 ⟶ 𝟙_ C) (b : SimpleClass C) : ℂ :=
   (existsUnique_eq_smul_id b (halfBraidingEnd w i p b.rep)).choose
 
 omit [MonoidalPreadditive C] [MonoidalLinear ℂ C] in
@@ -271,7 +273,7 @@ theorem halfBraidingScalar_eq {b : SimpleClass C} {z : ℂ}
 
 omit [MonoidalLinear ℂ C] in
 /-- The scalar is additive in `i`. -/
-theorem halfBraidingScalar_add_left (i' : 𝟙_ C ⟶ (DrinfeldCenter.forget C).obj w)
+theorem halfBraidingScalar_add_left (i' : 𝟙_ C ⟶ w.1)
     (b : SimpleClass C) :
     halfBraidingScalar w (i + i') p b =
       halfBraidingScalar w i p b + halfBraidingScalar w i' p b := by
@@ -281,7 +283,7 @@ theorem halfBraidingScalar_add_left (i' : 𝟙_ C ⟶ (DrinfeldCenter.forget C).
 
 omit [MonoidalLinear ℂ C] in
 /-- The scalar is additive in `p`. -/
-theorem halfBraidingScalar_add_right (p' : (DrinfeldCenter.forget C).obj w ⟶ 𝟙_ C)
+theorem halfBraidingScalar_add_right (p' : w.1 ⟶ 𝟙_ C)
     (b : SimpleClass C) :
     halfBraidingScalar w i (p + p') b =
       halfBraidingScalar w i p b + halfBraidingScalar w i p' b := by
@@ -298,17 +300,17 @@ theorem halfBraidingScalar_smul_right (z : ℂ) (b : SimpleClass C) :
 
 omit [MonoidalPreadditive C] [MonoidalLinear ℂ C] in
 /-- The scalar is natural in `w`. -/
-theorem halfBraidingScalar_map {v : DrinfeldCenter C} (t : w ⟶ v)
-    (q : (DrinfeldCenter.forget C).obj v ⟶ 𝟙_ C) (b : SimpleClass C) :
-    halfBraidingScalar v (i ≫ (DrinfeldCenter.forget C).map t) q b =
-      halfBraidingScalar w i ((DrinfeldCenter.forget C).map t ≫ q) b :=
+theorem halfBraidingScalar_map {v : Center C} (t : w ⟶ v)
+    (q : v.1 ⟶ 𝟙_ C) (b : SimpleClass C) :
+    halfBraidingScalar v (i ≫ t.f) q b =
+      halfBraidingScalar w i (t.f ≫ q) b :=
   halfBraidingScalar_eq _ _ (by rw [halfBraidingEnd_map, halfBraidingEnd_out])
 
 /-- **Parity.** When `f` has double braiding `s` with `w` and `b'` is the class of `f ⊗ b`, the
 scalar at `b'` is `s` times that at `b`. -/
 theorem halfBraidingScalar_fermion [BraidedCategory C] {f : C} {s : ℂ}
-    (hs : (β_ ((DrinfeldCenter.ofBraided C).obj f) w).hom ≫
-        (β_ w ((DrinfeldCenter.ofBraided C).obj f)).hom = s • 𝟙 _)
+    (hs : (β_ ((Center.ofBraided C).obj f) w).hom ≫
+        (β_ w ((Center.ofBraided C).obj f)).hom = s • 𝟙 _)
     {b b' : SimpleClass C} (e : f ⊗ b.rep ≅ b'.rep) :
     halfBraidingScalar w i p b' = s * halfBraidingScalar w i p b := by
   refine halfBraidingScalar_eq _ _ ?_
@@ -316,16 +318,17 @@ theorem halfBraidingScalar_fermion [BraidedCategory C] {f : C} {s : ℂ}
     halfBraidingEnd_tensor_of_monodromy i p f b.rep s hs, halfBraidingEnd_out]
   simp [smul_smul]
 
-attribute [local instance] forgetPairing in
 /-- **Duality.** With the mates of `i` and `p`, a dual of `w` has at the dual class the scalar
 of `w`. -/
-theorem halfBraidingScalar_dual (w' : DrinfeldCenter C) [ExactPairing w w'] (b : SimpleClass C) :
+theorem halfBraidingScalar_dual (w' : Center C) [ExactPairing w w'] (b : SimpleClass C) :
+    letI : ExactPairing w.1 w'.1 := CategoryTheory.Center.forgetPairing w w'
     halfBraidingScalar w'
-        (η_ ((DrinfeldCenter.forget C).obj w) ((DrinfeldCenter.forget C).obj w') ≫
-          p ▷ (DrinfeldCenter.forget C).obj w' ≫ (λ_ _).hom)
-        ((ρ_ _).inv ≫ (DrinfeldCenter.forget C).obj w' ◁ i ≫
-          ε_ ((DrinfeldCenter.forget C).obj w) ((DrinfeldCenter.forget C).obj w'))
+        (η_ (w.1) (w'.1) ≫
+          p ▷ w'.1 ≫ (λ_ _).hom)
+        ((ρ_ _).inv ≫ w'.1 ◁ i ≫
+          ε_ (w.1) (w'.1))
         (SimpleClass.dual ℂ b) = halfBraidingScalar w i p b := by
+  letI : ExactPairing w.1 w'.1 := CategoryTheory.Center.forgetPairing w w'
   obtain ⟨q⟩ := SimpleClass.exactPairing_dual ℂ b
   refine halfBraidingScalar_eq _ _ ?_
   rw [halfBraidingEnd_dual i p w' b.rep, halfBraidingEnd_out, rightMate_smul, rightMate_id]
@@ -334,20 +337,20 @@ theorem halfBraidingScalar_dual (w' : DrinfeldCenter C) [ExactPairing w w'] (b :
 the restrictions `i j` of the unit of the induction, represent the functions on the simple
 classes by the morphisms `w j ⟶ 𝟙`, and every morphism `𝟙 ⟶ v` comes from them. -/
 theorem exists_bijective_halfBraidingScalar :
-    ∃ (n : ℕ) (w : Fin n → DrinfeldCenter C)
-      (i : ∀ j, 𝟙_ C ⟶ (DrinfeldCenter.forget C).obj (w j)),
+    ∃ (n : ℕ) (w : Fin n → Center C)
+      (i : ∀ j, 𝟙_ C ⟶ (w j).1),
       (∀ j, Simple (w j)) ∧
-      Function.Bijective (fun (p : ∀ j, (DrinfeldCenter.forget C).obj (w j) ⟶ 𝟙_ C)
+      Function.Bijective (fun (p : ∀ j, (w j).1 ⟶ 𝟙_ C)
         (b : SimpleClass C) => ∑ j, halfBraidingScalar (w j) (i j) (p j) b) ∧
-      ∀ (v : DrinfeldCenter C) (i' : 𝟙_ C ⟶ (DrinfeldCenter.forget C).obj v),
-        ∃ t : ∀ j, w j ⟶ v, i' = ∑ j, i j ≫ (DrinfeldCenter.forget C).map (t j) := by
+      ∀ (v : Center C) (i' : 𝟙_ C ⟶ v.1),
+        ∃ t : ∀ j, w j ⟶ v, i' = ∑ j, i j ≫ (t j).f := by
   classical
-  have hZ : AdmitsFusion ℂ (DrinfeldCenter C) := DrinfeldCenter.isFusion_of_isFusion_of_charZero ℂ
+  have hZ : AdmitsFusion ℂ (Center C) := Center.isFusion_of_isFusion_of_charZero ℂ
   obtain ⟨R⟩ := AdmitsMultitensor.hasDuals (k := ℂ) (C := C)
   have hC : AdmitsFusion ℂ C := inferInstance
   have hfin : Finite (SimpleClass C) := SimpleClass.finite_of_admits ℂ C
   let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
-  let F := DrinfeldCenter.forget C
+  let F := Center.forget C
   let X' : SimpleClass C → C := fun a => (a.rep)ᘁ
   obtain ⟨ab, rfl⟩ := AdmitsLocallyFinite.abelian (k := ℂ) (C := C)
   have : HasFiniteBiproducts C := Abelian.hasFiniteBiproducts
@@ -370,7 +373,7 @@ theorem exists_bijective_halfBraidingScalar :
       F.obj (inductionCenter X' (𝟙_ C) h) := fun b => inj _ X' (𝟙_ C) b
   let Ψ : (∀ j, F.obj ((E.idx j).rep) ⟶ 𝟙_ C) → (F.obj (inductionCenter X' (𝟙_ C) h) ⟶ 𝟙_ C) :=
     fun p => ∑ j, F.map (E.π j) ≫ p j
-  have hJ : ∀ {Y : DrinfeldCenter C} (G : inductionCenter X' (𝟙_ C) h ⟶ Y)
+  have hJ : ∀ {Y : Center C} (G : inductionCenter X' (𝟙_ C) h ⟶ Y)
       (q : F.obj Y ⟶ 𝟙_ C) (b : SimpleClass C),
       J b ≫ F.map G ≫ q = halfBraidingScalar Y (u ≫ F.map G) q b • φ b := by
     intro Y G q b
@@ -417,6 +420,7 @@ theorem exists_bijective_halfBraidingScalar :
     exact smul_left_injective ℂ (hφ b) hb
   · obtain ⟨G, hG⟩ := exists_inductionCenter_hom X' (𝟙_ C) h i'
     refine ⟨fun j => E.ι j ≫ G, ?_⟩
+    change i' = ∑ j, (u ≫ F.map (E.π j)) ≫ F.map (E.ι j ≫ G)
     simp only [F, Functor.map_comp, Category.assoc, ← Preadditive.comp_sum]
     simp only [← Category.assoc, ← Functor.map_comp]
     rw [← Functor.map_sum, ← Preadditive.sum_comp, E.total, Category.id_comp]

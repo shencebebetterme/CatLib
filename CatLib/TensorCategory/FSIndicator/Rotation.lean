@@ -10,6 +10,7 @@ public import CatLib.TensorCategory.Pivotal.Spherical.Families
 public import CatLib.TensorCategory.Split.Semisimple
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib (tensorPowerObject tensorPowerShift tensorPowerSplit)
 /-! # The algebra of the rotations behind the generalized indicators -/
@@ -43,7 +44,7 @@ variable {X : C} (b : HalfBraiding X)
 omit [RightRigidCategory C] [PivotalStructure C] in
 /-- The half-braiding of the unit object is the unitors. -/
 lemma inv_unit : (b.β (𝟙_ C)).inv = (λ_ X).hom ≫ (ρ_ X).inv := by
-  rw [← cancel_epi (b.β (𝟙_ C)).hom, Iso.hom_inv_id, DrinfeldCenter.halfBraiding_unit b]
+  rw [← cancel_epi (b.β (𝟙_ C)).hom, Iso.hom_inv_id, HalfBraiding.β_unit_hom b]
   simp
 
 omit [RightRigidCategory C] [PivotalStructure C] in
@@ -193,7 +194,7 @@ lemma slideBack_unit {W : C} (f : X ⟶ W) :
   have hc : η_ (𝟙_ C) ((𝟙_ C)ᘁ : C) ≫
       pivotalEvaluation (𝟙_ C) = 𝟙 (𝟙_ C) :=
     catDim_unit
-  rw [slideBack, DrinfeldCenter.halfBraiding_unit, rightPartialTrace_eq]
+  rw [slideBack, HalfBraiding.β_unit_hom, rightPartialTrace_eq]
   calc
     _ = 𝟙 _ ⊗≫ X ◁ η_ (𝟙_ C) ((𝟙_ C)ᘁ : C) ⊗≫
         (f ▷ (𝟙_ C ⊗ ((𝟙_ C)ᘁ : C)) ≫ W ◁ pivotalEvaluation (𝟙_ C)) ⊗≫ 𝟙 _ := by monoidal
@@ -206,7 +207,7 @@ end FSRotation
 namespace FSRotation
 
 variable (k : Type w) [Field k] [Preadditive C] [Linear k C] [MonoidalPreadditive C]
-  [MonoidalLinear k C] (Y : DrinfeldCenter C)
+  [MonoidalLinear k C] (Y : Center C)
 
 /-- `l` forward steps slide the strand `V^⊗l` around `X`. -/
 theorem rotateForward_pow_apply (V : C) (n : ℕ) :
@@ -231,12 +232,12 @@ theorem rotateBackward_pow_apply (V : C) (n : ℕ) :
 
 /-- `l` forward steps are the block rotation by `V^⊗l`. -/
 theorem rotateForward_pow_eq_blockForward (V : C) (n l : ℕ) :
-    rotateForward k Y V n ^ l = DrinfeldCenter.blockForward k Y (shiftIso V n l).hom :=
+    rotateForward k Y V n ^ l = Center.blockForward k Y (shiftIso V n l).hom :=
   LinearMap.ext fun f => rotateForward_pow_apply k Y V n l f
 
 /-- `l` backward steps are the backward block rotation by `V^⊗l`. -/
 theorem rotateBackward_pow_eq_blockBackward (V : C) (n l : ℕ) :
-    rotateBackward k Y V n ^ l = DrinfeldCenter.blockBackward k Y (shiftIso V n l).inv :=
+    rotateBackward k Y V n ^ l = Center.blockBackward k Y (shiftIso V n l).inv :=
   LinearMap.ext fun f => rotateBackward_pow_apply k Y V n l f
 
 end FSRotation

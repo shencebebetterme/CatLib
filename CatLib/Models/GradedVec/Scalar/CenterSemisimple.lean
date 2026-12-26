@@ -13,6 +13,7 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 public import Mathlib.Tactic.FinCases
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-! # When is the Drinfeld centre of `Vec_G` semisimple? -/
 
@@ -147,13 +148,13 @@ theorem isIdempotentComplete [Finite G] : IsIdempotentComplete (VecG k ω) := by
 /-- For a finite group `G` whose order is not zero in the field `k`, the Drinfeld centre of
 `Vec_G^ω` is a fusion category, for every 3-cocycle `ω`. -/
 theorem isFusion_drinfeldCenter [Fintype G] (hG : (Fintype.card G : k) ≠ 0) :
-    AdmitsFusion k (DrinfeldCenter (VecG k ω)) := by
+    AdmitsFusion k (Center (VecG k ω)) := by
   have hIC : IsIdempotentComplete (VecG k ω) := isIdempotentComplete
   let X : G → VecG k ω := fun g => single k ω g
   let X' : G → VecG k ω := fun g => dual (single k ω g)
   let e1 : ∀ g, ExactPairing (X g) (X' g) := fun g => instExactPairing _
   let e2 : ∀ g, ExactPairing (X' g) (X g) := fun g => exactPairingLeft _
-  refine DrinfeldCenter.isFusion_of_dim_ne_zero (X := X) X' isSplitSemisimple_single
+  refine Center.isFusion_of_dim_ne_zero (X := X) X' isSplitSemisimple_single
     (fun g => id_single_ne_zero g) ⟨1, ⟨Iso.refl _⟩⟩ (fun g => (evScalar ω g : k))
     (fun g => (evLScalar ω g : k)) (fun g => leftTrace_single g) (fun g => rightTrace_single g)
     ?_ (fun A B => finite_hom A B) unit_end

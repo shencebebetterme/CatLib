@@ -9,6 +9,7 @@ public import CatLib.TensorCategory.ComponentFusion
 public import CatLib.TensorCategory.Center.Fusion
 
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 /-! # Restriction of the Drinfeld centre to a diagonal component -/
 
 open CategoryTheory MonoidalCategory
@@ -21,7 +22,7 @@ namespace CatLib.TensorCategory
 
 namespace ComponentCenter
 
-open DrinfeldCenter
+open Center
 
 variable {M : Type u} [Category.{v} M] [MonoidalCategory M] {U : M} (R : Retract U (𝟙_ M))
 
@@ -105,16 +106,16 @@ theorem incl_tensor_right {X X' : M} (Y : M) (f : X ⟶ X') :
   rw [← id_tensorHom, ← id_tensorHom Y f, tensorHom_comp_tensorHom, tensorHom_comp_tensorHom,
     incl_naturality, Category.id_comp, Category.comp_id]
 
-variable (X : DrinfeldCenter M)
+variable (X : Center M)
 
 /-- On a central object the idempotent acts in the same way from the left and from the
 right. -/
 theorem act_central :
-    act R ((forget M).obj X) = (λ_ ((forget M).obj X)).inv ≫
-      (R.r ≫ R.i) ▷ (forget M).obj X ≫ (λ_ ((forget M).obj X)).hom := by
-  have h := halfBraiding_naturality X (R.r ≫ R.i)
-  have h1 : (halfBraiding X (𝟙_ M)).hom =
-      (ρ_ ((forget M).obj X)).hom ≫ (λ_ ((forget M).obj X)).inv :=
+    act R X.1 = (λ_ X.1).inv ≫
+      (R.r ≫ R.i) ▷ X.1 ≫ (λ_ X.1).hom := by
+  have h := X.2.naturality (R.r ≫ R.i)
+  have h1 : (X.2.β (𝟙_ M)).hom =
+      (ρ_ X.1).hom ≫ (λ_ X.1).inv :=
     HalfBraiding.β_unit_hom (Sigma.snd (show Center M from X))
   rw [h1] at h
   have key : ∀ (Z : M) (p : 𝟙_ M ⟶ 𝟙_ M),
@@ -140,7 +141,7 @@ theorem act_whiskerRight_eq_id (Z : M) {Y : M}
 component. -/
 theorem whiskerLeft_act_eq_id {Y : M}
     (hY : componentSubcategory (R.r ≫ R.i) (R.r ≫ R.i) Y) :
-    Y ◁ act R ((forget M).obj X) = 𝟙 _ := by
+    Y ◁ act R X.1 = 𝟙 _ := by
   rw [act_central, whiskerLeft_leftUnitor_conj, ((componentSubcategory_iff_unitor Y).1 hY).2,
     id_whiskerRight]
 
@@ -148,34 +149,34 @@ variable (R)
 
 /-- A central object times `U` lies in the diagonal component. -/
 theorem mem_component :
-    componentSubcategory (R.r ≫ R.i) (R.r ≫ R.i) ((forget M).obj X ⊗ U) := by
+    componentSubcategory (R.r ≫ R.i) (R.r ≫ R.i) (X.1 ⊗ U) := by
   rw [componentSubcategory_iff_unitor]
   constructor
-  · have h : (λ_ ((forget M).obj X ⊗ U)).inv ≫ (R.r ≫ R.i) ▷ ((forget M).obj X ⊗ U) ≫
-        (λ_ ((forget M).obj X ⊗ U)).hom = act R ((forget M).obj X) ▷ U := by
+  · have h : (λ_ (X.1 ⊗ U)).inv ≫ (R.r ≫ R.i) ▷ (X.1 ⊗ U) ≫
+        (λ_ (X.1 ⊗ U)).hom = act R X.1 ▷ U := by
       rw [act_central]
       simp only [comp_whiskerRight]
       monoidal
     rw [h, act_whiskerRight_eq_id _ (componentSubcategory_retract R)]
-  · have h := whiskerLeft_leftUnitor_conj (R.r ≫ R.i) ((forget M).obj X) U
+  · have h := whiskerLeft_leftUnitor_conj (R.r ≫ R.i) X.1 U
     have h' := componentSubcategory_iff_unitor U |>.1 (componentSubcategory_retract R)
-    have h2 : (ρ_ ((forget M).obj X ⊗ U)).inv ≫ ((forget M).obj X ⊗ U) ◁ (R.r ≫ R.i) ≫
-        (ρ_ ((forget M).obj X ⊗ U)).hom =
-        (forget M).obj X ◁ ((ρ_ U).inv ≫ U ◁ (R.r ≫ R.i) ≫ (ρ_ U).hom) := by
+    have h2 : (ρ_ (X.1 ⊗ U)).inv ≫ (X.1 ⊗ U) ◁ (R.r ≫ R.i) ≫
+        (ρ_ (X.1 ⊗ U)).hom =
+        X.1 ◁ ((ρ_ U).inv ≫ U ◁ (R.r ≫ R.i) ≫ (ρ_ U).hom) := by
       simp only [MonoidalCategory.whiskerLeft_comp]
       monoidal
     rw [h2, h'.2, MonoidalCategory.whiskerLeft_id]
 
 /-- The restriction of a central object to the component. -/
 abbrev obj : (componentSubcategory (R.r ≫ R.i) (R.r ≫ R.i)).FullSubcategory :=
-  ⟨(forget M).obj X ⊗ U, mem_component R X⟩
+  ⟨X.1 ⊗ U, mem_component R X⟩
 
 /-- The restricted half-braiding at an object of the component. -/
 @[simps]
 def βIso (Y : (componentSubcategory (R.r ≫ R.i) (R.r ≫ R.i)).FullSubcategory) :
-    ((forget M).obj X ⊗ U) ⊗ Y.obj ≅ Y.obj ⊗ ((forget M).obj X ⊗ U) where
-  hom := incl R _ ▷ Y.obj ≫ (halfBraiding X Y.obj).hom ≫ Y.obj ◁ proj R _
-  inv := Y.obj ◁ incl R _ ≫ (halfBraiding X Y.obj).inv ≫ proj R _ ▷ Y.obj
+    (X.1 ⊗ U) ⊗ Y.obj ≅ Y.obj ⊗ (X.1 ⊗ U) where
+  hom := incl R _ ▷ Y.obj ≫ (X.2.β Y.obj).hom ≫ Y.obj ◁ proj R _
+  inv := Y.obj ◁ incl R _ ≫ (X.2.β Y.obj).inv ≫ proj R _ ▷ Y.obj
   hom_inv_id := by
     simp only [Category.assoc]
     rw [← MonoidalCategory.whiskerLeft_comp_assoc, proj_incl, whiskerLeft_act_eq_id X Y.property,
@@ -191,39 +192,39 @@ def halfBraidingComponent : HalfBraiding (obj R X) where
   β Y := ObjectProperty.isoMk _ (βIso R X Y)
   monoidal Y Y' := by
     apply ObjectProperty.hom_ext
-    change incl R ((forget M).obj X) ▷ (Y.obj ⊗ Y'.obj) ≫ (halfBraiding X (Y.obj ⊗ Y'.obj)).hom ≫
-        (Y.obj ⊗ Y'.obj) ◁ proj R ((forget M).obj X) =
-      (α_ _ _ _).inv ≫ (incl R _ ▷ Y.obj ≫ (halfBraiding X Y.obj).hom ≫ Y.obj ◁ proj R _) ▷ Y'.obj ≫
+    change incl R X.1 ▷ (Y.obj ⊗ Y'.obj) ≫ (X.2.β (Y.obj ⊗ Y'.obj)).hom ≫
+        (Y.obj ⊗ Y'.obj) ◁ proj R X.1 =
+      (α_ _ _ _).inv ≫ (incl R _ ▷ Y.obj ≫ (X.2.β Y.obj).hom ≫ Y.obj ◁ proj R _) ▷ Y'.obj ≫
         (α_ _ _ _).hom ≫
-          Y.obj ◁ (incl R _ ▷ Y'.obj ≫ (halfBraiding X Y'.obj).hom ≫ Y'.obj ◁ proj R _) ≫
+          Y.obj ◁ (incl R _ ▷ Y'.obj ≫ (X.2.β Y'.obj).hom ≫ Y'.obj ◁ proj R _) ≫
             (α_ _ _ _).inv
     simp only [comp_whiskerRight, MonoidalCategory.whiskerLeft_comp, Category.assoc]
     rw [associator_naturality_middle_assoc, ← MonoidalCategory.whiskerLeft_comp_assoc,
       ← comp_whiskerRight, proj_incl, act_whiskerRight_eq_id _ Y'.property,
-      MonoidalCategory.whiskerLeft_id, Category.id_comp, halfBraiding_tensor]
+      MonoidalCategory.whiskerLeft_id, Category.id_comp, HalfBraiding.monoidal]
     simp only [Category.assoc, tensor_whiskerLeft, whiskerRight_tensor, Iso.hom_inv_id_assoc,
       Iso.inv_hom_id_assoc]
   naturality {Y Y'} f := by
     apply ObjectProperty.hom_ext
-    change ((forget M).obj X ⊗ U) ◁ f.hom ≫
-        (incl R _ ▷ Y'.obj ≫ (halfBraiding X Y'.obj).hom ≫ Y'.obj ◁ proj R _) =
-      (incl R _ ▷ Y.obj ≫ (halfBraiding X Y.obj).hom ≫ Y.obj ◁ proj R _) ≫
-        f.hom ▷ ((forget M).obj X ⊗ U)
-    rw [whisker_exchange_assoc, halfBraiding_naturality_assoc, Category.assoc, Category.assoc,
+    change (X.1 ⊗ U) ◁ f.hom ≫
+        (incl R _ ▷ Y'.obj ≫ (X.2.β Y'.obj).hom ≫ Y'.obj ◁ proj R _) =
+      (incl R _ ▷ Y.obj ≫ (X.2.β Y.obj).hom ≫ Y.obj ◁ proj R _) ≫
+        f.hom ▷ (X.1 ⊗ U)
+    rw [whisker_exchange_assoc, HalfBraiding.naturality_assoc, Category.assoc, Category.assoc,
       whisker_exchange]
 
 /-- The underlying functor of the restriction to the component. -/
 @[simps]
-def restrict : DrinfeldCenter M ⥤ (componentSubcategory (R.r ≫ R.i) (R.r ≫ R.i)).FullSubcategory
+def restrict : Center M ⥤ (componentSubcategory (R.r ≫ R.i) (R.r ≫ R.i)).FullSubcategory
     where
   obj X := obj R X
-  map f := ObjectProperty.homMk ((forget M).map f ▷ U)
-  map_id X := ObjectProperty.hom_ext _ (by simp)
+  map f := ObjectProperty.homMk (f.f ▷ U)
+  map_id X := ObjectProperty.hom_ext _ (by simp [MonoidalCategory.id_whiskerRight])
   map_comp f g := ObjectProperty.hom_ext _ (by simp)
 
 /-- The unit comparison of the restriction. -/
 @[simps]
-def εIsoM : U ≅ (forget M).obj (𝟙_ (DrinfeldCenter M)) ⊗ U where
+def εIsoM : U ≅ (𝟙_ (Center M)).1 ⊗ U where
   hom := R.i ≫ proj R (𝟙_ M)
   inv := incl R (𝟙_ M) ≫ R.r
   hom_inv_id := by
@@ -235,21 +236,21 @@ def εIsoM : U ≅ (forget M).obj (𝟙_ (DrinfeldCenter M)) ⊗ U where
 
 /-- The tensor comparison of the restriction. -/
 @[simps]
-def μIsoM (Y : DrinfeldCenter M) :
-    ((forget M).obj X ⊗ U) ⊗ ((forget M).obj Y ⊗ U) ≅ (forget M).obj (X ⊗ Y) ⊗ U where
-  hom := (incl R _ ⊗ₘ incl R _) ≫ proj R ((forget M).obj X ⊗ (forget M).obj Y)
-  inv := incl R ((forget M).obj X ⊗ (forget M).obj Y) ≫ (proj R _ ⊗ₘ proj R _)
+def μIsoM (Y : Center M) :
+    (X.1 ⊗ U) ⊗ (Y.1 ⊗ U) ≅ (X ⊗ Y).1 ⊗ U where
+  hom := (incl R _ ⊗ₘ incl R _) ≫ proj R (X.1 ⊗ Y.1)
+  inv := incl R (X.1 ⊗ Y.1) ≫ (proj R _ ⊗ₘ proj R _)
   hom_inv_id := by
-    change ((incl R _ ⊗ₘ incl R _) ≫ proj R ((forget M).obj X ⊗ (forget M).obj Y)) ≫
-      incl R ((forget M).obj X ⊗ (forget M).obj Y) ≫ (proj R _ ⊗ₘ proj R _) = 𝟙 _
+    change ((incl R _ ⊗ₘ incl R _) ≫ proj R (X.1 ⊗ Y.1)) ≫
+      incl R (X.1 ⊗ Y.1) ≫ (proj R _ ⊗ₘ proj R _) = 𝟙 _
     rw [Category.assoc, proj_incl_assoc, act_tensor, tensorHom_def' (incl R _) (incl R _), Category.assoc,
       ← whisker_exchange_assoc, ← MonoidalCategory.whiskerLeft_comp_assoc, incl_act,
       ← tensorHom_def'_assoc, tensorHom_comp_tensorHom, incl_proj, incl_proj,
       MonoidalCategory.id_tensorHom_id]
   inv_hom_id := by
-    change (incl R ((forget M).obj X ⊗ (forget M).obj Y) ≫ (proj R _ ⊗ₘ proj R _)) ≫
-      (incl R _ ⊗ₘ incl R _) ≫ proj R ((forget M).obj X ⊗ (forget M).obj Y) =
-        𝟙 (((forget M).obj X ⊗ (forget M).obj Y) ⊗ U)
+    change (incl R (X.1 ⊗ Y.1) ≫ (proj R _ ⊗ₘ proj R _)) ≫
+      (incl R _ ⊗ₘ incl R _) ≫ proj R (X.1 ⊗ Y.1) =
+        𝟙 ((X.1 ⊗ Y.1) ⊗ U)
     rw [Category.assoc, tensorHom_comp_tensorHom_assoc, proj_incl, proj_incl, tensorHom_def,
       act_whiskerRight, ← act_central, ← act_tensor, Category.assoc, act_proj, act_proj, incl_proj]
 
@@ -259,82 +260,82 @@ instance restrictMonoidal : (restrict R).Monoidal :=
     { εIso := ObjectProperty.isoMk _ (εIsoM R)
       μIso := fun X Y => ObjectProperty.isoMk _ (μIsoM R X Y)
       μIso_hom_natural_left := fun {X X'} f Y => ObjectProperty.hom_ext _ (by
-        change ((forget M).map f ▷ U) ▷ ((forget M).obj Y ⊗ U) ≫
-            (incl R _ ⊗ₘ incl R _) ≫ proj R ((forget M).obj X' ⊗ (forget M).obj Y) =
-          ((incl R _ ⊗ₘ incl R _) ≫ proj R ((forget M).obj X ⊗ (forget M).obj Y)) ≫
-            ((forget M).map f ▷ (forget M).obj Y) ▷ U
+        change (f.f ▷ U) ▷ (Y.1 ⊗ U) ≫
+            (incl R _ ⊗ₘ incl R _) ≫ proj R (X'.1 ⊗ Y.1) =
+          ((incl R _ ⊗ₘ incl R _) ≫ proj R (X.1 ⊗ Y.1)) ≫
+            (f.f ▷ Y.1) ▷ U
         rw [Category.assoc, ← proj_naturality, incl_tensor_left_assoc])
       μIso_hom_natural_right := fun {X X'} Y f => ObjectProperty.hom_ext _ (by
-        change ((forget M).obj Y ⊗ U) ◁ ((forget M).map f ▷ U) ≫
-            (incl R _ ⊗ₘ incl R _) ≫ proj R ((forget M).obj Y ⊗ (forget M).obj X') =
-          ((incl R _ ⊗ₘ incl R _) ≫ proj R ((forget M).obj Y ⊗ (forget M).obj X)) ≫
-            ((forget M).obj Y ◁ (forget M).map f) ▷ U
+        change (Y.1 ⊗ U) ◁ (f.f ▷ U) ≫
+            (incl R _ ⊗ₘ incl R _) ≫ proj R (Y.1 ⊗ X'.1) =
+          ((incl R _ ⊗ₘ incl R _) ≫ proj R (Y.1 ⊗ X.1)) ≫
+            (Y.1 ◁ f.f) ▷ U
         rw [Category.assoc, ← proj_naturality, incl_tensor_right_assoc])
       associativity := fun X Y Z => ObjectProperty.hom_ext _ (by
-        change ((incl R _ ⊗ₘ incl R _) ≫ proj R ((forget M).obj X ⊗ (forget M).obj Y)) ▷
-              ((forget M).obj Z ⊗ U) ≫
+        change ((incl R _ ⊗ₘ incl R _) ≫ proj R (X.1 ⊗ Y.1)) ▷
+              (Z.1 ⊗ U) ≫
             ((incl R _ ⊗ₘ incl R _) ≫
-              proj R (((forget M).obj X ⊗ (forget M).obj Y) ⊗ (forget M).obj Z)) ≫
-              (α_ ((forget M).obj X) ((forget M).obj Y) ((forget M).obj Z)).hom ▷ U =
-          (α_ _ _ _).hom ≫ ((forget M).obj X ⊗ U) ◁
-              ((incl R _ ⊗ₘ incl R _) ≫ proj R ((forget M).obj Y ⊗ (forget M).obj Z)) ≫
+              proj R ((X.1 ⊗ Y.1) ⊗ Z.1)) ≫
+              (α_ X.1 Y.1 Z.1).hom ▷ U =
+          (α_ _ _ _).hom ≫ (X.1 ⊗ U) ◁
+              ((incl R _ ⊗ₘ incl R _) ≫ proj R (Y.1 ⊗ Z.1)) ≫
             (incl R _ ⊗ₘ incl R _) ≫
-              proj R ((forget M).obj X ⊗ ((forget M).obj Y ⊗ (forget M).obj Z))
+              proj R (X.1 ⊗ (Y.1 ⊗ Z.1))
         simp only [Category.assoc, ← proj_naturality]
         rw [← tensorHom_id, ← id_tensorHom, tensorHom_comp_tensorHom_assoc,
           tensorHom_comp_tensorHom_assoc, Category.assoc, Category.assoc, proj_incl, proj_incl,
           Category.id_comp, Category.id_comp]
-        have e1 : (incl R ((forget M).obj X) ⊗ₘ incl R ((forget M).obj Y)) ≫
-            act R ((forget M).obj X ⊗ (forget M).obj Y) =
-              incl R ((forget M).obj X) ⊗ₘ incl R ((forget M).obj Y) := by
+        have e1 : (incl R X.1 ⊗ₘ incl R Y.1) ≫
+            act R (X.1 ⊗ Y.1) =
+              incl R X.1 ⊗ₘ incl R Y.1 := by
           rw [act_tensor, ← id_tensorHom, tensorHom_comp_tensorHom, Category.comp_id, incl_act]
-        have e2 : (incl R ((forget M).obj Y) ⊗ₘ incl R ((forget M).obj Z)) ≫
-            act R ((forget M).obj Y ⊗ (forget M).obj Z) =
-              incl R ((forget M).obj Y) ⊗ₘ incl R ((forget M).obj Z) := by
+        have e2 : (incl R Y.1 ⊗ₘ incl R Z.1) ≫
+            act R (Y.1 ⊗ Z.1) =
+              incl R Y.1 ⊗ₘ incl R Z.1 := by
           rw [act_tensor, ← id_tensorHom, tensorHom_comp_tensorHom, Category.comp_id, incl_act]
         rw [e1, e2, ← associator_naturality_assoc])
       left_unitality := fun X => ObjectProperty.hom_ext _ (by
-        change R.i ▷ ((forget M).obj X ⊗ U) ≫ (λ_ _).hom =
-          (R.i ≫ proj R (𝟙_ M)) ▷ ((forget M).obj X ⊗ U) ≫
-            ((incl R _ ⊗ₘ incl R _) ≫ proj R (𝟙_ M ⊗ (forget M).obj X)) ≫
-              (λ_ ((forget M).obj X)).hom ▷ U
+        change R.i ▷ (X.1 ⊗ U) ≫ (λ_ _).hom =
+          (R.i ≫ proj R (𝟙_ M)) ▷ (X.1 ⊗ U) ≫
+            ((incl R _ ⊗ₘ incl R _) ≫ proj R (𝟙_ M ⊗ X.1)) ≫
+              (λ_ X.1).hom ▷ U
         rw [Category.assoc, ← proj_naturality, tensorHom_def, Category.assoc,
           ← comp_whiskerRight_assoc, Category.assoc, proj_incl]
         rw [i_act, leftUnitor_naturality_assoc, incl_proj, Category.comp_id])
       right_unitality := fun X => ObjectProperty.hom_ext _ (by
-        change ((forget M).obj X ⊗ U) ◁ R.i ≫ (ρ_ _).hom =
-          ((forget M).obj X ⊗ U) ◁ (R.i ≫ proj R (𝟙_ M)) ≫
-            ((incl R _ ⊗ₘ incl R _) ≫ proj R ((forget M).obj X ⊗ 𝟙_ M)) ≫
-              (ρ_ ((forget M).obj X)).hom ▷ U
+        change (X.1 ⊗ U) ◁ R.i ≫ (ρ_ _).hom =
+          (X.1 ⊗ U) ◁ (R.i ≫ proj R (𝟙_ M)) ≫
+            ((incl R _ ⊗ₘ incl R _) ≫ proj R (X.1 ⊗ 𝟙_ M)) ≫
+              (ρ_ X.1).hom ▷ U
         rw [Category.assoc, ← proj_naturality, tensorHom_def', Category.assoc,
           ← MonoidalCategory.whiskerLeft_comp_assoc, Category.assoc, proj_incl]
         rw [i_act, rightUnitor_naturality_assoc, incl_proj, Category.comp_id]) }
 
 /-- The half-braidings commute with the restricted morphisms. -/
-theorem restrict_comm {X Y : DrinfeldCenter M} (f : X ⟶ Y)
+theorem restrict_comm {X Y : Center M} (f : X ⟶ Y)
     (W : (componentSubcategory (R.r ≫ R.i) (R.r ≫ R.i)).FullSubcategory) :
     (restrict R).map f ▷ W ≫ ((halfBraidingComponent R Y).β W).hom =
       ((halfBraidingComponent R X).β W).hom ≫ W ◁ (restrict R).map f := by
   apply ObjectProperty.hom_ext
-  change ((forget M).map f ▷ U) ▷ W.obj ≫
-      (incl R _ ▷ W.obj ≫ (halfBraiding Y W.obj).hom ≫ W.obj ◁ proj R _) =
-    (incl R _ ▷ W.obj ≫ (halfBraiding X W.obj).hom ≫ W.obj ◁ proj R _) ≫
-      W.obj ◁ ((forget M).map f ▷ U)
+  change (f.f ▷ U) ▷ W.obj ≫
+      (incl R _ ▷ W.obj ≫ (Y.2.β W.obj).hom ≫ W.obj ◁ proj R _) =
+    (incl R _ ▷ W.obj ≫ (X.2.β W.obj).hom ≫ W.obj ◁ proj R _) ≫
+      W.obj ◁ (f.f ▷ U)
   simp only [Category.assoc]
   rw [← comp_whiskerRight_assoc, incl_naturality, comp_whiskerRight_assoc,
-    halfBraiding_comm_assoc, ← MonoidalCategory.whiskerLeft_comp, proj_naturality,
+    Center.Hom.comm_assoc, ← MonoidalCategory.whiskerLeft_comp, proj_naturality,
     MonoidalCategory.whiskerLeft_comp]
 
 /-- The half-braidings are compatible with the unit comparison. -/
 theorem restrict_ε
     (W : (componentSubcategory (R.r ≫ R.i) (R.r ≫ R.i)).FullSubcategory) :
     Functor.LaxMonoidal.ε (restrict R) ▷ W ≫
-        ((halfBraidingComponent R (𝟙_ (DrinfeldCenter M))).β W).hom =
+        ((halfBraidingComponent R (𝟙_ (Center M))).β W).hom =
       ((𝟙_ (Center (componentSubcategory (R.r ≫ R.i) (R.r ≫ R.i)).FullSubcategory)).2.β W).hom ≫
         W ◁ Functor.LaxMonoidal.ε (restrict R) := by
   apply ObjectProperty.hom_ext
   change (R.i ≫ proj R (𝟙_ M)) ▷ W.obj ≫ (incl R (𝟙_ M) ▷ W.obj ≫
-      (halfBraiding (𝟙_ (DrinfeldCenter M)) W.obj).hom ≫ W.obj ◁ proj R (𝟙_ M)) =
+      ((𝟙_ (Center M)).2.β W.obj).hom ≫ W.obj ◁ proj R (𝟙_ M)) =
     ((R.i ▷ W.obj ≫ (λ_ W.obj).hom) ≫ (ρ_ W.obj).inv ≫ W.obj ◁ R.r) ≫
       W.obj ◁ (R.i ≫ proj R (𝟙_ M))
   simp only [Category.assoc]
@@ -345,7 +346,7 @@ theorem restrict_ε
   exact congrArg (R.i ▷ W.obj ≫ ·) (Category.assoc (λ_ W.obj).hom (ρ_ W.obj).inv _)
 
 /-- The half-braidings are compatible with the tensor comparisons. -/
-theorem restrict_μ (X Y : DrinfeldCenter M)
+theorem restrict_μ (X Y : Center M)
     (W : (componentSubcategory (R.r ≫ R.i) (R.r ≫ R.i)).FullSubcategory) :
     Functor.LaxMonoidal.μ (restrict R) X Y ▷ W ≫
         ((halfBraidingComponent R (X ⊗ Y)).β W).hom =
@@ -356,34 +357,34 @@ theorem restrict_μ (X Y : DrinfeldCenter M)
               (α_ W ((restrict R).obj X) ((restrict R).obj Y)).hom) ≫
         W ◁ Functor.LaxMonoidal.μ (restrict R) X Y := by
   apply ObjectProperty.hom_ext
-  change ((incl R _ ⊗ₘ incl R _) ≫ proj R ((forget M).obj X ⊗ (forget M).obj Y)) ▷ W.obj ≫
-      (incl R ((forget M).obj X ⊗ (forget M).obj Y) ▷ W.obj ≫
-        ((α_ _ _ _).hom ≫ (forget M).obj X ◁ (halfBraiding Y W.obj).hom ≫ (α_ _ _ _).inv ≫
-          (halfBraiding X W.obj).hom ▷ (forget M).obj Y ≫ (α_ _ _ _).hom) ≫
-        W.obj ◁ proj R ((forget M).obj X ⊗ (forget M).obj Y)) =
+  change ((incl R _ ⊗ₘ incl R _) ≫ proj R (X.1 ⊗ Y.1)) ▷ W.obj ≫
+      (incl R (X.1 ⊗ Y.1) ▷ W.obj ≫
+        ((α_ _ _ _).hom ≫ X.1 ◁ (Y.2.β W.obj).hom ≫ (α_ _ _ _).inv ≫
+          (X.2.β W.obj).hom ▷ Y.1 ≫ (α_ _ _ _).hom) ≫
+        W.obj ◁ proj R (X.1 ⊗ Y.1)) =
     ((α_ _ _ _).hom ≫
-      ((forget M).obj X ⊗ U) ◁
-          (incl R _ ▷ W.obj ≫ (halfBraiding Y W.obj).hom ≫ W.obj ◁ proj R _) ≫
+      (X.1 ⊗ U) ◁
+          (incl R _ ▷ W.obj ≫ (Y.2.β W.obj).hom ≫ W.obj ◁ proj R _) ≫
         (α_ _ _ _).inv ≫
-          (incl R _ ▷ W.obj ≫ (halfBraiding X W.obj).hom ≫ W.obj ◁ proj R _) ▷
-              ((forget M).obj Y ⊗ U) ≫
+          (incl R _ ▷ W.obj ≫ (X.2.β W.obj).hom ≫ W.obj ◁ proj R _) ▷
+              (Y.1 ⊗ U) ≫
             (α_ _ _ _).hom) ≫
-      W.obj ◁ ((incl R _ ⊗ₘ incl R _) ≫ proj R ((forget M).obj X ⊗ (forget M).obj Y))
+      W.obj ◁ ((incl R _ ⊗ₘ incl R _) ≫ proj R (X.1 ⊗ Y.1))
   simp only [Category.assoc]
   rw [← comp_whiskerRight_assoc, Category.assoc, proj_incl, act_tensor, ← id_tensorHom,
     tensorHom_comp_tensorHom, Category.comp_id, incl_act]
   simp only [comp_whiskerRight, MonoidalCategory.whiskerLeft_comp, Category.assoc]
-  rw [tensorHom_def (incl R ((forget M).obj X)) (incl R ((forget M).obj Y)),
+  rw [tensorHom_def (incl R X.1) (incl R Y.1),
     MonoidalCategory.whiskerLeft_comp_assoc,
-    ← associator_naturality_middle_assoc W.obj (incl R ((forget M).obj X)),
-    ← comp_whiskerRight_assoc (W.obj ◁ proj R ((forget M).obj X)),
+    ← associator_naturality_middle_assoc W.obj (incl R X.1),
+    ← comp_whiskerRight_assoc (W.obj ◁ proj R X.1),
     ← MonoidalCategory.whiskerLeft_comp, proj_incl, whiskerLeft_act_eq_id X W.property,
     id_whiskerRight, Category.id_comp]
   rw [← associator_naturality_right_assoc, ← whisker_exchange_assoc,
-    ← whisker_exchange_assoc (incl R ((forget M).obj X) ▷ W.obj),
+    ← whisker_exchange_assoc (incl R X.1 ▷ W.obj),
     ← associator_inv_naturality_right_assoc,
-    ← MonoidalCategory.whiskerLeft_comp_assoc ((forget M).obj X ⊗ U)
-      (W.obj ◁ proj R ((forget M).obj Y)),
+    ← MonoidalCategory.whiskerLeft_comp_assoc (X.1 ⊗ U)
+      (W.obj ◁ proj R Y.1),
     ← MonoidalCategory.whiskerLeft_comp, proj_incl, whiskerLeft_act_eq_id Y W.property,
     MonoidalCategory.whiskerLeft_id, Category.id_comp]
   rw [← associator_inv_naturality_left_assoc, whisker_exchange_assoc, whisker_exchange_assoc,
@@ -391,18 +392,18 @@ theorem restrict_μ (X Y : DrinfeldCenter M)
     associator_naturality_middle_assoc]
 
 /-- The restriction takes the braiding of the centre to the restricted half-braidings. -/
-theorem restrict_braided (X Y : DrinfeldCenter M) :
+theorem restrict_braided (X Y : Center M) :
     Functor.LaxMonoidal.μ (restrict R) X Y ≫ (restrict R).map (β_ X Y).hom =
       ((halfBraidingComponent R X).β ((restrict R).obj Y)).hom ≫
         Functor.LaxMonoidal.μ (restrict R) Y X := by
   apply ObjectProperty.hom_ext
-  change ((incl R _ ⊗ₘ incl R _) ≫ proj R ((forget M).obj X ⊗ (forget M).obj Y)) ≫
-      (halfBraiding X ((forget M).obj Y)).hom ▷ U =
-    (incl R _ ▷ ((forget M).obj Y ⊗ U) ≫ (halfBraiding X ((forget M).obj Y ⊗ U)).hom ≫
-        ((forget M).obj Y ⊗ U) ◁ proj R _) ≫
-      (incl R _ ⊗ₘ incl R _) ≫ proj R ((forget M).obj Y ⊗ (forget M).obj X)
+  change ((incl R _ ⊗ₘ incl R _) ≫ proj R (X.1 ⊗ Y.1)) ≫
+      (X.2.β Y.1).hom ▷ U =
+    (incl R _ ▷ (Y.1 ⊗ U) ≫ (X.2.β (Y.1 ⊗ U)).hom ≫
+        (Y.1 ⊗ U) ◁ proj R _) ≫
+      (incl R _ ⊗ₘ incl R _) ≫ proj R (Y.1 ⊗ X.1)
   simp only [Category.assoc]
-  rw [← proj_naturality, tensorHom_def, Category.assoc, halfBraiding_naturality_assoc,
+  rw [← proj_naturality, tensorHom_def, Category.assoc, HalfBraiding.naturality_assoc,
     ← id_tensorHom, tensorHom_comp_tensorHom_assoc, Category.id_comp, proj_incl, tensorHom_def,
     Category.assoc, ← act_tensor, act_proj]
 
@@ -412,8 +413,8 @@ end ComponentCenter
 of the unit object. -/
 def componentCenter {M : Type u} [Category.{v} M] [MonoidalCategory M] {U : M}
     (R : Retract U (𝟙_ M)) :
-    DrinfeldCenter M ⥤
-      DrinfeldCenter (componentSubcategory (R.r ≫ R.i) (R.r ≫ R.i)).FullSubcategory :=
+    Center M ⥤
+      Center (componentSubcategory (R.r ≫ R.i) (R.r ≫ R.i)).FullSubcategory :=
   Center.liftFunctor (ComponentCenter.restrict R)
     (fun X => ComponentCenter.halfBraidingComponent R X) (ComponentCenter.restrict_comm R)
 
@@ -429,9 +430,9 @@ instance componentCenterBraided {M : Type u} [Category.{v} M] [MonoidalCategory 
 instance componentCenter_additive {M : Type u} [Category.{v} M] [MonoidalCategory M]
     [Preadditive M] [MonoidalPreadditive M] {U : M} (R : Retract U (𝟙_ M)) :
     (componentCenter R).Additive where
-  map_add {X Y f g} := DrinfeldCenter.hom_ext (ObjectProperty.hom_ext _ (by
-    change (DrinfeldCenter.forget M).map (f + g) ▷ U =
-      (DrinfeldCenter.forget M).map f ▷ U + (DrinfeldCenter.forget M).map g ▷ U
+  map_add {X Y f g} := (Center.forget _).map_injective (ObjectProperty.hom_ext _ (by
+    change (Center.forget M).map (f + g) ▷ U =
+      (Center.forget M).map f ▷ U + (Center.forget M).map g ▷ U
     rw [Functor.map_add, MonoidalPreadditive.add_whiskerRight]))
 
 /-- The restriction to a component is linear. -/
@@ -439,9 +440,9 @@ instance componentCenter_linear {M : Type u} [Category.{v} M] [MonoidalCategory 
     [Preadditive M] [MonoidalPreadditive M] (k : Type w) [Semiring k] [Linear k M]
     [MonoidalLinear k M] {U : M} (R : Retract U (𝟙_ M)) :
     (componentCenter R).Linear k where
-  map_smul {X Y} f c := DrinfeldCenter.hom_ext (ObjectProperty.hom_ext _ (by
-    change (DrinfeldCenter.forget M).map (c • f) ▷ U =
-      c • ((DrinfeldCenter.forget M).map f ▷ U)
+  map_smul {X Y} f c := (Center.forget _).map_injective (ObjectProperty.hom_ext _ (by
+    change (Center.forget M).map (c • f) ▷ U =
+      c • ((Center.forget M).map f ▷ U)
     rw [Functor.map_smul, MonoidalLinear.smul_whiskerRight]))
 
 end CatLib.TensorCategory

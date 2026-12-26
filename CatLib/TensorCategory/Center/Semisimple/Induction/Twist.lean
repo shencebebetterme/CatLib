@@ -8,12 +8,14 @@ public import CatLib.TensorCategory.MuegerCentre
 public import CatLib.TensorCategory.Center.Semisimple.Induction.Trace
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-! # Braidings and twists of induced objects -/
 
 open CategoryTheory MonoidalCategory ExactPairing Limits Module
 
-namespace CatLib.FusionCategory.DrinfeldCenter
+namespace CatLib.FusionCategory.Center
+open CategoryTheory.Center
 
 attribute [local instance 10000] RightRigidCategory.rightDual
 
@@ -36,8 +38,8 @@ omit [PivotalStructure C] in
 whose embeddings are morphisms of the centre. -/
 theorem exists_total_of_muegerCentre {ψ : ∀ i, s i ≅ (((s i)ᘁ)ᘁ : C)}
     (hI : ∀ X : C, ∃ Y i p, IsInduced h e ψ δ X Y i p)
-    (W : DrinfeldCenter C) (hW : muegerCentre (DrinfeldCenter C) W) :
-    (∀ v : 𝟙_ C ⟶ W.1, ∃ f : 𝟙_ (DrinfeldCenter C) ⟶ W, f.f = v) ∧
+    (W : Center C) (hW : muegerCentre (Center C) W) :
+    (∀ v : 𝟙_ C ⟶ W.1, ∃ f : 𝟙_ (Center C) ⟶ W, f.f = v) ∧
       ∃ (n : ℕ) (a : Fin n → (W.1 ⟶ 𝟙_ C)) (v : Fin n → (𝟙_ C ⟶ W.1)),
         ∑ j, a j ≫ v j = 𝟙 W.1 := by
   have key : ∀ X : C, (W.2.β X).hom ≫ unitSwap h e X W.1 = 𝟙 _ := fun X => by
@@ -61,7 +63,7 @@ theorem exists_total_of_muegerCentre {ψ : ∀ i, s i ≅ (((s i)ᘁ)ᘁ : C)}
     rw [this]
     simp
   · have := key (𝟙_ C)
-    rw [halfBraiding_unit] at this
+    rw [HalfBraiding.β_unit_hom] at this
     simp only [unitSwap, crossUnit, Preadditive.comp_sum] at this
     rw [← cancel_epi (ρ_ W.1).hom, ← cancel_mono (ρ_ W.1).inv]
     simp only [Preadditive.comp_sum, Preadditive.sum_comp, Category.comp_id, Iso.hom_inv_id]
@@ -71,6 +73,6 @@ theorem exists_total_of_muegerCentre {ψ : ∀ i, s i ≅ (((s i)ᘁ)ᘁ : C)}
 
 variable [HasScalarEnd k (𝟙_ C)]
 
-variable {X : C} {Y : DrinfeldCenter C} {i : X ⟶ Y.1} {p : Y.1 ⟶ X}
+variable {X : C} {Y : Center C} {i : X ⟶ Y.1} {p : Y.1 ⟶ X}
 
-end CatLib.FusionCategory.DrinfeldCenter
+end CatLib.FusionCategory.Center

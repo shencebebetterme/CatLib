@@ -46,7 +46,7 @@ theorem unit_r :
 
 theorem right : r M X (𝟙_ C) ≫ (ρ_ X).hom ▷ M = (ρ_ (X ⊗ M)).hom := by
   have h : ((σ).β (𝟙_ C)).hom = (ρ_ M).hom ≫ (λ_ M).inv :=
-    FusionCenter.halfBraiding_unit ⟨M, σ⟩
+    HalfBraiding.β_unit_hom σ
   rw [r,h]
   monoidal
 

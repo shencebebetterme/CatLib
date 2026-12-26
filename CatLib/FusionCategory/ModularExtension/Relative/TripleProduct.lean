@@ -7,6 +7,7 @@ public import CatLib.FusionCategory.ModularExtension.Relative.CanonicalAlgebra
 public import CatLib.FusionCategory.ModularExtension.Relative.Triple
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # Local modules from a central triple
@@ -42,7 +43,7 @@ instance [MonoidalCategory M] [BraidedCategory M] [MonoidalCategory D] [BraidedC
 
 theorem isCentralEmbedding_ofRevRev [Preadditive M] [Linear ℂ M] {F : Type u₅} [Category.{v} F]
     [Preadditive F] [Linear ℂ F] [MonoidalCategory F] [MonoidalPreadditive F] [MonoidalLinear ℂ F]
-    {x : M ⥤ DrinfeldCenter F} (h : IsCentralEmbedding x) : IsCentralEmbedding (ofRevRev x) :=
+    {x : M ⥤ Center F} (h : IsCentralEmbedding x) : IsCentralEmbedding (ofRevRev x) :=
   ⟨h.additive, h.linear, h.full, h.faithful⟩
 
 end RevBraided
@@ -68,8 +69,8 @@ variable {E : Type u₀} [Category.{v₀} E] [Preadditive E] [Linear ℂ E] [Mon
   [AdmitsFusion ℂ P] [HasCoequalizers P] [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
   [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
   {η : E ⥤ C} [η.Braided] {ι : C ⥤ M} [ι.Braided] [ι.Additive] [ι.Linear ℂ] {κ : E ⥤ N}
-  [κ.Braided] {j : C ⥤ Z} [j.Braided] {a : M ⥤ DrinfeldCenter F} [a.Braided]
-  {b : N ⥤ DrinfeldCenter F} [b.Braided] {z : RevBraided Z ⥤ DrinfeldCenter F} [z.Braided]
+  [κ.Braided] {j : C ⥤ Z} [j.Braided] {a : M ⥤ Center F} [a.Braided]
+  {b : N ⥤ Center F} [b.Braided] {z : RevBraided Z ⥤ Center F} [z.Braided]
 
 /-- **The third extension of a central triple** is the category of local modules over the gluing
 algebra. -/
@@ -86,7 +87,7 @@ theorem isEquivalentExtension_glue [MonoidalPreadditive E] [MonoidalLinear ℂ E
     IsEquivalentExtension (freeFunctor (ι ⋙ fstFunctor T) hd) j := by
   have : Fact (IsProdBraided (revRev T)) := hb
   let _ : (RevBraided.toRev (RevBraided.toRev ι)).Braided := inferInstanceAs ι.Braided
-  have hσ := (MonoidallyIso.assoc η ι (a ⋙ DrinfeldCenter.forget F)).trans h.monoidallyIso_right
+  have hσ := (MonoidallyIso.assoc η ι (a ⋙ Center.forget F)).trans h.monoidallyIso_right
   refine canonicalAlgebra.isEquivalentExtension_fst (M₁ := RevBraided M)
     (RevBraided.toRev (η ⋙ ι)) κ (revRev T) (RevBraided.hasTrivialMugerCenter_iff.2 hM) hN hA i
     (RevBraided.ofRevRev a) (RevBraided.isCentralEmbedding_ofRevRev h.isCentralEmbedding_left)
@@ -119,7 +120,7 @@ theorem isEquivalentExtension_canonicalAlgebra [MonoidalPreadditive C] [Monoidal
     (RevBraided.isCentralEmbedding_ofRevRev h.isCentralEmbedding_right)
     (fun X Y => (h.centralize_left_rev Y X).symm) (fun X Y => (h.centralize_right_rev Y X).symm)
     h.centralize_left_right h.monoidallyIso_rev.symm ?_ ?_ (η ⋙ ι) hι hd (RevBraided.toRev κ)
-    ((MonoidallyIso.assoc η ι (a ⋙ DrinfeldCenter.forget F)).trans h.monoidallyIso_right)
+    ((MonoidallyIso.assoc η ι (a ⋙ Center.forget F)).trans h.monoidallyIso_right)
   · rw [h.FPdimCat_eq, dM, dZ]
     exact le_of_eq (by ring)
   · change _ ≤ FPdimCat ℂ N * _

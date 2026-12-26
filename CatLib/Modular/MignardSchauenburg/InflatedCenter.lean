@@ -33,7 +33,7 @@ namespace CatLib.TensorCategory
 
 namespace VecG
 
-open DrinfeldCenter ToricCenter
+open Center ToricCenter
 
 variable {k : Type u} [CommRing k] {G : Type v} [Group G] {n : ℕ} [NeZero n]
 
@@ -300,8 +300,8 @@ noncomputable def inflatedHalfBraiding : HalfBraiding (inflatedUnderlying π ζ 
     · rw [mat_eq_zero f hd, zero_mul, mul_zero]
 
 /-- The central object of a degree map and a representation moving degrees by conjugation. -/
-noncomputable def inflatedObj : DrinfeldCenter (VecG k (inflatedCocycle π ζ hζ)) :=
-  DrinfeldCenter.mk (inflatedUnderlying π ζ hζ deg) (inflatedHalfBraiding π ζ hζ deg N hN)
+noncomputable def inflatedObj : Center (VecG k (inflatedCocycle π ζ hζ)) :=
+  Sigma.mk (inflatedUnderlying π ζ hζ deg) (inflatedHalfBraiding π ζ hζ deg N hN)
 
 /-- The matrices at lines of an inflated central object. -/
 theorem centerLineMat_inflatedObj (g : G) (i j : ι) :

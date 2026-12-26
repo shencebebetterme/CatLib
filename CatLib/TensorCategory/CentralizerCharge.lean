@@ -36,6 +36,7 @@ public import Mathlib.RingTheory.Noetherian.Basic
 public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 /-! # The central charge of the centralizer of a modular subcategory of a Drinfeld centre -/
 
 
@@ -59,23 +60,24 @@ section HalfBraiding
 
 variable {F : Type u} [Category.{v} F] [MonoidalCategory F]
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 /-- Two objects `Y` and `W` of a Drinfeld centre centralize each other if and only if the
 half-braiding of `Y` at the underlying object of `W` is the inverse of the half-braiding of `W`
 at the underlying object of `Y`. -/
-theorem centralize_iff_halfBraiding (Y W : DrinfeldCenter F) :
+theorem centralize_iff_halfBraiding (Y W : Center F) :
     Centralize Y W ↔
-      (halfBraiding Y ((forget F).obj W)).hom = (halfBraiding W ((forget F).obj Y)).inv := by
-  have key : (forget F).map ((β_ Y W).hom ≫ (β_ W Y).hom) =
-      (halfBraiding Y ((forget F).obj W)).hom ≫ (halfBraiding W ((forget F).obj Y)).hom := rfl
+      (Y.2.β ((Center.forget F).obj W)).hom = (W.2.β ((Center.forget F).obj Y)).inv := by
+  have key : (Center.forget F).map ((β_ Y W).hom ≫ (β_ W Y).hom) =
+      (Y.2.β ((Center.forget F).obj W)).hom ≫ (W.2.β ((Center.forget F).obj Y)).hom := rfl
   unfold Centralize
   constructor
   · intro h
     rw [h] at key
     exact (Iso.comp_hom_eq_id _).mp key.symm
   · intro h
-    apply hom_ext
+    apply (Center.forget _).map_injective
     rw [key]
     exact (Iso.comp_hom_eq_id _).mpr h
 
@@ -83,18 +85,18 @@ theorem centralize_iff_halfBraiding (Y W : DrinfeldCenter F) :
 centre if and only if, for every object `X` of the source, the half-braiding of `Y` at the
 underlying object of `α X` is the inverse of the half-braiding of `α X` at the underlying
 object of `Y`. -/
-theorem centralizer_essImage_iff {A : Type u₁} [Category.{v₁} A] (α : A ⥤ DrinfeldCenter F)
-    (Y : DrinfeldCenter F) :
+theorem centralizer_essImage_iff {A : Type u₁} [Category.{v₁} A] (α : A ⥤ Center F)
+    (Y : Center F) :
     centralizer α.essImage Y ↔ ∀ X : A,
-      (halfBraiding Y ((forget F).obj (α.obj X))).hom =
-        (halfBraiding (α.obj X) ((forget F).obj Y)).inv := by
+      (Y.2.β ((Center.forget F).obj (α.obj X))).hom =
+        ((α.obj X).2.β ((Center.forget F).obj Y)).inv := by
   constructor
   · intro h X
     exact (centralize_iff_halfBraiding Y (α.obj X)).mp (h _ (α.obj_mem_essImage X))
   · intro h W hW
     exact Centralize.of_iso_right hW.getIso ((centralize_iff_halfBraiding Y _).mpr (h _))
 
-end DrinfeldCenter
+end Center
 
 end HalfBraiding
 

@@ -12,6 +12,7 @@ public import CatLib.Modular.MignardSchauenburg.MonomialBraiding
 public import CatLib.Models.GradedVec.Scalar.CenterSemisimple
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # Sectors of the centre of a twisted pointed category
@@ -36,7 +37,7 @@ namespace CatLib.TensorCategory
 
 namespace MignardSchauenburg
 
-open groupCohomology DrinfeldCenter VecG
+open groupCohomology Center VecG
 
 variable {p : ℕ} {G : Type} [Group G]
 
@@ -69,7 +70,7 @@ instance instDecidableEqι {π : G →* Multiplicative (ZMod p)} (S : Sector π)
 variable [NeZero p] {π : G →* Multiplicative (ZMod p)} (S T : Sector π) (u : ℕ)
 
 /-- The central object of a sector datum. -/
-def obj : DrinfeldCenter (VecG ℂ (inflCocycle π u)) :=
+def obj : Center (VecG ℂ (inflCocycle π u)) :=
   inflatedObj π (inflRoot p u) (inflRoot_pow_sq p u) S.deg S.N S.N_deg
 
 /-- The root of unity of the half-braiding in the sector `k` at `g`. -/
@@ -122,7 +123,7 @@ theorem isIntertwiner_centerMat {u : ℕ} (f : S.obj u ⟶ T.obj u) :
 /-- A morphism between objects of sector data vanishes when every intertwiner does. -/
 theorem hom_eq_zero (h : ∀ A, IsIntertwiner S T A → A = 0) {u : ℕ} (f : S.obj u ⟶ T.obj u) :
     f = 0 :=
-  DrinfeldCenter.hom_ext (VecG.hom_ext fun i j => by
+  (Center.forget _).map_injective (VecG.hom_ext fun i j => by
     rw [forget_map_zero, mat_zero]
     exact congrFun (congrFun (h _ (isIntertwiner_centerMat f)) i) j)
 
@@ -130,10 +131,10 @@ theorem hom_eq_zero (h : ∀ A, IsIntertwiner S T A → A = 0) {u : ℕ} (f : S.
 theorem id_ne_zero [Nonempty S.ι] (u : ℕ) : 𝟙 (S.obj u) ≠ 0 := by
   intro h
   obtain ⟨i⟩ := ‹Nonempty S.ι›
-  have h' := congrArg (fun f : S.obj u ⟶ S.obj u => mat ((DrinfeldCenter.forget _).map f) i i) h
+  have h' := congrArg (fun f : S.obj u ⟶ S.obj u => mat ((Center.forget _).map f) i i) h
   simp only [forget_map_zero, CategoryTheory.Functor.map_id] at h'
   refine one_ne_zero (α := ℂ) ?_
-  calc (1 : ℂ) = _ := (mat_id_apply_self ((DrinfeldCenter.forget _).obj (S.obj u)) i).symm
+  calc (1 : ℂ) = _ := (mat_id_apply_self ((Center.forget _).obj (S.obj u)) i).symm
     _ = _ := h'
     _ = 0 := rfl
 
@@ -146,13 +147,13 @@ theorem isEmpty_iso [Nonempty S.ι] (h : ∀ A, IsIntertwiner S T A → A = 0) (
 theorem simple_obj_of_forall_scalar [Finite G] [Nonempty S.ι]
     (h : ∀ A, IsIntertwiner S S A → ∃ c : ℂ, A = c • 1) (u : ℕ) : Simple (S.obj u) := by
   have : Fintype G := Fintype.ofFinite G
-  have hF : AdmitsFusion ℂ (DrinfeldCenter (VecG ℂ (inflCocycle π u))) :=
+  have hF : AdmitsFusion ℂ (Center (VecG ℂ (inflCocycle π u))) :=
     isFusion_drinfeldCenter (Nat.cast_ne_zero.2 Fintype.card_ne_zero)
-  have := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := (DrinfeldCenter (VecG ℂ (inflCocycle π u))))
+  have := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := (Center (VecG ℂ (inflCocycle π u))))
   refine simple_of_finrank_end_eq_one ℂ (S.obj u) ?_
   refine finrank_eq_one (𝟙 _) (id_ne_zero u) fun f => ?_
   obtain ⟨c, hc⟩ := h _ (isIntertwiner_centerMat f)
-  refine ⟨c, DrinfeldCenter.hom_ext (VecG.hom_ext fun i j => ?_)⟩
+  refine ⟨c, (Center.forget _).map_injective (VecG.hom_ext fun i j => ?_)⟩
   rw [forget_map_smul, CategoryTheory.Functor.map_id, mat_smul, mat_id]
   exact (congrFun (congrFun hc i) j).symm
 

@@ -8,6 +8,7 @@ public import Mathlib.CategoryTheory.Monoidal.CoherenceLemmas
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 /-!
 # Monoidal functors to the Drinfeld centre
 
@@ -16,7 +17,7 @@ monoidal, with structure morphisms that commute with the half-braidings.
 
 ## Main definitions and results
 
-* `CatLib.TensorCategory.DrinfeldCenter.coreMonoidalOfForget`: the monoidal structure.
+* `CatLib.TensorCategory.Center.coreMonoidalOfForget`: the monoidal structure.
 * `CategoryTheory.NatTrans.isMonoidal_of_tensor`: an isomorphism of monoidal functors that respects
   tensor products respects units.
 -/
@@ -28,33 +29,32 @@ universe v u v₁ u₁
 variable {A : Type u₁} [Category.{v₁} A] [MonoidalCategory A] {C : Type u} [Category.{v} C]
   [MonoidalCategory C]
 
-namespace CatLib.TensorCategory.DrinfeldCenter
+namespace CatLib.TensorCategory.Center
+open CategoryTheory.Center
 
 /-- An isomorphism of central objects from one of the underlying objects that commutes with the
 half-braidings. -/
-noncomputable def isoMk {X Y : DrinfeldCenter C} (e : (forget C).obj X ≅ (forget C).obj Y)
-    (comm : ∀ U : C, e.hom ▷ U ≫ (halfBraiding Y U).hom = (halfBraiding X U).hom ≫ U ◁ e.hom) :
+noncomputable def isoOfUnderlying {X Y : Center C} (e : (Center.forget C).obj X ≅ (Center.forget C).obj Y)
+    (comm : ∀ U : C, e.hom ▷ U ≫ (Y.2.β U).hom = (X.2.β U).hom ≫ U ◁ e.hom) :
     X ≅ Y :=
-  haveI : IsIso ((forget C).map (homMk e.hom comm)) := inferInstanceAs (IsIso e.hom)
-  haveI := isIso_of_reflects_iso (homMk e.hom comm) (forget C)
-  asIso (homMk e.hom comm)
+  @Center.isoMk C _ _ X Y ⟨e.hom, comm⟩ (inferInstanceAs (IsIso e.hom))
 
 /-- A functor to the Drinfeld centre is monoidal when its composite with the forgetful functor is,
 with structure morphisms that commute with the half-braidings. -/
-noncomputable def coreMonoidalOfForget (F : A ⥤ DrinfeldCenter C) [(F ⋙ forget C).Monoidal]
-    (hε : ∀ U : C, ε (F ⋙ forget C) ▷ U ≫ (halfBraiding (F.obj (𝟙_ A)) U).hom =
-      (halfBraiding (𝟙_ (DrinfeldCenter C)) U).hom ≫ U ◁ ε (F ⋙ forget C))
-    (hμ : ∀ (a b : A) (U : C), μ (F ⋙ forget C) a b ▷ U ≫ (halfBraiding (F.obj (a ⊗ b)) U).hom =
-      (halfBraiding (F.obj a ⊗ F.obj b) U).hom ≫ U ◁ μ (F ⋙ forget C) a b) : F.CoreMonoidal where
-  εIso := isoMk (X := 𝟙_ (DrinfeldCenter C)) (Functor.Monoidal.εIso (F ⋙ forget C)) hε
-  μIso a b := isoMk (X := F.obj a ⊗ F.obj b) (Functor.Monoidal.μIso (F ⋙ forget C) a b) (hμ a b)
-  μIso_hom_natural_left f b := hom_ext (μ_natural_left (F ⋙ forget C) f b)
-  μIso_hom_natural_right a f := hom_ext (μ_natural_right (F ⋙ forget C) a f)
-  associativity a b c := hom_ext (associativity (F ⋙ forget C) a b c)
-  left_unitality a := hom_ext (left_unitality (F ⋙ forget C) a)
-  right_unitality a := hom_ext (right_unitality (F ⋙ forget C) a)
+noncomputable def coreMonoidalOfForget (F : A ⥤ Center C) [(F ⋙ Center.forget C).Monoidal]
+    (hε : ∀ U : C, ε (F ⋙ Center.forget C) ▷ U ≫ ((F.obj (𝟙_ A)).2.β U).hom =
+      ((𝟙_ (Center C)).2.β U).hom ≫ U ◁ ε (F ⋙ Center.forget C))
+    (hμ : ∀ (a b : A) (U : C), μ (F ⋙ Center.forget C) a b ▷ U ≫ ((F.obj (a ⊗ b)).2.β U).hom =
+      ((F.obj a ⊗ F.obj b).2.β U).hom ≫ U ◁ μ (F ⋙ Center.forget C) a b) : F.CoreMonoidal where
+  εIso := isoOfUnderlying (X := 𝟙_ (Center C)) (Functor.Monoidal.εIso (F ⋙ Center.forget C)) hε
+  μIso a b := isoOfUnderlying (X := F.obj a ⊗ F.obj b) (Functor.Monoidal.μIso (F ⋙ Center.forget C) a b) (hμ a b)
+  μIso_hom_natural_left f b := (Center.forget _).map_injective (μ_natural_left (F ⋙ Center.forget C) f b)
+  μIso_hom_natural_right a f := (Center.forget _).map_injective (μ_natural_right (F ⋙ Center.forget C) a f)
+  associativity a b c := (Center.forget _).map_injective (associativity (F ⋙ Center.forget C) a b c)
+  left_unitality a := (Center.forget _).map_injective (left_unitality (F ⋙ Center.forget C) a)
+  right_unitality a := (Center.forget _).map_injective (right_unitality (F ⋙ Center.forget C) a)
 
-end CatLib.TensorCategory.DrinfeldCenter
+end CatLib.TensorCategory.Center
 
 /-- The unit of a monoidal functor is compatible with the unitor of the unit. -/
 theorem CategoryTheory.Functor.Monoidal.ε_tensor_ε_comp_μ (F : A ⥤ C) [F.Monoidal] :

@@ -39,7 +39,7 @@ theorem centralUnit_transparent (s : TensorIdentityAut D) (Y : Center D)
   apply Center.ext
   change ((𝟙_ D) ◁ s.app Y.1 ≫ (λ_ Y.1).hom ≫ (ρ_ Y.1).inv) ≫
     (Y.2.β (𝟙_ D)).hom = 𝟙 _
-  rw [h, whiskerLeft_id, Category.id_comp, halfBraiding_unit]
+  rw [h, whiskerLeft_id, Category.id_comp, HalfBraiding.β_unit_hom]
   simp
 
 section Tensor

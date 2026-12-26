@@ -44,16 +44,16 @@ include S₀ R₀ in
 theorem centralLeft_faithful (h : S₀ ≫ R₀ = 𝟙 _) : (D.centralLeft x).Faithful where
   map_injective {b b' θ θ'} hθ := by
     have hθ' : (D.actLeft x).map θ = (D.actLeft x).map θ' :=
-      congrArg (DrinfeldCenter.forget _).map hθ
+      congrArg (Center.forget _).map hθ
     rw [← descend_map D h (x := x) θ, hθ', descend_map D h]
 
 include η₀ θ₀ S₀ R₀ in
 /-- The left action is full when moreover `x ⊗ y` is a condensate of the unit. -/
 theorem centralLeft_full (hq : η₀ ≫ θ₀ = 𝟙 _) (h : S₀ ≫ R₀ = 𝟙 _) : (D.centralLeft x).Full where
   map_surjective {b b'} φ := by
-    let η : (D.actLeft x).obj b ⟶ (D.actLeft x).obj b' := (DrinfeldCenter.forget _).map φ
-    have hη : IsCentral D η := DrinfeldCenter.halfBraiding_comm φ
-    exact ⟨descend D S₀ R₀ η, DrinfeldCenter.hom_ext (map_descend D η₀ θ₀ hq h hη)⟩
+    let η : (D.actLeft x).obj b ⟶ (D.actLeft x).obj b' := (Center.forget _).map φ
+    have hη : IsCentral D η := Center.Hom.comm φ
+    exact ⟨descend D S₀ R₀ η, (Center.forget _).map_injective (map_descend D η₀ θ₀ hq h hη)⟩
 
 section Transport
 
@@ -191,11 +191,11 @@ private theorem exists_iso_actLeft [IsIdempotentComplete (D.EndUnit j)] (hq : η
       (SquareComm.of_legsComm (legsComm_swapLeft D proj c)))⟩
 
 /-- The half-braiding of an object of the centre. -/
-private def halfBraid (Z : DrinfeldCenter (x ⟶ x)) :
-    HalfBraid (B := D.hom i j) (x := x) ((DrinfeldCenter.forget _).obj Z) where
-  iso := DrinfeldCenter.halfBraiding Z
-  natural η := DrinfeldCenter.halfBraiding_naturality Z η
-  comp f f' := Iso.ext (DrinfeldCenter.halfBraiding_tensor Z f f').symm
+private def halfBraid (Z : Center (x ⟶ x)) :
+    HalfBraid (B := D.hom i j) (x := x) ((Center.forget _).obj Z) where
+  iso := Z.2.β
+  natural η := Z.2.naturality η
+  comp f f' := Iso.ext (Z.2.monoidal f f').symm
 
 include η₀ θ₀ S₀ R₀ in
 /-- **The centralizer of the right action is the left action.** -/
@@ -220,11 +220,11 @@ theorem essImage_centralLeft [IsIdempotentComplete (D.EndUnit j)] (hq : η₀ �
     exact ((D.centralize_centralLeft_centralRight x b a).of_iso_left e).of_iso_right e'
   · intro hZ
     obtain ⟨b, φ, hφ⟩ := key _ (halfBraid D Z) fun a => by
-      have hc := congrArg (DrinfeldCenter.forget _).map (hZ _ ⟨a, ⟨Iso.refl _⟩⟩)
+      have hc := congrArg (Center.forget _).map (hZ _ ⟨a, ⟨Iso.refl _⟩⟩)
       exact Iso.ext ((Iso.comp_hom_eq_id _).1 hc)
-    let ψ : Z ⟶ (D.centralLeft x).obj b := DrinfeldCenter.homMk φ.hom hφ
-    have : IsIso ((DrinfeldCenter.forget _).map ψ) := φ.isIso_hom
-    have := isIso_of_reflects_iso ψ (DrinfeldCenter.forget _)
+    let ψ : Z ⟶ (D.centralLeft x).obj b := Center.Hom.mk φ.hom hφ
+    have : IsIso ((Center.forget _).map ψ) := φ.isIso_hom
+    have := isIso_of_reflects_iso ψ (Center.forget _)
     exact ⟨b, ⟨(asIso ψ).symm⟩⟩
 
 include η₀ θ₀ S₀ R₀ in

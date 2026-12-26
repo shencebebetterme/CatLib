@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.ModularExtension.ChargedTruncation.Nonvanish
 public import CatLib.FusionCategory.ModularExtension.ChargedTruncation.SelfDual
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-! # Minimal non-degenerate extensions: proofs -/
 
@@ -48,15 +49,15 @@ theorem exists_minimal_nondegenerate_extension_of_isSlightlyDegenerate_proved {C
         globalDim ℂ M = 2 * globalDim ℂ C := by
   have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := C)
   have := AdmitsMultitensor.monoidalLinear (k := ℂ) (C := C)
-  have : AdmitsFusion ℂ (DrinfeldCenter C) := DrinfeldCenter.isFusion_of_isFusion_of_charZero ℂ
-  obtain ⟨r⟩ := AdmitsMultitensor.hasDuals (k := ℂ) (C := DrinfeldCenter C)
-  have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := DrinfeldCenter C)
-  have := AdmitsMultitensor.monoidalLinear (k := ℂ) (C := DrinfeldCenter C)
-  let F := DrinfeldCenter.ofBraided C
-  have : F.Full := DrinfeldCenter.full_ofBraided
-  have : F.Faithful := DrinfeldCenter.faithful_ofBraided
-  have : F.Additive := DrinfeldCenter.additive_ofBraided
-  have : F.Linear ℂ := DrinfeldCenter.linear_ofBraided ℂ
+  have : AdmitsFusion ℂ (Center C) := Center.isFusion_of_isFusion_of_charZero ℂ
+  obtain ⟨r⟩ := AdmitsMultitensor.hasDuals (k := ℂ) (C := Center C)
+  have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := Center C)
+  have := AdmitsMultitensor.monoidalLinear (k := ℂ) (C := Center C)
+  let F := Center.ofBraided C
+  have : F.Full := Center.full_ofBraided
+  have : F.Faithful := Center.faithful_ofBraided
+  have : F.Additive := Center.additive_ofBraided
+  have : F.Linear ℂ := Center.linear_ofBraided ℂ
   obtain ⟨f, w, hf, hfs, hβ, hff, hcl, hws, hm, hd⟩ := CatLib.TwoCategory.exists_selfDual_charged hC
   obtain ⟨T, hT, hD⟩ := CatLib.TwoCategory.exists_isCharged_drinfeldCenter hf hβ hff hcl hm hd
   obtain ⟨τ, k, hτ, hk, hcoh⟩ := hT.exists_isCoherent hT.exists_p₁₂_p₂₃_p₁₂_ne_zero

@@ -6,13 +6,14 @@ module
 public import CatLib.TensorCategory.RankBound
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # The Frobenius–Perron dimension of the Drinfeld centre
 
 The Frobenius–Perron dimension of the Drinfeld centre of a fusion category `C` over an
 algebraically closed field is the square of that of `C`
-(`CatLib.TensorCategory.DrinfeldCenter.FPdimCat_eq_sq`), whenever the centre is a fusion category.
+(`CatLib.TensorCategory.Center.FPdimCat_eq_sq`), whenever the centre is a fusion category.
 
 The forgetful functor from the centre is an exact monoidal functor, so it preserves the
 Frobenius–Perron dimensions of objects; the dimension of a class `z` of simple objects of the
@@ -38,23 +39,23 @@ omit [CharZero k] in
 /-- The Frobenius–Perron dimension of the Drinfeld centre of a fusion category over an
 algebraically closed field is the square of that of the category, whenever the centre is a
 fusion category (as it is in characteristic zero). -/
-theorem DrinfeldCenter.FPdimCat_eq_sq [AdmitsFusion k (DrinfeldCenter C)] :
-    FPdimCat k (DrinfeldCenter C) = FPdimCat k C ^ 2 := by
+theorem Center.FPdimCat_eq_sq [AdmitsFusion k (Center C)] :
+    FPdimCat k (Center C) = FPdimCat k C ^ 2 := by
   classical
   have hfinC : Finite (SimpleClass C) := SimpleClass.finite_of_admits k _
   let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
-  have hfinZ : Finite (SimpleClass (DrinfeldCenter C)) :=
+  have hfinZ : Finite (SimpleClass (Center C)) :=
     SimpleClass.finite_of_admits k _
-  let _ : Fintype (SimpleClass (DrinfeldCenter C)) := Fintype.ofFinite _
+  let _ : Fintype (SimpleClass (Center C)) := Fintype.ofFinite _
   -- the forgetful functor preserves the Frobenius–Perron dimension
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (DrinfeldCenter C))
-  have hG : ∀ z : SimpleClass (DrinfeldCenter C),
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (Center C))
+  have hG : ∀ z : SimpleClass (Center C),
       FPdim z.rep =
         ∑ x : SimpleClass C, (CenterInduction.forgetMult k z x : ℝ) * FPdim x.rep := by
     intro z
     let _ := AdmitsLocallyFinite.toAbelian k C
-    obtain ⟨_, _⟩ := AdmitsLocallyFinite.exact_to_abelian k (DrinfeldCenter.forget C)
-    rw [← FrobeniusPerron.FPdim_map_obj k k (DrinfeldCenter.forget C) z.rep,
+    obtain ⟨_, _⟩ := AdmitsLocallyFinite.exact_to_abelian k (Center.forget C)
+    rw [← FrobeniusPerron.FPdim_map_obj k k (Center.forget C) z.rep,
       FrobeniusPerron.FPdim_eq_sum_finrank_mul k]
     rfl
   rw [FPdimCat, FPdimCat, finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype]

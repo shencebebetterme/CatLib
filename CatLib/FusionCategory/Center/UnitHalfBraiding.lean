@@ -54,7 +54,7 @@ def ofUnitHalfBraiding (b : HalfBraiding (𝟙_ C)) : TensorIdentityAut C := by
   refine ⟨Aut.of e, show e.hom.IsMonoidal from ?_⟩
   constructor
   · change 𝟙 _ ≫ (λ_ _).inv ≫ (b.β _).hom ≫ (ρ_ _).hom = 𝟙 _
-    rw [show (b.β _).hom = _ from FusionCenter.halfBraiding_unit (⟨_,b⟩ : Center C)]
+    rw [b.β_unit_hom]
     monoidal
   · intro X Y
     change 𝟙 _ ≫ (λ_ _).inv ≫ (b.β (X ⊗ Y)).hom ≫ (ρ_ _).hom = (e.hom.app X ⊗ₘ e.hom.app Y) ≫ 𝟙 (X ⊗ Y)
@@ -97,4 +97,3 @@ def centralUnitOneIso : (1 : TensorIdentityAut C).centralUnit ≅ 𝟙_ (Center 
   monoidal
 
 end CatLib.TensorIdentityAut
-

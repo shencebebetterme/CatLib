@@ -13,6 +13,7 @@ public import CatLib.CategoryTheory.Linear.ScalarExtension.Center
 public import CatLib.CategoryTheory.Linear.ScalarExtension.Multifusion
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # The Drinfeld centre of a multifusion category in characteristic zero
@@ -21,7 +22,7 @@ Let `C` be a multifusion category over a field `k` of characteristic zero. The f
 be algebraically closed, the endomorphisms of the simple objects need not be the scalars, and
 the unit object need not be simple.
 
-* `CatLib.TensorCategory.DrinfeldCenter.exists_comp_comp_eq_of_charZero`: every morphism `φ` of the
+* `CatLib.TensorCategory.Center.exists_comp_comp_eq_of_charZero`: every morphism `φ` of the
   Drinfeld centre of `C` is von Neumann regular in the centre, `φ ≫ ψ ≫ φ = φ` for some `ψ`.
 * `CatLib.AdmitsMultifusion.isSeparable_of_charZero`: `C` is a separable tensor category, that
   is, its Drinfeld centre is semisimple (Douglas, Schommer-Pries and Snyder, *Dualizable
@@ -32,11 +33,11 @@ has the objects of `C` and the morphism spaces `K ⊗[k] (X ⟶ Y)`; its Karoubi
 multifusion category over `K` (`CatLib.TensorCategory.ScalarExt.isMultifusion_karoubi`), so the morphisms
 of the Drinfeld centre of the envelope are regular, by averaging over the simple objects with
 the weights of `CatLib.TensorCategory.Ocneanu.exists_averagingData`
-(`CatLib.TensorCategory.DrinfeldCenter.exists_comp_comp_eq_of_isMultifusion`). The centre of the extension
+(`CatLib.TensorCategory.Center.exists_comp_comp_eq_of_isMultifusion`). The centre of the extension
 of scalars is a full subcategory of the centre of the envelope
-(`CatLib.TensorCategory.DrinfeldCenter.exists_comp_comp_eq_of_karoubi`), and a regular inverse in the
+(`CatLib.TensorCategory.Center.exists_comp_comp_eq_of_karoubi`), and a regular inverse in the
 centre of the extension of scalars is brought back to the centre of `C` by a `k`-linear
-retraction of `K` onto `k` (`CatLib.TensorCategory.DrinfeldCenter.exists_comp_comp_eq_of_scalarExt`).
+retraction of `K` onto `k` (`CatLib.TensorCategory.Center.exists_comp_comp_eq_of_scalarExt`).
 -/
 
 open CategoryTheory MonoidalCategory CategoryTheory.Idempotents
@@ -51,9 +52,9 @@ variable (k : Type w) [Field k] [CharZero k]
 Drinfeld centre of a multifusion category over a field of characteristic zero is von Neumann
 regular in the centre: `φ ≫ ψ ≫ φ = φ` for some morphism `ψ` of the centre. The field need not
 be algebraically closed and the unit object need not be simple. -/
-theorem DrinfeldCenter.exists_comp_comp_eq_of_charZero {C : Type u} [Category.{v} C]
+theorem Center.exists_comp_comp_eq_of_charZero {C : Type u} [Category.{v} C]
     [Preadditive C] [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C]
-    [MonoidalLinear k C] [AdmitsMultifusion k C] {A B : DrinfeldCenter C} (φ : A ⟶ B) :
+    [MonoidalLinear k C] [AdmitsMultifusion k C] {A B : Center C} (φ : A ⟶ B) :
     ∃ ψ : B ⟶ A, φ ≫ ψ ≫ φ = φ := by
   obtain ⟨ρ, hρ⟩ := ScalarExt.exists_linearMap_one_eq_one k (AlgebraicClosure k)
   refine exists_comp_comp_eq_of_scalarExt (L := AlgebraicClosure k) (C := C) ρ hρ
@@ -77,6 +78,6 @@ theorem _root_.CatLib.AdmitsMultifusion.isSeparable_of_charZero (C : Type u) [Ca
   have hadd : MonoidalPreadditive C := AdmitsMultitensor.monoidalPreadditive k
   have hlin : MonoidalLinear k C := AdmitsMultitensor.monoidalLinear
   exact h.isSeparable_of_regular_center
-    (fun φ => DrinfeldCenter.exists_comp_comp_eq_of_charZero k φ)
+    (fun φ => Center.exists_comp_comp_eq_of_charZero k φ)
 
 end CatLib.TensorCategory

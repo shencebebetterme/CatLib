@@ -49,7 +49,7 @@ private theorem halfBraiding_comm_of_iso_unit {X Y : Center C} (f : X.1 ⟶ Y.1)
     (X.2.β W).hom ≫ W ◁ f = (f ▷ W) ≫ (Y.2.β W).hom := by
   have h : (X.2.β (𝟙_ C)).hom ≫ (𝟙_ C) ◁ f =
       (f ▷ (𝟙_ C)) ≫ (Y.2.β (𝟙_ C)).hom := by
-    rw [halfBraiding_unit, halfBraiding_unit]
+    rw [HalfBraiding.β_unit_hom, HalfBraiding.β_unit_hom]
     apply (cancel_mono (λ_ Y.1).hom).mp
     simp only [Category.assoc, leftUnitor_naturality, Iso.inv_hom_id_assoc,
       Iso.inv_hom_id, Category.comp_id, rightUnitor_naturality]

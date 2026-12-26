@@ -54,7 +54,7 @@ theorem UnitCrossing.lift (J : C ⥤ Center B) [J.Braided] : UnitCrossing (J ⋙
   change _ ≫ P.map (β_ Z A).inv ≫ δ P Z A ≫ P.obj Z ◁ g =
     (μ P Z A ≫ P.map (β_ Z A).hom) ≫ δ P A Z ≫ g ▷ P.obj Z ≫ (λ_ _).hom ≫ (ρ_ _).inv
   rw [assoc,← P.map_comp_assoc,Iso.hom_inv_id,P.map_id,id_comp,μ_δ_assoc,br,assoc,μ_δ_assoc]
-  erw [← (J.obj Z).2.naturality_assoc g,halfBraiding_unit]
+  erw [← (J.obj Z).2.naturality_assoc g,HalfBraiding.β_unit_hom]
   change (J.obj Z).1 ◁ g = (J.obj Z).1 ◁ g ≫
     ((ρ_ _).hom ≫ (λ_ _).inv) ≫ (λ_ _).hom ≫ (ρ_ _).inv
   simp

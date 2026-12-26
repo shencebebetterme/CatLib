@@ -4,6 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 Additional results from quantum-topology, Lemmas.TensorCat.CenterOfBraided.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.HalfBraiding
 /-
 The centre of a braided monoidal category in which the unit object detects morphisms.
 -/
@@ -20,29 +21,6 @@ universe w v u
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
-/-- The half-braiding of an object at the unit object is the composite of the unit
-constraints `X ⊗ 𝟙 ≅ X ≅ 𝟙 ⊗ X`. -/
-theorem halfBraiding_unit_hom {X : C} (b : HalfBraiding X) :
-    (b.β (𝟙_ C)).hom = (ρ_ X).hom ≫ (λ_ X).inv := by
-  have hB : (b.β (𝟙_ C)).hom =
-      (ρ_ X).hom ≫ ((ρ_ X).inv ≫ (b.β (𝟙_ C)).hom ≫ (λ_ X).hom) ≫ (λ_ X).inv := by simp
-  generalize hee : (ρ_ X).inv ≫ (b.β (𝟙_ C)).hom ≫ (λ_ X).hom = e at hB
-  have hiso : IsIso e := by rw [← hee]; infer_instance
-  have hN := b.naturality (λ_ (𝟙_ C)).hom
-  rw [b.monoidal, hB] at hN
-  have h2 : ((α_ X (𝟙_ C) (𝟙_ C)).inv ≫ ((ρ_ X).hom ≫ e ≫ (λ_ X).inv) ▷ 𝟙_ C ≫
-      (α_ (𝟙_ C) X (𝟙_ C)).hom ≫ 𝟙_ C ◁ ((ρ_ X).hom ≫ e ≫ (λ_ X).inv) ≫
-      (α_ (𝟙_ C) (𝟙_ C) X).inv) ≫ (λ_ (𝟙_ C)).hom ▷ X =
-      X ◁ (λ_ (𝟙_ C)).hom ≫ (ρ_ X).hom ≫ (e ≫ e) ≫ (λ_ X).inv := by
-    monoidal
-  rw [h2] at hN
-  rw [cancel_epi, cancel_epi, cancel_mono] at hN
-  have h4 : e = 𝟙 X := by
-    rw [← cancel_epi e, Category.comp_id]
-    exact hN.symm
-  rw [hB, h4]
-  simp
-
 /-- The unit object detects morphisms out of tensor products: two morphisms out of `X ⊗ U`
 agree as soon as they agree after every `X ◁ f` with `f : 𝟙 ⟶ U`. -/
 def UnitDetects (C : Type u) [Category.{v} C] [MonoidalCategory C] : Prop :=
@@ -53,7 +31,7 @@ half-braiding. -/
 theorem halfBraiding_hom_eq_of_unitDetects (hC : UnitDetects C) {X : C} (b b' : HalfBraiding X)
     (U : C) : (b.β U).hom = (b'.β U).hom := by
   refine hC X U _ _ _ fun f => ?_
-  rw [b.naturality, b'.naturality, halfBraiding_unit_hom, halfBraiding_unit_hom]
+  rw [b.naturality, b'.naturality, HalfBraiding.β_unit_hom, HalfBraiding.β_unit_hom]
 
 variable [BraidedCategory C]
 

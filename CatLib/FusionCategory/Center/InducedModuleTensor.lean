@@ -60,7 +60,7 @@ local notation "L" => TensorFunctor.inducedUnitAlgebra a
   change _ = (Z.2.β A.1).hom ≫ _
   rw [tensorHom_def' (a.counit.app V), tensorHom_def (a.counit.app (𝟙_ C))]
   simp only [Category.assoc]
-  erw [← Z.2.naturality_assoc (a.counit.app (𝟙_ C)), halfBraiding_unit]
+  erw [← Z.2.naturality_assoc (a.counit.app (𝟙_ C)), HalfBraiding.β_unit_hom]
   monoidal
 
 /-- The algebra `I(𝟙)` is also commutative for the inverse crossing. -/

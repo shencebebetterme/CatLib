@@ -7,6 +7,7 @@ public import CatLib.FusionCategory.ModularExtension.Mext.CanonicalAlgebraMonoid
 public import CatLib.FusionCategory.ModularExtension.Relative.Frame
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # The central embeddings of the factors over the canonical algebra
@@ -33,9 +34,9 @@ namespace CatLib.TensorCategory
 theorem ProjMod.monoidallyIso_comp_central {P : Type u₁} [Category.{v} P] [MonoidalCategory P]
     [BraidedCategory P] (A : P) [MonObj A] [IsCommMonObj A] {X : Type u₂} [Category.{v₁} X]
     [MonoidalCategory X] (K : X ⥤ P) [K.Monoidal] :
-    MonoidallyIso ((K ⋙ ProjMod.central A) ⋙ DrinfeldCenter.forget (ProjMod A))
+    MonoidallyIso ((K ⋙ ProjMod.central A) ⋙ Center.forget (ProjMod A))
       (K ⋙ ProjMod.free A) :=
-  (MonoidallyIso.assoc K (ProjMod.central A) (DrinfeldCenter.forget (ProjMod A))).trans
+  (MonoidallyIso.assoc K (ProjMod.central A) (Center.forget (ProjMod A))).trans
     ((ProjMod.monoidallyIso_central A).comp_left K)
 
 namespace canonicalAlgebra
@@ -92,9 +93,9 @@ omit [MonoidalLinear ℂ P] in
 /-- The two central embeddings agree on `B`. -/
 theorem monoidallyIso_fst_snd :
     MonoidallyIso (RevBraided.toRev ι₁ ⋙ (fstFunctor T ⋙ ProjMod.central
-        (canonicalAlgebra ι₁ ι₂ T)) ⋙ DrinfeldCenter.forget (ProjMod (canonicalAlgebra ι₁ ι₂ T)))
+        (canonicalAlgebra ι₁ ι₂ T)) ⋙ Center.forget (ProjMod (canonicalAlgebra ι₁ ι₂ T)))
       (ι₂ ⋙ (sndFunctor T ⋙ ProjMod.central (canonicalAlgebra ι₁ ι₂ T)) ⋙
-        DrinfeldCenter.forget (ProjMod (canonicalAlgebra ι₁ ι₂ T))) :=
+        Center.forget (ProjMod (canonicalAlgebra ι₁ ι₂ T))) :=
   ((ProjMod.monoidallyIso_comp_central _ (fstFunctor T)).comp_left _).trans
     (MonoidallyIso.trans ⟨freeIso ι₁ ι₂ T, inferInstance⟩
       ((ProjMod.monoidallyIso_comp_central _ (sndFunctor T)).comp_left ι₂).symm)

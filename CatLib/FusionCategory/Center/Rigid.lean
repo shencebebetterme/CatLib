@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-07 16:48:57 +08:00
 -/
 module
+public import CatLib.FusionCategory.Center.Pairing
 
 public import CatLib.FusionCategory.Center.TraceUnit
 
@@ -119,7 +120,7 @@ theorem dualCrossing_unit :
   rw [dualCrossing, Equiv.symm_apply_apply]
   have hu : (b.β (𝟙_ C)).inv = (λ_ X).hom ≫ (ρ_ X).inv := by
     apply (cancel_epi (b.β (𝟙_ C)).hom).mp
-    rw [Iso.hom_inv_id, show (b.β (𝟙_ C)).hom = _ from halfBraiding_unit (⟨X, b⟩ : Center C)]
+    rw [Iso.hom_inv_id, b.β_unit_hom]
     simp
   dsimp [dualCrossingCap, tensorRightHomEquiv]
   rw [hu]; monoidal
@@ -185,19 +186,9 @@ end Dual
 
 /-- An ambient pairing with a central object lifts to an exact pairing in the center. -/
 @[instance_reducible] def centerExactPairing [LeftRigidCategory C] (Z : Center C) (D : C) [ExactPairing Z.1 D] :
-    ExactPairing Z (⟨D, dualHalfBraiding Z.2⟩ : Center C) where
-  coevaluation' := ⟨η_ Z.1 D, fun T => dualCrossing_cup_central Z.2 T⟩
-  evaluation' := ⟨ε_ Z.1 D, fun T => dualCrossing_cap_central Z.2 T⟩
-  coevaluation_evaluation' := by
-    apply Center.ext
-    simpa only [Center.comp_f, Center.whiskerLeft_f, Center.whiskerRight_f,
-      Center.associator_inv_f, Center.rightUnitor_hom_f, Center.leftUnitor_inv_f] using
-      ExactPairing.coevaluation_evaluation Z.1 D
-  evaluation_coevaluation' := by
-    apply Center.ext
-    simpa only [Center.comp_f, Center.whiskerLeft_f, Center.whiskerRight_f,
-      Center.associator_hom_f, Center.leftUnitor_hom_f, Center.rightUnitor_inv_f] using
-      ExactPairing.evaluation_coevaluation Z.1 D
+    ExactPairing Z (⟨D, dualHalfBraiding Z.2⟩ : Center C) :=
+  Center.liftPairing _ _ (inferInstanceAs (ExactPairing Z.1 D))
+    (fun T => dualCrossing_cup_central Z.2 T) (fun T => dualCrossing_cap_central Z.2 T)
 
 /-- Right duals in the center have the ambient right dual as underlying object. -/
 @[instance_reducible] def centerRightRigid [RigidCategory C] : RightRigidCategory (Center C) where

@@ -29,6 +29,7 @@ public import CatLib.TensorCategory.FSIndicator.IndicatorField
 public import CatLib.Modular.CharacterSymmetry
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 attribute [local instance] CatLib.AdmitsFusion.ofExisting
 open CatLib
 /-!
@@ -41,7 +42,8 @@ dimension of the category as eigenvalue.
 
 open CategoryTheory MonoidalCategory Module
 
-namespace CatLib.FusionCategory.DrinfeldCenter
+namespace CatLib.FusionCategory.Center
+open CategoryTheory.Center
 
 universe w v u
 
@@ -56,16 +58,16 @@ theorem finrank_hom_unit_eq_multiplicity (A : C) :
   rw [IsMultifusionCategory.multiplicity_eq_finrank_hom, GrothendieckRing.finrank_hom_comm k A]
   exact (Linear.homCongr k (nonempty_unitClass_iso (k := k)).some.symm (Iso.refl A)).finrank_eq
 
-variable [PivotalStructure C] [TraceSpherical C] [IsFusionCategory k (DrinfeldCenter C)]
+variable [PivotalStructure C] [TraceSpherical C] [IsFusionCategory k (Center C)]
 
 /-- The double braidings with a simple object of the centre, weighted by the multiplicities of the
 unit, sum to the dimension of the category times the multiplicity of the unit in it. -/
-theorem sum_multiplicity_unit_mul_hopfLinkScalar [Finite (SimpleClass (DrinfeldCenter C))]
-    (Y : SimpleClass (DrinfeldCenter C)) :
-    ∑ W : SimpleClass (DrinfeldCenter C),
+theorem sum_multiplicity_unit_mul_hopfLinkScalar [Finite (SimpleClass (Center C))]
+    (Y : SimpleClass (Center C)) :
+    ∑ W : SimpleClass (Center C),
         (LocallyFinite.multiplicity k W.rep.1 (SimpleClass.unit C k) : k) * hopfLinkScalar k W.rep Y.rep =
       globalDim k C * LocallyFinite.multiplicity k Y.rep.1 (SimpleClass.unit C k) := by
-  have htr : ∀ W : DrinfeldCenter C, LinearMap.trace k _ (rotationPow k W (𝟙_ C) 0 (0 : ℤ)) =
+  have htr : ∀ W : Center C, LinearMap.trace k _ (rotationPow k W (𝟙_ C) 0 (0 : ℤ)) =
       (LocallyFinite.multiplicity k W.1 (SimpleClass.unit C k) : k) := fun W => by
     change LinearMap.trace k (W.1 ⟶ 𝟙_ C) 1 = _
     rw [LinearMap.trace_one, finrank_hom_unit_eq_multiplicity]
@@ -74,20 +76,20 @@ theorem sum_multiplicity_unit_mul_hopfLinkScalar [Finite (SimpleClass (DrinfeldC
   rw [h]
   obtain ⟨a⟩ := (SimpleClass.dual_eq_iff k Y _).1 rfl
   have := IsMultifusionCategory.schur k (C := C)
-  let a' : (SimpleClass.dual k Y).rep.1 ≅ (Y.rep.1ᘁ : C) := (forget C).mapIso a.symm
+  let a' : (SimpleClass.dual k Y).rep.1 ≅ (Y.rep.1ᘁ : C) := (Center.forget C).mapIso a.symm
   rw [LocallyFinite.multiplicity_congr k a',
     GrothendieckRing.multiplicity_of_exactPairing k Y.rep.1, SimpleClass.dual_unit]
 
 omit [PivotalStructure C] [TraceSpherical C] [IsAlgClosed k] in
 /-- The multiplicities in the underlying object are those in the simple classes of the centre,
 counted with their multiplicities. -/
-theorem multiplicity_fst_eq_sum [Fintype (SimpleClass (DrinfeldCenter C))] (A : DrinfeldCenter C)
+theorem multiplicity_fst_eq_sum [Fintype (SimpleClass (Center C))] (A : Center C)
     (s : SimpleClass C) :
-    LocallyFinite.multiplicity k A.1 s = ∑ z : SimpleClass (DrinfeldCenter C),
+    LocallyFinite.multiplicity k A.1 s = ∑ z : SimpleClass (Center C),
       LocallyFinite.multiplicity k A z * LocallyFinite.multiplicity k z.rep.1 s := by
   have := IsMultifusionCategory.schur k (C := C)
-  have := IsMultifusionCategory.schur k (C := DrinfeldCenter C)
-  have : (forget C).Additive := ⟨fun {_ _ _ _} => rfl⟩
-  exact (IsMultifusionCategory.semisimple (k := k) A).multiplicity_map k (forget C) s
+  have := IsMultifusionCategory.schur k (C := Center C)
+  have : (Center.forget C).Additive := ⟨fun {_ _ _ _} => rfl⟩
+  exact (IsMultifusionCategory.semisimple (k := k) A).multiplicity_map k (Center.forget C) s
 
-end CatLib.FusionCategory.DrinfeldCenter
+end CatLib.FusionCategory.Center

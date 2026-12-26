@@ -39,6 +39,7 @@ public import CatLib.Modular.CentralizingCharacter
 public import CatLib.FusionCategory.ModularExtension.TransparentFermion
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 attribute [local instance] CatLib.AdmitsFusion.ofExisting
 open CatLib
 /-!
@@ -110,42 +111,42 @@ with the fermion as dual. -/
 theorem exists_odd_selfDual_center
     (hB : ∀ s : B, Simple s → muegerCentre B s →
       Nonempty (s ≅ 𝟙_ B) ∨ Nonempty (s ≅ f)) :
-    ∃ x : DrinfeldCenter B, Simple x ∧
-      (β_ x ((DrinfeldCenter.ofBraided B).obj f)).hom ≫
-          (β_ ((DrinfeldCenter.ofBraided B).obj f) x).hom =
-        -𝟙 (x ⊗ (DrinfeldCenter.ofBraided B).obj f) ∧
-      ¬ Nonempty (x ⊗ (DrinfeldCenter.ofBraided B).obj f ≅ x) ∧
-      (Nonempty (xᘁ ≅ x) ∨ Nonempty (xᘁ ≅ x ⊗ (DrinfeldCenter.ofBraided B).obj f)) := by
+    ∃ x : Center B, Simple x ∧
+      (β_ x ((Center.ofBraided B).obj f)).hom ≫
+          (β_ ((Center.ofBraided B).obj f) x).hom =
+        -𝟙 (x ⊗ (Center.ofBraided B).obj f) ∧
+      ¬ Nonempty (x ⊗ (Center.ofBraided B).obj f ≅ x) ∧
+      (Nonempty (xᘁ ≅ x) ∨ Nonempty (xᘁ ≅ x ⊗ (Center.ofBraided B).obj f)) := by
   classical
   have : Finite (SimpleClass B) := FiniteAbelianCategory.finite_simples (k := ℂ)
   have := hf.simple
   let P : PivotalStructure B := RibbonCategory.pivotalCategory
   have : TraceSpherical B := RibbonCategory.isSpherical
   have hdim : globalDim ℂ B ≠ 0 := globalDim_ne_zero_of_charZero ℂ
-  have hZ := DrinfeldCenter.isFusionCategory_of_globalDim_ne_zero (k := ℂ) (C := B) hdim
-  have := FiniteAbelianCategory.finite_simples (C := DrinfeldCenter B) ℂ
+  have hZ := Center.isFusionCategory_of_globalDim_ne_zero (k := ℂ) (C := B) hdim
+  have := FiniteAbelianCategory.finite_simples (C := Center B) ℂ
   have := IsMultifusionCategory.schur ℂ (C := B)
-  have := IsMultifusionCategory.schur ℂ (C := DrinfeldCenter B)
+  have := IsMultifusionCategory.schur ℂ (C := Center B)
   have h := isNondegenerateSpherical_of_isFusionCategory ℂ (C := B)
-  let R := DrinfeldCenter.ribbonCategory h
-  let PZ : PivotalStructure (DrinfeldCenter B) := RibbonCategory.pivotalCategory
-  have : TraceSpherical (DrinfeldCenter B) := RibbonCategory.isSpherical
-  have hP : PZ = _ := DrinfeldCenter.ribbonCategory_pivotalCategory h
-  have hne : globalDim ℂ (DrinfeldCenter B) ≠ 0 := by
-    rw [DrinfeldCenter.globalDim_eq_sq]; exact pow_ne_zero 2 hdim
-  have hS : IsUnit (sMatrix ℂ (DrinfeldCenter B)) :=
+  let R := Center.ribbonCategory h
+  let PZ : PivotalStructure (Center B) := RibbonCategory.pivotalCategory
+  have : TraceSpherical (Center B) := RibbonCategory.isSpherical
+  have hP : PZ = _ := Center.ribbonCategory_pivotalCategory h
+  have hne : globalDim ℂ (Center B) ≠ 0 := by
+    rw [Center.globalDim_eq_sq]; exact pow_ne_zero 2 hdim
+  have hS : IsUnit (sMatrix ℂ (Center B)) :=
     (isUnit_sMatrix_iff ℂ).2 ⟨by rwa [← globalDim_eq_sum_qdim_sq],
-      DrinfeldCenter.hasTrivialMuegerCentre (k := ℂ)⟩
-  have hq : ∀ Z : DrinfeldCenter B, qdim ℂ Z = qdim ℂ Z.1 := fun Z => by
-    refine Eq.trans ?_ (DrinfeldCenter.qdim_center (k := ℂ) Z)
+      Center.hasTrivialMuegerCentre (k := ℂ)⟩
+  have hq : ∀ Z : Center B, qdim ℂ Z = qdim ℂ Z.1 := fun Z => by
+    refine Eq.trans ?_ (Center.qdim_center (k := ℂ) Z)
     rw [hP]
-  let F := DrinfeldCenter.ofBraided B
-  let G := DrinfeldCenter.ofBraidedInv B
-  have : F.Additive := ⟨fun {_ _ _ _} => DrinfeldCenter.hom_ext rfl⟩
-  have : G.Additive := ⟨fun {_ _ _ _} => DrinfeldCenter.hom_ext rfl⟩
-  have : F.Linear ℂ := ⟨fun _ _ => DrinfeldCenter.hom_ext rfl⟩
-  have : G.Linear ℂ := ⟨fun _ _ => DrinfeldCenter.hom_ext rfl⟩
-  have : G.Full := ⟨fun g => ⟨g.f, DrinfeldCenter.hom_ext rfl⟩⟩
+  let F := Center.ofBraided B
+  let G := CatLib.FusionCenter.reverseBraided (A := B)
+  have : F.Additive := ⟨fun {_ _ _ _} => Center.Hom.ext rfl⟩
+  have : G.Additive := ⟨fun {_ _ _ _} => Center.Hom.ext rfl⟩
+  have : F.Linear ℂ := ⟨fun _ _ => Center.Hom.ext rfl⟩
+  have : G.Linear ℂ := ⟨fun _ _ => Center.Hom.ext rfl⟩
+  have : G.Full := ⟨fun g => ⟨g.f, Center.Hom.ext rfl⟩⟩
   have : G.Faithful := ⟨fun hg => congrArg (fun t => t.f) hg⟩
   set e := SimpleClass.of f
   obtain ⟨r⟩ := SimpleClass.rep_iso f
@@ -161,7 +162,7 @@ theorem exists_odd_selfDual_center
     SimpleClass.of_eq_iff.2 ⟨F.mapIso r ≪≫ J ≪≫ G.mapIso r.symm⟩
   let a : (SimpleClass.mapOfFull ℂ F e).rep ≅ F.obj f :=
     (SimpleClass.repMapOfFullIso ℂ F e) ≪≫ F.mapIso r
-  let t : F.obj f ⊗ F.obj f ≅ 𝟙_ (DrinfeldCenter B) :=
+  let t : F.obj f ⊗ F.obj f ≅ 𝟙_ (Center B) :=
     Functor.Monoidal.μIso F f f ≪≫ F.mapIso hf.tensor_self.some ≪≫
       (Functor.Monoidal.εIso F).symm
   have hinv : IsTensorInvertible (SimpleClass.mapOfFull ℂ F e).rep :=
@@ -171,8 +172,8 @@ theorem exists_odd_selfDual_center
       (nonempty_unitClass_iso (k := ℂ)).some⟩
   have hFG : ∀ X Y : SimpleClass B, Nonempty (F.obj X.rep ≅ G.obj Y.rep) →
       X = Y ∧ muegerCentre B X.rep := fun X Y ⟨i⟩ =>
-    ⟨SimpleClass.eq_of_iso ((DrinfeldCenter.forget B).mapIso i),
-      DrinfeldCenter.muegerCentre_of_iso_ofBraidedInv i⟩
+    ⟨SimpleClass.eq_of_iso ((Center.forget B).mapIso i),
+      Center.muegerCentre_of_iso_ofBraidedInv i⟩
   have hshare : ∀ s ∈ sharedClasses (k := ℂ) F G, s = SimpleClass.unit B ℂ ∨ s = e :=
       fun s hs => by
     simp only [sharedClasses, Finset.mem_filter, Finset.mem_univ, true_and] at hs
@@ -190,18 +191,19 @@ theorem exists_odd_selfDual_center
       ⟨(SimpleClass.rep_iso _).some.symm ≪≫ eqToIso (congrArg SimpleClass.rep hX)⟩
   obtain ⟨χ, hχ, hdual, hχ1, hχe, hsum⟩ := hf.exists_character hpos hc
   obtain ⟨x, hxF, -, hfix, hxdual⟩ := exists_restrictsTo_free F G hχ hdual (fun X => hq _)
-    (fun X => hq _) hS DrinfeldCenter.globalDim_eq_sq
-    (fun X Y => DrinfeldCenter.hom_ext (β_ X Y).hom_inv_id) hFG he heu hshare hχ1 hχe hsum hfree
+    (fun X => hq _) hS Center.globalDim_eq_sq
+    (fun X Y => Center.Hom.ext (β_ X Y).hom_inv_id) hFG he heu hshare hχ1 hχe hsum hfree
     hinv (fun z => LocallyFinite.multiplicity ℂ z.rep.1 (SimpleClass.unit B ℂ))
     (fun y => by
-      have hL := DrinfeldCenter.sum_multiplicity_unit_mul_hopfLinkScalar (k := ℂ) y
-      rw [← hP] at hL
+      have hL := Center.sum_multiplicity_unit_mul_hopfLinkScalar (k := ℂ) y
+      have hp : PZ = CatLib.TensorCategory.Center.inducedPivotal B := hP
+      rw [← hp] at hL
       refine Eq.trans (Finset.sum_congr rfl fun z _ => ?_) hL
       rw [sMatrix_comm]
       rfl)
     (fun X Y => by
-      rw [← DrinfeldCenter.multiplicity_fst_eq_sum]
-      exact congrFun (LocallyFinite.multiplicity_congr ℂ ((DrinfeldCenter.forget B).mapIso
+      rw [← Center.multiplicity_fst_eq_sum]
+      exact congrFun (LocallyFinite.multiplicity_congr ℂ ((Center.forget B).mapIso
         ((SimpleClass.repMapOfFullIso ℂ F X) ⊗ᵢ
           (SimpleClass.repMapOfFullIso ℂ G Y)))) _)
   have hE : IsTensorInvertible (F.obj f) := ⟨_, ⟨t⟩, ⟨t⟩⟩

@@ -43,7 +43,7 @@ abbrev fiber := (T) ⋙ (H)
 omit [IsAlgClosed k] in
 theorem unit_flip (Z W : Center C) (a : (U) ⟶ Z.1) (b : (U) ⟶ W.1) :
     (λ_ (U)).inv ≫ (a ⊗ₘ b) ≫ (Z.2.β W.1).hom = (λ_ (U)).inv ≫ (b ⊗ₘ a) := by
-  rw [MonoidalCategory.tensorHom_def, Category.assoc, Z.2.naturality, halfBraiding_unit,
+  rw [MonoidalCategory.tensorHom_def, Category.assoc, Z.2.naturality, HalfBraiding.β_unit_hom,
     Category.assoc, rightUnitor_naturality_assoc, ← unitors_equal, Iso.inv_hom_id_assoc,
     leftUnitor_inv_naturality_assoc, MonoidalCategory.tensorHom_def']
 

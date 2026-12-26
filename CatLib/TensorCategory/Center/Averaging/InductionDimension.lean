@@ -23,7 +23,6 @@ universe v u w
 
 namespace CenterInduction
 
-attribute [local instance] CatLib.TensorCategory.centerPreadditive CatLib.TensorCategory.centerLinear
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 variable [Preadditive C] [MonoidalPreadditive C]
@@ -40,10 +39,10 @@ noncomputable def inductionHomLinearEquiv {V : C} [HasBiproduct (summand X X' V)
   toFun Ψ := inductionUnit X' V h ≫ Ψ.f
   invFun Φ := inductionDesc X' h Y Φ
   map_add' Ψ Ψ' :=
-    (congrArg (inductionUnit X' V h ≫ ·) (CatLib.TensorCategory.center_add_f Ψ Ψ')).trans
+    (congrArg (inductionUnit X' V h ≫ ·) (Center.add_f Ψ Ψ')).trans
       (Preadditive.comp_add _ _ _ _ _ _)
   map_smul' r Ψ :=
-    (congrArg (inductionUnit X' V h ≫ ·) (CatLib.TensorCategory.center_smul_f k r Ψ)).trans
+    (congrArg (inductionUnit X' V h ≫ ·) (Center.smul_f r Ψ)).trans
       (Linear.comp_smul _ _ _ _ _ _)
   left_inv := (inductionHomEquiv X' h Y).left_inv
   right_inv := (inductionHomEquiv X' h Y).right_inv
@@ -150,8 +149,8 @@ theorem cyclic_id_induction_eq_sum (oY : HomOrthogonal Y)
       ∑ a, Module.finrank k (X i ⟶ (Y a).1) • τ (Y a).1 (𝟙 _) := by
   have key := E.cyclic_id_eq_sum_finrank_to_smul oY hsY hY0
     (fun (B : Center C) (f : B ⟶ B) => τ B.1 f.f)
-    (fun B => (congrArg (τ B.1) (CatLib.TensorCategory.center_zero_f B B)).trans (hzero B.1))
-    (fun B f g => (congrArg (τ B.1) (CatLib.TensorCategory.center_add_f f g)).trans (hadd B.1 f.f g.f))
+    (fun B => (congrArg (τ B.1) (Center.zero_f (X := B) (Y := B))).trans (hzero B.1))
+    (fun B f g => (congrArg (τ B.1) (Center.add_f f g)).trans (hadd B.1 f.f g.f))
     (fun B B' f g => hcyc B.1 B'.1 f.f g.f)
   rw [show τ (indObj X X' (X i)) (𝟙 _) = τ (induction X' (X i) h).1 (Center.Hom.f (𝟙 (induction X' (X i) h)))
     from rfl, key]
@@ -224,10 +223,10 @@ member of the family. -/
 theorem exists_induction_hom_ne_zero' (A : Center C) (hA : 𝟙 A ≠ 0) :
     ∃ (i : ι) (Ψ : induction X' (X i) h ⟶ A), Ψ ≠ 0 := by
   have hA' : 𝟙 A.1 ≠ 0 := fun h0 =>
-    hA (Center.Hom.ext (h0.trans (CatLib.TensorCategory.center_zero_f A A).symm))
+    hA (Center.Hom.ext (h0.trans (Center.zero_f (X := A) (Y := A)).symm))
   obtain ⟨i, Ψ, hΨ⟩ := exists_induction_hom_ne_zero X' h A hA'
   exact ⟨i, Ψ, fun h0 =>
-    hΨ ((congrArg Center.Hom.f h0).trans (CatLib.TensorCategory.center_zero_f _ _))⟩
+    hΨ ((congrArg Center.Hom.f h0).trans (Center.zero_f (X := _) (Y := _)))⟩
 
 include h in
 /-- **Dimension of the centre.** Let `Y` be a finite split semisimple family of nonzero objects

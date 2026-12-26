@@ -3,12 +3,12 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.HalfBraiding
 /-
 Adapted from Mathlib, with changes (Apache License 2.0, see third_party/mathlib/LICENSE):
 Mathlib/CategoryTheory/Monoidal/Braided/Basic.lean
   Copyright (c) 2020 Kim Morrison. Authors: Kim Morrison
 -/
-public import Mathlib.CategoryTheory.Monoidal.Center
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
 @[expose] public section
@@ -23,23 +23,6 @@ namespace CategoryTheory
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 namespace HalfBraiding
-
-/-- The half-braiding at the unit object is the canonical isomorphism. -/
-theorem β_tensorUnit_hom_eq {X : C} (b : HalfBraiding X) :
-    (b.β (𝟙_ C)).hom = (ρ_ X).hom ≫ (λ_ X).inv := by
-  have h := b.monoidal (𝟙_ C) (𝟙_ C)
-  have n := b.naturality (λ_ (𝟙_ C)).hom
-  rw [h] at n
-  have e : (b.β (𝟙_ C)).hom ≫ (λ_ X).hom = (ρ_ X).hom := by
-    rw [← whiskerRight_iff, ← cancel_epi (α_ X (𝟙_ C) (𝟙_ C)).inv,
-      ← cancel_mono (b.β (𝟙_ C)).hom]
-    calc ((α_ X (𝟙_ C) (𝟙_ C)).inv ≫ ((b.β (𝟙_ C)).hom ≫ (λ_ X).hom) ▷ 𝟙_ C) ≫ (b.β (𝟙_ C)).hom
-        = ((α_ X (𝟙_ C) (𝟙_ C)).inv ≫ (b.β (𝟙_ C)).hom ▷ 𝟙_ C ≫ (α_ (𝟙_ C) X (𝟙_ C)).hom ≫
-            𝟙_ C ◁ (b.β (𝟙_ C)).hom ≫ (α_ (𝟙_ C) (𝟙_ C) X).inv) ≫ (λ_ (𝟙_ C)).hom ▷ X := by
-          rw [id_whiskerLeft]; monoidal
-      _ = ((α_ X (𝟙_ C) (𝟙_ C)).inv ≫ (ρ_ X).hom ▷ 𝟙_ C) ≫ (b.β (𝟙_ C)).hom := by
-          rw [← n]; monoidal
-  rw [← e]; simp
 
 /-- The inverse of the half-braiding at a tensor product. -/
 theorem monoidal_inv {X : C} (b : HalfBraiding X) (U V : C) :
@@ -214,7 +197,7 @@ theorem HalfBraiding.rotate_inv_unit :
   apply eq_rotate
   have h : (b.β (𝟙_ C)).inv = (λ_ X).hom ≫ (ρ_ X).inv := by
     apply Iso.inv_ext
-    rw [b.β_tensorUnit_hom_eq]; simp
+    rw [b.β_unit_hom]; simp
   rw [h]; monoidal
 
 /-- The inverses of a half-braiding on `X`, bent along a pairing of `X` with `X'`, are

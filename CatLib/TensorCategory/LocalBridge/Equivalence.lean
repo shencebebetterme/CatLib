@@ -14,6 +14,7 @@ public import CatLib.TensorCategory.LocalBridge.FreeMonoidal
 public import CatLib.TensorCategory.LocalBridge.Monoidal
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 /-! # Local modules are the centralizer of the central functor, as braided categories -/
 
 universe v u v₁ u₁
@@ -47,9 +48,9 @@ centre and of the unit local module. -/
 theorem ε_whiskerRight_comp_halfBraiding (hA : IsSeparableAlgebra A) (U : ProjMod A) :
     Functor.LaxMonoidal.ε (toProjMod hA) ▷ U ≫ ((halfBraiding hA (𝟙_ (LocalMod A))).β U).hom =
       ((𝟙_ (Center (ProjMod A))).2.β U).hom ≫ U ◁ Functor.LaxMonoidal.ε (toProjMod hA) :=
-  DrinfeldCenter.whiskerRight_comp_halfBraiding_of_centralizer_essImage (ProjMod.central A)
+  Center.whiskerRight_comp_halfBraiding_of_centralizer_essImage (ProjMod.central A)
     ProjMod.exists_retract_forget_central
-    (Y := 𝟙_ (DrinfeldCenter (ProjMod A))) (centralizer_unit _) (centralizer_mk hA _)
+    (Y := 𝟙_ (Center (ProjMod A))) (centralizer_unit _) (centralizer_mk hA _)
     (Functor.LaxMonoidal.ε (toProjMod hA)) U
 
 /-- The tensorators of `toProjMod hA` commute with the half-braidings of the tensor product,
@@ -63,9 +64,9 @@ theorem μ_whiskerRight_comp_halfBraiding (hA : IsSeparableAlgebra A) (M N : Loc
             ((halfBraiding hA M).β U).hom ▷ (toProjMod hA).obj N ≫
               (α_ U ((toProjMod hA).obj M) ((toProjMod hA).obj N)).hom) ≫
         U ◁ Functor.LaxMonoidal.μ (toProjMod hA) M N :=
-  DrinfeldCenter.whiskerRight_comp_halfBraiding_of_centralizer_essImage (ProjMod.central A)
+  Center.whiskerRight_comp_halfBraiding_of_centralizer_essImage (ProjMod.central A)
     ProjMod.exists_retract_forget_central
-    (Y := DrinfeldCenter.mk _ (halfBraiding hA M) ⊗ DrinfeldCenter.mk _ (halfBraiding hA N))
+    (Y := Sigma.mk _ (halfBraiding hA M) ⊗ Sigma.mk _ (halfBraiding hA N))
     (centralizer_tensor (centralizer_mk hA M) (centralizer_mk hA N)) (centralizer_mk hA _)
     (Functor.LaxMonoidal.μ (toProjMod hA) M N) U
 
@@ -107,7 +108,7 @@ is braided for the reverse braiding of the local modules. -/
 @[instance_reducible]
 noncomputable def centerLiftBraided (hA : IsSeparableAlgebra A) :
     @Functor.Braided (LocalMod A) _ _ (reverseBraiding (LocalMod A))
-      (DrinfeldCenter (ProjMod A)) _ _ _ (centerLift hA) :=
+      (Center (ProjMod A)) _ _ _ (centerLift hA) :=
   @Center.liftFunctorBraided (LocalMod A) _ (ProjMod A) _ _ (toProjMod hA) (halfBraiding hA)
     (map_whiskerRight_comp_halfBraiding hA) _ _ (ε_whiskerRight_comp_halfBraiding hA)
     (μ_whiskerRight_comp_halfBraiding hA) (reverseBraiding (LocalMod A))

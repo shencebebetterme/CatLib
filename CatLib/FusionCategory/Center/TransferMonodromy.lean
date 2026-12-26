@@ -88,7 +88,7 @@ theorem monodromyLoop_comp_functional (p : PivotalStructure C) (Z V : Center C)
   let E := (V.1ᘁ : C)
   let v := pivotalCap p V.1
   have h : (V.2.β Z.1).hom ≫ f ▷ V.1 = V.1 ◁ f ≫ (ρ_ V.1).hom ≫ (λ_ V.1).inv := by
-    rw [← V.2.naturality, halfBraiding_unit]
+    rw [← V.2.naturality, HalfBraiding.β_unit_hom]
   calc
     _ = 𝟙 Z.1 ⊗≫ Z.1 ◁ η_ V.1 E ⊗≫ ((Z.2.β V.1).hom ≫ (V.2.β Z.1).hom) ▷ E ⊗≫
         (Z.1 ◁ v ≫ f ▷ (𝟙_ C)) ⊗≫ 𝟙 (𝟙_ C) := by

@@ -11,6 +11,8 @@ public import CatLib.TensorCategory.Center.Regular
 public import CatLib.FusionCategory.Deformation.Weights
 
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # Regularity of the Drinfeld centre of a multifusion category
@@ -24,7 +26,7 @@ their underlying objects, put
 
 `leftConj X Y f U = e_X(U)⁻¹ ≫ (f ▷ U) ≫ e_Y(U) : U ⊗ X ⟶ U ⊗ Y`
 
-(`CatLib.TensorCategory.DrinfeldCenter.leftConj`), a family natural in `U`, and let
+(`CatLib.TensorCategory.Center.leftConj`), a family natural in `U`, and let
 `centerAverage d X Y f` be its weighted partial trace `d.avg`.
 
 * `centerAverage_comm`: the average commutes with the half-braidings, by the sliding lemma
@@ -48,48 +50,49 @@ universe w v u
 
 noncomputable section
 
-namespace CatLib.TensorCategory.DrinfeldCenter
+namespace CatLib.TensorCategory.Center
+open CategoryTheory.Center
 
 open CatLib.TensorCategory.Ocneanu
 
 section Conj
 
-variable {C : Type u} [Category.{v} C] [MonoidalCategory C] (X Y : DrinfeldCenter C)
+variable {C : Type u} [Category.{v} C] [MonoidalCategory C] (X Y : Center C)
 
 /-- The conjugate of a morphism `f` of `C` between the underlying objects of two objects of the
 centre by their half-braidings at `U`, on the left: `U ⊗ X ≅ X ⊗ U ⟶ Y ⊗ U ≅ U ⊗ Y`. -/
-def leftConj (f : (forget C).obj X ⟶ (forget C).obj Y) (U : C) :
-    U ⊗ (forget C).obj X ⟶ U ⊗ (forget C).obj Y :=
-  (halfBraiding X U).inv ≫ f ▷ U ≫ (halfBraiding Y U).hom
+def leftConj (f : X.1 ⟶ Y.1) (U : C) :
+    U ⊗ X.1 ⟶ U ⊗ Y.1 :=
+  (X.2.β U).inv ≫ f ▷ U ≫ (Y.2.β U).hom
 
 /-- The left conjugates of `f` are natural in `U`. -/
-theorem leftConj_natural (f : (forget C).obj X ⟶ (forget C).obj Y) {U U' : C} (g : U ⟶ U') :
-    g ▷ (forget C).obj X ≫ leftConj X Y f U' = leftConj X Y f U ≫ g ▷ (forget C).obj Y := by
+theorem leftConj_natural (f : X.1 ⟶ Y.1) {U U' : C} (g : U ⟶ U') :
+    g ▷ X.1 ≫ leftConj X Y f U' = leftConj X Y f U ≫ g ▷ Y.1 := by
   dsimp only [leftConj]
   rw [← Category.assoc, ← CenterAveraging.halfBraiding_inv_naturality, Category.assoc,
-    whisker_exchange_assoc, halfBraiding_naturality]
+    whisker_exchange_assoc, HalfBraiding.naturality]
   simp only [Category.assoc]
 
 /-- The left conjugate of the underlying morphism of a morphism of the centre is that morphism,
 whiskered. -/
 theorem leftConj_map (φ : X ⟶ Y) (U : C) :
-    leftConj X Y ((forget C).map φ) U = U ◁ (forget C).map φ := by
+    leftConj X Y (φ.f) U = U ◁ φ.f := by
   dsimp only [leftConj]
-  rw [halfBraiding_comm, Iso.inv_hom_id_assoc]
+  rw [Center.Hom.comm, Iso.inv_hom_id_assoc]
 
 variable {X Y}
 
 /-- Left conjugation is compatible with composition with morphisms of the centre on both
 sides. -/
-theorem leftConj_comp {X' Y' : DrinfeldCenter C} (a : X' ⟶ X)
-    (f : (forget C).obj X ⟶ (forget C).obj Y) (c : Y ⟶ Y') (U : C) :
-    leftConj X' Y' ((forget C).map a ≫ f ≫ (forget C).map c) U =
-      U ◁ (forget C).map a ≫ leftConj X Y f U ≫ U ◁ (forget C).map c := by
-  have ha : (halfBraiding X' U).inv ≫ (forget C).map a ▷ U =
-      U ◁ (forget C).map a ≫ (halfBraiding X U).inv := by
-    rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv, halfBraiding_comm]
+theorem leftConj_comp {X' Y' : Center C} (a : X' ⟶ X)
+    (f : X.1 ⟶ Y.1) (c : Y ⟶ Y') (U : C) :
+    leftConj X' Y' (a.f ≫ f ≫ c.f) U =
+      U ◁ a.f ≫ leftConj X Y f U ≫ U ◁ c.f := by
+  have ha : (X'.2.β U).inv ≫ a.f ▷ U =
+      U ◁ a.f ≫ (X.2.β U).inv := by
+    rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv, Center.Hom.comm]
   dsimp only [leftConj]
-  rw [comp_whiskerRight, comp_whiskerRight, Category.assoc, Category.assoc, halfBraiding_comm,
+  rw [comp_whiskerRight, comp_whiskerRight, Category.assoc, Category.assoc, Center.Hom.comm,
     reassoc_of% ha]
   simp only [Category.assoc]
 
@@ -97,12 +100,12 @@ variable (X Y)
 
 /-- The left conjugate of `f` at a tensor product `U ⊗ W` is the left conjugate at `U`,
 whiskered by `W` and conjugated by the half-braidings at `W`. -/
-theorem leftConj_tensor (f : (forget C).obj X ⟶ (forget C).obj Y) (U W : C) :
-    (α_ U W ((forget C).obj X)).inv ≫ leftConj X Y f (U ⊗ W) ≫ (α_ U W ((forget C).obj Y)).hom =
-      U ◁ (halfBraiding X W).inv ≫ (α_ U ((forget C).obj X) W).inv ≫ leftConj X Y f U ▷ W ≫
-        (α_ U ((forget C).obj Y) W).hom ≫ U ◁ (halfBraiding Y W).hom := by
+theorem leftConj_tensor (f : X.1 ⟶ Y.1) (U W : C) :
+    (α_ U W X.1).inv ≫ leftConj X Y f (U ⊗ W) ≫ (α_ U W Y.1).hom =
+      U ◁ (X.2.β W).inv ≫ (α_ U X.1 W).inv ≫ leftConj X Y f U ▷ W ≫
+        (α_ U Y.1 W).hom ≫ U ◁ (Y.2.β W).hom := by
   dsimp only [leftConj]
-  rw [halfBraiding_tensor, CenterAveraging.halfBraiding_tensor_inv]
+  rw [HalfBraiding.monoidal, CenterAveraging.halfBraiding_tensor_inv]
   simp
 
 end Conj
@@ -115,23 +118,23 @@ variable {k : Type w} [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [L
 /-- The average of a morphism `f` of `C` between the underlying objects of two objects of the
 centre with respect to averaging data `d`: the weighted partial trace of the left conjugates
 of `f`. -/
-def centerAverage (X Y : DrinfeldCenter C) (f : (forget C).obj X ⟶ (forget C).obj Y) :
-    (forget C).obj X ⟶ (forget C).obj Y :=
+def centerAverage (X Y : Center C) (f : X.1 ⟶ Y.1) :
+    X.1 ⟶ Y.1 :=
   d.avg (leftConj X Y f)
 
 /-- The average of a morphism commutes with the half-braidings: it is a morphism of the
 centre. -/
-theorem centerAverage_comm (X Y : DrinfeldCenter C) (f : (forget C).obj X ⟶ (forget C).obj Y)
+theorem centerAverage_comm (X Y : Center C) (f : X.1 ⟶ Y.1)
     (W : C) :
-    centerAverage d X Y f ▷ W ≫ (halfBraiding Y W).hom =
-      (halfBraiding X W).hom ≫ W ◁ centerAverage d X Y f := by
+    centerAverage d X Y f ▷ W ≫ (Y.2.β W).hom =
+      (X.2.β W).hom ≫ W ◁ centerAverage d X Y f := by
   have h := d.slide W (leftConj X Y f) (fun g => leftConj_natural X Y f g)
-  have h2 : (fun U : C => (α_ U W ((forget C).obj X)).inv ≫ leftConj X Y f (U ⊗ W) ≫
-        (α_ U W ((forget C).obj Y)).hom) =
-      fun U : C => U ◁ (halfBraiding X W).inv ≫
-        (fun U' : C => (fun U'' : C => (α_ U'' ((forget C).obj X) W).inv ≫
-          leftConj X Y f U'' ▷ W ≫ (α_ U'' ((forget C).obj Y) W).hom) U' ≫
-            U' ◁ (halfBraiding Y W).hom) U := by
+  have h2 : (fun U : C => (α_ U W X.1).inv ≫ leftConj X Y f (U ⊗ W) ≫
+        (α_ U W Y.1).hom) =
+      fun U : C => U ◁ (X.2.β W).inv ≫
+        (fun U' : C => (fun U'' : C => (α_ U'' X.1 W).inv ≫
+          leftConj X Y f U'' ▷ W ≫ (α_ U'' Y.1 W).hom) U' ≫
+            U' ◁ (Y.2.β W).hom) U := by
     funext U
     rw [leftConj_tensor]
     simp only [Category.assoc]
@@ -141,13 +144,13 @@ theorem centerAverage_comm (X Y : DrinfeldCenter C) (f : (forget C).obj X ⟶ (f
 
 omit [MonoidalPreadditive C] [MonoidalLinear k C] in
 /-- The average is compatible with composition with morphisms of the centre on both sides. -/
-theorem centerAverage_comp {X Y X' Y' : DrinfeldCenter C} (a : X' ⟶ X)
-    (f : (forget C).obj X ⟶ (forget C).obj Y) (c : Y ⟶ Y') :
-    centerAverage d X' Y' ((forget C).map a ≫ f ≫ (forget C).map c) =
-      (forget C).map a ≫ centerAverage d X Y f ≫ (forget C).map c := by
-  have h : leftConj X' Y' ((forget C).map a ≫ f ≫ (forget C).map c) =
-      fun U : C => U ◁ (forget C).map a ≫
-        (fun U' : C => leftConj X Y f U' ≫ U' ◁ (forget C).map c) U := by
+theorem centerAverage_comp {X Y X' Y' : Center C} (a : X' ⟶ X)
+    (f : X.1 ⟶ Y.1) (c : Y ⟶ Y') :
+    centerAverage d X' Y' (a.f ≫ f ≫ c.f) =
+      a.f ≫ centerAverage d X Y f ≫ c.f := by
+  have h : leftConj X' Y' (a.f ≫ f ≫ c.f) =
+      fun U : C => U ◁ a.f ≫
+        (fun U' : C => leftConj X Y f U' ≫ U' ◁ c.f) U := by
     funext U
     exact leftConj_comp a f c U
   dsimp only [centerAverage]
@@ -156,12 +159,13 @@ theorem centerAverage_comp {X Y X' Y' : DrinfeldCenter C} (a : X' ⟶ X)
 omit [MonoidalPreadditive C] [MonoidalLinear k C] in
 /-- On the underlying morphism of a morphism of the centre the average is composition with the
 natural endomorphism `zeta` of the averaging data. -/
-theorem centerAverage_map {X Y : DrinfeldCenter C} (φ : X ⟶ Y) :
-    centerAverage d X Y ((forget C).map φ) = (forget C).map φ ≫ d.zeta ((forget C).obj Y) := by
-  have h : leftConj X Y ((forget C).map φ) =
-      fun U : C => U ◁ (forget C).map φ ≫ (fun U' : C => 𝟙 (U' ⊗ (forget C).obj Y)) U := by
+theorem centerAverage_map {X Y : Center C} (φ : X ⟶ Y) :
+    centerAverage d X Y (φ.f) = φ.f ≫ d.zeta Y.1 := by
+  have h : leftConj X Y (φ.f) =
+      fun U : C => U ◁ φ.f ≫ (fun U' : C => 𝟙 (U' ⊗ Y.1)) U := by
     funext U
-    rw [leftConj_map, Category.comp_id]
+    rw [leftConj_map]
+    exact (Category.comp_id _).symm
   dsimp only [centerAverage]
   rw [h, d.avg_comp_left, d.zeta_eq_avg]
 
@@ -170,22 +174,21 @@ theorem centerAverage_map {X Y : DrinfeldCenter C} (φ : X ⟶ Y) :
 morphism of the Drinfeld centre. -/
 theorem exists_comp_comp_eq_of_averagingData (hd : ∀ B : C, IsIso (d.zeta B))
     (hreg : ∀ {A B : C} (f : A ⟶ B), ∃ g : B ⟶ A, f ≫ g ≫ f = f)
-    {X Y : DrinfeldCenter C} (φ : X ⟶ Y) : ∃ ψ : Y ⟶ X, φ ≫ ψ ≫ φ = φ := by
-  obtain ⟨g, hg⟩ := hreg ((forget C).map φ)
-  let E : Y ⟶ X := homMk (centerAverage d Y X g) (centerAverage_comm d Y X g)
-  let Z : Y ⟶ Y := homMk (d.zeta ((forget C).obj Y)) (fun W => by
-    have h := centerAverage_comm d Y Y ((forget C).map (𝟙 Y)) W
-    rw [centerAverage_map, CategoryTheory.Functor.map_id, Category.id_comp] at h
+    {X Y : Center C} (φ : X ⟶ Y) : ∃ ψ : Y ⟶ X, φ ≫ ψ ≫ φ = φ := by
+  obtain ⟨g, hg⟩ := hreg (φ.f)
+  let E : Y ⟶ X := Center.Hom.mk (centerAverage d Y X g) (centerAverage_comm d Y X g)
+  let Z : Y ⟶ Y := Center.Hom.mk (d.zeta Y.1) (fun W => by
+    have h := centerAverage_comm d Y Y (Center.Hom.f (𝟙 Y)) W
+    rw [centerAverage_map, Center.id_f, Category.id_comp] at h
     exact h)
-  have hZ : IsIso ((forget C).map Z) := hd _
-  have hZ' : IsIso Z := isIso_of_reflects_iso Z (forget C)
+  have hZ : IsIso ((Center.forget C).map Z) := hd _
+  have hZ' : IsIso Z := isIso_of_reflects_iso Z (Center.forget C)
   have h1 : φ ≫ E ≫ φ = φ ≫ Z := by
-    apply hom_ext
-    rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp,
-      CategoryTheory.Functor.map_comp, forget_map_homMk, forget_map_homMk,
-      ← centerAverage_comp, hg, centerAverage_map]
+    apply Center.ext
+    change φ.f ≫ centerAverage d Y X g ≫ φ.f = φ.f ≫ d.zeta Y.1
+    rw [← centerAverage_comp, hg, centerAverage_map]
   have h2 : (E ≫ φ) ≫ Z = Z ≫ E ≫ φ := by
-    apply hom_ext
+    apply (Center.forget _).map_injective
     rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp,
       CategoryTheory.Functor.map_comp]
     exact d.zeta_naturality _
@@ -210,7 +213,7 @@ include k in
 category over an algebraically closed field of characteristic zero; the unit object need not
 be simple. Then for every morphism `φ` of the Drinfeld centre of `C` there is a morphism `ψ`
 of the centre with `φ ≫ ψ ≫ φ = φ`. -/
-theorem exists_comp_comp_eq_of_isMultifusion {A B : DrinfeldCenter C} (φ : A ⟶ B) :
+theorem exists_comp_comp_eq_of_isMultifusion {A B : Center C} (φ : A ⟶ B) :
     ∃ ψ : B ⟶ A, φ ≫ ψ ≫ φ = φ := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   obtain ⟨d, hd⟩ := exists_averagingData k C
@@ -221,4 +224,4 @@ theorem exists_comp_comp_eq_of_isMultifusion {A B : DrinfeldCenter C} (φ : A �
 
 end Multifusion
 
-end CatLib.TensorCategory.DrinfeldCenter
+end CatLib.TensorCategory.Center

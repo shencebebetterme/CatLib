@@ -51,7 +51,7 @@ variable {Z W : Center C} {P Q : Center (Modules A)} {i : Z.1 ⟶ P.1.X} {j : W.
 include h in
 @[reassoc] theorem coinvariant : i ≫ coaction P = i ≫ insertLeft A P.1.X := by
   rw [coaction, rightUnitor_inv_naturality_assoc, h.on_test_assoc,
-    FusionCenter.halfBraiding_unit, assoc, Iso.inv_hom_id_assoc, insertLeft_natural,
+    HalfBraiding.β_unit_hom, assoc, Iso.inv_hom_id_assoc, insertLeft_natural,
     leftUnitor_naturality_assoc, Iso.inv_hom_id_assoc]
 
 include h in

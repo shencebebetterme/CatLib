@@ -14,6 +14,7 @@ public import Mathlib.CategoryTheory.Monoidal.Mon
 public import Mathlib.CategoryTheory.Monoidal.Transport
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 /-! # Centralizers of images in a Drinfeld centre -/
 
 universe w v v₁ v₂ u u₁ u₂
@@ -57,7 +58,7 @@ end Lift
 
 namespace SuperVec
 
-open DrinfeldCenter
+open Center
 
 variable (k : Type w) [Field k]
 

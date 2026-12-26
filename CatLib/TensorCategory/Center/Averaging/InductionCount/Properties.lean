@@ -27,50 +27,50 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 section Forget
 
-attribute [local instance] forgetPairing
+attribute [local instance] CategoryTheory.Center.forgetPairing
 
 /-- The underlying morphism of a mate in the Drinfeld centre is the mate of the underlying
 morphism, for the underlying pairings. -/
-theorem map_rightMate_forget (A A' B B' : DrinfeldCenter C) [ExactPairing A A']
+theorem map_rightMate_forget (A A' B B' : Center C) [ExactPairing A A']
     [ExactPairing B B'] (g : A ⟶ B) :
-    (DrinfeldCenter.forget C).map (rightMate A A' B B' g) =
-      rightMate ((DrinfeldCenter.forget C).obj A) ((DrinfeldCenter.forget C).obj A')
-        ((DrinfeldCenter.forget C).obj B) ((DrinfeldCenter.forget C).obj B')
-        ((DrinfeldCenter.forget C).map g) := by
-  simp only [rightMate, Functor.map_comp, DrinfeldCenter.forget_map_whiskerLeft,
-    DrinfeldCenter.forget_map_whiskerRight, DrinfeldCenter.forget_map_associator_inv,
-    DrinfeldCenter.forget_map_rightUnitor_inv, DrinfeldCenter.forget_map_leftUnitor_hom]
+    (Center.forget C).map (rightMate A A' B B' g) =
+      rightMate ((Center.forget C).obj A) ((Center.forget C).obj A')
+        ((Center.forget C).obj B) ((Center.forget C).obj B')
+        ((Center.forget C).map g) := by
+  simp only [rightMate, Functor.map_comp, Center.forget_map_whiskerLeft,
+    Center.forget_map_whiskerRight, Center.forget_map_associator_inv,
+    Center.forget_map_rightUnitor_inv, Center.forget_map_leftUnitor_hom]
   rfl
 
 /-- The underlying morphism of a double mate in the Drinfeld centre is the double mate of the
 underlying morphism, for the underlying pairings. -/
-theorem map_twist_forget (A A' B B' : DrinfeldCenter C) [ExactPairing A A'] [ExactPairing A' A]
+theorem map_twist_forget (A A' B B' : Center C) [ExactPairing A A'] [ExactPairing A' A]
     [ExactPairing B B'] [ExactPairing B' B] (g : A ⟶ B) :
-    (DrinfeldCenter.forget C).map (SquaredNorm.twist A A' B B' g) =
-      SquaredNorm.twist ((DrinfeldCenter.forget C).obj A) ((DrinfeldCenter.forget C).obj A')
-        ((DrinfeldCenter.forget C).obj B) ((DrinfeldCenter.forget C).obj B')
-        ((DrinfeldCenter.forget C).map g) := by
+    (Center.forget C).map (SquaredNorm.twist A A' B B' g) =
+      SquaredNorm.twist ((Center.forget C).obj A) ((Center.forget C).obj A')
+        ((Center.forget C).obj B) ((Center.forget C).obj B')
+        ((Center.forget C).map g) := by
   dsimp only [SquaredNorm.twist]
   rw [map_rightMate_forget, map_rightMate_forget]
 
 /-- The underlying morphism of a right trace in the Drinfeld centre is the right trace of the
 underlying morphism, for the underlying pairings. -/
-theorem map_rightTrace_forget (A A' : DrinfeldCenter C) [ExactPairing A A'] [ExactPairing A' A]
+theorem map_rightTrace_forget (A A' : Center C) [ExactPairing A A'] [ExactPairing A' A]
     (g : A ⟶ A) :
-    (DrinfeldCenter.forget C).map (rightTrace A A' g) =
-      rightTrace ((DrinfeldCenter.forget C).obj A) ((DrinfeldCenter.forget C).obj A')
-        ((DrinfeldCenter.forget C).map g) := by
-  simp only [rightTrace, Functor.map_comp, DrinfeldCenter.forget_map_whiskerRight]
+    (Center.forget C).map (rightTrace A A' g) =
+      rightTrace ((Center.forget C).obj A) ((Center.forget C).obj A')
+        ((Center.forget C).map g) := by
+  simp only [rightTrace, Functor.map_comp, Center.forget_map_whiskerRight]
   rfl
 
 /-- The underlying morphism of a left trace in the Drinfeld centre is the left trace of the
 underlying morphism, for the underlying pairings. -/
-theorem map_leftTrace_forget (A A' : DrinfeldCenter C) [ExactPairing A A'] [ExactPairing A' A]
+theorem map_leftTrace_forget (A A' : Center C) [ExactPairing A A'] [ExactPairing A' A]
     (g : A ⟶ A) :
-    (DrinfeldCenter.forget C).map (leftTrace A A' g) =
-      leftTrace ((DrinfeldCenter.forget C).obj A) ((DrinfeldCenter.forget C).obj A')
-        ((DrinfeldCenter.forget C).map g) := by
-  simp only [leftTrace, Functor.map_comp, DrinfeldCenter.forget_map_whiskerLeft]
+    (Center.forget C).map (leftTrace A A' g) =
+      leftTrace ((Center.forget C).obj A) ((Center.forget C).obj A')
+        ((Center.forget C).map g) := by
+  simp only [leftTrace, Functor.map_comp, Center.forget_map_whiskerLeft]
   rfl
 
 end Forget
@@ -84,9 +84,9 @@ variable (V : C) [HasBiproduct (summand X X' V)] (h : IsSplitSemisimple k X) [Ri
 
 /-- A morphism of the Drinfeld centre out of the induction of `V` is determined by its
 restriction along the unit. -/
-theorem inductionCenter_hom_ext {T : DrinfeldCenter C} {Ψ₁ Ψ₂ : inductionCenter X' V h ⟶ T}
-    (hΨ : inductionCenterUnit X' V h ≫ (DrinfeldCenter.forget C).map Ψ₁ =
-      inductionCenterUnit X' V h ≫ (DrinfeldCenter.forget C).map Ψ₂) : Ψ₁ = Ψ₂ :=
+theorem inductionCenter_hom_ext {T : Center C} {Ψ₁ Ψ₂ : inductionCenter X' V h ⟶ T}
+    (hΨ : inductionCenterUnit X' V h ≫ (Center.forget C).map Ψ₁ =
+      inductionCenterUnit X' V h ≫ (Center.forget C).map Ψ₂) : Ψ₁ = Ψ₂ :=
   (inductionHomEquiv X' h T).injective hΨ
 
 end Adjunction
@@ -101,13 +101,13 @@ variable (V V' : C) [ExactPairing V V'] [ExactPairing V' V] [HasBiproduct (summa
   [HasBiproduct (summand X X' V')]
 variable (h : IsSplitSemisimple k X) [RigidCategory C] (w : ι → k)
 
-attribute [local instance] summandPairing forgetPairing
+attribute [local instance] summandPairing CategoryTheory.Center.forgetPairing
 
 variable [ExactPairing (inductionCenter X' V h) (inductionCenter X' V' h)]
   [ExactPairing (inductionCenter X' V' h) (inductionCenter X' V h)]
-  (hε : (DrinfeldCenter.forget C).map (ε_ (inductionCenter X' V h) (inductionCenter X' V' h)) =
+  (hε : (Center.forget C).map (ε_ (inductionCenter X' V h) (inductionCenter X' V' h)) =
     biprodEv (summand X X' V) (summand X X' V') w)
-  (hε' : (DrinfeldCenter.forget C).map (ε_ (inductionCenter X' V' h) (inductionCenter X' V h)) =
+  (hε' : (Center.forget C).map (ε_ (inductionCenter X' V' h) (inductionCenter X' V h)) =
     biprodEv (summand X X' V') (summand X X' V) w)
   (hw : ∀ l, w l ≠ 0)
 
@@ -116,20 +116,20 @@ include hε hε' hw in
 of `V` and `V'` in the centre whose evaluations are the weighted ones, restriction along the
 unit takes the double mate of a morphism of the centre out of the induction of `V` to the
 double mate of its restriction. -/
-theorem inductionCenterUnit_comp_map_twist_forget (T T' : DrinfeldCenter C) [ExactPairing T T']
+theorem inductionCenterUnit_comp_map_twist_forget (T T' : Center C) [ExactPairing T T']
     [ExactPairing T' T] (Ψ : inductionCenter X' V h ⟶ T) :
-    inductionCenterUnit X' V h ≫ (DrinfeldCenter.forget C).map
+    inductionCenterUnit X' V h ≫ (Center.forget C).map
         (SquaredNorm.twist (inductionCenter X' V h) (inductionCenter X' V' h) T T' Ψ) =
-      SquaredNorm.twist V V' ((DrinfeldCenter.forget C).obj T) ((DrinfeldCenter.forget C).obj T')
-        (inductionCenterUnit X' V h ≫ (DrinfeldCenter.forget C).map Ψ) := by
+      SquaredNorm.twist V V' ((Center.forget C).obj T) ((Center.forget C).obj T')
+        (inductionCenterUnit X' V h ≫ (Center.forget C).map Ψ) := by
   let P₁ : ExactPairing (indObj X X' V) (indObj X X' V') :=
-    forgetPairing (inductionCenter X' V h) (inductionCenter X' V' h)
+    CategoryTheory.Center.forgetPairing (inductionCenter X' V h) (inductionCenter X' V' h)
   let P₂ : ExactPairing (indObj X X' V') (indObj X X' V) :=
-    forgetPairing (inductionCenter X' V' h) (inductionCenter X' V h)
+    CategoryTheory.Center.forgetPairing (inductionCenter X' V' h) (inductionCenter X' V h)
   have key := twist_inductionUnit X' V V' h w hε hε' hw
   have hc := SquaredNorm.twist_comp V V' (indObj X X' V) (indObj X X' V')
-    ((DrinfeldCenter.forget C).obj T) ((DrinfeldCenter.forget C).obj T')
-    (inductionUnit X' V h) ((DrinfeldCenter.forget C).map Ψ)
+    ((Center.forget C).obj T) ((Center.forget C).obj T')
+    (inductionUnit X' V h) ((Center.forget C).map Ψ)
   rw [key] at hc
   rw [map_twist_forget]
   exact hc.symm
@@ -157,10 +157,10 @@ theorem leftTrace_id_eq_sum_theta' {V : C} (V' : C) [ExactPairing V V'] [ExactPa
   exact Finset.sum_congr rfl fun c _ => SquaredNorm.leftTrace_π_ι X' V' D hX i c c
 
 variable (h : IsSplitSemisimple k X) [RigidCategory C]
-variable {A : Type*} [Fintype A] {Y : A → DrinfeldCenter C} (Y' : A → DrinfeldCenter C)
+variable {A : Type*} [Fintype A] {Y : A → Center C} (Y' : A → Center C)
   [∀ a, ExactPairing (Y a) (Y' a)] [∀ a, ExactPairing (Y' a) (Y a)]
 
-attribute [local instance] summandPairing forgetPairing
+attribute [local instance] summandPairing CategoryTheory.Center.forgetPairing
 
 /-- **The two multiplicities agree.** Let `Y` be a frame of the Drinfeld centre and `X` a frame
 of `C`, both with two-sided duals. The trace of the double mate on the projections of the
@@ -171,24 +171,24 @@ theorem sum_theta_eq_sum_theta' (i : ι) [HasBiproduct (summand X X' (X i))]
     [HasBiproduct (summand X X' (X' i))] (w : ι → k)
     [ExactPairing (inductionCenter X' (X i) h) (inductionCenter X' (X' i) h)]
     [ExactPairing (inductionCenter X' (X' i) h) (inductionCenter X' (X i) h)]
-    (hε : (DrinfeldCenter.forget C).map
+    (hε : (Center.forget C).map
         (ε_ (inductionCenter X' (X i) h) (inductionCenter X' (X' i) h)) =
       biprodEv (summand X X' (X i)) (summand X X' (X' i)) w)
-    (hε' : (DrinfeldCenter.forget C).map
+    (hε' : (Center.forget C).map
         (ε_ (inductionCenter X' (X' i) h) (inductionCenter X' (X i) h)) =
       biprodEv (summand X X' (X' i)) (summand X X' (X i)) w)
     (hw : ∀ l, w l ≠ 0) (hX : SquaredNorm.IsFrame k X) (hY : SquaredNorm.IsFrame k Y) (a : A)
-    (D : SquaredNorm.Decomp X ((DrinfeldCenter.forget C).obj (Y a)))
+    (D : SquaredNorm.Decomp X ((Center.forget C).obj (Y a)))
     (E : SquaredNorm.Decomp Y (inductionCenter X' (X i) h)) :
     ∑ s, SquaredNorm.theta (k := k) Y' (inductionCenter X' (X' i) h) E a s s =
-      ∑ c, SquaredNorm.theta' (k := k) X' ((DrinfeldCenter.forget C).obj (Y' a)) D i c c := by
+      ∑ c, SquaredNorm.theta' (k := k) X' ((Center.forget C).obj (Y' a)) D i c c := by
   classical
   have hΨ : ∀ c, ∃ Ψ : inductionCenter X' (X i) h ⟶ Y a,
-      inductionCenterUnit X' (X i) h ≫ (DrinfeldCenter.forget C).map Ψ = D.ι i c :=
+      inductionCenterUnit X' (X i) h ≫ (Center.forget C).map Ψ = D.ι i c :=
     fun c => exists_inductionCenter_hom X' (X i) h (D.ι i c)
   choose Ψ hΨ using hΨ
-  let φ : Fin (E.m a) → (X i ⟶ (DrinfeldCenter.forget C).obj (Y a)) := fun s =>
-    inductionCenterUnit X' (X i) h ≫ (DrinfeldCenter.forget C).map (E.π a s)
+  let φ : Fin (E.m a) → (X i ⟶ (Center.forget C).obj (Y a)) := fun s =>
+    inductionCenterUnit X' (X i) h ≫ (Center.forget C).map (E.π a s)
   let P : Fin (E.m a) → Fin (D.m i) → k := fun s c => endScalar k (φ s ≫ D.π i c)
   let Q : Fin (D.m i) → Fin (E.m a) → k := fun c s => endScalar k (E.ι a s ≫
     SquaredNorm.twist (inductionCenter X' (X i) h) (inductionCenter X' (X' i) h) (Y a) (Y' a)
@@ -198,10 +198,10 @@ theorem sum_theta_eq_sum_theta' (i : ι) [HasBiproduct (summand X X' (X i))]
     apply inductionCenter_hom_ext X' (X i) h
     rw [Functor.map_sum, Preadditive.comp_sum]
     have e : ∀ c, inductionCenterUnit X' (X i) h ≫
-        (DrinfeldCenter.forget C).map (P s c • Ψ c) =
+        (Center.forget C).map (P s c • Ψ c) =
         P s c • D.ι i c := by
       intro c
-      rw [DrinfeldCenter.forget_map_smul, Linear.comp_smul, hΨ c]
+      rw [Center.forget_map_smul, Linear.comp_smul, hΨ c]
     rw [Finset.sum_congr rfl fun c _ => e c]
     exact D.hom_eq_sum hX (φ s)
   have hl : ∀ s, SquaredNorm.theta (k := k) Y' (inductionCenter X' (X' i) h) E a s s =
@@ -217,18 +217,18 @@ theorem sum_theta_eq_sum_theta' (i : ι) [HasBiproduct (summand X X' (X i))]
     rw [e, Preadditive.comp_sum, (hY.split a).coeff_sum]
     refine Finset.sum_congr rfl fun c _ => ?_
     rw [Linear.comp_smul, endScalar_smul]
-  have hr : ∀ c, SquaredNorm.theta' (k := k) X' ((DrinfeldCenter.forget C).obj (Y' a)) D i c c =
+  have hr : ∀ c, SquaredNorm.theta' (k := k) X' ((Center.forget C).obj (Y' a)) D i c c =
       ∑ s, Q c s * P s c := by
     intro c
-    have e : SquaredNorm.twist (X i) (X' i) ((DrinfeldCenter.forget C).obj (Y a))
-        ((DrinfeldCenter.forget C).obj (Y' a)) (D.ι i c) = ∑ s, Q c s • φ s := by
+    have e : SquaredNorm.twist (X i) (X' i) ((Center.forget C).obj (Y a))
+        ((Center.forget C).obj (Y' a)) (D.ι i c) = ∑ s, Q c s • φ s := by
       rw [← hΨ c, ← inductionCenterUnit_comp_map_twist_forget X' (X i) (X' i) h w hε hε' hw
         (Y a) (Y' a) (Ψ c)]
       conv_lhs => rw [E.hom_eq_sum' hY (SquaredNorm.twist (inductionCenter X' (X i) h)
         (inductionCenter X' (X' i) h) (Y a) (Y' a) (Ψ c))]
       rw [Functor.map_sum, Preadditive.comp_sum]
       refine Finset.sum_congr rfl fun s _ => ?_
-      rw [DrinfeldCenter.forget_map_smul, Linear.comp_smul]
+      rw [Center.forget_map_smul, Linear.comp_smul]
     unfold SquaredNorm.theta'
     rw [e, Preadditive.sum_comp, (hX.split i).coeff_sum]
     refine Finset.sum_congr rfl fun s _ => ?_
@@ -241,7 +241,7 @@ end Multiplicity
 
 section Count
 
-attribute [local instance] summandPairing forgetPairing
+attribute [local instance] summandPairing CategoryTheory.Center.forgetPairing
 
 /-- **Dimension count for the Drinfeld centre, without a pivotal structure.** Let `X` be a
 finite split semisimple family of nonzero objects of a rigid linear monoidal category `C` with
@@ -260,23 +260,23 @@ theorem sum_leftTrace_mul_rightTrace_drinfeldCenter
     (hL : ∀ i, leftTrace (X i) (X' i) (𝟙 (X i)) = dL i • 𝟙 (𝟙_ C))
     (hR : ∀ i, rightTrace (X i) (X' i) (𝟙 (X i)) = dR i • 𝟙 (𝟙_ C))
     (hdR : ∀ i, dR i ≠ 0)
-    {A : Type*} [Fintype A] (Y Y' : A → DrinfeldCenter C) [∀ a, ExactPairing (Y a) (Y' a)]
+    {A : Type*} [Fintype A] (Y Y' : A → Center C) [∀ a, ExactPairing (Y a) (Y' a)]
     [∀ a, ExactPairing (Y' a) (Y a)]
     (hY : IsSplitSemisimple k Y) (hY0 : ∀ a, 𝟙 (Y a) ≠ 0)
     (DL DR : A → k)
-    (hDL : ∀ a, leftTrace (Y a) (Y' a) (𝟙 (Y a)) = DL a • 𝟙 (𝟙_ (DrinfeldCenter C)))
-    (hDR : ∀ a, rightTrace (Y a) (Y' a) (𝟙 (Y a)) = DR a • 𝟙 (𝟙_ (DrinfeldCenter C))) :
+    (hDL : ∀ a, leftTrace (Y a) (Y' a) (𝟙 (Y a)) = DL a • 𝟙 (𝟙_ (Center C)))
+    (hDR : ∀ a, rightTrace (Y a) (Y' a) (𝟙 (Y a)) = DR a • 𝟙 (𝟙_ (Center C))) :
     ∑ a, DL a * DR a = (∑ i, dL i * dR i) ^ 2 := by
   classical
   have hXf : SquaredNorm.IsFrame k X :=
     ⟨fun i => HasScalarEnd.of_exists_smul (h0 i) (h.scalar i), fun i j hij f => h.orth.eq_zero hij f⟩
   have hYf : SquaredNorm.IsFrame k Y :=
     ⟨fun a => HasScalarEnd.of_exists_smul (hY0 a) (hY.scalar a), fun a b hab f => hY.orth.eq_zero hab f⟩
-  have hD : ∀ a, Nonempty (SquaredNorm.Decomp X ((DrinfeldCenter.forget C).obj (Y a))) :=
+  have hD : ∀ a, Nonempty (SquaredNorm.Decomp X ((Center.forget C).obj (Y a))) :=
     fun a => (h.decomp _).elim fun D => SquaredNorm.Decomp.nonempty_of_decomposition D
   have hE : ∀ i, Nonempty (SquaredNorm.Decomp Y (inductionCenter X' (X i) h)) :=
     fun i => (hY.decomp _).elim fun E => SquaredNorm.Decomp.nonempty_of_decomposition E
-  have D : ∀ a, SquaredNorm.Decomp X ((DrinfeldCenter.forget C).obj (Y a)) :=
+  have D : ∀ a, SquaredNorm.Decomp X ((Center.forget C).obj (Y a)) :=
     fun a => (hD a).some
   have E : ∀ i, SquaredNorm.Decomp Y (inductionCenter X' (X i) h) := fun i => (hE i).some
   have hinj : ∀ {a b : k}, a • 𝟙 (𝟙_ C) = b • 𝟙 (𝟙_ C) → a = b := by
@@ -291,13 +291,13 @@ theorem sum_leftTrace_mul_rightTrace_drinfeldCenter
   let P₂ : ∀ i, ExactPairing (inductionCenter X' (X' i) h) (inductionCenter X' (X i) h) :=
     fun i => inductionPairing X' (X' i) (X i) h dR hR hdR
   let N : A → ι → k := fun a i =>
-    ∑ c, SquaredNorm.theta' (k := k) X' ((DrinfeldCenter.forget C).obj (Y' a)) (D a) i c c
+    ∑ c, SquaredNorm.theta' (k := k) X' ((Center.forget C).obj (Y' a)) (D a) i c c
   have hA : ∀ a, DL a = ∑ i, N a i * dL i := by
     intro a
     apply hinj
-    have e1 := leftTrace_id_eq_sum_theta' X' ((DrinfeldCenter.forget C).obj (Y' a)) (D a) hXf
-    have e2 := congrArg (fun f => (DrinfeldCenter.forget C).map f) (hDL a)
-    simp only [map_leftTrace_forget, DrinfeldCenter.forget_map_smul,
+    have e1 := leftTrace_id_eq_sum_theta' X' ((Center.forget C).obj (Y' a)) (D a) hXf
+    have e2 := congrArg (fun f => (Center.forget C).map f) (hDL a)
+    simp only [map_leftTrace_forget, Center.forget_map_smul,
       CategoryTheory.Functor.map_id] at e2
     rw [e1] at e2
     rw [Finset.sum_smul]
@@ -307,14 +307,14 @@ theorem sum_leftTrace_mul_rightTrace_drinfeldCenter
     intro i
     apply hinj
     have e1 := SquaredNorm.rightTrace_id_eq_sum Y' (inductionCenter X' (X' i) h) (E i) hYf
-    have e2 := congrArg (fun f => (DrinfeldCenter.forget C).map f) e1
-    have e3 : (DrinfeldCenter.forget C).map (rightTrace (inductionCenter X' (X i) h)
+    have e2 := congrArg (fun f => (Center.forget C).map f) e1
+    have e3 : (Center.forget C).map (rightTrace (inductionCenter X' (X i) h)
         (inductionCenter X' (X' i) h) (𝟙 _)) = (dR i * ∑ l, dL l * dR l) • 𝟙 (𝟙_ C) := by
       rw [map_rightTrace_forget, CategoryTheory.Functor.map_id]
       let Q₁ : ExactPairing (indObj X X' (X i)) (indObj X X' (X' i)) :=
-        forgetPairing (inductionCenter X' (X i) h) (inductionCenter X' (X' i) h)
+        CategoryTheory.Center.forgetPairing (inductionCenter X' (X i) h) (inductionCenter X' (X' i) h)
       let Q₂ : ExactPairing (indObj X X' (X' i)) (indObj X X' (X i)) :=
-        forgetPairing (inductionCenter X' (X' i) h) (inductionCenter X' (X i) h)
+        CategoryTheory.Center.forgetPairing (inductionCenter X' (X' i) h) (inductionCenter X' (X i) h)
       exact rightTrace_id_indObj X' (X i) (X' i) (fun l => (dR l)⁻¹) rfl rfl
         (fun l => inv_ne_zero (hdR l)) dL dR (dR i) hL hR (hR i)
     rw [e3] at e2
@@ -324,7 +324,7 @@ theorem sum_leftTrace_mul_rightTrace_drinfeldCenter
     have e4 : SquaredNorm.tau (k := k) Y' (inductionCenter X' (X' i) h) (E i) a = N a i :=
       sum_theta_eq_sum_theta' X' h Y' i (fun l => (dR l)⁻¹) rfl rfl
         (fun l => inv_ne_zero (hdR l)) hXf hYf a (D a) (E i)
-    rw [e4, hDR a, DrinfeldCenter.forget_map_smul, DrinfeldCenter.forget_map_smul, smul_smul]
+    rw [e4, hDR a, Center.forget_map_smul, Center.forget_map_smul, smul_smul]
     rfl
   calc ∑ a, DL a * DR a = ∑ a, ∑ i, dL i * (N a i * DR a) := by
         refine Finset.sum_congr rfl fun a _ => ?_

@@ -43,7 +43,7 @@ instance (M : Modules A) : IsIso (swap P M) :=
 @[reassoc] theorem swap_unit :
     swap P (𝟙_ (Modules A)) ≫ (λ_ P.1).hom.hom = (ρ_ P.1).hom.hom := by
   change ((P.2.β (𝟙_ _)).hom ≫ (λ_ P.1).hom).hom = _
-  rw [FusionCenter.halfBraiding_unit, assoc, Iso.inv_hom_id, comp_id]
+  rw [HalfBraiding.β_unit_hom, assoc, Iso.inv_hom_id, comp_id]
 
 @[reassoc] theorem swap_pair (M N : Modules A) :
     (α_ P.1 M N).hom.hom ≫ swap P (M ⊗ N) ≫ (α_ M N P.1).hom.hom =

@@ -12,6 +12,7 @@ public import CatLib.Modular.Cyclotomic
 public import CatLib.TensorCategory.SphericalDimNeZero.Properties
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-!
@@ -26,8 +27,8 @@ objects of `C`, each with two structures (`CatLib.TensorCategory.SphericalCover.
 * `CatLib.TensorCategory.SphericalCover.globalDim_mem_maxCyclotomic`: in characteristic zero the global
   dimension of `C` lies in the maximal cyclotomic subfield of `k`. Twice it is the dimension of
   the spherical cover, which is a Gauss sum of the Drinfeld centre of the cover
-  (`CatLib.TensorCategory.DrinfeldCenter.gaussSum_pivotalTwist_one`), a modular category
-  (`CatLib.TensorCategory.DrinfeldCenter.isModular_pivotalTwist`), and Gauss sums of pre-modular categories
+  (`CatLib.TensorCategory.Center.gaussSum_pivotalTwist_one`), a modular category
+  (`CatLib.TensorCategory.Center.isModular_pivotalTwist`), and Gauss sums of pre-modular categories
   are cyclotomic (`CatLib.TensorCategory.IsPremodular.gaussSum_mem_maxCyclotomic`).
 -/
 
@@ -82,8 +83,8 @@ theorem globalDim_mem_maxCyclotomic [CharZero k] : globalDim k C ∈ maxCyclotom
   have hdim : ChosenPivotal.categoryDim k
       (fun a : SimpleClass (SphericalCover C) => a.rep) ≠ 0 :=
     ChosenPivotal.categoryDim_out_ne_zero k
-  have hg := DrinfeldCenter.gaussSum_pivotalTwist_one k hP hdim
-  have hmod := DrinfeldCenter.isModular_pivotalTwist k hP hdim
+  have hg := Center.gaussSum_pivotalTwist_one k hP hdim
+  have hmod := Center.isModular_pivotalTwist k hP hdim
   have hmem := IsPremodular.gaussSum_mem_maxCyclotomic k hmod.1 1
   rw [hg, ← globalDim_eq_categoryDim, globalDim_eq_two_mul k h2] at hmem
   have h3 : (2 : k)⁻¹ ∈ maxCyclotomic k := Subfield.inv_mem _ (ofNat_mem (maxCyclotomic k) 2)

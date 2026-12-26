@@ -12,6 +12,7 @@ public import CatLib.CategoryTheory.Semisimple.SchurMultiplicity
 public import CatLib.CategoryTheory.Semisimple.TensorClass
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-! # The matrix of the forgetful functor from the Drinfeld centre -/
 
@@ -44,7 +45,7 @@ theorem finrank_hom_tensor_decomp_left (h : IsSplitSemisimple k X) (h0 : ∀ i, 
 
 variable [MonoidalLinear k C]
 
-variable {A : Type*} [Fintype A] {Y : A → DrinfeldCenter C}
+variable {A : Type*} [Fintype A] {Y : A → Center C}
 
 omit [Fintype ι] in
 /-- **Multiplicities under the forgetful functor.** The multiplicity of `X j` in the underlying
@@ -52,13 +53,13 @@ object of an object `Z` of the Drinfeld centre is the sum over the family `Y` of
 the multiplicity of `Y a` in `Z` times the multiplicity of `X j` in the underlying object of
 `Y a`. -/
 theorem finrank_hom_forget (h : IsSplitSemisimple k X) (h0 : ∀ i, 𝟙 (X i) ≠ 0)
-    (hY : IsSplitSemisimple k Y) (hY0 : ∀ a, 𝟙 (Y a) ≠ 0) (Z : DrinfeldCenter C) (j : ι) :
-    Module.finrank k (X j ⟶ (DrinfeldCenter.forget C).obj Z) =
+    (hY : IsSplitSemisimple k Y) (hY0 : ∀ a, 𝟙 (Y a) ≠ 0) (Z : Center C) (j : ι) :
+    Module.finrank k (X j ⟶ (Center.forget C).obj Z) =
       ∑ a, Module.finrank k (Y a ⟶ Z) *
-        Module.finrank k (X j ⟶ (DrinfeldCenter.forget C).obj (Y a)) := by
-  have hfin : ∀ a, Module.Finite k (X j ⟶ (DrinfeldCenter.forget C).obj (Y a)) := fun a =>
+        Module.finrank k (X j ⟶ (Center.forget C).obj (Y a)) := by
+  have hfin : ∀ a, Module.Finite k (X j ⟶ (Center.forget C).obj (Y a)) := fun a =>
     (h.decomp _).some.finite_hom h.orth h.scalar h0 j
-  exact (hY.decomp Z).some.finrank_hom_map (DrinfeldCenter.forget C) hY.orth hY.scalar hY0 (X j)
+  exact (hY.decomp Z).some.finrank_hom_map (Center.forget C) hY.orth hY.scalar hY0 (X j)
 
 variable (X' : ι → C) [∀ i, ExactPairing (X i) (X' i)] [RigidCategory C]
   [∀ i, HasBiproduct (summand X X' (X i))]
@@ -69,13 +70,13 @@ the underlying object of `Y a` is the multiplicity of `X j` in `⨁ₜ X' t ⊗ 
 underlying object of the induction of `X i`. -/
 theorem sum_finrank_hom_forget_mul_eq_finrank_indObj (h : IsSplitSemisimple k X)
     (h0 : ∀ i, 𝟙 (X i) ≠ 0) (hY : IsSplitSemisimple k Y) (hY0 : ∀ a, 𝟙 (Y a) ≠ 0) (i j : ι) :
-    ∑ a, Module.finrank k (X i ⟶ (DrinfeldCenter.forget C).obj (Y a)) *
-        Module.finrank k (X j ⟶ (DrinfeldCenter.forget C).obj (Y a)) =
+    ∑ a, Module.finrank k (X i ⟶ (Center.forget C).obj (Y a)) *
+        Module.finrank k (X j ⟶ (Center.forget C).obj (Y a)) =
       ∑ t, Module.finrank k (X j ⟶ X' t ⊗ X i ⊗ X t) := by
-  let I : DrinfeldCenter C := induction X' (X i) h
+  let I : Center C := induction X' (X i) h
   have h1 := finrank_hom_forget h h0 hY hY0 I j
   have h2 : ∀ a, Module.finrank k (Y a ⟶ I) =
-      Module.finrank k (X i ⟶ (DrinfeldCenter.forget C).obj (Y a)) := fun a => by
+      Module.finrank k (X i ⟶ (Center.forget C).obj (Y a)) := fun a => by
     rw [← (hY.decomp I).some.finrank_hom_comm hY.orth hY.scalar hY0 a]
     exact finrank_induction_hom X' h (Y a)
   rw [Finset.sum_congr rfl fun a _ => by rw [h2 a]] at h1
@@ -89,8 +90,8 @@ theorem sum_finrank_hom_forget_mul_eq_finrank_indObj (h : IsSplitSemisimple k X)
 through the summands `X u` of `X' t ⊗ X i`. -/
 theorem sum_finrank_hom_forget_mul' (h : IsSplitSemisimple k X) (h0 : ∀ i, 𝟙 (X i) ≠ 0)
     (hY : IsSplitSemisimple k Y) (hY0 : ∀ a, 𝟙 (Y a) ≠ 0) (i j : ι) :
-    ∑ a, Module.finrank k (X i ⟶ (DrinfeldCenter.forget C).obj (Y a)) *
-        Module.finrank k (X j ⟶ (DrinfeldCenter.forget C).obj (Y a)) =
+    ∑ a, Module.finrank k (X i ⟶ (Center.forget C).obj (Y a)) *
+        Module.finrank k (X j ⟶ (Center.forget C).obj (Y a)) =
       ∑ t, ∑ u, Module.finrank k (X u ⟶ X' t ⊗ X i) * Module.finrank k (X j ⟶ X u ⊗ X t) := by
   rw [sum_finrank_hom_forget_mul_eq_finrank_indObj X' h h0 hY hY0 i j]
   refine Finset.sum_congr rfl fun t _ => ?_
@@ -107,12 +108,12 @@ variable (k : Type w') [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [
 /-- The multiplicity of the chosen representative of a class `x` of simple objects of `C` in the
 underlying object of the chosen representative of a class `z` of simple objects of the Drinfeld
 centre of `C`: the matrix of the forgetful functor on the classes of simple objects. -/
-noncomputable def forgetMult (z : SimpleClass (DrinfeldCenter C)) (x : SimpleClass C) : ℕ :=
-  Module.finrank k (x.rep ⟶ (DrinfeldCenter.forget C).obj z.rep)
+noncomputable def forgetMult (z : SimpleClass (Center C)) (x : SimpleClass C) : ℕ :=
+  Module.finrank k (x.rep ⟶ (Center.forget C).obj z.rep)
 
-variable [AdmitsFusion k C] [AdmitsFusion k (DrinfeldCenter C)]
+variable [AdmitsFusion k C] [AdmitsFusion k (Center C)]
 
-variable [Fintype (SimpleClass C)] [Fintype (SimpleClass (DrinfeldCenter C))]
+variable [Fintype (SimpleClass C)] [Fintype (SimpleClass (Center C))]
 
 /-- **The induction identity for the matrix of the forgetful functor.** For classes `x`, `y` of
 simple objects of `C`: the sum over the classes `z` of simple objects of the Drinfeld centre of
@@ -125,7 +126,7 @@ theorem sum_forgetMult_mul_forgetMult' (x y : SimpleClass C) :
         fusionMultiplicity k (SimpleClass.dual k t).rep x.rep u.rep *
           fusionMultiplicity k u.rep t.rep y.rep := by
   have hC : AdmitsFusion k C := inferInstance
-  have hZ : AdmitsFusion k (DrinfeldCenter C) := inferInstance
+  have hZ : AdmitsFusion k (Center C) := inferInstance
   obtain ⟨R⟩ := AdmitsMultitensor.hasDuals (k := k) (C := C)
   let X' : SimpleClass C → C := fun t => (SimpleClass.dual k t).rep
   let _ : ∀ t : SimpleClass C, ExactPairing t.rep (X' t) := fun t =>

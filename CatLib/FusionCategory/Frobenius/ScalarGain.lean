@@ -33,7 +33,7 @@ variable (t : WordCoordinates s p v)
 include t in
 theorem left (hx : Word X) : s.good (λ_ X).hom := by
   obtain ⟨c, hc⟩ := s.cross hx
-  have eq : (c.β (𝟙_ C)).hom = (ρ_ X).hom ≫ (λ_ X).inv := halfBraiding_unit ⟨X, c⟩
+  have eq : (c.β (𝟙_ C)).hom = (ρ_ X).hom ≫ (λ_ X).inv := c.β_unit_hom
   have h : (c.β (𝟙_ C)).inv ≫ (ρ_ X).hom = (λ_ X).hom := by
     rw [Iso.inv_comp_eq, eq, Category.assoc, Iso.inv_hom_id, Category.comp_id]
   rw [← h]

@@ -6,6 +6,7 @@ module
 public import CatLib.FusionCategory.ModularExtension.Relative.Frame
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 /-!
 # The central embedding of local modules
 
@@ -29,7 +30,7 @@ variable {P : Type u} [Category.{v} P] [MonoidalCategory P] [BraidedCategory P] 
 /-- The functor from the local modules over a separable commutative algebra, with the reverse
 braiding, to the Drinfeld centre of the category of modules. -/
 noncomputable def revLift (hA : IsSeparableAlgebra A) :
-    RevBraided (LocalMod A) ⥤ DrinfeldCenter (ProjMod A) :=
+    RevBraided (LocalMod A) ⥤ Center (ProjMod A) :=
   centerLift hA
 
 /-- The local modules with the reverse braiding are embedded in the category of modules. -/
@@ -54,11 +55,11 @@ noncomputable instance (hA : IsSeparableAlgebra A) : (revLift hA).Braided :=
 /-- The free local modules along a functor `d` are the free modules on its values. -/
 theorem freeFunctor_revLift {D : Type u₁} [Category.{v₁} D] [MonoidalCategory D] [BraidedCategory D]
     (d : D ⥤ P) [d.Braided] (hd : ∀ c, Centralize (d.obj c) A) (hA : IsSeparableAlgebra A) :
-    MonoidallyIso (d ⋙ ProjMod.central A ⋙ DrinfeldCenter.forget (ProjMod A))
-      (RevBraided.toRev (freeFunctor d hd) ⋙ revLift hA ⋙ DrinfeldCenter.forget (ProjMod A)) := by
+    MonoidallyIso (d ⋙ ProjMod.central A ⋙ Center.forget (ProjMod A))
+      (RevBraided.toRev (freeFunctor d hd) ⋙ revLift hA ⋙ Center.forget (ProjMod A)) := by
   let r : RevBraided (LocalMod A) ⥤ ProjMod A := toProjMod hA
   let _ : r.Monoidal := toProjMod_monoidal hA
-  have h : MonoidallyIso (revLift hA ⋙ DrinfeldCenter.forget (ProjMod A)) r := by
+  have h : MonoidallyIso (revLift hA ⋙ Center.forget (ProjMod A)) r := by
     refine ⟨Iso.refl _, ⟨?_, fun X Y => ?_⟩⟩
     · exact (Category.comp_id _).trans (Category.id_comp _)
     · exact (Category.comp_id _).trans ((Category.id_comp _).trans

@@ -11,6 +11,8 @@ public import CatLib.FusionCategory.Witt.CondensationFPdim
 public import CatLib.FusionCategory.Witt.LocalFactor
 
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # A fusion category as the modules over a central algebra
@@ -60,34 +62,35 @@ namespace FreeMod
 
 variable {P : Type u} [Category.{v} P] [MonoidalCategory P] [BraidedCategory P]
   {M : Type u₂} [Category.{v} M] [MonoidalCategory M]
-  (G : P ⥤ DrinfeldCenter M) [G.Braided] {E : P}
-  (e : (G ⋙ DrinfeldCenter.forget M).obj E ⟶ 𝟙_ M)
+  (G : P ⥤ Center M) [G.Braided] {E : P}
+  (e : (G ⋙ Center.forget M).obj E ⟶ 𝟙_ M)
 
 /-- Evaluating the factor `E` is compatible with a right factor when the functor factors through
 a braided functor to the Drinfeld centre. -/
 theorem μ_slide_evalAt_of_central (V W : P) :
-    Functor.LaxMonoidal.μ (G ⋙ DrinfeldCenter.forget M) (V ⊗ E) W ≫
-        (G ⋙ DrinfeldCenter.forget M).map (slide E V W) ≫
-          evalAt (G ⋙ DrinfeldCenter.forget M) e (V ⊗ W) =
-      evalAt (G ⋙ DrinfeldCenter.forget M) e V ▷ (G ⋙ DrinfeldCenter.forget M).obj W ≫
-        Functor.LaxMonoidal.μ (G ⋙ DrinfeldCenter.forget M) V W := by
-  let Φ := G ⋙ DrinfeldCenter.forget M
-  let b := DrinfeldCenter.halfBraiding (G.obj W) (Φ.obj E)
+    Functor.LaxMonoidal.μ (G ⋙ Center.forget M) (V ⊗ E) W ≫
+        (G ⋙ Center.forget M).map (slide E V W) ≫
+          evalAt (G ⋙ Center.forget M) e (V ⊗ W) =
+      evalAt (G ⋙ Center.forget M) e V ▷ (G ⋙ Center.forget M).obj W ≫
+        Functor.LaxMonoidal.μ (G ⋙ Center.forget M) V W := by
+  let Φ := G ⋙ Center.forget M
+  let b := (G.obj W).2.β (Φ.obj E)
   have hb : Functor.LaxMonoidal.μ Φ E W ≫ Φ.map (β_ W E).inv =
       b.inv ≫ Functor.LaxMonoidal.μ Φ W E := by
-    have h := congrArg (DrinfeldCenter.forget M).map (Functor.LaxBraided.braided (F := G) W E)
-    rw [Functor.map_comp, Functor.map_comp, DrinfeldCenter.forget_map_braiding_hom] at h
+    have h := congrArg (Center.forget M).map (Functor.LaxBraided.braided (F := G) W E)
+    rw [Functor.map_comp, Functor.map_comp, Center.forget_map_braiding_hom] at h
     have h1 : Functor.LaxMonoidal.μ Φ W E ≫ Φ.map (β_ W E).hom =
         b.hom ≫ Functor.LaxMonoidal.μ Φ E W := by
       exact (congrArg (· ≫ Φ.map (β_ W E).hom) (Category.id_comp _)).trans
         (h.trans (congrArg (b.hom ≫ ·) (Category.id_comp _).symm))
-    rw [← cancel_mono (Φ.map (β_ W E).hom), Category.assoc, Category.assoc, h1,
+    apply (cancel_mono (Φ.map (β_ W E).hom)).mp
+    rw [Category.assoc, Category.assoc, h1,
       Iso.inv_hom_id_assoc, ← Functor.map_comp, Iso.inv_hom_id, Φ.map_id, Category.comp_id]
   have hn : b.inv ≫ Φ.obj W ◁ e = e ▷ Φ.obj W ≫ (λ_ (Φ.obj W)).hom ≫ (ρ_ (Φ.obj W)).inv := by
-    have h := DrinfeldCenter.halfBraiding_naturality (G.obj W) e
-    have h1 : (DrinfeldCenter.halfBraiding (G.obj W) (𝟙_ M)).hom =
+    have h := (G.obj W).2.naturality e
+    have h1 : ((G.obj W).2.β (𝟙_ M)).hom =
         (ρ_ (Φ.obj W)).hom ≫ (λ_ (Φ.obj W)).inv :=
-      HalfBraiding.β_tensorUnit_hom_eq (show Center M from G.obj W).2
+      HalfBraiding.β_unit_hom (show Center M from G.obj W).2
     rw [h1] at h
     have h2 : Φ.obj W ◁ e ≫ (ρ_ (Φ.obj W)).hom ≫ (λ_ (Φ.obj W)).inv = b.hom ≫ e ▷ Φ.obj W := h
     rw [Iso.inv_comp_eq, ← reassoc_of% h2, Iso.inv_hom_id_assoc, Iso.hom_inv_id, Category.comp_id]
@@ -150,20 +153,20 @@ functor with underlying functor `F : P ⥤ M`, and `e : F A ⟶ 𝟙` a morphism
 condensable algebra `A`. If every morphism `F X ⟶ 𝟙` factors through `e` by a morphism `X ⟶ A`, and
 the dimension of `M` is at most that of the category of `A`-modules, then the modules over `A` are
 monoidally equivalent to `M`, the free module on `V` corresponding to `F V`. -/
-theorem exists_equivalence_of_central (hA : IsCondensable k A) (G : P ⥤ DrinfeldCenter M)
-    [G.Braided] [(G ⋙ DrinfeldCenter.forget M).Additive]
-    [(G ⋙ DrinfeldCenter.forget M).Linear k]
-    (e : (G ⋙ DrinfeldCenter.forget M).obj A ⟶ 𝟙_ M)
-    (he₁ : Functor.LaxMonoidal.ε (G ⋙ DrinfeldCenter.forget M) ≫
-      (G ⋙ DrinfeldCenter.forget M).map η[A] ≫ e = 𝟙 (𝟙_ M))
-    (he₂ : Functor.LaxMonoidal.μ (G ⋙ DrinfeldCenter.forget M) A A ≫
-      (G ⋙ DrinfeldCenter.forget M).map μ[A] ≫ e = (e ⊗ₘ e) ≫ (λ_ (𝟙_ M)).hom)
-    (he₃ : ∀ (X : P) (g : (G ⋙ DrinfeldCenter.forget M).obj X ⟶ 𝟙_ M),
-      ∃ h : X ⟶ A, (G ⋙ DrinfeldCenter.forget M).map h ≫ e = g)
+theorem exists_equivalence_of_central (hA : IsCondensable k A) (G : P ⥤ Center M)
+    [G.Braided] [(G ⋙ Center.forget M).Additive]
+    [(G ⋙ Center.forget M).Linear k]
+    (e : (G ⋙ Center.forget M).obj A ⟶ 𝟙_ M)
+    (he₁ : Functor.LaxMonoidal.ε (G ⋙ Center.forget M) ≫
+      (G ⋙ Center.forget M).map η[A] ≫ e = 𝟙 (𝟙_ M))
+    (he₂ : Functor.LaxMonoidal.μ (G ⋙ Center.forget M) A A ≫
+      (G ⋙ Center.forget M).map μ[A] ≫ e = (e ⊗ₘ e) ≫ (λ_ (𝟙_ M)).hom)
+    (he₃ : ∀ (X : P) (g : (G ⋙ Center.forget M).obj X ⟶ 𝟙_ M),
+      ∃ h : X ⟶ A, (G ⋙ Center.forget M).map h ≫ e = g)
     (hFP : FPdimCat k M * FPdim A ≤ FPdimCat k P) :
     ∃ (K : ProjMod A ⥤ M) (_ : K.Monoidal), K.IsEquivalence ∧ K.Additive ∧ K.Linear k ∧
-      Functor.MonoidallyIso (free A ⋙ K) (G ⋙ DrinfeldCenter.forget M) := by
-  let Φ := G ⋙ DrinfeldCenter.forget M
+      Functor.MonoidallyIso (free A ⋙ K) (G ⋙ Center.forget M) := by
+  let Φ := G ⋙ Center.forget M
   let _ : Linear k (Karoubi M) := Karoubi.linear k
   have : IsIdempotentComplete M :=
     SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite (k := k)

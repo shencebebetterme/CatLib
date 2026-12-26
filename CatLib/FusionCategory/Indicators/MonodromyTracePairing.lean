@@ -89,7 +89,7 @@ theorem halfBraiding_coevaluation_slide (W : Center C) (V : C) :
       𝟙 W.1 ⊗≫ cup ▷ W.1 ⊗≫ V ◁ (W.2.β T).inv ⊗≫ 𝟙 (V ⊗ (W.1 ⊗ T)) := by
   intro T cup
   have h := W.2.naturality cup
-  rw [halfBraiding_unit W] at h
+  rw [W.2.β_unit_hom] at h
   calc
     _ = 𝟙 W.1 ⊗≫ W.1 ◁ cup ⊗≫ (W.2.β V).hom ▷ T ⊗≫
       V ◁ ((W.2.β T).hom ≫ (W.2.β T).inv) ⊗≫ 𝟙 _ := by rw [Iso.hom_inv_id]; monoidal

@@ -16,6 +16,7 @@ public import CatLib.TensorCategory.Center.Factorization.Properties
 public import CatLib.TensorCategory.SplittingFamily.Properties
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-! # A braided fusion category inside its Drinfeld centre, on classes of simple objects -/
 
@@ -107,43 +108,44 @@ theorem _root_.CatLib.SimpleClass.fusionCoeff_out_mapOfFull [AdmitsLocallyFinite
 
 end Monoidal
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 section Embedding
 
 variable (k : Type w) [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [Preadditive C]
   [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
-  [BraidedCategory C] [AdmitsFusion k C] [AdmitsFusion k (DrinfeldCenter C)]
+  [BraidedCategory C] [AdmitsFusion k C] [AdmitsFusion k (Center C)]
 
 /-- The map `[X] ↦ [(X, c_{X,–})]` from the classes of simple objects of a braided fusion
 category `C` to those of its Drinfeld centre, a fusion category itself, induced by the embedding
-`ofBraided C`. -/
-noncomputable def ofBraidedClass (a : SimpleClass C) : SimpleClass (DrinfeldCenter C) :=
+`Center.ofBraided C`. -/
+noncomputable def ofBraidedClass (a : SimpleClass C) : SimpleClass (Center C) :=
   have := faithful_ofBraided (C := C)
   have := full_ofBraided (C := C)
   have := additive_ofBraided (C := C)
   have := linear_ofBraided (C := C) k
-  SimpleClass.mapOfFull k (ofBraided C) a
+  SimpleClass.mapOfFull k (Center.ofBraided C) a
 
 /-- The map from the classes of simple objects of a braided fusion category to those of its
 Drinfeld centre is injective. -/
 theorem ofBraidedClass_injective :
-    Function.Injective (ofBraidedClass k : SimpleClass C → SimpleClass (DrinfeldCenter C)) := by
+    Function.Injective (ofBraidedClass k : SimpleClass C → SimpleClass (Center C)) := by
   have := faithful_ofBraided (C := C)
   have := full_ofBraided (C := C)
   have := additive_ofBraided (C := C)
   have := linear_ofBraided (C := C) k
-  exact SimpleClass.mapOfFull_injective k (ofBraided C)
+  exact SimpleClass.mapOfFull_injective k (Center.ofBraided C)
 
 /-- The class of the unit object of a braided fusion category is sent to the class of the unit
 object of the Drinfeld centre. -/
 theorem ofBraidedClass_unit :
-    ofBraidedClass k (SimpleClass.unit C k) = SimpleClass.unit (DrinfeldCenter C) k := by
+    ofBraidedClass k (SimpleClass.unit C k) = SimpleClass.unit (Center C) k := by
   have := faithful_ofBraided (C := C)
   have := full_ofBraided (C := C)
   have := additive_ofBraided (C := C)
   have := linear_ofBraided (C := C) k
-  exact SimpleClass.mapOfFull_unit k (ofBraided C)
+  exact SimpleClass.mapOfFull_unit k (Center.ofBraided C)
 
 /-- The map from the classes of simple objects of a braided fusion category to those of its
 Drinfeld centre commutes with the passage to the dual class. -/
@@ -153,15 +155,15 @@ theorem ofBraidedClass_dual (a : SimpleClass C) :
   have := full_ofBraided (C := C)
   have := additive_ofBraided (C := C)
   have := linear_ofBraided (C := C) k
-  exact SimpleClass.mapOfFull_dual k (ofBraided C) a
+  exact SimpleClass.mapOfFull_dual k (Center.ofBraided C) a
 
 /-- **The fusion rules of a braided fusion category inside its Drinfeld centre.** The class `w`
 of simple objects of the centre occurs in the product of the images of the classes `a` and `b`
 of `C` with multiplicity the sum of the `N_{a b}^c` over the classes `c` of `C` with
 image `w`. -/
 theorem fusionCoeff_out_ofBraidedClass [Fintype (SimpleClass C)]
-    [DecidableEq (SimpleClass (DrinfeldCenter C))] (a b : SimpleClass C)
-    (w : SimpleClass (DrinfeldCenter C)) :
+    [DecidableEq (SimpleClass (Center C))] (a b : SimpleClass C)
+    (w : SimpleClass (Center C)) :
     fusionMultiplicity k (ofBraidedClass k a).rep (ofBraidedClass k b).rep w.rep =
       ∑ c : SimpleClass C, fusionMultiplicity k a.rep b.rep c.rep *
         (if ofBraidedClass k c = w then 1 else 0) := by
@@ -170,8 +172,8 @@ theorem fusionCoeff_out_ofBraidedClass [Fintype (SimpleClass C)]
   have := additive_ofBraided (C := C)
   have := linear_ofBraided (C := C) k
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (DrinfeldCenter C))
-  exact SimpleClass.fusionCoeff_out_mapOfFull k (ofBraided C) a b w
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (Center C))
+  exact SimpleClass.fusionCoeff_out_mapOfFull k (Center.ofBraided C) a b w
 
 /-- The fusion multiplicities of the images in the Drinfeld centre of three classes of simple
 objects of a braided fusion category are those of the classes. -/
@@ -190,6 +192,6 @@ theorem fusionCoeff_out_ofBraidedClass_ofBraidedClass (a b c : SimpleClass C) :
 
 end Embedding
 
-end DrinfeldCenter
+end Center
 
 end CatLib.TensorCategory

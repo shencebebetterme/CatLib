@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.ModularExtension.Relative.Reconstruction
 public import CatLib.FusionCategory.ModularExtension.Relative.Sections
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # Local modules over the canonical algebra from three functors to a Drinfeld centre
@@ -38,11 +39,11 @@ namespace CatLib.TensorCategory
 composition with the forgetful functor is full and faithful. -/
 structure IsCentralEmbedding {M : Type u₂} [Category.{v₁} M] [Preadditive M] [Linear ℂ M]
     {F : Type u₅} [Category.{v} F] [Preadditive F] [Linear ℂ F] [MonoidalCategory F]
-    [MonoidalPreadditive F] [MonoidalLinear ℂ F] (x : M ⥤ DrinfeldCenter F) : Prop where
+    [MonoidalPreadditive F] [MonoidalLinear ℂ F] (x : M ⥤ Center F) : Prop where
   additive : x.Additive
   linear : x.Linear ℂ
-  full : (x ⋙ DrinfeldCenter.forget F).Full
-  faithful : (x ⋙ DrinfeldCenter.forget F).Faithful
+  full : (x ⋙ Center.forget F).Full
+  faithful : (x ⋙ Center.forget F).Faithful
 
 namespace canonicalAlgebra
 
@@ -73,22 +74,22 @@ variable {B : Type u₁} [Category.{v₁} B] [Preadditive B] [Linear ℂ B] [Mon
 /-- The theorem for extensions of a category in the Deligne product. -/
 theorem isEquivalentExtension_freeFunctor (hM₁ : HasTrivialMugerCenter M₁)
     (hM₂ : HasTrivialMugerCenter M₂) (hA : IsCondensable ℂ A) (i : canonicalAlgebra ι₁ ι₂ T ≅ A)
-    [IsMonHom i.hom] (x₁ : RevBraided M₁ ⥤ DrinfeldCenter F) [x₁.Braided]
-    (hx₁ : IsCentralEmbedding x₁) (x₂ : M₂ ⥤ DrinfeldCenter F) [x₂.Braided]
-    (hx₂ : IsCentralEmbedding x₂) (w : RevBraided W ⥤ DrinfeldCenter F) [w.Braided]
+    [IsMonHom i.hom] (x₁ : RevBraided M₁ ⥤ Center F) [x₁.Braided]
+    (hx₁ : IsCentralEmbedding x₁) (x₂ : M₂ ⥤ Center F) [x₂.Braided]
+    (hx₂ : IsCentralEmbedding x₂) (w : RevBraided W ⥤ Center F) [w.Braided]
     (hw : IsCentralEmbedding w)
     (hc : ∀ X Y, Centralize (x₁.obj X) (x₂.obj Y)) (hw₁ : ∀ X Y, Centralize (x₁.obj X) (w.obj Y))
     (hw₂ : ∀ X Y, Centralize (x₂.obj X) (w.obj Y))
-    (hσ : MonoidallyIso (RevBraided.toRev ι₁ ⋙ x₁ ⋙ DrinfeldCenter.forget F)
-      (ι₂ ⋙ x₂ ⋙ DrinfeldCenter.forget F))
-    (hJ : ∀ X Y, Nonempty ((x₁ ⋙ DrinfeldCenter.forget F).obj X ≅
-      (x₂ ⋙ DrinfeldCenter.forget F).obj Y) → ∃ b : B, Nonempty (Y ≅ ι₂.obj b))
+    (hσ : MonoidallyIso (RevBraided.toRev ι₁ ⋙ x₁ ⋙ Center.forget F)
+      (ι₂ ⋙ x₂ ⋙ Center.forget F))
+    (hJ : ∀ X Y, Nonempty ((x₁ ⋙ Center.forget F).obj X ≅
+      (x₂ ⋙ Center.forget F).obj Y) → ∃ b : B, Nonempty (Y ≅ ι₂.obj b))
     (hF : FPdimCat ℂ F * FPdimCat ℂ B ≤ FPdimCat ℂ M₁ * FPdimCat ℂ M₂)
     (hW : FPdimCat ℂ M₁ * FPdimCat ℂ M₂ ≤ FPdimCat ℂ W * FPdimCat ℂ B ^ 2)
     (d : D ⥤ P) [d.Braided] (hd : ∀ c, Centralize (d.obj c) A) (j : D ⥤ W) [j.Braided]
-    (hj : ∀ (Φ : P ⥤ DrinfeldCenter F) [Φ.Braided], MonoidallyIso (fstFunctor T ⋙ Φ) x₁ →
-      MonoidallyIso (sndFunctor T ⋙ Φ) x₂ → MonoidallyIso (d ⋙ Φ ⋙ DrinfeldCenter.forget F)
-        (RevBraided.toRev j ⋙ w ⋙ DrinfeldCenter.forget F)) :
+    (hj : ∀ (Φ : P ⥤ Center F) [Φ.Braided], MonoidallyIso (fstFunctor T ⋙ Φ) x₁ →
+      MonoidallyIso (sndFunctor T ⋙ Φ) x₂ → MonoidallyIso (d ⋙ Φ ⋙ Center.forget F)
+        (RevBraided.toRev j ⋙ w ⋙ Center.forget F)) :
     IsEquivalentExtension (freeFunctor d hd) j := by
   obtain ⟨_, _, _, _⟩ := hx₁
   obtain ⟨_, _, _, _⟩ := hx₂
@@ -112,23 +113,23 @@ theorem isEquivalentExtension_freeFunctor (hM₁ : HasTrivialMugerCenter M₁)
 /-- The theorem for extensions of a category in the first factor. -/
 theorem isEquivalentExtension_fst (hM₁ : HasTrivialMugerCenter M₁)
     (hM₂ : HasTrivialMugerCenter M₂) (hA : IsCondensable ℂ A) (i : canonicalAlgebra ι₁ ι₂ T ≅ A)
-    [IsMonHom i.hom] (x₁ : RevBraided M₁ ⥤ DrinfeldCenter F) [x₁.Braided]
-    (hx₁ : IsCentralEmbedding x₁) (x₂ : M₂ ⥤ DrinfeldCenter F) [x₂.Braided]
-    (hx₂ : IsCentralEmbedding x₂) (w : RevBraided W ⥤ DrinfeldCenter F) [w.Braided]
+    [IsMonHom i.hom] (x₁ : RevBraided M₁ ⥤ Center F) [x₁.Braided]
+    (hx₁ : IsCentralEmbedding x₁) (x₂ : M₂ ⥤ Center F) [x₂.Braided]
+    (hx₂ : IsCentralEmbedding x₂) (w : RevBraided W ⥤ Center F) [w.Braided]
     (hw : IsCentralEmbedding w)
     (hc : ∀ X Y, Centralize (x₁.obj X) (x₂.obj Y)) (hw₁ : ∀ X Y, Centralize (x₁.obj X) (w.obj Y))
     (hw₂ : ∀ X Y, Centralize (x₂.obj X) (w.obj Y))
-    (hσ : MonoidallyIso (RevBraided.toRev ι₁ ⋙ x₁ ⋙ DrinfeldCenter.forget F)
-      (ι₂ ⋙ x₂ ⋙ DrinfeldCenter.forget F))
+    (hσ : MonoidallyIso (RevBraided.toRev ι₁ ⋙ x₁ ⋙ Center.forget F)
+      (ι₂ ⋙ x₂ ⋙ Center.forget F))
     (hF : FPdimCat ℂ F * FPdimCat ℂ B ≤ FPdimCat ℂ M₁ * FPdimCat ℂ M₂)
     (hW : FPdimCat ℂ M₁ * FPdimCat ℂ M₂ ≤ FPdimCat ℂ W * FPdimCat ℂ B ^ 2)
     (d : D ⥤ RevBraided M₁) [d.Braided]
     (hι : centralizer d.essImage ≤ (RevBraided.toRev ι₁).essImage)
     (hd : ∀ c, Centralize ((d ⋙ fstFunctor T).obj c) A) (j : D ⥤ W) [j.Braided]
-    (hj : MonoidallyIso (d ⋙ x₁ ⋙ DrinfeldCenter.forget F)
-      (RevBraided.toRev j ⋙ w ⋙ DrinfeldCenter.forget F)) :
+    (hj : MonoidallyIso (d ⋙ x₁ ⋙ Center.forget F)
+      (RevBraided.toRev j ⋙ w ⋙ Center.forget F)) :
     IsEquivalentExtension (freeFunctor (d ⋙ fstFunctor T) hd) j := by
-  let U := DrinfeldCenter.forget F
+  let U := Center.forget F
   refine isEquivalentExtension_freeFunctor ι₁ ι₂ T hM₁ hM₂ hA i x₁ hx₁ x₂ hx₂ w hw hc hw₁ hw₂ hσ
     ?_ hF hW _ hd j fun Φ _ h₁ _ => ?_
   · rintro X Y ⟨e⟩
@@ -137,7 +138,7 @@ theorem isEquivalentExtension_fst (hM₁ : HasTrivialMugerCenter M₁)
     have : x₁.Faithful := Functor.Faithful.of_comp x₁ U
     obtain ⟨b, ⟨f⟩⟩ := hι X fun Z ⟨c, ⟨g⟩⟩ => .of_iso_right g (.of_map x₁ (by
       obtain ⟨s, _⟩ := hj
-      exact DrinfeldCenter.centralize_of_forget_iso e.symm (s.app c).symm (hw₂ _ _) (hc _ _).symm
+      exact Center.centralize_of_forget_iso e.symm (s.app c).symm (hw₂ _ _) (hc _ _).symm
         (hw₁ _ _)))
     obtain ⟨s, _⟩ := hσ
     exact ⟨b, ⟨(x₂ ⋙ U).preimageIso (e.symm ≪≫ ((x₁ ⋙ U).mapIso f).symm ≪≫ s.app b)⟩⟩
@@ -147,22 +148,22 @@ theorem isEquivalentExtension_fst (hM₁ : HasTrivialMugerCenter M₁)
 /-- The theorem for extensions of a category in the second factor. -/
 theorem isEquivalentExtension_snd (hM₁ : HasTrivialMugerCenter M₁)
     (hM₂ : HasTrivialMugerCenter M₂) (hA : IsCondensable ℂ A) (i : canonicalAlgebra ι₁ ι₂ T ≅ A)
-    [IsMonHom i.hom] (x₁ : RevBraided M₁ ⥤ DrinfeldCenter F) [x₁.Braided]
-    (hx₁ : IsCentralEmbedding x₁) (x₂ : M₂ ⥤ DrinfeldCenter F) [x₂.Braided]
-    (hx₂ : IsCentralEmbedding x₂) (w : RevBraided W ⥤ DrinfeldCenter F) [w.Braided]
+    [IsMonHom i.hom] (x₁ : RevBraided M₁ ⥤ Center F) [x₁.Braided]
+    (hx₁ : IsCentralEmbedding x₁) (x₂ : M₂ ⥤ Center F) [x₂.Braided]
+    (hx₂ : IsCentralEmbedding x₂) (w : RevBraided W ⥤ Center F) [w.Braided]
     (hw : IsCentralEmbedding w)
     (hc : ∀ X Y, Centralize (x₁.obj X) (x₂.obj Y)) (hw₁ : ∀ X Y, Centralize (x₁.obj X) (w.obj Y))
     (hw₂ : ∀ X Y, Centralize (x₂.obj X) (w.obj Y))
-    (hσ : MonoidallyIso (RevBraided.toRev ι₁ ⋙ x₁ ⋙ DrinfeldCenter.forget F)
-      (ι₂ ⋙ x₂ ⋙ DrinfeldCenter.forget F))
+    (hσ : MonoidallyIso (RevBraided.toRev ι₁ ⋙ x₁ ⋙ Center.forget F)
+      (ι₂ ⋙ x₂ ⋙ Center.forget F))
     (hF : FPdimCat ℂ F * FPdimCat ℂ B ≤ FPdimCat ℂ M₁ * FPdimCat ℂ M₂)
     (hW : FPdimCat ℂ M₁ * FPdimCat ℂ M₂ ≤ FPdimCat ℂ W * FPdimCat ℂ B ^ 2)
     (d : D ⥤ M₂) [d.Braided] (hι : centralizer d.essImage ≤ ι₂.essImage)
     (hd : ∀ c, Centralize ((d ⋙ sndFunctor T).obj c) A) (j : D ⥤ W) [j.Braided]
-    (hj : MonoidallyIso (d ⋙ x₂ ⋙ DrinfeldCenter.forget F)
-      (RevBraided.toRev j ⋙ w ⋙ DrinfeldCenter.forget F)) :
+    (hj : MonoidallyIso (d ⋙ x₂ ⋙ Center.forget F)
+      (RevBraided.toRev j ⋙ w ⋙ Center.forget F)) :
     IsEquivalentExtension (freeFunctor (d ⋙ sndFunctor T) hd) j := by
-  let U := DrinfeldCenter.forget F
+  let U := Center.forget F
   refine isEquivalentExtension_freeFunctor ι₁ ι₂ T hM₁ hM₂ hA i x₁ hx₁ x₂ hx₂ w hw hc hw₁ hw₂ hσ
     ?_ hF hW _ hd j fun Φ _ _ h₂ => ?_
   · rintro X Y ⟨e⟩
@@ -170,7 +171,7 @@ theorem isEquivalentExtension_snd (hM₁ : HasTrivialMugerCenter M₁)
     have : x₂.Faithful := Functor.Faithful.of_comp x₂ U
     obtain ⟨b, ⟨f⟩⟩ := hι Y fun Z ⟨c, ⟨g⟩⟩ => .of_iso_right g (.of_map x₂ (by
       obtain ⟨s, _⟩ := hj
-      exact DrinfeldCenter.centralize_of_forget_iso e (s.app c).symm (hw₁ _ _) (hc _ _) (hw₂ _ _)))
+      exact Center.centralize_of_forget_iso e (s.app c).symm (hw₁ _ _) (hc _ _) (hw₂ _ _)))
     exact ⟨b, ⟨f.symm⟩⟩
   · have h := (MonoidallyIso.assoc (sndFunctor T) Φ U).symm.trans (h₂.comp_right U)
     exact (MonoidallyIso.assoc d (sndFunctor T) (Φ ⋙ U)).trans ((h.comp_left d).trans hj)

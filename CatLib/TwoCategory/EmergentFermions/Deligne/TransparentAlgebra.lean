@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.Witt.CenterCancellation
 public import CatLib.FusionCategory.Witt.Products
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # Transparent algebras
@@ -149,9 +150,9 @@ theorem le_FPdimCat_of_transparent [CharZero k] {A : B}
   have : F'.Linear k := SubcategoryLift.linear P F _
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := P.FullSubcategory)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := P.FullSubcategory)
-  let G : B ⥤ DrinfeldCenter P.FullSubcategory := F' ⋙ DrinfeldCenter.ofBraided P.FullSubcategory
-  have : (G ⋙ DrinfeldCenter.forget P.FullSubcategory).Additive := inferInstanceAs F'.Additive
-  have : (G ⋙ DrinfeldCenter.forget P.FullSubcategory).Linear k := inferInstanceAs (F'.Linear k)
+  let G : B ⥤ Center P.FullSubcategory := F' ⋙ Center.ofBraided P.FullSubcategory
+  have : (G ⋙ Center.forget P.FullSubcategory).Additive := inferInstanceAs F'.Additive
+  have : (G ⋙ Center.forget P.FullSubcategory).Linear k := inferInstanceAs (F'.Linear k)
   obtain ⟨K, _, hK, hKF⟩ := exists_condensable_of_central k G
   have h1 := FPdimCat_eq_mul_FPdim_of_surjective k F' K hKF fun Y _ => by
     obtain ⟨X, ⟨t⟩⟩ := Y.property

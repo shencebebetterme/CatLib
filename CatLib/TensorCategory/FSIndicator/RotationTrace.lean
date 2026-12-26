@@ -13,6 +13,7 @@ public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 public import Mathlib.RingTheory.Noetherian.Basic
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-! # Traces of the rotations behind the generalized indicators -/
 
@@ -29,7 +30,7 @@ variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [MonoidalCategory 
   [MonoidalLinear k C]
 
 /-- A forward step is natural in the object of the centre. -/
-theorem rotateForward_naturality {X Y : DrinfeldCenter C} (f : X ⟶ Y) (V : C) (n : ℕ)
+theorem rotateForward_naturality {X Y : Center C} (f : X ⟶ Y) (V : C) (n : ℕ)
     (g : Y.1 ⟶ tensorPowerObject V n) :
     rotateForward k X V n (f.f ≫ g) = f.f ≫ rotateForward k Y V n g := by
   have hb : (X.2.β V).inv ≫ f.f ▷ V = V ◁ f.f ≫ (Y.2.β V).inv := by
@@ -43,7 +44,7 @@ theorem rotateForward_naturality {X Y : DrinfeldCenter C} (f : X ⟶ Y) (V : C) 
   simp
 
 /-- A backward step is natural in the object of the centre. -/
-theorem rotateBackward_naturality {X Y : DrinfeldCenter C} (f : X ⟶ Y) (V : C) (n : ℕ)
+theorem rotateBackward_naturality {X Y : Center C} (f : X ⟶ Y) (V : C) (n : ℕ)
     (g : Y.1 ⟶ tensorPowerObject V n) :
     rotateBackward k X V n (f.f ≫ g) = f.f ≫ rotateBackward k Y V n g := by
   change rightPartialTrace V _ = f.f ≫ rightPartialTrace V _
@@ -54,7 +55,7 @@ theorem rotateBackward_naturality {X Y : DrinfeldCenter C} (f : X ⟶ Y) (V : C)
   simp
 
 /-- A rotation by any number of steps is natural in the object of the centre. -/
-theorem rotationPow_naturality {X Y : DrinfeldCenter C} (f : X ⟶ Y) (V : C) (n : ℕ) (l : ℤ)
+theorem rotationPow_naturality {X Y : Center C} (f : X ⟶ Y) (V : C) (n : ℕ) (l : ℤ)
     (g : Y.1 ⟶ tensorPowerObject V n) :
     rotationPow k X V n l (f.f ≫ g) = f.f ≫ rotationPow k Y V n l g := by
   rcases l with j | j

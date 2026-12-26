@@ -7,7 +7,7 @@ module
 Morphisms of the centre between products of the two embeddings, for a trivial Müger centre.
 -/
 public import CatLib.TensorCategory.Center.Shimizu.TransparentPairing
-public import CatLib.TensorCategory.Center.Fusion.Embedding
+public import CatLib.TensorCategory.Center.Fusion
 public import Mathlib.CategoryTheory.Abelian.Images
 public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 public import Mathlib.Tactic.CategoryTheory.MonoidalComp
@@ -171,21 +171,21 @@ theorem exists_sum_tensorHom_of_doubleBraiding_comm (hC : HasTrivialMugerCenter 
   simp [tensorRightHomEquiv, tensorLeftHomEquiv, sum_whiskerRight, whiskerLeft_sum,
     Preadditive.sum_comp, Preadditive.comp_sum]
 
-open DrinfeldCenter in
+open Center in
 /-- If the Müger centre of a braided abelian rigid category is trivial, every morphism of the
 centre between products of the two embeddings is a finite sum of products of images of
 morphisms. -/
 theorem exists_sum_tensorHom_ofBraided_ofReverseBraided (hC : HasTrivialMugerCenter C)
-    {X Y X' Y' : C} (G : (ofBraided C).obj X ⊗ (ofReverseBraided C).obj Y ⟶
-      (ofBraided C).obj X' ⊗ (ofReverseBraided C).obj Y') :
+    {X Y X' Y' : C} (G : (ofBraided C).obj X ⊗ (CatLib.FusionCenter.reverseBraided (A := C)).obj Y ⟶
+      (ofBraided C).obj X' ⊗ (CatLib.FusionCenter.reverseBraided (A := C)).obj Y') :
     ∃ (n : ℕ) (a : Fin n → (X ⟶ X')) (b : Fin n → (Y ⟶ Y')),
       (forget C).map G = ∑ t, a t ⊗ₘ b t ∧
-        G = ∑ t, (ofBraided C).map (a t) ⊗ₘ (ofReverseBraided C).map (b t) := by
+        G = ∑ t, (ofBraided C).map (a t) ⊗ₘ (CatLib.FusionCenter.reverseBraided (A := C)).map (b t) := by
   let f : X ⊗ Y ⟶ X' ⊗ Y' := (forget C).map G
   have hcomm : ∀ U : C, f ▷ U ≫ (α_ X' Y' U).hom ≫ X' ◁ (β_ U Y').inv ≫ (α_ X' U Y').inv ≫
         (β_ X' U).hom ▷ Y' ≫ (α_ U X' Y').hom =
       ((α_ X Y U).hom ≫ X ◁ (β_ U Y).inv ≫ (α_ X U Y).inv ≫
-        (β_ X U).hom ▷ Y ≫ (α_ U X Y).hom) ≫ U ◁ f := fun U => halfBraiding_comm G U
+        (β_ X U).hom ▷ Y ≫ (α_ U X Y).hom) ≫ U ◁ f := fun U => Center.Hom.comm G U
   have hsplit : ∀ A B U : C, (β_ (A ⊗ B) U).hom =
       ((α_ A B U).hom ≫ A ◁ ((β_ B U).hom ≫ (β_ U B).hom) ≫ (α_ A B U).inv) ≫
         (α_ A B U).hom ≫ A ◁ (β_ U B).inv ≫ (α_ A U B).inv ≫

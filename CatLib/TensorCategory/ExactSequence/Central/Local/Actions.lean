@@ -44,7 +44,7 @@ theorem left_quotient :
 theorem right_quotient :
     (B.A ◁ (λ_ M).inv) ≫ q B ((T).free.obj (𝟙_ C)) ≫ (rightUnit B).hom.f = B.a := by
   have w : ((σ).β (𝟙_ C)).hom = (ρ_ M).hom ≫ (λ_ M).inv :=
-    FusionCenter.halfBraiding_unit ⟨M,(σ)⟩
+    HalfBraiding.β_unit_hom σ
   have e : B.A ◁ (λ_ M).inv = (ρ_ (B.A ⊗ M)).inv ≫ exchange (T) B.A (𝟙_ C) := by
     rw [Canonical.eq,w]
     monoidal
@@ -54,7 +54,7 @@ theorem right_quotient :
 
 theorem locality :
     ((inducedObj A).2.β M).hom ≫ ((σ).β A.1.A).hom ≫ A.1.a = A.1.a := by
-  have w := FusionCenter.halfBraiding_unit A
+  have w := A.2.β_unit_hom
   have u : (A.2.β ((T).free.obj (𝟙_ C))).hom.f ≫ (leftUnit A.1).hom.f =
       (rightUnit A.1).hom.f := by
     change (A.2.β (𝟙_ (RightModules M))).hom.f ≫ (λ_ A.1).hom.f = (ρ_ A.1).hom.f

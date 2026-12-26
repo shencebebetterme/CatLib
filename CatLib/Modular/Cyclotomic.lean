@@ -12,9 +12,10 @@ public import CatLib.NumberTheory.Cyclotomic.Maximal
 public import CatLib.TensorCategory.Center.FusionPivotal.Properties
 public import CatLib.TensorCategory.CongruenceKernel
 public import CatLib.TensorCategory.GlobalDimRibbon
-public import CatLib.TensorCategory.Center.Fusion.Embedding
+public import CatLib.TensorCategory.Center.Fusion
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-! # Cyclotomicity of the S-matrix, the dimensions and the Gauss sums -/
@@ -332,34 +333,34 @@ theorem scalarDim_mem_maxCyclotomic (hC : AdmitsFusion k C) (X : C) [Simple X] :
   let _ : RigidCategory C := BraidedCategory.rigidCategoryOfRightRigidCategory
   have hdim : ChosenPivotal.categoryDim k (fun a : SimpleClass C => a.rep) ≠ 0 :=
     ChosenPivotal.categoryDim_out_ne_zero k
-  have hZ : AdmitsFusion k (DrinfeldCenter C) := DrinfeldCenter.isFusion_of_isFusion k hC hdim
-  have hmod : IsModular k (pivotalTwist (DrinfeldCenter C) pivotalIso pivotalIso_naturality) :=
-    DrinfeldCenter.isModular_pivotalTwist k hC hdim
+  have hZ : AdmitsFusion k (Center C) := Center.isFusion_of_isFusion k hC hdim
+  have hmod : IsModular k (pivotalTwist (Center C) pivotalIso pivotalIso_naturality) :=
+    Center.isModular_pivotalTwist k hC hdim
   -- the object `X` with the half-braiding of the braiding is simple in the centre
-  have hend : Function.Bijective (algebraMap k (End ((DrinfeldCenter.ofBraided C).obj X))) := by
+  have hend : Function.Bijective (algebraMap k (End ((Center.ofBraided C).obj X))) := by
     have hX := AdmitsLocallyFinite.bijective_algebraMap_end k X
-    have hmap : ∀ c : k, (DrinfeldCenter.forget C).map
-        (algebraMap k (End ((DrinfeldCenter.ofBraided C).obj X)) c).asHom =
+    have hmap : ∀ c : k, (Center.forget C).map
+        (algebraMap k (End ((Center.ofBraided C).obj X)) c).asHom =
           (algebraMap k (End X) c).asHom := by
       intro c
       rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one]
-      exact DrinfeldCenter.forget_map_smul k c (𝟙 ((DrinfeldCenter.ofBraided C).obj X))
+      exact Center.forget_map_smul k c (𝟙 ((Center.ofBraided C).obj X))
     constructor
     · intro a b hab
       apply hX.1
-      exact End.ext ((hmap a).symm.trans ((congrArg (DrinfeldCenter.forget C).map
+      exact End.ext ((hmap a).symm.trans ((congrArg (Center.forget C).map
         (congrArg End.asHom hab)).trans (hmap b)))
     · intro f
-      obtain ⟨c, hc⟩ := hX.2 (End.of ((DrinfeldCenter.forget C).map f.asHom))
-      exact ⟨c, End.ext (DrinfeldCenter.hom_ext ((hmap c).trans (congrArg End.asHom hc)))⟩
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (DrinfeldCenter C))
-  have hsimple : Simple ((DrinfeldCenter.ofBraided C).obj X) :=
+      obtain ⟨c, hc⟩ := hX.2 (End.of ((Center.forget C).map f.asHom))
+      exact ⟨c, End.ext ((Center.forget _).map_injective ((hmap c).trans (congrArg End.asHom hc)))⟩
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (Center C))
+  have hsimple : Simple ((Center.ofBraided C).obj X) :=
     simple_of_finrank_end_eq_one k _ ((CategoryTheory.bijective_algebraMap_end_iff_finrank _).mp hend)
-  obtain ⟨e⟩ := SimpleClass.rep_iso ((DrinfeldCenter.ofBraided C).obj X)
+  obtain ⟨e⟩ := SimpleClass.rep_iso ((Center.ofBraided C).obj X)
   have key := hmod.ribbonScalarDim_mem_maxCyclotomic k
-    (SimpleClass.of ((DrinfeldCenter.ofBraided C).obj X))
+    (SimpleClass.of ((Center.ofBraided C).obj X))
   rw [ribbonScalarDim_pivotalTwist, ChosenPivotal.scalarRightDim_eq_of_iso k e,
-    DrinfeldCenter.scalarDim_eq_forget] at key
+    Center.scalarDim_eq_forget] at key
   exact key
 
 end Spherical

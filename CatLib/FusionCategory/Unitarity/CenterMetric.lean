@@ -46,7 +46,7 @@ theorem adjoint_unit (Z : Center C) :
   have eq : (Z.2.β (𝟙_ C)).hom ≫ (𝟙_ C) ◁ (𝟙 Z.1) ≫ (W.2.β (𝟙_ C)).inv = 𝟙 _ := by
     rw [whiskerLeft_id,id_comp]
     change _ ≫ dagger (Z.2.β (𝟙_ C)).hom = _
-    rw [halfBraiding_unit,DaggerCategory.dagger_comp,
+    rw [HalfBraiding.β_unit_hom,DaggerCategory.dagger_comp,
       show dagger (λ_ Z.1).inv = (λ_ Z.1).hom from (leftUnitor_unitary _).symm,
       show dagger (ρ_ Z.1).hom = (ρ_ Z.1).inv from rightUnitor_unitary _]
     simp

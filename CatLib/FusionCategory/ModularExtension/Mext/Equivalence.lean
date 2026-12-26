@@ -62,6 +62,7 @@ public import Mathlib.Tactic.CategoryTheory.Coherence
 public import Mathlib.Tactic.FinCases
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-! # Equivalent extensions from a boson of the centralizer of the central functor -/
 
@@ -79,14 +80,14 @@ variable {P : Type u₄} [Category.{v} P] [MonoidalCategory P] [BraidedCategory 
 
 /-- The tensorator of the central functor lies over that of the free module functor. -/
 theorem forget_map_μ_central (X Y : P) :
-    (DrinfeldCenter.forget (ProjMod L)).map (μ (central L) X Y) = μ (free L) X Y := by
+    (Center.forget (ProjMod L)).map (μ (central L) X Y) = μ (free L) X Y := by
   apply Karoubi.Hom.ext
   change (𝟙 _ ≫ 𝟙 _) ≫ μ (FreeMod.free L) X Y = 𝟙 _ ≫ μ (FreeMod.free L) X Y
   rw [Category.id_comp]
 
 /-- The unit morphism of the central functor lies over that of the free module functor. -/
 theorem forget_map_ε_central :
-    (DrinfeldCenter.forget (ProjMod L)).map (ε (central L)) = ε (free L) := by
+    (Center.forget (ProjMod L)).map (ε (central L)) = ε (free L) := by
   apply Karoubi.Hom.ext
   change (𝟙 _ ≫ 𝟙 _) ≫ ε (FreeMod.free L) = 𝟙 _ ≫ ε (FreeMod.free L)
   rw [Category.id_comp]

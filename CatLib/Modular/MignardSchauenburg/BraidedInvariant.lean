@@ -37,7 +37,7 @@ namespace CatLib.TensorCategory
 
 namespace MignardSchauenburg
 
-open VecG DrinfeldCenter
+open VecG Center
 
 /-- An equivalence that preserves zero morphisms sends simple objects to simple objects. -/
 theorem simple_map_of_isEquivalence {C D : Type*} [Category C] [Category D] [HasZeroMorphisms C]
@@ -195,7 +195,7 @@ def orbitMul (n : (ZMod q)ˣ) (d : ZMod p) : ZMod q :=
 variable {u : ℕ}
 
 /-- A line of degree `1` with the character `g ↦ exp (2πi c π(g) / p)`. -/
-structure IsCharLine (X : DrinfeldCenter (VecG ℂ (inflCocycle π u))) (c : ZMod p) : Prop where
+structure IsCharLine (X : Center (VecG ℂ (inflCocycle π u))) (c : ZMod p) : Prop where
   /-- There is a basis vector. -/
   nonempty : Nonempty (centerι X)
   /-- There is only one basis vector. -/
@@ -207,7 +207,7 @@ structure IsCharLine (X : DrinfeldCenter (VecG ℂ (inflCocycle π u))) (c : ZMo
 
 /-- An object of sector `k` with basis `ZMod q` whose self-braiding is the map of
 `CatLib.TensorCategory.MignardSchauenburg.rackMap` times a scalar. -/
-structure IsRackSector (X : DrinfeldCenter (VecG ℂ (inflCocycle π u))) (k : ZMod p)
+structure IsRackSector (X : Center (VecG ℂ (inflCocycle π u))) (k : ZMod p)
     (N : ZMod q) (θ : ℂ) : Prop where
   /-- The degrees lie over `k`. -/
   deg : ∀ i, (π (centerDeg X i)).toAdd = k
@@ -218,7 +218,7 @@ structure IsRackSector (X : DrinfeldCenter (VecG ℂ (inflCocycle π u))) (k : Z
 /-- An object of sector `0` with basis `ZMod p`, shifted by `π`, on which the kernel of `π`
 separates the basis vectors and whose double braiding is given by the orbit of `(x, y)` under
 `(n, n⁻¹)`. -/
-structure IsOrbitSector (n : (ZMod q)ˣ) (X : DrinfeldCenter (VecG ℂ (inflCocycle π u)))
+structure IsOrbitSector (n : (ZMod q)ˣ) (X : Center (VecG ℂ (inflCocycle π u)))
     (x y : ZMod q) : Prop where
   /-- The degrees lie in the kernel of `π`. -/
   deg : ∀ i, π (centerDeg X i) = 1
@@ -248,13 +248,13 @@ theorem lineNorm_inflCocycle (g : G) : lineNorm (inflCocycle π u) g = 1 :=
   lineNorm_inflatedCocycle π (inflRoot p u) (inflRoot_pow_sq p u) g
 
 /-- The scalar of a morphism of central objects: the matrix of a multiple of the identity. -/
-theorem centerMat_smul_id (X : DrinfeldCenter (VecG ℂ (inflCocycle π u))) (c : ℂ)
+theorem centerMat_smul_id (X : Center (VecG ℂ (inflCocycle π u))) (c : ℂ)
     (i j : centerι X) [Decidable (i = j)] :
     centerMat (c • 𝟙 X) i j = if i = j then c else 0 := by
   classical
   refine (congrFun (congrFun ((congrArg mat (forget_map_smul ℂ c (𝟙 X))).trans (mat_smul _ _)) i)
     j).trans ?_
-  rw [Matrix.smul_apply, smul_eq_mul]
+  change c * mat ((Center.forget (VecG ℂ (inflCocycle π u))).map (𝟙 X)) i j = _
   refine (congrArg (c * ·) ((congrArg (fun f => mat f i j)
     ((forget (VecG ℂ (inflCocycle π u))).map_id X)).trans
     (mat_id_apply _ i j))).trans ?_
@@ -264,7 +264,7 @@ theorem centerMat_smul_id (X : DrinfeldCenter (VecG ℂ (inflCocycle π u))) (c 
   · simp [h]
 
 /-- Two characters of a sector are scalars of double braidings only when they agree. -/
-theorem eq_of_smul_id_eq {X : DrinfeldCenter (VecG ℂ (inflCocycle π u))} (i : centerι X)
+theorem eq_of_smul_id_eq {X : Center (VecG ℂ (inflCocycle π u))} (i : centerι X)
     {c d : ℂ} (h : c • 𝟙 X = d • 𝟙 X) : c = d := by
   classical
   have e := congrArg (fun f : X ⟶ X => centerMat f i i) h
@@ -272,7 +272,7 @@ theorem eq_of_smul_id_eq {X : DrinfeldCenter (VecG ℂ (inflCocycle π u))} (i :
 
 section Objects
 
-variable {η X : DrinfeldCenter (VecG ℂ (inflCocycle π u))} {c k : ZMod p} {n : (ZMod q)ˣ}
+variable {η X : Center (VecG ℂ (inflCocycle π u))} {c k : ZMod p} {n : (ZMod q)ˣ}
   {x y : ZMod q} {N : ZMod q} {θ : ℂ}
 
 /-- The matrices at lines of a character line are the character. -/
@@ -285,7 +285,7 @@ theorem IsCharLine.lineMat_apply (h : IsCharLine π η c) (g : G) (i j : center�
 theorem IsCharLine.doubleBraiding (h : IsCharLine π η c) (hk : ∀ i, (π (centerDeg X i)).toAdd = k) :
     (β_ η X).hom ≫ (β_ X η).hom = (rootChar p (c * k) : ℂ) • 𝟙 (η ⊗ X) := by
   classical
-  refine DrinfeldCenter.hom_ext (hom_ext fun a b => ?_)
+  refine (Center.forget _).map_injective (hom_ext fun a b => ?_)
   obtain ⟨e, i⟩ := a
   obtain ⟨e', i'⟩ := b
   obtain rfl := h.subsingleton e e'
@@ -310,7 +310,7 @@ theorem IsCharLine.braiding_self (h : IsCharLine π η c) :
   classical
   rw [pow_one]
   apply End.ext
-  refine DrinfeldCenter.hom_ext (hom_ext fun a b => ?_)
+  refine (Center.forget _).map_injective (hom_ext fun a b => ?_)
   obtain ⟨e, e₁⟩ := a
   obtain ⟨e₂, e₃⟩ := b
   obtain rfl := h.subsingleton e e₁
@@ -330,7 +330,7 @@ theorem IsRackSector.braiding_pow [Fact q.Prime] (h : IsRackSector π X k N θ) 
   classical
   obtain ⟨e, he⟩ := h.exists_basis
   apply End.ext
-  refine DrinfeldCenter.hom_ext (hom_ext fun a b => ?_)
+  refine (Center.forget _).map_injective (hom_ext fun a b => ?_)
   refine (centerMat_braiding_pow X θ (fun i y => e.symm (e y + N * (e i - e y)))
     (fun i y j => (he i y j).trans ?_) (2 * p) a b).trans ?_
   · by_cases hj : e j = e y + N * (e i - e y)
@@ -475,8 +475,8 @@ theorem isDiagonalAction_of_isIso (hπ : Function.Surjective π) (hη : IsCharLi
         exact (hrel j i).trans (mul_eq_zero_of_right _ h0)
       · exact hdiag j l hjl
     refine zero_ne_one (α := ℂ) ?_
-    calc (0 : ℂ) = mat ((DrinfeldCenter.forget _).map f ≫
-          (DrinfeldCenter.forget _).map (inv f)) (a₀, i) (a₀, i) :=
+    calc (0 : ℂ) = mat ((Center.forget _).map f ≫
+          (Center.forget _).map (inv f)) (a₀, i) (a₀, i) :=
           ((mat_comp_apply _ _ _ _).trans
             (Finset.sum_eq_zero fun l _ => mul_eq_zero_of_left (hall i l) _)).symm
       _ = 1 := by
@@ -550,7 +550,7 @@ theorem eq_one_or_eq_neg_one_of_orbit [Fact q.Prime] (hq : (2 : ZMod q) ≠ 0) {
 
 /-- A rack sector and an orbit sector have more than one basis vector, so only a character line
 has a scalar self-braiding. -/
-theorem not_braiding_self_of_equiv {u : ℕ} {Z : DrinfeldCenter (VecG ℂ (inflCocycle π u))}
+theorem not_braiding_self_of_equiv {u : ℕ} {Z : Center (VecG ℂ (inflCocycle π u))}
     {A : Type*} [Nontrivial A] (e : centerι Z ≃ A) :
     ¬End.of (β_ Z Z).hom ^ 1 = (1 : ℂ) • (1 : End (Z ⊗ Z)) := by
   intro h
@@ -560,7 +560,7 @@ theorem not_braiding_self_of_equiv {u : ℕ} {Z : DrinfeldCenter (VecG ℂ (infl
 
 /-- The classification hypothesis: the kinds of simple objects of the centre for `v`. -/
 def IsStandardSector (π : G →* Multiplicative (ZMod p)) (n : (ZMod q)ˣ) {v : ℕ}
-    (Z : DrinfeldCenter (VecG ℂ (inflCocycle π v))) : Prop :=
+    (Z : Center (VecG ℂ (inflCocycle π v))) : Prop :=
   (∃ c, IsCharLine π Z c) ∨
     (∃ k N θ, k ≠ 0 ∧ IsRackSector π Z k N θ ∧ N ^ p = (1 : ZMod q) ∧ -N ≠ 1 ∧
       θ ^ (2 * p) = (rootChar p (2 * (v : ZMod p) * k ^ 2) : ℂ)) ∨
@@ -571,13 +571,13 @@ simple objects are standard sectors, forces `u = v` modulo `p`. -/
 theorem natCast_eq_of_braidedEquivalence [Fact q.Prime] [Fact (1 < p)] {u v : ℕ}
     (hπ : Function.Surjective π) {n : (ZMod q)ˣ} (hn : orderOf n = p)
     (hp2 : IsUnit (2 : ZMod p)) (hq2 : (2 : ZMod q) ≠ 0)
-    {η Y X : DrinfeldCenter (VecG ℂ (inflCocycle π u))} [Simple η] [Simple Y] [Simple X]
+    {η Y X : Center (VecG ℂ (inflCocycle π u))} [Simple η] [Simple Y] [Simple X]
     (hη : IsCharLine π η 1) {N : ZMod q} {θ : ℂ} (hY : IsRackSector π Y 1 N θ) (hN : N ^ p = 1)
     (hN' : -N ≠ 1) (hθ : θ ^ (2 * p) = (rootChar p (2 * (u : ZMod p)) : ℂ))
     {x y : ZMod q} (hxy : x * y = 1) (hX : IsOrbitSector π n X x y)
-    (hclass : ∀ Z : DrinfeldCenter (VecG ℂ (inflCocycle π v)), Simple Z →
+    (hclass : ∀ Z : Center (VecG ℂ (inflCocycle π v)), Simple Z →
       ∃ Z', Nonempty (Z ≅ Z') ∧ IsStandardSector π n Z')
-    (F : DrinfeldCenter (VecG ℂ (inflCocycle π u)) ⥤ DrinfeldCenter (VecG ℂ (inflCocycle π v)))
+    (F : Center (VecG ℂ (inflCocycle π u)) ⥤ Center (VecG ℂ (inflCocycle π v)))
     [F.Braided] [F.Additive] [F.Linear ℂ] [F.IsEquivalence] :
     (u : ZMod p) = v := by
   classical
@@ -638,8 +638,8 @@ theorem natCast_eq_of_braidedEquivalence [Fact q.Prime] [Fact (1 < p)] {u v : �
       have hne : centerMat ψ (a₀, i) i ≠ 0 := by
         intro h0
         refine zero_ne_one (α := ℂ) ?_
-        calc (0 : ℂ) = mat ((DrinfeldCenter.forget _).map ψ ≫
-              (DrinfeldCenter.forget _).map (inv ψ)) (a₀, i) (a₀, i) :=
+        calc (0 : ℂ) = mat ((Center.forget _).map ψ ≫
+              (Center.forget _).map (inv ψ)) (a₀, i) (a₀, i) :=
               ((mat_comp_apply _ _ _ _).trans (Finset.sum_eq_zero fun l _ =>
                 mul_eq_zero_of_left (by rw [huniq l]; exact h0) _)).symm
           _ = 1 := by

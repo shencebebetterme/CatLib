@@ -50,7 +50,7 @@ def data : Data (mop (carrier B)) where
   s X := (B.2.β X.unmop).mop
   natural f := Quiver.Hom.unmop_inj (B.2.naturality f.unmop)
   tensor X Y := Quiver.Hom.unmop_inj (B.2.monoidal Y.unmop X.unmop)
-  unit := Quiver.Hom.unmop_inj (FusionCenter.halfBraiding_unit B)
+  unit := Quiver.Hom.unmop_inj (B.2.β_unit_hom)
   comul X := Quiver.Hom.unmop_inj (Δ[B].comm X.unmop)
   counit X := Quiver.Hom.unmop_inj (ε[B].comm X.unmop)
   one X := Quiver.Hom.unmop_inj (η[B].comm X.unmop)

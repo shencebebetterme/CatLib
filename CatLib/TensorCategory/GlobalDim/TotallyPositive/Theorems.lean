@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.SphericalCover.Fusion
 public import CatLib.TensorCategory.GlobalDimPositive.Laws
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # The global dimension is a totally positive cyclotomic integer: proof
@@ -51,8 +52,8 @@ cover `CatLib.TensorCategory.SphericalCover`: it is a spherical fusion category
 (`CatLib.TensorCategory.SphericalCover.globalDim_eq_two_mul`). Corollary 8.53 is replaced by
 `CatLib.TensorCategory.SphericalCover.globalDim_mem_maxCyclotomic`: the dimension of a spherical fusion
 category is a Gauss sum of its Drinfeld centre, which is modular (Müger;
-`CatLib.TensorCategory.DrinfeldCenter.gaussSum_pivotalTwist_one`,
-`CatLib.TensorCategory.DrinfeldCenter.isModular_pivotalTwist`), and the Gauss sums of a pre-modular category
+`CatLib.TensorCategory.Center.gaussSum_pivotalTwist_one`,
+`CatLib.TensorCategory.Center.isModular_pivotalTwist`), and the Gauss sums of a pre-modular category
 are cyclotomic (`CatLib.TensorCategory.IsPremodular.gaussSum_mem_maxCyclotomic`). Departures: the objects of
 the cover are the two-sided duals on which the two traces agree, not the pairs of an object and
 an isomorphism with its double dual whose square is the canonical isomorphism with the fourth

@@ -86,7 +86,7 @@ theorem endLift_evaluation {V : C} (Z : Center C) (f : Z.1 ⟶ V) (T : C) :
 theorem endLift_counit {V : C} (Z : Center C) (f : Z.1 ⟶ V) :
     endLift P Z f ≫ endCounit P V = f := by
   rw [endCounit, rightUnitor_inv_naturality_assoc, ← Category.assoc (endLift P Z f ▷ 𝟙_ C),
-    endLift_evaluation, halfBraiding_unit]
+    endLift_evaluation, HalfBraiding.β_unit_hom]
   simp
 
 /-- Lifting commutes with precomposition by a morphism of central objects. -/

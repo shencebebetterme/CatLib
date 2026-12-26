@@ -39,7 +39,7 @@ variable (dR : ι → k) (hR : ∀ l, rightTrace (X l) (X' l) (𝟙 _) = dR l �
 
 omit [∀ i, ExactPairing (X' i) (X i)] [ExactPairing V V'] [HasBiproduct (summand X X' V')] in
 /-- The induction of `V` as an object of the Drinfeld centre. -/
-noncomputable abbrev inductionCenter : DrinfeldCenter C :=
+noncomputable abbrev inductionCenter : Center C :=
   induction X' V h
 
 end CenterPairing

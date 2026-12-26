@@ -10,6 +10,8 @@ public import CatLib.FusionCategory.ModularExtension.Sixteen.Classification
 public import CatLib.TensorCategory.SVecCenter
 
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-! # The braiding invariant of the Drinfeld centre of super vector spaces -/
 
@@ -19,40 +21,43 @@ namespace Sixteen
 
 open CategoryTheory MonoidalCategory
 
+/-- The central unit with the parity crossing. -/
+noncomputable def parityCenter : Center SVec.1 := ⟨𝟙_ SVec.1, SVec.parityHalfBraiding⟩
+
 /-- The unit object of `sVec` with the parity half-braiding is a simple object of the Drinfeld
 centre of `sVec`: its endomorphisms are those of the unit object of `sVec`, the scalars, and
 the centre is a fusion category. -/
 theorem simple_mk_parityHalfBraiding :
-    Simple (DrinfeldCenter.mk (𝟙_ SVec.1) SVec.parityHalfBraiding) := by
-  have hZ : AdmitsFusion ℂ (DrinfeldCenter SVec.1) := DrinfeldCenter.isFusion_of_isFusion_of_charZero ℂ
+    Simple parityCenter := by
+  have hZ : AdmitsFusion ℂ (Center SVec.1) := Center.isFusion_of_isFusion_of_charZero ℂ
   have hunit : Function.Bijective (algebraMap ℂ (End (𝟙_ SVec.1))) := AdmitsTensor.unit_scalars
-  set e := DrinfeldCenter.mk (𝟙_ SVec.1) SVec.parityHalfBraiding with he
+  set e := parityCenter with he
   have hspan : ∀ f : e ⟶ e, ∃ c : ℂ, c • 𝟙 e = f := by
     intro f
-    obtain ⟨c, hc⟩ := hunit.2 (End.of ((DrinfeldCenter.forget SVec.1).map f))
-    refine ⟨c, DrinfeldCenter.hom_ext ?_⟩
-    rw [DrinfeldCenter.forget_map_smul]
+    obtain ⟨c, hc⟩ := hunit.2 (End.of ((Center.forget SVec.1).map f))
+    refine ⟨c, (Center.forget _).map_injective ?_⟩
+    rw [Center.forget_map_smul]
     rw [Algebra.algebraMap_eq_smul_one] at hc
     exact congrArg End.asHom hc
   have hne : 𝟙 e ≠ 0 := by
     intro h0
-    have h1 : (DrinfeldCenter.forget SVec.1).map (𝟙 e) = 0 := by
+    have h1 : (Center.forget SVec.1).map (𝟙 e) = 0 := by
       rw [h0]
       rfl
     have h2 : algebraMap ℂ (End (𝟙_ SVec.1)) 1 = algebraMap ℂ (End (𝟙_ SVec.1)) 0 := by
       rw [map_one, map_zero]
       exact End.ext h1
     exact one_ne_zero (hunit.1 h2)
-  have := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := (DrinfeldCenter SVec.fst))
+  have := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := (Center SVec.fst))
   exact simple_of_finrank_end_eq_one ℂ e (finrank_eq_one (𝟙 e) hne hspan)
 
 /-- The unit object of `sVec` with the parity half-braiding is odd for the canonical embedding
 of `sVec` into its Drinfeld centre: its double braiding with the image of the fermion is `-1`,
 because the parity involution of the fermion is `-1`. -/
 theorem isOdd_mk_parityHalfBraiding :
-    IsOdd (DrinfeldCenter.ofBraided SVec.1)
-      (DrinfeldCenter.mk (𝟙_ SVec.1) SVec.parityHalfBraiding) := by
-  apply DrinfeldCenter.hom_ext
+    IsOdd (Center.ofBraided SVec.1)
+      parityCenter := by
+  apply (Center.forget _).map_injective
   change (β_ SVec.fermion (𝟙_ SVec.1)).hom ≫
       (λ_ SVec.fermion).hom ≫ SVec.parity SVec.fermion ≫ (ρ_ SVec.fermion).inv =
     -𝟙 (SVec.fermion ⊗ 𝟙_ SVec.1)
@@ -62,20 +67,20 @@ theorem isOdd_mk_parityHalfBraiding :
 /-- **The braiding invariant of the Drinfeld centre of `sVec` is `1`.**  For the canonical
 embedding `ι₀` of `sVec` into its Drinfeld centre, the unit object of `sVec` with the parity
 half-braiding is an odd simple object whose braiding with itself is the identity. -/
-theorem isInvariant_ofBraided_sVec : IsInvariant (DrinfeldCenter.ofBraided SVec.1) 1 := by
-  refine Or.inl ⟨DrinfeldCenter.mk (𝟙_ SVec.1) SVec.parityHalfBraiding,
+theorem isInvariant_ofBraided_sVec : IsInvariant (Center.ofBraided SVec.1) 1 := by
+  refine Or.inl ⟨parityCenter,
     simple_mk_parityHalfBraiding, isOdd_mk_parityHalfBraiding, ?_⟩
   rw [one_smul]
-  apply DrinfeldCenter.hom_ext
+  apply (Center.forget _).map_injective
   change (λ_ (𝟙_ SVec.1)).hom ≫ SVec.parity (𝟙_ SVec.1) ≫ (ρ_ (𝟙_ SVec.1)).inv =
     𝟙 (𝟙_ SVec.1 ⊗ 𝟙_ SVec.1)
   rw [SVec.parity_unit, Category.id_comp, unitors_equal, Iso.hom_inv_id]
 
 /-- The braiding invariant of the Drinfeld centre of `sVec` is `1` for every additive and
 linear structure of the centre that is inherited from `sVec`: there is only one. -/
-theorem isInvariant_ofBraided_sVec_of_isInherited [P : Preadditive (DrinfeldCenter SVec.1)]
-    [L : Linear ℂ (DrinfeldCenter SVec.1)] (h : DrinfeldCenter.IsInherited ℂ SVec.1) :
-    IsInvariant (DrinfeldCenter.ofBraided SVec.1) 1 := by
+theorem isInvariant_ofBraided_sVec_of_isInherited [P : Preadditive (Center SVec.1)]
+    [L : Linear ℂ (Center SVec.1)] (h : Center.IsInherited ℂ SVec.1) :
+    IsInvariant (Center.ofBraided SVec.1) 1 := by
   obtain rfl := h.preadditive_eq
   obtain rfl := h.linear_eq
   exact isInvariant_ofBraided_sVec
@@ -86,13 +91,13 @@ is linear, full and faithful, and, `sVec` being symmetric, an object of the cent
 the image of `ι₀` exactly when its half-braiding is the braiding of `sVec`, that is, when it
 lies in the image. -/
 theorem isMinimalExtension_ofBraided_sVec :
-    IsMinimalExtension (DrinfeldCenter.ofBraided SVec.1) := by
-  have hZ : AdmitsFusion ℂ (DrinfeldCenter SVec.1) := DrinfeldCenter.isFusion_of_isFusion_of_charZero ℂ
-  have hZ' : HasTrivialMugerCenter (DrinfeldCenter SVec.1) := by
+    IsMinimalExtension (Center.ofBraided SVec.1) := by
+  have hZ : AdmitsFusion ℂ (Center SVec.1) := Center.isFusion_of_isFusion_of_charZero ℂ
+  have hZ' : HasTrivialMugerCenter (Center SVec.1) := by
     obtain ⟨R⟩ := AdmitsMultitensor.hasDuals (k := ℂ) (C := SVec.1)
-    exact DrinfeldCenter.hasTrivialMugerCenter_of_isFusion ℂ inferInstance
-  have hmap : (mugerCenter SVec.1).map (DrinfeldCenter.ofBraided SVec.1) =
-      (DrinfeldCenter.ofBraided SVec.1).essImage := by
+    exact Center.hasTrivialMugerCenter_of_isFusion ℂ inferInstance
+  have hmap : (mugerCenter SVec.1).map (Center.ofBraided SVec.1) =
+      (Center.ofBraided SVec.1).essImage := by
     ext Y
     constructor
     · rintro ⟨X, -, ⟨i⟩⟩
@@ -102,40 +107,40 @@ theorem isMinimalExtension_ofBraided_sVec :
   refine
     { isFusion := hZ
       hasTrivialMugerCenter := hZ'
-      additive := DrinfeldCenter.additive_ofBraided
-      linear := DrinfeldCenter.linear_ofBraided ℂ
-      full := DrinfeldCenter.full_ofBraided
-      faithful := DrinfeldCenter.faithful_ofBraided
+      additive := Center.additive_ofBraided
+      linear := Center.linear_ofBraided ℂ
+      full := Center.full_ofBraided
+      faithful := Center.faithful_ofBraided
       centralizer_map_mugerCenter := ?_ }
   rw [hmap]
   ext Y
-  rw [DrinfeldCenter.centralizer_essImage_ofBraided_iff]
+  rw [Center.centralizer_essImage_ofBraided_iff]
   constructor
   · intro h
-    have comm : ∀ U : SVec.1, 𝟙 ((DrinfeldCenter.forget SVec.1).obj Y) ▷ U ≫
-        (DrinfeldCenter.halfBraiding Y U).hom =
-          (DrinfeldCenter.halfBraiding ((DrinfeldCenter.ofBraided SVec.1).obj
-            ((DrinfeldCenter.forget SVec.1).obj Y)) U).hom ≫
-            U ◁ 𝟙 ((DrinfeldCenter.forget SVec.1).obj Y) := by
+    have comm : ∀ U : SVec.1, 𝟙 ((Center.forget SVec.1).obj Y) ▷ U ≫
+        (Y.2.β U).hom =
+          (((Center.ofBraided SVec.1).obj
+            ((Center.forget SVec.1).obj Y)).2.β U).hom ≫
+            U ◁ 𝟙 ((Center.forget SVec.1).obj Y) := by
       intro U
       change _ = (β_ _ U).hom ≫ U ◁ 𝟙 _
       rw [id_whiskerRight, Category.id_comp, MonoidalCategory.whiskerLeft_id, Category.comp_id,
         h U, SymmetricCategory.braiding_swap_eq_inv_braiding]
-    let g : (DrinfeldCenter.ofBraided SVec.1).obj ((DrinfeldCenter.forget SVec.1).obj Y) ⟶ Y :=
-      DrinfeldCenter.homMk (𝟙 ((DrinfeldCenter.forget SVec.1).obj Y)) comm
-    have hg : IsIso ((DrinfeldCenter.forget SVec.1).map g) :=
-      inferInstanceAs (IsIso (𝟙 ((DrinfeldCenter.forget SVec.1).obj Y)))
-    have : IsIso g := isIso_of_reflects_iso g (DrinfeldCenter.forget SVec.1)
-    exact ⟨(DrinfeldCenter.forget SVec.1).obj Y, ⟨asIso g⟩⟩
+    let g : (Center.ofBraided SVec.1).obj ((Center.forget SVec.1).obj Y) ⟶ Y :=
+      Center.Hom.mk (𝟙 ((Center.forget SVec.1).obj Y)) comm
+    have hg : IsIso ((Center.forget SVec.1).map g) :=
+      inferInstanceAs (IsIso (𝟙 ((Center.forget SVec.1).obj Y)))
+    have : IsIso g := isIso_of_reflects_iso g (Center.forget SVec.1)
+    exact ⟨(Center.forget SVec.1).obj Y, ⟨asIso g⟩⟩
   · rintro ⟨X, ⟨i⟩⟩ U
-    have h1 := DrinfeldCenter.halfBraiding_comm i.hom U
-    have h2 : (DrinfeldCenter.halfBraiding ((DrinfeldCenter.ofBraided SVec.1).obj X) U).hom =
+    have h1 := Center.Hom.comm i.hom U
+    have h2 : (((Center.ofBraided SVec.1).obj X).2.β U).hom =
         (β_ X U).hom := rfl
-    have h3 := BraidedCategory.braiding_naturality_left ((DrinfeldCenter.forget SVec.1).map i.hom) U
+    have h3 := BraidedCategory.braiding_naturality_left ((Center.forget SVec.1).map i.hom) U
     rw [h2] at h1
-    have hepi : Epi ((DrinfeldCenter.forget SVec.1).map i.hom ▷ U) := inferInstance
+    have hepi : Epi ((Center.forget SVec.1).map i.hom ▷ U) := inferInstance
     rw [← SymmetricCategory.braiding_swap_eq_inv_braiding]
-    exact (cancel_epi ((DrinfeldCenter.forget SVec.1).map i.hom ▷ U)).1 (h1.trans h3.symm)
+    exact (cancel_epi ((Center.forget SVec.1).map i.hom ▷ U)).1 (h1.trans h3.symm)
 
 end Sixteen
 

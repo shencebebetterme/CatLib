@@ -28,7 +28,7 @@ theorem halfBraiding_cap (W : Center C) {B X : C} (cap : B ⊗ X ⟶ 𝟙_ C) :
     𝟙 ((B ⊗ W.1) ⊗ X) ⊗≫ (W.2.β B).inv ▷ X ⊗≫ W.1 ◁ cap ⊗≫ 𝟙 W.1 =
       𝟙 _ ⊗≫ B ◁ (W.2.β X).hom ⊗≫ cap ▷ W.1 ⊗≫ 𝟙 W.1 := by
   have h := W.2.naturality cap
-  rw [halfBraiding_unit W] at h
+  rw [W.2.β_unit_hom] at h
   calc
     _ = 𝟙 _ ⊗≫ (W.2.β B).inv ▷ X ⊗≫ (W.1 ◁ cap ≫ ((ρ_ W.1).hom ≫ (λ_ W.1).inv)) ⊗≫
         𝟙 W.1 := by monoidal

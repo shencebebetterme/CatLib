@@ -16,6 +16,7 @@ public import CatLib.TensorCategory.PivotalTwistModular
 public import CatLib.TensorCategory.GaussSum
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-! # The Müger centre of the Drinfeld centre of a fusion category -/
@@ -27,7 +28,8 @@ universe w v u
 
 namespace CatLib.TensorCategory
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 variable (k : Type w) [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [Preadditive C]
   [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
@@ -37,7 +39,7 @@ variable (k : Type w) [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [P
 algebraically closed field, every transparent object of the Drinfeld centre of a fusion
 category is a finite direct sum of copies of the unit object. -/
 theorem hasTrivialMugerCenter_of_isFusion (hC : AdmitsFusion k C) :
-    HasTrivialMugerCenter (DrinfeldCenter C) := by
+    HasTrivialMugerCenter (Center C) := by
   have := AdmitsLocallyFinite.hasFiniteBiproducts k C
   have hfin : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C
   let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
@@ -51,9 +53,9 @@ variable [PivotalStructure C] [TraceSpherical C]
 algebraically closed field has finitely many isomorphism classes of simple objects. -/
 theorem finite_simpleClass (hC : AdmitsFusion k C)
     (hdim : ChosenPivotal.categoryDim k (fun a : SimpleClass C => a.rep) ≠ 0) :
-    Finite (SimpleClass (DrinfeldCenter C)) := by
+    Finite (SimpleClass (Center C)) := by
   have := isFusion_of_isFusion k hC hdim
-  exact SimpleClass.finite_of_admits k (DrinfeldCenter C)
+  exact SimpleClass.finite_of_admits k (Center C)
 
 /-- **The dimension of the Drinfeld centre.** Let `C` be a spherical fusion category over an
 algebraically closed field whose dimension `dim C`, the sum of the squares of the dimensions of
@@ -62,22 +64,22 @@ Drinfeld centre of `C`, for the pivotal structure inherited from `C`, is `(dim C
 *From subfactors to categories and topology II*, Theorem 1.2 (v)). -/
 theorem categoryDim_eq_sq (hC : AdmitsFusion k C)
     (hdim : ChosenPivotal.categoryDim k (fun a : SimpleClass C => a.rep) ≠ 0) :
-    ChosenPivotal.categoryDim k (fun a : SimpleClass (DrinfeldCenter C) => a.rep) =
+    ChosenPivotal.categoryDim k (fun a : SimpleClass (Center C) => a.rep) =
       ChosenPivotal.categoryDim k (fun a : SimpleClass C => a.rep) ^ 2 := by
-  have hZ : AdmitsFusion k (DrinfeldCenter C) := isFusion_of_isFusion k hC hdim
-  have hfinZ : Finite (SimpleClass (DrinfeldCenter C)) := finite_simpleClass k hC hdim
+  have hZ : AdmitsFusion k (Center C) := isFusion_of_isFusion k hC hdim
+  have hfinZ : Finite (SimpleClass (Center C)) := finite_simpleClass k hC hdim
   have hfin : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C
   let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
-  let _ : Fintype (SimpleClass (DrinfeldCenter C)) := Fintype.ofFinite _
+  let _ : Fintype (SimpleClass (Center C)) := Fintype.ofFinite _
   have := AdmitsLocallyFinite.hasFiniteBiproducts k C
   unfold ChosenPivotal.categoryDim
   rw [finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype]
   have hY := isSplitSemisimple_out k hZ
-  have hY0 : ∀ a : SimpleClass (DrinfeldCenter C), 𝟙 a.rep ≠ 0 := fun a =>
+  have hY0 : ∀ a : SimpleClass (Center C), 𝟙 a.rep ≠ 0 := fun a =>
     SimpleClass.id_out_ne_zero a
   have key := CenterInduction.sum_sq_scalarDim_center (k := k) (AdmitsTensor.unit_scalars (k := k) (C := C))
     (isSplitSemisimple_out k hC) (fun i => SimpleClass.id_out_ne_zero i)
-    (fun a : SimpleClass (DrinfeldCenter C) => a.rep) hY hY0
+    (fun a : SimpleClass (Center C) => a.rep) hY hY0
   rw [← key]
   exact Finset.sum_congr rfl fun a _ => by rw [scalarDim_eq_forget]; rfl
 
@@ -85,7 +87,7 @@ theorem categoryDim_eq_sq (hC : AdmitsFusion k C)
 over an algebraically closed field is not zero (Müger, Theorem 1.2 (iii)). -/
 theorem categoryDim_ne_zero (hC : AdmitsFusion k C)
     (hdim : ChosenPivotal.categoryDim k (fun a : SimpleClass C => a.rep) ≠ 0) :
-    ChosenPivotal.categoryDim k (fun a : SimpleClass (DrinfeldCenter C) => a.rep) ≠ 0 := by
+    ChosenPivotal.categoryDim k (fun a : SimpleClass (Center C) => a.rep) ≠ 0 := by
   rw [categoryDim_eq_sq k hC hdim]
   exact pow_ne_zero 2 hdim
 
@@ -95,21 +97,21 @@ centre of `C`, with its braiding and the twist of the pivotal structure inherite
 modular category (Müger, Theorem 1.2 (iv)). -/
 theorem isModular_pivotalTwist (hC : AdmitsFusion k C)
     (hdim : ChosenPivotal.categoryDim k (fun a : SimpleClass C => a.rep) ≠ 0) :
-    IsModular k (pivotalTwist (DrinfeldCenter C) pivotalIso pivotalIso_naturality) := by
-  have hZ : AdmitsFusion k (DrinfeldCenter C) := isFusion_of_isFusion k hC hdim
+    IsModular k (pivotalTwist (Center C) pivotalIso pivotalIso_naturality) := by
+  have hZ : AdmitsFusion k (Center C) := isFusion_of_isFusion k hC hdim
   exact (isModular_pivotalTwist_iff_categoryDim k).2
     ⟨categoryDim_ne_zero k hC hdim, hasTrivialMugerCenter_of_isFusion k hC⟩
 
-end DrinfeldCenter
+end Center
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 /-! ### Gauss sums -/
 
 section Gauss
 
-attribute [local instance] CatLib.TensorCategory.centerPreadditive CatLib.TensorCategory.centerLinear
-  ChosenPivotal.leftDualPairing
+attribute [local instance] ChosenPivotal.leftDualPairing
 
 variable {k : Type w} [Field k] {C : Type u} [Category.{v} C] [Preadditive C]
   [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
@@ -123,8 +125,7 @@ end Gauss
 
 section GaussValue
 
-attribute [local instance] CatLib.TensorCategory.centerPreadditive CatLib.TensorCategory.centerLinear
-  ChosenPivotal.leftDualPairing
+attribute [local instance] ChosenPivotal.leftDualPairing
 
 variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C]
   [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
@@ -135,6 +136,6 @@ variable [IsAlgClosed k] [TraceSpherical C]
 
 end GaussValue
 
-end DrinfeldCenter
+end Center
 
 end CatLib.TensorCategory

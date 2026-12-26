@@ -41,7 +41,7 @@ def retractFree (U : ProjMod A) :
 /-- Every retract of a free module is a retract of the underlying object of a value of the
 central functor. -/
 theorem exists_retract_forget_central [BraidedCategory C] [IsCommMonObj A] (U : ProjMod A) :
-    ∃ X : C, Nonempty (Retract U ((DrinfeldCenter.forget (ProjMod A)).obj ((central A).obj X))) :=
+    ∃ X : C, Nonempty (Retract U ((Center.forget (ProjMod A)).obj ((central A).obj X))) :=
   ⟨U.X.obj, ⟨retractFree U⟩⟩
 
 end ProjMod

@@ -19,7 +19,7 @@ namespace CatLib.TensorCategory
 
 namespace VecG
 
-open groupCohomology DrinfeldCenter
+open groupCohomology Center
 
 variable {k : Type u} [CommRing k] {G : Type v₂} [CommGroup G]
 

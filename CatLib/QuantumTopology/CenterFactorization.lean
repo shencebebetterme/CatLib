@@ -20,6 +20,7 @@ braiding. Both external functors reduce to Mathlib's central embeddings.
 -/
 
 public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 namespace CatLib.QuantumTopology
 open CategoryTheory MonoidalCategory FusionCenter
 open CatLib.ChosenPivotal (pivotalIso pivotalIso_naturality)
@@ -29,7 +30,7 @@ set_option maxHeartbeats 650000
 theorem pairBraided (C : Type*) [Category* C] [MonoidalCategory C] [BraidedCategory C] :
     @CatLib.TensorCategory.IsProdBraided C _ _ _ C _ _ (reverseBraiding C) (Center C) _ _ _
       (((Center.ofBraided C).prod (reverseBraided (A := C))) ⋙ tensor (Center C)) _ :=
-  CatLib.TensorCategory.DrinfeldCenter.isProdBraided_ofBraided_ofReverseBraided
+  CatLib.TensorCategory.Center.isProdBraided_ofBraided_ofReverseBraided
 
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [BraidedFusionCategory k C]
 

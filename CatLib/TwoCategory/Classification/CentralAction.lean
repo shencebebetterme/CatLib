@@ -36,51 +36,51 @@ variable {k : Type w} [Field k] {ι : Type} (D : LinearGrayCat.{w, u} k ι) {i j
 /-- The action `z ↦ x ⊗ z` of the endomorphisms of the unit of the target on those of a
 1-morphism `x`, as a functor to the Drinfeld centre: the half-braidings are the inverse interchanges
 with `z`. -/
-def centralLeft (x : D.hom i j) : D.EndUnit j ⥤ DrinfeldCenter (x ⟶ x) where
+def centralLeft (x : D.hom i j) : D.EndUnit j ⥤ Center (x ⟶ x) where
   obj z := .mk ((D.actLeft x).obj z)
     { β := fun f => D.swapLeft z f
       monoidal := fun f g => eq_of_cell (by simp [crossInv_comp_left])
       naturality := fun η => (swapLeft_laws D z).1 η }
-  map θ := DrinfeldCenter.homMk ((D.actLeft x).map θ) fun f => legsComm_swapLeft D θ f
-  map_id z := DrinfeldCenter.hom_ext ((D.actLeft x).map_id z)
-  map_comp θ η := DrinfeldCenter.hom_ext ((D.actLeft x).map_comp θ η)
+  map θ := Center.Hom.mk ((D.actLeft x).map θ) fun f => legsComm_swapLeft D θ f
+  map_id z := (Center.forget _).map_injective ((D.actLeft x).map_id z)
+  map_comp θ η := (Center.forget _).map_injective ((D.actLeft x).map_comp θ η)
 
 /-- The action `z ↦ z ⊗ x` of the endomorphisms of the unit of the source on those of a
 1-morphism `x`, as a functor to the Drinfeld centre: the half-braidings are the interchanges with
 `z`. -/
-def centralRight (x : D.hom i j) : D.EndUnit i ⥤ DrinfeldCenter (x ⟶ x) where
+def centralRight (x : D.hom i j) : D.EndUnit i ⥤ Center (x ⟶ x) where
   obj z := .mk ((D.actRight x).obj z)
     { β := fun f => D.swapRight z f
       monoidal := fun f g => eq_of_cell (by simp [cross_comp_right])
       naturality := fun η => D.swapRight_natural z η }
-  map θ := DrinfeldCenter.homMk ((D.actRight x).map θ) fun f => D.legsComm_swapRight θ f
-  map_id z := DrinfeldCenter.hom_ext ((D.actRight x).map_id z)
-  map_comp θ η := DrinfeldCenter.hom_ext ((D.actRight x).map_comp θ η)
+  map θ := Center.Hom.mk ((D.actRight x).map θ) fun f => D.legsComm_swapRight θ f
+  map_id z := (Center.forget _).map_injective ((D.actRight x).map_id z)
+  map_comp θ η := (Center.forget _).map_injective ((D.actRight x).map_comp θ η)
 
 noncomputable instance centralLeftMonoidal (x : D.hom i j) : (D.centralLeft x).Monoidal :=
-  letI : (D.centralLeft x ⋙ DrinfeldCenter.forget (x ⟶ x)).Monoidal := D.actLeftMonoidal x
-  (DrinfeldCenter.coreMonoidalOfForget (D.centralLeft x) (D.ε_actLeft_comm x)
+  letI : (D.centralLeft x ⋙ Center.forget (x ⟶ x)).Monoidal := D.actLeftMonoidal x
+  (Center.coreMonoidalOfForget (D.centralLeft x) (D.ε_actLeft_comm x)
     (D.μ_actLeft_comm x)).toMonoidal
 
 noncomputable instance centralRightMonoidal (x : D.hom i j) : (D.centralRight x).Monoidal :=
-  letI : (D.centralRight x ⋙ DrinfeldCenter.forget (x ⟶ x)).Monoidal := D.actRightMonoidal x
-  (DrinfeldCenter.coreMonoidalOfForget (D.centralRight x) (D.ε_actRight_comm x)
+  letI : (D.centralRight x ⋙ Center.forget (x ⟶ x)).Monoidal := D.actRightMonoidal x
+  (Center.coreMonoidalOfForget (D.centralRight x) (D.ε_actRight_comm x)
     (D.μ_actRight_comm x)).toMonoidal
 
 noncomputable instance centralLeftBraided (x : D.hom i j) : (D.centralLeft x).Braided where
-  braided z z' := DrinfeldCenter.hom_ext (D.actLeft_braiding x z z')
+  braided z z' := (Center.forget _).map_injective (D.actLeft_braiding x z z')
 
 /-- The right action is braided for the reversed braiding. -/
 theorem centralRight_braided (x : D.hom i j) (z z' : D.EndUnit i) :
     μ (D.centralRight x) z z' ≫ (D.centralRight x).map (β_ z' z).inv =
       (β_ ((D.centralRight x).obj z) ((D.centralRight x).obj z')).hom ≫
         μ (D.centralRight x) z' z :=
-  DrinfeldCenter.hom_ext (D.actRight_braiding x z z')
+  (Center.forget _).map_injective (D.actRight_braiding x z z')
 
 /-- The images of the two actions centralise each other. -/
 theorem centralize_centralLeft_centralRight (x : D.hom i j) (z : D.EndUnit j) (z' : D.EndUnit i) :
     Centralize ((D.centralLeft x).obj z) ((D.centralRight x).obj z') :=
-  DrinfeldCenter.hom_ext ((congrArg ((D.swapLeft z ((D.actRight x).obj z')).hom ≫ ·)
+  (Center.forget _).map_injective ((congrArg ((D.swapLeft z ((D.actRight x).obj z')).hom ≫ ·)
     (D.swapRight_actLeft x z z')).trans (D.swapLeft z ((D.actRight x).obj z')).hom_inv_id)
 
 namespace CentralFunctor
@@ -91,13 +91,13 @@ variable {D} {E : Type u₁} [Category.{v₁} E] [Preadditive E] [Linear k E] [M
 /-- The half-braidings of a central functor past a 1-morphism `x` identify the two functors that
 the two actions give from its source to the Drinfeld centre of the endomorphisms of `x`. -/
 noncomputable def centreIso : J.fn i ⋙ D.centralRight x ≅ J.fn j ⋙ D.centralLeft x :=
-  NatIso.ofComponents (fun e => DrinfeldCenter.isoMk (X := (D.centralRight x).obj ((J.fn i).obj e))
+  NatIso.ofComponents (fun e => Center.isoOfUnderlying (X := (D.centralRight x).obj ((J.fn i).obj e))
     (Y := (D.centralLeft x).obj ((J.fn j).obj e)) (J.halfBraiding e x) fun f => J.natural e f)
-    fun a => DrinfeldCenter.hom_ext (J.natural_hom a x)
+    fun a => (Center.forget _).map_injective (J.natural_hom a x)
 
 /-- The identification of the two functors to the centre is monoidal. -/
 theorem isMonoidal_centreIso : NatTrans.IsMonoidal (J.centreIso x).hom :=
-  NatTrans.isMonoidal_of_tensor (J.centreIso x) fun e e' => DrinfeldCenter.hom_ext (by
+  NatTrans.isMonoidal_of_tensor (J.centreIso x) fun e e' => (Center.forget _).map_injective (by
     rw [Functor.LaxMonoidal.comp_μ, Functor.LaxMonoidal.comp_μ]
     change (μ (D.actRight x) _ _ ≫ (D.actRight x).map (μ (J.fn i) e e')) ≫
         (J.halfBraiding (e ⊗ e') x).hom =

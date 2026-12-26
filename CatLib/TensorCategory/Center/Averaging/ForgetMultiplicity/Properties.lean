@@ -15,6 +15,7 @@ public import CatLib.CategoryTheory.Semisimple.TensorClass.Properties
 public import CatLib.TensorCategory.SimpleClassInvolution.Properties
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-! # The matrix of the forgetful functor from the Drinfeld centre -/
 
@@ -60,7 +61,7 @@ theorem finrank_hom_dual (x x' W W' : C) [ExactPairing x x'] [ExactPairing W W']
       (Linear.homCongr k (Iso.refl W) (ρ_ x)).finrank_eq
   rw [← e1, e2]
 
-variable {A : Type*} [Fintype A] {Y : A → DrinfeldCenter C}
+variable {A : Type*} [Fintype A] {Y : A → Center C}
 
 /-- **The forgetful functor and tensor products.** For members `Y a`, `Y b` of a finite split
 semisimple family of the Drinfeld centre and a member `X i` of a finite split semisimple family
@@ -71,13 +72,13 @@ of `C`: the sum over `c` of the multiplicity of `Y c` in `Y a ⊗ Y b` times the
 theorem sum_finrank_hom_tensor_mul_forget (h : IsSplitSemisimple k X) (h0 : ∀ i, 𝟙 (X i) ≠ 0)
     (hY : IsSplitSemisimple k Y) (hY0 : ∀ a, 𝟙 (Y a) ≠ 0) (a b : A) (i : ι) :
     ∑ c, Module.finrank k (Y c ⟶ Y a ⊗ Y b) *
-        Module.finrank k (X i ⟶ (DrinfeldCenter.forget C).obj (Y c)) =
-      ∑ i₁, ∑ i₂, Module.finrank k (X i₁ ⟶ (DrinfeldCenter.forget C).obj (Y a)) *
-        Module.finrank k (X i₂ ⟶ (DrinfeldCenter.forget C).obj (Y b)) *
+        Module.finrank k (X i ⟶ (Center.forget C).obj (Y c)) =
+      ∑ i₁, ∑ i₂, Module.finrank k (X i₁ ⟶ (Center.forget C).obj (Y a)) *
+        Module.finrank k (X i₂ ⟶ (Center.forget C).obj (Y b)) *
           Module.finrank k (X i ⟶ X i₁ ⊗ X i₂) := by
   rw [← finrank_hom_forget h h0 hY hY0 (Y a ⊗ Y b) i]
-  change Module.finrank k (X i ⟶ (DrinfeldCenter.forget C).obj (Y a) ⊗
-    (DrinfeldCenter.forget C).obj (Y b)) = _
+  change Module.finrank k (X i ⟶ (Center.forget C).obj (Y a) ⊗
+    (Center.forget C).obj (Y b)) = _
   rw [finrank_hom_tensor_decomp_left h h0]
   refine Finset.sum_congr rfl fun i₁ _ => ?_
   rw [finrank_hom_tensor_decomp_right h h0, Finset.mul_sum]
@@ -89,13 +90,13 @@ and an exact pairing `(X i, x')` of `C`, the multiplicity of `x'` in the underly
 `T'`, counted by morphisms from `x'`, is the multiplicity of `X i` in the underlying object of
 `T`. -/
 theorem finrank_hom_forget_dual (h : IsSplitSemisimple k X) (h0 : ∀ i, 𝟙 (X i) ≠ 0)
-    (T T' : DrinfeldCenter C) [ExactPairing T T'] (i : ι) (x' : C) [ExactPairing (X i) x'] :
-    Module.finrank k (x' ⟶ (DrinfeldCenter.forget C).obj T') =
-      Module.finrank k (X i ⟶ (DrinfeldCenter.forget C).obj T) := by
-  let _ : ExactPairing ((DrinfeldCenter.forget C).obj T) ((DrinfeldCenter.forget C).obj T') :=
-    CatLib.mapExactPairing (DrinfeldCenter.forget C) T T'
-  rw [finrank_hom_dual (k := k) (X i) x' ((DrinfeldCenter.forget C).obj T)
-    ((DrinfeldCenter.forget C).obj T')]
+    (T T' : Center C) [ExactPairing T T'] (i : ι) (x' : C) [ExactPairing (X i) x'] :
+    Module.finrank k (x' ⟶ (Center.forget C).obj T') =
+      Module.finrank k (X i ⟶ (Center.forget C).obj T) := by
+  let _ : ExactPairing ((Center.forget C).obj T) ((Center.forget C).obj T') :=
+    CatLib.mapExactPairing (Center.forget C) T T'
+  rw [finrank_hom_dual (k := k) (X i) x' ((Center.forget C).obj T)
+    ((Center.forget C).obj T')]
   exact (h.decomp _).some.finrank_hom_comm h.orth h.scalar h0 i
 
 variable (X' : ι → C) [∀ i, ExactPairing (X i) (X' i)] [RigidCategory C]
@@ -108,23 +109,23 @@ section SimpleClass
 variable (k : Type w') [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [Preadditive C]
   [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
 
-variable [AdmitsFusion k C] [AdmitsFusion k (DrinfeldCenter C)]
+variable [AdmitsFusion k C] [AdmitsFusion k (Center C)]
 
 open Classical in
 /-- **The forgetful functor preserves the unit.** The underlying object of the unit object of
 the Drinfeld centre is the unit object of `C`: the class of the unit occurs once in it and no
 other class occurs. -/
 theorem forgetMult_unit (x : SimpleClass C) :
-    forgetMult k (SimpleClass.unit (DrinfeldCenter C) k) x =
+    forgetMult k (SimpleClass.unit (Center C) k) x =
       if x = SimpleClass.unit C k then 1 else 0 := by
   have hC : AdmitsFusion k C := inferInstance
   have h := isSplitSemisimple_out k hC
-  have hs := AdmitsTensor.simple_unit k (DrinfeldCenter C)
+  have hs := AdmitsTensor.simple_unit k (Center C)
   have hs' := AdmitsTensor.simple_unit k C
-  obtain ⟨e⟩ := SimpleClass.rep_iso (𝟙_ (DrinfeldCenter C))
+  obtain ⟨e⟩ := SimpleClass.rep_iso (𝟙_ (Center C))
   obtain ⟨e'⟩ := SimpleClass.rep_iso (𝟙_ C)
-  have e₁ : (DrinfeldCenter.forget C).obj (SimpleClass.unit (DrinfeldCenter C) k).rep ≅
-      (SimpleClass.unit C k).rep := (DrinfeldCenter.forget C).mapIso e ≪≫ e'.symm
+  have e₁ : (Center.forget C).obj (SimpleClass.unit (Center C) k).rep ≅
+      (SimpleClass.unit C k).rep := (Center.forget C).mapIso e ≪≫ e'.symm
   unfold forgetMult
   rw [(Linear.homCongr k (Iso.refl x.rep) e₁).finrank_eq]
   exact finrank_hom_family h.orth h.scalar (fun i => SimpleClass.id_out_ne_zero i) x
@@ -133,7 +134,7 @@ theorem forgetMult_unit (x : SimpleClass C) :
 /-- **The forgetful functor preserves duals.** The multiplicity of the dual class of `x` in the
 underlying object of the dual class of `z` is the multiplicity of `x` in the underlying object
 of `z`. -/
-theorem forgetMult_dual (z : SimpleClass (DrinfeldCenter C)) (x : SimpleClass C) :
+theorem forgetMult_dual (z : SimpleClass (Center C)) (x : SimpleClass C) :
     forgetMult k (SimpleClass.dual k z) (SimpleClass.dual k x) = forgetMult k z x := by
   have hC : AdmitsFusion k C := inferInstance
   have h := isSplitSemisimple_out k hC
@@ -142,7 +143,7 @@ theorem forgetMult_dual (z : SimpleClass (DrinfeldCenter C)) (x : SimpleClass C)
   exact finrank_hom_forget_dual h (fun i => SimpleClass.id_out_ne_zero i) z.rep
     (SimpleClass.dual k z).rep x (SimpleClass.dual k x).rep
 
-variable [Fintype (SimpleClass C)] [Fintype (SimpleClass (DrinfeldCenter C))]
+variable [Fintype (SimpleClass C)] [Fintype (SimpleClass (Center C))]
 
 /-- **The forgetful functor is monoidal, on multiplicities.** For classes `z`, `z'` of simple
 objects of the Drinfeld centre and a class `x` of simple objects of `C`: the sum over the classes
@@ -150,13 +151,13 @@ objects of the Drinfeld centre and a class `x` of simple objects of `C`: the sum
 the underlying object of `w` is the sum over the classes `x₁`, `x₂` of `C` of their
 multiplicities in the underlying objects of `z` and `z'` times the fusion multiplicity of `x` in
 `x₁ ⊗ x₂`. -/
-theorem sum_fusionCoeff_mul_forgetMult (z z' : SimpleClass (DrinfeldCenter C))
+theorem sum_fusionCoeff_mul_forgetMult (z z' : SimpleClass (Center C))
     (x : SimpleClass C) :
     ∑ w, fusionMultiplicity k z.rep z'.rep w.rep * forgetMult k w x =
       ∑ x₁ : SimpleClass C, ∑ x₂ : SimpleClass C,
         forgetMult k z x₁ * forgetMult k z' x₂ * fusionMultiplicity k x₁.rep x₂.rep x.rep := by
   have hC : AdmitsFusion k C := inferInstance
-  have hZ : AdmitsFusion k (DrinfeldCenter C) := inferInstance
+  have hZ : AdmitsFusion k (Center C) := inferInstance
   exact sum_finrank_hom_tensor_mul_forget (isSplitSemisimple_out k hC)
     (fun i => SimpleClass.id_out_ne_zero i) (isSplitSemisimple_out k hZ)
     (fun a => SimpleClass.id_out_ne_zero a) z z' x

@@ -25,6 +25,7 @@ public import Mathlib.CategoryTheory.Functor.Currying
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-! # The full centre of an indecomposable module category is a Lagrangian algebra -/
 
@@ -37,7 +38,7 @@ noncomputable section
 
 namespace CatLib.TensorCategory.FullCentre
 
-open DrinfeldCenter (forget)
+open CategoryTheory.Center (forget)
 
 variable (k : Type w) [Field k] [IsAlgClosed k] [CharZero k]
   (C : Type u) [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]

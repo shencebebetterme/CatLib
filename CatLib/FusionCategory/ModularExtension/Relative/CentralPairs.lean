@@ -13,7 +13,7 @@ public import CatLib.TensorCategory.Center.Fusion
 Let `S : B ⥤ Z(F)` be a braided functor to the Drinfeld centre of a monoidal category `F` and
 `K : B ⥤ Z(F)` a monoidal functor with the same underlying functor. Then the functor
 `(x, y) ↦ K x ⊗ S y` from `B × B` to `F` is `(x, y) ↦ S (x ⊗ y)`, as a monoidal functor:
-`CatLib.TensorCategory.DrinfeldCenter.monoidallyIso_prod_tensor`.
+`CatLib.TensorCategory.Center.monoidallyIso_prod_tensor`.
 -/
 
 open CategoryTheory MonoidalCategory
@@ -22,17 +22,18 @@ open CategoryTheory.Functor (MonoidallyIso)
 
 universe v v₁ u u₁
 
-namespace CatLib.TensorCategory.DrinfeldCenter
+namespace CatLib.TensorCategory.Center
+open CategoryTheory.Center
 
 variable {F : Type u} [Category.{v} F] [MonoidalCategory F]
 
 /-- The exchange of the middle factors in the centre. -/
-theorem forget_map_tensorμ (X V Y W : DrinfeldCenter F) : (forget F).map (tensorμ X V Y W) =
-    (α_ ((forget F).obj X) ((forget F).obj V) ((forget F).obj Y ⊗ (forget F).obj W)).hom ≫
-      (forget F).obj X ◁ (α_ ((forget F).obj V) ((forget F).obj Y) ((forget F).obj W)).inv ≫
-      (forget F).obj X ◁ (halfBraiding V ((forget F).obj Y)).hom ▷ (forget F).obj W ≫
-      (forget F).obj X ◁ (α_ ((forget F).obj Y) ((forget F).obj V) ((forget F).obj W)).hom ≫
-      (α_ ((forget F).obj X) ((forget F).obj Y) ((forget F).obj V ⊗ (forget F).obj W)).inv := by
+theorem forget_map_tensorμ (X V Y W : Center F) : (Center.forget F).map (tensorμ X V Y W) =
+    (α_ ((Center.forget F).obj X) ((Center.forget F).obj V) ((Center.forget F).obj Y ⊗ (Center.forget F).obj W)).hom ≫
+      (Center.forget F).obj X ◁ (α_ ((Center.forget F).obj V) ((Center.forget F).obj Y) ((Center.forget F).obj W)).inv ≫
+      (Center.forget F).obj X ◁ (V.2.β ((Center.forget F).obj Y)).hom ▷ (Center.forget F).obj W ≫
+      (Center.forget F).obj X ◁ (α_ ((Center.forget F).obj Y) ((Center.forget F).obj V) ((Center.forget F).obj W)).hom ≫
+      (α_ ((Center.forget F).obj X) ((Center.forget F).obj Y) ((Center.forget F).obj V ⊗ (Center.forget F).obj W)).inv := by
   let X' : Center F := X
   let Y' : Center F := Y
   let V' : Center F := V
@@ -44,10 +45,10 @@ theorem forget_map_tensorμ (X V Y W : DrinfeldCenter F) : (forget F).map (tenso
 
 /-- The exchange of the middle factors in the centre is natural for morphisms in `F` of the first
 and the third factor. -/
-theorem tensorHom_comp_forget_map_tensorμ {X X' Y Y' : DrinfeldCenter F} (V W : DrinfeldCenter F)
-    (f : (forget F).obj X ⟶ (forget F).obj X') (g : (forget F).obj Y ⟶ (forget F).obj Y') :
-    (f ▷ (forget F).obj V ⊗ₘ g ▷ (forget F).obj W) ≫ (forget F).map (tensorμ X' V Y' W) =
-      (forget F).map (tensorμ X V Y W) ≫ ((f ⊗ₘ g) ▷ ((forget F).obj V ⊗ (forget F).obj W)) := by
+theorem tensorHom_comp_forget_map_tensorμ {X X' Y Y' : Center F} (V W : Center F)
+    (f : (Center.forget F).obj X ⟶ (Center.forget F).obj X') (g : (Center.forget F).obj Y ⟶ (Center.forget F).obj Y') :
+    (f ▷ (Center.forget F).obj V ⊗ₘ g ▷ (Center.forget F).obj W) ≫ (Center.forget F).map (tensorμ X' V Y' W) =
+      (Center.forget F).map (tensorμ X V Y W) ≫ ((f ⊗ₘ g) ▷ ((Center.forget F).obj V ⊗ (Center.forget F).obj W)) := by
   have key {x x' y y' v w : F} (f : x ⟶ x') (g : y ⟶ y') (b : v ⊗ y ⟶ y ⊗ v)
       (b' : v ⊗ y' ⟶ y' ⊗ v) (h : v ◁ g ≫ b' = b ≫ g ▷ v) :
       (f ▷ v ⊗ₘ g ▷ w) ≫ (α_ x' v (y' ⊗ w)).hom ≫ x' ◁ (α_ v y' w).inv ≫ x' ◁ b' ▷ w ≫
@@ -64,7 +65,7 @@ theorem tensorHom_comp_forget_map_tensorμ {X X' Y Y' : DrinfeldCenter F} (V W :
           rw [← whisker_exchange, tensorHom_def]
           monoidal
   rw [forget_map_tensorμ, forget_map_tensorμ]
-  exact key f g _ _ (halfBraiding_naturality V g)
+  exact key f g _ _ (V.2.naturality g)
 
 variable {B : Type u₁} [Category.{v₁} B] [MonoidalCategory B] [BraidedCategory B]
 
@@ -96,35 +97,35 @@ theorem _root_.CategoryTheory.Functor.MonoidallyIso.prod_tensor {C : Type u} [Ca
 /-- Let `K` and `S` be functors to the centre with the same underlying monoidal functor, and `S`
 braided. Then `(x, y) ↦ K x ⊗ S y` and `(x, y) ↦ S (x ⊗ y)` have the same underlying monoidal
 functor. -/
-theorem monoidallyIso_prod_tensor (K S : B ⥤ DrinfeldCenter F) [K.Monoidal] [S.Braided]
-    (h : MonoidallyIso (K ⋙ forget F) (S ⋙ forget F)) :
-    MonoidallyIso ((K.prod S ⋙ tensor (DrinfeldCenter F)) ⋙ forget F)
-      ((tensor B ⋙ S) ⋙ forget F) := by
-  refine MonoidallyIso.trans ?_ ((MonoidallyIso.prod_tensor S).comp_right (forget F))
+theorem monoidallyIso_prod_tensor (K S : B ⥤ Center F) [K.Monoidal] [S.Braided]
+    (h : MonoidallyIso (K ⋙ Center.forget F) (S ⋙ Center.forget F)) :
+    MonoidallyIso ((K.prod S ⋙ tensor (Center F)) ⋙ Center.forget F)
+      ((tensor B ⋙ S) ⋙ Center.forget F) := by
+  refine MonoidallyIso.trans ?_ ((MonoidallyIso.prod_tensor S).comp_right (Center.forget F))
   obtain ⟨σ, hσ⟩ := h
-  refine ⟨NatIso.ofComponents (fun p => whiskerRightIso (σ.app p.1) ((S ⋙ forget F).obj p.2))
+  refine ⟨NatIso.ofComponents (fun p => whiskerRightIso (σ.app p.1) ((S ⋙ Center.forget F).obj p.2))
     fun {p q} f => ?_, ?_, fun p q => ?_⟩
-  · change ((K ⋙ forget F).map f.1 ⊗ₘ (S ⋙ forget F).map f.2) ≫ σ.hom.app q.1 ▷ _ =
-      σ.hom.app p.1 ▷ _ ≫ ((S ⋙ forget F).map f.1 ⊗ₘ (S ⋙ forget F).map f.2)
+  · change ((K ⋙ Center.forget F).map f.1 ⊗ₘ (S ⋙ Center.forget F).map f.2) ≫ σ.hom.app q.1 ▷ _ =
+      σ.hom.app p.1 ▷ _ ≫ ((S ⋙ Center.forget F).map f.1 ⊗ₘ (S ⋙ Center.forget F).map f.2)
     rw [tensorHom_comp_whiskerRight, whiskerRight_comp_tensorHom, σ.hom.naturality]
-  · have h : (forget F).map (ε K) ≫ σ.hom.app (𝟙_ B) = (forget F).map (ε S) :=
+  · have h : (Center.forget F).map (ε K) ≫ σ.hom.app (𝟙_ B) = (Center.forget F).map (ε S) :=
       (congrArg (· ≫ _) (Category.id_comp _).symm).trans (hσ.unit.trans (Category.id_comp _))
-    have h' (K : B ⥤ DrinfeldCenter F) [K.Monoidal] :
-        ε ((K.prod S ⋙ tensor (DrinfeldCenter F)) ⋙ forget F) =
-        (forget F).map (λ_ (𝟙_ (DrinfeldCenter F))).inv ≫
-          ((forget F).map (ε K) ⊗ₘ (forget F).map (ε S)) :=
-      (Category.id_comp _).trans ((forget F).map_comp _ _)
+    have h' (K : B ⥤ Center F) [K.Monoidal] :
+        ε ((K.prod S ⋙ tensor (Center F)) ⋙ Center.forget F) =
+        (Center.forget F).map (λ_ (𝟙_ (Center F))).inv ≫
+          ((Center.forget F).map (ε K) ⊗ₘ (Center.forget F).map (ε S)) :=
+      (Category.id_comp _).trans ((Center.forget F).map_comp _ _)
     rw [h', h', ← h]
     exact (Category.assoc _ _ _).trans (congrArg (_ ≫ ·) (tensorHom_comp_whiskerRight _ _ _))
-  · have h (x y : B) : (forget F).map (μ K x y) ≫ σ.hom.app (x ⊗ y) =
-        (σ.hom.app x ⊗ₘ σ.hom.app y) ≫ (forget F).map (μ S x y) :=
+  · have h (x y : B) : (Center.forget F).map (μ K x y) ≫ σ.hom.app (x ⊗ y) =
+        (σ.hom.app x ⊗ₘ σ.hom.app y) ≫ (Center.forget F).map (μ S x y) :=
       (congrArg (· ≫ _) (Category.id_comp _).symm).trans ((hσ.tensor x y).trans
         (congrArg (_ ≫ ·) (Category.id_comp _)))
-    have h' (K : B ⥤ DrinfeldCenter F) [K.Monoidal] :
-        μ ((K.prod S ⋙ tensor (DrinfeldCenter F)) ⋙ forget F) p q =
-        (forget F).map (tensorμ (K.obj p.1) (S.obj p.2) (K.obj q.1) (S.obj q.2)) ≫
-          ((forget F).map (μ K p.1 q.1) ⊗ₘ (forget F).map (μ S p.2 q.2)) :=
-      (Category.id_comp _).trans ((forget F).map_comp _ _)
+    have h' (K : B ⥤ Center F) [K.Monoidal] :
+        μ ((K.prod S ⋙ tensor (Center F)) ⋙ Center.forget F) p q =
+        (Center.forget F).map (tensorμ (K.obj p.1) (S.obj p.2) (K.obj q.1) (S.obj q.2)) ≫
+          ((Center.forget F).map (μ K p.1 q.1) ⊗ₘ (Center.forget F).map (μ S p.2 q.2)) :=
+      (Category.id_comp _).trans ((Center.forget F).map_comp _ _)
     rw [h', h']
     refine (Category.assoc _ _ _).trans
       ((congrArg (_ ≫ ·) (tensorHom_comp_whiskerRight _ _ _)).trans
@@ -135,4 +136,4 @@ theorem monoidallyIso_prod_tensor (K S : B ⥤ DrinfeldCenter F) [K.Monoidal] [S
     exact (congrArg (_ ≫ ·) (whiskerRight_comp_tensorHom _ _ _).symm).trans
       (Category.assoc _ _ _).symm
 
-end CatLib.TensorCategory.DrinfeldCenter
+end CatLib.TensorCategory.Center

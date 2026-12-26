@@ -23,6 +23,8 @@ public import CatLib.TensorCategory.UnitComponentFamily
 public import CatLib.FusionCategory.Witt.AnisotropicCentralizing
 
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # Completely anisotropic symmetric fusion categories
@@ -48,6 +50,7 @@ variable (k : Type w) [Field k] [IsAlgClosed k] [CharZero k]
   {S : Type u} [Category.{v} S] [Preadditive S] [Linear k S] [MonoidalCategory S]
   [BraidedCategory S] [AdmitsFusion k S]
 
+open scoped CentralMod in
 include k in
 /-- In a completely anisotropic symmetric fusion category a commutative separable algebra
 receives no morphism from a simple object other than the unit object. -/
@@ -58,19 +61,19 @@ theorem hom_eq_zero_of_symmetric_of_anisotropic (hsym : ∀ X Y : S, Centralize 
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := S)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := S)
   have := AdmitsLocallyFinite.hasKernels k S
-  have := DrinfeldCenter.additive_ofBraided (C := S)
-  have := DrinfeldCenter.linear_ofBraided (C := S) k
-  let L : DrinfeldCenter S := (DrinfeldCenter.ofBraided S).obj A
+  have := Center.additive_ofBraided (C := S)
+  have := Center.linear_ofBraided (C := S) k
+  let L : Center S := (Center.ofBraided S).obj A
   have hL : IsCommMonObj L := inferInstance
-  have hG : ∀ y, Centralize ((DrinfeldCenter.ofBraided S).obj y) L := fun y =>
+  have hG : ∀ y, Centralize ((Center.ofBraided S).obj y) L := fun y =>
     (hsym y A).map _
-  have hM : AdmitsMultifusion k (ProjMod ((DrinfeldCenter.forget S).obj L)) :=
+  have hM : AdmitsMultifusion k (ProjMod L.1) :=
     CentralMod.isMultifusion L k
       (CentralMod.forget_isSeparableAlgebra L (GroupTheoretical.isSeparableAlgebra_obj _ A hsep))
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (ProjMod ((DrinfeldCenter.forget S).obj L)))
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (ProjMod L.1))
   obtain ⟨n, c, -, hsum, -⟩ :=
-    exists_fin_unitComponent k (C := ProjMod ((DrinfeldCenter.forget S).obj L))
-  let g : (CentralMod.free L).obj x ⟶ 𝟙_ (ProjMod ((DrinfeldCenter.forget S).obj L)) :=
+    exists_fin_unitComponent k (C := ProjMod L.1)
+  let g : (CentralMod.free L).obj x ⟶ 𝟙_ (ProjMod L.1) :=
     (CentralMod.freeHomEquiv L k x).symm f
   suffices hg : ∀ j, g ≫ (c j).idem = 0 by
     have h0 : g = 0 := by
@@ -78,14 +81,14 @@ theorem hom_eq_zero_of_symmetric_of_anisotropic (hsym : ∀ X Y : S, Centralize 
       exact Finset.sum_eq_zero fun j _ => hg j
     exact (CentralMod.freeHomEquiv L k x).symm.map_eq_zero_iff.1 h0
   intro j
-  let R : Retract (c j).obj (𝟙_ (ProjMod ((DrinfeldCenter.forget S).obj L))) := (c j).retract
+  let R : Retract (c j).obj (𝟙_ (ProjMod L.1)) := (c j).retract
   have hfus := isFusion_component k R ((c j).simple_obj k)
   have := AdmitsMultitensor.monoidalPreadditive (k := k)
     (C := (componentSubcategory (R.r ≫ R.i) (R.r ≫ R.i)).FullSubcategory)
-  let Φ : S ⥤ DrinfeldCenter (componentSubcategory (R.r ≫ R.i) (R.r ≫ R.i)).FullSubcategory :=
-    CentralMod.central (DrinfeldCenter.ofBraided S) hG ⋙ componentCenter R
+  let Φ : S ⥤ Center (componentSubcategory (R.r ≫ R.i) (R.r ≫ R.i)).FullSubcategory :=
+    CentralMod.central (Center.ofBraided S) hG ⋙ componentCenter R
   let F : S ⥤ (componentSubcategory (R.r ≫ R.i) (R.r ≫ R.i)).FullSubcategory :=
-    Φ ⋙ DrinfeldCenter.forget _
+    Φ ⋙ Center.forget _
   have : F.Full := full_central_of_anisotropic k Φ hA
   let q : F.obj x ⟶ F.obj (𝟙_ S) := ObjectProperty.homMk (g ▷ (c j).obj)
   obtain ⟨r, hr⟩ := F.map_surjective q
@@ -217,7 +220,7 @@ theorem nonempty_iso_unit_of_braiding_eq_id (hsym : ∀ X Y : S, Centralize X Y)
   have h1 : CyclicAlgebra.incl z (m + 1) 1 = 0 :=
     (cancel_epi (ρ_ z).inv).1 (h0.trans comp_zero.symm)
   have h2 : 𝟙 (z ⊗ 𝟙_ S) = 0 :=
-    (CyclicAlgebra.incl_proj_self z (m + 1) 1).symm.trans (by rw [h1, zero_comp]; rfl)
+    (CyclicAlgebra.incl_proj_self z (m + 1) 1).symm.trans (by rw [h1, zero_comp])
   refine id_nonzero z ?_
   rw [← (ρ_ z).inv_hom_id, ← Category.id_comp (ρ_ z).hom, h2, zero_comp, comp_zero]
 

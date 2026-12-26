@@ -22,6 +22,32 @@ open MonoidalCategory
 /-- The general criterion applied below to the forgetful functor Z(C) ⥤ C. -/
 alias abelianOfConservativeFunctor := CatLib.abelianOfConservativeFunctor
 
+section ExactTensor
+
+variable {C : Type*} [Category* C] [MonoidalCategory C] [Abelian C] [MonoidalPreadditive C]
+  [∀ U : C, PreservesFiniteLimits (tensorLeft U)]
+  [∀ U : C, PreservesFiniteLimits (tensorRight U)]
+  [∀ U : C, PreservesFiniteColimits (tensorLeft U)]
+  [∀ U : C, PreservesFiniteColimits (tensorRight U)]
+
+/-- A tensor product exact in each variable suffices for the center to be abelian.
+The forgetful functor creates the finite limits and colimits used in the proof. -/
+@[instance_reducible] def abelianOfExactTensor : Abelian (Center C) := by
+  letI createsLimits (J : Type) [SmallCategory J] [FinCategory J] :
+      CreatesLimitsOfShape J (forget C) :=
+    ⟨fun {D} => TensorLimits.creates D⟩
+  letI createsColimits (J : Type) [SmallCategory J] [FinCategory J] :
+      CreatesColimitsOfShape J (forget C) := TensorColimits.createsShape
+  letI : HasFiniteLimits (Center C) :=
+    ⟨fun _ _ _ => hasLimitsOfShape_of_hasLimitsOfShape_createsLimitsOfShape (forget C)⟩
+  letI : HasFiniteColimits (Center C) :=
+    ⟨fun _ _ _ => hasColimitsOfShape_of_hasColimitsOfShape_createsColimitsOfShape (forget C)⟩
+  letI : PreservesFiniteLimits (forget C) := ⟨fun _ _ _ => inferInstance⟩
+  letI : PreservesFiniteColimits (forget C) := ⟨fun _ _ _ => inferInstance⟩
+  exact CatLib.abelianOfConservativeFunctor (forget C)
+
+end ExactTensor
+
 /-- The Drinfeld center of a rigid abelian monoidal category is abelian, using the
 pointwise addition on its hom groups. -/
 instance {C : Type*} [Category* C] [MonoidalCategory C] [RigidCategory C] [Abelian C]

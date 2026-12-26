@@ -36,7 +36,7 @@ theorem gamma_unit (z : Z.1.obj) :
     gamma k H Z (unit k H) ((unitEquiv k H).symm 1 ⊗ₜ[k] z) =
       z ⊗ₜ[k] (unitEquiv k H).symm 1 := by
   have e : Z.2.β (𝟙_ C) = ρ_ Z.1 ≪≫ (λ_ Z.1).symm :=
-    Iso.ext (FusionCenter.halfBraiding_unit Z)
+    Iso.ext (Z.2.β_unit_hom)
   change tensorEquiv Z.1 (𝟙_ C) (linear (Z.2.β (𝟙_ C)).inv
     ((tensorEquiv (𝟙_ C) Z.1).symm ((unitEquiv k H).symm 1 ⊗ₜ[k] z))) = _
   rw [e]

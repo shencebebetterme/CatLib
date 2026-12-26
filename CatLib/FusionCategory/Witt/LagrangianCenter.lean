@@ -12,6 +12,7 @@ public import CatLib.TensorCategory.SmallModel.Laws
 public import CatLib.FusionCategory.Witt.CondensationFPdim
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-! # A category with a Lagrangian algebra is a Drinfeld centre -/
 
@@ -30,9 +31,9 @@ variable (k : Type w) [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [P
 /-- The dimension of the Drinfeld centre of the category of modules over a condensable algebra
 times the square of that of the algebra is the square of the dimension of the category. -/
 theorem FPdimCat_drinfeldCenter_mul_FPdim_sq [AdmitsFusion k (ProjMod A)]
-    [AdmitsFusion k (DrinfeldCenter (ProjMod A))] :
-    FPdimCat k (DrinfeldCenter (ProjMod A)) * FPdim A ^ 2 = FPdimCat k C ^ 2 := by
-  rw [DrinfeldCenter.FPdimCat_eq_sq k, ← mul_pow, FPdimCat_mul_FPdim k]
+    [AdmitsFusion k (Center (ProjMod A))] :
+    FPdimCat k (Center (ProjMod A)) * FPdim A ^ 2 = FPdimCat k C ^ 2 := by
+  rw [Center.FPdimCat_eq_sq k, ← mul_pow, FPdimCat_mul_FPdim k]
 
 end ProjMod
 

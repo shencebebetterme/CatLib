@@ -10,6 +10,7 @@ public import CatLib.Modular.MignardSchauenburg.ShiftEntries
 public import CatLib.Models.GradedVec.Scalar.ToricModular
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-!
@@ -70,17 +71,17 @@ end
 
 namespace VecG
 
-open DrinfeldCenter
+open Center
 
 variable {k : Type u} [Field k] {G : Type v} [Group G] {ω : mulCocycles₃ G kˣ}
 
 /-- The twist of the pivotal structure that the centre of `Vec_G^ω` inherits. -/
 noncomputable abbrev centerTwist (k : Type u) [Field k] {G : Type v} [Group G]
-    (ω : mulCocycles₃ G kˣ) : 𝟭 (DrinfeldCenter (VecG k ω)) ≅ 𝟭 (DrinfeldCenter (VecG k ω)) :=
-  pivotalTwist (DrinfeldCenter (VecG k ω)) pivotalIso pivotalIso_naturality
+    (ω : mulCocycles₃ G kˣ) : 𝟭 (Center (VecG k ω)) ≅ 𝟭 (Center (VecG k ω)) :=
+  pivotalTwist (Center (VecG k ω)) pivotalIso pivotalIso_naturality
 
 /-- A central object with a basis vector is not zero. -/
-theorem center_id_ne_zero {X : DrinfeldCenter (VecG k ω)} (i : centerι X) : 𝟙 X ≠ 0 := by
+theorem center_id_ne_zero {X : Center (VecG k ω)} (i : centerι X) : 𝟙 X ≠ 0 := by
   intro h
   have h' : mat ((forget (VecG k ω)).map (𝟙 X)) i i =
       mat ((forget (VecG k ω)).map (0 : X ⟶ X)) i i := by rw [h]
@@ -90,23 +91,24 @@ theorem center_id_ne_zero {X : DrinfeldCenter (VecG k ω)} (i : centerι X) : �
 
 /-- The scalar of a multiple of the identity of the unit of the centre. -/
 theorem endScalar_smul_id_centerUnit (c : k) :
-    endScalar k (c • 𝟙 (𝟙_ (DrinfeldCenter (VecG k ω)))) = c :=
+    endScalar k (c • 𝟙 (𝟙_ (Center (VecG k ω)))) = c :=
   endScalar_smul_id k
-    (center_id_ne_zero (X := 𝟙_ (DrinfeldCenter (VecG k ω))) PUnit.unit) c
+    (center_id_ne_zero (X := 𝟙_ (Center (VecG k ω))) PUnit.unit) c
 
 /-- The scalar of a trace is the trace of the matrix. -/
-theorem endScalar_ribbonTrace_center {X : DrinfeldCenter (VecG k ω)} (f : X ⟶ X) :
+theorem endScalar_ribbonTrace_center {X : Center (VecG k ω)} (f : X ⟶ X) :
     endScalar k (ribbonTrace (centerTwist k ω) f) = (centerMat f).trace := by
   rw [ribbonTrace_pivotalTwist_drinfeldCenter, endScalar_smul_id_centerUnit]
+  rfl
 
 /-- The dimension of a central object is the number of its basis vectors. -/
-theorem ribbonScalarDim_center (X : DrinfeldCenter (VecG k ω)) :
+theorem ribbonScalarDim_center (X : Center (VecG k ω)) :
     ribbonScalarDim k (centerTwist k ω) X = (Fintype.card (centerι X) : k) := by
   rw [ribbonScalarDim, ribbonDim, endScalar_ribbonTrace_center, centerMat,
-    CategoryTheory.Functor.map_id, mat_id, Matrix.trace_one]
+    Center.id_f, mat_id, Matrix.trace_one]
 
 /-- The scalar of the pairing of two central objects is the trace of their double braiding. -/
-theorem endScalar_sPairing_center (X Y : DrinfeldCenter (VecG k ω)) :
+theorem endScalar_sPairing_center (X Y : Center (VecG k ω)) :
     endScalar k (sPairing (centerTwist k ω) X Y) =
       ∑ i, ∑ y, centerLineMat X (centerDeg Y y) i i * centerLineMat Y (centerDeg X i) y y := by
   rw [sPairing, endScalar_ribbonTrace_center]
@@ -116,7 +118,7 @@ theorem endScalar_sPairing_center (X Y : DrinfeldCenter (VecG k ω)) :
 
 open scoped Classical in
 /-- The trace of the braiding of a central object with itself. -/
-theorem trace_centerMat_braiding (X : DrinfeldCenter (VecG k ω)) :
+theorem trace_centerMat_braiding (X : Center (VecG k ω)) :
     (centerMat (β_ X X).hom).trace = ∑ i, centerLineMat X (centerDeg X i) i i := by
   refine (Fintype.sum_prod_type _).trans (Finset.sum_congr rfl fun i _ => ?_)
   refine (Fintype.sum_eq_single i fun y hy => ?_).trans ?_
@@ -124,13 +126,13 @@ theorem trace_centerMat_braiding (X : DrinfeldCenter (VecG k ω)) :
   · exact (centerMat_braiding X X i i i i).trans (ite_eq_left rfl)
 
 /-- The trace of the matrix of a multiple of the identity. -/
-theorem trace_centerMat_smul_id (X : DrinfeldCenter (VecG k ω)) (c : k) :
+theorem trace_centerMat_smul_id (X : Center (VecG k ω)) (c : k) :
     (centerMat (c • 𝟙 X)).trace = c * (Fintype.card (centerι X) : k) := by
-  rw [centerMat, forget_map_smul, CategoryTheory.Functor.map_id, mat_smul, Matrix.trace_smul,
+  rw [centerMat, Center.smul_f, Center.id_f, mat_smul, Matrix.trace_smul,
     mat_id, Matrix.trace_one, smul_eq_mul]
 
 /-- The twist of a central object with scalar endomorphisms, times its dimension. -/
-theorem twistScalar_mul_card {X : DrinfeldCenter (VecG k ω)}
+theorem twistScalar_mul_card {X : Center (VecG k ω)}
     (hX : Function.Bijective (algebraMap k (End X))) :
     twistScalar k (centerTwist k ω) X * (Fintype.card (centerι X) : k) =
       ∑ i, centerLineMat X (centerDeg X i) i i := by
@@ -140,7 +142,7 @@ theorem twistScalar_mul_card {X : DrinfeldCenter (VecG k ω)}
   exact (trace_centerMat_smul_id X _).symm
 
 /-- The twist of a central object all of whose diagonal entries at the own degree are `c`. -/
-theorem twistScalar_eq_of_diag [CharZero k] {X : DrinfeldCenter (VecG k ω)}
+theorem twistScalar_eq_of_diag [CharZero k] {X : Center (VecG k ω)}
     (hX : Function.Bijective (algebraMap k (End X))) (i₀ : centerι X) {c : k}
     (h : ∀ i, centerLineMat X (centerDeg X i) i i = c) :
     twistScalar k (centerTwist k ω) X = c := by
@@ -150,10 +152,10 @@ theorem twistScalar_eq_of_diag [CharZero k] {X : DrinfeldCenter (VecG k ω)}
     Finset.card_univ, nsmul_eq_mul, mul_comm]
 
 /-- A simple central object has a basis vector. -/
-theorem nonempty_centerι_of_simple (X : DrinfeldCenter (VecG k ω)) [Simple X] :
+theorem nonempty_centerι_of_simple (X : Center (VecG k ω)) [Simple X] :
     Nonempty (centerι X) := by
   by_contra h
-  exact id_nonzero X (DrinfeldCenter.hom_ext (hom_ext fun i _ => (h ⟨i⟩).elim))
+  exact id_nonzero X ((Center.forget _).map_injective (hom_ext fun i _ => (h ⟨i⟩).elim))
 
 section Complete
 
@@ -162,7 +164,7 @@ variable [IsAlgClosed k] [CharZero k] [Finite G]
 /-- The sum of the squares of the numbers of basis vectors of the chosen simple objects is the
 square of the order of `G`. -/
 theorem finsum_card_centerι_sq :
-    ∑ᶠ a : SimpleClass (DrinfeldCenter (VecG k ω)), (Fintype.card (centerι a.rep) : k) ^ 2 =
+    ∑ᶠ a : SimpleClass (Center (VecG k ω)), (Fintype.card (centerι a.rep) : k) ^ 2 =
       (Nat.card G : k) ^ 2 := by
   have hG : (Nat.card G : k) ≠ 0 := Nat.cast_ne_zero.2 Nat.card_pos.ne'
   rw [← categoryDim_drinfeldCenter k ω hG, ← premodularDimAux_pivotalTwist_eq_categoryDim]
@@ -170,7 +172,7 @@ theorem finsum_card_centerι_sq :
 
 omit [IsAlgClosed k] [Finite G] in
 /-- Isomorphic central objects have equally many basis vectors. -/
-theorem card_centerι_eq_of_iso {X Y : DrinfeldCenter (VecG k ω)} (e : X ≅ Y) :
+theorem card_centerι_eq_of_iso {X Y : Center (VecG k ω)} (e : X ≅ Y) :
     Fintype.card (centerι X) = Fintype.card (centerι Y) := by
   refine Nat.cast_injective (R := k) ?_
   rw [← ribbonScalarDim_center, ← ribbonScalarDim_center, ribbonScalarDim_pivotalTwist,
@@ -179,17 +181,17 @@ theorem card_centerι_eq_of_iso {X Y : DrinfeldCenter (VecG k ω)} (e : X ≅ Y)
 
 /-- Pairwise non-isomorphic simple central objects whose squared dimensions add up to the
 square of the order of `G` are all the simple objects. -/
-theorem bijective_simpleClass_mk {α : Type*} [Fintype α] (f : α → DrinfeldCenter (VecG k ω))
+theorem bijective_simpleClass_mk {α : Type*} [Fintype α] (f : α → Center (VecG k ω))
     (hf : ∀ a, Simple (f a)) (hinj : ∀ a b, Nonempty (f a ≅ f b) → a = b)
     (hcard : ∑ a, Fintype.card (centerι (f a)) ^ 2 = Nat.card G ^ 2) :
     Function.Bijective fun a => @SimpleClass.of _ _ _ (f a) (hf a) := by
   classical
   have hG : (Nat.card G : k) ≠ 0 := Nat.cast_ne_zero.2 Nat.card_pos.ne'
   obtain ⟨-, hfin, -⟩ := isModular_pivotalTwist_drinfeldCenter k ω hG
-  let _ : Fintype (SimpleClass (DrinfeldCenter (VecG k ω))) := Fintype.ofFinite _
-  let d : SimpleClass (DrinfeldCenter (VecG k ω)) → ℕ :=
+  let _ : Fintype (SimpleClass (Center (VecG k ω))) := Fintype.ofFinite _
+  let d : SimpleClass (Center (VecG k ω)) → ℕ :=
     fun c => Fintype.card (centerι c.rep) ^ 2
-  let g : α → SimpleClass (DrinfeldCenter (VecG k ω)) := fun a =>
+  let g : α → SimpleClass (Center (VecG k ω)) := fun a =>
     @SimpleClass.of _ _ _ (f a) (hf a)
   have hg : Function.Injective g := fun a b hab => hinj a b (SimpleClass.of_eq_iff.mp hab)
   have hd : ∀ a, d (g a) = Fintype.card (centerι (f a)) ^ 2 := fun a =>

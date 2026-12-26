@@ -3,11 +3,13 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.FusionCategory.Center.UnitHalfBraiding
 public import CatLib.TensorCategory.PositiveDimensions
 public import CatLib.TensorCategory.Center.Semisimple.Induction.Fusion
 public import CatLib.FusionCategory.Unitarity.Spherical.Positive
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-!
@@ -20,7 +22,7 @@ intertwiner, and conjugating by its square root makes the half-braiding unitary.
 
 ## Main statements
 
-* `CatLib.FusionCategory.DrinfeldCenter.exists_iso_isUnitaryBraided`: the isomorphic object.
+* `CatLib.FusionCategory.Center.exists_iso_isUnitaryBraided`: the isomorphic object.
 -/
 
 open CategoryTheory MonoidalCategory ExactPairing
@@ -127,16 +129,17 @@ theorem exists_loopVia_eq_smul_positive (hU : U.IsPositiveDefinite) (S : C) [Sim
 
 end MonoidalUnitaryStructure
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 variable (U : MonoidalUnitaryStructure C)
 
 /-- The half-braiding of an object of the centre is unitary. -/
-def IsUnitaryBraided (X : DrinfeldCenter C) : Prop :=
+def IsUnitaryBraided (X : Center C) : Prop :=
   ∀ W : C, U.dagger (X.2.β W).hom = (X.2.β W).inv
 
 /-- The object of the centre whose half-braiding is the adjoint of the inverse half-braiding. -/
-def adjointObj (X : DrinfeldCenter C) : DrinfeldCenter C :=
+def adjointObj (X : Center C) : Center C :=
   letI := U.toDaggerCategory
   letI := U.toUnitaryMonoidalCategory
   ⟨X.1,
@@ -163,8 +166,8 @@ variable [PivotalStructure C] [TraceSpherical C]
 /-- In a unitary spherical fusion category with positive dimensions every object of the centre is
 isomorphic to one with a unitary half-braiding. -/
 theorem exists_iso_isUnitaryBraided (hU : U.IsPositiveDefinite) (hpos : HasPositiveDimensions C)
-    (X : DrinfeldCenter C) :
-    ∃ Y : DrinfeldCenter C, IsUnitaryBraided U Y ∧ Nonempty (Y ≅ X) := by
+    (X : Center C) :
+    ∃ Y : Center C, IsUnitaryBraided U Y ∧ Nonempty (Y ≅ X) := by
   let := U.toDaggerCategory
   have := U.toUnitaryMonoidalCategory
   have := IsMultifusionCategory.schur ℂ (C := C)
@@ -195,7 +198,7 @@ theorem exists_iso_isUnitaryBraided (hU : U.IsPositiveDefinite) (hpos : HasPosit
   have hM : U.IsPositiveEnd M := hm ▸ U.isPositiveEnd_sum_smul hw hb
   obtain ⟨g, hg, hgg⟩ := U.exists_sqrt hU hM
   have := U.isIso_of_isPositiveEnd hU hg
-  refine ⟨⟨X.1, halfBraidingOfIso X.2 (asIso g).symm⟩, fun W => ?_,
+  refine ⟨⟨X.1, CatLib.TensorIdentityAut.transportHalfBraiding X.2 (asIso g).symm⟩, fun W => ?_,
     ⟨Center.isoMk ⟨g, fun W => ?_⟩⟩⟩
   · have hgi : U.dagger (inv g) = inv g := by
       refine IsIso.eq_inv_of_hom_inv_id ?_
@@ -207,15 +210,15 @@ theorem exists_iso_isUnitaryBraided (hU : U.IsPositiveDefinite) (hpos : HasPosit
     have h' : U.dagger (X.2.β W).hom ≫ M ▷ W = W ◁ M ≫ (X.2.β W).inv := by
       rw [Iso.eq_comp_inv, Category.assoc, h, ← Category.assoc, ← U.dagger_comp,
         Iso.inv_hom_id, U.dagger_id, Category.id_comp]
-    simp only [halfBraidingOfIso, Iso.trans_hom, Iso.trans_inv, whiskerRightIso_hom,
+    simp only [CatLib.TensorIdentityAut.transportHalfBraiding, Iso.trans_hom, Iso.trans_inv, whiskerRightIso_hom,
       whiskerRightIso_inv, whiskerLeftIso_hom, whiskerLeftIso_inv, Iso.symm_hom, Iso.symm_inv,
       asIso_hom, asIso_inv, U.dagger_comp, UnitaryMonoidalCategory.dagger_whiskerLeft, UnitaryMonoidalCategory.dagger_whiskerRight, hg.1,
       hgi, Category.assoc]
     rw [← cancel_mono (g ▷ W), ← cancel_epi (W ◁ g)]
     simpa [← hgg, comp_whiskerRight, MonoidalCategory.whiskerLeft_comp] using h'
-  · simp [halfBraidingOfIso]
+  · simp [CatLib.TensorIdentityAut.transportHalfBraiding]
 
-end DrinfeldCenter
+end Center
 
 end CatLib.FusionCategory
 

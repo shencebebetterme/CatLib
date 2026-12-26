@@ -13,6 +13,7 @@ public import CatLib.CategoryTheory.Semisimple.Abelian.Indecomposable
 public import CatLib.TensorCategory.Center.Fusion.Rigid
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-! # The Drinfeld centre of a split semisimple category is a fusion category -/
 
@@ -22,7 +23,8 @@ universe w v u
 
 namespace CatLib.TensorCategory
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
   [MonoidalPreadditive C]
@@ -30,29 +32,29 @@ variable {k : Type w} [Field k] [Linear k C] [MonoidalLinear k C]
 
 /-- The morphism spaces of the Drinfeld centre are finite dimensional when those of `C` are:
 they are subspaces. -/
-theorem finite_hom (hfin : ∀ A B : C, Module.Finite k (A ⟶ B)) (S T : DrinfeldCenter C) :
+theorem finite_hom (hfin : ∀ A B : C, Module.Finite k (A ⟶ B)) (S T : Center C) :
     Module.Finite k (S ⟶ T) := by
-  have := hfin ((forget C).obj S) ((forget C).obj T)
-  exact FiniteDimensional.of_injective ((forget C).mapLinearMap k) (forget C).map_injective
+  have := hfin ((Center.forget C).obj S) ((Center.forget C).obj T)
+  exact FiniteDimensional.of_injective ((Center.forget C).mapLinearMap k) (Center.forget C).map_injective
 
 /-- The endomorphisms of the unit object of the Drinfeld centre are the scalars when those of
 the unit object of `C` are. -/
 theorem algebraMap_end_unit_bijective
     (hunit : Function.Bijective (algebraMap k (End (𝟙_ C)))) :
-    Function.Bijective (algebraMap k (End (𝟙_ (DrinfeldCenter C)))) := by
+    Function.Bijective (algebraMap k (End (𝟙_ (Center C)))) := by
   constructor
   · intro c c' h
     apply hunit.1
     rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one] at h ⊢
     apply End.ext
-    exact (forget_map_smul k c (𝟙 (𝟙_ (DrinfeldCenter C)))).symm.trans
-      ((congrArg (fun f : End (𝟙_ (DrinfeldCenter C)) => (forget C).map f.asHom) h).trans
-        (forget_map_smul k c' (𝟙 (𝟙_ (DrinfeldCenter C)))))
+    exact (forget_map_smul k c (𝟙 (𝟙_ (Center C)))).symm.trans
+      ((congrArg (fun f : End (𝟙_ (Center C)) => (Center.forget C).map f.asHom) h).trans
+        (forget_map_smul k c' (𝟙 (𝟙_ (Center C)))))
   · intro f
-    obtain ⟨c, hc⟩ := hunit.2 (End.of ((forget C).map f.asHom))
-    refine ⟨c, End.ext (hom_ext ?_)⟩
+    obtain ⟨c, hc⟩ := hunit.2 (End.of ((Center.forget C).map f.asHom))
+    refine ⟨c, End.ext ((Center.forget _).map_injective ?_)⟩
     rw [Algebra.algebraMap_eq_smul_one] at hc ⊢
-    exact (forget_map_smul k c (𝟙 (𝟙_ (DrinfeldCenter C)))).trans (congrArg End.asHom hc)
+    exact (forget_map_smul k c (𝟙 (𝟙_ (Center C)))).trans (congrArg End.asHom hc)
 
 variable [RigidCategory C] [HasFiniteBiproducts C] [IsIdempotentComplete C]
 variable {ι : Type*} [Fintype ι] {X : ι → C}
@@ -63,13 +65,13 @@ semisimple family and scalar endomorphisms of the unit object. If every morphism
 centre is von Neumann regular in the centre, then the Drinfeld centre is a fusion category. -/
 theorem isFusion_of_regular (h : CenterInduction.IsSplitSemisimple k X)
     (hfin : ∀ A B : C, Module.Finite k (A ⟶ B))
-    (hreg : ∀ {A B : DrinfeldCenter C} (φ : A ⟶ B), ∃ ψ : B ⟶ A, φ ≫ ψ ≫ φ = φ)
+    (hreg : ∀ {A B : Center C} (φ : A ⟶ B), ∃ ψ : B ⟶ A, φ ≫ ψ ≫ φ = φ)
     (hunit : Function.Bijective (algebraMap k (End (𝟙_ C)))) :
-    AdmitsFusion k (DrinfeldCenter C) := by
-  have : IsIdempotentComplete (DrinfeldCenter C) := CenterRetract.isIdempotentComplete
-  have : HasFiniteBiproducts (DrinfeldCenter C) := CenterBiproduct.hasFiniteBiproducts
-  have hG : ∀ A : DrinfeldCenter C, 𝟙 A ≠ 0 → ∃ (i : ι)
-      (f : (show DrinfeldCenter C from CenterInduction.induction (fun i => (X i)ᘁ) (X i) h) ⟶ A),
+    AdmitsFusion k (Center C) := by
+  have : IsIdempotentComplete (Center C) := CenterRetract.isIdempotentComplete
+  have : HasFiniteBiproducts (Center C) := CenterBiproduct.hasFiniteBiproducts
+  have hG : ∀ A : Center C, 𝟙 A ≠ 0 → ∃ (i : ι)
+      (f : (show Center C from CenterInduction.induction (fun i => (X i)ᘁ) (X i) h) ⟶ A),
       f ≠ 0 :=
     fun A hA => CenterInduction.exists_induction_hom_ne_zero' (fun i => (X i)ᘁ) h A hA
   exact SemisimpleAbelian.isFusion_of_regular k hreg (finite_hom hfin) _ hG
@@ -89,7 +91,7 @@ theorem exists_comp_comp_eq_of_dim_ne_zero (h : CenterInduction.IsSplitSemisimpl
     (h0 : ∀ i, 𝟙 (X i) ≠ 0) (hu : ∃ u, Nonempty (X u ≅ 𝟙_ C)) (d d' : ι → k)
     (hd : ∀ i, Pivotal.leftTrace (X i) (X' i) (𝟙 _) = d i • 𝟙 _)
     (hd' : ∀ i, Pivotal.rightTrace (X i) (X' i) (𝟙 _) = d' i • 𝟙 _)
-    (hdim : ∑ i, d i * d' i ≠ 0) {A B : DrinfeldCenter C} (φ : A ⟶ B) :
+    (hdim : ∑ i, d i * d' i ≠ 0) {A B : Center C} (φ : A ⟶ B) :
     ∃ ψ : B ⟶ A, φ ≫ ψ ≫ φ = φ := by
   refine CenterAveraging.exists_comp_comp_eq X X' d hd h.orth h.scalar h0 hu h.decomp d' hd' hdim
     (fun {A B} f => ?_) φ
@@ -112,12 +114,12 @@ theorem isFusion_of_dim_ne_zero (h : CenterInduction.IsSplitSemisimple k X)
     (hd' : ∀ i, Pivotal.rightTrace (X i) (X' i) (𝟙 _) = d' i • 𝟙 _)
     (hdim : ∑ i, d i * d' i ≠ 0) (hfin : ∀ A B : C, Module.Finite k (A ⟶ B))
     (hunit : Function.Bijective (algebraMap k (End (𝟙_ C)))) :
-    AdmitsFusion k (DrinfeldCenter C) :=
+    AdmitsFusion k (Center C) :=
   isFusion_of_regular h hfin
     (fun φ => exists_comp_comp_eq_of_dim_ne_zero X' h h0 hu d d' hd hd' hdim φ) hunit
 
 end Dimension
 
-end DrinfeldCenter
+end Center
 
 end CatLib.TensorCategory

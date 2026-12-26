@@ -40,18 +40,18 @@ variable {C : Type (v + 1)} [Category.{v} C] [Preadditive C] [Linear k C] [Admit
 /-- For a braided finite linear rigid category the functor `G : C ⊠ C^rev ⥤ Z(C)` exists. -/
 theorem exists_isFactorizationFunctor (hrig : Nonempty (RigidCategory C)) :
     ∃ (P : Type (v + 1)) (_ : Category.{v} P) (_ : Preadditive P) (_ : Linear k P)
-      (T : C ⥤ C ⥤ P) (G : P ⥤ DrinfeldCenter C), IsFactorizationFunctor k T G := by
+      (T : C ⥤ C ⥤ P) (G : P ⥤ Center C), IsFactorizationFunctor k T G := by
   obtain ⟨_⟩ := hrig
   obtain ⟨a, ha⟩ := AdmitsLocallyFinite.abelian (k := k) (C := C)
   subst ha
   obtain ⟨P, _, _, _, T, -, hT⟩ := AdmitsFiniteAbelian.exists_isDeligneTensorProduct k C C
   obtain ⟨G, ⟨h₁, h₂, h₃⟩, hiso⟩ := hT.exists_postcomp_iso
-    (DrinfeldCenter.exists_abelian_and_exact_forget C).1
+    (Center.exists_abelian_and_exact_forget C).1
     (isRightExactBilinear_factorizationBifunctor (k := k) (C := C))
   exact ⟨P, inferInstance, inferInstance, inferInstance, T, G, ⟨hT, h₁, h₂, h₃, hiso⟩⟩
 
 variable {P : Type (v + 1)} [Category.{v} P] [Preadditive P] [Linear k P]
-variable {T : C ⥤ C ⥤ P} {G : P ⥤ DrinfeldCenter C}
+variable {T : C ⥤ C ⥤ P} {G : P ⥤ Center C}
 
 end Finite
 

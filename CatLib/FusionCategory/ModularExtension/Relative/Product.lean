@@ -11,6 +11,7 @@ public import CatLib.FusionCategory.ModularExtension.Relative.DimensionCriterion
 public import CatLib.FusionCategory.ModularExtension.Relative.TripleProduct
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-! # Products and quotients of minimal extensions -/
 
@@ -64,8 +65,8 @@ variable {E : Type u₀} [Category.{v} E] [Preadditive E] [Linear ℂ E] [Monoid
 theorem exists_isCentralTriple (h : IsRelativeProduct η (𝟭 E) ι κ j l) :
     ∃ (F : Type (max 1 u₁ u₂ v)) (_ : Category.{v} F) (_ : Preadditive F) (_ : Linear ℂ F)
       (_ : MonoidalCategory F) (_ : MonoidalPreadditive F) (_ : MonoidalLinear ℂ F)
-      (_ : AdmitsFusion ℂ F) (a : M ⥤ DrinfeldCenter F) (_ : a.Braided) (b : N ⥤ DrinfeldCenter F)
-      (_ : b.Braided) (z : RevBraided Z ⥤ DrinfeldCenter F) (_ : z.Braided),
+      (_ : AdmitsFusion ℂ F) (a : M ⥤ Center F) (_ : a.Braided) (b : N ⥤ Center F)
+      (_ : b.Braided) (z : RevBraided Z ⥤ Center F) (_ : z.Braided),
       IsCentralTriple η ι κ j a b z := by
   obtain ⟨hη, -, hι, hκ, -⟩ := id h
   obtain ⟨r⟩ := AdmitsMultitensor.hasDuals (k := ℂ) (C := E)
@@ -99,8 +100,8 @@ theorem centralize_glue (hη : mugerCenter C = η.essImage) [RightRigidCategory 
 theorem of_isCentralTriple (hη : mugerCenter C = η.essImage) (hι : IsMinimalExtension ι)
     (hκ : IsMinimalExtension κ) (hj : IsMinimalExtension j) {F : Type u₄} [Category.{v} F]
     [Preadditive F] [Linear ℂ F] [MonoidalCategory F] [MonoidalPreadditive F] [MonoidalLinear ℂ F]
-    [AdmitsFusion ℂ F] {a : M ⥤ DrinfeldCenter F} [a.Braided] {b : N ⥤ DrinfeldCenter F} [b.Braided]
-    {z : RevBraided Z ⥤ DrinfeldCenter F} [z.Braided] (h : IsCentralTriple η ι κ j a b z) :
+    [AdmitsFusion ℂ F] {a : M ⥤ Center F} [a.Braided] {b : N ⥤ Center F} [b.Braided]
+    {z : RevBraided Z ⥤ Center F} [z.Braided] (h : IsCentralTriple η ι κ j a b z) :
     IsRelativeProduct η (𝟭 E) ι κ j (η ⋙ j) := by
   have hη₀ : IsBraidedFusionOver ℂ η := ⟨inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, inferInstance, hη.symm⟩
@@ -258,8 +259,8 @@ theorem exists_right (hη : mugerCenter C = η.essImage) (hι : IsMinimalExtensi
     have h₁ := Functor.Full.of_iso s
     have h₂ := Functor.Faithful.of_iso s
     let G := RevBraided.toRev (freeFunctor ((η ⋙ ι) ⋙ sndFunctor T) hd)
-    have : G.Full := Functor.Full.of_comp_faithful G (revLift hL.2.1 ⋙ DrinfeldCenter.forget _)
-    have : G.Faithful := Functor.Faithful.of_comp G (revLift hL.2.1 ⋙ DrinfeldCenter.forget _)
+    have : G.Full := Functor.Full.of_comp_faithful G (revLift hL.2.1 ⋙ Center.forget _)
+    have : G.Faithful := Functor.Faithful.of_comp G (revLift hL.2.1 ⋙ Center.forget _)
     refine (isMinimalExtension_iff_FPdimCat_eq (𝟭 E) (mugerCenter_eq_essImage_id E) G
       (RevBraided.hasTrivialMugerCenter_iff.2 (LocalMod.hasTrivialMugerCenter ℂ hP hL))).2 ?_
     change FPdimCat ℂ (LocalMod (canonicalAlgebra j ι T)) = _

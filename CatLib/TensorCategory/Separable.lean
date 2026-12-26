@@ -16,7 +16,7 @@ open CatLib
 # Separable tensor categories
 
 A finite semisimple tensor category (a multifusion category, `CatLib.AdmitsMultifusion`) over a
-perfect field is separable when its Drinfeld centre `CatLib.TensorCategory.DrinfeldCenter` is again
+perfect field is separable when its Drinfeld centre `CategoryTheory.Center` is again
 semisimple.  This is the condition of Douglas, Schommer-Pries and Snyder under which a tensor
 category is fully dualizable; it holds for every multifusion category in characteristic zero
 and fails for the category of vector spaces graded by a cyclic group of order `p` in
@@ -47,8 +47,8 @@ See more: dsps-dualizable-tensor-categories p.57 -/
 def IsSeparable (k : Type w) [Field k] (C : Type u) [Category.{v} C] [Preadditive C]
     [Linear k C] [MonoidalCategory C] : Prop :=
   PerfectField k ∧ AdmitsMultifusion k C ∧
-    ∃ (_ : MonoidalPreadditive C) (_ : Preadditive (DrinfeldCenter C))
-      (_ : Linear k (DrinfeldCenter C)),
-      DrinfeldCenter.IsInherited k C ∧ HasSimpleBiproducts (DrinfeldCenter C)
+    ∃ (_ : MonoidalPreadditive C) (_ : Preadditive (Center C))
+      (_ : Linear k (Center C)),
+      Center.IsInherited k C ∧ HasSimpleBiproducts (Center C)
 
 end CatLib.TensorCategory

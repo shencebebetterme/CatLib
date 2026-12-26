@@ -11,6 +11,7 @@ public import CatLib.TensorCategory.FreeModule.CentralFull
 public import CatLib.TensorCategory.LocalBridge.Equivalence
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-! # The centre of the modules over a connected étale algebra, without a twist -/
 
@@ -90,12 +91,12 @@ namespace ProjMod
 /-- The Drinfeld centre of the category of modules over a condensable algebra of a braided fusion
 category is a fusion category with trivial Müger centre. -/
 theorem isFusion_drinfeldCenter (hA : IsCondensable k A) :
-    AdmitsFusion k (DrinfeldCenter (ProjMod A)) ∧
-      HasTrivialMugerCenter (DrinfeldCenter (ProjMod A)) := by
+    AdmitsFusion k (Center (ProjMod A)) ∧
+      HasTrivialMugerCenter (Center (ProjMod A)) := by
   let _ : RigidCategory C := AdmitsMultitensor.rigidCategory k C
   have hP : AdmitsFusion k (ProjMod A) := isFusion k hA
-  exact ⟨DrinfeldCenter.isFusion_of_isFusion_of_charZero k,
-    DrinfeldCenter.hasTrivialMugerCenter_of_isFusion k hP⟩
+  exact ⟨Center.isFusion_of_isFusion_of_charZero k,
+    Center.hasTrivialMugerCenter_of_isFusion k hP⟩
 
 /-- **The centre of the modules over a connected étale algebra factorizes.** For a condensable
 algebra `A` of a braided fusion category `C` with trivial Müger centre the functor
@@ -104,13 +105,13 @@ central functor, exhibits the Drinfeld centre of `ProjMod A` as their Deligne pr
 is a fusion category with trivial Müger centre. -/
 theorem factorization_central (hM : HasTrivialMugerCenter C) (hA : IsCondensable k A) :
     IsDeligneProduct k (((central A).prod (centralizer (central A).essImage).ι) ⋙
-        tensor (DrinfeldCenter (ProjMod A))) ∧
+        tensor (Center (ProjMod A))) ∧
       AdmitsFusion k (centralizer (central A).essImage).FullSubcategory ∧
       HasTrivialMugerCenter (centralizer (central A).essImage).FullSubcategory := by
   obtain ⟨hZ, hZM⟩ := isFusion_drinfeldCenter k hA
   have := central_full hM hA.2.2
   have := central_faithful_of_finrank_eq_one hA.2.2
-  have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := DrinfeldCenter (ProjMod A))
+  have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := Center (ProjMod A))
   obtain ⟨hK, I, hIb, hIa, hIl, hIe, -⟩ := exists_isBraidedEquivalent_essImage k (central A)
   have hKF : AdmitsFusion k (central A).essImage.FullSubcategory :=
     IsThickMonoidal.isFusion_fullSubcategory k (central A).essImage
@@ -168,7 +169,7 @@ product of `C` and the category of local modules. -/
 theorem isDeligneProduct_central_prod_centerLift (hM : HasTrivialMugerCenter C)
     (hA : IsCondensable k A) :
     IsDeligneProduct k (((ProjMod.central A).prod (centerLift hA.2.1)) ⋙
-      MonoidalCategory.tensor (DrinfeldCenter (ProjMod A))) := by
+      MonoidalCategory.tensor (Center (ProjMod A))) := by
   have : IsIdempotentComplete C :=
     SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite (k := k)
   obtain ⟨hT, -, -⟩ := ProjMod.factorization_central k hM hA

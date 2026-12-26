@@ -3,12 +3,14 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.Center.Semisimple.Abelian
+public import CatLib.FusionCategory.Center.Abelian
+public import CatLib.TensorCategory.Center.Fusion
 public import CatLib.TensorCategory.Center.Semisimple.Semisimple
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-!
@@ -26,7 +28,8 @@ namespace CatLib.FusionCategory
 
 universe w v u
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 variable {k : Type w} [Field k] {C : Type u} [Category.{v} C] [Abelian C] [Linear k C]
   [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C]
@@ -38,7 +41,7 @@ nonzero. -/
 theorem finite_simpleClass (δ e : SimpleClass C → k)
     (hδ : ∀ s, inverseQuantumTrace (ψ s).inv = δ s • 𝟙 (𝟙_ C))
     (he : ∀ s, quantumTraceToDoubleDual (ψ s).hom = e s • 𝟙 (𝟙_ C))
-    (hD : ∑ᶠ s, δ s * e s ≠ 0) : Finite (SimpleClass (DrinfeldCenter C)) := by
+    (hD : ∑ᶠ s, δ s * e s ≠ 0) : Finite (SimpleClass (Center C)) := by
   classical
   cases nonempty_fintype (SimpleClass C)
   have := IsMultifusionCategory.schur k (C := C)
@@ -47,7 +50,7 @@ theorem finite_simpleClass (δ e : SimpleClass C → k)
     (zero_ne_one : (0 : k) ≠ 1) ((HasScalarEnd.bijective_smul_id (X := 𝟙_ C)).1 (by simp [h]))
   have hD' : ∑ s, δ s * e s ≠ 0 := by rwa [← finsum_eq_sum_of_fintype]
   set r := fun s : SimpleClass C => s.rep
-  have hex : ∀ X : SimpleClass (DrinfeldCenter C), ∃ (j l : SimpleClass C) (u : r j ⟶ X.rep.1)
+  have hex : ∀ X : SimpleClass (Center C), ∃ (j l : SimpleClass C) (u : r j ⟶ X.rep.1)
       (q : X.rep.1 ⟶ r l) (p : r l ⟶ X.rep.1) (v : X.rep.1 ⟶ r j),
       u ≫ average r ψ δ (q ≫ p) ≫ v ≠ 0 := by
     intro X
@@ -65,7 +68,7 @@ theorem finite_simpleClass (δ e : SimpleClass C → k)
           exact comp_zero
         · erw [hs.eq_zero (idx b) j hbj (p b ≫ average r ψ δ (q a ≫ p a) ≫ v)]
           exact comp_zero
-    refine id_nonzero X.rep (hom_ext ?_)
+    refine id_nonzero X.rep (Center.Hom.ext ?_)
     have hav := average_hom r ψ δ e he (𝟙 X.rep)
     have hlin : average r ψ δ (𝟙 X.rep.1) = ∑ a, average r ψ δ (q a ≫ p a) := by
       rw [← hqp]
@@ -76,13 +79,13 @@ theorem finite_simpleClass (δ e : SimpleClass C → k)
     rw [hlin, Finset.sum_eq_zero fun a _ => havg a] at hav
     exact (smul_eq_zero.mp hav.symm).resolve_left hD'
   choose j l u q p v hne using hex
-  let vec : SimpleClass (DrinfeldCenter C) → (∀ t : SimpleClass C × SimpleClass C × SimpleClass C,
+  let vec : SimpleClass (Center C) → (∀ t : SimpleClass C × SimpleClass C × SimpleClass C,
       r t.1 ⊗ r t.2.1 ⟶ r t.2.1 ⊗ r t.2.2) := fun X t =>
     if h : j X = t.1 ∧ l X = t.2.2 then
       (eqToHom (congrArg r h.1.symm) ≫ u X) ▷ r t.2.1 ≫ (X.rep.2.β (r t.2.1)).hom ≫
         r t.2.1 ◁ (q X ≫ eqToHom (congrArg r h.2))
     else 0
-  let P : ∀ Y : SimpleClass (DrinfeldCenter C),
+  let P : ∀ Y : SimpleClass (Center C),
     (∀ t : SimpleClass C × SimpleClass C × SimpleClass C,
       r t.1 ⊗ r t.2.1 ⟶ r t.2.1 ⊗ r t.2.2) →ₗ[k] (r (j Y) ⟶ r (j Y)) := fun Y =>
     { toFun := fun w => ∑ i, δ i • loopVia (ψ i) (w (j Y, i, l Y) ≫
@@ -126,6 +129,6 @@ theorem finite_simpleClass (δ e : SimpleClass C → k)
     simpa using hne Y
   exact hli.finite
 
-end DrinfeldCenter
+end Center
 
 end CatLib.FusionCategory

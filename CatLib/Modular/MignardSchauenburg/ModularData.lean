@@ -12,6 +12,7 @@ public import CatLib.Modular.MignardSchauenburg.Objects
 public import CatLib.Modular.MignardSchauenburg.Families
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # The modular data of the twisted doubles of a group of order `pq`
@@ -35,7 +36,7 @@ namespace CatLib.TensorCategory
 
 namespace MignardSchauenburg
 
-open groupCohomology DrinfeldCenter VecG
+open groupCohomology Center VecG
 
 namespace Frame
 
@@ -89,7 +90,7 @@ theorem centerLineMat_jObj_diag (x y : ZMod q) (g : G) (i : ZMod p) :
 
 omit [Fact q.Prime] in
 /-- The S-pairing of two central objects is symmetric. -/
-theorem endScalar_sPairing_comm (X Y : DrinfeldCenter (VecG ℂ (inflCocycle F.proj u))) :
+theorem endScalar_sPairing_comm (X Y : Center (VecG ℂ (inflCocycle F.proj u))) :
     endScalar ℂ (sPairing (centerTwist ℂ _) X Y) =
       endScalar ℂ (sPairing (centerTwist ℂ _) Y X) := by
   rw [endScalar_sPairing_center, endScalar_sPairing_center, Finset.sum_comm]
@@ -208,7 +209,7 @@ variable [Finite G]
 
 omit [Fact q.Prime] in
 /-- The centre of a twisted group is a fusion category. -/
-theorem isFusion_center : AdmitsFusion ℂ (DrinfeldCenter (VecG ℂ (inflCocycle F.proj u))) :=
+theorem isFusion_center : AdmitsFusion ℂ (Center (VecG ℂ (inflCocycle F.proj u))) :=
   (isModular_pivotalTwist_drinfeldCenter ℂ (inflCocycle F.proj u)
     (Nat.cast_ne_zero.2 Nat.card_pos.ne')).1.1
 
@@ -260,7 +261,7 @@ theorem isSectorZero_iff (K : ZMod (p ^ 2)) : IsSectorZero K ↔ (sectorOf hp2 h
     sectorLabel_sectorOf]
 
 /-- The object of a label. -/
-def labelObj : F.Label → DrinfeldCenter (VecG ℂ (inflCocycle F.proj (s ^ 2)))
+def labelObj : F.Label → Center (VecG ℂ (inflCocycle F.proj (s ^ 2)))
   | .inl K => F.pObj (s ^ 2) (sectorOf hp2 hs K).1 (sectorOf hp2 hs K).2
   | .inr o => F.jObj (s ^ 2) o.rep.1.1 o.rep.1.2
 
@@ -329,7 +330,7 @@ theorem sum_card_sq : ∑ a : F.Label, Fintype.card (centerι (F.labelObj hp2 hs
   nlinarith [congrArg (p * ·) hk, congrArg (p * ·) hO]
 
 /-- The classes of simple objects correspond to the labels. -/
-def labelEquiv : F.Label ≃ SimpleClass (DrinfeldCenter (VecG ℂ (inflCocycle F.proj (s ^ 2)))) :=
+def labelEquiv : F.Label ≃ SimpleClass (Center (VecG ℂ (inflCocycle F.proj (s ^ 2)))) :=
   Equiv.ofBijective _ (bijective_simpleClass_mk (F.labelObj hp2 hs) (F.simple_labelObj hp2 hs)
     (F.eq_of_labelObj_iso hp2 hs) (F.sum_card_sq hp2 hs))
 
@@ -371,14 +372,14 @@ theorem sMatrix_labelClass (a b : F.Label) :
 include hp2 hs in
 /-- The number of classes of simple objects. -/
 theorem card_simpleClass :
-    Nat.card (SimpleClass (DrinfeldCenter (VecG ℂ (inflCocycle F.proj (s ^ 2))))) * p + 1 =
+    Nat.card (SimpleClass (Center (VecG ℂ (inflCocycle F.proj (s ^ 2))))) * p + 1 =
       p ^ 3 + q ^ 2 := by
   rw [← Nat.card_congr (F.labelEquiv hp2 hs), Nat.card_eq_fintype_card, Fintype.card_sum,
     ZMod.card, add_mul, add_assoc, card_pairOrbit_mul F.pow_eq_one F.ne_one, ← pow_succ]
 
 include hp2 hs in
 /-- Every simple object is isomorphic to one of the two families. -/
-theorem exists_iso_pObj_or_jObj (X : DrinfeldCenter (VecG ℂ (inflCocycle F.proj (s ^ 2))))
+theorem exists_iso_pObj_or_jObj (X : Center (VecG ℂ (inflCocycle F.proj (s ^ 2))))
     [Simple X] :
     (∃ k m, Nonempty (X ≅ F.pObj (s ^ 2) k m)) ∨
       ∃ x y, (x, y) ≠ 0 ∧ Nonempty (X ≅ F.jObj (s ^ 2) x y) := by

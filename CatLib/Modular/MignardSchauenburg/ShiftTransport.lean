@@ -31,13 +31,13 @@ theorem exists_isShift {C : Type*} [Category C] [MonoidalCategory C] [BraidedCat
 
 namespace VecG
 
-open DrinfeldCenter
+open Center
 
 variable {k : Type u} [Field k] {G : Type v} [Group G] {ω : mulCocycles₃ G kˣ}
 
 /-- The data of a diagonal morphism `φ : η ⊗ X ⟶ X` out of a one-dimensional `η` that acts
 trivially at the degrees of `X`, with non-zero scalars `c`. -/
-structure IsDiagonalAction (η X : DrinfeldCenter (VecG k ω)) (φ : η ⊗ X ⟶ X)
+structure IsDiagonalAction (η X : Center (VecG k ω)) (φ : η ⊗ X ⟶ X)
     (e₀ : centerι η) (c : centerι X → k) : Prop where
   /-- The object `η` is one-dimensional. -/
   unique : ∀ e : centerι η, e = e₀
@@ -54,7 +54,7 @@ structure IsDiagonalAction (η X : DrinfeldCenter (VecG k ω)) (φ : η ⊗ X �
 
 open scoped Classical in
 /-- The shift of a diagonal action is diagonal, with the ratios of the scalars. -/
-theorem IsDiagonalAction.centerMat_shift {η X : DrinfeldCenter (VecG k ω)} {φ : η ⊗ X ⟶ X}
+theorem IsDiagonalAction.centerMat_shift {η X : Center (VecG k ω)} {φ : η ⊗ X ⟶ X}
     {e₀ : centerι η} {c : centerι X → k} (h : IsDiagonalAction η X φ e₀ c) {R : End (X ⊗ X)}
     (hR : IsShift φ R.asHom) (p q : centerι X × centerι X) :
     centerMat R.asHom p q = if p = q then c p.1 / c p.2 else 0 := by
@@ -82,10 +82,10 @@ open scoped Classical in
 by a linear braided functor, and isomorphisms with the images, to the transported diagonal
 action. -/
 theorem doubleBraiding_eq_eval_map
-    (F : DrinfeldCenter (VecG k ω) ⥤ DrinfeldCenter (VecG k ω')) [F.Braided] [F.Additive]
-    [F.Linear k] {η X : DrinfeldCenter (VecG k ω)} {φ : η ⊗ X ⟶ X} [IsIso φ]
+    (F : Center (VecG k ω) ⥤ Center (VecG k ω')) [F.Braided] [F.Additive]
+    [F.Linear k] {η X : Center (VecG k ω)} {φ : η ⊗ X ⟶ X} [IsIso φ]
     {e₀ : centerι η} {c : centerι X → k} (h : IsDiagonalAction η X φ e₀ c)
-    {η' X' : DrinfeldCenter (VecG k ω')} (a : F.obj η ≅ η') (b : F.obj X ≅ X')
+    {η' X' : Center (VecG k ω')} (a : F.obj η ≅ η') (b : F.obj X ≅ X')
     {e₀' : centerι η'} {c' : centerι X' → k}
     (h' : IsDiagonalAction η' X' ((a.inv ⊗ₘ b.inv) ≫ (μ F η X ≫ F.map φ) ≫ b.hom) e₀' c')
     (P : Polynomial k)
@@ -98,7 +98,7 @@ theorem doubleBraiding_eq_eval_map
   obtain ⟨R, hR⟩ := exists_isShift φ
   have hsrc : Polynomial.aeval R P = End.of ((β_ X X).hom ≫ (β_ X X).hom) := by
     apply End.ext
-    refine DrinfeldCenter.hom_ext (hom_ext fun p q => ?_)
+    refine (Center.forget _).map_injective (hom_ext fun p q => ?_)
     exact (centerMat_aeval R _ (fun p q => h.centerMat_shift hR p q) P p q).trans (hP p q).symm
   obtain ⟨R₁, hR₁, hR₁P⟩ := exists_isShift_map_aeval k F hR hsrc
   obtain ⟨R', hR', hR'P⟩ := exists_isShift_congr_iso_aeval k a b hR₁ hR₁P

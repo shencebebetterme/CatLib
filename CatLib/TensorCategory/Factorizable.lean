@@ -7,7 +7,7 @@ module
 Factorizable braided finite tensor categories.
 -/
 public import CatLib.TensorCategory.DeligneTensor
-public import CatLib.TensorCategory.Center.Fusion.Embedding
+public import CatLib.TensorCategory.Center.Fusion
 
 @[expose] public section
 /-! # Factorizability -/
@@ -26,10 +26,10 @@ half-braiding `c_{X,-}` and of `Y` with the half-braiding `c_{-,Y}⁻¹`.
 
 See more: shimizu-non-degeneracy-conditions p.10 -/
 def factorizationBifunctor (C : Type u) [Category.{v} C] [MonoidalCategory C] [BraidedCategory C] :
-    C ⥤ C ⥤ DrinfeldCenter C :=
-  DrinfeldCenter.ofBraided C ⋙ curriedTensor (DrinfeldCenter C) ⋙
-    (Functor.whiskeringLeft C (DrinfeldCenter C) (DrinfeldCenter C)).obj
-      (DrinfeldCenter.ofReverseBraided C)
+    C ⥤ C ⥤ Center C :=
+  Center.ofBraided C ⋙ curriedTensor (Center C) ⋙
+    (Functor.whiskeringLeft C (Center C) (Center C)).obj
+      (CatLib.FusionCenter.reverseBraided (A := C))
 
 variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
   [MonoidalCategory C]
@@ -43,7 +43,7 @@ Convention: `C^rev` has the same underlying linear category as `C`, so `C ⊠ C^
 See more: shimizu-non-degeneracy-conditions p.10 -/
 structure IsFactorizationFunctor [MonoidalPreadditive C] [MonoidalLinear k C] [BraidedCategory C]
     {P : Type u} [Category.{v} P] [Preadditive P] [Linear k P] (T : C ⥤ C ⥤ P)
-    (G : P ⥤ DrinfeldCenter C) : Prop where
+    (G : P ⥤ Center C) : Prop where
   /-- `T` is the Deligne tensor product. -/
   isDeligneTensorProduct : IsDeligneTensorProduct k T
   /-- `G` is additive. -/
@@ -54,6 +54,6 @@ structure IsFactorizationFunctor [MonoidalPreadditive C] [MonoidalLinear k C] [B
   preservesFiniteColimits : Limits.PreservesFiniteColimits G
   /-- `G` has the prescribed values on the objects `X ⊠ Y`. -/
   nonempty_iso : Nonempty
-    (T ⋙ (Functor.whiskeringRight C P (DrinfeldCenter C)).obj G ≅ factorizationBifunctor C)
+    (T ⋙ (Functor.whiskeringRight C P (Center C)).obj G ≅ factorizationBifunctor C)
 
 end CatLib.TensorCategory

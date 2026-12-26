@@ -8,6 +8,7 @@ public import CatLib.TensorCategory.Center.Semisimple.Induction.Fusion
 public import CatLib.TensorCategory.Center.Semisimple.Rotation
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-!
@@ -22,7 +23,8 @@ with `Y` are one crossing with `U ⊗ Y`, which passes through the unit.
 
 open CategoryTheory MonoidalCategory Limits Module
 
-namespace CatLib.FusionCategory.DrinfeldCenter
+namespace CatLib.FusionCategory.Center
+open CategoryTheory.Center
 
 universe w v u
 
@@ -55,7 +57,7 @@ variable {k : Type w} [Field k] {C : Type u} [Category.{v} C] [MonoidalCategory 
 variable (k) in
 /-- The rotation of the morphisms from the unit to `U ⊗ Y` in which `W` is carried past `Y` by its
 half-braiding and past `U` by `φ`, and is closed up. -/
-def unitRotation (Y : DrinfeldCenter C) {U W : C} (φ : U ⊗ W ⟶ W ⊗ U) :
+def unitRotation (Y : Center C) {U W : C} (φ : U ⊗ W ⟶ W ⊗ U) :
     Module.End k (𝟙_ C ⟶ U ⊗ Y.1) where
   toFun g := leftPartialTrace W ((ρ_ W).hom ≫ (λ_ W).inv ≫ g ▷ W ≫ (α_ U Y.1 W).hom ≫
     U ◁ (Y.2.β W).hom ≫ (α_ U W Y.1).inv ≫ φ ▷ Y.1 ≫ (α_ W U Y.1).hom)
@@ -114,7 +116,7 @@ variable {k : Type w} [Field k] {C : Type u} [Category.{v} C] [MonoidalCategory 
 
 /-- The rotation of the morphisms from the unit, at a morphism that is made from one out of an
 object `Z` by a state of `Z ⊗ Y` commuting with the half-braidings. -/
-theorem unitRotation_comp_whiskerRight (Z Y : DrinfeldCenter C) (η : 𝟙_ C ⟶ Z.1 ⊗ Y.1)
+theorem unitRotation_comp_whiskerRight (Z Y : Center C) (η : 𝟙_ C ⟶ Z.1 ⊗ Y.1)
     {U W : C} (φ : U ⊗ W ⟶ W ⊗ U)
     (hc : η ▷ W ≫ (α_ Z.1 Y.1 W).hom ≫ Z.1 ◁ (Y.2.β W).hom ≫ (α_ Z.1 W Y.1).inv ≫
         (Z.2.β W).hom ▷ Y.1 ≫ (α_ W Z.1 Y.1).hom = (λ_ W).hom ≫ (ρ_ W).inv ≫ W ◁ η)
@@ -140,7 +142,7 @@ theorem unitRotation_comp_whiskerRight (Z Y : DrinfeldCenter C) (η : 𝟙_ C �
 
 /-- The rotation of the morphisms from the unit to `U ⊗ Y` is the forward rotation by `W` of the
 morphisms from the dual of `Y` to `U`. -/
-theorem trace_unitRotation (Y : DrinfeldCenter C) {U W : C} (φ : U ⊗ W ⟶ W ⊗ U) :
+theorem trace_unitRotation (Y : Center C) {U W : C} (φ : U ⊗ W ⟶ W ⊗ U) :
     LinearMap.trace k _ (unitRotation k Y φ) =
       LinearMap.trace k _ (blockForward k (Yᘁ) φ) := by
   rw [← LinearMap.trace_conj' (blockForward k (Yᘁ) φ) (dualHomEquiv Y.1 U)]
@@ -160,14 +162,14 @@ end Dual
 variable {k : Type w} [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [Abelian C]
   [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C]
   [PivotalStructure C] [TraceSpherical C] [IsFusionCategory k C]
-  [IsFusionCategory k (DrinfeldCenter C)]
+  [IsFusionCategory k (Center C)]
 
 /-- The backward rotations of `Hom(X, W)` by `U`, weighted over the simple objects `X` of the
 centre by the double braidings with `Y`, sum to the dimension of the category times the forward
 rotation of `Hom(Yᘁ, U)` by `W`. -/
-theorem sum_hopfLinkScalar_mul_trace_blockBackward [Fintype (SimpleClass (DrinfeldCenter C))]
-    (Y : DrinfeldCenter C) {U W : C} (φ : U ⊗ W ⟶ W ⊗ U) :
-    ∑ X : SimpleClass (DrinfeldCenter C),
+theorem sum_hopfLinkScalar_mul_trace_blockBackward [Fintype (SimpleClass (Center C))]
+    (Y : Center C) {U W : C} (φ : U ⊗ W ⟶ W ⊗ U) :
+    ∑ X : SimpleClass (Center C),
         hopfLinkScalar k X.rep Y * LinearMap.trace k _ (blockBackward k X.rep φ) =
       globalDim k C * LinearMap.trace k _ (blockForward k (Yᘁ) φ) := by
   classical
@@ -175,8 +177,8 @@ theorem sum_hopfLinkScalar_mul_trace_blockBackward [Fintype (SimpleClass (Drinfe
   let := Fintype.ofFinite (SimpleClass C)
   have := IsMultifusionCategory.schur k (C := C)
   have hs := isSplittingFamily_simpleRep k (C := C)
-  have := IsMultifusionCategory.schur k (C := (DrinfeldCenter C))
-  have hZ := isSplittingFamily_simpleRep k (C := DrinfeldCenter C)
+  have := IsMultifusionCategory.schur k (C := (Center C))
+  have hZ := isSplittingFamily_simpleRep k (C := Center C)
   have h1 : 𝟙 (𝟙_ C) ≠ 0 := fun h =>
     (zero_ne_one : (0 : k) ≠ 1) ((HasScalarEnd.bijective_smul_id (X := 𝟙_ C)).1 (by simp [h]))
   obtain ⟨u, e, hu, hI⟩ := exists_isInduced_rep (k := k) (C := C)
@@ -189,7 +191,7 @@ theorem sum_hopfLinkScalar_mul_trace_blockBackward [Fintype (SimpleClass (Drinfe
   let G : I ⟶ I := (E I).symm (blockCorotation k I φ inc)
   have hG : inc ≫ G.f = blockCorotation k I φ inc := (E I).apply_symm_apply _
   let ω := monodromyLoop Y I
-  have hL : ∀ X : DrinfeldCenter C, LinearMap.trace k _ (blockBackward k X φ) =
+  have hL : ∀ X : Center C, LinearMap.trace k _ (blockBackward k X φ) =
       LinearMap.trace k _ (Linear.rightComp k X G) := fun X => by
     rw [hs.trace_eq_trace_of_adjoint (fun j => qdim_simple_ne_zero j.rep)
       (blockBackward k X φ) (blockCorotation k X φ) (catTrace_blockBackward_comp X φ),
@@ -201,7 +203,7 @@ theorem sum_hopfLinkScalar_mul_trace_blockBackward [Fintype (SimpleClass (Drinfe
     rw [LinearEquiv.conj_apply_apply, LinearEquiv.symm_apply_apply]
     change blockCorotation k X φ (inc ≫ f.f) = inc ≫ G.f ≫ f.f
     rw [blockCorotation_naturality, ← Category.assoc, hG]
-  have hterm : ∀ X : SimpleClass (DrinfeldCenter C),
+  have hterm : ∀ X : SimpleClass (Center C),
       hopfLinkScalar k X.rep Y * LinearMap.trace k _ (blockBackward k X.rep φ) =
         qdim k X.rep * LinearMap.trace k _ (Linear.rightComp k X.rep (G ≫ ω)) := fun X => by
     obtain ⟨c, hc⟩ := hZ.exists_smul X (monodromyLoop Y X.rep)
@@ -219,7 +221,7 @@ theorem sum_hopfLinkScalar_mul_trace_blockBackward [Fintype (SimpleClass (Drinfe
   rw [Finset.sum_congr rfl fun X _ => hterm X, hZ.sum_qdim_mul_trace_rightComp,
     ← trace_unitRotation]
   have hC : endScalar k (ChosenPivotal.leftTrace (G ≫ ω)) = endScalar k (ChosenPivotal.leftTrace (G ≫ ω).f) := by
-    refine HasScalarEnd.endScalar_eq_iff.2 (hom_ext ?_)
+    refine HasScalarEnd.endScalar_eq_iff.2 (Center.Hom.ext ?_)
     change ChosenPivotal.leftTrace (G ≫ ω).f = _
     exact (HasScalarEnd.smul_id _).symm
   rw [hC, H.endScalar_catTrace, globalDim_eq_sum_qdim_sq]
@@ -304,4 +306,4 @@ theorem sum_hopfLinkScalar_mul_trace_blockBackward [Fintype (SimpleClass (Drinfe
               simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id]
               exact h
 
-end CatLib.FusionCategory.DrinfeldCenter
+end CatLib.FusionCategory.Center

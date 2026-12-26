@@ -10,6 +10,7 @@ public import CatLib.TensorCategory.Center.Semisimple.Induction.Trace
 public import CatLib.TwoCategory.StateSum.FusionCategory
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-!
@@ -38,7 +39,8 @@ theorem rightQuantumTrace_pivotalIso_inv (X : C) :
     inverseQuantumTrace (ChosenPivotal.pivotalIso X).inv = qdim k X • 𝟙 (𝟙_ C) := by
   rw [← rightCatTrace_id_eq_qdim, ChosenPivotal.rightTrace_formula, Category.comp_id]
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 /-- Every object of a spherical fusion category has an induced object in the centre. -/
 theorem exists_isInduced_rep [Fintype (SimpleClass C)] :
@@ -61,12 +63,12 @@ theorem exists_isInduced_rep [Fintype (SimpleClass C)] :
 
 omit [IsAlgClosed k] [TraceSpherical C] in
 /-- An object of the centre has the dimension of its underlying object. -/
-theorem qdim_center [IsFusionCategory k (DrinfeldCenter C)] (X : DrinfeldCenter C) :
+theorem qdim_center [IsFusionCategory k (Center C)] (X : Center C) :
     qdim k X = qdim k X.1 := by
-  refine (HasScalarEnd.endScalar_eq_iff.2 (hom_ext ?_))
-  rw [catDim_f]
+  refine (HasScalarEnd.endScalar_eq_iff.2 (Center.Hom.ext ?_))
+  change ChosenPivotal.dim _ = _
   exact (HasScalarEnd.smul_id _).symm
 
-end DrinfeldCenter
+end Center
 
 end CatLib.FusionCategory

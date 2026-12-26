@@ -80,7 +80,7 @@ theorem canonicalOperations_unit :
   let X := (TensorFunctor.inducedUnitAlgebra a).X
   let e : X.1 ⟶ 𝟙_ C := a.counit.app (𝟙_ C)
   change (ρ_ X.1).inv ≫ ((X.2.β (𝟙_ C)).hom ≫ (𝟙_ C) ◁ e) ≫ (ρ_ (𝟙_ C)).hom = e
-  simp only [halfBraiding_unit,assoc,Iso.inv_hom_id_assoc]
+  simp only [HalfBraiding.β_unit_hom,assoc,Iso.inv_hom_id_assoc]
   rw [← unitors_equal,leftUnitor_naturality,Iso.inv_hom_id_assoc]
 
 include k in

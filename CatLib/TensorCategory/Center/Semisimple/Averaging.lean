@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.Center.Semisimple.Basic
+public import CatLib.TensorCategory.Center.Fusion
 public import CatLib.TensorCategory.PartialTrace.Families
 
 @[expose] public section
@@ -18,9 +18,10 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
-variable {X Y : DrinfeldCenter C}
+variable {X Y : Center C}
 
 /-- Conjugation of a morphism of underlying objects by the half-braidings at `W`. -/
 def conjBraiding (f : X.1 ⟶ Y.1) (W : C) : X.1 ⊗ W ⟶ Y.1 ⊗ W :=
@@ -41,7 +42,7 @@ theorem conjBraiding_of_hom (f : X ⟶ Y) (W : C) : conjBraiding f.f W = f.f ▷
     Category.comp_id]
 
 /-- Conjugation commutes with composition by morphisms of the centre on both sides. -/
-theorem conjBraiding_comp {X' Y' : DrinfeldCenter C} (g : X' ⟶ X) (f : X.1 ⟶ Y.1)
+theorem conjBraiding_comp {X' Y' : Center C} (g : X' ⟶ X) (f : X.1 ⟶ Y.1)
     (h : Y ⟶ Y') (W : C) :
     conjBraiding (g.f ≫ f ≫ h.f) W = g.f ▷ W ≫ conjBraiding f W ≫ h.f ▷ W := by
   have hh : W ◁ h.f ≫ (Y'.2.β W).inv = (Y.2.β W).inv ≫ h.f ▷ W := by
@@ -50,7 +51,7 @@ theorem conjBraiding_comp {X' Y' : DrinfeldCenter C} (g : X' ⟶ X) (f : X.1 ⟶
   simp only [conjBraiding, MonoidalCategory.whiskerLeft_comp, Category.assoc]
   rw [← g.comm_assoc W, hh]
 
-end DrinfeldCenter
+end Center
 
 section Closing
 
@@ -257,11 +258,12 @@ theorem closed_mateIncl_mateProj (ψJ : J ≅ ((Jᘁ)ᘁ : C)) (ψU : U ≅ ((U�
       rw [evalVia_zigzag, evaluation_coevaluation'']
       dsimp only [inverseQuantumTrace, coevalVia]; monoidal
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 /-- The loop of `U` round a conjugation at `V ⊗ U` is the conjugation at `V` of the loop round
 the conjugation at `U`. -/
-theorem loopVia_conjBraiding_tensor {X Y : DrinfeldCenter C} (f : X.1 ⟶ Y.1) (V : C) {U : C}
+theorem loopVia_conjBraiding_tensor {X Y : Center C} (f : X.1 ⟶ Y.1) (V : C) {U : C}
     (ψ : U ≅ ((Uᘁ)ᘁ : C)) :
     loopVia ψ ((α_ _ _ _).hom ≫ conjBraiding f (V ⊗ U) ≫ (α_ _ _ _).inv) =
       conjBraiding (loopVia ψ (conjBraiding f U)) V := by
@@ -286,7 +288,7 @@ theorem loopVia_conjBraiding_tensor {X Y : DrinfeldCenter C} (f : X.1 ⟶ Y.1) (
       rw [whisker_exchange, ← whisker_exchange (f := (Y.2.β V).inv)]
       dsimp only [conjBraiding, loopVia]; monoidal
 
-end DrinfeldCenter
+end Center
 
 end Closing
 

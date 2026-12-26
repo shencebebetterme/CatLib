@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.Center.Semisimple.Basic
+public import CatLib.TensorCategory.Center.Fusion
 public import CatLib.TensorCategory.PartialTrace
 public import CatLib.TensorCategory.TensorPower
 public import Mathlib.CategoryTheory.Linear.Basic
@@ -26,7 +26,7 @@ variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [MonoidalCategory 
 /-- The rotation of the morphisms `X ⟶ V^⊗n` that takes the first tensor factor to the last
 place: add a strand `V` behind `X`, let it cross to the front by the inverse half-braiding, and
 close up the leading factor `V` on the left. For `n = 0` it puts a loop `V` around `X`. -/
-def rotateForward (X : DrinfeldCenter C) (V : C) (n : ℕ) :
+def rotateForward (X : Center C) (V : C) (n : ℕ) :
     Module.End k (X.1 ⟶ tensorPowerObject V n) where
   toFun f := leftPartialTrace V ((X.2.β V).inv ≫ f ▷ V ≫ (tensorPowerShift V n).hom)
   map_add' f g := by
@@ -42,7 +42,7 @@ def rotateForward (X : DrinfeldCenter C) (V : C) (n : ℕ) :
 
 /-- The rotation of the morphisms `X ⟶ V^⊗n` in the other direction, which takes the last tensor
 factor to the first place by the half-braiding and the right closure. -/
-def rotateBackward (X : DrinfeldCenter C) (V : C) (n : ℕ) :
+def rotateBackward (X : Center C) (V : C) (n : ℕ) :
     Module.End k (X.1 ⟶ tensorPowerObject V n) where
   toFun f := rightPartialTrace V ((X.2.β V).hom ≫ V ◁ f ≫ (tensorPowerShift V n).inv)
   map_add' f g := by
@@ -57,7 +57,7 @@ def rotateBackward (X : DrinfeldCenter C) (V : C) (n : ℕ) :
       CategoryTheory.Linear.smul_comp, CategoryTheory.Linear.comp_smul]
 
 /-- Rotation by `l` steps: forwards for `l ≥ 0`, backwards for `l < 0`. -/
-def rotationPow (X : DrinfeldCenter C) (V : C) (n : ℕ) :
+def rotationPow (X : Center C) (V : C) (n : ℕ) :
     ℤ → Module.End k (X.1 ⟶ tensorPowerObject V n)
   | (j : ℕ) => rotateForward k X V n ^ j
   | Int.negSucc j => rotateBackward k X V n ^ (j + 1)

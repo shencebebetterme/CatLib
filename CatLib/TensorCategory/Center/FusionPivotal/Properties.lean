@@ -18,6 +18,7 @@ public import CatLib.TensorCategory.LocallyFinite.Properties
 public import CatLib.TensorCategory.GaussSum.Properties
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-! # The Müger centre of the Drinfeld centre of a fusion category -/
@@ -29,14 +30,14 @@ universe w v u
 
 namespace CatLib.TensorCategory
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 /-! ### Gauss sums -/
 
 section Gauss
 
-attribute [local instance] CatLib.TensorCategory.centerPreadditive CatLib.TensorCategory.centerLinear
-  ChosenPivotal.leftDualPairing
+attribute [local instance] ChosenPivotal.leftDualPairing
 
 variable {k : Type w} [Field k] {C : Type u} [Category.{v} C] [Preadditive C]
   [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
@@ -44,10 +45,10 @@ variable {k : Type w} [Field k] {C : Type u} [Category.{v} C] [Preadditive C]
 
 /-- The induction of an object `V` of `C` to the Drinfeld centre, for a finite split semisimple
 family `X` of `C`: the object `⨁ᵢ (X i)ᘁ ⊗ V ⊗ X i` with the half-braiding
-`CenterInduction.halfBraiding`, as an object of `DrinfeldCenter C`. -/
+`CenterInduction.halfBraiding`, as an object of `Center C`. -/
 noncomputable def induction (h : CenterInduction.IsSplitSemisimple k X) (V : C) :
-    DrinfeldCenter C :=
-  mk (CenterInduction.indObj X (fun i => ((X i)ᘁ : C)) V)
+    Center C :=
+  Sigma.mk (CenterInduction.indObj X (fun i => ((X i)ᘁ : C)) V)
     (CenterInduction.halfBraiding (fun i => ((X i)ᘁ : C)) V h)
 
 variable (k) [PivotalStructure C]
@@ -58,30 +59,30 @@ split semisimple family of `C`. The sum over the classes of simple objects `Y` o
 the scalar of `φ` on `Y` times `d(Y)²` is the sum over `i` of `d(X i)` times the trace of `φ` on
 the induction of `X i` to the centre. -/
 theorem finsum_endScalar_app_mul_sq_scalarDim [IsAlgClosed k]
-    (hZ : AdmitsFusion k (DrinfeldCenter C))
+    (hZ : AdmitsFusion k (Center C))
     (hunit : Function.Bijective (algebraMap k (End (𝟙_ C))))
     (h : CenterInduction.IsSplitSemisimple k X) (h0 : ∀ i, 𝟙 (X i) ≠ 0)
-    (φ : 𝟭 (DrinfeldCenter C) ⟶ 𝟭 (DrinfeldCenter C)) :
-    ∑ᶠ a : SimpleClass (DrinfeldCenter C),
+    (φ : 𝟭 (Center C) ⟶ 𝟭 (Center C)) :
+    ∑ᶠ a : SimpleClass (Center C),
         endScalar k (φ.app a.rep) * ChosenPivotal.scalarRightDim k a.rep ^ 2 =
       ∑ i, ChosenPivotal.scalarRightDim k (X i) *
         ChosenPivotal.scalarRightTrace k (φ.app (induction h (X i))) := by
-  have hfinZ : Finite (SimpleClass (DrinfeldCenter C)) :=
-    SimpleClass.finite_of_admits k (DrinfeldCenter C)
-  let _ : Fintype (SimpleClass (DrinfeldCenter C)) := Fintype.ofFinite _
+  have hfinZ : Finite (SimpleClass (Center C)) :=
+    SimpleClass.finite_of_admits k (Center C)
+  let _ : Fintype (SimpleClass (Center C)) := Fintype.ofFinite _
   rw [finsum_eq_sum_of_fintype]
   have hY := isSplitSemisimple_out k hZ
-  have hY0 : ∀ a : SimpleClass (DrinfeldCenter C), 𝟙 a.rep ≠ 0 := fun a =>
+  have hY0 : ∀ a : SimpleClass (Center C), 𝟙 a.rep ≠ 0 := fun a =>
     SimpleClass.id_out_ne_zero a
-  have hbij : ∀ a : SimpleClass (DrinfeldCenter C),
+  have hbij : ∀ a : SimpleClass (Center C),
       Function.Bijective (algebraMap k (End a.rep)) := fun a =>
     AdmitsLocallyFinite.bijective_algebraMap_end k a.rep
   have key := CenterInduction.sum_mul_sq_scalarDim_center (k := k) hunit h h0
-    (fun a : SimpleClass (DrinfeldCenter C) => a.rep) hY hY0
+    (fun a : SimpleClass (Center C) => a.rep) hY hY0
     (fun a => endScalar k (φ.app a.rep))
-    (fun i => (forget C).map (φ.app (induction h (X i))))
+    (fun i => (Center.forget C).map (φ.app (induction h (X i))))
     (fun i E s => by
-      have h1 : ∀ (a : SimpleClass (DrinfeldCenter C)) (T : DrinfeldCenter C) (ιs : a.rep ⟶ T)
+      have h1 : ∀ (a : SimpleClass (Center C)) (T : Center C) (ιs : a.rep ⟶ T)
           (πs : T ⟶ a.rep), ιs ≫ πs = 𝟙 _ →
           ιs ≫ φ.app T ≫ πs = endScalar k (φ.app a.rep) • 𝟙 a.rep := by
         intro a T ιs πs hιπ
@@ -89,12 +90,12 @@ theorem finsum_endScalar_app_mul_sq_scalarDim [IsAlgClosed k]
         simp only [Functor.id_map, Functor.id_obj] at hn
         rw [← Category.assoc, hn, Category.assoc, hιπ, Category.comp_id]
         exact (endScalar_smul_id_eq (hbij a) _).symm
-      exact (congrArg (fun f => (forget C).map f)
+      exact (congrArg (fun f => (Center.forget C).map f)
         (h1 (E.idx s) (induction h (X i)) (E.ι s) (E.π s) (E.ι_π s))).trans
           (forget_map_smul k _ _))
   calc
-    _ = ∑ a : SimpleClass (DrinfeldCenter C), endScalar k (φ.app a.rep) *
-          ChosenPivotal.scalarRightDim k ((forget C).obj a.rep) ^ 2 :=
+    _ = ∑ a : SimpleClass (Center C), endScalar k (φ.app a.rep) *
+          ChosenPivotal.scalarRightDim k ((Center.forget C).obj a.rep) ^ 2 :=
       Finset.sum_congr rfl fun a _ => by rw [scalarDim_eq_forget]
     _ = _ := key
     _ = _ := Finset.sum_congr rfl fun i _ => by rw [scalarTrace_eq_forget]
@@ -130,7 +131,7 @@ theorem scalarTrace_pivotalTwist_hom_app_induction
           (CenterInduction.sigma (fun i => ((X i)ᘁ : C)) V h
             (CenterInduction.indObj X (fun i => ((X i)ᘁ : C)) V)
             ((CenterInduction.indObj X (fun i => ((X i)ᘁ : C)) V)ᘁ : C))) = c • 𝟙 (𝟙_ C)) :
-    ChosenPivotal.scalarRightTrace k ((pivotalTwist (DrinfeldCenter C)
+    ChosenPivotal.scalarRightTrace k ((pivotalTwist (Center C)
       pivotalIso pivotalIso_naturality).hom.app (induction h V)) =
       c := by
   rw [scalarTrace_eq_forget, ChosenPivotal.scalarRightTrace, ChosenPivotal.rightTrace_eq,
@@ -152,14 +153,14 @@ theorem scalarTrace_pivotalTwist_inv_app_induction [TraceSpherical C]
           (CenterInduction.tau (fun i => ((X i)ᘁ : C)) V h
             ((CenterInduction.indObj X (fun i => ((X i)ᘁ : C)) V)ᘁ : C)
             (CenterInduction.indObj X (fun i => ((X i)ᘁ : C)) V))) = c • 𝟙 (𝟙_ C)) :
-    ChosenPivotal.scalarRightTrace k ((pivotalTwist (DrinfeldCenter C)
+    ChosenPivotal.scalarRightTrace k ((pivotalTwist (Center C)
       pivotalIso pivotalIso_naturality).inv.app (induction h V)) =
       c := by
-  have htau : (halfBraiding (induction h V) ((forget C).obj (induction h V))).inv =
+  have htau : ((induction h V).2.β ((Center.forget C).obj (induction h V))).inv =
       CenterInduction.tau (fun i => ((X i)ᘁ : C)) V h
         ((CenterInduction.indObj X (fun i => ((X i)ᘁ : C)) V)ᘁ : C)
         (CenterInduction.indObj X (fun i => ((X i)ᘁ : C)) V) := by
-    have hσ : (halfBraiding (induction h V) ((forget C).obj (induction h V))).hom =
+    have hσ : ((induction h V).2.β ((Center.forget C).obj (induction h V))).hom =
         CenterInduction.sigma (fun i => ((X i)ᘁ : C)) V h
           (CenterInduction.indObj X (fun i => ((X i)ᘁ : C)) V)
           ((CenterInduction.indObj X (fun i => ((X i)ᘁ : C)) V)ᘁ : C) := rfl
@@ -181,14 +182,14 @@ a spherical category `C` whose Drinfeld centre is a fusion category, the Gauss s
 `∑ θ_Y d(Y)²` of the centre, for the twist of the pivotal structure inherited from `C`, is the
 sum over `i` of `d(X i)` times the trace of the twist on the induction of `X i` to the
 centre. -/
-theorem gaussSum_pivotalTwist_one_eq_sum (hZ : AdmitsFusion k (DrinfeldCenter C))
+theorem gaussSum_pivotalTwist_one_eq_sum (hZ : AdmitsFusion k (Center C))
     (hunit : Function.Bijective (algebraMap k (End (𝟙_ C))))
     (h : CenterInduction.IsSplitSemisimple k X) (h0 : ∀ i, 𝟙 (X i) ≠ 0) :
-    gaussSumAux k (pivotalTwist (DrinfeldCenter C) pivotalIso pivotalIso_naturality) 1 =
+    gaussSumAux k (pivotalTwist (Center C) pivotalIso pivotalIso_naturality) 1 =
       ∑ i, ChosenPivotal.scalarRightDim k (X i) * ChosenPivotal.scalarRightTrace k
-        ((pivotalTwist (DrinfeldCenter C)
+        ((pivotalTwist (Center C)
           pivotalIso pivotalIso_naturality).hom.app (induction h (X i))) := by
-  rw [← finsum_endScalar_app_mul_sq_scalarDim k hZ hunit h h0 (pivotalTwist (DrinfeldCenter C)
+  rw [← finsum_endScalar_app_mul_sq_scalarDim k hZ hunit h h0 (pivotalTwist (Center C)
     pivotalIso pivotalIso_naturality).hom]
   unfold gaussSumAux
   refine finsum_congr fun a => ?_
@@ -200,14 +201,14 @@ a spherical category `C` whose Drinfeld centre is a fusion category, the Gauss s
 `∑ θ_Y⁻¹ d(Y)²` of the centre, for the twist of the pivotal structure inherited from `C`, is
 the sum over `i` of `d(X i)` times the trace of the inverse twist on the induction of `X i` to
 the centre. -/
-theorem gaussSum_pivotalTwist_neg_one_eq_sum (hZ : AdmitsFusion k (DrinfeldCenter C))
+theorem gaussSum_pivotalTwist_neg_one_eq_sum (hZ : AdmitsFusion k (Center C))
     (hunit : Function.Bijective (algebraMap k (End (𝟙_ C))))
     (h : CenterInduction.IsSplitSemisimple k X) (h0 : ∀ i, 𝟙 (X i) ≠ 0) :
-    gaussSumAux k (pivotalTwist (DrinfeldCenter C) pivotalIso pivotalIso_naturality) (-1) =
+    gaussSumAux k (pivotalTwist (Center C) pivotalIso pivotalIso_naturality) (-1) =
       ∑ i, ChosenPivotal.scalarRightDim k (X i) * ChosenPivotal.scalarRightTrace k
-        ((pivotalTwist (DrinfeldCenter C)
+        ((pivotalTwist (Center C)
           pivotalIso pivotalIso_naturality).inv.app (induction h (X i))) := by
-  rw [← finsum_endScalar_app_mul_sq_scalarDim k hZ hunit h h0 (pivotalTwist (DrinfeldCenter C)
+  rw [← finsum_endScalar_app_mul_sq_scalarDim k hZ hunit h h0 (pivotalTwist (Center C)
     pivotalIso pivotalIso_naturality).inv]
   unfold gaussSumAux
   refine finsum_congr fun a => ?_
@@ -215,8 +216,8 @@ theorem gaussSum_pivotalTwist_neg_one_eq_sum (hZ : AdmitsFusion k (DrinfeldCente
   congr 1
   have hb : Function.Bijective (algebraMap k (End a.rep)) :=
     AdmitsLocallyFinite.bijective_algebraMap_end k a.rep
-  have h1 : twistScalar k (pivotalTwist (DrinfeldCenter C) pivotalIso pivotalIso_naturality) a.rep *
-      endScalar k ((pivotalTwist (DrinfeldCenter C)
+  have h1 : twistScalar k (pivotalTwist (Center C) pivotalIso pivotalIso_naturality) a.rep *
+      endScalar k ((pivotalTwist (Center C)
         pivotalIso pivotalIso_naturality).inv.app a.rep) = 1 := by
     rw [twistScalar, ← endScalar_comp hb, Iso.hom_inv_id_app]
     exact endScalar_id k (SimpleClass.id_out_ne_zero a)
@@ -225,14 +226,14 @@ theorem gaussSum_pivotalTwist_neg_one_eq_sum (hZ : AdmitsFusion k (DrinfeldCente
 /-- **The Gauss sum `τ⁺` of the Drinfeld centre from the traces of the twist on inductions.**
 If the trace of the twist of the centre on the induction of each member `X i` of a finite split
 semisimple family is `dim Hom(X i, 𝟙) · D`, then the Gauss sum `τ⁺` of the centre is `D`. -/
-theorem gaussSum_pivotalTwist_one_eq_of_scalarTrace (hZ : AdmitsFusion k (DrinfeldCenter C))
+theorem gaussSum_pivotalTwist_one_eq_of_scalarTrace (hZ : AdmitsFusion k (Center C))
     (hunit : Function.Bijective (algebraMap k (End (𝟙_ C))))
     (h : CenterInduction.IsSplitSemisimple k X) (h0 : ∀ i, 𝟙 (X i) ≠ 0) (D : k)
     (htr : ∀ i, ChosenPivotal.scalarRightTrace k
-        ((pivotalTwist (DrinfeldCenter C)
+        ((pivotalTwist (Center C)
           pivotalIso pivotalIso_naturality).hom.app (induction h (X i))) =
       (Module.finrank k (X i ⟶ 𝟙_ C) : k) * D) :
-    gaussSumAux k (pivotalTwist (DrinfeldCenter C) pivotalIso pivotalIso_naturality) 1 = D := by
+    gaussSumAux k (pivotalTwist (Center C) pivotalIso pivotalIso_naturality) 1 = D := by
   rw [gaussSum_pivotalTwist_one_eq_sum k hZ hunit h h0]
   calc
     _ = (∑ i, ChosenPivotal.scalarRightDim k (X i) * (Module.finrank k (X i ⟶ 𝟙_ C) : k)) * D := by
@@ -244,14 +245,14 @@ theorem gaussSum_pivotalTwist_one_eq_of_scalarTrace (hZ : AdmitsFusion k (Drinfe
 inductions.** If the trace of the inverse twist of the centre on the induction of each member
 `X i` of a finite split semisimple family is `dim Hom(X i, 𝟙) · D`, then the Gauss sum `τ⁻` of
 the centre is `D`. -/
-theorem gaussSum_pivotalTwist_neg_one_eq_of_scalarTrace (hZ : AdmitsFusion k (DrinfeldCenter C))
+theorem gaussSum_pivotalTwist_neg_one_eq_of_scalarTrace (hZ : AdmitsFusion k (Center C))
     (hunit : Function.Bijective (algebraMap k (End (𝟙_ C))))
     (h : CenterInduction.IsSplitSemisimple k X) (h0 : ∀ i, 𝟙 (X i) ≠ 0) (D : k)
     (htr : ∀ i, ChosenPivotal.scalarRightTrace k
-        ((pivotalTwist (DrinfeldCenter C)
+        ((pivotalTwist (Center C)
           pivotalIso pivotalIso_naturality).inv.app (induction h (X i))) =
       (Module.finrank k (X i ⟶ 𝟙_ C) : k) * D) :
-    gaussSumAux k (pivotalTwist (DrinfeldCenter C) pivotalIso pivotalIso_naturality) (-1) = D := by
+    gaussSumAux k (pivotalTwist (Center C) pivotalIso pivotalIso_naturality) (-1) = D := by
   rw [gaussSum_pivotalTwist_neg_one_eq_sum k hZ hunit h h0]
   calc
     _ = (∑ i, ChosenPivotal.scalarRightDim k (X i) * (Module.finrank k (X i ⟶ 𝟙_ C) : k)) * D := by
@@ -263,8 +264,7 @@ end Gauss
 
 section GaussValue
 
-attribute [local instance] CatLib.TensorCategory.centerPreadditive CatLib.TensorCategory.centerLinear
-  ChosenPivotal.leftDualPairing
+attribute [local instance] ChosenPivotal.leftDualPairing
 
 variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C]
   [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
@@ -302,9 +302,9 @@ the twist of the pivotal structure inherited from `C`, is the dimension of `C` (
 Theorem 1.2 (vi)). -/
 theorem gaussSum_pivotalTwist_one (hC : AdmitsFusion k C)
     (hdim : ChosenPivotal.categoryDim k (fun a : SimpleClass C => a.rep) ≠ 0) :
-    gaussSum k (pivotalTwist (DrinfeldCenter C) pivotalIso pivotalIso_naturality) 1 =
+    gaussSum k (pivotalTwist (Center C) pivotalIso pivotalIso_naturality) 1 =
       ChosenPivotal.categoryDim k (fun a : SimpleClass C => a.rep) := by
-  have hZ : AdmitsFusion k (DrinfeldCenter C) := isFusion_of_isFusion k hC hdim
+  have hZ : AdmitsFusion k (Center C) := isFusion_of_isFusion k hC hdim
   have hfin : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C
   let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
   have := AdmitsLocallyFinite.hasFiniteBiproducts k C
@@ -331,9 +331,9 @@ for the twist of the pivotal structure inherited from `C`, is the dimension of `
 Theorem 1.2 (vi)). -/
 theorem gaussSum_pivotalTwist_neg_one (hC : AdmitsFusion k C)
     (hdim : ChosenPivotal.categoryDim k (fun a : SimpleClass C => a.rep) ≠ 0) :
-    gaussSum k (pivotalTwist (DrinfeldCenter C) pivotalIso pivotalIso_naturality) (-1) =
+    gaussSum k (pivotalTwist (Center C) pivotalIso pivotalIso_naturality) (-1) =
       ChosenPivotal.categoryDim k (fun a : SimpleClass C => a.rep) := by
-  have hZ : AdmitsFusion k (DrinfeldCenter C) := isFusion_of_isFusion k hC hdim
+  have hZ : AdmitsFusion k (Center C) := isFusion_of_isFusion k hC hdim
   have hfin : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C
   let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
   have := AdmitsLocallyFinite.hasFiniteBiproducts k C
@@ -356,6 +356,6 @@ theorem gaussSum_pivotalTwist_neg_one (hC : AdmitsFusion k C)
 
 end GaussValue
 
-end DrinfeldCenter
+end Center
 
 end CatLib.TensorCategory

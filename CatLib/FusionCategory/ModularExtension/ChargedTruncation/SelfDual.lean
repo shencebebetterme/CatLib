@@ -11,6 +11,8 @@ public import CatLib.FusionCategory.ModularExtension.ChargedTruncation.HalfBraid
 public import CatLib.TensorCategory.SlightlyDegenerate.Laws
 
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # A self-dual odd simple object of the Drinfeld centre
@@ -58,25 +60,25 @@ theorem trace_funLeft_sub_ne_zero {B : Type*} [Fintype B] [DecidableEq B] (δ e 
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [MonoidalPreadditive C] [MonoidalLinear ℂ C] [BraidedCategory C] [AdmitsFusion ℂ C]
-  [RightRigidCategory (DrinfeldCenter C)]
+  [RightRigidCategory (Center C)]
 
 /-- Let `f` square to the unit, have double braiding `±1` with the simple objects of the
 Drinfeld centre, and let no simple object have dual `f` times itself. Then a simple object of the
 centre isomorphic to its dual has double braiding `-1` with `f`. -/
 theorem exists_selfDual_odd {f : C} (hff : Nonempty (f ⊗ f ≅ 𝟙_ C))
     (hne : ∀ (b b' : C) [Simple b] [ExactPairing b b'], ¬ Nonempty (b' ≅ f ⊗ b))
-    (hsign : ∀ (w : DrinfeldCenter C), Simple w →
-      (β_ ((DrinfeldCenter.ofBraided C).obj f) w).hom ≫
-          (β_ w ((DrinfeldCenter.ofBraided C).obj f)).hom = 𝟙 _ ∨
-        (β_ ((DrinfeldCenter.ofBraided C).obj f) w).hom ≫
-          (β_ w ((DrinfeldCenter.ofBraided C).obj f)).hom = -𝟙 _) :
-    ∃ w : DrinfeldCenter C, Simple w ∧
-      (β_ ((DrinfeldCenter.ofBraided C).obj f) w).hom ≫
-          (β_ w ((DrinfeldCenter.ofBraided C).obj f)).hom = -𝟙 _ ∧
-        Nonempty ((wᘁ : DrinfeldCenter C) ≅ w) := by
+    (hsign : ∀ (w : Center C), Simple w →
+      (β_ ((Center.ofBraided C).obj f) w).hom ≫
+          (β_ w ((Center.ofBraided C).obj f)).hom = 𝟙 _ ∨
+        (β_ ((Center.ofBraided C).obj f) w).hom ≫
+          (β_ w ((Center.ofBraided C).obj f)).hom = -𝟙 _) :
+    ∃ w : Center C, Simple w ∧
+      (β_ ((Center.ofBraided C).obj f) w).hom ≫
+          (β_ w ((Center.ofBraided C).obj f)).hom = -𝟙 _ ∧
+        Nonempty ((wᘁ : Center C) ≅ w) := by
   classical
-  have hZ : AdmitsFusion ℂ (DrinfeldCenter C) := DrinfeldCenter.isFusion_of_isFusion_of_charZero ℂ
-  let _ := AdmitsLocallyFinite.toAbelian ℂ (DrinfeldCenter C)
+  have hZ : AdmitsFusion ℂ (Center C) := Center.isFusion_of_isFusion_of_charZero ℂ
+  let _ := AdmitsLocallyFinite.toAbelian ℂ (Center C)
   have : Finite (SimpleClass C) := SimpleClass.finite_of_admits ℂ C
   let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
   obtain ⟨t⟩ := hff
@@ -95,9 +97,9 @@ theorem exists_selfDual_odd {f : C} (hff : Nonempty (f ⊗ f ≅ 𝟙_ C))
     exact hne b.rep (δ b).rep ⟨(λ_ _).symm ≪≫ whiskerRightIso t.symm _ ≪≫ α_ _ _ _ ≪≫
       whiskerLeftIso f e⟩
   obtain ⟨n, w, i, hw, hL, huniv⟩ := exists_bijective_halfBraidingScalar (C := C)
-  have : ∀ j, FiniteDimensional ℂ ((DrinfeldCenter.forget C).obj (w j) ⟶ 𝟙_ C) := fun j =>
+  have : ∀ j, FiniteDimensional ℂ ((w j).1 ⟶ 𝟙_ C) := fun j =>
     AdmitsLocallyFinite.finite_hom (k := ℂ) _ _
-  let L : (∀ j, (DrinfeldCenter.forget C).obj (w j) ⟶ 𝟙_ C) ≃ₗ[ℂ] (SimpleClass C → ℂ) :=
+  let L : (∀ j, (w j).1 ⟶ 𝟙_ C) ≃ₗ[ℂ] (SimpleClass C → ℂ) :=
     LinearEquiv.ofBijective
     { toFun := fun p b => ∑ j, halfBraidingScalar (w j) (i j) (p j) b
       map_add' := fun p p' => funext fun b => by
@@ -109,13 +111,13 @@ theorem exists_selfDual_odd {f : C} (hff : Nonempty (f ⊗ f ≅ 𝟙_ C))
   by_contra hno
   refine trace_funLeft_sub_ne_zero δ (φ ∘ δ) hδφ (SimpleClass.dual_unit ℂ (C := C)) ?_
   rw [← LinearMap.trace_conj' T L.symm]
-  refine trace_eq_zero_of_single (M := fun j => (DrinfeldCenter.forget C).obj (w j) ⟶ 𝟙_ C) _
+  refine trace_eq_zero_of_single (M := fun j => (w j).1 ⟶ 𝟙_ C) _
     fun j x => ?_
   have := hw j
   have hx : ∀ b, L (Pi.single j x) b = halfBraidingScalar (w j) (i j) x b := fun b => by
     refine (Finset.sum_eq_single_of_mem j (Finset.mem_univ j) fun l _ hl => ?_).trans
       (by rw [Pi.single_eq_same])
-    rw [Pi.single_eq_of_ne hl, ← zero_smul ℂ (0 : (DrinfeldCenter.forget C).obj (w l) ⟶ 𝟙_ C),
+    rw [Pi.single_eq_of_ne hl, ← zero_smul ℂ (0 : (w l).1 ⟶ 𝟙_ C),
       halfBraidingScalar_smul_right, zero_mul]
   rw [LinearEquiv.conj_apply_apply, LinearEquiv.symm_symm]
   rcases hsign (w j) inferInstance with h | h
@@ -125,13 +127,13 @@ theorem exists_selfDual_odd {f : C} (hff : Nonempty (f ⊗ f ≅ 𝟙_ C))
       rw [hx, hx, halfBraidingScalar_fermion _ _ hs (hφ (δ b)).some, one_mul, sub_self]
     rw [this, map_zero]
     rfl
-  · let T₁ := (DrinfeldCenter.forget C).obj (w j)
-    let T₂ := (DrinfeldCenter.forget C).obj (w j)ᘁ
-    let _ : ExactPairing T₁ T₂ := CenterInduction.forgetPairing (w j) (w j)ᘁ
+  · let T₁ := (w j).1
+    let T₂ := ((w j)ᘁ : Center C).1
+    let _ : ExactPairing T₁ T₂ := CategoryTheory.Center.forgetPairing (w j) (w j)ᘁ
     let q : T₂ ⟶ 𝟙_ C := (ρ_ _).inv ≫ T₂ ◁ i j ≫ ε_ T₁ T₂
     obtain ⟨r, hr⟩ := huniv (w j)ᘁ (η_ T₁ T₂ ≫ x ▷ T₂ ≫ (λ_ _).hom)
     have : T (L (Pi.single j x)) =
-        L (fun l => (2 : ℂ) • ((DrinfeldCenter.forget C).map (r l) ≫ q)) := funext fun b => by
+        L (fun l => (2 : ℂ) • ((r l).f ≫ q)) := funext fun b => by
       have hs := h.trans (neg_one_smul ℂ (𝟙 _)).symm
       change L (Pi.single j x) (δ b) - L (Pi.single j x) (φ (δ b)) =
         ∑ l, halfBraidingScalar (w l) (i l) _ b
@@ -140,10 +142,10 @@ theorem exists_selfDual_odd {f : C} (hff : Nonempty (f ⊗ f ≅ 𝟙_ C))
       have hd := halfBraidingScalar_dual (i j) x (w j)ᘁ (δ b)
       simp only [δ, SimpleClass.dual_dual] at hd
       rw [← hd]
-      let S : (𝟙_ C ⟶ (DrinfeldCenter.forget C).obj (w j)ᘁ) →+ ℂ := AddMonoidHom.mk'
+      let S : (𝟙_ C ⟶ ((w j)ᘁ : Center C).1) →+ ℂ := AddMonoidHom.mk'
         (fun i' => halfBraidingScalar (w j)ᘁ i' q b)
         fun i' i'' => halfBraidingScalar_add_left i' q i'' b
-      change S _ - (-1) * S _ = 2 * ∑ l, S (i l ≫ (DrinfeldCenter.forget C).map (r l))
+      change S _ - (-1) * S _ = 2 * ∑ l, S (i l ≫ (r l).f)
       rw [← map_sum, ← hr]
       ring
     rw [this, L.symm_apply_apply]
@@ -157,18 +159,18 @@ theorem exists_selfDual_odd {f : C} (hff : Nonempty (f ⊗ f ≅ 𝟙_ C))
 /-- In a slightly degenerate braided fusion category the Drinfeld centre has a self-dual simple
 object with double braiding `-1` with the transparent fermion. -/
 theorem exists_selfDual_charged (hC : IsSlightlyDegenerate ℂ C) :
-    ∃ (f : C) (w : DrinfeldCenter C), mugerCenter C f ∧ Simple f ∧
+    ∃ (f : C) (w : Center C), mugerCenter C f ∧ Simple f ∧
       (β_ f f).hom = -𝟙 (f ⊗ f) ∧ Nonempty (f ⊗ f ≅ 𝟙_ C) ∧
       (∀ c : C, mugerCenter C c → Simple c → Nonempty (c ≅ 𝟙_ C) ∨ Nonempty (c ≅ f)) ∧
       Simple w ∧
-      (β_ ((DrinfeldCenter.ofBraided C).obj f) w).hom ≫
-          (β_ w ((DrinfeldCenter.ofBraided C).obj f)).hom = -𝟙 _ ∧
-        Nonempty ((wᘁ : DrinfeldCenter C) ≅ w) := by
+      (β_ ((Center.ofBraided C).obj f) w).hom ≫
+          (β_ w ((Center.ofBraided C).obj f)).hom = -𝟙 _ ∧
+        Nonempty ((wᘁ : Center C) ≅ w) := by
   obtain ⟨f, hf, hfs, hβ, ⟨t⟩, -, hcl⟩ := hC.exists_simple_fermion
-  have hZ : AdmitsFusion ℂ (DrinfeldCenter C) := DrinfeldCenter.isFusion_of_isFusion_of_charZero ℂ
-  have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := DrinfeldCenter C)
-  have := AdmitsMultitensor.monoidalLinear (k := ℂ) (C := DrinfeldCenter C)
-  let F := DrinfeldCenter.ofBraided C
+  have hZ : AdmitsFusion ℂ (Center C) := Center.isFusion_of_isFusion_of_charZero ℂ
+  have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := Center C)
+  have := AdmitsMultitensor.monoidalLinear (k := ℂ) (C := Center C)
+  let F := Center.ofBraided C
   obtain ⟨w, hw, hm, hd⟩ := exists_selfDual_odd ⟨t⟩
     (fun b b' _ _ => not_nonempty_rightDual_iso_tensor (k := ℂ) two_ne_zero t hβ hf b b')
     fun w hw => doubleBraiding_eq_id_or_eq_neg_id ℂ

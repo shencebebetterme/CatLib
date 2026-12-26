@@ -12,6 +12,7 @@ public import CatLib.TensorCategory.Center.Regular
 public import CatLib.TensorCategory.GlobalDimSpherical.Properties
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-! # The global dimension of the Drinfeld centre -/
@@ -26,18 +27,18 @@ universe w v u
 theorem globalDim_drinfeldCenter_of_isFusion (k : Type w) [Field k] [IsAlgClosed k]
     (C : Type u) [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]
     [MonoidalPreadditive C] [MonoidalLinear k C] [RightRigidCategory C] [AdmitsFusion k C]
-    [RightRigidCategory (DrinfeldCenter C)] [hZ : AdmitsFusion k (DrinfeldCenter C)] :
-    globalDim k (DrinfeldCenter C) = globalDim k C ^ 2 := by
+    [RightRigidCategory (Center C)] [hZ : AdmitsFusion k (Center C)] :
+    globalDim k (Center C) = globalDim k C ^ 2 := by
   classical
   obtain ⟨R⟩ := AdmitsMultitensor.hasDuals (k := k) (C := C)
   have hC : AdmitsFusion k C := inferInstance
   have hfin : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C
-  have hfinZ : Finite (SimpleClass (DrinfeldCenter C)) :=
-    SimpleClass.finite_of_admits k (DrinfeldCenter C)
+  have hfinZ : Finite (SimpleClass (Center C)) :=
+    SimpleClass.finite_of_admits k (Center C)
   let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
-  let _ : Fintype (SimpleClass (DrinfeldCenter C)) := Fintype.ofFinite _
+  let _ : Fintype (SimpleClass (Center C)) := Fintype.ofFinite _
   have hunit : Function.Bijective (algebraMap k (End (𝟙_ C))) := (AdmitsTensor.unit_scalars (k := k) (C := C))
-  have hunitZ : Function.Bijective (algebraMap k (End (𝟙_ (DrinfeldCenter C)))) := (AdmitsTensor.unit_scalars (k := k) (C := DrinfeldCenter C))
+  have hunitZ : Function.Bijective (algebraMap k (End (𝟙_ (Center C)))) := (AdmitsTensor.unit_scalars (k := k) (C := Center C))
   have hsimple : Simple (𝟙_ C) := AdmitsTensor.simple_unit k C
   -- the simple objects of `C` with their two-sided duals
   let ψ : ∀ a : SimpleClass C, a.rep ≅ ((a.repᘁ : C)ᘁ : C) := fun a =>
@@ -55,17 +56,17 @@ theorem globalDim_drinfeldCenter_of_isFusion (k : Type w) [Field k] [IsAlgClosed
   have hdR : ∀ a : SimpleClass C, endScalar k (quantumTraceToDoubleDual (ψ a).hom) ≠ 0 := fun a =>
     left_ne_zero_of_mul (endScalar_quantumTrace_mul_ne_zero k (ψ a))
   -- the simple objects of the centre with their two-sided duals
-  let ψZ : ∀ a : SimpleClass (DrinfeldCenter C),
-      a.rep ≅ ((a.repᘁ : DrinfeldCenter C)ᘁ : DrinfeldCenter C) := fun a =>
+  let ψZ : ∀ a : SimpleClass (Center C),
+      a.rep ≅ ((a.repᘁ : Center C)ᘁ : Center C) := fun a =>
     (nonempty_iso_rightDual_rightDual k a.rep).some
-  let Y' : SimpleClass (DrinfeldCenter C) → DrinfeldCenter C := fun a => (a.rep)ᘁ
-  let _ : ∀ a : SimpleClass (DrinfeldCenter C), ExactPairing (Y' a) a.rep := fun a =>
+  let Y' : SimpleClass (Center C) → Center C := fun a => (a.rep)ᘁ
+  let _ : ∀ a : SimpleClass (Center C), ExactPairing (Y' a) a.rep := fun a =>
     exactPairingCongrRight (ψZ a)
-  have hDL : ∀ a : SimpleClass (DrinfeldCenter C), Pivotal.leftTrace a.rep (Y' a) (𝟙 _) =
+  have hDL : ∀ a : SimpleClass (Center C), Pivotal.leftTrace a.rep (Y' a) (𝟙 _) =
       endScalar k (quantumTraceToDoubleDual ((ψZ a).invᘁ)) • 𝟙 _ := fun a => by
     rw [quantumTrace_mate_inv_eq_leftTrace]
     exact (endScalar_smul_id_eq hunitZ _).symm
-  have hDR : ∀ a : SimpleClass (DrinfeldCenter C), Pivotal.rightTrace a.rep (Y' a) (𝟙 _) =
+  have hDR : ∀ a : SimpleClass (Center C), Pivotal.rightTrace a.rep (Y' a) (𝟙 _) =
       endScalar k (quantumTraceToDoubleDual (ψZ a).hom) • 𝟙 _ := fun a => by
     rw [quantumTrace_hom_eq_rightTrace]
     exact (endScalar_smul_id_eq hunitZ _).symm
@@ -75,7 +76,7 @@ theorem globalDim_drinfeldCenter_of_isFusion (k : Type w) [Field k] [IsAlgClosed
     rw [globalDim_eq_finsum, finsum_eq_sum_of_fintype]
     exact Finset.sum_congr rfl fun a _ =>
       squaredNorm_eq_mul_of_exactPairing k a.rep (X' a) (hL a) (hR a)
-  have eZ : globalDim k (DrinfeldCenter C) = ∑ a : SimpleClass (DrinfeldCenter C),
+  have eZ : globalDim k (Center C) = ∑ a : SimpleClass (Center C),
       endScalar k (quantumTraceToDoubleDual ((ψZ a).invᘁ)) * endScalar k (quantumTraceToDoubleDual (ψZ a).hom) := by
     rw [globalDim_eq_finsum, finsum_eq_sum_of_fintype]
     exact Finset.sum_congr rfl fun a _ =>

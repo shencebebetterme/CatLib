@@ -15,6 +15,7 @@ public import CatLib.TensorCategory.FrobeniusPerron
 public import Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # Semisimple module categories over multifusion categories
@@ -56,8 +57,8 @@ theorem exists_averagingDatum_of_isMultifusion (C : Type u) [Category.{v} C] [Pr
   obtain ⟨D, hD⟩ := D₀.exists_centralCoend hD₀ (fun U => ⟨Uᘁ, ⟨inferInstance⟩⟩)
     fun U => ⟨ᘁU, ⟨inferInstance⟩⟩
   subst hD
-  let X : DrinfeldCenter C := DrinfeldCenter.mk D.pt D.β
-  let e : X ⟶ 𝟙_ (DrinfeldCenter C) := DrinfeldCenter.homMk D.ε fun U => D.ε_β U Uᘁ
+  let X : Center C := Sigma.mk D.pt D.β
+  let e : X ⟶ 𝟙_ (Center C) := Center.Hom.mk D.ε fun U => D.ε_β U Uᘁ
   have hε : Epi D.ε := by
     refine ⟨fun {W} a b hab => ?_⟩
     have h2 : D.ι (𝟙_ C) (𝟙_ C) ≫ D.ε ≫ a = D.ι (𝟙_ C) (𝟙_ C) ≫ D.ε ≫ b := by
@@ -67,16 +68,16 @@ theorem exists_averagingDatum_of_isMultifusion (C : Type u) [Category.{v} C] [Pr
       change IsIso (ρ_ (𝟙_ C)).hom
       infer_instance
     exact (cancel_epi _).1 h2
-  have hepi : Epi ((DrinfeldCenter.forget C).map e) := hε
-  have : Epi e := (DrinfeldCenter.forget C).epi_of_epi_map hepi
-  obtain ⟨ψ, hψ⟩ := DrinfeldCenter.exists_comp_comp_eq_of_charZero k e
+  have hepi : Epi ((Center.forget C).map e) := hε
+  have : Epi e := (Center.forget C).epi_of_epi_map hepi
+  obtain ⟨ψ, hψ⟩ := Center.exists_comp_comp_eq_of_charZero k e
   have hσ : ψ ≫ e = 𝟙 _ := (cancel_epi e).1 (hψ.trans (Category.comp_id e).symm)
   refine ⟨{ D with
-    s := (DrinfeldCenter.forget C).map ψ
-    s_ε := congrArg (fun f => (DrinfeldCenter.forget C).map f) hσ
+    s := (Center.forget C).map ψ
+    s_ε := congrArg (fun f => (Center.forget C).map f) hσ
     s_β := fun U => ?_ }, hD₀⟩
-  have h2 := DrinfeldCenter.halfBraiding_comm ψ U
-  rw [DrinfeldCenter.halfBraiding_unit, Iso.trans_hom, Iso.symm_hom] at h2
+  have h2 := Center.Hom.comm ψ U
+  rw [Center.tensorUnit_β, Iso.trans_hom, Iso.symm_hom] at h2
   exact h2.trans (Category.assoc _ _ _)
 
 namespace Ostrik

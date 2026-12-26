@@ -9,7 +9,7 @@ Functors from a Deligne square into the centre, from their values on pairs of ob
 public import CatLib.TensorCategory.Module.Dual.DeligneSlices
 public import CatLib.TensorCategory.Center.Shimizu.CentreExact
 public import CatLib.TensorCategory.Centralizer
-public import CatLib.TensorCategory.Center.Fusion.Embedding
+public import CatLib.TensorCategory.Center.Fusion
 
 @[expose] public section
 /-! # The two lifts of a braided category to its centre -/
@@ -56,18 +56,18 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [Linear k C] [MonoidalCategor
 /-- A functor into the centre is right exact linear when its composite with the forgetful
 functor is. -/
 theorem isRightExactLinear_of_comp_forget {D : Type max u v} [Category.{v} D] [Preadditive D]
-    [Linear k D] (K : D ⥤ DrinfeldCenter C) [(K ⋙ DrinfeldCenter.forget C).Additive]
-    [(K ⋙ DrinfeldCenter.forget C).Linear k]
-    [PreservesFiniteColimits (K ⋙ DrinfeldCenter.forget C)] : IsRightExactLinear k K := by
-  obtain ⟨⟨a, ha⟩, -, hcol⟩ := DrinfeldCenter.exists_abelian_and_exact_forget C
-  have : HasFiniteColimits (DrinfeldCenter C) := Abelian.hasFiniteColimits
-  refine ⟨⟨fun {X Y f g} => (DrinfeldCenter.forget C).map_injective ?_⟩,
-    ⟨fun {X Y} f r => (DrinfeldCenter.forget C).map_injective ?_⟩, ⟨fun J _ _ => ?_⟩⟩
-  · exact (K ⋙ DrinfeldCenter.forget C).map_add
-  · exact (K ⋙ DrinfeldCenter.forget C).map_smul r f
-  · have : ReflectsColimitsOfShape J (DrinfeldCenter.forget C) :=
+    [Linear k D] (K : D ⥤ Center C) [(K ⋙ Center.forget C).Additive]
+    [(K ⋙ Center.forget C).Linear k]
+    [PreservesFiniteColimits (K ⋙ Center.forget C)] : IsRightExactLinear k K := by
+  obtain ⟨⟨a, ha⟩, -, hcol⟩ := Center.exists_abelian_and_exact_forget C
+  have : HasFiniteColimits (Center C) := Abelian.hasFiniteColimits
+  refine ⟨⟨fun {X Y f g} => (Center.forget C).map_injective ?_⟩,
+    ⟨fun {X Y} f r => (Center.forget C).map_injective ?_⟩, ⟨fun J _ _ => ?_⟩⟩
+  · exact (K ⋙ Center.forget C).map_add
+  · exact (K ⋙ Center.forget C).map_smul r f
+  · have : ReflectsColimitsOfShape J (Center.forget C) :=
       reflectsColimitsOfShape_of_reflectsIsomorphisms
-    exact preservesColimitsOfShape_of_reflects_of_preserves K (DrinfeldCenter.forget C)
+    exact preservesColimitsOfShape_of_reflects_of_preserves K (Center.forget C)
 
 end Bilinear
 
@@ -79,22 +79,22 @@ variable {k : Type w} [Field k] {C : Type (v + 1)} [Category.{v} C] [Abelian C] 
 
 /-- The product of the two lifts is right exact linear in each variable. -/
 theorem isRightExactBilinear_centralLifts :
-    IsRightExactBilinear k (DrinfeldCenter.ofBraided C ⋙ curriedTensor (DrinfeldCenter C) ⋙
-      (Functor.whiskeringLeft C (DrinfeldCenter C) (DrinfeldCenter C)).obj
-        (DrinfeldCenter.ofReverseBraided C)) := by
+    IsRightExactBilinear k (Center.ofBraided C ⋙ curriedTensor (Center C) ⋙
+      (Functor.whiskeringLeft C (Center C) (Center C)).obj
+        (CatLib.FusionCenter.reverseBraided (A := C))) := by
   have h := isRightExactBilinear_curriedTensor_of_rigid k C ⟨inferInstance⟩
   refine ⟨fun X => ?_, fun Y => ?_⟩
-  · let e : (DrinfeldCenter.ofBraided C ⋙ curriedTensor (DrinfeldCenter C) ⋙
-        (Functor.whiskeringLeft C (DrinfeldCenter C) (DrinfeldCenter C)).obj
-          (DrinfeldCenter.ofReverseBraided C)).obj X ⋙ DrinfeldCenter.forget C ≅
+  · let e : (Center.ofBraided C ⋙ curriedTensor (Center C) ⋙
+        (Functor.whiskeringLeft C (Center C) (Center C)).obj
+          (CatLib.FusionCenter.reverseBraided (A := C))).obj X ⋙ Center.forget C ≅
         (curriedTensor C).obj X :=
       NatIso.ofComponents (fun Y => Iso.refl _) fun f =>
         (Category.comp_id _).trans (Category.id_comp _).symm
     obtain ⟨_, _, _⟩ := (h.1 X).of_iso e.symm
     exact isRightExactLinear_of_comp_forget _
-  · let e : (DrinfeldCenter.ofBraided C ⋙ curriedTensor (DrinfeldCenter C) ⋙
-        (Functor.whiskeringLeft C (DrinfeldCenter C) (DrinfeldCenter C)).obj
-          (DrinfeldCenter.ofReverseBraided C)).flip.obj Y ⋙ DrinfeldCenter.forget C ≅
+  · let e : (Center.ofBraided C ⋙ curriedTensor (Center C) ⋙
+        (Functor.whiskeringLeft C (Center C) (Center C)).obj
+          (CatLib.FusionCenter.reverseBraided (A := C))).flip.obj Y ⋙ Center.forget C ≅
         (curriedTensor C).flip.obj Y :=
       NatIso.ofComponents (fun X => Iso.refl _) fun f =>
         (Category.comp_id _).trans (Category.id_comp _).symm

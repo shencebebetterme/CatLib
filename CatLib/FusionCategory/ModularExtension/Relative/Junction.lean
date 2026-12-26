@@ -7,12 +7,13 @@ public import CatLib.TensorCategory.Centralizer.Laws
 public import CatLib.TensorCategory.Center.Fusion
 
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 /-!
 # Centralizing objects of the centre with isomorphic underlying objects
 
 Let `V` and `V'` be objects of the Drinfeld centre with isomorphic underlying objects, and so `W`
 and `W'`. If `V` centralizes `W` and `W'`, and `V'` centralizes `W`, then `V'` centralizes `W'`:
-`CatLib.TensorCategory.DrinfeldCenter.centralize_of_forget_iso`. For each of these conditions says that the
+`CatLib.TensorCategory.Center.centralize_of_forget_iso`. For each of these conditions says that the
 half-braiding of the first object is the inverse of that of the second.
 -/
 
@@ -20,32 +21,33 @@ open CategoryTheory MonoidalCategory
 
 universe v u
 
-namespace CatLib.TensorCategory.DrinfeldCenter
+namespace CatLib.TensorCategory.Center
+open CategoryTheory.Center
 
 variable {F : Type u} [Category.{v} F] [MonoidalCategory F]
 
 /-- The half-braidings of objects that centralize each other are inverse. -/
-theorem halfBraiding_comp_halfBraiding {V W : DrinfeldCenter F} (h : Centralize V W) :
-    (halfBraiding V ((forget F).obj W)).hom ≫ (halfBraiding W ((forget F).obj V)).hom = 𝟙 _ :=
-  congrArg (forget F).map h
+theorem halfBraiding_comp_halfBraiding {V W : Center F} (h : Centralize V W) :
+    (V.2.β W.1).hom ≫ (W.2.β V.1).hom = 𝟙 _ :=
+  congrArg (Center.forget F).map h
 
 /-- **Three centralizing pairs give the fourth.** -/
-theorem centralize_of_forget_iso {V V' W W' : DrinfeldCenter F}
-    (i : (forget F).obj V ≅ (forget F).obj V') (k : (forget F).obj W ≅ (forget F).obj W')
+theorem centralize_of_forget_iso {V V' W W' : Center F}
+    (i : V.1 ≅ V'.1) (k : W.1 ≅ W'.1)
     (h : Centralize V W) (h₁ : Centralize V W') (h₂ : Centralize V' W) : Centralize V' W' := by
-  let U := (forget F).obj
-  have e₁ : i.hom ▷ U W ≫ (halfBraiding V' (U W)).hom =
-      (halfBraiding V (U W)).hom ≫ U W ◁ i.hom := by
-    rw [← cancel_epi (halfBraiding W (U V)).hom, ← halfBraiding_naturality_assoc W i.hom,
+  let U := fun Z : Center F => Z.1
+  have e₁ : i.hom ▷ U W ≫ (V'.2.β (U W)).hom =
+      (V.2.β (U W)).hom ≫ U W ◁ i.hom := by
+    rw [← cancel_epi (W.2.β (U V)).hom, ← W.2.naturality_assoc i.hom,
       halfBraiding_comp_halfBraiding h₂.symm, reassoc_of% halfBraiding_comp_halfBraiding h.symm,
       Category.comp_id]
-  have e₂ : i.hom ▷ U W' ≫ (halfBraiding V' (U W')).hom =
-      (halfBraiding V (U W')).hom ≫ U W' ◁ i.hom := by
-    rw [← cancel_epi (U V ◁ k.hom), whisker_exchange_assoc, halfBraiding_naturality V' k.hom,
-      reassoc_of% e₁, whisker_exchange, halfBraiding_naturality_assoc V k.hom]
-  refine hom_ext ?_
-  change (halfBraiding V' (U W')).hom ≫ (halfBraiding W' (U V')).hom = 𝟙 _
-  rw [← cancel_epi (i.hom ▷ U W'), reassoc_of% e₂, halfBraiding_naturality W' i.hom,
+  have e₂ : i.hom ▷ U W' ≫ (V'.2.β (U W')).hom =
+      (V.2.β (U W')).hom ≫ U W' ◁ i.hom := by
+    rw [← cancel_epi (U V ◁ k.hom), whisker_exchange_assoc, V'.2.naturality k.hom,
+      reassoc_of% e₁, whisker_exchange, V.2.naturality_assoc k.hom]
+  refine (Center.forget _).map_injective ?_
+  change (V'.2.β (U W')).hom ≫ (W'.2.β (U V')).hom = 𝟙 _
+  rw [← cancel_epi (i.hom ▷ U W'), reassoc_of% e₂, W'.2.naturality i.hom,
     reassoc_of% halfBraiding_comp_halfBraiding h₁, Category.comp_id]
 
-end CatLib.TensorCategory.DrinfeldCenter
+end CatLib.TensorCategory.Center

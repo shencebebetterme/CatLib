@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.Dimension.SquaredNorm.Fusion
 public import CatLib.TensorCategory.Semisimple.Spherical
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-! # The Drinfeld centre of a spherical fusion category is a fusion category -/
@@ -61,7 +62,8 @@ theorem isSplitSemisimple_out (hC : AdmitsFusion k C) :
 
 end Family
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 variable (k : Type w) [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [Preadditive C]
   [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
@@ -73,7 +75,7 @@ objects, one from each isomorphism class, is not zero. Then for every morphism `
 Drinfeld centre of `C` there is a morphism `ψ` of the centre with `φ ≫ ψ ≫ φ = φ`. -/
 theorem exists_comp_comp_eq_of_isFusion (hC : AdmitsFusion k C)
     (hdim : ChosenPivotal.categoryDim k (fun a : SimpleClass C => a.rep) ≠ 0)
-    {A B : DrinfeldCenter C} (φ : A ⟶ B) : ∃ ψ : B ⟶ A, φ ≫ ψ ≫ φ = φ := by
+    {A B : Center C} (φ : A ⟶ B) : ∃ ψ : B ⟶ A, φ ≫ ψ ≫ φ = φ := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   classical
   have hunit : Function.Bijective (algebraMap k (End (𝟙_ C))) := AdmitsTensor.unit_scalars
@@ -108,9 +110,10 @@ theorem exists_comp_comp_eq_of_isFusion (hC : AdmitsFusion k C)
     (fun Z => nonempty_decomposition_out k Z) _ hd' hsum
     (fun f => exists_comp_comp_eq_of_isSemisimple k f) φ
 
-end DrinfeldCenter
+end Center
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 variable (k : Type w) [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [Preadditive C]
   [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
@@ -123,10 +126,10 @@ Drinfeld centre of `C` is a fusion category (Müger, *From subfactors to categor
 topology II*, Theorem 3.16 and Theorem 1.2 (i), (ii)). -/
 theorem isFusion_of_isFusion (hC : AdmitsFusion k C)
     (hdim : ChosenPivotal.categoryDim k (fun a : SimpleClass C => a.rep) ≠ 0) :
-    AdmitsFusion k (DrinfeldCenter C) := by
+    AdmitsFusion k (Center C) := by
   have hfin : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C
   let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
-  have hreg : ∀ {A B : DrinfeldCenter C} (φ : A ⟶ B), ∃ ψ : B ⟶ A, φ ≫ ψ ≫ φ = φ :=
+  have hreg : ∀ {A B : Center C} (φ : A ⟶ B), ∃ ψ : B ⟶ A, φ ≫ ψ ≫ φ = φ :=
     fun φ => exists_comp_comp_eq_of_isFusion k hC hdim φ
   have h := isSplitSemisimple_out k hC
   have hhom : ∀ A B : C, Module.Finite k (A ⟶ B) := fun A B => AdmitsLocallyFinite.finite_hom A B
@@ -135,9 +138,10 @@ theorem isFusion_of_isFusion (hC : AdmitsFusion k C)
   have : HasFiniteBiproducts C := Abelian.hasFiniteBiproducts
   exact isFusion_of_regular h hhom hreg hunit
 
-end DrinfeldCenter
+end Center
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 variable (k : Type w) [Field k] [IsAlgClosed k] [CharZero k] {C : Type u} [Category.{v} C]
   [Preadditive C] [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C]
@@ -151,7 +155,7 @@ with `φ ≫ ψ ≫ φ = φ`. The averaging argument is applied to the represent
 of simple objects with the two-sided duals given by isomorphisms with their double duals; the
 sum of the products of their left and right dimensions is not zero by
 `CatLib.TensorCategory.sum_endScalar_quantumTrace_mul_ne_zero`. -/
-theorem exists_comp_comp_eq_of_isFusion_of_charZero {A B : DrinfeldCenter C} (φ : A ⟶ B) :
+theorem exists_comp_comp_eq_of_isFusion_of_charZero {A B : Center C} (φ : A ⟶ B) :
     ∃ ψ : B ⟶ A, φ ≫ ψ ≫ φ = φ := by
   classical
   obtain ⟨R⟩ := AdmitsMultitensor.hasDuals (k := k) (C := C)
@@ -186,7 +190,7 @@ theorem exists_comp_comp_eq_of_isFusion_of_charZero {A B : DrinfeldCenter C} (φ
 /-- **The Drinfeld centre of a fusion category in characteristic zero is a fusion category.**
 Let `C` be a fusion category over an algebraically closed field of characteristic zero; no
 pivotal structure is assumed. Then the Drinfeld centre of `C` is a fusion category. -/
-theorem isFusion_of_isFusion_of_charZero : AdmitsFusion k (DrinfeldCenter C) := by
+theorem isFusion_of_isFusion_of_charZero : AdmitsFusion k (Center C) := by
   obtain ⟨R⟩ := AdmitsMultitensor.hasDuals (k := k) (C := C)
   have hC : AdmitsFusion k C := inferInstance
   have hfin : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C
@@ -199,6 +203,6 @@ theorem isFusion_of_isFusion_of_charZero : AdmitsFusion k (DrinfeldCenter C) := 
   exact isFusion_of_regular h hhom (fun φ => exists_comp_comp_eq_of_isFusion_of_charZero k φ)
     hunit
 
-end DrinfeldCenter
+end Center
 
 end CatLib.TensorCategory

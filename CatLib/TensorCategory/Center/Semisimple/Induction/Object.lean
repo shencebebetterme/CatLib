@@ -19,7 +19,8 @@ left and the mate of its dual on the right.
 
 open CategoryTheory MonoidalCategory ExactPairing Limits Module
 
-namespace CatLib.FusionCategory.DrinfeldCenter
+namespace CatLib.FusionCategory.Center
+open CategoryTheory.Center
 
 universe w v u
 
@@ -227,7 +228,7 @@ theorem total_biproduct {J : Type*} [Fintype J] (F : J → C) [HasBiproduct F] :
 /-- The induced object: a left adjoint to forgetting the half-braiding, at `X`. -/
 noncomputable def inductionObj (h1 : 𝟙 (𝟙_ C) ≠ 0)
     (hδ : ∀ i, inverseQuantumTrace (ψ i).inv = δ i • 𝟙 (𝟙_ C)) (hδ0 : ∀ i, δ i ≠ 0) :
-    DrinfeldCenter C :=
+    Center C :=
   ⟨inductionCarrier s X,
     { β := fun U =>
         { hom := ∑ i, ∑ j, biproduct.π _ i ▷ U ≫ inductionBlock h X U i j ≫ U ◁ biproduct.ι _ j
@@ -299,4 +300,4 @@ noncomputable def inductionObj (h1 : 𝟙 (𝟙_ C) ≠ 0)
         rw [whisker_exchange_assoc, reassoc_of% (inductionBlock_naturality h X f i j),
           ← whisker_exchange] }⟩
 
-end CatLib.FusionCategory.DrinfeldCenter
+end CatLib.FusionCategory.Center

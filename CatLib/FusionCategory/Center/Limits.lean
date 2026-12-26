@@ -15,8 +15,9 @@ public import Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits
 
 /-! # Computing limits of central objects
 
-The image of a limiting cone under tensoring on either side is limiting by
-rigidity. Comparing those two cones gives the half-braiding on the limit.
+A limit preserved by tensoring on both sides lifts to the center. The
+two limiting cones determine the half-braiding on the limit. In a rigid
+category the tensor adjunctions supply preservation for every shape.
 -/
 
 @[expose] public section
@@ -27,7 +28,11 @@ open MonoidalCategory Limits
 open scoped MonoidalCategory
 set_option backward.isDefEq.respectTransparency false
 
-variable {J C : Type*} [Category* J] [Category* C] [MonoidalCategory C] [RigidCategory C]
+variable {J C : Type*} [Category* J] [Category* C] [MonoidalCategory C]
+
+section
+variable [∀ U : C, PreservesLimitsOfShape J (tensorLeft U)]
+    [∀ U : C, PreservesLimitsOfShape J (tensorRight U)]
     (D : J ⥤ Center C) (c : Cone (D ⋙ forget C)) (h : IsLimit c)
 
 /-- Tensoring the underlying diagram on the right and left gives naturally isomorphic diagrams. -/
@@ -35,15 +40,13 @@ def diagramHalfBraiding (U : C) :
     (D ⋙ forget C) ⋙ tensorRight U ≅ (D ⋙ forget C) ⋙ tensorLeft U :=
   NatIso.ofComponents (fun j => (D.obj j).2.β U) fun i => (D.map i).comm U
 
-/-- Left tensoring preserves the underlying limit by its adjunction. -/
-def leftLimit (U : C) : IsLimit ((tensorLeft U).mapCone c) := by
-  let := (tensorLeftAdjunction U Uᘁ).isRightAdjoint
-  exact isLimitOfPreserves (tensorLeft U) h
+/-- Left tensoring preserves the underlying limit. -/
+def leftLimit (U : C) : IsLimit ((tensorLeft U).mapCone c) :=
+  isLimitOfPreserves (tensorLeft U) h
 
-/-- Right tensoring preserves the underlying limit by its adjunction. -/
-def rightLimit (U : C) : IsLimit ((tensorRight U).mapCone c) := by
-  let := (tensorRightAdjunction (ᘁU) U).isRightAdjoint
-  exact isLimitOfPreserves (tensorRight U) h
+/-- Right tensoring preserves the underlying limit. -/
+def rightLimit (U : C) : IsLimit ((tensorRight U).mapCone c) :=
+  isLimitOfPreserves (tensorRight U) h
 
 /-- The half-braiding isomorphism on the point of the limiting cone. -/
 def limitBraidingIso (U : C) : c.pt ⊗ U ≅ U ⊗ c.pt :=
@@ -97,12 +100,22 @@ def centralLimitConeIsLimit : IsLimit (centralLimitCone D c h) where
   uniq s m hm := Center.ext _ _ (h.uniq ((forget C).mapCone s) m.f fun j =>
     congrArg Hom.f (hm j))
 
-/-- The forgetful functor from the Drinfeld center creates limits over a rigid base. -/
-instance : CreatesLimit D (forget C) :=
+/-- The forgetful functor from the Drinfeld center creates limits preserved by tensoring. -/
+@[instance_reducible] def TensorLimits.creates : CreatesLimit D (forget C) :=
   createsLimitOfReflectsIso fun c h => {
     liftedCone := centralLimitCone D c h
     validLift := Cone.ext (Iso.refl _) (by intros; simp [centralLimitCone])
     makesLimit := centralLimitConeIsLimit D c h }
+
+end
+
+variable [RigidCategory C]
+
+/-- In a rigid category both tensor functors are right adjoints. -/
+instance (D : J ⥤ Center C) : CreatesLimit D (forget C) := by
+  letI (U : C) := (tensorLeftAdjunction U Uᘁ).isRightAdjoint
+  letI (U : C) := (tensorRightAdjunction (ᘁU) U).isRightAdjoint
+  exact TensorLimits.creates D
 
 instance [HasLimitsOfShape J C] : HasLimitsOfShape J (Center C) where
   has_limit D := hasLimit_of_created D (forget C)

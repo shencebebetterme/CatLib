@@ -73,14 +73,14 @@ structure IsWittEquivalenceOver (k : Type w) [Field k] {E : Type u} [Category.{v
     [MonoidalCategory A] [BraidedCategory A] {B : Type u₂} [Category.{v₂} B] [Preadditive B]
     [Linear k B] [MonoidalCategory B] [BraidedCategory B] {C : Type u₃} [Category.{v₃} C]
     [Preadditive C] [Linear k C] [MonoidalCategory C] (eA : E ⥤ A) [eA.Monoidal] (eB : E ⥤ B)
-    [eB.Monoidal] (L : A ⥤ DrinfeldCenter C) [L.Braided] (R : B ⥤ DrinfeldCenter C) [R.Monoidal]
+    [eB.Monoidal] (L : A ⥤ Center C) [L.Braided] (R : B ⥤ Center C) [R.Monoidal]
     (α : eB ⋙ R ≅ eA ⋙ L) : Prop where
   /-- The category `C` is multifusion. -/
   isMultifusion : AdmitsMultifusion k C
   /-- The functor from `A` is linear. -/
-  linear_left : (L ⋙ DrinfeldCenter.forget C).Additive ∧ (L ⋙ DrinfeldCenter.forget C).Linear k
+  linear_left : (L ⋙ Center.forget C).Additive ∧ (L ⋙ Center.forget C).Linear k
   /-- The functor from `B` is linear. -/
-  linear_right : (R ⋙ DrinfeldCenter.forget C).Additive ∧ (R ⋙ DrinfeldCenter.forget C).Linear k
+  linear_right : (R ⋙ Center.forget C).Additive ∧ (R ⋙ Center.forget C).Linear k
   /-- The functor from `B` is braided for the reversed braiding of `B`. -/
   braided_right (b b' : B) :
     μ R b b' ≫ R.map (β_ b' b).inv = (β_ (R.obj b) (R.obj b')).hom ≫ μ R b' b

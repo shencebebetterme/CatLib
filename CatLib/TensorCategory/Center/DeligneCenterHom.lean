@@ -48,13 +48,13 @@ def stripUnit : (X.1 ⊗ 𝟙_ C ⟶ 𝟙_ C ⊗ Y.1) →ₗ[k] (X.1 ⟶ Y.1) :=
 theorem stripUnit_after : (stripUnit k X Y).comp (crossAfter k X Y (𝟙_ C)) = LinearMap.id := by
   ext f
   change ((ρ_ X.1).inv ≫ f ▷ (𝟙_ C) ≫ (Y.2.β (𝟙_ C)).hom) ≫ (λ_ Y.1).hom = f
-  rw [halfBraiding_unit]
+  rw [HalfBraiding.β_unit_hom]
   simp
 
 theorem stripUnit_before : (stripUnit k X Y).comp (crossBefore k X Y (𝟙_ C)) = LinearMap.id := by
   ext f
   change ((ρ_ X.1).inv ≫ (X.2.β (𝟙_ C)).hom ≫ (𝟙_ C) ◁ f) ≫ (λ_ Y.1).hom = f
-  rw [halfBraiding_unit]
+  rw [HalfBraiding.β_unit_hom]
   simp
 
 end Cross

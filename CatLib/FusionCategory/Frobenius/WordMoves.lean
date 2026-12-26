@@ -54,7 +54,7 @@ def bent (f : A ⟶ B) : 𝟙_ C ⟶ B ⊗ (Aᘁ : C) := η_ A (Aᘁ) ≫ f ▷ 
 omit [RightRigidCategory C] in
 theorem cross_unit_column (c : HalfBraiding A) (y : 𝟙_ C ⟶ B) :
     (ρ_ A).inv ≫ A ◁ y ≫ (c.β B).hom = (λ_ A).inv ≫ y ▷ A := by
-  have hu : (c.β (𝟙_ C)).hom = (ρ_ A).hom ≫ (λ_ A).inv := halfBraiding_unit ⟨A,c⟩
+  have hu : (c.β (𝟙_ C)).hom = (ρ_ A).hom ≫ (λ_ A).inv := c.β_unit_hom
   rw [c.naturality, hu, Category.assoc, Iso.inv_hom_id_assoc]
 
 /-- Only the dual of the first source crosses the second bent column. -/

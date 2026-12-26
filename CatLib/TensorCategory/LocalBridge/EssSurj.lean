@@ -12,6 +12,8 @@ public import CatLib.TensorCategory.FreeModule.Central
 public import CatLib.TensorCategory.LocalBridge.Functor
 
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] CatLib.FusionCenter.centerRigid
 /-!
 # Objects of the centralizer of the central functor are local modules
 
@@ -214,26 +216,26 @@ variable [IsCommMonObj A]
 an object of the Drinfeld centre of the retracts of free `A`-modules that centralizes the image
 of the central functor, with underlying retract `(X, p)`.  Then the idempotent `X ⊗ A ⟶ X ⊗ A`
 of `C` given by `p` absorbs the double braiding of `X` with `A`. -/
-theorem doubleBraiding_comp_undMap_of_centralizer {Z : DrinfeldCenter (ProjMod A)}
+theorem doubleBraiding_comp_undMap_of_centralizer {Z : Center (ProjMod A)}
     (hZ : centralizer (central A).essImage Z) :
-    (β_ ((DrinfeldCenter.forget (ProjMod A)).obj Z).X.obj A).hom ≫
-        (β_ A ((DrinfeldCenter.forget (ProjMod A)).obj Z).X.obj).hom ≫
-        FreeMod.undMap ((DrinfeldCenter.forget (ProjMod A)).obj Z).p =
-      FreeMod.undMap ((DrinfeldCenter.forget (ProjMod A)).obj Z).p := by
-  have hσ := (DrinfeldCenter.centralizer_essImage_iff (central A) Z).1 hZ
-  have hn := DrinfeldCenter.halfBraiding_naturality Z
+    (β_ Z.1.X.obj A).hom ≫
+        (β_ A Z.1.X.obj).hom ≫
+        FreeMod.undMap Z.1.p =
+      FreeMod.undMap Z.1.p := by
+  have hσ := (Center.centralizer_essImage_iff (central A) Z).1 hZ
+  have hn := Z.2.naturality
     ((toKaroubi (FreeMod A)).map (FreeMod.mulHom A))
   have h1 := hσ A
   have h2 := hσ (𝟙_ C)
-  have hn' : (DrinfeldCenter.forget (ProjMod A)).obj Z ◁
+  have hn' : Z.1 ◁
         (toKaroubi (FreeMod A)).map (FreeMod.mulHom A) ≫
-      (((central A).obj (𝟙_ C)).halfBraiding ((DrinfeldCenter.forget (ProjMod A)).obj Z)).inv =
-      (((central A).obj A).halfBraiding ((DrinfeldCenter.forget (ProjMod A)).obj Z)).inv ≫
+      (((central A).obj (𝟙_ C)).2.β Z.1).inv =
+      (((central A).obj A).2.β Z.1).inv ≫
         (toKaroubi (FreeMod A)).map (FreeMod.mulHom A) ▷
-          (DrinfeldCenter.forget (ProjMod A)).obj Z := by
-    rw [← h1, ← h2]
+          Z.1 := by
+    erw [← h1, ← h2]
     exact hn
-  exact FreeMod.doubleBraiding_comp_undMap _ ((DrinfeldCenter.forget (ProjMod A)).obj Z).idem
+  exact FreeMod.doubleBraiding_comp_undMap _ Z.1.idem
     (congrArg Karoubi.Hom.f hn')
 
 end ProjMod
@@ -357,21 +359,21 @@ underlying retract of a free module of every object of the Drinfeld centre of
 `CatLib.TensorCategory.ProjMod A` that centralizes the image of the central functor is isomorphic to the
 retract given by a local `A`-module. -/
 theorem exists_toProjMod_iso_of_centralizer [IsIdempotentComplete C] (hA : IsSeparableAlgebra A)
-    {Z : DrinfeldCenter (ProjMod A)} (hZ : centralizer (ProjMod.central A).essImage Z) :
+    {Z : Center (ProjMod A)} (hZ : centralizer (ProjMod.central A).essImage Z) :
     ∃ N : LocalMod A,
-      Nonempty ((toProjMod hA).obj N ≅ (DrinfeldCenter.forget (ProjMod A)).obj Z) := by
+      Nonempty ((toProjMod hA).obj N ≅ Z.1) := by
   have hloc := ProjMod.doubleBraiding_comp_undMap_of_centralizer hZ
-  have hidem : FreeMod.undMap ((DrinfeldCenter.forget (ProjMod A)).obj Z).p ≫
-      FreeMod.undMap ((DrinfeldCenter.forget (ProjMod A)).obj Z).p =
-      FreeMod.undMap ((DrinfeldCenter.forget (ProjMod A)).obj Z).p := by
-    rw [← FreeMod.undMap_comp, ((DrinfeldCenter.forget (ProjMod A)).obj Z).idem]
+  have hidem : FreeMod.undMap Z.1.p ≫
+      FreeMod.undMap Z.1.p =
+      FreeMod.undMap Z.1.p := by
+    rw [← FreeMod.undMap_comp, Z.1.idem]
   obtain ⟨M₀, ι, π, hιπ, hπι⟩ := IsIdempotentComplete.idempotents_split _ _ hidem
-  have hmod : FreeMod.act A ((DrinfeldCenter.forget (ProjMod A)).obj Z).X.obj ≫ π ≫ ι =
-      (π ≫ ι) ▷ A ≫ FreeMod.act A ((DrinfeldCenter.forget (ProjMod A)).obj Z).X.obj := by
+  have hmod : FreeMod.act A Z.1.X.obj ≫ π ≫ ι =
+      (π ≫ ι) ▷ A ≫ FreeMod.act A Z.1.X.obj := by
     rw [hπι]
     exact FreeMod.act_comp_undMap _
-  have hloc' : (β_ ((DrinfeldCenter.forget (ProjMod A)).obj Z).X.obj A).hom ≫
-      (β_ A ((DrinfeldCenter.forget (ProjMod A)).obj Z).X.obj).hom ≫ π ≫ ι = π ≫ ι := by
+  have hloc' : (β_ Z.1.X.obj A).hom ≫
+      (β_ A Z.1.X.obj).hom ≫ π ≫ ι = π ≫ ι := by
     rw [hπι]
     exact hloc
   exact ⟨ofFreeSplit _ ι π hιπ hmod hloc',

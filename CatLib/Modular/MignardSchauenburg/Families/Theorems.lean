@@ -12,6 +12,7 @@ public import CatLib.TensorCategory.ModularTensorCategory
 public import Mathlib.Basic.Complex.Basic
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 /-! # Modular categories are not determined by their modular data: proofs -/
 
 
@@ -28,8 +29,8 @@ theorem exists_inflated_family (n : ℕ) :
       (∀ i j : Fin n, HaveSameModularData ℂ (centerTwist ℂ (inflCocycle π ((i.val + 1) ^ 2)))
         (centerTwist ℂ (inflCocycle π ((j.val + 1) ^ 2)))) ∧
       ∀ i j : Fin n, i ≠ j → ¬ IsBraidedEquivalent ℂ
-        (DrinfeldCenter (VecG ℂ (inflCocycle π ((i.val + 1) ^ 2))))
-        (DrinfeldCenter (VecG ℂ (inflCocycle π ((j.val + 1) ^ 2)))) := by
+        (Center (VecG ℂ (inflCocycle π ((i.val + 1) ^ 2))))
+        (Center (VecG ℂ (inflCocycle π ((j.val + 1) ^ 2)))) := by
   obtain ⟨p, q, G, _, _, hp, hq, hnp, ⟨F⟩⟩ := exists_frame (2 * n + 2)
   have : Fact p.Prime := ⟨hp⟩
   have : Fact q.Prime := ⟨hq⟩

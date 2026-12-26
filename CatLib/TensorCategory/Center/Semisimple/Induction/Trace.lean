@@ -7,6 +7,7 @@ public import CatLib.TensorCategory.Center.Semisimple.Induction.Retract
 public import CatLib.TensorCategory.SphericalFusion
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-!
@@ -18,7 +19,8 @@ family times the trace of the compression of the endomorphism to the object indu
 
 open CategoryTheory MonoidalCategory Limits Module
 
-namespace CatLib.FusionCategory.DrinfeldCenter
+namespace CatLib.FusionCategory.Center
+open CategoryTheory.Center
 
 universe w v u
 
@@ -27,7 +29,7 @@ variable {k : Type*} [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Li
   [PivotalStructure C] [HasScalarEnd k (𝟙_ C)]
 
 /-- The trace of a conjugation at `W` is the dimension of `W` times the trace. -/
-theorem endScalar_catTrace_conjBraiding {Y : DrinfeldCenter C} (g : Y.1 ⟶ Y.1) (W : C) :
+theorem endScalar_catTrace_conjBraiding {Y : Center C} (g : Y.1 ⟶ Y.1) (W : C) :
     endScalar k (ChosenPivotal.leftTrace (conjBraiding g W)) = qdim k W * endScalar k (ChosenPivotal.leftTrace g) := by
   have hc : W ◁ ChosenPivotal.leftTrace g = (ρ_ W).hom ≫ (λ_ W).inv ≫ ChosenPivotal.leftTrace g ▷ W ≫
       (λ_ W).hom ≫ (ρ_ W).inv := by
@@ -40,7 +42,7 @@ theorem endScalar_catTrace_conjBraiding {Y : DrinfeldCenter C} (g : Y.1 ⟶ Y.1)
 variable {ι : Type w} [Fintype ι] {s : ι → C}
 
 /-- The trace of an average. -/
-theorem endScalar_catTrace_average (δ : ι → k) {Y : DrinfeldCenter C} (g : Y.1 ⟶ Y.1) :
+theorem endScalar_catTrace_average (δ : ι → k) {Y : Center C} (g : Y.1 ⟶ Y.1) :
     endScalar k (ChosenPivotal.leftTrace (average s (fun j => ChosenPivotal.pivotalIso (s j)) δ g)) =
       (∑ j, δ j * qdim k (s j)) * endScalar k (ChosenPivotal.leftTrace g) := by
   simp only [average, loopVia_pivotalIso]
@@ -50,7 +52,7 @@ theorem endScalar_catTrace_average (δ : ι → k) {Y : DrinfeldCenter C} (g : Y
     mul_assoc]
 
 variable {h : IsSplittingFamily k s} {u : ι} {e : s u ≅ 𝟙_ C} {δ : ι → k} {X : C}
-  {Y : DrinfeldCenter C} {i : X ⟶ Y.1} {p : Y.1 ⟶ X}
+  {Y : Center C} {i : X ⟶ Y.1} {p : Y.1 ⟶ X}
 
 /-- The trace of an endomorphism of an induced object. -/
 theorem IsInduced.endScalar_catTrace
@@ -60,4 +62,4 @@ theorem IsInduced.endScalar_catTrace
   conv_lhs => rw [← H.average_incl_comp f]
   rw [endScalar_catTrace_average, ChosenPivotal.leftTrace_comp_comm, Category.assoc]
 
-end CatLib.FusionCategory.DrinfeldCenter
+end CatLib.FusionCategory.Center

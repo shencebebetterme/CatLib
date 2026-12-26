@@ -15,6 +15,7 @@ public import CatLib.TensorCategory.PivotalTwistModular
 public import CatLib.TensorCategory.Center.Fusion.Properties
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-!
@@ -49,15 +50,15 @@ Route: Corollary 7.8, which Müger's proof applies to the centre and the image o
 form `CatLib.TensorCategory.isDeligneProduct_tensor_centralizer`: a pre-modular category with a modular
 subcategory is the Deligne product of the subcategory and its centralizer. That the image of `C` is
 braided equivalent to `C`, hence modular, is
-`CatLib.TensorCategory.DrinfeldCenter.μ_comp_map_braiding_ofBraided` and
-`CatLib.TensorCategory.DrinfeldCenter.map_pivotalTwist_ofBraided` with
+`CategoryTheory.Center.μ_comp_map_braiding_ofBraided` and
+`CatLib.TensorCategory.Center.map_pivotalTwist_ofBraided` with
 `CatLib.TensorCategory.isModular_iff_of_preservesTwist`; Proposition 7.3, by which the centralizer of the image
 of `C` is the image of the second embedding, is
-`CatLib.TensorCategory.DrinfeldCenter.centralizer_essImage_ofBraided`; the main theorem on the centre is used in
-the form `CatLib.TensorCategory.DrinfeldCenter.isFusion_of_isFusion`, with `CatLib.TensorCategory.isTwist_pivotalTwist` and
+`CatLib.TensorCategory.Center.centralizer_essImage_ofBraided`; the main theorem on the centre is used in
+the form `CatLib.TensorCategory.Center.isFusion_of_isFusion`, with `CatLib.TensorCategory.isTwist_pivotalTwist` and
 `CatLib.TensorCategory.isRibbon_pivotalTwist_of_isTwist` for its ribbon structure; the whole is assembled in
-`CatLib.TensorCategory.DrinfeldCenter.isDeligneProduct_ofBraided_ofReverseBraided`, and the functor is braided
-by `CatLib.TensorCategory.DrinfeldCenter.isProdBraided_ofBraided_ofReverseBraided`. Remark 7.12 quotes two known
+`CatLib.TensorCategory.Center.isDeligneProduct_ofBraided_ofReverseBraided`, and the functor is braided
+by `CatLib.TensorCategory.Center.isProdBraided_ofBraided_ofReverseBraided`. Remark 7.12 quotes two known
 facts, which are used as follows: the duality functor is a monoidal equivalence from the opposite
 category to the category with the reversed tensor product by
 `CategoryTheory.rightDualOpFunctorMonoidal` and `CategoryTheory.rightDualOpFunctor_isEquivalence`,
@@ -71,30 +72,30 @@ that the two images exhaust the centre; `CatLib.TensorCategory.isDeligneProduct_
 for a pre-modular ambient category and gives every object of the centre as a direct sum of products,
 the invertibility of the S-matrix of `C` entering through its block on the image of `C`. The
 additive and the linear structure of the centre, which the source takes for granted, are fixed by
-`CatLib.TensorCategory.DrinfeldCenter.IsInherited`: the structure under which the lemmas above are proved is
-inherited, by `CatLib.TensorCategory.DrinfeldCenter.isInherited`, and every inherited pair of structures is that
-one, by `CatLib.TensorCategory.DrinfeldCenter.IsInherited.preadditive_eq` and
-`CatLib.TensorCategory.DrinfeldCenter.IsInherited.linear_eq`. -/
+`Center.IsInherited`: the structure under which the lemmas above are proved is
+inherited, by `Center.isInherited`, and every inherited pair of structures is that
+one, by `Center.IsInherited.preadditive_eq` and
+`Center.IsInherited.linear_eq`. -/
 theorem isDeligneProduct_drinfeldCenter_of_isModular_proved
     {k : Type w} [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [Preadditive C]
     [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
     [BraidedCategory C] [RightRigidCategory C] [PivotalStructure C] [TraceSpherical C]
     (hC : IsModular k (pivotalTwist C pivotalIso pivotalIso_naturality)) :
-    (∃ (_ : Preadditive (DrinfeldCenter C)) (_ : Linear k (DrinfeldCenter C)),
-        DrinfeldCenter.IsInherited k C) ∧
-      ∀ [Preadditive (DrinfeldCenter C)] [Linear k (DrinfeldCenter C)],
-        DrinfeldCenter.IsInherited k C →
+    (∃ (_ : Preadditive (Center C)) (_ : Linear k (Center C)),
+        Center.IsInherited k C) ∧
+      ∀ [Preadditive (Center C)] [Linear k (Center C)],
+        Center.IsInherited k C →
           IsDeligneProduct k
-              (((DrinfeldCenter.ofBraided C).prod (DrinfeldCenter.ofReverseBraided C)) ⋙
-                tensor (DrinfeldCenter C)) ∧
-            @IsProdBraided C _ _ _ C _ _ (reverseBraidedCategory C) (DrinfeldCenter C) _ _ _
-              (((DrinfeldCenter.ofBraided C).prod (DrinfeldCenter.ofReverseBraided C)) ⋙
-                tensor (DrinfeldCenter C)) _ ∧
+              (((Center.ofBraided C).prod (CatLib.FusionCenter.reverseBraided (A := C))) ⋙
+                tensor (Center C)) ∧
+            @IsProdBraided C _ _ _ C _ _ (reverseBraidedCategory C) (Center C) _ _ _
+              (((Center.ofBraided C).prod (CatLib.FusionCenter.reverseBraided (A := C))) ⋙
+                tensor (Center C)) _ ∧
             ∃ (_ : (unmopFunctor C).Monoidal) (G : Cᵒᵖ ⥤ Cᴹᵒᵖ) (_ : G.Monoidal),
               G.IsEquivalence ∧ (∀ X : C, G.obj (op X) = mop (Xᘁ : C)) ∧
-                ∃ _ : (((DrinfeldCenter.ofBraided C).prod
-                    (G ⋙ unmopFunctor C ⋙ DrinfeldCenter.ofReverseBraided C)) ⋙
-                      tensor (DrinfeldCenter C)).Monoidal,
+                ∃ _ : (((Center.ofBraided C).prod
+                    (G ⋙ unmopFunctor C ⋙ CatLib.FusionCenter.reverseBraided (A := C))) ⋙
+                      tensor (Center C)).Monoidal,
                   letI : Linear k Cᵒᵖ :=
                     { homModule := fun X Y => AddEquiv.module k { opEquiv X Y with map_add' := fun _ _ => rfl }
                       smul_comp := fun _ _ _ _ _ _ =>
@@ -102,34 +103,34 @@ theorem isDeligneProduct_drinfeldCenter_of_isModular_proved
                       comp_smul := fun _ _ _ _ _ _ =>
                         Quiver.Hom.unop_inj (Linear.smul_comp ..) }
                   IsDeligneProduct k
-                    (((DrinfeldCenter.ofBraided C).prod
-                        (G ⋙ unmopFunctor C ⋙ DrinfeldCenter.ofReverseBraided C)) ⋙
-                      tensor (DrinfeldCenter C)) := by
-  refine ⟨⟨DrinfeldCenter.instPreadditive, DrinfeldCenter.instLinear k,
-    DrinfeldCenter.isInherited k C⟩, fun {P} {L} hPL => ?_⟩
-  obtain rfl : P = DrinfeldCenter.instPreadditive := hPL.preadditive_eq
-  obtain rfl : L = DrinfeldCenter.instLinear k := hPL.linear_eq
+                    (((Center.ofBraided C).prod
+                        (G ⋙ unmopFunctor C ⋙ CatLib.FusionCenter.reverseBraided (A := C))) ⋙
+                      tensor (Center C)) := by
+  refine ⟨⟨Center.instPreadditive_catLib, Center.instLinear_catLib k,
+    Center.isInherited k C⟩, fun {P} {L} hPL => ?_⟩
+  obtain rfl : P = Center.instPreadditive_catLib := hPL.preadditive_eq
+  obtain rfl : L = Center.instLinear_catLib k := hPL.linear_eq
   suffices h : IsDeligneProduct k
-      (((DrinfeldCenter.ofBraided C).prod (DrinfeldCenter.ofReverseBraided C)) ⋙
-        tensor (DrinfeldCenter C)) by
+      (((Center.ofBraided C).prod (CatLib.FusionCenter.reverseBraided (A := C))) ⋙
+        tensor (Center C)) by
     let _ : Linear k Cᵒᵖ := Linear.opLinear k C
     have := rightDualOpFunctor_comp_unmopFunctor_linear (C := C) k
-    exact ⟨h, DrinfeldCenter.isProdBraided_ofBraided_ofReverseBraided, inferInstance,
+    exact ⟨h, Center.isProdBraided_ofBraided_ofReverseBraided, inferInstance,
       rightDualOpFunctor C, inferInstance, inferInstance, fun _ => rfl, inferInstance,
       h.prod_comp k (𝟭 C) (rightDualOpFunctor C ⋙ unmopFunctor C)⟩
   let _ : RigidCategory C := BraidedCategory.rigidCategoryOfRightRigidCategory
   have hF : AdmitsFusion k C := hC.1.1
   have hdim : ChosenPivotal.categoryDim k (fun a : SimpleClass C => a.rep) ≠ 0 :=
     ((isModular_pivotalTwist_iff_categoryDim k).mp hC).1
-  have hFZ : AdmitsFusion k (DrinfeldCenter C) := DrinfeldCenter.isFusion_of_isFusion k hF hdim
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := DrinfeldCenter C)
-  have hZ : IsPremodular k (pivotalTwist (DrinfeldCenter C) pivotalIso pivotalIso_naturality) :=
+  have hFZ : AdmitsFusion k (Center C) := Center.isFusion_of_isFusion k hF hdim
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := Center C)
+  have hZ : IsPremodular k (pivotalTwist (Center C) pivotalIso pivotalIso_naturality) :=
     ⟨hFZ, isRibbon_pivotalTwist_of_isTwist k (isTwist_pivotalTwist _) fun X hX =>
       AdmitsLocallyFinite.exists_eq_smul_id_of_simple k X hX⟩
-  exact DrinfeldCenter.isDeligneProduct_ofBraided_ofReverseBraided k (pivotalTwist C
+  exact Center.isDeligneProduct_ofBraided_ofReverseBraided k (pivotalTwist C
     pivotalIso pivotalIso_naturality) hC
-    (pivotalTwist (DrinfeldCenter C) pivotalIso pivotalIso_naturality) hZ
+    (pivotalTwist (Center C) pivotalIso pivotalIso_naturality) hZ
     (fun W _ => AdmitsLocallyFinite.bijective_algebraMap_end k W)
-    DrinfeldCenter.map_pivotalTwist_ofBraided
+    Center.map_pivotalTwist_ofBraided
 
 end CatLib.TensorCategory

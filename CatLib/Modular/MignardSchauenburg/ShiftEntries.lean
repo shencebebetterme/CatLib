@@ -8,6 +8,7 @@ public import CatLib.Modular.MignardSchauenburg.Transport
 public import CatLib.Models.GradedVec.Scalar.Pivotal
 
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 /-!
 # Matrix entries of braidings and shifts in the centre of `Vec_G^ω`
 
@@ -24,30 +25,30 @@ namespace CatLib.TensorCategory
 
 namespace VecG
 
-open DrinfeldCenter
+open Center
 
 variable {k : Type u} [CommRing k] {G : Type v} [Group G] {ω : mulCocycles₃ G kˣ}
 
 /-- The matrix of the underlying morphism of a morphism of the centre. -/
-noncomputable abbrev centerMat {X Y : DrinfeldCenter (VecG k ω)} (f : X ⟶ Y) :
+noncomputable abbrev centerMat {X Y : Center (VecG k ω)} (f : X ⟶ Y) :
     Matrix (centerι X) (centerι Y) k :=
-  mat ((forget (VecG k ω)).map f)
+  mat f.f
 
 /-- The entries of the braiding of two central objects. -/
-theorem centerMat_braiding (X Y : DrinfeldCenter (VecG k ω)) (i : centerι X) (y : centerι Y)
+theorem centerMat_braiding (X Y : Center (VecG k ω)) (i : centerι X) (y : centerι Y)
     (y' : centerι Y) (j : centerι X) :
     centerMat (β_ X Y).hom (i, y) (y', j) =
       if y = y' then centerLineMat X (centerDeg Y y) i j else 0 :=
   mat_halfBraiding X _ i y y' j
 
 /-- The entries of the double braiding of two central objects. -/
-theorem centerMat_doubleBraiding (X Y : DrinfeldCenter (VecG k ω)) (i i' : centerι X)
+theorem centerMat_doubleBraiding (X Y : Center (VecG k ω)) (i i' : centerι X)
     (y y' : centerι Y) :
     centerMat ((β_ X Y).hom ≫ (β_ Y X).hom) (i, y) (i', y') =
       centerLineMat X (centerDeg Y y) i i' * centerLineMat Y (centerDeg X i') y y' := by
   classical
   unfold centerMat
-  rw [Functor.map_comp]
+  rw [Center.comp_f]
   refine (mat_comp_tensor_apply _ _ _ _ _ _).trans ?_
   refine (Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun a _ =>
     congrArg₂ (· * ·) (centerMat_braiding X Y i y b a) (centerMat_braiding Y X b a i' y')).trans ?_
@@ -79,7 +80,7 @@ open scoped Classical in
 /-- The shift of a diagonal morphism `η ⊗ X ⟶ X` out of a one-dimensional `η` that acts trivially
 at the degrees of `X`: up to the scalar on the second factor it is diagonal, with the scalar on
 the first factor. -/
-theorem centerMat_isShift {η X : DrinfeldCenter (VecG k ω)} {φ : η ⊗ X ⟶ X}
+theorem centerMat_isShift {η X : Center (VecG k ω)} {φ : η ⊗ X ⟶ X}
     {R : End (X ⊗ X)} (h : IsShift φ R.asHom) (e₀ : centerι η) (he : ∀ e : centerι η, e = e₀)
     (c : centerι X → k) (hφ : ∀ i i', centerMat φ (e₀, i) i' = if i = i' then c i else 0)
     (hη : ∀ i, centerLineMat η (centerDeg X i) e₀ e₀ = 1)
@@ -87,8 +88,8 @@ theorem centerMat_isShift {η X : DrinfeldCenter (VecG k ω)} {φ : η ⊗ X ⟶
     (i y i' y' : centerι X) :
     c y * centerMat R.asHom (i, y) (i', y') = if i = i' ∧ y = y' then c i else 0 := by
   have e := congrArg (fun f : (η ⊗ X) ⊗ X ⟶ X ⊗ X =>
-    mat ((forget (VecG k ω)).map f) ((e₀, i), y) (i', y')) h
-  simp only [Functor.map_comp] at e
+    mat f.f ((e₀, i), y) (i', y')) h
+  simp only [Center.comp_f] at e
   have hL : mat ((forget (VecG k ω)).map (φ ▷ X)) ((e₀, i), y) (i', y') =
       if i = i' ∧ y = y' then c i else 0 :=
     ((mat_whiskerRight_apply ((forget (VecG k ω)).map φ) _ _ _ _ _).trans
@@ -117,7 +118,7 @@ open scoped Classical in
 /-- A polynomial in an endomorphism with a diagonal matrix has the diagonal matrix of the values
 of the polynomial. -/
 theorem centerMat_aeval {k : Type u} [Field k] {ω : mulCocycles₃ G kˣ}
-    {X : DrinfeldCenter (VecG k ω)} (R : End X) (r : centerι X → k)
+    {X : Center (VecG k ω)} (R : End X) (r : centerι X → k)
     (hR : ∀ p q, centerMat R.asHom p q = if p = q then r p else 0) (P : Polynomial k)
     (p q : centerι X) :
     centerMat (Polynomial.aeval R P).asHom p q = if p = q then P.eval (r p) else 0 := by
@@ -125,7 +126,7 @@ theorem centerMat_aeval {k : Type u} [Field k] {ω : mulCocycles₃ G kˣ}
   induction P using Polynomial.induction_on' with
   | add a b ha hb =>
     rw [map_add]
-    refine (congrFun (congrFun ((congrArg mat (forget_map_add _ _)).trans (mat_add _ _)) p) q).trans
+    refine (congrFun (congrFun ((congrArg mat (Center.add_f _ _)).trans (mat_add _ _)) p) q).trans
       ?_
     rw [Matrix.add_apply]
     refine (congrArg₂ (· + ·) ha hb).trans ?_
@@ -141,19 +142,19 @@ theorem centerMat_aeval {k : Type u} [Field k] {ω : mulCocycles₃ G kˣ}
       | succ m hm =>
         intro p q
         rw [pow_succ]
-        change mat ((forget (VecG k ω)).map (R.asHom ≫ (R ^ m).asHom)) p q = _
-        rw [Functor.map_comp, mat_comp_apply]
+        change mat (R.asHom ≫ (R ^ m).asHom).f p q = _
+        rw [Center.comp_f, mat_comp_apply]
         refine (Finset.sum_congr rfl fun z _ => congrArg₂ (· * ·) (hR p z) (hm z q)).trans ?_
         by_cases h : p = q <;> simp [h, pow_succ']
     rw [Polynomial.aeval_monomial, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
-    refine (congrFun (congrFun ((congrArg mat (forget_map_smul k a _)).trans (mat_smul _ _)) p)
+    refine (congrFun (congrFun ((congrArg mat (Center.smul_f a _)).trans (mat_smul _ _)) p)
       q).trans ?_
     rw [Matrix.smul_apply]
     refine (congrArg (a • ·) (hn p q)).trans ?_
     by_cases h : p = q <;> simp [h]
 
 /-- The matrix at a line of a tensor product of any two central objects. -/
-theorem centerLineMat_tensor_apply (X Y : DrinfeldCenter (VecG k ω)) (g : G) (a : centerι X)
+theorem centerLineMat_tensor_apply (X Y : Center (VecG k ω)) (g : G) (a : centerι X)
     (b : centerι Y) (c : centerι X) (d : centerι Y) :
     centerLineMat (X ⊗ Y) g (a, b) (c, d) =
       ((ω.1 (centerDeg X a) (centerDeg Y b) g * (ω.1 (centerDeg X a) g (centerDeg Y d))⁻¹ *
@@ -169,21 +170,21 @@ theorem centerLineMat_tensor_apply (X Y : DrinfeldCenter (VecG k ω)) (g : G) (a
       ?_))).trans ?_
   · refine mul_eq_zero_of_left ?_ _
     exact (mat_whiskerLeft_apply ((forget (VecG k ω)).obj X)
-      (halfBraiding Y (single k ω g)).hom a a' (b, PUnit.unit) q).trans
+      (Y.2.β (single k ω g)).hom a a' (b, PUnit.unit) q).trans
         (mul_eq_zero_of_left (ite_eq_right (Ne.symm ha)) _)
   · obtain ⟨⟨⟩, z⟩ := q
     refine mul_eq_zero_of_right _ ((mat_associator_inv_comp _ _ _ _ _ _).trans
       (mul_eq_zero_of_right _ ((mat_comp_associator_hom _ _ _ _ _ _).trans
-        (mul_eq_zero_of_left ((mat_whiskerRight_apply (halfBraiding X (single k ω g)).hom _
+        (mul_eq_zero_of_left ((mat_whiskerRight_apply (X.2.β (single k ω g)).hom _
           (a, PUnit.unit) (PUnit.unit, c) z d).trans (mul_eq_zero_of_right _ (ite_eq_right ?_))) _))))
     exact fun hz => hq (by rw [hz])
   refine (congrArg₂ (fun x y => (ω.1 (centerDeg X a) (centerDeg Y b) g : k) * (x * y))
     ((mat_whiskerLeft_apply ((forget (VecG k ω)).obj X)
-      (halfBraiding Y (single k ω g)).hom a a (b, PUnit.unit) (PUnit.unit, d)).trans
+      (Y.2.β (single k ω g)).hom a a (b, PUnit.unit) (PUnit.unit, d)).trans
         ((congrArg (· * _) (ite_eq_left rfl)).trans (one_mul _)))
     ((mat_associator_inv_comp _ _ _ _ _ _).trans (congrArg (_ * ·)
       ((mat_comp_associator_hom _ _ _ _ _ _).trans (congrArg (· * _)
-        ((mat_whiskerRight_apply (halfBraiding X (single k ω g)).hom _ (a, PUnit.unit)
+        ((mat_whiskerRight_apply (X.2.β (single k ω g)).hom _ (a, PUnit.unit)
           (PUnit.unit, c) d d).trans ((congrArg (_ * ·) (ite_eq_left rfl)).trans (mul_one _)))))))).trans
     ?_
   change (ω.1 (centerDeg X a) (centerDeg Y b) g : k) * (centerLineMat Y g b d *

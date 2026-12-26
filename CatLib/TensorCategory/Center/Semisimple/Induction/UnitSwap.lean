@@ -11,7 +11,8 @@ open CatLib
 
 open CategoryTheory MonoidalCategory ExactPairing Limits Module
 
-namespace CatLib.FusionCategory.DrinfeldCenter
+namespace CatLib.FusionCategory.Center
+open CategoryTheory.Center
 
 universe w v u
 
@@ -230,4 +231,4 @@ theorem unitIncl_braiding_unitProj (ψ : ∀ i, s i ≅ (((s i)ᘁ)ᘁ : C))
     simp [biproduct.ι_π_ne _ hi.symm]
   · simp
 
-end CatLib.FusionCategory.DrinfeldCenter
+end CatLib.FusionCategory.Center

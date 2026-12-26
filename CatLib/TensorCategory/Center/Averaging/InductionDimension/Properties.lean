@@ -25,7 +25,6 @@ universe v u w
 
 namespace CenterInduction
 
-attribute [local instance] CatLib.TensorCategory.centerPreadditive CatLib.TensorCategory.centerLinear
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 variable [Preadditive C] [MonoidalPreadditive C]
@@ -42,7 +41,7 @@ def decompositionForget {A : Type*} {Y : A → Center C} {Z : Center C} (E : Dec
   π s := (E.π s).f
   ι_π s := congrArg Center.Hom.f (E.ι_π s)
   ι_π_ne s s' hs :=
-    (congrArg Center.Hom.f (E.ι_π_ne s s' hs)).trans (CatLib.TensorCategory.center_zero_f _ _)
+    (congrArg Center.Hom.f (E.ι_π_ne s s' hs)).trans (Center.zero_f (X := _) (Y := _))
   total :=
     (CatLib.TensorCategory.center_sum_f Finset.univ fun s => E.π s ≫ E.ι s).symm.trans
       (congrArg Center.Hom.f E.total)

@@ -12,6 +12,7 @@ public import CatLib.TensorCategory.Equivalence.Tensor
 public import CatLib.TensorCategory.Separable
 
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-!
 # The monoidal opposite of a separable tensor category
@@ -22,7 +23,7 @@ the tensor product in the other order. An object of the Drinfeld centre of `Cᴹ
 So the two centres are equivalent categories, and `Cᴹᵒᵖ` is a multifusion category with
 semisimple centre exactly when `C` is.
 
-* `CatLib.TensorCategory.DrinfeldCenter.mopEquivalence C`: the equivalence between the Drinfeld centre of
+* `CatLib.TensorCategory.Center.mopEquivalence C`: the equivalence between the Drinfeld centre of
   `C` and that of `Cᴹᵒᵖ`, which inverts the half-braidings.
 * `CatLib.TensorCategory.monoidalPreadditive_mop`, `CatLib.TensorCategory.monoidalLinear_mop`,
   `CatLib.TensorCategory.nonempty_rigidCategory_mop`: the tensor product of `Cᴹᵒᵖ` is bilinear, and `Cᴹᵒᵖ`
@@ -46,98 +47,99 @@ open CategoryTheory MonoidalCategory MonoidalOpposite
 
 universe w v u
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 /-- A half-braiding `z ⊗ u ≅ u ⊗ z` of an object `z` of `C` gives a half-braiding of `z` in the
 monoidal opposite of `C`, where the tensor product of `z` and `u` is `u ⊗ z`: its inverse. -/
-def mopHalfBraiding (X : DrinfeldCenter C) : HalfBraiding (mop ((forget C).obj X)) where
-  β U := (halfBraiding X (unmop U)).symm.mop
+def mopHalfBraiding (X : Center C) : HalfBraiding (mop X.1) where
+  β U := (X.2.β (unmop U)).symm.mop
   monoidal U U' := by
     apply MonoidalOpposite.hom_ext
     simp only [Iso.mop, Functor.mapIso_hom, Iso.symm_hom, mopFunctor_map, Quiver.Hom.unmop_mop,
       unmop_tensorObj, unmop_comp, unmop_inv_associator, unmop_whiskerRight,
       unmop_hom_associator, unmop_whiskerLeft]
-    rw [← cancel_epi (halfBraiding X _).hom, Iso.hom_inv_id, halfBraiding_tensor]
+    rw [← cancel_epi (X.2.β _).hom, Iso.hom_inv_id, HalfBraiding.monoidal]
     simp
   naturality {U U'} f := by
     apply MonoidalOpposite.hom_ext
     simp only [Iso.mop, Functor.mapIso_hom, Iso.symm_hom, mopFunctor_map, Quiver.Hom.unmop_mop,
       unmop_comp, unmop_whiskerLeft, unmop_whiskerRight]
-    rw [← cancel_epi (halfBraiding X _).hom, Iso.hom_inv_id_assoc,
-      ← halfBraiding_naturality_assoc, Iso.hom_inv_id, Category.comp_id]
+    rw [← cancel_epi (X.2.β _).hom, Iso.hom_inv_id_assoc,
+      ← HalfBraiding.naturality_assoc, Iso.hom_inv_id, Category.comp_id]
 
 /-- A half-braiding of an object of the monoidal opposite of `C` gives a half-braiding of the
 same object in `C`: its inverse. -/
-def unmopHalfBraiding (Y : DrinfeldCenter Cᴹᵒᵖ) :
-    HalfBraiding (unmop ((forget Cᴹᵒᵖ).obj Y)) where
-  β U := (halfBraiding Y (mop U)).symm.unmop
+def unmopHalfBraiding (Y : Center Cᴹᵒᵖ) :
+    HalfBraiding (unmop Y.1) where
+  β U := (Y.2.β (mop U)).symm.unmop
   monoidal U U' := by
     apply Quiver.Hom.mop_inj
     simp only [Iso.unmop, Functor.mapIso_hom, Iso.symm_hom, unmopFunctor_map,
       Quiver.Hom.mop_unmop, mop_comp, mop_inv_associator, mop_whiskerRight,
       mop_hom_associator, mop_whiskerLeft, mop_tensorObj]
-    rw [← cancel_epi (halfBraiding Y _).hom, Iso.hom_inv_id, halfBraiding_tensor]
+    rw [← cancel_epi (Y.2.β _).hom, Iso.hom_inv_id, HalfBraiding.monoidal]
     simp
   naturality {U U'} f := by
     apply Quiver.Hom.mop_inj
     simp only [Iso.unmop, Functor.mapIso_hom, Iso.symm_hom, unmopFunctor_map,
       Quiver.Hom.mop_unmop, mop_comp, mop_whiskerLeft, mop_whiskerRight]
-    rw [← cancel_epi (halfBraiding Y _).hom, Iso.hom_inv_id_assoc,
-      ← halfBraiding_naturality_assoc, Iso.hom_inv_id, Category.comp_id]
+    rw [← cancel_epi (Y.2.β _).hom, Iso.hom_inv_id_assoc,
+      ← HalfBraiding.naturality_assoc, Iso.hom_inv_id, Category.comp_id]
 
 variable (C) in
 /-- The functor from the Drinfeld centre of `C` to the Drinfeld centre of the monoidal opposite
 of `C`: the same objects and morphisms, with the inverse half-braidings. -/
-def toMop : DrinfeldCenter C ⥤ DrinfeldCenter Cᴹᵒᵖ where
-  obj X := mk (mop ((forget C).obj X)) (mopHalfBraiding X)
-  map {X Y} f := homMk ((forget C).map f).mop (fun U => by
+def toMop : Center C ⥤ Center Cᴹᵒᵖ where
+  obj X := Sigma.mk (mop X.1) (mopHalfBraiding X)
+  map {X Y} f := Center.Hom.mk (f.f).mop (fun U => by
     apply MonoidalOpposite.hom_ext
-    change unmop U ◁ (forget C).map f ≫ (halfBraiding Y (unmop U)).inv =
-      (halfBraiding X (unmop U)).inv ≫ (forget C).map f ▷ unmop U
-    rw [← cancel_epi (halfBraiding X (unmop U)).hom, Iso.hom_inv_id_assoc,
-      ← halfBraiding_comm_assoc, Iso.hom_inv_id, Category.comp_id])
-  map_id X := hom_ext (by simp; rfl)
-  map_comp f g := hom_ext (by simp; rfl)
+    change unmop U ◁ f.f ≫ (Y.2.β (unmop U)).inv =
+      (X.2.β (unmop U)).inv ≫ f.f ▷ unmop U
+    rw [← cancel_epi (X.2.β (unmop U)).hom, Iso.hom_inv_id_assoc,
+      ← Center.Hom.comm_assoc, Iso.hom_inv_id, Category.comp_id])
+  map_id X := Center.Hom.ext (by simp)
+  map_comp f g := Center.Hom.ext (by simp)
 
 variable (C) in
 /-- The functor from the Drinfeld centre of the monoidal opposite of `C` to the Drinfeld centre
 of `C`: the same objects and morphisms, with the inverse half-braidings. -/
-def ofMop : DrinfeldCenter Cᴹᵒᵖ ⥤ DrinfeldCenter C where
-  obj Y := mk (unmop ((forget Cᴹᵒᵖ).obj Y)) (unmopHalfBraiding Y)
-  map {X Y} f := homMk ((forget Cᴹᵒᵖ).map f).unmop (fun U => by
+def ofMop : Center Cᴹᵒᵖ ⥤ Center C where
+  obj Y := Sigma.mk (unmop Y.1) (unmopHalfBraiding Y)
+  map {X Y} f := Center.Hom.mk (f.f).unmop (fun U => by
     apply Quiver.Hom.mop_inj
-    change mop U ◁ (forget Cᴹᵒᵖ).map f ≫ (halfBraiding Y (mop U)).inv =
-      (halfBraiding X (mop U)).inv ≫ (forget Cᴹᵒᵖ).map f ▷ mop U
-    rw [← cancel_epi (halfBraiding X (mop U)).hom, Iso.hom_inv_id_assoc,
-      ← halfBraiding_comm_assoc, Iso.hom_inv_id, Category.comp_id])
-  map_id X := hom_ext (by simp; rfl)
-  map_comp f g := hom_ext (by simp; rfl)
+    change mop U ◁ f.f ≫ (Y.2.β (mop U)).inv =
+      (X.2.β (mop U)).inv ≫ f.f ▷ mop U
+    rw [← cancel_epi (X.2.β (mop U)).hom, Iso.hom_inv_id_assoc,
+      ← Center.Hom.comm_assoc, Iso.hom_inv_id, Category.comp_id])
+  map_id X := Center.Hom.ext (by simp)
+  map_comp f g := Center.Hom.ext (by simp)
 
 /-- An object of the Drinfeld centre of `C` is its image under the functor to the centre of the
 monoidal opposite and back: the isomorphism is the identity of the underlying object. -/
-def toMopOfMopIso (X : DrinfeldCenter C) : X ≅ (ofMop C).obj ((toMop C).obj X) :=
-  letI φ : X ⟶ (ofMop C).obj ((toMop C).obj X) := homMk (𝟙 ((forget C).obj X)) (fun U => by
-    change 𝟙 ((forget C).obj X) ▷ U ≫ (halfBraiding X U).hom =
-      (halfBraiding X U).hom ≫ U ◁ 𝟙 ((forget C).obj X)
-    rw [id_whiskerRight, Category.id_comp, whiskerLeft_id, Category.comp_id])
-  haveI : IsIso ((forget C).map φ) := by
-    change IsIso (𝟙 ((forget C).obj X))
+def toMopOfMopIso (X : Center C) : X ≅ (ofMop C).obj ((toMop C).obj X) :=
+  letI φ : X ⟶ (ofMop C).obj ((toMop C).obj X) := ⟨𝟙 X.1, fun U => by
+    change 𝟙 X.1 ▷ U ≫ (X.2.β U).hom =
+      (X.2.β U).hom ≫ U ◁ 𝟙 X.1
+    rw [id_whiskerRight, Category.id_comp, whiskerLeft_id, Category.comp_id]⟩
+  haveI : IsIso ((Center.forget C).map φ) := by
+    change IsIso (𝟙 X.1)
     infer_instance
-  haveI : IsIso φ := isIso_of_reflects_iso φ (forget C)
+  haveI : IsIso φ := isIso_of_reflects_iso φ (Center.forget C)
   asIso φ
 
 /-- An object of the Drinfeld centre of the monoidal opposite of `C` is its image under the
 functor to the centre of `C` and back: the isomorphism is the identity of the underlying
 object. -/
-def ofMopToMopIso (Y : DrinfeldCenter Cᴹᵒᵖ) : (toMop C).obj ((ofMop C).obj Y) ≅ Y :=
-  letI φ : (toMop C).obj ((ofMop C).obj Y) ⟶ Y := homMk (𝟙 ((forget Cᴹᵒᵖ).obj Y)) (fun U => by
-    change 𝟙 ((forget Cᴹᵒᵖ).obj Y) ▷ U ≫ (halfBraiding Y U).hom =
-      (halfBraiding Y U).hom ≫ U ◁ 𝟙 ((forget Cᴹᵒᵖ).obj Y)
-    rw [id_whiskerRight, Category.id_comp, whiskerLeft_id, Category.comp_id])
+def ofMopToMopIso (Y : Center Cᴹᵒᵖ) : (toMop C).obj ((ofMop C).obj Y) ≅ Y :=
+  letI φ : (toMop C).obj ((ofMop C).obj Y) ⟶ Y := ⟨𝟙 Y.1, fun U => by
+    change 𝟙 Y.1 ▷ U ≫ (Y.2.β U).hom =
+      (Y.2.β U).hom ≫ U ◁ 𝟙 Y.1
+    rw [id_whiskerRight, Category.id_comp, whiskerLeft_id, Category.comp_id]⟩
   haveI : IsIso ((forget Cᴹᵒᵖ).map φ) := by
-    change IsIso (𝟙 ((forget Cᴹᵒᵖ).obj Y))
+    change IsIso (𝟙 Y.1)
     infer_instance
   haveI : IsIso φ := isIso_of_reflects_iso φ (forget Cᴹᵒᵖ)
   asIso φ
@@ -146,22 +148,22 @@ variable (C) in
 /-- The Drinfeld centre of a monoidal category `C` is equivalent to the Drinfeld centre of the
 monoidal opposite of `C`: an object with a half-braiding goes to the same object with the
 inverse half-braiding. -/
-def mopEquivalence : DrinfeldCenter C ≌ DrinfeldCenter Cᴹᵒᵖ where
+def mopEquivalence : Center C ≌ Center Cᴹᵒᵖ where
   functor := toMop C
   inverse := ofMop C
-  unitIso := NatIso.ofComponents toMopOfMopIso (fun {X Y} f => hom_ext (by
-    change (forget C).map f ≫ 𝟙 ((forget C).obj Y) = 𝟙 ((forget C).obj X) ≫ (forget C).map f
+  unitIso := NatIso.ofComponents toMopOfMopIso (fun {X Y} f => (Center.forget _).map_injective (by
+    change f.f ≫ 𝟙 Y.1 = 𝟙 X.1 ≫ f.f
     rw [Category.comp_id, Category.id_comp]))
-  counitIso := NatIso.ofComponents ofMopToMopIso (fun {X Y} f => hom_ext (by
-    change (forget Cᴹᵒᵖ).map f ≫ 𝟙 ((forget Cᴹᵒᵖ).obj Y) =
-      𝟙 ((forget Cᴹᵒᵖ).obj X) ≫ (forget Cᴹᵒᵖ).map f
+  counitIso := NatIso.ofComponents ofMopToMopIso (fun {X Y} f => (Center.forget _).map_injective (by
+    change f.f ≫ 𝟙 Y.1 =
+      𝟙 X.1 ≫ f.f
     rw [Category.comp_id, Category.id_comp]))
-  functor_unitIso_comp X := hom_ext (by
-    change 𝟙 (mop ((forget C).obj X)) ≫ 𝟙 (mop ((forget C).obj X)) =
-      𝟙 (mop ((forget C).obj X))
+  functor_unitIso_comp X := (Center.forget _).map_injective (by
+    change 𝟙 (mop X.1) ≫ 𝟙 (mop X.1) =
+      𝟙 (mop X.1)
     rw [Category.comp_id])
 
-end DrinfeldCenter
+end Center
 
 section Opposite
 
@@ -269,10 +271,10 @@ theorem IsSeparable.mop (h : IsSeparable k C) : IsSeparable k Cᴹᵒᵖ := by
   have hMLo : MonoidalLinear k Cᴹᵒᵖ :=
     haveI : MonoidalLinear k C := AdmitsMultitensor.monoidalLinear
     monoidalLinear_mop k
-  obtain rfl : P = DrinfeldCenter.instPreadditive := hin.preadditive_eq
-  refine ⟨hk, AdmitsMultifusion.mop k, hMPo, DrinfeldCenter.instPreadditive,
-    DrinfeldCenter.instLinear k, DrinfeldCenter.isInherited k Cᴹᵒᵖ, ?_⟩
-  exact HasSimpleBiproducts.of_isEquivalence (DrinfeldCenter.mopEquivalence C).functor
+  obtain rfl : P = Center.instPreadditive_catLib := hin.preadditive_eq
+  refine ⟨hk, AdmitsMultifusion.mop k, hMPo, Center.instPreadditive_catLib,
+    Center.instLinear_catLib k, Center.isInherited k Cᴹᵒᵖ, ?_⟩
+  exact HasSimpleBiproducts.of_isEquivalence (Center.mopEquivalence C).functor
 
 end Opposite
 

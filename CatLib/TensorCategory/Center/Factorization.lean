@@ -12,7 +12,7 @@ public import CatLib.TensorCategory.Equivalence.Simples
 public import CatLib.TensorCategory.SimpleClassSum
 public import CatLib.TensorCategory.SubcategoryLift
 public import CatLib.TensorCategory.SubcategoryModular
-public import CatLib.TensorCategory.Center.Fusion.Embedding
+public import CatLib.TensorCategory.Center.Fusion
 public import CatLib.TensorCategory.Center.Fusion.Rigid
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.EuclideanDomain.Int
@@ -47,6 +47,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 /-! # The Drinfeld centre of a modular category as a product -/
 
 
@@ -140,7 +141,8 @@ theorem isThickMonoidal_essImage [MonoidalCategory C] [MonoidalCategory D] [F.Mo
 
 end EssImageAdditive
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 /-! ### The two embeddings and their images -/
 
@@ -148,31 +150,31 @@ section Braided
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 
-/-- An object `Y` of the Drinfeld centre centralizes the image of `X` under `ofBraided C` if and
+/-- An object `Y` of the Drinfeld centre centralizes the image of `X` under `Center.ofBraided C` if and
 only if its half-braiding at `X` is the inverse of the braiding of `X` with `Y`. -/
-theorem centralize_obj_ofBraided_iff (Y : DrinfeldCenter C) (X : C) :
-    Centralize Y ((ofBraided C).obj X) ↔
-      (halfBraiding Y X).hom = (β_ X ((forget C).obj Y)).inv := by
-  have key : (forget C).map ((β_ Y ((ofBraided C).obj X)).hom ≫ (β_ ((ofBraided C).obj X) Y).hom)
-      = (halfBraiding Y X).hom ≫ (β_ X ((forget C).obj Y)).hom := rfl
+theorem centralize_obj_ofBraided_iff (Y : Center C) (X : C) :
+    Centralize Y ((Center.ofBraided C).obj X) ↔
+      (Y.2.β X).hom = (β_ X ((Center.forget C).obj Y)).inv := by
+  have key : (Center.forget C).map ((β_ Y ((Center.ofBraided C).obj X)).hom ≫ (β_ ((Center.ofBraided C).obj X) Y).hom)
+      = (Y.2.β X).hom ≫ (β_ X ((Center.forget C).obj Y)).hom := rfl
   unfold Centralize
   constructor
   · intro h
     rw [h] at key
     exact (Iso.comp_hom_eq_id _).mp key.symm
   · intro h
-    apply hom_ext
+    apply (Center.forget _).map_injective
     rw [key]
     exact (Iso.comp_hom_eq_id _).mpr h
 
-/-- An object of the Drinfeld centre centralizes the essential image of `ofBraided C` if and only
+/-- An object of the Drinfeld centre centralizes the essential image of `Center.ofBraided C` if and only
 if its half-braiding is the inverse braiding. -/
-theorem centralizer_essImage_ofBraided_iff (Y : DrinfeldCenter C) :
-    centralizer (ofBraided C).essImage Y ↔
-      ∀ U : C, (halfBraiding Y U).hom = (β_ U ((forget C).obj Y)).inv := by
+theorem centralizer_essImage_ofBraided_iff (Y : Center C) :
+    centralizer (Center.ofBraided C).essImage Y ↔
+      ∀ U : C, (Y.2.β U).hom = (β_ U ((Center.forget C).obj Y)).inv := by
   constructor
   · intro h U
-    exact (centralize_obj_ofBraided_iff Y U).mp (h _ ((ofBraided C).obj_mem_essImage U))
+    exact (centralize_obj_ofBraided_iff Y U).mp (h _ ((Center.ofBraided C).obj_mem_essImage U))
   · intro h W hW
     exact Centralize.of_iso_right hW.getIso ((centralize_obj_ofBraided_iff Y _).mpr (h _))
 
@@ -182,32 +184,32 @@ section Functors
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 
-/-- The functor `ofBraided C` is faithful. -/
-theorem faithful_ofBraided : (ofBraided C).Faithful :=
+/-- The functor `Center.ofBraided C` is faithful. -/
+theorem faithful_ofBraided : (Center.ofBraided C).Faithful :=
   CatLib.TensorCategory.faithful_ofBraided
 
-/-- The functor `ofBraided C` is full. -/
-theorem full_ofBraided : (ofBraided C).Full :=
+/-- The functor `Center.ofBraided C` is full. -/
+theorem full_ofBraided : (Center.ofBraided C).Full :=
   CatLib.TensorCategory.full_ofBraided
 
 variable [Preadditive C] [MonoidalPreadditive C]
 
-/-- The functor `ofBraided C` is additive. -/
-theorem additive_ofBraided : (ofBraided C).Additive where
+/-- The functor `Center.ofBraided C` is additive. -/
+theorem additive_ofBraided : (Center.ofBraided C).Additive where
   map_add {_ _ f g} :=
-    hom_ext (forget_map_add ((ofBraided C).map f) ((ofBraided C).map g)).symm
+    (Center.forget _).map_injective (forget_map_add ((Center.ofBraided C).map f) ((Center.ofBraided C).map g)).symm
 
 variable (k : Type w) [Field k] [Linear k C] [MonoidalLinear k C]
 
-/-- The functor `ofBraided C` is linear. -/
+/-- The functor `Center.ofBraided C` is linear. -/
 theorem linear_ofBraided :
     have := additive_ofBraided (C := C)
-    (ofBraided C).Linear k :=
+    (Center.ofBraided C).Linear k :=
   have := additive_ofBraided (C := C)
-  { map_smul := fun f r => hom_ext (forget_map_smul k r ((ofBraided C).map f)).symm }
+  { map_smul := fun f r => (Center.forget _).map_injective (forget_map_smul k r ((Center.ofBraided C).map f)).symm }
 
 end Functors
 
-end DrinfeldCenter
+end Center
 
 end CatLib.TensorCategory

@@ -4,8 +4,8 @@ Authors: Ce Shen
 Created: 2026-12-11 22:55:51 +08:00
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.HalfBraiding
 
-public import Mathlib.CategoryTheory.Monoidal.Center
 
 /-! # Recognizing the half-braiding by evaluation
 
@@ -24,15 +24,6 @@ variable {C : Type*} [Category* C] [MonoidalCategory C] {E V : C}
   (ev : tensorLeft E ⟶ tensorRight V) (c : ∀ T : C, E ⊗ T ≅ T ⊗ E)
 
 set_option backward.isDefEq.respectTransparency false
-
-/-- The half-braiding of a central object with the tensor unit is the
-canonical composite of the two unit constraints. -/
-theorem halfBraiding_unit (X : Center C) :
-    (X.2.β (𝟙_ C)).hom = (ρ_ X.1).hom ≫ (λ_ X.1).inv := by
-  calc
-    _ = (β_ X (𝟙_ (Center C))).hom.f := rfl
-    _ = _ := by
-      rw [braiding_tensorUnit_right, Center.comp_f, Center.rightUnitor_hom_f, Center.leftUnitor_inv_f]
 
 /-- Evaluation distinguishes morphisms into an object of the form T ⊗ E. -/
 def DetectsTensorEnd : Prop := ∀ {A T : C} (f g : A ⟶ T ⊗ E),

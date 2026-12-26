@@ -123,7 +123,7 @@ variable (A) in
 /-- The central functor of a commutative algebra `A` of a braided monoidal category `C`: the
 free module on `X`, in the Drinfeld centre of the category of retracts of free `A`-modules,
 with the half-braiding given by the braidings `β_ X W` of `C`, cut down by the idempotents. -/
-noncomputable def central : C ⥤ DrinfeldCenter (ProjMod A) :=
+noncomputable def central : C ⥤ Center (ProjMod A) :=
   FreeMod.centerFunctor A ⋙ Karoubi.centerFunctor (FreeMod A)
 
 /-- The central functor is monoidal, with identity structure morphisms. -/
@@ -136,7 +136,7 @@ noncomputable instance centralBraided : (central A).Braided :=
 
 /-- The inverse of the half-braiding of the image of `X` under the central functor. -/
 theorem halfBraiding_central_inv_f (X : C) (U : ProjMod A) :
-    (DrinfeldCenter.halfBraiding ((central A).obj X) U).inv.f =
+    (((central A).obj X).2.β U).inv.f =
       U.p ▷ (FreeMod.of X : FreeMod A) ≫ FreeMod.inc (β_ X U.X.obj).inv := rfl
 
 /-! ### Additivity, linearity and faithfulness -/
@@ -147,7 +147,7 @@ variable [Preadditive C] [MonoidalPreadditive C]
 
 /-- The central functor is additive. -/
 instance central_additive : (central A).Additive where
-  map_add {X Y f g} := DrinfeldCenter.hom_ext (by
+  map_add {X Y f g} := (Center.forget _).map_injective (by
     change (free A).map (f + g) = (free A).map f + (free A).map g
     exact Functor.map_add _)
 
@@ -155,7 +155,7 @@ variable (k : Type w) [Field k] [Linear k C] [MonoidalLinear k C]
 
 /-- The central functor is linear. -/
 instance central_linear : (central A).Linear k where
-  map_smul {X Y} f c := DrinfeldCenter.hom_ext (by
+  map_smul {X Y} f c := (Center.forget _).map_injective (by
     change (free A).map (c • f) = c • (free A).map f
     exact Functor.map_smul _ _ _)
 
@@ -178,7 +178,7 @@ theorem free_faithful {e : A ⟶ 𝟙_ C} (he : η[A] ≫ e = 𝟙 (𝟙_ C)) : 
 theorem central_faithful {e : A ⟶ 𝟙_ C} (he : η[A] ≫ e = 𝟙 (𝟙_ C)) : (central A).Faithful :=
   haveI := free_faithful he
   ⟨fun {_ _ _ _} hfg => (free A).map_injective
-    (congrArg (DrinfeldCenter.forget (ProjMod A)).map hfg)⟩
+    (congrArg (Center.forget (ProjMod A)).map hfg)⟩
 
 end ProjMod
 

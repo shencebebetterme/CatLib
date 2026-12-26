@@ -38,7 +38,7 @@ theorem CentralCat.IsWittEquivalence.not_isZero {ι : Type}
   have := h.isWittEquivalenceOver.fullyFaithful.2
   have h1 : 𝟙 (MonoidalCategoryStruct.tensorUnit (SuperVec k).1) = 0 :=
     (X.central.fn j ⋙ X.toGrayCat.centralLeft x).map_injective
-      (DrinfeldCenter.hom_ext ((hz _).eq_of_src _ _))
+      ((Center.forget _).map_injective ((hz _).eq_of_src _ _))
   have he : Function.Bijective (algebraMap k (End (MonoidalCategoryStruct.tensorUnit
     (SuperVec k).1))) := VecG.unit_end
   exact one_ne_zero (he.1 (((map_one _).trans (congrArg End.of h1)).trans (map_zero _).symm))

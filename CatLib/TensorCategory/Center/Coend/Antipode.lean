@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.FusionCategory.Center.AmbientDuals
 /-
 The antipodes of the central monad given by conjugation coends.
 -/
@@ -10,6 +11,7 @@ public import CatLib.TensorCategory.Center.Coend.Free
 public import CatLib.TensorCategory.Center.Fusion.Rigid
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 /-!
 # The antipodes of the central monad
 
@@ -36,25 +38,16 @@ open ConjCoend
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RigidCategory C]
   (K : ∀ V : C, ConjCoend V)
 
-/-- A central object as an object of the library's Drinfeld centre, where duals are declared. -/
-def toDrinfeldCenter (Y : Center C) : DrinfeldCenter C :=
-  Y
-
-/-- The right dual of a central object, as a central object. -/
-noncomputable abbrev centerRightDual (Y : Center C) : Center C :=
-  ((toDrinfeldCenter Y)ᘁ : DrinfeldCenter C)
-
-/-- The left dual of a central object, as a central object. -/
-noncomputable abbrev centerLeftDual (Y : Center C) : Center C :=
-  (ᘁ(toDrinfeldCenter Y) : DrinfeldCenter C)
+-- Use the central lift of the given left pairing when computing the right antipode.
+attribute [local instance 1100] CatLib.FusionCenter.ambientLeftDual
 
 /-- The action on the right dual of a central object. -/
 noncomputable def rightDualAction (Y : Center C) : (K (Y.1ᘁ : C)).T ⟶ (Y.1ᘁ : C) :=
-  (counit K (centerRightDual Y)).f
+  (counit K (Yᘁ : Center C)).f
 
 /-- The action on the left dual of a central object. -/
 noncomputable def leftDualAction (Y : Center C) : (K (ᘁY.1 : C)).T ⟶ (ᘁY.1 : C) :=
-  (counit K (centerLeftDual Y)).f
+  (counit K (ᘁY : Center C)).f
 
 /-- The counit at a tensor product of central objects, on the underlying objects. -/
 theorem counit_tensor_f (X Y : Center C) :
@@ -70,8 +63,8 @@ theorem map_counit_f {X Y : Center C} (φ : X ⟶ Y) :
 theorem rightDualAction_evaluation (Y : Center C) :
     map K (ε_ Y.1 (Y.1ᘁ : C)) ≫ comulUnit K =
       comul K (Y.1ᘁ : C) Y.1 ≫ (rightDualAction K Y ⊗ₘ (counit K Y).f) ≫ ε_ Y.1 (Y.1ᘁ : C) := by
-  have h := map_counit_f K (X := centerRightDual Y ⊗ Y) (Y := 𝟙_ (Center C))
-    (ε_ (toDrinfeldCenter Y) ((toDrinfeldCenter Y)ᘁ))
+  have h := map_counit_f K (X := Yᘁ ⊗ Y) (Y := 𝟙_ (Center C))
+    (ε_ Y (Yᘁ))
   rw [counit_tensor_f] at h
   exact h.trans (Category.assoc _ _ _)
 
@@ -80,8 +73,8 @@ theorem rightDualAction_coevaluation (Y : Center C) :
     map K (η_ Y.1 (Y.1ᘁ : C)) ≫ comul K Y.1 (Y.1ᘁ : C) ≫
         ((counit K Y).f ⊗ₘ rightDualAction K Y) =
       comulUnit K ≫ η_ Y.1 (Y.1ᘁ : C) := by
-  have h := map_counit_f K (X := 𝟙_ (Center C)) (Y := Y ⊗ centerRightDual Y)
-    (η_ (toDrinfeldCenter Y) ((toDrinfeldCenter Y)ᘁ))
+  have h := map_counit_f K (X := 𝟙_ (Center C)) (Y := Y ⊗ Yᘁ)
+    (η_ Y (Yᘁ))
   rw [counit_tensor_f] at h
   exact h
 
@@ -89,8 +82,8 @@ theorem rightDualAction_coevaluation (Y : Center C) :
 theorem leftDualAction_evaluation (Y : Center C) :
     map K (ε_ (ᘁY.1 : C) Y.1) ≫ comulUnit K =
       comul K Y.1 (ᘁY.1 : C) ≫ ((counit K Y).f ⊗ₘ leftDualAction K Y) ≫ ε_ (ᘁY.1 : C) Y.1 := by
-  have h := map_counit_f K (X := Y ⊗ centerLeftDual Y) (Y := 𝟙_ (Center C))
-    (ε_ (ᘁ(toDrinfeldCenter Y)) (toDrinfeldCenter Y))
+  have h := map_counit_f K (X := Y ⊗ ᘁY) (Y := 𝟙_ (Center C))
+    (ε_ (ᘁY) Y)
   rw [counit_tensor_f] at h
   exact h.trans (Category.assoc _ _ _)
 
@@ -99,43 +92,29 @@ theorem leftDualAction_coevaluation (Y : Center C) :
     map K (η_ (ᘁY.1 : C) Y.1) ≫ comul K (ᘁY.1 : C) Y.1 ≫
         (leftDualAction K Y ⊗ₘ (counit K Y).f) =
       comulUnit K ≫ η_ (ᘁY.1 : C) Y.1 := by
-  have h := map_counit_f K (X := 𝟙_ (Center C)) (Y := centerLeftDual Y ⊗ Y)
-    (η_ (ᘁ(toDrinfeldCenter Y)) (toDrinfeldCenter Y))
+  have h := map_counit_f K (X := 𝟙_ (Center C)) (Y := (ᘁY : Center C) ⊗ Y)
+    (η_ (ᘁY : Center C) Y)
   rw [counit_tensor_f] at h
   exact h
 
-/-- The transpose of a morphism of the centre lies over the transpose in `C`. -/
-theorem rightAdjointMate_f {X Y : DrinfeldCenter C} (φ : X ⟶ Y) :
-    (DrinfeldCenter.forget C).map (φᘁ) = ((DrinfeldCenter.forget C).map φ)ᘁ := by
-  simp only [rightAdjointMate, Functor.map_comp, DrinfeldCenter.forget_map_rightUnitor_inv,
-    DrinfeldCenter.forget_map_associator_inv]
-  rfl
-
 /-- The left transpose of a morphism of the centre lies over the left transpose in `C`. -/
-theorem leftAdjointMate_f {X Y : DrinfeldCenter C} (φ : X ⟶ Y) :
-    (DrinfeldCenter.forget C).map (ᘁφ) = (ᘁ((DrinfeldCenter.forget C).map φ)) := by
-  simp only [leftAdjointMate, Functor.map_comp, DrinfeldCenter.forget_map_leftUnitor_inv]
+theorem leftAdjointMate_f {X Y : Center C} (φ : X ⟶ Y) :
+    (Center.forget C).map (ᘁφ) = (ᘁ((Center.forget C).map φ)) := by
+  simp only [leftAdjointMate, Functor.map_comp, Center.forget_map_leftUnitor_inv]
   rfl
 
 /-- The actions on right duals are natural in the central object. -/
 theorem rightDualAction_natural {X Y : Center C} (φ : X ⟶ Y) :
     map K (φ.fᘁ) ≫ rightDualAction K X = rightDualAction K Y ≫ φ.fᘁ := by
-  let φ' : toDrinfeldCenter X ⟶ toDrinfeldCenter Y := φ
-  let ψ := rightAdjointMate φ'
-  have h := map_counit_f K (X := centerRightDual Y) (Y := centerRightDual X) ψ
-  have e : (ψ : centerRightDual Y ⟶ centerRightDual X).f = φ.fᘁ :=
-    rightAdjointMate_f φ'
-  rw [e] at h
+  have h := map_counit_f K (φᘁ)
+  rw [Center.rightAdjointMate_f] at h
   exact h
 
 /-- The actions on left duals are natural in the central object. -/
 theorem leftDualAction_natural {X Y : Center C} (φ : X ⟶ Y) :
     map K (ᘁφ.f) ≫ leftDualAction K X = leftDualAction K Y ≫ (ᘁφ.f) := by
-  let φ' : toDrinfeldCenter X ⟶ toDrinfeldCenter Y := φ
-  let ψ := leftAdjointMate φ'
-  have h := map_counit_f K (X := centerLeftDual Y) (Y := centerLeftDual X) ψ
-  have e : (ψ : centerLeftDual Y ⟶ centerLeftDual X).f = (ᘁφ.f) :=
-    leftAdjointMate_f φ'
+  have h := map_counit_f K (ᘁφ)
+  have e : (ᘁφ).f = ᘁ(φ.f) := leftAdjointMate_f φ
   rw [e] at h
   exact h
 

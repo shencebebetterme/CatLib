@@ -25,7 +25,7 @@ private theorem halfBraiding_cross_cap {X T Q : C} [ExactPairing T Q] (b : HalfB
       (α_ Q X T).hom ≫ Q ◁ (b.β T).hom ≫ (α_ Q T X).inv ≫ ε_ T Q ▷ X ≫ (λ_ X).hom := by
   apply (cancel_epi ((b.β Q).hom ▷ T)).mp
   have h := b.naturality (ε_ T Q)
-  rw [b.monoidal, show (b.β (𝟙_ C)).hom = (ρ_ X).hom ≫ (λ_ X).inv from halfBraiding_unit ⟨X, b⟩] at h
+  rw [b.monoidal, b.β_unit_hom] at h
   calc
     _ = (α_ X Q T).hom ≫ (X ◁ ε_ T Q ≫ (ρ_ X).hom ≫ (λ_ X).inv) ≫ (λ_ X).hom := by
       simp [← comp_whiskerRight_assoc]

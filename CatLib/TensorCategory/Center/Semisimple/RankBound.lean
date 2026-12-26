@@ -3,7 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.Center.Semisimple.QuantumDouble
+public import CatLib.TensorCategory.Center.Fusion
+public import CatLib.TensorCategory.ReverseBraided
 public import CatLib.TensorCategory.Subcategory
 public import CatLib.TensorCategory.TensorPower
 public import CatLib.TensorCategory.Center.Semisimple.Induction.Modular
@@ -39,12 +40,14 @@ public import Mathlib.RingTheory.Norm.Transitivity
 public import Mathlib.Tactic.NoncommRing
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-! # The rank of the centre of a ribbon fusion category is bounded by the rank -/
 
 open CategoryTheory MonoidalCategory
 
-namespace CatLib.FusionCategory.DrinfeldCenter
+namespace CatLib.FusionCategory.Center
+open CategoryTheory.Center
 
 universe w v u
 
@@ -56,14 +59,14 @@ omit [MonoidalPreadditive C] [RigidCategory C] in
 /-- An object whose images by the braiding and by the inverse braiding are isomorphic is
 transparent, when it is simple. -/
 theorem muegerCentre_of_iso_ofBraidedInv {X Y : C} [Simple X]
-    (e : (ofBraided C).obj X ≅ (ofBraidedInv C).obj Y) : muegerCentre C X := by
+    (e : (ofBraided C).obj X ≅ (CatLib.FusionCenter.reverseBraided (A := C)).obj Y) : muegerCentre C X := by
   rw [muegerCentre_iff]
   intro U
   obtain ⟨f, hf, hfiso⟩ : ∃ f : X ⟶ Y,
       f ▷ U ≫ (β_ U Y).inv = (β_ X U).hom ≫ U ◁ f ∧ IsIso f :=
-    ⟨e.hom.f, e.hom.comm U, ((forget C).mapIso e).isIso_hom⟩
+    ⟨e.hom.f, e.hom.comm U, ((Center.forget C).mapIso e).isIso_hom⟩
   rw [Centralizes, ← cancel_mono (f ▷ U), Category.assoc, Category.id_comp,
     ← BraidedCategory.braiding_naturality_right, ← Category.assoc, ← hf, Category.assoc,
     Iso.inv_hom_id, Category.comp_id]
 
-end CatLib.FusionCategory.DrinfeldCenter
+end CatLib.FusionCategory.Center

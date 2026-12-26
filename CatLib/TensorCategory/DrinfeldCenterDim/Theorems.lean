@@ -10,6 +10,7 @@ the global dimension of the category.
 public import CatLib.TensorCategory.GlobalDimCenter
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # The dimension of the Drinfeld centre: proof
@@ -17,11 +18,11 @@ open CatLib
 The theorem `CatLib.TensorCategory.globalDim_drinfeldCenter_proved` joins two results on a fusion category
 over an algebraically closed field of characteristic zero, neither of which uses a pivotal
 structure: the Drinfeld centre is a fusion category
-(`CatLib.TensorCategory.DrinfeldCenter.isFusion_of_isFusion_of_charZero`), and its global dimension is the
+(`CatLib.TensorCategory.Center.isFusion_of_isFusion_of_charZero`), and its global dimension is the
 square of the global dimension of the category (`CatLib.TensorCategory.globalDim_drinfeldCenter_of_isFusion`).
 The linear structure of the centre is the one singled out by
-`CatLib.TensorCategory.DrinfeldCenter.IsInherited`, and its duals are those of
-`CatLib.TensorCategory.DrinfeldCenter.instRigidCategory`; the global dimension does not depend on the
+`Center.IsInherited`, and its duals are those of
+`CatLib.FusionCenter.centerRigid`; the global dimension does not depend on the
 choice of duals.
 -/
 
@@ -52,32 +53,32 @@ times that of `X`; the equality of the multiplicities `[F(Z) : X] = [I(X) : Z]`,
 of double mates, is `CenterInduction.sum_theta_eq_sum_theta'`; the count is
 `CenterInduction.sum_leftTrace_mul_rightTrace_drinfeldCenter`; and the three are assembled in
 `CatLib.TensorCategory.globalDim_drinfeldCenter_of_isFusion`. Theorem 9.3.2 is
-`CatLib.TensorCategory.DrinfeldCenter.isFusion_of_isFusion_of_charZero`, proved not through the projectivity of
+`CatLib.TensorCategory.Center.isFusion_of_isFusion_of_charZero`, proved not through the projectivity of
 `I(1)` in a finite tensor category but by averaging over the simple objects, which makes every
 morphism of the centre von Neumann regular
-(`CatLib.TensorCategory.DrinfeldCenter.exists_comp_comp_eq_of_isFusion_of_charZero`); both proofs rest on
+(`CatLib.TensorCategory.Center.exists_comp_comp_eq_of_isFusion_of_charZero`); both proofs rest on
 `dim(C) ≠ 0` (Theorem 7.21.12), here `CatLib.TensorCategory.sum_endScalar_quantumTrace_mul_ne_zero`. The count
 is made for an arbitrary choice of duals of the centre; the statement takes the duals of
-`CatLib.TensorCategory.DrinfeldCenter.instRigidCategory`. The additive and the linear structure of the centre,
-which the source takes for granted, are fixed by `CatLib.TensorCategory.DrinfeldCenter.IsInherited`: the
+`CatLib.FusionCenter.centerRigid`. The additive and the linear structure of the centre,
+which the source takes for granted, are fixed by `Center.IsInherited`: the
 structure under which the lemmas above are proved is inherited, by
-`CatLib.TensorCategory.DrinfeldCenter.isInherited`, and every inherited pair of structures is that one, by
-`CatLib.TensorCategory.DrinfeldCenter.IsInherited.preadditive_eq` and
-`CatLib.TensorCategory.DrinfeldCenter.IsInherited.linear_eq`. -/
+`Center.isInherited`, and every inherited pair of structures is that one, by
+`Center.IsInherited.preadditive_eq` and
+`Center.IsInherited.linear_eq`. -/
 theorem globalDim_drinfeldCenter_proved (k : Type w) [Field k] [IsAlgClosed k] [CharZero k]
     (C : Type u) [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]
     [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C] [AdmitsFusion k C] :
-    (∃ (_ : Preadditive (DrinfeldCenter C)) (_ : Linear k (DrinfeldCenter C)),
-        DrinfeldCenter.IsInherited k C) ∧
-      ∀ [Preadditive (DrinfeldCenter C)] [Linear k (DrinfeldCenter C)],
-        DrinfeldCenter.IsInherited k C →
-          AdmitsFusion k (DrinfeldCenter C) ∧
-            globalDim k (DrinfeldCenter C) = globalDim k C ^ 2 := by
-  refine ⟨⟨DrinfeldCenter.instPreadditive, DrinfeldCenter.instLinear k,
-    DrinfeldCenter.isInherited k C⟩, fun {P} {L} h => ?_⟩
-  obtain rfl : P = DrinfeldCenter.instPreadditive := h.preadditive_eq
-  obtain rfl : L = DrinfeldCenter.instLinear k := h.linear_eq
-  have hZ : AdmitsFusion k (DrinfeldCenter C) := DrinfeldCenter.isFusion_of_isFusion_of_charZero k
+    (∃ (_ : Preadditive (Center C)) (_ : Linear k (Center C)),
+        Center.IsInherited k C) ∧
+      ∀ [Preadditive (Center C)] [Linear k (Center C)],
+        Center.IsInherited k C →
+          AdmitsFusion k (Center C) ∧
+            globalDim k (Center C) = globalDim k C ^ 2 := by
+  refine ⟨⟨Center.instPreadditive_catLib, Center.instLinear_catLib k,
+    Center.isInherited k C⟩, fun {P} {L} h => ?_⟩
+  obtain rfl : P = Center.instPreadditive_catLib := h.preadditive_eq
+  obtain rfl : L = Center.instLinear_catLib k := h.linear_eq
+  have hZ : AdmitsFusion k (Center C) := Center.isFusion_of_isFusion_of_charZero k
   exact ⟨hZ, globalDim_drinfeldCenter_of_isFusion k C⟩
 
 end CatLib.TensorCategory

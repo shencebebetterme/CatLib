@@ -12,6 +12,8 @@ public import CatLib.TensorCategory.LocalBridge.HalfBraiding
 public import CatLib.TensorCategory.RevBraided
 
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] CatLib.FusionCenter.centerRigid
 /-!
 # Local modules as the centralizer of the central functor
 
@@ -46,7 +48,7 @@ theorem map_whiskerRight_comp_halfBraiding (hA : IsSeparableAlgebra A) {M N : Lo
     (f : M ⟶ N) (U : ProjMod A) :
     (toProjMod hA).map f ▷ U ≫ ((halfBraiding hA N).β U).hom =
       ((halfBraiding hA M).β U).hom ≫ U ◁ (toProjMod hA).map f :=
-  DrinfeldCenter.whiskerRight_comp_halfBraiding_of_centralizer_essImage (ProjMod.central A)
+  Center.whiskerRight_comp_halfBraiding_of_centralizer_essImage (ProjMod.central A)
     ProjMod.exists_retract_forget_central (centralizer_mk hA M) (centralizer_mk hA N)
     ((toProjMod hA).map f) U
 
@@ -55,7 +57,7 @@ centre of the retracts of free `A`-modules: a local module `N` goes to the retra
 module on `N` cut out by its action, with the half-braiding given by the inverse braidings of
 the ambient category. -/
 noncomputable def centerLift (hA : IsSeparableAlgebra A) :
-    LocalMod A ⥤ DrinfeldCenter (ProjMod A) :=
+    LocalMod A ⥤ Center (ProjMod A) :=
   Center.liftFunctor (toProjMod hA) (halfBraiding hA) (map_whiskerRight_comp_halfBraiding hA)
 
 /-- The image of a local module in the centre of the retracts of free modules centralizes the
@@ -74,19 +76,19 @@ noncomputable def toCentralizer (hA : IsSeparableAlgebra A) :
 instance toCentralizer_faithful (hA : IsSeparableAlgebra A) : (toCentralizer hA).Faithful where
   map_injective {M N} _ _ h := (toProjMod hA).map_injective
     (congrArg (fun φ : (toCentralizer hA).obj M ⟶ (toCentralizer hA).obj N =>
-      (DrinfeldCenter.forget (ProjMod A)).map φ.hom) h)
+      (Center.forget (ProjMod A)).map φ.hom) h)
 
 instance toCentralizer_full (hA : IsSeparableAlgebra A) : (toCentralizer hA).Full where
   map_surjective {M N} φ := by
     obtain ⟨f, hf⟩ := (toProjMod hA).map_surjective
-      ((DrinfeldCenter.forget (ProjMod A)).map φ.hom)
-    exact ⟨f, ObjectProperty.hom_ext _ (DrinfeldCenter.hom_ext hf)⟩
+      ((Center.forget (ProjMod A)).map φ.hom)
+    exact ⟨f, ObjectProperty.hom_ext _ ((Center.forget _).map_injective hf)⟩
 
 instance toCentralizer_essSurj [IsIdempotentComplete C] (hA : IsSeparableAlgebra A) :
     (toCentralizer hA).EssSurj where
   mem_essImage Z := by
     obtain ⟨N, ⟨i⟩⟩ := exists_toProjMod_iso_of_centralizer hA Z.property
-    obtain ⟨φ, -⟩ := DrinfeldCenter.exists_iso_of_centralizer_essImage (ProjMod.central A)
+    obtain ⟨φ, -⟩ := Center.exists_iso_of_centralizer_essImage (ProjMod.central A)
       ProjMod.exists_retract_forget_central (centralizer_centerLift hA N) Z.property i
     exact ⟨N, ⟨(centralizer (ProjMod.central A).essImage).isoMk φ⟩⟩
 
@@ -101,7 +103,7 @@ section Linear
 variable [Preadditive C] [MonoidalPreadditive C]
 
 instance centerLift_additive (hA : IsSeparableAlgebra A) : (centerLift hA).Additive where
-  map_add {X Y f g} := DrinfeldCenter.hom_ext (by
+  map_add {X Y f g} := (Center.forget _).map_injective (by
     change (toProjMod hA).map (f + g) = (toProjMod hA).map f + (toProjMod hA).map g
     exact Functor.map_add _)
 
@@ -112,7 +114,7 @@ instance toCentralizer_additive (hA : IsSeparableAlgebra A) : (toCentralizer hA)
 variable (k : Type*) [Field k] [Linear k C] [MonoidalLinear k C]
 
 instance centerLift_linear (hA : IsSeparableAlgebra A) : (centerLift hA).Linear k where
-  map_smul {X Y} f c := DrinfeldCenter.hom_ext (by
+  map_smul {X Y} f c := (Center.forget _).map_injective (by
     change (toProjMod hA).map (c • f) = c • (toProjMod hA).map f
     exact Functor.map_smul _ _ _)
 

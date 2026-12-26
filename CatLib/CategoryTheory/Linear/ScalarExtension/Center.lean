@@ -10,6 +10,7 @@ public import CatLib.CategoryTheory.Linear.ScalarExtension.Monoidal
 public import CatLib.TensorCategory.Center.Fusion
 
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 /-!
 # The Drinfeld centre and extension of scalars
 
@@ -26,7 +27,7 @@ images to a morphism of the centre of `C`.
 
 ## Main result
 
-* `CatLib.TensorCategory.DrinfeldCenter.exists_comp_comp_eq_of_scalarExt`: if every morphism of the
+* `CatLib.TensorCategory.Center.exists_comp_comp_eq_of_scalarExt`: if every morphism of the
   Drinfeld centre of the extension of scalars is von Neumann regular, so is every morphism of
   the Drinfeld centre of `C`.
 -/
@@ -46,41 +47,42 @@ variable {k : Type w} [CommRing k] {L : Type w'} [CommRing L] [Algebra k L] {C :
 variable (k L) in
 /-- The half-braiding of the image in the extension of scalars of an object of the Drinfeld
 centre: the images of the components of its half-braiding. -/
-noncomputable def centerHalfBraiding (Z : DrinfeldCenter C) :
-    HalfBraiding (⟨(DrinfeldCenter.forget C).obj Z⟩ : ScalarExt k L C) where
-  β U := (embedding k L C).mapIso (DrinfeldCenter.halfBraiding Z U.obj)
+noncomputable def centerHalfBraiding (Z : Center C) :
+    HalfBraiding (⟨Z.1⟩ : ScalarExt k L C) where
+  β U := (embedding k L C).mapIso (Z.2.β U.obj)
   monoidal U U' := by
     change homMk (1 : L) _ =
       homMk (1 : L) _ ≫ homMk (1 : L) _ ▷ U' ≫ homMk (1 : L) _ ≫ U ◁ homMk (1 : L) _ ≫
         homMk (1 : L) _
     rw [homMk_whiskerRight, whiskerLeft_homMk, homMk_comp_homMk, homMk_comp_homMk,
       homMk_comp_homMk, homMk_comp_homMk, mul_one, mul_one, mul_one, mul_one]
-    exact congrArg (homMk (k := k) (1 : L)) (DrinfeldCenter.halfBraiding_tensor Z U.obj U'.obj)
+    exact congrArg (homMk (k := k) (1 : L)) (Z.2.monoidal U.obj U'.obj)
   naturality {U U'} s := by
     induction s using hom_induction with
     | homMk a f =>
       change _ ◁ homMk a f ≫ homMk (1 : L) _ = homMk (1 : L) _ ≫ homMk a f ▷ _
       rw [whiskerLeft_homMk, homMk_whiskerRight, homMk_comp_homMk, homMk_comp_homMk, mul_one,
         one_mul]
-      exact congrArg (homMk (k := k) a) (DrinfeldCenter.halfBraiding_naturality Z f)
+      exact congrArg (homMk (k := k) a) (Z.2.naturality f)
     | add s t hs ht =>
       rw [MonoidalPreadditive.whiskerLeft_add, Preadditive.add_comp, hs, ht,
         MonoidalPreadditive.add_whiskerRight, Preadditive.comp_add]
 
 /-- The image in the extension of scalars of a morphism of the Drinfeld centre commutes with
 the half-braidings of the images. -/
-theorem centerHalfBraiding_comm {A B : DrinfeldCenter C} (φ : A ⟶ B) (U : ScalarExt k L C) :
-    (embedding k L C).map ((DrinfeldCenter.forget C).map φ) ▷ U ≫
+theorem centerHalfBraiding_comm {A B : Center C} (φ : A ⟶ B) (U : ScalarExt k L C) :
+    (embedding k L C).map ((Center.forget C).map φ) ▷ U ≫
         ((centerHalfBraiding k L B).β U).hom =
       ((centerHalfBraiding k L A).β U).hom ≫
-        U ◁ (embedding k L C).map ((DrinfeldCenter.forget C).map φ) := by
+        U ◁ (embedding k L C).map ((Center.forget C).map φ) := by
   change homMk (1 : L) _ ▷ U ≫ homMk (1 : L) _ = homMk (1 : L) _ ≫ U ◁ homMk (1 : L) _
   rw [homMk_whiskerRight, whiskerLeft_homMk, homMk_comp_homMk, homMk_comp_homMk]
-  exact congrArg (homMk (k := k) (1 * 1 : L)) (DrinfeldCenter.halfBraiding_comm φ U.obj)
+  exact congrArg (homMk (k := k) (1 * 1 : L)) (Center.Hom.comm φ U.obj)
 
 end ScalarExt
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 open ScalarExt
 
@@ -93,38 +95,42 @@ regular, then every morphism `φ` of the Drinfeld centre of `C` is regular: `φ 
 for some `ψ`. Here `ρ : L → k` is a `k`-linear map with `ρ 1 = 1`, and `ψ` is the image under
 `a ⊗ f ↦ ρ a • f` of a regular inverse of the image of `φ`. -/
 theorem exists_comp_comp_eq_of_scalarExt (ρ : L →ₗ[k] k) (hρ : ρ 1 = 1)
-    (hreg : ∀ {A B : DrinfeldCenter (ScalarExt k L C)} (φ : A ⟶ B),
+    (hreg : ∀ {A B : Center (ScalarExt k L C)} (φ : A ⟶ B),
       ∃ ψ : B ⟶ A, φ ≫ ψ ≫ φ = φ)
-    {A B : DrinfeldCenter C} (φ : A ⟶ B) : ∃ ψ : B ⟶ A, φ ≫ ψ ≫ φ = φ := by
-  let A' : DrinfeldCenter (ScalarExt k L C) := mk _ (centerHalfBraiding k L A)
-  let B' : DrinfeldCenter (ScalarExt k L C) := mk _ (centerHalfBraiding k L B)
-  let φ' : A' ⟶ B' := homMk ((embedding k L C).map ((forget C).map φ))
+    {A B : Center C} (φ : A ⟶ B) : ∃ ψ : B ⟶ A, φ ≫ ψ ≫ φ = φ := by
+  let A' : Center (ScalarExt k L C) := Sigma.mk _ (centerHalfBraiding k L A)
+  let B' : Center (ScalarExt k L C) := Sigma.mk _ (centerHalfBraiding k L B)
+  let φ' : A' ⟶ B' := Center.Hom.mk ((embedding k L C).map ((Center.forget C).map φ))
     (centerHalfBraiding_comm φ)
   obtain ⟨ψ', hψ'⟩ := hreg φ'
-  obtain ⟨g, hg⟩ : ∃ g : (⟨(forget C).obj B⟩ : ScalarExt k L C) ⟶ ⟨(forget C).obj A⟩,
+  obtain ⟨g, hg⟩ : ∃ g : (⟨B.1⟩ : ScalarExt k L C) ⟶ ⟨A.1⟩,
       g = (forget (ScalarExt k L C)).map ψ' := ⟨_, rfl⟩
   have h1 : ∀ U : C, g ▷ (⟨U⟩ : ScalarExt k L C) ≫
-      (embedding k L C).map (halfBraiding A U).hom =
-      (embedding k L C).map (halfBraiding B U).hom ≫ (⟨U⟩ : ScalarExt k L C) ◁ g := by
+      (embedding k L C).map (A.2.β U).hom =
+      (embedding k L C).map (B.2.β U).hom ≫ (⟨U⟩ : ScalarExt k L C) ◁ g := by
     intro U
     rw [hg]
-    exact halfBraiding_comm ψ' (⟨U⟩ : ScalarExt k L C)
-  have h2 : (embedding k L C).map ((forget C).map φ) ≫ g ≫
-      (embedding k L C).map ((forget C).map φ) = (embedding k L C).map ((forget C).map φ) := by
+    exact Center.Hom.comm ψ' (⟨U⟩ : ScalarExt k L C)
+  have h2 : (embedding k L C).map ((Center.forget C).map φ) ≫ g ≫
+      (embedding k L C).map ((Center.forget C).map φ) = (embedding k L C).map ((Center.forget C).map φ) := by
     rw [hg]
     exact congrArg (forget (ScalarExt k L C)).map hψ'
   clear hg
-  have hcomm : ∀ U : C, retract ρ g ▷ U ≫ (halfBraiding A U).hom =
-      (halfBraiding B U).hom ≫ U ◁ retract ρ g := by
+  have hcomm : ∀ U : C, retract ρ g ▷ U ≫ (A.2.β U).hom =
+      (B.2.β U).hom ≫ U ◁ retract ρ g := by
     intro U
     have h := congrArg (retract ρ) (h1 U)
-    rw [retract_comp_map, retract_map_comp, retract_whiskerRight, retract_whiskerLeft] at h
-    exact h
-  refine ⟨homMk (retract ρ g) hcomm, hom_ext ?_⟩
+    rw [retract_comp_map] at h
+    have r := retract_map_comp ρ (X := B.1 ⊗ U) (Y := (⟨U⟩ : ScalarExt k L C) ⊗ ⟨B.1⟩)
+      (B.2.β U).hom ((⟨U⟩ : ScalarExt k L C) ◁ g)
+    have hr := h.trans r
+    rw [retract_whiskerRight, retract_whiskerLeft] at hr
+    exact hr
+  refine ⟨Center.Hom.mk (retract ρ g) hcomm, (Center.forget _).map_injective ?_⟩
   have h := congrArg (retract ρ) h2
   rw [retract_map_comp_comp, retract_map ρ hρ] at h
   exact h
 
-end DrinfeldCenter
+end Center
 
 end CatLib.TensorCategory

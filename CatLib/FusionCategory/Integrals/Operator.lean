@@ -34,7 +34,7 @@ theorem operate_natural (t : 𝟙_ C ⟶ A) {X Y : C} (f : X ⟶ Y) :
 
 theorem adjointAction_one : adjointAction k a (𝟙_ C) = (ρ_ A).hom ≫ ε₀ := by
   unfold adjointAction
-  rw [halfBraiding_unit]
+  rw [HalfBraiding.β_unit_hom]
   monoidal
 
 theorem operate_one (t : 𝟙_ C ⟶ A) : operate k a t (𝟙_ C) = t ≫ ε₀ := by

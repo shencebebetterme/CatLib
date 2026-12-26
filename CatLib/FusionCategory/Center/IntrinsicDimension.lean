@@ -25,15 +25,6 @@ set_option maxHeartbeats 550000
 
 variable (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* C] [FusionCategory k C]
 
-private theorem centerDim [P : Preadditive (CatLib.TensorCategory.DrinfeldCenter C)]
-    [L : Linear k (CatLib.TensorCategory.DrinfeldCenter C)] [R : RightRigidCategory (CatLib.TensorCategory.DrinfeldCenter C)]
-    (h : CatLib.TensorCategory.DrinfeldCenter.IsInherited k C) (hZ : CatLib.AdmitsFusion k (CatLib.TensorCategory.DrinfeldCenter C)) :
-    CatLib.TensorCategory.globalDim k (CatLib.TensorCategory.DrinfeldCenter C) = CatLib.TensorCategory.globalDim k C ^ 2 := by
-  obtain rfl : P = CatLib.TensorCategory.DrinfeldCenter.instPreadditive := h.preadditive_eq
-  obtain rfl : L = CatLib.TensorCategory.DrinfeldCenter.instLinear k := h.linear_eq
-  let := AdmitsFusion.ofExisting k C
-  exact CatLib.TensorCategory.globalDim_drinfeldCenter_of_isFusion k C
-
 /-- In any characteristic, a fusion center has dimension equal to the
 square of the intrinsic dimension of its underlying fusion category. -/
 theorem FusionCategory.intrinsicDim_center_of_isFusion [IsFusionCategory k (Center C)] :
@@ -41,11 +32,9 @@ theorem FusionCategory.intrinsicDim_center_of_isFusion [IsFusionCategory k (Cent
     intrinsicDim k (Center C) = intrinsicDim k C ^ 2 := by
   let := FusionCategory.ofExisting k (Center C)
   rw [← QuantumTopology.globalDim, ← QuantumTopology.globalDim]
-  refine @centerDim k _ _ C _ _ (inferInstanceAs (Preadditive (Center C)))
-    (inferInstanceAs (Linear k (Center C))) (centerRigid (C := C)).toRightRigidCategory
-    ?_ ?_
-  · exact ⟨fun f g => rfl, fun r f => rfl⟩
-  · exact AdmitsFusion.ofExisting k (Center C)
+  let := AdmitsFusion.ofExisting k C
+  let := AdmitsFusion.ofExisting k (Center C)
+  exact CatLib.TensorCategory.globalDim_drinfeldCenter_of_isFusion k C
 
 theorem FusionCategory.intrinsicDim_center_of_ne_zero (h : intrinsicDim k C ≠ 0) :
     letI := fusionCategory_center_of_intrinsicDim_ne_zero k C h

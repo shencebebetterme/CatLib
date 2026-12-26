@@ -35,7 +35,7 @@ theorem halfBraiding_component_closure (Z : Center C) {L : C}
   let cup := η_ L T
   let cap := ε_ L T
   have slide := Z.2.naturality cup
-  rw [halfBraiding_unit Z] at slide
+  rw [Z.2.β_unit_hom] at slide
   calc
     _ = 𝟙 L ⊗≫ L ◁ cup ⊗≫ (i ▷ L ≫ (Z.2.β L).hom) ▷ T ⊗≫
         L ◁ (Z.2.β T).hom ⊗≫ (L ⊗ T) ◁ q ⊗≫ L ◁ cap ⊗≫ 𝟙 L := by

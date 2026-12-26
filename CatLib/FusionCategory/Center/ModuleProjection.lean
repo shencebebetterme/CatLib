@@ -34,7 +34,7 @@ private theorem cross_cup :
       (λ_ Z.1).inv ≫ η_ X Y ▷ Z.1 ≫ (α_ X Y Z.1).hom ≫
         X ◁ (Z.2.β Y).inv ≫ (α_ X Z.1 Y).inv := by
   have eq := Z.2.naturality (η_ X Y)
-  rw [Z.2.monoidal, halfBraiding_unit Z] at eq
+  rw [Z.2.monoidal, Z.2.β_unit_hom] at eq
   calc
     _ = (ρ_ Z.1).inv ≫ (Z.1 ◁ η_ X Y ≫ (α_ _ _ _).inv ≫
         (Z.2.β X).hom ▷ Y ≫ (α_ _ _ _).hom ≫ X ◁ (Z.2.β Y).hom ≫ (α_ _ _ _).inv) ≫

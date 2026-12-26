@@ -19,7 +19,7 @@ public import CatLib.TensorCategory.Center.Fusion
 double braiding with every object is the identity is a finite direct sum of copies of the
 unit object, as soon as every object of `C` carries a free half-braiding. This file restates
 the result for the notions of the library: `CatLib.TensorCategory.HasTrivialMugerCenter` of
-`CatLib.TensorCategory.DrinfeldCenter C`. The free half-braidings are supplied by conjugation coends
+`CategoryTheory.Center C`. The free half-braidings are supplied by conjugation coends
 (`CategoryTheory.ConjCoend`), which exist in a finite split semisimple rigid category.
 -/
 
@@ -53,17 +53,18 @@ end CenterTransparent
 
 namespace CatLib.TensorCategory
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
 /-- A transparent object of the Drinfeld centre centralizes every object of Mathlib's centre,
 in terms of half-braidings. -/
-theorem halfBraiding_comp_of_mugerCenter (A : DrinfeldCenter C)
-    (hA : mugerCenter (DrinfeldCenter C) A) (F : Center C) :
+theorem halfBraiding_comp_of_mugerCenter (A : Center C)
+    (hA : mugerCenter (Center C) A) (F : Center C) :
     ((show Center C from A).2.β F.1).hom ≫ (F.2.β (show Center C from A).1).hom =
       𝟙 ((show Center C from A).1 ⊗ F.1) :=
-  congrArg (forget C).map (hA (show DrinfeldCenter C from F) trivial)
+  congrArg (Center.forget C).map (hA (show Center C from F) trivial)
 
 variable [Preadditive C] [MonoidalPreadditive C]
 
@@ -77,11 +78,11 @@ theorem hasTrivialMugerCenter_of_free
     (hsplit : ∀ W : C, Nonempty (CenterTransparent.UnitSplitting W))
     (hc : ∀ (V : C) (c : 𝟙_ C ⟶ 𝟙_ C),
       V ◁ c ≫ (ρ_ V).hom ≫ (λ_ V).inv = (ρ_ V).hom ≫ (λ_ V).inv ≫ c ▷ V) :
-    HasTrivialMugerCenter (DrinfeldCenter C) := by
+    HasTrivialMugerCenter (Center C) := by
   intro A hA
   obtain ⟨n, ι, π, h1, h2, h3⟩ := CenterTransparent.exists_unit_decomposition_of_centralize
     hfree hsplit hc (show Center C from A) (halfBraiding_comp_of_mugerCenter A hA)
-  let b : Bicone (fun _ : Fin n => 𝟙_ (DrinfeldCenter C)) :=
+  let b : Bicone (fun _ : Fin n => 𝟙_ (Center C)) :=
     { pt := A
       π := π
       ι := ι
@@ -91,10 +92,10 @@ theorem hasTrivialMugerCenter_of_free
           rw [dite_eq_left rfl, eqToHom_refl]
           exact h1 s
         · rw [dite_eq_right h]
-          refine hom_ext ?_
+          refine (Center.forget _).map_injective ?_
           rw [forget_map_zero]
           exact h2 s t h }
-  refine ⟨n, b, ⟨isBilimitOfTotal b (hom_ext ?_)⟩, ⟨Iso.refl _⟩⟩
+  refine ⟨n, b, ⟨isBilimitOfTotal b ((Center.forget _).map_injective ?_)⟩, ⟨Iso.refl _⟩⟩
   rw [Functor.map_sum]
   exact h3
 
@@ -109,7 +110,7 @@ theorem hasTrivialMugerCenter_of_free_of_family {k : Type*} [Semiring k] [Linear
     (hd : ∀ Z : C, Nonempty (Decomposition X Z)) (i₀ : ι) (e₀ : X i₀ ≅ 𝟙_ C)
     (hfree : ∀ V : C, ∃ (F : Center C) (u : tensorLeft V ⟶ tensorRight F.1),
       CenterTransparent.IsFreeHalfBraiding V F u) :
-    HasTrivialMugerCenter (DrinfeldCenter C) := by
+    HasTrivialMugerCenter (Center C) := by
   have h₁ : ∀ c : 𝟙_ C ⟶ 𝟙_ C, ∃ a : k, c = a • 𝟙 (𝟙_ C) := by
     intro c
     obtain ⟨a, ha⟩ := hs i₀ (e₀.hom ≫ c ≫ e₀.inv)
@@ -132,7 +133,7 @@ theorem hasTrivialMugerCenter_of_conjCoend [LeftRigidCategory C] {k : Type*} [Se
     (hs : ∀ i (f : X i ⟶ X i), ∃ c : k, f = c • 𝟙 (X i))
     (hd : ∀ Z : C, Nonempty (Decomposition X Z)) (i₀ : ι) (e₀ : X i₀ ≅ 𝟙_ C)
     (hK : ∀ V : C, Nonempty (ConjCoend V)) :
-    HasTrivialMugerCenter (DrinfeldCenter C) :=
+    HasTrivialMugerCenter (Center C) :=
   hasTrivialMugerCenter_of_free_of_family o hs hd i₀ e₀
     (CenterTransparent.exists_isFreeHalfBraiding_of_conjCoend hK)
 
@@ -145,10 +146,10 @@ object. The conjugation coend of `V` is the induced object `⨁ᵢ (X i)ᘁ ⊗ 
 theorem hasTrivialMugerCenter_of_isSplitSemisimple [RigidCategory C] [HasFiniteBiproducts C]
     {k : Type*} [Semiring k] [Linear k C] [MonoidalLinear k C] {ι : Type*} [Fintype ι]
     {X : ι → C} (h : CenterInduction.IsSplitSemisimple k X) (i₀ : ι) (e₀ : X i₀ ≅ 𝟙_ C) :
-    HasTrivialMugerCenter (DrinfeldCenter C) :=
+    HasTrivialMugerCenter (Center C) :=
   hasTrivialMugerCenter_of_conjCoend h.orth h.scalar h.decomp i₀ e₀
     fun V => ⟨CenterInduction.conjCoend (fun i => (X i)ᘁ) V h⟩
 
-end DrinfeldCenter
+end Center
 
 end CatLib.TensorCategory

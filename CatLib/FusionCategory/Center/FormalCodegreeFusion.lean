@@ -77,7 +77,7 @@ theorem transfer_unit_general (p : PivotalStructure C) (Z : Center C) (f : Z.1 �
   have hdim : p.dim V = 1 := p.dim_unit
   have hv : η_ V B ≫ pivotalCap p V = 𝟙 V := congrArg End.asHom hdim
   unfold transfer closeStrand
-  rw [show (Z.2.β (𝟙_ C)).hom = _ from halfBraiding_unit Z]
+  rw [Z.2.β_unit_hom]
   calc
     _ = 𝟙 Z.1 ⊗≫ (Z.1 ◁ η_ V B ≫ f ▷ (V ⊗ B)) ⊗≫ pivotalCap p V := by dsimp only [V, B]; monoidal
     _ = f ≫ (η_ V B ≫ pivotalCap p V) := by rw [whisker_exchange]; dsimp only [V]; monoidal

@@ -15,6 +15,7 @@ public import CatLib.TensorCategory.StrongFrobenius.Core
 public import CatLib.FusionCategory.Witt.DeligneFPdim
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # A fusion category as the modules over a canonical algebra
@@ -180,35 +181,35 @@ algebra `A` isomorphic to it: there is a braided functor `Φ` to the centre of `
 `x₂`, and an equivalence `K` from the modules over `A` to `F` that carries the free module on `X` to
 `Φ X`. -/
 theorem exists_equivalence [ι₂.Full] (hA : IsCondensable ℂ A) (i : canonicalAlgebra ι₁ ι₂ T ≅ A)
-    [IsMonHom i.hom] (x₁ : RevBraided M₁ ⥤ DrinfeldCenter F) [x₁.Braided] [x₁.Additive]
-    [x₁.Linear ℂ] [(x₁ ⋙ DrinfeldCenter.forget F).Full] [(x₁ ⋙ DrinfeldCenter.forget F).Faithful]
-    (x₂ : M₂ ⥤ DrinfeldCenter F) [x₂.Braided] [x₂.Additive] [x₂.Linear ℂ]
-    [(x₂ ⋙ DrinfeldCenter.forget F).Full] [(x₂ ⋙ DrinfeldCenter.forget F).Faithful]
+    [IsMonHom i.hom] (x₁ : RevBraided M₁ ⥤ Center F) [x₁.Braided] [x₁.Additive]
+    [x₁.Linear ℂ] [(x₁ ⋙ Center.forget F).Full] [(x₁ ⋙ Center.forget F).Faithful]
+    (x₂ : M₂ ⥤ Center F) [x₂.Braided] [x₂.Additive] [x₂.Linear ℂ]
+    [(x₂ ⋙ Center.forget F).Full] [(x₂ ⋙ Center.forget F).Faithful]
     (hc : ∀ X Y, Centralize (x₁.obj X) (x₂.obj Y))
-    (hσ : MonoidallyIso (RevBraided.toRev ι₁ ⋙ x₁ ⋙ DrinfeldCenter.forget F)
-      (ι₂ ⋙ x₂ ⋙ DrinfeldCenter.forget F))
-    (hJ : ∀ X Y, Nonempty ((x₁ ⋙ DrinfeldCenter.forget F).obj X ≅
-      (x₂ ⋙ DrinfeldCenter.forget F).obj Y) → ∃ b : B, Nonempty (Y ≅ ι₂.obj b))
+    (hσ : MonoidallyIso (RevBraided.toRev ι₁ ⋙ x₁ ⋙ Center.forget F)
+      (ι₂ ⋙ x₂ ⋙ Center.forget F))
+    (hJ : ∀ X Y, Nonempty ((x₁ ⋙ Center.forget F).obj X ≅
+      (x₂ ⋙ Center.forget F).obj Y) → ∃ b : B, Nonempty (Y ≅ ι₂.obj b))
     (hF : FPdimCat ℂ F * FPdimCat ℂ B ≤ FPdimCat ℂ M₁ * FPdimCat ℂ M₂) :
-    ∃ (Φ : P ⥤ DrinfeldCenter F) (_ : Φ.Braided) (K : ProjMod A ⥤ F) (_ : K.Monoidal),
-      Φ.Additive ∧ Φ.Linear ℂ ∧ MonoidallyIso (T ⋙ Φ) (x₁.prod x₂ ⋙ tensor (DrinfeldCenter F)) ∧
+    ∃ (Φ : P ⥤ Center F) (_ : Φ.Braided) (K : ProjMod A ⥤ F) (_ : K.Monoidal),
+      Φ.Additive ∧ Φ.Linear ℂ ∧ MonoidallyIso (T ⋙ Φ) (x₁.prod x₂ ⋙ tensor (Center F)) ∧
         K.IsEquivalence ∧ K.Additive ∧ K.Linear ℂ ∧
-          MonoidallyIso (ProjMod.free A ⋙ K) (Φ ⋙ DrinfeldCenter.forget F) := by
-  let U := DrinfeldCenter.forget F
+          MonoidallyIso (ProjMod.free A ⋙ K) (Φ ⋙ Center.forget F) := by
+  let U := Center.forget F
   have : HasFiniteBiproducts F := AdmitsLocallyFinite.hasFiniteBiproducts ℂ F
-  have : HasFiniteBiproducts (DrinfeldCenter F) := CenterBiproduct.hasFiniteBiproducts
+  have : HasFiniteBiproducts (Center F) := CenterBiproduct.hasFiniteBiproducts
   obtain ⟨Φ, _, _, _, hΦ⟩ := hT.out.exists_extension_monoidallyIso hb.out x₁ x₂ hc
   let J := (RevBraided.toRev ι₁).prod ι₂
   let S := (ι₂ ⋙ x₂) ⋙ U
-  have h₁ : MonoidallyIso ((J ⋙ T) ⋙ Φ ⋙ U) (J ⋙ ((x₁.prod x₂ ⋙ tensor (DrinfeldCenter F)) ⋙ U)) :=
+  have h₁ : MonoidallyIso ((J ⋙ T) ⋙ Φ ⋙ U) (J ⋙ ((x₁.prod x₂ ⋙ tensor (Center F)) ⋙ U)) :=
     (MonoidallyIso.assoc J T (Φ ⋙ U)).trans
       (((MonoidallyIso.assoc T Φ U).symm.trans (hΦ.comp_right U)).comp_left J)
-  have h₂ : MonoidallyIso (J ⋙ ((x₁.prod x₂ ⋙ tensor (DrinfeldCenter F)) ⋙ U))
-      (((RevBraided.toRev ι₁ ⋙ x₁).prod (ι₂ ⋙ x₂) ⋙ tensor (DrinfeldCenter F)) ⋙ U) :=
-    (MonoidallyIso.assoc J (x₁.prod x₂ ⋙ tensor (DrinfeldCenter F)) U).symm.trans
-      (((MonoidallyIso.assoc J (x₁.prod x₂) (tensor (DrinfeldCenter F))).symm.trans
+  have h₂ : MonoidallyIso (J ⋙ ((x₁.prod x₂ ⋙ tensor (Center F)) ⋙ U))
+      (((RevBraided.toRev ι₁ ⋙ x₁).prod (ι₂ ⋙ x₂) ⋙ tensor (Center F)) ⋙ U) :=
+    (MonoidallyIso.assoc J (x₁.prod x₂ ⋙ tensor (Center F)) U).symm.trans
+      (((MonoidallyIso.assoc J (x₁.prod x₂) (tensor (Center F))).symm.trans
         ((MonoidallyIso.prod_comp (RevBraided.toRev ι₁) ι₂ x₁ x₂).comp_right _)).comp_right U)
-  have h₃ := DrinfeldCenter.monoidallyIso_prod_tensor (RevBraided.toRev ι₁ ⋙ x₁) (ι₂ ⋙ x₂)
+  have h₃ := Center.monoidallyIso_prod_tensor (RevBraided.toRev ι₁ ⋙ x₁) (ι₂ ⋙ x₂)
     ((MonoidallyIso.assoc (RevBraided.toRev ι₁) x₁ U).trans
       (hσ.trans (MonoidallyIso.assoc ι₂ x₂ U).symm))
   have h₄ : MonoidallyIso (pairFunctor ι₁ ι₂ T ⋙ Φ ⋙ U) (tensor B ⋙ S) :=

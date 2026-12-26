@@ -9,6 +9,7 @@ The components of a symmetric multifusion category are categories of representat
 public import CatLib.TwoCategory.EmergentFermions.Deligne.SuperTannakian
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # Components of symmetric multifusion categories
@@ -63,7 +64,7 @@ theorem whiskerRight_eq_zero_iff [Preadditive E] {X Y : E} (f : X ⟶ Y) :
 /-- The projection to a diagonal component. -/
 noncomputable abbrev toComponent :
     E ⥤ (componentSubcategory (R.r ≫ R.i) (R.r ≫ R.i)).FullSubcategory :=
-  DrinfeldCenter.ofBraided E ⋙ ComponentCenter.restrict R
+  Center.ofBraided E ⋙ ComponentCenter.restrict R
 
 open ComponentCenter in
 /-- The projection to a diagonal component respects the braidings. -/

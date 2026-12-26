@@ -10,6 +10,7 @@ public import CatLib.Modular.Data.FormalCodegree
 public import CatLib.Modular.Cyclotomic
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-!
@@ -24,10 +25,10 @@ Corollary 8.18.2 of Etingof–Gelaki–Nikshych–Ostrik, squared.
 The proof feeds the numerical theorem `ModularData.isIntegral_pow_five_div_sq_orderOf_of_center`
 with the data of `C` and of its Drinfeld centre `Z(C)`: the Anderson–Moore–Vafa equations of the
 twists (`CatLib.TensorCategory.amv_equation`), the modular data of `Z(C)` for the twist of its pivotal
-structure (`CatLib.TensorCategory.DrinfeldCenter.isModular_pivotalTwist`), whose dimension is `D ^ 2`
-(`CatLib.TensorCategory.DrinfeldCenter.categoryDim_eq_sq`), the multiplicities of the forgetful functor
+structure (`CatLib.TensorCategory.Center.isModular_pivotalTwist`), whose dimension is `D ^ 2`
+(`CatLib.TensorCategory.Center.categoryDim_eq_sq`), the multiplicities of the forgetful functor
 `Z(C) ⥤ C` (`CenterInduction.forgetMult`) and the embedding of the classes of simple
-objects of `C` in those of `Z(C)` given by the braiding (`CatLib.TensorCategory.DrinfeldCenter.ofBraidedClass`).
+objects of `C` in those of `Z(C)` given by the braiding (`CatLib.TensorCategory.Center.ofBraidedClass`).
 -/
 
 open CatLib.ChosenPivotal (pivotalIso pivotalIso_naturality)
@@ -58,13 +59,13 @@ theorem IsPremodular.isIntegral_pow_five_div_sq_orderOf_twistScalar [Fintype (Si
   have hsph : TraceSpherical C := hR.isSpherical_twistPivotal
   have hdim : ChosenPivotal.categoryDim k (fun a : SimpleClass C => a.rep) ≠ 0 :=
     ChosenPivotal.categoryDim_out_ne_zero k
-  have hZ : AdmitsFusion k (DrinfeldCenter C) := DrinfeldCenter.isFusion_of_isFusion k hC hdim
-  have hmod : IsModular k (pivotalTwist (DrinfeldCenter C) pivotalIso pivotalIso_naturality) :=
-    DrinfeldCenter.isModular_pivotalTwist k hC hdim
-  have hfinZ : Finite (SimpleClass (DrinfeldCenter C)) :=
+  have hZ : AdmitsFusion k (Center C) := Center.isFusion_of_isFusion k hC hdim
+  have hmod : IsModular k (pivotalTwist (Center C) pivotalIso pivotalIso_naturality) :=
+    Center.isModular_pivotalTwist k hC hdim
+  have hfinZ : Finite (SimpleClass (Center C)) :=
     SimpleClass.finite_of_admits k _
-  let _ : Fintype (SimpleClass (DrinfeldCenter C)) := Fintype.ofFinite _
-  have hRZ : IsRibbon (pivotalTwist (DrinfeldCenter C) pivotalIso pivotalIso_naturality) := hmod.1.2
+  let _ : Fintype (SimpleClass (Center C)) := Fintype.ofFinite _
+  have hRZ : IsRibbon (pivotalTwist (Center C) pivotalIso pivotalIso_naturality) := hmod.1.2
   -- the twists as units, and the Anderson–Moore–Vafa equations
   have hb := fun z : SimpleClass C => AdmitsLocallyFinite.bijective_algebraMap_end k z.rep
   let T : SimpleClass C → kˣ := fun x => Units.mk0 _ (twistScalar_out_ne_zero k θ x)
@@ -81,11 +82,11 @@ theorem IsPremodular.isIntegral_pow_five_div_sq_orderOf_twistScalar [Fintype (Si
       (fun x => (twistScalar_smul_id k θ (hb x)).symm) i j m r
     simpa [T, Units.coe_prod] using this
   -- the dimension of the centre
-  have hD : ∑ z : SimpleClass (DrinfeldCenter C),
-      ribbonScalarDim k (pivotalTwist (DrinfeldCenter C)
+  have hD : ∑ z : SimpleClass (Center C),
+      ribbonScalarDim k (pivotalTwist (Center C)
         pivotalIso pivotalIso_naturality) z.rep ^ 2 =
         (∑ a : SimpleClass C, ribbonScalarDim k θ a.rep ^ 2) ^ 2 := by
-    have h1 := DrinfeldCenter.categoryDim_eq_sq k hC hdim
+    have h1 := Center.categoryDim_eq_sq k hC hdim
     unfold ChosenPivotal.categoryDim at h1
     rw [finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype] at h1
     have h2 : ∀ a : SimpleClass C, ribbonScalarDim k θ a.rep = ChosenPivotal.scalarRightDim k a.rep :=
@@ -93,23 +94,23 @@ theorem IsPremodular.isIntegral_pow_five_div_sq_orderOf_twistScalar [Fintype (Si
     simp only [ribbonScalarDim_pivotalTwist, h2]
     exact h1
   -- the embedding
-  have hgmul' : ∀ (x y : SimpleClass C) (w : SimpleClass (DrinfeldCenter C)),
-      w ∉ Set.range (DrinfeldCenter.ofBraidedClass k (C := C)) →
-      fusionMultiplicity k (DrinfeldCenter.ofBraidedClass k x).rep
-        (DrinfeldCenter.ofBraidedClass k y).rep w.rep = 0 := by
+  have hgmul' : ∀ (x y : SimpleClass C) (w : SimpleClass (Center C)),
+      w ∉ Set.range (Center.ofBraidedClass k (C := C)) →
+      fusionMultiplicity k (Center.ofBraidedClass k x).rep
+        (Center.ofBraidedClass k y).rep w.rep = 0 := by
     intro x y w hw
-    rw [DrinfeldCenter.fusionCoeff_out_ofBraidedClass]
+    rw [Center.fusionCoeff_out_ofBraidedClass]
     refine Finset.sum_eq_zero fun c _ => ?_
     rw [ite_eq_right fun hc => hw ⟨c, hc⟩, mul_zero]
   have key := ModularData.isIntegral_pow_five_div_sq_orderOf_of_center
     (N := fun x y z : SimpleClass C => fusionMultiplicity k x.rep y.rep z.rep)
     (dual := SimpleClass.dual k) (one := SimpleClass.unit C k) (T := T)
-    (M := fun x y z : SimpleClass (DrinfeldCenter C) => fusionMultiplicity k x.rep y.rep z.rep)
-    (dualJ := SimpleClass.dual k) (oneJ := SimpleClass.unit (DrinfeldCenter C) k)
-    (S := sMatrix k (pivotalTwist (DrinfeldCenter C) pivotalIso pivotalIso_naturality))
-    (dJ := fun z => ribbonScalarDim k (pivotalTwist (DrinfeldCenter C)
+    (M := fun x y z : SimpleClass (Center C) => fusionMultiplicity k x.rep y.rep z.rep)
+    (dualJ := SimpleClass.dual k) (oneJ := SimpleClass.unit (Center C) k)
+    (S := sMatrix k (pivotalTwist (Center C) pivotalIso pivotalIso_naturality))
+    (dJ := fun z => ribbonScalarDim k (pivotalTwist (Center C)
       pivotalIso pivotalIso_naturality) z.rep)
-    (Fm := CenterInduction.forgetMult k) (g := DrinfeldCenter.ofBraidedClass k)
+    (Fm := CenterInduction.forgetMult k) (g := Center.ofBraidedClass k)
     (SimpleClass.dual_involutive k) (SimpleClass.fusionCoeff_dual_frobenius k)
     (fun x y z => fusionCoeff_comm k x.rep y.rep z.rep) hamv
     (hmod.isUnit_det_sMatrix k) (SimpleClass.dual_involutive k)
@@ -122,9 +123,9 @@ theorem IsPremodular.isIntegral_pow_five_div_sq_orderOf_twistScalar [Fintype (Si
     (fun x hx => by rw [CenterInduction.forgetMult_unit, ite_eq_right hx])
     (CenterInduction.forgetMult_dual k) (CenterInduction.sum_fusionCoeff_mul_forgetMult k)
     (CenterInduction.sum_forgetMult_mul_forgetMult' k)
-    (DrinfeldCenter.ofBraidedClass_injective k) (DrinfeldCenter.ofBraidedClass_unit k)
-    (DrinfeldCenter.ofBraidedClass_dual k)
-    (DrinfeldCenter.fusionCoeff_out_ofBraidedClass_ofBraidedClass k) hgmul' hD m
+    (Center.ofBraidedClass_injective k) (Center.ofBraidedClass_unit k)
+    (Center.ofBraidedClass_dual k)
+    (Center.fusionCoeff_out_ofBraidedClass_ofBraidedClass k) hgmul' hD m
   have hord : orderOf (T m) = orderOf (twistScalar k θ m.rep) := (orderOf_units (y := T m)).symm
   rw [hord] at key
   exact key

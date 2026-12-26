@@ -4,11 +4,12 @@ Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
 public import CatLib.TensorCategory.Semisimple.Criteria
-public import CatLib.TensorCategory.Center.Semisimple.Rigid
+public import CatLib.TensorCategory.Center.Fusion.Rigid
 public import CatLib.TensorCategory.UnitScalar
 public import CatLib.TensorCategory.Center.Semisimple.Projector
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-!
@@ -21,7 +22,8 @@ morphism times the sum of the products of the two dimensions of the members.
 
 open CategoryTheory MonoidalCategory ExactPairing
 
-namespace CatLib.FusionCategory.DrinfeldCenter
+namespace CatLib.FusionCategory.Center
+open CategoryTheory.Center
 
 universe w v u
 
@@ -29,10 +31,10 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RightRigidCategory 
 
 /-- A spectator slides out of a closed loop. -/
 theorem loopVia_conjBraiding_whiskerRight {D : C} (ψ : D ≅ ((Dᘁ)ᘁ : C))
-    {X Y : DrinfeldCenter C} (R : DrinfeldCenter C) (f : X.1 ⟶ Y.1) :
+    {X Y : Center C} (R : Center C) (f : X.1 ⟶ Y.1) :
     loopVia ψ (conjBraiding (X := X ⊗ R) (Y := Y ⊗ R) (f ▷ R.1) D) =
       loopVia ψ (conjBraiding f D) ▷ R.1 := by
-  have h1 : (R.2.β (𝟙_ C)).hom = (ρ_ R.1).hom ≫ (λ_ R.1).inv := halfBraiding_unit R.2
+  have h1 : (R.2.β (𝟙_ C)).hom = (ρ_ R.1).hom ≫ (λ_ R.1).inv := HalfBraiding.β_unit_hom R.2
   have hcup : R.1 ◁ η_ D (Dᘁ : C) ⊗≫ (R.2.β D).hom ▷ (Dᘁ : C) =
       𝟙 _ ⊗≫ η_ D (Dᘁ : C) ▷ R.1 ⊗≫ D ◁ (R.2.β (Dᘁ : C)).inv ⊗≫ 𝟙 _ := by
     have h := R.2.naturality (η_ D (Dᘁ : C))
@@ -90,30 +92,32 @@ variable {k : Type*} [Field k] [Preadditive C] [Linear k C] [MonoidalPreadditive
   {δ : ι → k}
 
 /-- Averaging commutes with a spectator on the right. -/
-theorem average_whiskerRight {X Y : DrinfeldCenter C} (R : DrinfeldCenter C) (f : X.1 ⟶ Y.1) :
+theorem average_whiskerRight {X Y : Center C} (R : Center C) (f : X.1 ⟶ Y.1) :
     average s ψ δ (X := X ⊗ R) (Y := Y ⊗ R) (f ▷ R.1) = average s ψ δ f ▷ R.1 := by
   simp only [average, loopVia_conjBraiding_whiskerRight, sum_whiskerRight,
     MonoidalLinear.smul_whiskerRight]
 
 variable [LeftRigidCategory C]
 
+local instance : RigidCategory C where
+
 /-- The left quantum trace of an average. -/
 theorem leftQuantumTrace_average [HasScalarEnd k (𝟙_ C)] (e : ι → k)
-    (he : ∀ i, quantumTraceToDoubleDual (ψ i).hom = e i • 𝟙 (𝟙_ C)) (X : DrinfeldCenter C)
+    (he : ∀ i, quantumTraceToDoubleDual (ψ i).hom = e i • 𝟙 (𝟙_ C)) (X : Center C)
     (m : X.1 ⟶ ((X.1)ᘁ)ᘁ) :
     quantumTraceToDoubleDual (average s ψ δ (X := X) (Y := (Xᘁ)ᘁ) m) =
       (∑ i, δ i * e i) • quantumTraceToDoubleDual m := by
   obtain ⟨c, hc⟩ : ∃ c : k, quantumTraceToDoubleDual m = c • 𝟙 (𝟙_ C) :=
     ⟨_, (HasScalarEnd.smul_id _).symm⟩
-  let η' : 𝟙_ (DrinfeldCenter C) ⟶ X ⊗ Xᘁ := η_ X Xᘁ
-  let ε' : (Xᘁ)ᘁ ⊗ Xᘁ ⟶ 𝟙_ (DrinfeldCenter C) := ε_ Xᘁ (Xᘁ)ᘁ
+  let η' : 𝟙_ (Center C) ⟶ X ⊗ Xᘁ := η_ X Xᘁ
+  let ε' : (Xᘁ)ᘁ ⊗ Xᘁ ⟶ 𝟙_ (Center C) := ε_ Xᘁ (Xᘁ)ᘁ
   have h1 : average s ψ δ (η'.f ≫ m ▷ ((X.1)ᘁ : C) ≫ ε'.f) =
       η'.f ≫ average s ψ δ (X := X ⊗ Xᘁ) (Y := (Xᘁ)ᘁ ⊗ Xᘁ) (m ▷ ((X.1)ᘁ : C)) ≫ ε'.f :=
     average_comp s ψ δ η' _ ε'
-  have h2 : average s ψ δ (c • 𝟙 (𝟙_ (DrinfeldCenter C))).f =
-      (∑ i, δ i * e i) • (c • 𝟙 (𝟙_ (DrinfeldCenter C))).f :=
+  have h2 : average s ψ δ (c • 𝟙 (𝟙_ (Center C))).f =
+      (∑ i, δ i * e i) • (c • 𝟙 (𝟙_ (Center C))).f :=
     average_hom s ψ δ e he _
-  have h3 : η'.f ≫ m ▷ ((X.1)ᘁ : C) ≫ ε'.f = (c • 𝟙 (𝟙_ (DrinfeldCenter C))).f := hc
+  have h3 : η'.f ≫ m ▷ ((X.1)ᘁ : C) ≫ ε'.f = (c • 𝟙 (𝟙_ (Center C))).f := hc
   have h4 : average s ψ δ (X := X ⊗ Xᘁ) (Y := (Xᘁ)ᘁ ⊗ Xᘁ) (m ▷ ((X.1)ᘁ : C)) =
       average s ψ δ (X := X) (Y := (Xᘁ)ᘁ) m ▷ ((X.1)ᘁ : C) :=
     average_whiskerRight (X := X) (Y := (Xᘁ)ᘁ) Xᘁ m
@@ -121,9 +125,9 @@ theorem leftQuantumTrace_average [HasScalarEnd k (𝟙_ C)] (e : ι → k)
     _ = η'.f ≫ (average s ψ δ (X := X) (Y := (Xᘁ)ᘁ) m ▷ ((X.1)ᘁ : C)) ≫ ε'.f := rfl
     _ = average s ψ δ (η'.f ≫ m ▷ ((X.1)ᘁ : C) ≫ ε'.f) :=
       ((congrArg (fun g => η'.f ≫ g ≫ ε'.f) h4).symm.trans h1.symm)
-    _ = (∑ i, δ i * e i) • (c • 𝟙 (𝟙_ (DrinfeldCenter C))).f :=
-      (congrArg (average s ψ δ (X := 𝟙_ (DrinfeldCenter C)) (Y := 𝟙_ (DrinfeldCenter C))) h3).trans
+    _ = (∑ i, δ i * e i) • (c • 𝟙 (𝟙_ (Center C))).f :=
+      (congrArg (average s ψ δ (X := 𝟙_ (Center C)) (Y := 𝟙_ (Center C))) h3).trans
         h2
     _ = _ := congrArg _ hc.symm
 
-end CatLib.FusionCategory.DrinfeldCenter
+end CatLib.FusionCategory.Center

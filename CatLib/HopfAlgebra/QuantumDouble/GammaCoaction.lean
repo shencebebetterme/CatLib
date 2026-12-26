@@ -83,7 +83,7 @@ theorem coaction_counit (z : Z.1.V) :
   change TensorProduct.lid k Z.1.V (TensorProduct.map (counit (R := k) (A := H))
     LinearMap.id (coaction k H Z z)) = _
   have u := congrArg (fun g : Z.1 ⊗ 𝟙_ _ ⟶ 𝟙_ _ ⊗ Z.1 =>
-    g.hom.hom (z ⊗ₜ[k] (1 : k))) (FusionCenter.halfBraiding_unit Z)
+    g.hom.hom (z ⊗ₜ[k] (1 : k))) (Z.2.β_unit_hom)
   change (Z.2.β (unit k H)).hom.hom.hom (z ⊗ₜ[k] (1 : k)) =
     (TensorProduct.lid k Z.1.V).symm (TensorProduct.rid k Z.1.V (z ⊗ₜ[k] (1 : k))) at u
   exact (congrArg (TensorProduct.lid k Z.1.V) (h.symm.trans u)).trans (by simp)

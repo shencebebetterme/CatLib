@@ -9,6 +9,7 @@ public import CatLib.TensorCategory.PivotalTwistBalanced.Properties
 public import CatLib.TensorCategory.TwistPivotal
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 /-! # Traces and dimensions of the Drinfeld centre of a pivotal category -/
 
@@ -16,7 +17,8 @@ noncomputable section
 
 namespace CatLib.TensorCategory
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 open CategoryTheory MonoidalCategory
 
@@ -26,16 +28,16 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RigidCategory C] [P
 
 /-- The forgetful functor sends the pivotal isomorphism of an object of the centre to the
 pivotal isomorphism of its underlying object. -/
-theorem forget_map_pivotalIso_hom (X : DrinfeldCenter C) :
-    (forget C).map (ChosenPivotal.pivotalIso X).hom =
-      (ChosenPivotal.pivotalIso ((forget C).obj X)).hom :=
+theorem forget_map_pivotalIso_hom (X : Center C) :
+    (Center.forget C).map (ChosenPivotal.pivotalIso X).hom =
+      (ChosenPivotal.pivotalIso ((Center.forget C).obj X)).hom :=
   rfl
 
 /-- The forgetful functor sends the inverse pivotal isomorphism of an object of the centre to
 the inverse pivotal isomorphism of its underlying object. -/
-theorem forget_map_pivotalIso_inv (X : DrinfeldCenter C) :
-    (forget C).map (ChosenPivotal.pivotalIso X).inv =
-      (ChosenPivotal.pivotalIso ((forget C).obj X)).inv :=
+theorem forget_map_pivotalIso_inv (X : Center C) :
+    (Center.forget C).map (ChosenPivotal.pivotalIso X).inv =
+      (ChosenPivotal.pivotalIso ((Center.forget C).obj X)).inv :=
   rfl
 
 section Linear
@@ -45,13 +47,13 @@ variable (k : Type w) [Field k] [Preadditive C] [Linear k C] [MonoidalPreadditiv
 
 /-- The scalar trace of an endomorphism of the centre is the scalar trace of the underlying
 endomorphism. -/
-theorem scalarTrace_eq_forget {X : DrinfeldCenter C} (f : X ⟶ X) :
-    ChosenPivotal.scalarRightTrace k f = ChosenPivotal.scalarRightTrace k ((forget C).map f) := by
+theorem scalarTrace_eq_forget {X : Center C} (f : X ⟶ X) :
+    ChosenPivotal.scalarRightTrace k f = ChosenPivotal.scalarRightTrace k ((Center.forget C).map f) := by
   rw [ChosenPivotal.scalarRightTrace, ← endScalar_forget_map, forget_map_leftTrace]
   rfl
 
 end Linear
 
-end DrinfeldCenter
+end Center
 
 end CatLib.TensorCategory

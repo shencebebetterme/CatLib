@@ -13,6 +13,7 @@ public import CatLib.TensorCategory.LocalBridge.Functor
 public import CatLib.TensorCategory.LocalModule.Action
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 /-!
 # The half-braiding of a local module
 
@@ -138,8 +139,9 @@ local module `N`, with the half-braiding of `N`, is an object of the Drinfeld ce
 retracts of free modules that centralizes the image of the central functor. -/
 theorem centralizer_mk (hA : IsSeparableAlgebra A) (N : LocalMod A) :
     centralizer (ProjMod.central A).essImage
-      (DrinfeldCenter.mk ((toProjMod hA).obj N) (halfBraiding hA N)) := by
-  rw [DrinfeldCenter.centralizer_essImage_iff]
+      (Sigma.mk ((toProjMod hA).obj N) (halfBraiding hA N)) := by
+  apply (Center.centralizer_essImage_iff (ProjMod.central A)
+    (⟨_, halfBraiding hA N⟩ : Center (ProjMod A))).mpr
   intro X
   apply Karoubi.Hom.ext
   rw [ProjMod.halfBraiding_central_inv_f]

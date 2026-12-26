@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Unitarity.Spherical.InducedModel
 public import CatLib.FusionCategory.Unitarity.Spherical.SmallModel
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-! # The Drinfeld centre of a unitary fusion category is unitary -/
@@ -25,13 +26,14 @@ universe v u
 variable {C : Type u} [Category.{v} C] [Abelian C] [Linear ℂ C] [MonoidalCategory C]
   [MonoidalPreadditive C] [MonoidalLinear ℂ C] [RigidCategory C] [IsFusionCategory ℂ C]
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 variable {U : MonoidalUnitaryStructure C}
 
 omit [MonoidalPreadditive C] [MonoidalLinear ℂ C] [RigidCategory C]
   [IsFusionCategory ℂ C] in
-theorem isUnitaryBraided_tensorUnit : IsUnitaryBraided U (𝟙_ (DrinfeldCenter C)) := fun W => by
+theorem isUnitaryBraided_tensorUnit : IsUnitaryBraided U (𝟙_ (Center C)) := fun W => by
   let := U.toDaggerCategory
   have := U.toUnitaryMonoidalCategory
   show U.dagger ((λ_ W).hom ≫ (ρ_ W).inv) = (ρ_ W).hom ≫ (λ_ W).inv
@@ -39,7 +41,7 @@ theorem isUnitaryBraided_tensorUnit : IsUnitaryBraided U (𝟙_ (DrinfeldCenter 
 
 omit [MonoidalPreadditive C] [MonoidalLinear ℂ C] [RigidCategory C]
   [IsFusionCategory ℂ C] in
-theorem IsUnitaryBraided.tensor {X Y : DrinfeldCenter C} (hX : IsUnitaryBraided U X)
+theorem IsUnitaryBraided.tensor {X Y : Center C} (hX : IsUnitaryBraided U X)
     (hY : IsUnitaryBraided U Y) : IsUnitaryBraided U (X ⊗ Y) := fun W => by
   let := U.toDaggerCategory
   have := U.toUnitaryMonoidalCategory
@@ -53,7 +55,7 @@ theorem IsUnitaryBraided.tensor {X Y : DrinfeldCenter C} (hX : IsUnitaryBraided 
     hX W, hY W, Category.assoc]
 
 /-- The adjoint of a morphism between objects with unitary half-braidings. -/
-def adjointHom {X Y : DrinfeldCenter C} (hX : IsUnitaryBraided U X) (hY : IsUnitaryBraided U Y)
+def adjointHom {X Y : Center C} (hX : IsUnitaryBraided U X) (hY : IsUnitaryBraided U Y)
     (f : X ⟶ Y) : Y ⟶ X where
   f := U.dagger f.f
   comm W := by
@@ -67,7 +69,7 @@ def adjointHom {X Y : DrinfeldCenter C} (hX : IsUnitaryBraided U X) (hY : IsUnit
 omit [MonoidalPreadditive C] [MonoidalLinear ℂ C] [RigidCategory C]
   [IsFusionCategory ℂ C] in
 @[simp]
-theorem adjointHom_f {X Y : DrinfeldCenter C} (hX : IsUnitaryBraided U X)
+theorem adjointHom_f {X Y : Center C} (hX : IsUnitaryBraided U X)
     (hY : IsUnitaryBraided U Y) (f : X ⟶ Y) : (adjointHom hX hY f).f = U.dagger f.f :=
   rfl
 
@@ -75,14 +77,14 @@ variable [PivotalStructure C] [TraceSpherical C]
 
 /-- The centre of a spherical fusion category with positive dimensions has positive dimensions, for
 the inherited ribbon structure. -/
-theorem hasPositiveDimensions [IsFusionCategory ℂ (DrinfeldCenter C)]
+theorem hasPositiveDimensions [IsFusionCategory ℂ (Center C)]
     (hpos : HasPositiveDimensions C) (h : IsNondegenerateSpherical C) :
     letI := ribbonCategory h
-    letI : PivotalStructure (DrinfeldCenter C) := RibbonCategory.pivotalCategory
-    HasPositiveDimensions (DrinfeldCenter C) := by
+    letI : PivotalStructure (Center C) := RibbonCategory.pivotalCategory
+    HasPositiveDimensions (Center C) := by
   let R := ribbonCategory h
-  let PZ : PivotalStructure (DrinfeldCenter C) := RibbonCategory.pivotalCategory
-  have hq : ∀ Z : DrinfeldCenter C, qdim ℂ Z = qdim ℂ Z.1 := fun Z => by
+  let PZ : PivotalStructure (Center C) := RibbonCategory.pivotalCategory
+  have hq : ∀ Z : Center C, qdim ℂ Z = qdim ℂ Z.1 := fun Z => by
     refine Eq.trans ?_ (qdim_center (k := ℂ) Z)
     rw [show PZ = _ from ribbonCategory_pivotalCategory h]
   intro Z _
@@ -111,7 +113,7 @@ theorem exists_unitaryModel (hU : U.IsPositiveDefinite) (hpos : HasPositiveDimen
     ∃ (P : Type u) (_ : Category.{v} P) (_ : Abelian P) (_ : Linear ℂ P) (_ : MonoidalCategory P)
       (_ : MonoidalPreadditive P) (_ : MonoidalLinear ℂ P) (_ : RigidCategory P)
       (_ : BraidedCategory P) (_ : RibbonCategory P)
-      (E : DrinfeldCenter C ⥤ P) (_ : E.Braided) (_ : E.Additive) (_ : E.Linear ℂ),
+      (E : Center C ⥤ P) (_ : E.Braided) (_ : E.Additive) (_ : E.Linear ℂ),
       E.IsEquivalence ∧ IsModularCategory ℂ P ∧ HasPositiveDimensions P ∧ IsUnitary P := by
   let := U.toDaggerCategory
   have := U.toUnitaryMonoidalCategory
@@ -119,20 +121,20 @@ theorem exists_unitaryModel (hU : U.IsPositiveDefinite) (hpos : HasPositiveDimen
   have := FiniteAbelianCategory.finite_simples (k := ℂ) (C := C)
   have hdim : globalDim ℂ C ≠ 0 := globalDim_ne_zero_of_charZero ℂ
   have hF := isFusionCategory_of_globalDim_ne_zero (k := ℂ) (C := C) hdim
-  have := FiniteAbelianCategory.finite_simples (C := DrinfeldCenter C) ℂ
+  have := FiniteAbelianCategory.finite_simples (C := Center C) ℂ
   have h := isNondegenerateSpherical_of_isFusionCategory ℂ (C := C)
   let R := ribbonCategory h
-  let PZ : PivotalStructure (DrinfeldCenter C) := RibbonCategory.pivotalCategory
-  have : TraceSpherical (DrinfeldCenter C) := RibbonCategory.isSpherical
-  have hne : globalDim ℂ (DrinfeldCenter C) ≠ 0 := by
+  let PZ : PivotalStructure (Center C) := RibbonCategory.pivotalCategory
+  have : TraceSpherical (Center C) := RibbonCategory.isSpherical
+  have hne : globalDim ℂ (Center C) ≠ 0 := by
     rw [globalDim_eq_sq]; exact pow_ne_zero 2 hdim
-  have hM : IsModularCategory ℂ (DrinfeldCenter C) :=
+  have hM : IsModularCategory ℂ (Center C) :=
     ⟨fun {_} => (isUnit_sMatrix_iff ℂ).2 ⟨by rwa [← globalDim_eq_sum_qdim_sq],
       hasTrivialMuegerCentre (k := ℂ)⟩⟩
-  have hposZ : HasPositiveDimensions (DrinfeldCenter C) := hasPositiveDimensions hpos h
+  have hposZ : HasPositiveDimensions (Center C) := hasPositiveDimensions hpos h
   -- the objects with unitary half-braidings
-  let O := {X : DrinfeldCenter C // IsUnitaryBraided U X}
-  let π : O → DrinfeldCenter C := Subtype.val
+  let O := {X : Center C // IsUnitaryBraided U X}
+  let π : O → Center C := Subtype.val
   obtain ⟨M, _, _, _, _, _, _, _, _, _, hMmod, _, F, _, _, _, hFe, hFr, hMU⟩ :=
     exists_inducedModel_isUnitary hM π
       (fun X => by
@@ -141,20 +143,20 @@ theorem exists_unitaryModel (hU : U.IsPositiveDefinite) (hpos : HasPositiveDimen
       ⟨𝟙_ _, isUnitaryBraided_tensorUnit⟩ (Iso.refl _)
       (fun p q => ⟨p.1 ⊗ q.1, p.2.tensor q.2⟩) (fun p q => Iso.refl (p.1 ⊗ q.1))
       (fun p q f => adjointHom p.2 q.2 f)
-      (fun p q r f g => hom_ext (by simp [π, U.dagger_comp]))
-      (fun p q f => hom_ext (by simp [π, U.dagger_dagger]))
-      (fun p q f g => hom_ext (by simp [π, U.add]))
-      (fun p q z f => hom_ext (by simp [π, U.smul]))
-      (fun p q f h => hom_ext (U.eq_zero_of_dagger_comp_self f.f (congrArg (·.f) h)))
-      (fun p q p' q' f g => hom_ext (by simp [π, U.tensor_dagger]))
-      (fun p q r => hom_ext (by simp [π, UnitaryMonoidalCategory.dagger_associator]))
-      (fun p => hom_ext (by simp [π, UnitaryMonoidalCategory.dagger_leftUnitor]))
-      (fun p => hom_ext (by simp [π, UnitaryMonoidalCategory.dagger_rightUnitor]))
-      (fun p q => hom_ext <| by
+      (fun p q r f g => Center.Hom.ext (by simp [π, U.dagger_comp]))
+      (fun p q f => Center.Hom.ext (by simp [π, U.dagger_dagger]))
+      (fun p q f g => Center.Hom.ext (by simp [π, U.add]))
+      (fun p q z f => Center.Hom.ext (by simp [π, U.smul]))
+      (fun p q f h => Center.Hom.ext (U.eq_zero_of_dagger_comp_self f.f (congrArg (·.f) h)))
+      (fun p q p' q' f g => Center.Hom.ext (by simp [π, U.tensor_dagger]))
+      (fun p q r => Center.Hom.ext (by simp [π, UnitaryMonoidalCategory.dagger_associator]))
+      (fun p => Center.Hom.ext (by simp [π, UnitaryMonoidalCategory.dagger_leftUnitor]))
+      (fun p => Center.Hom.ext (by simp [π, UnitaryMonoidalCategory.dagger_rightUnitor]))
+      (fun p q => Center.Hom.ext <| by
         have hinv : (β_ p.1 q.1).inv.f = (p.1.2.β q.1.1).inv :=
           Iso.inv_ext' (f := p.1.2.β q.1.1) (g := (β_ p.1 q.1).inv.f)
             (congrArg (fun t => t.f) (β_ p.1 q.1).hom_inv_id)
-        simpa [π, hinv] using p.2 q.1.1)
+        simpa [π, hinv, Center.braiding_hom_f] using! p.2 q.1.1)
   let _ : F.Braided := hFr.braided
   have hposM : HasPositiveDimensions M := fun X _ => by
     obtain ⟨r, hr, he⟩ := hposZ (F.obj X) (simple_obj F X)
@@ -172,7 +174,7 @@ theorem exists_unitaryModel (hU : U.IsPositiveDefinite) (hpos : HasPositiveDimen
     inferInstance, inferInstance, inferInstance, inferInstance, G ⋙ E, inferInstance,
     inferInstance, inferInstance, inferInstance, hmod hMmod, hposP hposM, hP⟩
 
-end DrinfeldCenter
+end Center
 
 end CatLib.FusionCategory
 

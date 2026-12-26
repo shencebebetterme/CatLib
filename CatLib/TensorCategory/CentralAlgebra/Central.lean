@@ -12,6 +12,8 @@ public import CatLib.TensorCategory.SubcategoryLift
 public import CatLib.TensorCategory.Condensable
 
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # The connected étale algebra of a central functor
@@ -38,15 +40,15 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 
 /-- The half-braiding of an object of the centre at itself does not change the square of a
 morphism to the unit object. -/
-theorem halfBraiding_self_comp_tensorHom (X : DrinfeldCenter D)
-    (e : (DrinfeldCenter.forget D).obj X ⟶ 𝟙_ D) :
-    (DrinfeldCenter.halfBraiding X ((DrinfeldCenter.forget D).obj X)).hom ≫
+theorem halfBraiding_self_comp_tensorHom (X : Center D)
+    (e : X.1 ⟶ 𝟙_ D) :
+    (X.2.β X.1).hom ≫
         (e ⊗ₘ e) ≫ (λ_ (𝟙_ D)).hom = (e ⊗ₘ e) ≫ (λ_ (𝟙_ D)).hom := by
-  have hn := DrinfeldCenter.halfBraiding_naturality X e
-  have h1 : (DrinfeldCenter.halfBraiding X (𝟙_ D)).hom =
-      (ρ_ ((DrinfeldCenter.forget D).obj X)).hom ≫
-        (λ_ ((DrinfeldCenter.forget D).obj X)).inv :=
-    HalfBraiding.β_tensorUnit_hom_eq (show Center D from X).2
+  have hn := X.2.naturality e
+  have h1 : (X.2.β (𝟙_ D)).hom =
+      (ρ_ X.1).hom ≫
+        (λ_ X.1).inv :=
+    HalfBraiding.β_unit_hom (show Center D from X).2
   rw [h1] at hn
   rw [MonoidalCategory.tensorHom_def]
   simp only [Category.assoc]
@@ -55,31 +57,31 @@ theorem halfBraiding_self_comp_tensorHom (X : DrinfeldCenter D)
 
 /-- An algebra `A` with a multiplicative morphism `e : F A ⟶ 𝟙` that detects morphisms into `A`
 is commutative when `F` factors through a braided functor to the Drinfeld centre. -/
-theorem isCommMonObj_of_central (G : C ⥤ DrinfeldCenter D) [G.Braided] (A : C) [MonObj A]
-    (e : (G ⋙ DrinfeldCenter.forget D).obj A ⟶ 𝟙_ D)
-    (hinj : ∀ {X : C} (f g : X ⟶ A), (G ⋙ DrinfeldCenter.forget D).map f ≫ e =
-      (G ⋙ DrinfeldCenter.forget D).map g ≫ e → f = g)
-    (hmul : (G ⋙ DrinfeldCenter.forget D).map μ[A] ≫ e =
-      δ (G ⋙ DrinfeldCenter.forget D) A A ≫ (e ⊗ₘ e) ≫ (λ_ (𝟙_ D)).hom) :
+theorem isCommMonObj_of_central (G : C ⥤ Center D) [G.Braided] (A : C) [MonObj A]
+    (e : (G ⋙ Center.forget D).obj A ⟶ 𝟙_ D)
+    (hinj : ∀ {X : C} (f g : X ⟶ A), (G ⋙ Center.forget D).map f ≫ e =
+      (G ⋙ Center.forget D).map g ≫ e → f = g)
+    (hmul : (G ⋙ Center.forget D).map μ[A] ≫ e =
+      δ (G ⋙ Center.forget D) A A ≫ (e ⊗ₘ e) ≫ (λ_ (𝟙_ D)).hom) :
     IsCommMonObj A where
   mul_comm := by
     apply hinj
-    have hβ : (G ⋙ DrinfeldCenter.forget D).map (β_ A A).hom ≫
-        δ (G ⋙ DrinfeldCenter.forget D) A A =
-        δ (G ⋙ DrinfeldCenter.forget D) A A ≫
-          (DrinfeldCenter.halfBraiding (G.obj A) ((G ⋙ DrinfeldCenter.forget D).obj A)).hom := by
+    have hβ : (G ⋙ Center.forget D).map (β_ A A).hom ≫
+        δ (G ⋙ Center.forget D) A A =
+        δ (G ⋙ Center.forget D) A A ≫
+          ((G.obj A).2.β ((G ⋙ Center.forget D).obj A)).hom := by
       have h : G.map (β_ A A).hom ≫ δ G A A = δ G A A ≫ (β_ (G.obj A) (G.obj A)).hom := by
         rw [Functor.map_braiding, Category.assoc, Category.assoc, Functor.Monoidal.μ_δ,
           Category.comp_id]
-      have h' := congrArg (DrinfeldCenter.forget D).map h
-      rw [Functor.map_comp, Functor.map_comp, DrinfeldCenter.forget_map_braiding_hom] at h'
-      change (DrinfeldCenter.forget D).map (G.map (β_ A A).hom) ≫
-          (DrinfeldCenter.forget D).map (δ G A A) ≫ 𝟙 _ =
-        ((DrinfeldCenter.forget D).map (δ G A A) ≫ 𝟙 _) ≫ _
+      have h' := congrArg (Center.forget D).map h
+      rw [Functor.map_comp, Functor.map_comp, Center.forget_map_braiding_hom] at h'
+      change (Center.forget D).map (G.map (β_ A A).hom) ≫
+          (Center.forget D).map (δ G A A) ≫ 𝟙 _ =
+        ((Center.forget D).map (δ G A A) ≫ 𝟙 _) ≫ _
       rw [Category.comp_id]
       exact h'
     rw [Functor.map_comp, Category.assoc, hmul, ← Category.assoc, hβ, Category.assoc]
-    refine congrArg (δ (G ⋙ DrinfeldCenter.forget D) A A ≫ ·) ?_
+    refine congrArg (δ (G ⋙ Center.forget D) A A ≫ ·) ?_
     exact halfBraiding_self_comp_tensorHom (G.obj A) e
 
 variable (k : Type w) [Field k] [IsAlgClosed k] [Preadditive C] [Linear k C] [AdmitsFusion k C]
@@ -90,12 +92,12 @@ omit [MonoidalLinear k C] in
 include k in
 /-- The algebra `A` that represents `X ↦ Hom(F X, 𝟙)` for the central functor `F` of a braided
 functor to the Drinfeld centre of a fusion category is commutative, separable and connected. -/
-theorem exists_condensable_of_central [CharZero k] (G : C ⥤ DrinfeldCenter D) [G.Braided]
-    [(G ⋙ DrinfeldCenter.forget D).Additive] [(G ⋙ DrinfeldCenter.forget D).Linear k] :
+theorem exists_condensable_of_central [CharZero k] (G : C ⥤ Center D) [G.Braided]
+    [(G ⋙ Center.forget D).Additive] [(G ⋙ Center.forget D).Linear k] :
     ∃ (A : C) (_ : MonObj A), IsCondensable k A ∧
       ∀ X : C, Module.finrank k (X ⟶ A) =
-        Module.finrank k ((G ⋙ DrinfeldCenter.forget D).obj X ⟶ 𝟙_ D) := by
-  let F := G ⋙ DrinfeldCenter.forget D
+        Module.finrank k ((G ⋙ Center.forget D).obj X ⟶ 𝟙_ D) := by
+  let F := G ⋙ Center.forget D
   have := AdmitsLocallyFinite.hasFiniteBiproducts k C
   have : HasBinaryBiproducts C := hasBinaryBiproducts_of_finite_biproducts C
   let P : ObjectProperty D := fun Y => ∃ X : C, Nonempty (Retract Y (F.obj X))

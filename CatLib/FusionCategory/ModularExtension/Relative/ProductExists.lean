@@ -13,6 +13,7 @@ public import CatLib.FusionCategory.ModularExtension.Relative.Recognition
 public import CatLib.FusionCategory.ModularExtension.Relative.RevLift
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # Relative products of minimal extensions exist
@@ -56,9 +57,9 @@ theorem full_and_faithful_freeFunctor_glue :
   have hA := (isCondensable_glue (η ⋙ ι) κ T hb.out).2.1
   obtain ⟨i, -⟩ := freeFunctor_revLift (ι ⋙ fstFunctor T) hd hA
   let K : M ⥤ ProjMod (glue (η ⋙ ι) κ T) :=
-    fstFunctor T ⋙ ProjMod.central _ ⋙ DrinfeldCenter.forget _
+    fstFunctor T ⋙ ProjMod.central _ ⋙ Center.forget _
   let R := RevBraided.toRev (freeFunctor (ι ⋙ fstFunctor T) hd)
-  let L := revLift hA ⋙ DrinfeldCenter.forget _
+  let L := revLift hA ⋙ Center.forget _
   obtain ⟨-, -, h1, h2⟩ :=
     canonicalAlgebra.isCentralEmbedding_fst (RevBraided.toRev (η ⋙ ι)) κ (revRev T)
   have : K.Full := h1

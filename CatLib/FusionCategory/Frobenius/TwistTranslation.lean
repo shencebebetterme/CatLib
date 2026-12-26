@@ -59,7 +59,7 @@ private theorem translate_monodromy (s : TensorIdentityAut C) (b : J)
   have eq : ((𝟙_ C) ◁ s.app b.rep.1 ≫ (λ_ b.rep.1).hom ≫ (ρ_ b.rep.1).inv) ≫
       (b.rep.2.β (𝟙_ C)).hom = c • 𝟙 ((𝟙_ C) ⊗ b.rep.1) :=
     congrArg Center.Hom.f hc.symm
-  rw [halfBraiding_unit] at eq
+  rw [HalfBraiding.β_unit_hom] at eq
   have act : s.app b.rep.1 = c • 𝟙 b.rep.1 := by
     simpa [Linear.comp_smul,Linear.smul_comp] using
       congrArg (fun g => (λ_ b.rep.1).inv ≫ g ≫ (λ_ b.rep.1).hom) eq

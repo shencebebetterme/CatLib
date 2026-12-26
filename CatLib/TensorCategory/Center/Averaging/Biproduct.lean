@@ -11,6 +11,7 @@ public import Mathlib.CategoryTheory.Idempotents.Basic
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 
 @[expose] public section
+set_option backward.isDefEq.respectTransparency false
 /-! # Finite direct sums and retracts in the Drinfeld centre -/
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
@@ -21,25 +22,25 @@ noncomputable section
 
 namespace CenterBiproduct
 
-open CatLib.TensorCategory CatLib.TensorCategory.DrinfeldCenter
+open CategoryTheory.Center
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
   [MonoidalPreadditive C]
-variable {J : Type w} [Fintype J] (F : J → DrinfeldCenter C)
-  (b : Bicone fun j => (forget C).obj (F j))
+variable {J : Type w} [Fintype J] (F : J → Center C)
+  (b : Bicone fun j => (F j).1)
 
 /-- The half-braiding of a direct sum at `U`: the sum of the half-braidings of the summands. -/
 def braidingHom (U : C) : b.pt ⊗ U ⟶ U ⊗ b.pt :=
-  ∑ j, b.π j ▷ U ≫ (halfBraiding (F j) U).hom ≫ U ◁ b.ι j
+  ∑ j, b.π j ▷ U ≫ ((F j).2.β U).hom ≫ U ◁ b.ι j
 
 /-- The inverse of the half-braiding of a direct sum at `U`. -/
 def braidingInv (U : C) : U ⊗ b.pt ⟶ b.pt ⊗ U :=
-  ∑ j, U ◁ b.π j ≫ (halfBraiding (F j) U).inv ≫ b.ι j ▷ U
+  ∑ j, U ◁ b.π j ≫ ((F j).2.β U).inv ≫ b.ι j ▷ U
 
 /-- An inclusion followed by the half-braiding of the direct sum. -/
 @[reassoc]
 theorem ι_braidingHom (j : J) (U : C) :
-    b.ι j ▷ U ≫ braidingHom F b U = (halfBraiding (F j) U).hom ≫ U ◁ b.ι j := by
+    b.ι j ▷ U ≫ braidingHom F b U = ((F j).2.β U).hom ≫ U ◁ b.ι j := by
   rw [braidingHom, Preadditive.comp_sum, Finset.sum_eq_single j]
   · rw [← comp_whiskerRight_assoc, bicone_ι_π_self, id_whiskerRight, Category.id_comp]
   · intro l _ hl
@@ -51,7 +52,7 @@ theorem ι_braidingHom (j : J) (U : C) :
 /-- The half-braiding of the direct sum followed by a projection. -/
 @[reassoc]
 theorem braidingHom_π (j : J) (U : C) :
-    braidingHom F b U ≫ U ◁ b.π j = b.π j ▷ U ≫ (halfBraiding (F j) U).hom := by
+    braidingHom F b U ≫ U ◁ b.π j = b.π j ▷ U ≫ ((F j).2.β U).hom := by
   rw [braidingHom, Preadditive.sum_comp, Finset.sum_eq_single j]
   · rw [Category.assoc, Category.assoc, ← MonoidalCategory.whiskerLeft_comp, bicone_ι_π_self,
       MonoidalCategory.whiskerLeft_id, Category.comp_id]
@@ -64,7 +65,7 @@ theorem braidingHom_π (j : J) (U : C) :
 /-- An inclusion followed by the inverse half-braiding of the direct sum. -/
 @[reassoc]
 theorem ι_braidingInv (j : J) (U : C) :
-    U ◁ b.ι j ≫ braidingInv F b U = (halfBraiding (F j) U).inv ≫ b.ι j ▷ U := by
+    U ◁ b.ι j ≫ braidingInv F b U = ((F j).2.β U).inv ≫ b.ι j ▷ U := by
   rw [braidingInv, Preadditive.comp_sum, Finset.sum_eq_single j]
   · rw [← MonoidalCategory.whiskerLeft_comp_assoc, bicone_ι_π_self,
       MonoidalCategory.whiskerLeft_id, Category.id_comp]
@@ -103,13 +104,13 @@ theorem braidingInv_braidingHom (U : C) : braidingInv F b U ≫ braidingHom F b 
     MonoidalCategory.whiskerLeft_id]
 
 /-- The half-braiding of a direct sum of objects of the centre (Müger, Lemma 3.6): at `U` it is
-`∑ j, b.π j ▷ U ≫ (halfBraiding (F j) U).hom ≫ U ◁ b.ι j`. -/
+`∑ j, b.π j ▷ U ≫ ((F j).2.β U).hom ≫ U ◁ b.ι j`. -/
 def halfBraidingPt : HalfBraiding b.pt where
   β U := ⟨braidingHom F b U, braidingInv F b U, braidingHom_braidingInv F b hb U,
     braidingInv_braidingHom F b hb U⟩
   monoidal U U' := by
     refine whiskerRight_hom_ext F b hb fun j => ?_
-    have h := halfBraiding_tensor (F j) U U'
+    have h := (F j).2.monoidal U U'
     dsimp only
     rw [ι_braidingHom, h]
     rw [associator_inv_naturality_left_assoc, ← comp_whiskerRight_assoc, ι_braidingHom,
@@ -121,20 +122,20 @@ def halfBraidingPt : HalfBraiding b.pt where
     refine whiskerRight_hom_ext F b hb fun j => ?_
     dsimp only
     rw [ι_braidingHom_assoc, ← whisker_exchange_assoc, ι_braidingHom,
-      halfBraiding_naturality_assoc, whisker_exchange]
+      HalfBraiding.naturality_assoc, whisker_exchange]
 
 /-- The direct sum of a family of objects of the centre: the object `b.pt` with the half-braiding
 `halfBraidingPt`. -/
-def pt : DrinfeldCenter C :=
-  mk b.pt (halfBraidingPt F b hb)
+def pt : Center C :=
+  Sigma.mk b.pt (halfBraidingPt F b hb)
 
 /-- The inclusion of a summand, as a morphism of the centre. -/
 def ι (j : J) : F j ⟶ pt F b hb :=
-  homMk (b.ι j) fun U => ι_braidingHom F b j U
+  Center.Hom.mk (b.ι j) fun U => ι_braidingHom F b j U
 
 /-- The projection to a summand, as a morphism of the centre. -/
 def π (j : J) : pt F b hb ⟶ F j :=
-  homMk (b.π j) fun U => (braidingHom_π F b j U).symm
+  Center.Hom.mk (b.π j) fun U => (braidingHom_π F b j U).symm
 
 /-- The bicone of the centre over a direct sum of the underlying objects. -/
 def bicone : Bicone F where
@@ -142,7 +143,7 @@ def bicone : Bicone F where
   π := π F b hb
   ι := ι F b hb
   ι_π j j' := by
-    refine hom_ext ?_
+    refine (Center.forget _).map_injective ?_
     by_cases h : j = j'
     · subst h
       rw [dite_eq_left rfl]
@@ -153,7 +154,7 @@ def bicone : Bicone F where
 /-- The bicone of the centre over a direct sum of the underlying objects is a direct sum in the
 centre (Müger, Lemma 3.6). -/
 noncomputable def isBilimit : (bicone F b hb).IsBilimit :=
-  isBilimitOfTotal _ <| hom_ext <| by
+  isBilimitOfTotal _ <| (Center.forget _).map_injective <| by
     rw [Functor.map_sum]
     exact hb
 
@@ -164,36 +165,36 @@ theorem hasBiproduct : HasBiproduct F :=
   HasBiproduct.mk ⟨bicone F b hb, isBilimit F b hb⟩
 
 /-- The Drinfeld centre has finite biproducts when the underlying category has them. -/
-theorem hasFiniteBiproducts [HasFiniteBiproducts C] : HasFiniteBiproducts (DrinfeldCenter C) :=
-  ⟨fun _ => ⟨fun F => hasBiproduct F (biproduct.bicone fun j => (forget C).obj (F j))
-    (biproduct.total (f := fun j => (forget C).obj (F j)))⟩⟩
+theorem hasFiniteBiproducts [HasFiniteBiproducts C] : HasFiniteBiproducts (Center C) :=
+  ⟨fun _ => ⟨fun F => hasBiproduct F (biproduct.bicone fun j => (F j).1)
+    (biproduct.total (f := fun j => (F j).1))⟩⟩
 
 end CenterBiproduct
 
 namespace CenterRetract
 
-open CatLib.TensorCategory CatLib.TensorCategory.DrinfeldCenter
+open CategoryTheory.Center
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
-variable (Y : DrinfeldCenter C) {U : C} (v : U ⟶ (forget C).obj Y) (w : (forget C).obj Y ⟶ U)
+variable (Y : Center C) {U : C} (v : U ⟶ Y.1) (w : Y.1 ⟶ U)
 
 /-- The half-braiding of a retract at `X`. -/
 def braidingHom (X : C) : U ⊗ X ⟶ X ⊗ U :=
-  v ▷ X ≫ (halfBraiding Y X).hom ≫ X ◁ w
+  v ▷ X ≫ (Y.2.β X).hom ≫ X ◁ w
 
 /-- The inverse of the half-braiding of a retract at `X`. -/
 def braidingInv (X : C) : X ⊗ U ⟶ U ⊗ X :=
-  X ◁ v ≫ (halfBraiding Y X).inv ≫ w ▷ X
+  X ◁ v ≫ (Y.2.β X).inv ≫ w ▷ X
 
 variable (hvw : v ≫ w = 𝟙 U)
-  (hcomm : ∀ X : C, (w ≫ v) ▷ X ≫ (halfBraiding Y X).hom =
-    (halfBraiding Y X).hom ≫ X ◁ (w ≫ v))
+  (hcomm : ∀ X : C, (w ≫ v) ▷ X ≫ (Y.2.β X).hom =
+    (Y.2.β X).hom ≫ X ◁ (w ≫ v))
 
 include hvw hcomm in
 /-- The inclusion of a retract commutes with the half-braidings. -/
 @[reassoc]
 theorem whiskerRight_comp_halfBraiding (X : C) :
-    v ▷ X ≫ (halfBraiding Y X).hom = braidingHom Y v w X ≫ X ◁ v := by
+    v ▷ X ≫ (Y.2.β X).hom = braidingHom Y v w X ≫ X ◁ v := by
   have h : v ≫ w ≫ v = v := by rw [reassoc_of% hvw]
   rw [braidingHom, Category.assoc, Category.assoc, ← MonoidalCategory.whiskerLeft_comp,
     ← hcomm X, ← comp_whiskerRight_assoc, h]
@@ -202,7 +203,7 @@ include hvw hcomm in
 /-- The projection to a retract commutes with the half-braidings. -/
 @[reassoc]
 theorem whiskerRight_comp_braidingHom (X : C) :
-    w ▷ X ≫ braidingHom Y v w X = (halfBraiding Y X).hom ≫ X ◁ w := by
+    w ▷ X ≫ braidingHom Y v w X = (Y.2.β X).hom ≫ X ◁ w := by
   have h : (w ≫ v) ≫ w = w := by rw [Category.assoc, hvw, Category.comp_id]
   rw [braidingHom, ← comp_whiskerRight_assoc, reassoc_of% hcomm X,
     ← MonoidalCategory.whiskerLeft_comp, h]
@@ -224,15 +225,15 @@ theorem braidingInv_braidingHom (X : C) :
 
 /-- The half-braiding of a retract of an object of the centre along an idempotent that commutes
 with the half-braiding (Müger, Lemma 3.7): at `X` it is
-`v ▷ X ≫ (halfBraiding Y X).hom ≫ X ◁ w`. -/
+`v ▷ X ≫ (Y.2.β X).hom ≫ X ◁ w`. -/
 def halfBraidingPt : HalfBraiding U where
   β X := ⟨braidingHom Y v w X, braidingInv Y v w X, braidingHom_braidingInv Y v w hvw hcomm X,
     braidingInv_braidingHom Y v w hvw hcomm X⟩
   monoidal X X' := by
     dsimp only
     have h₁ : braidingHom Y v w (X ⊗ X') =
-        v ▷ (X ⊗ X') ≫ (halfBraiding Y (X ⊗ X')).hom ≫ (X ⊗ X') ◁ w := rfl
-    rw [h₁, halfBraiding_tensor]
+        v ▷ (X ⊗ X') ≫ (Y.2.β (X ⊗ X')).hom ≫ (X ⊗ X') ◁ w := rfl
+    rw [h₁, HalfBraiding.monoidal]
     simp only [Category.assoc]
     rw [← associator_inv_naturality_right, associator_inv_naturality_left_assoc]
     congr 1
@@ -243,45 +244,45 @@ def halfBraidingPt : HalfBraiding U where
     rfl
   naturality {X X'} f := by
     dsimp only
-    rw [braidingHom, braidingHom, whisker_exchange_assoc, halfBraiding_naturality_assoc,
+    rw [braidingHom, braidingHom, whisker_exchange_assoc, HalfBraiding.naturality_assoc,
       Category.assoc, Category.assoc, ← whisker_exchange]
 
 /-- A retract of an object of the centre along an idempotent that commutes with the
 half-braiding, as an object of the centre. -/
-def pt : DrinfeldCenter C :=
-  mk U (halfBraidingPt Y v w hvw hcomm)
+def pt : Center C :=
+  Sigma.mk U (halfBraidingPt Y v w hvw hcomm)
 
 /-- The inclusion of a retract, as a morphism of the centre. -/
 def incl : pt Y v w hvw hcomm ⟶ Y :=
-  homMk v fun X => whiskerRight_comp_halfBraiding Y v w hvw hcomm X
+  Center.Hom.mk v fun X => whiskerRight_comp_halfBraiding Y v w hvw hcomm X
 
 /-- The projection to a retract, as a morphism of the centre. -/
 def proj : Y ⟶ pt Y v w hvw hcomm :=
-  homMk w fun X => whiskerRight_comp_braidingHom Y v w hvw hcomm X
+  Center.Hom.mk w fun X => whiskerRight_comp_braidingHom Y v w hvw hcomm X
 
 /-- The inclusion of a retract followed by the projection is the identity, in the centre. -/
 theorem incl_proj : incl Y v w hvw hcomm ≫ proj Y v w hvw hcomm = 𝟙 _ :=
-  hom_ext hvw
+  (Center.forget _).map_injective hvw
 
 /-- An idempotent of the centre splits in the centre as soon as its underlying idempotent
 splits in `C`. -/
-theorem exists_splitting (p : Y ⟶ Y) (hsplit : ∃ (U : C) (v : U ⟶ (forget C).obj Y)
-    (w : (forget C).obj Y ⟶ U), v ≫ w = 𝟙 U ∧ w ≫ v = (forget C).map p) :
-    ∃ (Z : DrinfeldCenter C) (i : Z ⟶ Y) (e : Y ⟶ Z), i ≫ e = 𝟙 Z ∧ e ≫ i = p := by
+theorem exists_splitting (p : Y ⟶ Y) (hsplit : ∃ (U : C) (v : U ⟶ Y.1)
+    (w : Y.1 ⟶ U), v ≫ w = 𝟙 U ∧ w ≫ v = (Center.forget C).map p) :
+    ∃ (Z : Center C) (i : Z ⟶ Y) (e : Y ⟶ Z), i ≫ e = 𝟙 Z ∧ e ≫ i = p := by
   obtain ⟨U, v, w, hvw, hwv⟩ := hsplit
-  have hcomm : ∀ X : C, (w ≫ v) ▷ X ≫ (halfBraiding Y X).hom =
-      (halfBraiding Y X).hom ≫ X ◁ (w ≫ v) := by
+  have hcomm : ∀ X : C, (w ≫ v) ▷ X ≫ (Y.2.β X).hom =
+      (Y.2.β X).hom ≫ X ◁ (w ≫ v) := by
     intro X
     rw [hwv]
-    exact halfBraiding_comm p X
+    exact Center.Hom.comm p X
   exact ⟨pt Y v w hvw hcomm, incl Y v w hvw hcomm, proj Y v w hvw hcomm,
-    incl_proj Y v w hvw hcomm, hom_ext hwv⟩
+    incl_proj Y v w hvw hcomm, (Center.forget _).map_injective hwv⟩
 
 /-- The Drinfeld centre of an idempotent complete monoidal category is idempotent complete. -/
 theorem isIdempotentComplete [IsIdempotentComplete C] :
-    IsIdempotentComplete (DrinfeldCenter C) :=
+    IsIdempotentComplete (Center C) :=
   ⟨fun Y p hp => exists_splitting Y p <|
-    IsIdempotentComplete.idempotents_split ((forget C).obj Y) ((forget C).map p)
+    IsIdempotentComplete.idempotents_split (Y.1) ((Center.forget C).map p)
       (by rw [← Functor.map_comp, hp])⟩
 
 end CenterRetract

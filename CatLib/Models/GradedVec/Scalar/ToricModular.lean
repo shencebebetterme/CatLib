@@ -8,6 +8,7 @@ public import CatLib.Models.GradedVec.Scalar.Pivotal.Laws
 public import CatLib.Models.GradedVec.Scalar.ToricCenter
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-! # Modular data of the twisted quantum double of a finite group and of the toric code -/
@@ -65,14 +66,14 @@ field in which the order of the finite group `G` is invertible, the Drinfeld cen
 `Vec_G^ω`, with its braiding and the twist of the pivotal structure that it inherits from the
 canonical pivotal structure of `Vec_G^ω`, is a modular category. -/
 theorem isModular_pivotalTwist_drinfeldCenter (hG : (Nat.card G : k) ≠ 0) :
-    IsModular k (pivotalTwist (DrinfeldCenter (VecG k ω)) pivotalIso pivotalIso_naturality) :=
-  DrinfeldCenter.isModular_pivotalTwist k inferInstance (categoryDim_ne_zero k ω hG)
+    IsModular k (pivotalTwist (Center (VecG k ω)) pivotalIso pivotalIso_naturality) :=
+  Center.isModular_pivotalTwist k inferInstance (categoryDim_ne_zero k ω hG)
 
 /-- The dimension of the Drinfeld centre of `Vec_G^ω` is the square of the order of `G`. -/
 theorem categoryDim_drinfeldCenter (hG : (Nat.card G : k) ≠ 0) :
     ChosenPivotal.categoryDim k
-        (fun a : SimpleClass (DrinfeldCenter (VecG k ω)) => a.rep) = (Nat.card G : k) ^ 2 := by
-  rw [DrinfeldCenter.categoryDim_eq_sq k inferInstance (categoryDim_ne_zero k ω hG),
+        (fun a : SimpleClass (Center (VecG k ω)) => a.rep) = (Nat.card G : k) ^ 2 := by
+  rw [Center.categoryDim_eq_sq k inferInstance (categoryDim_ne_zero k ω hG),
     pivotalCategoryDim_eq_card]
 
 end Double
@@ -90,22 +91,22 @@ variable {k : Type u} [Field k] {G : Type v} [Group G] {ω : mulCocycles₃ G k�
 /-- The right trace of an endomorphism of an object of the Drinfeld centre of `Vec_G^ω`, for
 the pivotal structure that the centre inherits, is the trace of the matrix of the underlying
 endomorphism of graded vector spaces. -/
-theorem rightTrace_drinfeldCenter {X : DrinfeldCenter (VecG k ω)} (f : X ⟶ X) :
+theorem rightTrace_drinfeldCenter {X : Center (VecG k ω)} (f : X ⟶ X) :
     ChosenPivotal.leftTrace f =
-      (mat ((DrinfeldCenter.forget (VecG k ω)).map f)).trace •
-        𝟙 (𝟙_ (DrinfeldCenter (VecG k ω))) := by
-  apply (DrinfeldCenter.forget (VecG k ω)).map_injective
-  rw [DrinfeldCenter.forget_map_rightTrace, rightTrace_eq, DrinfeldCenter.forget_map_smul,
+      (mat ((Center.forget (VecG k ω)).map f)).trace •
+        𝟙 (𝟙_ (Center (VecG k ω))) := by
+  apply (Center.forget (VecG k ω)).map_injective
+  rw [Center.forget_map_rightTrace, rightTrace_eq, Center.forget_map_smul,
     CategoryTheory.Functor.map_id]
   rfl
 
 /-- The trace of an endomorphism of an object of the Drinfeld centre of `Vec_G^ω` with respect
 to the twist of the pivotal structure of the centre is the trace of the matrix of the
 underlying endomorphism of graded vector spaces. -/
-theorem ribbonTrace_pivotalTwist_drinfeldCenter {X : DrinfeldCenter (VecG k ω)} (f : X ⟶ X) :
-    ribbonTrace (pivotalTwist (DrinfeldCenter (VecG k ω)) pivotalIso pivotalIso_naturality) f =
-      (mat ((DrinfeldCenter.forget (VecG k ω)).map f)).trace •
-        𝟙 (𝟙_ (DrinfeldCenter (VecG k ω))) := by
+theorem ribbonTrace_pivotalTwist_drinfeldCenter {X : Center (VecG k ω)} (f : X ⟶ X) :
+    ribbonTrace (pivotalTwist (Center (VecG k ω)) pivotalIso pivotalIso_naturality) f =
+      (mat ((Center.forget (VecG k ω)).map f)).trace •
+        𝟙 (𝟙_ (Center (VecG k ω))) := by
   rw [ribbonTrace, pivotalTwist_hom_app_comp_drinfeldMorphism]
   exact rightTrace_drinfeldCenter f
 

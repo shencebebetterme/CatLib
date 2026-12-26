@@ -11,6 +11,7 @@ public import CatLib.Modular.MignardSchauenburg.Model
 public import CatLib.TensorCategory.ModularTensorCategory
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # The centres of the two twisted groups of order 55
@@ -38,7 +39,7 @@ theorem isModularTensorCategory_centerTwist :
   classical
   obtain ⟨hpre, hfin, hS⟩ :=
     isModular_pivotalTwist_drinfeldCenter ℂ ω (Nat.cast_ne_zero.2 Nat.card_pos.ne')
-  let _ := Fintype.ofFinite (SimpleClass (DrinfeldCenter (VecG ℂ ω)))
+  let _ := Fintype.ofFinite (SimpleClass (Center (VecG ℂ ω)))
   exact ⟨hpre, inferInstance, (Matrix.isUnit_iff_isUnit_det _).2
     (isUnit_iff_ne_zero.2 (Matrix.nondegenerate_iff_det_ne_zero.1 hS))⟩
 
@@ -67,12 +68,12 @@ theorem isNormalizedMulCocycle₃_inflCocycle {G : Type} [Group G] {p : ℕ} [Ne
 same modular data and no braided equivalence. -/
 theorem Frame.inflCocycle_one_four {G : Type} [Group G] [Finite G] [Fact (Nat.Prime 5)]
     [Fact (Nat.Prime 11)] (F : Frame G 5 11) :
-    (simpleRank (DrinfeldCenter (VecG ℂ (inflCocycle F.proj (1 ^ 2)))) = 49 ∧
-      simpleRank (DrinfeldCenter (VecG ℂ (inflCocycle F.proj (2 ^ 2)))) = 49) ∧
+    (simpleRank (Center (VecG ℂ (inflCocycle F.proj (1 ^ 2)))) = 49 ∧
+      simpleRank (Center (VecG ℂ (inflCocycle F.proj (2 ^ 2)))) = 49) ∧
     HaveSameModularData ℂ (centerTwist ℂ (inflCocycle F.proj (1 ^ 2)))
       (centerTwist ℂ (inflCocycle F.proj (2 ^ 2))) ∧
-    ¬IsBraidedEquivalent ℂ (DrinfeldCenter (VecG ℂ (inflCocycle F.proj (1 ^ 2))))
-      (DrinfeldCenter (VecG ℂ (inflCocycle F.proj (2 ^ 2)))) := by
+    ¬IsBraidedEquivalent ℂ (Center (VecG ℂ (inflCocycle F.proj (1 ^ 2))))
+      (Center (VecG ℂ (inflCocycle F.proj (2 ^ 2)))) := by
   have hp : (5 : ℕ) ≠ 2 := by decide
   have h1 : ((1 : ℕ) : ZMod 5) ≠ 0 := of_decide_eq_true rfl
   have h2 : ((2 : ℕ) : ZMod 5) ≠ 0 := of_decide_eq_true rfl
@@ -94,9 +95,9 @@ theorem exists_cocycles_order55 :
         (ω ω' : mulCocycles₃ (Multiplicative (ZMod 11) ⋊[φ] Multiplicative (ZMod 5)) ℂˣ),
         IsNormalizedMulCocycle₃ (fun a b c => ω.1 a b c) ∧
         IsNormalizedMulCocycle₃ (fun a b c => ω'.1 a b c) ∧
-        (simpleRank (DrinfeldCenter (VecG ℂ ω)) = 49 ∧ simpleRank (DrinfeldCenter (VecG ℂ ω')) = 49) ∧
+        (simpleRank (Center (VecG ℂ ω)) = 49 ∧ simpleRank (Center (VecG ℂ ω')) = 49) ∧
         HaveSameModularData ℂ (centerTwist ℂ ω) (centerTwist ℂ ω') ∧
-        ¬IsBraidedEquivalent ℂ (DrinfeldCenter (VecG ℂ ω)) (DrinfeldCenter (VecG ℂ ω')) := by
+        ¬IsBraidedEquivalent ℂ (Center (VecG ℂ ω)) (Center (VecG ℂ ω')) := by
   let _ : Fact (Nat.Prime 5) := ⟨by decide⟩
   let _ : Fact (Nat.Prime 11) := ⟨by decide⟩
   let n : (ZMod 11)ˣ := Units.mk ((3 : ℕ) : ZMod 11) ((4 : ℕ) : ZMod 11) (by decide) (by decide)

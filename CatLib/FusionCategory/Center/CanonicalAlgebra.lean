@@ -37,7 +37,7 @@ instance forgetfulAction : MonoidalLeftAction (Center C) C := TensorFunctor.left
 /-- Every map `U(Z) → 𝟙` is central for the tensor unit algebra. -/
 theorem centralMap_unit (Z : Center C) (f : Z.1 ⟶ 𝟙_ C) : IsCentralMap (𝟙_ C) Z f := by
   change f ▷ (𝟙_ C) ≫ (λ_ (𝟙_ C)).hom = (Z.2.β (𝟙_ C)).hom ≫ (𝟙_ C) ◁ f ≫ (λ_ (𝟙_ C)).hom
-  rw [halfBraiding_unit, leftUnitor_naturality, Category.assoc, Iso.inv_hom_id_assoc]
+  rw [HalfBraiding.β_unit_hom, leftUnitor_naturality, Category.assoc, Iso.inv_hom_id_assoc]
   monoidal
 
 /-- Central induction of the tensor unit represents the full center

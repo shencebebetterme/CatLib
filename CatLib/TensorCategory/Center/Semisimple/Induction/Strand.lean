@@ -17,7 +17,8 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 variable (X : C) {A A' A'' B B' B'' U V : C}
 
@@ -72,7 +73,7 @@ theorem strand_comp_strand (g : A ⟶ U ⊗ A') (m : B ⊗ U ⟶ B') (g' : A' �
         ((U ⊗ V) ⊗ A'' ⊗ X) ◁ m' ⊗≫ 𝟙 _ := by monoidal
     _ = _ := by rw [whisker_exchange]; monoidal
 
-end DrinfeldCenter
+end Center
 
 section Mate
 
@@ -131,7 +132,8 @@ def mateProjHom : (V ⊗ U ⟶ J) →ₗ[k] ((Jᘁ : C) ⊗ V ⟶ (Uᘁ : C)) wh
 
 end Mate
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 variable [Preadditive C] [MonoidalPreadditive C] {k : Type*} [Field k] [Linear k C]
   [MonoidalLinear k C]
@@ -147,6 +149,6 @@ def strandHom :
     (fun g m m' => by simp [strand, MonoidalCategory.tensorHom_def])
     (fun c g m => by simp [strand, MonoidalCategory.tensorHom_def])
 
-end DrinfeldCenter
+end Center
 
 end CatLib.FusionCategory

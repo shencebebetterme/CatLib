@@ -8,6 +8,7 @@ public import CatLib.FusionCategory.ModularExtension.Relative.CentreLift
 public import CatLib.FusionCategory.Witt.LocalDimension
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 open CatLib
 /-!
 # Local modules as the centralizer in the centre of an equivalent category
@@ -31,7 +32,7 @@ open CategoryTheory.Functor (MonoidallyIso)
 /-- The underlying functor of the central functor is the free module functor. -/
 theorem ProjMod.monoidallyIso_central {P : Type u₁} [Category.{v} P] [MonoidalCategory P]
     [BraidedCategory P] (A : P) [MonObj A] [IsCommMonObj A] :
-    MonoidallyIso (ProjMod.central A ⋙ DrinfeldCenter.forget (ProjMod A)) (ProjMod.free A) :=
+    MonoidallyIso (ProjMod.central A ⋙ Center.forget (ProjMod A)) (ProjMod.free A) :=
   ⟨Iso.refl _,
     { unit := (Category.comp_id _).trans
         ((Category.id_comp _).trans (ProjMod.forget_map_ε_central (L := A)))
@@ -136,19 +137,19 @@ variable {C : Type u₁} [Category.{v} C] [MonoidalCategory C] [BraidedCategory 
 /-- The underlying module of an object of the centralizer of the central functor. -/
 noncomputable def centralizerForget :
     RevBraided (centralizer (ProjMod.central B).essImage).FullSubcategory ⥤ ProjMod B :=
-  RevBraided.ι (centralizer (ProjMod.central B).essImage) ⋙ DrinfeldCenter.forget (ProjMod B)
+  RevBraided.ι (centralizer (ProjMod.central B).essImage) ⋙ Center.forget (ProjMod B)
 
 noncomputable instance : (centralizerForget B).Monoidal :=
   inferInstanceAs (RevBraided.ι (centralizer (ProjMod.central B).essImage) ⋙
-    DrinfeldCenter.forget (ProjMod B)).Monoidal
+    Center.forget (ProjMod B)).Monoidal
 
 instance : (centralizerForget B).Faithful :=
   inferInstanceAs (RevBraided.ι (centralizer (ProjMod.central B).essImage) ⋙
-    DrinfeldCenter.forget (ProjMod B)).Faithful
+    Center.forget (ProjMod B)).Faithful
 
 instance : (centralizerForget B).Full where
   map_surjective {X Y} g := by
-    obtain ⟨f, hf⟩ := DrinfeldCenter.exists_map_eq_of_centralizer_essImage (ProjMod.central B)
+    obtain ⟨f, hf⟩ := Center.exists_map_eq_of_centralizer_essImage (ProjMod.central B)
       ProjMod.exists_retract_forget_central X.property Y.property g
     exact ⟨ObjectProperty.homMk f, hf⟩
 
@@ -163,35 +164,35 @@ of local `A`-modules, then `W` is equivalent to that category. The equivalence i
 braided functors `d : D ⥤ P`, with values centralizing `A`, and `j : D ⥤ W` that agree in `F`. -/
 theorem isEquivalentExtension_of_centralize (hP : HasTrivialMugerCenter P)
     (hA : IsCondensable ℂ A) (K : ProjMod A ⥤ F) [K.Monoidal] [K.IsEquivalence] [K.Additive]
-    [K.Linear ℂ] (G : P ⥤ DrinfeldCenter F) [G.Braided]
-    (hK : MonoidallyIso (ProjMod.free A ⋙ K) (G ⋙ DrinfeldCenter.forget F))
-    (w : RevBraided W ⥤ DrinfeldCenter F) [w.Braided] [w.Additive] [w.Linear ℂ]
-    [(w ⋙ DrinfeldCenter.forget F).Full] [(w ⋙ DrinfeldCenter.forget F).Faithful]
+    [K.Linear ℂ] (G : P ⥤ Center F) [G.Braided]
+    (hK : MonoidallyIso (ProjMod.free A ⋙ K) (G ⋙ Center.forget F))
+    (w : RevBraided W ⥤ Center F) [w.Braided] [w.Additive] [w.Linear ℂ]
+    [(w ⋙ Center.forget F).Full] [(w ⋙ Center.forget F).Faithful]
     (hw : ∀ X Y, Centralize (G.obj X) (w.obj Y))
     (hdim : FPdimCat ℂ P ≤ FPdimCat ℂ W * FPdim A ^ 2) (d : D ⥤ P) [d.Braided]
     (hd : ∀ c, Centralize (d.obj c) A) (j : D ⥤ W) [j.Braided]
-    (hj : MonoidallyIso (d ⋙ G ⋙ DrinfeldCenter.forget F)
-      (RevBraided.toRev j ⋙ w ⋙ DrinfeldCenter.forget F)) :
+    (hj : MonoidallyIso (d ⋙ G ⋙ Center.forget F)
+      (RevBraided.toRev j ⋙ w ⋙ Center.forget F)) :
     IsEquivalentExtension (freeFunctor d hd) j := by
   let E : ProjMod A ≌ F := K.asEquivalence
   let _ : E.functor.Monoidal := ‹K.Monoidal›
   let _ : E.inverse.Monoidal := E.inverseMonoidal
   let _ : E.symm.functor.Monoidal := E.inverseMonoidal
   have : E.IsMonoidal := isMonoidal_inverseMonoidal E
-  let Z : DrinfeldCenter F ⥤ DrinfeldCenter (ProjMod A) := CenterTransport.centerFunctor E.symm
+  let Z : Center F ⥤ Center (ProjMod A) := CenterTransport.centerFunctor E.symm
   let _ : Z.Braided := CenterTransport.centerFunctorBraided E.symm
-  let α : P ⥤ DrinfeldCenter (ProjMod A) := ProjMod.central A
-  have hZ : MonoidallyIso (Z ⋙ DrinfeldCenter.forget (ProjMod A))
-      (DrinfeldCenter.forget F ⋙ E.inverse) := CenterTransport.monoidallyIso_centerFunctor E.symm
+  let α : P ⥤ Center (ProjMod A) := ProjMod.central A
+  have hZ : MonoidallyIso (Z ⋙ Center.forget (ProjMod A))
+      (Center.forget F ⋙ E.inverse) := CenterTransport.monoidallyIso_centerFunctor E.symm
   have h₁ : MonoidallyIso (G ⋙ Z) α := by
-    refine DrinfeldCenter.monoidallyIso_of_forget ProjMod.exists_retract_forget_central ?_
+    refine Center.monoidallyIso_of_forget ProjMod.exists_retract_forget_central ?_
     refine (MonoidallyIso.assoc _ _ _).trans ((hZ.comp_left G).trans ?_)
     refine (MonoidallyIso.assoc _ _ _).symm.trans ((hK.symm.comp_right E.inverse).trans ?_)
     refine (MonoidallyIso.assoc _ _ _).trans (((MonoidallyIso.unit E).comp_left _).trans ?_)
     exact (MonoidallyIso.comp_id _).trans (ProjMod.monoidallyIso_central A).symm
   obtain ⟨t, -⟩ := h₁
   let S := centralizer α.essImage
-  let w' : RevBraided W ⥤ DrinfeldCenter (ProjMod A) := w ⋙ Z
+  let w' : RevBraided W ⥤ Center (ProjMod A) := w ⋙ Z
   have hw' (Y : RevBraided W) : S (w'.obj Y) := fun X hX =>
     (Centralize.of_iso_right hX.getIso
       (Centralize.of_iso_left (t.app _) (Centralize.map Z (hw _ Y))).symm)
@@ -201,8 +202,8 @@ theorem isEquivalentExtension_of_centralize (hP : HasTrivialMugerCenter P)
   let V := centralizerForget A
   let q := toCentralizer hsep
   let c := RevBraided.lift S w' hw'
-  have : (c ⋙ V).Full := inferInstanceAs ((w ⋙ DrinfeldCenter.forget F) ⋙ E.inverse).Full
-  have : (c ⋙ V).Faithful := inferInstanceAs ((w ⋙ DrinfeldCenter.forget F) ⋙ E.inverse).Faithful
+  have : (c ⋙ V).Full := inferInstanceAs ((w ⋙ Center.forget F) ⋙ E.inverse).Full
+  have : (c ⋙ V).Faithful := inferInstanceAs ((w ⋙ Center.forget F) ⋙ E.inverse).Faithful
   have : c.Full := Functor.Full.of_comp_faithful c V
   have : c.Faithful := Functor.Faithful.of_comp c V
   have hq : MonoidallyIso (q ⋙ V) (toProjMod hsep) := by
@@ -215,8 +216,8 @@ theorem isEquivalentExtension_of_centralize (hP : HasTrivialMugerCenter P)
   have hqV : MonoidallyIso (freeFunctor d hd ⋙ q ⋙ V) (d ⋙ ProjMod.free A) :=
     (hq.comp_left _).trans ⟨freeFunctorToProjModIso d hd hsep,
       isMonoidal_freeFunctorToProjModIso_hom d hd hsep (ev_μ hsep) (ev_ε hsep)⟩
-  let U := DrinfeldCenter.forget F
-  let U' := DrinfeldCenter.forget (ProjMod A)
+  let U := Center.forget F
+  let U' := Center.forget (ProjMod A)
   let j' := RevBraided.toRev j
   have h₁ : MonoidallyIso (j ⋙ c ⋙ V) ((j ⋙ c ⋙ RevBraided.ι S) ⋙ U') :=
     ((MonoidallyIso.assoc c (RevBraided.ι S) U').symm.comp_left j).trans
@@ -247,8 +248,8 @@ theorem isEquivalentExtension_of_centralize (hP : HasTrivialMugerCenter P)
   have : E.functor.Additive := ‹K.Additive›
   have : E.functor.Linear ℂ := ‹K.Linear ℂ›
   have : Z.Additive :=
-    ⟨fun {_ _ f g} => DrinfeldCenter.hom_ext (E.inverse.map_add (f := f.f) (g := g.f))⟩
-  have : Z.Linear ℂ := ⟨fun f r => DrinfeldCenter.hom_ext (E.inverse.map_smul r f.f)⟩
+    ⟨fun {_ _ f g} => (Center.forget _).map_injective (E.inverse.map_add (f := f.f) (g := g.f))⟩
+  have : Z.Linear ℂ := ⟨fun f r => (Center.forget _).map_injective (E.inverse.map_smul r f.f)⟩
   have : c.Additive := RevBraided.lift_additive S w' hw'
   have : c.Linear ℂ := RevBraided.lift_linear S w' hw'
   have hA0 : 0 < FPdim A ^ 2 := pow_pos (zero_lt_one.trans_le

@@ -3,12 +3,13 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.Center.Semisimple.Rigid
+public import CatLib.TensorCategory.Center.Fusion.Rigid
 public import CatLib.TensorCategory.Center.Semisimple.Projector
 public import CatLib.Modular.SplitFamily
 public import CatLib.TensorCategory.RegularSemisimple
 
 @[expose] public section
+attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-!
@@ -40,11 +41,12 @@ variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Abelian C] [Linea
   [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C]
   [IsFusionCategory k C]
 
-instance finite_hom_drinfeldCenter (X Y : DrinfeldCenter C) : Module.Finite k (X ⟶ Y) :=
-  Module.Finite.of_injective ((DrinfeldCenter.forget C).mapLinearMap k)
-    (DrinfeldCenter.forget C).map_injective
+instance finite_hom_drinfeldCenter (X Y : Center C) : Module.Finite k (X ⟶ Y) :=
+  Module.Finite.of_injective ((Center.forget C).mapLinearMap k)
+    (Center.forget C).map_injective
 
-namespace DrinfeldCenter
+namespace Center
+open CategoryTheory.Center
 
 variable [IsAlgClosed k] [Finite (SimpleClass C)]
   {ψ : ∀ s : SimpleClass C, s.rep ≅ ((s.repᘁ)ᘁ : C)}
@@ -54,7 +56,7 @@ of the centre has a generalised inverse. -/
 theorem exists_generalisedInverse (δ e : SimpleClass C → k)
     (hδ : ∀ s, inverseQuantumTrace (ψ s).inv = δ s • 𝟙 (𝟙_ C))
     (he : ∀ s, quantumTraceToDoubleDual (ψ s).hom = e s • 𝟙 (𝟙_ C))
-    (hD : ∑ᶠ s, δ s * e s ≠ 0) {X Y : DrinfeldCenter C} (f : X ⟶ Y) :
+    (hD : ∑ᶠ s, δ s * e s ≠ 0) {X Y : Center C} (f : X ⟶ Y) :
     ∃ g : Y ⟶ X, f ≫ g ≫ f = f := by
   cases nonempty_fintype (SimpleClass C)
   have h1 : 𝟙 (𝟙_ C) ≠ 0 := fun h =>
@@ -65,14 +67,14 @@ theorem exists_generalisedInverse (δ e : SimpleClass C → k)
     (by rwa [← finsum_eq_sum_of_fintype]) (fun g => CatLib.FusionCategory.exists_generalisedInverse g) f
 
 /-- The centre is semisimple if the dimension of `C` is nonzero. -/
-theorem isSemisimpleCategory [IsIdempotentComplete (DrinfeldCenter C)]
+theorem isSemisimpleCategory [IsIdempotentComplete (Center C)]
     (δ e : SimpleClass C → k)
     (hδ : ∀ s, inverseQuantumTrace (ψ s).inv = δ s • 𝟙 (𝟙_ C))
     (he : ∀ s, quantumTraceToDoubleDual (ψ s).hom = e s • 𝟙 (𝟙_ C))
-    (hD : ∑ᶠ s, δ s * e s ≠ 0) : HasSchurDecomposition (DrinfeldCenter C) :=
+    (hD : ∑ᶠ s, δ s * e s ≠ 0) : HasSchurDecomposition (Center C) :=
   isSemisimpleCategory_of_generalisedInverse k fun f =>
     exists_generalisedInverse k δ e hδ he hD f
 
-end DrinfeldCenter
+end Center
 
 end CatLib.FusionCategory

@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-09 18:33:34 +08:00
 -/
 module
+public import CatLib.FusionCategory.Center.Sections
 
 public import CatLib.CategoryTheory.Monoidal.RelativeCenter
 public import CatLib.Modular.MugerNondegeneracy
@@ -26,9 +27,6 @@ open scoped Classical
 attribute [local instance] centerRigid Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 variable {A : Type*} [Category* A] [MonoidalCategory A] [BraidedCategory A]
-
-/-- The center section associated to the reversed braiding. -/
-abbrev reverseBraided : A ⥤ Center A := @Center.ofBraided A _ _ (reverseBraiding A)
 
 /-- An object appearing in both braided sections centralizes the entire category. -/
 theorem transparent_of_braidedLift_iso {X Y : A}
@@ -55,9 +53,6 @@ theorem braidedLift_intersection (nd : IsMugerNondegenerate A) (i j : SimpleClas
 
 variable [IsFusionCategory K (Center A)]
 
-private instance sectionAdditive : (Center.ofBraided A).Additive where
-  map_add := by intros; ext; rfl
-
 omit [Linear K A] [IsFusionCategory K A] [Fintype (SimpleClass A)] [IsFusionCategory K (Center A)] in
 private theorem sectionSimple (X : A) [Simple X] : Simple ((Center.ofBraided A).obj X) := by
   let : Simple ((Center.forget A).obj ((Center.ofBraided A).obj X)) := inferInstanceAs (Simple X)
@@ -70,9 +65,6 @@ theorem braidedSections_hom_finrank (nd : IsMugerNondegenerate A) (X Y : A) :
       Module.finrank K ((fusionUnitClass K).rep ⟶ X) * Module.finrank K ((fusionUnitClass K).rep ⟶ Y) := by
   let F := Center.ofBraided A
   let G := reverseBraided (A:=A)
-  let : G.Additive := by
-    let := reverseBraiding A
-    exact sectionAdditive
   let u := fusionUnitClass (C:=A) K
   let posSimple (i : SimpleClass A) : Simple (F.obj i.rep) := sectionSimple _
   let negSimple (i : SimpleClass A) : Simple (G.obj i.rep) := by
