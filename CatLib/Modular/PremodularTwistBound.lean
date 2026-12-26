@@ -54,7 +54,7 @@ theorem character_casimir_eq_dualCodegree {n : ℕ} (e : Fin n ≃ SimpleClass C
 
 /-- The least common period of the simple twists divides the fifth power
 of either square root of the global dimension. -/
-theorem premodular_twistPeriod_divides_five_halves {z : k} (hz : z^2 = D) :
+theorem premodular_twistPeriod_via_codegrees {z : k} (hz : z^2 = D) :
     IsIntegral ℤ (z^5 / (Finset.univ.lcm fun i : I => orderOf (θ i) : ℕ)) := by
   let e := (Fintype.equivFin I).symm
   have sym (i j p) : categoryTable k e i j p = categoryTable k e j i p :=

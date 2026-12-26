@@ -7,6 +7,7 @@ module
 
 public import CatLib.Modular.AlgebraicGaussSums
 public import CatLib.Modular.GroupPresentation
+import CatLib.QuantumTopology.ModularMatrices
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 
 /-! # The projective modular action over an algebraically closed field
@@ -39,41 +40,21 @@ include hm
 /-- The fourth power of the categorical S-matrix is a scalar matrix. -/
 theorem sMatrix_pow_four_over :
     S ^ 4 = D ^ 2 • (1 : Matrix L L k) := by
-  ext i j
-  rw [show 4 = 2 + 2 by decide, pow_add, pow_two, Matrix.mul_apply]
-  simp only [sMatrix_square_over k r hm, mul_ite, mul_zero]
-  simp [Matrix.one_apply, Matrix.smul_apply, ite_mul, mul_ite, sq,
-    fusionDualClass_involutive k j]
+  let := BraidedFusionCategory.ofExisting k C
+  exact (QuantumTopology.modularRelations k r hm).2
 
-/-- The cubic modular relation for the unnormalized generators. -/
+/-- The cubic relation uses the negative Gauss sum with inverse twists. -/
 theorem sMatrix_mul_inverseTwist_cube_over : (S * T) ^ 3 = g₋ • S ^ 2 := by
-  let U := diagonal t
-  have tu : U * T = 1 := by
-    rw [diagonal_mul_diagonal, ← diagonal_one]
-    congr 1
-    funext i
-    exact mul_inv_cancel₀ (Vafa.twistUnit k r i).ne_zero
-  have sts : S * T * S = g₋ • (U * S * U) := by
-    ext i j
-    rw [Matrix.mul_apply]
-    simp only [U, Matrix.mul_diagonal, Matrix.smul_apply,
-      Matrix.diagonal_mul, smul_eq_mul]
-    exact sMatrix_inverseTwist_sMatrix_over k r hm i j
-  calc
-    _ = (S * T * S) * T * S * T := by simp [pow_succ, mul_assoc]
-    _ = g₋ • (U * S ^ 2 * T) := by
-      rw [sts, Matrix.smul_mul, Matrix.smul_mul, Matrix.smul_mul,
-        Matrix.mul_assoc (U * S) U, tu, Matrix.mul_one, pow_two, Matrix.mul_assoc U]
-    _ = _ := by
-      congr 1
-      ext i j
-      rw [Matrix.mul_diagonal, Matrix.diagonal_mul, pow_two, sMatrix_square_over k r hm]
-      by_cases e : i = fusionDualClass k j
-      · subst i
-        simp only [↓reduceIte, ribbonTwist_dual_over]
-        have nz : t j ≠ 0 := (Vafa.twistUnit k r j).ne_zero
-        field_simp
-      · simp [e]
+  let := BraidedFusionCategory.ofExisting k C
+  exact (QuantumTopology.modularRelations k r hm).1
+
+/-- The other convention has the dual in the first index and uses the
+positive Gauss sum with positive twists. -/
+theorem dualSMatrix_mul_twist_cube_over :
+    let U := Matrix.of fun i j : L => S (fusionDualClass k i) j
+    (U * diagonal t) ^ 3 = positiveGaussSum k r • U ^ 2 := by
+  let := BraidedFusionCategory.ofExisting k C
+  exact QuantumTopology.dualModularRelation k r hm
 
 omit hm in
 /-- The inverse ribbon twist as an invertible diagonal matrix. -/

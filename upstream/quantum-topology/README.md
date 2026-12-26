@@ -57,6 +57,27 @@ finite tensor category instances. The supporting proofs are private imports.
   chosen duals. Both Gauss sums equal the intrinsic dimension, including
   in positive characteristic when that dimension is nonzero.
 
+## Congruence and cyclotomic data
+
+* The comparison of [S and T](../../CatLib/QuantumTopology/ModularMatrices.lean)
+  reindexes the simple objects, including the dual row convention for S.
+  [R473–475](../../CatLib/Modular/ProjectiveCongruenceOver.lean) give the exact
+  projective level, a finite quotient with its two generators, and
+  [unitarity and algebraicity](../../CatLib/Modular/FormalCodegree.lean).
+  The order of the translation works in any characteristic. The congruence
+  theorem uses characteristic zero.
+* [R567](../../CatLib/Modular/VafaDimensionBound.lean) gives the algebraic
+  integer bound on each twist order in a premodular category. Bézout's
+  identity yields the bound on the least common period. The independent
+  [formal codegree argument](../../CatLib/Modular/PremodularTwistBound.lean)
+  remains available.
+* [R568–569](../../CatLib/Modular/CyclotomicRibbon.lean) supply the cyclotomic
+  lift of the projective action and conjugation of the Gauss sums.
+  The [field bound](../../CatLib/Modular/RibbonLevelField.lean) uses the
+  category's exact twist level in the modular case. In the premodular case,
+  the twist level of the spherical center works simultaneously for all
+  dimensions, twists, Hopf links and both Gauss sums.
+
 ## Rank finiteness
 
 The following arguments use CatLib's native definitions and proofs. They can

@@ -9,6 +9,7 @@ public import CatLib.Modular.VerlindeOver
 public import CatLib.Modular.FormalCodegree
 public import CatLib.Modular.CentralCharge
 public import CatLib.Modular.RibbonTwistLevel
+public import CatLib.Modular.RibbonLevelField
 public import CatLib.FusionCategory.Indicators.TwistLevelField
 public import CatLib.TensorCategory.Pivotal.PivotalIntegrality
 
@@ -37,41 +38,12 @@ local notation "D" => ∑ i : L, (d i) ^ 2
 theorem hopfLinkRatio_isIntegral (i j : L) : IsIntegral ℤ (S i j / d i) :=
   hopfLinkRatio_isIntegral_over ℂ r i j
 
-/-- A common cyclotomic field for all categorical Hopf links. Use a common
-period of the twists in the category and in its spherical center. -/
+/-- A common cyclotomic field for all categorical Hopf links. The level of
+the spherical center alone is a common period for both categories. -/
 theorem sMatrix_cyclotomic :
     ∃ (n : ℕ) (ζ : ℂ), 0 < n ∧ IsPrimitiveRoot ζ n ∧ ∀ i j : L, S i j ∈ ℚ⟮ζ⟯ := by
-  let := fusionCategory_center ℂ C
-  let := FiniteAbelianCategory.finite_simples (k := ℂ) (C := Center C)
-  let := Fintype.ofFinite (SimpleClass (Center C))
-  let p := r.toBraidingTwist.toPivotal
-  let u := ribbonCenterOfSpherical ℂ p r.isSpherical
-  let n := ribbonTwistLevel r * ribbonTwistLevel u
-  have hn : 0 < n := Nat.mul_pos (ribbonTwistLevel_pos r) (ribbonTwistLevel_pos u)
-  have period := (ribbonTwistLevel_dvd_iff u n).mp (dvd_mul_left _ _)
-  have base := (ribbonTwistLevel_dvd_iff r n).mp (dvd_mul_right _ _)
-  let ζ := Complex.exp (2 * Real.pi * Complex.I / n)
-  have prim : IsPrimitiveRoot ζ n := Complex.isPrimitiveRoot_exp _ hn.ne'
-  refine ⟨n, ζ, hn, prim, fun i j ↦ ?_⟩
-  let K := indicatorValueField ℂ n
-  have lift : K ≤ ℚ⟮ζ⟯ := by
-    apply adjoin_le_iff.mpr
-    intro x hx
-    obtain ⟨a, _, rfl⟩ := prim.eq_pow_of_pow_eq_one (show x ^ n = 1 from hx)
-    exact ℚ⟮ζ⟯.pow_mem (mem_adjoin_simple_self ℚ ζ) a
-  have dim (a : L) : d a ∈ K :=
-    pivotalDimension_mem_twistLevelField p r.isSpherical u
-      (centerBraidingTwist_induced p) period a.rep
-  have twist (a : L) : twistScalar ℂ r a ∈ K := subset_adjoin ℚ _ (base a)
-  have nz (a : L) : twistScalar ℂ r a ≠ 0 :=
-    (twistScalar_isOfFinOrder ℂ r a (Vafa.simpleTwist_isOfFinOrder ℂ r a)).isUnit.ne_zero
-  apply lift
-  have h := sMatrix_balancing_sum r i j
-  simp only [ribbonTrace_id_eq_ribbonSimpleDimension] at h
-  rw [show S i j = _ from (eq_div_iff (mul_ne_zero (nz i) (nz j))).mpr
-    ((mul_comm _ _).trans h)]
-  exact K.div_mem (K.sum_mem fun a _ ↦ K.mul_mem
-    (K.mul_mem (K.natCast_mem _) (twist a)) (dim a)) (K.mul_mem (twist i) (twist j))
+  obtain ⟨n, ζ, hn, hζ, _, _, links, _⟩ := ribbonData_cyclotomic ℂ r
+  exact ⟨n, ζ, hn, hζ, links⟩
 
 variable (hm : r.IsModular ℂ)
 include hm

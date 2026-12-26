@@ -6,6 +6,7 @@ Created: 2026-12-12 03:21:00 +08:00
 module
 
 public import CatLib.Modular.VafaDimensionBound
+import CatLib.QuantumTopology.Vafa
 
 /-! # The dimension bound on the multiplicative central charge -/
 
@@ -20,6 +21,7 @@ variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] {C : Type*} [Categor
   (hm : r.IsModular k)
 local notation "I" => SimpleClass C
 
+omit [CharZero k] in
 /-- A bound on the least common order of the diagonal entries gives
 a period of the twist matrix with the same divisibility bound. -/
 theorem exists_twistMatrix_period_of_integral {x : k}
@@ -48,22 +50,6 @@ square root in the normalization gives the same divisibility assertion. -/
 theorem centralChargeOrder_divides_five_halves {z : k}
     (hz : z^2 = ∑ i : I, ribbonSimpleDimensionOver k r i ^ 2) :
     IsIntegral ℤ (4 * (Fintype.card I : k) * z^5 / (orderOf (positiveGaussSum k r / z) : ℕ)) := by
-  let N := Finset.univ.lcm fun i : I => orderOf (twistUnit k r i)
-  have pos : N ≠ 0 := Finset.lcm_ne_zero_iff.mpr fun i _ => (twistUnit_isOfFinOrder k r i).orderOf_pos.ne'
-  have period (i : I) : twistScalar k r i ^ N = 1 := by
-    have e : twistUnit k r i ^ N = 1 :=
-      orderOf_dvd_iff_pow_eq_one.mp (Finset.dvd_lcm (Finset.mem_univ i))
-    exact congrArg Units.val e
-  let n := orderOf (positiveGaussSum k r / z)
-  have nz : n ≠ 0 := (normalizedGaussSum_isOfFinOrder k r hm hz).orderOf_pos.ne'
-  have dvd : n ∣ 4 * Fintype.card I * N :=
-    orderOf_dvd_iff_pow_eq_one.mpr (normalizedGaussSum_pow_eq_one k r hm hz period)
-  obtain ⟨q, eq⟩ := dvd
-  have e : (4 : k) * (Fintype.card I : k) * N = (n : k) * (q : k) := by exact_mod_cast eq
-  have ratio : 4 * (Fintype.card I : k) * z^5 / n = (q : k) * (z^5 / N) := by
-    field_simp [Nat.cast_ne_zero.mpr nz, Nat.cast_ne_zero.mpr pos]
-    linear_combination z^5 * e
-  rw [ratio]
-  exact (isIntegral_natCast (R := ℤ) (B := k) q).mul (modular_twistPeriod_divides_five_halves k r hm hz)
+  exact ((QuantumTopology.andersonMooreVafa k r hz).2.2 hm).2
 
 end CatLib.FusionCenter

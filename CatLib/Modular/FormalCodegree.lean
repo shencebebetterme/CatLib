@@ -6,6 +6,7 @@ Created: 2026-12-11 03:07:10 +08:00
 module
 
 public import CatLib.Modular.CentralCharge
+import CatLib.QuantumTopology.ModularUnitary
 public import CatLib.Modular.RibbonMatrixUnitary
 public import CatLib.FusionCategory.Dimension.CodegreeDNumber
 
@@ -30,13 +31,33 @@ local notation "D" => ∑ j : L, ‖d j‖ ^ 2
 
 include hm
 
+/-- Unitary and algebraic generators in both Hopf-link conventions.
+The sign of the square root does not affect the assertion. -/
+theorem normalized_modular_unitary {z : ℂ} (hz : z ^ 2 = ∑ i : L, d i ^ 2) :
+    let S := r.sMatrix ℂ
+    let U := Matrix.of (fun i j : L => S (fusionDualClass ℂ i) j)
+    let T := Matrix.diagonal (twistScalar ℂ r)
+    (z⁻¹ • S) * (z⁻¹ • S)ᴴ = 1 ∧ (z⁻¹ • U) * (z⁻¹ • U)ᴴ = 1 ∧ T * Tᴴ = 1 ∧
+      ∀ i j : L, IsAlgebraic ℚ ((z⁻¹ • S) i j) ∧ IsAlgebraic ℚ (T i j) := by
+  let := BraidedFusionCategory.ofExisting ℂ C
+  exact QuantumTopology.modularUnitary r hm hz
+
 /-- Unitarity of the normalized Hopf link, in the form `Sᴴ S = D · 1`. -/
 theorem modular_sMatrix_conjTranspose_mul :
     (r.sMatrix ℂ)ᴴ * r.sMatrix ℂ = ((D : ℝ) : ℂ) • (1 : Matrix L L ℂ) := by
-  have mass : D = ‖ribbonGaussSum r‖ ^ 2 := by
-    rw [gaussSum_norm r hm, Real.sq_sqrt (by positivity)]
-  rw [mass]
-  exact ribbonMatrix_unitary_of_gauss_mass r (gaussSum_ne_zero r hm) mass
+  let z : ℂ := ‖ribbonGaussSum r‖
+  have nz : z ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (gaussSum_ne_zero r hm))
+  have mass : z ^ 2 = ∑ i : L, d i ^ 2 := by
+    rw [← gaussSum_mul_conj r hm, Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.ofReal_pow]
+  have hz : ((D : ℝ) : ℂ) = z ^ 2 := by
+    rw [mass, Complex.ofReal_sum]
+    exact Finset.sum_congr rfl fun i _ => by
+      rw [← Complex.normSq_eq_norm_sq, Complex.normSq_eq_conj_mul_self, ribbonSimpleDimension_real, sq]
+  have h := mul_eq_one_comm.mp (normalized_modular_unitary r hm mass).1
+  have st : star z = z := Complex.conj_ofReal _
+  rw [Matrix.conjTranspose_smul, star_inv₀, st, Matrix.smul_mul, Matrix.mul_smul, smul_smul,
+    ← sq, inv_pow] at h
+  rw [hz, ← h, smul_inv_smul₀ (pow_ne_zero 2 nz)]
 
 /-- The formal codegree of `χᵢ` is `D / |dᵢ|²`, with no positivity
 assumption on the choice of ribbon structure. -/

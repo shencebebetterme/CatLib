@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Center.CongruenceTheorem
 public import CatLib.Modular.ProjectiveKronecker
 public import CatLib.Modular.HopfSeparation
+public import CatLib.Modular.ProjectiveCongruenceOver
 
 /-! # Projective congruence for complex modular categories -/
 
@@ -22,35 +23,25 @@ variable {A : Type*} [Category* A] [MonoidalCategory A] [BraidedCategory A] [Rig
     [Abelian A] [Linear ℂ A] [MonoidalPreadditive A] [IsFusionCategory ℂ A]
     [fl : Fintype (SimpleClass A)] (r : RibbonStructure A) (hm : r.IsModular ℂ)
 local notation "L" => SimpleClass A
-local notation "M" => SimpleClass (Center A)
 local notation "GL₁" => GL L ℂ
 local notation "N" => ribbonTwistLevel r
 
 /-- Inverse ribbon twists on simple labels, using the positive Hopf-link convention. -/
 def ribbonTranslationGL : GL₁ :=
-  ⟨diagonal (fun i => (twistScalar ℂ r i)⁻¹),diagonal (twistScalar ℂ r),
-    by rw [diagonal_mul_diagonal,← diagonal_one]; congr 1; funext i
-       exact inv_mul_cancel₀ (Vafa.twistUnit ℂ r i).ne_zero,
-    by rw [diagonal_mul_diagonal,← diagonal_one]; congr 1; funext i
-       exact mul_inv_cancel₀ (Vafa.twistUnit ℂ r i).ne_zero⟩
+  letI := FusionCategory.ofExisting ℂ A
+  ribbonTranslationGLOver ℂ r
 
-/-- Simple-basis coordinates of a unitary action, with indices relabeled by an equivalence. -/
-private def matrixAction {I J G : Type*} [Fintype I] [DecidableEq I] [Fintype J] [Group G]
-    (e : I ≃ J) (R : G →* (EuclideanSpace ℂ J ≃ₗᵢ[ℂ] EuclideanSpace ℂ J)) :
-    G →* GL I ℂ := by
-  let lin : G →* LinearMap.GeneralLinearGroup ℂ (EuclideanSpace ℂ J) :=
-    { toFun := fun g => LinearMap.GeneralLinearGroup.ofLinearEquiv (R g).toLinearEquiv
-      map_one' := by rw [map_one]; rfl
-      map_mul' := fun g h => by rw [map_mul]; rfl }
-  exact (Units.map ((reindexRingEquiv ℂ e.symm).toMonoidHom)).comp <|
-    (Units.map (LinearMap.toMatrixAlgEquiv (EuclideanSpace.basisFun J ℂ).toBasis).toMonoidHom).comp lin
+/-- The matrix definition of the level agrees with the level of the
+unitary twist operator on the simple labels. -/
+theorem orderOf_twistMatrix : orderOf (Matrix.diagonal (twistScalar ℂ r)) = N := by
+  let := FusionCategory.ofExisting ℂ A
+  exact orderOf_twistMatrix_over ℂ r
 
-private theorem matrixAction_entry {I J G : Type*} [Fintype I] [DecidableEq I] [Fintype J] [Group G]
-    (e : I ≃ J) (R : G →* (EuclideanSpace ℂ J ≃ₗᵢ[ℂ] EuclideanSpace ℂ J)) (g : G) (i j : I) :
-    (matrixAction e R g).val i j = R g (basisVector (e j)) (e i) := by
-  change (LinearMap.toMatrixAlgEquiv (EuclideanSpace.basisFun J ℂ).toBasis
-    (R g).toLinearEquiv.toLinearMap) (e i) (e j) = _
-  simp [LinearMap.toMatrixAlgEquiv_apply,basisVector]
+/-- Changing the proof of invertibility leaves the actual S-generator unchanged. -/
+theorem ribbonHopfGL_eq_over :
+    letI := FusionCategory.ofExisting ℂ A
+    ribbonHopfGL r hm = (isUnit_sMatrix_over ℂ r hm).unit :=
+  Units.ext rfl
 
 /-- The projective generators of any complex modular category act through
 the finite modular group at the categorical twist level. The Hopf matrix
@@ -59,84 +50,9 @@ theorem exists_ribbon_projective_congruence :
     ∃ ψ : SL(2,ZMod N) →* PGL(L,ℂ),
       ψ (inversion (ZMod N)) = ProjGenLinGroup.mk (ribbonHopfGL r hm) ∧
       ψ (upper 1) = ProjGenLinGroup.mk (ribbonTranslationGL r) := by
-  let : Nonempty L := ⟨fusionUnitClass (C:=A) ℂ⟩
-  let := fusionCategory_center ℂ A
-  let : Finite M := FiniteAbelianCategory.finite_simples (k:=ℂ)
-  let := Fintype.ofFinite M
-  let p := r.toBraidingTwist.toPivotal
-  let hs := r.isSpherical
-  let u := ribbonCenterOfSpherical ℂ p hs
-  let hu : CenterTwistInducedBy p u.toBraidingTwist := centerBraidingTwist_induced p
-  have compat (X : A) : r.θ.hom.app X ≫ (drinfeldIso X).hom = p.iso.hom.app X := rfl
-  let sep := hopfLinkCharacter_injective_of_isModular r hm
-  let e := braidedPairEquiv r p hs sep u hu
-  let R := centerModularRepresentation p hs u hu
-  let Z := matrixAction e R
-  let D := ∑ i : L, pivotalDimension ℂ p i.rep ^ 2
-  let s := ribbonHopfGL r hm
-  let t := ribbonTranslationGL r
-  let c := (Units.mk0 D (sphericalGlobalDimension_ne_zero p hs))⁻¹
-  let sb : GL₁ := GeneralLinearGroup.scalar L c * Units.map (Complex.conjAe.toRingEquiv.toRingHom.mapMatrix.toMonoidHom) s
-  have sb_entry (i j : L) : sb.val i j = D⁻¹ * conj (s.val i j) := by
-    change ((Matrix.scalar L (D⁻¹) * s.val.map conj) i j) = _
-    rw [Matrix.scalar_apply,Matrix.diagonal_mul]
-    rfl
-  have zS : Z ModularGroup.S = kroneckerGL (s,sb) := by
-    apply Units.ext
-    ext ⟨i,j⟩ ⟨k,l⟩
-    rw [show Z = _ from rfl,matrixAction_entry]
-    refine ((exists_center_modular_representation p hs u hu).choose_spec.1 (e (k,l)) (e (i,j))).trans ?_
-    change u.sMatrix ℂ (braidedPairLabel r sep (k,l)) (braidedPairLabel r sep (i,j)) / D =
-      s.val i k * sb.val j l
-    rw [braidedPair_sMatrix p r compat u hu hs sep,sb_entry,sMatrix_swap r k i,sMatrix_swap r l j]
-    change _ / D = r.sMatrix ℂ i k * (D⁻¹ * conj (r.sMatrix ℂ j l))
-    ring
-  have zT : Z ModularGroup.T = kroneckerGL (t,t⁻¹) := by
-    apply Units.ext
-    ext ⟨i,j⟩ ⟨k,l⟩
-    rw [show Z = _ from rfl,matrixAction_entry]
-    refine ((exists_center_modular_representation p hs u hu).choose_spec.2 (basisVector (e (k,l))) (e (i,j))).trans ?_
-    change (twistScalar ℂ u (braidedPairLabel r sep (i,j)))⁻¹ * basisVector (e (k,l)) (e (i,j)) =
-      diagonal (fun v => (twistScalar ℂ r v)⁻¹) i k * diagonal (twistScalar ℂ r) j l
-    rw [braidedPairLabel_twist r p compat sep u hu]
-    simp only [basisVector,PiLp.single_apply,e.injective.eq_iff,Prod.mk.injEq,
-      Matrix.diagonal_apply,_root_.mul_inv_rev,inv_inv]
-    by_cases a : i=k <;> by_cases b : j=l <;> simp [a,b,mul_comm]
-  let K := (kroneckerGL (I:=L) (J:=L) (K:=ℂ)).range
-  have lands : ∀ g, Z g ∈ K := by
-    have all : (⊤ : Subgroup SL(2,ℤ)) ≤ K.comap Z := by
-      rw [←SpecialLinearGroup.SL2Z_generators,Subgroup.closure_le]
-      rintro g (rfl|h)
-      · exact ⟨(s,sb),zS.symm⟩
-      · obtain rfl := Set.mem_singleton_iff.mp h
-        exact ⟨(t,t⁻¹),zT.symm⟩
-    exact fun g => all (Subgroup.mem_top g)
-  let Z' := Z.codRestrict K lands
-  let Ψ := projectiveKroneckerFactor.comp Z'
-  have ker : CongruenceSubgroup.Gamma N ≤ Ψ.ker := by
-    intro g hg
-    have lev := braidedPairTwistLevel r p compat sep u hu hs
-    have trivial : R g = 1 := centerCongruenceKernel p hs u hu (lev.symm ▸ hg)
-    have eq : Z' g = 1 := by
-      apply Subtype.ext
-      change matrixAction e R g = _
-      apply Units.ext
-      ext i j
-      rw [matrixAction_entry,trivial]
-      change basisVector (e j) (e i) = (1 : Matrix (L×L) (L×L) ℂ) i j
-      simp [basisVector,PiLp.single_apply,e.injective.eq_iff,Matrix.one_apply]
-    change projectiveKroneckerFactor (Z' g) = 1
-    rw [eq,map_one]
-  obtain ⟨ψ,desc⟩ := exists_congruence_descent Ψ ker
-  refine ⟨ψ,?_,?_⟩
-  · rw [←reduction_inversion,desc]
-    change projectiveKroneckerFactor (Z' ModularGroup.S) = _
-    rw [show Z' ModularGroup.S = kroneckerGL.rangeRestrict (s,sb) from Subtype.ext zS]
-    exact projectiveKroneckerFactor_apply _ _
-  · rw [←reduction_translation,desc]
-    change projectiveKroneckerFactor (Z' ModularGroup.T) = _
-    rw [show Z' ModularGroup.T = kroneckerGL.rangeRestrict (t,t⁻¹) from Subtype.ext zT]
-    exact projectiveKroneckerFactor_apply _ _
+  let := FusionCategory.ofExisting ℂ A
+  obtain ⟨ψ, hs, ht, _⟩ := exists_ribbon_projective_congruence_over ℂ r hm
+  exact ⟨ψ, by rw [ribbonHopfGL_eq_over]; exact hs, ht⟩
 
 /-- The projective modular representation on simple labels, obtained by
 pulling back the action of the finite modular group. -/
@@ -168,39 +84,26 @@ theorem ribbonProjectiveRepresentation_unique (ψ : SL(2,ℤ) →* PGL(L,ℂ))
 twists, since the vacuum twist fixes the scalar of a projectively trivial power. -/
 theorem projective_translation_pow_eq_one_iff (m : ℕ) :
     (ProjGenLinGroup.mk (ribbonTranslationGL r)) ^ m = 1 ↔ N ∣ m := by
-  rw [←map_pow,ProjGenLinGroup.mk_eq_one,GeneralLinearGroup.center_eq_range_scalar,ribbonTwistLevel_dvd_iff]
-  have scalar_iff (a : ℂˣ) : GeneralLinearGroup.scalar L a = ribbonTranslationGL r ^ m ↔
-      ∀ i, (a : ℂ) = ((twistScalar ℂ r i) ^ m)⁻¹ := by
-    rw [Units.ext_iff,Units.val_pow_eq_pow_val,GeneralLinearGroup.coe_scalar,Matrix.scalar_apply]
-    change Matrix.diagonal (fun _ : L => (a:ℂ)) = (Matrix.diagonal (fun i => (twistScalar ℂ r i)⁻¹))^m ↔ _
-    simp only [Matrix.diagonal_pow,Matrix.diagonal_injective.eq_iff,funext_iff,Pi.pow_apply,inv_pow]
-  constructor
-  · rintro ⟨a,ha⟩
-    have h := (scalar_iff a).mp ha
-    let v := fusionUnitClass (C:=A) ℂ
-    have unit : twistScalar ℂ r v = 1 := twistScalar_eq_one_of_occurs ℂ r (𝟙_ A)
-      (twist_tensorUnit r.toBraidingTwist) v (by
-        rw [(Linear.homCongr ℂ (Iso.refl v.rep) (fusionUnitClassRepIso (C:=A) ℂ).symm).finrank_eq,
-          finrank_endomorphism_simple_eq_one]; decide)
-    have a1 : (a : ℂ) = 1 := by simpa only [unit,one_pow,inv_one] using h v
-    exact fun i => inv_eq_one.mp ((h i).symm.trans a1)
-  · intro h
-    exact ⟨1,(scalar_iff 1).mpr (fun i => by simp [h i])⟩
+  let := FusionCategory.ofExisting ℂ A
+  rw [← orderOf_dvd_iff_pow_eq_one]
+  exact (projectiveTranslationOrderOver ℂ r) ▸ Iff.rfl
+
+/-- The finite quotient construction and the abstract projective action
+over the ground field give the same representation on complex labels. -/
+theorem ribbonProjectiveRepresentation_eq_over :
+    letI := FusionCategory.ofExisting ℂ A
+    ribbonProjectiveRepresentation r hm = ribbonProjectiveRepresentationOver ℂ r hm := by
+  let := FusionCategory.ofExisting ℂ A
+  exact (ribbonProjectiveRepresentation_unique r hm _
+    (by rw [ribbonHopfGL_eq_over]; exact ribbonProjectiveRepresentationOver_S ℂ r hm) (ribbonProjectiveRepresentationOver_T ℂ r hm)).symm
 
 /-- The principal congruence subgroups in the projective kernel have
 exactly the levels divisible by the categorical twist level. -/
 theorem ribbon_projective_gamma_le_ker_iff (m : ℕ) :
     CongruenceSubgroup.Gamma m ≤ (ribbonProjectiveRepresentation r hm).ker ↔ N ∣ m := by
-  constructor
-  · intro inclusion
-    have h : ModularGroup.T^m ∈ CongruenceSubgroup.Gamma m := by
-      simpa using CongruenceSubgroup.ModularGroup_T_pow_mem_Gamma (m : ℤ) (m : ℤ) (dvd_refl _)
-    have fixed := inclusion h
-    rwa [MonoidHom.mem_ker,map_pow,ribbonProjectiveRepresentation_T,
-      projective_translation_pow_eq_one_iff] at fixed
-  · intro divides g hg
-    have red : reduction N g = 1 := gamma_le_of_dvd divides hg
-    simp only [MonoidHom.mem_ker,ribbonProjectiveRepresentation,MonoidHom.comp_apply,red,map_one]
+  let := FusionCategory.ofExisting ℂ A
+  rw [ribbonProjectiveRepresentation_eq_over]
+  exact ribbon_projective_gamma_le_ker_iff_over ℂ r hm m
 
 /-- The projective image is finite with order bounded by the size of the finite modular group. -/
 theorem ribbon_projective_range_finite :

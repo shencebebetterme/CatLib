@@ -39,10 +39,9 @@ theorem ribbonDimension_vacuum : d u = 1 :=
 include hm
 
 theorem centralCharge_torsion : IsOfFinOrder ξ := by
-  have h : (‖g‖ : ℂ) ^ 2 = ∑ i : L, (d i)^2 := by
-    rw [← Complex.ofReal_pow, ← Complex.normSq_eq_norm_sq, ← Complex.mul_conj,
-      gaussSum_mul_conj r hm]
-  exact normalizedGaussSum_isOfFinOrder ℂ r hm h
+  apply IsOfFinOrder.of_pow (n := 2) _ (by decide)
+  rw [multiplicativeCentralCharge_sq r hm]
+  exact gaussSum_ratio_torsion ℂ r hm
 
 /-- Proposition 2.1, assuming squared Galois symmetry for the linear lift. -/
 theorem normalized_twist_bound {ζ : ℂ} (root : ζ ^ 3 = ξ)

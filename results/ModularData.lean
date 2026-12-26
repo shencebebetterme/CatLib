@@ -15,6 +15,11 @@ public import CatLib.Modular.LatticeCharacter
 public import CatLib.Modular.AffineCharacters
 public import CatLib.Models.SlTwo.WeylString
 public import CatLib.Modular.OrientedVerlinde
+public import CatLib.Modular.ProjectiveCongruenceOver
+public import CatLib.Modular.RibbonLevelField
+public import CatLib.Modular.CyclotomicRibbon
+public import CatLib.Modular.FormalCodegree
+public import CatLib.Modular.PremodularTwistBound
 public import CatLib.Modular.RibbonTwistLevel
 public import CatLib.Modular.VerlindeOver
 public import CatLib.Modular.Verlinde
@@ -166,3 +171,20 @@ with the rescaled categorical trace of the double braiding.
 #check CatLib.FusionCenter.fusionMatrix_spectrum_over
 #check CatLib.FusionCenter.hopfLinkCharacterOver_injective_of_isModular
 #check CatLib.FusionCenter.categorical_verlinde_normalized_over
+
+
+/-! ## Twist orders, cyclotomic fields and the projective action -/
+
+#check CatLib.FusionCenter.andersonMooreVafa_twists
+#check CatLib.FusionCenter.premodular_twistPeriod_divides_five_halves
+#check CatLib.FusionCenter.normalized_modular_unitary
+#check CatLib.FusionCenter.projectiveTranslationOrder
+#check CatLib.FusionCenter.ribbon_projective_gamma_le_ker_iff_twists
+#check CatLib.FusionCenter.ribbon_projective_range_finite_over
+#check CatLib.FusionCenter.exists_ribbon_projective_congruence_over
+#check CatLib.FusionCenter.exists_cyclotomic_projective_representation
+#check CatLib.FusionCenter.sMatrix_mem_levelField
+#check CatLib.FusionCenter.centerLevel_data
+#check CatLib.FusionCenter.ribbonData_cyclotomic
+#check CatLib.FusionCenter.gaussSums_cyclotomic
+#check CatLib.FusionCenter.gaussSum_ratio_torsion

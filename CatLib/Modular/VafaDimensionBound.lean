@@ -7,12 +7,14 @@ module
 
 public import CatLib.Modular.VafaPeriod
 public import CatLib.Modular.GaussSumTorsion
+public import CatLib.Modular.VafaCharacterBound
+import CatLib.QuantumTopology.Vafa
 
 /-! # Dimension bounds for ribbon twists (EGNO 8.18.2)
 
 The weighted Vafa calculation gives an individual bound in every premodular
-category. Passing to the common bound D^(5/2) uses the integrality of
-D/dᵢ², which holds in the modular case. -/
+category. R567 gives the bound D^(5/2) for each twist through the center.
+Bézout combines these bounds without any assumption on the codegrees. -/
 
 @[expose] public section
 noncomputable section
@@ -115,6 +117,25 @@ theorem twistPeriod_divides_five_halves {z : k} (hz : z^2 = D)
   have e := twistPeriod_divides_dimension_multiple k r id z (fun i => z/d i) integral
     (fun i => (mul_div_cancel₀ _ (ribbonSimpleDimensionOver_ne_zero k r i)).symm)
   simpa only [id_eq,← hz, ← pow_mul, show 2*2 = 4 from rfl, ← pow_succ] using e
+
+/-- The dimension and individual twist assertions of Anderson–Moore–Vafa. -/
+theorem andersonMooreVafa_twists {z : k} (hz : z ^ 2 = D) :
+    (D ≠ 0 ∧ IsAlgebraic ℚ D) ∧
+      ∀ i : I, IsOfFinOrder (twistScalar k r i) ∧
+        IsIntegral ℤ (z ^ 5 / (orderOf (twistScalar k r i) : k)) := by
+  have h := QuantumTopology.andersonMooreVafa k r hz
+  exact ⟨h.1,h.2.1⟩
+
+/-- The least common period of the simple twists divides the fifth power
+of either square root of the dimension in every premodular category. -/
+theorem premodular_twistPeriod_divides_five_halves {z : k} (hz : z^2 = D) :
+    IsIntegral ℤ (z^5 / (Finset.univ.lcm fun i : I => orderOf (θ i) : ℕ)) := by
+  let : Nonempty I := ⟨fusionUnitClass (C := C) k⟩
+  have h := (andersonMooreVafa_twists k r hz).2
+  apply integral_div_period _ _ (fun i => (twistUnit_isOfFinOrder k r i).orderOf_pos.ne')
+  intro i
+  rw [← orderOf_units]
+  exact (h i).2
 
 /-- The modular twist-period bound from Etingof's proof. -/
 theorem modular_twistPeriod_divides_five_halves (hm : r.IsModular k) {z : k} (hz : z^2 = D) :

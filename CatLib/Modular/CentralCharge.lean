@@ -6,14 +6,16 @@ Created: 2026-12-10 23:53:30 +08:00
 module
 
 public import CatLib.Modular.HopfSeparation
+public import CatLib.FusionCategory.Center.NegativeGaussSum
+public import CatLib.Modular.CyclotomicRibbon
 public import CatLib.FusionCategory.Center.BraidedPairLevel
 public import CatLib.FusionCategory.Center.RibbonCenter
 
 /-! # Multiplicative central charge of a complex modular category
 
-We use the positive Gauss sum `τ⁺(C) = ∑ i, θᵢ dᵢ²`. The paired simple objects
-in `Z(C)` have dimensions `dᵢ dⱼ` and twists `θᵢ / θⱼ`. The center formula
-then proves `|τ⁺(C)|² = ∑ i, dᵢ²`, so normalization has no choice of sign.
+The conjugate of the positive Gauss sum is the negative Gauss sum.
+Their product gives the squared norm and their ratio is the square
+of the multiplicative central charge.
 See Davydov, Müger, Nikshych and Ostrik, §5.5.
 -/
 
@@ -41,35 +43,9 @@ def multiplicativeCentralCharge : ℂ := g / (‖g‖ : ℂ)
 of a modular category, including categories without positive simple dimensions. -/
 theorem gaussSum_mul_conj (hm : r.IsModular ℂ) :
     g * conj g = ∑ i : L, (d i)^2 := by
-  let := fusionCategory_center ℂ A
-  let : Finite (SimpleClass (Center A)) := FiniteAbelianCategory.finite_simples (k := ℂ)
-  let := Fintype.ofFinite (SimpleClass (Center A))
-  let p := r.toBraidingTwist.toPivotal
-  let hs := r.isSpherical
-  let u := ribbonCenterOfSpherical ℂ p hs
-  let hu : CenterTwistInducedBy p u.toBraidingTwist := centerBraidingTwist_induced p
-  have compat (X : A) : r.θ.hom.app X ≫ (drinfeldIso X).hom = p.iso.hom.app X := rfl
-  let sep := hopfLinkCharacter_injective_of_isModular r hm
-  let e := braidedPairEquiv r p hs sep u hu
-  have dim (i j : L) : ribbonSimpleDimension u (braidedPairLabel r sep (i,j)) = d i * d j := by
-    let iso := (Center.forget A).mapIso (braidedPairLabelRepIso r sep i j)
-    rw [← ribbonTrace_id_eq_ribbonSimpleDimension u, centerDimension_eq_pivotalDimension p u hu]
-    have h := congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := A)).symm (pivotalDimension_iso p iso)
-    change pivotalDimension ℂ p (braidedPairLabel r sep (i,j)).rep.1 =
-      pivotalDimension ℂ p (i.rep ⊗ j.rep) at h
-    rw [h, pivotalDimension_tensor]
-  calc
-    _ = ribbonGaussSum u := by
-      unfold ribbonGaussSum
-      rw [← Equiv.sum_comp e, Fintype.sum_prod_type, map_sum, Finset.sum_mul]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      dsimp only [e]
-      rw [braidedPairEquiv_apply, braidedPairLabel_twist r p compat sep u hu, dim,
-        map_mul, map_pow, ribbonSimpleDimension_real, ← Complex.inv_eq_conj (ribbonTwist_norm_one r j)]
-      ring
-    _ = _ := centerGaussSum_eq_dimension p hs u hu
+  let := FusionCategory.ofExisting ℂ A
+  rw [← negativeGaussSum_eq_conj]
+  exact positive_mul_negativeGaussSum ℂ r hm
 
 /-- The Gauss sum of a modular category is nonzero. -/
 theorem gaussSum_ne_zero (hm : r.IsModular ℂ) : g ≠ 0 := by
@@ -100,6 +76,16 @@ theorem multiplicativeCentralCharge_norm (hm : r.IsModular ℂ) :
     ‖multiplicativeCentralCharge r‖ = 1 := by
   rw [multiplicativeCentralCharge,norm_div,Complex.norm_real,Real.norm_of_nonneg (norm_nonneg _)]
   exact div_self (norm_ne_zero_iff.mpr (gaussSum_ne_zero r hm))
+
+/-- The ratio of Gauss sums realizes the square of the normalized charge. -/
+theorem multiplicativeCentralCharge_sq (hm : r.IsModular ℂ) :
+    letI := FusionCategory.ofExisting ℂ A
+    multiplicativeCentralCharge r ^ 2 = positiveGaussSum ℂ r / negativeGaussSum ℂ r := by
+  let := FusionCategory.ofExisting ℂ A
+  rw [multiplicativeCentralCharge, div_pow, ← Complex.ofReal_pow, ← Complex.normSq_eq_norm_sq,
+    ← Complex.mul_conj, negativeGaussSum_eq_conj]
+  change g ^ 2 / (g * conj g) = g / conj g
+  rw [sq, mul_div_mul_left _ _ (gaussSum_ne_zero r hm)]
 
 end Ribbon
 section Center
