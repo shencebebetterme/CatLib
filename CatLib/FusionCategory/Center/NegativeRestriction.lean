@@ -47,11 +47,11 @@ variable (F : Center C ⥤ Center C) [F.Braided] [F.IsEquivalence]
   (h : MonoidallyIsomorphic (Center.ofBraided C ⋙ F) (Center.ofBraided C))
 
 /-- Forget the restriction of a center functor to the negative section. -/
-abbrev negativePart := ((N) ⋙ F) ⋙ U
+abbrev negativeRestriction := ((N) ⋙ F) ⋙ U
 
 include h in
 theorem map_negative_of_trivial :
-    MonoidallyIsomorphic ((N) ⋙ F) (negativePart F ⋙ N) := by
+    MonoidallyIsomorphic ((N) ⋙ F) (negativeRestriction F ⋙ N) := by
   apply negative_lift
   intro X Y
   obtain ⟨i,_⟩ := h
@@ -60,10 +60,10 @@ theorem map_negative_of_trivial :
 
 include h in
 theorem negative_braiding (X Y : C) :
-    μ (negativePart F) X Y ≫ (negativePart F).map (β_ X Y).hom =
-      (β_ ((negativePart F).obj X) ((negativePart F).obj Y)).hom ≫ μ (negativePart F) Y X := by
+    μ (negativeRestriction F) X Y ≫ (negativeRestriction F).map (β_ X Y).hom =
+      (β_ ((negativeRestriction F).obj X) ((negativeRestriction F).obj Y)).hom ≫ μ (negativeRestriction F) Y X := by
   obtain ⟨i,hi⟩ := map_negative_of_trivial F h
-  let T := negativePart F
+  let T := negativeRestriction F
   have b : μ T Y X ≫ T.map (β_ X Y).inv = (β_ (T.obj X) (T.obj Y)).inv ≫ μ T X Y := by
     let := reverseBraiding C
     let : (T ⋙ Center.ofBraided C).LaxBraided := Functor.LaxBraided.ofNatIso i
@@ -95,14 +95,14 @@ theorem exists_negative (E : LinearBraidedEquivalence k (Center C) (Center C))
   let := ff.faithful
   let : (N).Additive := ⟨by intros; exact Center.ext _ _ rfl⟩
   let : (N).Linear k := ⟨by intros; exact Center.ext _ _ rfl⟩
-  let T := negativePart E.equiv.functor
+  let T := negativeRestriction E.equiv.functor
   have a := map_negative_of_trivial E.equiv.functor p
   obtain ⟨i,hi⟩ := a
   obtain ⟨j,_⟩ := map_negative_of_trivial E.symm.equiv.functor q
   let : T.IsEquivalence := {
     full := Functor.Full.of_comp_faithful_iso i.symm
     faithful := Functor.Faithful.of_comp_iso i.symm
-    essSurj := ⟨fun Y => ⟨(negativePart E.symm.equiv.functor).obj Y,⟨
+    essSurj := ⟨fun Y => ⟨(negativeRestriction E.symm.equiv.functor).obj Y,⟨
       (Center.forget C).mapIso (E.equiv.functor.mapIso (j.symm.app Y) ≪≫
         E.equiv.counitIso.app ((N).obj Y))⟩⟩⟩ }
   exact ⟨{ equiv := T.asEquivalence

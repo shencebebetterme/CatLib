@@ -130,9 +130,9 @@ open CatLib CatLib.Codegree
 #check ClosedSimpleClasses.ExactFactorization.withModels
 #check PivotalStructure.restrict_injective
 #check ClosedSimpleClasses.ExactFactorization.sphericalModels
-#check Fibonacci.Square.of_model
-#check Fibonacci.Square.exact_pair
-#check Fibonacci.Square.factor_form
+#check Fibonacci.SquareFactors.of_model
+#check Fibonacci.SquareFactors.exact_pair
+#check Fibonacci.SquareFactors.factor_form
 #check Fibonacci.mass_equiv
 #check Fibonacci.mass_conjugate
 #check Fibonacci.mass_standard

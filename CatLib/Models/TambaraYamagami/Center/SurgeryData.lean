@@ -22,7 +22,7 @@ variable {A : Type} [AddCommGroup A] [LinearOrder A] [Fintype A]
     (χ : A → A → ℂˣ) (τ : ℂ) [IsParameterPair χ τ]
 local notation "Z" => Center (Category χ τ)
 local notation "d" => (Real.sqrt (Fintype.card A) : ℂ)
-local instance : BraidedFusionCategory ℂ Z := BraidedFusionCategory.ofExisting ℂ _
+local instance braidedFusionSurgery : BraidedFusionCategory ℂ Z := BraidedFusionCategory.ofExisting ℂ _
 
 omit [LinearOrder A] [AddCommGroup A] in
 theorem root_card_sq : (d)^2 = (Fintype.card A : ℂ) := by

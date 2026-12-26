@@ -49,7 +49,7 @@ variable [Fintype (SimpleClass C)]
 theorem mixed_product (p : PivotalStructure C) (hp : p.IsSpherical)
     (dim : mass p = 5) (h : Model.fibonacciSquared.Represents C) : IsMixedProduct p := by
   obtain ⟨S,T,fact,⟨f,lf,mf,_⟩,σ,hσ,t⟩ := mixed_factors p dim h
-  obtain ⟨P⟩ := Square.of_model h
+  obtain ⟨P⟩ := SquareFactors.of_model h
   let := unique_pivot P.index (by
     rw [P.table]
     decide)

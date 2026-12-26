@@ -26,7 +26,7 @@ set_option backward.isDefEq.respectTransparency false
 variable (k H : Type*) [Field k] [IsAlgClosed k] [Ring H] [HopfAlgebra k H]
   [FiniteDimensional k H] [IsSemisimpleRing H]
 local notation "RepH" => FiniteModuleRep k H
-local instance : RigidCategory RepH := rigidCategory (finite_antipode_bijective k H)
+local instance rigidPointedDimension : RigidCategory RepH := rigidCategory (finite_antipode_bijective k H)
 attribute [local instance] semisimpleFusion
 local instance : Finite (SimpleClass RepH) := FiniteAbelianCategory.finite_simples (k := k)
 local instance : Fintype (SimpleClass RepH) := Fintype.ofFinite _

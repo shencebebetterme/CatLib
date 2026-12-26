@@ -111,7 +111,7 @@ open CatLib CatLib.FusionGrading CatLib.LinearGrading
 -- Definition 5.3 and Theorem 5.4. Central exchange and the mixed hexagons.
 #print axioms RelativeHalfBraiding.tensor_change
 #print axioms RelativeHalfBraiding.exchange
-#print axioms RelativeCenter.exchange
+#print axioms RelativeCenter.exchangeInvertible
 #print axioms RelativeCenter.invertible
 #print axioms RelativeCenter.supported
 #print axioms RelativeCenter.supportedIso

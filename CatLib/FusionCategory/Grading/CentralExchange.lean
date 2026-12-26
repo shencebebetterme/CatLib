@@ -60,7 +60,7 @@ variable (b : BraidedCategory C)
 def relativeSwap (g h : G) : P.relativeFactor r g h ⊗ P.relativeLine r (g*h) ≅
     P.relativeFactor r h g ⊗ P.relativeLine r (g*h) :=
   P.relativeFactorIso r g h ≪≫
-    RelativeCenter.exchange (P.relativeLine r g) (P.relativeLine r h) (P.inv g) (P.inv h) ≪≫
+    RelativeCenter.exchangeInvertible (P.relativeLine r g) (P.relativeLine r h) (P.inv g) (P.inv h) ≪≫
     (P.swapLine r g h).symm
 
 /-- The neutral factor exchange t(g,h) of Definition 5.3, as an

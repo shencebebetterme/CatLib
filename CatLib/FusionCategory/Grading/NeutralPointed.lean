@@ -26,7 +26,7 @@ attribute [local instance] neutralFusionCategory centerRigid FusionCategory.cent
 local notation "E" => γ.neutralCarriers.FullSubcategory
 local notation "B" => γ.Component 1
 
-local instance : RigidCategory E := γ.neutralCarriersFusion.rigid
+local instance rigidNeutralPointed : RigidCategory E := γ.neutralCarriersFusion.rigid
 
 /-- The neutral central objects form a group-theoretical category whenever
 the center of the unit component is pointed. -/

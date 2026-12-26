@@ -85,7 +85,7 @@ theorem mixed_factors (p : PivotalStructure C) (dim : mass p = 5)
     ∃ S T : ClosedSimpleClasses ℂ C, S.ExactFactorization T ∧
       PivotallyEquivalent ℂ (p.restrict S.property.ι) pivot ∧
       IsConjugate (p.restrict T.property.ι) := by
-  obtain ⟨P⟩ := Square.of_model h
+  obtain ⟨P⟩ := SquareFactors.of_model h
   have w : mass (p.restrict P.first.property.ι) * mass (p.restrict P.second.property.ι) = 5 :=
     (P.exact_pair.categoricalDim_mul p _ _ _).symm.trans dim
   rcases opposite_forms (P.factor_form 1 (.inl rfl) p) (P.factor_form 2 (.inr rfl) p) w with a|a

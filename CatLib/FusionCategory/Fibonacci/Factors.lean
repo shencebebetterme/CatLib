@@ -26,20 +26,20 @@ variable {C : Type*} [CategoryTheory.Category.{0} C] [FusionCategory ℂ C]
 set_option backward.isDefEq.respectTransparency false
 
 /-- A numbering matching the two distinguished generators. -/
-structure Square (C : Type*) [CategoryTheory.Category.{0} C] [FusionCategory ℂ C]
+structure SquareFactors (C : Type*) [CategoryTheory.Category.{0} C] [FusionCategory ℂ C]
     [Fintype (SimpleClass C)] where
   index : Fin 4 ≃ SimpleClass C
   table : categoryTable ℂ index = Model.fibonacciSquared.table
 
-namespace Square
+namespace SquareFactors
 
-theorem of_model (h : Model.fibonacciSquared.Represents C) : Nonempty (Square C) := by
+theorem of_model (h : Model.fibonacciSquared.Represents C) : Nonempty (SquareFactors C) := by
   obtain ⟨Q⟩ := h
   let e : Fin 4 ≃ SimpleClass C := Q.indices
   obtain ⟨s,f⟩ := (Model.represents_iff _ e).mp ⟨Q⟩
   exact ⟨⟨s.trans e,funext fun i => funext fun j => funext fun l => (f i j l).symm⟩⟩
 
-variable (P : Square C)
+variable (P : SquareFactors C)
 
 theorem unit : P.index 0 = fusionUnitClass ℂ := by
   let i := P.index.symm (fusionUnitClass ℂ)
@@ -136,6 +136,6 @@ theorem factor_form (p : PivotalStructure C) :
       rw [P.table]
       exact (by decide : ∀ j, Model.fibonacciSquared.table j j j = 1) a
 
-end Square
+end SquareFactors
 
 end CatLib.Fibonacci

@@ -25,7 +25,7 @@ local notation "C" => Category χ τ
 local notation "Z" => Center (Category χ τ)
 local notation "d" => (Real.sqrt (Fintype.card A) : ℂ)
 
-local instance : BraidedFusionCategory ℂ Z := BraidedFusionCategory.ofExisting ℂ _
+local instance braidedFusionTwist : BraidedFusionCategory ℂ Z := BraidedFusionCategory.ofExisting ℂ _
 
 theorem positive : ∃ r : RibbonStructure Z, PositiveRibbon r := by
   let := SimpleClass.fintype ℂ (Z)

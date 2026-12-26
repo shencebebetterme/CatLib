@@ -5,7 +5,7 @@ Created: 2026-12-24 13:49:23 +08:00
 -/
 module
 
-public import CatLib.TensorCategory.Equivariantization.Abelian
+public import CatLib.TensorCategory.Equivariantization.Karoubian
 public import CatLib.TensorCategory.Equivariantization.StrictComparison
 public import Mathlib.CategoryTheory.Shift.CommShift
 public import Mathlib.CategoryTheory.Idempotents.Basic
@@ -28,23 +28,7 @@ set_option maxHeartbeats 500000
 
 variable {G C : Type*} [Group G] [Category* C] [CategoricalGroupAction G C]
 
-/-- An equivariant idempotent `p` with underlying splitting `p.hom = r ≫ i`
-induces the action `T g i ≫ u g ≫ r` on its image. -/
-instance idempotentComplete [IsIdempotentComplete C] :
-    IsIdempotentComplete (EquivariantObject G C) where
-  idempotents_split X p hp := by
-    obtain ⟨Y, i, r, hi, hr⟩ := IsIdempotentComplete.idempotents_split X.obj p.hom
-      (congrArg Hom.hom hp)
-    have e : 𝟙 X.obj ≫ r = p.hom ≫ r := by rw [← hr, assoc, hi, comp_id, id_comp]
-    let Z := descObject (𝟙 X) p r i (𝟙 X.obj) e hi (id_comp _) ((id_comp _).trans hr.symm)
-    let I : Z ⟶ X := ⟨i, fun g => by
-      change ((act C g).map i ≫ (X.u g).hom ≫ r) ≫ i = _
-      rw [assoc, assoc, hr, p.comm, ← assoc, ← Functor.map_comp, ← hr,
-        ← assoc, hi, id_comp]⟩
-    let R : X ⟶ Z := ⟨r, fun g => by
-      change _ = (act C g).map r ≫ (act C g).map i ≫ (X.u g).hom ≫ r
-      rw [← Functor.map_comp_assoc, hr, ← p.comm_assoc, ← hr, assoc, hi, comp_id]⟩
-    exact ⟨Z, I, R, Hom.ext hi, Hom.ext hr⟩
+attribute [instance] idempotentComplete
 
 variable {A : Type*} [AddMonoid A] [HasShift C A]
   [∀ g : G, (act C g).CommShift A]

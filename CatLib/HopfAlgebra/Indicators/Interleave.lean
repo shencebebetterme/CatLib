@@ -80,7 +80,7 @@ theorem second_first (a b : H) :
   simp only [swap _ (counit (R := k) (t.right _)), ← Finset.sum_mul, h, ← Finset.mul_sum,
     sum_counit_smul]
 
-theorem forward (n : ℕ) (a b : H) :
+theorem interleave_forward (n : ℕ) (a b : H) :
     (((L) * (RR)) ^ (n+1)).ofConv (a ⊗ₜ[k] b) = power k H (n+1) (a*b) := by
   induction n generalizing a b with
   | zero => rw [pow_one,first_second,power_one]; rfl
@@ -90,7 +90,7 @@ theorem forward (n : ℕ) (a b : H) :
     simp only [Repr.tmul_index, Repr.tmul_left, Repr.tmul_right, Repr.mul_index,
       Repr.mul_left, Repr.mul_right, ih, first_second]
 
-theorem backward (n : ℕ) (a b : H) :
+theorem interleave_backward (n : ℕ) (a b : H) :
     (((RR) * (L)) ^ (n+1)).ofConv (a ⊗ₜ[k] b) = power k H (n+1) (b*a) := by
   induction n generalizing a b with
   | zero => rw [pow_one,second_first,power_one]; rfl
@@ -109,7 +109,7 @@ theorem interleave (n : ℕ) :
     induction m with
     | zero => simp
     | succ m ih => rw [pow_succ _ (m+1),ih,pow_succ]; simp only [mul_assoc]
-  rw [← forward,h,first_mul r]
-  simp only [mul_second s,backward,Finset.mul_sum]
+  rw [← interleave_forward,h,first_mul r]
+  simp only [mul_second s,interleave_backward,Finset.mul_sum]
 
 end CatLib.HopfIndicator

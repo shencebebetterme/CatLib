@@ -7,6 +7,7 @@ module
 
 public import CatLib.TensorCategory.Pivotal.SphericalQuotient
 public import CatLib.TensorCategory.Ribbon.Hierarchy
+public import CatLib.CategoryTheory.Monoidal.BraidedQuotient
 
 /-! # Ribbon structures on tensor quotients
 
@@ -27,26 +28,6 @@ variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
   (r : HomRel C) [Congruence r] [TensorStable r]
 local notation "Q" => CategoryTheory.Quotient r
 local notation "F" => CategoryTheory.Quotient.functor r
-
-/-- The crossing of two objects in the quotient is the class of their crossing. -/
-instance quotientBraided : BraidedCategory Q where
-  braiding X Y := (F).mapIso (β_ X.as Y.as)
-  braiding_naturality_right := by
-    rintro X _ _ ⟨f⟩
-    exact congrArg (F).map (BraidedCategory.braiding_naturality_right X.as f)
-  braiding_naturality_left := by
-    rintro _ _ ⟨f⟩ Z
-    exact congrArg (F).map (BraidedCategory.braiding_naturality_left f Z.as)
-  hexagon_forward X Y Z :=
-    congrArg (F).map (BraidedCategory.hexagon_forward X.as Y.as Z.as)
-  hexagon_reverse X Y Z :=
-    congrArg (F).map (BraidedCategory.hexagon_reverse X.as Y.as Z.as)
-
-/-- The identity tensorator of the quotient projection intertwines both crossings. -/
-instance projectBraided : (F).Braided where
-  braided X Y := by
-    change 𝟙 _ ≫ (F).map (β_ X Y).hom = (F).map (β_ X Y).hom ≫ 𝟙 _
-    simp only [Category.id_comp, Category.comp_id]
 
 /-- The components `[θ_X]` satisfy balancing with respect to the projected braiding. -/
 def projectTwist (t : BraidingTwist C) : BraidingTwist Q where

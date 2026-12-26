@@ -27,7 +27,7 @@ variable {D : Type*} [Category* D] [MonoidalCategory D]
 
 /-- Relative central structures on two invertible objects admit an exchange
 whenever the ambient category is braided. -/
-def exchange [BraidedCategory C] [F.Full] [F.Faithful] (X Y : RelativeCenter F)
+def exchangeInvertible [BraidedCategory C] [F.Full] [F.Faithful] (X Y : RelativeCenter F)
     (x : IsTensorInvertible X.1) (y : IsTensorInvertible Y.1) : X ⊗ Y ≅ Y ⊗ X := by
   let := x.isEquivalence_tensorRight
   let := y.isEquivalence_tensorRight

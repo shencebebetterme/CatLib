@@ -81,25 +81,25 @@ local notation "H" => Sweedler k
 
 def augmentation : H →ₐ[k] k := lift k 1 0 (by simp) (by simp) (by simp)
 
-def delta : H →ₐ[k] H ⊗[k] H :=
+def comultiplication : H →ₐ[k] H ⊗[k] H :=
   lift k (g k ⊗ₜ[k] g k) (1 ⊗ₜ[k] x k + x k ⊗ₜ[k] g k)
     (by simp [Algebra.TensorProduct.tmul_mul_tmul,Algebra.TensorProduct.one_def])
     (by simp [add_mul,mul_add,Algebra.TensorProduct.tmul_mul_tmul,tmul_neg])
     (by simp [add_mul,mul_add,Algebra.TensorProduct.tmul_mul_tmul,add_comm,tmul_neg,neg_tmul])
 
-@[simp] theorem delta_g : delta k (g k) = g k ⊗ₜ[k] g k := lift_g k ..
-@[simp] theorem delta_x : delta k (x k) = 1 ⊗ₜ[k] x k + x k ⊗ₜ[k] g k := lift_x k ..
+@[simp] theorem delta_g : comultiplication k (g k) = g k ⊗ₜ[k] g k := lift_g k ..
+@[simp] theorem delta_x : comultiplication k (x k) = 1 ⊗ₜ[k] x k + x k ⊗ₜ[k] g k := lift_x k ..
 @[simp] theorem aug_g : augmentation k (g k) = 1 := lift_g k ..
 @[simp] theorem aug_x : augmentation k (x k) = 0 := lift_x k ..
 
 instance : Bialgebra k (H) := by
-  refine Bialgebra.ofAlgHom (delta k) (augmentation k) ?_ ?_ ?_
+  refine Bialgebra.ofAlgHom (comultiplication k) (augmentation k) ?_ ?_ ?_
   · apply alg_ext k <;>
       simp [Algebra.TensorProduct.one_def,Algebra.TensorProduct.map_tmul,tmul_add,add_tmul,add_assoc]
   · apply alg_ext k <;> simp [Algebra.TensorProduct.map_tmul]
   · apply alg_ext k <;> simp [Algebra.TensorProduct.map_tmul]
 
-theorem delta_y : delta k (y k) = g k ⊗ₜ[k] y k + y k ⊗ₜ[k] (1 : H) := by
+theorem delta_y : comultiplication k (y k) = g k ⊗ₜ[k] y k + y k ⊗ₜ[k] (1 : H) := by
   rw [← xg,map_mul,delta_g,delta_x,add_mul]
   simp [Algebra.TensorProduct.tmul_mul_tmul]
 
@@ -112,7 +112,7 @@ instance : HopfAlgebra k (H) where
     apply LinearMap.ext
     intro z
     change LinearMap.mul' k (H) ((linear (k := k) 1 (g k) (-y k) (x k)).rTensor (H)
-      (delta k z)) = algebraMap k (H) (augmentation k z)
+      (comultiplication k z)) = algebraMap k (H) (augmentation k z)
     induction z using induction k with
     | add a b ha hb => rw [map_add,map_add,map_add,ha,hb,map_add,map_add]
     | smul c a ha => simp only [map_smul,ha,Algebra.algebraMap_eq_smul_one,smul_eq_mul,mul_smul]
@@ -122,7 +122,7 @@ instance : HopfAlgebra k (H) where
     apply LinearMap.ext
     intro z
     change LinearMap.mul' k (H) ((linear (k := k) 1 (g k) (-y k) (x k)).lTensor (H)
-      (delta k z)) = algebraMap k (H) (augmentation k z)
+      (comultiplication k z)) = algebraMap k (H) (augmentation k z)
     induction z using induction k with
     | add a b ha hb => rw [map_add,map_add,map_add,ha,hb,map_add,map_add]
     | smul c a ha => simp only [map_smul,ha,Algebra.algebraMap_eq_smul_one,smul_eq_mul,mul_smul]

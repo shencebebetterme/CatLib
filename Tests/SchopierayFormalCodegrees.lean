@@ -130,9 +130,9 @@ open CatLib CatLib.Codegree
 #print axioms ClosedSimpleClasses.ExactFactorization.withModels
 #print axioms PivotalStructure.restrict_injective
 #print axioms ClosedSimpleClasses.ExactFactorization.sphericalModels
-#print axioms Fibonacci.Square.of_model
-#print axioms Fibonacci.Square.exact_pair
-#print axioms Fibonacci.Square.factor_form
+#print axioms Fibonacci.SquareFactors.of_model
+#print axioms Fibonacci.SquareFactors.exact_pair
+#print axioms Fibonacci.SquareFactors.factor_form
 #print axioms Fibonacci.mass_equiv
 #print axioms Fibonacci.mass_conjugate
 #print axioms Fibonacci.mass_standard

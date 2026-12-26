@@ -76,13 +76,13 @@ variable {L : C ⥤ EquivariantObject G C} (adj : L ⊣ forget G C)
 local notation "K" => Monad.comparison adj
 
 /-- Recover the action on the actual underlying object of an algebra. -/
-def recover (Y : adj.toMonad.Algebra) : EquivariantObject G C :=
+def recoverAlgebra (Y : adj.toMonad.Algebra) : EquivariantObject G C :=
   descObject (adj.counit.app (L.obj Y.A)) (L.map Y.a) Y.a (adj.unit.app Y.A)
     (adj.unit.app (L.obj Y.A).obj) Y.assoc Y.unit
     (adj.right_triangle_components (L.obj Y.A)) (adj.unit.naturality Y.a).symm
 
-theorem recover_comparison (Y : EquivariantObject G C) : recover adj ((K).obj Y) = Y := by
-  have e : (recover adj ((K).obj Y)).u = Y.u := by
+theorem recover_comparison (Y : EquivariantObject G C) : recoverAlgebra adj ((K).obj Y) = Y := by
+  have e : (recoverAlgebra adj ((K).obj Y)).u = Y.u := by
     funext g
     apply Iso.ext
     change (act C g).map (adj.unit.app Y.obj) ≫ _ ≫ (adj.counit.app Y).hom = _
@@ -94,15 +94,15 @@ theorem recover_comparison (Y : EquivariantObject G C) : recover adj ((K).obj Y)
       EquivariantObject.mk X u p = EquivariantObject.mk X v q := by cases eq; rfl
   exact ext e
 
-theorem comparison_recover (Y : adj.toMonad.Algebra) : (K).obj (recover adj Y) = Y := by
-  let p : L.obj Y.A ⟶ recover adj Y :=
+theorem comparison_recover (Y : adj.toMonad.Algebra) : (K).obj (recoverAlgebra adj Y) = Y := by
+  let p : L.obj Y.A ⟶ recoverAlgebra adj Y :=
     ⟨Y.a,fun g => (desc_comm (adj.counit.app (L.obj Y.A)) (L.map Y.a) Y.a (adj.unit.app Y.A)
       (adj.unit.app (L.obj Y.A).obj) Y.assoc (adj.right_triangle_components (L.obj Y.A))
       (adj.unit.naturality Y.a).symm g).symm⟩
-  have e : adj.counit.app (recover adj Y) = p := by
-    apply (adj.homEquiv Y.A (recover adj Y)).injective
-    exact (adj.right_triangle_components (recover adj Y)).trans Y.unit.symm
-  have u : ((K).obj (recover adj Y)).a = Y.a := congrArg Hom.hom e
+  have e : adj.counit.app (recoverAlgebra adj Y) = p := by
+    apply (adj.homEquiv Y.A (recoverAlgebra adj Y)).injective
+    exact (adj.right_triangle_components (recoverAlgebra adj Y)).trans Y.unit.symm
+  have u : ((K).obj (recoverAlgebra adj Y)).a = Y.a := congrArg Hom.hom e
   have ext {X : C} {u v : adj.toMonad.obj X ⟶ X} {p q r s} (eq : u = v) :
       Monad.Algebra.mk (T := adj.toMonad) X u p q = Monad.Algebra.mk X v r s := by cases eq; rfl
   exact ext u
@@ -110,8 +110,8 @@ theorem comparison_recover (Y : adj.toMonad.Algebra) : (K).obj (recover adj Y) =
 /-- The comparison is bijective on objects, without passing to
 isomorphism classes. -/
 theorem comparison_bijective : Function.Bijective (K).obj :=
-  ⟨(show Function.LeftInverse (recover adj) (K).obj from recover_comparison adj).injective,
-   (show Function.RightInverse (recover adj) (K).obj from comparison_recover adj).surjective⟩
+  ⟨(show Function.LeftInverse (recoverAlgebra adj) (K).obj from recover_comparison adj).injective,
+   (show Function.RightInverse (recoverAlgebra adj) (K).obj from comparison_recover adj).surjective⟩
 
 /-- Algebra maps are precisely the intertwiners. -/
 def comparisonFullFaithful : (K).FullyFaithful where
