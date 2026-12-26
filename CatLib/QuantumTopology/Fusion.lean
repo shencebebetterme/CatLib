@@ -33,9 +33,10 @@ theorem semisimple_iff [Abelian C] (X : C) :
   · rintro ⟨n, V, h, he⟩
     exact ⟨n, V, biproduct.bicone V, h, ⟨biproduct.isBilimit V⟩, he⟩
 
-/-- Package the existential multifusion axioms using a given choice of duals. -/
-abbrev multifusion [p : Preadditive C] [Linear k C] [MonoidalCategory C]
-    [RigidCategory C] [TensorCat.IsMultifusion k C] : MultifusionCategory k C := by
+/-- The semisimple construction before imposing finite rank. -/
+abbrev semisimpleMultitensor [p : Preadditive C] [Linear k C] [MonoidalCategory C]
+    [RigidCategory C] [TensorCat.IsMultitensor k C] [TensorCat.IsSemisimple C] :
+    MultitensorCategory k C := by
   let : Abelian C := abelian p (TensorCat.IsLocallyFinite.abelian (k := k))
   let := TensorCat.IsMultitensor.monoidalPreadditiveB (k := k) (C := C)
   let := TensorCat.IsMultitensor.monoidalLinear (k := k) (C := C)
@@ -45,7 +46,22 @@ abbrev multifusion [p : Preadditive C] [Linear k C] [MonoidalCategory C]
     { hom_finite := TensorCat.IsLocallyFinite.finite_hom (k := k)
       finite_length := fun X => (ss X).hasFiniteLength }
   let : IsMultitensorCategory k C := {}
-  let := MultitensorCategory.ofExisting k C
+  exact MultitensorCategory.ofExisting k C
+
+/-- This also applies to a group grading with infinitely many simple classes. -/
+abbrev semisimpleTensor [Preadditive C] [Linear k C] [MonoidalCategory C]
+    [RigidCategory C] [TensorCat.IsTensor k C] [TensorCat.IsSemisimple C] :
+    TensorCategory k C := by
+  let := semisimpleMultitensor k C
+  let : IsTensorCategory k C := { unit_scalars := TensorCat.IsTensor.unit_end (k := k) }
+  exact TensorCategory.ofExisting k C
+
+/-- Package the existential multifusion axioms using a given choice of duals. -/
+abbrev multifusion [Preadditive C] [Linear k C] [MonoidalCategory C]
+    [RigidCategory C] [TensorCat.IsMultifusion k C] : MultifusionCategory k C := by
+  let := semisimpleMultitensor k C
+  have ss (X : C) : IsFiniteSemisimple X :=
+    (semisimple_iff C X).mp (TensorCat.IsSemisimple.isSemisimpleObject X)
   let := TensorCat.SimpleClass.finite_of_isFiniteAbelian k C
   let : Finite (SimpleClass C) := Finite.of_equiv _ (labels C).symm
   exact MultifusionCategory.ofSemisimple k C ss

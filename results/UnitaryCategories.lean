@@ -11,6 +11,10 @@ public import CatLib.TensorCategory.Unitary.Modular
 public import CatLib.TensorCategory.Unitary.SimpleStandardSolution
 public import CatLib.TensorCategory.Unitary.PseudoUnitary
 public import CatLib.FusionCategory.Dimension.PseudoUnitary
+public import CatLib.FusionCategory.Unitarity.Equivalences
+public import CatLib.FusionCategory.Unitarity.ModuleEquivalences
+public import CatLib.QuantumTopology.Polar
+public import CatLib.QuantumTopology.UnitaryLattice
 
 /-! # Dagger categories, unitary fusion categories and positive dimensions
 
@@ -80,3 +84,19 @@ pseudo-unitarity condition compares two dimensions of a complex fusion category.
 -- If it is also spherical, the category is pseudo-unitary.
 #check CatLib.PivotalStructure.dimension_eq_fpDim_of_positive
 #check CatLib.PivotalStructure.isPseudoUnitary_of_positive
+
+/-! ## Unitary replacements and their limits -/
+
+-- Finite rank gives a comparison respecting the tensor or module structure.
+#check CatLib.Unitary.replace_equivalence
+#check CatLib.Unitary.unique_over
+#check CatLib.Unitary.replace_braided_equivalence
+#check CatLib.Unitary.Modules.replace_equivalence
+
+-- In infinite rank the positive part can be essential. For abelian gradings
+-- symmetry of the absolute values is necessary and sufficient to remove it.
+#check CatLib.Unitary.polar_representatives
+#check CatLib.MultiplierGauge.exists_positive_gauge
+#check CatLib.QuantumTopology.GradedTwist.exists_unitary_replacement_iff
+#check CatLib.QuantumTopology.GradedTwist.infinite
+#check CatLib.QuantumTopology.GradedTwist.lattice_obstruction

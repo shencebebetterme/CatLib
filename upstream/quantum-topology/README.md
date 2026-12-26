@@ -238,5 +238,21 @@ of the superspaces of nondegenerate categories and Witt contexts.
   over any field and supplies the coends for Shimizu's criterion and for
   [doubles of right exact Hopf monads](../../CatLib/TensorCategory/Center/CentralMonad.lean).
 
+### Unitarity of tensor and module equivalences
+
+* [R731, R732 and R734](../../CatLib/FusionCategory/Unitarity/Reutter.lean)
+  replace a given tensor or braided equivalence with a unitary one and
+  retain its monoidal comparison and unitary essential surjectivity.
+  The fermionic applications use the comparison over the base.
+* [R735](../../CatLib/QuantumTopology/UnitaryModule.lean) converts the two
+  conventions for a module transformation and removes the common hom
+  universe from the module replacement theorem.
+* [R733](../../CatLib/QuantumTopology/Polar.lean) produces a positive
+  representative with positive tensorator and inverse. The
+  [lattice example](../../CatLib/QuantumTopology/UnitaryLattice.lean) shows
+  why a positive factor is needed. CatLib also proves the converse to the
+  norm obstruction for any abelian grading group by constructing a
+  [positive gauge](../../CatLib/GroupTheory/UnitaryMultiplierGauge.lean).
+
 Files named `Additional.lean` extend the corresponding upstream module with
 selected declarations that were not needed in an earlier group of proofs.

@@ -40,9 +40,9 @@ theorem RibbonEquivalent.unitary [CStarCategory X.C] [UnitaryMonoidalCategory X.
   let := UnitaryFusionCategory.ofExisting X.C
   let := UnitaryFusionCategory.ofExisting Y.C
   obtain ⟨E,_⟩ := h
-  obtain ⟨G,m,i,t,a,l,_,u⟩ := Unitary.braided_equivalence E.equiv.functor
-  exact ⟨{equiv := G.asEquivalence, braided := m, additive := a, linear := l},u,
-    fun r s hr hs => hr.map_app hs G (Functor.FullyFaithful.ofFullyFaithful G)⟩
+  obtain ⟨T,_,_,u,_⟩ := Unitary.replace_braided_equivalence E
+  exact ⟨T,u,fun r s hr hs => hr.map_app hs T.equiv.functor
+    (Functor.FullyFaithful.ofFullyFaithful _)⟩
 
 /-- Minimal extensions of the same base are equivalent, respecting all
 positive ribbons, precisely when they represent the same Witt class. -/

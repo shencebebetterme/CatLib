@@ -57,11 +57,17 @@ private theorem finiteLength_of_series {X : C} (s : ObjectCompositionSeries X) :
   | zero h => exact .zero _ h
   | snoc S h simple _ ih => exact .step S.f S.g S.zero h.mono_f ⟨h.gIsCokernel⟩ ih simple
 
-theorem finiteAbelian (k : Type*) [Field k] [Linear k C] [FiniteAbelianCategory k C] :
-    TensorCat.IsFiniteAbelian k C where
+/-- Local finiteness alone supplies finite-length objects and homs,
+including in categories with infinitely many simple classes. -/
+theorem locallyFinite (k : Type*) [Field k] [Linear k C] [LocallyFinite k C] :
+    TensorCat.IsLocallyFinite k C where
   abelian := ⟨inferInstance, rfl⟩
   finite_hom := LocallyFinite.hom_finite (k := k)
   hasFiniteLength X := (LocallyFinite.finite_length (k := k) X).elim finiteLength_of_series
+
+theorem finiteAbelian (k : Type*) [Field k] [Linear k C] [FiniteAbelianCategory k C] :
+    TensorCat.IsFiniteAbelian k C where
+  toIsLocallyFinite := locallyFinite (C := C) k
   enoughProjectives := inferInstance
   finite_simples := by
     let := SimpleClass.fintype k C

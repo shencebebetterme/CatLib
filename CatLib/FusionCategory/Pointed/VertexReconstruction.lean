@@ -20,8 +20,9 @@ open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
 universe u
+section
 variable {k G : Type u} [Field k] [Group G] {C : Type*} [Category.{u} C]
-  [FusionCategory k C] {ω η : G → G → G → kˣ}
+  [Abelian C] [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] {ω η : G → G → G → kˣ}
   (X : G → C) (v : ∀ a b : G, {d : G} → a*b = d → (X d ≅ X a ⊗ X b))
   (assoc : ∀ a b c,
     (v (a*b) c rfl).hom ≫ (v a b rfl).hom ▷ X c ≫ (α_ (X a) (X b) (X c)).hom =
@@ -34,7 +35,7 @@ section
 variable (F : C ⥤ TwistedGradedVec η hη) [F.Monoidal] [F.Linear k]
     (i : ∀ a, F.obj (X a) ≅ basis hη a)
 
-omit [F.Linear k] in
+omit [F.Linear k] [Abelian C] [Linear k C] [MonoidalPreadditive C] [MonoidalLinear k C] in
 include i in
 private theorem vertex_factor (a b : G) :
     ∃ j : kˣ, mapVertex F (i a) (i b) (i (a*b)) (v a b rfl).hom =
@@ -49,6 +50,7 @@ private theorem vertex_factor (a b : G) :
   apply (cancel_mono w.inv).mp
   rw [Linear.smul_comp,Iso.hom_inv_id,e]
 
+omit [MonoidalPreadditive C] [MonoidalLinear k C] in
 include i assoc in
 theorem cohomologous_of_vertices : AssociatorCohomologous η ω := by
   choose j hj using vertex_factor X v hη F i
@@ -81,12 +83,13 @@ end
 include assoc in
 /-- Identifying the associator scalar in a chosen family of product bases
 determines the twist up to a change of tensorator. -/
-theorem reconstructWithVertices [IsAlgClosed k] (hω : IsAssociatorCocycle ω)
+theorem reconstructWithVerticesOfSplit (split : IsSplit k C) (ss : ∀ Y : C, IsFiniteSemisimple Y)
+    (hω : IsAssociatorCocycle ω)
     (label : G ≃ SimpleClass C) (rep : ∀ g, (label g).rep ≅ X g) (unit : X 1 ≅ 𝟙_ C) :
     ∃ E : TwistedGradedVec ω hω ≌ C, E.functor.Linear k ∧ Nonempty E.functor.Monoidal ∧
       ∀ a, Nonempty (E.functor.obj (GradedVec.line k a) ≅ X a) := by
-  obtain ⟨ρ,hρ,E,lin,⟨mon⟩,lines⟩ := reconstructWithLabels k (split_of_isAlgClosed C k)
-    (IsMultifusionCategory.semisimple (k := k)) label ⟨rep 1 ≪≫ unit⟩
+  obtain ⟨ρ,hρ,E,lin,⟨mon⟩,lines⟩ := reconstructWithLabels k split ss
+    label ⟨rep 1 ≪≫ unit⟩
     (fun a b => ⟨rep (a*b) ≪≫ v a b rfl ≪≫ (rep a ⊗ᵢ rep b).symm⟩)
   let := E.inverseMonoidal
   let : E.inverse.Additive := Functor.additive_of_preserves_binary_products _
@@ -97,5 +100,24 @@ theorem reconstructWithVertices [IsAlgClosed k] (hω : IsAssociatorCocycle ω)
     ((hρ.cohomologyClass_eq_iff hω).mpr h).symm
   exact ⟨U.trans E,inferInstanceAs ((U.functor ⋙ E.functor).Linear k),⟨inferInstance⟩,
     fun a => ⟨E.functor.mapIso (u a).some ≪≫ t a⟩⟩
+
+end
+
+variable {k G : Type u} [Field k] [Group G] {C : Type*} [Category.{u} C]
+  [FusionCategory k C] {ω : G → G → G → kˣ}
+  (X : G → C) (v : ∀ a b : G, {d : G} → a*b = d → (X d ≅ X a ⊗ X b))
+  (assoc : ∀ a b c,
+    (v (a*b) c rfl).hom ≫ (v a b rfl).hom ▷ X c ≫ (α_ (X a) (X b) (X c)).hom =
+    (ω a b c : k) • ((v a (b*c) (mul_assoc a b c).symm).hom ≫ X a ◁ (v b c rfl).hom))
+
+include assoc in
+/-- Identifying the associator scalar in a chosen family of product bases
+determines the twist up to a change of tensorator. -/
+theorem reconstructWithVertices [IsAlgClosed k] (hω : IsAssociatorCocycle ω)
+    (label : G ≃ SimpleClass C) (rep : ∀ g, (label g).rep ≅ X g) (unit : X 1 ≅ 𝟙_ C) :
+    ∃ E : TwistedGradedVec ω hω ≌ C, E.functor.Linear k ∧ Nonempty E.functor.Monoidal ∧
+      ∀ a, Nonempty (E.functor.obj (GradedVec.line k a) ≅ X a) :=
+  reconstructWithVerticesOfSplit X v assoc (split_of_isAlgClosed C k)
+    (IsMultifusionCategory.semisimple (k := k)) hω label rep unit
 
 end CatLib.PointedFusionCategory

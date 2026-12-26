@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Unitarity.ModuleIteration
 public import CatLib.FusionCategory.Unitarity.Normalization
+public import CatLib.QuantumTopology.UnitaryModule
 
 /-! # Unitarity of module equivalences -/
 
@@ -19,6 +20,7 @@ open scoped MonoidalLeftAction
 set_option backward.isDefEq.respectTransparency false
 
 universe v
+section Normalization
 variable {C M N : Type*} [Category.{v} C] [Category.{v} M] [Category.{v} N]
   [UnitaryFusionCategory C]
   [Abelian M] [Linear ℂ M]
@@ -87,39 +89,25 @@ theorem normalize [F.IsEquivalence] [F.Additive] [F.Linear ℂ] (L : F.LeftLinea
   change boundary F X m r ^ (2*d) * defect L X m ^ d = 1
   rw [← map_pow,hr,ha,← map_mul,inv_mul_cancel,map_one]
 
-omit h in
+end Normalization
+
+variable {C M N : Type*} [Category* C] [Category* M] [Category* N]
+  [UnitaryFusionCategory C]
+  [Abelian M] [Linear ℂ M]
+  [Abelian N] [Linear ℂ N]
+  [MonoidalLeftAction C M] [MonoidalLeftAction C N]
+variable [CStarCategory M] [CStarCategory N] [DaggerAction C M] [DaggerAction C N]
+variable [FiniteAbelianCategory ℂ M] [FiniteAbelianCategory ℂ N]
+  [LinearModuleCategory C M ℂ] [LinearModuleCategory C N ℂ]
+  (sM : ∀ m : M, IsFiniteSemisimple m) (sN : ∀ n : N, IsFiniteSemisimple n)
+include sM sN
+
 /-- Reutter, Theorem 8. The comparison is an isomorphism of module functors. -/
 theorem equivalence (E : ModuleEquivalence C M N) :
     ∃ (G : ModuleEquivalence C M N), Nonempty (E.toModuleFunctor ≅ G.toModuleFunctor) ∧
       PreservesDagger G.toFunctor ∧ ∀ (X : C) (m : M), IsUnitaryIso
         (Functor.LeftLinear.μₗIso G.toFunctor X m) := by
-  let := Functor.additive_of_preserves_binary_products E.toFunctor
-  let := ModuleFunctor.linearOfAction ℂ E.toModuleFunctor
-  obtain ⟨G,i,p⟩ := dagger_model E.toFunctor sM
-  let := Functor.isEquivalence_of_iso i
-  let := Functor.additive_of_iso i
-  let := Functor.linear_of_iso ℂ i
-  obtain ⟨b,hb⟩ := normalize p sM sN (ModuleFunctor.transportLinear C i)
-  let j := i ≪≫ b
-  let L := ModuleFunctor.transportLinear C j
-  let H : ModuleEquivalence C M N := { toFunctor := G, linear := L }
-  have eq (X : C) (m : M) : line L X m =
-      X ⊴ₗ j.inv.app m ≫ μₗ E.toFunctor X m ≫ j.hom.app (X ⊙ₗ m) := rfl
-  refine ⟨H,⟨ModuleFunctor.isoMk j ?_ ?_⟩,p,fun X m => ?_⟩
-  · intro X m
-    change _ = X ⊴ₗ j.hom.app m ≫ line L X m
-    rw [eq,← actionHomRight_comp_assoc,j.hom_inv_id_app,actionHomRight_id,Category.id_comp]
-  · intro X m
-    change line L X m ≫ j.inv.app (X ⊙ₗ m) = _
-    rw [eq]
-    simp
-  · apply IsCoisometry.unitary
-    change IsCoisometry (line L X m)
-    rw [eq]
-    have z := hb X m
-    change IsCoisometry (X ⊴ₗ b.inv.app m ≫
-      (X ⊴ₗ i.inv.app m ≫ μₗ E.toFunctor X m ≫ i.hom.app (X ⊙ₗ m)) ≫ b.hom.app (X ⊙ₗ m)) at z
-    simpa only [j,Iso.trans_inv,Iso.trans_hom,NatTrans.comp_app,actionHomRight_comp,
-      Category.assoc] using z
+  obtain ⟨G,i,_,_,_,p,u⟩ := replace_equivalence sM sN E
+  exact ⟨G,i,p,u⟩
 
 end CatLib.Unitary.Modules

@@ -6,6 +6,7 @@ Created: 2026-12-19 03:57:32 +08:00
 module
 
 public import CatLib.FusionCategory.Unitarity.Normalization
+public import CatLib.FusionCategory.Unitarity.Reutter
 
 /-! # Unitary models for monoidal equivalences -/
 
@@ -77,18 +78,15 @@ theorem unitary_model (F : C ⥤ D) [F.Monoidal] [F.Full] [F.Faithful]
 theorem equivalence (F : C ⥤ D) [F.Monoidal] [F.IsEquivalence] [F.Additive] [F.Linear ℂ] :
     ∃ (G : C ⥤ D) (_m : G.Monoidal) (i : F ≅ G), G.IsEquivalence ∧ G.Additive ∧
       G.Linear ℂ ∧ i.hom.IsMonoidal ∧ IsUnitary G := by
-  obtain ⟨G,i,h⟩ := unitary_model F
-  let := Functor.additive_of_iso i
-  exact ⟨G,transport i,i,Functor.isEquivalence_of_iso i,inferInstance,Functor.linear_of_iso ℂ i,
-    natTransIsMonoidal_of_transport i,h⟩
+  obtain ⟨G,m,i,e,a,l,c,u,_⟩ := replace_equivalence F
+  exact ⟨G,m,i,e,a,l,c,u⟩
 
 /-- Reutter, Theorem 5. Transport along the comparison also preserves braiding. -/
 theorem braided_equivalence [BraidedCategory C] [BraidedCategory D] (F : C ⥤ D)
     [F.Braided] [F.IsEquivalence] [F.Additive] [F.Linear ℂ] :
     ∃ (G : C ⥤ D) (_m : G.Braided) (i : F ≅ G), G.IsEquivalence ∧ G.Additive ∧
       G.Linear ℂ ∧ i.hom.IsMonoidal ∧ IsUnitary G := by
-  obtain ⟨G,m,i,e,t,l,b,h⟩ := equivalence F
-  let u : G.Braided := { m, Functor.LaxBraided.ofNatIso i with }
-  exact ⟨G,u,i,e,t,l,b,h⟩
+  obtain ⟨G,m,i,e,a,l,c,u,_⟩ := replace_braided F
+  exact ⟨G,m,i,e,a,l,c,u⟩
 
 end CatLib.Unitary

@@ -19,6 +19,20 @@ set_option backward.defeqAttrib.useBackward true
 
 open Limits
 
+section
+variable {C D : Type*} [Category* C] [Category* D]
+
+/-- Essential surjectivity witnessed by unitary isomorphisms. -/
+def UnitaryEssSurj [DaggerCategory D] (F : C ⥤ D) : Prop :=
+  ∀ Y, ∃ X, ∃ i : F.obj X ≅ Y, IsUnitaryIso i
+
+theorem unitaryEssSurj [Preadditive D] [Linear ℂ D] [CStarCategory D]
+    (F : C ⥤ D) [F.EssSurj] : UnitaryEssSurj F :=
+  fun Y => ⟨F.objPreimage Y,CStarCategory.phase (F.objObjPreimageIso Y),
+    CStarCategory.phase_unitary _⟩
+
+end
+
 variable {C D : Type*} [Category* C] [Category* D]
     [Preadditive C] [Linear ℂ C] [CStarCategory C]
     [Preadditive D] [Linear ℂ D] [CStarCategory D]

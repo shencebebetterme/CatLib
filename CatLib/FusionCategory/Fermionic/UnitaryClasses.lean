@@ -65,12 +65,12 @@ theorem equivalent_iff (M N : UnitaryClosure B) :
   let := UnitaryFusionCategory.ofExisting B.C
   let := UnitaryFusionCategory.ofExisting M.X.C
   let := UnitaryFusionCategory.ofExisting N.X.C
-  obtain ⟨G,m,t,g,add,lin,ht,u⟩ := Unitary.braided_equivalence e.equiv.functor
+  obtain ⟨T,t,ht,u,_⟩ := Unitary.replace_braided_equivalence e
   let b := Functor.isoWhiskerLeft M.i.F t.symm ≪≫ a
   have hb : b.hom.IsMonoidal :=
     inferInstanceAs (NatTrans.IsMonoidal (Functor.whiskerLeft M.i.F t.inv ≫ a.hom))
-  exact ⟨{ equiv := G.asEquivalence, braided := m, additive := add, linear := lin }, u,
-    M.unitary.positive.map_app N.unitary.positive G (Functor.FullyFaithful.ofFullyFaithful G),
+  exact ⟨T, u, M.unitary.positive.map_app N.unitary.positive T.equiv.functor
+      (Functor.FullyFaithful.ofFullyFaithful _),
     b,hb,Unitary.unitary_comparison (M.inclusion.comp u) N.inclusion b⟩
 
 theorem equivalent_iff_witt (M N : UnitaryClosure B) :

@@ -6,6 +6,8 @@ Created: 2026-12-19 04:04:39 +08:00
 module
 
 import CatLib.FusionCategory.Unitarity.Equivalences
+import CatLib.QuantumTopology.Polar
+import CatLib.QuantumTopology.UnitaryLattice
 import CatLib.FusionCategory.Unitarity.ModuleEquivalences
 import CatLib.FusionCategory.Unitarity.Polar.Semisimple
 import CatLib.FusionCategory.Unitarity.Braiding.Inverse
@@ -13,8 +15,8 @@ import CatLib.FusionCategory.Unitarity.EquivalenceGroupoid.Inverse
 
 /-! # Uniqueness of unitary structure for unitarizable fusion categories
 
-David Reutter, arXiv:1906.09710v2. The finite proofs use powers of
-positive squares and finiteness of isomorphism classes.
+David Reutter, arXiv:1906.09710v2. The two constructions use positive
+squares with finite iteration and the averaging argument for logarithms.
 -/
 
 open CatLib CatLib.Unitary
@@ -124,3 +126,44 @@ open CatLib CatLib.Unitary
 #print axioms EquivalenceGroupoid.biequivalence
 #print axioms EquivalenceGroupoid.quasiInverse
 #print axioms EquivalenceGroupoid.all_equivalences
+
+-- R731–735. The acting, source and target hom universes may differ.
+#print axioms replace_equivalence
+#print axioms unique_over
+#print axioms replace_braided
+#print axioms replace_braided_equivalence
+#print axioms polar_representatives
+#print axioms Modules.replace_equivalence
+#print axioms QuantumTopology.moduleTransformation_iff
+#print axioms MultiplierGauge.exists_unitary_gauge_iff
+#print axioms QuantumTopology.GradedTwist.exists_unitary_replacement_iff
+#print axioms QuantumTopology.GradedTwist.lattice_obstruction
+
+section
+open CategoryTheory MonoidalCategory Modules
+universe w v t
+
+example {C M N : Type*} [Category.{w} C] [Category.{v} M] [Category.{t} N]
+    [UnitaryFusionCategory C] [Abelian M] [Linear ℂ M] [Abelian N] [Linear ℂ N]
+    [MonoidalLeftAction C M] [MonoidalLeftAction C N]
+    [CStarCategory M] [CStarCategory N] [DaggerAction C M] [DaggerAction C N]
+    [FiniteAbelianCategory ℂ M] [FiniteAbelianCategory ℂ N]
+    [LinearModuleCategory C M ℂ] [LinearModuleCategory C N ℂ]
+    (sM : ∀ m : M, IsFiniteSemisimple m) (sN : ∀ n : N, IsFiniteSemisimple n)
+    (E : ModuleEquivalence C M N) :
+    ∃ G : ModuleEquivalence C M N, Nonempty (E.toModuleFunctor ≅ G.toModuleFunctor) ∧
+      PreservesDagger G.toFunctor ∧ ∀ (X : C) (m : M), IsUnitaryIso
+        (Functor.LeftLinear.μₗIso G.toFunctor X m) :=
+  Modules.equivalence sM sN E
+
+example {C D : Type*} [Category.{w} C] [Category.{v} D]
+    [UnitaryFusionCategory C] [UnitaryFusionCategory D] [BraidedCategory C] [BraidedCategory D]
+    (E : LinearBraidedEquivalence ℂ C D) (Y : D) :
+    ∃ (G : LinearBraidedEquivalence ℂ C D) (i : E.equiv.functor ≅ G.equiv.functor) (X : C)
+        (e : G.equiv.functor.obj X ≅ Y),
+      i.hom.IsMonoidal ∧ IsUnitary G.equiv.functor ∧ IsUnitaryIso e := by
+  obtain ⟨G,i,h,u,s⟩ := replace_braided_equivalence E
+  obtain ⟨X,e,t⟩ := s Y
+  exact ⟨G,i,X,e,h,u,t⟩
+
+end

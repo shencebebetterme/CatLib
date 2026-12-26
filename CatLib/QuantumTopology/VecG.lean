@@ -11,6 +11,7 @@ public import CatLib.GroupTheory.AssociatorNormalization
 public import CatLib.TensorCategory.Module.MoritaTensorEquivalence
 public import Canon.Lemmas.TensorCat.VecG.Simples
 public import Canon.Lemmas.TensorCat.VecG.Fusion
+public import Canon.Lemmas.TensorCat.VecG.CStarPositive
 
 /-! # A fixed-cocycle equivalence for the two models of graded vector spaces
 
@@ -26,7 +27,8 @@ namespace CatLib.QuantumTopology
 open CategoryTheory MonoidalCategory TensorCat.VecG groupCohomology
 open scoped Classical
 
-variable {G k : Type} [Group G] [Field k]
+universe u
+variable {G k : Type u} [Group G] [Field k]
 
 theorem cocycle (ω : mulCocycles₃ G kˣ) : IsAssociatorCocycle ω.val :=
   (mem_mulCocycles₃.mp ω.property)
@@ -60,19 +62,44 @@ theorem vertex_assoc (a b c : G) :
   change 1 * (1 * (ω.val a b c : k)) = (ω.val a b c : k) • (1 * (1 : k))
   simp
 
-variable [Finite G] [IsAlgClosed k]
+/-- The category of homogeneous matrices is split over its original
+field, by computing the single matrix entry of an endomorphism. -/
+theorem graded_split :
+    letI := TensorCat.VecG.isTensor (k := k) (ω := ω)
+    letI := TensorCat.VecG.isSemisimple ω
+    letI := semisimpleTensor k (M)
+    IsSplit k (M) := by
+  let := TensorCat.VecG.isTensor (k := k) (ω := ω)
+  let := TensorCat.VecG.isSemisimple ω
+  let := semisimpleTensor k (M)
+  intro X hX
+  obtain ⟨i,hi⟩ := exists_iso_single_of_simple (ω := ω) X
+  apply bijective_algebraMap_end_of_iso (asIso (incl X i))
+  constructor
+  · intro a b h
+    rw [Algebra.algebraMap_eq_smul_one,Algebra.algebraMap_eq_smul_one] at h
+    have ne : 𝟙 (L (X.deg i)) ≠ 0 :=
+      fun e => Simple.not_isZero _ ((Limits.IsZero.iff_id_eq_zero _).mpr e)
+    exact smul_left_injective k ne (congrArg End.asHom h)
+  · intro f
+    refine ⟨mat f.asHom PUnit.unit PUnit.unit, ?_⟩
+    rw [Algebra.algebraMap_eq_smul_one]
+    exact End.ext (single_hom_eq_smul_id f.asHom).symm
 
 /-- A linear tensor equivalence taking each homogeneous line to the
 one-entry matrix object of that degree. -/
 theorem gradedEquivalence :
     ∃ E : TwistedGradedVec ω.val (cocycle ω) ≌ M, E.functor.Linear k ∧
       Nonempty E.functor.Monoidal ∧ ∀ a, Nonempty (E.functor.obj (GradedVec.line k a) ≅ L a) := by
-  let := fusion k (M)
+  let := TensorCat.VecG.isTensor (k := k) (ω := ω)
+  let := TensorCat.VecG.isSemisimple ω
+  let := semisimpleTensor k (M)
   let e := (simpleClassEquiv k ω).trans (labels (M)).symm
   let i (a : G) : (e a).rep ≅ L a :=
     SimpleClass.repOfIso _ ≪≫ (nonempty_out_simpleClassEquiv_iso k ω a).some
-  exact PointedFusionCategory.reconstructWithVertices (L) (vertex ω) (vertex_assoc ω)
-    (cocycle ω) e i (Iso.refl _)
+  exact PointedFusionCategory.reconstructWithVerticesOfSplit (L) (vertex ω) (vertex_assoc ω)
+    (graded_split ω) (fun X => (semisimple_iff (M) X).mp
+      (TensorCat.IsSemisimple.isSemisimpleObject X)) (cocycle ω) e i (Iso.refl _)
 
 /-- Lift the fixed-cocycle equivalence to the braided centers. -/
 def gradedCenterEquivalence :

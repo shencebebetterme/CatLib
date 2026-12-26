@@ -62,7 +62,7 @@ theorem replace (F : Arrow X.forget Y.forget) :
     ∃ G : Arrow X Y, Nonempty (G.forget ≅ F) := by
   let : UnitaryFusionCategory X.forget.carrier := X.unitary rfl
   let : UnitaryFusionCategory Y.forget.carrier := Y.unitary rfl
-  obtain ⟨G,m,i,e,a,l,c,h⟩ := equivalence F.obj
+  obtain ⟨G,m,i,e,a,l,c,h,_⟩ := replace_equivalence F.obj
   let H : Arrow X Y := {
     obj := G
     braided p := by
