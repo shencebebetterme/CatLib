@@ -3,6 +3,10 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-08 22:06:48 +08:00
 -/
+/-
+Copyright 2026 Anthropic PBC. Apache-2.0.
+Adapted matrix conjugation lemmas from quantum-topology 4934c65.
+-/
 module
 
 public import CatLib.Modular.CongruenceDescent
@@ -16,20 +20,32 @@ open scoped MatrixGroups
 open Matrix Matrix.SpecialLinearGroup ModularGroup
 set_option backward.isDefEq.respectTransparency false
 
+/-- The square matrix obtained by changing the sign of the two off-diagonal entries. -/
+def conjDiagMatrix (A : Matrix (Fin 2) (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ :=
+  !![A 0 0, -A 0 1; -A 1 0, A 1 1]
+
+/-- Changing the sign of the off-diagonal entries is compatible with the product of matrices. -/
+theorem conjDiagMatrix_mul (A B : Matrix (Fin 2) (Fin 2) ℤ) :
+    conjDiagMatrix (A * B) = conjDiagMatrix A * conjDiagMatrix B := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [conjDiagMatrix, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+
+/-- Changing the sign of the off-diagonal entries fixes the identity matrix. -/
+theorem conjDiagMatrix_one : conjDiagMatrix 1 = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [conjDiagMatrix]
+
+/-- Changing the sign of the off-diagonal entries does not change the determinant. -/
+theorem det_conjDiagMatrix (A : Matrix (Fin 2) (Fin 2) ℤ) : (conjDiagMatrix A).det = A.det := by
+  rw [conjDiagMatrix, Matrix.det_fin_two_of, Matrix.det_fin_two]
+  ring
+
 /-- Conjugation by diag(1,−1) on the integral modular group. -/
 def modularReverse : SL(2,ℤ) →* SL(2,ℤ) where
-  toFun g := ⟨!![g 0 0,-g 0 1; -g 1 0,g 1 1],by
-    have h := g.property
-    rw [Matrix.det_fin_two] at h ⊢
-    simpa using h⟩
-  map_one' := by ext i j; fin_cases i <;> fin_cases j <;> rfl
-  map_mul' x y := by
-    apply Subtype.ext
-    change !![(x*y) 0 0,-(x*y) 0 1; -(x*y) 1 0,(x*y) 1 1] =
-      !![x 0 0,-x 0 1; -x 1 0,x 1 1] * !![y 0 0,-y 0 1; -y 1 0,y 1 1]
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [Matrix.SpecialLinearGroup.coe_mul,Matrix.mul_apply,Fin.sum_univ_two] <;> ring
+  toFun g := ⟨conjDiagMatrix g, by rw [det_conjDiagMatrix, g.det_coe]⟩
+  map_one' := Subtype.ext conjDiagMatrix_one
+  map_mul' x y := Subtype.ext (conjDiagMatrix_mul x y)
 
 @[simp] theorem modularReverse_S : modularReverse S = S⁻¹ := by decide
 @[simp] theorem modularReverse_T : modularReverse T = T⁻¹ := by decide
@@ -38,7 +54,7 @@ def modularReverse : SL(2,ℤ) →* SL(2,ℤ) where
 theorem modularReverse_mem_Gamma {N : ℕ} {g : SL(2,ℤ)} (hg : g∈CongruenceSubgroup.Gamma N) :
     modularReverse g∈CongruenceSubgroup.Gamma N := by
   obtain ⟨a,b,c,d⟩ := CongruenceSubgroup.Gamma_mem.mp hg
-  exact CongruenceSubgroup.Gamma_mem.mpr ⟨a,by simp [modularReverse,b],by simp [modularReverse,c],d⟩
+  exact CongruenceSubgroup.Gamma_mem.mpr ⟨a,by simp [modularReverse,conjDiagMatrix,b],by simp [modularReverse,conjDiagMatrix,c],d⟩
 
 /-- A pairing equivariant for inversion and translation intertwines the
 full modular action, with the reversed orientation on the second variable. -/
