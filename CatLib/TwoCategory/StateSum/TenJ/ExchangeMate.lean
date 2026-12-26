@@ -6,7 +6,7 @@ Created: 2026-12-14 20:14:04 +08:00
 module
 
 public import CatLib.TwoCategory.Fusion
-public import CatLib.TwoCategory.Gray.Actions
+public import CatLib.TwoCategory.Gray.Exchange
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Mate
 
 /-! # Mating the Gray interchanger
@@ -45,11 +45,6 @@ end
 
 variable {B : Type*} [Bicategory B] {X X' Y Y' : B} (f : X ⟶ X') {g : Y ⟶ Y'} {r : Y' ⟶ Y}
 
-private def exchangeProd (g : Y ⟶ Y') :
-    (sectL B Y).map f ≫ (sectR X' B).map g ≅
-      (sectR X B).map g ≫ (sectL B Y').map f :=
-  Iso.prod ((ρ_ f) ≪≫ (λ_ f).symm) ((λ_ g) ≪≫ (ρ_ g).symm)
-
 private theorem mate_swap (h : g ⊣ r) :
     mateEquiv ((sectR X B).toPseudofunctor.mapAdjunction h)
       ((sectR X' B).toPseudofunctor.mapAdjunction h) (exchangeProd f g).hom =
@@ -65,24 +60,16 @@ private theorem mapped_comp_adjunction {C D : Type*} [Bicategory C] [Bicategory 
 
 variable [Strict B]
 
-private theorem exchangeProd_identity (g : Y ⟶ Y') : IsIdentity (exchangeProd f g) := by
-  unfold exchangeProd
-  rw [Strict.rightUnitor_eqToIso, Strict.leftUnitor_eqToIso,
-    Strict.leftUnitor_eqToIso, Strict.rightUnitor_eqToIso]
-  exact IsIdentity.prod
-    (IsIdentity.trans ⟨Strict.comp_id f,rfl⟩ ⟨(Strict.id_comp f).symm,rfl⟩)
-    (IsIdentity.trans ⟨Strict.id_comp g,rfl⟩ ⟨(Strict.comp_id g).symm,rfl⟩)
-
 /-- Bending the second strand of the Gray interchanger through `g ⊣ r`
 gives the inverse interchanger on `r`. -/
 theorem MonoidStructure.mate_interchanger (G : MonoidStructure B) (h : g ⊣ r) :
     mateEquiv ((leftTensor G X).mapAdjunction h) ((leftTensor G X').mapAdjunction h)
       (G.interchanger f g).hom = (G.interchanger f r).inv := by
   have m := map_mate G.tensor _ _ _ _ (mate_swap f h)
-  rw [mapped_comp_adjunction, mapped_comp_adjunction, (exchangeProd_identity f g).choose_spec,
-    (exchangeProd_identity f r).choose_spec] at m
-  simp only [MonoidStructure.interchanger, Iso.trans_hom, Iso.trans_inv, Iso.symm_hom,
-    Iso.symm_inv, eqToIso.hom, eqToIso.inv, PrelaxFunctor.map₂_eqToHom, Category.assoc] at m ⊢
-  exact m
+  rw [mapped_comp_adjunction, mapped_comp_adjunction] at m
+  rw [← G.secondExchange_naturality, ← G.secondExchange_naturality]
+  simpa only [MonoidStructure.secondExchange, mapStrongTrans, moveSecond, Iso.trans_hom, Iso.trans_inv,
+    Iso.symm_hom, Iso.symm_inv, PrelaxFunctor.map₂Iso_hom, PrelaxFunctor.map₂Iso_inv,
+    Category.assoc] using! m
 
 end CatLib.TwoCategory.Gray
