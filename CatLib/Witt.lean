@@ -13,11 +13,12 @@ public import CatLib.FusionCategory.Witt.Extension
 public import CatLib.FusionCategory.Witt.FermionAnisotropy
 public import CatLib.FusionCategory.Witt.SpinCharge
 public import CatLib.FusionCategory.Witt.HalfDimension
-public import CatLib.FusionCategory.SuperWitt.ExtensionExistence
+public import CatLib.FusionCategory.Fermionic.Kernel
 public import CatLib.FusionCategory.SuperWitt.RelativeProduct
 
 /-! # Witt theory of nondegenerate braided fusion categories
 
 The group uses linear braided equivalences, Deligne products and Drinfeld centers.
 Its categorical representatives admit finite reduction by connected étale condensation.
+Over the complex numbers, quotienting by the Ising class gives the super-Witt group.
 -/

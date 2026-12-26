@@ -6,7 +6,7 @@ Created: 2026-12-19 00:40:13 +08:00
 module
 
 public import CatLib.FusionCategory.Signature.Sign
-public import CatLib.FusionCategory.SuperWitt.MinimalExtension
+public import CatLib.FusionCategory.Fermionic.Descent
 
 /-! # Frobenius–Perron signatures of Witt and super-Witt classes -/
 
@@ -76,27 +76,22 @@ def fp : WittGroup ℂ →+ Signs :=
     fp σ (Witt.classOf X) = value σ (fusionGlobalFPDim (C := X.C) ℂ) :=
   Witt.descend_classOf _ _ _
 
-/-- Normalization by the signature of sVec makes relative products additive. -/
+theorem fp_ising : fp σ (Witt.classOf Ising.model) = 0 := by
+  rw [fp_class, Fermionic.generator.dim, Complex.ofReal_ofNat,
+    show (4 : ℂ) = 2 ^ 2 by norm_num, two.zero]
+
+/-- The FP signature kills Ising, so it factors uniquely through base change. -/
 def superFP : SuperWittGroup ℂ →+ Signs :=
-  SuperWitt.descend (fun X => value σ (fusionGlobalFPDim (C := X.C) ℂ) + value σ 2) {
-    equiv := fun X Y e => by rw [fusionGlobalFPDim_equivalence ℂ e.equiv]
-    add := fun X Y Z p => by
-      let := SimpleClass.fintype ℂ Z.C
-      apply relative σ (perron X.C) (perron Y.C) (perron Z.C)
-      exact_mod_cast p.fpDim
-    zero := fun C _ _ T => by
-      rw [(perron T.center.C).add σ two, mul_comm, ← Complex.ofReal_ofNat,
-        ← Complex.ofReal_mul, T.center_fpDim, Complex.ofReal_pow, (perron C).zero] }
+  SuperWitt.descendOfIsing (fp σ) (fp_ising σ)
+
+theorem superFP_baseChange : (superFP σ).comp (SuperWitt.baseChange ℂ) = fp σ :=
+  SuperWitt.descendOfIsing_comp _ _
 
 @[simp] theorem superFP_class (X : SuperWitt.Model ℂ) :
-    superFP σ (SuperWitt.classOf X) = value σ (fusionGlobalFPDim (C := X.C) ℂ) + value σ 2 :=
-  SuperWitt.descend_classOf _ _ _
-
-theorem superFP_baseChange : (superFP σ).comp (SuperWitt.baseChange ℂ) = fp σ := by
-  apply Witt.hom_ext
-  intro X
-  rw [AddMonoidHom.comp_apply, SuperWitt.baseChange_classOf, superFP_class, fp_class,
-    Witt.Model.tensorSVec_fpDim, Complex.ofReal_mul, Complex.ofReal_ofNat,
-    ← (perron X.C).add σ two, add_assoc, two.add σ two, ← pow_two, two.zero, add_zero]
+    superFP σ (SuperWitt.classOf X) = value σ (fusionGlobalFPDim (C := X.C) ℂ) + value σ 2 := by
+  obtain ⟨U, i, hi, d, _⟩ := X.exists_minimalExtension
+  have u : Fermionic.Extends X U := ⟨i, hi⟩
+  rw [superFP, SuperWitt.descendOfIsing_extension _ _ u, fp_class, d,
+    Complex.ofReal_mul, Complex.ofReal_ofNat, (perron X.C).add σ two, mul_comm]
 
 end CatLib.Signature

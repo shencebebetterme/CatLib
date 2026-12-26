@@ -3,7 +3,9 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-11 00:27:43 +08:00
 -/
-import CatLib.FusionCategory.SuperWitt.ExtensionExistence
+module
+
+import CatLib.FusionCategory.Fermionic.WeakGeneration
 
 /-! The ordinary-to-super homomorphism on products, equivalences and centers. -/
 
@@ -56,3 +58,26 @@ example (B : Model ℂ) : ∃ (U : Witt.Model ℂ) (i : LinearBraidedEmbedding �
 #print axioms baseChange_surjective
 #print axioms exists_split_representative
 #print axioms classOf_surjective
+
+example : (baseChange ℂ).ker = Witt.isingSubgroup ℂ := Fermionic.kernel_eq_isingSubgroup
+
+example : (isingEquiv 1).val = Witt.classOf Ising.model := by rw [isingEquiv_one]; rfl
+
+example (x : WittGroup ℂ) : quotientEquiv x = baseChange ℂ x := quotientEquiv_mk x
+
+example (B : Model ℂ) (x : WittGroup ℂ) (hx : baseChange ℂ x = classOf B) :
+    ∃ Y, Fermionic.Extends B Y ∧ Witt.classOf Y = x :=
+  (baseChange_eq_classOf_iff B x).mp hx
+
+example (x : SuperWittGroup ℂ) : Nat.card {a // baseChange ℂ a = x} = 16 := card_fiber x
+
+#print axioms Fermionic.Extends.cancel_left
+#print axioms Fermionic.extends_center
+#print axioms factors_iff
+#print axioms baseChange_ker
+#print axioms Fermionic.kernel_eq_isingSubgroup
+#print axioms quotientEquiv
+#print axioms isingEquiv
+#print axioms card_fiber
+#print axioms baseChange_eq_classOf_iff
+#print axioms Fermionic.weak_pointed_ising

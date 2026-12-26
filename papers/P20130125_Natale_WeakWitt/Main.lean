@@ -97,6 +97,7 @@ open CatLib
 #check Signature.Pointed.two_square
 #check Signature.Pointed.primary_mem
 #check Fermionic.ising_le
+#check Fermionic.weak_pointed_ising
 #check Fermionic.weak_mem
 #check WZW.Generation.presents
 #check WZW.Generation.crossing

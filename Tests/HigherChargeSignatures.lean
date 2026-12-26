@@ -52,6 +52,7 @@ open CatLib
 #print axioms Signature.center
 #print axioms Signature.cat_class
 #print axioms Signature.superCat_class
+#print axioms Signature.superCat_baseChange
 #print axioms Signature.cat_eq_fp
 
 -- Section 4. Higher charges, the normalized transform and its kernel.

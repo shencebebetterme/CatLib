@@ -96,21 +96,28 @@ def cat : WittGroup ℂ →+ Signs :=
 @[simp] theorem cat_class (X : Witt.Model ℂ) :
     cat σ (Witt.classOf X) = value σ (intrinsic X.C) := Witt.descend_classOf _ _ _
 
-def superCat : SuperWittGroup ℂ →+ Signs :=
-  SuperWitt.descend (fun X => value σ (intrinsic X.C) + value σ 2) {
-    equiv := fun X Y e => congrArg (fun x => value σ x + value σ 2)
-      (categoricalDimOfIso_equivalence ℂ _ _ e.equiv)
-    add := fun X Y Z p => relative σ (positive X.C) (positive Y.C) (positive Z.C) (prod p)
-    zero := fun C _ _ T => by
-      obtain ⟨x,h,e⟩ := center T
-      rw [(positive T.center.C).add σ two, mul_comm, e, h.zero] }
-
-@[simp] theorem superCat_class (X : SuperWitt.Model ℂ) :
-    superCat σ (SuperWitt.classOf X) = value σ (intrinsic X.C) + value σ 2 :=
-  SuperWitt.descend_classOf _ _ _
-
 theorem cat_eq_fp (X : Witt.Model ℂ) (pu : IsPseudoUnitary X.C) :
     cat σ (Witt.classOf X) = fp σ (Witt.classOf X) := by
   rw [cat_class, fp_class, intrinsic_of_pu pu]
+
+theorem cat_ising : cat σ (Witt.classOf Ising.model) = 0 :=
+  (cat_eq_fp σ Ising.model Fermionic.generator.pu).trans (fp_ising σ)
+
+/-- The categorical signature descends along the same quotient as the FP signature. -/
+def superCat : SuperWittGroup ℂ →+ Signs :=
+  SuperWitt.descendOfIsing (cat σ) (cat_ising σ)
+
+theorem superCat_baseChange : (superCat σ).comp (SuperWitt.baseChange ℂ) = cat σ :=
+  SuperWitt.descendOfIsing_comp _ _
+
+@[simp] theorem superCat_class (X : SuperWitt.Model ℂ) :
+    superCat σ (SuperWitt.classOf X) = value σ (intrinsic X.C) + value σ 2 := by
+  obtain ⟨U, i, hi, _, d⟩ := X.exists_minimalExtension
+  have u : Fermionic.Extends X U := ⟨i, hi⟩
+  have e (Y : Type 1) [Category.{0} Y] [BraidedFusionCategory ℂ Y] :
+      intrinsic Y = FusionCategory.intrinsicDim ℂ Y :=
+    (FusionCategory.intrinsicDim_eq ℂ Y _).symm
+  rw [superCat, SuperWitt.descendOfIsing_extension _ _ u, cat_class,
+    (positive X.C).add σ two, e, e, d, mul_comm]
 
 end CatLib.Signature

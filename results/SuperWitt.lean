@@ -6,7 +6,7 @@ Created: 2026-12-11 00:56:55 +08:00
 module
 
 public import CatLib.Witt
-public import CatLib.FusionCategory.Fermionic.Fiber
+public import CatLib.FusionCategory.Fermionic.WeakGeneration
 
 /-! # Slightly degenerate categories and the super-Witt group -/
 
@@ -57,3 +57,13 @@ public import CatLib.FusionCategory.Fermionic.Fiber
 #check CatLib.Fermionic.sixteen
 #check CatLib.Fermionic.realizedEquiv
 #check CatLib.Fermionic.card_realized
+
+-- The kernel and the actual fibers, for an arbitrary complex base.
+#check CatLib.Fermionic.Extends.cancel_left
+#check CatLib.SuperWitt.factors_iff
+#check CatLib.SuperWitt.baseChange_ker
+#check CatLib.Fermionic.kernel_eq_isingSubgroup
+#check CatLib.SuperWitt.quotientEquiv
+#check CatLib.SuperWitt.isingEquiv
+#check CatLib.SuperWitt.card_fiber
+#check CatLib.SuperWitt.baseChange_eq_classOf_iff
