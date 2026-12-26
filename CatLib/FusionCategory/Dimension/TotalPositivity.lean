@@ -4,7 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-11 15:23:20 +08:00
 -/
 module
-public import CatLib.LinearAlgebra.IntegralGram
+public import CatLib.LinearAlgebra.IntegralGramSpectrum
 
 public import CatLib.FusionCategory.Dimension.GlobalDimension
 public import CatLib.FusionRing.Dimension.FPDimIntegrality
