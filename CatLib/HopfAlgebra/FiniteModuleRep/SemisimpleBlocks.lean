@@ -5,8 +5,7 @@ Created: 2026-12-12 02:56:30 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Semisimple.LinearTransformations
-public import CatLib.TensorCategory.Reconstruction.Quasi.Recovery
+public import CatLib.HopfAlgebra.FiniteModuleRep.BlockRank
 public import CatLib.HopfAlgebra.FiniteModuleRep.BidualTrace
 public import CatLib.FusionCategory.Dimension.GlobalDimension
 public import CatLib.HopfAlgebra.QuasiRep.Hopf
@@ -28,7 +27,6 @@ set_option backward.isDefEq.respectTransparency false
 variable (k H : Type*) [Field k] [IsAlgClosed k] [Ring H] [HopfAlgebra k H]
   [FiniteDimensional k H] [IsSemisimpleRing H]
 local notation "C" => FiniteModuleRep k H
-local notation "F" => forget k H
 local notation "I" => SimpleClass (FiniteModuleRep k H)
 
 omit [IsAlgClosed k] in
@@ -37,13 +35,11 @@ theorem semisimpleModules (X : C) : IsFiniteSemisimple X :=
 
 /-- The Wedderburn coordinates given by the action on each simple module. -/
 def simpleBlocks : H ≃ₗ[k] (∀ i : I, Module.End k i.rep.V) :=
-  let e := Semisimple.componentsLinearEquiv k (split_of_isAlgClosed C k) (semisimpleModules k H) (F) (F)
-  (endAlgEquivOfLarge k H).toLinearEquiv.trans <| (End.linearEquiv (X := F) (R := k)).trans <|
-    e.trans (LinearEquiv.piCongrRight fun _ => ModuleCat.homLinearEquiv)
+  (simpleBlockEquiv k H (semisimpleModules k H)).toLinearEquiv
 
 theorem simpleBlocks_apply (a : H) (i : I) (x : i.rep.V) :
     simpleBlocks k H a i x = i.rep.ρ a x :=
-  endAlgEquivOfLarge_apply k H a i.rep x
+  simpleBlockEquiv_apply k H (semisimpleModules k H) a i x
 
 local instance : RigidCategory C := rigidCategory (finite_antipode_bijective k H)
 @[instance_reducible] def semisimpleFusion : FusionCategory k C := by

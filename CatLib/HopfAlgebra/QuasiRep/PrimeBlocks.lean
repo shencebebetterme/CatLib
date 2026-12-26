@@ -66,11 +66,7 @@ theorem fusion_rank (V : RepH) :
 /-- Simultaneous evaluation on the simple representations. -/
 def blocks (h : Q.IsQuasiHopf) :
     H ≃ₗ[k] (∀ i : SimpleClass RepH, Module.End k i.rep.V) :=
-  letI := finiteAbelianOfLarge k H
-  let e := Semisimple.componentsLinearEquiv k (split_of_isAlgClosed RepH k)
-    (h.semisimple_iff_rep.mp inferInstance) (F) (F)
-  (endAlgEquivOfLarge k H).toLinearEquiv.trans <| (End.linearEquiv (X := F) (R := k)).trans <|
-    e.trans (LinearEquiv.piCongrRight fun _ => ModuleCat.homLinearEquiv)
+  (simpleBlockEquiv k H (h.semisimple_iff_rep.mp inferInstance)).toLinearEquiv
 
 include s bij in
 theorem fusion_dimension :
@@ -87,9 +83,7 @@ theorem fusion_dimension :
   let := fusion s bij
   let h : Q.IsQuasiHopf := ⟨s, bij⟩
   let := SimpleClass.fintype k RepH
-  have dim : finrank k H = ∑ i : SimpleClass RepH, (finrank k i.rep.V)^2 := by
-    rw [h.blocks.finrank_eq, Module.finrank_pi_fintype]
-    simp [Module.finrank_linearMap, pow_two]
+  have dim := finrank_eq_sum_simple_sq_of_semisimple k H (h.semisimple_iff_rep.mp inferInstance)
   unfold fusionGlobalFPDim
   rw [dim]
   push_cast

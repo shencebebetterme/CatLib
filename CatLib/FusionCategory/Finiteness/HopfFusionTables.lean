@@ -31,21 +31,8 @@ local instance : Fintype I := Fintype.ofFinite I
 
 /-- Wedderburn's dimension formula for the simple representations, over the base field. -/
 theorem finrank_eq_sum_simple_sq :
-    finrank k H = ∑ i : I, (finrank k i.rep.V)^2 := by
-  rw [(simpleBlocks k H).finrank_eq,Module.finrank_pi_fintype]
-  simp [Module.finrank_linearMap,pow_two]
-
-omit [IsAlgClosed k] [FiniteDimensional k H] [IsSemisimpleRing H] in
-/-- Every simple representation has positive vector-space dimension. -/
-theorem simple_finrank_pos (i : I) : 0 < finrank k i.rep.V := by
-  apply Nat.pos_of_ne_zero
-  intro hz
-  have : Subsingleton i.rep.V := (Module.finrank_zero_iff.mp hz)
-  have e : 𝟙 i.rep = (0 : i.rep ⟶ i.rep) := by
-    apply hom_ext
-    ext x
-    exact Subsingleton.elim _ _
-  exact (id_nonzero i.rep) e
+    finrank k H = ∑ i : I, (finrank k i.rep.V)^2 :=
+  finrank_eq_sum_simple_sq_of_semisimple k H (semisimpleModules k H)
 
 /-- Both the rank of the category and the dimension of each irreducible
 representation are bounded by the dimension of the Hopf algebra. -/
