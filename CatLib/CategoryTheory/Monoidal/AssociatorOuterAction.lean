@@ -8,7 +8,7 @@ module
 public import CatLib.GroupTheory.AssociatorCohomology
 public import CatLib.GroupTheory.AssociatorTransgression
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
-public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import CatLib.GroupTheory.OuterAut
 public import Mathlib.GroupTheory.GroupAction.Defs
 
 /-! # Outer automorphisms and associator classes (EGNO 2.6.1(iii))
@@ -28,17 +28,6 @@ set_option backward.isDefEq.respectTransparency false
 
 universe u
 variable {G A : Type u} [Group G] [CommGroup A]
-
-/-- Automorphisms carry conjugation by x to conjugation by the image of x. -/
-instance innerAut_normal (G : Type*) [Group G] : (MulAut.conj (G := G)).range.Normal where
-  conj_mem f hf e := by
-    obtain ⟨x, rfl⟩ := hf
-    refine ⟨e x, ?_⟩
-    ext y
-    simp [MulAut.mul_apply, MulAut.conj_apply]
-
-/-- Outer automorphisms of a group. -/
-abbrev OuterAut (G : Type*) [Group G] := MulAut G ⧸ (MulAut.conj (G := G)).range
 
 /-- Third group cohomology with trivial coefficients in the abelian group A. -/
 abbrev AssociatorH3 (G A : Type u) [Group G] [CommGroup A] : Type u :=

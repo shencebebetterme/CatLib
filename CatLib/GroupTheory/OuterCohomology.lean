@@ -6,8 +6,7 @@ Created: 2026-12-18 02:35:05 +08:00
 module
 
 public import CatLib.GroupTheory.ScalarTwoCocycles
-public import Mathlib.GroupTheory.QuotientGroup.Basic
-public import Mathlib.GroupTheory.SemidirectProduct
+public import CatLib.GroupTheory.OuterAut
 
 /-! # The action of outer automorphisms on scalar second cohomology -/
 
@@ -17,22 +16,8 @@ namespace CatLib
 universe u
 variable {G A : Type u} [Group G] [CommGroup A]
 
-instance inner_normal : (MulAut.conj (G := G)).range.Normal where
-  conj_mem n hn p := by
-    obtain ⟨x,rfl⟩ := hn
-    refine ⟨p x,?_⟩
-    ext a
-    simp [MulAut.conj_apply]
-
-abbrev OuterAut (G : Type*) [Group G] := MulAut G ⧸ (MulAut.conj (G := G)).range
-
-def outer (G : Type*) [Group G] : MulAut G →* OuterAut G :=
-  QuotientGroup.mk' _
-
-theorem outer_eq_one (p : MulAut G) :
-    outer G p = 1 ↔ ∃ x : G, p = MulAut.conj x := by
-  rw [outer,QuotientGroup.mk'_apply,QuotientGroup.eq_one_iff]
-  exact exists_congr fun _ => eq_comm
+/-- Compatibility name for the normality of inner automorphisms. -/
+theorem inner_normal : (MulAut.conj (G := G)).range.Normal := innerAut_normal G
 
 namespace ScalarCocycle
 
