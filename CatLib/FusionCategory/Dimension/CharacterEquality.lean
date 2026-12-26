@@ -130,7 +130,7 @@ def characterEqualityClasses : ClosedSimpleClasses ℂ C where
   dual i eq := by
     let F := Complex.ofRealHom.comp f
     change χ _ = F _
-    rw [fusionDualClass, GrothendieckRing.of_iso (@SimpleClass.repOfIso _ _ _ (i.repᘁ) (simple_rightDual ℂ i.rep)),
+    rw [GrothendieckRing.of_iso (fusionDualClassRepIso ℂ i),
       character_dual_eq_conjugate χ, character_dual_eq_conjugate F]
     exact congrArg (starRingEnd ℂ) eq
   mul i j l hi hj mult := by
