@@ -3,13 +3,11 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.BraidedEquivalence.Over
-public import CatLib.FusionCategory.ModularExtension.Laws
+public import CatLib.TensorCategory.SubcategoryLift
 /-
 Local modules over a separable commutative algebra and the centralizer of the central functor:
 the braided equivalence and the free local modules.
 -/
-public import CatLib.FusionCategory.ModularExtension.Sixteen.Structure
 public import CatLib.TensorCategory.LocalBridge.CenterLift
 public import CatLib.TensorCategory.LocalBridge.FreeMonoidal
 public import CatLib.TensorCategory.LocalBridge.Monoidal
@@ -22,9 +20,9 @@ universe v u v₁ u₁
 
 open CategoryTheory MonoidalCategory MonObj Idempotents Limits
 
-namespace CatLib.TensorCategory
-
-namespace LocalMod
+namespace CatLib.LocalModules
+open CatLib.TensorCategory
+set_option backward.isDefEq.respectTransparency false
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 variable {A : C} [MonObj A] [IsCommMonObj A]
@@ -47,7 +45,7 @@ variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 /-- The unit morphism of `toProjMod hA` commutes with the half-braidings of the unit of the
 centre and of the unit local module. -/
 theorem ε_whiskerRight_comp_halfBraiding (hA : IsSeparableAlgebra A) (U : ProjMod A) :
-    Functor.LaxMonoidal.ε (toProjMod hA) ▷ U ≫ ((halfBraiding hA (𝟙_ (LocalMod A))).β U).hom =
+    Functor.LaxMonoidal.ε (toProjMod hA) ▷ U ≫ ((projectiveHalfBraiding hA (𝟙_ (LocalModules A))).β U).hom =
       ((𝟙_ (Center (ProjMod A))).2.β U).hom ≫ U ◁ Functor.LaxMonoidal.ε (toProjMod hA) :=
   Center.whiskerRight_comp_halfBraiding_of_centralizer_essImage (ProjMod.central A)
     ProjMod.exists_retract_forget_central
@@ -56,18 +54,18 @@ theorem ε_whiskerRight_comp_halfBraiding (hA : IsSeparableAlgebra A) (U : ProjM
 
 /-- The tensorators of `toProjMod hA` commute with the half-braidings of the tensor product,
 in the centre, of two local modules and of their tensor product over `A`. -/
-theorem μ_whiskerRight_comp_halfBraiding (hA : IsSeparableAlgebra A) (M N : LocalMod A)
+theorem μ_whiskerRight_comp_halfBraiding (hA : IsSeparableAlgebra A) (M N : LocalModules A)
     (U : ProjMod A) :
-    Functor.LaxMonoidal.μ (toProjMod hA) M N ▷ U ≫ ((halfBraiding hA (M ⊗ N)).β U).hom =
+    Functor.LaxMonoidal.μ (toProjMod hA) M N ▷ U ≫ ((projectiveHalfBraiding hA (M ⊗ N)).β U).hom =
       ((α_ ((toProjMod hA).obj M) ((toProjMod hA).obj N) U).hom ≫
-        (toProjMod hA).obj M ◁ ((halfBraiding hA N).β U).hom ≫
+        (toProjMod hA).obj M ◁ ((projectiveHalfBraiding hA N).β U).hom ≫
           (α_ ((toProjMod hA).obj M) U ((toProjMod hA).obj N)).inv ≫
-            ((halfBraiding hA M).β U).hom ▷ (toProjMod hA).obj N ≫
+            ((projectiveHalfBraiding hA M).β U).hom ▷ (toProjMod hA).obj N ≫
               (α_ U ((toProjMod hA).obj M) ((toProjMod hA).obj N)).hom) ≫
         U ◁ Functor.LaxMonoidal.μ (toProjMod hA) M N :=
   Center.whiskerRight_comp_halfBraiding_of_centralizer_essImage (ProjMod.central A)
     ProjMod.exists_retract_forget_central
-    (Y := Sigma.mk _ (halfBraiding hA M) ⊗ Sigma.mk _ (halfBraiding hA N))
+    (Y := Sigma.mk _ (projectiveHalfBraiding hA M) ⊗ Sigma.mk _ (projectiveHalfBraiding hA N))
     (centralizer_tensor (centralizer_mk hA M) (centralizer_mk hA N)) (centralizer_mk hA _)
     (Functor.LaxMonoidal.μ (toProjMod hA) M N) U
 
@@ -75,44 +73,38 @@ theorem μ_whiskerRight_comp_halfBraiding (hA : IsSeparableAlgebra A) (M N : Loc
 is monoidal, with the structure morphisms of `toProjMod hA`. -/
 noncomputable instance centerLiftMonoidal (hA : IsSeparableAlgebra A) :
     (centerLift hA).Monoidal :=
-  Center.liftFunctorMonoidal (toProjMod hA) (halfBraiding hA)
+  Center.liftFunctorMonoidal (toProjMod hA) (projectiveHalfBraiding hA)
     (map_whiskerRight_comp_halfBraiding hA) (ε_whiskerRight_comp_halfBraiding hA)
     (μ_whiskerRight_comp_halfBraiding hA)
 
-/-- The inverse braiding of local modules is induced by the inverse braiding of the ambient
-category. -/
-theorem tensorπ_braiding_inv (M N : LocalMod A) :
-    tensorπ N M ≫ (β_ M N).inv.1 = (β_ M.X N.X).inv ≫ tensorπ M N :=
-  tensorπ_desc _ (braid_inv_condition M N)
-
 /-- The tensorators of `toProjMod hA` carry the inverse of the braiding of two local modules to
 the half-braiding of the first at the second. -/
-theorem μ_comp_map_braiding_inv (hA : IsSeparableAlgebra A) (M N : LocalMod A) :
+theorem μ_comp_map_braiding_inv (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
     Functor.LaxMonoidal.μ (toProjMod hA) M N ≫ (toProjMod hA).map (β_ N M).inv =
-      ((halfBraiding hA M).β ((toProjMod hA).obj N)).hom ≫
+      ((projectiveHalfBraiding hA M).β ((toProjMod hA).obj N)).hom ≫
         Functor.LaxMonoidal.μ (toProjMod hA) N M := by
   apply toProjMod_hom_ext
   rw [ev_comp_map, ev_comp, ev_μ, ev_μ]
   have hp := p_ev hA (Functor.LaxMonoidal.μ (toProjMod hA) M N)
   rw [ev_μ] at hp
-  have hb : ((halfBraiding hA M).β ((toProjMod hA).obj N)).hom.f.hom =
-      ((toProjMod hA).obj M ⊗ (toProjMod hA).obj N).p.hom ≫ (β_ N.X M.X).inv ▷ A := by
-    rw [halfBraiding_β_hom_f]
-    exact FreeMod.comp_inc_hom (V := FreeMod.of M.X ⊗ FreeMod.of N.X)
-      (W := FreeMod.of M.X ⊗ FreeMod.of N.X) (U := FreeMod.of N.X ⊗ FreeMod.of M.X) _ _
+  have hb : ((projectiveHalfBraiding hA M).β ((toProjMod hA).obj N)).hom.f.hom =
+      ((toProjMod hA).obj M ⊗ (toProjMod hA).obj N).p.hom ≫ (β_ N.obj.A M.obj.A).inv ▷ A := by
+    rw [projectiveHalfBraiding_β_hom_f]
+    exact FreeMod.comp_inc_hom (V := FreeMod.of M.obj.A ⊗ FreeMod.of N.obj.A)
+      (W := FreeMod.of M.obj.A ⊗ FreeMod.of N.obj.A) (U := FreeMod.of N.obj.A ⊗ FreeMod.of M.obj.A) _ _
   rw [hb]
   exact (whiskerRight_comp_whiskerRight_act _ _ _ _ _ _ _ _ (tensorπ_braiding_inv N M).symm
-    (β_ N M).inv.2 hp).symm
+    (hom_comm (β_ N M).inv) hp).symm
 
 /-- The functor from the local modules to the Drinfeld centre of the retracts of free modules
 is braided for the reverse braiding of the local modules. -/
 @[instance_reducible]
 noncomputable def centerLiftBraided (hA : IsSeparableAlgebra A) :
-    @Functor.Braided (LocalMod A) _ _ (reverseBraiding (LocalMod A))
+    @Functor.Braided (LocalModules A) _ _ (reverseBraiding (LocalModules A))
       (Center (ProjMod A)) _ _ _ (centerLift hA) :=
-  @Center.liftFunctorBraided (LocalMod A) _ (ProjMod A) _ _ (toProjMod hA) (halfBraiding hA)
+  @Center.liftFunctorBraided (LocalModules A) _ (ProjMod A) _ _ (toProjMod hA) (projectiveHalfBraiding hA)
     (map_whiskerRight_comp_halfBraiding hA) _ _ (ε_whiskerRight_comp_halfBraiding hA)
-    (μ_whiskerRight_comp_halfBraiding hA) (reverseBraiding (LocalMod A))
+    (μ_whiskerRight_comp_halfBraiding hA) (reverseBraiding (LocalModules A))
     (μ_comp_map_braiding_inv hA)
 
 /-- The functor from the local modules to the centralizer of the image of the central functor
@@ -138,9 +130,4 @@ noncomputable instance toCentralizerBraided (hA : IsSeparableAlgebra A) :
     rw [Iso.eq_inv_comp, ← reassoc_of% hb, ← CategoryTheory.Functor.map_comp, Iso.inv_hom_id,
       CategoryTheory.Functor.map_id, Category.comp_id]
 
-variable {D : Type u₁} [Category.{v₁} D] [MonoidalCategory D] [BraidedCategory D] (G : D ⥤ C)
-  [G.Braided] (h : ∀ d, Centralizes (G.obj d) A)
-
-end LocalMod
-
-end CatLib.TensorCategory
+end CatLib.LocalModules

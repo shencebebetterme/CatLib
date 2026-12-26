@@ -29,7 +29,7 @@ universe v₀ v₁ v u₀ u₁ u₂ u₃ u₄
 
 namespace CatLib.TensorCategory
 
-open LocalMod CatLib.FusionCategory.RelativeProduct
+open LocalModules CatLib.FusionCategory.RelativeProduct
 
 variable {E : Type u₀} [Category.{v₀} E] [Preadditive E] [Linear ℂ E] [MonoidalCategory E]
   [SymmetricCategory E] [AdmitsFusion ℂ E]
@@ -52,7 +52,7 @@ theorem isCentralTriple_glue [MonoidalPreadditive E] [MonoidalLinear ℂ E] [Rig
     (hd : ∀ c, Centralizes ((ι ⋙ fstFunctor T).obj c) (glue (η ⋙ ι) κ T))
     (hL : IsSeparableAlgebra (glue (η ⋙ ι) κ T)) [AdmitsFusion ℂ (ProjMod (glue (η ⋙ ι) κ T))]
     (hdim : fusionGlobalFPDim (C := M) ℂ * fusionGlobalFPDim (C := N) ℂ = fusionGlobalFPDim (C := C) ℂ * fusionGlobalFPDim (C := E) ℂ ^ 3) :
-    IsCentralTriple η ι κ (freeFunctor (ι ⋙ fstFunctor T) hd)
+    IsCentralTriple η ι κ (freeOn (ι ⋙ fstFunctor T) _ hd)
       (fstFunctor T ⋙ ProjMod.central (glue (η ⋙ ι) κ T))
       (sndFunctor T ⋙ ProjMod.central (glue (η ⋙ ι) κ T)) (revLift hL) where
   isCentralEmbedding_left :=
@@ -65,7 +65,7 @@ theorem isCentralTriple_glue [MonoidalPreadditive E] [MonoidalLinear ℂ E] [Rig
   centralize_left_rev _ _ := centralize_revLift hL _ _
   centralize_right_rev _ _ := centralize_revLift hL _ _
   monoidallyIso_rev := by
-    refine MonoidallyIso.trans ?_ (freeFunctor_revLift (ι ⋙ fstFunctor T) hd hL)
+    refine MonoidallyIso.trans ?_ (freeOn_revLift (ι ⋙ fstFunctor T) hd hL)
     exact ((MonoidallyIso.assoc _ _ _).comp_left ι).trans (MonoidallyIso.assoc _ _ _).symm
   monoidallyIso_right :=
     (MonoidallyIso.assoc η ι _).symm.trans
@@ -89,7 +89,7 @@ theorem isCentralTriple_canonicalAlgebra [MonoidalPreadditive C] [MonoidalLinear
     (hL : IsSeparableAlgebra (canonicalAlgebra j ι T))
     [AdmitsFusion ℂ (ProjMod (canonicalAlgebra j ι T))]
     (hdim : fusionGlobalFPDim (C := Z) ℂ * fusionGlobalFPDim (C := M) ℂ = fusionGlobalFPDim (C := C) ℂ ^ 2 * fusionGlobalFPDim (C := E) ℂ ^ 2) :
-    IsCentralTriple η ι (RevBraided.toRev (freeFunctor ((η ⋙ ι) ⋙ sndFunctor T) hd)) j
+    IsCentralTriple η ι (RevBraided.toRev (freeOn ((η ⋙ ι) ⋙ sndFunctor T) _ hd)) j
       (sndFunctor T ⋙ ProjMod.central (canonicalAlgebra j ι T)) (revLift hL)
       (fstFunctor T ⋙ ProjMod.central (canonicalAlgebra j ι T)) where
   isCentralEmbedding_left := canonicalAlgebra.isCentralEmbedding_snd j ι T
@@ -100,7 +100,7 @@ theorem isCentralTriple_canonicalAlgebra [MonoidalPreadditive C] [MonoidalLinear
   centralize_right_rev _ _ := (centralize_revLift hL _ _).symm
   monoidallyIso_rev := (canonicalAlgebra.monoidallyIso_fst_snd j ι T).symm
   monoidallyIso_right := by
-    refine MonoidallyIso.trans ?_ (freeFunctor_revLift ((η ⋙ ι) ⋙ sndFunctor T) hd hL)
+    refine MonoidallyIso.trans ?_ (freeOn_revLift ((η ⋙ ι) ⋙ sndFunctor T) hd hL)
     exact (MonoidallyIso.assoc η ι _).symm.trans
       (((MonoidallyIso.assoc _ _ _).comp_left (η ⋙ ι)).trans (MonoidallyIso.assoc _ _ _).symm)
   FPdimCat_eq := by

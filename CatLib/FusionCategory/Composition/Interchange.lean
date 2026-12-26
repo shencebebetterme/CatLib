@@ -56,7 +56,7 @@ theorem twice (d : Disjoint (image j) (image i)) (c : image i ≤ (image j).cent
   let U := (ambientAlgebra T).obj B
   have u : IsConnectedEtaleAlgebraObject k U.X :=
     (ambientAlgebra_connectedEtale_iff k T a.1.2 B).mpr b
-  refine ⟨q,U.toMon,u,?_,?_,⟨Witt.Product.flattenLinear (Z := X) T a B b⟩⟩
+  refine ⟨q,U.toMon,u,?_,?_,⟨LocalModules.sequentialLinearEquivalence T B k⟩⟩
   · change (image j ⊔ image i).property ((algebra i.F).X ⊗ (algebra j.F).X)
     exact ObjectProperty.prop_tensor
       ((property_le_iff _ (image j ⊔ image i)).mpr le_sup_right _ (image_mem i (functionAlgebra k L).X))

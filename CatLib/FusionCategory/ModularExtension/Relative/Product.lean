@@ -16,7 +16,7 @@ open CatLib
 /-! # Products and quotients of minimal extensions -/
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open CatLib.TensorCategory CatLib.TensorCategory.LocalMod CatLib.FusionCategory.RelativeProduct
+open CatLib.TensorCategory CatLib.LocalModules CatLib.FusionCategory.RelativeProduct
 
 universe v u₀ u u₁ u₂ u₃ u₄ u₅ u₆
 
@@ -248,10 +248,10 @@ theorem exists_right (hη : mugerCenter C = η.essImage) (hι : IsMinimalExtensi
   have hd := centralize_canonicalAlgebra (ι := ι) (j := j) hη hb
   have hf := ProjMod.isFusion ℂ hL
   have t := isCentralTriple_canonicalAlgebra T hd hL.2.1 (by rw [dM, dZ]; ring)
-  have hκ : IsMinimalExtension (RevBraided.toRev (freeFunctor ((η ⋙ ι) ⋙ sndFunctor T) hd)) := by
+  have hκ : IsMinimalExtension (RevBraided.toRev (freeOn ((η ⋙ ι) ⋙ sndFunctor T) _ hd)) := by
     let _ : RigidCategory P := AdmitsMultitensor.rigidCategory ℂ P
-    have hF : AdmitsFusion ℂ (LocalMod (canonicalAlgebra j ι T)) :=
-      LocalMod.isFusion_of_isNondegenerate ℂ hP hL
+    have hF : AdmitsFusion ℂ (LocalModules (canonicalAlgebra j ι T)) :=
+      LocalModules.isFusion_of_isNondegenerate ℂ hP hL
     have := hT.additive_sndFunctor
     have := hT.linear_sndFunctor
     obtain ⟨s, -⟩ := t.monoidallyIso_right
@@ -259,13 +259,13 @@ theorem exists_right (hη : mugerCenter C = η.essImage) (hι : IsMinimalExtensi
     obtain ⟨_, _, _, _⟩ := t.isCentralEmbedding_right
     have h₁ := Functor.Full.of_iso s
     have h₂ := Functor.Faithful.of_iso s
-    let G := RevBraided.toRev (freeFunctor ((η ⋙ ι) ⋙ sndFunctor T) hd)
+    let G := RevBraided.toRev (freeOn ((η ⋙ ι) ⋙ sndFunctor T) _ hd)
     have : G.Full := Functor.Full.of_comp_faithful G (revLift hL.2.1 ⋙ Center.forget _)
     have : G.Faithful := Functor.Faithful.of_comp G (revLift hL.2.1 ⋙ Center.forget _)
     refine (isMinimalExtension_iff_FPdimCat_eq (𝟭 E) (mugerCenter_eq_essImage_id E) G
-      (RevBraided.hasTrivialMugerCenter_iff.2 (LocalMod.hasTrivialMugerCenter ℂ hP hL))).2 ?_
-    change fusionGlobalFPDim (C := LocalMod (canonicalAlgebra j ι T)) ℂ = _
-    have h₃ := LocalMod.FPdimCat_mul_FPdim_sq ℂ hP hL
+      (RevBraided.hasTrivialMugerCenter_iff.2 (LocalModules.hasTrivialMugerCenter ℂ hP hL))).2 ?_
+    change fusionGlobalFPDim (C := LocalModules (canonicalAlgebra j ι T)) ℂ = _
+    have h₃ := LocalModules.FPdimCat_mul_FPdim_sq ℂ hP hL
     have h₄ : 0 < fusionGlobalFPDim (C := C) ℂ := FPdimCat_pos ℂ C
     have h₅ : fusionGlobalFPDim (C := RevBraided Z) ℂ = fusionGlobalFPDim (C := C) ℂ * fusionGlobalFPDim (C := E) ℂ := dZ
     rw [canonicalAlgebra.FPdim_eq, hT.FPdimCat_eq_mul, h₅, dM] at h₃

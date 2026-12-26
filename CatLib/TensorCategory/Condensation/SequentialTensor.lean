@@ -55,6 +55,12 @@ def flattenTensorator (M N : LocalModules B.X) :
   rw [forget_tensorator (V).X, forget_tensorator B.X]
   exact quotient_laxImageTensorator (forget A) B M.obj N.obj
 
+/-- The unit for the composite forgetful functor is the unit of the ambient algebra. -/
+theorem unit_flattenLocal : ε (U) = ε (forget B.X ⋙ forget A) := by
+  change ε (U) = ε (forget A) ≫ (forget A).map (ε (forget B.X))
+  rw [forget_ε, forget_ε B.X]
+  rfl
+
 /-- The two-stage quotient makes flattening lax monoidal. Its unit comparison
 is the identity of the regular ambient algebra. -/
 instance flattenLaxMonoidal : (G).LaxMonoidal := by
@@ -63,14 +69,7 @@ instance flattenLaxMonoidal : (G).LaxMonoidal := by
   letI (X Y Z : LocalModules (V).X) : Epi (μ U X Y ▷ (U).obj Z) := by rw [forget_tensorator]; infer_instance
   apply laxMonoidalOfComposite (G) U (flattenUnitIso A B).hom (flattenTensorator A B)
   · change ε U ≫ 𝟙 _ = ε (forget B.X ⋙ forget A)
-    rw [Category.comp_id]
-    change ((MonObj.one (X := (V).X) ≫ (𝟙 _ ≫ 𝟙 _)) ≫ 𝟙 _) =
-      ε (forget A) ≫ (forget A).map (ε (forget B.X))
-    change ((ε (forget A) ≫ (forget A).map (MonObj.one (X := B.X))) ≫ (𝟙 _ ≫ 𝟙 _)) ≫ 𝟙 _ = _
-    simp only [Category.comp_id]
-    congr 2
-    change _ = (MonObj.one (X := B.X) ≫ (𝟙 _ ≫ 𝟙 _)) ≫ 𝟙 _
-    simp
+    rw [Category.comp_id, unit_flattenLocal]
   · exact quotient_flattenTensorator A B
 
 /-- The lax comparison already intertwines the two local braidings. -/

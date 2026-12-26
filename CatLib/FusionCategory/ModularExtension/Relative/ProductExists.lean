@@ -24,7 +24,7 @@ a minimal extension of `E` have a relative product over `E`, and it is a minimal
 -/
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open CatLib.TensorCategory CatLib.TensorCategory.LocalMod CatLib.FusionCategory.RelativeProduct
+open CatLib.TensorCategory CatLib.LocalModules CatLib.FusionCategory.RelativeProduct
 
 universe v u₀ u u₁ u₂
 
@@ -52,13 +52,13 @@ variable {E : Type u₀} [Category.{v} E] [Preadditive E] [Linear ℂ E] [Monoid
   (hd : ∀ c, Centralizes ((ι ⋙ fstFunctor T).obj c) (glue (η ⋙ ι) κ T))
 
 /-- The free local modules over the canonical algebra are full and faithful on `C`. -/
-theorem full_and_faithful_freeFunctor_glue :
-    (freeFunctor (ι ⋙ fstFunctor T) hd).Full ∧ (freeFunctor (ι ⋙ fstFunctor T) hd).Faithful := by
+theorem full_and_faithful_freeOn_glue :
+    (freeOn (ι ⋙ fstFunctor T) _ hd).Full ∧ (freeOn (ι ⋙ fstFunctor T) _ hd).Faithful := by
   have hA := (isCondensable_glue (η ⋙ ι) κ T hb.out).2.1
-  obtain ⟨i, -⟩ := freeFunctor_revLift (ι ⋙ fstFunctor T) hd hA
+  obtain ⟨i, -⟩ := freeOn_revLift (ι ⋙ fstFunctor T) hd hA
   let K : M ⥤ ProjMod (glue (η ⋙ ι) κ T) :=
     fstFunctor T ⋙ ProjMod.central _ ⋙ Center.forget _
-  let R := RevBraided.toRev (freeFunctor (ι ⋙ fstFunctor T) hd)
+  let R := RevBraided.toRev (freeOn (ι ⋙ fstFunctor T) _ hd)
   let L := revLift hA ⋙ Center.forget _
   obtain ⟨-, -, h1, h2⟩ :=
     canonicalAlgebra.isCentralEmbedding_fst (RevBraided.toRev (η ⋙ ι)) κ (revRev T)
@@ -104,16 +104,16 @@ theorem exists_isRelativeProduct {E : Type u₀} [Category.{v} E] [Preadditive E
     canonicalAlgebra.centralize_fst (RevBraided.toRev (η ⋙ E₁.ι)) E₂.ι hb' fun b =>
       Centralizes.map E₁.ι ((h ▸ η.obj_mem_essImage b : mugerCenter C (η.obj b)) c trivial).symm
   have hA := isCondensable_glue (η ⋙ E₁.ι) E₂.ι T hb
-  have := LocalMod.isFusion_of_isNondegenerate ℂ hP hA
-  obtain ⟨_, _⟩ := full_and_faithful_freeFunctor_glue η E₁.ι E₂.ι T hd
-  have hj : IsMinimalExtension (freeFunctor (E₁.ι ⋙ fstFunctor T) hd) := by
+  have := LocalModules.isFusion_of_isNondegenerate ℂ hP hA
+  obtain ⟨_, _⟩ := full_and_faithful_freeOn_glue η E₁.ι E₂.ι T hd
+  have hj : IsMinimalExtension (freeOn (E₁.ι ⋙ fstFunctor T) _ hd) := by
     have h1 := (isMinimalExtension_iff_FPdimCat_eq η h.symm E₁.ι hM).1 E₁.isMinimalExtension
     have h2 := (isMinimalExtension_iff_FPdimCat_eq (𝟭 E) (mugerCenter_eq_essImage_id E) E₂.ι hN).1
       E₂.isMinimalExtension
-    have h3 := LocalMod.FPdimCat_mul_FPdim_sq ℂ hP hA
+    have h3 := LocalModules.FPdimCat_mul_FPdim_sq ℂ hP hA
     rw [FPdim_eq_of_isGluingAlgebra (η ⋙ E₁.ι) E₂.ι T hT (isGluingAlgebra_glue _ _ _),
       hT.FPdimCat_eq_mul, h1, h2] at h3
-    rw [isMinimalExtension_iff_FPdimCat_eq η h.symm _ (LocalMod.hasTrivialMugerCenter ℂ hP hA)]
+    rw [isMinimalExtension_iff_FPdimCat_eq η h.symm _ (LocalModules.hasTrivialMugerCenter ℂ hP hA)]
     refine mul_right_cancel₀ (pow_ne_zero 2 (FPdimCat_pos ℂ E).ne') (h3.trans ?_)
     ring
   obtain ⟨E₃, e⟩ := hj.exists_minimalExtension_isEquivalentExtension

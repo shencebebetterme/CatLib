@@ -21,12 +21,12 @@ Let `A` be a commutative separable algebra of a braided monoidal category `C`, a
 the centralizer, in the Drinfeld centre of the category `CatLib.TensorCategory.ProjMod A` of retracts of
 free `A`-modules, of the image of the central functor `CatLib.TensorCategory.ProjMod.central A`.
 
-A local module `N` is a retract of the free module on `N` (`CatLib.TensorCategory.LocalMod.toProjMod`), and
-it has a half-braiding there (`CatLib.TensorCategory.LocalMod.halfBraiding`).  A morphism of `ProjMod A`
+A local module `N` is a retract of the free module on `N` (`CatLib.LocalModules.toProjMod`), and
+it has a half-braiding there (`CatLib.LocalModules.projectiveHalfBraiding`).  A morphism of `ProjMod A`
 between the underlying objects of two objects of `K'` is a morphism of the centre, since every
 retract of a free module is a retract of the underlying object of a value of the central
-functor.  So local modules map to the centre, `CatLib.TensorCategory.LocalMod.centerLift`, with values in
-`K'`: this is the functor `CatLib.TensorCategory.LocalMod.toCentralizer`, stated with target the category
+functor.  So local modules map to the centre, `CatLib.LocalModules.centerLift`, with values in
+`K'`: this is the functor `CatLib.LocalModules.toCentralizer`, stated with target the category
 `K'` taken with the reverse braiding.  It is full and faithful, additive and linear, and, when
 idempotents split in `C`, essentially surjective, hence an equivalence.
 -/
@@ -35,19 +35,19 @@ universe v u
 
 open CategoryTheory MonoidalCategory MonObj
 
-namespace CatLib.TensorCategory
-
-namespace LocalMod
+namespace CatLib.LocalModules
+open CatLib.TensorCategory
+set_option backward.isDefEq.respectTransparency false
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 variable {A : C} [MonObj A] [IsCommMonObj A]
 
 /-- The image of a morphism of local modules among the retracts of free modules commutes with
 the half-braidings of the two local modules. -/
-theorem map_whiskerRight_comp_halfBraiding (hA : IsSeparableAlgebra A) {M N : LocalMod A}
+theorem map_whiskerRight_comp_halfBraiding (hA : IsSeparableAlgebra A) {M N : LocalModules A}
     (f : M ⟶ N) (U : ProjMod A) :
-    (toProjMod hA).map f ▷ U ≫ ((halfBraiding hA N).β U).hom =
-      ((halfBraiding hA M).β U).hom ≫ U ◁ (toProjMod hA).map f :=
+    (toProjMod hA).map f ▷ U ≫ ((projectiveHalfBraiding hA N).β U).hom =
+      ((projectiveHalfBraiding hA M).β U).hom ≫ U ◁ (toProjMod hA).map f :=
   Center.whiskerRight_comp_halfBraiding_of_centralizer_essImage (ProjMod.central A)
     ProjMod.exists_retract_forget_central (centralizer_mk hA M) (centralizer_mk hA N)
     ((toProjMod hA).map f) U
@@ -57,12 +57,12 @@ centre of the retracts of free `A`-modules: a local module `N` goes to the retra
 module on `N` cut out by its action, with the half-braiding given by the inverse braidings of
 the ambient category. -/
 noncomputable def centerLift (hA : IsSeparableAlgebra A) :
-    LocalMod A ⥤ Center (ProjMod A) :=
-  Center.liftFunctor (toProjMod hA) (halfBraiding hA) (map_whiskerRight_comp_halfBraiding hA)
+    LocalModules A ⥤ Center (ProjMod A) :=
+  Center.liftFunctor (toProjMod hA) (projectiveHalfBraiding hA) (map_whiskerRight_comp_halfBraiding hA)
 
 /-- The image of a local module in the centre of the retracts of free modules centralizes the
 image of the central functor. -/
-theorem centralizer_centerLift (hA : IsSeparableAlgebra A) (N : LocalMod A) :
+theorem centralizer_centerLift (hA : IsSeparableAlgebra A) (N : LocalModules A) :
     braidedCentralizer (ProjMod.central A).essImage ((centerLift hA).obj N) :=
   centralizer_mk hA N
 
@@ -70,7 +70,7 @@ theorem centralizer_centerLift (hA : IsSeparableAlgebra A) (N : LocalMod A) :
 centralizer of the image of the central functor in the Drinfeld centre of the retracts of free
 `A`-modules, the centralizer being taken with the reverse braiding. -/
 noncomputable def toCentralizer (hA : IsSeparableAlgebra A) :
-    LocalMod A ⥤ RevBraided (braidedCentralizer (ProjMod.central A).essImage).FullSubcategory :=
+    LocalModules A ⥤ RevBraided (braidedCentralizer (ProjMod.central A).essImage).FullSubcategory :=
   (braidedCentralizer (ProjMod.central A).essImage).lift (centerLift hA) (centralizer_centerLift hA)
 
 instance toCentralizer_faithful (hA : IsSeparableAlgebra A) : (toCentralizer hA).Faithful where
@@ -124,6 +124,4 @@ instance toCentralizer_linear (hA : IsSeparableAlgebra A) : (toCentralizer hA).L
 
 end Linear
 
-end LocalMod
-
-end CatLib.TensorCategory
+end CatLib.LocalModules

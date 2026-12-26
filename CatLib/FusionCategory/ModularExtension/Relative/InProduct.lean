@@ -75,7 +75,7 @@ theorem exists_isCondensation {η : E ⥤ C} [η.Braided] {θ : E ⥤ D} [θ.Bra
   · let _ := Functor.constUnitMonoidalB C (D := N)
     have h1 : IsCondensation (Functor.prod' ι ((Functor.const C).obj (𝟙_ N)) ⋙ T) A j :=
       ⟨H, inferInstance, inferInstance, inferInstance, inferInstance,
-        u ≫ (Functor.associator j H (LocalMod.forget A)).inv, inferInstance,
+        u ≫ (Functor.associator j H (LocalModules.forget A)).inv, inferInstance,
         fun d => isIso_comp_id_act (hu d)⟩
     obtain ⟨e₁, _⟩ := exists_fstFunctor_prod_tensor_iso a b
     obtain ⟨e₂, _⟩ := exists_prod'_const_iso ι (a.prod b ⋙ tensor W)

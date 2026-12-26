@@ -18,7 +18,7 @@ category that is monoidally equivalent to the modules over `A`, the free modules
 the values of a braided functor `G : P ⥤ Z(F)`. A braided fusion category `W` with a braided functor
 to `Z(F)`, for the reverse braiding, that is full and faithful to `F` and whose values centralize
 those of `G`, is equivalent to the category of local `A`-modules if the dimensions agree:
-`CatLib.TensorCategory.LocalMod.isEquivalentExtension_of_centralize`.
+`CatLib.LocalModules.isEquivalentExtension_of_centralize`.
 -/
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory MonObj
@@ -116,7 +116,12 @@ theorem RevBraided.lift_linear {k : Type*} [Field k] [Preadditive Z] [Linear k Z
 
 end RevLift
 
-namespace LocalMod
+end CatLib.TensorCategory
+
+namespace CatLib.LocalModules
+open CatLib.TensorCategory
+open CategoryTheory.Functor (MonoidallyIso)
+set_option backward.isDefEq.respectTransparency false
 
 variable {P : Type u₁} [Category.{v} P] [Preadditive P] [Linear ℂ P] [MonoidalCategory P]
   [BraidedCategory P] [MonoidalPreadditive P] [MonoidalLinear ℂ P] [AdmitsFusion ℂ P]
@@ -173,7 +178,7 @@ theorem isEquivalentExtension_of_centralize (hP : HasTrivialMugerCenter P)
     (hd : ∀ c, Centralizes (d.obj c) A) (j : D ⥤ W) [j.Braided]
     (hj : MonoidallyIso (d ⋙ G ⋙ Center.forget F)
       (RevBraided.toRev j ⋙ w ⋙ Center.forget F)) :
-    LinearBraidedEquivalence.Over ℂ (freeFunctor d hd) j := by
+    LinearBraidedEquivalence.Over ℂ (freeOn d _ hd) j := by
   let E : ProjMod A ≌ F := K.asEquivalence
   let _ : E.functor.Monoidal := ‹K.Monoidal›
   let _ : E.inverse.Monoidal := E.inverseMonoidal
@@ -213,9 +218,9 @@ theorem isEquivalentExtension_of_centralize (hP : HasTrivialMugerCenter P)
     · exact (Category.comp_id _).trans (((congrArg (· ≫ _) (Category.id_comp _)).trans
         (Category.id_comp _)).trans ((Category.id_comp _).symm.trans
           (congrArg (· ≫ _) (id_tensorHom_id _ _).symm)))
-  have hqV : MonoidallyIso (freeFunctor d hd ⋙ q ⋙ V) (d ⋙ ProjMod.free A) :=
-    (hq.comp_left _).trans ⟨freeFunctorToProjModIso d hd hsep,
-      isMonoidal_freeFunctorToProjModIso_hom d hd hsep (ev_μ hsep) (ev_ε hsep)⟩
+  have hqV : MonoidallyIso (freeOn d _ hd ⋙ q ⋙ V) (d ⋙ ProjMod.free A) :=
+    (hq.comp_left _).trans ⟨freeOnToProjModIso d hd hsep,
+      isMonoidal_freeOnToProjModIso_hom d hd hsep (ev_μ hsep) (ev_ε hsep)⟩
   let U := Center.forget F
   let U' := Center.forget (ProjMod A)
   let j' := RevBraided.toRev j
@@ -234,17 +239,17 @@ theorem isEquivalentExtension_of_centralize (hP : HasTrivialMugerCenter P)
         ((MonoidallyIso.assoc (ProjMod.free A) K E.inverse).trans
           (((MonoidallyIso.unit E).comp_left _).trans (MonoidallyIso.comp_id _)))).comp_left d))
   have hcV : MonoidallyIso (j ⋙ c ⋙ V) (d ⋙ ProjMod.free A) := h₁.trans (h₂.trans (h₃.trans h₄))
-  have hjc : MonoidallyIso (j ⋙ c) (freeFunctor d hd ⋙ q) := by
+  have hjc : MonoidallyIso (j ⋙ c) (freeOn d _ hd ⋙ q) := by
     refine MonoidallyIso.of_comp_right V ?_
     exact (MonoidallyIso.assoc _ _ _).trans
       (hcV.trans (hqV.symm.trans (MonoidallyIso.assoc _ _ _).symm))
-  let Q : LocalMod A ≌ RevBraided S.FullSubcategory := q.asEquivalence
+  let Q : LocalModules A ≌ RevBraided S.FullSubcategory := q.asEquivalence
   let _ : Q.functor.Braided := toCentralizerBraided hsep
   let _ : Q.inverse.Braided := CatLib.inverseBraided Q
   have : Q.IsMonoidal := isMonoidal_inverseMonoidal Q
   have : Q.functor.Additive := toCentralizer_additive hsep
   have : Q.functor.Linear ℂ := toCentralizer_linear ℂ hsep
-  have : AdmitsFusion ℂ (LocalMod A) := LocalMod.isFusion_of_isNondegenerate ℂ hP hA
+  have : AdmitsFusion ℂ (LocalModules A) := LocalModules.isFusion_of_isNondegenerate ℂ hP hA
   have : E.functor.Additive := ‹K.Additive›
   have : E.functor.Linear ℂ := ‹K.Linear ℂ›
   have : Z.Additive :=
@@ -258,7 +263,7 @@ theorem isEquivalentExtension_of_centralize (hP : HasTrivialMugerCenter P)
       exact zero_ne_one ((Module.finrank_zero_of_subsingleton (R := ℂ)).symm.trans hA.2.2))) 2
   have : (c ⋙ Q.inverse).EssSurj := by
     refine essSurj_of_FPdimCat_le ℂ (c ⋙ Q.inverse) (le_of_mul_le_mul_right ?_ hA0)
-    rwa [LocalMod.FPdimCat_mul_FPdim_sq ℂ hP hA]
+    rwa [LocalModules.FPdimCat_mul_FPdim_sq ℂ hP hA]
   apply LinearBraidedEquivalence.Over.symm
   refine LinearBraidedEquivalence.Over.iff_exists_functor.mpr ⟨c ⋙ Q.inverse, inferInstance, { }, inferInstance,
     inferInstance, ?_⟩
@@ -266,6 +271,4 @@ theorem isEquivalentExtension_of_centralize (hP : HasTrivialMugerCenter P)
     ((MonoidallyIso.assoc _ Q.functor Q.inverse).trans (((MonoidallyIso.unit Q).comp_left _).trans
       (MonoidallyIso.comp_id _))))
 
-end LocalMod
-
-end CatLib.TensorCategory
+end CatLib.LocalModules

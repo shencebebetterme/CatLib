@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.LocalModule.FreeTrace
 /-
 The free module functor of a transparent connected étale algebra in a braided fusion category.
 -/
@@ -49,22 +50,15 @@ theorem exists_free_functor (A : E) [MonObj A] [IsCommMonObj A] (hA : IsCondensa
     AdmitsMultitensor.preservesColimits_tensorLeft k
   have : ∀ X : E, PreservesColimitsOfSize.{0, 0} (tensorRight X) :=
     AdmitsMultitensor.preservesColimits_tensorRight k
-  have hS : AdmitsFusion k (LocalMod A) := LocalMod.isFusion_of_isCondensable k A hA fun N => h N.X
-  refine ⟨LocalMod A, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, hS,
-    LocalMod.freeFunctor (𝟭 E) h, inferInstance, inferInstance, inferInstance, fun N => ?_,
+  have hS : AdmitsFusion k (LocalModules A) := LocalModules.isFusion_of_isCondensable k A hA fun N => h N.obj.A
+  refine ⟨LocalModules A, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, hS,
+    LocalModules.freeOn (𝟭 E) A h, inferInstance, inferInstance, inferInstance, fun N => ?_,
     fun X => ?_⟩
-  · obtain ⟨i, r, hir⟩ := LocalMod.exists_retract_free hA.2.1 N (h N.X)
-    exact ⟨N.X, ⟨⟨i, r, hir⟩⟩⟩
-  · let l : ((LocalMod.freeFunctor (𝟭 E) h).obj X ⟶ 𝟙_ (LocalMod A)) ≃ₗ[k] (X ⟶ A) :=
-      { toFun := fun g => LocalMod.freeFunctorGen (𝟭 E) h X ≫ g.1
-        invFun := fun g => LocalMod.freeFunctorDesc (𝟭 E) h (𝟙_ (LocalMod A)) g
-        map_add' := fun g g' => Preadditive.comp_add ..
-        map_smul' := fun r g => Linear.comp_smul ..
-        left_inv := fun g =>
-          LocalMod.freeFunctor_hom_ext _ _ (LocalMod.freeFunctorGen_desc _ _ _ _)
-        right_inv := fun g =>
-          LocalMod.freeFunctorGen_desc (d := X) (𝟭 E) h (𝟙_ (LocalMod A)) g }
-    exact l.finrank_eq.symm
+  · obtain ⟨i, r, hir⟩ := LocalModules.exists_retract_free hA.2.1 N (h N.obj.A)
+    exact ⟨N.obj.A, ⟨⟨i, r, hir⟩⟩⟩
+  · exact (LocalModules.genLinearEquiv (k := k) (LocalModules.free A X (h X))
+      (LocalModules.freeGen X (h X)) (LocalModules.isIso_freeGen_whiskerRight_act X (h X))
+      (𝟙_ (LocalModules A))).finrank_eq.symm
 
 /-- A braided fusion category has a braided functor, surjective up to retracts, to a braided fusion
 category whose only transparent connected étale algebra is the unit object.  No braided functor goes

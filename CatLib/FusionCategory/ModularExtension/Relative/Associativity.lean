@@ -27,7 +27,9 @@ condensation of the tensor product of the two gluing algebras:
 
 universe v u₀ u u' u₁ u₂ u₃ u₄ u₅ u₆ u₇
 
-open CategoryTheory MonoidalCategory Limits CatLib.TensorCategory
+open CategoryTheory MonoidalCategory Limits CatLib.TensorCategory CatLib.LocalModules
+open scoped Obj
+set_option backward.isDefEq.respectTransparency false
 
 namespace CatLib.FusionCategory.RelativeProduct
 
@@ -57,9 +59,9 @@ theorem exists_isCondensation_of_isFreeOn {η : E ⥤ C} [η.Braided] {θ : E �
     [BraidedCategory R] [MonoidalPreadditive R] [MonoidalLinear ℂ R] [HasFiniteBiproducts R]
     [HasCoequalizers R] [∀ X : R, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
     [∀ X : R, PreservesColimitsOfSize.{0, 0} (tensorRight X)] {A : R} [MonObj A] [IsCommMonObj A]
-    [AdmitsFusion ℂ (LocalMod A)] (a : M ⥤ LocalMod A) [a.Braided] [a.Additive] [a.Linear ℂ]
-    (b : N ⥤ LocalMod A) [b.Braided] [b.Additive] [b.Linear ℂ]
-    (hd : fusionGlobalFPDim (C := LocalMod A) ℂ = fusionGlobalFPDim (C := M) ℂ * fusionGlobalFPDim (C := N) ℂ)
+    [AdmitsFusion ℂ (LocalModules A)] (a : M ⥤ LocalModules A) [a.Braided] [a.Additive] [a.Linear ℂ]
+    (b : N ⥤ LocalModules A) [b.Braided] [b.Additive] [b.Linear ℂ]
+    (hd : fusionGlobalFPDim (C := LocalModules A) ℂ = fusionGlobalFPDim (C := M) ℂ * fusionGlobalFPDim (C := N) ℂ)
     (hab : ∀ x y, Centralizes (a.obj x) (b.obj y)) {t : C ⥤ R} [t.Monoidal]
     (ht : IsFreeOn t A (ι ⋙ a)) {p q : E ⥤ R} [p.Monoidal] [p.Additive] [p.Linear ℂ]
     [q.Monoidal] [q.Additive] [q.Linear ℂ] (hp : IsFreeOn p A (η ⋙ ι ⋙ a))
@@ -68,18 +70,20 @@ theorem exists_isCondensation_of_isFreeOn {η : E ⥤ C} [η.Braided] {θ : E �
       IsMonHom x' ∧ IsIso ((x' ⊗ₘ x) ≫ MonObj.mul) ∧ IsCondensation t X j := by
   obtain ⟨⟨_, _, _, _, _, _, _⟩, ⟨_, _, _, _, _, _, _⟩, ⟨_, hM, _, _, _, _, _⟩,
     ⟨_, hN, _, _, _, _, _⟩, -⟩ := id h
-  have := AdmitsLocallyFinite.hasFiniteBiproducts ℂ (LocalMod A)
-  have := AdmitsMultitensor.hasCoequalizers ℂ (LocalMod A)
-  have := AdmitsMultitensor.preservesColimits_tensorLeft ℂ (C := LocalMod A)
-  have := AdmitsMultitensor.preservesColimits_tensorRight ℂ (C := LocalMod A)
+  have := AdmitsLocallyFinite.hasFiniteBiproducts ℂ (LocalModules A)
+  have := AdmitsMultitensor.hasCoequalizers ℂ (LocalModules A)
+  have := AdmitsMultitensor.preservesColimits_tensorLeft ℂ (C := LocalModules A)
+  have := AdmitsMultitensor.preservesColimits_tensorRight ℂ (C := LocalModules A)
   obtain ⟨hT, hb, -⟩ := isDeligneProduct_of_FPdimCat_eq_mul ℂ a b hM hN hab hd
   obtain ⟨B, _, _, h1, h2⟩ := exists_isCondensation h a b hT hb
-  let _ := underlyingMonObj B
-  have := isCommMonObj_underlying B
+  let u : A ⟶ (forget A).obj B := (extensionMap A (CommMon.mk B)).hom.hom
+  have hu : IsMonHom u := (extensionMap A (CommMon.mk B)).hom.isMonHom_hom
+  have ha : (forget A).obj B ◁ u ≫ MonObj.mul (X := (forget A).obj B) = B.obj.a :=
+    action_eq_extension A (CommMon.mk B)
   obtain ⟨f, hf, hf'⟩ := hA'.exists_generator h1 (isBilinear_prod_tensor p q)
     (isBilinear_prod_tensor (η ⋙ ι ⋙ a) (θ ⋙ κ ⋙ b)) (hp.tensor hq)
-  refine ⟨B.X, _, inferInstance, baseUnit B, f, inferInstance, hf, ?_, h2.stage ht⟩
-  rwa [act_eq_baseUnit_mul, ← tensorHom_def_assoc] at hf'
+  refine ⟨(forget A).obj B, _, inferInstance, u, f, hu, hf, ?_, h2.stage ht⟩
+  rwa [← ha, ← tensorHom_def_assoc] at hf'
 
 omit [AdmitsFusion ℂ E] [AdmitsFusion ℂ M] [AdmitsFusion ℂ N] in
 /-- **The relative product is associative.**  Let `Y` be a relative product of the extension `M` of

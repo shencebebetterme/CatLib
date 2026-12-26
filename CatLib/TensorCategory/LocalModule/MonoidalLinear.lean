@@ -3,82 +3,35 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.LinearDescent
 public import CatLib.TensorCategory.LocalModule.Braided
 
-@[expose] public section
-/-!
-# The tensor product of local modules is bilinear
+/-! # Bilinearity of tensor products of local modules
 
-Let `A` be a commutative algebra of a braided monoidal category `C` that has coequalizers
-preserved by the tensor product in each variable.  The tensor product `M ⊗_A N` of local modules
-is a quotient of `M ⊗ N`, and `f ⊗_A g` is induced by `f ⊗ g`; so the tensor product of local
-modules is additive, respectively `k`-linear, in each variable as soon as that of `C` is.
-
-* `CatLib.TensorCategory.LocalMod.monoidalPreadditive`, `CatLib.TensorCategory.LocalMod.monoidalLinear`.
+The forgetful functor has epimorphic tensorators, so additivity and linearity
+descend from the ambient category.
 -/
 
-universe w v u
+@[expose] public section
+open CategoryTheory MonoidalCategory Limits
+namespace CatLib.LocalModules
+variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
+  {A : C} [MonObj A] [IsCommMonObj A] [HasCoequalizers C]
+  [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
+  [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-
-namespace CatLib.TensorCategory
-
-namespace LocalMod
-
-variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
-variable {A : C} [MonObj A]
-
-section Val
+instance epi_forget_tensorator (M N : LocalModules A) : Epi (Functor.LaxMonoidal.μ (forget A) M N) := by
+  rw [forget_tensorator]
+  exact inferInstanceAs (Epi (RightModules.tensorQuotient M.obj N.obj))
 
 variable [Preadditive C] [MonoidalPreadditive C]
 
-/-- The underlying morphism of the zero morphism of local modules. -/
-theorem zero_val (M N : LocalMod A) : (0 : M ⟶ N).1 = 0 :=
-  rfl
+instance monoidalPreadditive : MonoidalPreadditive (LocalModules A) :=
+  monoidalPreadditiveOfEpiTensorators (forget A)
 
-/-- The underlying morphism of a sum of morphisms of local modules. -/
-theorem add_val {M N : LocalMod A} (f g : M ⟶ N) : (f + g).1 = f.1 + g.1 :=
-  rfl
+variable (k : Type*) [Semiring k] [Linear k C] [MonoidalLinear k C]
 
-/-- The underlying morphism of a scalar multiple of a morphism of local modules. -/
-theorem smul_val (k : Type w) [Semiring k] [Linear k C] [MonoidalLinear k C] {M N : LocalMod A}
-    (r : k) (f : M ⟶ N) : (r • f).1 = r • f.1 :=
-  rfl
+instance monoidalLinear : MonoidalLinear k (LocalModules A) :=
+  monoidalLinearOfEpiTensorators (forget A) k
 
-end Val
-
-variable [IsCommMonObj A]
-variable [HasCoequalizers C]
-variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
-variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
-variable [Preadditive C] [MonoidalPreadditive C]
-
-/-- The tensor product of local modules is additive in each variable. -/
-instance monoidalPreadditive : MonoidalPreadditive (LocalMod A) where
-  whiskerLeft_zero {M N₁ N₂} := hom_ext <| (cancel_epi (tensorπ M N₁)).1 <| by
-    rw [tensorπ_whiskerLeft, zero_val, zero_val, MonoidalPreadditive.whiskerLeft_zero, zero_comp,
-      comp_zero]
-  zero_whiskerRight {N M₁ M₂} := hom_ext <| (cancel_epi (tensorπ M₁ N)).1 <| by
-    rw [tensorπ_whiskerRight, zero_val, zero_val, MonoidalPreadditive.zero_whiskerRight,
-      zero_comp, comp_zero]
-  whiskerLeft_add {M N₁ N₂} f g := hom_ext <| (cancel_epi (tensorπ M N₁)).1 <| by
-    rw [tensorπ_whiskerLeft, add_val, add_val, MonoidalPreadditive.whiskerLeft_add,
-      Preadditive.add_comp, Preadditive.comp_add, tensorπ_whiskerLeft, tensorπ_whiskerLeft]
-  add_whiskerRight {N M₁ M₂} f g := hom_ext <| (cancel_epi (tensorπ M₁ N)).1 <| by
-    rw [tensorπ_whiskerRight, add_val, add_val, MonoidalPreadditive.add_whiskerRight,
-      Preadditive.add_comp, Preadditive.comp_add, tensorπ_whiskerRight, tensorπ_whiskerRight]
-
-variable (k : Type w) [Semiring k] [Linear k C] [MonoidalLinear k C]
-
-/-- The tensor product of local modules is `k`-linear in each variable. -/
-instance monoidalLinear : MonoidalLinear k (LocalMod A) where
-  whiskerLeft_smul M {N₁ N₂} r f := hom_ext <| (cancel_epi (tensorπ M N₁)).1 <| by
-    rw [tensorπ_whiskerLeft, smul_val, smul_val, MonoidalLinear.whiskerLeft_smul,
-      Linear.smul_comp, Linear.comp_smul, tensorπ_whiskerLeft]
-  smul_whiskerRight r {M₁ M₂} f N := hom_ext <| (cancel_epi (tensorπ M₁ N)).1 <| by
-    rw [tensorπ_whiskerRight, smul_val, smul_val, MonoidalLinear.smul_whiskerRight,
-      Linear.smul_comp, Linear.comp_smul, tensorπ_whiskerRight]
-
-end LocalMod
-
-end CatLib.TensorCategory
+end CatLib.LocalModules

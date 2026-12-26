@@ -91,13 +91,13 @@ def IsRelativeProduct {E : Type u₀} [Category.{v} E] [Preadditive E] [Linear �
     IsDeligneProduct ℂ T ∧ IsProdBraided T ∧
     ∃ (A : P) (_ : MonObj A) (_ : IsCommMonObj A),
       IsCondensable ℂ A ∧ IsGluingAlgebra ((η ⋙ ι).prod (θ ⋙ κ) ⋙ T) A ∧
-      ∃ (H : Z ⥤ LocalMod A) (_ : H.Braided),
+      ∃ (H : Z ⥤ LocalModules A) (_ : H.Braided),
         H.IsEquivalence ∧ H.Additive ∧ H.Linear ℂ ∧
         (letI := Functor.constUnitMonoidalB C (D := N)
-         ∃ u : Functor.prod' ι ((Functor.const C).obj (𝟙_ N)) ⋙ T ⟶ j ⋙ H ⋙ LocalMod.forget A,
-          NatTrans.IsMonoidal u ∧ ∀ c : C, IsIso (u.app c ▷ A ≫ ((j ⋙ H).obj c).act)) ∧
+         ∃ u : Functor.prod' ι ((Functor.const C).obj (𝟙_ N)) ⋙ T ⟶ j ⋙ H ⋙ LocalModules.forget A,
+          NatTrans.IsMonoidal u ∧ ∀ c : C, IsIso (u.app c ▷ A ≫ ((j ⋙ H).obj c).obj.a)) ∧
         letI := Functor.constUnitMonoidalB D (D := M)
-        ∃ u : Functor.prod' ((Functor.const D).obj (𝟙_ M)) κ ⋙ T ⟶ l ⋙ H ⋙ LocalMod.forget A,
-          NatTrans.IsMonoidal u ∧ ∀ d : D, IsIso (u.app d ▷ A ≫ ((l ⋙ H).obj d).act)
+        ∃ u : Functor.prod' ((Functor.const D).obj (𝟙_ M)) κ ⋙ T ⟶ l ⋙ H ⋙ LocalModules.forget A,
+          NatTrans.IsMonoidal u ∧ ∀ d : D, IsIso (u.app d ▷ A ≫ ((l ⋙ H).obj d).obj.a)
 
 end CatLib.FusionCategory

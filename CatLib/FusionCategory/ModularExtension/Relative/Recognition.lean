@@ -13,7 +13,7 @@ open CatLib
 /-! # Relative products and free modules over the canonical algebra -/
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open CatLib.TensorCategory CatLib.TensorCategory.LocalMod CatLib.FusionCategory.RelativeProduct
+open CatLib.TensorCategory CatLib.LocalModules CatLib.FusionCategory.RelativeProduct
 
 universe v u₀ u u' u₁ u₂ u₃
 
@@ -60,15 +60,15 @@ theorem RelativeProduct.IsCondensation.exists_isEquivalentExtension {P : Type u�
     [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
     [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorRight X)] {t : C ⥤ P} [t.Braided] {A : P}
     [MonObj A] [IsCommMonObj A] (h : IsCondensation t A j) :
-    ∃ hd : ∀ c, Centralizes (t.obj c) A, LinearBraidedEquivalence.Over ℂ (freeFunctor t hd) j := by
+    ∃ hd : ∀ c, Centralizes (t.obj c) A, LinearBraidedEquivalence.Over ℂ (freeOn t _ hd) j := by
   have hd (c : C) : Centralizes (t.obj c) A := by
     obtain ⟨H, _, -, -, -, u, -, hu⟩ := h
     exact centralize_of_isIso (hu c)
-  have : NatTrans.IsMonoidal (freeFunctor t hd).rightUnitor.symm.hom :=
-    inferInstanceAs (NatTrans.IsMonoidal (freeFunctor t hd).rightUnitor.inv)
-  have h' : IsCondensation t A (freeFunctor t hd) :=
+  have : NatTrans.IsMonoidal (freeOn t _ hd).rightUnitor.symm.hom :=
+    inferInstanceAs (NatTrans.IsMonoidal (freeOn t _ hd).rightUnitor.inv)
+  have h' : IsCondensation t A (freeOn t _ hd) :=
     ⟨𝟭 _, inferInstance, inferInstance, inferInstance, inferInstance,
-      (IsFreeOn.free hd).of_iso_right (freeFunctor t hd).rightUnitor.symm⟩
+      (IsFreeOn.free hd).of_iso_right (freeOn t _ hd).rightUnitor.symm⟩
   exact ⟨hd, h'.isEquivalentExtension h⟩
 
 omit [Preadditive M] [Linear ℂ M] [AdmitsFusion ℂ M] [Preadditive N] [Linear ℂ N] [AdmitsFusion ℂ N] in
@@ -87,7 +87,7 @@ theorem IsRelativeProduct.exists_isEquivalentExtension_glue {l : E ⥤ Z} [l.Bra
       (_ : ∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorRight X))
       (T : M × N ⥤ P) (_ : T.Monoidal) (_ : Fact (IsDeligneProduct ℂ T))
       (_ : Fact (IsProdBraided T)) (hd : ∀ c, Centralizes ((ι ⋙ fstFunctor T).obj c)
-        (glue (η ⋙ ι) κ T)), LinearBraidedEquivalence.Over ℂ (freeFunctor (ι ⋙ fstFunctor T) hd) j := by
+        (glue (η ⋙ ι) κ T)), LinearBraidedEquivalence.Over ℂ (freeOn (ι ⋙ fstFunctor T) _ hd) j := by
   obtain ⟨-, -, -, -, P, _, _, _, _, _, _, _, _, _, _, T, _, hT, hb, A, _, _, hA, hg, H, _, h1, h2,
     h3, ⟨u, hu, hu'⟩, -⟩ := h
   have := hT.isFusion
@@ -149,7 +149,7 @@ theorem isRelativeProduct_of_isEquivalentExtension_glue (hη : IsBraidedFusionOv
     [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorRight X)] (T : M × N ⥤ P) [T.Monoidal]
     [hT : Fact (IsDeligneProduct ℂ T)] [hb : Fact (IsProdBraided T)]
     (hd : ∀ c, Centralizes ((ι ⋙ fstFunctor T).obj c) (glue (η ⋙ ι) κ T))
-    (e : LinearBraidedEquivalence.Over ℂ (freeFunctor (ι ⋙ fstFunctor T) hd) j) :
+    (e : LinearBraidedEquivalence.Over ℂ (freeOn (ι ⋙ fstFunctor T) _ hd) j) :
     IsRelativeProduct η (𝟭 E) ι κ j (η ⋙ j) := by
   have := hT.out.isFusion
   obtain ⟨H, hH, h1, h2, h3, t, _⟩ := LinearBraidedEquivalence.Over.iff_exists_functor.mp e.symm

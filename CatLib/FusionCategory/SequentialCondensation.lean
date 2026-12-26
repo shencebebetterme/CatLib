@@ -5,21 +5,21 @@ Created: 2026-12-10 02:06:41 +08:00
 -/
 module
 
-public import CatLib.TensorCategory.Condensation.SequentialTensor
+public import CatLib.TensorCategory.Condensation.SequentialBraided
 public import CatLib.FusionCategory.EtaleExtensions
 public import CatLib.FusionCategory.Dimension.Epimorphism
 
-/-! # Braided tensor equivalence for successive condensations
+/-! # Successive condensation in fusion categories
 
-The two-stage quotient comparison is epi. For connected étale algebras,
-the carrier dimension formulas show that its endpoints have the same
-Frobenius–Perron dimension, making the comparison invertible.
+For two connected étale algebras the ambient algebra is connected étale.
+The carrier dimension formula gives the dimension of the flattened module
+directly from the dimensions of the two algebras.
 -/
 
 @[expose] public section
 noncomputable section
 namespace CatLib
-open CategoryTheory MonoidalCategory Limits Functor.LaxMonoidal
+open CategoryTheory MonoidalCategory
 set_option backward.isDefEq.respectTransparency false
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
 
@@ -64,49 +64,6 @@ theorem fpDim_flattenLocal (M : LocalModules B.X) :
       rw [fpDim_carrier k B.X fb.out M, ← mul_assoc, ← fpDim_carrier k A fa.out B.X]
       rfl
 
-/-- The tensor comparison from one-stage to two-stage condensation is invertible. -/
-theorem isIso_flattenTensorator (M N : LocalModules B.X) : IsIso (flattenTensorator A B M N) := by
-  let F := forget A
-  let U := forget (V).X
-  let p := RightModules.tensorQuotient M.obj N.obj
-  let : IsSplitEpi p := RightModules.isSplitEpi_tensorQuotient M.obj N.obj fb.out.1.2
-  let : Epi (F.map p) := inferInstance
-  let q := RightModules.tensorQuotient M.obj.A.obj N.obj.A.obj
-  have fac : RightModules.tensorQuotient ((G).obj M).obj ((G).obj N).obj ≫ U.map (flattenTensorator A B M N) =
-      q ≫ F.map p := by
-    have h := RightModules.quotient_laxImageTensorator (forget A) B M.obj N.obj
-    rw [forget_tensorator] at h
-    exact h
-  let : Epi (q ≫ F.map p) := epi_comp _ _
-  let : Epi (U.map (flattenTensorator A B M N)) := epi_of_epi_fac fac
-  let := Functor.epi_of_epi_map U (f := flattenTensorator A B M N) inferInstance
-  apply isIso_of_epi_of_fusionFPDim k
-  rw [fusionFPDim_tensor, fpDim_flattenLocal, fpDim_flattenLocal, fpDim_flattenLocal, fusionFPDim_tensor]
-
-/-- For connected étale `A` and local connected étale `B`, the equivalence
-`(C_A⁰)_B⁰ ≌ C_{U(B)}⁰` is braided and strong monoidal (DMNO, §3.6). -/
-@[instance_reducible] def sequentialBraided : (G).Braided := by
-  letI : IsIso (ε (G)) := (flattenUnitIso A B).isIso_hom
-  letI (M N : LocalModules B.X) : IsIso (μ (G) M N) := isIso_flattenTensorator k A B M N
-  letI := Functor.Monoidal.ofLaxMonoidal (G)
-  exact { (inferInstance : (G).LaxBraided), (inferInstance : (G).Monoidal) with }
-
 end Sequential
-
-/-- Successive condensation and condensation by the ambient algebra are
-braided tensor equivalent. The equivalence sends a relative action `a`
-to the actual ambient action `U(a) ∘ q`. -/
-@[instance_reducible] def sequentialEquivalenceBraided [BraidedCategory C] (A : C)
-    [MonObj A] [IsCommMonObj A] (hA : IsConnectedEtaleAlgebraObject k A)
-    (B : CommMon (LocalModules A)) (hB : connectedEtale k (LocalModules A) B) :
-    letI := braidedFusion k A hA
-    letI := (braidedFusion k A hA).rigid
-    letI := B.comm
-    letI := ((ambientAlgebra A).obj B).comm
-    (sequentialEquivalence A B).functor.Braided := by
-  letI : Fact (IsConnectedEtaleAlgebraObject k A) := ⟨hA⟩
-  letI : Fact (connectedEtale k (LocalModules A) B) := ⟨hB⟩
-  exact Sequential.sequentialBraided k A B
-
 end LocalModules
 end CatLib

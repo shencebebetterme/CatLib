@@ -3,7 +3,9 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.FusionCategory.ModularExtension.Relative.Tower
+public import CatLib.TensorCategory.LocalModule.Map
+public import CatLib.TensorCategory.LocalModule.Restriction
+public import CatLib.TensorCategory.Condensation.SequentialBraided
 public import CatLib.TensorCategory.LocalModule.FreeFunctor
 
 @[expose] public section
@@ -19,62 +21,62 @@ Then `X` centralizes `A`, and `M` is the free module on `X`.
 * `CatLib.FusionCategory.RelativeProduct.isIso_map_act`: braided functors preserve free generators.
 * `CatLib.FusionCategory.RelativeProduct.isIso_tensorHom_tensorπ_act`: the tensor product of free generators
   is one.
-* `CatLib.FusionCategory.RelativeProduct.isIso_stageObj_act`: so is the composition of free generators in a
+* `CatLib.FusionCategory.RelativeProduct.isIso_flattenLocal_act`: so is the composition of free generators in a
   condensation in stages.
 -/
 
 universe v v₁ u u₁
 
-open CategoryTheory MonoidalCategory Limits MonObj CatLib.TensorCategory CatLib.TensorCategory.LocalMod
-  Published.LocalModule
+open CategoryTheory MonoidalCategory Limits MonObj CatLib.TensorCategory CatLib.LocalModules
 
 namespace CatLib.FusionCategory.RelativeProduct
+set_option backward.isDefEq.respectTransparency false
 
 variable {P : Type u} [Category.{v} P] [MonoidalCategory P] [BraidedCategory P] {A : P} [MonObj A]
-  {X : P} {M : LocalMod A} {x : X ⟶ M.X}
+  {X : P} {M : LocalModules A} {x : X ⟶ M.obj.A}
 
 /-- A free generator, preceded by an isomorphism. -/
-theorem isIso_comp_act {Y : P} (g : Y ⟶ X) [IsIso g] (h : IsIso (x ▷ A ≫ M.act)) :
-    IsIso ((g ≫ x) ▷ A ≫ M.act) := by
+theorem isIso_comp_act {Y : P} (g : Y ⟶ X) [IsIso g] (h : IsIso (x ▷ A ≫ M.obj.a)) :
+    IsIso ((g ≫ x) ▷ A ≫ M.obj.a) := by
   rw [comp_whiskerRight, Category.assoc]
   infer_instance
 
 /-- A free generator, followed by the identity. -/
-theorem isIso_comp_id_act (h : IsIso (x ▷ A ≫ M.act)) : IsIso ((x ≫ 𝟙 M.X) ▷ A ≫ M.act) := by
+theorem isIso_comp_id_act (h : IsIso (x ▷ A ≫ M.obj.a)) : IsIso ((x ≫ 𝟙 M.obj.A) ▷ A ≫ M.obj.a) := by
   rwa [Category.comp_id]
 
 /-- A free generator, followed by an isomorphism of modules. -/
-theorem isIso_comp_hom_act (h : IsIso (x ▷ A ≫ M.act)) {N : LocalMod A} (f : M ⟶ N) [IsIso f] :
-    IsIso ((x ≫ f.1) ▷ A ≫ N.act) := by
-  rw [comp_whiskerRight, Category.assoc, ← f.2, ← Category.assoc]
+theorem isIso_comp_hom_act (h : IsIso (x ▷ A ≫ M.obj.a)) {N : LocalModules A} (f : M ⟶ N) [IsIso f] :
+    IsIso ((x ≫ f.hom.f) ▷ A ≫ N.obj.a) := by
+  rw [comp_whiskerRight, Category.assoc, ← (hom_comm f), ← Category.assoc]
   exact IsIso.comp_isIso' h (inferInstanceAs (IsIso ((forget A).map f)))
 
 open scoped Obj in
 /-- A monoidal functor preserves free generators of modules. -/
 theorem isIso_map_act {P' : Type u₁} [Category.{v₁} P'] [MonoidalCategory P'] [BraidedCategory P']
-    (F : P ⥤ P') [F.Braided] (h : IsIso (x ▷ A ≫ M.act)) :
-    IsIso (F.map x ▷ F.obj A ≫ ((Published.LocalModule.map F A).obj M).act) := by
-  change IsIso (F.map x ▷ F.obj A ≫ Functor.LaxMonoidal.μ F M.X A ≫ F.map M.act)
+    (F : P ⥤ P') [F.Braided] (h : IsIso (x ▷ A ≫ M.obj.a)) :
+    IsIso (F.map x ▷ F.obj A ≫ ((CatLib.LocalModules.map F A).obj M).obj.a) := by
+  change IsIso (F.map x ▷ F.obj A ≫ Functor.LaxMonoidal.μ F M.obj.A A ≫ F.map M.obj.a)
   rw [Functor.LaxMonoidal.μ_natural_left_assoc, ← F.map_comp]
   infer_instance
 
 /-- An object that freely generates a local module centralizes the algebra. -/
-theorem centralize_of_isIso (h : IsIso (x ▷ A ≫ M.act)) : Centralizes X A := by
+theorem centralize_of_isIso (h : IsIso (x ▷ A ≫ M.obj.a)) : Centralizes X A := by
   change (β_ X A).hom ≫ (β_ A X).hom = 𝟙 _
-  rw [← cancel_mono (x ▷ A ≫ M.act), Category.id_comp, Category.assoc,
+  rw [← cancel_mono (x ▷ A ≫ M.obj.a), Category.id_comp, Category.assoc,
     ← BraidedCategory.braiding_naturality_right_assoc,
     ← BraidedCategory.braiding_naturality_left_assoc, M.act_local]
 
 /-- A free generator induces an isomorphism from the free module. -/
-theorem isIso_freeDesc [IsCommMonObj A] (h : IsIso (x ▷ A ≫ M.act)) :
+theorem isIso_freeDesc [IsCommMonObj A] (h : IsIso (x ▷ A ≫ M.obj.a)) :
     IsIso (freeDesc (centralize_of_isIso h) M x) :=
-  isIso_of_isIso_underlying _ h
+  isIso_of_isIso_underlying _ (by rw [freeDesc_val]; exact h)
 
 /-- Two morphisms of modules that agree on a free generator are equal. -/
-theorem hom_ext_of_isIso (h : IsIso (x ▷ A ≫ M.act)) {N : LocalMod A} {f g : M ⟶ N}
-    (hfg : x ≫ f.1 = x ≫ g.1) : f = g := by
+theorem hom_ext_of_isIso (h : IsIso (x ▷ A ≫ M.obj.a)) {N : LocalModules A} {f g : M ⟶ N}
+    (hfg : x ≫ f.hom.f = x ≫ g.hom.f) : f = g := by
   apply hom_ext
-  rw [← cancel_epi (x ▷ A ≫ M.act), Category.assoc, Category.assoc, f.2, g.2,
+  rw [← cancel_epi (x ▷ A ≫ M.obj.a), Category.assoc, Category.assoc, (hom_comm f), hom_comm g,
     ← comp_whiskerRight_assoc, ← comp_whiskerRight_assoc, hfg]
 
 section Tensor
@@ -84,11 +86,11 @@ variable [IsCommMonObj A] [HasCoequalizers P]
   [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 
 /-- The tensor product of the module freely generated by `X` with a module `N` is `X ⊗ N`. -/
-theorem isIso_whiskerRight_tensorπ (h : IsIso (x ▷ A ≫ M.act)) (N : LocalMod A) :
-    IsIso (x ▷ N.X ≫ tensorπ M N) := by
+theorem isIso_whiskerRight_tensorπ (h : IsIso (x ▷ A ≫ M.obj.a)) (N : LocalModules A) :
+    IsIso (x ▷ N.obj.A ≫ tensorπ M N) := by
   have := isIso_freeDesc h
-  have h1 : x ▷ N.X ≫ tensorπ M N =
-      (freeGen X (centralize_of_isIso h) ▷ N.X ≫ tensorπ (free A X (centralize_of_isIso h)) N) ≫
+  have h1 : x ▷ N.obj.A ≫ tensorπ M N =
+      (freeGen X (centralize_of_isIso h) ▷ N.obj.A ≫ tensorπ (free A X (centralize_of_isIso h)) N) ≫
         (forget A).map (freeDesc (centralize_of_isIso h) M x ▷ N) := by
     refine Eq.trans ?_ (Category.assoc _ _ _).symm
     refine Eq.trans ?_ (congrArg (_ ≫ ·) (tensorπ_whiskerRight _ N)).symm
@@ -98,11 +100,11 @@ theorem isIso_whiskerRight_tensorπ (h : IsIso (x ▷ A ≫ M.act)) (N : LocalMo
   exact IsIso.comp_isIso' this (inferInstanceAs (IsIso ((forget A).map _)))
 
 /-- The tensor product of two free generators freely generates the tensor product. -/
-theorem isIso_tensorHom_tensorπ_act (h : IsIso (x ▷ A ≫ M.act)) {Y : P} {N : LocalMod A}
-    {y : Y ⟶ N.X} (h' : IsIso (y ▷ A ≫ N.act)) :
-    IsIso (((x ⊗ₘ y) ≫ tensorπ M N) ▷ A ≫ (M ⊗ N).act) := by
-  have h1 : ((x ⊗ₘ y) ≫ tensorπ M N) ▷ A ≫ (M ⊗ N).act =
-      (α_ X Y A).hom ≫ X ◁ (y ▷ A ≫ N.act) ≫ x ▷ N.X ≫ tensorπ M N := by
+theorem isIso_tensorHom_tensorπ_act (h : IsIso (x ▷ A ≫ M.obj.a)) {Y : P} {N : LocalModules A}
+    {y : Y ⟶ N.obj.A} (h' : IsIso (y ▷ A ≫ N.obj.a)) :
+    IsIso (((x ⊗ₘ y) ≫ tensorπ M N) ▷ A ≫ (M ⊗ N).obj.a) := by
+  have h1 : ((x ⊗ₘ y) ≫ tensorπ M N) ▷ A ≫ (M ⊗ N).obj.a =
+      (α_ X Y A).hom ≫ X ◁ (y ▷ A ≫ N.obj.a) ≫ x ▷ N.obj.A ≫ tensorπ M N := by
     rw [comp_whiskerRight, Category.assoc, tensorπ_act, tensorHom_def', comp_whiskerRight,
       Category.assoc, associator_naturality_left_assoc, ← whisker_exchange_assoc,
       associator_naturality_middle_assoc, whiskerLeft_comp, Category.assoc]
@@ -112,15 +114,17 @@ theorem isIso_tensorHom_tensorπ_act (h : IsIso (x ▷ A ≫ M.act)) {Y : P} {N 
 
 section Stage
 
-attribute [local instance] underlyingMonObj isCommMonObj_underlying
+open scoped Obj
 
 /-- A free generator of a free generator is one over the underlying algebra. -/
-theorem isIso_stageObj_act {B : LocalMod A} [MonObj B] [IsCommMonObj B]
-    (h : IsIso (x ▷ A ≫ M.act)) {N : LocalMod B} {y : M ⟶ N.X} (h' : IsIso (y ▷ B ≫ N.act)) :
-    IsIso ((x ≫ y.1) ▷ B.X ≫ (stageObj N).act) := by
-  have h1 : (x ≫ y.1) ▷ B.X ≫ (stageObj N).act =
-      (x ▷ B.X ≫ tensorπ M B) ≫ (forget A).map (y ▷ B ≫ N.act) := by
-    change _ = _ ≫ (y ▷ B ≫ N.act).1
+theorem isIso_flattenLocal_act {B : LocalModules A} [MonObj B] [IsCommMonObj B]
+    (h : IsIso (x ▷ A ≫ M.obj.a)) {N : LocalModules B} {y : M ⟶ N.obj.A} (h' : IsIso (y ▷ B ≫ N.obj.a)) :
+    IsIso ((x ≫ y.hom.f) ▷ ((forget A).obj B) ≫ ((flattenLocal A (CommMon.mk B)).obj N).obj.a) := by
+  have h1 : (x ≫ y.hom.f) ▷ ((forget A).obj B) ≫ ((flattenLocal A (CommMon.mk B)).obj N).obj.a =
+      (x ▷ B.obj.A ≫ tensorπ M B) ≫ (forget A).map (y ▷ B ≫ N.obj.a) := by
+    change _ ▷ _ ≫ ((flatten A (CommMon.mk B)).obj N.obj).a = _ ≫ (y ▷ B ≫ N.obj.a).hom.f
+    rw [flatten_action]
+    change _ ▷ _ ≫ tensorπ N.obj.A B ≫ N.obj.a.hom.f = _
     rw [comp_val, Category.assoc, tensorπ_whiskerRight_assoc, comp_whiskerRight, Category.assoc]
   rw [h1]
   exact IsIso.comp_isIso' (isIso_whiskerRight_tensorπ h B)

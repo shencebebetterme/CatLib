@@ -120,6 +120,12 @@ variable [IsCommMonObj A] [HasCoequalizers C]
   [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorLeft X)]
   [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorRight X)]
 
+/-- The unit of the forgetful functor is the unit of the algebra. -/
+@[simp] theorem forget_ε :
+    Functor.LaxMonoidal.ε (forget A) = MonObj.one (X := A) := by
+  change (MonObj.one (X := A) ≫ (𝟙 _ ≫ 𝟙 _)) ≫ 𝟙 _ = _
+  simp
+
 @[simp] theorem forget_tensorator (M N : LocalModules A) :
     Functor.LaxMonoidal.μ (forget A) M N = tensorQuotient M.obj N.obj := by
   change Functor.LaxMonoidal.μ (rightModuleMonad A).forget M.obj N.obj ≫ 𝟙 _ = _

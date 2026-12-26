@@ -66,12 +66,12 @@ def IsDiagonalCondensation (ι : B ⥤ M) [ι.Monoidal] (ι' : (SVec ℂ) ⥤ K)
         Nonempty b.IsBilimit ∧ η[A] ≫ e.hom = b.inl ∧
         ∃ φ : T.obj (ι.obj ψ, ι'.obj (SVec.oddLine ℂ)) ⊗ T.obj (ι.obj ψ, ι'.obj (SVec.oddLine ℂ)) ≅ 𝟙_ P,
           ((b.inr ≫ e.inv) ⊗ₘ (b.inr ≫ e.inv)) ≫ μ[A] = φ.hom ≫ η[A]) ∧
-      ∃ (H : Z ⥤ LocalMod A) (_ : H.Braided),
+      ∃ (H : Z ⥤ LocalModules A) (_ : H.Braided),
         H.IsEquivalence ∧ H.Additive ∧ H.Linear ℂ ∧
         letI := Functor.constUnitMonoidalB B (D := K)
         ∃ u : Functor.prod' ι ((Functor.const B).obj (𝟙_ K)) ⋙ T ⟶
-            j ⋙ H ⋙ LocalMod.forget A,
-          NatTrans.IsMonoidal u ∧ ∀ c : B, IsIso (u.app c ▷ A ≫ ((j ⋙ H).obj c).act)
+            j ⋙ H ⋙ LocalModules.forget A,
+          NatTrans.IsMonoidal u ∧ ∀ c : B, IsIso (u.app c ▷ A ≫ ((j ⋙ H).obj c).obj.a)
 
 end Unbundled
 

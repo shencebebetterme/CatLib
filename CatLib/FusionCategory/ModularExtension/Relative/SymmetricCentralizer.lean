@@ -3,6 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.LocalModule.FreeTrace
+public import CatLib.TensorCategory.LocalModule.FreeMonodromy
 public import CatLib.TwoCategory.EmergentFermions.Deligne.TransparentAlgebra
 public import CatLib.TensorCategory.CentralizeSum
 public import CatLib.TensorCategory.LocalModule.BosonFusion
@@ -54,29 +56,13 @@ theorem FPdimCat_eq_mul_FPdim_of_retract (k : Type w) [Field k] [IsAlgClosed k] 
     have h1 : r.r = 0 := congrArg InducedCategory.Hom.hom h
     exact r.retract.symm.trans (h1 ▸ comp_zero)
 
-namespace LocalMod
+end CatLib.TensorCategory
+
+namespace CatLib.LocalModules
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C] [HasCoequalizers C]
   [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
   [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
-
-/-- An object that centralizes the algebra centralizes the local modules that are centralized by the
-free module on it. -/
-theorem centralize_of_centralize_free {A : C} [MonObj A] [IsCommMonObj A] {V : C}
-    (hV : Centralizes V A) (N : LocalMod A) (h : Centralizes (free A V hV) N) :
-    Centralizes V N.X := by
-  rw [centralize_iff]
-  have hi := isIso_freeGen_whiskerRight_tensorπ V hV N
-  refine (cancel_mono (freeGen V hV ▷ N.X ≫ tensorπ (free A V hV) N)).1 ?_
-  have h1 : tensorπ (free A V hV) N ≫ (β_ (free A V hV) N).hom.1 =
-      (β_ (free A V hV).X N.X).hom ≫ tensorπ N (free A V hV) := tensorπ_braiding _ _
-  have h2 : tensorπ N (free A V hV) ≫ (β_ N (free A V hV)).hom.1 =
-      (β_ N.X (free A V hV).X).hom ≫ tensorπ (free A V hV) N := tensorπ_braiding _ _
-  have h3 : (β_ (free A V hV) N).hom.1 ≫ (β_ N (free A V hV)).hom.1 = 𝟙 _ :=
-    congrArg Subtype.val h
-  rw [Category.id_comp, Category.assoc, ← reassoc_of% braiding_comp_naturality_left, ← h2,
-    ← reassoc_of% h1, h3]
-  exact congrArg (_ ≫ ·) (Category.comp_id _)
 
 variable (k : Type w) [Field k] [Preadditive C] [Linear k C] [MonoidalPreadditive C]
   [MonoidalLinear k C] {D : Type u₁} [Category.{v₁} D] [Preadditive D] [Linear k D] (G : D ⥤ C)
@@ -84,22 +70,20 @@ variable (k : Type w) [Field k] [Preadditive C] [Linear k C] [MonoidalPreadditiv
 
 /-- The maps from a free module to the unit object, if the algebra is a value of a full
 embedding. -/
-theorem finrank_hom_freeFunctor {A : C} [MonObj A] [IsCommMonObj A]
+theorem finrank_hom_freeOn {A : C} [MonObj A] [IsCommMonObj A]
     (h : ∀ d, Centralizes (G.obj d) A) {B : D} (i : G.obj B ≅ A) (X : D) :
     Module.finrank k (X ⟶ B) =
-      Module.finrank k ((freeFunctor G h).obj X ⟶ 𝟙_ (LocalMod A)) := by
-  let l : ((freeFunctor G h).obj X ⟶ 𝟙_ (LocalMod A)) ≃ₗ[k] (G.obj X ⟶ A) :=
-    { toFun := fun g => freeFunctorGen G h X ≫ g.1
-      invFun := fun g => freeFunctorDesc G h (𝟙_ (LocalMod A)) g
-      map_add' := fun g g' => Preadditive.comp_add ..
-      map_smul' := fun r g => Linear.comp_smul ..
-      left_inv := fun g => freeFunctor_hom_ext _ _ (freeFunctorGen_desc _ _ _ _)
-      right_inv := fun g => freeFunctorGen_desc G h (𝟙_ (LocalMod A)) g }
+      Module.finrank k ((freeOn G _ h).obj X ⟶ 𝟙_ (LocalModules A)) := by
+  let l : ((freeOn G A h).obj X ⟶ 𝟙_ (LocalModules A)) ≃ₗ[k] (G.obj X ⟶ A) :=
+    genLinearEquiv (free A (G.obj X) (h X)) (freeGen _ (h X))
+      (isIso_freeGen_whiskerRight_act _ (h X)) (𝟙_ _)
   let m : (X ⟶ B) →ₗ[k] (G.obj X ⟶ G.obj B) := G.mapLinearMap k
   exact ((LinearEquiv.ofBijective m ⟨fun _ _ h => G.map_injective h, G.map_surjective⟩).trans
     ((Linear.homCongr k (Iso.refl _) i).trans l.symm)).finrank_eq
 
-end LocalMod
+end CatLib.LocalModules
+
+namespace CatLib.TensorCategory
 
 /-- An object centralizes a fusion subcategory if it centralizes its simple objects. -/
 theorem centralizer_of_forall_simple (k : Type w) [Field k] {N : Type u} [Category.{v} N]
@@ -134,14 +118,14 @@ theorem nonempty_iso_unit_of_transparent {E : Type u₁} [Category.{v₁} E] [Pr
   have : ∀ X : S, PreservesColimitsOfSize.{0, 0} (tensorRight X) :=
     AdmitsMultitensor.preservesColimits_tensorRight k
   have : IsCommMonObj B := hB.1
-  have : AdmitsFusion k (LocalMod B) := LocalMod.isFusion_of_isCondensable k B hB fun N => h N.X
-  let L : S ⥤ LocalMod B := LocalMod.freeFunctor (𝟭 S) h
+  have : AdmitsFusion k (LocalModules B) := LocalModules.isFusion_of_isCondensable k B hB fun N => h N.obj.A
+  let L : S ⥤ LocalModules B := LocalModules.freeOn (𝟭 S) _ h
   have h1 := FPdimCat_eq_mul_FPdim_of_surjective k L B
-    (LocalMod.finrank_hom_freeFunctor k (𝟭 S) h (Iso.refl B)) fun N _ => by
-      obtain ⟨i, r, hir⟩ := LocalMod.exists_retract_free hB.2.1 N (h N.X)
-      exact ⟨N.X, r, fun h0 => id_nonzero N (hir.symm.trans (h0 ▸ comp_zero))⟩
+    (LocalModules.finrank_hom_freeOn k (𝟭 S) h (Iso.refl B)) fun N _ => by
+      obtain ⟨i, r, hir⟩ := LocalModules.exists_retract_free hB.2.1 N (h N.obj.A)
+      exact ⟨N.obj.A, r, fun h0 => id_nonzero N (hir.symm.trans (h0 ▸ comp_zero))⟩
   have h2 := CatLib.HigherCategory.EmergentFermions.le_FPdimCat_of_transparent k hA hd (F ⋙ L)
-  have h3 := zero_lt_one.trans_le (one_le_FPdimCat_of_isFusion k (LocalMod B))
+  have h3 := zero_lt_one.trans_le (one_le_FPdimCat_of_isFusion k (LocalModules B))
   rw [h1] at h2
   exact ⟨(exists_isMonHom_iso_unit_of_FPdim_lt_two k hB.2.2 (by nlinarith)).choose⟩
 
@@ -224,13 +208,13 @@ theorem FPdimCat_mul_FPdimCat_centralizer {M : Type u} [Category.{v} M] [Preaddi
   let A : M := P.ι.obj T
   have hA : IsCondensable k A := isCondensable_map T k P.ι hT
   have : IsCommMonObj A := hA.1
-  have : AdmitsFusion k (LocalMod A) := LocalMod.isFusion_of_isNondegenerate k hM hA
+  have : AdmitsFusion k (LocalModules A) := LocalModules.isFusion_of_isNondegenerate k hM hA
   have h (X : P.FullSubcategory) : Centralizes (P.ι.obj X) A := hP _ X.property _ T.property
   have h' (X : (braidedCentralizer P).FullSubcategory) : Centralizes ((braidedCentralizer P).ι.obj X) A :=
     X.property _ T.property
-  let F := LocalMod.freeFunctor P.ι h
-  let F' := LocalMod.freeFunctor (braidedCentralizer P).ι h'
-  let K : ObjectProperty (LocalMod A) := fun Y => ∃ X, Nonempty (Retract Y (F.obj X))
+  let F := LocalModules.freeOn P.ι _ h
+  let F' := LocalModules.freeOn (braidedCentralizer P).ι _ h'
+  let K : ObjectProperty (LocalModules A) := fun Y => ∃ X, Nonempty (Retract Y (F.obj X))
   have hK : IsThickMonoidal K := isThickMonoidal_retract_obj F
   have := IsThickMonoidal.isFusion_fullSubcategory k K
   have := IsThickMonoidal.isFusion_fullSubcategory k (braidedCentralizer K)
@@ -240,36 +224,36 @@ theorem FPdimCat_mul_FPdimCat_centralizer {M : Type u} [Category.{v} M] [Preaddi
     have hG (Z : G.FullSubcategory) : Centralizes (G.ι.obj Z) A := Z.property A rfl
     let X' : G.FullSubcategory := ⟨X.obj, fun _ e => e ▸ h X⟩
     let Y' : G.FullSubcategory := ⟨Y.obj, fun _ e => e ▸ h' Y⟩
-    exact Centralizes.map (X := Y') (Y := X') (LocalMod.freeFunctor G.ι hG)
+    exact Centralizes.map (X := Y') (Y := X') (LocalModules.freeOn G.ι _ hG)
       (Centralizes.of_map G.ι (Y.property _ X.property))
   have hKK : K ≤ braidedCentralizer K := fun Y ⟨X, ⟨r⟩⟩ Y' ⟨X', ⟨r'⟩⟩ =>
     .of_retract r (Centralizes.of_retract r' (Centralizes.map F
       (Centralizes.of_map P.ι (hP _ X'.property _ X.property)))).symm
   have h1 : fusionGlobalFPDim (C := P.FullSubcategory) k = fusionGlobalFPDim (C := K.FullSubcategory) k * FPdim T :=
-    FPdimCat_eq_mul_FPdim_of_retract k F T (LocalMod.finrank_hom_freeFunctor k P.ι h (Iso.refl A)) K
+    FPdimCat_eq_mul_FPdim_of_retract k F T (LocalModules.finrank_hom_freeOn k P.ι h (Iso.refl A)) K
       (fun X => ⟨X, ⟨.refl _⟩⟩) fun _ hY => hY
   let T' : (braidedCentralizer P).FullSubcategory := ⟨A, hP A T.property⟩
   have h2 : fusionGlobalFPDim (C := (braidedCentralizer P).FullSubcategory) k =
       fusionGlobalFPDim (C := (braidedCentralizer K).FullSubcategory) k * FPdim T' := by
     refine FPdimCat_eq_mul_FPdim_of_retract k F' T'
-      (LocalMod.finrank_hom_freeFunctor k (braidedCentralizer P).ι h' (Iso.refl A)) (braidedCentralizer K)
+      (LocalModules.finrank_hom_freeOn k (braidedCentralizer P).ι h' (Iso.refl A)) (braidedCentralizer K)
       (fun Y Z ⟨X, ⟨r⟩⟩ => (Centralizes.of_retract r (hFF' X Y).symm).symm) fun N hN => ?_
-    have hN' : braidedCentralizer P N.X := fun Z hZ =>
-      (LocalMod.centralize_of_centralize_free (h ⟨Z, hZ⟩) N
+    have hN' : braidedCentralizer P N.obj.A := fun Z hZ =>
+      ((LocalModules.centralizes_free_iff (h ⟨Z, hZ⟩) N).mp
         (hN _ ⟨⟨Z, hZ⟩, ⟨.refl _⟩⟩).symm).symm
-    obtain ⟨i, r, hir⟩ := LocalMod.exists_retract_free hA.2.1 N (h' ⟨N.X, hN'⟩)
-    exact ⟨⟨N.X, hN'⟩, ⟨i, r, hir⟩⟩
+    obtain ⟨i, r, hir⟩ := LocalModules.exists_retract_free hA.2.1 N (h' ⟨N.obj.A, hN'⟩)
+    exact ⟨⟨N.obj.A, hN'⟩, ⟨i, r, hir⟩⟩
   let _ : (K.lift F fun X => ⟨X, ⟨.refl _⟩⟩).Monoidal := SubcategoryLift.monoidal K F _
   let _ : (K.lift F fun X => ⟨X, ⟨.refl _⟩⟩).Braided :=
     ⟨fun X Y => ObjectProperty.hom_ext K (Functor.Braided.braided (F := F) X Y)⟩
   have : (K.lift F fun X => ⟨X, ⟨.refl _⟩⟩).Additive := SubcategoryLift.additive K F _
   have : (K.lift F fun X => ⟨X, ⟨.refl _⟩⟩).Linear k := SubcategoryLift.linear K F _
   have h3 := FPdimCat_mul_FPdimCat_centralizer_of_anisotropic k
-    (LocalMod.hasTrivialMugerCenter k hM hA) K hKK fun B _ hB =>
+    (LocalModules.hasTrivialMugerCenter k hM hA) K hKK fun B _ hB =>
       nonempty_iso_unit_of_transparent k (K.lift F fun X => ⟨X, ⟨.refl _⟩⟩) hmax h1 B hB
         fun Y => Centralizes.of_map K.ι (hKK _ Y.property _ B.property)
   rw [h1, h2, FPdim_fullSubcategory k P, FPdim_fullSubcategory k (braidedCentralizer P),
-    ← LocalMod.FPdimCat_mul_FPdim_sq k hM hA, ← h3]
+    ← LocalModules.FPdimCat_mul_FPdim_sq k hM hA, ← h3]
   change _ * FPdim A * (_ * FPdim A) = _
   ring
 

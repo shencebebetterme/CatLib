@@ -27,6 +27,7 @@ open CategoryTheory MonoidalCategory Limits CatLib.TensorCategory CatLib.TensorC
 open CategoryTheory.Functor.LaxMonoidal
 
 namespace CatLib.FusionCategory.RelativeProduct
+set_option backward.isDefEq.respectTransparency false
 
 section Map
 
@@ -102,21 +103,21 @@ theorem isIso_of_inj {Q : Type u} [Category.{v} Q] [Preadditive Q] (H : P ⥤ Q)
   · rw [reassoc_of% (hg i), hf, IsIso.inv_hom_id_assoc, Category.comp_id]
 
 variable [MonoidalCategory P] [MonoidalPreadditive P] [BraidedCategory P] {A : P} [MonObj A]
-  {E' : B × B ⥤ LocalMod A} [HasBiproduct (summand E' X X')]
+  {E' : B × B ⥤ LocalModules A} [HasBiproduct (summand E' X X')]
 
 /-- A morphism from a canonical algebra to a sum of free modules that takes every summand to a free
 generator is a free generator. -/
-theorem isIso_coendObj_act (x : ∀ i, E.obj (X' i, X i) ⟶ (E'.obj (X' i, X i)).X)
-    (hx : ∀ i, IsIso (x i ▷ A ≫ (E'.obj (X' i, X i)).act))
-    (f : coendObj E X X' ⟶ (coendObj E' X X').X)
-    (hf : ∀ i, inj E X X' i ≫ f = x i ≫ (inj E' X X' i).1) :
-    IsIso (f ▷ A ≫ (coendObj E' X X').act) := by
-  refine isIso_of_inj X' (tensorRight A) (LocalMod.forget A)
-    (fun i => x i ▷ A ≫ (E'.obj (X' i, X i)).act) hx _ fun i => ?_
-  change inj E X X' i ▷ A ≫ f ▷ A ≫ (coendObj E' X X').act =
-    (x i ▷ A ≫ (E'.obj (X' i, X i)).act) ≫ (inj E' X X' i).1
+theorem isIso_coendObj_act (x : ∀ i, E.obj (X' i, X i) ⟶ (E'.obj (X' i, X i)).obj.A)
+    (hx : ∀ i, IsIso (x i ▷ A ≫ (E'.obj (X' i, X i)).obj.a))
+    (f : coendObj E X X' ⟶ (coendObj E' X X').obj.A)
+    (hf : ∀ i, inj E X X' i ≫ f = x i ≫ (inj E' X X' i).hom.f) :
+    IsIso (f ▷ A ≫ (coendObj E' X X').obj.a) := by
+  refine isIso_of_inj X' (tensorRight A) (LocalModules.forget A)
+    (fun i => x i ▷ A ≫ (E'.obj (X' i, X i)).obj.a) hx _ fun i => ?_
+  change inj E X X' i ▷ A ≫ f ▷ A ≫ (coendObj E' X X').obj.a =
+    (x i ▷ A ≫ (E'.obj (X' i, X i)).obj.a) ≫ (inj E' X X' i).hom.f
   rw [← comp_whiskerRight_assoc, hf, comp_whiskerRight, Category.assoc, Category.assoc,
-    (inj E' X X' i).2]
+    LocalModules.hom_comm (inj E' X X' i)]
 
 end Generator
 
@@ -197,19 +198,19 @@ variable [BraidedCategory P] [HasCoequalizers P]
   [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
   [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorRight X)] [MonoidalLinear ℂ P]
 
-attribute [local instance] underlyingMonObj
+open scoped Obj
 
 /-- A gluing algebra of free modules is generated freely by the gluing algebra of the generators. -/
 theorem exists_generator {A₁ : P} [MonObj A₁] [IsCommMonObj A₁] (h : IsGlue F A)
-    {F' : E × E ⥤ LocalMod A₁} [F'.Monoidal] [HasFiniteBiproducts (LocalMod A₁)] {B : LocalMod A₁}
+    {F' : E × E ⥤ LocalModules A₁} [F'.Monoidal] [HasFiniteBiproducts (LocalModules A₁)] {B : LocalModules A₁}
     [MonObj B] (h' : IsGlue F' B) (hF : IsBilinear F ℂ) (hF' : IsBilinear F' ℂ)
     (hFF' : IsFreeOn F A₁ F') :
-    ∃ f : A ⟶ B.X, IsMonHom f ∧ IsIso (f ▷ A₁ ≫ B.act) := by
+    ∃ f : A ⟶ (LocalModules.forget A₁).obj B, IsMonHom f ∧ IsIso (f ▷ A₁ ≫ B.obj.a) := by
   obtain ⟨u, _, hu⟩ := hFF'
-  obtain ⟨i, i', q, f, _, _, hf, h1, h2⟩ := h.exists_isMonHom h' (LocalMod.forget A₁) u hF hF'
+  obtain ⟨i, i', q, f, _, _, hf, h1, h2⟩ := h.exists_isMonHom h' (LocalModules.forget A₁) u hF hF'
   have hq := isIso_coendObj_act (fun c : SimpleClass E => (c.rep)ᘁ) (fun i => u.app _)
     (fun i => hu _) q h2
-  have h3 : f = inv i ≫ q ≫ i'.1 := ((IsIso.eq_inv_comp i).2 h1)
+  have h3 : f = inv i ≫ q ≫ i'.hom.f := ((IsIso.eq_inv_comp i).2 h1)
   exact ⟨f, hf, h3 ▸ isIso_comp_act (inv i) (isIso_comp_hom_act hq i')⟩
 
 end Generator

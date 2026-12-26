@@ -56,7 +56,7 @@ def condenseRight : Product X (Y.condense A h) (Z.condense (p.G.obj A) (h.map p.
   let ff := freeOnFullyFaithful k p.F (p.G.obj A) central p.ff X.nd ha.2
   let gg := mapAlongFullyFaithful p.G A p.gg
   letI : F.Braided := freeOnBraided p.F (p.G.obj A) central
-  letI : F.Additive := freeOnAdditive k p.F (p.G.obj A) central
+  letI : F.Additive := freeOnAdditive p.F (p.G.obj A) central
   letI : F.Linear k := freeOnLinear k p.F (p.G.obj A) central
   letI : G.Braided := mapAlongBraided p.G A
   letI : G.Additive := mapAlongAdditive p.G A

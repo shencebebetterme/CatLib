@@ -125,7 +125,9 @@ extension `A → B`. Multiplication by its image recovers the original action. -
 The underlying functor precomposes the second module action with the first quotient. -/
 
 #check LocalModules.sequentialEquivalence
+#check LocalModules.isIso_flattenTensorator
 #check LocalModules.sequentialEquivalenceBraided
+#check LocalModules.sequentialLinearEquivalence
 
 /-! A normalized Q-system has `Δ = μ†` and `μ ∘ Δ = id_A`.
 Its compatible modules form a dagger category containing all free modules. -/

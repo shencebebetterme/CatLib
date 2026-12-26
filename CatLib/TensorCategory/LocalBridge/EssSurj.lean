@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.SplitMonadAlgebra
 /-
 Objects of the centralizer of the central functor of a separable commutative algebra are
 local modules.
@@ -25,11 +26,11 @@ cut down by the idempotent `p` of the underlying retract `(X, p)` of `Z`; its na
 the multiplication `A ⊗ A ⟶ A`, a morphism of free modules that does not come from `C`, says
 that the idempotent `X ⊗ A ⟶ X ⊗ A` of `C` given by `p` absorbs the double braiding of `X`
 with `A` (`CatLib.TensorCategory.ProjMod.doubleBraiding_comp_undMap_of_centralizer`).  Hence the image of
-that idempotent, when it exists, is a local module (`CatLib.TensorCategory.LocalMod.ofFreeSplit`), and for
+that idempotent, when it exists, is a local module (`CatLib.LocalModules.ofFreeSplit`), and for
 a separable algebra the retract of a free module that it gives is `(X, p)`
-(`CatLib.TensorCategory.LocalMod.toProjModIsoOfSplit`).  So, in an idempotent complete
+(`CatLib.LocalModules.toProjModIsoOfSplit`).  So, in an idempotent complete
 category, the underlying object of every object of `K'` comes from a local module:
-`CatLib.TensorCategory.LocalMod.exists_toProjMod_iso_of_centralizer`.
+`CatLib.LocalModules.exists_toProjMod_iso_of_centralizer`.
 -/
 
 universe v u
@@ -240,7 +241,13 @@ theorem doubleBraiding_comp_undMap_of_centralizer {Z : Center (ProjMod A)}
 
 end ProjMod
 
-namespace LocalMod
+end CatLib.TensorCategory
+
+namespace CatLib.LocalModules
+open CatLib.TensorCategory CategoryTheory MonoidalCategory MonObj CategoryTheory.Idempotents
+variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
+  {A : C} [MonObj A]
+set_option backward.isDefEq.respectTransparency false
 
 variable [IsCommMonObj A]
 
@@ -272,35 +279,27 @@ absorbs the double braiding of `X` with `A`.  Then `M₀` is a local module, wit
 `M₀ ⊗ A ⟶ (X ⊗ A) ⊗ A ⟶ X ⊗ A ⟶ M₀`. -/
 def ofFreeSplit (hιπ : ι ≫ π = 𝟙 M₀)
     (hmod : FreeMod.act A X ≫ π ≫ ι = (π ≫ ι) ▷ A ≫ FreeMod.act A X)
-    (hloc : (β_ X A).hom ≫ (β_ A X).hom ≫ π ≫ ι = π ≫ ι) : LocalMod A where
-  X := M₀
-  act := ι ▷ A ≫ FreeMod.act A X ≫ π
-  act_one := by
-    rw [whisker_exchange_assoc, ← Category.assoc ((X ⊗ A) ◁ η[A]), FreeMod.whiskerLeft_one_act,
-      rightUnitor_naturality_assoc, hιπ, Category.comp_id]
-  act_mul := by
-    have h1 : (ι ▷ A ≫ FreeMod.act A X ≫ π) ▷ A ≫ ι ▷ A ≫ FreeMod.act A X ≫ π =
-        (ι ▷ A) ▷ A ≫ FreeMod.act A X ▷ A ≫ FreeMod.act A X ≫ π := by
-      rw [← comp_whiskerRight_assoc, split_whiskerRight_act X ι π hιπ hmod, comp_whiskerRight,
-        Category.assoc]
-    rw [h1, whisker_exchange_assoc, ← Category.assoc ((X ⊗ A) ◁ μ[A]),
-      FreeMod.whiskerLeft_mul_act, Category.assoc, Category.assoc,
-      associator_inv_naturality_left_assoc]
-  act_local := by
-    have h1 : (β_ M₀ A).hom ≫ (β_ A M₀).hom ≫ ι ▷ A ≫ FreeMod.act A X ≫ π =
+    (hloc : (β_ X A).hom ≫ (β_ A X).hom ≫ π ≫ ι = π ≫ ι) : LocalModules A := by
+  let T := rightModuleMonad A
+  let e : T.free.obj X ⟶ T.free.obj X := ⟨π ≫ ι, hmod.symm⟩
+  refine ⟨MonadAlgebras.splitAlgebra e ι π hιπ rfl, ?_⟩
+  change ((β_ M₀ A).hom ≫ (β_ A M₀).hom) ≫ ι ▷ A ≫ FreeMod.act A X ≫ π =
+    ι ▷ A ≫ FreeMod.act A X ≫ π
+  rw [Category.assoc]
+  have h1 : (β_ M₀ A).hom ≫ (β_ A M₀).hom ≫ ι ▷ A ≫ FreeMod.act A X ≫ π =
         ι ▷ A ≫ ((β_ (X ⊗ A) A).hom ≫ (β_ A (X ⊗ A)).hom ≫ FreeMod.act A X ≫ π ≫ ι) ≫ π := by
       rw [← BraidedCategory.braiding_naturality_right_assoc,
         ← BraidedCategory.braiding_naturality_left_assoc]
       simp only [Category.assoc, hιπ, Category.comp_id]
-    rw [h1, FreeMod.doubleBraiding_comp_act_comp hmod hloc, Category.assoc, Category.assoc, hιπ,
+  rw [h1, FreeMod.doubleBraiding_comp_act_comp hmod hloc, Category.assoc, Category.assoc, hιπ,
       Category.comp_id]
 
 end Split
 
 section Separable
 
-variable (hA : IsSeparableAlgebra A) (U : ProjMod A) (N : LocalMod A) (ι : N.X ⟶ U.X.obj ⊗ A)
-  (π : U.X.obj ⊗ A ⟶ N.X)
+variable (hA : IsSeparableAlgebra A) (U : ProjMod A) (N : LocalModules A) (ι : N.obj.A ⟶ U.X.obj ⊗ A)
+  (π : U.X.obj ⊗ A ⟶ N.obj.A)
 
 omit [IsCommMonObj A] in
 /-- **The retract of a free module given by a module that it cuts out.**  Let `(X, p)` be a
@@ -308,25 +307,25 @@ retract of a free module over a separable algebra `A`, and let `N` be a module w
 underlying object is the image of the idempotent `X ⊗ A ⟶ X ⊗ A` of `C` given by `p`, split
 by `ι` and `π`, with the action `N ⊗ A ⟶ (X ⊗ A) ⊗ A ⟶ X ⊗ A ⟶ N`.  Then `N`, as a retract
 of a free module, is isomorphic to `(X, p)`. -/
-noncomputable def toProjModIsoOfSplit (hιπ : ι ≫ π = 𝟙 N.X) (hπι : π ≫ ι = FreeMod.undMap U.p)
-    (hact : N.act = ι ▷ A ≫ FreeMod.act A U.X.obj ≫ π) : (toProjMod hA).obj N ≅ U :=
+noncomputable def toProjModIsoOfSplit (hιπ : ι ≫ π = 𝟙 N.obj.A) (hπι : π ≫ ι = FreeMod.undMap U.p)
+    (hact : N.obj.a = ι ▷ A ≫ FreeMod.act A U.X.obj ≫ π) : (toProjMod hA).obj N ≅ U :=
   have hmod : FreeMod.act A U.X.obj ≫ π ≫ ι = (π ≫ ι) ▷ A ≫ FreeMod.act A U.X.obj := by
     rw [hπι]
     exact FreeMod.act_comp_undMap U.p
-  have h1 : N.act ≫ sec hA N = sec hA N ▷ A ≫ FreeMod.act A N.X := act_sec hA N
-  have h2 : sec hA N ≫ N.act = 𝟙 N.X := sec_act hA N
-  have h3 : N.act ≫ ι = ι ▷ A ≫ FreeMod.act A U.X.obj := by
+  have h1 : N.obj.a ≫ sec hA N = sec hA N ▷ A ≫ FreeMod.act A N.obj.A := act_sec hA N
+  have h2 : sec hA N ≫ N.obj.a = 𝟙 N.obj.A := sec_act hA N
+  have h3 : N.obj.a ≫ ι = ι ▷ A ≫ FreeMod.act A U.X.obj := by
     rw [hact]
     exact split_whiskerRight_act U.X.obj ι π hιπ hmod
-  have h4 : (FreeMod.unit A U.X.obj ≫ π) ▷ A ≫ N.act = π := by
+  have h4 : (FreeMod.unit A U.X.obj ≫ π) ▷ A ≫ N.obj.a = π := by
     rw [hact, comp_whiskerRight, Category.assoc, split_act_comp U.X.obj ι π hιπ hmod,
       FreeMod.unit_whiskerRight_act_assoc]
-  { hom := ⟨(⟨ι⟩ : (FreeMod.of N.X : FreeMod A) ⟶ U.X), by
+  { hom := ⟨(⟨ι⟩ : (FreeMod.of N.obj.A : FreeMod A) ⟶ U.X), by
       apply FreeMod.undMap_injective
-      change FreeMod.undMap (idem hA N ≫ (⟨ι⟩ : (FreeMod.of N.X : FreeMod A) ⟶ U.X) ≫ U.p) =
+      change FreeMod.undMap (idem hA N ≫ (⟨ι⟩ : (FreeMod.of N.obj.A : FreeMod A) ⟶ U.X) ≫ U.p) =
         ι ▷ A ≫ FreeMod.act A U.X.obj
       rw [FreeMod.undMap_comp, FreeMod.undMap_comp, ← hπι]
-      change (sec hA N ▷ A ≫ FreeMod.act A N.X) ≫ (ι ▷ A ≫ FreeMod.act A U.X.obj) ≫ π ≫ ι =
+      change (sec hA N ▷ A ≫ FreeMod.act A N.obj.A) ≫ (ι ▷ A ≫ FreeMod.act A U.X.obj) ≫ π ≫ ι =
         ι ▷ A ≫ FreeMod.act A U.X.obj
       rw [← h1, ← h3]
       simp only [Category.assoc]
@@ -337,16 +336,16 @@ noncomputable def toProjModIsoOfSplit (hιπ : ι ≫ π = 𝟙 N.X) (hπι : π
     hom_inv_id := by
       apply toProjMod_hom_ext hA
       rw [ev_comp, ev_lift]
-      change ι ≫ (FreeMod.unit A U.X.obj ≫ π) ▷ A ≫ N.act = sec hA N ≫ N.act
+      change ι ≫ (FreeMod.unit A U.X.obj ≫ π) ▷ A ≫ N.obj.a = sec hA N ≫ N.obj.a
       rw [h4, hιπ, h2]
     inv_hom_id := by
       apply Karoubi.Hom.ext
       apply FreeMod.undMap_injective
       change FreeMod.undMap ((⟨(FreeMod.unit A U.X.obj ≫ π) ≫ sec hA N⟩ :
-          U.X ⟶ FreeMod.of N.X) ≫ (⟨ι⟩ : (FreeMod.of N.X : FreeMod A) ⟶ U.X)) =
+          U.X ⟶ FreeMod.of N.obj.A) ≫ (⟨ι⟩ : (FreeMod.of N.obj.A : FreeMod A) ⟶ U.X)) =
         FreeMod.undMap U.p
       rw [FreeMod.undMap_comp, ← hπι]
-      change (((FreeMod.unit A U.X.obj ≫ π) ≫ sec hA N) ▷ A ≫ FreeMod.act A N.X) ≫
+      change (((FreeMod.unit A U.X.obj ≫ π) ≫ sec hA N) ▷ A ≫ FreeMod.act A N.obj.A) ≫
         ι ▷ A ≫ FreeMod.act A U.X.obj = π ≫ ι
       rw [comp_whiskerRight, Category.assoc, Category.assoc, ← reassoc_of% h1, ← h3,
         reassoc_of% h2, reassoc_of% h4] }
@@ -360,7 +359,7 @@ underlying retract of a free module of every object of the Drinfeld centre of
 retract given by a local `A`-module. -/
 theorem exists_toProjMod_iso_of_centralizer [IsIdempotentComplete C] (hA : IsSeparableAlgebra A)
     {Z : Center (ProjMod A)} (hZ : braidedCentralizer (ProjMod.central A).essImage Z) :
-    ∃ N : LocalMod A,
+    ∃ N : LocalModules A,
       Nonempty ((toProjMod hA).obj N ≅ Z.1) := by
   have hloc := ProjMod.doubleBraiding_comp_undMap_of_centralizer hZ
   have hidem : FreeMod.undMap Z.1.p ≫
@@ -379,6 +378,4 @@ theorem exists_toProjMod_iso_of_centralizer [IsIdempotentComplete C] (hA : IsSep
   exact ⟨ofFreeSplit _ ι π hιπ hmod hloc',
     ⟨toProjModIsoOfSplit hA _ (ofFreeSplit _ ι π hιπ hmod hloc') ι π hιπ hπι rfl⟩⟩
 
-end LocalMod
-
-end CatLib.TensorCategory
+end CatLib.LocalModules

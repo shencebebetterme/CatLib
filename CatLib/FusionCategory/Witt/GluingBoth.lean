@@ -29,31 +29,6 @@ set_option synthInstance.maxSize 4096
 universe u
 variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] {X Y Z : Model k}
 
-section
-variable (T : Z.C) [MonObj T] (hT : IsConnectedEtaleAlgebraObject k T)
-
-/-- Flattening the two actions is linear as well as braided. -/
-def flattenLinear :
-    letI := hT.1.1
-    letI := braidedFusion k T hT
-    letI := (braidedFusion k T hT).rigid
-    ∀ (D : CommMon (LocalModules T)), connectedEtale k (LocalModules T) D →
-      letI := D.comm
-      letI := ((ambientAlgebra T).obj D).comm
-      LinearBraidedEquivalence k (LocalModules D.X) (LocalModules ((ambientAlgebra T).obj D).X) := by
-  letI := hT.1.1
-  letI := braidedFusion k T hT
-  letI := (braidedFusion k T hT).rigid
-  intro D hD
-  letI := D.comm
-  letI := ((ambientAlgebra T).obj D).comm
-  refine { equiv := sequentialEquivalence T D, braided := sequentialEquivalenceBraided k T hT D hD,
-           additive := ?_, linear := ?_ }
-  · exact ⟨by intro M N f g; apply ObjectProperty.hom_ext; apply Monad.Algebra.Hom.ext; rfl⟩
-  · exact ⟨by intro M N f a; apply ObjectProperty.hom_ext; apply Monad.Algebra.Hom.ext; rfl⟩
-
-end
-
 variable (p : Product X Y Z)
     (A : X.C) [MonObj A] (hA : IsConnectedEtaleAlgebraObject k A)
     (R : Y.C) [MonObj R] (hR : IsConnectedEtaleAlgebraObject k R)
@@ -91,7 +66,7 @@ def condenseBoth : JointCondensation p A hA R hR := by
   letI := U.comm
   letI := braidedFusion k U.X hU
   letI := braidedFusion k B.X hB
-  let E := flattenLinear (Z := Z) T hT B hB
+  let E := sequentialLinearEquivalence T B k
   let t : Product (X.condense A hA) (Y.condense R hR) (Z.condense U.X hU) :=
     s.postcompose E
   refine { L := U.toMon, hL := hU, q := t, carrier := ?_ }

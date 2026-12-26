@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-11 00:16:29 +08:00
 -/
 module
+public import CatLib.TensorCategory.LocalModule.FreeFunctor
 
 public import CatLib.FusionCategory.ImageDecomposition
 public import CatLib.FusionCategory.CondensationInduction
@@ -26,66 +27,12 @@ open CategoryTheory MonoidalCategory Limits
 set_option backward.isDefEq.respectTransparency false
 
 namespace LocalModules
-section
-variable {C D : Type*} [Category* C] [Category* D]
-  [MonoidalCategory D] [BraidedCategory D] (F : C ⥤ D) (A : D) [MonObj A] [IsCommMonObj A]
-  (central : ∀ X, Centralizes (F.obj X) A)
-
-/-- The functor `X ↦ F(X) ⊗ A` with its free action and the locality
-witness supplied by the centralization condition. -/
-def freeOn : C ⥤ LocalModules A :=
-  (IsLocalModule A).lift (F ⋙ (rightModuleMonad A).free)
-    (fun X => (isLocalModule_free_iff _ _).mpr (central X))
-
-@[simp] theorem freeOn_carrier (X : C) :
-    ((freeOn F A central).obj X).obj.A = F.obj X ⊗ A := rfl
-
-variable [MonoidalCategory C] [BraidedCategory C] [F.Braided]
-  [HasCoequalizers D] [∀ X : D, PreservesColimitsOfSize.{0,0} (tensorLeft X)]
-  [∀ X : D, PreservesColimitsOfSize.{0,0} (tensorRight X)]
-
-/-- On free local modules the braiding is the one on the generators, descended
-through the relative tensor quotient. -/
-instance freeOnBraided : (freeOn F A central).Braided := by
-  let T := rightModuleMonad A
-  let H := freeOn F A central
-  let m : H.Monoidal := monoidalLift (IsLocalModule A) (F ⋙ T.free)
-    (fun X => (isLocalModule_free_iff _ _).mpr (central X))
-  refine { toMonoidal := m, braided := ?_ }
-  intro X Y
-  have cross := RightModules.freeCotensorator_crossing A (F.obj X) (F.obj Y) (H.obj X).property
-  apply ObjectProperty.hom_ext
-  open Functor.LaxMonoidal in
-    change (μ T.free (F.obj X) (F.obj Y) ≫ T.free.map (μ F X Y)) ≫ T.free.map (F.map (β_ X Y).hom) =
-      RightModules.localCrossing _ _ (H.obj X).property ≫
-        μ T.free (F.obj Y) (F.obj X) ≫ T.free.map (μ F Y X)
-  rw [Category.assoc, ← Functor.map_comp, Functor.LaxBraided.braided, Functor.map_comp]
-  apply (cancel_epi (Functor.OplaxMonoidal.δ T.free (F.obj X) (F.obj Y))).mp
-  erw [Functor.Monoidal.δ_μ_assoc, reassoc_of% cross, Functor.Monoidal.δ_μ_assoc]
-end
-
 universe u
 attribute [local instance] Abelian.hasFiniteBiproducts
 variable (k : Type u) [Field k] [IsAlgClosed k] {C D : Type (u+1)}
   [Category.{u} C] [Category.{u} D] [BraidedFusionCategory k C] [BraidedFusionCategory k D]
   (F : C ⥤ D) [F.Additive] [F.Linear k] [F.Braided] (A : D) [MonObj A] [IsCommMonObj A]
   (central : ∀ X, Centralizes (F.obj X) A)
-
-instance freeOnAdditive : (freeOn F A central).Additive where
-  map_add := by
-    intro X Y f g
-    apply ObjectProperty.hom_ext
-    apply Monad.Algebra.Hom.ext
-    change F.map (f + g) ▷ A = F.map f ▷ A + F.map g ▷ A
-    simp
-
-instance freeOnLinear : (freeOn F A central).Linear k where
-  map_smul := by
-    intro X Y f a
-    apply ObjectProperty.hom_ext
-    apply Monad.Algebra.Hom.ext
-    change F.map (a • f) ▷ A = a • (F.map f ▷ A)
-    simp
 
 variable (ff : F.FullyFaithful) (nd : IsMugerNondegenerate C)
 
@@ -125,7 +72,7 @@ def freeOnGenerator (X Y : C) :
 
 variable (conn : Module.finrank k (𝟙_ D ⟶ A) = 1)
 
-omit [IsCommMonObj A] in
+omit [IsCommMonObj A] [IsAlgClosed k] [F.Braided] in
 include ff in
 theorem freeOnGenerator_bijective_of_finrank (X Y : C)
     (conn : Module.finrank k (𝟙_ D ⟶ A) = 1)

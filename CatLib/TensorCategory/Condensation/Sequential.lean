@@ -32,6 +32,14 @@ theorem isLocalModule_restrict {C : Type*} [Category* C] [MonoidalCategory C] [B
   rw [← Category.assoc, ← nat, Category.assoc, h]
 
 namespace LocalModules
+
+/-- Restrict an action along a morphism of algebras. Locality is inherited
+from the image of the underlying module under restriction of scalars. -/
+def restrictScalars {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
+    {A B : C} [MonObj A] [MonObj B] (u : A ⟶ B) [IsMonHom u] : LocalModules B ⥤ LocalModules A :=
+  (IsLocalModule A).lift ((IsLocalModule B).ι ⋙ RightModules.restrictScalars u)
+    (fun M => isLocalModule_restrict u M.obj M.property)
+
 open RightModules
 variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
   (A : C) [MonObj A] [IsCommMonObj A] [HasCoequalizers C]
@@ -107,7 +115,7 @@ def flattenFullyFaithful : (flatten A B).FullyFaithful where
 def restrictLocal (M : LocalModules ((D).obj B).X) : LocalModules A := by
   let u : A ⟶ ((D).obj B).X := (extensionMap A B).hom.hom
   let : IsMonHom u := (extensionMap A B).hom.isMonHom_hom
-  exact ⟨(restrictScalars u).obj M.obj, isLocalModule_restrict u M.obj M.property⟩
+  exact (restrictScalars u).obj M
 
 private theorem leftAction_extension :
     B.X.obj.action.braidedLeftAction = (extensionMap A B).hom.hom ▷ B.X.obj.A ≫ μ[((D).obj B).X] := by

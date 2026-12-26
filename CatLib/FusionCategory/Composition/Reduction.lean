@@ -73,7 +73,7 @@ def induce : LinearBraidedEmbedding k D (reduce j).C := by
     (image_mem j (functionAlgebra k G).X) (etale j).2
   exact { F := freeOn p.F A (central j p c)
           braided := freeOnBraided p.F A (central j p c)
-          additive := freeOnAdditive k p.F A (central j p c)
+          additive := freeOnAdditive p.F A (central j p c)
           linear := freeOnLinear k p.F A (central j p c)
           ff := { preimage := fun f => ff.preimage f.hom
                   map_preimage := fun f => ObjectProperty.hom_ext _ (ff.map_preimage f.hom)

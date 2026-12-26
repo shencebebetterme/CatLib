@@ -77,7 +77,7 @@ def PairData.flatten (B : Z.C) [MonObj B] (hB : IsConnectedEtaleAlgebraObject �
   letI := U.comm
   letI := braidedFusion ℂ U.X hU
   letI := braidedFusion ℂ T.X P.connected
-  let E := Witt.Product.flattenLinear (Z := Z) B hB T P.connected
+  let E := LocalModules.sequentialLinearEquivalence B T ℂ
   let e := P.labels.2.choose
   refine ⟨U.toMon, hU, e.trans (SimpleClass.equivOfEquivalence E.equiv), ?_, ?_,
     ReverseCyclic.transport (X := P.Q) (Y := Z.condense U.X hU) P.equivalent E⟩

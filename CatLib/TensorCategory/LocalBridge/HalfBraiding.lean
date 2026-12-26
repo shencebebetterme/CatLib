@@ -22,9 +22,9 @@ Let `A` be a commutative separable algebra of a braided monoidal category `C` an
 morphisms of free `A`-modules once they are followed by the idempotent `sec hA N` that cuts `N`
 out of the free module on `N`: this is the locality of `N`.  So the retract
 `(toProjMod hA).obj N` of the free module on `N` has a half-braiding,
-`CatLib.TensorCategory.LocalMod.halfBraiding hA N`, and with it `N` is an object of the Drinfeld centre of
+`CatLib.LocalModules.projectiveHalfBraiding hA N`, and with it `N` is an object of the Drinfeld centre of
 the category `CatLib.TensorCategory.ProjMod A` of retracts of free modules that centralizes the image of
-the central functor `CatLib.TensorCategory.ProjMod.central A` (`CatLib.TensorCategory.LocalMod.centralizer_mk`).
+the central functor `CatLib.TensorCategory.ProjMod.central A` (`CatLib.LocalModules.centralizer_mk`).
 -/
 
 universe v u
@@ -104,11 +104,17 @@ theorem inc_braiding_inv_tensor (X : C) (W W' : FreeMod A) :
 
 end FreeMod
 
-namespace LocalMod
+end CatLib.TensorCategory
+
+namespace CatLib.LocalModules
+open CatLib.TensorCategory
+set_option backward.isDefEq.respectTransparency false
+variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
+  {A : C} [MonObj A]
 
 /-- The action of `A` on a local module is not changed by the inverse double braiding. -/
-theorem braiding_inv_braiding_inv_act (N : LocalMod A) :
-    (β_ A N.X).inv ≫ (β_ N.X A).inv ≫ N.act = N.act := by
+theorem braiding_inv_braiding_inv_act (N : LocalModules A) :
+    (β_ A N.obj.A).inv ≫ (β_ N.obj.A A).inv ≫ N.obj.a = N.obj.a := by
   rw [← lact_eq_inv, Iso.inv_hom_id_assoc]
 
 variable [IsCommMonObj A]
@@ -117,39 +123,37 @@ variable [IsCommMonObj A]
 separable algebra `A`, the retract `(toProjMod hA).obj N` of the free module on `N` has the
 half-braiding given by the inverse braidings `(β_ W N)⁻¹` of `C`, cut down by the
 idempotents. -/
-noncomputable def halfBraiding (hA : IsSeparableAlgebra A) (N : LocalMod A) :
+noncomputable def projectiveHalfBraiding (hA : IsSeparableAlgebra A) (N : LocalModules A) :
     HalfBraiding ((toProjMod hA).obj N) :=
   Karoubi.halfBraidingOfIdem (toProjModObj hA N)
-    (fun W => (FreeMod.incIso (β_ W.obj N.X)).symm)
+    (fun W => (FreeMod.incIso (β_ W.obj N.obj.A)).symm)
     (fun W => FreeMod.whiskerRight_comp_inc_braiding_inv W.obj (idem hA N))
     (fun f => FreeMod.whiskerLeft_comp_inc_braiding_inv_comp_of_local
       (braiding_inv_braiding_inv_act N) (idem hA N) (act_sec hA N) f)
-    (fun W W' => FreeMod.inc_braiding_inv_tensor N.X W W')
+    (fun W W' => FreeMod.inc_braiding_inv_tensor N.obj.A W W')
 
 /-- The half-braiding of a local module `N` at a retract `(W, p)` of a free module: the inverse
 braiding `(β_ W N)⁻¹` of `C` cut down by the idempotents of `N` and of `(W, p)`. -/
-theorem halfBraiding_β_hom_f (hA : IsSeparableAlgebra A) (N : LocalMod A) (U : ProjMod A) :
-    ((halfBraiding hA N).β U).hom.f =
-      (idem hA N ⊗ₘ U.p) ≫ FreeMod.inc (β_ U.X.obj N.X).inv := by
+theorem projectiveHalfBraiding_β_hom_f (hA : IsSeparableAlgebra A) (N : LocalModules A) (U : ProjMod A) :
+    ((projectiveHalfBraiding hA N).β U).hom.f =
+      (idem hA N ⊗ₘ U.p) ≫ FreeMod.inc (β_ U.X.obj N.obj.A).inv := by
   rw [tensorHom_def', Category.assoc]
   rfl
 
 /-- **A local module centralizes the free modules.**  The retract of the free module on a
 local module `N`, with the half-braiding of `N`, is an object of the Drinfeld centre of the
 retracts of free modules that centralizes the image of the central functor. -/
-theorem centralizer_mk (hA : IsSeparableAlgebra A) (N : LocalMod A) :
+theorem centralizer_mk (hA : IsSeparableAlgebra A) (N : LocalModules A) :
     braidedCentralizer (ProjMod.central A).essImage
-      (Sigma.mk ((toProjMod hA).obj N) (halfBraiding hA N)) := by
+      (Sigma.mk ((toProjMod hA).obj N) (projectiveHalfBraiding hA N)) := by
   apply (Center.centralizer_essImage_iff (ProjMod.central A)
-    (⟨_, halfBraiding hA N⟩ : Center (ProjMod A))).mpr
+    (⟨_, projectiveHalfBraiding hA N⟩ : Center (ProjMod A))).mpr
   intro X
   apply Karoubi.Hom.ext
   rw [ProjMod.halfBraiding_central_inv_f]
-  refine (halfBraiding_β_hom_f hA N _).trans ?_
-  change (idem hA N ⊗ₘ 𝟙 (FreeMod.of X : FreeMod A)) ≫ FreeMod.inc (β_ X N.X).inv =
-    idem hA N ▷ (FreeMod.of X : FreeMod A) ≫ FreeMod.inc (β_ X N.X).inv
+  refine (projectiveHalfBraiding_β_hom_f hA N _).trans ?_
+  change (idem hA N ⊗ₘ 𝟙 (FreeMod.of X : FreeMod A)) ≫ FreeMod.inc (β_ X N.obj.A).inv =
+    idem hA N ▷ (FreeMod.of X : FreeMod A) ≫ FreeMod.inc (β_ X N.obj.A).inv
   rw [tensorHom_id]
 
-end LocalMod
-
-end CatLib.TensorCategory
+end CatLib.LocalModules

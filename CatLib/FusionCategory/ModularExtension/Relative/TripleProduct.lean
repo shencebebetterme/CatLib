@@ -50,7 +50,7 @@ end RevBraided
 
 namespace IsCentralTriple
 
-open LocalMod CatLib.FusionCategory.RelativeProduct
+open LocalModules CatLib.FusionCategory.RelativeProduct
 
 variable {E : Type u₀} [Category.{v₀} E] [Preadditive E] [Linear ℂ E] [MonoidalCategory E]
   [SymmetricCategory E] [AdmitsFusion ℂ E]
@@ -84,7 +84,7 @@ theorem isEquivalentExtension_glue [MonoidalPreadditive E] [MonoidalLinear ℂ E
     (T : M × N ⥤ P) [T.Monoidal] [hT : Fact (IsDeligneProduct ℂ T)] [hb : Fact (IsProdBraided T)]
     {A : P} [MonObj A] [IsCommMonObj A] (hA : IsCondensable ℂ A) (i : glue (η ⋙ ι) κ T ≅ A)
     [IsMonHom i.hom] (hd : ∀ c, Centralizes ((ι ⋙ fstFunctor T).obj c) A) :
-    LinearBraidedEquivalence.Over ℂ (freeFunctor (ι ⋙ fstFunctor T) hd) j := by
+    LinearBraidedEquivalence.Over ℂ (freeOn (ι ⋙ fstFunctor T) A hd) j := by
   have : Fact (IsProdBraided (revRev T)) := hb
   let _ : (RevBraided.toRev (RevBraided.toRev ι)).Braided := inferInstanceAs ι.Braided
   have hσ := (MonoidallyIso.assoc η ι (a ⋙ Center.forget F)).trans h.monoidallyIso_right
@@ -114,7 +114,7 @@ theorem isEquivalentExtension_canonicalAlgebra [MonoidalPreadditive C] [Monoidal
     [hb : Fact (IsProdBraided T)] {A : P} [MonObj A] [IsCommMonObj A] (hA : IsCondensable ℂ A)
     (i : canonicalAlgebra j ι T ≅ A) [IsMonHom i.hom]
     (hd : ∀ c, Centralizes (((η ⋙ ι) ⋙ sndFunctor T).obj c) A) :
-    LinearBraidedEquivalence.Over ℂ (freeFunctor ((η ⋙ ι) ⋙ sndFunctor T) hd) (RevBraided.toRev κ) := by
+    LinearBraidedEquivalence.Over ℂ (freeOn ((η ⋙ ι) ⋙ sndFunctor T) A hd) (RevBraided.toRev κ) := by
   refine canonicalAlgebra.isEquivalentExtension_snd j ι T hZ hM hA i z h.isCentralEmbedding_rev a
     h.isCentralEmbedding_left (RevBraided.ofRevRev b)
     (RevBraided.isCentralEmbedding_ofRevRev h.isCentralEmbedding_right)

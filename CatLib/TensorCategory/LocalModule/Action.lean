@@ -21,68 +21,51 @@ universe v u
 
 open CategoryTheory MonoidalCategory MonObj BraidedCategory Limits
 
-namespace CatLib.TensorCategory
-
-namespace LocalMod
+namespace CatLib.LocalModules
+set_option backward.isDefEq.respectTransparency false
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 variable {A : C} [MonObj A]
 
-/-- The underlying morphism of a composite of morphisms of local modules. -/
-theorem comp_val {M N K : LocalMod A} (f : M ⟶ N) (g : N ⟶ K) : (f ≫ g).1 = f.1 ≫ g.1 :=
-  rfl
-
-/-- The underlying morphism of an identity of local modules. -/
-theorem id_val (M : LocalMod A) : (𝟙 M : M ⟶ M).1 = 𝟙 M.X :=
-  rfl
-
-/-- Morphisms of local modules with the same underlying morphism are equal. -/
-theorem hom_ext {M N : LocalMod A} {f g : M ⟶ N} (h : f.1 = g.1) : f = g :=
-  Subtype.ext h
-
 /-- The unit of `A` acts trivially from the left. -/
-theorem lact_one (M : LocalMod A) :
-    η[A] ▷ M.X ≫ (β_ A M.X).hom ≫ M.act = (λ_ M.X).hom := by
-  rw [← Category.assoc, braiding_naturality_left, Category.assoc, M.act_one, braiding_rightUnitor]
+theorem lact_one (M : LocalModules A) :
+    η[A] ▷ M.obj.A ≫ (β_ A M.obj.A).hom ≫ M.obj.a = (λ_ M.obj.A).hom :=
+  M.obj.action.braidedLeftAction_unit
 
 /-- Morphisms of local modules commute with the left actions. -/
-theorem hom_lact {M N : LocalMod A} (f : M ⟶ N) :
-    ((β_ A M.X).hom ≫ M.act) ≫ f.1 = A ◁ f.1 ≫ (β_ A N.X).hom ≫ N.act := by
-  rw [Category.assoc, f.2, braiding_naturality_right_assoc]
+theorem hom_lact {M N : LocalModules A} (f : M ⟶ N) :
+    ((β_ A M.obj.A).hom ≫ M.obj.a) ≫ f.hom.f = A ◁ f.hom.f ≫ (β_ A N.obj.A).hom ≫ N.obj.a := by
+  rw [Category.assoc, hom_comm f, braiding_naturality_right_assoc]
 
 /-- On a local module the left action through the braiding `c_{A,M}` is also the left action
 through the inverse braiding `c_{M,A}⁻¹`. -/
-theorem lact_eq_inv (M : LocalMod A) :
-    (β_ A M.X).hom ≫ M.act = (β_ M.X A).inv ≫ M.act := by
-  rw [← cancel_epi (β_ M.X A).hom, M.act_local, Iso.hom_inv_id_assoc]
+theorem lact_eq_inv (M : LocalModules A) :
+    (β_ A M.obj.A).hom ≫ M.obj.a = (β_ M.obj.A A).inv ≫ M.obj.a :=
+  (isLocalModule_iff M.obj).mp M.property
 
 variable [IsCommMonObj A]
 
 /-- Acting twice is insensitive to the order of the two factors of `A`. -/
-theorem act_comm (M : LocalMod A) :
-    M.X ◁ (β_ A A).hom ≫ (α_ M.X A A).inv ≫ M.act ▷ A ≫ M.act =
-      (α_ M.X A A).inv ≫ M.act ▷ A ≫ M.act := by
+theorem act_comm (M : LocalModules A) :
+    M.obj.A ◁ (β_ A A).hom ≫ (α_ M.obj.A A A).inv ≫ M.obj.a ▷ A ≫ M.obj.a =
+      (α_ M.obj.A A A).inv ≫ M.obj.a ▷ A ≫ M.obj.a := by
   rw [← M.act_mul, ← Category.assoc, ← whiskerLeft_comp, IsCommMonObj.mul_comm]
 
 /-- The left action is associative. -/
-theorem lact_mul (M : LocalMod A) :
-    μ[A] ▷ M.X ≫ (β_ A M.X).hom ≫ M.act =
-      (α_ A A M.X).hom ≫ A ◁ ((β_ A M.X).hom ≫ M.act) ≫ (β_ A M.X).hom ≫ M.act := by
-  rw [← Category.assoc (μ ▷ M.X), braiding_naturality_left, Category.assoc, M.act_mul]
-  simp only [whiskerLeft_comp, Category.assoc]
-  rw [braiding_naturality_right_assoc, braiding_tensor_left_hom, braiding_tensor_right_hom]
-  simp only [Category.assoc, Iso.hom_inv_id_assoc]
-  rw [act_comm, Iso.hom_inv_id_assoc]
+theorem lact_mul (M : LocalModules A) :
+    μ[A] ▷ M.obj.A ≫ (β_ A M.obj.A).hom ≫ M.obj.a =
+      (α_ A A M.obj.A).hom ≫ A ◁ ((β_ A M.obj.A).hom ≫ M.obj.a) ≫ (β_ A M.obj.A).hom ≫ M.obj.a :=
+  M.obj.action.braidedLeftAction_assoc
 
 /-- The left and the right action commute. -/
-theorem lact_act (M : LocalMod A) :
-    ((β_ A M.X).hom ≫ M.act) ▷ A ≫ M.act =
-      (α_ A M.X A).hom ≫ A ◁ M.act ≫ (β_ A M.X).hom ≫ M.act := by
-  rw [braiding_naturality_right_assoc, braiding_tensor_right_hom]
-  simp only [Category.assoc, Iso.hom_inv_id_assoc, comp_whiskerRight]
-  rw [act_comm, Iso.hom_inv_id_assoc]
+theorem lact_act (M : LocalModules A) :
+    ((β_ A M.obj.A).hom ≫ M.obj.a) ▷ A ≫ M.obj.a =
+      (α_ A M.obj.A A).hom ≫ A ◁ M.obj.a ≫ (β_ A M.obj.A).hom ≫ M.obj.a :=
+  M.obj.action.braidedLeftAction_middle
 
-end LocalMod
+end CatLib.LocalModules
+
+namespace CatLib.TensorCategory
 
 section Bimod
 

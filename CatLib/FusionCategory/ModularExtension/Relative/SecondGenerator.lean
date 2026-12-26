@@ -45,11 +45,11 @@ variable {E : Type u₁} [Category.{v} E] [Preadditive E] [Linear ℂ E] [Monoid
 monoidal functor from `E` to the local modules over `A` whose value at `x` is generated freely by
 `T (ι x, 𝟙)`, monoidally in `x`.  Then it is generated freely by `T (𝟙, κ x)`, monoidally in `x`. -/
 theorem exists_isMonoidal_sndFunctor (hT : IsDeligneProduct ℂ T) (hb : IsProdBraided T) {A : P}
-    [MonObj A] [IsCommMonObj A] (hA : IsGluingAlgebra (ι.prod κ ⋙ T) A) (G : E ⥤ LocalMod A)
-    [G.Monoidal] (u : ι ⋙ fstFunctor T ⟶ G ⋙ LocalMod.forget A) (hu : NatTrans.IsMonoidal u)
-    (hu' : ∀ x, IsIso (u.app x ▷ A ≫ (G.obj x).act)) :
-    ∃ u' : κ ⋙ sndFunctor T ⟶ G ⋙ LocalMod.forget A, NatTrans.IsMonoidal u' ∧
-      ∀ x, IsIso (u'.app x ▷ A ≫ (G.obj x).act) := by
+    [MonObj A] [IsCommMonObj A] (hA : IsGluingAlgebra (ι.prod κ ⋙ T) A) (G : E ⥤ LocalModules A)
+    [G.Monoidal] (u : ι ⋙ fstFunctor T ⟶ G ⋙ LocalModules.forget A) (hu : NatTrans.IsMonoidal u)
+    (hu' : ∀ x, IsIso (u.app x ▷ A ≫ (G.obj x).obj.a)) :
+    ∃ u' : κ ⋙ sndFunctor T ⟶ G ⋙ LocalModules.forget A, NatTrans.IsMonoidal u' ∧
+      ∀ x, IsIso (u'.app x ▷ A ≫ (G.obj x).obj.a) := by
   have : MonoidalPreadditive E := AdmitsMultitensor.monoidalPreadditive ℂ
   have : MonoidalLinear ℂ E := AdmitsMultitensor.monoidalLinear
   let _ : RigidCategory E := AdmitsMultitensor.rigidCategory ℂ E

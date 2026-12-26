@@ -50,7 +50,7 @@ def localEquivalence :
       mul_div_cancel_right₀ _ (ne_of_gt (lt_of_lt_of_le zero_lt_one (one_le_fusionGlobalFPDim k Y.C)))]
   let : H.IsEquivalence := FusionImage.isEquivalence_of_globalFPDim k H ff eq
   let br : H.Braided := LocalModules.freeOnBraided p.F A central
-  let ad : H.Additive := LocalModules.freeOnAdditive k p.F A central
+  let ad : H.Additive := LocalModules.freeOnAdditive p.F A central
   let lin : H.Linear k := LocalModules.freeOnLinear k p.F A central
   exact { equiv := H.asEquivalence, braided := br, additive := ad, linear := lin }
 

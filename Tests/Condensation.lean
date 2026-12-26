@@ -176,6 +176,29 @@ example (D : Under (CommMon.mk A))
   (LocalModules.liftUnder_connectedEtale_iff k A base D).mp localEtale
 end EtaleExtensions
 
+section SequentialTensor
+variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
+  (A : C) [MonObj A] [IsCommMonObj A] [Limits.HasCoequalizers C]
+  [∀ X : C, Limits.PreservesColimitsOfSize.{0,0} (tensorLeft X)]
+  [∀ X : C, Limits.PreservesColimitsOfSize.{0,0} (tensorRight X)]
+  (B : CommMon (LocalModules A))
+  [Limits.HasCoequalizers (LocalModules A)]
+  [∀ X : LocalModules A, Limits.PreservesColimitsOfSize.{0,0} (tensorLeft X)]
+  [∀ X : LocalModules A, Limits.PreservesColimitsOfSize.{0,0} (tensorRight X)]
+
+example (M N : LocalModules B.X) :
+    letI := B.comm
+    letI := ((LocalModules.ambientAlgebra A).obj B).comm
+    IsIso (LocalModules.flattenTensorator A B M N) :=
+  LocalModules.isIso_flattenTensorator A B M N
+
+example :
+    letI := B.comm
+    letI := ((LocalModules.ambientAlgebra A).obj B).comm
+    (LocalModules.sequentialEquivalence A B).functor.Braided :=
+  LocalModules.sequentialEquivalenceBraided A B
+end SequentialTensor
+
 section Sequential
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
   [BraidedCategory C] (A : C) [MonObj A] [IsCommMonObj A] (hA : IsConnectedEtaleAlgebraObject k A)
@@ -192,7 +215,10 @@ example :
     letI := B.comm
     letI := ((LocalModules.ambientAlgebra A).obj B).comm
     (LocalModules.sequentialEquivalence A B).functor.Braided :=
-  LocalModules.sequentialEquivalenceBraided k A hA B hB
+  by
+    letI := LocalModules.braidedFusion k A hA
+    letI := (LocalModules.braidedFusion k A hA).rigid
+    exact LocalModules.sequentialEquivalenceBraided A B
 end Sequential
 
 section CentralLift

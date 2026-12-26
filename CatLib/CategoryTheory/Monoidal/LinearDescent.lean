@@ -44,7 +44,7 @@ theorem monoidalPreadditiveOfEpiTensorators : MonoidalPreadditive C where
 omit [U.Additive] in
 /-- The identities `X ◁ (r • f) = r • (X ◁ f)` and `(r • f) ▷ X = r • (f ▷ X)`
 descend along an additive linear functor with epimorphic tensorators. -/
-theorem monoidalLinearOfEpiTensorators (R : Type*) [CommSemiring R] [Linear R C] [Linear R D]
+theorem monoidalLinearOfEpiTensorators (R : Type*) [Semiring R] [Linear R C] [Linear R D]
     [U.Linear R] [MonoidalPreadditive C] [MonoidalLinear R D] : MonoidalLinear R C where
   whiskerLeft_smul X Y Z r f := by
     apply U.map_injective

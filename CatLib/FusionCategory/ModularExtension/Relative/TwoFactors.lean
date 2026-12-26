@@ -25,7 +25,7 @@ Deligne product of `Z` and `Q`:
 
 universe v u₀ u u' u₁ u₂ u₃ u₄ u₅
 
-open CategoryTheory MonoidalCategory Limits CatLib.TensorCategory CatLib.TensorCategory.LocalMod
+open CategoryTheory MonoidalCategory Limits CatLib.TensorCategory CatLib.LocalModules
 
 namespace CatLib.FusionCategory.RelativeProduct
 
@@ -65,9 +65,9 @@ theorem exists_localMod (hR : HasTrivialMugerCenter R) {η : E ⥤ C} [η.Braide
     (hFL : ∀ x y, Centralizes (F.obj x) (L.obj y)) (hGL : ∀ x y, Centralizes (G.obj x) (L.obj y))
     (hd : fusionGlobalFPDim (C := R) ℂ = fusionGlobalFPDim (C := M) ℂ * fusionGlobalFPDim (C := N) ℂ * fusionGlobalFPDim (C := Q) ℂ) :
     HasTrivialMugerCenter Z ∧ ∃ (A : R) (_ : MonObj A) (_ : IsCommMonObj A)
-      (_ : AdmitsFusion ℂ (LocalMod A)) (a : Z ⥤ LocalMod A) (_ : a.Braided) (_ : a.Additive)
-      (_ : a.Linear ℂ) (b : Q ⥤ LocalMod A) (_ : b.Braided) (_ : b.Additive) (_ : b.Linear ℂ),
-      fusionGlobalFPDim (C := LocalMod A) ℂ = fusionGlobalFPDim (C := Z) ℂ * fusionGlobalFPDim (C := Q) ℂ ∧
+      (_ : AdmitsFusion ℂ (LocalModules A)) (a : Z ⥤ LocalModules A) (_ : a.Braided) (_ : a.Additive)
+      (_ : a.Linear ℂ) (b : Q ⥤ LocalModules A) (_ : b.Braided) (_ : b.Additive) (_ : b.Linear ℂ),
+      fusionGlobalFPDim (C := LocalModules A) ℂ = fusionGlobalFPDim (C := Z) ℂ * fusionGlobalFPDim (C := Q) ℂ ∧
       (∀ x y, Centralizes (a.obj x) (b.obj y)) ∧
       IsFreeOn L A b ∧ IsFreeOn (ι ⋙ F) A (j ⋙ a) ∧ IsFreeOn (κ ⋙ G) A (l ⋙ a) ∧
       IsGlue ((η ⋙ ι ⋙ F).prod (θ ⋙ κ ⋙ G) ⋙ tensor R) A := by
@@ -82,12 +82,12 @@ theorem exists_localMod (hR : HasTrivialMugerCenter R) {η : E ⥤ C} [η.Braide
   have hs' (y : Q) : Centralizes (L.obj y) (Φ.obj A) := (hs y A).symm
   let _ : RigidCategory P := AdmitsMultitensor.rigidCategory ℂ P
   have hPm : HasTrivialMugerCenter P := hasTrivialMugerCenter_of_isDeligneProduct hT hb hM hN
-  have := LocalMod.isFusion_of_isNondegenerate ℂ hPm hA
-  have := LocalMod.isFusion_of_isNondegenerate ℂ hR (isCondensable_obj hPm Φ hA)
-  have hZ : IsBraidedEquivalent ℂ Z (LocalMod A) :=
+  have := LocalModules.isFusion_of_isNondegenerate ℂ hPm hA
+  have := LocalModules.isFusion_of_isNondegenerate ℂ hR (isCondensable_obj hPm Φ hA)
+  have hZ : IsBraidedEquivalent ℂ Z (LocalModules A) :=
     ⟨H, inferInstance, IsFaithfulExactLinear.of_isEquivalence H, inferInstance⟩
-  let K := Published.LocalModule.map Φ A
-  let _ : K.Braided := Published.LocalModule.mapBraided Φ hA.2.1
+  let K := CatLib.LocalModules.map Φ A
+  let _ : K.Braided := CatLib.LocalModules.mapBraided Φ hA.2.1
   let _ := Functor.constUnitMonoidalB C (D := N)
   let _ := Functor.constUnitMonoidalB D (D := M)
   have h5 : IsFreeOn (Functor.prod' ι ((Functor.const C).obj (𝟙_ N)) ⋙ T) A (j ⋙ H) :=
@@ -115,10 +115,10 @@ theorem exists_localMod (hR : HasTrivialMugerCenter R) {η : E ⥤ C} [η.Braide
   have : NatTrans.IsMonoidal e₂.hom :=
     inferInstanceAs (NatTrans.IsMonoidal (e₁.hom ≫ Functor.whiskerLeft _ e.inv ≫
       (Functor.associator _ T Φ).inv))
-  refine ⟨hZ.hasTrivialMugerCenter_iff.2 (LocalMod.hasTrivialMugerCenter ℂ hPm hA), Φ.obj A,
+  refine ⟨hZ.hasTrivialMugerCenter_iff.2 (LocalModules.hasTrivialMugerCenter ℂ hPm hA), Φ.obj A,
     inferInstance, inferInstance, inferInstance, H ⋙ K, inferInstance, inferInstance, inferInstance,
-    freeFunctor L hs', inferInstance, inferInstance, inferInstance, ?_,
-    fun X Y => (centralize_free (hs' Y) (hs Y _).symm).symm, .free hs',
+    freeOn L _ hs', inferInstance, inferInstance, inferInstance, ?_,
+    fun X Y => ((centralizes_free_iff (hs' Y) _).mpr (hs Y _).symm).symm, .free hs',
     ((h6.map hA.2.1 Φ).of_iso_left f').of_iso_right (Functor.associator j H K),
     ((h7.map hA.2.1 Φ).of_iso_left g').of_iso_right (Functor.associator l H K),
     (isGlue_of_isGluingAlgebra (η ⋙ ι) (θ ⋙ κ) T hT hg).map Φ e₂

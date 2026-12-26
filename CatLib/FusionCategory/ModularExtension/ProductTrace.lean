@@ -96,22 +96,22 @@ theorem IsDiagonalCondensation.exists_selfBraidingTrace [AdmitsFusion ℂ M] [Ad
   have : H.Full := hHe.full
   have : H.Faithful := hHe.faithful
   have : H.EssSurj := hHe.essSurj
-  let t : H.obj (H.objPreimage (LocalMod.free A (T.obj (U₁, U₂)) hVA)) ≅
-      LocalMod.free A (T.obj (U₁, U₂)) hVA := H.objObjPreimageIso _
-  refine ⟨H.objPreimage (LocalMod.free A (T.obj (U₁, U₂)) hVA), ?_, fun c => ⟨?_, ?_⟩⟩
+  let t : H.obj (H.objPreimage (LocalModules.free A (T.obj (U₁, U₂)) hVA)) ≅
+      LocalModules.free A (T.obj (U₁, U₂)) hVA := H.objObjPreimageIso _
+  refine ⟨H.objPreimage (LocalModules.free A (T.obj (U₁, U₂)) hVA), ?_, fun c => ⟨?_, ?_⟩⟩
   · -- the double braiding with `j ψ`
     have hY : (β_ U₂ (𝟙_ K)).hom ≫ (β_ (𝟙_ K) U₂).hom = (1 : ℂ) • 𝟙 (U₂ ⊗ 𝟙_ K) := by
       rw [one_smul]
       exact Centralizes.unit_right U₂
     have hVY := hT.doubleBraiding_eq_smul hT' h₁ hY
     rw [mul_one] at hVY
-    have hN := LocalMod.doubleBraiding_gen_eq_smul hVA hVY (H.obj (j.obj ψ)) (u.app ψ) (hiso ψ)
-    have hF := LocalMod.doubleBraiding_free_eq_smul hVA (H.obj (j.obj ψ)) hN
-    have hH : (β_ (H.obj (H.objPreimage (LocalMod.free A (T.obj (U₁, U₂)) hVA)))
+    have hN := LocalModules.doubleBraiding_gen_eq_smul hVA hVY (H.obj (j.obj ψ)) (u.app ψ) (hiso ψ)
+    have hF := LocalModules.doubleBraiding_free_eq_smul hVA (H.obj (j.obj ψ)) hN
+    have hH : (β_ (H.obj (H.objPreimage (LocalModules.free A (T.obj (U₁, U₂)) hVA)))
         (H.obj (j.obj ψ))).hom ≫ (β_ (H.obj (j.obj ψ))
-          (H.obj (H.objPreimage (LocalMod.free A (T.obj (U₁, U₂)) hVA)))).hom = c₁ • 𝟙 _ := by
+          (H.obj (H.objPreimage (LocalModules.free A (T.obj (U₁, U₂)) hVA)))).hom = c₁ • 𝟙 _ := by
       have h4 := CatLib.doubleBraiding_naturality_left t.hom (H.obj (j.obj ψ))
-      have h5 : (CatLib.doubleBraiding (LocalMod.free A (T.obj (U₁, U₂)) hVA) (H.obj (j.obj ψ))).hom =
+      have h5 : (CatLib.doubleBraiding (LocalModules.free A (T.obj (U₁, U₂)) hVA) (H.obj (j.obj ψ))).hom =
           c₁ • 𝟙 _ := hF
       rw [h5, Linear.comp_smul, Category.comp_id] at h4
       change (CatLib.doubleBraiding _ _).hom = _
@@ -121,9 +121,9 @@ theorem IsDiagonalCondensation.exists_selfBraidingTrace [AdmitsFusion ℂ M] [Ad
       Functor.Monoidal.δ_μ, H.map_smul, H.map_id]
   · -- the trace of the braiding
     have e1 := selfBraidingTrace_map ℂ H (j.obj c)
-      (H.objPreimage (LocalMod.free A (T.obj (U₁, U₂)) hVA))
+      (H.objPreimage (LocalModules.free A (T.obj (U₁, U₂)) hVA))
     have e2 := selfBraidingTrace_congr ℂ (Iso.refl (H.obj (j.obj c))) t
-    have e3 := LocalMod.selfBraidingTrace_free hfin b hb e φ (H.obj (j.obj c)) (u.app c) (hiso c)
+    have e3 := LocalModules.selfBraidingTrace_free hfin b hb e φ (H.obj (j.obj c)) (u.app c) (hiso c)
       hVA
     have e4 := hT.selfBraidingTrace hT' (ι.obj c) U₁ (𝟙_ K) U₂
     have e5 := selfBraidingTrace_congr ℂ
@@ -135,10 +135,10 @@ theorem IsDiagonalCondensation.exists_selfBraidingTrace [AdmitsFusion ℂ M] [Ad
     rfl
   · -- the dimension
     have e1 := finrank_hom_tensor_map ℂ H (j.obj c)
-      (H.objPreimage (LocalMod.free A (T.obj (U₁, U₂)) hVA))
-      (H.objPreimage (LocalMod.free A (T.obj (U₁, U₂)) hVA))
+      (H.objPreimage (LocalModules.free A (T.obj (U₁, U₂)) hVA))
+      (H.objPreimage (LocalModules.free A (T.obj (U₁, U₂)) hVA))
     have e2 := (Linear.homCongr ℂ (Iso.refl (H.obj (j.obj c))) (t ⊗ᵢ t)).finrank_eq
-    have e3 := LocalMod.finrank_hom_free_tensor hfin b hb e φ (H.obj (j.obj c)) (u.app c) (hiso c)
+    have e3 := LocalModules.finrank_hom_free_tensor hfin b hb e φ (H.obj (j.obj c)) (u.app c) (hiso c)
       hVA
     have e4 := hT.finrank_hom_tensor (ι.obj c) U₁ U₁ (𝟙_ K) U₂ U₂
     have e5 := (Linear.homCongr ℂ
