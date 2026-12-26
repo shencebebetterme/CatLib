@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-19 04:01:23 +08:00
 -/
 module
+public import CatLib.TensorCategory.Unitary.Action
 
 public import CatLib.FusionCategory.Unitarity.Tensorators
 public import CatLib.TensorCategory.Module.LineatorTransport
@@ -21,14 +22,6 @@ set_option backward.isDefEq.respectTransparency false
 variable {C M N : Type*} [Category* C] [Category* M] [Category* N]
   [MonoidalCategory C] [DaggerCategory C] [DaggerCategory M] [DaggerCategory N]
   [MonoidalLeftAction C M] [MonoidalLeftAction C N]
-
-/-- An action by dagger functors with unitary associativity and unit constraints. -/
-class DaggerAction (C M : Type*) [Category* C] [Category* M] [MonoidalCategory C]
-    [DaggerCategory C] [DaggerCategory M] [MonoidalLeftAction C M] : Prop where
-  acting {X Y : C} (f : X ⟶ Y) (m : M) : dagger (f ⊵ₗ m) = dagger f ⊵ₗ m
-  acted (X : C) {m n : M} (f : m ⟶ n) : dagger (X ⊴ₗ f) = X ⊴ₗ dagger f
-  assoc (X Y : C) (m : M) : IsUnitaryIso (αₗ X Y m)
-  unit (m : M) : IsUnitaryIso (λₗ[C] m)
 
 open DaggerAction
 variable [DaggerAction C M] [DaggerAction C N]
