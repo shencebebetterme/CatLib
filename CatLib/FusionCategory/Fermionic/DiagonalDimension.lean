@@ -65,20 +65,45 @@ private theorem unit_rank {C D : Type 1} [Category.{0} C] [Category.{0} D]
   let f := LinearEquiv.ofBijective (l.F.mapLinearMap ℂ) (l.ff.map_bijective a.rep (fusionUnitClass ℂ).rep)
   rw [(Linear.homCongr ℂ (Iso.refl _) e.symm).finrank_eq, ← f.finrank_eq, simpleClass_hom_finrank]
 
-theorem block_connected : Module.finrank ℂ (𝟙_ Z.C ⟶ ⨁ block i j p) = 1 := by
+/-- On the first slice, induction along the full diagonal preserves Hom dimensions.
+In fact the second factor kills all summands except the tensor unit. -/
+theorem block_induction_finrank {A : Z.C} (e : A ≅ ⨁ block i j p) (V W : X.C) :
+    Module.finrank ℂ (p.F.obj V ⟶ p.F.obj W ⊗ A) = Module.finrank ℂ (V ⟶ W) := by
   let := SimpleClass.fintype ℂ Z.C
+  let := SimpleClass.fintype ℂ X.C
   let u := fusionUnitClass (C := B.C) ℂ
-  have unit : fusionDualClass ℂ u = u := by
-    apply (simpleFusionMatrix_linearIndependent ℂ).injective
-    rw [simpleFusionMatrix_dual, simpleFusionMatrix_unit, Matrix.transpose_one]
-  let e := (λ_ (𝟙_ Z.C)).symm ≪≫ (Functor.Monoidal.εIso p.F ⊗ᵢ Functor.Monoidal.εIso p.G)
-  rw [hom_finrank_symmetric, (biproductHomLinearEquiv ℂ _ _).finrank_eq, Module.finrank_pi_fintype]
-  have h (a : SimpleClass B.C) :
-      Module.finrank ℂ (block i j p a ⟶ 𝟙_ Z.C) = if a = u then 1 else 0 := by
-    rw [(Linear.homCongr ℂ (Iso.refl _) e).finrank_eq, block, p.hom_finrank,
-      unit_rank i, unit_rank j]
-    change (if a = u then 1 else 0) * (if fusionDualClass ℂ a = u then 1 else 0) = _
-    by_cases ha : a = u <;> simp [ha,unit]
-  simp [h]
+  let L := tensorLeft (p.F.obj W)
+  have := preservesLargeFiniteBiproduct L (block i j p)
+  let m := L.mapIso e ≪≫ L.mapBiproduct (block i j p)
+  let t := (ρ_ (p.F.obj V)).symm ≪≫ whiskerLeftIso _ (Functor.Monoidal.εIso p.G)
+  have rank (a : SimpleClass B.C) :
+      Module.finrank ℂ ((L.obj ∘ block i j p) a ⟶ p.F.obj V) =
+        Module.finrank ℂ (W ⊗ i.F.obj a.rep ⟶ V) * (if a = u then 1 else 0) := by
+    let r := (α_ (p.F.obj W) (p.F.obj (i.F.obj a.rep))
+      (p.G.obj (j.F.obj (fusionDualClass ℂ a).rep))).symm ≪≫
+      whiskerRightIso (Functor.Monoidal.μIso p.F W (i.F.obj a.rep)) _
+    have eq : fusionDualClass ℂ a = u ↔ a = u :=
+      ⟨fun h => (fusionDualClass_involutive ℂ).injective
+        (h.trans (fusionDualClass_unit ℂ).symm), fun h => (congrArg (fusionDualClass ℂ) h).trans (fusionDualClass_unit ℂ)⟩
+    refine (Linear.homCongr ℂ r t).finrank_eq.trans ?_
+    rw [p.hom_finrank, unit_rank j]
+    change _ * (if fusionDualClass ℂ a = u then 1 else 0) = _
+    rw [eq]
+  refine (hom_finrank_symmetric ℂ _ _).trans
+    (((Linear.homCongr ℂ m (Iso.refl _)).trans (biproductHomLinearEquiv ℂ _ _)).finrank_eq.trans ?_)
+  rw [Module.finrank_pi_fintype, Finset.sum_eq_single_of_mem u (Finset.mem_univ _)]
+  · let l := i.F.mapIso (fusionUnitClassRepIso ℂ) ≪≫ (Functor.Monoidal.εIso i.F).symm
+    rw [rank, ite_eq_left rfl, mul_one, (Linear.homCongr ℂ
+      (whiskerLeftIso W l ≪≫ ρ_ W) (Iso.refl V)).finrank_eq, hom_finrank_symmetric ℂ W V]
+  · intro a _ h
+    rw [rank, ite_eq_right h, mul_zero]
+
+theorem block_connected : Module.finrank ℂ (𝟙_ Z.C ⟶ ⨁ block i j p) = 1 := by
+  let := FusionCategory.simpleUnit (C := X.C) ℂ
+  let e := Functor.Monoidal.εIso p.F
+  let d := (λ_ (⨁ block i j p)).symm ≪≫ whiskerRightIso e _
+  exact (Linear.homCongr ℂ e d).finrank_eq.trans
+    ((block_induction_finrank i j p (Iso.refl _) _ _).trans
+      (finrank_endomorphism_simple_eq_one ℂ (𝟙_ X.C)))
 
 end CatLib.Fermionic

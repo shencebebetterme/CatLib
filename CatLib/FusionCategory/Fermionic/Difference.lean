@@ -25,15 +25,34 @@ variable [Fintype (SimpleClass B.C)]
     (i : LinearBraidedEmbedding ℂ B.C X.C) (j : LinearBraidedEmbedding ℂ B.reverse.C Y.C)
     (p : Witt.Product X Y Z)
 
-theorem block_central (V : SVec ℂ) :
-    Centralizes (p.F.obj (i.F.obj (B.base.F.obj V))) (⨁ block i j p) := by
+/-- Objects centralizing the first copy centralize the entire diagonal. -/
+theorem block_central_of (V : X.C) (h : ∀ T, Centralizes V (i.F.obj T)) :
+    Centralizes (p.F.obj V) (⨁ block i j p) := by
   apply Centralizes.biproduct_right
   intro a
-  have h := (B.base.transparent _).mp (B.base.F.obj_mem_essImage V) a.rep
-  have l := (p.leftEmbedding.centralizes _ _).mpr ((i.centralizes _ _).mpr h)
+  have l := (p.leftEmbedding.centralizes _ _).mpr (h a.rep)
   have m := (p.centralizer _).mp (p.G.obj_mem_essImage
-    (j.F.obj (fusionDualClass ℂ a).rep)) (i.F.obj (B.base.F.obj V))
+    (j.F.obj (fusionDualClass ℂ a).rep)) V
   exact (l.symm.tensor_left m.symm).symm
+
+theorem block_central (V : SVec ℂ) :
+    Centralizes (p.F.obj (i.F.obj (B.base.F.obj V))) (⨁ block i j p) :=
+  block_central_of i j p _ fun T => (i.centralizes _ _).mpr
+    ((B.base.transparent _).mp (B.base.F.obj_mem_essImage V) T)
+
+/-- The canonical diagonal of a common slightly degenerate subcategory
+maps to a connected étale algebra in the product. -/
+theorem connected_diagonal :
+    ∃ A : Mon Z.C, IsConnectedEtaleAlgebraObject ℂ A.X ∧ Nonempty (A.X ≅ ⨁ block i j p) := by
+  let l := i.trans p.leftEmbedding
+  let m := j.trans p.rightEmbedding
+  have h (V : B.C) (T : B.reverse.C) : Centralizes (l.F.obj V) (m.F.obj T) :=
+    (p.centralizer _).mp (p.G.obj_mem_essImage (j.F.obj T)) (i.F.obj V)
+  obtain ⟨A,c,s,⟨v⟩⟩ := diagonal_image B l.F m.F h
+  let e : A.X ≅ ⨁ block i j p := v
+  have ha : IsConnectedEtaleAlgebraObject ℂ A.X :=
+    ⟨⟨c,s⟩, (Linear.homCongr ℂ (Iso.refl _) e).finrank_eq.trans (block_connected i j p)⟩
+  exact ⟨A, ha, ⟨e⟩⟩
 
 include i j p in
 /-- Condense the canonical diagonal of the common subcategory. The first
@@ -43,14 +62,7 @@ theorem compare_extensions
     (dy : 2 * fusionGlobalFPDim (C := B.C) ℂ = fusionGlobalFPDim (C := Y.C) ℂ) :
     ∃ W : Witt.Model ℂ, W.HasFermion ∧ fusionGlobalFPDim (C := W.C) ℂ = 4 ∧
       classOf W = classOf X + classOf Y := by
-  let l := i.trans p.leftEmbedding
-  let m := j.trans p.rightEmbedding
-  have h (V : B.C) (T : B.reverse.C) : Centralizes (l.F.obj V) (m.F.obj T) :=
-    (p.centralizer _).mp (p.G.obj_mem_essImage (j.F.obj T)) (i.F.obj V)
-  obtain ⟨A,c,s,⟨v⟩⟩ := diagonal_image B l.F m.F h
-  let e : A.X ≅ ⨁ block i j p := v
-  have ha : IsConnectedEtaleAlgebraObject ℂ A.X :=
-    ⟨⟨c,s⟩, (Linear.homCongr ℂ (Iso.refl _) e).finrank_eq.trans (block_connected i j p)⟩
+  obtain ⟨A, ha, ⟨e⟩⟩ := connected_diagonal i j p
   have d := (fusionFPDim_iso ℂ e).trans (block_sum i j p)
   have f := ((oddLine.map B.base.F).map i.F).map p.F
   refine ⟨Z.condense A.X ha, Z.condense_fermion A.X ha f

@@ -30,12 +30,15 @@ theorem Extends.baseChange (h : Extends B X) :
   obtain ⟨i, hi⟩ := h
   exact SuperWitt.baseChange_of_minimalExtension i hi
 
-private theorem descend (i : LinearBraidedEmbedding ℂ B.C X.C)
-    (hi : SuperWitt.IsMinimalExtension B X i)
+/-- A full braided embedding in one factor descends to a minimal extension through
+a centralizing algebra when free induction preserves Hom dimensions on that
+factor and the local category has the prescribed dimension. -/
+theorem Extends.of_freeOn (i : LinearBraidedEmbedding ℂ B.C X.C)
     (p : Witt.Product X Y Z) (A : Z.C) [MonObj A] (ha : IsConnectedEtaleAlgebraObject ℂ A)
     (c : ∀ V, Centralizes (p.F.obj (i.F.obj V)) A)
     (h : ∀ V W, Module.finrank ℂ (p.F.obj V ⟶ p.F.obj W ⊗ A) = Module.finrank ℂ (V ⟶ W))
-    (da : fusionFPDim ℂ A = 2) (dy : fusionGlobalFPDim (C := Y.C) ℂ = 4) :
+    (dim : 2 * fusionGlobalFPDim (C := B.C) ℂ =
+      fusionGlobalFPDim (C := X.C) ℂ * fusionGlobalFPDim (C := Y.C) ℂ / fusionFPDim ℂ A ^ 2) :
     Extends B (Z.condense A ha) := by
   let := ha.1.1
   let := LocalModules.braidedFusion ℂ A ha
@@ -49,9 +52,7 @@ private theorem descend (i : LinearBraidedEmbedding ℂ B.C X.C)
     ff := LocalModules.freeOnFullyFaithfulOfFinrank ℂ j.F A c j.ff ha.2 eq }
   refine ⟨a, (SuperWitt.isMinimalExtension_iff (B := B) (U := Z.condense A ha) a).mpr ?_⟩
   change _ = fusionGlobalFPDim (C := LocalModules A) ℂ
-  rw [LocalModules.globalFPDim ℂ A ha Z.nd, ← p.globalFPDim, da, dy,
-    (SuperWitt.isMinimalExtension_iff i).mp hi]
-  ring
+  rw [LocalModules.globalFPDim ℂ A ha Z.nd, ← p.globalFPDim, ← dim]
 
 /-- Free induction works with any choice of connected étale algebra on
 the sum of the unit and the diagonal boson. The predicate records additional
@@ -86,7 +87,10 @@ theorem diagonal_with (h : Extends B X) (p : Witt.Product X Y Z)
       fusionFPDim_bicone ℂ (BinaryBiproduct.bicone (𝟙_ Z.C) J) biprod.total
     rw [v, u, fusionFPDim_unit]
     norm_num
-  refine ⟨⟨A⟩,ha,pred,da,descend i hi p A ha ?_ (diagonal_finrank p f hg) da dy⟩
+  refine ⟨⟨A⟩, ha, pred, da, Extends.of_freeOn i p A ha ?_ (diagonal_finrank p f hg) ?dim⟩
+  case dim =>
+    rw [da, dy, (SuperWitt.isMinimalExtension_iff i).mp hi]
+    ring
   intro V
   have a : Centralizes (p.F.obj f) (p.F.obj (i.F.obj V)) :=
     (p.leftEmbedding.centralizes _ _).mpr ((hi _).mp (i.F.obj_mem_essImage V) _)
