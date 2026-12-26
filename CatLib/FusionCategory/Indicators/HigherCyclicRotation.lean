@@ -64,9 +64,9 @@ private theorem rotationCup_tensor (p : PivotalStructure C) (X Y : C) :
   let x : ((Xᘁ : C)ᘁ : C) ⟶ X := p.iso.inv.app X
   let y : ((Yᘁ : C)ᘁ : C) ⟶ Y := p.iso.inv.app Y
   change (η_ ((X ⊗ Y)ᘁ : C) (((X ⊗ Y)ᘁ : C)ᘁ : C) ≫
-    ((X ⊗ Y)ᘁ : C) ◁ ((e.invᘁ ≫ h.hom) ≫ (x ⊗ₘ y))) ≫ e.hom ▷ (X ⊗ Y) = _
+    ((X ⊗ Y)ᘁ : C) ◁ ((rightAdjointMate e.inv ≫ h.hom) ≫ (x ⊗ₘ y))) ≫ e.hom ▷ (X ⊗ Y) = _
   simp only [whiskerLeft_comp, Category.assoc]
-  rw [← Category.assoc (η_ _ _) (_ ◁ e.invᘁ), coevaluation_comp_rightAdjointMate, Category.assoc,
+  rw [← Category.assoc (η_ _ _) (_ ◁ rightAdjointMate e.inv), coevaluation_comp_rightAdjointMate, Category.assoc,
     ← whisker_exchange_assoc e.inv h.hom, ← whisker_exchange_assoc e.inv, ← comp_whiskerRight,
     Iso.inv_hom_id, id_whiskerRight, Category.comp_id, ← Category.assoc, cu]
 
@@ -162,7 +162,7 @@ theorem rotateForm_to_unit (p : PivotalStructure C)
       rightDualIso_coevaluation (RightRigidCategory.rightDual U).exact exactPairingUnit
     change (η_ D (Dᘁ : C) ≫ D ◁ (p.iso.app (𝟙_ C)).inv) ≫ e.hom ▷ U = _
     rw [hp]
-    change (η_ D (Dᘁ : C) ≫ D ◁ (e.invᘁ ≫ e.hom)) ≫ e.hom ▷ U = _
+    change (η_ D (Dᘁ : C) ≫ D ◁ (rightAdjointMate e.inv ≫ e.hom)) ≫ e.hom ▷ U = _
     rw [whiskerLeft_comp, Category.assoc, Category.assoc, whisker_exchange,
       ← Category.assoc (η_ _ _), coevaluation_comp_rightAdjointMate,
       Category.assoc, ← Category.assoc (e.inv ▷ _), ← comp_whiskerRight, Iso.inv_hom_id,

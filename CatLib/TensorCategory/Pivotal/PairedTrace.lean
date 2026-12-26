@@ -62,7 +62,7 @@ private theorem tensorRightPairing {X Y : C} (x : X ≅ ((Xᘁ : C)ᘁ : C)) (y 
   change η_ D (Dᘁ) ≫ D ◁ h.hom = _ at cup
   change e.inv ▷ _ ≫ ε_ (X ⊗ Y) ((X ⊗ Y)ᘁ) = _ at cap
   rw [dualQuantumTrace_eq_closure]
-  change (η_ ((X ⊗ Y)ᘁ : C) _ ≫ ((X ⊗ Y)ᘁ : C) ◁ ((e.invᘁ ≫ h.hom) ≫ (x.inv ⊗ₘ y.inv))) ≫ _ ≫ _ = _
+  change (η_ ((X ⊗ Y)ᘁ : C) _ ≫ ((X ⊗ Y)ᘁ : C) ◁ ((rightAdjointMate e.inv ≫ h.hom) ≫ (x.inv ⊗ₘ y.inv))) ≫ _ ≫ _ = _
   simp only [whiskerLeft_comp, Category.assoc]
   rw [← Category.assoc, coevaluation_comp_rightAdjointMate, Category.assoc,
     ← whisker_exchange_assoc e.inv h.hom, ← whisker_exchange_assoc e.inv (x.inv ⊗ₘ y.inv),
