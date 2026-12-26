@@ -5,6 +5,7 @@ Created: 2026-12-12 20:12:23 +08:00
 -/
 module
 
+public import CatLib.NumberTheory.TotalPositivitySum
 public import CatLib.TwoCategory.Components
 public import CatLib.FusionCategory.Center.IntrinsicDimensionSquare
 public import CatLib.FusionCategory.Dimension.Intrinsic
@@ -24,17 +25,6 @@ noncomputable section
 namespace CatLib
 open CategoryTheory FusionCenter
 set_option backward.isDefEq.respectTransparency false
-
-/-- Reciprocation preserves algebraicity and positivity under every
-complex embedding of the algebraic part of the field. -/
-theorem IsTotallyPositiveAlgebraic.inv {k : Type*} [Field k] [CharZero k] {x : k}
-    (h : IsTotallyPositiveAlgebraic x) : IsTotallyPositiveAlgebraic x⁻¹ := by
-  obtain ⟨m, p⟩ := h
-  refine ⟨(algebraicClosure ℚ k).inv_mem m, fun σ => ?_⟩
-  obtain ⟨t, ht, e⟩ := p σ
-  refine ⟨t⁻¹, inv_pos.mpr ht, ?_⟩
-  change σ (⟨x, m⟩ : algebraicClosure ℚ k)⁻¹ = _
-  rw [map_inv₀, e, Complex.ofReal_inv]
 
 namespace FusionCategory
 universe u v
