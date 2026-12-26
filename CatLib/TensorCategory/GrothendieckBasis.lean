@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-11 14:55:24 +08:00
 -/
 module
+public import CatLib.CategoryTheory.Abelian.SeriesCriteria
 
 public import CatLib.CategoryTheory.Abelian.CompositionFactors
 public import CatLib.TensorCategory.TensorStructure
@@ -39,11 +40,9 @@ theorem objectGrothendieckClass_zero {X : C} (h : IsZero X) :
 /-- A simple object of class `i` has coordinate vector `eᵢ`. -/
 theorem objectGrothendieckClass_simple (X : C) [Simple X] :
     objectGrothendieckClass k X = Finsupp.single (SimpleClass.of X) 1 := by
-  let T := ShortComplex.mk (0 : 0 ⟶ X) (𝟙 X) (by simp)
-  have h := (ShortComplex.Splitting.ofIsZeroOfIsIso T (isZero_zero _) (by
-    dsimp [T]; infer_instance)).shortExact
-  rw [objectGrothendieckClass_eq k (.snoc T h ‹Simple X› (.zero (isZero_zero _)))]
-  simp [T, ObjectCompositionSeries.toGrothendieckGroup, ObjectCompositionSeries.factors]
+  rw [objectGrothendieckClass_eq k (.singleton X)]
+  simp [ObjectCompositionSeries.toGrothendieckGroup, ObjectCompositionSeries.singleton,
+    ObjectCompositionSeries.factors]
 
 /-- Linear maps out of the free group are determined by their values on objects. -/
 theorem objectGrothendieckClass_ext {M : Type*} [AddCommGroup M] [Module ℤ M]

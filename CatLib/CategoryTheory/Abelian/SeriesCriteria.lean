@@ -22,19 +22,44 @@ open CategoryTheory Limits
 variable {C : Type*} [Category* C]
 
 open ZeroObject in
-/-- The series `0 ⊂ X` has just one factor. -/
-theorem HasFiniteLength.of_simple [Preadditive C] [HasZeroObject C] (X : C) [Simple X] :
-    HasFiniteLength X := by
+/-- The one-step composition series `0 ⊂ X` of a simple object. -/
+noncomputable def ObjectCompositionSeries.singleton [Preadditive C] [HasZeroObject C]
+    (X : C) [Simple X] : ObjectCompositionSeries X :=
   let S := ShortComplex.mk (0 : (0 : C) ⟶ X) (𝟙 X) (by simp)
-  exact ⟨.snoc S { exact := (S.exact_iff_mono rfl).mpr (by dsimp [S]; infer_instance)
-                   mono_f := by dsimp [S]; infer_instance
-                   epi_g := by dsimp [S]; infer_instance }
-    inferInstance (.zero (isZero_zero C))⟩
+  .snoc S (ShortComplex.Splitting.ofIsZeroOfIsIso S (isZero_zero _) (by
+    dsimp [S]; infer_instance)).shortExact inferInstance (.zero (isZero_zero C))
+
+@[simp] theorem ObjectCompositionSeries.factors_singleton [Preadditive C] [HasZeroObject C]
+    (X : C) [Simple X] :
+    (ObjectCompositionSeries.singleton X).factors = {SimpleClass.of X} := rfl
+
+theorem HasFiniteLength.of_simple [Preadditive C] [HasZeroObject C] (X : C) [Simple X] :
+    HasFiniteLength X :=
+  ⟨.singleton X⟩
 
 variable [Abelian C] {X Y : C}
 
 theorem HasFiniteLength.of_iso (h : HasFiniteLength X) (e : X ≅ Y) : HasFiniteLength Y :=
   ⟨(h.some.exists_of_iso e).choose⟩
+
+/-- Induction by kernels of simple quotients. The kernel of a chosen
+epimorphism need not be definitionally the penultimate object of a series. -/
+theorem HasFiniteLength.induction_simple_quotient {P : C → Prop} (h : HasFiniteLength X)
+    (zero : ∀ {Z : C}, IsZero Z → P Z)
+    (step : ∀ {Y S : C} [Simple S] (p : Y ⟶ S) [Epi p], P (kernel p) → P Y) :
+    P X := by
+  obtain ⟨s⟩ := h
+  generalize hn : s.length = n
+  induction n using Nat.strong_induction_on generalizing X with
+  | h n ih =>
+    cases s with
+    | zero hz => exact zero hz
+    | snoc T ex simple t =>
+      have := ex.epi_g
+      obtain ⟨u, hu⟩ := t.exists_of_iso
+        (ex.fIsKernel.conePointUniqueUpToIso (limit.isLimit _))
+      exact step T.g (ih _ (by rw [← hn]; simp [ObjectCompositionSeries.length,
+        ObjectCompositionSeries.factors, hu]) u rfl)
 
 /-- Cut off a simple quotient of `Y`. Pulling its kernel back along `p` gives
 an epimorphism onto that kernel from a strictly shorter object. -/
