@@ -86,7 +86,7 @@ end ClosedSimpleClasses
 namespace FusionCenter
 attribute [local instance] centerRigid Abelian.hasFiniteBiproducts fusionCategory_center FusionCategory.center
 variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
-local instance : BraidedFusionCategory ℂ (Center C) := BraidedFusionCategory.ofExisting ℂ (Center C)
+local instance centerRankBraided : BraidedFusionCategory ℂ (Center C) := BraidedFusionCategory.ofExisting ℂ (Center C)
 
 set_option maxHeartbeats 800000 in
 /-- Only a spherical pivot on C is needed. No compatibility with the chosen
