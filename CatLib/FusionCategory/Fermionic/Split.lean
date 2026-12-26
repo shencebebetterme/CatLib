@@ -7,8 +7,7 @@ module
 
 public import CatLib.FusionCategory.SuperWitt.MinimalExtension
 public import CatLib.FusionCategory.SuperWitt.TransparentSimples
-public import CatLib.FusionCategory.Dimension.MugerDecomposition
-public import CatLib.FusionCategory.Witt.Uniqueness
+public import CatLib.FusionCategory.Witt.ThreeFactors
 
 /-! # Detecting a split super-modular category by dimension -/
 @[expose] public section
@@ -78,15 +77,9 @@ theorem complement (j : LinearBraidedEmbedding k Y.C X.C) :
       fusionGlobalFPDim (C := Y.C) k * fusionGlobalFPDim (C := Z.C) k =
         fusionGlobalFPDim (C := X.C) k := by
   let := SimpleClass.fintype k X.C
-  let S := (FusionImage.classes k j.F j.ff).centralizer
-  let := BraidedFusionCategory.ofExisting k S.Category
-  let a : LinearBraidedEmbedding k S.Category X.C :=
-    { F := S.property.ι, ff := S.property.fullyFaithfulι }
-  have nd := FusionImage.nondegenerate_complement k j.F j.ff a.F a.ff Y.nd X.nd
-    j.centralizer_ι_essImage
-  let Z := Witt.ofCategory k S.Category nd
-  let p : Witt.Product Y Z X :=
-    { F := j.F, G := a.F, ff := j.ff, gg := a.ff, centralizer := j.centralizer_ι_essImage }
-  exact ⟨Z,a,j.centralizer_ι_essImage,p.globalFPDim⟩
+  let p := Witt.complementProduct Y X j
+  let a : LinearBraidedEmbedding k (Witt.complementModel Y X j).C X.C :=
+    { F := p.G, ff := p.gg, additive := p.addG, linear := p.linG, braided := p.brG }
+  exact ⟨_, a, p.centralizer, p.globalFPDim⟩
 
 end CatLib.Fermionic
