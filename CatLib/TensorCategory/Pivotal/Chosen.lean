@@ -27,7 +27,12 @@ abbrev TraceSpherical (C : Type*) [Category* C] [MonoidalCategory C] [RightRigid
     [p : PivotalStructure C] := Fact p.IsTraceSpherical
 
 variable {C : Type*} [Category* C] [MonoidalCategory C] [RightRigidCategory C]
-    [p : PivotalStructure C]
+
+/-- Underlying morphism of the quantum trace, without the endomorphism ring wrapper. -/
+abbrev quantumTraceToDoubleDual {X : C} (a : X ⟶ ((Xᘁ : C)ᘁ : C)) : 𝟙_ C ⟶ 𝟙_ C :=
+  (leftQuantumTrace a).asHom
+
+variable [p : PivotalStructure C]
 
 namespace ChosenPivotal
 
@@ -48,6 +53,13 @@ abbrev leftTrace {X : C} (f : X ⟶ X) : 𝟙_ C ⟶ 𝟙_ C := p.leftTrace f
 
 /-- The opposite closure. -/
 abbrev rightTrace {X : C} (f : X ⟶ X) : 𝟙_ C ⟶ 𝟙_ C := p.rightTrace f
+
+theorem leftTrace_formula {X : C} (f : X ⟶ X) :
+    leftTrace f = quantumTraceToDoubleDual (f ≫ (pivotalIso X).hom) := rfl
+
+theorem rightTrace_formula {X : C} (f : X ⟶ X) :
+    rightTrace f = inverseQuantumTrace ((pivotalIso X).inv ≫ f) :=
+  p.rightTrace_eq_inverseQuantumTrace f
 
 /-- The left dimension. -/
 abbrev dim (X : C) : 𝟙_ C ⟶ 𝟙_ C := (p.dim X).asHom
