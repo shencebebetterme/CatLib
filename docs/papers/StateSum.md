@@ -49,7 +49,7 @@ flowchart LR
 
 [Incidence realization](../../CatLib/TwoCategory/StateSum/Incidence/Realization.lean) supplies all these incidences from a closed simplex list. [The simplicial complex construction](../../CatLib/TwoCategory/StateSum/Incidence/Complex.lean) proves uniqueness of the tetrahedral pairing under the oriented pseudomanifold conditions. The sum uses a finite presemisimple Gray input with simple unit, compatible surface data and an algebraically closed field of characteristic zero. The [Douglas–Reutter reader](../../papers/P2018_Douglas_Reutter_Fusion2CategoriesAndStateSums/README.md) gives the triangle transport, shortside equivalence and Appendix B formulas.
 
-**Limit.** The [10j guide](../../CatLib/TwoCategory/StateSum/TenJ/README.md) details the remaining choices. The general skeletal independence and bistellar identities needed for Douglas–Reutter Theorem 3.3.13 remain open. The pointed proof below uses a separate scalar model.
+**Theorem 3.3.13.** [The triangulation formula](../../CatLib/TwoCategory/StateSum/Invariant.lean) is independent of basis and skeleton and invariant under oriented bistellar chains and oriented PL homeomorphisms. It uses a CatLib prefusion Gray monoid with a spherical semistrict pivotal structure. [The 10j guide](../../CatLib/TwoCategory/StateSum/TenJ/README.md) records the remaining comparison with arbitrary incidence arrays.
 
 <a id="p112"></a>
 ### 112 · Yidun Wan, Juven Wang and Huan He, [Twisted Gauge Theory Model of Topological Phases in Three Dimensions](https://arxiv.org/abs/1409.3216) (2014)

@@ -8,6 +8,7 @@ The main reference is Douglas and Reutter, [*Fusion 2-categories and a state-sum
 
 | Input | Lean expression | What is proved |
 |---|---|---|
+| Oriented singular combinatorial four-manifold | `h.stateSum S hS hT o` | Invariance under oriented PL homeomorphisms, changes of representatives and dual bases |
 | Finite oriented incidence array `K` | `K.partition k S lin` | Normalized categorical 10j contraction and expansion in any local bases |
 | Ordered closed simplex list `X : Presentation` | `Incidence.evaluate k S lin X` | Construction of the array, including shared labels, tetrahedron matching and vertex count |
 | Finite group, fourth cohomology class `a` and ordered presentation class `x` | `Presentation.ofClass G k a x` | Independence of the cocycle representative and of renaming, compatible adjacent swaps, simplex permutations and bistellar moves |
@@ -86,6 +87,6 @@ The factors are closed surface coupons by [`Skeleton.Z_eq_network`](StateSum/Piv
 
 ## Scope of the invariant
 
-The general construction computes a sum on a specified presentation. Proving Douglas–Reutter Theorem 3.3.13 still requires independence of skeletal choices and the general non-pointed bistellar identities. The pointed proof uses scalar coupons. Identifying it with the general sum on a semisimple completion with twisted pentagonator remains open.
+[Theorem 3.3.13](StateSum/Invariant.lean) uses a CatLib prefusion Gray monoid and a spherical pivotal structure on its [semistrict presentation](../QuantumTopology/Gray.lean). It compares arbitrary skeletons along oriented bistellar chains and PL homeomorphisms. [The surface comparison](../QuantumTopology/Surface.lean) also accepts the open mate and ribbon laws to establish sphericality. The array contraction and the finite-group formula each have their own input types. Their comparison with this triangulation formula remains open.
 
 The ordered presentation quotient does not impose manifold link conditions or identify move equivalence with PL homeomorphism. A proof using arbitrary PL manifolds would need this comparison. The boundary operators and their sewing laws supply part of a finite-group symmetry theory. Constructing a higher bordism functor with units, duals and coherent defect composition remains open.

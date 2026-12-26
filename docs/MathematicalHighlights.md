@@ -631,8 +631,8 @@ $$
 Thus every twist for $S_3$ gives $1/6$ on this presentation. With boundary, the
 [transfer matrices](../CatLib/TwoCategory/StateSum/Pointed/Transfer.lean) compose by
 matrix multiplication. The [scope of the invariant](../CatLib/TwoCategory/StateSum.md#scope-of-the-invariant)
-distinguishes the pointed invariance proof from the general 10j construction, where
-the nonpointed bistellar identities remain open.
+also describes the [nonpointed PL invariant](../CatLib/TwoCategory/StateSum/Invariant.lean)
+for spherical prefusion 2-categories and singular combinatorial four-manifolds.
 
 ## Try CatLib
 

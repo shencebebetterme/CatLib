@@ -11,8 +11,8 @@ public import CatLib.TwoCategory
 
 Read alongside [arXiv:1812.11933](https://arxiv.org/abs/1812.11933).
 See also [paper 87 on simple objects and loops](../../docs/papers/Higher.md#p87).
-The [proof guide](README.md) records hypotheses, partial
-results and open steps toward Theorem 3.3.13. Composition in Lean runs
+The [proof guide](README.md) records the hypotheses and the
+proof of Theorem 3.3.13. Composition in Lean runs
 from left to right.
 -/
 
@@ -109,6 +109,21 @@ open CatLib.TwoCategory.StateSum.TenJ
 #check Geometry.partition_back
 #check Geometry.partition_ribbon
 #check Incidence.evaluate
+
+/- Theorem 3.3.13. Singular oriented PL four-manifolds and arbitrary label skeletons. -/
+#check FinitePresemisimple.isSimple_iff
+#check Gray.IsPrefusion.semistrict
+#check Surface.ofStrict_frontCap
+#check Surface.ofStrict_backCap
+#check Surface.isSpherical_of_mates
+#check Gray.IsPrefusion.finite_states
+#check Gray.IsPrefusion.stateSum_dual_basis
+#check Gray.IsPrefusion.stateSumWith_independent
+#check Gray.IsPrefusion.stateSumWith_bistellar
+#check Gray.IsPrefusion.stateSumWith_pl
+#check Gray.IsPrefusion.stateSum_pl
+#check Gray.IsPrefusion.stateSum_pl_of_mates
+#check Gray.IsPrefusion.existsUnique_stateSum
 
 /- §4.1.4. Keep edge objects fixed and change the triangle representatives. -/
 #check Simplex.Change.form_invariance

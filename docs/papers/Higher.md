@@ -99,7 +99,7 @@ For a coherent action of a finite group whose order is invertible on Hom groups,
 
 [Strong](../../CatLib/TwoCategory/Strong.lean) treats the bosonic convention of [Johnson-Freyd and Yu](https://arxiv.org/abs/2010.07950). It proves the rank-one criterion, symmetry of the crossing, and over an algebraically closed field a linear braided equivalence with Vect. See [pointed classification](Structural.md#p108) for the scalar models.
 
-**Sections 2.2–3.4 and Appendix B.** Continue with [traces and dimensions](StateSum.md#p109), [the normalized 10j sum](StateSum.md#p111) and [pointed bistellar invariance](StateSum.md#p112). The general PL invariance theorem is open in Lean.
+**Sections 2.2–3.4 and Appendix B.** Continue with [traces and dimensions](StateSum.md#p109), [the normalized 10j sum](StateSum.md#p111) and [pointed bistellar invariance](StateSum.md#p112). [Theorem 3.3.13](../../CatLib/TwoCategory/StateSum/Invariant.lean) proves oriented PL invariance for spherical prefusion data on singular combinatorial four-manifolds.
 
 <a id="p88"></a>
 ### 88 · Thibault D. Décoppet, [Multifusion Categories and Finite Semisimple 2-Categories](https://arxiv.org/abs/2012.15774) (2020)

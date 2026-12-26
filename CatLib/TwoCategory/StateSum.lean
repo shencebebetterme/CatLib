@@ -6,6 +6,7 @@ Created: 2026-12-12 21:22:42 +08:00
 module
 
 public import CatLib.TwoCategory.StateSum.Incidence.SphereLinks
+public import CatLib.TwoCategory.StateSum.Invariant
 public import CatLib.TwoCategory.StateSum.Pivotal.Automatic
 public import CatLib.TwoCategory.StateSum.Pivotal.Examples
 public import CatLib.TwoCategory.StateSum.Pivotal.PivotalEquivalence
@@ -32,8 +33,9 @@ public import CatLib.TwoCategory.StateSum.Unitary.Sewing
 
 /-! # Higher traces, 10j symbols and four-dimensional state sums
 
+For an oriented singular triangulation use `Gray.IsPrefusion.stateSum`.
 For finite incidence data use `StateSum.TenJ.Geometry.partition`.
 For an ordered presentation use `StateSum.Incidence.evaluate`. For a
 finite group and fourth cohomology class use `StateSum.Presentation.ofClass`. See the [guide](StateSum.md) for
-the scope of the two constructions, moves, gauge symmetry and sewing.
+the scope of the constructions, moves, gauge symmetry and sewing.
 -/

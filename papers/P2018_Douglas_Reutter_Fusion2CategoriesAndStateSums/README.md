@@ -2,7 +2,7 @@
 
 [Paper](https://arxiv.org/abs/1812.11933) · [Lean reader](Main.lean) · [Standalone client](../../Tests/DouglasReutter.lean) · [State-sum guide](../../CatLib/TwoCategory/StateSum.md)
 
-The library computes the normalized categorical sum on fixed ordered incidence data. It proves triangle isomorphism invariance at fixed edges, invertibility of the positive shortside composite and the dimension formulas in Appendix B. **Theorem 3.3.13 remains open.**
+[Theorem 3.3.13](../../CatLib/TwoCategory/StateSum/Invariant.lean) is proved for oriented singular combinatorial four-manifolds. For a CatLib prefusion Gray monoid and spherical semistrict pivotal data, `h.stateSum_pl` identifies the two scalars under an orientation-preserving PL homeomorphism. The theorem allows different spaces, triangulations, vertex orders and simple representatives.
 
 Run `lake build papers.P2018_Douglas_Reutter_Fusion2CategoriesAndStateSums.Main` and `lake env lean Tests/DouglasReutter.lean`. The reader lists declarations in paper order. In Lean, `h ≫ g` means the paper's `g ∘ h`. Objects of hom categories are 1-morphisms and their arrows are 2-morphisms.
 
@@ -31,7 +31,15 @@ Run `lake build papers.P2018_Douglas_Reutter_Fusion2CategoriesAndStateSums.Main`
 * [Lemma 4.3.7](https://arxiv.org/pdf/1812.11933#page=90). [Short](../../CatLib/TwoCategory/StateSum/TenJ/Short.lean) constructs the equivalence from the two faces through triangle `024` to all 2-morphisms between the common boundary composites. [ShortInverse](../../CatLib/TwoCategory/StateSum/TenJ/ShortInverse.lean) computes its inverse using a dimension-weighted trace copairing after bending. [PentagonMaps](../../CatLib/TwoCategory/StateSum/TenJ/PentagonMaps.lean) constructs the positive longside map, uniquely expands it on the short path and recovers the two original oriented evaluations.
 * To finish the paper's formula for the inverse, transport the original face trace pairings across the bends of Figure 13 and identify the result with the transpose of the negative composite. For Lemma 4.3.8 the remaining step is to implement both stages of the longside diagram and identify their weighted transpose using B.7. The section proved in [Resolution](../../CatLib/TwoCategory/StateSum/TenJ/Resolution.lean) is for composition in a hom category.
 
-For [Theorem 3.3.13](https://arxiv.org/pdf/1812.11933#page=68), remaining work includes edge equivalences, ordering, general bistellar identities and the passage from combinatorial moves to oriented singular PL manifolds. The separate finite-group move theorems have a different input type.
+## The invariant of singular PL four-manifolds
+
+The [prefusion comparison](../../CatLib/QuantumTopology/Prefusion.lean) builds the partial tensor actions from the cubical tensor. It proves that simplicity of the identity agrees with the subobject criterion. The [surface comparison](../../CatLib/QuantumTopology/Surface.lean) preserves both planar traces, evaluation and coevaluation, and the two cap closures. Given `S` in the semistrict pivotal convention, one can supply `S.IsSpherical` or apply `Surface.isSpherical_of_mates` using CatLib's mate coherence and ribbon conditions.
+
+* `h.stateSum_dual_basis` permits a basis and a dual family at each tetrahedron. The contraction is unchanged when one pair is replaced.
+* `h.stateSumWith_bistellar` combines the three move identities with order independence. Applying it to the reflexive chain gives independence of the skeleton.
+* `h.stateSumWith_pl` uses singular Pachner equivalence. `h.existsUnique_stateSum` characterizes the resulting number simultaneously for every skeleton.
+
+The [proofs adapted from quantum-topology](../../upstream/quantum-topology/Canon/DouglasReutter/SingularManifold/Proofs.lean) sum directly over a triangulation. The earlier `TenJ.Geometry.partition` takes an arbitrary oriented array. Equality with that array calculation for an incidence realization is a separate comparison. The proof above bypasses the unfinished transport argument for Lemma 4.1.5.
 
 ## Appendix B
 

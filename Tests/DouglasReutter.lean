@@ -161,3 +161,36 @@ end Dimension
 #print axioms Surface.PivotalTraceData.factor_dimension
 #print axioms Surface.PivotalTraceData.total_factorization
 #print axioms Surface.Circular.sew_factorization
+
+section SingularPL
+open TriangulationB
+
+variable [CharZero k] (h : Gray.IsPrefusion k G)
+    {P : G.semistrict.PlanarPivotal} (S : SemistrictMonoidal.Pivotal P)
+    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    {T : TriangulationB X} {U : TriangulationB Y}
+    (hT : T.complex.IsSingularCombinatorialManifold 4)
+    (hU : U.complex.IsSingularCombinatorialManifold 4)
+    (o : T.Orientation 4) (o' : U.Orientation 4)
+
+-- Labels and triangulations are allowed to vary at the same time.
+example (hS : S.IsSpherical) (e : IsOrientedPLHomeomorphic o o')
+    (Ω Ω' : DouglasReutter.Skeleton G.semistrict) :
+    h.stateSumWith S hS hT o Ω = h.stateSumWith S hS hU o' Ω' := by
+  rw [← h.stateSum_eq S hS hT o Ω, ← h.stateSum_eq S hS hU o' Ω']
+  exact h.stateSum_pl S hS hT hU o o' e
+
+-- The client may supply CatLib's open mate and ribbon laws.
+include hT in
+example (m : (Surface.ofStrict S).MateCoherence) (r : (Surface.ofStrict S).Ribbon) :
+    ∃! z : k, ∀ Ω, DouglasReutter.IsStateSum h.semistrict S Ω o z :=
+  h.existsUnique_stateSum S (Surface.isSpherical_of_mates S h m r) hT o
+
+#print axioms FinitePresemisimple.isSimple_iff
+#print axioms Gray.IsPrefusion.semistrict
+#print axioms Surface.isSpherical_of_mates
+#print axioms Gray.IsPrefusion.stateSum_dual_basis
+#print axioms Gray.IsPrefusion.stateSumWith_bistellar
+#print axioms Gray.IsPrefusion.stateSum_pl
+#print axioms Gray.IsPrefusion.existsUnique_stateSum
+end SingularPL

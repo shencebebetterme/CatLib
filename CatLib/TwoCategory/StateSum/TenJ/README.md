@@ -65,7 +65,7 @@ For arbitrary channels, [Sewing](Sewing.lean) proves trace adjointness of cuttin
 
 `partition_empty` computes one. `Double.complex` gives the two orientations of a 4-simplex with five vertices, ten edges, ten triangles and five tetrahedra. `Simplex.double_apply` computes the two traced factors with the correct placements of dual vectors. `Top.double_network` and `Double.partition_eq` connect that example to the normalized sum.
 
-The categorical results use a fixed ordered incidence array with chosen edge objects and duality data. The hypotheses that make an array a triangulated manifold, independence of the edge choices, general bistellar relations and PL invariance in Theorem 3.3.13 remain open. The separate pointed development treats cocycles and changes of triangulation in that setting.
+The array calculation uses chosen edge objects and duality data. The [triangulation theorem](../Invariant.lean) establishes skeletal, basis and oriented PL invariance on singular combinatorial four-manifolds. Comparing the array contraction with that triangulation formula requires identifying their labels and incidence maps.
 
 ## Local dependencies
 

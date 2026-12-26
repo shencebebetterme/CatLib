@@ -30,6 +30,18 @@ open CatLib.TwoCategory.StateSum
 #check Incidence.geometry
 #check Incidence.evaluate
 
+/-! ## Oriented singular PL four-manifolds -/
+
+open CatLib.TwoCategory.Gray
+#check IsPrefusion.stateSum
+#check IsPrefusion.stateSum_dual_basis
+#check IsPrefusion.stateSumWith_independent
+#check IsPrefusion.stateSumWith_bistellar
+#check IsPrefusion.stateSumWith_pl
+#check IsPrefusion.stateSum_pl
+#check IsPrefusion.stateSum_pl_of_mates
+#check IsPrefusion.existsUnique_stateSum
+
 /-! ## Pointed invariance -/
 
 -- For finite gauge groups, the sum is invariant under Pachner moves and changes of cocycle representative.
