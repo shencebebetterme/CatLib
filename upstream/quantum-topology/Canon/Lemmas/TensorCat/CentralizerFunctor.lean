@@ -58,6 +58,14 @@ theorem mugerCenter_map_of_essSurj (F : B ⥤ M) [F.Braided] [F.EssSurj] {X : B}
   exact (Centralize.map F ((mugerCenter_iff B).1 hX (F.objPreimage Y))).of_iso_right
     (F.objObjPreimageIso Y)
 
+/-- A faithful braided functor reflects transparency of objects when it is essentially
+surjective; in general, an object whose image is transparent is transparent. -/
+theorem mugerCenter_of_map (F : B ⥤ M) [F.Braided] [F.Faithful] {X : B}
+    (hX : mugerCenter M (F.obj X)) : mugerCenter B X := by
+  rw [mugerCenter_iff]
+  intro Y
+  exact Centralize.of_map F ((mugerCenter_iff M).1 hX (F.obj Y))
+
 section Preadditive
 
 variable [Preadditive B] [Preadditive M]

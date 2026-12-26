@@ -36,6 +36,17 @@ theorem FPdim_of_isZero {X : C} (h : IsZero X) : FPdim X = 0 :=
 
 end ZeroMorphisms
 
+section Rep
+
+variable {k : Type u} [Field k] {G : Type u} [Group G] [Finite G] [NeZero (Nat.card G : k)]
+
+/-- The Frobenius–Perron dimension of a representation of a finite group whose order is
+invertible in `k` is its dimension. -/
+theorem FPdim_fdRep (V : FDRep k G) : FPdim V = finrank k V :=
+  GrothendieckRing.perronEigenvalue_mk_fdRep V
+
+end Rep
+
 section Fusion
 
 variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
@@ -82,6 +93,17 @@ theorem isInvertible_iff_FPdim_eq_one (X : C) : IsInvertible X ↔ FPdim X = 1 :
   · rintro ⟨Y, p, -, hη⟩
     exact GrothendieckRing.perronEigenvalue_mk_eq_one_of_isIso_coevaluation k X Y
   · exact GrothendieckRing.exists_exactPairing_isIso_of_perronEigenvalue_mk_eq_one k X
+
+/-- A fusion category is pointed exactly when all its simple objects have Frobenius–Perron
+dimension `1`. -/
+theorem isPointed_iff_forall_simple_FPdim_eq_one :
+    IsPointed C ↔ ∀ X : C, Simple X → FPdim X = 1 :=
+  forall₂_congr fun X _ => isInvertible_iff_FPdim_eq_one k X
+
+/-- A fusion category is pointed exactly when its Frobenius–Perron dimension is its rank. -/
+theorem isPointed_iff_FPdimCat_eq_rank [IsAlgClosed k] : IsPointed C ↔ FPdimCat k C = rank C :=
+  (isPointed_iff_forall_simple_FPdim_eq_one k).trans
+    (GrothendieckRing.forall_simple_perronEigenvalue_mk_eq_one_iff k)
 
 end Fusion
 

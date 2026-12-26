@@ -3,14 +3,13 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import Canon.Lemmas.Bimod.Basic
 public import Canon.Lemmas.TensorCat.LocallyFinite
 public import Canon.TensorCat.Graded
 public import Canon.TensorCat.SeparableAlgebra
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
 public import Mathlib.CategoryTheory.Abelian.SerreClass.Basic
 public import Mathlib.CategoryTheory.Adjunction.Limits
-public import Mathlib.CategoryTheory.Bicategory.End
-public import Mathlib.CategoryTheory.Monoidal.Bimod
 public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 

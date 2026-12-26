@@ -4,8 +4,8 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 public import Canon.Lemmas.DrinfeldCenter.FusionPivotal
-public import Canon.Lemmas.DrinfeldCenter.ToricSimples
 public import Canon.Lemmas.TensorCat.VecG.Pivotal
+public import Canon.Lemmas.TensorCat.VecG.ToricCenter
 
 @[expose] public section
 /-! # Modular data of the twisted quantum double of a finite group and of the toric code -/

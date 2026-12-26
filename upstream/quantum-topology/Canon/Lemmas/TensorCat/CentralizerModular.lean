@@ -8,12 +8,9 @@ The centralizer of a fusion subcategory of a modular category.
 -/
 public import Canon.Lemmas.Pivotal.DoubleCentralizer
 public import Canon.Lemmas.Semisimple.SchurFamily
-public import Canon.Lemmas.SemisimpleAbelian.FullSubcategory
-public import Canon.Lemmas.TensorCat.FullSubcategory
 public import Canon.Lemmas.TensorCat.ModularityCriterion
 public import Canon.Lemmas.TensorCat.SubcategoryCentralizer
-public import Mathlib.CategoryTheory.NatIso
-public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
+public import Canon.Lemmas.TensorCat.SubcategoryModular
 
 @[expose] public section
 /-! # Centralizers in a modular category -/

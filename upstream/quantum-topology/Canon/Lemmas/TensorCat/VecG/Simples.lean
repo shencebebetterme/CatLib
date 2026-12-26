@@ -7,14 +7,9 @@ module
 Graded vector spaces in the matrix model: the classes of simple objects, and morphisms from
 the unit object to direct sums of tensor products of one-dimensional objects.
 -/
-public import Canon.Lemmas.Semisimple.TensorClass
-public import Canon.Lemmas.TensorCat.SimpleClass
+public import Canon.Lemmas.Semisimple.HandlePower
+public import Canon.Lemmas.TensorCat.SimpleClassSum
 public import Canon.Lemmas.TensorCat.VecG.Fusion
-public import Mathlib.Algebra.BigOperators.Finprod
-public import Mathlib.CategoryTheory.Endomorphism
-public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
-public import Mathlib.GroupTheory.PresentedGroup
-public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 @[expose] public section
 /-! # The simple objects of `Vec_G^ω` up to isomorphism -/
@@ -44,6 +39,9 @@ noncomputable def simpleClassEquiv : G ≃ SimpleClass (VecG k ω) :=
       exact ⟨a.out.deg i, ((SimpleClass.mk_eq_mk_iff _ _).mpr ⟨asIso (incl a.out i)⟩).trans
         (SimpleClass.mk_out a)⟩)
 
+theorem simpleClassEquiv_apply (g : G) :
+    simpleClassEquiv k ω g = SimpleClass.mk (single k ω g) := rfl
+
 /-- The chosen representative of the class of `g` is isomorphic to the one-dimensional
 object of degree `g`. -/
 theorem nonempty_out_simpleClassEquiv_iso (g : G) :
@@ -53,6 +51,10 @@ theorem nonempty_out_simpleClassEquiv_iso (g : G) :
 /-- For a finite group there are finitely many classes of simple objects. -/
 instance finite_simpleClass [Finite G] : Finite (SimpleClass (VecG k ω)) :=
   Finite.of_equiv G (simpleClassEquiv k ω)
+
+/-- The rank of `Vec_G^ω` is the order of `G`. -/
+theorem rank_eq : rank (VecG k ω) = Nat.card G :=
+  (Nat.card_congr (simpleClassEquiv k ω)).symm
 
 end Classes
 

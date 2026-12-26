@@ -13,7 +13,21 @@ public import Mathlib.CategoryTheory.Bicategory.End
 public import Mathlib.CategoryTheory.Monoidal.Bimod
 
 @[expose] public section
-/-! # The internal Hom functor and the modules over the internal endomorphisms -/
+/-!
+# The internal Hom functor and the modules over the internal endomorphisms
+
+Let a monoidal category `C` act on a category `M`, and let `ih n` be an internal Hom from a
+fixed object `m` to `n`, for every object `n` of `M`.
+
+* `TensorCat.Ostrik.ihom ih : M ⥤ C`: the functor `n ↦ Hom(m, n)`; the image of `f : n ⟶ n'` is
+  `ihomMap ih f`, the morphism that carries the evaluation to the evaluation followed by `f`
+  (`ihomMap_ev`). It is additive and linear when the action is.
+* `TensorCat.Ostrik.endMon ih : Mon C`: the algebra `Hom(m, m)` of internal endomorphisms.
+* `TensorCat.Ostrik.ract ih n`: the right action `Hom(m, n) ⊗ Hom(m, m) ⟶ Hom(m, n)`, the
+  multiplication of internal Homs; it is natural in `n` (`ract_ihomMap`).
+* `TensorCat.Ostrik.toRightMod ih : M ⥤ Bimod (Mon.trivial C) (endMon ih)`: the functor from
+  `M` to the right modules of the algebra, `n ↦ Hom(m, n)`.
+-/
 
 universe w v u v₂ u₂
 
@@ -84,6 +98,43 @@ theorem ract_ihomMap {n n' : M} (f : n ⟶ n') :
   rw [comp_actionHomLeft, Category.assoc, ihomMap_ev, ract_ev_assoc, comp_actionHomLeft,
     Category.assoc, ract_ev, whiskerRight_actionHomLeft, Category.assoc, Category.assoc,
     Iso.inv_hom_id_assoc, ← action_exchange_assoc, ihomMap_ev]
+
+/-- The object `Hom(m, n)` as a right module over the algebra of internal endomorphisms of
+`m`: a bimodule over the trivial algebra and this algebra. -/
+def rightMod (n : M) : Bimod (Mon.trivial C) (endMon ih) where
+  X := (ih n).obj
+  actLeft := (λ_ (ih n).obj).hom
+  actRight := ract ih n
+  one_actLeft := by
+    change (𝟙 (𝟙_ C)) ▷ (ih n).obj ≫ (λ_ (ih n).obj).hom = (λ_ (ih n).obj).hom
+    simp
+  left_assoc := by
+    change (λ_ (𝟙_ C)).hom ▷ (ih n).obj ≫ (λ_ (ih n).obj).hom =
+      (α_ (𝟙_ C) (𝟙_ C) (ih n).obj).hom ≫ 𝟙_ C ◁ (λ_ (ih n).obj).hom ≫ (λ_ (ih n).obj).hom
+    monoidal
+  actRight_one := InternalHom.comp_unit _ _
+  right_assoc := by
+    change (ih n).obj ◁ InternalHom.comp (ih m) (ih m) (ih m) ≫ ract ih n =
+      (α_ (ih n).obj (ih m).obj (ih m).obj).inv ≫ ract ih n ▷ (ih m).obj ≫ ract ih n
+    rw [ract, InternalHom.comp_assoc (ih m) (ih m) (ih n) (ih m) (ih n) (ih n),
+      Iso.inv_hom_id_assoc]
+  middle_assoc := by
+    change (λ_ (ih n).obj).hom ▷ (ih m).obj ≫ ract ih n =
+      (α_ (𝟙_ C) (ih n).obj (ih m).obj).hom ≫ 𝟙_ C ◁ ract ih n ≫ (λ_ (ih n).obj).hom
+    rw [leftUnitor_naturality, ← Category.assoc]
+    congr 1
+    monoidal
+
+/-- The functor from `M` to the right modules of the algebra of internal endomorphisms of `m`,
+`n ↦ Hom(m, n)`. -/
+def toRightMod : M ⥤ Bimod (Mon.trivial C) (endMon ih) where
+  obj n := rightMod ih n
+  map f :=
+    { hom := ihomMap ih f
+      left_act_hom := (leftUnitor_naturality _).symm
+      right_act_hom := ract_ihomMap ih f }
+  map_id n := Bimod.hom_ext _ _ (ihomMap_id ih n)
+  map_comp f g := Bimod.hom_ext _ _ (ihomMap_comp ih f g)
 
 end Functor
 

@@ -6,13 +6,7 @@ module
 /-
 The matrix of a half-braiding at a one-dimensional graded vector space.
 -/
-public import Canon.Lemmas.DrinfeldCenter.ToricSimples
-public import Canon.Lemmas.TensorCat.VecG.Fusion
-public import Mathlib.Algebra.Group.Prod
-public import Mathlib.Algebra.Group.Subgroup.Basic
-public import Mathlib.CategoryTheory.EssentialImage
-public import Mathlib.CategoryTheory.Monoidal.Functor
-public import Mathlib.Tactic.Abel
+public import Canon.Lemmas.TensorCat.VecG.CenterLift
 
 @[expose] public section
 /-! # The matrix of a half-braiding at a line -/

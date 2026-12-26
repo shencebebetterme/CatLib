@@ -7,21 +7,12 @@ module
 Restriction of graded vector spaces with twisted associator to the kernel of a
 homomorphism.
 -/
-public import Canon.Lemmas.TensorCat.Equivalence.Linear
+public import Canon.Lemmas.TensorCat.Equivalence.Tensor
+public import Canon.Lemmas.TensorCat.Grading
+public import Canon.Lemmas.TensorCat.SubcategoryLift
 public import Canon.Lemmas.TensorCat.VecG.Fusion
-public import Canon.TensorCat.Functor
+public import Canon.Lemmas.TensorCat.VecG.Pushforward
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
-public import Mathlib.Algebra.Group.Basic
-public import Mathlib.CategoryTheory.EssentialImage
-public import Mathlib.CategoryTheory.Monoidal.Functor
-public import Mathlib.CategoryTheory.Monoidal.Preadditive
-public import Mathlib.CategoryTheory.Monoidal.Rigid.OfEquivalence
-public import Mathlib.CategoryTheory.Monoidal.Subcategory
-public import Mathlib.CategoryTheory.ObjectProperty.Basic
-public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
-public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
-public import Mathlib.CategoryTheory.ObjectProperty.Kernels
-public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.GroupTheory.Abelianization.Finite
 public import Mathlib.GroupTheory.FiniteAbelian.Basic
 public import Mathlib.GroupTheory.Solvable

@@ -46,6 +46,51 @@ theorem isZero_comp_right_of_add {a b c : B} (f : a ⟶ b) {g : b ⟶ c} (hg : I
 
 end Left
 
+section Right
+
+variable (hr : ∀ {a b c : B} {f g : a ⟶ b} (η θ : f ⟶ g) (h : b ⟶ c),
+  (η + θ) ▷ h = η ▷ h + θ ▷ h)
+
+include hr
+
+/-- If whiskering on the right is additive, it carries the zero 2-morphism to zero. -/
+theorem zero_whiskerRight_of_add {a b c : B} (f g : a ⟶ b) (h : b ⟶ c) :
+    (0 : f ⟶ g) ▷ h = 0 := by
+  have := hr (0 : f ⟶ g) 0 h
+  rwa [add_zero, left_eq_add] at this
+
+/-- If whiskering on the right is additive, composition with `h` after carries a binary bicone
+on `P` and `Q` to one on `P ≫ h` and `Q ≫ h`. -/
+def whiskerRightBinaryBicone {a b c : B} {P Q : a ⟶ b} (t : BinaryBicone P Q) (h : b ⟶ c) :
+    BinaryBicone (P ≫ h) (Q ≫ h) where
+  pt := t.pt ≫ h
+  fst := t.fst ▷ h
+  snd := t.snd ▷ h
+  inl := t.inl ▷ h
+  inr := t.inr ▷ h
+  inl_fst := by rw [← comp_whiskerRight, t.inl_fst, id_whiskerRight]
+  inl_snd := by rw [← comp_whiskerRight, t.inl_snd, zero_whiskerRight_of_add hr]
+  inr_fst := by rw [← comp_whiskerRight, t.inr_fst, zero_whiskerRight_of_add hr]
+  inr_snd := by rw [← comp_whiskerRight, t.inr_snd, id_whiskerRight]
+
+/-- If whiskering on the right is additive, composition with `h` after carries a direct sum of
+`P` and `Q` to a direct sum of `P ≫ h` and `Q ≫ h`. -/
+def whiskerRightBinaryBiconeIsBilimit {a b c : B} {P Q : a ⟶ b} {t : BinaryBicone P Q}
+    (ht : t.IsBilimit) (h : b ⟶ c) : (whiskerRightBinaryBicone hr t h).IsBilimit :=
+  isBinaryBilimitOfTotal _ (by
+    change t.fst ▷ h ≫ t.inl ▷ h + t.snd ▷ h ≫ t.inr ▷ h = 𝟙 (t.pt ≫ h)
+    rw [← comp_whiskerRight, ← comp_whiskerRight, ← hr, IsBilimit.binary_total ht, id_whiskerRight])
+
+/-- If whiskering on the right is additive, composition distributes over direct sums of
+1-morphisms on the left: `(P ⊞ Q) ≫ h ≅ (P ≫ h) ⊞ (Q ≫ h)`. -/
+noncomputable def biprodWhiskerRightIso {a b c : B} (P Q : a ⟶ b) (h : b ⟶ c)
+    [HasBinaryBiproduct P Q] [HasBinaryBiproduct (P ≫ h) (Q ≫ h)] :
+    (P ⊞ Q) ≫ h ≅ (P ≫ h) ⊞ (Q ≫ h) :=
+  biprod.uniqueUpToIso _ _
+    (whiskerRightBinaryBiconeIsBilimit hr (BinaryBiproduct.isBilimit P Q) h)
+
+end Right
+
 end Bicategory
 
 end CategoryTheory

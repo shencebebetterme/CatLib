@@ -28,6 +28,14 @@ section ZeroMorphisms
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C]
 
+open ZeroObject in
+/-- A simple object has finite length, provided the category has a zero object: the
+series is `0 ⊂ X`. -/
+theorem HasFiniteLength.of_simple [HasZeroObject C] (X : C) [Simple X] : HasFiniteLength X := by
+  refine HasFiniteLength.step (0 : (0 : C) ⟶ X) (𝟙 X) (by simp) inferInstance ?_
+    (HasFiniteLength.zero _ (isZero_zero C)) inferInstance
+  exact ⟨CokernelCofork.IsColimit.ofId _ rfl⟩
+
 end ZeroMorphisms
 
 section Preadditive
@@ -66,6 +74,35 @@ theorem hasFiniteLength_iff_exists_compositionValue [HasZeroMorphisms C] {A : Ty
     exact ha.induction HasFiniteLength.zero HasFiniteLength.step
 
 variable [Abelian C]
+
+/-- In an abelian category, a subobject of an object of finite length has finite length. -/
+theorem HasFiniteLength.of_mono {X Y : C} (f : X ⟶ Y) [Mono f] (h : HasFiniteLength Y) :
+    HasFiniteLength X := by
+  obtain ⟨n, hn⟩ := (hasFiniteLength_iff_exists_compositionValue (fun _ : C => (1 : ℕ)) Y).1 h
+  exact (hasFiniteLength_iff_exists_compositionValue _ X).2 (hn.exists_of_mono f)
+
+/-- In an abelian category, a quotient of an object of finite length has finite length. -/
+theorem HasFiniteLength.of_epi {X Y : C} (f : X ⟶ Y) [Epi f] (h : HasFiniteLength X) :
+    HasFiniteLength Y := by
+  obtain ⟨n, hn⟩ := (hasFiniteLength_iff_exists_compositionValue (fun _ : C => (1 : ℕ)) X).1 h
+  exact (hasFiniteLength_iff_exists_compositionValue _ Y).2 (hn.exists_of_epi f)
+
+/-- In an abelian category, the middle term of a short exact sequence has finite length
+exactly when both ends have finite length. -/
+theorem hasFiniteLength_iff_of_shortExact {S : ShortComplex C} (hS : S.ShortExact) :
+    HasFiniteLength S.X₂ ↔ HasFiniteLength S.X₁ ∧ HasFiniteLength S.X₃ := by
+  constructor
+  · intro h
+    have := hS.mono_f
+    have := hS.epi_g
+    exact ⟨h.of_mono S.f, h.of_epi S.g⟩
+  · rintro ⟨h₁, h₃⟩
+    obtain ⟨n, hn⟩ :=
+      (hasFiniteLength_iff_exists_compositionValue (fun _ : C => (1 : ℕ)) S.X₁).1 h₁
+    obtain ⟨m, hm⟩ :=
+      (hasFiniteLength_iff_exists_compositionValue (fun _ : C => (1 : ℕ)) S.X₃).1 h₃
+    exact (hasFiniteLength_iff_exists_compositionValue _ S.X₂).2
+      ⟨n + m, CompositionValue.of_shortExact hS hn hm⟩
 
 /-- In an abelian category, an object has finite length exactly when it is Artinian and
 Noetherian: its subobjects satisfy the descending and the ascending chain condition. -/

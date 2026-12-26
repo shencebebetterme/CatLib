@@ -50,6 +50,14 @@ theorem preservesFiniteColimits_of_isSemisimple_of_isLocallyFinite :
   subst ha
   exact preservesFiniteColimits_of_isSemisimple k F
 
+include k in
+/-- Every object of a semisimple locally finite category is projective. -/
+theorem projective_of_isSemisimple_of_isLocallyFinite (X : C) : Projective X := by
+  obtain ⟨a, ha⟩ := IsLocallyFinite.abelian (k := k) (C := C)
+  subst ha
+  exact CategoryTheory.Semisimple.projective_of_isSemisimple
+    (fun X => IsSemisimple.isSemisimpleObject X) X
+
 end Semisimple
 
 end TensorCat

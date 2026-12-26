@@ -216,6 +216,25 @@ theorem bijective_algebraMap_end_fullSubcategory (X : K.FullSubcategory)
 variable [MonoidalCategory C] [K.IsMonoidal] [K.IsStableUnderRetracts]
   [K.IsClosedUnderFiniteProducts]
 
+/-- A full subcategory of a multifusion category that contains the unit object, is stable
+under tensor products, retracts and finite direct sums, and is rigid, is a multifusion
+category. -/
+theorem isMultifusion_fullSubcategory [h : IsMultifusion k C]
+    (hrigid : Nonempty (RigidCategory K.FullSubcategory)) :
+    IsMultifusion k K.FullSubcategory := by
+  have h1 := isFiniteAbelian_fullSubcategory k K
+  have h2 := isSemisimple_fullSubcategory k K
+  have hadd : MonoidalPreadditive C := h.monoidalPreadditiveB
+  have hlin : MonoidalLinear k C := h.monoidalLinear
+  exact
+    { toIsLocallyFinite := h1.toIsLocallyFinite
+      rigid := hrigid
+      monoidalPreadditiveB := inferInstance
+      monoidalLinear := inferInstance
+      enoughProjectives := h1.enoughProjectives
+      finite_simples := h1.finite_simples
+      isSemisimpleObject := h2.isSemisimpleObject }
+
 end Tensor
 
 end SemisimpleAbelian

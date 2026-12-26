@@ -7,8 +7,7 @@ module
 In a Deligne tensor product with a semisimple factor over a perfect field, every object is a
 retract of a pure tensor.
 -/
-public import Canon.Lemmas.Frobenius.ClassicallySeparable
-public import Canon.Lemmas.TensorCat.Finite.DeligneHom
+public import Canon.Lemmas.TensorCat.Dual.DeligneSemisimple
 public import Canon.Lemmas.TensorCat.FiniteModules.Restriction
 
 @[expose] public section

@@ -6,11 +6,9 @@ module
 /-
 Graded vector spaces inside the Drinfeld centre of graded vector spaces, and the toric code.
 -/
-public import Canon.Lemmas.DrinfeldCenter.ToricSimples
 public import Canon.Lemmas.TensorCat.VecG.Fusion
-public import Canon.TensorCat.VecG.Braided
-public import Mathlib.CategoryTheory.EssentialImage
-public import Mathlib.CategoryTheory.Monoidal.Functor
+public import Canon.Lemmas.TensorCat.VecG.Pushforward
+public import Canon.Lemmas.TensorCat.VecG.ToricCenter
 
 @[expose] public section
 /-! # Graded vector spaces inside the Drinfeld centre of graded vector spaces -/

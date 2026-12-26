@@ -45,6 +45,11 @@ noncomputable def toModuleCat : VecG k ω ⥤ ModuleCat.{u} k where
 
 variable {ω}
 
+instance toModuleCat_additive : (toModuleCat ω).Additive where
+  map_add {_ _} s t := by
+    ext1
+    exact map_add Matrix.toLinearMapRight' (mat s) (mat t)
+
 instance toModuleCat_linear : (toModuleCat ω).Linear k where
   map_smul {X Y} t a := by
     ext x
@@ -52,6 +57,10 @@ instance toModuleCat_linear : (toModuleCat ω).Linear k where
     change ∑ i, x i * (a * mat t i j) = a * ∑ i, x i * mat t i j
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun i _ => mul_left_comm _ _ _
+
+instance toModuleCat_faithful : (toModuleCat ω).Faithful where
+  map_injective h :=
+    mat_injective (Matrix.toLinearMapRight'.injective (congrArg ModuleCat.Hom.hom h))
 
 end Coordinates
 

@@ -12,6 +12,20 @@ namespace groupCohomology
 
 variable {G A : Type*} [CommGroup G] [CommGroup A]
 
+namespace IsAbelianMulCocycle₃
+
+variable {ω : G → G → G → A} {c : G → G → A}
+
+/-- Abelian 3-cocycles pull back along group homomorphisms. -/
+theorem comp {H : Type*} [CommGroup H] (h : IsAbelianMulCocycle₃ ω c) (f : H →* G) :
+    IsAbelianMulCocycle₃ (fun x y z => ω (f x) (f y) (f z)) (fun x y => c (f x) (f y)) := by
+  refine ⟨fun g₁ g₂ g₃ g₄ => ?_, fun g₁ g₂ g₃ => ?_, fun g₁ g₂ g₃ => ?_⟩
+  · simpa only [map_mul] using h.1 (f g₁) (f g₂) (f g₃) (f g₄)
+  · simpa only [map_mul] using h.2.1 (f g₁) (f g₂) (f g₃)
+  · simpa only [map_mul] using h.2.2 (f g₁) (f g₂) (f g₃)
+
+end IsAbelianMulCocycle₃
+
 /-- With trivial `ω`, the pair `(1, c)` is an abelian 3-cocycle exactly when `c` is a
 bicharacter. -/
 theorem isAbelianMulCocycle₃_one_left_iff (c : G → G → A) :

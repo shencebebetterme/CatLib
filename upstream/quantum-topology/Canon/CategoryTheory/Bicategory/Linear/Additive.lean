@@ -50,6 +50,35 @@ class IsLocallyAdditive : Prop where
 
 attribute [instance] IsLocallyAdditive.homBiproducts
 
+/-- A *direct sum* of two objects `X₁` and `X₂` of a bicategory with preadditive categories of
+1-morphisms: an object `pt` with inclusions `ι₁`, `ι₂` and projections `π₁`, `π₂` such that
+`ι₁ ≫ π₁` and `ι₂ ≫ π₂` are isomorphic to identity 1-morphisms, `ι₁ ≫ π₂` and `ι₂ ≫ π₁` are zero
+1-morphisms, and the identity 1-morphism of `pt` is isomorphic to a biproduct of `π₁ ≫ ι₁` and
+`π₂ ≫ ι₂`. -/
+structure BinaryDirectSum (X₁ X₂ : B) where
+  pt : B
+  ι₁ : X₁ ⟶ pt
+  ι₂ : X₂ ⟶ pt
+  π₁ : pt ⟶ X₁
+  π₂ : pt ⟶ X₂
+  ιπ₁ : ι₁ ≫ π₁ ≅ 𝟙 X₁
+  ιπ₂ : ι₂ ≫ π₂ ≅ 𝟙 X₂
+  isZero_ι₁_π₂ : IsZero (ι₁ ≫ π₂)
+  isZero_ι₂_π₁ : IsZero (ι₂ ≫ π₁)
+  bicone : BinaryBicone (π₁ ≫ ι₁) (π₂ ≫ ι₂)
+  isBilimit : bicone.IsBilimit
+  biconeIso : bicone.pt ≅ 𝟙 pt
+
+variable (B) in
+/-- A locally additive bicategory *has finite direct sums* when it has an object whose identity
+1-morphism is zero and every two of its objects have a direct sum.
+
+See more: douglas-reutter-fusion-2-categories-4-manifolds p.13
+Convention: stated for preadditive categories of 1-morphisms, with no ground field; a zero object is recognised by its identity 1-morphism being zero, which for locally additive bicategories is the same as having a trivial category of endomorphisms. -/
+class HasFiniteDirectSums : Prop extends IsLocallyAdditive B where
+  exists_isZero : ∃ Z : B, IsZero (𝟙 Z)
+  nonempty_binaryDirectSum (X₁ X₂ : B) : Nonempty (BinaryDirectSum X₁ X₂)
+
 variable (B) in
 /-- A bicategory with preadditive categories of 1-morphisms is *locally semisimple* when it is
 locally additive and each of its categories of 1-morphisms is a semisimple category.

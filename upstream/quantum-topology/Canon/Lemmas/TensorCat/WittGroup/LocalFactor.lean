@@ -185,6 +185,40 @@ def liftMonoidalOfSlide : (lift Φ e he₁ he₂).Monoidal :=
 
 end LiftMonoidal
 
+section LiftBraided
+
+variable {P : Type u} [Category.{v} P] [MonoidalCategory P] [BraidedCategory P]
+  {M : Type u₂} [Category.{v₂} M] [MonoidalCategory M] [BraidedCategory M]
+  (Φ : P ⥤ M) [Φ.Braided] {E : P} (e : Φ.obj E ⟶ 𝟙_ M)
+
+/-- Evaluating the factor `E` is compatible with a right factor. -/
+theorem μ_slide_evalAt (V W : P) :
+    Functor.LaxMonoidal.μ Φ (V ⊗ E) W ≫ Φ.map (slide E V W) ≫ evalAt Φ e (V ⊗ W) =
+      evalAt Φ e V ▷ Φ.obj W ≫ Functor.LaxMonoidal.μ Φ V W := by
+  have hb : Functor.LaxMonoidal.μ Φ E W ≫ Φ.map (β_ W E).inv =
+      (β_ (Φ.obj W) (Φ.obj E)).inv ≫ Functor.LaxMonoidal.μ Φ W E := by
+    rw [← cancel_mono (Φ.map (β_ W E).hom), Category.assoc, Category.assoc,
+      Functor.LaxBraided.braided, Iso.inv_hom_id_assoc, ← Functor.map_comp, Iso.inv_hom_id,
+      Φ.map_id, Category.comp_id]
+  rw [← cancel_epi (Functor.LaxMonoidal.μ Φ V E ▷ Φ.obj W), slide, Functor.map_comp,
+    Functor.map_comp, Category.assoc, Category.assoc, Functor.LaxMonoidal.associativity_assoc,
+    ← Functor.LaxMonoidal.μ_natural_right_assoc, ← whiskerLeft_comp_assoc, hb,
+    μ_associator_inv_evalAt, ← whiskerLeft_comp_assoc, Category.assoc, μ_evalAt,
+    ← comp_whiskerRight_assoc, μ_evalAt,
+    ← BraidedCategory.braiding_inv_naturality_left_assoc, braiding_inv_tensorUnit_right]
+  monoidal
+
+variable [MonObj E] [IsCommMonObj E]
+  (he₁ : Functor.LaxMonoidal.ε Φ ≫ Φ.map η[E] ≫ e = 𝟙 (𝟙_ M))
+  (he₂ : Functor.LaxMonoidal.μ Φ E E ≫ Φ.map μ[E] ≫ e = (e ⊗ₘ e) ≫ (λ_ (𝟙_ M)).hom)
+
+/-- The functor on free modules of a braided functor is monoidal. -/
+@[instance_reducible]
+def liftMonoidal : (lift Φ e he₁ he₂).Monoidal :=
+  liftMonoidalOfSlide Φ e he₁ he₂ (μ_slide_evalAt Φ e)
+
+end LiftBraided
+
 end FreeMod
 
 variable (k : Type w) [Field k] [IsAlgClosed k]

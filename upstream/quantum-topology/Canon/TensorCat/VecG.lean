@@ -255,6 +255,8 @@ theorem mat_zero : mat (0 : X ⟶ Y) = 0 := rfl
 
 theorem mat_add (f g : X ⟶ Y) : mat (f + g) = mat f + mat g := rfl
 
+theorem mat_neg (f : X ⟶ Y) : mat (-f) = -mat f := rfl
+
 theorem mat_smul (a : k) (f : X ⟶ Y) : mat (a • f) = a • mat f := rfl
 
 theorem add_comp' (f f' : X ⟶ Y) (g : Y ⟶ Z) : (f + f') ≫ g = f ≫ g + f' ≫ g := by
@@ -694,6 +696,10 @@ theorem tensor_deg (X Y : VecG k ω) (p : X.ι × Y.ι) :
     (X ⊗ Y).deg p = X.deg p.1 * Y.deg p.2 := rfl
 
 theorem unit_deg (u : PUnit) : (𝟙_ (VecG k ω)).deg u = 1 := rfl
+
+theorem mat_tensorHom {X₁ Y₁ X₂ Y₂ : VecG k ω} (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂)
+    (p : X₁.ι × X₂.ι) (q : Y₁.ι × Y₂.ι) :
+    mat (f ⊗ₘ g) p q = mat f p.1 q.1 * mat g p.2 q.2 := rfl
 
 theorem associator_hom_eq (X Y Z : VecG k ω) :
     (α_ X Y Z).hom = mono (Equiv.prodAssoc X.ι Y.ι Z.ι) (degPreserving_prodAssoc X Y Z)

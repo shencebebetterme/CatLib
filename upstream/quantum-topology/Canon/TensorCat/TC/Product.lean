@@ -8,15 +8,11 @@ The Deligne tensor product of finite tensor categories and of finite bimodule ca
 as relations: the monoidal product of objects and of 1-morphisms of the 3-category of
 finite tensor categories.
 -/
+public import Canon.Lemmas.TensorCat.Vec
 public import Canon.TensorCat.DeligneTensor
 public import Canon.TensorCat.TC.Cells
-public import Mathlib.Algebra.Category.FGModuleCat.Abelian
 public import Mathlib.CategoryTheory.Functor.Currying
 public import Mathlib.CategoryTheory.Monoidal.Functor
-public import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
-public import Mathlib.CategoryTheory.Preadditive.Biproducts
-public import Mathlib.LinearAlgebra.Dimension.Free
-public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 @[expose] public section
 /-! # The monoidal product of finite tensor categories and of finite bimodule categories -/

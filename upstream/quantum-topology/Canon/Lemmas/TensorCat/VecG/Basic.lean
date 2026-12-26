@@ -54,6 +54,19 @@ theorem mat_sum_apply {J : Type*} (s : Finset J) (f : J → (X ⟶ Y)) (i : X.ι
     mat (∑ l ∈ s, f l) i j = ∑ l ∈ s, mat (f l) i j := by
   rw [mat_sum, Matrix.sum_apply]
 
+/-- Every basis vector of the target of an isomorphism has the degree of a basis vector of
+the source. -/
+theorem exists_deg_eq_of_iso [Nontrivial k] (e : X ≅ Y) (j : Y.ι) :
+    ∃ i : X.ι, X.deg i = Y.deg j := by
+  by_contra h
+  have h0 : ∀ i : X.ι, mat e.hom i j = 0 := fun i =>
+    mat_eq_zero e.hom (fun hij => h ⟨i, hij⟩)
+  have h1 := congrArg (fun f => mat f j j) e.inv_hom_id
+  simp only [mat_id_apply_self] at h1
+  rw [mat_comp_apply] at h1
+  simp only [h0, mul_zero, Finset.sum_const_zero] at h1
+  exact zero_ne_one h1
+
 /-- A diagonal morphism is the identity exactly when all its scalars are `1`. -/
 theorem mono_refl_eq_id_iff (X : VecG k ω) (s : X.ι → k) :
     mono (Equiv.refl X.ι) (Obj.DegPreserving.refl X) s = 𝟙 X ↔ ∀ i, s i = 1 := by

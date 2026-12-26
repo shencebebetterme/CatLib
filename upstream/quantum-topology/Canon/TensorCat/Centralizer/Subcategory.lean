@@ -67,4 +67,18 @@ instance centralizer_leftRigidCategory [LeftRigidCategory C] (P : ObjectProperty
           evaluation_coevaluation' := ObjectProperty.hom_ext _
             (ExactPairing.evaluation_coevaluation (ᘁX.obj) X.obj) } }
 
+/-- The Müger centre of a right rigid braided category is right rigid. -/
+instance mugerCenter_rightRigidCategory [RightRigidCategory C] :
+    RightRigidCategory (mugerCenter C).FullSubcategory :=
+  centralizer_rightRigidCategory ⊤
+
+/-- The Müger centre of a left rigid braided category is left rigid. -/
+instance mugerCenter_leftRigidCategory [LeftRigidCategory C] :
+    LeftRigidCategory (mugerCenter C).FullSubcategory :=
+  centralizer_leftRigidCategory ⊤
+
+/-- The Müger centre of a rigid braided category is rigid. -/
+instance mugerCenter_rigidCategory [RigidCategory C] :
+    RigidCategory (mugerCenter C).FullSubcategory where
+
 end TensorCat

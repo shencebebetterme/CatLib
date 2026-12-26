@@ -141,6 +141,10 @@ theorem isFusion (h : IsTensorEquivalent k C D) [IsFusion k C] : IsFusion k D :=
   obtain ⟨e, _, _, _⟩ := (isTensorEquivalent_iff k C D).1 h
   exact IsFusion.of_equivalence k e
 
+/-- Tensor equivalent categories are fusion categories together. -/
+theorem isFusion_iff (h : IsTensorEquivalent k C D) : IsFusion k C ↔ IsFusion k D :=
+  ⟨fun _ => h.isFusion, fun _ => h.symm.isFusion⟩
+
 end IsTensorEquivalent
 
 end TensorCat

@@ -101,6 +101,13 @@ theorem IsFiniteAbelian.of_equivalence (e : C ≌ D) [e.functor.Additive] [e.fun
     enoughProjectives := e.enoughProjectives_iff.1 (IsFiniteAbelian.enoughProjectives k)
     finite_simples := finite_simples_of_equivalence e (IsFiniteAbelian.finite_simples k) }
 
+/-- Linearly equivalent categories are finite linear abelian categories together. -/
+theorem isFiniteAbelian_congr (e : C ≌ D) [e.functor.Additive] [e.functor.Linear k] :
+    IsFiniteAbelian k C ↔ IsFiniteAbelian k D :=
+  haveI : e.symm.functor.Additive := e.inverse_additive
+  haveI : e.symm.functor.Linear k := Equivalence.inverseLinear (R := k) e
+  ⟨fun _ => IsFiniteAbelian.of_equivalence k e, fun _ => IsFiniteAbelian.of_equivalence k e.symm⟩
+
 end Finite
 
 end TensorCat

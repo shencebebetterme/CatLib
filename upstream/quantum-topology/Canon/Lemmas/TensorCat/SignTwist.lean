@@ -86,6 +86,10 @@ theorem signTwist_comp_self [CharZero k] (s : X ⟶ X) (t : Y ⟶ Y) (hs : s ≫
     (by rw [← MonoidalCategory.whiskerLeft_comp, ht, MonoidalCategory.whiskerLeft_id])
     (whisker_exchange s t).symm
 
+theorem signTwist_id_left [CharZero k] (t : Y ⟶ Y) : signTwist k (𝟙 X) t = 𝟙 (X ⊗ Y) := by
+  simp only [signTwist, signPoly, id_whiskerRight, Category.id_comp]
+  module
+
 theorem signTwist_neg_id_neg_id [CharZero k] [MonoidalPreadditive C] :
     signTwist k (-𝟙 X) (-𝟙 Y) = -𝟙 (X ⊗ Y) := by
   have h1 : (-𝟙 X) ▷ Y = -𝟙 (X ⊗ Y) := by

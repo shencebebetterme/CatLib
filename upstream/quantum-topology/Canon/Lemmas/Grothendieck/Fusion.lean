@@ -284,6 +284,37 @@ theorem perronEigenvalue_mk_eq_one_of_isIso_coevaluation (X Y : C) [ExactPairing
     [IsIso (η_ X Y)] : perronEigenvalue (mk X : GrothendieckRing C) = 1 :=
   perronEigenvalue_mk_eq_one_of_tensor_iso_unit k (asIso (η_ X Y)).symm
 
+/-- In a fusion category the classes of all simple objects have largest eigenvalue `1` exactly
+when the sum of the squares of these eigenvalues over the isomorphism classes of simple objects
+is the number of these classes. -/
+theorem forall_simple_perronEigenvalue_mk_eq_one_iff :
+    (∀ X : C, Simple X → perronEigenvalue (mk X : GrothendieckRing C) = 1) ↔
+      ∑ᶠ a : SimpleClass C, perronEigenvalue (mk a.out : GrothendieckRing C) ^ 2 =
+        Nat.card (SimpleClass C) := by
+  have := (inferInstance : IsFusion k C).toIsMultifusion.toIsFiniteAbelian
+  have hfin := SimpleClass.finite_of_isFiniteAbelian k C
+  cases nonempty_fintype (SimpleClass C)
+  rw [finsum_eq_sum_of_fintype, Nat.card_eq_fintype_card, Fintype.card_eq_sum_ones,
+    Nat.cast_sum]
+  have hge : ∀ a : SimpleClass C,
+      (1 : ℝ) ≤ perronEigenvalue (mk a.out : GrothendieckRing C) ^ 2 := fun a =>
+    one_le_pow₀ (one_le_perronEigenvalue_mk_of_isFusion k a.out (Simple.not_isZero _))
+  constructor
+  · intro h
+    exact Finset.sum_congr rfl fun a _ => by rw [h a.out inferInstance, one_pow, Nat.cast_one]
+  · intro h X hX
+    have hle : ∀ a ∈ (Finset.univ : Finset (SimpleClass C)),
+        ((1 : ℕ) : ℝ) ≤ perronEigenvalue (mk a.out : GrothendieckRing C) ^ 2 := fun a _ => by
+      rw [Nat.cast_one]
+      exact hge a
+    have heq := (Finset.sum_eq_sum_iff_of_le hle).1 h.symm (SimpleClass.mk X) (Finset.mem_univ _)
+    obtain ⟨e⟩ := SimpleClass.nonempty_out_mk_iso X
+    rw [← perronEigenvalue_mk_eq_of_iso e]
+    have h1 := one_le_perronEigenvalue_mk_of_isFusion k (SimpleClass.mk X).out
+      (Simple.not_isZero _)
+    rw [Nat.cast_one] at heq
+    nlinarith
+
 end Invertible
 
 end GrothendieckRing

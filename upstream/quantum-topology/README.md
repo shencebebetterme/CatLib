@@ -94,3 +94,10 @@ give an [extension with a dagger](Canon/Other/Proofs/Lemmas/Category/ModularExte
 The [comparison of unitary structures](Canon/Bridge/Proofs/TensorCat/Unitary.lean)
 corrects the signs of the dagger. The [operator norm construction](Canon/Lemmas/TensorCat/Unitarise/SemisimpleCStarNorm.lean)
 represents morphisms by matrices in orthonormal bases of morphisms from simples.
+
+R1606 [classifies multifusion 2-categories](Canon/HigherFusion/FusionTwo/Classification/Proofs.lean)
+over algebraically closed fields of characteristic zero. The proof identifies
+the map from central endomorphisms to transparent loops, descends along
+super fiber functors and compares the space of identifications with a
+homotopy pullback. The comparison uses a common map between Kan replacements
+of the superspaces of nondegenerate categories and Witt contexts.

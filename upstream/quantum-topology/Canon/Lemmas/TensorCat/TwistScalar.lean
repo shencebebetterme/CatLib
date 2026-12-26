@@ -5,10 +5,8 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 module
 public import Canon.Lemmas.Pivotal.Ribbon
 public import Canon.Lemmas.TensorCat.EndScalar
-public import Canon.Lemmas.TensorCat.SimpleClass
-public import Canon.Lemmas.TensorCat.SimpleDual
+public import Canon.Lemmas.TensorCat.FusionRules
 public import Canon.TensorCat.Modular
-public import Mathlib.LinearAlgebra.Dimension.Finite
 
 @[expose] public section
 /-! # The twist as a scalar -/

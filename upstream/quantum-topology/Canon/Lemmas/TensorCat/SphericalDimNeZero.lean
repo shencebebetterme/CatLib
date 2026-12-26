@@ -3,20 +3,11 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import Canon.Lemmas.SquaredNorm.Fusion
 public import Canon.Lemmas.TensorCat.ModularityCriterion
 public import Canon.Lemmas.TensorCat.PivotalTwistBalanced
 public import Canon.Lemmas.TensorCat.PivotalTwistTrace
 public import Canon.TensorCat.SemisimpleSpherical
-public import Mathlib.Algebra.Module.BigOperators
-public import Mathlib.Analysis.Complex.Polynomial.Basic
-public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-public import Mathlib.FieldTheory.IsAlgClosed.Basic
-public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-public import Mathlib.LinearAlgebra.Matrix.Trace
-public import Mathlib.LinearAlgebra.Projection
-public import Mathlib.LinearAlgebra.Trace
 
 @[expose] public section
 /-! # The dimension of a spherical fusion category in characteristic zero -/

@@ -7,6 +7,7 @@ module
 Central algebras: tensor categories with a central structure over a pair of braided tensor
 categories, the 1-morphisms of the Morita theory of braided tensor categories.
 -/
+public import Canon.TensorCat.BimoduleFunctor
 public import Canon.TensorCat.DeligneTensor
 public import Canon.TensorCat.ProdBraided
 public import Mathlib.Algebra.Category.ModuleCat.Basic
@@ -22,9 +23,7 @@ public import Mathlib.CategoryTheory.Functor.Currying
 public import Mathlib.CategoryTheory.Limits.Preserves.Basic
 public import Mathlib.CategoryTheory.Limits.Yoneda
 public import Mathlib.CategoryTheory.Linear.Yoneda
-public import Mathlib.CategoryTheory.Monoidal.Action.Basic
 public import Mathlib.CategoryTheory.Monoidal.Action.End
-public import Mathlib.CategoryTheory.Monoidal.Action.LinearFunctor
 public import Mathlib.CategoryTheory.Monoidal.Center
 public import Mathlib.CategoryTheory.Monoidal.Functor
 public import Mathlib.CategoryTheory.Monoidal.Linear

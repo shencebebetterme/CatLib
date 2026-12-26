@@ -39,6 +39,14 @@ theorem IsRibbon.rightMate_app (h : IsRibbon θ) (X X' : C) [ExactPairing X X'] 
   Pivotal.rightMate_eq_of_comm X (Xᘁ : C) X' (θ.hom.app X) (θ.hom.app (Xᘁ : C)) (θ.hom.app X')
     (h.2 X) (θ.hom.naturality (Pivotal.rightMate X (Xᘁ : C) X X' (𝟙 X))).symm
 
+/-- For a ribbon structure `θ` and any right dual `X'` of `X`, pairing with `θ_{X'}` on the
+dual is pairing with `θ_X` on the object. -/
+theorem IsRibbon.whiskerRight_app_comp_evaluation (h : IsRibbon θ) (X X' : C)
+    [ExactPairing X X'] :
+    θ.hom.app X' ▷ X ≫ ε_ X X' = X' ◁ θ.hom.app X ≫ ε_ X X' := by
+  rw [← h.rightMate_app X X']
+  exact Pivotal.rightMate_evaluation X X' X X' (θ.hom.app X)
+
 /-- For a ribbon structure, the mate of an endomorphism `f` of `X`, an endomorphism of any
 right dual `X'` of `X`, has the same trace as `f`. -/
 theorem ribbonTrace_rightMate (h : IsRibbon θ) (X X' : C) [ExactPairing X X'] (f : X ⟶ X) :

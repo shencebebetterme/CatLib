@@ -218,6 +218,15 @@ theorem exists_bicone_of_decomposition {X : C} {α : Type*} [Fintype α] (S : α
   refine ⟨n, e.symm, b, ⟨isBilimitOfTotal b ?_⟩, rfl⟩
   exact (Equiv.sum_comp e.symm fun a => π a ≫ ι a).trans h3
 
+/-- The endomorphisms of a retract of an object with a finite-dimensional space of
+endomorphisms form a finite-dimensional space. -/
+theorem finite_end_of_retract {X Z : C} (hX : Module.Finite k (X ⟶ X)) (i : Z ⟶ X)
+    (p : X ⟶ Z) (hip : i ≫ p = 𝟙 Z) : Module.Finite k (Z ⟶ Z) := by
+  refine Module.Finite.of_injective
+    ((Linear.leftComp k X p).comp (Linear.rightComp k Z i)) fun f g hfg => ?_
+  have h : i ≫ (p ≫ f ≫ i) ≫ p = i ≫ (p ≫ g ≫ i) ≫ p := congrArg (fun t => i ≫ t ≫ p) hfg
+  simpa only [Category.assoc, hip, Category.comp_id, reassoc_of% hip] using h
+
 /-- In a linear category with split idempotents whose morphisms are all regular, an
 object with a finite-dimensional space of endomorphisms is a finite direct sum of non-zero
 objects each of whose endomorphisms is zero or invertible. -/
@@ -233,6 +242,84 @@ theorem exists_bicone_of_regular [IsIdempotentComplete C]
   exact ⟨n, fun j => S (c j), b,
     fun j => ⟨(hS (c j)).1, eq_zero_or_isIso_of_idempotents hreg (hS (c j)).2⟩, hb,
     ⟨eqToIso hpt.symm⟩⟩
+
+/-- Over an algebraically closed field, an object whose endomorphisms are zero or
+invertible and form a finite-dimensional space has only scalar endomorphisms. -/
+theorem exists_smul_id_of_division [IsAlgClosed k] {S : C}
+    (hS : ∀ f : S ⟶ S, f = 0 ∨ IsIso f) (hfin : Module.Finite k (S ⟶ S)) (f : S ⟶ S) :
+    ∃ c : k, f = c • 𝟙 S := by
+  by_cases h0 : 𝟙 S = 0
+  · exact ⟨0, by rw [zero_smul, ← Category.comp_id f, h0, comp_zero]⟩
+  · have hiff : ∀ g : S ⟶ S, IsIso g ↔ g ≠ 0 := fun g =>
+      ⟨fun hg hg0 => h0 (by
+          have h := IsIso.inv_hom_id g
+          nth_rewrite 2 [hg0] at h
+          rw [comp_zero] at h
+          exact h.symm),
+        fun hg => (hS g).resolve_left hg⟩
+    have h1 : Module.finrank k (S ⟶ S) = 1 := finrank_endomorphism_eq_one k hiff
+    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' (𝟙 S) h0).mp h1 f
+    exact ⟨c, hc.symm⟩
+
+/-- Over an algebraically closed field, in a linear category with split idempotents whose
+morphisms are all regular, an object with a finite-dimensional space of endomorphisms is a
+finite direct sum of non-zero objects whose endomorphisms are the scalars. -/
+theorem exists_split_bicone_of_regular [IsAlgClosed k] [IsIdempotentComplete C]
+    (hreg : ∀ {X Y : C} (f : X ⟶ Y), ∃ g : Y ⟶ X, f ≫ g ≫ f = f)
+    (X : C) (hX : Module.Finite k (X ⟶ X)) :
+    ∃ (n : ℕ) (S : Fin n → C) (b : Bicone S),
+      (∀ a, 𝟙 (S a) ≠ 0 ∧ ∀ f : S a ⟶ S a, ∃ c : k, f = c • 𝟙 (S a)) ∧
+        Nonempty b.IsBilimit ∧ Nonempty (X ≅ b.pt) := by
+  obtain ⟨n, S, b, hS, hb, ⟨φ⟩⟩ := exists_bicone_of_regular k hreg X hX
+  refine ⟨n, S, b, fun a => ⟨(hS a).1, exists_smul_id_of_division k (hS a).2 ?_⟩, hb, ⟨φ⟩⟩
+  refine finite_end_of_retract k hX (b.ι a ≫ φ.inv) (φ.hom ≫ b.π a) ?_
+  rw [Category.assoc, ← Category.assoc φ.inv, Iso.inv_hom_id, Category.id_comp,
+    bicone_ι_π_self]
+
+/-- An object whose endomorphisms are scalar multiples of the identity has only zero
+and invertible endomorphisms. -/
+theorem eq_zero_or_isIso_of_scalar {S : C} (hS : ∀ f : S ⟶ S, ∃ c : k, f = c • 𝟙 S)
+    (f : S ⟶ S) : f = 0 ∨ IsIso f := by
+  obtain ⟨c, rfl⟩ := hS f
+  by_cases hc : c = 0
+  · left
+    rw [hc, zero_smul]
+  · right
+    refine ⟨c⁻¹ • 𝟙 S, ?_, ?_⟩ <;>
+      rw [Linear.smul_comp, Linear.comp_smul, Category.comp_id, smul_smul]
+    · rw [mul_inv_cancel₀ hc, one_smul]
+    · rw [inv_mul_cancel₀ hc, one_smul]
+
+/-- In a linear category whose morphisms are all regular, a non-zero morphism between two
+objects whose endomorphisms are scalar multiples of the identity is an isomorphism. -/
+theorem isIso_of_regular_of_scalar
+    (hreg : ∀ {X Y : C} (f : X ⟶ Y), ∃ g : Y ⟶ X, f ≫ g ≫ f = f)
+    {S T : C} (hS : ∀ f : S ⟶ S, ∃ c : k, f = c • 𝟙 S)
+    (hT : ∀ f : T ⟶ T, ∃ c : k, f = c • 𝟙 T) (t : S ⟶ T) (ht : t ≠ 0) : IsIso t :=
+  isIso_of_regular_of_division hreg (eq_zero_or_isIso_of_scalar k hS)
+    (eq_zero_or_isIso_of_scalar k hT) t ht
+
+/-- The conclusion of `exists_split_bicone_of_regular` in terms of inclusions and
+projections of the object itself: they are orthogonal and their composites add up to
+the identity. -/
+theorem exists_split_decomposition_of_regular [IsAlgClosed k] [IsIdempotentComplete C]
+    (hreg : ∀ {X Y : C} (f : X ⟶ Y), ∃ g : Y ⟶ X, f ≫ g ≫ f = f)
+    (X : C) (hX : Module.Finite k (X ⟶ X)) :
+    ∃ (n : ℕ) (S : Fin n → C) (ι : ∀ a, S a ⟶ X) (π : ∀ a, X ⟶ S a),
+      (∀ a, ∀ f : S a ⟶ S a, ∃ c : k, f = c • 𝟙 (S a)) ∧ (∀ a, 𝟙 (S a) ≠ 0) ∧
+        (∀ a, ι a ≫ π a = 𝟙 (S a)) ∧ (∀ a a', a ≠ a' → ι a ≫ π a' = 0) ∧
+        ∑ a, π a ≫ ι a = 𝟙 X := by
+  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨φ⟩⟩ := exists_split_bicone_of_regular k hreg X hX
+  refine ⟨n, S, fun a => b.ι a ≫ φ.inv, fun a => φ.hom ≫ b.π a, fun a => (hS a).2,
+    fun a => (hS a).1, fun a => ?_, fun a a' h => ?_, ?_⟩
+  · rw [Category.assoc, ← Category.assoc φ.inv, Iso.inv_hom_id, Category.id_comp,
+      bicone_ι_π_self]
+  · rw [Category.assoc, ← Category.assoc φ.inv, Iso.inv_hom_id, Category.id_comp,
+      bicone_ι_π_ne b h]
+  · have : ∑ a, (φ.hom ≫ b.π a) ≫ b.ι a ≫ φ.inv = φ.hom ≫ (∑ a, b.π a ≫ b.ι a) ≫ φ.inv := by
+      rw [Preadditive.sum_comp, Preadditive.comp_sum]
+      exact Finset.sum_congr rfl fun a _ => by simp only [Category.assoc]
+    rw [this, IsBilimit.total hb, Category.id_comp, Iso.hom_inv_id]
 
 end Decomposition
 

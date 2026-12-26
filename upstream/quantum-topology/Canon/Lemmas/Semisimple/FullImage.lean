@@ -177,3 +177,37 @@ theorem Decomposition.nonempty_of_sum_comp_eq_id (o : HomOrthogonal X)
 end CategoryTheory.Semisimple
 
 /-! ## The endomorphism ring of a finite direct sum of objects with scalar endomorphisms -/
+
+namespace CategoryTheory.Semisimple
+
+open Limits
+
+universe v u w
+
+variable {k : Type*} [Field k] {D : Type u} [Category.{v} D] [Preadditive D] [Linear k D]
+variable {I : Type w} {S : I → D}
+
+/-- **Semisimplicity from a Schur family.** Let `S` be a Hom-orthogonal family of nonzero
+objects with scalar endomorphisms in a category that is linear over a field, such that every
+object is a finite direct sum of members of the family. Then the category is semisimple, the
+members of the family are simple and pairwise not isomorphic, and every simple object is
+isomorphic to a member of the family. -/
+theorem isSemisimple_of_forall_decomposition (o : HomOrthogonal S)
+    (hs : ∀ i (f : S i ⟶ S i), ∃ c : k, f = c • 𝟙 (S i)) (h0 : ∀ i, 𝟙 (S i) ≠ 0)
+    (hdec : ∀ Y : D, Nonempty (Decomposition S Y)) :
+    TensorCat.IsSemisimple D ∧ (∀ i, Simple (S i)) ∧
+      (∀ i j, Nonempty (S i ≅ S j) → i = j) ∧
+      ∀ Y : D, Simple Y → ∃ i, Nonempty (Y ≅ S i) := by
+  have hsimple : ∀ i, Simple (S i) := fun i => simple_of_forall_decomposition o hs hdec i (h0 i)
+  refine ⟨⟨fun Y => ?_⟩, hsimple, fun i j ⟨e⟩ => ?_, fun Y hY => ?_⟩
+  · obtain ⟨E⟩ := hdec Y
+    obtain ⟨b, hb, hbil⟩ := E.exists_bicone
+    exact TensorCat.IsSemisimpleObject.of_bicone
+      ⟨E.n, fun j => S (E.idx j), b, fun j => hsimple _, hbil, ⟨eqToIso hb.symm⟩⟩
+  · by_contra hij
+    exact (isEmpty_iso_of_homOrthogonal o hij (h0 i)).false e
+  · obtain ⟨E⟩ := hdec Y
+    obtain ⟨i, ⟨e⟩⟩ := exists_iso_of_simple E
+    exact ⟨i, ⟨e.symm⟩⟩
+
+end CategoryTheory.Semisimple

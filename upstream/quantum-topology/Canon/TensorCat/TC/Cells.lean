@@ -9,7 +9,7 @@ the objects and the 1-morphisms of the 3-category of finite tensor categories.
 -/
 public import Canon.Lemmas.TensorCat.RigidBilinear
 public import Canon.TensorCat.Basic
-public import Mathlib.CategoryTheory.Monoidal.Action.Basic
+public import Canon.TensorCat.Bimodule
 
 @[expose] public section
 /-! # Finite tensor categories and finite bimodule categories -/

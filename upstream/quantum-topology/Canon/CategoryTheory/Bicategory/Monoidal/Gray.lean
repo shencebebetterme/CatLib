@@ -76,6 +76,37 @@ structure GrayMonoid (B : Type u) [Bicategory.{w, v} B] [Bicategory.Strict B] wh
   interchange_middle (c : B) {a a' b b' : B} (f : a ⟶ a') (g : b ⟶ b') :
     HEq (interchange ((rightTensor c).obj f) g).hom (interchange f ((leftTensor c).obj g)).hom
 
+namespace GrayMonoid
+
+def endUnitTransport {B : Type u} [Bicategory.{w, v} B] {u X : B} (f g : u ⟶ u)
+    (hX : X = u) (R L : (u ⟶ u) ⥤ (X ⟶ X)) (hR : HEq R (𝟭 (u ⟶ u))) (hL : HEq L (𝟭 (u ⟶ u)))
+    (e : R.obj f ≫ L.obj g ≅ L.obj g ≫ R.obj f) : f ≫ g ≅ g ≫ f := by
+  subst hX
+  obtain rfl := eq_of_heq hR
+  obtain rfl := eq_of_heq hL
+  exact e
+
+private theorem endUnitTransport_hom {B : Type u} [Bicategory.{w, v} B] {u X : B}
+    (f g : u ⟶ u) (hX : X = u) (R L : (u ⟶ u) ⥤ (X ⟶ X)) (hR : HEq R (𝟭 (u ⟶ u)))
+    (hL : HEq L (𝟭 (u ⟶ u))) (e : R.obj f ≫ L.obj g ≅ L.obj g ≫ R.obj f) :
+    HEq (endUnitTransport f g hX R L hR hL e).hom e.hom := by
+  subst hX
+  obtain rfl := eq_of_heq hR
+  obtain rfl := eq_of_heq hL
+  rfl
+
+variable {B : Type u} [Bicategory.{w, v} B] [Bicategory.Strict B] (M : GrayMonoid B)
+
+def endUnitBraiding (f g : M.tensorUnit ⟶ M.tensorUnit) : f ≫ g ≅ g ≫ f :=
+  endUnitTransport f g (M.tensorObj_unit_left _) _ _ (M.rightTensor_unit _ _)
+    (M.leftTensor_unit _ _) (M.interchange f g)
+
+theorem endUnitBraiding_hom (f g : M.tensorUnit ⟶ M.tensorUnit) :
+    HEq (M.endUnitBraiding f g).hom (M.interchange f g).hom :=
+  endUnitTransport_hom _ _ _ _ _ _ _ _
+
+end GrayMonoid
+
 end Bicategory
 
 end CategoryTheory

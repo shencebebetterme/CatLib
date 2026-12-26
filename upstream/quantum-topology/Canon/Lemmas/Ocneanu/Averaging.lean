@@ -6,6 +6,7 @@ module
 /-
 The averaging homotopy for the third Davydov-Yetter cohomology.
 -/
+public import Canon.Lemmas.Ocneanu.KeyLemma
 public import Canon.Lemmas.Ocneanu.Sliding
 public import Canon.Lemmas.TensorCat.PivotalDim
 

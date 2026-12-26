@@ -9,7 +9,20 @@ The internal Hom functor out of an object of a module category is a module funct
 public import Canon.Lemmas.Ostrik.Functor
 
 @[expose] public section
-/-! # The lineator of the internal Hom functor -/
+/-!
+# The lineator of the internal Hom functor
+
+Let a monoidal category `C` act on a category `M`, with a choice `ih` of internal Homs out of
+an object `m`. The morphism
+
+`TensorCat.Ostrik.tau ih X n : X ⊗ Hom(m, n) ⟶ Hom(m, X ⊙ₗ n)`
+
+is the one whose evaluation is the evaluation of `Hom(m, n)` acted on by `X` (`tau_ev`). It is
+natural in `X` and `n`, compatible with the associativity and unit constraints of the action,
+and a morphism of right modules over the algebra `Hom(m, m)`. It is an isomorphism when `X`
+has a dual (`isIso_tau`), because `X ⊗ Hom(m, n)` is then an internal Hom from `m` to
+`X ⊙ₗ n`.
+-/
 
 universe v u v₂ u₂
 
@@ -60,6 +73,13 @@ theorem tau_associativity (X Y : C) (n : M) :
     Category.assoc, Category.assoc, Iso.inv_hom_id_assoc, ← actionHomRight_comp, tau_ev,
     actionHomRight_comp, associator_actionHom_assoc, tensor_actionHomRight, Category.assoc,
     Category.assoc, Iso.inv_hom_id, Category.comp_id]
+
+/-- The lineator is compatible with the unit constraints. -/
+theorem tau_unitality (n : M) :
+    (λ_ (ih n).obj).hom = tau ih (𝟙_ C) n ≫ ihomMap ih (λₗ n).hom := by
+  apply (ih n).hom_ext_ev
+  rw [comp_actionHomLeft, Category.assoc, ihomMap_ev, tau_ev_assoc, leftUnitor_actionHom,
+    Category.assoc, actionUnitIso_hom_naturality]
 
 /-- The lineator is a morphism of right modules over the algebra of internal endomorphisms. -/
 @[reassoc]

@@ -6,12 +6,10 @@ module
 /-
 Finite presemisimple 2-categories, components, squared norms of 1-morphisms and dimensions.
 -/
+public import Canon.CategoryTheory.Bicategory.IdempotentCompletion
 public import Canon.CategoryTheory.Bicategory.Linear.PresemisimpleTwoCategory
 public import Canon.CategoryTheory.Linear.FiniteSemisimple
 public import Mathlib.Algebra.BigOperators.Finprod
-public import Mathlib.CategoryTheory.Bicategory.End
-public import Mathlib.CategoryTheory.Monoidal.Mon
-public import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
 
 @[expose] public section
 /-!

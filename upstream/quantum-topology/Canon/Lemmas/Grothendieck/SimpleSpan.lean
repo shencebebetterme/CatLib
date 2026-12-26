@@ -3,16 +3,31 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import Canon.Lemmas.PerronFrobenius.Basic
-public import Canon.RingTheory.FrobeniusPerronDim
+public import Canon.Lemmas.PerronFrobenius.SpanningFamily
 public import Canon.TensorCat.Basic
 public import Canon.TensorCat.Grothendieck
-public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-public import Mathlib.RingTheory.TensorProduct.Basic
 
 @[expose] public section
-/-! # Simple classes span the Grothendieck ring -/
+/-!
+# Simple classes span the Grothendieck ring
+
+For an abelian monoidal category in which every object has finite length, the classes of the
+simple objects generate the Grothendieck ring as an abelian group, and the class of every object
+is a sum of classes of simple objects. No uniqueness of composition series is used.
+
+As a consequence, in a category with finitely many simple objects up to isomorphism, a ring
+homomorphism from the Grothendieck ring to the reals that is positive on the classes of the
+simple objects computes the largest non-negative real eigenvalue of left multiplication by the
+class of any object.
+
+* `TensorCat.GrothendieckRing.mk_eq_zero_of_isZero`: the class of a zero object is zero.
+* `TensorCat.GrothendieckRing.span_range_mk`: the classes of objects span.
+* `TensorCat.GrothendieckRing.mk_mem_closure_simpleClasses`: the class of an object of finite
+  length is a sum of classes of simple objects.
+* `TensorCat.GrothendieckRing.span_simpleClasses`: the classes of simple objects span.
+* `TensorCat.GrothendieckRing.perronEigenvalue_mk_eq_of_ringHom_pos`: the computation of the
+  largest eigenvalue from a positive character.
+-/
 
 namespace TensorCat
 
@@ -108,6 +123,36 @@ theorem exists_mk_eq_sum_nsmul (hS : ∀ X : C, Simple X → ∃ i, Nonempty (X 
       (fun hi => absurd (Finset.mem_univ i) hi), Pi.single_eq_same, one_smul, mk_eq_of_iso e]
   · rintro x y _ _ ⟨c, rfl⟩ ⟨d, rfl⟩
     exact ⟨c + d, by simp [add_smul, Finset.sum_add_distrib]⟩
+
+/-- If every object has finite length and every simple object is isomorphic to a member of the
+family `S`, the classes `[S i]` span the Grothendieck ring as an abelian group. -/
+theorem span_range_mk_family (hC : ∀ X : C, HasFiniteLength X)
+    (hS : ∀ X : C, Simple X → ∃ i, Nonempty (X ≅ S i)) :
+    Submodule.span ℤ (Set.range fun i => (mk (S i) : GrothendieckRing C)) = ⊤ := by
+  rw [eq_top_iff, ← span_range_mk, Submodule.span_le]
+  rintro _ ⟨X, rfl⟩
+  obtain ⟨c, hc⟩ := exists_mk_eq_sum_nsmul S hS (hC X)
+  rw [hc]
+  refine Submodule.sum_mem _ fun i _ => ?_
+  rw [← natCast_zsmul]
+  exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
+
+/-- **The largest eigenvalue of multiplication by a class, from a positive character.** Let `C`
+be an abelian monoidal category in which every object has finite length and every simple object
+is isomorphic to a member of the finite family `S`. If `χ` is a ring homomorphism from the
+Grothendieck ring to the reals with `χ [S i] > 0` for all `i`, then for every object `X` the
+largest non-negative real eigenvalue of left multiplication by `[X]` on `ℝ ⊗ Gr(C)` is
+`χ [X]`. -/
+theorem perronEigenvalue_mk_eq_of_ringHom_pos (hC : ∀ X : C, HasFiniteLength X)
+    (hS : ∀ X : C, Simple X → ∃ i, Nonempty (X ≅ S i)) (χ : GrothendieckRing C →+* ℝ)
+    (hχ : ∀ i, 0 < χ (mk (S i))) (X : C) :
+    ZPlusRingB.perronEigenvalue (mk X : GrothendieckRing C) = χ (mk X) := by
+  choose c hc using fun j => exists_mk_eq_sum_nsmul S hS (hC (X ⊗ S j))
+  refine ZPlusRingB.perronEigenvalue_eq_of_ringHom_pos_of_span
+    (fun i => (mk (S i) : GrothendieckRing C)) (span_range_mk_family S hC hS) (mk X)
+    (Matrix.of fun i j => c j i) (fun j => ?_) χ hχ
+  rw [← mk_tensor, hc j]
+  rfl
 
 end Abelian
 

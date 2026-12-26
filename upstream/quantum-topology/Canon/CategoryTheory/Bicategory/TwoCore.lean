@@ -17,6 +17,10 @@ namespace CategoryTheory.Bicategory
 
 variable {B : Type u} [Bicategory.{w, v} B]
 
+/-- An identity 1-morphism is an equivalence. -/
+theorem IsEquivalence.id (a : B) : IsEquivalence (𝟙 a) :=
+  ⟨𝟙 a, ⟨(λ_ (𝟙 a)).symm⟩, ⟨λ_ (𝟙 a)⟩⟩
+
 /-- A composite of two equivalences is an equivalence. -/
 theorem IsEquivalence.comp {a b c : B} {f : a ⟶ b} {g : b ⟶ c} (hf : IsEquivalence f)
     (hg : IsEquivalence g) : IsEquivalence (f ≫ g) := by

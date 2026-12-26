@@ -30,6 +30,18 @@ namespace Frobenius
 
 /-! ## Separable algebras over a field are semisimple -/
 
+/-- Every module over a separable algebra over a field is semisimple. -/
+theorem IsSeparableAlgebra.isSemisimpleModule {k A : Type*} [Field k] [Ring A] [Algebra k A]
+    (h : IsSeparableAlgebra k A) (M : Type*) [AddCommGroup M] [Module k M] [Module A M]
+    [IsScalarTower k A M] : IsSemisimpleModule A M := by
+  obtain ⟨u, hu, h1⟩ := h
+  exact isSemisimpleModule_of_central hu h1
+
+/-- A separable algebra over a field is a semisimple ring. -/
+theorem IsSeparableAlgebra.isSemisimpleRing {k A : Type*} [Field k] [Ring A] [Algebra k A]
+    (h : IsSeparableAlgebra k A) : IsSemisimpleRing A :=
+  h.isSemisimpleModule A
+
 /-! ## Permanence properties of separable algebras -/
 
 namespace IsSeparableAlgebra

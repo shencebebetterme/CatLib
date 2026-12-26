@@ -6,14 +6,8 @@ module
 /-
 The matrices of a half-braiding of Vec_G^ω at the one-dimensional objects.
 -/
+public import Canon.Lemmas.TensorCat.Grading
 public import Canon.Lemmas.TensorCat.VecG.HalfBraidingMatrix
-public import Canon.TensorCat.Functor
-public import Mathlib.Algebra.Group.Basic
-public import Mathlib.CategoryTheory.Monoidal.Subcategory
-public import Mathlib.CategoryTheory.ObjectProperty.Basic
-public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
-public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
-public import Mathlib.CategoryTheory.ObjectProperty.Kernels
 
 @[expose] public section
 /-! # Central objects of `Vec_G^ω` in the matrix model -/

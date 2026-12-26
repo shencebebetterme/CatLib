@@ -361,6 +361,10 @@ noncomputable def mon
 it is the inclusion of the summand `z`. -/
 noncomputable def gen : z ⟶ obj z m := (ρ_ z).inv ≫ z ◁ unit z m ≫ shift z m φ
 
+omit [MonoidalPreadditive C] in
+theorem rightUnitor_hom_gen : (ρ_ z).hom ≫ gen z m φ = pow z m φ 1 :=
+  Iso.hom_inv_id_assoc _ _
+
 /-- Multiplication by the generator is the shift. -/
 theorem gen_whiskerRight_mul
     (hφ : φ ▷ z ≫ (λ_ z).hom = (tensorPowShift z (m + 1)).hom ≫ z ◁ φ ≫ (ρ_ z).hom) :
@@ -369,6 +373,13 @@ theorem gen_whiskerRight_mul
     shift_whiskerRight_mul z m φ hφ, associator_naturality_middle_assoc,
     ← MonoidalCategory.whiskerLeft_comp_assoc, unit_whiskerRight_mul, triangle_assoc,
     ← comp_whiskerRight_assoc, Iso.inv_hom_id, id_whiskerRight, Category.id_comp]
+
+/-- The powers of the generator are its powers for the multiplication. -/
+theorem pow_succ_eq_tensorHom_mul
+    (hφ : φ ▷ z ≫ (λ_ z).hom = (tensorPowShift z (m + 1)).hom ≫ z ◁ φ ≫ (ρ_ z).hom) (n : ℕ) :
+    pow z m φ (n + 1) = (gen z m φ ⊗ₘ pow z m φ n) ≫ mul z m φ := by
+  rw [tensorHom_def', Category.assoc, gen_whiskerRight_mul z m φ hφ]
+  rfl
 
 end Algebra
 

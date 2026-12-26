@@ -9,10 +9,8 @@ Existence of the Deligne tensor product of categories of finitely generated modu
 public import Canon.Lemmas.TensorCat.FiniteModules.TensorFunctor
 public import Canon.Lemmas.TensorCat.FiniteModules.Universal
 public import Canon.Lemmas.TensorCat.RigidBilinear
+public import Canon.Lemmas.TensorCat.Vec
 public import Canon.TensorCat.DeligneTensor
-public import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
-public import Mathlib.LinearAlgebra.Dimension.Free
-public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 @[expose] public section
 /-! # The Deligne tensor product of module categories -/

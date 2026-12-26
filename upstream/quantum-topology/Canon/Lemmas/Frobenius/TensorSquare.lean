@@ -323,12 +323,98 @@ section Averaging
 variable {k A M : Type*} [CommRing k] [Ring A] [Algebra k A] [AddCommGroup M] [Module k M]
   [Module A M] [IsScalarTower k A M]
 
+/-- For a `k`-linear endomorphism `p` of an `A`-module `M`, the `k`-linear map sending a tensor
+`u = ∑ xᵢ ⊗ yᵢ` of `A ⊗[k] A` to the endomorphism `m ↦ ∑ xᵢ • p (yᵢ • m)`. -/
+noncomputable def averaged (p : Module.End k M) : A ⊗[k] A →ₗ[k] Module.End k M :=
+  TensorProduct.lift
+    (LinearMap.mk₂ k (fun x y => Algebra.lsmul k k M x ∘ₗ p ∘ₗ Algebra.lsmul k k M y)
+      (fun x x' y => by ext m; simp)
+      (fun c x y => by ext m; simp)
+      (fun x y y' => by ext m; simp)
+      (fun c x y => by ext m; simp [smul_comm x c]))
+
+/-- On a pure tensor, `averaged p (x ⊗ y)` is `m ↦ x • p (y • m)`. -/
+@[simp]
+theorem averaged_tmul (p : Module.End k M) (x y : A) (m : M) :
+    averaged p (x ⊗ₜ[k] y) m = x • p (y • m) := by
+  simp [averaged]
+
+/-- `averaged p (u * (1 ⊗ a))` at `m` is `averaged p u` at `a • m`. -/
+theorem averaged_mul_one_tmul (p : Module.End k M) (u : A ⊗[k] A) (a : A) (m : M) :
+    averaged p (u * ((1 : A) ⊗ₜ[k] a)) m = averaged p u (a • m) := by
+  induction u using TensorProduct.inductionOn with
+  | tmul x y => simp [mul_smul]
+  | add u₁ u₂ h₁ h₂ => simp only [add_mul, map_add, LinearMap.add_apply, h₁, h₂]
+
+/-- `averaged p ((a ⊗ 1) * u)` at `m` is `a • averaged p u m`. -/
+theorem averaged_tmul_one_mul (p : Module.End k M) (u : A ⊗[k] A) (a : A) (m : M) :
+    averaged p ((a ⊗ₜ[k] (1 : A)) * u) m = a • averaged p u m := by
+  induction u using TensorProduct.inductionOn with
+  | tmul x y => simp [mul_smul]
+  | add u₁ u₂ h₁ h₂ => simp only [mul_add, map_add, LinearMap.add_apply, h₁, h₂, smul_add]
+
+/-- If `p` takes its values in an `A`-submodule `N`, so does `averaged p u`. -/
+theorem averaged_mem (p : Module.End k M) (N : Submodule A M) (hp : ∀ m, p m ∈ N)
+    (u : A ⊗[k] A) (m : M) : averaged p u m ∈ N := by
+  induction u using TensorProduct.inductionOn with
+  | tmul x y => simpa using N.smul_mem x (hp _)
+  | add u₁ u₂ h₁ h₂ => simpa using N.add_mem h₁ h₂
+
+/-- If `p` fixes the elements of an `A`-submodule `N`, then `averaged p u` acts on `N` as the
+product `∑ xᵢ yᵢ` of `u = ∑ xᵢ ⊗ yᵢ`. -/
+theorem averaged_apply_of_mem (p : Module.End k M) (N : Submodule A M) (hp : ∀ n ∈ N, p n = n)
+    (u : A ⊗[k] A) {n : M} (hn : n ∈ N) : averaged p u n = LinearMap.mul' k A u • n := by
+  induction u using TensorProduct.inductionOn with
+  | tmul x y => simp [hp _ (N.smul_mem y hn), mul_smul]
+  | add u₁ u₂ h₁ h₂ => simp only [map_add, LinearMap.add_apply, h₁, h₂, add_smul]
+
+/-- Averaging a `k`-linear retraction: let `u = ∑ xᵢ ⊗ yᵢ` satisfy `(w ⊗ 1) * u = u * (1 ⊗ w)`
+for all `w` and `∑ xᵢ yᵢ = 1`.  If an `A`-submodule `N` of `M` is the image of a `k`-linear
+projection `p`, then `m ↦ ∑ xᵢ • p (yᵢ • m)` is an `A`-linear retraction of `M` onto `N`. -/
+theorem exists_linear_retraction {u : A ⊗[k] A}
+    (hu : ∀ w : A, (w ⊗ₜ[k] (1 : A)) * u = u * ((1 : A) ⊗ₜ[k] w))
+    (h1 : LinearMap.mul' k A u = 1) (N : Submodule A M) (p : Module.End k M)
+    (hpN : ∀ m, p m ∈ N) (hp : ∀ n ∈ N, p n = n) :
+    ∃ f : M →ₗ[A] N, ∀ n : N, f n = n := by
+  let g : M →ₗ[A] M :=
+    { toFun := averaged p u
+      map_add' := fun m m' => map_add _ m m'
+      map_smul' := fun a m => by
+        rw [RingHom.id_apply, ← averaged_mul_one_tmul, ← hu a, averaged_tmul_one_mul] }
+  refine ⟨g.codRestrict N (averaged_mem p N hpN u), fun n => Subtype.ext ?_⟩
+  change averaged p u n = n
+  rw [averaged_apply_of_mem p N hp u n.2, h1, one_smul]
+
+/-- In the situation of `exists_linear_retraction`, the submodule `N` has a complement. -/
+theorem exists_isCompl_of_central {u : A ⊗[k] A}
+    (hu : ∀ w : A, (w ⊗ₜ[k] (1 : A)) * u = u * ((1 : A) ⊗ₜ[k] w))
+    (h1 : LinearMap.mul' k A u = 1) (N : Submodule A M) (p : Module.End k M)
+    (hpN : ∀ m, p m ∈ N) (hp : ∀ n ∈ N, p n = n) :
+    ∃ Q : Submodule A M, IsCompl N Q := by
+  obtain ⟨f, hf⟩ := exists_linear_retraction hu h1 N p hpN hp
+  exact ⟨LinearMap.ker f, LinearMap.isCompl_of_proj hf⟩
+
 end Averaging
 
 section Field
 
 variable {k A M : Type*} [Field k] [Ring A] [Algebra k A] [AddCommGroup M] [Module k M]
   [Module A M] [IsScalarTower k A M]
+
+/-- Over a field `k`, if some `u = ∑ xᵢ ⊗ yᵢ` of `A ⊗[k] A` satisfies
+`(w ⊗ 1) * u = u * (1 ⊗ w)` for all `w` and `∑ xᵢ yᵢ = 1`, then every `A`-module is
+semisimple. -/
+theorem isSemisimpleModule_of_central {u : A ⊗[k] A}
+    (hu : ∀ w : A, (w ⊗ₜ[k] (1 : A)) * u = u * ((1 : A) ⊗ₜ[k] w))
+    (h1 : LinearMap.mul' k A u = 1) : IsSemisimpleModule A M := by
+  refine (isSemisimpleModule_iff A M).2 ⟨fun N => ?_⟩
+  obtain ⟨Q, hQ⟩ := Submodule.exists_isCompl (N.restrictScalars k)
+  refine exists_isCompl_of_central hu h1 N ((N.restrictScalars k).projection Q hQ)
+    (fun m => ?_) (fun n hn => ?_)
+  · rw [← Submodule.coe_projectionOnto_apply]
+    exact ((N.restrictScalars k).projectionOnto Q hQ m).2
+  · rw [← Submodule.coe_projectionOnto_apply,
+      Submodule.projectionOnto_apply_of_mem_left hQ (x := n) hn]
 
 end Field
 

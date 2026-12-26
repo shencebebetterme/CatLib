@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import Canon.Lemmas.Semisimple.HandlePower
+public import Canon.BraidRep.Basic
 public import Canon.Lemmas.ModularExtension.Basic
 public import Canon.Lemmas.TensorCat.AndersonMooreVafa
 public import Canon.Lemmas.TensorCat.DoubleBraidingScalar
