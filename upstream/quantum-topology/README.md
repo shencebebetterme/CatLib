@@ -101,3 +101,18 @@ the map from central endomorphisms to transparent loops, descends along
 super fiber functors and compares the space of identifications with a
 homotopy pullback. The comparison uses a common map between Kan replacements
 of the superspaces of nondegenerate categories and Witt contexts.
+
+## Hopf algebras over arbitrary fields
+
+* R588–591 give the [two integral lines](../../CatLib/HopfAlgebra/IntegralLines.lean),
+  a Frobenius form and Maschke criteria. A normalized integral is unique.
+  The left integral and its dual enter the existing Nakayama calculation.
+* R592–594 apply Skryabin's rank argument to a Hopf subalgebra. The
+  [image construction](../../CatLib/HopfAlgebra/SubalgebraFreeness.lean)
+  transports both free actions along an embedding and identifies the common index.
+* R672–673 give [Radford's formula and the antipode period](../../CatLib/HopfAlgebra/AntipodePeriod.lean).
+  CatLib identifies the character with its own integral character and allows the
+  algebra and field to live in independent universes.
+
+Files named `Additional.lean` extend the corresponding upstream module with
+selected declarations that were not needed in an earlier group of proofs.

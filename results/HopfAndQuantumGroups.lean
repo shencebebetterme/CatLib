@@ -10,6 +10,7 @@ public import CatLib.HopfAlgebra.FiniteDualCoalgebra
 public import CatLib.HopfAlgebra.GroupAlgebraIntegral
 public import CatLib.HopfAlgebra.GrouplikeLines
 public import CatLib.HopfAlgebra.SubalgebraFreeness
+public import CatLib.HopfAlgebra.IntegralPairingNakayama
 public import CatLib.HopfAlgebra.Quantum.FiberGauge
 public import CatLib.HopfAlgebra.Quantum.QuantumGroup
 public import CatLib.HopfAlgebra.Quantum.TwistedDoubleR
@@ -49,6 +50,18 @@ twisted double illustrates how an associator modifies coassociativity.
 #check CatLib.hopf_image_freeness
 #check CatLib.hopf_embedding_bases
 #check CatLib.hopf_embedding_finrank_dvd
+
+-- Integral lines over any field, including the character in Radford's formula.
+#check CatLib.IntegralPairing.left_line
+#check CatLib.IntegralPairing.right_line
+#check CatLib.IntegralPairing.exists_frobenius
+#check CatLib.IntegralPairing.semisimple_iff_unique_normalized
+#check CatLib.IntegralPairing.semisimple_iff_integral_sq
+#check CatLib.IntegralPairing.semisimple_iff_integral_idempotent
+#check CatLib.IntegralPairing.modulus_character
+#check CatLib.IntegralPairing.coincident_iff_distinguishedCharacter
+#check CatLib.HopfModulus.antipode_fourth
+#check CatLib.finite_antipode_order_dvd
 
 -- For finite G over any field, `∑ g : G, single g 1` is a two-sided integral in `k[G]`.
 #check CatLib.groupAlgebra_sum_mem_integrals

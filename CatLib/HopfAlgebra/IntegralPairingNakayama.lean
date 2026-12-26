@@ -33,6 +33,15 @@ variable {I : H} {L : WithConv (H →ₗ[k] k)} {ι : Type*}
 abbrev distinguishedCharacter : H →ₐ[k] k :=
   integralCharacter ε (finrank_leftIntegrals k H)
 
+/-- The Radford and Nakayama conventions for the distinguished character agree. -/
+theorem modulus_character (m : HopfModulus k H) : m.character = distinguishedCharacter k H :=
+  m.character_eq (finrank_leftIntegrals k H)
+
+theorem coincident_iff_distinguishedCharacter :
+    HasCoincidentIntegrals ε ↔ distinguishedCharacter k H = ε := by
+  rw [← modulus_character k H (default : HopfModulus k H)]
+  exact HopfModulus.coincident_iff _
+
 omit [FiniteDimensional k H] in
 /-- The inverse of a character for convolution is its composite with the antipode. -/
 theorem character_inverse (a : H →ₐ[k] k) :

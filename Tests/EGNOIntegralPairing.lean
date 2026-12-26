@@ -50,3 +50,22 @@ example (h : HasCoincidentIntegrals (Bialgebra.counitAlgHom k H)) (x y : H) :
 #print axioms CatLib.IntegralPairing.trace_antipode_sq
 #print axioms CatLib.IntegralPairing.semisimple_iff_trace_antipode_sq_ne_zero
 #print axioms CatLib.IntegralPairing.larson_radford
+
+#print axioms CatLib.IntegralPairing.exists_frobenius
+#print axioms CatLib.IntegralPairing.semisimple_iff_unique_normalized
+#print axioms CatLib.IntegralPairing.coincident_iff_distinguishedCharacter
+#print axioms CatLib.HopfModulus.antipode_fourth
+
+example (k H : Type*) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H] :
+    Module.finrank k (rightIntegrals (Bialgebra.counitAlgHom k H)) = 1 :=
+  finrank_rightIntegrals k H
+
+example (k H : Type*) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
+    (m : HopfModulus k H) :
+    HasCoincidentIntegrals (Bialgebra.counitAlgHom k H) ↔ m.character = Bialgebra.counitAlgHom k H :=
+  m.coincident_iff
+
+example (k H : Type*) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
+    [IsSemisimpleRing H] (m : HopfModulus k H) :
+    m.character = Bialgebra.counitAlgHom k H :=
+  m.character_eq_counit

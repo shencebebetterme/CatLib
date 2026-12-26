@@ -5,6 +5,7 @@ Created: 2026-12-12 02:43:52 +08:00
 -/
 module
 
+public import CatLib.HopfAlgebra.AntipodePeriod
 public import CatLib.HopfAlgebra.QuantumDouble.RadfordFourth
 public import CatLib.HopfAlgebra.GroupLikeOrder
 
@@ -12,7 +13,8 @@ public import CatLib.HopfAlgebra.GroupLikeOrder
 
 The two grouplikes in the normal form of the double commute. Each has
 order dividing dim H by Nichols–Zoeller. Drinfeld's fourth-power
-identity can therefore be iterated exactly dim H times.
+identity can therefore be iterated exactly dim H times. The integral
+argument also supplies the order bound for independent universes.
 -/
 
 @[expose] public section
@@ -67,7 +69,9 @@ theorem drinfeldG_pow_finrank : (q).drinfeldG ^ (N) = 1 := by
   rw [drinfeldG_eq_units, comm.mul_pow, ← map_pow, ha, map_one, one_mul,
     inv_pow, ← map_pow, hc, map_one, inv_one]
 
-private theorem fourth_iterate (n : ℕ) (x : H) :
+/-- Iterating the inner automorphism inside the double computes every
+multiple of the fourth power on the embedded Hopf algebra. -/
+theorem fourth_iterate (n : ℕ) (x : H) :
     ofAlgebra k H (((S ^ 4) ^ n) x) =
       ((q).drinfeldG ^ n).inv * ofAlgebra k H x * ((q).drinfeldG ^ n).val := by
   induction n generalizing x with
@@ -82,12 +86,15 @@ private theorem fourth_iterate (n : ℕ) (x : H) :
     change _ = (((q).drinfeldG ^ n).inv * (q).drinfeldG.inv) * _ * ((q).drinfeldG.val * ((q).drinfeldG ^ n).val)
     simp only [mul_assoc]
 
-/-- EGNO 8.9.9, for the order in the monoid of linear endomorphisms. -/
-theorem antipode_order_dvd : orderOf (S) ∣ 4 * (N) := by
-  apply orderOf_dvd_iff_pow_eq_one.mpr
-  ext x
-  apply ofAlgebra_injective k H
-  rw [pow_mul]
-  simpa [drinfeldG_pow_finrank] using fourth_iterate k H (N) x
+end CatLib.QuantumDouble
+
+namespace CatLib.QuantumDouble
+
+/-- EGNO 8.9.9, for the order in the monoid of linear endomorphisms.
+The algebra and its field can lie in different universes. -/
+theorem antipode_order_dvd (k H : Type*) [Field k] [Ring H] [HopfAlgebra k H]
+    [FiniteDimensional k H] :
+    orderOf (HopfAlgebra.antipode k (A := H)) ∣ 4 * Module.finrank k H :=
+  finite_antipode_order_dvd k H
 
 end CatLib.QuantumDouble

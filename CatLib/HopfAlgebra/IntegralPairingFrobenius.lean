@@ -132,11 +132,8 @@ theorem apply_leftIntegral_ne_zero (nz : L ≠ 0) {I : H}
 
 omit hL in
 /-- No algebraic closure is needed for the integral line in the Hopf case. -/
-theorem finrank_leftIntegrals : Module.finrank k (leftIntegrals ε) = 1 := by
-  obtain ⟨f, hf, nz⟩ := exists_dual_leftIntegral k H
-  let e := LinearEquiv.ofBijective _ (form_bijective k H hf nz)
-  exact finrank_leftIntegrals_of_frobenius ε e
-    (fun a b c => congrArg f.ofConv (mul_assoc c a b).symm)
+theorem finrank_leftIntegrals : Module.finrank k (leftIntegrals ε) = 1 :=
+  (left_line k H).1
 
 omit hL in
 /-- Choose a pair of left integrals normalized by evaluation. -/
