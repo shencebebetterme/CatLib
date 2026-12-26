@@ -6,6 +6,7 @@ Created: 2026-12-18 07:56:07 +08:00
 module
 
 import CatLib.CategoryTheory.Monoidal.Bimonad
+import CatLib.QuantumTopology.AlgebraBraiding
 import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Projective
 import CatLib.CategoryTheory.Monoidal.Bimonad.Fibre.Reconstruction.Split
 import CatLib.CategoryTheory.Monoidal.Bimonad.Integral.Theorem
@@ -267,3 +268,9 @@ open CatLib CatLib.Bimonad CatLib.MonadAlgebras
 #print axioms Bimonad.Integral.universal_right
 #print axioms Bimonad.Integral.universal_left
 #print axioms Bimonad.Integral.preserves_universal
+
+-- The opmonoidal presentation gives the same fusion and braiding tests.
+#print axioms Bimonad.isHopfMonad_iff
+#print axioms Bimonad.monoidal_ofOplax
+#print axioms Bimonad.matrixOfModules_R
+#print axioms Bimonad.matrixOfModules_strict

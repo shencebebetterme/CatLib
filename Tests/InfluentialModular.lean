@@ -85,6 +85,10 @@ example (k : Type u) [Field k] [IsAlgClosed k] (C : Type (u+1))
     (centerLift k C T).IsEquivalence ↔ r.IsModular k :=
   (r.isModular_iff_isFactorizable k T).symm
 
+-- Existence uses no splitting field, simple unit or braiding.
+example (k : Type*) [Field k] (C : Type*) [Category* C] [FiniteMultitensorCategory k C] :
+    HasCoend (HopfDouble.integrand (𝟭 C) (𝟭 C)) := hasCoend_of_finiteTensor k C
+
 -- Start with no choice of coend and recover the criterion for the canonical pairing.
 example (k : Type u) [Field k] [IsAlgClosed k] (C : Type (u+1)) [Category.{u} C]
     [FiniteTensorCategory k C] [BraidedCategory C]

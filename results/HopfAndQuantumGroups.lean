@@ -12,6 +12,8 @@ public import CatLib.HopfAlgebra.Exponent.Dimension
 public import CatLib.HopfAlgebra.HigherIndicators.Second
 public import CatLib.HopfAlgebra.PrimeDimensionClassification
 public import CatLib.HopfAlgebra.QuantumDouble.SemisimpleRibbon
+public import CatLib.QuantumTopology.DoubleMonad
+public import CatLib.TensorCategory.Center.CentralMonad
 public import CatLib.HopfAlgebra.GrouplikeLines
 public import CatLib.HopfAlgebra.SubalgebraFreeness
 public import CatLib.HopfAlgebra.IntegralPairingNakayama
@@ -148,6 +150,24 @@ twisted double illustrates how an associator modifies coassociativity.
 #check CatLib.QuantumDouble.presented_repRibbon_iff
 #check CatLib.HopfModulus.hasRibbonRoot_of_involutive
 #check CatLib.QuantumDouble.hasRepRibbon
+
+/-! ## Central Hopf monads and induction
+
+The right exact functor category constructs the coends over any field.
+The comparison with induction to the double uses the monoidal opposite
+because the representations are left modules.
+-/
+
+#check CatLib.HopfDouble.universalRex
+#check CatLib.HopfDouble.hasCentralCoends
+#check CatLib.HopfDouble.finiteCenter
+#check CatLib.HopfDouble.finiteDouble
+#check CatLib.HopfDouble.Centralizer.central_quasitriangular
+#check CatLib.InductionMonad.fusion
+#check CatLib.InductionMonad.comparison_strict
+#check CatLib.InductionMonad.matrix_app
+#check CatLib.QuantumDouble.induction_hopf
+#check CatLib.QuantumDouble.central_iso_induction
 
 /-! ## The twisted quantum double
 

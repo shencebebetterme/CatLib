@@ -74,8 +74,12 @@ theorem comparison_braiding : (comparisonMatrix a).braiding = comparisonBraiding
 def comparisonBraided :
     letI := (comparisonMatrix a).braiding
     (Monad.comparison a).Braided := by
+  -- Transport only the braiding equation. The monoidal constraints
+  -- must still reduce to those of the comparison functor.
+  letI := (comparisonMatrix a).braiding
+  refine { (comparisonMonoidal a) with braided := ?_ }
   rw [comparison_braiding]
-  letI : (Monad.comparison a).asEquivalence.functor.Monoidal := comparisonMonoidal a
-  exact forward_braided (Monad.comparison a).asEquivalence
+  let : (Monad.comparison a).asEquivalence.functor.Monoidal := comparisonMonoidal a
+  exact (forward_braided (Monad.comparison a).asEquivalence).braided
 
 end CatLib.Bimonad

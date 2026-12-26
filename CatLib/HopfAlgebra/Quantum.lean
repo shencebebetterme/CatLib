@@ -52,6 +52,8 @@ public import CatLib.HopfAlgebra.QuantumDouble.Gamma
 public import CatLib.HopfAlgebra.QuantumDouble.Presented
 public import CatLib.HopfAlgebra.QuantumDouble.Reconstruction
 public import CatLib.HopfAlgebra.QuantumDouble.Semisimple
+public import CatLib.HopfAlgebra.QuantumDouble.SemisimpleRibbon
+public import CatLib.QuantumTopology.DoubleMonad
 public import CatLib.HopfAlgebra.QuantumDouble.UniversalRFactorizable
 public import CatLib.HopfAlgebra.QuantumDouble.UniversalRUniqueness
 

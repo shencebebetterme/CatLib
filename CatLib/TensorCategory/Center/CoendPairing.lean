@@ -5,7 +5,7 @@ Created: 2026-12-26 11:12:28 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Coend
+public import CatLib.TensorCategory.Center.FiniteCentralizer
 public import CatLib.TensorCategory.Center.FiniteMugerCriterion
 import CatLib.QuantumTopology.Abelian
 import CatLib.QuantumTopology.Braided
@@ -31,26 +31,6 @@ open CategoryTheory Limits MonoidalCategory
 universe u
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
-
-/-- The coend defining the canonical Hopf algebra exists for finite tensor categories. -/
-theorem hasCoend_of_finiteTensor (k : Type u) [Field k] [IsAlgClosed k] (C : Type (u+1))
-    [Category.{u} C] [FiniteTensorCategory k C] :
-    HasCoend (HopfDouble.integrand (𝟭 C) (𝟭 C)) := by
-  let := QuantumTopology.finiteAbelian (C := C) k
-  let : Simple (𝟙_ C) := RingCategory.simpleUnit k
-  obtain ⟨P,_,_,_,T,_,hT⟩ := TensorCat.IsFiniteAbelian.exists_isDeligneTensorProduct k C C
-  obtain ⟨M,hM,_,_,⟨ψ⟩⟩ := hT.exists_multiplication ⟨inferInstance⟩
-  obtain ⟨A,_,j,_,_,_,hA⟩ := TensorCat.exists_coend_on_deligneSquare hT hM ψ
-  have h := TensorCat.isRightDualCoend_toRightCoendLeg hA
-  let i := TensorCat.toRightCoendLeg fun X : C => (ψ.inv.app X).app (ᘁX : C) ≫ M.map (j X)
-  let c : Cowedge (HopfDouble.integrand (𝟭 C) (𝟭 C)) :=
-    Cowedge.mk (M.obj A) i h.dinatural
-  have hdesc (s : Cowedge (HopfDouble.integrand (𝟭 C) (𝟭 C))) :
-      ∃! g : M.obj A ⟶ s.pt, ∀ X : C, i X ≫ g = s.π X :=
-    h.universal s.π (fun _ _ f => Cowedge.condition s f)
-  refine ⟨⟨c,Multicofork.IsColimit.mk _ (fun s => (hdesc s).choose) ?_ ?_⟩⟩
-  · exact fun s X => (hdesc s).choose_spec.1 X
-  · exact fun s g hg => (hdesc s).choose_spec.2 g hg
 
 section Pairing
 variable {C : Type*} [Category* C] [MonoidalCategory C] {F : C}

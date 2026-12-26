@@ -142,5 +142,20 @@ of the superspaces of nondegenerate categories and Witt contexts.
   over an arbitrary field. The [semisimple corollary](../../CatLib/HopfAlgebra/QuantumDouble/SemisimpleRibbon.lean)
   uses the trivial pair of square roots in characteristic zero.
 
+## Central Hopf monads
+
+* [R635–637](../../CatLib/QuantumTopology/CentralMonad.lean) identify all
+  five structure maps of the central coend with those of CatLib's identity
+  centralizer. Passing the algebra braiding through the classification
+  recovers the original exchange and a strict comparison over the base.
+* [R638](../../CatLib/QuantumTopology/DoubleMonad.lean) identifies this
+  bimonad on the monoidal opposite with induction to the Drinfeld double.
+  The [induction argument](../../CatLib/QuantumTopology/InductionMonad.lean)
+  also works for bialgebra maps into a finite dimensional Hopf algebra.
+* [Finite centralizers](../../CatLib/TensorCategory/Center/FiniteCentralizer.lean)
+  use CatLib's category of right exact linear functors. This proves existence
+  over any field and supplies the coends for Shimizu's criterion and for
+  [doubles of right exact Hopf monads](../../CatLib/TensorCategory/Center/CentralMonad.lean).
+
 Files named `Additional.lean` extend the corresponding upstream module with
 selected declarations that were not needed in an earlier group of proofs.
