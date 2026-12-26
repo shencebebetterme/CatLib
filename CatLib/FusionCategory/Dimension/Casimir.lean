@@ -81,11 +81,7 @@ theorem category_dimension_roots {n : ℕ} (e : Fin n ≃ SimpleClass C)
   have root (z : ℂ) (h : ∃ v : Fin n → ℂ, v (e.symm (fusionUnitClass ℂ)) ≠ 0 ∧
       M.map (Int.castRingHom ℂ) *ᵥ v = z • v) : aeval z M.charpoly=0 := by
     obtain ⟨v,vu,hv⟩ := h
-    have sp := PositiveBasis.spectrum_integer_matrix M z
-    rw [show (fun a b : Fin n => Classical.propDecidable (a=b)) = inferInstanceAs (DecidableEq (Fin n)) from Subsingleton.elim ..] at sp
-    apply sp.mp
-    exact (mem_spectrum_iff_mulVec_eigen _ _).mpr
-      ⟨v,fun eq => vu (congrFun eq _),hv⟩
+    exact aeval_charpoly_of_mulVec M (fun eq => vu (congrFun eq _)) hv
   obtain ⟨a,b⟩ := category_dimension_eigenvectors e s p hs
   exact ⟨root _ a,root _ b,by rw [intrinsic_eq_spherical s p hs]; exact spherical_global_dimension_quotient p hs⟩
 

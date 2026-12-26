@@ -65,10 +65,6 @@ theorem Laws.character_root {n : ℕ} {t : FusionTable n} {u dual} (h : t.Laws u
     (d : Fin n → ℂ) (nonzero : d≠0) (dual_eq : ∀ i, d (dual i)=d i)
     (product : ∀ i j, d i*d j=∑ k,(t i j k:ℂ)*d k) :
     aeval (∑ i,d i^2) t.codegreeMatrix.charpoly=0 := by
-  have sp := PositiveBasis.spectrum_integer_matrix t.codegreeMatrix (∑ i,d i^2)
-  have dec : (fun a b : Fin n => Classical.propDecidable (a=b)) =
-      (inferInstance : DecidableEq (Fin n)) := Subsingleton.elim _ _
-  rw [dec] at sp
-  exact sp.mp ((mem_spectrum_iff_mulVec_eigen _ _).mpr ⟨d,nonzero,h.character_eigen d dual_eq product⟩)
+  exact aeval_charpoly_of_mulVec t.codegreeMatrix nonzero (h.character_eigen d dual_eq product)
 
 end CatLib.FusionTable

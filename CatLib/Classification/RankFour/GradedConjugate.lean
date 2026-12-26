@@ -62,11 +62,7 @@ theorem FusionGrading.neutral_dimension_polynomial {n : ℕ} (e : Fin n ≃ Simp
       M.map (Int.castRingHom ℂ) *ᵥ v=z • v) : aeval z A.charpoly=0 := by
     obtain ⟨v,vu,hv⟩ := h
     let w : J → ℂ := fun j => v j.val
-    have sp := PositiveBasis.spectrum_integer_matrix A z
-    rw [show (fun a b : J => Classical.propDecidable (a=b)) = inferInstanceAs (DecidableEq J) from Subsingleton.elim ..] at sp
-    apply sp.mp
-    apply (mem_spectrum_iff_mulVec_eigen _ _).mpr
-    refine ⟨w, ?_, funext fun i => ?_⟩
+    refine aeval_charpoly_of_mulVec A (d := w) ?_ (funext fun i => ?_)
     · let j : J := ⟨e.symm (fusionUnitClass ℂ),by simp [deg,FusionGrading.degree_unit]⟩
       exact fun zero => vu (congrFun zero j)
     · let term := fun j : Fin n => (M i.val j : ℂ)*v j

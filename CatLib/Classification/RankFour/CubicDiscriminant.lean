@@ -42,13 +42,9 @@ variable {P : Parameters} {d : Fin 4 → ℂ}
 
 /-- Character entries of a rank-four integral table are algebraic integers. -/
 theorem IsCharacter.integral (h : P.IsCharacter d) (i : Fin 4) : IsIntegral ℤ (d i) := by
-  let : DecidableEq (Fin 4) := fun a b => Classical.propDecidable (a=b)
   let M := Matrix.of (P.tensor i)
-  refine ⟨M.charpoly,Matrix.charpoly_monic _,?_⟩
-  rw [←Polynomial.aeval_def]
-  apply (PositiveBasis.spectrum_integer_matrix M (d i)).mp
-  apply (mem_spectrum_iff_mulVec_eigen _ _).mpr
-  refine ⟨d,fun z => one_ne_zero (h.1.symm.trans (congrFun z 0)),funext fun j => ?_⟩
+  refine ⟨_, Matrix.charpoly_monic M, aeval_charpoly_of_mulVec M
+    (d := d) (fun z => one_ne_zero (h.1.symm.trans (congrFun z 0))) (funext fun j => ?_)⟩
   exact (h.2 i j).symm
 
 /-- The square of the character determinant is the product of all four

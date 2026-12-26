@@ -115,11 +115,7 @@ theorem rational_character_of_cubic {d : Fin 4 → ℂ} (h : P.IsCharacter d)
     exact (entry i).trans (by rw [z,mul_zero];rfl)
   have bvec : (b:Fin 4→ℚ) ≠0 := fun e => bne (Subtype.ext e)
   have alg (i) : IsIntegral ℤ (q i) := by
-    let : DecidableEq (Fin 4) := fun a b => Classical.propDecidable (a=b)
-    refine ⟨(M i).charpoly,Matrix.charpoly_monic _,?_⟩
-    rw [←Polynomial.aeval_def]
-    apply (PositiveBasis.spectrum_integer_matrix (M i) (q i)).mp
-    exact (mem_spectrum_iff_mulVec_eigen (A i) (q i)).mpr ⟨b,bvec,eigen i⟩
+    exact ⟨_, Matrix.charpoly_monic (M i), aeval_charpoly_of_mulVec (M i) bvec (eigen i)⟩
   choose r hr using fun i => IsIntegrallyClosed.isIntegral_iff.mp (alg i)
   change ∀ i, (r i:ℚ) = q i at hr
   have mr (i j) : (r i:ℚ)*r j=∑ k,(P.tensor i j k:ℚ)*r k := by

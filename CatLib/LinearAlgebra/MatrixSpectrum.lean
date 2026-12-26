@@ -32,7 +32,7 @@ theorem mem_spectrum_iff_mulVec_eigen {K : Type*} [Field K] [DecidableEq I]
 
 /-- Scalar extension of an integer matrix has spectrum cut out by its integral
 characteristic polynomial. -/
-theorem PositiveBasis.spectrum_integer_matrix {K : Type*} [Field K]
+theorem PositiveBasis.spectrum_integer_matrix {K : Type*} [Field K] [DecidableEq I]
     (M : Matrix I I ℤ) (z : K) :
     z ∈ spectrum K (M.map (Int.castRingHom K)) ↔ Polynomial.aeval z M.charpoly = 0 := by
   rw [← Matrix.spectrum_toLin', Module.End.mem_spectrum_iff_isRoot_charpoly,
@@ -41,7 +41,7 @@ theorem PositiveBasis.spectrum_integer_matrix {K : Type*} [Field K]
 
 /-- Eigenvalues of integral matrices over arbitrary fields satisfy the
 same monic integral equation. -/
-theorem aeval_charpoly_of_mulVec {k : Type*} [Field k] (M : Matrix I I ℤ)
+theorem aeval_charpoly_of_mulVec {k : Type*} [Field k] [DecidableEq I] (M : Matrix I I ℤ)
     {d : I → k} {μ : k} (hd : d ≠ 0)
     (hμ : M.map (Int.castRingHom k) *ᵥ d = μ • d) :
     aeval μ M.charpoly = 0 :=

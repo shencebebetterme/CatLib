@@ -33,13 +33,7 @@ theorem character_aeval_squareMatrix {r : ℕ} (T : Fin r → Fin r → Fin r �
     rw [←RingHom.mapMatrix_apply]
     simp only [signedSquareMatrix,map_sum,map_mul]
     rfl
-  have sp := PositiveBasis.spectrum_integer_matrix (signedSquareMatrix T) (∑ i,d i^2)
-  have dec : (fun a b : Fin r => Classical.propDecidable (a=b)) =
-      (inferInstance : DecidableEq (Fin r)) := Subsingleton.elim _ _
-  rw [dec] at sp
-  apply sp.mp
-  apply (mem_spectrum_iff_mulVec_eigen ((signedSquareMatrix T).map (Int.castRingHom ℂ)) (∑ i,d i^2)).mpr
-  refine ⟨d,nz,?_⟩
+  refine aeval_charpoly_of_mulVec (signedSquareMatrix T) nz ?_
   rw [matrix,sum_mulVec]
   simp only [←mulVec_mulVec,eig,mulVec_smul,smul_smul]
   simp only [←pow_two,←Finset.sum_smul]

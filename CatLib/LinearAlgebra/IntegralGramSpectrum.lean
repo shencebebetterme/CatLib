@@ -23,7 +23,7 @@ variable {m n : Type*} [Fintype m] [Fintype n]
 
 /-- The complex roots of the characteristic polynomial of a positive semidefinite matrix are
 non-negative real numbers. -/
-theorem exists_nonneg_of_eval_charpoly_posSemidef {M : Matrix n n ℂ} (hM : M.PosSemidef) {z : ℂ}
+theorem exists_nonneg_of_eval_charpoly_posSemidef [DecidableEq n] {M : Matrix n n ℂ} (hM : M.PosSemidef) {z : ℂ}
     (hz : M.charpoly.eval z = 0) : ∃ r : ℝ, 0 ≤ r ∧ z = r := by
   have hroot : z ∈ M.charpoly.roots :=
     (mem_roots (Matrix.charpoly_monic M).ne_zero).mpr hz
@@ -33,7 +33,7 @@ theorem exists_nonneg_of_eval_charpoly_posSemidef {M : Matrix n n ℂ} (hM : M.P
 
 /-- The complex roots of the characteristic polynomial of a sum of integer matrices of the form
 `L * Lᵀ` are non-negative real numbers. -/
-theorem exists_nonneg_of_aeval_charpoly_sum_mul_transpose {S : Type*} (s : Finset S)
+theorem exists_nonneg_of_aeval_charpoly_sum_mul_transpose [DecidableEq n] {S : Type*} (s : Finset S)
     (L : S → Matrix n m ℤ) {z : ℂ}
     (hz : aeval z (∑ i ∈ s, L i * (L i)ᵀ).charpoly = 0) : ∃ r : ℝ, 0 ≤ r ∧ z = r := by
   have hmap : (∑ i ∈ s, L i * (L i)ᵀ).map (Int.castRingHom ℂ) =
@@ -53,7 +53,7 @@ theorem exists_nonneg_of_aeval_charpoly_sum_mul_transpose {S : Type*} (s : Finse
 
 /-- Positive semidefiniteness of the complex Gram matrix controls all
 conjugates of all its eigenvalues. -/
-theorem exists_nonneg_of_aeval_gram (M : Matrix m n ℤ) {z : ℂ}
+theorem exists_nonneg_of_aeval_gram [DecidableEq n] (M : Matrix m n ℤ) {z : ℂ}
     (hz : aeval z (Mᵀ * M).charpoly = 0) : ∃ t : ℝ, 0 ≤ t ∧ z = (t : ℂ) :=
   exists_nonneg_of_aeval_charpoly_sum_mul_transpose ({()} : Finset Unit)
     (fun _ => Mᵀ) (by simpa using hz)
