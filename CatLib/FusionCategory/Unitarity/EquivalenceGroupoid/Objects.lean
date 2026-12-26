@@ -105,13 +105,6 @@ def Arrow.comp (F : Arrow X Y) (G : Arrow Y Z) : Arrow X Z where
     let := X.unitary p
     let := Y.unitary p
     let := Z.unitary p
-    have f := F.unitary p
-    have g := G.unitary p
-    refine ⟨fun u => by simp only [Functor.comp_map,f.map,g.map],?_,?_⟩
-    · rw [Functor.LaxMonoidal.comp_ε,Functor.OplaxMonoidal.comp_η,
-        DaggerCategory.dagger_comp,g.unit,← g.map,f.unit]
-    · intro A B
-      rw [Functor.LaxMonoidal.comp_μ,Functor.OplaxMonoidal.comp_δ,
-        DaggerCategory.dagger_comp,g.tensor,← g.map,f.tensor]
+    exact (F.unitary p).comp (G.unitary p)
 
 end CatLib.Unitary.EquivalenceGroupoid

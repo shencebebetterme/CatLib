@@ -27,6 +27,17 @@ structure IsUnitary {C D : Type*} [Category* C] [Category* D] [MonoidalCategory 
   unit : dagger (ε F) = η F
   tensor (X Y : C) : dagger (μ F X Y) = δ F X Y
 
+/-- Unitary tensor functors compose without any finiteness assumptions. -/
+theorem IsUnitary.comp {A B E : Type*} [Category* A] [Category* B] [Category* E]
+    [MonoidalCategory A] [MonoidalCategory B] [MonoidalCategory E]
+    [DaggerCategory A] [DaggerCategory B] [DaggerCategory E]
+    {F : A ⥤ B} {G : B ⥤ E} [F.Monoidal] [G.Monoidal]
+    (f : IsUnitary F) (g : IsUnitary G) : IsUnitary (F ⋙ G) := by
+  refine ⟨fun u => by simp only [Functor.comp_map, f.map, g.map], ?_, ?_⟩
+  · rw [comp_ε, comp_η, DaggerCategory.dagger_comp, g.unit, ← g.map, f.unit]
+  · intro X Y
+    rw [comp_μ, comp_δ, DaggerCategory.dagger_comp, g.tensor, ← g.map, f.tensor]
+
 variable {F G : C ⥤ D} [F.Monoidal] [G.Monoidal] (u : IsUnitary F) (v : IsUnitary G)
 
 /-- The pointwise adjoint is natural for dagger functors. -/

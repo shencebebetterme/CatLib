@@ -9,7 +9,7 @@ public import CatLib.FusionCategory.Fermionic.Duality
 public import CatLib.FusionCategory.Fermionic.Fiber
 public import CatLib.FusionCategory.Fermionic.Four
 public import CatLib.FusionCategory.Unitarity.Deligne
-public import CatLib.FusionCategory.Fermionic.UnitarySixteen
+public import CatLib.FusionCategory.Fermionic.UnitaryExistence
 public import CatLib.FusionCategory.Fermionic.EvenClosures
 public import CatLib.FusionCategory.Fermionic.LevelTwo
 public import CatLib.FusionCategory.Fermionic.SplitClosures
@@ -176,6 +176,16 @@ open CatLib
 #check Fermionic.Extends.ribbon_iff_class
 #check Fermionic.ribbon_sixteen
 #check Fermionic.UnitaryExtends.exhausts
+
+-- Unitary closures over any unitary base, without an initial extension.
+#check SuperCenter.exists_unitaryMinimalExtension
+#check Fermionic.exists_unitary_extension
+#check Fermionic.unitary_sixteen
+#check Fermionic.unitary_iff_baseChange
+#check Fermionic.card_unitary
+#check Fermionic.unitary_representative
+#check Fermionic.Extends.pseudoUnitary
+#check Fermionic.unitary_two
 #check Fermionic.UnitaryExtends.two
 #check Fermionic.level_two
 #check Fermionic.sVec_sixteen

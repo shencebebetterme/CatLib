@@ -8,6 +8,7 @@ module
 public import CatLib.Witt
 public import CatLib.FusionCategory.Fermionic.Torsor
 public import CatLib.FusionCategory.Fermionic.WeakGeneration
+public import CatLib.FusionCategory.Fermionic.UnitaryExistence
 
 /-! # Slightly degenerate categories and the super-Witt group -/
 
@@ -77,3 +78,12 @@ public import CatLib.FusionCategory.Fermionic.WeakGeneration
 #check CatLib.Fermionic.Extension.witt_vadd
 #check CatLib.Fermionic.Extension.witt_vsub
 #check CatLib.Fermionic.Extension.enumerate
+
+-- Unitary realizations of all lifts over a fixed unitary base.
+#check CatLib.SuperCenter.exists_unitaryMinimalExtension
+#check CatLib.Fermionic.exists_unitary_extension
+#check CatLib.Fermionic.unitary_sixteen
+#check CatLib.Fermionic.unitary_iff_baseChange
+#check CatLib.Fermionic.card_unitary
+#check CatLib.Fermionic.unitary_representative
+#check CatLib.Fermionic.Extends.pseudoUnitary

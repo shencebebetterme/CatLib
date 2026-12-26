@@ -10,7 +10,7 @@ import CatLib.FusionCategory.Fermionic.Fiber
 import CatLib.FusionCategory.Fermionic.Torsor
 import CatLib.FusionCategory.Fermionic.Four
 import CatLib.FusionCategory.Unitarity.Deligne
-import CatLib.FusionCategory.Fermionic.UnitarySixteen
+import CatLib.FusionCategory.Fermionic.UnitaryExistence
 import CatLib.FusionCategory.Fermionic.EvenClosures
 import CatLib.FusionCategory.Fermionic.LevelTwo
 import CatLib.FusionCategory.Fermionic.SplitClosures
@@ -331,6 +331,16 @@ example {B : SuperWitt.Model ℂ} {X Y : Witt.Model ℂ}
 
 #print axioms Fermionic.ribbon_sixteen
 #print axioms Fermionic.UnitaryExtends.exhausts
+
+-- Unitary closures over any unitary base, without an initial extension.
+#print axioms SuperCenter.exists_unitaryMinimalExtension
+#print axioms Fermionic.exists_unitary_extension
+#print axioms Fermionic.unitary_sixteen
+#print axioms Fermionic.unitary_iff_baseChange
+#print axioms Fermionic.card_unitary
+#print axioms Fermionic.unitary_representative
+#print axioms Fermionic.Extends.pseudoUnitary
+#print axioms Fermionic.unitary_two
 #print axioms Fermionic.split_products
 
 section

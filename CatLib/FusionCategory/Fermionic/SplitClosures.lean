@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Fermionic.SplitFactors
 public import CatLib.FusionCategory.Fermionic.LevelTwo
+public import CatLib.FusionCategory.Fermionic.UnitaryExistence
 
 /-! # Sixteen closures for every split super-modular category -/
 @[expose] public section
@@ -46,15 +47,14 @@ theorem split_products (e : LinearBraidedEquivalence ℂ D.tensorSVec.C B.C) :
     rw [tensor_class, ((p i).2.class_eq v).trans t]
   exact ⟨U, fun i => ⟨(p i).2,(unitary_iff.mp (p i).1).2.1,ext i⟩, exhausts_of_cycle ext cl⟩
 
-/-- Corollary 3.12. For a unitary modular factor the sixteen representatives
-are themselves unitary modular closures with unitary inclusions. -/
+set_option linter.unusedVariables false in
+/-- Corollary 3.12, as a specialization of the general unitary theorem.
+For the explicit tensor product formula use `split_products`. -/
 theorem split_sixteen [CStarCategory B.C] [UnitaryMonoidalCategory B.C]
     (e : LinearBraidedEquivalence ℂ D.tensorSVec.C B.C) (a : HasUnitary D)
     (p : IsPseudoUnitary D.C) :
     ∃ U : Fin 16 → Witt.Model ℂ, (∀ i, UnitaryExtends B (U i)) ∧
-      ∀ Y, Extends B Y → ∃! i, RibbonEquivalent Y (U i) := by
-  obtain ⟨U,t,all⟩ := split_products e
-  exact ⟨fun i => D.tensor (U i), fun i => unitary_iff.mpr ⟨(t i).2.2,a.tensor (t i).2.1,
-    (D.tensorProduct (U i)).pseudoUnitary p (t i).1.pu⟩,all⟩
+      ∀ Y, Extends B Y → ∃! i, RibbonEquivalent Y (U i) :=
+  unitary_sixteen B
 
 end CatLib.Fermionic
