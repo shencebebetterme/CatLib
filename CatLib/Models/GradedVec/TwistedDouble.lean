@@ -9,6 +9,7 @@ public import CatLib.Models.GradedVec.Twist.DoubleAssociator
 public import CatLib.Models.GradedVec.Twist.DoubleVerlinde
 public import CatLib.Models.GradedVec.Twist.DoubleTMatrix
 public import CatLib.Models.GradedVec.Twist.DoubleGauss
+public import CatLib.Models.GradedVec.Twist.DoubleData
 public import CatLib.Models.GradedVec.Twist.DoubleSubcategoryClassification
 public import CatLib.Models.GradedVec.Twist.DoubleLagrangian
 public import CatLib.Models.GradedVec.Twist.DoubleLagrangianSubcategories

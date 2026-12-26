@@ -47,3 +47,9 @@ Drinfeld center, and the Mignard–Schauenburg calculations. The two starting
 points are the [order 55 construction](Canon/Lemmas/TensorCat/MignardSchauenburg/OrderFiftyFive.lean)
 and the [family of arbitrary size](Canon/TensorCat/SameModularData/Proofs.lean).
 Only the trace identities required in this calculation are included.
+
+CatLib's [fixed-cocycle equivalence](../../CatLib/QuantumTopology/VecG.lean)
+and [ribbon comparison](../../CatLib/QuantumTopology/Ribbon.lean) transfer
+these proofs to [right modules of the twisted double](../../CatLib/Modular/MignardSchauenburg.lean).
+The [paper guide](../../papers/P20170809_Mignard_Schauenburg_ModularData/README.md)
+describes the normalization and the consequences for rank finiteness.

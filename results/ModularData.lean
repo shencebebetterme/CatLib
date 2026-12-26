@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Center.Verlinde
 public import CatLib.Models.GradedVec.Twist.DoubleGauss
 public import CatLib.Modular.Categorification
+public import CatLib.Modular.MignardSchauenburg
 public import CatLib.Modular.ComplexHopfLink
 public import CatLib.Modular.EncirclingProjector
 public import CatLib.Modular.LatticeCharacter
@@ -145,3 +146,13 @@ with the rescaled categorical trace of the double braiding.
 #check CatLib.SlTwo.table_laws
 #check CatLib.SlTwo.fpDim_eq
 #check CatLib.SlTwo.evenTable_globalFPDim
+
+/-! ## How much of a modular category can S and T recover? -/
+
+#check CatLib.SMatrixEquiv.unit_of_positive
+#check CatLib.SMatrixEquiv.rules
+#check CatLib.SMatrixEquiv.centralizer
+#check CatLib.TwistedDouble.LabelDataEquiv.rep
+#check CatLib.TwistedDouble.LabelDataEquiv.multiplicity
+#check CatLib.MignardSchauenburg.exists_order55
+#check CatLib.MignardSchauenburg.exists_family

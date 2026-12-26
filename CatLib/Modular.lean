@@ -25,6 +25,7 @@ public import CatLib.Modular.SelfCrossing
 public import CatLib.Modular.DatumArithmetic
 public import CatLib.Modular.DatumOfRibbon
 public import CatLib.Modular.DataEquiv
+public import CatLib.Modular.MignardSchauenburg
 public import CatLib.Modular.GaussSumTorsion
 public import CatLib.Modular.OrientedHopfLink
 public import CatLib.Modular.ComplexHopfLink

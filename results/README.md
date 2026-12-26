@@ -40,7 +40,7 @@ them in a single proof.
 | --- | --- |
 | [Central induction](CenterInduction.lean) | The right adjoint to the forgetful functor from the Drinfeld center |
 | [Modular categories](ModularCategories.lean) | Müger’s double centralizer and decomposition theorems, nondegeneracy and modularity of centers |
-| [Modular data](ModularData.lean) | Hopf links, Gauss sums and the Verlinde formula |
+| [Modular data](ModularData.lean) | Hopf links, Gauss sums, Verlinde formulas and the Mignard–Schauenburg examples |
 | [Indicators and congruence](IndicatorsAndCongruence.lean) | Frobenius–Schur exponents, twist levels and kernels of modular representations |
 | [Sphericalization](Sphericalization.lean) | Constructing spherical covers and detecting obstructions to descent |
 | [Pivotal height](PivotalHeight.lean) | Minimum slope order, root covers, modular data and rank bounds. See also [simultaneous realization](../papers/P20261216_Shen_PivotalHeight/Impl/Simultaneous.lean) and [small ranks](../papers/P20261216_Shen_PivotalHeight/README.md#small-ranks-in-section-10) |

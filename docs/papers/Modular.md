@@ -180,6 +180,10 @@ The [rank finiteness entry point](../../results/ModularRankFiniteness.lean) also
 * For [braided categories](../../CatLib/FusionCategory/Finiteness/BraidedBound.lean), sphericalization and a bound on the rank of the Drinfeld center reduce the problem to the modular case. [Transfer to a complex model](../../CatLib/FusionCategory/Finiteness/RankTransfer.lean) preserves both rank and global FP dimension.
 * For a [fixed finite group](../../CatLib/FusionCategory/Finiteness/CrossedRank.lean), equivariantization has rank at most the original rank times the group order. There are finitely many markings by the representation category. The gauging correspondence gives a crossed braided equivalence preserving the grading and action.
 
+### How many categories can share the same data?
+
+The [Mignard–Schauenburg reader](../../papers/P20170809_Mignard_Schauenburg_ModularData/README.md) gives two positive modular categories of rank 49 with matching S and T, and arbitrarily large families of pairwise braided-inequivalent examples. [Braided rank finiteness](../../CatLib/FusionCategory/Finiteness/ModularDataFiber.lean) makes each fiber of the modular-data map finite. The [family construction](../../CatLib/FusionCategory/Finiteness/ModularDataMultiplicity.lean) rules out a bound independent of the rank.
+
 ## Checking this collection
 
 Run `lake build papers` and `lake env lean Tests/InfluentialModular.lean`. The client compares the S-matrix and factorization tests, applies Bantay's formula to non-self-dual simples, recovers the projective period from rotation traces, and computes the vacuum correction in the Galois action. Its `#print axioms` block follows the reader in source order.

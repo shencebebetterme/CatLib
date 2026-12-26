@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Finiteness.CrossedRank
 public import CatLib.FusionCategory.Finiteness.HopfRank
+public import CatLib.FusionCategory.Finiteness.ModularDataMultiplicity
 public import CatLib.FusionCategory.Finiteness.RankSubspaces
 public import CatLib.FusionCategory.Finiteness.SmallRank
 
@@ -104,3 +105,9 @@ open CatLib CatLib.FusionCenter
 #check UnitEquation.HyperplaneCover.finite_properUnitSolutions
 #check rankSubspaceEstimate
 #check ModularRankModel.finite_of_subspace
+
+-- At each rank, positive braided classes with fixed S and T form a
+-- finite set. Its cardinality admits no bound independent of rank.
+#check ModularRankModel.Positive.finite_fiber
+#check MignardSchauenburg.not_injective_rank49
+#check MignardSchauenburg.unbounded_fibers
