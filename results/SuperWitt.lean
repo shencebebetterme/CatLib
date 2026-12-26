@@ -95,3 +95,15 @@ public import CatLib.FusionCategory.Fermionic.WeakGeneration
 #check CatLib.Fermionic.UnitaryClosure.markedEquiv
 #check CatLib.Fermionic.UnitaryClosure.card_marked
 #check CatLib.Fermionic.UnitaryClosure.card_zesting_orbits
+
+-- Relative products realize addition over sVec and translation over the base.
+#check CatLib.Fermionic.Extension.relativeProduct_iff
+#check CatLib.Fermionic.Extension.isingIndex
+#check CatLib.Fermionic.Extension.glue_eq_iff
+#check CatLib.Fermionic.Extension.add_eq_iff
+#check CatLib.Fermionic.Extension.glue_assoc
+#check CatLib.Fermionic.Extension.glueEquiv
+#check CatLib.Fermionic.Extension.glue_iff_difference
+#check CatLib.Fermionic.Zest.Marked.relativeProduct_step
+#check CatLib.Fermionic.UnitaryClosure.glueEquiv_eq_iff
+#check CatLib.Fermionic.UnitaryClosure.exists_relativeProduct

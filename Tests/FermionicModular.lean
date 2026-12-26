@@ -10,7 +10,7 @@ import CatLib.FusionCategory.Fermionic.Fiber
 import CatLib.FusionCategory.Fermionic.Torsor
 import CatLib.FusionCategory.Fermionic.Four
 import CatLib.FusionCategory.Unitarity.Deligne
-import CatLib.FusionCategory.Fermionic.UnitaryClasses
+import CatLib.FusionCategory.Fermionic.UnitaryGluing
 import CatLib.FusionCategory.Fermionic.EvenClosures
 import CatLib.FusionCategory.Fermionic.LevelTwo
 import CatLib.FusionCategory.Fermionic.SplitClosures
@@ -383,5 +383,38 @@ example : Nat.card (Zest.Marked.Orbits B) = 2 := UnitaryClosure.card_zesting_orb
 example (M N : UnitaryClosure B) :
     M.cls = N.cls ↔ Witt.classOf M.X = Witt.classOf N.X :=
   UnitaryClosure.cls_eq_iff.trans (M.equivalent_iff_witt N)
+
+end
+
+-- Relative products realize addition over sVec and translation over the base.
+#print axioms Fermionic.Extension.relativeProduct_iff
+#print axioms Fermionic.Extension.isingIndex
+#print axioms Fermionic.Extension.glue_eq_iff
+#print axioms Fermionic.Extension.add_eq_iff
+#print axioms Fermionic.Extension.glue_assoc
+#print axioms Fermionic.Extension.glueEquiv
+#print axioms Fermionic.Extension.glue_iff_difference
+#print axioms Fermionic.Zest.Marked.relativeProduct_step
+#print axioms Fermionic.UnitaryClosure.glueEquiv_eq_iff
+#print axioms Fermionic.UnitaryClosure.exists_relativeProduct
+
+section
+open Fermionic
+variable {B : SuperWitt.Model ℂ}
+
+example (M Z : Extension B) (N : Extension (SuperWitt.sVec ℂ)) :
+    QuantumTopology.RelativeProduct M N Z ↔
+      Extension.isingIndex N.cls = Z.cls -ᵥ M.cls :=
+  (Extension.glue_eq_iff M N Z).symm.trans (Extension.glue_iff_difference _ _ _)
+
+example (M : Zest.Marked B) (N : Extension (SuperWitt.sVec ℂ))
+    (h : Extension.isingIndex N.cls = 2) :
+    QuantumTopology.RelativeProduct M.toExtension N M.step.toExtension :=
+  M.relativeProduct_step N h
+
+example [CStarCategory B.C] [UnitaryMonoidalCategory B.C]
+    (M Z : UnitaryClosure B) :
+    ∃! g, UnitaryClosure.glueEquiv M.cls g = Z.cls :=
+  (UnitaryClosure.glueEquiv M.cls).bijective.existsUnique Z.cls
 
 end

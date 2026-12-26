@@ -13,7 +13,7 @@ public import CatLib.FusionCategory.Witt.Extension
 public import CatLib.FusionCategory.Witt.FermionAnisotropy
 public import CatLib.FusionCategory.Witt.SpinCharge
 public import CatLib.FusionCategory.Witt.HalfDimension
-public import CatLib.FusionCategory.Fermionic.UnitaryClasses
+public import CatLib.FusionCategory.Fermionic.UnitaryGluing
 public import CatLib.FusionCategory.SuperWitt.RelativeProduct
 
 /-! # Witt theory of nondegenerate braided fusion categories

@@ -9,7 +9,7 @@ public import CatLib.FusionCategory.Fermionic.Duality
 public import CatLib.FusionCategory.Fermionic.Fiber
 public import CatLib.FusionCategory.Fermionic.Four
 public import CatLib.FusionCategory.Unitarity.Deligne
-public import CatLib.FusionCategory.Fermionic.UnitaryClasses
+public import CatLib.FusionCategory.Fermionic.UnitaryGluing
 public import CatLib.FusionCategory.Fermionic.EvenClosures
 public import CatLib.FusionCategory.Fermionic.LevelTwo
 public import CatLib.FusionCategory.Fermionic.SplitClosures
@@ -320,3 +320,15 @@ open CatLib
 #check Fermionic.UnitaryClosure.markedEquiv
 #check Fermionic.UnitaryClosure.card_marked
 #check Fermionic.UnitaryClosure.card_zesting_orbits
+
+-- Relative products realize addition over sVec and translation over the base.
+#check Fermionic.Extension.relativeProduct_iff
+#check Fermionic.Extension.isingIndex
+#check Fermionic.Extension.glue_eq_iff
+#check Fermionic.Extension.add_eq_iff
+#check Fermionic.Extension.glue_assoc
+#check Fermionic.Extension.glueEquiv
+#check Fermionic.Extension.glue_iff_difference
+#check Fermionic.Zest.Marked.relativeProduct_step
+#check Fermionic.UnitaryClosure.glueEquiv_eq_iff
+#check Fermionic.UnitaryClosure.exists_relativeProduct
