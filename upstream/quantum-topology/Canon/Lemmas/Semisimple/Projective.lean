@@ -10,7 +10,25 @@ public import Mathlib.CategoryTheory.Preadditive.Schur
 public import Mathlib.CategoryTheory.Retract
 
 @[expose] public section
-/-! # Semisimple abelian categories are split -/
+/-!
+# Semisimple abelian categories are split
+
+In an abelian category in which every object is a direct sum of simple objects, every object
+is projective. Hence every epimorphism has a section and every short exact sequence splits:
+its middle term is the direct sum of its ends. The direct sums are finite; no finiteness
+of the set of simple objects and no projective covers are assumed.
+
+The file is in Mathlib's terms only: that an object `X` is a direct sum of simple objects is
+written out as the existence of a bilimit bicone over a family of simple objects, indexed by
+some `Fin n`, with point isomorphic to `X`, which is what
+`TensorCat.IsSemisimpleObject X` unfolds to, and the hypothesis `hC` below is what
+`TensorCat.IsSemisimple.isSemisimpleObject` gives.
+
+The route: an epimorphism from a direct sum of simple objects onto a simple object is an
+isomorphism on one of the summands by Schur's lemma, so it has a section; pulling an
+epimorphism back along a morphism from a simple object then shows that simple objects are
+projective; direct sums of projective objects are projective.
+-/
 
 namespace CategoryTheory.Semisimple
 
@@ -82,5 +100,32 @@ theorem projective_of_isSemisimple (X : C) : Projective X := by
     have := hS i
     exact projective_of_simple hC (S i)
   exact Projective.of_iso e.symm (projective_of_bicone c hc hP)
+
+/-- In a semisimple abelian category every epimorphism has a section. -/
+theorem exists_section_of_epi {Y Z : C} (p : Y ⟶ Z) [Epi p] :
+    ∃ s : Z ⟶ Y, s ≫ p = 𝟙 Z := by
+  have := projective_of_isSemisimple hC Z
+  exact ⟨Projective.factorThru (𝟙 Z) p, Projective.factorThru_comp _ _⟩
+
+/-- In a semisimple abelian category every short exact sequence splits. -/
+theorem nonempty_splitting_of_shortExact (S : ShortComplex C)
+    (hS : S.ShortExact) : Nonempty S.Splitting := by
+  have := hS.epi_g
+  obtain ⟨s, hs⟩ := exists_section_of_epi hC S.g
+  exact ⟨ShortComplex.Splitting.ofExactOfSection S hS.exact s hs hS.mono_f⟩
+
+/-- In a semisimple abelian category the middle term of a short exact sequence is isomorphic
+to the direct sum of its two ends. -/
+theorem nonempty_iso_biprod_of_shortExact (S : ShortComplex C)
+    (hS : S.ShortExact) : Nonempty (S.X₂ ≅ S.X₁ ⊞ S.X₃) := by
+  obtain ⟨h⟩ := nonempty_splitting_of_shortExact hC S hS
+  exact ⟨h.isoBinaryBiproduct⟩
+
+/-- In a semisimple abelian category, a function on objects that is invariant under
+isomorphism and additive on binary direct sums is additive on short exact sequences. -/
+theorem map_shortExact_of_map_biprod {M : Type*} [Add M] (φ : C → M)
+    (hiso : ∀ X Y : C, Nonempty (X ≅ Y) → φ X = φ Y) (hadd : ∀ X Y : C, φ (X ⊞ Y) = φ X + φ Y)
+    (S : ShortComplex C) (hS : S.ShortExact) : φ S.X₂ = φ S.X₁ + φ S.X₃ := by
+  rw [hiso _ _ (nonempty_iso_biprod_of_shortExact hC S hS), hadd]
 
 end CategoryTheory.Semisimple

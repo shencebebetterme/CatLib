@@ -81,3 +81,9 @@ agree with the graded matrix category by their self-braiding forms.
 [Minimality](../../CatLib/QuantumTopology/MinimalExtension.lean) compares the
 centralizers for the given embedding. [The resulting existence theorem](../../CatLib/FusionCategory/SuperWitt/ExtensionExistence.lean)
 gives the two dimension identities and the surjection onto the super-Witt group.
+
+R1456–1457 use the [classification for the fermionic unit](Canon/Lemmas/ModularExtension/Minimal/Classes.lean)
+and the [relative-product relation](Canon/Lemmas/ModularExtension/Relative/Torsor.lean).
+The relation records the monoidal comparison of embeddings. It has a unique
+product and unique division by a chosen extension. The calculation for the
+unit uses matrix models of the Ising, cyclic and Klein cases.

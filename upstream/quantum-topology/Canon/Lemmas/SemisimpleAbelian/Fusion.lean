@@ -446,6 +446,19 @@ theorem isIso_of_simple_of_isLocallyFinite [IsLocallyFinite k C] {S T : C} (hS :
   have := IsLocallyFinite.hasKernels k C
   exact isIso_of_hom_simple ht
 
+/-- In a locally finite semisimple category every morphism is von Neumann regular: the
+hypothesis of the first part of `Canon.Lemmas.SemisimpleAbelian.Schur` holds. -/
+theorem exists_regular_of_isSemisimple [IsLocallyFinite k C] [IsSemisimple C] {X Y : C}
+    (f : X ⟶ Y) : ∃ g : Y ⟶ X, f ≫ g ≫ f = f :=
+  exists_regular_of_schur (fun Z : C => Simple Z) (isIso_of_simple_of_isLocallyFinite k)
+    (exists_cover_of_forall_bicone (fun Z : C => Simple Z) (exists_bicone_simple k)) f
+
+/-- In a locally finite category every idempotent splits. -/
+theorem isIdempotentComplete_of_isLocallyFinite [IsLocallyFinite k C] :
+    IsIdempotentComplete C :=
+  letI := IsLocallyFinite.toAbelian k C
+  inferInstance
+
 end Converse
 
 end SemisimpleAbelian

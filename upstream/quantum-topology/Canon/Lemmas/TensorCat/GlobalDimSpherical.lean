@@ -7,6 +7,7 @@ module
 The global dimension of a fusion category: independence of the duals, and the spherical case.
 -/
 public import Canon.Lemmas.SquaredNorm.Fusion
+public import Canon.Lemmas.TensorCat.SimpleClassSum
 public import Canon.TensorCat.GlobalDim
 public import Canon.TensorCat.SemisimpleSpherical
 
@@ -92,6 +93,25 @@ theorem squaredNorm_eq_of_iso [RightRigidCategory C] [IsFusion k C] {X Y : C} [S
   rw [squaredNorm_eq_squaredNormOf k X ψ, squaredNorm_eq_squaredNormOf k Y φ, squaredNormOf_eq,
     squaredNormOf_eq]
   exact (endScalar_quantumTrace_mul_eq_of_iso k e ψ φ).symm
+
+/-- **The global dimension on a system of representatives.** In a fusion category over an
+algebraically closed field, for a finite family of simple objects that are pairwise
+non-isomorphic and contain an isomorphic copy of every simple object, with any two-sided duals,
+the global dimension is the sum over the family of the products of the scalars of the left and
+the right trace of the identity. -/
+theorem globalDim_eq_sum_of_complete [RightRigidCategory C] [IsFusion k C] {ι : Type*}
+    [Fintype ι] (S S' : ι → C) [∀ i, Simple (S i)] [∀ i, ExactPairing (S i) (S' i)]
+    [∀ i, ExactPairing (S' i) (S i)]
+    (hinj : ∀ i j, Nonempty (S i ≅ S j) → i = j)
+    (hsurj : ∀ X : C, Simple X → ∃ i, Nonempty (X ≅ S i)) {dL dR : ι → k}
+    (hL : ∀ i, Pivotal.leftTrace (S i) (S' i) (𝟙 (S i)) = dL i • 𝟙 (𝟙_ C))
+    (hR : ∀ i, Pivotal.rightTrace (S i) (S' i) (𝟙 (S i)) = dR i • 𝟙 (𝟙_ C)) :
+    globalDim k C = ∑ i, dL i * dR i := by
+  rw [globalDim_eq_finsum,
+    SimpleClass.finsum_eq_sum_of_complete S hinj hsurj fun a => squaredNorm k a.out]
+  exact Finset.sum_congr rfl fun i _ =>
+    (squaredNorm_eq_of_iso k (SimpleClass.nonempty_out_mk_iso (S i)).some).trans
+      (squaredNorm_eq_mul_of_exactPairing k (S i) (S' i) (hL i) (hR i))
 
 end Pairing
 

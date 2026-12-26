@@ -37,6 +37,11 @@ theorem eq_of_nonempty_out_iso {a b : SimpleClass C} (h : Nonempty (a.out ≅ b.
   rw [← mk_out a, ← mk_out b]
   exact (mk_eq_mk_iff _ _).mpr h
 
+/-- Every simple object is isomorphic to the chosen representative of some class. -/
+theorem exists_nonempty_iso_out (X : C) (_hX : Simple X) :
+    ∃ a : SimpleClass C, Nonempty (X ≅ a.out) :=
+  ⟨mk X, ⟨(nonempty_out_mk_iso X).some.symm⟩⟩
+
 end SimpleClass
 
 section Finite

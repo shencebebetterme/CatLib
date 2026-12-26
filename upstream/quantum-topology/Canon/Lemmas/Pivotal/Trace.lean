@@ -80,6 +80,22 @@ theorem rightPartialTrace_comp_right {U V W : C} (h : V ⊗ X ⟶ W ⊗ X) (g : 
     _ = 𝟙 _ ⊗≫ V ◁ η_ X X' ⊗≫ h ▷ X' ⊗≫ (g ▷ (X ⊗ X') ≫ U ◁ ε_ X' X) ⊗≫ 𝟙 _ := by monoidal
     _ = _ := by rw [← whisker_exchange]; monoidal
 
+/-- The left partial trace commutes with precomposition on the untraced strand. -/
+theorem leftPartialTrace_comp_left {U V W : C} (g : U ⟶ V) (h : X ⊗ V ⟶ X ⊗ W) :
+    leftPartialTrace X X' (X ◁ g ≫ h) = g ≫ leftPartialTrace X X' h := by
+  dsimp only [leftPartialTrace]
+  calc
+    _ = 𝟙 _ ⊗≫ (η_ X' X ▷ U ≫ (X' ⊗ X) ◁ g) ⊗≫ X' ◁ h ⊗≫ ε_ X X' ▷ W ⊗≫ 𝟙 _ := by monoidal
+    _ = _ := by rw [← whisker_exchange]; monoidal
+
+/-- The left partial trace commutes with postcomposition on the untraced strand. -/
+theorem leftPartialTrace_comp_right {U V W : C} (h : X ⊗ V ⟶ X ⊗ W) (g : W ⟶ U) :
+    leftPartialTrace X X' (h ≫ X ◁ g) = leftPartialTrace X X' h ≫ g := by
+  dsimp only [leftPartialTrace]
+  calc
+    _ = 𝟙 _ ⊗≫ η_ X' X ▷ V ⊗≫ X' ◁ h ⊗≫ ((X' ⊗ X) ◁ g ≫ ε_ X X' ▷ U) ⊗≫ 𝟙 _ := by monoidal
+    _ = _ := by rw [whisker_exchange]; monoidal
+
 /-- The right partial trace over `X ⊗ Y`, for the tensor pairings, is the iterated partial
 trace: first over `Y`, then over `X`. -/
 theorem rightPartialTrace_tensor {V W : C} (h : V ⊗ (X ⊗ Y) ⟶ W ⊗ (X ⊗ Y)) :
@@ -89,11 +105,27 @@ theorem rightPartialTrace_tensor {V W : C} (h : V ⊗ (X ⊗ Y) ⟶ W ⊗ (X ⊗
   rw [ExactPairing.tensor_coevaluation, ExactPairing.tensor_evaluation]
   monoidal
 
+/-- The left partial trace over `X ⊗ Y`, for the tensor pairings, is the iterated partial
+trace: first over `X`, then over `Y`. -/
+theorem leftPartialTrace_tensor {V W : C} (h : (X ⊗ Y) ⊗ V ⟶ (X ⊗ Y) ⊗ W) :
+    leftPartialTrace (X ⊗ Y) (Y' ⊗ X') h =
+      leftPartialTrace Y Y' (leftPartialTrace X X' ((α_ X Y V).inv ≫ h ≫ (α_ X Y W).hom)) := by
+  dsimp only [leftPartialTrace]
+  rw [ExactPairing.tensor_coevaluation, ExactPairing.tensor_evaluation]
+  monoidal
+
 /-- The right partial trace of a morphism whiskered on the left by a bystander `Z`. -/
 theorem rightPartialTrace_whiskerLeft {V W : C} (Z : C) (a : V ⊗ X ⟶ W ⊗ X) :
     rightPartialTrace X X' ((α_ Z V X).hom ≫ Z ◁ a ≫ (α_ Z W X).inv) =
       Z ◁ rightPartialTrace X X' a := by
   dsimp only [rightPartialTrace]
+  monoidal
+
+/-- The left partial trace of a morphism whiskered on the right by a bystander `Z`. -/
+theorem leftPartialTrace_whiskerRight {V W : C} (a : X ⊗ V ⟶ X ⊗ W) (Z : C) :
+    leftPartialTrace X X' ((α_ X V Z).inv ≫ a ▷ Z ≫ (α_ X W Z).hom) =
+      leftPartialTrace X X' a ▷ Z := by
+  dsimp only [leftPartialTrace]
   monoidal
 
 /-- Cyclicity of the right trace: `tr (f ≫ g) = tr (g ≫ f)` when the mates of `f` agree. -/
@@ -146,6 +178,17 @@ theorem rightPartialTrace_tensorHom {V W : C} (f : V ⟶ W) (g : X ⟶ X) :
       monoidal
     _ = _ := by
       rw [whisker_exchange]; monoidal
+
+/-- The right trace of an endomorphism followed by an endomorphism `s` of the unit object
+acting on the left is the trace followed by `s`. -/
+theorem rightTrace_comp_leftUnitor_conj (f : X ⟶ X) (s : 𝟙_ C ⟶ 𝟙_ C) :
+    rightTrace X X' (f ≫ (λ_ X).inv ≫ s ▷ X ≫ (λ_ X).hom) = rightTrace X X' f ≫ s := by
+  dsimp only [rightTrace]
+  calc
+    _ = η_ X X' ≫ f ▷ X' ⊗≫ (s ▷ (X ⊗ X') ≫ 𝟙_ C ◁ ε_ X' X) ⊗≫ 𝟙 _ := by
+      monoidal
+    _ = _ := by
+      rw [← whisker_exchange]; monoidal
 
 end
 

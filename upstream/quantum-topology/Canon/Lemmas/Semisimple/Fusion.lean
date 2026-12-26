@@ -42,6 +42,20 @@ theorem finrank_unit_hom_tensor (Y Y' : C) [ExactPairing Y Y'] :
   rw [← (tensorRightHomLinearEquiv (k := k) (𝟙_ C) Y Y' Y).finrank_eq]
   exact (Linear.homCongr k (λ_ Y) (Iso.refl Y)).finrank_eq
 
+/-- For an exact pairing `(Y, Y')`, morphisms `Y' ⊗ Y ⟶ 𝟙` correspond to endomorphisms of
+`Y`. -/
+theorem finrank_tensor_hom_unit (Y Y' : C) [ExactPairing Y Y'] :
+    finrank k (Y' ⊗ Y ⟶ 𝟙_ C) = finrank k (Y ⟶ Y) := by
+  rw [(tensorLeftHomLinearEquiv (k := k) Y Y Y' (𝟙_ C)).finrank_eq]
+  exact (Linear.homCongr k (Iso.refl Y) (ρ_ Y)).finrank_eq
+
+/-- The two objects of an exact pairing have endomorphism spaces of the same dimension. -/
+theorem finrank_end_eq_of_exactPairing (Y Y' : C) [ExactPairing Y Y'] :
+    finrank k (Y' ⟶ Y') = finrank k (Y ⟶ Y) := by
+  rw [← finrank_tensor_hom_unit (k := k) Y Y',
+    (tensorRightHomLinearEquiv (k := k) Y' Y Y' (𝟙_ C)).finrank_eq]
+  exact (Linear.homCongr k (Iso.refl Y') (λ_ Y')).finrank_eq.symm
+
 omit [Linear k C] [MonoidalLinear k C] in
 /-- The coevaluation of an exact pairing on a nonzero object is nonzero. -/
 theorem coevaluation_ne_zero (Y Y' : C) [ExactPairing Y Y'] (hY : 𝟙 Y ≠ 0) : η_ Y Y' ≠ 0 := by
@@ -71,7 +85,31 @@ section
 
 variable [IsAlgClosed k] [∀ X Y : C, FiniteDimensional k (X ⟶ Y)]
 
+/-- A simple object `Y` and an object `Y'` in exact pairing with it: the unit occurs exactly
+once in `Y ⊗ Y'`, counted by morphisms from the unit. -/
+theorem finrank_unit_hom_tensor_of_simple (Y Y' : C) [Simple Y] [ExactPairing Y Y'] :
+    finrank k (𝟙_ C ⟶ Y ⊗ Y') = 1 := by
+  rw [finrank_unit_hom_tensor, finrank_endomorphism_simple_eq_one k Y]
+
+/-- **Frobenius reciprocity for multiplicities.** For an exact pairing `(Y', Y)`, a simple
+object `X` and `Z ⊗ Y'` a finite biproduct of simple objects, the multiplicity of `Z` in
+`X ⊗ Y` (morphisms `Z ⟶ X ⊗ Y`) equals the multiplicity of `X` in `Z ⊗ Y'`. -/
+theorem finrank_hom_tensor_eq_finrank_hom_tensor_dual (X Y Y' Z : C) [Simple X]
+    [ExactPairing Y' Y] (e : Z ⊗ Y' ≅ ⨁ S) :
+    finrank k (Z ⟶ X ⊗ Y) = finrank k (X ⟶ Z ⊗ Y') := by
+  rw [← (tensorRightHomLinearEquiv (k := k) Z Y' Y X).finrank_eq,
+    finrank_hom_comm_of_iso_biproduct e X]
+
 end
+
+/-- In an exact pairing `(Y, Y')` with `Y` simple and `Y'` a finite biproduct of simple objects,
+`Y'` is simple. -/
+theorem simple_of_exactPairing_left (k : Type*) [Field k] [Linear k C] [MonoidalLinear k C]
+    [IsAlgClosed k] [∀ X Y : C, FiniteDimensional k (X ⟶ Y)]
+    (Y Y' : C) [Simple Y] [ExactPairing Y Y'] (e : Y' ≅ ⨁ S) :
+    Simple Y' :=
+  simple_of_finrank_end_eq_one (k := k) e
+    ((finrank_end_eq_of_exactPairing Y Y').trans (finrank_endomorphism_simple_eq_one k Y))
 
 end Fusion
 

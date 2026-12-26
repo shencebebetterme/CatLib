@@ -63,6 +63,12 @@ theorem exists_exactPairing_isIso_iff (X : C) :
 
 section TensorInverse
 
+/-- Tensor inverses multiply in the opposite order: if `X ⊗ Y ≅ 𝟙_ C` and `X' ⊗ Y' ≅ 𝟙_ C`
+then `(X ⊗ X') ⊗ (Y' ⊗ Y) ≅ 𝟙_ C`. -/
+def tensorIsoUnitTensor {X Y X' Y' : C} (e : X ⊗ Y ≅ 𝟙_ C) (e' : X' ⊗ Y' ≅ 𝟙_ C) :
+    (X ⊗ X') ⊗ (Y' ⊗ Y) ≅ 𝟙_ C :=
+  α_ X X' (Y' ⊗ Y) ≪≫ whiskerLeftIso X ((α_ X' Y' Y).symm ≪≫ whiskerRightIso e' Y ≪≫ λ_ Y) ≪≫ e
+
 /-- A tensor inverse of `X` is a tensor inverse of every object isomorphic to `X`. -/
 def tensorIsoUnitOfIso {X X' Y : C} (i : X' ≅ X) (e : X ⊗ Y ≅ 𝟙_ C) : X' ⊗ Y ≅ 𝟙_ C :=
   whiskerRightIso i Y ≪≫ e
@@ -74,5 +80,25 @@ def tensorIsoUnitOfIso' {X X' Y : C} (i : X' ≅ X) (e : Y ⊗ X ≅ 𝟙_ C) : 
 variable {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
 
 end TensorInverse
+
+section TensorLeft
+
+/-- Tensoring on the left with an object that has a two-sided tensor inverse is an
+equivalence of categories. -/
+theorem isEquivalence_tensorLeft_of_tensorIso {X Y : C} (e₁ : X ⊗ Y ≅ 𝟙_ C)
+    (e₂ : Y ⊗ X ≅ 𝟙_ C) : (tensorLeft X).IsEquivalence :=
+  Functor.IsEquivalence.mk' (tensorLeft Y)
+    ((leftUnitorNatIso C).symm ≪≫ (tensoringLeft C).mapIso e₂.symm ≪≫ tensorLeftTensor Y X)
+    ((tensorLeftTensor X Y).symm ≪≫ (tensoringLeft C).mapIso e₁ ≪≫ leftUnitorNatIso C)
+
+/-- In a monoidal category with zero morphisms whose unit object is simple, every object
+with a two-sided tensor inverse is simple. -/
+theorem simple_of_tensorIso_unit [Limits.HasZeroMorphisms C] [Simple (𝟙_ C)] {X Y : C}
+    (e₁ : X ⊗ Y ≅ 𝟙_ C) (e₂ : Y ⊗ X ≅ 𝟙_ C) : Simple X := by
+  have : (tensorLeft Y).IsEquivalence := isEquivalence_tensorLeft_of_tensorIso e₂ e₁
+  have : Simple ((tensorLeft Y).obj X) := Simple.of_iso e₂
+  exact (simple_obj_iff (tensorLeft Y) X).1 inferInstance
+
+end TensorLeft
 
 end CategoryTheory

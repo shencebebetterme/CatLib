@@ -152,9 +152,38 @@ theorem rightMate_associator_hom (U U' W W' : C) [ExactPairing U U'] [ExactPairi
   simp only [ExactPairing.tensor_coevaluation]
   monoidal
 
+/-- For the tensor pairings, the mate of an inverse associator is an inverse associator. -/
+theorem rightMate_associator_inv (U U' W W' : C) [ExactPairing U U'] [ExactPairing W W'] :
+    rightMate (X ⊗ (U ⊗ W)) ((W' ⊗ U') ⊗ X') ((X ⊗ U) ⊗ W) (W' ⊗ (U' ⊗ X'))
+      (α_ X U W).inv = (α_ W' U' X').inv := by
+  symm
+  apply eq_rightMate_of_coevaluation
+  simp only [ExactPairing.tensor_coevaluation]
+  monoidal
+
+/-- The mate of an inverse right unitor is a left unitor. -/
+theorem rightMate_rightUnitor_inv :
+    rightMate X X' (X ⊗ 𝟙_ C) (𝟙_ C ⊗ X') (ρ_ X).inv = (λ_ X').hom := by
+  symm
+  apply eq_rightMate_of_coevaluation
+  simp only [ExactPairing.tensor_coevaluation]
+  have : η_ (𝟙_ C) (𝟙_ C) = (ρ_ (𝟙_ C)).inv := rfl
+  rw [this]
+  monoidal
+
 /-- The mate of a left unitor is an inverse right unitor. -/
 theorem rightMate_leftUnitor_hom :
     rightMate (𝟙_ C ⊗ X) (X' ⊗ 𝟙_ C) X X' (λ_ X).hom = (ρ_ X').inv := by
+  symm
+  apply eq_rightMate_of_coevaluation
+  simp only [ExactPairing.tensor_coevaluation]
+  have : η_ (𝟙_ C) (𝟙_ C) = (ρ_ (𝟙_ C)).inv := rfl
+  rw [this]
+  monoidal
+
+/-- The mate of an inverse left unitor is a right unitor. -/
+theorem rightMate_leftUnitor_inv :
+    rightMate X X' (𝟙_ C ⊗ X) (X' ⊗ 𝟙_ C) (λ_ X).inv = (ρ_ X').hom := by
   symm
   apply eq_rightMate_of_coevaluation
   simp only [ExactPairing.tensor_coevaluation]

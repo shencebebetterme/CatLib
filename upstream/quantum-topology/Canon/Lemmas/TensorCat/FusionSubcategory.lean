@@ -71,6 +71,22 @@ theorem prop_out_of_finrank_ne_zero
     (fun a => hsplit a.out inferInstance) SimpleClass.id_out_ne_zero h
   exact K.prop_of_retract ⟨s, r, hsr⟩ hZ
 
+include k in
+/-- An object that is not zero has a non-zero morphism from a simple object. -/
+theorem exists_finrank_out_ne_zero {Z : C} (hZ : ¬ IsZero Z) :
+    ∃ a : SimpleClass C, finrank k (a.out ⟶ Z) ≠ 0 := by
+  let := IsLocallyFinite.toAbelian k C
+  have := fun X Y : C => IsLocallyFinite.finite_hom (k := k) X Y
+  obtain ⟨D⟩ := nonempty_decomposition_out k Z
+  by_contra hcon
+  apply hZ
+  rw [IsZero.iff_id_eq_zero, ← D.total]
+  refine Finset.sum_eq_zero fun j _ => ?_
+  have h0 : D.ι j = 0 := by
+    by_contra hne
+    exact hcon ⟨D.idx j, (Module.finrank_pos_iff_exists_ne_zero.mpr ⟨D.ι j, hne⟩).ne'⟩
+  rw [h0, comp_zero]
+
 end Retract
 
 section Tensor

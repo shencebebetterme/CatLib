@@ -1,0 +1,44 @@
+/-
+Copyright 2026 Anthropic PBC. Apache-2.0.
+Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
+-/
+module
+public import Canon.Lemmas.ModularExtension.Sixteen.Structure
+public import Canon.Lemmas.TensorCat.CyclicAlgebraComm
+public import Canon.Lemmas.TensorCat.CyclicAlgebraSeparable
+public import Canon.Lemmas.TensorCat.DeligneProductPremodular
+public import Canon.TensorCat.Condensable
+
+@[expose] public section
+/-! # The diagonal boson of a Deligne product and its algebra -/
+
+universe v v₄ u₁ u₂ u₃ u₄
+
+namespace TensorCat
+
+open CategoryTheory MonoidalCategory Limits Functor.LaxMonoidal Functor.OplaxMonoidal
+
+section ProdBraided
+
+variable {M : Type u₁} [Category.{v} M] [MonoidalCategory M] [BraidedCategory M]
+  {K : Type u₂} [Category.{v} K] [MonoidalCategory K] [BraidedCategory K]
+  {P : Type u₃} [Category.{v} P] [MonoidalCategory P] [BraidedCategory P]
+  {T : M × K ⥤ P} [T.Monoidal]
+
+/-- For a monoidal functor `T : M × K ⥤ P` that is braided for the product braiding, the
+objects `T (x, y)` and `T (x', y')` centralize each other when `x` and `x'` do in `M` and `y`
+and `y'` do in `K`. -/
+theorem IsProdBraided.centralize_obj_obj (hT : IsProdBraided T) {x x' : M} {y y' : K}
+    (hx : Centralize x x') (hy : Centralize y y') :
+    Centralize (T.obj (x, y)) (T.obj (x', y')) := by
+  have h1 := hT x x' y y'
+  have h2 := hT x' x y' y
+  have h3 : Prod.mkHom (β_ x x').hom (β_ y y').hom ≫ Prod.mkHom (β_ x' x).hom (β_ y' y).hom =
+      𝟙 ((x, y) ⊗ (x', y') : M × K) := Prod.ext hx hy
+  unfold Centralize
+  rw [← cancel_mono (μ T (x, y) (x', y')), Category.assoc, ← h2, ← reassoc_of% h1, ← T.map_comp,
+    h3, T.map_id, Category.comp_id, Category.id_comp]
+
+end ProdBraided
+
+end TensorCat

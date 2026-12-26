@@ -101,4 +101,46 @@ end IsThickMonoidal
 
 end Preadditive
 
+section Functor
+
+variable {C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C]
+  {D : Type u'} [Category.{v'} D] [Preadditive D] [MonoidalCategory D]
+
+/-- The retracts of the values of an additive monoidal functor, on a category with direct
+sums of two objects, form a thick monoidal class. -/
+theorem isThickMonoidal_retract_obj [HasBinaryBiproducts C] (F : C ⥤ D) [F.Additive]
+    [F.Monoidal] :
+    IsThickMonoidal (fun Y : D => ∃ X : C, Nonempty (Retract Y (F.obj X))) where
+  prop_unit := ⟨𝟙_ C, ⟨(Functor.Monoidal.εIso F).retract⟩⟩
+  prop_tensor := by
+    rintro Y₁ Y₂ ⟨X₁, ⟨r₁⟩⟩ ⟨X₂, ⟨r₂⟩⟩
+    exact ⟨X₁ ⊗ X₂, ⟨{ i := (r₁.i ⊗ₘ r₂.i) ≫ Functor.LaxMonoidal.μ F X₁ X₂
+                       r := Functor.OplaxMonoidal.δ F X₁ X₂ ≫ (r₁.r ⊗ₘ r₂.r)
+                       retract := by
+                        rw [Category.assoc, Functor.Monoidal.μ_δ_assoc,
+                          tensorHom_comp_tensorHom, r₁.retract, r₂.retract,
+                          id_tensorHom_id] }⟩⟩
+  of_retract := by
+    rintro Y' Y r ⟨X, ⟨r'⟩⟩
+    exact ⟨X, ⟨r.trans r'⟩⟩
+  prop_biprod := by
+    rintro Y₁ Y₂ b hb ⟨X₁, ⟨r₁⟩⟩ ⟨X₂, ⟨r₂⟩⟩
+    refine ⟨X₁ ⊞ X₂, ⟨{ i := b.fst ≫ r₁.i ≫ F.map biprod.inl + b.snd ≫ r₂.i ≫ F.map biprod.inr
+                        r := F.map biprod.fst ≫ r₁.r ≫ b.inl + F.map biprod.snd ≫ r₂.r ≫ b.inr
+                        retract := ?_ }⟩⟩
+    have h11 : F.map (biprod.inl : X₁ ⟶ X₁ ⊞ X₂) ≫ F.map biprod.fst = 𝟙 _ := by
+      rw [← F.map_comp, biprod.inl_fst, F.map_id]
+    have h12 : F.map (biprod.inl : X₁ ⟶ X₁ ⊞ X₂) ≫ F.map biprod.snd = 0 := by
+      rw [← F.map_comp, biprod.inl_snd, F.map_zero]
+    have h21 : F.map (biprod.inr : X₂ ⟶ X₁ ⊞ X₂) ≫ F.map biprod.fst = 0 := by
+      rw [← F.map_comp, biprod.inr_fst, F.map_zero]
+    have h22 : F.map (biprod.inr : X₂ ⟶ X₁ ⊞ X₂) ≫ F.map biprod.snd = 𝟙 _ := by
+      rw [← F.map_comp, biprod.inr_snd, F.map_id]
+    simp only [Preadditive.add_comp, Preadditive.comp_add, Category.assoc]
+    rw [reassoc_of% h11, reassoc_of% h12, reassoc_of% h21, reassoc_of% h22]
+    simp only [zero_comp, comp_zero, add_zero, zero_add, r₁.retract_assoc, r₂.retract_assoc]
+    exact IsBilimit.binary_total hb
+
+end Functor
+
 end TensorCat

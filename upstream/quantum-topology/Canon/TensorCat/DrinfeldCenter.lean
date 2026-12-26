@@ -158,6 +158,12 @@ theorem halfBraiding_tensorObj (X Y : DrinfeldCenter C) (U : C) :
         (halfBraiding X U).hom ▷ (forget C).obj Y ≫ (α_ _ _ _).hom :=
   rfl
 
+/-- The half-braiding of the unit of the Drinfeld centre is the unit constraint
+`𝟙_ C ⊗ U ≅ U ≅ U ⊗ 𝟙_ C`. -/
+theorem halfBraiding_unit (U : C) :
+    halfBraiding (𝟙_ (DrinfeldCenter C)) U = λ_ U ≪≫ (ρ_ U).symm :=
+  rfl
+
 /-- The braiding of the Drinfeld centre is the half-braiding of its first argument at the
 underlying object of the second. -/
 @[simp]
@@ -267,6 +273,42 @@ theorem forget_map_smul (k : Type w) [Semiring k] [Linear k C] [MonoidalLinear k
     (forget C).map (r • f) = r • (forget C).map f :=
   rfl
 
+/-- The additive structure of the Drinfeld centre is the only one for which the forgetful
+functor is additive. -/
+theorem existsUnique_preadditive :
+    ∃! P : Preadditive (DrinfeldCenter C),
+      @Functor.Additive (DrinfeldCenter C) C _ _ P _ (forget C) := by
+  refine ⟨instPreadditive, inferInstance, ?_⟩
+  intro P hP
+  have key : ∀ X Y : DrinfeldCenter C, P.homGroup X Y = instPreadditive.homGroup X Y := by
+    intro X Y
+    refine AddCommGroup.ext ?_
+    funext f g
+    exact hom_ext (@Functor.map_add _ _ _ _ P _ (forget C) hP X Y f g)
+  cases P with
+  | mk hg ac ca =>
+    have : hg = instPreadditive.homGroup := funext fun X => funext fun Y => key X Y
+    subst this
+    rfl
+
+/-- The `k`-linear structure of the Drinfeld centre is the only one for which the forgetful
+functor is `k`-linear. -/
+theorem existsUnique_linear (k : Type w) [Semiring k] [Linear k C] [MonoidalLinear k C] :
+    ∃! L : Linear k (DrinfeldCenter C),
+      @Functor.Linear k _ (DrinfeldCenter C) C _ _ _ _ L _ (forget C) := by
+  refine ⟨instLinear k, inferInstance, ?_⟩
+  intro L hL
+  have key : ∀ X Y : DrinfeldCenter C, L.homModule X Y = (instLinear k).homModule X Y := by
+    intro X Y
+    refine Module.ext' _ _ ?_
+    intro r f
+    exact hom_ext (@Functor.Linear.map_smul k _ _ _ _ _ _ _ L _ (forget C) hL X Y f r)
+  cases L with
+  | mk hm sc cs =>
+    have : hm = (instLinear k).homModule := funext fun X => funext fun Y => key X Y
+    subst this
+    rfl
+
 /-- The tensor product of the Drinfeld centre is additive in each variable. -/
 @[instance]
 theorem monoidalPreadditiveB : MonoidalPreadditive (DrinfeldCenter C) :=
@@ -279,6 +321,58 @@ theorem monoidalLinear (k : Type w) [Semiring k] [Linear k C] [MonoidalLinear k 
   MonoidalLinear.ofFaithful k (forget C)
 
 end Linear
+
+section Inherited
+
+/-- An additive structure and a `k`-linear structure on the Drinfeld centre of a `k`-linear
+monoidal category `C` are *inherited from `C`* when morphisms of the centre are added and
+multiplied by scalars as morphisms of `C`:
+
+* the sum of two morphisms of the centre lies over the sum of the underlying morphisms;
+* the multiple of a morphism of the centre by a scalar lies over the multiple of the
+  underlying morphism by that scalar.
+
+This is the linear structure of Müger's Lemma 3.5 (if `C` is `F`-linear then so is `Z₁(C)`):
+when the tensor product of `C` is bilinear there is exactly one inherited pair of structures
+(`isInherited`, `IsInherited.preadditive_eq`, `IsInherited.linear_eq`), `instPreadditive` and
+`instLinear`.
+
+See more: muger-subfactors-categories-ii p.10
+Convention: the `F`-linear structure that the source gives the centre is singled out by this property, sums and scalar multiples of morphisms of the centre being those of `C`: exactly one pair of structures has it. The scalars may form any semiring, where the source has a field. -/
+def IsInherited (k : Type w) [Semiring k] (C : Type u) [Category.{v} C] [MonoidalCategory C]
+    [Preadditive C] [Linear k C] [Preadditive (DrinfeldCenter C)]
+    [Linear k (DrinfeldCenter C)] : Prop :=
+  (∀ {X Y : DrinfeldCenter C} (f g : X ⟶ Y),
+    (forget C).map (f + g) = (forget C).map f + (forget C).map g) ∧
+  ∀ {X Y : DrinfeldCenter C} (r : k) (f : X ⟶ Y),
+    (forget C).map (r • f) = r • (forget C).map f
+
+variable (k : Type w) [Semiring k] (C : Type u) [Category.{v} C] [MonoidalCategory C]
+  [Preadditive C] [Linear k C] [MonoidalPreadditive C] [MonoidalLinear k C]
+
+/-- The additive structure and the `k`-linear structure of the Drinfeld centre are inherited
+from `C`. -/
+theorem isInherited : IsInherited k C :=
+  ⟨fun _ _ => rfl, fun _ _ => rfl⟩
+
+variable {k C}
+
+omit [MonoidalLinear k C] in
+/-- An inherited additive structure of the Drinfeld centre is its additive structure. -/
+theorem IsInherited.preadditive_eq {P : Preadditive (DrinfeldCenter C)}
+    {L : @Linear k _ (DrinfeldCenter C) _ P} (h : @IsInherited k _ C _ _ _ _ P L) :
+    P = instPreadditive :=
+  existsUnique_preadditive.unique (y₁ := P) (y₂ := instPreadditive)
+    ⟨fun {_ _ f g} => h.1 f g⟩ inferInstance
+
+/-- An inherited linear structure over the additive structure of the Drinfeld centre is its
+linear structure. -/
+theorem IsInherited.linear_eq {L : Linear k (DrinfeldCenter C)}
+    (h : @IsInherited k _ C _ _ _ _ instPreadditive L) : L = instLinear k :=
+  (existsUnique_linear k).unique (y₁ := L) (y₂ := instLinear k)
+    ⟨fun f r => h.2 r f⟩ inferInstance
+
+end Inherited
 
 end DrinfeldCenter
 

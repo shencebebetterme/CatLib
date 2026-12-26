@@ -791,6 +791,13 @@ theorem mono_whiskerRight (e : X.ι ≃ Y.ι) (he : Obj.DegPreserving X Y e) (s 
   rw [id_eq_mono, tensorHom_mono_mono]
   exact mono_congr (fun _ => rfl) (fun _ => by simp)
 
+theorem tensorHom_mono (e : X.ι ≃ Y.ι) (he : Obj.DegPreserving X Y e) (s : X.ι → k)
+    (e' : W.ι ≃ Z.ι) (he' : Obj.DegPreserving W Z e') (s' : W.ι → k) :
+    mono e he s ⊗ₘ mono e' he' s' =
+      mono (Equiv.prodCongr e e') (degPreserving_prodCongr he he')
+        (fun p : X.ι × W.ι => s p.1 * s' p.2) :=
+  tensorHom_mono_mono e he s e' he' s'
+
 end Entries
 
 end VecG

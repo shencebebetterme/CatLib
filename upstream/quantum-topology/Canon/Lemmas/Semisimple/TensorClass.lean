@@ -16,6 +16,25 @@ namespace CategoryTheory.Semisimple
 
 variable {k : Type*} [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
 
+section Biproduct
+
+variable {ι : Type w} [Fintype ι] (S : ι → C) [HasBiproduct S]
+
+/-- The dimension of the space of morphisms into a finite biproduct is the sum of the
+dimensions of the spaces of morphisms into the summands. -/
+theorem finrank_hom_biproduct_eq_sum (W : C) [∀ i, Module.Finite k (W ⟶ S i)] :
+    finrank k (W ⟶ ⨁ S) = ∑ i, finrank k (W ⟶ S i) := by
+  let e : (W ⟶ ⨁ S) ≃ₗ[k] (∀ i, W ⟶ S i) :=
+    { toFun := fun f i => f ≫ biproduct.π S i
+      invFun := fun g => biproduct.lift g
+      map_add' := fun f g => by ext i; simp
+      map_smul' := fun r f => by ext i; simp
+      left_inv := fun f => by ext; simp
+      right_inv := fun g => by ext i; simp }
+  rw [e.finrank_eq, finrank_pi_fintype]
+
+end Biproduct
+
 section Tensor
 
 variable [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]

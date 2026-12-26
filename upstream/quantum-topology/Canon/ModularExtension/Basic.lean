@@ -5,19 +5,14 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 module
 public import Canon.TensorCat.Centralizer.Subcategory
 public import Canon.TensorCat.Functor
-public import Canon.TensorCat.Pivotal
+public import Canon.TensorCat.Ribbon
+public import Canon.TensorCat.SVec
 public import Canon.TensorCat.Simples
+public import Canon.TensorCat.Unitary
 public import Mathlib.Algebra.BigOperators.Finprod
-public import Mathlib.Algebra.Category.FGModuleCat.Basic
-public import Mathlib.Algebra.Module.LinearMap.Defs
-public import Mathlib.CategoryTheory.Action.Monoidal
-public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
-public import Mathlib.Basic.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
-public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
-public import Mathlib.Tactic.Module
 
 @[expose] public section
 /-! # Super-modular categories and their minimal modular extensions -/
@@ -54,5 +49,47 @@ structure IsMinimalExtension {B : Type u₁} [Category.{v₁} B] [Preadditive B]
   full : ι.Full
   faithful : ι.Faithful
   centralizer_map_mugerCenter : centralizer ((mugerCenter B).map ι) = ι.essImage
+
+/-- A modular extension of a braided `ℂ`-linear monoidal category `B`, also called a minimal
+modular extension: a unitary modular category `M` with a braided monoidal functor
+`ι : B ⥤ M` that is a minimal extension of `B`.  So `ι` is a braided full embedding, and the
+centralizer in `M` of the image of the Müger centre of `B` is the image of `B`.
+
+Convention: `B` may be any braided `ℂ`-linear monoidal category (the source takes a unitary braided fusion category); `M` lives in the universes of `B`.
+
+See more: lan-kong-wen-modular-extensions p.15 -/
+structure ModularExtension (B : Type u) [Category.{v} B] [Preadditive B] [Linear ℂ B]
+    [MonoidalCategory B] [BraidedCategory B] where
+  /-- The objects of the extension `M`. -/
+  carrier : Type u
+  [category : Category.{v} carrier]
+  [preadditive : Preadditive carrier]
+  [linear : Linear ℂ carrier]
+  [monoidalCategory : MonoidalCategory carrier]
+  [braidedCategory : BraidedCategory carrier]
+  [isFusion : IsFusion ℂ carrier]
+  [daggerCategory : DaggerCategory carrier]
+  [isUnitaryModular : IsUnitaryModular carrier]
+  /-- The embedding of `B` in the extension. -/
+  ι : B ⥤ carrier
+  [braided : ι.Braided]
+  isMinimalExtension : IsMinimalExtension ι
+
+namespace ModularExtension
+
+variable {B : Type u} [Category.{v} B] [Preadditive B] [Linear ℂ B] [MonoidalCategory B]
+  [BraidedCategory B] (E : ModularExtension B)
+
+instance : Category.{v} E.carrier := E.category
+
+instance : Preadditive E.carrier := E.preadditive
+
+instance : Linear ℂ E.carrier := E.linear
+
+instance : MonoidalCategory E.carrier := E.monoidalCategory
+
+instance : BraidedCategory E.carrier := E.braidedCategory
+
+end ModularExtension
 
 end TensorCat

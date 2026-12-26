@@ -3,21 +3,17 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import Canon.Lemmas.CategoryTheory.MonoidalDual
-public import Canon.Lemmas.Pivotal.BraidedMate
-public import Canon.Lemmas.Pivotal.DoubleCentralizer
-public import Canon.Lemmas.Pivotal.LeftLoop
-public import Canon.Lemmas.SemisimpleAbelian.FullSubcategory
+public import Canon.Lemmas.DeligneProduct.Centralizer
+public import Canon.Lemmas.DeligneProduct.ProductFunctor
+public import Canon.Lemmas.TensorCat.AndersonMooreVafa
 public import Canon.Lemmas.TensorCat.CenterOfBraided
-public import Canon.Lemmas.TensorCat.EndScalar
-public import Canon.Lemmas.TensorCat.Equivalence.Tensor
-public import Canon.Lemmas.TensorCat.FusionSubcategory
-public import Canon.Lemmas.TensorCat.MugerCenterSimple
-public import Canon.Lemmas.TensorCat.SubcategoryCentralizer
-public import Canon.TensorCat.Centralizer.Subcategory
+public import Canon.Lemmas.TensorCat.DrinfeldMorphism
+public import Canon.Lemmas.TensorCat.Equivalence.Simples
+public import Canon.Lemmas.TensorCat.SimpleClassSum
+public import Canon.Lemmas.TensorCat.SubcategoryLift
+public import Canon.Lemmas.TensorCat.SubcategoryModular
 public import Canon.TensorCat.DrinfeldCenter.Embedding
 public import Canon.TensorCat.DrinfeldCenter.Rigid
-public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.EuclideanDomain.Int
 public import Mathlib.Algebra.Field.Basic
@@ -28,30 +24,18 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.CategoryTheory.EssentialImage
 public import Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison
-public import Mathlib.CategoryTheory.NatIso
-public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
-public import Mathlib.CategoryTheory.Preadditive.Basic
-public import Mathlib.CategoryTheory.Products.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.FieldTheory.AlgebraicClosure
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.LinearAlgebra.Determinant
-public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-public import Mathlib.LinearAlgebra.Matrix.Diagonal
-public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-public import Mathlib.LinearAlgebra.StdBasis
-public import Mathlib.LinearAlgebra.TensorProduct.Basic
-public import Mathlib.LinearAlgebra.TensorProduct.Map
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Logic.Equiv.Fintype
 public import Mathlib.RingTheory.Algebraic.Integral
@@ -160,6 +144,40 @@ end EssImageAdditive
 namespace DrinfeldCenter
 
 /-! ### The two embeddings and their images -/
+
+section Braided
+
+variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
+
+/-- An object `Y` of the Drinfeld centre centralizes the image of `X` under `ofBraided C` if and
+only if its half-braiding at `X` is the inverse of the braiding of `X` with `Y`. -/
+theorem centralize_obj_ofBraided_iff (Y : DrinfeldCenter C) (X : C) :
+    Centralize Y ((ofBraided C).obj X) ↔
+      (halfBraiding Y X).hom = (β_ X ((forget C).obj Y)).inv := by
+  have key : (forget C).map ((β_ Y ((ofBraided C).obj X)).hom ≫ (β_ ((ofBraided C).obj X) Y).hom)
+      = (halfBraiding Y X).hom ≫ (β_ X ((forget C).obj Y)).hom := rfl
+  unfold Centralize
+  constructor
+  · intro h
+    rw [h] at key
+    exact (Iso.comp_hom_eq_id _).mp key.symm
+  · intro h
+    apply hom_ext
+    rw [key]
+    exact (Iso.comp_hom_eq_id _).mpr h
+
+/-- An object of the Drinfeld centre centralizes the essential image of `ofBraided C` if and only
+if its half-braiding is the inverse braiding. -/
+theorem centralizer_essImage_ofBraided_iff (Y : DrinfeldCenter C) :
+    centralizer (ofBraided C).essImage Y ↔
+      ∀ U : C, (halfBraiding Y U).hom = (β_ U ((forget C).obj Y)).inv := by
+  constructor
+  · intro h U
+    exact (centralize_obj_ofBraided_iff Y U).mp (h _ ((ofBraided C).obj_mem_essImage U))
+  · intro h W hW
+    exact Centralize.of_iso_right hW.getIso ((centralize_obj_ofBraided_iff Y _).mpr (h _))
+
+end Braided
 
 section Functors
 

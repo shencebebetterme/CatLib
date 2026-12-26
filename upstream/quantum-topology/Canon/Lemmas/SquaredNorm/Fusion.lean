@@ -155,6 +155,25 @@ theorem endScalar_quantumTrace_mul_eq_of_iso {X X₂ : C} [Simple X] (e : X ≅ 
       endScalar k (quantumTraceB ψ.hom) * endScalar k (quantumTraceB (ψ.invᘁ)) :=
   endScalar_quantumTrace_mul_eq_of_iso_of_isSplit k (isSplit_of_simple k X) e ψ ψ₂
 
+/-- In a fusion category over an algebraically closed field, the scalar `d₊ d₋` of a simple
+object `X`, with `d₊` the quantum trace of `ψ : X ≅ Xᘁᘁ` and `d₋` that of the dual of `ψ⁻¹`,
+is the product of the right and the left trace of the identity for any two-sided dual of any
+object isomorphic to `X`. -/
+theorem endScalar_quantumTrace_mul_eq_trace_mul {X X₂ Y₂ : C} [Simple X] [ExactPairing X₂ Y₂]
+    [ExactPairing Y₂ X₂] (e : X ≅ X₂) (ψ : X ≅ ((Xᘁ : C)ᘁ : C)) :
+    endScalar k (quantumTraceB ψ.hom) * endScalar k (quantumTraceB (ψ.invᘁ)) =
+      endScalar k (Pivotal.rightTrace X₂ Y₂ (𝟙 X₂)) *
+        endScalar k (Pivotal.leftTrace X₂ Y₂ (𝟙 X₂)) := by
+  have := IsMultitensor.monoidalPreadditiveB (k := k) (C := C)
+  have := IsMultitensor.monoidalLinear (k := k) (C := C)
+  have h1 : SquaredNorm.IsSplit k (𝟙_ C) := isSplit_unit k
+  have hX : SquaredNorm.IsSplit k X := isSplit_of_simple k X
+  rw [quantumTrace_hom_eq_rightTrace, quantumTrace_mate_inv_eq_leftTrace,
+    ← coeff_eq_endScalar h1, ← coeff_eq_endScalar h1, ← coeff_eq_endScalar h1,
+    ← coeff_eq_endScalar h1]
+  exact (@SquaredNorm.rightTrace_mul_leftTrace_eq_of_iso k _ C _ _ _ _ _ _ X (Xᘁ : C) X₂ Y₂
+    _ (exactPairingCongrRight ψ) _ _ hX h1 e).symm
+
 omit [IsAlgClosed k] in
 /-- In a fusion category the scalar `d₊ d₋` of an object `X` with `X ⊗ Xᘁ ≅ 𝟙`, computed with
 any isomorphism `ψ : X ≅ Xᘁᘁ`, is `1`. -/
@@ -236,6 +255,24 @@ theorem exists_monic_aeval_endScalar_quantumTrace_mul_out [CharZero k] [Fintype 
     (fun a => exactPairingCongrRight (ψ a)) hX hY h1 hr hl hD a
   rw [quantumTrace_hom_eq_rightTrace, quantumTrace_mate_inv_eq_leftTrace,
     ← coeff_eq_endScalar h1, ← coeff_eq_endScalar h1]
+  exact key
+
+/-- In a fusion category over an algebraically closed field of characteristic zero, for a
+simple object `X` and an isomorphism `ψ : X ≅ Xᘁᘁ`, the scalar `d₊ d₋`, with `d₊` the quantum
+trace of `ψ` and `d₋` that of the dual of `ψ⁻¹`, is a root of a monic integer polynomial whose
+complex roots are nonnegative real numbers. -/
+theorem exists_monic_aeval_endScalar_quantumTrace_mul [CharZero k] {X : C} [Simple X]
+    (ψ : X ≅ ((Xᘁ : C)ᘁ : C)) :
+    ∃ P : Polynomial ℤ, P.Monic ∧
+      Polynomial.aeval (endScalar k (quantumTraceB ψ.hom) *
+        endScalar k (quantumTraceB (ψ.invᘁ))) P = 0 ∧
+      ∀ z : ℂ, Polynomial.aeval z P = 0 → ∃ r : ℝ, 0 ≤ r ∧ z = r := by
+  have hfin : Finite (SimpleClass C) := SimpleClass.finite_of_isFiniteAbelian k C
+  let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
+  obtain ⟨e⟩ := SimpleClass.nonempty_out_mk_iso X
+  have key := exists_monic_aeval_endScalar_quantumTrace_mul_out k
+    (fun a : SimpleClass C => (nonempty_iso_rightDual_rightDual k a.out).some) (SimpleClass.mk X)
+  rw [← endScalar_quantumTrace_mul_eq_of_iso k e _ ψ] at key
   exact key
 
 /-- **Nonvanishing of the sum of squared norms.** In a fusion category over an algebraically

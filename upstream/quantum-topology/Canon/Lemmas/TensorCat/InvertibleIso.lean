@@ -37,4 +37,11 @@ theorem IsInvertible.of_iso {X X' : C} (h : IsInvertible X) (i : X ≅ X') :
 theorem IsInvertible.unit : IsInvertible (𝟙_ C) :=
   IsInvertible.of_tensorIso (λ_ (𝟙_ C)) (λ_ (𝟙_ C))
 
+/-- The tensor product of two invertible objects is invertible. -/
+theorem IsInvertible.tensor {X X' : C} (h : IsInvertible X) (h' : IsInvertible X') :
+    IsInvertible (X ⊗ X') := by
+  obtain ⟨Y, ⟨e₁⟩, ⟨e₂⟩⟩ := (exists_exactPairing_isIso_iff X).1 h
+  obtain ⟨Y', ⟨e₁'⟩, ⟨e₂'⟩⟩ := (exists_exactPairing_isIso_iff X').1 h'
+  exact IsInvertible.of_tensorIso (tensorIsoUnitTensor e₁ e₁') (tensorIsoUnitTensor e₂' e₂)
+
 end TensorCat

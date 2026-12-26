@@ -102,4 +102,39 @@ theorem sum_smul_encircle_whiskerRight_comp_monodromy_of_finset (d : I → k)
   rw [Finset.sum_coe_sort K fun i => d i • encircle (X i) (X' i) V] at h
   exact h
 
+section closure
+
+omit [Preadditive C] [Linear k C] [MonoidalPreadditive C] [MonoidalLinear k C]
+  [∀ i, ExactPairing (X' i) (X i)] in
+/-- The centralizer of a set of indices is closed under duals. -/
+theorem dual_mem_of_forall_monodromy_eq_id (dual : I → I)
+    (hdual : ∀ i, Nonempty (X' i ≅ X (dual i))) (K : Finset I) (w : I)
+    (hw : ∀ i ∈ K, monodromy (X w) (X i) = 𝟙 (X w ⊗ X i)) (i : I) (hi : i ∈ K) :
+    monodromy (X (dual w)) (X i) = 𝟙 (X (dual w) ⊗ X i) :=
+  TensorCat.Centralize.of_iso_left (hdual w).some
+    (TensorCat.Centralize.of_exactPairing (X := X w) (X' := X' w) (hw i hi))
+
+omit [Linear k C] [MonoidalPreadditive C] [MonoidalLinear k C] [∀ i, ExactPairing (X i) (X' i)]
+  [∀ i, ExactPairing (X' i) (X i)] in
+/-- The centralizer of a set of indices is closed under the decomposition of tensor products. -/
+theorem idx_mem_of_forall_monodromy_eq_id (K : Finset I) (y z : I)
+    (hy : ∀ i ∈ K, monodromy (X y) (X i) = 𝟙 (X y ⊗ X i))
+    (hz : ∀ i ∈ K, monodromy (X z) (X i) = 𝟙 (X z ⊗ X i))
+    (D : Decomposition X (X y ⊗ X z)) (j : Fin D.n) (i : I) (hi : i ∈ K) :
+    monodromy (X (D.idx j)) (X i) = 𝟙 (X (D.idx j) ⊗ X i) :=
+  TensorCat.Centralize.of_retract ⟨D.ι j, D.π j, D.ι_π j⟩
+    (TensorCat.Centralize.tensor_left (hy i hi) (hz i hi))
+
+omit [Preadditive C] [Linear k C] [MonoidalPreadditive C] [MonoidalLinear k C]
+  [∀ i, ExactPairing (X i) (X' i)] [∀ i, ExactPairing (X' i) (X i)] in
+/-- The unit member of the family centralizes every object, and is centralized by every
+object. -/
+theorem monodromy_one_eq_id (one : I) (e1 : X one ≅ 𝟙_ C) (V : C) :
+    monodromy (X one) V = 𝟙 (X one ⊗ V) ∧ monodromy V (X one) = 𝟙 (V ⊗ X one) := by
+  have h : monodromy V (X one) = 𝟙 (V ⊗ X one) :=
+    monodromy_eq_id_of_iso_right _ e1 (monodromy_unit_right _)
+  exact ⟨monodromy_eq_id_symm _ _ h, h⟩
+
+end closure
+
 end Pivotal

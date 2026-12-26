@@ -154,6 +154,12 @@ theorem isBraidedEquivalent_iff [BraidedCategory C] [BraidedCategory D] :
 
 variable {k C D}
 
+/-- Braided equivalent categories are tensor equivalent. -/
+theorem IsBraidedEquivalent.isTensorEquivalent [BraidedCategory C] [BraidedCategory D]
+    (h : IsBraidedEquivalent k C D) : IsTensorEquivalent k C D := by
+  obtain ⟨F, hB, hF, hE⟩ := h
+  exact ⟨F, inferInstance, hF, hE⟩
+
 /-- Tensor equivalence is symmetric. -/
 theorem IsTensorEquivalent.symm (h : IsTensorEquivalent k C D) : IsTensorEquivalent k D C := by
   obtain ⟨e, hM, hA, hL⟩ := (isTensorEquivalent_iff k C D).1 h

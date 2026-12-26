@@ -56,6 +56,39 @@ variable (k : Type w) [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [P
 
 variable [IsMultitensor k C] [IsSemisimple C]
 
+include k in
+/-- In a semisimple multitensor category, if `(Y, Y')` is an exact pairing and `Y` is simple,
+then `Y'` is simple: the dual of a simple object is simple. -/
+theorem simple_of_exactPairing_left (Y Y' : C) [Simple Y] [ExactPairing Y Y'] : Simple Y' := by
+  obtain ⟨a, rfl⟩ := IsLocallyFinite.abelian (k := k) (C := C)
+  have := fun X Y : C => IsLocallyFinite.finite_hom (k := k) X Y
+  have := IsMultitensor.monoidalPreadditiveB (k := k) (C := C)
+  have := IsMultitensor.monoidalLinear (k := k) (C := C)
+  obtain ⟨n, S, _, _, ⟨e⟩⟩ := IsSemisimpleObject.exists_iso_biproduct (exists_bicone_simple k Y')
+  exact Semisimple.simple_of_exactPairing_left k Y Y' e
+
+/-- In a semisimple multitensor category, the unit occurs exactly once in `Y ⊗ Y'` for `Y`
+simple and `(Y, Y')` an exact pairing. -/
+theorem finrank_unit_hom_tensor_dual (Y Y' : C) [Simple Y] [ExactPairing Y Y'] :
+    finrank k (𝟙_ C ⟶ Y ⊗ Y') = 1 := by
+  obtain ⟨a, rfl⟩ := IsLocallyFinite.abelian (k := k) (C := C)
+  have := fun X Y : C => IsLocallyFinite.finite_hom (k := k) X Y
+  have := IsMultitensor.monoidalPreadditiveB (k := k) (C := C)
+  have := IsMultitensor.monoidalLinear (k := k) (C := C)
+  exact Semisimple.finrank_unit_hom_tensor_of_simple Y Y'
+
+/-- Frobenius reciprocity in a semisimple multitensor category: for `X` simple and an exact
+pairing `(Y', Y)`, `dim Hom(Z, X ⊗ Y) = dim Hom(X, Z ⊗ Y')`. -/
+theorem finrank_hom_tensor_eq_finrank_hom_tensor_dual (X Y Y' Z : C) [Simple X]
+    [ExactPairing Y' Y] : finrank k (Z ⟶ X ⊗ Y) = finrank k (X ⟶ Z ⊗ Y') := by
+  obtain ⟨a, rfl⟩ := IsLocallyFinite.abelian (k := k) (C := C)
+  have := fun X Y : C => IsLocallyFinite.finite_hom (k := k) X Y
+  have := IsMultitensor.monoidalPreadditiveB (k := k) (C := C)
+  have := IsMultitensor.monoidalLinear (k := k) (C := C)
+  obtain ⟨n, S, _, _, ⟨e⟩⟩ := IsSemisimpleObject.exists_iso_biproduct
+    (exists_bicone_simple k (Z ⊗ Y'))
+  exact Semisimple.finrank_hom_tensor_eq_finrank_hom_tensor_dual X Y Y' Z e
+
 end Tensor
 
 end TensorCat

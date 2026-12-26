@@ -23,6 +23,11 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
 
 /-! ### The relation `Centralize` -/
 
+/-- Unfolding of `Centralize`: the double braiding is the identity. -/
+theorem centralize_iff {X Y : C} :
+    Centralize X Y ↔ (β_ X Y).hom ≫ (β_ Y X).hom = 𝟙 (X ⊗ Y) :=
+  Iff.rfl
+
 /-- If `X` and `Y` centralize each other, the braiding `c_{Y,X}` is the inverse of `c_{X,Y}`. -/
 theorem Centralize.braiding_hom_eq_inv {X Y : C} (h : Centralize X Y) :
     (β_ Y X).hom = (β_ X Y).inv := by
@@ -38,6 +43,10 @@ theorem Centralize.symm {X Y : C} (h : Centralize X Y) : Centralize Y X := by
 theorem centralize_unit_left (Y : C) : Centralize (𝟙_ C) Y := by
   unfold Centralize
   simp
+
+/-- Every object centralizes the unit object. -/
+theorem centralize_unit_right (X : C) : Centralize X (𝟙_ C) :=
+  (centralize_unit_left X).symm
 
 /-- The double braiding is natural in its first argument. -/
 theorem doubleBraiding_naturality_left {X X' : C} (f : X ⟶ X') (Y : C) :
@@ -126,9 +135,18 @@ theorem Centralize.of_isBilimit [Preadditive C] [MonoidalPreadditive C] {J : Typ
 
 /-! ### Centralizers of classes of objects -/
 
+/-- Membership in a centralizer, unfolded. -/
+theorem centralizer_iff {P : ObjectProperty C} {X : C} :
+    centralizer P X ↔ ∀ Y : C, P Y → Centralize X Y :=
+  Iff.rfl
+
 /-- Taking centralizers reverses inclusions. -/
 theorem centralizer_anti {P Q : ObjectProperty C} (h : P ≤ Q) : centralizer Q ≤ centralizer P :=
   fun _ hX Y hY => hX Y (h Y hY)
+
+/-- Every class of objects is contained in its double centralizer. -/
+theorem le_centralizer_centralizer (P : ObjectProperty C) : P ≤ centralizer (centralizer P) :=
+  fun _ hX _ hY => (hY _ hX).symm
 
 /-- The unit object lies in every centralizer. -/
 theorem centralizer_unit (P : ObjectProperty C) : centralizer P (𝟙_ C) :=
@@ -149,6 +167,16 @@ theorem centralizer_of_iso {P : ObjectProperty C} {X X' : C} (e : X ≅ X')
     (h : centralizer P X) : centralizer P X' :=
   fun Y hY => (h Y hY).of_iso_left e
 
+/-- Centralizers are closed under right duals. -/
+theorem centralizer_of_exactPairing {P : ObjectProperty C} {X X' : C} [ExactPairing X X']
+    (h : centralizer P X) : centralizer P X' :=
+  fun Y hY => (h Y hY).of_exactPairing
+
+/-- Centralizers are closed under left duals. -/
+theorem centralizer_of_exactPairing_left {P : ObjectProperty C} {X X' : C} [ExactPairing X' X]
+    (h : centralizer P X) : centralizer P X' :=
+  fun Y hY => (h Y hY).of_exactPairing_left
+
 /-- Centralizers are closed under finite direct sums. -/
 theorem centralizer_of_isBilimit [Preadditive C] [MonoidalPreadditive C] {P : ObjectProperty C}
     {J : Type*} [Fintype J] {f : J → C} {b : Bicone f} (hb : b.IsBilimit)
@@ -166,5 +194,18 @@ variable (C) in
 /-- The Müger centre is contained in every centralizer. -/
 theorem mugerCenter_le_centralizer (P : ObjectProperty C) : mugerCenter C ≤ centralizer P :=
   centralizer_anti le_top
+
+variable (C) in
+/-- The Müger centre is the class of all objects exactly when every double braiding is an
+identity, that is when the braiding is symmetric. -/
+theorem mugerCenter_eq_top_iff :
+    mugerCenter C = ⊤ ↔ ∀ X Y : C, (β_ X Y).hom ≫ (β_ Y X).hom = 𝟙 (X ⊗ Y) := by
+  constructor
+  · intro h X Y
+    have hX : mugerCenter C X := by rw [h]; trivial
+    exact hX Y trivial
+  · intro h
+    ext X
+    exact ⟨fun _ => trivial, fun _ Y _ => h X Y⟩
 
 end TensorCat

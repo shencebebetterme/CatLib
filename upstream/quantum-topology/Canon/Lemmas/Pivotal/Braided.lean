@@ -10,7 +10,19 @@ public import Canon.Lemmas.Pivotal.Trace
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
 @[expose] public section
-/-! # Encircling a strand by a loop -/
+/-!
+# Encircling a strand by a loop
+
+In a braided monoidal category, `Pivotal.monodromy V X` is the double braiding
+`c_{X,V} ∘ c_{V,X}` on `V ⊗ X`, and `Pivotal.encircle X X' V : V ⟶ V` is its partial trace over
+`X`, taken with a two-sided dual `X'` of `X`: the strand `V` encircled by a loop coloured `X`.
+
+The main lemma `Pivotal.encircle_tensor` says that a loop coloured `X ⊗ Y` is the composite of
+a loop coloured `Y` and a loop coloured `X`; it is the identity behind EGNO (8.49)-(8.50)
+(the S-matrix of a pre-modular category gives characters of the fusion ring).
+`Pivotal.rightTrace_monodromy` computes the trace of the double braiding, i.e. an entry of the
+S-matrix, as the trace of the encircling operator.
+-/
 
 open CategoryTheory MonoidalCategory
 
@@ -53,6 +65,12 @@ variable (X X' Y Y' : C) [ExactPairing X X'] [ExactPairing X' X] [ExactPairing Y
 the partial trace over `X` of the double braiding on `V ⊗ X`. -/
 def encircle (V : C) : V ⟶ V := rightPartialTrace X X' (monodromy V X)
 
+/-- Encircling is a natural endomorphism of the identity functor. -/
+theorem encircle_naturality {V W : C} (g : V ⟶ W) :
+    g ≫ encircle X X' W = encircle X X' V ≫ g := by
+  dsimp only [encircle]
+  rw [← rightPartialTrace_comp_left, ← rightPartialTrace_comp_right, monodromy_naturality_left]
+
 /-- A loop coloured `X ⊗ Y` (with the tensor pairings) is a loop coloured `Y` followed by a loop
 coloured `X`. -/
 theorem encircle_tensor (V : C) :
@@ -73,5 +91,23 @@ of the encircling operator. -/
 theorem rightTrace_monodromy {V V' : C} [ExactPairing V V'] [ExactPairing V' V] :
     rightTrace (V ⊗ X) (X' ⊗ V') (monodromy V X) = rightTrace V V' (encircle X X' V) :=
   rightTrace_tensor X X' _
+
+/-- In a braided monoidal category the left and the right action of an endomorphism of the
+unit object on an object coincide. -/
+theorem leftUnitor_conj_eq_rightUnitor_conj (s : 𝟙_ C ⟶ 𝟙_ C) (V : C) :
+    (λ_ V).inv ≫ s ▷ V ≫ (λ_ V).hom = (ρ_ V).inv ≫ V ◁ s ≫ (ρ_ V).hom := by
+  have h := BraidedCategory.braiding_naturality_left s V
+  have h' : (β_ (𝟙_ C) V).hom = (λ_ V).hom ≫ (ρ_ V).inv := by simp
+  rw [h'] at h
+  calc
+    _ = (λ_ V).inv ≫ (s ▷ V ≫ (λ_ V).hom ≫ (ρ_ V).inv) ≫ (ρ_ V).hom := by simp
+    _ = _ := by rw [h]; simp
+
+/-- In a braided monoidal category the trace, for the tensor pairings, of a tensor product of
+endomorphisms is the product of the traces. -/
+theorem rightTrace_tensorHom (f : X ⟶ X) (g : Y ⟶ Y) :
+    rightTrace (X ⊗ Y) (Y' ⊗ X') (f ⊗ₘ g) = rightTrace X X' f ≫ rightTrace Y Y' g := by
+  rw [rightTrace_tensor, rightPartialTrace_tensorHom, ← leftUnitor_conj_eq_rightUnitor_conj,
+    rightTrace_comp_leftUnitor_conj]
 
 end Pivotal

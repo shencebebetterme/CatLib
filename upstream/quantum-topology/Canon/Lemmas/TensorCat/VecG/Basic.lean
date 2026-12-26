@@ -54,6 +54,19 @@ theorem mat_sum_apply {J : Type*} (s : Finset J) (f : J → (X ⟶ Y)) (i : X.ι
     mat (∑ l ∈ s, f l) i j = ∑ l ∈ s, mat (f l) i j := by
   rw [mat_sum, Matrix.sum_apply]
 
+/-- A diagonal morphism is the identity exactly when all its scalars are `1`. -/
+theorem mono_refl_eq_id_iff (X : VecG k ω) (s : X.ι → k) :
+    mono (Equiv.refl X.ι) (Obj.DegPreserving.refl X) s = 𝟙 X ↔ ∀ i, s i = 1 := by
+  constructor
+  · intro h i
+    have h1 := congrArg (fun f => mat f i i) h
+    simp only [mat_id_apply_self] at h1
+    rw [← h1, mat_mono_apply]
+    exact (ite_eq_left rfl).symm
+  · intro h
+    rw [id_eq_mono]
+    exact mono_congr (fun _ => rfl) h
+
 end VecG
 
 end TensorCat

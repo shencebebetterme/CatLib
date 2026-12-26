@@ -20,6 +20,11 @@ open CategoryTheory CategoryTheory.Limits MonoidalCategory
 
 universe w v u
 
+/-- Every class is the class of a simple object. -/
+theorem exists_rep {C : Type u} [Category.{v} C] [HasZeroMorphisms C] (a : SimpleClass C) :
+    ∃ (X : C) (h : Simple X), a = @mk C _ _ X h :=
+  ⟨a.out, inferInstance, (Quotient.out_eq a).symm⟩
+
 variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
   [MonoidalCategory C]
 
@@ -63,6 +68,12 @@ theorem dual_dual [IsMultifusion k C] (a : SimpleClass C) : dual k (dual k a) = 
   obtain ⟨p⟩ := nonempty_exactPairing_out_dual k a
   have h := dual_mk_of_leftDual k (dual k a).out a.out
   rwa [mk_out, mk_out] at h
+
+/-- Passing to the dual class is an involution of the classes of simple objects of a
+multifusion category. -/
+theorem dual_involutive [IsMultifusion k C] :
+    Function.Involutive (dual k : SimpleClass C → SimpleClass C) :=
+  dual_dual k
 
 /-- The class of the unit object of a fusion category is its own dual. -/
 theorem dual_unit [IsFusion k C] : dual k (unit k C) = unit k C :=

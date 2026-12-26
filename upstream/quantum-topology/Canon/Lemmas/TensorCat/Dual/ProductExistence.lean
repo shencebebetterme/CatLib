@@ -10,8 +10,9 @@ perfect field.
 -/
 public import Canon.Lemmas.CategoryTheory.MonoidalDual
 public import Canon.Lemmas.Frobenius.ClassicallySeparable
-public import Canon.Lemmas.Semisimple.Projective
 public import Canon.Lemmas.TensorCat.Dual.ProductMonoidal
+public import Canon.Lemmas.TensorCat.ExactPairingRetract
+public import Canon.Lemmas.TensorCat.SemisimpleSplitEpi
 public import Canon.TensorCat.TC.Product
 
 @[expose] public section

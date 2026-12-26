@@ -49,11 +49,89 @@ theorem Centralize.of_map (F : B ⥤ M) [F.Braided] [F.Faithful] {X Y : B}
   apply F.map_injective
   rw [map_doubleBraiding, h, F.map_id, Category.id_comp, Functor.Monoidal.δ_μ]
 
+/-- An essentially surjective braided functor carries transparent objects to transparent
+objects. -/
+theorem mugerCenter_map_of_essSurj (F : B ⥤ M) [F.Braided] [F.EssSurj] {X : B}
+    (hX : mugerCenter B X) : mugerCenter M (F.obj X) := by
+  rw [mugerCenter_iff]
+  intro Y
+  exact (Centralize.map F ((mugerCenter_iff B).1 hX (F.objPreimage Y))).of_iso_right
+    (F.objObjPreimageIso Y)
+
 section Preadditive
 
 variable [Preadditive B] [Preadditive M]
 
+omit [BraidedCategory B] [BraidedCategory M] in
+/-- A full, faithful, additive functor that sends the unit object to an object isomorphic to
+the unit object reflects the property of being a finite direct sum of copies of the unit
+object. -/
+theorem exists_bicone_unit_of_map (F : B ⥤ M) [F.Full] [F.Faithful] [F.Additive]
+    (ε : 𝟙_ M ≅ F.obj (𝟙_ B)) {X : B}
+    (h : ∃ (n : ℕ) (b : Bicone (fun _ : Fin n => 𝟙_ M)),
+      Nonempty b.IsBilimit ∧ Nonempty (F.obj X ≅ b.pt)) :
+    ∃ (n : ℕ) (b : Bicone (fun _ : Fin n => 𝟙_ B)),
+      Nonempty b.IsBilimit ∧ Nonempty (X ≅ b.pt) := by
+  obtain ⟨n, b, ⟨hb⟩, ⟨e⟩⟩ := h
+  let p : Fin n → (X ⟶ 𝟙_ B) := fun j => F.preimage (e.hom ≫ b.π j ≫ ε.hom)
+  let i : Fin n → (𝟙_ B ⟶ X) := fun j => F.preimage (ε.inv ≫ b.ι j ≫ e.inv)
+  have hmap : ∀ j j', F.map (i j ≫ p j') = ε.inv ≫ (b.ι j ≫ b.π j') ≫ ε.hom := by
+    intro j j'
+    simp only [p, i, Functor.map_comp, Functor.map_preimage, Category.assoc,
+      Iso.inv_hom_id_assoc]
+  have hself : ∀ j, i j ≫ p j = 𝟙 (𝟙_ B) := by
+    intro j
+    apply F.map_injective
+    rw [hmap, bicone_ι_π_self]
+    simp
+  have hne : ∀ j j', j ≠ j' → i j ≫ p j' = 0 := by
+    intro j j' hjj'
+    apply F.map_injective
+    rw [hmap, bicone_ι_π_ne b hjj']
+    simp
+  have htotal : ∑ j, p j ≫ i j = 𝟙 X := by
+    apply F.map_injective
+    rw [F.map_sum]
+    simp only [p, i, Functor.map_comp, Functor.map_preimage, Category.assoc,
+      Iso.hom_inv_id_assoc, F.map_id]
+    have h1 : ∑ j, e.hom ≫ b.π j ≫ b.ι j ≫ e.inv = e.hom ≫ (∑ j, b.π j ≫ b.ι j) ≫ e.inv := by
+      rw [Preadditive.sum_comp, Preadditive.comp_sum]
+      simp
+    rw [h1, IsBilimit.total hb, Category.id_comp, e.hom_inv_id]
+  let c : Bicone (fun _ : Fin n => 𝟙_ B) :=
+    { pt := X
+      π := p
+      ι := i
+      ι_π := fun j j' => by
+        by_cases h : j = j'
+        · subst h
+          simp [hself]
+        · simp [h, hne j j' h] }
+  exact ⟨n, c, ⟨isBilimitOfTotal c htotal⟩, ⟨Iso.refl _⟩⟩
+
 end Preadditive
+
+/-- If an essentially surjective, full, faithful, additive braided functor `F : B ⥤ M` is
+given and `M` has trivial Müger centre, then `B` has trivial Müger centre. -/
+theorem HasTrivialMugerCenter.of_essSurj [Preadditive B] [Preadditive M] (F : B ⥤ M)
+    [F.Braided] [F.EssSurj] [F.Full] [F.Faithful] [F.Additive] (h : HasTrivialMugerCenter M) :
+    HasTrivialMugerCenter B := fun _ hX =>
+  exists_bicone_unit_of_map F (Functor.Monoidal.εIso F)
+    (h _ (mugerCenter_map_of_essSurj F hX))
+
+/-- Braided equivalent categories have trivial Müger centre together. -/
+theorem IsBraidedEquivalent.hasTrivialMugerCenter_iff {k : Type*} [Field k] [Preadditive B]
+    [Linear k B] [Preadditive M] [Linear k M] (h : IsBraidedEquivalent k B M) :
+    HasTrivialMugerCenter B ↔ HasTrivialMugerCenter M := by
+  constructor
+  · intro hB
+    obtain ⟨F, _, hF, _⟩ := h.symm
+    have := hF.1
+    exact HasTrivialMugerCenter.of_essSurj F hB
+  · intro hM
+    obtain ⟨F, _, hF, _⟩ := h
+    have := hF.1
+    exact HasTrivialMugerCenter.of_essSurj F hM
 
 /-- A faithful linear braided functor reflects the self-braiding `-𝟙`. -/
 theorem braiding_self_eq_neg_id_of_map {k : Type*} [Ring k] [Preadditive B] [Linear k B]
