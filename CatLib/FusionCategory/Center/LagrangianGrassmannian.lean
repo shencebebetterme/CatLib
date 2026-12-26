@@ -6,7 +6,7 @@ Created: 2026-12-18 02:02:59 +08:00
 module
 
 public import CatLib.FusionCategory.Center.LagrangianOrbit
-public import CatLib.FusionCategory.Dimension.GaussTransfer
+public import CatLib.Models.GradedVec.Twist.DoublePositive
 public import CatLib.FusionCategory.Grading.TannakianClasses
 public import CatLib.FusionCategory.Witt.CenterPositivity
 public import CatLib.FusionCategory.Finiteness.BraidedAutomorphisms
@@ -133,21 +133,6 @@ theorem ClosedSimpleClasses.IsRibbonLagrangian.smul_over {C : Type 1} [CategoryT
   exact ((S.ribbonLagrangian_iff_tannakian hr).mp s).2.comap F.equiv.functor
 
 namespace TwistedGradedVec
-
-theorem centerRibbon_positive {ω : G → G → G → ℂˣ} (h : IsAssociatorCocycle ω) :
-    PositiveRibbon (centerRibbon h) := by
-  intro i
-  rw [← ribbonTrace_id_eq_ribbonSimpleDimension,centerDimension_eq_sum,
-    ← fpDim_center_underlying (k := ℂ) i.rep,TwistedGradedVec.fpDim_eq_sum]
-  simp
-
-theorem centerRibbon_perron {ω : G → G → G → 𝕜ˣ} (h : IsAssociatorCocycle ω) :
-    IntegralPerronRibbon 𝕜 (centerRibbon h) := by
-  intro i
-  rw [← ribbonTrace_id_eq_ribbonSimpleDimensionOver,centerDimension_eq_sum,
-    ← fpDim_center_underlying (k := 𝕜) i.rep,TwistedGradedVec.fpDim_eq_sum]
-  simp only [← Nat.cast_sum]
-  exact ⟨_,rfl,rfl⟩
 
 open SubgroupDatum
 local notation "V" => Untwisted 𝕜 G

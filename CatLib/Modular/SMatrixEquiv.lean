@@ -48,6 +48,17 @@ theorem normalized (i j : SimpleClass C) :
     normalizedRibbonMatrix k r i j = normalizedRibbonMatrix k s (e.labels i) (e.labels j) := by
   simp only [normalizedRibbonMatrix,of_apply,e.entry,e.dimension]
 
+omit [IsAlgClosed k] in
+include e in
+/-- Reindex both axes by the same bijection. This preserves the determinant. -/
+theorem modular_iff : r.IsModular k ↔ s.IsModular k := by
+  let := SimpleClass.fintype k C
+  let := SimpleClass.fintype k D
+  have h : r.sMatrix k = (s.sMatrix k).submatrix e.labels e.labels :=
+    Matrix.ext e.entry
+  change (r.sMatrix k).det ≠ 0 ↔ (s.sMatrix k).det ≠ 0
+  rw [h, Matrix.det_submatrix_equiv_self]
+
 variable [CharZero k]
 
 /-- Recover tensor multiplicities by solving the linear system with

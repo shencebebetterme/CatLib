@@ -23,10 +23,6 @@ variable {G J k : Type u} [Group G] [Group J] [Fintype G] [Fintype J]
   (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)
   (t : IsAssociatorCocycle η) (m : IsNormalizedAssociator η)
 
-def centerComparison : LinearBraidedEquivalence k (Center (TwistedGradedVec ω h)) (Rep h n) where
-  equiv := braidedCenterEquivalence h n
-  additive := Functor.additive_of_preserves_binary_products _
-
 theorem braided_iff_morita :
     Nonempty (LinearBraidedEquivalence k (Rep h n) (Rep t m)) ↔
     AreCategoricallyMoritaEquivalent.{u+1,u} k (TwistedGradedVec ω h) (TwistedGradedVec η t) := by

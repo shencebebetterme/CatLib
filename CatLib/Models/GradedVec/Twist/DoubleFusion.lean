@@ -10,6 +10,8 @@ public import CatLib.FusionCategory.Dimension.TensorAdjunction
 public import CatLib.FusionCategory.Equivalence
 public import CatLib.Models.GradedVec.Twist.Dimension
 public import CatLib.Models.GradedVec.Twist.DoubleSimpleClasses
+public import CatLib.TensorCategory.BraidedAutoequivalence
+public import CatLib.TensorCategory.Braided.Fusion
 
 /-! # Fusion and Frobenius–Perron dimensions for the DPR double
 
@@ -20,12 +22,26 @@ dimensions, so they can be computed on the underlying vector spaces.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.TwistedDouble
+namespace CatLib
 open CategoryTheory MonoidalCategory FusionCenter
 attribute [local instance] centerRigid
 universe u
 variable {k G : Type u} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Fintype G]
     {ω : G → G → G → kˣ} (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)
+
+/-- The braided fusion structure on Z(Vec_G^ω) uses the canonical center duals. -/
+@[instance_reducible] def TwistedGradedVec.braidedFusionCenter :
+    BraidedFusionCategory k (Center (TwistedGradedVec ω h)) := by
+  let := FusionCategory.center k (TwistedGradedVec ω h)
+  exact BraidedFusionCategory.ofExisting k _
+
+namespace TwistedDouble
+
+/-- The braided equivalence identifying graded central objects with right
+modules over the twisted double, bundled with linearity. -/
+def centerComparison : LinearBraidedEquivalence k (Center (TwistedGradedVec ω h)) (Rep h n) where
+  equiv := braidedCenterEquivalence h n
+  additive := Functor.additive_of_preserves_binary_products _
 
 /-- In characteristic zero over an algebraically closed field, the tensor category
 of finite right modules over D^ω(G) is fusion. -/
@@ -37,6 +53,10 @@ instance repFusion : FusionCategory k (Rep h n) := by
   exact FusionCategory.ofMonoidalEquivalence k e
 
 instance repRigid : RigidCategory (Rep h n) := (repFusion h n).rigid
+
+/-- Use the canonical braiding and the transported rigid structure. -/
+abbrev braidedFusionRep : BraidedFusionCategory k (Rep h n) :=
+  BraidedFusionCategory.ofExisting k _
 
 /-- The global Frobenius–Perron dimension is FPdim Repᵣ(D^ω(G)) = |G|². -/
 theorem globalFPDim : fusionGlobalFPDim (C := Rep h n) k = (Fintype.card G : ℝ) ^ 2 := by
@@ -68,4 +88,11 @@ theorem fpDim_simpleModule {g : G} (P : ProjectiveIrrep (centralizerMultiplier �
   exact (congrArg (Nat.cast : ℕ → ℝ) ((ConjugacySection.choose g).finrank_induced P.action h n)).trans
     (Nat.cast_mul _ _)
 
-end CatLib.TwistedDouble
+/-- The underlying vector space realizes the Perron dimension by an integer. -/
+theorem integral : IsIntegralFusion (C := Rep h n) k := by
+  intro M
+  refine ⟨(Module.finrank k (underlying h n M) : ℤ), ?_⟩
+  rw [fpDim_eq_finrank, Int.cast_natCast]
+
+end TwistedDouble
+end CatLib

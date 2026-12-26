@@ -79,12 +79,6 @@ end DoubleTriple
 attribute [local instance] centerRigid fusionCategory_center
 variable [Fintype G] [IsAlgClosed k] [CharZero k]
 
-/-- The braided fusion structure on Z(Vec_G^ω) uses the canonical center duals. -/
-@[instance_reducible] def TwistedGradedVec.braidedFusionCenter :
-    BraidedFusionCategory k (Center (TwistedGradedVec ω h)) := by
-  let := FusionCategory.center k (TwistedGradedVec ω h)
-  exact BraidedFusionCategory.ofExisting k _
-
 attribute [local instance] braidedFusionCenter
 
 namespace DoubleTriple
