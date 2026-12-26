@@ -16,7 +16,6 @@ import papers.P2008_Ng_Schauenburg_CongruenceSubgroups.Main
 import papers.P2001_Bantay_KernelOfModularRepresentation.Main
 import papers.P2012_Dong_Lin_Ng_CongruenceProperty.Main
 import papers.P2013_BruillardEtAl_RankFiniteness.Main
-import CatLib.TensorCategory.Center.FiniteMugerCriterion
 import CatLib.TensorCategory.Braided.CentralizerDimension
 
 /-! # Clients for the modular papers
@@ -84,7 +83,25 @@ example (k : Type u) [Field k] [IsAlgClosed k] (C : Type (u+1))
     [Abelian Q] [Linear k Q] (T : DeligneTensorProduct.{u,u+1} k C C Q)
     (r : RibbonStructure C) :
     (centerLift k C T).IsEquivalence ↔ r.IsModular k :=
-  (isFactorizable_iff_muger_finite k C T).trans (r.isModular_iff_trivialMuger k).symm
+  (r.isModular_iff_isFactorizable k T).symm
+
+-- Start with no choice of coend and recover the criterion for the canonical pairing.
+example (k : Type u) [Field k] [IsAlgClosed k] (C : Type (u+1)) [Category.{u} C]
+    [FiniteTensorCategory k C] [BraidedCategory C]
+    {Q : Type (u+1)} [Category.{u} Q] [Abelian Q] [Linear k Q]
+    (T : DeligneTensorProduct.{u,u+1} k C C Q) :
+    letI := hasCoend_of_finiteTensor k C
+    IsIso (pairingTranspose (coendPairing C)) ↔
+      Function.Bijective (pairingMap (coendPairing C)) := by
+  let := hasCoend_of_finiteTensor k C
+  exact (shimizu_tfae k T).out 1 3
+
+example (k : Type u) [Field k] [IsAlgClosed k] (C : Type (u+1)) [Category.{u} C]
+    [FiniteTensorCategory k C] [BraidedCategory C]
+    [HasCoend (HopfDouble.integrand (𝟭 C) (𝟭 C))]
+    (h : Function.Injective (pairingMap (coendPairing C))) :
+    IsMugerNondegenerate C ∧ IsUnimodularCategory C :=
+  ⟨isMugerNondegenerate_of_injective_pairingMap k h, isUnimodular_of_injective_pairingMap k h⟩
 
 end Factorization
 
@@ -225,6 +242,13 @@ end ComplexModular
 #print axioms factorizable_of_trivialMuger
 #print axioms isFactorizable_iff_muger_finite
 #print axioms factorizable_iff_fullyFaithful
+#print axioms hasCoend_of_finiteTensor
+#print axioms existsUnique_coendPairing
+#print axioms shimizu_tfae
+#print axioms isMugerNondegenerate_of_injective_pairingMap
+#print axioms isUnimodular_of_injective_pairingMap
+#print axioms RibbonStructure.isModular_iff_injective_pairingMap
+#print axioms RibbonStructure.isModular_iff_isFactorizable
 
 -- Shimizu, Lemma 4.8 and Theorem 4.9.
 #print axioms FiniteFactorization.exact_of_exhaustion

@@ -8,6 +8,7 @@ module
 public import CatLib.TensorCategory.Center.BraidedDeligneFunctor
 public import CatLib.TensorCategory.Center.CanonicalAlgebraEmbedding
 public import CatLib.TensorCategory.Center.CanonicalComparison
+public import CatLib.TensorCategory.Center.CoendPairing
 public import CatLib.TensorCategory.Center.Diagonal
 public import CatLib.TensorCategory.Center.Dimension
 public import CatLib.TensorCategory.Center.Dominance

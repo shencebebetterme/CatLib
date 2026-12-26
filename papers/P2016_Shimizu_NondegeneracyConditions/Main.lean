@@ -7,8 +7,7 @@ module
 
 public import CatLib.FusionCategory.Center.FactorizableCriterion
 public import CatLib.Modular.MugerCriterion
-public import CatLib.TensorCategory.Center.TransparentObjects
-public import CatLib.TensorCategory.Center.FiniteMugerCriterion
+public import CatLib.FusionCategory.Center.CoendCriterion
 public import CatLib.TensorCategory.Braided.JoinImage
 public import CatLib.TensorCategory.Braided.CentralizerDimension
 
@@ -16,14 +15,27 @@ public import CatLib.TensorCategory.Braided.CentralizerDimension
 
 Kenichi Shimizu (2016). [Source](https://arxiv.org/abs/1602.06534v2)
 
-Prove the factorizability criterion and both Müger centralizer formulas for braided finite tensor categories over algebraically closed fields.
+Prove all four nondegeneracy conditions equivalent and establish both Müger centralizer formulas for braided finite tensor categories over algebraically closed fields.
 
 [Paper 04 · scope and proofs](../../docs/papers/Modular.md#p04)
 -/
 
 open CatLib CatLib.FusionCenter
 
--- Theorem 1.1, (2) ⇒ (4) even without semisimplicity.
+-- Theorem 1.1. The pairing belongs to the coend of Xᘁ ⊗ X.
+#check hasCoend_of_finiteTensor
+#check existsUnique_coendPairing
+#check coendPairing_spec
+#check shimizu_tfae
+#check isFactorizable_iff_isIso_pairingTranspose
+#check isFactorizable_iff_bijective_pairingMap
+#check isMugerNondegenerate_of_injective_pairingMap
+#check isUnimodular_of_injective_pairingMap
+#check RibbonStructure.isModular_iff_isIso_pairingTranspose
+#check RibbonStructure.isModular_iff_injective_pairingMap
+#check RibbonStructure.isModular_iff_isFactorizable
+
+-- The implication (2) ⇒ (4) also holds over a field that is not algebraically closed.
 #check DeligneTensorProduct.jointlyEpic_of_swap
 #check DeligneTensorProduct.sum_of_swap
 #check trivialMuger_of_fullyFaithful

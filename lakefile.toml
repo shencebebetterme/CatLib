@@ -17,6 +17,12 @@ name = "papers"
 [[lean_lib]]
 name = "results"
 
+# Selected proof dependencies, with public interfaces in the CatLib modules.
+[[lean_lib]]
+name = "Canon"
+srcDir = "upstream/quantum-topology"
+globs = ["Canon.+"]
+
 # Affine Weyl group geometry. See vendor/TauCeti/README.md.
 [[lean_lib]]
 name = "TauCeti"

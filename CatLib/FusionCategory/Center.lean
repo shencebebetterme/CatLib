@@ -6,6 +6,7 @@ Created: 2026-12-13 00:04:11 +08:00
 module
 
 public import CatLib.FusionCategory.Center.ClassifyingBraidings
+public import CatLib.FusionCategory.Center.CoendCriterion
 public import CatLib.FusionCategory.Center.DualDimension
 public import CatLib.FusionCategory.Center.EnvelopingInternalHom
 public import CatLib.FusionCategory.Center.FactorizableCriterion

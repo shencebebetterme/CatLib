@@ -1,0 +1,85 @@
+/-
+Copyright 2026 Anthropic PBC. Apache-2.0.
+Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
+-/
+module
+/-
+Mates of morphisms with respect to arbitrary exact pairings, and the condition that the
+two mates of a morphism between objects with two-sided duals agree.
+-/
+public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+
+@[expose] public section
+/-! # Mates for arbitrary exact pairings -/
+
+open CategoryTheory MonoidalCategory
+
+universe v u
+
+namespace Pivotal
+
+variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
+
+/-- The mate `Y' ⟶ X'` of `f : X ⟶ Y` built from the pairings `(X, X')` and `(Y, Y')`
+(coevaluation of `X`, evaluation of `Y`). For Mathlib's chosen right duals this is
+`rightAdjointMate`. -/
+def rightMate (X X' Y Y' : C) [ExactPairing X X'] [ExactPairing Y Y'] (f : X ⟶ Y) : Y' ⟶ X' :=
+  (ρ_ Y').inv ≫ Y' ◁ η_ X X' ≫ Y' ◁ f ▷ X' ≫ (α_ Y' Y X').inv ≫ ε_ Y Y' ▷ X' ≫ (λ_ X').hom
+
+/-- The mate `Y' ⟶ X'` of `f : X ⟶ Y` built from the pairings `(X', X)` and `(Y', Y)`
+(coevaluation `𝟙 ⟶ X' ⊗ X`, evaluation `Y ⊗ Y' ⟶ 𝟙`). -/
+def leftMate (X X' Y Y' : C) [ExactPairing X' X] [ExactPairing Y' Y] (f : X ⟶ Y) : Y' ⟶ X' :=
+  (λ_ Y').inv ≫ η_ X' X ▷ Y' ≫ (X' ◁ f) ▷ Y' ≫ (α_ X' Y Y').hom ≫ X' ◁ ε_ Y' Y ≫ (ρ_ X').hom
+
+section
+
+variable (X X' Y Y' : C)
+
+/-- Sliding `f` through the coevaluation `𝟙 ⟶ X ⊗ X'` turns it into its right mate. -/
+theorem coevaluation_rightMate [ExactPairing X X'] [ExactPairing Y Y'] (f : X ⟶ Y) :
+    η_ Y Y' ≫ Y ◁ rightMate X X' Y Y' f = η_ X X' ≫ f ▷ X' := by
+  dsimp only [rightMate]
+  calc
+    _ = 𝟙 _ ⊗≫ (η_ Y Y' ▷ 𝟙_ C ≫ (Y ⊗ Y') ◁ η_ X X') ⊗≫ Y ◁ Y' ◁ f ▷ X' ⊗≫
+          Y ◁ ε_ Y Y' ▷ X' ⊗≫ 𝟙 _ := by
+      monoidal
+    _ = η_ X X' ⊗≫ (η_ Y Y' ▷ (X ⊗ X') ≫ (Y ⊗ Y') ◁ f ▷ X') ⊗≫ Y ◁ ε_ Y Y' ▷ X' ⊗≫ 𝟙 _ := by
+      rw [← whisker_exchange]; monoidal
+    _ = η_ X X' ⊗≫ f ▷ X' ⊗≫ (η_ Y Y' ▷ Y ⊗≫ Y ◁ ε_ Y Y') ▷ X' ⊗≫ 𝟙 _ := by
+      rw [← whisker_exchange]; monoidal
+    _ = _ := by
+      rw [ExactPairing.evaluation_coevaluation'']; monoidal
+
+/-- Sliding `f` through the evaluation `Y' ⊗ Y ⟶ 𝟙` turns it into its right mate. -/
+theorem rightMate_evaluation [ExactPairing X X'] [ExactPairing Y Y'] (f : X ⟶ Y) :
+    rightMate X X' Y Y' f ▷ X ≫ ε_ X X' = Y' ◁ f ≫ ε_ Y Y' := by
+  dsimp only [rightMate]
+  calc
+    _ = 𝟙 _ ⊗≫ Y' ◁ η_ X X' ▷ X ⊗≫ Y' ◁ f ▷ X' ▷ X ⊗≫
+          (ε_ Y Y' ▷ (X' ⊗ X) ≫ 𝟙_ C ◁ ε_ X X') ⊗≫ 𝟙 _ := by
+      monoidal
+    _ = 𝟙 _ ⊗≫ Y' ◁ η_ X X' ▷ X ⊗≫ Y' ◁ (f ▷ (X' ⊗ X) ≫ Y ◁ ε_ X X') ⊗≫ ε_ Y Y' := by
+      rw [← whisker_exchange]; monoidal
+    _ = 𝟙 _ ⊗≫ Y' ◁ (η_ X X' ▷ X ⊗≫ X ◁ ε_ X X') ⊗≫ Y' ◁ f ⊗≫ ε_ Y Y' := by
+      rw [← whisker_exchange]; monoidal
+    _ = _ := by
+      rw [ExactPairing.evaluation_coevaluation'']; monoidal
+
+/-- Sliding `f` through the coevaluation `𝟙 ⟶ X' ⊗ X` turns it into its left mate. -/
+theorem coevaluation_leftMate [ExactPairing X' X] [ExactPairing Y' Y] (f : X ⟶ Y) :
+    η_ Y' Y ≫ leftMate X X' Y Y' f ▷ Y = η_ X' X ≫ X' ◁ f := by
+  dsimp only [leftMate]
+  calc
+    _ = 𝟙 _ ⊗≫ (𝟙_ C ◁ η_ Y' Y ≫ η_ X' X ▷ (Y' ⊗ Y)) ⊗≫ (X' ◁ f) ▷ Y' ▷ Y ⊗≫
+          X' ◁ ε_ Y' Y ▷ Y ⊗≫ 𝟙 _ := by
+      monoidal
+    _ = η_ X' X ⊗≫ ((X' ⊗ X) ◁ η_ Y' Y ≫ (X' ◁ f) ▷ (Y' ⊗ Y)) ⊗≫ X' ◁ ε_ Y' Y ▷ Y ⊗≫ 𝟙 _ := by
+      rw [whisker_exchange]; monoidal
+    _ = η_ X' X ⊗≫ X' ◁ f ⊗≫ X' ◁ (Y ◁ η_ Y' Y ⊗≫ ε_ Y' Y ▷ Y) ⊗≫ 𝟙 _ := by
+      rw [whisker_exchange]; monoidal
+    _ = _ := by
+      rw [ExactPairing.coevaluation_evaluation'']; monoidal
+
+end
+
+end Pivotal

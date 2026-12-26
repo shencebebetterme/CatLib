@@ -1,0 +1,75 @@
+/-
+Copyright 2026 Anthropic PBC. Apache-2.0.
+Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
+-/
+module
+/-
+Duals of simple objects are simple.
+-/
+public import Canon.Lemmas.Pivotal.DualFamily
+public import Canon.TensorCat.Basic
+
+@[expose] public section
+/-! # Duals of simple objects -/
+
+namespace TensorCat
+
+open CategoryTheory CategoryTheory.Limits MonoidalCategory Pivotal
+
+universe v u
+
+variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
+
+section Preadditive
+
+variable [Preadditive C] [MonoidalPreadditive C]
+
+/-- A morphism with zero mate is zero. -/
+theorem eq_zero_of_rightMate_eq_zero (X X' Y Y' : C) [ExactPairing X X'] [ExactPairing Y Y']
+    (f : X ⟶ Y) (h : rightMate X X' Y Y' f = 0) : f = 0 :=
+  (rightMateEquiv X X' Y Y').injective (h.trans CenterInduction.rightMate_zero.symm)
+
+end Preadditive
+
+/-- An object `X` with a simple right dual `Y` is simple, in an abelian monoidal category
+with additive tensor product in which every object has a right dual and a left dual. -/
+theorem simple_of_simple_rightDual [Abelian C] [MonoidalPreadditive C] (X Y : C)
+    [ExactPairing X Y] [Simple Y]
+    (hr : ∀ Z : C, ∃ Z' : C, Nonempty (ExactPairing Z Z'))
+    (hl : ∀ W : C, ∃ V : C, Nonempty (ExactPairing V W)) : Simple X := by
+  refine ⟨fun {W} f _ => ⟨?_, ?_⟩⟩
+  · intro hiso h0
+    apply id_nonzero Y
+    have h1 : 𝟙 X = 0 := by
+      have h2 : 𝟙 X = inv f ≫ f := by simp
+      have h3 : inv f ≫ f = inv f ≫ 0 := congrArg (fun g => inv f ≫ g) h0
+      rw [h2, h3, comp_zero]
+    rw [← CenterInduction.rightMate_id X Y, h1, CenterInduction.rightMate_zero]
+  · intro hne
+    obtain ⟨W', ⟨pW⟩⟩ := hr W
+    -- the mate `g : Y ⟶ W'` of `f` is a nonzero epimorphism out of a simple object
+    let g : Y ⟶ W' := rightMate W W' X Y f
+    have hg : g ≠ 0 := fun h0 => hne (eq_zero_of_rightMate_eq_zero W W' X Y f h0)
+    have hepi : Epi g := by
+      refine Preadditive.epi_of_cancel_zero g fun {Z} u hu => ?_
+      obtain ⟨V, ⟨pV⟩⟩ := hl Z
+      let u' : V ⟶ W := (rightMateEquiv V Z W W').symm u
+      have hu' : rightMate V Z W W' u' = u := (rightMateEquiv V Z W W').apply_symm_apply u
+      have h1 : u' ≫ f = 0 := by
+        apply eq_zero_of_rightMate_eq_zero V Z X Y
+        rw [CenterInduction.rightMate_comp (Y' := W'), hu']
+        exact hu
+      have h2 : u' = 0 := zero_of_comp_mono f h1
+      rw [← hu', h2, CenterInduction.rightMate_zero]
+    have hiso : IsIso g := isIso_of_epi_of_nonzero hg
+    let h : X ⟶ W := (rightMateEquiv X Y W W').symm (inv g)
+    have hh : rightMate X Y W W' h = inv g := (rightMateEquiv X Y W W').apply_symm_apply (inv g)
+    refine ⟨⟨h, ?_, ?_⟩⟩
+    · apply (rightMateEquiv W W' W W').injective
+      change rightMate W W' W W' (f ≫ h) = rightMate W W' W W' (𝟙 W)
+      rw [CenterInduction.rightMate_comp (Y' := Y), hh, CenterInduction.rightMate_id, IsIso.inv_hom_id]
+    · apply (rightMateEquiv X Y X Y).injective
+      change rightMate X Y X Y (h ≫ f) = rightMate X Y X Y (𝟙 X)
+      rw [CenterInduction.rightMate_comp (Y' := W'), hh, CenterInduction.rightMate_id, IsIso.hom_inv_id]
+
+end TensorCat
