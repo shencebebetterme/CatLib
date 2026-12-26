@@ -21,7 +21,7 @@ namespace CatLib.FusionCategory
 
 namespace RelativeProduct
 
-open CatLib.TensorCategory CatLib.TensorCategory.CanonicalAlgebra Published3
+open CatLib.TensorCategory CatLib.TensorCategory.CanonicalAlgebra CatLib.FusionCategory
 
 variable {E : Type u₁} [Category.{v} E] [Preadditive E] [Linear ℂ E] [MonoidalCategory E]
   [SymmetricCategory E] [MonoidalPreadditive E] [MonoidalLinear ℂ E]

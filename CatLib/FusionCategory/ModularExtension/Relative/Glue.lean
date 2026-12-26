@@ -229,7 +229,7 @@ theorem isGlue_of_isGluingAlgebra {E : Type u₁} [Category.{v} E] [Preadditive 
     (ι : E ⥤ M) [ι.Braided] [ι.Additive] [ι.Linear ℂ] [ι.Full] [ι.Faithful]
     (κ : E ⥤ N) [κ.Braided] [κ.Additive] [κ.Linear ℂ] [κ.Full] [κ.Faithful] (T : M × N ⥤ P)
     [T.Monoidal] (hT : IsDeligneProduct ℂ T) {A : P} [MonObj A]
-    (hA : Published3.IsGluingAlgebra (ι.prod κ ⋙ T) A) : IsGlue (ι.prod κ ⋙ T) A := by
+    (hA : CatLib.FusionCategory.IsGluingAlgebra (ι.prod κ ⋙ T) A) : IsGlue (ι.prod κ ⋙ T) A := by
   have : Fact (IsDeligneProduct ℂ T) := ⟨hT⟩
   obtain ⟨i, hi⟩ := exists_glue_iso ι κ T hA
   exact ⟨i.hom, i.isIso_hom, hi.one_hom, hi.mul_hom⟩

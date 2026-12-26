@@ -62,17 +62,17 @@ theorem nonempty_iso_obj_rightDual (S : C ⥤ F) [S.Additive] [S.Linear k] [S.Fu
   have : Simple nᘁ := AdmitsMultitensor.simple_of_exactPairing k n nᘁ
   have := simple_map_of_full k S' nᘁ
   have := AdmitsLocallyFinite.hasKernels k F
-  have h : Published3.GluingAlgebra.bend (S'.obj nᘁ) g ≠ 0 := fun h0 => hg (by
-    rw [← Published3.GluingAlgebra.bend_tensorHom_id_comp_evaluation (S'.obj nᘁ) g, h0,
+  have h : CatLib.FusionCategory.GluingAlgebra.bend (S'.obj nᘁ) g ≠ 0 := fun h0 => hg (by
+    rw [← CatLib.FusionCategory.GluingAlgebra.bend_tensorHom_id_comp_evaluation (S'.obj nᘁ) g, h0,
       MonoidalPreadditive.zero_tensor, zero_comp])
   have := isIso_of_hom_simple h
-  exact ⟨asIso (Published3.GluingAlgebra.bend (S'.obj nᘁ) g)⟩
+  exact ⟨asIso (CatLib.FusionCategory.GluingAlgebra.bend (S'.obj nᘁ) g)⟩
 
 end Support
 
 namespace canonicalAlgebra
 
-open CanonicalAlgebra Published3.GluingAlgebra
+open CanonicalAlgebra CatLib.FusionCategory.GluingAlgebra
 
 attribute [local instance] CanonicalAlgebra.fintypeSimpleClass
 
@@ -102,7 +102,7 @@ theorem exists_character (G : P ⥤ F) [G.Monoidal] [G.Additive] (S : B ⥤ F) [
       ∀ [S.Full] (x y : B) (g : G.obj ((pairFunctor ι₁ ι₂ T).obj (x, y)) ⟶ 𝟙_ F),
         ∃ t : (pairFunctor ι₁ ι₂ T).obj (x, y) ⟶ canonicalAlgebra ι₁ ι₂ T, G.map t ≫ e = g := by
   obtain ⟨ψ, hψ⟩ := h
-  obtain ⟨e, h₀, h₁, h₂⟩ := Published3.GluingAlgebra.exists_character
+  obtain ⟨e, h₀, h₁, h₂⟩ := CatLib.FusionCategory.GluingAlgebra.exists_character
     (fun c : SimpleClass B => (c.rep)ᘁ) (isBilinear_pairFunctor ι₁ ι₂ hT.out)
     (isSplitSemisimple_out ℂ inferInstance) G S ψ
   refine ⟨e, h₁, h₂, fun {_} x y g => ?_⟩

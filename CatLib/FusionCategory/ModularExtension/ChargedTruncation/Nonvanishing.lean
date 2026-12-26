@@ -19,12 +19,12 @@ In a normalised frame the traces of the projectors to `D` on the products `aᘁ 
 the simple `c` of `X` with their dimensions as weights, give the dimension of `a` times the
 global dimension of `D`, which is not zero; so some `p₁₂ p₂₃ p₁₂` is not zero.
 
-* `CatLib.TwoCategory.Truncation.IsCharged.exists_p₁₂_p₂₃_p₁₂_ne_zero`: that statement.
+* `CatLib.FusionCategory.ModularExtension.Truncation.IsCharged.exists_p₁₂_p₂₃_p₁₂_ne_zero`: that statement.
 -/
 
 universe v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CatLib.TensorCategory SquaredNorm
 
@@ -140,4 +140,4 @@ theorem IsCharged.exists_p₁₂_p₂₃_p₁₂_ne_zero {T : Truncation Z} {f :
 
 end Truncation
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

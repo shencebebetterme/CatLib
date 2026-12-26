@@ -23,7 +23,7 @@ Let `L = ⨁ᵢ E (X' i, X i)` be the canonical algebra of a braided category `B
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Pivotal
 open CategoryTheory.Functor.LaxMonoidal
 
-namespace Published3.GluingAlgebra
+namespace CatLib.FusionCategory.GluingAlgebra
 
 open CatLib.TensorCategory CatLib.TensorCategory.CanonicalAlgebra
 
@@ -242,4 +242,4 @@ theorem toCoend_tensorHom_mul {x x' y y' : B} (f : x ⊗ y ⟶ 𝟙_ B) (g : x' 
 
 end Algebra
 
-end Published3.GluingAlgebra
+end CatLib.FusionCategory.GluingAlgebra

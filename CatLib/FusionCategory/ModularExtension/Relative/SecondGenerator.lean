@@ -23,7 +23,7 @@ by the objects `T (ι x, 𝟙)` has values that are generated freely by the obje
 
 universe v u₁ u₂ u₃ u₄
 
-open CategoryTheory MonoidalCategory Limits MonObj CatLib.TensorCategory Published3
+open CategoryTheory MonoidalCategory Limits MonObj CatLib.TensorCategory CatLib.FusionCategory
 
 namespace CatLib.FusionCategory.RelativeProduct
 

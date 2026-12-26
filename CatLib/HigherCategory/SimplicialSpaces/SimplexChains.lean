@@ -32,7 +32,7 @@ universe u
 
 open CategoryTheory Simplicial Opposite MonoidalCategory HigherCat
 open CobordismProgram.Bisimplicial SatakeTheory.AnimatedEquivalence
-open Published2.SharpMap (fibreProduct)
+open CatLib.HigherCategory.SharpMap (fibreProduct)
 
 namespace CatLib.HigherCategory.SimplicialSpaces
 

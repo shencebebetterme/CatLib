@@ -95,7 +95,7 @@ theorem IsRelativeProduct.exists_isEquivalentExtension_glue {l : E ⥤ Z} [l.Bra
   have : Fact (IsDeligneProduct ℂ T) := ⟨hT⟩
   have : Fact (IsProdBraided T) := ⟨hb⟩
   let _ := Functor.constUnitMonoidalB C (D := N)
-  obtain ⟨i, _⟩ := exists_glue_iso (η ⋙ ι) κ T ((Published3.IsGluingAlgebra.id_comp_iff _ κ T).1 hg)
+  obtain ⟨i, _⟩ := exists_glue_iso (η ⋙ ι) κ T ((CatLib.FusionCategory.IsGluingAlgebra.id_comp_iff _ κ T).1 hg)
   obtain ⟨e, _⟩ := exists_prod'_const_iso ι T
   have h₁ : IsCondensation (Functor.prod' ι ((Functor.const C).obj (𝟙_ N)) ⋙ T) A j :=
     ⟨H, _, h1, h2, h3, u ≫ (Functor.associator j H (forget A)).inv, inferInstance, fun c => by
@@ -115,7 +115,7 @@ theorem isRelativeProduct_of_isCondensation (hη : IsBraidedFusionOver ℂ η)
     [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
     [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorRight X)] {T : M × N ⥤ P} [T.Monoidal]
     (hT : IsDeligneProduct ℂ T) (hb : IsProdBraided T) {A : P} [MonObj A] [IsCommMonObj A]
-    (hA : IsCondensable ℂ A) (hg : Published3.IsGluingAlgebra ((η ⋙ ι).prod κ ⋙ T) A)
+    (hA : IsCondensable ℂ A) (hg : CatLib.FusionCategory.IsGluingAlgebra ((η ⋙ ι).prod κ ⋙ T) A)
     (h : IsCondensation (ι ⋙ fstFunctor T) A j) : IsRelativeProduct η (𝟭 E) ι κ j (η ⋙ j) := by
   have := hT.isFusion
   let _ := Functor.constUnitMonoidalB C (D := N)
@@ -134,7 +134,7 @@ theorem isRelativeProduct_of_isCondensation (hη : IsBraidedFusionOver ℂ η)
   obtain ⟨u', _, hu'⟩ :=
     (h5.of_iso_left s'.symm).of_iso_right (Functor.associator η j H).symm
   exact ⟨hη, isBraidedFusionOver_id E, hι, hκ, P, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›,
-    T, ‹_›, hT, hb, A, ‹_›, ‹_›, hA, (Published3.IsGluingAlgebra.id_comp_iff _ κ T).2 hg, H, ‹_›,
+    T, ‹_›, hT, hb, A, ‹_›, ‹_›, hA, (CatLib.FusionCategory.IsGluingAlgebra.id_comp_iff _ κ T).2 hg, H, ‹_›,
     h1, h2, h3,
     ⟨u ≫ (Functor.associator j H (forget _)).hom, inferInstance, fun c => by simpa using hu c⟩,
     u' ≫ (Functor.associator (η ⋙ j) H (forget _)).hom, inferInstance,

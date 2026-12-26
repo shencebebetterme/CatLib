@@ -27,8 +27,9 @@ universe u
 open CategoryTheory Simplicial Opposite MonoidalCategory CartesianMonoidalCategory HigherCat
   HomotopicalAlgebra
 open scoped SSet.modelCategoryQuillen
-open Published2.SharpMap (IsSharp fibreProduct isPullback_fibreProduct)
-open CobordismSingularities.Pullback CatLib.HigherCategory.PBordSegal CatLib.HigherCategory.SimplicialSpaces
+open CobordismProgram.Descent (IsSharp)
+open CatLib.HigherCategory.SharpMap (fibreProduct isPullback_fibreProduct)
+open CobordismSingularities.Pullback CatLib.HigherCategory.SharpMap CatLib.HigherCategory.SimplicialSpaces
 
 namespace CobordismProgram.Bisimplicial
 
@@ -110,8 +111,7 @@ theorem isHomotopyPullback_vertexToDiag (p : E ⟶ B)
     IsWeakEquivalence.of_anodyneExtensions (data.hi a)
   have hs (a : SimplexCategoryᵒᵖ) : IsSharp (data.p.app a) :=
     have : Fibration (data.p.app a) := (fibration_iff _).2 (data.hp a)
-    isSharp_of_vertex fun _ _ _ _ _ _ _ _ _ =>
-      Published2.SharpMap.isWeakEquivalence_vertex_of_fibration
+    CobordismProgram.Descent.isSharp_of_fibration _
   have hid (Z : SSet.{u}) := isWeakEquivalence_id Z
   have key := isHomotopyPullback_vertexToDiag_of_isSharp hs fun {a a'} θ =>
     (isHomotopyPullback_iff_of_isWeakEquivalence (hi a) (hi a') (hid _) (hid _)

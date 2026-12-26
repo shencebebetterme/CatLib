@@ -13,15 +13,15 @@ open CatLib
 /-!
 # The linear structure of the cut category
 
-* `CatLib.TwoCategory.Truncation.hasFiniteBiproducts_cut`: the cut category has finite biproducts.
-* `CatLib.TwoCategory.Truncation.isFusion_cut`: a monoidal structure on the cut category with bilinear
+* `CatLib.FusionCategory.ModularExtension.Truncation.hasFiniteBiproducts_cut`: the cut category has finite biproducts.
+* `CatLib.FusionCategory.ModularExtension.Truncation.isFusion_cut`: a monoidal structure on the cut category with bilinear
   tensor product, duals and scalar endomorphisms of the unit makes it a fusion category.
-* `CatLib.TwoCategory.Truncation.simple_cut_iff`: its simple objects are the simple objects of `D ⊕ X`.
+* `CatLib.FusionCategory.ModularExtension.Truncation.simple_cut_iff`: its simple objects are the simple objects of `D ⊕ X`.
 -/
 
 universe v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CatLib.TensorCategory
 
@@ -137,4 +137,4 @@ theorem simple_cut_iff (a : T.Cut) : Simple a ↔ Simple a.obj :=
 
 end Truncation
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

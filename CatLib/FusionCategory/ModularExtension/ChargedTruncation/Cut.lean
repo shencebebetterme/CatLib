@@ -11,7 +11,7 @@ public import Mathlib.CategoryTheory.Idempotents.Basic
 
 universe v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory MonoidalCategory
 
@@ -197,4 +197,4 @@ theorem cutTensorHom_comp {a a' a'' b b' b'' : T.Cut} (g : a ‚ü∂ a') (g' : a' ‚ü
 
 end Truncation
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

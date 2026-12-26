@@ -16,14 +16,14 @@ The truncations met in the construction of minimal non-degenerate extensions: `D
 degenerate with fermion `f`, the objects of `X` are charged for `f`, are connected by `D` and
 are closed under duals.
 
-* `CatLib.TwoCategory.Truncation.IsCharged`: these conditions.
-* `CatLib.TwoCategory.Truncation.Slides`: the families of endomorphisms of products of three objects
+* `CatLib.FusionCategory.ModularExtension.Truncation.IsCharged`: these conditions.
+* `CatLib.FusionCategory.ModularExtension.Truncation.Slides`: the families of endomorphisms of products of three objects
   of `X` that commute with morphisms and with the action of `D` in each place.
 -/
 
 universe w v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory MonoidalCategory
 
@@ -73,4 +73,4 @@ structure Slides (K : ∀ a b c : Z, (a ⊗ b) ⊗ c ⟶ (a ⊗ b) ⊗ c) : Prop
 
 end Truncation
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

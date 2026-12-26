@@ -33,7 +33,7 @@ universe v u₀ u u' u₁ u₂ u₃
 
 namespace CatLib.FusionCategory
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CatLib.TensorCategory Published3
+open CategoryTheory CategoryTheory.Limits MonoidalCategory CatLib.TensorCategory CatLib.FusionCategory
 
 /-- The category `Z`, with the functors `j : C ⥤ Z` and `l : D ⥤ Z`, is a **relative product** over
 the symmetric fusion category `E` of the minimal extension `(M, ι)` of `C` and the minimal extension

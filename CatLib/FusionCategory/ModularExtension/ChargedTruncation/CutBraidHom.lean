@@ -10,15 +10,15 @@ public import Mathlib.Tactic.Module
 /-!
 # The hexagons between cut objects
 
-* `CatLib.TwoCategory.Truncation.cutAssocHom`, `cutAssocInvHom`, `cutBraidHom`, `cutBraidInvHom`: the
+* `CatLib.FusionCategory.ModularExtension.Truncation.cutAssocHom`, `cutAssocInvHom`, `cutBraidHom`, `cutBraidInvHom`: the
   twisted associator and braiding between cut products.
-* `CatLib.TwoCategory.Truncation.cut_hexagon`, `CatLib.TwoCategory.Truncation.cut_hexagon'`: the hexagons of
+* `CatLib.FusionCategory.ModularExtension.Truncation.cut_hexagon`, `CatLib.FusionCategory.ModularExtension.Truncation.cut_hexagon'`: the hexagons of
   the twisted braiding and the twisted associator between the cut products.
 -/
 
 universe w v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory MonoidalCategory
 
@@ -254,4 +254,4 @@ theorem cut_hexagon' {a b c : Z} (ha : T.inCut a) (hb : T.inCut b) (hc : T.inCut
 
 end Truncation
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

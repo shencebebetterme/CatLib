@@ -11,7 +11,7 @@ public import CatLib.TensorCategory.ThickMonoidal
 
 universe w v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 
@@ -115,4 +115,4 @@ theorem p₂₃_eq {a b c : Z} (ha : T.inX a) (hb : T.inX b) (hc : T.inX c) :
 
 end Truncation
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

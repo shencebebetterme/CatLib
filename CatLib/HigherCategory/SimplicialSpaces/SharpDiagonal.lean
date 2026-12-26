@@ -6,7 +6,7 @@ module
 /-
 The diagonal of a cartesian sharp map of simplicial spaces is sharp.
 -/
-public import CatLib.HigherCategory.PBordSegal.SharpPullback
+public import CatLib.HigherCategory.SharpMap
 public import CatLib.HigherCategory.SimplicialSpaces.SimplexChains
 public import CatLib.HigherCategory.HomotopyPullbackComparison
 public import CatLib.HigherCategory.HomotopyPullbackPasting
@@ -29,8 +29,9 @@ universe u
 
 open CategoryTheory Simplicial Opposite MonoidalCategory HigherCat
 open CobordismProgram.Bisimplicial SatakeTheory.AnimatedEquivalence
-open Published2.SharpMap (IsSharp fibreProduct isPullback_fibreProduct)
-open CobordismSingularities.Pullback CatLib.HigherCategory.PBordSegal
+open CobordismProgram.Descent (IsSharp)
+open CatLib.HigherCategory.SharpMap (fibreProduct isPullback_fibreProduct)
+open CobordismSingularities.Pullback CatLib.HigherCategory.SharpMap
 
 namespace CatLib.HigherCategory.SimplicialSpaces
 
@@ -234,10 +235,9 @@ theorem isSharp_diag_map {E B : SimplexCategoryᵒᵖ ⥤ SSet.{u}} {p : E ⟶ B
     refine Eq.trans ?_ (hσ l (v.app l y))
     exact (ConcreteCategory.congr_hom (NatTrans.congr_app
       (B.map_comp θ.op (SSet.stdSimplex.objEquiv y).op) l) (x.app l (v.app l y))).symm
-  have hv : IsWeakEquivalence v := Published2.SharpMap.isWeakEquivalence_vertex_of_fibration
-    (q := 𝟙 (Δ[n] : SSet.{u})) (b := 𝟙 _) (v := v)
-      (IsPullback.of_vert_isIso (fst := 𝟙 _) (snd := 𝟙 _) ⟨rfl⟩)
-      (IsPullback.of_vert_isIso (snd := 𝟙 _) ⟨(Category.comp_id v).trans (Category.id_comp v).symm⟩)
+  have hv : IsWeakEquivalence v := isWeakEquivalence_of_homotopyInverse _ _
+    (CobordismProgram.Descent.vertex_homotopyInverse v).1
+    (CobordismProgram.Descent.vertex_homotopyInverse v).2
   have h₁ : IsWeakEquivalence (fibreProductMap (p.app (op ⦋n⦌)) x v) :=
     isWeakEquivalence_of_isSharp (hs _) hv (isPullback_fibreProduct _ x)
       (IsPullback.of_right (isPullback_fibreProduct _ (v ≫ x)) rfl (isPullback_fibreProduct _ x))

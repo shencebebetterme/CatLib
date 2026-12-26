@@ -24,9 +24,9 @@ The self-braiding of a simple object, closed on one strand, divided by its dimen
 depend on the duals used, agrees on a simple object and its dual, and changes sign when a
 transparent fermion is tensored on. Thus no simple object has the fermion times itself as dual.
 
-* `CatLib.TwoCategory.doubleBraiding_eq_id_or_eq_neg_id`: the double braiding of an object squaring to
+* `CatLib.FusionCategory.ModularExtension.doubleBraiding_eq_id_or_eq_neg_id`: the double braiding of an object squaring to
   the unit with a simple object is `±1`.
-* `CatLib.TwoCategory.not_nonempty_rightDual_iso_tensor`: the dual of a simple object `b` is not `f ⊗ b`.
+* `CatLib.FusionCategory.ModularExtension.not_nonempty_rightDual_iso_tensor`: the dual of a simple object `b` is not `f ⊗ b`.
 -/
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Pivotal CatLib.TensorCategory SquaredNorm
@@ -34,7 +34,7 @@ open CenterInduction
 
 universe v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 variable {k : Type*} [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
   [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
@@ -223,4 +223,4 @@ theorem not_nonempty_rightDual_iso_tensor (h2 : (2 : k) ≠ 0) {f : C} (t : f �
   have h4 := mul_right_cancel₀ (hN.ne_zero a) (hX'.smul_id_injective h3)
   exact mul_ne_zero h2 hz0 (by linear_combination h4)
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

@@ -21,8 +21,8 @@ Duality acts on the functions on simple classes as on the simple objects of the 
 that represent them. When `f` is never the factor between a simple object and its dual, duality
 has non-zero trace on the functions odd under `f`, so one of the odd simple objects is self-dual.
 
-* `CatLib.TwoCategory.exists_selfDual_odd`: such an object.
-* `CatLib.TwoCategory.exists_selfDual_charged`: in a slightly degenerate category such an object for
+* `CatLib.FusionCategory.ModularExtension.exists_selfDual_odd`: such an object.
+* `CatLib.FusionCategory.ModularExtension.exists_selfDual_charged`: in a slightly degenerate category such an object for
   the transparent fermion.
 -/
 
@@ -32,7 +32,7 @@ noncomputable section
 
 universe v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 /-- An endomorphism of a product without diagonal blocks has trace zero. -/
 theorem trace_eq_zero_of_single {K : Type*} [Field K] {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -177,6 +177,6 @@ theorem exists_selfDual_charged (hC : IsSlightlyDegenerate ℂ C) :
       (Functor.Monoidal.μIso F f f ≪≫ F.mapIso t ≪≫ (Functor.Monoidal.εIso F).symm)
   exact ⟨f, w, hf, hfs, hβ, ⟨t⟩, hcl, hw, hm, hd⟩
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension
 
 end

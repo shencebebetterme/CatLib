@@ -16,15 +16,15 @@ fermion `f` centralizing it, and let `w` be a simple object whose double braidin
 `-1` and which is isomorphic to its dual. The simple objects that receive a non-zero morphism
 from a product `c ⊗ w` with `c` in `P` form a charged component next to `P`.
 
-* `CatLib.TwoCategory.exists_natTrans_of_simple`: a natural idempotent cutting out a class of simple
+* `CatLib.FusionCategory.ModularExtension.exists_natTrans_of_simple`: a natural idempotent cutting out a class of simple
   objects.
-* `CatLib.TwoCategory.exists_isCharged`: the truncation onto `P` and the component of `w`, which is
+* `CatLib.FusionCategory.ModularExtension.exists_isCharged`: the truncation onto `P` and the component of `w`, which is
   charged for `f`.
 -/
 
 universe v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CatLib.TensorCategory
 
@@ -407,4 +407,4 @@ theorem exists_isCharged (P : ObjectProperty Z) [IsThickMonoidal P] {f w : Z} (h
     exact hx₁ w ‹_› ⟨𝟙_ Z, P.prop_unit, (λ_ w).hom, fun h => id_nonzero w (by
       rw [← (λ_ w).inv_hom_id, h, comp_zero])⟩
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

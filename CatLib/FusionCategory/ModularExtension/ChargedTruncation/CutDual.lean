@@ -14,7 +14,7 @@ open CatLib
 
 universe v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CatLib.TensorCategory
 
@@ -264,4 +264,4 @@ theorem IsCharged.inCut_rightDual (hT : T.IsCharged f) {a : Z} (ha : T.inCut a) 
 
 end Truncation
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

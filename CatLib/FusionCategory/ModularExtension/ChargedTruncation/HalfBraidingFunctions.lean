@@ -24,12 +24,12 @@ half-braiding and take it out by `p`. Its scalars on the simple objects form a f
 classes of simple objects, and all functions arise uniquely from the simple summands of the
 induction of the unit.
 
-* `CatLib.TwoCategory.halfBraidingEnd`, `CatLib.TwoCategory.halfBraidingScalar`: the endomorphism and its
+* `CatLib.FusionCategory.ModularExtension.halfBraidingEnd`, `CatLib.FusionCategory.ModularExtension.halfBraidingScalar`: the endomorphism and its
   scalar.
-* `CatLib.TwoCategory.exists_bijective_halfBraidingScalar`: every function, uniquely.
-* `CatLib.TwoCategory.halfBraidingScalar_fermion`: the effect of tensoring with an object whose double
+* `CatLib.FusionCategory.ModularExtension.exists_bijective_halfBraidingScalar`: every function, uniquely.
+* `CatLib.FusionCategory.ModularExtension.halfBraidingScalar_fermion`: the effect of tensoring with an object whose double
   braiding with `w` is a scalar.
-* `CatLib.TwoCategory.halfBraidingScalar_dual`: duals of `w` and of the simple object.
+* `CatLib.FusionCategory.ModularExtension.halfBraidingScalar_dual`: duals of `w` and of the simple object.
 -/
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Pivotal CatLib.TensorCategory
@@ -39,7 +39,7 @@ noncomputable section
 
 universe v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
@@ -428,6 +428,6 @@ theorem exists_bijective_halfBraidingScalar :
 
 end Scalar
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension
 
 end

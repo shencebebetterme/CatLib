@@ -13,12 +13,12 @@ Both sides are natural in the four objects.  When one of them is in `D` each sid
 composite on three objects; on four objects of `X` the pentagon is
 `lam ^ 2 • (p₂₃ p₁₂ p₂₃) = p₂₃` at the last three objects.
 
-* `CatLib.TwoCategory.Truncation.cutAssoc_pentagon`: the pentagon.
+* `CatLib.FusionCategory.ModularExtension.Truncation.cutAssoc_pentagon`: the pentagon.
 -/
 
 universe w v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory MonoidalCategory
 
@@ -410,4 +410,4 @@ theorem cutAssoc_pentagon {τ k : R} (hT : T.IsCoherent τ k) (hlam : lam * lam 
 
 end Truncation
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

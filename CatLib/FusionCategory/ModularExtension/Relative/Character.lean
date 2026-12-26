@@ -12,13 +12,13 @@ public import CatLib.FusionCategory.ModularExtension.GluingAlgebra.Laws
 Let `L = ⨁ᵢ E (X' i, X i)` be the canonical algebra of a braided category `B` for a monoidal functor
 `E : B × B ⥤ P`, and `G : P ⥤ Q` an additive monoidal functor. The algebra maps from `G L` to an
 algebra `R` are the families of morphisms `G (E (x, y)) ⟶ R`, one for each morphism `x ⊗ y ⟶ 𝟙`,
-that are natural, unital and multiplicative: `Published3.GluingAlgebra.exists_map_coendObj`.
+that are natural, unital and multiplicative: `CatLib.FusionCategory.GluingAlgebra.exists_map_coendObj`.
 -/
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Pivotal
 open CategoryTheory.Functor.LaxMonoidal
 
-namespace Published3.GluingAlgebra
+namespace CatLib.FusionCategory.GluingAlgebra
 
 open CatLib.TensorCategory CatLib.TensorCategory.CanonicalAlgebra
 
@@ -121,4 +121,4 @@ theorem exists_character (S : B ⥤ Q) [S.Monoidal] (ψ : E ⋙ G ≅ tensor B �
     simp only [tensorHom_comp_tensorHom_assoc]
     rfl
 
-end Published3.GluingAlgebra
+end CatLib.FusionCategory.GluingAlgebra

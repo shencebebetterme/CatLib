@@ -6,7 +6,7 @@ module
 /-
 Projections of Grothendieck constructions are sharp on nerves.
 -/
-public import CatLib.HigherCategory.PBordSegal.SharpPullback
+public import CatLib.HigherCategory.SharpMap
 public import CatLib.HigherCategory.NerveEquivalence
 public import Mathlib.CategoryTheory.Grothendieck
 
@@ -27,7 +27,7 @@ over a string, whose last fibre is a reflective subcategory.
 universe w v u
 
 open CategoryTheory Simplicial Opposite HigherCat Limits
-open Published2.SharpMap (IsSharp)
+open CobordismProgram.Descent (IsSharp)
 
 namespace CatLib.HigherCategory.MultifusionClassification
 
@@ -180,7 +180,7 @@ theorem isSharp_nerveMap_forget {C : Type max u v w} [Category.{max v w} C]
     (F : C ⥤ Cat.{v, max u v w})
     (hF : ∀ ⦃b c : C⦄ (f : b ⟶ c), IsWeakEquivalence (nerveMap (F.map f).toFunctor)) :
     IsSharp (nerveMap (Grothendieck.forget F)) := by
-  refine CatLib.HigherCategory.PBordSegal.isSharp_of_vertex fun n σ v P T t ρ k r sq sq' => ?_
+  refine CatLib.HigherCategory.SharpMap.isSharp_of_vertex fun n σ v P T t ρ k r sq sq' => ?_
   obtain ⟨θ, rfl⟩ := SSet.stdSimplex.map_surjective v
   have h₀ := app_eq_comp σ
   generalize (SSet.yonedaEquiv σ : Fin (n + 1) ⥤ C) = s at h₀

@@ -34,9 +34,9 @@ the part in `D` of their product. The associator and the braiding are those of t
 on three and on two objects of `X` by numbers `λ`, `μ`: the projectors on three objects of `X`
 satisfy the relations `p₁₂ p₂₃ p₁₂ = τ p₁₂` and their braided forms with a number `k`, so the
 pentagon and the hexagons hold for `λ² τ = 1` and `μ² = λ k`. These steps are
-`CatLib.TwoCategory.exists_selfDual_charged`, `CatLib.TwoCategory.exists_isCharged_drinfeldCenter`, the
-coherence `CatLib.TwoCategory.Truncation.IsCharged.exists_isCoherent` of charged data, and
-`CatLib.TwoCategory.exists_extension_of_isCharged`. -/
+`CatLib.FusionCategory.ModularExtension.exists_selfDual_charged`, `CatLib.FusionCategory.ModularExtension.exists_isCharged_drinfeldCenter`, the
+coherence `CatLib.FusionCategory.ModularExtension.Truncation.IsCharged.exists_isCoherent` of charged data, and
+`CatLib.FusionCategory.ModularExtension.exists_extension_of_isCharged`. -/
 theorem _root_.CatLib.IsSlightlyDegenerate.exists_minimal_extension {C : Type u}
     [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [BraidedCategory C]
     [RightRigidCategory C] [AdmitsFusion ℂ C] (hC : IsSlightlyDegenerate ℂ C) :
@@ -59,9 +59,9 @@ theorem _root_.CatLib.IsSlightlyDegenerate.exists_minimal_extension {C : Type u}
   have : F.Faithful := Center.faithful_ofBraided
   have : F.Additive := Center.additive_ofBraided
   have : F.Linear ℂ := Center.linear_ofBraided ℂ
-  obtain ⟨f, w, hf, hfs, hβ, hff, hcl, hws, hm, hd⟩ := CatLib.TwoCategory.exists_selfDual_charged hC
-  obtain ⟨T, hT, hD⟩ := CatLib.TwoCategory.exists_isCharged_drinfeldCenter hf hβ hff hcl hm hd
+  obtain ⟨f, w, hf, hfs, hβ, hff, hcl, hws, hm, hd⟩ := CatLib.FusionCategory.ModularExtension.exists_selfDual_charged hC
+  obtain ⟨T, hT, hD⟩ := CatLib.FusionCategory.ModularExtension.exists_isCharged_drinfeldCenter hf hβ hff hcl hm hd
   obtain ⟨τ, k, hτ, hk, hcoh⟩ := hT.exists_isCoherent hT.exists_p₁₂_p₂₃_p₁₂_ne_zero
-  exact CatLib.TwoCategory.exists_extension_of_isCharged F hC hff hcl hT hD hcoh hτ hk
+  exact CatLib.FusionCategory.ModularExtension.exists_extension_of_isCharged F hC hff hcl hT hD hcoh hτ hk
 
 end CatLib.TensorCategory

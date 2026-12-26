@@ -234,7 +234,7 @@ end CatLib.FusionCategory.IsPairingAlgebra
 
 namespace CatLib.FusionCategory
 
-open IsPairingAlgebra Published3
+open IsPairingAlgebra
 
 /-- Let `F` be a monoidal functor from pairs of objects of a braided fusion category `B` to a fusion
 category that is an isomorphism from the tensor product of the morphism spaces. The gluing algebras
@@ -280,7 +280,7 @@ theorem isGluingAlgebra_iff {B : Type u} [Category.{v} B] [Preadditive B] [Linea
 
 end CatLib.FusionCategory
 
-namespace Published3.IsGluingAlgebra
+namespace CatLib.FusionCategory.IsGluingAlgebra
 
 variable {B : Type u} [Category.{v} B] [Preadditive B] [Linear ℂ B] [MonoidalCategory B]
   [BraidedCategory B] {P : Type u'} [Category.{v'} P] [Preadditive P] [Linear ℂ P]
@@ -310,4 +310,4 @@ theorem id_comp_iff {M : Type u₁} [Category.{v₁} M] [MonoidalCategory M]
   have : NatTrans.IsMonoidal e.symm.hom := inferInstanceAs (NatTrans.IsMonoidal e.inv)
   exact ⟨fun h => h.of_natIso e.symm, fun h => h.of_natIso e⟩
 
-end Published3.IsGluingAlgebra
+end CatLib.FusionCategory.IsGluingAlgebra

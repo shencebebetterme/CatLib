@@ -28,7 +28,7 @@ open CategoryTheory.Functor
 
 namespace CatLib.FusionCategory.IsPairingAlgebra
 
-open CatLib.TensorCategory CatLib.TensorCategory.CanonicalAlgebra Published3 Published3.GluingAlgebra
+open CatLib.TensorCategory CatLib.TensorCategory.CanonicalAlgebra CatLib.FusionCategory CatLib.FusionCategory.GluingAlgebra
 
 universe w v v' v₁ v₂ u u' u₁ u₂ w'
 

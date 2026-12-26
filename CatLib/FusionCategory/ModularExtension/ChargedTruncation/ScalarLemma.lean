@@ -10,17 +10,17 @@ open CatLib
 /-!
 # Sliding families are multiples of the first projector
 
-* `CatLib.TwoCategory.Truncation.IsCharged.exists_whiskerRight_eq`: a natural family `a ⟶ c ⊗ a` on
+* `CatLib.FusionCategory.ModularExtension.Truncation.IsCharged.exists_whiskerRight_eq`: a natural family `a ⟶ c ⊗ a` on
   the objects of `X`, compatible with the action of `D`, is the translate of a morphism
   `𝟙 ⟶ c`, for any object `c` of `D`.
-* `CatLib.TwoCategory.Truncation.IsCharged.exists_eq_smul_p₁₂`: a family of endomorphisms of products
+* `CatLib.FusionCategory.ModularExtension.Truncation.IsCharged.exists_eq_smul_p₁₂`: a family of endomorphisms of products
   of three objects of `X` that slides and is absorbed on both sides by the projector `p₁₂` is a
   multiple of this projector.
 -/
 
 universe v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CatLib.TensorCategory
 
@@ -190,4 +190,4 @@ theorem IsCharged.exists_eq_smul_p₁₂ {K : ∀ a b c : Z, (a ⊗ b) ⊗ c ⟶
 
 end Truncation
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

@@ -229,7 +229,7 @@ theorem isHomotopyPullback_cornerAlgebroids (J : Type) :
   (isHomotopyPullback_iff_of_isWeakEquivalence (isWeakEquivalence_completeAlgebroids k (Option J))
     (isWeakEquivalence_completeAlgebroids k J) (isWeakEquivalence_completeAlgebroids k Unit)
     isWeakEquivalence_isComplete_ι rfl rfl rfl rfl rfl rfl).1
-      (CatLib.HigherCategory.PBordSegal.isHomotopyPullback_of_isSharp
+      (CatLib.HigherCategory.SharpMap.isHomotopyPullback_of_isSharp
         (isSharp_forgetComplete isWeakEquivalence_transport) (isPullback_reindexComplete J).flip)
 
 /-- **Morita contexts with one common object glue up to homotopy.** -/

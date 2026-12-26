@@ -12,14 +12,14 @@ open CatLib
 /-!
 # The minimal extension cut out by a charged truncation
 
-* `CatLib.TwoCategory.exists_extension_of_isCharged`: a coherent charged truncation of a braided fusion
+* `CatLib.FusionCategory.ModularExtension.exists_extension_of_isCharged`: a coherent charged truncation of a braided fusion
   category whose first part is the image of a slightly degenerate category `C` gives a minimal
   non-degenerate extension of `C`.
 -/
 
 universe v u u₂
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CatLib.TensorCategory
 
@@ -85,9 +85,9 @@ noncomputable abbrev cutRightRigid :
 
 end Truncation
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CatLib.TensorCategory
 
@@ -211,4 +211,4 @@ theorem exists_extension_of_isCharged (hC : IsSlightlyDegenerate ℂ C)
     rintro ⟨c, ⟨e⟩⟩
     exact id_nonzero a (T.hom_eq_zero (T.inD_of_iso ((T.inCut.ι).mapIso e) (hF c)) hx (𝟙 a))
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

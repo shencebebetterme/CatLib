@@ -15,16 +15,16 @@ the crossings slide, so those absorbed by `p₁₂` are multiples of it.  This g
 between the projectors and the crossings, up to two scalars; these are non-zero when
 `p₁₂ p₂₃ p₁₂` is.
 
-* `CatLib.TwoCategory.Truncation.cross₁₂_naturality`, `CatLib.TwoCategory.Truncation.cross₂₃_naturality`: the
+* `CatLib.FusionCategory.ModularExtension.Truncation.cross₁₂_naturality`, `CatLib.FusionCategory.ModularExtension.Truncation.cross₂₃_naturality`: the
   crossings are natural.
-* `CatLib.TwoCategory.Truncation.slides_p₁₂`, `CatLib.TwoCategory.Truncation.slides_p₂₃`,
-  `CatLib.TwoCategory.Truncation.Slides.comp`, `CatLib.TwoCategory.Truncation.Slides.conj`: sliding families.
-* `CatLib.TwoCategory.Truncation.IsCharged.exists_isCoherent`: coherence.
+* `CatLib.FusionCategory.ModularExtension.Truncation.slides_p₁₂`, `CatLib.FusionCategory.ModularExtension.Truncation.slides_p₂₃`,
+  `CatLib.FusionCategory.ModularExtension.Truncation.Slides.comp`, `CatLib.FusionCategory.ModularExtension.Truncation.Slides.conj`: sliding families.
+* `CatLib.FusionCategory.ModularExtension.Truncation.IsCharged.exists_isCoherent`: coherence.
 -/
 
 universe v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CatLib.TensorCategory
 
@@ -495,4 +495,4 @@ end Charged
 
 end Truncation
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

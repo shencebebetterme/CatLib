@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.HigherCategory.SimplicialSpaces.SharpPullback
 public import CatLib.HigherCategory.Infinity.LeftStraighten.Family
 public import CatLib.HigherCategory.SimplicialSet.LoopSpacesDiscrete
 public import CatLib.HigherCategory.Tangle.Fibration.Trivial
@@ -21,34 +22,17 @@ open CategoryTheory Simplicial Opposite Limits MonoidalCategory CartesianMonoida
 open SSet (Subcomplex anodyneExtensions)
 open scoped SSet.modelCategoryQuillen
 
-namespace Published2.SharpMap
+namespace CatLib.HigherCategory.SharpMap
 
 variable {T A L E Y : SSet.{u}}
 
 /-- The fibre product of `π` and `b`, as a subcomplex of the product. -/
-def fibreProduct (π : T ⟶ A) (b : L ⟶ A) : (T ⊗ L).Subcomplex where
-  obj d := {z | π.app d z.1 = b.app d z.2}
-  map {d d'} θ := by
-    rintro ⟨x, s⟩ h
-    change π.app d' (T.map θ x) = b.app d' (L.map θ s)
-    rw [NatTrans.naturality_apply, NatTrans.naturality_apply]
-    exact congrArg (A.map θ) h
+abbrev fibreProduct (π : T ⟶ A) (b : L ⟶ A) := SSet.baseChange.complex b π
 
-/-- The fibre product is a pullback. -/
+/-- The projections make the subcomplex of the product into a pullback. -/
 theorem isPullback_fibreProduct (π : T ⟶ A) (b : L ⟶ A) :
-    IsPullback ((fibreProduct π b).ι ≫ fst T L) ((fibreProduct π b).ι ≫ snd T L) π b := by
-  refine ⟨⟨?_⟩, ⟨PullbackCone.IsLimit.mk _ (fun s => Subcomplex.lift (lift s.fst s.snd) ?_)
-    (fun s => ?_) (fun s => ?_) (fun s m h₁ h₂ => ?_)⟩⟩
-  · ext d z
-    exact z.2
-  · rintro d _ ⟨z, rfl⟩
-    exact congrArg (fun φ : s.pt ⟶ A => φ.app d z) s.condition
-  · rfl
-  · rfl
-  · ext d z
-    refine Subtype.ext (Prod.ext ?_ ?_)
-    · exact congrArg (fun φ : s.pt ⟶ T => φ.app d z) h₁
-    · exact congrArg (fun φ : s.pt ⟶ L => φ.app d z) h₂
+    IsPullback ((fibreProduct π b).ι ≫ fst T L) ((fibreProduct π b).ι ≫ snd T L) π b :=
+  CobordismProgram.Descent.isPullback b π
 
 variable (π : T ⟶ A) (v : T ⟶ Y) (p : E ⟶ Y)
 
@@ -433,22 +417,6 @@ theorem isWeakEquivalence_of_isPullback
   rw [← hk']
   exact h₁.comp h₂
 
-/-- The fibre of a Kan fibration over a vertex of a simplex includes into the part over the simplex
-by a weak equivalence. -/
-theorem isWeakEquivalence_vertex_of_fibration [Fibration q] {n : ℕ} {b : Δ[n] ⟶ B}
-    {v : Δ[0] ⟶ Δ[n]} {F T : SSet.{u}} {t : T ⟶ X} {ρ : T ⟶ Δ[n]} {k : F ⟶ T} {r : F ⟶ Δ[0]}
-    (sq : IsPullback t ρ q b) (sq' : IsPullback k r ρ v) : HigherCat.IsWeakEquivalence k := by
-  have : Fibration ρ := HigherCat.fibration_of_isPullback sq
-  have h₀ : HigherCat.HomotopyClass.mk (𝟙 (Δ[n] : SSet.{u})) =
-      HigherCat.HomotopyClass.mk (SSet.const (SSet.stdSimplex.obj₀Equiv.symm 0)) :=
-    (HigherCat.HomotopyClass.mk_eq_of_homotopy (SSet.firstVertexHomotopy (𝟙 Δ[n]))).symm
-  let g : (Δ[n] : SSet.{u}) ⟶ Δ[0] := SSet.const (SSet.stdSimplex.obj₀Equiv.symm 0)
-  refine HigherCat.isWeakEquivalence_of_isPullback_of_homotopyInverse g ?_ ?_ sq'
-  · congr 1
-    ext
-  · have := HigherCat.HomotopyClass.mk_comp_congr_right (g ≫ v) h₀
-    rwa [Category.comp_id, SSet.comp_const, ← h₀] at this
-
 /-! ### Base change of maps over a base -/
 
 /-- The base change of a map `w` over `B` along `q` is a base change of `w`. -/
@@ -481,4 +449,59 @@ theorem isWeakEquivalence_baseChange_iff {A' A : Over B} (w : A' ⟶ A) {F : SSe
   exact ⟨fun h' => hk.of_comp_left (by rw [h]; exact h'.comp he'),
     fun h' => he'.of_comp_right (by rw [← h]; exact hk.comp h')⟩
 
-end Published2.SharpMap
+open HigherCat
+open CobordismProgram.Descent (IsSharp isPullback_reindex vertex_homotopyInverse)
+
+/-- The vertex criterion for a sharp map works for arbitrary choices of the pullbacks. -/
+theorem isWeakEquivalence_vertex (hq : IsSharp q) {n : ℕ} {b : Δ[n] ⟶ B}
+    {v : Δ[0] ⟶ Δ[n]} {F T : SSet.{u}} {t : T ⟶ X} {ρ : T ⟶ Δ[n]} {k : F ⟶ T} {r : F ⟶ Δ[0]}
+    (sq : IsPullback t ρ q b) (sq' : IsPullback k r ρ v) : IsWeakEquivalence k := by
+  let w : Over.mk (v ≫ b) ⟶ Over.mk b := Over.homMk v
+  apply (isWeakEquivalence_baseChange_iff w sq sq').mp
+  exact (isWeakEquivalence_baseChange_iff w (CobordismProgram.Descent.isPullback b q)
+    (isPullback_reindex v rfl q)).mpr (hq b v)
+
+/-- The fibre of a Kan fibration over a vertex of a simplex includes into the part over the simplex
+by a weak equivalence. -/
+theorem isWeakEquivalence_vertex_of_fibration [Fibration q] {n : ℕ} {b : Δ[n] ⟶ B}
+    {v : Δ[0] ⟶ Δ[n]} {F T : SSet.{u}} {t : T ⟶ X} {ρ : T ⟶ Δ[n]} {k : F ⟶ T} {r : F ⟶ Δ[0]}
+    (sq : IsPullback t ρ q b) (sq' : IsPullback k r ρ v) : HigherCat.IsWeakEquivalence k :=
+  isWeakEquivalence_vertex (CobordismProgram.Descent.isSharp_of_fibration q) sq sq'
+
+/-- A map is sharp if the fibre over every vertex of every simplex of its target includes into the
+part over the simplex by a weak homotopy equivalence. -/
+theorem isSharp_of_vertex (h : ∀ ⦃n : ℕ⦄ (b : Δ[n] ⟶ B) (v : Δ[0] ⟶ Δ[n]) ⦃F T : SSet.{u}⦄
+    ⦃t : T ⟶ X⦄ ⦃ρ : T ⟶ Δ[n]⦄ ⦃k : F ⟶ T⦄ ⦃r : F ⟶ Δ[0]⦄, IsPullback t ρ q b →
+      IsPullback k r ρ v → IsWeakEquivalence k) : IsSharp q :=
+  fun _ b v => h b v (CobordismProgram.Descent.isPullback b q) (isPullback_reindex v rfl q)
+
+/-- Base change along a sharp map keeps weak homotopy equivalences, for any choice of the fibre
+products. -/
+theorem isWeakEquivalence_of_isSharp (hq : IsSharp q) {A' F T : SSet.{u}} {a : A ⟶ B} {w : A' ⟶ A}
+    (hw : IsWeakEquivalence w) {t : T ⟶ X} {π : T ⟶ A} {k : F ⟶ T} {r : F ⟶ A'}
+    (sq : IsPullback t π q a) (sq' : IsPullback k r π w) : IsWeakEquivalence k :=
+  isWeakEquivalence_of_isPullback
+    (fun _ _ _ _ _ _ _ _ _ => isWeakEquivalence_vertex hq) hw sq sq'
+
+/-- The simplex test for sharpness is equivalent to preservation of weak homotopy
+equivalences by the pullback functor between the two slice categories. -/
+theorem isSharp_iff_pullback (q : X ⟶ B) : IsSharp q ↔
+    ∀ ⦃A' A : Over B⦄ (w : A' ⟶ A), IsWeakEquivalence w.left →
+      IsWeakEquivalence ((Over.pullback q).map w).left := by
+  constructor
+  · exact fun hq _ A w hw => isWeakEquivalence_of_isSharp hq hw
+      (IsPullback.of_hasPullback A.hom q).flip (isPullback_baseChange w q)
+  intro h n b v
+  have hv : IsWeakEquivalence v := isWeakEquivalence_of_homotopyInverse _ _
+    (vertex_homotopyInverse v).1 (vertex_homotopyInverse v).2
+  let w : Over.mk (v ≫ b) ⟶ Over.mk b := Over.homMk v
+  exact (isWeakEquivalence_baseChange_iff w (CobordismProgram.Descent.isPullback b q)
+    (isPullback_reindex v rfl q)).mp (h w hv)
+
+open CobordismSingularities.Pullback in
+/-- A pullback with sharp right leg is a homotopy pullback. -/
+theorem isHomotopyPullback_of_isSharp (hq : IsSharp q) {a : P ⟶ A} {b : P ⟶ X} {f : A ⟶ B}
+    (sq : IsPullback a b f q) : IsHomotopyPullback a b f q :=
+  (isHomotopyPullback_flip_iff _ _ _ _).mpr (hq.isHomotopyPullback sq.flip)
+
+end CatLib.HigherCategory.SharpMap

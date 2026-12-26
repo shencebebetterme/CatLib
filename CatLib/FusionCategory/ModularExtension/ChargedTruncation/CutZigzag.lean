@@ -10,13 +10,13 @@ public import CatLib.FusionCategory.ModularExtension.ChargedTruncation.CutDual
 /-!
 # The zigzags between cut products
 
-* `CatLib.TwoCategory.Truncation.cut_zigzag`, `CatLib.TwoCategory.Truncation.cut_zigzag'`: the zigzags of the
+* `CatLib.FusionCategory.ModularExtension.Truncation.cut_zigzag`, `CatLib.FusionCategory.ModularExtension.Truncation.cut_zigzag'`: the zigzags of the
   rescaled coevaluation and the evaluation, with the twisted associator between cut products.
 -/
 
 universe v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory MonoidalCategory
 
@@ -63,4 +63,4 @@ theorem cut_zigzag' :
 
 end Truncation
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

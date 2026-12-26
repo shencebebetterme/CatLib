@@ -14,17 +14,17 @@ open CatLib
 /-!
 # Natural families into translates of the charged part
 
-* `CatLib.TwoCategory.exists_retraction_of_hom_ne_zero`,
-  `CatLib.TwoCategory.exists_section_of_hom_ne_zero`: non-zero morphisms out of, and into, simple
+* `CatLib.FusionCategory.ModularExtension.exists_retraction_of_hom_ne_zero`,
+  `CatLib.FusionCategory.ModularExtension.exists_section_of_hom_ne_zero`: non-zero morphisms out of, and into, simple
   objects of a fusion category split.
-* `CatLib.TwoCategory.Truncation.IsCharged.exists_whiskerRight_eq`: a family `a ⟶ c ⊗ a` on the
+* `CatLib.FusionCategory.ModularExtension.Truncation.IsCharged.exists_whiskerRight_eq`: a family `a ⟶ c ⊗ a` on the
   objects `a` of `X`, natural and compatible with the action of `D`, is the translate of a
   morphism `𝟙 ⟶ c`.
 -/
 
 universe v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CatLib.TensorCategory
 
@@ -232,4 +232,4 @@ theorem IsCharged.exists_whiskerRight_eq_of_simple {c : Z} [Simple c] (hc : T.in
 
 end Truncation
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

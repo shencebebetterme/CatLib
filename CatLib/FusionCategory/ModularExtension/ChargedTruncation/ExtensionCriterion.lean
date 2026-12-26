@@ -22,15 +22,15 @@ Let `ι : C ⥤ M` be a linear braided full embedding of a slightly degenerate c
 fermion `f`, such that every simple object of `M` outside the image has double braiding `-1`
 with `ι f` and there is such an object.
 
-* `CatLib.TwoCategory.hasTrivialMugerCenter_and_centralizer_eq_of_forall_charged`: then `M` has trivial
+* `CatLib.FusionCategory.ModularExtension.hasTrivialMugerCenter_and_centralizer_eq_of_forall_charged`: then `M` has trivial
   Müger centre and the centralizer of the image is the image of the Müger centre of `C`.
-* `CatLib.TwoCategory.exists_extension_of_forall_charged`: a category with objects in the universe of
+* `CatLib.FusionCategory.ModularExtension.exists_extension_of_forall_charged`: a category with objects in the universe of
   `C` then is a minimal non-degenerate extension of `C`.
 -/
 
 universe v u u₂
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CatLib.TensorCategory
 
@@ -180,4 +180,4 @@ theorem exists_extension_of_forall_charged (hC : IsSlightlyDegenerate ℂ C) :
     ext Y
     exact ⟨fun ⟨X, e⟩ => ⟨X.obj, X.property, e⟩, fun ⟨X, hX, e⟩ => ⟨⟨X, hX⟩, e⟩⟩
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

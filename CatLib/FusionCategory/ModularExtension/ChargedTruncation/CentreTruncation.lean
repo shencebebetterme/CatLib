@@ -14,14 +14,14 @@ open CatLib
 /-!
 # The charged truncation of the Drinfeld centre
 
-* `CatLib.TwoCategory.exists_isCharged_drinfeldCenter`: a self-dual simple object of the Drinfeld centre
+* `CatLib.FusionCategory.ModularExtension.exists_isCharged_drinfeldCenter`: a self-dual simple object of the Drinfeld centre
   of a braided fusion category with double braiding `-1` with the transparent fermion gives a
   charged truncation of the centre whose first part is the image of the category.
 -/
 
 universe v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CatLib.TensorCategory
 
@@ -79,4 +79,4 @@ theorem exists_isCharged_drinfeldCenter {f : C} (hf : mugerCenter C f) [Simple f
   · rintro _ ⟨W, ⟨e⟩⟩
     exact (Centralizes.map F (mugerCenter_iff.1 hf W)).of_iso_right e
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

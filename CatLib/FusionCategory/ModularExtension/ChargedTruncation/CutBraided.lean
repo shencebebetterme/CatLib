@@ -9,13 +9,13 @@ public import CatLib.FusionCategory.ModularExtension.ChargedTruncation.CutMonoid
 /-!
 # The braiding of the cut category
 
-* `CatLib.TwoCategory.Truncation.cutBraided`: with the twisted associator, the twisted braiding makes
+* `CatLib.FusionCategory.ModularExtension.Truncation.cutBraided`: with the twisted associator, the twisted braiding makes
   the cut category braided when `mu ^ 2 = lam * k`.
 -/
 
 universe w v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory MonoidalCategory
 
@@ -50,4 +50,4 @@ noncomputable abbrev cutBraided : @BraidedCategory T.Cut _ (T.cutMonoidal lam hT
 
 end Truncation
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

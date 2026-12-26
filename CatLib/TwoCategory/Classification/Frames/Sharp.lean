@@ -25,18 +25,15 @@ nerves, they are sharp over the complete contexts.
 
 universe u
 
-open CategoryTheory Limits CatLib.TwoCategory HigherCat Published2.SharpMap
+open CategoryTheory Limits CatLib.TwoCategory HigherCat
+open CobordismProgram.Descent (IsSharp)
 
 namespace CatLib.HigherCategory.MultifusionClassification
 
 /-- Sharpness does not change when the source is replaced by an isomorphic one. -/
 theorem isSharp_of_isIso {X X' B : SSet.{u}} {q : X ⟶ B} {q' : X' ⟶ B} (hq : IsSharp q) (p : X ⟶ X')
-    [IsIso p] (h : p ≫ q' = q) : IsSharp q' := by
-  intro _ A w hw
-  have sq : IsPullback (pullback.snd A.hom q' ≫ inv p) (pullback.fst A.hom q') q A.hom :=
-    (IsPullback.of_hasPullback A.hom q').flip.of_iso (Iso.refl _) (asIso p).symm (Iso.refl _)
-      (Iso.refl _) (by simp) (by simp) (by simp [← h]) (by simp)
-  exact (isWeakEquivalence_baseChange_iff w sq (isPullback_baseChange w q')).1 (hq w hw)
+    [IsIso p] (h : p ≫ q' = q) : IsSharp q' :=
+  hq.of_bijective p h fun l => ((asIso p).app l).toEquiv.bijective
 
 variable (k : Type u) [Field k]
 

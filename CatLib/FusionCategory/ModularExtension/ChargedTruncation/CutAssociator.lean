@@ -16,15 +16,15 @@ is the associator of the cut tensor product.  It is one idempotent when an objec
 commutes with the action of `D`, and so the pentagon reduces to four objects of `X`, where it is
 the relation `p₁₂ p₂₃ p₁₂ = τ p₁₂` with `lam ^ 2 * τ = 1`.
 
-* `CatLib.TwoCategory.Truncation.cutAssoc`: the composite, an endomorphism of `(a ⊗ b) ⊗ c`.
-* `CatLib.TwoCategory.Truncation.cutAssoc_cancel`, `CatLib.TwoCategory.Truncation.cutAssoc_cancel'`: it is
+* `CatLib.FusionCategory.ModularExtension.Truncation.cutAssoc`: the composite, an endomorphism of `(a ⊗ b) ⊗ c`.
+* `CatLib.FusionCategory.ModularExtension.Truncation.cutAssoc_cancel`, `CatLib.FusionCategory.ModularExtension.Truncation.cutAssoc_cancel'`: it is
   invertible between the two cuts.
-* `CatLib.TwoCategory.Truncation.cutAssoc_pentagon`: the pentagon.
+* `CatLib.FusionCategory.ModularExtension.Truncation.cutAssoc_pentagon`: the pentagon.
 -/
 
 universe w v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory MonoidalCategory
 
@@ -652,4 +652,4 @@ end Scalar
 
 end Truncation
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

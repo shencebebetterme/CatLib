@@ -13,16 +13,16 @@ public import Mathlib.Tactic.LinearCombination
 The braiding, multiplied by a scalar `mu` on two objects of `X`, satisfies both hexagons with the
 twisted cut associator when `mu ^ 2 = lam * k`: when an object is in `D` they are the hexagons of
 the braided category, on three objects of `X` they are the relations of
-`CatLib.TwoCategory.Truncation.IsCoherent`.
+`CatLib.FusionCategory.ModularExtension.Truncation.IsCoherent`.
 
-* `CatLib.TwoCategory.Truncation.cutBraid`: the twisted braiding.
-* `CatLib.TwoCategory.Truncation.cutBraid_hexagon`, `CatLib.TwoCategory.Truncation.cutBraid_hexagon'`: the
+* `CatLib.FusionCategory.ModularExtension.Truncation.cutBraid`: the twisted braiding.
+* `CatLib.FusionCategory.ModularExtension.Truncation.cutBraid_hexagon`, `CatLib.FusionCategory.ModularExtension.Truncation.cutBraid_hexagon'`: the
   hexagons.
 -/
 
 universe w v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory MonoidalCategory
 
@@ -465,4 +465,4 @@ theorem cutBraid_hexagon' {a b c : Z} (ha : T.inCut a) (hb : T.inCut b) (hc : T.
 
 end Truncation
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

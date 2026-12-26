@@ -10,15 +10,15 @@ public import CatLib.FusionCategory.ModularExtension.ChargedTruncation.CutPentag
 /-!
 # The monoidal structure of the cut category
 
-* `CatLib.TwoCategory.Truncation.cutAssocHom_pentagon`, `CatLib.TwoCategory.Truncation.cutAssocHom_triangle`:
+* `CatLib.FusionCategory.ModularExtension.Truncation.cutAssocHom_pentagon`, `CatLib.FusionCategory.ModularExtension.Truncation.cutAssocHom_triangle`:
   the pentagon and the triangle of the twisted associator between cut products.
-* `CatLib.TwoCategory.Truncation.cutMonoidal`: the cut category with the cut tensor product and the
+* `CatLib.FusionCategory.ModularExtension.Truncation.cutMonoidal`: the cut category with the cut tensor product and the
   twisted associator is monoidal when `lam ^ 2 * τ = 1`.
 -/
 
 universe w v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory MonoidalCategory
 
@@ -233,4 +233,4 @@ noncomputable abbrev cutMonoidal : MonoidalCategory T.Cut :=
 
 end Truncation
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension

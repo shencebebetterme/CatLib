@@ -21,12 +21,12 @@ identifies the two images of `B`.
 
 ## Main definitions
 
-* `Published3.IsGluingAlgebra`: the algebra that is condensed.
+* `CatLib.FusionCategory.IsGluingAlgebra`: the algebra that is condensed.
 -/
 
 universe v' v u' u
 
-namespace Published3
+namespace CatLib.FusionCategory
 
 open CategoryTheory MonoidalCategory Functor CatLib.TensorCategory
 open scoped Obj
@@ -59,4 +59,4 @@ def IsGluingAlgebra {B : Type u} [Category.{v} B] [Preadditive B] [Linear ℂ B]
     IsDeligneProduct ℂ D ∧ t.Linear ℂ ∧ NatTrans.IsMonoidal e.hom ∧ adj.IsMonoidal ∧
       G.Additive ∧ G.Linear ℂ ∧ NatTrans.IsMonoidal e'.hom ∧ IsMonHom i.hom
 
-end Published3
+end CatLib.FusionCategory

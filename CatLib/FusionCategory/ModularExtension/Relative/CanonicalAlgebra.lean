@@ -29,7 +29,7 @@ universe v₁ v u₁ u₂ u₃ u₄
 
 namespace CatLib.FusionCategory.RelativeProduct
 
-open CatLib.TensorCategory CatLib.TensorCategory.CanonicalAlgebra Published3
+open CatLib.TensorCategory CatLib.TensorCategory.CanonicalAlgebra CatLib.FusionCategory
 
 section Braided
 

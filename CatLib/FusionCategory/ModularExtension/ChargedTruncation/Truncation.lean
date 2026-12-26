@@ -17,18 +17,18 @@ a part `D` closed under tensor products and a part `X` on which `D` acts, such t
 product of two objects of `X` has no part in `X`.  Cutting the tensor product down to `D ⊕ X`
 gives a `ℤ/2`-graded tensor product, which is associative and braided up to scalars when the two
 projectors on a product of three objects of `X` satisfy the relations of
-`CatLib.TwoCategory.Truncation.IsCoherent`.
+`CatLib.FusionCategory.ModularExtension.Truncation.IsCoherent`.
 
-* `CatLib.TwoCategory.Truncation`: the two idempotents and their laws.
-* `CatLib.TwoCategory.Truncation.p`: the projector to the `D`-part of a product of two objects of `X`.
-* `CatLib.TwoCategory.Truncation.p₁₂`, `CatLib.TwoCategory.Truncation.p₂₃`: its two insertions in a product
+* `CatLib.FusionCategory.ModularExtension.Truncation`: the two idempotents and their laws.
+* `CatLib.FusionCategory.ModularExtension.Truncation.p`: the projector to the `D`-part of a product of two objects of `X`.
+* `CatLib.FusionCategory.ModularExtension.Truncation.p₁₂`, `CatLib.FusionCategory.ModularExtension.Truncation.p₂₃`: its two insertions in a product
   of three objects.
-* `CatLib.TwoCategory.Truncation.IsCoherent`: the relations between these and the braidings.
+* `CatLib.FusionCategory.ModularExtension.Truncation.IsCoherent`: the relations between these and the braidings.
 -/
 
 universe w v u
 
-namespace CatLib.TwoCategory
+namespace CatLib.FusionCategory.ModularExtension
 
 open CategoryTheory MonoidalCategory
 
@@ -100,4 +100,4 @@ structure IsCoherent (τ k : R) : Prop where
 
 end Truncation
 
-end CatLib.TwoCategory
+end CatLib.FusionCategory.ModularExtension
