@@ -29,4 +29,9 @@ class IsProperMonoidalDagger (C : Type u) [Category.{v} C] [Preadditive C] [Line
 variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C]
 
+/-- For a proper monoidal dagger `f ≫ f† = 0` only for `f = 0` as well. -/
+theorem IsProperMonoidalDagger.eq_zero_of_comp_dagger_self [IsProperMonoidalDagger C] {X Y : C}
+    (f : X ⟶ Y) (h : f ≫ dagger f = 0) : f = 0 :=
+  (dagger_eq_zero_iff f).1 (eq_zero_of_dagger_comp_self (dagger f) (by rwa [dagger_dagger]))
+
 end FurtherNotions

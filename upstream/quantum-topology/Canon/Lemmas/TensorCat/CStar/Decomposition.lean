@@ -3,9 +3,28 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import Canon.Lemmas.SemisimpleAbelian.Fusion
 public import Canon.Lemmas.TensorCat.AndersonMooreVafa
 public import Canon.Lemmas.TensorCat.CStar.Inner
-public import Canon.Lemmas.TensorCat.FusionSubcategory
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Option
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Algebra.Polynomial.AlgebraMap
+public import Mathlib.CategoryTheory.Idempotents.Karoubi
+public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
+public import Mathlib.CategoryTheory.Monoidal.Preadditive
+public import Mathlib.CategoryTheory.Monoidal.Subcategory
+public import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
+public import Mathlib.CategoryTheory.ObjectProperty.Retract
+public import Mathlib.CategoryTheory.Preadditive.HomOrthogonal
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.RingTheory.Artinian.Module
+public import Mathlib.RingTheory.Nilpotent.Defs
+public import Mathlib.Tactic.Abel
 
 @[expose] public section
 /-! # C*-categories: isometric decompositions -/
@@ -19,9 +38,9 @@ namespace TensorCat
 open DaggerCategory
 
 variable {D : Type u} [Category.{v} D] [Preadditive D] [Linear ℂ D] [IsLocallyFinite ℂ D]
-  [IsSemisimple D] [DaggerCategory D]
+  [IsSemisimple D] [DaggerCategory D] [IsCStarCat D]
 
-omit [IsSemisimple D] [DaggerCategory D] in
+omit [IsSemisimple D] [DaggerCategory D] [IsCStarCat D] in
 /-- A morphism between the chosen simple objects of two different classes is zero. -/
 theorem SimpleClass.hom_out_eq_zero_of_ne {i j : SimpleClass D} (h : i ≠ j) (f : i.out ⟶ j.out) :
     f = 0 := by
@@ -30,6 +49,7 @@ theorem SimpleClass.hom_out_eq_zero_of_ne {i j : SimpleClass D} (h : i ≠ j) (f
   have := isIso_of_hom_simple hf
   exact h (SimpleClass.eq_of_nonempty_out_iso ⟨asIso f⟩)
 
+omit [IsCStarCat D] in
 /-- Orthonormal bases `w i` of the morphisms from the chosen simple objects to `Y`, one for each
 class `i`, form an isometric decomposition of `Y`: every summand is one of the `w i b`. -/
 theorem exists_isometricDecomposition_of_orthonormal (Y : D) {m : SimpleClass D → ℕ}
@@ -108,5 +128,32 @@ theorem exists_isometricDecomposition_of_orthonormal (Y : D) {m : SimpleClass D 
               rw [Category.assoc, key j (ι j)]
           _ = 𝟙 Y := hsum }
   exact ⟨d, fun a => ⟨a.2, rfl⟩⟩
+
+/-- Every object has an isometric decomposition into chosen simple objects. -/
+theorem nonempty_isometricDecomposition (Y : D) : Nonempty (IsometricDecomposition Y) := by
+  choose w hw₁ hw₂ _ using fun i : SimpleClass D => exists_orthonormal_hom i.out Y
+  obtain ⟨d, -⟩ := exists_isometricDecomposition_of_orthonormal Y w hw₁ hw₂
+  exact ⟨d⟩
+
+namespace IsometricDecomposition
+
+variable {Y : D} (d : IsometricDecomposition Y)
+
+omit [IsLocallyFinite ℂ D] [IsSemisimple D] [IsCStarCat D] in
+/-- Every morphism is the sum of its matrix coefficients. -/
+theorem eq_sum_sum {Y' : D} (d' : IsometricDecomposition Y') (x : Y ⟶ Y') :
+    x = ∑ a, ∑ b, dagger (d.v a) ≫ (d.v a ≫ x ≫ dagger (d'.v b)) ≫ d'.v b := by
+  have h1 : ∀ a, ∑ b, dagger (d.v a) ≫ (d.v a ≫ x ≫ dagger (d'.v b)) ≫ d'.v b =
+      (dagger (d.v a) ≫ d.v a) ≫ x := by
+    intro a
+    have h2 : ∀ b, dagger (d.v a) ≫ (d.v a ≫ x ≫ dagger (d'.v b)) ≫ d'.v b =
+        ((dagger (d.v a) ≫ d.v a) ≫ x) ≫ dagger (d'.v b) ≫ d'.v b := fun b => by
+      simp only [Category.assoc]
+    rw [Finset.sum_congr rfl fun b _ => h2 b, ← Preadditive.comp_sum, d'.sum_dagger_comp,
+      Category.comp_id]
+  rw [Finset.sum_congr rfl fun a _ => h1 a, ← Preadditive.sum_comp, d.sum_dagger_comp,
+    Category.id_comp]
+
+end IsometricDecomposition
 
 end TensorCat

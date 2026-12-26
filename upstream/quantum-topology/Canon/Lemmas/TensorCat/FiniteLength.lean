@@ -34,6 +34,15 @@ section Preadditive
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
+/-- In a preadditive category with finite biproducts, a direct sum of finitely many simple
+objects has finite length: the partial sums of the decomposition form a Jordan–Hölder
+series. -/
+theorem hasFiniteLength_of_exists_bicone_simple [HasFiniteBiproducts C] {X : C}
+    (h : ∃ (n : ℕ) (S : Fin n → C) (b : Bicone S),
+      (∀ i, Simple (S i)) ∧ Nonempty b.IsBilimit ∧ Nonempty (X ≅ b.pt)) :
+    HasFiniteLength X :=
+  induction_simple_extension_of_exists_bicone HasFiniteLength.zero HasFiniteLength.step h
+
 end Preadditive
 
 section Abelian

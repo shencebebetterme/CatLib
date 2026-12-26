@@ -19,13 +19,13 @@ namespace TensorCat
 open DaggerCategory
 
 variable {D : Type u} [Category.{v} D] [Preadditive D] [Linear ℂ D] [IsLocallyFinite ℂ D]
-  [IsSemisimple D] [DaggerCategory D]
+  [IsSemisimple D] [DaggerCategory D] [IsCStarCat D]
 
 namespace IsometricDecomposition
 
 variable {Y : D} (d : IsometricDecomposition Y)
 
-omit [IsLocallyFinite ℂ D] [IsSemisimple D] in
+omit [IsLocallyFinite ℂ D] [IsSemisimple D] [IsCStarCat D] in
 /-- The endomorphisms that are diagonal in an isometric decomposition compose entrywise. -/
 theorem sum_smul_comp_sum_smul (c c' : d.J → ℂ) :
     (∑ a, c a • (dagger (d.v a) ≫ d.v a)) ≫ (∑ a, c' a • (dagger (d.v a) ≫ d.v a)) =
@@ -42,7 +42,7 @@ theorem sum_smul_comp_sum_smul (c c' : d.J → ℂ) :
   · intro h
     exact absurd (Finset.mem_univ a) h
 
-omit [IsLocallyFinite ℂ D] [IsSemisimple D] in
+omit [IsLocallyFinite ℂ D] [IsSemisimple D] [IsCStarCat D] in
 /-- The dagger of an endomorphism that is diagonal in an isometric decomposition. -/
 theorem dagger_sum_smul (c : d.J → ℂ) :
     dagger (∑ a, c a • (dagger (d.v a) ≫ d.v a)) =
@@ -51,7 +51,7 @@ theorem dagger_sum_smul (c : d.J → ℂ) :
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [dagger_smul, dagger_comp, dagger_dagger]
 
-omit [IsLocallyFinite ℂ D] [IsSemisimple D] in
+omit [IsLocallyFinite ℂ D] [IsSemisimple D] [IsCStarCat D] in
 /-- An endomorphism whose eigenvectors are the summands of an isometric decomposition is
 diagonal in it. -/
 theorem eq_sum_smul_of_eigen {k : Y ⟶ Y} {c : d.J → ℂ} (h : ∀ a, d.v a ≫ k = c a • d.v a) :

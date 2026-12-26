@@ -95,6 +95,27 @@ section Preadditive
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
+/-- Transport of a bicone along an isomorphism of its point: the new bicone has the given
+object as its point, and is a bilimit if the old one is. -/
+theorem exists_bicone_eq_of_iso {X : C} {n : ℕ} {S : Fin n → C} (b : Bicone S)
+    (hb : b.IsBilimit) (e : X ≅ b.pt) :
+    ∃ b' : Bicone S, Nonempty b'.IsBilimit ∧ b'.pt = X := by
+  classical
+  let b' : Bicone S :=
+    { pt := X
+      π := fun i => e.hom ≫ b.π i
+      ι := fun i => b.ι i ≫ e.inv
+      ι_π := fun i j => by
+        by_cases h : i = j
+        · subst h; rw [dite_eq_left rfl]; simp
+        · rw [dite_eq_right h]; simp [bicone_ι_π_ne b h] }
+  refine ⟨b', ⟨isBilimitOfTotal b' ?_⟩, rfl⟩
+  have := IsBilimit.total hb
+  calc ∑ i : Fin n, (e.hom ≫ b.π i) ≫ (b.ι i ≫ e.inv)
+      = e.hom ≫ (∑ i : Fin n, b.π i ≫ b.ι i) ≫ e.inv := by
+        simp [Preadditive.sum_comp, Preadditive.comp_sum]
+    _ = 𝟙 X := by rw [this]; simp
+
 /-- If `X` is a biproduct of `Y` and `Z` (in the form of a binary bicone that is a bilimit)
 and `Y`, `Z` are finite direct sums of objects with a property `P`, then so is `X`. -/
 theorem exists_bicone_of_binaryBicone (P : C → Prop) {Y Z : C} (c : BinaryBicone Y Z)
@@ -168,6 +189,108 @@ theorem exists_bicone_of_binaryBicone (P : C → Prop) {Y Z : C} (c : BinaryBico
   rcases h : e i with j | j
   · simpa [U, h] using hS j
   · simpa [U, h] using hT j
+
+/-- One step of the series of partial sums of a direct sum: in a bilimit bicone over
+`Fin (n + 1)`, a biproduct of the first `n` summands is a subobject, and the projection onto
+the last summand is a cokernel of its inclusion. -/
+theorem exists_mono_isColimit_cokernelCofork_of_bicone {n : ℕ} {S : Fin (n + 1) → C}
+    (b : Bicone S) (hb : b.IsBilimit) [HasBiproduct (fun j : Fin n => S j.castSucc)] :
+    ∃ (i : (⨁ fun j : Fin n => S j.castSucc) ⟶ b.pt) (w : i ≫ b.π (Fin.last n) = 0),
+      Mono i ∧ Nonempty (IsColimit (CokernelCofork.ofπ (b.π (Fin.last n)) w)) := by
+  classical
+  let i : (⨁ fun j : Fin n => S j.castSucc) ⟶ b.pt := biproduct.desc fun j => b.ι j.castSucc
+  let r : b.pt ⟶ (⨁ fun j : Fin n => S j.castSucc) := biproduct.lift fun j => b.π j.castSucc
+  have hir : i ≫ r = 𝟙 _ := by
+    apply biproduct.hom_ext'
+    intro j
+    apply biproduct.hom_ext
+    intro j'
+    by_cases h : j = j'
+    · subst h; simp [i, r]
+    · have h' : j.castSucc ≠ j'.castSucc := fun hh => h (Fin.castSucc_injective _ hh)
+      simp [i, r, bicone_ι_π_ne b h', biproduct.ι_π_ne _ h]
+  have hmono : Mono i := (SplitMono.mk r hir).mono
+  have hw : i ≫ b.π (Fin.last n) = 0 := by
+    apply biproduct.hom_ext'
+    intro j
+    have h' : j.castSucc ≠ Fin.last n := (Fin.castSucc_lt_last j).ne
+    simp [i, bicone_ι_π_ne b h']
+  have hepi : Epi (b.π (Fin.last n)) :=
+    (SplitEpi.mk (b.ι (Fin.last n)) (bicone_ι_π_self b _)).epi
+  have htot := IsBilimit.total hb
+  rw [Fin.sum_univ_castSucc] at htot
+  have hzero : ∀ {W : C} (g : b.pt ⟶ W), i ≫ g = 0 →
+      ∀ j : Fin n, b.ι j.castSucc ≫ g = 0 := by
+    intro W g hg j
+    have h1 := biproduct.ι_desc (fun j => b.ι j.castSucc) j
+    have h2 : biproduct.ι (fun j : Fin n => S j.castSucc) j ≫ i ≫ g = 0 := by rw [hg]; simp
+    rw [← Category.assoc] at h2
+    rw [show biproduct.ι (fun j : Fin n => S j.castSucc) j ≫ i = b.ι j.castSucc from h1]
+      at h2
+    exact h2
+  have hfac : ∀ {W : C} (g : b.pt ⟶ W), i ≫ g = 0 →
+      b.π (Fin.last n) ≫ b.ι (Fin.last n) ≫ g = g := by
+    intro W g hg
+    calc b.π (Fin.last n) ≫ b.ι (Fin.last n) ≫ g
+        = (∑ j : Fin n, b.π j.castSucc ≫ b.ι j.castSucc +
+            b.π (Fin.last n) ≫ b.ι (Fin.last n)) ≫ g := by
+          simp [Preadditive.add_comp, Preadditive.sum_comp, hzero g hg]
+      _ = g := by rw [htot]; simp
+  refine ⟨i, hw, hmono,
+    ⟨CokernelCofork.IsColimit.ofπ _ _ (fun {W} g _ => b.ι (Fin.last n) ≫ g) ?_ ?_⟩⟩
+  · intro W g hg
+    exact hfac g hg
+  · intro W g hg m hm
+    rw [← cancel_epi (b.π (Fin.last n)), hm, hfac g hg]
+
+/-- One step of the Jordan–Hölder series of a direct sum of simple objects: in a bilimit
+bicone over `Fin (n + 1)`, a biproduct of the first `n` summands is a subobject whose
+cokernel is the last summand. So a property of objects that passes from a subobject to the
+whole object when the quotient is simple passes from that biproduct to the point of the
+bicone. -/
+theorem induction_simple_extension_bicone_step {P : C → Prop}
+    (step : ∀ {X Y Z : C} (i : X ⟶ Y) (p : Y ⟶ Z) (w : i ≫ p = 0), Mono i →
+      Nonempty (IsColimit (CokernelCofork.ofπ p w)) → P X → Simple Z → P Y)
+    {n : ℕ} {S : Fin (n + 1) → C} (b : Bicone S) (hb : b.IsBilimit)
+    [HasBiproduct (fun j : Fin n => S j.castSucc)]
+    (hY : P (⨁ fun j : Fin n => S j.castSucc)) (hS : Simple (S (Fin.last n))) :
+    P b.pt := by
+  obtain ⟨i, w, hi, hp⟩ := exists_mono_isColimit_cokernelCofork_of_bicone b hb
+  exact step i (b.π (Fin.last n)) w hi hp hY hS
+
+/-- The Jordan–Hölder induction for the point of a bilimit bicone over a finite family of
+simple objects, in a preadditive category with finite biproducts: a property of objects
+that holds for zero objects and passes from a subobject to the whole object when the
+quotient is simple holds for the point. -/
+theorem induction_simple_extension_of_bicone [HasFiniteBiproducts C] {P : C → Prop}
+    (zero : ∀ X : C, IsZero X → P X)
+    (step : ∀ {X Y Z : C} (i : X ⟶ Y) (p : Y ⟶ Z) (w : i ≫ p = 0), Mono i →
+      Nonempty (IsColimit (CokernelCofork.ofπ p w)) → P X → Simple Z → P Y)
+    {n : ℕ} {S : Fin n → C} (b : Bicone S) (hb : b.IsBilimit) (hS : ∀ i, Simple (S i)) :
+    P b.pt := by
+  induction n with
+  | zero =>
+    refine zero _ ?_
+    rw [IsZero.iff_id_eq_zero]
+    have := IsBilimit.total hb
+    simpa using this.symm
+  | succ n ih =>
+    exact induction_simple_extension_bicone_step step b hb
+      (ih (biproduct.bicone _) (biproduct.isBilimit _) (fun j => hS _)) (hS _)
+
+/-- The Jordan–Hölder induction for finite direct sums of simple objects: in a preadditive
+category with finite biproducts, a property of objects that holds for zero objects and
+passes from a subobject to the whole object when the quotient is simple holds for every
+object that is a finite direct sum of simple objects. -/
+theorem induction_simple_extension_of_exists_bicone [HasFiniteBiproducts C] {P : C → Prop}
+    (zero : ∀ X : C, IsZero X → P X)
+    (step : ∀ {X Y Z : C} (i : X ⟶ Y) (p : Y ⟶ Z) (w : i ≫ p = 0), Mono i →
+      Nonempty (IsColimit (CokernelCofork.ofπ p w)) → P X → Simple Z → P Y)
+    {X : C} (h : ∃ (n : ℕ) (S : Fin n → C) (b : Bicone S),
+      (∀ i, Simple (S i)) ∧ Nonempty b.IsBilimit ∧ Nonempty (X ≅ b.pt)) : P X := by
+  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := h
+  obtain ⟨b', ⟨hb'⟩, rfl⟩ := exists_bicone_eq_of_iso b hb e
+  exact induction_simple_extension_of_bicone zero step b' hb' hS
 
 /-- A simple object that is a direct sum of a finite family of objects is isomorphic to one
 of the summands (and there is at least one summand). -/

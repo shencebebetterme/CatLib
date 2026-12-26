@@ -34,6 +34,12 @@ theorem dagger_eq_zero_iff {X Y : C} (f : X ⟶ Y) : dagger f = 0 ↔ f = 0 := b
   · intro h
     rw [h, map_zero]
 
+/-- If the dagger of an isomorphism is its inverse, the dagger of the inverse is the
+isomorphism. -/
+theorem dagger_inv_of_dagger_hom {X Y : C} (e : X ≅ Y) (h : dagger e.hom = e.inv) :
+    dagger e.inv = e.hom := by
+  rw [← h, dagger_dagger]
+
 end DaggerCategory
 
 open DaggerCategory

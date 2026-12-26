@@ -87,3 +87,10 @@ and the [relative-product relation](Canon/Lemmas/ModularExtension/Relative/Torso
 The relation records the monoidal comparison of embeddings. It has a unique
 product and unique division by a chosen extension. The calculation for the
 unit uses matrix models of the Ising, cyclic and Klein cases.
+
+For the unitary existence step of R488, the [odd ambient category](Canon/Other/Proofs/Lemmas/Category/ModularExtension/OddAmbientOfCentre.lean)
+and its [coefficients](Canon/Other/Proofs/Lemmas/Category/ModularExtension/OddAmbient/Scalars.lean)
+give an [extension with a dagger](Canon/Other/Proofs/Lemmas/Category/ModularExtension/OddAmbient/Extension.lean).
+The [comparison of unitary structures](Canon/Bridge/Proofs/TensorCat/Unitary.lean)
+corrects the signs of the dagger. The [operator norm construction](Canon/Lemmas/TensorCat/Unitarise/SemisimpleCStarNorm.lean)
+represents morphisms by matrices in orthonormal bases of morphisms from simples.

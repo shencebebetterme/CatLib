@@ -141,6 +141,13 @@ theorem endScalar_smul (a : k) (f : X ⟶ X) : endScalar k (a • f) = a * endSc
   conv_lhs => rw [← endScalar_smul_id_eq hX f, smul_smul]
   exact endScalar_smul_id k h _
 
+/-- If `k → End X` is bijective, the scalar of a composite is the product of the scalars. -/
+theorem endScalar_comp (f g : X ⟶ X) : endScalar k (f ≫ g) = endScalar k f * endScalar k g := by
+  have h := id_ne_zero_of_bijective_algebraMap hX
+  conv_lhs => rw [← endScalar_smul_id_eq hX f, ← endScalar_smul_id_eq hX g,
+    Linear.smul_comp, Linear.comp_smul, Category.comp_id, smul_smul]
+  exact endScalar_smul_id k h _
+
 /-- If `k → End X` is bijective, an automorphism of `X` has a nonzero scalar. -/
 theorem endScalar_ne_zero_of_isIso (f : X ⟶ X) [IsIso f] : endScalar k f ≠ 0 := by
   intro h

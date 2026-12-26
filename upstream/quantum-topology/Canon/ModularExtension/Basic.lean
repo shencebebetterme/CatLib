@@ -5,14 +5,11 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 module
 public import Canon.TensorCat.Centralizer.Subcategory
 public import Canon.TensorCat.Functor
-public import Canon.TensorCat.Ribbon
+public import Canon.TensorCat.Modular
 public import Canon.TensorCat.SVec
-public import Canon.TensorCat.Simples
 public import Canon.TensorCat.Unitary
-public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 public import Mathlib.CategoryTheory.ObjectProperty.EpiMono
-public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
 
 @[expose] public section
 /-! # Super-modular categories and their minimal modular extensions -/
@@ -22,6 +19,13 @@ universe v v₁ v₂ u u₁ u₂
 namespace TensorCat
 
 open CategoryTheory MonoidalCategory
+
+def IsSuperModular (B : Type u) [Category.{v} B] [Preadditive B] [Linear ℂ B]
+    [MonoidalCategory B] [BraidedCategory B] [RightRigidCategory B] [IsFusion ℂ B]
+    [DaggerCategory B] [IsUnitaryBraidedFusion B] (θ : 𝟭 B ≅ 𝟭 B) : Prop :=
+  IsPremodular ℂ θ ∧
+    (∀ X : B, Simple X → ∃ r : ℝ, 0 < r ∧ ribbonScalarDim ℂ θ X = (r : ℂ)) ∧
+    IsBraidedEquivalent ℂ (mugerCenter B).FullSubcategory SVec.1
 
 /-- A braided monoidal functor `ι : B ⥤ M` is a **minimal non-degenerate extension** of the
 braided category `B`, for short a minimal extension, when `M` is a non-degenerate braided fusion
