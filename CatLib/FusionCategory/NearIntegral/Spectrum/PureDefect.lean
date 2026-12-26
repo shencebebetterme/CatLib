@@ -82,14 +82,13 @@ theorem pure_residual (i j : L) (a : A i = 0) :
   have gz : fusionMultiplicity ℂ i.rep z.rep j.rep = Z i j :=
     (Linear.homCongr ℂ (Iso.refl j.rep) (β_ i.rep z.rep)).finrank_eq
   have t := gram_eq_fusion i j
-  rw [sum_eq_single ρ] at t
+  rw [sum_eq_single_of_mem ρ (mem_univ _)] at t
   · rw [t,← sum_erase_add _ _ (mem_univ (u)),
       ← sum_erase_add _ _ (mem_erase.mpr ⟨zu,mem_univ _⟩),gu,gz,W.vacuum_one,
       vacuum_unit,one_mul,one_mul,add_assoc]
   · intro y _ hy
     have z0 : coeff i y = 0 := of_not_not fun e => (positive_mass h hy e).ne' a
     rw [z0,zero_mul]
-  simp
 
 theorem pure_bound (i : L) (a : A i = 0) :
     Z z i ^ 2 ≤ F * coeff i ρ ^ 2 := by
