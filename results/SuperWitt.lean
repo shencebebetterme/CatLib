@@ -8,7 +8,6 @@ module
 public import CatLib.Witt
 public import CatLib.FusionCategory.Fermionic.Torsor
 public import CatLib.FusionCategory.Fermionic.WeakGeneration
-public import CatLib.FusionCategory.Fermionic.UnitaryExistence
 
 /-! # Slightly degenerate categories and the super-Witt group -/
 
@@ -87,3 +86,12 @@ public import CatLib.FusionCategory.Fermionic.UnitaryExistence
 #check CatLib.Fermionic.card_unitary
 #check CatLib.Fermionic.unitary_representative
 #check CatLib.Fermionic.Extends.pseudoUnitary
+
+-- Equivalences preserve the ribbon and the unitary comparison over the base.
+#check CatLib.Fermionic.UnitaryClosure.equivalent_iff
+#check CatLib.Fermionic.UnitaryClosure.equivalent_iff_witt
+#check CatLib.Fermionic.UnitaryClosure.classesEquiv
+#check CatLib.Fermionic.UnitaryClosure.card
+#check CatLib.Fermionic.UnitaryClosure.markedEquiv
+#check CatLib.Fermionic.UnitaryClosure.card_marked
+#check CatLib.Fermionic.UnitaryClosure.card_zesting_orbits

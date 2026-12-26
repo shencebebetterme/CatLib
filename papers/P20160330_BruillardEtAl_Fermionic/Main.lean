@@ -9,7 +9,7 @@ public import CatLib.FusionCategory.Fermionic.Duality
 public import CatLib.FusionCategory.Fermionic.Fiber
 public import CatLib.FusionCategory.Fermionic.Four
 public import CatLib.FusionCategory.Unitarity.Deligne
-public import CatLib.FusionCategory.Fermionic.UnitaryExistence
+public import CatLib.FusionCategory.Fermionic.UnitaryClasses
 public import CatLib.FusionCategory.Fermionic.EvenClosures
 public import CatLib.FusionCategory.Fermionic.LevelTwo
 public import CatLib.FusionCategory.Fermionic.SplitClosures
@@ -311,3 +311,12 @@ open CatLib
 #check Fermionic.Zest.Marked.forget_action
 #check Fermionic.Zest.Marked.even_injective
 #check Fermionic.Zest.Marked.orbit_iff
+
+-- Equivalences preserve the ribbon and the unitary comparison over the base.
+#check Fermionic.UnitaryClosure.equivalent_iff
+#check Fermionic.UnitaryClosure.equivalent_iff_witt
+#check Fermionic.UnitaryClosure.classesEquiv
+#check Fermionic.UnitaryClosure.card
+#check Fermionic.UnitaryClosure.markedEquiv
+#check Fermionic.UnitaryClosure.card_marked
+#check Fermionic.UnitaryClosure.card_zesting_orbits

@@ -10,7 +10,7 @@ import CatLib.FusionCategory.Fermionic.Fiber
 import CatLib.FusionCategory.Fermionic.Torsor
 import CatLib.FusionCategory.Fermionic.Four
 import CatLib.FusionCategory.Unitarity.Deligne
-import CatLib.FusionCategory.Fermionic.UnitaryExistence
+import CatLib.FusionCategory.Fermionic.UnitaryClasses
 import CatLib.FusionCategory.Fermionic.EvenClosures
 import CatLib.FusionCategory.Fermionic.LevelTwo
 import CatLib.FusionCategory.Fermionic.SplitClosures
@@ -361,4 +361,27 @@ example (x y : Classes B) :
 #print axioms Fermionic.Zest.Marked.classesEquiv
 #print axioms Fermionic.Zest.Marked.invariant_injective
 #print axioms Fermionic.Zest.Marked.orbit_iff
+end
+
+-- Equivalences preserve the ribbon and the unitary comparison over the base.
+#print axioms Fermionic.UnitaryClosure.equivalent_iff
+#print axioms Fermionic.UnitaryClosure.equivalent_iff_witt
+#print axioms Fermionic.UnitaryClosure.classesEquiv
+#print axioms Fermionic.UnitaryClosure.card
+#print axioms Fermionic.UnitaryClosure.markedEquiv
+#print axioms Fermionic.UnitaryClosure.card_marked
+#print axioms Fermionic.UnitaryClosure.card_zesting_orbits
+
+section
+open Fermionic
+variable (B : SuperWitt.Model ℂ) [CStarCategory B.C] [UnitaryMonoidalCategory B.C]
+
+example : Nat.card (UnitaryClosure.Classes B) = 16 := UnitaryClosure.card B
+
+example : Nat.card (Zest.Marked.Orbits B) = 2 := UnitaryClosure.card_zesting_orbits B
+
+example (M N : UnitaryClosure B) :
+    M.cls = N.cls ↔ Witt.classOf M.X = Witt.classOf N.X :=
+  UnitaryClosure.cls_eq_iff.trans (M.equivalent_iff_witt N)
+
 end

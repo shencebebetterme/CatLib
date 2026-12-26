@@ -84,5 +84,42 @@ theorem orbit_iff (x y : Classes B) :
     rw [← forget_injective.eq_iff, forget_action]
     exact (Equiv.vaddConst (forget x)).eq_symm_apply.symm
 
+/-- Zesting orbits of marked closures. -/
+abbrev Orbits (B : SuperWitt.Model ℂ) :=
+  Quotient (AddAction.orbitRel (ZMod 8) (Classes B))
+
+/-- Parity relative to a chosen marked closure. Changing the origin can
+swap the labels of the two orbits. -/
+def parity (M : Marked B) (x : Classes B) : Fin 2 :=
+  ⟨(forget x -ᵥ forget M.cls : ZMod 16).val % 2, Nat.mod_lt _ (by decide)⟩
+
+theorem parity_eq_iff (M : Marked B) (x y : Classes B) :
+    M.parity x = M.parity y ↔ ∃ n : ZMod 8, n +ᵥ y = x := by
+  have he : ∀ a b : ZMod 16, a.val % 2 = b.val % 2 ↔ (a - b).val % 2 = 0 := by decide
+  rw [orbit_iff, Fin.ext_iff]
+  change (forget x -ᵥ forget M.cls : ZMod 16).val % 2 =
+    (forget y -ᵥ forget M.cls : ZMod 16).val % 2 ↔ _
+  rw [he, vsub_sub_vsub_cancel_right]
+
+/-- The two orbits are parametrized by the parity of the Ising exponent. -/
+def orbitEquiv (M : Marked B) : Orbits B ≃ Fin 2 :=
+  Equiv.ofBijective (Quotient.lift M.parity
+    (fun x y h => (M.parity_eq_iff x y).mpr h)) (by
+      constructor
+      · intro x y
+        induction x using Quotient.ind with | _ x => ?_
+        induction y using Quotient.ind with | _ y => ?_
+        exact fun h => Quotient.sound ((M.parity_eq_iff x y).mp h)
+      · intro i
+        obtain ⟨x,hx⟩ := M.forget_surjective ((i.val : ZMod 16) +ᵥ forget M.cls)
+        refine ⟨Quotient.mk _ x, ?_⟩
+        change M.parity x = i
+        apply Fin.ext
+        simp only [parity, hx, vadd_vsub]
+        fin_cases i <;> rfl)
+
+theorem card_orbits (M : Marked B) : Nat.card (Orbits B) = 2 :=
+  (Nat.card_congr M.orbitEquiv).trans (Nat.card_fin 2)
+
 end Marked
 end CatLib.Fermionic.Zest
