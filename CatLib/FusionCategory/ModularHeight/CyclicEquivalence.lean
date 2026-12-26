@@ -6,6 +6,7 @@ Created: 2026-12-17 18:05:12 +08:00
 module
 
 public import CatLib.FusionCategory.ModularHeight.CyclicTwist
+public import CatLib.FusionCategory.Pointed.Isometry
 
 /-! # Identifying the local category with the negative cyclic model of order four -/
 
@@ -27,17 +28,8 @@ theorem equivalent_of_form {H : Type} [CommGroup H] [Fintype H] (w : cocycles H 
     (f : H ≃* (Skeleton C)ˣ)
     (hf : letI := PointedBraiding.finiteUnits ℂ C
           ∀ a, (PointedBraiding.fusionForm ℂ C).q (f a) = w.val.2 a a) :
-    Nonempty (LinearBraidedEquivalence ℂ C (RibbonModel w)) := by
-  let := PointedBraiding.finiteUnits ℂ C
-  obtain ⟨G,gp,fin,u,⟨E⟩⟩ := PointedFusionCategory.exists_braidedGradedEquivalence ℂ C
-  let := GradedVec.twistedBraiding u.property
-  obtain ⟨e,t⟩ := PointedBraiding.fusionForm_of_presentation u E
-  let s := e.trans f.symm
-  have hs (a : G) : u.val.2 a a = w.val.2 (s a) (s a) := by
-    rw [t, ← hf]
-    simp [s]
-  let := GradedVec.twistedBraiding w.property
-  exact ⟨E.symm.trans (equivalenceOfIsometry u w s hs)⟩
+    Nonempty (LinearBraidedEquivalence ℂ C (RibbonModel w)) :=
+  PointedBraiding.equivalent_of_form w f hf
 
 end
 

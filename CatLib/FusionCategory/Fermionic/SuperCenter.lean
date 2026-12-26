@@ -6,7 +6,7 @@ Created: 2026-12-19 00:21:51 +08:00
 module
 
 public import CatLib.FusionCategory.Fermionic.Verlinde
-public import CatLib.FusionCategory.SuperWitt.TransparentSimples
+public import CatLib.FusionCategory.Fermionic.OddLine
 
 /-! # The fermionic quotient of a slightly degenerate ribbon category -/
 
@@ -16,16 +16,6 @@ namespace CatLib.Fermionic
 open CategoryTheory MonoidalCategory BraidedCategory Limits FusionCenter
 open scoped Classical ComplexConjugate
 set_option backward.isDefEq.respectTransparency false
-
-/-- The odd line has order two and negative crossing. -/
-theorem oddLine : IsFermion (SVec.oddLine ℂ) := by
-  refine ⟨?_, SVec.oddLine_crossing ℂ⟩
-  let := FusionCategory.simpleUnit (C := SVec ℂ) ℂ
-  let h := SVec.oddLine_invertible ℂ
-  let := h.simple
-  let := (h.tensor h).simple
-  exact (SVec.simple_iso_unit_or_odd ℂ _).resolve_right
-    (SVec.oddLine_tensor_not_iso ℂ (𝟭 (SVec ℂ)) (SVec.oddLine ℂ) (centralizes_of_symmetric _ _))
 
 variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
   {r : RibbonStructure C}
