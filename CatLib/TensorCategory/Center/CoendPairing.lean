@@ -8,6 +8,7 @@ module
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Coend
 public import CatLib.TensorCategory.Center.FiniteMugerCriterion
 import CatLib.QuantumTopology.Abelian
+import CatLib.QuantumTopology.Braided
 import Canon.Lemmas.TensorCat.Shimizu.DualTranslation
 import Canon.Lemmas.TensorCat.Shimizu.Nondegenerate
 
@@ -30,29 +31,6 @@ open CategoryTheory Limits MonoidalCategory
 universe u
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
-
-section Comparison
-variable {C : Type*} [Category* C] [Abelian C]
-
-private theorem trivialMuger_iff [MonoidalCategory C] [BraidedCategory C]
-    [MonoidalPreadditive C] :
-    TensorCat.HasTrivialMugerCenter C ↔ IsMugerNondegenerate C := by
-  constructor
-  · intro h
-    funext X
-    apply propext
-    constructor
-    · intro hx
-      obtain ⟨n,b,⟨hb⟩,⟨e⟩⟩ := h X hx
-      exact ⟨n,⟨e ≪≫ biproduct.uniqueUpToIso _ hb⟩⟩
-    · rintro ⟨n,⟨e⟩⟩ Y _
-      exact ((Centralizes.biproduct_right (fun _ : Fin n => 𝟙_ C)
-        (fun _ => (Centralizes.unit_left Y).symm)).of_mono_right e.hom).symm
-  · intro h X hx
-    have hx' : IsSumOfTensorUnits X := le_of_eq h X hx
-    obtain ⟨n,he⟩ := hx'
-    exact ⟨n,biproduct.bicone _,⟨biproduct.isBilimit _⟩,he⟩
-end Comparison
 
 /-- The coend defining the canonical Hopf algebra exists for finite tensor categories. -/
 theorem hasCoend_of_finiteTensor (k : Type u) [Field k] [IsAlgClosed k] (C : Type (u+1))
@@ -145,7 +123,7 @@ theorem isMugerNondegenerate_of_injective_pairingMap
   let : Simple (𝟙_ C) := RingCategory.simpleUnit k
   obtain ⟨hc,hp⟩ := (TensorCat.isRightCoendPairing_iff_isLeftCoendPairing
     (dualCoend (C := C)) ω).mp ⟨dualCoend, coendPairing_spec⟩
-  exact trivialMuger_iff.mp (TensorCat.hasTrivialMugerCenter_of_injective_pairing
+  exact QuantumTopology.trivialMuger_iff.mp (TensorCat.hasTrivialMugerCenter_of_injective_pairing
     (k := k) hc hp h)
 
 /-- The transpose of the canonical Hopf pairing is invertible if the Müger
@@ -158,7 +136,7 @@ theorem isIso_pairingTranspose_of_isMugerNondegenerate
     (dualCoend (C := C)) ω).mp ⟨dualCoend, coendPairing_spec⟩
   obtain ⟨P,_,_,_,T,G,hG⟩ :=
     TensorCat.exists_isFactorizationFunctor (k := k) (C := C) ⟨inferInstance⟩
-  have hω := hG.isNondegeneratePairing_of_hasTrivialMugerCenter (trivialMuger_iff.mpr h) hc hp
+  have hω := hG.isNondegeneratePairing_of_hasTrivialMugerCenter (QuantumTopology.trivialMuger_iff.mpr h) hc hp
   simpa only [pairingTranspose, tensorRightHomEquiv, TensorCat.IsNondegeneratePairing,
     TensorCat.pairingTranspose, Equiv.coe_fn_mk, Category.assoc] using hω
 

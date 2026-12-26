@@ -12,7 +12,7 @@ public import Canon.Lemmas.TensorCat.TwistScalar
 public import Canon.TensorCat.GaussSum
 public import Canon.TensorCat.ModularTensorCategory
 public import Canon.TensorCat.SameModularData
-public import Canon.TensorCat.Functor
+public import CatLib.QuantumTopology.Braided
 
 /-! # Ribbon traces and unnormalized modular data across the two conventions
 
@@ -26,23 +26,6 @@ noncomputable section
 namespace CatLib.QuantumTopology
 open CategoryTheory Limits MonoidalCategory FusionCenter BraidedFusionTrace
 open scoped Classical
-
-section Braided
-
-variable (k : Type*) [Field k] (C D : Type*) [Category* C] [Category* D] [Preadditive C]
-  [Linear k C] [MonoidalCategory C] [BraidedCategory C] [Preadditive D] [Linear k D]
-  [MonoidalCategory D] [BraidedCategory D]
-
-theorem braided_iff : TensorCat.IsBraidedEquivalent k C D ↔
-    Nonempty (LinearBraidedEquivalence k C D) := by
-  constructor
-  · rintro ⟨F, b, ⟨a, l, _, _, _⟩, e⟩
-    exact ⟨{ equiv := F.asEquivalence, braided := b, additive := a, linear := l }⟩
-  · rintro ⟨E⟩
-    exact ⟨E.equiv.functor, E.braided, ⟨E.additive, E.linear, inferInstance,
-      inferInstance, inferInstance⟩, inferInstance⟩
-
-end Braided
 
 section Ribbon
 variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C] [RigidCategory C]
