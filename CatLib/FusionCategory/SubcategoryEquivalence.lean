@@ -6,6 +6,7 @@ Created: 2026-12-10 14:47:34 +08:00
 module
 
 public import CatLib.FusionCategory.SubcategoryLattice
+public import CatLib.FusionCategory.Grothendieck.RulesEquiv
 public import CatLib.FusionCategory.TensorClosedSimples
 public import CatLib.FusionCategory.Grothendieck.EquivalentTables
 
@@ -25,46 +26,8 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Cate
 
 /-- Pullback gives an order isomorphism Sub(D) ≃o Sub(C), sending S to
 the full subcategory on the X with E(X) ∈ S. -/
-def comapEquivalence : ClosedSimpleClasses k D ≃o ClosedSimpleClasses k C := by
-  let e := SimpleClass.equivOfEquivalence E
-  have unit : e (fusionUnitClass k) = fusionUnitClass k := by
-    let iso := SimpleClass.mapRepIso E.functor (fusionUnitClass k) ≪≫
-      E.functor.mapIso (fusionUnitClassRepIso k) ≪≫ (Functor.Monoidal.εIso E.functor).symm ≪≫
-      (fusionUnitClassRepIso k).symm
-    change SimpleClass.mapEquivalence E.functor (fusionUnitClass k) = _
-    simpa only [SimpleClass.of_rep] using SimpleClass.of_eq_iff.mpr ⟨iso⟩
-  have mul (i j l : SimpleClass C) :
-      fusionMultiplicity k (e i).rep (e j).rep (e l).rep =
-        fusionMultiplicity k i.rep j.rep l.rep :=
-    (fusionMultiplicity_congr k (SimpleClass.mapRepIso E.functor i)
-      (SimpleClass.mapRepIso E.functor j) (SimpleClass.mapRepIso E.functor l)).trans
-      (fusionMultiplicity_map k E.functor _ _ _)
-  let pull (S : ClosedSimpleClasses k D) :=
-    ofTensorClosed k (fun i => S.mem (e i)) (unit.symm ▸ S.unit)
-      (fun i j l hi hj nz => S.mul _ _ _ hi hj ((mul i j l).symm ▸ nz))
-  let push (T : ClosedSimpleClasses k C) :=
-    ofTensorClosed k (fun j => T.mem (e.symm j)) (by rw [← unit, e.symm_apply_apply]; exact T.unit)
-      (by
-        intro i j l hi hj nz
-        apply T.mul _ _ _ hi hj
-        rwa [← mul, e.apply_symm_apply, e.apply_symm_apply, e.apply_symm_apply])
-  refine ⟨⟨pull, push, ?_, ?_⟩, ?_⟩
-  · intro S
-    apply SetLike.ext
-    intro i
-    change S.mem (e (e.symm i)) ↔ S.mem i
-    rw [e.apply_symm_apply]
-  · intro T
-    apply SetLike.ext
-    intro i
-    change T.mem (e.symm (e i)) ↔ T.mem i
-    rw [e.symm_apply_apply]
-  · intro S T
-    constructor
-    · intro le j hj
-      obtain ⟨i,rfl⟩ := e.surjective j
-      exact @le i hj
-    · exact fun le i hi => @le (e i) hi
+def comapEquivalence : ClosedSimpleClasses k D ≃o ClosedSimpleClasses k C :=
+  (FusionRulesEquiv.ofEquivalence k E).subcategories
 
 /-- A possibly reducible X lies in E⁻¹(S) iff E(X) lies in S. -/
 theorem comapEquivalence_property (S : ClosedSimpleClasses k D) (X : C) :

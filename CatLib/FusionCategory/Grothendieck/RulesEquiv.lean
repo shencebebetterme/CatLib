@@ -48,6 +48,28 @@ def pull (S : ClosedSimpleClasses k D) : ClosedSimpleClasses k C :=
   .ofTensorClosed k (fun i => S.mem (r.labels i)) (by rw [r.unit]; exact S.unit)
     (fun i j t hi hj nz => S.mul _ _ _ hi hj (by rwa [← r.multiplicity]))
 
+/-- The lattice of fusion subcategories depends only on the fusion rules.
+The order isomorphism sends a closed set to its inverse image on labels. -/
+def subcategories : ClosedSimpleClasses k D ≃o ClosedSimpleClasses k C := by
+  let e := r.labels
+  refine ⟨⟨r.pull, r.symm.pull, ?_, ?_⟩, ?_⟩
+  · intro S
+    apply SetLike.ext
+    intro i
+    change S.mem (e (e.symm i)) ↔ S.mem i
+    rw [e.apply_symm_apply]
+  · intro T
+    apply SetLike.ext
+    intro i
+    change T.mem (e.symm (e i)) ↔ T.mem i
+    rw [e.symm_apply_apply]
+  · intro S T
+    constructor
+    · intro le j hj
+      obtain ⟨i,rfl⟩ := e.surjective j
+      exact @le i hj
+    · exact fun le i hi => @le (e i) hi
+
 include r in
 theorem globalFPDim : fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) k := by
   let := SimpleClass.fintype k C

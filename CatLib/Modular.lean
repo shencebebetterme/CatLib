@@ -24,6 +24,7 @@ public import CatLib.Modular.SelfCrossing
 -- Modular data and choices of normalization
 public import CatLib.Modular.DatumArithmetic
 public import CatLib.Modular.DatumOfRibbon
+public import CatLib.Modular.DataEquiv
 public import CatLib.Modular.GaussSumTorsion
 public import CatLib.Modular.OrientedHopfLink
 public import CatLib.Modular.ComplexHopfLink
