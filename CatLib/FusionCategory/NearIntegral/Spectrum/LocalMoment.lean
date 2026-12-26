@@ -65,13 +65,10 @@ private theorem local_aux {T : Type*} [Category* T] [BraidedFusionCategory ℂ T
       (if l = fusionUnitClass ℂ then 1 else 0) + if l = j then f else 0) :
     ∑ i, (R.sMatrix ℂ j i ^ 2 / ribbonSimpleDimension R i -
       ribbonSimpleDimension R i - f * R.sMatrix ℂ j i) * R.sMatrix ℂ i l = 0 := by
-  have unit : fusionDualClass ℂ (fusionUnitClass (C:=T) ℂ) = fusionUnitClass ℂ := by
-    apply (simpleFusionMatrix_linearIndependent ℂ).injective
-    rw [simpleFusionMatrix_dual,simpleFusionMatrix_unit,Matrix.transpose_one]
   have o := sMatrix_orthogonality R hm l (fusionUnitClass ℂ)
   have q := sMatrix_orthogonality R hm l j
   have v := categorical_verlinde R hm j l j
-  simp only [unit,sMatrix_vacuum,ribbonTrace_id_eq_ribbonSimpleDimension] at o
+  simp only [fusionDualClass_unit,sMatrix_vacuum,ribbonTrace_id_eq_ribbonSimpleDimension] at o
   rw [sd] at q v
   rw [a] at v
   calc

@@ -132,6 +132,14 @@ end Multifusion
 
 variable [IsAlgClosed k] [IsFusionCategory k C] [Fintype (SimpleClass C)]
 
+omit [Fintype (SimpleClass C)] in
+/-- The tensor unit is fixed by duality on the simple labels. -/
+theorem fusionDualClass_unit : fusionDualClass k (fusionUnitClass (C := C) k) = fusionUnitClass k := by
+  let : Finite (SimpleClass C) := FiniteAbelianCategory.finite_simples (k := k)
+  let := Fintype.ofFinite (SimpleClass C)
+  apply (simpleFusionMatrix_linearIndependent k).injective
+  rw [simpleFusionMatrix_dual, simpleFusionMatrix_unit, Matrix.transpose_one]
+
 /-- The coefficient of the tensor unit in `i ⊗ j` detects the duality pairing. -/
 theorem fusionMultiplicity_unit (i j : SimpleClass C) :
     (fusionMultiplicity k i.rep j.rep (fusionUnitClass (C := C) k).rep : ℤ) =

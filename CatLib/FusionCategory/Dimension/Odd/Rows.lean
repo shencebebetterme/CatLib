@@ -93,7 +93,11 @@ theorem row_restrict (b c : L) :
       intro l _
       rw [sum_mul]
       exact sum_congr rfl fun j _ => by ring
-    _ = _ := by simp [orth,ite_mul]
+    _ = _ := by
+      rw [sum_eq_single_of_mem b (mem_univ b)]
+      · rw [orth, ite_eq_left rfl, one_mul]
+      · intro l _ hl
+        rw [orth, ite_eq_right hl, zero_mul]
 
 theorem row_product (b c : L) :
     ∑ i : I, D.row b i * D.row c i =

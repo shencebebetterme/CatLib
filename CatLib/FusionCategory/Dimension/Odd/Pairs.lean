@@ -25,9 +25,9 @@ local notation "L" => SimpleClass (Center C)
 local notation "u" => fusionUnitClass (C:=C) ℂ
 local notation "v" => fusionUnitClass (C:=Center C) ℂ
 
-theorem dual_unit : fusionDualClass ℂ (u) = u := by
-  apply (simpleFusionMatrix_linearIndependent ℂ).injective
-  rw [simpleFusionMatrix_dual,simpleFusionMatrix_unit,Matrix.transpose_one]
+omit [Fintype (SimpleClass C)] in
+theorem dual_unit : fusionDualClass ℂ (u) = u :=
+  fusionDualClass_unit ℂ
 
 /-- Pick one representative of each nontrivial dual pair. -/
 def pairs (C : Type*) [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)] :=

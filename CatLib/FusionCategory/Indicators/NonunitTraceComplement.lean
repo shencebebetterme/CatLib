@@ -34,10 +34,7 @@ theorem induction_inverseTrace_complement [RigidCategory (Center D)]
   have : Simple (x.repᘁ : D) := simple_rightDual k _
   have hx' : SimpleClass.of (x.repᘁ : D) ≠ fusionUnitClass k := by
     change fusionDualClass k x ≠ fusionUnitClass k
-    have unit : fusionDualClass k (fusionUnitClass (C:=D) k) = fusionUnitClass k := by
-      apply (simpleFusionMatrix_linearIndependent k).injective
-      rw [simpleFusionMatrix_dual,simpleFusionMatrix_unit,Matrix.transpose_one]
-    rw [←unit]
+    rw [← fusionDualClass_unit k]
     exact (fusionDualClass_involutive k).injective.ne hx
   have zero : leftQuantumTrace (π ≫ q) = 0 := by
     change leftQuantumTrace ((endCounit k _ ≫ endCounitSection k _) ≫ q) = 0
