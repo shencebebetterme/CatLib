@@ -20,82 +20,55 @@ See EGNO, *Tensor Categories*, Propositions 3.3.6 and 4.5.7.
 noncomputable section
 namespace CatLib
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open TensorCategory.FrobeniusPerron
 open scoped Classical
 
-variable (k : Type*) [Field k] [IsAlgClosed k] {C D : Type*}
+variable (k : Type*) [Field k] {C D : Type*}
   [Category* C] [FusionCategory k C]
 
 /-- The real Frobenius–Perron character on the ring of classes of actual objects. -/
 def fusionFPCharacter : GrothendieckRing C →+* ℝ := by
-  let := FiniteAbelianCategory.finite_simples (C := C) (k := k)
-  let := Fintype.ofFinite (SimpleClass C)
-  let B := fusionBasedRingData (C := C) k
-  have u := (fusionBasedRingData_isFusion (C := C) k).2
-  exact (B.fpDimRingHom u (B.isTransitive_of_unital u)).comp (grothendieckFusionEquiv k).toRingHom
+  let := AdmitsFusion.ofExisting k C
+  exact GrothendieckRing.lift TensorCategory.FPdim FPdim_eq_of_iso
+    (fun _ h => FPdim_shortExact k h) (FPdim_tensor k) (FPdim_unit k)
 
 @[simp] theorem fusionFPCharacter_of (X : C) :
-    fusionFPCharacter k (GrothendieckRing.of X) = fusionFPDim k X := by
-  let := FiniteAbelianCategory.finite_simples (C := C) (k := k)
-  let := Fintype.ofFinite (SimpleClass C)
-  change (fusionBasedRingData k).fpDim (grothendieckFusionEquiv k (GrothendieckRing.of X)) = _
-  rw [grothendieckFusionEquiv_of, fusionFPDim_eq_basedRing]
+    fusionFPCharacter k (GrothendieckRing.of X) = fusionFPDim k X :=
+  by simp only [fusionFPCharacter, GrothendieckRing.lift_of, fusionFPDim]
 
 /-- Nonnegativity on simple representatives characterizes the dimension on every object. -/
 theorem fusionFPDim_unique (χ : GrothendieckRing C →+* ℝ)
     (hn : ∀ i : SimpleClass C, 0 ≤ χ (GrothendieckRing.of i.rep)) (X : C) :
     χ (GrothendieckRing.of X) = fusionFPDim k X := by
-  let := FiniteAbelianCategory.finite_simples (C := C) (k := k)
-  let := Fintype.ofFinite (SimpleClass C)
-  let B := fusionBasedRingData (C := C) k
-  let E := grothendieckFusionEquiv (C := C) k
-  let ψ := Complex.ofRealHom.comp (χ.comp E.symm.toRingHom)
-  have u := (fusionBasedRingData_isFusion (C := C) k).2
-  have pos (i : SimpleClass C) : ∃ t : ℝ, 0 ≤ t ∧ ψ (B.basis i) = (t : ℂ) := by
-    refine ⟨_, hn i, ?_⟩
-    change (χ (E.symm (fusionClassBasis k i)) : ℂ) = _
-    rw [← fusionObjectClass_rep, ← grothendieckFusionEquiv_of]
-    exact congrArg (fun z => (χ z : ℂ)) (E.symm_apply_apply _)
-  have h := B.eq_fpDim_of_nonnegative u (B.isTransitive_of_unital u) ψ pos (E (GrothendieckRing.of X))
-  rw [fusionFPDim_eq_basedRing]
-  apply Complex.ofReal_injective
-  change (χ (E.symm (E (GrothendieckRing.of X))) : ℂ) = (B.fpDim (E (GrothendieckRing.of X)) : ℂ) at h
-  rw [E.symm_apply_apply] at h
-  simpa only [E, grothendieckFusionEquiv_of] using h
+  let := AdmitsFusion.ofExisting k C
+  apply (FPdim_eq_of_ringHom_nonneg k χ _ X).symm
+  intro Y hY
+  rw [← GrothendieckRing.of_iso (SimpleClass.repOfIso Y)]
+  exact hn _
 
-theorem fusionFPDim_iso {X Y : C} (e : X ≅ Y) : fusionFPDim k X = fusionFPDim k Y := by
-  rw [← fusionFPCharacter_of, ← fusionFPCharacter_of, GrothendieckRing.of_iso e]
+theorem fusionFPDim_iso {X Y : C} (e : X ≅ Y) : fusionFPDim k X = fusionFPDim k Y :=
+  FPdim_eq_of_iso e
 
 theorem fusionFPDim_tensor (X Y : C) :
     fusionFPDim k (X ⊗ Y) = fusionFPDim k X * fusionFPDim k Y := by
-  simpa only [GrothendieckRing.of_tensor, map_mul, fusionFPCharacter_of] using
-    (fusionFPCharacter_of k (X ⊗ Y)).symm
+  let := AdmitsFusion.ofExisting k C
+  exact FPdim_tensor k X Y
 
 /-- Sum the squared dimensions using any finite numbering of the simple classes. -/
 theorem fusionGlobalFPDim_numbering {I : Type*} [Fintype I] (e : I ≃ SimpleClass C) :
     fusionGlobalFPDim (C := C) k = ∑ i, fusionFPDim k (e i).rep ^ 2 := by
-  let := FiniteAbelianCategory.finite_simples (C := C) (k := k)
-  let := Fintype.ofFinite (SimpleClass C)
-  exact (e.sum_comp (fun i => fusionFPDim k i.rep ^ 2)).symm
+  rw [fusionGlobalFPDim, ← finsum_comp_equiv e, finsum_eq_sum_of_fintype]
 
 /-- Every simple representative has strictly positive Frobenius–Perron dimension. -/
 theorem fusionFPDim_rep_pos (i : SimpleClass C) : 0 < fusionFPDim k i.rep := by
-  let := FiniteAbelianCategory.finite_simples (C := C) (k := k)
-  let := Fintype.ofFinite (SimpleClass C)
-  rw [fusionFPDim_eq_basedRing, fusionObjectClass_rep]
-  let B := fusionBasedRingData (C := C) k
-  have u := (fusionBasedRingData_isFusion (C := C) k).2
-  exact B.fpDim_basis_pos u (B.isTransitive_of_unital u) i
+  let := AdmitsFusion.ofExisting k C
+  exact zero_lt_one.trans_le (one_le_FPdim k i.rep (Simple.not_isZero _))
 
 /-- A simple object and its right dual have the same Frobenius–Perron dimension. -/
 theorem fusionFPDim_dual_rep (i : SimpleClass C) :
     fusionFPDim k (i.repᘁ : C) = fusionFPDim k i.rep := by
-  let := FiniteAbelianCategory.finite_simples (C := C) (k := k)
-  let := Fintype.ofFinite (SimpleClass C)
-  let := simple_rightDual k i.rep
-  rw [← fusionFPDim_iso k (SimpleClass.repOfIso (i.repᘁ : C))]
-  change fusionFPDim k (fusionDualClass k i).rep = _
-  rw [fusionFPDim_eq_basedRing, fusionFPDim_eq_basedRing, fusionObjectClass_rep, fusionObjectClass_rep]
-  exact (fusionBasedRingData (C := C) k).fpDim_dual i
+  let := AdmitsFusion.ofExisting k C
+  exact GrothendieckRing.perronEigenvalue_mk_eq_of_exactPairing_of_isFusion k i.rep (i.repᘁ)
 
 variable [Category* D] [FusionCategory k D]
 
@@ -115,6 +88,6 @@ theorem fusionFPDim_map (F : C ⥤ D) [F.Additive]
   have eval (Y : C) : ρ (GrothendieckRing.of Y) = fusionFPDim k (F.obj Y) := by
     simp [ρ, χ]
   rw [← eval]
-  exact fusionFPDim_unique k ρ (fun i => by rw [eval]; exact ENNReal.toReal_nonneg) X
+  exact fusionFPDim_unique k ρ (fun i => by rw [eval]; exact FPdim_nonneg _) X
 
 end CatLib

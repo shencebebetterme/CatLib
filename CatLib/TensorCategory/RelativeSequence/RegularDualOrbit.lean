@@ -39,7 +39,7 @@ variable {D E Q U : Type*}
     [Category.{v} D] [Category.{v} E] [Category.{v} Q] [Category.{v} U]
     [FiniteTensorCategory k D] [FiniteTensorCategory k E] [FiniteTensorCategory k Q]
     [Abelian U] [Linear k U] [FiniteAbelianCategory k U]
-    [MonoidalLeftAction D C] [LinearModuleCategory D C k]
+    [MonoidalLeftAction D C]
     (S : DeligneTensorProduct.{v,max (v+1) l} k Q C U)
 
 /-- Right translations of the original sequence, compatible with
@@ -53,7 +53,7 @@ def ExteriorTranslations (i : A ⥤ B) [i.Monoidal]
     ∀ x Y : C, Nonempty ((h.inclusion.obj x).obj.comp (RestrictAction.restrict i (P.obj Y)) ≅
       (h.inclusion.obj (x ⊗ Y)).obj)
 
-theorem DualModel.regular_equivalence (c : DualModel k C C D)
+theorem DualModel.regular_equivalence [LinearModuleCategory D C k] (c : DualModel k C C D)
     (ev : ∀ X x, Nonempty (X ⊙ₗ x ≅ (c.equiv.functor.obj X).unmop.obj.toFunctor.obj x)) :
     (actionRight D (𝟙_ C)).IsEquivalence := by
   obtain ⟨_,_⟩ := c.regular ev
@@ -70,7 +70,6 @@ theorem ExteriorTranslations.extends_action (tr : ExteriorTranslations i T) : Ex
   exact ⟨fun X m => ⟨Functor.LeftLinear.μₗIso (act.inclusion.obj (𝟙_ C)).obj.toFunctor X m⟩,
     t.translate T⟩
 
-omit [LinearModuleCategory D C k] in
 /-- Right translations on the original extension give the dual embedding
 and restriction action already under transitivity. -/
 theorem regular_dual_extension (tb : TransitiveAction B N)
@@ -97,6 +96,8 @@ theorem regular_dual_extension (tb : TransitiveAction B N)
     exact ⟨(ModuleFunctor.precompose (act.inclusion.obj x).obj N).mapIso η ≪≫
       (w x _).some ≪≫ (rightExactModuleFunctor A M N k).ι.mapIso (act.inclusion.mapIso δ)⟩
   exact ⟨eu,lu,j,jm,ja,jt,jf,ext,t,res⟩
+
+variable [LinearModuleCategory D C k]
 
 /-- At the regular module the orbit for the constructed dual action
 is an equivalence. No dual arrow, slice lineator or dual translations

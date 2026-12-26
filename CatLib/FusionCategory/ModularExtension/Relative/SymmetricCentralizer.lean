@@ -42,7 +42,7 @@ theorem FPdimCat_eq_mul_FPdim_of_retract (k : Type w) [Field k] [IsAlgClosed k] 
     (hA : ∀ X, Module.finrank k (X ⟶ A) = Module.finrank k (F.obj X ⟶ 𝟙_ Q)) (K : ObjectProperty Q)
     [IsThickMonoidal K] [AdmitsFusion k K.FullSubcategory] (hK : ∀ X, K (F.obj X))
     (hF : ∀ Y, K Y → ∃ X, Nonempty (Retract Y (F.obj X))) :
-    FPdimCat k B = FPdimCat k K.FullSubcategory * FPdim A := by
+    fusionGlobalFPDim (C := B) k = fusionGlobalFPDim (C := K.FullSubcategory) k * FPdim A := by
   let _ : (K.lift F hK).Monoidal := SubcategoryLift.monoidal K F hK
   have : (K.lift F hK).Additive := SubcategoryLift.additive K F hK
   have : (K.lift F hK).Linear k := SubcategoryLift.linear K F hK
@@ -124,7 +124,7 @@ theorem nonempty_iso_unit_of_transparent {E : Type u₁} [Category.{v₁} E] [Pr
     [Category.{v} S] [Preadditive S] [Linear k S] [MonoidalCategory S] [BraidedCategory S]
     [AdmitsFusion k S] (F : E ⥤ S) [F.Braided] [F.Additive] [F.Linear k] {A : E}
     (hA : ∀ (A' : E) [MonObj A'], IsCondensable k A' → (∀ Y, Centralizes A' Y) → FPdim A' ≤ FPdim A)
-    (hd : FPdimCat k E = FPdimCat k S * FPdim A) (B : S) [MonObj B] (hB : IsCondensable k B)
+    (hd : fusionGlobalFPDim (C := E) k = fusionGlobalFPDim (C := S) k * FPdim A) (B : S) [MonObj B] (hB : IsCondensable k B)
     (h : ∀ Y, Centralizes Y B) : Nonempty (B ≅ 𝟙_ S) := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := S)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := S)
@@ -152,17 +152,17 @@ theorem FPdimCat_mul_FPdimCat_centralizer_of_anisotropic {N : Type u} [Category.
     [AdmitsFusion k K.FullSubcategory] [AdmitsFusion k (braidedCentralizer K).FullSubcategory]
     (hK : K ≤ braidedCentralizer K)
     (hA : ∀ (B : K.FullSubcategory) [MonObj B], IsCondensable k B → Nonempty (B ≅ 𝟙_ _)) :
-    FPdimCat k K.FullSubcategory * FPdimCat k (braidedCentralizer K).FullSubcategory = FPdimCat k N := by
+    fusionGlobalFPDim (C := K.FullSubcategory) k * fusionGlobalFPDim (C := (braidedCentralizer K).FullSubcategory) k = fusionGlobalFPDim (C := N) k := by
   classical
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := N)
   have hsym : ∀ X Y : K.FullSubcategory, Centralizes X Y := fun X Y =>
     Centralizes.of_map K.ι (hK X.obj X.property Y.obj Y.property)
   have hfin : Finite (SimpleClass K.FullSubcategory) := SimpleClass.finite_of_admits k _
   let _ : Fintype (SimpleClass K.FullSubcategory) := Fintype.ofFinite _
-  have h1 : FPdimCat k K.FullSubcategory = Fintype.card (SimpleClass K.FullSubcategory) := by
-    rw [FPdimCat, finsum_eq_sum_of_fintype, Fintype.card_eq_sum_ones, Nat.cast_sum]
+  have h1 : fusionGlobalFPDim (C := K.FullSubcategory) k = Fintype.card (SimpleClass K.FullSubcategory) := by
+    rw [fusionGlobalFPDim_eq_sum, Fintype.card_eq_sum_ones, Nat.cast_sum]
     refine Finset.sum_congr rfl fun a _ => ?_
-    rw [(FrobeniusPerron.isInvertible_iff_FPdim_eq_one k a.rep).1
+    rw [fusionFPDim, (FrobeniusPerron.isInvertible_iff_FPdim_eq_one k a.rep).1
       (isInvertible_of_symmetric_of_anisotropic k hsym hA a.rep), one_pow, Nat.cast_one]
   have : Simple (𝟙_ K.FullSubcategory) := AdmitsTensor.simple_unit k _
   by_cases h : ∀ X : K.FullSubcategory, Simple X → Nonempty (X ≅ 𝟙_ _)
@@ -172,7 +172,7 @@ theorem FPdimCat_mul_FPdimCat_centralizer_of_anisotropic {N : Type u} [Category.
         exact h a.rep inferInstance⟩
     have hfin : Finite (SimpleClass N) := SimpleClass.finite_of_admits k _
     let _ : Fintype (SimpleClass N) := Fintype.ofFinite _
-    rw [h1, h2, Nat.cast_one, one_mul, FPdimCat_fullSubcategory, FPdimCat, finsum_eq_sum_of_fintype]
+    rw [h1, h2, Nat.cast_one, one_mul, FPdimCat_fullSubcategory, fusionGlobalFPDim_eq_sum]
     refine Finset.sum_congr rfl fun a _ => ite_eq_left (centralizer_of_forall_simple k K fun Y hY => ?_)
     exact (Centralizes.unit_right a.rep).of_iso_right (K.ι.mapIso (h Y hY).some).symm
   · push Not at h
@@ -209,7 +209,7 @@ theorem FPdimCat_mul_FPdimCat_centralizer {M : Type u} [Category.{v} M] [Preaddi
     (hM : HasTrivialMugerCenter M) (P : ObjectProperty M) [IsThickMonoidal P]
     [AdmitsFusion k P.FullSubcategory] [AdmitsFusion k (braidedCentralizer P).FullSubcategory]
     (hP : P ≤ braidedCentralizer P) :
-    FPdimCat k P.FullSubcategory * FPdimCat k (braidedCentralizer P).FullSubcategory = FPdimCat k M := by
+    fusionGlobalFPDim (C := P.FullSubcategory) k * fusionGlobalFPDim (C := (braidedCentralizer P).FullSubcategory) k = fusionGlobalFPDim (C := M) k := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := M)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := M)
   have := AdmitsMultitensor.hasCoequalizers k M
@@ -245,12 +245,12 @@ theorem FPdimCat_mul_FPdimCat_centralizer {M : Type u} [Category.{v} M] [Preaddi
   have hKK : K ≤ braidedCentralizer K := fun Y ⟨X, ⟨r⟩⟩ Y' ⟨X', ⟨r'⟩⟩ =>
     .of_retract r (Centralizes.of_retract r' (Centralizes.map F
       (Centralizes.of_map P.ι (hP _ X'.property _ X.property)))).symm
-  have h1 : FPdimCat k P.FullSubcategory = FPdimCat k K.FullSubcategory * FPdim T :=
+  have h1 : fusionGlobalFPDim (C := P.FullSubcategory) k = fusionGlobalFPDim (C := K.FullSubcategory) k * FPdim T :=
     FPdimCat_eq_mul_FPdim_of_retract k F T (LocalMod.finrank_hom_freeFunctor k P.ι h (Iso.refl A)) K
       (fun X => ⟨X, ⟨.refl _⟩⟩) fun _ hY => hY
   let T' : (braidedCentralizer P).FullSubcategory := ⟨A, hP A T.property⟩
-  have h2 : FPdimCat k (braidedCentralizer P).FullSubcategory =
-      FPdimCat k (braidedCentralizer K).FullSubcategory * FPdim T' := by
+  have h2 : fusionGlobalFPDim (C := (braidedCentralizer P).FullSubcategory) k =
+      fusionGlobalFPDim (C := (braidedCentralizer K).FullSubcategory) k * FPdim T' := by
     refine FPdimCat_eq_mul_FPdim_of_retract k F' T'
       (LocalMod.finrank_hom_freeFunctor k (braidedCentralizer P).ι h' (Iso.refl A)) (braidedCentralizer K)
       (fun Y Z ⟨X, ⟨r⟩⟩ => (Centralizes.of_retract r (hFF' X Y).symm).symm) fun N hN => ?_

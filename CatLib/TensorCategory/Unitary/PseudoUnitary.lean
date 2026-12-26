@@ -61,7 +61,8 @@ theorem PivotalStructure.isPseudoUnitary_of_positive (hs : p.IsSpherical)
   let : Finite (SimpleClass C) := FiniteAbelianCategory.finite_simples (k := ℂ)
   let := Fintype.ofFinite (SimpleClass C)
   refine ⟨fun i => p.iso.app i.rep, ?_⟩
-  unfold categoricalDimOfIso fusionGlobalFPDim
+  unfold categoricalDimOfIso
+  rw [fusionGlobalFPDim_eq_sum]
   rw [Complex.ofReal_sum]
   apply Finset.sum_congr rfl
   intro i _

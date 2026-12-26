@@ -148,7 +148,7 @@ theorem exists_map_comp_eq (G : P ⥤ F) [G.Additive] (e : G.obj (canonicalAlgeb
 omit [MonoidalPreadditive B] [MonoidalLinear ℂ B] [BraidedCategory P] [MonoidalPreadditive P]
   [Functor.Linear ℂ ι₁] [Functor.Linear ℂ ι₂] hb in
 /-- The canonical algebra has the dimension of the category. -/
-theorem FPdim_eq [AdmitsFusion ℂ P] : FPdim (canonicalAlgebra ι₁ ι₂ T) = FPdimCat ℂ B := by
+theorem FPdim_eq [AdmitsFusion ℂ P] : FPdim (canonicalAlgebra ι₁ ι₂ T) = fusionGlobalFPDim (C := B) ℂ := by
   classical
   let e := Fintype.equivFin (SimpleClass B)
   let S : Fin (Fintype.card (SimpleClass B)) → P := fun i =>
@@ -158,7 +158,7 @@ theorem FPdim_eq [AdmitsFusion ℂ P] : FPdim (canonicalAlgebra ι₁ ι₂ T) =
     biproduct.whiskerEquiv e.symm fun i => Iso.refl (S i)
   rw [← FrobeniusPerron.FPdim_eq_of_iso φ]
   refine (FPdim_bicone ℂ (biproduct.bicone S) (biproduct.isBilimit S)).trans ?_
-  rw [FPdimCat, finsum_eq_sum_of_fintype, ← e.symm.sum_comp]
+  rw [fusionGlobalFPDim_eq_sum, ← e.symm.sum_comp]
   refine Finset.sum_congr rfl fun i _ => ?_
   let _ := AdmitsLocallyFinite.toAbelian ℂ B
   let _ := AdmitsLocallyFinite.toAbelian ℂ (RevBraided M₁)
@@ -190,7 +190,7 @@ theorem exists_equivalence [ι₂.Full] (hA : IsCondensable ℂ A) (i : canonica
       (ι₂ ⋙ x₂ ⋙ Center.forget F))
     (hJ : ∀ X Y, Nonempty ((x₁ ⋙ Center.forget F).obj X ≅
       (x₂ ⋙ Center.forget F).obj Y) → ∃ b : B, Nonempty (Y ≅ ι₂.obj b))
-    (hF : FPdimCat ℂ F * FPdimCat ℂ B ≤ FPdimCat ℂ M₁ * FPdimCat ℂ M₂) :
+    (hF : fusionGlobalFPDim (C := F) ℂ * fusionGlobalFPDim (C := B) ℂ ≤ fusionGlobalFPDim (C := M₁) ℂ * fusionGlobalFPDim (C := M₂) ℂ) :
     ∃ (Φ : P ⥤ Center F) (_ : Φ.Braided) (K : ProjMod A ⥤ F) (_ : K.Monoidal),
       Φ.Additive ∧ Φ.Linear ℂ ∧ MonoidallyIso (T ⋙ Φ) (x₁.prod x₂ ⋙ tensor (Center F)) ∧
         K.IsEquivalence ∧ K.Additive ∧ K.Linear ℂ ∧
@@ -248,7 +248,7 @@ theorem exists_equivalence [ι₂.Full] (hA : IsCondensable ℂ A) (i : canonica
     obtain ⟨t, ht⟩ := he₄ X g
     exact ⟨t ≫ i.hom, by rw [← ht, ← Functor.map_comp_assoc, Category.assoc, Iso.hom_inv_id,
       Category.comp_id]⟩
-  have hFP : FPdimCat ℂ F * FPdim A ≤ FPdimCat ℂ P := by
+  have hFP : fusionGlobalFPDim (C := F) ℂ * FPdim A ≤ fusionGlobalFPDim (C := P) ℂ := by
     rw [← FrobeniusPerron.FPdim_eq_of_iso i, FPdim_eq, hT.out.FPdimCat_eq_mul]
     exact hF
   obtain ⟨K, hK, h⟩ := ProjMod.exists_equivalence_of_central ℂ hA Φ e' he₁' he₂' he₄' hFP

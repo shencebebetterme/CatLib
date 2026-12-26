@@ -36,13 +36,7 @@ theorem conjugate_hom (V W : X.C) :
 
 /-- Frobenius–Perron dimension is unchanged on every object. -/
 theorem conjugate_fpDim (V : X.C) :
-    fusionFPDim ℂ (show (X.conjugate σ).C from V) = fusionFPDim ℂ V := by
-  let M := fusionMatrix (C := X.C) ℂ
-  have eq : fusionMatrix ℂ (show (X.conjugate σ).C from V) = M V := by
-    ext i j
-    exact conjugate_fusionMultiplicity σ V j.rep i.rep
-  unfold fusionFPDim
-  rw [eq]
+    fusionFPDim ℂ (show (X.conjugate σ).C from V) = fusionFPDim ℂ V := rfl
 
 theorem conjugate_twist (V : X.C) (r : RibbonStructure X.C) {z : ℂ}
     (h : r.θ.hom.app V = z • 𝟙 V) :

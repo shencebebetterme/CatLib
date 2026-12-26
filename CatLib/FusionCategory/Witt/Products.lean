@@ -33,11 +33,11 @@ include k in
 /-- A fully faithful linear monoidal functor goes to a category of at least the same
 Frobenius–Perron dimension. -/
 theorem FPdimCat_le_of_fullyFaithful (F : C ⥤ P) [F.Monoidal] [F.Additive] [F.Linear k] [F.Full]
-    [F.Faithful] : FPdimCat k C ≤ FPdimCat k P := by
+    [F.Faithful] : fusionGlobalFPDim (C := C) k ≤ fusionGlobalFPDim (C := P) k := by
   classical
   have hfin : Finite (SimpleClass P) := SimpleClass.finite_of_admits k P
   let _ : Fintype (SimpleClass P) := Fintype.ofFinite _
-  rw [FPdimCat_eq_sum_essImage k F, FPdimCat, finsum_eq_sum_of_fintype]
+  rw [FPdimCat_eq_sum_essImage k F, fusionGlobalFPDim_eq_sum]
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
     fun a _ _ => sq_nonneg _
 
@@ -54,7 +54,7 @@ Frobenius–Perron dimension of `P` is the product of those of `C` and `D`, then
 theorem isDeligneProduct_of_FPdimCat_eq_mul_of_fullyFaithful (i : C ⥤ P) (j : D ⥤ P) [i.Braided]
     [i.Additive] [i.Linear k] [j.Braided] [j.Additive] [j.Linear k] [j.Full] [j.Faithful]
     (hC : HasTrivialMugerCenter C) (h : ∀ X Y, Centralizes (i.obj X) (j.obj Y))
-    (hd : FPdimCat k P = FPdimCat k C * FPdimCat k D) :
+    (hd : fusionGlobalFPDim (C := P) k = fusionGlobalFPDim (C := C) k * fusionGlobalFPDim (C := D) k) :
     IsDeligneProduct k (i.prod j ⋙ tensor P) ∧ IsProdBraided (i.prod j ⋙ tensor P) ∧
       (HasTrivialMugerCenter D → HasTrivialMugerCenter P) := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := P)
@@ -87,8 +87,8 @@ theorem isDeligneProduct_of_FPdimCat_eq_mul_of_fullyFaithful (i : C ⥤ P) (j : 
     ⟨fun W => ⟨W.property.witness, ⟨i.essImage.isoMk W.property.getIso⟩⟩⟩
   have hJa : J₀.Additive := SubcategoryLift.additive _ j _
   have hJl : J₀.Linear k := SubcategoryLift.linear _ j _
-  have hdims : FPdimCat k P =
-      FPdimCat k C * FPdimCat k (braidedCentralizer i.essImage).FullSubcategory := by
+  have hdims : fusionGlobalFPDim (C := P) k =
+      fusionGlobalFPDim (C := C) k * fusionGlobalFPDim (C := (braidedCentralizer i.essImage).FullSubcategory) k := by
     rw [FPdimCat_eq_of_isTensorEquivalent k hCK.isTensorEquivalent]
     exact hT.FPdimCat_eq_mul
   have hJe : J₀.EssSurj := essSurj_of_FPdimCat_le k J₀
@@ -111,7 +111,7 @@ dimensions multiply. -/
 theorem isDeligneProduct_of_FPdimCat_eq_mul (i : C ⥤ P) (j : D ⥤ P) [i.Braided] [i.Additive]
     [i.Linear k] [j.Braided] [j.Additive] [j.Linear k] (hC : HasTrivialMugerCenter C)
     (hD : HasTrivialMugerCenter D) (h : ∀ X Y, Centralizes (i.obj X) (j.obj Y))
-    (hd : FPdimCat k P = FPdimCat k C * FPdimCat k D) :
+    (hd : fusionGlobalFPDim (C := P) k = fusionGlobalFPDim (C := C) k * fusionGlobalFPDim (C := D) k) :
     IsDeligneProduct k (i.prod j ⋙ tensor P) ∧ IsProdBraided (i.prod j ⋙ tensor P) ∧
       HasTrivialMugerCenter P := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := P)

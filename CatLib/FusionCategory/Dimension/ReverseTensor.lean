@@ -43,7 +43,7 @@ theorem fusionFPDim_reverse (X : Cᴹᵒᵖ) :
     (by change χ (GrothendieckRing.of (𝟙_ C)) = _; rw [GrothendieckRing.of_unit, map_one])
   have val (Y : Cᴹᵒᵖ) : ρ (GrothendieckRing.of Y) = fusionFPDim k Y.unmop :=
     (GrothendieckRing.lift_of ..).trans (fusionFPCharacter_of k _)
-  exact (fusionFPDim_unique k ρ (fun i => (val i.rep) ▸ ENNReal.toReal_nonneg) X).symm.trans (val X)
+  exact (fusionFPDim_unique k ρ (fun i => (val i.rep) ▸ (TensorCategory.FrobeniusPerron.FPdim_nonneg _)) X).symm.trans (val X)
 
 /-- The same simple representatives give `FPdim(C^rev) = FPdim(C)`. -/
 theorem fusionGlobalFPDim_reverse :

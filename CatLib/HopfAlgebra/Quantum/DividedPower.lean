@@ -101,6 +101,10 @@ def specialize : integral D →+* Specialized D :=
   letI := (eval D.q).toAlgebra
   (Algebra.TensorProduct.includeRight : integral D →ₐ[Coeff] k ⊗[Coeff] (integral D)).toRingHom
 
+theorem specialize_neg_one : specialize D (-1) = -1 :=
+  (RingHom.map_neg (α := ↥(integral D)) (β := Specialized D) (specialize D) 1).trans
+    (congrArg Neg.neg (specialize D).map_one)
+
 theorem specialize_smul (c : Coeff) (x : integral D) :
     specialize D (c • x) = eval D.q c • specialize D x := by
   let := (eval D.q).toAlgebra

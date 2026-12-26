@@ -181,11 +181,7 @@ theorem fpDim_mem_perronField_of_strict (sd : SelfDualSimples C) (hr : Fintype.c
     rw [fusionFPDim_eq_basedRing,fusionObjectClass_rep]
     exact mem_algebraicClosure_iff'.mpr ((e.map (IsScalarTower.toAlgHom ℤ ℝ ℂ)).tower_top (A := ℚ))
   have hD : (fusionGlobalFPDim (C := C) ℂ:ℂ) ∈ A := by
-    have h : fusionGlobalFPDim (C := C) ℂ=∑ j : SimpleClass C,fusionFPDim ℂ j.rep^2 := by
-      unfold fusionGlobalFPDim
-      congr
-      exact Subsingleton.elim _ _
-    rw [h,Complex.ofReal_sum]
+    rw [fusionGlobalFPDim_eq_sum, Complex.ofReal_sum]
     exact A.sum_mem (fun j _ => by rw [Complex.ofReal_pow];exact A.pow_mem (hi j) 2)
   by_contra h
   obtain ⟨σ,fixK,moves⟩ := exists_aut_fixing_field_moving (K := K) (adjoin_simple_le_iff.mpr hD) (hi i) h

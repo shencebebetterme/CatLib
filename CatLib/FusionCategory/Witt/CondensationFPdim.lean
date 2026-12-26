@@ -57,7 +57,7 @@ variable [IsAlgClosed k] [AdmitsFusion k C]
 fusion category `C` the Frobenius–Perron dimension of `C` is that of the category of modules
 times that of `A`. -/
 theorem FPdimCat_mul_FPdim {A : C} [MonObj A] [IsCommMonObj A] [AdmitsFusion k (ProjMod A)] :
-    FPdimCat k (ProjMod A) * FPdim A = FPdimCat k C := by
+    fusionGlobalFPDim (C := ProjMod A) k * FPdim A = fusionGlobalFPDim (C := C) k := by
   have hC := SimpleClass.finite_of_admits k C
   let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
   have hsurj : ∀ Y : ProjMod A, Simple Y →

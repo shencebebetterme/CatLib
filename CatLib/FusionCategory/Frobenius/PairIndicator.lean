@@ -57,8 +57,7 @@ theorem indicator_residue {x y : I} (two : Nat.card (fusionUniversalGradingGroup
   have size : D = 2*g*(A^2+B^2 : ℂ) := by
     have val : D = ((fusionGlobalFPDim (C := C) ℂ : ℝ) : ℂ) := by
       unfold D
-      simp only [p.dimension_eq_fpDim_of_positive hp,fusionGlobalFPDim,Complex.ofReal_sum,Complex.ofReal_pow]
-      exact sum_congr (by ext; simp) (fun i _ => rfl)
+      exact sum_pivotal_sq_eq_globalFPDim p hp
     rw [val,pair_fp_mass two ne pair,ex,ey,mul_pow,mul_pow,Real.sq_sqrt (by positivity)]
     push_cast
     ring

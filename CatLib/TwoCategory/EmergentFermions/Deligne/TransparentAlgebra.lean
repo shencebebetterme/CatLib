@@ -130,10 +130,10 @@ theorem exists_isCondensable_transparent :
 transparent algebra. -/
 theorem le_FPdimCat_of_transparent [CharZero k] {A : B}
     (hmax : ∀ (A' : B) [MonObj A'], IsCondensable k A' → (∀ Y, Centralizes A' Y) →
-      FPdim A' ≤ FPdim A) {r : ℝ} (hr : FPdimCat k B = r * FPdim A)
+      FPdim A' ≤ FPdim A) {r : ℝ} (hr : fusionGlobalFPDim (C := B) k = r * FPdim A)
     {Q : Type u'} [Category.{v'} Q] [Preadditive Q] [Linear k Q] [MonoidalCategory Q]
     [BraidedCategory Q] [AdmitsFusion k Q] (F : B ⥤ Q) [F.Braided] [F.Additive] [F.Linear k] :
-    r ≤ FPdimCat k Q := by
+    r ≤ fusionGlobalFPDim (C := Q) k := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := B)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := B)
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := Q)
@@ -160,7 +160,7 @@ theorem le_FPdimCat_of_transparent [CharZero k] {A : B}
     have h2 : t.r = 0 := congrArg InducedCategory.Hom.hom h
     exact t.retract.symm.trans (h2 ▸ comp_zero)
   have h2 := hmax K hK (centralize_of_finrank_eq k F' hKF)
-  have h3 : FPdimCat k P.FullSubcategory ≤ FPdimCat k Q := FPdimCat_le_of_fullyFaithful k P.ι
+  have h3 : fusionGlobalFPDim (C := P.FullSubcategory) k ≤ fusionGlobalFPDim (C := Q) k := FPdimCat_le_of_fullyFaithful k P.ι
   have h4 : 0 < FPdim A := (FrobeniusPerron.FPdim_nonneg A).lt_of_ne fun h => by
     rw [← h, mul_zero] at hr
     exact (zero_lt_one.trans_le (one_le_FPdimCat_of_isFusion k B)).ne' hr

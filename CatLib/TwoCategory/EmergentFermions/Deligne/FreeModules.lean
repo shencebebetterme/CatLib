@@ -78,7 +78,7 @@ theorem exists_anisotropic_functor [IsAlgClosed k] [CharZero k] :
         (∀ (B : S) [MonObj B], IsCondensable k B → (∀ Y, Centralizes Y B) → Nonempty (B ≅ 𝟙_ S)) ∧
         ∀ (Q : Type u') [Category.{v'} Q] [Preadditive Q] [Linear k Q] [MonoidalCategory Q]
           [BraidedCategory Q] [AdmitsFusion k Q] (Φ : E ⥤ Q) [Φ.Braided] [Φ.Additive] [Φ.Linear k],
-          FPdimCat k S ≤ FPdimCat k Q := by
+          fusionGlobalFPDim (C := S) k ≤ fusionGlobalFPDim (C := Q) k := by
   obtain ⟨A, _, hA, hAt, hmax⟩ := exists_isCondensable_transparent k (B := E)
   have : IsCommMonObj A := hA.1
   obtain ⟨S, _, _, _, _, _, _, F, _, _, _, hF, hFA⟩ :=

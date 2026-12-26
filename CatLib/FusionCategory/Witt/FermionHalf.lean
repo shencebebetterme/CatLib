@@ -48,7 +48,7 @@ theorem FPdimCat_eq_two_mul_of_centralizes (hC : HasTrivialMugerCenter C) {g : C
     (e : g ⊗ g ≅ 𝟙_ C) (hg : IsEmpty (g ≅ 𝟙_ C)) (P : ObjectProperty C) [IsThickMonoidal P]
     [AdmitsFusion k P.FullSubcategory]
     (hP : ∀ X : C, Simple X → (P X ↔ Centralizes X g)) :
-    FPdimCat k C = 2 * FPdimCat k P.FullSubcategory := by
+    fusionGlobalFPDim (C := C) k = 2 * fusionGlobalFPDim (C := P.FullSubcategory) k := by
   classical
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := C)
@@ -136,7 +136,7 @@ theorem FPdimCat_eq_two_mul_of_centralizes (hC : HasTrivialMugerCenter C) {g : C
   rw [FPdimCat_fullSubcategory k P,
     Finset.sum_congr rfl (fun a _ => if_congr (hdecd a) rfl rfl), two_mul]
   nth_rewrite 2 [← hS]
-  rw [← Finset.sum_add_distrib, FPdimCat, finsum_eq_sum_of_fintype]
+  rw [← Finset.sum_add_distrib, fusionGlobalFPDim_eq_sum]
   refine Finset.sum_congr rfl fun a _ => ?_
   rcases Int.units_eq_one_or (deg a) with h | h <;> simp [h]
 

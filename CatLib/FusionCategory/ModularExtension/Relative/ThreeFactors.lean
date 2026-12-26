@@ -68,7 +68,7 @@ theorem exists_three_factors (hM : HasTrivialMugerCenter M) (hN : HasTrivialMuge
     ∃ (R : Type (max 1 u₁ u₂ u₃)) (_ : Category.{v} R) (_ : Preadditive R) (_ : Linear ℂ R)
       (_ : MonoidalCategory R) (_ : BraidedCategory R) (_ : AdmitsFusion ℂ R)
       (m : M ⥤ R) (_ : m.Braided) (n : N ⥤ R) (_ : n.Braided) (q : Q ⥤ R) (_ : q.Braided),
-      HasTrivialMugerCenter R ∧ FPdimCat ℂ R = FPdimCat ℂ M * FPdimCat ℂ N * FPdimCat ℂ Q ∧
+      HasTrivialMugerCenter R ∧ fusionGlobalFPDim (C := R) ℂ = fusionGlobalFPDim (C := M) ℂ * fusionGlobalFPDim (C := N) ℂ * fusionGlobalFPDim (C := Q) ℂ ∧
       m.Additive ∧ m.Linear ℂ ∧ n.Additive ∧ n.Linear ℂ ∧ q.Additive ∧ q.Linear ℂ ∧
       (∀ x y, Centralizes (m.obj x) (n.obj y)) ∧ (∀ x y, Centralizes (m.obj x) (q.obj y)) ∧
       ∀ x y, Centralizes (n.obj x) (q.obj y) := by

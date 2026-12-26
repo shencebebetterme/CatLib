@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-18 05:05:54 +08:00
 -/
 module
+public import CatLib.TensorCategory.FPdimValues
 
 public import CatLib.FusionCategory.GradedComponents
 public import CatLib.TensorCategory.Growth

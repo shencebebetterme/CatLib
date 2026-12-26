@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-18 10:56:50 +08:00
 -/
 module
+public import CatLib.TensorCategory.FPdimValues
 
 public import CatLib.TensorCategory.ExactSequence.Embedding
 public import CatLib.TensorCategory.ExactSequence.UnitPairing

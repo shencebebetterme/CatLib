@@ -40,7 +40,7 @@ theorem IsMinimalExtension.FPdimCat_eq {E : Type u₀} [Category.{v} E] [Preaddi
     [BraidedCategory M] {ι : C ⥤ M} [ι.Braided] {η : E ⥤ C} [η.Braided] [η.Additive] [η.Linear ℂ]
     [η.Full] [η.Faithful] (hι : IsMinimalExtension ι) (hη : mugerCenter C = η.essImage) :
     have := hι.isFusion
-    FPdimCat ℂ M = FPdimCat ℂ C * FPdimCat ℂ E := by
+    fusionGlobalFPDim (C := M) ℂ = fusionGlobalFPDim (C := C) ℂ * fusionGlobalFPDim (C := E) ℂ := by
   obtain ⟨_, hM, _, _, _, _, -⟩ := id hι
   exact (isMinimalExtension_iff_FPdimCat_eq η hη ι hM).1 hι
 
@@ -79,9 +79,9 @@ theorem exists_isCentralTriple (h : IsRelativeProduct η (𝟭 E) ι κ j l) :
   obtain ⟨P, _, _, _, _, _, _, _, _, _, _, _, _, T, _, _, _, hd, e⟩ :=
     h.exists_isEquivalentExtension_glue
   have hL := isCondensable_glue (η ⋙ ι) κ T Fact.out
-  have := ProjMod.isFusion ℂ hL
+  have hf := ProjMod.isFusion ℂ hL
   obtain ⟨z, _, hz⟩ := (isCentralTriple_glue T hd hL.2.1 (by rw [dM, dN]; ring)).exists_rev e.symm
-  exact ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hz⟩
+  exact ⟨_, _, _, _, _, _, _, hf, _, _, _, _, _, _, hz⟩
 
 omit [η.Additive] [η.Linear ℂ] [η.Full] [η.Faithful] [AdmitsFusion ℂ C] in
 omit [SymmetricCategory E] [Preadditive C] [Linear ℂ C] [Preadditive M] [Linear ℂ M]
@@ -245,7 +245,7 @@ theorem exists_right (hη : mugerCenter C = η.essImage) (hι : IsMinimalExtensi
   have : Fact (IsProdBraided T) := ⟨hb⟩
   have hL := canonicalAlgebra.isCondensable j ι T
   have hd := centralize_canonicalAlgebra (ι := ι) (j := j) hη hb
-  have := ProjMod.isFusion ℂ hL
+  have hf := ProjMod.isFusion ℂ hL
   have t := isCentralTriple_canonicalAlgebra T hd hL.2.1 (by rw [dM, dZ]; ring)
   have hκ : IsMinimalExtension (RevBraided.toRev (freeFunctor ((η ⋙ ι) ⋙ sndFunctor T) hd)) := by
     let _ : RigidCategory P := AdmitsMultitensor.rigidCategory ℂ P
@@ -263,10 +263,10 @@ theorem exists_right (hη : mugerCenter C = η.essImage) (hι : IsMinimalExtensi
     have : G.Faithful := Functor.Faithful.of_comp G (revLift hL.2.1 ⋙ Center.forget _)
     refine (isMinimalExtension_iff_FPdimCat_eq (𝟭 E) (mugerCenter_eq_essImage_id E) G
       (RevBraided.hasTrivialMugerCenter_iff.2 (LocalMod.hasTrivialMugerCenter ℂ hP hL))).2 ?_
-    change FPdimCat ℂ (LocalMod (canonicalAlgebra j ι T)) = _
+    change fusionGlobalFPDim (C := LocalMod (canonicalAlgebra j ι T)) ℂ = _
     have h₃ := LocalMod.FPdimCat_mul_FPdim_sq ℂ hP hL
-    have h₄ : 0 < FPdimCat ℂ C := FPdimCat_pos ℂ C
-    have h₅ : FPdimCat ℂ (RevBraided Z) = FPdimCat ℂ C * FPdimCat ℂ E := dZ
+    have h₄ : 0 < fusionGlobalFPDim (C := C) ℂ := FPdimCat_pos ℂ C
+    have h₅ : fusionGlobalFPDim (C := RevBraided Z) ℂ = fusionGlobalFPDim (C := C) ℂ * fusionGlobalFPDim (C := E) ℂ := dZ
     rw [canonicalAlgebra.FPdim_eq, hT.FPdimCat_eq_mul, h₅, dM] at h₃
     exact mul_right_cancel₀ (pow_pos h₄ 2).ne' (h₃.trans (by ring))
   obtain ⟨E₂, e⟩ := hκ.exists_minimalExtension_isEquivalentExtension

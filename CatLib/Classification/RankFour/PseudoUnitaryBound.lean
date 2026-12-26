@@ -108,7 +108,7 @@ theorem globalFPDim_lt_3600_of_rational (sd : SelfDualSimples C)
     rw [fusionFPDim_eq_basedRing,fusionObjectClass_rep]
     exact (B.toPositiveBasis.fpDim_basis_integral_conjugates hb (B.isTransitive_of_unital hb) j).1
   have alg : IsIntegral ℤ (fusionGlobalFPDim (C:=C) ℂ) := by
-    unfold fusionGlobalFPDim
+    rw [fusionGlobalFPDim_eq_sum]
     exact IsIntegral.sum _ fun j _ => (dims j).pow 2
   obtain ⟨q,hq⟩ := rat
   rw [hq] at alg

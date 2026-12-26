@@ -49,6 +49,7 @@ def vertices : A.labels h ≃ Vertices ℂ S.bimodule := (A.summands h).vertexEq
 
 def even : Depth A.finite.basis (A.labels h) := A.finite.decomposition (A.summands h)
 
+include h in
 /-- Jones index as the Frobenius–Perron dimension of the basic bimodule
 in the resulting fusion category. No decomposition data are assumed. -/
 theorem index_dimension :

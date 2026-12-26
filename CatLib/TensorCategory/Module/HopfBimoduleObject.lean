@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 00:21:33 +08:00
 -/
 module
+public import CatLib.TensorCategory.FPdimValues
 
 public import CatLib.TensorCategory.Module.HopfBimoduleTensor
 public import CatLib.TensorCategory.Module.DualLeftModule

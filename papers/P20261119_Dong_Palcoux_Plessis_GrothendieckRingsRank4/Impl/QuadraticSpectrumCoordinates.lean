@@ -117,7 +117,7 @@ theorem perron_row_data (hu : e 0=fusionUnitClass ℂ)
       exact_mod_cast h
   have den : ∑ i,ordinary i^2=D := by
     have h : fusionGlobalFPDim (C:=C) ℂ=∑ j : SimpleClass C,fusionFPDim ℂ j.rep^2 := by
-      unfold fusionGlobalFPDim;congr 1;ext;simp
+      rw [fusionGlobalFPDim_eq_sum]
     simp [ordinary,D,h,←e.sum_comp]
   have df : ordinary≠τ ∘ ordinary := by
     intro fixed

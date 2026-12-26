@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 04:27:50 +08:00
 -/
 module
+public import CatLib.TensorCategory.FPdimValues
 
 public import CatLib.TensorCategory.Module.HopfBimoduleObject
 public import CatLib.TensorCategory.Classification

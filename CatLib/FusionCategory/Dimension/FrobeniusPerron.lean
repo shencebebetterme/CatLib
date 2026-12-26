@@ -28,9 +28,4 @@ abbrev globalFPDim (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* 
     [FusionCategory k C] : ℝ :=
   fusionGlobalFPDim (C := C) k
 
-/-- The tensor unit has Frobenius–Perron dimension one. -/
-@[simp] theorem fpDim_unit (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* C]
-    [FusionCategory k C] : fpDim k (𝟙_ C) = 1 :=
-  fusionFPDim_unit k
-
 end CatLib.FusionCategory

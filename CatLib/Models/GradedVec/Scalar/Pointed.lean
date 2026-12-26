@@ -46,7 +46,7 @@ theorem isPointed : CatLib.IsPointedTensorCategory (C := (VecG k ω)) := by
 
 /-- Over an algebraically closed field, the Frobenius–Perron dimension of `Vec_G^ω` is the
 order of `G`. -/
-theorem FPdimCat_eq [IsAlgClosed k] : FPdimCat k (VecG k ω) = Nat.card G := by
+theorem FPdimCat_eq [IsAlgClosed k] : fusionGlobalFPDim (C := VecG k ω) k = Nat.card G := by
   rw [(FrobeniusPerron.isPointed_iff_FPdimCat_eq_rank k).1 (isPointed k ω), rank_eq]
 
 end VecG

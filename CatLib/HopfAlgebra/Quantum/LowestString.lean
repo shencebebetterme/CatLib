@@ -68,8 +68,7 @@ theorem dp_straightening_opposite (a b : ℕ) :
     dp D .neg i a * dp D .pos i b =
       ∑ j ∈ range (min a b + 1), dp D .pos i (b-j) *
         ((-1)^j * toralBinomial D i (a+b-j-1) j) * dp D .neg i (a-j) := by
-  have h : specialize D (-1) = -1 := by rw [map_neg (specialize D) 1, map_one]
-  simpa only [dp, toralBinomial, map_sum, map_mul, map_pow, h] using
+  simpa only [dp, toralBinomial, map_sum, map_mul, map_pow, specialize_neg_one] using
     congrArg (specialize D) (power_straightening_opposite D i a b)
 
 namespace WeightModule

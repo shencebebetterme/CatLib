@@ -70,7 +70,7 @@ theorem conjugate_pivotal_le (p : PivotalStructure C) (hs : p.IsSpherical) (σ :
     have h := Complex.conj_eq_iff_re.mp (sphericalDimension_galois_real p hs σ i.rep)
     rw [←h,←Complex.ofReal_pow,Complex.ofReal_re,Complex.norm_real,Real.norm_eq_abs,sq_abs]
   have D : fusionGlobalFPDim (C:=C) ℂ=∑ j : SimpleClass C,(fusionFPDim ℂ j.rep)^2 := by
-    unfold fusionGlobalFPDim; congr 1; ext; simp
+    rw [fusionGlobalFPDim_eq_sum]
   simp only [D,codegree,map_sum,map_pow,pivotalCharacter_of,Complex.re_sum,sq]
   exact Finset.sum_le_sum fun i _ => pow_le_pow_left₀ (norm_nonneg _) (norm_galois_pivotalDimension_le p σ i) 2
 

@@ -39,8 +39,7 @@ theorem globalFPDim_center_of_fusion [IsFusionCategory k (Center C)] :
     fusionFPDim_map k F (fun X Y => (Functor.Monoidal.μIso F X Y).symm) (Functor.Monoidal.εIso F).symm Z
   have h := center_globalDimension_square_over k (fusionFPCharacter (C := C) k)
     (fun i => by simp only [fusionFPCharacter_of]; exact fusionFPDim_dual_rep k i)
-  simp only [fusionFPCharacter_of, dim] at h
-  exact h
+  simpa only [fusionGlobalFPDim_eq_sum, fusionFPCharacter_of, dim] using h
 
 /-- In characteristic zero the FP dimension of the canonical fusion Drinfeld center
 is the square of the FP dimension of the original fusion category. -/

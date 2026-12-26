@@ -169,7 +169,7 @@ theorem isEquivalentExtension_of_centralize (hP : HasTrivialMugerCenter P)
     (w : RevBraided W ⥤ Center F) [w.Braided] [w.Additive] [w.Linear ℂ]
     [(w ⋙ Center.forget F).Full] [(w ⋙ Center.forget F).Faithful]
     (hw : ∀ X Y, Centralizes (G.obj X) (w.obj Y))
-    (hdim : FPdimCat ℂ P ≤ FPdimCat ℂ W * FPdim A ^ 2) (d : D ⥤ P) [d.Braided]
+    (hdim : fusionGlobalFPDim (C := P) ℂ ≤ fusionGlobalFPDim (C := W) ℂ * FPdim A ^ 2) (d : D ⥤ P) [d.Braided]
     (hd : ∀ c, Centralizes (d.obj c) A) (j : D ⥤ W) [j.Braided]
     (hj : MonoidallyIso (d ⋙ G ⋙ Center.forget F)
       (RevBraided.toRev j ⋙ w ⋙ Center.forget F)) :

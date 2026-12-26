@@ -73,7 +73,7 @@ theorem exists_superVec_equivalence : ∃ (H : Type u) (_ : Group H) (_ : Finite
     have h := FPdimCat_eq_of_isTensorEquivalent k
       ⟨e.functor, inferInstance, IsFaithfulExactLinear.of_isEquivalence _, inferInstance⟩
     rw [Checks.TannakianPart.FPdimCat_fdRep k H] at h
-    have h' : FPdimCat k (SuperVec k).1 = 2 := (VecG.FPdimCat_eq k _).trans (by simp)
+    have h' : fusionGlobalFPDim (C := (SuperVec k).1) k = 2 := (VecG.FPdimCat_eq k _).trans (by simp)
     exact_mod_cast h.symm.trans h'
   have : Simple (SuperVec.fermionLine k) := VecG.single_simple _
   have h1 : v ≠ 1 := fun h =>

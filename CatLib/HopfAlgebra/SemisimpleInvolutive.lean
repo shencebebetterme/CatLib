@@ -59,7 +59,7 @@ theorem trace_antipode_sq_eq_finrank_complex :
   have dims (X : RepH) : fusionFPDim ℂ X = (finrank ℂ X.V : ℝ) :=
     fusionFPDim_eq_finrank_of_tensorFunctor (forget ℂ H) (fun _ => inferInstance) X
   have global : fusionGlobalFPDim (C := RepH) ℂ = (finrank ℂ H : ℝ) := by
-    unfold fusionGlobalFPDim
+    rw [fusionGlobalFPDim_eq_sum]
     rw [finrank_eq_sum_simple_sq ℂ H]
     push_cast
     exact Finset.sum_congr rfl fun i _ => congrArg (· ^ 2) (dims i.rep)

@@ -56,7 +56,7 @@ theorem globalFPDim : fusionGlobalFPDim (C := FDRep k G) k = Nat.card G := by
     let b : Module.Basis G k (functions k G) := Pi.basisFun k G
     rw [fusionFPDim_eq_finrank, Module.finrank_eq_nat_card_basis b]
   rw [← dim, fusionFPDim_sum_simples]
-  unfold fusionGlobalFPDim
+  rw [fusionGlobalFPDim_eq_sum]
   apply Finset.sum_congr rfl
   intro i _
   rw [sq, simple_hom_finrank_swap k, (functionsHomEquiv k G i.rep).finrank_eq,

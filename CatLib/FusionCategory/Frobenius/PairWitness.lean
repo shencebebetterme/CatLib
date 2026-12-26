@@ -29,6 +29,14 @@ open IntrinsicSphericalization
 namespace Perron
 local notation "γ" => fusionUniversalGrading ℂ C
 
+/-- For a positive pivot the sum of squared simple dimensions computes
+the global Frobenius–Perron dimension. -/
+theorem sum_pivotal_sq_eq_globalFPDim (p : PivotalStructure C)
+    (hp : ∀ i : I, ∃ a : ℝ, 0 < a ∧ pivotalDimension ℂ p i.rep = (a : ℂ)) :
+    (∑ i : I, pivotalDimension ℂ p i.rep ^ 2) = (fusionGlobalFPDim (C := C) ℂ : ℂ) := by
+  simp only [p.dimension_eq_fpDim_of_positive hp, fusionGlobalFPDim_eq_sum,
+    Complex.ofReal_sum, Complex.ofReal_pow]
+
 theorem pair_dimensions {x y : I} (two : Nat.card (fusionUniversalGradingGroup ℂ C) = 2)
     (ne : x ≠ y) (pair : piece C 1 x = {x,y})
     (p : PivotalStructure C)
@@ -51,8 +59,7 @@ theorem pair_dimensions {x y : I} (two : Nat.card (fusionUniversalGradingGroup �
   have num : (∑ i : I, pivotalDimension ℂ p i.rep ^ 2) =
       ((2 * (f x ^ 2 + f y ^ 2) : ℝ) : ℂ) := by
     rw [← pair_fp_mass two ne pair]
-    simp only [p.dimension_eq_fpDim_of_positive hp,fusionGlobalFPDim,Complex.ofReal_sum,Complex.ofReal_pow]
-    exact sum_congr (by ext; simp) (fun i _ => rfl)
+    exact sum_pivotal_sq_eq_globalFPDim p hp
   exact ⟨denom,num⟩
 
 /-- A restriction row with positive character value and a divisibility

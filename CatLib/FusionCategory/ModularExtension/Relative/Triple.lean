@@ -68,7 +68,7 @@ structure IsCentralTriple (η : E ⥤ C) [η.Braided] (ι : C ⥤ M) [ι.Braided
     (RevBraided.toRev j ⋙ z ⋙ Center.forget F)
   monoidallyIso_right : MonoidallyIso (η ⋙ ι ⋙ a ⋙ Center.forget F)
     (κ ⋙ b ⋙ Center.forget F)
-  FPdimCat_eq : FPdimCat ℂ F = FPdimCat ℂ C * FPdimCat ℂ E ^ 2
+  FPdimCat_eq : fusionGlobalFPDim (C := F) ℂ = fusionGlobalFPDim (C := C) ℂ * fusionGlobalFPDim (C := E) ℂ ^ 2
 
 namespace IsCentralTriple
 

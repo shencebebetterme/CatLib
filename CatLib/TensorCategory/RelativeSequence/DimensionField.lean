@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-23 09:11:40 +08:00
 -/
 module
+public import CatLib.TensorCategory.FPdimValues
 
 public import CatLib.TensorCategory.Factorization.WeakIntegrality
 public import CatLib.TensorCategory.RelativeSequence.Dimension

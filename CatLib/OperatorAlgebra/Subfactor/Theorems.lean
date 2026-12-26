@@ -32,6 +32,7 @@ def decomposition : Depth D.basis I := by
   let : StarOrderedRing N := CStarAlgebra.spectralOrderedRing N
   exact depth (D.system T)
 
+include T in
 theorem index_dimension :
     letI := (D.system T).schur.abelian
     letI := (D.system T).rigid

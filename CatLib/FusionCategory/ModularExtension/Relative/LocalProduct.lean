@@ -77,8 +77,8 @@ modules over `r A` is `d` times that of the category of local modules over `A`. 
 theorem FPdimCat_localMod_obj (hP : HasTrivialMugerCenter P) (hR : HasTrivialMugerCenter R)
     (r : P ⥤ R) [r.Braided] [r.Additive] [r.Linear ℂ] {A : P} [MonObj A] [IsCommMonObj A]
     (hA : IsCondensable ℂ A) [AdmitsFusion ℂ (LocalMod A)] [AdmitsFusion ℂ (LocalMod (r.obj A))] {d : ℝ}
-    (hd : FPdimCat ℂ R = FPdimCat ℂ P * d) :
-    FPdimCat ℂ (LocalMod (r.obj A)) = FPdimCat ℂ (LocalMod A) * d := by
+    (hd : fusionGlobalFPDim (C := R) ℂ = fusionGlobalFPDim (C := P) ℂ * d) :
+    fusionGlobalFPDim (C := LocalMod (r.obj A)) ℂ = fusionGlobalFPDim (C := LocalMod A) ℂ * d := by
   have h1 := LocalMod.FPdimCat_mul_FPdim_sq ℂ hP hA
   have h2 := LocalMod.FPdimCat_mul_FPdim_sq ℂ hR (isCondensable_obj hP r hA)
   have := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := P)

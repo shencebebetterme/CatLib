@@ -53,7 +53,7 @@ theorem simplePerronField_bounds :
   rw [range_eq] at bnd
   let : FiniteDimensional ℚ L := bnd.1
   have dim : fusionGlobalFPDim (C := C) ℂ = ∑ i : SimpleClass C, fusionFPDim ℂ i.rep ^ 2 := by
-    unfold fusionGlobalFPDim; congr 1; ext; simp
+    rw [fusionGlobalFPDim_eq_sum]
   have inc : K ≤ L := by
     apply adjoin_simple_le_iff.mpr
     rw [dim, Complex.ofReal_sum]

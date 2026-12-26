@@ -66,8 +66,7 @@ theorem link_indicator {x y : I} (two : Nat.card (fusionUniversalGradingGroup �
       2*(A^2+B^2 : ℂ)*d^2*h^2 := by
     have eq : (∑ i : I, pivotalDimension ℂ p i.rep ^ 2) =
         ((fusionGlobalFPDim (C := C) ℂ : ℝ) : ℂ) := by
-      simp only [p.dimension_eq_fpDim_of_positive hp,fusionGlobalFPDim,Complex.ofReal_sum,Complex.ofReal_pow]
-      exact sum_congr (by ext; simp) (fun i _ => rfl)
+      exact sum_pivotal_sq_eq_globalFPDim p hp
     rw [eq,pair_fp_mass two ne pair,ex,ey]
     unfold h
     push_cast

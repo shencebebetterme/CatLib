@@ -36,7 +36,7 @@ theorem fusionFPDim_eq_finrank (X : RepH) : fusionFPDim k X = (finrank k X.V : �
   fusionFPDim_eq_finrank_of_tensorFunctor (forget k H) (fun _ => inferInstance) X
 
 theorem fusionGlobalFPDim_eq_finrank : fusionGlobalFPDim (C := RepH) k = (finrank k H : ℝ) := by
-  unfold fusionGlobalFPDim
+  rw [fusionGlobalFPDim_eq_sum]
   rw [finrank_eq_sum_simple_sq k H]
   push_cast
   exact Finset.sum_congr rfl fun i _ => congrArg (· ^ 2) (fusionFPDim_eq_finrank k H i.rep)

@@ -60,7 +60,7 @@ the target in its essential image. -/
 theorem FPdimCat_eq_sum_essImage (F : C ⥤ D) [F.Monoidal] [F.Additive] [F.Linear k] [F.Full]
     [F.Faithful] [Fintype (SimpleClass D)]
     [DecidablePred fun a : SimpleClass D => F.essImage a.rep] :
-    FPdimCat k C =
+    fusionGlobalFPDim (C := C) k =
       ∑ a : SimpleClass D with F.essImage a.rep, FPdim a.rep ^ 2 := by
   classical
   have hfin : Finite (SimpleClass C) := SimpleClass.finite_of_admits k _
@@ -69,7 +69,7 @@ theorem FPdimCat_eq_sum_essImage (F : C ⥤ D) [F.Monoidal] [F.Additive] [F.Line
   have := AdmitsLocallyFinite.hasKernels k C
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   obtain ⟨_, _⟩ := AdmitsLocallyFinite.exact_to_abelian k F
-  rw [FPdimCat, finsum_eq_sum_of_fintype]
+  rw [fusionGlobalFPDim_eq_sum]
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := D)
   refine Finset.sum_bij (fun c _ => SimpleClass.mapOfFull k F c) (fun c _ => ?_)
     (fun c _ c' _ h => SimpleClass.mapOfFull_injective k F h) (fun a ha => ?_) fun c _ => ?_
@@ -85,13 +85,13 @@ include k in
 closed field is essentially surjective when the Frobenius–Perron dimension of the target is at
 most that of the source. -/
 theorem essSurj_of_FPdimCat_le (F : C ⥤ D) [F.Monoidal] [F.Additive] [F.Linear k] [F.Full]
-    [F.Faithful] (h : FPdimCat k D ≤ FPdimCat k C) : F.EssSurj := by
+    [F.Faithful] (h : fusionGlobalFPDim (C := D) k ≤ fusionGlobalFPDim (C := C) k) : F.EssSurj := by
   classical
   have hfin : Finite (SimpleClass D) := SimpleClass.finite_of_admits k _
   let _ : Fintype (SimpleClass D) := Fintype.ofFinite _
   refine essSurj_of_forall_essImage_out k F fun a => ?_
   by_contra ha
-  rw [FPdimCat_eq_sum_essImage k F, FPdimCat, finsum_eq_sum_of_fintype] at h
+  rw [FPdimCat_eq_sum_essImage k F, fusionGlobalFPDim_eq_sum] at h
   have hlt : (∑ b : SimpleClass D with F.essImage b.rep, FPdim b.rep ^ 2) <
       ∑ b : SimpleClass D, FPdim b.rep ^ 2 :=
     Finset.sum_lt_sum_of_subset (Finset.filter_subset _ _) (Finset.mem_univ a)

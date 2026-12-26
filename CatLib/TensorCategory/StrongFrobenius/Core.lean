@@ -30,11 +30,11 @@ variable (k : Type w) [Field k] (C : Type u₁) [Category.{v₁} C] [Preadditive
 
 /-- The Frobenius–Perron dimension of a fusion category is positive: it is at least the
 square of the dimension of the unit object. -/
-theorem FPdimCat_pos [IsAlgClosed k] : 0 < FPdimCat k C := by
+theorem FPdimCat_pos [IsAlgClosed k] : 0 < fusionGlobalFPDim (C := C) k := by
   have hunit : Simple (𝟙_ C) := AdmitsTensor.simple_unit k C
   have hfin : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C
   have := Fintype.ofFinite (SimpleClass C)
-  unfold FPdimCat
+  unfold fusionGlobalFPDim
   rw [finsum_eq_sum_of_fintype]
   have hle : FPdim (SimpleClass.of (𝟙_ C)).rep ^ 2 ≤ ∑ a : SimpleClass C, FPdim a.rep ^ 2 :=
     Finset.single_le_sum (f := fun a : SimpleClass C => FPdim a.rep ^ 2)

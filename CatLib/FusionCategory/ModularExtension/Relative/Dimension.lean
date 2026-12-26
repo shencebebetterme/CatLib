@@ -38,7 +38,7 @@ variable {E : Type u₁} [Category.{v} E] [Preadditive E] [Linear ℂ E] [Monoid
 
 /-- The dimension of a gluing algebra is that of the symmetric category. -/
 theorem FPdim_eq_of_isGluingAlgebra (hT : IsDeligneProduct ℂ T) {A : P} [MonObj A]
-    (hA : IsGluingAlgebra (ι.prod κ ⋙ T) A) : FPdim A = FPdimCat ℂ E := by
+    (hA : IsGluingAlgebra (ι.prod κ ⋙ T) A) : FPdim A = fusionGlobalFPDim (C := E) ℂ := by
   classical
   let _ := CanonicalAlgebra.fintypeSimpleClass E
   let _ : RigidCategory E := AdmitsMultitensor.rigidCategory ℂ E
@@ -53,7 +53,7 @@ theorem FPdim_eq_of_isGluingAlgebra (hT : IsDeligneProduct ℂ T) {A : P} [MonOb
   let φ : ⨁ S ≅ glue ι κ T := biproduct.whiskerEquiv e.symm fun i => Iso.refl (S i)
   rw [← FrobeniusPerron.FPdim_eq_of_iso (φ ≪≫ i)]
   refine (FPdim_bicone ℂ (biproduct.bicone S) (biproduct.isBilimit S)).trans ?_
-  rw [FPdimCat, finsum_eq_sum_of_fintype, ← e.symm.sum_comp]
+  rw [fusionGlobalFPDim_eq_sum, ← e.symm.sum_comp]
   refine Finset.sum_congr rfl fun i _ => ?_
   let _ := AdmitsLocallyFinite.toAbelian ℂ E
   let _ := AdmitsLocallyFinite.toAbelian ℂ M

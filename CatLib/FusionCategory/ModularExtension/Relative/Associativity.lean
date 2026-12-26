@@ -59,7 +59,7 @@ theorem exists_isCondensation_of_isFreeOn {η : E ⥤ C} [η.Braided] {θ : E �
     [∀ X : R, PreservesColimitsOfSize.{0, 0} (tensorRight X)] {A : R} [MonObj A] [IsCommMonObj A]
     [AdmitsFusion ℂ (LocalMod A)] (a : M ⥤ LocalMod A) [a.Braided] [a.Additive] [a.Linear ℂ]
     (b : N ⥤ LocalMod A) [b.Braided] [b.Additive] [b.Linear ℂ]
-    (hd : FPdimCat ℂ (LocalMod A) = FPdimCat ℂ M * FPdimCat ℂ N)
+    (hd : fusionGlobalFPDim (C := LocalMod A) ℂ = fusionGlobalFPDim (C := M) ℂ * fusionGlobalFPDim (C := N) ℂ)
     (hab : ∀ x y, Centralizes (a.obj x) (b.obj y)) {t : C ⥤ R} [t.Monoidal]
     (ht : IsFreeOn t A (ι ⋙ a)) {p q : E ⥤ R} [p.Monoidal] [p.Additive] [p.Linear ℂ]
     [q.Monoidal] [q.Additive] [q.Linear ℂ] (hp : IsFreeOn p A (η ⋙ ι ⋙ a))

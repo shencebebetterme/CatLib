@@ -66,7 +66,7 @@ of its Müger centre. -/
 theorem isMinimalExtension_iff_FPdimCat_eq [AdmitsFusion ℂ C] [AdmitsFusion ℂ M] (η : E ⥤ C) [η.Braided]
     [η.Additive] [η.Linear ℂ] [η.Full] [η.Faithful] (h : mugerCenter C = η.essImage) (ι : C ⥤ M)
     [ι.Braided] [ι.Additive] [ι.Linear ℂ] [ι.Full] [ι.Faithful] (hM : HasTrivialMugerCenter M) :
-    IsMinimalExtension ι ↔ FPdimCat ℂ M = FPdimCat ℂ C * FPdimCat ℂ E := by
+    IsMinimalExtension ι ↔ fusionGlobalFPDim (C := M) ℂ = fusionGlobalFPDim (C := C) ℂ * fusionGlobalFPDim (C := E) ℂ := by
   have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := M)
   let _ := AdmitsLocallyFinite.toAbelian ℂ E
   let P := (η ⋙ ι).essImage
@@ -79,7 +79,7 @@ theorem isMinimalExtension_iff_FPdimCat_eq [AdmitsFusion ℂ C] [AdmitsFusion �
     (braidedCentralizer P).prop_of_iso e (hι (η.obj Z))
   rw [← FPdimCat_eq_of_isTensorEquivalent ℂ (SubcategoryLift.isTensorEquivalent P (η ⋙ ι)
     (η ⋙ ι).obj_mem_essImage fun _ h => h), mul_comm] at hP
-  have h0 : FPdimCat ℂ E ≠ 0 := (zero_lt_one.trans_le (one_le_FPdimCat_of_isFusion ℂ E)).ne'
+  have h0 : fusionGlobalFPDim (C := E) ℂ ≠ 0 := (zero_lt_one.trans_le (one_le_FPdimCat_of_isFusion ℂ E)).ne'
   rw [← hP, mul_left_inj' h0]
   refine ⟨fun hm => ?_, fun hd => ⟨‹_›, hM, ‹_›, ‹_›, ‹_›, ‹_›, ?_⟩⟩
   · exact (FPdimCat_eq_of_isTensorEquivalent ℂ (SubcategoryLift.isTensorEquivalent (braidedCentralizer P) ι

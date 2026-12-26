@@ -27,13 +27,6 @@ set_option backward.isDefEq.respectTransparency false
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
 attribute [local instance] monoidal abelian coverRigid coverMonoidalPreadditive coverFusion coverFusionCategory
 
-private theorem perron_sum :
-    fusionGlobalFPDim (C := C) ℂ = ∑ i : SimpleClass C, fusionFPDim ℂ i.rep ^ 2 := by
-  unfold fusionGlobalFPDim
-  congr 1
-  ext
-  simp
-
 /-- Every conjugate of each simple lift dimension is real and has absolute
 value at most the Frobenius–Perron dimension of the underlying simple. -/
 theorem conjugate_simpleDimension_perron (σ : ℂ ≃ₐ[ℚ] ℂ) (i : SimpleClass C) :
@@ -67,7 +60,7 @@ theorem conjugate_intrinsicDimension_bounds
   simp only [val, Complex.ofReal_re]
   refine ⟨trivial, Finset.sum_pos' (fun i _ => sq_nonneg _)
     ⟨fusionUnitClass ℂ, Finset.mem_univ _, by simp [a, simpleDimension_unit]⟩, ?_⟩
-  rw [perron_sum]
+  rw [fusionGlobalFPDim_eq_sum]
   apply Finset.sum_le_sum
   intro i _
   have bound := (conjugate_simpleDimension_perron σ i).2
@@ -95,7 +88,7 @@ theorem positive_spherical_of_pseudoUnitary (pu : IsPseudoUnitary C) :
     rwa [← real i, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (pos i)] at h
   have sum : ∑ i, a i ^ 2 = ∑ i, d i ^ 2 := by
     apply Complex.ofReal_injective
-    simpa only [intrinsicDimension_eq_sum C e, perron_sum, Complex.ofReal_sum, Complex.ofReal_pow,
+    simpa only [intrinsicDimension_eq_sum C e, fusionGlobalFPDim_eq_sum, Complex.ofReal_sum, Complex.ofReal_pow,
       real, d] using he
   have eq (i) : a i = d i := by
     have sat := (Finset.sum_eq_sum_iff_of_le (fun j _ => pow_le_pow_left₀ (pos j).le (le j) 2)).mp
@@ -143,7 +136,7 @@ theorem pseudoUnitary_of_weaklyIntegral (hw : IsWeaklyIntegralFusion (C := C) �
   obtain ⟨p, hs⟩ := RankFour.DualPairCover.spherical_of_weaklyIntegral C hw
   let e := FusionCenter.simpleDoubleDualIso (C := C) ℂ
   refine ⟨e, ?_⟩
-  rw [intrinsic_eq_spherical e p hs, perron_sum, Complex.ofReal_sum]
+  rw [intrinsic_eq_spherical e p hs, fusionGlobalFPDim_eq_sum, Complex.ofReal_sum]
   apply Finset.sum_congr rfl
   intro i _
   let z := pivotalDimension ℂ p i.rep

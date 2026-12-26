@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-07 16:55:11 +08:00
 -/
 module
+public import CatLib.FusionCategory.FusionCategoryIntegrality
 
 public import CatLib.FusionCategory.Grothendieck.NumberedFusionTable
 public import CatLib.FusionRing.Table.Spectral
@@ -65,13 +66,14 @@ theorem categoryTable_fpDim (i : Fin n) :
     change ((fusionMultiplicity k (e i).rep (e j).rep (e l).rep : ℝ) : ℂ) = _
     norm_cast
   unfold FusionTable.fpDim
-  rw [hm, radius_reindex, Matrix.spectralRadius_transpose]
-  rfl
+  let := FusionCategory.ofExisting k C
+  rw [hm, radius_reindex, Matrix.spectralRadius_transpose, fusionFPDim_eq_spectralRadius]
 
 /-- Numbering the simples computes the global FP dimension of the original category. -/
 theorem categoryTable_globalFPDim : (categoryTable k e).globalFPDim = fusionGlobalFPDim (C := C) k := by
   let : Finite (SimpleClass C) := FiniteAbelianCategory.finite_simples (k := k)
   let := Fintype.ofFinite (SimpleClass C)
+  rw [fusionGlobalFPDim_eq_sum]
   exact Fintype.sum_equiv e _ _ fun i => congrArg (· ^ 2) (categoryTable_fpDim k e i)
 
 end CatLib

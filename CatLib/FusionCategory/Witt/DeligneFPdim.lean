@@ -29,7 +29,7 @@ theorem IsDeligneProduct.FPdimCat_eq_mul {k : Type w} [Field k] [IsAlgClosed k]
     {E : Type u₃} [Category.{v} E] [Preadditive E] [Linear k E] [MonoidalCategory E]
     [AdmitsFusion k C] [AdmitsFusion k D] [AdmitsFusion k E]
     {T : C × D ⥤ E} [T.Monoidal] (hT : IsDeligneProduct k T) :
-    FPdimCat k E = FPdimCat k C * FPdimCat k D := by
+    fusionGlobalFPDim (C := E) k = fusionGlobalFPDim (C := C) k * fusionGlobalFPDim (C := D) k := by
   classical
   have : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C
   have : Finite (SimpleClass D) := SimpleClass.finite_of_admits k D
@@ -70,10 +70,11 @@ theorem IsDeligneProduct.FPdimCat_eq_mul {k : Type w} [Field k] [IsAlgClosed k]
     · obtain ⟨DZ⟩ := hdec z.rep
       obtain ⟨p, ⟨e⟩⟩ := exists_iso_of_simple DZ
       exact ⟨p, SimpleClass.eq_of_nonempty_rep_iso ⟨(hφ p).some ≪≫ e⟩⟩
-  rw [FPdimCat, FPdimCat, FPdimCat, ← finsum_comp_equiv (Equiv.ofBijective φ hbij),
+  rw [fusionGlobalFPDim, fusionGlobalFPDim, fusionGlobalFPDim, ← finsum_comp_equiv (Equiv.ofBijective φ hbij),
     finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype,
     Fintype.sum_prod_type, Finset.sum_mul_sum]
   refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+  unfold fusionFPDim
   rw [Equiv.ofBijective_apply, FrobeniusPerron.FPdim_eq_of_iso (hφ (a, b)).some,
     hT.FPdim_map_prod a.rep b.rep, mul_pow]
 

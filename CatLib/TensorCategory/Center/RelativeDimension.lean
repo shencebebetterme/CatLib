@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 00:00:13 +08:00
 -/
 module
+public import CatLib.TensorCategory.FPdimValues
 
 public import CatLib.TensorCategory.Center.RelativeDimensionFinite
 public import CatLib.TensorCategory.Center.RelativeDimensionWeight

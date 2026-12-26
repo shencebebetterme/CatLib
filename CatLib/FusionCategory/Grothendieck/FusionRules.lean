@@ -98,14 +98,4 @@ theorem fusionMatrix_unit : fusionMatrix k (𝟙_ C) = 1 := by
 
 end HomDimensions
 
-variable [MonoidalCategory C] [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C] [IsAlgClosed k]
-
-/-- The FP dimension of the unit in a fusion category is one. -/
-theorem fusionFPDim_unit : fusionFPDim k (𝟙_ C) = 1 := by
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
-  let : Nonempty (SimpleClass C) := ⟨SimpleClass.of (𝟙_ C)⟩
-  let : Finite (SimpleClass C) := FiniteAbelianCategory.finite_simples (k := k)
-  let := Fintype.ofFinite (SimpleClass C)
-  simp [fusionFPDim, fusionMatrix_unit]
-
 end CatLib

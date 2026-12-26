@@ -70,19 +70,10 @@ theorem conjugate_fusionMultiplicity (σ : k ≃+* k) (X Y Z : C) :
   exact (@Module.finrank_eq_card_basis _ _ _ _ (Module.compHom _ σ.symm.toRingHom) _ _ _ b).trans (Fintype.card_fin _)
 
 /-- Frobenius–Perron dimension is invariant under scalar conjugation. -/
-theorem conjugate_globalFPDim [IsAlgClosed k] (σ : k ≃+* k) :
+theorem conjugate_globalFPDim (σ : k ≃+* k) :
     let D := fusionGlobalFPDim (C:=C) k
     letI := FusionCategory.conjugate (C:=C) σ
-    fusionGlobalFPDim (C:=C) k = D := by
-  let : Finite (SimpleClass C) := FiniteAbelianCategory.finite_simples (k:=k)
-  let := Fintype.ofFinite (SimpleClass C)
-  let M := fusionMatrix (C:=C) k
-  have eq (X : C) :
-      letI := FusionCategory.conjugate (C:=C) σ
-      fusionMatrix k X=M X := by
-    ext i j; exact conjugate_fusionMultiplicity σ X j.rep i.rep
-  dsimp only [fusionGlobalFPDim,fusionFPDim]
-  exact Finset.sum_congr rfl fun i _ => by rw [eq]
+    fusionGlobalFPDim (C:=C) k = D := rfl
 
 /-- A scalar extracted from an endomorphism of the tensor unit is conjugated
 when the scalar action is twisted along the inverse automorphism. -/

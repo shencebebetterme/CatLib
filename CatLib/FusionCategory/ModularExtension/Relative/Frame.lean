@@ -84,8 +84,8 @@ theorem isEquivalentExtension_freeFunctor (hM₁ : HasTrivialMugerCenter M₁)
       (ι₂ ⋙ x₂ ⋙ Center.forget F))
     (hJ : ∀ X Y, Nonempty ((x₁ ⋙ Center.forget F).obj X ≅
       (x₂ ⋙ Center.forget F).obj Y) → ∃ b : B, Nonempty (Y ≅ ι₂.obj b))
-    (hF : FPdimCat ℂ F * FPdimCat ℂ B ≤ FPdimCat ℂ M₁ * FPdimCat ℂ M₂)
-    (hW : FPdimCat ℂ M₁ * FPdimCat ℂ M₂ ≤ FPdimCat ℂ W * FPdimCat ℂ B ^ 2)
+    (hF : fusionGlobalFPDim (C := F) ℂ * fusionGlobalFPDim (C := B) ℂ ≤ fusionGlobalFPDim (C := M₁) ℂ * fusionGlobalFPDim (C := M₂) ℂ)
+    (hW : fusionGlobalFPDim (C := M₁) ℂ * fusionGlobalFPDim (C := M₂) ℂ ≤ fusionGlobalFPDim (C := W) ℂ * fusionGlobalFPDim (C := B) ℂ ^ 2)
     (d : D ⥤ P) [d.Braided] (hd : ∀ c, Centralizes (d.obj c) A) (j : D ⥤ W) [j.Braided]
     (hj : ∀ (Φ : P ⥤ Center F) [Φ.Braided], MonoidallyIso (fstFunctor T ⋙ Φ) x₁ →
       MonoidallyIso (sndFunctor T ⋙ Φ) x₂ → MonoidallyIso (d ⋙ Φ ⋙ Center.forget F)
@@ -121,8 +121,8 @@ theorem isEquivalentExtension_fst (hM₁ : HasTrivialMugerCenter M₁)
     (hw₂ : ∀ X Y, Centralizes (x₂.obj X) (w.obj Y))
     (hσ : MonoidallyIso (RevBraided.toRev ι₁ ⋙ x₁ ⋙ Center.forget F)
       (ι₂ ⋙ x₂ ⋙ Center.forget F))
-    (hF : FPdimCat ℂ F * FPdimCat ℂ B ≤ FPdimCat ℂ M₁ * FPdimCat ℂ M₂)
-    (hW : FPdimCat ℂ M₁ * FPdimCat ℂ M₂ ≤ FPdimCat ℂ W * FPdimCat ℂ B ^ 2)
+    (hF : fusionGlobalFPDim (C := F) ℂ * fusionGlobalFPDim (C := B) ℂ ≤ fusionGlobalFPDim (C := M₁) ℂ * fusionGlobalFPDim (C := M₂) ℂ)
+    (hW : fusionGlobalFPDim (C := M₁) ℂ * fusionGlobalFPDim (C := M₂) ℂ ≤ fusionGlobalFPDim (C := W) ℂ * fusionGlobalFPDim (C := B) ℂ ^ 2)
     (d : D ⥤ RevBraided M₁) [d.Braided]
     (hι : braidedCentralizer d.essImage ≤ (RevBraided.toRev ι₁).essImage)
     (hd : ∀ c, Centralizes ((d ⋙ fstFunctor T).obj c) A) (j : D ⥤ W) [j.Braided]
@@ -156,8 +156,8 @@ theorem isEquivalentExtension_snd (hM₁ : HasTrivialMugerCenter M₁)
     (hw₂ : ∀ X Y, Centralizes (x₂.obj X) (w.obj Y))
     (hσ : MonoidallyIso (RevBraided.toRev ι₁ ⋙ x₁ ⋙ Center.forget F)
       (ι₂ ⋙ x₂ ⋙ Center.forget F))
-    (hF : FPdimCat ℂ F * FPdimCat ℂ B ≤ FPdimCat ℂ M₁ * FPdimCat ℂ M₂)
-    (hW : FPdimCat ℂ M₁ * FPdimCat ℂ M₂ ≤ FPdimCat ℂ W * FPdimCat ℂ B ^ 2)
+    (hF : fusionGlobalFPDim (C := F) ℂ * fusionGlobalFPDim (C := B) ℂ ≤ fusionGlobalFPDim (C := M₁) ℂ * fusionGlobalFPDim (C := M₂) ℂ)
+    (hW : fusionGlobalFPDim (C := M₁) ℂ * fusionGlobalFPDim (C := M₂) ℂ ≤ fusionGlobalFPDim (C := W) ℂ * fusionGlobalFPDim (C := B) ℂ ^ 2)
     (d : D ⥤ M₂) [d.Braided] (hι : braidedCentralizer d.essImage ≤ ι₂.essImage)
     (hd : ∀ c, Centralizes ((d ⋙ sndFunctor T).obj c) A) (j : D ⥤ W) [j.Braided]
     (hj : MonoidallyIso (d ⋙ x₂ ⋙ Center.forget F)

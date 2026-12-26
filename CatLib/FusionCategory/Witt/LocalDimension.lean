@@ -38,7 +38,7 @@ theorem LocalMod.FPdimCat_mul_FPdim_sq {C : Type u} [Category.{v} C] [Preadditiv
     [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
     [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)] [AdmitsFusion k (LocalMod A)]
     (hC : HasTrivialMugerCenter C) (hA : IsCondensable k A) :
-    FPdimCat k (LocalMod A) * FPdim A ^ 2 = FPdimCat k C := by
+    fusionGlobalFPDim (C := LocalMod A) k * FPdim A ^ 2 = fusionGlobalFPDim (C := C) k := by
   have : IsIdempotentComplete C :=
     SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite (k := k)
   have hP : AdmitsFusion k (ProjMod A) := ProjMod.isFusion k hA

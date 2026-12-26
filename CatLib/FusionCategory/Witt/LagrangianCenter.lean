@@ -32,7 +32,7 @@ variable (k : Type w) [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [P
 times the square of that of the algebra is the square of the dimension of the category. -/
 theorem FPdimCat_drinfeldCenter_mul_FPdim_sq [AdmitsFusion k (ProjMod A)]
     [AdmitsFusion k (Center (ProjMod A))] :
-    FPdimCat k (Center (ProjMod A)) * FPdim A ^ 2 = FPdimCat k C ^ 2 := by
+    fusionGlobalFPDim (C := Center (ProjMod A)) k * FPdim A ^ 2 = fusionGlobalFPDim (C := C) k ^ 2 := by
   rw [Center.FPdimCat_eq_sq k, ← mul_pow, FPdimCat_mul_FPdim k]
 
 end ProjMod

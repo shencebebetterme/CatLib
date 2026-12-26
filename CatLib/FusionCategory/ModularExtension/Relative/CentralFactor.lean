@@ -163,7 +163,7 @@ theorem exists_equivalence_of_central (hA : IsCondensable k A) (G : P ⥤ Center
       (G ⋙ Center.forget M).map μ[A] ≫ e = (e ⊗ₘ e) ≫ (λ_ (𝟙_ M)).hom)
     (he₃ : ∀ (X : P) (g : (G ⋙ Center.forget M).obj X ⟶ 𝟙_ M),
       ∃ h : X ⟶ A, (G ⋙ Center.forget M).map h ≫ e = g)
-    (hFP : FPdimCat k M * FPdim A ≤ FPdimCat k P) :
+    (hFP : fusionGlobalFPDim (C := M) k * FPdim A ≤ fusionGlobalFPDim (C := P) k) :
     ∃ (K : ProjMod A ⥤ M) (_ : K.Monoidal), K.IsEquivalence ∧ K.Additive ∧ K.Linear k ∧
       Functor.MonoidallyIso (free A ⋙ K) (G ⋙ Center.forget M) := by
   let Φ := G ⋙ Center.forget M

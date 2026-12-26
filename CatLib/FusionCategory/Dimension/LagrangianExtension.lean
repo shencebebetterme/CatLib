@@ -34,6 +34,7 @@ theorem fpDim_pos_of_connectedEtale (h : IsConnectedEtaleAlgebraObject k A) :
   let : Subsingleton (𝟙_ C ⟶ A) := ⟨fun f g => z.eq_of_tgt f g⟩
   exact Nat.zero_ne_one ((Module.finrank_zero_of_subsingleton (R := k)).symm.trans h.2)
 
+include hA in
 omit [CharZero k] in
 /-- An extension A → B has dimension d in C_A⁰ iff FPdim(B) = FPdim(A) d. -/
 theorem fromExtension_fpDim_iff (d : ℝ) :

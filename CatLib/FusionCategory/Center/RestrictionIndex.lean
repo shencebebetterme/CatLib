@@ -86,9 +86,9 @@ theorem fpDim_mul_restrictionWeight :
   have commute (Y : R) : w (J ⊗ (G ⊗ Y)) = w (G ⊗ (J ⊗ Y)) :=
     isoW ((α_ J G Y).symm ≪≫ whiskerRightIso twist Y ≪≫ α_ G J Y)
   have scale := weight_of_commuting_summands (fun Y : R => J ⊗ Y) (fun Y : R => G ⊗ Y) w d
-    pos (show 0 ≤ d G from ENNReal.toReal_nonneg)
+    pos (show 0 ≤ d G from (TensorCategory.FrobeniusPerron.FPdim_nonneg _))
     (fun Y => Finset.sum_nonneg fun i _ => mul_nonneg (fusionFPDim_rep_pos k i).le (Nat.cast_nonneg _))
-    (fun _ => ENNReal.toReal_nonneg) (regularHomWeight_restrict_le S)
+    (fun _ => (TensorCategory.FrobeniusPerron.FPdim_nonneg _)) (regularHomWeight_restrict_le S)
     (fun Y => fusionFPDim_tensor k J.1 Y.1) (fun Y => fusionFPDim_tensor k G.1 Y.1)
     sum commute (𝟙_ R)
   rw [isoW (ρ_ J), jdim] at scale

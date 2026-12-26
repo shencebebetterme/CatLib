@@ -84,7 +84,7 @@ theorem fusion_dimension :
   let h : Q.IsQuasiHopf := ⟨s, bij⟩
   let := SimpleClass.fintype k RepH
   have dim := finrank_eq_sum_simple_sq_of_semisimple k H (h.semisimple_iff_rep.mp inferInstance)
-  unfold fusionGlobalFPDim
+  rw [fusionGlobalFPDim_eq_sum]
   rw [dim]
   push_cast
   exact Finset.sum_congr rfl fun i _ => congrArg (· ^ 2) (fusion_rank s bij i.rep)

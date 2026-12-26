@@ -4,9 +4,9 @@ Authors: shence
 Created: 2026-12-26 15:56:13 +08:00
 -/
 module
+public import CatLib.FusionCategory.Dimension.FPCharacter
 
 public import CatLib.QuantumTopology.Marked
-public import CatLib.QuantumTopology.FPDimension
 public import CatLib.FusionCategory.Witt.ThreeFactors
 public import CatLib.FusionCategory.ModularExtension.Relative.Product
 import CatLib.FusionCategory.ModularExtension.Relative.ProductExists
@@ -106,9 +106,8 @@ theorem relativeProduct_witt (h : RelativeProduct M N Z) :
   let l : LinearBraidedEmbedding ℂ Z.X.reverse.C (center ℂ F).C :=
     embedding z t.isCentralEmbedding_rev
   have d : fusionGlobalFPDim (C := F) ℂ =
-      fusionGlobalFPDim (C := B.C) ℂ * fusionGlobalFPDim (C := SVec ℂ) ℂ ^ 2 := by
-    rw [← fpDimCat ℂ F, ← fpDimCat ℂ B.C, ← fpDimCat ℂ (SVec ℂ)]
-    exact t.FPdimCat_eq
+      fusionGlobalFPDim (C := B.C) ℂ * fusionGlobalFPDim (C := SVec ℂ) ℂ ^ 2 :=
+    t.FPdimCat_eq
   have e := add_three_of_centralizes (X := M.X) (Y := N.X) (Z := Z.X.reverse)
     (T := center ℂ F) i j l t.centralize_left_right t.centralize_left_rev
     t.centralize_right_rev (by

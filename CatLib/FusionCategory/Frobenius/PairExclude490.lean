@@ -50,8 +50,7 @@ theorem exclude490 {x y : I} (two : Nat.card (fusionUniversalGradingGroup ℂ C)
   have size : ∑ i : I, pivotalDimension ℂ p i.rep ^ 2 = 980 := by
     have eq : (∑ i : I, pivotalDimension ℂ p i.rep ^ 2) =
         ((fusionGlobalFPDim (C := C) ℂ : ℝ) : ℂ) := by
-      simp only [p.dimension_eq_fpDim_of_positive hp,fusionGlobalFPDim,Complex.ofReal_sum,Complex.ofReal_pow]
-      exact sum_congr (by ext; simp) (fun i _ => rfl)
+      exact sum_pivotal_sq_eq_globalFPDim p hp
     rw [eq,pair_fp_mass two ne pair,ex,ey]
     norm_num
   have dim (j : J) (hit : R x j ≠ 0 ∨ R y j ≠ 0) :

@@ -38,7 +38,7 @@ variable (k : Type w) [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [P
 
 /-- A connected étale algebra has at most the dimension of the category. -/
 theorem FPdim_le_FPdimCat_of_isCondensable {A : C} [MonObj A] (hA : IsCondensable k A) :
-    FPdim A ≤ FPdimCat k C := by
+    FPdim A ≤ fusionGlobalFPDim (C := C) k := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := C)
   have : IsCommMonObj A := hA.1
@@ -57,7 +57,7 @@ theorem exists_isCondensable_maximal :
   let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
   let S : Set ℝ := {r | ∃ (A : C) (_ : MonObj A), IsCondensable k A ∧ FPdim A = r}
   have hS : S.Finite := by
-    obtain ⟨N, hN⟩ := exists_nat_ge (FPdimCat k C)
+    obtain ⟨N, hN⟩ := exists_nat_ge (fusionGlobalFPDim (C := C) k)
     let val : (SimpleClass C → Fin (N + 1)) → ℝ := fun m =>
       ∑ x : SimpleClass C, ((m x : ℕ) : ℝ) * FPdim x.rep
     refine (Set.finite_range val).subset ?_

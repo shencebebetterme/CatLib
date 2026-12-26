@@ -59,7 +59,7 @@ theorem isIso_and_lagrangian {Q : C} (f : Q ⟶ E) [Mono f]
   have iso : IsIso f := by
     by_contra hf
     have gap := fusionFPDim_gap_of_mono k f hf
-    have pos : 0 ≤ fusionFPDim k Q := ENNReal.toReal_nonneg
+    have pos : 0 ≤ fusionFPDim k Q := (TensorCategory.FrobeniusPerron.FPdim_nonneg _)
     have lt : fusionFPDim k Q ^ 2 < fusionFPDim k E ^ 2 :=
       pow_lt_pow_left₀ (by linarith) pos (by decide)
     rw [hQ] at lt

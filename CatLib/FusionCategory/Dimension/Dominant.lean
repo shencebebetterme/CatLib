@@ -67,7 +67,7 @@ theorem fusionFPDim_le_adjoint_of_dominant {U : D ⥤ C} (dom : IsDominant F)
   rw [fusionFPDim_map k F (fun A B => (Functor.Monoidal.μIso F A B).symm)
     (Functor.Monoidal.εIso F).symm] at eq
   rw [eq]
-  exact le_add_of_nonneg_left ENNReal.toReal_nonneg
+  exact le_add_of_nonneg_left (TensorCategory.FrobeniusPerron.FPdim_nonneg _)
 
 /-- EGNO 6.3.4 for fusion categories. Dominance bounds the dimension of the
 target by the dimension of the source. -/

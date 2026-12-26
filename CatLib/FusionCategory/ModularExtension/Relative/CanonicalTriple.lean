@@ -51,7 +51,7 @@ theorem isCentralTriple_glue [MonoidalPreadditive E] [MonoidalLinear ℂ E] [Rig
     (T : M × N ⥤ P) [T.Monoidal] [hT : Fact (IsDeligneProduct ℂ T)] [hb : Fact (IsProdBraided T)]
     (hd : ∀ c, Centralizes ((ι ⋙ fstFunctor T).obj c) (glue (η ⋙ ι) κ T))
     (hL : IsSeparableAlgebra (glue (η ⋙ ι) κ T)) [AdmitsFusion ℂ (ProjMod (glue (η ⋙ ι) κ T))]
-    (hdim : FPdimCat ℂ M * FPdimCat ℂ N = FPdimCat ℂ C * FPdimCat ℂ E ^ 3) :
+    (hdim : fusionGlobalFPDim (C := M) ℂ * fusionGlobalFPDim (C := N) ℂ = fusionGlobalFPDim (C := C) ℂ * fusionGlobalFPDim (C := E) ℂ ^ 3) :
     IsCentralTriple η ι κ (freeFunctor (ι ⋙ fstFunctor T) hd)
       (fstFunctor T ⋙ ProjMod.central (glue (η ⋙ ι) κ T))
       (sndFunctor T ⋙ ProjMod.central (glue (η ⋙ ι) κ T)) (revLift hL) where
@@ -72,9 +72,9 @@ theorem isCentralTriple_glue [MonoidalPreadditive E] [MonoidalLinear ℂ E] [Rig
       (canonicalAlgebra.monoidallyIso_fst_snd (RevBraided.toRev (η ⋙ ι)) κ (revRev T))
   FPdimCat_eq := by
     have h₁ := ProjMod.FPdimCat_mul_FPdim ℂ (A := glue (η ⋙ ι) κ T)
-    have h₂ : FPdim (glue (η ⋙ ι) κ T) = FPdimCat ℂ E :=
+    have h₂ : FPdim (glue (η ⋙ ι) κ T) = fusionGlobalFPDim (C := E) ℂ :=
       canonicalAlgebra.FPdim_eq (RevBraided.toRev (η ⋙ ι)) κ (revRev T)
-    have h₃ : 0 < FPdimCat ℂ E := FPdimCat_pos ℂ E
+    have h₃ : 0 < fusionGlobalFPDim (C := E) ℂ := FPdimCat_pos ℂ E
     rw [h₂, hT.out.FPdimCat_eq_mul, hdim] at h₁
     exact mul_right_cancel₀ h₃.ne' (h₁.trans (by ring))
 
@@ -88,7 +88,7 @@ theorem isCentralTriple_canonicalAlgebra [MonoidalPreadditive C] [MonoidalLinear
     (hd : ∀ c, Centralizes (((η ⋙ ι) ⋙ sndFunctor T).obj c) (canonicalAlgebra j ι T))
     (hL : IsSeparableAlgebra (canonicalAlgebra j ι T))
     [AdmitsFusion ℂ (ProjMod (canonicalAlgebra j ι T))]
-    (hdim : FPdimCat ℂ Z * FPdimCat ℂ M = FPdimCat ℂ C ^ 2 * FPdimCat ℂ E ^ 2) :
+    (hdim : fusionGlobalFPDim (C := Z) ℂ * fusionGlobalFPDim (C := M) ℂ = fusionGlobalFPDim (C := C) ℂ ^ 2 * fusionGlobalFPDim (C := E) ℂ ^ 2) :
     IsCentralTriple η ι (RevBraided.toRev (freeFunctor ((η ⋙ ι) ⋙ sndFunctor T) hd)) j
       (sndFunctor T ⋙ ProjMod.central (canonicalAlgebra j ι T)) (revLift hL)
       (fstFunctor T ⋙ ProjMod.central (canonicalAlgebra j ι T)) where
@@ -105,7 +105,7 @@ theorem isCentralTriple_canonicalAlgebra [MonoidalPreadditive C] [MonoidalLinear
       (((MonoidallyIso.assoc _ _ _).comp_left (η ⋙ ι)).trans (MonoidallyIso.assoc _ _ _).symm)
   FPdimCat_eq := by
     have h₁ := ProjMod.FPdimCat_mul_FPdim ℂ (A := canonicalAlgebra j ι T)
-    have h₃ : 0 < FPdimCat ℂ C := FPdimCat_pos ℂ C
+    have h₃ : 0 < fusionGlobalFPDim (C := C) ℂ := FPdimCat_pos ℂ C
     rw [canonicalAlgebra.FPdim_eq, hT.out.FPdimCat_eq_mul] at h₁
     exact mul_right_cancel₀ h₃.ne' ((h₁.trans hdim).trans (by ring))
 

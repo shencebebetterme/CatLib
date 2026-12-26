@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-07 16:48:57 +08:00
 -/
 module
+public import CatLib.FusionCategory.FusionCategoryIntegrality
 
 public import CatLib.Models.FiniteVectorSpaces
 public import CatLib.FusionCategory.Grothendieck.FusionRules
@@ -50,8 +51,8 @@ theorem fusionFPDim_eq_finrank (V : FGModuleCat.{u} k) :
   let : Nonempty I := ⟨SimpleClass.of (FGModuleCat.of k k)⟩
   let : Finite I := FiniteAbelianCategory.finite_simples (k := k)
   let := Fintype.ofFinite I
-  unfold fusionFPDim
-  rw [fusionMatrix_eq_finrank]
+  let := FusionCategory.ofExisting k (FGModuleCat.{u} k)
+  rw [fusionFPDim_eq_spectralRadius, fusionMatrix_eq_finrank]
   have scalar : ((Module.finrank k V : Matrix I I ℕ).map (Nat.castRingHom ℂ)) =
       algebraMap ℂ (Matrix I I ℂ) (Module.finrank k V) := by
     simp [Matrix.map_natCast, Matrix.diagonal_natCast]
@@ -68,6 +69,6 @@ theorem fusionGlobalFPDim_eq_one :
     obtain ⟨e⟩ := line_iso_simple k i.rep
     rw [← (FGModuleCat.isoToLinearEquiv e).finrank_eq]
     exact Module.finrank_self k
-  simp [fusionGlobalFPDim, fusionFPDim_eq_finrank, rank]
+  simp [fusionGlobalFPDim_eq_sum, fusionFPDim_eq_finrank, rank]
 
 end CatLib.FiniteVectorSpaces

@@ -35,14 +35,14 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCat
 /-- Tensor equivalent fusion categories have the same Frobenius–Perron dimension. -/
 theorem FPdimCat_eq_of_isTensorEquivalent {D : Type u₂} [Category.{v₂} D] [Preadditive D]
     [Linear k D] [MonoidalCategory D] [AdmitsFusion k D] (e : IsTensorEquivalent k C D) :
-    FPdimCat k C = FPdimCat k D := by
+    fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) k := by
   obtain ⟨F, _, ⟨_, _, _, _, _⟩, _⟩ := e
-  unfold FPdimCat
+  unfold fusionGlobalFPDim
   rw [← finsum_comp_equiv (SimpleClass.equivOfEquivalence F.asEquivalence)]
   refine finsum_congr fun a => ?_
   let i := SimpleClass.mapRepIso F a
   have h : FPdim (SimpleClass.equivOfEquivalence F.asEquivalence a).rep = FPdim a.rep :=
     (FrobeniusPerron.FPdim_eq_of_iso i).trans (FrobeniusPerron.FPdim_map_obj k k F a.rep)
-  rw [h]
+  exact congrArg (· ^ 2) h.symm
 
 end CatLib.TensorCategory

@@ -80,7 +80,7 @@ the source of `F` is that of the target times the dimension of `A`. -/
 theorem FPdimCat_eq_mul_FPdim_of_surjective (A : C)
     (hA : ∀ X : C, Module.finrank k (X ⟶ A) = Module.finrank k (F.obj X ⟶ 𝟙_ D))
     (hF : ∀ Y : D, Simple Y → ∃ (X : C) (f : F.obj X ⟶ Y), f ≠ 0) :
-    FPdimCat k C = FPdimCat k D * FPdim A := by
+    fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) k * FPdim A := by
   rw [FPdimCat_eq_mul_finsum_of_surjective k F hF]
   congr 1
   have : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C

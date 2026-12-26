@@ -33,7 +33,7 @@ the kernel of a retraction Y ↠ X. -/
 theorem fusionFPDim_le_of_splitMono {X Y : C} (f : X ⟶ Y) [IsSplitMono f] :
     fusionFPDim k X ≤ fusionFPDim k Y := by
   rw [fusionFPDim_kernel_add_of_epi k (retraction f)]
-  exact le_add_of_nonneg_left ENNReal.toReal_nonneg
+  exact le_add_of_nonneg_left (TensorCategory.FrobeniusPerron.FPdim_nonneg _)
 
 /-- A split monomorphism X ↪ Y with FPdim(X) = FPdim(Y) is invertible. -/
 theorem isIso_of_splitMono_of_fusionFPDim {X Y : C} (f : X ⟶ Y) [IsSplitMono f]

@@ -40,7 +40,7 @@ omit [CharZero k] in
 algebraically closed field is the square of that of the category, whenever the centre is a
 fusion category (as it is in characteristic zero). -/
 theorem Center.FPdimCat_eq_sq [AdmitsFusion k (Center C)] :
-    FPdimCat k (Center C) = FPdimCat k C ^ 2 := by
+    fusionGlobalFPDim (C := Center C) k = fusionGlobalFPDim (C := C) k ^ 2 := by
   classical
   have hfinC : Finite (SimpleClass C) := SimpleClass.finite_of_admits k _
   let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
@@ -58,7 +58,7 @@ theorem Center.FPdimCat_eq_sq [AdmitsFusion k (Center C)] :
     rw [← FrobeniusPerron.FPdim_map_obj k k (Center.forget C) z.rep,
       FrobeniusPerron.FPdim_eq_sum_finrank_mul k]
     rfl
-  rw [FPdimCat, FPdimCat, finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype]
+  rw [fusionGlobalFPDim_eq_sum, fusionGlobalFPDim_eq_sum]
   simp_rw [hG]
   exact ModularData.sum_pushforward_sq (FrobeniusPerron.FPdim_out_mul_out k (C := C))
     (FrobeniusPerron.FPdim_dual_out k) (CenterInduction.sum_forgetMult_mul_forgetMult' k (C := C))

@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-11 23:46:01 +08:00
 -/
 module
+public import CatLib.TensorCategory.FPdimValues
 
 public import CatLib.TensorCategory.Center.InductionWeight
 public import CatLib.TensorCategory.Center.DimensionRatio

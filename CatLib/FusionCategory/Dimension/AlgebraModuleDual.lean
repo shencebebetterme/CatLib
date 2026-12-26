@@ -100,7 +100,7 @@ theorem fpDim_evaluation_of_equivalence (F : E) (m : RMod) :
   have value (G : E) : χ (GrothendieckRing.of G) = w G := GrothendieckRing.lift_of ..
   have positive (i : SimpleClass E) : 0 ≤ χ (GrothendieckRing.of i.rep) := by
     rw [value]
-    exact div_nonneg ENNReal.toReal_nonneg (algebraDim_pos k A K).le
+    exact div_nonneg (TensorCategory.FrobeniusPerron.FPdim_nonneg _) (algebraDim_pos k A K).le
   have dim := fusionFPDim_unique k χ positive F
   rw [← dim, value]
   exact scale F m
@@ -140,11 +140,9 @@ omit ss K
 
 section Separable
 variable (sep : IsSeparableAlgebraObject A.X)
-include ne
+include ne sep
 /-- Evaluating on any module gives `FPdim_C(UF(m)) = FPdim_D(F) · FPdim_C(Um)`. -/
 theorem fpDim_evaluation (F : D) (m : RMod) :
-    letI := algebraModuleFusion k A sep irr
-    letI := (algebraModuleFusion k A sep irr).rigid
     fusionFPDim k (F.unmop.obj.toFunctor.obj m).A = fusionFPDim k F * fusionFPDim k m.A := by
   let := algebraModuleFusion k A sep irr
   let := (algebraModuleFusion k A sep irr).rigid
@@ -157,8 +155,6 @@ theorem fpDim_evaluation (F : D) (m : RMod) :
 /-- The dual of a nonzero indecomposable separable algebra module category
 has the same global FP dimension as the original fusion category. -/
 theorem globalFPDim_algebraModuleDual :
-    letI := algebraModuleFusion k A sep irr
-    letI := (algebraModuleFusion k A sep irr).rigid
     fusionGlobalFPDim (C := D) k = fusionGlobalFPDim (C := C) k := by
   let := algebraModuleFusion k A sep irr
   let := (algebraModuleFusion k A sep irr).rigid

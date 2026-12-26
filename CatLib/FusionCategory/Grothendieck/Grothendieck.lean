@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-07 16:48:57 +08:00
 -/
 module
+public import CatLib.TensorCategory.FrobeniusPerron
 
 public import CatLib.TensorCategory.Laws
 public import CatLib.FusionRing.PositiveBasis
@@ -70,21 +71,6 @@ this counts the multiplicity of the simple `i` in `X ⊗ j`. -/
 def fusionMatrix (X : C) : Matrix (SimpleClass C) (SimpleClass C) ℕ :=
   fun i j => fusionMultiplicity k X j.rep i.rep
 
-/-- For an actual object `X` in a fusion category, its FP dimension is the spectral radius
-of its complexified fusion matrix (§§3.3 and 4.5). -/
-def fusionFPDim [IsAlgClosed k] (X : C) : ℝ := by
-  letI : Finite (SimpleClass C) := FiniteAbelianCategory.finite_simples (k := k)
-  letI := Fintype.ofFinite (SimpleClass C)
-  exact (spectralRadius ℂ ((fusionMatrix k X).map (Nat.castRingHom ℂ))).toReal
-
-variable [IsAlgClosed k]
-
-/-- Total FP dimension of a fusion category, summing the squared simple dimensions (6.1.8). -/
-def fusionGlobalFPDim : ℝ := by
-  letI : Finite (SimpleClass C) := FiniteAbelianCategory.finite_simples (k := k)
-  letI := Fintype.ofFinite (SimpleClass C)
-  exact ∑ i : SimpleClass C, fusionFPDim k i.rep ^ 2
-
 /-- Definition 9.6.1. Every object in an integral fusion category has integral FP dimension. -/
 def IsIntegralFusion : Prop := ∀ X : C, ∃ n : ℤ, fusionFPDim k X = n
 
@@ -98,6 +84,6 @@ theorem IsIntegralFusion.isWeaklyIntegral (h : IsIntegralFusion (C := C) k) :
   let := Fintype.ofFinite (SimpleClass C)
   choose d hd using h
   refine ⟨∑ i : SimpleClass C, d i.rep ^ 2, ?_⟩
-  simp [fusionGlobalFPDim, hd]
+  simp [fusionGlobalFPDim_eq_sum, hd]
 
 end CatLib

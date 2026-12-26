@@ -63,11 +63,11 @@ theorem exists_localMod (hR : HasTrivialMugerCenter R) {η : E ⥤ C} [η.Braide
     [F.Linear ℂ] (G : N ⥤ R) [G.Braided] [G.Additive] [G.Linear ℂ] (L : Q ⥤ R) [L.Braided]
     [L.Additive] [L.Linear ℂ] (hFG : ∀ x y, Centralizes (F.obj x) (G.obj y))
     (hFL : ∀ x y, Centralizes (F.obj x) (L.obj y)) (hGL : ∀ x y, Centralizes (G.obj x) (L.obj y))
-    (hd : FPdimCat ℂ R = FPdimCat ℂ M * FPdimCat ℂ N * FPdimCat ℂ Q) :
+    (hd : fusionGlobalFPDim (C := R) ℂ = fusionGlobalFPDim (C := M) ℂ * fusionGlobalFPDim (C := N) ℂ * fusionGlobalFPDim (C := Q) ℂ) :
     HasTrivialMugerCenter Z ∧ ∃ (A : R) (_ : MonObj A) (_ : IsCommMonObj A)
       (_ : AdmitsFusion ℂ (LocalMod A)) (a : Z ⥤ LocalMod A) (_ : a.Braided) (_ : a.Additive)
       (_ : a.Linear ℂ) (b : Q ⥤ LocalMod A) (_ : b.Braided) (_ : b.Additive) (_ : b.Linear ℂ),
-      FPdimCat ℂ (LocalMod A) = FPdimCat ℂ Z * FPdimCat ℂ Q ∧
+      fusionGlobalFPDim (C := LocalMod A) ℂ = fusionGlobalFPDim (C := Z) ℂ * fusionGlobalFPDim (C := Q) ℂ ∧
       (∀ x y, Centralizes (a.obj x) (b.obj y)) ∧
       IsFreeOn L A b ∧ IsFreeOn (ι ⋙ F) A (j ⋙ a) ∧ IsFreeOn (κ ⋙ G) A (l ⋙ a) ∧
       IsGlue ((η ⋙ ι ⋙ F).prod (θ ⋙ κ ⋙ G) ⋙ tensor R) A := by

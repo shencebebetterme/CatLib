@@ -84,7 +84,7 @@ theorem PreservesEffective.fpDim {f : GrothendieckRing C →+* GrothendieckRing 
   intro i
   obtain ⟨Y,e⟩ := hf i.rep
   rw [RingHom.comp_apply,e,fusionFPCharacter_of]
-  exact ENNReal.toReal_nonneg
+  exact (TensorCategory.FrobeniusPerron.FPdim_nonneg _)
 
 include k in
 /-- The full set of ring homomorphisms preserving effective classes is finite,

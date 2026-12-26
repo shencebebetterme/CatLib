@@ -168,7 +168,8 @@ theorem graded_divisibility_fpDim_of_squared (pu : IsPseudoUnitary C)
   let b := simpleDoubleDualIso (C := γ.Component 1) ℂ
   let F := (γ.component ℂ C 1).ι
   have dim : categoricalDimOfIso ℂ b = (fusionGlobalFPDim (C := γ.Component 1) ℂ : ℂ) := by
-    unfold categoricalDimOfIso fusionGlobalFPDim
+    unfold categoricalDimOfIso
+    rw [fusionGlobalFPDim_eq_sum]
     rw [Complex.ofReal_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     let : Simple (F.obj i.rep) := γ.simple_underlying i.rep

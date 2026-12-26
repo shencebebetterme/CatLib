@@ -78,9 +78,9 @@ theorem isEquivalentExtension_glue [MonoidalPreadditive E] [MonoidalLinear ℂ E
     [RightRigidCategory E] [η.Additive] [η.Linear ℂ] [κ.Additive] [κ.Linear ℂ] [κ.Full]
     (h : IsCentralTriple η ι κ j a b z) (hM : HasTrivialMugerCenter M)
     (hN : HasTrivialMugerCenter N) (hι : braidedCentralizer ι.essImage ≤ (η ⋙ ι).essImage)
-    (dM : FPdimCat ℂ M = FPdimCat ℂ C * FPdimCat ℂ E)
-    (dN : FPdimCat ℂ N = FPdimCat ℂ E * FPdimCat ℂ E)
-    (dZ : FPdimCat ℂ Z = FPdimCat ℂ C * FPdimCat ℂ E)
+    (dM : fusionGlobalFPDim (C := M) ℂ = fusionGlobalFPDim (C := C) ℂ * fusionGlobalFPDim (C := E) ℂ)
+    (dN : fusionGlobalFPDim (C := N) ℂ = fusionGlobalFPDim (C := E) ℂ * fusionGlobalFPDim (C := E) ℂ)
+    (dZ : fusionGlobalFPDim (C := Z) ℂ = fusionGlobalFPDim (C := C) ℂ * fusionGlobalFPDim (C := E) ℂ)
     (T : M × N ⥤ P) [T.Monoidal] [hT : Fact (IsDeligneProduct ℂ T)] [hb : Fact (IsProdBraided T)]
     {A : P} [MonObj A] [IsCommMonObj A] (hA : IsCondensable ℂ A) (i : glue (η ⋙ ι) κ T ≅ A)
     [IsMonHom i.hom] (hd : ∀ c, Centralizes ((ι ⋙ fstFunctor T).obj c) A) :
@@ -94,10 +94,10 @@ theorem isEquivalentExtension_glue [MonoidalPreadditive E] [MonoidalLinear ℂ E
     b h.isCentralEmbedding_right z h.isCentralEmbedding_rev h.centralize_left_right
     h.centralize_left_rev h.centralize_right_rev hσ ?_ ?_
     (RevBraided.toRev (RevBraided.toRev ι)) hι hd j h.monoidallyIso_rev
-  · change _ ≤ FPdimCat ℂ M * _
+  · change _ ≤ fusionGlobalFPDim (C := M) ℂ * _
     rw [h.FPdimCat_eq, dM, dN]
     exact le_of_eq (by ring)
-  · change FPdimCat ℂ M * _ ≤ _
+  · change fusionGlobalFPDim (C := M) ℂ * _ ≤ _
     rw [dM, dN, dZ]
     exact le_of_eq (by ring)
 
@@ -107,9 +107,9 @@ theorem isEquivalentExtension_canonicalAlgebra [MonoidalPreadditive C] [Monoidal
     [RightRigidCategory C] [j.Additive] [j.Linear ℂ] [ι.Full] (h : IsCentralTriple η ι κ j a b z)
     (hM : HasTrivialMugerCenter M) (hZ : HasTrivialMugerCenter Z)
     (hι : braidedCentralizer (η ⋙ ι).essImage ≤ ι.essImage)
-    (dM : FPdimCat ℂ M = FPdimCat ℂ C * FPdimCat ℂ E)
-    (dN : FPdimCat ℂ N = FPdimCat ℂ E * FPdimCat ℂ E)
-    (dZ : FPdimCat ℂ Z = FPdimCat ℂ C * FPdimCat ℂ E)
+    (dM : fusionGlobalFPDim (C := M) ℂ = fusionGlobalFPDim (C := C) ℂ * fusionGlobalFPDim (C := E) ℂ)
+    (dN : fusionGlobalFPDim (C := N) ℂ = fusionGlobalFPDim (C := E) ℂ * fusionGlobalFPDim (C := E) ℂ)
+    (dZ : fusionGlobalFPDim (C := Z) ℂ = fusionGlobalFPDim (C := C) ℂ * fusionGlobalFPDim (C := E) ℂ)
     (T : RevBraided Z × M ⥤ P) [T.Monoidal] [hT : Fact (IsDeligneProduct ℂ T)]
     [hb : Fact (IsProdBraided T)] {A : P} [MonObj A] [IsCommMonObj A] (hA : IsCondensable ℂ A)
     (i : canonicalAlgebra j ι T ≅ A) [IsMonHom i.hom]
@@ -123,7 +123,7 @@ theorem isEquivalentExtension_canonicalAlgebra [MonoidalPreadditive C] [Monoidal
     ((MonoidallyIso.assoc η ι (a ⋙ Center.forget F)).trans h.monoidallyIso_right)
   · rw [h.FPdimCat_eq, dM, dZ]
     exact le_of_eq (by ring)
-  · change _ ≤ FPdimCat ℂ N * _
+  · change _ ≤ fusionGlobalFPDim (C := N) ℂ * _
     rw [dM, dN, dZ]
     exact le_of_eq (by ring)
 

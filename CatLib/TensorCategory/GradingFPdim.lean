@@ -44,14 +44,14 @@ category: add up `FPdim(X) ^ 2` over the classes of simple objects `X` of the am
 that lie in the subcategory. -/
 theorem FPdimCat_fullSubcategory [Fintype (SimpleClass C)]
     [DecidablePred fun a : SimpleClass C => P a.rep] [AdmitsFusion k P.FullSubcategory] :
-    FPdimCat k P.FullSubcategory =
+    fusionGlobalFPDim (C := P.FullSubcategory) k =
       ∑ a : SimpleClass C, (if P a.rep then FPdim a.rep ^ 2 else 0) := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   obtain ⟨e, he⟩ := SimpleClass.exists_equiv_fullSubcategory k P
   have h1 : ∀ a : SimpleClass P.FullSubcategory, FPdim a.rep ^ 2 = FPdim (e a).1.rep ^ 2 :=
     fun a => by
       rw [FPdim_fullSubcategory k P a.rep, FrobeniusPerron.FPdim_eq_of_iso (he a).some]
-  rw [FPdimCat, finsum_congr h1,
+  rw [fusionGlobalFPDim, finsum_congr h1,
     finsum_comp_equiv e (f := fun x : {a : SimpleClass C // P a.rep} => FPdim x.1.rep ^ 2),
     finsum_eq_sum_of_fintype, ← Finset.sum_filter,
     ← Finset.sum_subtype (Finset.univ.filter fun a : SimpleClass C => P a.rep)

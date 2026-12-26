@@ -209,8 +209,8 @@ non-zero morphism from the image of `F`.  For every class `z` of simple objects 
 simple objects of the source, `[F a : z]` the multiplicity of `z` in `F a`. -/
 theorem FPdimCat_mul_sum_FPdim_mul_finrank_of_surjective [Fintype (SimpleClass C)]
     (hF : ∀ Y : D, Simple Y → ∃ (X : C) (f : F.obj X ⟶ Y), f ≠ 0) (z : SimpleClass D) :
-    FPdimCat k D * ∑ a : SimpleClass C, FPdim a.rep * (finrank k (z.rep ⟶ F.obj a.rep) : ℝ) =
-      FPdimCat k C * FPdim z.rep := by
+    fusionGlobalFPDim (C := D) k * ∑ a : SimpleClass C, FPdim a.rep * (finrank k (z.rep ⟶ F.obj a.rep) : ℝ) =
+      fusionGlobalFPDim (C := C) k * FPdim z.rep := by
   classical
   let := AdmitsLocallyFinite.toAbelian k D
   have := AdmitsLocallyFinite.hasKernels k C
@@ -316,12 +316,12 @@ theorem FPdimCat_mul_sum_FPdim_mul_finrank_of_surjective [Fintype (SimpleClass C
       ⟨y, Finset.mem_univ y, mul_pos (hvpos y) (lt_of_lt_of_le one_pos h1)⟩
   obtain ⟨c, -, hc⟩ := exists_eq_mul_of_pos_of_eigen T hTpos l vv e hv0
     (fun y => lt_of_lt_of_le one_pos (he y)) hT1 hT2
-  have hC : FPdimCat k C = l := by rw [FPdimCat, finsum_eq_sum_of_fintype]
-  have hD : FPdimCat k D = ∑ y, e y ^ 2 := by rw [FPdimCat, finsum_eq_sum_of_fintype]
+  have hC : fusionGlobalFPDim (C := C) k = l := by rw [fusionGlobalFPDim_eq_sum]
+  have hD : fusionGlobalFPDim (C := D) k = ∑ y, e y ^ 2 := by rw [fusionGlobalFPDim_eq_sum]
   have hl : l = c * ∑ y, e y ^ 2 := by
     rw [← hve, Finset.mul_sum]
     exact Finset.sum_congr rfl fun y _ => by rw [hc y]; ring
-  change FPdimCat k D * vv z = FPdimCat k C * e z
+  change fusionGlobalFPDim (C := D) k * vv z = fusionGlobalFPDim (C := C) k * e z
   rw [hC, hD, hc z, hl]
   ring
 
@@ -332,7 +332,7 @@ receives a non-zero morphism from the image of `F`.  Then
 objects of the source. -/
 theorem FPdimCat_eq_mul_finsum_of_surjective
     (hF : ∀ Y : D, Simple Y → ∃ (X : C) (f : F.obj X ⟶ Y), f ≠ 0) :
-    FPdimCat k C = FPdimCat k D *
+    fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) k *
       ∑ᶠ a : SimpleClass C, FPdim a.rep * (finrank k (F.obj a.rep ⟶ 𝟙_ D) : ℝ) := by
   have := AdmitsLocallyFinite.hasKernels k D
   have hfinC : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C

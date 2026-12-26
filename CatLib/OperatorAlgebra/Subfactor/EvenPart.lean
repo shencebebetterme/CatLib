@@ -65,6 +65,7 @@ variable [Finite I]
 @[instance_reducible] def evenPart : FusionCategory ℂ (Envelope B.canonical) :=
   D.toSystem.fusion P.unit_scalar
 
+include D in
 theorem index :
     letI := D.toSystem.schur.abelian
     letI := D.toSystem.rigid

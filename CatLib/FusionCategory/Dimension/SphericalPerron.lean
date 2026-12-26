@@ -79,7 +79,7 @@ theorem norm_galois_pivotalDimension_eq_of_global (p : PivotalStructure C) (hs :
   have sq (j) : ((v j)^2).re=‖v j‖^2 := by
     rw [←real,←Complex.ofReal_pow,Complex.ofReal_re,Complex.norm_real,Real.norm_eq_abs,sq_abs]
   have sum := congrArg Complex.re eq
-  have D : fusionGlobalFPDim (C:=C) ℂ=∑ j,d j^2 := by unfold fusionGlobalFPDim;congr 1;ext; simp
+  have D : fusionGlobalFPDim (C:=C) ℂ=∑ j,d j^2 := by rw [fusionGlobalFPDim_eq_sum]
   simp only [map_sum,map_pow,Complex.re_sum,Complex.ofReal_re,D] at sum
   change (∑ j,((v j)^2).re)=∑ j,d j^2 at sum
   simp only [sq] at sum
@@ -104,7 +104,7 @@ theorem norm_pivotalDimension_eq_of_weaklyIntegral (p : PivotalStructure C) (hs 
   have ints j : IsIntegral ℤ (a j:ℂ) := real j ▸ pivotalDimension_isIntegral ℂ p _
   obtain ⟨pos,ordinary⟩ := fusionFPDim_simple_character (C:=C)
   obtain ⟨z,hz⟩ := hw
-  have D : fusionGlobalFPDim (C:=C) ℂ=∑ j,d j^2 := by unfold fusionGlobalFPDim;congr 1;ext; simp
+  have D : fusionGlobalFPDim (C:=C) ℂ=∑ j,d j^2 := by rw [fusionGlobalFPDim_eq_sum]
   have quot := spherical_global_dimension_quotient p hs
   rw [hz] at quot
   have quotient : IsIntegral ℤ (((∑ j,a j^2)/(z:ℝ):ℝ):ℂ) := by

@@ -31,11 +31,7 @@ theorem ordinaryField_eq_perron_of_strict (sd : SelfDualSimples C) (hr : Fintype
     rintro _ ⟨i,rfl⟩
     exact fpDim_mem_perronField_of_strict sd hr gap i
   · apply adjoin_simple_le_iff.mpr
-    have d : fusionGlobalFPDim (C := C) ℂ = ∑ i : SimpleClass C,fusionFPDim ℂ i.rep ^ 2 := by
-      unfold fusionGlobalFPDim
-      congr
-      exact Subsingleton.elim _ _
-    rw [d,Complex.ofReal_sum]
+    rw [fusionGlobalFPDim_eq_sum, Complex.ofReal_sum]
     apply K.sum_mem
     intro i _
     rw [Complex.ofReal_pow]

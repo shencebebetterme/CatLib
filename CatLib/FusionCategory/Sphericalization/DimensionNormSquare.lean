@@ -41,12 +41,7 @@ theorem global_dimension_ratio_norm_square
   let g : K := ∑ i, d i ^ 2
   have fval : (f : ℂ) = signedSquaredDimension sd := by simp [f,a,signedSquaredDimension]
   have gval : (g : ℂ) = D := by
-    have eq : fusionGlobalFPDim (C:=C) ℂ = ∑ i : I, fusionFPDim ℂ i.rep ^ 2 := by
-      unfold fusionGlobalFPDim
-      congr 1
-      ext
-      simp
-    simp [eq,g,d]
+    simp [fusionGlobalFPDim_eq_sum, g, d]
   have nD : D ≠ 0 := by exact_mod_cast (fusionGlobalFPDim_pos (C:=C)).ne'
   have ng : g ≠ 0 := fun hg => nD (gval.symm.trans (congrArg Subtype.val hg))
   have card : Fintype.card (K →ₐ[ℚ] ℂ) = Fintype.card I := by

@@ -31,11 +31,11 @@ variable (k : Type w) [Field k] [IsAlgClosed k] (G : Type w) [Group G] [Finite G
 /-- The Frobenius-Perron dimension of the category of representations of a finite group is the
 order of the group. -/
 theorem FPdimCat_fdRep [CatLib.AdmitsFusion k (FDRep k G)] :
-    CatLib.TensorCategory.FPdimCat k (FDRep k G) = Nat.card G := by
+    fusionGlobalFPDim (C := FDRep k G) k = Nat.card G := by
   have : Finite (CatLib.SimpleClass (FDRep k G)) :=
     SimpleClass.finite_of_admits k _
   have := Fintype.ofFinite (CatLib.SimpleClass (FDRep k G))
-  rw [CatLib.TensorCategory.FPdimCat, finsum_eq_sum_of_fintype, ← CatLib.TensorCategory.fdRep_sum_sq_finrank k G]
+  rw [fusionGlobalFPDim_eq_sum, ← CatLib.TensorCategory.fdRep_sum_sq_finrank k G]
   simp [CatLib.TensorCategory.FrobeniusPerron.FPdim_fdRep]
 
 end Representations

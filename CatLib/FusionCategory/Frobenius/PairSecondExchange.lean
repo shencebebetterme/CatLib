@@ -55,8 +55,7 @@ theorem pair_second_exchange {x y : I} (two : Nat.card (fusionUniversalGradingGr
   have size : (∑ i : I, pivotalDimension ℂ p i.rep ^ 2) =
       ((2 * (f x ^ 2 + f y ^ 2) : ℝ) : ℂ) := by
     rw [← pair_fp_mass two ne pair]
-    simp only [p.dimension_eq_fpDim_of_positive hp,fusionGlobalFPDim,Complex.ofReal_sum,Complex.ofReal_pow]
-    exact sum_congr (by ext; simp) (fun i _ => rfl)
+    exact sum_pivotal_sq_eq_globalFPDim p hp
   have sign (i : I) (e : i.rep ≅ i.repᘁ) :
       ∃ u : ℤ, u^2 = 1 ∧ secondIndicator p i.rep = (u : ℂ) := by
     rcases secondIndicator_selfDual p i.rep e with h|h

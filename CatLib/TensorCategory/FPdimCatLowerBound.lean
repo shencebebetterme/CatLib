@@ -30,8 +30,8 @@ variable (k : Type w) [Field k] [IsAlgClosed k]
 
 /-- The Frobenius–Perron dimension of a fusion category is at least `1`. -/
 theorem one_le_FPdimCat_of_isFusion (A : Type u) [Category.{v} A] [Preadditive A]
-    [Linear k A] [MonoidalCategory A] [AdmitsFusion k A] : 1 ≤ FPdimCat k A := by
-  have h : (Nat.card (SimpleClass A) : ℝ) ≤ FPdimCat k A :=
+    [Linear k A] [MonoidalCategory A] [AdmitsFusion k A] : 1 ≤ fusionGlobalFPDim (C := A) k := by
+  have h : (Nat.card (SimpleClass A) : ℝ) ≤ fusionGlobalFPDim (C := A) k :=
     GrothendieckRing.natCard_simpleClass_le_finsum_sq k
   have hfin := SimpleClass.finite_of_admits k A
   have hne : Nonempty (SimpleClass A) := ⟨SimpleClass.unit A k⟩

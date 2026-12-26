@@ -136,7 +136,7 @@ theorem pseudoUnitary_global_reciprocal_square_bounds {ι : Type*} [Fintype ι] 
   have eq : σ (∑ i : SimpleClass C,pivotalDimension ℂ p i.rep^2)=
       (fusionGlobalFPDim (C:=C) ℂ:ℂ) := (intrinsic_eq_spherical s p hs).symm.trans h
   have D : fusionGlobalFPDim (C:=C) ℂ = ∑ i : SimpleClass C, fusionFPDim ℂ i.rep^2 := by
-    unfold fusionGlobalFPDim; congr 1; ext; simp
+    rw [fusionGlobalFPDim_eq_sum]
   simpa only [D] using global_reciprocal_square_bounds p hs σ
     (norm_galois_pivotalDimension_eq_of_global p hs σ eq) χ sep
 
@@ -256,7 +256,8 @@ theorem rank_four_cubic_multiplicity_lower (pu : IsPseudoUnitary C)
   norm_num at h
   have pos : 0<D := by
     have repr : D = ∑ i : SimpleClass C, fusionFPDim ℂ i.rep ^ 2 := by
-      unfold D fusionGlobalFPDim; congr 1; ext; simp
+      unfold D
+      rw [fusionGlobalFPDim_eq_sum]
     rw [repr]
     exact Finset.sum_pos' (fun i _ => sq_nonneg _) ⟨fusionUnitClass ℂ, Finset.mem_univ _,
       sq_pos_of_pos (fusionFPDim_simple_character.1 _)⟩

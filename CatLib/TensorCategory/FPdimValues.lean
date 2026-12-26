@@ -3,6 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.FusionCategory.Dimension.FrobeniusPerron
+public import CatLib.TensorCategory.SimpleClassDuality
 public import CatLib.TensorCategory.Grothendieck.Fusion
 public import CatLib.TensorCategory.FrobeniusPerron
 public import CatLib.CategoryTheory.Monoidal.InvertibleClasses
@@ -103,7 +105,7 @@ theorem isPointed_iff_forall_simple_FPdim_eq_one :
   forall₂_congr fun X _ => isInvertible_iff_FPdim_eq_one k X
 
 /-- A fusion category is pointed exactly when its Frobenius–Perron dimension is its rank. -/
-theorem isPointed_iff_FPdimCat_eq_rank [IsAlgClosed k] : CatLib.IsPointedTensorCategory (C := C) ↔ FPdimCat k C = simpleRank C :=
+theorem isPointed_iff_FPdimCat_eq_rank [IsAlgClosed k] : CatLib.IsPointedTensorCategory (C := C) ↔ fusionGlobalFPDim (C := C) k = simpleRank C :=
   (isPointed_iff_forall_simple_FPdim_eq_one k).trans
     (GrothendieckRing.forall_simple_perronEigenvalue_mk_eq_one_iff k)
 
@@ -135,3 +137,21 @@ end Functor
 end FrobeniusPerron
 
 end CatLib.TensorCategory
+
+namespace CatLib
+open CategoryTheory MonoidalCategory
+
+variable (k : Type*) [Field k] {C : Type*} [Category* C] [Abelian C] [Linear k C]
+  [MonoidalCategory C] [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C]
+
+/-- The FP dimension of the tensor unit is one over any ground field. -/
+theorem fusionFPDim_unit : fusionFPDim k (𝟙_ C) = 1 := by
+  let := AdmitsFusion.ofExisting k C
+  exact TensorCategory.FrobeniusPerron.FPdim_unit k
+
+/-- The unit has dimension one in the bundled category interface. -/
+@[simp] theorem FusionCategory.fpDim_unit (k : Type*) [Field k] [IsAlgClosed k] (C : Type*)
+    [Category* C] [FusionCategory k C] : FusionCategory.fpDim k (𝟙_ C) = 1 :=
+  fusionFPDim_unit k
+
+end CatLib

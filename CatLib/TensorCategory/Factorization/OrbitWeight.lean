@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-19 18:35:05 +08:00
 -/
 module
+public import CatLib.TensorCategory.FPdimValues
 
 public import CatLib.TensorCategory.Factorization.PairWeight
 public import CatLib.TensorCategory.Factorization.OrbitQuotient

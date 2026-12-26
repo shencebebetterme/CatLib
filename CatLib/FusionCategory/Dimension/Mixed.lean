@@ -148,7 +148,7 @@ theorem dimension_evaluation (G : A) (m : M) :
   have val (P : A) : χ (GrothendieckRing.of P) = w P := GrothendieckRing.lift_of ..
   have pos (j : SimpleClass A) : 0 ≤ χ (GrothendieckRing.of j.rep) := by
     rw [val]
-    exact div_nonneg ENNReal.toReal_nonneg (sq_nonneg _)
+    exact div_nonneg (TensorCategory.FrobeniusPerron.FPdim_nonneg _) (sq_nonneg _)
   rw [← fusionFPDim_unique ℂ χ pos G, val]
   exact scale G m
 

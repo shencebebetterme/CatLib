@@ -33,7 +33,7 @@ theorem dimension_of_representing (Z : C)
     rw [← fusionFPDim_map k F (fun X Y => (Functor.Monoidal.μIso F X Y).symm)
       (Functor.Monoidal.εIso F).symm, fusionFPDim_eq_finrank, rep]
   rw [← eq Z,fusionFPDim_sum_simples]
-  unfold fusionGlobalFPDim
+  rw [fusionGlobalFPDim_eq_sum]
   apply Finset.sum_congr rfl
   intro i _
   rw [sq,simple_hom_finrank_swap k,eq]

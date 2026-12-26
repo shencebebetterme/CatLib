@@ -126,7 +126,7 @@ theorem existsUnique_signGrading (C : Type*) [Category* C] [FusionCategory ℂ C
   obtain ⟨p, hp⟩ := exists_positive_symmetry C
   have nat (X : C) : ∃ d : ℕ, fusionFPDim ℂ X = d := by
     obtain ⟨z, hz⟩ := integral_of_symmetric X
-    have nonneg : 0 ≤ fusionFPDim ℂ X := ENNReal.toReal_nonneg
+    have nonneg : 0 ≤ fusionFPDim ℂ X := (TensorCategory.FrobeniusPerron.FPdim_nonneg _)
     rw [hz] at nonneg
     have hz' : 0 ≤ z := by exact_mod_cast nonneg
     exact ⟨z.toNat, by rw [hz, ← Int.cast_natCast, Int.toNat_of_nonneg hz']⟩

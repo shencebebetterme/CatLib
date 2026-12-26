@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-23 23:08:13 +08:00
 -/
 module
+public import CatLib.TensorCategory.FPdimValues
 
 public import CatLib.TensorCategory.Module.Dimension.Regular
 public import CatLib.TensorCategory.RelativeSequence.Dimension

@@ -287,27 +287,6 @@ theorem FusionCategory.isUnimodular : IsUnimodularCategory C := by
   · exact ⟨Projective.of_iso e.symm hP, inferInstance,
       fun q _ _ ↦ ⟨q ≫ e.inv, inferInstance, by simp⟩⟩
 
-variable [IsAlgClosed k]
-
-/-- For a fusion category the general projective-cover FP dimension agrees with
-the fusion-matrix dimension. With identity covers, the matrices coincide. -/
-theorem finiteTensorFPDim_eq_fusionFPDim (X : C) :
-    FiniteTensorCategory.fpDim k X = FusionCategory.fpDim k X := by
-  change finiteTensorFPDim k X = fusionFPDim k X
-  unfold finiteTensorFPDim
-  rw [SimpleProjectiveCovers.fpDim_congr k _ (FusionCategory.simpleCovers (C := C) k) (Iso.refl X)]
-  rfl
-
-/-- Remark 6.1.8. In a fusion category the projective-weighted dimension is
-the sum of the squares of the simple FP dimensions. -/
-theorem finiteTensorGlobalFPDim_eq_fusionGlobalFPDim :
-    FiniteTensorCategory.globalFPDim k C = FusionCategory.globalFPDim k C := by
-  change finiteTensorGlobalFPDim (C := C) k = fusionGlobalFPDim (C := C) k
-  unfold finiteTensorGlobalFPDim
-  rw [SimpleProjectiveCovers.categoryFPDim_eq k _ (FusionCategory.simpleCovers (C := C) k)]
-  simp only [SimpleProjectiveCovers.categoryFPDim, fusionGlobalFPDim, pow_two]
-  rfl
-
 end Fusion
 
 section Integrals

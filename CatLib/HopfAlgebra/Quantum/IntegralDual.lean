@@ -58,8 +58,7 @@ theorem antipode_toralBinomial (i : ι) (c : ℤ) (t : ℕ) :
     exact (antipode_chevalley D i c t).trans (chevalley_genericBinomial D i c t)
   unfold toralBinomial
   refine (specializedAntipode_apply D _).trans ?_
-  have hneg : specialize D (-1) = -1 := by rw [map_neg (specialize D) 1, map_one]
-  rw [e, map_mul, map_pow, hneg, Algebra.smul_def, map_pow, map_neg _ (1 : k), map_one]
+  rw [e, map_mul, map_pow, specialize_neg_one, Algebra.smul_def, map_pow, map_neg _ (1 : k), map_one]
 
 /-- On the toral part the inverse antipode has the same formula. -/
 theorem inverseAntipode_toralBinomial (i : ι) (c : ℤ) (t : ℕ) :

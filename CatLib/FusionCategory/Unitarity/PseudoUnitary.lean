@@ -105,7 +105,8 @@ theorem pseudoUnitary (C : Type*) [Category* C] [UnitaryFusionCategory C] :
     IsPseudoUnitary C := by
   let := SimpleClass.fintype ℂ C
   refine ⟨fun i => (BalancedCover.comparison (C := C)).app i.rep, ?_⟩
-  unfold categoricalDimOfIso fusionGlobalFPDim
+  unfold categoricalDimOfIso
+  rw [fusionGlobalFPDim_eq_sum]
   rw [Complex.ofReal_sum]
   exact Finset.sum_congr rfl fun i _ =>
     (squaredNorm_eq_fpDim_sq i _).trans (Complex.ofReal_pow _ _).symm
