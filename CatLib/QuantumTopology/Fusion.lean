@@ -8,6 +8,8 @@ module
 public import CatLib.QuantumTopology.Abelian
 public import CatLib.CategoryTheory.Abelian.SemisimpleLength
 public import CatLib.TensorCategory.Braided.Fusion
+public import Canon.Lemmas.TensorCat.EndScalar
+import CatLib.TensorCategory.Semisimple.SimpleTensorUnit
 
 /-! # Fusion category comparison
 
@@ -57,5 +59,17 @@ theorem isFusion [FusionCategory k C] : TensorCat.IsFusion k C :=
     isSemisimpleObject := fun X =>
       (semisimple_iff C X).mpr (IsMultifusionCategory.semisimple (k := k) X)
     unit_end := IsFusionCategory.unit_scalars (k := k) }
+
+variable {C} in
+/-- Reading a scalar on the tensor unit does not require a braiding. -/
+theorem endScalar [FusionCategory k C] (f : End (𝟙_ C)) :
+    TensorCat.endScalar k f.asHom = (TensorCategory.unitEndEquiv C k).symm f := by
+  let : Simple (𝟙_ C) := RingCategory.simpleUnit k
+  let a := (TensorCategory.unitEndEquiv C k).symm f
+  have e : algebraMap k (End (𝟙_ C)) a = f :=
+    (TensorCategory.unitEndEquiv C k).apply_symm_apply f
+  rw [Algebra.algebraMap_eq_smul_one] at e
+  exact (congrArg (TensorCat.endScalar k) (congrArg End.asHom e).symm).trans
+    (TensorCat.endScalar_smul_id k (id_nonzero _) a)
 
 end CatLib.QuantumTopology

@@ -65,16 +65,6 @@ section Data
 variable (k : Type*) [Field k] {C : Type*} [Category* C] [BraidedFusionCategory k C]
   (r : RibbonStructure C)
 
-theorem endScalar (f : End (𝟙_ C)) :
-    TensorCat.endScalar k f.asHom = (TensorCategory.unitEndEquiv C k).symm f := by
-  let : Simple (𝟙_ C) := RingCategory.simpleUnit k
-  let a := (TensorCategory.unitEndEquiv C k).symm f
-  have e : algebraMap k (End (𝟙_ C)) a = f :=
-    (TensorCategory.unitEndEquiv C k).apply_symm_apply f
-  rw [Algebra.algebraMap_eq_smul_one] at e
-  exact (congrArg (TensorCat.endScalar k) (congrArg End.asHom e).symm).trans
-    (TensorCat.endScalar_smul_id k (id_nonzero _) a)
-
 theorem dimension (i : SimpleClass C) :
     TensorCat.ribbonScalarDim k r.θ ((labels C) i).out = ribbonSimpleDimensionOver k r i := by
   rw [TensorCat.ribbonScalarDim, TensorCat.ribbonDim, trace, endScalar,
