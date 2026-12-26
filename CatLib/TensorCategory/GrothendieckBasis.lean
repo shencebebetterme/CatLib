@@ -140,7 +140,6 @@ theorem ofCoordinates_regularAction (r : GrothendieckRing C) (x : K) :
   induction r using GrothendieckRing.induction_on generalizing x with
   | neg_one => simp
   | of X =>
-    change ofCoordinates (regularAction k (of X) x) = of X * ofCoordinates x
     have e : ofCoordinates.comp (tensorOperator k X) =
         (LinearMap.mul ℤ _ (of X)).comp ofCoordinates := by
       apply objectGrothendieckClass_ext k
