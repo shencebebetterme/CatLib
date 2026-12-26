@@ -33,6 +33,7 @@ of the monodromy loop in the underlying category. -/
 theorem sMatrix_eq_loopTrace (p : PivotalStructure C) (r : RibbonStructure (Center C))
     (ht : CenterTwistInducedBy p r.toBraidingTwist) (i j : SimpleClass (Center C)) :
     r.sMatrix ℂ i j = underlyingPivotalTrace ℂ p i.rep (monodromyLoop p i.rep j.rep) := by
+  rw [r.sMatrix_apply ℂ]
   change ribbonTrace ℂ r _ (doubleBraiding _ _).hom = _
   rw [InductionTrace.ribbonTrace_eq_underlying p r ht]
   apply congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := C)).symm

@@ -25,7 +25,7 @@ variable {G k : Type} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Fintype 
   (h : IsAssociatorCocycle ω)
 
 namespace TwistedGradedVec
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 
 /-- The spherical center twist acts on every homogeneous vector by θ_Z(v_a) = r_a(v_a). -/
 theorem twist_on_flux (Z : Center (TwistedGradedVec ω h)) (a : G)

@@ -24,7 +24,7 @@ open CategoryTheory MonoidalCategory
 set_option backward.isDefEq.respectTransparency false
 universe u
 variable {k G : Type u} [Field k] [Group G]
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 
 /-- Scalar action of a character in each degree. -/
 def characterMap (χ : G →* kˣ) (V : GradedVec k G) : V ⟶ V :=

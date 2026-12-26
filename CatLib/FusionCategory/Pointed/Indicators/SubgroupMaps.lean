@@ -24,7 +24,7 @@ universe u
 variable {G k : Type u} [Group G] [Field k] [Finite G] {ω : G → G → G → kˣ}
     {h : IsAssociatorCocycle ω} {P : SubgroupDatum h} (X : Center (TwistedGradedVec ω h)) (M : Bimod P.alg P.alg)
 
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 /-- The space of degree-preserving families `∏ a, Hom(X_a,Y_a)`. -/
 abbrev Maps := (a : G) → X.1.obj.obj ⟨a⟩ →ₗ[k] M.X.obj.obj ⟨a⟩
 

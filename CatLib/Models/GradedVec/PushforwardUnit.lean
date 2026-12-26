@@ -91,7 +91,7 @@ def lineIso (a : G) : line k (f a) ≅ (functor f).obj (line k a) :=
 
 section
 variable [Group G] [Group H] (F : G →* H)
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 
 /-- The canonical unit isomorphism of the grading pushforward. -/
 def unitIso : 𝟙_ ((Discrete H ⥤ ModuleCat.{u} k)) ≅ (diagram (k := k) F).obj (𝟙_ ((Discrete G ⥤ ModuleCat.{u} k))) :=

@@ -43,13 +43,13 @@ omit [Fintype (SimpleClass C)] in
 theorem ribbonDimension_cyclotomic (i : I) : d i ∈ K := by
   let := BraidedFusionCategory.ofExisting k C
   rw [← QuantumTopology.dimension]
-  exact (QuantumTopology.premodular k r).ribbonScalarDim_mem_maxCyclotomic k _
+  exact (r.premodular k).ribbonScalarDim_mem_maxCyclotomic k _
 
 omit [Fintype (SimpleClass C)] in
 theorem cyclotomicConj_ribbonDimension (i : I) {z : K} (hz : (z : k) = d i) :
     cyclotomicConj k z = z := by
   let := BraidedFusionCategory.ofExisting k C
-  exact (QuantumTopology.premodular k r).cyclotomicConj_ribbonScalarDim k
+  exact (r.premodular k).cyclotomicConj_ribbonScalarDim k
     i (hz.trans (QuantumTopology.dimension k r i).symm)
 
 /-- No modularity or matrix inversion is required for cyclotomicity of S. -/
@@ -110,7 +110,7 @@ theorem gaussSums_cyclotomic :
     positiveGaussSum k r ∈ K ∧ negativeGaussSum k r ∈ K ∧
       ∀ z : K, (z : k) = positiveGaussSum k r → (cyclotomicConj k z : k) = negativeGaussSum k r := by
   let := BraidedFusionCategory.ofExisting k C
-  have p := QuantumTopology.premodular k r
+  have p := r.premodular k
   rw [← QuantumTopology.gaussSum_one, ← QuantumTopology.gaussSum_neg_one]
   exact ⟨p.gaussSum_mem_maxCyclotomic k 1, p.gaussSum_mem_maxCyclotomic k (-1),
     fun _ h => p.cyclotomicConj_gaussSum k 1 h⟩
@@ -119,7 +119,7 @@ theorem gaussSum_ratio_torsion (hm : r.IsModular k) :
     IsOfFinOrder (positiveGaussSum k r / negativeGaussSum k r) := by
   let := BraidedFusionCategory.ofExisting k C
   rw [← QuantumTopology.gaussSum_one, ← QuantumTopology.gaussSum_neg_one]
-  exact ((QuantumTopology.modularCriterion k r).mpr hm).isOfFinOrder_gaussSum_div_gaussSum k
+  exact hm.isOfFinOrder_gaussSum_div_gaussSum k
 
 /-- Complex realization after any embedding of the cyclotomic subfield.
 The unique representation has the normalized Hopf link and the inverse
@@ -135,8 +135,8 @@ theorem exists_cyclotomic_projective_representation (hm : r.IsModular k) (ι : K
   let := BraidedFusionCategory.ofExisting k C
   obtain ⟨s, b, D, z, hs, hb, hd, hz, he, rep⟩ :=
     (TensorCategory.modular_projective_representation_proved r.θ
-      ((QuantumTopology.modularCriterion k r).mpr hm)).2.2 ι
-  exact ⟨s, b, D, z, hs.trans (QuantumTopology.matrixS k r), hb.trans (QuantumTopology.matrixT k r),
+      hm).2.2 ι
+  exact ⟨s, b, D, z, hs, hb.trans (QuantumTopology.matrixT k r),
     hd.trans (QuantumTopology.premodularDim k r), hz, he, rep⟩
 
 end CatLib.FusionCenter

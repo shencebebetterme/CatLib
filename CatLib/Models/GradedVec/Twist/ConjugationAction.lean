@@ -23,7 +23,7 @@ open CategoryTheory MonoidalCategory
 open scoped TensorProduct
 universe u
 variable {k G : Type u} [Field k] [Group G] {ω : G → G → G → kˣ}
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 
 /-- A θ-projective right G-action on a graded vector space. The relation a x = x b
 identifies the transported fibre without choosing a normal form for its index. -/

@@ -48,7 +48,7 @@ theorem sameData (hr : PositiveRibbon r) (hs : PositiveRibbon s) (hm : s.IsModul
   obtain ⟨_, _, f, a, b⟩ := h
   refine ⟨ModularDataEquiv.ofPositive hr hs hm f ?_ ?_⟩
   · intro i j
-    rw [← entry, ← entry, a]
+    exact (a i j).symm
   · intro i
     rw [← twist, ← twist, b]
 

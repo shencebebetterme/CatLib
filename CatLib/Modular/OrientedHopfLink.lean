@@ -46,6 +46,7 @@ theorem simple_encircling (i j : L) :
   obtain ⟨s, hs⟩ := endomorphism_simple_eq_smul_id k
     (pivotalPartialRight r.toBraidingTwist.toPivotal (doubleBraiding i.rep j.rep).hom)
   have e : S i j = s * d i := by
+    rw [r.sMatrix_apply k i j]
     change hopfTraceOver k r i.rep j.rep = _
     rw [hopfTraceOver, ribbonTrace_partialRight_over, ← hs, map_smul]
     rw [smul_eq_mul, ribbonTrace_id_eq_ribbonSimpleDimensionOver]

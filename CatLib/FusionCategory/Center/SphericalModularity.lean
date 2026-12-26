@@ -36,7 +36,7 @@ theorem centerRibbon_isModular_over (k : Type*) [Field k] [IsAlgClosed k] [CharZ
     (ribbonCenterOfSpherical k p hs).IsModular k := by
   let := FusionCategory.center k C
   let := BraidedFusionCategory.ofExisting k (Center C)
-  exact (QuantumTopology.modularCriterion k _).mp (QuantumTopology.centerModular k p hs)
+  exact QuantumTopology.centerModular k p hs
 
 /-- The canonical ribbon induced by a complex spherical pivot makes the Drinfeld center modular. -/
 theorem centerRibbon_isModular [FusionCategory ℂ C] (p : PivotalStructure C) (hs : p.IsSpherical) :

@@ -111,7 +111,7 @@ variable {k G : Type u} [Field k] [Group G] {ω : G → G → G → kˣ}
     (hω : IsAssociatorCocycle ω)
 
 namespace GradedVec
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 local instance normalizationDiagramMonoidalStruct : MonoidalCategoryStruct (Discrete G ⥤ ModuleCat.{u} k) :=
   (diagramConvolution k G).toMonoidalCategoryStruct
 

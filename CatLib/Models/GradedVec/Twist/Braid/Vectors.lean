@@ -18,7 +18,7 @@ set_option backward.isDefEq.respectTransparency false
 universe u
 variable {k G : Type u} [Field k] [Group G] {ω : G → G → G → kˣ}
   {h : IsAssociatorCocycle ω} {X Y Z : Center (TwistedGradedVec ω h)}
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 local notation "C" => Center (TwistedGradedVec ω h)
 
 abbrev underlying (X : Center (TwistedGradedVec ω h)) :=

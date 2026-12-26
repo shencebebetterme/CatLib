@@ -51,9 +51,9 @@ theorem gauge_groupF (γ : G → G → ℂˣ) (ω : G → G → G → ℂˣ) (ω
   funext s t u v x y
   by_cases hc : s + t = x ∧ t + u = y ∧ x + u = v
   · obtain ⟨rfl, rfl, rfl⟩ := hc
-    rw [groupF_of_eq ω' ⟨rfl, rfl, rfl⟩, ← h s t u, Units.val_mul, gauge,
+    rw [groupF_of_eq ω' ⟨rfl, rfl, rfl⟩, ← h s t u, Units.val_mul, FSymbol.gauge,
       groupF_of_eq _ ⟨rfl, rfl, rfl⟩]
-  · rw [gauge, groupF, groupF, ite_eq_right hc, ite_eq_right hc, mul_zero]
+  · rw [FSymbol.gauge, groupF, groupF, ite_eq_right hc, ite_eq_right hc, mul_zero]
 
 /-- Rescaling pointed R-symbols by a gauge that depends on two labels multiplies the braiding
 scalars by the quotient of the gauge and its transpose. -/

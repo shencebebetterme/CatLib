@@ -143,13 +143,9 @@ abbrev ModularFusionCategory.ofModular (k : Type*) [Field k] {C : Type*} [Catego
 
 /-- The categorical S-matrix is a unit for any enumeration of the simple classes. -/
 theorem ModularFusionCategory.isUnit_sMatrix (k : Type*) [Field k] {C : Type*} [Category* C]
-    [M : ModularFusionCategory k C] [ft : Fintype (SimpleClass C)] [dec : DecidableEq (SimpleClass C)] :
-    IsUnit (M.ribbon.sMatrix k) := by
-  apply (Matrix.isUnit_iff_isUnit_det _).2
-  apply isUnit_iff_ne_zero.mpr
-  let ft₀ := @Fintype.ofFinite (SimpleClass C) (FiniteAbelianCategory.finite_simples (k := k) (C := C))
-  rw [Subsingleton.elim ft ft₀, Subsingleton.elim dec (Classical.decEq (SimpleClass C))]
-  exact M.modular
+    [M : ModularFusionCategory k C] [Fintype (SimpleClass C)] [DecidableEq (SimpleClass C)] :
+    IsUnit (M.ribbon.sMatrix k) :=
+  ((TensorCategory.isModular_iff_isUnit_sMatrix k M.ribbon.θ).mp M.modular).2
 
 /-- The conventional name for a modular fusion category. -/
 abbrev ModularTensorCategory := ModularFusionCategory

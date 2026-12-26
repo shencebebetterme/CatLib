@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-26 17:30:14 +08:00
 -/
 module
+public import CatLib.TensorCategory.Modular
 
 public import CatLib.TensorCategory.SimpleClassDuality
 public import CatLib.TensorCategory.Braided.Fusion
@@ -11,7 +12,6 @@ public import CatLib.TensorCategory.UnitScalar
 public import CatLib.Modular.HopfLinkCharacters
 public import CatLib.TensorCategory.Ribbon.MonodromyTrace
 public import CatLib.TensorCategory.TwistScalar
-public import CatLib.TensorCategory.ModularTensorCategory
 public import CatLib.TensorCategory.ModularRelations
 
 /-! # Ribbon dimensions and Hopf link matrices under reindexing
@@ -48,48 +48,10 @@ theorem twist [IsAlgClosed k] (i : SimpleClass C) :
   rw [TensorCategory.twistScalar, ← twistScalar_smul_id k r i]
   exact CatLib.endScalar_smul_id k (id_nonzero i.rep) _
 
-theorem entry (i j : SimpleClass C) :
-    CatLib.TensorCategory.sMatrix k r.θ i j = r.sMatrix k i j := by
-  unfold CatLib.TensorCategory.sMatrix CatLib.TensorCategory.sPairing
-  rw [trace, TensorCategory.endScalar_eq_unitEndEquiv]
-  rfl
-
-theorem matrixS : TensorCategory.sMatrix k r.θ = r.sMatrix k :=
-  Matrix.ext (entry k r)
-
-theorem modular_iff :
-    TensorCategory.IsModularTensorCategory k r.θ ↔ r.IsModular k := by
-  let := SimpleClass.fintype k C
-  constructor
-  · rintro ⟨_, ft, h⟩
-    obtain rfl : ft = SimpleClass.fintype k C := Subsingleton.elim _ _
-    change (r.sMatrix k).det ≠ 0
-    rw [← matrixS]
-    exact ((Matrix.isUnit_iff_isUnit_det _).mp h).ne_zero
-  · intro h
-    refine ⟨⟨AdmitsFusion.ofExisting k C, r.isRibbonTwist⟩, inferInstance, ?_⟩
-    rw [matrixS, Matrix.isUnit_iff_isUnit_det]
-    exact isUnit_iff_ne_zero.mpr h
-
-theorem premodular : CatLib.TensorCategory.IsPremodular k r.θ :=
-  ⟨AdmitsFusion.ofExisting k C, r.isRibbonTwist⟩
-
 theorem premodularDim [Fintype (SimpleClass C)] :
     CatLib.TensorCategory.premodularDim k r.θ = ∑ i : SimpleClass C, ribbonSimpleDimensionOver k r i ^ 2 := by
-  rw [CatLib.TensorCategory.IsPremodular.premodularDim_eq_sum k (premodular k r)]
+  rw [CatLib.TensorCategory.IsPremodular.premodularDim_eq_sum k (r.premodular k)]
   exact Finset.sum_congr rfl fun i _ => congrArg (· ^ 2) (dimension k r i)
-
-theorem modularCriterion :
-    CatLib.TensorCategory.IsModular k r.θ ↔ r.IsModular k := by
-  let := SimpleClass.fintype k C
-  rw [← modular_iff]
-  constructor
-  · intro h
-    exact ⟨h.1, inferInstance, (Matrix.isUnit_iff_isUnit_det _).mpr
-      (CatLib.TensorCategory.IsModular.isUnit_det_sMatrix k h)⟩
-  · rintro ⟨p, _, h⟩
-    exact ⟨p, inferInstance, Matrix.nondegenerate_iff_det_ne_zero.mpr
-      ((Matrix.isUnit_iff_isUnit_det _).mp h).ne_zero⟩
 
 end Data
 end CatLib.QuantumTopology

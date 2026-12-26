@@ -25,7 +25,7 @@ variable {k G H : Type u} [Field k] [Group G] [Group H] (f : G →* H)
 local notation "D" I => Discrete I ⥤ ModuleCat k
 set_option quotPrecheck false in
 local notation "P" => (diagram (k := k) f).obj
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 
 local instance (Γ : Type u) [Group Γ] : MonoidalCategoryStruct (D Γ) :=
   (diagramConvolution k Γ).toMonoidalCategoryStruct

@@ -17,7 +17,7 @@ open CategoryTheory MonoidalCategory
 open scoped Classical
 universe u
 variable {k Γ : Type u} [Field k] [Group Γ]
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 local notation "D" => Discrete Γ ⥤ ModuleCat k
 local notation "w" => (fun _ _ _ : Γ => (1 : kˣ))
 set_option backward.isDefEq.respectTransparency false

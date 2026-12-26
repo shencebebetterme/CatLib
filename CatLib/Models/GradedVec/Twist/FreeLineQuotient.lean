@@ -16,8 +16,8 @@ namespace CatLib.AbelianThreeCocycle
 open CategoryTheory MonoidalCategory FusionCenter GradedVec TwistedGradedVec
   CentralCondensation Limits
 open scoped Classical
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
-  centerRigid Abelian.hasFiniteBiproducts
+open scoped CatLib.GradedVec.Convolution
+attribute [local instance] centerRigid Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4000

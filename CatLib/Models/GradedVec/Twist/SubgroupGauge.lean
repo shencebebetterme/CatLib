@@ -18,7 +18,7 @@ variable {k G : Type u} [Field k] [Group G] {H : Subgroup G} (finite : (H : Set 
   {ψ φ : H → H → kˣ} {ω v : G → G → G → kˣ}
   (h : IsAssociatorCocycle ω) (l : IsAssociatorCocycle v)
   (p : IsSubgroupAlgebraCochain ω H ψ) (s : IsSubgroupAlgebraCochain v H φ)
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 set_option backward.isDefEq.respectTransparency false
 
 /-- On the image algebra, the tensorator multiplies the product by its restriction to H. -/

@@ -24,7 +24,7 @@ namespace CatLib.GradedVec
 
 universe u
 variable {k G : Type u} [CommRing k] [Group G]
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 
 /-- Define a map from a convolution component by specifying a map on every summand. -/
 abbrev convolutionDesc (X Y : Discrete G ⥤ ModuleCat.{u} k) {g : G} {V : ModuleCat k}

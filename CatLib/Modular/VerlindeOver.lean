@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-11 14:49:42 +08:00
 -/
 module
+public import CatLib.TensorCategory.Premodular
 
 public import CatLib.Modular.HopfLinkCharacters
 public import Mathlib.Algebra.Algebra.Spectrum.Basic
@@ -43,14 +44,9 @@ omit [IsAlgClosed k] in
 /-- The unit row of the unnormalized matrix is the dimension character. -/
 theorem sMatrix_vacuum_over (i : L) : S u i = d i := by
   rw [← ribbonTrace_id_eq_ribbonSimpleDimensionOver]
-  let e := fusionUnitClassRepIso (C := C) k
-  have h : (doubleBraiding (u).rep i.rep).hom = 𝟙 _ := by
-    apply (cancel_epi (e.inv ▷ i.rep)).mp
-    simp [doubleBraiding]
-  apply congrArg (TensorCategory.unitEndEquiv (k := k) (C := C)).symm
-  change r.trace (doubleBraiding _ i.rep).hom = r.trace (𝟙 i.rep)
-  rw [h]
-  simpa using (r.trace_conjugate (whiskerRightIso e i.rep ≪≫ λ_ i.rep) (𝟙 _)).symm
+  let := AdmitsFusion.ofExisting k C
+  exact (TensorCategory.sMatrix_unit_left k r.θ i).trans
+    (TensorCategory.endScalar_eq_unitEndEquiv k _)
 
 /-- Spherical duality preserves the dimension of a simple class. -/
 theorem ribbonSimpleDimension_dual_over (i : L) : d (fusionDualClass k i) = d i := by
@@ -90,11 +86,7 @@ include hm
 omit [IsAlgClosed k] in
 /-- Nonsingularity for any enumeration of the simple labels. -/
 theorem isUnit_sMatrix_over : IsUnit S := by
-  apply (Matrix.isUnit_iff_isUnit_det _).2
-  apply isUnit_iff_ne_zero.mpr
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
-  cases Subsingleton.elim ft (Fintype.ofFinite L)
-  exact hm
+  exact ((TensorCategory.isModular_iff_isUnit_sMatrix k r.θ).mp hm).2
 
 /-- EGNO 8.14.5 in CatLib's column convention. Conjugation by `S` diagonalizes
 every fusion matrix in the same basis. -/

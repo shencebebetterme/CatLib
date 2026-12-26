@@ -31,7 +31,7 @@ theorem twist_mul_sMatrix_over (r : RibbonStructure C) (i j : SimpleClass C) :
   simp only [tensorHom_def, MonoidalLinear.smul_whiskerRight, MonoidalLinear.whiskerLeft_smul,
     id_whiskerRight, whiskerLeft_id, Linear.comp_smul,
     Category.comp_id, smul_smul, map_smul, smul_eq_mul]
-  rw [mul_comm (twistScalar k r i) (twistScalar k r j)]
+  rw [mul_comm (twistScalar k r i) (twistScalar k r j), r.sMatrix_apply k]
   rfl
 
 end

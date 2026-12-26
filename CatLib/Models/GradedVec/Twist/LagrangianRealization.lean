@@ -19,8 +19,8 @@ attribute [local instance] rootableByUnitsOfIsAlgClosed
 universe u
 variable {B k : Type u} [CommGroup B] [Field k] [Finite B] {β γ : B → B → B → kˣ}
 open CategoryTheory MonoidalCategory FusionCenter GradedVec TwistedGradedVec PointedBraiding
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
-  centerRigid
+open scoped CatLib.GradedVec.Convolution
+attribute [local instance] centerRigid
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1300000
 set_option maxRecDepth 4000

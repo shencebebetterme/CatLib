@@ -92,7 +92,7 @@ theorem mugerFactorization [CharZero k] (h : IsMugerNondegenerate S.Category) :
 and modularity of the first factor. -/
 theorem premodularFactorization (r : RibbonStructure C) (h : (S.restrictRibbon r).IsModular k) :
     CatLib.TensorCategory.IsDeligneProduct k ((S.property.ι.prod S.centralizer.property.ι) ⋙ tensor C) :=
-  productModular _ _ (centralizer_eq S) r.θ (premodular k r)
+  productModular _ _ (centralizer_eq S) r.θ (r.premodular k)
     (fun X _ => split_of_isAlgClosed C k X)
     ((modularSubcategory_iff S r).mpr h)
 
@@ -102,7 +102,7 @@ theorem modularCentralizer (r : RibbonStructure C) (hm : r.IsModular k)
     (S.centralizer.restrictRibbon r).IsModular k := by
   rw [← modularSubcategory_iff, centralizer_eq]
   exact (CatLib.TensorCategory.isModularSubcategory_centralizer_and_isDeligneProduct_proved
-    r.θ ((modularCriterion k r).mpr hm)
+    r.θ hm
     (fun X _ => split_of_isAlgClosed C k X)
     S.property ((modularSubcategory_iff S r).mpr h)).1
 

@@ -30,7 +30,7 @@ variable {P Q R : GroupTheoreticalCategory hω H ψ hψ} {g i : G}
 set_option backward.isDefEq.respectTransparency false
 
 open GradedVec
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 
 def coordinate (a : H) (v : L a.val ⟶ (Alg).X) : k :=
   (fromLineLinearEquiv (Alg).X a.val v) ⟨a.property⟩

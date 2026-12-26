@@ -34,12 +34,12 @@ variable {G : Type} [Group G] [Fintype G] (ω : mulCocycles₃ G ℂˣ)
 local notation "Z" w => CategoryTheory.Center (CatLib.TensorCategory.VecG ℂ w)
 
 local instance matrixFusion : BraidedFusionCategory ℂ (Z ω) := by
-  let : CatLib.AdmitsFusion ℂ (Z ω) := (isModularTensorCategory_centerTwist ω).1.1
+  let : CatLib.AdmitsFusion ℂ (Z ω) := (isModular_centerTwist ω).1.1
   let := AdmitsFusion.withDuals ℂ (Z ω)
   exact BraidedFusionCategory.ofExisting ℂ _
 
 def matrixRibbon : RibbonStructure (Z ω) :=
-  RibbonStructure.ofTwist (centerTwist ℂ ω) (isModularTensorCategory_centerTwist ω).1.2
+  RibbonStructure.ofTwist (centerTwist ℂ ω) (isModular_centerTwist ω).1.2
 
 theorem matrixPositive : PositiveRibbon (matrixRibbon ω) :=
   (positive_iff (matrixRibbon ω)).mp (isPositiveTwist_centerTwist ω)
@@ -66,7 +66,7 @@ include n m in
 theorem same (h : CatLib.TensorCategory.HaveSameModularData ℂ (centerTwist ℂ ω) (centerTwist ℂ η)) :
     Nonempty (LabelDataEquiv ω.val η.val) := by
   obtain ⟨e⟩ := sameData (matrixPositive ω) (matrixPositive η)
-    ((modular_iff ℂ (matrixRibbon η)).mp (isModularTensorCategory_centerTwist η)) h
+    (isModular_centerTwist η) h
   exact ⟨LabelDataEquiv.ofCenter (cocycle ω) n (cocycle η) m
     (((data ω).trans e).trans (data η).symm)⟩
 

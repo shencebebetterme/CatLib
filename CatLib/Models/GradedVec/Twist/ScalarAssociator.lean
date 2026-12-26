@@ -26,7 +26,7 @@ variable {k G : Type u} [Field k] [Group G]
 local notation "V" => GradedVec k G
 variable {C : Type*} [Category* C] [MonoidalCategory C] (F : GradedVec k G ⥤ C) [F.Full] [F.Faithful]
   (ε : 𝟙_ C ≅ F.obj (𝟙_ (GradedVec k G))) (μ : curriedTensorPre F ≅ curriedTensorPost F)
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 local notation "L" => line k
 local notation "A" => TensorComparison.associator F μ
 

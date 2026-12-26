@@ -16,7 +16,7 @@ noncomputable section
 namespace CatLib.TwistedGradedVec.SubgroupDatum
 open CategoryTheory MonoidalCategory Limits GradedVec GradedVec.SubgroupAlgebra
 open scoped Classical MonObj
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 360000
 set_option maxRecDepth 4096

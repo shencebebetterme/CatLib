@@ -20,7 +20,7 @@ noncomputable section
 namespace CatLib.TwistedGradedVec
 open CategoryTheory MonoidalCategory GradedVec
 open scoped TensorProduct
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 universe u
 variable {G k : Type u} [Group G] [Field k] {ω : G → G → G → kˣ} {h : IsAssociatorCocycle ω}
   {X Y : Center (TwistedGradedVec ω h)} {a b c d x : G}

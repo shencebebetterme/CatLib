@@ -49,8 +49,11 @@ theorem Table.conjugate_exists (U : Table r) (σ : ℂ ≃+* ℂ) :
   have mat (i j : SimpleClass C) :
       let a := r.sMatrix ℂ i j
       letI := conjugate C σ
-      r.sMatrix ℂ i j = σ a :=
-    conjugate_unit_scalar σ (r.trace (doubleBraiding i.rep j.rep).hom)
+      r.sMatrix ℂ i j = σ a := by
+    have h := congrArg σ (r.sMatrix_apply ℂ i j).symm
+    have u := conjugate_unit_scalar σ (r.trace (doubleBraiding i.rep j.rep).hom)
+    letI := conjugate C σ
+    exact (r.sMatrix_apply ℂ i j).trans (u.trans h)
   have sg (i) : σ (sign i) = sign i := by fin_cases i <;> simp [sign]
   obtain ⟨_,A,B,bij,unit,q,da,db,aa,ab,bb,sm,step,cubic⟩ := U
   have qa (i j) := (mat (A i) (A j)).trans

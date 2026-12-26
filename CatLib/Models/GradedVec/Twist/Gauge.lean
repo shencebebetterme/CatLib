@@ -23,7 +23,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 universe u
 namespace GradedVec
 variable {k G : Type u} [CommRing k] [Group G]
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 local notation "D" => Discrete G ⥤ ModuleCat k
 
 /-- Maps out of convolution agree if they agree on every homogeneous `x_a ⊗ y_b`. -/
@@ -117,7 +117,7 @@ end GradedVec
 namespace TwistedGradedVec
 variable {k G : Type u} [Field k] [Group G]
 open GradedVec
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 set_option backward.isDefEq.respectTransparency false
 variable {ω η : G → G → G → kˣ} (hω : IsAssociatorCocycle ω) (hη : IsAssociatorCocycle η)
 

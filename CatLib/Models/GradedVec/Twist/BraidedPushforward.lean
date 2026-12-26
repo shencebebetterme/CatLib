@@ -25,7 +25,7 @@ variable {k G H : Type u} [Field k] [CommGroup G] [CommGroup H] (f : G →* H)
 local notation "D" I => Discrete I ⥤ ModuleCat k
 set_option quotPrecheck false in
 local notation "P" => (diagram (k := k) f).obj
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 
 theorem pushforward_crossing (c : H → H → kˣ) (X Y : D G) :
     Pushforward.tensorHom f X Y ≫ (diagram f).map (crossing (fun a b => c (f a) (f b)) X Y) =

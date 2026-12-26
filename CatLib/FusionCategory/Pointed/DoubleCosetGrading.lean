@@ -38,7 +38,7 @@ local notation "q" => DoubleCoset.mk H H
 
 open GradedVec
 open scoped TensorProduct
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 
 /-- Every free bimodule on a line has a nonzero vector in the generating degree. -/
 theorem free_hasDegree (x : G) : HasDegree (hω := hω) (hψ := hψ) (freeBimod (Alg).X (L x)) x := by

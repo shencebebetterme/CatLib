@@ -53,11 +53,9 @@ include e in
 /-- Reindex both axes by the same bijection. This preserves the determinant. -/
 theorem modular_iff : r.IsModular k ↔ s.IsModular k := by
   let := SimpleClass.fintype k C
-  let := SimpleClass.fintype k D
   have h : r.sMatrix k = (s.sMatrix k).submatrix e.labels e.labels :=
     Matrix.ext e.entry
-  change (r.sMatrix k).det ≠ 0 ↔ (s.sMatrix k).det ≠ 0
-  rw [h, Matrix.det_submatrix_equiv_self]
+  rw [r.isModular_iff_det_ne_zero k, s.isModular_iff_det_submatrix_ne_zero k e.labels, h]
 
 variable [CharZero k]
 

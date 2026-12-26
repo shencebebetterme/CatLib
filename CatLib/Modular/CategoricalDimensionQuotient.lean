@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-07 16:55:53 +08:00
 -/
 module
+public import CatLib.TensorCategory.Premodular
 
 public import CatLib.Modular.Categorification
 public import CatLib.Modular.DimensionQuotient
@@ -54,23 +55,13 @@ theorem coeff_eq_multiplicity (i j t : I) :
   rw [← D.based.basis.equivFun_symm_apply] at eq
   exact congrFun (D.based.basis.equivFun.eq_symm_apply.mp eq) t
 
-omit [Abelian C] [Linear ℂ C] [RigidCategory C] [MonoidalPreadditive C]
-  [IsFusionCategory ℂ C] [Fintype (SimpleClass C)] in
-private theorem doubleBraiding_unit_left {U X : C} (e : U ≅ 𝟙_ C) :
-    (doubleBraiding U X).hom = 𝟙 _ := by
-  apply (cancel_epi (e.inv ▷ X)).mp
-  simp [doubleBraiding]
-
 omit [Fintype (SimpleClass C)] in
 /-- The actual categorical S-matrix has simple ribbon dimensions in its vacuum row. -/
 theorem sMatrix_vacuum (r : RibbonStructure C) (i : SimpleClass C) :
     r.sMatrix ℂ (fusionUnitClass ℂ) i = ribbonTrace ℂ r i.rep (𝟙 _) := by
-  let u := fusionUnitClassRepIso (C := C) ℂ
-  let e := whiskerRightIso u i.rep ≪≫ λ_ i.rep
-  apply congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := C)).symm
-  change r.trace (doubleBraiding _ i.rep).hom = r.trace (𝟙 i.rep)
-  rw [doubleBraiding_unit_left u]
-  simpa using (r.trace_conjugate e (𝟙 _)).symm
+  let := AdmitsFusion.ofExisting ℂ C
+  exact (TensorCategory.sMatrix_unit_left ℂ r.θ i).trans
+    (TensorCategory.endScalar_eq_unitEndEquiv ℂ _)
 
 private theorem vacuum_entry (i : I) :
     D.S D.vacuum i = ribbonTrace ℂ Q.ribbon (Q.indices i).rep (𝟙 _) := by

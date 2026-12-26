@@ -18,8 +18,8 @@ noncomputable section
 namespace CatLib.AbelianThreeCocycle.Marking
 open CategoryTheory MonoidalCategory FusionCenter GradedVec TwistedGradedVec PointedBraiding
 open scoped Classical
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
-  centerRigid braid
+open scoped CatLib.GradedVec.Convolution
+attribute [local instance] centerRigid braid
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 950000
 set_option maxRecDepth 4000

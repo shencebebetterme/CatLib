@@ -32,7 +32,7 @@ local notation "D" => homogeneousLine _ (trivialTwist k Γ)
 namespace SubgroupDatum
 open MonoidalLeftAction GradedVec.SubgroupAlgebra
 open scoped MonoidalLeftAction MonObj
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 variable [Finite Γ] (P : SubgroupDatum (trivialTwist k Γ))
 local notation "B" => P.alg.X
 local notation "M" => RightModules P.alg.X

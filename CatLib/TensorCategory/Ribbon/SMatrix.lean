@@ -29,8 +29,9 @@ theorem FusionCenter.ribbonTrace_id_eq_pivotalDimension (r : RibbonStructure C) 
 
 /-- Cyclicity of the trace allows the two crossings to be read in either order. -/
 theorem RibbonStructure.sMatrix_comm (r : RibbonStructure C) (i j : SimpleClass C) :
-    r.sMatrix k i j = r.sMatrix k j i :=
-  congrArg (TensorCategory.unitEndEquiv (k := k) (C := C)).symm
+    r.sMatrix k i j = r.sMatrix k j i := by
+  rw [r.sMatrix_apply k, r.sMatrix_apply k]
+  exact congrArg (TensorCategory.unitEndEquiv (k := k) (C := C)).symm
     (r.trace_cyclic (β_ i.rep j.rep).hom (β_ j.rep i.rep).hom)
 
 /-- A pair with trivial monodromy contributes the product of its pivotal dimensions. -/
@@ -38,7 +39,7 @@ theorem RibbonStructure.sMatrix_of_centralizes (r : RibbonStructure C) (i j : Si
     (h : Centralizes i.rep j.rep) :
     r.sMatrix k i j = pivotalDimension k r.toBraidingTwist.toPivotal i.rep *
       pivotalDimension k r.toBraidingTwist.toPivotal j.rep := by
-  rw [← pivotalDimension_tensor]
+  rw [← pivotalDimension_tensor, r.sMatrix_apply k]
   change ribbonTrace k r _ (doubleBraiding i.rep j.rep).hom = _
   rw [h, ribbonTrace_id_eq_pivotalDimension]
 

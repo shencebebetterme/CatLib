@@ -30,7 +30,7 @@ local notation "D" => homogeneousLine _ (trivialTwist k Γ)
 namespace Axes
 open MonoidalLeftAction Functor.LaxMonoidal Functor.OplaxMonoidal
 open scoped MonoidalLeftAction
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 local instance : MonoidalCategoryStruct (Discrete G ⥤ ModuleCat k) :=
   (diagramConvolution k G).toMonoidalCategoryStruct
 local instance : MonoidalCategoryStruct (Discrete Γ ⥤ ModuleCat k) :=

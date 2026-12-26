@@ -26,7 +26,7 @@ namespace GradedVec
 
 universe u
 variable {k G : Type u} [CommRing k] [Group G]
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 
 /-- A map on a left-associated triple tensor product is determined by its values on
 homogeneous pure tensors. -/

@@ -27,7 +27,7 @@ universe u
 variable {G k : Type u} [Group G] [Field k] {ω : G → G → G → kˣ}
     (P : TwistedEtaleDatum ω) (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)
     {a b : G}
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 local notation "Vₚ" => P.diagram
 local notation "θ" => doubleTheta ω
 local notation "Γ" => conjugationCochain ω

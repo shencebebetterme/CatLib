@@ -40,7 +40,7 @@ theorem quantumModel_normalizedS (t : DynkinType) (k : ℕ) :
     t.normalizedS k (Weight.vacuum t k) (Weight.vacuum t k) •
       ((RibbonCategory.ribbon (C := m.C)).sMatrix ℂ).submatrix m.labels m.labels =
       t.normalizedS k :=
-  (t.survivingClosed k).alcove_normalizedS (t.quantum_dimension _)
+  Model.ofSurvivingClosed_normalizedS (t.survivingClosed k) (t.quantum_dimension _)
 
 /-- The categorical dimensions of the labelled simples are given by the Weyl sine product. -/
 theorem quantumModel_qdim (t : DynkinType) (k : ℕ) (a : Weight t k) :
@@ -61,6 +61,6 @@ theorem quantumModel_verlinde_finrank (t : DynkinType) (k : ℕ) (a b c : Weight
     let m := quantumModel t k
     t.verlinde k a b c =
       (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
-  (t.survivingClosed k).alcove_verlinde_finrank (t.quantum_dimension _) a b c
+  Model.ofSurvivingClosed_verlinde_finrank (t.survivingClosed k) (t.quantum_dimension _) a b c
 
 end CatLib.WZW

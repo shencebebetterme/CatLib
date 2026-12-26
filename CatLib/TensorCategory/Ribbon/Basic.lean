@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-07 16:48:57 +08:00
 -/
 module
+public import CatLib.TensorCategory.Modular
 public import CatLib.TensorCategory.Ribbon.Structure
 
 public import CatLib.TensorCategory.Module.ModuleBraided
@@ -36,24 +37,60 @@ def symmetricRibbon (C : Type*) [Category* C] [MonoidalCategory C] [SymmetricCat
   tensor X Y := by simp [doubleBraiding]
   ribbon X := by simp
 
+section Matrix
+
+variable (k : Type*) [Field k] [Preadditive C] [Linear k C] [RightRigidCategory C]
+
+/-- The S-matrix of the chosen ribbon structure, with no normalization. -/
+abbrev RibbonStructure.sMatrix (r : RibbonStructure C) :=
+  TensorCategory.sMatrix k r.θ
+
+/-- A ribbon structure is modular when the pairing on simple classes is nondegenerate. -/
+abbrev RibbonStructure.IsModular (r : RibbonStructure C) : Prop :=
+  TensorCategory.IsModular k r.θ
+
+end Matrix
+
 variable [RigidCategory C]
 
 variable (k : Type*) [Field k] [Abelian C] [Linear k C] [MonoidalPreadditive C] [IsFusionCategory k C]
 
-/-- Entry `(i,j)` of the unnormalized S-matrix for the ribbon structure `r`:
-take the ribbon trace of the double braiding of the chosen simple representatives,
-and identify the resulting endomorphism of the tensor unit with a scalar in `k`. -/
-def RibbonStructure.sMatrix (r : RibbonStructure C) : Matrix (SimpleClass C) (SimpleClass C) k :=
-  fun i j ↦ (TensorCategory.unitEndEquiv (C := C) (k := k)).symm
-    (r.trace (doubleBraiding i.rep j.rep).hom)
+/-- Evaluate a Hopf link by identifying the endomorphisms of the unit with the base field. -/
+theorem RibbonStructure.sMatrix_apply (r : RibbonStructure C) (i j : SimpleClass C) :
+    r.sMatrix k i j = (TensorCategory.unitEndEquiv (C := C) (k := k)).symm
+      (r.trace (doubleBraiding i.rep j.rep).hom) :=
+  TensorCategory.endScalar_eq_unitEndEquiv k _
 
-/-- A ribbon fusion category is modular when its S-matrix over `k` is nonsingular.
-The size of the matrix is the number of isomorphism classes of simple objects. -/
-def RibbonStructure.IsModular (r : RibbonStructure C) : Prop := by
+/-- A ribbon fusion category is premodular for its twist. -/
+theorem RibbonStructure.premodular (r : RibbonStructure C) :
+    TensorCategory.IsPremodular k r.θ :=
+  ⟨AdmitsFusion.ofExisting k C, r.isRibbonTwist⟩
+
+/-- Test modularity by the determinant in an arbitrary enumeration of the simple classes. -/
+theorem RibbonStructure.isModular_iff_det_ne_zero (r : RibbonStructure C)
+    [Fintype (SimpleClass C)] [DecidableEq (SimpleClass C)] :
+    r.IsModular k ↔ (r.sMatrix k).det ≠ 0 := by
+  rw [RibbonStructure.IsModular, TensorCategory.isModular_iff_isUnit_sMatrix,
+    Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero, and_iff_right (r.premodular k)]
+
+/-- Compute the modularity determinant on any finite set of simple labels. -/
+theorem RibbonStructure.isModular_iff_det_submatrix_ne_zero (r : RibbonStructure C)
+    {I : Type*} [Fintype I] [DecidableEq I] (e : I ≃ SimpleClass C) :
+    r.IsModular k ↔ ((r.sMatrix k).submatrix e e).det ≠ 0 := by
   classical
-  letI : Finite (SimpleClass C) := FiniteAbelianCategory.finite_simples (k := k)
-  letI := Fintype.ofFinite (SimpleClass C)
-  exact (r.sMatrix k).det ≠ 0
+  let := Fintype.ofEquiv I e
+  rw [r.isModular_iff_det_ne_zero k, Matrix.det_submatrix_equiv_self]
+
+/-- A nonsingular matrix computed from Hopf links with a common normalization
+certifies modularity. The normalization need not be cancelled entry by entry. -/
+theorem RibbonStructure.isModular_of_scaled_sMatrix (r : RibbonStructure C)
+    {I : Type*} [Fintype I] [DecidableEq I] (e : I ≃ SimpleClass C)
+    {a : k} {M : Matrix I I k} (h : a • (r.sMatrix k).submatrix e e = M)
+    (hu : IsUnit M) : r.IsModular k := by
+  apply (r.isModular_iff_det_submatrix_ne_zero k e).mpr
+  have nz := ((Matrix.isUnit_iff_isUnit_det M).mp hu).ne_zero
+  rw [← h, Matrix.det_smul] at nz
+  exact right_ne_zero_of_mul nz
 
 /-- For the simple labels `I` and their dimensions `d`, this is the Gauss sum
 with weight `twist`. Use the inverse twists for the negative Gauss sum. -/

@@ -75,8 +75,7 @@ end EvenData
 theorem factor_dim (r : RibbonStructure C) (A : Sub) (i : SimpleClass A.Category) :
     ribbonSimpleDimension (A.restrictRibbon r) i = ribbonSimpleDimension r (A.simpleEquiv i).1 := by
   have e := A.restrictRibbon_sMatrix r (fusionUnitClass ℂ) i
-  rw [A.unit_label,sMatrix_vacuum_over] at e
-  erw [sMatrix_vacuum_over ℂ (A.restrictRibbon r)] at e
+  rw [A.unit_label, sMatrix_vacuum_over, sMatrix_vacuum_over] at e
   exact e
 
 theorem Modeled.local_move {A : Sub} (m : Modeled r A) (χ : GrothendieckRing C →+* ℂ) :

@@ -22,7 +22,7 @@ variable {k G : Type u} [Field k] [Group G] [Fintype G] {ω : G → G → G → 
   {h : IsAssociatorCocycle ω} {n : IsNormalizedAssociator ω} (M N P : Rep h n)
 local notation "μ" => moduleRepresentation h n
 local notation "Z" => centerFunctor (h := h) (n := n)
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 
 omit [Fintype G] in
 private theorem rebracket (D E J L R : Discrete G ⥤ ModuleCat.{u} k)

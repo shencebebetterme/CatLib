@@ -39,26 +39,26 @@ category. No modular representation or characteristic assumption is needed. -/
 theorem projectiveTwistOrder (hb' : B.val = diagonal t) :
     orderOf (ProjGenLinGroup.mk B) = orderOf (diagonal t) := by
   have e := hb'.trans (matrixTwist k r).symm
-  exact ((premodular k r).orderOf_mk_eq_orderOf_twistMatrix k (B := B) e).trans (twistOrder k r)
+  exact ((r.premodular k).orderOf_mk_eq_orderOf_twistMatrix k (B := B) e).trans (twistOrder k r)
 
 include h ha hb ρ hs ht
 
 theorem projectiveComparison :
     ρ = (TensorCategory.modularRep k r.θ).comp modularReverse := by
-  have hm := (modularCriterion k r).mpr h
+  have hm := h
   exact hm.eq_modularRep_comp_modularReverse k (A' := A) (B' := B)
-    (ha.trans (matrixS k r).symm) (hb.trans (matrixT k r).symm) hs ht
+    ha (hb.trans (matrixT k r).symm) hs ht
 
 /-- The class of the inverse twist retains the exact order of the positive
 diagonal. The unit label rules out a shorter scalar period. -/
 theorem projectiveOrder : orderOf (ρ ModularGroup.T) = orderOf (diagonal t) := by
   rw [projectiveComparison k r h ha hb ρ hs ht, MonoidHom.comp_apply, modularReverse_T,
-    map_inv, orderOf_inv, ((modularCriterion k r).mpr h).orderOf_modularRep_T k, twistOrder]
+    map_inv, orderOf_inv, h.orderOf_modularRep_T k, twistOrder]
 
 /-- The exact level formula for every algebraically closed field of characteristic zero. -/
 theorem projectiveCongruence [CharZero k] (n : ℕ) :
     CongruenceSubgroup.Gamma n ≤ ρ.ker ↔ orderOf (diagonal t) ∣ n := by
-  have hm := (modularCriterion k r).mpr h
+  have hm := h
   constructor
   · rw [← projectiveOrder k r h ha hb ρ hs ht]
     exact ModularGroup.orderOf_map_T_dvd_of_Gamma_le_ker ρ
@@ -69,7 +69,7 @@ theorem projectiveCongruence [CharZero k] (n : ℕ) :
       (modularReverse_mem_Gamma (ModularGroup.Gamma_le_Gamma_of_dvd hn hg))
 
 theorem projectiveFinite [CharZero k] : Finite ρ.range := by
-  have ht' := ((modularCriterion k r).mpr h).isOfFinOrder_diagonal_twistScalar k
+  have ht' := h.isOfFinOrder_diagonal_twistScalar k
   refine ModularGroup.finite_range_of_Gamma_le_ker ρ ht'.orderOf_pos.ne' ?_
   rw [projectiveCongruence k r h ha hb ρ hs ht, twistOrder]
 

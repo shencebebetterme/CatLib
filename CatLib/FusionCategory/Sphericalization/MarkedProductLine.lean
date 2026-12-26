@@ -21,7 +21,7 @@ noncomputable section
 namespace CatLib.BalancedCover
 open CategoryTheory MonoidalCategory GradedVec TwistedGradedVec
 open scoped Classical
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 set_option backward.isDefEq.respectTransparency false
 
 variable (Γ : Type) [Group Γ]

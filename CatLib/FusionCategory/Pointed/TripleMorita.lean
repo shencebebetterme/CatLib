@@ -26,7 +26,7 @@ variable {G k : Type} [Group G] [Field k] [Fintype G] [IsAlgClosed k] [CharZero 
     (X : Center (TwistedGradedVec ω h))
 local notation "R" => Bimod.regular P.alg
 local notation "I" => 𝟙_ (Center (TwistedGradedVec ω h))
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 attribute [local instance] centerRigid fusionCategory_center Abelian.hasFiniteBiproducts
 local notation "D" => GroupTheoreticalCategory h P.H P.ψ P.law
 local notation "E" => GroupTheoreticalCategory.centerEquivalence h P.H P.ψ P.law

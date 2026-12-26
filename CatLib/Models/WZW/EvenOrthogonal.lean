@@ -6,7 +6,6 @@ Created: 2026-12-14 20:52:48 +08:00
 module
 
 public import CatLib.Models.WZW.Alcove
-public import CatLib.Modular.WZW.AlcoveVerlinde
 public import CatLib.Modular.WZW.TypeDClosure
 
 /-! # Even orthogonal WZW models with their normalized S-matrices and fusion coefficients
@@ -33,13 +32,13 @@ theorem quantumD_normalizedS (n k : ℕ) (hn : 4 ≤ n) :
     t.normalizedS k (Weight.vacuum t k) (Weight.vacuum t k) •
       ((RibbonCategory.ribbon (C := m.C)).sMatrix ℂ).submatrix m.labels m.labels =
       t.normalizedS k :=
-  (TypeD.closed hn k).alcove_normalizedS (TypeD.dimension hn _)
+  ofSurvivingClosed_normalizedS (TypeD.closed hn k) (TypeD.dimension hn _)
 
 theorem quantumD_verlinde_finrank (n k : ℕ) (hn : 4 ≤ n)
     (a b c : Weight (DynkinType.D n hn) k) :
     let m := quantumD n k hn
     (DynkinType.D n hn).verlinde k a b c =
       (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
-  (TypeD.closed hn k).alcove_verlinde_finrank (TypeD.dimension hn _) a b c
+  ofSurvivingClosed_verlinde_finrank (TypeD.closed hn k) (TypeD.dimension hn _) a b c
 
 end CatLib.WZW.Model

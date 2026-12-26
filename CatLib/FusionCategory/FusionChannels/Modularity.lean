@@ -68,7 +68,7 @@ theorem sMatrix_of_lines (r : RibbonStructure A.Space) (a b : I) :
       (TensorCategory.unitEndEquiv (C := A.Space) (k := k)).symm
         (r.trace (doubleBraiding (show A.Space from GradedVec.line k a)
           (show A.Space from GradedVec.line k b)).hom) := by
-  unfold RibbonStructure.sMatrix
+  refine (r.sMatrix_apply k _ _).trans ?_
   congr 1
   apply r.trace_doubleBraiding_iso
     (SimpleClass.repOfIso (GradedVec.line k a)) (SimpleClass.repOfIso (GradedVec.line k b))
@@ -103,10 +103,7 @@ theorem isModular_of_line_traces
   let e : I ≃ SimpleClass A.Space := GradedVec.simpleClassEquiv k
   have hS : (r.sMatrix k).submatrix e e = S :=
     A.sMatrix_eq_of_line_traces r R symm crossing Rzero dimension lineTrace S entries
-  let : Finite (SimpleClass A.Space) := FiniteAbelianCategory.finite_simples (k := k)
-  let := Fintype.ofFinite (SimpleClass A.Space)
-  change (r.sMatrix k).det ≠ 0
-  rw [← Matrix.det_submatrix_equiv_self e (r.sMatrix k), hS]
+  rw [r.isModular_iff_det_submatrix_ne_zero k e, hS]
   exact nondegenerate
 
 end FusionChannels.Recoupling

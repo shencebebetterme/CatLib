@@ -22,7 +22,7 @@ universe u
 
 variable {R G : Type u} [CommRing R] [Group G] (A B : PointedForm R G)
 set_option backward.isDefEq.respectTransparency false
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 
 /-- The category over the base ring with the chosen associator. -/
 def Modules (_A : PointedForm R G) := (finiteFree R G).FullSubcategory

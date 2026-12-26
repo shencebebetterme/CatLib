@@ -6,7 +6,6 @@ Created: 2026-12-14 21:12:29 +08:00
 module
 
 public import CatLib.Models.WZW.Alcove
-public import CatLib.Modular.WZW.AlcoveVerlinde
 public import CatLib.Modular.WZW.TypeE6Closure
 public import CatLib.Modular.WZW.TypeE7Closure
 public import CatLib.Modular.WZW.TypeE8Final
@@ -37,14 +36,14 @@ theorem quantumG2_normalizedS (k : ℕ) :
     t.normalizedS k (Weight.vacuum t k) (Weight.vacuum t k) •
       ((RibbonCategory.ribbon (C := m.C)).sMatrix ℂ).submatrix m.labels m.labels =
       t.normalizedS k :=
-  (TypeG.closed k).alcove_normalizedS (TypeG.dimension _)
+  ofSurvivingClosed_normalizedS (TypeG.closed k) (TypeG.dimension _)
 
 theorem quantumG2_verlinde_finrank (k : ℕ)
     (a b c : Weight (DynkinType.G₂) k) :
     let m := quantumG2 k
     (DynkinType.G₂).verlinde k a b c =
       (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
-  (TypeG.closed k).alcove_verlinde_finrank (TypeG.dimension _) a b c
+  ofSurvivingClosed_verlinde_finrank (TypeG.closed k) (TypeG.dimension _) a b c
 
 /-- The F₄ quantum-group construction at all levels. -/
 def quantumF4 (k : ℕ) : Model (.F₄) k :=
@@ -56,14 +55,14 @@ theorem quantumF4_normalizedS (k : ℕ) :
     t.normalizedS k (Weight.vacuum t k) (Weight.vacuum t k) •
       ((RibbonCategory.ribbon (C := m.C)).sMatrix ℂ).submatrix m.labels m.labels =
       t.normalizedS k :=
-  (TypeF.closed k).alcove_normalizedS (TypeF.dimension _)
+  ofSurvivingClosed_normalizedS (TypeF.closed k) (TypeF.dimension _)
 
 theorem quantumF4_verlinde_finrank (k : ℕ)
     (a b c : Weight (DynkinType.F₄) k) :
     let m := quantumF4 k
     (DynkinType.F₄).verlinde k a b c =
       (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
-  (TypeF.closed k).alcove_verlinde_finrank (TypeF.dimension _) a b c
+  ofSurvivingClosed_verlinde_finrank (TypeF.closed k) (TypeF.dimension _) a b c
 
 /-- The E₆ quantum-group construction at all levels. -/
 def quantumE6 (k : ℕ) : Model (.E₆) k :=
@@ -75,14 +74,14 @@ theorem quantumE6_normalizedS (k : ℕ) :
     t.normalizedS k (Weight.vacuum t k) (Weight.vacuum t k) •
       ((RibbonCategory.ribbon (C := m.C)).sMatrix ℂ).submatrix m.labels m.labels =
       t.normalizedS k :=
-  (TypeE6.closed k).alcove_normalizedS (TypeE6.dimension _)
+  ofSurvivingClosed_normalizedS (TypeE6.closed k) (TypeE6.dimension _)
 
 theorem quantumE6_verlinde_finrank (k : ℕ)
     (a b c : Weight (DynkinType.E₆) k) :
     let m := quantumE6 k
     (DynkinType.E₆).verlinde k a b c =
       (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
-  (TypeE6.closed k).alcove_verlinde_finrank (TypeE6.dimension _) a b c
+  ofSurvivingClosed_verlinde_finrank (TypeE6.closed k) (TypeE6.dimension _) a b c
 
 /-- The E₇ quantum-group construction at all levels. -/
 def quantumE7 (k : ℕ) : Model (.E₇) k :=
@@ -94,14 +93,14 @@ theorem quantumE7_normalizedS (k : ℕ) :
     t.normalizedS k (Weight.vacuum t k) (Weight.vacuum t k) •
       ((RibbonCategory.ribbon (C := m.C)).sMatrix ℂ).submatrix m.labels m.labels =
       t.normalizedS k :=
-  (TypeE7.closed k).alcove_normalizedS (TypeE7.dimension _)
+  ofSurvivingClosed_normalizedS (TypeE7.closed k) (TypeE7.dimension _)
 
 theorem quantumE7_verlinde_finrank (k : ℕ)
     (a b c : Weight (DynkinType.E₇) k) :
     let m := quantumE7 k
     (DynkinType.E₇).verlinde k a b c =
       (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
-  (TypeE7.closed k).alcove_verlinde_finrank (TypeE7.dimension _) a b c
+  ofSurvivingClosed_verlinde_finrank (TypeE7.closed k) (TypeE7.dimension _) a b c
 
 /-- The E₈ quantum-group construction at all levels.
 The singleton constructor `quantumE8` continues to denote the level-one model. -/
@@ -114,13 +113,13 @@ theorem quantumE8At_normalizedS (k : ℕ) :
     t.normalizedS k (Weight.vacuum t k) (Weight.vacuum t k) •
       ((RibbonCategory.ribbon (C := m.C)).sMatrix ℂ).submatrix m.labels m.labels =
       t.normalizedS k :=
-  (TypeE8.closed k).alcove_normalizedS (TypeE8.dimension _)
+  ofSurvivingClosed_normalizedS (TypeE8.closed k) (TypeE8.dimension _)
 
 theorem quantumE8At_verlinde_finrank (k : ℕ)
     (a b c : Weight (DynkinType.E₈) k) :
     let m := quantumE8At k
     (DynkinType.E₈).verlinde k a b c =
       (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
-  (TypeE8.closed k).alcove_verlinde_finrank (TypeE8.dimension _) a b c
+  ofSurvivingClosed_verlinde_finrank (TypeE8.closed k) (TypeE8.dimension _) a b c
 
 end CatLib.WZW.Model

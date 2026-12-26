@@ -19,7 +19,7 @@ noncomputable section
 namespace CatLib.TwistedEtaleDatum
 open CategoryTheory MonoidalCategory GradedVec TwistedGradedVec
 open scoped Classical MonObj
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 universe u
 variable {G k : Type u} [Group G] [Field k] {ω : G → G → G → kˣ}
     (P : TwistedEtaleDatum ω) (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)

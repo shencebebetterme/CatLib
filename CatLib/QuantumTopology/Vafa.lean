@@ -40,14 +40,14 @@ theorem andersonMooreVafa {z : k} (hz : z ^ 2 = D) :
   let := BraidedFusionCategory.ofExisting k C
   let := AdmitsFusion.ofExisting k C
   have d := r.intrinsicDim_eq_sum k
-  have h := CatLib.TensorCategory.anderson_moore_vafa_proved r.θ (premodular k r) z (hz.trans d.symm)
+  have h := CatLib.TensorCategory.anderson_moore_vafa_proved r.θ (r.premodular k) z (hz.trans d.symm)
   have e : CatLib.TensorCategory.globalDim k C ^ 2 * z = z ^ 5 := by rw [d, ← hz]; ring
   refine ⟨d ▸ h.1, ?_, ?_⟩
   · intro i
     have t := h.2.1 i
     rwa [twist, e] at t
   · intro hm
-    have g := (h.2.2 ((modularCriterion k r).mpr hm)).2
+    have g := (h.2.2 hm).2
     rw [gaussSum_one, e, mul_right_comm (4 : k)] at g
     exact g
 

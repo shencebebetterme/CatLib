@@ -26,7 +26,7 @@ noncomputable section
 namespace CatLib.TwoCategory.Pointed
 open CategoryTheory MonoidalCategory GradedVec
 open Functor.OplaxMonoidal
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 500000
 universe u

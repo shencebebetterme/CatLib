@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.CentralizerTest
 public import CatLib.FusionCategory.MugerDoubleCentralizer
-public import CatLib.Modular.NormalizedRibbon
+public import CatLib.Modular.NormalizedRibbonComparison
 public import CatLib.Modular.NormalizedSymmetry
 
 /-! # Testing centralization on an entire fusion subcategory
@@ -47,11 +47,7 @@ theorem mem_centralizer_row_iff :
     intro i
     have link : r.sMatrix k z i.val = d i.val * d z * normalizedS k p.iso i.val.rep z.rep := by
       rw [r.sMatrix_comm k z i.val]
-      change quantumDimension k ((doubleBraiding i.val.rep z.rep).hom ≫ p.iso.hom.app _) = _
-      rw [p.tensor]
-      have dim (l : SimpleClass C) : rightDim k p.iso l.rep = d l := rfl
-      simpa only [dim, Iso.trans_hom, tensorIso_hom, Iso.app_hom, Category.assoc] using
-        tensorComparison_link_trace k p.iso i.val.rep z.rep
+      exact BraidedFusionTrace.sMatrix_eq_dims_mul_normalizedS k p.iso r i.val z
     rw [row,fix _ i.property,mul_comm (d z)] at link
     exact mul_left_cancel₀ (mul_ne_zero (ribbonSimpleDimensionOver_ne_zero k r i.val)
       (ribbonSimpleDimensionOver_ne_zero k r z)) (link.symm.trans (mul_one _).symm)

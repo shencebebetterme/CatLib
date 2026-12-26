@@ -29,7 +29,7 @@ namespace CatLib.GradedVec
 universe u
 variable {k G : Type u} [Field k] [Monoid G]
 
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 
 omit [Monoid G] in
 /-- A component outside the support is a zero object of vector spaces. -/

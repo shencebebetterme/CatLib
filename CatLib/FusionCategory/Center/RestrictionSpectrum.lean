@@ -202,7 +202,7 @@ private theorem column (b c l : L) :
     rw [hopfTrace_sum_simples]
     apply Finset.sum_congr rfl
     intro k _
-    rw [mul_comm, swap, sMatrix_swap r k l]
+    rw [mul_comm, swap, sMatrix_swap r k l, r.sMatrix_apply ℂ l k]
     rfl
   have dr : conj D = D := by simp only [map_sum, map_pow, sphericalDimension_real p hs]
   have hd := ribbonDimension_ne_zero r l
@@ -213,7 +213,7 @@ private theorem column (b c l : L) :
   simp_rw [div_mul_eq_mul_div, ← Finset.sum_div]
   rw [eq, map_div₀, dr, ← sMatrix_dual_left, sMatrix_swap r _ l, sMatrix_swap r c l]
   have ht := hopfTrace_tensor r l.rep t.rep c.rep
-  change _ = r.sMatrix ℂ l t * r.sMatrix ℂ l c at ht
+  rw [r.sMatrix_apply ℂ l (fusionDualClass ℂ b), r.sMatrix_apply ℂ l c]
   field_simp
   exact ht
 

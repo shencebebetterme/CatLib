@@ -20,7 +20,7 @@ namespace CatLib
 open CategoryTheory MonoidalCategory GradedVec
 universe u
 variable {k G : Type u} [Field k] [Group G]
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 
 /-- On u_a ⊗ (v_b ⊗ w_c), rebracketing to the left multiplies by ω(a,b,c)⁻¹. -/
 theorem GradedVec.twistAssociator_inv_pureTensor (ω : G → G → G → kˣ)

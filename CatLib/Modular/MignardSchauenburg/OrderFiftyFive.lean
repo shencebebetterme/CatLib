@@ -3,12 +3,12 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Modular
 /-
 The two inflated cocycles on the group of order 55.
 -/
 public import CatLib.Modular.MignardSchauenburg.Inequivalent
 public import CatLib.Modular.MignardSchauenburg.Model
-public import CatLib.TensorCategory.ModularTensorCategory
 
 @[expose] public section
 attribute [local instance] CatLib.FusionCenter.centerRigid
@@ -16,7 +16,7 @@ open CatLib
 /-!
 # The centres of the two twisted groups of order 55
 
-* `isModularTensorCategory_centerTwist`, `isPositiveTwist_centerTwist`: the centre of a twisted
+* `isModular_centerTwist`, `isPositiveTwist_centerTwist`: the centre of a twisted
   finite group is modular and its inherited twist is positive.
 * `isNormalizedMulCocycle₃_inflCocycle`: the inflated cocycles are normalised.
 * `exists_cocycles_order55`: on `ℤ/11 ⋊ ℤ/5`, with the generator multiplying by `3`, there are
@@ -34,19 +34,12 @@ namespace VecG
 variable {G : Type} [Group G] [Finite G] (ω : mulCocycles₃ G ℂˣ)
 
 /-- The centre of a twisted finite group is a modular tensor category. -/
-theorem isModularTensorCategory_centerTwist :
-    IsModularTensorCategory ℂ (centerTwist ℂ ω) := by
-  classical
-  obtain ⟨hpre, hfin, hS⟩ :=
-    isModular_pivotalTwist_drinfeldCenter ℂ ω (Nat.cast_ne_zero.2 Nat.card_pos.ne')
-  let _ := Fintype.ofFinite (SimpleClass (Center (VecG ℂ ω)))
-  exact ⟨hpre, inferInstance, (Matrix.isUnit_iff_isUnit_det _).2
-    (isUnit_iff_ne_zero.2 (Matrix.nondegenerate_iff_det_ne_zero.1 hS))⟩
+theorem isModular_centerTwist : IsModular ℂ (centerTwist ℂ ω) :=
+  isModular_pivotalTwist_drinfeldCenter ℂ ω (Nat.cast_ne_zero.2 Nat.card_pos.ne')
 
 /-- The dimensions of the simple objects of the centre are positive. -/
 theorem isPositiveTwist_centerTwist : IsPositiveTwist (RingHom.id ℂ) (centerTwist ℂ ω) := by
-  refine ⟨(isModular_pivotalTwist_drinfeldCenter ℂ ω
-    (Nat.cast_ne_zero.2 Nat.card_pos.ne')).1, fun a => ⟨Fintype.card (centerι a.rep), ?_, ?_⟩⟩
+  refine ⟨(isModular_centerTwist ω).1, fun a => ⟨Fintype.card (centerι a.rep), ?_, ?_⟩⟩
   · exact Nat.cast_pos.2 (Fintype.card_pos_iff.2 (nonempty_centerι_of_simple a.rep))
   · rw [ribbonScalarDim_center, RingHom.id_apply]
     exact (Complex.ofReal_natCast _).symm

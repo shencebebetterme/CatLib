@@ -41,9 +41,9 @@ local notation "N" => ribbonTwistLevelOver k r
 theorem sMatrix_mem_levelField (hm : r.IsModular k) (i j : I) :
     r.sMatrix k i j ∈ indicatorValueField k N := by
   let := BraidedFusionCategory.ofExisting k C
-  have h := ((QuantumTopology.modularCriterion k r).mpr hm).sMatrix_mem_adjoin k
+  have h := hm.sMatrix_mem_adjoin k
     i j
-  rw [QuantumTopology.entry, ← CatLib.TensorCategory.twistMatrix, QuantumTopology.twistOrder,
+  rw [← CatLib.TensorCategory.twistMatrix, QuantumTopology.twistOrder,
     orderOf_twistMatrix_over] at h
   exact h
 

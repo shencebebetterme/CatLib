@@ -84,4 +84,12 @@ See more: egno-tensor-categories p.241 -/
 def IsModular (θ : 𝟭 C ≅ 𝟭 C) : Prop :=
   IsPremodular k θ ∧ ∃ _ : Finite (SimpleClass C), (sMatrix k θ).Nondegenerate
 
+/-- For an enumerated set of labels, nondegeneracy of the Hopf link
+pairing is equivalent to invertibility of its matrix. -/
+theorem isModular_iff_isUnit_sMatrix [Fintype (SimpleClass C)] [DecidableEq (SimpleClass C)]
+    (θ : 𝟭 C ≅ 𝟭 C) :
+    IsModular k θ ↔ IsPremodular k θ ∧ IsUnit (sMatrix k θ) := by
+  rw [Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero, ← Matrix.nondegenerate_iff_det_ne_zero]
+  exact ⟨fun ⟨p, _, h⟩ => ⟨p, h⟩, fun ⟨p, h⟩ => ⟨p, inferInstance, h⟩⟩
+
 end CatLib.TensorCategory

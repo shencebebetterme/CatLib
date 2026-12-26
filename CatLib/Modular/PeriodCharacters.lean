@@ -36,6 +36,7 @@ theorem sMatrix_mem_of_period (i j : SimpleClass C) : r.sMatrix k i j ∈ E := b
   have ha : a ^ n = 1 := by
     have h := (show Commute a b from ab.trans ba.symm).mul_pow n
     rwa [ab, hb, one_pow, mul_one, eq_comm] at h
+  rw [r.sMatrix_apply k i j]
   change ribbonTrace k r _ a.asHom ∈ E
   rw [ribbonTrace_eq_sum_multiplicity_trace]
   refine E.sum_mem fun l _ => E.mul_mem (dim l) ?_

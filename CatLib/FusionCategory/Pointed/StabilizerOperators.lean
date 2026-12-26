@@ -24,7 +24,7 @@ open GroupTheoreticalCategory TwistedGradedVec TwistedGradedVec.SubgroupDatum
 open GroupIndicator MonoidalLeftAction
 open scoped MonoidalLeftAction Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 260000
 set_option maxRecDepth 5000

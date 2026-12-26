@@ -24,7 +24,7 @@ universe u
 variable {G k : Type u} [Group G] [Field k] {ω : G → G → G → kˣ}
   {h : IsAssociatorCocycle ω} {L : Center (TwistedGradedVec ω h)} [MonObj L]
   (B : GradedPoint L) (n : IsNormalizedAssociator ω) {a b : G}
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 local notation "r" => centralTransport L
 local notation "c" => rightConjugation
 local notation "θ" => doubleTheta ω

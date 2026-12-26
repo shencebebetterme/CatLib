@@ -3,12 +3,12 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Modular
 /-
 Proofs that modular categories are not determined by their modular data.
 -/
 public import CatLib.Modular.MignardSchauenburg.Inequivalent
 public import CatLib.Modular.MignardSchauenburg.Model
-public import CatLib.TensorCategory.ModularTensorCategory
 public import Mathlib.Basic.Complex.Basic
 
 @[expose] public section

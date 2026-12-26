@@ -41,7 +41,7 @@ theorem centerProduct (r : RibbonStructure C) (hm : r.IsModular k) :
   have : TraceSpherical C := ⟨r.isTraceSpherical⟩
   have h : CatLib.TensorCategory.IsModular k (CatLib.TensorCategory.pivotalTwist C pivotalIso pivotalIso_naturality) := by
     rw [ribbon_pivotalTwist r]
-    exact (modularCriterion k r).mpr hm
+    exact hm
   have e := CatLib.TensorCategory.isDeligneProduct_drinfeldCenter_of_isModular_proved h
   exact (@e.2 (inferInstanceAs (Preadditive (Center C))) (inferInstanceAs (Linear k (Center C)))
     ⟨fun f g => rfl, fun a f => rfl⟩).1

@@ -54,7 +54,7 @@ local notation "R" => Mon.X (regular N)
 
 section
 open GradedVec GradedVec.SubgroupAlgebra
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 
 theorem commutative : IsCommMonObj R := by
   constructor

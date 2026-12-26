@@ -165,8 +165,8 @@ theorem smul_sMatrix_eq :
   let f := e.trans (labelEquiv S ss)
   let E := TensorCategory.unitEndEquiv (C := D) (k := k)
   ext i j
-  change a • E.symm (R.trace (doubleBraiding (f i).rep (f j).rep).hom) = M i j
-  rw [← map_smul, E.symm_apply_eq]
+  change a • R.sMatrix k (f i) (f j) = M i j
+  rw [R.sMatrix_apply k, ← map_smul, E.symm_apply_eq]
   apply End.ext
   apply (P).ι.map_injective
   change a • (r.trace (doubleBraiding (f i).rep.obj (f j).rep.obj).hom).asHom =
@@ -187,12 +187,8 @@ theorem isModular_of_trace (hu : IsUnit M) :
   let (i : SimpleClass C) := projective_of_semisimple ss i.rep
   let := monoidal S ss h
   let := ribbonFusion k S ss h r
-  let : Finite (SimpleClass (D)) := Finite.of_equiv _ (labelEquiv S ss)
-  let := Fintype.ofFinite (SimpleClass (D))
-  have nz := ((Matrix.isUnit_iff_isUnit_det M).mp hu).ne_zero
-  rw [← smul_sMatrix_eq k S ss h r e V p a M links, Matrix.det_smul,
-    Matrix.det_submatrix_equiv_self] at nz
-  exact right_ne_zero_of_mul nz
+  exact RibbonStructure.isModular_of_scaled_sMatrix k _ (e.trans (labelEquiv S ss))
+    (smul_sMatrix_eq k S ss h r e V p a M links) hu
 
 /-- A modular tensor category on the supported full subcategory. -/
 @[instance_reducible] def modular (hu : IsUnit M) : ModularTensorCategory k (D) :=

@@ -15,7 +15,7 @@ noncomputable section
 namespace CatLib.GradedVec.Total
 open CategoryTheory MonoidalCategory Pushforward
 open scoped TensorProduct Classical
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 4096

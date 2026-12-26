@@ -16,7 +16,7 @@ namespace CatLib.GradedVec
 open CategoryTheory MonoidalCategory
 universe u
 variable {k G : Type u} [Field k] [Group G]
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 local notation "L" => line k
 
 omit [Group G] in

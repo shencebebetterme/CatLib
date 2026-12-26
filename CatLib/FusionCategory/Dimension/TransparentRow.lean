@@ -6,7 +6,7 @@ Created: 2026-12-12 05:25:52 +08:00
 module
 
 public import CatLib.FusionCategory.Dimension.CategoricalAmbient
-public import CatLib.Modular.NormalizedRibbon
+public import CatLib.Modular.NormalizedRibbonComparison
 
 /-! # The dimension-weighted Hopf link outside the Müger center -/
 
@@ -39,11 +39,7 @@ theorem ribbonRowSum_of_not_transparent (i : SimpleClass C) (outside : ¬ ∀ Y,
         (pivotal_dual_component p (Iso.ext (pivotal_unit_component p)) j.rep))
   have link (j : SimpleClass C) : r.sMatrix k i j = d j * d i * normalizedS k p.iso j.rep i.rep := by
     rw [r.sMatrix_comm k i j]
-    change quantumDimension k ((doubleBraiding j.rep i.rep).hom ≫ p.iso.hom.app (j.rep ⊗ i.rep)) = _
-    rw [p.tensor]
-    have dim (l : SimpleClass C) : rightDim k p.iso l.rep = d l := rfl
-    simpa only [dim, Iso.trans_hom, tensorIso_hom, Iso.app_hom, Category.assoc] using
-      tensorComparison_link_trace k p.iso j.rep i.rep
+    exact sMatrix_eq_dims_mul_normalizedS k p.iso r j i
   change ∑ j : SimpleClass C, d j * (r.sMatrix k i j / d i) = 0
   refine Eq.trans ?_ vanish
   unfold ClosedSimpleClasses.weightedColumn

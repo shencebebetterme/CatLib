@@ -24,7 +24,7 @@ set_option backward.isDefEq.respectTransparency false
 variable {k G : Type u} [Field k] [CommGroup G] {ω : G → G → G → kˣ} (hω : IsAssociatorCocycle ω)
 local notation "V" => TwistedGradedVec ω hω
 local notation "L" => line k
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 
 local instance : MonoidalCategoryStruct (Discrete G ⥤ ModuleCat k) := (diagramConvolution k G).toMonoidalCategoryStruct
 

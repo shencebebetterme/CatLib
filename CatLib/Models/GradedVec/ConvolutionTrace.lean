@@ -20,7 +20,7 @@ noncomputable section
 namespace CatLib.GradedVec
 open CategoryTheory MonoidalCategory
 open scoped Classical TensorProduct
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 universe u
 variable {G k : Type u} [Group G] [Field k] (V W : Discrete G ⥤ ModuleCat.{u} k)
   {a b c d g : G}

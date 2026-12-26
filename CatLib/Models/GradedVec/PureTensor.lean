@@ -22,7 +22,7 @@ namespace CatLib.GradedVec
 universe u
 variable {k G : Type u} [CommRing k] [Monoid G]
 
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 
 /-- The tensor of `x` of degree `a` and `y` of degree `b` lies in degree `g = a * b`. -/
 def pureTensor (X Y : Discrete G ⥤ ModuleCat.{u} k) {a b g : G} (h : a * b = g)

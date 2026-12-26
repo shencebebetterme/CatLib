@@ -25,7 +25,7 @@ variable {G k : Type u} [Group G] [Field k] [Fintype G] {ω : G → G → G → 
     (X : Center (TwistedGradedVec ω h))
 local notation "R" => Bimod.regular P.alg
 local notation "I" => 𝟙_ (Center (TwistedGradedVec ω h))
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 
 variable (T : DoubleTriple ω)
 

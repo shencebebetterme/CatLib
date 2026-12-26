@@ -26,7 +26,7 @@ variable {k G : Type u} [Field k] [Group G] (H : Subgroup G) (finite : (H : Set 
   (ψ : H → H → kˣ) (hψ : IsSubgroupAlgebraCochain ω H ψ)
 local notation "A" => algebra H finite ψ hψ hω
 local notation "V" => ObjectProperty.FullSubcategory.obj (supportedLines k (H : Set G) finite)
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 
 /-- Scale each homogeneous line by the value of the character. -/
 def characterEnd (χ : H →* kˣ) : A ⟶ A :=

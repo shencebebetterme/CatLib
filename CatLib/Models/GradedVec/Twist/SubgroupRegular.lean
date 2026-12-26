@@ -23,7 +23,7 @@ open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 universe u
 variable {k G : Type u} [Field k] [Group G] (H : Subgroup G) (finite : (H : Set G).Finite)
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 local notation "D" => Discrete G ⥤ ModuleCat k
 local notation "Vₕ" => ObjectProperty.FullSubcategory.obj (supportedLines k (H : Set G) finite)
 variable (ψ : H → H → kˣ)

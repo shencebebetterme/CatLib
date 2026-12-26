@@ -44,8 +44,7 @@ theorem scalar_trace (r : RibbonStructure A.Space) {X : Recoupled A} (f : X ⟶ 
 theorem sMatrix_entry (r : RibbonStructure A.Space) (i j : SimpleClass (Recoupled A)) :
     (ribbon A r).sMatrix ℂ i j =
       r.sMatrix ℂ (SimpleClass.mapEquivalence (forget A) i) (SimpleClass.mapEquivalence (forget A) j) := by
-  unfold RibbonStructure.sMatrix
-  rw [scalar_trace]
+  rw [RibbonStructure.sMatrix_apply ℂ, r.sMatrix_apply ℂ, scalar_trace]
   apply congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := A.Space)).symm
   exact r.trace_doubleBraiding_iso (SimpleClass.mapRepIso (forget A) i).symm
     (SimpleClass.mapRepIso (forget A) j).symm
@@ -68,12 +67,9 @@ theorem sMatrix_numbered (r : RibbonStructure A.Space) {J : Type*} (e : J ≃ Si
 theorem isModular (r : RibbonStructure A.Space) (h : r.IsModular ℂ) : (ribbon A r).IsModular ℂ := by
   classical
   letI : Finite (SimpleClass A.Space) := FiniteAbelianCategory.finite_simples (k := ℂ)
-  letI : Finite (SimpleClass (Recoupled A)) := FiniteAbelianCategory.finite_simples (k := ℂ)
   letI := Fintype.ofFinite (SimpleClass A.Space)
-  letI := Fintype.ofFinite (SimpleClass (Recoupled A))
-  change ((ribbon A r).sMatrix ℂ).det ≠ 0
-  let e := numbering A (Equiv.refl (SimpleClass A.Space))
-  rw [← Matrix.det_submatrix_equiv_self e, sMatrix_numbered]
-  exact h
+  let e := Equiv.refl (SimpleClass A.Space)
+  rw [(ribbon A r).isModular_iff_det_submatrix_ne_zero ℂ (numbering A e), sMatrix_numbered]
+  exact (r.isModular_iff_det_submatrix_ne_zero ℂ e).mp h
 
 end CatLib.GradedHilbert.Recoupled

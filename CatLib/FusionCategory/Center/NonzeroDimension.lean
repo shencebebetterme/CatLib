@@ -55,7 +55,6 @@ theorem sphericalCenterRibbon_modular (h : p.IsSpherical) :
     (sphericalCenterRibbon k p h).IsModular k := by
   let := FusionCategory.ofExisting k (Center C)
   let := BraidedFusionCategory.ofExisting k (Center C)
-  apply (QuantumTopology.modularCriterion k _).mp
   rw [← FusionCategory.intrinsicDim_eq k C (fun i => p.iso.app i.rep)] at nz
   exact (QuantumTopology.centerModularGaussSums k p h nz).1
 

@@ -24,8 +24,8 @@ namespace CatLib.TwistedEtaleDatum
 open CategoryTheory MonoidalCategory GradedVec TwistedGradedVec FusionCenter
 open scoped Classical MonObj CategoryTheory.Obj
 set_option backward.isDefEq.respectTransparency false
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
-  centerRigid FusionCategory.center
+open scoped CatLib.GradedVec.Convolution
+attribute [local instance] centerRigid FusionCategory.center
 
 section
 universe u

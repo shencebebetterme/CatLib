@@ -20,7 +20,7 @@ namespace CatLib.GradedVec
 open CategoryTheory CategoryTheory.MonoidalCategory
 universe u
 variable {G k : Type u} [Group G] [Field k]
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 
 /-- On k_a ⊗ k_b ⊗ k_c the two associators satisfy α^ω = ω(a,b,c) • α. -/
 theorem twistAssociator_lines (ω : G → G → G → kˣ) (a b c : G) :

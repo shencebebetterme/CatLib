@@ -6,7 +6,6 @@ Created: 2026-12-14 20:34:30 +08:00
 module
 
 public import CatLib.Models.WZW.Alcove
-public import CatLib.Modular.WZW.AlcoveVerlinde
 public import CatLib.Modular.WZW.TypeADimension
 public import CatLib.Modular.WZW.TypeCClosure
 
@@ -34,14 +33,14 @@ theorem quantumA_normalizedS (n k : ℕ) [NeZero n] :
     t.normalizedS k (Weight.vacuum t k) (Weight.vacuum t k) •
       ((RibbonCategory.ribbon (C := m.C)).sMatrix ℂ).submatrix m.labels m.labels =
       t.normalizedS k :=
-  (TypeA.closed (NeZero.pos n) k).alcove_normalizedS (TypeA.dimension (NeZero.pos n) _)
+  ofSurvivingClosed_normalizedS (TypeA.closed (NeZero.pos n) k) (TypeA.dimension (NeZero.pos n) _)
 
 theorem quantumA_verlinde_finrank (n k : ℕ) [NeZero n]
     (a b c : Weight (DynkinType.A n (NeZero.pos n)) k) :
     let m := quantumA n k
     (DynkinType.A n (NeZero.pos n)).verlinde k a b c =
       (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
-  (TypeA.closed (NeZero.pos n) k).alcove_verlinde_finrank (TypeA.dimension (NeZero.pos n) _) a b c
+  ofSurvivingClosed_verlinde_finrank (TypeA.closed (NeZero.pos n) k) (TypeA.dimension (NeZero.pos n) _) a b c
 
 theorem quantumC_normalizedS (n k : ℕ) (hn : 2 ≤ n) :
     let t := DynkinType.C n hn
@@ -49,13 +48,13 @@ theorem quantumC_normalizedS (n k : ℕ) (hn : 2 ≤ n) :
     t.normalizedS k (Weight.vacuum t k) (Weight.vacuum t k) •
       ((RibbonCategory.ribbon (C := m.C)).sMatrix ℂ).submatrix m.labels m.labels =
       t.normalizedS k :=
-  (TypeC.closed hn k).alcove_normalizedS (TypeC.dimension hn _)
+  ofSurvivingClosed_normalizedS (TypeC.closed hn k) (TypeC.dimension hn _)
 
 theorem quantumC_verlinde_finrank (n k : ℕ) (hn : 2 ≤ n)
     (a b c : Weight (DynkinType.C n hn) k) :
     let m := quantumC n k hn
     (DynkinType.C n hn).verlinde k a b c =
       (Module.finrank ℂ (m.line c ⟶ m.line a ⊗ m.line b) : ℂ) :=
-  (TypeC.closed hn k).alcove_verlinde_finrank (TypeC.dimension hn _) a b c
+  ofSurvivingClosed_verlinde_finrank (TypeC.closed hn k) (TypeC.dimension hn _) a b c
 
 end CatLib.WZW.Model

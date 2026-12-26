@@ -213,7 +213,7 @@ end Families
 
 section Lines
 open GradedVec TwistedGradedVec
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 variable {k G : Type u} [Field k] [CommGroup G]
 
 theorem line_groupOfSimples [Finite G] (v : cocycles G kˣ) :

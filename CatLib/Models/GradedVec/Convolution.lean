@@ -141,4 +141,15 @@ def convolutionUnitAtOne : (𝟙_ (Discrete G ⥤ ModuleCat.{u} k)).obj ⟨1⟩ 
   classical
   exact GradedObject.Monoidal.tensorUnit₀ (I := Additive G) (C := ModuleCat k)
 
+namespace Convolution
+/-- Select the tensor operations along with the associator and unitors.
+Diagrams also have a pointwise tensor, which has its own direct instance
+of `MonoidalCategoryStruct`. -/
+scoped instance diagramConvolutionStruct :
+    MonoidalCategoryStruct (Discrete G ⥤ ModuleCat.{u} k) :=
+  (diagramConvolution k G).toMonoidalCategoryStruct
+
+attribute [scoped instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+
+end Convolution
 end CatLib.GradedVec

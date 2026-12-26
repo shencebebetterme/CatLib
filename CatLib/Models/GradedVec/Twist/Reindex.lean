@@ -21,7 +21,7 @@ open CategoryTheory CategoryTheory.MonoidalCategory
 universe u
 variable {G H k : Type u} [Group G] [Group H] [Field k]
 namespace GradedVec
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 local notation "D" => Discrete H ⥤ ModuleCat k
 variable (e : G ≃* H) (ω : H → H → H → kˣ)
 local notation "R" => reindexDiagram e.toEquiv

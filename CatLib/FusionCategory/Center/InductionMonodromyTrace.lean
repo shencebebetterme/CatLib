@@ -110,6 +110,8 @@ theorem induction_twistMonodromy_eq_adjointS (i : L) (V : C) (m : ℕ) :
   intro j _
   have adj : Module.finrank ℂ (j.rep ⟶ Y) = Module.finrank ℂ (j.rep.1 ⟶ V) :=
     (adjointHomLinearEquiv ℂ (inductionAdjunction (C := C) ℂ).2 j.rep V).finrank_eq
+  rw [show hopfTrace r A j.rep = r.sMatrix ℂ (fusionDualClass ℂ i) j from
+    (r.sMatrix_apply ℂ (fusionDualClass ℂ i) j).symm]
   change _ * _ * r.sMatrix ℂ (fusionDualClass ℂ i) j / D =
     conj (r.sMatrix ℂ j i / D) * _
   rw [adj,sMatrix_dual_left,sMatrix_swap r j i,map_div₀]

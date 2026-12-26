@@ -108,6 +108,7 @@ theorem rowSum_eq (A : C) (g : (Skeleton C)ˣ) :
   rw [ribbonTrace_sum_simples, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
+  rw [r.sMatrix_apply k]
   change ribbonTrace k r _ (doubleBraiding (row k g).rep i.rep).hom * _ =
     _ * (_ * ribbonTrace k r i.rep (χ.app i.rep))
   rw [← row_monodromy, simpleScalar_spec k,

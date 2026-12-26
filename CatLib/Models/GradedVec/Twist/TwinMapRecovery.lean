@@ -25,7 +25,7 @@ open scoped Classical MonObj
 universe u
 variable {G k : Type u} [Group G] [Field k] {ω : G → G → G → kˣ}
     {P D : TwistedEtaleDatum ω} {a b x y t : G} {c : G → kˣ}
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 local notation "rc" => rightConjugation
 local notation "θ" => doubleTheta ω
 

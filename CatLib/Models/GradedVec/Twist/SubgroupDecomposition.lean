@@ -30,7 +30,7 @@ local notation "A" => algebra H (Set.toFinite _) ψ hψ hω
 abbrev algebraLine (x : G) : TwistedGradedVec ω hω := GradedVec.line k x
 local notation "L" => algebraLine hω
 local notation "j" => basisInclusion (k := k) H (Set.toFinite _)
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 attribute [local instance] Abelian.hasFiniteBiproducts
 
 omit [Group G] [Finite G] in

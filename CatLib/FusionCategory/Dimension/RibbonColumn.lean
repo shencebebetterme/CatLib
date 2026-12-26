@@ -6,7 +6,7 @@ Created: 2026-12-23 12:54:59 +08:00
 module
 
 public import CatLib.FusionCategory.Dimension.CategoricalAmbient
-public import CatLib.Modular.NormalizedRibbon
+public import CatLib.Modular.NormalizedRibbonComparison
 
 /-! # Dimension-weighted Hopf links over a fusion subcategory -/
 
@@ -49,11 +49,7 @@ theorem ribbon_subcategory_sum (i : SimpleClass C) :
   let p := r.toBraidingTwist.toPivotal
   have link (j : SimpleClass C) : r.sMatrix k i j = d j * d i * normalizedS k p.iso j.rep i.rep := by
     rw [r.sMatrix_comm k i j]
-    change quantumDimension k ((doubleBraiding j.rep i.rep).hom ≫ p.iso.hom.app (j.rep ⊗ i.rep)) = _
-    rw [p.tensor]
-    have dim (l : SimpleClass C) : rightDim k p.iso l.rep = d l := rfl
-    simpa only [dim, Iso.trans_hom, tensorIso_hom, Iso.app_hom, Category.assoc] using
-      tensorComparison_link_trace k p.iso j.rep i.rep
+    exact BraidedFusionTrace.sMatrix_eq_dims_mul_normalizedS k p.iso r j i
   rw [← ribbon_subcategory_dimension r B, ← Finset.sum_filter, ← zero_mul (d i), ← ite_mul, ← B.weightedColumn_eq_ite p.iso,
     Finset.sum_subtype _ (by simp : ∀ j, j ∈ Finset.univ.filter B.mem ↔ B.mem j),
     ClosedSimpleClasses.weightedColumn, Finset.sum_mul]

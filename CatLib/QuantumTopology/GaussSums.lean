@@ -43,7 +43,7 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 theorem gaussSum (ε : ℤˣ) :
     CatLib.TensorCategory.gaussSum k r.θ ε =
       ∑ i : SimpleClass C, twistScalar k r i ^ (ε : ℤ) * ribbonSimpleDimensionOver k r i ^ 2 := by
-  rw [(premodular k r).gaussSum_eq_sum_of_complete k (fun i : SimpleClass C => i.rep)
+  rw [(r.premodular k).gaussSum_eq_sum_of_complete k (fun i : SimpleClass C => i.rep)
     (by
       rintro i j ⟨e⟩
       exact SimpleClass.eq_of_iso e) _ ε]

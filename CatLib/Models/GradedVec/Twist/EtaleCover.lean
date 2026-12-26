@@ -23,7 +23,7 @@ universe u
 variable {G k : Type u} [Group G] [Field k] {ω : G → G → G → kˣ}
     (P : TwistedEtaleDatum ω) (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)
     {a b x t : G}
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 
 /-- The full-support model above P, with both subgroups equal to F. -/
 abbrev cover : TwistedEtaleDatum ω := P.assoc.fullSupport

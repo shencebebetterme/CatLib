@@ -24,10 +24,8 @@ local notation "L" => SimpleClass A
 local notation "GL₁" => GL L ℂ
 
 /-- The unnormalized positive Hopf-link matrix of a modular category as an invertible matrix. -/
-def ribbonHopfGL : GL₁ := GeneralLinearGroup.mkOfDetNeZero (r.sMatrix ℂ) (by
-  let : Finite L := FiniteAbelianCategory.finite_simples (k:=ℂ)
-  cases Subsingleton.elim fl (Fintype.ofFinite L)
-  exact hm)
+def ribbonHopfGL : GL₁ :=
+  GeneralLinearGroup.mkOfDetNeZero (r.sMatrix ℂ) ((r.isModular_iff_det_ne_zero ℂ).mp hm)
 
 include hm in
 /-- Nonsingularity distinguishes the normalized Hopf-link characters. -/

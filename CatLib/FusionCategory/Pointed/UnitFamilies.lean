@@ -27,7 +27,7 @@ local notation "R" => Bimod.regular P.alg
 local notation "I" => 𝟙_ (Center (TwistedGradedVec ω h))
 set_option quotPrecheck false in
 local notation "V" => X.1.obj.obj ⟨1⟩
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 
 theorem regular_scalar (a x : P.H) (p : a.val*x.val=x.val*a.val) (v : fiber (R) a.val) :
     transport (R) x p v = ((P.ψ a x / P.ψ x a : kˣ) : k) • v := by

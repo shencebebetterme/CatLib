@@ -265,7 +265,7 @@ private theorem separate {A : Type*} [Category* A] [Abelian A] [Linear ℂ A]
     {i j : SimpleClass A} (e : ∀ l, r.sMatrix ℂ i l = r.sMatrix ℂ j l) : i = j := by
   let := FiniteAbelianCategory.finite_simples (k := ℂ) (C := A)
   let := Fintype.ofFinite (SimpleClass A)
-  exact rows_injective ((Matrix.isUnit_iff_isUnit_det _).mpr (isUnit_iff_ne_zero.mpr hm)) e
+  exact rows_injective ((TensorCategory.isModular_iff_isUnit_sMatrix ℂ r.θ).mp hm).2 e
 
 set_option maxHeartbeats 1200000 in
 /-- Duality of simple labels for the untwisted double. Inverting the flux

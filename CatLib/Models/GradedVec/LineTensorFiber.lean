@@ -20,7 +20,7 @@ open CategoryTheory MonoidalCategory
 open scoped Classical TensorProduct DirectSum
 universe u
 variable {k G : Type u} [Field k] [Group G]
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 local notation "L" => line k
 
 /-- The inclusion of a single summand V_a ⊗ W_b in the convolution fibre (V ⊗ W)_g is injective. -/

@@ -21,7 +21,7 @@ noncomputable section
 namespace CatLib.TwistedGradedVec
 open CategoryTheory MonoidalCategory GradedVec FusionCenter
 open scoped Classical TensorProduct
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 set_option backward.isDefEq.respectTransparency false
 universe u
 variable {G k : Type u} [Group G] [Field k] {ω : G → G → G → kˣ} {h : IsAssociatorCocycle ω}
@@ -104,7 +104,7 @@ theorem hopfLink_eq_sum (X Y : Center (TwistedGradedVec ω h)) :
 theorem sMatrix_eq_sum (i j : SimpleClass (Center (TwistedGradedVec ω h))) :
     (centerRibbon h).sMatrix ℂ i j =
       ∑ a : G, ∑ b : G, fluxCharacter i.rep a b * fluxCharacter j.rep b a :=
-  hopfLink_eq_sum h i.rep j.rep
+  ((centerRibbon h).sMatrix_apply ℂ i j).trans (hopfLink_eq_sum h i.rep j.rep)
 
 /-- In normalized modular data each commuting-pair contribution has weight 1/|G|. -/
 theorem normalizedS_eq_sum [Fintype (SimpleClass (TwistedGradedVec ω h))]

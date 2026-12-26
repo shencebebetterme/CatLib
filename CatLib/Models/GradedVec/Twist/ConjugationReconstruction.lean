@@ -22,7 +22,7 @@ open CategoryTheory MonoidalCategory GradedVec
 universe u
 variable {k G : Type u} [Field k] [Group G] {ω : G → G → G → kˣ} {h : IsAssociatorCocycle ω}
   (Z : Center (TwistedGradedVec ω h))
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 local notation "L" => GradedVec.line k
 local notation "V" => ObjectProperty.FullSubcategory.obj (Sigma.fst Z)
 

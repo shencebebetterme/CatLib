@@ -25,7 +25,7 @@ universe u
 variable {G k : Type u} [Group G] [Finite G] [Field k] {ω : G → G → G → kˣ}
     {h : IsAssociatorCocycle ω} {L : Center (TwistedGradedVec ω h)} [MonObj L]
     {K : Subgroup G} {ψ : K → K → kˣ} {hψ : IsSubgroupAlgebraCochain ω K ψ}
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 set_option backward.isDefEq.respectTransparency false
 local notation "T" => TwistedGradedVec ω h
 local notation "U" => Center.forget T

@@ -26,7 +26,7 @@ open scoped Classical MonObj
 universe u
 variable {G k : Type u} [Group G] [Field k] {ω : G → G → G → kˣ}
   {h : IsAssociatorCocycle ω} (L : Center (TwistedGradedVec ω h)) [MonObj L]
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 local notation "Vₗ" => ObjectProperty.FullSubcategory.obj (Sigma.fst L)
 
 /-- The degree-a vector space L_a of a central object. -/

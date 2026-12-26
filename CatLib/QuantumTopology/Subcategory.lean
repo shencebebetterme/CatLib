@@ -88,7 +88,6 @@ theorem modularSubcategory_iff (r : RibbonStructure C) :
     CatLib.TensorCategory.IsModularSubcategory k r.θ S.property ↔ (S.restrictRibbon r).IsModular k := by
   let := BraidedFusionCategory.ofExisting k S.Category
   let := AdmitsFusion.ofExisting k C
-  rw [← modularCriterion]
   constructor
   · rintro ⟨_, _, _, d, h⟩
     rw [rightRigid_eq S d] at h

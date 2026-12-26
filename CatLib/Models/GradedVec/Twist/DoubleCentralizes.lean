@@ -53,7 +53,7 @@ theorem reciprocal_scalars_of_tensor_id [Nontrivial V] [Nontrivial W]
 
 end Linear
 namespace TwistedGradedVec
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 set_option backward.isDefEq.respectTransparency false
 variable {k G : Type u} [Field k] [Group G] {ω : G → G → G → kˣ} {h : IsAssociatorCocycle ω}
   (X Y : Center (TwistedGradedVec ω h))

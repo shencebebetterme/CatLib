@@ -38,7 +38,7 @@ theorem matrixDualS : TensorCategory.dualSMatrix k r.θ =
     Matrix.of fun i j : L => S (fusionDualClass k i) j := by
   let := AdmitsFusion.ofExisting k C
   ext i j
-  rw [TensorCategory.dualSMatrix_apply_eq_sMatrix, SimpleClass.dual_eq_fusionDualClass, entry]
+  rw [TensorCategory.dualSMatrix_apply_eq_sMatrix, SimpleClass.dual_eq_fusionDualClass]
   rfl
 
 theorem matrixT : TensorCategory.tMatrix k r.θ = diagonal (fun i : L => (t i)⁻¹) :=
@@ -54,15 +54,15 @@ theorem twistOrder : orderOf (TensorCategory.twistMatrix k r.θ) = orderOf (diag
 theorem modularRelations (h : r.IsModular k) :
     (S * diagonal (fun i : L => (t i)⁻¹)) ^ 3 = negativeGaussSum k r • S ^ 2 ∧
       S ^ 4 = (∑ i : L, ribbonSimpleDimensionOver k r i ^ 2) ^ 2 • (1 : Matrix L L k) := by
-  have m := CatLib.TensorCategory.modular_projective_representation_proved r.θ ((modularCriterion k r).mpr h)
-  exact ⟨by simpa only [matrixS, matrixT, gaussSum_neg_one] using m.1,
-    by simpa only [matrixS, premodularDim] using m.2.1⟩
+  have m := CatLib.TensorCategory.modular_projective_representation_proved r.θ h
+  exact ⟨by simpa only [matrixT, gaussSum_neg_one] using m.1,
+    by simpa only [premodularDim] using m.2.1⟩
 
 /-- Positive twists give a second cubic identity with the other Gauss sum. -/
 theorem dualModularRelation (h : r.IsModular k) :
     let U := Matrix.of fun i j : L => S (fusionDualClass k i) j
     (U * diagonal t) ^ 3 = positiveGaussSum k r • U ^ 2 := by
   simpa only [matrixDualS, matrixTwist, gaussSum_one] using
-    ((modularCriterion k r).mpr h).dualSMatrix_mul_twistMatrix_pow_three k
+    h.dualSMatrix_mul_twistMatrix_pow_three k
 
 end CatLib.QuantumTopology

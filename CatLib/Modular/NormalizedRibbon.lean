@@ -67,9 +67,7 @@ theorem normalizedRibbonMatrix_isUnit_iff : IsUnit H ↔ r.IsModular k := by
       inv_ne_zero (ribbonSimpleDimensionOver_ne_zero k r i)
   rw [e, Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero, det_mul, det_mul,
     mul_ne_zero_iff, mul_ne_zero_iff, and_iff_right nz, and_iff_left nz]
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
-  cases Subsingleton.elim ft (Fintype.ofFinite L)
-  rfl
+  exact (r.isModular_iff_det_ne_zero k).symm
 
 end CatLib.FusionCenter
 

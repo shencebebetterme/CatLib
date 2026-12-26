@@ -26,7 +26,7 @@ namespace CatLib.AbelianThreeCocycle
 open CategoryTheory MonoidalCategory GradedVec TwistedGradedVec
 universe u
 variable {k G H : Type u} [Field k] [CommGroup G] [CommGroup H]
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 
 /-- The finite-dimensional graded spaces of a braided cocycle. -/
 abbrev Vec (v : cocycles G kˣ) := TwistedGradedVec v.val.1 (Laws.pentagon v.property)

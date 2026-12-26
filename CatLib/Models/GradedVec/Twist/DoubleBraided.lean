@@ -67,7 +67,7 @@ instance repMonoidalLinear : MonoidalLinear k (Rep h n) :=
 variable {h n}
 local notation "μ" => moduleRepresentation h n
 local notation "Z" => centerFunctor (h := h) (n := n)
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 variable (M N : Rep h n)
 
 /-- Forget the tensor structure, retaining the given module over the opposite algebra. -/

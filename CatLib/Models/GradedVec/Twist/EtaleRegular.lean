@@ -25,7 +25,7 @@ open scoped Classical
 universe u
 variable {G k : Type u} [Group G] [Field k] {ω : G → G → G → kˣ}
     (P : TwistedEtaleDatum ω) (h : IsAssociatorCocycle ω) (n : IsNormalizedAssociator ω)
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 local notation "Vₚ" => P.diagram
 
 /-- If f_a(x) ≠ 0, every section of degree t supported on xH is a right

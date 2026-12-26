@@ -45,7 +45,7 @@ def degreeIso (a : G N) :
 
 section
 open GradedVec
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 
 theorem central (i : ℕ) : Centralizes (RibbonModel.line (v) (label N i)) R := by
   apply ObjectProperty.hom_ext

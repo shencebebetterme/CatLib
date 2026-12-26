@@ -48,8 +48,9 @@ theorem RibbonStructure.partialMonodromy_simple (i j : SimpleClass C) :
   let p := r.toBraidingTwist.toPivotal
   let m := (doubleBraiding i.rep j.rep).hom
   obtain ⟨s, hs⟩ := endomorphism_simple_eq_smul_id k (pivotalPartialRight p m)
-  have tr : r.sMatrix k i j = ribbonTrace k r i.rep (pivotalPartialRight p m) :=
-    congrArg (TensorCategory.unitEndEquiv (k := k) (C := C)).symm (trace_partial_right p m)
+  have tr : r.sMatrix k i j = ribbonTrace k r i.rep (pivotalPartialRight p m) := by
+    rw [r.sMatrix_apply k]
+    exact congrArg (TensorCategory.unitEndEquiv (k := k) (C := C)).symm (trace_partial_right p m)
   rw [← hs, map_smul, smul_eq_mul, ribbonTrace_id_eq_pivotalDimension] at tr
   have nz : pivotalDimension k r.toPivotal i.rep ≠ 0 := simple_quantumDimension_ne_zero k (X := i.rep) (p.iso.app i.rep)
   rw [tr, mul_div_cancel_right₀ _ nz]
@@ -71,7 +72,7 @@ theorem RibbonStructure.isModular_of_centerFusion [IsFusionCategory k (Center C)
   let F := Center.ofBraided C
   let G := reverseBraided (A := C)
   let d (i : SimpleClass C) := pivotalDimension k p i.rep
-  change (r.sMatrix k).det ≠ 0
+  apply (r.isModular_iff_det_ne_zero k).mpr
   intro singular
   obtain ⟨a, nz, ker⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr singular
   let θ : 𝟭 (Center C) ⟶ 𝟭 (Center C) := {

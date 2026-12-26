@@ -72,7 +72,9 @@ theorem restrictRibbon_trace (r : RibbonStructure C) {X : S.Category} (f : X ⟶
 /-- In the inherited labeling, the S-matrix is the principal submatrix on supported simples. -/
 theorem restrictRibbon_sMatrix (r : RibbonStructure C) (i j : SimpleClass S.Category) :
     (S.restrictRibbon r).sMatrix k i j = r.sMatrix k (S.simpleEquiv i).1 (S.simpleEquiv j).1 := by
-  let z := r.sMatrix k (S.simpleEquiv i).1 (S.simpleEquiv j).1
+  rw [RibbonStructure.sMatrix_apply k, r.sMatrix_apply k]
+  let z := (TensorCategory.unitEndEquiv (C := C) (k := k)).symm
+    (r.trace (doubleBraiding (S.simpleEquiv i).1.rep (S.simpleEquiv j).1.rep).hom)
   apply (TensorCategory.unitEndEquiv (C := S.Category) (k := k)).symm_apply_eq.mpr
   apply End.ext
   apply S.property.ι.map_injective
@@ -88,10 +90,7 @@ theorem restrictRibbon_isModular_iff (r : RibbonStructure C) [DecidableEq (Simpl
     (S.restrictRibbon r).IsModular k ↔
       ((r.sMatrix k).submatrix (Subtype.val (p := S.mem)) Subtype.val).det ≠ 0 := by
   classical
-  let : Finite (SimpleClass S.Category) := FiniteAbelianCategory.finite_simples (k := k)
-  let := Fintype.ofFinite (SimpleClass S.Category)
-  change ((S.restrictRibbon r).sMatrix k).det ≠ 0 ↔ _
-  rw [← Matrix.det_submatrix_equiv_self S.simpleEquiv.symm]
+  rw [(S.restrictRibbon r).isModular_iff_det_submatrix_ne_zero k S.simpleEquiv.symm]
   have block : ((S.restrictRibbon r).sMatrix k).submatrix S.simpleEquiv.symm S.simpleEquiv.symm =
       (r.sMatrix k).submatrix (Subtype.val (p := S.mem)) Subtype.val := by
     ext i j

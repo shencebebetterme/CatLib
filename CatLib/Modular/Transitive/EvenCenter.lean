@@ -39,6 +39,7 @@ theorem transparent {f : L} (fp : fusionFPDim ℂ f.rep = 1)
     let : Simple (f.rep ⊗ i.rep) := simple_obj (tensorLeft f.rep) i.rep
     obtain ⟨a,w⟩ := endomorphism_simple_eq_smul_id ℂ (doubleBraiding f.rep i.rep).hom
     have eq := row i
+    rw [r.sMatrix_apply ℂ] at eq
     change ribbonTrace ℂ r _ (doubleBraiding f.rep i.rep).hom = _ at eq
     rw [← w,map_smul,smul_eq_mul,ribbonTrace_id_eq_pivotalDimension,pivotalDimension_tensor] at eq
     change a * (d f * d i) = _ at eq

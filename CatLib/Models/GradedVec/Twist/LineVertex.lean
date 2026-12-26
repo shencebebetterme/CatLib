@@ -20,7 +20,7 @@ given cocycle, with no additional factor from the choice of basis.
 noncomputable section
 namespace CatLib.TwistedGradedVec
 open CategoryTheory MonoidalCategory GradedVec
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 500000
 

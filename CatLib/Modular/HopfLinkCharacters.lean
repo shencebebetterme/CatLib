@@ -183,7 +183,7 @@ def hopfLinkCharacterOver (i : SimpleClass C) : GrothendieckRing C →+* k := by
 theorem hopfLinkCharacter_simple_over (i j : SimpleClass C) :
     hopfLinkCharacterOver k r i (GrothendieckRing.of j.rep) = r.sMatrix k i j / ribbonTrace k r i.rep (𝟙 i.rep) := by
   unfold hopfLinkCharacterOver
-  rw [GrothendieckRing.lift_of]
+  rw [GrothendieckRing.lift_of, r.sMatrix_apply k]
   rfl
 
 /-- The balancing identity expressed entirely in fusion multiplicities,

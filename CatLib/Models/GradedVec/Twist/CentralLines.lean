@@ -18,8 +18,8 @@ noncomputable section
 namespace CatLib
 open CategoryTheory MonoidalCategory FusionCenter TwistedGradedVec GradedVec
 open scoped Classical
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
-  centerRigid
+open scoped CatLib.GradedVec.Convolution
+attribute [local instance] centerRigid
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 950000
 universe u

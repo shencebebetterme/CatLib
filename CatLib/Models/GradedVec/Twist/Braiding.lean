@@ -22,7 +22,7 @@ namespace CatLib.GradedVec
 open CategoryTheory MonoidalCategory
 universe u
 variable {k G : Type u} [Field k] [CommGroup G]
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 local notation "D" => Discrete G ⥤ ModuleCat k
 
 /-- The homogeneous weighted interchange of the convolution factors. -/

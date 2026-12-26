@@ -15,7 +15,7 @@ namespace CatLib.GradedVec.Reverse
 open CategoryTheory MonoidalCategory
 universe u
 variable {k G : Type u} [Field k] [Group G]
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 local notation "D" => Discrete G ⥤ ModuleCat k
 local notation "w" => (fun _ _ _ : G => (1 : kˣ))
 local notation "R" => reindexDiagram (Equiv.inv G)

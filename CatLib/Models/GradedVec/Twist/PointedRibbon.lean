@@ -164,6 +164,7 @@ theorem sMatrix_eq :
   ext a b
   have he : (ribbon v).sMatrix ℂ (labels v a) (labels v b) =
       ribbonTrace ℂ (ribbon v) _ (doubleBraiding (line v a) (line v b)).hom := by
+    rw [RibbonStructure.sMatrix_apply ℂ]
     apply congrArg (TensorCategory.unitEndEquiv (C := RibbonModel v) (k := ℂ)).symm
     exact (ribbon v).trace_doubleBraiding_iso (SimpleClass.repOfIso (line v a))
       (SimpleClass.repOfIso (line v b))
@@ -176,10 +177,7 @@ theorem sMatrix_eq :
 theorem isModular (hm : (Laws.preMetricForm v.property).IsMetric) :
     (ribbon v).IsModular ℂ := by
   classical
-  let : Finite (SimpleClass (RibbonModel v)) := Finite.of_equiv G (labels v)
-  let := Fintype.ofFinite (SimpleClass (RibbonModel v))
-  change ((ribbon v).sMatrix ℂ).det ≠ 0
-  rw [← Matrix.det_submatrix_equiv_self (labels v), sMatrix_eq]
+  rw [(ribbon v).isModular_iff_det_submatrix_ne_zero ℂ (labels v), sMatrix_eq]
   exact hm.det_ne_zero
 
 /-- The modular tensor category of the metric cocycle `v = (ω,c)`. -/

@@ -45,7 +45,7 @@ instance reindexLinear (e : G ≃ H) : (reindex (k := k) e).functor.Linear k whe
   map_smul _ _ := rfl
 
 variable [Group G] [Group H] (e : G ≃* H)
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 local notation "R" => reindexDiagram e.toEquiv
 variable (X Y : Discrete H ⥤ ModuleCat.{u} k)
 

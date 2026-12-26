@@ -16,7 +16,7 @@ noncomputable section
 namespace CatLib.PrimeProduct.Frame
 open CategoryTheory MonoidalCategory GradedVec TwistedGradedVec TwistedGradedVec.SubgroupDatum
 open scoped Classical IsMulCommutative
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 4096

@@ -81,6 +81,7 @@ theorem trace_double (Y Z : Piece (isFermion i)) :
 theorem s_matrix :
     s.sMatrix ℂ ((L) j) ((L) k) = (if ((A) j).odd && ((A) k).odd then Complex.I else 1) *
       r.sMatrix ℂ j k := by
+  rw [s.sMatrix_apply ℂ, r.sMatrix_apply ℂ]
   refine (compare_trace i h pr ps j k (doubleBraiding _ _).hom
     (doubleBraiding _ _).hom ?_).trans (trace_double i pr _ _)
   simp only [doubleBraiding,Iso.trans_hom,Functor.map_comp,Category.assoc,

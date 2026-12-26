@@ -21,7 +21,7 @@ open CategoryTheory MonoidalCategory GradedVec
 universe u
 variable {k G : Type u} [Field k] [Group G] {ω : G → G → G → kˣ}
   {h : IsAssociatorCocycle ω} (n : IsNormalizedAssociator ω)
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 local notation "D" => Discrete G ⥤ ModuleCat k
 local notation "I" => 𝟙_ (Center (TwistedGradedVec ω h))
 local notation "e₁" => unitVector (k := k) (rfl : (1 : G) = 1)

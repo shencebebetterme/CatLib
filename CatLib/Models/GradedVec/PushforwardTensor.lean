@@ -25,7 +25,7 @@ variable {k G H : Type u} [Field k] [Group G] [Group H] (f : G →* H)
 local notation "D" I => Discrete I ⥤ ModuleCat k
 set_option quotPrecheck false in
 local notation "P" => (diagram (k := k) f).obj
-attribute [local instance] diagramConvolution diagramConvolutionLinear diagramConvolutionPreadditive
+open scoped CatLib.GradedVec.Convolution
 
 def tensorDesc {I J : Type u} (X : I → ModuleCat.{u} k) (Y : J → ModuleCat.{u} k)
     {T : ModuleCat k} (s : ∀ i j, X i ⊗ Y j ⟶ T) : (∐ X) ⊗ (∐ Y) ⟶ T :=

@@ -70,12 +70,8 @@ theorem normalizedS_of_multiplicity :
 
 /-- Nonsingularity follows from the all-type Fourier orthogonality theorem. -/
 theorem isModular_of_multiplicity : (RibbonCategory.ribbon (C := C)).IsModular ℂ := by
-  let : Finite (SimpleClass C) := Finite.of_equiv _ e
-  let := Fintype.ofFinite (SimpleClass C)
-  have nz := ((Matrix.isUnit_iff_isUnit_det _).mp (t.normalizedS_isUnit k)).ne_zero
-  rw [← t.normalizedS_of_multiplicity k e V p tw dim mult, Matrix.det_smul,
-    Matrix.det_submatrix_equiv_self] at nz
-  exact right_ne_zero_of_mul nz
+  exact RibbonStructure.isModular_of_scaled_sMatrix ℂ _ e
+    (t.normalizedS_of_multiplicity k e V p tw dim mult) (t.normalizedS_isUnit k)
 
 /-- The resulting modular category has its original ribbon structure. -/
 @[instance_reducible] def modularOfMultiplicity : ModularTensorCategory ℂ C :=

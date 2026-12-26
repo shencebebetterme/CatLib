@@ -35,10 +35,10 @@ theorem verlindeProduct (a i j : L) :
     S a i * S a j = d a * ∑ l : L, (fusionMultiplicity k i.rep j.rep l.rep : k) * S a l := by
   let := BraidedFusionCategory.ofExisting k C
   let := AdmitsFusion.ofExisting k C
-  have h := (CatLib.TensorCategory.verlinde_formula_premodular_proved r.θ (premodular k r)).1
+  have h := (CatLib.TensorCategory.verlinde_formula_premodular_proved r.θ (r.premodular k)).1
     a i j
-  rw [entry, entry, dimension] at h
-  simpa only [entry] using h
+  rw [dimension] at h
+  exact h
 
 theorem verlindeNormalized (hm : r.IsModular k) {δ : k} (hδ : δ ^ 2 = ∑ i : L, d i ^ 2)
     (i j m : L) :
@@ -47,9 +47,9 @@ theorem verlindeNormalized (hm : r.IsModular k) {δ : k} (hδ : δ ^ 2 = ∑ i :
         (S (fusionUnitClass k) a / δ) := by
   let := BraidedFusionCategory.ofExisting k C
   let := AdmitsFusion.ofExisting k C
-  have h := (CatLib.TensorCategory.verlinde_formula_proved r.θ ((modularCriterion k r).mpr hm) δ
+  have h := (CatLib.TensorCategory.verlinde_formula_proved r.θ hm δ
     (hδ.trans (premodularDim k r).symm)).2.2.2.2.2 i j m
   rw [SimpleClass.dual_eq_fusionDualClass] at h
-  simpa only [entry, fusionUnitClass, SimpleClass.unit] using h
+  simpa only [fusionUnitClass, SimpleClass.unit] using h
 
 end CatLib.QuantumTopology

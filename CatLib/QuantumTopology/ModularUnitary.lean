@@ -34,13 +34,13 @@ theorem modularUnitary (h : r.IsModular ℂ) {z : ℂ}
     (z⁻¹ • U) * (z⁻¹ • U)ᴴ = 1 ∧
     T * Tᴴ = 1 ∧
     ∀ i j : I, IsAlgebraic ℚ ((z⁻¹ • S) i j) ∧ IsAlgebraic ℚ (T i j) := by
-  have hm := (modularCriterion ℂ r).mpr h
+  have hm := h
   have hd := hz.trans (r.intrinsicDim_eq_sum ℂ).symm
   obtain ⟨_, ⟨u,v⟩, a⟩ := CatLib.TensorCategory.sMatrix_tMatrix_unitary_proved r.θ hm z hd
   have hd' := hz.trans (premodularDim ℂ r).symm
   rw [TensorCategory.IsPremodular.premodularDim_eq_sum ℂ hm.1] at hd'
   have w := Matrix.mem_unitaryGroup_iff.mp (hm.inv_smul_sMatrix_mem_unitaryGroup hd')
-  simp only [matrixS, matrixDualS, matrixTwist] at u v w
+  simp only [matrixDualS, matrixTwist] at u v w
   refine ⟨w,u,v, fun i j => ?_⟩
   have x := (a (fusionDualClass ℂ i) j).1
   have y := (a i j).2

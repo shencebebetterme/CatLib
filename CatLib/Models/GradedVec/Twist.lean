@@ -32,7 +32,7 @@ section Diagrams
 variable (k G : Type u) [CommRing k] [Group G]
 variable (ω : G → G → G → kˣ) (hω : IsAssociatorCocycle ω)
 
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 
 /-- Homogeneous tensors compute the twisted associator in every degree. -/
 theorem twistAssociator_homogeneous :
@@ -74,7 +74,7 @@ end Diagrams
 
 variable (k G : Type u) [Field k] [Group G]
 variable (ω : G → G → G → kˣ) (hω : IsAssociatorCocycle ω)
-attribute [local instance] diagramConvolution diagramConvolutionPreadditive diagramConvolutionLinear
+open scoped CatLib.GradedVec.Convolution
 
 /-- Finite graded spaces have the ordinary convolution bifunctor and unit object.
 Only α, λ and ρ change. Their coherence follows by forgetting to graded diagrams. -/
