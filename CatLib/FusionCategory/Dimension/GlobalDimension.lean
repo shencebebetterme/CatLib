@@ -90,7 +90,7 @@ private theorem dimension_matrices [Fintype (SimpleClass C)] [DecidableEq (Simpl
       (∀ i, (Int.castRingHom k).mapMatrix (M i) *ᵥ d = d i • d) ∧
       (∀ i, (Int.castRingHom k).mapMatrix (M i).transpose *ᵥ d = d i • d) := by
   classical
-  choose b hb using (exists_balanced_simple (C := C) k)
+  choose b hb using fun i : SimpleClass C => exists_balanced_simple k i.rep
   obtain ⟨p, he⟩ := exists_natIso_extending_simples k (F := doubleDual C) b
   have hp (i : SimpleClass C) : Balanced (p.app i.rep) := by
     rw [show p.app i.rep = b i from Iso.ext (he i)]

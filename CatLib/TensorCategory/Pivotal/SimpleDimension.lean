@@ -4,6 +4,8 @@ Authors: Ce Shen
 Created: 2026-12-07 16:48:57 +08:00
 -/
 module
+public import CatLib.TensorCategory.LeftRightDual
+public import CatLib.TensorCategory.QuantumTrace.Scalar
 
 public import CatLib.CategoryTheory.Linear.ScaleIso
 public import CatLib.TensorCategory.Pivotal.PivotalTensor
@@ -55,33 +57,17 @@ theorem quantumDimension_conjugate {X Y : C} (e : X ≅ Y)
 def scaleIso {X Y : C} (f : X ≅ Y) (c : k) (hc : c ≠ 0) : X ≅ Y :=
   scaleIsoByUnit (Units.mk0 c hc) f
 
-include k in
-def simpleDoubleDualIso [Fintype (SimpleClass C)] (i : SimpleClass C) : i.rep ≅ (doubleDual C).obj i.rep := by
-  let := simple_rightDual k i.rep
-  let j := fusionDualClass k i
-  let := simple_rightDual k j.rep
-  let e : j.rep ≅ (i.repᘁ : C) := SimpleClass.repOfIso _
-  let e' : (fusionDualClass k j).rep ≅ (j.repᘁ : C) := SimpleClass.repOfIso _
-  exact eqToIso (congrArg SimpleClass.rep (fusionDualClass_involutive k i).symm) ≪≫ e' ≪≫ (dualIso e).symm
+/-- Choose a comparison for each simple class. The existence argument
+works over any ground field and needs no enumeration of the classes. -/
+def simpleDoubleDualIso (i : SimpleClass C) : i.rep ≅ (doubleDual C).obj i.rep := by
+  let := AdmitsMultifusion.ofExisting k C
+  exact (TensorCategory.nonempty_iso_rightDual_rightDual k i.rep).some
 
 /-- Squared norms of simple objects are independent of the choice of
 comparison with the double dual. -/
 theorem squaredNormOfIso_independent {X : C} [Simple X] (s t : X ≅ (doubleDual C).obj X) :
     squaredNormOfIso k s = squaredNormOfIso k t := by
-  obtain ⟨c, hc⟩ := endomorphism_simple_eq_smul_id k (s.hom ≫ t.inv)
-  have ht : c • t.hom = s.hom := by simpa [Linear.smul_comp] using hc =≫ t.hom
-  have hn : c ≠ 0 := by
-    intro h
-    apply id_nonzero X
-    rw [← s.hom_inv_id, ← ht, h, zero_smul, Limits.zero_comp]
-  have he : scaleIso k t c hn = s := Iso.ext ht
-  rw [← he]
-  change (quantumDimensionLinear k X) (c • t.hom) *
-    (quantumDimensionLinear k (Xᘁ : C)) (rightAdjointMate (c⁻¹ • t.inv)) =
-      (quantumDimensionLinear k X) t.hom * (quantumDimensionLinear k (Xᘁ : C)) (rightAdjointMate t.inv)
-  rw [show rightAdjointMate (c⁻¹ • t.inv) = c⁻¹ • rightAdjointMate t.inv by simp [rightAdjointMate],
-    map_smul, map_smul]
-  simp [smul_eq_mul, mul_mul_mul_comm, hn]
+  exact squaredNormOfIso_independent_of_scalar k s t
 
 theorem categoricalDimOfIso_independent
     (s t : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep) :
@@ -93,6 +79,13 @@ theorem categoricalDimOfIso_independent
 /-- Balanced comparisons give the same quantum dimension after dualizing. -/
 def Balanced {X : C} (s : X ≅ (doubleDual C).obj X) : Prop :=
   leftQuantumTrace s.hom = leftQuantumTrace (rightAdjointMate s.inv)
+
+omit [Abelian C] [MonoidalPreadditive C] in
+/-- In a balanced comparison the two oppositely oriented loops agree. -/
+theorem Balanced.trace_eq {X : C} {e : X ≅ (doubleDual C).obj X} (h : Balanced e) :
+    quantumTraceToDoubleDual e.hom = inverseQuantumTrace e.inv := by
+  unfold quantumTraceToDoubleDual
+  rw [inverseQuantumTrace_eq_mate, h]
 
 omit [Abelian C] [MonoidalPreadditive C] in
 theorem Balanced.dual {X : C} {s : X ≅ (doubleDual C).obj X} (hs : Balanced s) :
@@ -108,10 +101,11 @@ theorem simple_quantumDimension_ne_zero {X : C} [Simple X] (s : X ≅ (doubleDua
 
 include k in
 /-- Each simple object has a balanced comparison with its double dual. -/
-theorem exists_balanced_simple [Fintype (SimpleClass C)] (i : SimpleClass C) :
-    ∃ s : i.rep ≅ (doubleDual C).obj i.rep, Balanced s := by
-  let e := simpleDoubleDualIso k i
-  let := simple_rightDual k i.rep
+theorem exists_balanced_simple (X : C) [Simple X] :
+    ∃ s : X ≅ (doubleDual C).obj X, Balanced s := by
+  let := AdmitsMultifusion.ofExisting k C
+  let e := (TensorCategory.nonempty_iso_rightDual_rightDual k X).some
+  let := simple_rightDual k X
   let a := quantumDimension k e.hom
   let b := quantumDimension k (rightAdjointMate e.inv)
   have ha : a ≠ 0 := simple_quantumDimension_ne_zero k e
@@ -122,8 +116,8 @@ theorem exists_balanced_simple [Fintype (SimpleClass C)] (i : SimpleClass C) :
     exact (div_ne_zero hb ha) (by simpa using hc.symm)
   refine ⟨scaleIso k e c hn, ?_⟩
   apply (TensorCategory.unitEndEquiv (k := k) (C := C)).symm.injective
-  change quantumDimensionLinear k i.rep (c • e.hom) =
-    quantumDimensionLinear k (i.repᘁ : C) (rightAdjointMate (c⁻¹ • e.inv))
+  change quantumDimensionLinear k X (c • e.hom) =
+    quantumDimensionLinear k (Xᘁ : C) (rightAdjointMate (c⁻¹ • e.inv))
   rw [show rightAdjointMate (c⁻¹ • e.inv) = c⁻¹ • rightAdjointMate e.inv by simp [rightAdjointMate],
     map_smul, map_smul]
   change c * a = c⁻¹ * b
@@ -134,7 +128,8 @@ omit [IsAlgClosed k] in
 /-- With a balanced comparison, the squared norm is the square of its trace. -/
 theorem squaredNorm_of_balanced {X : C} {s : X ≅ (doubleDual C).obj X} (h : Balanced s) :
     squaredNormOfIso k s = (quantumDimension k s.hom)^2 := by
-  unfold squaredNormOfIso quantumDimension
+  rw [squaredNormOfIso_eq]
+  unfold quantumDimension
   rw [← h, pow_two]
 
 

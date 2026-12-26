@@ -59,8 +59,8 @@ theorem centerIntrinsicDim_of_faithful [IsFusionCategory k (Center C)]
     [IsFusionCategory k (Center B)] (hf : γ.IsFaithful) :
     letI := FusionCategory.ofExisting k (Center C)
     letI := FusionCategory.ofExisting k (Center B)
-    FusionCategory.intrinsicDim k (Center C) =
-      (Fintype.card G : k)^2 * FusionCategory.intrinsicDim k (Center B) := by
+    TensorCategory.globalDim k (Center C) =
+      (Fintype.card G : k)^2 * TensorCategory.globalDim k (Center B) := by
   let := FusionCategory.ofExisting k (Center C)
   let := FusionCategory.ofExisting k (Center B)
   let := SimpleClass.fintype k B

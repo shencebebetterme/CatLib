@@ -90,7 +90,7 @@ theorem Linked.loopDim_eq {X Y : B} [SimpleObject X] [SimpleObject Y] (h : Linke
     loopDim k X = loopDim k Y := by
   let := endFusion k X
   let := endFusion k Y
-  exact FusionCategory.intrinsicDim_morita (h.morita k)
+  exact (h.morita k).intrinsicDim
 
 /-- Dimension of the loops at any representative of a component. -/
 def componentDim : Components k B → k :=

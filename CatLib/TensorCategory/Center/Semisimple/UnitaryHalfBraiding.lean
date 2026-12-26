@@ -69,7 +69,7 @@ theorem exists_evalVia_eq_smul_dagger (hU : U.IsPositiveDefinite) (S : C) [Simpl
       (d : ℂ) • evalVia (ChosenPivotal.pivotalIso S) =
         (w : ℂ) • U.dagger (η_ S (Sᘁ : C)) := by
   have := IsMultifusionCategory.schur ℂ (C := C)
-  have := simple_unit ℂ (C := C)
+  have := RingCategory.simpleUnit ℂ (C := C)
   set η := η_ S (Sᘁ : C) with hη
   have hdim : η ≫ evalVia (ChosenPivotal.pivotalIso S) = (d : ℂ) • 𝟙 (𝟙_ C) := hS
   have hη0 : η ≠ 0 := fun h0 => id_nonzero (𝟙_ C) <| by
@@ -172,7 +172,7 @@ theorem exists_iso_isUnitaryBraided (hU : U.IsPositiveDefinite) (hpos : HasPosit
   have := U.toUnitaryMonoidalCategory
   have := IsMultifusionCategory.schur ℂ (C := C)
   have := FiniteAbelianCategory.finite_simples (k := ℂ) (C := C)
-  have := simple_unit ℂ (C := C)
+  have := RingCategory.simpleUnit ℂ (C := C)
   have : Nonempty (SimpleClass C) := ⟨SimpleClass.of (𝟙_ C)⟩
   cases nonempty_fintype (SimpleClass C)
   choose d hd hdim using fun s : SimpleClass C => hpos s.rep inferInstance

@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.GlobalDim.Theorems
 /-
 Averaging data for multifusion categories.
 -/
@@ -59,17 +60,8 @@ theorem sum_leftTrace_mul_rightTrace_ne_zero_of_complete {ι : Type*} [Fintype �
     (hL : ∀ i, leftTrace (S i) (S' i) (𝟙 (S i)) = dL i • 𝟙 (𝟙_ C))
     (hR : ∀ i, rightTrace (S i) (S' i) (𝟙 (S i)) = dR i • 𝟙 (𝟙_ C)) :
     ∑ i, dL i * dR i ≠ 0 := by
-  classical
   rw [← globalDim_eq_sum_of_complete k S S' hinj hsurj hL hR]
-  have hfin : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C
-  let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
-  have hne : ∀ a : SimpleClass C, Nonempty (a.rep ≅ ((a.repᘁ : C)ᘁ : C)) := fun a =>
-    nonempty_iso_rightDual_rightDual k a.rep
-  have hsq : ∀ a : SimpleClass C, squaredNorm k a.rep = squaredNormOf k (hne a).some := fun a =>
-    squaredNorm_eq_squaredNormOf k a.rep (hne a).some
-  rw [globalDim_eq_finsum, finsum_eq_sum_of_fintype]
-  simp_rw [hsq, squaredNormOf_eq]
-  exact sum_endScalar_quantumTrace_mul_ne_zero k fun a => (hne a).some
+  exact globalDim_ne_zero_proved k C
 
 end Fusion
 

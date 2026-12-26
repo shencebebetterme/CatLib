@@ -131,7 +131,7 @@ theorem exists_inducedModel_isUnitary (hD : IsModularCategory ℂ D) {O : Type w
   have : Finite (SimpleClass D) := FiniteAbelianCategory.finite_simples (k := ℂ)
   have := IsMultifusionCategory.schur ℂ (C := C)
   have := IsMultifusionCategory.schur ℂ (C := D)
-  have := simple_unit ℂ (C := D)
+  have := RingCategory.simpleUnit ℂ (C := D)
   have : Finite (SimpleClass C) := FiniteAbelianCategory.finite_simples (k := ℂ)
   have hM : IsModularCategory ℂ C := by
     refine { isUnit_sMatrix := fun {_} => (isUnit_sMatrix_iff ℂ).2 ⟨sphericalDim_ne_zero, ?_⟩ }

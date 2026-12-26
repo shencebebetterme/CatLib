@@ -4,9 +4,11 @@ Authors: shence
 Created: 2026-12-26 18:20:03 +08:00
 -/
 module
+public import CatLib.TensorCategory.Braided.Fusion
+public import CatLib.TensorCategory.GlobalDimSpherical
+public import CatLib.FusionCategory.Dimension.IntrinsicBasic
 
 public import CatLib.QuantumTopology.GaussSums
-public import CatLib.QuantumTopology.GlobalDimension
 public import CatLib.Modular.SplitCriterion
 import CatLib.Modular.Vafa.Theorems
 
@@ -37,7 +39,7 @@ theorem andersonMooreVafa {z : k} (hz : z ^ 2 = D) :
             (orderOf (positiveGaussSum k r / z) : k))) := by
   let := BraidedFusionCategory.ofExisting k C
   let := AdmitsFusion.ofExisting k C
-  have d := (globalDim k C).trans (r.intrinsicDim_eq_sum k)
+  have d := r.intrinsicDim_eq_sum k
   have h := CatLib.TensorCategory.anderson_moore_vafa_proved r.θ (premodular k r) z (hz.trans d.symm)
   have e : CatLib.TensorCategory.globalDim k C ^ 2 * z = z ^ 5 := by rw [d, ← hz]; ring
   refine ⟨d ▸ h.1, ?_, ?_⟩

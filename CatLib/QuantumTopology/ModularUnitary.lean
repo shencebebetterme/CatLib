@@ -4,9 +4,11 @@ Authors: shence
 Created: 2026-12-26 18:28:51 +08:00
 -/
 module
+public import CatLib.TensorCategory.Braided.Fusion
+public import CatLib.TensorCategory.GlobalDimSpherical
+public import CatLib.FusionCategory.Dimension.IntrinsicBasic
 
 public import CatLib.QuantumTopology.ModularMatrices
-public import CatLib.QuantumTopology.GlobalDimension
 public import Mathlib.LinearAlgebra.UnitaryGroup
 import CatLib.TensorCategory.ModularUnitary.Theorems
 
@@ -33,7 +35,7 @@ theorem modularUnitary (h : r.IsModular ℂ) {z : ℂ}
     T * Tᴴ = 1 ∧
     ∀ i j : I, IsAlgebraic ℚ ((z⁻¹ • S) i j) ∧ IsAlgebraic ℚ (T i j) := by
   have hm := (modularCriterion ℂ r).mpr h
-  have hd := hz.trans ((globalDim ℂ C).trans (r.intrinsicDim_eq_sum ℂ)).symm
+  have hd := hz.trans (r.intrinsicDim_eq_sum ℂ).symm
   obtain ⟨_, ⟨u,v⟩, a⟩ := CatLib.TensorCategory.sMatrix_tMatrix_unitary_proved r.θ hm z hd
   have hd' := hz.trans (premodularDim ℂ r).symm
   rw [TensorCategory.IsPremodular.premodularDim_eq_sum ℂ hm.1] at hd'

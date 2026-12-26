@@ -33,7 +33,7 @@ include k in
 /-- In a pivotal fusion category a morphism all whose composites have trace zero vanishes. -/
 theorem isNondegenerateSpherical_of_isFusionCategory : IsNondegenerateSpherical C := by
   have : HasSchurDecomposition C := IsMultifusionCategory.schur (k := k)
-  have := simple_unit k (C := C)
+  have := RingCategory.simpleUnit k (C := C)
   intro X Y f hf
   refine (isSplittingFamily_simpleRep k).eq_zero_of_forall_comp_eq_zero f fun s u => ?_
   by_contra h

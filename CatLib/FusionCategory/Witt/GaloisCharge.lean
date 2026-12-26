@@ -43,10 +43,7 @@ theorem pivotalGaussSum_conjugate (p : PivotalStructure X.C) :
   refine Finset.sum_congr (by ext; simp) fun i _ => ?_
   rw [map_mul]
   refine congrArg₂ (· * ·) ?_ (balancedTwistScalar_conjugate σ X _ i)
-  unfold squaredNormOfIso
-  rw [map_mul]
-  exact congrArg₂ (· * ·) (conjugate_unit_scalar (C := X.C) σ _)
-    (conjugate_unit_scalar (C := X.C) σ _)
+  exact conjugate_squaredNormOfIso σ (p.iso.app i.rep)
 
 /-- Conjugation commutes with normalization whenever `σ` preserves the
 positive square root of the categorical dimension. -/

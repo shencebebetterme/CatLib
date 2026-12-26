@@ -40,7 +40,7 @@ theorem exists_balanced_comparison :
     ∃ p : 𝟭 C ≅ F, ∀ i : L, Balanced (p.app i.rep) := by
   let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
   let := Fintype.ofFinite L
-  choose s hs using (exists_balanced_simple (C := C) k)
+  choose s hs using fun i : SimpleClass C => exists_balanced_simple k i.rep
   obtain ⟨p, e⟩ := exists_natIso_extending_simples k («F» := F) s
   refine ⟨p, fun i => ?_⟩
   rw [show p.app i.rep = s i from Iso.ext (e i)]
@@ -159,7 +159,8 @@ identification into the complementary factor of its squared norm. -/
 theorem canonicalFourthDual_trace_product {X : C} (φ : X ≅ (F).obj X) :
     quantumDimension k φ.hom * quantumDimension k ((g).hom.app X ≫ (F).map φ.inv) =
       squaredNormOfIso k φ := by
-  unfold quantumDimension squaredNormOfIso
+  simp only [squaredNormOfIso_eq]
+  unfold quantumDimension
   rw [← canonicalFourthDual_trace k]
 
 /-- EGNO 7.21.7 in fourth-dual coordinates. On a simple object, the product

@@ -44,7 +44,7 @@ theorem IsFusionCategory.exists_fin_splittingFamily (k : Type w) [Field k] [IsAl
     [MonoidalPreadditive C] [MonoidalLinear k C] [RigidCategory C] [IsFusionCategory k C] :
     ∃ (n : ℕ) (s : Fin n → C) (i : Fin n), IsSplittingFamily k s ∧ Nonempty (s i ≅ 𝟙_ C) := by
   have : Finite (SimpleClass C) := FiniteAbelianCategory.finite_simples (k := k)
-  have := simple_unit k (C := C)
+  have := RingCategory.simpleUnit k (C := C)
   have := IsMultifusionCategory.schur k (C := C)
   have h := isSplittingFamily_simpleRep k (C := C)
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin (SimpleClass C)

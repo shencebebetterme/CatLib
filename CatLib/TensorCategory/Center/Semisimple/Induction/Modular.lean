@@ -39,7 +39,7 @@ theorem hasTrivialMuegerCentre : HasTrivialMugerCenter (Center C) := by
   have := FiniteAbelianCategory.finite_simples (k := k) (C := C)
   let := Fintype.ofFinite (SimpleClass C)
   have := IsMultifusionCategory.schur k (C := Center C)
-  have := simple_unit k (C := Center C)
+  have := RingCategory.simpleUnit k (C := Center C)
   obtain ⟨u, e, -, hI⟩ := exists_isInduced_rep (k := k) (C := C)
   refine hasTrivialMugerCenter_of_simple fun W _ hW => ?_
   obtain ⟨hhom, n, a, v, htot⟩ := exists_total_of_muegerCentre hI W hW

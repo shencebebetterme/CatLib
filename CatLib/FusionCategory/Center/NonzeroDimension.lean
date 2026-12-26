@@ -86,10 +86,10 @@ theorem sphericalCenterRibbon_negative :
 omit [Fintype (SimpleClass C)] in
 /-- Both signs in R562, expressed intrinsically and independently of any
 enumeration of the original category. -/
-theorem sphericalCenterRibbon_gaussSums_intrinsic (h : FusionCategory.intrinsicDim k C ≠ 0) :
+theorem sphericalCenterRibbon_gaussSums_intrinsic (h : TensorCategory.globalDim k C ≠ 0) :
     let r := sphericalCenterRibbon k p hs
-    positiveGaussSum k r = FusionCategory.intrinsicDim k C ∧
-      negativeGaussSum k r = FusionCategory.intrinsicDim k C := by
+    positiveGaussSum k r = TensorCategory.globalDim k C ∧
+      negativeGaussSum k r = TensorCategory.globalDim k C := by
   let := BraidedFusionCategory.ofExisting k (Center C)
   have s := (QuantumTopology.centerModularGaussSums k p hs h).2
   exact ⟨(QuantumTopology.gaussSum_one k _).symm.trans s.1,

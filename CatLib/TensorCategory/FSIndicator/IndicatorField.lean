@@ -34,6 +34,7 @@ public import Mathlib.Tactic.Module
 public import Mathlib.Tactic.Ring
 
 @[expose] public section
+open CatLib.TensorCategory (globalDim)
 attribute [local instance] CatLib.FusionCenter.centerRigid
 attribute [local instance] CatLib.AdmitsFusion.ofExisting
 open CatLib

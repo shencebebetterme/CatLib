@@ -8,6 +8,7 @@ public import CatLib.Modular.Simple
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 @[expose] public section
+open CatLib.TensorCategory (globalDim)
 attribute [local instance] CatLib.AdmitsFusion.ofExisting
 open CatLib
 /-!
@@ -34,7 +35,7 @@ variable {k C}
 omit [BraidedCategory C] [RibbonStructure C] [IsAlgClosed k] in
 /-- The representative of the class of the unit is isomorphic to the unit. -/
 lemma nonempty_unitClass_iso : Nonempty ((SimpleClass.unit C k).rep ≅ 𝟙_ C) :=
-  have := simple_unit k (C := C)
+  have := RingCategory.simpleUnit k (C := C)
   SimpleClass.rep_iso (𝟙_ C)
 
 omit [IsAlgClosed k] in

@@ -61,4 +61,14 @@ theorem _root_.CatLib.AdmitsMultifusion.nonempty_iso_of_exactPairing [AdmitsMult
   letI := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   AdmitsMultitensor.nonempty_iso_of_exactPairing k X Y Z
 
+include k in
+/-- In a multifusion category over any field, a simple object `X` is isomorphic to its double dual:
+`Xᘁᘁ` is a right dual and `X` is a left dual of the simple object `Xᘁ`. -/
+theorem nonempty_iso_rightDual_rightDual [RightRigidCategory C] [AdmitsMultifusion k C]
+    (X : C) [Simple X] :
+    Nonempty (X ≅ ((Xᘁ : C)ᘁ : C)) := by
+  have : Simple (Xᘁ : C) := AdmitsMultitensor.simple_of_exactPairing k X (Xᘁ : C)
+  obtain ⟨e⟩ := AdmitsMultifusion.nonempty_iso_of_exactPairing k (Xᘁ : C) ((Xᘁ : C)ᘁ : C) X
+  exact ⟨e.symm⟩
+
 end CatLib.TensorCategory

@@ -37,7 +37,7 @@ theorem globalDim_eq_sum_squaredNormOf (k : Type w) [Field k] [IsAlgClosed k]
     (C : Type u) [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]
     [RightRigidCategory C] [AdmitsFusion k C] [Fintype (SimpleClass C)]
     (ψ : ∀ a : SimpleClass C, a.rep ≅ ((a.repᘁ : C)ᘁ : C)) :
-    globalDim k C = ∑ a : SimpleClass C, squaredNormOf k (ψ a) := by
+    globalDim k C = ∑ a : SimpleClass C, squaredNormOfIso k (ψ a) := by
   rw [globalDim_eq_finsum, finsum_eq_sum_of_fintype]
   exact Finset.sum_congr rfl fun a _ => squaredNorm_eq_squaredNormOf k a.rep (ψ a)
 
@@ -48,11 +48,11 @@ theorem exists_monic_aeval_squaredNormOf_out (k : Type w) [Field k] [IsAlgClosed
     (C : Type u) [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]
     [RightRigidCategory C] [AdmitsFusion k C] [Fintype (SimpleClass C)]
     (ψ : ∀ a : SimpleClass C, a.rep ≅ ((a.repᘁ : C)ᘁ : C)) (a : SimpleClass C) :
-    ∃ P : Polynomial ℤ, P.Monic ∧ Polynomial.aeval (squaredNormOf k (ψ a)) P = 0 ∧
+    ∃ P : Polynomial ℤ, P.Monic ∧ Polynomial.aeval (squaredNormOfIso k (ψ a)) P = 0 ∧
       ∀ z : ℂ, Polynomial.aeval z P = 0 → ∃ r : ℝ, 0 ≤ r ∧ z = r := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := C)
-  rw [squaredNormOf_eq]
+  rw [squaredNormOfIso_eq_traces k (ψ a)]
   exact exists_monic_aeval_endScalar_quantumTrace_mul_out k ψ a
 
 /-- **The global dimension is totally positive.**  The global dimension of a fusion category
@@ -75,7 +75,7 @@ theorem isTotallyPositive_globalDim (k : Type w) [Field k] [IsAlgClosed k] [Char
   refine IsTotallyPositiveAlgebraic.sum fun a => ?_
   obtain ⟨P, hP, hroot, hnonneg⟩ := exists_monic_aeval_squaredNormOf_out k C ψ₀ a
   refine .of_nonneg_roots ?_ hP hroot hnonneg
-  rw [squaredNormOf_eq]
+  rw [squaredNormOfIso_eq_traces k (ψ₀ a)]
   exact endScalar_quantumTrace_mul_ne_zero k (ψ₀ a)
 
 end CatLib.TensorCategory

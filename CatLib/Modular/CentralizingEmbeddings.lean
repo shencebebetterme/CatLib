@@ -11,6 +11,7 @@ public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 @[expose] public section
+open CatLib.TensorCategory (globalDim)
 attribute [local instance] CatLib.AdmitsFusion.ofExisting
 open CatLib
 /-! # Two mutually centralizing embeddings bound the rank of a modular category -/

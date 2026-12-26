@@ -43,7 +43,7 @@ theorem adjoint_inside (S : ClosedSimpleClasses ℂ C) [Fintype (SimpleClass S.C
   let u : F.obj Y ≅ (doubleDual C).obj (F.obj Y) := BalancedCover.comparison.app (F.obj Y)
   let v : Y ≅ (doubleDual S.Category).obj Y := BalancedCover.comparison.app Y
   have hi := h Y
-  rw [positiveNorm,normSq_eq Y v] at hi
+  rw [positiveNorm, squaredNorm_eq_of_scalar ℂ v] at hi
   apply subcategory_divisibility_of_squared _ X u
   rw [adjoint_categoricalDim,squaredNormOfIso_map ℂ F v u]
   exact (squared_iff_positive_root _ Y v).mpr hi

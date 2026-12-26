@@ -62,13 +62,13 @@ theorem RibbonStructure.isModular_iff_of_split [Fintype (SimpleClass C)] (s : Is
 
 /-- The intrinsic dimension computes the same sum for any ribbon structure. -/
 theorem RibbonStructure.intrinsicDim_eq_sum [IsAlgClosed k] [Fintype (SimpleClass C)] :
-    FusionCategory.intrinsicDim k C =
+    TensorCategory.globalDim k C =
       ∑ i : SimpleClass C, ribbonSimpleDimensionOver k r i ^ 2 := by
   rw [FusionCategory.intrinsicDim_eq k C (fun i => r.toBraidingTwist.toPivotal.iso.app i.rep)]
   exact spherical_dimension_sum k _ r.isSpherical
 
 theorem RibbonStructure.isModular_iff_intrinsicDim_and_muger [IsAlgClosed k] :
-    r.IsModular k ↔ FusionCategory.intrinsicDim k C ≠ 0 ∧ IsMugerNondegenerate C := by
+    r.IsModular k ↔ TensorCategory.globalDim k C ≠ 0 ∧ IsMugerNondegenerate C := by
   let := SimpleClass.fintype k C
   rw [r.isModular_iff_of_split k (split_of_isAlgClosed (k := k) (C := C)), r.intrinsicDim_eq_sum k]
 

@@ -53,7 +53,7 @@ theorem not_nonempty_iso_unit [Finite (SimpleClass C)] (hpos : HasPositiveDimens
     (hf : IsFermion f) : ¬ Nonempty (f ≅ 𝟙_ C) := by
   rintro ⟨e⟩
   have := hf.simple
-  have := simple_unit ℂ (C := C)
+  have := RingCategory.simpleUnit ℂ (C := C)
   have h := twistScalar_congr (k := ℂ) e
   rw [hf.twistScalar_eq hpos, twistScalar_tensorUnit] at h
   norm_num at h

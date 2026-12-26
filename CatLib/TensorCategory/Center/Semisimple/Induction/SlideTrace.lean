@@ -8,6 +8,7 @@ public import CatLib.TensorCategory.Center.Semisimple.Induction.Fusion
 public import CatLib.TensorCategory.Center.Semisimple.Rotation
 
 @[expose] public section
+open CatLib.TensorCategory (globalDim)
 attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib

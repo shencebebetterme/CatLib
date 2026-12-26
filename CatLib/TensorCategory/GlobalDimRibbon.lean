@@ -42,10 +42,10 @@ variable [BraidedCategory C] [RightRigidCategory C] [IsAlgClosed k] [AdmitsFusio
 every isomorphism `ψ : X ≅ Xᘁᘁ` of a simple object with its double dual the product of the
 quantum traces of `ψ` and of the dual of `ψ⁻¹` is the square of the dimension of `X`. -/
 theorem IsRibbon.squaredNormOf_eq {θ : 𝟭 C ≅ 𝟭 C} (h : IsRibbon θ) {X : C} [Simple X]
-    (ψ : X ≅ ((Xᘁ : C)ᘁ : C)) : squaredNormOf k ψ = ribbonScalarDim k θ X ^ 2 := by
+    (ψ : X ≅ ((Xᘁ : C)ᘁ : C)) : squaredNormOfIso k ψ = ribbonScalarDim k θ X ^ 2 := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := C)
-  rw [CatLib.TensorCategory.squaredNormOf_eq]
+  rw [CatLib.squaredNormOfIso_eq_traces]
   exact h.endScalar_quantumTrace_mul_eq k AdmitsTensor.unit_scalars
     (AdmitsLocallyFinite.bijective_algebraMap_end k X) ψ
 

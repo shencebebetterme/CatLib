@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.LeftRightDual
 /-
 The sum over the simple classes of a fusion category of the products of the two quantum
 dimensions is not zero.
@@ -23,41 +24,6 @@ open CategoryTheory MonoidalCategory
 universe w v u
 
 namespace CatLib.TensorCategory
-
-section CommonValue
-
-variable {ι : Sort*} {α : Type*} [Zero α]
-
-omit [Zero α] in
-/-- A family that takes at every index the value it takes at `i` has a single value. -/
-theorem exists_range_eq_singleton_of_forall (f : ι → α) (i : ι) (h : ∀ j, f j = f i) :
-    ∃ c : α, Set.range f = {c} := by
-  refine ⟨f i, ?_⟩
-  ext c
-  constructor
-  · rintro ⟨j, rfl⟩
-    exact h j
-  · rintro rfl
-    exact ⟨i, rfl⟩
-
-omit [Zero α] in
-/-- The single value of a family is its value at any index. -/
-theorem choose_eq_of_range_eq_singleton (f : ι → α) (i : ι)
-    (hex : ∃ c : α, Set.range f = {c}) : hex.choose = f i := by
-  have hi : f i ∈ Set.range f := ⟨i, rfl⟩
-  rw [hex.choose_spec] at hi
-  exact hi.symm
-
-open Classical in
-/-- The common value of a family, with default `0`: if the family takes at every index the
-value it takes at `i`, the common value is that one. -/
-theorem dite_range_eq_singleton_of_forall (f : ι → α) (i : ι) (h : ∀ j, f j = f i) :
-    (if h : ∃ c : α, Set.range f = {c} then h.choose else 0) = f i := by
-  have hex : ∃ c : α, Set.range f = {c} := exists_range_eq_singleton_of_forall f i h
-  rw [dite_eq_left hex]
-  exact choose_eq_of_range_eq_singleton f i hex
-
-end CommonValue
 
 section Pairing
 
@@ -88,16 +54,6 @@ section Fusion
 
 variable (k : Type w) [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [Preadditive C]
   [Linear k C] [MonoidalCategory C] [RightRigidCategory C] [AdmitsFusion k C]
-
-omit [IsAlgClosed k] in
-include k in
-/-- In a fusion category over any field, a simple object `X` is isomorphic to its double dual:
-`Xᘁᘁ` is a right dual and `X` is a left dual of the simple object `Xᘁ`. -/
-theorem nonempty_iso_rightDual_rightDual (X : C) [Simple X] :
-    Nonempty (X ≅ ((Xᘁ : C)ᘁ : C)) := by
-  have : Simple (Xᘁ : C) := AdmitsMultitensor.simple_of_exactPairing k X (Xᘁ : C)
-  obtain ⟨e⟩ := AdmitsMultifusion.nonempty_iso_of_exactPairing k (Xᘁ : C) ((Xᘁ : C)ᘁ : C) X
-  exact ⟨e.symm⟩
 
 omit [RightRigidCategory C] in
 include k in

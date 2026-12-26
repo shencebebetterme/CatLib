@@ -103,7 +103,7 @@ theorem pairingTrace_ne_zero {X Y : E} [Simple X] (a : ExactPairing X Y)
   have nonzero := mul_ne_zero (simple_quantumDimension_ne_zero k s)
     (simple_quantumDimension_ne_zero k (dualIso s).symm)
   change pairingNorm k a b ≠ 0
-  rw [pairingNorm_eq k a b s]
+  rw [pairingNorm_eq k a b s, squaredNormOfIso_eq]
   exact nonzero
 
 variable [Simple m] [Simple n] [Simple X] [Simple Z]

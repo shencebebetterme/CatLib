@@ -40,7 +40,7 @@ omit [∀ (s : SimpleClass C), HasScalarEnd k s.rep] [TraceSpherical C] in
 theorem hasTrivialMugerCenter_of_isUnit_sMatrix (h : IsUnit (sMatrix k C)) :
     HasTrivialMugerCenter C := by
   classical
-  have := simple_unit k (C := C)
+  have := RingCategory.simpleUnit k (C := C)
   have := IsMultifusionCategory.schur k (C := C)
   refine hasTrivialMugerCenter_of_simple fun X _ hX => ?_
   obtain ⟨e⟩ := SimpleClass.rep_iso X
@@ -98,7 +98,7 @@ theorem sMatrix_mul_self [DecidableEq (SimpleClass C)] (hC : HasTrivialMugerCent
       (∑ s : SimpleClass C, qdim k s.rep ^ 2) •
         Matrix.of fun r s => if σ r = s then (1 : k) else 0 := by
   classical
-  have := simple_unit k (C := C)
+  have := RingCategory.simpleUnit k (C := C)
   obtain ⟨e₁⟩ := SimpleClass.rep_iso (𝟙_ C)
   set u := SimpleClass.of (𝟙_ C)
   have hu : mugerCenter C u.rep :=
@@ -158,7 +158,7 @@ theorem isUnit_sMatrix_iff :
     refine ⟨fun hd => ?_, hC⟩
     have hsq := h.mul h
     rw [sMatrix_mul_self k hC σ hσ, hd, zero_smul] at hsq
-    have := simple_unit k (C := C)
+    have := RingCategory.simpleUnit k (C := C)
     have : Nonempty (SimpleClass C) := ⟨SimpleClass.of (𝟙_ C)⟩
     exact not_isUnit_zero hsq
   · have h2 := sMatrix_mul_self k hC σ hσ

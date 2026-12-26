@@ -4,6 +4,9 @@ Authors: shence
 Created: 2026-12-26 17:55:04 +08:00
 -/
 module
+public import CatLib.TensorCategory.Braided.Fusion
+public import CatLib.TensorCategory.GlobalDimSpherical
+public import CatLib.FusionCategory.Dimension.IntrinsicBasic
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
 public import CatLib.Modular.MugerNondegeneracy
 public import CatLib.TensorCategory.BraidedAutoequivalence
@@ -11,7 +14,6 @@ public import CatLib.TensorCategory.BraidedAutoequivalence
 public import CatLib.FusionCategory.MugerLattice
 public import CatLib.FusionCategory.ClosedSimpleRibbon
 public import CatLib.FusionCategory.Dimension.IntrinsicNonzero
-import CatLib.QuantumTopology.GlobalDimension
 public import CatLib.QuantumTopology.RibbonMatrix
 public import CatLib.FusionCategory.Subcategory
 public import CatLib.TensorCategory.ModularSubcategory
@@ -32,10 +34,9 @@ variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Braide
 /-- In the normalized loop criterion it suffices that the intrinsic
 dimension be nonzero. No ribbon structure is required. -/
 theorem nondegenerate_iff_of_ne_zero (k : Type*) [Field k] [IsAlgClosed k]
-    (C : Type*) [Category* C] [BraidedFusionCategory k C] (h : FusionCategory.intrinsicDim k C ≠ 0) :
+    (C : Type*) [Category* C] [BraidedFusionCategory k C] (h : TensorCategory.globalDim k C ≠ 0) :
     CatLib.TensorCategory.IsNondegenerate k C ↔ IsMugerNondegenerate C := by
   let := AdmitsFusion.ofExisting k C
-  rw [← globalDim] at h
   exact (CatLib.TensorCategory.isNondegenerate_iff_hasTrivialMugerCenter_of_ne_zero k h).trans hasTrivialMugerCenter_iff_isMugerNondegenerate
 
 theorem nondegenerate_iff (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]

@@ -109,7 +109,9 @@ theorem dim_sq_loops [HasAdjoints B] (X : B) [SimpleObject X]
   let := endFusion k X
   let s := simpleDoubleDualIso (C := X ⟶ X) k
   have eq : loopDim k X = ∑ i : SimpleClass (X ⟶ X), squaredNormOfIso k (s i) := by
-    unfold loopDim FusionCategory.intrinsicDim categoricalDimOfIso
+    unfold loopDim
+    rw [FusionCategory.intrinsicDim_eq k _ s]
+    unfold categoricalDimOfIso
     congr 1
     ext i
     simp

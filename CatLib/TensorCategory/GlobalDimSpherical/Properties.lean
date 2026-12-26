@@ -32,7 +32,7 @@ omit [IsAlgClosed k] in
 /-- In a spherical fusion category, the scalar `d₊ d₋` of a simple object computed with its
 pivotal isomorphism is the square of its dimension. -/
 theorem squaredNormOf_pivotalIso (X : C) [Simple X] :
-    squaredNormOf k (ChosenPivotal.pivotalIso X) = ChosenPivotal.scalarRightDim k X ^ 2 := by
+    squaredNormOfIso k (ChosenPivotal.pivotalIso X) = ChosenPivotal.scalarRightDim k X ^ 2 := by
   have hl : quantumTraceToDoubleDual ((ChosenPivotal.pivotalIso X).invᘁ) = ChosenPivotal.rightDim X := by
     simp only [quantumTraceToDoubleDual, ChosenPivotal.rightDim, ChosenPivotal.rightTrace_formula, leftQuantumTrace, inverseQuantumTrace]
     rw [rightAdjointMate_comp_evaluation, Category.comp_id]
@@ -41,9 +41,9 @@ theorem squaredNormOf_pivotalIso (X : C) [Simple X] :
     rw [← ChosenPivotal.trace_eq]
     simp only [quantumTraceToDoubleDual, ChosenPivotal.leftTrace_formula, leftQuantumTrace]
     rw [Category.id_comp]
-  rw [squaredNormOf_eq]
+  rw [squaredNormOfIso_eq_traces]
   unfold ChosenPivotal.scalarRightDim
-  rw [hl, hr, sq]
+  rw [← quantumTraceToDoubleDual, ← quantumTraceToDoubleDual, hl, hr, sq]
 
 /-- In a spherical fusion category over an algebraically closed field, the squared norm of a
 simple object is the square of its dimension. -/

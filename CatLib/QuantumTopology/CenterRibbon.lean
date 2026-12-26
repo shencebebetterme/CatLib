@@ -67,11 +67,11 @@ theorem centerModular [CharZero k] :
   exact hm
 
 /-- R562 in arbitrary characteristic, on the twist defined by CatLib's center pivot. -/
-theorem centerModularGaussSums (nz : FusionCategory.intrinsicDim k C ≠ 0) :
+theorem centerModularGaussSums (nz : TensorCategory.globalDim k C ≠ 0) :
     let θ := (centerBraidingTwist p).θ
     CatLib.TensorCategory.IsModular k θ ∧
-      CatLib.TensorCategory.gaussSum k θ 1 = FusionCategory.intrinsicDim k C ∧
-      CatLib.TensorCategory.gaussSum k θ (-1) = FusionCategory.intrinsicDim k C := by
+      CatLib.TensorCategory.gaussSum k θ 1 = TensorCategory.globalDim k C ∧
+      CatLib.TensorCategory.gaussSum k θ (-1) = TensorCategory.globalDim k C := by
   let := p
   let := additiveSpherical k p hs
   let := AdmitsFusion.ofExisting k C

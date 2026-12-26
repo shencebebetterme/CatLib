@@ -58,7 +58,7 @@ theorem subcategory_divisibility_of_squared (S : ClosedSimpleClasses ℂ C) (X :
     (hi : IsIntegral ℤ (S.categoricalDim ^ 2 / squaredNormOfIso ℂ u)) :
     SubcategoryDivisibility S X := by
   constructor
-  · rw [positiveNorm,normSq_eq X u]
+  · rw [positiveNorm, squaredNorm_eq_of_scalar ℂ u]
     exact (squared_iff_positive_root _ X u).mp hi
   · intro pu
     rw [subcategory_categoricalDim pu,squaredNorm_eq_fpDim_sq pu,← div_pow,

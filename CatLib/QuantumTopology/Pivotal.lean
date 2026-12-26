@@ -4,8 +4,10 @@ Authors: shence
 Created: 2026-12-26 18:03:07 +08:00
 -/
 module
+public import CatLib.TensorCategory.Braided.Fusion
+public import CatLib.TensorCategory.GlobalDimSpherical
+public import CatLib.FusionCategory.Dimension.IntrinsicBasic
 
-public import CatLib.QuantumTopology.GlobalDimension
 public import CatLib.FusionCategory.Center.Balancing
 public import CatLib.TensorCategory.Pivotal.SphericalTrace
 public import CatLib.TensorCategory.Ribbon.RibbonPivotal
@@ -55,13 +57,12 @@ theorem additiveSpherical :
 theorem sphericalDim :
     letI := p
     letI := additiveSpherical k p hs
-    IsAdditiveSpherical.categoryDim k C = FusionCategory.intrinsicDim k C := by
+    IsAdditiveSpherical.categoryDim k C = TensorCategory.globalDim k C := by
   let := p
   let := additiveSpherical k p hs
   let := AdmitsFusion.ofExisting k C
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
-  rw [IsAdditiveSpherical.categoryDim_eq_categoryDim_simpleClass, ← CatLib.TensorCategory.globalDim_eq_categoryDim,
-    globalDim]
+  rw [IsAdditiveSpherical.categoryDim_eq_categoryDim_simpleClass, ← CatLib.TensorCategory.globalDim_eq_categoryDim]
 
 end Spherical
 end CatLib.QuantumTopology

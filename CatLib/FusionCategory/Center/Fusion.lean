@@ -23,9 +23,10 @@ attribute [local instance] FusionCenter.centerRigid
 /-- Nonvanishing of the intrinsic dimension suffices for semisimplicity
 of the center, also in positive characteristic. -/
 theorem fusionCategory_center_of_intrinsicDim_ne_zero (k : Type*) [Field k] [IsAlgClosed k]
-    (C : Type*) [Category* C] [FusionCategory k C] (h : FusionCategory.intrinsicDim k C ≠ 0) :
+    (C : Type*) [Category* C] [FusionCategory k C] (h : TensorCategory.globalDim k C ≠ 0) :
     IsFusionCategory k (Center C) := by
   let := SimpleClass.fintype k C
+  rw [FusionCategory.intrinsicDim_eq k C (FusionCenter.simpleDoubleDualIso k)] at h
   exact FusionCenter.fusion_of_dimension_ne_zero k (FusionCenter.simpleDoubleDualIso k) h
 
 /-- EGNO Theorem 9.3.2. Over an algebraically closed field of characteristic

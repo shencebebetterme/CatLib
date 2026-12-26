@@ -30,6 +30,7 @@ omit [IsAlgClosed k] in
 /-- A squared norm from a pivotal comparison is the product of the dimensions of X and X*. -/
 theorem squaredNorm_pivotal (p : PivotalStructure C) (X : C) :
     squaredNormOfIso k (p.iso.app X) = pivotalDimension k p X * pivotalDimension k p (Xᘁ : C) := by
+  rw [squaredNormOfIso_eq]
   change _ * _ = _ * quantumDimension k (p.iso.hom.app (Xᘁ : C))
   rw [pivotal_dual_component p (Iso.ext (pivotal_unit_component p)) X]
   rfl

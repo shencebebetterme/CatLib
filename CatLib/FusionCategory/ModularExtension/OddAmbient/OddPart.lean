@@ -192,7 +192,7 @@ theorem not_isOdd_of_even {S : A.carrier} [Simple S] (hS : A.even.prop S) : ¬ A
     at h1
   have h2 : (2 : ℂ) • 𝟙 (S ⊗ A.incl.obj A.fermion) = 0 := by
     rw [two_smul]; nth_rw 1 [h1]; exact neg_add_cancel _
-  have := simple_unit ℂ (C := A.carrier)
+  have := RingCategory.simpleUnit ℂ (C := A.carrier)
   obtain ⟨r⟩ := SimpleDuals.nonempty_retract_unit' S
   have h3 : 𝟙 (S ⊗ A.incl.obj A.fermion) = 0 := by simpa using h2
   have := A.isFermion_fermion.simple

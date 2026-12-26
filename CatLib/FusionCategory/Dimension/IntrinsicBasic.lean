@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 20:12:23 +08:00
 -/
 module
+public import CatLib.TensorCategory.GlobalDim
 
 public import CatLib.TensorCategory.Pivotal.SimpleDimension
 public import CatLib.TensorCategory.Semisimple.FusionConstructors
@@ -24,16 +25,14 @@ namespace FusionCategory
 universe v
 variable (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category.{v} C] [FusionCategory k C]
 
-/-- The intrinsic dimension `∑ i, |i|²` evaluated using any chosen
-double-dual comparisons for simple representatives. -/
-def intrinsicDim : k := by
-  letI := SimpleClass.fintype k C
-  exact categoricalDimOfIso k (simpleDoubleDualIso (C := C) k)
-
+/-- Compute the intrinsic global dimension using any double-dual comparisons
+on representatives. The formula is independent of all of these choices. -/
 theorem intrinsicDim_eq (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep) :
-    intrinsicDim k C = categoricalDimOfIso k s := by
+    TensorCategory.globalDim k C = categoricalDimOfIso k s := by
   let := SimpleClass.fintype k C
-  exact categoricalDimOfIso_independent k _ s
+  rw [globalDim_eq_sum_squaredNorm]
+  unfold categoricalDimOfIso
+  exact Finset.sum_congr rfl fun i _ => squaredNorm_eq_of_scalar k (s i)
 
 end FusionCategory
 end CatLib

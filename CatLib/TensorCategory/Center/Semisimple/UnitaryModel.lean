@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Unitarity.Spherical.InducedModel
 public import CatLib.FusionCategory.Unitarity.Spherical.SmallModel
 
 @[expose] public section
+open CatLib.TensorCategory (globalDim)
 attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib

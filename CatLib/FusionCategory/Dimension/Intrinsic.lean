@@ -25,29 +25,32 @@ universe v
 variable (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category.{v} C] [FusionCategory k C]
 
 theorem intrinsicDim_eq_one_of_subsingleton (h : Subsingleton (SimpleClass C)) :
-    intrinsicDim k C = 1 := by
+    TensorCategory.globalDim k C = 1 := by
   let := SimpleClass.fintype k C
+  rw [intrinsicDim_eq k C (simpleDoubleDualIso k)]
   exact categoricalDimOfIso_eq_one_of_globalFPDim_eq_one k
     ((fusionGlobalFPDim_eq_one_iff_unitClass k).mpr (fun _ => h.elim _ _))
     (simpleDoubleDualIso (C := C) k)
 
 theorem intrinsicDim_totallyPositive [CharZero k] :
-    IsTotallyPositiveAlgebraic (intrinsicDim k C) := by
+    IsTotallyPositiveAlgebraic (TensorCategory.globalDim k C) := by
   let := SimpleClass.fintype k C
+  rw [intrinsicDim_eq k C (simpleDoubleDualIso k)]
   exact categoricalDimOfIso_totallyPositive k (simpleDoubleDualIso (C := C) k)
 
 /-- The dimension is at least one in every complex embedding of the
 algebraic part of `k`. A nontrivial fusion category gives strict inequality. -/
 theorem intrinsicDim_sub_one [CharZero k] :
-    ∃ m : intrinsicDim k C - 1 ∈ algebraicClosure ℚ k,
+    ∃ m : TensorCategory.globalDim k C - 1 ∈ algebraicClosure ℚ k,
       ∀ σ : algebraicClosure ℚ k →ₐ[ℚ] ℂ,
         ∃ t : ℝ, 0 ≤ t ∧ (Nontrivial (SimpleClass C) → 0 < t) ∧
-          σ ⟨intrinsicDim k C - 1, m⟩ = (t : ℂ) := by
+          σ ⟨TensorCategory.globalDim k C - 1, m⟩ = (t : ℂ) := by
   let := SimpleClass.fintype k C
+  rw [intrinsicDim_eq k C (simpleDoubleDualIso k)]
   exact categoricalDimOfIso_sub_one_totallyNonnegative k (simpleDoubleDualIso (C := C) k)
 
 theorem intrinsicDim_eq_one_iff [CharZero k] :
-    intrinsicDim k C = 1 ↔ Subsingleton (SimpleClass C) := by
+    TensorCategory.globalDim k C = 1 ↔ Subsingleton (SimpleClass C) := by
   refine ⟨fun h => ?_, intrinsicDim_eq_one_of_subsingleton k C⟩
   by_contra! e
   obtain ⟨m,p⟩ := intrinsicDim_sub_one k C

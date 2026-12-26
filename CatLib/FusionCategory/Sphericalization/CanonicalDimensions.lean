@@ -49,7 +49,7 @@ theorem exists_simple_dimension (i : SimpleClass C) (t : i.rep ≅ (doubleDual C
     ∃ A : D, Simple A ∧ (F).obj A = i.rep ∧
       squaredNormOfIso k t = pivotalDimension k (pivotal k) A ^ 2 := by
   let := SimpleClass.fintype k C
-  obtain ⟨a,ha⟩ := exists_balanced_simple k i
+  obtain ⟨a,ha⟩ := exists_balanced_simple k i.rep
   let A : D := ⟨i.rep, a, (canonicalFourthDual_app k a ha).symm⟩
   let : Simple ((F).obj A) := inferInstanceAs (Simple i.rep)
   let := rigid (C := C) k

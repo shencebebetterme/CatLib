@@ -4,8 +4,9 @@ Authors: Ce Shen
 Created: 2026-12-07 16:48:57 +08:00
 -/
 module
+public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
-public import CatLib.TensorCategory.Pivotal.Basic
+public import CatLib.TensorCategory.Pivotal.Structure
 
 /-! # Naturality of the tensor comparison of the double dual -/
 

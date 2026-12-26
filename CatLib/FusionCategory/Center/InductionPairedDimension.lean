@@ -140,7 +140,7 @@ theorem induction_unit_drinfeld_dimension
   rw [induction_drinfeld_trace_sum, map_sum, sum]
   apply Finset.sum_congr rfl
   intro i _
-  rw [induction_unit_paired_block k i (s i), map_smul]
+  rw [induction_unit_paired_block k i (s i), map_smul, squaredNormOfIso_eq]
   exact mul_comm _ _
 
 end CatLib.FusionCenter

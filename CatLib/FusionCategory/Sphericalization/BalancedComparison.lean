@@ -55,7 +55,7 @@ private theorem normalized_representative (i : SimpleClass C) :
     ∃ s : i.rep ≅ (doubleDual C).obj i.rep, Balanced s ∧
       quantumDimension ℂ s.hom = root ((quantumDimension ℂ s.hom)^2) := by
   classical
-  obtain ⟨s, hs⟩ := exists_balanced_simple (C := C) ℂ i
+  obtain ⟨s, hs⟩ := exists_balanced_simple ℂ i.rep
   let d := quantumDimension ℂ s.hom
   rcases sq_eq_sq_iff_eq_or_eq_neg.mp (root_sq (d^2)) with h | h
   · exact ⟨s,hs,h.symm⟩

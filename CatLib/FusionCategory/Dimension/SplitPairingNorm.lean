@@ -5,6 +5,7 @@ Created: 2026-12-12 17:59:54 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.QuantumTrace.Scalar
 public import CatLib.TensorCategory.Pivotal.PairingNorm
 
 /-! # Comparing squared norms over a split field
@@ -26,22 +27,8 @@ include split
 
 theorem squaredNormOfIso_independent_of_split {X : C} [Simple X]
     (s t : X ≅ (doubleDual C).obj X) : squaredNormOfIso k s = squaredNormOfIso k t := by
-  obtain ⟨c,hc⟩ := (split X).surjective (End.of (s.hom ≫ t.inv))
-  rw [Algebra.algebraMap_eq_smul_one] at hc
-  have h : c • 𝟙 X = s.hom ≫ t.inv := congrArg End.asHom hc
-  have ht : c • t.hom = s.hom := by simpa [Linear.smul_comp] using h =≫ t.hom
-  have hn : c ≠ 0 := by
-    intro h₀
-    apply id_nonzero X
-    rw [← s.hom_inv_id,← ht,h₀,zero_smul,Limits.zero_comp]
-  have he : scaleIso k t c hn = s := Iso.ext ht
-  rw [← he]
-  change (quantumDimensionLinear k X) (c • t.hom) *
-    (quantumDimensionLinear k (Xᘁ : C)) (rightAdjointMate (c⁻¹ • t.inv)) =
-      (quantumDimensionLinear k X) t.hom * (quantumDimensionLinear k (Xᘁ : C)) (rightAdjointMate t.inv)
-  rw [show rightAdjointMate (c⁻¹ • t.inv) = c⁻¹ • rightAdjointMate t.inv by simp [rightAdjointMate],
-    map_smul,map_smul]
-  simp [smul_eq_mul,mul_mul_mul_comm,hn]
+  let : HasScalarEnd k X := HasScalarEnd.of_bijective (split X)
+  exact squaredNormOfIso_independent_of_scalar k s t
 
 private theorem pairingNorm_eq_of_split {X Y : C} [Simple X] (a : ExactPairing X Y)
     (b : ExactPairing Y X) (s : X ≅ (doubleDual C).obj X) :

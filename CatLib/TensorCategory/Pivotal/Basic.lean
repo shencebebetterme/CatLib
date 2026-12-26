@@ -4,6 +4,8 @@ Authors: Ce Shen
 Created: 2026-12-07 16:48:57 +08:00
 -/
 module
+public import CatLib.TensorCategory.Pivotal.SquaredNorm
+public import CatLib.TensorCategory.UnitScalar
 
 public import CatLib.FusionCategory.Grothendieck.Grothendieck
 public import CatLib.TensorCategory.Pivotal.Structure
@@ -26,11 +28,14 @@ variable {D : Type u} [Category.{v} D] [Abelian D] [MonoidalCategory D]
 variable (k : Type w) [Field k] [Linear k D] [RigidCategory D] [MonoidalPreadditive D]
 variable [IsFusionCategory k D]
 
-/-- The product of the two traces in (7.70), viewed in `k` via the scalar endomorphisms
-of the tensor unit. For simple `X` it is the squared norm computed with `e`. -/
-def squaredNormOfIso {X : D} (e : X ≅ (doubleDual D).obj X) : k :=
-  (TensorCategory.unitEndEquiv (k := k) (C := D)).symm (leftQuantumTrace e.hom) *
-    (TensorCategory.unitEndEquiv (k := k) (C := D)).symm (leftQuantumTrace (rightAdjointMate e.inv))
+/-- In a fusion category the scalar extractor on the unit is the inverse
+of its canonical algebra equivalence. -/
+theorem squaredNormOfIso_eq {X : D} (e : X ≅ (doubleDual D).obj X) :
+    squaredNormOfIso k e =
+      (TensorCategory.unitEndEquiv (k := k) (C := D)).symm (leftQuantumTrace e.hom) *
+      (TensorCategory.unitEndEquiv (k := k) (C := D)).symm (leftQuantumTrace (rightAdjointMate e.inv)) := by
+  rw [squaredNormOfIso_eq_traces, TensorCategory.endScalar_eq_unitEndEquiv,
+    TensorCategory.endScalar_eq_unitEndEquiv]
 
 /-- Sum of squared norms over all simple classes, using identifications with their double
 duals. The independence of these choices is the assertion preceding Definition 7.21.2. -/

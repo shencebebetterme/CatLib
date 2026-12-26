@@ -115,7 +115,7 @@ theorem superCat_baseChange : (superCat σ).comp (SuperWitt.baseChange ℂ) = ca
   obtain ⟨U, i, hi, _, d⟩ := X.exists_minimalExtension
   have u : Fermionic.Extends X U := ⟨i, hi⟩
   have e (Y : Type 1) [Category.{0} Y] [BraidedFusionCategory ℂ Y] :
-      intrinsic Y = FusionCategory.intrinsicDim ℂ Y :=
+      intrinsic Y = TensorCategory.globalDim ℂ Y :=
     (FusionCategory.intrinsicDim_eq ℂ Y _).symm
   rw [superCat, SuperWitt.descendOfIsing_extension _ _ u, cat_class,
     (positive X.C).add σ two, e, e, d, mul_comm]

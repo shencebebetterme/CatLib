@@ -6,7 +6,6 @@ Created: 2026-12-26 17:38:44 +08:00
 module
 
 public import CatLib.FusionCategory.Center.Fusion
-import CatLib.QuantumTopology.GlobalDimension
 import CatLib.TensorCategory.DrinfeldCenterDim.Theorems
 
 /-! # The intrinsic dimension of a fusion center (R510, EGNO 9.3.4)
@@ -29,23 +28,22 @@ variable (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* C] [Fusion
 square of the intrinsic dimension of its underlying fusion category. -/
 theorem FusionCategory.intrinsicDim_center_of_isFusion [IsFusionCategory k (Center C)] :
     letI := FusionCategory.ofExisting k (Center C)
-    intrinsicDim k (Center C) = intrinsicDim k C ^ 2 := by
+    TensorCategory.globalDim k (Center C) = TensorCategory.globalDim k C ^ 2 := by
   let := FusionCategory.ofExisting k (Center C)
-  rw [← QuantumTopology.globalDim, ← QuantumTopology.globalDim]
   let := AdmitsFusion.ofExisting k C
   let := AdmitsFusion.ofExisting k (Center C)
   exact CatLib.TensorCategory.globalDim_drinfeldCenter_of_isFusion k C
 
-theorem FusionCategory.intrinsicDim_center_of_ne_zero (h : intrinsicDim k C ≠ 0) :
+theorem FusionCategory.intrinsicDim_center_of_ne_zero (h : TensorCategory.globalDim k C ≠ 0) :
     letI := fusionCategory_center_of_intrinsicDim_ne_zero k C h
     letI := FusionCategory.ofExisting k (Center C)
-    intrinsicDim k (Center C) = intrinsicDim k C ^ 2 := by
+    TensorCategory.globalDim k (Center C) = TensorCategory.globalDim k C ^ 2 := by
   let := fusionCategory_center_of_intrinsicDim_ne_zero k C h
   exact intrinsicDim_center_of_isFusion k C
 
 theorem FusionCategory.intrinsicDim_center [CharZero k] :
     letI := FusionCategory.center k C
-    intrinsicDim k (Center C) = intrinsicDim k C ^ 2 := by
+    TensorCategory.globalDim k (Center C) = TensorCategory.globalDim k C ^ 2 := by
   let := fusionCategory_center k C
   exact intrinsicDim_center_of_isFusion k C
 

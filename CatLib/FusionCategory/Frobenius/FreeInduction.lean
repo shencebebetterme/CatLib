@@ -100,6 +100,7 @@ theorem norm_induction (X : C) [Simple X] [Simple ((F).obj X)]
       let T := act C g
       let := simple_obj T X
       have h := squaredNormOfIso_map ℂ T u (p.app (T.obj X))
+      rw [squaredNormOfIso_eq] at h
       change quantumDimension ℂ (p.hom.app (T.obj X)) *
         quantumDimension ℂ (rightAdjointMate (p.inv.app (T.obj X))) = _ at h
       rw [norm,one_mul] at h
@@ -107,6 +108,7 @@ theorem norm_induction (X : C) [Simple X] [Simple ((F).obj X)]
       exact h
     simp only [term,Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
   rw [squaredNormOfIso_independent ℂ v (P.app Y)]
+  rw [squaredNormOfIso_eq]
   rw [dualComparisonTrace_id] at right
   change quantumDimension ℂ (P.hom.app Y) *
     quantumDimension ℂ (rightAdjointMate (P.inv.app Y)) = _

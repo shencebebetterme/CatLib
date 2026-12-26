@@ -26,21 +26,6 @@ namespace CatLib
 open CategoryTheory FusionCenter
 set_option backward.isDefEq.respectTransparency false
 
-namespace FusionCategory
-universe u v
-variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category.{v} C] [FusionCategory k C]
-    {D : Type*} [Category* D] [FusionCategory k D]
-
-/-- Invariance under categorical Morita equivalence, using the intrinsic
-center square and total positivity to distinguish the two square roots. -/
-theorem intrinsicDim_morita [CharZero k] (h : AreCategoricallyMoritaEquivalent.{u,v} k C D) :
-    intrinsicDim k C = intrinsicDim k D := by
-  let := SimpleClass.fintype k C
-  let := SimpleClass.fintype k D
-  exact h.categoricalDim (simpleDoubleDualIso k) (simpleDoubleDualIso k)
-
-end FusionCategory
-
 namespace TwoCategory
 variable (k : Type*) [Field k] [IsAlgClosed k] {B : Type*} [Bicategory B]
     [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)]
@@ -48,8 +33,8 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {B : Type*} [Bicategory B]
 
 /-- The categorical global dimension of the fusion category `X ⟶ X`. -/
 def loopDim : k :=
-  letI := endFusion k X
-  FusionCategory.intrinsicDim k (X ⟶ X)
+  letI := endRigid X
+  TensorCategory.globalDim k (X ⟶ X)
 
 variable [CharZero k]
 

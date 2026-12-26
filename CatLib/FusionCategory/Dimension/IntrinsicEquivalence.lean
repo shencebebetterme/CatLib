@@ -70,16 +70,18 @@ variable {k}
 
 /-- Invariance under linear monoidal equivalence. -/
 theorem intrinsicDim_equivalence (e : C ≌ D) [e.functor.Monoidal] [e.functor.Linear k] :
-    intrinsicDim k C = intrinsicDim k D := by
+    TensorCategory.globalDim k C = TensorCategory.globalDim k D := by
   let := SimpleClass.fintype k C
   let := SimpleClass.fintype k D
+  rw [intrinsicDim_eq k C (simpleDoubleDualIso k), intrinsicDim_eq k D (simpleDoubleDualIso k)]
   exact categoricalDimOfIso_equivalence k (simpleDoubleDualIso k) (simpleDoubleDualIso k) e
 
 /-- Positivity selects the square root without a pivotal structure. -/
-theorem intrinsicDim_eq_of_sq_eq [CharZero k] (h : intrinsicDim k C ^ 2 = intrinsicDim k D ^ 2) :
-    intrinsicDim k C = intrinsicDim k D := by
+theorem intrinsicDim_eq_of_sq_eq [CharZero k] (h : TensorCategory.globalDim k C ^ 2 = TensorCategory.globalDim k D ^ 2) :
+    TensorCategory.globalDim k C = TensorCategory.globalDim k D := by
   let := SimpleClass.fintype k C
   let := SimpleClass.fintype k D
+  rw [intrinsicDim_eq k C (simpleDoubleDualIso k), intrinsicDim_eq k D (simpleDoubleDualIso k)] at h ⊢
   exact categoricalDimOfIso_eq_of_sq_eq k (simpleDoubleDualIso k) (simpleDoubleDualIso k) h
 
 end FusionCategory

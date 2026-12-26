@@ -25,7 +25,7 @@ example {k : Type*} [Field k] [BraidedFusionCategory k C] [Fintype (SimpleClass 
   r.isModular_iff_of_split k s
 
 example {k : Type*} [Field k] [IsAlgClosed k] [BraidedFusionCategory k C] (r : RibbonStructure C) :
-    r.IsModular k ↔ FusionCategory.intrinsicDim k C ≠ 0 ∧ IsMugerNondegenerate C :=
+    r.IsModular k ↔ TensorCategory.globalDim k C ≠ 0 ∧ IsMugerNondegenerate C :=
   r.isModular_iff_intrinsicDim_and_muger k
 
 variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]

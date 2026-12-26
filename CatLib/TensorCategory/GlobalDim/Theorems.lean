@@ -43,10 +43,11 @@ theorem globalDim_ne_zero_proved (k : Type w) [Field k] [IsAlgClosed k] [CharZer
   let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
   have hne : ∀ a : SimpleClass C, Nonempty (a.rep ≅ ((a.repᘁ : C)ᘁ : C)) := fun a =>
     nonempty_iso_rightDual_rightDual k a.rep
-  have hsq : ∀ a : SimpleClass C, squaredNorm k a.rep = squaredNormOf k (hne a).some := fun a =>
-    squaredNorm_eq_squaredNormOf k a.rep (hne a).some
   rw [globalDim_eq_finsum, finsum_eq_sum_of_fintype]
-  simp_rw [hsq, squaredNormOf_eq]
-  exact sum_endScalar_quantumTrace_mul_ne_zero k fun a => (hne a).some
+  refine ne_of_eq_of_ne (Finset.sum_congr rfl ?_)
+    (sum_endScalar_quantumTrace_mul_ne_zero k fun a => (hne a).some)
+  intro a _
+  exact (squaredNorm_eq_squaredNormOf k a.rep (hne a).some).trans
+    (squaredNormOfIso_eq_traces k (hne a).some)
 
 end CatLib.TensorCategory

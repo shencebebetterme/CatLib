@@ -8,6 +8,7 @@ public import CatLib.Modular.SMatrix
 public import CatLib.TensorCategory.SquaredNorm
 
 @[expose] public section
+open CatLib.TensorCategory (globalDim)
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-!
@@ -129,7 +130,7 @@ variable {k : Type w} [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [A
 /-- In a pivotal fusion category simple objects have nonzero dimension. -/
 theorem qdim_simple_ne_zero (X : C) [Simple X] : qdim k X ≠ 0 :=
   have := IsMultifusionCategory.schur k (C := C)
-  have := simple_unit k (C := C)
+  have := RingCategory.simpleUnit k (C := C)
   qdim_ne_zero X (id_nonzero X)
 
 variable [TraceSpherical C]
@@ -144,7 +145,8 @@ variable [Finite (SimpleClass C)]
 
 /-- In a spherical fusion category the global dimension is the sum of the squared dimensions. -/
 theorem globalDim_eq_sum_qdim_sq : globalDim k C = ∑ s : SimpleClass C, qdim k s.rep ^ 2 := by
-  simp only [globalDim, squaredNorm_eq_qdim_sq]
+  rw [globalDim_eq_sum_squaredNorm]
+  simp only [squaredNorm_eq_qdim_sq]
 
 /-- In a spherical fusion category the spherical dimension is the global dimension. -/
 theorem sphericalDim_eq_globalDim : sphericalDim k C = globalDim k C := by

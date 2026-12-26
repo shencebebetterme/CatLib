@@ -28,7 +28,7 @@ variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
 respect their braidings. -/
 theorem FusionCenter.intrinsicDim_eq_of_centerEquivalence
     (e : Center C ≌ Center D) [e.functor.Monoidal] [e.functor.Linear k] :
-    FusionCategory.intrinsicDim k C = FusionCategory.intrinsicDim k D := by
+    TensorCategory.globalDim k C = TensorCategory.globalDim k D := by
   apply FusionCategory.intrinsicDim_eq_of_sq_eq
   rw [← FusionCategory.intrinsicDim_center, ← FusionCategory.intrinsicDim_center]
   exact FusionCategory.intrinsicDim_equivalence (k := k) (C := Center C) (D := Center D) e
@@ -63,7 +63,7 @@ theorem categoricalDim_of_center_squares
 include h in
 /-- EGNO 9.3.9 without choices of simple-object comparisons. -/
 theorem intrinsicDim :
-    FusionCategory.intrinsicDim k C = FusionCategory.intrinsicDim k D := by
+    TensorCategory.globalDim k C = TensorCategory.globalDim k D := by
   obtain ⟨e⟩ := h.equivalentCentersOfFiniteTensor.nonempty_linearBraidedEquivalence
   exact intrinsicDim_eq_of_centerEquivalence (k := k) (C := C) (D := D) e.equiv
 

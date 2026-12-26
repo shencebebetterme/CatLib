@@ -1810,8 +1810,8 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.CollisionCharts.peripheral
 #check External.OnConfigurationCovers
 #check External.OnConfigurationCovers.colored
-#check Palcoux.globalDim_eq
-#check Palcoux.normSq_eq
+#check FusionCategory.intrinsicDim_eq
+#check squaredNorm_eq_of_scalar
 #check Palcoux.positiveNorm_spec
 #check Palcoux.Intrinsic
 #check Palcoux.intrinsic_iff

@@ -11,6 +11,7 @@ public import CatLib.Modular.GaussOrder
 public import CatLib.TensorCategory.Pointed.Invertible
 
 @[expose] public section
+open CatLib.TensorCategory (globalDim)
 attribute [local instance] CatLib.AdmitsFusion.ofExisting
 open CatLib
 /-!

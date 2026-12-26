@@ -69,6 +69,7 @@ theorem globalCategoricalDim
       let F := act C g
       let := simple_obj F i.rep
       have h := squaredNormOfIso_map k F (s i) (p.app (F.obj i.rep))
+      rw [squaredNormOfIso_eq k (p.app (F.obj i.rep))] at h
       change quantumDimension k (p.hom.app (F.obj i.rep)) *
         quantumDimension k (rightAdjointMate (p.inv.app (F.obj i.rep))) = _ at h
       rw [norm, one_mul] at h
@@ -77,6 +78,8 @@ theorem globalCategoricalDim
     simp only [term, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   rw [categoricalDimOfIso_independent k t (fun j => P.app j.rep)]
   unfold categoricalDimOfIso
+  simp_rw [show ∀ j : SimpleClass E, squaredNormOfIso k (P.app j.rep) = _ from
+    fun j => squaredNormOfIso_eq k (P.app j.rep)]
   change (∑ j : SimpleClass E, quantumDimension k (P.hom.app j.rep) * quantumDimension k (rightAdjointMate (P.inv.app j.rep))) = _
   simp_rw [left, Finset.sum_mul]
   rw [Finset.sum_comm, Finset.mul_sum]

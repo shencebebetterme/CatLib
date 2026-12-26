@@ -88,7 +88,7 @@ end Examples
 end HigherDimensionTests
 
 open CatLib CatLib.TwoCategory
-#print axioms FusionCategory.intrinsicDim_morita
+#print axioms AreCategoricallyMoritaEquivalent.intrinsicDim
 #print axioms TwoCategory.Linked.loopDim_eq
 #print axioms TwoCategory.loopDim_eq_one_iff
 #print axioms TwoCategory.componentDim_componentOf

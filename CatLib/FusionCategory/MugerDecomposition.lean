@@ -110,13 +110,13 @@ open scoped TensorProduct
 include nd in
 /-- R160 on all Hom spaces, even in positive characteristic if the
 nondegenerate subcategory has nonzero intrinsic dimension. -/
-theorem multiplication_homEquiv (nz : FusionCategory.intrinsicDim k S.Category ≠ 0)
+theorem multiplication_homEquiv (nz : TensorCategory.globalDim k S.Category ≠ 0)
     (X X' : S.Category) (Y Y' : S.centralizer.Category) :
     ∃ e : ((X ⟶ X') ⊗[k] (Y ⟶ Y')) ≃ₗ[k] (X.obj ⊗ Y.obj ⟶ X'.obj ⊗ Y'.obj),
       ∀ (f : X ⟶ X') (g : Y ⟶ Y'), e (f ⊗ₜ[k] g) = f.hom ⊗ₘ g.hom :=
   (QuantumTopology.mugerProductOfNonzero S nz nd).exists_homEquiv X X' Y Y'
 
-theorem multiplicationLabel_bijective_of_nonzero (nz : FusionCategory.intrinsicDim k S.Category ≠ 0) :
+theorem multiplicationLabel_bijective_of_nonzero (nz : TensorCategory.globalDim k S.Category ≠ 0) :
     Function.Bijective (S.multiplicationLabel nd) := by
   obtain ⟨_, _, e, rep⟩ := QuantumTopology.splitDeligne
     (QuantumTopology.mugerProductOfNonzero S nz nd)
@@ -130,7 +130,7 @@ theorem multiplicationLabel_bijective_of_nonzero (nz : FusionCategory.intrinsicD
 
 /-- Factorization on the actual simple labels in arbitrary characteristic.
 The class map is the same one used for the center-based construction. -/
-def multiplicationEquivOfNonzero (nz : FusionCategory.intrinsicDim k S.Category ≠ 0) :
+def multiplicationEquivOfNonzero (nz : TensorCategory.globalDim k S.Category ≠ 0) :
     SimpleClass S.Category × SimpleClass S.centralizer.Category ≃ SimpleClass C :=
   Equiv.ofBijective _ (S.multiplicationLabel_bijective_of_nonzero nd nz)
 

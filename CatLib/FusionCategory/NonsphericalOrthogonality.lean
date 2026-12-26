@@ -59,8 +59,9 @@ theorem normalizedS_orthogonality (h : IsUnit (normalizedSMatrix ψ)) (y z : Sim
     have total := (T).sum_columnPair ψ y
     rw [top_inf_eq, (isMugerNondegenerate_iff_centralizer_top k).mp nd, categoricalDim_trivial, one_mul,
       categoricalDim_top (fun i => ψ.app i.rep), Finset.sum_eq_single a] at total
-    · have nz : squaredNormOfIso k (ψ.app y.rep) ≠ 0 :=
-        mul_ne_zero (rightDim_ne_zero k ψ y.rep) (leftDim_ne_zero k ψ y.rep)
+    · have nz : squaredNormOfIso k (ψ.app y.rep) ≠ 0 := by
+        rw [squaredNormOfIso_eq]
+        exact mul_ne_zero (rightDim_ne_zero k ψ y.rep) (leftDim_ne_zero k ψ y.rep)
       exact (eq_div_iff nz).mpr ((mul_comm _ _).trans total)
     · intro b _ ne
       rw [perp y b.val (fun e => ne (Subtype.ext e.symm)), mul_zero]

@@ -7,7 +7,6 @@ module
 
 public import CatLib.FusionCategory.Dimension.Intrinsic
 public import CatLib.NumberTheory.MaxCyclotomic
-import CatLib.QuantumTopology.GlobalDimension
 import CatLib.TensorCategory.GlobalDim.TotallyPositive.Theorems
 
 /-! # Real cyclotomicity of the intrinsic dimension
@@ -27,21 +26,20 @@ variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
 /-- The intrinsic dimension is a totally positive real cyclotomic integer.
 Neither a pivotal structure nor an embedding of the base field is required. -/
 theorem intrinsicDim_arithmetic :
-    intrinsicDim k C ∈ maxCyclotomicReal k ∧ IsIntegral ℤ (intrinsicDim k C) ∧
-      IsTotallyPositiveAlgebraic (intrinsicDim k C) := by
+    TensorCategory.globalDim k C ∈ maxCyclotomicReal k ∧ IsIntegral ℤ (TensorCategory.globalDim k C) ∧
+      IsTotallyPositiveAlgebraic (TensorCategory.globalDim k C) := by
   let := AdmitsFusion.ofExisting k C
-  obtain ⟨h, i, _⟩ := CatLib.TensorCategory.globalDim_mem_maxCyclotomicReal_proved k C
-  rw [QuantumTopology.globalDim] at h i
-  exact ⟨h, i, intrinsicDim_totallyPositive k C⟩
+  obtain ⟨h, i, p, _⟩ := CatLib.TensorCategory.globalDim_mem_maxCyclotomicReal_proved k C
+  exact ⟨h, i, p⟩
 
 theorem intrinsicDim_mem_maxCyclotomicReal :
-    intrinsicDim k C ∈ maxCyclotomicReal k := (intrinsicDim_arithmetic k C).1
+    TensorCategory.globalDim k C ∈ maxCyclotomicReal k := (intrinsicDim_arithmetic k C).1
 
-theorem intrinsicDim_isIntegral : IsIntegral ℤ (intrinsicDim k C) :=
+theorem intrinsicDim_isIntegral : IsIntegral ℤ (TensorCategory.globalDim k C) :=
   (intrinsicDim_arithmetic k C).2.1
 
 theorem intrinsicDim_cyclotomic :
-    ∃ n : ℕ, n ≠ 0 ∧ intrinsicDim k C ∈ indicatorValueField k n :=
+    ∃ n : ℕ, n ≠ 0 ∧ TensorCategory.globalDim k C ∈ indicatorValueField k n :=
   mem_maxCyclotomic_iff.mp (maxCyclotomicReal_le (intrinsicDim_mem_maxCyclotomicReal k C))
 
 /-- The same statement for the sum of the products of the two traces,

@@ -38,7 +38,7 @@ theorem squaredNorm_out_eq_one_of_isInvertible {a : SimpleClass M} (ha : CatLib.
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := M)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := M)
   obtain ⟨ψ⟩ := nonempty_iso_rightDual_rightDual k a.rep
-  rw [squaredNorm_eq_squaredNormOf k a.rep ψ, squaredNormOf_eq]
+  rw [squaredNorm_eq_squaredNormOf k a.rep ψ, squaredNormOfIso_eq_traces k ψ]
   exact endScalar_quantumTrace_mul_eq_one_of_isInvertible k ha ψ
 
 variable [CharZero k]

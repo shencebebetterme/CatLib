@@ -99,15 +99,28 @@ theorem conjugate_unit_scalar (σ : k ≃+* k) (x : End (𝟙_ C)) :
   change x = (algebraMap k (End (𝟙_ C))) (σ a)
   exact h.symm.trans (congrArg (fun r => _) (σ.symm_apply_apply a).symm)
 
+/-- Twisting the scalar action conjugates each squared norm, including
+the summands of pivotal Gauss sums. -/
+theorem conjugate_squaredNormOfIso (σ : k ≃+* k) {X : C} (e : X ≅ (doubleDual C).obj X) :
+    let a := squaredNormOfIso k e
+    letI := FusionCategory.conjugate (C:=C) σ
+    squaredNormOfIso k e = σ a := by
+  have hf := squaredNormOfIso_eq k e
+  let G := FusionCategory.conjugate (C:=C) σ
+  have he := @squaredNormOfIso_eq C _ G.abelian G.monoidal k _ G.linear G.rigid
+    G.monoidalPreadditive G.toIsFusionCategory X e
+  dsimp only
+  rw [he, hf, map_mul, conjugate_unit_scalar (F:=F), conjugate_unit_scalar (F:=F)]
+
 /-- The categorical dimension of the conjugate is the conjugate of the
 categorical dimension, with the same chosen double-dual identifications. -/
 theorem conjugate_categoricalDim (σ : k ≃+* k) (e : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep) :
     let E := categoricalDimOfIso k e
     letI := FusionCategory.conjugate (C:=C) σ
     categoricalDimOfIso k e = σ E := by
-  dsimp only [categoricalDimOfIso,squaredNormOfIso]
+  dsimp only [categoricalDimOfIso]
   rw [map_sum]
-  exact Finset.sum_congr rfl fun i _ => by rw [map_mul,conjugate_unit_scalar,conjugate_unit_scalar]
+  exact Finset.sum_congr rfl fun i _ => conjugate_squaredNormOfIso σ (e i)
 
 /-- Lemma 2.2 of Dong–Palcoux–Plessis. A Galois conjugate of the global
 dimension attaining the Perron dimension gives a pseudo-unitary fusion

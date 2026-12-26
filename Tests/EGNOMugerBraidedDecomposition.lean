@@ -14,7 +14,7 @@ universe u v w
 section
 variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type w} [Category.{v} C]
   [BraidedFusionCategory k C] [Fintype (SimpleClass C)] (S : ClosedSimpleClasses k C)
-  (nd : IsMugerNondegenerate S.Category) (nz : FusionCategory.intrinsicDim k S.Category ≠ 0)
+  (nd : IsMugerNondegenerate S.Category) (nz : TensorCategory.globalDim k S.Category ≠ 0)
 
 example : SimpleClass S.Category × SimpleClass S.centralizer.Category ≃ SimpleClass C :=
   S.multiplicationEquivOfNonzero nd nz
@@ -40,4 +40,3 @@ example (r : RibbonStructure C) (h : (S.restrictRibbon r).IsModular k) :
 #check CatLib.ClosedSimpleClasses.mugerBraidedEquivalenceExterior
 #print axioms CatLib.ClosedSimpleClasses.mugerBraidedEquivalence
 #print axioms CatLib.ClosedSimpleClasses.mugerBraidedEquivalenceExterior
-

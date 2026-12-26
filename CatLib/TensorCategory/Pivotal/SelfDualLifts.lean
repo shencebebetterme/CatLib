@@ -32,6 +32,7 @@ theorem selfDualLift_dimension {X : C} (e : X ≅ Xᘁ) :
 self-dual quantum dimension. -/
 theorem squaredNorm_selfDualLift {X : C} (e : X ≅ Xᘁ) :
     squaredNormOfIso ℂ (selfDualLift e) = (quantumDimension ℂ (selfDualLift e).hom) ^ 2 := by
+  rw [squaredNormOfIso_eq]
   change _ * quantumDimension ℂ (X := (Xᘁ : C)) (rightAdjointMate (selfDualLift e).inv) = _
   rw [← selfDualLift_dimension e, pow_two]
   rfl

@@ -49,7 +49,7 @@ theorem exists_isInduced_rep [Fintype (SimpleClass C)] :
         isSplittingFamily_simpleRep k) e (fun j => ChosenPivotal.pivotalIso j.rep)
         (fun j : SimpleClass C => qdim k j.rep) X Y i p := by
   have := IsMultifusionCategory.schur k (C := C)
-  have := simple_unit k (C := C)
+  have := RingCategory.simpleUnit k (C := C)
   obtain ⟨e⟩ := SimpleClass.rep_iso (𝟙_ C)
   have hu : qdim k (SimpleClass.of (𝟙_ C)).rep = 1 := by
     rw [qdim, catDim_congr e, catDim_unit, HasScalarEnd.map_id]

@@ -17,8 +17,9 @@ open CategoryTheory FusionCenter
 variable (k : Type*) [Field k]
 
 theorem FusionCategory.intrinsicDim_ne_zero [IsAlgClosed k] [CharZero k]
-    (C : Type*) [Category* C] [FusionCategory k C] : intrinsicDim k C ≠ 0 := by
+    (C : Type*) [Category* C] [FusionCategory k C] : TensorCategory.globalDim k C ≠ 0 := by
   let := SimpleClass.fintype k C
+  rw [intrinsicDim_eq k C (simpleDoubleDualIso k)]
   exact categoricalDimOfIso_ne_zero k (simpleDoubleDualIso (C := C) k)
 
 end CatLib

@@ -47,11 +47,13 @@ theorem mate_product_iff (φ : U ≅ (DD).obj U) (v : U ≅ (DD).obj ((DD).obj U
   have cyclic : quantumDimension k (v.hom ≫ (DD).map φ.inv) = quantumDimension k t.hom :=
     congrArg (TensorCategory.unitEndEquiv (k := k) (C := D)).symm (leftQuantumTrace_cyclic φ.inv v.hom).symm
   rw [cyclic]
-  have hx : quantumDimension k φ.hom * quantumDimension k (rightAdjointMate φ.inv) = squaredNormOfIso k φ := rfl
+  have hx : quantumDimension k φ.hom * quantumDimension k (rightAdjointMate φ.inv) = squaredNormOfIso k φ :=
+    (squaredNormOfIso_eq k φ).symm
   have hy : quantumDimension k t.hom * quantumDimension k (rightAdjointMate (v.inv ≫ φ.hom)) = squaredNormOfIso k φ :=
-    (squaredNormOfIso_congr k φ φ t).symm
-  have hn : squaredNormOfIso k φ ≠ 0 :=
-    mul_ne_zero (simple_quantumDimension_ne_zero k φ) (simple_quantumDimension_ne_zero k (dualIso φ).symm)
+    (squaredNormOfIso_eq k t).symm.trans (squaredNormOfIso_congr k φ φ t).symm
+  have hn : squaredNormOfIso k φ ≠ 0 := by
+    rw [← hx]
+    exact mul_ne_zero (simple_quantumDimension_ne_zero k φ) (simple_quantumDimension_ne_zero k (dualIso φ).symm)
   have eq : (quantumDimension k φ.hom * quantumDimension k t.hom) *
       (quantumDimension k (rightAdjointMate φ.inv) * quantumDimension k (rightAdjointMate (v.inv ≫ φ.hom))) =
       squaredNormOfIso k φ * squaredNormOfIso k φ := by rw [mul_mul_mul_comm, hx, hy]

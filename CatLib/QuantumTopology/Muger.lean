@@ -67,7 +67,7 @@ variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Braide
 
 /-- The subcategory's dimension is the only nonvanishing hypothesis
 for factorization. In particular the ambient dimension can vanish. -/
-theorem mugerProductOfNonzero (nz : FusionCategory.intrinsicDim k S.Category ≠ 0)
+theorem mugerProductOfNonzero (nz : TensorCategory.globalDim k S.Category ≠ 0)
     (h : IsMugerNondegenerate S.Category) :
     CatLib.TensorCategory.IsDeligneProduct k ((S.property.ι.prod S.centralizer.property.ι) ⋙ tensor C) := by
   let := AdmitsFusion.ofExisting k C

@@ -282,11 +282,11 @@ example {C M : Type 1} [Category.{0} C] [Category.{0} M] [FusionCategory ℂ C]
     (ss : ∀ m : M, IsFiniteSemisimple m) (J : M) [Simple J]
     {H : C} (a : ModuleInternalHom C J J H) :
     let L := (Linking.canonical irr ss).link
-    IsIntegral ℤ (Palcoux.globalDim C ^ 2 / L.squaredNorm J) ∧
+    IsIntegral ℤ (TensorCategory.globalDim ℂ C ^ 2 / L.squaredNorm J) ∧
     IsIntegral ℤ ((Local.generated H).categoricalDim ^ 2 / L.squaredNorm J) := by
   let := SimpleClass.fintype ℂ M
   constructor
-  · rw [Palcoux.globalDim_eq (C := C) (simpleDoubleDualIso ℂ)]
+  · rw [FusionCategory.intrinsicDim_eq ℂ C (simpleDoubleDualIso ℂ)]
     exact (Palcoux.theorem12_of_references eg pure sec inj irr ss).1 _ J
   · exact Palcoux.local_module_of_references eg pure sec inj irr ss (Local.generated H)
       a (Local.mem_generated H)
@@ -297,7 +297,7 @@ example {C : Type 1} [Category.{0} C] [FusionCategory ℂ C] [Fintype (SimpleCla
     IsIntegral ℤ ((Local.generated (X ⊗ (Xᘁ : C))).categoricalDim /
       (Palcoux.positiveNorm X : ℂ)) := by
   let s := (semisimple_iso_doubleDual ℂ (IsMultifusionCategory.semisimple (k := ℂ)) X).some
-  rw [Palcoux.positiveNorm,Palcoux.normSq_eq X s]
+  rw [Palcoux.positiveNorm, squaredNorm_eq_of_scalar ℂ s]
   exact (Local.equation1_2_of_references eg pure sec inj X s).1
 
 -- Theorem 1.4, including coincident endpoints.
@@ -461,9 +461,9 @@ example : AllCentralBounds := Palcoux.central_bounds_of_references eg pure sec i
 
 -- No double-dual comparisons, pivot or braiding on C as input.
 example :
-    IsIntegral ℤ (Palcoux.globalDim C ^ 2 / Palcoux.normSq X) ∧
-    IsIntegral ℤ (Palcoux.globalDim C / (Palcoux.positiveNorm X : ℂ)) ∧
-    ∀ q : PivotalStructure C, IsIntegral ℤ (Palcoux.globalDim C / pivotalDimension ℂ q X) :=
+    IsIntegral ℤ (TensorCategory.globalDim ℂ C ^ 2 / squaredNorm ℂ X) ∧
+    IsIntegral ℤ (TensorCategory.globalDim ℂ C / (Palcoux.positiveNorm X : ℂ)) ∧
+    ∀ q : PivotalStructure C, IsIntegral ℤ (TensorCategory.globalDim ℂ C / pivotalDimension ℂ q X) :=
   Palcoux.theorem11_intrinsic X eg pure sec inj
 
 omit eg in
@@ -2282,8 +2282,8 @@ end
 #print axioms External.CollisionCharts.peripheral
 #print axioms External.OnConfigurationCovers
 #print axioms External.OnConfigurationCovers.colored
-#print axioms Palcoux.globalDim_eq
-#print axioms Palcoux.normSq_eq
+#print axioms FusionCategory.intrinsicDim_eq
+#print axioms squaredNorm_eq_of_scalar
 #print axioms Palcoux.positiveNorm_spec
 #print axioms Palcoux.Intrinsic
 #print axioms Palcoux.intrinsic_iff

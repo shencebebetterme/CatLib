@@ -71,7 +71,7 @@ theorem globalDim_mem_maxCyclotomicReal_proved (k : Type w) [Field k] [IsAlgClos
     globalDim k C ∈ maxCyclotomicReal k ∧ IsIntegral ℤ (globalDim k C) ∧
       IsTotallyPositiveAlgebraic (globalDim k C) ∧
       ∀ ψ : ∀ a : SimpleClass C, a.rep ≅ ((a.rep)ᘁ)ᘁ,
-        ∑ᶠ a : SimpleClass C, squaredNormOf k (ψ a) = globalDim k C := by
+        ∑ᶠ a : SimpleClass C, squaredNormOfIso k (ψ a) = globalDim k C := by
   classical
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := C)

@@ -96,7 +96,7 @@ theorem exists_smallModel_of_equivalence {m n : ℕ} {s : Fin m → D} {i₀ : F
     have : Finite (SimpleClass D) := FiniteAbelianCategory.finite_simples (k := ℂ)
     refine { isUnit_sMatrix := fun {_} => (isUnit_sMatrix_iff ℂ).2 ⟨sphericalDim_ne_zero, ?_⟩ }
     have ht := hasTrivialMugerCenter_of_isUnit_sMatrix ℂ hD.isUnit_sMatrix
-    have := simple_unit ℂ (C := D)
+    have := RingCategory.simpleUnit ℂ (C := D)
     refine hasTrivialMugerCenter_of_simple fun X _ hc => ?_
     have : Simple (G.obj X) := simple_obj G X
     have hGX : mugerCenter D (G.obj X) := mugerCenter_iff.2 fun Y =>

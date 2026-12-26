@@ -57,7 +57,8 @@ abbrev reversePairing {E : Type*} [Category* E] [MonoidalCategory E] [RightRigid
 /-- The two closures recover the two quantum traces appearing in `|X|²`. -/
 theorem pairingNorm_reverse (s : X ≅ (doubleDual C).obj X) :
     pairingNorm k (HasRightDual.exact (X := X)) (reversePairing s) = squaredNormOfIso k s := by
-  unfold pairingNorm pairingTrace squaredNormOfIso
+  rw [squaredNormOfIso_eq]
+  unfold pairingNorm pairingTrace
   congr 2
   apply End.ext
   change (η_ (Xᘁ : C) ((Xᘁ : C)ᘁ) ≫ (Xᘁ : C) ◁ s.inv) ≫ ε_ X (Xᘁ) =

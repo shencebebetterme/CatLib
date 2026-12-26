@@ -63,7 +63,7 @@ traces of the comparison automorphism and of its inverse. -/
 theorem squaredNorm_eq_trace_mul {X : C} (s : X ≅ (doubleDual C).obj X) :
     squaredNormOfIso k s = LinearMap.trace k X.V (bidualAutomorphism s).toLinearMap *
       LinearMap.trace k X.V (bidualAutomorphism s).symm.toLinearMap := by
-  rw [squaredNormOfIso, scalar_unit, scalar_unit, trace_bidualMap, trace_bidualMap, bidualMap_mate_inverse]
+  rw [squaredNormOfIso_eq, scalar_unit, scalar_unit, trace_bidualMap, trace_bidualMap, bidualMap_mate_inverse]
   change _ * LinearMap.trace k (Dual k X.V) (Dual.transpose _) = _
   rw [LinearMap.trace_transpose']
   rfl

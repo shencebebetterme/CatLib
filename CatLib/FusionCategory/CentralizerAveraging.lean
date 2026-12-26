@@ -38,7 +38,8 @@ def monodromyFamily (V : C) : S.property.ι ⋙ tensorRight V ⟶ S.property.ι 
 
 omit [IsAlgClosed k] [BraidedCategory C] [Fintype (SimpleClass C)] in
 private theorem weight_eq (Y : C) :
-    squaredNormOfIso k (ψ.app Y) = rightDim k ψ Y * leftDim k ψ Y := rfl
+    squaredNormOfIso k (ψ.app Y) = rightDim k ψ Y * leftDim k ψ Y :=
+  squaredNormOfIso_eq k (ψ.app Y)
 
 /-- Closing the two crossings around the simple strand gives the scalar weighted sum. -/
 theorem averageOnObject_monodromy (V : C) [Simple V] :

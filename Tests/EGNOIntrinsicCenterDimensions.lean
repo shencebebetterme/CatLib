@@ -19,13 +19,13 @@ variable {k C : Type*} [Field k] [IsAlgClosed k] [Category* C] [FusionCategory k
 
 example [IsFusionCategory k (Center C)] :
     letI := FusionCategory.ofExisting k (Center C)
-    FusionCategory.intrinsicDim k (Center C) = FusionCategory.intrinsicDim k C ^ 2 :=
+    TensorCategory.globalDim k (Center C) = TensorCategory.globalDim k C ^ 2 :=
   FusionCategory.intrinsicDim_center_of_isFusion k C
 
-example (h : FusionCategory.intrinsicDim k C ≠ 0) :
+example (h : TensorCategory.globalDim k C ≠ 0) :
     letI := fusionCategory_center_of_intrinsicDim_ne_zero k C h
     letI := FusionCategory.ofExisting k (Center C)
-    FusionCategory.intrinsicDim k (Center C) ≠ 0 := by
+    TensorCategory.globalDim k (Center C) ≠ 0 := by
   let := fusionCategory_center_of_intrinsicDim_ne_zero k C h
   let := FusionCategory.ofExisting k (Center C)
   rw [FusionCategory.intrinsicDim_center_of_ne_zero k C h]
@@ -33,7 +33,7 @@ example (h : FusionCategory.intrinsicDim k C ≠ 0) :
 
 example [CharZero k] {D : Type*} [Category* D] [FusionCategory k D]
     (e : AreCategoricallyMoritaEquivalent k C D) :
-    FusionCategory.intrinsicDim k C = FusionCategory.intrinsicDim k D :=
+    TensorCategory.globalDim k C = TensorCategory.globalDim k D :=
   e.intrinsicDim
 
 #print axioms FusionCategory.intrinsicDim_center_of_isFusion

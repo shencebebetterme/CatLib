@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Pivotal.SimpleDimension
 public import CatLib.TensorCategory.SplittingFamily.Laws
 public import CatLib.TensorCategory.Semisimple.Recognition
 public import CatLib.TensorCategory.Center.Semisimple.Finiteness
@@ -12,6 +13,7 @@ public import CatLib.TensorCategory.GlobalDimPositive
 public import CatLib.TensorCategory.QuantumTrace.Splitting
 
 @[expose] public section
+open CatLib.TensorCategory (globalDim)
 attribute [local instance] CatLib.FusionCenter.centerRigid
 set_option backward.isDefEq.respectTransparency false
 open CatLib
@@ -38,10 +40,7 @@ variable {k : Type w} [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [A
 namespace Center
 open CategoryTheory.Center
 
-variable (k) in
-/-- The chosen isomorphism of a simple object with its double dual. -/
-noncomputable def simpleDoubleDualIso (s : SimpleClass C) : s.rep ≅ ((s.rep)ᘁ)ᘁ :=
-  (nonempty_doubleDual_iso k s.rep).some
+open CatLib.FusionCenter (simpleDoubleDualIso)
 
 omit [IsAlgClosed k] in
 /-- The right trace of the inverse of the chosen isomorphism is a scalar. -/
@@ -61,8 +60,10 @@ theorem leftQuantumTrace_simpleDoubleDualIso (s : SimpleClass C) :
 theorem sum_simpleDoubleDualIso_eq_globalDim [Fintype (SimpleClass C)] :
     ∑ s : SimpleClass C, endScalar k (inverseQuantumTrace (simpleDoubleDualIso k s).inv) *
       endScalar k (quantumTraceToDoubleDual (simpleDoubleDualIso k s).hom) = globalDim k C := by
-  rw [globalDim]
-  exact Finset.sum_congr (by ext; simp) fun s _ => mul_comm _ _
+  rw [globalDim_eq_sum_squaredNorm]
+  exact Finset.sum_congr (by ext; simp) fun s _ => by
+    rw [squaredNorm_eq k s.rep (simpleDoubleDualIso k s)]
+    exact mul_comm _ _
 
 /-- The centre of a fusion category of non-zero global dimension is fusion. -/
 theorem isFusionCategory_of_globalDim_ne_zero (hdim : globalDim k C ≠ 0) :
@@ -102,7 +103,7 @@ theorem globalDim_eq_sq [IsFusionCategory k (Center C)] :
   have := FiniteAbelianCategory.finite_simples (k := k) (C := Center C)
   let := Fintype.ofFinite (SimpleClass (Center C))
   have := IsMultifusionCategory.schur k (C := C)
-  have := simple_unit k (C := C)
+  have := RingCategory.simpleUnit k (C := C)
   have := CategoryTheory.Abelian.hasFiniteBiproducts (C := C)
   have hs := isSplittingFamily_simpleRep k (C := C)
   have := IsMultifusionCategory.schur k (C := (Center C))
@@ -115,9 +116,15 @@ theorem globalDim_eq_sq [IsFusionCategory k (Center C)] :
     rightQuantumTrace_simpleDoubleDualIso
   have he : ∀ s, quantumTraceToDoubleDual (simpleDoubleDualIso k s).hom = e s • 𝟙 (𝟙_ C) :=
     leftQuantumTrace_simpleDoubleDualIso
-  have hδ0 : ∀ s, δ s ≠ 0 := fun s h0 => rightQuantumTrace_ne_zero_of_simple k s.rep
-    (simpleDoubleDualIso k s) (by rw [hδ, h0, zero_smul])
-  have hnorm : ∀ s : SimpleClass C, squaredNorm k s.rep = e s * δ s := fun s => rfl
+  have hδ0 : ∀ s, δ s ≠ 0 := by
+    intro s h0
+    let := simple_rightDual k s.rep
+    apply FusionCenter.simple_leftQuantumTrace_ne_zero k _ (dualIso (simpleDoubleDualIso k s)).symm
+    apply End.ext
+    change (leftQuantumTrace (rightAdjointMate (simpleDoubleDualIso k s).inv)).asHom = 0
+    rw [← inverseQuantumTrace_eq_mate, hδ, h0, zero_smul]
+  have hnorm : ∀ s : SimpleClass C, squaredNorm k s.rep = e s * δ s :=
+    fun s => squaredNorm_eq k _ (simpleDoubleDualIso k s)
   obtain ⟨eu⟩ := SimpleClass.rep_iso (𝟙_ C)
   have hu : δ (SimpleClass.of (𝟙_ C)) •
       quantumTraceToDoubleDual (simpleDoubleDualIso k (SimpleClass.of (𝟙_ C))).hom = 𝟙 (𝟙_ C) := by
@@ -177,9 +184,9 @@ theorem globalDim_eq_sq [IsFusionCategory k (Center C)] :
         exact (congrArg ((simpleDoubleDualIso k j).hom ≫ ·) hip).trans (Category.comp_id _)
   have hC : globalDim k C = ∑ i, δ i * e i := sum_simpleDoubleDualIso_eq_globalDim.symm
   calc globalDim k (Center C) = ∑ W, L W * ∑ j, τ W j * δ j := by
-        rw [globalDim]
+        rw [globalDim_eq_sum_squaredNorm]
         refine Finset.sum_congr (by ext; simp) fun W _ => ?_
-        rw [← hR]
+        rw [← hR, squaredNorm_eq k W.rep (simpleDoubleDualIso k W)]
         rfl
     _ = ∑ j, δ j * ∑ W, τ W j * L W := by
         simp only [Finset.mul_sum]

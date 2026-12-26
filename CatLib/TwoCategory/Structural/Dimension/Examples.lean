@@ -64,7 +64,7 @@ instance finiteComponents : Finite (Components k (ModCat.{v,w} k C)) := by
 /-- The regular module is simple and represents the unique component.
 The tensor equivalence `C ≌ EndMonoidal (regular k C)` computes its weight. -/
 theorem dimension_eq :
-    dimension k (ModCat.{v,w} k C) = (FusionCategory.intrinsicDim k C)⁻¹ := by
+    dimension k (ModCat.{v,w} k C) = (TensorCategory.globalDim k C)⁻¹ := by
   let := (simple_regular_iff k C).mpr (FusionCategory.simpleUnit k)
   rw [dimension_of_connected k _ (connected k C) (regular k C)]
   let := endFusion k (regular k C)
@@ -74,7 +74,7 @@ theorem dimension_eq :
 theorem dimension_of_morita {D : Type p} [Category.{q} D] [FusionCategory k D]
     (h : AreCategoricallyMoritaEquivalent.{t,v} k C D) :
     dimension k (ModCat.{v,w} k C) = dimension k (ModCat.{q,p} k D) := by
-  rw [dimension_eq k C, dimension_eq k D, FusionCategory.intrinsicDim_morita h]
+  rw [dimension_eq k C, dimension_eq k D, h.intrinsicDim]
 
 /-- Abbreviation that fixes the universe of the module categories to
 that of the regular module. -/

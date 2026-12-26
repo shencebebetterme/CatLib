@@ -8,7 +8,6 @@ module
 public import CatLib.FusionCategory.SuperWitt.MinimalExtension
 public import CatLib.FusionCategory.Dimension.Intrinsic
 import CatLib.FusionCategory.Witt.Product
-import CatLib.QuantumTopology.GlobalDimension
 import CatLib.QuantumTopology.MinimalExtension
 import CatLib.FusionCategory.ModularExtension.MinimalClasses.Existence
 
@@ -40,7 +39,7 @@ theorem SuperCenter.exists_minimalExtension {C : Type u} [Category.{v} C]
       (∀ W, i.F.essImage W ↔ ∀ V, Centralizes (i.F.obj (s.F.obj V)) W) ∧
       (∀ W, (s.F ⋙ i.F).essImage W ↔ ∀ V, Centralizes (i.F.obj V) W) ∧
       fusionGlobalFPDim (C := D) ℂ = 2 * fusionGlobalFPDim (C := C) ℂ ∧
-      FusionCategory.intrinsicDim ℂ D = 2 * FusionCategory.intrinsicDim ℂ C := by
+      TensorCategory.globalDim ℂ D = 2 * TensorCategory.globalDim ℂ C := by
   let := AdmitsFusion.ofExisting ℂ C
   have h := (QuantumTopology.slightlyDegenerate_iff (C := C)).mpr ⟨s⟩
   obtain ⟨D,cat,add,lin,mon,br,rr,fd,F,b,t,_,_,m,_,c,_,d⟩ :=
@@ -58,7 +57,6 @@ theorem SuperCenter.exists_minimalExtension {C : Type u} [Category.{v} C]
   have minimal := (QuantumTopology.minimal_iff s i nd).mp m
   refine ⟨D,cat,inferInstance,i,nd,minimal,QuantumTopology.centralizerImage s i c,
     ((s.minimal_iff_fpDim i nd).mp minimal).symm, ?_⟩
-  rw [← QuantumTopology.globalDim, ← QuantumTopology.globalDim]
   exact d
 
 namespace SuperWitt
@@ -68,7 +66,7 @@ theorem Model.exists_minimalExtension (B : Model ℂ) :
     ∃ (U : Witt.Model ℂ) (i : LinearBraidedEmbedding ℂ B.C U.C),
       IsMinimalExtension B U i ∧
       fusionGlobalFPDim (C := U.C) ℂ = 2 * fusionGlobalFPDim (C := B.C) ℂ ∧
-      FusionCategory.intrinsicDim ℂ U.C = 2 * FusionCategory.intrinsicDim ℂ B.C := by
+      TensorCategory.globalDim ℂ U.C = 2 * TensorCategory.globalDim ℂ B.C := by
   obtain ⟨D,cat,fus,i,nd,h,_,f,d⟩ := B.base.exists_minimalExtension
   exact ⟨⟨D,nd⟩,i,h,f,d⟩
 

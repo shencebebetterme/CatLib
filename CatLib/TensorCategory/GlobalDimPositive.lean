@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Pivotal.SimpleDimension
 public import CatLib.CategoryTheory.Semisimple.SimpleEmbedding
 public import CatLib.LinearAlgebra.IntegralGramSpectrum
 public import CatLib.Modular.SplitFamily
@@ -10,6 +11,7 @@ public import CatLib.TensorCategory.SquaredNorm
 public import CatLib.TensorCategory.TwoSidedDual.Turn
 
 @[expose] public section
+open CatLib.TensorCategory (globalDim)
 set_option backward.isDefEq.respectTransparency false
 open CatLib
 /-! # The global dimension is an eigenvalue of a positive definite integer matrix -/
@@ -26,93 +28,6 @@ variable (k : Type w) [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [A
 
 include k
 
-omit [IsAlgClosed k] in
-/-- The dual of a simple object of a fusion category is simple. -/
-theorem simple_rightDual_of_fusion (X : C) [Simple X] : Simple (Xᘁ : C) :=
-  have : HasSchurDecomposition C := IsMultifusionCategory.schur k
-  (HasSimpleBiproducts.decompose _).simple_of_idempotents (rightDual_id_ne_zero (id_nonzero X))
-    (rightDual_idempotents (idempotent_of_simple X))
-
-/-- The left quantum trace of an isomorphism of a simple object with its double dual is not
-zero. -/
-theorem leftQuantumTrace_ne_zero_of_simple (X : C) [Simple X] (ψ : X ≅ (Xᘁ)ᘁ) :
-    quantumTraceToDoubleDual ψ.hom ≠ 0 := by
-  have : HasSchurDecomposition C := IsMultifusionCategory.schur k
-  have := simple_unit k (C := C)
-  have hη : η_ X Xᘁ ≠ 0 := fun h => id_nonzero X <| by
-    have h2 : 𝟙 X = (λ_ X).inv ≫ η_ X Xᘁ ▷ X ≫ (α_ _ _ _).hom ≫ X ◁ ε_ X Xᘁ ≫ (ρ_ X).hom := by
-      rw [evaluation_coevaluation_assoc]; simp
-    rw [h2, h]
-    simp
-  have := mono_of_nonzero_from_simple hη
-  obtain ⟨r, hr⟩ := HasSimpleBiproducts.exists_retraction_of_simple (η_ X Xᘁ)
-  let e := tensorRightHomEquiv X Xᘁ (Xᘁ)ᘁ (𝟙_ C)
-  let u := e r ≫ (λ_ _).hom
-  have hr' : r = u ▷ (Xᘁ : C) ≫ ε_ Xᘁ (Xᘁ)ᘁ := e.injective <| by
-    rw [tensorRightHomEquiv_whiskerRight_comp_evaluation]
-    simp [u]
-  have hu : u = endScalar k (u ≫ ψ.inv) • ψ.hom := by
-    rw [← Category.id_comp ψ.hom, ← Linear.smul_comp, HasScalarEnd.smul_id, Category.assoc,
-      ψ.inv_hom_id, Category.comp_id]
-  intro h0
-  refine id_nonzero (𝟙_ C) ?_
-  rw [← hr, hr', hu, MonoidalLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul]
-  rw [show η_ X Xᘁ ≫ ψ.hom ▷ (Xᘁ : C) ≫ ε_ Xᘁ (Xᘁ)ᘁ = 0 from h0, smul_zero]
-
-/-- The right quantum trace of the inverse of an isomorphism of a simple object with its double
-dual is not zero. -/
-theorem rightQuantumTrace_ne_zero_of_simple (X : C) [Simple X] (ψ : X ≅ (Xᘁ)ᘁ) :
-    inverseQuantumTrace ψ.inv ≠ 0 := by
-  have : HasSchurDecomposition C := IsMultifusionCategory.schur k
-  have := simple_unit k (C := C)
-  have hε : ε_ X Xᘁ ≠ 0 := fun h => id_nonzero X <| by
-    have h2 : 𝟙 X = (λ_ X).inv ≫ η_ X Xᘁ ▷ X ≫ (α_ _ _ _).hom ≫ X ◁ ε_ X Xᘁ ≫ (ρ_ X).hom := by
-      rw [evaluation_coevaluation_assoc]; simp
-    rw [h2, h]
-    simp
-  have := epi_of_nonzero_to_simple hε
-  obtain ⟨⟨s, hs⟩⟩ := (HasSimpleBiproducts.isSplitEpi_of_epi (ε_ X Xᘁ)).exists_splitEpi
-  let e := tensorLeftHomEquiv (𝟙_ C) Xᘁ (Xᘁ)ᘁ X
-  let u := (ρ_ _).inv ≫ e.symm s
-  have hs' : s = η_ Xᘁ (Xᘁ)ᘁ ≫ (Xᘁ : C) ◁ u := e.symm.injective <| by
-    rw [tensorLeftHomEquiv_symm_coevaluation_comp_whiskerLeft]
-    simp [u]
-  have hu : u = endScalar k (ψ.hom ≫ u) • ψ.inv := by
-    rw [← Category.comp_id ψ.inv, ← Linear.comp_smul, HasScalarEnd.smul_id, ← Category.assoc,
-      ψ.inv_hom_id, Category.id_comp]
-  intro h0
-  refine id_nonzero (𝟙_ C) ?_
-  rw [← hs, hs', hu, MonoidalLinear.whiskerLeft_smul, Linear.comp_smul, Linear.smul_comp,
-    Category.assoc]
-  rw [show η_ Xᘁ (Xᘁ)ᘁ ≫ (Xᘁ : C) ◁ ψ.inv ≫ ε_ X Xᘁ = 0 from h0, smul_zero]
-
-/-- Every simple object has an isomorphism with its double dual whose two traces agree. -/
-theorem exists_balanced_doubleDual_iso (X : C) [Simple X] :
-    ∃ ψ : X ≅ (Xᘁ)ᘁ, quantumTraceToDoubleDual ψ.hom = inverseQuantumTrace ψ.inv := by
-  obtain ⟨ψ⟩ := nonempty_doubleDual_iso k X
-  have hl : endScalar k (quantumTraceToDoubleDual ψ.hom) ≠ 0 := fun h =>
-    leftQuantumTrace_ne_zero_of_simple k X ψ
-      ((HasScalarEnd.endScalar_eq_iff.1 h).trans (zero_smul k _))
-  have hr : endScalar k (inverseQuantumTrace ψ.inv) ≠ 0 := fun h =>
-    rightQuantumTrace_ne_zero_of_simple k X ψ
-      ((HasScalarEnd.endScalar_eq_iff.1 h).trans (zero_smul k _))
-  obtain ⟨c, hc⟩ := IsAlgClosed.exists_pow_nat_eq
-    (endScalar k (inverseQuantumTrace ψ.inv) / endScalar k (quantumTraceToDoubleDual ψ.hom)) two_pos
-  have hc0 : c ≠ 0 := fun h => by
-    subst h
-    rw [zero_pow two_ne_zero] at hc
-    exact div_ne_zero hr hl hc.symm
-  refine ⟨⟨c • ψ.hom, c⁻¹ • ψ.inv, by simp [smul_smul, hc0], by simp [smul_smul, hc0]⟩, ?_⟩
-  calc
-    quantumTraceToDoubleDual (c • ψ.hom) = c • quantumTraceToDoubleDual ψ.hom := by simp [quantumTraceToDoubleDual, leftQuantumTrace]
-    _ = c⁻¹ • inverseQuantumTrace ψ.inv := by
-      rw [← HasScalarEnd.smul_id (k := k) (quantumTraceToDoubleDual ψ.hom),
-        ← HasScalarEnd.smul_id (k := k) (inverseQuantumTrace ψ.inv), smul_smul, smul_smul]
-      congr 1
-      rw [← (eq_div_iff hl).1 hc]
-      field_simp
-    _ = inverseQuantumTrace (c⁻¹ • ψ.inv) := by simp [inverseQuantumTrace]
-
 open scoped Matrix in
 variable (C) in
 /-- In characteristic zero there are integer matrices `n i`, indexed by the simple classes, with
@@ -128,13 +43,14 @@ theorem exists_integer_fusion_eigenvector [CharZero k] [Fintype (SimpleClass C)]
       (∀ j l, j ≠ l → n i₀ j l = 0) ∧ ∀ j, n i₀ j j ≠ 0 := by
   classical
   have : HasSchurDecomposition C := IsMultifusionCategory.schur k
-  have := simple_unit k (C := C)
+  have := RingCategory.simpleUnit k (C := C)
   have hsplit := isSplittingFamily_simpleRep k (C := C)
-  choose ψ hψ using fun s : SimpleClass C => exists_balanced_doubleDual_iso k s.rep
+  choose ψ hb using fun s : SimpleClass C => FusionCenter.exists_balanced_simple k s.rep
+  have hψ := fun s => (hb s).trace_eq
   let _P : ∀ s : SimpleClass C, ExactPairing (s.repᘁ : C) s.rep :=
-    fun s => exactPairingCongrRight (ψ s)
+    fun s => exactPairingCongrRight (show s.rep ≅ (s.repᘁ)ᘁ from ψ s)
   have hsimple : ∀ s : SimpleClass C, Simple (s.repᘁ : C) :=
-    fun s => simple_rightDual_of_fusion k s.rep
+    fun s => simple_rightDual k s.rep
   have hloop : ∀ s : SimpleClass C,
       TwoSidedDual.loopLeft (s.repᘁ : C) (𝟙 s.rep) = quantumTraceToDoubleDual (ψ s).hom := fun s => by
     simp [TwoSidedDual.loopLeft, quantumTraceToDoubleDual, leftQuantumTrace]
@@ -157,13 +73,13 @@ theorem exists_integer_fusion_eigenvector [CharZero k] [Fintype (SimpleClass C)]
     simp [TwoSidedDual.loopLeft, TwoSidedDual.loopRight]
   let d : SimpleClass C → k := fun s => TwoSidedDual.loopScalar k (s.repᘁ : C) (𝟙 s.rep)
   have hd : ∀ s, d s ≠ 0 := fun s h =>
-    leftQuantumTrace_ne_zero_of_simple k s.rep (ψ s)
-      ((HasScalarEnd.endScalar_eq_iff.1 (show endScalar k (quantumTraceToDoubleDual (ψ s).hom) = 0 by
-        rw [← hloop]; exact h)).trans (zero_smul k _))
+    FusionCenter.simple_leftQuantumTrace_ne_zero k s.rep (ψ s)
+      (End.ext ((HasScalarEnd.endScalar_eq_iff.1 (show endScalar k (quantumTraceToDoubleDual (ψ s).hom) = 0 by
+        rw [← hloop]; exact h)).trans (zero_smul k _)))
   have hdim : globalDim k C = ∑ i, d i * d i := by
-    rw [globalDim]
+    rw [globalDim_eq_sum_squaredNorm]
     refine Finset.sum_congr (by ext; simp) fun s _ => ?_
-    rw [squaredNorm_eq k s.rep (ψ s), squaredNormOf, ← hψ s, ← hloop]
+    rw [squaredNorm_eq k s.rep (ψ s), squaredNormOfIso, ← quantumTraceToDoubleDual, ← hψ s, ← hloop]
     rfl
   let T : ∀ i j l : SimpleClass C, (l.rep ⟶ i.rep ⊗ j.rep) →ₗ[k] (l.rep ⟶ i.rep ⊗ j.rep) :=
     fun i j l =>

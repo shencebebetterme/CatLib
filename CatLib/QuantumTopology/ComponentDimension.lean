@@ -4,8 +4,10 @@ Authors: shence
 Created: 2026-12-26 13:55:13 +08:00
 -/
 module
+public import CatLib.TensorCategory.Braided.Fusion
+public import CatLib.TensorCategory.GlobalDimSpherical
+public import CatLib.FusionCategory.Dimension.IntrinsicBasic
 
-public import CatLib.QuantumTopology.GlobalDimension
 public import CatLib.QuantumTopology.Prefusion
 public import CatLib.TwoCategory.Structural.Dimension.Presemisimple
 import CatLib.CategoryTheory.Bicategory.Presemisimple.HomDimUniform
@@ -55,7 +57,7 @@ theorem loopSquaredNorm (X : B) [SimpleObject X] (f : X ⟶ X) [Simple f] :
     letI := endFusion k X
     letI := endRigid X
     letI := AdmitsFusion.ofExisting k (X ⟶ X)
-    Bicategory.squaredNorm k f = CatLib.TensorCategory.squaredNorm k f := by
+    Bicategory.squaredNorm k f = CatLib.squaredNorm k f := by
   let := endFusion k X
   let := endRigid X
   let := AdmitsFusion.ofExisting k (X ⟶ X)
@@ -75,7 +77,7 @@ theorem homDim_self (X : B) [SimpleObject X] : Bicategory.homDim k X X = loopDim
   let := endRigid X
   let := AdmitsFusion.ofExisting k (X ⟶ X)
   unfold loopDim
-  rw [← QuantumTopology.globalDim, CatLib.TensorCategory.globalDim_eq_finsum, Bicategory.homDim,
+  rw [CatLib.TensorCategory.globalDim_eq_finsum, Bicategory.homDim,
     ← finsum_comp_equiv (QuantumTopology.quotientLabels (X ⟶ X))]
   refine finsum_congr fun q => ?_
   have := q.2
