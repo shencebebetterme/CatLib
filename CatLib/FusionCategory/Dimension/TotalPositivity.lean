@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-11 15:23:20 +08:00
 -/
 module
+public import CatLib.LinearAlgebra.IntegralGram
 
 public import CatLib.FusionCategory.Dimension.GlobalDimension
 public import CatLib.FusionRing.Dimension.FPDimIntegrality
@@ -34,31 +35,9 @@ theorem gramEigenvalue_totallyPositive {ι : Type*} [Fintype ι] (M : Matrix ι 
     (v : ι → k) (hv : v ≠ 0) (x : k) (hx : x ≠ 0)
     (he : (Int.castRingHom k).mapMatrix (M * Mᵀ) *ᵥ v = x • v) :
     IsTotallyPositiveAlgebraic x ∧ IsIntegral ℤ x := by
-  let G := M * Mᵀ
-  have root : aeval x G.charpoly = 0 :=
-    (PositiveBasis.spectrum_integer_matrix G x).mp
-      ((mem_spectrum_iff_mulVec_eigen _ _).mpr ⟨v, hv, he⟩)
-  have int : IsIntegral ℤ x := ⟨_, G.charpoly_monic, root⟩
-  have mem : x ∈ algebraicClosure ℚ k := mem_algebraicClosure_iff'.mpr (int.tower_top (A := ℚ))
-  refine ⟨⟨mem, fun σ => ?_⟩, int⟩
-  let y : algebraicClosure ℚ k := ⟨x, mem⟩
-  have eq : aeval y G.charpoly = 0 :=
-    Subtype.ext ((aeval_algHom_apply ((algebraicClosure ℚ k).val.restrictScalars ℤ)
-      y G.charpoly).symm.trans root)
-  have ev : σ y ∈ spectrum ℂ (G.map (Int.castRingHom ℂ)) := by
-    apply (PositiveBasis.spectrum_integer_matrix G _).mpr
-    exact (aeval_algHom_apply (σ.restrictScalars ℤ) y G.charpoly).trans (by rw [eq, map_zero])
-  let A := M.map (Int.castRingHom ℂ)
-  have pos : (G.map (Int.castRingHom ℂ)).PosSemidef := by
-    have tr : Mᵀ.map (Int.castRingHom ℂ) = Aᴴ := by ext; simp [A]
-    rw [show G = M * Mᵀ from rfl, Matrix.map_mul, tr]
-    exact posSemidef_self_mul_conjTranspose A
-  rw [pos.isHermitian.spectrum_eq_image_range] at ev
-  obtain ⟨_, ⟨i, rfl⟩, e⟩ := ev
-  refine ⟨_, lt_of_le_of_ne (pos.eigenvalues_nonneg i) ?_, e.symm⟩
-  intro h
-  have yn : σ y ≠ 0 := (map_ne_zero σ).mpr (fun hy => hx (congrArg Subtype.val hy))
-  exact yn (e.symm.trans (by rw [← h]; rfl))
+  apply integralGram_totallyPositive Mᵀ hv hx
+  rw [transpose_transpose]
+  exact he
 
 variable [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
   (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)

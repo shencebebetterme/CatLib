@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-07 16:48:57 +08:00
 -/
 module
+public import CatLib.LinearAlgebra.MatrixSpectrum
 
 public import CatLib.FusionRing.Dimension.RegularCharacter
 public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
@@ -17,15 +18,6 @@ open Matrix Finset
 open scoped Classical
 namespace CatLib.PositiveBasis
 variable {ι A : Type*} [Ring A] [Fintype ι] (B : PositiveBasis ι A)
-
-/-- Scalar extension of an integer matrix has spectrum cut out by its integral
-characteristic polynomial. -/
-theorem spectrum_integer_matrix {K : Type*} [Field K] [CharZero K]
-    (M : Matrix ι ι ℤ) (z : K) :
-    z ∈ spectrum K (M.map (Int.castRingHom K)) ↔ Polynomial.aeval z M.charpoly = 0 := by
-  rw [← Matrix.spectrum_toLin', Module.End.mem_spectrum_iff_isRoot_charpoly,
-    Matrix.charpoly_toLin', Matrix.charpoly_map]
-  exact (Polynomial.eval_map_algebraMap M.charpoly z).congr_left
 
 private theorem regular_matrix_eigen (hu : B.IsUnital) (h : B.IsTransitive) (a : A) :
     let R := (Algebra.leftMulMatrix B.basis a).map (Int.castRingHom ℝ)

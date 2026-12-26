@@ -118,4 +118,22 @@ theorem isTotallyPositiveAlgebraic_iff_minpoly :
     exact MinpolyRoots.aeval_apply_minpoly_coe
       (L := (algebraicClosure ℚ K).toSubfield) φ.toRingHom ⟨x, hx⟩
 
+/-- A nonzero root of a monic integer polynomial with only nonnegative
+real roots is a totally positive algebraic integer. -/
+theorem IsTotallyPositiveAlgebraic.of_nonneg_roots (hx : x ≠ 0)
+    {P : ℤ[X]} (hP : P.Monic) (hroot : aeval x P = 0)
+    (hnonneg : ∀ z : ℂ, aeval z P = 0 → ∃ t : ℝ, 0 ≤ t ∧ z = (t : ℂ)) :
+    IsTotallyPositiveAlgebraic x := by
+  have hi : IsIntegral ℤ x := ⟨P, hP, hroot⟩
+  have hm : x ∈ algebraicClosure ℚ K := hi.tower_top
+  let y : algebraicClosure ℚ K := ⟨x, hm⟩
+  refine ⟨hm, fun σ => ?_⟩
+  have hy : aeval y P = 0 :=
+    Subtype.ext ((aeval_algHom_apply ((algebraicClosure ℚ K).val.restrictScalars ℤ)
+      y P).symm.trans hroot)
+  obtain ⟨r, hr, e⟩ := hnonneg (σ y)
+    ((aeval_algHom_apply (σ.restrictScalars ℤ) y P).trans (by rw [hy, map_zero]))
+  have hne : σ y ≠ 0 := (map_ne_zero σ).mpr (fun h => hx (congrArg Subtype.val h))
+  exact ⟨r, lt_of_le_of_ne hr (fun h => hne (e.trans (by rw [← h, Complex.ofReal_zero]))), e⟩
+
 end CatLib

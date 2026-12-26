@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-07 16:48:57 +08:00
 -/
 module
+public import CatLib.LinearAlgebra.MatrixSpectrum
 
 public import CatLib.FusionRing.Dimension.Perron
 public import CatLib.LinearAlgebra.PositiveMatrix
@@ -188,19 +189,6 @@ theorem perronFrobenius [DecidableEq I] (A : Matrix I I ℝ) : PerronFrobeniusSt
   obtain rfl := unique s x hx eq
   exact ⟨hs, PositiveMatrix.perron_rootMultiplicity A hp hx eq, ⟨x, hx, eq⟩,
     fun _ _ hμ hw ew => PositiveMatrix.norm_lt_perron A hp hx eq hμ hw ew⟩
-
-omit [Nonempty I] in
-/-- An eigenvalue in matrix form is exactly a point of the algebra spectrum. -/
-theorem mem_spectrum_iff_mulVec_eigen {K : Type*} [Field K] [DecidableEq I]
-    (A : Matrix I I K) (t : K) :
-    t ∈ spectrum K A ↔ ∃ v : I → K, v ≠ 0 ∧ A *ᵥ v = t • v := by
-  rw [← Matrix.spectrum_toLin' A, ← Module.End.hasEigenvalue_iff_mem_spectrum]
-  constructor
-  · intro h
-    obtain ⟨v, hv, hn⟩ := h.exists_hasEigenvector
-    exact ⟨v, hn, Module.End.mem_eigenspace_iff.mp hv⟩
-  · rintro ⟨v, hn, hv⟩
-    exact Module.End.hasEigenvalue_of_hasEigenvector (x := v) ⟨Module.End.mem_eigenspace_iff.mpr hv, hn⟩
 
 /-- A positive real eigenvector computes the complex spectral radius of any
 nonnegative matrix, including reducible matrices. -/
