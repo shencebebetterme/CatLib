@@ -76,6 +76,25 @@ theorem unit_scalars_of_equivalence :
     obtain ⟨r, hr⟩ := bij.surjective (T f)
     exact ⟨r, inj ((scalar r).trans hr)⟩
 
+/-- Pull back the fusion laws to a category with its given abelian
+and rigid structures. This avoids replacing any of the chosen instances
+when the equivalence comes from an induced or transported category. -/
+theorem IsFusionCategory.ofMonoidalEquivalence
+    {A : Type*} [Category* A] [Abelian A] [Linear k A] [MonoidalCategory A]
+    [MonoidalPreadditive A] [RigidCategory A] (f : A ≌ D)
+    [f.functor.Additive] [f.functor.Linear k] [f.functor.Monoidal] :
+    IsFusionCategory k A := by
+  have ss := isFiniteSemisimple_of_equivalence f (IsMultifusionCategory.semisimple (k := k) (C := D))
+  let : Finite (SimpleClass D) := FiniteAbelianCategory.finite_simples (k := k)
+  let : Finite (SimpleClass A) := Finite.of_equiv (SimpleClass D) (SimpleClass.equivOfEquivalence f).symm
+  let : LocallyFinite k A :=
+    { hom_finite := fun X Y => FiniteDimensional.of_injective
+        (f.functor.mapLinearMap k) f.functor.map_injective
+      finite_length := fun X => (ss X).hasFiniteLength }
+  let : MonoidalLinear k A := MonoidalLinear.ofFaithful k f.functor
+  let : IsMultitensorCategory k A := {}
+  exact IsFusionCategory.ofSemisimple k A ss (unit_scalars_of_equivalence k f)
+
 /-- A complex-linear or field-linear strong monoidal equivalence pulls a fusion
 structure back to the given tensor product on its source. -/
 @[instance_reducible] def FusionCategory.ofMonoidalEquivalence : FusionCategory k C := by
@@ -83,16 +102,7 @@ structure back to the given tensor product on its source. -/
   letI := abelianOfEquivalence e.functor
   letI := rigidCategoryOfEquivalence e.toAdjunction
   letI := monoidalPreadditive_of_faithful e.functor
-  have ss := isFiniteSemisimple_of_equivalence e (IsMultifusionCategory.semisimple (k := k) (C := D))
-  letI : Finite (SimpleClass D) := FiniteAbelianCategory.finite_simples (k := k)
-  letI : Finite (SimpleClass C) := Finite.of_equiv (SimpleClass D) (SimpleClass.equivOfEquivalence e).symm
-  letI : LocallyFinite k C :=
-    { hom_finite := fun X Y => FiniteDimensional.of_injective
-        (e.functor.mapLinearMap k) e.functor.map_injective
-      finite_length := fun X => (ss X).hasFiniteLength }
-  letI : MonoidalLinear k C := MonoidalLinear.ofFaithful k e.functor
-  letI : IsMultitensorCategory k C := {}
-  letI := IsFusionCategory.ofSemisimple k C ss (unit_scalars_of_equivalence k e)
+  letI := IsFusionCategory.ofMonoidalEquivalence k e
   exact FusionCategory.ofExisting k C
 
 end CatLib
