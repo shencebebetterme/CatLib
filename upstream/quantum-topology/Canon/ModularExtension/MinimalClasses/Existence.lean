@@ -8,7 +8,6 @@ public import Canon.Lemmas.ModularExtension.ChargedTruncation.Coherence
 public import Canon.Lemmas.ModularExtension.ChargedTruncation.Extension
 public import Canon.Lemmas.ModularExtension.ChargedTruncation.Nonvanishing
 public import Canon.Lemmas.ModularExtension.ChargedTruncation.SelfDual
-public import Mathlib
 
 @[expose] public section
 /-! # Minimal non-degenerate extensions: proofs -/
