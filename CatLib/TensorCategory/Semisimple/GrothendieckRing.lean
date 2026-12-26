@@ -99,8 +99,7 @@ include ss in
 semisimple case. No monoidal identification with the double dual is needed. -/
 theorem dualHom_involutive : Function.Involutive (fun x : R => (dualHom k x).unop) := by
   intro r
-  obtain ⟨x, rfl⟩ := RingQuot.mkRingHom_surjective _ r
-  induction x using FreeRing.induction_on with
+  induction r using GrothendieckRing.induction_on with
   | neg_one => simp
   | of X =>
     change (dualHom k (dualHom k (of X)).unop).unop = of X

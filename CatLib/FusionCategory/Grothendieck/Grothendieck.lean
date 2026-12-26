@@ -7,8 +7,7 @@ module
 
 public import CatLib.TensorCategory.Laws
 public import CatLib.FusionRing.PositiveBasis
-public import Mathlib.RingTheory.FreeRing
-public import Mathlib.Algebra.RingQuot
+public import CatLib.CategoryTheory.Monoidal.Grothendieck
 
 /-! # Classes of objects, tensor products and fusion matrices -/
 
@@ -42,65 +41,6 @@ def ObjectCompositionSeries.toGrothendieckGroup {X : C} (s : ObjectCompositionSe
   simp [toGrothendieckGroup, factors]
 
 variable [MonoidalCategory C]
-
-/-- Relations in the object-generator presentation of the Grothendieck ring. The exact
-sequence relation uses the abelian structure and the product uses the given tensor. -/
-inductive GrothendieckRelation : FreeRing C → FreeRing C → Prop where
-  /-- Isomorphic objects represent the same class. -/
-  | iso {X Y : C} (e : X ≅ Y) : GrothendieckRelation (.of X) (.of Y)
-  /-- A short exact sequence adds its outer terms. -/
-  | exactSeq (S : ShortComplex C) (h : S.ShortExact) :
-      GrothendieckRelation (.of S.X₂) (.of S.X₁ + .of S.X₃)
-  /-- Tensor product induces multiplication. -/
-  | tensor (X Y : C) : GrothendieckRelation (.of (X ⊗ Y)) (.of X * .of Y)
-  /-- The tensor unit gives the ring identity. -/
-  | unit : GrothendieckRelation (.of (𝟙_ C)) 1
-
-/-- The universal ring receiving an isomorphism-invariant, exact-additive and
-tensor-multiplicative class of objects. This is the presentation of §4.5 by all objects. -/
-abbrev GrothendieckRing (C : Type u) [Category.{v} C] [Abelian C] [MonoidalCategory C] :=
-  RingQuot (GrothendieckRelation (C := C))
-
-namespace GrothendieckRing
-
-/-- Send the object `X` to its generator in the Grothendieck ring. -/
-def of (X : C) : GrothendieckRing C := RingQuot.mkRingHom _ (FreeRing.of X)
-
-/-- Isomorphic objects have the same class. -/
-theorem of_iso {X Y : C} (e : X ≅ Y) : of X = of Y :=
-  RingQuot.mkRingHom_rel (.iso e)
-
-/-- The class of the middle term of `S` is the sum of the classes of its ends. -/
-theorem of_shortExact (S : ShortComplex C) (h : S.ShortExact) : of S.X₂ = of S.X₁ + of S.X₃ :=
-  (RingQuot.mkRingHom_rel (.exactSeq S h)).trans (map_add _ _ _)
-
-/-- Multiplication of classes of actual objects computes their ordered tensor product. -/
-@[simp] theorem of_tensor (X Y : C) : of (X ⊗ Y) = of X * of Y :=
-  (RingQuot.mkRingHom_rel (.tensor X Y)).trans (map_mul _ _ _)
-
-/-- The class of the tensor unit is the ring identity. -/
-@[simp] theorem of_unit : of (𝟙_ C) = 1 :=
-  (RingQuot.mkRingHom_rel .unit).trans (map_one _)
-
-/-- Additive-on-exact-sequences, multiplicative-on-tensors invariants `f` yield ring maps. -/
-def lift {R : Type*} [Ring R] (f : C → R)
-    (iso : ∀ {X Y : C}, (X ≅ Y) → f X = f Y)
-    (add : ∀ (S : ShortComplex C), S.ShortExact → f S.X₂ = f S.X₁ + f S.X₃)
-    (mul : ∀ X Y, f (X ⊗ Y) = f X * f Y) (unit : f (𝟙_ C) = 1) :
-    GrothendieckRing C →+* R :=
-  RingQuot.lift ⟨FreeRing.lift f, by
-    intro x y h
-    cases h with
-    | iso e => simpa using iso e
-    | exactSeq S h => simpa using add S h
-    | tensor X Y => simpa using mul X Y
-    | unit => simpa using unit⟩
-
-/-- The lift agrees with the original invariant on every object. -/
-@[simp] theorem lift_of {R : Type*} [Ring R] (f : C → R) (hi ha hm hu) (X : C) :
-    lift f hi ha hm hu (of X) = f X := by simp [lift, of]
-
-end GrothendieckRing
 
 variable (k : Type w) [Field k] [Linear k C]
 

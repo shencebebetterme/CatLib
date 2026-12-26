@@ -23,20 +23,6 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open scoped Classical
 variable {C : Type*} [Category* C] [Abelian C] [MonoidalCategory C]
 
-/-- To prove a property on the Grothendieck ring, it suffices to check it on
-`-1` and actual objects and to prove closure under addition and multiplication. -/
-@[elab_as_elim]
-theorem GrothendieckRing.induction_on {motive : GrothendieckRing C → Prop}
-    (x : GrothendieckRing C) (neg_one : motive (-1)) (of : ∀ X : C, motive (.of X))
-    (add : ∀ x y, motive x → motive y → motive (x + y))
-    (mul : ∀ x y, motive x → motive y → motive (x * y)) : motive x := by
-  obtain ⟨z, rfl⟩ := RingQuot.mkRingHom_surjective _ x
-  induction z using FreeRing.induction_on with
-  | neg_one => simpa using neg_one
-  | of X => exact of X
-  | add _ _ hx hy => rw [map_add]; exact add _ _ hx hy
-  | mul _ _ hx hy => rw [map_mul]; exact mul _ _ hx hy
-
 namespace SimpleProjectiveCovers
 variable (k : Type*) [Field k] [Linear k C] [LocallyFinite k C]
   [Fintype (SimpleClass C)] [RigidCategory C] [MonoidalPreadditive C]

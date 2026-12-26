@@ -204,8 +204,7 @@ def grothendieckFusionEquiv : GrothendieckRing C ≃+* fusionMatrixAlgebra (C :=
     simp only [map_sum, map_smul, map_zsmul, b, fusionClassToGrothendieck_basis,
       GrothendieckRing.toFusionAlgebra, GrothendieckRing.lift_of, fusionObjectClass_rep]
     exact b.sum_repr x) (by
-    apply RingQuot.ringQuot_ext
-    apply FreeRing.hom_ext
+    apply GrothendieckRing.ringHom_ext
     intro X
     change fusionClassToGrothendieck k (GrothendieckRing.toFusionAlgebra k (GrothendieckRing.of X)) =
       GrothendieckRing.of X

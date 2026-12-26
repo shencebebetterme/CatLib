@@ -149,8 +149,7 @@ theorem characterEqualityClasses_all_iff :
     (∀ i, (characterEqualityClasses χ f hf).mem i) ↔ χ = Complex.ofRealHom.comp f := by
   constructor
   · intro all
-    apply RingQuot.ringQuot_ext
-    apply FreeRing.hom_ext
+    apply GrothendieckRing.ringHom_ext
     intro X
     exact (character_eq_positive_iff_constituents χ f hf X).mpr fun i _ => all i
   · intro eq i

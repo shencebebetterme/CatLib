@@ -31,12 +31,6 @@ namespace GrothendieckRing
 
 variable {C : Type*} [Category* C] [Abelian C] [MonoidalCategory C]
 
-/-- Zero objects represent zero in the Grothendieck ring. -/
-theorem of_isZero {X : C} (h : IsZero X) : of X = 0 := by
-  let S := ShortComplex.mk (0 : X ⟶ X) (0 : X ⟶ X) (by simp)
-  have e : of X = of X + of X := of_shortExact S (ShortComplex.Splitting.ofIsZero S h h h).shortExact
-  exact add_left_cancel (e.symm.trans (add_zero _).symm)
-
 /-- The class of a finite biproduct is the sum of the classes of its terms.
 Split off one projection at a time, using its kernel to omit that summand. -/
 theorem of_biproduct {J : Type*} [Fintype J] (V : J → C) :

@@ -5,6 +5,7 @@ Created: 2026-12-11 14:59:40 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Monoidal.GrothendieckFunctor
 public import CatLib.TensorCategory.GrothendieckBasis
 public import CatLib.TensorCategory.Semisimple.SimpleTensorUnit
 public import CatLib.FusionRing.Dimension.FPDimFunctoriality
@@ -112,15 +113,11 @@ variable {D : Type*} [Category* D] [Abelian D] [Linear k D] [MonoidalCategory D]
 /-- Exactness and the tensor and unit isomorphisms give a ring homomorphism
 `[X] ↦ [F(X)]`. No coherence assumption on the tensor isomorphisms is used. -/
 def grothendieckMap : GrothendieckRing C →+* GrothendieckRing D :=
-  GrothendieckRing.lift (fun X => of (F.obj X))
-    (fun e => of_iso (F.mapIso e))
-    (fun S h => of_shortExact _ (q.exactSeq S h))
-    (fun X Y => (of_iso (q.tensorIso.app (X,Y)).symm).trans (of_tensor _ _))
-    ((of_iso q.unitIso.symm).trans of_unit)
+  GrothendieckRing.mapOfIso F q.exactSeq (fun X Y => q.tensorIso.app (X,Y)) q.unitIso
 
 omit [MonoidalPreadditive C] in
 @[simp] theorem grothendieckMap_of (X : C) : q.grothendieckMap k (of X) = of (F.obj X) :=
-  lift_of ..
+  mapOfIso_of ..
 
 variable [RingCategory k C] [RightRigidCategory C] [MonoidalPreadditive D]
     [RingCategory k D] [RightRigidCategory D]

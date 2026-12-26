@@ -137,8 +137,7 @@ include k in
 /-- Intertwining with left multiplication on the exact-sequence presentation. -/
 theorem ofCoordinates_regularAction (r : GrothendieckRing C) (x : K) :
     ofCoordinates (regularAction k r x) = r * ofCoordinates x := by
-  obtain ⟨a, rfl⟩ := RingQuot.mkRingHom_surjective _ r
-  induction a using FreeRing.induction_on generalizing x with
+  induction r using GrothendieckRing.induction_on generalizing x with
   | neg_one => simp
   | of X =>
     change ofCoordinates (regularAction k (of X) x) = of X * ofCoordinates x
