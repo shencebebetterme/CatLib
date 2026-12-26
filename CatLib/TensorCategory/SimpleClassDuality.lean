@@ -83,10 +83,15 @@ variable (C) in
 def unit [AdmitsTensor k C] : SimpleClass C :=
   @of _ _ _ (𝟙_ C) (AdmitsTensor.simple_unit k C)
 
-/-- Right duality on the skeleton, using an actual dual of the chosen simple. -/
+/-- Right duality computed with a specified system of right duals.
+This choice retains the definitional description of the representative. -/
+def dualWith [AdmitsMultitensor k C] [RightRigidCategory C] (a : SimpleClass C) : SimpleClass C :=
+  @of _ _ _ (a.repᘁ) (AdmitsMultitensor.simple_of_exactPairing k a.rep (a.repᘁ))
+
+/-- Right duality on the skeleton when only existence of duals is specified. -/
 def dual [AdmitsMultitensor k C] (a : SimpleClass C) : SimpleClass C :=
   letI := AdmitsMultitensor.rigidCategory k C
-  @of _ _ _ (a.repᘁ) (AdmitsMultitensor.simple_of_exactPairing k a.rep (a.repᘁ))
+  dualWith k a
 
 theorem exactPairing_dual [AdmitsMultitensor k C] (a : SimpleClass C) :
     Nonempty (ExactPairing a.rep (dual k a).rep) := by
@@ -106,6 +111,13 @@ theorem dual_of [AdmitsMultitensor k C] (X Y : C) [Simple X] [Simple Y] [p : Exa
 theorem dual_rep [AdmitsMultitensor k C] (a : SimpleClass C) (Y : C)
     [Simple Y] [ExactPairing a.rep Y] : dual k a = of Y := by
   simpa using dual_of k a.rep Y
+
+/-- Any system of duals gives the same involution on simple classes in a fusion category.
+The independence of the choice holds for general multitensor categories. -/
+theorem dual_eq_dualWith [AdmitsMultitensor k C] [RightRigidCategory C] (a : SimpleClass C) :
+    dual k a = dualWith k a := by
+  have := AdmitsMultitensor.simple_of_exactPairing k a.rep (a.repᘁ)
+  exact dual_rep k a (a.repᘁ)
 
 /-- Identify a dual class using an arbitrary representative of the target. -/
 theorem dual_eq_iff [AdmitsMultitensor k C] [RightRigidCategory C] (a b : SimpleClass C) :

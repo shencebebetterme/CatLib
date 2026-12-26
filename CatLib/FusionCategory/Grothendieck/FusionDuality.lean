@@ -38,6 +38,27 @@ variable [MonoidalCategory C] [RigidCategory C] [MonoidalPreadditive C]
 section Multifusion
 variable [IsMultifusionCategory k C]
 
+include k in
+/-- Duality preserves simplicity. No assumption on the splitting field is needed. -/
+theorem simple_rightDual (X : C) [Simple X] : Simple (Xᘁ) := by
+  let := MultitensorCategory.ofExisting k C
+  exact simple_rightDual_of_simple k X
+
+/-- The dual index of `i` is the isomorphism class of the right dual of its
+representative (the book's left dual). -/
+def fusionDualClass (i : SimpleClass C) : SimpleClass C :=
+  letI := AdmitsMultitensor.ofExisting k C
+  SimpleClass.dualWith k i
+
+/-- The canonical representative is isomorphic to the specified right dual. -/
+def fusionDualClassRepIso (i : SimpleClass C) : (fusionDualClass k i).rep ≅ (i.repᘁ : C) :=
+  @SimpleClass.repOfIso _ _ _ (i.repᘁ) (simple_rightDual k i.rep)
+
+/-- Compute duality on simple classes in the fusion basis. -/
+theorem SimpleClass.dual_eq_fusionDualClass [AdmitsMultitensor k C] (i : SimpleClass C) :
+    SimpleClass.dual k i = fusionDualClass k i :=
+  SimpleClass.dual_eq_dualWith k i
+
 variable [IsAlgClosed k]
 
 /-- For a simple `Z`, counting its summands in `A` gives the dimension of Hom
@@ -56,13 +77,6 @@ theorem simple_hom_finrank_swap (Z A : C) [Simple Z] :
   congr 1
   exact propext ⟨Nonempty.map Iso.symm, Nonempty.map Iso.symm⟩
 
-include k in
-/-- The dual of a simple object `X` is simple. Two tensor adjunctions identify the
-endomorphism spaces, so the simple summand criterion applies to the dual. -/
-theorem simple_rightDual (X : C) [Simple X] : Simple (Xᘁ) :=
-  (simple_duals_of_semisimple k X (IsMultifusionCategory.semisimple (k := k) _)
-    (IsMultifusionCategory.semisimple (k := k) _)).2
-
 /-- Left multiplication by the dual is transpose to left multiplication by `X`.
 Rigidity moves the simple source across the tensor product; semisimplicity reverses Hom dimensions. -/
 theorem fusionMatrix_rightDual (X : C) : fusionMatrix k (Xᘁ) = (fusionMatrix k X).transpose := by
@@ -70,17 +84,12 @@ theorem fusionMatrix_rightDual (X : C) : fusionMatrix k (Xᘁ) = (fusionMatrix k
   exact (simple_hom_finrank_swap k i.rep ((Xᘁ) ⊗ j.rep)).trans
     (tensorLeftHomLinearEquiv k j.rep X (Xᘁ) i.rep).finrank_eq
 
-/-- The dual index of `i` is the isomorphism class of the right dual of its
-representative (the book's left dual). -/
-def fusionDualClass (i : SimpleClass C) : SimpleClass C :=
-  @SimpleClass.of _ _ _ (i.repᘁ) (simple_rightDual k i.rep)
-
 variable [Fintype (SimpleClass C)]
 
 /-- Taking the dual of a basis element transposes its regular representation matrix. -/
 theorem simpleFusionMatrix_dual (i : SimpleClass C) :
     simpleFusionMatrix k (fusionDualClass k i) = (simpleFusionMatrix k i).transpose := by
-  let e := @SimpleClass.repOfIso _ _ _ (i.repᘁ) (simple_rightDual k i.rep)
+  let e := fusionDualClassRepIso k i
   ext r j
   change (fusionMultiplicity k (fusionDualClass k i).rep j.rep r.rep : ℤ) =
     (fusionMultiplicity k i.rep r.rep j.rep : ℤ)

@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-07 16:48:57 +08:00
 -/
 module
+public import CatLib.TensorCategory.SimpleClassDuality
 
 public import CatLib.FusionCategory.Grothendieck.FusionRules
 public import CatLib.CategoryTheory.Semisimple.Multiplicity
@@ -241,7 +242,8 @@ variable [IsFusionCategory k C]
 
 /-- The isomorphism class of the simple tensor unit of `C`. -/
 def fusionUnitClass : SimpleClass C :=
-  @SimpleClass.of _ _ _ (𝟙_ C) (FusionCategory.simpleUnit k)
+  letI := AdmitsTensor.ofExisting k C
+  SimpleClass.unit C k
 
 /-- The representative of the unit class is isomorphic to the specified tensor unit. -/
 def fusionUnitClassRepIso : (fusionUnitClass (C := C) k).rep ≅ 𝟙_ C :=
