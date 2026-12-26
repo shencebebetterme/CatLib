@@ -1,0 +1,36 @@
+/-
+Copyright 2026 Anthropic PBC. Apache-2.0.
+Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
+Additional results from Canon.Lemmas.Pivotal.BraidedMate.
+-/
+module
+/-
+Mates of braidings: with respect to the tensor pairings, the mate of the braiding of two
+objects is the braiding of their duals.
+-/
+public import Canon.Lemmas.Center.Mate.Additional
+public import Canon.Lemmas.Pivotal.BraidedMate
+public import Canon.Lemmas.Pivotal.Twist.Additional
+
+@[expose] public section
+/-! # Mates of braidings -/
+
+open CategoryTheory MonoidalCategory BraidedCategory
+
+universe v u
+
+namespace Pivotal
+
+variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
+
+variable [BraidedCategory C]
+
+/-- The mate of the double braiding of `X` and `Y`, with respect to the tensor pairing, is the
+double braiding of the duals `Y'` and `X'`. -/
+theorem rightMate_monodromy (X X' Y Y' : C) [ExactPairing X X'] [ExactPairing Y Y'] :
+    rightMate (X ⊗ Y) (Y' ⊗ X') (X ⊗ Y) (Y' ⊗ X') (monodromy X Y) = monodromy Y' X' := by
+  dsimp only [monodromy]
+  rw [CenterInduction.rightMate_comp (Y' := X' ⊗ Y'),
+    rightMate_braiding X X' Y Y', rightMate_braiding Y Y' X X']
+
+end Pivotal

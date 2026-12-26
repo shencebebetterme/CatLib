@@ -7,6 +7,8 @@ module
 
 public import CatLib.FusionCategory.Dimension.IntrinsicEquivalence
 public import CatLib.FusionCategory.Dimension.MoritaConsequences
+public import CatLib.TensorCategory.Module.ExactCenterMorita
+public import CatLib.FusionCategory.Center.IntrinsicDimension
 public import CatLib.FusionCategory.Center.PivotalDimensionSquare
 public import CatLib.FusionCategory.Center.BraidedDimensionSquare
 
@@ -14,14 +16,25 @@ public import CatLib.FusionCategory.Center.BraidedDimensionSquare
 
 @[expose] public section
 noncomputable section
-namespace CatLib.AreCategoricallyMoritaEquivalent
+namespace CatLib
 open CategoryTheory MonoidalCategory FusionCenter
 attribute [local instance] centerRigid FusionCategory.center fusionCategory_center
 set_option backward.isDefEq.respectTransparency false
-universe u v w
+universe u v w m
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
   {C : Type u} [Category.{v} C] {D : Type*} [Category* D] [FusionCategory k C] [FusionCategory k D]
-  (h : AreCategoricallyMoritaEquivalent.{w,v} k C D)
+
+/-- A tensor equivalence of centers suffices, even if it does not
+respect their braidings. -/
+theorem FusionCenter.intrinsicDim_eq_of_centerEquivalence
+    (e : Center C ≌ Center D) [e.functor.Monoidal] [e.functor.Linear k] :
+    FusionCategory.intrinsicDim k C = FusionCategory.intrinsicDim k D := by
+  apply FusionCategory.intrinsicDim_eq_of_sq_eq
+  rw [← FusionCategory.intrinsicDim_center, ← FusionCategory.intrinsicDim_center]
+  exact FusionCategory.intrinsicDim_equivalence (k := k) (C := Center C) (D := Center D) e
+
+namespace AreCategoricallyMoritaEquivalent
+variable (h : AreCategoricallyMoritaEquivalent.{w,m} k C D)
   (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
   (t : ∀ i : SimpleClass D, i.rep ≅ (doubleDual D).obj i.rep)
 
@@ -33,7 +46,7 @@ theorem center_categoricalDim
     (sc : ∀ i : SimpleClass (Center C), i.rep ≅ (doubleDual (Center C)).obj i.rep)
     (tc : ∀ i : SimpleClass (Center D), i.rep ≅ (doubleDual (Center D)).obj i.rep) :
     categoricalDimOfIso k sc = categoricalDimOfIso k tc := by
-  obtain ⟨E⟩ := h.equivalentCenters.nonempty_linearBraidedEquivalence
+  obtain ⟨E⟩ := h.equivalentCentersOfFiniteTensor.nonempty_linearBraidedEquivalence
   exact categoricalDimOfIso_equivalence (C := Center C) (D := Center D) k sc tc E.equiv
 
 include h in
@@ -48,29 +61,34 @@ theorem categoricalDim_of_center_squares
   categoricalDimOfIso_eq_of_sq_eq k s t (hs.symm.trans ((h.center_categoricalDim _ _).trans ht))
 
 include h in
-/-- Morita partners admitting pivotal structures have the same categorical dimension.
-The two pivots need not be compatible or spherical. -/
+/-- EGNO 9.3.9 without choices of simple-object comparisons. -/
+theorem intrinsicDim :
+    FusionCategory.intrinsicDim k C = FusionCategory.intrinsicDim k D := by
+  obtain ⟨e⟩ := h.equivalentCentersOfFiniteTensor.nonempty_linearBraidedEquivalence
+  exact intrinsicDim_eq_of_centerEquivalence (k := k) (C := C) (D := D) e.equiv
+
+include h in
+/-- EGNO 9.3.9 evaluated at any comparisons with the double dual. -/
+theorem categoricalDim : categoricalDimOfIso k s = categoricalDimOfIso k t := by
+  rw [← FusionCategory.intrinsicDim_eq k C s, ← FusionCategory.intrinsicDim_eq k D t]
+  exact h.intrinsicDim
+
+-- Preserve the named pivot arguments for existing callers.
+set_option linter.unusedVariables false in
+include h in
+/-- Specialization to Morita partners equipped with arbitrary pivots. -/
 theorem categoricalDim_of_pivotal (p : PivotalStructure C) (q : PivotalStructure D) :
-    categoricalDimOfIso k s = categoricalDimOfIso k t := by
-  let := SimpleClass.fintype k C
-  let := SimpleClass.fintype k D
-  let := SimpleClass.fintype k (Center C)
-  let := SimpleClass.fintype k (Center D)
-  exact h.categoricalDim_of_center_squares s t (pivotal_center_dimension_square k p s (simpleDoubleDualIso k))
-    (pivotal_center_dimension_square k q t (simpleDoubleDualIso k))
+    categoricalDimOfIso k s = categoricalDimOfIso k t :=
+  h.categoricalDim s t
 
 section Braided
 variable {A : Type u} [Category.{v} A] {B : Type*} [Category* B] [BraidedFusionCategory k A] [BraidedFusionCategory k B]
 /-- The same conclusion holds for braided Morita partners independently of pivotality. -/
-theorem categoricalDim_of_braided (e : AreCategoricallyMoritaEquivalent.{w,v} k A B)
+theorem categoricalDim_of_braided (e : AreCategoricallyMoritaEquivalent.{w,m} k A B)
     (a : ∀ i : SimpleClass A, i.rep ≅ (doubleDual A).obj i.rep)
-    (b : ∀ i : SimpleClass B, i.rep ≅ (doubleDual B).obj i.rep) : categoricalDimOfIso k a = categoricalDimOfIso k b := by
-  let := SimpleClass.fintype k A
-  let := SimpleClass.fintype k B
-  let := SimpleClass.fintype k (Center A)
-  let := SimpleClass.fintype k (Center B)
-  exact e.categoricalDim_of_center_squares a b (braided_center_dimension_square a (simpleDoubleDualIso k))
-    (braided_center_dimension_square b (simpleDoubleDualIso k))
+    (b : ∀ i : SimpleClass B, i.rep ≅ (doubleDual B).obj i.rep) : categoricalDimOfIso k a = categoricalDimOfIso k b :=
+  e.categoricalDim a b
 
 end Braided
-end CatLib.AreCategoricallyMoritaEquivalent
+end AreCategoricallyMoritaEquivalent
+end CatLib

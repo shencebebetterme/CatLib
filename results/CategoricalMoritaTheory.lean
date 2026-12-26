@@ -5,6 +5,7 @@ Created: 2026-12-10 00:30:58 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Dimension.MoritaCategorical
 public import CatLib.FusionCategory.Morita
 public import CatLib.FusionCategory.AlgebraBlocks
 public import CatLib.FusionCategory.Center.RestrictionSpectrum
@@ -42,6 +43,11 @@ open CatLib
 #check ModuleFunctor.Hom
 #check RightExactModuleFunctor
 #check DualModuleCategory
+-- A linear tensor equivalence between the centers suffices for equality
+-- of intrinsic dimensions in characteristic zero.
+#check FusionCenter.intrinsicDim_eq_of_centerEquivalence
+#check AreCategoricallyMoritaEquivalent.intrinsicDim
+
 #check AreCategoricallyMoritaEquivalent
 
 /-! Duality maps semisimple module classes onto the tensor equivalence

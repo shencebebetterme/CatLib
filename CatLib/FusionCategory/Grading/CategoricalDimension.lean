@@ -5,6 +5,7 @@ Created: 2026-12-12 05:32:50 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Center.IntrinsicDimension
 public import CatLib.FusionCategory.Grading.DimensionDescent
 public import CatLib.FusionCategory.Sphericalization.CanonicalFusion
 public import CatLib.TensorCategory.Sphericalization.SimpleSigns
@@ -47,5 +48,36 @@ theorem categoricalDim_eq_card_mul_neutral (hf : γ.IsFaithful)
     exact F.mapIso (SphericalCover.Signs.signedRepIso k p b i)
   exact γ.categoricalDim_of_pivotalCover F label liftIso e (fun _ _ => by simp [label])
     (by simpa using NeZero.ne (2 : k)) hf (CanonicalCover.pivotal (C := C) k) s t
+
+attribute [local instance] centerRigid FusionCategory.center
+local notation "B" => γ.Component 1
+
+/-- A faithful grading gives the square of the group order on centers,
+including in positive characteristic whenever both centers are fusion and
+the signed lifts are distinct. -/
+theorem centerIntrinsicDim_of_faithful [IsFusionCategory k (Center C)]
+    [IsFusionCategory k (Center B)] (hf : γ.IsFaithful) :
+    letI := FusionCategory.ofExisting k (Center C)
+    letI := FusionCategory.ofExisting k (Center B)
+    FusionCategory.intrinsicDim k (Center C) =
+      (Fintype.card G : k)^2 * FusionCategory.intrinsicDim k (Center B) := by
+  let := FusionCategory.ofExisting k (Center C)
+  let := FusionCategory.ofExisting k (Center B)
+  let := SimpleClass.fintype k B
+  rw [FusionCategory.intrinsicDim_center_of_isFusion, FusionCategory.intrinsicDim_center_of_isFusion,
+    FusionCategory.intrinsicDim_eq k C (simpleDoubleDualIso k),
+    FusionCategory.intrinsicDim_eq k B (simpleDoubleDualIso k),
+    γ.categoricalDim_eq_card_mul_neutral hf, mul_pow]
+
+omit [NeZero (2 : k)] in
+/-- The graded center formula remains valid for a finite group in any universe. -/
+theorem centerCategoricalDim_of_faithful [CharZero k] (hf : γ.IsFaithful)
+    (s : ∀ i : SimpleClass (Center C), i.rep ≅ (doubleDual _).obj i.rep)
+    (t : ∀ i : SimpleClass (Center B), i.rep ≅ (doubleDual _).obj i.rep) :
+    categoricalDimOfIso k s = (Fintype.card G : k)^2 * categoricalDimOfIso k t := by
+  let := fusionCategory_center k C
+  let := fusionCategory_center k B
+  rw [← FusionCategory.intrinsicDim_eq k (Center C) s, ← FusionCategory.intrinsicDim_eq k (Center B) t]
+  exact γ.centerIntrinsicDim_of_faithful hf
 
 end CatLib.FusionGrading

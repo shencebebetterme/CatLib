@@ -5,7 +5,7 @@ Created: 2026-12-26 13:49:44 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Dimension.Intrinsic
+public import CatLib.FusionCategory.Dimension.IntrinsicBasic
 public import CatLib.QuantumTopology.Fusion
 public import Canon.Lemmas.TensorCat.GlobalDimSpherical
 

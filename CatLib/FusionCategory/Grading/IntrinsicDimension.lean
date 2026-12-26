@@ -5,6 +5,7 @@ Created: 2026-12-12 04:31:06 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.CategoricalDimension
 public import CatLib.FusionCategory.Grading.DimensionDescent
 public import CatLib.FusionCategory.Sphericalization.BalancedDimensions
 public import CatLib.FusionCategory.Center.BraidedDimensionSquare
@@ -62,22 +63,11 @@ theorem centerCategoricalDim_of_squares (faith : γ.IsFaithful)
     categoricalDimOfIso ℂ sc = (Fintype.card G : ℂ)^2 * categoricalDimOfIso ℂ tc := by
   rw [hs,ht, γ.categoricalDim_complex faith s t, mul_pow]
 
-/-- For a braided complex fusion category both center squares are known:
-the neutral subcategory inherits the ambient braiding. -/
+/-- Specialization of the graded center formula to braided categories. -/
 theorem centerCategoricalDim_of_braided [BraidedCategory C] (faith : γ.IsFaithful)
     (sc : ∀ i : SimpleClass (Center C), i.rep ≅ (doubleDual (Center C)).obj i.rep)
     (tc : ∀ i : SimpleClass (Center B), i.rep ≅ (doubleDual (Center B)).obj i.rep) :
-    categoricalDimOfIso ℂ sc = (Fintype.card G : ℂ)^2 * categoricalDimOfIso ℂ tc := by
-  let := BraidedFusionCategory.ofExisting ℂ C
-  let := BraidedFusionCategory.ofExisting ℂ B
-  let := SimpleClass.fintype ℂ B
-  let := SimpleClass.fintype ℂ (Center C)
-  let := SimpleClass.fintype ℂ (Center B)
-  let s := simpleDoubleDualIso (C := C) ℂ
-  let t := simpleDoubleDualIso (C := B) ℂ
-  exact γ.centerCategoricalDim_of_squares faith s t sc tc
-    (braided_center_dimension_square (C := C) (k := ℂ) s sc)
-    (braided_center_dimension_square (C := B) (k := ℂ) t tc)
+    categoricalDimOfIso ℂ sc = (Fintype.card G : ℂ)^2 * categoricalDimOfIso ℂ tc :=
+  γ.centerCategoricalDim_of_faithful faith sc tc
 
 end CatLib.FusionGrading
-

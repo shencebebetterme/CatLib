@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Dimension.CentralizerFormula
 public import CatLib.FusionCategory.MugerDecomposition
+public import CatLib.FusionCategory.Center.IntrinsicDimension
 public import CatLib.Modular.MugerCriterion
 public import CatLib.FusionCategory.Center.DeligneFactorization
 public import CatLib.FusionCategory.Center.SphericalModularity
@@ -65,3 +66,18 @@ center of C.
 -- For nondegenerate braided C, the positive and negative central lifts induce
 -- a braided equivalence C ⊠ Cʳᵉᵛ ≃ Z(C), with the reverse braiding on the second factor.
 #check CatLib.FusionCenter.braidedDeligneFactorization
+
+/-! ## Arbitrary characteristic -/
+
+-- Over a splitting field the sum of squared ribbon dimensions is an
+-- additional nonvanishing condition. Over an algebraically closed field
+-- that sum is the intrinsic dimension.
+#check CatLib.RibbonStructure.isModular_iff_of_split
+#check CatLib.RibbonStructure.intrinsicDim_eq_sum
+#check CatLib.RibbonStructure.isModular_iff_intrinsicDim_and_muger
+
+-- With algebraically closed ground field, nonzero intrinsic dimension
+-- suffices for a fusion center. Its dimension is then the square.
+#check CatLib.fusionCategory_center_of_intrinsicDim_ne_zero
+#check CatLib.FusionCategory.intrinsicDim_center_of_isFusion
+#check CatLib.FusionCategory.intrinsicDim_center_of_ne_zero

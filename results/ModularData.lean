@@ -16,6 +16,7 @@ public import CatLib.Modular.AffineCharacters
 public import CatLib.Models.SlTwo.WeylString
 public import CatLib.Modular.OrientedVerlinde
 public import CatLib.Modular.RibbonTwistLevel
+public import CatLib.Modular.VerlindeOver
 public import CatLib.Modular.Verlinde
 public import CatLib.Models.SlTwo.EvenFusion
 
@@ -156,3 +157,12 @@ with the rescaled categorical trace of the double braiding.
 #check CatLib.TwistedDouble.LabelDataEquiv.multiplicity
 #check CatLib.MignardSchauenburg.exists_order55
 #check CatLib.MignardSchauenburg.exists_family
+
+/-! ## Categorical Verlinde formulas over an algebraically closed field -/
+
+-- The columns of each fusion matrix index the input simple. The Hopf-link
+-- rows give all eigenvalues with their algebraic multiplicities.
+#check CatLib.FusionCenter.fusionMatrix_charpoly_over
+#check CatLib.FusionCenter.fusionMatrix_spectrum_over
+#check CatLib.FusionCenter.hopfLinkCharacterOver_injective_of_isModular
+#check CatLib.FusionCenter.categorical_verlinde_normalized_over

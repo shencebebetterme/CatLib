@@ -5,7 +5,8 @@ Created: 2026-12-24 11:08:21 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Center.PivotalDimensionSquare
+public import CatLib.FusionCategory.Center.IntrinsicDimension
+public import CatLib.Modular.SplitCriterion
 public import CatLib.FusionCategory.Center.PivotalFirstIndicator
 public import CatLib.FusionCategory.Center.MugerNondegenerate
 public import CatLib.Modular.NondegenerateSMatrix
@@ -30,17 +31,6 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Fusion
   (p : PivotalStructure C) (hs : p.IsSpherical)
   (nz : categoricalDimOfIso k (fun i : SimpleClass C => p.iso.app i.rep) ≠ 0)
 
-/-- The intrinsic dimension of a spherical category is the sum of squared
-pivotal dimensions, with no restriction on characteristic. -/
-theorem spherical_dimension_sum [Fintype (SimpleClass C)] (h : p.IsSpherical) :
-    categoricalDimOfIso k (fun i : SimpleClass C => p.iso.app i.rep) =
-      ∑ i : SimpleClass C, pivotalDimension k p i.rep ^ 2 := by
-  rw [categoricalDimOfIso_eq_pivotal_sum k p]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  have eq : pivotalDimension k p (i.repᘁ : C) = pivotalDimension k p i.rep :=
-    congrArg (TensorCategory.unitEndEquiv (k := k) (C := C)).symm (h i.rep).symm
-  rw [eq, pow_two]
-
 section
 variable [IsFusionCategory k (Center C)]
 
@@ -53,10 +43,9 @@ include nz in
 /-- The center of the center is semisimple by the same dimension criterion. -/
 theorem centerCenter_fusion_of_ne_zero : IsFusionCategory k (Center (Center C)) := by
   let := FusionCategory.ofExisting k (Center C)
-  let := SimpleClass.fintype k C
-  let := SimpleClass.fintype k (Center C)
-  apply fusion_of_dimension_ne_zero k (fun i => (centerPivotal p).iso.app i.rep)
-  rw [pivotal_center_dimension_square k p (fun i => p.iso.app i.rep)]
+  apply fusionCategory_center_of_intrinsicDim_ne_zero k (Center C)
+  rw [FusionCategory.intrinsicDim_center_of_isFusion, FusionCategory.intrinsicDim_eq k C
+    (fun i => p.iso.app i.rep)]
   exact pow_ne_zero _ nz
 
 include nz in
@@ -64,22 +53,22 @@ theorem sphericalCenterRibbon_modular (h : p.IsSpherical) :
     (sphericalCenterRibbon k p h).IsModular k := by
   let := FusionCategory.ofExisting k (Center C)
   let := BraidedFusionCategory.ofExisting k (Center C)
-  let := centerCenter_fusion_of_ne_zero k p nz
-  exact (sphericalCenterRibbon k p h).isModular_of_centerFusion k
-    (isMugerNondegenerate_center_of_fusion k)
+  rw [RibbonStructure.isModular_iff_intrinsicDim_and_muger, FusionCategory.intrinsicDim_center_of_isFusion,
+    FusionCategory.intrinsicDim_eq k C (fun i => p.iso.app i.rep)]
+  exact ⟨pow_ne_zero _ nz, isMugerNondegenerate_center_of_fusion k⟩
 
 local instance centerFusionForSums : FusionCategory k (Center C) := FusionCategory.ofExisting k _
 
 variable [Fintype (SimpleClass C)] [Fintype (SimpleClass (Center C))]
 
+omit [Fintype (SimpleClass C)] in
 /-- The global dimension read from the canonical center ribbon. -/
 theorem sphericalCenterRibbon_dimension :
     ∑ i : SimpleClass (Center C), ribbonSimpleDimensionOver k (sphericalCenterRibbon k p hs) i ^ 2 =
       (categoricalDimOfIso k (fun i : SimpleClass C => p.iso.app i.rep)) ^ 2 := by
-  rw [spherical_dimension_sum k p hs]
-  simp_rw [← ribbonTrace_id_eq_ribbonSimpleDimensionOver]
-  exact center_ribbon_globalDimension_square_over k p _ (centerBraidingTwist_induced p)
-    fun i => congrArg (TensorCategory.unitEndEquiv (k := k) (C := C)).symm (hs i.rep).symm
+  let := BraidedFusionCategory.ofExisting k (Center C)
+  rw [← RibbonStructure.intrinsicDim_eq_sum, FusionCategory.intrinsicDim_center_of_isFusion,
+    FusionCategory.intrinsicDim_eq k C (fun i => p.iso.app i.rep)]
 
 /-- The first inverse twist moment computes the negative Gauss sum directly,
 without embedding the field into the complex numbers. -/

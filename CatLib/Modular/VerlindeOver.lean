@@ -6,6 +6,9 @@ Created: 2026-12-11 14:49:42 +08:00
 module
 
 public import CatLib.Modular.HopfLinkCharacters
+public import Mathlib.Algebra.Algebra.Spectrum.Basic
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+import CatLib.QuantumTopology.Verlinde
 public import CatLib.FusionCategory.Grothendieck.TableRingEquiv
 public import CatLib.LinearAlgebra.ProportionalRows
 public import CatLib.TensorCategory.Pivotal.PivotalIntegrality
@@ -70,31 +73,16 @@ theorem hopfLinkRatio_isIntegral_over (i j : L) : IsIntegral ℤ (S i j / d i) :
 multiplicities, with one factor of the row dimension. -/
 theorem sMatrix_product_over (a i j : L) :
     S a i * S a j = ∑ l : L, (N i.rep j.rep l.rep : k) * S a l * d a := by
-  let χ := hopfLinkCharacterOver k r a
-  have prod : χ (GrothendieckRing.of i.rep) * χ (GrothendieckRing.of j.rep) =
-      ∑ l : L, (N i.rep j.rep l.rep : k) * χ (GrothendieckRing.of l.rep) := by
-    rw [← map_mul, ← GrothendieckRing.of_tensor, GrothendieckRing.of_eq_sum_simples k]
-    simp [fusionMultiplicity, zsmul_eq_mul]
-  simp only [χ, hopfLinkCharacter_simple_over, ribbonTrace_id_eq_ribbonSimpleDimensionOver] at prod
-  have h := congrArg (· * (d a * d a)) prod
-  rw [Finset.sum_mul] at h
-  have nz := ribbonSimpleDimensionOver_ne_zero k r a
-  convert h using 1
-  · field_simp
-  · exact Finset.sum_congr rfl fun l _ => by field_simp
+  rw [QuantumTopology.verlindeProduct, mul_comm, Finset.sum_mul]
 
 /-- With inputs in columns of the fusion matrices, the rows of `S` are left
 eigenvectors even before modularity is imposed. -/
 theorem sMatrix_mul_fusionMatrix_over (i : L) :
     S * (Nat.castRingHom k).mapMatrix (fusionMatrix k i.rep) =
-      diagonal (fun a => S a i / d a) * S := by
-  ext a b
-  rw [Matrix.mul_apply, diagonal_mul, div_mul_eq_mul_div]
-  apply (eq_div_iff (ribbonSimpleDimensionOver_ne_zero k r a)).mpr
-  rw [sMatrix_product_over, Finset.sum_mul]
-  exact Finset.sum_congr rfl fun l _ => by
-    change S a l * (N i.rep b.rep l.rep : k) * d a = _
-    rw [mul_comm (S a l)]
+      diagonal (fun a => S a i / d a) * S :=
+  _root_.ModularData.S_mul_fusionMatrix
+    («N» := fun i j l : L => N i.rep j.rep l.rep)
+    (QuantumTopology.verlindeProduct k r) (ribbonSimpleDimensionOver_ne_zero k r) i
 
 variable (hm : r.IsModular k)
 include hm
@@ -112,10 +100,49 @@ theorem isUnit_sMatrix_over : IsUnit S := by
 every fusion matrix in the same basis. -/
 theorem fusionMatrix_conjugation_over (i : L) :
     S * (Nat.castRingHom k).mapMatrix (fusionMatrix k i.rep) * S⁻¹ =
-      diagonal (fun a => S a i / d a) := by
-  rw [sMatrix_mul_fusionMatrix_over, Matrix.mul_assoc,
-    Matrix.mul_nonsing_inv _ ((Matrix.isUnit_iff_isUnit_det _).mp (isUnit_sMatrix_over k r hm)),
-    Matrix.mul_one]
+      diagonal (fun a => S a i / d a) :=
+  _root_.ModularData.S_mul_fusionMatrix_mul_inv
+    («N» := fun i j l : L => N i.rep j.rep l.rep)
+    ((Matrix.isUnit_iff_isUnit_det _).mp (isUnit_sMatrix_over k r hm))
+    (QuantumTopology.verlindeProduct k r) (ribbonSimpleDimensionOver_ne_zero k r) i
+
+/-- The characteristic polynomial includes the multiplicities of the
+normalized Hopf-link eigenvalues, even when several of them coincide. -/
+theorem fusionMatrix_charpoly_over (i : L) :
+    ((Nat.castRingHom k).mapMatrix (fusionMatrix k i.rep)).charpoly =
+      ∏ a : L, (Polynomial.X - Polynomial.C (S a i / d a)) :=
+  _root_.ModularData.charpoly_fusionMatrix
+    («N» := fun i j l : L => N i.rep j.rep l.rep)
+    ((Matrix.isUnit_iff_isUnit_det _).mp (isUnit_sMatrix_over k r hm))
+    (QuantumTopology.verlindeProduct k r) (ribbonSimpleDimensionOver_ne_zero k r) i
+
+/-- R566. Fusion by a simple has precisely the normalized Hopf-link
+eigenvalues in the given field. -/
+theorem fusionMatrix_spectrum_over (i : L) :
+    spectrum k ((Nat.castRingHom k).mapMatrix (fusionMatrix k i.rep)) =
+      Set.range fun a => S a i / d a :=
+  _root_.ModularData.spectrum_fusionMatrix
+    («N» := fun i j l : L => N i.rep j.rep l.rep)
+    ((Matrix.isUnit_iff_isUnit_det _).mp (isUnit_sMatrix_over k r hm))
+    (QuantumTopology.verlindeProduct k r) (ribbonSimpleDimensionOver_ne_zero k r) i
+
+/-- Normalized rows give distinct characters of the actual Grothendieck ring. -/
+theorem hopfLinkCharacterOver_injective_of_isModular :
+    Function.Injective (hopfLinkCharacterOver k r) := by
+  intro a b h
+  apply _root_.ModularData.injective_div_of_isUnit_det
+    ((Matrix.isUnit_iff_isUnit_det _).mp (isUnit_sMatrix_over k r hm))
+    (ribbonSimpleDimensionOver_ne_zero k r)
+  funext i
+  simpa only [hopfLinkCharacter_simple_over, ribbonTrace_id_eq_ribbonSimpleDimensionOver]
+    using DFunLike.congr_fun h (GrothendieckRing.of i.rep)
+
+/-- R565. The normalized formula over the ground field for either
+choice of the square root of the global dimension. -/
+theorem categorical_verlinde_normalized_over {δ : k} (hδ : δ ^ 2 = D) (i j m : L) :
+    (N i.rep j.rep m.rep : k) =
+      ∑ a : L, S i a / δ * (S j a / δ) * (S (fusionDualClass k m) a / δ) / (S u a / δ) :=
+  QuantumTopology.verlindeNormalized k r hm hδ i j m
 
 /-- Pairing a row with the dimension vector selects the vacuum. -/
 theorem sMatrix_dimension_sum_over (a : L) :

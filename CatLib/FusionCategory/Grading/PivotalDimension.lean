@@ -5,6 +5,7 @@ Created: 2026-12-12 04:14:25 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Center.IntrinsicDimension
 public import CatLib.FusionRing.Grading.CharacterDimension
 public import CatLib.FusionCategory.GradedComponents
 public import CatLib.FusionCategory.Center.PivotalDimensionSquare
@@ -129,12 +130,10 @@ theorem centerCategoricalDim_of_pivotal [CharZero k] (faith : γ.IsFaithful) (p 
     (t : ∀ i : SimpleClass (Center B), i.rep ≅ (doubleDual (Center B)).obj i.rep) :
     categoricalDimOfIso k s = (Fintype.card G : k)^2 * categoricalDimOfIso k t := by
   let := SimpleClass.fintype k B
-  let := SimpleClass.fintype k (Center C)
-  let := SimpleClass.fintype k (Center B)
   let a := simpleDoubleDualIso (C := C) k
   let b := simpleDoubleDualIso (C := B) k
-  rw [pivotal_center_dimension_square k p a s,
-    pivotal_center_dimension_square k (γ.neutralPivotal p) b t,
+  rw [center_dimension_square (C := C) (k := k) a s,
+    center_dimension_square (C := B) (k := k) b t,
     γ.categoricalDim_of_pivotal faith p a b, mul_pow]
 
 end CatLib.FusionGrading

@@ -1,0 +1,47 @@
+/-
+Copyright 2026 Anthropic PBC. Apache-2.0.
+Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
+Additional results from Canon.Lemmas.Pivotal.Twist.
+-/
+module
+/-
+Two-sided duals in a braided monoidal category from a twist: the braiding turns a right dual
+into a left dual, and a twisting automorphism corrects it so that mates agree and the pairing
+is compatible with tensor products.
+-/
+public import Canon.Lemmas.Pivotal.Twist
+
+@[expose] public section
+/-! # Two-sided duals from a braiding and a twist -/
+
+open CategoryTheory MonoidalCategory BraidedCategory
+
+universe v u
+
+namespace Pivotal
+
+variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
+
+variable [BraidedCategory C]
+
+/-- Let `X'` be a right dual of `X`, `tX` an automorphism of `X` and `tX'` an endomorphism of
+`X'`. If the evaluation absorbs the double braiding followed by `tX' ⊗ tX`, then `tX'`, the
+double braiding and the evaluation compose to the inverse of `tX` followed by the
+evaluation. -/
+theorem whiskerRight_comp_monodromy_comp_evaluation (X X' : C) [ExactPairing X X']
+    (tX : X ≅ X) (tX' : X' ⟶ X')
+    (h : monodromy X' X ≫ (tX' ⊗ₘ tX.hom) ≫ ε_ X X' = ε_ X X') :
+    tX' ▷ X ≫ monodromy X' X ≫ ε_ X X' = X' ◁ tX.inv ≫ ε_ X X' := by
+  have hcomm : monodromy X' X ≫ (tX' ⊗ₘ tX.hom) =
+      X' ◁ tX.hom ≫ tX' ▷ X ≫ monodromy X' X := by
+    rw [tensorHom_def', ← Category.assoc, ← monodromy_naturality_right, Category.assoc,
+      ← monodromy_naturality_left]
+  rw [← Category.assoc, hcomm] at h
+  calc
+    _ = X' ◁ (tX.inv ≫ tX.hom) ≫ tX' ▷ X ≫ monodromy X' X ≫ ε_ X X' := by
+      simp
+    _ = X' ◁ tX.inv ≫ ((X' ◁ tX.hom ≫ tX' ▷ X ≫ monodromy X' X) ≫ ε_ X X') := by
+      simp
+    _ = _ := by rw [h]
+
+end Pivotal

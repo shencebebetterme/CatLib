@@ -32,14 +32,8 @@ theorem FusionCenter.categoricalDim_eq_of_centerEquivalence
     (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual _).obj i.rep)
     (t : ∀ i : SimpleClass B, i.rep ≅ (doubleDual _).obj i.rep) :
     categoricalDimOfIso k s = categoricalDimOfIso k t := by
-  let := SimpleClass.fintype k (Center C)
-  let := SimpleClass.fintype k (Center B)
-  let a := simpleDoubleDualIso (C := Center C) k
-  let b := simpleDoubleDualIso (C := Center B) k
-  have centers := categoricalDimOfIso_equivalence (C := Center C) («D» := Center B) k a b e
-  have src := center_dimension_square (k := k) (C := C) s a
-  have dst := center_dimension_square (k := k) (C := B) t b
-  exact categoricalDimOfIso_eq_of_sq_eq (C := C) («D» := B) k s t (src.symm.trans (centers.trans dst))
+  rw [← FusionCategory.intrinsicDim_eq k C s, ← FusionCategory.intrinsicDim_eq k B t]
+  exact intrinsicDim_eq_of_centerEquivalence e
 
 include ss irr in
 /-- EGNO 9.3.9 for the actual dual category with tensor product given by composition

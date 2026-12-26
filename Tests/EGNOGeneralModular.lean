@@ -33,6 +33,26 @@ local notation "S" => r.sMatrix k
 local notation "d" => ribbonSimpleDimensionOver k r
 local notation "D" => ∑ a : L, d a ^ 2
 
+-- The diagonalization gives the spectrum and its full multiplicity data.
+example (i : L) :
+    spectrum k ((Nat.castRingHom k).mapMatrix (fusionMatrix k i.rep)) =
+      Set.range fun a => S a i / d a :=
+  fusionMatrix_spectrum_over k r hm i
+
+example (i : L) :
+    ((Nat.castRingHom k).mapMatrix (fusionMatrix k i.rep)).charpoly =
+      ∏ a : L, (Polynomial.X - Polynomial.C (S a i / d a)) :=
+  fusionMatrix_charpoly_over k r hm i
+
+example : Function.Injective (hopfLinkCharacterOver k r) :=
+  hopfLinkCharacterOver_injective_of_isModular k r hm
+
+example {δ : k} (hδ : δ ^ 2 = D) (i j m : L) :
+    (fusionMultiplicity k i.rep j.rep m.rep : k) =
+      ∑ a : L, S i a / δ * (S j a / δ) * (S (fusionDualClass k m) a / δ) /
+        (S (fusionUnitClass k) a / δ) :=
+  categorical_verlinde_normalized_over k r hm hδ i j m
+
 -- These tests deliberately have no characteristic restriction.
 example (i j m : L) :
     D * (fusionMultiplicity k i.rep j.rep m.rep : k) =

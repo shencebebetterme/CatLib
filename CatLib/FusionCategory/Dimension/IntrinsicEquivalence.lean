@@ -5,6 +5,7 @@ Created: 2026-12-12 03:58:41 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Dimension.IntrinsicBasic
 public import CatLib.FusionCategory.Dimension.TotalPositivity
 public import CatLib.NumberTheory.TotalPositivitySum
 public import CatLib.CategoryTheory.Abelian.SimpleEquivalence
@@ -64,4 +65,22 @@ theorem categoricalDimOfIso_eq_of_sq_eq [CharZero k]
     apply nz
     simp [neg]
 
+namespace FusionCategory
+variable {k}
+
+/-- Invariance under linear monoidal equivalence. -/
+theorem intrinsicDim_equivalence (e : C ≌ D) [e.functor.Monoidal] [e.functor.Linear k] :
+    intrinsicDim k C = intrinsicDim k D := by
+  let := SimpleClass.fintype k C
+  let := SimpleClass.fintype k D
+  exact categoricalDimOfIso_equivalence k (simpleDoubleDualIso k) (simpleDoubleDualIso k) e
+
+/-- Positivity selects the square root without a pivotal structure. -/
+theorem intrinsicDim_eq_of_sq_eq [CharZero k] (h : intrinsicDim k C ^ 2 = intrinsicDim k D ^ 2) :
+    intrinsicDim k C = intrinsicDim k D := by
+  let := SimpleClass.fintype k C
+  let := SimpleClass.fintype k D
+  exact categoricalDimOfIso_eq_of_sq_eq k (simpleDoubleDualIso k) (simpleDoubleDualIso k) h
+
+end FusionCategory
 end CatLib

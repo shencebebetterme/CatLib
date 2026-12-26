@@ -23,6 +23,20 @@ exact forgetful functor and the criterion for its own Deligne center lift.
 The public statements use `HopfDouble.integrand`, Mathlib's coend and CatLib's
 finite tensor category instances. The supporting proofs are private imports.
 
+## Intrinsic dimensions and the Verlinde formulas
+
+* [The center dimension theorem](../../CatLib/FusionCategory/Center/IntrinsicDimension.lean)
+  uses R510 with fusion of the center as its only extra hypothesis over an
+  algebraically closed field. R220 and CatLib’s central Maschke theorem
+  discharge it in characteristic zero. The dual category, Morita invariance,
+  grading and equivariantization formulas use this common result.
+* [The split Müger criterion](../../CatLib/Modular/SplitCriterion.lean)
+  retains the dimension condition from R506 and R509 in arbitrary characteristic.
+* [R565 and R566](../../CatLib/QuantumTopology/Verlinde.lean) have the same
+  dual output index and input-column convention as CatLib. The
+  [categorical consequences](../../CatLib/Modular/VerlindeOver.lean) include
+  the characteristic polynomial and spectrum of each fusion matrix.
+
 ## Rank finiteness
 
 The following arguments use CatLib's native definitions and proofs. They can

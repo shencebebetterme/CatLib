@@ -5,6 +5,7 @@ Created: 2026-12-12 04:02:11 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Center.IntrinsicDimension
 public import CatLib.TensorCategory.Equivariantization.CategoricalDimension
 public import CatLib.FusionCategory.Center.PivotalDimensionSquare
 public import CatLib.FusionCategory.Center.BraidedDimensionSquare
@@ -12,8 +13,7 @@ public import CatLib.FusionCategory.Center.BraidedDimensionSquare
 /-! # Intrinsic dimensions of equivariantized centers (EGNO 8.23.13)
 
 The equivariantization formula is valid without pivotality. Combining it with
-the intrinsic center square gives the claimed center formula whenever both
-center squares are known, including the pivotal and braided cases.
+the intrinsic center square gives the center formula for arbitrary actions.
 -/
 
 @[expose] public section
@@ -42,34 +42,33 @@ theorem centerCategoricalDim_of_squares
     categoricalDimOfIso k tc = (Fintype.card G : k)^2 * categoricalDimOfIso k sc := by
   rw [hc, he, globalCategoricalDim k G C a b, mul_pow]
 
-/-- Two arbitrary, independently chosen pivots suffice. They need not be
-spherical and the action need not preserve either of them. -/
-theorem centerCategoricalDim_of_pivotal (p : PivotalStructure C) (q : PivotalStructure E)
+variable {k G} in
+/-- The equivariant center formula for a finite group in any universe. -/
+theorem centerCategoricalDim_of_action
     (sc : ∀ i : SimpleClass (Center C), i.rep ≅ (doubleDual (Center C)).obj i.rep)
     (tc : ∀ i : SimpleClass (Center E), i.rep ≅ (doubleDual (Center E)).obj i.rep) :
     categoricalDimOfIso k tc = (Fintype.card G : k)^2 * categoricalDimOfIso k sc := by
   let := SimpleClass.fintype k C
   let := SimpleClass.fintype k E
-  let := SimpleClass.fintype k (Center C)
-  let := SimpleClass.fintype k (Center E)
-  exact centerCategoricalDim_of_squares k G s t sc tc
-    (pivotal_center_dimension_square k p s sc) (pivotal_center_dimension_square k q t tc)
+  exact centerCategoricalDim_of_squares (C := C) k G s t sc tc
+    (center_dimension_square (C := C) (k := k) s sc) (center_dimension_square (C := E) (k := k) t tc)
+
+-- Preserve the named pivot arguments for existing callers.
+set_option linter.unusedVariables false in
+/-- Two arbitrary, independently chosen pivots suffice. They need not be
+spherical and the action need not preserve either of them. -/
+theorem centerCategoricalDim_of_pivotal (p : PivotalStructure C) (q : PivotalStructure E)
+    (sc : ∀ i : SimpleClass (Center C), i.rep ≅ (doubleDual (Center C)).obj i.rep)
+    (tc : ∀ i : SimpleClass (Center E), i.rep ≅ (doubleDual (Center E)).obj i.rep) :
+    categoricalDimOfIso k tc = (Fintype.card G : k)^2 * categoricalDimOfIso k sc :=
+  centerCategoricalDim_of_action (C := C) (k := k) (G := G) sc tc
 
 /-- Braided source and equivariantization also suffice, even in the absence
 of supplied pivotal structures. -/
 theorem centerCategoricalDim_of_braided [BraidedCategory C] [BraidedCategory E]
     (sc : ∀ i : SimpleClass (Center C), i.rep ≅ (doubleDual (Center C)).obj i.rep)
     (tc : ∀ i : SimpleClass (Center E), i.rep ≅ (doubleDual (Center E)).obj i.rep) :
-    categoricalDimOfIso k tc = (Fintype.card G : k)^2 * categoricalDimOfIso k sc := by
-  let := BraidedFusionCategory.ofExisting k C
-  let := BraidedFusionCategory.ofExisting k E
-  let := SimpleClass.fintype k C
-  let := SimpleClass.fintype k E
-  let := SimpleClass.fintype k (Center C)
-  let := SimpleClass.fintype k (Center E)
-  exact centerCategoricalDim_of_squares k G s t sc tc
-    (braided_center_dimension_square (C := C) (k := k) s sc)
-    (braided_center_dimension_square (C := E) (k := k) t tc)
+    categoricalDimOfIso k tc = (Fintype.card G : k)^2 * categoricalDimOfIso k sc :=
+  centerCategoricalDim_of_action (C := C) (k := k) (G := G) sc tc
 
 end CatLib.EquivariantObject
-

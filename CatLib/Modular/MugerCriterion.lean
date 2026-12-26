@@ -6,14 +6,16 @@ Created: 2026-12-09 18:17:23 +08:00
 module
 
 public import CatLib.Modular.NondegenerateSMatrix
+public import CatLib.Modular.SplitCriterion
 public import CatLib.FusionCategory.Center.BraidedPairS
 public import CatLib.FusionCategory.Center.SphericalModularity
 public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-! # The categorical S-matrix criterion
 
-Combine the transfer-operator test for nonsingularity with the transparent
-row criterion. See EGNO, Theorem 8.20.7.
+Specialize the split criterion using nonvanishing of intrinsic dimension.
+The transfer-operator proof of nonsingularity remains available separately.
+See EGNO, Theorem 8.20.7.
 -/
 
 @[expose] public section
@@ -29,8 +31,9 @@ variable {C : Type*} [Category* C]
 is invertible exactly when the Müger center consists of sums of the unit. -/
 theorem RibbonStructure.isModular_iff_isMugerNondegenerate_over (k : Type*) [Field k]
     [IsAlgClosed k] [CharZero k] [BraidedFusionCategory k C] (r : RibbonStructure C) :
-    r.IsModular k ↔ IsMugerNondegenerate C :=
-  ⟨r.isMugerNondegenerate_of_isModular k, r.isModular_of_isMugerNondegenerate k⟩
+    r.IsModular k ↔ IsMugerNondegenerate C := by
+  rw [r.isModular_iff_intrinsicDim_and_muger k,
+    and_iff_right (FusionCategory.intrinsicDim_ne_zero k C)]
 
 /-- The categorical S-matrix criterion for complex ribbon fusion categories. -/
 theorem RibbonStructure.isModular_iff_isMugerNondegenerate [BraidedFusionCategory ℂ C] (r : RibbonStructure C) :

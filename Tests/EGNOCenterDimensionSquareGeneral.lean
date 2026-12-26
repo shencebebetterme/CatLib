@@ -30,3 +30,5 @@ example (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
 #print axioms DualModuleCategory.globalCategoricalDim
 #print axioms FusionGrading.centerCategoricalDim_of_faithful
 #print axioms CatLib.EquivariantObject.centerCategoricalDim_of_action
+
+#print axioms FusionGrading.centerIntrinsicDim_of_faithful
