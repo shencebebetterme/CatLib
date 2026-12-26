@@ -78,10 +78,6 @@ theorem pivotal_dual_component (p : PivotalStructure C)
     _ = η_ V T ≫ V ◁ y.hom := by monoidal
     _ = _ := by rw [cup]; monoidal
 
-/-- Pivotal coevaluation for a counterclockwise rotation. -/
-def rotationCup (p : PivotalStructure C) (X : C) : 𝟙_ C ⟶ (Xᘁ : C) ⊗ X :=
-  η_ (Xᘁ : C) ((Xᘁ : C)ᘁ : C) ≫ (Xᘁ : C) ◁ p.iso.inv.app X
-
 /-- The first bend in a pivotal rotation is dinatural in the moving strand. -/
 theorem rotationCup_dinatural (p : PivotalStructure C) {X X' : C} (g : X ⟶ X') :
     rotationCup p X' ≫ gᘁ ▷ X' = rotationCup p X ≫ (Xᘁ : C) ◁ g := by
@@ -90,24 +86,11 @@ theorem rotationCup_dinatural (p : PivotalStructure C) {X X' : C} (g : X ⟶ X')
   rw [Category.assoc, whisker_exchange, ← Category.assoc, ← coevaluation_comp_rightAdjointMate,
     Category.assoc, ← whiskerLeft_comp, hn, whiskerLeft_comp, Category.assoc]
 
-/-- The trace of an endomorphism with the chosen pivot. -/
-def pivotalEndTrace (p : PivotalStructure C) {A : C} (f : A ⟶ A) : 𝟙_ C ⟶ 𝟙_ C :=
-  (leftQuantumTrace (f ≫ p.iso.hom.app A)).asHom
-
 theorem pivotalEndTrace_cyclic (p : PivotalStructure C) {A B : C} (f : A ⟶ B) (g : B ⟶ A) :
     pivotalEndTrace p (f ≫ g) = pivotalEndTrace p (g ≫ f) := by
   dsimp only [pivotalEndTrace]
   rw [Category.assoc, leftQuantumTrace_cyclic, Category.assoc, ← p.iso.hom.naturality f, Category.assoc]
   rfl
-
-/-- The left pivotal trace closes the strand carrying the endomorphism using the pivot. -/
-abbrev PivotalStructure.leftTrace (p : PivotalStructure C) {X : C} (f : X ⟶ X) :=
-  pivotalEndTrace p f
-
-/-- The right pivotal trace closes the same strand in the opposite direction. -/
-def PivotalStructure.rightTrace (p : PivotalStructure C) {X : C} (f : X ⟶ X) :
-    𝟙_ C ⟶ 𝟙_ C :=
-  rotationCup p X ≫ (Xᘁ : C) ◁ f ≫ ε_ X (Xᘁ : C)
 
 /-- Closing the dual endomorphism on the left computes the right trace. -/
 theorem PivotalStructure.rightTrace_eq_leftTrace_mate (p : PivotalStructure C) {X : C}
@@ -129,10 +112,6 @@ theorem PivotalStructure.rightTrace_eq_leftTrace_mate (p : PivotalStructure C) {
 @[simp] theorem PivotalStructure.rightTrace_id (p : PivotalStructure C) (X : C) :
     p.rightTrace (𝟙 X) = (p.dim (Xᘁ : C)).asHom := by
   rw [rightTrace_eq_leftTrace_mate, rightAdjointMate_id, leftTrace_id]
-
-/-- A pivotal structure is trace-spherical if both closures agree on every endomorphism. -/
-def PivotalStructure.IsTraceSpherical (p : PivotalStructure C) : Prop :=
-  ∀ ⦃X : C⦄ (f : X ⟶ X), p.leftTrace f = p.rightTrace f
 
 /-- Applying trace sphericity to identities gives equality of dimensions on dual objects. -/
 theorem PivotalStructure.IsTraceSpherical.isSpherical {p : PivotalStructure C}
