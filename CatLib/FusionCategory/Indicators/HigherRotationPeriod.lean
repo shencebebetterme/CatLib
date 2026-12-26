@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-07 16:55:11 +08:00
 -/
 module
+public import CatLib.TensorCategory.TensorPower
 
 public import CatLib.FusionCategory.Indicators.HigherCyclicRotation
 public import CatLib.TensorCategory.Classification
@@ -23,51 +24,6 @@ namespace CatLib
 set_option backward.isDefEq.respectTransparency false
 
 variable {C : Type*} [Category* C] [MonoidalCategory C]
-
-/-- Concatenate right-associated powers, retaining the left recursion
-of the tensor word. -/
-def tensorPowerConcat (T : C) : (a b : ℕ) →
-    tensorPowerObject T a ⊗ tensorPowerObject T b ≅ tensorPowerObject T (b+a)
-  | 0, b => λ_ (tensorPowerObject T b)
-  | a+1, b => (α_ T (tensorPowerObject T a) (tensorPowerObject T b)) ≪≫
-      whiskerLeftIso T (tensorPowerConcat T a b)
-
-private theorem power_cast_succ (T : C) {a b : ℕ} (h : a = b) :
-    eqToHom (congrArg (tensorPowerObject T) (congrArg Nat.succ h)) =
-      T ◁ eqToHom (congrArg (tensorPowerObject T) h) := by subst b; simp [tensorPowerObject]
-
-private theorem powerConcat_assoc (T : C) (a b c : ℕ) :
-    (tensorPowerConcat T a b).hom ▷ tensorPowerObject T c ≫ (tensorPowerConcat T (b+a) c).hom =
-      (α_ _ _ _).hom ≫ tensorPowerObject T a ◁ (tensorPowerConcat T b c).hom ≫
-        (tensorPowerConcat T a (c+b)).hom ≫
-          eqToHom (congrArg (tensorPowerObject T) (Nat.add_assoc c b a)) := by
-  induction a with
-  | zero =>
-    simp only [Nat.add_zero, tensorPowerConcat, tensorPowerObject, eqToHom_refl, Category.comp_id]
-    monoidal
-  | succ a ih =>
-    rw [show eqToHom (congrArg (tensorPowerObject T) (Nat.add_assoc c b (a+1))) =
-      T ◁ eqToHom (congrArg (tensorPowerObject T) (Nat.add_assoc c b a)) from
-        power_cast_succ T (Nat.add_assoc c b a)]
-    simp only [Nat.add_succ, tensorPowerConcat, Iso.trans_hom, whiskerLeftIso_hom, tensorPowerObject]
-    calc
-      _ = 𝟙 _ ⊗≫ T ◁ ((tensorPowerConcat T a b).hom ▷ tensorPowerObject T c ≫
-          (tensorPowerConcat T (b+a) c).hom) := by monoidal
-      _ = _ := by rw [ih]; monoidal
-
-/-- The concatenation comparison with an explicitly specified total. -/
-def powerCut (T : C) (a b n : ℕ) (h : b+a = n) :
-    tensorPowerObject T a ⊗ tensorPowerObject T b ≅ tensorPowerObject T n :=
-  tensorPowerConcat T a b ≪≫ eqToIso (congrArg (tensorPowerObject T) h)
-
-/-- The two orders of concatenation agree after applying the associator. -/
-theorem powerCut_assoc (T : C) (a b c ab bc n : ℕ)
-    (hab : b+a = ab) (hbc : c+b = bc) (hl : c+ab = n) (hr : bc+a = n) :
-    (powerCut T a b ab hab).hom ▷ tensorPowerObject T c ≫ (powerCut T ab c n hl).hom =
-      (α_ _ _ _).hom ≫ tensorPowerObject T a ◁ (powerCut T b c bc hbc).hom ≫
-        (powerCut T a bc n hr).hom := by
-  subst ab; subst bc; subst n
-  simpa [powerCut] using powerConcat_assoc T a b c
 
 /-- A rotation of tensor outputs at a fixed source, compatible with
 morphisms of both factors and with concatenating consecutive rotations. -/
@@ -177,23 +133,6 @@ theorem rotateBlock_add (p : PivotalStructure C) (T : C) (a b c n : ℕ) (h : a+
     rotateBlock p T b (c+a) n (by omega) (rotateBlock p T a (b+c) n (by omega) f) =
       rotateBlock p T (a+b) c n h f :=
   (pivotalWordRotation p).block_add T a b c n h f
-
-omit [RightRigidCategory C] in
-/-- Concatenating with the empty word is the right unitor. -/
-theorem tensorPowerConcat_unit (T : C) (n : ℕ) :
-    (tensorPowerConcat T n 0 ≪≫ eqToIso (congrArg (tensorPowerObject T) (Nat.zero_add n))).hom =
-      (ρ_ (tensorPowerObject T n)).hom := by
-  induction n with
-  | zero => dsimp [tensorPowerConcat, tensorPowerObject]; monoidal
-  | succ n ih =>
-    change (tensorPowerConcat T (n+1) 0).hom ≫
-      eqToHom (congrArg (tensorPowerObject T) (Nat.zero_add (n+1))) = _
-    rw [show eqToHom (congrArg (tensorPowerObject T) (Nat.zero_add (n+1))) =
-      T ◁ eqToHom (congrArg (tensorPowerObject T) (Nat.zero_add n)) from
-        power_cast_succ T (Nat.zero_add n)]
-    change (tensorPowerConcat T n 0).hom ≫ eqToHom (congrArg (tensorPowerObject T) (Nat.zero_add n)) = _ at ih
-    simp only [tensorPowerConcat, Iso.trans_hom, whiskerLeftIso_hom, Category.assoc, ← whiskerLeft_comp]
-    rw [ih]; dsimp only [tensorPowerObject]; monoidal
 
 /-- Moving all the factors past the empty block fixes every invariant. -/
 theorem rotateBlock_all (p : PivotalStructure C) (hp : p.iso.app (𝟙_ C) = FusionCenter.doubleDualUnit)

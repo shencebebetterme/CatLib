@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-07 16:48:57 +08:00
 -/
 module
+public import CatLib.TensorCategory.TensorPower
 
 public import CatLib.TensorCategory.Ribbon.Basic
 public import CatLib.TensorCategory.TensorStructure
@@ -164,11 +165,6 @@ end Classification
 section Growth
 
 variable {C : Type*} [Category* C] [MonoidalCategory C]
-
-/-- The right-associated tensor power of `X`, with the unit in degree zero. -/
-def tensorPowerObject (X : C) : ℕ → C
-  | 0 => 𝟙_ C
-  | n + 1 => X ⊗ tensorPowerObject X n
 
 /-- Definition 9.11.1 bounds the lengths of all tensor powers of each object `X`
 by a single exponential with positive base depending on `X`. The quantification
