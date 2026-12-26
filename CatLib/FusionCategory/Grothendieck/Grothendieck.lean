@@ -27,7 +27,10 @@ Finite support permits infinitely many different simple objects in the category.
 abbrev GrothendieckGroup (C : Type u) [Category.{v} C] [HasZeroMorphisms C] :=
   SimpleClass C →₀ ℤ
 
-variable {C : Type u} [Category.{v} C] [Abelian C]
+variable {C : Type u} [Category.{v} C]
+
+section Classes
+variable [HasZeroMorphisms C]
 
 /-- The class contributed by the factors of a composition series `s`, with multiplicities. -/
 def ObjectCompositionSeries.toGrothendieckGroup {X : C} (s : ObjectCompositionSeries X) :
@@ -40,8 +43,10 @@ def ObjectCompositionSeries.toGrothendieckGroup {X : C} (s : ObjectCompositionSe
       Finsupp.single (@SimpleClass.of _ _ _ S.X₃ hX) 1 + s.toGrothendieckGroup := by
   simp [toGrothendieckGroup, factors]
 
-variable [MonoidalCategory C]
+end Classes
 
+section Multiplicity
+variable [Preadditive C] [MonoidalCategory C]
 variable (k : Type w) [Field k] [Linear k C]
 
 /-- In a split semisimple category this is the multiplicity of `Z` in `X ⊗ Y` for simple
@@ -54,6 +59,9 @@ theorem fusionMultiplicity_congr {X X' Y Y' Z Z' : C}
     fusionMultiplicity k X Y Z = fusionMultiplicity k X' Y' Z' :=
   (Linear.homCongr k c (a ⊗ᵢ b)).finrank_eq
 
+end Multiplicity
+
+variable [Abelian C] [MonoidalCategory C] (k : Type w) [Field k] [Linear k C]
 variable [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C]
 
 /-- The fusion matrix of `X` has input simple `j` in column `j` and output simple `i`

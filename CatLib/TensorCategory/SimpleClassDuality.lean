@@ -1,0 +1,93 @@
+/-
+Copyright 2026 Anthropic PBC. Apache-2.0.
+Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
+-/
+module
+
+public import CatLib.TensorCategory.Existence
+public import CatLib.TensorCategory.ChevalleyCriterion
+public import CatLib.CategoryTheory.Abelian.SimpleEquivalence
+
+/-! # Unit and duality on the simple skeleton
+
+Choose a right dual only to form its isomorphism class. Any exact pairing
+computes the same class. Neither splitness nor algebraic closedness is needed.
+-/
+
+@[expose] public section
+noncomputable section
+namespace CatLib
+open CategoryTheory Limits MonoidalCategory
+
+universe w v u
+variable {C : Type u} [Category.{v} C]
+
+/-- The number of simple isomorphism classes, with `Nat.card`'s convention
+for an infinite skeleton. -/
+def simpleRank (C : Type u) [Category.{v} C] [HasZeroMorphisms C] : ℕ :=
+  Nat.card (SimpleClass C)
+
+namespace SimpleClass
+section
+variable [HasZeroMorphisms C]
+
+theorem eq_of_iso {a b : SimpleClass C} (e : a.rep ≅ b.rep) : a = b := by
+  rw [← of_rep a, ← of_rep b]
+  exact of_eq_iff.mpr ⟨e⟩
+
+theorem exists_rep (a : SimpleClass C) :
+    ∃ (X : C) (h : Simple X), a = @of _ _ _ X h :=
+  ⟨a.rep, inferInstance, a.of_rep.symm⟩
+
+theorem exists_iso_rep (X : C) (_hX : Simple X) :
+    ∃ a : SimpleClass C, Nonempty (X ≅ a.rep) :=
+  ⟨of X, ⟨(repOfIso X).symm⟩⟩
+
+end
+end SimpleClass
+
+variable (k : Type w) [Field k] [Preadditive C] [Linear k C] [MonoidalCategory C]
+
+/-- The scalar-unit condition alone suffices, even for infinite rank. -/
+theorem AdmitsTensor.simple_unit (C : Type u) [Category.{v} C] [Preadditive C] [Linear k C]
+    [MonoidalCategory C] [AdmitsTensor k C] : Simple (𝟙_ C) := by
+  let := AdmitsMultitensor.rigidCategory k C
+  let := AdmitsTensor.withDuals k C
+  exact RingCategory.simpleUnit k
+
+/-- Simplicity is preserved by any exact pairing. -/
+theorem AdmitsMultitensor.simple_of_exactPairing [AdmitsMultitensor k C]
+    (X Y : C) [Simple X] [p : ExactPairing X Y] : Simple Y := by
+  let := AdmitsMultitensor.rigidCategory k C
+  let := AdmitsMultitensor.withDuals k C
+  have := simple_rightDual_of_simple k X
+  exact Simple.of_iso (rightDualIso p (RightRigidCategory.rightDual X).exact)
+
+namespace SimpleClass
+
+variable (C) in
+/-- The tensor unit as a simple class. -/
+def unit [AdmitsTensor k C] : SimpleClass C :=
+  @of _ _ _ (𝟙_ C) (AdmitsTensor.simple_unit k C)
+
+/-- Right duality on the skeleton, using an actual dual of the chosen simple. -/
+def dual [AdmitsMultitensor k C] (a : SimpleClass C) : SimpleClass C :=
+  letI := AdmitsMultitensor.rigidCategory k C
+  @of _ _ _ (a.repᘁ) (AdmitsMultitensor.simple_of_exactPairing k a.rep (a.repᘁ))
+
+theorem exactPairing_dual [AdmitsMultitensor k C] (a : SimpleClass C) :
+    Nonempty (ExactPairing a.rep (dual k a).rep) := by
+  let := AdmitsMultitensor.rigidCategory k C
+  have := AdmitsMultitensor.simple_of_exactPairing k a.rep (a.repᘁ)
+  exact ⟨exactPairingCongrRight (repOfIso (a.repᘁ))⟩
+
+/-- Every choice of right dual of any representative computes the same class. -/
+theorem dual_of [AdmitsMultitensor k C] (X Y : C) [Simple X] [Simple Y] [p : ExactPairing X Y] :
+    dual k (of X) = of Y := by
+  obtain ⟨q⟩ := exactPairing_dual k (of X)
+  have q' : ExactPairing (of X).rep Y := exactPairingCongrLeft (repOfIso X)
+  rw [← of_rep (dual k (of X))]
+  exact of_eq_iff.mpr ⟨rightDualIso q q'⟩
+
+end SimpleClass
+end CatLib
