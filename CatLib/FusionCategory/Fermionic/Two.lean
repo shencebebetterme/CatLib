@@ -6,6 +6,7 @@ Created: 2026-12-22 04:57:32 +08:00
 module
 
 public import CatLib.FusionCategory.Fermionic.FourEquivalence
+public import CatLib.FusionCategory.Fermionic.Torsor
 public import CatLib.FusionCategory.Fermionic.UnitarySixteen
 public import CatLib.FusionCategory.Center.LagrangianRank
 
@@ -42,6 +43,46 @@ theorem RibbonEquivalent.unitary [CStarCategory X.C] [UnitaryMonoidalCategory X.
   obtain ⟨G,m,i,t,a,l,_,u⟩ := Unitary.braided_equivalence E.equiv.functor
   exact ⟨{equiv := G.asEquivalence, braided := m, additive := a, linear := l},u,
     fun r s hr hs => hr.map_app hs G (Functor.FullyFaithful.ofFullyFaithful G)⟩
+
+/-- Minimal extensions of the same base are equivalent, respecting all
+positive ribbons, precisely when they represent the same Witt class. -/
+theorem Extends.ribbon_iff_class (x : Extends B X) (y : Extends B Y) :
+    RibbonEquivalent X Y ↔ classOf X = classOf Y := by
+  obtain ⟨i,hi⟩ := x
+  obtain ⟨j,hj⟩ := y
+  constructor
+  · rintro ⟨E,_⟩
+    exact Witt.of_equivalence E
+  · intro h
+    obtain ⟨E,_⟩ := (Extension.over_iff hi hj).mpr h
+    exact ⟨E,fun _ _ hr hs => hr.map_app hs E.equiv.functor E.equiv.fullyFaithfulFunctor⟩
+
+/-- A complete cycle of Witt lifts classifies the actual ribbon closures. -/
+theorem exhausts_of_cycle {U : Fin 16 → Witt.Model ℂ} (u : ∀ i, Extends B (U i))
+    {c : WittGroup ℂ} (cycle : ∀ i, classOf (U i) = c + i.val • classOf Ising.model)
+    (Y : Witt.Model ℂ) (y : Extends B Y) : ∃! i, RibbonEquivalent Y (U i) := by
+  have hc : classOf (U 0) = c := by simpa using cycle 0
+  have he := y.baseChange.trans (u 0).baseChange.symm
+  rw [hc, SuperWitt.baseChange_eq_iff] at he
+  obtain ⟨i,h,uniq⟩ := he
+  exact ⟨i,(y.ribbon_iff_class (u i)).mpr (h.trans (cycle i).symm),
+    fun j hj => uniq j (((y.ribbon_iff_class (u j)).mp hj).trans (cycle j))⟩
+
+/-- The positive ribbon equivalence classes of all minimal extensions. -/
+theorem ribbon_sixteen (B : SuperWitt.Model ℂ) :
+    ∃ U : Fin 16 → Witt.Model ℂ, (∀ i, Extends B (U i)) ∧
+      ∀ Y, Extends B Y → ∃! i, RibbonEquivalent Y (U i) := by
+  obtain ⟨U,u,c,_⟩ := (Extension.origin B).extendsBase.sixteen
+  exact ⟨U,u,exhausts_of_cycle u c⟩
+
+/-- One unitary closure suffices to classify all algebraic closures by a
+family of genuinely unitary ones. No splitting hypothesis is needed. -/
+theorem UnitaryExtends.exhausts [CStarCategory B.C] [UnitaryMonoidalCategory B.C]
+    (h : UnitaryExtends B X) :
+    ∃ U : Fin 16 → Witt.Model ℂ, (∀ i, UnitaryExtends B (U i)) ∧
+      ∀ Y, Extends B Y → ∃! i, RibbonEquivalent Y (U i) := by
+  obtain ⟨U,u,c,_⟩ := h.sixteen
+  exact ⟨U,u,exhausts_of_cycle (fun i => (unitary_iff.mp (u i)).1) c⟩
 
 theorem ribbon_iff {a b : ℂ} (x : FermionicFour X a) (y : FermionicFour Y b) :
     RibbonEquivalent X Y ↔ a = b := by
@@ -92,9 +133,6 @@ theorem UnitaryExtends.two [CStarCategory B.C] [UnitaryMonoidalCategory B.C]
     obtain ⟨j,t,w⟩ := (unitary_iff.mp (u i)).1.phase d
     have ji : j = i := distinct (w.symm.trans (by rw [c,eq,zero_add]))
     exact ji ▸ t
-  refine ⟨U,fun i => ⟨u i,p i⟩,fun Y y => ?_⟩
-  obtain ⟨i,t,_⟩ := y.phase d
-  exact ⟨i,(ribbon_iff t (p i)).mpr rfl,fun j r =>
-    Fin.ext (Ising.ζ_primitive.pow_inj j.isLt i.isLt ((ribbon_iff t (p j)).mp r).symm)⟩
+  exact ⟨U, fun i => ⟨u i,p i⟩, exhausts_of_cycle (fun i => (unitary_iff.mp (u i)).1) c⟩
 
 end CatLib.Fermionic

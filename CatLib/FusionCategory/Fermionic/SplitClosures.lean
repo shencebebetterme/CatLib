@@ -23,26 +23,10 @@ variable {B : SuperWitt.Model ℂ} {X Y Z : Witt.Model ℂ}
 set_option synthInstance.maxSize 4096
 variable {D : Witt.Model ℂ}
 
-/-- In the split case, the Witt class is already a complete invariant
-of the ambient braided category. -/
-theorem split_equivalence (s : Split B) (x : Extends B X) (y : Extends B Y)
-    (w : classOf X = classOf Y) : RibbonEquivalent X Y := by
-  obtain ⟨D,⟨e⟩⟩ := s
-  obtain ⟨M,f,d,⟨p⟩⟩ := x.factor e
-  obtain ⟨N,g,t,⟨q⟩⟩ := y.factor e
-  have eq : classOf M = classOf N := add_left_cancel (p.add.trans (w.trans q.add.symm))
-  have phase (Z : Witt.Model ℂ) (h : Z.HasFermion) (dz : fusionGlobalFPDim (C := Z.C) ℂ = 4) :
-      ∃ a, FermionicFour Z a := by
-    let := SimpleClass.fintype ℂ Z.C
-    have pu : IsPseudoUnitary Z.C := IntrinsicSphericalization.pseudoUnitary_of_weaklyIntegral
-      ⟨4,by norm_num; exact dz⟩
-    obtain ⟨r,hr⟩ := pseudoUnitary_iff_positiveRibbon.mp pu
-    exact ⟨_,FermionicFour.of_ribbon h dz hr rfl⟩
-  obtain ⟨a,m⟩ := phase M f d
-  obtain ⟨b,n⟩ := phase N g t
-  obtain ⟨i,_⟩ := (ribbon_iff m n).mpr ((charge_injective m n).mp eq)
-  let j := p.compare (q.precompose (X' := D) (Y' := M) .refl i)
-  exact ⟨j,fun r u hr hu => hr.map_app hu j.equiv.functor j.equiv.fullyFaithfulFunctor⟩
+/-- Specialization of the classification to a split base. -/
+theorem split_equivalence (_s : Split B) (x : Extends B X) (y : Extends B Y)
+    (w : classOf X = classOf Y) : RibbonEquivalent X Y :=
+  (x.ribbon_iff_class y).mpr w
 
 /-- The product family consists of actual extensions and exhausts the
 ribbon equivalence classes, with a unique index for each extension. -/
@@ -60,15 +44,7 @@ theorem split_products (e : LinearBraidedEquivalence ℂ D.tensorSVec.C B.C) :
       classOf D + i.val • classOf Ising.model := by
     obtain ⟨V,v,t⟩ := representatives i.val
     rw [tensor_class, ((p i).2.class_eq v).trans t]
-  refine ⟨U,fun i => ⟨(p i).2,(unitary_iff.mp (p i).1).2.1,ext i⟩,fun Y y => ?_⟩
-  obtain ⟨M,m,d,⟨r⟩⟩ := y.factor e
-  obtain ⟨i,h⟩ := four_class d m
-  have eq : classOf Y = classOf (D.tensor (U i)) := by rw [← r.add,h,cl]
-  refine ⟨i,split_equivalence ⟨D,⟨e⟩⟩ y (ext i) eq,?_⟩
-  rintro j ⟨a,_⟩
-  have z := (Witt.of_equivalence (X := Y) (Y := D.tensor (U j)) a).symm.trans eq
-  rw [cl,cl] at z
-  exact distinct (add_left_cancel z)
+  exact ⟨U, fun i => ⟨(p i).2,(unitary_iff.mp (p i).1).2.1,ext i⟩, exhausts_of_cycle ext cl⟩
 
 /-- Corollary 3.12. For a unitary modular factor the sixteen representatives
 are themselves unitary modular closures with unitary inclusions. -/

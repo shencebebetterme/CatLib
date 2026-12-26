@@ -6,7 +6,7 @@ Created: 2026-12-22 05:00:06 +08:00
 module
 
 public import CatLib.FusionCategory.Fermionic.Four
-public import CatLib.FusionCategory.Fermionic.Two
+public import CatLib.FusionCategory.Fermionic.Fiber
 
 /-! # Factoring minimal extensions of split categories -/
 @[expose] public section

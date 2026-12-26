@@ -173,6 +173,9 @@ open CatLib
 #check Fermionic.sVec_of_two
 #check Fermionic.Extends.phase
 #check Fermionic.Sixteen
+#check Fermionic.Extends.ribbon_iff_class
+#check Fermionic.ribbon_sixteen
+#check Fermionic.UnitaryExtends.exhausts
 #check Fermionic.UnitaryExtends.two
 #check Fermionic.level_two
 #check Fermionic.sVec_sixteen

@@ -323,3 +323,12 @@ example (x : Classes B) :
 #print axioms Fermionic.Extension.enumerate
 #print axioms Fermionic.Extension.witt_vsub
 end
+
+example {B : SuperWitt.Model ℂ} {X Y : Witt.Model ℂ}
+    (x : Fermionic.Extends B X) (y : Fermionic.Extends B Y) :
+    Fermionic.RibbonEquivalent X Y ↔ Witt.classOf X = Witt.classOf Y :=
+  x.ribbon_iff_class y
+
+#print axioms Fermionic.ribbon_sixteen
+#print axioms Fermionic.UnitaryExtends.exhausts
+#print axioms Fermionic.split_products
