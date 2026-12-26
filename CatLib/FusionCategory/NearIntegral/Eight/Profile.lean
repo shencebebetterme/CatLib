@@ -73,6 +73,7 @@ theorem ordinary_central (l : I) : of l.rep * P.ordinaryPart = P.ordinaryPart * 
 theorem ordinary_coord (l : I) (hl : l ≠ ρ) : (simpleBasis ℂ).repr P.ordinaryPart l = P.y l := by
   simp only [ordinaryPart,← simpleBasis_apply ℂ,map_sum,map_zsmul,Finsupp.finsetSum_apply,
     Module.Basis.repr_self,Finsupp.smul_apply,Finsupp.single_apply]
+  letI : Nonempty I := ⟨l⟩
   simp [hl]
 
 theorem ordinary_dim (φ : K →+* ℂ) (e : ∀ l : I, l ≠ ρ → φ (of l.rep) = (n l : ℂ)) :

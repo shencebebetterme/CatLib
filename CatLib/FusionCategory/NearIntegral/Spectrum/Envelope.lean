@@ -80,6 +80,7 @@ theorem trace_range (i j : L) (s : E i = D j ∨ E i = -D j) :
   rcases (ordinary_nonneg (ρ:=ρ) i).eq_or_lt with a|a
   · have w := (W.pure h i j s a.symm).2
     right
+    letI : Nonempty I := ⟨ρ⟩
     simp [traceValue,← a,w]
   obtain ⟨aa,e⟩ := W.pair_of_pos h i j s a
   have total : m*A i = B i + B j := by omega
