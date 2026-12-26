@@ -10,6 +10,8 @@ public import CatLib.LinearAlgebra.GramColumns
 public import CatLib.LinearAlgebra.GramExtraction
 public import CatLib.LinearAlgebra.GramNeighbors
 public import CatLib.LinearAlgebra.IntegralGram
+public import CatLib.LinearAlgebra.IntegralGramSpectrum
+public import CatLib.LinearAlgebra.MatrixSpectrum
 public import CatLib.LinearAlgebra.LagrangianSum
 public import CatLib.LinearAlgebra.LagrangianLift
 public import CatLib.LinearAlgebra.MomentNumerator

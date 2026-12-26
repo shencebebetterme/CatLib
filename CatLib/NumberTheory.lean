@@ -27,6 +27,7 @@ public import CatLib.NumberTheory.QuarticFourier
 public import CatLib.NumberTheory.QuarticResolvent
 public import CatLib.NumberTheory.ReciprocalField
 public import CatLib.NumberTheory.ShortFejerBounds
+public import CatLib.NumberTheory.MinpolyRoots
 public import CatLib.NumberTheory.TotalPositivity
 public import CatLib.NumberTheory.TraceLattice
 public import CatLib.NumberTheory.UltrametricDeterminant

@@ -8,7 +8,7 @@ module
 public import CatLib.NumberTheory.TotalPositivity
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 
-/-! # A nonempty sum of totally positive algebraic elements -/
+/-! # Sums and inverses of totally positive algebraic elements -/
 
 @[expose] public section
 noncomputable section
@@ -38,5 +38,21 @@ theorem ne_zero {a : k} (h : IsTotallyPositiveAlgebraic a) : a ≠ 0 := by
   have hz : (⟨_,mem⟩ : algebraicClosure ℚ k) = 0 := Subtype.ext z
   rw [hz, map_zero] at eq
   exact (Complex.ofReal_ne_zero.mpr hr.ne') eq.symm
+
+/-- Taking the reciprocal preserves total positivity, over the same field. -/
+theorem inv {x : k} (h : IsTotallyPositiveAlgebraic x) :
+    IsTotallyPositiveAlgebraic x⁻¹ := by
+  obtain ⟨hx, pos⟩ := h
+  refine ⟨(algebraicClosure ℚ k).inv_mem hx, fun σ => ?_⟩
+  obtain ⟨t, ht, he⟩ := pos σ
+  change ∃ r : ℝ, 0 < r ∧ σ ((⟨x, hx⟩ : algebraicClosure ℚ k)⁻¹) = (r : ℂ)
+  exact ⟨t⁻¹, inv_pos.mpr ht, by rw [map_inv₀, he, Complex.ofReal_inv]⟩
+
+/-- This applies to the normalizing factors in higher state sums, even if
+the simple labels at different objects have different index types. -/
+theorem sum_inv_sum {κ : ι → Type*} [∀ i, Fintype (κ i)] [∀ i, Nonempty (κ i)]
+    {x : ∀ i, κ i → k} (h : ∀ i j, IsTotallyPositiveAlgebraic (x i j)) :
+    IsTotallyPositiveAlgebraic (∑ i, (∑ j, x i j)⁻¹) :=
+  sum fun i => (sum (h i)).inv
 
 end CatLib.IsTotallyPositiveAlgebraic
