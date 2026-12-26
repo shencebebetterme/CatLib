@@ -6,8 +6,7 @@ Created: 2026-12-11 18:31:44 +08:00
 module
 
 public import CatLib.CategoryTheory.Abelian.Coradical
-public import CatLib.CategoryTheory.Abelian.Fitting
-public import Mathlib.CategoryTheory.Subobject.NoetherianObject
+public import CatLib.CategoryTheory.Abelian.SeriesCriteria
 import Mathlib.Order.Minimal
 
 /-! # Existence of the socle and its layers (EGNO §§1.13, 4.12)
@@ -24,24 +23,6 @@ namespace CatLib
 open CategoryTheory Limits
 attribute [local instance] Abelian.hasFiniteBiproducts
 variable {C : Type*} [Category* C] [Abelian C] {X : C}
-
-/-- A proper inclusion strictly increases composition length, so an object
-of finite length satisfies the ascending chain condition. -/
-theorem HasFiniteLength.isNoetherianObject (finite : HasFiniteLength X) :
-    IsNoetherianObject X := by
-  let s (S : Subobject X) := (finite.of_mono S.arrow).some
-  let l (S : Subobject X) := (s S).length
-  have strict : StrictMono l := by
-    intro S T h
-    let i := Subobject.ofLE S T h.le
-    have proper : ¬ IsIso i := fun hi =>
-      h.ne (Subobject.eq_of_comm (asIso i) (Subobject.ofLE_arrow h.le))
-    obtain ⟨t, lt⟩ := (s T).exists_shorter_of_mono i proper
-    exact lt_of_eq_of_lt (congrArg Multiset.card ((s S).jordanHolder t)) lt
-  rw [isNoetherianObject_iff_not_strictMono]
-  intro f hf
-  exact Nat.not_succ_le_self (l ⊤)
-    (((strict.comp hf).id_le (l ⊤ + 1)).trans (strict.monotone le_top))
 
 /-- The sum of semisimple subobjects is semisimple, including when the
 two summands have a nonzero intersection. -/

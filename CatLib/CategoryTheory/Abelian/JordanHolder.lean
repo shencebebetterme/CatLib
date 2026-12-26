@@ -130,7 +130,7 @@ theorem jordanHolder_of_iso (s : ObjectCompositionSeries X)
 
 /-- Restrict a short exact sequence along a subobject of its last term.
 The same pullback is the kernel of the composite quotient map. -/
-private theorem restrict_exact (T : ShortComplex C) (h : T.ShortExact)
+theorem restrict_exact (T : ShortComplex C) (h : T.ShortExact)
     (i : X ⟶ Y) (p : Y ⟶ T.X₂) (z : i ≫ p = 0)
     (ex : (ShortComplex.mk i p z).ShortExact) :
     ∃ (m : X ⟶ pullback p T.f) (w : m ≫ pullback.snd p T.f = 0)
@@ -159,6 +159,20 @@ private theorem restrict_exact (T : ShortComplex C) (h : T.ShortExact)
     refine KernelFork.IsLimit.ofι' _ w' fun {A} a ha => ?_
     have hz : (a ≫ p) ≫ T.g = 0 := by simpa using ha
     exact ⟨pullback.lift a (h.exact.lift _ hz) (h.exact.lift_f _ _).symm, pullback.lift_fst _ _ _⟩
+
+/-- Extend a series of the kernel one simple factor at a time by restricting
+the extension along a series of the quotient. -/
+theorem _root_.CatLib.HasFiniteLength.extension {i : X ⟶ Y} {p : Y ⟶ Z} {z : i ≫ p = 0}
+    (h : (ShortComplex.mk i p z).ShortExact)
+    (a : HasFiniteLength X) (c : HasFiniteLength Z) : HasFiniteLength Y := by
+  obtain ⟨s⟩ := c
+  induction s generalizing Y with
+  | zero hz =>
+    have : IsIso i := h.isIso_f_iff.mpr hz
+    exact ⟨(a.some.exists_of_iso (asIso i)).choose⟩
+  | snoc T ex simple prev ih =>
+    obtain ⟨m, w, w', left, right⟩ := restrict_exact T ex i p z h
+    exact HasFiniteLength.snoc (ih left) right simple
 
 /-- The factors of an extension are the factors of its subobject and
 quotient together, with multiplicity, in any abelian category. -/
