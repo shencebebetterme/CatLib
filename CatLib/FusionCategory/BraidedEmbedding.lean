@@ -90,14 +90,8 @@ variable {k : Type*} [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Cate
 
 /-- An object belongs to `im(j)′` precisely when it centralizes every `j(X)`. -/
 theorem centralizer_mem (W : D) :
-    (FusionImage.classes k j.F j.ff).centralizer.property W ↔ ∀ X, Centralizes (j.F.obj X) W := by
-  rw [ClosedSimpleClasses.centralizer, centralizerClasses_property]
-  constructor
-  · exact fun h X => (h _ ((FusionImage.property k j.F j.ff _).mpr
-      (j.F.obj_mem_essImage X))).symm
-  · intro h V hv
-    obtain ⟨X,⟨e⟩⟩ := (FusionImage.property k j.F j.ff V).mp hv
-    exact (h X).symm.of_mono_right e.inv
+    (FusionImage.classes k j.F j.ff).centralizer.property W ↔ ∀ X, Centralizes (j.F.obj X) W :=
+  FusionImage.centralizer_property k j.F j.ff W
 
 /-- The inclusion of `im(j)′` realizes the complementary essential image. -/
 theorem centralizer_ι_essImage (W : D) :

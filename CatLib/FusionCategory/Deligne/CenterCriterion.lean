@@ -28,17 +28,6 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C D E : Type*}
   (F : C ⥤ E) [F.Additive] [F.Linear k] [F.Monoidal] (ff : F.FullyFaithful)
   (G : D ⥤ E) [G.Additive] [G.Linear k] [G.Monoidal] (gg : G.FullyFaithful)
 
-/-- Testing against the objects `F(X)` suffices to characterize the centralizer
-of the whole fusion image. -/
-theorem centralizer_property (W : E) :
-    (classes k F ff).centralizer.property W ↔ ∀ V, Centralizes (F.obj V) W := by
-  rw [ClosedSimpleClasses.centralizer, centralizerClasses_property]
-  constructor
-  · exact fun h V => (h _ ((property k F ff _).mpr (F.obj_mem_essImage _))).symm
-  · intro h U hu
-    obtain ⟨V,⟨e⟩⟩ := (property k F ff U).mp hu
-    exact (h V).symm.of_mono_right e.inv
-
 include ff gg in
 /-- In a nondegenerate ambient category, commuting embeddings `F,G` with
 `FPdim(C) FPdim(D) = FPdim(E)` satisfy `im(G) = im(F)′`. -/

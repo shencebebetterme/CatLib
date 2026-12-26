@@ -28,6 +28,32 @@ set_option backward.isDefEq.respectTransparency false
 universe u
 variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] {B : Model k} {U : Witt.Model k}
 
+/-- The centralizer and dimension tests for minimal extensions in
+arbitrary category universes, before passing to the Witt groups. -/
+theorem _root_.CatLib.SuperCenter.minimal_iff_fpDim
+    {C D : Type*} [Category* C] [Category* D]
+    [BraidedFusionCategory k C] [BraidedFusionCategory k D]
+    (s : SuperCenter k C) (i : LinearBraidedEmbedding k C D) (nd : IsMugerNondegenerate D) :
+    (∀ W, i.F.essImage W ↔ ∀ V, Centralizes (i.F.obj (s.F.obj V)) W) ↔
+      2 * fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) k := by
+  let j := s.toLinearBraidedEmbedding.trans i
+  constructor
+  · intro h
+    let := FiniteAbelianCategory.finite_simples (k := k) (C := SVec k)
+    let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
+    let := FiniteAbelianCategory.finite_simples (k := k) (C := D)
+    let := Fintype.ofFinite (SimpleClass (SVec k))
+    let := Fintype.ofFinite (SimpleClass C)
+    let := Fintype.ofFinite (SimpleClass D)
+    have e := (FusionImage.classes k j.F j.ff).fpDim_mul_centralizer_of_ambient_nondegenerate nd
+    rwa [FusionImage.centralizer_eq k j.F j.ff i.F i.ff h,
+      FusionImage.fpDim, FusionImage.fpDim, SVec.globalFPDim] at e
+  · intro h
+    apply FusionImage.centralizer_of_globalFPDim k j.F j.ff i.F i.ff nd
+    · exact fun V W => (i.centralizes _ _).mpr
+        ((s.transparent _).mp (s.F.obj_mem_essImage V) W)
+    · rwa [SVec.globalFPDim]
+
 /-- A nondegenerate extension `i : B ↪ U` is minimal when
 `i(B) = i(sVec)′` in `U`. -/
 def IsMinimalExtension (B : Model k) (U : Witt.Model k) (i : LinearBraidedEmbedding k B.C U.C) : Prop :=
@@ -38,24 +64,8 @@ variable (i : LinearBraidedEmbedding k B.C U.C)
 /-- Minimality of the extension is equivalent to the dimension ratio `2`. -/
 theorem isMinimalExtension_iff :
     IsMinimalExtension B U i ↔
-      2 * fusionGlobalFPDim (C := B.C) k = fusionGlobalFPDim (C := U.C) k := by
-  let j := B.base.toLinearBraidedEmbedding.trans i
-  constructor
-  · intro h
-    let := FiniteAbelianCategory.finite_simples (k := k) (C := SVec k)
-    let := FiniteAbelianCategory.finite_simples (k := k) (C := B.C)
-    let := FiniteAbelianCategory.finite_simples (k := k) (C := U.C)
-    let := Fintype.ofFinite (SimpleClass (SVec k))
-    let := Fintype.ofFinite (SimpleClass B.C)
-    let := Fintype.ofFinite (SimpleClass U.C)
-    have e := (FusionImage.classes k j.F j.ff).fpDim_mul_centralizer_of_ambient_nondegenerate U.nd
-    rwa [FusionImage.centralizer_eq k j.F j.ff i.F i.ff h,
-      FusionImage.fpDim, FusionImage.fpDim, SVec.globalFPDim] at e
-  · intro h
-    apply FusionImage.centralizer_of_globalFPDim k j.F j.ff i.F i.ff U.nd
-    · exact fun V W => (i.centralizes _ _).mpr
-        ((B.base.transparent _).mp (B.base.F.obj_mem_essImage V) W)
-    · rwa [SVec.globalFPDim]
+      2 * fusionGlobalFPDim (C := B.C) k = fusionGlobalFPDim (C := U.C) k :=
+  B.base.minimal_iff_fpDim i U.nd
 
 /-- The central action on `U` given by the positive section of the embedded `sVec`. -/
 abbrev extensionOver (B : Model k) (U : Witt.Model k) (i : LinearBraidedEmbedding k B.C U.C) :
