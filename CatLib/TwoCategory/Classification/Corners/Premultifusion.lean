@@ -54,7 +54,7 @@ theorem IsPremultifusion.isMultifusion {k : Type u} [Field k] [IsAlgClosed k] [C
   · have := hΦ.isEquivalence 0 0 (a s) (a t)
     have := ((Φ.fn 0 0).linear (a s) (a t)).1
     have := ((Φ.fn 0 0).linear (a s) (a t)).2
-    exact isFiniteSemisimple_of_isEquivalence ((Φ.fn 0 0).map (a s) (a t))
+    exact Linear.IsFiniteSemisimple.of_equivalence ((Φ.fn 0 0).map (a s) (a t))
       (hD.isFiniteSemisimple (a s) (a t))
   · have := hΦ.isEquivalence 0 0 (a s) (a t)
     obtain ⟨g, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage (F := (Φ.fn 0 0).map (a s) (a t))

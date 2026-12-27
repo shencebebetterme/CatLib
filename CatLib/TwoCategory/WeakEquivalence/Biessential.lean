@@ -3,6 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Condensation.Map
+public import CatLib.CategoryTheory.Bicategory.DirectSum.Family
 /-
 Weak equivalences out of finite semisimple 2-categories are surjective on objects up to equivalence.
 -/
@@ -20,7 +22,6 @@ value: the two notions of equivalence of such 2-categories agree.
 
 ## Main results
 
-* `CatLib.TwoCategory.WeakEquivalence.exists_retract_family`: finitely many objects lie in one.
 * `CatLib.TwoCategory.WeakEquivalence.exists_equivalence_of_generates`: generation gives essential
   surjectivity up to equivalence.
 * `CatLib.TwoCategory.WeakEquivalence.isWeakEquivalence_iff_exists_equivalence`: the comparison.
@@ -33,36 +34,6 @@ open CategoryTheory Bicategory Limits CatLib.TwoCategory CatLib.TwoCategory.Redu
 namespace CatLib.TwoCategory.WeakEquivalence
 
 variable {k : Type w} [Field k] {B C : LinearTwoCat.{w, u} k}
-
-/-- A retraction inside a composite with an isomorphism to an identity. -/
-theorem retract_comp_retract {x y z : B} {p : x ⟶ y} {q : y ⟶ x} {i : y ⟶ z} {j : z ⟶ y}
-    (e : i ≫ j ≅ 𝟙 y) (u : 𝟙 x ⟶ p ≫ q) (v : p ≫ q ⟶ 𝟙 x) :
-    (u ⊗≫ p ◁ e.inv ▷ q ⊗≫ 𝟙 ((p ≫ i) ≫ j ≫ q)) ≫
-        (𝟙 ((p ≫ i) ≫ j ≫ q) ⊗≫ p ◁ e.hom ▷ q ⊗≫ v) =
-      u ≫ v := by
-  calc _ = u ⊗≫ p ◁ (e.inv ≫ e.hom) ▷ q ⊗≫ v := by bicategory
-    _ = _ := by rw [Iso.inv_hom_id]; bicategory
-
-/-- In a 2-category with direct sums, the identities of finitely many objects are retracts of
-composites through one object. -/
-theorem exists_retract_family (h : HasFiniteDirectSums B.Obj) {n : ℕ} (x : Fin n → B) :
-    ∃ (X : B) (ι : ∀ i, x i ⟶ X) (π : ∀ i, X ⟶ x i) (u : ∀ i, 𝟙 (x i) ⟶ ι i ≫ π i)
-      (v : ∀ i, ι i ≫ π i ⟶ 𝟙 (x i)), ∀ i, u i ≫ v i = 𝟙 (𝟙 (x i)) := by
-  induction n with
-  | zero =>
-    obtain ⟨Z, -⟩ := h.exists_isZero
-    exact ⟨Z, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0, fun i => i.elim0,
-      fun i => i.elim0⟩
-  | succ n ih =>
-    obtain ⟨X, ι, π, u, v, huv⟩ := ih fun i => x i.succ
-    obtain ⟨S⟩ := h.nonempty_binaryDirectSum (x 0) X
-    refine ⟨S.pt, Fin.cases S.ι₁ fun i => ι i ≫ S.ι₂, Fin.cases S.π₁ fun i => S.π₂ ≫ π i,
-      Fin.cases S.ιπ₁.inv fun i => show 𝟙 (x i.succ) ⟶ (ι i ≫ S.ι₂) ≫ S.π₂ ≫ π i from
-        u i ⊗≫ ι i ◁ S.ιπ₂.inv ▷ π i ⊗≫ 𝟙 ((ι i ≫ S.ι₂) ≫ S.π₂ ≫ π i),
-      Fin.cases S.ιπ₁.hom fun i => show (ι i ≫ S.ι₂) ≫ S.π₂ ≫ π i ⟶ 𝟙 (x i.succ) from
-        𝟙 ((ι i ≫ S.ι₂) ≫ S.π₂ ≫ π i) ⊗≫ ι i ◁ S.ιπ₂.hom ▷ π i ⊗≫ v i,
-      Fin.cases S.ιπ₁.inv_hom_id fun i => ?_⟩
-    exact (retract_comp_retract S.ιπ₂ (u i) (v i)).trans (huv i)
 
 /-- A 2-morphism out of a composite `f ≫ g` into an identity factors through the counit of a left
 adjoint of `f`. -/
@@ -120,26 +91,17 @@ theorem exists_equivalence_of_generates {Φ : B → C} (F : LinearTwoFun B C Φ)
     (hadj : ∀ {x y : C} (f : x ⟶ y), HasBothAdjoints f) {y : C} (hy : C.IsCondensate Φ y) :
     ∃ x : B, Nonempty (Bicategory.Equivalence (Φ x) y) := by
   obtain ⟨n, a, f, g, s, r, hsr⟩ := hy
-  -- all the values lie in the value of a direct sum
-  obtain ⟨X, ι, π, u, v, huv⟩ := exists_retract_family hB.hasFiniteDirectSums a
-  have h1 : C.IsCondensate (fun _ : PUnit.{1} => Φ X) y := by
-    let f' (i) : y ⟶ Φ X := f i ≫ (F.map _ _).obj (ι i)
-    let g' (i) : Φ X ⟶ y := (F.map _ _).obj (π i) ≫ g i
-    let u' (i) : 𝟙 (Φ (a i)) ⟶ (F.map _ _).obj (ι i) ≫ (F.map _ _).obj (π i) :=
-      eqToHom (F.map_id _).symm ≫ (F.map _ _).map (u i) ≫ eqToHom (F.map_comp _ _)
-    let v' (i) : (F.map _ _).obj (ι i) ≫ (F.map _ _).obj (π i) ⟶ 𝟙 (Φ (a i)) :=
-      eqToHom (F.map_comp _ _).symm ≫ (F.map _ _).map (v i) ≫ eqToHom (F.map_id _)
-    refine ⟨n, fun _ => PUnit.unit, f', g', fun i => s i ⊗≫ f i ◁ u' i ▷ g i ⊗≫ 𝟙 _,
-      fun i => 𝟙 _ ⊗≫ f i ◁ v' i ▷ g i ⊗≫ r i, ?_⟩
-    rw [← hsr]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    have h : u' i ≫ v' i = 𝟙 _ := by
-      simp [u', v', ← CategoryTheory.Functor.map_comp_assoc, huv i]
-    calc _ = s i ⊗≫ f i ◁ (u' i ≫ v' i) ▷ g i ⊗≫ r i := by bicategory
-      _ = _ := by rw [h]; bicategory
+  obtain ⟨X, hX⟩ := hB.hasFiniteDirectSums.exists_retract_family a
+  have h₀ : C.IsCondensate (fun i => Φ (a i)) y := ⟨n, id, f, g, s, r, hsr⟩
+  have h₁ : C.IsCondensate (fun _ : PUnit.{1} => Φ X) y := by
+    apply h₀.trans
+    intro i
+    obtain ⟨ι, π, ⟨e⟩⟩ := hX i
+    let c : Condensation X (a i) := ⟨π, ι, Retract.ofIso e.symm⟩
+    exact LinearTwoCat.IsCondensate.of_condensation PUnit.unit (c.map F.toPseudofunctor)
   have := (hC y (Φ X)).1
   have := (hC (Φ X) y).1
-  obtain ⟨f, g, s, r, hsr⟩ := isCondensate_const_iff.1 h1
+  obtain ⟨⟨g, f, ⟨s, r, hsr⟩⟩⟩ := isCondensate_const_iff.mp h₁
   -- the condensation is split by an adjunction with a split counit
   obtain ⟨⟨l, adj⟩⟩ := (hadj f).2.nonempty
   let t : 𝟙 y ⟶ f ≫ l := s ≫ f ◁ (𝟙 _ ⊗≫ adj.unit ▷ g ⊗≫ l ◁ r ⊗≫ 𝟙 l)

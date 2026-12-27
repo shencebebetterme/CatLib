@@ -3,6 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Condensation.Hom
+public import CatLib.CategoryTheory.Biproducts.Retracts
 public import CatLib.CategoryTheory.RetractImage
 /-
 The completion of a premultifusion 2-category with direct sums.
@@ -33,40 +35,6 @@ open CatLib.HigherCategory.GrayCategories
 
 namespace CatLib.HigherCategory.MultifusionClassification
 
-/-- An idempotent complete category has direct sums if its objects are retracts of the values of an
-additive functor from a category with direct sums. -/
-theorem hasFiniteBiproducts_of_retracts {A : Type u₁} [Category.{v₁} A] [Preadditive A]
-    [HasFiniteBiproducts A] {C : Type u₂} [Category.{v₂} C] [Preadditive C] [IsIdempotentComplete C]
-    (K : A ⥤ C) [K.Additive] (h : ∀ c, ∃ a, Nonempty (Retract c (K.obj a))) :
-    HasFiniteBiproducts C := by
-  refine hasFiniteBiproducts_of_orthogonal fun n c => ?_
-  choose a r using fun j => h (c j)
-  refine ⟨K.obj (⨁ a), fun j => (r j).some.i ≫ K.map (biproduct.ι a j),
-    fun j => K.map (biproduct.π a j) ≫ (r j).some.r, fun j => ?_, fun j j' hj => ?_⟩
-  · rw [Category.assoc, ← K.map_comp_assoc, biproduct.ι_π_self, K.map_id, Category.id_comp,
-      (r j).some.retract]
-  · rw [Category.assoc, ← K.map_comp_assoc, biproduct.ι_π_ne _ hj, K.map_zero, zero_comp, comp_zero]
-
-/-- A summand of a sum of values of an additive functor is a retract of a value. -/
-theorem exists_retract_of_sum {A : Type u₁} [Category.{v₁} A] [Preadditive A]
-    [HasFiniteBiproducts A] {C : Type u₂} [Category.{v₂} C] [Preadditive C] (K : A ⥤ C)
-    [K.Additive] {c : C} {T : Type*} [Fintype T] {a : T → A} {s : ∀ t, c ⟶ K.obj (a t)}
-    {r : ∀ t, K.obj (a t) ⟶ c} (h : ∑ t, s t ≫ r t = 𝟙 c) :
-    ∃ b, Nonempty (Retract c (K.obj b)) := by
-  classical
-  have e (t t' : T) : (s t ≫ K.map (biproduct.ι a t)) ≫ K.map (biproduct.π a t') ≫ r t' =
-      if t = t' then s t ≫ r t else 0 := by
-    rw [Category.assoc, ← K.map_comp_assoc]
-    split_ifs with ht
-    · subst ht
-      rw [biproduct.ι_π_self, K.map_id, Category.id_comp]
-    · rw [biproduct.ι_π_ne _ ht, K.map_zero, zero_comp, comp_zero]
-  refine ⟨⨁ a, ⟨⟨∑ t, s t ≫ K.map (biproduct.ι a t), ∑ t, K.map (biproduct.π a t) ≫ r t, ?_⟩⟩⟩
-  rw [Preadditive.sum_comp, ← h]
-  refine Finset.sum_congr rfl fun t _ => ?_
-  rw [Preadditive.comp_sum, Finset.sum_congr rfl fun t' _ => e t t']
-  simp
-
 variable {k : Type w} [Field k] {ι : Type} {D D' : LinearGrayCat.{w, u} k ι}
 
 /-- The target of a dense embedding has direct sums of 1-morphisms if its source has them and its
@@ -74,24 +42,14 @@ idempotents split. -/
 theorem IsDenseEmbedding.hasFiniteBiproducts {Φ : LinearGrayCat.Functor D D'}
     (hΦ : IsDenseEmbedding Φ) {i j : ι} (h : ∀ x y : D.hom i j, HasFiniteBiproducts (x ⟶ y))
     (y y' : D'.hom i j) [IsIdempotentComplete (y ⟶ y')] : HasFiniteBiproducts (y ⟶ y') := by
-  obtain ⟨x, l, r, ⟨s⟩⟩ := hΦ.exists_retract_id y
-  obtain ⟨x', l', r', ⟨s'⟩⟩ := hΦ.exists_retract_id y'
+  obtain ⟨x, ⟨c⟩⟩ := hΦ.exists_retract_id y
+  obtain ⟨x', ⟨d⟩⟩ := hΦ.exists_retract_id y'
   have := h x x'
   have := ((Φ.fn i j).linear x x').1
-  have : (precomp y' l).Additive := ⟨CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add l _ _⟩
-  have : (postcomp (Φ.obj i j x) r').Additive :=
-    ⟨fun {_ _ η θ} => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight η θ r'⟩
-  refine hasFiniteBiproducts_of_retracts ((Φ.fn i j).map x x' ⋙ postcomp _ r' ⋙ precomp _ l)
-    fun c => ?_
-  obtain ⟨g, ⟨t⟩⟩ := hΦ.exists_retract (r ≫ c ≫ l')
-  refine ⟨g, ⟨?_⟩⟩
-  have u₁ : Retract c ((l ≫ r) ≫ c) :=
-    (Retract.ofIso (λ_ c).symm).trans (s.map (postcomp _ c))
-  have u₂ : Retract ((l ≫ r) ≫ c) (((l ≫ r) ≫ c) ≫ l' ≫ r') :=
-    (Retract.ofIso (ρ_ _).symm).trans (s'.map (precomp _ _))
-  exact u₁.trans (u₂.trans ((Retract.ofIso (α_ _ _ _ ≪≫ α_ _ _ _ ≪≫ whiskerLeftIso l
-    (whiskerLeftIso r (α_ _ _ _).symm ≪≫ (α_ _ _ _).symm))).trans
-      (t.map (postcomp _ r' ⋙ precomp _ l))))
+  let G := postcomp _ d.f ⋙ precomp y' c.g
+  refine hasFiniteBiproducts_of_retracts ((Φ.fn i j).map x x' ⋙ G) fun f => ?_
+  obtain ⟨g, ⟨t⟩⟩ := hΦ.exists_retract ((c.f ≫ f) ≫ d.g)
+  exact ⟨g, ⟨((c.homRetract d).map ((evaluation _ _).obj f)).trans (t.map G)⟩⟩
 
 /-- **An additively dense functor followed by a dense embedding is a weak equivalence** if it is
 bijective on 2-morphisms and its source has direct sums of 1-morphisms and split idempotents. -/

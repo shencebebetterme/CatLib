@@ -31,14 +31,12 @@ variable {D : LinearGrayCat.{w, u} k ι} {x : D.hom i j} {y : D.hom j i}
 endomorphisms of `x` are a Witt equivalence. -/
 theorem isWittEquivalenceOver_of_condensates (J : D.CentralFunctor E)
     (hx : AdmitsMultifusion k (x ⟶ x)) (hJ : IsNondegenerateOver k (J.fn j))
-    (hq : ∃ (p : D.tensor x y ⟶ D.unit i) (q : D.unit i ⟶ D.tensor x y)
-      (η : 𝟙 (D.tensor x y) ⟶ p ≫ q) (θ : p ≫ q ⟶ 𝟙 (D.tensor x y)), η ≫ θ = 𝟙 _)
-    (hS : ∃ (f : D.unit j ⟶ D.tensor y x) (g : D.tensor y x ⟶ D.unit j)
-      (S : 𝟙 (D.unit j) ⟶ f ≫ g) (R : f ≫ g ⟶ 𝟙 (D.unit j)), S ≫ R = 𝟙 _) :
+    (hq : Nonempty (Condensation (D.unit i) (D.tensor x y)))
+    (hS : Nonempty (Condensation (D.tensor y x) (D.unit j))) :
     IsWittEquivalenceOver k (J.fn j) (J.fn i) (D.centralLeft x) (D.centralRight x)
       (J.centreIso x) := by
-  obtain ⟨p, q, η, θ, hq⟩ := hq
-  obtain ⟨f, g, S, R, hS⟩ := hS
+  obtain ⟨⟨q, p, ⟨η, θ, hq⟩⟩⟩ := hq
+  obtain ⟨⟨g, f, ⟨S, R, hS⟩⟩⟩ := hS
   have : IsIdempotentComplete (D.EndUnit j) := by
     obtain ⟨_, -⟩ := hJ.isMultifusion.abelian
     infer_instance

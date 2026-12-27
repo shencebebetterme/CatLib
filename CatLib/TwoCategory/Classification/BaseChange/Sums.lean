@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Biproducts.Retracts
 /-
 Direct sums of the 1-morphisms of a base change.
 -/
@@ -27,38 +28,6 @@ universe v u
 open CategoryTheory Bicategory CatLib.TwoCategory CatLib.TensorCategory Limits
 
 namespace CatLib.HigherCategory.MultifusionClassification
-
-/-- An idempotent complete category has direct sums if every finite family of objects is a family of
-complementary summands of an object. -/
-theorem hasFiniteBiproducts_of_orthogonal {C : Type u} [Category.{v} C] [Preadditive C]
-    [IsIdempotentComplete C]
-    (h : ∀ (n : ℕ) (f : Fin n → C), ∃ (P : C) (i : ∀ j, f j ⟶ P) (p : ∀ j, P ⟶ f j),
-      (∀ j, i j ≫ p j = 𝟙 _) ∧ ∀ j j', j ≠ j' → i j ≫ p j' = 0) : HasFiniteBiproducts C :=
-  ⟨fun n => ⟨fun f => by
-    obtain ⟨P, i, p, h₁, h₀⟩ := h n f
-    have key (j : Fin n) : i j ≫ ∑ j', p j' ≫ i j' = i j := by
-      rw [Preadditive.comp_sum, Finset.sum_eq_single j]
-      · rw [reassoc_of% h₁ j]
-      · intro j' _ hj
-        rw [reassoc_of% h₀ j j' hj.symm, zero_comp]
-      · simp
-    obtain ⟨Q, a, b, hab, hba⟩ := IsIdempotentComplete.idempotents_split P (∑ j, p j ≫ i j) (by
-      simp only [Preadditive.sum_comp, Category.assoc, key])
-    let B : Bicone f :=
-      { pt := Q
-        π := fun j => a ≫ p j
-        ι := fun j => i j ≫ b
-        ι_π := fun j j' => by
-          rw [Category.assoc, ← Category.assoc b, ← Category.assoc, hba, key]
-          split_ifs with hj
-          · subst hj
-            exact h₁ j
-          · exact h₀ j j' hj }
-    have hB : ∑ j, B.π j ≫ B.ι j = a ≫ (∑ j, p j ≫ i j) ≫ b := by
-      simp only [B, Preadditive.sum_comp, Preadditive.comp_sum, Category.assoc]
-    refine HasBiproduct.mk ⟨B, isBilimitOfTotal B (hB.trans ?_)⟩
-    rw [← hba, Category.assoc, hab, Category.comp_id]
-    exact hab⟩⟩
 
 variable {k : Type u} [Field k] {E : Type (u + 1)} [Category.{u} E] [Preadditive E] [Linear k E]
   [MonoidalCategory E] [SymmetricCategory E] (t : SuperFiberFunctor k E)

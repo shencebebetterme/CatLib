@@ -34,27 +34,6 @@ open CategoryTheory Bicategory CatLib.TwoCategory CatLib.TensorCategory Limits
 
 namespace CatLib.HigherCategory.MultifusionClassification
 
-/-- Finite semisimplicity passes along linear equivalences. -/
-theorem isFiniteSemisimple_of_isEquivalence {k : Type w} [Field k] {A : Type u₁} [Category.{v₁} A]
-    [Preadditive A] [Linear k A] {B : Type u₂} [Category.{v₂} B] [Preadditive B] [Linear k B]
-    (F : A ⥤ B) [F.IsEquivalence] [F.Additive] [F.Linear k] (hA : Linear.IsFiniteSemisimple k A) :
-    Linear.IsFiniteSemisimple k B := by
-  have := hA.1
-  let G := F.asEquivalence.inverse
-  have : F.asEquivalence.functor.Additive := inferInstanceAs F.Additive
-  have : F.asEquivalence.functor.Linear k := inferInstanceAs (F.Linear k)
-  exact Reduction.isFiniteSemisimple_of_closed G
-    (fun _ Y _ => ⟨_, ⟨G.objObjPreimageIso Y⟩⟩)
-    (fun X => ⟨_, biproduct.bicone _, ⟨biproduct.isBilimit _⟩, ⟨G.objObjPreimageIso _⟩⟩) hA
-
-/-- Retracts of retracts are retracts. -/
-theorem nonempty_retract_id_trans {B : Type u} [Bicategory.{w', v} B] {a b c : B} {l : a ⟶ b}
-    {r : b ⟶ a} (h : Retract (𝟙 a) (l ≫ r)) {l' : b ⟶ c} {r' : c ⟶ b}
-    (h' : Retract (𝟙 b) (l' ≫ r')) : Nonempty (Retract (𝟙 a) ((l ≫ l') ≫ r' ≫ r)) :=
-  ⟨h.trans ((Retract.ofIso (whiskerRightIso (ρ_ l).symm r)).trans
-    ((h'.map (precomp _ l ⋙ postcomp _ r)).trans (Retract.ofIso
-      (whiskerRightIso (α_ _ _ _).symm r ≪≫ α_ _ _ _))))⟩
-
 /-- A linear Gray monoid in which idempotents split is multifusion if all objects are retracts of
 one object that has duals, on which separable monads split, and whose 1-endomorphisms have adjoints
 and form a finite semisimple category. -/
@@ -62,18 +41,10 @@ theorem isMultifusion_of_retracts {k : Type u} [Field k] [IsAlgClosed k] [CharZe
     {D : LinearGrayCat.{u, u} k (Fin 1)} (a : D.hom 0 0) (h₁ : Linear.IsFiniteSemisimple k (a ⟶ a))
     (h₂ : ∀ f : a ⟶ a, HasBothAdjoints f) (h₃ : ∀ b c : D.hom 0 0, IsIdempotentComplete (b ⟶ c))
     (h₄ : SeparableMonadsSplitAt a)
-    (h₅ : ∀ b : D.hom 0 0, ∃ (l : b ⟶ a) (r : a ⟶ b), Nonempty (Retract (𝟙 b) (l ≫ r)))
+    (h₅ : ∀ b : D.hom 0 0, Nonempty (Condensation a b))
     (h₆ : ∃ z, D.IsDualPair a z) (h₇ : ∃ z, D.IsDualPair z a) : D.IsMultifusion := by
   have h := isFiniteSemisimpleTwoCategory_of_retracts (B := (D.hom 0 0).Obj) a h₁ h₂ h₃ h₄ h₅
-  exact ⟨h, hasDuals_of_retracts h fun y => let ⟨l, r, i⟩ := h₅ y; ⟨a, l, r, i, h₆, h₇⟩⟩
-
-/-- Strict functors preserve retracts of objects. -/
-theorem LinearTwoFun.nonempty_retract_id {k : Type w} [Field k] {B C : LinearTwoCat.{w, u} k}
-    {f : B → C} (F : LinearTwoFun B C f) {a b : B} {l : a ⟶ b} {r : b ⟶ a}
-    (h : Retract (𝟙 a) (l ≫ r)) :
-    Nonempty (Retract (𝟙 (f a)) ((F.map a b).obj l ≫ (F.map b a).obj r)) :=
-  ⟨(Retract.ofIso (eqToIso (F.map_id a).symm)).trans ((h.map (F.map a a)).trans
-    (Retract.ofIso (eqToIso (F.map_comp l r))))⟩
+  exact ⟨h, hasDuals_of_retracts h fun y => ⟨a, h₅ y, h₆, h₇⟩⟩
 
 /-- **A linear Gray monoid with a dense embedding of a multifusion 2-category is multifusion** if
 idempotents split and separable monads on values split. -/
@@ -93,16 +64,14 @@ theorem IsDenseEmbedding.isMultifusion {k : Type u} [Field k] [IsAlgClosed k] [C
       ).isEquivalence 0 0 a a
     have := ((Φ.fn 0 0).linear a a).1
     have := ((Φ.fn 0 0).linear a a).2
-    exact isFiniteSemisimple_of_isEquivalence ((Φ.fn 0 0).map a a)
+    exact Linear.IsFiniteSemisimple.of_equivalence ((Φ.fn 0 0).map a a)
       (hD.isFiniteSemisimpleTwoCategory.isFiniteSemisimple a a)
   · obtain ⟨g, ⟨r⟩⟩ := hΦ.exists_retract f
     have h := hD.isFiniteSemisimpleTwoCategory.adjoints.both g
     have := h₁ (Φ.obj 0 0 a) (Φ.obj 0 0 a)
     exact (h.map (Φ.fn 0 0).toPseudofunctor).of_retract r
-  · obtain ⟨x, l, r, ⟨i⟩⟩ := hΦ.exists_retract_id y
-    obtain ⟨r', l', η, ε, h⟩ := ha x
-    obtain ⟨j⟩ := LinearTwoFun.nonempty_retract_id (Φ.fn 0 0) ⟨η, ε, h⟩
-    exact ⟨_, _, nonempty_retract_id_trans i j⟩
+  · obtain ⟨x, ⟨c⟩⟩ := hΦ.exists_retract_id y
+    exact ⟨((ha x).some.map (Φ.fn 0 0).toPseudofunctor).comp c⟩
 
 variable {k : Type u} [Field k] {E : Type (u + 1)} [Category.{u} E] [Preadditive E] [Linear k E]
   [MonoidalCategory E] [SymmetricCategory E] {t : SuperFiberFunctor k E}
@@ -116,8 +85,8 @@ theorem IsBaseChange.isMultifusion [IsAlgClosed k] [CharZero k] [AdmitsMultifusi
     (h₁ : ∀ y y' : Y.toGrayCat.hom 0 0, IsIdempotentComplete (y ⟶ y'))
     (h₂ : ∀ (x : X.toGrayCat.hom 0 0),
       SeparableMonadsSplitAt (Φ.functor.obj 0 0 x : Y.toGrayCat.hom 0 0))
-    (h₃ : ∀ y : Y.toGrayCat.hom 0 0, ∃ (x : X.toGrayCat.hom 0 0) (l : y ⟶ Φ.functor.obj 0 0 x)
-      (r : (Φ.functor.obj 0 0 x : Y.toGrayCat.hom 0 0) ⟶ y), Nonempty (Retract (𝟙 y) (l ≫ r))) :
+    (h₃ : ∀ y : Y.toGrayCat.hom 0 0, ∃ x : X.toGrayCat.hom 0 0,
+      Nonempty (Condensation (Φ.functor.obj 0 0 x : Y.toGrayCat.hom 0 0) y)) :
     Y.toGrayCat.IsMultifusion := by
   obtain ⟨a, ha⟩ := hX.isFiniteSemisimpleTwoCategory.exists_forall_retract
   obtain ⟨⟨z, hz⟩, z', hz'⟩ := hX.hasDuals a
@@ -125,9 +94,7 @@ theorem IsBaseChange.isMultifusion [IsAlgClosed k] [CharZero k] [AdmitsMultifusi
     (hΦ.isFiniteSemisimple t hX a a (hΦ.hasFiniteBiproducts t hX a a (h₁ _ _)) (h₁ _ _))
     (fun f => hΦ.hasAdjoints t hX h₁ f) h₁ (h₂ a) (fun y => ?_)
     ⟨_, isDualPair_map Φ.functor hz⟩ ⟨_, isDualPair_map Φ.functor hz'⟩
-  obtain ⟨x, l, r, ⟨i⟩⟩ := h₃ y
-  obtain ⟨r', l', η, ε, h⟩ := ha x
-  obtain ⟨j⟩ := LinearTwoFun.nonempty_retract_id (Φ.functor.fn 0 0) ⟨η, ε, h⟩
-  exact ⟨_, _, nonempty_retract_id_trans i j⟩
+  obtain ⟨x, ⟨c⟩⟩ := h₃ y
+  exact ⟨((ha x).some.map (Φ.functor.fn 0 0).toPseudofunctor).comp c⟩
 
 end CatLib.HigherCategory.MultifusionClassification

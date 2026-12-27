@@ -58,7 +58,7 @@ theorem InvertibleContext.of_isWeakEquivalence (hY : InvertibleContext k Y) (Φ 
     let e := ((Φ.functor.fn i j).map x y).asEquivalence
     have : e.functor.Additive := h₁
     have : e.functor.Linear k := h₂
-    exact isFiniteSemisimple_of_isEquivalence e.inverse (hY.isFiniteSemisimple _ _ _ _)
+    exact Linear.IsFiniteSemisimple.of_equivalence e.inverse (hY.isFiniteSemisimple _ _ _ _)
   hasAdjoints {i j x y} f := HasBothAdjoints.of_map (Φ.functor.fn i j).toPseudofunctor (hΦ.isEquivalence i j)
     (hY.hasAdjoints _)
   hasDuals := hX

@@ -44,10 +44,7 @@ theorem _root_.CatLib.TwoCategory.LinearGrayCat.IsMultifusion.isPremultifusion
   hasDuals := hC.hasDuals
   exists_generates := by
     obtain ⟨c, hc⟩ := hC.isFiniteSemisimpleTwoCategory.exists_forall_retract
-    refine ⟨1, fun _ => c, fun b => ?_⟩
-    obtain ⟨l, r, η, ε, h⟩ := hc b
-    exact ⟨1, fun _ => 0, fun _ => r, fun _ => l, fun _ => η, fun _ => ε,
-      (Fin.sum_univ_one _).trans h⟩
+    exact ⟨1, fun _ => c, fun b => LinearTwoCat.IsCondensate.of_condensation 0 (hc b).some⟩
 
 namespace SplitMultifusion
 

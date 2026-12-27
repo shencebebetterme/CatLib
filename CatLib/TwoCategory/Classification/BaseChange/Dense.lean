@@ -3,6 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Condensation.Induced
+public import CatLib.TwoCategory.Condensation.Map
 /-
 Dense embeddings of linear Gray categories.
 -/
@@ -53,8 +55,8 @@ structure IsDenseEmbedding {D D' : LinearGrayCat.{w, u} k ι} (Φ : LinearGrayCa
   exists_retract {i j : ι} {x y : D.hom i j} (h : Φ.obj i j x ⟶ Φ.obj i j y) :
     ∃ f : x ⟶ y, Nonempty (Retract h (((Φ.fn i j).map x y).obj f))
   /-- The objects are retracts of values. -/
-  exists_retract_id {i j : ι} (y : D'.hom i j) : ∃ (x : D.hom i j) (l : y ⟶ Φ.obj i j x)
-    (r : (Φ.obj i j x : D'.hom i j) ⟶ y), Nonempty (Retract (𝟙 y) (l ≫ r))
+  exists_retract_id {i j : ι} (y : D'.hom i j) : ∃ x : D.hom i j,
+    Nonempty (Condensation (Φ.obj i j x : D'.hom i j) y)
 
 namespace IsDenseEmbedding
 
@@ -65,9 +67,8 @@ include hΦ
 
 /-- The values generate. -/
 theorem generates (i j : ι) : (D'.hom i j).Generates (Φ.obj i j) := fun y => by
-  obtain ⟨x, l, r, ⟨h⟩⟩ := hΦ.exists_retract_id y
-  exact ⟨1, fun _ => x, fun _ => l, fun _ => r, fun _ => h.i, fun _ => h.r,
-    (Fin.sum_univ_one _).trans h.retract⟩
+  obtain ⟨x, ⟨c⟩⟩ := hΦ.exists_retract_id y
+  exact LinearTwoCat.IsCondensate.of_condensation x c
 
 /-- **A dense embedding of a linear Gray category in which idempotents split is a weak
 equivalence.** -/
@@ -98,15 +99,9 @@ theorem comp {D'' : LinearGrayCat.{w, u} k ι} {Ψ : LinearGrayCat.Functor D' D'
     obtain ⟨f, ⟨r'⟩⟩ := hΦ.exists_retract g
     exact ⟨f, ⟨r.trans (r'.map ((Ψ.fn i j).map _ _))⟩⟩
   exists_retract_id {i j} z := by
-    obtain ⟨y, l, r, ⟨h⟩⟩ := hΨ.exists_retract_id z
-    obtain ⟨x, l', r', ⟨h'⟩⟩ := hΦ.exists_retract_id y
-    have e := (h'.map ((Ψ.fn i j).map y y)).map (precomp _ l ⋙ postcomp _ r)
-    refine ⟨x, l ≫ ((Ψ.fn i j).map _ _).obj l', ((Ψ.fn i j).map _ _).obj r' ≫ r,
-      ⟨h.trans ((Retract.ofIso ?_).trans (e.trans (Retract.ofIso ?_)))⟩⟩
-    · exact whiskerRightIso ((ρ_ l).symm ≪≫
-        whiskerLeftIso l (eqToIso ((Ψ.fn i j).map_id y).symm)) r
-    · exact whiskerRightIso (whiskerLeftIso l (eqToIso ((Ψ.fn i j).map_comp l' r')) ≪≫
-        (α_ _ _ _).symm) r ≪≫ α_ _ _ _
+    obtain ⟨y, ⟨c⟩⟩ := hΨ.exists_retract_id z
+    obtain ⟨x, ⟨d⟩⟩ := hΦ.exists_retract_id y
+    exact ⟨x, ⟨(d.map (Ψ.fn i j).toPseudofunctor).comp c⟩⟩
 
 end IsDenseEmbedding
 
@@ -136,9 +131,8 @@ theorem IsBaseChange.comp_isDenseEmbedding {Φ : X ⟶ restricted t Y} (hΦ : Is
 /-- A base change along an equivalence is a dense embedding if all objects are retracts of
 values. -/
 theorem IsBaseChange.isDenseEmbedding [t.IsEquivalence] {Φ : X ⟶ restricted t Y}
-    (hΦ : IsBaseChange Φ) (h : ∀ {i j} (y : Y.toGrayCat.hom i j), ∃ (x : X.toGrayCat.hom i j)
-      (l : y ⟶ Φ.functor.obj i j x) (r : (Φ.functor.obj i j x : Y.toGrayCat.hom i j) ⟶ y),
-        Nonempty (Retract (𝟙 y) (l ≫ r))) :
+    (hΦ : IsBaseChange Φ) (h : ∀ {i j} (y : Y.toGrayCat.hom i j), ∃ x : X.toGrayCat.hom i j,
+      Nonempty (Condensation (Φ.functor.obj i j x : Y.toGrayCat.hom i j) y)) :
     IsDenseEmbedding Φ.functor where
   faithful _ _ := ⟨fun {f g} _ _ h => (hΦ.map_bijective f g).injective h⟩
   full _ _ := ⟨fun {f g} => (hΦ.map_bijective f g).surjective⟩

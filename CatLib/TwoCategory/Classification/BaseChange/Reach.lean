@@ -15,8 +15,6 @@ public import CatLib.CategoryTheory.Bicategory.HomModule.Condensed
 
 * `CatLib.HigherCategory.MultifusionClassification.exists_hom_of_generates`: finitely many objects of a
   generating family have a 1-morphism that is not zero to every object that is not zero.
-* `CatLib.HigherCategory.MultifusionClassification.exists_retract_family`: finitely many objects are
-  retracts of one object.
 -/
 
 universe w u
@@ -52,31 +50,10 @@ theorem exists_hom_of_generates [IsAlgClosed k] {B : LinearTwoCat.{w, u} k}
   obtain ⟨n, a, f, g, s, r, hsum⟩ := hp c
   refine ⟨n, a, fun b hb => ?_⟩
   by_contra! hcon
-  obtain ⟨l, r', η, ε, hηε⟩ := hc b
+  obtain ⟨⟨l, r', ⟨η, ε, hηε⟩⟩⟩ := hc b
   have h₁ : IsZero l := isZero_of_isCondensate (p := fun j => p (a j)) ⟨n, id, f, g, s, r, hsum⟩
     fun j g => hcon j _
   refine hb ((IsZero.iff_id_eq_zero _).2 ?_)
   rw [← hηε, (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft r' h₁).eq_zero_of_tgt η, zero_comp]
-
-/-- Finitely many objects are retracts of one object. -/
-theorem exists_retract_family {B : LinearTwoCat.{w, u} k} (hB : HasFiniteDirectSums B) {J : Type*}
-    [Finite J] (s : J → B) :
-    ∃ a : B, ∀ j, ∃ (ι : s j ⟶ a) (ρ : a ⟶ s j), Nonempty (ι ≫ ρ ≅ 𝟙 (s j)) := by
-  have h {n : ℕ} (s : Fin n → B) :
-      ∃ a : B, ∀ j, ∃ (ι : s j ⟶ a) (ρ : a ⟶ s j), Nonempty (ι ≫ ρ ≅ 𝟙 (s j)) := by
-    induction n with
-    | zero =>
-      obtain ⟨Z, -⟩ := hB.exists_isZero
-      exact ⟨Z, fun i => i.elim0⟩
-    | succ n ih =>
-      obtain ⟨a, ha⟩ := ih fun i => s i.succ
-      obtain ⟨D⟩ := hB.nonempty_binaryDirectSum (s 0) a
-      refine ⟨D.pt, Fin.cases ⟨D.ι₁, D.π₁, ⟨D.ιπ₁⟩⟩ fun i => ?_⟩
-      obtain ⟨ι, ρ, ⟨e⟩⟩ := ha i
-      exact ⟨ι ≫ D.ι₂, D.π₂ ≫ ρ, ⟨α_ ι D.ι₂ (D.π₂ ≫ ρ) ≪≫
-        whiskerLeftIso ι ((α_ D.ι₂ D.π₂ ρ).symm ≪≫ whiskerRightIso D.ιπ₂ ρ ≪≫ λ_ ρ) ≪≫ e⟩⟩
-  obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin J
-  obtain ⟨a, ha⟩ := h fun i => s (e.symm i)
-  exact ⟨a, fun j => e.symm_apply_apply j ▸ ha (e j)⟩
 
 end CatLib.HigherCategory.MultifusionClassification

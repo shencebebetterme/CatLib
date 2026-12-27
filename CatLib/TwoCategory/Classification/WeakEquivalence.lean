@@ -68,17 +68,22 @@ theorem IsCondensate.map {B C : LinearTwoCat.{w, u} k} {F : B → C} (Φ : Linea
   rw [← Preadditive.comp_sum, ← Preadditive.sum_comp, ← CategoryTheory.Functor.map_sum, h,
     CategoryTheory.Functor.map_id, Category.id_comp, eqToHom_trans, eqToHom_refl]
 
+/-- One condensation is the length-one case of a resolution by a family. -/
+theorem IsCondensate.of_condensation {B : LinearTwoCat.{w, u} k} {α : Sort*}
+    {p : α → B} {y : B} (i : α) (c : CatLib.TwoCategory.Condensation (p i) y) : B.IsCondensate p y :=
+  ⟨1, fun _ => i, fun _ => c.g, fun _ => c.f, fun _ => c.retraction.i,
+    fun _ => c.retraction.r, (Fin.sum_univ_one _).trans c.retraction.retract⟩
+
 /-- All the objects generate. -/
 theorem generates_id (B : LinearTwoCat.{w, u} k) : B.Generates (id : B → B) := fun y =>
   ⟨1, fun _ => y, fun _ => 𝟙 y, fun _ => 𝟙 y, fun _ => (λ_ (𝟙 y)).inv, fun _ => (λ_ (𝟙 y)).hom,
     (Fin.sum_univ_one _).trans (λ_ (𝟙 y)).inv_hom_id⟩
 
-/-- A family generates when it generates each object of a generating family. -/
-theorem Generates.trans {B : LinearTwoCat.{w, u} k} {α β : Sort*} {p : α → B} {q : β → B}
-    (hp : B.Generates p)
-    (hq : ∀ a, B.IsCondensate q (p a)) : B.Generates q := by
-  intro y
-  obtain ⟨n, a, f, g, s, r, h⟩ := hp y
+/-- Substitute a resolution for each object in a resolution of the identity. -/
+theorem IsCondensate.trans {B : LinearTwoCat.{w, u} k} {α β : Sort*}
+    {p : α → B} {q : β → B} {y : B} (hp : B.IsCondensate p y)
+    (hq : ∀ a, B.IsCondensate q (p a)) : B.IsCondensate q y := by
+  obtain ⟨n, a, f, g, s, r, h⟩ := hp
   choose m b f' g' s' r' h' using fun i => hq (a i)
   refine ⟨_, fun x => b _ (finSigmaFinEquiv.symm x).2,
     fun x => f _ ≫ f' _ (finSigmaFinEquiv.symm x).2,
@@ -102,6 +107,11 @@ theorem Generates.trans {B : LinearTwoCat.{w, u} k} {α β : Sort*} {p : α → 
   change s i ≫ (∑ j, L ((λ_ _).inv ≫ R (s' i j ≫ r' i j) ≫ (λ_ _).hom)) ≫ r i = _
   rw [← map_sum, ← Preadditive.comp_sum, ← Preadditive.sum_comp, ← map_sum, h' i]
   simp [L, R]
+
+/-- A family generates when it generates each object of a generating family. -/
+theorem Generates.trans {B : LinearTwoCat.{w, u} k} {α β : Sort*} {p : α → B} {q : β → B}
+    (hp : B.Generates p) (hq : ∀ a, B.IsCondensate q (p a)) : B.Generates q :=
+  fun y => (hp y).trans hq
 
 end LinearTwoCat
 

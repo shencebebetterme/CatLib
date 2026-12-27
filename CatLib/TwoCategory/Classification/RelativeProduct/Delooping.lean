@@ -106,8 +106,8 @@ structure IsCompletedDelooping : Prop where
   /-- The endomorphisms of the unit are the objects of `E'`. -/
   isEquivalence (i : κ) : (V.central.fn i).IsEquivalence
   /-- All objects are retracts of the unit. -/
-  exists_retract (i : κ) (d : V.toGrayCat.hom i i) : ∃ (l : d ⟶ V.toGrayCat.unit i)
-    (r : V.toGrayCat.unit i ⟶ d), Nonempty (Retract (𝟙 d) (l ≫ r))
+  exists_retract (i : κ) (d : V.toGrayCat.hom i i) :
+    Nonempty (Condensation (V.toGrayCat.unit i) d)
 
 variable {V}
 
@@ -116,7 +116,7 @@ theorem IsDelooping.isCompletedDelooping (hV : IsDelooping V) : IsCompletedDeloo
   exists_retract i d := by
     have := hV.subsingleton i i
     obtain rfl := Subsingleton.elim d (V.toGrayCat.unit i)
-    exact ⟨𝟙 _, 𝟙 _, ⟨Retract.ofIso (λ_ _).symm⟩⟩
+    exact ⟨.refl _⟩
 
 variable [Subsingleton κ] (c : ι → κ) (hV : IsCompletedDelooping V)
 
@@ -131,8 +131,7 @@ theorem IsCompletedDelooping.isEquivalence_centralAct (i j : κ) :
 
 include hV in
 theorem IsCompletedDelooping.exists_retract_unitAt (i j : κ) (d : V.toGrayCat.hom i j) :
-    ∃ (l : d ⟶ unitAt V.toGrayCat i j) (r : unitAt V.toGrayCat i j ⟶ d),
-      Nonempty (Retract (𝟙 d) (l ≫ r)) := by
+    Nonempty (Condensation (unitAt V.toGrayCat i j) d) := by
   obtain rfl := Subsingleton.elim i j
   exact hV.exists_retract i d
 
@@ -206,15 +205,15 @@ theorem bijective_coefficientMap {x y : X.toGrayCat.hom i j} (f g : x ⟶ y) {a 
 
 /-- The objects of the product with a completed delooping are retracts of values. -/
 theorem exists_retract_leg {i j : ι} (P : (productOver X t (V.reindex c)).toGrayCat.hom i j) :
-    ∃ (x : X.toGrayCat.hom i j) (l : P ⟶ (leg X t c V).functor.obj i j x)
-      (r : (show (productOver X t (V.reindex c)).toGrayCat.hom i j from
-        (leg X t c V).functor.obj i j x) ⟶ P), Nonempty (Retract (𝟙 P) (l ≫ r)) := by
+    ∃ x : X.toGrayCat.hom i j,
+      Nonempty (Condensation ((leg X t c V).functor.obj i j x :
+        (productOver X t (V.reindex c)).toGrayCat.hom i j) P) := by
   let V' := restricted t (V.reindex c)
-  obtain ⟨l, r, ⟨h⟩⟩ := hV.exists_retract_unitAt (c i) (c j) (Pair.snd (D := V') P)
+  obtain ⟨⟨r, l, h⟩⟩ := hV.exists_retract_unitAt (c i) (c j) (Pair.snd (D := V') P)
   let x := Pair.fst (D := V') P
-  exact ⟨x, PairHom.mk (D := V') (P := P) (Q := firstObj c X (restricted t V) i j x) (𝟙 x) l,
-    PairHom.mk (D := V') (P := firstObj c X (restricted t V) i j x) (Q := P) (𝟙 x) r,
-    ⟨pairRetract (D := V') (Retract.ofIso (λ_ _).symm) h⟩⟩
+  exact ⟨x, ⟨⟨PairHom.mk (D := V') (P := firstObj c X (restricted t V) i j x) (Q := P) (𝟙 x) r,
+    PairHom.mk (D := V') (P := P) (Q := firstObj c X (restricted t V) i j x) (𝟙 x) l,
+    pairRetract (D := V') (Retract.ofIso (λ_ _).symm) h⟩⟩⟩
 
 /-- **The relative tensor product with a completed delooping is a base change.** -/
 theorem isBaseChange_leg : IsBaseChange (leg X t c V) where
@@ -235,8 +234,7 @@ theorem isBaseChange_leg : IsBaseChange (leg X t c V) where
     exact ⟨f, F.objPreimage d, ⟨Retract.ofIso (pairIso (D := V') (eqToIso e₁)
       ((F.objObjPreimageIso d).symm ≪≫ eqToIso e₂))⟩⟩
   generates i j P := by
-    obtain ⟨x, l, r, ⟨h⟩⟩ := exists_retract_leg X t c hV P
-    exact ⟨1, fun _ => x, fun _ => l, fun _ => r, fun _ => h.i, fun _ => h.r,
-      (Fin.sum_univ_one _).trans h.retract⟩
+    obtain ⟨x, ⟨h⟩⟩ := exists_retract_leg X t c hV P
+    exact IsCondensate.of_condensation x h
 
 end CatLib.HigherCategory.RelativeProduct

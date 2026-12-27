@@ -307,6 +307,16 @@ theorem exists_of_hasFiniteDirectSums [HasFiniteDirectSums B] (J : Type) [Fintyp
 
 end FamilyDirectSum
 
+/-- Every finite family consists of retracts of one object. -/
+theorem HasFiniteDirectSums.exists_retract_family (h : HasFiniteDirectSums B)
+    {J : Type*} [Finite J] (D : J → B) :
+    ∃ P : B, ∀ j, ∃ (ι : D j ⟶ P) (π : P ⟶ D j), Nonempty (ι ≫ π ≅ 𝟙 (D j)) := by
+  obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin J
+  obtain ⟨S⟩ := FamilyDirectSum.exists_of_hasFiniteDirectSums B (Fin n) fun i => D (e.symm i)
+  refine ⟨S.pt, fun j => ?_⟩
+  rw [← e.symm_apply_apply j]
+  exact ⟨S.incl (e j), S.π (e j), ⟨S.unit (e j)⟩⟩
+
 end Existence
 
 end CategoryTheory.Bicategory

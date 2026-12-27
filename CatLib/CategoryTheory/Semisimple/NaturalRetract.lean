@@ -3,6 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.SeparableFunctor
+public import CatLib.CategoryTheory.Biproducts.Retracts
 public import CatLib.CategoryTheory.Semisimple.RegularGenerators
 
 @[expose] public section
@@ -85,38 +87,31 @@ variable {B : Type u₂} [Category.{v₂} B] [Preadditive B] [Linear k B]
 
 variable {A : Type u₁} [Category.{v₁} A] [Preadditive A] [Linear k A]
   (Φ : A ⥤ B) [Φ.Additive] [Φ.Linear k] (Ψ : B ⥤ A) [Ψ.Additive]
-  (i : 𝟭 A ⟶ Φ ⋙ Ψ) (p : Φ ⋙ Ψ ⟶ 𝟭 A) (hip : i ≫ p = 𝟙 _)
+  (r : Retract (𝟭 A) (Φ ⋙ Ψ))
 
-include hip
-
-omit [Linear k A] [Φ.Additive] [Φ.Linear k] [Ψ.Additive] [Preadditive B] [Preadditive A] in
-/-- A morphism is the cut of the image of its image. -/
-theorem eq_cut {X Y : A} (f : X ⟶ Y) : i.app X ≫ Ψ.map (Φ.map f) ≫ p.app Y = f := by
-  have h := congr_app hip Y
-  simp only [NatTrans.comp_app, NatTrans.id_app, Functor.id_obj] at h
-  rw [← Category.assoc, ← Functor.comp_map, ← i.naturality, Functor.id_map, Category.assoc, h]
-  exact Category.comp_id f
+include r
 
 omit [Linear k A] [Φ.Additive] [Φ.Linear k] [Ψ.Additive] [Preadditive A] in
-/-- The category inherits generalised inverses. -/
+/-- The retraction on Hom sets transports generalized inverses. -/
 theorem exists_regular_of_naturalRetract (h : IsFiniteSemisimple k B) {X Y : A} (f : X ⟶ Y) :
     ∃ g : Y ⟶ X, f ≫ g ≫ f = f := by
   obtain ⟨g, hg⟩ := exists_regular h (Φ.map f)
-  refine ⟨i.app Y ≫ Ψ.map g ≫ p.app X, ?_⟩
-  simp only [Category.assoc]
-  have h₁ : p.app X ≫ f = Ψ.map (Φ.map f) ≫ p.app Y := (p.naturality f).symm
-  have h₂ : f ≫ i.app Y = i.app X ≫ Ψ.map (Φ.map f) := i.naturality f
-  rw [h₁, ← Category.assoc, h₂, Category.assoc, ← Ψ.map_comp_assoc, ← Ψ.map_comp_assoc,
-    Category.assoc, hg, eq_cut Φ Ψ i p hip]
+  let s := CatLib.FunctorSeparation.ofRetract r.i r.r r.retract
+  exact ⟨s.lift g, by rw [← s.post, ← s.pre, hg, s.retract]⟩
 
-/-- **A category with finite biproducts and split idempotents whose identity is a natural
-retract through a finite semisimple category is finite semisimple.** -/
-theorem of_naturalRetract [HasFiniteBiproducts A] [IsIdempotentComplete A]
-    (h : IsFiniteSemisimple k B) : IsFiniteSemisimple k A := by
+/-- Finite semisimplicity descends along a natural retraction of the
+identity. Idempotent completeness suffices, since the retraction also
+exhibits every object as a summand of a value of the return functor. -/
+theorem of_naturalRetract [IsIdempotentComplete A] (h : IsFiniteSemisimple k B) :
+    IsFiniteSemisimple k A := by
+  have := h.toIsSemisimpleCategory
+  have : HasFiniteBiproducts A := hasFiniteBiproducts_of_retracts Ψ fun X =>
+    ⟨Φ.obj X, ⟨r.map ((evaluation _ _).obj X)⟩⟩
   apply of_naturalSum (I := Unit) (B := fun _ => B) (fun _ => h)
-    (fun _ => Φ) (fun _ => Ψ) (fun _ => i) (fun _ => p)
+    (fun _ => Φ) (fun _ => Ψ) (fun _ => r.i) (fun _ => r.r)
   intro X
-  simpa only [Fintype.sum_unique, NatTrans.comp_app, NatTrans.id_app, Functor.id_obj] using congr_app hip X
+  simpa only [Fintype.sum_unique, NatTrans.comp_app, NatTrans.id_app, Functor.id_obj]
+    using congr_app r.retract X
 
 end Linear.IsFiniteSemisimple
 end CategoryTheory

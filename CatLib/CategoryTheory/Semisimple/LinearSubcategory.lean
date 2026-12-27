@@ -19,15 +19,15 @@ A fully faithful linear functor into a finite semisimple category whose essentia
 under retracts and finite biproducts has a finite semisimple source, with simple objects the
 objects sent to simple objects.
 
-* `CatLib.TwoCategory.Reduction.simple_iff_of_closed`: simple objects of the source.
-* `CatLib.TwoCategory.Reduction.isFiniteSemisimple_of_closed`: the source is finite semisimple.
+* `CategoryTheory.Linear.IsFiniteSemisimple.simple_iff_of_closed`: simple objects of the source.
+* `CategoryTheory.Linear.IsFiniteSemisimple.of_closed`: the source is finite semisimple.
 -/
 
 universe w v₁ v₂ u₁ u₂
 
 open CategoryTheory Limits
 
-namespace CatLib.TwoCategory.Reduction
+namespace CategoryTheory.Linear.IsFiniteSemisimple
 
 variable {A : Type u₁} [Category.{v₁} A] [Preadditive A] {B : Type u₂} [Category.{v₂} B]
   [Preadditive B] (F : A ⥤ B) [F.Full] [F.Faithful] [F.Additive]
@@ -80,7 +80,7 @@ variable (hsum : ∀ {n : ℕ} (X : Fin n → A), ∃ (Z : A) (b : Bicone fun i 
 
 include hretract hsum in
 /-- The source of such a functor into a finite semisimple category is finite semisimple. -/
-theorem isFiniteSemisimple_of_closed {k : Type w} [Field k] [Linear k A] [Linear k B]
+theorem of_closed {k : Type w} [Field k] [Linear k A] [Linear k B]
     [F.Linear k] (hB : Linear.IsFiniteSemisimple k B) : Linear.IsFiniteSemisimple k A := by
   have := hB.toIsSemisimpleCategory
   have lift : ∀ {n : ℕ} (X : Fin n → A) {Z : A} (b : Bicone fun i => F.obj (X i)),
@@ -143,4 +143,27 @@ theorem isFiniteSemisimple_of_closed {k : Type w} [Field k] [Linear k A] [Linear
     exact Finite.of_injective _ (CatLib.SimpleClass.map_injective F
       (fun X => (simple_iff_of_closed F hretract X).2))
 
-end CatLib.TwoCategory.Reduction
+section Equivalence
+
+variable {k : Type w} [Field k] [Linear k A] [Linear k B] (P : A ⥤ B)
+  [P.IsEquivalence] [P.Additive] [P.Linear k]
+include P
+
+/-- A linear equivalence reflects finite semisimplicity. Its essential image
+contains every retract and every finite biproduct. -/
+theorem of_equivalence_target (hB : Linear.IsFiniteSemisimple k B) :
+    Linear.IsFiniteSemisimple k A := by
+  have := hB.toIsSemisimpleCategory
+  exact of_closed P (fun _ Y _ => ⟨_, ⟨P.objObjPreimageIso Y⟩⟩)
+    (fun _ => ⟨_, biproduct.bicone _, ⟨biproduct.isBilimit _⟩, ⟨P.objObjPreimageIso _⟩⟩) hB
+
+/-- A linear equivalence preserves finite semisimplicity. -/
+theorem of_equivalence (hA : Linear.IsFiniteSemisimple k A) :
+    Linear.IsFiniteSemisimple k B := by
+  have : P.asEquivalence.functor.Additive := inferInstanceAs P.Additive
+  have : P.asEquivalence.functor.Linear k := inferInstanceAs (P.Linear k)
+  exact of_equivalence_target P.asEquivalence.inverse hA
+
+end Equivalence
+
+end CategoryTheory.Linear.IsFiniteSemisimple

@@ -66,7 +66,7 @@ theorem isFiniteSemisimple_union {J : Type} {B : J → LinearTwoCat.{w, u} k}
     have : F.IsEquivalence := { }
     have : F.Additive := { }
     have : F.Linear k := { }
-    exact MultifusionClassification.isFiniteSemisimple_of_isEquivalence
+    exact Linear.IsFiniteSemisimple.of_equivalence
       (B := inObj B i x ⟶ inObj B i y) F (h i x y)
   · have hz (G : inObj B i x ⟶ inObj B j y) : G = zeroHom _ _ := by
       cases G with
@@ -84,7 +84,7 @@ theorem isFiniteSemisimple_union {J : Type} {B : J → LinearTwoCat.{w, u} k}
     have : F.IsEquivalence := { }
     have : F.Additive := ⟨(hs _ _).elim _ _⟩
     have : F.Linear k := ⟨fun _ _ => (hs _ _).elim _ _⟩
-    exact MultifusionClassification.isFiniteSemisimple_of_isEquivalence
+    exact Linear.IsFiniteSemisimple.of_equivalence
       (B := inObj B i x ⟶ inObj B j y) F (Linear.IsFiniteSemisimple.pi (C := fun e => X e ⟶ X e) (fun e => e.elim))
 
 end CatLib.HigherCategory.GrayCategories

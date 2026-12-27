@@ -112,6 +112,11 @@ structure Condensation (X Y : B) where
   retraction : Retract (𝟙 Y) (g ≫ f)
 
 namespace Condensation
+
+/-- The identity condensation at an object. -/
+def refl (X : B) : Condensation X X :=
+  ⟨𝟙 X, 𝟙 X, Retract.ofIso (λ_ (𝟙 X)).symm⟩
+
 variable (c : Condensation X Y)
 
 /-- Contract the middle pair by the projection `g ≫ f ⟶ 𝟙 Y`. -/

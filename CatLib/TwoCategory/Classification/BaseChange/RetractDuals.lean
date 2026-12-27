@@ -35,19 +35,19 @@ variable {k : Type u} [Field k]
 rigid.** -/
 theorem hasDuals_of_retracts [IsAlgClosed k] [CharZero k] {D : LinearGrayCat.{u, u} k (Fin 1)}
     (hD : IsFiniteSemisimpleTwoCategory (D.hom 0 0).Obj k)
-    (h : ∀ y : D.hom 0 0, ∃ (x : D.hom 0 0) (l : y ⟶ x) (r : x ⟶ y),
-      Nonempty (Retract (𝟙 y) (l ≫ r)) ∧ (∃ z, D.IsDualPair x z) ∧ ∃ z, D.IsDualPair z x) :
+    (h : ∀ y : D.hom 0 0, ∃ x : D.hom 0 0,
+      Nonempty (Condensation x y) ∧ (∃ z, D.IsDualPair x z) ∧ ∃ z, D.IsDualPair z x) :
     D.HasDuals := by
   intro i j y
   obtain rfl := Subsingleton.elim i 0
   obtain rfl := Subsingleton.elim j 0
-  obtain ⟨x, l, r, ⟨s⟩, ⟨z, hz⟩, z', hz'⟩ := h y
+  obtain ⟨x, ⟨c⟩, ⟨z, hz⟩, z', hz'⟩ := h y
   constructor
   · let := monoidalClasses D 0
     obtain ⟨R, hR⟩ := exists_exactPairing_of_retract hD
       (fun X => ⟨(D.right X).toPseudofunctor, (D.right X).isLinear,
         fun _ => Iso.refl _, fun _ => (Category.comp_id _).trans (Category.id_comp _).symm⟩)
-      l r s ⟨_, (isDualPair_iff D).1 hz⟩
+      c ⟨_, (isDualPair_iff D).1 hz⟩
     exact ⟨R.as, (isDualPair_iff D).2 hR⟩
   · let M := monoidalClasses D 0
     let := MonoidalCategory.mulOpposite (HomotopyOneCategory (D.hom 0 0))
@@ -55,7 +55,7 @@ theorem hasDuals_of_retracts [IsAlgClosed k] [CharZero k] {D : LinearGrayCat.{u,
     obtain ⟨R, ⟨Q⟩⟩ := exists_exactPairing_of_retract hD
       (fun X => ⟨(D.left X).toPseudofunctor, (D.left X).isLinear,
         fun _ => Iso.refl _, fun _ => (Category.comp_id _).trans (Category.id_comp _).symm⟩)
-      l r s ⟨_, ⟨⟨P.coevaluation', P.evaluation', P.evaluation_coevaluation',
+      c ⟨_, ⟨⟨P.coevaluation', P.evaluation', P.evaluation_coevaluation',
         P.coevaluation_evaluation'⟩⟩⟩
     exact ⟨R.as, (isDualPair_iff D).2 ⟨@ExactPairing.mk _ _ M _ _ Q.coevaluation' Q.evaluation'
       Q.evaluation_coevaluation' Q.coevaluation_evaluation'⟩⟩

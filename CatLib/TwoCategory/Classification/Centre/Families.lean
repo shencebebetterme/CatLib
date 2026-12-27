@@ -3,9 +3,10 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Bicategory.HomModule.Condensed
+public import CatLib.TwoCategory.Condensation.Map
 public import CatLib.TwoCategory.Classification.Centre.Monoidal
 public import CatLib.CategoryTheory.Semisimple.Representable
-public import CatLib.TwoCategory.Reduction.ObjectGenerator
 
 @[expose] public section
 /-!
@@ -28,28 +29,7 @@ open CategoryTheory Bicategory CatLib.TwoCategory LinearTwoCat CatLib.HigherCate
 
 namespace CatLib.HigherCategory.MultifusionClassification
 
-/-- Whiskering with `f` is injective if the identity is a retract of some `g ≫ f`. -/
-theorem eq_of_whiskerLeft_eq {B : Type*} [Bicategory B] {a b c : B} {f : a ⟶ b} {g : b ⟶ a}
-    {s : 𝟙 b ⟶ g ≫ f} {r : g ≫ f ⟶ 𝟙 b} (h : s ≫ r = 𝟙 _) {p q : b ⟶ c} {α β : p ⟶ q}
-    (hαβ : f ◁ α = f ◁ β) : α = β := by
-  have key (γ : p ⟶ q) : γ = (λ_ p).inv ≫ s ▷ p ≫ (α_ g f p).hom ≫ g ◁ f ◁ γ ≫ (α_ g f q).inv ≫
-      r ▷ q ≫ (λ_ q).hom := by
-    rw [← associator_naturality_right_assoc, Iso.hom_inv_id_assoc, ← whisker_exchange_assoc,
-      ← comp_whiskerRight_assoc, h]
-    simp
-  rw [key α, key β, hαβ]
-
 variable {k : Type w} [Field k]
-
-/-- Whiskering a zero 2-morphism gives zero. -/
-theorem zero_whiskerRight {B : LinearTwoCat.{w, u} k} {a b c : B} (p q : a ⟶ b) (f : b ⟶ c) :
-    (0 : p ⟶ q) ▷ f = 0 := by
-  simpa using CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (k := k) 0 (0 : p ⟶ q) f
-
-/-- Whiskering a zero 2-morphism gives zero. -/
-theorem whiskerLeft_zero {B : LinearTwoCat.{w, u} k} {a b c : B} (f : a ⟶ b) (p q : b ⟶ c) :
-    f ◁ (0 : p ⟶ q) = 0 := by
-  simpa using CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (k := k) f 0 (0 : p ⟶ q)
 
 variable {ι : Type} {D : LinearGrayCat.{w, u} k ι} {i j l : ι} (b : D.EndUnit l)
 
@@ -58,7 +38,7 @@ def families {y : D.hom i j} (p : y ⟶ y) : Submodule k
     (∀ x : D.hom j l, ((D.right x).map y y).obj p ⟶ (D.actLeft (D.tensor y x)).obj b) where
   carrier := {v | ∀ (x x' : D.hom j l) (f : x ⟶ x'),
     LegsComm (D.interchange p f) (D.swapLeft b (((D.left y).map x x').obj f)) (v x) (v x')}
-  zero_mem' x x' f := by simp [LegsComm, zero_whiskerRight, whiskerLeft_zero]
+  zero_mem' x x' f := by simp [LegsComm, LocallyAdditive.zero_whiskerRight, LocallyAdditive.whiskerLeft_zero]
   add_mem' hv hw x x' f := by
     have h₁ := hv x x' f
     have h₂ := hw x x' f
@@ -97,21 +77,19 @@ def IsUniversal {y : D.hom i j} {J : y ⟶ y} (u : families b J) : Prop :=
   ∀ p : y ⟶ y, Function.Bijective fun θ : p ⟶ J => precompFamilies b p J θ u
 
 /-- A natural family is determined by its value at an object of which all objects are retracts. -/
-theorem eq_zero_of_generator {R : D.hom j l} (r : ∀ x : D.hom j l, PointRetraction R x)
+theorem eq_zero_of_generator {R : D.hom j l} (r : ∀ x : D.hom j l, Condensation R x)
     {y : D.hom i j} {p : y ⟶ y}
     {v : ∀ x : D.hom j l, ((D.right x).map y y).obj p ⟶ (D.actLeft (D.tensor y x)).obj b}
     (hv : v ∈ families b p) (h : v R = 0) : v = 0 := by
   funext x
-  have h₁ := hv R x (r x).point
+  have h₁ := hv R x (r x).f
   unfold LegsComm at h₁
-  rw [h, zero_whiskerRight, Limits.zero_comp] at h₁
-  refine eq_of_whiskerLeft_eq (s := eqToHom ((D.left y).map_id x).symm ≫
-    ((D.left y).map x x).map (r x).sec ≫ eqToHom ((D.left y).map_comp (r x).back (r x).point))
-    (r := eqToHom ((D.left y).map_comp (r x).back (r x).point).symm ≫
-    ((D.left y).map x x).map (r x).ret ≫ eqToHom ((D.left y).map_id x)) ?_ ?_
-  · simp [← Functor.map_comp_assoc, (r x).sec_ret]
-  · rw [Pi.zero_apply, whiskerLeft_zero]
-    exact ((Iso.eq_inv_comp _).2 h₁.symm).trans (by simp)
+  rw [h, LocallyAdditive.zero_whiskerRight, Limits.zero_comp] at h₁
+  apply ((r x).map (D.left y).toPseudofunctor).whiskerLeft_injective
+  rw [Pi.zero_apply]
+  exact ((Iso.eq_inv_comp _).2 h₁.symm).trans (by
+    rw [Limits.comp_zero]
+    exact (LocallyAdditive.whiskerLeft_zero _).symm)
 
 variable (b) in
 /-- **There is a universal natural family.** -/
@@ -119,7 +97,8 @@ theorem exists_universal_family [IsAlgClosed k] (y : D.hom i j)
     (hy : Linear.IsFiniteSemisimple k (y ⟶ y))
     (h : IsFiniteSemisimpleTwoCategory (D.hom j l).Obj k) :
     ∃ (J : y ⟶ y) (u : families b J), IsUniversal u := by
-  obtain ⟨R, ⟨r⟩⟩ := Reduction.exists_objectGenerator h
+  obtain ⟨R, hR⟩ := h.exists_forall_retract
+  let r x := (hR x).some
   have (p : y ⟶ y) : FiniteDimensional k (families b p) := by
     have := (LocallyFiniteLinear.homFinite (k := k) (D.tensor y R)
       (D.tensor y R)) (((D.right R).map y y).obj p)

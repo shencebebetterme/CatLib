@@ -3,6 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Condensation.Biproduct
+public import CatLib.CategoryTheory.Bicategory.DirectSum.Family
 public import CatLib.CategoryTheory.Semisimple.EndSimple
 public import CatLib.CategoryTheory.Bicategory.Presemisimple.ScalarEnd
 public import CatLib.TensorCategory.Module.SeparabilitySection
@@ -160,32 +162,13 @@ namespace IsFiniteSemisimpleTwoCategory
 variable (hB : IsFiniteSemisimpleTwoCategory B k)
 include hB
 
-/-- Finitely many objects are retracts of one object. -/
-theorem exists_retract_family {n : ℕ} (s : Fin n → B) :
-    ∃ a : B, ∀ i, ∃ (ι : s i ⟶ a) (ρ : a ⟶ s i), Nonempty (ι ≫ ρ ≅ 𝟙 (s i)) := by
-  have := hB.hasFiniteDirectSums
-  induction n with
-  | zero =>
-    obtain ⟨Z, -⟩ := HasFiniteDirectSums.exists_isZero (B := B)
-    exact ⟨Z, fun i => i.elim0⟩
-  | succ n ih =>
-    obtain ⟨a, ha⟩ := ih fun i => s i.succ
-    obtain ⟨D⟩ := HasFiniteDirectSums.nonempty_binaryDirectSum (s 0) a
-    refine ⟨D.pt, fun i => ?_⟩
-    cases i using Fin.cases with
-    | zero => exact ⟨D.ι₁, D.π₁, ⟨D.ιπ₁⟩⟩
-    | succ i =>
-      obtain ⟨ι, ρ, ⟨e⟩⟩ := ha i
-      exact ⟨ι ≫ D.ι₂, D.π₂ ≫ ρ, ⟨α_ ι D.ι₂ (D.π₂ ≫ ρ) ≪≫
-        whiskerLeftIso ι ((α_ D.ι₂ D.π₂ ρ).symm ≪≫ whiskerRightIso D.ιπ₂ ρ ≪≫ λ_ ρ) ≪≫ e⟩⟩
-
 /-- One object has every simple object as a retract. -/
 theorem exists_forall_simple_retract :
     ∃ a : B, ∀ s : B, Simple (𝟙 s) →
       ∃ (ι : s ⟶ a) (ρ : a ⟶ s), Nonempty (ι ≫ ρ ≅ 𝟙 s) := by
   obtain ⟨n, D, _, cover⟩ :=
     CatLib.TwoCategory.SimpleObjectClass.finite_iff.mp hB.finite_equivalenceClasses
-  obtain ⟨a, ha⟩ := hB.exists_retract_family D
+  obtain ⟨a, ha⟩ := hB.hasFiniteDirectSums.exists_retract_family D
   refine ⟨a, fun s hs => ?_⟩
   obtain ⟨i, ⟨e⟩⟩ := cover s hs
   obtain ⟨ι, π, ⟨d⟩⟩ := ha i
@@ -221,8 +204,7 @@ theorem exists_factorization_of_simple [IsAlgClosed k] {a : B}
 
 /-- One object of a finite semisimple 2-category has every object as a retract. -/
 theorem exists_forall_retract [IsAlgClosed k] :
-    ∃ a : B, ∀ b : B, ∃ (l : a ⟶ b) (r : b ⟶ a) (η : 𝟙 b ⟶ r ≫ l) (ε : r ≫ l ⟶ 𝟙 b),
-      η ≫ ε = 𝟙 (𝟙 b) := by
+    ∃ a : B, ∀ b : B, Nonempty (CatLib.TwoCategory.Condensation a b) := by
   obtain ⟨a, ha⟩ := hB.exists_forall_simple_retract
   refine ⟨a, fun b => ?_⟩
   have := (hB.isFiniteSemisimple b b).1
@@ -235,29 +217,11 @@ theorem exists_forall_retract [IsAlgClosed k] :
     hB.exists_factorization_of_simple ha (i := d.ι j ≫ e.hom) (q := e.inv ≫ d.π j)
       (by simp)
   choose r l f using hfac
-  let η (j : Fin n) : 𝟙 b ⟶ (⨁ r) ≫ ⨁ l :=
-    e.inv ≫ d.π j ≫ (f j).some.inv ≫ biproduct.ι r j ▷ l j ≫ (⨁ r) ◁ biproduct.ι l j
-  let ε (j : Fin n) : (⨁ r) ≫ ⨁ l ⟶ 𝟙 b :=
-    (⨁ r) ◁ biproduct.π l j ≫ biproduct.π r j ▷ l j ≫ (f j).some.hom ≫ d.ι j ≫ e.hom
-  refine ⟨⨁ l, ⨁ r, ∑ j, η j, ∑ j, ε j, ?_⟩
-  rw [Preadditive.sum_comp]
-  have hzero {x y z : B} (g : x ⟶ y) (h h' : y ⟶ z) : g ◁ (0 : h ⟶ h') = 0 := by
-    have := CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul g (0 : k) (0 : h ⟶ h')
-    rwa [zero_smul, zero_smul] at this
-  have hne {i j : Fin n} (hij : i ≠ j) : η i ≫ ε j = 0 := by
-    simp only [η, ε, Category.assoc]
-    rw [← whiskerLeft_comp_assoc, biproduct.ι_π_ne _ hij, hzero, zero_comp, comp_zero,
-      comp_zero, comp_zero, comp_zero]
-  have hself (j : Fin n) : η j ≫ ε j = e.inv ≫ (d.π j ≫ d.ι j) ≫ e.hom := by
-    simp only [η, ε, Category.assoc]
-    rw [← whiskerLeft_comp_assoc, biproduct.ι_π_self, whiskerLeft_id, Category.id_comp,
-      ← comp_whiskerRight_assoc, biproduct.ι_π_self, id_whiskerRight, Category.id_comp,
-      Iso.inv_hom_id_assoc]
-  rw [Finset.sum_congr rfl fun j _ => show η j ≫ ∑ i, ε i = e.inv ≫ (d.π j ≫ d.ι j) ≫ e.hom by
-    rw [Preadditive.comp_sum, Finset.sum_eq_single j (fun i _ h => hne h.symm)
-      fun h => absurd (Finset.mem_univ j) h, hself]]
-  rw [← Preadditive.comp_sum, ← Preadditive.sum_comp, IsBilimit.total hd]
-  simp
+  refine ⟨CatLib.TwoCategory.Condensation.ofResolution (f := r) (g := l)
+    (fun j => e.inv ≫ d.π j ≫ (f j).some.inv)
+    (fun j => (f j).some.hom ≫ d.ι j ≫ e.hom) ?_⟩
+  simpa [Preadditive.comp_sum, Preadditive.sum_comp] using
+    congrArg (fun t => e.inv ≫ t ≫ e.hom) (IsBilimit.total hd)
 
 end IsFiniteSemisimpleTwoCategory
 

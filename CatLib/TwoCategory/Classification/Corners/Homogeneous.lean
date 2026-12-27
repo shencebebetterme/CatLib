@@ -48,7 +48,7 @@ theorem isPremultifusion_of_isWeakEquivalence {k : Type w} [Field k] [IsAlgClose
     let e := ((Φ.fn 0 0).map x y).asEquivalence
     have : e.functor.Additive := h₁
     have : e.functor.Linear k := h₂
-    exact isFiniteSemisimple_of_isEquivalence e.inverse
+    exact Linear.IsFiniteSemisimple.of_equivalence e.inverse
       (hD'.isFiniteSemisimpleTwoCategory.isFiniteSemisimple _ _)
   hasAdjoints f := HasBothAdjoints.of_map (Φ.fn 0 0).toPseudofunctor (hΦ.isEquivalence 0 0)
     (hD'.isFiniteSemisimpleTwoCategory.adjoints.both _)
@@ -56,9 +56,8 @@ theorem isPremultifusion_of_isWeakEquivalence {k : Type w} [Field k] [IsAlgClose
   exists_generates := by
     obtain ⟨a, ha⟩ := hD'.isFiniteSemisimpleTwoCategory.exists_forall_retract
     obtain ⟨n, b, h⟩ := hΦ.generates 0 0 a
-    have h₁ : (D'.hom 0 0).Generates fun _ : Fin 1 => a := fun y => by
-      obtain ⟨l, r, η, ε, h⟩ := ha y
-      exact ⟨1, id, fun _ => r, fun _ => l, fun _ => η, fun _ => ε, (Fin.sum_univ_one _).trans h⟩
+    have h₁ : (D'.hom 0 0).Generates fun _ : Fin 1 => a := fun y =>
+      LinearTwoCat.IsCondensate.of_condensation 0 (ha y).some
     exact ⟨n, b, fun x => isCondensate_of_map (Φ.fn 0 0) (hΦ.isEquivalence 0 0)
       (h₁.trans (fun _ => ⟨n, id, h⟩) _)⟩
 

@@ -42,9 +42,7 @@ semisimple category of algebras. -/
 theorem MonadSeparation.isFiniteSemisimple {k : Type*} [Field k] [Linear k C]
     [(T : C ⥤ C).Linear k] (s : MonadSeparation T) (h : Linear.IsFiniteSemisimple k C) :
     Linear.IsFiniteSemisimple k T.Algebra := by
-  have := h.toIsSemisimpleCategory
   have := MonadAlgebras.isIdempotentComplete T
-  have := MonadAlgebras.hasFiniteBiproducts T
-  exact h.of_naturalRetract T.forget T.free s.counitSection T.adj.counit s.counitSection_counit
+  exact h.of_naturalRetract T.forget T.free ⟨s.counitSection, T.adj.counit, s.counitSection_counit⟩
 
 end CatLib

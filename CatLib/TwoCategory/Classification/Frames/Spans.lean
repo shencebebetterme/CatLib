@@ -77,7 +77,7 @@ theorem IsLocallyFinite.of_map {k : Type w} [Field k] {B C : LinearTwoCat.{w, u}
   let e := (Φ.map a b).asEquivalence
   have : e.functor.Additive := inferInstanceAs (Φ.map a b).Additive
   have : e.functor.Linear k := inferInstanceAs ((Φ.map a b).Linear k)
-  exact ⟨isFiniteSemisimple_of_isEquivalence e.inverse h.1,
+  exact ⟨Linear.IsFiniteSemisimple.of_equivalence e.inverse h.1,
     fun f => Bicategory.HasBothAdjoints.of_map Φ.toPseudofunctor hΦ (h.2 _)⟩
 
 /-- **Spans carry Morita contexts to Morita contexts** if they agree at one object and all objects

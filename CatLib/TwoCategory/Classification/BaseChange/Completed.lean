@@ -89,9 +89,9 @@ theorem IsBaseChange.isMultifusion_completed [CharZero k] {E : Type (u + 1)} [Ca
     (isIdempotentComplete_completion _)
     (fun x p i hp => exists_monadSplitting_completion W.toGrayCat (Φ.functor.obj 0 0 x) p
       (M := i) hp) fun y => ?_
-  obtain ⟨z, l, r, e⟩ := (isDenseEmbedding_completedInclusion W).exists_retract_id y
+  obtain ⟨z, e⟩ := (isDenseEmbedding_completedInclusion W).exists_retract_id y
   obtain ⟨x, rfl⟩ := h z
-  exact ⟨x, l, r, e⟩
+  exact ⟨x, e⟩
 
 /-! ### Base changes -/
 

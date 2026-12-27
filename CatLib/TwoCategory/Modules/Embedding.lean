@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 16:24:43 +08:00
 -/
 module
+public import CatLib.TwoCategory.Condensation.Map
 
 public import CatLib.TwoCategory.Modules
 public import Mathlib.CategoryTheory.Bicategory.SingleObj
@@ -32,16 +33,6 @@ universe v u w
 
 section
 variable {B D E : Type*} [Bicategory B] [Bicategory D] [Bicategory E]
-
-/-- Send the retract of `𝟙 Y` through `c.g ≫ c.f` to the retract of
-`𝟙 (F.obj Y)` through `F.map c.g ≫ F.map c.f`. -/
-def Condensation.map {X Y : B} (c : Condensation X Y) (F : Pseudofunctor B D) :
-    Condensation (F.obj X) (F.obj Y) where
-  f := F.map c.f
-  g := F.map c.g
-  retraction :=
-    ((Retract.ofIso (F.mapId Y).symm).trans (c.retraction.map (F.mapFunctor Y Y))).trans
-      (Retract.ofIso (F.mapComp c.g c.f))
 
 /-- A pseudofunctor inducing equivalences `(X ⟶ Y) ≌ (F X ⟶ F Y)`
 for which each target object is a 2-condensation of an image object. -/

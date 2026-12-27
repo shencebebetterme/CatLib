@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Condensation.Basic
 /-
 Exact pairings for retracts in finite semisimple 2-categories with a tensor product.
 -/
@@ -62,10 +63,10 @@ variable {B : Type u} [Bicategory.{w', v} B] [∀ a b : B, Preadditive (a ⟶ b)
 include hB hT
 
 /-- **A retract of an object with a dual has a dual.** -/
-theorem exists_exactPairing_of_retract {X Z : B} (l : X ⟶ Z) (r : Z ⟶ X)
-    (s : Retract (𝟙 X) (l ≫ r))
+theorem exists_exactPairing_of_retract {X Z : B} (c : Condensation Z X)
     (hZ : ∃ Z', Nonempty (ExactPairing (⟨Z⟩ : HomotopyOneCategory B) Z')) :
     ∃ R, Nonempty (ExactPairing (⟨X⟩ : HomotopyOneCategory B) R) := by
+  obtain ⟨r, l, s⟩ := c
   obtain ⟨Z', ⟨_⟩⟩ := hZ
   have rep {P Q : B} (f : (⟨P⟩ : HomotopyOneCategory B) ⟶ ⟨Q⟩) : ∃ g : P ⟶ Q, homMk g = f :=
     Quotient.exists_rep f

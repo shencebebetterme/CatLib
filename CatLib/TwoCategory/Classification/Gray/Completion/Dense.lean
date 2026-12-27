@@ -76,8 +76,8 @@ theorem isDenseEmbedding_inclusion (D : LinearGrayCat.{w, u} k ι) :
   faithful _ _ := ⟨fun h => congrArg Subtype.val h⟩
   full _ _ := ⟨fun θ => ⟨θ.1, rfl⟩⟩
   exists_retract h := ⟨_, ⟨retractWhole h⟩⟩
-  exists_retract_id P := ⟨_, toWhole P, ofWhole P,
-    ⟨Retract.ofIso (eqToIso (toWhole_comp_ofWhole P).symm)⟩⟩
+  exists_retract_id P := ⟨_, ⟨⟨ofWhole P, toWhole P,
+    Retract.ofIso (eqToIso (toWhole_comp_ofWhole P).symm)⟩⟩⟩
 
 end Summand
 
@@ -107,7 +107,7 @@ theorem isDenseEmbedding_inclusion (D : LinearGrayCat.{w, u} k ι) :
   exists_retract h := ⟨_, ⟨Retract.ofIso (isoWhole h)⟩⟩
   exists_retract_id P := by
     obtain ⟨s, hs⟩ := P.exists_section
-    exact ⟨P.obj, P.forget, P.free, ⟨⟨s, P.counit, hs⟩⟩⟩
+    exact ⟨P.obj, ⟨⟨P.free, P.forget, ⟨s, P.counit, hs⟩⟩⟩⟩
 
 end Splitting
 

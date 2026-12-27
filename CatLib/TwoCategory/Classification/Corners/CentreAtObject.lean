@@ -117,9 +117,9 @@ theorem exists_actLeft_map {x : D.hom o j} {y : D.hom j o}
   have := hfin o o (D.unit o) (D.tensor x y)
   have := hfin j j (D.tensor y x) (D.unit j)
   have := hfin j j (D.unit j) (D.tensor y x)
-  obtain ⟨p, q, η₀, θ₀, hq⟩ := CatLib.TwoCategory.WeakEquivalence.isCondensate_const_iff.1
+  obtain ⟨⟨q, p, ⟨η₀, θ₀, hq⟩⟩⟩ := CatLib.TwoCategory.WeakEquivalence.isCondensate_const_iff.1
     (hD.generates_unit (D.tensor x y))
-  obtain ⟨f, g, S₀, R₀, hS⟩ := CatLib.TwoCategory.WeakEquivalence.isCondensate_const_iff.1 hy
+  obtain ⟨⟨g, f, ⟨S₀, R₀, hS⟩⟩⟩ := CatLib.TwoCategory.WeakEquivalence.isCondensate_const_iff.1 hy
   exact ⟨_, WittBimodule.map_descend D η₀ θ₀ hq hS hη⟩
 
 variable {z z' : D.CentralEnd}

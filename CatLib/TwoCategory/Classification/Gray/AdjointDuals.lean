@@ -59,7 +59,7 @@ structure IsLocallyFinite (a b : B) : Prop where
 theorem IsLocallyFinite.map {F : B → C} (Φ : LinearTwoFun B C F) [(Φ.map a b).IsEquivalence]
     (h : IsLocallyFinite a b) : IsLocallyFinite (F a) (F b) := by
   obtain ⟨_, _⟩ := Φ.linear a b
-  exact ⟨isFiniteSemisimple_of_isEquivalence (Φ.map a b) h.1, fun f =>
+  exact ⟨Linear.IsFiniteSemisimple.of_equivalence (Φ.map a b) h.1, fun f =>
     HasBothAdjoints.of_iso ((Φ.map a b).objObjPreimageIso f) ((h.2 _).map Φ.toPseudofunctor)⟩
 
 end
@@ -155,9 +155,9 @@ theorem isLocallyFinite_iff_unit (h : IsAdjointPair x y) (w : D.hom j i) :
   have : (toPairing ev w).asEquivalence.functor.Linear k :=
     inferInstanceAs (((D.right x).map w y ⋙ postcomp _ ev).Linear k)
   let E := (toPairing ev w).asEquivalence
-  refine ⟨fun h₁ => ⟨isFiniteSemisimple_of_isEquivalence E.functor h₁.1, fun f =>
+  refine ⟨fun h₁ => ⟨Linear.IsFiniteSemisimple.of_equivalence E.functor h₁.1, fun f =>
     HasBothAdjoints.of_iso ((toPairing ev w).objObjPreimageIso f) (((h₁.2 _).map (D.right x).toPseudofunctor).comp he)⟩, fun h₁ =>
-    ⟨isFiniteSemisimple_of_isEquivalence E.inverse h₁.1, fun f => ?_⟩⟩
+    ⟨Linear.IsFiniteSemisimple.of_equivalence E.inverse h₁.1, fun f => ?_⟩⟩
   have e : Nonempty (((D.left y).map _ _).obj coev ≫
       eqToHom (D.tensor_assoc y x y).symm ≫ ((D.right y).map _ _).obj ev ≅
         eqToHom ((D.tensor_unit y).trans (D.unit_tensor y).symm)) := by

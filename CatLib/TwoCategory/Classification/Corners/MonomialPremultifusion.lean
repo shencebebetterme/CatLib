@@ -81,18 +81,17 @@ theorem exists_generates_monomialMatrices
   refine ⟨Nat.card S, fun m => ⟨e.symm m, fun i => a i ((e.symm m).1 i)⟩, ?_⟩
   rintro ⟨σ, y⟩
   obtain ⟨m, rfl⟩ := e.symm.surjective σ
-  have h (i : ι) : ∃ (f : y i ⟶ a i ((e.symm m).1 i)) (g : a i ((e.symm m).1 i) ⟶ y i)
-      (s : 𝟙 (y i) ⟶ f ≫ g) (r : f ≫ g ⟶ 𝟙 (y i)), s ≫ r = 𝟙 (𝟙 (y i)) := by
+  have h (i : ι) : Nonempty (Condensation (a i ((e.symm m).1 i)) (y i)) := by
     have := (hfs _ _ (y i) (a i ((e.symm m).1 i))).1
     have := (hfs _ _ (a i ((e.symm m).1 i)) (y i)).1
-    obtain ⟨n, _, f, g, s, r, h⟩ := ha i _ (y i)
-    exact CatLib.TwoCategory.WeakEquivalence.isCondensate_const_iff.1
-      ⟨n, fun _ => PUnit.unit, f, g, s, r, h⟩
-  choose f g s r hsr using h
+    exact CatLib.TwoCategory.WeakEquivalence.isCondensate_const_iff.mp (ha i _ (y i))
+  let c i := (h i).some
   have hy : (shape S D (e.symm m)).IsCondensate (α := Fin 1)
       (fun _ i => a i ((e.symm m).1 i)) y :=
-    ⟨1, fun _ => 0, fun _ => f, fun _ => g, fun _ => s, fun _ => r,
-      (Fin.sum_univ_one _).trans (funext hsr)⟩
+    LinearTwoCat.IsCondensate.of_condensation 0
+      ⟨fun i => (c i).f, fun i => (c i).g,
+        ⟨fun i => (c i).retraction.i, fun i => (c i).retraction.r,
+          funext fun i => (c i).retraction.retract⟩⟩
   obtain ⟨n, _, h⟩ := hy.map (inclusionFun (shape S D) (e.symm m))
   exact ⟨n, fun _ => m, h⟩
 

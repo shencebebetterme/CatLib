@@ -45,7 +45,7 @@ theorem isFiniteSemisimple_of_killed {k : Type w} [Field k] {A : Type u₁} [Cat
     rw [← Category.comp_id (ε Y), ← r.retract, ← Category.assoc, hn, show ε X = 𝟙 X from hX,
       Category.comp_id]
   have hfull : Linear.IsFiniteSemisimple k P.FullSubcategory :=
-    Reduction.isFiniteSemisimple_of_closed P.ι (fun X Y r => ⟨⟨Y, hP X.2 r⟩, ⟨Iso.refl _⟩⟩)
+    Linear.IsFiniteSemisimple.of_closed P.ι (fun X Y r => ⟨⟨Y, hP X.2 r⟩, ⟨Iso.refl _⟩⟩)
       (fun X => ⟨⟨⨁ fun i => (X i).obj, biproduct.hom_ext' _ _ fun i => by
         rw [← hn, show ε (X i).obj = 𝟙 _ from (X i).2, Category.id_comp, Category.comp_id]⟩,
         biproduct.bicone _, ⟨biproduct.isBilimit _⟩, ⟨Iso.refl _⟩⟩) hA
@@ -65,7 +65,7 @@ theorem isFiniteSemisimple_of_killed {k : Type w} [Field k] {A : Type u₁} [Cat
     rw [← Category.comp_id (ε X'), ← h₁, ← Category.assoc, hn, ← h₂, Category.assoc,
       Category.assoc, h₁, Category.comp_id, h₁]⟩
   have : F.IsEquivalence := { }
-  exact isFiniteSemisimple_of_isEquivalence F hfull
+  exact Linear.IsFiniteSemisimple.of_equivalence F hfull
 
 end CatLib.HigherCategory.MultifusionClassification
 

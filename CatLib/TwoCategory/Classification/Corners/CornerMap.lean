@@ -48,7 +48,7 @@ theorem scaled_eq_zero {k : Type w} [Field k] {ι : Type} {D : LinearGrayCat.{w,
   rw [← scaled_comp_self D he]
   conv_lhs => rw [h₁]; rhs; rw [← h₁, h₂]
   simp only [Category.assoc, Iso.hom_inv_id_assoc, ← comp_whiskerRight_assoc, h₃,
-    zero_whiskerRight, zero_comp, comp_zero]
+    LocallyAdditive.zero_whiskerRight, zero_comp, comp_zero]
 
 section
 
@@ -105,7 +105,7 @@ theorem isWeakEquivalence_corners_map
     have hz (m) (hm : t m ≠ j) : q (s m ≫ r m) = 0 := by
       refine (Submodule.Quotient.mk_eq_zero _).2 ((mem_killed _ _).2 ?_)
       rw [← Category.assoc, scaled_comp, scaled_whiskerRight, scaled_eq_zero (h₁ i) (h₂ _ _ hm.symm)
-        y.2 (obj_map Φ _ (ht m)), zero_whiskerRight, comp_zero, zero_comp]
+        y.2 (obj_map Φ _ (ht m)), LocallyAdditive.zero_whiskerRight, comp_zero, zero_comp]
     refine (e.sum_comp fun m => q (s m ≫ r m)).trans (Eq.trans ?_ (congrArg q hsum))
     rw [map_sum, ← Fintype.sum_subtype_add_sum_subtype (t · = j),
       Finset.sum_eq_zero fun (m : {m // t m ≠ j}) _ => hz m m.2, add_zero]

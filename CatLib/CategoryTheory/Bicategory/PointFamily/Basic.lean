@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Condensation.Basic
 /-
 Families of 1-morphisms indexed by the points of an object.
 -/
@@ -27,7 +28,7 @@ When `X` is a retract of `R`, a family is determined by its value at the point o
 * `CategoryTheory.Bicategory.PointFamily`: families indexed by points, forming a category.
 * `CategoryTheory.Bicategory.PointFamily.postcomp`,
   `CategoryTheory.Bicategory.PointFamily.precomp`: their composites with 1-morphisms.
-* `CategoryTheory.Bicategory.PointRetraction`: an object as a retract of `R`.
+* `CatLib.TwoCategory.Condensation`: an object as a retract of `R`.
 -/
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
@@ -235,45 +236,32 @@ def precompMap (W : PointFamily ψ Y T) {f f' : X ⟶ Y} (θ : f ⟶ f') :
 
 end PointFamily
 
-/-- An object as a retract of `R`: a point, a 1-morphism back and 2-morphisms exhibiting the
-identity as a direct summand of their composite. -/
-structure PointRetraction (R X : M) where
-  /-- The point. -/
-  point : R ⟶ X
-  /-- The 1-morphism back. -/
-  back : X ⟶ R
-  /-- The inclusion of the identity. -/
-  sec : 𝟙 X ⟶ back ≫ point
-  /-- The projection onto the identity. -/
-  ret : back ≫ point ⟶ 𝟙 X
-  sec_ret : sec ≫ ret = 𝟙 (𝟙 X)
-
 namespace PointFamily
 
-variable {ψ : EndoMap R I} {X : M} {T : D} (r : PointRetraction R X)
+variable {ψ : EndoMap R I} {X : M} {T : D} (r : CatLib.TwoCategory.Condensation R X)
 
 /-- The value at the point of a retraction maps onto every value. -/
 def absorb (W : PointFamily ψ X T) (x : R ⟶ X) :
-    ψ.functor.obj (x ≫ r.back) ≫ W.functor.obj r.point ⟶ W.functor.obj x :=
-  (W.act (x ≫ r.back) r.point).hom ≫
-    W.functor.map ((α_ _ _ _).hom ≫ x ◁ r.ret ≫ (ρ_ x).hom)
+    ψ.functor.obj (x ≫ r.g) ≫ W.functor.obj r.f ⟶ W.functor.obj x :=
+  (W.act (x ≫ r.g) r.f).hom ≫
+    W.functor.map ((α_ _ _ _).hom ≫ x ◁ r.retraction.r ≫ (ρ_ x).hom)
 
 /-- Every value is a direct summand of one built from the value at the point of a retraction. -/
 def emit (W : PointFamily ψ X T) (x : R ⟶ X) :
-    W.functor.obj x ⟶ ψ.functor.obj (x ≫ r.back) ≫ W.functor.obj r.point :=
-  W.functor.map ((ρ_ x).inv ≫ x ◁ r.sec ≫ (α_ _ _ _).inv) ≫
-    (W.act (x ≫ r.back) r.point).inv
+    W.functor.obj x ⟶ ψ.functor.obj (x ≫ r.g) ≫ W.functor.obj r.f :=
+  W.functor.map ((ρ_ x).inv ≫ x ◁ r.retraction.i ≫ (α_ _ _ _).inv) ≫
+    (W.act (x ≫ r.g) r.f).inv
 
 @[reassoc (attr := simp)]
 theorem emit_absorb (W : PointFamily ψ X T) (x : R ⟶ X) :
     W.emit r x ≫ W.absorb r x = 𝟙 _ := by
   simp only [emit, absorb, Category.assoc, Iso.inv_hom_id_assoc, ← Functor.map_comp,
-    ← Bicategory.whiskerLeft_comp_assoc, r.sec_ret]
+    ← Bicategory.whiskerLeft_comp_assoc, r.retraction.retract]
   simp
 
 @[reassoc]
 theorem absorb_naturality (W : PointFamily ψ X T) {x y : R ⟶ X} (θ : x ⟶ y) :
-    ψ.functor.map (θ ▷ r.back) ▷ W.functor.obj r.point ≫ W.absorb r y =
+    ψ.functor.map (θ ▷ r.g) ▷ W.functor.obj r.f ≫ W.absorb r y =
       W.absorb r x ≫ W.functor.map θ := by
   simp only [absorb, W.act_naturality_left_assoc, Category.assoc, ← Functor.map_comp]
   rw [associator_naturality_left_assoc, ← whisker_exchange_assoc, whiskerRight_id]
@@ -283,26 +271,26 @@ theorem absorb_naturality (W : PointFamily ψ X T) {x y : R ⟶ X} (θ : x ⟶ y
 @[reassoc]
 theorem absorb_act (W : PointFamily ψ X T) (c : R ⟶ R) (x : R ⟶ X) :
     ψ.functor.obj c ◁ W.absorb r x ≫ (W.act c x).hom =
-      (α_ _ _ _).inv ≫ ((ψ.comp c (x ≫ r.back)).inv ≫
-        ψ.functor.map (α_ c x r.back).inv) ▷ W.functor.obj r.point ≫
+      (α_ _ _ _).inv ≫ ((ψ.comp c (x ≫ r.g)).inv ≫
+        ψ.functor.map (α_ c x r.g).inv) ▷ W.functor.obj r.f ≫
           W.absorb r (c ≫ x) := by
   simp only [absorb, Bicategory.whiskerLeft_comp, Category.assoc, W.act_naturality_right,
     comp_whiskerRight, W.act_naturality_left_assoc]
-  rw [← cancel_epi (α_ _ _ _).hom, ← cancel_epi ((ψ.comp c (x ≫ r.back)).hom ▷ _),
-    reassoc_of% (W.act_assoc c (x ≫ r.back) r.point)]
+  rw [← cancel_epi (α_ _ _ _).hom, ← cancel_epi ((ψ.comp c (x ≫ r.g)).hom ▷ _),
+    reassoc_of% (W.act_assoc c (x ≫ r.g) r.f)]
   simp only [Iso.hom_inv_id_assoc, hom_inv_whiskerRight_assoc, ← Functor.map_comp]
   congr 2
   bicategory
 
 theorem Hom.emit_comm {W W' : PointFamily ψ X T} (Φ : W ⟶ W') (x : R ⟶ X) :
     Φ.nat.app x =
-      W.emit r x ≫ ψ.functor.obj (x ≫ r.back) ◁ Φ.nat.app r.point ≫ W'.absorb r x := by
+      W.emit r x ≫ ψ.functor.obj (x ≫ r.g) ◁ Φ.nat.app r.f ≫ W'.absorb r x := by
   simp only [absorb, Φ.comm_assoc, ← Φ.nat.naturality]
   rw [← Category.assoc (W.act _ _).hom, ← absorb, W.emit_absorb_assoc]
 
 /-- Morphisms of families agree as soon as they agree at the point of a retraction. -/
 theorem hom_ext {W W' : PointFamily ψ X T} {Φ Φ' : W ⟶ W'}
-    (h : Φ.nat.app r.point = Φ'.nat.app r.point) : Φ = Φ' :=
+    (h : Φ.nat.app r.f = Φ'.nat.app r.f) : Φ = Φ' :=
   hom_ext' fun x => by rw [Hom.emit_comm r Φ x, Hom.emit_comm r Φ' x, h]
 
 end PointFamily

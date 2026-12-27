@@ -13,7 +13,7 @@ Finite semisimplicity along equivalences of linear 2-categories.
 -/
 public import CatLib.CategoryTheory.Bicategory.Presemisimple.ZeroObject
 public import CatLib.TwoCategory.Reduction.RetractAdjoint
-public import CatLib.TwoCategory.Reduction.SubcategorySemisimple
+public import CatLib.CategoryTheory.Semisimple.LinearSubcategory
 public import CatLib.TwoCategory.Suspension.CompletionEssSurj
 
 @[expose] public section
@@ -174,11 +174,6 @@ theorem hasFiniteDirectSums_of_equivalence [HasFiniteDirectSums C]
       isBilimit := hb'
       biconeIso := eqToIso hpt' }⟩
 
-/-- A fully faithful, essentially surjective functor reaches every retract. -/
-theorem exists_iso_of_retract {M N : Type*} [Category M] [Category N] (P : M ⥤ N) [P.EssSurj]
-    (X : M) (Y : N) (_ : Retract Y (P.obj X)) : ∃ Z : M, Nonempty (P.obj Z ≅ Y) :=
-  ⟨P.objPreimage Y, ⟨P.objObjPreimageIso Y⟩⟩
-
 variable [∀ a b, (F.mapFunctor a b).Linear k]
 
 omit [LocallyFiniteLinear k B] [LocallyFiniteLinear k C] in
@@ -188,11 +183,7 @@ theorem isFiniteSemisimple_hom_of_equivalence
     (hC : ∀ x y : C, Linear.IsFiniteSemisimple k (x ⟶ y)) (a b : B) :
     Linear.IsFiniteSemisimple k (a ⟶ b) := by
   have := he a b
-  have := (hC (F.obj a) (F.obj b)).1
-  refine Reduction.isFiniteSemisimple_of_closed (F.mapFunctor a b)
-    (fun X Y r => exists_iso_of_retract _ X Y r) (fun {n} X => ?_) (hC _ _)
-  exact ⟨(F.mapFunctor a b).objPreimage (⨁ fun i => (F.mapFunctor a b).obj (X i)),
-    biproduct.bicone _, ⟨biproduct.isBilimit _⟩, ⟨(F.mapFunctor a b).objObjPreimageIso _⟩⟩
+  exact Linear.IsFiniteSemisimple.of_equivalence_target (F.mapFunctor a b) (hC _ _)
 
 include he hs in
 /-- **Finite semisimplicity is reflected by equivalences.**  A linear pseudofunctor into a finite

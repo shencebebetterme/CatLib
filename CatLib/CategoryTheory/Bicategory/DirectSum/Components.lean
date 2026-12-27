@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Condensation.Biproduct
 /-
 1-morphisms out of and between direct sums, by their components.
 -/
@@ -88,28 +89,13 @@ the sum. -/
 theorem exists_retract_id {y : B} {T : Type*} [Fintype T] {a : T → J} {f : ∀ t, y ⟶ x (a t)}
     {g : ∀ t, x (a t) ⟶ y} {s : ∀ t, 𝟙 y ⟶ f t ≫ g t} {r : ∀ t, f t ≫ g t ⟶ 𝟙 y}
     (h : ∑ t, s t ≫ r t = 𝟙 (𝟙 y)) :
-    ∃ (l : y ⟶ S.pt) (m : S.pt ⟶ y), Nonempty (Retract (𝟙 y) (l ≫ m)) := by
-  classical
+    Nonempty (CatLib.TwoCategory.Condensation S.pt y) := by
   let F (t : T) := f t ≫ S.incl (a t)
   let G (t : T) := S.π (a t) ≫ g t
   let e (t : T) : F t ≫ G t ≅ f t ≫ g t :=
     α_ _ _ _ ≪≫ whiskerLeftIso _ ((α_ _ _ _).symm ≪≫ whiskerRightIso (S.unit (a t)) _ ≪≫ λ_ _)
-  have h' (t t' : T) : (s t ≫ (e t).inv ≫ biproduct.ι F t ▷ G t ≫ (⨁ F) ◁ biproduct.ι G t) ≫
-      (⨁ F) ◁ biproduct.π G t' ≫ biproduct.π F t' ▷ G t' ≫ (e t').hom ≫ r t' =
-        if t = t' then s t ≫ r t else 0 := by
-    simp only [Category.assoc]
-    rw [← Bicategory.whiskerLeft_comp_assoc]
-    split_ifs with ht
-    · subst ht
-      rw [biproduct.ι_π_self, Bicategory.whiskerLeft_id, Category.id_comp,
-        ← comp_whiskerRight_assoc, biproduct.ι_π_self, id_whiskerRight, Category.id_comp,
-        Iso.inv_hom_id_assoc]
-    · rw [biproduct.ι_π_ne _ ht, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_zero, zero_comp, comp_zero, comp_zero, comp_zero]
-  refine ⟨⨁ F, ⨁ G, ⟨⟨∑ t, s t ≫ (e t).inv ≫ biproduct.ι F t ▷ G t ≫ (⨁ F) ◁ biproduct.ι G t,
-    ∑ t, (⨁ F) ◁ biproduct.π G t ≫ biproduct.π F t ▷ G t ≫ (e t).hom ≫ r t, ?_⟩⟩⟩
-  rw [Preadditive.sum_comp, ← h]
-  refine Finset.sum_congr rfl fun t _ => ?_
-  rw [Preadditive.comp_sum, Finset.sum_congr rfl fun t' _ => h' t t']
-  simp
+  refine ⟨CatLib.TwoCategory.Condensation.ofResolution (f := F) (g := G)
+    (fun t => s t ≫ (e t).inv) (fun t => (e t).hom ≫ r t) ?_⟩
+  simpa only [Category.assoc, Iso.inv_hom_id_assoc] using h
 
 end CategoryTheory.Bicategory.FamilyDirectSum
