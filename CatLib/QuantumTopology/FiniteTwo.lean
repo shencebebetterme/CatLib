@@ -70,14 +70,8 @@ theorem FiniteSemisimple.isFiniteSemisimpleTwoCategory [FiniteSemisimple k B] :
     IsFiniteSemisimpleTwoCategory B k := by
   let := LocallyFiniteSemisimple.bicategoryLocallyLinear k (B := B)
   have c := FiniteSemisimple.complete (k := k) (B := B)
-  refine ⟨LocallyFiniteSemisimple.homSemisimple k, inferInstance,
-    c.1.hasFiniteDirectSums,IsCondensationComplete.separableMonadsSplit c.2,?_⟩
-  obtain ⟨n,D,hD,cov⟩ := FiniteSemisimple.finiteSimples (k := k) (B := B)
-  refine Finite.of_surjective (fun i : Fin n => Quot.mk _ ⟨D i,hD i⟩) ?_
-  intro q
-  induction q using Quot.inductionOn with
-  | _ X =>
-    obtain ⟨i,e⟩ := cov X.1 X.2
-    exact ⟨i,Quot.sound e⟩
+  exact ⟨LocallyFiniteSemisimple.homSemisimple k, inferInstance,
+    c.1.hasFiniteDirectSums,IsCondensationComplete.separableMonadsSplit c.2,
+    SimpleObjectClass.finite (FiniteSemisimple.finiteSimples (k := k))⟩
 
 end CatLib.TwoCategory

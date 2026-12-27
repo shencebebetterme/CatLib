@@ -183,35 +183,14 @@ theorem exists_retract_family {n : ℕ} (s : Fin n → B) :
 theorem exists_forall_simple_retract :
     ∃ a : B, ∀ s : B, Simple (𝟙 s) →
       ∃ (ι : s ⟶ a) (ρ : a ⟶ s), Nonempty (ι ≫ ρ ≅ 𝟙 s) := by
-  have := hB.finite_equivalenceClasses
-  obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin
-    (Quot fun X Y : {X : B // Simple (𝟙 X)} => Nonempty (Bicategory.Equivalence X.1 Y.1))
-  obtain ⟨a, ha⟩ := hB.exists_retract_family fun i => (e.symm i).out.1
+  obtain ⟨n, D, _, cover⟩ :=
+    CatLib.TwoCategory.SimpleObjectClass.finite_iff.mp hB.finite_equivalenceClasses
+  obtain ⟨a, ha⟩ := hB.exists_retract_family D
   refine ⟨a, fun s hs => ?_⟩
-  let P (X : {X : B // Simple (𝟙 X)}) : Prop :=
-    ∃ (ι : X.1 ⟶ a) (ρ : a ⟶ X.1), Nonempty (ι ≫ ρ ≅ 𝟙 X.1)
-  have key {X Y : B} (f : X ⟶ Y) (g : Y ⟶ X) (u : f ≫ g ≅ 𝟙 X) :
-      (∃ (ι : Y ⟶ a) (ρ : a ⟶ Y), Nonempty (ι ≫ ρ ≅ 𝟙 Y)) →
-        ∃ (ι : X ⟶ a) (ρ : a ⟶ X), Nonempty (ι ≫ ρ ≅ 𝟙 X) := by
-    rintro ⟨ι, ρ, ⟨d⟩⟩
-    exact ⟨f ≫ ι, ρ ≫ g, ⟨α_ f ι (ρ ≫ g) ≪≫
-      whiskerLeftIso f ((α_ ι ρ g).symm ≪≫ whiskerRightIso d g ≪≫ λ_ g) ≪≫ u⟩⟩
-  have hgen {X Y : {X : B // Simple (𝟙 X)}} (h : Relation.EqvGen
-      (fun X Y : {X : B // Simple (𝟙 X)} => Nonempty (Bicategory.Equivalence X.1 Y.1)) X Y) :
-      P X ↔ P Y := by
-    induction h with
-    | rel X Y h =>
-      obtain ⟨d⟩ := h
-      exact ⟨key d.inv d.hom d.counit, key d.hom d.inv d.unit.symm⟩
-    | refl => exact Iff.rfl
-    | symm _ _ _ ih => exact ih.symm
-    | trans _ _ _ _ _ ih ih' => exact ih.trans ih'
-  let q := Quot.mk (fun X Y : {X : B // Simple (𝟙 X)} =>
-    Nonempty (Bicategory.Equivalence X.1 Y.1)) ⟨s, hs⟩
-  have hq : P q.out := by
-    have := ha (e q)
-    rwa [Equiv.symm_apply_apply] at this
-  exact (hgen (Quot.eqvGen_exact (Quot.out_eq q))).1 hq
+  obtain ⟨i, ⟨e⟩⟩ := cover s hs
+  obtain ⟨ι, π, ⟨d⟩⟩ := ha i
+  exact ⟨e.inv ≫ ι, π ≫ e.hom, ⟨α_ _ _ _ ≪≫
+    whiskerLeftIso _ ((α_ _ _ _).symm ≪≫ whiskerRightIso d _ ≪≫ λ_ _) ≪≫ e.counit⟩⟩
 
 /-- A simple summand of an identity is split by an object with simple identity. -/
 theorem exists_simple_split [IsAlgClosed k] {X : B} {p : X ⟶ X} [Simple p]

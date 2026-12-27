@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.SimpleObjectClass
 public import CatLib.TwoCategory.Gray.ActionPasting
 public import CatLib.TwoCategory.Gray.Spherical
 public import CatLib.TwoCategory.Gray.Spherical.Properties
@@ -70,8 +71,7 @@ structure IsPrefusion (M : TensorActions B) : Prop where
   locallyLinear : LocallyFiniteLinear k B
   isPresemisimple : Presemisimple B
   isFiniteSemisimpleCategory (A X : B) : Linear.IsFiniteSemisimple k (A ⟶ X)
-  finite_simple :
-    Finite (Quot fun X Y : {X : B // SimpleObject X} => Nonempty (Bicategory.Equivalence X.1 Y.1))
+  finite_simple : Finite (CatLib.TwoCategory.SimpleObjectClass B)
   tensorLeft_map_add (A : B) {X Y : B} {f g : X ⟶ Y} (α β : f ⟶ g) :
     (M.tensorLeft A).map (α + β) = (M.tensorLeft A).map α + (M.tensorLeft A).map β
   tensorLeft_map_smul (A : B) {X Y : B} {f g : X ⟶ Y} (r : k) (α : f ⟶ g) :

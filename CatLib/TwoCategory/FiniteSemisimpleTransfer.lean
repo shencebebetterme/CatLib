@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.SimpleObjectMap
 public import CatLib.TwoCategory.ObjectEquivalence
 public import CatLib.CategoryTheory.Bicategory.AdjunctionTransport
 public import CatLib.TensorCategory.Module.SeparableFunctor
@@ -37,32 +38,6 @@ namespace CatLib.HigherCategory.MultifusionClassification
 variable {B : Type u₁} [Bicategory.{w₁, v₁} B] {C : Type u₂} [Bicategory.{w₂, v₂} C]
 
 variable (F : B ⥤ᵖ C) (he : ∀ a b, (F.mapFunctor a b).IsEquivalence)
-
-include he in
-/-- Isomorphisms of 1-morphisms lift along a local equivalence. -/
-theorem nonempty_iso_of_map {a b : B} {f g : a ⟶ b} (i : F.map f ≅ F.map g) :
-    Nonempty (f ≅ g) :=
-  haveI := he a b
-  ⟨(Functor.FullyFaithful.ofFullyFaithful (F.mapFunctor a b)).preimageIso i⟩
-
-include he in
-/-- Equivalences of objects lift along a local equivalence. -/
-theorem nonempty_equivalence_of_map {a b : B}
-    (e : Bicategory.Equivalence (F.obj a) (F.obj b)) :
-    Nonempty (Bicategory.Equivalence a b) := by
-  have := he a b
-  have := he b a
-  let u := (F.mapFunctor a b).objPreimage e.hom
-  let v := (F.mapFunctor b a).objPreimage e.inv
-  let hu : F.map u ≅ e.hom := (F.mapFunctor a b).objObjPreimageIso e.hom
-  let hv : F.map v ≅ e.inv := (F.mapFunctor b a).objObjPreimageIso e.inv
-  obtain ⟨η⟩ := nonempty_iso_of_map F he (f := 𝟙 a) (g := u ≫ v)
-    (F.mapId a ≪≫ e.unit ≪≫ whiskerRightIso hu.symm _ ≪≫ whiskerLeftIso _ hv.symm ≪≫
-      (F.mapComp u v).symm)
-  obtain ⟨ε⟩ := nonempty_iso_of_map F he (f := v ≫ u) (g := 𝟙 b)
-    (F.mapComp v u ≪≫ whiskerRightIso hv _ ≪≫ whiskerLeftIso _ hu ≪≫ e.counit ≪≫
-      (F.mapId b).symm)
-  exact ⟨.mkOfAdjointifyCounit η ε⟩
 
 variable (hs : ∀ c : C, ∃ a : B, Nonempty (Bicategory.Equivalence (F.obj a) c))
 
@@ -219,35 +194,6 @@ theorem isFiniteSemisimple_hom_of_equivalence
   exact ⟨(F.mapFunctor a b).objPreimage (⨁ fun i => (F.mapFunctor a b).obj (X i)),
     biproduct.bicone _, ⟨biproduct.isBilimit _⟩, ⟨(F.mapFunctor a b).objObjPreimageIso _⟩⟩
 
-omit [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B] [∀ a b, (F.mapFunctor a b).Linear k] in
-include he hs in
-/-- Finitely many classes of simple objects are carried back. -/
-theorem finite_equivalenceClasses_of_equivalence (hC : IsFiniteSemisimpleTwoCategory C k) :
-    Finite (Quot fun X Y : {X : B // Simple (𝟙 X)} =>
-      Nonempty (Bicategory.Equivalence X.1 Y.1)) := by
-  have := hC.finite_equivalenceClasses
-  have down : ∀ (a : B), Simple (𝟙 a) ↔ Simple (𝟙 (F.obj a)) := fun a => by
-    have := he a a
-    exact (simple_obj_iff (F.mapFunctor a a) (𝟙 a)).symm.trans
-      (Simple.iff_of_iso (F.mapId a))
-  have across : ∀ {x y : C}, Bicategory.Equivalence x y → Simple (𝟙 y) → Simple (𝟙 x) :=
-    fun e => (simpleObject_iff_of_equivalence e).2
-  choose g hg using fun X : {X : C // Simple (𝟙 X)} => hs X.1
-  let φ : {X : C // Simple (𝟙 X)} → {X : B // Simple (𝟙 X)} := fun X =>
-    ⟨g X, (down _).2 (across (hg X).some X.2)⟩
-  let ψ : (Quot fun X Y : {X : C // Simple (𝟙 X)} =>
-      Nonempty (Bicategory.Equivalence X.1 Y.1)) →
-      Quot fun X Y : {X : B // Simple (𝟙 X)} => Nonempty (Bicategory.Equivalence X.1 Y.1) :=
-    Quot.lift (fun X => Quot.mk _ (φ X)) fun X Y h => Quot.sound (by
-      obtain ⟨e⟩ := h
-      exact nonempty_equivalence_of_map F he
-        (chain (chain (hg X).some e) (reverse (hg Y).some)))
-  refine Finite.of_surjective ψ fun z => ?_
-  induction z using Quot.ind with
-  | mk X =>
-    exact ⟨Quot.mk _ ⟨F.obj X.1, (down _).1 X.2⟩,
-      Quot.sound (nonempty_equivalence_of_map F he (hg ⟨F.obj X.1, (down _).1 X.2⟩).some)⟩
-
 include he hs in
 /-- **Finite semisimplicity is reflected by equivalences.**  A linear pseudofunctor into a finite
 semisimple 2-category that is essentially surjective on objects and an equivalence on the
@@ -255,15 +201,14 @@ categories of 1-morphisms has a finite semisimple source. -/
 theorem isFiniteSemisimpleTwoCategory_of_equivalence (hC : IsFiniteSemisimpleTwoCategory C k) :
     IsFiniteSemisimpleTwoCategory B k where
   isFiniteSemisimple := isFiniteSemisimple_hom_of_equivalence F he hC.isFiniteSemisimple
-  adjoints :=
-    haveI : ∀ a b : B, IsIdempotentComplete (a ⟶ b) := fun a b =>
-      (isFiniteSemisimple_hom_of_equivalence F he hC.isFiniteSemisimple a b).1.toIsIdempotentComplete
-    .of_forall fun f => HasBothAdjoints.of_map F he (hC.adjoints.both (F.map f))
+  adjoints := .of_forall fun f => HasBothAdjoints.of_map F he (hC.adjoints.both (F.map f))
   hasFiniteDirectSums :=
     haveI := hC.hasFiniteDirectSums
     hasFiniteDirectSums_of_equivalence F he hs k fun a b =>
       (isFiniteSemisimple_hom_of_equivalence F he hC.isFiniteSemisimple a b).1.toHasFiniteBiproducts
   separableMonadsSplit := separableMonadsSplit_of_equivalence F he hs hC.separableMonadsSplit
-  finite_equivalenceClasses := finite_equivalenceClasses_of_equivalence F he hs hC
+  finite_equivalenceClasses :=
+    have := hC.finite_equivalenceClasses
+    Finite.of_injective _ (SimpleObjectClass.embedding F he).injective
 
 end CatLib.HigherCategory.MultifusionClassification

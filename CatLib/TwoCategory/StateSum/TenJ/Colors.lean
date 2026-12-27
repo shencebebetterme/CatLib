@@ -4,6 +4,8 @@ Authors: Ce Shen
 Created: 2026-12-12 21:13:13 +08:00
 -/
 module
+public import CatLib.TwoCategory.ComponentClasses
+public import CatLib.TwoCategory.SimpleObjectClass
 
 public import CatLib.TwoCategory.StateSum.TenJ.Spherical
 public import CatLib.TwoCategory.Structural.Dimension.Presemisimple
@@ -26,41 +28,15 @@ set_option backward.isDefEq.respectTransparency false
 universe w v u t
 variable {B : Type u} [Bicategory.{w,v} B] [∀ X Y : B, Abelian (X ⟶ Y)]
 
-/-- Two simple edge labels are identified by an adjoint equivalence. -/
-def edgeSetoid (B : Type u) [Bicategory.{w,v} B] [∀ X Y : B, Abelian (X ⟶ Y)] :
-    Setoid {X : B // SimpleObject X} where
-  r X Y := Nonempty (Bicategory.Equivalence X.val Y.val)
-  iseqv := ⟨fun X => ⟨Bicategory.Equivalence.id X.val⟩,
-    fun h => h.map reverse, fun h g => ⟨chain h.some g.some⟩⟩
-
 /-- The skeletal edge colours of a finite presemisimple 2-category. -/
-def Edge (B : Type u) [Bicategory.{w,v} B] [∀ X Y : B, Abelian (X ⟶ Y)] :=
-  Quotient (edgeSetoid B)
+abbrev Edge (B : Type u) [Bicategory.{w,v} B] [∀ X Y : B, Abelian (X ⟶ Y)] :=
+  SimpleObjectClass B
 
 namespace Edge
+export SimpleObjectClass (of_obj of_eq_iff finite)
 
-/-- A representative for the object class. -/
-def obj (x : Edge B) := (Quotient.out (s := edgeSetoid B) x).val
-
-instance simple (x : Edge B) : SimpleObject x.obj := (Quotient.out (s := edgeSetoid B) x).property
-
-/-- The class of a simple object. -/
-def of (X : B) [s : SimpleObject X] : Edge B := Quotient.mk (edgeSetoid B) ⟨X,s⟩
-
-@[simp] theorem of_obj (x : Edge B) : of x.obj = x :=
-  Quotient.out_eq (s := edgeSetoid B) x
-
-theorem of_eq_iff (X Y : B) [SimpleObject X] [SimpleObject Y] :
-    of X = of Y ↔ Nonempty (Bicategory.Equivalence X Y) :=
-  ⟨fun h => Quotient.exact h, fun h => Quotient.sound h⟩
-
-theorem finite (fin : FiniteSimpleObjects B) : Finite (Edge B) := by
-  obtain ⟨n,r,h,s⟩ := fin
-  let _ := h
-  apply Finite.of_surjective (fun i => of (r i))
-  intro x
-  obtain ⟨i,e⟩ := s x.obj inferInstance
-  exact ⟨i, ((of_eq_iff _ _).2 e).trans (of_obj x)⟩
+abbrev obj (x : Edge B) : B := SimpleObjectClass.obj x
+abbrev of (X : B) [SimpleObject X] : Edge B := SimpleObjectClass.of X
 
 variable (k : Type t) [Field k] [∀ X Y : B, Linear k (X ⟶ Y)] [FinitePresemisimple k B]
 
@@ -68,23 +44,18 @@ variable (k : Type t) [Field k] [∀ X Y : B, Linear k (X ⟶ Y)] [FinitePresemi
   @Fintype.ofFinite (Edge B) (finite (FinitePresemisimple.finiteSimples (k := k)))
 
 /-- Connected component of the chosen representative. -/
-def component (x : Edge B) := componentOf k x.obj
+def component (x : Edge B) : Components k B := x.componentOfClass
 
-theorem onto : Function.Surjective (component k (B := B)) := by
-  intro c
-  induction c using Quotient.inductionOn with
-  | _ X =>
-    let := X.property
-    let a := of X.val
-    have e := (of_eq_iff a.obj X.val).mp (of_obj a)
-    exact ⟨a, componentOf_eq k e.some⟩
+theorem onto : Function.Surjective (component k (B := B)) :=
+  SimpleObjectClass.component_surjective
 
 /-- The correction `n(X)` counts all skeletal edge colours in the component. -/
-def count (x : Edge B) : ℕ := Nat.card {y : Edge B // y.component k = x.component k}
+def count (x : Edge B) : ℕ := SimpleObjectClass.countInComponent (x.component k)
 
 theorem count_pos (x : Edge B) : 0 < x.count k := by
   let := fintype k (B := B)
   let : Nonempty {y : Edge B // y.component k = x.component k} := ⟨⟨x,rfl⟩⟩
+  change 0 < Nat.card {y : Edge B // y.component k = x.component k}
   exact Nat.card_pos
 
 variable [IsAlgClosed k] [CharZero k] [Strict B] {G : MonoidStructure B}
@@ -142,8 +113,8 @@ theorem weighted_spheres [Fintype (Edge B)] :
       x.val.sphere k S h * x.val.weight k S h =
         (componentDim k c)⁻¹ * (Fintype.card I : k)⁻¹ := by
     have hx : x.val.count k = Fintype.card I := by
-      unfold count
-      rw [x.property, Nat.card_eq_fintype_card]
+      rw [count, x.property]
+      exact Nat.card_eq_fintype_card (α := I)
     have d : loopDim k x.val.obj = componentDim k c :=
       congrArg (componentDim k) x.property
     rw [sphere_mul_weight, hx, d]

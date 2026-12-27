@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.SimpleObjectClass
 public import CatLib.TwoCategory.Condensation.Splitting
 public import CatLib.CategoryTheory.Bicategory.Linear.PresemisimpleTwoCategory
 public import CatLib.CategoryTheory.Bicategory.Monad.Bimodule
@@ -61,8 +62,6 @@ structure IsFiniteSemisimpleTwoCategory [LocallyFiniteLinear k B] : Prop where
   /-- Separable monads split. -/
   separableMonadsSplit : SeparableMonadsSplit B
   /-- There are finitely many simple objects up to equivalence. -/
-  finite_equivalenceClasses :
-    Finite (Quot fun X Y : {X : B // Simple (𝟙 X)} =>
-      Nonempty (Bicategory.Equivalence X.1 Y.1))
+  finite_equivalenceClasses : Finite (CatLib.TwoCategory.SimpleObjectClass B)
 
 end CategoryTheory.Bicategory

@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 20:13:46 +08:00
 -/
 module
+public import CatLib.TwoCategory.ComponentClasses
 
 public import CatLib.TwoCategory.Structural.Dimension.Loop
 public import CatLib.TwoCategory.Structural.Connected.Morita
@@ -41,21 +42,12 @@ theorem componentOf_eq_iff (X Y : B) [SimpleObject X] [SimpleObject Y] :
 
 theorem componentOf_eq {X Y : B} [SimpleObject X] [SimpleObject Y]
     (e : Bicategory.Equivalence X Y) : componentOf k X = componentOf k Y :=
-  (componentOf_eq_iff k X Y).mpr ⟨e.hom, fun z => Simple.not_isZero (𝟙 X)
-    (((postcomp X e.inv).map_isZero z).of_iso e.unit)⟩
+  simpleComponents_mk_eq_of_equivalence ⟨e⟩
 
 /-- Finitely many simple objects up to equivalence suffice for component finiteness. -/
 theorem FiniteSimpleObjects.finiteComponents (h : FiniteSimpleObjects B) :
-    Finite (Components k B) := by
-  obtain ⟨n, D, s, rep⟩ := h
-  apply Finite.of_surjective (fun i => Quotient.mk (componentSetoid k B) ⟨D i, s i⟩)
-  intro c
-  induction c using Quotient.inductionOn with
-  | _ X =>
-    obtain ⟨i, ⟨e⟩⟩ := rep X.val X.property
-    let := s i
-    let := X.property
-    exact ⟨i, componentOf_eq k e⟩
+    Finite (Components k B) :=
+  SimpleObjectClass.finite_components (SimpleObjectClass.finite h)
 
 /-- Connectedness is equivalent to having at most one component.
 The convention includes the empty case. -/

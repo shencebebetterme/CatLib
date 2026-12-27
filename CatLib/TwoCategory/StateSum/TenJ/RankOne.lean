@@ -43,6 +43,7 @@ theorem Edge.count_one (x : Edge B) : x.count k = 1 := by
   let : Unique {y : Edge B // y.component k = x.component k} := {
     default := ⟨x,rfl⟩
     uniq y := Subtype.ext ((Edge.component_bijective k one).injective y.property) }
+  change Nat.card {y : Edge B // y.component k = x.component k} = 1
   exact Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
 
 variable [CharZero k] [Strict B] {G : MonoidStructure B}

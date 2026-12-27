@@ -3,6 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.ComponentClasses
+public import CatLib.TwoCategory.SimpleObjectClass
 public import CatLib.TwoCategory.Components
 public import CatLib.CategoryTheory.Linear.EndScalar
 /-
@@ -63,27 +65,11 @@ class IsFinitePresemisimple : Prop where
   /-- Each category of 1-morphisms is finite semisimple over `k`. -/
   isFiniteSemisimple (a b : C) : Linear.IsFiniteSemisimple k (a ⟶ b)
   /-- There are finitely many simple objects up to equivalence. -/
-  finite_equivalenceClasses :
-    Finite (Quot fun X Y : {X : C // SimpleObject X} => Nonempty (Bicategory.Equivalence X.1 Y.1))
+  finite_equivalenceClasses : Finite (CatLib.TwoCategory.SimpleObjectClass C)
 
 end Finite
 
 variable {C : Type u} [Bicategory.{w, v} C] [∀ a b : C, Preadditive (a ⟶ b)]
-
-/-- Two simple objects `X` and `Y` lie in the same component when there is a non-zero 1-morphism
-from `X` to `Y`, that is, when the category of 1-morphisms from `X` to `Y` is not a zero
-category.  In a presemisimple 2-category this is an equivalence relation.
-
-See more: douglas-reutter-fusion-2-categories-4-manifolds p.18 -/
-abbrev SameComponent (X Y : {X : C // SimpleObject X}) : Prop :=
-  CatLib.TwoCategory.Linked X.1 Y.1
-
-variable (C) in
-/-- The set `π₀ C` of components of a presemisimple 2-category `C`: the simple objects, two of
-them being identified when they lie in the same component.
-
-See more: douglas-reutter-fusion-2-categories-4-manifolds p.18 -/
-abbrev SimpleComponents : Type u := Quot (SameComponent (C := C))
 
 variable (k : Type*) [Field k] [∀ a b : C, Linear k (a ⟶ b)]
 

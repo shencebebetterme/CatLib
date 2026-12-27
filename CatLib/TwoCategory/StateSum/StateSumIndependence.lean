@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.SimpleObjectClass
 public import CatLib.TwoCategory.Gray.ActionPasting
 public import CatLib.TwoCategory.StateSum.Pachner.Invariant
 public import CatLib.CategoryTheory.Bicategory.SimpleClassCount
@@ -11,7 +12,6 @@ public import CatLib.TwoCategory.StateSum.CraneYetter.TraceDual
 public import CatLib.LinearAlgebra.DualContraction
 
 @[expose] public section
-open CatLib.TwoCategory (SimpleObject)
 /-! # The state sum of Douglas and Reutter does not depend on the bases, and is finite -/
 
 namespace DouglasReutter
@@ -247,14 +247,8 @@ include h in
 /-- A simplicial skeleton of a prefusion 2-category has finitely many objects. -/
 theorem Skeleton.finite_obj (ω : Skeleton M) : ω.obj.Finite := by
   have := h.finite_simple
-  let f : Quot (fun X Y : {X : B // SimpleObject X} => Nonempty (Bicategory.Equivalence X.1 Y.1)) → B :=
-    Quot.lift (fun X => (ω.existsUnique_obj X.1 X.2).choose) fun X Y hXY => by
-      obtain ⟨⟨hm, hY⟩, -⟩ := (ω.existsUnique_obj Y.1 Y.2).choose_spec
-      exact ((ω.existsUnique_obj X.1 X.2).choose_spec.2 _
-        ⟨hm, nonempty_equivalence_trans hXY hY⟩).symm
-  refine (Set.finite_range f).subset fun Y hY => ⟨Quot.mk _ ⟨Y, ω.isSimple_of_mem hY⟩, ?_⟩
-  exact ((ω.existsUnique_obj Y (ω.isSimple_of_mem hY)).choose_spec.2 Y
-    ⟨hY, ⟨Bicategory.Equivalence.id Y⟩⟩).symm
+  exact CatLib.TwoCategory.SimpleObjectClass.finite_of_representatives
+    ω.isSimple_of_mem ω.existsUnique_obj
 
 omit [IsAlgClosed k] in
 include h in

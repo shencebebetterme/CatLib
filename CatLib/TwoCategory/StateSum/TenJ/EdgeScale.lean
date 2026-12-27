@@ -35,7 +35,7 @@ def weightOf (X : B) [SimpleObject X] : k :=
 
 omit [CharZero k] in
 theorem weightOf_obj (x : Edge B) : weightOf k S lin x.obj = x.weight k S lin := by
-  rw [weightOf, of_obj]
+  rw [weightOf, Edge.of, of_obj]
   rfl
 
 variable {X Y : B} [SimpleObject X] [SimpleObject Y]
@@ -54,7 +54,7 @@ fixed, while the sphere contributes the inverse square. -/
 theorem weightOf_equivalence (e : Bicategory.Equivalence X Y) :
     weightOf k S lin X = (↑(scale k S e) ^ 2 : k)⁻¹ * weightOf k S lin Y := by
   have h := (componentOf_eq_iff k X Y).mp (componentOf_eq k e)
-  rw [weightOf, weightOf, c.dim_equivalence_scale k lin e, h.loopDim_eq k,
+  rw [weightOf, weightOf, Edge.of, Edge.of, c.dim_equivalence_scale k lin e, h.loopDim_eq k,
     (of_eq_iff X Y).mpr ⟨e⟩, mul_assoc, mul_assoc, mul_inv, ← mul_assoc (S.dim k lin (𝟙 Y))]
   rfl
 

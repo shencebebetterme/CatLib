@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.SimpleObjectClass
 public import CatLib.TensorCategory.Module.SeparableAlgebra
 /-
 Finitely many simple objects reached from one object.
@@ -197,15 +198,15 @@ theorem exists_monadSplitting_of_simple (hadj : ∀ {a b : B} (f : a ⟶ b), Has
 theorem finite_equivalenceClasses_of_forall_exists_hom
     (hadj : ∀ {a b : B} (f : a ⟶ b), HasBothAdjoints f) (a : B)
     (ha : ∀ b : B, Simple (𝟙 b) → ∃ f : a ⟶ b, ¬ IsZero f) :
-    Finite (Quot fun X Y : {X : B // Simple (𝟙 X)} =>
-      Nonempty (Bicategory.Equivalence X.1 Y.1)) := by
+    Finite (CatLib.TwoCategory.SimpleObjectClass B) := by
   classical
   obtain ⟨n, R, hR⟩ := exists_monadSplitting_of_simple hB hadj a
   choose i l r hsep S sec hsec using fun b : {X : B // Simple (𝟙 X)} => hR b.1 b.2 (ha b.1 b.2)
   refine Finite.of_surjective
-    (fun q : Set.range i => Quot.mk _ (Set.rangeSplitting i q)) fun x => ?_
-  induction x using Quot.ind with | mk b => ?_
-  refine ⟨⟨i b, b, rfl⟩, Quot.sound ?_⟩
+    (fun q : Set.range i => CatLib.TwoCategory.SimpleObjectClass.of
+      (Set.rangeSplitting i q).val (s := (Set.rangeSplitting i q).property)) fun x => ?_
+  induction x using Quotient.inductionOn with | _ b => ?_
+  refine ⟨⟨i b, b, rfl⟩, _root_.Quotient.sound ?_⟩
   have key : ∀ c, i c = i b → Nonempty (Bicategory.Equivalence c.1 b.1) := by
     intro c hc
     have hTc : ∀ (q : Fin n), i c = q →

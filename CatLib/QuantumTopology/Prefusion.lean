@@ -28,19 +28,6 @@ theorem Gray.MonoidStructure.DualPair.isRightDual [Strict B] {G : Gray.MonoidStr
 
 variable (k : Type*) [Field k] [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)]
 
-include k in
-theorem FinitePresemisimple.finite_simple [FinitePresemisimple k B] :
-    Finite (Quot fun X Y : {X : B // SimpleObject X} =>
-      Nonempty (Bicategory.Equivalence X.1 Y.1)) := by
-  obtain ⟨n, D, hD, cover⟩ := finiteSimples (k := k) (B := B)
-  refine Finite.of_surjective
-    (fun i : Fin n => Quot.mk _ ⟨D i, hD i⟩) ?_
-  intro q
-  induction q using Quot.inductionOn with
-  | _ X =>
-    obtain ⟨i, e⟩ := cover X.1 X.2
-    exact ⟨i, Quot.sound e⟩
-
 namespace Gray
 variable [Strict B] {G : MonoidStructure B} {k}
 
@@ -52,7 +39,7 @@ theorem IsPrefusion.tensorActions (h : Gray.IsPrefusion k G) : G.actions.IsPrefu
     locallyLinear := LocallyFiniteSemisimple.bicategoryLocallyLinear k
     isPresemisimple := FinitePresemisimple.presemisimple k
     isFiniteSemisimpleCategory := LocallyFiniteSemisimple.homSemisimple k
-    finite_simple := FinitePresemisimple.finite_simple k
+    finite_simple := SimpleObjectClass.finite (FinitePresemisimple.finiteSimples (k := k))
     tensorLeft_map_add := ?_
     tensorLeft_map_smul := ?_
     tensorRight_map_add := ?_

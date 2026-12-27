@@ -125,12 +125,7 @@ zero**, over an algebraically closed field of characteristic zero, if it has a s
 theorem dim_ne_zero (hne : ∃ X : C, SimpleObject X) : Bicategory.dim C k ≠ 0 := by
   classical
   have : Finite (SimpleComponents C) := by
-    have := hC.finite_equivalenceClasses
-    have := hC.presemisimple.isLocallySemisimple
-    let f : (Quot fun X Y : {X : C // SimpleObject X} =>
-        Nonempty (Bicategory.Equivalence X.1 Y.1)) → SimpleComponents C :=
-      Quot.lift (fun X => Quot.mk _ X) fun _ _ => simpleComponents_mk_eq_of_equivalence
-    exact Finite.of_surjective f fun c => Quot.inductionOn c fun X => ⟨Quot.mk _ X, rfl⟩
+    exact CatLib.TwoCategory.SimpleObjectClass.finite_components hC.finite_equivalenceClasses
   have := Fintype.ofFinite (SimpleComponents C)
   obtain ⟨X₀, hX₀⟩ := hne
   have : Nonempty (SimpleComponents C) := ⟨Quot.mk _ ⟨X₀, hX₀⟩⟩

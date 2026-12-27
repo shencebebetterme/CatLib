@@ -157,9 +157,11 @@ include h in
 /-- A simple object and its dual have the same number of classes of simple objects in their
 components. -/
 theorem numSimpleClassesInComponent_dualSimple (X : {X : B // SimpleObject X}) :
-    numSimpleClassesInComponent (dualSimple S X) = numSimpleClassesInComponent X :=
-  (Nat.card_congr (Quot.congr ((dualSimple S).subtypeEquiv fun Y => (mk_dualSimple_eq_iff S h
-    (X := Y) (Y := X)).symm) fun _ _ => (nonempty_equivalence_dualObj_iff S).symm)).symm
+    numSimpleClassesInComponent (dualSimple S X) = numSimpleClassesInComponent X := by
+  let := h.locallyLinear
+  exact CatLib.TwoCategory.SimpleObjectClass.countInComponent_congr (dualSimple S)
+    (fun _ _ => (nonempty_equivalence_dualObj_iff S).symm)
+    (fun _ _ => mk_dualSimple_eq_iff S h) X
 
 variable [IsAlgClosed k]
 

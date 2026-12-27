@@ -23,15 +23,6 @@ open CatLib.TwoCategory (SimpleObject)
 
 variable {C : Type u} [Bicategory.{w, v} C] [∀ a b : C, Preadditive (a ⟶ b)]
 
-/-- Equivalent simple objects lie in one component. -/
-theorem simpleComponents_mk_eq_of_equivalence [CatLib.TwoCategory.LocallyAdditive C] {X Y : {X : C // SimpleObject X}}
-    (he : Nonempty (Bicategory.Equivalence X.1 Y.1)) :
-    (Quot.mk SameComponent X : SimpleComponents C) = Quot.mk _ Y := by
-  obtain ⟨e⟩ := he
-  have := X.property
-  refine Quot.sound ⟨e.hom, fun hz => Simple.not_isZero (𝟙 X.val) ?_⟩
-  exact (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight e.inv hz).of_iso e.unit
-
 theorem SameComponent.refl (X : {X : C // SimpleObject X}) : SameComponent X X := by
   let := X.property
   exact CatLib.TwoCategory.Linked.refl X.val

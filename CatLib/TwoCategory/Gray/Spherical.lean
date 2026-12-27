@@ -37,8 +37,6 @@ Appendix B, p. 105, introductory paragraph.
 Catalogue: qt-not-n-a-number-of-simples-in-the-component-of-a-simple-object.
 Convention: the value is `0` when the component of `A` holds infinitely many equivalence classes of simple objects, which is possible without finiteness assumptions; a spherical prefusion 2-category has finitely many simple objects up to equivalence, so there it is the number of classes. -/
 noncomputable def numSimpleClassesInComponent (A : {X : B // SimpleObject X}) : ℕ :=
-  Nat.card (Quot fun X Y : {Y : {X : B // SimpleObject X} //
-      (Quot.mk SameComponent Y : SimpleComponents B) = Quot.mk _ A} =>
-    Nonempty (Bicategory.Equivalence X.1.1 Y.1.1))
+  CatLib.TwoCategory.SimpleObjectClass.countInComponent (Quot.mk SameComponent A)
 
 end CategoryTheory.Bicategory

@@ -48,8 +48,8 @@ theorem precomposition_simple [SimpleObject Y] (f : A ⟶ Y) :
       if x.component k = componentOf k Y then S.dim k lin f / (Fintype.card I : k) else 0 := by
     split_ifs with h
     · have d : x.count k = Fintype.card I := by
-        unfold Edge.count
-        rw [h, Nat.card_eq_fintype_card]
+        rw [Edge.count, h]
+        exact Nat.card_eq_fintype_card (α := I)
       have t := (componentOf_eq_iff k x.obj Y).mp h
       have a := x.sphere_ne_zero k S lin
       have b := loopDim_ne_zero k x.obj

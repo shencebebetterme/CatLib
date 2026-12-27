@@ -35,7 +35,8 @@ theorem toBicategory :
     letI := LocallyFiniteSemisimple.bicategoryLocallyLinear k (B := B)
     Bicategory.IsFinitePresemisimple k B := by
   let := LocallyFiniteSemisimple.bicategoryLocallyLinear k (B := B)
-  exact ⟨presemisimple k, LocallyFiniteSemisimple.homSemisimple k, finite_simple k⟩
+  exact ⟨presemisimple k, LocallyFiniteSemisimple.homSemisimple k,
+    SimpleObjectClass.finite (finiteSimples (k := k))⟩
 
 variable [IsAlgClosed k]
 
