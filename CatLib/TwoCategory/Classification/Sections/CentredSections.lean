@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.WeakEquivalence.Biessential
 public import CatLib.TwoCategory.Classification.BaseChange.DualPair
 public import CatLib.TwoCategory.Classification.BaseChange.TwoOfThree
 public import CatLib.TwoCategory.Classification.Centre.Reflection
@@ -38,7 +39,7 @@ theorem isMultifusion_of_isEquivalence {k : Type v} [Field k]
     {C C' : LinearGrayCat.{v, u} k (Fin 1)} (Φ : C' ⟶ C) (hΦ : (Φ.fn 0 0).IsEquivalence)
     (h : C.IsMultifusion) : C'.IsMultifusion where
   isFiniteSemisimpleTwoCategory := by
-    let F := toPseudofunctor (Φ.fn 0 0)
+    let F := (Φ.fn 0 0).toPseudofunctor
     have h₁ (x y) : (F.mapFunctor x y).Additive := ((Φ.fn 0 0).linear x y).1
     have h₂ (x y) : (F.mapFunctor x y).Linear k := ((Φ.fn 0 0).linear x y).2
     exact CatLib.HigherCategory.MultifusionClassification.isFiniteSemisimpleTwoCategory_of_equivalence F hΦ.1 hΦ.2

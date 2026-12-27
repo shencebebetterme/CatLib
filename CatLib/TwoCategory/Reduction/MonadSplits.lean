@@ -45,48 +45,13 @@ theorem map₂_associator_inv' (F : B ⥤ᵖ C) {a b c d : B} (f : a ⟶ b) (g :
 
 variable (F : B ⥤ᵖ C) {a c : B} {l : a ⟶ c} {r : c ⟶ a} (adj : Bicategory.Adjunction l r)
 
-/-- The image of an adjunction. -/
-def mapAdjunction : Bicategory.Adjunction (F.map l) (F.map r) where
-  unit := (F.mapId a).inv ≫ F.map₂ adj.unit ≫ (F.mapComp l r).hom
-  counit := (F.mapComp r l).inv ≫ F.map₂ adj.counit ≫ (F.mapId c).hom
-  left_triangle := by
-    have h : adj.unit ▷ l ≫ (α_ l r l).hom ≫ l ◁ adj.counit ≫ (ρ_ l).hom = (λ_ l).hom := by
-      calc _ = leftZigzag adj.unit adj.counit ≫ (ρ_ l).hom := by rw [leftZigzag]; bicategory
-        _ = _ := by rw [adj.left_triangle]; simp
-    have h' := congrArg F.map₂ h
-    simp only [PrelaxFunctor.map₂_comp, F.map₂_whisker_left, F.map₂_whisker_right,
-      F.map₂_associator, F.map₂_left_unitor, F.map₂_right_unitor, Category.assoc,
-      Iso.inv_hom_id_assoc, cancel_epi] at h'
-    calc _ = ((F.mapId a).inv ≫ F.map₂ adj.unit ≫ (F.mapComp l r).hom) ▷ F.map l ≫
-          (α_ _ _ _).hom ≫ F.map l ◁ ((F.mapComp r l).inv ≫ F.map₂ adj.counit ≫
-            (F.mapId c).hom) := by rw [leftZigzag]; bicategory
-      _ = _ := by
-        simp only [comp_whiskerRight, Bicategory.whiskerLeft_comp, Category.assoc,
-          ← cancel_mono (ρ_ (F.map l)).hom, Iso.inv_hom_id, Category.comp_id, h',
-          inv_hom_whiskerRight_assoc]
-  right_triangle := by
-    have h : r ◁ adj.unit ≫ (α_ r l r).inv ≫ adj.counit ▷ r ≫ (λ_ r).hom = (ρ_ r).hom := by
-      calc _ = rightZigzag adj.unit adj.counit ≫ (λ_ r).hom := by rw [rightZigzag]; bicategory
-        _ = _ := by rw [adj.right_triangle]; simp
-    have h' := congrArg F.map₂ h
-    simp only [PrelaxFunctor.map₂_comp, F.map₂_whisker_left, F.map₂_whisker_right,
-      F.map₂_left_unitor, F.map₂_right_unitor, Category.assoc, Iso.inv_hom_id_assoc,
-      reassoc_of% map₂_associator_inv' F r l r, cancel_epi] at h'
-    calc _ = F.map r ◁ ((F.mapId a).inv ≫ F.map₂ adj.unit ≫ (F.mapComp l r).hom) ≫
-          (α_ _ _ _).inv ≫ ((F.mapComp r l).inv ≫ F.map₂ adj.counit ≫
-            (F.mapId c).hom) ▷ F.map r := by rw [rightZigzag]; bicategory
-      _ = _ := by
-        simp only [comp_whiskerRight, Bicategory.whiskerLeft_comp, Category.assoc,
-          ← cancel_mono (λ_ (F.map r)).hom, Iso.inv_hom_id, Category.comp_id, h',
-          whiskerLeft_inv_hom_assoc]
-
 /-- The monad of the image of an adjunction has the image multiplication. -/
 theorem map_adjunctionMul :
-    (mapAdjunction F adj).monadMulHom =
+    (F.mapAdjunction adj).monadMulHom =
       (F.mapComp l r).inv ▷ (F.map l ≫ F.map r) ≫ F.map (l ≫ r) ◁ (F.mapComp l r).inv ≫
         mapMul F (adj.monadMulHom) ≫ (F.mapComp l r).hom := by
   rw [← whisker_exchange_assoc, mapMul]
-  simp [Bicategory.Adjunction.monadMulHom, mapAdjunction, F.map₂_whisker_left, F.map₂_whisker_right,
+  simp [Bicategory.Adjunction.monadMulHom, F.map₂_whisker_left, F.map₂_whisker_right,
     F.map₂_associator, F.map₂_left_unitor, map₂_associator_inv']
 
 end Map
@@ -97,7 +62,7 @@ variable (F : B ⥤ᵖ C)
 theorem SplitsThrough.map {a c : B} {t : a ⟶ a} {m : t ≫ t ⟶ t} (h : SplitsThrough t m c) :
     SplitsThrough (F.map t) (mapMul F m) (F.obj c) := by
   obtain ⟨l, r, adj, ⟨s, hs⟩, ψ, hψ⟩ := h
-  refine ⟨F.map l, F.map r, mapAdjunction F adj,
+  refine ⟨F.map l, F.map r, F.mapAdjunction adj,
     ⟨(F.mapId c).inv ≫ F.map₂ s ≫ (F.mapComp r l).hom, ?_⟩,
     (F.mapComp l r).symm ≪≫ F.map₂Iso ψ, ?_⟩
   · change _ ≫ (F.mapComp r l).inv ≫ F.map₂ adj.counit ≫ (F.mapId c).hom = _

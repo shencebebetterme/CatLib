@@ -29,7 +29,7 @@ is multifusion and weakly equivalent to `D`.
 universe w u v₁ v₂ u₁ u₂
 
 open CategoryTheory Bicategory CatLib.TwoCategory CatLib.TensorCategory Limits
-open CatLib.HigherCategory.GrayCategories CatLib.TwoCategory.WeakEquivalence
+open CatLib.HigherCategory.GrayCategories
 
 namespace CatLib.HigherCategory.MultifusionClassification
 
@@ -143,7 +143,7 @@ theorem IsPremultifusion.isMultifusion_completion {k : Type u} [Field k] [IsAlgC
   · have := isIdempotentComplete_completion D' y y'
     exact hΨ.hasFiniteBiproducts h₁ y y'
   · obtain ⟨S⟩ := h₂ x
-    exact ⟨S.map (toPseudofunctor ((completionInclusion.app D').fn 0 0)) fun a b =>
+    exact ⟨S.map (((completionInclusion.app D').fn 0 0).toPseudofunctor) fun a b =>
       (((completionInclusion.app D').fn 0 0).linear a b).1,
       fun p M hp => exists_monadSplitting_completion D' S.pt p (M := M) hp⟩
 

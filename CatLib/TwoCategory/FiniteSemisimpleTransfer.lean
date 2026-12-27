@@ -95,14 +95,12 @@ theorem hasAdjoints_of_equivalence [∀ a b : B, IsIdempotentComplete (a ⟶ b)]
     (hC : ∀ {x y : C} (g : x ⟶ y), HasBothAdjoints g) {a b : B} (f : a ⟶ b) : HasBothAdjoints f := by
   have := he a b
   have := he b a
-  obtain ⟨⟨⟨r, α⟩⟩, ⟨⟨l, β⟩⟩⟩ := hC (F.map f)
   obtain ⟨G, -, θ, θ', ⟨u⟩, ⟨c⟩⟩ := isEquivalence F he hs
   obtain ⟨g₁, ⟨η₁⟩, ⟨ε₁⟩⟩ := (isEquivalence_app (.mkOfAdjointifyCounit u c) a).1
   obtain ⟨g₂, ⟨η₂⟩, ⟨ε₂⟩⟩ := (isEquivalence_app (.mkOfAdjointifyCounit u c) b).1
   have h₁ : HasBothAdjoints (θ.app a) := hasAdjoints_of_isEquivalence ⟨g₁, ⟨η₁⟩, ⟨ε₁⟩⟩
   have h₂ : HasBothAdjoints g₂ := hasAdjoints_of_isEquivalence ⟨θ.app b, ⟨ε₂.symm⟩, ⟨η₂.symm⟩⟩
-  have h₃ : HasBothAdjoints ((F.comp G).map f) :=
-    .ofAdjunctions (CatLib.TwoCategory.mapAdjunction G α) (CatLib.TwoCategory.mapAdjunction G β)
+  have h₃ : HasBothAdjoints ((F.comp G).map f) := (hC (F.map f)).map G
   let i : f ≅ (θ.app a ≫ (F.comp G).map f) ≫ g₂ :=
     (ρ_ f).symm ≪≫ whiskerLeftIso f η₂ ≪≫ (α_ _ _ _).symm ≪≫
       whiskerRightIso (θ.naturality f) g₂

@@ -7,7 +7,7 @@ module
 Strict 2-functors that are equivalences on the 1-morphisms between generating objects.
 -/
 public import CatLib.CategoryTheory.Bicategory.CoveredEquivalence
-public import CatLib.TwoCategory.WeakEquivalence.Biessential
+public import CatLib.TwoCategory.Classification.WeakEquivalence
 
 @[expose] public section
 /-!
@@ -21,7 +21,7 @@ objects of a generating family is an equivalence on all categories of 1-morphism
 
 universe w u
 
-open CategoryTheory Bicategory CatLib.TwoCategory Limits CatLib.TwoCategory.WeakEquivalence
+open CategoryTheory Bicategory CatLib.TwoCategory Limits
 
 namespace CatLib.HigherCategory.MultifusionClassification
 
@@ -38,7 +38,7 @@ theorem isEquivalence_map_of_generates {B C : LinearTwoCat.{w, u} k} {f : B → 
     (Φ : LinearTwoFun B C f) {α : Sort*} {p : α → B} (hp : B.Generates p)
     (hB : ∀ x y : B, HasFiniteBiproducts (x ⟶ y) ∧ IsIdempotentComplete (x ⟶ y))
     (h : ∀ a b, (Φ.map (p a) (p b)).IsEquivalence) (x y : B) : (Φ.map x y).IsEquivalence := by
-  let F := toPseudofunctor Φ
+  let F := Φ.toPseudofunctor
   have (a b : B) : (F.mapFunctor a b).Additive := (Φ.linear a b).1
   have := locallyPreadditive B
   have := locallyPreadditive C

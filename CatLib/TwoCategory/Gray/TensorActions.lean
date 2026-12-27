@@ -8,6 +8,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import Mathlib.CategoryTheory.Bicategory.Adjunction.Basic
+public import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 
 public import CatLib.TwoCategory.Gray.ExchangeForward
 public import CatLib.TwoCategory.Gray.ExchangeLaws
@@ -46,6 +48,43 @@ structure StrictHomAction {B D : Type*} [Bicategory B] [Bicategory D] (f : B →
   map_whiskerRight {x y z : B} {p p' : x ⟶ y} (η : p ⟶ p') (q : y ⟶ z) :
     (map x z).map (η ▷ q) = eqToHom (map_comp p q) ≫
       ((map x y).map η ▷ (map y z).obj q) ≫ eqToHom (map_comp p' q).symm
+
+/-- On strict bicategories the action on hom categories gives a strict pseudofunctor.
+The comparison isomorphisms are the transports along `map_id` and `map_comp`. -/
+def StrictHomAction.toStrictPseudofunctor {B D : Type*} [Bicategory B] [Bicategory D]
+    [Strict B] [Strict D] {Φ : B → D} (F : StrictHomAction Φ) : StrictPseudofunctor B D :=
+  StrictPseudofunctor.mk''
+    { obj := Φ
+      map := fun {a b} p => (F.map a b).obj p
+      map₂ := fun {a b} {_ _} η => (F.map a b).map η
+      map₂_id := fun {a b} p => (F.map a b).map_id p
+      map₂_comp := fun {a b} {_ _ _} η θ => (F.map a b).map_comp η θ
+      map_id := F.map_id
+      map_comp := F.map_comp
+      map₂_whisker_left := fun {_ _ _} p {_ _} θ => F.map_whiskerLeft p θ
+      map₂_whisker_right := fun η q => F.map_whiskerRight η q }
+
+namespace StrictHomAction
+
+variable {B D : Type*} [Bicategory B] [Bicategory D] [Strict B] [Strict D]
+    {Φ : B → D} (F : StrictHomAction Φ) {a b : B} {f : a ⟶ b} {g : b ⟶ a}
+
+/-- The action on adjunctions, with both endpoints expressed in the hom functors.
+This keeps the transports along identities and composition visible to rewriting. -/
+def mapAdjunction (adj : f ⊣ g) : (F.map a b).obj f ⊣ (F.map b a).obj g :=
+  F.toStrictPseudofunctor.mapAdjunction adj
+
+@[simp] theorem mapAdjunction_unit (adj : f ⊣ g) :
+    (F.mapAdjunction adj).unit =
+      eqToHom (F.map_id a).symm ≫ (F.map a a).map adj.unit ≫ eqToHom (F.map_comp f g) :=
+  F.toStrictPseudofunctor.mapAdjunction_unit' adj
+
+@[simp] theorem mapAdjunction_counit (adj : f ⊣ g) :
+    (F.mapAdjunction adj).counit =
+      eqToHom (F.map_comp g f).symm ≫ (F.map b b).map adj.counit ≫ eqToHom (F.map_id b) :=
+  F.toStrictPseudofunctor.mapAdjunction_counit' adj
+
+end StrictHomAction
 
 /-- The actions obtained by holding one argument of a tensor product fixed.
 No choice of a tensor of two arbitrary 1-morphisms is part of this structure. -/

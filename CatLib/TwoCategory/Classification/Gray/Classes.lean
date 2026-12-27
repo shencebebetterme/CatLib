@@ -3,11 +3,11 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Classification.WeakEquivalence
 /-
 The classes of 1-morphisms of a linear Gray category form monoidal categories.
 -/
 public import CatLib.TwoCategory.Classification.Centre.Cells
-public import CatLib.TwoCategory.WeakEquivalence.Biessential
 public import CatLib.TwoCategory.HomotopyOneCategory.Laws
 
 @[expose] public section
@@ -30,7 +30,6 @@ category: the interchange of two 1-morphisms becomes an equation. Dual pairs are
 universe w u
 
 open CategoryTheory Bicategory CatLib.TwoCategory StatementNotions HomotopyOneCategory
-open CatLib.TwoCategory.WeakEquivalence
 
 namespace CatLib.HigherCategory.MultifusionClassification
 
@@ -71,17 +70,17 @@ variable {k : Type w} [Field k] {ι : Type} (D : LinearGrayCat.{w, u} k ι) {i j
 abbrev leftClass (x : D.hom i j) :
     HomotopyOneCategory (D.hom j l) ⥤ HomotopyOneCategory (D.hom i l) where
   obj y := ⟨D.tensor x y.as⟩
-  map f := (HomotopyOneCategory.map (toPseudofunctor (D.left x))).map f
-  map_id y := (HomotopyOneCategory.map (toPseudofunctor (D.left x))).map_id y
-  map_comp f g := (HomotopyOneCategory.map (toPseudofunctor (D.left x))).map_comp f g
+  map f := (HomotopyOneCategory.map ((D.left x).toPseudofunctor)).map f
+  map_id y := (HomotopyOneCategory.map ((D.left x).toPseudofunctor)).map_id y
+  map_comp f g := (HomotopyOneCategory.map ((D.left x).toPseudofunctor)).map_comp f g
 
 /-- Tensoring classes on the right with an object. -/
 abbrev rightClass (y : D.hom j l) :
     HomotopyOneCategory (D.hom i j) ⥤ HomotopyOneCategory (D.hom i l) where
   obj x := ⟨D.tensor x.as y⟩
-  map f := (HomotopyOneCategory.map (toPseudofunctor (D.right y))).map f
-  map_id x := (HomotopyOneCategory.map (toPseudofunctor (D.right y))).map_id x
-  map_comp f g := (HomotopyOneCategory.map (toPseudofunctor (D.right y))).map_comp f g
+  map f := (HomotopyOneCategory.map ((D.right y).toPseudofunctor)).map f
+  map_id x := (HomotopyOneCategory.map ((D.right y).toPseudofunctor)).map_id x
+  map_comp f g := (HomotopyOneCategory.map ((D.right y).toPseudofunctor)).map_comp f g
 
 /-- The interchange of two classes is an equation. -/
 theorem rightClass_leftClass {a a' : HomotopyOneCategory (D.hom i j)}

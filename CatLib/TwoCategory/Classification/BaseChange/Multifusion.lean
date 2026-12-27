@@ -96,10 +96,9 @@ theorem IsDenseEmbedding.isMultifusion {k : Type u} [Field k] [IsAlgClosed k] [C
     exact isFiniteSemisimple_of_isEquivalence ((Φ.fn 0 0).map a a)
       (hD.isFiniteSemisimpleTwoCategory.isFiniteSemisimple a a)
   · obtain ⟨g, ⟨r⟩⟩ := hΦ.exists_retract f
-    obtain ⟨⟨⟨g₁, a₁⟩⟩, ⟨⟨g₂, a₂⟩⟩⟩ := hD.isFiniteSemisimpleTwoCategory.adjoints.both g
+    have h := hD.isFiniteSemisimpleTwoCategory.adjoints.both g
     have := h₁ (Φ.obj 0 0 a) (Φ.obj 0 0 a)
-    exact Bicategory.HasBothAdjoints.of_retract (.ofAdjunctions
-      (mapAdjunction (Φ.fn 0 0) a₁) (mapAdjunction (Φ.fn 0 0) a₂)) r
+    exact (h.map (Φ.fn 0 0).toPseudofunctor).of_retract r
   · obtain ⟨x, l, r, ⟨i⟩⟩ := hΦ.exists_retract_id y
     obtain ⟨r', l', η, ε, h⟩ := ha x
     obtain ⟨j⟩ := LinearTwoFun.nonempty_retract_id (Φ.fn 0 0) ⟨η, ε, h⟩

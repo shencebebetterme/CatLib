@@ -7,7 +7,7 @@ module
 The object of a separable monad splits the monad.
 -/
 public import CatLib.TwoCategory.Classification.Gray.Splitting.Inclusion
-public import CatLib.TwoCategory.WeakEquivalence.Biessential
+public import CatLib.TwoCategory.Reduction.MonadSplits
 
 @[expose] public section
 /-!
@@ -254,7 +254,7 @@ theorem mul_comp_eqToHom {C : Type*} [Bicategory C] {a : C} {t t' : a ⟶ a} (e 
 
 /-- The image of the multiplication of a monad. -/
 theorem cell_mapMul {x : B} (q : x ⟶ x) [MonObj q] :
-    cell (mapMul (CatLib.TwoCategory.WeakEquivalence.toPseudofunctor (wholeFun B)) (monadMul q)).1 =
+    cell (mapMul ((wholeFun B).toPseudofunctor) (monadMul q)).1 =
       cell (monadMul q) := by
   refine (Hom.comp_cell (eqToHom (Hom.whole_comp q q).symm)
     ((wholeFunctor x x).map (monadMul q))).trans ?_
@@ -263,8 +263,8 @@ theorem cell_mapMul {x : B} (q : x ⟶ x) [MonObj q] :
 
 /-- A separable monad splits through the object that it gives. -/
 theorem splitsThrough_ofMonad {x : B} (q : x ⟶ x) [MonObj q] (h : CatLib.IsSeparableAlgebraObject q) :
-    SplitsThrough ((CatLib.TwoCategory.WeakEquivalence.toPseudofunctor (wholeFun B)).map q)
-      (mapMul (CatLib.TwoCategory.WeakEquivalence.toPseudofunctor (wholeFun B)) (monadMul q))
+    SplitsThrough (((wholeFun B).toPseudofunctor).map q)
+      (mapMul ((wholeFun B).toPseudofunctor) (monadMul q))
         (ofMonad q h) := by
   let P := ofMonad q h
   have e := P.free_comp_forget

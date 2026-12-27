@@ -25,16 +25,11 @@ is a retract of a composite through an object with duals.
 
 universe u
 
-open CategoryTheory Bicategory CatLib.TwoCategory StatementNotions CatLib.TwoCategory.WeakEquivalence
+open CategoryTheory Bicategory CatLib.TwoCategory StatementNotions
 
 namespace CatLib.HigherCategory.MultifusionClassification
 
 variable {k : Type u} [Field k]
-
-/-- A strict linear 2-functor is linear as a pseudofunctor. -/
-theorem locallyLinear_toPseudofunctor {B C : LinearTwoCat.{u, u} k} {f : B → C}
-    (F : LinearTwoFun B C f) : (toPseudofunctor F).IsLinear k :=
-  ⟨fun a b => (F.linear a b).1, fun a b => (F.linear a b).2⟩
 
 /-- **A finite semisimple linear Gray monoid in which every object is a retract of one with duals is
 rigid.** -/
@@ -50,7 +45,7 @@ theorem hasDuals_of_retracts [IsAlgClosed k] [CharZero k] {D : LinearGrayCat.{u,
   constructor
   · let := monoidalClasses D 0
     obtain ⟨R, hR⟩ := exists_exactPairing_of_retract hD
-      (fun X => ⟨toPseudofunctor (D.right X), locallyLinear_toPseudofunctor _,
+      (fun X => ⟨(D.right X).toPseudofunctor, (D.right X).isLinear,
         fun _ => Iso.refl _, fun _ => (Category.comp_id _).trans (Category.id_comp _).symm⟩)
       l r s ⟨_, (isDualPair_iff D).1 hz⟩
     exact ⟨R.as, (isDualPair_iff D).2 hR⟩
@@ -58,7 +53,7 @@ theorem hasDuals_of_retracts [IsAlgClosed k] [CharZero k] {D : LinearGrayCat.{u,
     let := MonoidalCategory.mulOpposite (HomotopyOneCategory (D.hom 0 0))
     obtain ⟨P⟩ := (isDualPair_iff D).1 hz'
     obtain ⟨R, ⟨Q⟩⟩ := exists_exactPairing_of_retract hD
-      (fun X => ⟨toPseudofunctor (D.left X), locallyLinear_toPseudofunctor _,
+      (fun X => ⟨(D.left X).toPseudofunctor, (D.left X).isLinear,
         fun _ => Iso.refl _, fun _ => (Category.comp_id _).trans (Category.id_comp _).symm⟩)
       l r s ⟨_, ⟨⟨P.coevaluation', P.evaluation', P.evaluation_coevaluation',
         P.coevaluation_evaluation'⟩⟩⟩

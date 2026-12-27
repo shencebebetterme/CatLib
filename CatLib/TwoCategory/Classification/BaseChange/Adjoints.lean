@@ -75,9 +75,7 @@ theorem IsBaseChange.hasAdjoints (hX : X.toGrayCat.IsMultifusion)
   let _ : RigidCategory (VecG.superVec k) := AdmitsMultitensor.rigidCategory k (VecG.superVec k)
   obtain ⟨f, s, ⟨r⟩⟩ := hΦ.exists_retract h
   have := hY (Φ.functor.obj 0 0 y) (Φ.functor.obj 0 0 x)
-  obtain ⟨⟨⟨g, a⟩⟩, ⟨⟨g', a'⟩⟩⟩ := hX.isFiniteSemisimpleTwoCategory.adjoints.both f
-  exact Bicategory.HasBothAdjoints.of_retract (Bicategory.HasBothAdjoints.comp
-    (.ofAdjunctions (mapAdjunction (Φ.functor.fn 0 0) a) (mapAdjunction (Φ.functor.fn 0 0) a'))
-    (hasAdjoints_centralAct Y _ s)) r
+  have h := hX.isFiniteSemisimpleTwoCategory.adjoints.both f
+  exact ((h.map (Φ.functor.fn 0 0).toPseudofunctor).comp (hasAdjoints_centralAct Y _ s)).of_retract r
 
 end CatLib.HigherCategory.MultifusionClassification

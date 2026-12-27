@@ -25,7 +25,7 @@ universe w u
 
 noncomputable section
 
-open CategoryTheory Bicategory CatLib.TwoCategory Limits CatLib.TwoCategory.WeakEquivalence
+open CategoryTheory Bicategory CatLib.TwoCategory Limits
 
 namespace CatLib.HigherCategory.GrayCategories
 
@@ -68,6 +68,6 @@ theorem hasFiniteBiproducts_sums (x y : (sums.obj D).hom i j) : HasFiniteBiprodu
 def directSum {n : ℕ} (x : Fin n → D.hom i j) :
     FamilyDirectSum fun s => ((sumsInclusion.app D).obj i j (x s) : (sums.obj D).hom i j) :=
   let F := (FormalSum.inclusion.app (Family.functor.obj D)).fn i j
-  (Family.directSum ⟨n, x⟩).map (toPseudofunctor F) fun a b => (F.linear a b).1
+  (Family.directSum ⟨n, x⟩).map F.toPseudofunctor fun a b => (F.linear a b).1
 
 end CatLib.HigherCategory.GrayCategories

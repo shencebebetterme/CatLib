@@ -44,15 +44,17 @@ private theorem cell_eqToHom_comp_eqToHom {B : Type*} [Bicategory B] {a b : B} {
 variable (D) in
 /-- The image of an adjunction. -/
 def actAdjunction {f : a ⟶ b} {g : b ⟶ a} (adj : f ⊣ g) : D.act u f ⊣ D.act u g :=
-  MultifusionClassification.mapAdjunction (D.fn u) adj
+  (D.fn u).mapAdjunction adj
 
 theorem cell_actAdjunction_unit {f : a ⟶ b} {g : b ⟶ a} (adj : f ⊣ g) :
-    cell (D.actAdjunction u adj).unit = cell (D.act₂ u adj.unit) :=
-  cell_eqToHom_comp_eqToHom _ _ _
+    cell (D.actAdjunction u adj).unit = cell (D.act₂ u adj.unit) := by
+  rw [actAdjunction, CategoryTheory.Bicategory.StrictHomAction.mapAdjunction_unit]
+  exact cell_eqToHom_comp_eqToHom _ _ _
 
 theorem cell_actAdjunction_counit {f : a ⟶ b} {g : b ⟶ a} (adj : f ⊣ g) :
-    cell (D.actAdjunction u adj).counit = cell (D.act₂ u adj.counit) :=
-  cell_eqToHom_comp_eqToHom _ _ _
+    cell (D.actAdjunction u adj).counit = cell (D.act₂ u adj.counit) := by
+  rw [actAdjunction, CategoryTheory.Bicategory.StrictHomAction.mapAdjunction_counit]
+  exact cell_eqToHom_comp_eqToHom _ _ _
 
 variable {l₁ : a ⟶ b} {r₁ : b ⟶ a} {l₂ : c ⟶ d} {r₂ : d ⟶ c} (adj₁ : l₁ ⊣ r₁) (adj₂ : l₂ ⊣ r₂)
   {s : a ⟶ c} {t : b ⟶ d}

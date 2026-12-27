@@ -3,10 +3,10 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Classification.WeakEquivalence
 public import CatLib.TwoCategory.Classification.Centre.Universal
 public import CatLib.TwoCategory.Classification.Gray.Functors
 public import CatLib.FusionCategory.UniversalMonoid.Basic
-public import CatLib.TwoCategory.WeakEquivalence.Biessential
 public import CatLib.TwoCategory.HomotopyOneCategory.Laws
 
 @[expose] public section
@@ -34,7 +34,6 @@ on these monoids, and dual pairs of objects are equations in them.
 universe w v u
 
 open CategoryTheory Bicategory CatLib.TwoCategory StatementNotions HomotopyOneCategory
-open CatLib.TwoCategory.WeakEquivalence (toPseudofunctor)
 
 namespace CatLib.HigherCategory
 
@@ -109,7 +108,7 @@ variable {B C : LinearTwoCat.{w, u} k} {F : B → C} (Φ : LinearTwoFun B C F)
 
 /-- The action of a strict 2-functor. -/
 abbrev map : ArrowClasses B →* ArrowClasses C :=
-  UniversalMonoid.map (HomotopyOneCategory.map (toPseudofunctor Φ))
+  UniversalMonoid.map (HomotopyOneCategory.map Φ.toPseudofunctor)
 
 theorem map_cls {a b : B} (f : a ⟶ b) : map Φ (cls f) = cls ((Φ.map a b).obj f) := rfl
 
@@ -257,14 +256,14 @@ theorem isDual_reverse_iff {ev : D.tensor y x ⟶ D.unit j} {coev : D.unit i ⟶
     {ev' : D.unit j ⟶ D.tensor y x} {coev' : D.tensor x y ⟶ D.unit i} (a : ev ⊣ ev')
     (b : coev ⊣ coev') : IsDual ev coev ↔ IsDual coev' ev' := by
   have adj₁ := (eqToHomAdjunction (D.unit_tensor x).symm).comp
-    ((MultifusionClassification.mapAdjunction (D.right x) b).comp
+    (((D.right x).mapAdjunction b).comp
       ((eqToHomAdjunction (D.tensor_assoc x y x)).comp
-        ((MultifusionClassification.mapAdjunction (D.left x) a).comp
+        (((D.left x).mapAdjunction a).comp
           (eqToHomAdjunction (D.tensor_unit x)))))
   have adj₂ := (eqToHomAdjunction (D.tensor_unit y).symm).comp
-    ((MultifusionClassification.mapAdjunction (D.left y) b).comp
+    (((D.left y).mapAdjunction b).comp
       ((eqToHomAdjunction (D.tensor_assoc y x y).symm).comp
-        ((MultifusionClassification.mapAdjunction (D.right y) a).comp
+        (((D.right y).mapAdjunction a).comp
           (eqToHomAdjunction (D.unit_tensor y)))))
   have h₁ := cls_eq_one_iff_of_adjunction adj₁
   have h₂ := cls_eq_one_iff_of_adjunction adj₂
@@ -377,7 +376,7 @@ theorem IsDual.map {ev : D.tensor y x ⟶ D.unit j} {coev : D.unit i ⟶ D.tenso
 def mapAdjunction {e : D.tensor x y ⟶ D.unit i} {c : D.unit i ⟶ D.tensor x y} (adj : c ⊣ e) :
     mapCoev Φ c ⊣ mapEv Φ e := by
   have h := (eqToHomAdjunction (Φ.obj_unit i).symm).comp
-    ((MultifusionClassification.mapAdjunction (Φ.fn i i) adj).comp
+    (((Φ.fn i i).mapAdjunction adj).comp
       (eqToHomAdjunction (Φ.obj_tensor x y)))
   rw [Bicategory.Strict.assoc] at h
   exact h

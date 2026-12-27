@@ -110,19 +110,6 @@ theorem exists_equivalence_of_adjunction (G : M ⥤ᵖ D) {X : M} [(G.mapFunctor
 
 end Pseudofunctor
 
-/-- A strict linear 2-functor as a pseudofunctor. -/
-def toPseudofunctor {Φ : B → C} (F : LinearTwoFun B C Φ) : B.Obj ⥤ᵖ C.Obj :=
-  (StrictPseudofunctor.mk''
-    { obj := Φ
-      map := fun {a b} p => (F.map a b).obj p
-      map₂ := fun {a b} {_ _} η => (F.map a b).map η
-      map₂_id := fun {a b} p => (F.map a b).map_id p
-      map₂_comp := fun {a b} {_ _ _} η θ => (F.map a b).map_comp η θ
-      map_id := F.map_id
-      map_comp := F.map_comp
-      map₂_whisker_left := fun {_ _ _} p {_ _} θ => F.map_whiskerLeft p θ
-      map₂_whisker_right := fun η q => F.map_whiskerRight η q }).toPseudofunctor
-
 /-- **A weak equivalence out of a finite semisimple 2-category reaches every object up to
 equivalence.**  If a strict linear 2-functor from a finite semisimple 2-category is an equivalence
 on all categories of 1-morphisms and its values generate a locally finite semisimple target with
@@ -159,8 +146,8 @@ theorem exists_equivalence_of_generates {Φ : B → C} (F : LinearTwoFun B C Φ)
   have ht : t ≫ adj.counit = 𝟙 (𝟙 y) := by
     rw [Category.assoc, whiskerLeft_mate_comp_counit, hsr]
   -- its monad comes from the source, where it splits
-  have : ((toPseudofunctor F).mapFunctor X X).IsEquivalence := hF X X
-  exact exists_equivalence_of_adjunction (toPseudofunctor F) hB.separableMonadsSplit hC adj t ht
+  have : (F.toPseudofunctor.mapFunctor X X).IsEquivalence := hF X X
+  exact exists_equivalence_of_adjunction F.toPseudofunctor hB.separableMonadsSplit hC adj t ht
 
 variable {ι : Type} {D E : LinearGrayCat.{w, u} k ι}
 

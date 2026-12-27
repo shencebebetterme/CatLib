@@ -30,6 +30,13 @@ def HasBothAdjoints (f : X ⟶ Y) : Prop := IsLeftAdjoint f ∧ IsRightAdjoint f
 theorem HasBothAdjoints.ofAdjunctions {f : X ⟶ Y} {l r : Y ⟶ X}
     (a : f ⊣ r) (b : l ⊣ f) : HasBothAdjoints f := ⟨.mk a, .mk b⟩
 
+/-- A pseudofunctor sends a pair of adjoints to a pair of adjoints. -/
+theorem HasBothAdjoints.map {D : Type*} [Bicategory D] {f : X ⟶ Y}
+    (h : HasBothAdjoints f) (F : CategoryTheory.Pseudofunctor B D) :
+    HasBothAdjoints (F.map f) := by
+  obtain ⟨⟨⟨_, a⟩⟩, ⟨⟨_, b⟩⟩⟩ := h
+  exact .ofAdjunctions (F.mapAdjunction a) (F.mapAdjunction b)
+
 /-- Composition reverses the order of both adjoints. -/
 theorem HasBothAdjoints.comp {f : X ⟶ Y} {g : Y ⟶ Z} (hf : HasBothAdjoints f)
     (hg : HasBothAdjoints g) : HasBothAdjoints (f ≫ g) := by

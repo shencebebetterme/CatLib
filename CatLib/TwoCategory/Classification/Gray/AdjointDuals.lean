@@ -56,12 +56,6 @@ theorem hasAdjoints_of_iso {f g : a ⟶ b} (e : f ≅ g) (h : HasBothAdjoints f)
 theorem hasAdjoints_eqToHom (h : a = b) : HasBothAdjoints (eqToHom h) :=
   .ofAdjunctions (ArrowClasses.eqToHomAdjunction h) (ArrowClasses.eqToHomAdjunction h.symm)
 
-/-- Strict 2-functors preserve adjoints. -/
-theorem hasAdjoints_map {F : B → C} (Φ : LinearTwoFun B C F) {f : a ⟶ b} (h : HasBothAdjoints f) :
-    HasBothAdjoints ((Φ.map a b).obj f) := by
-  obtain ⟨⟨⟨_, a₁⟩⟩, ⟨⟨_, a₂⟩⟩⟩ := h
-  exact .ofAdjunctions (mapAdjunction Φ a₁) (mapAdjunction Φ a₂)
-
 /-- The 1-morphisms between two objects form a finite semisimple category and have adjoints. -/
 structure IsLocallyFinite (a b : B) : Prop where
   /-- The category is finite semisimple. -/
@@ -74,7 +68,7 @@ theorem IsLocallyFinite.map {F : B → C} (Φ : LinearTwoFun B C F) [(Φ.map a b
     (h : IsLocallyFinite a b) : IsLocallyFinite (F a) (F b) := by
   obtain ⟨_, _⟩ := Φ.linear a b
   exact ⟨isFiniteSemisimple_of_isEquivalence (Φ.map a b) h.1, fun f =>
-    hasAdjoints_of_iso ((Φ.map a b).objObjPreimageIso f) (hasAdjoints_map Φ (h.2 _))⟩
+    hasAdjoints_of_iso ((Φ.map a b).objObjPreimageIso f) ((h.2 _).map Φ.toPseudofunctor)⟩
 
 end
 
@@ -150,9 +144,9 @@ theorem IsAdjointPair.tensor (h : IsAdjointPair x y) {x' : D.hom j l} {y' : D.ho
   obtain ⟨ev, coev, h, he, hc⟩ := h
   obtain ⟨ev', coev', h', he', hc'⟩ := h'
   exact ⟨tensorEv ev ev', tensorCoev coev coev', isDual_tensor h h', (hasAdjoints_eqToHom _).comp
-    ((hasAdjoints_map (D.left y') (hasAdjoints_map (D.right x') he)).comp
-      ((hasAdjoints_eqToHom _).comp he')), hc.comp ((hasAdjoints_eqToHom _).comp ((hasAdjoints_map
-        (D.left x) (hasAdjoints_map (D.right y) hc')).comp (hasAdjoints_eqToHom _)))⟩
+    (((he.map (D.right x').toPseudofunctor).map (D.left y').toPseudofunctor).comp
+      ((hasAdjoints_eqToHom _).comp he')), hc.comp ((hasAdjoints_eqToHom _).comp (((hc'.map (D.right y).toPseudofunctor).map
+        (D.left x).toPseudofunctor).comp (hasAdjoints_eqToHom _)))⟩
 
 /-- Local finiteness is seen on the 1-morphisms to the units. -/
 theorem isLocallyFinite_iff_unit (h : IsAdjointPair x y) (w : D.hom j i) :
@@ -170,8 +164,7 @@ theorem isLocallyFinite_iff_unit (h : IsAdjointPair x y) (w : D.hom j i) :
     inferInstanceAs (((D.right x).map w y ⋙ postcomp _ ev).Linear k)
   let E := (toPairing ev w).asEquivalence
   refine ⟨fun h₁ => ⟨isFiniteSemisimple_of_isEquivalence E.functor h₁.1, fun f =>
-    hasAdjoints_of_iso ((toPairing ev w).objObjPreimageIso f) ((hasAdjoints_map (D.right x)
-      (h₁.2 _)).comp he)⟩, fun h₁ =>
+    hasAdjoints_of_iso ((toPairing ev w).objObjPreimageIso f) (((h₁.2 _).map (D.right x).toPseudofunctor).comp he)⟩, fun h₁ =>
     ⟨isFiniteSemisimple_of_isEquivalence E.inverse h₁.1, fun f => ?_⟩⟩
   have e : Nonempty (((D.left y).map _ _).obj coev ≫
       eqToHom (D.tensor_assoc y x y).symm ≫ ((D.right y).map _ _).obj ev ≅
@@ -180,8 +173,8 @@ theorem isLocallyFinite_iff_unit (h : IsAdjointPair x y) (w : D.hom j i) :
     simpa only [ArrowClasses.cls_comp, ArrowClasses.cls_eqToHom, one_mul, ArrowClasses.map_cls]
       using h.2
   exact hasAdjoints_of_iso (unitIsoApp e.some f) (((hasAdjoints_eqToHom _).comp
-    ((hasAdjoints_map _ hc).comp (hasAdjoints_eqToHom _))).comp
-      ((hasAdjoints_map _ (h₁.2 _)).comp (hasAdjoints_eqToHom _)))
+    ((hc.map (D.left w).toPseudofunctor).comp (hasAdjoints_eqToHom _))).comp
+      (((h₁.2 _).map (D.right y).toPseudofunctor).comp (hasAdjoints_eqToHom _)))
 
 /-- The same with the dual on the other side. -/
 theorem isLocallyFinite_iff_unit' (h : IsAdjointPair x y) (w : D.hom i j) :

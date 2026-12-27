@@ -21,7 +21,6 @@ public import CatLib.TwoCategory.Classification.Gray.Classes
 universe w u
 
 open CategoryTheory Bicategory CatLib.TwoCategory StatementNotions HomotopyOneCategory Limits
-open CatLib.TwoCategory.WeakEquivalence
 
 namespace CatLib.HigherCategory.MultifusionClassification
 
@@ -36,7 +35,7 @@ theorem isDualPair_sum [IsLocallyAdditive (D.hom i i).Obj] {J : Type} [Fintype J
   have P (s : J) := ((isDualPair_iff D).1 (h s)).some
   choose c hc using fun s => Quotient.exists_rep (P s).coevaluation'
   choose e he using fun s => Quotient.exists_rep (P s).evaluation'
-  let L (a : D.hom i i) := toPseudofunctor (D.left (l := i) a)
+  let L (a : D.hom i i) := (D.left (l := i) a).toPseudofunctor
   have hL (a b b' : D.hom i i) : ((L a).mapFunctor b b').Additive := ((D.left a).linear b b').1
   let S' := S.map (L T.pt) (hL T.pt)
   let T' := T.map (L S.pt) (hL S.pt)

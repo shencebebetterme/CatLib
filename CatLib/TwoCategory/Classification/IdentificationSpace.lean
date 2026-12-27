@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.WeakEquivalence.Biessential
 public import CatLib.CategoryTheory.Semisimple.Dominance
 /-
 The 3-groupoid of identified multifusion 2-categories and the weak equivalences between them.

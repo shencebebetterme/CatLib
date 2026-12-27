@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.RetractImage
 /-
 Base changes of linear Gray categories are unique up to weak equivalence.
 -/
@@ -58,24 +59,24 @@ variable {B C : LinearTwoCat.{w, u} k} {f : B → C} (F : LinearTwoFun B C f) {x
 /-- A strict 2-functor is compatible with transposes along an adjunction. -/
 theorem map_homEquiv₂ (θ : h ≫ r ⟶ h') :
     (F.map x y).map (adj.homEquiv₂ θ) ≫ eqToHom (F.map_comp h' r') =
-      (mapAdjunction F adj).homEquiv₂ (eqToHom (F.map_comp h r).symm ≫ (F.map x z).map θ) := by
+      (F.mapAdjunction adj).homEquiv₂ (eqToHom (F.map_comp h r).symm ≫ (F.map x z).map θ) := by
   rw [Adjunction.homEquiv₂_apply, Adjunction.homEquiv₂_apply]
   apply eq_of_cell
   simp [Strict.rightUnitor_eqToIso, Strict.associator_eqToIso, eqToHom_map,
-    CategoryTheory.Bicategory.StrictHomAction.map_whiskerLeft, CategoryTheory.Bicategory.StrictHomAction.map_whiskerRight, mapAdjunction]
+    CategoryTheory.Bicategory.StrictHomAction.map_whiskerLeft, CategoryTheory.Bicategory.StrictHomAction.map_whiskerRight]
 
 include adj in
 /-- A strict 2-functor is bijective on 2-morphisms if it is on their transposes. -/
 theorem map_bijective_of_adjunction
     (H : Function.Bijective fun θ : h ⟶ h' ≫ r' => (F.map x y).map θ) :
     Function.Bijective fun θ : h ≫ r ⟶ h' => (F.map x z).map θ := by
-  have e (θ : h ≫ r ⟶ h') : (eqToIso (F.map_comp h r)).hom ≫ (mapAdjunction F adj).homEquiv₂.symm
+  have e (θ : h ≫ r ⟶ h') : (eqToIso (F.map_comp h r)).hom ≫ (F.mapAdjunction adj).homEquiv₂.symm
       ((F.map x y).map (adj.homEquiv₂ θ) ≫ (eqToIso (F.map_comp h' r')).hom) =
         (F.map x z).map θ := by
     simp [map_homEquiv₂]
   refine (funext e : _ = _) ▸ ?_
   exact (eqToIso (F.map_comp h r)).symm.homFromEquiv.bijective.comp
-    ((mapAdjunction F adj).homEquiv₂.symm.bijective.comp
+    ((F.mapAdjunction adj).homEquiv₂.symm.bijective.comp
       ((eqToIso (F.map_comp h' r')).homToEquiv.bijective.comp
         (H.comp adj.homEquiv₂.bijective)))
 
@@ -127,12 +128,10 @@ theorem IsBaseChange.isEquivalence_map_of_comp
     ⟨fun {u v} => (H u v).surjective⟩
   have hF' : ((Ψ.functor.fn i j).map (Φ.functor.obj i j x) (Φ.functor.obj i j y)).Faithful :=
     ⟨fun {u v} _ _ e => (H u v).injective e⟩
-  have := isStableUnderRetracts_essImage
-    ((Ψ.functor.fn i j).map (Φ.functor.obj i j x) (Φ.functor.obj i j y))
   refine { essSurj := ⟨fun w => ?_⟩ }
   obtain ⟨f, s, ⟨r⟩⟩ := h.exists_retract w
-  exact ObjectProperty.prop_of_retract _ r
-    ⟨((Φ.functor.fn i j).map x y).obj f ≫ (centralAct Y _).obj s, ⟨multipleIso Ψ _ s⟩⟩
+  exact CatLib.mem_essImage_of_retract (.ofFullyFaithful ((Ψ.functor.fn i j).map _ _))
+    (r.trans (Retract.ofIso (multipleIso Ψ (((Φ.functor.fn i j).map x y).obj f) s).symm))
 
 omit h hΦ in
 /-- **Two base changes differ by a weak equivalence.** -/

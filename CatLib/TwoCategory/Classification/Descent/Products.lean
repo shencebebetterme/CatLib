@@ -5,7 +5,7 @@ Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 module
 public import CatLib.CategoryTheory.Bicategory.DirectSum.Family
 public import CatLib.CategoryTheory.Bicategory.DirectSum.Whiskering
-public import CatLib.TwoCategory.WeakEquivalence.Biessential
+public import CatLib.TwoCategory.Classification.GrayCat
 
 @[expose] public section
 /-!
@@ -150,7 +150,7 @@ theorem exists_areProjections [HasFiniteDirectSums B.Obj] {I : Type*} [Finite I]
   · simp only [h]
     exact areProjections_familyDirectSum S
   · simp only [h]
-    exact areProjections_familyDirectSum (S.map (CatLib.TwoCategory.WeakEquivalence.toPseudofunctor Φ)
+    exact areProjections_familyDirectSum (S.map Φ.toPseudofunctor
       fun a b => (Φ.linear a b).1)
 
 end CatLib.HigherCategory

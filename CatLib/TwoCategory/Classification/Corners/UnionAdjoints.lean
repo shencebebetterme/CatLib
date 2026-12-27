@@ -120,9 +120,7 @@ theorem hasAdjoints_union (h : ∀ j {x y : B j} (f : x ⟶ y), HasBothAdjoints 
     exact .ofAdjunctions (zeroAdjunction (isZero_zeroHom a b) (isZero_zeroHom b a))
       (zeroAdjunction (isZero_zeroHom b a) (isZero_zeroHom a b))
   | of f =>
-    obtain ⟨⟨⟨g, adj⟩⟩, ⟨⟨g', adj'⟩⟩⟩ := h _ f
-    exact .ofAdjunctions (MultifusionClassification.mapAdjunction (inclusionFun B _) adj)
-      (MultifusionClassification.mapAdjunction (inclusionFun B _) adj')
+    exact (h _ f).map (inclusionFun B _).toPseudofunctor
 
 end
 

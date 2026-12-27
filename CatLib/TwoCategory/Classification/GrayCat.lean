@@ -3,6 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Adjoints
+public import CatLib.CategoryTheory.Bicategory.Linear.KLinear
 public import CatLib.TwoCategory.Gray.TensorActions
 public import CatLib.CategoryTheory.Bicategory.Linear.Basic
 public import Mathlib.CategoryTheory.Bicategory.Strict.Basic
@@ -79,6 +81,20 @@ theorem LinearTwoFun.ext_map {B C : LinearTwoCat.{w, u} k} {f : B → C} {F G : 
   rfl
 
 namespace LinearTwoFun
+
+section
+
+variable {B C : LinearTwoCat.{w, u} k} {φ : B → C} (F : LinearTwoFun B C φ)
+
+/-- The pseudofunctor underlying a strict linear 2-functor. -/
+abbrev toPseudofunctor : B.Obj ⥤ᵖ C.Obj :=
+  F.toStrictPseudofunctor.toPseudofunctor
+
+/-- The underlying pseudofunctor acts linearly on every hom category. -/
+theorem isLinear : F.toPseudofunctor.IsLinear k :=
+  ⟨fun a b => (F.linear a b).1, fun a b => (F.linear a b).2⟩
+
+end
 
 /-- The identity 2-functor. -/
 protected def id (B : LinearTwoCat.{w, u} k) : LinearTwoFun B B id where

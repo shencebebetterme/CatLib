@@ -80,11 +80,11 @@ theorem cell_actOne (η : 𝟙 a ⟶ T) : cell (actOne u η) = cell (D.act₂ u 
 
 /-- The image of a split monad. -/
 def actCodescent (S : Codescent μ η f) : Codescent (actMul u μ) (actOne u η) (D.act u f) :=
-  S.map (CatLib.TwoCategory.WeakEquivalence.toPseudofunctor (D.fn u))
+  S.map ((D.fn u).toPseudofunctor)
 
 theorem cell_actCodescent_act (S : Codescent μ η f) :
     cell (actCodescent u S).act = cell (D.act₂ u S.act) := by
-  refine (congrArg cell (S.map_act (CatLib.TwoCategory.WeakEquivalence.toPseudofunctor (D.fn u)))).trans
+  refine (congrArg cell (S.map_act ((D.fn u).toPseudofunctor))).trans
     ((cell_comp _ _).trans ?_)
   refine (congrArg (· * _) (cell_eqToHom (D.act_comp u T f).symm)).trans (one_mul _)
 

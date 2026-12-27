@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.WeakEquivalence.Condensation
 public import CatLib.TwoCategory.WittBimodule.WittEquivalence
 public import CatLib.TwoCategory.Classification.Centre.TensorBraiding
 

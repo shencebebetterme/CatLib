@@ -53,9 +53,9 @@ theorem eq_of_isCondensate_map {F : B → C} (Φ : LinearTwoFun B C F) {α : Sor
     (h : ∀ (a : α) (f : y ⟶ p a), θ ▷ (Φ.map y (p a)).obj f = η ▷ (Φ.map y (p a)).obj f) :
     θ = η := by
   obtain ⟨n, a, f, g, s, r, hs⟩ := hy
-  have (a b : B) : ((CatLib.TwoCategory.WeakEquivalence.toPseudofunctor Φ).mapFunctor a b).Additive :=
+  have (a b : B) : (Φ.toPseudofunctor.mapFunctor a b).Additive :=
     (Φ.linear a b).1
-  exact eq_of_sum ((CatLib.TwoCategory.WeakEquivalence.toPseudofunctor Φ).sum_mapUnit hs)
+  exact eq_of_sum (Φ.toPseudofunctor.sum_mapUnit hs)
     fun t => h (a t) (f t)
 
 end CatLib.HigherCategory.MultifusionClassification

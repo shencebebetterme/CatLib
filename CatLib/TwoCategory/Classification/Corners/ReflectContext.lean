@@ -37,7 +37,6 @@ open BraidedDualizability.ThreeCells (nonempty_adjunction_of_iso_left
 open LinearGrayCat.Functor (IsWeakEquivalence)
 open CatLib.HigherCategory.MultifusionClassification (InvertibleContext)
 open CatLib.HigherCategory.MultifusionClassification.WittInvertible (detectedBy_of_generates generates_unit)
-open CatLib.TwoCategory.WeakEquivalence (toPseudofunctor)
 
 namespace CatLib.HigherCategory.MultifusionClassification
 
@@ -46,16 +45,16 @@ theorem hasAdjoints_of_map {k : Type w} [Field k] {B C : LinearTwoCat.{w, u} k} 
     (Φ : LinearTwoFun B C F) (hΦ : ∀ x y, (Φ.map x y).IsEquivalence) {x y : B} {f : x ⟶ y}
     (hf : HasBothAdjoints ((Φ.map x y).obj f)) : HasBothAdjoints f := by
   obtain ⟨⟨⟨g₁, a₁⟩⟩, ⟨⟨g₂, a₂⟩⟩⟩ := hf
-  have h (x y) : ((toPseudofunctor Φ).mapFunctor x y).IsEquivalence := hΦ x y
+  have h (x y) : (Φ.toPseudofunctor.mapFunctor x y).IsEquivalence := hΦ x y
   have := h x x
   have := h x y
   have := h y x
   have := h y y
   obtain ⟨b₁⟩ := nonempty_adjunction_of_iso_right a₁ ((Φ.map y x).objObjPreimageIso g₁).symm
   obtain ⟨b₂⟩ := nonempty_adjunction_of_iso_left a₂ ((Φ.map y x).objObjPreimageIso g₂).symm
-  obtain ⟨c₁, -⟩ := CobordismGeneral.Values.exists_adjunction_of_map (toPseudofunctor Φ) (f := f)
+  obtain ⟨c₁, -⟩ := CobordismGeneral.Values.exists_adjunction_of_map Φ.toPseudofunctor (f := f)
     (g := (Φ.map y x).objPreimage g₁) b₁
-  obtain ⟨c₂, -⟩ := CobordismGeneral.Values.exists_adjunction_of_map (toPseudofunctor Φ)
+  obtain ⟨c₂, -⟩ := CobordismGeneral.Values.exists_adjunction_of_map Φ.toPseudofunctor
     (f := (Φ.map y x).objPreimage g₂) (g := f) b₂
   exact .ofAdjunctions c₁ c₂
 

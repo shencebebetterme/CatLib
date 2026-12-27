@@ -6,7 +6,6 @@ module
 public import CatLib.TwoCategory.Classification.Multifusion
 public import CatLib.TwoCategory.Classification.Centre.Cells
 public import CatLib.TwoCategory.FiniteSemisimpleTransfer
-public import CatLib.TwoCategory.WeakEquivalence.Biessential
 
 @[expose] public section
 /-!
@@ -305,7 +304,7 @@ theorem isMultifusion {D E : LinearGrayCat.{w, u} k (Fin 1)} {f : Fin 1 → Fin 
     (Φ : Functor D E f) (hΦ : (Φ.fn 0 0).IsEquivalence) (h : E.IsMultifusion) :
     D.IsMultifusion where
   isFiniteSemisimpleTwoCategory := by
-    let F := CatLib.TwoCategory.WeakEquivalence.toPseudofunctor (Φ.fn 0 0)
+    let F := (Φ.fn 0 0).toPseudofunctor
     have : ∀ a b, (F.mapFunctor a b).Additive := fun a b => ((Φ.fn 0 0).linear a b).1
     have : ∀ a b, (F.mapFunctor a b).Linear k := fun a b => ((Φ.fn 0 0).linear a b).2
     exact CatLib.HigherCategory.MultifusionClassification.isFiniteSemisimpleTwoCategory_of_equivalence F hΦ.1 hΦ.2

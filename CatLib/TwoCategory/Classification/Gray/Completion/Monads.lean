@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Reduction.GeneratorBiequivalence
 /-
 Separable monads on objects of a linear Gray category split in its completion.
 -/
@@ -53,9 +54,8 @@ theorem exists_monadSplitting_completion (D : LinearGrayCat.{w, u} k ι) {i j : 
     [M : MonObj p] (hp : CatLib.IsSeparableAlgebraObject p) :
     Nonempty (CatLib.TwoCategory.SeparableSplitting M) := by
   let B := (Summand.functor.obj D).hom i j
-  let G₁ := CatLib.TwoCategory.WeakEquivalence.toPseudofunctor (Splitting.wholeFun B)
-  let G₂ := CatLib.TwoCategory.WeakEquivalence.toPseudofunctor
-    (Summand.wholeFun (Splitting.core B).toTwoCat)
+  let G₁ := (Splitting.wholeFun B).toPseudofunctor
+  let G₂ := (Summand.wholeFun (Splitting.core B).toTwoCat).toPseudofunctor
   let x' : B := Summand.whole x
   have : ((G₁.comp G₂).mapFunctor x' x').IsEquivalence :=
     (((Splitting.isDenseEmbedding_inclusion (Summand.functor.obj D)).comp
