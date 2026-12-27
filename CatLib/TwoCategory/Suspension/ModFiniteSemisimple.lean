@@ -110,7 +110,7 @@ theorem isFiniteSemisimpleTwoCategory :
     fun M N =>
       haveI := (isFiniteAbelian_and_isSemisimple_hom M N).1
       CatLib.AdmitsLocallyFinite.hasFiniteBiproducts k (M ⟶ N)
-  refine ⟨linearIsFiniteSemisimple_hom, .of_forall (fun F => hasAdjoints F), hasFiniteDirectSums k A hbi,
+  refine ⟨linearIsFiniteSemisimple_hom, .of_forall (fun F => hasAdjoints F), hasFiniteSums k A hbi,
     separableMonadsSplit k A, ?_⟩
   exact Bicategory.finite_equivalenceClasses_of_forall_exists_hom
     linearIsFiniteSemisimple_hom (fun F => hasAdjoints F) (CatLib.TensorCategory.Suspension.regular k A)

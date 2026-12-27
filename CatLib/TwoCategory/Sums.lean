@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 16:02:13 +08:00
 -/
 module
+public import Mathlib.Data.Fintype.EquivFin
 
 public import CatLib.TwoCategory.Biequivalence
 public import Mathlib.CategoryTheory.Pi.Basic
@@ -83,6 +84,11 @@ theorem existsUnique_cell {f g : Z ⟶ P} (w : ∀ i, f ≫ p.π i ⟶ g ≫ p.�
 def isoMk {f g : Z ⟶ P} (e : ∀ i, f ≫ p.π i ≅ g ≫ p.π i) : f ≅ g :=
   letI := p.universal Z
   (project p.π Z).preimageIso (Pi.isoMk e)
+
+@[simp] theorem isoMk_hom_π {f g : Z ⟶ P} (e : ∀ i, f ≫ p.π i ≅ g ≫ p.π i) (i : ι) :
+    (p.isoMk e).hom ▷ p.π i = (e i).hom := by
+  let := p.universal Z
+  exact congrFun ((project p.π Z).map_preimage (X := f) (Y := g) (Pi.isoMk e).hom) i
 
 /-- The round trip between two product cones is isomorphic to the identity. -/
 def roundTrip (q : ProductCone D Q) : q.lift p.π ≫ p.lift q.π ≅ 𝟙 P :=
@@ -176,5 +182,32 @@ def DirectSum.transport (s : DirectSum D Q) (e : Bicategory.Equivalence P Q) :
 /-- Finite sums of objects include the empty sum, a zero object. -/
 def HasFiniteSums (B : Type*) [Bicategory B] : Prop :=
   ∀ (n : ℕ) (D : Fin n → B), ∃ P, Nonempty (DirectSum D P)
+
+/-- Reindex the summands without changing the apex. -/
+def DirectSum.reindex {J : Type*} (p : DirectSum D P) (e : J ≃ ι) :
+    DirectSum (fun j => D (e j)) P where
+  π j := p.π (e j)
+  ι₀ j := p.ι₀ (e j)
+  diagonal j := p.diagonal (e j)
+  offDiagonal i j h := p.offDiagonal _ _ (e.injective.ne h)
+  universal Z := by
+    let := p.universal Z
+    exact inferInstanceAs (project p.π Z ⋙ (Pi.equivalenceOfEquiv (fun i => Z ⟶ D i) e).inverse).IsEquivalence
+  couniversal Z := by
+    let := p.couniversal Z
+    exact inferInstanceAs (restrict p.ι₀ Z ⋙ (Pi.equivalenceOfEquiv (fun i => D i ⟶ Z) e).inverse).IsEquivalence
+
+/-- Finite sums indexed by an arbitrary finite type, in any universe. -/
+theorem HasFiniteSums.exists_directSum (h : HasFiniteSums B) [Finite ι] (x : ι → B) :
+    ∃ Q, Nonempty (DirectSum x Q) := by
+  obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin ι
+  obtain ⟨Q, ⟨p⟩⟩ := h n fun j => x (e.symm j)
+  exact ⟨Q, ⟨by simpa only [e.symm_apply_apply] using p.reindex e⟩⟩
+
+/-- A finite family admits simultaneous inclusions and projections. -/
+theorem HasFiniteSums.exists_retract_family (h : HasFiniteSums B) [Finite ι] (x : ι → B) :
+    ∃ Q : B, ∀ i, ∃ (u : x i ⟶ Q) (v : Q ⟶ x i), Nonempty (u ≫ v ≅ 𝟙 (x i)) := by
+  obtain ⟨Q, ⟨p⟩⟩ := h.exists_directSum x
+  exact ⟨Q, fun i => ⟨p.ι₀ i, p.π i, ⟨p.diagonal i⟩⟩⟩
 
 end CatLib.TwoCategory

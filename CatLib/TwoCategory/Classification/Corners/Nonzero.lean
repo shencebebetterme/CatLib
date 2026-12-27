@@ -106,7 +106,6 @@ theorem Framed.IsSplit.exists_not_isZero (i j : Fin (n + 1)) :
   have h3 := (isZero_corner_iff (x := ⟨y, hy⟩) (y := ⟨y, hy⟩) (𝟙 y)).1 h
   have h4 : Limits.IsZero (𝟙 y) :=
     (Limits.IsZero.iff_id_eq_zero _).2 (h₁.symm.trans (by simpa [scaled] using h3))
-  have := hX.isMultifusion.isFiniteSemisimpleTwoCategory.hasFiniteDirectSums
   have h5 := CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight r
     ((CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft l h4).of_iso (ρ_ l).symm)
   rw [← hsp, h5.eq_zero_of_src p, Limits.comp_zero]

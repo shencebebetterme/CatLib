@@ -65,7 +65,7 @@ theorem isMultifusion_orbitSections : (orbitSections P D hD).toGrayCat.IsMultifu
   · exact Section.isIdempotentComplete _ x y fun p =>
       ((h p).isFiniteSemisimple _ _).1.toIsIdempotentComplete
   · exact Section.hasAdjoints _ f fun p => (h p).adjoints.both _
-  · exact hasFiniteDirectSums _ fun p => (h p).hasFiniteDirectSums
+  · exact hasFiniteSums _ (fun p => (h p).isLocallyAdditive) fun p => (h p).hasFiniteSums
   · exact separableMonadsSplit _ (fun p x y =>
       ((h p).isFiniteSemisimple x y).1.toIsIdempotentComplete) fun p => (h p).separableMonadsSplit
   · exact GrayDiagram.hasDuals (centralDiagram (orbitFamily P D hD) (faithful_orbitFamily P D hD))

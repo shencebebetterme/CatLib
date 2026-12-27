@@ -36,18 +36,19 @@ theorem IsPremultifusion.isMultifusion {k : Type u} [Field k] [IsAlgClosed k] [C
     (h₁ : ∀ y y' : E.hom 0 0, HasFiniteBiproducts (y ⟶ y'))
     (h₂ : ∀ y y' : E.hom 0 0, IsIdempotentComplete (y ⟶ y'))
     (h₃ : ∀ {n : ℕ} (x : Fin n → D.hom 0 0),
-      ∃ S : FamilyDirectSum fun s => (Φ.obj 0 0 (x s) : E.hom 0 0),
-        SeparableMonadsSplitAt S.pt) : E.IsMultifusion := by
+      ∃ P : E.hom 0 0,
+        Nonempty (CatLib.TwoCategory.DirectSum (fun s => (Φ.obj 0 0 (x s) : E.hom 0 0)) P) ∧
+        SeparableMonadsSplitAt P) : E.IsMultifusion := by
   have : IsLocallyAdditive (E.hom 0 0).Obj :=
     { homBiproducts := h₁ }
   obtain ⟨n, a, ha⟩ := hD.exists_generates
-  obtain ⟨S, hS⟩ := h₃ a
+  obtain ⟨P, ⟨S⟩, hS⟩ := h₃ a
   choose z hz using fun s => (hD.hasDuals (a s)).1
   choose z' hz' using fun s => (hD.hasDuals (a s)).2
-  obtain ⟨T, -⟩ := h₃ z
-  obtain ⟨T', -⟩ := h₃ z'
-  refine isMultifusion_of_retracts S.pt (isFiniteSemisimple_of_cover_left S.total fun s =>
-      isFiniteSemisimple_of_cover_right S.total fun t => ?_)
+  obtain ⟨_, ⟨T⟩, -⟩ := h₃ z
+  obtain ⟨_, ⟨T'⟩, -⟩ := h₃ z'
+  refine isMultifusion_of_retracts P (isFiniteSemisimple_of_cover_left S.identity_total fun s =>
+      isFiniteSemisimple_of_cover_right S.identity_total fun t => ?_)
     (fun f => S.hasAdjoints S f fun s t => ?_) h₂ hS (fun y => ?_)
     ⟨_, isDualPair_sum S T fun s => isDualPair_map Φ (hz s)⟩
     ⟨_, isDualPair_sum T' S fun s => isDualPair_map Φ (hz' s)⟩
@@ -58,7 +59,7 @@ theorem IsPremultifusion.isMultifusion {k : Type u} [Field k] [IsAlgClosed k] [C
       (hD.isFiniteSemisimple (a s) (a t))
   · have := hΦ.isEquivalence 0 0 (a s) (a t)
     obtain ⟨g, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage (F := (Φ.fn 0 0).map (a s) (a t))
-      (S.incl s ≫ f ≫ S.π t)
+      (S.ι₀ s ≫ f ≫ S.π t)
     have h := hD.hasAdjoints g
     exact (h.map (Φ.fn 0 0).toPseudofunctor).of_retract (Retract.ofIso e.symm)
   · obtain ⟨m, b, f, g, s, r, h⟩ := (hΦ.generates 0 0).trans (fun x => (ha x).map (Φ.fn 0 0)) y

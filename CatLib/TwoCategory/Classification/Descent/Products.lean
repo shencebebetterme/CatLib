@@ -3,8 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.CategoryTheory.Bicategory.DirectSum.Family
-public import CatLib.CategoryTheory.Bicategory.DirectSum.Whiskering
+public import CatLib.CategoryTheory.Bicategory.Linear.Additive
+public import CatLib.TwoCategory.Sums.Functor
 public import CatLib.TwoCategory.Classification.GrayCat
 
 @[expose] public section
@@ -77,80 +77,40 @@ theorem isEquivalence {π : ∀ s, x ⟶ L s} {ρ : ∀ t, y ⟶ M t} (hπ : Are
 
 end AreProjections
 
+/-- Restrict a product cone to the lifting properties used for descent. -/
+theorem areProjections_of_productCone (S : ProductCone L x) : AreProjections S.π where
+  ext := S.hom_ext
+  exists_iso γ := ⟨S.isoMk γ, S.isoMk_hom_π γ⟩
+  exists_lift f := ⟨S.lift f, fun i => ⟨S.liftπ f i⟩⟩
+
 variable [∀ a b : B, Preadditive (a ⟶ b)] [IsLocallyAdditive B]
 
-theorem areProjections_familyDirectSum {n : Type} [Fintype n] {z : n → B}
-    (S : FamilyDirectSum z) : AreProjections S.π where
-  ext := S.eq_of_whiskerRight
-  exists_iso γ := by
-    obtain ⟨η, h⟩ := S.exists_whiskerRightIso γ
-    exact ⟨η, fun j => congrArg Iso.hom (h j)⟩
-  exists_lift := exists_comp_iso_of_orthogonal S.π S.incl (fun j => ⟨S.unit j⟩) S.orth
-
-/-- A product of two objects is a direct sum. -/
-theorem nonempty_binaryDirectSum_of_product {x₁ x₂ x : B} (π₁ : x ⟶ x₁) (π₂ : x ⟶ x₂)
-    (hlift : ∀ {a : B} (f₁ : a ⟶ x₁) (f₂ : a ⟶ x₂),
-      ∃ f : a ⟶ x, Nonempty (f ≫ π₁ ≅ f₁) ∧ Nonempty (f ≫ π₂ ≅ f₂))
-    (hiso : ∀ {a : B} (f g : a ⟶ x), (f ≫ π₁ ≅ g ≫ π₁) → (f ≫ π₂ ≅ g ≫ π₂) →
-      Nonempty (f ≅ g)) : Nonempty (BinaryDirectSum x₁ x₂) := by
-  have (a b : B) : HasBinaryBiproducts (a ⟶ b) := hasBinaryBiproducts_of_finite_biproducts _
-  obtain ⟨z₁₂, hz₁₂⟩ := HasZeroObject.zero (C := x₁ ⟶ x₂)
-  obtain ⟨z₂₁, hz₂₁⟩ := HasZeroObject.zero (C := x₂ ⟶ x₁)
-  obtain ⟨ι₁, ⟨e₁⟩, ⟨i₁₂⟩⟩ := hlift (𝟙 x₁) z₁₂
-  obtain ⟨ι₂, ⟨i₂₁⟩, ⟨e₂⟩⟩ := hlift z₂₁ (𝟙 x₂)
-  have h₁₂ : IsZero (ι₁ ≫ π₂) := hz₁₂.of_iso i₁₂
-  have h₂₁ : IsZero (ι₂ ≫ π₁) := hz₂₁.of_iso i₂₁
-  have hr := @CatLib.TwoCategory.LocallyAdditive.add_whiskerRight B _ _ _
-  let c := BinaryBiproduct.bicone (π₁ ≫ ι₁) (π₂ ≫ ι₂)
-  have k₁ : c.pt ≫ π₁ ≅ 𝟙 x ≫ π₁ :=
-    biprodWhiskerRightIso hr _ _ π₁ ≪≫
-      (isoBiprodZero ((CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft π₂ h₂₁).of_iso (α_ _ _ _))).symm ≪≫
-        α_ _ _ _ ≪≫ whiskerLeftIso π₁ e₁ ≪≫ ρ_ _ ≪≫ (λ_ _).symm
-  have k₂ : c.pt ≫ π₂ ≅ 𝟙 x ≫ π₂ :=
-    biprodWhiskerRightIso hr _ _ π₂ ≪≫ biprod.braiding _ _ ≪≫
-      (isoBiprodZero ((CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft π₁ h₁₂).of_iso (α_ _ _ _))).symm ≪≫
-        α_ _ _ _ ≪≫ whiskerLeftIso π₂ e₂ ≪≫ ρ_ _ ≪≫ (λ_ _).symm
-  obtain ⟨e⟩ := hiso c.pt (𝟙 x) k₁ k₂
-  exact ⟨⟨x, ι₁, ι₂, π₁, π₂, e₁, e₂, h₁₂, h₂₁, c, BinaryBiproduct.isBilimit _ _, e⟩⟩
-
 /-- A locally additive 2-category with products of finite families has direct sums. -/
-theorem hasFiniteDirectSums_of_projections
+theorem hasFiniteSums_of_projections
     (h : ∀ (I : Type v₁) [Finite I] (L : I → B), ∃ (x : B) (π : ∀ s, x ⟶ L s), AreProjections π) :
-    HasFiniteDirectSums B where
-  exists_isZero := by
-    obtain ⟨x, π, h⟩ := h PEmpty PEmpty.elim
-    exact ⟨x, (IsZero.iff_id_eq_zero _).2 (h.ext PEmpty.rec)⟩
-  nonempty_binaryDirectSum x₁ x₂ := by
-    obtain ⟨x, π, h⟩ := h (ULift Bool) fun s => cond s.down x₁ x₂
-    refine nonempty_binaryDirectSum_of_product (π ⟨true⟩) (π ⟨false⟩) (fun {a} f₁ f₂ => ?_)
-      fun {a} f g e₁ e₂ => ?_
-    · obtain ⟨f, hf⟩ := h.exists_lift (a := a) fun s => match s with
-        | ⟨true⟩ => f₁
-        | ⟨false⟩ => f₂
-      exact ⟨f, hf ⟨true⟩, hf ⟨false⟩⟩
-    · obtain ⟨e, -⟩ := h.exists_iso (f := f) (g := g) fun s => match s with
-        | ⟨true⟩ => e₁
-        | ⟨false⟩ => e₂
-      exact ⟨e⟩
+    HasFiniteSums B := by
+  intro n D
+  obtain ⟨P, π, hπ⟩ := h (ULift (Fin n)) (fun i => D i.down)
+  refine ⟨P, ⟨DirectSum.ofProjections (fun i => π ⟨i⟩) ?_ ?_⟩⟩
+  · intro Z f
+    obtain ⟨g, e⟩ := hπ.exists_lift (a := Z) fun i => f i.down
+    exact ⟨g, fun i => e ⟨i⟩⟩
+  · intro a b e
+    exact ⟨(hπ.exists_iso (f := a) (g := b) fun i => e i.down).choose⟩
 
 end
 
 variable {k : Type w} [Field k] {B : LinearTwoCat.{w, u} k}
 
 /-- Finite families of objects have products that are preserved by strict linear 2-functors. -/
-theorem exists_areProjections [HasFiniteDirectSums B.Obj] {I : Type*} [Finite I] (L : I → B) :
+theorem exists_areProjections (h : HasFiniteSums B.Obj) {I : Type*} [Finite I] (L : I → B) :
     ∃ (x : B) (π : ∀ s, x ⟶ L s), AreProjections π ∧ ∀ {C : LinearTwoCat.{w, u} k} {F : B → C}
       (Φ : LinearTwoFun B C F) [IsLocallyAdditive C.Obj],
         AreProjections fun s => (Φ.map _ _).obj (π s) := by
-  obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin I
-  obtain ⟨S⟩ := FamilyDirectSum.exists_of_hasFiniteDirectSums B.Obj (Fin n) fun j => L (e.symm j)
-  let π : ∀ s, S.pt ⟶ L s := Equiv.piCongrLeft (fun s => S.pt ⟶ L s) e.symm S.π
-  have h (j : Fin n) : π (e.symm j) = S.π j := Equiv.piCongrLeft_apply_apply _ _ _ _
-  refine ⟨S.pt, π, .of_comp e.symm ?_, fun {C F} Φ _ => .of_comp e.symm ?_⟩
-  · simp only [h]
-    exact areProjections_familyDirectSum S
-  · simp only [h]
-    exact areProjections_familyDirectSum (S.map Φ.toPseudofunctor
-      fun a b => (Φ.linear a b).1)
+  obtain ⟨P, ⟨S⟩⟩ := h.exists_directSum L
+  let := Fintype.ofFinite I
+  refine ⟨P, S.π, areProjections_of_productCone S.toProductCone, fun {C F} Φ _ => ?_⟩
+  exact areProjections_of_productCone
+    (S.map Φ.toPseudofunctor fun a b => (Φ.linear a b).1).toProductCone
 
 end CatLib.HigherCategory

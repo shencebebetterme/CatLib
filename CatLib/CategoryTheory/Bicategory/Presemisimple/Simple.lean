@@ -7,7 +7,6 @@ module
 Simple objects of a bicategory: invariance under equivalence, and the identity 1-morphism of a
 simple object of an additive 2-category.
 -/
-public import CatLib.CategoryTheory.Bicategory.DirectSum.Whiskering
 public import CatLib.CategoryTheory.Bicategory.Presemisimple.ZeroObject
 
 @[expose] public section
@@ -78,7 +77,7 @@ is a zero object of its category of 1-endomorphisms. -/
 theorem IsLocallyAdditive.isZeroObject_iff_isZero_id (z : B) :
     IsZeroObject z ↔ IsZero (𝟙 z) :=
   ⟨fun h => h.isZero _, fun h => isZeroObject_of_forall_isZero fun f =>
-    (isZero_comp_right_of_add CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add f h).of_iso (ρ_ f).symm⟩
+    (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft f h).of_iso (ρ_ f).symm⟩
 
 end Additive
 

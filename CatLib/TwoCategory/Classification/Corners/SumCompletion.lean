@@ -86,7 +86,8 @@ theorem IsPremultifusion.isMultifusion_completion {k : Type u} [Field k] [IsAlgC
     (hf' : ∀ {i j : Fin 1} (x y : D.hom i j), ((Φ.fn i j).map x y).Faithful)
     (h₁ : ∀ y y' : D'.hom 0 0, HasFiniteBiproducts (y ⟶ y'))
     (h₂ : ∀ {n : ℕ} (x : Fin n → D.hom 0 0),
-      Nonempty (FamilyDirectSum fun s => (Φ.obj 0 0 (x s) : D'.hom 0 0))) :
+      ∃ P : D'.hom 0 0,
+        Nonempty (CatLib.TwoCategory.DirectSum (fun s => (Φ.obj 0 0 (x s) : D'.hom 0 0)) P)) :
     (Φ.comp (completionInclusion.app D')).IsWeakEquivalence ∧
       (completion.obj D').IsMultifusion := by
   have hΨ := isDenseEmbedding_completionInclusion D'
@@ -96,13 +97,13 @@ theorem IsPremultifusion.isMultifusion_completion {k : Type u} [Field k] [IsAlgC
     exact hD.isFiniteSemisimple x y
   have hE := hΦ.isWeakEquivalence_comp hf hf' (fun x y => (h₀ x y).1.toHasFiniteBiproducts)
     (fun x y => (h₀ x y).1.toIsIdempotentComplete) hΨ
-  refine ⟨hE, hD.isMultifusion hE (fun y y' => ?_) (isIdempotentComplete_completion D')
-    fun x => ?_⟩
-  · have := isIdempotentComplete_completion D' y y'
-    exact hΨ.hasFiniteBiproducts h₁ y y'
-  · obtain ⟨S⟩ := h₂ x
-    exact ⟨S.map (((completionInclusion.app D').fn 0 0).toPseudofunctor) fun a b =>
-      (((completionInclusion.app D').fn 0 0).linear a b).1,
-      fun p M hp => exists_monadSplitting_completion D' S.pt p (M := M) hp⟩
+  have hbi (y y' : (completion.obj D').hom 0 0) : HasFiniteBiproducts (y ⟶ y') :=
+    have := isIdempotentComplete_completion D' y y'
+    hΨ.hasFiniteBiproducts h₁ y y'
+  refine ⟨hE, hD.isMultifusion hE hbi (isIdempotentComplete_completion D') fun x => ?_⟩
+  obtain ⟨P, ⟨S⟩⟩ := h₂ x
+  exact ⟨_, ⟨S.map (((completionInclusion.app D').fn 0 0).toPseudofunctor) fun a b =>
+    (((completionInclusion.app D').fn 0 0).linear a b).1⟩,
+    fun p M hp => exists_monadSplitting_completion D' P p (M := M) hp⟩
 
 end CatLib.HigherCategory.MultifusionClassification

@@ -66,8 +66,11 @@ theorem hasFiniteBiproducts_sums (x y : (sums.obj D).hom i j) : HasFiniteBiprodu
 
 /-- The direct sum of finitely many objects. -/
 def directSum {n : ℕ} (x : Fin n → D.hom i j) :
-    FamilyDirectSum fun s => ((sumsInclusion.app D).obj i j (x s) : (sums.obj D).hom i j) :=
+    CatLib.TwoCategory.DirectSum
+      (fun s => ((sumsInclusion.app D).obj i j (x s) : (sums.obj D).hom i j))
+      (⟨n, x⟩ : Family (D.hom i j)) :=
   let F := (FormalSum.inclusion.app (Family.functor.obj D)).fn i j
-  (Family.directSum ⟨n, x⟩).map F.toPseudofunctor fun a b => (F.linear a b).1
+  letI := hasFiniteBiproducts_sums D (i := i) (j := j)
+  Family.directSum (B := D.hom i j) ⟨n, x⟩ (C := (sums.obj D).hom i j) F
 
 end CatLib.HigherCategory.GrayCategories

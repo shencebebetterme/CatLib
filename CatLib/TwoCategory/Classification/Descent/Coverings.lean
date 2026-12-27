@@ -60,7 +60,7 @@ end
 variable [∀ {p q : P} (u : p ⟶ q), IsIso (Φ.map u)]
 
 /-- Comparisons of products with a coherent section on a covering. -/
-theorem exists_sumMap (h : ∀ p, HasFiniteDirectSums (D.cat p))
+theorem exists_sumMap (h : ∀ p, IsLocallyAdditive (D.cat p))
     {L : (D.restrict (CategoryOfElements.π Φ)).Section} {x : ∀ p, D.cat p}
     {f : ∀ p (s : Φ.obj p), x p ⟶ sheetObj L s} (hf : ∀ p, AreProjections (f p))
     (hf' : ∀ p {C : LinearTwoCat.{w, u} k} {F : D.cat p → C} (G : LinearTwoFun (D.cat p) C F)
@@ -116,12 +116,12 @@ theorem exists_sumComp {L : (D.restrict (CategoryOfElements.π Φ)).Section} {x 
 
 /-- The products of the values of a coherent section on a finite covering form a coherent
 section. -/
-theorem exists_projections [∀ p, Finite (Φ.obj p)] (h : ∀ p, HasFiniteDirectSums (D.cat p))
+theorem exists_projections [∀ p, Finite (Φ.obj p)]
+    (hB : ∀ p, IsLocallyAdditive (D.cat p)) (h : ∀ p, HasFiniteSums (D.cat p))
     (L : (D.restrict (CategoryOfElements.π Φ)).Section) : ∃ (x : D.Section) (f : x.elements Φ ⟶ L),
       ∀ p, AreProjections fun s : Φ.obj p => f.app (Φ.elementsMk p s) := by
-  have (p : P) := h p
-  choose x f hf hf' using fun p => exists_areProjections fun s : Φ.obj p => sheetObj L s
-  choose m hm n using fun {p q : P} (u : p ⟶ q) => exists_sumMap h hf hf' u
+  choose x f hf hf' using fun p => exists_areProjections (h p) fun s : Φ.obj p => sheetObj L s
+  choose m hm n using fun {p q : P} (u : p ⟶ q) => exists_sumMap hB hf hf' u
   choose c hc using fun {p q r : P} (u : p ⟶ q) (v : q ⟶ r) =>
     exists_sumComp (m := fun {p q} u => m u) hf (fun {p q} u {s t} h => (n u h).some) u v
   let X : PreSection D := { obj := x, map := fun u => m u, comp := fun u v => c u v }

@@ -12,9 +12,9 @@ public import CatLib.CategoryTheory.Bicategory.Linear.FiniteSemisimpleTwoCategor
 
 /-! # Finite semisimple 2-categories and splitting separable monads
 
-The classification theorem requires binary direct sums and unital
-separable monad splittings. CatLib gives finite sum diagrams and splittings
-of nonunital 2-condensation monads. Recover the unit after splitting.
+The classification theorem and the decomposition formulation use
+the same finite direct sums. A splitting of the corresponding condensation
+supplies the unital separable monad splitting.
 -/
 
 public section
@@ -35,32 +35,6 @@ theorem IsCondensationComplete.separableMonadsSplit (h : IsCondensationComplete 
 
 variable [∀ X Y : B, Abelian (X ⟶ Y)]
 
-theorem HasFiniteSums.hasFiniteDirectSums [LocallyAdditive B] (s : HasFiniteSums B) :
-    HasFiniteDirectSums B := by
-  let := LocallyAdditive.toIsLocallyAdditive (B := B)
-  refine ⟨?_, ?_⟩
-  · obtain ⟨Z,⟨p⟩⟩ := s 0 Fin.elim0
-    refine ⟨Z,(IsZero.iff_id_eq_zero _).mpr ?_⟩
-    simpa using (p.resolution_total (𝟙 Z)).symm
-  intro X Y
-  let D : Fin 2 → B := ![X,Y]
-  obtain ⟨P,⟨p⟩⟩ := s 2 D
-  let c := p.identityBicone
-  let b : BinaryBicone (p.π 0 ≫ p.ι₀ 0) (p.π 1 ≫ p.ι₀ 1) := {
-    pt := c.pt
-    fst := c.π 0
-    snd := c.π 1
-    inl := c.ι 0
-    inr := c.ι 1
-    inl_fst := by simp
-    inl_snd := by simp
-    inr_fst := by simp
-    inr_snd := by simp }
-  exact ⟨⟨P,p.ι₀ 0,p.ι₀ 1,p.π 0,p.π 1,p.diagonal 0,p.diagonal 1,
-    p.offDiagonal 0 1 (by decide),p.offDiagonal 1 0 (by decide),
-    b,isBinaryBilimitOfTotal b (by simpa only [Fin.sum_univ_two] using! p.identity_total),
-    Iso.refl _⟩⟩
-
 variable (k : Type*) [Field k] [∀ X Y : B, Linear k (X ⟶ Y)]
 
 /-- The original finite list of simple objects covers all equivalence
@@ -71,7 +45,7 @@ theorem FiniteSemisimple.isFiniteSemisimpleTwoCategory [FiniteSemisimple k B] :
   let := LocallyFiniteSemisimple.bicategoryLocallyLinear k (B := B)
   have c := FiniteSemisimple.complete (k := k) (B := B)
   exact ⟨LocallyFiniteSemisimple.homSemisimple k, inferInstance,
-    c.1.hasFiniteDirectSums,IsCondensationComplete.separableMonadsSplit c.2,
+    c.1, IsCondensationComplete.separableMonadsSplit c.2,
     SimpleObjectClass.finite (FiniteSemisimple.finiteSimples (k := k))⟩
 
 end CatLib.TwoCategory

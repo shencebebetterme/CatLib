@@ -39,7 +39,8 @@ theorem exists_completion_of_sums {S : LinearGrayCat.{u, u} k (Fin 1) ⥤ Linear
       (((σ.app D).fn i j).map x y).Full ∧ (((σ.app D).fn i j).map x y).Faithful)
     (h₁ : ∀ D (x y : (S.obj D).hom 0 0), HasFiniteBiproducts (x ⟶ y))
     (h₂ : ∀ (D : LinearGrayCat.{u, u} k (Fin 1)) {n : ℕ} (x : Fin n → D.hom 0 0),
-      Nonempty (FamilyDirectSum fun s => ((σ.app D).obj 0 0 (x s) : (S.obj D).hom 0 0))) :
+      ∃ P : (S.obj D).hom 0 0, Nonempty (CatLib.TwoCategory.DirectSum
+        (fun s => ((σ.app D).obj 0 0 (x s) : (S.obj D).hom 0 0)) P)) :
     ∃ (K : CentralCat.{u, u} k (Fin 1) E ⥤ CentralCat.{u, u} k (Fin 1) E) (η : 𝟭 _ ⟶ K),
       (∀ θ X, K.map ((CentralCat.twist θ).app X) = (CentralCat.twist θ).app (K.obj X)) ∧
       ∀ X, IsPremultifusion X.toGrayCat →
@@ -61,6 +62,6 @@ theorem exists_multifusion_completion :
         LinearGrayCat.Functor.IsWeakEquivalence (η.app X).functor ∧
           (K.obj X).toGrayCat.IsMultifusion :=
   exists_completion_of_sums k E sumsInclusion isAdditivelyDense_sumsInclusion
-    sumsInclusion_bijective (fun D => hasFiniteBiproducts_sums D) fun D _ x => ⟨directSum D x⟩
+    sumsInclusion_bijective (fun D => hasFiniteBiproducts_sums D) fun D _ x => ⟨_, ⟨directSum D x⟩⟩
 
 end CatLib.HigherCategory.MultifusionClassification

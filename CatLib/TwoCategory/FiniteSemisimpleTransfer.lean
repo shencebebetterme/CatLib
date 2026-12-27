@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Sums.Functor
 public import CatLib.TwoCategory.SimpleObjectMap
 public import CatLib.TwoCategory.ObjectEquivalence
 public import CatLib.CategoryTheory.Bicategory.AdjunctionTransport
@@ -66,114 +67,6 @@ variable {k : Type w} [Field k] [∀ a b : B, Preadditive (a ⟶ b)]
   [∀ a b : C, Preadditive (a ⟶ b)] [∀ a b : C, Linear k (a ⟶ b)] [LocallyFiniteLinear k C]
   [∀ a b, (F.mapFunctor a b).Additive]
 
-/-- A biproduct is carried back along a fully faithful additive functor. -/
-theorem exists_bicone_of_map {M N : Type*} [Category M] [Category N] [Preadditive M]
-    [Preadditive N] (P : M ⥤ N) [P.Full] [P.Faithful] [P.Additive] {x y z : M} {X Y : N}
-    (b : BinaryBicone X Y) (hb : b.IsBilimit) (i : P.obj x ≅ X) (j : P.obj y ≅ Y)
-    (l : P.obj z ≅ b.pt) :
-    ∃ b' : BinaryBicone x y, Nonempty b'.IsBilimit ∧ b'.pt = z := by
-  let b' : BinaryBicone x y :=
-    { pt := z
-      fst := P.preimage (l.hom ≫ b.fst ≫ i.inv)
-      snd := P.preimage (l.hom ≫ b.snd ≫ j.inv)
-      inl := P.preimage (i.hom ≫ b.inl ≫ l.inv)
-      inr := P.preimage (j.hom ≫ b.inr ≫ l.inv)
-      inl_fst := P.map_injective (by simp)
-      inl_snd := P.map_injective (by simp)
-      inr_fst := P.map_injective (by simp)
-      inr_snd := P.map_injective (by simp) }
-  refine ⟨b', ⟨isBinaryBilimitOfTotal b' (P.map_injective ?_)⟩, rfl⟩
-  have h := congrArg (fun m => l.hom ≫ m ≫ l.inv) (IsBilimit.binary_total hb)
-  simpa [b', Preadditive.add_comp, Preadditive.comp_add] using h
-
-/-- An additive functor carries a biproduct to one. -/
-theorem exists_bicone_map {M N : Type*} [Category M] [Category N] [Preadditive M]
-    [Preadditive N] (P : M ⥤ N) [P.Additive] {X Y : M} (b : BinaryBicone X Y)
-    (hb : b.IsBilimit) :
-    ∃ b' : BinaryBicone (P.obj X) (P.obj Y), Nonempty b'.IsBilimit ∧ b'.pt = P.obj b.pt := by
-  refine ⟨P.mapBinaryBicone b, ⟨isBinaryBilimitOfTotal _ ?_⟩, rfl⟩
-  change P.map b.fst ≫ P.map b.inl + P.map b.snd ≫ P.map b.inr = 𝟙 (P.obj b.pt)
-  rw [← P.map_comp, ← P.map_comp, ← P.map_add, IsBilimit.binary_total hb, P.map_id]
-
-variable (k) in
-include k he hs in
-/-- A zero object and direct sums are carried back. -/
-theorem hasFiniteDirectSums_of_equivalence [HasFiniteDirectSums C]
-    (hB : ∀ a b : B, HasFiniteBiproducts (a ⟶ b)) : HasFiniteDirectSums B := by
-  refine { homBiproducts := hB, whiskerLeft_add := ?_, add_whiskerRight := ?_,
-           exists_isZero := ?_, nonempty_binaryDirectSum := ?_ }
-  · intro a b c f g h η θ
-    exact CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add f η θ
-  · exact fun η θ h => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight η θ h
-  · obtain ⟨Z, hZ⟩ := HasFiniteDirectSums.exists_isZero (B := C)
-    obtain ⟨a, ⟨e⟩⟩ := hs Z
-    have := he a a
-    refine ⟨a, (IsZero.iff_id_eq_zero _).2 ((F.mapFunctor a a).map_injective ?_)⟩
-    refine IsZero.eq_of_src ?_ _ _
-    refine IsZero.of_iso ?_ (F.mapId a ≪≫ e.unit ≪≫ whiskerRightIso (ρ_ e.hom).symm _)
-    exact CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight e.inv
-      (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft e.hom hZ)
-  · intro X₁ X₂
-    obtain ⟨S⟩ := HasFiniteDirectSums.nonempty_binaryDirectSum (F.obj X₁) (F.obj X₂)
-    obtain ⟨a, ⟨e⟩⟩ := hs S.pt
-    have := he a a
-    have := he a X₁
-    have := he a X₂
-    have := he X₁ a
-    have := he X₂ a
-    let ι₁ := (F.mapFunctor X₁ a).objPreimage (S.ι₁ ≫ e.inv)
-    let ι₂ := (F.mapFunctor X₂ a).objPreimage (S.ι₂ ≫ e.inv)
-    let π₁ := (F.mapFunctor a X₁).objPreimage (e.hom ≫ S.π₁)
-    let π₂ := (F.mapFunctor a X₂).objPreimage (e.hom ≫ S.π₂)
-    let i₁ : F.map ι₁ ≅ S.ι₁ ≫ e.inv := (F.mapFunctor X₁ a).objObjPreimageIso _
-    let i₂ : F.map ι₂ ≅ S.ι₂ ≫ e.inv := (F.mapFunctor X₂ a).objObjPreimageIso _
-    let p₁ : F.map π₁ ≅ e.hom ≫ S.π₁ := (F.mapFunctor a X₁).objObjPreimageIso _
-    let p₂ : F.map π₂ ≅ e.hom ≫ S.π₂ := (F.mapFunctor a X₂).objObjPreimageIso _
-    have into : ∀ {x y : B} {s : F.obj x ⟶ S.pt} {t : S.pt ⟶ F.obj y} {f : x ⟶ a} {g : a ⟶ y},
-        (F.map f ≅ s ≫ e.inv) → (F.map g ≅ e.hom ≫ t) →
-          Nonempty (F.map (f ≫ g) ≅ s ≫ t) := fun {x y s t f g} i p =>
-      ⟨F.mapComp f g ≪≫ whiskerRightIso i _ ≪≫ whiskerLeftIso _ p ≪≫ α_ _ _ _ ≪≫
-        whiskerLeftIso s ((α_ _ _ _).symm ≪≫ whiskerRightIso e.counit t ≪≫ λ_ t)⟩
-    obtain ⟨j₁⟩ := into i₁ p₁
-    obtain ⟨j₂⟩ := into i₂ p₂
-    obtain ⟨j₁₂⟩ := into i₁ p₂
-    obtain ⟨j₂₁⟩ := into i₂ p₁
-    have hz : ∀ {x y : B} {f : x ⟶ y} {h : F.obj x ⟶ F.obj y},
-        (F.map f ≅ h) → IsZero h → IsZero f := fun {x y f h} i hh =>
-      haveI := he x y
-      (IsZero.iff_id_eq_zero _).2 ((F.mapFunctor x y).map_injective ((hh.of_iso i).eq_of_src _ _))
-    let Φ : (S.pt ⟶ S.pt) ⥤ (F.obj a ⟶ F.obj a) :=
-      precomp S.pt e.hom ⋙ postcomp (F.obj a) e.inv
-    have : Φ.Additive := ⟨fun {f g η θ} => by
-      change (e.hom ◁ (η + θ)) ▷ e.inv = (e.hom ◁ η) ▷ e.inv + (e.hom ◁ θ) ▷ e.inv
-      rw [CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight]⟩
-    obtain ⟨b, ⟨hb⟩, hpt⟩ := exists_bicone_map Φ S.bicone S.isBilimit
-    have back : ∀ {y : B} {s : F.obj y ⟶ S.pt} {t : S.pt ⟶ F.obj y} {f : y ⟶ a} {g : a ⟶ y},
-        (F.map f ≅ s ≫ e.inv) → (F.map g ≅ e.hom ≫ t) →
-          Nonempty (F.map (g ≫ f) ≅ Φ.obj (t ≫ s)) := fun {y s t f g} i p =>
-      ⟨F.mapComp g f ≪≫ whiskerRightIso p _ ≪≫ whiskerLeftIso _ i ≪≫
-        (α_ _ _ _).symm ≪≫ whiskerRightIso (α_ _ _ _) _⟩
-    obtain ⟨m₁⟩ := back i₁ p₁
-    obtain ⟨m₂⟩ := back i₂ p₂
-    let l : F.map (𝟙 a) ≅ b.pt := F.mapId a ≪≫ e.unit ≪≫
-      whiskerRightIso ((ρ_ e.hom).symm ≪≫ whiskerLeftIso e.hom S.biconeIso.symm) e.inv ≪≫
-      eqToIso hpt.symm
-    obtain ⟨b', ⟨hb'⟩, hpt'⟩ :=
-      exists_bicone_of_map (F.mapFunctor a a) (x := π₁ ≫ ι₁) (y := π₂ ≫ ι₂) b hb m₁ m₂ l
-    exact ⟨{
-      pt := a
-      ι₁ := ι₁
-      ι₂ := ι₂
-      π₁ := π₁
-      π₂ := π₂
-      ιπ₁ := (nonempty_iso_of_map F he (j₁ ≪≫ S.ιπ₁ ≪≫ (F.mapId X₁).symm)).some
-      ιπ₂ := (nonempty_iso_of_map F he (j₂ ≪≫ S.ιπ₂ ≪≫ (F.mapId X₂).symm)).some
-      isZero_ι₁_π₂ := hz j₁₂ S.isZero_ι₁_π₂
-      isZero_ι₂_π₁ := hz j₂₁ S.isZero_ι₂_π₁
-      bicone := b'
-      isBilimit := hb'
-      biconeIso := eqToIso hpt' }⟩
-
 variable [∀ a b, (F.mapFunctor a b).Linear k]
 
 omit [LocallyFiniteLinear k B] [LocallyFiniteLinear k C] in
@@ -193,10 +86,10 @@ theorem isFiniteSemisimpleTwoCategory_of_equivalence (hC : IsFiniteSemisimpleTwo
     IsFiniteSemisimpleTwoCategory B k where
   isFiniteSemisimple := isFiniteSemisimple_hom_of_equivalence F he hC.isFiniteSemisimple
   adjoints := .of_forall fun f => HasBothAdjoints.of_map F he (hC.adjoints.both (F.map f))
-  hasFiniteDirectSums :=
-    haveI := hC.hasFiniteDirectSums
-    hasFiniteDirectSums_of_equivalence F he hs k fun a b =>
+  hasFiniteSums :=
+    haveI (a b : B) :=
       (isFiniteSemisimple_hom_of_equivalence F he hC.isFiniteSemisimple a b).1.toHasFiniteBiproducts
+    (show IsBiequivalence F from ⟨he, hs⟩).hasFiniteSums hC.hasFiniteSums
   separableMonadsSplit := separableMonadsSplit_of_equivalence F he hs hC.separableMonadsSplit
   finite_equivalenceClasses :=
     have := hC.finite_equivalenceClasses

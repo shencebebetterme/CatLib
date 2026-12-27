@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Sums.Binary
 public import CatLib.CategoryTheory.Semisimple.Product
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
 public import CatLib.CategoryTheory.Semisimple.Abelian.Indecomposable
@@ -24,7 +25,7 @@ object there.
 
 * `CategoryTheory.SemisimpleModuleCat.prodObj`: the product.
 * `CategoryTheory.SemisimpleModuleCat.binaryDirectSum`: it is a direct sum.
-* `CategoryTheory.SemisimpleModuleCat.hasFiniteDirectSums`: the bicategory has finite direct
+* `CategoryTheory.SemisimpleModuleCat.hasFiniteSums`: the bicategory has finite direct
   sums, granted local linearity and biproducts of module functors.
 -/
 
@@ -305,30 +306,27 @@ noncomputable def idBicone : BinaryBicone (fst M N ≫ inl M N) (snd M N ≫ inr
     inr_snd := hom₂_ext fun _ => Prod.ext ((isZero_zero _).eq_of_src _ _) (Category.comp_id _) }
 
 /-- The product is a direct sum in the bicategory of finite semisimple module categories. -/
-noncomputable def binaryDirectSum : BinaryDirectSum M N :=
+noncomputable def binaryDirectSum
+    [∀ X Y : SemisimpleModuleCat.{v, u} k A, HasFiniteBiproducts (X ⟶ Y)] :
+    CatLib.TwoCategory.DirectSum ![M, N] (prodObj M N) := by
   haveI := hasZeroObject_carrier M
   haveI := hasZeroObject_carrier N
-  { pt := prodObj M N
-    ι₁ := inl M N
-    ι₂ := inr M N
-    π₁ := fst M N
-    π₂ := snd M N
-    ιπ₁ := RightModuleFunctor.isoMk (Iso.refl _) fun m a => by
-      change 𝟙 _ ⊵ᵣ a ≫ 𝟙 _ = (𝟙 _ ≫ 𝟙 _) ≫ 𝟙 _
-      simp
-    ιπ₂ := RightModuleFunctor.isoMk (Iso.refl _) fun m a => by
-      change 𝟙 _ ⊵ᵣ a ≫ 𝟙 _ = (𝟙 _ ≫ 𝟙 _) ≫ 𝟙 _
-      simp
-    isZero_ι₁_π₂ := isZero_of_forall_isZero _ fun _ => isZero_zero _
-    isZero_ι₂_π₁ := isZero_of_forall_isZero _ fun _ => isZero_zero _
-    bicone := idBicone M N
-    isBilimit := isBinaryBilimitOfTotal _ (hom₂_ext fun X => by
-      refine Prod.ext ?_ ?_
-      · change 𝟙 X.1 ≫ 𝟙 X.1 + (0 : X.1 ⟶ (0 : M.carrier)) ≫ (0 : (0 : M.carrier) ⟶ X.1) = 𝟙 X.1
-        rw [Category.comp_id, comp_zero, add_zero]
-      · change (0 : X.2 ⟶ (0 : N.carrier)) ≫ (0 : (0 : N.carrier) ⟶ X.2) + 𝟙 X.2 ≫ 𝟙 X.2 = 𝟙 X.2
-        rw [Category.comp_id, comp_zero, zero_add])
-    biconeIso := Iso.refl _ }
+  haveI := locallyLinear (k := k) (A := A)
+  let b := idBicone M N
+  refine CatLib.TwoCategory.DirectSum.binary (fst M N) (snd M N) (inl M N) (inr M N)
+    (RightModuleFunctor.isoMk (Iso.refl _) fun m a => ?_)
+    (RightModuleFunctor.isoMk (Iso.refl _) fun m a => ?_)
+    (isZero_of_forall_isZero _ fun _ => isZero_zero _)
+    (isZero_of_forall_isZero _ fun _ => isZero_zero _) b.fst b.snd b.inl b.inr ?_
+  · change 𝟙 _ ⊵ᵣ a ≫ 𝟙 _ = (𝟙 _ ≫ 𝟙 _) ≫ 𝟙 _
+    simp
+  · change 𝟙 _ ⊵ᵣ a ≫ 𝟙 _ = (𝟙 _ ≫ 𝟙 _) ≫ 𝟙 _
+    simp
+  · refine hom₂_ext fun X => Prod.ext ?_ ?_
+    · change 𝟙 X.1 ≫ 𝟙 X.1 + (0 : X.1 ⟶ (0 : M.carrier)) ≫ (0 : (0 : M.carrier) ⟶ X.1) = 𝟙 X.1
+      rw [Category.comp_id, comp_zero, add_zero]
+    · change (0 : X.2 ⟶ (0 : N.carrier)) ≫ (0 : (0 : N.carrier) ⟶ X.2) + 𝟙 X.2 ≫ 𝟙 X.2 = 𝟙 X.2
+      rw [Category.comp_id, comp_zero, zero_add]
 
 variable (k A) in
 /-- The zero category as a module category. -/
@@ -345,13 +343,12 @@ noncomputable abbrev zeroObj : SemisimpleModuleCat.{v, u} k A where
 variable (k A) in
 /-- The bicategory of finite semisimple module categories has a zero object and direct sums,
 its categories of 1-morphisms having finite biproducts. -/
-theorem hasFiniteDirectSums
+theorem hasFiniteSums
     (hbi : ∀ M N : SemisimpleModuleCat.{v, u} k A, HasFiniteBiproducts (M ⟶ N)) :
-    HasFiniteDirectSums (SemisimpleModuleCat.{v, u} k A) where
-  homBiproducts := hbi
-  whiskerLeft_add := (locallyLinear (k := k) (A := A)).whiskerLeft_add
-  add_whiskerRight := (locallyLinear (k := k) (A := A)).add_whiskerRight
-  exists_isZero := ⟨zeroObj k A, isZero_of_forall_isZero _ fun X => CatLib.TensorCategory.ZeroCat.isZero X⟩
-  nonempty_binaryDirectSum M N := ⟨binaryDirectSum M N⟩
+    CatLib.TwoCategory.HasFiniteSums (SemisimpleModuleCat.{v, u} k A) := by
+  have := locallyLinear (k := k) (A := A)
+  exact .of_zero_binary
+    ⟨zeroObj k A, isZero_of_forall_isZero _ fun X => CatLib.TensorCategory.ZeroCat.isZero X⟩
+    (fun M N => ⟨_, ⟨(binaryDirectSum M N).toProductCone⟩⟩)
 
 end CategoryTheory.SemisimpleModuleCat

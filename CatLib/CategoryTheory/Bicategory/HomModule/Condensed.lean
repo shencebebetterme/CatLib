@@ -4,7 +4,7 @@ Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
 public import CatLib.TwoCategory.Condensation.Biproduct
-public import CatLib.CategoryTheory.Bicategory.DirectSum.Family
+public import CatLib.TwoCategory.Sums
 public import CatLib.CategoryTheory.Semisimple.EndSimple
 public import CatLib.CategoryTheory.Bicategory.Presemisimple.ScalarEnd
 public import CatLib.TensorCategory.Module.SeparabilitySection
@@ -168,7 +168,7 @@ theorem exists_forall_simple_retract :
       ∃ (ι : s ⟶ a) (ρ : a ⟶ s), Nonempty (ι ≫ ρ ≅ 𝟙 s) := by
   obtain ⟨n, D, _, cover⟩ :=
     CatLib.TwoCategory.SimpleObjectClass.finite_iff.mp hB.finite_equivalenceClasses
-  obtain ⟨a, ha⟩ := hB.hasFiniteDirectSums.exists_retract_family D
+  obtain ⟨a, ha⟩ := hB.hasFiniteSums.exists_retract_family D
   refine ⟨a, fun s hs => ?_⟩
   obtain ⟨i, ⟨e⟩⟩ := cover s hs
   obtain ⟨ι, π, ⟨d⟩⟩ := ha i

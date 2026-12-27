@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Sums
 public import CatLib.TwoCategory.SimpleObjectClass
 public import CatLib.TwoCategory.Condensation.Splitting
 public import CatLib.CategoryTheory.Bicategory.Linear.PresemisimpleTwoCategory
@@ -58,10 +59,17 @@ structure IsFiniteSemisimpleTwoCategory [LocallyFiniteLinear k B] : Prop where
   /-- Every 1-morphism has a left and a right adjoint. -/
   adjoints : CatLib.TwoCategory.HasAdjoints B
   /-- There are a zero object and direct sums of objects. -/
-  hasFiniteDirectSums : HasFiniteDirectSums B
+  hasFiniteSums : CatLib.TwoCategory.HasFiniteSums B
   /-- Separable monads split. -/
   separableMonadsSplit : SeparableMonadsSplit B
   /-- There are finitely many simple objects up to equivalence. -/
   finite_equivalenceClasses : Finite (CatLib.TwoCategory.SimpleObjectClass B)
+
+variable {k B} in
+/-- The finite biproducts in every hom category are already part of
+local finite semisimplicity. -/
+theorem IsFiniteSemisimpleTwoCategory.isLocallyAdditive [LocallyFiniteLinear k B]
+    (h : IsFiniteSemisimpleTwoCategory B k) : IsLocallyAdditive B where
+  homBiproducts a b := (h.isFiniteSemisimple a b).1.toHasFiniteBiproducts
 
 end CategoryTheory.Bicategory

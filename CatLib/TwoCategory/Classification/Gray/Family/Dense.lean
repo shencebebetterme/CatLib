@@ -6,7 +6,7 @@ module
 /-
 The finite families of objects of a linear Gray category are direct sums of its objects.
 -/
-public import CatLib.CategoryTheory.Bicategory.DirectSum.Family
+public import CatLib.TwoCategory.Sums.Functor
 public import CatLib.TwoCategory.Classification.Centre.Extended
 public import CatLib.TwoCategory.Classification.Gray.Family.Inclusion
 
@@ -14,8 +14,7 @@ public import CatLib.TwoCategory.Classification.Gray.Family.Inclusion
 /-!
 # Finite families are direct sums
 
-* `CatLib.HigherCategory.GrayCategories.Family.directSum X`: a finite family of objects is their direct
-  sum.
+* `CatLib.HigherCategory.GrayCategories.Family.directSum`: formal families give sums in the additive completion.
 * `CatLib.HigherCategory.GrayCategories.Family.isAdditivelyDense_inclusion`: the inclusion of a linear
   Gray category in its finite families is additively dense.
 -/
@@ -102,19 +101,17 @@ theorem counit_comp_unit (X : Family B) (s : Fin X.card) :
     exact h₁.trans h₂
   exact (Hom.comp_apply (counit X s) (unit X s) h e h').trans (eqToHom_trans _ _)
 
-/-- A finite family of objects is their direct sum. -/
-noncomputable def directSum (X : Family B) :
-    FamilyDirectSum (B := (core B).toTwoCat.Obj) fun s => single (X.obj s) where
-  pt := X
-  π := proj X
-  incl := inj X
-  unit s := eqToIso (C := Hom _ _) (inj_mul_proj X s)
-  orth {s t} h := Hom.isZero (F := (inj X s).mul (proj X t)) fun _ _ ⟨_, h₁, h₂⟩ =>
-    h (h₁.trans h₂)
-  split := unit X
-  merge := counit X
-  merge_split := counit_comp_unit X
-  total := sum_unit_counit X
+/-- A formal family becomes the direct sum of its entries after applying
+an additive pseudofunctor to a bicategory with local biproducts. -/
+noncomputable def directSum (X : Family B) {C : LinearTwoCat.{w, u} k}
+    [∀ a b : C, HasFiniteBiproducts (a ⟶ b)]
+    {f : (core B).toTwoCat → C} (F : LinearTwoFun (core B).toTwoCat C f) :
+    CatLib.TwoCategory.DirectSum (B := C.Obj) (fun s => f (single (X.obj s))) (f X) :=
+  CatLib.TwoCategory.DirectSum.mapResolution (B := (core B).toTwoCat.Obj) (C := C.Obj)
+    (P := X) (D := fun s => single (X.obj s)) F.toPseudofunctor (fun a b => (F.linear a b).1)
+    (proj X) (inj X) (fun s => eqToIso (C := Hom _ _) (inj_mul_proj X s))
+    (fun s t h => Hom.isZero (F := (inj X s).mul (proj X t)) fun _ _ ⟨_, h₁, h₂⟩ =>
+      h (h₁.trans h₂)) (unit X) (counit X) (sum_unit_counit X)
 
 /-- A matrix with at most one row and at most one column is a sum of 1-morphisms of `B`. -/
 theorem exists_sum {x y : B} (F : Hom (single x) (single y)) :

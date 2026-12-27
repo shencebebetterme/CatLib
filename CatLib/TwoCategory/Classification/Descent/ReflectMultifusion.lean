@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.CategoryTheory.Bicategory.DirectSum.Family
+public import CatLib.TwoCategory.Sums
 /-
 Linear Gray monoids with multifusion base changes are multifusion.
 -/
@@ -50,7 +50,7 @@ complete and has adjoints and duals. -/
 theorem HasBaseChanges.isMultifusion (h : HasBaseChanges X)
     (h₁ : ∀ x y : X.toGrayCat.hom 0 0, HasFiniteBiproducts (x ⟶ y) ∧ IsIdempotentComplete (x ⟶ y))
     (h₂ : ∀ {x y : X.toGrayCat.hom 0 0} (f : x ⟶ y), Bicategory.HasBothAdjoints f)
-    (h₃ : Bicategory.HasFiniteDirectSums (X.toGrayCat.hom 0 0).Obj)
+    (h₃ : CatLib.TwoCategory.HasFiniteSums (X.toGrayCat.hom 0 0).Obj)
     (h₄ : Bicategory.SeparableMonadsSplit (X.toGrayCat.hom 0 0).Obj) (h₅ : X.toGrayCat.HasDuals) :
     X.toGrayCat.IsMultifusion := by
   have hB (x y : X.toGrayCat.hom 0 0) : Linear.IsFiniteSemisimple k (x ⟶ y) :=

@@ -104,13 +104,14 @@ theorem Section.areProjections {I : Type*} {y : D.Section} {z : I → D.Section}
     exact ⟨f, hf⟩
 
 /-- A family of coherent sections has a product if the families of values have direct sums. -/
-theorem Section.exists_areProjections (h : ∀ p, HasFiniteDirectSums (D.cat p)) {I : Type u}
+theorem Section.exists_areProjections
+    (hB : ∀ p, IsLocallyAdditive (D.cat p)) (h : ∀ p, HasFiniteSums (D.cat p)) {I : Type u}
     [Finite I] (X : I → D.Section) :
     ∃ (x : D.Section) (π : ∀ i, x ⟶ X i), AreProjections π := by
   have (p : P) : Finite (((Functor.const P).obj I).obj p) := inferInstanceAs (Finite I)
   have {p q : P} (u : p ⟶ q) : IsIso (((Functor.const P).obj I).map u) :=
     inferInstanceAs (IsIso (𝟙 I))
-  obtain ⟨x, f, hf⟩ := exists_projections h (ofFamily X)
+  obtain ⟨x, f, hf⟩ := exists_projections hB h (ofFamily X)
   let π (i : I) : x ⟶ X i :=
     { app := fun p => f.app (Functor.elementsMk _ p i)
       naturality := fun {p q} u => f.naturality (Functor.Elements.homMk
@@ -124,30 +125,32 @@ theorem Section.exists_areProjections (h : ∀ p, HasFiniteDirectSums (D.cat p))
 variable (D)
 
 /-- Coherent sections have direct sums if their values do. -/
-theorem hasFiniteDirectSums (h : ∀ p, HasFiniteDirectSums (D.cat p)) :
-    HasFiniteDirectSums D.Section :=
+theorem hasFiniteSums
+    (hB : ∀ p, IsLocallyAdditive (D.cat p)) (h : ∀ p, HasFiniteSums (D.cat p)) :
+    HasFiniteSums D.Section :=
   have : IsLocallyAdditive D.Section :=
     { homBiproducts := fun x y => Section.hasFiniteBiproducts D x y fun p =>
-        (h p).homBiproducts _ _
+        (hB p).homBiproducts _ _
       whiskerLeft_add := fun _ _ _ _ _ => Section.hom₂_ext fun _ =>
         CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add _ _ _
       add_whiskerRight := fun _ _ _ => Section.hom₂_ext fun _ =>
         CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ _ }
-  hasFiniteDirectSums_of_projections fun _ _ X => Section.exists_areProjections h X
+  hasFiniteSums_of_projections fun _ _ X => Section.exists_areProjections hB h X
 
 variable (Φ : P ⥤ Type u) [∀ p, Finite (Φ.obj p)] [∀ {p q : P} (u : p ⟶ q), IsIso (Φ.map u)]
 
 /-- The sum over the sheets of a coherent section on a finite covering. -/
-theorem exists_section_of_covering (h : ∀ p, HasFiniteDirectSums (D.cat p))
+theorem exists_section_of_covering
+    (hB : ∀ p, IsLocallyAdditive (D.cat p)) (h : ∀ p, HasFiniteSums (D.cat p))
     (L : (D.restrict (CategoryOfElements.π Φ)).Section) :
     ∃ x : D.Section, ∀ e : Φ.Elements, ∃ (i : L.obj e ⟶ x.obj e.1) (r : x.obj e.1 ⟶ L.obj e),
       Nonempty (i ≫ r ≅ 𝟙 (L.obj e)) := by
   classical
-  obtain ⟨x, f, hf⟩ := exists_projections h L
+  obtain ⟨x, f, hf⟩ := exists_projections hB h L
   refine ⟨x, ?_⟩
   rintro @⟨p, s⟩
   have (t : Φ.obj p) : Nonempty (sheetObj L s ⟶ sheetObj L t) :=
-    have := (h p).homBiproducts (sheetObj L s) (sheetObj L t)
+    have := (hB p).homBiproducts (sheetObj L s) (sheetObj L t)
     ⟨(HasZeroObject.zero (C := sheetObj L s ⟶ sheetObj L t)).choose⟩
   let ρ (t : Φ.obj p) : sheetObj L s ⟶ sheetObj L t :=
     if h : s = t then eqToHom (congrArg (sheetObj L) h) else (this t).some

@@ -4,7 +4,7 @@ Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
 public import CatLib.TwoCategory.Condensation.Map
-public import CatLib.CategoryTheory.Bicategory.DirectSum.Family
+public import CatLib.TwoCategory.Sums
 /-
 Weak equivalences out of finite semisimple 2-categories are surjective on objects up to equivalence.
 -/
@@ -91,7 +91,7 @@ theorem exists_equivalence_of_generates {Φ : B → C} (F : LinearTwoFun B C Φ)
     (hadj : ∀ {x y : C} (f : x ⟶ y), HasBothAdjoints f) {y : C} (hy : C.IsCondensate Φ y) :
     ∃ x : B, Nonempty (Bicategory.Equivalence (Φ x) y) := by
   obtain ⟨n, a, f, g, s, r, hsr⟩ := hy
-  obtain ⟨X, hX⟩ := hB.hasFiniteDirectSums.exists_retract_family a
+  obtain ⟨X, hX⟩ := hB.hasFiniteSums.exists_retract_family a
   have h₀ : C.IsCondensate (fun i => Φ (a i)) y := ⟨n, id, f, g, s, r, hsr⟩
   have h₁ : C.IsCondensate (fun _ : PUnit.{1} => Φ X) y := by
     apply h₀.trans

@@ -83,7 +83,8 @@ theorem generates_section (hD : ∀ {p q} (u : p ⟶ q), (D.fn u).IsEquivalence)
     obtain ⟨e', -, -, ⟨ε⟩⟩ := he.exists_inverse
     exact isCondensate_of_iso L ε
   have g₂ : (D'.cat p).Generates fun L : D'.Section => L.obj p := g₁.trans fun L => by
-    obtain ⟨x, hx⟩ := D'.exists_section_of_covering Φ (fun p => (h _).hasFiniteDirectSums) L
+    obtain ⟨x, hx⟩ := D'.exists_section_of_covering Φ
+      (fun _ => (h _).isLocallyAdditive) (fun _ => (h _).hasFiniteSums) L
     obtain ⟨i, r, ⟨ε⟩⟩ := hx e₀
     exact isCondensate_of_iso x ε
   refine g₂.trans fun L => ?_
