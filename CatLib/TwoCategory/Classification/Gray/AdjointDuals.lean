@@ -160,9 +160,9 @@ theorem isLocallyFinite_iff_unit (h : IsAdjointPair x y) (w : D.hom j i) :
   have := isEquivalence_toPairing w h
   obtain ⟨_, _⟩ := (D.right x).linear w y
   have : (postcomp (D.tensor w x) ev).Additive :=
-    ⟨fun {_ _ _ _} => LocallyLinear.add_whiskerRight (k := k) _ _ _⟩
+    ⟨fun {_ _ _ _} => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ _⟩
   have : (postcomp (D.tensor w x) ev).Linear k :=
-    ⟨fun _ _ => LocallyLinear.smul_whiskerRight (k := k) _ _ _⟩
+    ⟨fun _ _ => CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (k := k) _ _ _⟩
   have : (toPairing ev w).asEquivalence.functor.Additive :=
     inferInstanceAs ((D.right x).map w y ⋙ postcomp _ ev).Additive
   have : (toPairing ev w).asEquivalence.functor.Linear k :=

@@ -99,7 +99,7 @@ theorem isSeparableMonad_retractId (hiq : i ≫ q = 𝟙 p) :
 end Retract
 
 variable [∀ a b : B, Preadditive (a ⟶ b)] {k : Type w} [Field k]
-  [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
+  [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
 
 section Splitting
 
@@ -116,8 +116,8 @@ theorem simple_id_of_splitting (hc : Linear.IsFiniteSemisimple k (c ⟶ c)) (hp 
   have hid : Φ (𝟙 _) = 𝟙 p := by simp [Φ]
   have hsmul (t : k) : Φ (t • 𝟙 _) = t • 𝟙 p := by
     rw [← hid]
-    simp only [Φ, LocallyLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul,
-      LocallyLinear.whiskerLeft_smul]
+    simp only [Φ, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul,
+      CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul]
   have hinj {θ θ' : 𝟙 c ⟶ 𝟙 c} (h : Φ θ = Φ θ') : θ = θ' := by
     simp only [Φ, cancel_epi, cancel_mono] at h
     have h₁ := eq_of_whiskerLeft_eq_of_section s ε hsε h
@@ -266,7 +266,7 @@ theorem exists_forall_retract [IsAlgClosed k] :
   refine ⟨⨁ l, ⨁ r, ∑ j, η j, ∑ j, ε j, ?_⟩
   rw [Preadditive.sum_comp]
   have hzero {x y z : B} (g : x ⟶ y) (h h' : y ⟶ z) : g ◁ (0 : h ⟶ h') = 0 := by
-    have := LocallyLinear.whiskerLeft_smul g (0 : k) (0 : h ⟶ h')
+    have := CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul g (0 : k) (0 : h ⟶ h')
     rwa [zero_smul, zero_smul] at this
   have hne {i j : Fin n} (hij : i ≠ j) : η i ≫ ε j = 0 := by
     simp only [η, ε, Category.assoc]

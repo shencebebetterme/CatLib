@@ -139,8 +139,8 @@ theorem sum_dim_mul_dim_dual [CharZero k] (O : ObjectFamily B) {Y : B} (hY : IsS
       fun i => by
     split_ifs with hi
     · have hdim : homDim k (O.obj i) Y = ∑ l, squaredNorm k ((G i).hom l) :=
-        homDim_eq_sum k (fun p _ _ t η => LocallyLinear.whiskerLeft_smul p t η)
-          (fun t η r => LocallyLinear.smul_whiskerRight t η r) (G i).hom (G i).simple
+        homDim_eq_sum k (fun p _ _ t η => CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul p t η)
+          (fun t η r => CatLib.TwoCategory.LocallyLinear.smul_whiskerRight t η r) (G i).hom (G i).simple
           (G i).eq_of_iso (G i).exists_iso
           (fun l φ => have := (G i).simple l; h.exists_eq_smul_id _ φ)
       have hsame : SameComponent (s i) ⟨Y, hY⟩ :=

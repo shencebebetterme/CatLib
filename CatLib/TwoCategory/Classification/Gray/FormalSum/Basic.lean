@@ -43,9 +43,9 @@ abbrev horiz (x y z : B) : Biadditive (x ⟶ y) (y ⟶ z) (x ⟶ z) where
   map_id f g := by rw [id_whiskerRight, whiskerLeft_id, Category.comp_id]
   map_comp θ θ' κ κ' := by simp [whisker_exchange_assoc]
   map_add_left θ θ' κ := by
-    rw [LocallyLinear.add_whiskerRight (k := k), Preadditive.add_comp]
+    rw [CatLib.TwoCategory.LocallyAdditive.add_whiskerRight, Preadditive.add_comp]
   map_add_right θ κ κ' := by
-    rw [LocallyLinear.whiskerLeft_add (k := k), Preadditive.comp_add]
+    rw [CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.comp_add]
 
 /-- Matrices between equal formal sums are equal if their entries are. -/
 theorem heq_of_entry {F G F' G' : FormalSum (x ⟶ y)} {θ : F ⟶ G} {θ' : F' ⟶ G'} (hF : F = F')
@@ -117,7 +117,7 @@ end
 def core (B : LinearTwoCat.{w, u} k) : TwoCatCore.{w, u} k where
   Obj := B
   Hom x y := FormalSum (x ⟶ y)
-  homFinite x y := homFinite (LocallyLinear.homFinite x y)
+  homFinite x y := homFinite (LocallyFiniteLinear.homFinite x y)
   one x := ⟨1, fun _ => 𝟙 x⟩
   mul := (horiz _ _ _).prod
   one_mul := one_prod
@@ -131,10 +131,10 @@ def core (B : LinearTwoCat.{w, u} k) : TwoCatCore.{w, u} k where
   right_comp θ θ' G := by rw [← Biadditive.prodMap_comp, Category.comp_id]
   left_add F _ _ := (horiz _ _ _).prodMap_add_right (𝟙 F)
   left_smul F _ _ c κ := hom_ext fun _ _ =>
-    (congrArg (_ ≫ ·) (LocallyLinear.whiskerLeft_smul _ c _)).trans (Linear.comp_smul _ _ _ _ c _)
+    (congrArg (_ ≫ ·) (CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul _ c _)).trans (Linear.comp_smul _ _ _ _ c _)
   right_add θ θ' G := (horiz _ _ _).prodMap_add_left θ θ' (𝟙 G)
   right_smul c θ G := hom_ext fun _ _ =>
-    (congrArg (· ≫ _) (LocallyLinear.smul_whiskerRight c _ _)).trans (Linear.smul_comp _ _ _ c _ _)
+    (congrArg (· ≫ _) (CatLib.TwoCategory.LocallyLinear.smul_whiskerRight c _ _)).trans (Linear.smul_comp _ _ _ c _ _)
   exchange θ κ := by
     rw [← Biadditive.prodMap_comp, ← Biadditive.prodMap_comp, Category.comp_id, Category.id_comp,
       Category.comp_id, Category.id_comp]

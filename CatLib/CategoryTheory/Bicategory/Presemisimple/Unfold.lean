@@ -22,13 +22,13 @@ open Limits
 namespace Bicategory
 
 variable {k : Type w'} [Field k] {B : Type u} [Bicategory.{w, v} B]
-  [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
+  [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
 
 /-- A presemisimple 2-category is a locally semisimple bicategory. -/
 theorem Presemisimple.isLocallySemisimple (h : Presemisimple k B) : IsLocallySemisimple B :=
   { homBiproducts := fun a b => (h.1 a b).toHasFiniteBiproducts
-    whiskerLeft_add := LocallyLinear.whiskerLeft_add (k := k)
-    add_whiskerRight := LocallyLinear.add_whiskerRight (k := k)
+    whiskerLeft_add := CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add
+    add_whiskerRight := CatLib.TwoCategory.LocallyAdditive.add_whiskerRight
     isSemisimpleCategory := h.1 }
 
 /-- Every 1-morphism of a presemisimple 2-category has a right adjoint. -/

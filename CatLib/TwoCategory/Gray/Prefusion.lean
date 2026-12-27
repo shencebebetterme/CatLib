@@ -66,7 +66,7 @@ semisimple, and the simple objects fall into finitely many classes under equival
 
 See more: douglas-reutter-fusion-2-categories-4-manifolds p.37 -/
 structure IsPrefusion (M : TensorActions B) : Prop where
-  locallyLinear : LocallyLinear k B
+  locallyLinear : LocallyFiniteLinear k B
   isPresemisimple : Presemisimple k B
   isFiniteSemisimpleCategory (A X : B) : Linear.IsFiniteSemisimple k (A ⟶ X)
   finite_simple :
@@ -128,7 +128,7 @@ theorem backTrace_add {A X : B} {f : A ⟶ X} (α β : f ⟶ f) :
     V.backTrace (α + β) = V.backTrace α + V.backTrace β := by
   have := h.locallyLinear
   simp only [Pivotal.backTrace, PlanarPivotal.rightTrace, h.tensorRight_map_add,
-    LocallyLinear.add_whiskerRight (k := k), LocallyLinear.whiskerLeft_add (k := k),
+    CatLib.TwoCategory.LocallyAdditive.add_whiskerRight, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add,
     Preadditive.add_comp, Preadditive.comp_add]
 
 include h in
@@ -137,7 +137,7 @@ theorem backTrace_smul {A X : B} {f : A ⟶ X} (r : k) (α : f ⟶ f) :
     V.backTrace (r • α) = r • V.backTrace α := by
   have := h.locallyLinear
   simp only [Pivotal.backTrace, PlanarPivotal.rightTrace, h.tensorRight_map_smul,
-    LocallyLinear.smul_whiskerRight, LocallyLinear.whiskerLeft_smul, Linear.smul_comp,
+    CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.smul_comp,
     Linear.comp_smul]
 
 variable [IsAlgClosed k]

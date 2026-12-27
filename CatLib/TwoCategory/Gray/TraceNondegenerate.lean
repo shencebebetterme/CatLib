@@ -81,7 +81,7 @@ theorem rightTrace_id_ne_zero {Y : B} (g : Y ⟶ M.tensorUnit)
   -- the adjunction makes the space of `y` a line, spanned by the counit
   let e := (P.adj g).homEquiv₁ (g := g) (h := 𝟙 M.tensorUnit)
   have hsmul : ∀ (c : k) β, e.symm (c • β) = c • e.symm β := fun c β => by
-    simp [e, Adjunction.homEquiv₁_symm_apply, LocallyLinear.whiskerLeft_smul, Linear.comp_smul]
+    simp [e, Adjunction.homEquiv₁_symm_apply, CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.comp_smul]
   obtain ⟨a, ha⟩ := hg (e.symm y ≫ (ρ_ g).hom)
   obtain ⟨b, hb⟩ := hg (e.symm (P.adj g).counit ≫ (ρ_ g).hom)
   have hb0 : b ≠ 0 := by
@@ -109,7 +109,7 @@ theorem dim_ne_zero {A X : B} (f : A ⟶ X) [Simple f] : h.dim V f ≠ 0 := by
   have hsmul : ∀ c : k, F.map (c • 𝟙 f) = c • 𝟙 (F.obj f) := fun c => by
     rw [← F.map_id]
     change (M.tensorRight _).map (c • 𝟙 f) ▷ V.ev X = c • ((M.tensorRight _).map (𝟙 f) ▷ V.ev X)
-    rw [h.tensorRight_map_smul, LocallyLinear.smul_whiskerRight]
+    rw [h.tensorRight_map_smul, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight]
   have hend : ∀ φ : F.obj f ⟶ F.obj f, ∃ c : k, φ = c • 𝟙 (F.obj f) := fun φ => by
     obtain ⟨c, hc⟩ := h.exists_eq_smul_id f (F.preimage φ)
     exact ⟨c, by rw [← F.map_preimage φ, hc, hsmul]⟩

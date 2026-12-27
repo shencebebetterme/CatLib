@@ -55,7 +55,7 @@ omit [IsAlgClosed k] in
 theorem additive_swapBend (h : M.IsPrefusion k) (A X Y : B) : (swapBend S A X Y).Additive :=
   have := h.locallyLinear
   ⟨fun {_ _ α β} => (congrArg (· ▷ swapFold S A X) (h.tensorLeft_map_add _ α β)).trans
-    (LocallyLinear.add_whiskerRight (k := k) _ _ _)⟩
+    (CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ _)⟩
 
 variable {A X Y : B}
 

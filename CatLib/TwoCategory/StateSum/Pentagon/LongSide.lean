@@ -144,11 +144,11 @@ theorem longSum_eq_tracePairing (t₀₂₄' : M.tensorObj O₀₂ O₂₄ ⟶ O
         (composeShortPos M t₀₁₂ t₂₃₄ t₀₂₃ t₁₂₄ t₀₁₄ t₀₂₄' t₀₃₄ a₁ a₃ ≫
           eqToHom (pentagon_assoc M O₀₁ O₁₂ O₂₃ O₃₄) ◁ ((M.tensorLeft O₀₁).map u ▷ t₀₁₄))
       map_add' := fun u v => by
-        simp only [h.tensorLeft_map_add, LocallyLinear.add_whiskerRight (k := k),
-          LocallyLinear.whiskerLeft_add (k := k), Preadditive.comp_add, map_add]
+        simp only [h.tensorLeft_map_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight,
+          CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.comp_add, map_add]
       map_smul' := fun c u => by
-        simp only [h.tensorLeft_map_smul, LocallyLinear.smul_whiskerRight,
-          LocallyLinear.whiskerLeft_smul, Linear.comp_smul, map_smul, RingHom.id_apply] }
+        simp only [h.tensorLeft_map_smul, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight,
+          CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.comp_smul, map_smul, RingHom.id_apply] }
   have hid : Θ (𝟙 _) = h.tracePairing S _ _
       (composeShortNeg M t₀₁₂ t₂₃₄ t₀₂₃ t₁₂₄ t₀₁₄ t₀₂₄ t₀₃₄ b₁ b₃)
       (composeShortPos M t₀₁₂ t₂₃₄ t₀₂₃ t₁₂₄ t₀₁₄ t₀₂₄' t₀₃₄ a₁ a₃) := by

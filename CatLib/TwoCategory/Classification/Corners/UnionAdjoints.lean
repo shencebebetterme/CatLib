@@ -93,8 +93,8 @@ def zeroAdjunction {B : LinearTwoCat.{w, u} k} {a b : B} {f : a ⟶ b} {g : b �
     (hg : IsZero g) : f ⊣ g where
   unit := 0
   counit := 0
-  left_triangle := (LinearTwoCat.isZero_comp_left (𝟙 a) hf).eq_of_src _ _
-  right_triangle := (LinearTwoCat.isZero_comp_right (𝟙 a) hg).eq_of_src _ _
+  left_triangle := (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft (𝟙 a) hf).eq_of_src _ _
+  right_triangle := (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight (𝟙 a) hg).eq_of_src _ _
 
 section
 

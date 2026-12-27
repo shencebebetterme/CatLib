@@ -29,7 +29,7 @@ namespace CatLib.HigherCategory.Corners
 /-- An idempotent `ε` of the identity 1-morphism of an object of a finite semisimple 2-category
 cuts out a summand `b` of the object: `ε` splits through `l ≫ r`, and `r ≫ l` is the identity. -/
 theorem exists_summand {k : Type w} [Field k] {B : Type u} [Bicategory.{w', v} B]
-    [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
+    [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
     (hB : IsFiniteSemisimpleTwoCategory B k) {a : B} (ε : 𝟙 a ⟶ 𝟙 a) (hε : ε ≫ ε = ε) :
     ∃ (b : B) (l : a ⟶ b) (r : b ⟶ a) (s : 𝟙 a ⟶ l ≫ r) (p : l ≫ r ⟶ 𝟙 a),
       s ≫ p = ε ∧ p ≫ s = 𝟙 _ ∧ Nonempty (r ≫ l ≅ 𝟙 b) := by

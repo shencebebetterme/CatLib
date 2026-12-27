@@ -172,9 +172,9 @@ theorem trace_leftComp_comp' (g : Y ⟶ Z) {q : X ⟶ Z} (φ : q ⟶ q) (f : X �
   let e : (q ≫ P.dual g ⟶ f) ≃ₗ[k] (q ⟶ f ≫ g) :=
     { adj.homEquiv₂ with
       map_add' := fun α β => by
-        simp [Adjunction.homEquiv₂_apply, LocallyLinear.add_whiskerRight (k := k)]
+        simp [Adjunction.homEquiv₂_apply, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight]
       map_smul' := fun r α => by
-        simp [Adjunction.homEquiv₂_apply, LocallyLinear.smul_whiskerRight] }
+        simp [Adjunction.homEquiv₂_apply, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight] }
   rw [← LinearMap.trace_conj' (Linear.leftComp k f (φ ▷ P.dual g)) e]
   congr 1
   refine LinearMap.ext fun γ => ?_
@@ -219,7 +219,7 @@ theorem objDim_mul_backTrace_whiskerRight (hY : IsSimple Y) {q : X ⟶ Y} (φ : 
     rw [← S.backTrace_rightTrace φ, hc, h.backTrace_smul]
   have h2 : S.backTrace (φ ▷ e) = c • S.backTrace (𝟙 e) := by
     rw [← S.backTrace_rightTrace, P.toPlanarPivotal.rightTrace_whiskerRight,
-      S.backTrace_rightTrace, hc, LocallyLinear.smul_whiskerRight, Linear.smul_comp,
+      S.backTrace_rightTrace, hc, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, Linear.smul_comp,
       Linear.comp_smul, id_whiskerRight, Category.id_comp (λ_ e).hom, Iso.inv_hom_id,
       h.backTrace_smul]
   rw [h1, h2, map_smul, map_smul]

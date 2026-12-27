@@ -252,7 +252,7 @@ theorem left_apply_zero (κ : G ⟶ G') (h : F.place s t) (q : G.place t u) (q' 
     (e : κ ⟨t, u, q, q'⟩ = 0) (p : (F.mul G).place s u) (p' : (F.mul G').place s u) :
     left F κ ⟨s, u, p, p'⟩ = 0 := by
   obtain rfl : p.choose = t := F.row p.choose_spec.1 h
-  have h₀ := LocallyLinear.whiskerLeft_smul (k := k) (F.entry h) 0 (0 : G.entry q ⟶ G'.entry q')
+  have h₀ := CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (k := k) (F.entry h) 0 (0 : G.entry q ⟶ G'.entry q')
   rw [zero_smul, zero_smul] at h₀
   rw [left, e, h₀, Limits.zero_comp]
 
@@ -261,7 +261,7 @@ theorem right_apply_zero (θ : F ⟶ F') (q : F.place s t) (q' : F'.place s t) (
     (e : θ ⟨s, t, q, q'⟩ = 0) (p : (F.mul G).place s u) (p' : (F'.mul G).place s u) :
     right θ G ⟨s, u, p, p'⟩ = 0 := by
   obtain rfl : p.choose = t := F.row p.choose_spec.1 q
-  have h₀ := LocallyLinear.smul_whiskerRight (k := k) 0 (0 : F.entry q ⟶ F'.entry q') (G.entry h)
+  have h₀ := CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (k := k) 0 (0 : F.entry q ⟶ F'.entry q') (G.entry h)
   rw [zero_smul, zero_smul] at h₀
   rw [right, e, h₀, Limits.zero_comp]
 
@@ -378,7 +378,7 @@ noncomputable def core : TwoCatCore.{w, u} k where
   Hom := Hom
   homFinite X Y := ⟨fun F F' => by
     have (p : Place F F') : FiniteDimensional k (F.entry p.left ⟶ F'.entry p.right) :=
-      (LocallyLinear.homFinite (k := k) _ _).finiteDimensional_hom _ _
+      (LocallyFiniteLinear.homFinite (k := k) _ _).finiteDimensional_hom _ _
     exact inferInstanceAs
       (FiniteDimensional k (∀ p : Place F F', F.entry p.left ⟶ F'.entry p.right))⟩
   one := one
@@ -393,15 +393,15 @@ noncomputable def core : TwoCatCore.{w, u} k where
   right_id := right_id
   right_comp := right_comp
   left_add F _ _ κ κ' := funext fun p =>
-    (congrArg (· ≫ _) (LocallyLinear.whiskerLeft_add (k := k) _ _ _)).trans
+    (congrArg (· ≫ _) (CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add _ _ _)).trans
       (Preadditive.add_comp _ _ _ _ _ _)
   left_smul F _ _ c κ := funext fun p =>
-    (congrArg (· ≫ _) (LocallyLinear.whiskerLeft_smul _ _ _)).trans (Linear.smul_comp _ _ _ _ _ _)
+    (congrArg (· ≫ _) (CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul _ _ _)).trans (Linear.smul_comp _ _ _ _ _ _)
   right_add θ θ' G := funext fun p =>
-    (congrArg (· ≫ _) (LocallyLinear.add_whiskerRight (k := k) _ _ _)).trans
+    (congrArg (· ≫ _) (CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ _)).trans
       (Preadditive.add_comp _ _ _ _ _ _)
   right_smul c θ G := funext fun p =>
-    (congrArg (· ≫ _) (LocallyLinear.smul_whiskerRight _ _ _)).trans (Linear.smul_comp _ _ _ _ _ _)
+    (congrArg (· ≫ _) (CatLib.TwoCategory.LocallyLinear.smul_whiskerRight _ _ _)).trans (Linear.smul_comp _ _ _ _ _ _)
   exchange := exchange
   one_left := one_left
   right_one := right_one

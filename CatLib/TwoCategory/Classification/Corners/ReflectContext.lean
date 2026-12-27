@@ -117,7 +117,7 @@ theorem InvertibleContext.of_isWeakEquivalence (hY : InvertibleContext k Y) (Φ 
       rw [← (Φ.functor.fn i i).map_comp]
       have := ((Φ.functor.fn i i).linear y' (X.toGrayCat.unit i)).1
       exact Functor.map_isZero _ (H ⟨⟩ _)
-    have h₂ := LinearTwoCat.isZero_comp_right u
+    have h₂ := CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight u
       (h₁.of_iso (whiskerLeftIso _ (F.objObjPreimageIso g).symm))
     refine h₂.of_iso (eqToIso ?_)
     simp [g, u]
@@ -129,7 +129,7 @@ theorem InvertibleContext.of_isWeakEquivalence (hY : InvertibleContext k Y) (Φ 
       rw [← (Φ.functor.fn i j).map_id]
       have := ((Φ.functor.fn i j).linear x x).1
       exact Functor.map_isZero _ (H x)
-    exact (LinearTwoCat.isZero_comp_right g h₁).of_iso (ρ_ g ≪≫ (λ_ g).symm)
+    exact (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight g h₁).of_iso (ρ_ g ≪≫ (λ_ g).symm)
 
 /-- The target of a weak equivalence from a Morita context is one if its 2-categories of morphisms
 are locally finite semisimple with adjoints and its objects have duals. -/

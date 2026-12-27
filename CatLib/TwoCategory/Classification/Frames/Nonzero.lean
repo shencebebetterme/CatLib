@@ -31,9 +31,9 @@ theorem Frame.not_isZero_dual_tensor {k : Type w} [Field k] {ι : Type}
     {D : LinearGrayCat.{w, u} k ι} {a i : ι} (y : Frame D a i) :
     ¬ IsZero (𝟙 (D.tensor y.dual y.obj)) := fun h => y.2.2 <| by
   obtain ⟨ev, coev, -, -, ⟨e⟩⟩ := y.isEvaluation
-  have h1 : IsZero coev := (LinearTwoCat.isZero_comp_left coev h).of_iso (ρ_ coev).symm
+  have h1 : IsZero coev := (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft coev h).of_iso (ρ_ coev).symm
   have := ((D.left y.obj).linear (D.unit i) (D.tensor y.dual y.obj)).1
-  exact IsZero.of_iso (LinearTwoCat.isZero_comp_left _ (LinearTwoCat.isZero_comp_right _
+  exact IsZero.of_iso (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft _ (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight _
     (Functor.map_isZero _ h1))) e.symm
 
 variable {k : Type u} [Field k] {G : Type u} {z : BimoduleContext k 0} {A : Algebroid (gray z) G}

@@ -41,12 +41,8 @@ variable (B) in
 /-- A bicategory with preadditive categories of 1-morphisms is *locally additive* when these
 categories have finite biproducts and composition with a 1-morphism, on either side, is additive
 on 2-morphisms. -/
-class IsLocallyAdditive : Prop where
+class IsLocallyAdditive : Prop extends CatLib.TwoCategory.LocallyAdditive B where
   homBiproducts (a b : B) : HasFiniteBiproducts (a ⟶ b)
-  whiskerLeft_add {a b c : B} (f : a ⟶ b) {g h : b ⟶ c} (η θ : g ⟶ h) :
-    f ◁ (η + θ) = f ◁ η + f ◁ θ
-  add_whiskerRight {a b c : B} {f g : a ⟶ b} (η θ : f ⟶ g) (h : b ⟶ c) :
-    (η + θ) ▷ h = η ▷ h + θ ▷ h
 
 attribute [instance] IsLocallyAdditive.homBiproducts
 

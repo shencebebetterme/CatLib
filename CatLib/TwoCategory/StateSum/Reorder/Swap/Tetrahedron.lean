@@ -43,7 +43,7 @@ variable {B : Type u} [Bicategory.{w, v} B] [Bicategory.Strict B]
 section Linear
 
 variable (k : Type w') [Field k] [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)]
-  [LocallyLinear k B] (P : Bicategory.PlanarPivotal B) {a b c d : B} {n : a ⟶ b} {p : b ⟶ d}
+  [LocallyFiniteLinear k B] (P : Bicategory.PlanarPivotal B) {a b c d : B} {n : a ⟶ b} {p : b ⟶ d}
   {z : a ⟶ c} {t : c ⟶ d}
 
 /-- Taking mates is linear. -/
@@ -52,11 +52,11 @@ noncomputable def mateLinear : (z ≫ t ⟶ n ≫ p) ≃ₗ[k] (P.dual n ≫ z �
     toFun := mate P
     map_add' := fun α β => by
       simp only [mate, Bicategory.mateEquiv_apply', bicategoricalComp,
-        LocallyLinear.whiskerLeft_add (k := k), LocallyLinear.add_whiskerRight (k := k),
+        CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight,
         Preadditive.add_comp, Preadditive.comp_add]
     map_smul' := fun r α => by
       simp only [mate, Bicategory.mateEquiv_apply', bicategoricalComp,
-        LocallyLinear.whiskerLeft_smul, LocallyLinear.smul_whiskerRight, Linear.smul_comp,
+        CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, Linear.smul_comp,
         Linear.comp_smul, RingHom.id_apply] }
 
 /-- Taking mates in the opposite direction is linear. -/
@@ -65,11 +65,11 @@ noncomputable def comateLinear : (n ≫ p ⟶ z ≫ t) ≃ₗ[k] (p ≫ P.dual t
     toFun := comate P
     map_add' := fun α β => by
       simp only [comate, Bicategory.mateEquiv_symm_apply', bicategoricalComp,
-        LocallyLinear.whiskerLeft_add (k := k), LocallyLinear.add_whiskerRight (k := k),
+        CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight,
         Preadditive.add_comp, Preadditive.comp_add]
     map_smul' := fun r α => by
       simp only [comate, Bicategory.mateEquiv_symm_apply', bicategoricalComp,
-        LocallyLinear.whiskerLeft_smul, LocallyLinear.smul_whiskerRight, Linear.smul_comp,
+        CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, Linear.smul_comp,
         Linear.comp_smul, RingHom.id_apply] }
 
 end Linear
@@ -161,9 +161,9 @@ noncomputable def swapBendEquiv {A X Y : B} (q q' : Y ⟶ M.tensorObj A X) :
   LinearEquiv.ofBijective
     { toFun := (swapBend S A X Y).map
       map_add' := fun α β => (congrArg (· ▷ swapFold S A X) (h.tensorLeft_map_add _ α β)).trans
-        (LocallyLinear.add_whiskerRight (k := k) _ _ _)
+        (CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ _)
       map_smul' := fun r α => (congrArg (· ▷ swapFold S A X) (h.tensorLeft_map_smul _ r α)).trans
-        (LocallyLinear.smul_whiskerRight _ _ _) }
+        (CatLib.TwoCategory.LocallyLinear.smul_whiskerRight _ _ _) }
     ((Functor.FullyFaithful.ofFullyFaithful (swapBend S A X Y)).map_bijective q q')
 
 /-- The negative associator space goes to the new positive one. -/

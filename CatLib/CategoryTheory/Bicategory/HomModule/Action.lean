@@ -99,19 +99,19 @@ def exactPairingOfAdjunction {f g : a ⟶ a} (adj : Bicategory.Adjunction f g) :
     bicategory
 
 variable [∀ a b : B, Preadditive (a ⟶ b)] (k : Type w) [Field k]
-  [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
+  [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
 
 include k in
 /-- The tensor product of `EndCat a` is additive in each variable. -/
 theorem monoidalPreadditive : MonoidalPreadditive (EndCat a) where
-  whiskerLeft_add {X Y Z} f g := LocallyLinear.add_whiskerRight k f g X.hom
-  add_whiskerRight {X Y Z} f g := LocallyLinear.whiskerLeft_add k X.hom f g
+  whiskerLeft_add {X Y Z} f g := CatLib.TwoCategory.LocallyAdditive.add_whiskerRight f g X.hom
+  add_whiskerRight {X Y Z} f g := CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add X.hom f g
   whiskerLeft_zero {X Y Z} := by
-    have h := LocallyLinear.smul_whiskerRight (0 : k) (0 : Y.hom ⟶ Z.hom) X.hom
+    have h := CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (0 : k) (0 : Y.hom ⟶ Z.hom) X.hom
     rw [zero_smul, zero_smul] at h
     exact h
   zero_whiskerRight {X Y Z} := by
-    have h := LocallyLinear.whiskerLeft_smul X.hom (0 : k) (0 : Y.hom ⟶ Z.hom)
+    have h := CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul X.hom (0 : k) (0 : Y.hom ⟶ Z.hom)
     rw [zero_smul, zero_smul] at h
     exact h
 
@@ -120,12 +120,12 @@ theorem monoidalLinear :
     haveI := monoidalPreadditive (a := a) k
     MonoidalLinear k (EndCat a) :=
   haveI := monoidalPreadditive (a := a) k
-  { whiskerLeft_smul := fun X _ _ r f => LocallyLinear.smul_whiskerRight r f X.hom
-    smul_whiskerRight := fun r {_ _} f X => LocallyLinear.whiskerLeft_smul X.hom r f }
+  { whiskerLeft_smul := fun X _ _ r f => CatLib.TwoCategory.LocallyLinear.smul_whiskerRight r f X.hom
+    smul_whiskerRight := fun r {_ _} f X => CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul X.hom r f }
 
 variable {k}
 
-omit [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B] in
+omit [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B] in
 /-- `EndCat a` is rigid when all 1-endomorphisms of `a` have adjoints. -/
 theorem nonempty_rigidCategory (h : ∀ f : a ⟶ a, HasAdjoints f) :
     Nonempty (RigidCategory (EndCat a)) := by
@@ -203,15 +203,15 @@ instance HomCat.rightAction : MonoidalCategory.MonoidalRightAction (EndCat a) (H
   actionHom_rightUnitor c d := leftUnitor_whiskerRight c.hom d.hom
 
 variable [∀ a b : B, Preadditive (a ⟶ b)] (k : Type w) [Field k]
-  [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
+  [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
   [MonoidalPreadditive (EndCat a)] [MonoidalLinear k (EndCat a)]
 
 /-- The action on 1-morphisms is bilinear. -/
 theorem HomCat.isLinearRightAction : IsLinearRightAction k (EndCat a) (HomCat a b) where
-  add_actionHomLeft f g c := LocallyLinear.whiskerLeft_add k c.hom f g
-  smul_actionHomLeft r _ _ f c := LocallyLinear.whiskerLeft_smul c.hom r f
-  actionHomRight_add d _ _ f g := LocallyLinear.add_whiskerRight k f g d.hom
-  actionHomRight_smul r d _ _ f := LocallyLinear.smul_whiskerRight r f d.hom
+  add_actionHomLeft f g c := CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add c.hom f g
+  smul_actionHomLeft r _ _ f c := CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul c.hom r f
+  actionHomRight_add d _ _ f g := CatLib.TwoCategory.LocallyAdditive.add_whiskerRight f g d.hom
+  actionHomRight_smul r d _ _ f := CatLib.TwoCategory.LocallyLinear.smul_whiskerRight r f d.hom
 
 variable (a b) in
 /-- The category of 1-morphisms `a ⟶ b` as an object of `Mod (EndCat a)`. -/

@@ -50,8 +50,8 @@ theorem isFiniteSemisimple_of_action (h : Linear.IsFiniteSemisimple k (x ⟶ y))
   have a₁ := (F.linear x y).1
   have a₂ := (F.linear x y).2
   have a₃ : (postcomp (o x) N).Additive :=
-    ⟨fun {_ _ _ _} => LocallyLinear.add_whiskerRight (k := k) _ _ N⟩
-  have a₄ : (postcomp (o x) N).Linear k := ⟨fun θ r => LocallyLinear.smul_whiskerRight r θ N⟩
+    ⟨fun {_ _ _ _} => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ N⟩
+  have a₄ : (postcomp (o x) N).Linear k := ⟨fun θ r => CatLib.TwoCategory.LocallyLinear.smul_whiskerRight r θ N⟩
   refine isFiniteSemisimple_of_section (H := F.map x y ⋙ postcomp (o x) N) (P := postcomp x Q) h
     (fun f => (α_ f Q Q).hom ≫ f ◁ q) (actionEv F Q N (u.hom ▷ N ≫ e) x)
     (actionSection F Q N (s ≫ u.inv ▷ N) x) ?_ (fun f => actionEv_mul F ?_ f)

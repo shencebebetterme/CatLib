@@ -107,12 +107,12 @@ def killed (j : ι) : TwoIdeal (D.hom i j) where
     have hθ : scaled D a g ≫ θ = 0 := hθ
     change scaled D a (f ≫ g) ≫ f ◁ θ = 0
     rw [scaled_whiskerLeft, ← whiskerLeft_comp, hθ]
-    simpa using LocallyLinear.whiskerLeft_smul (k := k) f (0 : k) (0 : g ⟶ h)
+    simpa using CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (k := k) f (0 : k) (0 : g ⟶ h)
   whiskerRight {x y z f g θ} hθ h := by
     have hθ : scaled D a f ≫ θ = 0 := hθ
     change scaled D a (f ≫ h) ≫ θ ▷ h = 0
     rw [scaled_whiskerRight, ← comp_whiskerRight, hθ]
-    simpa using LocallyLinear.smul_whiskerRight (k := k) (0 : k) (0 : f ⟶ g) h
+    simpa using CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (k := k) (0 : k) (0 : f ⟶ g) h
 
 /-- A 2-morphism is killed if its composite with the action is zero. -/
 theorem mem_killed {x y : D.hom i j} {f g : x ⟶ y} {θ : f ⟶ g} :

@@ -49,7 +49,7 @@ theorem exists_isIso_π_of_simple {C : Type u} [Category.{v} C] [Preadditive C] 
 namespace Bicategory
 
 variable {k : Type w'} [Field k] {B : Type u} [Bicategory.{w, v} B]
-  [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
+  [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
 
 /-- An object of a presemisimple 2-category whose identity 1-morphism is simple is simple. -/
 theorem Presemisimple.isSimple_of_simple_id (h : Presemisimple k B) {X : B} [Simple (𝟙 X)] :
@@ -58,7 +58,7 @@ theorem Presemisimple.isSimple_of_simple_id (h : Presemisimple k B) {X : B} [Sim
   obtain ⟨n, Y, S, hY, ⟨ι, ρ, hιρ, -, b, ⟨hb⟩, ⟨e⟩⟩, hXS⟩ := h.2.2.1 X
   obtain ⟨f, hf⟩ := hXS
   obtain ⟨g, -, ⟨η⟩, ⟨ε⟩⟩ := hf.exists_inverse
-  obtain ⟨c, ⟨hc⟩, hpt⟩ := exists_bicone_comp_comp (k := k) f g hb
+  obtain ⟨c, ⟨hc⟩, hpt⟩ := exists_bicone_comp_comp f g hb
   let a : c.pt ≅ 𝟙 X := eqToIso hpt ≪≫
     whiskerLeftIso f (whiskerRightIso e g ≪≫ λ_ g) ≪≫ η.symm
   have : Simple c.pt := Simple.of_iso a

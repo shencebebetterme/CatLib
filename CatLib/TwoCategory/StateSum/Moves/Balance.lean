@@ -125,7 +125,7 @@ theorem dim_comp_of_rightTrace {a b c : B} {p : a ⟶ b} (t : b ⟶ c) {r : k}
   have := h.locallyLinear
   change h.endUnitEquiv (S.backTrace (𝟙 (p ≫ t))) = _
   rw [← id_whiskerRight, ← S.backTrace_rightTrace, P.toPlanarPivotal.rightTrace_whiskerRight,
-    S.backTrace_rightTrace, hr, LocallyLinear.smul_whiskerRight, Linear.smul_comp,
+    S.backTrace_rightTrace, hr, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, Linear.smul_comp,
     Linear.comp_smul, id_whiskerRight, Category.id_comp (λ_ t).hom, Iso.inv_hom_id,
     h.backTrace_smul, map_smul]
   rfl

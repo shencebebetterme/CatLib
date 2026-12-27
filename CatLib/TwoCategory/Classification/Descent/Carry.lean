@@ -51,10 +51,10 @@ theorem exists_carry_linear : ∃ c : (f.app p ⟶ g.app p) →ₗ[k] (f.app q �
   choose c hc using exists_carry f g u
   refine ⟨{ toFun := c, map_add' := fun η θ => carry_unique u ?_,
             map_smul' := fun a η => carry_unique u ?_ }, hc⟩
-  · rw [← hc, act₂_add, LocallyLinear.add_whiskerRight (k := k), Preadditive.add_comp, hc, hc,
-      LocallyLinear.whiskerLeft_add (k := k), Preadditive.comp_add]
-  · rw [← hc, act₂_smul, LocallyLinear.smul_whiskerRight, Linear.smul_comp, hc, RingHom.id_apply,
-      LocallyLinear.whiskerLeft_smul, Linear.comp_smul]
+  · rw [← hc, act₂_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight, Preadditive.add_comp, hc, hc,
+      CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.comp_add]
+  · rw [← hc, act₂_smul, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, Linear.smul_comp, hc, RingHom.id_apply,
+      CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.comp_smul]
 
 /-- The 2-morphisms between values are carried along the index category. -/
 noncomputable def carry : (f.app p ⟶ g.app p) →ₗ[k] (f.app q ⟶ g.app q) :=

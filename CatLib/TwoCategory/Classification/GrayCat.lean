@@ -36,7 +36,7 @@ structure LinearTwoCat where
   /-- The 2-morphisms are multiplied by scalars. -/
   [linear : ∀ a b : Obj, Linear k (a ⟶ b)]
   /-- Both compositions are bilinear. -/
-  [locallyLinear : LocallyLinear k Obj]
+  [locallyLinear : LocallyFiniteLinear k Obj]
 
 namespace LinearTwoCat
 
@@ -50,7 +50,7 @@ instance instPreadditive (B : LinearTwoCat.{w, u} k) (a b : B.Obj) : Preadditive
 instance instLinear (B : LinearTwoCat.{w, u} k) (a b : B.Obj) : Linear k (a ⟶ b) :=
   B.linear a b
 
-instance instLocallyLinear (B : LinearTwoCat.{w, u} k) : LocallyLinear k B.Obj := B.locallyLinear
+instance instLocallyLinear (B : LinearTwoCat.{w, u} k) : LocallyFiniteLinear k B.Obj := B.locallyLinear
 
 instance : CoeSort (LinearTwoCat.{w, u} k) (Type u) := ⟨Obj⟩
 

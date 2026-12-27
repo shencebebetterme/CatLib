@@ -50,7 +50,7 @@ theorem eq_zero_of_comp_unit {B : LinearTwoCat.{w, u} k} {y z : B} {f : y ⟶ z}
   simp only [Bicategory.leftZigzag, bicategoricalComp] at ht
   have h0 : ι ▷ f ≫ A.unit ▷ f = 0 := by
     rw [← Bicategory.comp_whiskerRight, h]
-    simpa using LocallyLinear.smul_whiskerRight (k := k) (0 : k) (0 : e ⟶ f ≫ g) f
+    simpa using CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (k := k) (0 : k) (0 : e ⟶ f ≫ g) f
   have h1 : ι ▷ f ≫ (λ_ f).hom ≫ (ρ_ f).inv = 0 := by
     rw [← ht, reassoc_of% h0, zero_comp]
   exact (cancel_mono ((λ_ f).hom ≫ (ρ_ f).inv)).1 (h1.trans zero_comp.symm)
@@ -66,8 +66,8 @@ theorem isCondensate_unit_dual {ι : Type} (D : LinearGrayCat.{w, u} k ι) {i j 
   obtain ⟨⟨g, ⟨A⟩⟩, -⟩ := hadj coev
   have hcoev : ¬ IsZero coev := fun hc => by
     have := ((D.right x).linear (D.unit i) (D.tensor x y)).1
-    exact hx (IsZero.of_iso (LinearTwoCat.isZero_comp_left _
-      (LinearTwoCat.isZero_comp_right _ (CategoryTheory.Functor.map_isZero _ hc))) z.symm)
+    exact hx (IsZero.of_iso (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft _
+      (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight _ (CategoryTheory.Functor.map_isZero _ hc))) z.symm)
   have hη : A.unit ≠ 0 := fun h0 => hcoev ((IsZero.iff_id_eq_zero _).2 (by
     have h1 := eq_zero_of_comp_unit A (𝟙 (𝟙 (D.unit i))) (by rw [Category.id_comp, h0])
     rw [Bicategory.id_whiskerRight] at h1

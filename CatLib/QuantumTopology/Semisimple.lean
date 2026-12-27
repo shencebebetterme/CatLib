@@ -23,8 +23,7 @@ variable {B : Type*} [Bicategory B] [∀ X Y : B, Abelian (X ⟶ Y)]
 theorem LocallyAdditive.toIsLocallyAdditive [LocallyAdditive B] :
     Bicategory.IsLocallyAdditive B where
   homBiproducts _ _ := inferInstance
-  whiskerLeft_add := LocallyAdditive.whiskerLeft_add
-  add_whiskerRight := LocallyAdditive.add_whiskerRight
+  toLocallyAdditive := inferInstance
 
 namespace LocallyFiniteSemisimple
 variable (k : Type*) [Field k] [∀ X Y : B, Linear k (X ⟶ Y)] [LocallyFiniteSemisimple k B]
@@ -33,12 +32,9 @@ theorem homSemisimple (X Y : B) : Linear.IsFiniteSemisimple k (X ⟶ Y) := by
   let := finite (k := k) X Y
   exact Linear.IsFiniteSemisimple.of_finiteAbelian k _ (semisimple (k := k))
 
-theorem bicategoryLocallyLinear : Bicategory.LocallyLinear k B where
+theorem bicategoryLocallyLinear : Bicategory.LocallyFiniteLinear k B where
   homFinite X Y := ⟨(homSemisimple k X Y).finiteDimensional_hom⟩
-  whiskerLeft_add := LocallyAdditive.whiskerLeft_add
-  add_whiskerRight := LocallyAdditive.add_whiskerRight
-  whiskerLeft_smul := LocallyLinear.whiskerLeft_smul (k := k)
-  smul_whiskerRight := LocallyLinear.smul_whiskerRight (k := k)
+  toLocallyLinear := inferInstance
 
 end LocallyFiniteSemisimple
 end CatLib.TwoCategory

@@ -46,7 +46,7 @@ namespace CategoryTheory.Bicategory
 open Limits
 
 variable {C : Type u} [Bicategory.{w, v} C] [∀ a b : C, Preadditive (a ⟶ b)]
-  {k : Type w'} [Field k] [∀ a b : C, Linear k (a ⟶ b)] [LocallyLinear k C]
+  {k : Type w'} [Field k] [∀ a b : C, Linear k (a ⟶ b)] [LocallyFiniteLinear k C]
 
 section Linear
 
@@ -58,14 +58,14 @@ include k in
 theorem conjugateEquiv_map_add (adj₁ : f ⊣ g) (adj₂ : f' ⊣ g') (α β : f' ⟶ f) :
     conjugateEquiv adj₁ adj₂ (α + β) =
       conjugateEquiv adj₁ adj₂ α + conjugateEquiv adj₁ adj₂ β := by
-  simp only [conjugateEquiv_apply', LocallyLinear.add_whiskerRight (k := k),
-    LocallyLinear.whiskerLeft_add (k := k), Preadditive.add_comp, Preadditive.comp_add]
+  simp only [conjugateEquiv_apply', CatLib.TwoCategory.LocallyAdditive.add_whiskerRight,
+    CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.add_comp, Preadditive.comp_add]
 
 /-- Taking conjugates commutes with scalars. -/
 theorem conjugateEquiv_map_smul (adj₁ : f ⊣ g) (adj₂ : f' ⊣ g') (r : k) (α : f' ⟶ f) :
     conjugateEquiv adj₁ adj₂ (r • α) = r • conjugateEquiv adj₁ adj₂ α := by
-  simp only [conjugateEquiv_apply', LocallyLinear.smul_whiskerRight,
-    LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
+  simp only [conjugateEquiv_apply', CatLib.TwoCategory.LocallyLinear.smul_whiskerRight,
+    CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
 
 variable (k) in
 /-- The rotation by a full turn as a linear map. -/
@@ -84,9 +84,9 @@ def Adjunction.homEquivLinear (adj : g ⊣ f) (w : b ⟶ c) (y : a ⟶ c) :
     (f ≫ w ⟶ y) ≃ₗ[k] (w ⟶ g ≫ y) :=
   { adj.homEquiv₁.symm with
     map_add' := fun φ ψ => by
-      simp [Adjunction.homEquiv₁_symm_apply, LocallyLinear.whiskerLeft_add (k := k)]
+      simp [Adjunction.homEquiv₁_symm_apply, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add]
     map_smul' := fun r φ => by
-      simp [Adjunction.homEquiv₁_symm_apply, LocallyLinear.whiskerLeft_smul] }
+      simp [Adjunction.homEquiv₁_symm_apply, CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul] }
 
 end Linear
 
@@ -134,7 +134,7 @@ theorem exists_biadjunction (hA : IsSimple A) (f : A ⟶ B) [Simple f] :
     refine id_nonzero (𝟙 A) ?_
     have h1 : adj'.homEquiv₂ y = 0 := (cancel_mono (λ_ h).hom).1 (h0.trans zero_comp.symm)
     have h2 : y = adj'.homEquiv₂.symm 0 := by rw [← h1, Equiv.symm_apply_apply]
-    rw [← hy, h2, Adjunction.homEquiv₂_symm_apply, IsLocallyAdditive.zero_whiskerRight,
+    rw [← hy, h2, Adjunction.homEquiv₂_symm_apply, CatLib.TwoCategory.LocallyAdditive.zero_whiskerRight,
       zero_comp, comp_zero]
   obtain ⟨T, hT, ⟨_, q, _⟩, hq⟩ := CatLib.HasSimpleBiproducts.exists_simple_retract_of_comp_ne_zero hφ
   have := CatLib.HasSchurDecomposition.isIso_of_ne_zero inferInstance inferInstance hq
@@ -197,7 +197,7 @@ theorem sourceLoop_ne_zero (hA : IsSimple A) {f : A ⟶ B} {g : B ⟶ A} [Simple
   have hy : β.rightAdj.unit ≫ y = 𝟙 _ := by rw [← Category.assoc, IsIso.hom_inv_id]
   let e := β.leftAdj.homEquiv₂ (g := f) (h := 𝟙 A)
   have hsmul : ∀ (c : k) z, e (c • z) = c • e z := fun c z => by
-    simp [e, Adjunction.homEquiv₂_apply, LocallyLinear.smul_whiskerRight, Linear.comp_smul]
+    simp [e, Adjunction.homEquiv₂_apply, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, Linear.comp_smul]
   obtain ⟨s, hs⟩ := exists_eq_smul_id (k := k) f (e y ≫ (λ_ f).hom)
   obtain ⟨t, ht⟩ := exists_eq_smul_id (k := k) f (e β.leftAdj.counit ≫ (λ_ f).hom)
   have he0 : e 0 = 0 := by rw [← zero_smul k (0 : f ≫ g ⟶ 𝟙 A), hsmul, zero_smul]
@@ -233,8 +233,8 @@ include hC in
 /-- The squared norm of a simple 1-morphism is the product of the scalars of its loops. -/
 theorem squaredNorm_eq_loops {f : A ⟶ B} {g : B ⟶ A} [Simple f] (β : Biadjunction f g) :
     squaredNorm k f = endScalar k β.sourceLoop * endScalar k β.targetLoop := by
-  rw [squaredNorm_eq_squaredNormWith k (fun p _ _ t η => LocallyLinear.whiskerLeft_smul p t η)
-    (fun t η r => LocallyLinear.smul_whiskerRight t η r) β.rightAdj β.leftAdj (Iso.refl f)
+  rw [squaredNorm_eq_squaredNormWith k (fun p _ _ t η => CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul p t η)
+    (fun t η r => CatLib.TwoCategory.LocallyLinear.smul_whiskerRight t η r) β.rightAdj β.leftAdj (Iso.refl f)
     (exists_eq_smul_id f)]
   simp [squaredNormWith, Biadjunction.sourceLoop, Biadjunction.targetLoop]
 
@@ -245,8 +245,8 @@ theorem endScalar_sourceLoop_comp (hB : IsSimple B) {f : A ⟶ B} {g : B ⟶ A}
     endScalar k (β.comp γ).sourceLoop =
       endScalar k γ.sourceLoop * endScalar k β.sourceLoop := by
   rw [β.sourceLoop_comp, ← endScalar_smul_eq (k := k) hB γ.sourceLoop]
-  simp only [LocallyLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul,
-    LocallyLinear.whiskerLeft_smul, id_whiskerRight, Category.id_comp, Iso.inv_hom_id,
+  simp only [CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul,
+    CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, id_whiskerRight, Category.id_comp, Iso.inv_hom_id,
     whiskerLeft_id]
   rw [endScalar_smul]
   have := hC.presemisimple.simple_id_of_isSimple hB
@@ -260,8 +260,8 @@ theorem endScalar_targetLoop_comp (hB : IsSimple B) {f : A ⟶ B} {g : B ⟶ A}
     endScalar k (β.comp γ).targetLoop =
       endScalar k β.targetLoop * endScalar k γ.targetLoop := by
   rw [β.targetLoop_comp, ← endScalar_smul_eq (k := k) hB β.targetLoop]
-  simp only [LocallyLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul,
-    LocallyLinear.whiskerLeft_smul, id_whiskerRight, Category.id_comp, Iso.inv_hom_id,
+  simp only [CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul,
+    CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, id_whiskerRight, Category.id_comp, Iso.inv_hom_id,
     whiskerLeft_id]
   rw [endScalar_smul]
   have := hC.presemisimple.simple_id_of_isSimple hB
@@ -310,11 +310,11 @@ theorem endScalar_sourceLoop_eq_sum [Fintype ι] (hA : IsSimple A) {u : A ⟶ B}
       rw [← D.total]
       have hsum : (∑ j, D.π j ≫ D.incl j) ▷ u' = ∑ j, (D.π j ≫ D.incl j) ▷ u' :=
         map_sum (AddMonoidHom.mk' (fun x : u ⟶ u => x ▷ u')
-          (fun x y => LocallyLinear.add_whiskerRight (k := k) x y u')) _ _
+          (fun x y => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight x y u')) _ _
       rw [hsum, Preadditive.sum_comp, Preadditive.comp_sum]
     _ = _ := Finset.sum_congr rfl fun j _ => by
       rw [Biadjunction.sourceLoop_slide β (γ (D.kind j)), hd]
-      simp [Biadjunction.sourceLoop, LocallyLinear.smul_whiskerRight, Linear.smul_comp,
+      simp [Biadjunction.sourceLoop, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, Linear.smul_comp,
         Linear.comp_smul]
   refine smul_left_injective k (id_nonzero (𝟙 A)) ?_
   change _ • 𝟙 (𝟙 A) = _ • 𝟙 (𝟙 A)
@@ -360,11 +360,11 @@ theorem endScalar_targetLoop_eq_sum [Fintype ι] (hB : IsSimple B) {u : A ⟶ B}
       rw [← D.total]
       have hsum : u' ◁ (∑ j, D.π j ≫ D.incl j) = ∑ j, u' ◁ (D.π j ≫ D.incl j) :=
         map_sum (AddMonoidHom.mk' (fun x : u ⟶ u => u' ◁ x)
-          (fun x y => LocallyLinear.whiskerLeft_add (k := k) u' x y)) _ _
+          (fun x y => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add u' x y)) _ _
       rw [hsum, Preadditive.sum_comp, Preadditive.comp_sum]
     _ = _ := Finset.sum_congr rfl fun j _ => by
       rw [Biadjunction.targetLoop_slide β (γ (D.kind j)), hd]
-      simp [Biadjunction.targetLoop, LocallyLinear.whiskerLeft_smul, Linear.smul_comp,
+      simp [Biadjunction.targetLoop, CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.smul_comp,
         Linear.comp_smul]
   refine smul_left_injective k (id_nonzero (𝟙 B)) ?_
   change _ • 𝟙 (𝟙 B) = _ • 𝟙 (𝟙 B)
@@ -382,8 +382,8 @@ a choice of two-sided adjoints. -/
 theorem homDim_eq_sum_loops [Fintype (SimpleClass (A ⟶ B))] {t : SimpleClass (A ⟶ B) → (B ⟶ A)}
     (γ : ∀ x, Biadjunction x.rep (t x)) :
     homDim k A B = ∑ x, endScalar k (γ x).sourceLoop * endScalar k (γ x).targetLoop := by
-  rw [homDim_eq_sum k (fun p _ _ t η => LocallyLinear.whiskerLeft_smul p t η)
-    (fun t η r => LocallyLinear.smul_whiskerRight t η r)
+  rw [homDim_eq_sum k (fun p _ _ t η => CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul p t η)
+    (fun t η r => CatLib.TwoCategory.LocallyLinear.smul_whiskerRight t η r)
     (fun x : SimpleClass (A ⟶ B) => x.rep) (fun x => inferInstance)
     (fun x y h => SimpleClass.eq_of_nonempty_rep_iso h)
     SimpleClass.exists_iso_rep
@@ -494,8 +494,8 @@ theorem homDim_comm (hA : IsSimple A) (hB : IsSimple B) : homDim k A B = homDim 
   have := isPresemisimple_hom (k := k) B A
   have := isPresemisimple_hom (k := k) A B
   rw [homDim_eq_sum_loops W,
-    homDim_eq_sum k (fun p _ _ t η => LocallyLinear.whiskerLeft_smul p t η)
-      (fun t η r => LocallyLinear.smul_whiskerRight t η r) t
+    homDim_eq_sum k (fun p _ _ t η => CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul p t η)
+      (fun t η r => CatLib.TwoCategory.LocallyLinear.smul_whiskerRight t η r) t
       (fun x => simple_of_biadjunction (k := k) (W x))
       (fun x y ⟨e⟩ => SimpleClass.eq_of_nonempty_rep_iso
         ⟨((conjugateIsoEquiv (W x).rightAdj (W y).rightAdj).symm e).symm⟩)

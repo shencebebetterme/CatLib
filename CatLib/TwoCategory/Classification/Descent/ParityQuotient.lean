@@ -47,12 +47,12 @@ namespace TwoDiagram.Section
 instance (x : D.Section) : MonoidalPreadditive (x ⟶ x) where
   whiskerLeft_zero := hom₂_ext fun _ => whiskerLeft_zero _ _ _
   zero_whiskerRight := hom₂_ext fun _ => zero_whiskerRight _ _ _
-  whiskerLeft_add _ _ := hom₂_ext fun _ => LocallyLinear.whiskerLeft_add (k := k) _ _ _
-  add_whiskerRight _ _ := hom₂_ext fun _ => LocallyLinear.add_whiskerRight (k := k) _ _ _
+  whiskerLeft_add _ _ := hom₂_ext fun _ => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add _ _ _
+  add_whiskerRight _ _ := hom₂_ext fun _ => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ _
 
 instance (x : D.Section) : MonoidalLinear k (x ⟶ x) where
-  whiskerLeft_smul _ _ _ _ _ := hom₂_ext fun _ => LocallyLinear.whiskerLeft_smul _ _ _
-  smul_whiskerRight _ _ _ _ _ := hom₂_ext fun _ => LocallyLinear.smul_whiskerRight _ _ _
+  whiskerLeft_smul _ _ _ _ _ := hom₂_ext fun _ => CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul _ _ _
+  smul_whiskerRight _ _ _ _ _ := hom₂_ext fun _ => CatLib.TwoCategory.LocallyLinear.smul_whiskerRight _ _ _
 
 /-- Actions of the parity commute with it. -/
 theorem cell_parityAppIso_mul (hD : D.ActsTrivially τ) {x L : D.Section} {r : x ⟶ L}
@@ -80,7 +80,7 @@ theorem exists_trivialParity (hD : D.ActsTrivially τ) (h2 : (2 : k) ≠ 0)
   have := Section.hasFiniteBiproducts D L L fun p => h p _ _
   obtain ⟨x, l, r, β, hβ, hr⟩ := exists_isInvolutionQuotient (k := k) (L.parityComp hD)
     (L.parityComp_whiskerRight hD) h2 h' fun f _ _ _ _ =>
-      hom₂_ext fun _ => LocallyLinear.whiskerLeft_add (k := k) _ _ _
+      hom₂_ext fun _ => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add _ _ _
   let ψ : x.parity hD ≫ r ⟶ 𝟙 x ≫ r := (parityIso hD r).inv ≫ β ≫ (λ_ r).inv
   have hψ (p : P) : cell (ψ.app p) = cell (parityAppIso hD r p).inv * cell (β.app p) := by
     rw [cell_app_comp, cell_app_comp, cell_app_leftUnitor_inv, mul_one]

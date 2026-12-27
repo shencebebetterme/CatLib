@@ -39,37 +39,7 @@ theorem exists_retraction_of_simple {X S : C} [Simple S] {f : S ⟶ X} (hf : f �
 end Category
 
 variable {B : Type u} [Bicategory.{w', v} B] [∀ a b : B, Preadditive (a ⟶ b)]
-  {k : Type w} [Field k] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
-
-section Linear
-
-include k
-
-variable (k) in
-/-- Whiskering on the left with a 1-morphism is additive. -/
-theorem precomp_additive {a b : B} (c : B) (f : a ⟶ b) : (precomp c f).Additive where
-  map_add {_ _ η θ} := LocallyLinear.whiskerLeft_add (k := k) f η θ
-
-variable (k) in
-/-- Whiskering on the right with a 1-morphism is additive. -/
-theorem postcomp_additive {b c : B} (a : B) (f : b ⟶ c) : (postcomp a f).Additive where
-  map_add {_ _ η θ} := LocallyLinear.add_whiskerRight (k := k) η θ f
-
-variable (k) in
-/-- A composite with a zero second factor is zero. -/
-theorem isZero_comp_right {a b c : B} (f : a ⟶ b) {g : b ⟶ c} (hg : IsZero g) :
-    IsZero (f ≫ g) :=
-  have := precomp_additive k c f
-  (precomp c f).map_isZero hg
-
-variable (k) in
-/-- A composite with a zero first factor is zero. -/
-theorem isZero_comp_left {a b c : B} {f : a ⟶ b} (hf : IsZero f) (g : b ⟶ c) :
-    IsZero (f ≫ g) :=
-  have := postcomp_additive k a g
-  (postcomp a g).map_isZero hf
-
-end Linear
+  {k : Type w} [Field k] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
 
 /-- A decomposition of an object into objects with simple identity: inclusions and projections
 whose composites are identities or zero, and a biproduct presentation of the identity. -/
@@ -180,7 +150,8 @@ theorem exists_simpleSummands [IsAlgClosed k] (X : B) : Nonempty (SimpleSummands
   have hpp : IsZero (p i ≫ p j) :=
     isZero_comp_of_retract_id (b.ι i ≫ e.hom) (e.inv ≫ b.π i) (b.ι j ≫ e.hom) (e.inv ≫ b.π j)
       (by simp) (by simp) (by simp [bicone_ι_π_ne b hij])
-  exact (isZero_comp_right k (ι i) (isZero_comp_left k hpp (ρ j))).of_iso
+  exact (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft (ι i)
+    (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight (ρ j) hpp)).of_iso
     (whiskerRightIso ((λ_ _).symm ≪≫ whiskerRightIso (u i).some.symm (ι i) ≪≫ α_ _ _ _ ≪≫
         whiskerLeftIso (ι i) (g i)) (ρ j) ≪≫ α_ _ _ _ ≪≫
       whiskerLeftIso (ι i) (whiskerLeftIso (p i)

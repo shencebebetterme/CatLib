@@ -44,12 +44,12 @@ variable {k : Type w} [Field k]
 /-- Whiskering a zero 2-morphism gives zero. -/
 theorem zero_whiskerRight {B : LinearTwoCat.{w, u} k} {a b c : B} (p q : a ⟶ b) (f : b ⟶ c) :
     (0 : p ⟶ q) ▷ f = 0 := by
-  simpa using LocallyLinear.smul_whiskerRight (k := k) 0 (0 : p ⟶ q) f
+  simpa using CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (k := k) 0 (0 : p ⟶ q) f
 
 /-- Whiskering a zero 2-morphism gives zero. -/
 theorem whiskerLeft_zero {B : LinearTwoCat.{w, u} k} {a b c : B} (f : a ⟶ b) (p q : b ⟶ c) :
     f ◁ (0 : p ⟶ q) = 0 := by
-  simpa using LocallyLinear.whiskerLeft_smul (k := k) f 0 (0 : p ⟶ q)
+  simpa using CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (k := k) f 0 (0 : p ⟶ q)
 
 variable {ι : Type} {D : LinearGrayCat.{w, u} k ι} {i j l : ι} (b : D.EndUnit l)
 
@@ -63,11 +63,11 @@ def families {y : D.hom i j} (p : y ⟶ y) : Submodule k
     have h₁ := hv x x' f
     have h₂ := hw x x' f
     unfold LegsComm at h₁ h₂ ⊢
-    simp [LocallyLinear.add_whiskerRight (k := k), LocallyLinear.whiskerLeft_add (k := k), h₁, h₂]
+    simp [CatLib.TwoCategory.LocallyAdditive.add_whiskerRight, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, h₁, h₂]
   smul_mem' r v hv x x' f := by
     have h := hv x x' f
     unfold LegsComm at h ⊢
-    simp [LocallyLinear.smul_whiskerRight (k := k), LocallyLinear.whiskerLeft_smul (k := k), h]
+    simp [CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (k := k), CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (k := k), h]
 
 variable {b}
 
@@ -121,7 +121,7 @@ theorem exists_universal_family [IsAlgClosed k] (y : D.hom i j)
     ∃ (J : y ⟶ y) (u : families b J), IsUniversal u := by
   obtain ⟨R, ⟨r⟩⟩ := Reduction.exists_objectGenerator h
   have (p : y ⟶ y) : FiniteDimensional k (families b p) := by
-    have := (LocallyLinear.homFinite (k := k) (D.tensor y R)
+    have := (LocallyFiniteLinear.homFinite (k := k) (D.tensor y R)
       (D.tensor y R)).finiteDimensional_hom (((D.right R).map y y).obj p)
       ((D.actLeft (D.tensor y R)).obj b)
     refine FiniteDimensional.of_injective ((LinearMap.proj R).comp (families b p).subtype) ?_

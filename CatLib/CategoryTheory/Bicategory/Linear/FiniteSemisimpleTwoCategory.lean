@@ -49,7 +49,7 @@ equivalence classes of simple objects.
 
 See more: douglas-reutter-fusion-2-categories-4-manifolds p.27
 Convention: any field `k` is allowed; an object is simple when its identity 1-morphism is a simple object; splitting of idempotent 2-morphisms is part of semisimplicity of the categories of 1-morphisms. -/
-structure IsFiniteSemisimpleTwoCategory [LocallyLinear k B] : Prop where
+structure IsFiniteSemisimpleTwoCategory [LocallyFiniteLinear k B] : Prop where
   /-- Each category of 1-morphisms is finite semisimple. -/
   isFiniteSemisimple (a b : B) : Linear.IsFiniteSemisimple k (a ⟶ b)
   /-- Every 1-morphism has a left and a right adjoint. -/

@@ -224,7 +224,7 @@ def core : TwoCatCore.{w, u} k where
   Obj := Summand B
   Hom := Hom
   homFinite P Q := ⟨fun F G => by
-    have := (LocallyLinear.homFinite (k := k) P.obj Q.obj).finiteDimensional_hom F.obj G.obj
+    have := (LocallyFiniteLinear.homFinite (k := k) P.obj Q.obj).finiteDimensional_hom F.obj G.obj
     exact inferInstanceAs (FiniteDimensional k (Hom.homs F G))⟩
   one := Hom.one
   mul := Hom.comp
@@ -239,16 +239,16 @@ def core : TwoCatCore.{w, u} k where
   right_comp θ θ' G := by rw [← Hom.horiz_comp, Category.comp_id]
   left_add F _ _ κ κ' := Subtype.ext (by
     change F.idem ▷ _ ≫ F.obj ◁ (κ.1 + κ'.1) = F.idem ▷ _ ≫ F.obj ◁ κ.1 + F.idem ▷ _ ≫ F.obj ◁ κ'.1
-    rw [LocallyLinear.whiskerLeft_add (k := k), Preadditive.comp_add])
+    rw [CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.comp_add])
   left_smul F _ _ c κ := Subtype.ext (by
     change F.idem ▷ _ ≫ F.obj ◁ (c • κ.1) = c • (F.idem ▷ _ ≫ F.obj ◁ κ.1)
-    rw [LocallyLinear.whiskerLeft_smul, Linear.comp_smul])
+    rw [CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.comp_smul])
   right_add θ θ' G := Subtype.ext (by
     change (θ.1 + θ'.1) ▷ _ ≫ _ ◁ G.idem = θ.1 ▷ _ ≫ _ ◁ G.idem + θ'.1 ▷ _ ≫ _ ◁ G.idem
-    rw [LocallyLinear.add_whiskerRight (k := k), Preadditive.add_comp])
+    rw [CatLib.TwoCategory.LocallyAdditive.add_whiskerRight, Preadditive.add_comp])
   right_smul c θ G := Subtype.ext (by
     change (c • θ.1) ▷ _ ≫ _ ◁ G.idem = c • (θ.1 ▷ _ ≫ _ ◁ G.idem)
-    rw [LocallyLinear.smul_whiskerRight, Linear.smul_comp])
+    rw [CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, Linear.smul_comp])
   exchange θ κ := by
     rw [← Hom.horiz_comp, Hom.horiz_eq, Category.comp_id, Category.id_comp]
   one_left θ := Hom.heq_of_cell (Hom.one_comp _) (Hom.one_comp _)

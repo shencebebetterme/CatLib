@@ -123,17 +123,17 @@ variable {ι : Type} (D : LinearGrayCat.{w, u} k ι)
 
 instance endUnitMonoidalPreadditive (i : ι) : MonoidalPreadditive (D.EndUnit i) where
   whiskerLeft_zero {f g h} := by
-    have h' := LocallyLinear.whiskerLeft_smul (k := k) f (0 : k) (0 : g ⟶ h)
+    have h' := CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (k := k) f (0 : k) (0 : g ⟶ h)
     simpa using h'
   zero_whiskerRight {f g h} := by
-    have h' := LocallyLinear.smul_whiskerRight (k := k) (0 : k) (0 : g ⟶ h) f
+    have h' := CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (k := k) (0 : k) (0 : g ⟶ h) f
     simpa using h'
-  whiskerLeft_add η θ := LocallyLinear.whiskerLeft_add (k := k) _ η θ
-  add_whiskerRight η θ := LocallyLinear.add_whiskerRight (k := k) η θ _
+  whiskerLeft_add η θ := CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add _ η θ
+  add_whiskerRight η θ := CatLib.TwoCategory.LocallyAdditive.add_whiskerRight η θ _
 
 instance endUnitMonoidalLinear (i : ι) : MonoidalLinear k (D.EndUnit i) where
-  whiskerLeft_smul f {_ _} r η := LocallyLinear.whiskerLeft_smul (k := k) f r η
-  smul_whiskerRight r {_ _} η f := LocallyLinear.smul_whiskerRight (k := k) r η f
+  whiskerLeft_smul f {_ _} r η := CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (k := k) f r η
+  smul_whiskerRight r {_ _} η f := CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (k := k) r η f
 
 /-- The action `z ↦ x ⊗ z` of the endomorphisms of the unit of the target on those of a
 1-morphism. -/

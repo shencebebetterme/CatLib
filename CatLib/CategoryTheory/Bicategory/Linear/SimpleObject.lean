@@ -36,7 +36,7 @@ have zero objects, is *simple* when `X` is not a zero object and every fully fai
 See more: douglas-reutter-fusion-2-categories-4-manifolds p.14
 Convention: a subobject of `X` is a class of fully faithful 1-morphisms into `X`; the condition is asked of every fully faithful 1-morphism into `X`, that is, of every representative of every subobject. -/
 def IsSimpleObject (k : Type w) [Field k] {B : Type u} [Bicategory.{w', v} B]
-    [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
+    [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
     [LocallyPointed B] (X : B) : Prop :=
   ¬IsZeroObject X ∧
     ∀ (A : B) (f : A ⟶ X), IsFullyFaithful f → IsZeroObject A ∨ IsEquivalence f

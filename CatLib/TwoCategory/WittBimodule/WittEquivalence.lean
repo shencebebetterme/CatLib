@@ -69,10 +69,10 @@ theorem not_isZero_id_leftDual (hyx : D.IsDualPair y x) (hx : ¬ IsZero (𝟙 x)
     rw [← (D.right x).map_id y]
     exact CategoryTheory.Functor.map_isZero _ hy
   have hc : IsZero coev :=
-    (isZero_comp_left coev hyx').of_iso (eqToIso (Strict.comp_id coev).symm)
+    (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft coev hyx').of_iso (eqToIso (Strict.comp_id coev).symm)
   have := ((D.left x).linear (D.unit j) (D.tensor y x)).1
-  exact hx (IsZero.of_iso (isZero_comp_left _
-    (isZero_comp_right _ (CategoryTheory.Functor.map_isZero _ hc))) z.symm)
+  exact hx (IsZero.of_iso (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft _
+    (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight _ (CategoryTheory.Functor.map_isZero _ hc))) z.symm)
 
 end Condensate
 

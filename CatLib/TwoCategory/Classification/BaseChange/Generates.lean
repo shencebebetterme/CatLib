@@ -29,8 +29,8 @@ variable {k : Type w} [Field k]
 
 /-- The 2-morphisms of a linear 2-category are added compatibly with whiskering. -/
 theorem locallyPreadditive (B : LinearTwoCat.{w, u} k) : LocallyPreadditive B where
-  whiskerLeft_add := LocallyLinear.whiskerLeft_add (k := k)
-  add_whiskerRight := LocallyLinear.add_whiskerRight (k := k)
+  whiskerLeft_add := CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add
+  add_whiskerRight := CatLib.TwoCategory.LocallyAdditive.add_whiskerRight
 
 /-- A strict 2-functor that is an equivalence on the 1-morphisms between generating objects is one
 on all 1-morphisms. -/

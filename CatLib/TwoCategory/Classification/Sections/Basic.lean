@@ -289,11 +289,11 @@ def subspace : Submodule k (∀ p, f.app p ⟶ g.app p) where
     rw [Pi.zero_apply, Pi.zero_apply, act₂_zero, zero_whiskerRight, Limits.zero_comp,
       whiskerLeft_zero, Limits.comp_zero]
   add_mem' {η θ} hη hθ p q u := by
-    rw [Pi.add_apply, Pi.add_apply, act₂_add, LocallyLinear.add_whiskerRight (k := k),
-      Preadditive.add_comp, hη, hθ, LocallyLinear.whiskerLeft_add (k := k), Preadditive.comp_add]
+    rw [Pi.add_apply, Pi.add_apply, act₂_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight,
+      Preadditive.add_comp, hη, hθ, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.comp_add]
   smul_mem' c η hη p q u := by
-    rw [Pi.smul_apply, Pi.smul_apply, act₂_smul, LocallyLinear.smul_whiskerRight (k := k),
-      Linear.smul_comp, hη, LocallyLinear.whiskerLeft_smul (k := k), Linear.comp_smul]
+    rw [Pi.smul_apply, Pi.smul_apply, act₂_smul, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (k := k),
+      Linear.smul_comp, hη, CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (k := k), Linear.comp_smul]
 
 /-- The 2-morphisms of coherent sections are the elements of the subspace. -/
 def equivSubspace : (f ⟶ g) ≃ subspace f g where

@@ -24,33 +24,7 @@ variable {C : Type u} [Bicategory.{w, v} C] [∀ a b : C, Preadditive (a ⟶ b)]
 
 section Additive
 
-variable [IsLocallyAdditive C]
-
-/-- Whiskering on the left sends the zero 2-morphism to zero. -/
-theorem IsLocallyAdditive.whiskerLeft_zero {a b c : C} (f : a ⟶ b) {g h : b ⟶ c} :
-    f ◁ (0 : g ⟶ h) = 0 := by
-  have e := IsLocallyAdditive.whiskerLeft_add f (0 : g ⟶ h) 0
-  rw [add_zero] at e
-  exact left_eq_add.1 e
-
-/-- Whiskering on the right sends the zero 2-morphism to zero. -/
-theorem IsLocallyAdditive.zero_whiskerRight {a b c : C} {f g : a ⟶ b} (h : b ⟶ c) :
-    (0 : f ⟶ g) ▷ h = 0 := by
-  have e := IsLocallyAdditive.add_whiskerRight (0 : f ⟶ g) 0 h
-  rw [add_zero] at e
-  exact left_eq_add.1 e
-
-/-- The composite of a 1-morphism with a zero 1-morphism is zero. -/
-theorem IsLocallyAdditive.isZero_comp_of_isZero_right {a b c : C} (f : a ⟶ b) {g : b ⟶ c}
-    (hg : IsZero g) : IsZero (f ≫ g) := by
-  rw [IsZero.iff_id_eq_zero] at hg ⊢
-  rw [← whiskerLeft_id, hg, IsLocallyAdditive.whiskerLeft_zero]
-
-/-- The composite of a zero 1-morphism with a 1-morphism is zero. -/
-theorem IsLocallyAdditive.isZero_comp_of_isZero_left {a b c : C} {f : a ⟶ b} (hf : IsZero f)
-    (g : b ⟶ c) : IsZero (f ≫ g) := by
-  rw [IsZero.iff_id_eq_zero] at hf ⊢
-  rw [← id_whiskerRight, hf, IsLocallyAdditive.zero_whiskerRight]
+variable [CatLib.TwoCategory.LocallyAdditive C]
 
 /-- The counit of an adjunction whose left adjoint is not zero is not zero. -/
 theorem Adjunction.counit_ne_zero {a b : C} {f : a ⟶ b} {r : b ⟶ a} (adj : f ⊣ r)
@@ -59,7 +33,7 @@ theorem Adjunction.counit_ne_zero {a b : C} {f : a ⟶ b} {r : b ⟶ a} (adj : f
   apply hf
   rw [IsZero.iff_id_eq_zero]
   have t := adj.left_triangle
-  rw [leftZigzag, h, IsLocallyAdditive.whiskerLeft_zero] at t
+  rw [leftZigzag, h, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_zero] at t
   simp only [bicategoricalComp, comp_zero] at t
   have := congrArg (fun x => (λ_ f).inv ≫ x ≫ (ρ_ f).hom) t
   simpa using this.symm
@@ -71,7 +45,7 @@ theorem Adjunction.unit_ne_zero {a b : C} {f : a ⟶ b} {r : b ⟶ a} (adj : f �
   apply hf
   rw [IsZero.iff_id_eq_zero]
   have t := adj.left_triangle
-  rw [leftZigzag, h, IsLocallyAdditive.zero_whiskerRight] at t
+  rw [leftZigzag, h, CatLib.TwoCategory.LocallyAdditive.zero_whiskerRight] at t
   simp only [bicategoricalComp, zero_comp] at t
   have := congrArg (fun x => (λ_ f).inv ≫ x ≫ (ρ_ f).hom) t
   simpa using this.symm
@@ -84,8 +58,8 @@ theorem Adjunction.not_isZero_right {a b : C} {f : a ⟶ b} {r : b ⟶ a} (adj :
   rw [IsZero.iff_id_eq_zero]
   have t := adj.left_triangle
   have hz : IsZero ((f ≫ r) ≫ f) :=
-    IsLocallyAdditive.isZero_comp_of_isZero_left
-      (IsLocallyAdditive.isZero_comp_of_isZero_right f hr) f
+    CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight f
+      (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft f hr)
   rw [leftZigzag, hz.eq_zero_of_tgt (adj.unit ▷ f)] at t
   simp only [bicategoricalComp, zero_comp] at t
   have := congrArg (fun x => (λ_ f).inv ≫ x ≫ (ρ_ f).hom) t
@@ -101,7 +75,7 @@ theorem SameComponent.refl (X : {X : C // IsSimple X}) : SameComponent X X :=
 
 section Presemisimple
 
-variable {k : Type w'} [Field k] [∀ a b : C, Linear k (a ⟶ b)] [LocallyLinear k C]
+variable {k : Type w'} [Field k] [∀ a b : C, Linear k (a ⟶ b)] [LocallyFiniteLinear k C]
   {X Y Z : {X : C // IsSimple X}}
 
 /-- In a presemisimple 2-category, lying in the same component is symmetric: a non-zero
@@ -126,8 +100,8 @@ theorem SameComponent.trans (hC : Presemisimple k C) (h₁ : SameComponent X Y)
   -- the 2-morphism `ε_f ≫ η_g` of `r ≫ f ⟶ g ≫ s` factors through the zero 1-morphism
   -- `(r ≫ f) ≫ (g ≫ s)`
   have hz : IsZero ((r ≫ f) ≫ (g ≫ s)) :=
-    (IsLocallyAdditive.isZero_comp_of_isZero_right r
-      (IsLocallyAdditive.isZero_comp_of_isZero_left hfg s)).of_iso
+    (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft r
+      (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight s hfg)).of_iso
       (α_ r f (g ≫ s) ≪≫ whiskerLeftIso r (α_ f g s).symm)
   have hzero : adjf.counit ≫ adjg.unit = 0 := by
     have ex := whisker_exchange adjf.counit adjg.unit

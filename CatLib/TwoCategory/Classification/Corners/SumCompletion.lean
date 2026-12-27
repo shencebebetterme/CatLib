@@ -78,9 +78,9 @@ theorem IsDenseEmbedding.hasFiniteBiproducts {Φ : LinearGrayCat.Functor D D'}
   obtain ⟨x', l', r', ⟨s'⟩⟩ := hΦ.exists_retract_id y'
   have := h x x'
   have := ((Φ.fn i j).linear x x').1
-  have : (precomp y' l).Additive := ⟨LocallyLinear.whiskerLeft_add (k := k) l _ _⟩
+  have : (precomp y' l).Additive := ⟨CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add l _ _⟩
   have : (postcomp (Φ.obj i j x) r').Additive :=
-    ⟨fun {_ _ η θ} => LocallyLinear.add_whiskerRight (k := k) η θ r'⟩
+    ⟨fun {_ _ η θ} => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight η θ r'⟩
   refine hasFiniteBiproducts_of_retracts ((Φ.fn i j).map x x' ⋙ postcomp _ r' ⋙ precomp _ l)
     fun c => ?_
   obtain ⟨g, ⟨t⟩⟩ := hΦ.exists_retract (r ≫ c ≫ l')

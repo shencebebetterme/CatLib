@@ -36,7 +36,7 @@ theorem isLinearMap_pre (u : M.Word x y) {p q : M.Word y z} :
     IsLinearMap k (Cell.pre u : Cell p q → Cell (u.append p) (u.append q)) := by
   have := h.locallyLinear
   constructor <;> intros <;>
-    simp only [Cell.pre, LocallyLinear.whiskerLeft_add (k := k), LocallyLinear.whiskerLeft_smul,
+    simp only [Cell.pre, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul,
       Preadditive.add_comp, Preadditive.comp_add, Linear.smul_comp, Linear.comp_smul]
 
 include h in
@@ -45,7 +45,7 @@ theorem isLinearMap_post {p q : M.Word x y} (v : M.Word y z) :
     IsLinearMap k (fun α : Cell p q => α.post v) := by
   have := h.locallyLinear
   constructor <;> intros <;>
-    simp only [Cell.post, LocallyLinear.add_whiskerRight (k := k), LocallyLinear.smul_whiskerRight,
+    simp only [Cell.post, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight,
       Preadditive.add_comp, Preadditive.comp_add, Linear.smul_comp, Linear.comp_smul]
 
 omit [Bicategory.Strict B] in

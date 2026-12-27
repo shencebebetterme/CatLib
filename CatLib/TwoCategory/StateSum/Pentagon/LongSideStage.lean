@@ -107,8 +107,8 @@ theorem exists_stagePos₂ (g : Y ⟶ O) :
   refine ⟨LinearMap.mk₂ k stagePos ?_ ?_ ?_ ?_, fun _ _ => rfl⟩ <;>
     intros <;>
     simp only [stagePos, h.tensorRight_map_add, h.tensorRight_map_smul,
-      LocallyLinear.whiskerLeft_add (k := k), LocallyLinear.whiskerLeft_smul,
-      LocallyLinear.add_whiskerRight (k := k), LocallyLinear.smul_whiskerRight,
+      CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul,
+      CatLib.TwoCategory.LocallyAdditive.add_whiskerRight, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight,
       Preadditive.add_comp, Preadditive.comp_add, Linear.smul_comp, Linear.comp_smul]
 
 include h in
@@ -144,7 +144,7 @@ theorem mem_span_stagePos (P : M.PlanarPivotal) {ι : Type*} (G : ι → (Y ⟶ 
   obtain ⟨L, hL⟩ := exists_stagePos₂ h (r := r) (A := A) (t := t) (C := C) (P.dual r ≫ A)
   let F : (P.dual r ≫ A ⟶ P.dual r ≫ A) →+ (A ⟶ r ≫ P.dual r ≫ A) :=
     AddMonoidHom.mk' (fun u => x₀ ≫ r ◁ u) fun u v => by
-      rw [LocallyLinear.whiskerLeft_add (k := k), Preadditive.comp_add]
+      rw [CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.comp_add]
   have hFx : F (𝟙 _) = x₀ := by simp [F]
   rw [hφ, ← hL, ← hFx, ← hsum, map_sum, map_sum, LinearMap.sum_apply]
   refine Submodule.sum_mem _ fun l _ => Submodule.subset_span ?_
@@ -169,7 +169,7 @@ theorem backTrace_stagePos_comp_stageNeg_eq_zero {g g' : Y ⟶ O} [Simple g] [Si
     rw [zero_smul] at hu
     have := CatLib.HasSchurDecomposition.isIso_of_ne_zero inferInstance inferInstance hu
     exact hne.false (asIso (partialLoop (P.unitL r) (P.adj r).counit (x' ≫ x))).symm
-  rw [hc, h.tensorRight_map_smul, LocallyLinear.smul_whiskerRight, Linear.smul_comp,
+  rw [hc, h.tensorRight_map_smul, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, Linear.smul_comp,
     h.backTrace_smul, zero_smul, map_zero]
 
 include h in
@@ -185,7 +185,7 @@ theorem dim_mul_backTrace_stagePos_comp_stageNeg {g : Y ⟶ O} [Simple g] (x : A
     ← S.backTrace_rightTrace (x' ≫ x), P.toPlanarPivotal.rightTrace_eq_rightTrace_partialLoop,
     S.backTrace_rightTrace]
   obtain ⟨s, hs⟩ := h.exists_eq_smul_id g (partialLoop (P.unitL r) (P.adj r).counit (x' ≫ x))
-  rw [hs, h.tensorRight_map_smul, LocallyLinear.smul_whiskerRight, Linear.smul_comp,
+  rw [hs, h.tensorRight_map_smul, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, Linear.smul_comp,
     CategoryTheory.Functor.map_id, id_whiskerRight, Category.id_comp, h.backTrace_smul,
     h.backTrace_smul, map_smul, map_smul]
   simp only [smul_eq_mul]

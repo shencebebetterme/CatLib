@@ -49,6 +49,6 @@ theorem isIso_counit_of_mono_mul {b c : B} {p : b ⟶ b} [MonObj p] [Mono (monad
 
 variable [∀ a b : B, Preadditive (a ⟶ b)]
 
-variable {k : Type w} [Field k] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
+variable {k : Type w} [Field k] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
 
 end CategoryTheory.Bicategory

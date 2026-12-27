@@ -53,9 +53,9 @@ end CategoryTheory
 namespace CatLib.TwoCategory
 
 variable {B : Type u} [Bicategory.{w', v} B] [∀ a b : B, Preadditive (a ⟶ b)] {k : Type w}
-  [Field k] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B] [IsAlgClosed k] [CharZero k]
+  [Field k] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B] [IsAlgClosed k] [CharZero k]
   (hB : IsFiniteSemisimpleTwoCategory B k) [MonoidalCategory (HomotopyOneCategory B)]
-  (hT : ∀ X : B, ∃ T : B ⥤ᵖ B, T.LocallyLinear k ∧
+  (hT : ∀ X : B, ∃ T : B ⥤ᵖ B, T.IsLinear k ∧
     ∃ t : ∀ Y : B, (⟨Y⟩ : HomotopyOneCategory B) ⊗ ⟨X⟩ ≅ ⟨T.obj Y⟩,
       ∀ {Y Y' : B} (g : Y ⟶ Y'), homMk g ▷ ⟨X⟩ ≫ (t Y').hom = (t Y).hom ≫ homMk (T.map g))
 
@@ -108,12 +108,10 @@ theorem exists_exactPairing_of_retract {X Z : B} (l : X ⟶ Z) (r : Z ⟶ X)
     simp [pairingAt_naturality]
   have hZ := he.pairingAt_of_dual ⟨Z⟩ Z' (𝟙_ _)
   obtain ⟨c, hc⟩ := exists_lift_of_cover hB hT' L (fun Y => by
-      have : (T.mapFunctor I (T'.obj Y)).Additive := ⟨hT₁.map₂_add _ _⟩
-      have := precomp_additive k (T.obj (T'.obj Y)) a
-      have := postcomp_additive k X (b Y)
-      infer_instance) (fun Y => ⟨fun θ r => by
-      change (a ◁ T.map₂ (r • θ)) ▷ b Y = r • (a ◁ T.map₂ θ) ▷ b Y
-      rw [hT₁.map₂_smul, LocallyLinear.whiskerLeft_smul, LocallyLinear.smul_whiskerRight]⟩)
+      have := hT₁.additive I (T'.obj Y)
+      infer_instance) (fun Y => by
+      have := hT₁.linear I (T'.obj Y)
+      infer_instance)
     (fun c p => (hL' c p).some) (fun _ : Unit => Z) (fun _ c c' h => by
       have h' := homMk_eq_iff.2 h
       rw [hL, hL, cancel_epi] at h'

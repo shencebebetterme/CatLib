@@ -36,7 +36,7 @@ open Limits
 
 variable {C : Type u} [Bicategory.{w, v} C] [∀ a b : C, Preadditive (a ⟶ b)]
 
-variable {k : Type w'} [Field k] [∀ a b : C, Linear k (a ⟶ b)] [LocallyLinear k C]
+variable {k : Type w'} [Field k] [∀ a b : C, Linear k (a ⟶ b)] [LocallyFiniteLinear k C]
   [hC : IsFinitePresemisimple k C] [IsAlgClosed k] {A B : C}
 
 include hC in
@@ -132,7 +132,7 @@ theorem dim_ne_zero (hne : ∃ X : C, IsSimple X) : Bicategory.dim C k ≠ 0 := 
         obtain ⟨e⟩ := h
         refine Quot.sound ⟨e.hom, fun hz => X.2.1 ?_⟩
         refine (IsLocallyAdditive.isZeroObject_iff_isZero_id X.1).2 ?_
-        exact (IsLocallyAdditive.isZero_comp_of_isZero_left hz e.inv).of_iso e.unit
+        exact (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight e.inv hz).of_iso e.unit
     exact Finite.of_surjective f fun c => Quot.inductionOn c fun X => ⟨Quot.mk _ X, rfl⟩
   have := Fintype.ofFinite (SimpleComponents C)
   obtain ⟨X₀, hX₀⟩ := hne

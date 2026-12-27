@@ -67,9 +67,9 @@ variable (D : P.Obj ⥤ SuperMultifusion k)
 theorem linear_multiples (g : x ⟶ y) :
     (multiples P D hD g).Additive ∧ (multiples P D hD g).Linear k := by
   have h₃ : (Bicategory.precomp (upstairs P D hD y) (upstairsHom P D hD g)).Additive :=
-    ⟨fun {_ _ _ _} => Bicategory.LocallyLinear.whiskerLeft_add (k := k) _ _ _⟩
+    ⟨fun {_ _ _ _} => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add _ _ _⟩
   have h₄ : (Bicategory.precomp (upstairs P D hD y) (upstairsHom P D hD g)).Linear k :=
-    ⟨fun _ _ => Bicategory.LocallyLinear.whiskerLeft_smul (k := k) _ _ _⟩
+    ⟨fun _ _ => CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (k := k) _ _ _⟩
   exact ⟨inferInstanceAs (_ ⋙ _).Additive, inferInstanceAs ((_ ⋙ _).Linear k)⟩
 
 theorem linear_coefficientFamily (f g : x ⟶ y) (q : P.Obj) :

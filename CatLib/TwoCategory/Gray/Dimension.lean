@@ -85,7 +85,7 @@ theorem simpleComponents_mk_eq_of_equivalence [∀ a b : B, Preadditive (a ⟶ b
   obtain ⟨e⟩ := he
   refine Quot.sound ⟨e.hom, fun hz => X.2.1 ?_⟩
   refine (IsLocallyAdditive.isZeroObject_iff_isZero_id X.1).2 ?_
-  exact (IsLocallyAdditive.isZero_comp_of_isZero_left hz e.inv).of_iso e.unit
+  exact (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight e.inv hz).of_iso e.unit
 
 namespace TensorActions.IsPrefusion
 
@@ -138,10 +138,10 @@ theorem objDim_tensorObj (A X : B) :
     ← Functor.map_id, P.rightTrace_tensorRight, h.rightTrace_id_ev V X]
   simp only [h.tensorRight_map_smul, Functor.map_id, Linear.smul_comp, Linear.comp_smul,
     Category.id_comp, eqToHom_trans, eqToHom_refl, h.tensorLeft_map_smul,
-    LocallyLinear.smul_whiskerRight, id_whiskerRight, Iso.inv_hom_id]
+    CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, id_whiskerRight, Iso.inv_hom_id]
   have hsmul : ∀ {a b : B} {f : a ⟶ b} (c : k) (α : f ⟶ f),
       P.rightTrace (c • α) = c • P.rightTrace α := fun c α => by
-    simp [Bicategory.PlanarPivotal.rightTrace, LocallyLinear.whiskerLeft_smul, Linear.smul_comp,
+    simp [Bicategory.PlanarPivotal.rightTrace, CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.smul_comp,
       Linear.comp_smul]
   rw [hsmul, P.rightTrace_id_eqToHom_comp, map_smul, ← h.objDim_eq_rightTrace_ev, smul_eq_mul,
     mul_comm]

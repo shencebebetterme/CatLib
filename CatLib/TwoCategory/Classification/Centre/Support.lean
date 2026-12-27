@@ -58,7 +58,7 @@ theorem whiskerLeft_eq_id {o y : B} {e : 𝟙 y ⟶ 𝟙 y} (he : ∀ g : y ⟶ 
   exact (cancel_epi (ρ_ h).inv).1 (by simpa using h₁)
 
 variable {k : Type w₀} [Field k] [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)]
-  [LocallyLinear k B]
+  [LocallyFiniteLinear k B]
 
 /-- **The identity of an object has a retract through `o` that meets all 1-morphisms to `o`.** -/
 theorem exists_support (hB : IsFiniteSemisimpleTwoCategory B k) (y o : B) :
@@ -78,7 +78,7 @@ theorem exists_support (hB : IsFiniteSemisimpleTwoCategory B k) (y o : B) :
   have hid : ∑ t, 𝟙 y ◁ (a t ≫ b t) = 𝟙 (𝟙 y ≫ g) := by
     rw [← whiskerLeft_id, ← hab]
     exact (map_sum (AddMonoidHom.mk' (fun η : g ⟶ g => 𝟙 y ◁ η)
-      (LocallyLinear.whiskerLeft_add (k := k) (𝟙 y))) _ _).symm
+      (CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add (𝟙 y))) _ _).symm
   rw [← Category.comp_id ((adj.unit ≫ R) ▷ g), ← hid, Preadditive.comp_sum]
   refine Finset.sum_congr rfl fun t _ => ?_
   rw [whiskerLeft_comp, ← whisker_exchange_assoc, h₁, Category.id_comp]

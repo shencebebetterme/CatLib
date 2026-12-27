@@ -269,15 +269,15 @@ abbrev twoCat : LinearTwoCat.{w, u} k where
   Obj := D.Word i m
   locallyLinear :=
     { homFinite := fun x y => ⟨fun f g =>
-        (LocallyLinear.homFinite (k := k) (B := D.hom i m) x.1 y.1).finiteDimensional_hom f.1 g.1⟩
+        (LocallyFiniteLinear.homFinite (k := k) (B := D.hom i m) x.1 y.1).finiteDimensional_hom f.1 g.1⟩
       whiskerLeft_add := fun f _ _ η θ =>
-        LocallyLinear.whiskerLeft_add (k := k) (B := D.hom i m) f.1 η θ
+        CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add (B := D.hom i m) f.1 η θ
       whiskerLeft_smul := fun f _ _ r η =>
-        LocallyLinear.whiskerLeft_smul (k := k) (B := D.hom i m) f.1 r η
+        CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (k := k) (B := D.hom i m) f.1 r η
       add_whiskerRight := fun η θ h =>
-        LocallyLinear.add_whiskerRight (k := k) (B := D.hom i m) η θ h.1
+        CatLib.TwoCategory.LocallyAdditive.add_whiskerRight (B := D.hom i m) η θ h.1
       smul_whiskerRight := fun r η h =>
-        LocallyLinear.smul_whiskerRight (k := k) (B := D.hom i m) r η h.1 }
+        CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (k := k) (B := D.hom i m) r η h.1 }
 
 theorem IsComposite.of_eq {L : List (D.Step i m)} {x x' y : D.Word i m} {f : x'.1 ⟶ y.1}
     (h : x = x') (hf : IsComposite L x' y f) :

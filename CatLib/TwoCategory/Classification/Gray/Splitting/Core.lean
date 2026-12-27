@@ -50,13 +50,13 @@ theorem comp_heq {P' Q' R' : Splitting B} {F : Hom P Q} {F' : Hom P' Q'} {G : Ho
 theorem push_add (G : Hom Q R) {w : B} {p q p' q' : w ⟶ Q.obj} (hp : p' = p ≫ Q.fn)
     (hq : q' = q ≫ Q.fn) (t t' : p' ⟶ q') : G.push hp hq (t + t') =
       G.push hp hq t + G.push hp hq t' := by
-  simp only [push, LocallyLinear.add_whiskerRight (k := k), Preadditive.add_comp,
+  simp only [push, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight, Preadditive.add_comp,
     Preadditive.comp_add]
 
 /-- A multiple that is carried to the target. -/
 theorem push_smul (G : Hom Q R) {w : B} {p q p' q' : w ⟶ Q.obj} (hp : p' = p ≫ Q.fn)
     (hq : q' = q ≫ Q.fn) (c : k) (t : p' ⟶ q') : G.push hp hq (c • t) = c • G.push hp hq t := by
-  simp only [push, LocallyLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul]
+  simp only [push, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, Linear.smul_comp, Linear.comp_smul]
 
 /-- The 2-morphisms between two 1-morphisms: the maps of bimodules. -/
 def homs (F F' : Hom P Q) : Submodule k (F.car ⟶ F'.car) where
@@ -64,10 +64,10 @@ def homs (F F' : Hom P Q) : Submodule k (F.car ⟶ F'.car) where
   zero_mem' := by
     refine ⟨(isRightLinear_iff F.car_eq F'.car_eq _).2 ?_,
       (isLeftLinear_iff F.lft_eq F'.lft_eq _).2 ?_⟩
-    · have h := LocallyLinear.smul_whiskerRight (0 : k) (0 : F.car ⟶ F'.car) Q.fn
+    · have h := CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (0 : k) (0 : F.car ⟶ F'.car) Q.fn
       rw [zero_smul, zero_smul] at h
       simp [h]
-    · have h := LocallyLinear.whiskerLeft_smul (B := B) P.fn (0 : k) (0 : F.lft ⟶ F'.lft)
+    · have h := CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (B := B) P.fn (0 : k) (0 : F.lft ⟶ F'.lft)
       rw [zero_smul, zero_smul] at h
       simp [h]
   add_mem' {θ θ'} h h' := by
@@ -75,19 +75,19 @@ def homs (F F' : Hom P Q) : Submodule k (F.car ⟶ F'.car) where
       (isLeftLinear_iff F.lft_eq F'.lft_eq _).2 ?_⟩
     · have h := (isRightLinear_iff F.car_eq F'.car_eq _).1 h.1
       have h' := (isRightLinear_iff F.car_eq F'.car_eq _).1 h'.1
-      simp only [LocallyLinear.add_whiskerRight (k := k), Preadditive.add_comp, h, h',
+      simp only [CatLib.TwoCategory.LocallyAdditive.add_whiskerRight, Preadditive.add_comp, h, h',
         Preadditive.comp_add]
     · have h := (isLeftLinear_iff F.lft_eq F'.lft_eq _).1 h.2
       have h' := (isLeftLinear_iff F.lft_eq F'.lft_eq _).1 h'.2
-      simp only [LocallyLinear.whiskerLeft_add (k := k), Preadditive.add_comp, h, h',
+      simp only [CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.add_comp, h, h',
         Preadditive.comp_add]
   smul_mem' c θ h := by
     refine ⟨(isRightLinear_iff F.car_eq F'.car_eq _).2 ?_,
       (isLeftLinear_iff F.lft_eq F'.lft_eq _).2 ?_⟩
     · have h := (isRightLinear_iff F.car_eq F'.car_eq _).1 h.1
-      simp only [LocallyLinear.smul_whiskerRight, Linear.smul_comp, h, Linear.comp_smul]
+      simp only [CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, Linear.smul_comp, h, Linear.comp_smul]
     · have h := (isLeftLinear_iff F.lft_eq F'.lft_eq _).1 h.2
-      simp only [LocallyLinear.whiskerLeft_smul, Linear.smul_comp, h, Linear.comp_smul]
+      simp only [CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.smul_comp, h, Linear.comp_smul]
 
 instance : Preadditive (Hom P Q) where
   homGroup F F' := inferInstanceAs (AddCommGroup (homs F F'))
@@ -107,7 +107,7 @@ def core : TwoCatCore.{w, u} k where
   Obj := Splitting B
   Hom := Hom
   homFinite P Q := ⟨fun F G => by
-    have := (LocallyLinear.homFinite (k := k) P.obj Q.obj).finiteDimensional_hom F.car G.car
+    have := (LocallyFiniteLinear.homFinite (k := k) P.obj Q.obj).finiteDimensional_hom F.car G.car
     exact inferInstanceAs (FiniteDimensional k (Hom.homs F G))⟩
   one := Hom.one
   mul := Hom.comp
@@ -121,8 +121,8 @@ def core : TwoCatCore.{w, u} k where
   right_id F G := Subtype.ext (G.push_id F.car_eq)
   right_comp {_ _ _ F F' F''} θ θ' G :=
     Subtype.ext (G.push_comp F.car_eq F'.car_eq F''.car_eq θ.1 θ'.1)
-  left_add F _ _ κ κ' := Subtype.ext (LocallyLinear.whiskerLeft_add (k := k) F.head κ.1 κ'.1)
-  left_smul F _ _ c κ := Subtype.ext (LocallyLinear.whiskerLeft_smul F.head c κ.1)
+  left_add F _ _ κ κ' := Subtype.ext (CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add F.head κ.1 κ'.1)
+  left_smul F _ _ c κ := Subtype.ext (CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul F.head c κ.1)
   right_add {_ _ _ F F'} θ θ' G := Subtype.ext (G.push_add F.car_eq F'.car_eq θ.1 θ'.1)
   right_smul {_ _ _ F F'} c θ G := Subtype.ext (G.push_smul F.car_eq F'.car_eq c θ.1)
   exchange := Hom.whisker_exchange

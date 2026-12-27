@@ -33,9 +33,8 @@ variable {k : Type u} [Field k]
 
 /-- A strict linear 2-functor is linear as a pseudofunctor. -/
 theorem locallyLinear_toPseudofunctor {B C : LinearTwoCat.{u, u} k} {f : B → C}
-    (F : LinearTwoFun B C f) : (toPseudofunctor F).LocallyLinear k :=
-  ⟨fun {a b _ _} _ _ => (F.linear a b).1.map_add,
-    fun {a b _ _} r θ => (F.linear a b).2.map_smul θ r⟩
+    (F : LinearTwoFun B C f) : (toPseudofunctor F).IsLinear k :=
+  ⟨fun a b => (F.linear a b).1, fun a b => (F.linear a b).2⟩
 
 /-- **A finite semisimple linear Gray monoid in which every object is a retract of one with duals is
 rigid.** -/

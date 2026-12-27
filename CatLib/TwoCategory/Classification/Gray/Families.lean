@@ -54,10 +54,10 @@ def familiesCore : TwoCatCore.{w, u} k where
   left_comp F _ _ _ η η' := funext fun i => whiskerLeft_comp (F i) (η i) (η' i)
   right_id F G := funext fun i => id_whiskerRight (F i) (G i)
   right_comp θ θ' G := funext fun i => comp_whiskerRight (θ i) (θ' i) (G i)
-  left_add F _ _ η η' := funext fun i => LocallyLinear.whiskerLeft_add (k := k) (F i) (η i) (η' i)
-  left_smul F _ _ c η := funext fun i => LocallyLinear.whiskerLeft_smul (F i) c (η i)
-  right_add θ θ' G := funext fun i => LocallyLinear.add_whiskerRight (k := k) (θ i) (θ' i) (G i)
-  right_smul c θ G := funext fun i => LocallyLinear.smul_whiskerRight c (θ i) (G i)
+  left_add F _ _ η η' := funext fun i => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add (F i) (η i) (η' i)
+  left_smul F _ _ c η := funext fun i => CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (F i) c (η i)
+  right_add θ θ' G := funext fun i => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight (θ i) (θ' i) (G i)
+  right_smul c θ G := funext fun i => CatLib.TwoCategory.LocallyLinear.smul_whiskerRight c (θ i) (G i)
   exchange θ η := funext fun i => whisker_exchange (θ i) (η i)
   one_left θ := Function.hfunext rfl fun i _ h => by
     cases h

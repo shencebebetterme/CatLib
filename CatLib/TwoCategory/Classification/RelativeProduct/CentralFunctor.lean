@@ -50,13 +50,13 @@ theorem classify_unique {b : act D d e ≫ g ⟶ g'} {s : e ⟶ homObject D g g'
 theorem classify_add (b b' : act D d e ≫ g ⟶ g') :
     classify D (b + b') = classify D b + classify D b' := by
   refine (classify_unique ?_).symm
-  rw [(centralAct D d).map_add, LocallyLinear.add_whiskerRight (k := k), Preadditive.add_comp,
+  rw [(centralAct D d).map_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight, Preadditive.add_comp,
     whiskerRight_classify, whiskerRight_classify]
 
 theorem classify_smul (r : k) (b : act D d e ≫ g ⟶ g') :
     classify D (r • b) = r • classify D b := by
   refine (classify_unique ?_).symm
-  rw [(centralAct D d).map_smul, LocallyLinear.smul_whiskerRight, Linear.smul_comp,
+  rw [(centralAct D d).map_smul, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, Linear.smul_comp,
     whiskerRight_classify]
 
 end Classify
@@ -93,7 +93,7 @@ theorem toHom_ofPair_add {P Q : Pair X D i j} {p q : PairHom P Q} (a : p.fst ⟶
     (show p.fst ⟶ _ from _ ≫ q.fst ◁ (centralAct X _).map (classify D (_ ≫ _ ≫ b))) +
       _ ≫ q.fst ◁ (centralAct X _).map (classify D (_ ≫ _ ≫ b'))
   rw [Preadditive.comp_add, Preadditive.comp_add, classify_add, (centralAct X _).map_add,
-    LocallyLinear.whiskerLeft_add (k := k), Preadditive.comp_add]
+    CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.comp_add]
   rfl
 
 theorem toHom_ofPair_smul {P Q : Pair X D i j} {p q : PairHom P Q} (a : p.fst ⟶ q.fst) (r : k)
@@ -102,7 +102,7 @@ theorem toHom_ofPair_smul {P Q : Pair X D i j} {p q : PairHom P Q} (a : p.fst �
   change _ ≫ q.fst ◁ (centralAct X _).map (classify D (_ ≫ _ ≫ (r • b))) =
     r • (show p.fst ⟶ _ from _ ≫ q.fst ◁ (centralAct X _).map (classify D (_ ≫ _ ≫ b)))
   rw [Linear.comp_smul, Linear.comp_smul, classify_smul, (centralAct X _).map_smul,
-    LocallyLinear.whiskerLeft_smul, Linear.comp_smul]
+    CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.comp_smul]
 
 instance (i : ι) : (secondEnd X D i).Additive := ⟨toHom_ofPair_add _ _ _⟩
 

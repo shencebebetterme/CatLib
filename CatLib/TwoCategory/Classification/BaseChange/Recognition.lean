@@ -36,7 +36,7 @@ open CategoryTheory Bicategory Limits
 namespace CatLib.HigherCategory.MultifusionClassification
 
 variable {k : Type w} [Field k] {B : Type u} [Bicategory.{w', v} B]
-  [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B] {a b : B}
+  [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B] {a b : B}
 
 /-- The 1-morphisms between retracts of two objects form a finite semisimple category if those
 between the objects do and idempotents split. -/
@@ -45,11 +45,11 @@ theorem isFiniteSemisimple_hom_of_retracts {a a' b b' : B}
     {r : a ⟶ b} (t : Retract (𝟙 b) (l ≫ r)) {l' : b' ⟶ a'} {r' : a' ⟶ b'}
     (t' : Retract (𝟙 b') (l' ≫ r')) : Linear.IsFiniteSemisimple k (b ⟶ b') := by
   have hpost {c d e : B} (f : d ⟶ e) : (postcomp c f).Additive ∧ (postcomp c f).Linear k :=
-    ⟨⟨fun {_ _ _ _} => LocallyLinear.add_whiskerRight k _ _ f⟩,
-      ⟨fun _ _ => LocallyLinear.smul_whiskerRight _ _ f⟩⟩
+    ⟨⟨fun {_ _ _ _} => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ f⟩,
+      ⟨fun _ _ => CatLib.TwoCategory.LocallyLinear.smul_whiskerRight _ _ f⟩⟩
   have hpre {c d e : B} (f : d ⟶ e) : (precomp c f).Additive ∧ (precomp c f).Linear k :=
-    ⟨⟨fun {_ _ _ _} => LocallyLinear.whiskerLeft_add (k := k) f _ _⟩,
-      ⟨fun _ _ => LocallyLinear.whiskerLeft_smul f _ _⟩⟩
+    ⟨⟨fun {_ _ _ _} => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add f _ _⟩,
+      ⟨fun _ _ => CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul f _ _⟩⟩
   let F := precomp b' r ⋙ postcomp a l'
   let G := precomp a' l ⋙ postcomp b r'
   obtain ⟨_, _⟩ := hpost (c := a) l'
@@ -135,9 +135,9 @@ theorem exists_equivalence_homModule (h : ∀ b : B, Linear.IsFiniteSemisimple k
   have : e₂.functor.Linear k := ⟨fun f t => hlin f t⟩
   let _ := CatLib.TensorCategory.inverseRightLinear (A := EndCat a) e₂
   have : (SplitAlgebra.homToMod S).Additive :=
-    ⟨fun {_ _ _ _} => Mod.hom_ext _ _ (LocallyLinear.add_whiskerRight k _ _ r)⟩
+    ⟨fun {_ _ _ _} => Mod.hom_ext _ _ (CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ r)⟩
   have : (SplitAlgebra.homToMod S).Linear k :=
-    ⟨fun _ _ => Mod.hom_ext _ _ (LocallyLinear.smul_whiskerRight _ _ r)⟩
+    ⟨fun _ _ => Mod.hom_ext _ _ (CatLib.TwoCategory.LocallyLinear.smul_whiskerRight _ _ r)⟩
   let e : HomCat a b ≌ M.carrier := e₁.trans e₂.symm
   let G := SplitAlgebra.homToMod S ⋙ e₂.inverse
   let _ : e.functor.RightLinear (EndCat a) := (inferInstance : G.RightLinear (EndCat a))

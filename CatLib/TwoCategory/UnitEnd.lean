@@ -47,7 +47,7 @@ theorem nonempty_rigidCategory_end {a : B} (h : ∀ f : a ⟶ a, HasAdjoints f) 
   exact ⟨{ rightDual := fun X => (hr X).some, leftDual := fun X => (hl X).some }⟩
 
 variable {k : Type w} [Field k] [∀ a b : B, Preadditive (a ⟶ b)]
-  [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
+  [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
 
 section Linearity
 
@@ -56,14 +56,14 @@ variable (k) (a : B)
 include k in
 /-- Composition of 1-endomorphisms is additive in each variable. -/
 theorem monoidalPreadditive_end : MonoidalPreadditive (EndMonoidal a) where
-  whiskerLeft_add {X _ _} f g := LocallyLinear.whiskerLeft_add k X f g
-  add_whiskerRight {X _ _} f g := LocallyLinear.add_whiskerRight k f g X
+  whiskerLeft_add {X _ _} f g := CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add X f g
+  add_whiskerRight {X _ _} f g := CatLib.TwoCategory.LocallyAdditive.add_whiskerRight f g X
   whiskerLeft_zero {X Y Z} := by
-    have h := LocallyLinear.whiskerLeft_smul X (0 : k) (0 : Y ⟶ Z)
+    have h := CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul X (0 : k) (0 : Y ⟶ Z)
     rw [zero_smul, zero_smul] at h
     exact h
   zero_whiskerRight {X Y Z} := by
-    have h := LocallyLinear.smul_whiskerRight (0 : k) (0 : Y ⟶ Z) X
+    have h := CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (0 : k) (0 : Y ⟶ Z) X
     rw [zero_smul, zero_smul] at h
     exact h
 
@@ -72,8 +72,8 @@ theorem monoidalLinear_end :
     haveI := monoidalPreadditive_end k a
     MonoidalLinear k (EndMonoidal a) :=
   haveI := monoidalPreadditive_end k a
-  { whiskerLeft_smul := fun X _ _ r f => LocallyLinear.whiskerLeft_smul X r f
-    smul_whiskerRight := fun r {_ _} f X => LocallyLinear.smul_whiskerRight r f X }
+  { whiskerLeft_smul := fun X _ _ r f => CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul X r f
+    smul_whiskerRight := fun r {_ _} f X => CatLib.TwoCategory.LocallyLinear.smul_whiskerRight r f X }
 
 end Linearity
 

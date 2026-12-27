@@ -22,7 +22,7 @@ universe w w' v u
 namespace CategoryTheory.Bicategory
 
 variable {B : Type u} [Bicategory.{w', v} B] {a : B} [∀ a b : B, Preadditive (a ⟶ b)] (k : Type w)
-  [Field k] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
+  [Field k] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
   [MonoidalPreadditive (EndCat a)] [MonoidalLinear k (EndCat a)]
   (h : ∀ b : B, Linear.IsFiniteSemisimple k (a ⟶ b))
 
@@ -30,9 +30,9 @@ variable {B : Type u} [Bicategory.{w', v} B] {a : B} [∀ a b : B, Preadditive (
 theorem homModulePseudofunctor_isLinear : (homModulePseudofunctor k h).IsLinear k where
   additive _ _ :=
     ⟨fun {_ _ θ θ'} => Subtype.ext <| NatTrans.ext <| funext fun X =>
-      LocallyLinear.whiskerLeft_add k X.hom θ θ'⟩
+      CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add X.hom θ θ'⟩
   linear _ _ :=
     { map_smul := fun θ r => Subtype.ext <| NatTrans.ext <| funext fun X =>
-        LocallyLinear.whiskerLeft_smul X.hom r θ }
+        CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul X.hom r θ }
 
 end CategoryTheory.Bicategory

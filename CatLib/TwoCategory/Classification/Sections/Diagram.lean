@@ -48,11 +48,11 @@ end Monoid
 
 theorem zero_whiskerRight {k : Type w} [Field k] {B : LinearTwoCat.{w, u} k} {a b c : B}
     (f g : a ⟶ b) (h : b ⟶ c) : (0 : f ⟶ g) ▷ h = 0 := by
-  simpa using LocallyLinear.smul_whiskerRight (k := k) (0 : k) (0 : f ⟶ g) h
+  simpa using CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (k := k) (0 : k) (0 : f ⟶ g) h
 
 theorem whiskerLeft_zero {k : Type w} [Field k] {B : LinearTwoCat.{w, u} k} {a b c : B}
     (f : a ⟶ b) (g h : b ⟶ c) : f ◁ (0 : g ⟶ h) = 0 := by
-  simpa using LocallyLinear.whiskerLeft_smul (k := k) f (0 : k) (0 : g ⟶ h)
+  simpa using CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (k := k) f (0 : k) (0 : g ⟶ h)
 
 variable (k : Type w) [Field k] (P : Type u) [SmallCategory P]
 

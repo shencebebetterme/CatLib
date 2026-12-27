@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 15:54:37 +08:00
 -/
 module
+public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 
 public import Mathlib.CategoryTheory.Bicategory.End
 public import Mathlib.CategoryTheory.Monoidal.Linear
@@ -30,7 +31,7 @@ class LocallyAdditive : Prop where
 
 /-- A locally linear bicategory has bilinear composition on hom categories.
 The scalar action `r • u` is the given one on each space of 2-cells. -/
-class LocallyLinear (k : Type*) [Field k] (B : Type*) [Bicategory B]
+class LocallyLinear (k : Type*) [Semiring k] (B : Type*) [Bicategory B]
     [∀ X Y : B, Preadditive (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)] : Prop
     extends LocallyAdditive B where
   whiskerLeft_smul {X Y Z : B} (f : X ⟶ Y) {g h : Y ⟶ Z} (r : k) (u : g ⟶ h) :
@@ -49,6 +50,24 @@ instance precompAdditive (Z : B) (f : X ⟶ Y) : (precomp Z f).Additive where
 instance postcompAdditive (X : B) (f : Y ⟶ Z) : (postcomp X f).Additive where
   map_add {_g _h u v} := LocallyAdditive.add_whiskerRight u v f
 
+/-- Both horizontal composition functors preserve zero 2-cells. -/
+theorem LocallyAdditive.whiskerLeft_zero (f : X ⟶ Y) {g h : Y ⟶ Z} :
+    f ◁ (0 : g ⟶ h) = 0 :=
+  (precomp Z f).map_zero g h
+
+theorem LocallyAdditive.zero_whiskerRight {f g : X ⟶ Y} (h : Y ⟶ Z) :
+    (0 : f ⟶ g) ▷ h = 0 :=
+  (postcomp X h).map_zero f g
+
+/-- Horizontal composition by a fixed 1-cell preserves zero objects. -/
+theorem LocallyAdditive.isZero_whiskerLeft (f : X ⟶ Y) {g : Y ⟶ Z} (hg : Limits.IsZero g) :
+    Limits.IsZero (f ≫ g) :=
+  (precomp Z f).map_isZero hg
+
+theorem LocallyAdditive.isZero_whiskerRight {f : X ⟶ Y} (g : Y ⟶ Z) (hf : Limits.IsZero f) :
+    Limits.IsZero (f ≫ g) :=
+  (postcomp X g).map_isZero hf
+
 /-- The monoidal product on `EndMonoidal X` is additive on morphisms in each variable. -/
 instance endPreadditive (X : B) : MonoidalPreadditive (X ⟶ X) where
   whiskerLeft_zero {f g h} := (precomp X f).map_zero g h
@@ -58,7 +77,7 @@ instance endPreadditive (X : B) : MonoidalPreadditive (X ⟶ X) where
 
 end Additive
 
-variable (k : Type*) [Field k] [∀ X Y : B, Linear k (X ⟶ Y)] [LocallyLinear k B]
+variable (k : Type*) [Semiring k] [∀ X Y : B, Linear k (X ⟶ Y)] [LocallyLinear k B]
 
 instance precompLinear (Z : B) (f : X ⟶ Y) : (precomp Z f).Linear k where
   map_smul u r := LocallyLinear.whiskerLeft_smul f r u

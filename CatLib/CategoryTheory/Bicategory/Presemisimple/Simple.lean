@@ -85,7 +85,7 @@ is a zero object of its category of 1-endomorphisms. -/
 theorem IsLocallyAdditive.isZeroObject_iff_isZero_id (z : B) :
     IsZeroObject z ↔ IsZero (𝟙 z) :=
   ⟨fun h => h.isZero _, fun h => isZeroObject_of_forall_isZero fun f =>
-    (isZero_comp_right_of_add IsLocallyAdditive.whiskerLeft_add f h).of_iso (ρ_ f).symm⟩
+    (isZero_comp_right_of_add CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add f h).of_iso (ρ_ f).symm⟩
 
 end Additive
 

@@ -58,8 +58,12 @@ def emptyTwoCat : LinearTwoCat.{w, u} k :=
   let _ (a b : LocallyDiscrete (Discrete PEmpty.{u + 1})) : Preadditive (a ⟶ b) := a.as.as.elim
   let _ (a b : LocallyDiscrete (Discrete PEmpty.{u + 1})) : Linear k (a ⟶ b) := a.as.as.elim
   { Obj := LocallyDiscrete (Discrete PEmpty.{u + 1})
-    locallyLinear := ⟨fun a => a.as.as.elim, fun {a} => a.as.as.elim, fun {a} => a.as.as.elim,
-      fun {a} => a.as.as.elim, fun {a} => a.as.as.elim⟩ }
+    locallyLinear := {
+      homFinite := fun a => a.as.as.elim
+      whiskerLeft_add := fun {a} => a.as.as.elim
+      add_whiskerRight := fun {a} => a.as.as.elim
+      whiskerLeft_smul := fun {a} => a.as.as.elim
+      smul_whiskerRight := fun {a} => a.as.as.elim } }
 
 /-- The map from no objects. -/
 def ofEmpty {T : Type u} (a : emptyTwoCat.{w, u} k) : T := nomatch a

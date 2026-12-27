@@ -75,7 +75,7 @@ theorem scaled_hom {σ : S} {a b : ∀ l, X.toGrayCat.hom l (σ.1 l)} (F : ∀ l
   split_ifs
   · rw [id_whiskerRight, Strict.id_comp]
   · have h : (0 : 𝟙 (a l) ⟶ 𝟙 (a l)) ▷ F l = 0 := by
-      simpa using LocallyLinear.smul_whiskerRight (k := k) (0 : k) (0 : 𝟙 (a l) ⟶ 𝟙 (a l)) (F l)
+      simpa using CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (k := k) (0 : k) (0 : 𝟙 (a l) ⟶ 𝟙 (a l)) (F l)
     rw [h, Strict.id_comp]
 
 /-- A 2-morphism is killed by a matrix unit if its entry is zero. -/

@@ -190,21 +190,21 @@ def maps (p q : A.ModuleHom X Y) : Submodule k (∀ g, p.app g ⟶ q.app g) wher
     (p.nat g h).hom ≫ ((D.left (A.obj g h)).map _ _).map (κ h) ▷ A.action Y g h}
   zero_mem' g h := by
     have := ((D.left (l := 0) (A.obj g h)).linear (A.value X h) (A.value Y h)).1
-    have e := LocallyLinear.smul_whiskerRight (0 : k)
+    have e := CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (0 : k)
       (0 : ((D.left (A.obj g h)).map _ _).obj (p.app h) ⟶ ((D.left (A.obj g h)).map _ _).obj
         (q.app h)) (A.action Y g h)
-    have e' := LocallyLinear.whiskerLeft_smul (A.action X g h) (0 : k) (0 : p.app g ⟶ q.app g)
+    have e' := CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (A.action X g h) (0 : k) (0 : p.app g ⟶ q.app g)
     rw [zero_smul, zero_smul] at e e'
     rw [Pi.zero_apply, Pi.zero_apply, Functor.map_zero, e, e', Limits.zero_comp, Limits.comp_zero]
   add_mem' {κ κ'} e e' g h := by
     have := ((D.left (l := 0) (A.obj g h)).linear (A.value X h) (A.value Y h)).1
-    rw [Pi.add_apply, Pi.add_apply, Functor.map_add, LocallyLinear.add_whiskerRight (k := k),
-      LocallyLinear.whiskerLeft_add (k := k), Preadditive.add_comp, Preadditive.comp_add, e, e']
+    rw [Pi.add_apply, Pi.add_apply, Functor.map_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight,
+      CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.add_comp, Preadditive.comp_add, e, e']
   smul_mem' c κ e g h := by
     have := ((D.left (l := 0) (A.obj g h)).linear (A.value X h) (A.value Y h)).1
     have := ((D.left (l := 0) (A.obj g h)).linear (A.value X h) (A.value Y h)).2
-    rw [Pi.smul_apply, Pi.smul_apply, Functor.map_smul, LocallyLinear.smul_whiskerRight,
-      LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul, e]
+    rw [Pi.smul_apply, Pi.smul_apply, Functor.map_smul, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight,
+      CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul, e]
 
 section
 
@@ -344,7 +344,7 @@ theorem IsCoherent.exists_section (hA : A.IsCoherent) (X : G × D.hom 0 0) (g : 
 /-- The spaces of maps are finite-dimensional. -/
 theorem IsCoherent.finite_maps (hA : A.IsCoherent) {X Y : G × D.hom 0 0} (p q : A.ModuleHom X Y) :
     Module.Finite k (ModuleHom.maps p q) := by
-  have := (LocallyLinear.homFinite (k := k) (A.value X X.1) (A.value Y X.1)).finiteDimensional_hom
+  have := (LocallyFiniteLinear.homFinite (k := k) (A.value X X.1) (A.value Y X.1)).finiteDimensional_hom
     (p.app X.1) (q.app X.1)
   refine Module.Finite.of_injective ((LinearMap.proj X.1).comp (ModuleHom.maps p q).subtype)
     fun κ κ' e => Subtype.ext (funext fun g => ?_)
@@ -379,15 +379,15 @@ def moduleCore (hA : A.IsCoherent) : TwoCatCore.{w, u} k where
   right_comp κ κ' q := Subtype.ext (funext fun g =>
     comp_whiskerRight (ModuleHom.component κ g) (ModuleHom.component κ' g) (q.app g))
   left_add p _ _ κ κ' := Subtype.ext (funext fun g =>
-    LocallyLinear.whiskerLeft_add (k := k) (p.app g) (ModuleHom.component κ g)
+    CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add (p.app g) (ModuleHom.component κ g)
       (ModuleHom.component κ' g))
   left_smul p _ _ c κ := Subtype.ext (funext fun g =>
-    LocallyLinear.whiskerLeft_smul (p.app g) c (ModuleHom.component κ g))
+    CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (p.app g) c (ModuleHom.component κ g))
   right_add κ κ' q := Subtype.ext (funext fun g =>
-    LocallyLinear.add_whiskerRight (k := k) (ModuleHom.component κ g) (ModuleHom.component κ' g)
+    CatLib.TwoCategory.LocallyAdditive.add_whiskerRight (ModuleHom.component κ g) (ModuleHom.component κ' g)
       (q.app g))
   right_smul c κ q := Subtype.ext (funext fun g =>
-    LocallyLinear.smul_whiskerRight c (ModuleHom.component κ g) (q.app g))
+    CatLib.TwoCategory.LocallyLinear.smul_whiskerRight c (ModuleHom.component κ g) (q.app g))
   exchange κ κ' := Subtype.ext (funext fun g =>
     whisker_exchange (ModuleHom.component κ g) (ModuleHom.component κ' g))
   one_left κ := ModuleHom.maps_heq (ModuleHom.id_comp _) (ModuleHom.id_comp _) fun g =>

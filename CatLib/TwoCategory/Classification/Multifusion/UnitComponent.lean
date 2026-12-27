@@ -24,7 +24,7 @@ open CategoryTheory Bicategory Limits
 namespace CatLib.HigherCategory.MultifusionClassification
 
 variable {k : Type w} [Field k] {B : Type u} [Bicategory.{w', v} B]
-  [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
+  [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
 
 /-- **The idempotent of an object that cuts out the component of `a`**: it fixes the 1-morphisms
 from and to `a` and kills what they do not see. -/
@@ -36,12 +36,12 @@ theorem exists_component (hB : IsFiniteSemisimpleTwoCategory B k) (a x : B) :
   refine ⟨S ≫ R, fun f => whiskerLeft_eq_id h f (hB.hasAdjoints f).1, h, fun {y p q} β hβ => ?_,
     fun {y p q} β hβ => ?_⟩
   · let L := AddMonoidHom.mk' (fun t : G ≫ p ⟶ G ≫ q => F ◁ t)
-      fun _ _ => LocallyLinear.whiskerLeft_add (k := k) _ _ _
+      fun _ _ => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add _ _ _
     have h₀ : F ◁ G ◁ β = 0 := (congrArg L (hβ G)).trans (map_zero L)
     rw [comp_whiskerRight, Category.assoc, ← whisker_exchange, comp_whiskerLeft, h₀, zero_comp,
       comp_zero, zero_comp, comp_zero]
   · let L := AddMonoidHom.mk' (fun t : p ≫ F ⟶ q ≫ F => t ▷ G)
-      fun _ _ => LocallyLinear.add_whiskerRight (k := k) _ _ _
+      fun _ _ => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ _
     have h₀ : β ▷ F ▷ G = 0 := (congrArg L (hβ F)).trans (map_zero L)
     rw [whiskerLeft_comp, ← whisker_exchange_assoc, whiskerRight_comp, h₀, zero_comp, comp_zero,
       zero_comp, comp_zero]
@@ -62,7 +62,7 @@ theorem component_natural (hB : IsFiniteSemisimpleTwoCategory B k) (a : B) {x x'
           ← comp_whiskerLeft, h₃]
         simp
       let L := AddMonoidHom.mk' (fun t : f ⟶ f => g ◁ t)
-        fun _ _ => LocallyLinear.whiskerLeft_add (k := k) _ _ _
+        fun _ _ => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add _ _ _
       refine (map_sub L _ _).trans (sub_eq_zero.2 ?_)
       simp [L, hg]
   have hR : (𝟙 f - (λ_ f).inv ≫ θ ▷ f ≫ (λ_ f).hom) ≫ (ρ_ f).inv ≫ f ◁ θ' ≫ (ρ_ f).hom = 0 := by
@@ -73,7 +73,7 @@ theorem component_natural (hB : IsFiniteSemisimpleTwoCategory B k) (a : B) {x x'
           ← whiskerRight_comp, h₁]
         simp
       let R := AddMonoidHom.mk' (fun t : f ⟶ f => t ▷ g)
-        fun _ _ => LocallyLinear.add_whiskerRight (k := k) _ _ _
+        fun _ _ => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ _
       refine (map_sub R _ _).trans (sub_eq_zero.2 ?_)
       simp [R, hg]
   rw [Preadditive.comp_sub, Preadditive.comp_sub, Preadditive.comp_sub, sub_eq_zero] at hL

@@ -91,7 +91,7 @@ theorem IsBaseChange.hasFiniteBiproducts (hX : X.toGrayCat.IsMultifusion)
       ← comp_whiskerRight_assoc, h₂, id_whiskerRight, Category.id_comp, (r j).some.retract]
   · have h₁ : J.map (biproduct.ι s j) ≫ J.map (biproduct.π s j') = 0 := by
       rw [← J.map_comp, biproduct.ι_π_ne _ hj, J.map_zero]
-    have h₀ := LocallyLinear.whiskerLeft_smul (k := k) (F.obj (⨁ f)) (0 : k)
+    have h₀ := CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (k := k) (F.obj (⨁ f)) (0 : k)
       (0 : J.obj (s j) ⟶ J.obj (s j'))
     rw [zero_smul, zero_smul] at h₀
     simp only [Category.assoc]

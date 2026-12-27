@@ -41,7 +41,7 @@ theorem IsPremultifusion.isMultifusion {k : Type u} [Field k] [IsAlgClosed k] [C
           ∃ (b : E.hom 0 0) (l : S.pt ⟶ b) (r : b ⟶ S.pt) (T : MonadSplitting p l r),
             IsSplitEpi T.adj.counit) : E.IsMultifusion := by
   have : IsLocallyAdditive (E.hom 0 0).Obj :=
-    ⟨h₁, LocallyLinear.whiskerLeft_add (k := k), LocallyLinear.add_whiskerRight (k := k)⟩
+    { homBiproducts := h₁ }
   obtain ⟨n, a, ha⟩ := hD.exists_generates
   obtain ⟨S, hS⟩ := h₃ a
   choose z hz using fun s => (hD.hasDuals (a s)).1

@@ -173,9 +173,9 @@ def modifications (F G : Trans U V) : Submodule k (∀ x, F.app x ⟶ G.app x) w
     (F.nat p).hom ≫ (U.fn.map x y).obj p ◁ Γ y) ∧
       ∀ (r : S) (x : M.hom j), Γ (M.act r x) ≍ ((M.fn r).map _ _).map (Γ x)}
   zero_mem' := ⟨fun {x y} p => by
-    have h := LocallyLinear.smul_whiskerRight (0 : k) (0 : F.app x ⟶ G.app x)
+    have h := CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (0 : k) (0 : F.app x ⟶ G.app x)
       ((V.fn.map x y).obj p)
-    have h' := LocallyLinear.whiskerLeft_smul ((U.fn.map x y).obj p) (0 : k)
+    have h' := CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul ((U.fn.map x y).obj p) (0 : k)
       (0 : F.app y ⟶ G.app y)
     rw [zero_smul, zero_smul] at h h'
     rw [Pi.zero_apply, Pi.zero_apply, h, h', Limits.zero_comp, Limits.comp_zero], fun r x => by
@@ -183,8 +183,8 @@ def modifications (F G : Trans U V) : Submodule k (∀ x, F.app x ⟶ G.app x) w
       rw [Pi.zero_apply, Pi.zero_apply, Functor.map_zero]
       exact heq_zero (U.obj_act r x) (V.obj_act r x) (F.app_act r x) (G.app_act r x)⟩
   add_mem' {Γ Δ} h h' := ⟨fun {x y} p => by
-    rw [Pi.add_apply, Pi.add_apply, LocallyLinear.add_whiskerRight (k := k),
-      LocallyLinear.whiskerLeft_add (k := k), Preadditive.add_comp, Preadditive.comp_add, h.1,
+    rw [Pi.add_apply, Pi.add_apply, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight,
+      CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.add_comp, Preadditive.comp_add, h.1,
       h'.1],
     fun r x => by
       have := ((M.fn r).linear (U.obj x) (V.obj x)).1
@@ -192,8 +192,8 @@ def modifications (F G : Trans U V) : Submodule k (∀ x, F.app x ⟶ G.app x) w
       exact heq_add (U.obj_act r x) (V.obj_act r x) (F.app_act r x) (G.app_act r x) (h.2 r x)
         (h'.2 r x)⟩
   smul_mem' c Γ h := ⟨fun {x y} p => by
-    rw [Pi.smul_apply, Pi.smul_apply, LocallyLinear.smul_whiskerRight,
-      LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul, h.1],
+    rw [Pi.smul_apply, Pi.smul_apply, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight,
+      CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul, h.1],
     fun r x => by
       have := ((M.fn r).linear (U.obj x) (V.obj x)).1
       have := ((M.fn r).linear (U.obj x) (V.obj x)).2
@@ -339,13 +339,13 @@ def core (P : M.Fun i j → Prop) (hP : ∀ {U V : M.Fun i j}, P U → P V → �
   right_comp Γ Δ G := Subtype.ext (funext fun x =>
     comp_whiskerRight (component Γ x) (component Δ x) (G.app x))
   left_add F _ _ Γ Δ := Subtype.ext (funext fun x =>
-    LocallyLinear.whiskerLeft_add (k := k) (F.app x) (component Γ x) (component Δ x))
+    CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add (F.app x) (component Γ x) (component Δ x))
   left_smul F _ _ c Γ := Subtype.ext (funext fun x =>
-    LocallyLinear.whiskerLeft_smul (F.app x) c (component Γ x))
+    CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (F.app x) c (component Γ x))
   right_add Γ Δ G := Subtype.ext (funext fun x =>
-    LocallyLinear.add_whiskerRight (k := k) (component Γ x) (component Δ x) (G.app x))
+    CatLib.TwoCategory.LocallyAdditive.add_whiskerRight (component Γ x) (component Δ x) (G.app x))
   right_smul c Γ G := Subtype.ext (funext fun x =>
-    LocallyLinear.smul_whiskerRight c (component Γ x) (G.app x))
+    CatLib.TwoCategory.LocallyLinear.smul_whiskerRight c (component Γ x) (G.app x))
   exchange Γ Δ := Subtype.ext (funext fun x => whisker_exchange (component Γ x) (component Δ x))
   one_left Γ := modification_heq (Trans.id_comp _) (Trans.id_comp _) fun x =>
     cell_id_whiskerLeft (component Γ x)

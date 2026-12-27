@@ -84,37 +84,37 @@ variable {B : LinearTwoCat.{w, u} k} {x y z : B} {f h h' : x ⟶ z} {g g' : x �
 omit [IsAlgClosed k] in
 theorem comp_add_whiskerRight (α : f ⟶ g ≫ p) (β β' : g ⟶ g') (κ : g' ≫ p ⟶ h) (κ' : h ⟶ h') :
     (α ≫ (β + β') ▷ p ≫ κ) ≫ κ' = (α ≫ β ▷ p ≫ κ) ≫ κ' + (α ≫ β' ▷ p ≫ κ) ≫ κ' := by
-  rw [LocallyLinear.add_whiskerRight (k := k)]
+  rw [CatLib.TwoCategory.LocallyAdditive.add_whiskerRight]
   simp only [Preadditive.add_comp, Preadditive.comp_add]
 
 omit [IsAlgClosed k] in
 theorem comp_smul_whiskerRight (α : f ⟶ g ≫ p) (c : k) (β : g ⟶ g') (κ : g' ≫ p ⟶ h)
     (κ' : h ⟶ h') : (α ≫ (c • β) ▷ p ≫ κ) ≫ κ' = c • ((α ≫ β ▷ p ≫ κ) ≫ κ') := by
-  rw [LocallyLinear.smul_whiskerRight]
+  rw [CatLib.TwoCategory.LocallyLinear.smul_whiskerRight]
   simp only [Linear.smul_comp, Linear.comp_smul]
 
 omit [IsAlgClosed k] in
 theorem add_whiskerRight_comp (β β' : g ⟶ g') (κ : g' ≫ p ⟶ h) (κ' : h ⟶ h') :
     ((β + β') ▷ p ≫ κ) ≫ κ' = (β ▷ p ≫ κ) ≫ κ' + (β' ▷ p ≫ κ) ≫ κ' := by
-  rw [LocallyLinear.add_whiskerRight (k := k)]
+  rw [CatLib.TwoCategory.LocallyAdditive.add_whiskerRight]
   simp only [Preadditive.add_comp]
 
 omit [IsAlgClosed k] in
 theorem smul_whiskerRight_comp (c : k) (β : g ⟶ g') (κ : g' ≫ p ⟶ h) (κ' : h ⟶ h') :
     ((c • β) ▷ p ≫ κ) ≫ κ' = c • ((β ▷ p ≫ κ) ≫ κ') := by
-  rw [LocallyLinear.smul_whiskerRight]
+  rw [CatLib.TwoCategory.LocallyLinear.smul_whiskerRight]
   simp only [Linear.smul_comp]
 
 omit [IsAlgClosed k] in
 theorem whiskerLeft_add_comp {q q' : y ⟶ z} (f : x ⟶ y) (β β' : q ⟶ q') (κ : f ≫ q' ⟶ h)
     (κ' : h ⟶ h') : (f ◁ (β + β') ≫ κ) ≫ κ' = (f ◁ β ≫ κ) ≫ κ' + (f ◁ β' ≫ κ) ≫ κ' := by
-  rw [LocallyLinear.whiskerLeft_add (k := k)]
+  rw [CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add]
   simp only [Preadditive.add_comp]
 
 omit [IsAlgClosed k] in
 theorem whiskerLeft_smul_comp {q q' : y ⟶ z} (f : x ⟶ y) (c : k) (β : q ⟶ q') (κ : f ≫ q' ⟶ h)
     (κ' : h ⟶ h') : (f ◁ (c • β) ≫ κ) ≫ κ' = c • ((f ◁ β ≫ κ) ≫ κ') := by
-  rw [LocallyLinear.whiskerLeft_smul]
+  rw [CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul]
   simp only [Linear.smul_comp]
 
 end Linear
@@ -139,7 +139,7 @@ noncomputable def homCore : GrayCategories.TwoCatCore.{w, u} k where
   Hom := PairHom
   category := category
   homFinite P Q := ⟨fun p _ =>
-    (LocallyLinear.homFinite (k := k) P.fst Q.fst).finiteDimensional_hom p.fst _⟩
+    (LocallyFiniteLinear.homFinite (k := k) P.fst Q.fst).finiteDimensional_hom p.fst _⟩
   one := PairHom.id
   mul := PairHom.comp
   one_mul := PairHom.id_comp

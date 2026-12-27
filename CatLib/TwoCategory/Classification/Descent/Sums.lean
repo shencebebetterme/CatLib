@@ -130,9 +130,9 @@ theorem hasFiniteDirectSums (h : ∀ p, HasFiniteDirectSums (D.cat p)) :
     { homBiproducts := fun x y => Section.hasFiniteBiproducts D x y fun p =>
         (h p).homBiproducts _ _
       whiskerLeft_add := fun _ _ _ _ _ => Section.hom₂_ext fun _ =>
-        LocallyLinear.whiskerLeft_add (k := k) _ _ _
+        CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add _ _ _
       add_whiskerRight := fun _ _ _ => Section.hom₂_ext fun _ =>
-        LocallyLinear.add_whiskerRight (k := k) _ _ _ }
+        CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ _ }
   hasFiniteDirectSums_of_projections fun _ _ X => Section.exists_areProjections h X
 
 variable (Φ : P ⥤ Type u) [∀ p, Finite (Φ.obj p)] [∀ {p q : P} (u : p ⟶ q), IsIso (Φ.map u)]

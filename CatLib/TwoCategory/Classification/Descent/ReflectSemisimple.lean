@@ -99,7 +99,7 @@ private theorem eq_zero_of_comp_whiskerLeft {B : LinearTwoCat.{u, u} k} {x y : B
     (hκ : ∑ i, κ i ≫ κ' i = 𝟙 (𝟙 y)) {f g : x ⟶ y} {θ : f ⟶ g}
     (h : ∀ i, θ ≫ (Bicategory.rightUnitor g).inv ≫ Bicategory.whiskerLeft g (κ i) = 0) : θ = 0 := by
   have a₃ : (Bicategory.precomp y g).Additive :=
-    ⟨fun {_ _ _ _} => Bicategory.LocallyLinear.whiskerLeft_add (k := k) g _ _⟩
+    ⟨fun {_ _ _ _} => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add g _ _⟩
   have h₁ : ∑ i, Bicategory.whiskerLeft g (κ i ≫ κ' i) = 𝟙 (g ≫ 𝟙 y) := by
     refine ((Bicategory.precomp y g).map_sum _ _).symm.trans ?_
     rw [hκ]

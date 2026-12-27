@@ -39,7 +39,7 @@ theorem isCondensate_const_iff {x y : B} [HasFiniteBiproducts (y ⟶ x)]
       Bicategory.id_whiskerRight]
   · intro j _ hj
     have h0 : (⨁ f) ◁ (0 : g i ⟶ g j) = 0 := by
-      simpa using LocallyLinear.whiskerLeft_smul (k := k) (⨁ f) (0 : k) (0 : g i ⟶ g j)
+      simpa using CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (k := k) (⨁ f) (0 : k) (0 : g i ⟶ g j)
     simp only [Category.assoc, ← Bicategory.whiskerLeft_comp_assoc, biproduct.ι_π_ne _ hj.symm,
       h0, zero_comp, comp_zero]
   · simp

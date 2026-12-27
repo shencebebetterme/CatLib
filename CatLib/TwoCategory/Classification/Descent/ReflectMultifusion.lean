@@ -73,12 +73,12 @@ theorem HasBaseChanges.isMultifusion (h : HasBaseChanges X)
   obtain ⟨ι, ρ, ⟨e'⟩⟩ := ho ⟨i, j⟩
   refine ⟨ρ ≫ f, fun h₀ => hg ((IsZero.iff_id_eq_zero _).2 ?_)⟩
   have := (((Φ i).functor.fn 0 0).linear (a i j) b).1
-  have hf : IsZero f := (LinearTwoCat.isZero_comp_left ι h₀).of_iso
+  have hf : IsZero f := (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft ι h₀).of_iso
     ((Bicategory.leftUnitor f).symm ≪≫ Bicategory.whiskerRightIso e'.symm f ≪≫
       Bicategory.associator ι ρ f)
   have hz : IsZero ((((Φ i).functor.fn 0 0).map (a i j) b).obj f ≫
       (centralAct (Y i).toCentralCat ((Φ i).functor.obj 0 0 b)).obj s) :=
-    LinearTwoCat.isZero_comp_right _ ((((Φ i).functor.fn 0 0).map (a i j) b).map_isZero hf)
+    CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight _ ((((Φ i).functor.fn 0 0).map (a i j) b).map_isZero hf)
   rw [← ρ'.retract, hz.eq_zero_of_tgt ρ'.i, zero_comp]
 
 end CatLib.HigherCategory.MultifusionClassification

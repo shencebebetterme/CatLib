@@ -95,27 +95,13 @@ theorem Generates.trans {B : LinearTwoCat.{w, u} k} {α β : Sort*} {p : α → 
   simp only [Category.assoc, Iso.inv_hom_id_assoc, ← whiskerLeft_comp_assoc, Iso.hom_inv_id_assoc,
     ← comp_whiskerRight_assoc]
   let L := AddMonoidHom.mk' (fun t : g i ⟶ g i => f i ◁ t)
-    (LocallyLinear.whiskerLeft_add (k := k) _)
+    (CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add _)
   let R := AddMonoidHom.mk' (fun t : 𝟙 (p (a i)) ⟶ 𝟙 (p (a i)) => t ▷ g i)
-    fun _ _ => LocallyLinear.add_whiskerRight (k := k) _ _ _
+    fun _ _ => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ _
   rw [← Preadditive.comp_sum, ← Preadditive.sum_comp]
   change s i ≫ (∑ j, L ((λ_ _).inv ≫ R (s' i j ≫ r' i j) ≫ (λ_ _).hom)) ≫ r i = _
   rw [← map_sum, ← Preadditive.comp_sum, ← Preadditive.sum_comp, ← map_sum, h' i]
   simp [L, R]
-
-/-- Whiskering a zero 1-morphism gives a zero 1-morphism. -/
-theorem isZero_comp_left {B : LinearTwoCat.{w, u} k} {a b c : B} (f : a ⟶ b) {g : b ⟶ c}
-    (h : IsZero g) : IsZero (f ≫ g) := by
-  refine (IsZero.iff_id_eq_zero _).2 ?_
-  rw [← Bicategory.whiskerLeft_id, h.eq_of_src (𝟙 g) 0]
-  simpa using LocallyLinear.whiskerLeft_smul (k := k) f (0 : k) (0 : g ⟶ g)
-
-/-- Whiskering a zero 1-morphism gives a zero 1-morphism. -/
-theorem isZero_comp_right {B : LinearTwoCat.{w, u} k} {a b c : B} {f : a ⟶ b} (g : b ⟶ c)
-    (h : IsZero f) : IsZero (f ≫ g) := by
-  refine (IsZero.iff_id_eq_zero _).2 ?_
-  rw [← Bicategory.id_whiskerRight, h.eq_of_src (𝟙 f) 0]
-  simpa using LocallyLinear.smul_whiskerRight (k := k) (0 : k) (0 : f ⟶ f) g
 
 end LinearTwoCat
 

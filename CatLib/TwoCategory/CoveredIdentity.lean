@@ -48,8 +48,8 @@ end CategoryTheory.Adjunction
 namespace CatLib.TwoCategory
 
 variable {B : Type u} [Bicategory.{w', v} B] [∀ a b : B, Preadditive (a ⟶ b)] {k : Type w}
-  [Field k] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B] [IsAlgClosed k]
-  (hB : IsFiniteSemisimpleTwoCategory B k) {T : B ⥤ᵖ B} (hT : T.LocallyLinear k) {I X : B}
+  [Field k] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B] [IsAlgClosed k]
+  (hB : IsFiniteSemisimpleTwoCategory B k) {T : B ⥤ᵖ B} (hT : T.IsLinear k) {I X : B}
   (L : ∀ Y, (I ⟶ T.obj Y) ⥤ (X ⟶ Y)) (hL : ∀ Y, (L Y).Additive) (hL' : ∀ Y, (L Y).Linear k)
   (e : ∀ {Y Y' : B} (c : I ⟶ T.obj Y) (p : Y ⟶ Y'), (L Y').obj (c ≫ T.map p) ≅ (L Y).obj c ≫ p)
 
@@ -70,12 +70,12 @@ theorem exists_lift_of_cover {J : Type*} [Fintype J] (Z : J → B)
   have (Y : B) := (hA Y).1
   have hfX : (L X).Faithful := by
     refine Linear.IsFiniteSemisimple.faithful_of_isZero (hA X) (L X) fun c hc => ?_
-    have : (T.mapFunctor X X).Additive := ⟨hT.map₂_add _ _⟩
-    have := precomp_additive k (T.obj X) c
+    have : (T.mapFunctor X X).Additive := hT.additive X X
     let F := T.mapFunctor X X ⋙ precomp _ c
     have h0 (j : J) : IsZero (F.obj (ι j ≫ π j)) :=
-      (isZero_comp_left k (Linear.IsFiniteSemisimple.isZero_of_map (L (Z j)) (injZ j)
-        ((isZero_comp_left k hc (ι j)).of_iso (e c (ι j)))) (T.map (π j))).of_iso
+      (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight (T.map (π j))
+        (Linear.IsFiniteSemisimple.isZero_of_map (L (Z j)) (injZ j)
+        ((CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight (ι j) hc).of_iso (e c (ι j))))).of_iso
           (whiskerLeftIso c (T.mapComp (ι j) (π j)) ≪≫ (α_ _ _ _).symm)
     have h1 : IsZero (F.obj (𝟙 X)) := (IsZero.iff_id_eq_zero _).2 <| by
       rw [← F.map_id, ← h, F.map_sum]
@@ -87,8 +87,6 @@ theorem exists_lift_of_cover {J : Type*} [Fintype J] (Z : J → B)
   let c₁ (j : J) := c₀ j ≫ T.map (π j)
   let t (j : J) : (L X).obj (c₁ j) ≅ ι j ≫ π j :=
     e (c₀ j) (π j) ≪≫ whiskerRightIso (e₀ j).some (π j)
-  have hl : ∀ (z : B) {y y' : B} (g : y ⟶ y'), (postcomp z g).Linear k := fun z y y' g =>
-    ⟨fun θ r => LocallyLinear.smul_whiskerRight r θ g⟩
   have : ∀ a b : B, ∀ f g : a ⟶ b, FiniteDimensional k (f ⟶ g) := fun a b f g =>
     (hB.isFiniteSemisimple a b).finiteDimensional_hom f g
   have hfull (j : J) (c : I ⟶ T.obj X) :
@@ -96,10 +94,6 @@ theorem exists_lift_of_cover {J : Type*} [Fintype J] (Z : J → B)
     obtain ⟨⟨π', ⟨adj⟩⟩, -⟩ := hB.hasAdjoints (π j)
     let adjA := (T.mapAdjunction adj).postcompAdj I
     let adjB := adj.postcompAdj X
-    have := postcomp_additive k I (T.map π')
-    have := hl I (T.map π')
-    have := postcomp_additive k X π'
-    have := hl X π'
     refine (LinearMap.injective_iff_surjective_of_finrank_eq_finrank ?_).1 (L X).map_injective
     calc Module.finrank k (c₁ j ⟶ c)
         = Module.finrank k (c₀ j ⟶ c ≫ T.map π') :=

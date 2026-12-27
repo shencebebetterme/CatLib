@@ -49,13 +49,13 @@ theorem exists_homObject [IsAlgClosed k] [AdmitsMultifusion k E] {d d' : D.toGra
   let T : E ⥤ (d ⟶ d') := centralAct D d ⋙ Bicategory.postcomp d g
   have h1 : T.Additive := ⟨fun {_ _ a b} =>
     (congrArg (Bicategory.whiskerRight · g) ((centralAct D d).map_add (f := a) (g := b))).trans
-      (Bicategory.LocallyLinear.add_whiskerRight (k := k) _ _ g)⟩
+      (CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ g)⟩
   have h2 : T.Linear k := ⟨fun a r =>
     (congrArg (Bicategory.whiskerRight · g) ((centralAct D d).map_smul r a)).trans
-      (Bicategory.LocallyLinear.smul_whiskerRight r _ g)⟩
+      (CatLib.TwoCategory.LocallyLinear.smul_whiskerRight r _ g)⟩
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := E)
   have : ∀ e : E, Module.Finite k (T.obj e ⟶ g') :=
-    fun e => (Bicategory.LocallyLinear.homFinite (k := k) d d').finiteDimensional_hom _ _
+    fun e => (Bicategory.LocallyFiniteLinear.homFinite (k := k) d d').finiteDimensional_hom _ _
   exact (Linear.IsFiniteSemisimple.of_admits k E).exists_universalArrow T g'
 
 end CatLib.HigherCategory.MultifusionClassification

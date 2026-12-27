@@ -30,7 +30,7 @@ universe w w' v u
 direct sum of the empty family. -/
 theorem LocallySemisimple.locallyPointed {k : Type w} [Field k] {B : Type u}
     [Bicategory.{w', v} B] [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)]
-    [LocallyLinear k B] (h : LocallySemisimple k B) : LocallyPointed B :=
+    [LocallyFiniteLinear k B] (h : LocallySemisimple k B) : LocallyPointed B :=
   ⟨fun a b => have := (h a b).toHasFiniteBiproducts; inferInstance⟩
 
 end CategoryTheory.Bicategory

@@ -42,7 +42,7 @@ theorem unit_ne_zero {k : Type w} [Field k] {B : LinearTwoCat.{w, u} k} {y z : B
   simp only [Bicategory.rightZigzag, bicategoricalComp] at ht
   have h₀ : g ◁ A.unit = 0 := by
     rw [h]
-    simpa using LocallyLinear.whiskerLeft_smul (k := k) g (0 : k) (0 : 𝟙 y ⟶ f ≫ g)
+    simpa using CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (k := k) g (0 : k) (0 : 𝟙 y ⟶ f ≫ g)
   rw [h₀, zero_comp] at ht
   refine hg ((IsZero.iff_id_eq_zero _).2 ?_)
   calc 𝟙 g = (ρ_ g).inv ≫ ((ρ_ g).hom ≫ (λ_ g).inv) ≫ (λ_ g).hom := by simp
@@ -60,8 +60,8 @@ theorem Frame.exists_retract {n : ℕ} {W : BimoduleContext k n} {a i : Fin (n +
   have := W.isInvertible.isFusion a
   have hη : A.unit ≠ 0 := unit_ne_zero A fun h₀ => y.2.2 <| by
     have := (((gray W).right y.obj).linear ((gray W).tensor y.obj y.dual) ((gray W).unit a)).1
-    exact IsZero.of_iso (LinearTwoCat.isZero_comp_left _ (LinearTwoCat.isZero_comp_left _
-      (LinearTwoCat.isZero_comp_left _ (LinearTwoCat.isZero_comp_right _
+    exact IsZero.of_iso (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft _ (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft _
+      (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft _ (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight _
         (Functor.map_isZero _ h₀))))) e.symm
   obtain ⟨r, hr⟩ := CatLib.TwoCategory.FusionTwo.exists_retraction_of_unit (k := k)
     (C := (gray W).EndUnit a) A.unit hη

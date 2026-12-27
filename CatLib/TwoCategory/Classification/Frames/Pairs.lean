@@ -43,8 +43,8 @@ theorem not_isZero_tensor (h : (D.hom i i).IsCondensate (fun _ : PUnit.{1} => D.
   obtain ⟨m, a, f, g, s, r, hs⟩ := h.map (D.right z)
   have h₂ : IsZero (𝟙 (D.tensor (D.unit i) z)) := by
     refine (IsZero.iff_id_eq_zero _).2 (hs.symm.trans (Finset.sum_eq_zero fun t _ => ?_))
-    have h₃ : IsZero (f t ≫ g t) := LinearTwoCat.isZero_comp_right (g t)
-      ((LinearTwoCat.isZero_comp_left (f t) h₁).of_iso (ρ_ (f t)).symm)
+    have h₃ : IsZero (f t ≫ g t) := CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight (g t)
+      ((CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft (f t) h₁).of_iso (ρ_ (f t)).symm)
     rw [h₃.eq_of_tgt (s t) 0, zero_comp]
   exact hz (by rwa [D.unit_tensor] at h₂)
 

@@ -107,8 +107,8 @@ theorem Framed.IsSplit.exists_not_isZero (i j : Fin (n + 1)) :
   have h4 : Limits.IsZero (𝟙 y) :=
     (Limits.IsZero.iff_id_eq_zero _).2 (h₁.symm.trans (by simpa [scaled] using h3))
   have := hX.isMultifusion.isFiniteSemisimpleTwoCategory.hasFiniteDirectSums
-  have h5 := IsLocallyAdditive.isZero_comp_of_isZero_left
-    ((IsLocallyAdditive.isZero_comp_of_isZero_right l h4).of_iso (ρ_ l).symm) r
+  have h5 := CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight r
+    ((CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft l h4).of_iso (ρ_ l).symm)
   rw [← hsp, h5.eq_zero_of_src p, Limits.comp_zero]
 
 end CatLib.HigherCategory.MultifusionClassification

@@ -55,10 +55,10 @@ theorem pentagonPos_isLinearMap₄
   have := h.locallyLinear
   constructor
   · intro a a'
-    simp only [pentagonPos, h.tensorRight_map_add, LocallyLinear.add_whiskerRight (k := k),
+    simp only [pentagonPos, h.tensorRight_map_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight,
       Preadditive.add_comp]
   · intro r a
-    simp only [pentagonPos, h.tensorRight_map_smul, LocallyLinear.smul_whiskerRight,
+    simp only [pentagonPos, h.tensorRight_map_smul, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight,
       Linear.smul_comp]
 
 include h in
@@ -76,10 +76,10 @@ theorem pentagonPos_isLinearMap₂
   have := h.locallyLinear
   constructor
   · intro a a'
-    simp only [pentagonPos, LocallyLinear.whiskerLeft_add (k := k), Preadditive.add_comp,
+    simp only [pentagonPos, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.add_comp,
       Preadditive.comp_add]
   · intro r a
-    simp only [pentagonPos, LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
+    simp only [pentagonPos, CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
 
 include h in
 /-- The pentagonator endomorphism of a positive 4-simplex is linear in the 2-morphism `a₀`. -/
@@ -96,11 +96,11 @@ theorem pentagonPos_isLinearMap₀
   have := h.locallyLinear
   constructor
   · intro a a'
-    simp only [pentagonPos, h.tensorLeft_map_add, LocallyLinear.add_whiskerRight (k := k),
-      LocallyLinear.whiskerLeft_add (k := k), Preadditive.add_comp, Preadditive.comp_add]
+    simp only [pentagonPos, h.tensorLeft_map_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight,
+      CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.add_comp, Preadditive.comp_add]
   · intro r a
-    simp only [pentagonPos, h.tensorLeft_map_smul, LocallyLinear.smul_whiskerRight,
-      LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
+    simp only [pentagonPos, h.tensorLeft_map_smul, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight,
+      CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
 
 include h in
 /-- The pentagonator endomorphism of a positive 4-simplex is linear in the 2-morphism `b₃`. -/
@@ -117,10 +117,10 @@ theorem pentagonPos_isLinearMap₃
   have := h.locallyLinear
   constructor
   · intro a a'
-    simp only [pentagonPos, LocallyLinear.whiskerLeft_add (k := k), Preadditive.add_comp,
+    simp only [pentagonPos, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.add_comp,
       Preadditive.comp_add]
   · intro r a
-    simp only [pentagonPos, LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
+    simp only [pentagonPos, CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
 
 include h in
 /-- The pentagonator endomorphism of a positive 4-simplex is linear in the 2-morphism `b₁`. -/
@@ -137,10 +137,10 @@ theorem pentagonPos_isLinearMap₁
   have := h.locallyLinear
   constructor
   · intro a a'
-    simp only [pentagonPos, LocallyLinear.whiskerLeft_add (k := k), Preadditive.add_comp,
+    simp only [pentagonPos, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.add_comp,
       Preadditive.comp_add]
   · intro r a
-    simp only [pentagonPos, LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
+    simp only [pentagonPos, CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
 
 include h in
 /-- The pentagonator endomorphism of a negative 4-simplex is linear in the 2-morphism `a₁`. -/
@@ -157,10 +157,10 @@ theorem pentagonNeg_isLinearMap₁
   have := h.locallyLinear
   constructor
   · intro a a'
-    simp only [pentagonNeg, LocallyLinear.whiskerLeft_add (k := k), Preadditive.add_comp,
+    simp only [pentagonNeg, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.add_comp,
       Preadditive.comp_add]
   · intro r a
-    simp only [pentagonNeg, LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
+    simp only [pentagonNeg, CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
 
 include h in
 /-- The pentagonator endomorphism of a negative 4-simplex is linear in the 2-morphism `a₃`. -/
@@ -177,10 +177,10 @@ theorem pentagonNeg_isLinearMap₃
   have := h.locallyLinear
   constructor
   · intro a a'
-    simp only [pentagonNeg, LocallyLinear.whiskerLeft_add (k := k), Preadditive.add_comp,
+    simp only [pentagonNeg, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.add_comp,
       Preadditive.comp_add]
   · intro r a
-    simp only [pentagonNeg, LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
+    simp only [pentagonNeg, CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
 
 include h in
 /-- The pentagonator endomorphism of a negative 4-simplex is linear in the 2-morphism `b₀`. -/
@@ -197,11 +197,11 @@ theorem pentagonNeg_isLinearMap₀
   have := h.locallyLinear
   constructor
   · intro a a'
-    simp only [pentagonNeg, h.tensorLeft_map_add, LocallyLinear.add_whiskerRight (k := k),
-      LocallyLinear.whiskerLeft_add (k := k), Preadditive.add_comp, Preadditive.comp_add]
+    simp only [pentagonNeg, h.tensorLeft_map_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight,
+      CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.add_comp, Preadditive.comp_add]
   · intro r a
-    simp only [pentagonNeg, h.tensorLeft_map_smul, LocallyLinear.smul_whiskerRight,
-      LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
+    simp only [pentagonNeg, h.tensorLeft_map_smul, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight,
+      CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
 
 include h in
 /-- The pentagonator endomorphism of a negative 4-simplex is linear in the 2-morphism `b₂`. -/
@@ -218,10 +218,10 @@ theorem pentagonNeg_isLinearMap₂
   have := h.locallyLinear
   constructor
   · intro a a'
-    simp only [pentagonNeg, LocallyLinear.whiskerLeft_add (k := k), Preadditive.add_comp,
+    simp only [pentagonNeg, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.add_comp,
       Preadditive.comp_add]
   · intro r a
-    simp only [pentagonNeg, LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
+    simp only [pentagonNeg, CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
 
 include h in
 /-- The pentagonator endomorphism of a negative 4-simplex is linear in the 2-morphism `b₄`. -/
@@ -238,10 +238,10 @@ theorem pentagonNeg_isLinearMap₄
   have := h.locallyLinear
   constructor
   · intro a a'
-    simp only [pentagonNeg, h.tensorRight_map_add, LocallyLinear.add_whiskerRight (k := k),
+    simp only [pentagonNeg, h.tensorRight_map_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight,
       Preadditive.comp_add]
   · intro r a
-    simp only [pentagonNeg, h.tensorRight_map_smul, LocallyLinear.smul_whiskerRight,
+    simp only [pentagonNeg, h.tensorRight_map_smul, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight,
       Linear.comp_smul]
 
 end Pentagon

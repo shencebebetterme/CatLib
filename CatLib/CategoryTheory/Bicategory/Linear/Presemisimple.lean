@@ -47,7 +47,7 @@ open Limits
 section Finite
 
 variable (k : Type w') [Field k] (C : Type u) [Bicategory.{w, v} C]
-  [∀ a b : C, Preadditive (a ⟶ b)] [∀ a b : C, Linear k (a ⟶ b)] [LocallyLinear k C]
+  [∀ a b : C, Preadditive (a ⟶ b)] [∀ a b : C, Linear k (a ⟶ b)] [LocallyFiniteLinear k C]
 
 /-- A linear 2-category `C` over a field `k` is *finite presemisimple* when it is presemisimple,
 each of its categories of 1-morphisms is a finite semisimple linear category over `k`, and its

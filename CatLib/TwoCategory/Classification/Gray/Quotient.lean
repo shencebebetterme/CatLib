@@ -143,7 +143,7 @@ def left (f : x ⟶ y) {g h : y ⟶ z} : I.Hom₂ g h → I.Hom₂ (f ≫ g) (f 
     rw [← Quotient.eq_iff_equiv] at hθ ⊢
     have hθ : θ - θ' ∈ I.mem g h := (Submodule.Quotient.eq _).1 hθ
     let L := AddMonoidHom.mk' (fun t : g ⟶ h => f ◁ t)
-      fun _ _ => LocallyLinear.whiskerLeft_add (k := k) _ _ _
+      fun _ _ => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add _ _ _
     exact (Submodule.Quotient.eq _).2 (map_sub L θ θ' ▸ I.whiskerLeft f hθ))
 
 /-- The whiskering on the right of the quotient. -/
@@ -152,7 +152,7 @@ def right {f g : x ⟶ y} (θ : I.Hom₂ f g) (h : y ⟶ z) : I.Hom₂ (f ≫ h)
     rw [← Quotient.eq_iff_equiv] at hθ ⊢
     have hθ : θ - θ' ∈ I.mem f g := (Submodule.Quotient.eq _).1 hθ
     let R := AddMonoidHom.mk' (fun t : f ⟶ g => t ▷ h)
-      fun _ _ => LocallyLinear.add_whiskerRight (k := k) _ _ _
+      fun _ _ => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ _
     exact (Submodule.Quotient.eq _).2 (map_sub R θ θ' ▸ I.whiskerRight hθ h)) θ
 
 /-- Equal 2-morphisms have equal classes. -/
@@ -187,16 +187,16 @@ def core (P : B → Prop) : TwoCatCore.{w, u} k where
     exact congrArg I.proj (comp_whiskerRight θ θ' g)
   left_add := by
     rintro x y z f g g' ⟨κ⟩ ⟨κ'⟩
-    exact congrArg I.proj (LocallyLinear.whiskerLeft_add (k := k) f κ κ')
+    exact congrArg I.proj (CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add f κ κ')
   left_smul := by
     rintro x y z f g g' c ⟨κ⟩
-    exact congrArg I.proj (LocallyLinear.whiskerLeft_smul (k := k) f c κ)
+    exact congrArg I.proj (CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (k := k) f c κ)
   right_add := by
     rintro x y z f f' ⟨θ⟩ ⟨θ'⟩ g
-    exact congrArg I.proj (LocallyLinear.add_whiskerRight (k := k) θ θ' g)
+    exact congrArg I.proj (CatLib.TwoCategory.LocallyAdditive.add_whiskerRight θ θ' g)
   right_smul := by
     rintro x y z f f' c ⟨θ⟩ g
-    exact congrArg I.proj (LocallyLinear.smul_whiskerRight (k := k) c θ g)
+    exact congrArg I.proj (CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (k := k) c θ g)
   exchange := by
     rintro x y z f f' g g' ⟨θ⟩ ⟨κ⟩
     exact congrArg I.proj (whisker_exchange θ κ)

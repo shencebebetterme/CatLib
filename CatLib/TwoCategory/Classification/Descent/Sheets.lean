@@ -61,11 +61,11 @@ def actFunctor (D : TwoDiagram.{w, u} k P) {p q : P} (u : p ⟶ q) (a : D.cat p)
 instance {p q : P} (u : p ⟶ q) (a : D.cat p) {b : D.cat p} {c : D.cat q} (f : D.onObj u b ⟶ c) :
     (D.actFunctor u a f).Additive where
   map_add {_ _ η θ} := (congrArg (· ▷ f) (D.act₂_add u η θ)).trans
-    (LocallyLinear.add_whiskerRight (k := k) _ _ _)
+    (CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ _)
 
 theorem additive_precomp {B : LinearTwoCat.{w, u} k} {a b : B} (f : a ⟶ b) (c : B) :
     (precomp c f).Additive where
-  map_add := LocallyLinear.whiskerLeft_add (k := k) _ _ _
+  map_add := CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add _ _ _
 
 namespace Sheets
 

@@ -38,7 +38,7 @@ namespace CategoryTheory.Bicategory
 open Limits
 
 variable {B : Type u} [Bicategory.{w', v} B] [∀ a b : B, Preadditive (a ⟶ b)] {k : Type w}
-  [Field k] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
+  [Field k] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
   (hB : ∀ a b : B, Linear.IsFiniteSemisimple k (a ⟶ b))
 include hB
 
@@ -65,13 +65,13 @@ theorem nonempty_equivalence_of_monadSplitting {a b b' : B} {R : Mon (EndCat a)}
   have := SplitAlgebra.homToMod_isEquivalence S sec hsec hR (hic b)
   have := SplitAlgebra.homToMod_isEquivalence S' sec' hsec' hR (hic b')
   have : (SplitAlgebra.homToMod S).Additive :=
-    ⟨fun {g g' θ θ'} => Mod.hom_ext _ _ (LocallyLinear.add_whiskerRight k θ θ' r)⟩
+    ⟨fun {g g' θ θ'} => Mod.hom_ext _ _ (CatLib.TwoCategory.LocallyAdditive.add_whiskerRight θ θ' r)⟩
   have : (SplitAlgebra.homToMod S).Linear k :=
-    ⟨fun θ t => Mod.hom_ext _ _ (LocallyLinear.smul_whiskerRight t θ r)⟩
+    ⟨fun θ t => Mod.hom_ext _ _ (CatLib.TwoCategory.LocallyLinear.smul_whiskerRight t θ r)⟩
   have : (SplitAlgebra.homToMod S').Additive :=
-    ⟨fun {g g' θ θ'} => Mod.hom_ext _ _ (LocallyLinear.add_whiskerRight k θ θ' r')⟩
+    ⟨fun {g g' θ θ'} => Mod.hom_ext _ _ (CatLib.TwoCategory.LocallyAdditive.add_whiskerRight θ θ' r')⟩
   have : (SplitAlgebra.homToMod S').Linear k :=
-    ⟨fun θ t => Mod.hom_ext _ _ (LocallyLinear.smul_whiskerRight t θ r')⟩
+    ⟨fun θ t => Mod.hom_ext _ _ (CatLib.TwoCategory.LocallyLinear.smul_whiskerRight t θ r')⟩
   let e₂ := (SplitAlgebra.homToMod S').asEquivalence
   let _ : e₂.functor.RightLinear (EndCat a) :=
     (inferInstance : (SplitAlgebra.homToMod S').RightLinear (EndCat a))

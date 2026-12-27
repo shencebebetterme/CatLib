@@ -77,7 +77,7 @@ theorem whiskerLeft_mate_comp_counit {a b : B} {l : a ⟶ b} {f : b ⟶ a}
 section Pseudofunctor
 
 variable {M D : Type u} [Bicategory.{u, u} M] [Bicategory.{u, u} D]
-  [∀ a b : D, Preadditive (a ⟶ b)] [∀ a b : D, Linear k (a ⟶ b)] [LocallyLinear k D]
+  [∀ a b : D, Preadditive (a ⟶ b)] [∀ a b : D, Linear k (a ⟶ b)] [LocallyFiniteLinear k D]
 
 /-- An adjunction with split counit out of a value comes, up to equivalence, from a value of a
 pseudofunctor that is an equivalence on the endomorphisms there, if separable monads split. -/

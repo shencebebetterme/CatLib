@@ -100,7 +100,7 @@ theorem nonempty_binaryDirectSum_of_product {x₁ x₂ x : B} (π₁ : x ⟶ x�
   obtain ⟨ι₂, ⟨i₂₁⟩, ⟨e₂⟩⟩ := hlift z₂₁ (𝟙 x₂)
   have h₁₂ : IsZero (ι₁ ≫ π₂) := hz₁₂.of_iso i₁₂
   have h₂₁ : IsZero (ι₂ ≫ π₁) := hz₂₁.of_iso i₂₁
-  have hr := @IsLocallyAdditive.add_whiskerRight B _ _ _
+  have hr := @CatLib.TwoCategory.LocallyAdditive.add_whiskerRight B _ _ _
   let c := BinaryBiproduct.bicone (π₁ ≫ ι₁) (π₂ ≫ ι₂)
   have k₁ : c.pt ≫ π₁ ≅ 𝟙 x ≫ π₁ :=
     biprodWhiskerRightIso hr _ _ π₁ ≪≫

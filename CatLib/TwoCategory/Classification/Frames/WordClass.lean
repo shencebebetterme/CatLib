@@ -52,7 +52,7 @@ theorem ActedFamily.finite_modifications {k : Type w} [Field k] {ι : Type} {S :
       ∀ {q q' : U.obj x ⟶ V.obj x} {θ θ' : q ⟶ q'},
         (U.fn.map y x).obj p ◁ θ = (U.fn.map y x).obj p ◁ θ' → θ = θ') (F F' : Trans U V) :
     Module.Finite k (modifications F F') := by
-  have := (LocallyLinear.homFinite (k := k) (U.obj x₀) (V.obj x₀)).finiteDimensional_hom
+  have := (LocallyFiniteLinear.homFinite (k := k) (U.obj x₀) (V.obj x₀)).finiteDimensional_hom
     (F.app x₀) (F'.app x₀)
   refine Module.Finite.of_injective ((LinearMap.proj x₀).comp (modifications F F').subtype)
     fun Γ Γ' e => Subtype.ext (funext fun x => ?_)

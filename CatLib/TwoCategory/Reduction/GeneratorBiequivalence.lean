@@ -78,6 +78,6 @@ theorem exists_monad_preimage [(F.mapFunctor a a).Full] [(F.mapFunctor a a).Fait
     rw [hm, Iso.inv_hom_id_assoc]
 
 variable {k : Type w} [Field k] [∀ a b : D, Preadditive (a ⟶ b)]
-  [∀ a b : D, Linear k (a ⟶ b)] [LocallyLinear k D]
+  [∀ a b : D, Linear k (a ⟶ b)] [LocallyFiniteLinear k D]
 
 end CatLib.TwoCategory.Reduction

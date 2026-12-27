@@ -14,7 +14,7 @@ public import CatLib.CategoryTheory.Bicategory.Linear.Basic
 
 A linear 2-category over a field `k` is a bicategory whose spaces of 2-morphisms are
 finite-dimensional `k`-vector spaces, with both compositions of 2-morphisms bilinear
-(`CategoryTheory.Bicategory.LocallyLinear`).  It is locally semisimple when each of its
+(`CategoryTheory.Bicategory.LocallyFiniteLinear`).  It is locally semisimple when each of its
 categories of 1-morphisms is a semisimple category (`CategoryTheory.IsSemisimpleCategory`).
 
 ## Main definitions
@@ -32,7 +32,7 @@ and `b`, the category `a ⟶ b` of 1-morphisms from `a` to `b` is a semisimple c
 
 See more: douglas-reutter-fusion-2-categories-4-manifolds p.14 -/
 def LocallySemisimple (k : Type w) [Field k] (B : Type u) [Bicategory.{w', v} B]
-    [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B] : Prop :=
+    [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B] : Prop :=
   ∀ a b : B, IsSemisimpleCategory (a ⟶ b)
 
 end CategoryTheory.Bicategory

@@ -66,7 +66,7 @@ def ofCover (h : ∀ {i j} (x : D.hom i j), (D.actRight x).obj (y i) ≅ (D.actL
   app := y
   halfBraiding := h
   natural {i j x x'} f := by
-    have : (postcomp x f).Additive := ⟨LocallyLinear.add_whiskerRight (k := k) _ _ _⟩
+    have : (postcomp x f).Additive := ⟨CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ _⟩
     refine hom_ext_of_cover z p s hs (D.actRight x ⋙ postcomp x f) fun a => ?_
     change (D.actRight x).map (p a i) ▷ f ≫ _ = (D.actRight x).map (p a i) ▷ f ≫ _
     have h₁ : _ ≫ _ = _ ≫ _ := legsComm_swapRight D (p a i) f

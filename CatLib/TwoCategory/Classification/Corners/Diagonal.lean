@@ -155,10 +155,10 @@ def relation : GrayRelation C (monomialMatrices S R.toGrayCat) where
     obtain ⟨rfl, rfl⟩ := eq_zero₂ i j
     obtain ⟨σ, x, hx, rfl⟩ := exists_diag a
     induction f using hom_cases with
-    | zero b f hf => exact LinearTwoCat.isZero_comp_right _ hf
+    | zero b f hf => exact CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight _ hf
     | of y hy f =>
       induction g using hom_cases with
-      | zero b g hg => exact LinearTwoCat.isZero_comp_left f hg
+      | zero b g hg => exact CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft f hg
       | of z hz g => exact fun _ => HEq.rfl
   one_left {i j l} a b c f := by
     obtain ⟨rfl, rfl, rfl⟩ := eq_zero₃ i j l

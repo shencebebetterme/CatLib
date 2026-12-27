@@ -43,11 +43,11 @@ variable {B : Type u} [Bicategory.{w, v} B] [∀ a b : B, Preadditive (a ⟶ b)]
 
 /-- Whiskering on the left, as an additive map. -/
 def whiskerLeftHom {a b c : B} (f : a ⟶ b) (g h : b ⟶ c) : (g ⟶ h) →+ (f ≫ g ⟶ f ≫ h) :=
-  AddMonoidHom.mk' (fun η => f ◁ η) (IsLocallyAdditive.whiskerLeft_add f)
+  AddMonoidHom.mk' (fun η => f ◁ η) (CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add f)
 
 /-- Whiskering on the right, as an additive map. -/
 def whiskerRightHom {a b c : B} (g h : a ⟶ b) (f : b ⟶ c) : (g ⟶ h) →+ (g ≫ f ⟶ h ≫ f) :=
-  AddMonoidHom.mk' (fun η => η ▷ f) fun η θ => IsLocallyAdditive.add_whiskerRight η θ f
+  AddMonoidHom.mk' (fun η => η ▷ f) fun η θ => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight η θ f
 
 theorem whiskerLeft_sum {a b c : B} {J : Type*} (f : a ⟶ b) {g h : b ⟶ c} (s : Finset J)
     (η : J → (g ⟶ h)) : f ◁ (∑ j ∈ s, η j) = ∑ j ∈ s, f ◁ η j :=
@@ -104,7 +104,7 @@ theorem exists_comp_iso_of_orthogonal {W Y : B} {J : Type} [Fintype J] {z : J �
   classical
   refine ⟨⨁ fun j => ρ j ≫ i j, fun j => ?_⟩
   have : (postcomp W (p j)).Additive :=
-    { map_add := fun {_ _ η θ} => IsLocallyAdditive.add_whiskerRight η θ (p j) }
+    { map_add := fun {_ _ η θ} => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight η θ (p j) }
   let F := fun a => (postcomp W (p j)).obj (ρ a ≫ i a)
   have h : ∀ a, a ≠ j → IsZero (F a) := fun a ha =>
     (isZero_comp_of_right (ρ a) (orth ha)).of_iso (α_ _ _ _)

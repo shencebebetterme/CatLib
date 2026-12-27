@@ -173,7 +173,7 @@ def core : TwoCatCore.{w, u} k where
   Obj := R.P.Obj i j
   Hom := Hom
   homFinite a b := ⟨fun f g =>
-    (LocallyLinear.homFinite (k := k) a.fst b.fst).finiteDimensional_hom f.fst g.fst⟩
+    (LocallyFiniteLinear.homFinite (k := k) a.fst b.fst).finiteDimensional_hom f.fst g.fst⟩
   one := R.idHom
   mul := R.compHom
   one_mul _ := Hom.ext (Bicategory.Strict.id_comp _) (Bicategory.Strict.id_comp _)
@@ -185,10 +185,10 @@ def core : TwoCatCore.{w, u} k where
   left_comp f _ _ _ κ κ' := whiskerLeft_comp f.fst κ κ'
   right_id f g := id_whiskerRight f.fst g.fst
   right_comp θ θ' g := comp_whiskerRight θ θ' g.fst
-  left_add f _ _ κ κ' := LocallyLinear.whiskerLeft_add (k := k) f.fst κ κ'
-  left_smul f _ _ c κ := LocallyLinear.whiskerLeft_smul f.fst c κ
-  right_add θ θ' g := LocallyLinear.add_whiskerRight (k := k) θ θ' g.fst
-  right_smul c θ g := LocallyLinear.smul_whiskerRight c θ g.fst
+  left_add f _ _ κ κ' := CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add f.fst κ κ'
+  left_smul f _ _ c κ := CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul f.fst c κ
+  right_add θ θ' g := CatLib.TwoCategory.LocallyAdditive.add_whiskerRight θ θ' g.fst
+  right_smul c θ g := CatLib.TwoCategory.LocallyLinear.smul_whiskerRight c θ g.fst
   exchange θ κ := whisker_exchange θ κ
   one_left θ := heq_of_cell rfl rfl (heq_of_eq (Bicategory.Strict.id_comp _))
     (heq_of_eq (Bicategory.Strict.id_comp _)) (cell_id_whiskerLeft (B := X.hom i j) θ)

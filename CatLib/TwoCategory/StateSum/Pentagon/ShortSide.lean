@@ -118,8 +118,8 @@ theorem exists_crossPos₂ (g : M.tensorObj O' Q' ⟶ Z) :
   have := h.locallyLinear
   refine ⟨LinearMap.mk₂ k (crossPos (M.interchange t f)) ?_ ?_ ?_ ?_, fun _ _ => rfl⟩ <;>
     intros <;>
-    simp only [crossPos, bicategoricalComp, LocallyLinear.whiskerLeft_add (k := k),
-      LocallyLinear.whiskerLeft_smul, Preadditive.add_comp, Preadditive.comp_add, Linear.smul_comp,
+    simp only [crossPos, bicategoricalComp, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add,
+      CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Preadditive.add_comp, Preadditive.comp_add, Linear.smul_comp,
       Linear.comp_smul]
 
 include h in
@@ -155,7 +155,7 @@ theorem mem_span_crossPos {P : M.PlanarPivotal} {ι : Type*}
   let F : ((M.tensorLeft O').obj (P.dual f) ≫ A ⟶ (M.tensorLeft O').obj (P.dual f) ≫ A) →+
       ((M.tensorRight Q').obj t ≫ (M.tensorLeft O').obj (P.dual f) ≫ A ⟶ C) :=
     AddMonoidHom.mk' (fun u => (M.tensorRight Q').obj t ◁ u ≫ m) fun u v => by
-      rw [LocallyLinear.whiskerLeft_add (k := k), Preadditive.add_comp]
+      rw [CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.add_comp]
   rw [hφ, ← hL]
   change L _ (F _) ∈ _
   rw [map_sum, map_sum]
@@ -379,8 +379,8 @@ theorem exists_composeShortPos₂ (g : M.tensorObj O₀₂ O₂₄ ⟶ O₀₄) 
   refine ⟨LinearMap.mk₂ k (composeShortPos M t₀₁₂ t₂₃₄ t₀₂₃ t₁₂₄ t₀₁₄ g t₀₃₄) ?_ ?_ ?_ ?_,
     fun _ _ => rfl⟩ <;>
     intros <;>
-    simp only [composeShortPos, LocallyLinear.whiskerLeft_add (k := k),
-      LocallyLinear.whiskerLeft_smul, Preadditive.add_comp, Preadditive.comp_add, Linear.smul_comp,
+    simp only [composeShortPos, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add,
+      CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Preadditive.add_comp, Preadditive.comp_add, Linear.smul_comp,
       Linear.comp_smul]
 
 omit [IsAlgClosed k] in
@@ -421,13 +421,13 @@ theorem mem_span_composeShortPos (P : M.PlanarPivotal) {ι : Type*}
     rw [hp, ← ha₃]
     simp
   · have h0 : ∀ {a b c : B} (f : a ⟶ b) (u v : b ⟶ c), f ◁ (0 : u ⟶ v) = 0 := fun f u v => by
-      rw [← zero_smul k (0 : u ⟶ v), LocallyLinear.whiskerLeft_smul, zero_smul]
+      rw [← zero_smul k (0 : u ⟶ v), CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, zero_smul]
     simp [h0]
   · intro u v _ _ hu hv
-    rw [LocallyLinear.whiskerLeft_add (k := k), Preadditive.add_comp, Preadditive.comp_add]
+    rw [CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.add_comp, Preadditive.comp_add]
     exact Submodule.add_mem _ hu hv
   · intro r u _ hu
-    rw [LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
+    rw [CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul]
     exact Submodule.smul_mem _ r hu
 
 include h in

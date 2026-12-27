@@ -16,7 +16,7 @@ A module transformation between linear module functors on a semisimple category 
 its components at finitely many simple objects, so the spaces of module transformations are
 finite dimensional, and whiskering is linear because it is computed componentwise.
 
-* `CategoryTheory.SemisimpleModuleCat.locallyLinear`: the instance of `Bicategory.LocallyLinear`.
+* `CategoryTheory.SemisimpleModuleCat.locallyLinear`: the instance of `Bicategory.LocallyFiniteLinear`.
 -/
 
 universe v u w v₁ u₁
@@ -73,7 +73,7 @@ theorem finite_hom₂ (F G : M ⟶ N) : Module.Finite k (F ⟶ G) := by
     rw [F.functor.map_comp, Category.assoc, Category.assoc, key j]
 
 /-- The bicategory of finite semisimple module categories is locally linear. -/
-theorem locallyLinear : Bicategory.LocallyLinear k (SemisimpleModuleCat.{v, u} k A) where
+theorem locallyLinear : Bicategory.LocallyFiniteLinear k (SemisimpleModuleCat.{v, u} k A) where
   homFinite _ _ := ⟨finite_hom₂⟩
   whiskerLeft_add _ _ _ _ _ := hom₂_ext fun _ => rfl
   whiskerLeft_smul _ _ _ _ _ := hom₂_ext fun _ => rfl

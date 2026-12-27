@@ -41,7 +41,7 @@ namespace CatLib.HigherCategory.MultifusionClassification
 /-- The endomorphisms of an object form a multifusion category if they are finite semisimple and
 have adjoints. -/
 theorem isMultifusion_endMonoidal {k : Type w} [Field k] {B : Type u} [Bicategory.{w', v} B]
-    [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B] {a : B}
+    [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B] {a : B}
     (h : Linear.IsFiniteSemisimple k (a ⟶ a)) (h' : ∀ f : a ⟶ a, HasAdjoints f) :
     AdmitsMultifusion k (EndMonoidal a) := by
   have := h.1

@@ -98,7 +98,7 @@ end HomCat
 section
 
 variable [∀ a b : B, Preadditive (a ⟶ b)] (k : Type w) [Field k]
-  [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B] {a : B}
+  [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B] {a : B}
   [MonoidalPreadditive (EndCat a)] [MonoidalLinear k (EndCat a)]
   (h : ∀ b : B, Linear.IsFiniteSemisimple k (a ⟶ b)) {b : B} {l : a ⟶ b} {r : b ⟶ a}
   (η : 𝟙 b ⟶ r ≫ l) (ε : r ≫ l ⟶ 𝟙 b) (hηε : η ≫ ε = 𝟙 (𝟙 b)) {c : B}

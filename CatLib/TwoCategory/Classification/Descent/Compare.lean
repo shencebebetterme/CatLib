@@ -64,7 +64,7 @@ theorem exists_sum_multiples_eq_id (X : CentralCat.{u, u} k (Fin 1) E) {I : Type
     ∃ (c' : ∀ i, g ⟶ g ≫ (centralAct X y).obj (A i))
       (r' : ∀ i, g ≫ (centralAct X y).obj (A i) ⟶ g), ∑ i, c' i ≫ r' i = 𝟙 g := by
   have : (Bicategory.precomp y g).Additive :=
-    ⟨fun {_ _ _ _} => Bicategory.LocallyLinear.whiskerLeft_add (k := k) g _ _⟩
+    ⟨fun {_ _ _ _} => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add g _ _⟩
   let P : E ⥤ (x ⟶ y) := centralAct X y ⋙ Bicategory.precomp y g
   let e : g ≅ P.obj (𝟙_ E) := (Bicategory.rightUnitor g).symm ≪≫
     Bicategory.whiskerLeftIso g (centralActUnit X y)
@@ -156,7 +156,7 @@ theorem detectedBy_of_cover :
   have := (((Φ i).functor.fn 0 0).linear y' (Ψ.functor.obj 0 0 a)).1
   have h₁ := ((((Φ i).functor.fn 0 0).map _ _).map_isZero (H a f)).of_iso
     (eqToIso (((Φ i).functor.fn 0 0).map_comp v f).symm)
-  have h₂ := (LinearTwoCat.isZero_comp_right ((centralAct (Y i) _).obj s) h₁).of_iso
+  have h₂ := (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight ((centralAct (Y i) _).obj s) h₁).of_iso
     (Bicategory.associator _ _ _).symm
   exact isZero_of_retract
     (ρ.map (Bicategory.precomp _ ((((Φ i).functor.fn 0 0).map _ _).obj v))) h₂

@@ -74,7 +74,7 @@ instance HomCat.postcompRightLinear (f : b ⟶ c) :
   δᵣ_comp_μᵣ X c := (α_ c.hom X.hom f).hom_inv_id
 
 variable [∀ a b : B, Preadditive (a ⟶ b)] (k : Type w) [Field k]
-  [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
+  [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
   [MonoidalPreadditive (EndCat a)] [MonoidalLinear k (EndCat a)]
   (h : ∀ b : B, Linear.IsFiniteSemisimple k (a ⟶ b))
 
@@ -84,11 +84,11 @@ def homModuleMap (f : b ⟶ c) : homModule a b k (h b) ⟶ homModule a c k (h c)
   functor := HomCat.postcomp f
   isRightExactLinear := by
     have ha : (HomCat.postcomp (a := a) f).Additive :=
-      ⟨fun {X Y θ θ'} => LocallyLinear.add_whiskerRight k θ θ' f⟩
+      ⟨fun {X Y θ θ'} => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight θ θ' f⟩
     have := HomCat.isFiniteAbelian (h b)
     have := HomCat.isFiniteAbelian (h c)
     have := HomCat.isSemisimple (h b)
-    exact ⟨ha, ⟨fun θ r => LocallyLinear.smul_whiskerRight r θ f⟩,
+    exact ⟨ha, ⟨fun θ r => CatLib.TwoCategory.LocallyLinear.smul_whiskerRight r θ f⟩,
       (CatLib.AdmitsLocallyFinite.exact_of_semisimple k _).2⟩
 
 /-- A 2-morphism as a module transformation. -/

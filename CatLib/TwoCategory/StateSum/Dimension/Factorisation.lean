@@ -63,7 +63,7 @@ theorem eq_id_of_isDirectSum {A S : B} {n : ℕ} {Y : Fin n → B} (hS : IsDirec
   have hpt : Q (a ≫ c.pt) = 𝟙 _ := by
     have htot : ∑ i, a ◁ (c.π i ≫ c.ι i) = 𝟙 (a ≫ c.pt) :=
       (map_sum (AddMonoidHom.mk' (fun x : c.pt ⟶ c.pt => a ◁ x)
-        (fun x y => IsLocallyAdditive.whiskerLeft_add a x y)) _ _).symm.trans
+        (fun x y => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add a x y)) _ _).symm.trans
         ((congrArg (a ◁ ·) (IsBilimit.total hc)).trans (whiskerLeft_id _ _))
     rw [← Category.comp_id (Q (a ≫ c.pt)), ← htot, Preadditive.comp_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -105,9 +105,9 @@ theorem sum_smul_rightTrace_id_dual :
   let W : (𝟙 A ⟶ 𝟙 A) →ₗ[k] (q ⟶ q) :=
     { toFun := fun x => (λ_ q).inv ≫ x ▷ q ≫ (λ_ q).hom
       map_add' := fun x y => by
-        simp [LocallyLinear.add_whiskerRight (k := k)]
+        simp [CatLib.TwoCategory.LocallyAdditive.add_whiskerRight]
       map_smul' := fun r x => by
-        simp [LocallyLinear.smul_whiskerRight] }
+        simp [CatLib.TwoCategory.LocallyLinear.smul_whiskerRight] }
   let T := (h.tracePairing S q q).flip φ
   have hW : ∀ i j, T (W (P.rightTrace (𝟙 (P.dual ((R i).hom j))))) = ∑ l, h.dim S ((G i).hom l) *
       LinearMap.trace k _ (Linear.leftComp k ((R i).hom j ≫ (G i).hom l) φ) := fun i j => by
@@ -156,9 +156,9 @@ theorem sum_smul_homBasis_comp_homDual :
     { toFun := fun x => (λ_ f).inv ≫ (eqToHom (M.tensorRight_id D A).symm ≫
         (M.tensorRight D).map x ≫ eqToHom (M.tensorRight_id D A)) ▷ f ≫ (λ_ f).hom
       map_add' := fun x y => by
-        simp [h.tensorRight_map_add, LocallyLinear.add_whiskerRight (k := k)]
+        simp [h.tensorRight_map_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight]
       map_smul' := fun r x => by
-        simp [h.tensorRight_map_smul, LocallyLinear.smul_whiskerRight] }
+        simp [h.tensorRight_map_smul, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight] }
   have hW : ∀ {X : B} (p : A ⟶ X), W (P.rightTrace (𝟙 (P.dual p))) =
       (λ_ f).inv ≫ P.rightTrace (𝟙 (P.dual ((M.tensorRight D).obj p))) ▷ f ≫ (λ_ f).hom :=
     fun p => by

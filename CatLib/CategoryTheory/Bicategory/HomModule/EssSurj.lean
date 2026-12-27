@@ -380,7 +380,7 @@ theorem SemisimpleModuleCat.nonempty_equivalence {k : Type w} [Field k] {A : Typ
 namespace Bicategory.IsFiniteSemisimpleTwoCategory
 
 variable {B : Type u} [Bicategory.{w', v} B] [∀ a b : B, Preadditive (a ⟶ b)] {k : Type w}
-  [Field k] [IsAlgClosed k] [CharZero k] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
+  [Field k] [IsAlgClosed k] [CharZero k] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
 
 /-- Every finite semisimple module category over `EndCat a` is equivalent to some
 `HomCat a b`. -/
@@ -407,9 +407,9 @@ theorem exists_homModule_equivalence (hB : IsFiniteSemisimpleTwoCategory B k) (a
   let _ : e₂.functor.RightLinear (EndCat a) := hF
   let _ := CatLib.TensorCategory.inverseRightLinear (A := EndCat a) e₂
   have : (SplitAlgebra.homToMod S).Additive :=
-    ⟨fun {g g' θ θ'} => Mod.hom_ext _ _ (LocallyLinear.add_whiskerRight k θ θ' r)⟩
+    ⟨fun {g g' θ θ'} => Mod.hom_ext _ _ (CatLib.TwoCategory.LocallyAdditive.add_whiskerRight θ θ' r)⟩
   have : (SplitAlgebra.homToMod S).Linear k :=
-    ⟨fun θ t => Mod.hom_ext _ _ (LocallyLinear.smul_whiskerRight t θ r)⟩
+    ⟨fun θ t => Mod.hom_ext _ _ (CatLib.TwoCategory.LocallyLinear.smul_whiskerRight t θ r)⟩
   have : e₂.functor.Additive := hadd
   have : e₂.functor.Linear k := ⟨fun f t => hlin f t⟩
   have : e₂.inverse.Additive := inferInstance

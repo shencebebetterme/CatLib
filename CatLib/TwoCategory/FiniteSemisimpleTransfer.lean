@@ -128,8 +128,8 @@ theorem separableMonadsSplit_of_equivalence (hC : SeparableMonadsSplit C) :
   exact ⟨_, exists_monadSplitting_of_splitsThrough p h₃⟩
 
 variable {k : Type w} [Field k] [∀ a b : B, Preadditive (a ⟶ b)]
-  [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
-  [∀ a b : C, Preadditive (a ⟶ b)] [∀ a b : C, Linear k (a ⟶ b)] [LocallyLinear k C]
+  [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
+  [∀ a b : C, Preadditive (a ⟶ b)] [∀ a b : C, Linear k (a ⟶ b)] [LocallyFiniteLinear k C]
   [∀ a b, (F.mapFunctor a b).Additive]
 
 /-- A biproduct is carried back along a fully faithful additive functor. -/
@@ -169,15 +169,16 @@ theorem hasFiniteDirectSums_of_equivalence [HasFiniteDirectSums C]
   refine { homBiproducts := hB, whiskerLeft_add := ?_, add_whiskerRight := ?_,
            exists_isZero := ?_, nonempty_binaryDirectSum := ?_ }
   · intro a b c f g h η θ
-    exact LocallyLinear.whiskerLeft_add (k := k) f η θ
-  · exact fun η θ h => LocallyLinear.add_whiskerRight (k := k) η θ h
+    exact CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add f η θ
+  · exact fun η θ h => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight η θ h
   · obtain ⟨Z, hZ⟩ := HasFiniteDirectSums.exists_isZero (B := C)
     obtain ⟨a, ⟨e⟩⟩ := hs Z
     have := he a a
     refine ⟨a, (IsZero.iff_id_eq_zero _).2 ((F.mapFunctor a a).map_injective ?_)⟩
     refine IsZero.eq_of_src ?_ _ _
     refine IsZero.of_iso ?_ (F.mapId a ≪≫ e.unit ≪≫ whiskerRightIso (ρ_ e.hom).symm _)
-    exact isZero_comp_of_isZero_left k (isZero_comp_of_isZero_right k e.hom hZ) e.inv
+    exact CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight e.inv
+      (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft e.hom hZ)
   · intro X₁ X₂
     obtain ⟨S⟩ := HasFiniteDirectSums.nonempty_binaryDirectSum (F.obj X₁) (F.obj X₂)
     obtain ⟨a, ⟨e⟩⟩ := hs S.pt
@@ -211,7 +212,7 @@ theorem hasFiniteDirectSums_of_equivalence [HasFiniteDirectSums C]
       precomp S.pt e.hom ⋙ postcomp (F.obj a) e.inv
     have : Φ.Additive := ⟨fun {f g η θ} => by
       change (e.hom ◁ (η + θ)) ▷ e.inv = (e.hom ◁ η) ▷ e.inv + (e.hom ◁ θ) ▷ e.inv
-      rw [LocallyLinear.whiskerLeft_add (k := k), LocallyLinear.add_whiskerRight (k := k)]⟩
+      rw [CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight]⟩
     obtain ⟨b, ⟨hb⟩, hpt⟩ := exists_bicone_map Φ S.bicone S.isBilimit
     have back : ∀ {y : B} {s : F.obj y ⟶ S.pt} {t : S.pt ⟶ F.obj y} {f : y ⟶ a} {g : a ⟶ y},
         (F.map f ≅ s ≫ e.inv) → (F.map g ≅ e.hom ≫ t) →
@@ -246,7 +247,7 @@ theorem exists_iso_of_retract {M N : Type*} [Category M] [Category N] (P : M ⥤
 
 variable [∀ a b, (F.mapFunctor a b).Linear k]
 
-omit [LocallyLinear k B] [LocallyLinear k C] in
+omit [LocallyFiniteLinear k B] [LocallyFiniteLinear k C] in
 include he in
 /-- The categories of 1-morphisms are finite semisimple when those of the target are. -/
 theorem isFiniteSemisimple_hom_of_equivalence
@@ -259,7 +260,7 @@ theorem isFiniteSemisimple_hom_of_equivalence
   exact ⟨(F.mapFunctor a b).objPreimage (⨁ fun i => (F.mapFunctor a b).obj (X i)),
     biproduct.bicone _, ⟨biproduct.isBilimit _⟩, ⟨(F.mapFunctor a b).objObjPreimageIso _⟩⟩
 
-omit [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B] [∀ a b, (F.mapFunctor a b).Linear k] in
+omit [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B] [∀ a b, (F.mapFunctor a b).Linear k] in
 include he hs in
 /-- Finitely many classes of simple objects are carried back. -/
 theorem finite_equivalenceClasses_of_equivalence (hC : IsFiniteSemisimpleTwoCategory C k) :
@@ -280,7 +281,7 @@ theorem finite_equivalenceClasses_of_equivalence (hC : IsFiniteSemisimpleTwoCate
           (Bicategory.Equivalence.mkOfAdjointifyCounit e.counit.symm e.unit.symm) x)).isEquivalence_functor
       have : Φ.Additive := ⟨fun {f g η θ} => by
         change (e.hom ◁ (η + θ)) ▷ e.inv = (e.hom ◁ η) ▷ e.inv + (e.hom ◁ θ) ▷ e.inv
-        rw [LocallyLinear.whiskerLeft_add (k := k), LocallyLinear.add_whiskerRight (k := k)]⟩
+        rw [CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight]⟩
       have := (hC.isFiniteSemisimple x x).1
       have := (hC.isFiniteSemisimple y y).1
       have := hy

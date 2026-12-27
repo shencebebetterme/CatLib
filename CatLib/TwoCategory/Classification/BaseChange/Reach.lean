@@ -33,12 +33,12 @@ theorem isZero_of_isCondensate {B : LinearTwoCat.{w, u} k} {α : Sort*} {p : α 
     (ha : B.IsCondensate p a) {l : a ⟶ b} (h : ∀ (j : α) (g : p j ⟶ a), IsZero (g ≫ l)) :
     IsZero l := by
   obtain ⟨n, j, f, g, s, r, hsum⟩ := ha
-  have : (postcomp a l).Additive := ⟨fun {_ _ _ _} => LocallyLinear.add_whiskerRight (k := k) _ _ l⟩
+  have : (postcomp a l).Additive := ⟨fun {_ _ _ _} => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ l⟩
   refine IsZero.of_iso ?_ (λ_ l).symm
   rw [IsZero.iff_id_eq_zero, ← Bicategory.id_whiskerRight, ← hsum]
   refine ((postcomp a l).map_sum _ _).trans (Finset.sum_eq_zero fun i _ => ?_)
   have h₁ : IsZero ((f i ≫ g i) ≫ l) :=
-    (LinearTwoCat.isZero_comp_left (f i) (h (j i) (g i))).of_iso (α_ _ _ _)
+    (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft (f i) (h (j i) (g i))).of_iso (α_ _ _ _)
   refine ((postcomp a l).map_comp _ _).trans ?_
   exact (congrArg (· ≫ _) (h₁.eq_zero_of_tgt _)).trans zero_comp
 
@@ -56,7 +56,7 @@ theorem exists_hom_of_generates [IsAlgClosed k] {B : LinearTwoCat.{w, u} k}
   have h₁ : IsZero l := isZero_of_isCondensate (p := fun j => p (a j)) ⟨n, id, f, g, s, r, hsum⟩
     fun j g => hcon j _
   refine hb ((IsZero.iff_id_eq_zero _).2 ?_)
-  rw [← hηε, (LinearTwoCat.isZero_comp_left r' h₁).eq_zero_of_tgt η, zero_comp]
+  rw [← hηε, (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft r' h₁).eq_zero_of_tgt η, zero_comp]
 
 /-- Finitely many objects are retracts of one object. -/
 theorem exists_retract_family {B : LinearTwoCat.{w, u} k} (hB : HasFiniteDirectSums B) {J : Type*}

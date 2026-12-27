@@ -69,14 +69,14 @@ theorem cell_boxComp {x x' x'' : D.hom i j} {y y' y'' : D.hom j l} (f : x ⟶ x'
 theorem boxMap_add_left {x x' : D.hom i j} {y y' : D.hom j l} {f f' : x ⟶ x'} {g g' : y ⟶ y'}
     (α α' : f ⟶ f') (β : g ⟶ g') : boxMap D (α + α') β = boxMap D α β + boxMap D α' β := by
   have := ((D.right y).linear x x').1
-  simp only [boxMap, Functor.map_add, LocallyLinear.add_whiskerRight (k := k)]
+  simp only [boxMap, Functor.map_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight]
   exact Preadditive.add_comp _ _ _ _ _ _
 
 /-- Products of 2-morphisms are additive on the right. -/
 theorem boxMap_add_right {x x' : D.hom i j} {y y' : D.hom j l} {f f' : x ⟶ x'} {g g' : y ⟶ y'}
     (α : f ⟶ f') (β β' : g ⟶ g') : boxMap D α (β + β') = boxMap D α β + boxMap D α β' := by
   have := ((D.left x').linear y y').1
-  simp only [boxMap, Functor.map_add, LocallyLinear.whiskerLeft_add (k := k)]
+  simp only [boxMap, Functor.map_add, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add]
   exact Preadditive.comp_add _ _ _ _ _ _
 
 /-- Products of 2-morphisms are homogeneous on the left. -/
@@ -84,7 +84,7 @@ theorem boxMap_smul_left {x x' : D.hom i j} {y y' : D.hom j l} {f f' : x ⟶ x'}
     (c : k) (α : f ⟶ f') (β : g ⟶ g') : boxMap D (c • α) β = c • boxMap D α β := by
   have := ((D.right y).linear x x').1
   have := ((D.right y).linear x x').2
-  simp only [boxMap, Functor.map_smul, LocallyLinear.smul_whiskerRight]
+  simp only [boxMap, Functor.map_smul, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight]
   exact Linear.smul_comp _ _ _ _ _ _
 
 /-- Products of 2-morphisms are homogeneous on the right. -/
@@ -92,7 +92,7 @@ theorem boxMap_smul_right {x x' : D.hom i j} {y y' : D.hom j l} {f f' : x ⟶ x'
     (c : k) (α : f ⟶ f') (β : g ⟶ g') : boxMap D α (c • β) = c • boxMap D α β := by
   have := ((D.left x').linear y y').1
   have := ((D.left x').linear y y').2
-  simp only [boxMap, Functor.map_smul, LocallyLinear.whiskerLeft_smul]
+  simp only [boxMap, Functor.map_smul, CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul]
   exact Linear.comp_smul _ _ _ _ _ _
 
 /-- The comparison is natural. -/

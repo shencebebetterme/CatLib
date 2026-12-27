@@ -155,7 +155,7 @@ theorem whiskerLeft_value (z : D.CentralEnd) (f : z.app l ⟶ 𝟙 _) {x : D.hom
   have h₂ := actRight_natural f g
   rw [value_unit, h₂, cancel_epi] at h₁
   let L := AddMonoidHom.mk' (fun t : (D.actRight x).obj (z.app l) ⟶ 𝟙 x => g ◁ t)
-    fun _ _ => LocallyLinear.whiskerLeft_add (k := k) _ _ _
+    fun _ _ => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add _ _ _
   exact (map_sub L _ _).trans (sub_eq_zero.2 h₁.symm)
 
 include hu hD in

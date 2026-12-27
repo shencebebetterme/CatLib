@@ -45,7 +45,7 @@ theorem nonempty_pointRetraction_trans {p q s : B} (e : PointRetraction p q)
           (Retract.ofIso (whiskerLeftIso e'.back (α_ _ _ _) ≪≫ (α_ _ _ _).symm)))))
 
 variable {k : Type w₀} [Field k] [IsAlgClosed k] [∀ a b : B, Preadditive (a ⟶ b)]
-  [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
+  [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
 
 omit [IsAlgClosed k] in
 include k in
@@ -65,7 +65,6 @@ theorem nonempty_retract_of_sum {R c : B} [HasFiniteBiproducts (c ⟶ R)]
   have h₂ j l (hl : l ≠ j) : i j ≫ p l = 0 := by
     simp only [i, p, Category.assoc]
     rw [whisker_exchange_assoc, ← comp_whiskerRight_assoc, biproduct.ι_π_ne f hl.symm]
-    have := postcomp_additive k c (g j) (b := R)
     rw [show (0 : f j ⟶ f l) ▷ g j = 0 from (postcomp c (g j)).map_zero _ _, zero_comp]
   refine ⟨∑ j, s j ≫ i j, ∑ j, p j ≫ r j, ?_⟩
   rw [← h, Preadditive.sum_comp]

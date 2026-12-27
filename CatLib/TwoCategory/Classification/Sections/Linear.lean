@@ -90,7 +90,7 @@ def appLinear (p : P) : (f ⟶ g) →ₗ[k] (f.app p ⟶ g.app p) where
 theorem finiteDimensional_hom [Finite (ConnectedComponents P)] (f g : x ⟶ y) :
     FiniteDimensional k (f ⟶ g) := by
   have (c : ConnectedComponents P) : Module.Finite k (f.app c.out ⟶ g.app c.out) :=
-    (LocallyLinear.homFinite (k := k) _ _).finiteDimensional_hom _ _
+    (LocallyFiniteLinear.homFinite (k := k) _ _).finiteDimensional_hom _ _
   have := Module.Finite.pi (R := k) (M := fun c : ConnectedComponents P =>
     (f.app c.out ⟶ g.app c.out))
   refine FiniteDimensional.of_injective
@@ -99,12 +99,12 @@ theorem finiteDimensional_hom [Finite (ConnectedComponents P)] (f g : x ⟶ y) :
   exact app_eq_zero_of_zigzag η (Quotient.exact (Quotient.out_eq (Quotient.mk (Zigzag.setoid P) p)))
     (congrFun h (Quotient.mk (Zigzag.setoid P) p))
 
-instance [Finite (ConnectedComponents P)] : LocallyLinear k D.Section where
+instance [Finite (ConnectedComponents P)] : LocallyFiniteLinear k D.Section where
   homFinite _ _ := ⟨finiteDimensional_hom⟩
-  whiskerLeft_add _ _ _ _ _ := hom₂_ext fun _ => LocallyLinear.whiskerLeft_add (k := k) _ _ _
-  whiskerLeft_smul _ _ _ _ _ := hom₂_ext fun _ => LocallyLinear.whiskerLeft_smul _ _ _
-  add_whiskerRight _ _ _ := hom₂_ext fun _ => LocallyLinear.add_whiskerRight (k := k) _ _ _
-  smul_whiskerRight _ _ _ := hom₂_ext fun _ => LocallyLinear.smul_whiskerRight _ _ _
+  whiskerLeft_add _ _ _ _ _ := hom₂_ext fun _ => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add _ _ _
+  whiskerLeft_smul _ _ _ _ _ := hom₂_ext fun _ => CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul _ _ _
+  add_whiskerRight _ _ _ := hom₂_ext fun _ => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ _
+  smul_whiskerRight _ _ _ := hom₂_ext fun _ => CatLib.TwoCategory.LocallyLinear.smul_whiskerRight _ _ _
 
 end TwoDiagram.Section
 

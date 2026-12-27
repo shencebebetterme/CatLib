@@ -32,8 +32,8 @@ noncomputable section
 namespace CatLib.TwoCategory
 
 variable {B : Type u} [Bicategory.{w', v} B] [∀ a b : B, Preadditive (a ⟶ b)] {k : Type w}
-  [Field k] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B] [IsAlgClosed k] [CharZero k]
-  (hB : IsFiniteSemisimpleTwoCategory B k) (T : B ⥤ᵖ B) (hT : T.LocallyLinear k) (I : B)
+  [Field k] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B] [IsAlgClosed k] [CharZero k]
+  (hB : IsFiniteSemisimpleTwoCategory B k) (T : B ⥤ᵖ B) (hT : T.IsLinear k) (I : B)
 
 include hB hT
 
@@ -46,8 +46,8 @@ theorem exists_representing_at (a : B)
   have := EndCat.monoidalPreadditive (a := a) k
   have := EndCat.monoidalLinear (a := a) k
   have := EndCat.isMultifusion (a := a) hB
-  have : (T.mapFunctor a a).Additive := ⟨hT.map₂_add _ _⟩
-  have : (T.mapFunctor a a).Linear k := ⟨fun η r => hT.map₂_smul r η⟩
+  have : (T.mapFunctor a a).Additive := hT.additive a a
+  have : (T.mapFunctor a a).Linear k := hT.linear a a
   obtain ⟨R, ⟨e⟩⟩ := hB.exists_homModule_equivalence a
     (restrictModule T a I k (hB.isFiniteSemisimple _ _))
   let F := e.hom.functor
@@ -76,8 +76,6 @@ theorem exists_representing_at (a : B)
   choose u v huv using fun i => ha (D.obj i) (D.simple i)
   let ev : T.obj R ⟶ I := ⨁ fun i => T.map (D.ρ i ≫ u i) ≫ E.obj (v i ≫ D.ι i)
   have key (g : a ⟶ R) : Nonempty (T.map g ≫ ev ≅ E.obj g) := by
-    have := precomp_additive k I (T.map g)
-    have := precomp_additive k R g
     have hid : Nonempty ((⨁ fun i => D.ρ i ≫ D.ι i) ≅ 𝟙 R) :=
       have : HasBiproduct fun i => D.ρ i ≫ D.ι i := HasBiproduct.mk ⟨D.bicone, D.isBilimit⟩
       ⟨(biproduct.uniqueUpToIso _ D.isBilimit).symm ≪≫ D.ptIso⟩
@@ -106,7 +104,6 @@ theorem exists_representing : ∃ (R : B) (ev : T.obj R ⟶ I),
   have sum {Y W : B} (D : SimpleSummands Y) (g : Y ⟶ W) [HasFiniteBiproducts (Y ⟶ W)]
       [HasFiniteBiproducts (Y ⟶ Y)] :
       Nonempty ((⨁ fun i => D.ρ i ≫ D.ι i ≫ g) ≅ g) := by
-    have := postcomp_additive k Y g
     have : HasBiproduct fun i => D.ρ i ≫ D.ι i := HasBiproduct.mk ⟨D.bicone, D.isBilimit⟩
     exact ⟨biproduct.mapIso (fun i => (α_ _ _ _).symm) ≪≫ ((postcomp Y g).mapBiproduct _).symm ≪≫
       (postcomp Y g).mapIso ((biproduct.uniqueUpToIso _ D.isBilimit).symm ≪≫ D.ptIso) ≪≫ λ_ g⟩
@@ -118,10 +115,8 @@ theorem exists_representing : ∃ (R : B) (ev : T.obj R ⟶ I),
     have := (hB.isFiniteSemisimple Y Y).1
     have := (hB.isFiniteSemisimple (T.obj Y) I).1
     have := (hB.isFiniteSemisimple (T.obj Y) (T.obj Y)).1
-    have : (T.mapFunctor Y R).Additive := ⟨hT.map₂_add _ _⟩
-    have : (T.mapFunctor Y Y).Additive := ⟨hT.map₂_add _ _⟩
-    have := postcomp_additive k (T.obj Y) ev
-    have := postcomp_additive k (T.obj Y) h
+    have : (T.mapFunctor Y R).Additive := hT.additive Y R
+    have : (T.mapFunctor Y Y).Additive := hT.additive Y Y
     have : HasBiproduct fun i => D.ρ i ≫ D.ι i := HasBiproduct.mk ⟨D.bicone, D.isBilimit⟩
     let H := T.mapFunctor Y Y ⋙ postcomp (T.obj Y) h
     refine ⟨⨁ fun i => (D.ρ i ≫ u i) ≫ g i,

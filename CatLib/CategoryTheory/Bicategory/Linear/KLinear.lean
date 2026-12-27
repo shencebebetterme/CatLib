@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.CategoryTheory.Bicategory.Linear.BicategoryLinear
+public import CatLib.TwoCategory.Linear
 public import Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Pseudo
 public import Mathlib.CategoryTheory.Bicategory.InducedBicategory
 public import Mathlib.CategoryTheory.Bicategory.Opposites
@@ -216,7 +216,7 @@ variable (B) in
 abbrev LinearQuotient (S : ∀ ⦃a b : B⦄ ⦃f g : a ⟶ b⦄, Set (f ⟶ g)) : Type u₁ :=
   Quotient (idealRel k S)
 
-variable [BicategoryLinear k B] (S : ∀ ⦃a b : B⦄ ⦃f g : a ⟶ b⦄, Set (f ⟶ g))
+variable [CatLib.TwoCategory.LocallyLinear k B] (S : ∀ ⦃a b : B⦄ ⦃f g : a ⟶ b⦄, Set (f ⟶ g))
 
 instance LinearQuotient.preadditive (a b : LinearQuotient k B S) : Preadditive (a ⟶ b) :=
   letI : CategoryTheory.Congruence (@CongruenceClosure B _ (idealRel k S) a.as b.as) :=
@@ -236,12 +236,12 @@ instance LinearQuotient.preadditive (a b : LinearQuotient k B S) : Preadditive (
       | comp_right ζ _ ih => rw [← Preadditive.sub_comp]; exact .comp_right ζ ih
       | @whiskerLeft _ _ _ f _ _ η θ _ ih =>
         have e : f ◁ (η - θ) = f ◁ η - f ◁ θ :=
-          map_sub (AddMonoidHom.mk' (f ◁ ·) (BicategoryLinear.whiskerLeft_add (k := k) f)) η θ
+          map_sub (AddMonoidHom.mk' (f ◁ ·) (CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add f)) η θ
         rw [← e]; exact .whiskerLeft f ih
       | @whiskerRight _ _ _ _ _ η θ g _ ih =>
         have e : (η - θ) ▷ g = η ▷ g - θ ▷ g :=
           map_sub (AddMonoidHom.mk' (· ▷ g)
-            (fun x y => BicategoryLinear.add_whiskerRight (k := k) x y g)) η θ
+            (fun x y => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight x y g)) η θ
         rw [← e]; exact .whiskerRight g ih
     refine .of (show IdealSpan k S (f₁ + g₁ - (f₂ + g₂)) from ?_)
     rw [add_sub_add_comm]; exact .add (key h₁) (key h₂))
@@ -269,10 +269,10 @@ instance LinearQuotient.linear (a b : LinearQuotient k B S) : Linear k (a ⟶ b)
       | comp_left ζ _ ih => rw [← Linear.comp_smul, ← Linear.comp_smul]; exact .comp_left ζ ih
       | comp_right ζ _ ih => rw [← Linear.smul_comp, ← Linear.smul_comp]; exact .comp_right ζ ih
       | whiskerLeft f _ ih =>
-        rw [← BicategoryLinear.whiskerLeft_smul, ← BicategoryLinear.whiskerLeft_smul]
+        rw [← CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, ← CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul]
         exact .whiskerLeft f ih
       | whiskerRight g _ ih =>
-        rw [← BicategoryLinear.smul_whiskerRight, ← BicategoryLinear.smul_whiskerRight]
+        rw [← CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, ← CatLib.TwoCategory.LocallyLinear.smul_whiskerRight]
         exact .whiskerRight g ih
     exact key h)
 

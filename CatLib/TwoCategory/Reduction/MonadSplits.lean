@@ -256,7 +256,7 @@ end Trans
 section Uniqueness
 
 variable {k : Type w} [Field k] [∀ a b : B, Preadditive (a ⟶ b)]
-  [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
+  [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
 
 /-- Two objects through which one monad splits are equivalent. -/
 theorem SplitsThrough.nonempty_equivalence

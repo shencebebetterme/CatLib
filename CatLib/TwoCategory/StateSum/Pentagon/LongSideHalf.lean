@@ -122,8 +122,8 @@ theorem exists_halfLongPos₂ (g : M.tensorObj O₀₁ O₁₃ ⟶ O₀₃) :
     fun _ _ => rfl⟩ <;>
     intros <;>
     simp only [halfLongPos, h.tensorRight_map_add, h.tensorRight_map_smul,
-      LocallyLinear.whiskerLeft_add (k := k), LocallyLinear.whiskerLeft_smul,
-      LocallyLinear.add_whiskerRight (k := k), LocallyLinear.smul_whiskerRight,
+      CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul,
+      CatLib.TwoCategory.LocallyAdditive.add_whiskerRight, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight,
       Preadditive.add_comp, Preadditive.comp_add, Linear.smul_comp, Linear.comp_smul]
 
 /-- The expansion of a composite along the first half. -/

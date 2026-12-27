@@ -115,16 +115,16 @@ theorem Matches.add {f g : Hom x y} {η η' : f.fst ⟶ g.fst} {θ θ' : f.snd �
     (h : Matches f g η θ) (h' : Matches f g η' θ') : Matches f g (η + η') (θ + θ') := by
   have := ((D.right (i := i) (p j)).linear x.fst y.fst).1
   have := ((D.left (l := t) (p i)).linear x.snd y.snd).1
-  rw [Matches, Functor.map_add, Functor.map_add, LocallyLinear.add_whiskerRight k,
-    LocallyLinear.whiskerLeft_add k, Preadditive.add_comp, Preadditive.comp_add, h, h']
+  rw [Matches, Functor.map_add, Functor.map_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight,
+    CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, Preadditive.add_comp, Preadditive.comp_add, h, h']
 
 /-- Multiples of 2-morphisms that agree on a square agree. -/
 theorem Matches.smul (c : k) {f g : Hom x y} {η : f.fst ⟶ g.fst} {θ : f.snd ⟶ g.snd}
     (h : Matches f g η θ) : Matches f g (c • η) (c • θ) := by
   have := ((D.right (i := i) (p j)).linear x.fst y.fst).2
   have := ((D.left (l := t) (p i)).linear x.snd y.snd).2
-  rw [Matches, Functor.map_smul, Functor.map_smul, LocallyLinear.smul_whiskerRight,
-    LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul, h]
+  rw [Matches, Functor.map_smul, Functor.map_smul, CatLib.TwoCategory.LocallyLinear.smul_whiskerRight,
+    CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, Linear.smul_comp, Linear.comp_smul, h]
 
 section Second
 

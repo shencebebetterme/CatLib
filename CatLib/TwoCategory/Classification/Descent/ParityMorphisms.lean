@@ -69,7 +69,7 @@ theorem turn_comp_eq_id {f : (D.pull r).push x ⟶ (D.pull r).push y}
   refine Section.hom₂_ext fun p => ?_
   change ((-1 : k) • 𝟙 (f.app p)) ▷ g.app p ≫ f.app p ◁ ((-1 : k) • 𝟙 (g.app p)) =
     𝟙 (f.app p ≫ g.app p)
-  rw [LocallyLinear.smul_whiskerRight, LocallyLinear.whiskerLeft_smul, id_whiskerRight,
+  rw [CatLib.TwoCategory.LocallyLinear.smul_whiskerRight, CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, id_whiskerRight,
     whiskerLeft_id, Linear.smul_comp, Linear.comp_smul, Category.comp_id, smul_smul, neg_one_mul,
     neg_neg, one_smul]
 

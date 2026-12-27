@@ -138,15 +138,15 @@ theorem isFiniteAbelian_and_isSemisimple_hom (M N : SemisimpleModuleCat.{v, max 
   have : G.IsEquivalence := inferInstanceAs (_ ⋙ _ ⋙ _).IsEquivalence
   have : G.Additive :=
     haveI : (precomp (leftModObj k Q) eP.inv).Additive :=
-      ⟨fun {_ _ f g} => LocallyLinear.whiskerLeft_add (k := k) eP.inv f g⟩
+      ⟨fun {_ _ f g} => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add eP.inv f g⟩
     haveI : (postcomp M eQ.hom).Additive :=
-      ⟨fun {_ _ f g} => LocallyLinear.add_whiskerRight (k := k) f g eQ.hom⟩
+      ⟨fun {_ _ f g} => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight f g eQ.hom⟩
     inferInstanceAs (_ ⋙ _ ⋙ _).Additive
   have : G.Linear k :=
     haveI : (precomp (leftModObj k Q) eP.inv).Linear k :=
-      ⟨fun f r => LocallyLinear.whiskerLeft_smul (k := k) eP.inv r f⟩
+      ⟨fun f r => CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (k := k) eP.inv r f⟩
     haveI : (postcomp M eQ.hom).Linear k :=
-      ⟨fun f r => LocallyLinear.smul_whiskerRight (k := k) r f eQ.hom⟩
+      ⟨fun f r => CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (k := k) r f eQ.hom⟩
     inferInstanceAs ((_ ⋙ _ ⋙ _).Linear k)
   have h₁ : G.asEquivalence.functor.Additive := ‹G.Additive›
   have h₂ : G.asEquivalence.functor.Linear k := ‹G.Linear k›

@@ -237,9 +237,9 @@ noncomputable def bendREquiv (p p' : M.Word l [S.dualObj X]) :
     (bendRCell S) (isLinearMap_of_heq_map (k := k) (M.tensorList_append l [X]) rfl
     (bendRFunctor S l X)
     (fun α β => (congrArg (· ▷ S.evDual X) (h.tensorRight_map_add X α β)).trans
-      (LocallyLinear.add_whiskerRight (k := k) _ _ _))
+      (CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ _))
     (fun r α => (congrArg (· ▷ S.evDual X) (h.tensorRight_map_smul X r α)).trans
-      (LocallyLinear.smul_whiskerRight _ _ _))
+      (CatLib.TwoCategory.LocallyLinear.smul_whiskerRight _ _ _))
     (eval_bendR_heq S p) (eval_bendR_heq S p') (bendRCell S) fun α => bendRCell_heq S α))
     (bendRCell_bijective S p p')
 
@@ -250,9 +250,9 @@ noncomputable def bendLEquiv (q q' : M.Word l [Y]) :
   LinearEquiv.ofBijective (IsLinearMap.mk' (M := Cell q q') (M₂ := Cell (bendL S q) (bendL S q'))
     (bendLCell S) (isLinearMap_of_heq_map (k := k) (M.tensorList_cons _ l) rfl (bendLFunctor S l Y)
     (fun α β => (congrArg (· ▷ S.evDual Y) (h.tensorLeft_map_add _ α β)).trans
-      (LocallyLinear.add_whiskerRight (k := k) _ _ _))
+      (CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ _))
     (fun r α => (congrArg (· ▷ S.evDual Y) (h.tensorLeft_map_smul _ r α)).trans
-      (LocallyLinear.smul_whiskerRight _ _ _))
+      (CatLib.TwoCategory.LocallyLinear.smul_whiskerRight _ _ _))
     (eval_bendL_heq S q) (eval_bendL_heq S q') (bendLCell S) fun α => bendLCell_heq S α))
     (bendLCell_bijective S q q')
 

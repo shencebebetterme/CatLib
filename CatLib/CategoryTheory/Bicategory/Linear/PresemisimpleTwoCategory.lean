@@ -74,7 +74,7 @@ See more: douglas-reutter-fusion-2-categories-4-manifolds p.15
 See more: douglas-reutter-fusion-2-categories-4-manifolds p.14
 Convention: a finite direct sum is given by inclusions and projections indexed by `Fin n`, the empty family giving the zero objects; a dual of a 1-endomorphism is an adjoint 1-morphism; any field `k` is allowed. -/
 def Presemisimple (k : Type w) [Field k] (B : Type u) [Bicategory.{w', v} B]
-    [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B] : Prop :=
+    [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B] : Prop :=
   ∃ h : LocallySemisimple k B,
     haveI := h.locallyPointed
     (∀ {a b : B} (f : a ⟶ b), HasAdjoints f) ∧

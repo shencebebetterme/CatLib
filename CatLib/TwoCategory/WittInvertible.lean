@@ -40,7 +40,7 @@ theorem isZero_comp_of_whiskerLeft_unit {a y c : B} (S : a ⟶ y) {f : y ⟶ c} 
   refine (IsZero.iff_id_eq_zero _).2 ?_
   have h0 : S ◁ (A.unit ▷ f) = 0 := by
     have h1 : (0 : S ≫ 𝟙 y ⟶ S ≫ f ≫ g) ▷ f = 0 := by
-      simpa using LocallyLinear.smul_whiskerRight (k := k) (0 : k)
+      simpa using CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (k := k) (0 : k)
         (0 : S ≫ 𝟙 y ⟶ S ≫ f ≫ g) f
     rw [← cancel_epi (α_ S (𝟙 y) f).hom, ← cancel_mono (α_ S (f ≫ g) f).inv]
     simp only [comp_zero, zero_comp, Category.assoc]
@@ -96,13 +96,13 @@ theorem detectedBy_of_generates {α : Sort*} {p : α → B} (hp : B.Generates p)
   intro y' y h H
   obtain ⟨n, a, f, g, s, r, hsum⟩ := hp y
   let L := AddMonoidHom.mk' (fun η : 𝟙 y ⟶ 𝟙 y => h ◁ η)
-    (LocallyLinear.whiskerLeft_add (k := k) h)
+    (CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add h)
   have hz : h ◁ (∑ t, s t ≫ r t) = 0 := by
     rw [show h ◁ (∑ t, s t ≫ r t) = L (∑ t, s t ≫ r t) from rfl, map_sum]
     refine Finset.sum_eq_zero fun t _ => ?_
     have h1 : IsZero (h ≫ f t ≫ g t) := by
       rw [← Category.assoc]
-      exact LinearTwoCat.isZero_comp_right (g t) (H (a t) (f t))
+      exact CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight (g t) (H (a t) (f t))
     simp [L, h1.eq_of_tgt (h ◁ s t) 0]
   rw [hsum, Bicategory.whiskerLeft_id] at hz
   exact ((IsZero.iff_id_eq_zero _).2 hz).of_iso (ρ_ h).symm
@@ -136,10 +136,10 @@ theorem not_isZero_id_dual {x : X.toGrayCat.hom i j} {y : X.toGrayCat.hom j i}
     rw [← (D.left x).map_id y]
     exact CategoryTheory.Functor.map_isZero _ hy
   have hc : IsZero coev :=
-    (LinearTwoCat.isZero_comp_left coev hxy').of_iso (eqToIso (Strict.comp_id coev).symm)
+    (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft coev hxy').of_iso (eqToIso (Strict.comp_id coev).symm)
   have := ((D.right x).linear (D.unit i) (D.tensor x y)).1
-  exact hx (IsZero.of_iso (LinearTwoCat.isZero_comp_left _
-    (LinearTwoCat.isZero_comp_right _ (CategoryTheory.Functor.map_isZero _ hc))) z.symm)
+  exact hx (IsZero.of_iso (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft _
+    (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight _ (CategoryTheory.Functor.map_isZero _ hc))) z.symm)
 
 /-- One nonzero object generates the morphisms between its two objects. -/
 theorem generates_single (h : InvertibleContext k X) (x : X.toGrayCat.hom i j)

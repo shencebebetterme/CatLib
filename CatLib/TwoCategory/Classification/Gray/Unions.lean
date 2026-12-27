@@ -228,11 +228,11 @@ variable {C : LinearTwoCat.{w, u} k} {x y z : C}
 
 /-- Whiskering a zero 2-morphism on the left. -/
 private theorem whiskerLeft_zero (f : x ⟶ y) (g g' : y ⟶ z) : f ◁ (0 : g ⟶ g') = 0 := by
-  simpa using LocallyLinear.whiskerLeft_smul (k := k) f (0 : k) (0 : g ⟶ g')
+  simpa using CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (k := k) f (0 : k) (0 : g ⟶ g')
 
 /-- Whiskering a zero 2-morphism on the right. -/
 private theorem zero_whiskerRight (f f' : x ⟶ y) (g : y ⟶ z) : (0 : f ⟶ f') ▷ g = 0 := by
-  simpa using LocallyLinear.smul_whiskerRight (k := k) (0 : k) (0 : f ⟶ f') g
+  simpa using CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (k := k) (0 : k) (0 : f ⟶ f') g
 
 end
 
@@ -298,7 +298,7 @@ def unionCore : TwoCatCore.{w, u} k where
       | of g =>
         cases G' with
         | zero => rfl
-        | of g' => exact LocallyLinear.whiskerLeft_add (k := k) f κ κ'
+        | of g' => exact CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add f κ κ'
   left_smul F G G' c κ := by
     cases F with
     | zero => rfl
@@ -308,7 +308,7 @@ def unionCore : TwoCatCore.{w, u} k where
       | of g =>
         cases G' with
         | zero => rfl
-        | of g' => exact LocallyLinear.whiskerLeft_smul (k := k) f c κ
+        | of g' => exact CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (k := k) f c κ
   right_add {_ _ _ F F'} θ θ' G := by
     cases F with
     | zero => rfl
@@ -318,7 +318,7 @@ def unionCore : TwoCatCore.{w, u} k where
       | of g =>
         cases F' with
         | zero => rfl
-        | of f' => exact LocallyLinear.add_whiskerRight (k := k) θ θ' g
+        | of f' => exact CatLib.TwoCategory.LocallyAdditive.add_whiskerRight θ θ' g
   right_smul {_ _ _ F F'} c θ G := by
     cases F with
     | zero => rfl
@@ -328,7 +328,7 @@ def unionCore : TwoCatCore.{w, u} k where
       | of g =>
         cases F' with
         | zero => rfl
-        | of f' => exact LocallyLinear.smul_whiskerRight (k := k) c θ g
+        | of f' => exact CatLib.TwoCategory.LocallyLinear.smul_whiskerRight (k := k) c θ g
   exchange {_ _ _ F F' G G'} θ κ := by
     cases F with
     | zero => rfl

@@ -108,8 +108,8 @@ def HomCat.restrictAction :
     simp
 
 variable [∀ a b : A, Preadditive (a ⟶ b)] [∀ a b : B, Preadditive (a ⟶ b)] (k : Type w) [Field k]
-  [∀ a b : A, Linear k (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k A]
-  [LocallyLinear k B] [MonoidalPreadditive (EndCat a)] [MonoidalLinear k (EndCat a)]
+  [∀ a b : A, Linear k (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k A]
+  [LocallyFiniteLinear k B] [MonoidalPreadditive (EndCat a)] [MonoidalLinear k (EndCat a)]
 
 /-- The 1-morphisms out of `F a` as a module category over `EndCat a`. -/
 def restrictModule [(F.mapFunctor a a).Additive] [(F.mapFunctor a a).Linear k]
@@ -121,16 +121,16 @@ def restrictModule [(F.mapFunctor a a).Additive] [(F.mapFunctor a a).Linear k]
   isSemisimple := HomCat.isSemisimple h
   isLinearRightAction :=
     letI := HomCat.restrictAction F a d
-    { add_actionHomLeft := fun f g c => LocallyLinear.whiskerLeft_add k (F.map c.hom) f g
-      smul_actionHomLeft := fun r _ _ f c => LocallyLinear.whiskerLeft_smul (F.map c.hom) r f
+    { add_actionHomLeft := fun f g c => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add (F.map c.hom) f g
+      smul_actionHomLeft := fun r _ _ f c => CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul (F.map c.hom) r f
       actionHomRight_add := fun c x y f g => by
         change F.map₂ (f + g) ▷ c.hom = F.map₂ f ▷ c.hom + F.map₂ g ▷ c.hom
         rw [show F.map₂ (f + g) = F.map₂ f + F.map₂ g from (F.mapFunctor a a).map_add,
-          LocallyLinear.add_whiskerRight k]
+          CatLib.TwoCategory.LocallyAdditive.add_whiskerRight]
       actionHomRight_smul := fun r c x y f => by
         change F.map₂ (r • f) ▷ c.hom = r • (F.map₂ f ▷ c.hom)
         rw [show F.map₂ (r • f) = r • F.map₂ f from (F.mapFunctor a a).map_smul r f,
-          LocallyLinear.smul_whiskerRight] }
+          CatLib.TwoCategory.LocallyLinear.smul_whiskerRight] }
 
 end CategoryTheory.Bicategory
 

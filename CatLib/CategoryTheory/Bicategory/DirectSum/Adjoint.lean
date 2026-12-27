@@ -155,7 +155,7 @@ theorem nonempty_incl_comp_iso (g : ∀ j, x j ⟶ W) (i : J) :
     Nonempty (T.incl i ≫ (⨁ fun j => T.π j ≫ g j) ≅ g i) := by
   classical
   have : (precomp W (T.incl i)).Additive :=
-    { map_add := fun {_ _ η θ} => IsLocallyAdditive.whiskerLeft_add (T.incl i) η θ }
+    { map_add := fun {_ _ η θ} => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add (T.incl i) η θ }
   let F := fun j => (precomp W (T.incl i)).obj (T.π j ≫ g j)
   have h : ∀ j, j ≠ i → IsZero (F j) := fun j hj =>
     (isZero_comp_of_left (T.orth hj.symm) (g j)).of_iso (α_ _ _ _).symm

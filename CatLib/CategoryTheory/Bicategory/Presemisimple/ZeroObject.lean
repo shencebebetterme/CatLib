@@ -99,31 +99,4 @@ theorem IsEquivalence.isFullyFaithful {A X : B} {f : A ⟶ X} (h : IsEquivalence
 
 end General
 
-section Linear
-
-variable (k : Type w) [Field k] {B : Type u} [Bicategory.{w', v} B]
-  [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
-
-include k
-
-/-- In a linear 2-category, the composite of a zero 1-morphism with any 1-morphism is a zero
-1-morphism. -/
-theorem isZero_comp_of_isZero_left {a b c : B} {f : a ⟶ b} (hf : Limits.IsZero f) (g : b ⟶ c) :
-    Limits.IsZero (f ≫ g) := by
-  rw [Limits.IsZero.iff_id_eq_zero] at hf ⊢
-  have h := LocallyLinear.smul_whiskerRight (k := k) (0 : k) (𝟙 f) g
-  rw [zero_smul, zero_smul] at h
-  rw [← id_whiskerRight, hf, h]
-
-/-- In a linear 2-category, the composite of any 1-morphism with a zero 1-morphism is a zero
-1-morphism. -/
-theorem isZero_comp_of_isZero_right {a b c : B} (f : a ⟶ b) {g : b ⟶ c} (hg : Limits.IsZero g) :
-    Limits.IsZero (f ≫ g) := by
-  rw [Limits.IsZero.iff_id_eq_zero] at hg ⊢
-  have h := LocallyLinear.whiskerLeft_smul (k := k) f (0 : k) (𝟙 g)
-  rw [zero_smul, zero_smul] at h
-  rw [← whiskerLeft_id, hg, h]
-
-end Linear
-
 end CategoryTheory.Bicategory

@@ -72,7 +72,7 @@ theorem isFiniteSemisimple_of_counits {I : Type*} [Fintype I] {B : LinearTwoCat.
     ?_ hG
   · intro f
     have a₃ : (precomp y f).Additive :=
-      ⟨fun {_ _ _ _} => LocallyLinear.whiskerLeft_add (k := k) f _ _⟩
+      ⟨fun {_ _ _ _} => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add f _ _⟩
     change ∑ i, ((ρ_ f).inv ≫ f ◁ κ i) ≫ f ◁ κ' i ≫ (ρ_ f).hom = 𝟙 f
     have h₁ : ∑ i, f ◁ (κ i ≫ κ' i) = 𝟙 (f ≫ 𝟙 y) := by
       refine ((precomp y f).map_sum _ _).symm.trans ?_

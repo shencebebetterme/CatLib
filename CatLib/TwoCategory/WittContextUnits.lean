@@ -34,7 +34,7 @@ theorem CentralCat.IsWittEquivalence.not_isZero {ι : Type}
     {X : CentralCat.{w, u} k ι (VecG.superVec k)} {i j : ι} {x : X.toGrayCat.hom i j}
     (h : X.IsWittEquivalence x) : ¬ IsZero (𝟙 x) := by
   intro h0
-  have hz (f : x ⟶ x) : IsZero f := (LinearTwoCat.isZero_comp_right f h0).of_iso (λ_ f).symm
+  have hz (f : x ⟶ x) : IsZero f := (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight f h0).of_iso (λ_ f).symm
   have := h.isWittEquivalenceOver.fullyFaithful.2
   have h1 : 𝟙 (MonoidalCategoryStruct.tensorUnit (VecG.superVec k)) = 0 :=
     (X.central.fn j ⋙ X.toGrayCat.centralLeft x).map_injective

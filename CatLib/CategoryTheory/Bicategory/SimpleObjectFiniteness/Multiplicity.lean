@@ -74,21 +74,21 @@ end Category
 namespace Bicategory
 
 variable {B : Type u} [Bicategory.{w', v} B] [∀ a b : B, Preadditive (a ⟶ b)]
-  [∀ a b : B, Linear k (a ⟶ b)] [LocallyLinear k B]
+  [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
 
 variable (k) in
 /-- Whiskering on the left, as a linear map. -/
 def whiskerLeftLinear {a b c : B} (f : a ⟶ b) (g h : b ⟶ c) : (g ⟶ h) →ₗ[k] (f ≫ g ⟶ f ≫ h) where
   toFun η := f ◁ η
-  map_add' := LocallyLinear.whiskerLeft_add k f
-  map_smul' := LocallyLinear.whiskerLeft_smul f
+  map_add' := CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add f
+  map_smul' := CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul f
 
 variable (k) in
 /-- Whiskering on the right, as a linear map. -/
 def whiskerRightLinear {a b c : B} (f g : a ⟶ b) (h : b ⟶ c) : (f ⟶ g) →ₗ[k] (f ≫ h ⟶ g ≫ h) where
   toFun η := η ▷ h
-  map_add' η θ := LocallyLinear.add_whiskerRight k η θ h
-  map_smul' r η := LocallyLinear.smul_whiskerRight r η h
+  map_add' η θ := CatLib.TwoCategory.LocallyAdditive.add_whiskerRight η θ h
+  map_smul' r η := CatLib.TwoCategory.LocallyLinear.smul_whiskerRight r η h
 
 variable {a b : B}
 
@@ -145,13 +145,13 @@ theorem finrank_comp_le_of_isCoveredBy {J : Type} {S : J → (a ⟶ a)} {W : a �
 variable [IsAlgClosed k] (hB : ∀ a b : B, Linear.IsFiniteSemisimple k (a ⟶ b))
 include hB
 
-omit [LocallyLinear k B] in
+omit [LocallyFiniteLinear k B] in
 /-- A simple 1-morphism has only scalar endomorphisms. -/
 theorem exists_smul_id_of_simple [Simple l] (f : l ⟶ l) : ∃ c : k, f = c • 𝟙 l :=
   SemisimpleAbelian.exists_smul_id_of_division k
     (fun f => (eq_or_ne f 0).imp_right ((hB a b).isIso_of_ne_zero inferInstance inferInstance)) ((hB a b).finiteDimensional_hom l l) f
 
-omit [LocallyLinear k B] in
+omit [LocallyFiniteLinear k B] in
 /-- A simple 1-morphism occurs in `Q ≫ l` at least as many times as the dimension of the maps
 `Q ≫ l ⟶ l`. -/
 theorem exists_orthogonal_retracts [Simple l] (Q : a ⟶ a) :
@@ -275,7 +275,7 @@ theorem exists_forall_finrank_comp_le (Q : a ⟶ a) :
     rw [mul_right_comm] at this
     omega
 
-omit [IsAlgClosed k] [LocallyLinear k B] in
+omit [IsAlgClosed k] [LocallyFiniteLinear k B] in
 variable (a) in
 /-- Finitely many 1-endomorphisms represent those whose hom spaces from a family of simple ones
 have dimension at most given bounds. -/
