@@ -6,7 +6,7 @@ module
 /-
 Pseudofunctors that are equivalences on 1-morphisms between covering objects.
 -/
-public import CatLib.CategoryTheory.Bicategory.Preadditive
+public import CatLib.TwoCategory.Linear
 public import CatLib.CategoryTheory.Idempotents.SummandEquivalence
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
 
@@ -59,17 +59,7 @@ def postcompCounit {f : y ⟶ a} {g : a ⟶ y} (r : f ≫ g ⟶ 𝟙 y) (x : M) 
 
 end
 
-variable [∀ a b : M, Preadditive (a ⟶ b)] [LocallyPreadditive M]
-
-/-- Left whiskering preserves finite sums. -/
-theorem LocallyPreadditive.whiskerLeft_sum {a b c : M} {I : Type*} (f : a ⟶ b) {g h : b ⟶ c}
-    (s : Finset I) (η : I → (g ⟶ h)) : f ◁ (∑ i ∈ s, η i) = ∑ i ∈ s, f ◁ η i :=
-  map_sum (AddMonoidHom.mk' (f ◁ ·) (whiskerLeft_add f) : (g ⟶ h) →+ _) η s
-
-/-- Right whiskering preserves finite sums. -/
-theorem LocallyPreadditive.sum_whiskerRight {a b c : M} {I : Type*} {f g : a ⟶ b} (s : Finset I)
-    (η : I → (f ⟶ g)) (h : b ⟶ c) : (∑ i ∈ s, η i) ▷ h = ∑ i ∈ s, η i ▷ h :=
-  map_sum (AddMonoidHom.mk' (· ▷ h) fun η θ => add_whiskerRight η θ h : (f ⟶ g) →+ _) η s
+variable [∀ a b : M, Preadditive (a ⟶ b)] [CatLib.TwoCategory.LocallyAdditive M]
 
 variable {I : Type*} [Fintype I] {x : M} {a : I → M} {f : ∀ i, x ⟶ a i} {g : ∀ i, a i ⟶ x}
   {s : ∀ i, 𝟙 x ⟶ f i ≫ g i} {r : ∀ i, f i ≫ g i ⟶ 𝟙 x} (h : ∑ i, s i ≫ r i = 𝟙 (𝟙 x)) (y : M)
@@ -84,7 +74,7 @@ theorem sum_precompUnit :
       (λ_ u).hom = (λ_ u).inv ≫ (s i ≫ r i) ▷ u ≫ (λ_ u).hom := by simp
   rw [NatTrans.app_sum]
   refine (Finset.sum_congr rfl fun i _ => e i).trans ?_
-  rw [← Preadditive.comp_sum, ← Preadditive.sum_comp, ← LocallyPreadditive.sum_whiskerRight, h]
+  rw [← Preadditive.comp_sum, ← Preadditive.sum_comp, ← CatLib.TwoCategory.LocallyAdditive.sum_whiskerRight, h]
   simp
 
 /-- 1-morphisms into an object are a summand of those into the objects that cover it. -/
@@ -95,7 +85,7 @@ theorem sum_postcompUnit :
       (ρ_ u).hom = (ρ_ u).inv ≫ u ◁ (s i ≫ r i) ≫ (ρ_ u).hom := by simp
   rw [NatTrans.app_sum]
   refine (Finset.sum_congr rfl fun i _ => e i).trans ?_
-  rw [← Preadditive.comp_sum, ← Preadditive.sum_comp, ← LocallyPreadditive.whiskerLeft_sum, h]
+  rw [← Preadditive.comp_sum, ← Preadditive.sum_comp, ← CatLib.TwoCategory.LocallyAdditive.whiskerLeft_sum, h]
   simp
 
 end CategoryTheory.Bicategory
@@ -132,7 +122,7 @@ theorem sum_mapUnit : ∑ i, F.mapUnit (s i) ≫ F.mapCounit (r i) = 𝟙 (𝟙 
   simp only [e', ← Preadditive.comp_sum, ← Preadditive.sum_comp, e]
   simp
 
-variable [Bicategory.LocallyPreadditive M] [Bicategory.LocallyPreadditive N] {y : M}
+variable [CatLib.TwoCategory.LocallyAdditive M] [CatLib.TwoCategory.LocallyAdditive N] {y : M}
 
 /-- A pseudofunctor that is an equivalence on the 1-morphisms out of the objects of a cover is one
 on those out of the covered object. -/

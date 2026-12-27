@@ -47,11 +47,6 @@ objects of the cover do. -/
 theorem isFiniteSemisimple_of_cover_left {y : B} [HasFiniteBiproducts (x ⟶ y)]
     [IsIdempotentComplete (x ⟶ y)] (ha : ∀ i, Linear.IsFiniteSemisimple k (a i ⟶ y)) :
     Linear.IsFiniteSemisimple k (x ⟶ y) := by
-  have : LocallyPreadditive B :=
-    ⟨CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight⟩
-  have {b c : B} (p : b ⟶ c) : (precomp y p).Additive := ⟨LocallyPreadditive.whiskerLeft_add p _ _⟩
-  have {b c : B} (p : b ⟶ c) : (precomp y p).Linear k :=
-    ⟨fun η c => CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul p c η⟩
   refine .of_naturalSum ha (fun i => precomp y (g i)) (fun i => precomp y (f i))
     (fun i => precompUnit (s i) y) (fun i => precompCounit (r i) y) fun u => ?_
   have h' := congr_app (sum_precompUnit h y) u
@@ -62,12 +57,6 @@ objects of the cover do. -/
 theorem isFiniteSemisimple_of_cover_right {y : B} [HasFiniteBiproducts (y ⟶ x)]
     [IsIdempotentComplete (y ⟶ x)] (ha : ∀ i, Linear.IsFiniteSemisimple k (y ⟶ a i)) :
     Linear.IsFiniteSemisimple k (y ⟶ x) := by
-  have : LocallyPreadditive B :=
-    ⟨CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight⟩
-  have {b c : B} (p : b ⟶ c) : (postcomp y p).Additive :=
-    ⟨LocallyPreadditive.add_whiskerRight _ _ p⟩
-  have {b c : B} (p : b ⟶ c) : (postcomp y p).Linear k :=
-    ⟨fun η c => CatLib.TwoCategory.LocallyLinear.smul_whiskerRight c η p⟩
   refine .of_naturalSum ha (fun i => postcomp y (f i)) (fun i => postcomp y (g i))
     (fun i => postcompUnit (s i) y) (fun i => postcompCounit (r i) y) fun u => ?_
   have h' := congr_app (sum_postcompUnit h y) u

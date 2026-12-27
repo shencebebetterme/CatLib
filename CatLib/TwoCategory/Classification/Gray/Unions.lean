@@ -165,7 +165,7 @@ theorem finite_two (F G : Hom B a b) : Module.Finite k (F ⟶ G) := by
   | of f =>
     cases G with
     | zero => exact inferInstanceAs (Module.Finite k PUnit)
-    | of g => exact ((B _).locallyLinear.homFinite _ _).1 f g
+    | of g => exact ((B _).locallyLinear.homFinite _ _) f g
 
 /-- The identities. -/
 def one (a : UnionObj B) : Hom B a a := .of (𝟙 a.2)
@@ -241,7 +241,7 @@ open UnionObj.Hom in
 def unionCore : TwoCatCore.{w, u} k where
   Obj := UnionObj B
   Hom := UnionObj.Hom B
-  homFinite a b := ⟨finite_two⟩
+  homFinite a b := finite_two
   one := one
   mul := comp
   one_mul := one_comp

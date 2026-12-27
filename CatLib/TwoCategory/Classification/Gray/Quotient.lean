@@ -167,9 +167,9 @@ theorem proj_heq {f g f' g' : x ⟶ y} {θ : f ⟶ g} {θ' : f' ⟶ g'} (h : cel
 def core (P : B → Prop) : TwoCatCore.{w, u} k where
   Obj := {x : B // P x}
   Hom x y := I.Arr x.1 y.1
-  homFinite x y := ⟨fun (f g : x.1 ⟶ y.1) => by
-    have := (B.locallyLinear.homFinite x.1 y.1).1 f g
-    exact inferInstanceAs (Module.Finite k ((f ⟶ g) ⧸ I.mem f g))⟩
+  homFinite x y := fun (f g : x.1 ⟶ y.1) => by
+    have := (B.locallyLinear.homFinite x.1 y.1) f g
+    exact inferInstanceAs (Module.Finite k ((f ⟶ g) ⧸ I.mem f g))
   one x := 𝟙 x.1
   mul {x y z} (f : x.1 ⟶ y.1) (g : y.1 ⟶ z.1) := f ≫ g
   one_mul := Strict.id_comp

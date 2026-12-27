@@ -27,7 +27,7 @@ namespace FamilyDirectSum
 theorem merge_comp_split (S : FamilyDirectSum x) {i j : J} (h : i ≠ j) :
     S.merge i ≫ S.split j = 0 := by
   have h0 {a b : J} (h : a ≠ b) : IsZero ((S.π a ≫ S.incl a) ≫ S.π b) :=
-    (isZero_comp_of_right _ (S.orth h)).of_iso (α_ _ _ _)
+    (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft _ (S.orth h)).of_iso (α_ _ _ _)
   refine S.eq_of_whiskerRight fun l => ?_
   by_cases hl : l = i
   · subst hl

@@ -376,11 +376,11 @@ variable (B) in
 noncomputable def core : TwoCatCore.{w, u} k where
   Obj := Family B
   Hom := Hom
-  homFinite X Y := ⟨fun F F' => by
+  homFinite X Y := fun F F' => by
     have (p : Place F F') : FiniteDimensional k (F.entry p.left ⟶ F'.entry p.right) :=
-      (LocallyFiniteLinear.homFinite (k := k) _ _).finiteDimensional_hom _ _
+      LocallyFiniteLinear.homFinite (k := k) _ _ _ _
     exact inferInstanceAs
-      (FiniteDimensional k (∀ p : Place F F', F.entry p.left ⟶ F'.entry p.right))⟩
+      (FiniteDimensional k (∀ p : Place F F', F.entry p.left ⟶ F'.entry p.right))
   one := one
   mul := mul
   one_mul := one_mul

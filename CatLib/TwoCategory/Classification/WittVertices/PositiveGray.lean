@@ -93,8 +93,8 @@ def positiveTwoCat : LinearTwoCat.{w, u} k where
     haveI := isMultifusion_positiveWord C k
     haveI := CatLib.AdmitsMultitensor.monoidalPreadditive (k := k) (C := PositiveWord C)
     haveI := CatLib.AdmitsMultitensor.monoidalLinear (k := k) (C := PositiveWord C)
-    { homFinite := fun _ _ => ⟨fun X Y =>
-        CatLib.AdmitsLocallyFinite.finite_hom (k := k) (C := PositiveWord C) X Y⟩
+    { homFinite := fun _ _ => fun X Y =>
+        CatLib.AdmitsLocallyFinite.finite_hom (k := k) (C := PositiveWord C) X Y
       whiskerLeft_add := @fun _ _ _ f _ _ η θ =>
         MonoidalPreadditive.whiskerLeft_add (C := PositiveWord C) (X := f) η θ
       whiskerLeft_smul := @fun _ _ _ f _ _ r η =>
@@ -118,26 +118,15 @@ def positiveTensorWith (f : positiveTwoCat C k → positiveTwoCat C k) :
 theorem hasAdjoints_positiveTwoCat {x y : positiveTwoCat C k} (f : x ⟶ y) : HasBothAdjoints f := by
   have := isMultifusion_positiveWord C k
   let r := (CatLib.AdmitsMultitensor.hasDuals (k := k) (C := PositiveWord C)).some
-  have key : ∀ {a b : PositiveDeloop C} (g : a ⟶ b) (h : b ⟶ a)
-      (_ : ExactPairing (C := PositiveWord C) g h), Nonempty (Bicategory.Adjunction g h) :=
-    fun {a b} g h p => ⟨
-      { unit := @ExactPairing.coevaluation (PositiveWord C) _ _ g h p
-        counit := @ExactPairing.evaluation (PositiveWord C) _ _ g h p
-        left_triangle := by
-          have e := @ExactPairing.evaluation_coevaluation (PositiveWord C) _ _ g h p
-          simp only [Bicategory.leftZigzag, bicategoricalComp, BicategoricalCoherence.iso,
-            Iso.trans_hom, Iso.refl_hom, Bicategory.whiskerRightIso_hom, Category.comp_id,
-            Bicategory.id_whiskerRight]
-          exact e
-        right_triangle := by
-          have e := @ExactPairing.coevaluation_evaluation (PositiveWord C) _ _ g h p
-          simp only [Bicategory.rightZigzag, bicategoricalComp, BicategoricalCoherence.iso,
-            Iso.trans_hom, Iso.refl_hom, Iso.symm_hom, Bicategory.whiskerRightIso_hom,
-            Category.id_comp, Bicategory.id_whiskerRight]
-          exact e }⟩
+  have adj {a b : PositiveDeloop C} (g : a ⟶ b) (h : b ⟶ a)
+      (p : ExactPairing (C := PositiveWord C) g h) : g ⊣ h := by
+    cases a
+    cases b
+    exact @adjunctionOfPairing (PositiveDeloop C) _ ⟨⟩ g h
+      ⟨p.coevaluation', p.evaluation', p.coevaluation_evaluation', p.evaluation_coevaluation'⟩
   let g : PositiveWord C := f
-  exact .ofAdjunctions (key f (gᘁ : PositiveWord C) (inferInstanceAs (ExactPairing g (gᘁ)))).some
-    (key (ᘁg : PositiveWord C) f (inferInstanceAs (ExactPairing (ᘁg) g))).some
+  exact .ofAdjunctions (adj f (gᘁ : PositiveWord C) (inferInstanceAs (ExactPairing g (gᘁ))))
+    (adj (ᘁg : PositiveWord C) f (inferInstanceAs (ExactPairing (ᘁg) g)))
 
 variable [BraidedCategory C]
 

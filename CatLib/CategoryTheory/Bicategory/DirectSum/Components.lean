@@ -41,7 +41,7 @@ noncomputable def isoBiproduct {W : B} (g : S.pt ⟶ W) : g ≅ ⨁ fun j => S.�
     have h (j : J) : (S.split j ▷ g ≫ (α_ _ _ _).hom) ≫ (α_ _ _ _).inv ≫ S.merge j ▷ g =
         (S.split j ≫ S.merge j) ▷ g := by simp
     rw [Category.assoc, biproduct.lift_desc_assoc, Finset.sum_congr rfl fun j _ => h j,
-      ← sum_whiskerRight, S.total, id_whiskerRight, Category.id_comp, Iso.inv_hom_id]
+      ← CatLib.TwoCategory.LocallyAdditive.sum_whiskerRight, S.total, id_whiskerRight, Category.id_comp, Iso.inv_hom_id]
   inv_hom_id := by
     classical
     refine biproduct.hom_ext' _ _ fun i => biproduct.hom_ext _ _ fun j => ?_
@@ -51,7 +51,7 @@ noncomputable def isoBiproduct {W : B} (g : S.pt ⟶ W) : g ≅ ⨁ fun j => S.�
     by_cases h : i = j
     · subst h
       rw [S.merge_split, id_whiskerRight, Category.id_comp, Iso.inv_hom_id, biproduct.ι_π_self]
-    · rw [S.merge_comp_split h, zero_whiskerRight', zero_comp, comp_zero, biproduct.ι_π_ne _ h]
+    · rw [S.merge_comp_split h, CatLib.TwoCategory.LocallyAdditive.zero_whiskerRight, zero_comp, comp_zero, biproduct.ι_π_ne _ h]
 
 /-- 1-morphisms out of a sum are isomorphic if their composites with the inclusions are. -/
 theorem nonempty_iso_of_incl {W : B} {g g' : S.pt ⟶ W}
@@ -104,7 +104,7 @@ theorem exists_retract_id {y : B} {T : Type*} [Fintype T] {a : T → J} {f : ∀
       rw [biproduct.ι_π_self, Bicategory.whiskerLeft_id, Category.id_comp,
         ← comp_whiskerRight_assoc, biproduct.ι_π_self, id_whiskerRight, Category.id_comp,
         Iso.inv_hom_id_assoc]
-    · rw [biproduct.ι_π_ne _ ht, whiskerLeft_zero', zero_comp, comp_zero, comp_zero, comp_zero]
+    · rw [biproduct.ι_π_ne _ ht, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_zero, zero_comp, comp_zero, comp_zero, comp_zero]
   refine ⟨⨁ F, ⨁ G, ⟨⟨∑ t, s t ≫ (e t).inv ≫ biproduct.ι F t ▷ G t ≫ (⨁ F) ◁ biproduct.ι G t,
     ∑ t, (⨁ F) ◁ biproduct.π G t ≫ biproduct.π F t ▷ G t ≫ (e t).hom ≫ r t, ?_⟩⟩⟩
   rw [Preadditive.sum_comp, ← h]

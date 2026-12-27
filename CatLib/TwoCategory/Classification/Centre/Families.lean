@@ -122,7 +122,7 @@ theorem exists_universal_family [IsAlgClosed k] (y : D.hom i j)
   obtain ⟨R, ⟨r⟩⟩ := Reduction.exists_objectGenerator h
   have (p : y ⟶ y) : FiniteDimensional k (families b p) := by
     have := (LocallyFiniteLinear.homFinite (k := k) (D.tensor y R)
-      (D.tensor y R)).finiteDimensional_hom (((D.right R).map y y).obj p)
+      (D.tensor y R)) (((D.right R).map y y).obj p)
       ((D.actLeft (D.tensor y R)).obj b)
     refine FiniteDimensional.of_injective ((LinearMap.proj R).comp (families b p).subtype) ?_
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']

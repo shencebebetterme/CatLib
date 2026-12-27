@@ -34,7 +34,7 @@ variable {k : Type w} [Field k] {B C : LinearTwoCat.{w, u} k}
 theorem eq_of_sum {x y : B} {n : ℕ} {a : Fin n → B} {f : ∀ t, y ⟶ a t} {g : ∀ t, a t ⟶ y}
     {s : ∀ t, 𝟙 y ⟶ f t ≫ g t} {r : ∀ t, f t ≫ g t ⟶ 𝟙 y} (hs : ∑ t, s t ≫ r t = 𝟙 (𝟙 y))
     {u v : x ⟶ y} {θ η : u ⟶ v} (h : ∀ t, θ ▷ f t = η ▷ f t) : θ = η := by
-  have := locallyPreadditive B
+
   have e (θ : u ⟶ v) : θ = ∑ t, (postcompUnit (s t) x).app u ≫ (θ ▷ f t) ▷ g t ≫
       (postcompCounit (r t) x).app v := by
     have e' (t : Fin n) : (postcompUnit (s t) x).app u ≫ (θ ▷ f t) ▷ g t ≫
@@ -155,7 +155,7 @@ their sum. -/
 theorem legsComm_of_sum {a b : B} {ν : Z a ⟶ Z' a} {μ : Z b ⟶ Z' b} {h : a ⟶ b} {N : ℕ}
     {f : Fin N → (a ⟶ b)} {s : ∀ t, h ⟶ f t} {r : ∀ t, f t ⟶ h} (hs : ∑ t, s t ≫ r t = 𝟙 h)
     (hf : ∀ t, LegsComm (n (f t)) (n' (f t)) ν μ) : LegsComm (n h) (n' h) ν μ := by
-  have := MultifusionClassification.locallyPreadditive B
+
   have e (t : Fin N) : Z a ◁ (s t ≫ r t) ≫ ν ▷ h ≫ (n' h).hom =
       Z a ◁ (s t ≫ r t) ≫ (n h).hom ≫ h ◁ μ := by
     have h₁ : _ ≫ _ = _ ≫ _ := hn' (r t)
@@ -164,7 +164,7 @@ theorem legsComm_of_sum {a b : B} {ν : Z a ⟶ Z' a} {μ : Z b ⟶ Z' b} {h : a
     rw [whiskerLeft_comp, Category.assoc, Category.assoc, whisker_exchange_assoc, h₁,
       reassoc_of% h₃, whisker_exchange, reassoc_of% h₂]
   have e' := Finset.sum_congr (rfl : (Finset.univ : Finset (Fin N)) = _) fun t _ => e t
-  rw [← Preadditive.sum_comp, ← Preadditive.sum_comp, ← LocallyPreadditive.whiskerLeft_sum, hs,
+  rw [← Preadditive.sum_comp, ← Preadditive.sum_comp, ← CatLib.TwoCategory.LocallyAdditive.whiskerLeft_sum, hs,
     whiskerLeft_id, Category.id_comp, Category.id_comp] at e'
   exact e'
 
@@ -178,15 +178,15 @@ objects. -/
 theorem exists_extension_hom {ν : ∀ a, Z (p a) ⟶ Z' (p a)}
     (hν : ∀ (a b : α) (c : p a ⟶ p b), LegsComm (n c) (n' c) (ν a) (ν b)) :
     ∃ v : ∀ y, Z y ⟶ Z' y, ∀ (y : B) (b : α) (h : y ⟶ p b), LegsComm (n h) (n' h) (v y) (ν b) := by
-  have := MultifusionClassification.locallyPreadditive B
+
   choose N a F G S R hSR using hB
   refine ⟨fun y => ∑ t, average (n (F y t)) (n' (F y t)) (ν (a y t)) (S y t) (R y t),
     fun y b h => ?_⟩
   have e (t : Fin (N y)) := average_whiskerRight n n' hn hn' hp hp' (hν (a y t) b) (S y t) (R y t) h
-  rw [LegsComm, LocallyPreadditive.sum_whiskerRight, Preadditive.sum_comp,
+  rw [LegsComm, CatLib.TwoCategory.LocallyAdditive.sum_whiskerRight, Preadditive.sum_comp,
     Finset.sum_congr rfl fun t _ => e t, ← Preadditive.sum_comp,
-    ← LocallyPreadditive.sum_whiskerRight, ← Preadditive.comp_sum, ← Preadditive.sum_comp,
-    ← LocallyPreadditive.whiskerLeft_sum, hSR]
+    ← CatLib.TwoCategory.LocallyAdditive.sum_whiskerRight, ← Preadditive.comp_sum, ← Preadditive.sum_comp,
+    ← CatLib.TwoCategory.LocallyAdditive.whiskerLeft_sum, hSR]
   simp
 
 include hp hp' hB in

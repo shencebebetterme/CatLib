@@ -104,11 +104,11 @@ theorem nonempty_binaryDirectSum_of_product {x₁ x₂ x : B} (π₁ : x ⟶ x�
   let c := BinaryBiproduct.bicone (π₁ ≫ ι₁) (π₂ ≫ ι₂)
   have k₁ : c.pt ≫ π₁ ≅ 𝟙 x ≫ π₁ :=
     biprodWhiskerRightIso hr _ _ π₁ ≪≫
-      (isoBiprodZero ((isZero_comp_of_right π₂ h₂₁).of_iso (α_ _ _ _))).symm ≪≫
+      (isoBiprodZero ((CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft π₂ h₂₁).of_iso (α_ _ _ _))).symm ≪≫
         α_ _ _ _ ≪≫ whiskerLeftIso π₁ e₁ ≪≫ ρ_ _ ≪≫ (λ_ _).symm
   have k₂ : c.pt ≫ π₂ ≅ 𝟙 x ≫ π₂ :=
     biprodWhiskerRightIso hr _ _ π₂ ≪≫ biprod.braiding _ _ ≪≫
-      (isoBiprodZero ((isZero_comp_of_right π₁ h₁₂).of_iso (α_ _ _ _))).symm ≪≫
+      (isoBiprodZero ((CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft π₁ h₁₂).of_iso (α_ _ _ _))).symm ≪≫
         α_ _ _ _ ≪≫ whiskerLeftIso π₂ e₂ ≪≫ ρ_ _ ≪≫ (λ_ _).symm
   obtain ⟨e⟩ := hiso c.pt (𝟙 x) k₁ k₂
   exact ⟨⟨x, ι₁, ι₂, π₁, π₂, e₁, e₂, h₁₂, h₂₁, c, BinaryBiproduct.isBilimit _ _, e⟩⟩

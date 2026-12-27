@@ -21,10 +21,6 @@ namespace CategoryTheory
 
 open Limits MonoidalCategory
 
-class Linear.HomFinite (k : Type w) [Field k]
-    (C : Type u) [Category.{v} C] [Preadditive C] [Linear k C] : Prop where
-  finiteDimensional_hom (M N : C) : FiniteDimensional k (M ⟶ N)
-
 namespace Bicategory
 
 variable (k : Type w) [Field k]
@@ -35,7 +31,7 @@ as in Douglas–Reutter, §1.1. -/
 class LocallyFiniteLinear
     [∀ x y : B, Preadditive (x ⟶ y)] [∀ x y : B, Linear k (x ⟶ y)] : Prop
     extends CatLib.TwoCategory.LocallyLinear k B where
-  homFinite (x y : B) : Linear.HomFinite k (x ⟶ y)
+  homFinite (x y : B) (f g : x ⟶ y) : Module.Finite k (f ⟶ g)
 
 class LocallyPointed : Prop where
   hasZeroObject (x y : B) : HasZeroObject (x ⟶ y)

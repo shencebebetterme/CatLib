@@ -172,8 +172,8 @@ variable (i j) in
 def core : TwoCatCore.{w, u} k where
   Obj := R.P.Obj i j
   Hom := Hom
-  homFinite a b := ⟨fun f g =>
-    (LocallyFiniteLinear.homFinite (k := k) a.fst b.fst).finiteDimensional_hom f.fst g.fst⟩
+  homFinite a b := fun f g =>
+    LocallyFiniteLinear.homFinite (k := k) a.fst b.fst f.fst g.fst
   one := R.idHom
   mul := R.compHom
   one_mul _ := Hom.ext (Bicategory.Strict.id_comp _) (Bicategory.Strict.id_comp _)

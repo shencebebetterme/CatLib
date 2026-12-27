@@ -38,7 +38,8 @@ instance : Linear k ZeroArrow.{u} where
 abbrev zeroCore : TwoCatCore.{w, u} k where
   Obj := PUnit
   Hom _ _ := ZeroArrow
-  homFinite _ _ := ⟨fun _ _ => inferInstanceAs (Module.Finite k PUnit)⟩
+  category _ _ := inferInstanceAs (Category.{u} ZeroArrow.{u})
+  homFinite _ _ _ _ := inferInstanceAs (Module.Finite k PUnit)
   one _ := ⟨⟩
   mul _ _ := ⟨⟩
   one_mul _ := rfl

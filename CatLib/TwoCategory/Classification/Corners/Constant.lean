@@ -98,8 +98,7 @@ theorem exists_glued {x y : X.toCentralCat.toGrayCat.hom 0 0} (f : ι → (x ⟶
     rw [← scaled_comp, h]
     rcases eq_or_ne j i with rfl | hj
     · simp [hX.idempotent, ← hvu, reassoc_of% huv]
-    · have := locallyPreadditive (X.toCentralCat.toGrayCat.hom 0 0)
-      simp [hX.orthogonal hj, scaled, scalar, zero_whiskerRight, biproduct.ι_π_ne_assoc _ hj]
+    · simp [hX.orthogonal hj, scaled, scalar, CatLib.TwoCategory.LocallyAdditive.zero_whiskerRight, biproduct.ι_π_ne_assoc _ hj]
   · simp [hvu]
 
 variable {S : Submonoid (Function.End ι)}
@@ -130,9 +129,9 @@ theorem isZero_of_ne (hS : IsRegular S) (h : σ ≠ τ)
   rw [cornerPart_obj_iff.1 (hx l), coscalar_whiskerRight, scaled_eq, cornerPart_obj_iff.1 (hy l)]
   have h' := coscalar_comp _ (X.frame (σ.1 l)) (X.frame (τ.1 l)) y
   rw [hX.orthogonal fun h' => h (hS.eq_of_apply_eq h')] at h'
-  have := locallyPreadditive (X.toCentralCat.toGrayCat.hom 0 0)
+
   simp only [Category.assoc, Iso.hom_inv_id_assoc, ← whiskerLeft_comp_assoc, ← h']
-  simp [coscalar, whiskerLeft_zero]
+  simp [coscalar, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_zero]
 
 end
 

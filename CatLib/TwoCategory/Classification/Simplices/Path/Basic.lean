@@ -151,8 +151,8 @@ variable (i j : ι)
 def pathHom : TwoCatCore.{w, u} k where
   Obj := PathObj D p i j
   Hom := PathObj.Hom
-  homFinite x y := ⟨fun f g =>
-    (LocallyFiniteLinear.homFinite (k := k) x.fst y.fst).finiteDimensional_hom f.fst g.fst⟩
+  homFinite x y := fun f g =>
+    LocallyFiniteLinear.homFinite (k := k) x.fst y.fst f.fst g.fst
   one := PathObj.Hom.id
   mul := PathObj.Hom.comp
   one_mul := PathObj.Hom.id_comp

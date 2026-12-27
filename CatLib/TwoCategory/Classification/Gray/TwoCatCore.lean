@@ -30,7 +30,7 @@ structure TwoCatCore (k : Type w) [Field k] where
   /-- The 2-morphisms are multiplied by scalars. -/
   [linear (x y : Obj) : Linear k (Hom x y)]
   /-- The spaces of 2-morphisms are finite-dimensional. -/
-  homFinite (x y : Obj) : Linear.HomFinite k (Hom x y)
+  homFinite (x y : Obj) (f g : Hom x y) : Module.Finite k (f ⟶ g)
   /-- The identities. -/
   one (x : Obj) : Hom x x
   /-- The composition of 1-morphisms. -/

@@ -268,8 +268,8 @@ variable (D i m) in
 abbrev twoCat : LinearTwoCat.{w, u} k where
   Obj := D.Word i m
   locallyLinear :=
-    { homFinite := fun x y => ⟨fun f g =>
-        (LocallyFiniteLinear.homFinite (k := k) (B := D.hom i m) x.1 y.1).finiteDimensional_hom f.1 g.1⟩
+    { homFinite := fun x y => fun f g =>
+        LocallyFiniteLinear.homFinite (k := k) (B := D.hom i m) x.1 y.1 f.1 g.1
       whiskerLeft_add := fun f _ _ η θ =>
         CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add (B := D.hom i m) f.1 η θ
       whiskerLeft_smul := fun f _ _ r η =>

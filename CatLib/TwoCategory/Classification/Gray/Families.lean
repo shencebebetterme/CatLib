@@ -35,9 +35,10 @@ open scoped PiAbelian
 def familiesCore : TwoCatCore.{w, u} k where
   Obj := ∀ i, B i
   Hom X Y := ∀ i, (X i ⟶ Y i)
-  homFinite X Y := ⟨fun F G => by
-    have (i : ι) : Module.Finite k (F i ⟶ G i) := ((B i).locallyLinear.homFinite _ _).1 _ _
-    exact inferInstanceAs (Module.Finite k (∀ i, F i ⟶ G i))⟩
+  category X Y := inferInstanceAs (Category.{u} (∀ i, X i ⟶ Y i))
+  homFinite X Y F G := by
+    have (i : ι) : Module.Finite k (F i ⟶ G i) := ((B i).locallyLinear.homFinite _ _) _ _
+    exact inferInstanceAs (Module.Finite k (∀ i, F i ⟶ G i))
   one X i := 𝟙 (X i)
   mul F G i := F i ≫ G i
   one_mul F := funext fun i => Strict.id_comp (F i)

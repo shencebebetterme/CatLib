@@ -55,7 +55,7 @@ theorem exists_homObject [IsAlgClosed k] [AdmitsMultifusion k E] {d d' : D.toGra
       (CatLib.TwoCategory.LocallyLinear.smul_whiskerRight r _ g)⟩
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := E)
   have : ∀ e : E, Module.Finite k (T.obj e ⟶ g') :=
-    fun e => (Bicategory.LocallyFiniteLinear.homFinite (k := k) d d').finiteDimensional_hom _ _
+    fun e => Bicategory.LocallyFiniteLinear.homFinite (k := k) d d' _ _
   exact (Linear.IsFiniteSemisimple.of_admits k E).exists_universalArrow T g'
 
 end CatLib.HigherCategory.MultifusionClassification

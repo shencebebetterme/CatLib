@@ -324,7 +324,7 @@ def core (P : M.Fun i j → Prop) (hP : ∀ {U V : M.Fun i j}, P U → P V → �
     Module.Finite k (modifications F G)) : TwoCatCore.{w, u} k where
   Obj := {U : M.Fun i j // P U}
   Hom U V := Trans U.1 V.1
-  homFinite U V := ⟨fun F G => hP U.2 V.2 F G⟩
+  homFinite U V := fun F G => hP U.2 V.2 F G
   one U := Trans.id U.1
   mul := Trans.comp
   one_mul := Trans.id_comp

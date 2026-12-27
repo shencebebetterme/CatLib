@@ -33,7 +33,7 @@ theorem homSemisimple (X Y : B) : Linear.IsFiniteSemisimple k (X ⟶ Y) := by
   exact Linear.IsFiniteSemisimple.of_finiteAbelian k _ (semisimple (k := k))
 
 theorem bicategoryLocallyLinear : Bicategory.LocallyFiniteLinear k B where
-  homFinite X Y := ⟨(homSemisimple k X Y).finiteDimensional_hom⟩
+  homFinite X Y := (homSemisimple k X Y).finiteDimensional_hom
   toLocallyLinear := inferInstance
 
 end LocallyFiniteSemisimple

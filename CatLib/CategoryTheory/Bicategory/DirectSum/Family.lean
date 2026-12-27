@@ -41,39 +41,6 @@ section General
 variable {B : Type u} [Bicategory.{w, v} B] [∀ a b : B, Preadditive (a ⟶ b)]
   [IsLocallyAdditive B]
 
-/-- Whiskering on the left, as an additive map. -/
-def whiskerLeftHom {a b c : B} (f : a ⟶ b) (g h : b ⟶ c) : (g ⟶ h) →+ (f ≫ g ⟶ f ≫ h) :=
-  AddMonoidHom.mk' (fun η => f ◁ η) (CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add f)
-
-/-- Whiskering on the right, as an additive map. -/
-def whiskerRightHom {a b c : B} (g h : a ⟶ b) (f : b ⟶ c) : (g ⟶ h) →+ (g ≫ f ⟶ h ≫ f) :=
-  AddMonoidHom.mk' (fun η => η ▷ f) fun η θ => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight η θ f
-
-theorem whiskerLeft_sum {a b c : B} {J : Type*} (f : a ⟶ b) {g h : b ⟶ c} (s : Finset J)
-    (η : J → (g ⟶ h)) : f ◁ (∑ j ∈ s, η j) = ∑ j ∈ s, f ◁ η j :=
-  map_sum (whiskerLeftHom f g h) η s
-
-theorem sum_whiskerRight {a b c : B} {J : Type*} {g h : a ⟶ b} (s : Finset J)
-    (η : J → (g ⟶ h)) (f : b ⟶ c) : (∑ j ∈ s, η j) ▷ f = ∑ j ∈ s, η j ▷ f :=
-  map_sum (whiskerRightHom g h f) η s
-
-theorem zero_whiskerRight' {a b c : B} {g h : a ⟶ b} (f : b ⟶ c) : (0 : g ⟶ h) ▷ f = 0 :=
-  map_zero (whiskerRightHom g h f)
-
-theorem whiskerLeft_zero' {a b c : B} (f : a ⟶ b) {g h : b ⟶ c} : f ◁ (0 : g ⟶ h) = 0 :=
-  map_zero (whiskerLeftHom f g h)
-
-/-- Composites with a zero second factor are zero. -/
-theorem isZero_comp_of_right {a b c : B} (f : a ⟶ b) {g : b ⟶ c} (hg : IsZero g) :
-    IsZero (f ≫ g) := by
-  rw [IsZero.iff_id_eq_zero, ← whiskerLeft_id, (IsZero.iff_id_eq_zero g).1 hg, whiskerLeft_zero']
-
-/-- Composites with a zero first factor are zero. -/
-theorem isZero_comp_of_left {a b c : B} {f : a ⟶ b} (hf : IsZero f) (g : b ⟶ c) :
-    IsZero (f ≫ g) := by
-  rw [IsZero.iff_id_eq_zero, ← id_whiskerRight, (IsZero.iff_id_eq_zero f).1 hf,
-    zero_whiskerRight']
-
 /-- A direct sum of a finite family of objects. -/
 structure FamilyDirectSum {J : Type} [Fintype J] (x : J → B) where
   /-- The sum. -/
@@ -107,7 +74,7 @@ theorem exists_comp_iso_of_orthogonal {W Y : B} {J : Type} [Fintype J] {z : J �
     { map_add := fun {_ _ η θ} => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight η θ (p j) }
   let F := fun a => (postcomp W (p j)).obj (ρ a ≫ i a)
   have h : ∀ a, a ≠ j → IsZero (F a) := fun a ha =>
-    (isZero_comp_of_right (ρ a) (orth ha)).of_iso (α_ _ _ _)
+    (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft (ρ a) (orth ha)).of_iso (α_ _ _ _)
   have e : (⨁ F) ≅ F j :=
     { hom := biproduct.π F j
       inv := biproduct.ι F j
@@ -141,7 +108,7 @@ def reindex {I : Type} [Fintype I] (e : I ≃ J) (S : FamilyDirectSum x) :
 theorem whiskerRight_id_eq (S : FamilyDirectSum x) {W : B} {a b : W ⟶ S.pt} (η : a ⟶ b) :
     η ▷ 𝟙 S.pt = ∑ j, a ◁ S.split j ≫ η ▷ (S.π j ≫ S.incl j) ≫ b ◁ S.merge j := by
   simp only [← whisker_exchange, ← whiskerLeft_comp_assoc]
-  rw [← Preadditive.sum_comp, ← whiskerLeft_sum, S.total, whiskerLeft_id, Category.id_comp]
+  rw [← Preadditive.sum_comp, ← CatLib.TwoCategory.LocallyAdditive.whiskerLeft_sum, S.total, whiskerLeft_id, Category.id_comp]
 
 /-- The projections are jointly faithful. -/
 theorem eq_of_whiskerRight (S : FamilyDirectSum x) {W : B} {a b : W ⟶ S.pt} {η θ : a ⟶ b}
@@ -155,10 +122,10 @@ theorem eq_of_whiskerRight (S : FamilyDirectSum x) {W : B} {a b : W ⟶ S.pt} {�
 theorem split_whiskerRight_merge (S : FamilyDirectSum x) (j : J) :
     S.split j ▷ S.π j ≫ S.merge j ▷ S.π j = 𝟙 (𝟙 S.pt ≫ S.π j) := by
   classical
-  rw [← id_whiskerRight, ← S.total, sum_whiskerRight]
+  rw [← id_whiskerRight, ← S.total, CatLib.TwoCategory.LocallyAdditive.sum_whiskerRight]
   refine ((Finset.sum_eq_single j (fun i _ hi => ?_) (by simp)).trans (comp_whiskerRight _ _ _)).symm
   have hz : IsZero ((S.π i ≫ S.incl i) ≫ S.π j) :=
-    (isZero_comp_of_right (S.π i) (S.orth hi)).of_iso (α_ _ _ _)
+    (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft (S.π i) (S.orth hi)).of_iso (α_ _ _ _)
   rw [comp_whiskerRight, hz.eq_of_tgt (S.split i ▷ S.π j) 0, zero_comp]
 
 /-- A projection against itself through the summand. -/
@@ -180,7 +147,7 @@ theorem exists_whiskerRight (S : FamilyDirectSum x) {W : B} {a b : W ⟶ S.pt}
   let γ' := fun j => a ◁ (S.projIso j).inv ≫ γ j ≫ b ◁ (S.projIso j).hom
   refine ⟨(ρ_ a).inv ≫ (∑ j, a ◁ S.split j ≫ (α_ _ _ _).inv ≫ γ' j ▷ S.incl j ≫
     (α_ _ _ _).hom ≫ b ◁ S.merge j) ≫ (ρ_ b).hom, fun f => ?_⟩
-  rw [comp_whiskerRight, comp_whiskerRight, sum_whiskerRight,
+  rw [comp_whiskerRight, comp_whiskerRight, CatLib.TwoCategory.LocallyAdditive.sum_whiskerRight,
     Finset.sum_eq_single f (fun i _ hi => ?_) (by simp)]
   · have hγ : γ f = a ◁ (S.projIso f).hom ≫ γ' f ≫ b ◁ (S.projIso f).inv := by
       simp [γ', ← whiskerLeft_comp_assoc, ← whiskerLeft_comp]
@@ -197,7 +164,7 @@ theorem exists_whiskerRight (S : FamilyDirectSum x) {W : B} {a b : W ⟶ S.pt}
         simp only [projIso]
         bicategory
   · have hz : IsZero (((a ≫ S.π i) ≫ S.incl i) ≫ S.π f) :=
-      (isZero_comp_of_right (a ≫ S.π i) (S.orth hi)).of_iso (α_ _ _ _)
+      (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft (a ≫ S.π i) (S.orth hi)).of_iso (α_ _ _ _)
     simp only [comp_whiskerRight]
     rw [hz.eq_of_src ((γ' i ▷ S.incl i) ▷ S.π f) 0]
     simp
@@ -280,11 +247,10 @@ theorem exists_of_hasFiniteDirectSums [HasFiniteDirectSums B] (J : Type) [Fintyp
         Iso.inv_hom_id, whiskerLeft_id, Iso.hom_inv_id]
     have hsum : ∑ i, sp i ≫ me i = 𝟙 (S.π₂ ≫ S.ι₂) := by
       have e : ∀ i, sp i ≫ me i =
-          (whiskerLeftHom S.π₂ S.ι₂ S.ι₂) ((λ_ S.ι₂).inv ≫
+          S.π₂ ◁ ((λ_ S.ι₂).inv ≫
             (T.split i ≫ T.merge i) ▷ S.ι₂ ≫ (λ_ S.ι₂).hom) := fun i => by
-        change _ = S.π₂ ◁ _
         simp [sp, me, comp_whiskerRight]
-      simp only [e, ← map_sum, ← Preadditive.comp_sum, ← Preadditive.sum_comp, ← sum_whiskerRight,
+      simp only [e, ← CatLib.TwoCategory.LocallyAdditive.whiskerLeft_sum, ← Preadditive.comp_sum, ← Preadditive.sum_comp, ← CatLib.TwoCategory.LocallyAdditive.sum_whiskerRight,
         T.total, id_whiskerRight, Category.id_comp, Iso.inv_hom_id]
       exact whiskerLeft_id _ _
     refine ⟨{ pt := S.pt, π := π, incl := incl, unit := ?_, orth := ?_
@@ -303,10 +269,10 @@ theorem exists_of_hasFiniteDirectSums [HasFiniteDirectSums B] (J : Type) [Fintyp
       | zero =>
         cases j using Fin.cases with
         | zero => exact absurd rfl hij
-        | succ j => exact (isZero_comp_of_left S.isZero_ι₁_π₂ _).of_iso (α_ _ _ _).symm
+        | succ j => exact (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight _ S.isZero_ι₁_π₂).of_iso (α_ _ _ _).symm
       | succ i =>
         cases j using Fin.cases with
-        | zero => exact (isZero_comp_of_right _ S.isZero_ι₂_π₁).of_iso (α_ _ _ _)
+        | zero => exact (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft _ S.isZero_ι₂_π₁).of_iso (α_ _ _ _)
         | succ j =>
           exact (T.orth fun h => hij (congrArg Fin.succ h)).of_iso
             (α_ _ _ _ ≪≫ whiskerLeftIso _ ((α_ _ _ _).symm ≪≫

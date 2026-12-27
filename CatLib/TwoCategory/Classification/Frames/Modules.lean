@@ -344,7 +344,7 @@ theorem IsCoherent.exists_section (hA : A.IsCoherent) (X : G × D.hom 0 0) (g : 
 /-- The spaces of maps are finite-dimensional. -/
 theorem IsCoherent.finite_maps (hA : A.IsCoherent) {X Y : G × D.hom 0 0} (p q : A.ModuleHom X Y) :
     Module.Finite k (ModuleHom.maps p q) := by
-  have := (LocallyFiniteLinear.homFinite (k := k) (A.value X X.1) (A.value Y X.1)).finiteDimensional_hom
+  have := (LocallyFiniteLinear.homFinite (k := k) (A.value X X.1) (A.value Y X.1))
     (p.app X.1) (q.app X.1)
   refine Module.Finite.of_injective ((LinearMap.proj X.1).comp (ModuleHom.maps p q).subtype)
     fun κ κ' e => Subtype.ext (funext fun g => ?_)
@@ -364,7 +364,7 @@ theorem IsCoherent.finite_maps (hA : A.IsCoherent) {X Y : G × D.hom 0 0} (p q :
 def moduleCore (hA : A.IsCoherent) : TwoCatCore.{w, u} k where
   Obj := G × D.hom 0 0
   Hom := A.ModuleHom
-  homFinite _ _ := ⟨fun p q => hA.finite_maps p q⟩
+  homFinite _ _ := fun p q => hA.finite_maps p q
   one := ModuleHom.id
   mul := ModuleHom.comp
   one_mul := ModuleHom.id_comp

@@ -43,10 +43,10 @@ variable [Fintype ι] {x y : D.hom 0 0} {f g : x ⟶ y}
 /-- 2-morphisms with equal classes in all corners are equal. -/
 theorem eq_of_proj (h : ∑ a, e a = 𝟙 _) {θ θ' : f ⟶ g}
     (hθ : ∀ a, (killed D (e a) 0).proj θ = (killed D (e a) 0).proj θ') : θ = θ' := by
-  have := locallyPreadditive (D.hom 0 0)
+
   have h' : ∑ a, scaled D (e a) f = 𝟙 _ := by
     simp only [scaled, ← Preadditive.comp_sum, ← Preadditive.sum_comp,
-      ← LocallyPreadditive.sum_whiskerRight, sum_scalar h]
+      ← CatLib.TwoCategory.LocallyAdditive.sum_whiskerRight, sum_scalar h]
     simp
   rw [← sub_eq_zero, ← Category.id_comp (θ - θ'), ← h', Preadditive.sum_comp]
   exact Finset.sum_eq_zero fun a _ => (mem_killed D (e a)).1 ((Submodule.Quotient.eq _).1 (hθ a))
@@ -54,7 +54,7 @@ theorem eq_of_proj (h : ∑ a, e a = 𝟙 _) {θ θ' : f ⟶ g}
 /-- There is a 2-morphism with given classes in all corners. -/
 theorem exists_proj (h : ∀ a, e a ≫ e a = e a) (h' : ∀ a b, a ≠ b → e a ≫ e b = 0)
     (v : ∀ a, (killed D (e a) 0).Hom₂ f g) : ∃ θ : f ⟶ g, ∀ a, (killed D (e a) 0).proj θ = v a := by
-  have := locallyPreadditive (D.hom 0 0)
+
   choose u hu using fun a => Submodule.Quotient.mk_surjective _ (v a)
   refine ⟨∑ a, scaled D (e a) f ≫ u a, fun a => ?_⟩
   rw [← hu]
@@ -63,7 +63,7 @@ theorem exists_proj (h : ∀ a, e a ≫ e a = e a) (h' : ∀ a b, a ≠ b → e 
     scaled_comp_scaled, h, sub_self]
   · intro b _ hb
     rw [← Category.assoc, scaled_comp_scaled, h' a b hb.symm]
-    simp [scaled, scalar, zero_whiskerRight]
+    simp [scaled, scalar, CatLib.TwoCategory.LocallyAdditive.zero_whiskerRight]
   · simp
 
 end

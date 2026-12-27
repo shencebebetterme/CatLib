@@ -138,8 +138,8 @@ noncomputable def homCore : GrayCategories.TwoCatCore.{w, u} k where
   Obj := Pair X D i j
   Hom := PairHom
   category := category
-  homFinite P Q := ⟨fun p _ =>
-    (LocallyFiniteLinear.homFinite (k := k) P.fst Q.fst).finiteDimensional_hom p.fst _⟩
+  homFinite P Q := fun p _ =>
+    LocallyFiniteLinear.homFinite (k := k) P.fst Q.fst p.fst _
   one := PairHom.id
   mul := PairHom.comp
   one_mul := PairHom.id_comp

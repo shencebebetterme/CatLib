@@ -101,11 +101,10 @@ instance : Linear k (FormalSum C) where
     simp only [Linear.comp_smul, Finset.smul_sum]
 
 /-- The spaces of matrices are finite-dimensional if those of the entries are. -/
-theorem homFinite (h : Linear.HomFinite k C) : Linear.HomFinite k (FormalSum C) :=
-  ⟨fun X Y => by
-    have (i : Fin X.size) (j : Fin Y.size) : FiniteDimensional k (X.term i ⟶ Y.term j) :=
-      h.finiteDimensional_hom _ _
-    exact inferInstanceAs (FiniteDimensional k (∀ i j, X.term i ⟶ Y.term j))⟩
+theorem homFinite (h : ∀ X Y : C, Module.Finite k (X ⟶ Y)) (X Y : FormalSum C) :
+    Module.Finite k (X ⟶ Y) := by
+  have (i : Fin X.size) (j : Fin Y.size) : Module.Finite k (X.term i ⟶ Y.term j) := h _ _
+  exact inferInstanceAs (Module.Finite k (∀ i j, X.term i ⟶ Y.term j))
 
 end Linear
 

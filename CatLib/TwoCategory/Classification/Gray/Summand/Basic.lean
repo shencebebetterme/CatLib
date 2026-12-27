@@ -223,9 +223,9 @@ variable (B) in
 def core : TwoCatCore.{w, u} k where
   Obj := Summand B
   Hom := Hom
-  homFinite P Q := ⟨fun F G => by
-    have := (LocallyFiniteLinear.homFinite (k := k) P.obj Q.obj).finiteDimensional_hom F.obj G.obj
-    exact inferInstanceAs (FiniteDimensional k (Hom.homs F G))⟩
+  homFinite P Q := fun F G => by
+    have := LocallyFiniteLinear.homFinite (k := k) P.obj Q.obj F.obj G.obj
+    exact inferInstanceAs (FiniteDimensional k (Hom.homs F G))
   one := Hom.one
   mul := Hom.comp
   one_mul := Hom.one_comp

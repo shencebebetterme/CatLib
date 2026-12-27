@@ -74,7 +74,7 @@ theorem finite_hom₂ (F G : M ⟶ N) : Module.Finite k (F ⟶ G) := by
 
 /-- The bicategory of finite semisimple module categories is locally linear. -/
 theorem locallyLinear : Bicategory.LocallyFiniteLinear k (SemisimpleModuleCat.{v, u} k A) where
-  homFinite _ _ := ⟨finite_hom₂⟩
+  homFinite _ _ := finite_hom₂
   whiskerLeft_add _ _ _ _ _ := hom₂_ext fun _ => rfl
   whiskerLeft_smul _ _ _ _ _ := hom₂_ext fun _ => rfl
   add_whiskerRight _ _ h := hom₂_ext fun _ =>

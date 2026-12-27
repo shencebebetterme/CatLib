@@ -40,7 +40,7 @@ theorem eq_of_isCondensate {B : LinearTwoCat.{w, u} k} {α : Sort*} {p : α → 
     (hy : B.IsCondensate p y) {u v : x ⟶ y} {θ η : u ⟶ v}
     (h : ∀ (a : α) (f : y ⟶ p a), θ ▷ f = η ▷ f) : θ = η := by
   obtain ⟨n, a, f, g, s, r, hs⟩ := hy
-  have := locallyPreadditive B
+
   have e (θ : u ⟶ v) : θ = ∑ t, (postcompUnit (s t) x).app u ≫ (θ ▷ f t) ▷ g t ≫
       (postcompCounit (r t) x).app v := by
     have e' (t : Fin n) : (postcompUnit (s t) x).app u ≫ (θ ▷ f t) ▷ g t ≫

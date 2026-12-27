@@ -50,6 +50,16 @@ instance precompAdditive (Z : B) (f : X ⟶ Y) : (precomp Z f).Additive where
 instance postcompAdditive (X : B) (f : Y ⟶ Z) : (postcomp X f).Additive where
   map_add {_g _h u v} := LocallyAdditive.add_whiskerRight u v f
 
+/-- Left whiskering is the action of a precomposition functor on a finite sum. -/
+theorem LocallyAdditive.whiskerLeft_sum {I : Type*} (f : X ⟶ Y) {g h : Y ⟶ Z}
+    (s : Finset I) (η : I → (g ⟶ h)) : f ◁ (∑ i ∈ s, η i) = ∑ i ∈ s, f ◁ η i :=
+  (precomp Z f).map_sum η s
+
+/-- Right whiskering is the action of a postcomposition functor on a finite sum. -/
+theorem LocallyAdditive.sum_whiskerRight {I : Type*} {f g : X ⟶ Y} (s : Finset I)
+    (η : I → (f ⟶ g)) (h : Y ⟶ Z) : (∑ i ∈ s, η i) ▷ h = ∑ i ∈ s, η i ▷ h :=
+  (postcomp X h).map_sum η s
+
 /-- Both horizontal composition functors preserve zero 2-cells. -/
 theorem LocallyAdditive.whiskerLeft_zero (f : X ⟶ Y) {g h : Y ⟶ Z} :
     f ◁ (0 : g ⟶ h) = 0 :=

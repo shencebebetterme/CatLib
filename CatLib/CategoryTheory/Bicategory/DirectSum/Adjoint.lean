@@ -29,7 +29,7 @@ theorem sum_comp_whiskerLeft_π {X Y Z : B} (r : X ⟶ Y) {h : J → (Y ⟶ Z)} 
   classical
   rw [Preadditive.sum_comp, Finset.sum_eq_single i (fun j _ hj => ?_) (by simp)]
   · rw [Category.assoc, ← whiskerLeft_comp, biproduct.ι_π_self, whiskerLeft_id, Category.comp_id]
-  · rw [Category.assoc, ← whiskerLeft_comp, biproduct.ι_π_ne _ hj, whiskerLeft_zero', comp_zero]
+  · rw [Category.assoc, ← whiskerLeft_comp, biproduct.ι_π_ne _ hj, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_zero, comp_zero]
 
 /-- A component of a 2-morphism out of a biproduct, whiskered. -/
 theorem whiskerLeft_ι_comp_sum {X Y Z : B} (r : X ⟶ Y) {h : J → (Y ⟶ Z)} {p : X ⟶ Z}
@@ -38,7 +38,7 @@ theorem whiskerLeft_ι_comp_sum {X Y Z : B} (r : X ⟶ Y) {h : J → (Y ⟶ Z)} 
   classical
   rw [Preadditive.comp_sum, Finset.sum_eq_single i (fun j _ hj => ?_) (by simp)]
   · rw [← whiskerLeft_comp_assoc, biproduct.ι_π_self, whiskerLeft_id, Category.id_comp]
-  · rw [← whiskerLeft_comp_assoc, biproduct.ι_π_ne _ hj.symm, whiskerLeft_zero', zero_comp]
+  · rw [← whiskerLeft_comp_assoc, biproduct.ι_π_ne _ hj.symm, CatLib.TwoCategory.LocallyAdditive.whiskerLeft_zero, zero_comp]
 
 namespace FamilyDirectSum
 
@@ -158,7 +158,7 @@ theorem nonempty_incl_comp_iso (g : ∀ j, x j ⟶ W) (i : J) :
     { map_add := fun {_ _ η θ} => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add (T.incl i) η θ }
   let F := fun j => (precomp W (T.incl i)).obj (T.π j ≫ g j)
   have h : ∀ j, j ≠ i → IsZero (F j) := fun j hj =>
-    (isZero_comp_of_left (T.orth hj.symm) (g j)).of_iso (α_ _ _ _).symm
+    (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight (g j) (T.orth hj.symm)).of_iso (α_ _ _ _).symm
   have e : (⨁ F) ≅ F i :=
     { hom := biproduct.π F i
       inv := biproduct.ι F i
