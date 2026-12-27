@@ -15,7 +15,7 @@ public import CatLib.Topology.SimplicialComplex.Ordered
 The ordered 4-simplices of a complex on linearly ordered vertices are the increasing
 quintuples of vertices that span a face; the face maps `∂ᵢ` omit the `i`-th vertex and give
 ordered tetrahedra.  With the ordered triangles and tetrahedra of
-`CatLib.FusionCategory.SimplicialComplex.Ordered` these are the simplices on which state sums of dimension
+`CatLib.Topology.SimplicialComplex.Ordered` these are the simplices on which state sums of dimension
 four are built.
 -/
 

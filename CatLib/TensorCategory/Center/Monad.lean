@@ -17,20 +17,20 @@ public import CatLib.CategoryTheory.CenterLift
 Let `C` be a monoidal category in which every object `X` has a left dual `∨X` in the sense of
 Bruguières and Virelizier (evaluation `∨X ⊗ X ⟶ 𝟙`), which is Mathlib's right dual `Xᘁ`.
 
-Centralizers themselves are in `CatLib.FusionCategory.CategoryTheory.Monad.CentralHopfMonad.Centralizer`, and
-their endofunctors `V ↦ Z(V)` in `CatLib.FusionCategory.CategoryTheory.Monad.CentralHopfMonad.Functor`.
+Centralizers themselves are in `CatLib.TensorCategory.Center.Monad.Centralizer`, and
+their endofunctors `V ↦ Z(V)` in `CatLib.TensorCategory.Center.Monad.Functor`.
 
 ## Main definitions
 
 * `CategoryTheory.Centralizer.Structure`: the maps `μ`, `η`, `Z₂`, `Z₀` of the central Hopf monad,
   with the equations that characterise them through the universal dinatural transformations.
 
-The canonical R-matrix is in `CatLib.FusionCategory.CategoryTheory.Monad.CentralHopfMonad.RMatrix`, and the
+The canonical R-matrix is in `CatLib.TensorCategory.Center.Monad.RMatrix`, and the
 action `Z(M) ⟶ M` of a half-braiding on `M` in
-`CatLib.FusionCategory.CategoryTheory.Monad.CentralHopfMonad.CenterAction`.
+`CatLib.TensorCategory.Center.Monad.CenterAction`.
 
 The monad and the opmonoidal structure that these maps form are `Centralizer.Structure.toMonad`
-and `Centralizer.Structure.oplaxMonoidal` of `CatLib.FusionCategory.CategoryTheory.Monad.CentralHopfMonad.Monad`.
+and `Centralizer.Structure.oplaxMonoidal` of `CatLib.TensorCategory.Center.Monad.Monad`.
 -/
 
 universe v u

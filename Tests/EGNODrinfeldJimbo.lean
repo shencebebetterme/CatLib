@@ -3,7 +3,8 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-12 14:00:52 +08:00
 -/
-import CatLib.HopfAlgebra.Quantum.DrinfeldJimbo
+import CatLib.HopfAlgebra.Quantum.HopfUniqueness
+import CatLib.HopfAlgebra.Quantum.OneDimensional
 
 /-! EGNO 5.7.1–5.7.2. Check both normalizations, the first nontrivial
 Serre relation and the conventions for the Hopf structure. -/
@@ -65,3 +66,24 @@ example : HopfAlgebra.antipode k (F D i) = -(K D i * F D i) :=
 #print axioms CatLib.QuantumGroup.chevalley_antipode_involutive
 #print axioms CatLib.QuantumGroup.hasBijectiveAntipode
 #print axioms CatLib.QuantumGroup.unique
+
+-- The inverse classification realizes each prescribed toral sign.
+example (s : ι → ↥({1, -1} : Set k)) (z : k) :
+    (oneDimensionalEquiv D).symm s (K D i) z = (s i : k) * z :=
+  oneDimensionalEquiv_symm_gen D s (.K i) z
+
+example [Fintype ι] [CharZero k] :
+    Nat.card (U D →ₐ[k] Module.End k k) = 2 ^ Fintype.card ι := by
+  rw [card_oneDimensional, Nat.card_eq_fintype_card]
+
+-- In characteristic two the signs collapse to the trivial representation.
+example [Finite ι] (h : (2 : k) = 0) :
+    Nat.card (U D →ₐ[k] Module.End k k) = 1 := by
+  have e : (1 : k) = -1 := by rw [eq_neg_iff_add_eq_zero, one_add_one_eq_two, h]
+  rw [Nat.card_congr (oneDimensionalEquiv D), Nat.card_fun, Nat.card_coe_set_eq, ← e]
+  simp
+
+#print axioms CatLib.QuantumGroup.existsUnique_hopfAlgebra
+#print axioms CatLib.QuantumGroup.oneDimensional_generators
+#print axioms CatLib.QuantumGroup.oneDimensionalEquiv
+#print axioms CatLib.QuantumGroup.card_oneDimensional

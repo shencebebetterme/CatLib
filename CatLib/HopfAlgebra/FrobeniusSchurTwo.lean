@@ -18,7 +18,7 @@ public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 
 Let `H` be a Hopf algebra over an algebraically closed field `k`, let `Λ` be a right integral
 with `ε Λ = 1` and symmetric coproduct, as for semisimple `H` in characteristic zero
-(`CatLib.FusionCategory.Lemmas.Hopf.InvolutorySemisimple`), and let `ρ` be an irreducible representation of
+(`CatLib.HopfAlgebra.InvolutorySemisimple`), and let `ρ` be an irreducible representation of
 `H` on `V`. The operator `P = (ρ ⊗ ρ) (Δ Λ)` of `V ⊗ V` is the projection onto the invariants,
 it commutes with the flip when `Δ Λ` is symmetric, and `tr (flip ∘ P) = χ (∑ Λ₁ Λ₂)`.
 A linear form on `V ⊗ V` is invariant exactly when it is fixed by `P`; as a map `V → V*` it is

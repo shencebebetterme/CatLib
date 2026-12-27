@@ -67,9 +67,7 @@ attribute [instance] Model.cat Model.fusion
 /-- The neutral model, with its own identity as the specified `sVec` embedding. -/
 abbrev sVec : Model k where
   C := SVec k
-  base := { LinearBraidedEmbedding.id k (SVec k) with
-            transparent := fun X => ⟨fun _ => SymmetricCategory.symmetry X,
-              fun _ => ⟨X,⟨Iso.refl _⟩⟩⟩ }
+  base := MugerCenterEmbedding.id k (SVec k)
 
 variable {k}
 

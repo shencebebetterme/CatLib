@@ -24,7 +24,7 @@ open CategoryTheory MonoidalCategory Module FiniteModuleRep
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 700000
-variable {k : Type} {H : Type*} [Field k] [IsAlgClosed k] [Ring H] [Algebra k H]
+variable {k : Type*} {H : Type*} [Field k] [IsAlgClosed k] [Ring H] [Algebra k H]
     [FiniteDimensional k H] [IsSemisimpleRing H] {Q : QuasiBialgebra k H}
     (s : QuasiAntipode Q) (bij : Function.Bijective s.S)
 local notation "RepH" => FiniteModuleRep k H
@@ -88,6 +88,10 @@ theorem fusion_dimension :
   rw [dim]
   push_cast
   exact Finset.sum_congr rfl fun i _ => congrArg (· ^ 2) (fusion_rank s bij i.rep)
+
+variable {k : Type} {H : Type*} [Field k] [IsAlgClosed k] [Ring H] [Algebra k H]
+    [FiniteDimensional k H] [IsSemisimpleRing H] {Q : QuasiBialgebra k H}
+local notation "RepH" => FiniteModuleRep k H
 
 theorem commute_of_prime [CharZero k] (h : Q.IsQuasiHopf)
     (hp : (finrank k H).Prime) (a b : H) : Commute a b := by

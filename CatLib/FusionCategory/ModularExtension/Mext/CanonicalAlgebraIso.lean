@@ -14,7 +14,7 @@ open CatLib
 
 Let `L = ⨁ₓ T (ι x*, ι' x)` be the canonical algebra of a braided fusion category `B` in a
 Deligne product `T : N × N' ⥤ P` of two categories to which `B` maps by `ι` and `ι'`
-(`CatLib.FusionCategory.Lemmas.ModularExtension.Mext.CanonicalAlgebra`).
+(`CatLib.FusionCategory.ModularExtension.Mext.CanonicalAlgebra`).
 
 * `CatLib.TensorCategory.canonicalAlgebra.swapIso`: the free `L`-modules on `T (ι b, ι' 𝟙)` and on
   `T (ι 𝟙, ι' b)` are isomorphic, naturally in the object `b` of `B`; the isomorphism is given

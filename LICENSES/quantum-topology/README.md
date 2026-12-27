@@ -40,7 +40,15 @@ uses the coend pairing, dual translation, Deligne multiplication and transparent
 objects from R959–961. CatLib supplies the abelian structure of the center, the
 exact forgetful functor and the criterion for its own Deligne center lift.
 The public statements use `HopfDouble.integrand`, Mathlib's coend and CatLib's
-finite tensor category instances. The supporting proofs are private imports.
+finite tensor category instances. The [comparison of factorization functors](../../CatLib/TensorCategory/Center/FactorizationComparison.lean)
+uses [currying for right exact bilinear functors](../../CatLib/CategoryTheory/Abelian/DeligneCurrying.lean).
+The criterion accepts a supplied right coend pairing and a supplied factorization
+functor. Its left pairing version detects weak factorizability.
+
+For R1131, the [Picard boundary isomorphism](../../CatLib/TensorCategory/Center/NondegeneratePicard.lean)
+identifies the group of invertible module classes with braided autoequivalence
+classes of a nondegenerate braided finite tensor category. This statement
+concerns groups of classes. It leaves the groupoid comparison open.
 
 ## Spherical quotients
 
@@ -188,14 +196,18 @@ be checked together in [ModularRankFiniteness](../../results/ModularRankFinitene
 * R221 uses the [weighted class equation](../../CatLib/FusionCategory/Finiteness/IntegralRank.lean)
   and [reconstruction of a single normalized twist](../../CatLib/TensorCategory/Reconstruction/Quasi/GaugeCriterion.lean).
   The [matrix-block statement](../../CatLib/FusionCategory/Finiteness/HopfRank.lean)
-  allows arbitrary algebra universes.
+  allows arbitrary algebra and scalar universes for both Hopf and quasi-Hopf algebras.
 * R226 bounds the [rank of the center](../../CatLib/FusionCategory/Finiteness/CenterRank.lean)
   using the symmetric intersection of the two braided embeddings. A
   [complex model](../../CatLib/FusionCategory/Finiteness/RankTransfer.lean) transfers
   the resulting dimension bound to algebraically closed fields of characteristic zero.
+  [Descent to a countable coefficient field](../../CatLib/FusionCategory/Finiteness/CountableForm.lean)
+  removes the size restriction on the field.
 * R227 uses [gauging and marked categories](../../CatLib/FusionCategory/Finiteness/CrossedRank.lean)
   and [inversion of crossed equivalences](../../CatLib/TensorCategory/Crossed/EquivalenceOperations.lean).
-  It requires a fixed finite group and allows nonfaithful gradings.
+  The [family bound](../../CatLib/FusionCategory/Finiteness/CrossedRankFamily.lean)
+  allows independent object and morphism universes and nonfaithful gradings.
+  The field and the fixed finite group have type `Type` in the gauging model.
 
 ## Pointed braided categories
 
@@ -272,6 +284,12 @@ and the [relative-product relation](../../CatLib/FusionCategory/ModularExtension
 The relation records the monoidal comparison of embeddings. It has a unique
 product and unique division by a chosen extension. The calculation for the
 unit uses matrix models of the Ising, cyclic and Klein cases.
+The [two families](../../CatLib/FusionCategory/ModularExtension/Minimal/Kinds.lean)
+have eight parameters each. The [relative product group](../../CatLib/FusionCategory/ModularExtension/Relative/Group.lean)
+acts simply transitively on extensions with the given center marking whenever
+one exists. Over super vector spaces the [group is cyclic of order sixteen](../../CatLib/FusionCategory/ModularExtension/Minimal/SVecGroup.lean).
+[Finite classification](../../CatLib/FusionCategory/ModularExtension/FiniteClasses.lean)
+uses the FP dimension formula and rigidity for functors over any complex braided fusion base.
 
 For the unitary existence step of R488, the [odd ambient category](../../CatLib/FusionCategory/ModularExtension/OddAmbientOfCentre.lean)
 and its [coefficients](../../CatLib/FusionCategory/ModularExtension/OddAmbient/Scalars.lean)
@@ -279,6 +297,10 @@ give an [extension with a dagger](../../CatLib/FusionCategory/ModularExtension/O
 The [comparison of unitary structures](../../CatLib/FusionCategory/Unitarity/Linear/Comparison.lean)
 corrects the signs of the dagger. The [operator norm construction](../../CatLib/FusionCategory/Unitarity/Lifting/SemisimpleCStarNorm.lean)
 represents morphisms by matrices in orthonormal bases of morphisms from simples.
+The [unitary count](../../CatLib/FusionCategory/ModularExtension/Minimal/UnitaryCount.lean)
+transports marked classes along a braided equivalence of bases. For a unitary
+slightly degenerate category it gives exactly sixteen classes, with independent
+object and morphism universes and no choice of a positive twist.
 
 R1606 [classifies multifusion 2-categories](../../CatLib/TwoCategory/Classification/Theorems.lean)
 over algebraically closed fields of characteristic zero. The proof identifies
@@ -314,6 +336,14 @@ of the superspaces of nondegenerate categories and Witt contexts.
 * R798–800 use the group-like generator argument for
   [prime dimension](../../CatLib/HopfAlgebra/PrimeDimensionClassification.lean).
   Scalar descent still works over arbitrary characteristic-zero fields.
+
+## Drinfeld–Jimbo algebras
+
+For R128, the generator formulas determine a [unique Hopf structure](../../CatLib/HopfAlgebra/Quantum/HopfUniqueness.lean)
+on the presented algebra with its fixed scalar action. For the one-dimensional
+case of R130, [characters](../../CatLib/HopfAlgebra/Quantum/OneDimensional.lean)
+are classified by independent signs at the nodes. The two signs coincide in
+characteristic two.
 
 ## Quantum doubles
 

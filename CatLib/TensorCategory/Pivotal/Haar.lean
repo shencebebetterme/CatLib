@@ -46,7 +46,7 @@ category whose simple objects have scalar endomorphisms:
   the double braiding of `V` with `U`.  With the sliding lemma it gives the identity by which
   the weighted sum of the loops absorbs the double braiding (EGNO (8.77); identity (7.2) of
   Müger, *From subfactors to categories and topology II*), proved in
-  `CatLib.FusionCategory.Lemmas.Pivotal.HaarDecomposition`.
+  `CatLib.TensorCategory.Pivotal.HaarDecomposition`.
 -/
 
 open CategoryTheory MonoidalCategory

@@ -18,7 +18,7 @@ Theorem 8.16.1 of Etingof–Gelaki–Nikshych–Ostrik ends with a projective re
 and of the diagonal matrix of the inverse twists.
 
 This file proves that statement for modular data in the hypothesis shapes of
-`CatLib.FusionCategory.Lemmas.ModularData.Twist`:
+`CatLib.Modular.Data.Twist`:
 
 * `exists_projLift_complex`: for complex modular data the global dimension is the square of a
   positive real number `r`, and exactly one homomorphism from `SL(2, ℤ)` to the projective

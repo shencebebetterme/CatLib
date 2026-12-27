@@ -4,7 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 /-
-The monoidal structure of the matrix model `CatLib.FusionCategory.FusionMat.Basic`, for fusion rules and
+The monoidal structure of the matrix model `CatLib.FusionCategory.Matrix.Basic`, for fusion rules and
 F-symbols that satisfy the pentagon equation, with a unit label.
 -/
 public import CatLib.FusionCategory.Matrix.Pentagon

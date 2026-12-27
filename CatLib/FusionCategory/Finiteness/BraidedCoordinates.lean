@@ -24,7 +24,7 @@ open CategoryTheory MonoidalCategory Semisimple AlgebraicFrame Filter Cardinal
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 
-variable {k : Type} [Field k] [CharZero k] [IsAlgClosed k]
+variable {k : Type*} [Field k] [CharZero k] [IsAlgClosed k]
 
 /-- A countable algebraically closed subfield containing the given coefficients. -/
 def fieldOfEntries (S : Finset k) : IntermediateField ℚ k :=

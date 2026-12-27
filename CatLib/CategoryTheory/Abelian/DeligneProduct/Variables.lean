@@ -24,7 +24,7 @@ Let `T : M × M' ⥤ P` be a functor of two variables between monoidal categorie
   `CatLib.TensorCategory.IsDeligneProduct.exists_eq_map_of_forall_eq_smul_left`,
   `CatLib.TensorCategory.IsDeligneProduct.eq_of_map_eq_left`: the morphisms `T (X, Y) ⟶ T (X', Y')` when
   the morphisms `X ⟶ X'` are the multiples of one morphism; the mirror images of the results
-  of `CatLib.FusionCategory.Lemmas.DeligneProduct.FirstVariable`.
+  of `CatLib.CategoryTheory.Abelian.DeligneProduct.FirstVariable`.
 -/
 
 open CategoryTheory MonoidalCategory TensorProduct

@@ -20,7 +20,7 @@ public import Mathlib.Basic.Complex.Basic
 
 Over `ℂ` the antipode of a finite-dimensional semisimple Hopf algebra is an involution, so the
 coproduct of the normalised integral is symmetric and
-`Hopf.trace_mul'_comul_cases` of `CatLib.FusionCategory.Lemmas.Hopf.FrobeniusSchurTwo` applies.
+`Hopf.trace_mul'_comul_cases` of `CatLib.HopfAlgebra.FrobeniusSchurTwo` applies.
 -/
 
 open Coalgebra

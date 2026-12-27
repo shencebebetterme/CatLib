@@ -19,7 +19,7 @@ Tambara–Yamagami fusion rules of the group with two elements
 * vanish outside the admissible labels (`isingR_eq_zero`) and are symmetric in the two fused
   labels (`isingR_symm`);
 * have absolute value one on the admissible labels (`isingR_mul_conj` of
-  `CatLib.FusionCategory.Lemmas.ModularExtension.Sixteen.StandardUnitary`), so that the conjugate R-symbols
+  `CatLib.FusionCategory.ModularExtension.Sixteen.StandardUnitary`), so that the conjugate R-symbols
   with the two labels exchanged are the R-symbols of the inverse braiding
   (`isingR_isInverseBraiding`);
 * give the fermion label the braiding `-1` with itself (`isingR_fermion`) and the double

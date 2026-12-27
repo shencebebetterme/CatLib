@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 /-!
 # The normalised `S`-matrix and the spectrum of the fusion matrices
 
-Consequences of `CatLib.FusionCategory.Lemmas.ModularData.SMatrix` in the forms in which they are quoted:
+Consequences of `CatLib.Modular.Data.SMatrix` in the forms in which they are quoted:
 
 * for the normalised matrix `D⁻¹ • S`, where `D ^ 2 = ∑ x, d x ^ 2`: the entries in the row of the
   unit label do not vanish, and the fusion multiplicities are given by the Verlinde formula

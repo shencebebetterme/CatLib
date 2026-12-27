@@ -7,7 +7,7 @@ import CatLib.FusionCategory.Finiteness.HopfRank
 
 open CatLib.FiniteHopfAlgebra
 
-example (k : Type) [Field k] [IsAlgClosed k] [CharZero k] (d : ℕ) :
+example (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] (d : ℕ) :
     Finite (SemisimpleClasses k d) := finite_semisimple_classes k d
 
 #check CatLib.FiniteModuleRep.fusionMultiplicity_le_cube
@@ -18,10 +18,10 @@ example (k : Type) [Field k] [IsAlgClosed k] [CharZero k] (d : ℕ) :
 #print axioms finite_semisimple_classes
 
 -- Fix the number of simples instead of the dimension.
-example (k : Type) [Field k] [IsAlgClosed k] [CharZero k] (n : ℕ) :
+example (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] (n : ℕ) :
     Finite (SemisimpleRankClasses k n) := finite_semisimple_rank_classes k n
 
-example (k : Type) [Field k] [IsAlgClosed k] [CharZero k] (n : ℕ) :
+example (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] (n : ℕ) :
     Finite (CatLib.FiniteQuasiHopfAlgebra.SemisimpleRankClasses k n) :=
   CatLib.FiniteQuasiHopfAlgebra.finite_semisimple_rank_classes k n
 

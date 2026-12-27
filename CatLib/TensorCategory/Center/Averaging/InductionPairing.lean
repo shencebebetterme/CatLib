@@ -14,7 +14,7 @@ public import CatLib.FusionCategory.Dimension.SquaredNorm.Twist
 /-!
 # Pairings of the induced objects
 
-In the setting of `CatLib.FusionCategory.Lemmas.Center.Coend`, let the members `X i` of the family have
+In the setting of `CatLib.TensorCategory.Center.Averaging.Coend`, let the members `X i` of the family have
 two-sided duals `X' i` and let `V'` be a right dual of `V`. This file pairs
 `indObj X X' V = ⨁ᵢ X' i ⊗ V ⊗ X i` with `indObj X X' V' = ⨁ᵢ X' i ⊗ V' ⊗ X i`.
 

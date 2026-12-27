@@ -5,7 +5,7 @@ Created: 2026-12-11 12:38:35 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Finiteness.CrossedRank
+public import CatLib.FusionCategory.Finiteness.CrossedRankFamily
 public import CatLib.FusionCategory.Finiteness.HopfRank
 public import CatLib.FusionCategory.Finiteness.ModularDataMultiplicity
 public import CatLib.FusionCategory.Finiteness.RankSubspaces
@@ -28,6 +28,7 @@ open CatLib CatLib.FusionCenter
 #check BraidedRankModel.finite
 #check BraidedRankModel.finite_over
 #check BraidedRankModel.exists_bound
+#check BraidedRankModel.exists_bound_of_rank_le
 #check finite_braided_family_of_rank_le_over
 #check finite_ribbon_family_of_rank_le_over
 
@@ -37,6 +38,9 @@ open CatLib CatLib.FusionCenter
 #check Gauging.Crossed.finite_family_of_rank_le
 #check Gauging.Crossed.finite_classes_of_rank_le
 #check Gauging.Crossed.exists_bound
+#check CrossedBraiding.exists_bound
+#check CrossedBraiding.CrossedEquivalence.inverse_lineator_mul
+#check CrossedBraiding.CrossedEquivalence.cross_oplax
 
 #check finite_ribbon_family_of_rank_le
 #check finite_ribbon_quotient_of_rank_le

@@ -22,7 +22,7 @@ objects of a pre-modular category:
 * `hdec`: the tensor product of two members is a finite direct sum of members;
 * `e1 : X one ≅ 𝟙_ C` and `hdual i : Nonempty (X' i ≅ X (dual i))`.
 
-Let `tr` be a cyclic trace as in `CatLib.FusionCategory.Lemmas.Pivotal.CyclicTrace`.  The numbers
+Let `tr` be a cyclic trace as in `CatLib.TensorCategory.Pivotal.CyclicTrace`.  The numbers
 `tr (X i ⊗ X j) (CatLib.doubleBraiding (X i) (X j)).hom` form the S-matrix and `tr (X i) (𝟙 (X i))` are the
 dimensions.  This file proves
 

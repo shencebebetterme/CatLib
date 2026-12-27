@@ -18,7 +18,7 @@ Let `H` be a finite-dimensional Hopf algebra over a field `k`. This file proves 
 coproduct `Hopf.DrinfeldDouble.comul`, the counit `Hopf.DrinfeldDouble.counit` and the antipode
 `Hopf.DrinfeldDouble.antipode` satisfy the laws of a Hopf algebra on the algebra
 `Hopf.DrinfeldDouble k H`. They are the maps `Hopf.doubleComul`, `Hopf.doubleCounit` and
-`Hopf.doubleAntipode` of `CatLib.FusionCategory.Lemmas.Hopf.DoubleHopf`, for the inverse of the antipode of `H`,
+`Hopf.doubleAntipode` of `CatLib.HopfAlgebra.DoubleHopf`, for the inverse of the antipode of `H`,
 and the laws are transported from there.
 
 ## Main results

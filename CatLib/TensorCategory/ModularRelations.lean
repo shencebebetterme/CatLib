@@ -22,7 +22,7 @@ identities of Theorem 8.16.1 of Etingof–Gelaki–Nikshych–Ostrik when the S-
 * `CatLib.TensorCategory.IsModular.sMatrix_mul_tMatrix_pow_three`: `(S T)^3 = τ⁻ S^2`;
 * `CatLib.TensorCategory.IsModular.sMatrix_pow_four`: `S^4 = dim(C)^2`.
 
-They are the identities of `CatLib.FusionCategory.Lemmas.ModularData.Twist` for the numerical data of the
+They are the identities of `CatLib.Modular.Data.Twist` for the numerical data of the
 category: the fusion multiplicities, the S-matrix, the dimensions and the twists of the classes
 of simple objects; `dim(C)` is `CatLib.TensorCategory.premodularDim k θ`.  Also: the Gauss sums and the
 dimension of the category as finite sums (`CatLib.TensorCategory.IsPremodular.gaussSum_eq_sum`,

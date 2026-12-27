@@ -10,8 +10,8 @@ public import CatLib.CategoryTheory.Semisimple.SplitDimension
 /-!
 # The sliding lemma over a family of split simple objects
 
-This file restates the results of `CatLib.FusionCategory.Lemmas.Pivotal.Haar` with hypotheses on the family
-`s : ι → C` alone, in the vocabulary of `CatLib.FusionCategory.Lemmas.Semisimple.Completeness`: the family is
+This file restates the results of `CatLib.TensorCategory.Pivotal.Haar` with hypotheses on the family
+`s : ι → C` alone, in the vocabulary of `CatLib.CategoryTheory.Semisimple.Completeness`: the family is
 Hom-orthogonal, its members are non-zero with scalar endomorphisms, one of them is isomorphic
 to the unit object, and the objects that occur (the duals `s' i`, the products `s' i ⊗ s i`,
 `U ⊗ s j` and `s' i ⊗ U`) are finite direct sums of members

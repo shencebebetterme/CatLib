@@ -2,7 +2,7 @@
 
 [Paper list](README.md) · [Paper catalog](../../papers/README.md) · [Applications](../../Tests/InfluentialStructural.lean) · [Lean guide](../../CatLib/TwoCategory/Structural.md) · [Proof inventory](Proofs.md#structural-theory-of-fusion-2-categories)
 
-The general results explain which objects are recovered from loops and why the dimension is well defined. The classification results apply to scalar pointed models. Years below are first arXiv postings.
+The general results explain which objects are recovered from loops and why the dimension is well defined. The classification covers marked multifusion 2-categories, with further rigidity results for scalar pointed models. Years below are first arXiv postings.
 
 ```mermaid
 flowchart TD

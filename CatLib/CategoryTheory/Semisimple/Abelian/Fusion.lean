@@ -444,7 +444,7 @@ theorem isIso_of_simple_of_isLocallyFinite [AdmitsLocallyFinite k C] {S T : C} (
   exact isIso_of_hom_simple ht
 
 /-- In a locally finite semisimple category every morphism is von Neumann regular: the
-hypothesis of the first part of `CatLib.FusionCategory.Lemmas.SemisimpleAbelian.Schur` holds. -/
+hypothesis of the first part of `CatLib.CategoryTheory.Semisimple.Abelian.Schur` holds. -/
 theorem exists_regular_of_isSemisimple [AdmitsLocallyFinite k C] [HasSimpleBiproducts C] {X Y : C}
     (f : X ⟶ Y) : ∃ g : Y ⟶ X, f ≫ g ≫ f = f :=
   exists_regular_of_schur (fun Z : C => Simple Z) (isIso_of_simple_of_isLocallyFinite k)

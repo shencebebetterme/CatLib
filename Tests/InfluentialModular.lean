@@ -107,6 +107,31 @@ example (k : Type u) [Field k] [IsAlgClosed k] (C : Type (u+1)) [Category.{u} C]
     IsMugerNondegenerate C ∧ IsUnimodularCategory C :=
   ⟨isMugerNondegenerate_of_injective_pairingMap k h, isUnimodular_of_injective_pairingMap k h⟩
 
+section SuppliedData
+variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [Category.{u} C]
+    [FiniteTensorCategory k C] [BraidedCategory C] {F : C} {ω : F ⊗ F ⟶ 𝟙_ C}
+
+-- No choice of HasCoend, abelian structure on P or canonical extension is needed.
+example {i : ∀ X : C, (Xᘁ : C) ⊗ X ⟶ F} (h : TensorCategory.IsRightCoendPairing F i ω)
+    {P : Type (u+1)} [Category.{u} P] [Preadditive P] [Linear k P]
+    {T : C ⥤ C ⥤ P} {G : P ⥤ Center C} (hG : TensorCategory.IsFactorizationFunctor k T G) :
+    (IsIso (pairingTranspose ω) ↔ G.IsEquivalence) ∧
+      (G.IsEquivalence ↔ Function.Bijective (pairingMap ω)) :=
+  ⟨(h.shimizu_tfae k hG).out 1 2, (h.shimizu_tfae k hG).out 2 3⟩
+
+example {i : ∀ X : C, X ⊗ (ᘁX : C) ⟶ F} (h : TensorCategory.IsLeftCoendPairing F i ω) :
+    Function.Bijective (pairingMap ω) ↔ IsMugerNondegenerate C :=
+  h.weaklyFactorizable_iff_muger k
+
+example {i : ∀ X : C, (Xᘁ : C) ⊗ X ⟶ F} (h : TensorCategory.IsRightCoendPairing F i ω) :
+    IsIso (pairingTranspose ω) ↔
+      ∃ (P : Type (u+1)) (_ : Category.{u} P) (_ : Preadditive P) (_ : Linear k P)
+        (T : C ⥤ C ⥤ P) (G : P ⥤ Center C),
+        TensorCategory.IsFactorizationFunctor k T G ∧ G.IsEquivalence :=
+  (h.toLeft.nondegenerate_iff_muger k).trans
+    (TensorCategory.exists_factorizationEquivalence_iff_muger k).symm
+
+end SuppliedData
 end Factorization
 
 section ComplexModular
@@ -258,6 +283,12 @@ end ComplexModular
 #print axioms factorizable_iff_fullyFaithful
 #print axioms hasCoend_of_finiteTensor
 #print axioms existsUnique_coendPairing
+#print axioms exists_rightCoendPairing
+#print axioms exists_leftCoendPairing
+#print axioms TensorCategory.IsFactorizationFunctor.centerLiftIso
+#print axioms TensorCategory.exists_factorizationEquivalence_iff_muger
+#print axioms TensorCategory.IsRightCoendPairing.shimizu_tfae
+#print axioms TensorCategory.IsLeftCoendPairing.weaklyFactorizable_iff_muger
 #print axioms shimizu_tfae
 #print axioms isMugerNondegenerate_of_injective_pairingMap
 #print axioms isUnimodular_of_injective_pairingMap

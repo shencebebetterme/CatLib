@@ -5,6 +5,10 @@ Created: 2026-12-19 00:35:43 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.ModularExtension.Minimal.UnitaryCount
+public import CatLib.FusionCategory.ModularExtension.Minimal.SVecGroup
+public import CatLib.FusionCategory.ModularExtension.Minimal.Kinds
+
 public import CatLib.FusionCategory.Fermionic.Duality
 public import CatLib.FusionCategory.Fermionic.Fiber
 public import CatLib.FusionCategory.Fermionic.Four
@@ -332,3 +336,14 @@ open CatLib
 #check Fermionic.Zest.Marked.relativeProduct_step
 #check Fermionic.UnitaryClosure.glueEquiv_eq_iff
 #check Fermionic.UnitaryClosure.exists_relativeProduct
+
+#check CatLib.TensorCategory.MinimalExtension.cyclicEquiv
+
+-- The two families and the count for a unitary slightly degenerate base.
+#check CatLib.TensorCategory.MinimalExtension.kindEquiv
+#check CatLib.TensorCategory.MinimalExtension.mk_eq_kindEquiv_inl_iff
+#check CatLib.TensorCategory.MinimalExtension.mk_eq_kindEquiv_inr_iff
+#check CatLib.TensorCategory.MinimalExtension.card_kinds
+#check CatLib.TensorCategory.Mext.equivMinimal
+#check CatLib.TensorCategory.card_mext_eq_sixteen_of_isSlightlyDegenerate
+#check CatLib.TensorCategory.card_mext_eq_sixteen

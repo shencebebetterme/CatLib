@@ -6,6 +6,7 @@ Created: 2026-12-11 01:20:23 +08:00
 module
 
 public import CatLib.Symmetry
+public import CatLib.TensorCategory.Center.NondegeneratePicard
 
 /-! # Faithful gradings, fusion extensions and cohomological obstructions -/
 
@@ -35,6 +36,13 @@ public import CatLib.Symmetry
 #check CatLib.InvertibleBimoduleClass.IsMultiplicative
 #check CatLib.InvertibleBimoduleClass.IsMultiplicative.centerHom
 #check CatLib.InvertibleBimoduleClass.IsMultiplicative.centerHom_eq_iff
+
+-- When the Müger center is trivial, a Picard class is determined by its
+-- braided autoequivalence and every such autoequivalence occurs.
+#check CatLib.PicardClasses.nondegenerateBoundaryIso
+#check CatLib.PicardClasses.nondegenerateBoundaryIso_mk
+#check CatLib.PicardClasses.nondegenerateBoundaryIso_mk_eq_iff
+#check CatLib.PicardClasses.nondegenerateBoundaryIso_action
 
 /-! ## Extension cohomology -/
 

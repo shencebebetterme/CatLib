@@ -4,7 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 /-
-In the matrix model `CatLib.FusionCategory.FusionMat.Basic`: the unit morphisms are natural, they are mutually
+In the matrix model `CatLib.FusionCategory.Matrix.Basic`: the unit morphisms are natural, they are mutually
 inverse when the unit label is a unit for the fusion rules, and they satisfy the triangle
 identity when the F-symbols are normalised.
 -/

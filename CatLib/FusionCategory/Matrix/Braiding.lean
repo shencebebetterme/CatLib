@@ -4,7 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 /-
-The braiding of the matrix model `CatLib.FusionCategory.FusionMat.Basic` built from R-symbols, and the braiding
+The braiding of the matrix model `CatLib.FusionCategory.Matrix.Basic` built from R-symbols, and the braiding
 of the Fibonacci category over the complex numbers.
 -/
 public import CatLib.FusionCategory.FSymbol.Fusion

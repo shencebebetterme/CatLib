@@ -17,7 +17,7 @@ open CatLib
 Let `L` be the canonical algebra of a braided fusion category `B` in a Deligne product
 `T : N × N' ⥤ P` of two braided categories to which `B` maps by braided functors `ι` and `ι'`,
 the product being braided for the reverse braiding of `N` and the braiding of `N'`
-(`CatLib.FusionCategory.Lemmas.ModularExtension.Mext.CanonicalAlgebra`).  The isomorphism
+(`CatLib.FusionCategory.ModularExtension.Mext.CanonicalAlgebra`).  The isomorphism
 `CatLib.TensorCategory.canonicalAlgebra.swapIso` between the free `L`-modules on `T (ι b, ι' 𝟙)` and on
 `T (ι 𝟙, ι' b)` is monoidal in `b`:
 

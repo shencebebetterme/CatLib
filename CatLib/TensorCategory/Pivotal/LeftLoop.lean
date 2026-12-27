@@ -12,7 +12,7 @@ public import CatLib.TensorCategory.Pivotal.Braided
 /-!
 # Loops on the left and loops around tensor products
 
-`CatLib.FusionCategory.Lemmas.Pivotal.Braided` encircles a strand `V` by a loop coloured `X` closed on the
+`CatLib.TensorCategory.Pivotal.Braided` encircles a strand `V` by a loop coloured `X` closed on the
 right, `Pivotal.encircle X X' V`, and shows that this is multiplicative in the colour of the
 loop. This file studies the dependence on the strand.
 

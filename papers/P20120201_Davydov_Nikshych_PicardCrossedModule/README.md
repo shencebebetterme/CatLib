@@ -44,6 +44,8 @@ For the convention of (44), [PositiveAction](../../CatLib/TensorCategory/Center/
 
 In [PositiveClasses](../../CatLib/TensorCategory/Center/PositiveClasses.lean), `positiveIso` identifies the Picard group with the positive stabilizer. The map `inclusion` equips each module with the positive right action and embeds its class into the Brauer–Picard group. The range is precisely the preimage of the stabilizer. The group law on Picard classes is transported along the bijection. `PicardClasses.mul_eq_iff_product` characterizes it by relative tensor product of the associated bimodules. `PicardClasses.exists_product` and `PicardClasses.exists_inverse` give positive representatives for both operations. In the factorizable case `positiveBoundaryIso` gives Corollary 4.6 as an isomorphism of groups.
 
+For a nondegenerate braided finite tensor category, [`nondegenerateBoundaryIso`](../../CatLib/TensorCategory/Center/NondegeneratePicard.lean) needs only a proof that the Müger center is trivial. It sends the class of a module to the restriction of its right-to-left center transport along the negative section. The action of braided autoequivalences becomes conjugation. This calculation concerns equivalence classes.
+
 [PositiveBoundary](../../CatLib/TensorCategory/Center/PositiveBoundary.lean) shows that with a balancing twist this boundary equals the earlier boundary defined via negative induction. [The action on classes](../../CatLib/TensorCategory/Center/PositiveActionOnClasses.lean) is equivariant in general. The Peiffer identity reduces to commutation of the two stabilizers.
 
 ## Theorem 3.10 and the operations on representatives

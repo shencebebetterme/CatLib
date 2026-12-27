@@ -6,7 +6,7 @@ module
 /-
 The standard fusion data of the sixteen minimal extensions of the category of super vector
 spaces: fusion rules, F-symbols and R-symbols, in the conventions of
-`CatLib.FusionCategory.Lemmas.FSymbol.Basic` and `CatLib.FusionCategory.Lemmas.FSymbol.Hexagon`.
+`CatLib.FusionCategory.FSymbol.Basic` and `CatLib.FusionCategory.FSymbol.Hexagon`.
 -/
 public import CatLib.FusionCategory.FSymbol.Braided
 public import CatLib.Models.TambaraYamagami.Bicharacter

@@ -15,6 +15,13 @@ public import CatLib.FusionCategory.Witt.FermionAnisotropy
 public import CatLib.FusionCategory.Witt.SpinCharge
 public import CatLib.FusionCategory.Witt.HalfDimension
 public import CatLib.FusionCategory.Fermionic.UnitaryGluing
+public import CatLib.FusionCategory.Fermionic.MarkedSeparation
+public import CatLib.FusionCategory.Fermionic.RelativeAction
+public import CatLib.FusionCategory.ModularExtension.FiniteClasses
+public import CatLib.FusionCategory.ModularExtension.Minimal.DimensionFour
+public import CatLib.FusionCategory.ModularExtension.Minimal.UnitaryCount
+public import CatLib.FusionCategory.ModularExtension.Minimal.Kinds
+public import CatLib.FusionCategory.ModularExtension.Minimal.SVecGroup
 public import CatLib.FusionCategory.SuperWitt.RelativeProduct
 
 /-! # Witt theory of nondegenerate braided fusion categories

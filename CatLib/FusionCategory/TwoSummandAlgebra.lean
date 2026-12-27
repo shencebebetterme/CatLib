@@ -285,13 +285,14 @@ private theorem from_unit_zero (dim : 1 < fusionFPDim k X) (g : 𝟙_ C ⟶ X) :
   let : IsIso g := isIso_of_hom_simple ne
   exact dim.ne ((fusionFPDim_unit (C := C) k).symm.trans (fusionFPDim_iso k (asIso g)))
 
-/-- Any carrier isomorphism with `𝟙 ⊞ X` can be adjusted to identify the
-unit map with the first inclusion. -/
-theorem exists_of_iso (dim : 1 < fusionFPDim k X) (e : A.X ≅ (𝟙_ C) ⊞ X) :
+omit [IsAlgClosed k] in
+/-- Normalize the unit when the second summand admits no maps from the unit. -/
+theorem exists_of_iso_of_unit_orthogonal (hz : ∀ g : 𝟙_ C ⟶ X, g = 0)
+    (e : A.X ≅ (𝟙_ C) ⊞ X) :
     Nonempty (Splitting A X) := by
   let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
   let u := η[A.X] ≫ e.hom ≫ biprod.fst
-  have z := from_unit_zero k dim (η[A.X] ≫ e.hom ≫ biprod.snd)
+  have z := hz (η[A.X] ≫ e.hom ≫ biprod.snd)
   have nz : u ≠ 0 := by
     intro hu
     have eq : η[A.X] ≫ e.hom = 0 := by
@@ -313,6 +314,12 @@ theorem exists_of_iso (dim : 1 < fusionFPDim k X) (e : A.X ≅ (𝟙_ C) ⊞ X) 
       biprod.inl_fst, Iso.symm_hom, asIso_inv]
     simpa only [u, Category.assoc] using IsIso.hom_inv_id u
   · simp [z]
+
+/-- Any carrier isomorphism with `𝟙 ⊞ X` can be adjusted to identify the
+unit map with the first inclusion. -/
+theorem exists_of_iso (dim : 1 < fusionFPDim k X) (e : A.X ≅ (𝟙_ C) ⊞ X) :
+    Nonempty (Splitting A X) :=
+  exists_of_iso_of_unit_orthogonal k (from_unit_zero k dim) e
 
 /-- Connectedness is automatic for this carrier. -/
 theorem connected (dim : 1 < fusionFPDim k X) (e : A.X ≅ (𝟙_ C) ⊞ X) :

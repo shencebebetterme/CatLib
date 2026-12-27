@@ -19,6 +19,8 @@ public import CatLib.HopfAlgebra.GrouplikeLines
 public import CatLib.HopfAlgebra.SubalgebraFreeness
 public import CatLib.HopfAlgebra.IntegralPairingNakayama
 public import CatLib.HopfAlgebra.Quantum.FiberGauge
+public import CatLib.HopfAlgebra.Quantum.HopfUniqueness
+public import CatLib.HopfAlgebra.Quantum.OneDimensional
 public import CatLib.HopfAlgebra.Quantum.QuantumGroup
 public import CatLib.HopfAlgebra.Quantum.TwistedDoubleR
 public import CatLib.HopfAlgebra.Quantum.UniversalRMatrix
@@ -101,6 +103,14 @@ twisted double illustrates how an associator modifies coassociativity.
 #check CatLib.QuantumSL2Generator.Relation
 #check CatLib.QuantumSL2
 #check CatLib.quantumInteger
+
+-- The three generator formulas specify one Hopf structure on U.
+-- In dimension one every toral sign can be chosen independently.
+#check CatLib.QuantumGroup.existsUnique_hopfAlgebra
+#check CatLib.QuantumGroup.characterEquiv
+#check CatLib.QuantumGroup.oneDimensionalEquiv
+#check CatLib.QuantumGroup.oneDimensional_generators
+#check CatLib.QuantumGroup.card_oneDimensional
 
 -- A bialgebra twist satisfies the cocycle equation and both counit normalizations.
 -- For two quasi-fiber structures on the same functor, `J₂ ≫ J₁⁻¹` compares their tensor maps.

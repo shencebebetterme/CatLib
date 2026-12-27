@@ -28,7 +28,7 @@ carries a half-braiding and a counit:
 * `CatLib.TensorCategory.CentralCoend.ε_β`: the counit of a central coend commutes with the half-braidings
   of the point and of the unit object, so that it is a morphism of the Drinfeld centre.
 
-The computations follow `CatLib.FusionCategory.Lemmas.Center.HalfBraiding`, where the cowedge is the direct sum
+The computations follow `CatLib.TensorCategory.Center.Averaging.HalfBraiding`, where the cowedge is the direct sum
 over the simple objects of a split semisimple category.
 -/
 

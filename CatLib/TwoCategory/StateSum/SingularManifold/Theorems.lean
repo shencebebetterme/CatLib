@@ -31,9 +31,9 @@ open PreAbstractSimplicialComplex (IsSingularCombinatorialManifold)
 
 universe w' w v u u₁ u₂
 
-/- The statements are read with the arrows of a bicategory itself, as they are found in
-`CatLib.FusionCategory.DouglasReutter.SingularManifold.Statements`; the imports here would give those of its
-category of strict cells, equal by definition but not in form. -/
+/- Use the bicategory's own hom types in the statements. The imported
+category of strict cells gives definitionally equal hom types with a
+different presentation. -/
 attribute [local instance 2000] CategoryStruct.toQuiver Bicategory.toCategoryStruct
 
 variable {k : Type w'} [Field k] [IsAlgClosed k] [CharZero k]

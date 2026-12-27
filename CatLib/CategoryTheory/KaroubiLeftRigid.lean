@@ -13,7 +13,7 @@ Let `C` be a monoidal category in which every object has a left dual. An object 
 Karoubi envelope of `C`, for its monoidal structure `Karoubi.monoidalCategory`, has the left dual
 `(ᘁX, ᘁp)`, where `ᘁp` is the left mate of the idempotent `p`: the object `ᘁX` has the right
 dual `X`, the right mate of `ᘁp` is `p`, and the exact pairing is the one of
-`CatLib.FusionCategory.Lemmas.CategoryTheory.KaroubiRigid` for `(ᘁX, ᘁp)`.
+`CatLib.CategoryTheory.KaroubiRigid` for `(ᘁX, ᘁp)`.
 
 ## Main definitions
 

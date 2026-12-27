@@ -13,7 +13,7 @@ open CatLib
 /-!
 # Twists and Gauss sums of pre-modular categories: proof
 
-Proof of the statement of `CatLib.TensorCategory.TwistGaussSum.Statements`.  Each of the four parts is
+Proof of the statement of `CatLib.TensorCategory.ModularGaussSum`.  Each of the four parts is
 a lemma of `CatLib.TensorCategory`: the Gauss sums of a Deligne product
 (`CatLib.TensorCategory.gaussSum_eq_mul_of_isDeligneProduct`), Vafa's theorem
 (`CatLib.TensorCategory.IsPremodular.isOfFinOrder_twistScalar`), the cyclotomicity of the dimensions of the

@@ -17,7 +17,7 @@ open CategoryTheory Module
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] FiniteModuleRep.semisimpleFusion
 universe w
-variable (k : Type) [Field k] [IsAlgClosed k] [CharZero k]
+variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
   {J : Type w} (H : J → FiniteHopfAlgebra k) [∀ j, IsSemisimpleRing (H j).A]
   {d : ℕ} (hd : ∀ j, finrank k (H j).A = d)
 local notation "Rep" i => FiniteModuleRep k (FiniteHopfAlgebra.A (H i))

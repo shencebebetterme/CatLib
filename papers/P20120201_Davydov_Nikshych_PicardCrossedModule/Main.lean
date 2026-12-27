@@ -18,7 +18,7 @@ public import CatLib.TensorCategory.Center.InductionInjectivity
 public import CatLib.TensorCategory.Center.PicardClasses
 public import CatLib.TensorCategory.Center.InnerDescent
 public import CatLib.TensorCategory.Center.BrauerPicard
-public import CatLib.TensorCategory.Center.PositiveActionOnClasses
+public import CatLib.TensorCategory.Center.NondegeneratePicard
 public import CatLib.TensorCategory.Center.PicardCrossedModule
 public import CatLib.TensorCategory.Center.NormalizedInduction
 public import CatLib.TensorCategory.Center.MoritaInverse
@@ -385,6 +385,12 @@ open CatLib PointedPicard
 #check CatLib.PicardClasses.positiveBoundary
 #check CatLib.PicardClasses.positiveBoundaryIso
 #check CatLib.PicardClasses.positiveBoundaryIso_apply
+#check CatLib.PicardClasses.positiveBoundary_bijective_of_nondegenerate
+#check CatLib.PicardClasses.nondegenerateBoundaryIso
+#check CatLib.PicardClasses.nondegenerateBoundaryIso_apply
+#check CatLib.PicardClasses.nondegenerateBoundaryIso_mk
+#check CatLib.PicardClasses.nondegenerateBoundaryIso_mk_eq_iff
+#check CatLib.PicardClasses.nondegenerateBoundaryIso_action
 #check CatLib.PicardClasses.positiveAction
 #check CatLib.PicardClasses.positiveAction_apply
 #check CatLib.PicardClasses.positive_equivariant

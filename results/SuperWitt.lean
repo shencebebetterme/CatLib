@@ -11,6 +11,38 @@ public import CatLib.FusionCategory.Fermionic.WeakGeneration
 
 /-! # Slightly degenerate categories and the super-Witt group -/
 
+-- Over a symmetric base the relative product gives a finite abelian group.
+-- A marking of the Müger center specifies its action on extensions.
+#check CatLib.TensorCategory.finite_minimalMext
+#check CatLib.TensorCategory.isMinimalExtension_ofBraided
+#check CatLib.TensorCategory.MinimalExtension.exists_product
+#check CatLib.TensorCategory.MinimalExtension.mul_eq_of_isRelativeProduct
+#check CatLib.FusionCategory.IsRelativeProduct.isMinimalExtension
+#check CatLib.TensorCategory.MinimalExtension.relativeAction
+#check CatLib.TensorCategory.MinimalExtension.smul_eq_of_isRelativeProduct
+#check CatLib.TensorCategory.MinimalExtension.existsUnique_smul_eq
+#check CatLib.TensorCategory.MinimalExtension.relativeTorsor
+
+-- On super vector spaces minimality is equivalent to dimension four.
+#check CatLib.TensorCategory.isMinimalExtension_sVec_iff_globalDim_eq_four
+#check CatLib.TensorCategory.exists_isCondensable_and_nonempty_mon_iso_diagonal
+#check CatLib.TensorCategory.isRelativeProductOverSVec_iff_exists_isRelativeProduct
+#check CatLib.TensorCategory.MinimalExtension.exists_isGluingAlgebra
+#check CatLib.TensorCategory.Mext.equivMinimalSVec
+#check CatLib.Fermionic.Extension.not_equivalent_of_cls_ne
+#check CatLib.TensorCategory.MinimalExtension.invariantRootEquiv
+#check CatLib.TensorCategory.MinimalExtension.cls_eq_one_iff
+#check CatLib.TensorCategory.MinimalExtension.cyclicEquiv
+
+-- The two families and the count for a unitary slightly degenerate base.
+#check CatLib.TensorCategory.MinimalExtension.kindEquiv
+#check CatLib.TensorCategory.MinimalExtension.mk_eq_kindEquiv_inl_iff
+#check CatLib.TensorCategory.MinimalExtension.mk_eq_kindEquiv_inr_iff
+#check CatLib.TensorCategory.MinimalExtension.card_kinds
+#check CatLib.TensorCategory.Mext.equivMinimal
+#check CatLib.TensorCategory.card_mext_eq_sixteen_of_isSlightlyDegenerate
+#check CatLib.TensorCategory.card_mext_eq_sixteen
+
 -- The transparent subcategory is braided equivalent to `sVec`.
 -- The crossing on the square of the odd line is `-𝟙`.
 #check CatLib.SVec.oddLine_crossing
@@ -100,6 +132,8 @@ public import CatLib.FusionCategory.Fermionic.WeakGeneration
 #check CatLib.Fermionic.Extension.relativeProduct_iff
 #check CatLib.Fermionic.Extension.isingIndex
 #check CatLib.Fermionic.Extension.glue_eq_iff
+#check CatLib.Fermionic.Extension.glue_eq_productEquiv
+#check CatLib.Fermionic.Extension.add_eq_mul
 #check CatLib.Fermionic.Extension.add_eq_iff
 #check CatLib.Fermionic.Extension.glue_assoc
 #check CatLib.Fermionic.Extension.glueEquiv

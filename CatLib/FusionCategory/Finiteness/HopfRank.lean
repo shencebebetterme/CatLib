@@ -7,7 +7,6 @@ module
 
 public import CatLib.FusionCategory.Finiteness.RankTransfer
 public import CatLib.FusionCategory.Finiteness.SemisimpleHopf
-public import CatLib.HopfAlgebra.FiniteModuleRep.PointedDimension
 public import CatLib.HopfAlgebra.QuasiRep.PrimeBlocks
 public import CatLib.TensorCategory.Reconstruction.Quasi.HopfClassification
 
@@ -24,11 +23,11 @@ noncomputable section
 namespace CatLib
 open CategoryTheory
 open scoped Classical
-universe u v
+universe u v w
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1100000
 
-variable (k : Type) [Field k] [IsAlgClosed k] [CharZero k] {I : Type u} {n : ℕ}
+variable (k : Type w) [Field k] [IsAlgClosed k] [CharZero k] {I : Type u} {n : ℕ}
 
 namespace QuasiBialgebra
 open FiniteModuleRep
@@ -93,7 +92,7 @@ theorem exists_bound_of_blocks (n : ℕ) :
       (∀ i, ∃ d : Fin n → ℕ, (∀ j, 0 < d j) ∧
         Nonempty (H i ≃ₐ[k] ∀ j, Matrix (Fin (d j)) (Fin (d j)) k)) →
       ∃ i j, i ≠ j ∧ Nonempty ((Q i).GaugeEquiv (Q j)) := by
-  obtain ⟨N,hN⟩ := exists_bound_weaklyIntegral.{max 1 v,0} k n
+  obtain ⟨N,hN⟩ := exists_bound_weaklyIntegral.{max (w+1) v,w,w} k n
   refine ⟨N,fun H _ _ Q hQ ss fin blocks => ?_⟩
   let (i : Fin (N + 1)) := IsQuasiHopf.fusion (hQ i).choose (hQ i).choose_spec
   have rank (i) : Nat.card (SimpleClass (FiniteModuleRep k (H i))) ≤ n := by

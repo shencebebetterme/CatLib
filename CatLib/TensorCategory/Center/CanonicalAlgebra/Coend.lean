@@ -23,7 +23,7 @@ after applying an additive functor (`map_iota_desc`). In other words `coendObj E
 coend of `Z ↦ E (Z', Z)`.
 
 For `P = B` and `E (A, Z) = A ⊗ V ⊗ Z` this is the object `⨁ᵢ X' i ⊗ V ⊗ X i` of
-`CatLib.FusionCategory.Lemmas.Center.Coend`, whose proofs are followed here.
+`CatLib.TensorCategory.Center.Averaging.Coend`, whose proofs are followed here.
 -/
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Pivotal

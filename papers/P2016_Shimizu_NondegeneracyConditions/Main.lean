@@ -35,6 +35,17 @@ open CatLib CatLib.FusionCenter
 #check RibbonStructure.isModular_iff_injective_pairingMap
 #check RibbonStructure.isModular_iff_isFactorizable
 
+-- The same criteria for any universal family and any factorization functor.
+#check exists_rightCoendPairing
+#check exists_leftCoendPairing
+#check TensorCategory.exists_factorizationFunctor
+#check centerLift_isFactorizationFunctor
+#check TensorCategory.IsFactorizationFunctor.centerLiftIso
+#check TensorCategory.IsFactorizationFunctor.isEquivalence_iff_isFactorizable
+#check TensorCategory.exists_factorizationEquivalence_iff_muger
+#check TensorCategory.IsRightCoendPairing.shimizu_tfae
+#check TensorCategory.IsLeftCoendPairing.weaklyFactorizable_iff_muger
+
 -- The implication (2) ⇒ (4) also holds over a field that is not algebraically closed.
 #check DeligneTensorProduct.jointlyEpic_of_swap
 #check DeligneTensorProduct.sum_of_swap

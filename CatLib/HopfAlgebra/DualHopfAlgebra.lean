@@ -21,7 +21,7 @@ Let `H` be finite and free as a module over a commutative (semi)ring `R`, and le
 * If `H` is a bialgebra, so is `Hopf.Dual R H`.
 * If `H` is a Hopf algebra, so is `Hopf.Dual R H`, with antipode `Hopf.Dual.antipode`.
 
-The laws are those of `CatLib.FusionCategory.Lemmas.Hopf.Dual`.
+The laws are those of `CatLib.HopfAlgebra.Dual.Laws`.
 -/
 
 namespace Hopf.Dual

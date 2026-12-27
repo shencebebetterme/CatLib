@@ -15,7 +15,7 @@ public import CatLib.TensorCategory.Center.Fusion
 /-!
 # The Müger centre of the Drinfeld centre is trivial
 
-`CatLib.FusionCategory.Lemmas.Center.Transparent` shows that an object of Mathlib's centre `Center C` whose
+`CatLib.TensorCategory.Center.Averaging.Transparent` shows that an object of Mathlib's centre `Center C` whose
 double braiding with every object is the identity is a finite direct sum of copies of the
 unit object, as soon as every object of `C` carries a free half-braiding. This file restates
 the result for the notions of the library: `CatLib.HasTrivialMugerCenter` of

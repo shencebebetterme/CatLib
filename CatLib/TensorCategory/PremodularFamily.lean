@@ -10,7 +10,7 @@ open CatLib
 /-!
 # The scalar trace of a pre-modular category
 
-The theorems on families of simple objects in `CatLib.FusionCategory.Lemmas.Pivotal` are stated for an abstract
+The theorems on families of simple objects in `CatLib.TensorCategory.Pivotal.CyclicTrace` are stated for an abstract
 cyclic trace with values in the ground field.  This file provides that trace for a pre-modular
 category `C` over a field `k` (`CatLib.TensorCategory.IsPremodular k θ`): the trace of `θ`, an endomorphism
 of the unit object, read as a scalar.

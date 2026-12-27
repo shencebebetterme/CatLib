@@ -13,7 +13,7 @@ public import Mathlib.CategoryTheory.Monoidal.Center
 /-!
 # The half-braiding of the induced object
 
-In the setting of `CatLib.FusionCategory.Lemmas.Center.Coend` the object `indObj X X' V = ⨁ᵢ X' i ⊗ V ⊗ X i`
+In the setting of `CatLib.TensorCategory.Center.Averaging.Coend` the object `indObj X X' V = ⨁ᵢ X' i ⊗ V ⊗ X i`
 carries a half-braiding `sigma U : indObj X X' V ⊗ U ⟶ U ⊗ indObj X X' V`, characterised by
 
 `iota Z Z' ▷ U ≫ sigma U = (η_ U U' ▷ _) ⊗≫ U ◁ iota (Z ⊗ U) (U' ⊗ Z')`

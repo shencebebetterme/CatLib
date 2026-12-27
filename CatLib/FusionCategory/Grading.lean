@@ -20,6 +20,7 @@ public import CatLib.FusionCategory.Grading.CliffordComparison
 public import CatLib.FusionCategory.Grading.EquivariantExtension
 public import CatLib.FusionCategory.Grading.FaithfulDeequivariantization
 public import CatLib.FusionCategory.Grading.IntrinsicDimension
+public import CatLib.FusionCategory.Grading.InvertibleCharacters
 public import CatLib.FusionCategory.Grading.InvertibleMonodromy
 public import CatLib.FusionCategory.Grading.MaximalSymmetricGrading
 public import CatLib.FusionCategory.Grading.MonodromyDirect

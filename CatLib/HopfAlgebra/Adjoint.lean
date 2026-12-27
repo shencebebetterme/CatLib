@@ -19,7 +19,7 @@ For a Hopf algebra `A` over `R` with coproduct `Δ x = ∑ x₁ ⊗ x₂` and an
   `f (adjoint R x y) = ε x * f y`.
 
 First properties (it is an action, group-like elements act by conjugation, the invariant elements
-are the central ones) are in `CatLib.FusionCategory.Lemmas.Hopf.Adjoint`.
+are the central ones) are in `CatLib.HopfAlgebra.Adjoint.Laws`.
 -/
 
 open HopfAlgebra

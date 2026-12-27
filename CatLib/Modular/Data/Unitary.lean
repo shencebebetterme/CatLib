@@ -13,7 +13,7 @@ public import Mathlib.Tactic.Positivity
 /-!
 # Unitarity of complex modular data
 
-Over the complex numbers the data of `CatLib.FusionCategory.Lemmas.ModularData.SMatrix` satisfy reality and
+Over the complex numbers the data of `CatLib.Modular.Data.SMatrix` satisfy reality and
 unitarity relations (Etingof–Gelaki–Nikshych–Ostrik, Theorem 8.17.4 (iii); Etingof–Nikshych–Ostrik,
 Proposition 2.12).  A function that is multiplicative for commutative structure constants with
 Frobenius reciprocity takes complex conjugate values on dual labels.  Consequently the numbers

@@ -5,7 +5,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 module
 /-
 Multiplicity-free R-symbols: the hexagon equation, in the conventions of
-`CatLib.FusionCategory.Lemmas.FSymbol.Basic`.
+`CatLib.FusionCategory.FSymbol.Basic`.
 
 Conventions.  For basis vectors `v s t u : u ⟶ s ⊗ t` the braiding `c : s ⊗ t ⟶ t ⊗ s` acts by
 

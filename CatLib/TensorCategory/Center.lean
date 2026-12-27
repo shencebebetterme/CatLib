@@ -20,6 +20,7 @@ public import CatLib.TensorCategory.Center.FactorizationCriterion
 public import CatLib.TensorCategory.Center.FiniteInducedModules
 public import CatLib.TensorCategory.Center.FiniteMoritaCriterion
 public import CatLib.TensorCategory.Center.InvisibleAutomorphism
+public import CatLib.TensorCategory.Center.NondegeneratePicard
 public import CatLib.TensorCategory.Center.RelativeDominance
 public import CatLib.TensorCategory.Distinguished.BraidedRadfordComparison
 public import CatLib.TensorCategory.Distinguished.DoubleDual

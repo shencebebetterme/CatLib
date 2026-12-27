@@ -16,7 +16,7 @@ open CatLib
 
 Let `L = ⨁ₓ T (ι x*, ι' x)` be the canonical algebra of a braided fusion category `B` in a
 Deligne product `T : N × N' ⥤ P` of two categories to which `B` maps by `ι` and `ι'`
-(`CatLib.FusionCategory.Lemmas.ModularExtension.Mext.CanonicalAlgebra`).  When `ι` and `ι'` are full, the only
+(`CatLib.FusionCategory.ModularExtension.Mext.CanonicalAlgebra`).  When `ι` and `ι'` are full, the only
 summand of `L` that receives a non-zero morphism from the unit object of `N` or of `N'` is the
 summand of the unit object of `B`, onto which the unit of `L` is an isomorphism.  Hence:
 

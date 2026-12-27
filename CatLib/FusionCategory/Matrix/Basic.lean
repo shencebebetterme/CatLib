@@ -12,7 +12,7 @@ where `none` marks a zero summand; a morphism is a matrix (rows: source, columns
 vanishes unless the two labels agree and are not `none`.  The tensor product of two objects is
 indexed by triples (index, index, label); the triple `(i, j, u)` carries the label `u` when `u`
 is admissible for the labels of `i` and `j`, and is a zero summand otherwise.  The associativity
-morphisms have the F-symbols as entries, in the conventions of `CatLib.FusionCategory.Lemmas.FSymbol.Basic`.
+morphisms have the F-symbols as entries, in the conventions of `CatLib.FusionCategory.FSymbol.Basic`.
 -/
 public import Mathlib.Algebra.Module.Submodule.Defs
 public import Mathlib.CategoryTheory.Linear.Basic

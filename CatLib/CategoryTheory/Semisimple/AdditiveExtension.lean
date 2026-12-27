@@ -13,7 +13,7 @@ public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 Let `C` be a preadditive category in which every object is a finite direct sum of members of
 a family `X : I → C` (`CategoryTheory.Semisimple.Decomposition`), and let `P Q : C ⥤ E` be
 additive functors to a preadditive category.  This is the one-variable companion of
-`CatLib.FusionCategory.Lemmas.Semisimple.BiadditiveExtension`.
+`CatLib.CategoryTheory.Semisimple.BiadditiveExtension`.
 
 * `Decomposition.hom_ext_of_map_ι`: a morphism out of `P Z` is determined by its composites
   with the images of the inclusions of the summands of `Z`.

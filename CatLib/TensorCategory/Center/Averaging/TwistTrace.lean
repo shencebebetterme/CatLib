@@ -17,7 +17,7 @@ public import CatLib.TensorCategory.Pivotal.Linear.Properties
 /-!
 # The traces of the kinks of `⨁ᵢ X'ᵢ ⊗ V ⊗ Xᵢ`
 
-In the setting of `CatLib.FusionCategory.Lemmas.Center.TwistCoend`, let `T = indObj X X' V` be the object
+In the setting of `CatLib.TensorCategory.Center.Averaging.TwistCoend`, let `T = indObj X X' V` be the object
 `⨁ᵢ X' i ⊗ V ⊗ X i` over a Hom-orthogonal family `X` of nonzero objects with scalar
 endomorphisms and two-sided duals `X' i`, in a linear monoidal category over a field `k` in
 which every object is a finite direct sum of members of the family. Let `V'` and `T'` be

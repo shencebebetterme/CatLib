@@ -45,8 +45,8 @@ theorem Semisimple.Framed.finrank (A B : Framed K C) :
   exact FusionCategory.ofExisting K _
 
 namespace AlgebraicTensorCoordinates.BraidedOver
-variable {k : Type} [Field k] [CharZero k] [IsAlgClosed k]
-    {C : Type 1} [Category.{0} C] [BraidedFusionCategory k C]
+variable {k : Type u} [Field k] [CharZero k] [IsAlgClosed k]
+    {C : Type (u+1)} [Category.{u} C] [BraidedFusionCategory k C]
     {K : IntermediateField ℚ k} {P : AlgebraicTensorCoordinates k C}
     (h : P.BraidedOver K)
 local notation "T" => h.toDefinedOver

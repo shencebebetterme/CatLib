@@ -13,7 +13,7 @@ public import CatLib.TensorCategory.Pivotal.IteratedTrace.Properties
 /-!
 # The kinks of the half-braiding of `⨁ᵢ X'ᵢ ⊗ V ⊗ Xᵢ`
 
-In the setting of `CatLib.FusionCategory.Lemmas.Center.HalfBraiding`, let `T = indObj X X' V` have a two-sided
+In the setting of `CatLib.TensorCategory.Center.Averaging.HalfBraiding`, let `T = indObj X X' V` have a two-sided
 dual `T'`. The half-braiding `sigma : T ⊗ T ⟶ T ⊗ T` and its inverse `tau` can be closed on one
 strand: the left partial trace of `sigma` and the right partial trace of `tau` are endomorphisms
 of `T` (kinks). This file computes them on the summands `X' j ⊗ V ⊗ X j`, in terms of the

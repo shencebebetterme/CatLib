@@ -4,7 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 /-
-The tensor product of the matrix model `CatLib.FusionCategory.FusionMat.Monoidal` is bilinear on morphisms.
+The tensor product of the matrix model `CatLib.FusionCategory.Matrix.Monoidal` is bilinear on morphisms.
 -/
 public import CatLib.FusionCategory.Matrix.Monoidal
 

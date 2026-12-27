@@ -17,8 +17,8 @@ public import Mathlib.RingTheory.SimpleModule.Basic
 A finite-dimensional algebra `A` over a field `k` is of Frobenius type when the dimension of
 each of its irreducible representations divides the dimension of `A`. Kaplansky's sixth
 conjecture predicts this for semisimple Hopf algebras when `k` is algebraically closed with
-`CharZero k`, and Etingof and Gelaki proved it in the quasitriangular case; both are stated in
-`CatLib.FusionCategory.RingTheory.HopfAlgebra.Kaplansky.Statements`.
+`CharZero k`. For the quasitriangular case of Etingof and Gelaki see
+`CatLib.HopfAlgebra.Quantum.SimpleDimension`.
 
 ## Main definitions
 

@@ -5,7 +5,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 module
 /-
 The double mate of a morphism between objects with two-sided duals, and the twisted cyclicity
-of the traces of `CatLib.FusionCategory.Lemmas.Pivotal.Trace`.
+of the traces of `CatLib.TensorCategory.Pivotal.IteratedTrace`.
 -/
 public import CatLib.TensorCategory.Center.Averaging.Mate
 public import CatLib.TensorCategory.Pivotal.Linear

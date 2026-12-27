@@ -12,7 +12,7 @@ open CatLib
 /-!
 # The Anderson-Moore-Vafa theorem: proof
 
-Proof of the statement of `CatLib.TensorCategory.AndersonMooreVafa.Statements`.  The twists are roots
+Proof of the statement of `CatLib.Modular.Vafa`.  The twists are roots
 of unity by Vafa's theorem (`CatLib.TensorCategory.IsPremodular.isOfFinOrder_twistScalar`); the bound on
 their orders is `CatLib.TensorCategory.IsPremodular.isIntegral_pow_five_div_sq_orderOf_twistScalar`, which
 rests on the Drinfeld centre; the relation `(S T)^3 = τ S^2` is

@@ -15,11 +15,11 @@ open CatLib
 /-!
 # The Verlinde formula: proofs
 
-Proofs of the two statements of `CatLib.TensorCategory.Verlinde.Statements`.  The categorical input
+Proofs of the two statements of `CatLib.Modular.Verlinde.Diagonalization`.  The categorical input
 is the formula `s_{XY} s_{XZ} = d(X) ∑_W N_{YZ}^W s_{XW}` (`CatLib.TensorCategory.sMatrix_mul_sMatrix`),
 the symmetries of the S-matrix, of the dimensions and of the fusion multiplicities, and the
 non-vanishing of the dimensions of simple objects; the rest is the linear algebra of
-`CatLib.FusionCategory.Lemmas.ModularData`.
+`CatLib.Modular.Data.Normalized`.
 -/
 
 universe w v u

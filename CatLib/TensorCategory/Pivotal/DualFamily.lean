@@ -11,7 +11,7 @@ public import Mathlib.CategoryTheory.Preadditive.HomOrthogonal
 # Mates are bijective; duals of Hom-orthogonal families
 
 For exact pairings `(X, X')` and `(Y, Y')` the mate construction of
-`CatLib.FusionCategory.Lemmas.Pivotal.Mates` is a bijection between morphisms `X ⟶ Y` and morphisms `Y' ⟶ X'`
+`CatLib.TensorCategory.Pivotal.Mates` is a bijection between morphisms `X ⟶ Y` and morphisms `Y' ⟶ X'`
 (`Pivotal.rightMateEquiv`), it sends identities to identities, and it is additive and linear
 when the tensor product is. Consequences for a family `X : I → C` with duals `X' : I → C`:
 

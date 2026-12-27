@@ -17,7 +17,7 @@ open CatLib
 Let `C` be a braided pivotal category and `θ = CatLib.TensorCategory.pivotalTwist C` its twist. The left
 duality of `X` that `θ` determines (`CatLib.TensorCategory.twistedPairing θ X`) is the one given by the
 pivotal structure: the pivotal isomorphism `X ≅ Xᘁᘁ` is the comparison of the two right duals
-`X` and `Xᘁᘁ` of `Xᘁ`. Hence the left and right traces of `CatLib.FusionCategory.Lemmas.Pivotal.Trace` for the
+`X` and `Xᘁᘁ` of `Xᘁ`. Hence the left and right traces of `CatLib.TensorCategory.Pivotal.IteratedTrace` for the
 twisted pairing are the left and right traces of the pivotal structure
 (`CatLib.TensorCategory.leftTrace_twistedPairing_pivotalTwist`,
 `CatLib.TensorCategory.rightTrace_twistedPairing_pivotalTwist`).

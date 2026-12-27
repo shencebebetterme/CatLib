@@ -4,7 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 /-
-In the matrix model `CatLib.FusionCategory.FusionMat.Basic`: the associativity morphisms built from F-symbols
+In the matrix model `CatLib.FusionCategory.Matrix.Basic`: the associativity morphisms built from F-symbols
 `F` and `G` are mutually inverse when `G` is the blockwise inverse of `F`, and they satisfy the
 pentagon identity when `F` satisfies the pentagon equation for F-symbols.
 -/

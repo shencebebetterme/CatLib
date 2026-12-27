@@ -20,6 +20,7 @@ public import CatLib.FusionCategory.Center.InductionHom
 public import CatLib.FusionCategory.Center.BraidedInduction
 public import CatLib.FusionCategory.Center.MultifusionColumn
 public import CatLib.FusionCategory.Center.MultifusionMaschke
+public import CatLib.FusionCategory.Center.NonzeroDimension
 public import CatLib.FusionCategory.Center.PivotalGaussSums
 public import CatLib.FusionCategory.Center.PivotalObstruction
 public import CatLib.FusionCategory.Center.RationalSurjection

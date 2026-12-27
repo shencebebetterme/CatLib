@@ -26,6 +26,12 @@ structure MugerCenterEmbedding (k : Type*) [Field k] (E C : Type*) [Category* E]
     [Preadditive E] [Linear k E] [Preadditive C] [Linear k C] extends LinearBraidedEmbedding k E C where
   transparent : ∀ W, F.essImage W ↔ ∀ V, Centralizes W V
 
+/-- The identity marking of a symmetric category. -/
+abbrev MugerCenterEmbedding.id (k : Type*) [Field k] (E : Type*) [Category* E]
+    [Preadditive E] [Linear k E] [MonoidalCategory E] [SymmetricCategory E] : MugerCenterEmbedding k E E :=
+  { LinearBraidedEmbedding.id k E with
+    transparent := fun X => ⟨fun _ => SymmetricCategory.symmetry X, fun _ => ⟨X, ⟨Iso.refl X⟩⟩⟩ }
+
 namespace MugerCenterEmbedding
 variable {k E C : Type*} [Field k] [Category* E] [Category* C]
     [MonoidalCategory E] [BraidedCategory E] [MonoidalCategory C] [BraidedCategory C]

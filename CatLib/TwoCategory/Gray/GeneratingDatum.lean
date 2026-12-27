@@ -169,7 +169,7 @@ and maps `s, t : G₂ → BS(G₁)` with `s(s(ζ)) = s(t(ζ))`, `t(s(ζ)) = t(t(
 See more: Pstrągowski, On dualizable objects in monoidal bicategories, Definition A.3.
 See more: Schommer-Pries, The classification of two-dimensional extended TQFTs, Definition 2.72
 (the symmetric variant, a different notion whose `BS(G₁)` also has braidings; that variant is
-`SymmetricMonoidalComputad` in `CatLib.FusionCategory.CategoryTheory.Bicategory.Monoidal.Presentation`).
+`SymmetricMonoidalComputad` in `CatLib.TwoCategory.Gray.Presentation`).
 Catalogue: qt-def-computad-for-a-monoidal-bicategory. -/
 structure MonoidalGeneratingDatum where
   /-- The underlying 1-truncated generating datum `(G₀, G₁)`, the 1-truncation. -/

@@ -5,7 +5,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 module
 /-
 The fusion rules and the F-symbols (associativity constraints in the standard bases) of the
-Tambara–Yamagami categories, in the conventions of `CatLib.FusionCategory.Lemmas.FSymbol.Basic`.
+Tambara–Yamagami categories, in the conventions of `CatLib.FusionCategory.FSymbol.Basic`.
 Labels: `Option A`, with `some a` the invertible simple object `a` and `none` the object `m`.
 -/
 public import CatLib.FusionCategory.FSymbol.Basic

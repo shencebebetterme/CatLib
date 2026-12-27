@@ -19,7 +19,7 @@ open CatLib
 
 `CatLib.TensorCategory.Sixteen.IsExtensionData N F G e R R' p` collects the equations on fusion rules `N`,
 F-symbols `F` with inverse `G`, a unit label `e`, R-symbols `R` with inverse `R'` and a label
-`p` under which the matrix model of `CatLib.FusionCategory.FusionMat.Basic` on these data is a unitary modular
+`p` under which the matrix model of `CatLib.FusionCategory.Matrix.Basic` on these data is a unitary modular
 category with a fermion `p` that is centralized only by `e` and `p`.
 
 For such data `h`:

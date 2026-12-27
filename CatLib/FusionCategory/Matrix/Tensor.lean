@@ -4,7 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 /-
-The tensor product of morphisms of the matrix model `CatLib.FusionCategory.FusionMat.Basic` is functorial, and
+The tensor product of morphisms of the matrix model `CatLib.FusionCategory.Matrix.Basic` is functorial, and
 the associativity morphisms are natural.  Nothing is assumed of the fusion rules or of the
 F-symbols.
 -/

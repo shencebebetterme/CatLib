@@ -5,7 +5,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 module
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Properties
 /-
-The dagger of the matrix model `CatLib.FusionCategory.FusionMat.Basic` over the complex numbers: the conjugate
+The dagger of the matrix model `CatLib.FusionCategory.Matrix.Basic` over the complex numbers: the conjugate
 transpose, and its compatibility with the tensor product, the associativity morphisms, the unit
 morphisms and the braiding when the F-symbols and the R-symbols are unitary. The Fibonacci
 category over the complex numbers is a unitary modular category.

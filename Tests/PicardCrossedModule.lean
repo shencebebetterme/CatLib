@@ -16,7 +16,7 @@ import CatLib.TensorCategory.Center.InductionInjectivity
 import CatLib.TensorCategory.Center.PicardClasses
 import CatLib.TensorCategory.Center.InnerDescent
 import CatLib.TensorCategory.Center.BrauerPicard
-import CatLib.TensorCategory.Center.PositiveActionOnClasses
+import CatLib.TensorCategory.Center.NondegeneratePicard
 import CatLib.TensorCategory.Center.PicardCrossedModule
 import CatLib.TensorCategory.Center.NormalizedInduction
 import CatLib.TensorCategory.Center.MoritaInverse
@@ -380,11 +380,37 @@ open CatLib PointedPicard
 #print axioms CatLib.PicardClasses.positiveBoundary
 #print axioms CatLib.PicardClasses.positiveBoundaryIso
 #print axioms CatLib.PicardClasses.positiveBoundaryIso_apply
+#print axioms CatLib.PicardClasses.positiveBoundary_bijective_of_nondegenerate
+#print axioms CatLib.PicardClasses.nondegenerateBoundaryIso
+#print axioms CatLib.PicardClasses.nondegenerateBoundaryIso_apply
+#print axioms CatLib.PicardClasses.nondegenerateBoundaryIso_mk
+#print axioms CatLib.PicardClasses.nondegenerateBoundaryIso_mk_eq_iff
+#print axioms CatLib.PicardClasses.nondegenerateBoundaryIso_action
 #print axioms CatLib.PicardClasses.positiveAction
 #print axioms CatLib.PicardClasses.positiveAction_apply
 #print axioms CatLib.PicardClasses.positive_equivariant
 #print axioms CatLib.PicardClasses.peiffer_of_commute
 #print axioms CatLib.PicardClasses.factorizableModule
+
+section Nondegenerate
+open CategoryTheory
+attribute [local instance] Abelian.hasFiniteBiproducts
+universe u
+variable (k : Type u) [Field k] [IsAlgClosed k] (C : Type (u+1)) [Category.{u} C]
+    [BraidedFusionCategory k C] (nd : IsMugerNondegenerate C)
+
+include nd in
+example (g : BraidedAutEquivClass k C) :
+    ∃! x : PicardClasses k C, PicardClasses.positiveBoundary k C x = g := by
+  let e := PicardClasses.nondegenerateBoundaryIso k C nd
+  exact ⟨e.symm g, e.apply_symm_apply g, fun _ h => e.injective (h.trans (e.apply_symm_apply g).symm)⟩
+
+example (M : PicardModule k C) :
+    PicardClasses.nondegenerateBoundaryIso k C nd (Quotient.mk _ M) =
+      FusionCenter.restrictionHom k C M.positiveSymmetry :=
+  PicardClasses.nondegenerateBoundaryIso_mk k C nd M
+
+end Nondegenerate
 
 -- Corollary 4.8 via central coefficients and commuting stabilizers.
 #print axioms CatLib.SectionTransport.move

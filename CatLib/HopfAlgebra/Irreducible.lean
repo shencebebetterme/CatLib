@@ -15,7 +15,7 @@ public import Mathlib.Algebra.Module.Submodule.Lattice
 # Irreducible representations
 
 A representation of a `k`-algebra `A` on a `k`-module `V` is a homomorphism of `k`-algebras
-`ρ : A →ₐ[k] Module.End k V`, as in `CatLib.FusionCategory.Hopf.Representation`. A submodule `W` of `V` is
+`ρ : A →ₐ[k] Module.End k V`, as in `CatLib.HopfAlgebra.Representation`. A submodule `W` of `V` is
 invariant when `ρ a w ∈ W` for all `a : A` and `w ∈ W`.
 
 ## Main definitions

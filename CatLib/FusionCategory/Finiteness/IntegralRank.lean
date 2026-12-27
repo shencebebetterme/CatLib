@@ -22,7 +22,7 @@ the global Frobenius–Perron dimension by modularity of the center.
 
 See Etingof–Nikshych–Ostrik, *On fusion categories*, Proposition 8.38.
 The route through the class equation follows quantum-topology, R221
-(`CatLib.TensorCategory.RankFiniteness.IntegerFPdim.Proofs`, revision 4934c65).
+(`RankFiniteness.IntegerFPdim.Proofs`, revision 4934c65).
 Here we use the restriction matrix and the integral-constituent theorem.
 -/
 

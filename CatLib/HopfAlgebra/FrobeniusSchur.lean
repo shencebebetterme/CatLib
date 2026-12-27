@@ -23,7 +23,7 @@ elements. The `m`-th Frobenius–Schur indicator of a representation with charac
 `χ (Λ₍₁₎ ⋯ Λ₍ₘ₎)`.
 
 * `Hopf.normalizedIntegral k H`: the integral `Λ`; its laws and uniqueness are proved in
-  `CatLib.FusionCategory.RingTheory.HopfAlgebra.FrobeniusSchur.Basic`.
+  `CatLib.HopfAlgebra.FrobeniusSchur.Basic`.
 * `Hopf.frobeniusSchurIndicator m ρ`: the indicator.
 * `Hopf.IsInvariantForm ρ β`: the bilinear form `β` is invariant under the representation `ρ`.
 -/

@@ -10,7 +10,7 @@ public import CatLib.Modular.Data.SMatrix
 # Linear algebra of twists and Gauss sums
 
 The numerical content of Etingof–Gelaki–Nikshych–Ostrik, Sections 8.15 and 8.16.  In addition
-to the data of `CatLib.FusionCategory.Lemmas.ModularData.SMatrix` we are given a function `θ : I → k` (the
+to the data of `CatLib.Modular.Data.SMatrix` we are given a function `θ : I → k` (the
 twists) related to the matrix `S` by `θ x * θ y * S x y = ∑ z, N x y z * (θ z * d z)`
 (formula (8.48)).  Writing `τ⁺ = ∑ x, θ x * d x ^ 2` and `τ⁻ = ∑ x, (θ x)⁻¹ * d x ^ 2` for the
 Gauss sums and `T` for the diagonal matrix with entries `(θ x)⁻¹`, we prove Lemma 8.15.3,

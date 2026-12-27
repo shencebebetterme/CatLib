@@ -63,6 +63,14 @@ At level two the even sector has dimension two, so the transparent sVec embeddin
 
 For [Corollary 3.12](../../CatLib/FusionCategory/Fermionic/SplitClosures.lean), take the Deligne products of the modular factor with these sixteen categories. Conversely, in any closure the centralizer of the modular factor has dimension four, and the inclusion reflects the fermion. This proves the count up to braided equivalence for split categories. With unitary structures and positive ribbon on the modular factor, the products give unitary representatives, and the equivalences respect positive twists.
 
+The [marked classification over sVec](../../CatLib/FusionCategory/ModularExtension/Minimal/Kinds.lean)
+separates eight Ising classes from eight pointed classes by their braiding
+parameters. The fourth power of the pointed parameter distinguishes the
+cyclic and Klein four cases. The [group isomorphism](../../CatLib/FusionCategory/ModularExtension/Minimal/SVecGroup.lean)
+identifies the relative product with addition modulo sixteen. For any unitary
+slightly degenerate base the [count of marked classes](../../CatLib/FusionCategory/ModularExtension/Minimal/UnitaryCount.lean)
+is independent of the choice of a positive ribbon structure.
+
 The [relative product](../../CatLib/FusionCategory/Fermionic/RelativeProduct.lean) gives the addition law on marked extensions of sVec. Its action on extensions of a fixed base sends the Ising index to translation by that index. In particular [one zesting step](../../CatLib/FusionCategory/Fermionic/UnitaryGluing.lean) is gluing with index two.
 
 The [unitary quotient](../../CatLib/FusionCategory/Fermionic/UnitaryClasses.lean) retains the dagger, ribbon and inclusion. Two closures represent the same class exactly when there is a unitary braided equivalence preserving the ribbon with a unitary monoidal comparison over the base. Forgetting these choices gives a bijection onto all sixteen marked algebraic classes. [Zesting](../../CatLib/FusionCategory/Fermionic/Zesting/Action.lean) adds two to the Ising exponent and has two orbits of size eight. The reader leaves out the twisted-double examples and the individual fusion tables in §3.7.

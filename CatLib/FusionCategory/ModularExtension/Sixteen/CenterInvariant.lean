@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.FusionCategory.ModularExtension.Minimal.Center
 public import CatLib.TensorCategory.Center.Fusion
 public import CatLib.TensorCategory.BraidedEquivalence.Over
 public import CatLib.FusionCategory.ModularExtension.Laws
@@ -94,56 +95,8 @@ is linear, full and faithful, and, `sVec` being symmetric, an object of the cent
 the image of `ι₀` exactly when its half-braiding is the braiding of `sVec`, that is, when it
 lies in the image. -/
 theorem isMinimalExtension_ofBraided_sVec :
-    IsMinimalExtension (Center.ofBraided (SVec ℂ)) := by
-  have hZ : AdmitsFusion ℂ (Center (SVec ℂ)) := Center.isFusion_of_isFusion_of_charZero ℂ
-  have hZ' : HasTrivialMugerCenter (Center (SVec ℂ)) := by
-    obtain ⟨R⟩ := AdmitsMultitensor.hasDuals (k := ℂ) (C := (SVec ℂ))
-    exact Center.hasTrivialMugerCenter_of_isFusion ℂ inferInstance
-  have hmap : (mugerCenter (SVec ℂ)).map (Center.ofBraided (SVec ℂ)) =
-      (Center.ofBraided (SVec ℂ)).essImage := by
-    ext Y
-    constructor
-    · rintro ⟨X, -, ⟨i⟩⟩
-      exact ⟨X, ⟨i⟩⟩
-    · rintro ⟨X, ⟨i⟩⟩
-      exact ⟨X, mugerCenter_iff.2 fun Z => SymmetricCategory.symmetry X Z, ⟨i⟩⟩
-  refine
-    { isFusion := hZ
-      hasTrivialMugerCenter := hZ'
-      additive := Center.additive_ofBraided
-      linear := Center.linear_ofBraided ℂ
-      full := Center.full_ofBraided
-      faithful := Center.faithful_ofBraided
-      centralizer_map_mugerCenter := ?_ }
-  rw [hmap]
-  ext Y
-  rw [Center.centralizer_essImage_ofBraided_iff]
-  constructor
-  · intro h
-    have comm : ∀ U : (SVec ℂ), 𝟙 ((Center.forget (SVec ℂ)).obj Y) ▷ U ≫
-        (Y.2.β U).hom =
-          (((Center.ofBraided (SVec ℂ)).obj
-            ((Center.forget (SVec ℂ)).obj Y)).2.β U).hom ≫
-            U ◁ 𝟙 ((Center.forget (SVec ℂ)).obj Y) := by
-      intro U
-      change _ = (β_ _ U).hom ≫ U ◁ 𝟙 _
-      rw [id_whiskerRight, Category.id_comp, MonoidalCategory.whiskerLeft_id, Category.comp_id,
-        h U, SymmetricCategory.braiding_swap_eq_inv_braiding]
-    let g : (Center.ofBraided (SVec ℂ)).obj ((Center.forget (SVec ℂ)).obj Y) ⟶ Y :=
-      Center.Hom.mk (𝟙 ((Center.forget (SVec ℂ)).obj Y)) comm
-    have hg : IsIso ((Center.forget (SVec ℂ)).map g) :=
-      inferInstanceAs (IsIso (𝟙 ((Center.forget (SVec ℂ)).obj Y)))
-    have : IsIso g := isIso_of_reflects_iso g (Center.forget (SVec ℂ))
-    exact ⟨(Center.forget (SVec ℂ)).obj Y, ⟨asIso g⟩⟩
-  · rintro ⟨X, ⟨i⟩⟩ U
-    have h1 := Center.Hom.comm i.hom U
-    have h2 : (((Center.ofBraided (SVec ℂ)).obj X).2.β U).hom =
-        (β_ X U).hom := rfl
-    have h3 := BraidedCategory.braiding_naturality_left ((Center.forget (SVec ℂ)).map i.hom) U
-    rw [h2] at h1
-    have hepi : Epi ((Center.forget (SVec ℂ)).map i.hom ▷ U) := inferInstance
-    rw [← SymmetricCategory.braiding_swap_eq_inv_braiding]
-    exact (cancel_epi ((Center.forget (SVec ℂ)).map i.hom ▷ U)).1 (h1.trans h3.symm)
+    IsMinimalExtension (Center.ofBraided (SVec ℂ)) :=
+  isMinimalExtension_ofBraided (SVec ℂ)
 
 end Sixteen
 

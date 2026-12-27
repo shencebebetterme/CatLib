@@ -11,7 +11,7 @@ open CatLib
 /-!
 # Simple objects with scalar endomorphisms, over an arbitrary field
 
-The lemmas of `CatLib.FusionCategory.Lemmas.Semisimple.Split`, `SplitDual` and `SplitDimension` restated for the
+The lemmas of `CatLib.CategoryTheory.Semisimple.Split`, `SplitDual` and `SplitDimension` restated for the
 classes of `CatLib.TensorCategory.Existence` and the family `a ↦ a.rep` of chosen representatives of the
 isomorphism classes of simple objects. The ground field `k` is arbitrary. Where the
 endomorphisms of the simple objects have to be scalars, this is the explicit hypothesis
