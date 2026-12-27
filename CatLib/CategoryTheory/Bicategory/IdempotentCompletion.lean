@@ -35,8 +35,8 @@ namespace CategoryTheory.Bicategory
 variable {B : Type u} [Bicategory.{w, v} B]
 
 /-- A section of the multiplication of a separable monad. -/
-noncomputable def SeparableMonad.sep (P : SeparableMonad B) : SeparabilitySection P.p :=
-  P.separable.some
+noncomputable def SeparableMonad.sep (P : SeparableMonad B) : CatLib.SeparabilitySection P.p :=
+  P.separable.section_
 
 namespace MonadBimod
 
@@ -176,7 +176,7 @@ theorem isoMk_hom {M N : MonadBimod p q} (f : M ⟶ N) (g : N.X ⟶ M.X) (h₁ :
 
 namespace RelativeComposite
 
-variable {Δ : SeparabilitySection q} {M : MonadBimod p q} {N : MonadBimod q r}
+variable {Δ : CatLib.SeparabilitySection q} {M : MonadBimod p q} {N : MonadBimod q r}
   {K : MonadBimod p r}
 
 /-- The projection absorbs the idempotent. -/

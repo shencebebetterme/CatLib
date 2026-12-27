@@ -84,21 +84,67 @@ theorem monadMulHom_assoc (adj : l ⊣ r) :
         rw [whisker_exchange]
     _ = _ := by rw [monadMulHom]; bicategory
 
+/-- The monad defined by an adjunction as an algebra in the endomorphism category. -/
+def toMonObj (adj : l ⊣ r) : MonObj (l ≫ r) where
+  one := adj.unit
+  mul := adj.monadMulHom
+  one_mul := adj.unit_whiskerRight_monadMulHom
+  mul_one := adj.whiskerLeft_unit_monadMulHom
+  mul_assoc := adj.monadMulHom_assoc
+
 /-- If an isomorphism `ψ : l ≫ r ≅ p` carries the multiplication of the monad of the adjunction
 `l ⊣ r` to that of a monad `p`, then it carries the unit of the adjunction to the unit of `p`. -/
 theorem unit_comp_hom_of_monadMulHom_comp_hom (adj : l ⊣ r) {p : a ⟶ a} [MonObj p]
     (ψ : l ≫ r ≅ p)
     (h : adj.monadMulHom ≫ ψ.hom = ψ.hom ▷ (l ≫ r) ≫ p ◁ ψ.hom ≫ MonObj.mul) :
     adj.unit ≫ ψ.hom = MonObj.one :=
-  letI : MonObj (l ≫ r) :=
-    { one := adj.unit
-      mul := adj.monadMulHom
-      one_mul := adj.unit_whiskerRight_monadMulHom
-      mul_one := adj.whiskerLeft_unit_monadMulHom
-      mul_assoc := adj.monadMulHom_assoc }
+  letI := adj.toMonObj
   MonObj.one_comp_hom_of_mul_comp_hom ψ (by
     rw [MonoidalCategory.tensorHom_def, Category.assoc]; exact h)
 
 end Bicategory.Adjunction
+
+namespace Bicategory
+variable {B : Type u} [Bicategory.{w, v} B]
+
+abbrev monadUnit {a : B} (p : a ⟶ a) [MonObj p] : 𝟙 a ⟶ p := MonObj.one
+
+abbrev monadMul {a : B} (p : a ⟶ a) [MonObj p] : p ≫ p ⟶ p := MonObj.mul
+
+/-- A splitting identifies the monad induced by an adjunction with the given
+monad. The unit is determined by multiplication and the comparison isomorphism.
+See Douglas–Reutter, *Fusion 2-categories and a state-sum invariant for
+4-manifolds*, Definition 1.3.3. -/
+structure MonadSplitting {a b : B} (p : a ⟶ a) [MonObj p] (l : a ⟶ b) (r : b ⟶ a) where
+  /-- An adjunction through the splitting object. -/
+  adj : Bicategory.Adjunction l r
+  /-- The comparison between its monad and the given monad. -/
+  ψ : l ≫ r ≅ p
+  /-- The comparison preserves multiplication. -/
+  mul : adj.monadMulHom ≫ ψ.hom = ψ.hom ▷ (l ≫ r) ≫ p ◁ ψ.hom ≫ monadMul p
+
+namespace MonadSplitting
+variable {a b : B} {p : a ⟶ a} [MonObj p] {l : a ⟶ b} {r : b ⟶ a}
+  (S : MonadSplitting p l r)
+
+/-- Preservation of multiplication forces preservation of the unit. -/
+theorem unit_ψ : S.adj.unit ≫ S.ψ.hom = monadUnit p :=
+  S.adj.unit_comp_hom_of_monadMulHom_comp_hom S.ψ S.mul
+
+/-- The comparison is an algebra isomorphism in the endomorphism category. -/
+theorem isMonHom : letI := S.adj.toMonObj; IsMonHom S.ψ.hom := by
+  let _ := S.adj.toMonObj
+  exact ⟨S.unit_ψ, by
+    rw [MonoidalCategory.tensorHom_def, Category.assoc]
+    exact S.mul⟩
+
+/-- Expanded form for calculations with the counit. -/
+theorem mul_ψ :
+    (α_ l r (l ≫ r)).hom ≫ l ◁ (α_ r l r).inv ≫ l ◁ (S.adj.counit ▷ r) ≫ l ◁ (λ_ r).hom ≫
+      S.ψ.hom = S.ψ.hom ▷ (l ≫ r) ≫ p ◁ S.ψ.hom ≫ monadMul p := by
+  simpa only [Adjunction.monadMulHom, Category.assoc] using S.mul
+
+end MonadSplitting
+end Bicategory
 
 end CategoryTheory

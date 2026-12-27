@@ -72,6 +72,13 @@ theorem map (F : C ⥤ D) [F.Monoidal] (A : C) [MonObj A] (h : IsSeparableAlgebr
   let := F.monObjObj A
   apply separable_of_tensorator_section F A (Functor.OplaxMonoidal.δ F A A) rfl (by simp) _ _ h <;> simp
 
+/-- Reversing the tensor order transports separability, exchanging the two actions. -/
+theorem mop (A : C) [MonObj A] (h : IsSeparableAlgebraObject A) :
+    IsSeparableAlgebraObject (MonoidalOpposite.mop A) := by
+  obtain ⟨s, hs, sec⟩ := h
+  exact ⟨s.mop, ⟨congrArg Quiver.Hom.mop hs.2, congrArg Quiver.Hom.mop hs.1⟩,
+    congrArg Quiver.Hom.mop sec⟩
+
 /-- Reversing the tensor order exchanges the two bimodule equations for the section. -/
 theorem unmop (A : Cᴹᵒᵖ) [MonObj A] (h : IsSeparableAlgebraObject A) :
     IsSeparableAlgebraObject A.unmop := by

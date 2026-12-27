@@ -37,15 +37,16 @@ variable {B : Type u} [Bicategory.{w,v} B] {G : B} {A : Mon (G ⟶ G)}
 the original algebra, with its specified multiplication and unit. -/
 def SeparableSplitting.algebraIso (s : SeparableSplitting A.mon) :
     (s.adj.internalHom s.f).endAlgebra ≅ A := by
-  refine Mon.mkIso s.iso ?_ ?_
-  · change (s.adj.internalHom s.f).endAlgebra.mon.one ≫ s.iso.hom = A.mon.one
+  refine Mon.mkIso s.splitting.ψ ?_ ?_
+  · change (s.adj.internalHom s.f).endAlgebra.mon.one ≫ s.splitting.ψ.hom = A.mon.one
     rw [s.adj.endAlgebra_one]
-    exact s.unit
+    exact s.splitting.unit_ψ
   · rw [MonoidalCategory.tensorHom_def, Category.assoc]
-    change (s.adj.internalHom s.f).endAlgebra.mon.mul ≫ s.iso.hom =
-      s.iso.hom ▷ (s.f ≫ s.g) ≫ A.X ◁ s.iso.hom ≫ A.mon.mul
+    change (s.adj.internalHom s.f).endAlgebra.mon.mul ≫ s.splitting.ψ.hom =
+      s.splitting.ψ.hom ▷ (s.f ≫ s.g) ≫ A.X ◁ s.splitting.ψ.hom ≫ A.mon.mul
     rw [s.adj.endAlgebra_mul]
-    exact s.mul
+    rw [s.adj.mul_eq]
+    exact s.splitting.mul
 
 variable (k : Type t) [Field k] [∀ X Y : B, Abelian (X ⟶ Y)]
     [∀ X Y : B, Linear k (X ⟶ Y)] [LocallyFiniteSemisimple k B] [HasAdjoints B]

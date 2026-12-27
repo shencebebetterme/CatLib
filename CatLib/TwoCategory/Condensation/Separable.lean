@@ -4,6 +4,8 @@ Authors: Ce Shen
 Created: 2026-12-12 15:59:23 +08:00
 -/
 module
+public import CatLib.CategoryTheory.Bicategory.AdjunctionMonad
+public import CatLib.TensorCategory.Module.SeparabilitySection
 
 public import CatLib.TwoCategory.Condensation.Induced
 public import CatLib.TensorCategory.Module.SeparableAlgebra
@@ -30,29 +32,27 @@ multiplication in the endomorphism monoidal category. -/
 structure SeparableMonad (e : X ⟶ X) where
   /-- A monad is a monoid object in `EndMonoidal X`. -/
   monad : MonObj e
-  /-- The chosen section of `monad.mul`. -/
-  comul : e ⟶ e ≫ e
-  /-- The section preserves both regular actions. -/
-  bimodule : letI := monad; IsBimoduleComultiplication comul
-  /-- Inserting and multiplying gives `𝟙 e`. -/
-  special : comul ≫ monad.mul = 𝟙 e
+  /-- The chosen bimodule section of multiplication. -/
+  section_ : @SeparabilitySection _ _ _ e monad
 
 namespace SeparableMonad
 variable (s : SeparableMonad e)
 
 /-- The specified section witnesses separability in CatLib's algebra API. -/
 theorem isSeparable : letI := s.monad; IsSeparableAlgebraObject e :=
-  ⟨s.comul, s.bimodule, s.special⟩
+  letI := s.monad
+  s.section_.isSeparable
 
 /-- Forgetting the unit of a separable monad gives a 2-condensation monad.
-Its comultiplication is precisely the chosen section `s.comul`. -/
-def toCondensationMonad : CondensationMonad e where
-  mul := s.monad.mul
-  comul := s.comul
-  assoc := s.monad.mul_assoc
-  left_linear := s.bimodule.1
-  right_linear := s.bimodule.2
-  special := s.special
+Its comultiplication is precisely the chosen section `s.section_.sec`. -/
+def toCondensationMonad : CondensationMonad e :=
+  letI := s.monad
+  { mul := s.monad.mul
+    comul := s.section_.sec
+    assoc := s.monad.mul_assoc
+    left_linear := s.section_.bimodule.1
+    right_linear := s.section_.bimodule.2
+    special := s.section_.sec_mul }
 
 end SeparableMonad
 
@@ -60,16 +60,14 @@ end SeparableMonad
 2-condensation monad to a separable monad without choosing a counit. -/
 def CondensationMonad.withUnit (m : CondensationMonad e) (η : 𝟙 X ⟶ e)
     (left : η ▷ e ≫ m.mul = (λ_ e).hom) (right : e ◁ η ≫ m.mul = (ρ_ e).hom) :
-    SeparableMonad e where
-  monad := {
+    SeparableMonad e :=
+  letI alg : MonObj e := {
     one := η
     mul := m.mul
     one_mul := left
     mul_one := right
     mul_assoc := m.assoc }
-  comul := m.comul
-  bimodule := ⟨m.left_linear, m.right_linear⟩
-  special := m.special
+  ⟨alg, ⟨m.comul, ⟨m.left_linear, m.right_linear⟩, m.special⟩⟩
 
 /-- Separability of a monad is exactly existence of a 2-condensation
 structure with its prescribed multiplication. -/
@@ -77,7 +75,7 @@ theorem separable_iff_exists_condensationMonad (e : X ⟶ X) [m : MonObj e] :
     IsSeparableAlgebraObject e ↔ ∃ c : CondensationMonad e, c.mul = m.mul := by
   constructor
   · rintro ⟨d, lin, sp⟩
-    exact ⟨(SeparableMonad.mk m d lin sp).toCondensationMonad, rfl⟩
+    exact ⟨(SeparableMonad.mk m ⟨d, lin, sp⟩).toCondensationMonad, rfl⟩
   · rintro ⟨c, eq⟩
     have l := c.left_linear
     have r := c.right_linear
@@ -106,28 +104,33 @@ def toCondensation : Condensation X Y where
   g := g
   retraction := ⟨a.section_, a.counit, a.section_counit⟩
 
-/-- The left unit law on `f ≫ g` is the left triangle whiskered by `g`. -/
-theorem one_mul : a.unit ▷ (f ≫ g) ≫ a.toCondensation.mul = (λ_ (f ≫ g)).hom := by
-  dsimp only [toCondensation, Condensation.mul]
-  calc
-    _ = 𝟙 _ ⊗≫ leftZigzag a.unit a.counit ▷ g ⊗≫ 𝟙 _ := by
-      dsimp only [leftZigzag]
-      bicategory
-    _ = _ := by rw [a.left_triangle]; bicategory
-
-/-- The right unit law on `f ≫ g` is the right triangle whiskered by `f`. -/
-theorem mul_one : (f ≫ g) ◁ a.unit ≫ a.toCondensation.mul = (ρ_ (f ≫ g)).hom := by
-  dsimp only [toCondensation, Condensation.mul]
-  calc
-    _ = 𝟙 _ ⊗≫ f ◁ rightZigzag a.unit a.counit ⊗≫ 𝟙 _ := by
-      dsimp only [rightZigzag]
-      bicategory
-    _ = _ := by rw [a.right_triangle]; bicategory
+/-- Forgetting the unit preserves the multiplication induced by the counit. -/
+theorem mul_eq : a.toCondensation.mul = a.toAdjunction.monadMulHom := by
+  dsimp only [toCondensation, Condensation.mul, Bicategory.Adjunction.monadMulHom]
+  bicategory
 
 /-- The monad of the adjunction has unit `a.unit`, multiplication given
 by the counit, and a bimodule section given by `a.section_`. -/
 def toSeparableMonad : SeparableMonad (f ≫ g) :=
-  a.toCondensation.toCondensationMonad.withUnit a.unit a.one_mul a.mul_one
+  a.toCondensation.toCondensationMonad.withUnit a.unit
+    (by
+      change a.unit ▷ (f ≫ g) ≫ a.toCondensation.mul = _
+      rw [a.mul_eq]
+      exact a.toAdjunction.unit_whiskerRight_monadMulHom)
+    (by
+      change (f ≫ g) ◁ a.unit ≫ a.toCondensation.mul = _
+      rw [a.mul_eq]
+      exact a.toAdjunction.whiskerLeft_unit_monadMulHom)
+
+/-- A section of the counit produces a bimodule section of monad multiplication. -/
+theorem _root_.CategoryTheory.Bicategory.Adjunction.isSeparable_of_counit_section
+    (adj : Bicategory.Adjunction f g) {s : 𝟙 Y ⟶ g ≫ f} (hs : s ≫ adj.counit = 𝟙 _) :
+    letI := adj.toMonObj
+    IsSeparableAlgebraObject (f ≫ g) := by
+  let _ := adj.toMonObj
+  let a : SeparableAdjunction f g := ⟨adj, s, hs⟩
+  exact (separable_iff_exists_condensationMonad _).2
+    ⟨a.toCondensation.toCondensationMonad, a.mul_eq⟩
 
 end SeparableAdjunction
 
@@ -140,42 +143,47 @@ structure SeparableSplitting (m : MonObj e) where
   f : X ⟶ target
   /-- The right adjoint out of the splitting object. -/
   g : target ⟶ X
-  /-- A choice of adjunction with a split counit. -/
-  adj : SeparableAdjunction f g
-  /-- The underlying comparison `f ≫ g ≅ e`. -/
-  iso : f ≫ g ≅ e
-  /-- The comparison respects the units. -/
-  unit : adj.unit ≫ iso.hom = m.one
-  /-- The comparison respects the multiplications. -/
-  mul : adj.toCondensation.mul ≫ iso.hom = iso.hom ▷ (f ≫ g) ≫ e ◁ iso.hom ≫ m.mul
+  /-- The comparison as a splitting of the underlying monad. -/
+  splitting : @MonadSplitting B _ X target e m f g
+  /-- A chosen section of the counit. -/
+  split : SplitEpi splitting.adj.counit
 
-/-- A monad with a separable splitting is separable. Transport the
-whiskered section of the counit through the comparison isomorphism. -/
-theorem SeparableSplitting.isSeparable {m : MonObj e} (s : SeparableSplitting m) :
-    letI := m; IsSeparableAlgebraObject e := by
-  let := m
-  let := s.adj.toSeparableMonad.monad
-  let : IsMonHom s.iso.hom := {
-    one_hom := s.unit
-    mul_hom := by
-      change s.adj.toCondensation.mul ≫ s.iso.hom =
-        (s.iso.hom ▷ (s.f ≫ s.g) ≫ e ◁ s.iso.hom) ≫ m.mul
-      rw [Category.assoc, s.mul] }
-  exact IsSeparableAlgebraObject.of_iso s.iso s.adj.toSeparableMonad.isSeparable
+namespace SeparableSplitting
+variable {m : MonObj e}
+
+/-- Package a separable adjunction that realizes a given multiplication. -/
+def ofAdjunction (m : MonObj e) (a : SeparableAdjunction f g) (i : f ≫ g ≅ e)
+    (h : a.toCondensation.mul ≫ i.hom = i.hom ▷ (f ≫ g) ≫ e ◁ i.hom ≫ m.mul) :
+    SeparableSplitting m :=
+  letI := m
+  ⟨Y, f, g, ⟨a.toAdjunction, i, by rw [a.mul_eq] at h; exact h⟩,
+    ⟨a.section_, a.section_counit⟩⟩
+
+variable (s : SeparableSplitting m)
+
+/-- The adjunction with its specified section of the counit. -/
+def adj : SeparableAdjunction s.f s.g :=
+  letI := m
+  SeparableAdjunction.ofSplitEpi s.splitting.adj s.split
+
+include s in
+/-- Transport the bimodule section of the induced monad through the comparison. -/
+theorem isSeparable : letI := m; IsSeparableAlgebraObject e := by
+  let _ := m
+  let _ := s.splitting.adj.toMonObj
+  let _ := s.splitting.isMonHom
+  exact IsSeparableAlgebraObject.of_iso s.splitting.ψ
+    (s.splitting.adj.isSeparable_of_counit_section s.split.id)
+
+end SeparableSplitting
 
 /-- A separable adjunction splits its own monad by the identity isomorphism. -/
 def SeparableAdjunction.splitting (a : SeparableAdjunction f g) :
-    SeparableSplitting a.toSeparableMonad.monad where
-  target := Y
-  f := f
-  g := g
-  adj := a
-  iso := Iso.refl _
-  unit := Category.comp_id _
-  mul := by
+    SeparableSplitting a.toSeparableMonad.monad :=
+  .ofAdjunction _ a (Iso.refl _) (by
     change a.toCondensation.mul ≫ 𝟙 (a.toCondensation.f ≫ a.toCondensation.g) =
       𝟙 (f ≫ g) ▷ (f ≫ g) ≫ (f ≫ g) ◁ 𝟙 (f ≫ g) ≫ a.toCondensation.mul
     dsimp only [toCondensation]
-    rw [Category.comp_id, id_whiskerRight, whiskerLeft_id, Category.id_comp, Category.id_comp]
+    rw [Category.comp_id, id_whiskerRight, whiskerLeft_id, Category.id_comp, Category.id_comp])
 
 end CatLib.TwoCategory

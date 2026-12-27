@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Module.SeparabilitySection
 /-
 Every object of a finite semisimple 2-category is a retract of one object.
 -/
@@ -86,20 +87,14 @@ def retractIdMonObj (hiq : i ≫ q = 𝟙 p) : MonObj p where
 /-- A retract of an identity 1-morphism is a separable monad. -/
 theorem isSeparableMonad_retractId (hiq : i ≫ q = 𝟙 p) :
     letI := retractIdMonObj hiq
-    IsSeparableMonad p := by
+    CatLib.IsSeparableAlgebraObject p := by
   let _ := retractIdMonObj hiq
   have h₁ := retractId_mul_hom_inv hiq
   have h₂ : ((ρ_ p).inv ≫ p ◁ q) ≫ (p ◁ i ≫ (ρ_ p).hom) = 𝟙 p := by
     rw [Category.assoc]
     erw [(retractIdMonObj hiq).mul_one]
     exact Iso.inv_hom_id _
-  have h₃ : (α_ p p p).inv ≫ (p ◁ i ≫ (ρ_ p).hom) ▷ p = p ◁ (p ◁ i ≫ (ρ_ p).hom) := by
-    rw [retractId_mul_assoc_aux, retractId_mul_eq hiq]
-  refine ⟨(ρ_ p).inv ≫ p ◁ q, ?_, ?_, h₂⟩
-  · change (p ◁ i ≫ (ρ_ p).hom) ≫ _ = _ ≫ _ ≫ (p ◁ i ≫ (ρ_ p).hom) ▷ p
-    rw [h₁, h₃, ← whiskerLeft_comp, h₂, whiskerLeft_id]
-  · change (p ◁ i ≫ (ρ_ p).hom) ≫ _ = _ ≫ _ ≫ p ◁ (p ◁ i ≫ (ρ_ p).hom)
-    rw [h₁, ← h₃, Iso.hom_inv_id_assoc, ← comp_whiskerRight, h₂, id_whiskerRight]
+  exact CatLib.IsSeparableAlgebraObject.of_mul_inverse ((ρ_ p).inv ≫ p ◁ q) h₁ h₂
 
 end Retract
 

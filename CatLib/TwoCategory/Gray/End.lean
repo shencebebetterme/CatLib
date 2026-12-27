@@ -31,7 +31,7 @@ def onEnd : EndMonoidal X ⥤ EndMonoidal (F.obj X) :=
 
 /-- The monoidal structure on `onEnd F X` has tensorator
 `(F.mapComp f g).inv` and unit `(F.mapId X).inv`. -/
-instance : (onEnd F X).Monoidal := Functor.CoreMonoidal.toMonoidal {
+def onEndCoreMonoidal : (onEnd F X).CoreMonoidal := {
   εIso := (F.mapId X).symm
   μIso := fun f g => (F.mapComp f g).symm
   μIso_hom_natural_left := fun {f g} η h => by
@@ -58,6 +58,8 @@ instance : (onEnd F X).Monoidal := Functor.CoreMonoidal.toMonoidal {
       (F.mapComp f (𝟙 X)).inv ≫ F.map₂ (ρ_ f).hom
     rw [F.map₂_right_unitor, Iso.inv_hom_id_assoc, ← Category.assoc, ← whiskerLeft_comp,
       Iso.inv_hom_id, whiskerLeft_id, Category.id_comp] }
+
+instance : (onEnd F X).Monoidal := (onEndCoreMonoidal F X).toMonoidal
 
 @[simp] theorem onEnd_μ (f g : X ⟶ X) :
     Functor.LaxMonoidal.μ (onEnd F X) f g = (F.mapComp f g).inv := rfl

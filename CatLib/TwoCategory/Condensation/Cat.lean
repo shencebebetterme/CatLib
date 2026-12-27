@@ -82,7 +82,7 @@ def toSeparableMonad : SeparableMonad (T : C ⥤ C).toCatHom :=
 
 /-- At `X` the induced coproduct is the specified `s.sectionMap.app X`. -/
 @[simp] theorem toSeparableMonad_comul (X : C) :
-    s.toSeparableMonad.comul.toNatTrans.app X = s.sectionMap.app X := by
+    s.toSeparableMonad.toCondensationMonad.comul.toNatTrans.app X = s.sectionMap.app X := by
   change s.freeAdjunction.toCondensation.comul.toNatTrans.app X = _
   rw [Condensation.comul_eq]
   simp [SeparableAdjunction.toCondensation, freeAdjunction, counitSection, freeRetract]
@@ -127,8 +127,8 @@ def toMonad : Monad C where
 /-- The two bicategorical Frobenius laws and the special law give
 precisely a bimodule section for the ordinary monad. -/
 def toMonadSeparation : MonadSeparation s.toMonad where
-  sectionMap := s.comul.toNatTrans
-  section_mul X := congr($(s.special).toNatTrans.app X)
+  sectionMap := s.toCondensationMonad.comul.toNatTrans
+  section_mul X := congr($(s.toCondensationMonad.special).toNatTrans.app X)
   left_linear X := by
     simpa [toCondensationMonad, toMonad] using
       congr($(s.toCondensationMonad.right_linear).toNatTrans.app X)
@@ -141,7 +141,7 @@ end
 variable {C : Cat.{v, max u v}} {e : C ⟶ C} (s : SeparableMonad e)
 
 /-- Any separable monad in `Cat` splits through `s.toMonad.Algebra`, with
-compatibility for `s.comul`. No completeness hypothesis on `C` is needed. -/
+compatibility for `s.toCondensationMonad.comul`. No completeness hypothesis on `C` is needed. -/
 def splittingInCat : s.toCondensationMonad.Splitting where
   target := Cat.of s.toMonad.Algebra
   condensation := s.toMonadSeparation.freeAdjunction.toCondensation
@@ -155,8 +155,8 @@ def splittingInCat : s.toCondensationMonad.Splitting where
     funext X
     exact s.toMonadSeparation.toSeparableMonad_mul X
   comul := by
-    change s.toMonadSeparation.toSeparableMonad.comul ≫ 𝟙 e ▷ e ≫ e ◁ 𝟙 e =
-      𝟙 e ≫ s.comul
+    change s.toMonadSeparation.toSeparableMonad.toCondensationMonad.comul ≫ 𝟙 e ▷ e ≫ e ◁ 𝟙 e =
+      𝟙 e ≫ s.toCondensationMonad.comul
     erw [id_whiskerRight, whiskerLeft_id, Category.id_comp, Category.comp_id, Category.id_comp]
     apply Cat.Hom₂.ext
     apply NatTrans.ext
@@ -169,7 +169,7 @@ theorem separable_iff_splits_in_cat (e : C ⟶ C) [m : MonObj e] :
     IsSeparableAlgebraObject e ↔ Nonempty (SeparableSplitting m) := by
   constructor
   · rintro ⟨d, lin, sp⟩
-    let t := SeparableMonad.mk m d lin sp
+    let t := SeparableMonad.mk m ⟨d, lin, sp⟩
     exact ⟨t.separableSplitting t.splittingInCat⟩
   · rintro ⟨s⟩
     exact s.isSeparable

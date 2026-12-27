@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Module.SeparableFunctor
 public import CatLib.CategoryTheory.Bicategory.IdempotentCompletion
 public import CatLib.CategoryTheory.Bicategory.MonoidalDelooping
 public import CatLib.TensorCategory.Existence
@@ -53,31 +54,30 @@ instance [IsIdempotentComplete A] (a b : MonoidalDelooping A) :
 
 namespace SeparableMonad
 
+/-- The regular actions of the monad in the monoidal opposite.
+This changes only the monoidal instance on the endomorphism category. -/
+@[instance_reducible] def mopMonObj (P : SeparableMonad (MonoidalDelooping A)) :
+    MonObj (C := Aᴹᵒᵖ) P.p :=
+  let m := P.monObj
+  { one := m.one, mul := m.mul, one_mul := m.one_mul,
+    mul_one := m.mul_one, mul_assoc := m.mul_assoc }
+
 /-- The separable algebra in `A` of an object of the idempotent completion of the delooping of
 `A`: the 1-morphism of the separable monad, with its unit and multiplication. It is a separable
 algebra by `isSeparableAlgebra_algebra`.
 
 See more: douglas-reutter-fusion-2-categories-4-manifolds p.25
 Convention: the delooping composes X and then Y to Y ⊗ X, as in Y ∘ X; separability is a property, that some bimodule section of the multiplication exists, so a separable algebra is given by its underlying algebra, a Mon; every value is separable, by isSeparableAlgebra_algebra beside it. -/
-def algebra (P : SeparableMonad (MonoidalDelooping A)) : Mon A where
-  X := MonoidalOpposite.unmop (C := A) P.p
-  mon :=
-    { one := Quiver.Hom.unmop (C := A) η[P.p]
-      mul := Quiver.Hom.unmop (C := A) μ[P.p]
-      one_mul := congrArg Quiver.Hom.unmop (MonObj.mul_one P.p)
-      mul_one := congrArg Quiver.Hom.unmop (MonObj.one_mul P.p)
-      mul_assoc := by
-        have h := congrArg Quiver.Hom.unmop (MonObj.mul_assoc P.p)
-        exact ((Iso.inv_comp_eq _).1 h.symm) }
+def algebra (P : SeparableMonad (MonoidalDelooping A)) : Mon A :=
+  (MonObj.mopEquiv A).inverse.obj (@Mon.mk Aᴹᵒᵖ _ _ P.p P.mopMonObj)
 
 /-- The algebra of an object is separable: a bimodule section of the multiplication of the
 monad is one of the multiplication of the algebra. -/
 theorem isSeparableAlgebra_algebra (P : SeparableMonad (MonoidalDelooping A)) :
-    CatLib.IsSeparableAlgebraObject P.algebra.X := by
-  obtain ⟨Δ⟩ := P.separable
-  exact ⟨Quiver.Hom.unmop (C := A) Δ.sec,
-    ⟨congrArg Quiver.Hom.unmop Δ.mul_sec_cod, congrArg Quiver.Hom.unmop Δ.mul_sec_dom⟩,
-    congrArg Quiver.Hom.unmop Δ.sec_mul⟩
+    CatLib.IsSeparableAlgebraObject P.algebra.X :=
+  @CatLib.IsSeparableAlgebraObject.unmop A _ _ P.p P.mopMonObj (by
+    obtain ⟨d, ⟨hl, hr⟩, hs⟩ := P.separable
+    exact ⟨d, ⟨hl, hr⟩, hs⟩)
 
 /-- The `Q`-`P`-bimodule in `A` of a 1-morphism `P ⟶ Q` of the idempotent completion of the
 delooping of `A`: its underlying object, the monad of `Q` acting from the left and that of `P`

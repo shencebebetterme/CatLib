@@ -193,7 +193,7 @@ theorem free_comp_forget : P.free.comp P.forget = Hom.whole P.fn :=
     rw [horiz_arr_id, arr_id_horiz, vert_arr])
 
 /-- The multiplication of the monad of the adjunction. -/
-theorem cell_adjunctionMul : cell (adjunctionMul P.adjunction).1 = cell P.mul := by
+theorem cell_adjunctionMul : cell (P.adjunction.monadMulHom).1 = cell P.mul := by
   have h {F : Hom (whole P.obj) P} {G G' : Hom P (whole P.obj)} (e : G = G') :
       Hom.whiskerLeft F (eqToHom e) = eqToHom (congrArg F.comp e) := (core B).left_eqToHom F e
   change cell (eqToHom (Hom.comp_assoc _ _ _) ≫
@@ -210,7 +210,7 @@ theorem cell_adjunctionMul : cell (adjunctionMul P.adjunction).1 = cell P.mul :=
   simp only [P.one_eq, Strict.id_comp, vert_arr, arr_vert_of P.sq_eq.symm]
 
 /-- A separable monad as a splitting. -/
-abbrev ofMonad {x : B} (q : x ⟶ x) [MonObj q] (h : IsSeparableMonad q) : Splitting B where
+abbrev ofMonad {x : B} (q : x ⟶ x) [MonObj q] (h : CatLib.IsSeparableAlgebraObject q) : Splitting B where
   obj := x
   one := 𝟙 x
   one_eq := rfl
@@ -231,7 +231,9 @@ abbrev ofMonad {x : B} (q : x ⟶ x) [MonObj q] (h : IsSeparableMonad q) : Split
     rw [← cell_whiskerLeft, ← cell_whiskerRight, ← cell_comp, ← cell_comp, h,
       Strict.associator_eqToIso, eqToIso.hom, cell_eqToHom_comp]
   separable := by
-    obtain ⟨c, h₁, h₂, h₃⟩ := h
+    obtain ⟨c, ⟨h₁, h₂⟩, h₃⟩ := h
+    change monadMul q ≫ c = q ◁ c ≫ (α_ q q q).inv ≫ monadMul q ▷ q at h₁
+    change monadMul q ≫ c = c ▷ q ≫ (α_ q q q).hom ≫ q ◁ monadMul q at h₂
     rw [Strict.associator_eqToIso] at h₁ h₂
     refine ⟨c, ?_, ?_, ?_⟩
     · rw [← cell_comp]
@@ -260,7 +262,7 @@ theorem cell_mapMul {x : B} (q : x ⟶ x) [MonObj q] :
   exact arr_vert _
 
 /-- A separable monad splits through the object that it gives. -/
-theorem splitsThrough_ofMonad {x : B} (q : x ⟶ x) [MonObj q] (h : IsSeparableMonad q) :
+theorem splitsThrough_ofMonad {x : B} (q : x ⟶ x) [MonObj q] (h : CatLib.IsSeparableAlgebraObject q) :
     SplitsThrough ((CatLib.TwoCategory.WeakEquivalence.toPseudofunctor (wholeFun B)).map q)
       (mapMul (CatLib.TwoCategory.WeakEquivalence.toPseudofunctor (wholeFun B)) (monadMul q))
         (ofMonad q h) := by

@@ -326,7 +326,7 @@ variable (k A) in
 theorem separableMonadsSplit :
     SeparableMonadsSplit (SemisimpleModuleCat.{v, max u v} k A) := by
   intro M p _ hp
-  obtain ⟨c, hdom, hcod, hsec⟩ := hp
+  obtain ⟨c, ⟨hdom, hcod⟩, hsec⟩ := hp
   have hsemi := isFiniteAbelian_and_isSemisimple_algebra c hdom hcod hsec
   let E : SemisimpleModuleCat.{v, max u v} k A :=
     { carrier := (FinSemisimpleLinCat.toMonad (underlyingMap p)).Algebra
@@ -383,8 +383,9 @@ theorem separableMonadsSplit :
         fun _ => (Category.comp_id _).trans (Category.id_comp _).symm) fun m a => by
           change 𝟙 _ ⊵ᵣ a ≫ μᵣ p.functor m a = (𝟙 _ ≫ μᵣ p.functor m a) ≫ 𝟙 _
           simp
-      unit_ψ := hom₂_ext fun X => Category.comp_id _
-      mul_ψ := hom₂_ext fun X => by
+      mul := by
+        simp only [Bicategory.Adjunction.monadMulHom, Category.assoc]
+        refine hom₂_ext fun X => ?_
         change 𝟙 _ ≫ 𝟙 _ ≫ (monadMul p).1.app X ≫ 𝟙 _ ≫ 𝟙 _ =
           p.functor.map (𝟙 _) ≫ 𝟙 _ ≫ (monadMul p).1.app X
         rw [p.functor.map_id]

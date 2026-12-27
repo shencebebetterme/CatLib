@@ -26,18 +26,7 @@ namespace CategoryTheory.Bicategory
 
 variable {B : Type u} [Bicategory.{w, v} B] {x y b : B} {p : b ⟶ b} [MonObj p]
 
-/-- The section of a separable monad is determined by the 2-morphism `Δ · u : 1 ⇒ P ∘ P`: it
-is that 2-morphism followed by the multiplication on the domain side. -/
-theorem SeparabilitySection.whiskerLeft_unit_sec (Δ : SeparabilitySection p) :
-    p ◁ monadUnit p ≫ p ◁ Δ.sec ≫ (α_ p p p).inv ≫ monadMul p ▷ p = (ρ_ p).hom ≫ Δ.sec := by
-  have h : p ◁ monadUnit p ≫ monadMul p = (ρ_ p).hom := MonObj.mul_one p
-  rw [← Δ.mul_sec_dom, reassoc_of% h]
-
-/-- The same with the multiplication on the codomain side. -/
-theorem SeparabilitySection.unit_whiskerRight_sec (Δ : SeparabilitySection p) :
-    monadUnit p ▷ p ≫ Δ.sec ▷ p ≫ (α_ p p p).hom ≫ p ◁ monadMul p = (λ_ p).hom ≫ Δ.sec := by
-  have h : monadUnit p ▷ p ≫ monadMul p = (λ_ p).hom := MonObj.one_mul p
-  rw [← Δ.mul_sec_cod, reassoc_of% h]
+open CatLib (SeparabilitySection)
 
 /-- The idempotent `e` of a pair of modules does not see on which of the two modules the monad
 acts: it coequalises the two actions `M ∘ P ∘ N ⇒ M ∘ N`. -/
@@ -69,7 +58,7 @@ theorem relIdem_coequalizes (Δ : SeparabilitySection p) (N : MonadLMod x p)
       _ = N.X ◁ (((ρ_ p).inv ≫ p ◁ monadUnit p ≫ p ◁ Δ.sec ≫ (α_ p p p).inv ≫
           monadMul p ▷ p) ▷ M.X) ≫ N.X ◁ (α_ p p M.X).hom ≫ (α_ N.X p (p ≫ M.X)).inv ≫
           N.actCod ▷ (p ≫ M.X) ≫ N.X ◁ M.actDom := by bicategory
-      _ = _ := by rw [Δ.whiskerLeft_unit_sec]; bicategory
+      _ = _ := by erw [Δ.whiskerLeft_unit_sec, Iso.inv_hom_id_assoc]
   have hR : N.X ◁ M.actDom ≫ relIdem Δ N M =
       N.X ◁ (Δ.sec ▷ M.X) ≫ N.X ◁ (α_ p p M.X).hom ≫ (α_ N.X p (p ≫ M.X)).inv ≫
         N.actCod ▷ (p ≫ M.X) ≫ N.X ◁ M.actDom := by
@@ -80,7 +69,7 @@ theorem relIdem_coequalizes (Δ : SeparabilitySection p) (N : MonadLMod x p)
       _ = N.X ◁ ((λ_ (p ≫ M.X)).inv ≫ monadUnit p ▷ (p ≫ M.X) ≫ Δ.sec ▷ (p ≫ M.X) ≫
           (α_ p p (p ≫ M.X)).hom ≫ p ◁ p ◁ M.actDom) ≫
           (α_ N.X p (p ≫ M.X)).inv ≫ N.actCod ▷ (p ≫ M.X) ≫ N.X ◁ M.actDom := by
-          rw [leftUnitor_inv_naturality_assoc, whisker_exchange_assoc,
+          erw [leftUnitor_inv_naturality_assoc, whisker_exchange_assoc,
             whisker_exchange_assoc, associator_naturality_right]
       _ = N.X ◁ ((λ_ (p ≫ M.X)).inv ≫ monadUnit p ▷ (p ≫ M.X) ≫ Δ.sec ▷ (p ≫ M.X) ≫
           (α_ p p (p ≫ M.X)).hom) ≫ (α_ N.X p (p ≫ (p ≫ M.X))).inv ≫
@@ -113,7 +102,7 @@ theorem relIdem_coequalizes (Δ : SeparabilitySection p) (N : MonadLMod x p)
       _ = N.X ◁ (((λ_ p).inv ≫ monadUnit p ▷ p ≫ Δ.sec ▷ p ≫ (α_ p p p).hom ≫
           p ◁ monadMul p) ▷ M.X) ≫ N.X ◁ (α_ p p M.X).hom ≫ (α_ N.X p (p ≫ M.X)).inv ≫
           N.actCod ▷ (p ≫ M.X) ≫ N.X ◁ M.actDom := by bicategory
-      _ = _ := by rw [Δ.unit_whiskerRight_sec]; bicategory
+      _ = _ := by erw [Δ.unit_whiskerRight_sec, Iso.inv_hom_id_assoc]
   rw [hL, hR]
 
 /-- The idempotent `e` fixes every 2-morphism out of `M ∘ N` that coequalises the two actions
@@ -181,7 +170,7 @@ theorem relIdem_naturality_right (Δ : SeparabilitySection p) (N : MonadLMod x p
     _ = N.X ◁ (θ.hom ≫ (λ_ M'.X).inv ≫ monadUnit p ▷ M'.X ≫ Δ.sec ▷ M'.X ≫
           (α_ p p M'.X).hom) ≫
           (α_ N.X p (p ≫ M'.X)).inv ≫ N.actCod ▷ (p ≫ M'.X) ≫ N.X ◁ M'.actDom := by
-        rw [leftUnitor_inv_naturality_assoc, whisker_exchange_assoc, whisker_exchange_assoc,
+        erw [leftUnitor_inv_naturality_assoc, whisker_exchange_assoc, whisker_exchange_assoc,
           associator_naturality_right]
     _ = N.X ◁ θ.hom ≫ relIdem Δ N M' := by
         rw [relIdem]; simp only [whiskerLeft_comp, Category.assoc]

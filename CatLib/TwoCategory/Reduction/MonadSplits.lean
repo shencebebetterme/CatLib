@@ -31,7 +31,7 @@ multiplication. -/
 def SplitsThrough {a : B} (t : a ⟶ a) (m : t ≫ t ⟶ t) (c : B) : Prop :=
   ∃ (l : a ⟶ c) (r : c ⟶ a) (adj : Bicategory.Adjunction l r),
     (∃ s : 𝟙 c ⟶ r ≫ l, s ≫ adj.counit = 𝟙 (𝟙 c)) ∧
-      ∃ ψ : l ≫ r ≅ t, adjunctionMul adj ≫ ψ.hom = ψ.hom ▷ (l ≫ r) ≫ t ◁ ψ.hom ≫ m
+      ∃ ψ : l ≫ r ≅ t, adj.monadMulHom ≫ ψ.hom = ψ.hom ▷ (l ≫ r) ≫ t ◁ ψ.hom ≫ m
 
 section Map
 
@@ -82,11 +82,11 @@ def mapAdjunction : Bicategory.Adjunction (F.map l) (F.map r) where
 
 /-- The monad of the image of an adjunction has the image multiplication. -/
 theorem map_adjunctionMul :
-    adjunctionMul (mapAdjunction F adj) =
+    (mapAdjunction F adj).monadMulHom =
       (F.mapComp l r).inv ▷ (F.map l ≫ F.map r) ≫ F.map (l ≫ r) ◁ (F.mapComp l r).inv ≫
-        mapMul F (adjunctionMul adj) ≫ (F.mapComp l r).hom := by
+        mapMul F (adj.monadMulHom) ≫ (F.mapComp l r).hom := by
   rw [← whisker_exchange_assoc, mapMul]
-  simp [adjunctionMul, mapAdjunction, F.map₂_whisker_left, F.map₂_whisker_right,
+  simp [Bicategory.Adjunction.monadMulHom, mapAdjunction, F.map₂_whisker_left, F.map₂_whisker_right,
     F.map₂_associator, F.map₂_left_unitor, map₂_associator_inv']
 
 end Map
@@ -145,8 +145,8 @@ theorem SplitsThrough.conj {a a' c : B} {t : a ⟶ a} {m : t ≫ t ⟶ t} {u : a
       _ = s ≫ adj.counit := by rw [hs₀]; bicategory
       _ = _ := hs
   · calc _ = 𝟙 _ ⊗≫ (u ≫ l ≫ r) ◁ adj₀.counit ▷ (l ≫ r ≫ v) ⊗≫
-            u ◁ (adjunctionMul adj ≫ ψ.hom) ▷ v ⊗≫ 𝟙 _ := by
-          simp only [adjunctionMul, Bicategory.Adjunction.comp, Bicategory.Adjunction.compCounit]
+            u ◁ (adj.monadMulHom ≫ ψ.hom) ▷ v ⊗≫ 𝟙 _ := by
+          simp only [Bicategory.Adjunction.monadMulHom, Bicategory.Adjunction.comp, Bicategory.Adjunction.compCounit]
           simp only [Iso.trans_hom, whiskerLeftIso_hom, whiskerRightIso_hom, Iso.symm_hom]
           bicategory
       _ = 𝟙 _ ⊗≫ u ◁ ((l ≫ r) ◁ (adj₀.counit ▷ (l ≫ r)) ≫
@@ -253,68 +253,6 @@ theorem isEquivalence_app (e : Bicategory.Equivalence F G) (a : B) :
 
 end Trans
 
-section Monad
-
-variable {a : B} (p : a ⟶ a) [MonObj p]
-
-/-- The image of a monad is a monad. -/
-@[reducible]
-def mapMonad : MonObj (F.map p) where
-  one := (F.mapId a).inv ≫ F.map₂ (monadUnit p)
-  mul := mapMul F (monadMul p)
-  one_mul := by
-    have h : monadUnit p ▷ p ≫ monadMul p = (λ_ p).hom := MonObj.one_mul p
-    have h' := congrArg F.map₂ h
-    simp only [PrelaxFunctor.map₂_comp, F.map₂_whisker_right, F.map₂_left_unitor,
-      Category.assoc, cancel_epi] at h'
-    change ((F.mapId a).inv ≫ F.map₂ (monadUnit p)) ▷ F.map p ≫ mapMul F (monadMul p) =
-      (λ_ (F.map p)).hom
-    rw [comp_whiskerRight, Category.assoc, mapMul, h', inv_hom_whiskerRight_assoc]
-  mul_one := by
-    have h : p ◁ monadUnit p ≫ monadMul p = (ρ_ p).hom := MonObj.mul_one p
-    have h' := congrArg F.map₂ h
-    simp only [PrelaxFunctor.map₂_comp, F.map₂_whisker_left, F.map₂_right_unitor,
-      Category.assoc, cancel_epi] at h'
-    change F.map p ◁ ((F.mapId a).inv ≫ F.map₂ (monadUnit p)) ≫ mapMul F (monadMul p) =
-      (ρ_ (F.map p)).hom
-    rw [Bicategory.whiskerLeft_comp, Category.assoc, mapMul, h', whiskerLeft_inv_hom_assoc]
-  mul_assoc := by
-    have h : monadMul p ▷ p ≫ monadMul p = (α_ p p p).hom ≫ p ◁ monadMul p ≫ monadMul p :=
-      MonObj.mul_assoc p
-    have h' := congrArg F.map₂ h
-    simp only [PrelaxFunctor.map₂_comp, F.map₂_whisker_left, F.map₂_whisker_right,
-      F.map₂_associator, Category.assoc, Iso.inv_hom_id_assoc, cancel_epi] at h'
-    change mapMul F (monadMul p) ▷ F.map p ≫ mapMul F (monadMul p) =
-      (α_ (F.map p) (F.map p) (F.map p)).hom ≫ F.map p ◁ mapMul F (monadMul p) ≫
-        mapMul F (monadMul p)
-    simp only [mapMul, comp_whiskerRight, Bicategory.whiskerLeft_comp, Category.assoc]
-    rw [← cancel_epi ((F.mapComp p p).hom ▷ F.map p), hom_inv_whiskerRight_assoc, h']
-
-/-- The image of a separable monad is separable. -/
-theorem mapSection (Δ : SeparabilitySection p) :
-    letI := mapMonad F p
-    Nonempty (SeparabilitySection (F.map p)) := by
-  let _ := mapMonad F p
-  refine ⟨⟨F.map₂ Δ.sec ≫ (F.mapComp p p).hom, ?_, ?_, ?_⟩⟩
-  · change _ ≫ (F.mapComp p p).inv ≫ F.map₂ (monadMul p) = _
-    rw [Category.assoc, Iso.hom_inv_id_assoc, ← F.map₂_comp, Δ.sec_mul, F.map₂_id]
-  · have h := congrArg F.map₂ Δ.mul_sec_dom
-    simp only [PrelaxFunctor.map₂_comp, F.map₂_whisker_left, F.map₂_whisker_right,
-      map₂_associator_inv', Category.assoc, Iso.inv_hom_id_assoc] at h
-    change mapMul F (monadMul p) ≫ _ = _ ◁ _ ≫ _ ≫ mapMul F (monadMul p) ▷ _
-    simp only [mapMul, comp_whiskerRight, Bicategory.whiskerLeft_comp, Category.assoc]
-    rw [reassoc_of% h]
-    simp
-  · have h := congrArg F.map₂ Δ.mul_sec_cod
-    simp only [PrelaxFunctor.map₂_comp, F.map₂_whisker_left, F.map₂_whisker_right,
-      F.map₂_associator, Category.assoc, Iso.inv_hom_id_assoc] at h
-    change mapMul F (monadMul p) ≫ _ = _ ▷ _ ≫ _ ≫ _ ◁ mapMul F (monadMul p)
-    simp only [mapMul, comp_whiskerRight, Bicategory.whiskerLeft_comp, Category.assoc]
-    rw [reassoc_of% h]
-    simp
-
-end Monad
-
 section Uniqueness
 
 variable {k : Type w} [Field k] [∀ a b : B, Preadditive (a ⟶ b)]
@@ -332,8 +270,8 @@ theorem SplitsThrough.nonempty_equivalence
       inv := ψ.hom ≫ ψ'.inv
       hom_inv_id := by change (ψ'.hom ≫ ψ.inv) ≫ ψ.hom ≫ ψ'.inv = 𝟙 (l' ≫ r'); simp
       inv_hom_id := by change (ψ.hom ≫ ψ'.inv) ≫ ψ'.hom ≫ ψ.inv = 𝟙 (l ≫ r); simp }
-  have hmul : adjunctionMul adj' ≫ ψ'.hom ≫ ψ.inv =
-      ((l' ≫ r') ◁ (ψ'.hom ≫ ψ.inv) ≫ (ψ'.hom ≫ ψ.inv) ▷ (l ≫ r)) ≫ adjunctionMul adj := by
+  have hmul : adj'.monadMulHom ≫ ψ'.hom ≫ ψ.inv =
+      ((l' ≫ r') ◁ (ψ'.hom ≫ ψ.inv) ≫ (ψ'.hom ≫ ψ.inv) ▷ (l ≫ r)) ≫ adj.monadMulHom := by
     rw [reassoc_of% hψ', ← cancel_mono ψ.hom]
     simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id, hψ, Bicategory.whiskerLeft_comp,
       comp_whiskerRight]

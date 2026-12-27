@@ -29,7 +29,7 @@ structure SeparableMonad where
   /-- The unit and the multiplication, with the monad laws. -/
   [monObj : MonObj p]
   /-- A bimodule section of the multiplication exists; no section is part of the data. -/
-  separable : Nonempty (SeparabilitySection p)
+  separable : CatLib.IsSeparableAlgebraObject p
 
 /-- The monad structure of a separable monad. -/
 instance (P : SeparableMonad B) : MonObj P.p := P.monObj
@@ -61,7 +61,7 @@ section `Δ` of the monad in the middle: a splitting `π`, `ι` of the idempoten
 See more: douglas-reutter-fusion-2-categories-4-manifolds p.101
 See more: douglas-reutter-fusion-2-categories-4-manifolds p.25 -/
 structure RelativeComposite {a b c : B} {p : a ⟶ a} [MonObj p] {q : b ⟶ b} [MonObj q]
-    {r : c ⟶ c} [MonObj r] (Δ : SeparabilitySection q) (M : MonadBimod p q)
+    {r : c ⟶ c} [MonObj r] (Δ : CatLib.SeparabilitySection q) (M : MonadBimod p q)
     (N : MonadBimod q r) (K : MonadBimod p r) where
   /-- The projection onto the relative composite. -/
   π : M.X ≫ N.X ⟶ K.X

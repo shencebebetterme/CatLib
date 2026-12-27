@@ -3,6 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Module.SeparableFunctor
+public import CatLib.TwoCategory.Gray.End
 /-
 Finite semisimplicity along equivalences of linear 2-categories.
 -/
@@ -109,17 +111,12 @@ include he hs in
 /-- Separable monads split when those of the target do. -/
 theorem separableMonadsSplit_of_equivalence (hC : SeparableMonadsSplit C) :
     SeparableMonadsSplit B := by
-  rintro a p _ ⟨sec, hd, hc, hsec⟩
-  let _ := mapMonad F p
-  obtain ⟨Δ⟩ := mapSection F p ⟨sec, hsec, hd, hc⟩
-  obtain ⟨x, l, r, S, hS⟩ := hC (F.obj a) (F.map p)
-    ⟨Δ.sec, Δ.mul_sec_dom, Δ.mul_sec_cod, Δ.sec_mul⟩
+  intro a p m hp
+  let E := CatLib.TwoCategory.Gray.onEnd F a
+  let _ : MonObj (F.map p) := E.monObjObj p
+  obtain ⟨x, l, r, S, hS⟩ := hC (F.obj a) (F.map p) (hp.map E p)
   have h₀ : SplitsThrough (F.map p) (mapMul F (monadMul p)) x :=
-    ⟨l, r, S.adj, ⟨section_ S.adj.counit, IsSplitEpi.id _⟩, S.ψ,
-      by
-        have h := S.mul_ψ
-        change _ = _ ≫ _ ≫ mapMul F (monadMul p) at h
-        simpa [adjunctionMul] using h⟩
+    ⟨l, r, S.adj, ⟨section_ S.adj.counit, IsSplitEpi.id _⟩, S.ψ, S.mul⟩
   obtain ⟨G, -, θ, θ', ⟨u⟩, ⟨c⟩⟩ := isEquivalence F he hs
   have h₁ := h₀.map G
   rw [← mapMul_comp] at h₁

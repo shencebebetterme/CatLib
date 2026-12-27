@@ -29,7 +29,7 @@ variable {k : Type w} [Field k] {P : Type u} [SmallCategory P] (D : TwoDiagram.{
 theorem TwoDiagram.separableMonadsSplit
     (h : ∀ p (x y : D.cat p), IsIdempotentComplete (x ⟶ y))
     (h' : ∀ p, SeparableMonadsSplit (D.cat p)) : SeparableMonadsSplit D.Section := by
-  intro L T _ ⟨sec, h₁, h₂, h₃⟩
+  intro L T _ ⟨sec, ⟨h₁, h₂⟩, h₃⟩
   have hS (p : P) : ∃ (b : D.cat p) (l : L.obj p ⟶ b),
       Nonempty (Codescent (mulApp (monadMul T) p) (oneApp (monadUnit T) p) l) := by
     let : MonObj (T.app p) :=
@@ -39,7 +39,7 @@ theorem TwoDiagram.separableMonadsSplit
         mul_one := congrArg (fun η => Section.Hom₂.app η p) (MonObj.mul_one T)
         mul_assoc := congrArg (fun η => Section.Hom₂.app η p) (MonObj.mul_assoc T) }
     obtain ⟨b, l, r, S, hS⟩ := h' p (L.obj p) (T.app p) ⟨sec.app p,
-      congrArg (fun η => Section.Hom₂.app η p) h₁, congrArg (fun η => Section.Hom₂.app η p) h₂,
+      ⟨congrArg (fun η => Section.Hom₂.app η p) h₁, congrArg (fun η => Section.Hom₂.app η p) h₂⟩,
       congrArg (fun η => Section.Hom₂.app η p) h₃⟩
     exact ⟨b, l, ⟨Codescent.ofMonadSplitting S⟩⟩
   choose b l S' using hS
@@ -86,8 +86,9 @@ theorem TwoDiagram.separableMonadsSplit
   refine ⟨x, f, g,
     { adj := A
       ψ := ψ.symm
-      unit_ψ := Section.hom₂_ext fun p => (R p).unit_ψ (A' p) (hR p)
-      mul_ψ := Section.hom₂_ext fun p => by
+      mul := by
+        simp only [Bicategory.Adjunction.monadMulHom, Category.assoc]
+        refine Section.hom₂_ext fun p => ?_
         have := (R p).mul_ψ
         rw [← hR] at this
         exact this }, IsSplitEpi.mk' ⟨t', Section.hom₂_ext fun p => ?_⟩⟩

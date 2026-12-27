@@ -61,7 +61,7 @@ and form a finite semisimple category. -/
 theorem isMultifusion_of_retracts {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
     {D : LinearGrayCat.{u, u} k (Fin 1)} (a : D.hom 0 0) (h₁ : Linear.IsFiniteSemisimple k (a ⟶ a))
     (h₂ : ∀ f : a ⟶ a, HasAdjoints f) (h₃ : ∀ b c : D.hom 0 0, IsIdempotentComplete (b ⟶ c))
-    (h₄ : ∀ (p : a ⟶ a) [MonObj p], IsSeparableMonad p →
+    (h₄ : ∀ (p : a ⟶ a) [MonObj p], CatLib.IsSeparableAlgebraObject p →
       ∃ (b : D.hom 0 0) (l : a ⟶ b) (r : b ⟶ a) (S : MonadSplitting p l r), IsSplitEpi S.adj.counit)
     (h₅ : ∀ b : D.hom 0 0, ∃ (l : b ⟶ a) (r : a ⟶ b), Nonempty (Retract (𝟙 b) (l ≫ r)))
     (h₆ : ∃ z, D.IsDualPair a z) (h₇ : ∃ z, D.IsDualPair z a) : D.IsMultifusion := by
@@ -83,7 +83,7 @@ theorem IsDenseEmbedding.isMultifusion {k : Type u} [Field k] [IsAlgClosed k] [C
     (hΦ : IsDenseEmbedding Φ) (hD : D.IsMultifusion)
     (h₁ : ∀ y y' : D'.hom 0 0, IsIdempotentComplete (y ⟶ y'))
     (h₂ : ∀ (x : D.hom 0 0) (p : (Φ.obj 0 0 x : D'.hom 0 0) ⟶ Φ.obj 0 0 x) [MonObj p],
-      IsSeparableMonad p → ∃ (b : D'.hom 0 0) (l : Φ.obj 0 0 x ⟶ b) (r : b ⟶ Φ.obj 0 0 x)
+      CatLib.IsSeparableAlgebraObject p → ∃ (b : D'.hom 0 0) (l : Φ.obj 0 0 x ⟶ b) (r : b ⟶ Φ.obj 0 0 x)
         (S : MonadSplitting p l r), IsSplitEpi S.adj.counit) : D'.IsMultifusion := by
   obtain ⟨a, ha⟩ := hD.isFiniteSemisimpleTwoCategory.exists_forall_retract
   obtain ⟨⟨z, hz⟩, z', hz'⟩ := hD.hasDuals a
@@ -120,7 +120,7 @@ theorem IsBaseChange.isMultifusion [IsAlgClosed k] [CharZero k] [AdmitsMultifusi
     (h₁ : ∀ y y' : Y.toGrayCat.hom 0 0, IsIdempotentComplete (y ⟶ y'))
     (h₂ : ∀ (x : X.toGrayCat.hom 0 0)
       (p : (Φ.functor.obj 0 0 x : Y.toGrayCat.hom 0 0) ⟶ Φ.functor.obj 0 0 x) [MonObj p],
-      IsSeparableMonad p → ∃ (b : Y.toGrayCat.hom 0 0) (l : Φ.functor.obj 0 0 x ⟶ b)
+      CatLib.IsSeparableAlgebraObject p → ∃ (b : Y.toGrayCat.hom 0 0) (l : Φ.functor.obj 0 0 x ⟶ b)
         (r : b ⟶ Φ.functor.obj 0 0 x) (S : MonadSplitting p l r), IsSplitEpi S.adj.counit)
     (h₃ : ∀ y : Y.toGrayCat.hom 0 0, ∃ (x : X.toGrayCat.hom 0 0) (l : y ⟶ Φ.functor.obj 0 0 x)
       (r : (Φ.functor.obj 0 0 x : Y.toGrayCat.hom 0 0) ⟶ y), Nonempty (Retract (𝟙 y) (l ≫ r))) :

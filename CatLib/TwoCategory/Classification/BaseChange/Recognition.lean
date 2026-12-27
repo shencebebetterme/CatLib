@@ -113,7 +113,7 @@ variable [IsAlgClosed k] [CharZero k]
 /-- If the separable monads on `a` split, every finite semisimple module category of the
 1-endomorphisms of `a` consists of the 1-morphisms from `a` to an object. -/
 theorem exists_equivalence_homModule (h : ∀ b : B, Linear.IsFiniteSemisimple k (a ⟶ b))
-    (h' : ∀ (p : a ⟶ a) [MonObj p], IsSeparableMonad p →
+    (h' : ∀ (p : a ⟶ a) [MonObj p], CatLib.IsSeparableAlgebraObject p →
       ∃ (b : B) (l : a ⟶ b) (r : b ⟶ a) (S : MonadSplitting p l r), IsSplitEpi S.adj.counit)
     [MonoidalPreadditive (EndCat a)] [MonoidalLinear k (EndCat a)]
     [CatLib.AdmitsMultifusion k (EndCat a)]
@@ -151,7 +151,7 @@ of 1-endomorphisms is finite semisimple with adjoints and on which separable mon
 theorem isFiniteSemisimpleTwoCategory_of_retracts (a : B)
     (h₁ : Linear.IsFiniteSemisimple k (a ⟶ a)) (h₂ : ∀ f : a ⟶ a, HasAdjoints f)
     (h₃ : ∀ b c : B, IsIdempotentComplete (b ⟶ c))
-    (h₄ : ∀ (p : a ⟶ a) [MonObj p], IsSeparableMonad p →
+    (h₄ : ∀ (p : a ⟶ a) [MonObj p], CatLib.IsSeparableAlgebraObject p →
       ∃ (b : B) (l : a ⟶ b) (r : b ⟶ a) (S : MonadSplitting p l r), IsSplitEpi S.adj.counit)
     (h₅ : ∀ b : B, ∃ (l : b ⟶ a) (r : a ⟶ b), Nonempty (Retract (𝟙 b) (l ≫ r))) :
     IsFiniteSemisimpleTwoCategory B k := by

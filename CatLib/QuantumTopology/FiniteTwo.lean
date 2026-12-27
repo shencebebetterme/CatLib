@@ -26,23 +26,13 @@ set_option maxHeartbeats 1000000
 
 variable {B : Type*} [Bicategory B]
 
-/-- The two definitions put the section and the two module laws in
-different orders. -/
-theorem separableMonad_iff {X : B} (p : X ⟶ X) [MonObj p] :
-    IsSeparableMonad p ↔ IsSeparableAlgebraObject p :=
-  ⟨fun ⟨d,l,r,h⟩ => ⟨d,⟨l,r⟩,h⟩, fun ⟨d,⟨l,r⟩,h⟩ => ⟨d,l,r,h⟩⟩
-
 /-- Unital separable monads split by the original condensation, with
 a section of the counit. -/
 theorem IsCondensationComplete.separableMonadsSplit (h : IsCondensationComplete B) :
     SeparableMonadsSplit B := by
   intro X p m hp
-  obtain ⟨s⟩ := (h.separable_iff_splits p).mp ((separableMonad_iff p).mp hp)
-  refine ⟨s.target,s.f,s.g,
-    ⟨s.adj.toAdjunction,s.iso,s.unit,?_⟩,⟨⟨s.adj.section_,s.adj.section_counit⟩⟩⟩
-  refine Eq.trans ?_ s.mul
-  dsimp only [SeparableAdjunction.toCondensation, Condensation.mul]
-  bicategory
+  obtain ⟨s⟩ := (h.separable_iff_splits p).mp hp
+  exact ⟨s.target, s.f, s.g, s.splitting, IsSplitEpi.mk' s.split⟩
 
 variable [∀ X Y : B, Abelian (X ⟶ Y)]
 

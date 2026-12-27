@@ -65,39 +65,25 @@ variable {D : Type*} [Bicategory D] (F : MonoidalSingleObj A ⥤ᵖ D)
 
 /-- Read the monoidal action from a pseudofunctor on the delooping.
 Its tensorator is the inverse of the compositor. -/
-def loop : A ⥤ EndMonoidal (F.obj pt) := F.mapFunctor pt pt
+def loop : A ⥤ EndMonoidal (F.obj pt) := Gray.onEnd F pt
 
-instance : (loop F).Monoidal := Functor.CoreMonoidal.toMonoidal {
-  εIso := (F.mapId (MonoidalSingleObj.star A)).symm
-  μIso := fun f g => (F.mapComp f g).symm
-  μIso_hom_natural_left := fun {f g} η h => by
-    unfold loop
-    dsimp only [PrelaxFunctor.mapFunctor, Iso.symm_hom]
-    erw [F.map₂_whisker_right, Iso.inv_hom_id_assoc]
-    rfl
-  μIso_hom_natural_right := fun {f g} h η => by
-    unfold loop
-    dsimp only [PrelaxFunctor.mapFunctor, Iso.symm_hom]
-    erw [F.map₂_whisker_left, Iso.inv_hom_id_assoc]
-    rfl
-  associativity := fun f g h => by
-    unfold loop
-    dsimp only [PrelaxFunctor.mapFunctor, Iso.symm_hom]
-    erw [F.map₂_associator, Iso.inv_hom_id_assoc, ← Category.assoc, ← comp_whiskerRight,
-      Iso.inv_hom_id, id_whiskerRight, Category.id_comp]
-    rfl
-  left_unitality := fun f => by
-    unfold loop
-    dsimp only [PrelaxFunctor.mapFunctor, Iso.symm_hom]
-    erw [F.map₂_left_unitor, Iso.inv_hom_id_assoc, ← Category.assoc, ← comp_whiskerRight,
-      Iso.inv_hom_id, id_whiskerRight, Category.id_comp]
-    rfl
-  right_unitality := fun f => by
-    unfold loop
-    dsimp only [PrelaxFunctor.mapFunctor, Iso.symm_hom]
-    erw [F.map₂_right_unitor, Iso.inv_hom_id_assoc, ← Category.assoc, ← whiskerLeft_comp,
-      Iso.inv_hom_id, whiskerLeft_id, Category.id_comp]
-    rfl }
+instance : (loop F).Monoidal :=
+  let m := Gray.onEndCoreMonoidal F pt
+  Functor.CoreMonoidal.toMonoidal {
+    εIso := @Functor.CoreMonoidal.εIso
+      _ _ (instMonoidalCategoryHom pt) _ _ _ _ m
+    μIso := @Functor.CoreMonoidal.μIso
+      _ _ (instMonoidalCategoryHom pt) _ _ _ _ m
+    μIso_hom_natural_left := @Functor.CoreMonoidal.μIso_hom_natural_left
+      _ _ (instMonoidalCategoryHom pt) _ _ _ _ m
+    μIso_hom_natural_right := @Functor.CoreMonoidal.μIso_hom_natural_right
+      _ _ (instMonoidalCategoryHom pt) _ _ _ _ m
+    associativity := @Functor.CoreMonoidal.associativity
+      _ _ (instMonoidalCategoryHom pt) _ _ _ _ m
+    left_unitality := @Functor.CoreMonoidal.left_unitality
+      _ _ (instMonoidalCategoryHom pt) _ _ _ _ m
+    right_unitality := @Functor.CoreMonoidal.right_unitality
+      _ _ (instMonoidalCategoryHom pt) _ _ _ _ m }
 
 end
 

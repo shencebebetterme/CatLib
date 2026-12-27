@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Condensation.Separable
 /-
 The algebra of endomorphisms of an adjunction.
 -/
@@ -29,67 +30,23 @@ namespace CategoryTheory.Bicategory
 variable {B : Type u} [Bicategory.{w', v} B] {a b : B} {l : a ⟶ b} {r : b ⟶ a}
   (adj : Bicategory.Adjunction l r)
 
-/-- The multiplication of the monad of an adjunction. -/
-def adjunctionMul : (l ≫ r) ≫ l ≫ r ⟶ l ≫ r :=
-  (α_ l r (l ≫ r)).hom ≫ l ◁ (α_ r l r).inv ≫ l ◁ (adj.counit ▷ r) ≫ l ◁ (λ_ r).hom
-
-theorem adjunctionMul_one :
-    (l ≫ r) ◁ adj.unit ≫ adjunctionMul adj = (ρ_ (l ≫ r)).hom := by
-  calc _ = 𝟙 _ ⊗≫ l ◁ rightZigzag adj.unit adj.counit ⊗≫ 𝟙 _ := by
-        simp only [adjunctionMul]; bicategory
-    _ = _ := by rw [adj.right_triangle]; bicategory
-
-theorem adjunctionMul_one' :
-    adj.unit ▷ (l ≫ r) ≫ adjunctionMul adj = (λ_ (l ≫ r)).hom := by
-  calc _ = 𝟙 _ ⊗≫ leftZigzag adj.unit adj.counit ▷ r ⊗≫ 𝟙 _ := by
-        simp only [adjunctionMul]; bicategory
-    _ = _ := by rw [adj.left_triangle]; bicategory
-
-theorem adjunctionMul_assoc :
-    adjunctionMul adj ▷ (l ≫ r) ≫ adjunctionMul adj =
-      (α_ (l ≫ r) (l ≫ r) (l ≫ r)).hom ≫ (l ≫ r) ◁ adjunctionMul adj ≫ adjunctionMul adj := by
-  calc _ = 𝟙 _ ⊗≫ l ◁ (adj.counit ▷ (r ≫ l) ≫ (𝟙 b) ◁ adj.counit) ▷ r ⊗≫ 𝟙 _ := by
-        simp only [adjunctionMul]; bicategory
-    _ = _ := by rw [← whisker_exchange]; simp only [adjunctionMul]; bicategory
-
 /-- The algebra of an adjunction in the category of 1-endomorphisms. -/
 def adjunctionAlgebra : Mon (EndCat a) where
   X := EndCat.of (l ≫ r)
   mon :=
     { one := adj.unit
-      mul := adjunctionMul adj
-      one_mul := adjunctionMul_one adj
-      mul_one := adjunctionMul_one' adj
-      mul_assoc := (Iso.inv_comp_eq (α_ (l ≫ r) (l ≫ r) (l ≫ r))).2 (adjunctionMul_assoc adj)
+      mul := adj.monadMulHom
+      one_mul := adj.whiskerLeft_unit_monadMulHom
+      mul_one := adj.unit_whiskerRight_monadMulHom
+      mul_assoc := (Iso.inv_comp_eq (α_ (l ≫ r) (l ≫ r) (l ≫ r))).2 (adj.monadMulHom_assoc)
         |>.symm }
-
-theorem adjunctionMul_section (sec : 𝟙 b ⟶ r ≫ l) :
-    adjunctionMul adj ≫ l ◁ ((λ_ r).inv ≫ sec ▷ r ≫ (α_ r l r).hom) ≫ (α_ l r (l ≫ r)).inv =
-        (l ◁ ((λ_ r).inv ≫ sec ▷ r ≫ (α_ r l r).hom) ≫ (α_ l r (l ≫ r)).inv) ▷ (l ≫ r) ≫
-          (α_ (l ≫ r) (l ≫ r) (l ≫ r)).hom ≫ (l ≫ r) ◁ adjunctionMul adj ∧
-      adjunctionMul adj ≫ l ◁ ((λ_ r).inv ≫ sec ▷ r ≫ (α_ r l r).hom) ≫ (α_ l r (l ≫ r)).inv =
-        (l ≫ r) ◁ (l ◁ ((λ_ r).inv ≫ sec ▷ r ≫ (α_ r l r).hom) ≫ (α_ l r (l ≫ r)).inv) ≫
-          (α_ (l ≫ r) (l ≫ r) (l ≫ r)).inv ≫ adjunctionMul adj ▷ (l ≫ r) := by
-  constructor
-  · calc _ = 𝟙 _ ⊗≫ l ◁ ((𝟙 b) ◁ adj.counit ≫ sec ▷ 𝟙 b) ▷ r ⊗≫ 𝟙 _ := by
-          simp only [adjunctionMul]; bicategory
-      _ = _ := by rw [whisker_exchange]; simp only [adjunctionMul]; bicategory
-  · calc _ = 𝟙 _ ⊗≫ l ◁ (adj.counit ▷ 𝟙 b ≫ (𝟙 b) ◁ sec) ▷ r ⊗≫ 𝟙 _ := by
-          simp only [adjunctionMul]; bicategory
-      _ = _ := by rw [← whisker_exchange]; simp only [adjunctionMul]; bicategory
 
 /-- A section of the counit makes the algebra of the adjunction separable. -/
 theorem isSeparableAlgebra_adjunctionAlgebra {sec : 𝟙 b ⟶ r ≫ l}
     (hsec : sec ≫ adj.counit = 𝟙 (𝟙 b)) :
     CatLib.IsSeparableAlgebraObject (adjunctionAlgebra adj).X := by
-  obtain ⟨h1, h2⟩ := adjunctionMul_section adj sec
-  refine ⟨l ◁ ((λ_ r).inv ≫ sec ▷ r ≫ (α_ r l r).hom) ≫ (α_ l r (l ≫ r)).inv,
-    ⟨h1, h2⟩, ?_⟩
-  change (l ◁ ((λ_ r).inv ≫ sec ▷ r ≫ (α_ r l r).hom) ≫ (α_ l r (l ≫ r)).inv) ≫
-    adjunctionMul adj = 𝟙 (l ≫ r)
-  calc _ = 𝟙 _ ⊗≫ l ◁ (sec ≫ adj.counit) ▷ r ⊗≫ 𝟙 _ := by
-        simp only [adjunctionMul]; bicategory
-    _ = _ := by rw [hsec]; bicategory
+  obtain ⟨s, ⟨hl, hr⟩, hs⟩ := adj.isSeparable_of_counit_section hsec
+  exact ⟨s, ⟨hr, hl⟩, hs⟩
 
 /-- An adjunction splits every algebra isomorphic to its own. -/
 theorem exists_monadSplitting_of_iso {R : Mon (EndCat a)} (φ : adjunctionAlgebra adj ≅ R) :
@@ -99,10 +56,9 @@ theorem exists_monadSplitting_of_iso {R : Mon (EndCat a)} (φ : adjunctionAlgebr
   let e : EndCat.of (l ≫ r) ≅ R.X := (Mon.forget (EndCat a)).mapIso φ
   let ψ : l ≫ r ≅ R.X.hom :=
     ⟨e.hom, e.inv, e.hom_inv_id, e.inv_hom_id⟩
-  refine ⟨{ adj := adj, ψ := ψ, unit_ψ := φ.hom.isMonHom_hom.one_hom, mul_ψ := ?_ }, rfl⟩
-  have h : adjunctionMul adj ≫ ψ.hom =
+  refine ⟨{ adj := adj, ψ := ψ, mul := ?_ }, rfl⟩
+  have h : adj.monadMulHom ≫ ψ.hom =
       ((l ≫ r) ◁ ψ.hom ≫ ψ.hom ▷ R.X.hom) ≫ monadMul R.X.hom := φ.hom.isMonHom_hom.mul_hom
-  simp only [adjunctionMul, Category.assoc] at h
-  rw [h, whisker_exchange_assoc]
+  rw [h, Category.assoc, whisker_exchange_assoc]
 
 end CategoryTheory.Bicategory

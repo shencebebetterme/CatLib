@@ -7,7 +7,7 @@ module
 Separable monads of finite semisimple categories split through their algebras.
 -/
 public import CatLib.CategoryTheory.Bicategory.Monad.Bimodule
-public import CatLib.CategoryTheory.Bicategory.Monad.SeparableMonad
+public import CatLib.TensorCategory.Module.AlgebraObjects
 public import CatLib.CategoryTheory.Linear.FiniteSemisimple
 public import CatLib.CategoryTheory.Semisimple.RegularGenerators
 public import CatLib.TensorCategory.Module.Dual.MonadAlgebra

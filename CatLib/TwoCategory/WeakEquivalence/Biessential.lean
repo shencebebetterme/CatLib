@@ -88,35 +88,22 @@ theorem exists_equivalence_of_adjunction (G : M ⥤ᵖ D) {X : M} [(G.mapFunctor
     ∃ b : M, Nonempty (Bicategory.Equivalence (G.obj b) y) := by
   let p := (G.mapFunctor X X).objPreimage (l ≫ f)
   let e : G.map p ≅ l ≫ f := (G.mapFunctor X X).objObjPreimageIso _
-  obtain ⟨h₁, h₂⟩ := adjunctionMul_section adj t
-  let mon₀ : MonObj (C := EndMonoidal (G.obj X)) (l ≫ f) :=
-    { one := adj.unit
-      mul := adjunctionMul adj
-      one_mul := adjunctionMul_one' adj
-      mul_one := adjunctionMul_one adj
-      mul_assoc := adjunctionMul_assoc adj }
+  let _ := adj.toMonObj
   let _ : MonObj (G.map p) := MonObj.ofIso (C := EndMonoidal (G.obj X)) e.symm
-  have hμ : adjunctionMul adj ≫ e.inv =
+  have hμ : adj.monadMulHom ≫ e.inv =
       e.inv ▷ (l ≫ f) ≫ G.map p ◁ e.inv ≫ monadMul (G.map p) := by
-    change _ = _ ≫ _ ≫ (MonoidalCategoryStruct.tensorHom (C := EndMonoidal (G.obj X)) e.hom e.hom ≫
-      adjunctionMul adj ≫ e.inv)
-    rw [show MonoidalCategoryStruct.tensorHom (C := EndMonoidal (G.obj X)) e.hom e.hom =
-      e.hom ▷ G.map p ≫ (l ≫ f) ◁ e.hom from MonoidalCategory.tensorHom_def _ _]
-    simp only [Category.assoc]
-    rw [whisker_exchange_assoc, inv_hom_whiskerRight_assoc, whiskerLeft_inv_hom_assoc]
-  let sec₀ := l ◁ ((λ_ f).inv ≫ t ▷ f ≫ (α_ f l f).hom) ≫ (α_ l f (l ≫ f)).inv
-  have hsec : sec₀ ≫ adjunctionMul adj = 𝟙 (l ≫ f) := by
-    calc _ = 𝟙 _ ⊗≫ l ◁ (t ≫ adj.counit) ▷ f ⊗≫ 𝟙 _ := by
-          simp only [sec₀, adjunctionMul]; bicategory
-      _ = _ := by rw [ht]; bicategory
+    have h := @IsMonHom.mul_hom _ _ _ _ _ _ _ _ (isMonHom_ofIso e.symm)
+    rw [MonoidalCategory.tensorHom_def, Category.assoc] at h
+    exact h
   obtain ⟨_, hp, hmul⟩ := exists_monad_preimage G p
-    (isSeparableMonad_of_iso e.symm (adjunctionMul adj) sec₀ hμ h₂ h₁ hsec)
+    (@CatLib.IsSeparableAlgebraObject.of_iso _ _ _ _ _ _ _ e.symm
+      (isMonHom_ofIso e.symm) (adj.isSeparable_of_counit_section ht))
   obtain ⟨b, m, m', S, hS⟩ := hsplit X p hp
   obtain ⟨c, hc⟩ := hS.exists_splitEpi
   have h₃ : SplitsThrough p (monadMul p) b :=
-    ⟨m, m', S.adj, ⟨c, hc⟩, S.ψ, (Category.assoc _ _ _).trans (by simpa using S.mul_ψ)⟩
+    ⟨m, m', S.adj, ⟨c, hc⟩, S.ψ, S.mul⟩
   have h₄ : SplitsThrough (G.map p) (mapMul G (monadMul p)) y := by
-    refine SplitsThrough.of_iso (m := adjunctionMul adj) e.symm ?_
+    refine SplitsThrough.of_iso (m := adj.monadMulHom) e.symm ?_
       ⟨l, f, adj, ⟨t, ht⟩, Iso.refl _, by simp⟩
     rw [hmul]
     exact hμ

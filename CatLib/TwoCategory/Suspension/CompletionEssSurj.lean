@@ -28,11 +28,6 @@ theorem exists_monadSplitting_of_splitsThrough {a c : B} (p : a ⟶ a) [MonObj p
     (h : SplitsThrough p (monadMul p) c) :
     ∃ (l : a ⟶ c) (r : c ⟶ a) (S : MonadSplitting p l r), IsSplitEpi S.adj.counit := by
   obtain ⟨l, r, adj, ⟨s, hs⟩, ψ, hψ⟩ := h
-  have hψ' : adj.monadMulHom ≫ ψ.hom = ψ.hom ▷ (l ≫ r) ≫ p ◁ ψ.hom ≫ monadMul p := hψ
-  exact ⟨l, r,
-    { adj := adj
-      ψ := ψ
-      unit_ψ := adj.unit_comp_hom_of_monadMulHom_comp_hom ψ hψ'
-      mul_ψ := by simpa [Bicategory.Adjunction.monadMulHom] using hψ' }, IsSplitEpi.mk' ⟨s, hs⟩⟩
+  exact ⟨l, r, ⟨adj, ψ, hψ⟩, IsSplitEpi.mk' ⟨s, hs⟩⟩
 
 end CatLib.TwoCategory

@@ -55,7 +55,7 @@ section
 variable {C : Type (max u v)} [Category.{v} C] {T : Monad C}
 
 example (s : MonadSeparation T) (X : C) :
-    s.toSeparableMonad.comul.toNatTrans.app X ≫
+    s.toSeparableMonad.toCondensationMonad.comul.toNatTrans.app X ≫
       s.toSeparableMonad.monad.mul.toNatTrans.app X = 𝟙 (T.obj X) := by
   rw [s.toSeparableMonad_comul, s.toSeparableMonad_mul, s.section_mul]
 

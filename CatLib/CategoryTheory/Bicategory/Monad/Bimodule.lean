@@ -3,6 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Bicategory.AdjunctionMonad
+public import CatLib.TensorCategory.Module.SeparabilitySection
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Basic
 public import Mathlib.CategoryTheory.Bicategory.End
 public import Mathlib.CategoryTheory.Monoidal.Mon
@@ -13,10 +15,6 @@ universe w v u
 namespace CategoryTheory.Bicategory
 
 variable {B : Type u} [Bicategory.{w, v} B]
-
-abbrev monadUnit {a : B} (p : a ⟶ a) [MonObj p] : 𝟙 a ⟶ p := MonObj.one
-
-abbrev monadMul {a : B} (p : a ⟶ a) [MonObj p] : p ≫ p ⟶ p := MonObj.mul
 
 structure MonadLMod (x : B) {a : B} (p : a ⟶ a) [MonObj p] where
   X : x ⟶ a
@@ -175,11 +173,7 @@ instance : Category (MonadBimod p q) where
 
 end MonadBimod
 
-structure SeparabilitySection {a : B} (p : a ⟶ a) [MonObj p] where
-  sec : p ⟶ p ≫ p
-  sec_mul : sec ≫ monadMul p = 𝟙 p
-  mul_sec_dom : monadMul p ≫ sec = p ◁ sec ≫ (α_ p p p).inv ≫ monadMul p ▷ p
-  mul_sec_cod : monadMul p ≫ sec = sec ▷ p ≫ (α_ p p p).hom ≫ p ◁ monadMul p
+open CatLib (SeparabilitySection)
 
 variable {x y b : B} {p : b ⟶ b} [MonObj p]
 
@@ -243,7 +237,7 @@ theorem relIdem_whiskerRight_actCod (Δ : SeparabilitySection p) {r : x ⟶ x} [
     _ = (α_ N.X M.X q).hom ≫ N.X ◁ ((λ_ (M.X ≫ q)).inv ≫ monadUnit p ▷ (M.X ≫ q) ≫
         Δ.sec ▷ (M.X ≫ q) ≫ (α_ p p (M.X ≫ q)).hom ≫ p ◁ p ◁ M.actCod) ≫
         (α_ N.X p (p ≫ M.X)).inv ≫ N.actCod ▷ (p ≫ M.X) ≫ N.X ◁ M.actDom := by
-        rw [leftUnitor_inv_naturality_assoc, whisker_exchange_assoc, whisker_exchange_assoc,
+        erw [leftUnitor_inv_naturality_assoc, whisker_exchange_assoc, whisker_exchange_assoc,
           associator_naturality_right]
     _ = (α_ N.X M.X q).hom ≫ N.X ◁ ((λ_ (M.X ≫ q)).inv ≫ monadUnit p ▷ (M.X ≫ q) ≫
         Δ.sec ▷ (M.X ≫ q) ≫ (α_ p p (M.X ≫ q)).hom) ≫ (α_ N.X p (p ≫ (M.X ≫ q))).inv ≫
@@ -375,25 +369,5 @@ def RelativeTensor.bimod {Δ : SeparabilitySection p} {r : x ⟶ x} [MonObj r] {
     actCod_one := T.actCod_one
     actCod_assoc := T.actCod_assoc
     middle_assoc := T.middle_assoc }
-
-/-- A *splitting* of a monad `p` on `a` through `b`: an adjunction `l ⊣ r` with `l : a ⟶ b` and an
-isomorphism of monads `ψ : l ≫ r ≅ p`, where `l ≫ r` carries the monad of the adjunction: `ψ`
-takes the unit of the adjunction to the unit of `p`, and the whiskered counit to the
-multiplication. A monad is splitable when such data exist for some `b`, `l` and `r`.
-
-Convention: a splitting is a choice of data, not the property that one exists, so `b`, `l` and `r` are parameters of its type; composition is written in diagram order, so `l ≫ r` is the source's `R ∘ L`.
-See more: douglas-reutter-fusion-2-categories-4-manifolds p.99 -/
-structure MonadSplitting {a b : B} (p : a ⟶ a) [MonObj p] (l : a ⟶ b) (r : b ⟶ a) where
-  adj : Bicategory.Adjunction l r
-  ψ : l ≫ r ≅ p
-  unit_ψ : adj.unit ≫ ψ.hom = monadUnit p
-  mul_ψ : (α_ l r (l ≫ r)).hom ≫ l ◁ (α_ r l r).inv ≫ l ◁ (adj.counit ▷ r) ≫ l ◁ (λ_ r).hom ≫
-    ψ.hom = ψ.hom ▷ (l ≫ r) ≫ p ◁ ψ.hom ≫ monadMul p
-
-namespace MonadSplitting
-
-variable {a : B} {q : a ⟶ a} [MonObj q] {l : a ⟶ b} {r : b ⟶ a}
-
-end MonadSplitting
 
 end CategoryTheory.Bicategory

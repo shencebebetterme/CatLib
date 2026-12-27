@@ -120,17 +120,9 @@ theorem splitting_mul_one :
 
 /-- A splitting of the underlying 2-condensation monad gives a separable
 splitting with the same target, legs and comparison `θ : f ≫ g ≅ e`. -/
-def separableSplitting : SeparableSplitting m.monad where
-  target := s.target
-  f := s.condensation.f
-  g := s.condensation.g
-  adj := s.condensation.adjunctionOfUnit (m.monad.one ≫ s.iso.inv)
-    (m.splitting_one_mul s) (m.splitting_mul_one s)
-  iso := s.iso
-  unit := by
-    change (m.monad.one ≫ s.iso.inv) ≫ s.iso.hom = m.monad.one
-    rw [Category.assoc, s.iso.inv_hom_id, Category.comp_id]
-  mul := s.mul
+def separableSplitting : SeparableSplitting m.monad :=
+  .ofAdjunction m.monad (s.condensation.adjunctionOfUnit (m.monad.one ≫ s.iso.inv)
+    (m.splitting_one_mul s) (m.splitting_mul_one s)) s.iso s.mul
 
 end SeparableMonad
 
@@ -141,7 +133,7 @@ theorem IsCondensationComplete.separable_iff_splits (h : IsCondensationComplete 
     IsSeparableAlgebraObject e ↔ Nonempty (SeparableSplitting m) := by
   constructor
   · rintro ⟨d, lin, sp⟩
-    let t := SeparableMonad.mk m d lin sp
+    let t := SeparableMonad.mk m ⟨d, lin, sp⟩
     obtain ⟨s⟩ := h t.toCondensationMonad
     exact ⟨t.separableSplitting s⟩
   · rintro ⟨s⟩

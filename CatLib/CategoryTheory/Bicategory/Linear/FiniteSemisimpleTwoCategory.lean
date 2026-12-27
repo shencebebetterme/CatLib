@@ -5,7 +5,7 @@ Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 module
 public import CatLib.CategoryTheory.Bicategory.Linear.PresemisimpleTwoCategory
 public import CatLib.CategoryTheory.Bicategory.Monad.Bimodule
-public import CatLib.CategoryTheory.Bicategory.Monad.SeparableMonad
+public import CatLib.TensorCategory.Module.AlgebraObjects
 public import CatLib.CategoryTheory.Linear.FiniteSemisimple
 
 @[expose] public section
@@ -35,7 +35,7 @@ adjunction `l ⊣ r` whose counit `r ≫ l ⟶ 𝟙 b` has a section.
 
 See more: douglas-reutter-fusion-2-categories-4-manifolds p.23 -/
 def SeparableMonadsSplit : Prop :=
-  ∀ (a : B) (p : a ⟶ a) [MonObj p], IsSeparableMonad p →
+  ∀ (a : B) (p : a ⟶ a) [MonObj p], CatLib.IsSeparableAlgebraObject p →
     ∃ (b : B) (l : a ⟶ b) (r : b ⟶ a) (S : MonadSplitting p l r), IsSplitEpi S.adj.counit
 
 variable (k : Type w) [Field k] [∀ a b : B, Preadditive (a ⟶ b)]

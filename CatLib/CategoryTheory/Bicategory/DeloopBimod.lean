@@ -23,33 +23,13 @@ variable {A : Type u} [Category.{v} A] [MonoidalCategory A]
 /-- The monad in the delooping of a separable algebra. -/
 theorem exists_algebra_eq (R : Mon A) (hR : CatLib.IsSeparableAlgebraObject R.X) :
     ∃ P : SeparableMonad (MonoidalDelooping A), P.algebra = R := by
-  obtain ⟨s, ⟨hl, hr⟩, hs⟩ := hR
-  symm at hl hr
-  let o : MonoidalDelooping A := MonoidalDelooping.star A
-  let p : o ⟶ o := (MonoidalOpposite.mop R.X : Aᴹᵒᵖ)
-  let _ : MonObj p :=
-    { one := (η[R.X]).mop
-      mul := (μ[R.X]).mop
-      one_mul := by
-        apply Quiver.Hom.unmop_inj
-        exact MonObj.mul_one R.X
-      mul_one := by
-        apply Quiver.Hom.unmop_inj
-        exact MonObj.one_mul R.X
-      mul_assoc := by
-        apply Quiver.Hom.unmop_inj
-        exact ((Iso.inv_comp_eq _).2 (MonObj.mul_assoc R.X)).symm }
-  refine ⟨{ obj := o, p := p, separable := ⟨{
-    sec := s.mop
-    sec_mul := by
-      apply Quiver.Hom.unmop_inj
-      exact hs
-    mul_sec_dom := by
-      apply Quiver.Hom.unmop_inj
-      exact hr.symm
-    mul_sec_cod := by
-      apply Quiver.Hom.unmop_inj
-      exact hl.symm }⟩ }, rfl⟩
+  let m := MonObj.mopMonObj R.X
+  obtain ⟨d, ⟨hl, hr⟩, hs⟩ := hR.mop R.X
+  exact ⟨{ obj := MonoidalDelooping.star A
+           p := MonoidalOpposite.mop R.X
+           monObj := { one := m.one, mul := m.mul, one_mul := m.one_mul,
+                       mul_one := m.mul_one, mul_assoc := m.mul_assoc }
+           separable := ⟨d, ⟨hl, hr⟩, hs⟩ }, rfl⟩
 
 variable {P Q : SeparableMonad (MonoidalDelooping A)}
 

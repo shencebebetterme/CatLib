@@ -95,10 +95,9 @@ def monadOfAlgebra (R : Mon (EndCat a)) : MonObj (R.X.hom : a ⟶ a) where
 theorem isSeparableMonad_monadOfAlgebra {R : Mon (EndCat a)}
     (hR : CatLib.IsSeparableAlgebraObject R.X) :
     letI := monadOfAlgebra R
-    IsSeparableMonad (R.X.hom : a ⟶ a) := by
+    CatLib.IsSeparableAlgebraObject (R.X.hom : a ⟶ a) := by
   obtain ⟨s, ⟨hl, hr⟩, hs⟩ := hR
-  symm at hl hr
-  exact ⟨s, hr.symm, hl.symm, hs⟩
+  exact ⟨s, ⟨hr, hl⟩, hs⟩
 
 namespace SplitAlgebra
 

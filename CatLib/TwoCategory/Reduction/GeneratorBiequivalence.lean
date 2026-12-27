@@ -8,7 +8,8 @@ A pseudofunctor that matches the endomorphisms of generators is a biequivalence.
 -/
 public import CatLib.CategoryTheory.Bicategory.Whitehead
 public import CatLib.CategoryTheory.Bicategory.PointFamily.Basic
-public import CatLib.CategoryTheory.Bicategory.SeparableMonadTransport
+public import CatLib.CategoryTheory.Bicategory.Linear.FiniteSemisimpleTwoCategory
+public import CatLib.TensorCategory.Module.SeparableAlgebra
 public import CatLib.TwoCategory.Reduction.MonadSplits
 
 @[expose] public section
@@ -25,15 +26,15 @@ variable {M : Type u₁} [Bicategory.{w₁, v₁} M] {D : Type u₂} [Bicategory
 
 /-- A separable monad on an image pulls back along a fully faithful functor on endomorphisms. -/
 theorem exists_monad_preimage [(F.mapFunctor a a).Full] [(F.mapFunctor a a).Faithful]
-    (p : a ⟶ a) [MonObj (F.map p)] (hp : IsSeparableMonad (F.map p)) :
-    ∃ _ : MonObj p, IsSeparableMonad p ∧ mapMul F (monadMul p) = monadMul (F.map p) := by
+    (p : a ⟶ a) [MonObj (F.map p)] (hp : CatLib.IsSeparableAlgebraObject (F.map p)) :
+    ∃ _ : MonObj p, CatLib.IsSeparableAlgebraObject p ∧ mapMul F (monadMul p) = monadMul (F.map p) := by
   have surj : ∀ {f g : a ⟶ a} (x : F.map f ⟶ F.map g), ∃ y : f ⟶ g, F.map₂ y = x :=
     fun x => (F.mapFunctor a a).map_surjective x
   have inj : ∀ {f g : a ⟶ a} {x y : f ⟶ g}, F.map₂ x = F.map₂ y → x = y :=
     fun h => (F.mapFunctor a a).map_injective h
   obtain ⟨u, hu⟩ := surj ((F.mapId a).hom ≫ monadUnit (F.map p))
   obtain ⟨m, hm⟩ := surj ((F.mapComp p p).hom ≫ monadMul (F.map p))
-  obtain ⟨c, hl, hr, hc⟩ := hp
+  obtain ⟨c, ⟨hl, hr⟩, hc⟩ := hp
   obtain ⟨s, hs⟩ := surj (c ≫ (F.mapComp p p).inv)
   let _ : MonObj p :=
     { one := u
@@ -61,7 +62,7 @@ theorem exists_monad_preimage [(F.mapFunctor a a).Full] [(F.mapFunctor a a).Fait
         simp [hm, F.map₂_whisker_right, F.map₂_whisker_left, F.map₂_associator]
         rw [h]
         rfl }
-  refine ⟨inferInstance, ⟨s, ?_, ?_, ?_⟩, ?_⟩
+  refine ⟨inferInstance, ⟨s, ⟨?_, ?_⟩, ?_⟩, ?_⟩
   · change m ≫ s = p ◁ s ≫ (α_ p p p).inv ≫ m ▷ p
     refine inj ?_
     simp [hs, hm, F.map₂_whisker_right, F.map₂_whisker_left, map₂_associator_inv',
