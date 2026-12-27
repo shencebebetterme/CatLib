@@ -72,7 +72,7 @@ theorem centerSquaredTwistSymmetry_of_winding_one (formula : CenterWindingOneFor
     exact congrArg (· / D) (sMatrix_swap r l j)
   have inverse (j : L) : generalizedIndicator p r ht j V a (-1) =
       (S *ᵥ (fun l => (t l)⁻¹^(a+1) * (n l : ℂ))) j := by
-    rw [←generalizedIndicator_conj_one p r ht j V a (period j),formula]
+    rw [←generalizedIndicator_conj p r ht j V a 1 (period j),formula]
     simp only [Matrix.mulVec,dotProduct,map_sum,map_mul,map_pow,map_natCast,conjS,
       ←Complex.inv_eq_conj (ribbonTwist_norm_one r _),n]
   have tr (j : L) : σ ((S *ᵥ (fun l => (t l)⁻¹^(a+1) * (n l : ℂ))) j) =

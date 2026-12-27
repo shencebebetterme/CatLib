@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.Indicators.AdjointTransport
 public import CatLib.FusionCategory.Indicators.GeneralizedWindingTrace
 public import CatLib.FusionCategory.Indicators.HigherIndicator
-public import CatLib.FusionCategory.Indicators.TwistLevelField
+public import CatLib.FusionCategory.Indicators.GeneralizedExponent
 public import CatLib.FusionCategory.Indicators.PolynomialInduction
 public import CatLib.FusionCategory.Indicators.FourthIndicatorBound
 public import CatLib.FusionCategory.Indicators.InvertibleIndicator

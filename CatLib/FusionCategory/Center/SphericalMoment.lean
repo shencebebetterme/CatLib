@@ -30,20 +30,6 @@ set_option synthInstance.maxHeartbeats 125000
 variable {J : Type*} {C : Type*} [Category* C] [FusionCategory ℂ C]
 variable (p : PivotalStructure C)
 
-section
-variable [Fintype (SimpleClass C)]
-
-def functionalAction (Z : Center C) :
-    GrothendieckRing C →+* Module.End ℂ (Z.1 ⟶ 𝟙_ C) :=
-  (functionalEquiv Z).conjRingEquiv.toRingHom.comp (transferRepresentation p Z)
-
-theorem functionalAction_of (Z : Center C) (f : Z.1 ⟶ 𝟙_ C) (X : C) :
-    functionalAction p Z (of X) f = transfer p X Z f := by
-  change functionalEquiv Z (transferRepresentation p Z (of X) ((functionalEquiv Z).symm f)) = _
-  rw [transferRepresentation_of,functionalEquiv_transfer,LinearEquiv.apply_symm_apply]
-
-end
-
 variable [Fintype J] (Z : J → Center C) (l : List J) (nd : l.Nodup) (all : ∀ j, j ∈ l)
 
 local instance centralUnitSimple : Simple (𝟙_ (Center C)) := FusionCategory.simpleUnit ℂ

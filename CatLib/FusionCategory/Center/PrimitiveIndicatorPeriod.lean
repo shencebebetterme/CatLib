@@ -45,41 +45,11 @@ theorem windingOne_galois_of_unit (i : SimpleClass (Center C)) (V : C) (m : ℕ)
     (prim : IsCoprime ((m+1:ℕ):ℤ) l) (unit : IsUnit (l : ZMod N))
     {ζ : ℂ} (root : IsPrimitiveRoot ζ N) (σ : ℂ ≃ₐ[ℚ] ℂ) {e : ℕ}
     (residue : e ≡ l [ZMOD (N:ℤ)]) (power : σ ζ = ζ^e) : σ (ν i V m 1) = ν i V m l := by
-  let M := (m+1)*N
-  let : NeZero M := ⟨(Nat.mul_pos (Nat.succ_pos m) (NeZero.pos N)).ne'⟩
-  let k := (l : ZMod M).val
-  have lift : (k : ZMod M) = l := ZMod.natCast_zmod_val _
-  have parity : (k:ℤ) ≡ l [ZMOD (M:ℤ)] :=
-    (ZMod.intCast_eq_intCast_iff _ _ M).mp (by simpa using lift)
-  have dv : N ∣ M := dvd_mul_left _ _
-  have cop : IsCoprime (M:ℤ) l := by
-    simpa only [M,Nat.cast_mul] using prim.mul_left ((ZMod.coe_int_isUnit_iff_isCoprime l N).mp unit)
-  have uk : IsUnit (l : ZMod M) := (ZMod.coe_int_isUnit_iff_isCoprime l M).mpr cop
-  have nc := ((ZMod.isUnit_iff_coprime k M).mp (lift ▸ uk)).symm
-  have same : e ≡ k [MOD N] := Int.natCast_modEq_iff.mp
-    (residue.trans (parity.of_dvd (by exact_mod_cast dv)).symm)
-  have mem : ν i V m 1 ∈ ℚ⟮ζ⟯ := by
-    rw [←indicatorValueField_eq_adjoin_root root]
-    exact windingOne_mem_twistField p hs r ht period i V m
-  have galois := generalizedIndicator_galois_mul p r ht i V m 1 (period i) nc root σ
-    (power.trans (pow_eq_pow_of_modEq same root.pow_eq_one)) mem
-  rw [one_mul] at galois
-  rw [galois]
-  unfold generalizedIndicator
-  have order := orderOf_dvd_of_pow_eq_one (generalizedRotationUnit_pow_period p r ht i V m (period i))
-  rw [zpow_eq_zpow_iff_modEq.mpr (parity.of_dvd (by exact_mod_cast order))]
-
-omit hs period [NeZero N] [Fintype (SimpleClass C)] [Fintype (SimpleClass (Center C))] in
-/-- Repeating a full turn at arbitrary winding multiplies the trace by the
-corresponding power of the inverse twist. -/
-theorem generalizedIndicator_add_turns (i : SimpleClass (Center C)) (V : C) (m : ℕ) (l : ℤ) (k : ℕ) :
-    ν i V m (l + k*((m+1:ℕ):ℤ)) = (twistScalar ℂ r i)⁻¹^k * ν i V m l := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    rw [Nat.cast_succ,show l + ((k:ℤ)+1)*((m+1:ℕ):ℤ) = ((m+1:ℕ):ℤ)+(l+k*((m+1:ℕ):ℤ)) by ring,
-      generalizedIndicator_add_degree,ih,pow_succ']
-    ring
+  have h : σ ζ = ζ ^ l := by
+    rw [power, ← zpow_natCast]
+    exact zpow_eq_of_period (root.ne_zero (NeZero.ne N)) root.pow_eq_one residue
+  simpa only [one_mul] using generalizedIndicator_galois p hs r ht period i V m 1 l prim
+    ((ZMod.coe_int_isUnit_iff_isCoprime l N).mp unit) root σ h
 
 /-- For a spherical fusion category, actual generalized indicators at any two
 primitive positive-degree indices congruent modulo a common twist level agree.

@@ -10,8 +10,7 @@ public import CatLib.FusionCategory.Grading.RotationBound
 
 public import CatLib.FusionCategory.Indicators.SecondIndicator
 public import CatLib.FusionCategory.Indicators.InvertibleIndicator
-public import CatLib.FusionCategory.Indicators.GeneralizedIndicator
-public import CatLib.FusionCategory.Indicators.TwistLevelField
+public import CatLib.FusionCategory.Indicators.GeneralizedExponent
 public import CatLib.FusionCategory.Center.ProjectiveCongruence
 
 /-! # Frobenius–Schur indicators and the congruence subgroup theorem
@@ -53,6 +52,17 @@ modular action on the center use sphericality.
 #check CatLib.generalizedIndicator_add_degree
 #check CatLib.generalizedIndicator_degree_one
 
+/-! ## Arbitrary central objects and signed indices -/
+
+-- Positive degree agrees with the preceding trace. Degree zero closes
+-- a loop, and negative degree uses the dual object and opposite winding.
+#check CatLib.signedIndicator_rep
+#check CatLib.signedIndicator_zero_zero
+#check CatLib.signedIndicator_neg
+#check CatLib.signedIndicator_eq_sum
+#check CatLib.signedIndicator_conj
+#check CatLib.signedIndicator_isIntegral
+
 /-! ## The twist level and cyclotomic fields -/
 
 -- Vafa's theorem makes `N = lcmᵢ ord(θᵢ)` positive for a ribbon fusion
@@ -65,6 +75,12 @@ modular action on the center use sphericality.
 -- of `Z(C)`, dimensions in `C` and normalized center entries lie in `ℚ(ζ_N)`.
 #check CatLib.FusionCenter.pivotalDimension_mem_twistLevelField
 #check CatLib.FusionCenter.normalized_sMatrix_mem_twistLevelField
+
+-- At every common twist period the values lie in the cyclotomic integer
+-- ring. A power coprime to the period and degree multiplies the winding.
+#check CatLib.signedIndicator_mem_cyclotomicRing
+#check CatLib.signedIndicator_cyclotomic_action
+#check CatLib.generalizedIndicators_at_exponent
 
 /-! ## Frobenius–Schur exponent -/
 

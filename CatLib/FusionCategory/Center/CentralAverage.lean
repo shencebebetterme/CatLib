@@ -43,6 +43,23 @@ theorem functionalEquiv_transfer (Z : Center C) (X : C) (s : Z ⟶ U) :
   rw [functionalEquiv_natural, t, ← transfer_precomp]
   rfl
 
+section
+open InducedUnit GrothendieckRing
+attribute [local instance] FusionCategory.center
+
+/-- The action of the Grothendieck ring by closed strands on the multiplicity
+space of the unit. Transport across the induction adjunction preserves multiplication. -/
+def functionalAction (Z : Center C) :
+    GrothendieckRing C →+* Module.End ℂ (Z.1 ⟶ 𝟙_ C) :=
+  (functionalEquiv Z).conjRingEquiv.toRingHom.comp (transferRepresentation p Z)
+
+theorem functionalAction_of (Z : Center C) (f : Z.1 ⟶ 𝟙_ C) (X : C) :
+    functionalAction p Z (of X) f = transfer p X Z f := by
+  change functionalEquiv Z (transferRepresentation p Z (of X) ((functionalEquiv Z).symm f)) = _
+  rw [transferRepresentation_of,functionalEquiv_transfer,LinearEquiv.apply_symm_apply]
+
+end
+
 omit [Fintype (SimpleClass C)] in
 theorem transfer_central {Z : Center C} (f : Z ⟶ 𝟙_ (Center C)) (X : C) :
     transfer p X Z f.f = pivotalDimension ℂ p X • f.f := by

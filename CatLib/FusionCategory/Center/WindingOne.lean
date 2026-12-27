@@ -52,7 +52,7 @@ theorem centerWindingOneFormula : CenterWindingOneFormula p r ht := by
   let : NeZero N := ⟨(ribbonTwistLevel_pos r).ne'⟩
   have period : t i ^ N = 1 := (ribbonTwistLevel_dvd_iff r N).mp (dvd_refl N) i
   let ee : V ≅ ((Vᘁ : C)ᘁ : C) := p.iso.app V
-  rw [←generalizedIndicator_conj_one p r ht i _ m period,
+  rw [←generalizedIndicator_conj p r ht i _ m 1 period,
     generalizedIndicator_one_of_iso p r ht i ee m] at spectral
   apply (starRingEnd ℂ).injective
   refine spectral.trans ?_

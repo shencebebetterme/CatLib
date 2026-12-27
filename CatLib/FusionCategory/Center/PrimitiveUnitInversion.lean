@@ -72,10 +72,7 @@ private theorem unit_degree_chart (m : ℕ) (unit : IsUnit ((m+1 : ℕ) : ZMod N
   congr 1
   have nz := centerTwistScalar_ne_zero r i
   have z (a b : ℤ) (h : a ≡ b [ZMOD (N:ℤ)]) : (t i)^a = (t i)^b := by
-    let v := Units.mk0 (t i) nz
-    have vp : v^N = 1 := Units.ext (by simpa [v] using period i)
-    simpa only [Units.val_zpow_eq_zpow_val,Units.val_mk0,v] using congrArg Units.val (zpow_eq_zpow_iff_modEq.mpr
-      (h.of_dvd (by exact_mod_cast orderOf_dvd_of_pow_eq_one vp)) : v^a=v^b)
+    exact zpow_eq_of_period nz (period i) h
   calc
     _ = (t i)^(-((M:ℤ)*M*k) - M) := by
       rw [sub_eq_add_neg,zpow_add₀ nz,_root_.zpow_neg,_root_.zpow_neg,_root_.zpow_mul,

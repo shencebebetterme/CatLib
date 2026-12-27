@@ -80,6 +80,13 @@ finite tensor category instances. The supporting proofs are private imports.
   The resulting action of the finite modular group has a unique
   [model with the given entries](../../CatLib/Modular/Data/LinearLift.lean)
   over the cyclotomic field at the linear level.
+* [R478](../../CatLib/FusionCategory/Indicators/GeneralizedExponent.lean)
+  covers every signed degree and winding for arbitrary central objects.
+  The proof uses [natural traces](../../CatLib/CategoryTheory/Semisimple/PrecompositionTrace.lean),
+  [annular descent](../../CatLib/FusionCategory/Indicators/GeneralizedField.lean)
+  and the [degree-zero loop](../../CatLib/FusionCategory/Indicators/ZeroDegree.lean).
+  [One automorphism](../../CatLib/FusionCategory/Indicators/GeneralizedCyclotomic.lean)
+  of the field at the exponent acts on all admissible pairs.
 * [R567](../../CatLib/Modular/VafaDimensionBound.lean) gives the algebraic
   integer bound on each twist order in a premodular category. Bézout's
   identity yields the bound on the least common period. The independent

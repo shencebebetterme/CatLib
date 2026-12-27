@@ -144,6 +144,8 @@ For any matrix `Z` of nonnegative integers commuting with the categorical `S`, [
 
 [Lean reader](../../papers/P2008_Ng_Schauenburg_CongruenceSubgroups/Main.lean)
 
+For any `Z ∈ Z(C)` and `V ∈ C` the [signed indicator](../../CatLib/FusionCategory/Indicators/SignedIndicator.lean) allows all integer degrees and windings. At degree zero it is the trace of a [loop on the vacuum multiplicity space](../../CatLib/FusionCategory/Indicators/ZeroDegree.lean). In positive degree [annular reciprocity and Euclidean division](../../CatLib/FusionCategory/Indicators/GeneralizedField.lean) descend from a rotation period involving the degree to the twist period alone. For `N = FSexp(C)`, [all values are cyclotomic integers](../../CatLib/FusionCategory/Indicators/GeneralizedExponent.lean). The automorphism sending `ζ_N` to `ζ_N^a` multiplies the winding by `a` when `a` is coprime to both `N` and the degree.
+
 **Theorems 6.7–6.8, complex coefficients.** For the [canonical linear action of a spherical center](../../CatLib/FusionCategory/Center/CongruenceTheorem.lean) and the [projective action of any modular category](../../CatLib/FusionCategory/Center/ProjectiveCongruence.lean), the kernel contains `Γ(m)` exactly when the twist order divides `m`. This permits calculations in a finite quotient of `SL(2,ℤ)`. [The linear level](#p12) can be larger than the projective one.
 
 <a id="p11"></a>
