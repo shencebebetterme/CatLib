@@ -103,25 +103,28 @@ section Unitary
 
 variable {ω : CatLib.associatorCocycles G ℂˣ}
 
+/-- A monomial change of basis is unitary if its entries have norm one. -/
+theorem adjoint_monoIso {X Y : VecG ℂ ω} (e : X.ι ≃ Y.ι) (he : Obj.DegPreserving X Y e)
+    (s : X.ι → ℂˣ) (hs : ∀ i, ‖(s i : ℂ)‖ = 1) :
+    adjoint (monoIso e he s).hom = (monoIso e he s).inv := by
+  rw [monoIso_hom, monoIso_inv, adjoint_mono]
+  exact mono_congr (fun _ => rfl) fun _ => star_val_eq_inv (hs _)
+
 /-- The associator of `Vec_G^ω` is unitary exactly when the values of `ω` have absolute
 value one; this is the direction used for the unitary structure. -/
 theorem adjoint_associator_hom [IsUnitaryCocycle ω] (X Y Z : VecG ℂ ω) :
     adjoint (α_ X Y Z).hom = (α_ X Y Z).inv := by
-  rw [associator_hom_eq, associator_inv_eq, adjoint_mono]
-  exact mono_congr (fun _ => rfl)
-    (fun _ => star_val_eq_inv (IsUnitaryCocycle.norm_eq_one _ _ _))
+  exact adjoint_monoIso _ _ _ fun _ => IsUnitaryCocycle.norm_eq_one _ _ _
 
 /-- The left unitor is unitary as soon as the values `ω 1 1 g` have absolute value one. -/
 theorem adjoint_leftUnitor_hom_of_norm_eq_one (h : ∀ g : G, ‖(ω.1 1 1 g : ℂ)‖ = 1)
     (X : VecG ℂ ω) : adjoint (λ_ X).hom = (λ_ X).inv := by
-  rw [leftUnitor_hom_eq, leftUnitor_inv_eq, adjoint_mono]
-  exact mono_congr (fun _ => rfl) (fun _ => star_inv_val_eq (h _))
+  exact adjoint_monoIso _ _ _ fun i => by simp [h]
 
 /-- The right unitor is unitary as soon as the values `ω g 1 1` have absolute value one. -/
 theorem adjoint_rightUnitor_hom_of_norm_eq_one (h : ∀ g : G, ‖(ω.1 g 1 1 : ℂ)‖ = 1)
     (X : VecG ℂ ω) : adjoint (ρ_ X).hom = (ρ_ X).inv := by
-  rw [rightUnitor_hom_eq, rightUnitor_inv_eq, adjoint_mono]
-  exact mono_congr (fun _ => rfl) (fun _ => star_val_eq_inv (h _))
+  exact adjoint_monoIso _ _ _ fun _ => h _
 
 /-- The left unitor of `Vec_G^ω` is unitary when the values of `ω` have absolute value
 one. -/

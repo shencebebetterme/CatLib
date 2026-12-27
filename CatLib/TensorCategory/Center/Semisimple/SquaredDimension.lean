@@ -12,6 +12,8 @@ public import CatLib.TensorCategory.Center.Semisimple.TraceAverage
 public import CatLib.TensorCategory.GlobalDimPositive
 public import CatLib.TensorCategory.QuantumTrace.Splitting
 
+import CatLib.FusionCategory.Center.Pivotal
+
 @[expose] public section
 open CatLib.TensorCategory (globalDim)
 attribute [local instance] CatLib.FusionCenter.centerRigid
@@ -160,7 +162,7 @@ theorem globalDim_eq_sq [IsFusionCategory k (Center C)] :
           incl_comp_average hs eu hu (H j.rep).braiding (Z := (((I j.rep)ᘁ)ᘁ : Center C)) _
         change _ = inc j.rep ≫ g.f ≫ (rightAdjointMate (rightAdjointMate f)).f ≫ (a W).inv
         rw [reassoc_of% hg]
-        simp only [rightAdjointMate_f, comp_rightAdjointMate, Category.assoc]
+        simp only [CatLib.FusionCenter.centerRightMate_underlying, comp_rightAdjointMate, Category.assoc]
       rw [show τ W j = LinearMap.trace k _ (Φ.conj (doubleDualConj k g (φ W).inv)) from
         congrArg _ hconj, LinearMap.trace_conj']
     have hsum := congrArg (endScalar k) (hZ.leftQuantumTrace_eq_sum φ g)

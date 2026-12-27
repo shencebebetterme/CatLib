@@ -8,7 +8,9 @@ module
 public import CatLib.Modular.VafaPeriod
 public import CatLib.Modular.GaussSumTorsion
 public import CatLib.Modular.VafaCharacterBound
-import CatLib.QuantumTopology.Vafa
+public import CatLib.Modular.IntegerGaussSumOver
+import CatLib.Modular.SplitCriterion
+import CatLib.Modular.Vafa.Theorems
 
 /-! # Dimension bounds for ribbon twists (EGNO 8.18.2)
 
@@ -29,6 +31,31 @@ local notation "I" => SimpleClass C
 local notation "d" => ribbonSimpleDimensionOver k r
 local notation "θ" => twistUnit k r
 local notation "D" => ∑ i : I, d i ^ 2
+
+/-- Anderson–Moore–Vafa bounds for a ribbon structure. Any square root
+of the global dimension can be used. Only the central charge requires
+nondegeneracy. -/
+theorem andersonMooreVafa {z : k} (hz : z ^ 2 = D) :
+    (D ≠ 0 ∧ IsAlgebraic ℚ D) ∧
+      (∀ i : I, IsOfFinOrder (twistScalar k r i) ∧
+        IsIntegral ℤ (z ^ 5 / (orderOf (twistScalar k r i) : k))) ∧
+      (r.IsModular k →
+        IsOfFinOrder (positiveGaussSum k r / z) ∧
+          IsIntegral ℤ (4 * (Fintype.card I : k) * z ^ 5 /
+            (orderOf (positiveGaussSum k r / z) : k))) := by
+  let := BraidedFusionCategory.ofExisting k C
+  let := AdmitsFusion.ofExisting k C
+  have dim := r.intrinsicDim_eq_sum k
+  have h := CatLib.TensorCategory.anderson_moore_vafa_proved r.θ (r.premodular k) z (hz.trans dim.symm)
+  have e : CatLib.TensorCategory.globalDim k C ^ 2 * z = z ^ 5 := by rw [dim, ← hz]; ring
+  refine ⟨dim ▸ h.1, ?_, ?_⟩
+  · intro i
+    have t := h.2.1 i
+    rwa [e] at t
+  · intro hm
+    have g := (h.2.2 hm).2
+    rw [gaussSum_eq_positive, e, mul_right_comm (4 : k)] at g
+    exact g
 
 omit [CharZero k] [Fintype I] in
 private theorem simpleDim_integral (i : I) : IsIntegral ℤ (d i) :=
@@ -123,7 +150,7 @@ theorem andersonMooreVafa_twists {z : k} (hz : z ^ 2 = D) :
     (D ≠ 0 ∧ IsAlgebraic ℚ D) ∧
       ∀ i : I, IsOfFinOrder (twistScalar k r i) ∧
         IsIntegral ℤ (z ^ 5 / (orderOf (twistScalar k r i) : k)) := by
-  have h := QuantumTopology.andersonMooreVafa k r hz
+  have h := andersonMooreVafa k r hz
   exact ⟨h.1,h.2.1⟩
 
 /-- The least common period of the simple twists divides the fifth power

@@ -6,9 +6,10 @@ Additional results from quantum-topology, Lemmas.TensorCat.DeligneProductPremodu
 module
 public import CatLib.CategoryTheory.Monoidal.Duality.MapPairing
 public import CatLib.TensorCategory.DeligneGaussSum.Properties
-public import CatLib.TensorCategory.DeligneProductPremodular
+public import CatLib.CategoryTheory.Abelian.DeligneProduct.Solvable.Fusion
 public import CatLib.TensorCategory.Equivalence.Ribbon
 public import CatLib.TensorCategory.RibbonOfSpherical
+public import CatLib.TensorCategory.WittRelation.ProductExtension
 
 @[expose] public section
 open CatLib
@@ -19,6 +20,35 @@ open CategoryTheory CategoryTheory.Limits MonoidalCategory BraidedCategory
 universe w v u₁ u₂ u₃
 
 namespace CatLib.TensorCategory
+
+section ProductTwist
+
+variable {k : Type w} [Field k]
+  {C : Type u₁} [Category.{v} C] [Preadditive C] [Linear k C]
+  {D : Type u₂} [Category.{v} D] [Preadditive D] [Linear k D]
+  {E : Type u₃} [Category.{v} E] [Preadditive E] [Linear k E]
+  {T : C × D ⥤ E} (hT : IsDeligneProduct k T) (θ : 𝟭 C ≅ 𝟭 C) (θ' : 𝟭 D ≅ 𝟭 D)
+
+/-- Extend the product of the two automorphisms from exterior pairs. -/
+noncomputable def IsDeligneProduct.prodTwist : 𝟭 E ≅ 𝟭 E :=
+  hT.extendIso (𝟭 E) (𝟭 E) (fun p => T.mapIso ((θ.app p.1).prod (θ'.app p.2))) (by
+    intro p q f
+    change T.map f ≫ T.map _ = T.map _ ≫ T.map f
+    rw [← T.map_comp, ← T.map_comp]
+    exact congrArg T.map (Prod.ext (θ.hom.naturality f.1) (θ'.hom.naturality f.2)))
+
+/-- The prescribed twists on exterior pairs determine the product uniquely. -/
+theorem IsDeligneProduct.eq_prodTwist_iff (θE : 𝟭 E ≅ 𝟭 E) :
+    θE = hT.prodTwist θ θ' ↔ IsProdTwist T θ θ' θE := by
+  have eq : IsProdTwist T θ θ' (hT.prodTwist θ θ') := by
+    intro X Y
+    unfold prodTwist extendIso
+    rw [extend_app_obj]
+    rfl
+  exact ⟨fun h => h.symm ▸ eq, fun h => Iso.ext (hT.app_ext _ _ fun p =>
+    (h p.1 p.2).trans (eq p.1 p.2).symm)⟩
+
+end ProductTwist
 
 section Ribbon
 
@@ -38,8 +68,7 @@ omit [Preadditive C] [Linear k C] [RightRigidCategory C] [Preadditive D] [Linear
 /-- The twist axiom for `θE` at a pair of objects in the image of `T`. -/
 theorem app_tensor_map_prod [T.Monoidal] (hC : IsTwist θ) (hD : IsTwist θ')
     (hb : IsProdBraided T)
-    (hθ : ∀ (X : C) (Y : D),
-      θE.hom.app (T.obj (X, Y)) = T.map (Prod.mkHom (θ.hom.app X) (θ'.hom.app Y)))
+    (hθ : IsProdTwist T θ θ' θE)
     (X X' : C) (Y Y' : D) :
     θE.hom.app (T.obj (X, Y) ⊗ T.obj (X', Y')) =
       (β_ (T.obj (X, Y)) (T.obj (X', Y'))).hom ≫ (β_ (T.obj (X', Y')) (T.obj (X, Y))).hom ≫
@@ -64,8 +93,7 @@ omit [RightRigidCategory C] [RightRigidCategory D] [RightRigidCategory E] in
 /-- If `θE` restricts along `T` to a pair of twists, it is a twist on the Deligne product. -/
 theorem isTwist_of_isDeligneProduct [MonoidalPreadditive E] [T.Monoidal] (hC : IsTwist θ)
     (hD : IsTwist θ') (hT : IsDeligneProduct k T) (hb : IsProdBraided T)
-    (hθ : ∀ (X : C) (Y : D),
-      θE.hom.app (T.obj (X, Y)) = T.map (Prod.mkHom (θ.hom.app X) (θ'.hom.app Y))) :
+    (hθ : IsProdTwist T θ θ' θE) :
     IsTwist θE := by
   intro Z W
   rw [doubleBraiding, Iso.trans_hom, Category.assoc]
@@ -97,8 +125,7 @@ omit [Preadditive C] [Linear k C] [Preadditive D] [Linear k D] [Preadditive E] [
   [BraidedCategory E] in
 /-- The ribbon axiom for `θE` at an object in the image of `T`. -/
 theorem rightAdjointMate_app_map_prod [T.Monoidal] (hC : IsRibbon θ) (hD : IsRibbon θ')
-    (hθ : ∀ (X : C) (Y : D),
-      θE.hom.app (T.obj (X, Y)) = T.map (Prod.mkHom (θ.hom.app X) (θ'.hom.app Y)))
+    (hθ : IsProdTwist T θ θ' θE)
     (X : C) (Y : D) :
     rightAdjointMate (θE.hom.app (T.obj (X, Y))) = θE.hom.app ((T.obj (X, Y))ᘁ : E) := by
   let _ : ExactPairing (C := C × D) (X, Y) ((Xᘁ : C), (Yᘁ : D)) :=
@@ -136,8 +163,7 @@ additive in each variable, an automorphism `θE` of the identity functor of `E` 
 `T (θ_X, θ'_Y)` at each object `T (X, Y)` is a ribbon structure. -/
 theorem isRibbon_of_isDeligneProduct [MonoidalPreadditive E] [T.Monoidal] (hC : IsRibbon θ)
     (hD : IsRibbon θ') (hT : IsDeligneProduct k T) (hb : IsProdBraided T)
-    (hθ : ∀ (X : C) (Y : D),
-      θE.hom.app (T.obj (X, Y)) = T.map (Prod.mkHom (θ.hom.app X) (θ'.hom.app Y))) :
+    (hθ : IsProdTwist T θ θ' θE) :
     IsRibbon θE := by
   refine ⟨isTwist_of_isDeligneProduct hC.1 hD.1 hT hb hθ, fun Z => ?_⟩
   obtain ⟨n, X, Y, π, ι, hZ⟩ := hT.exists_sum_comp_eq_id Z
@@ -181,12 +207,11 @@ Deligne product, compatibly with the braidings and with an automorphism `θE` of
 functor of `E`.  Then `E` is pre-modular with twist `θE`. -/
 theorem isPremodular_of_isDeligneProduct (hC : IsPremodular k θ) (hD : IsPremodular k θ')
     (hT : IsDeligneProduct k T) (hb : IsProdBraided T)
-    (hθ : ∀ (X : C) (Y : D),
-      θE.hom.app (T.obj (X, Y)) = T.map (Prod.mkHom (θ.hom.app X) (θ'.hom.app Y))) :
+    (hθ : IsProdTwist T θ θ' θE) :
     IsPremodular k θE := by
   have := hC.1
   have := hD.1
-  have hE : AdmitsFusion k E := isFusion_of_isDeligneProduct hT
+  have hE : AdmitsFusion k E := hT.isFusion
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := E)
   exact ⟨hE, isRibbon_of_isDeligneProduct hC.2 hD.2 hT hb hθ⟩
 

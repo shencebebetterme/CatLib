@@ -59,7 +59,7 @@ def ribbonElementOfStructure (s : q.RepRibbon) : q.RibbonElement := by
   have acts (X : FiniteModuleRep k H) : (s.θ.hom.app X).hom.hom = X.ρ u.val :=
     (unitOfIdAut_action s.θ X).symm
   have hc (a : H) : Commute u.val a := unitOfIdAut_central s.θ a
-  refine ⟨u⁻¹, fun a => (hc a).units_inv_left, ?_, ?_⟩
+  refine RibbonElement.ofLaws u⁻¹ (fun a => (hc a).units_inv_left) ?_ ?_
   · apply (q.ribbon_comul_iff u⁻¹ (fun a => (hc a).units_inv_left)).2
     exact tensorAction_ext k H fun X Y => (balancing_iff_action q s.θ u.val acts X Y).1 (s.tensor X Y)
   · apply antipode_inv_of_fixed u
@@ -78,13 +78,6 @@ def ribbonElementOfStructure (s : q.RepRibbon) : q.RibbonElement := by
         (show Module.Dual k X.V from f φ) x) (acts Xᘁ).symm).trans <|
           e.symm.trans <| t.trans (congrArg (fun f : Module.End k X.V => φ (f x)) (acts X))
 
-omit [FiniteDimensional k H] in
-private theorem ribbonElement_ext {r s : q.RibbonElement} (h : r.v = s.v) : r = s := by
-  cases r
-  cases s
-  cases h
-  rfl
-
 /-- Ribbon elements classify ribbon structures on the fixed braided category of
 finite-dimensional representations (EGNO 8.11.2, with the inverse convention). -/
 def ribbonElementEquiv : q.RibbonElement ≃ q.RepRibbon := by
@@ -96,8 +89,7 @@ def ribbonElementEquiv : q.RibbonElement ≃ q.RepRibbon := by
   left_inv r := by
     have hv : unitOfIdAut r.toRibbonStructure.θ = r.v⁻¹ :=
       Units.ext (action_ext k H fun X => (unitOfIdAut_action _ X).trans (r.toRibbonStructure_hom_app X))
-    apply ribbonElement_ext q
-    exact (congrArg Inv.inv hv).trans (inv_inv _)
+    exact RibbonElement.ext_val (congrArg Units.val ((congrArg Inv.inv hv).trans (inv_inv _)))
   right_inv s := by
     apply RibbonStructure.ext_twist
     apply Iso.ext

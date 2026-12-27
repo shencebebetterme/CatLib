@@ -18,17 +18,15 @@ variable {k H : Type*} [Field k] [Ring H] [HopfAlgebra k H]
 
 local notation "Δ" => Bialgebra.comulAlgHom k H
 
-theorem R_mul_delta (x : H) : q.R.val * (Δ) x = Algebra.TensorProduct.comm k H H ((Δ) x) * q.R.val := by
-  change q.R.val * Coalgebra.comul x = Algebra.TensorProduct.comm k H H (Coalgebra.comul x) * q.R.val
-  rw [q.intertwines]
-  simp [mul_assoc]
+theorem R_mul_delta (x : H) : q.R.val * (Δ) x = Algebra.TensorProduct.comm k H H ((Δ) x) * q.R.val :=
+  q.universalRMatrix.mul_comul x
 
 /-- Twisting by any normalized bialgebra cocycle gives the twisted R-matrix
 (J₂₁)⁻¹ R J on the actual twisted Hopf algebra. -/
 def twist : letI := hopfAlgebra hJ
     QuasitriangularStructure k (TwistedBy J) := by
   letI := hopfAlgebra hJ
-  refine ⟨TwistedBy.antipode_bijective hJ q.antipode_bijective, twistR J q.R, ?_, ?_, ?_⟩
+  refine ofHexagons (twistR J q.R) ?_ ?_ ?_
   · exact congrArg Units.val (twistR_first (Δ) J q.R (Units.ext (cocycle_legs hJ))
       (Units.ext q.delta_first) q.R_mul_delta)
   · exact congrArg Units.val (twistR_last (Δ) J q.R (Units.ext (cocycle_legs hJ))

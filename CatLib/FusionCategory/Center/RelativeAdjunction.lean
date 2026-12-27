@@ -42,7 +42,7 @@ theorem relativeFamily_supported (U : S.Category) :
   intro i a
   by_cases ha : a = 0
   · simp [ha]
-  have hi := U.property i ⟨a,ha⟩
+  have hi : S.mem i := U.property i ⟨a,ha⟩
   let I : S.Category := ⟨i.rep,(S.simple_rep i).mpr hi⟩
   let g : I ⟶ U := S.property.homMk a
   have h := X.2.naturality g

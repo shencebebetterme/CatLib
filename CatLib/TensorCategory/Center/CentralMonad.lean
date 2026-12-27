@@ -6,7 +6,7 @@ Created: 2026-12-26 17:22:50 +08:00
 module
 
 public import CatLib.TensorCategory.Center.FiniteCentralizer
-public import CatLib.QuantumTopology.CentralMonad
+public import CatLib.TensorCategory.Center.Monad.IdentityCentralizer
 public import CatLib.CategoryTheory.Monoidal.Bimonad.Double
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Pair.Strict
 

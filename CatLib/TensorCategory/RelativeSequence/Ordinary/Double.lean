@@ -5,6 +5,7 @@ Created: 2026-12-23 20:39:09 +08:00
 -/
 module
 
+import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.HopfAlgebra.QuantumDouble.Retraction
 public import CatLib.TensorCategory.RelativeSequence.Ordinary.Square
 
@@ -51,9 +52,13 @@ theorem double_factorization :
   let := Standard.tensor_restrict (dualInclusion k H)
   have s := double_sequence k H
   have e := Standard.standard_iso (retraction k H) (dualInclusion k H) (retraction_dual k H) s
-  let := cooppositeEquivalence_monoidal k (D)
-  let := cooppositeEquivalence_linear k (D)
-  let : (cooppositeEquivalence k (D)).functor.Additive := ⟨by intros; rfl⟩
-  exact Standard.ordinary_square k H s e (cooppositeEquivalence k (D))
+  -- Reverse the tensor equivalence for the ordinary dual, then undo
+  -- the double reversal on the target.
+  let E := (reversedEquivalence (cooppositeEquivalence k (Hopf.Dual k H))).trans
+    (MonoidalOpposite.mopMopEquivalence _)
+  let := E.inverseMonoidal
+  let : E.symm.functor.Additive := ⟨by intros; rfl⟩
+  let : E.symm.functor.Linear k := ⟨by intros; rfl⟩
+  exact Standard.ordinary_square k H s e E.symm
 
 end CatLib.QuantumDouble

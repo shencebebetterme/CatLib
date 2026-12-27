@@ -33,17 +33,8 @@ local notation "D" => WithConv (Dual k H)
 /-- Transposing the antipode reverses convolution multiplication. -/
 theorem dualAntipode_mul (f g : D) :
     dualAntipode k H (f * g) = dualAntipode k H g * dualAntipode k H f := by
-  apply WithConv.ext
-  apply LinearMap.ext
-  intro x
-  have e : comul (antipode k x) =
-      TensorProduct.map (antipode k) (antipode k) (TensorProduct.comm k H H (comul x)) :=
-    LinearMap.congr_fun comul_antipode_reverse x
-  rw [dualAntipode_apply, LinearMap.convMul_apply, e, LinearMap.convMul_apply]
-  generalize comul (R := k) x = t
-  induction t with
-  | tmul a b => simp [mul_comm]
-  | add a b ha hb => simp only [map_add, ha, hb]
+  exact antipode_mul_antidistrib (R := k) (show Hopf.Dual k H from f)
+    (show Hopf.Dual k H from g)
 
 /-- The antipode of the coopposite dual also reverses multiplication. -/
 theorem dualCopAntipode_mul (f g : D) :

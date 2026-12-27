@@ -6,6 +6,7 @@ Created: 2026-12-12 21:03:34 +08:00
 module
 
 public import CatLib.TwoCategory.StateSum.Pivotal.Composition
+public import CatLib.TwoCategory.Gray.PlanarPivotal
 public import CatLib.TwoCategory.StateSum.Pivotal.Front
 
 /-! # Closing a planar trace on a surface
@@ -27,6 +28,58 @@ variable {B : Type*} [Bicategory B] {X Y D : B} {f g : X ⟶ Y}
 It identifies their images on both cups and both caps. -/
 def Preserves (P : Planar B) (F : B ⥤ᵖ B) :=
   ∀ {X Y : B} (f : X ⟶ Y), (P.dual (F.map f)).Comparison ((P.dual f).map F)
+
+namespace Planar
+variable (P : Bicategory.PlanarPivotal B)
+
+theorem map_ofEqRight (F : B ⥤ᵖ B) {f : X ⟶ Y} {g r : Y ⟶ X}
+    (d : Bicategory.Adjunction f g) (p : g = r)
+    {a : F.obj Y ⟶ F.obj X} (q : a = F.map g)
+    (b : Bicategory.Adjunction (F.map f) a) (hb : b.ofEqRight q = F.mapAdjunction d) :
+    b.ofEqRight (q.trans (congrArg F.map p)) = F.mapAdjunction (d.ofEqRight p) := by
+  subst r
+  exact hb
+
+/-- Preservation of the chosen right adjunction automatically transports
+the reverse adjunction of the ambidextrous pair. -/
+def preservesOfRight (F : B ⥤ᵖ B)
+    (e : ∀ {X Y : B} (f : X ⟶ Y), P.dual (F.map f) = F.map (P.dual f))
+    (h : ∀ {X Y : B} (f : X ⟶ Y), (P.adj (F.map f)).ofEqRight (e f) =
+      F.mapAdjunction (P.adj f)) : Preserves (ofStrict P) F := by
+  intro X Y f
+  let d : Biadjunction (F.map f) (F.map (P.dual f)) :=
+    ⟨F.mapAdjunction (P.biadjunction f).leftAdj, F.mapAdjunction (P.adj f)⟩
+  have hd : d.IsPivotal P :=
+    ⟨e f, (e (P.dual f)).trans (congrArg F.map (P.dual_dual f)), h f,
+      map_ofEqRight F _ _ _ _ (h (P.dual f))⟩
+  have eq : (ofStrict P).dual (F.map f) = ((ofStrict P).dual f).map F :=
+    dual_eq_of_isPivotal P hd
+  exact eq ▸ Ambi.refl _
+
+theorem adjunction_eq (F : StrictPseudofunctor B B) (f : X ⟶ Y)
+    (e : P.dual (F.map f) = F.map (P.dual f))
+    (u : (P.adj (F.map f)).unit ≫ eqToHom (congrArg (F.map f ≫ ·) e) =
+      eqToHom (F.map_id X).symm ≫ F.map₂ (P.adj f).unit ≫ eqToHom (F.map_comp f (P.dual f)))
+    (c : eqToHom (congrArg (· ≫ F.map f) e.symm) ≫ (P.adj (F.map f)).counit =
+      eqToHom (F.map_comp (P.dual f) f).symm ≫ F.map₂ (P.adj f).counit ≫ eqToHom (F.map_id Y)) :
+    (P.adj (F.map f)).ofEqRight e = F.toPseudofunctor.mapAdjunction (P.adj f) := by
+  ext
+  · exact (PlanarPivotal.unit_ofEqRight _ _).trans (u.trans (F.mapAdjunction_unit' _).symm)
+  · exact (PlanarPivotal.counit_ofEqRight _ _).trans (c.trans (F.mapAdjunction_counit' _).symm)
+
+variable [Strict B] {G : MonoidStructure B} (Q : G.actions.PlanarPivotal)
+
+def ofStrictLeft (A : B) : Preserves (ofStrict Q.toPlanarPivotal) (leftTensor G A) :=
+  preservesOfRight _ _ (Q.dual_tensorLeft A) fun f =>
+    adjunction_eq Q.toPlanarPivotal (G.tensoringLeft A) f (Q.dual_tensorLeft A f)
+      (Q.unit_tensorLeft A f) (Q.counit_tensorLeft A f)
+
+def ofStrictRight (A : B) : Preserves (ofStrict Q.toPlanarPivotal) (rightTensor G A) :=
+  preservesOfRight _ _ (Q.dual_tensorRight A) fun f =>
+    adjunction_eq Q.toPlanarPivotal (G.tensoringRight A) f (Q.dual_tensorRight A f)
+      (Q.unit_tensorRight A f) (Q.counit_tensorRight A f)
+
+end Planar
 
 /-- Put a coupon `u` after a cup `i` and close with the planar trace. -/
 def close (P : Planar B) (F : B ⥤ᵖ B) {A : B} (i : A ⟶ F.obj X) (u : f ⟶ f) :

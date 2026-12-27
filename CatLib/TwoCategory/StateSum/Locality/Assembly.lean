@@ -66,7 +66,7 @@ omit [IsAlgClosed k] in
 /-- A skeleton has labels. -/
 theorem nonempty_label_ofSkeleton (Ω : Skeleton M) :
     Nonempty (Label (ofSkeleton h Ω) k) :=
-  let ⟨X, ⟨hX, _⟩, _⟩ := Ω.existsUnique_obj _ h.isSimple_tensorUnit
+  let ⟨X, ⟨hX, _⟩, _⟩ := Ω.existsUnique_obj _ h.simple
   ⟨.inl ⟨X, hX⟩⟩
 
 /-- **Bistellar equivalent oriented triangulations of singular combinatorial 4-manifolds have

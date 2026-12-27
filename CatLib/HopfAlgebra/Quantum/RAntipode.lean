@@ -86,11 +86,9 @@ theorem inverseLastTwo_product (hs : HasBijectiveAntipode k H) (t w : H ⊗[k] H
 variable (q : QuasitriangularStructure k H)
 
 theorem antipode_first_R : (S).rTensor H q.R.val = (q.R⁻¹).val := by
-  have e := congrArg (antipodeFirstTwo (k := k) (H := H)) q.delta_first
-  rw [antipodeFirstTwo_delta, antipodeFirstTwo_product, q.counitFirst_R,
-    ← Algebra.TensorProduct.one_def] at e
+  have e := q.universalRMatrix.antipode_rTensor_mul
   calc _ = ((S).rTensor H q.R.val * q.R.val) * (q.R⁻¹).val := by simp [mul_assoc]
-       _ = _ := by rw [← e, one_mul]
+       _ = _ := by rw [e, one_mul]
 
 theorem inverse_last_R : q.antipode_bijective.inverse.toLinearMap.lTensor H q.R.val = (q.R⁻¹).val := by
   have e := congrArg (inverseLastTwo q.antipode_bijective) q.delta_last

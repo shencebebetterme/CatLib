@@ -50,13 +50,8 @@ include h
 
 /-- Every 2-endomorphism of a simple 1-morphism of a prefusion 2-category is a scalar. -/
 theorem exists_eq_smul_id {A X : B} (f : A ⟶ X) [Simple f] (φ : f ⟶ f) :
-    ∃ c : k, φ = c • 𝟙 f := by
-  have := (h.finite.homSemisimple A X).toIsSemisimpleCategory
-  have : Module.Finite k (f ⟶ f) :=
-    (h.finite.homSemisimple A X).finiteDimensional_hom _ _
-  have : Module.Finite k (End f) := Module.Finite.equiv (End.linearEquiv (R := k)).symm
-  obtain ⟨c, hc⟩ := (bijective_algebraMap_end_of_simple k f).2 (End.of φ)
-  exact ⟨c, congrArg End.asHom <| hc.symm.trans (Algebra.algebraMap_eq_smul_one c)⟩
+    ∃ c : k, φ = c • 𝟙 f :=
+  (h.finite.homSemisimple A X).end_eq_smul_id φ
 
 omit [IsAlgClosed k] in
 /-- The right planar trace of the identity of a 1-morphism into the unit object whose
@@ -67,7 +62,7 @@ theorem rightTrace_id_ne_zero {Y : B} (g : Y ⟶ M.tensorUnit)
   have := h.locallyLinear
   have := h.finite.presemisimple.isLocallySemisimple
   have := (h.finite.homSemisimple M.tensorUnit M.tensorUnit).toIsSemisimpleCategory
-  have : Simple (𝟙 M.tensorUnit) := h.isSimple_tensorUnit
+  have : Simple (𝟙 M.tensorUnit) := h.simple
   have hg0' : ¬IsZero (P.dual g) := (P.adj g).not_isZero_right hg0
   let η : 𝟙 M.tensorUnit ⟶ P.dual g ≫ g :=
     (P.adj (P.dual g)).unit ≫ eqToHom (congrArg (P.dual g ≫ ·) (P.dual_dual g))

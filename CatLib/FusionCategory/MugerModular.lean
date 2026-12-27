@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.MugerRibbonSplitting
 public import CatLib.FusionCategory.ClosedSimpleRibbon
-import CatLib.QuantumTopology.Muger
+import CatLib.TensorCategory.CentralizerModular.Properties
 import CatLib.TensorCategory.Ribbon.RibbonStructures
 public import CatLib.FusionCategory.MugerIntersection
 public import CatLib.FusionCategory.Grading.TensorSupport
@@ -41,8 +41,10 @@ with both twists restricted from the given ribbon. -/
 theorem modular_centralizer (r : RibbonStructure C) (hm : r.IsModular k)
     (hs : (r.pullback S.property.ι).IsModular k) :
     (r.pullback S.centralizer.property.ι).IsModular k := by
-  rw [← restrictRibbon_eq_pullback] at hs ⊢
-  exact QuantumTopology.modularCentralizer S r hm hs
+  rw [← restrictRibbon_eq_pullback, ← isModularSubcategory_iff] at hs ⊢
+  rw [centralizer, centralizerClasses_property]
+  exact TensorCategory.IsModularSubcategory.centralizer k r.θ hm
+    (fun X _ => split_of_isAlgClosed C k X) S.property hs
 
 end
 

@@ -90,19 +90,11 @@ theorem counitLastTwo_firstTwo (z : H ⊗[k] H) :
 section Hopf
 variable {H : Type*} [Ring H] [HopfAlgebra k H] (q : QuasitriangularStructure k H)
 
-theorem counitFirst_R : counitFirst q.R.val = 1 := by
-  have e := congrArg (counitFirstTwo (k := k) (H := H)) q.delta_first
-  rw [counitFirstTwo_deltaFirst, map_mul, counitFirstTwo_outerTwo, counitFirstTwo_lastTwo] at e
-  let u := onUnits (counitFirst (k := k) (H := H)) q.R
-  exact (Units.ext_iff.mp (mul_left_cancel (a := u) (b := u) (c := 1)
-    (by rw [mul_one]; exact Units.ext e.symm)))
+theorem counitFirst_R : counitFirst q.R.val = 1 :=
+  q.universalRMatrix.counitLeft_eq_one
 
-theorem counitLast_R : counitLast q.R.val = 1 := by
-  have e := congrArg (counitLastTwo (k := k) (H := H)) q.delta_last
-  rw [counitLastTwo_deltaLast, map_mul, counitLastTwo_outerTwo, counitLastTwo_firstTwo] at e
-  let u := onUnits (counitLast (k := k) (H := H)) q.R
-  exact Units.ext_iff.mp (mul_left_cancel (a := u) (b := u) (c := 1)
-    (by rw [mul_one]; exact Units.ext e.symm))
+theorem counitLast_R : counitLast q.R.val = 1 :=
+  q.universalRMatrix.counitRight_eq_one
 
 end Hopf
 end CatLib.QuasitriangularStructure

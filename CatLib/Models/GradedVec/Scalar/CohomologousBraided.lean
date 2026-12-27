@@ -45,7 +45,10 @@ theorem exists_isBraidedEquivalence_of_cohomologous {k : Type u} [Field k] {G : 
   let hM : (relabel (ω := AbelianThreeCocycle.associator ζ)
       (AbelianThreeCocycle.associator ζ')).Monoidal :=
     relabelMonoidal (ω := AbelianThreeCocycle.associator ζ)
-      (ω' := AbelianThreeCocycle.associator ζ') ψ h
+      (ω' := AbelianThreeCocycle.associator ζ') ψ (fun a b c => by
+        change ζ.1.1 a b c = ζ'.1.1 a b c * associatorCoboundary ψ a b c
+        rw [associatorCoboundary, ← mul_div_assoc, eq_div_iff_mul_eq', mul_comm (ψ (a*b) c),
+          ← mul_assoc, ← mul_assoc, h])
   let hB : (relabel (ω := AbelianThreeCocycle.associator ζ)
       (AbelianThreeCocycle.associator ζ')).Braided :=
     { hM with

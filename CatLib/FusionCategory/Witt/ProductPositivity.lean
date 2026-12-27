@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Witt.SimplePairs
 public import CatLib.FusionCategory.Witt.Uniqueness
-public import CatLib.TensorCategory.Pivotal.PairingNorm
+public import CatLib.FusionCategory.Dimension.ExteriorProduct
 public import CatLib.TensorCategory.Ribbon.Basic
 
 /-! # Categorical dimension and pseudo-unitarity of Witt products
@@ -33,13 +33,11 @@ theorem squaredNorm_pair (i : SimpleClass X.C) (j : SimpleClass Y.C) (l : Simple
     (e : l.rep ≅ p.F.obj i.rep ⊗ p.G.obj j.rep)
     (s : i.rep ≅ (doubleDual X.C).obj i.rep) (t : j.rep ≅ (doubleDual Y.C).obj j.rep)
     (w : l.rep ≅ (doubleDual Z.C).obj l.rep) :
-    squaredNormOfIso k w = squaredNormOfIso k s * squaredNormOfIso k t := by
-  let := FusionImage.simple k p.F p.ff i.rep
-  let := FusionImage.simple k p.G p.gg j.rep
-  let f := drinfeldIso (p.F.obj i.rep)
-  let g := drinfeldIso (p.G.obj j.rep)
-  exact (squaredNormOfIso_tensor k e f g w).trans
-    (congrArg₂ (· * ·) (squaredNormOfIso_map k p.F s f) (squaredNormOfIso_map k p.G t g))
+    squaredNormOfIso k w = squaredNormOfIso k s * squaredNormOfIso k t :=
+  squaredNormOfIso_pair k p.F p.G
+    (FusionImage.simple k p.F p.ff i.rep)
+    (FusionImage.simple k p.G p.gg j.rep)
+    e s t w
 
 include p in
 /-- The categorical global dimension is multiplicative for complementary
@@ -48,18 +46,11 @@ theorem categoricalDimOfIso_mul [CharZero k]
     (s : ∀ i : SimpleClass X.C, i.rep ≅ (doubleDual X.C).obj i.rep)
     (t : ∀ j : SimpleClass Y.C, j.rep ≅ (doubleDual Y.C).obj j.rep)
     (w : ∀ l : SimpleClass Z.C, l.rep ≅ (doubleDual Z.C).obj l.rep) :
-    categoricalDimOfIso k w = categoricalDimOfIso k s * categoricalDimOfIso k t := by
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := X.C)
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := Y.C)
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := Z.C)
-  let := Fintype.ofFinite (SimpleClass X.C)
-  let := Fintype.ofFinite (SimpleClass Y.C)
-  let := Fintype.ofFinite (SimpleClass Z.C)
-  have h := p.sum_simples (fun l => squaredNormOfIso k (w l))
-    (fun i j => squaredNormOfIso k (s i) * squaredNormOfIso k (t j))
-    (fun i j l e => p.squaredNorm_pair i j l e (s i) (t j) (w l))
-  simp_rw [← Finset.mul_sum, ← Finset.sum_mul] at h
-  exact h
+    categoricalDimOfIso k w = categoricalDimOfIso k s * categoricalDimOfIso k t :=
+  categoricalDimOfIso_pair k p.F p.G
+    (fun i => FusionImage.simple k p.F p.ff i.rep)
+    (fun j => FusionImage.simple k p.G p.gg j.rep)
+    p.simplePairs.1 p.simplePairs.2 s t w
 
 /-- A Witt product of pseudo-unitary categories is pseudo-unitary.
 Both sides of `dim(Z) = FPdim(Z)` factor through the two embeddings. -/

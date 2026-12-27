@@ -7,7 +7,9 @@ module
 
 public import CatLib.FusionCategory.Unitarity.ModuleIteration
 public import CatLib.FusionCategory.Unitarity.Normalization
-public import CatLib.QuantumTopology.UnitaryModule
+public import CatLib.FusionCategory.Unitarity.Linear.ModuleEquivalence.Theorems
+public import CatLib.FusionCategory.Unitarity.Polar.Semisimple
+public import CatLib.TensorCategory.Module.ModuleEquivalence
 
 /-! # Unitarity of module equivalences -/
 
@@ -101,6 +103,23 @@ variable [FiniteAbelianCategory ℂ M] [FiniteAbelianCategory ℂ N]
   [LinearModuleCategory C M ℂ] [LinearModuleCategory C N ℂ]
   (sM : ∀ m : M, IsFiniteSemisimple m) (sN : ∀ n : N, IsFiniteSemisimple n)
 include sM sN
+
+/-- Reutter's unitary module replacement, with the equivariant comparison and
+unitary representatives of the essential image. All hom universes may differ. -/
+theorem replace_equivalence (E : ModuleEquivalence C M N) :
+    ∃ G : ModuleEquivalence C M N, Nonempty (E.toModuleFunctor ≅ G.toModuleFunctor) ∧
+      G.toFunctor.Additive ∧ G.toFunctor.Linear ℂ ∧ UnitaryEssSurj G.toFunctor ∧
+      PreservesDagger G.toFunctor ∧ ∀ (X : C) (m : M), IsUnitaryIso (Functor.LeftLinear.μₗIso G.toFunctor X m) := by
+  let := AdmitsFusion.ofExisting ℂ C
+  let := TensorCategory.IsUnitaryFusion.ofExisting C
+  let := TensorCategory.IsUnitaryModuleCategory.ofExisting C M sM
+  let := TensorCategory.IsUnitaryModuleCategory.ofExisting C N sN
+  let := Functor.additive_of_preserves_binary_products E.toFunctor
+  let := ModuleFunctor.linearOfAction ℂ E.toModuleFunctor
+  obtain ⟨G,L,i,⟨a,l,e,p,u⟩,h⟩ :=
+    TensorCategory.exists_iso_unitary_leftLinear_of_isEquivalence (C := C) E.toFunctor
+  let H : ModuleEquivalence C M N := { toFunctor := G, linear := L }
+  exact ⟨H,⟨ModuleFunctor.isoMk i h (IsModuleNatTrans.inv i h)⟩,a,l,unitaryEssSurj G,p,u⟩
 
 /-- Reutter, Theorem 8. The comparison is an isomorphism of module functors. -/
 theorem equivalence (E : ModuleEquivalence C M N) :

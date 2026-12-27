@@ -32,7 +32,7 @@ public import CatLib.LinearAlgebra.MonomialRelations
 public import CatLib.Models.SlTwo.LevelTwo
 public import CatLib.TensorCategory.Ribbon.NegligibleIdeal
 public import CatLib.Modular.Verlinde
-import CatLib.TensorCategory.Pivotal.SphericalQuotient
+import CatLib.TensorCategory.Pivotal.ProjectedUnit
 import CatLib.Modular.ComplexHopfLink
 import CatLib.Modular.EncirclingProjector
 import CatLib.Modular.OrientedVerlinde
@@ -499,6 +499,8 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 #check isZero_project_iff_negligible
 #check PivotalStructure.sphericalQuotient
 #check PivotalStructure.sphericalQuotient_nondegenerate
+-- The scalar unit and finite Hom spaces descend, and both radicals vanish.
+#check CategoryTheory.IsAdditiveSpherical.negligible_quotient
 -- The quotient is ribbon whenever the source is ribbon. Scalar traces
 -- pass unchanged to the quotient and its trace pairing is nondegenerate.
 -- The WZW ambient quotient is semisimple in every finite type.

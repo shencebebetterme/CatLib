@@ -280,6 +280,22 @@ A linear tensor equivalence of Drinfeld centers forces equality of the two base 
 #check FullCenter.algebraIso_of_morita
 #check FusionCenter.globalFPDim_of_center_equivalence
 
+/-! The full center of a module category represents maps from central
+translations to the identity. It classifies indecomposable semisimple
+module categories by Lagrangian algebras in the Drinfeld center. -/
+
+#check ActionEnd.IsFullCenter
+#check ActionEnd.isFullCenter_algebra
+#check ActionEnd.isFullCenter_iff
+#check ActionEnd.algebra_iso_of_equivalence
+#check ActionEnd.algebra_iso_of_presentation
+#check ActionEnd.IsFullCenter.lagrangian
+#check ActionEnd.IsFullCenter.iso_iff
+#check SemisimpleModuleModel.fullCenter_iso_iff
+#check SemisimpleModuleModel.exists_fullCenter
+#check SemisimpleModuleModel.fullCenterClass_eq_iff_isFullCenter
+#check SemisimpleModuleModel.fullCenterEquiv
+
 /-! A tensor equivalence carries the crossing of `Z` at `S` to the
 crossing of `F(Z)` at `F(S)`, conjugated by the tensorator of `F`. -/
 #check FusionCenter.braidedEquivalence

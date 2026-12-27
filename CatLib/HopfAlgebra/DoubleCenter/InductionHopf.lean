@@ -19,24 +19,20 @@ open TensorProduct
 
 namespace Hopf.FDRep
 
-open CategoryTheory MonoidalCategory
+open CategoryTheory MonoidalCategory CatLib.Bimonad
 
 variable {k : Type u} {A : Type v} {B : Type u} [Field k] [Ring A] [Bialgebra k A] [Ring B]
   [HopfAlgebra k B] [FiniteDimensional k B] (φ : A →ₐc[k] B)
 
 /-- The monad `X ↦ B ⊗_A X` is a Hopf monad. -/
-theorem inductionMonad_isHopfMonad : (inductionMonad φ).IsHopfMonad :=
+theorem inductionMonad_fusion :
+    LeftFusionInvertible (inductionMonad φ) ∧ RightFusionInvertible (inductionMonad φ) :=
   letI := (rigidCategory (k := k) (A := B)).toLeftRigidCategory
   (induceAdjunction (φ : A →ₐ[k] B)).isHopfMonad_toMonad
 
-/-- The family induced by a universal R-matrix of `B` is an R-matrix of `X ↦ B ⊗_A X`, for a
-Hopf algebra `A`, whose representations have duals. -/
-theorem isRMatrix_inducedRMatrix {A : Type v} [Ring A] [HopfAlgebra k A] (φ : A →ₐc[k] B)
-    {R : B ⊗[k] B} (hR : IsUniversalRMatrix k R) :
-    letI := inductionMonad_isHopfMonad φ
-    (inductionMonad φ).IsRMatrix fun X Y => inducedRMatrix φ hR X Y :=
-  letI := (rigidCategory (k := k) (A := B)).toLeftRigidCategory
-  letI := braidedCategory hR
-  (induceAdjunction (φ : A →ₐ[k] B)).isRMatrix_braidingRMatrix
+/-- On a rigid category of representations the induction monad has both antipodes. -/
+theorem inductionMonad_hopf [RigidCategory (FDRep k A)] :
+    CatLib.Bimonad.Hopf (inductionMonad φ) :=
+  (hopf_iff_fusion _).mpr (inductionMonad_fusion φ)
 
 end Hopf.FDRep

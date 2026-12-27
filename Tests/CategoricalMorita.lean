@@ -116,6 +116,42 @@ end
 #print axioms CatLib.FullCenter.ofFusion
 #print axioms CatLib.FullCenter.commAlgebra
 #print axioms CatLib.FullCenter.algebraIso_of_morita
+
+section FullCenterClassification
+universe u v w w'
+open SemisimpleModuleModel
+attribute [local instance] FusionCenter.centerRigid FusionCategory.center finiteAbelian
+variable {k : Type v} [Field k] [IsAlgClosed k] [CharZero k]
+    {V : Type u} [Category.{v} V] [FusionCategory k V]
+
+-- No choice of an algebra presentation, or common universe of module objects.
+example {M : Type w} [Category.{v} M] [Abelian M] [Linear k M] [MonoidalLeftAction V M]
+    [LinearModuleCategory V M k] [FiniteAbelianCategory k M] [Nonempty (SimpleClass M)]
+    {N : Type w'} [Category.{v} N] [Abelian N] [Linear k N] [MonoidalLeftAction V N]
+    [LinearModuleCategory V N k] [FiniteAbelianCategory k N] [Nonempty (SimpleClass N)]
+    (sM : ∀ m : M, IsFiniteSemisimple m) (sN : ∀ n : N, IsFiniteSemisimple n)
+    (iM : IsIndecomposableSemisimpleAction (C := V) (M := M))
+    (iN : IsIndecomposableSemisimpleAction (C := V) (M := N))
+    {L R : Mon (Center V)} (p : ActionEnd.IsFullCenter k V M L)
+    (q : ActionEnd.IsFullCenter k V N R) :
+    Nonempty (L ≅ R) ↔ Nonempty (ModuleEquivalence V M N) :=
+  fullCenter_iso_iff (k := k) (C := V) ⟨M,sM,inferInstance,iM⟩ ⟨N,sN,inferInstance,iN⟩ p q
+
+-- Every Lagrangian algebra occurs for exactly one module equivalence class.
+example (L : Mon (Center V)) (h : IsLagrangianAlgebra k L.X) :
+    ∃! x, fullCenterEquiv k V x = ⟨CondensableAlgebraClass.of h.1,h.2⟩ :=
+  (fullCenterEquiv k V).bijective.existsUnique _
+
+example (X : SemisimpleModuleModel.{max u v} k V) (L : Mon (Center V))
+    (h : IsLagrangianAlgebra k L.X) :
+    fullCenterEquiv k V (Quotient.mk _ X) = ⟨CondensableAlgebraClass.of h.1,h.2⟩ ↔
+      ActionEnd.IsFullCenter k V X.carrier L :=
+  X.fullCenterClass_eq_iff_isFullCenter L h
+
+#print axioms ActionEnd.IsFullCenter.iso_iff
+#print axioms exists_fullCenter
+#print axioms fullCenterEquiv
+end FullCenterClassification
 #print axioms CatLib.FusionCenter.globalFPDim_of_center_equivalence
 #print axioms CatLib.RelativeDeligneTensorProduct.regularRight
 #print axioms CatLib.RelativeDeligneTensorProduct.regularSelf

@@ -60,6 +60,17 @@ ambient twist gives a balanced twist on `C_A⁰`. -/
 #check LocalModules.ribbon
 #check LocalModules.premodular
 
+/-! For a twist-free connected étale algebra the ribbon dimension is nonzero.
+It scales the object dimensions and both Gauss sums. Restriction and
+projected induction intertwine both normalized generators. -/
+
+#check IsConnectedEtaleAlgebraObject.pivotalDimension_ne_zero
+#check RightModules.ribbonTrace_twist_eq_zero_of_not_local
+#check LocalModules.ribbonScalarDim_eq_div
+#check LocalModules.sMatrix_restriction_over
+#check LocalModules.modularData
+#check LocalModules.normalized_modular_action
+
 /-! In nondegenerate `C`, local modules are nondegenerate and
 `FPdim(C_A⁰) = FPdim(C) / FPdim(A)²`. Lagrangian algebras are exactly those for which
 every local module is a finite direct sum of the regular module. -/
@@ -102,8 +113,22 @@ every induced object, so `(Ind(C))′ = im(C_A⁰)` in `Z(C_A)`. -/
 /-! For the positive relative tensor, the functor on exterior products
 `X ⊠ M ↦ Ind(X) ⊗ J(M)` extends to `Cʳᵉᵛ ⊠ C_A⁰ ≌ Z(C_A⁺)`. -/
 
+#check CentralCondensation.center_isDeligneProduct
 #check CentralCondensation.centerFactorization
 #check BraidedTensorFactorization.braidedEquivalence
+
+/-! Taking intrinsic dimensions gives `dim(C) dim(C_A⁰) = dim(C_A)²`.
+In particular, `(dim(C) / dim(C_A))² = dim(C)` characterizes Lagrangian algebras
+without any choice of ribbon structure. -/
+
+#check TensorCategory.IsDeligneProduct.globalDim_eq_mul
+#check LocalModules.intrinsicDim
+#check isLagrangianAlgebra_iff_intrinsicIndex
+#check RightModules.intrinsicDim_mul_ribbonDim
+#check RightModules.ribbonScalarDim_eq_index
+#check LocalModules.intrinsicDim_mul_sq_ribbonDim
+#check LocalModules.intrinsicIndex_iff_vec
+#check LocalModules.vec_iff_unit_bicones
 
 /-! With `⊗₋` on all modules, the decomposition is `C ⊠ (C_A⁰)ʳᵉᵛ ≌ Z(C_A⁻)`.
 On local modules the canonical tensor comparison intertwines the two quotient maps. -/

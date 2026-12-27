@@ -49,7 +49,7 @@ theorem tensorAction_restrict (e : H ≃ₐc[k] H) (t : H ⊗[k] H) (X Y : C) :
     rfl
 
 /-- A quasitriangular automorphism yields a braided restriction functor. -/
-@[instance_reducible] def restrictBraided (e : H ≃ₐc[k] H) (he : q.PreservesR e) :
+@[instance_reducible] def restrictBraided (e : H ≃ₐc[k] H) (he : q.MapsR q e) :
     letI := braidedCategory q
     (restrict k e.toAlgEquiv.toAlgHom).Braided := by
   letI := braidedCategory q

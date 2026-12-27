@@ -8,7 +8,7 @@ public import CatLib.TensorCategory.Deligne
 public import CatLib.TensorCategory.ProdBraided
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.LinearAlgebra.TensorProduct.Map
-public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
+public import CatLib.CategoryTheory.Monoidal.BraidedProduct
 
 @[expose] public section
 /-! # The product functor of two braided functors with centralizing images -/
@@ -28,22 +28,8 @@ variable {E : Type u₃} [Category.{v₃} E] [MonoidalCategory E] [BraidedCatego
 `A ⊗ B` with `A' ⊗ B'` followed by the interchange. -/
 theorem tensorμ_comp_tensorHom_braiding {A B A' B' : E} (h : Centralizes A B') :
     tensorμ A B A' B' ≫ ((β_ A A').hom ⊗ₘ (β_ B B').hom) =
-      (β_ (A ⊗ B) (A' ⊗ B')).hom ≫ tensorμ A' B' A B := by
-  have h' : A' ◁ (β_ A B').hom ▷ B ≫ A' ◁ (β_ B' A).hom ▷ B = 𝟙 _ := by
-    rw [← MonoidalCategory.whiskerLeft_comp, ← comp_whiskerRight]
-    simp only [Centralizes, doubleBraiding, Iso.trans_hom] at h
-    rw [h, id_whiskerRight, MonoidalCategory.whiskerLeft_id]
-  have hR : (β_ (A ⊗ B) (A' ⊗ B')).hom ≫ tensorμ A' B' A B =
-      𝟙 _ ⊗≫ A ◁ (β_ B A').hom ▷ B' ⊗≫ (β_ A A').hom ▷ B ▷ B' ⊗≫ A' ◁ A ◁ (β_ B B').hom ⊗≫
-        (A' ◁ (β_ A B').hom ▷ B ≫ A' ◁ (β_ B' A).hom ▷ B) ⊗≫ 𝟙 _ := by
-    rw [BraidedCategory.braiding_tensor_right_hom, BraidedCategory.braiding_tensor_left_hom,
-      BraidedCategory.braiding_tensor_left_hom]
-    dsimp only [tensorμ]
-    monoidal
-  rw [hR, h']
-  dsimp only [tensorμ]
-  rw [tensorHom_def]
-  monoidal
+      (β_ (A ⊗ B) (A' ⊗ B')).hom ≫ tensorμ A' B' A B :=
+  tensorμ_braiding_of_centralizes A B A' B' h.braiding_hom_eq_inv
 
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C] [BraidedCategory C]
   {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D] [BraidedCategory D]
@@ -55,18 +41,19 @@ theorem isProdBraided_prod_comp_tensor (F : C ⥤ E) (G : D ⥤ E) [F.Braided] [
     (h : ∀ (X : C) (Y : D), Centralizes (F.obj X) (G.obj Y)) :
     IsProdBraided ((F.prod G) ⋙ tensor E) := by
   intro X X' Y Y'
-  have hμ : ∀ (X X' : C) (Y Y' : D), μ ((F.prod G) ⋙ tensor E) (X, Y) (X', Y') =
-      tensorμ (F.obj X) (G.obj Y) (F.obj X') (G.obj Y') ≫ (μ F X X' ⊗ₘ μ G Y Y') := by
-    intro X X' Y Y'
-    rw [comp_μ]
-    rfl
-  rw [hμ, hμ]
   change (tensorμ _ _ _ _ ≫ (μ F X X' ⊗ₘ μ G Y Y')) ≫
-    (F.map (β_ X X').hom ⊗ₘ G.map (β_ Y Y').hom) = _
+      (F.map (β_ X X').hom ⊗ₘ G.map (β_ Y Y').hom) =
+    (β_ _ _).hom ≫ tensorμ _ _ _ _ ≫ (μ F X' X ⊗ₘ μ G Y' Y)
   rw [Category.assoc, tensorHom_comp_tensorHom, Functor.LaxBraided.braided,
-    Functor.LaxBraided.braided, ← tensorHom_comp_tensorHom, ← Category.assoc,
-    tensorμ_comp_tensorHom_braiding (h X Y'), Category.assoc]
-  rfl
+    Functor.LaxBraided.braided, ← tensorHom_comp_tensorHom,
+    reassoc_of% tensorμ_comp_tensorHom_braiding (h X Y')]
+
+attribute [local instance] productBraiding in
+/-- Equip a monoidal functor satisfying the componentwise braiding equation
+with its braided structure for CatLib's product braiding. -/
+@[instance_reducible] def IsProdBraided.braided {T : C × D ⥤ E} [T.Monoidal]
+    (h : IsProdBraided T) : T.Braided where
+  braided p q := h p.1 q.1 p.2 q.2
 
 end Braided
 

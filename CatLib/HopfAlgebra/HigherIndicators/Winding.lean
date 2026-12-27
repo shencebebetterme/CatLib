@@ -124,7 +124,8 @@ theorem leg_delta (v w : Fin m → ι) (x : H) :
     leg k π b v w (delta k m x) = (A) m x v w := by
   rw [tensorRep_apply]
   exact evaluate (fun i => ((C) (v i) (w i)).ofConv) (leg k π b v w)
-    LinearMap.id (fun y => by simp [leg_apply, ordered, coeff_apply, Fin.prod_ofFn]) x
+    LinearMap.id (fun y => by
+      simp only [leg_apply, ordered, coeff_apply, Fin.prod_ofFn, LinearMap.id_apply]) x
 
 variable [NeZero m]
 

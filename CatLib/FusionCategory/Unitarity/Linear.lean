@@ -2,6 +2,11 @@
 Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
+/-
+Copyright (c) 2026 shence.
+Authors: shence
+Created: 2026-12-26 15:06:44 +08:00
+-/
 module
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Muger
 public import CatLib.TensorCategory.Unitary.Coherence
@@ -52,6 +57,12 @@ Convention: positivity is that of C*-categories (Reutter p. 6; test `isUnitaryFu
 class IsUnitaryFusion (C : Type u) [Category.{v} C] [Preadditive C] [Linear ℂ C]
     [MonoidalCategory C] [AdmitsFusion ℂ C] [DaggerCategory C] [DaggerLinear C] :
     Prop extends PositiveDagger C, UnitaryMonoidalCategory C
+
+/-- The positive dagger and its monoidal laws determine algebraic unitarity
+independently of the choice of C*-norm. -/
+theorem IsUnitaryFusion.ofExisting (C : Type*) [Category* C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [AdmitsFusion ℂ C] [DaggerCategory C] [DaggerLinear C]
+    [PositiveDagger C] [UnitaryMonoidalCategory C] : IsUnitaryFusion C where
 
 /-- A braided fusion category over `ℂ` with a dagger is a unitary braided fusion category
 when it is a unitary fusion category, so that its dagger is positive and its spaces of morphisms

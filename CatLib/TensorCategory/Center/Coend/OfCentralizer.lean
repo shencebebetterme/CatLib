@@ -43,27 +43,19 @@ variable [RightRigidCategory C] (Z : Centralizer C)
 def leg (V Y : C) : (Yᘁ : C) ⊗ V ⊗ Y ⟶ (Z.cowedge V).pt :=
   (α_ (Yᘁ : C) V Y).inv ≫ Z.ι V Y
 
+/-- The universal property with the right-associated integrand. -/
+noncomputable def legColimit (V : C) :
+    IsColimit (Cowedge.precomp (conjugationIso V).inv (Z.cowedge V)) :=
+  Cowedge.isColimitPrecomp (conjugationIso V).symm _ (Z.isColimit V)
+
 /-- The legs of a centralizer are dinatural. -/
-theorem isDinatural_leg (V : C) : IsDinatural (Z.leg V) := by
-  intro A B f
-  have h := Cowedge.condition (Z.cowedge V) f
-  dsimp at h
-  dsimp only [leg]
-  rw [associator_inv_naturality_left_assoc, associator_inv_naturality_right_assoc]
-  exact congrArg _ h
+theorem isDinatural_leg (V : C) : IsDinatural (Z.leg V) :=
+  fun _ _ f => Cowedge.condition (Cowedge.precomp (conjugationIso V).inv (Z.cowedge V)) f
 
 /-- The legs of a centralizer are universal among dinatural families. -/
 theorem existsUnique_desc (V : C) {W : C} (g : ∀ Y : C, (Yᘁ : C) ⊗ V ⊗ Y ⟶ W)
-    (hg : IsDinatural g) : ∃! h : (Z.cowedge V).pt ⟶ W, ∀ Y, Z.leg V Y ≫ h = g Y := by
-  refine ⟨Cowedge.IsColimit.desc (Z.isColimit V) (fun Y => (α_ (Yᘁ : C) V Y).hom ≫ g Y)
-    fun A B f => ?_, fun Y => ?_, fun k hk => Z.hom_ext fun Y => ?_⟩
-  · dsimp
-    rw [associator_naturality_left_assoc, associator_naturality_right_assoc, hg f]
-  · dsimp only [leg]
-    erw [Category.assoc, Cowedge.IsColimit.π_desc, Iso.inv_hom_id_assoc]
-  · erw [Cowedge.IsColimit.π_desc]
-    rw [← hk Y]
-    simp [leg]
+    (hg : IsDinatural g) : ∃! h : (Z.cowedge V).pt ⟶ W, ∀ Y, Z.leg V Y ≫ h = g Y :=
+  Cowedge.existsUnique_desc (Z.legColimit V) (Cowedge.mk W g (fun _ _ f => hg f))
 
 /-- The conjugation coend of a centralizer at an object. -/
 @[reducible]

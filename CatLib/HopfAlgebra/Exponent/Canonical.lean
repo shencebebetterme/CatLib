@@ -48,7 +48,7 @@ theorem shift_eval (t : H ⊗[k] D) (x : H) :
   | tmul a p =>
     rw [onRight, Algebra.TensorProduct.map_tmul, eval_tmul, eval_tmul]
     change (dualCopAntipode k H (dualCopAntipode k H p)).ofConv x • a = _
-    rfl
+    rw [dualCopAntipode_apply, dualCopAntipode_apply, shift_apply]
 
 theorem shift_canonical : onLeft k H (T) = onRight k H (T) := by
   apply QuantumDouble.ext k H

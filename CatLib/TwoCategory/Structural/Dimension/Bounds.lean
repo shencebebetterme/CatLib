@@ -34,6 +34,7 @@ theorem componentWeight_bound (c : Components k B) :
   induction c using Quotient.inductionOn with
   | _ X =>
     let := X.property
+    rw [show componentDim k ⟦X⟧ = loopDim k X.1 from componentDim_componentOf k X.1]
     let := endFusion k X.val
     let d := loopDim k X.val
     have sub : ∃ m : d - 1 ∈ algebraicClosure ℚ k, ∀ σ : algebraicClosure ℚ k →ₐ[ℚ] ℂ,
@@ -69,7 +70,9 @@ theorem dimension_of_constant (d : k)
     dimension k B = (Nat.card (Components k B) : k) / d := by
   have hd (c : Components k B) : componentDim k c = d := by
     induction c using Quotient.inductionOn with
-    | _ X => exact @h X.1 X.2
+    | _ X =>
+      let := X.property
+      exact (componentDim_componentOf k X.1).trans (h X.1)
   let := Fintype.ofFinite (Components k B)
   simp [dimension_eq_sum, hd, Nat.card_eq_fintype_card, div_eq_mul_inv]
 
@@ -104,6 +107,7 @@ theorem dimension_bound :
     rw [card]
     apply Finset.sum_lt_sum (fun c _ => hle c)
     refine ⟨componentOf k X, Finset.mem_univ _, hlt _ (fun one => ?_)⟩
+    rw [componentDim_componentOf] at one
     exact (not_subsingleton_iff_nontrivial.mpr hn) ((loopDim_eq_one_iff k X).mp one)
   · rw [show (⟨_, mem⟩ : algebraicClosure ℚ k) = z from Subtype.ext val.symm]
     simp only [z, map_sum, Complex.ofReal_sum]

@@ -74,18 +74,15 @@ theorem bicharacterTwist : IsBialgebraTwist k (bicharacterUnit b) where
     ac_rfl
 
 /-- The universal R-matrix for the grading braiding determined by `b`. -/
-def ofBicharacter : QuasitriangularStructure k H where
-  antipode_bijective := (functions_antipode_involutive k).bijective
-  R := bicharacterUnit b
-  delta_first := by
-    apply eval₃_ext
+def ofBicharacter : QuasitriangularStructure k H := by
+  refine .ofHexagons (bicharacterUnit b) ?_ ?_ ?_
+  · apply eval₃_ext
     intro x y z
     simp [eval₃_deltaFirst, eval₃_outerTwo, eval₃_lastTwo]
-  delta_last := by
-    apply eval₃_ext
+  · apply eval₃_ext
     intro x y z
     simp [eval₃_deltaLast, eval₃_outerTwo, eval₃_firstTwo, mul_comm]
-  intertwines h := by
+  · intro h
     rw [mul_comm _ (Coalgebra.comul h), mul_assoc, Units.mul_inv, mul_one]
     apply eval₂_ext
     intro x y
@@ -106,21 +103,21 @@ theorem triangular_of_skew (hb : ∀ x y, b y x * b x y = 1) :
 
 /-- A self-dual character gives a ribbon element for a triangular bicharacter. -/
 def characterRibbon (hb : ∀ x y, b y x * b x y = 1)
-    (u : G →* kˣ) (hu : ∀ x, u x⁻¹ = u x) : (ofBicharacter b).RibbonElement where
-  v :=
+    (u : G →* kˣ) (hu : ∀ x, u x⁻¹ = u x) : (ofBicharacter b).RibbonElement := by
+  refine .ofLaws
     { val := fun x => ↑(u x)
       inv := fun x => ↑(u x)⁻¹
       val_inv := by ext; simp
       inv_val := by ext; simp }
-  central _ := Commute.all _ _
-  comul_eq := by
-    have ht : (ofBicharacter b).R⁻¹ = (ofBicharacter b).flipped := triangular_of_skew b hb
+    (fun _ => Commute.all _ _) ?_ ?_
+  · have ht : (ofBicharacter b).R⁻¹ = (ofBicharacter b).flipped := triangular_of_skew b hb
     rw [← ht, inv_mul_cancel, inv_one, Units.val_one, mul_one]
     apply eval₂_ext
     intro x y
     change eval₂ k x y ((Δ) (fun x => ↑(u x))) = _
     rw [eval₂_comul, map_mul, eval₂_tmul]
     rfl
-  antipode_eq := by ext x; exact congrArg Units.val (hu x)
+  · ext x
+    exact congrArg Units.val (hu x)
 
 end CatLib.FiniteFunctions

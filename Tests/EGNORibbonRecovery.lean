@@ -18,7 +18,14 @@ example (r : q.RibbonElement) (X : FiniteModuleRep k H) :
     (r.toRibbonStructure.θ.hom.app X).hom.hom = X.ρ r.v.inv :=
   r.toRibbonStructure_hom_app X
 
+example (r : q.RibbonElement) : q.ofIsRibbonElement r.isRibbonElement = r :=
+  q.ribbonEquiv.left_inv r
+
+example (r : q.RibbonElement) : Coalgebra.counit (R := k) r.v.val = 1 :=
+  r.isRibbonElement.counit_eq
+
 example [FiniteDimensional k H] : q.RibbonElement ≃ q.RepRibbon := q.ribbonElementEquiv
 
+#print axioms QuasitriangularStructure.RibbonElement.ofLaws
 #print axioms QuasitriangularStructure.RibbonElement.toRibbonStructure
 #print axioms QuasitriangularStructure.ribbonElementEquiv

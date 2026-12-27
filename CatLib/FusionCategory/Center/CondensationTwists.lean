@@ -8,6 +8,10 @@ module
 public import CatLib.FusionCategory.Center.BranchSupport
 public import CatLib.FusionCategory.Center.VacuumTwists
 public import CatLib.Modular.ReverseRibbonData
+public import CatLib.FusionCategory.Dimension.CondensationIndex
+public import CatLib.FusionCategory.LocalModuleGauss
+public import CatLib.FusionCategory.Signature.Sign
+public import CatLib.Modular.SplitCriterion
 public import CatLib.Modular.AlgebraicGaussSums
 public import CatLib.Modular.CenterHigherCharge
 
@@ -107,42 +111,12 @@ theorem branch_equation :
   let := RightModules.fusion ℂ A h
   let := braidedFusion ℂ A h
   let := (braidedFusion ℂ A h).rigid
-  let := SimpleClass.fintype ℂ (RightModules A)
-  let w := X.condensationProduct A h
-  let a : RibbonStructure X.reverse.C := r.reverse
-  let b : RibbonStructure (X.condense A h).C := ribbon ℂ A h r ht
-  obtain ⟨p, hp, hr, hs⟩ := condensation_twists X A h r ht
-  let d := ∑ i : SimpleClass (RightModules A), pivotalDimension ℂ p i.rep ^ 2
-  refine ⟨d, conjugate_spherical_dimension_positive p hp, ?_⟩
-  have eq := w.sMatrix_vacuum_of_twists (r := a) (s := b) p hp hr hs
-  let P : Matrix (SimpleClass X.C) (SimpleClass X.C) ℂ := a.sMatrix ℂ
-  let V : Matrix (SimpleClass X.C) (SimpleClass (LocalModules A)) ℂ := w.vacuumMatrix
-  let B := branchMatrix A
-  let S := r.sMatrix ℂ
-  let L := b.sMatrix ℂ
-  let D := ∑ i : SimpleClass X.C, ribbonSimpleDimension r i ^ 2
-  have rev (i j : SimpleClass X.C) : P i j = S i (fusionDualClass ℂ j) :=
-    (reverseRibbon_sMatrix r i j).trans (sMatrix_dual_right r i j).symm
-  have pb : P * V = S * B := by
-    ext i j
-    let e : SimpleClass X.C ≃ SimpleClass X.C :=
-      ⟨fusionDualClass ℂ, fusionDualClass ℂ, fusionDualClass_involutive ℂ,
-        fusionDualClass_involutive ℂ⟩
-    rw [Matrix.mul_apply, Matrix.mul_apply, ← Equiv.sum_comp e (fun k => S i k * B k j)]
-    exact Finset.sum_congr rfl fun k _ => congrArg₂ (· * ·) (rev i k) (condensation_vacuum X A h k j)
-  have ps : P * S = D • (1 : Matrix (SimpleClass X.C) (SimpleClass X.C) ℂ) := by
-    ext i j
-    rw [Matrix.mul_apply,Matrix.smul_apply,Matrix.one_apply,smul_eq_mul]
-    simp only [rev,S]
-    have m := r.isModular_of_isMugerNondegenerate ℂ X.nd
-    simp_rw [← sMatrix_move_dual_over ℂ r m, r.sMatrix_comm ℂ _ j, mul_comm _ (r.sMatrix ℂ j _)]
-    rw [sMatrix_orthogonality_over ℂ r m]
-    simp [D,eq_comm]
-  change P * V * L = d • V at eq
-  change D • (B * L) = d • (S * B)
-  calc
-    _ = (P * S) * B * L := by rw [ps, Matrix.smul_mul, Matrix.one_mul, Matrix.smul_mul]
-    _ = P * (P * V * L) := by rw [pb]; simp only [Matrix.mul_assoc]
-    _ = _ := by rw [eq, Matrix.mul_smul,pb]
+  let d := TensorCategory.globalDim ℂ (RightModules A)
+  refine ⟨d, Signature.Positive.of_algebraic
+    (FusionCategory.intrinsicDim_totallyPositive ℂ (RightModules A)), ?_⟩
+  have eq := sMatrix_restriction_over ℂ r A h ht
+  change _ = d • (r.sMatrix ℂ * branchMatrixOver ℂ A)
+  rw [eq, ← mul_smul, RightModules.intrinsicDim_mul_ribbonDim ℂ A h X.nd r ht,
+    r.intrinsicDim_eq_sum ℂ]
 
 end CatLib.LocalModules

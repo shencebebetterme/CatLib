@@ -38,7 +38,7 @@ Convention: the two R-matrices are arguments; that they are R-matrices and that 
 structure IsQuasitriangularHom {T T' : Monad C}
     [T.toFunctor.OplaxMonoidal] [T'.toFunctor.OplaxMonoidal] (f : T ⟶ T')
     (R : ∀ X Y : C, X ⊗ Y ⟶ T.obj Y ⊗ T.obj X) (R' : ∀ X Y : C, X ⊗ Y ⟶ T'.obj Y ⊗ T'.obj X) :
-    Prop extends IsBimonadHom f where
+    Prop extends CatLib.IsComonoidal f.toNatTrans where
   /-- The first R-matrix is carried to the second. -/
   app_rMatrix : ∀ X Y : C, R X Y ≫ (f.app Y ⊗ₘ f.app X) = R' X Y
 

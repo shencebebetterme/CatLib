@@ -11,7 +11,6 @@ public import CatLib.NumberTheory.IndicatorCyclotomicField
 public import CatLib.FusionCategory.Center.SphericalModularity
 public import CatLib.FusionCategory.Center.BraidedPairTwist
 public import CatLib.FusionCategory.Center.DimensionComparison
-import CatLib.QuantumTopology.ModularMatrices
 import CatLib.Modular.Cyclotomic
 
 /-! # One cyclotomic field for all ribbon data
@@ -40,11 +39,9 @@ local notation "N" => ribbonTwistLevelOver k r
 /-- In the modular case the exact projective level suffices. -/
 theorem sMatrix_mem_levelField (hm : r.IsModular k) (i j : I) :
     r.sMatrix k i j ∈ indicatorValueField k N := by
-  let := BraidedFusionCategory.ofExisting k C
   have h := hm.sMatrix_mem_adjoin k
     i j
-  rw [← CatLib.TensorCategory.twistMatrix, QuantumTopology.twistOrder,
-    orderOf_twistMatrix_over] at h
+  rw [← orderOf_twistMatrix_over]
   exact h
 
 theorem ribbonDimension_mem_levelField (hm : r.IsModular k) (i : I) : d i ∈ indicatorValueField k N := by

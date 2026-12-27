@@ -59,7 +59,7 @@ variable [FiniteDimensional k H]
 
 theorem pullback_preservesR (hb : ∀ X Y, μ E.functor X Y ≫ E.functor.map (braidingIso q X Y).hom =
     (braidingIso q (E.functor.obj X) (E.functor.obj Y)).hom ≫ μ E.functor Y X) :
-    q.PreservesR (pullbackAut k H E i) := by
+    q.MapsR q (pullbackAut k H E i) := by
   apply tensorAction_ext k H
   intro X Y
   refine LinearMap.ext fun z => ?_

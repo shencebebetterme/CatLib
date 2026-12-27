@@ -6,6 +6,7 @@ Additional results from quantum-topology, Lemmas.TensorCat.DeligneGaussSum.
 module
 public import CatLib.CategoryTheory.Monoidal.Duality.MapPairing
 public import CatLib.TensorCategory.DeligneGaussSum
+public import CatLib.TensorCategory.ProdTwist
 public import CatLib.TensorCategory.FusionSubcategory.Properties
 public import CatLib.TensorCategory.RibbonDual.Properties
 public import CatLib.TensorCategory.RibbonScalarDim
@@ -39,8 +40,7 @@ trace of `T (f, g)` with respect to `θE` is the image under `T` of the pair of 
 `f` and `g`, transported along the unit isomorphism of `T`. -/
 theorem ribbonTrace_map_prod (T : C × D ⥤ E) [T.Monoidal] (hT : IsProdBraided T)
     (θ : 𝟭 C ≅ 𝟭 C) (θ' : 𝟭 D ≅ 𝟭 D) (θE : 𝟭 E ≅ 𝟭 E)
-    (hθ : ∀ (X : C) (Y : D),
-      θE.hom.app (T.obj (X, Y)) = T.map (Prod.mkHom (θ.hom.app X) (θ'.hom.app Y)))
+    (hθ : IsProdTwist T θ θ' θE)
     {X : C} {Y : D} (f : X ⟶ X) (g : Y ⟶ Y) :
     ribbonTrace θE (T.map (Prod.mkHom f g)) =
       ε T ≫ T.map (Prod.mkHom (ribbonTrace θ f) (ribbonTrace θ' g)) ≫ η T := by
@@ -88,8 +88,7 @@ omit [MonoidalCategory C] [BraidedCategory C] [RightRigidCategory C] [MonoidalCa
 /-- The twist of `T (X, Y)` is the product of the twists of `X` and `Y`, for objects `X` and
 `Y` whose endomorphism rings are the ground field. -/
 theorem twistScalar_map_prod (hT : IsDeligneProduct k T)
-    (hθ : ∀ (X : C) (Y : D),
-      θE.hom.app (T.obj (X, Y)) = T.map (Prod.mkHom (θ.hom.app X) (θ'.hom.app Y)))
+    (hθ : IsProdTwist T θ θ' θE)
     {X : C} {Y : D} (hX : Function.Bijective (algebraMap k (End X)))
     (hY : Function.Bijective (algebraMap k (End Y))) :
     twistScalar k θE (T.obj (X, Y)) = twistScalar k θ X * twistScalar k θ' Y := by
@@ -105,8 +104,7 @@ theorem twistScalar_map_prod (hT : IsDeligneProduct k T)
 endomorphism rings of the unit objects of `C` and `D` are the ground field. -/
 theorem ribbonScalarDim_map_prod [T.Monoidal] (hT : IsDeligneProduct k T)
     (hb : IsProdBraided T)
-    (hθ : ∀ (X : C) (Y : D),
-      θE.hom.app (T.obj (X, Y)) = T.map (Prod.mkHom (θ.hom.app X) (θ'.hom.app Y)))
+    (hθ : IsProdTwist T θ θ' θE)
     (hC : Function.Bijective (algebraMap k (End (𝟙_ C))))
     (hD : Function.Bijective (algebraMap k (End (𝟙_ D)))) (X : C) (Y : D) :
     ribbonScalarDim k θE (T.obj (X, Y)) = ribbonScalarDim k θ X * ribbonScalarDim k θ' Y := by
@@ -145,6 +143,26 @@ variable {k : Type w} [Field k] [IsAlgClosed k]
   [BraidedCategory E] [RightRigidCategory E]
   {T : C × D ⥤ E} [T.Monoidal] {θ : 𝟭 C ≅ 𝟭 C} {θ' : 𝟭 D ≅ 𝟭 D} {θE : 𝟭 E ≅ 𝟭 E}
 
+omit [BraidedCategory C] [RightRigidCategory C] [BraidedCategory D] [RightRigidCategory D]
+  [MonoidalCategory E] [BraidedCategory E] [RightRigidCategory E] [T.Monoidal] in
+/-- Twists multiply on the bijection of simple classes. -/
+theorem IsDeligneProduct.twistScalar_simpleEquiv [AdmitsMultifusion k C] [AdmitsMultifusion k D]
+    (hT : IsDeligneProduct k T) (hθ : IsProdTwist T θ θ' θE)
+    (a : SimpleClass C) (b : SimpleClass D) :
+    twistScalar k θE (hT.simpleEquiv (a, b)).rep = twistScalar k θ a.rep * twistScalar k θ' b.rep :=
+  (twistScalar_eq_of_iso k θE (hT.simpleEquivRepIso (a, b))).trans
+    (twistScalar_map_prod hT hθ (AdmitsLocallyFinite.bijective_algebraMap_end k a.rep)
+      (AdmitsLocallyFinite.bijective_algebraMap_end k b.rep))
+
+/-- Ribbon dimensions multiply on the same bijection of simple classes. -/
+theorem IsDeligneProduct.ribbonScalarDim_simpleEquiv [AdmitsFusion k C] [AdmitsFusion k D]
+    (hT : IsDeligneProduct k T) (hb : IsProdBraided T) (hθ : IsProdTwist T θ θ' θE)
+    (a : SimpleClass C) (b : SimpleClass D) :
+    ribbonScalarDim k θE (hT.simpleEquiv (a, b)).rep =
+      ribbonScalarDim k θ a.rep * ribbonScalarDim k θ' b.rep :=
+  (ribbonScalarDim_eq_of_iso k θE (hT.simpleEquivRepIso (a, b))).trans
+    (ribbonScalarDim_map_prod hT hb hθ AdmitsTensor.unit_scalars AdmitsTensor.unit_scalars a.rep b.rep)
+
 /-- **Simple objects of a Deligne product.**  Let a monoidal functor `T : C × D ⥤ E` exhibit `E`
 as the Deligne product of two braided fusion categories `C` and `D` over an algebraically closed
 field, compatibly with the braidings and with automorphisms `θ`, `θ'`, `θE` of the identity
@@ -154,53 +172,32 @@ function of the products of the twists and of the dimensions. -/
 theorem finsum_twistScalar_ribbonScalarDim_eq_sum_of_isDeligneProduct {M : Type*}
     [AddCommMonoid M] [AdmitsFusion k C] [AdmitsFusion k D] [Fintype (SimpleClass C)]
     [Fintype (SimpleClass D)] (hT : IsDeligneProduct k T) (hb : IsProdBraided T)
-    (hθ : ∀ (X : C) (Y : D),
-      θE.hom.app (T.obj (X, Y)) = T.map (Prod.mkHom (θ.hom.app X) (θ'.hom.app Y)))
+    (hθ : IsProdTwist T θ θ' θE)
     (F : k → k → M) :
     ∑ᶠ e : SimpleClass E, F (twistScalar k θE e.rep) (ribbonScalarDim k θE e.rep) =
       ∑ a : SimpleClass C, ∑ b : SimpleClass D,
         F (twistScalar k θ a.rep * twistScalar k θ' b.rep)
           (ribbonScalarDim k θ a.rep * ribbonScalarDim k θ' b.rep) := by
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := D)
-  have := AdmitsLocallyFinite.hasKernels k C
-  have := AdmitsLocallyFinite.hasKernels k D
-  have oC : HomOrthogonal (fun a : SimpleClass C => a.rep) := SimpleClass.homOrthogonal_out
-  have oD : HomOrthogonal (fun a : SimpleClass D => a.rep) := SimpleClass.homOrthogonal_out
-  have sC : ∀ (a : SimpleClass C) (f : a.rep ⟶ a.rep), ∃ c : k, f = c • 𝟙 a.rep := fun a f =>
-    AdmitsLocallyFinite.exists_eq_smul_id_of_simple k a.rep inferInstance f
-  have sD : ∀ (a : SimpleClass D) (f : a.rep ⟶ a.rep), ∃ c : k, f = c • 𝟙 a.rep := fun a f =>
-    AdmitsLocallyFinite.exists_eq_smul_id_of_simple k a.rep inferInstance f
-  let S : SimpleClass C × SimpleClass D → E := fun p => T.obj (p.1.rep, p.2.rep)
-  have o : HomOrthogonal S := hT.homOrthogonal oC oD
-  have hs : ∀ p (f : S p ⟶ S p), ∃ c : k, f = c • 𝟙 (S p) := fun p =>
-    hT.exists_eq_smul_id (sC p.1) (sD p.2)
-  have hdec : ∀ Z : E, Nonempty (Decomposition S Z) :=
-    hT.nonempty_decomposition oC oD sC sD (nonempty_decomposition_out k)
-      (nonempty_decomposition_out k)
-  have hne : ∀ p, 𝟙 (S p) ≠ 0 := fun p => hT.id_ne_zero (id_nonzero _) (id_nonzero _)
-  have : ∀ p, Simple (S p) := fun p => simple_of_forall_decomposition o hs hdec p (hne p)
-  have hinj : ∀ p q, Nonempty (S p ≅ S q) → p = q := by
-    rintro p q ⟨e⟩
-    by_contra hpq
-    exact (isEmpty_iso_of_homOrthogonal o hpq (hne p)).false e
-  have hsurj : ∀ Z : E, Simple Z → ∃ p, Nonempty (Z ≅ S p) := by
-    intro Z hZ
-    obtain ⟨DZ⟩ := hdec Z
-    obtain ⟨p, ⟨e⟩⟩ := exists_iso_of_simple DZ
-    exact ⟨p, ⟨e.symm⟩⟩
-  have htw : ∀ p : SimpleClass C × SimpleClass D,
-      twistScalar k θE (S p) = twistScalar k θ p.1.rep * twistScalar k θ' p.2.rep := fun p =>
-    twistScalar_map_prod hT hθ (AdmitsLocallyFinite.bijective_algebraMap_end k p.1.rep)
-      (AdmitsLocallyFinite.bijective_algebraMap_end k p.2.rep)
-  have hdim : ∀ p : SimpleClass C × SimpleClass D,
-      ribbonScalarDim k θE (S p) =
-        ribbonScalarDim k θ p.1.rep * ribbonScalarDim k θ' p.2.rep := fun p =>
-    ribbonScalarDim_map_prod hT hb hθ AdmitsTensor.unit_scalars AdmitsTensor.unit_scalars p.1.rep p.2.rep
-  rw [finsum_twistScalar_ribbonScalarDim_eq_sum_of_complete k S hinj hsurj θE F,
-    Fintype.sum_prod_type]
-  exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by
-    rw [htw (a, b), hdim (a, b)]
+  rw [← finsum_comp_equiv hT.simpleEquiv, finsum_eq_sum_of_fintype, Fintype.sum_prod_type]
+  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+  rw [hT.twistScalar_simpleEquiv hθ, hT.ribbonScalarDim_simpleEquiv hb hθ]
+
+/-- The signed moment factors at every integer exponent. The cases zero and
+±1 give the premodular dimension and the two ordinary Gauss sums. -/
+theorem IsDeligneProduct.finsum_twistScalar_zpow_mul_sq [AdmitsFusion k C] [AdmitsFusion k D]
+    (hT : IsDeligneProduct k T) (hb : IsProdBraided T) (hθ : IsProdTwist T θ θ' θE) (n : ℤ) :
+    (∑ᶠ e : SimpleClass E, twistScalar k θE e.rep ^ n * ribbonScalarDim k θE e.rep ^ 2) =
+      (∑ᶠ a : SimpleClass C, twistScalar k θ a.rep ^ n * ribbonScalarDim k θ a.rep ^ 2) *
+      (∑ᶠ b : SimpleClass D, twistScalar k θ' b.rep ^ n * ribbonScalarDim k θ' b.rep ^ 2) := by
+  have : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C
+  have : Finite (SimpleClass D) := SimpleClass.finite_of_admits k D
+  let := Fintype.ofFinite (SimpleClass C)
+  let := Fintype.ofFinite (SimpleClass D)
+  rw [finsum_twistScalar_ribbonScalarDim_eq_sum_of_isDeligneProduct hT hb hθ
+      (fun t d => t ^ n * d ^ 2),
+    finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype, Finset.sum_mul_sum]
+  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+  rw [mul_zpow, mul_pow, mul_mul_mul_comm]
 
 /-- **Gauss sums of a Deligne product.**  Let `C`, `D` and `E` be pre-modular categories over an
 algebraically closed field, with twists `θ`, `θ'` and `θE`, and let a monoidal functor
@@ -209,23 +206,12 @@ braidings and with the twists.  Then each Gauss sum of `E` is the product of the
 Gauss sums of `C` and `D`. -/
 theorem gaussSum_eq_mul_of_isDeligneProduct (hC : IsPremodular k θ) (hD : IsPremodular k θ')
     (hE : IsPremodular k θE) (hT : IsDeligneProduct k T) (hb : IsProdBraided T)
-    (hθ : ∀ (X : C) (Y : D),
-      θE.hom.app (T.obj (X, Y)) = T.map (Prod.mkHom (θ.hom.app X) (θ'.hom.app Y)))
+    (hθ : IsProdTwist T θ θ' θE)
     (ε : ℤˣ) : gaussSum k θE ε = gaussSum k θ ε * gaussSum k θ' ε := by
   have := hC.1
   have := hD.1
-  have : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C
-  have : Finite (SimpleClass D) := SimpleClass.finite_of_admits k D
-  have := Fintype.ofFinite (SimpleClass C)
-  have := Fintype.ofFinite (SimpleClass D)
   rw [gaussSum, gaussSum, gaussSum, ite_eq_left hC, ite_eq_left hD, ite_eq_left hE]
-  unfold gaussSumAux
-  rw [finsum_twistScalar_ribbonScalarDim_eq_sum_of_isDeligneProduct hT hb hθ
-      (fun t d => t ^ (ε : ℤ) * d ^ 2),
-    finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype, Finset.sum_mul_sum]
-  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
-  rw [mul_zpow, mul_pow]
-  ring
+  exact hT.finsum_twistScalar_zpow_mul_sq hb hθ ε
 
 /-- **The dimension of a Deligne product.**  Under the hypotheses of
 `CatLib.TensorCategory.gaussSum_eq_mul_of_isDeligneProduct`, the dimension of `E`, the sum of the squares of
@@ -233,21 +219,12 @@ the dimensions of its simple objects, is the product of the dimensions of `C` an
 theorem premodularDim_eq_mul_of_isDeligneProduct (hC : IsPremodular k θ)
     (hD : IsPremodular k θ') (hE : IsPremodular k θE) (hT : IsDeligneProduct k T)
     (hb : IsProdBraided T)
-    (hθ : ∀ (X : C) (Y : D),
-      θE.hom.app (T.obj (X, Y)) = T.map (Prod.mkHom (θ.hom.app X) (θ'.hom.app Y))) :
+    (hθ : IsProdTwist T θ θ' θE) :
     premodularDim k θE = premodularDim k θ * premodularDim k θ' := by
   have := hC.1
   have := hD.1
-  have : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C
-  have : Finite (SimpleClass D) := SimpleClass.finite_of_admits k D
-  have := Fintype.ofFinite (SimpleClass C)
-  have := Fintype.ofFinite (SimpleClass D)
   rw [hC.premodularDim_eq, hD.premodularDim_eq, hE.premodularDim_eq]
-  unfold premodularDimAux
-  rw [finsum_twistScalar_ribbonScalarDim_eq_sum_of_isDeligneProduct hT hb hθ
-      (fun _ d => d ^ 2),
-    finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype, Finset.sum_mul_sum]
-  exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => mul_pow _ _ _
+  simpa only [premodularDimAux, zpow_zero, one_mul] using hT.finsum_twistScalar_zpow_mul_sq hb hθ 0
 
 end GaussSum
 

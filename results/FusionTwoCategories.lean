@@ -5,6 +5,7 @@ Created: 2026-12-16 19:59:50 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Bicategory.HomModule.Reconstruction
 public import CatLib.TwoCategory.Connected
 public import CatLib.TwoCategory.Modules.Generator
 public import CatLib.TwoCategory.Strictification
@@ -41,6 +42,7 @@ open CategoryTheory CatLib CatLib.TwoCategory
 #check Comparison.locallyEquivalent
 #check Comparison.reconstruction
 #check Comparison.exists_reconstruction
+#check CategoryTheory.Bicategory.exists_multifusion_equivalence_semisimpleModuleCat
 
 -- In the connected case a simple object suffices.
 #check simple_generates

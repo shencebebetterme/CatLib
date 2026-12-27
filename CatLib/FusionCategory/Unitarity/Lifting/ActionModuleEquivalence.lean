@@ -6,6 +6,7 @@ module
 /-
 Module equivalences between C*-module categories are isomorphic to unitary module equivalences.
 -/
+public import CatLib.FusionCategory.Unitarity.Linear.ModuleEquivalence
 public import CatLib.FusionCategory.Unitarity.Lifting.ActionEquivalence
 public import CatLib.TensorCategory.UnitaryEquivalence
 
@@ -38,13 +39,11 @@ variable {C : Type u₁} [Category.{v₁} C] [Preadditive C] [Linear ℂ C] [Mon
 a unitary module equivalence.** -/
 theorem exists_iso_unitary_leftLinear_of_isEquivalence (F : M ⥤ N) [F.LeftLinear C] [F.Additive]
     [F.Linear ℂ] [F.IsEquivalence] :
-    ∃ (G : M ⥤ N) (_ : G.LeftLinear C) (i : F ≅ G), G.IsEquivalence ∧ G.Additive ∧ G.Linear ℂ ∧
-      CatLib.Unitary.PreservesDagger G ∧
-      (∀ (c : C) (m : M), dagger (μₗ G c m) = δₗ G c m) ∧
-      ∀ (c : C) (m : M), μₗ F c m ≫ i.hom.app (c ⊙ₗ m) = c ⊴ₗ i.hom.app m ≫ μₗ G c m := by
+    ∃ (G : M ⥤ N) (_ : G.LeftLinear C) (i : F ≅ G), IsUnitaryModuleEquivalence C G ∧
+      IsModuleNatTrans C i.hom := by
   have := IsUnitaryModuleCategory.positive (C := C) (M := M)
   have := IsUnitaryModuleCategory.positive (C := C) (M := N)
   obtain ⟨G, hGl, i, hadd, hlin, hdag, hμ, hnat⟩ := exists_iso_unitary_leftLinear (C := C) F
-  exact ⟨G, hGl, i, Functor.isEquivalence_of_iso i, hadd, hlin, hdag, hμ, hnat⟩
+  exact ⟨G, hGl, i, ⟨hadd, hlin, Functor.isEquivalence_of_iso i, hdag, hμ⟩, hnat⟩
 
 end CatLib.TensorCategory

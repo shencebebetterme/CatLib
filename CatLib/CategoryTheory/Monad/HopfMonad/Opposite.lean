@@ -4,7 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 /-
-The opposite of an opmonoidal monad, and duals in the monoidal opposite category.
+The opposite of an opmonoidal monad.
 -/
 public import Mathlib.CategoryTheory.Monad.Basic
 public import Mathlib.CategoryTheory.Monoidal.Functor
@@ -16,7 +16,6 @@ public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 # Opposite opmonoidal monads
 
 * `CategoryTheory.Monad.mop T`: the opposite bimonad, on the monoidal opposite category.
-* `CategoryTheory.MonoidalOpposite.rightRigidCategory`: duals in the monoidal opposite.
 -/
 
 universe v u
@@ -66,28 +65,3 @@ instance mopOplaxMonoidal : T.mop.toFunctor.OplaxMonoidal where
     Quiver.Hom.unmop_inj (Functor.OplaxMonoidal.left_unitality T.toFunctor X.unmop)
 
 end CategoryTheory.Monad
-
-namespace CategoryTheory.MonoidalOpposite
-
-open MonoidalCategory
-
-variable (C : Type u) [Category.{v} C] [MonoidalCategory C]
-
-/-- In the monoidal opposite of a category with right duals `X∨` (evaluation `X ⊗ X∨ ⟶ 𝟙`,
-Mathlib's left duals) every object has a left dual (Mathlib's right dual): the same object with
-the same evaluation and coevaluation.
-
-See more: standard textbooks -/
-@[instance_reducible]
-def rightRigidCategory [LeftRigidCategory C] : RightRigidCategory Cᴹᵒᵖ where
-  rightDual X :=
-    { rightDual := mop (ᘁ(unmop X) : C)
-      exact :=
-        { coevaluation' := (η_ (ᘁ(unmop X) : C) (unmop X)).mop
-          evaluation' := (ε_ (ᘁ(unmop X) : C) (unmop X)).mop
-          coevaluation_evaluation' := Quiver.Hom.unmop_inj
-            (ExactPairing.evaluation_coevaluation (ᘁ(unmop X) : C) (unmop X))
-          evaluation_coevaluation' := Quiver.Hom.unmop_inj
-            (ExactPairing.coevaluation_evaluation (ᘁ(unmop X) : C) (unmop X)) } }
-
-end CategoryTheory.MonoidalOpposite

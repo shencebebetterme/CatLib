@@ -71,7 +71,7 @@ theorem isDeligneProduct_of_FPdimCat_eq_mul_of_fullyFaithful (i : C ⥤ P) (j : 
     ⟨I, hIb, IsFaithfulExactLinear.of_isEquivalence I, hIe⟩
   have hKM : HasTrivialMugerCenter i.essImage.FullSubcategory :=
     hCK.hasTrivialMugerCenter_iff.mp hC
-  obtain ⟨hT, hiff⟩ := isDeligneProduct_tensor_centralizer_of_isNondegenerate_fullSubcategory
+  obtain ⟨⟨hT, -⟩, hiff⟩ := isDeligneProduct_tensor_centralizer_of_isNondegenerate
     i.essImage ((isNondegenerate_iff_hasTrivialMugerCenter k).mpr hKM)
   have hLF : AdmitsFusion k (braidedCentralizer i.essImage).FullSubcategory :=
     IsThickMonoidal.isFusion_fullSubcategory k _

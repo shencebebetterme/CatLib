@@ -7,9 +7,9 @@ module
 The monad of a monoidal adjunction is a Hopf monad, quasitriangular when the source of the right
 adjoint is braided.
 -/
-public import CatLib.CategoryTheory.Monad.HopfMonad
+public import CatLib.CategoryTheory.Monoidal.Bimonad.RMatrix.Free
 public import CatLib.CategoryTheory.AdjunctionHopfMonad.Fusion
-public import Mathlib.CategoryTheory.Monad.Adjunction
+public import CatLib.CategoryTheory.Monoidal.Bimonad.BraidedComparison
 
 @[expose] public section
 /-!
@@ -19,11 +19,11 @@ Let `F ⊣ U` be a monoidal adjunction with `U : D ⥤ C` strong monoidal. Then 
 composite opmonoidal structure is a bimonad, a Hopf monad when `D` is rigid, and when `D` is
 braided the family `R_{X,Y} = δ ∘ U(β) ∘ μ ∘ (η ⊗ η)` is an R-matrix.
 
-* `CategoryTheory.Adjunction.toMonadOplaxMonoidal`, `isBimonad_toMonad`, `isHopfMonad_toMonad`.
-* `CategoryTheory.Adjunction.braidingRMatrix`, `isRMatrix_braidingRMatrix`.
+* `CatLib.Bimonad.ofAdjunction`, `CategoryTheory.Adjunction.isHopfMonad_toMonad`.
+* `CategoryTheory.Adjunction.braidingRMatrix`, `braidingMatrix`, `braidedComparison`.
 -/
 
-open CategoryTheory MonoidalCategory
+open CategoryTheory MonoidalCategory CatLib.Bimonad
 
 universe v₁ v₂ u₁ u₂
 
@@ -34,11 +34,6 @@ open Functor.LaxMonoidal Functor.OplaxMonoidal
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
   {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D]
   {F : C ⥤ D} {U : D ⥤ C} (adj : F ⊣ U) [F.OplaxMonoidal] [U.Monoidal]
-
-/-- The opmonoidal structure of the monad of a monoidal adjunction. -/
-@[instance_reducible]
-def toMonadOplaxMonoidal : adj.toMonad.toFunctor.OplaxMonoidal :=
-  inferInstanceAs (F ⋙ U).OplaxMonoidal
 
 section Braiding
 
@@ -91,7 +86,7 @@ theorem mapBraiding_tensor_right (A B E : D) :
 
 omit [BraidedCategory D] in
 /-- Regrouping of three maps around two exchanges, tensor product on the left. -/
-private theorem regroup_left {X X' Y Y' E E' : C} (a : X ⟶ X') (b : Y ⟶ Y') (c : E ⟶ E')
+theorem mapBraiding_regroup_left {X X' Y Y' E E' : C} (a : X ⟶ X') (b : Y ⟶ Y') (c : E ⟶ E')
     (r : Y' ⊗ E' ⟶ E' ⊗ Y') (s : X' ⊗ E' ⟶ E' ⊗ X') :
     (a ⊗ₘ b) ▷ E ≫ (X' ⊗ Y') ◁ c ≫ (α_ _ _ _).hom ≫ X' ◁ r ≫ (α_ _ _ _).inv ≫ s ▷ Y' ≫
         (α_ _ _ _).hom =
@@ -103,7 +98,7 @@ private theorem regroup_left {X X' Y Y' E E' : C} (a : X ⟶ X') (b : Y ⟶ Y') 
 
 omit [BraidedCategory D] in
 /-- Regrouping of three maps around two exchanges, tensor product on the right. -/
-private theorem regroup_right {X X' Y Y' E E' : C} (a : X ⟶ X') (b : Y ⟶ Y') (c : E ⟶ E')
+theorem mapBraiding_regroup_right {X X' Y Y' E E' : C} (a : X ⟶ X') (b : Y ⟶ Y') (c : E ⟶ E')
     (r : X' ⊗ Y' ⟶ Y' ⊗ X') (s : X' ⊗ E' ⟶ E' ⊗ X') :
     X ◁ (b ⊗ₘ c) ≫ a ▷ (Y' ⊗ E') ≫ (α_ _ _ _).inv ≫ r ▷ E' ≫ (α_ _ _ _).hom ≫ Y' ◁ s ≫
         (α_ _ _ _).inv =
@@ -156,41 +151,10 @@ end Braiding
 
 variable [adj.IsMonoidal]
 
-/-- The monad of a monoidal adjunction is a bimonad. -/
-theorem isBimonad_toMonad :
-    letI := adj.toMonadOplaxMonoidal
-    adj.toMonad.IsBimonad := by
-  let := adj.toMonadOplaxMonoidal
-  refine ⟨fun X Y => ?_, ?_, fun X Y => ?_, ?_⟩
-  · change adj.unit.app (X ⊗ Y) ≫ U.map (δ F X Y) ≫ δ U _ _ = _
-    rw [adj.unit_app_tensor_comp_map_δ_assoc, Functor.Monoidal.μ_δ, Category.comp_id]
-    rfl
-  · change adj.unit.app (𝟙_ C) ≫ U.map (η F) ≫ η U = _
-    rw [adj.unit_app_unit_comp_map_η_assoc, Functor.Monoidal.ε_η]
-  · change U.map (adj.counit.app (F.obj (X ⊗ Y))) ≫ U.map (δ F X Y) ≫ δ U _ _ =
-      U.map (F.map (U.map (δ F X Y) ≫ δ U _ _)) ≫
-        (U.map (δ F (U.obj (F.obj X)) (U.obj (F.obj Y))) ≫ δ U _ _) ≫
-          (U.map (adj.counit.app (F.obj X)) ⊗ₘ U.map (adj.counit.app (F.obj Y)))
-    rw [Category.assoc, δ_natural, ← U.map_comp_assoc, ← U.map_comp_assoc, ← U.map_comp_assoc,
-      Category.assoc, ← adj.map_μ_comp_counit_app_tensor, F.map_comp, Category.assoc,
-      ← F.map_comp_assoc (δ U (F.obj X) (F.obj Y)), Functor.Monoidal.δ_μ, F.map_id,
-      Category.id_comp]
-    exact congrArg (fun t => U.map t ≫ δ U (F.obj X) (F.obj Y))
-      (adj.counit_naturality (δ F X Y)).symm
-  · change U.map (adj.counit.app (F.obj (𝟙_ C))) ≫ U.map (η F) ≫ η U =
-      U.map (F.map (U.map (η F) ≫ η U)) ≫ U.map (η F) ≫ η U
-    rw [← U.map_comp_assoc, ← U.map_comp_assoc, ← adj.map_ε_comp_counit_app_unit, F.map_comp,
-      Category.assoc, ← F.map_comp_assoc (η U), Functor.Monoidal.η_ε, F.map_id, Category.id_comp,
-      adj.map_ε_comp_counit_app_unit]
-    exact congrArg (fun t => U.map t ≫ η U) (adj.counit_naturality (η F)).symm
-
 /-- The monad of a monoidal adjunction out of a rigid category is a Hopf monad. -/
 theorem isHopfMonad_toMonad [RightRigidCategory D] [LeftRigidCategory D] :
-    letI := adj.toMonadOplaxMonoidal
-    adj.toMonad.IsHopfMonad := by
-  let := adj.toMonadOplaxMonoidal
-  have := adj.isBimonad_toMonad
-  refine { isIso_leftFusion := fun X Y => ?_, isIso_rightFusion := fun X Y => ?_ }
+    LeftFusionInvertible adj.toMonad ∧ RightFusionInvertible adj.toMonad := by
+  refine ⟨fun X Y => ?_, fun X Y => ?_⟩
   · change IsIso ((U.map (δ F X (U.obj (F.obj Y))) ≫ δ U (F.obj X) (F.obj (U.obj (F.obj Y)))) ≫
       U.obj (F.obj X) ◁ U.map (adj.counit.app (F.obj Y)))
     have := adj.isIso_fusionLeft X (F.obj Y) ((F.obj Y)ᘁ : D)
@@ -202,23 +166,29 @@ theorem isHopfMonad_toMonad [RightRigidCategory D] [LeftRigidCategory D] :
     rw [Category.assoc, δ_natural_left, ← U.map_comp_assoc]
     infer_instance
 
-/-- When the source of the right adjoint is braided, the images of the braidings give an R-matrix
-of the monad. -/
-theorem isRMatrix_braidingRMatrix [BraidedCategory D] [RightRigidCategory C] [RightRigidCategory D]
-    [LeftRigidCategory D] :
-    letI := adj.toMonadOplaxMonoidal
-    letI := adj.isHopfMonad_toMonad
-    adj.toMonad.IsRMatrix fun X Y => adj.braidingRMatrix X Y := by
-  let := adj.toMonadOplaxMonoidal
-  have := adj.isHopfMonad_toMonad
-  have natural : ∀ {X X' Y Y' : C} (f : X ⟶ X') (g : Y ⟶ Y'),
-      (f ⊗ₘ g) ≫ adj.braidingRMatrix X' Y' =
-        adj.braidingRMatrix X Y ≫ (U.map (F.map g) ⊗ₘ U.map (F.map f)) := fun f g => by
+variable [BraidedCategory D]
+
+/-- The exchange on the base, obtained by applying the unit on both factors. -/
+noncomputable def braidingExchange : Exchange adj.toMonad where
+  app := adj.braidingRMatrix
+  natural {X Y Z W} f g := by
+    change (f ⊗ₘ g) ≫ adj.braidingRMatrix Y W = adj.braidingRMatrix X Z ≫ (U.map (F.map g) ⊗ₘ U.map (F.map f))
     rw [braidingRMatrix, braidingRMatrix, Category.assoc, ← mapBraiding_natural,
       tensorHom_comp_tensorHom_assoc, tensorHom_comp_tensorHom_assoc, adj.unit_naturality,
       adj.unit_naturality]
-  refine ⟨natural, fun X Y => ?_, fun X Y E => ?_, fun X Y E => ?_,
-    fun X => ?_, fun X => ?_⟩
+
+/-- The exchange on two free algebras is the image of the braiding in the
+source of the right adjoint. Thus the full R-matrix exists without rigidity
+of the base or monadicity of the adjunction. -/
+noncomputable def braidingMatrix : RMatrix adj.toMonad := by
+  refine ⟨adj.braidingExchange, adj.braidingExchange.invertible_iff_free.mpr ?_,
+    fun X Y => Eq.symm ?_, adj.braidingExchange.reverse_of_tensor_left (fun X Y E => ?_),
+    adj.braidingExchange.forward_of_tensor_right (fun X Y E => ?_)⟩
+  · intro X Y
+    change IsIso (adj.braidingRMatrix (U.obj (F.obj X)) (U.obj (F.obj Y)) ≫
+      (U.map (adj.counit.app (F.obj Y)) ⊗ₘ U.map (adj.counit.app (F.obj X))))
+    rw [adj.braidingRMatrix_counit, mapBraiding]
+    infer_instance
   · change U.map (F.map (adj.braidingRMatrix X Y)) ≫
         (U.map (δ F (U.obj (F.obj Y)) (U.obj (F.obj X))) ≫ δ U _ _) ≫
           (U.map (adj.counit.app (F.obj Y)) ⊗ₘ U.map (adj.counit.app (F.obj X))) =
@@ -244,7 +214,7 @@ theorem isRMatrix_braidingRMatrix [BraidedCategory D] [RightRigidCategory C] [Ri
     erw [Category.comp_id]
     rw [adj.unit_app_tensor_comp_map_δ, tensorHom_def, comp_whiskerRight, Category.assoc,
       Category.assoc, ← whisker_exchange_assoc, mapBraiding_tensor_left]
-    exact regroup_left (adj.unit.app X) (adj.unit.app Y) (adj.unit.app E) _ _
+    exact mapBraiding_regroup_left (adj.unit.app X) (adj.unit.app Y) (adj.unit.app E) _ _
   · change adj.braidingRMatrix X (Y ⊗ E) ≫ (U.map (δ F Y E) ≫ δ U _ _) ▷ U.obj (F.obj X) =
       (α_ X Y E).inv ≫ adj.braidingRMatrix X Y ▷ E ≫ (α_ _ _ _).hom ≫
         U.obj (F.obj Y) ◁ adj.braidingRMatrix (U.obj (F.obj X)) E ≫
@@ -256,30 +226,40 @@ theorem isRMatrix_braidingRMatrix [BraidedCategory D] [RightRigidCategory C] [Ri
     erw [Category.comp_id]
     rw [adj.unit_app_tensor_comp_map_δ, tensorHom_def', MonoidalCategory.whiskerLeft_comp,
       Category.assoc, Category.assoc, whisker_exchange_assoc, mapBraiding_tensor_right]
-    exact regroup_right (adj.unit.app X) (adj.unit.app Y) (adj.unit.app E) _ _
-  · change adj.braidingRMatrix (𝟙_ C) X ≫ U.obj (F.obj X) ◁ (U.map (η F) ≫ η U) ≫
-      (ρ_ _).hom = (λ_ X).hom ≫ adj.unit.app X
-    rw [braidingRMatrix, MonoidalCategory.whiskerLeft_comp, Category.assoc, Category.assoc,
-      ← id_tensorHom (U.obj (F.obj X)) (U.map _), ← U.map_id (F.obj X),
-      ← reassoc_of% (mapBraiding_natural (U := U) (η F) (𝟙 (F.obj X))), U.map_id,
-      tensorHom_comp_tensorHom_assoc]
-    erw [Category.comp_id]
-    rw [adj.unit_app_unit_comp_map_η, mapBraiding, braiding_tensorUnit_left]
-    simp [tensorHom_def']
-    simp only [← Functor.map_comp, left_unitality_hom_assoc, right_unitality_hom, Iso.inv_hom_id,
-      Category.comp_id]
-    exact adj.unit_naturality _
-  · change adj.braidingRMatrix X (𝟙_ C) ≫ (U.map (η F) ≫ η U) ▷ U.obj (F.obj X) ≫
-      (λ_ _).hom = (ρ_ X).hom ≫ adj.unit.app X
-    rw [braidingRMatrix, comp_whiskerRight, Category.assoc, Category.assoc,
-      ← tensorHom_id (U.map _) (U.obj (F.obj X)), ← U.map_id (F.obj X),
-      ← reassoc_of% (mapBraiding_natural (U := U) (𝟙 (F.obj X)) (η F)), U.map_id,
-      tensorHom_comp_tensorHom_assoc]
-    erw [Category.comp_id]
-    rw [adj.unit_app_unit_comp_map_η, mapBraiding, braiding_tensorUnit_right]
-    simp [tensorHom_def]
-    simp only [← Functor.map_comp, left_unitality_hom, right_unitality_hom_assoc, Iso.inv_hom_id,
-      Category.comp_id]
-    exact adj.unit_naturality _
+    exact mapBraiding_regroup_right (adj.unit.app X) (adj.unit.app Y) (adj.unit.app E) _ _
+
+set_option backward.isDefEq.respectTransparency false
+
+/-- The comparison to modules, with its original monoidal constraints, is braided. -/
+@[instance_reducible] noncomputable def braidedComparison :
+    letI := adj.braidingMatrix.braiding
+    (Monad.comparison adj).Braided := by
+  letI := adj.braidingMatrix.braiding
+  refine { comparisonMonoidal adj with braided := ?_ }
+  intro M N
+  apply Monad.Algebra.Hom.ext
+  apply (cancel_mono (δ U N M)).mp
+  change (μ U M N ≫ U.map (β_ M N).hom) ≫ _ =
+    (_ ≫ μ U N M) ≫ _
+  rw [Category.assoc, Category.assoc, Functor.Monoidal.μ_δ, Category.comp_id]
+  exact (adj.braidingRMatrix_counit M N).symm
+
+/-- For a monadic adjunction, transport along the comparison equivalence
+and restriction of the braiding to free algebras yield the same exchange. -/
+theorem comparisonMatrix_eq [(Monad.comparison adj).IsEquivalence] :
+    (comparisonMatrix adj).R = adj.braidingMatrix.R := by
+  let := (comparisonMatrix adj).braiding
+  let := comparisonBraided adj
+  ext X Y
+  have h := congrArg Monad.Algebra.Hom.f
+    (Functor.LaxBraided.braided (F := Monad.comparison adj) (F.obj X) (F.obj Y))
+  change μ U _ _ ≫ U.map (β_ (F.obj X) (F.obj Y)).hom =
+    (comparisonMatrix adj).R.sharp.app (adj.toMonad.free.obj X) (adj.toMonad.free.obj Y) ≫
+      μ U _ _ at h
+  have e := h =≫ δ U (F.obj Y) (F.obj X)
+  erw [Category.assoc, Category.assoc, Functor.Monoidal.μ_δ, Category.comp_id] at e
+  change (comparisonMatrix adj).R.app X Y = adj.braidingRMatrix X Y
+  rw [braidingRMatrix, mapBraiding, e]
+  exact (congrArg (fun t => t.app X Y) (comparisonMatrix adj).R.sharp_flat).symm
 
 end CategoryTheory.Adjunction

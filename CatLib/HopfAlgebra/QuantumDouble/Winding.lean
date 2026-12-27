@@ -27,10 +27,12 @@ local notation "S⁻" => HasBijectiveAntipode.inverse (finite_antipode_bijective
 attribute [local instance] dualCopHopfAlgebra
 
 theorem inverseCharacter_apply (χ : GroupLike k D) (x : H) :
-    (χ⁻¹).val.ofConv x = χ.val.ofConv ((S⁻) x) := rfl
+    (χ⁻¹).val.ofConv x = χ.val.ofConv ((S⁻) x) :=
+  dualCopAntipode_apply k H χ.val x
 
 theorem translate_character (χ : GroupLike k D) (a c : H) :
     translateDual k H χ.val a c = (χ.val.ofConv c * (χ⁻¹).val.ofConv a) • χ.val := by
+  rw [inverseCharacter_apply]
   apply WithConv.ext
   apply LinearMap.ext
   intro x

@@ -121,6 +121,7 @@ def partition : k :=
   letI := colorFintype k G T
   ∑ c : Coloring G T, K.term k S h c.1 c.2
 
+omit [CharZero k] in
 /-- Sum over extensions of each edge labelling before applying its edge
 weights. The scalar per vertex can be pulled outside both sums. -/
 theorem partition_factor :
@@ -148,6 +149,6 @@ theorem Surface.isPrefusion {B : Type*} [Bicategory B] [Strict B]
     [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)]
     [FinitePresemisimple k B] [SimpleObject G.unit] (lin : TensorLinear k G) :
     IsPrefusion k G :=
-  ⟨inferInstance, lin, S.hasDuals, inferInstance⟩
+  IsPrefusion.ofDuals inferInstance lin S.hasDuals inferInstance
 
 end CatLib.TwoCategory.StateSum

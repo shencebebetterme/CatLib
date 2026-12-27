@@ -35,6 +35,7 @@ theorem componentDim_arithmetic (c : Components k B) :
   induction c using Quotient.inductionOn with
   | _ X =>
     let := X.property
+    rw [show componentDim k ⟦X⟧ = loopDim k X.1 from componentDim_componentOf k X.1]
     exact loopDim_arithmetic k X.val
 
 variable (B) [Finite (Components k B)]
@@ -52,7 +53,7 @@ theorem dimension_cyclotomic :
       ∀ X : B, [SimpleObject X] → loopDim k X ∈ indicatorValueField k n := by
   obtain ⟨n, hn, h⟩ := exists_common_indicatorValueField
     (f := componentDim k (B := B)) fun c => maxCyclotomicReal_le (componentDim_arithmetic k c).1
-  refine ⟨n, hn, ?_, h, fun X _ => h (componentOf k X)⟩
+  refine ⟨n, hn, ?_, h, fun X _ => by simpa using h (componentOf k X)⟩
   let := Fintype.ofFinite (Components k B)
   rw [dimension_eq_sum]
   exact sum_mem fun c _ => inv_mem (h c)

@@ -22,16 +22,15 @@ universe w w' v u
 
 namespace CategoryTheory.Centralizer
 
-open MonoidalCategory Limits CentralMonad
+open MonoidalCategory Limits CentralMonad CatLib.Bimonad
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RigidCategory C]
 
 /-- The monad of every structure on a centralizer is a Hopf monad: its fusion operators are
 those of the conjugation coends. -/
 theorem Structure.isHopfMonad {Z : Centralizer C} (s : Z.Structure) :
-    s.toMonad.IsHopfMonad := by
-  have := s.isBimonad
-  refine { isIso_leftFusion := fun X Y => ?_, isIso_rightFusion := fun X Y => ?_ }
+    LeftFusionInvertible s.toMonad ∧ RightFusionInvertible s.toMonad := by
+  refine ⟨fun X Y => ?_, fun X Y => ?_⟩
   · change IsIso (s.δ X ((Z.cowedge Y).pt) ≫ (Z.cowedge X).pt ◁ s.μ.app Y)
     rw [s.δ_eq, s.μ_app]
     exact isIso_comul_mu_left Z.conjCoend X Y
@@ -41,20 +40,22 @@ theorem Structure.isHopfMonad {Z : Centralizer C} (s : Z.Structure) :
 
 /-- The left antipode of the central Hopf monad. -/
 noncomputable def Structure.leftAntipode {Z : Centralizer C} (s : Z.Structure) :
-    s.toMonad.LeftAntipode where
+    LeftAntipode s.toMonad where
   app X := CentralMonad.antipode Z.conjCoend X
-  naturality f := by
+  natural f := by
     change Z.map (rightAdjointMate (Z.map f)) ≫ _ = _
     rw [map_eq, map_eq]
     exact antipode_naturality Z.conjCoend f
-  evaluation X := by
+  ev X := by
+    rw [← Functor.map_comp_assoc]
     change Z.map (rightAdjointMate (s.η.app X) ▷ X ≫ ε_ X (Xᘁ : C)) ≫ s.ε =
       s.δ _ X ≫ (Z.map (rightAdjointMate (s.μ.app X)) ≫
         CentralMonad.antipode Z.conjCoend (Z.cowedge X).pt) ▷ (Z.cowedge X).pt ≫
           ε_ (Z.cowedge X).pt ((Z.cowedge X).ptᘁ : C)
     rw [s.η_app, s.μ_app, s.ε_eq, s.δ_eq, map_eq, map_eq]
     exact antipode_evaluation Z.conjCoend X
-  coevaluation X := by
+  coev X := by
+    symm
     change s.ε ≫ η_ X (Xᘁ : C) ≫ s.η.app X ▷ (Xᘁ : C) =
       Z.map (η_ (Z.cowedge X).pt ((Z.cowedge X).ptᘁ : C)) ≫ s.δ _ _ ≫ (s.μ.app X ⊗ₘ _)
     rw [s.η_app, s.μ_app, s.ε_eq, s.δ_eq, map_eq]
@@ -62,20 +63,22 @@ noncomputable def Structure.leftAntipode {Z : Centralizer C} (s : Z.Structure) :
 
 /-- The right antipode of the central Hopf monad. -/
 noncomputable def Structure.rightAntipode {Z : Centralizer C} (s : Z.Structure) :
-    s.toMonad.RightAntipode where
+    RightAntipode s.toMonad where
   app X := CentralMonad.antipode' Z.conjCoend X
-  naturality f := by
+  natural f := by
     change Z.map (leftAdjointMate (Z.map f)) ≫ _ = _
     rw [map_eq, map_eq]
     exact antipode'_naturality Z.conjCoend f
-  evaluation X := by
+  ev X := by
+    rw [← Functor.map_comp_assoc]
     change Z.map (X ◁ leftAdjointMate (s.η.app X) ≫ ε_ (ᘁX : C) X) ≫ s.ε =
       s.δ X _ ≫ (Z.cowedge X).pt ◁ (Z.map (leftAdjointMate (s.μ.app X)) ≫
         CentralMonad.antipode' Z.conjCoend (Z.cowedge X).pt) ≫
           ε_ (ᘁ((Z.cowedge X).pt)) (Z.cowedge X).pt
     rw [s.η_app, s.μ_app, s.ε_eq, s.δ_eq, map_eq, map_eq]
     exact antipode'_evaluation Z.conjCoend X
-  coevaluation X := by
+  coev X := by
+    symm
     change s.ε ≫ η_ (ᘁX : C) X ≫ (ᘁX : C) ◁ s.η.app X =
       Z.map (η_ (ᘁ((Z.cowedge X).pt)) (Z.cowedge X).pt) ≫ s.δ _ _ ≫ (_ ⊗ₘ s.μ.app X)
     rw [s.η_app, s.μ_app, s.ε_eq, s.δ_eq, map_eq]
@@ -115,8 +118,7 @@ theorem exists_unique_structure_isHopfMonad_proved (Z : Centralizer C) :
           Z.functor.map (λ_ V).inv ≫ s.δ (𝟙_ C) V ≫ s.ε ▷ Z.functor.obj V) ∧
         ∀ V, (ρ_ (Z.functor.obj V)).inv =
           Z.functor.map (ρ_ V).inv ≫ s.δ V (𝟙_ C) ≫ Z.functor.obj V ◁ s.ε) ∧
-      s.toMonad.IsHopfMonad ∧
-      Nonempty s.toMonad.LeftAntipode ∧ Nonempty s.toMonad.RightAntipode := by
+      (LeftFusionInvertible s.toMonad ∧ RightFusionInvertible s.toMonad) ∧ CatLib.Bimonad.Hopf s.toMonad := by
   refine ⟨fun Y J _ => ?_, ⟨Z.uniqueStructure⟩, fun s =>
     ⟨⟨s.μ_assoc, s.η_μ, s.map_η_μ⟩, ⟨s.δ_assoc, s.δ_left_counit, s.δ_right_counit⟩,
       s.isHopfMonad, ⟨s.leftAntipode⟩, ⟨s.rightAntipode⟩⟩⟩

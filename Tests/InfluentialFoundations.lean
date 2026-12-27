@@ -78,6 +78,16 @@ example {k A K : Type*} [Field k] [Ring A] [Bialgebra k A] [Ring K] [HopfAlgebra
     RadfordBiproduct.Bosonization i π s ≃ₐc[k] A :=
   RadfordBiproduct.bosonizationEquiv i π s
 
+-- Both radicals vanish without semisimplicity or algebraic closure.
+example (k : Type*) [Field k] (C : Type*) [Category* C] [MonoidalCategory C]
+    [RigidCategory C] [p : PivotalStructure C] [Preadditive C] [Linear k C]
+    [MonoidalPreadditive C] [MonoidalLinear k C] [h : IsAdditiveSpherical k C] :
+    letI := p.trace_tensorStable k h.out
+    letI := TensorStable.projectPivot (p.cyclicTrace k).relation p
+    ∀ (X Y : (p.cyclicTrace k).Quot) (g : Y ⟶ X),
+      (∀ f : X ⟶ Y, ChosenPivotal.rightTrace (f ≫ g) = 0) → g = 0 :=
+  fun X Y => ((IsAdditiveSpherical.negligible_quotient k C).2 X Y).2
+
 section Quotient
 variable (k : Type u) [Field k] {C : Type (u+1)} [Category.{u} C]
   [TensorCategory k C] (p : PivotalStructure C) (hs : p.IsTraceSpherical)
@@ -175,6 +185,7 @@ example {C : Type*} [Category* C] [UnitaryBraidedFusionCategory C]
 #print axioms TensorStable.projectPivot_trace
 #print axioms TensorStable.projectPivot_spherical
 #print axioms PivotalStructure.trace_tensorStable
+#print axioms IsAdditiveSpherical.negligible_quotient
 #print axioms PivotalStructure.sphericalQuotient
 #print axioms PivotalStructure.sphericalQuotient_nondegenerate
 #print axioms CyclicTrace.mem_radical_iff_components

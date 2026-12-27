@@ -38,6 +38,42 @@ open CategoryTheory MonoidalCategory MonoidalOpposite Opposite
 
 universe w v u
 
+/-- The two central lifts form a Deligne product for the inherited linear structure. -/
+theorem Center.isDeligneProduct_pivotalTwist
+    {k : Type w} [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [Preadditive C]
+    [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
+    [BraidedCategory C] [RightRigidCategory C] [PivotalStructure C] [TraceSpherical C]
+    (hC : IsModular k (pivotalTwist C pivotalIso pivotalIso_naturality)) :
+    IsDeligneProduct k
+      ((Center.ofBraided C).prod (FusionCenter.reverseBraided (A := C)) ⋙ tensor (Center C)) := by
+  let _ : RigidCategory C := BraidedCategory.rigidCategoryOfRightRigidCategory
+  have hF : AdmitsFusion k C := hC.1.1
+  have hdim : ChosenPivotal.categoryDim k (fun a : SimpleClass C => a.rep) ≠ 0 :=
+    ((isModular_pivotalTwist_iff_categoryDim k).mp hC).1
+  have hFZ : AdmitsFusion k (Center C) := Center.isFusion_of_isFusion k hF hdim
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := Center C)
+  have hZ : IsPremodular k (pivotalTwist (Center C) pivotalIso pivotalIso_naturality) :=
+    ⟨hFZ, isRibbon_pivotalTwist_of_isTwist k (isTwist_pivotalTwist _) fun X hX =>
+      AdmitsLocallyFinite.exists_eq_smul_id_of_simple k X hX⟩
+  exact Center.isDeligneProduct_ofBraided_ofReverseBraided k (pivotalTwist C
+    pivotalIso pivotalIso_naturality) hC
+    (pivotalTwist (Center C) pivotalIso pivotalIso_naturality) hZ
+    (fun W _ => AdmitsLocallyFinite.bijective_algebraMap_end k W)
+    Center.map_pivotalTwist_ofBraided
+
+/-- Duality transports a Deligne product to the ordinary opposite of its second factor. -/
+theorem IsDeligneProduct.comp_rightDual {k : Type w} [Field k]
+    {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]
+    [MonoidalPreadditive C] [MonoidalLinear k C] [BraidedCategory C] [RightRigidCategory C]
+    {A : Type*} [Category.{v} A] [Preadditive A] [Linear k A]
+    {B : Type*} [Category.{v} B] [Preadditive B] [Linear k B]
+    {F : A × C ⥤ B} (h : IsDeligneProduct k F) :
+    letI := Linear.opLinear k C
+    IsDeligneProduct k (((𝟭 A).prod (rightDualOpFunctor C ⋙ unmopFunctor C)) ⋙ F) := by
+  let := Linear.opLinear k C
+  have := rightDualOpFunctor_comp_unmopFunctor_linear (C := C) k
+  exact h.prod_comp k (𝟭 A) (rightDualOpFunctor C ⋙ unmopFunctor C)
+
 /-- The Drinfeld centre of a modular category `C` over an algebraically closed field has an
 additive and a linear structure inherited from `C`, and with every such pair of structures it
 is the Deligne product of `C` and `C`, through the functor sending `(X, Y)` to the tensor
@@ -110,27 +146,9 @@ theorem isDeligneProduct_drinfeldCenter_of_isModular_proved
     Center.isInherited k C⟩, fun {P} {L} hPL => ?_⟩
   obtain rfl : P = Center.instPreadditive_catLib := hPL.preadditive_eq
   obtain rfl : L = Center.instLinear_catLib k := hPL.linear_eq
-  suffices h : IsDeligneProduct k
-      (((Center.ofBraided C).prod (CatLib.FusionCenter.reverseBraided (A := C))) ⋙
-        tensor (Center C)) by
-    let _ : Linear k Cᵒᵖ := Linear.opLinear k C
-    have := rightDualOpFunctor_comp_unmopFunctor_linear (C := C) k
-    exact ⟨h, Center.isProdBraided_ofBraided_ofReverseBraided, inferInstance,
-      rightDualOpFunctor C, inferInstance, inferInstance, fun _ => rfl, inferInstance,
-      h.prod_comp k (𝟭 C) (rightDualOpFunctor C ⋙ unmopFunctor C)⟩
-  let _ : RigidCategory C := BraidedCategory.rigidCategoryOfRightRigidCategory
-  have hF : AdmitsFusion k C := hC.1.1
-  have hdim : ChosenPivotal.categoryDim k (fun a : SimpleClass C => a.rep) ≠ 0 :=
-    ((isModular_pivotalTwist_iff_categoryDim k).mp hC).1
-  have hFZ : AdmitsFusion k (Center C) := Center.isFusion_of_isFusion k hF hdim
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := Center C)
-  have hZ : IsPremodular k (pivotalTwist (Center C) pivotalIso pivotalIso_naturality) :=
-    ⟨hFZ, isRibbon_pivotalTwist_of_isTwist k (isTwist_pivotalTwist _) fun X hX =>
-      AdmitsLocallyFinite.exists_eq_smul_id_of_simple k X hX⟩
-  exact Center.isDeligneProduct_ofBraided_ofReverseBraided k (pivotalTwist C
-    pivotalIso pivotalIso_naturality) hC
-    (pivotalTwist (Center C) pivotalIso pivotalIso_naturality) hZ
-    (fun W _ => AdmitsLocallyFinite.bijective_algebraMap_end k W)
-    Center.map_pivotalTwist_ofBraided
+  have h := Center.isDeligneProduct_pivotalTwist hC
+  exact ⟨h, Center.isProdBraided_ofBraided_ofReverseBraided, inferInstance,
+    rightDualOpFunctor C, inferInstance, inferInstance, fun _ => rfl, inferInstance,
+    h.comp_rightDual⟩
 
 end CatLib.TensorCategory

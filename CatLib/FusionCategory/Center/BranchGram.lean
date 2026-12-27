@@ -6,6 +6,7 @@ Created: 2026-12-17 17:59:06 +08:00
 module
 
 public import CatLib.FusionCategory.Center.BranchGramVacuum
+public import CatLib.FusionCategory.LocalModuleBranching
 public import CatLib.CategoryTheory.Monoidal.Duality.MapPairing
 public import CatLib.CategoryTheory.Monoidal.Duality.RigidLinear
 
@@ -32,8 +33,8 @@ section
 variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] (A : C) [MonObj A]
 
 /-- The multiplicities of ambient simples after forgetting the module action. -/
-def branchMatrix : Matrix (SimpleClass C) (SimpleClass (LocalModules A)) ℂ :=
-  Matrix.of fun i j => (Module.finrank ℂ (i.rep ⟶ j.rep.obj.A) : ℂ)
+abbrev branchMatrix : Matrix (SimpleClass C) (SimpleClass (LocalModules A)) ℂ :=
+  branchMatrixOver ℂ A
 
 /-- Hom dimensions between underlying objects of local simples. -/
 def branchGram : Matrix (SimpleClass (LocalModules A)) (SimpleClass (LocalModules A)) ℂ :=
@@ -43,7 +44,7 @@ def branchGram : Matrix (SimpleClass (LocalModules A)) (SimpleClass (LocalModule
 theorem branchGram_eq [Fintype (SimpleClass C)] :
     (branchMatrix A)ᵀ * branchMatrix A = branchGram A := by
   ext i j
-  simp only [Matrix.mul_apply, Matrix.transpose_apply, branchMatrix, branchGram,
+  simp only [Matrix.mul_apply, Matrix.transpose_apply, branchMatrix, branchMatrixOver, branchGram,
     Matrix.of_apply, ← Nat.cast_mul, ← Nat.cast_sum]
   apply congrArg (Nat.cast : ℕ → ℂ)
   refine Eq.trans ?_ (hom_finrank_image ℂ (𝟭 C) i.rep.obj.A j.rep.obj.A).symm

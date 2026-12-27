@@ -5,7 +5,8 @@ Created: 2026-12-26 19:27:58 +08:00
 -/
 module
 
-public import CatLib.QuantumTopology.CStarTensor
+public import CatLib.FusionCategory.Unitarity.Braiding.Inverse
+public import CatLib.TensorCategory.UnitaryEquivalence
 public import CatLib.TensorCategory.BraidedAutoequivalence
 import CatLib.FusionCategory.Unitarity.Linear.Uniqueness.Theorems
 import CatLib.TensorCategory.Functor.Equivalence.Laws
@@ -20,7 +21,9 @@ so that it can be whiskered by a marking of a fusion subcategory.
 @[expose] public section
 noncomputable section
 namespace CatLib.Unitary
-open CategoryTheory QuantumTopology
+open CategoryTheory
+attribute [local instance] AdmitsFusion.ofExisting TensorCategory.IsUnitaryFusion.ofExisting
+  TensorCategory.IsUnitaryBraidedFusion.ofExisting
 set_option backward.isDefEq.respectTransparency false
 variable {C D : Type*} [Category* C] [Category* D]
 
@@ -30,10 +33,6 @@ variable [UnitaryFusionCategory C] [UnitaryFusionCategory D]
 theorem replace_equivalence (F : C ⥤ D) [F.Monoidal] [F.IsEquivalence] [F.Additive] [F.Linear ℂ] :
     ∃ (G : C ⥤ D) (_ : G.Monoidal) (i : F ≅ G), G.IsEquivalence ∧ G.Additive ∧
       G.Linear ℂ ∧ i.hom.IsMonoidal ∧ IsUnitary G ∧ UnitaryEssSurj G := by
-  let := AdmitsFusion.ofExisting ℂ C
-  let := AdmitsFusion.ofExisting ℂ D
-  let := isUnitaryFusion C
-  let := isUnitaryFusion D
   obtain ⟨G,m,i,h,c⟩ := CatLib.TensorCategory.exists_monoidalIso_isUnitaryMonoidalEquivalence_proved F
   obtain ⟨a,l,e,u,s⟩ := h
   exact ⟨G,m,i,e,a,l,c,u,s⟩
@@ -44,11 +43,6 @@ theorem unique_over {A : Type*} [Category* A] [FusionCategory ℂ A]
     [F.Additive] [T.Additive] [F.Linear ℂ] [T.Linear ℂ] :
     ∃ (G : C ⥤ D) (_ : G.Monoidal),
       G.IsEquivalence ∧ G.Additive ∧ G.Linear ℂ ∧ IsUnitary G ∧ UnitaryEssSurj G := by
-  let := AdmitsFusion.ofExisting ℂ A
-  let := AdmitsFusion.ofExisting ℂ C
-  let := AdmitsFusion.ofExisting ℂ D
-  let := isUnitaryFusion C
-  let := isUnitaryFusion D
   have hf : CatLib.TensorCategory.IsTensorEquivalent ℂ A C :=
     ⟨F, inferInstance, IsFaithfulExactLinear.of_isEquivalence F, inferInstance⟩
   have ht : CatLib.TensorCategory.IsTensorEquivalent ℂ A D :=
@@ -64,12 +58,6 @@ dagger of the braiding. -/
 theorem replace_braided (F : C ⥤ D) [F.Braided] [F.IsEquivalence] [F.Additive] [F.Linear ℂ] :
     ∃ (G : C ⥤ D) (_ : G.Braided) (i : F ≅ G), G.IsEquivalence ∧ G.Additive ∧
       G.Linear ℂ ∧ i.hom.IsMonoidal ∧ IsUnitary G ∧ UnitaryEssSurj G := by
-  let := AdmitsFusion.ofExisting ℂ C
-  let := AdmitsFusion.ofExisting ℂ D
-  let := isUnitaryFusion C
-  let := isUnitaryFusion D
-  let := isUnitaryBraided C
-  let := isUnitaryBraided D
   obtain ⟨G,b,i,h,c⟩ := CatLib.TensorCategory.exists_monoidalIso_isUnitaryBraidedEquivalence_proved F
   obtain ⟨a,l,e,u,s⟩ := h
   exact ⟨G,b,i,e,a,l,c,u,s⟩

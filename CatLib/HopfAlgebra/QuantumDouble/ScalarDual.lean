@@ -51,11 +51,12 @@ def dual : D →ₐ[k] T where
   map_zero' := by
     apply ext_dual k K H
     intro x
-    simp [extend_eval]
+    rw [extend_eval]
+    simp
   map_add' φ ψ := by
     apply ext_dual k K H
     intro x
-    simp [extend_eval]
+    simp only [ofConv_add, LinearMap.add_apply, extend_eval, map_add, mul_add]
   map_one' := by
     apply ext_dual k K H
     intro x
@@ -66,7 +67,7 @@ def dual : D →ₐ[k] T where
     apply ext_dual k K H
     intro x
     rw [extend_eval,one_mul,Algebra.algebraMap_eq_smul_one,Algebra.algebraMap_eq_smul_one]
-    simp [Algebra.smul_def]
+    simp [Algebra.smul_def, -Hopf.Dual.ofConv_apply]
 
 variable [FiniteDimensional k H]
 
@@ -109,7 +110,8 @@ theorem extend_basis {ι : Type*} (b : Module.Basis ι k H) (i : ι) :
     extend k K H (toConv (b.coord i)) = toConv ((b.baseChange K).coord i) := by
   apply ext_dual k K H
   intro x
-  simp [extend_eval,Module.Basis.coord_apply,Module.Basis.baseChange_repr_tmul,
+  rw [extend_eval]
+  simp [Module.Basis.coord_apply,Module.Basis.baseChange_repr_tmul,
     Algebra.algebraMap_eq_smul_one]
 
 end CatLib.QuantumDouble.Scalar

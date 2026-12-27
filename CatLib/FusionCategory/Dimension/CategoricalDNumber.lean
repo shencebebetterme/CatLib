@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Sphericalization.CanonicalDimensions
 public import CatLib.Modular.SphericalDNumber
+import CatLib.Modular.SplitCriterion
 public import CatLib.NumberTheory.DNumberOperations
 
 /-! # Ostrik's d-number theorems for intrinsic dimensions
@@ -34,11 +35,8 @@ theorem intrinsic_eq_spherical_over [Fintype (SimpleClass C)]
     (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
     (p : PivotalStructure C) (hs : p.IsSpherical) :
     categoricalDimOfIso k s = ∑ i : SimpleClass C, pivotalDimension k p i.rep ^ 2 := by
-  rw [categoricalDimOfIso_eq_pivotal_sum k p s]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  have h : pivotalDimension k p (i.repᘁ : C) = pivotalDimension k p i.rep :=
-    congrArg (TensorCategory.unitEndEquiv (k := k) (C := C)).symm (hs i.rep).symm
-  rw [h, sq]
+  rw [categoricalDimOfIso_independent k s (fun i => p.iso.app i.rep)]
+  exact spherical_dimension_sum k p hs
 
 local notation "D" => CanonicalCover.Cover k C
 

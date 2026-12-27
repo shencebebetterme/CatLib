@@ -6,6 +6,7 @@ Created: 2026-12-14 21:48:21 +08:00
 module
 
 public import CatLib.TwoCategory.StateSum.Pivotal.OppositeNesting
+public import CatLib.TwoCategory.Gray.Spherical.Properties
 
 /-! # Surfaces from involutive right duals
 
@@ -81,5 +82,54 @@ def positiveStar (p : d.AdjointFolds) (X : B) :
   p X
 
 end RightDuals
+
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1200000
+open StateSum TensorActions
+variable {P : G.actions.PlanarPivotal} (S : Pivotal P) {X Y : B} {f : X ⟶ Y}
+
+/-- The same folds and cusps, now on the cubical tensor. -/
+def strictRightDuals : RightDuals G where
+  planar := Planar.ofStrict P.toPlanarPivotal
+  compatible := Planar.ofStrictCompatible P.toPlanarPivotal
+  left := Planar.ofStrictLeft P
+  right := Planar.ofStrictRight P
+  dual := S.dualObj
+  positive X := ⟨S.ev X, S.coev X, S.cuspC X, S.cuspD X⟩
+  twice := S.dualObj_dualObj
+
+def ofStrict : Surface G := (strictRightDuals S).surface
+
+theorem ofStrict_frontCap (u : f ⟶ f) :
+    (ofStrict S).frontCap u = S.frontTrace u :=
+  Planar.ofStrict_right P.toPlanarPivotal _
+
+theorem ofStrict_backCap (u : f ⟶ f) :
+    (ofStrict S).backCap u = S.backTrace u :=
+  Planar.ofStrict_right P.toPlanarPivotal _
+
+/-- The C5 comparison uses the coevaluation at the dual object. -/
+def strictAdjointFolds : (strictRightDuals S).AdjointFolds :=
+  fun A => eqToIso (S.dual_ev A)
+
+/-- The tensor formula for evaluation gives the nested cap. -/
+def strictNested : (ofStrict S).PositiveNested where
+  dual_tensor := S.dualObj_tensorObj
+  positive A X := by
+    refine eqToIso ?_
+    change S.ev (G.obj A X) =
+      eqToHom (congrArg (G.obj (G.obj A X)) (S.dualObj_tensorObj A X)) ≫
+      eqToHom (G.assoc_obj (G.obj A X) (S.dualObj X) (S.dualObj A)).symm ≫
+      G.R (contractRight A (S.ev X)) (S.dualObj A) ≫ S.ev A
+    have he : G.R (eqToHom (G.right_obj A)) (S.dualObj A) =
+        G.α A G.unit (S.dualObj A) ≫
+          eqToHom (congrArg (G.obj A) (G.left_obj (S.dualObj A))) := by
+      rw [G.R_eq, MonoidStructure.α, eqToHom_trans]
+    refine (S.ev_tensorObj A X).trans ?_
+    simp only [contractRight, G.R_comp, he, Category.assoc]
+    rw [← Category.assoc (G.R (G.L _ _) _), G.RL]
+    simp only [MonoidStructure.α, G.R_eq, Category.assoc, eqToHom_trans_assoc]
+    rfl
+
 end StateSum.Surface
 end CatLib.TwoCategory

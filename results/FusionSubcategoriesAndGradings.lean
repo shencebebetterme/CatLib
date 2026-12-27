@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.FusionTensorPowers
 public import CatLib.FusionCategory.Grading.Nilpotence
 public import CatLib.FusionCategory.Grading.TensorOrder
+public import CatLib.FusionCategory.Grading.InvertibleCharacters
 public import CatLib.FusionCategory.SubcategoryProduct
 public import CatLib.FusionCategory.MugerLattice
 public import CatLib.FusionCategory.Dimension.Join
@@ -85,6 +86,17 @@ the braiding. The grading construction works without one.
 #check CatLib.fusionUniversalGrading_neutral
 #check CatLib.FusionGrading.adjoint_le_neutral
 
+-- Every presentation of the universal grading has the same homogeneous
+-- components up to a unique change of grading group.
+#check CatLib.fusionUniversalGrading_isUniversal
+#check CatLib.FusionGrading.IsUniversal.lift
+#check CatLib.FusionGrading.map_degree_iff
+#check CatLib.FusionGrading.surjective_of_map_degree
+#check CatLib.FusionGrading.IsUniversal.unique_equiv
+#check CatLib.FusionGrading.IsUniversal.neutral
+#check CatLib.FusionGrading.IsUniversal.characterEquiv
+#check CatLib.FusionGrading.IsUniversal.characterEquiv_spec
+
 -- The categorical upper central series is supported on that of `K₀(C)`.
 #check CatLib.tensorUpperCentral_support
 #check CatLib.isNilpotentFusion_iff_basedRing
@@ -94,6 +106,19 @@ the braiding. The grading construction works without one.
 #check CatLib.IsWeaklyGroupTheoreticalFusion
 #check CatLib.weaklyGroupTheoretical_of_groupTheoretical
 #check CatLib.weaklyGroupTheoretical_of_solvable
+
+/-! ## Invertibles and universal degrees -/
+
+-- The invertible classes form a finite group. In a nondegenerate braided
+-- fusion category in characteristic zero, double braiding with an invertible
+-- evaluates the character associated with a homogeneous object.
+#check CatLib.finite_tensorUnits
+#check CatLib.FusionGrading.IsUniversal.invertibleCharacterEquiv
+#check CatLib.FusionGrading.IsUniversal.invertibleCharacterEquiv_spec
+
+-- The adjoint and pointed subcategories centralize each other.
+#check CatLib.adjoint_pointed_centralizers
+#check CatLib.simple_and_pointedSubcategory_iff
 
 /-! ## Detecting tensor generators -/
 

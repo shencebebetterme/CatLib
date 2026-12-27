@@ -184,7 +184,9 @@ open HasGeneralizedTambaraYamagamiRules
 #check PairLabels.generates_iff
 #check DeligneTensorProduct.simple_pair_generator_iff
 
--- Corollary 4.9.
+-- Corollary 4.9. The character pairing is canonical, while the identification
+-- with the group of invertibles uses finite abelian self-duality.
+#check FusionGrading.IsUniversal.invertibleCharacterEquiv_spec
 #check universal_invertibles
 #check IsTensorGenerator.invertibles_cyclic
 #check exists_simple_generator_iff_invertibles_cyclic

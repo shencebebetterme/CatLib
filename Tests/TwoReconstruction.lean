@@ -3,6 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-12 16:44:42 +08:00
 -/
+import CatLib.CategoryTheory.Bicategory.HomModule.Reconstruction
 import CatLib.TwoCategory.Connected
 
 /-! # Reconstruction and its two independent hypotheses
@@ -63,6 +64,23 @@ example [Bicategory.Strict B] {G : Gray.MonoidStructure B}
     ((h.reconstruction hc).functor.mapFunctor X Y).IsEquivalence :=
   (h.reconstruction hc).isBiequivalence.onHom X Y
 end Global
+
+/-- Reconstruct with independent universes and only preadditive hom categories.
+The resulting biequivalence is linear for the componentwise module structure. -/
+example (k : Type t) [Field k] [IsAlgClosed k] [CharZero k]
+    (B : Type u) [Bicategory.{w,v} B] [∀ X Y : B, Preadditive (X ⟶ Y)]
+    [∀ X Y : B, Linear k (X ⟶ Y)] (h : IsFiniteSemisimpleTwoCategory B k) :
+    ∃ (A : Type (max v w)) (_ : Category.{w} A) (_ : Preadditive A) (_ : Linear k A)
+      (_ : MonoidalCategory A) (_ : MonoidalPreadditive A) (_ : MonoidalLinear k A)
+      (_ : AdmitsMultifusion k A) (E : Biequivalence B (SemisimpleModuleCat.{w,max v w} k A)),
+      E.functor.IsLinear k ∧ ∀ {X Y : B} {f g : X ⟶ Y} (η θ : f ⟶ g) (c : k),
+        (E.functor.map₂ (η + c • θ)).1 =
+          (E.functor.map₂ η).1 + c • (E.functor.map₂ θ).1 := by
+  obtain ⟨A, cat, add, lin, mon, madd, mlin, mf, F, hmap, hlin, he⟩ :=
+    exists_multifusion_equivalence_semisimpleModuleCat k B h
+  exact ⟨A, cat, add, lin, mon, madd, mlin, mf, ⟨F, he⟩, hlin, hmap⟩
+
+#print axioms exists_multifusion_equivalence_semisimpleModuleCat
 
 #print axioms Generates.hom_ext
 #print axioms Generates.cohom_ext

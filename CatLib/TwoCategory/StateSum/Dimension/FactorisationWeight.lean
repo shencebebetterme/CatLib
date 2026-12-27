@@ -8,6 +8,7 @@ The weights of the factorisations into a simple object.
 -/
 public import CatLib.TwoCategory.Gray.ActionPasting
 public import CatLib.TwoCategory.Gray.Dimension
+public import CatLib.CategoryTheory.Bicategory.Biadjunction.Pivotal
 public import CatLib.TwoCategory.StateSum.Moves.Basic
 
 @[expose] public section
@@ -23,46 +24,12 @@ equally, as in the proof of Lemma B.6 of Douglas and Reutter.
 
 ## Main results
 
-* `CategoryTheory.Bicategory.PlanarPivotal.rightTrace_id_dual`,
-  `CategoryTheory.Bicategory.PlanarPivotal.rightTrace_id_eq_targetLoop`: the traces of the
-  identities of a 1-morphism and of its dual are the two loops of their biadjoint pair.
 * `DouglasReutter.Moves.homDim_self_ne_zero`: the dimension of the category of endomorphisms of a
   simple object is not zero.
 * `DouglasReutter.Moves.sum_dim_mul_dim_dual`: the sum of the weights.
 -/
 
 universe w' w v u
-
-namespace CategoryTheory.Bicategory.PlanarPivotal
-
-variable {B : Type u} [Bicategory.{w, v} B]
-
-/-- The counit of an adjunction along an equality of right adjoints. -/
-theorem counit_ofEqRight {a b : B} {f : a ⟶ b} {g g' : b ⟶ a} (e : g = g') (adj : f ⊣ g) :
-    (adj.ofEqRight e).counit = eqToHom (congrArg (· ≫ f) e.symm) ≫ adj.counit := by
-  subst e
-  simp [Adjunction.ofEqRight]
-
-/-- The unit of an adjunction along an equality of right adjoints. -/
-theorem unit_ofEqRight {a b : B} {f : a ⟶ b} {g g' : b ⟶ a} (e : g = g') (adj : f ⊣ g) :
-    (adj.ofEqRight e).unit = adj.unit ≫ eqToHom (congrArg (f ≫ ·) e) := by
-  subst e
-  simp [Adjunction.ofEqRight]
-
-variable (P : PlanarPivotal B) {a b : B} (f : a ⟶ b)
-
-/-- The trace of the identity of a 1-morphism is the target loop of its biadjoint pair. -/
-theorem rightTrace_id_eq_targetLoop :
-    P.rightTrace (𝟙 f) = (P.biadjunction f).targetLoop := by
-  simp [rightTrace, Biadjunction.targetLoop, PlanarPivotal.biadjunction, unit_ofEqRight]
-
-/-- The trace of the identity of the dual is the source loop of the biadjoint pair. -/
-theorem rightTrace_id_dual :
-    P.rightTrace (𝟙 (P.dual f)) = (P.biadjunction f).sourceLoop := by
-  simp [rightTrace, Biadjunction.sourceLoop, PlanarPivotal.biadjunction, counit_ofEqRight,
-    P.adj_unit_congr (P.dual_dual f)]
-
-end CategoryTheory.Bicategory.PlanarPivotal
 
 namespace DouglasReutter.Moves
 

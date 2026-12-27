@@ -5,7 +5,6 @@ Created: 2026-12-26 16:40:49 +08:00
 -/
 module
 
-public import CatLib.QuantumTopology.RMatrix
 public import CatLib.HopfAlgebra.Quantum.Factorizability
 public import CatLib.HopfAlgebra.Ribbon
 public import CatLib.HopfAlgebra.Kaplansky

@@ -6,6 +6,7 @@ Created: 2026-12-19 00:41:21 +08:00
 module
 
 public import CatLib.FusionCategory.Signature.Perron
+public import CatLib.NumberTheory.ComplexEmbeddings
 public import CatLib.FusionCategory.Dimension.NondegenerateCategorical
 public import CatLib.FusionCategory.Dimension.CategoricalJoin
 public import CatLib.FusionCategory.Dimension.CentralizingImages
@@ -95,6 +96,49 @@ def cat : WittGroup ℂ →+ Signs :=
 
 @[simp] theorem cat_class (X : Witt.Model ℂ) :
     cat σ (Witt.classOf X) = value σ (intrinsic X.C) := Witt.descend_classOf _ _ _
+
+section Algebraic
+local notation "A" => algebraicClosure ℚ ℂ
+
+theorem intrinsic_mem (C : Type*) [Category* C] [BraidedFusionCategory ℂ C] :
+    intrinsic C ∈ A :=
+  (categoricalDimOfIso_totallyPositive ℂ (fun i : SimpleClass C => drinfeldIso i.rep)).choose
+
+theorem root_mem (C : Type*) [Category* C] [BraidedFusionCategory ℂ C] :
+    root (intrinsic C) ∈ A := by
+  apply mem_algebraicClosure_iff'.mpr
+  apply IsIntegral.of_pow (by decide : 0 < (2 : ℕ))
+  rw [(positive C).sq]
+  exact mem_algebraicClosure_iff'.mp (intrinsic_mem C)
+
+variable (g : A ≃ₐ[ℚ] A)
+
+/-- The signature at an automorphism of the algebraic numbers. -/
+def algebraicCat : WittGroup ℂ →+ Signs :=
+  cat (extend_algebraicNumbers_aut g.toRingEquiv).choose
+
+/-- The signature on each class is the quotient of two dimension roots,
+computed entirely from the action on algebraic numbers. -/
+theorem algebraicCat_class (X : Witt.Model ℂ) :
+    (((algebraicCat g (Witt.classOf X)).toMul : ℤ) : ℂ) =
+      (g ⟨_, root_mem X.C⟩ : ℂ) / root (g ⟨_, intrinsic_mem X.C⟩ : ℂ) := by
+  let τ := (extend_algebraicNumbers_aut g.toRingEquiv).choose
+  have ht : ∀ z : A, τ z = ↑(g z) := (extend_algebraicNumbers_aut g.toRingEquiv).choose_spec
+  rw [← ht, ← ht, algebraicCat, cat_class]
+  exact (eq_div_iff ((positive X.C).conjugate τ).nonzero).mpr ((positive X.C).action τ).symm
+
+/-- Every extension of the same algebraic automorphism gives this Witt signature. -/
+theorem algebraicCat_eq_cat (h : ∀ z : A, σ z = ↑(g z)) : algebraicCat g = cat σ := by
+  apply AddMonoidHom.ext
+  intro x
+  obtain ⟨X, rfl⟩ := Witt.classOf_surjective x
+  apply Additive.toMul.injective
+  apply Units.ext
+  apply Int.cast_injective (α := ℂ)
+  rw [algebraicCat_class, ← h, ← h, cat_class]
+  exact (div_eq_iff ((positive X.C).conjugate σ).nonzero).mpr ((positive X.C).action σ)
+
+end Algebraic
 
 theorem cat_eq_fp (X : Witt.Model ℂ) (pu : IsPseudoUnitary X.C) :
     cat σ (Witt.classOf X) = fp σ (Witt.classOf X) := by

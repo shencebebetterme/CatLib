@@ -13,8 +13,8 @@ public import CatLib.TensorCategory.Unitary.PseudoUnitary
 public import CatLib.FusionCategory.Dimension.PseudoUnitary
 public import CatLib.FusionCategory.Unitarity.Equivalences
 public import CatLib.FusionCategory.Unitarity.ModuleEquivalences
-public import CatLib.QuantumTopology.Polar
-public import CatLib.QuantumTopology.UnitaryLattice
+public import CatLib.FusionCategory.Unitarity.Polar.Semisimple
+public import CatLib.FusionCategory.Unitarity.Lifting.LatticeExample
 
 /-! # Dagger categories, unitary fusion categories and positive dimensions
 
@@ -97,6 +97,6 @@ pseudo-unitarity condition compares two dimensions of a complex fusion category.
 -- symmetry of the absolute values is necessary and sufficient to remove it.
 #check CatLib.Unitary.polar_representatives
 #check CatLib.MultiplierGauge.exists_positive_gauge
-#check CatLib.QuantumTopology.GradedTwist.unitarizable_iff
-#check CatLib.QuantumTopology.GradedTwist.infinite
-#check CatLib.QuantumTopology.GradedTwist.lattice_obstruction
+#check CatLib.TensorCategory.VecG.unitarizable_iff
+#check CatLib.TensorCategory.VecG.infinite_simpleClass
+#check CatLib.TensorCategory.VecG.lattice_obstruction

@@ -64,18 +64,6 @@ theorem rightTrace_eq_loopTrace {a b : B} {f : a ⟶ b} (α : f ⟶ f) :
     P.rightTrace α = loopTrace (P.unitL f) (P.adj f).counit α := by
   simp only [rightTrace, loopTrace, unitL, Category.assoc]
 
-/-- The chosen units of equal 1-morphisms. -/
-theorem adj_unit_congr {a b : B} {q q' : a ⟶ b} (h : q = q') :
-    (P.adj q).unit = (P.adj q').unit ≫ eqToHom (by rw [h]) := by
-  subst h
-  simp
-
-/-- The chosen counits of equal 1-morphisms. -/
-theorem adj_counit_congr {a b : B} {q q' : a ⟶ b} (h : q = q') :
-    (P.adj q).counit = eqToHom (by rw [h]) ≫ (P.adj q').counit := by
-  subst h
-  simp
-
 /-- The chosen counit of a composite 1-morphism. -/
 theorem counit_comp' {a b c : B} (p : a ⟶ b) (e : b ⟶ c) :
     (P.adj (p ≫ e)).counit = eqToHom (congrArg (· ≫ (p ≫ e)) (P.dual_comp p e)) ≫

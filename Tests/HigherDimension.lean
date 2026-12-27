@@ -25,7 +25,9 @@ variable (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]
 example : Finite (Components k B) := inferInstance
 
 example (X Y : B) [SimpleObject X] [SimpleObject Y] (h : Linked X Y) :
-    loopDim k X = componentDim k (componentOf k Y) := h.loopDim_eq k
+    loopDim k X = componentDim k (componentOf k Y) := by
+  rw [componentDim_componentOf]
+  exact h.loopDim_eq k
 
 example (X : B) [SimpleObject X] : dimension k B ≠ 0 := by
   let : Nonempty (Components k B) := ⟨componentOf k X⟩

@@ -5,12 +5,37 @@ Created: 2026-12-26 18:59:18 +08:00
 -/
 import CatLib.FusionCategory.MugerGaussSums
 import CatLib.FusionCategory.Witt.ProductGaussSums
-import CatLib.QuantumTopology.DeligneUniversal
 
 /-! # Deligne and Müger products with no positivity assumption -/
 
 open CategoryTheory CatLib CatLib.FusionCenter
 attribute [local instance] Abelian.hasFiniteBiproducts ClosedSimpleClasses.fusionCategory
+
+section
+universe v
+variable {k : Type*} [Field k] [IsAlgClosed k]
+    {C D E : Type*} [Category.{v} C] [Category.{v} D] [Category.{v} E]
+    [BraidedFusionCategory k C] [BraidedFusionCategory k D] [BraidedFusionCategory k E]
+    {T : C × D ⥤ E} (h : TensorCategory.IsDeligneProduct k T)
+    (r : RibbonStructure C) (s : RibbonStructure D) (t : RibbonStructure E)
+    (ht : TensorCategory.IsProdTwist T r.θ s.θ t.θ)
+
+-- No monoidal structure on the functor is needed to detect the level.
+example [Fintype (SimpleClass C)] [Fintype (SimpleClass D)] [Fintype (SimpleClass E)] :
+    ribbonTwistLevelOver k t = Nat.lcm (ribbonTwistLevelOver k r) (ribbonTwistLevelOver k s) :=
+  h.ribbonTwistLevelOver_eq_lcm r s t ht
+
+-- Joint support is independent of choices of enumerations.
+example [T.Monoidal] (hb : TensorCategory.IsProdBraided T) (P : k → k → Prop) :
+    (∀ l : SimpleClass E, P (twistScalar k t l) (ribbonSimpleDimensionOver k t l)) ↔
+      ∀ i : SimpleClass C, ∀ j : SimpleClass D,
+        P (twistScalar k r i * twistScalar k s j)
+          (ribbonSimpleDimensionOver k r i * ribbonSimpleDimensionOver k s j) :=
+  h.forall_twist_dimension r s t hb ht P
+
+example : t.θ = h.prodTwist r.θ s.θ :=
+  (h.eq_prodTwist_iff _ _ _).mpr ht
+end
 
 section
 variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
@@ -43,7 +68,8 @@ example : (∑ i : SimpleClass Z.C, ribbonSimpleDimensionOver k (p.ribbon r s) i
   simpa only [integerGaussSumOver_zero] using p.ribbon_integerGaussSumOver r s 0
 end
 
-#print axioms QuantumTopology.deligne_iff_lift
+#print axioms TensorCategory.IsDeligneProduct.eq_prodTwist_iff
+#print axioms TensorCategory.IsDeligneProduct.forall_twist_dimension
 #print axioms ClosedSimpleClasses.muger_integerGaussSum
 #print axioms ClosedSimpleClasses.muger_twistLevel
 #print axioms Witt.Product.ribbon_integerGaussSumOver

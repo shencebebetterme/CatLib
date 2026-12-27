@@ -10,13 +10,11 @@ public import CatLib.Modular.NondegenerateSMatrix
 public import CatLib.FusionCategory.Center.MugerNondegenerate
 public import CatLib.FusionCategory.Center.RibbonGenerators
 public import CatLib.TensorCategory.Ribbon.Hierarchy
-import CatLib.QuantumTopology.CenterRibbon
 
 /-! # Modularity of the spherical Drinfeld center
 
 The ribbon structure induced by a spherical pivot has nonsingular S-matrix
-by the modularity theorem for spherical centers and identification of the
-induced pivot through the forgetful functor.
+by the Müger criterion and nondegeneracy of the center.
 See EGNO, Corollary 8.20.14.
 -/
 
@@ -36,7 +34,8 @@ theorem centerRibbon_isModular_over (k : Type*) [Field k] [IsAlgClosed k] [CharZ
     (ribbonCenterOfSpherical k p hs).IsModular k := by
   let := FusionCategory.center k C
   let := BraidedFusionCategory.ofExisting k (Center C)
-  exact QuantumTopology.centerModular k p hs
+  exact (ribbonCenterOfSpherical k p hs).isModular_of_isMugerNondegenerate k
+    (isMugerNondegenerate_center k)
 
 /-- The canonical ribbon induced by a complex spherical pivot makes the Drinfeld center modular. -/
 theorem centerRibbon_isModular [FusionCategory ℂ C] (p : PivotalStructure C) (hs : p.IsSpherical) :

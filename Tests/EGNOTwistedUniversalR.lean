@@ -13,6 +13,15 @@ universe u v
 variable {k : Type u} {H : Type v} [Field k] [Ring H] [HopfAlgebra k H]
 variable (q : QuasitriangularStructure k H) {J : (H ⊗[k] H)ˣ} (hJ : IsBialgebraTwist k J)
 
+-- No dimension hypothesis is needed to bundle a universal tensor.
+example {R : H ⊗[k] H} (h : Hopf.IsUniversalRMatrix k R) :
+    (QuasitriangularStructure.ofUniversalRMatrix h).R.val = R := rfl
+
+example : HasBijectiveAntipode k H := q.universalRMatrix.antipode_bijective
+
+example : QuasitriangularStructure.ofUniversalRMatrix q.universalRMatrix = q :=
+  QuasitriangularStructure.ofUniversalRMatrix_universalRMatrix q
+
 noncomputable example :
     letI : HopfAlgebra k (TwistedBy J) := TwistedBy.hopfAlgebra hJ
     QuasitriangularStructure k (TwistedBy J) := q.twist hJ
@@ -33,6 +42,7 @@ noncomputable example : ModuleRep k H ≌ ModuleCat.{u} H := ModuleRep.moduleEqu
 
 #print axioms CatLib.TwistedBy.antipodeUnit
 #print axioms CatLib.TwistedBy.hopfAlgebra
+#print axioms CatLib.QuasitriangularStructure.universalRMatrixEquiv
 #print axioms CatLib.QuasitriangularStructure.twist
 #print axioms CatLib.QuasitriangularStructure.twist_isTriangular_iff
 #print axioms CatLib.ModuleRep.braidedCategory

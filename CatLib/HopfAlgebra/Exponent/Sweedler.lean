@@ -7,7 +7,6 @@ module
 
 public import CatLib.HopfAlgebra.Exponent.Drinfeld
 public import CatLib.HopfAlgebra.LarsonRadfordInvolutive
-public import CatLib.QuantumTopology.RMatrix
 public import CatLib.HopfAlgebra.SweedlerPower
 import CatLib.HopfAlgebra.SweedlerPower.CubeBound
 import CatLib.HopfAlgebra.SweedlerPower.Triangular

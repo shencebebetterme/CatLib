@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Deligne.Factors
 public import CatLib.FusionCategory.EssentialImage
-public import CatLib.TensorCategory.Pivotal.PairingNorm
+public import CatLib.FusionCategory.Dimension.ExteriorProduct
 
 /-! # Squared norms and intrinsic dimensions of Deligne products
 
@@ -63,16 +63,11 @@ theorem squaredNorm_pair (i : SimpleClass C) (j : SimpleClass D)
     (s : i.rep ≅ (doubleDual C).obj i.rep) (t : j.rep ≅ (doubleDual D).obj j.rep)
     (w : ∀ l : SimpleClass Q, l.rep ≅ (doubleDual Q).obj l.rep) :
     squaredNormOfIso k (w (pairClasses k C D (i,j))) =
-      squaredNormOfIso k s * squaredNormOfIso k t := by
-  let F := leftFactor k C D
-  let G := rightFactor k C D
-  let := FusionImage.simple k F (leftFullyFaithful k C D) i.rep
-  let := FusionImage.simple k G (rightFullyFaithful k C D) j.rep
-  let comp (X : Q) [Simple X] : X ≅ (doubleDual Q).obj X :=
-    (SimpleClass.repOfIso X).symm ≪≫ w (SimpleClass.of X) ≪≫
-      (doubleDual Q).mapIso (SimpleClass.repOfIso X)
-  rw [squaredNormOfIso_tensor k (pairClassesRepIso k C D i j) (comp (F.obj i.rep))
-    (comp (G.obj j.rep)), squaredNormOfIso_map k F s, squaredNormOfIso_map k G t]
+      squaredNormOfIso k s * squaredNormOfIso k t :=
+  squaredNormOfIso_pair k (leftFactor k C D) (rightFactor k C D)
+    (FusionImage.simple k (leftFactor k C D) (leftFullyFaithful k C D) i.rep)
+    (FusionImage.simple k (rightFactor k C D) (rightFullyFaithful k C D) j.rep)
+    (pairClassesRepIso k C D i j) s t (w (pairClasses k C D (i,j)))
 
 /-- The intrinsic global dimension is multiplicative:
 `dim(C ⊠ D) = dim(C) * dim(D)`. -/
@@ -80,18 +75,10 @@ theorem categoricalDim_deligne
     (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
     (t : ∀ j : SimpleClass D, j.rep ≅ (doubleDual D).obj j.rep)
     (w : ∀ l : SimpleClass Q, l.rep ≅ (doubleDual Q).obj l.rep) :
-    categoricalDimOfIso k w = categoricalDimOfIso k s * categoricalDimOfIso k t := by
-  classical
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := D)
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := Q)
-  let := Fintype.ofFinite (SimpleClass C)
-  let := Fintype.ofFinite (SimpleClass D)
-  let := Fintype.ofFinite (SimpleClass Q)
-  unfold categoricalDimOfIso
-  rw [← (pairClasses k C D).sum_comp, Fintype.sum_prod_type, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Finset.mul_sum]
-  exact Finset.sum_congr rfl fun j _ => squaredNorm_pair k i j (s i) (t j) w
+    categoricalDimOfIso k w = categoricalDimOfIso k s * categoricalDimOfIso k t :=
+  categoricalDimOfIso_pair k (leftFactor k C D) (rightFactor k C D)
+    (fun i => FusionImage.simple k (leftFactor k C D) (leftFullyFaithful k C D) i.rep)
+    (fun j => FusionImage.simple k (rightFactor k C D) (rightFullyFaithful k C D) j.rep)
+    (pairClasses k C D) (pairClassesRepIso k C D) s t w
 
 end CatLib.Frobenius

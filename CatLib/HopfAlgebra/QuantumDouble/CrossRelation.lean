@@ -27,6 +27,12 @@ variable (k H : Type u) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional 
 local notation "D" => WithConv (Module.Dual k H)
 local notation "S⁻" => HasBijectiveAntipode.inverse (finite_antipode_bijective k H)
 
+/-- The inverse of the transposed antipode is the transpose of the inverse. -/
+theorem dualCopAntipode_apply (φ : D) (x : H) :
+    (dualCopAntipode k H φ).ofConv x = φ.ofConv (S⁻ x) := by
+  obtain ⟨y, rfl⟩ := (finite_antipode_bijective k H).2 x
+  rw [dualCopAntipode_apply_antipode, HasBijectiveAntipode.inverse_antipode]
+
 /-- The functional left after pairing the outer legs of Δ²(f) with S⁻¹(a) and c. -/
 def translateDual (φ : D) (a c : H) : D :=
   toConv (φ.ofConv ∘ₗ LinearMap.mulRight k (S⁻ a) ∘ₗ LinearMap.mulLeft k c)
@@ -38,8 +44,8 @@ def translateDual (φ : D) (a c : H) : D :=
 theorem translateDual_antipode (φ : D) (a c x : H) :
     (dualCopAntipode k H φ).ofConv (a * (x * antipode k c)) =
       (dualCopAntipode k H (translateDual k H φ a c)).ofConv x := by
-  change φ.ofConv (S⁻ (a * (x * antipode k c))) = φ.ofConv (c * S⁻ x * S⁻ a)
-  rw [HasBijectiveAntipode.inverse_mul, HasBijectiveAntipode.inverse_mul,
+  rw [dualCopAntipode_apply, dualCopAntipode_apply, translateDual_apply,
+    HasBijectiveAntipode.inverse_mul, HasBijectiveAntipode.inverse_mul,
     HasBijectiveAntipode.inverse_antipode]
 
 variable (Z : Center (FiniteModuleRep k H))

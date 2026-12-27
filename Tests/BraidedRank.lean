@@ -32,10 +32,10 @@ end
 example (n : ℕ) : Finite (Quotient (BraidedRankModel.braidedSetoid.{u,v} n)) :=
   BraidedRankModel.finite n
 
+#print axioms FusionCenter.CanonicalCover.rank_twice
 #print axioms ClosedSimpleClasses.rank_sup_le
 #print axioms ClosedSimpleClasses.rank_le_centralizer_mul_fpDim
 #print axioms FusionCenter.rank_center_le_of_braided_spherical
-#print axioms EquivariantObject.rank_le
 #print axioms finite_braided_dimensions_of_rank_le
 #print axioms BraidedRankModel.finite
 #print axioms finite_ribbon_family_of_rank_le

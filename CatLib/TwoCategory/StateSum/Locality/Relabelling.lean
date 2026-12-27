@@ -61,7 +61,7 @@ theorem IsRelabelling.mul [Nontrivial V] {π₁ π₂ : Equiv.Perm V} (h₂ : Is
   refine ⟨ρ₂, R₂, hR₂, fun F Sp σ hF f₀ f₁ => ?_⟩
   obtain ⟨x, y, hxy⟩ := exists_pair_ne V
   obtain ⟨X, ⟨hX, -⟩, -⟩ :=
-    hR₁.1 {x, y} (Finset.card_pair hxy) M.tensorUnit h.isSimple_tensorUnit
+    hR₁.1 {x, y} (Finset.card_pair hxy) M.tensorUnit h.simple
   let l : Label ρ₁ k := .inl ⟨X, R₁.obj_subset _ hX⟩
   rw [e₁ F Sp σ hF f₀ fun _ => l, e₂ _ _ _ (hF.image π₁) (fun _ => l) f₁, relabelSign_mul]
   have himg : Finset.image π₂ ∘ Finset.image π₁ = Finset.image (⇑π₂ ∘ ⇑π₁) :=

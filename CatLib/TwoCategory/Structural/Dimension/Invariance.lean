@@ -79,7 +79,8 @@ theorem Biequivalence.componentDim_eq
     let := (e.simpleObject_iff X.1).mp X.2
     let := e.isBiequivalence.onHom X.1 X.1
     let := lin X.1 X.2
-    exact loopDim_map k e.functor X.1
+    exact (componentDim_componentOf k X.1).trans ((loopDim_map k e.functor X.1).trans
+      (componentDim_componentOf k (e.functor.obj X.1)).symm)
 
 theorem Biequivalence.dimension_eq [Finite (Components k B)] [Finite (Components k D)]
     (lin : ∀ X : B, SimpleObject X → (e.functor.mapFunctor X X).Linear k) :

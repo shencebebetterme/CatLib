@@ -9,8 +9,7 @@ Modular subcategories of a braided category with a twist.
 public import CatLib.TensorCategory.FullSubcategory.Properties
 public import CatLib.TensorCategory.Modular.Properties
 public import CatLib.TensorCategory.RestrictTwist
-public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
-public import Mathlib.CategoryTheory.ObjectProperty.Retract
+public import CatLib.TensorCategory.ThickMonoidal
 
 @[expose] public section
 /-!
@@ -50,10 +49,17 @@ See more: muger-structure-modular-categories p.10
 See more: muger-structure-modular-categories p.4
 See more: rowell-wang-math-tqc p.40 -/
 def IsModularSubcategory (θ : 𝟭 C ≅ 𝟭 C) (P : ObjectProperty C) : Prop :=
-  ∃ (_ : P.IsMonoidal) (_ : P.IsStableUnderRetracts)
-    (_ : ∀ {X Y : C} (b : BinaryBicone X Y), b.IsBilimit → P X → P Y → P b.pt)
-    (h : ∀ X : C, P X → P Xᘁ),
+  ∃ (_ : IsThickMonoidal P) (h : ∀ X : C, P X → P Xᘁ),
     letI := P.rightRigidFullSubcategory h
     IsModular k (restrictTwist P θ)
+
+/-- With the closure conditions supplied, modularity is precisely
+modularity of the restricted twist. -/
+theorem isModularSubcategory_iff_restrictTwist (θ : 𝟭 C ≅ 𝟭 C)
+    (P : ObjectProperty C) [IsThickMonoidal P] (h : ∀ X : C, P X → P Xᘁ) :
+    IsModularSubcategory k θ P ↔
+      letI := P.rightRigidFullSubcategory h
+      IsModular k (restrictTwist P θ) :=
+  ⟨fun ⟨_, _, hm⟩ => hm, fun hm => ⟨inferInstance, h, hm⟩⟩
 
 end CatLib.TensorCategory

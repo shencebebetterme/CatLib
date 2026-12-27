@@ -7,6 +7,9 @@ module
 Graded vector spaces in the matrix model: cohomologous cocycles give tensor equivalent
 categories.
 -/
+public import CatLib.GroupTheory.AssociatorCoboundary
+public import CatLib.Models.GradedVec.Scalar.CharacterPivotal
+public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
 public import CatLib.Models.GradedVec.Scalar
 public import Mathlib.CategoryTheory.Monoidal.Functor
@@ -110,9 +113,9 @@ theorem tensorator_natural_left {X Y : VecG k ω} (f : X ⟶ Y) (Z : VecG k ω) 
     (ψ (X.deg i) (Z.deg j) : k) * (if j = j' then mat f i i' else 0)
   by_cases hj : j = j'
   · by_cases hi : X.deg i = Y.deg i'
-    · rw [if_pos hj, hi, hj, mul_comm]
-    · rw [if_pos hj, mat_eq_zero f hi, zero_mul, mul_zero]
-  · rw [if_neg hj, zero_mul, mul_zero]
+    · rw [ite_eq_left hj, hi, hj, mul_comm]
+    · rw [ite_eq_left hj, mat_eq_zero f hi, zero_mul, mul_zero]
+  · rw [ite_eq_right hj, zero_mul, mul_zero]
 
 /-- The tensorator is natural in its second argument. -/
 theorem tensorator_natural_right (Z : VecG k ω) {X Y : VecG k ω} (f : X ⟶ Y) :
@@ -126,11 +129,11 @@ theorem tensorator_natural_right (Z : VecG k ω) {X Y : VecG k ω} (f : X ⟶ Y)
     (ψ (Z.deg i) (X.deg j) : k) * (if i = i' then mat f j j' else 0)
   by_cases hi : i = i'
   · by_cases hj : X.deg j = Y.deg j'
-    · rw [if_pos hi, hj, hi, mul_comm]
-    · rw [if_pos hi, mat_eq_zero f hj, zero_mul, mul_zero]
-  · rw [if_neg hi, zero_mul, mul_zero]
+    · rw [ite_eq_left hi, hj, hi, mul_comm]
+    · rw [ite_eq_left hi, mat_eq_zero f hj, zero_mul, mul_zero]
+  · rw [ite_eq_right hi, zero_mul, mul_zero]
 
-variable (h : ∀ a b c, ω'.1 a b c * ψ b c * ψ a (b * c) = ω.1 a b c * ψ a b * ψ (a * b) c)
+variable (h : IsAssociatorGauge ω.val ω'.val ψ)
 
 include h
 
@@ -146,14 +149,13 @@ theorem tensorator_associativity (X Y Z : VecG k ω) :
     mono_comp_mono, mono_comp_mono, mono_comp_mono, mono_comp_mono]
   refine mono_congr (fun _ => rfl) ?_
   rintro ⟨⟨i, j⟩, l⟩
-  have h' := congrArg (fun x : kˣ => (x : k)) (h (X.deg i) (Y.deg j) (Z.deg l))
+  have h' := congrArg (fun x : kˣ => (x : k)) (h.coherence (X.deg i) (Y.deg j) (Z.deg l))
   simp only [Units.val_mul] at h'
   change (ψ (X.deg i) (Y.deg j) : k) * ((ψ (X.deg i * Y.deg j) (Z.deg l) : k) *
       (ω.1 (X.deg i) (Y.deg j) (Z.deg l) : k)) =
     (ω'.1 (X.deg i) (Y.deg j) (Z.deg l) : k) * ((ψ (Y.deg j) (Z.deg l) : k) *
       (ψ (X.deg i) (Y.deg j * Z.deg l) : k))
-  rw [← mul_assoc, ← mul_assoc, h']
-  ring
+  simpa only [mul_assoc] using h'
 
 /-- The tensorator and the unit comparison carry the left unitor of `ω` to the left unitor of
 `ω'`. -/
@@ -165,17 +167,9 @@ theorem tensorator_left_unitality (X : VecG k ω) :
     relabelMap_mono, mono_whiskerRight, mono_comp_mono, mono_comp_mono]
   refine mono_congr (fun _ => rfl) ?_
   rintro ⟨u, i⟩
-  have h1 : ω'.1 1 1 (X.deg i) * ψ 1 (X.deg i) = ω.1 1 1 (X.deg i) * ψ 1 1 := by
-    have h0 := h 1 1 (X.deg i)
-    rw [one_mul, one_mul] at h0
-    exact mul_right_cancel h0
-  have h2 : (ω'.1 1 1 (X.deg i))⁻¹ = (ψ 1 1)⁻¹ * (ψ 1 (X.deg i) * (ω.1 1 1 (X.deg i))⁻¹) := by
-    rw [eq_mul_inv_of_mul_eq h1]
-    simp only [mul_inv_rev, inv_inv]
-    exact mul_left_comm _ _ _
-  have h3 := congrArg (fun x : kˣ => (x : k)) h2
-  simp only [Units.val_mul] at h3
-  exact h3
+  have eq := congrArg Units.val (h.left_unit (X.deg i))
+  simp only [Units.val_mul, mul_assoc] at eq
+  exact eq
 
 /-- The tensorator and the unit comparison carry the right unitor of `ω` to the right unitor
 of `ω'`. -/
@@ -187,15 +181,9 @@ theorem tensorator_right_unitality (X : VecG k ω) :
     relabelMap_mono, whiskerLeft_mono, mono_comp_mono, mono_comp_mono]
   refine mono_congr (fun _ => rfl) ?_
   rintro ⟨i, u⟩
-  have h1 : ω'.1 (X.deg i) 1 1 * ψ 1 1 = ω.1 (X.deg i) 1 1 * ψ (X.deg i) 1 := by
-    have h0 := h (X.deg i) 1 1
-    rw [mul_one, mul_one] at h0
-    exact mul_right_cancel h0
-  have h2 : ω'.1 (X.deg i) 1 1 = (ψ 1 1)⁻¹ * (ψ (X.deg i) 1 * ω.1 (X.deg i) 1 1) := by
-    rw [eq_inv_mul_iff_mul_eq, mul_comm (ψ 1 1), h1, mul_comm]
-  have h3 := congrArg (fun x : kˣ => (x : k)) h2
-  simp only [Units.val_mul] at h3
-  exact h3
+  have eq := congrArg Units.val (h.right_unit (X.deg i))
+  simp only [Units.val_mul, mul_assoc] at eq
+  exact eq
 
 /-- The monoidal structure of the relabelling functor for cocycles that differ by the
 coboundary of `ψ`: the tensorator is the scalar `ψ g h` on `δ_g ⊗ δ_h` and the unit
@@ -227,6 +215,45 @@ instance relabel_additive : (relabel (ω := ω) ω').Additive where
 /-- The relabelling functor is linear. -/
 instance relabel_linear : (relabel (ω := ω) ω').Linear k where
   map_smul _ _ := rfl
+
+/-- Change basis by the same scalar on all vectors of a given degree. -/
+def rescale (ω' : CatLib.associatorCocycles G kˣ) (c : G → kˣ) :
+    relabel (ω := ω) ω' ≅ relabel ω' :=
+  NatIso.ofComponents (fun X => characterAut c (relabelObj ω' X))
+    (fun f => characterAut_hom_naturality c (relabelMap ω' f))
+
+set_option backward.isDefEq.respectTransparency false
+theorem rescale_app (c : G → kˣ) (X : VecG k ω) :
+    (rescale (ω := ω) ω' c).hom.app X =
+      (monoIso (X := relabelObj ω' X) (Y := relabelObj ω' X)
+        (Equiv.refl X.ι) (fun _ => rfl) (fun i => c (X.deg i))).hom := rfl
+
+variable {ψ χ : G → G → kˣ}
+
+/-- A coboundary between two gauges gives a monoidal comparison. -/
+theorem rescale_isMonoidal (h : IsAssociatorGauge ω.val ω'.val ψ) (t : IsAssociatorGauge ω.val ω'.val χ)
+    (c : G → kˣ) (e : ∀ a b, ψ a b * c (a*b) = c a * c b * χ a b) :
+    @NatTrans.IsMonoidal _ _ _ _ _ _ _ _ (rescale (ω := ω) ω' c).hom
+      (relabelMonoidal ψ h).toLaxMonoidal (relabelMonoidal χ t).toLaxMonoidal := by
+  refine @NatTrans.IsMonoidal.mk _ _ _ _ _ _ _ _ (rescale (ω := ω) ω' c).hom
+    (relabelMonoidal ψ h).toLaxMonoidal (relabelMonoidal χ t).toLaxMonoidal ?_ ?_
+  · change (unitComparison (ω := ω) (ω' := ω') ψ).hom ≫
+      (rescale (ω := ω) ω' c).hom.app (𝟙_ (VecG k ω)) = (unitComparison χ).hom
+    rw [rescale_app, unitComparison_hom, monoIso_hom, unitComparison_hom, mono_comp_mono]
+    refine mono_congr (fun _ => rfl) fun _ => ?_
+    have a := e 1 1
+    rw [one_mul, mul_assoc, mul_comm (ψ 1 1), mul_right_inj] at a
+    have hu : (ψ 1 1)⁻¹ * c 1 = (χ 1 1)⁻¹ := by
+      rw [a, mul_inv_rev, mul_assoc, inv_mul_cancel, mul_one]
+    exact congrArg Units.val hu
+  · intro X Y
+    change (tensorator (ω' := ω') ψ X Y).hom ≫ (rescale (ω := ω) ω' c).hom.app (X ⊗ Y) =
+      ((rescale (ω := ω) ω' c).hom.app X ⊗ₘ (rescale (ω := ω) ω' c).hom.app Y) ≫ (tensorator χ X Y).hom
+    rw [rescale_app, rescale_app, rescale_app, tensorator_hom, tensorator_hom,
+      monoIso_hom, monoIso_hom, monoIso_hom,
+      tensorHom_mono, mono_comp_mono, mono_comp_mono]
+    exact mono_congr (fun _ => rfl) fun p =>
+      congrArg Units.val (e (X.deg p.1) (Y.deg p.2))
 
 end Cohomologous
 

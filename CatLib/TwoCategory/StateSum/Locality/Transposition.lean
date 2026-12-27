@@ -199,7 +199,7 @@ theorem isTranspositionInvariant_of_finRotate (hS : S.IsSpherical)
     rw [e]
   obtain ⟨l⟩ : Nonempty (Label ρ' k) := by
     obtain ⟨X, ⟨hX, -⟩, -⟩ := hR'.1 {i, j} (Finset.card_pair (by simp [i, j, Fin.ext_iff]))
-      M.tensorUnit h.isSimple_tensorUnit
+      M.tensorUnit h.simple
     exact ⟨.inl ⟨X, R'.obj_subset _ hX⟩⟩
   have hD : ∀ {F : Finset (Finset (Fin (n + 2)))} {T : Finset (Fin (n + 2))},
       ∀ s ∈ facesOf F T, ∀ t ⊆ s, 2 ≤ t.card → t ∈ facesOf F T := fun s hs t ht h2 =>

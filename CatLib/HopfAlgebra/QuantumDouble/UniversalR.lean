@@ -30,12 +30,11 @@ local notation "B" => reconstructed k H
 local notation "P" => Presented k H
 
 /-- The canonical quasitriangular structure on the double (EGNO 8.3.8). -/
-def quasitriangular : QuasitriangularStructure k (B) where
-  antipode_bijective := finite_antipode_bijective k (B)
-  R := universalR k H
-  delta_first := canonicalImage_deltaFirst k H (ofBialgebra k H) (ofDualBialgebra k H)
-  delta_last := canonicalImage_deltaLast k H (ofBialgebra k H) (ofDualBialgebra k H)
-  intertwines a := by rw [universalR_commutes_comul, mul_assoc, Units.mul_inv, mul_one]
+def quasitriangular : QuasitriangularStructure k (B) :=
+  .ofHexagons (universalR k H)
+    (canonicalImage_deltaFirst k H (ofBialgebra k H) (ofDualBialgebra k H))
+    (canonicalImage_deltaLast k H (ofBialgebra k H) (ofDualBialgebra k H))
+    fun _ => by rw [universalR_commutes_comul, mul_assoc, Units.mul_inv, mul_one]
 
 /-- The sum of ordinary and dual basis vectors gives the same tensor for every basis. -/
 theorem universalR_eq_sum {ι : Type*} [Fintype ι] (b : Module.Basis ι k H) :
@@ -76,8 +75,8 @@ def presentedQuasitriangular : QuasitriangularStructure k (P) := by
       exact ((presentationEquiv k H).apply_symm_apply _).trans (presentationEquiv_left k H _).symm
     · apply (presentationEquiv k H).injective
       exact ((presentationEquiv k H).apply_symm_apply _).trans (presentationEquiv_right k H _).symm
-  refine ⟨finite_antipode_bijective k (P), presentedR k H, eq ▸ canonicalImage_deltaFirst k H I J,
-    eq ▸ canonicalImage_deltaLast k H I J, fun a => ?_⟩
+  refine .ofHexagons (presentedR k H) (eq ▸ canonicalImage_deltaFirst k H I J)
+    (eq ▸ canonicalImage_deltaLast k H I J) (fun a => ?_)
   let E := Algebra.TensorProduct.congr (presentationEquiv k H) (presentationEquiv k H)
   have m (t : P ⊗[k] P) : E t =
       Algebra.TensorProduct.map (presentationEquiv k H).toAlgHom (presentationEquiv k H).toAlgHom t := rfl

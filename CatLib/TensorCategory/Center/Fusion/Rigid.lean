@@ -48,10 +48,4 @@ theorem evaluation_f (X : Center C) :
     (ε_ X (Xᘁ : Center C)).f = ε_ X.1 (X.1)ᘁ :=
   rfl
 
-@[simp]
-theorem rightAdjointMate_f {X Y : Center C} (f : X ⟶ Y) : (fᘁ).f = (f.f)ᘁ := by
-  simp only [rightAdjointMate, comp_f, whiskerLeft_f, whiskerRight_f, associator_inv_f,
-    coevaluation_f, evaluation_f, rightUnitor_inv_f, leftUnitor_hom_f]
-  rfl
-
 end CategoryTheory.Center

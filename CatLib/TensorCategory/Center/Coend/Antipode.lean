@@ -10,6 +10,8 @@ The antipodes of the central monad given by conjugation coends.
 public import CatLib.TensorCategory.Center.Coend.Free
 public import CatLib.TensorCategory.Center.Fusion.Rigid
 
+import CatLib.FusionCategory.Center.Pivotal
+
 @[expose] public section
 attribute [local instance] CatLib.FusionCenter.centerRigid
 /-!
@@ -107,7 +109,7 @@ theorem leftAdjointMate_f {X Y : Center C} (φ : X ⟶ Y) :
 theorem rightDualAction_natural {X Y : Center C} (φ : X ⟶ Y) :
     map K (φ.fᘁ) ≫ rightDualAction K X = rightDualAction K Y ≫ φ.fᘁ := by
   have h := map_counit_f K (φᘁ)
-  rw [Center.rightAdjointMate_f] at h
+  rw [CatLib.FusionCenter.centerRightMate_underlying] at h
   exact h
 
 /-- The actions on left duals are natural in the central object. -/

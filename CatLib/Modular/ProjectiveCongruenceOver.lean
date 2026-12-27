@@ -8,7 +8,8 @@ module
 public import CatLib.Modular.ProjectiveActionOver
 public import CatLib.Modular.CongruenceGeneratorTest
 public import CatLib.Modular.TwistPeriod
-import CatLib.QuantumTopology.Congruence
+public import CatLib.Modular.Representation.Intertwining
+import CatLib.TensorCategory.CongruenceKernel
 
 /-! # Exact projective level over the ground field
 
@@ -37,9 +38,8 @@ local notation "N" => ribbonTwistLevelOver k r
 /-- Passing to PGL does not shorten the period because of the unit label. -/
 theorem projectiveTranslationOrderOver :
     orderOf (ProjGenLinGroup.mk (ribbonTranslationGLOver k r)) = N := by
-  let := BraidedFusionCategory.ofExisting k C
-  rw [← orderOf_twistMatrix_over, ← orderOf_inv (ProjGenLinGroup.mk _), ← map_inv]
-  exact QuantumTopology.projectiveTwistOrder k r rfl
+  rw [← orderOf_inv (ProjGenLinGroup.mk _), ← map_inv, ← orderOf_twistMatrix_over]
+  exact (r.premodular k).orderOf_mk_eq_orderOf_twistMatrix k rfl
 
 /-- The projective action with unnormalized Hopf links and inverse twists. -/
 def ribbonProjectiveRepresentationOver : SL(2, ℤ) →* PGL(I,k) :=
@@ -58,15 +58,33 @@ local notation "R" => ribbonProjectiveRepresentationOver k r hm
 theorem projectiveTranslationOrder : orderOf (R ModularGroup.T) = N := by
   rw [ribbonProjectiveRepresentationOver_T, projectiveTranslationOrderOver]
 
+/-- The two conventions for the modular action differ by orientation reversal. -/
+theorem ribbonProjectiveRepresentationOver_eq_reverse :
+    R = (TensorCategory.modularRep k r.θ).comp modularReverse :=
+  hm.eq_modularRep_comp_modularReverse k rfl rfl
+    (ribbonProjectiveRepresentationOver_S k r hm) (ribbonProjectiveRepresentationOver_T k r hm)
+
+/-- Any lifts of the prescribed generators yield the same projective action. -/
+theorem ribbonProjectiveRepresentationOver_unique {A B : GL I k} (ha : A.val = r.sMatrix k)
+    (hb : B.val = Matrix.diagonal (fun i : I => (t i)⁻¹))
+    (ρ : SL(2, ℤ) →* PGL(I,k)) (hs : ρ ModularGroup.S = ProjGenLinGroup.mk A)
+    (ht : ρ ModularGroup.T = ProjGenLinGroup.mk B) : ρ = R := by
+  rw [ribbonProjectiveRepresentationOver_eq_reverse]
+  exact hm.eq_modularRep_comp_modularReverse k ha hb hs ht
+
 variable [CharZero k]
 
 /-- The Ng–Schauenburg level criterion in the inverse-twist convention. -/
 theorem ribbon_projective_gamma_le_ker_iff_over (m : ℕ) :
     CongruenceSubgroup.Gamma m ≤ (R).ker ↔ N ∣ m := by
-  let := BraidedFusionCategory.ofExisting k C
-  rw [← orderOf_twistMatrix_over]
-  exact QuantumTopology.projectiveCongruence k r hm rfl rfl R
-    (ribbonProjectiveRepresentationOver_S k r hm) (ribbonProjectiveRepresentationOver_T k r hm) m
+  constructor
+  · rw [← projectiveTranslationOrder k r hm]
+    exact ModularGroup.orderOf_map_T_dvd_of_Gamma_le_ker R
+  · intro hn
+    rw [ribbonProjectiveRepresentationOver_eq_reverse]
+    rw [← orderOf_twistMatrix_over k r] at hn
+    exact fun _ hg => hm.Gamma_le_ker_modularRep k
+      (modularReverse_mem_Gamma (gamma_le_of_dvd hn hg))
 
 /-- One can test the entire principal subgroup just on the simple twists. -/
 theorem ribbon_projective_gamma_le_ker_iff_twists (m : ℕ) :

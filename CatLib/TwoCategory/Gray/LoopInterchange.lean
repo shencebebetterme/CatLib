@@ -5,7 +5,7 @@ Created: 2026-12-26 15:32:23 +08:00
 -/
 module
 
-public import CatLib.TwoCategory.Gray.Monoid
+public import CatLib.TwoCategory.Gray.ActionBraiding
 
 /-! # The loop braiding is inverse interchange on the swapped pair
 
@@ -90,6 +90,24 @@ theorem braiding_heq (f g : G.unit ⟶ G.unit) :
     exact ⟨q,(Category.id_comp _).trans h⟩
   · obtain ⟨q,h⟩ := endUnit_app G.right (G.left_obj G.unit) g
     exact ⟨q,(Category.id_comp _).trans h⟩
+
+
+/-- The braiding induced by the two partial tensor actions agrees with
+the cubical Eckmann–Hilton braiding, without any linearity hypothesis. -/
+theorem actions_braiding (f g : G.unit ⟶ G.unit) :
+    (G.actions.endUnitBraiding g f).symm = G.braided.braiding f g := by
+  apply Iso.ext
+  exact eq_of_heq ((G.actions.endUnitBraiding_inv g f).trans (G.braiding_heq f g).symm)
+
+theorem actions_braided :
+    @reverseBraiding _ _ _ G.actions.endUnitInterchangeBraided = G.braided := by
+  have ext (a b : BraidedCategory (EndMonoidal G.unit))
+      (h : a.braiding = b.braiding) : a = b := by
+    cases a
+    cases b
+    cases h
+    rfl
+  exact ext _ _ (funext fun f => funext fun g => G.actions_braiding f g)
 
 end MonoidStructure
 end CatLib.TwoCategory.Gray

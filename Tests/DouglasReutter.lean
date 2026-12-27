@@ -173,6 +173,21 @@ variable [CharZero k] (h : Gray.IsPrefusion k G)
     (hU : U.complex.IsSingularCombinatorialManifold 4)
     (o : T.Orientation 4) (o' : U.Orientation 4)
 
+-- The cubical and action presentations use the same prefusion proof and dimension.
+example : Gray.IsPrefusion k G ↔ G.actions.IsPrefusion k := Iff.rfl
+example : Bicategory.dim B k = TwoCategory.dimension k B := rfl
+
+-- Compare the actual edge weights from the open pivotal laws.
+example (m : (Surface.ofStrict S).MateCoherence) (r : (Surface.ofStrict S).Ribbon)
+    (x : Edge B) :
+    letI := h.finite
+    letI := h.simple
+    (h.simpleDim S ⟨x.obj, x.simple⟩)⁻¹ = x.weight k (Surface.ofStrict S) h.linear := by
+  let := h.finite
+  let := h.simple
+  exact congrArg Inv.inv (h.simpleDim_eq_denominator S
+    (h.fourClosures_of_pivotal (Surface.strictPivotalData S m r)) x)
+
 -- Labels and triangulations are allowed to vary at the same time.
 example (hS : S.IsSpherical) (e : IsOrientedPLHomeomorphic o o')
     (Ω Ω' : DouglasReutter.Skeleton G.actions) :
@@ -183,15 +198,19 @@ example (hS : S.IsSpherical) (e : IsOrientedPLHomeomorphic o o')
 -- The client may supply CatLib's open mate and ribbon laws.
 include hT in
 example (m : (Surface.ofStrict S).MateCoherence) (r : (Surface.ofStrict S).Ribbon) :
-    ∃! z : k, ∀ Ω, DouglasReutter.IsStateSum h.tensorActions S Ω o z :=
+    ∃! z : k, ∀ Ω, DouglasReutter.IsStateSum h S Ω o z :=
   h.existsUnique_stateSum S (Surface.isSpherical_of_mates S h m r) hT o
 
 #print axioms FinitePresemisimple.isSimple_iff
-#print axioms Gray.IsPrefusion.tensorActions
+#print axioms Gray.MonoidStructure.isRightDual_iff
 #print axioms Surface.isSpherical_of_mates
-#print axioms FinitePresemisimple.componentDim_eq
-#print axioms Gray.IsPrefusion.stateSum_dimension_eq
-#print axioms Gray.IsPrefusion.stateSum_dimension_ne_zero
+#print axioms TwoCategory.loopSquaredNorm
+#print axioms TwoCategory.homDim_self
+#print axioms TwoCategory.componentDim_componentOf
+
+#print axioms Gray.IsPrefusion.dimension_ne_zero
+#print axioms Gray.IsPrefusion.trace_eq_backTrace
+#print axioms Gray.IsPrefusion.simpleDim_eq_denominator
 #print axioms Gray.IsPrefusion.stateSum_dual_basis
 #print axioms Gray.IsPrefusion.stateSumWith_bistellar
 #print axioms Gray.IsPrefusion.stateSum_pl

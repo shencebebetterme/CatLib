@@ -53,7 +53,7 @@ theorem precomposition_simple [SimpleObject Y] (f : A ⟶ Y) :
       have t := (componentOf_eq_iff k x.obj Y).mp h
       have a := x.sphere_ne_zero k S lin
       have b := loopDim_ne_zero k x.obj
-      rw [c.dim_sum_linked k lin t, Edge.weight, d]
+      rw [c.dim_sum_linked k lin t, Edge.weight, Edge.denominator, d]
       change loopDim k x.obj * x.sphere k S lin * S.dim k lin f * _ = _
       field_simp
     · rw [dim_sum_unlinked (S := S) k lin (mt (componentOf_eq_iff k x.obj Y).mpr h),

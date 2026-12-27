@@ -3,7 +3,9 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.FusionCategory.BraidedDualizability.ProductExtension.Glue
+public import CatLib.TensorCategory.Presentable.CentralFunctor
+public import CatLib.TensorCategory.ProdBraided.Laws
+public import CatLib.TensorCategory.Presentable.Central
 public import CatLib.TwoCategory.RTDefect.MonoidalExtension
 public import CatLib.TensorCategory.DeligneProduct
 
@@ -33,7 +35,7 @@ variable {k : Type w} [Field k]
   {M : Type u₄} [Category.{v} M] [Preadditive M] [Linear k M] [MonoidalCategory M]
   [MonoidalPreadditive M] [MonoidalLinear k M] [BraidedCategory M] [HasFiniteBiproducts M]
 
-attribute [local instance] BraidedDualizability.ProductExtension.pairBraiding in
+attribute [local instance] CatLib.productBraiding in
 /-- **The universal property of a braided Deligne product.**  Linear braided functors `F` and `G`
 on the factors with centralizing images extend to a linear braided functor `Φ` on the product, with
 a monoidal isomorphism `Φ (T (X, Y)) ≅ F X ⊗ G Y`. -/
@@ -47,9 +49,8 @@ theorem IsDeligneProduct.exists_braided_extension_iso {T : C × D ⥤ R} [T.Mono
   have hS : IsBilinear k (F.prod G ⋙ tensor M) := fun X X' Y Y' =>
     ⟨TensorProduct.lift ((tensorHomₗ k (F.obj X) (F.obj X') (G.obj Y) (G.obj Y')).compl₁₂
       (F.mapLinearMap k) (G.mapLinearMap k)), fun f g => TensorProduct.lift.tmul f g⟩
-  let _ : T.Braided := { braided := fun p q => hb p.1 q.1 p.2 q.2 }
-  let _ : (F.prod G ⋙ tensor M).Braided :=
-    { braided := fun p q => isProdBraided_prod_comp_tensor F G h p.1 q.1 p.2 q.2 }
+  let _ : T.Braided := hb.braided
+  let _ : (F.prod G ⋙ tensor M).Braided := (isProdBraided_prod_comp_tensor F G h).braided
   exact hT.generates.exists_braided_extension (hS.isLinearOver hT)
 
 end CatLib.TensorCategory

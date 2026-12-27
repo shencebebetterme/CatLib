@@ -6,7 +6,7 @@ module
 /-
 The centre of a rigid category is isomorphic to the modules of its central Hopf monad.
 -/
-public import CatLib.TensorCategory.Center.Monad.ModulesBraiding
+public import CatLib.TensorCategory.Center.Monad.Quasitriangular
 public import CatLib.TensorCategory.Center.Coend.Bimonad
 public import CatLib.TensorCategory.Center.Coend.CentreIso
 
@@ -90,10 +90,6 @@ theorem toCenter_comp_toModules : s.toCenter ⋙ s.toModules = 𝟭 s.toMonad.Al
     rw [Monad.Algebra.comp_f, Monad.Algebra.comp_f, algebra_eqToHom, algebra_eqToHom]
     exact ((Category.id_comp _).trans (Category.comp_id _)).symm
 
-variable [s.toMonad.IsBimonad]
-
-attribute [local instance] Monad.Algebra.monoidalCategory
-
 /-- The functor to modules is strict monoidal. -/
 noncomputable def toModulesCoreMonoidal : s.toModules.CoreMonoidal where
   εIso := Monad.Algebra.isoMk (Iso.refl _) (by
@@ -108,28 +104,28 @@ noncomputable def toModulesCoreMonoidal : s.toModules.CoreMonoidal where
       (fun Y => (Z.ι_comp_δ_iff M.1 N.1 Y _).1 (s.ι_δ M.1 N.1 Y))]
     exact (Category.id_comp _).trans (Category.comp_id _).symm)
   μIso_hom_natural_left {M N} f X := Monad.Algebra.Hom.ext (by
-    show (f.f ⊗ₘ 𝟙 X.1) ≫ 𝟙 _ = 𝟙 _ ≫ f.f ▷ X.1
+    show (f.f ▷ X.1) ≫ 𝟙 _ = 𝟙 _ ≫ f.f ▷ X.1
     simp)
   μIso_hom_natural_right {M N} X f := Monad.Algebra.Hom.ext (by
-    show (𝟙 X.1 ⊗ₘ f.f) ≫ 𝟙 _ = 𝟙 _ ≫ X.1 ◁ f.f
+    show (X.1 ◁ f.f) ≫ 𝟙 _ = 𝟙 _ ≫ X.1 ◁ f.f
     simp)
   associativity L M N := Monad.Algebra.Hom.ext (by
-    show (𝟙 (L.1 ⊗ M.1) ⊗ₘ 𝟙 N.1) ≫ 𝟙 _ ≫ (α_ L.1 M.1 N.1).hom =
-      (α_ L.1 M.1 N.1).hom ≫ (𝟙 L.1 ⊗ₘ 𝟙 (M.1 ⊗ N.1)) ≫ 𝟙 _
+    show (𝟙 (L.1 ⊗ M.1) ▷ N.1) ≫ 𝟙 _ ≫ (α_ L.1 M.1 N.1).hom =
+      (α_ L.1 M.1 N.1).hom ≫ (L.1 ◁ 𝟙 (M.1 ⊗ N.1)) ≫ 𝟙 _
     simp)
   left_unitality M := Monad.Algebra.Hom.ext (by
-    show (λ_ M.1).hom = (𝟙 (𝟙_ C) ⊗ₘ 𝟙 M.1) ≫ 𝟙 _ ≫ (λ_ M.1).hom
+    show (λ_ M.1).hom = (𝟙 (𝟙_ C) ▷ M.1) ≫ 𝟙 _ ≫ (λ_ M.1).hom
     simp)
   right_unitality M := Monad.Algebra.Hom.ext (by
-    show (ρ_ M.1).hom = (𝟙 M.1 ⊗ₘ 𝟙 (𝟙_ C)) ≫ 𝟙 _ ≫ (ρ_ M.1).hom
+    show (ρ_ M.1).hom = (M.1 ◁ 𝟙 (𝟙_ C)) ≫ 𝟙 _ ≫ (ρ_ M.1).hom
     simp)
 
 /-- The functor to modules carries the braiding of the centre to the braiding of modules. -/
 @[instance_reducible]
 noncomputable def toModulesBraided :
-    letI := s.modulesBraiding
+    letI := s.matrix.braiding
     s.toModules.Braided :=
-  letI := s.modulesBraiding
+  letI := s.matrix.braiding
   letI := s.toModulesCoreMonoidal.toMonoidal
   { braided := fun M N => Monad.Algebra.Hom.ext (by
       show 𝟙 _ ≫ (M.2.β N.1).hom =

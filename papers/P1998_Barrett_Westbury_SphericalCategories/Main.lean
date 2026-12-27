@@ -6,7 +6,7 @@ Created: 2026-12-16 17:12:12 +08:00
 module
 
 public import CatLib.CategoryTheory.Monoidal.Quotient
-public import CatLib.TensorCategory.Pivotal.SphericalQuotient
+public import CatLib.TensorCategory.Pivotal.ProjectedUnit
 
 /-! # Spherical categories
 
@@ -28,3 +28,5 @@ open CategoryTheory CatLib
 #check PivotalStructure.trace_tensorStable
 #check PivotalStructure.sphericalQuotient
 #check PivotalStructure.sphericalQuotient_nondegenerate
+-- The scalar unit and finite Hom spaces descend, and both radicals vanish.
+#check CategoryTheory.IsAdditiveSpherical.negligible_quotient

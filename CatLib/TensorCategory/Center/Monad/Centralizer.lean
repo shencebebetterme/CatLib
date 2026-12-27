@@ -7,7 +7,8 @@ module
 The centralizer of a monoidal category with left duals.
 -/
 public import CatLib.TensorCategory.Center.Monad.ConjBifunctor
-public import Mathlib.CategoryTheory.Limits.Shapes.End
+public import CatLib.CategoryTheory.Cowedge
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Coend
 
 @[expose] public section
 /-!
@@ -24,6 +25,13 @@ namespace CategoryTheory
 open MonoidalCategory Limits Opposite
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RightRigidCategory C]
+
+/-- Reassociate the conjugation integrand to the one for the identity centralizer. -/
+def conjugationIso (V : C) :
+    conjBifunctor V ≅ CatLib.HopfDouble.integrand (tensorLeft V) (𝟭 C) :=
+  NatIso.ofComponents (fun X => NatIso.ofComponents (fun Y => α_ (X.unop)ᘁ V Y)
+    (fun g => associator_naturality_right _ _ g))
+    fun f => NatTrans.ext (funext fun Y => associator_naturality_left (rightAdjointMate f.unop) V Y)
 
 variable (C) in
 /-- A **centralizer** of a monoidal category in which every object has a left dual `∨X`: for

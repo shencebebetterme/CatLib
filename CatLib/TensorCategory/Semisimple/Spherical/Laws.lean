@@ -7,6 +7,7 @@ public import CatLib.TensorCategory.PivotalDim.Properties
 public import CatLib.TensorCategory.SimpleClass.Properties
 public import CatLib.TensorCategory.SplittingFamily.Properties
 public import CatLib.TensorCategory.Semisimple.Spherical.Properties
+public import CatLib.TensorCategory.GlobalDimSpherical.Properties
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -248,6 +249,14 @@ theorem IsAdditiveSpherical.of_isFusion [TraceSpherical C] [h : AdmitsFusion k C
     IsAdditiveSpherical k C :=
   { algebraMap_bijective := AdmitsTensor.unit_scalars (k := k) (C := C)
     finite_hom := fun X Y => AdmitsLocallyFinite.finite_hom (k := k) X Y }
+
+/-- For a spherical fusion category the additive category dimension agrees with
+the intrinsic global dimension, independently of the chosen pivot. -/
+theorem IsAdditiveSpherical.categoryDim_eq_globalDim [IsAlgClosed k] [AdmitsFusion k C]
+    [IsAdditiveSpherical k C] :
+    IsAdditiveSpherical.categoryDim k C = globalDim k C := by
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
+  rw [IsAdditiveSpherical.categoryDim_eq_categoryDim_simpleClass, globalDim_eq_categoryDim]
 
 end OfFusion
 

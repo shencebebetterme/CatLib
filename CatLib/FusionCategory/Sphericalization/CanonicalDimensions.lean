@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Center.SphericalizationDescent
 public import CatLib.Modular.NormalizedSymmetry
+public import CatLib.FusionCategory.Sphericalization.CanonicalRank
 
 /-! # Dimensions and braiding on canonical sphericalization
 
@@ -24,7 +25,8 @@ open CategoryTheory MonoidalCategory BraidedCategory SphericalCover
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 attribute [local instance] fusion forgetMonoidal CategoricalGroupAction.trivial tensorAction
-variable (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]
+  coverGroup_card_neZero
+variable (k : Type u) [Field k] [IsAlgClosed k] [NeZero (2 : k)]
     {C : Type*} [Category* C] [FusionCategory k C]
 local notation "D" => Cover k C
 local notation "F" => SphericalCover.forget (canonicalFourthDual (C := C) k)
@@ -42,6 +44,14 @@ theorem categoricalDimension_twice
   rw [categoricalDimOfIso_equivalence k t b e,
     EquivariantObject.globalCategoricalDim k CoverGroup.{u} C s b,
     show Fintype.card CoverGroup.{u} = 2 by decide, Nat.cast_ofNat]
+
+/-- The global dimension doubles in every characteristic other than two,
+even if the original global dimension vanishes (ENO, Proposition 5.14). -/
+theorem globalDim_twice :
+    TensorCategory.globalDim k D = 2 * TensorCategory.globalDim k C := by
+  rw [FusionCategory.intrinsicDim_eq k D (simpleDoubleDualIso k),
+    FusionCategory.intrinsicDim_eq k C (simpleDoubleDualIso k)]
+  exact categoricalDimension_twice k _ _
 
 /-- Every simple has a simple spherical lift with the prescribed squared
 norm, independently of the comparison used downstairs. -/

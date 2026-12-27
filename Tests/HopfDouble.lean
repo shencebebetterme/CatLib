@@ -6,7 +6,7 @@ Created: 2026-12-18 09:04:35 +08:00
 module
 
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double
-import CatLib.QuantumTopology.DoubleMonad
+import CatLib.HopfAlgebra.DoubleCenter.CentralComparison
 import CatLib.TensorCategory.Center.CentralMonad
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Words
 import CatLib.CategoryTheory.Monoidal.Bimonad.Double.OplaxCenter
@@ -603,6 +603,11 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #print axioms CatLib.HopfDouble.Braided.Insert.coend
 
 -- Central coends, including the change of bracketing on their legs.
+#print axioms CategoryTheory.Limits.Cowedge.isColimitPrecomp
+#print axioms CategoryTheory.ConjCoend.ofUniversal
+#print axioms CategoryTheory.ConjCoend.toUniversal
+#print axioms CategoryTheory.Centralizer.Structure.matrix
+#print axioms CategoryTheory.Centralizer.Structure.normalized
 #print axioms HopfDouble.centralizer_iff
 #print axioms HopfDouble.universalRex
 #print axioms HopfDouble.Centralizer.central_bimonad_eq
@@ -611,7 +616,11 @@ open CatLib CatLib.Bimonad CatLib.HopfDouble
 #print axioms HopfDouble.finiteCenter
 #print axioms HopfDouble.finiteDouble
 #print axioms HopfDouble.finiteModuleCoend
-#print axioms CatLib.InductionMonad.comparison_forget
-#print axioms CatLib.InductionMonad.comparison_strict
+#print axioms Hopf.FDRep.inductionComparison_forget
+#print axioms Hopf.FDRep.inductionComparison_strict
 #print axioms CatLib.QuantumDouble.exists_identityCentralizer
 #print axioms CatLib.QuantumDouble.central_iso_induction
+#print axioms Hopf.FDRep.inductionMonad_fusion
+#print axioms Hopf.FDRep.inductionMatrix_normalized
+#print axioms Hopf.FDRep.algebraBraidingIso_hom
+#print axioms Hopf.DrinfeldDouble.centralHopfMonad_iso_doubleMonad_proved

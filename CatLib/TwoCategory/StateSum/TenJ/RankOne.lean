@@ -52,7 +52,7 @@ variable [CharZero k] [Strict B] {G : MonoidStructure B}
 /-- The remaining edge weight is just the inverse sphere evaluation. -/
 theorem Edge.weight_rank_one (x : Edge B) :
     x.weight k S h = (x.sphere k S h)⁻¹ := by
-  rw [weight, count_one k one, (loopDim_eq_one_iff k x.obj).mpr (one _ inferInstance)]
+  rw [weight, denominator, count_one k one, (loopDim_eq_one_iff k x.obj).mpr (one _ inferInstance)]
   simp
 
 variable {E : Type*} {T : E × E × E → Type*} {ι σ : Type*}

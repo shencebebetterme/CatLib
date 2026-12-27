@@ -94,12 +94,7 @@ theorem branch_normalization :
     rw [ratio,map_mul,ex] at ey
     refine ⟨y/x,div_pos hy hx,?_⟩
     rw [Complex.ofReal_div,eq_div_iff (Complex.ofReal_ne_zero.mpr hx.ne'),mul_comm,ey]
-  · have nz : d ≠ 0 := left_ne_zero_of_mul (show d * (a) ≠ 0 by
-      rw [← ratio]
-      exact sphericalGlobalDimension_ne_zero _ r.isSpherical)
-    apply smul_right_injective _ nz
-    dsimp only
-    rw [← eq,ratio,mul_smul]
+  · exact sMatrix_restriction_over ℂ r A h ht
 
 include nd in
 /-- The two S-matrix identities for restriction and projected induction.
@@ -116,19 +111,5 @@ theorem sMatrix_restriction :
   have symm : (S)ᵀ = S := Matrix.ext fun i j => r.sMatrix_comm ℂ j i
   have loc : ((b).sMatrix ℂ)ᵀ = (b).sMatrix ℂ := Matrix.ext fun i j => (b).sMatrix_comm ℂ j i
   simpa only [Matrix.transpose_mul, Matrix.transpose_smul,symm,loc] using congrArg Matrix.transpose e
-
-include nd in
-/-- Categorical dimension of the underlying object of a local simple. -/
-theorem branch_dimension_sum (j : J) :
-    letI := braidedFusion ℂ A h
-    letI := (braidedFusion ℂ A h).rigid
-    ∑ i : I, ribbonSimpleDimension r i * B i j = (a) * ribbonSimpleDimension (b) j := by
-  let := braidedFusion ℂ A h
-  let := (braidedFusion ℂ A h).rigid
-  have e := congrArg (fun M : Matrix I J ℂ => M (u) j) (sMatrix_restriction A h r ht nd).1
-  dsimp only [Matrix.smul_apply,smul_eq_mul] at e
-  rw [branch_vacuum,Matrix.mul_apply] at e
-  simp only [sMatrix_vacuum_over] at e
-  exact e
 
 end CatLib.LocalModules

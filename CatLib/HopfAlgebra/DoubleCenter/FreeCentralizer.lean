@@ -6,7 +6,7 @@ module
 /-
 The representations of a finite-dimensional Hopf algebra are centralizable on the right.
 -/
-public import CatLib.CategoryTheory.Monad.HopfMonad
+public import CatLib.TensorCategory.ModuleAdjoint.RightAction
 public import CatLib.CategoryTheory.Monad.HopfMonad.Opposite
 public import CatLib.HopfAlgebra.FDRep.LeftDual
 public import CatLib.TensorCategory.Center.Coend.CentralizerOfConjCoend
@@ -30,13 +30,17 @@ open CategoryTheory MonoidalCategory
 
 variable (k H : Type u) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
 
+/-- The tensor order for the right centre. -/
+@[instance_reducible] def oppositeRigid : RigidCategory (FDRep k H)ᴹᵒᵖ :=
+  letI := FDRep.rigidCategory (k := k) (A := H)
+  letI := CatLib.TensorCategory.rightRigidCategoryMop (FDRep k H)
+  letI := CatLib.TensorCategory.leftRigidCategoryMop (FDRep k H)
+  {}
+
+attribute [local instance] oppositeRigid
+
 /-- The monoidal opposite of the representations of `H` is centralizable. -/
-theorem nonempty_centralizer :
-    letI : LeftRigidCategory (FDRep k H) := FDRep.rigidCategory.toLeftRigidCategory
-    letI := MonoidalOpposite.rightRigidCategory (FDRep k H)
-    Nonempty (Centralizer (FDRep k H)ᴹᵒᵖ) :=
-  letI : LeftRigidCategory (FDRep k H) := FDRep.rigidCategory.toLeftRigidCategory
-  letI := MonoidalOpposite.rightRigidCategory (FDRep k H)
+theorem nonempty_centralizer : Nonempty (Centralizer (FDRep k H)ᴹᵒᵖ) :=
   ⟨CentralMonad.centralizerOfConjCoend fun V => freeConjCoend V.unmop⟩
 
 end Hopf.DoubleCenter

@@ -2,6 +2,11 @@
 Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
+/-
+Copyright (c) 2026 shence.
+Authors: shence
+Created: 2026-12-26 13:37:57 +08:00
+-/
 module
 /-
 The biadjoint pairs of a planar pivotal structure.
@@ -41,6 +46,22 @@ theorem conjugateEquiv_ofEqRight {l₁ l₂ : a ⟶ b} {r₁ r₁' r₂ r₂' : 
   subst h₁ h₂
   simp [Adjunction.ofEqRight]
 
+namespace PlanarPivotal
+
+/-- The counit of an adjunction along an equality of right adjoints. -/
+theorem counit_ofEqRight {a b : B} {f : a ⟶ b} {g g' : b ⟶ a} (e : g = g') (adj : f ⊣ g) :
+    (adj.ofEqRight e).counit = eqToHom (congrArg (· ≫ f) e.symm) ≫ adj.counit := by
+  subst e
+  simp [Adjunction.ofEqRight]
+
+/-- The unit of an adjunction along an equality of right adjoints. -/
+theorem unit_ofEqRight {a b : B} {f : a ⟶ b} {g g' : b ⟶ a} (e : g = g') (adj : f ⊣ g) :
+    (adj.ofEqRight e).unit = adj.unit ≫ eqToHom (congrArg (f ≫ ·) e) := by
+  subst e
+  simp [Adjunction.ofEqRight]
+
+end PlanarPivotal
+
 /-- The biadjoint pair of a 1-morphism and its dual. -/
 def PlanarPivotal.biadjunction (P : PlanarPivotal B) (f : a ⟶ b) :
     Biadjunction f (P.dual f) :=
@@ -65,15 +86,34 @@ theorem PlanarPivotal.ofEqRight_adj_comp {f : a ⟶ b} {g : b ⟶ a} {f₂ : b �
     (P.adj (f ≫ f₂)).ofEqRight h₁₂ =
       ((P.adj f).ofEqRight h).comp ((P.adj f₂).ofEqRight h₂) := by
   subst h h₂
-  have key : ∀ {r r' : c ⟶ a} (e : r = r') (A : (f ≫ f₂) ⊣ r),
-      (A.ofEqRight e).unit = A.unit ≫ eqToHom (congrArg ((f ≫ f₂) ≫ ·) e) ∧
-        (A.ofEqRight e).counit = eqToHom (congrArg (· ≫ (f ≫ f₂)) e).symm ≫ A.counit := by
-    intro r r' e A
-    subst e
-    simp [Adjunction.ofEqRight]
   ext
-  · exact (key h₁₂ _).1.trans (P.unit_comp f f₂)
-  · exact (key h₁₂ _).2.trans (P.counit_comp f f₂)
+  · exact (PlanarPivotal.unit_ofEqRight _ _).trans (P.unit_comp f f₂)
+  · exact (PlanarPivotal.counit_ofEqRight _ _).trans (P.counit_comp f f₂)
+
+namespace PlanarPivotal
+
+/-- The chosen adjunction on an identity is the identity adjunction. -/
+theorem ofEqRight_adj_id (X : B) :
+    (P.adj (𝟙 X)).ofEqRight (P.dual_id X) = Bicategory.Adjunction.id X := by
+  ext
+  · exact (unit_ofEqRight _ _).trans (P.unit_id X)
+  · exact (counit_ofEqRight _ _).trans (P.counit_id X)
+
+theorem isPivotal_id (X : B) : (Biadjunction.id X).IsPivotal P :=
+  ⟨P.dual_id X, P.dual_id X, P.ofEqRight_adj_id X, P.ofEqRight_adj_id X⟩
+
+/-- The trace of the identity of a 1-morphism is the target loop of its biadjoint pair. -/
+theorem rightTrace_id_eq_targetLoop (f : a ⟶ b) :
+    P.rightTrace (𝟙 f) = (P.biadjunction f).targetLoop := by
+  simp [rightTrace, Biadjunction.targetLoop, PlanarPivotal.biadjunction, unit_ofEqRight]
+
+/-- The trace of the identity of the dual is the source loop of the biadjoint pair. -/
+theorem rightTrace_id_dual (f : a ⟶ b) :
+    P.rightTrace (𝟙 (P.dual f)) = (P.biadjunction f).sourceLoop := by
+  simp [rightTrace, Biadjunction.sourceLoop, PlanarPivotal.biadjunction, counit_ofEqRight,
+    P.adj_unit_congr (P.dual_dual f)]
+
+end PlanarPivotal
 
 namespace Biadjunction.IsPivotal
 

@@ -80,7 +80,9 @@ theorem paired_projection (p : V) (x : A) (y : C) :
   generalize dualComul k B p = z
   induction z with
   | add _ _ h j => simp only [map_add,LinearMap.add_apply,h,j]
-  | tmul a b => simp [pairFactors,mul_comm,pull_apply]
+  | tmul a b =>
+    rw [TensorProduct.map_tmul, dualPair_tmul]
+    simp [pairFactors, mul_comm, pull_apply, -Hopf.Dual.ofConv_apply]
 
 local notation "L" => OrderedPresentation.ordered f.toAlgHom g.toAlgHom
 

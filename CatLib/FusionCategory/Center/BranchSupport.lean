@@ -41,15 +41,8 @@ theorem branch_support (j : SimpleClass (LocalModules A)) :
 theorem branch_unit [DecidableEq (SimpleClass (LocalModules A))] (j : SimpleClass (LocalModules A)) :
     letI := braidedFusion ℂ A h
     branchMatrix A (fusionUnitClass ℂ) j =
-      if fusionUnitClass ℂ = j then 1 else 0 := by
-  let := h.1.1
-  let := braidedFusion ℂ A h
-  let := (braidedFusion ℂ A h).rigid
-  have e := (Linear.homCongr ℂ (fusionUnitClassRepIso ℂ (C := C)) (Iso.refl j.rep.obj.A)).finrank_eq
-  have f := (Linear.homCongr ℂ (fusionUnitClassRepIso ℂ (C := LocalModules A)) (Iso.refl j.rep)).finrank_eq
-  dsimp only [branchMatrix, Matrix.of_apply]
-  rw [e, ← (unitHomLinearEquiv ℂ A j.rep).finrank_eq, ← f, simpleClass_hom_finrank]
-  simp
+      if fusionUnitClass ℂ = j then 1 else 0 :=
+  branch_unit_over ℂ A h j
 
 theorem branch_dimension [Fintype (SimpleClass C)] (r : RibbonStructure C) :
     letI := braidedFusion ℂ A h

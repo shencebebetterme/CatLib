@@ -19,7 +19,7 @@ open CatLib CatLib.FusionCenter
 #check ClosedSimpleClasses.rank_sup_le
 #check ClosedSimpleClasses.rank_le_centralizer_mul_fpDim
 #check rank_center_le_of_braided_spherical
-#check CanonicalCover.rank_le
+#check CanonicalCover.rank_twice
 #check braided_globalFPDim_le_of_rank_le
 #check finite_braided_dimensions_of_rank_le
 #check finite_braided_quotient_iff_bounded_dimension

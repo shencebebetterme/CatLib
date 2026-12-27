@@ -98,4 +98,37 @@ theorem fourClosures_iff_simple_back (m : S.MateCoherence) (w : S.InvolutiveFold
       (d.surfaceRibbon_iff_simple k h.linear m)
 
 end Gray.IsPrefusion
+
+namespace StateSum.Surface
+open TensorActions
+variable {P : G.actions.PlanarPivotal} (V : Pivotal P)
+
+theorem isSpherical_iff :
+    V.IsSpherical ↔ ∀ (X : B) (u : 𝟙 X ⟶ 𝟙 X),
+      (ofStrict V).frontCap u = (ofStrict V).backCap u := by
+  constructor
+  · intro h X u
+    exact (ofStrict_frontCap V u).trans ((h X u).trans (ofStrict_backCap V u).symm)
+  · intro h X u
+    exact (ofStrict_frontCap V u).symm.trans ((h X u).trans (ofStrict_backCap V u))
+
+theorem isSpherical_of_fourClosures (h : (ofStrict V).FourClosures) : V.IsSpherical :=
+  (isSpherical_iff V).mpr fun _ u => (h u).2.1.symm.trans (h u).2.2
+
+/-- Supply only the open mate and ribbon identities when proving sphericality
+by CatLib's characteristic-zero theorem. -/
+def strictPivotalData (m : (ofStrict V).MateCoherence) (r : (ofStrict V).Ribbon) :
+    (ofStrict V).PivotalData :=
+  (strictRightDuals V).pivotalData (strictNested V) (strictAdjointFolds V) m r
+
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] [∀ X Y : B, Abelian (X ⟶ Y)]
+    [∀ X Y : B, Linear k (X ⟶ Y)] (h : Gray.IsPrefusion k G)
+
+include h in
+theorem isSpherical_of_mates (m : (ofStrict V).MateCoherence) (r : (ofStrict V).Ribbon) :
+    V.IsSpherical :=
+  isSpherical_of_fourClosures V (h.fourClosures_of_pivotal (strictPivotalData V m r))
+
+end StateSum.Surface
+
 end CatLib.TwoCategory

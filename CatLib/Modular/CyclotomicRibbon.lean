@@ -8,7 +8,6 @@ module
 public import CatLib.Modular.ProjectiveCongruenceOver
 public import CatLib.Modular.IntegerGaussSumOver
 public import CatLib.NumberTheory.Cyclotomic.Maximal
-import CatLib.QuantumTopology.ModularMatrices
 import CatLib.Modular.Representation.Group.Theorems
 import CatLib.TensorCategory.TwistGaussSum.Theorems
 
@@ -41,16 +40,14 @@ theorem twistScalar_cyclotomic (i : I) : t i ∈ K :=
 
 omit [Fintype (SimpleClass C)] in
 theorem ribbonDimension_cyclotomic (i : I) : d i ∈ K := by
-  let := BraidedFusionCategory.ofExisting k C
-  rw [← QuantumTopology.dimension]
+  rw [← ribbonScalarDim_rep]
   exact (r.premodular k).ribbonScalarDim_mem_maxCyclotomic k _
 
 omit [Fintype (SimpleClass C)] in
 theorem cyclotomicConj_ribbonDimension (i : I) {z : K} (hz : (z : k) = d i) :
     cyclotomicConj k z = z := by
-  let := BraidedFusionCategory.ofExisting k C
   exact (r.premodular k).cyclotomicConj_ribbonScalarDim k
-    i (hz.trans (QuantumTopology.dimension k r i).symm)
+    i (hz.trans (ribbonScalarDim_rep k r i).symm)
 
 /-- No modularity or matrix inversion is required for cyclotomicity of S. -/
 theorem sMatrix_mem_maxCyclotomic (i j : I) : r.sMatrix k i j ∈ K := by
@@ -109,16 +106,14 @@ even when the category is degenerate. -/
 theorem gaussSums_cyclotomic :
     positiveGaussSum k r ∈ K ∧ negativeGaussSum k r ∈ K ∧
       ∀ z : K, (z : k) = positiveGaussSum k r → (cyclotomicConj k z : k) = negativeGaussSum k r := by
-  let := BraidedFusionCategory.ofExisting k C
   have p := r.premodular k
-  rw [← QuantumTopology.gaussSum_one, ← QuantumTopology.gaussSum_neg_one]
+  rw [← gaussSum_eq_positive, ← gaussSum_eq_negative]
   exact ⟨p.gaussSum_mem_maxCyclotomic k 1, p.gaussSum_mem_maxCyclotomic k (-1),
     fun _ h => p.cyclotomicConj_gaussSum k 1 h⟩
 
 theorem gaussSum_ratio_torsion (hm : r.IsModular k) :
     IsOfFinOrder (positiveGaussSum k r / negativeGaussSum k r) := by
-  let := BraidedFusionCategory.ofExisting k C
-  rw [← QuantumTopology.gaussSum_one, ← QuantumTopology.gaussSum_neg_one]
+  rw [← gaussSum_eq_positive, ← gaussSum_eq_negative]
   exact hm.isOfFinOrder_gaussSum_div_gaussSum k
 
 /-- Complex realization after any embedding of the cyclotomic subfield.
@@ -132,11 +127,10 @@ theorem exists_cyclotomic_projective_representation (hm : r.IsModular k) (ι : K
       ∃ A B : GL I ℂ, A.val = (z : ℂ)⁻¹ • S₀.map ι ∧ B.val = T₀.map ι ∧
         ∃! ρ : SL(2, ℤ) →* PGL(I,ℂ),
           ρ ModularGroup.S = ProjGenLinGroup.mk A ∧ ρ ModularGroup.T = ProjGenLinGroup.mk B := by
-  let := BraidedFusionCategory.ofExisting k C
   obtain ⟨s, b, D, z, hs, hb, hd, hz, he, rep⟩ :=
     (TensorCategory.modular_projective_representation_proved r.θ
       hm).2.2 ι
-  exact ⟨s, b, D, z, hs, hb.trans (QuantumTopology.matrixT k r),
-    hd.trans (QuantumTopology.premodularDim k r), hz, he, rep⟩
+  exact ⟨s, b, D, z, hs, hb,
+    hd.trans (premodularDim_eq_sum_over k r), hz, he, rep⟩
 
 end CatLib.FusionCenter

@@ -6,11 +6,8 @@ Created: 2026-12-26 18:52:54 +08:00
 module
 
 public import CatLib.FusionCategory.Witt.ProductRibbon
-public import CatLib.Modular.IntegerGaussSumOver
-public import CatLib.Modular.ProjectiveCongruenceOver
-import CatLib.QuantumTopology.BraidedProduct
+public import CatLib.Modular.DeligneProduct
 import CatLib.TensorCategory.Ribbon.RibbonStructures
-import CatLib.CategoryTheory.Semisimple.FiniteNaturalMaps
 
 /-! # Ribbon statistics of a Witt product
 
@@ -23,7 +20,6 @@ public section
 namespace CatLib.Witt.Product
 open CategoryTheory MonoidalCategory FusionCenter
 open scoped Classical CategoryTheory.Prod
-attribute [local instance] productBraiding
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 650000
 universe u
@@ -31,15 +27,6 @@ universe u
 variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] {X Y Z : Model k}
     (p : Product X Y Z) (r : RibbonStructure X.C) (s : RibbonStructure Y.C)
     (t : RibbonStructure Z.C)
-local notation "extProd" => p.F.prod p.G ⋙ tensor Z.C
-
-private theorem deligne : CatLib.TensorCategory.IsDeligneProduct k extProd :=
-  QuantumTopology.pairDeligne k p.F p.G p.ff p.gg p.centralizer X.nd
-
-omit [IsAlgClosed k] [CharZero k] in
-private theorem prodBraided : CatLib.TensorCategory.IsProdBraided extProd :=
-  QuantumTopology.pairProdBraided k p.F p.G fun V W =>
-    (p.centralizer _).mp (p.G.obj_mem_essImage W) V
 
 omit [IsAlgClosed k] [CharZero k] in
 /-- Compatibility on the two embeddings implies the pair formula. -/
@@ -59,14 +46,7 @@ include ht in
 /-- Equality on exterior pairs determines the entire ambient ribbon. -/
 theorem eq_ribbon_of_pair : t = p.ribbon r s := by
   apply RibbonStructure.ext_twist
-  apply Iso.ext
-  apply Semisimple.additive_natTrans_ext (IsMultifusionCategory.semisimple (k := k)) (𝟭 Z.C) _
-  intro l
-  obtain ⟨⟨i,j⟩,rfl⟩ := p.simplePairs.1.surjective l
-  let e := p.simplePairs.2 i j
-  apply (cancel_mono e.hom).mp
-  change t.θ.hom.app _ ≫ (𝟭 Z.C).map e.hom = (p.ribbon r s).θ.hom.app _ ≫ (𝟭 Z.C).map e.hom
-  rw [← t.θ.hom.naturality, ← (p.ribbon r s).θ.hom.naturality, ht, ribbon_pair]
+  exact (p.isDeligneProduct.eq_prodTwist_iff r.θ s.θ t.θ).mpr ht
 
 variable [Fintype (SimpleClass X.C)] [Fintype (SimpleClass Y.C)] [Fintype (SimpleClass Z.C)]
 
@@ -78,20 +58,20 @@ theorem sum_twist_dimension {M : Type*} [AddCommMonoid M] (f : k → k → M) :
       ∑ i : SimpleClass X.C, ∑ j : SimpleClass Y.C,
         f (twistScalar k r i * twistScalar k s j)
           (ribbonSimpleDimensionOver k r i * ribbonSimpleDimensionOver k s j) :=
-  QuantumTopology.sumDeligne (T := extProd) r s t p.deligne p.prodBraided ht f
+  p.isDeligneProduct.sum_twist_dimension r s t p.isProdBraided ht f
 
 theorem twistLevel_of_pair :
     ribbonTwistLevelOver k t = Nat.lcm (ribbonTwistLevelOver k r) (ribbonTwistLevelOver k s) :=
-  QuantumTopology.levelDeligne (T := extProd) r s t p.deligne p.prodBraided ht
+  p.isDeligneProduct.ribbonTwistLevelOver_eq_lcm r s t ht
 
 theorem integerGaussSumOver_of_pair (n : ℤ) :
     integerGaussSumOver k t n = integerGaussSumOver k r n * integerGaussSumOver k s n :=
-  QuantumTopology.gaussDeligne (T := extProd) r s t p.deligne p.prodBraided ht n
+  p.isDeligneProduct.integerGaussSumOver_eq_mul r s t p.isProdBraided ht n
 
 theorem gaussSums_of_pair :
     positiveGaussSum k t = positiveGaussSum k r * positiveGaussSum k s ∧
       negativeGaussSum k t = negativeGaussSum k r * negativeGaussSum k s :=
-  QuantumTopology.gaussSignsDeligne (T := extProd) r s t p.deligne p.prodBraided ht
+  p.isDeligneProduct.gaussSums_eq_mul r s t p.isProdBraided ht
 
 end
 

@@ -26,14 +26,6 @@ variable {B : Type*} [Bicategory B] [Strict B] {G : MonoidStructure B}
   [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)]
   [FinitePresemisimple k B] [SimpleObject G.unit] (lin : TensorLinear k G)
 
-/-- The denominator `d(X)` of a simple region in Douglas–Reutter, Appendix B. -/
-def TenJ.Edge.denominator (S : Surface G) (lin : TensorLinear k G) (x : Edge B) : k :=
-  x.sphere k S lin * loopDim k x.obj * x.count k
-
-theorem TenJ.Edge.denominator_ne_zero (x : Edge B) : x.denominator k S lin ≠ 0 := by
-  intro h
-  exact x.weight_ne_zero k S lin ((congrArg Inv.inv h).trans inv_zero)
-
 namespace Surface.PivotalTraceData
 variable (t : S.PivotalTraceData) [Fintype (Edge B)]
 include t

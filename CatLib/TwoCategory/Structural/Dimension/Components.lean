@@ -56,7 +56,8 @@ theorem dimension_eq_sum_components [Finite (Components k B)]
     (h : Function.Bijective fun i => componentOf k (D i)) :
     dimension k B = ∑ i, dimension k (Component (D i)) := by
   rw [dimension_eq_sum_equiv k B (Equiv.ofBijective _ h)]
-  exact Finset.sum_congr rfl fun i _ => (Component.dimension_eq k (D i)).symm
+  exact Finset.sum_congr rfl fun i _ =>
+    (congrArg Inv.inv (componentDim_componentOf k (D i))).trans (Component.dimension_eq k (D i)).symm
 
 end General
 

@@ -7,6 +7,9 @@ module
 
 public import CatLib.NumberTheory.TotalPositivitySum
 public import CatLib.TwoCategory.Components
+public import CatLib.CategoryTheory.Bicategory.SquaredNorm
+import CatLib.CategoryTheory.Semisimple.EndSimple
+import CatLib.TensorCategory.GlobalDimSpherical
 public import CatLib.FusionCategory.Center.IntrinsicDimensionSquare
 public import CatLib.FusionCategory.Dimension.Intrinsic
 
@@ -35,6 +38,36 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {B : Type*} [Bicategory B]
 def loopDim : k :=
   letI := endRigid X
   TensorCategory.globalDim k (X ⟶ X)
+
+open CategoryTheory.Bicategory
+
+/-- Monoidal duals of simple loops compute their bicategorical squared norms.
+Only the hom categories need to be finite semisimple. -/
+theorem loopSquaredNorm (f : X ⟶ X) [Simple f] :
+    letI := endFusion k X
+    letI := endRigid X
+    letI := AdmitsFusion.ofExisting k (X ⟶ X)
+    Bicategory.squaredNorm k f = CatLib.squaredNorm k f := by
+  let := endFusion k X
+  let := endRigid X
+  let := AdmitsFusion.ofExisting k (X ⟶ X)
+  obtain ⟨e⟩ := CatLib.TensorCategory.nonempty_iso_rightDual_rightDual k f
+  rw [Bicategory.squaredNorm_eq_squaredNormWith k
+    (LocallyLinear.whiskerLeft_smul (k := k)) (LocallyLinear.smul_whiskerRight (k := k))
+    (adjunctionOfPairing f (fᘁ : X ⟶ X)) (adjunctionOfPairing (fᘁ : X ⟶ X)
+      ((fᘁ : X ⟶ X)ᘁ : X ⟶ X)) e
+    ((LocallyFiniteSemisimple.homSemisimple (k := k) X X).end_eq_smul_id),
+    CatLib.TensorCategory.squaredNorm_eq_squaredNormOf k f e, Bicategory.squaredNormWith]
+  rfl
+
+/-- The hom dimension on the diagonal is the intrinsic loop dimension. -/
+theorem homDim_self : Bicategory.homDim k X X = loopDim k X := by
+  let := endFusion k X
+  let := endRigid X
+  let := AdmitsFusion.ofExisting k (X ⟶ X)
+  unfold loopDim
+  rw [CatLib.TensorCategory.globalDim_eq_finsum, Bicategory.homDim]
+  exact finsum_congr fun q => loopSquaredNorm k X q.rep
 
 variable [CharZero k]
 

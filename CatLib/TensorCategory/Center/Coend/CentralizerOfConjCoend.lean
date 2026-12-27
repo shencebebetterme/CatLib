@@ -27,34 +27,17 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RightRigidCategory 
   (K : ∀ V : C, ConjCoend V)
 
 /-- The cowedge of the universal family of a conjugation coend. -/
-def unbendCowedge (V : C) : Cowedge (conjBifunctor V) :=
-  Cowedge.mk (K V).T (fun Y => (α_ (Yᘁ : C) V Y).hom ≫ unbend (K V) Y) fun A B f => by
-    dsimp
-    rw [associator_naturality_left_assoc, associator_naturality_right_assoc,
-      isDinatural_unbend (K V) f]
-
-/-- The cowedge of a conjugation coend is universal. -/
-theorem existsUnique_unbendCowedge_comp (V : C) (s : Cowedge (conjBifunctor V)) :
-    ∃! h : (unbendCowedge K V).pt ⟶ s.pt, ∀ Y, (unbendCowedge K V).π Y ≫ h = s.π Y := by
-  have hd : IsDinatural fun Y => (α_ (Yᘁ : C) V Y).inv ≫ s.π Y := fun A B f => by
-    have h := Cowedge.condition s f
-    dsimp at h
-    dsimp only
-    erw [associator_inv_naturality_left_assoc, associator_inv_naturality_right_assoc]
-    exact congrArg _ h
-  obtain ⟨h, hh, huniq⟩ := existsUnique_unbend_comp (K V) _ hd
-  refine ⟨h, fun Y => ?_, fun m hm => huniq m fun Y => ?_⟩
-  · change ((α_ _ _ _).hom ≫ _) ≫ h = _
-    erw [Category.assoc, hh Y, Iso.hom_inv_id_assoc]
-  · rw [← hm Y]
-    exact ((congrArg (_ ≫ ·) (Category.assoc _ _ m)).trans (Iso.inv_hom_id_assoc _ _)).symm
+noncomputable def unbendCowedge (V : C) : Cowedge (conjBifunctor V) :=
+  Cowedge.precomp (conjugationIso V).hom (K V).toUniversal.cowedge
 
 /-- The cowedge of a conjugation coend is a coend. -/
 noncomputable def isColimitUnbendCowedge (V : C) : IsColimit (unbendCowedge K V) :=
-  Multicofork.IsColimit.mk _ (fun s => (existsUnique_unbendCowedge_comp K V s).exists.choose)
-    (fun s => (existsUnique_unbendCowedge_comp K V s).exists.choose_spec)
-    fun s _ hm => (existsUnique_unbendCowedge_comp K V s).unique hm
-      (existsUnique_unbendCowedge_comp K V s).exists.choose_spec
+  Cowedge.isColimitPrecomp (conjugationIso V) _ (K V).toUniversal.isColimit
+
+/-- The cowedge of the universal family of a conjugation coend is universal. -/
+theorem existsUnique_unbendCowedge_comp (V : C) (s : Cowedge (conjBifunctor V)) :
+    ∃! h : (unbendCowedge K V).pt ⟶ s.pt, ∀ Y, (unbendCowedge K V).π Y ≫ h = s.π Y :=
+  Cowedge.existsUnique_desc (isColimitUnbendCowedge K V) s
 
 /-- A centralizer from a family of conjugation coends. -/
 noncomputable def centralizerOfConjCoend : Centralizer C where

@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Center.BranchNormalization
 public import CatLib.FusionCategory.Dimension.LocalGlobal
-public import CatLib.FusionCategory.LocalModuleModularity
+public import CatLib.FusionCategory.LocalModuleData
 public import CatLib.FusionCategory.Witt.ChargeInvariant
 
 /-! # On a q-analog of the McKay correspondence and the ADE classification of sl₂ conformal field theories
@@ -30,6 +30,10 @@ open CatLib
 
 -- Theorems 4.1 and 4.5 for arbitrary complex ribbon dimensions.
 #check LocalModules.etale_of_rigid
+#check LocalModules.ribbonScalarDim_eq_div
+#check LocalModules.sMatrix_restriction_over
+#check LocalModules.modularData
+#check LocalModules.normalized_modular_action
 #check LocalModules.branch_induction
 #check LocalModules.sMatrix_restriction
 #check LocalModules.branch_dimension_sum

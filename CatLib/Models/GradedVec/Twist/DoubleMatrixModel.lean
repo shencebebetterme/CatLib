@@ -7,7 +7,7 @@ module
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
 
 public import CatLib.Models.GradedVec.Scalar.Reconstruction
-public import CatLib.QuantumTopology.Ribbon
+public import CatLib.Modular.DataEquiv
 public import CatLib.Models.GradedVec.Twist.DoubleData
 public import CatLib.Modular.MignardSchauenburg.OrderFiftyFive
 
@@ -22,7 +22,7 @@ braided equivalence, without identifying those duals.
 noncomputable section
 namespace CatLib.TwistedDouble.MatrixModel
 open CategoryTheory FusionCenter TwistedGradedVec TwistedDouble
-open CatLib.TensorCategory.VecG QuantumTopology
+open CatLib.TensorCategory.VecG
 open scoped Classical
 attribute [local instance] centerRigid fusionCategory_center FusionCategory.center
   braidedFusionCenter braidedFusionRep
@@ -42,7 +42,7 @@ def matrixRibbon : RibbonStructure (Z ω) :=
   RibbonStructure.ofTwist (centerTwist ℂ ω) (isModular_centerTwist ω).1.2
 
 theorem matrixPositive : PositiveRibbon (matrixRibbon ω) :=
-  (positive_iff (matrixRibbon ω)).mp (isPositiveTwist_centerTwist ω)
+  (isPositiveTwist_iff_positiveRibbon (matrixRibbon ω)).mp (isPositiveTwist_centerTwist ω)
 
 def data : ModularDataEquiv ℂ (centerRibbon (mem_associatorCocycles.mp ω.property)) (matrixRibbon ω) :=
   (centerRibbon_positive _).modularDataEquiv (matrixPositive ω) (gradedCenterEquivalence ω)
@@ -58,8 +58,8 @@ theorem rank :
 include n m in
 theorem same (h : CatLib.TensorCategory.HaveSameModularData ℂ (centerTwist ℂ ω) (centerTwist ℂ η)) :
     Nonempty (LabelDataEquiv ω.val η.val) := by
-  obtain ⟨e⟩ := sameData (matrixPositive ω) (matrixPositive η)
-    (isModular_centerTwist η) h
+  obtain ⟨e⟩ := (haveSameModularData_iff (matrixPositive ω) (matrixPositive η)
+    (isModular_centerTwist η)).mp h
   exact ⟨LabelDataEquiv.ofCenter (mem_associatorCocycles.mp ω.property) n (mem_associatorCocycles.mp η.property) m
     (((data ω).trans e).trans (data η).symm)⟩
 

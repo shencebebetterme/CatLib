@@ -11,9 +11,9 @@ open CatLib
 /-!
 # Proof of the polar decomposition of monoidal equivalences of semisimple C*-tensor categories
 
-The categorified polar decomposition is in `CatLib.FusionCategory/Lemmas/CatLib.TensorCategory/Unitarise/Polar.lean`, the
-example with a positive factor that cannot be removed in
-`CatLib.FusionCategory/Lemmas/CatLib.TensorCategory/Unitarise/LatticeExample.lean`.
+The analytic argument in `CatLib.FusionCategory.Unitarity.Polar.Semisimple`
+applies after choosing compatible C*-norms on the original daggers. The
+counterexample comes from the twist on the integer lattice.
 -/
 
 universe v₁ u₁ v₂ u₂
@@ -25,45 +25,25 @@ open CategoryTheory MonoidalCategory
 variable {C : Type u₁} [Category.{v₁} C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
   [DaggerCategory C] [DaggerLinear C] [IsCStarTensorCategory C] [IsSemisimpleCStarCategory C]
   {D : Type u₂} [Category.{v₂} D] [Preadditive D] [Linear ℂ D] [MonoidalCategory D]
-  [DaggerCategory D] [DaggerLinear D] [IsCStarTensorCategory D] [IsSemisimpleCStarCategory D]
+  [DaggerCategory D] [IsCStarTensorCategory D]
 
-/-- A linear monoidal equivalence of semisimple C*-tensor categories is monoidally isomorphic to
+/-- A linear monoidal equivalence from a semisimple C*-tensor category is monoidally isomorphic to
 a unitary monoidal equivalence followed by a positive monoidal auto-equivalence. -/
 private theorem exists_unitary_comp_positive (F : C ⥤ D) [F.Monoidal] [F.Additive] [F.Linear ℂ]
     [F.IsEquivalence] :
     ∃ (G : C ⥤ D) (_ : G.Monoidal) (P : D ⥤ D) (_ : P.Monoidal) (η : F ≅ G ⋙ P),
       IsUnitaryMonoidalEquivalence G ∧ IsPositiveMonoidalAutoequivalence P ∧
         NatTrans.IsMonoidal η.hom := by
-  have := IsSemisimpleCStarCategory.isLocallyFinite C
-  have := IsSemisimpleCStarCategory.isLocallyFinite D
-  have := IsSemisimpleCStarCategory.isSemisimple C
-  have := IsSemisimpleCStarCategory.isSemisimple D
-  have : MonoidalPreadditive D := IsCStarTensorCategory.monoidalPreadditive
-  have : MonoidalLinear ℂ D := IsCStarTensorCategory.monoidalLinear
-  obtain ⟨U, hU, p, i, hUa, hUl, hUe, hu, hp, hi⟩ :=
-    exists_iso_unitary_comp_twist (C := C) (D := D)
-      UnitaryMonoidalCategory.tensor_dagger UnitaryMonoidalCategory.tensor_dagger
-      UnitaryMonoidalCategory.dagger_associator UnitaryMonoidalCategory.dagger_associator
-      UnitaryMonoidalCategory.dagger_leftUnitor UnitaryMonoidalCategory.dagger_leftUnitor F
-  refine ⟨U, hU, p.functor, p.monoidal, i,
-    isUnitaryMonoidalEquivalence_of_isEquivalence U hu,
-    ⟨p.monoidal, hp, Iso.refl _, ?_⟩, hi⟩
-  exact inferInstanceAs (NatTrans.IsMonoidal (𝟙 p.functor))
+  let := AdmitsCStarNorm.toCStarCategory C
+  let := AdmitsCStarNorm.toCStarCategory D
+  exact Unitary.polar_representatives (IsSemisimpleCStarCategory.semisimpleDagger C) F
 
-/-- Semisimple C*-tensor categories are unitarily equivalent when tensor equivalent; an
-equivalence factors as a unitary one followed by a positive one, which cannot be omitted.
+/-- A tensor equivalence from a semisimple C*-tensor category to a C*-tensor
+category factors as a unitary equivalence followed by a positive autoequivalence.
+The positive factor can be essential.
 
-Route: Corollary cor:polarsemisimple is Theorem thm:functorstep1 and Proposition
-prop:replacefunctor, here `exists_iso_unitary_comp_twist`, which uses
-`exists_isDaggerFunctor_conjFunctor` for the latter. The polar decomposition of Corollary
-cor:polarnatural is `dagger_μ_comp_polarTwist_symm`, the positive square roots of Propositions
-prop:naturaltrafopolar and prop:trick are `comp_fcalc_eq_fcalc_comp` and `fcalc_twoCocycle`. Their
-existence, cited from Ghez, Lima and Roberts (Corollary 2.7), is `exists_eq_comp_dagger_rt`, by the
-functional calculus in finite-dimensional endomorphism algebras.
-Departure: the cocycle identity is proved for the extension of `μ ≫ μ†` first and passes to its
-square root by the functional calculus. The remark on positive auto-equivalences is
-`exists_semisimpleCStarTensor_equivalence_not_unitary`: instead of citing the second cohomology
-of the group, the absolute value of a twist isomorphic to a unitary functor is shown symmetric.
+The unitary factor reaches every object through a unitary isomorphism.
+The lattice obstruction follows from asymmetry of the tensorator norms.
 -/
 theorem semisimpleCStarTensor_polarDecomposition_proved :
     (∀ (F : C ⥤ D) [F.Monoidal] [F.Additive] [F.Linear ℂ] [F.IsEquivalence],

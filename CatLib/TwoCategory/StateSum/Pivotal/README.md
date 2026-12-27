@@ -23,6 +23,12 @@ Sections 2.2–2.3 and Appendix B. In Lean, `f ≫ g` means first `f` and then `
   The results include nonvanishing for simple strands and simple spheres
   (DR Proposition 2.3.11, Corollary 2.3.12 and Proposition 2.3.14).
 
+For a strict planar pivot `P`, [`Planar.ofStrict P`](Composition.lean)
+uses its chosen biadjunction and retains both traces. With monoidal pivotal
+data `V`, [`Surface.ofStrict V`](InvolutiveSurface.lean) identifies the
+two target closures with the front and back traces used by the
+[triangulation invariant](../Invariant.lean).
+
 ## Changing the closure
 
 [Surface](Surface.lean) proves the sphericality test on identity strands

@@ -57,16 +57,15 @@ of `K`. Clause (ii) is `CatLib.TensorCategory.isNondegenerate_iff_isNondegenerat
 of `C` is the Kronecker product of those of `K` and `K′`. The passage between the notion of
 non-degeneracy and the loops is `CatLib.TensorCategory.isNondegenerate_fullSubcategory_iff_isUnit_det`.
 Algebraic closedness enters only through Schur's lemma, and the characteristic is not used. -/
-theorem isDeligneProduct_tensor_centralizer_of_isNondegenerate_proved
+theorem isDeligneProduct_tensor_centralizer_of_isNondegenerate
     {k : Type w} [Field k] [IsAlgClosed k]
     {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]
-    [BraidedCategory C] [AdmitsFusion k C] (K : ObjectProperty C) [IsFusionSubcategory k K]
+    [BraidedCategory C] [AdmitsFusion k C] (K : ObjectProperty C) [IsThickMonoidal K]
     (hK : IsNondegenerate k K.FullSubcategory) :
     (IsDeligneProduct k ((K.ι.prod (braidedCentralizer K).ι) ⋙ tensor C) ∧
         IsProdBraided ((K.ι.prod (braidedCentralizer K).ι) ⋙ tensor C)) ∧
       (IsNondegenerate k C ↔ IsNondegenerate k (braidedCentralizer K).FullSubcategory) := by
   classical
-  have : IsThickMonoidal K := IsFusionSubcategory.isThickMonoidal k K
   have hsplit : ∀ X : C, Simple X → ∀ f : X ⟶ X, ∃ c : k, f = c • 𝟙 X :=
     AdmitsLocallyFinite.exists_eq_smul_id_of_simple k
   have hfin : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C

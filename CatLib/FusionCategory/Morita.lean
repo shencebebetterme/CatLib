@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.DualUnit
 public import CatLib.FusionCategory.DoubleDual
 public import CatLib.FusionCategory.Center.EquivalentDimensions
-public import CatLib.FusionCategory.Center.FullCenter
+public import CatLib.FusionCategory.Center.FullCenterClassification
 public import CatLib.TensorCategory.Module.FullCenterMorita
 public import CatLib.FusionCategory.Center.DominantMorita
 public import CatLib.FusionCategory.Center.Morita

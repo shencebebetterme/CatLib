@@ -5,7 +5,7 @@ Created: 2026-12-12 16:20:03 +08:00
 -/
 module
 
-public import CatLib.TwoCategory.Gray.Monoid
+public import CatLib.TwoCategory.Gray.TensorActions
 public import CatLib.TwoCategory.Omega
 
 /-! # Semistrict multifusion and fusion 2-categories
@@ -16,6 +16,17 @@ We use the strict-unit Gray monoid convention, with both object duals.
 -/
 
 @[expose] public section
+open CategoryTheory in
+/-- The two actions are additive and linear on each hom category. -/
+structure CategoryTheory.Bicategory.TensorActions.IsLinear
+    (k : Type*) [Field k] {B : Type*} [Bicategory B] [Bicategory.Strict B]
+    [∀ X Y : B, Preadditive (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)]
+    (M : Bicategory.TensorActions B) : Prop where
+  left_add (A X Y : B) : ((M.actLeft A).map X Y).Additive
+  right_add (A X Y : B) : ((M.actRight A).map X Y).Additive
+  left_linear (A X Y : B) : ((M.actLeft A).map X Y).Linear k
+  right_linear (A X Y : B) : ((M.actRight A).map X Y).Linear k
+
 namespace CatLib.TwoCategory.Gray
 open CategoryTheory Bicategory Bicategory.Prod
 variable {B : Type*} [Bicategory B] [Bicategory.Strict B]
@@ -31,11 +42,28 @@ def rightTensor (G : MonoidStructure B) (X : B) :=
 variable (k : Type*) [Field k] [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)]
 
 /-- Tensoring by an object is additive and linear on all hom categories. -/
-structure TensorLinear (G : MonoidStructure B) : Prop where
-  left_add (X Y Z : B) : ((leftTensor G X).mapFunctor Y Z).Additive
-  right_add (X Y Z : B) : ((rightTensor G X).mapFunctor Y Z).Additive
-  left_linear (X Y Z : B) : ((leftTensor G X).mapFunctor Y Z).Linear k
-  right_linear (X Y Z : B) : ((rightTensor G X).mapFunctor Y Z).Linear k
+abbrev TensorLinear (G : MonoidStructure B) : Prop := G.actions.IsLinear k
+
+namespace TensorLinear
+variable {k} {G : MonoidStructure B} (h : TensorLinear k G)
+
+-- Expose the instances on the cubical pseudofunctors themselves. Typeclass
+-- search does not unfold the construction of the strict tensor actions.
+include h
+
+theorem left_add (A X Y : B) : ((leftTensor G A).mapFunctor X Y).Additive :=
+  TensorActions.IsLinear.left_add h A X Y
+
+theorem left_linear (A X Y : B) : ((leftTensor G A).mapFunctor X Y).Linear k :=
+  TensorActions.IsLinear.left_linear h A X Y
+
+theorem right_add (A X Y : B) : ((rightTensor G A).mapFunctor X Y).Additive :=
+  TensorActions.IsLinear.right_add h A X Y
+
+theorem right_linear (A X Y : B) : ((rightTensor G A).mapFunctor X Y).Linear k :=
+  TensorActions.IsLinear.right_linear h A X Y
+
+end TensorLinear
 
 /-- A finite semisimple 2-category with a linear cubical tensor, strict
 unit and associativity, and both left and right object duals. -/

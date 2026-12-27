@@ -6,8 +6,7 @@ Created: 2026-12-19 04:04:39 +08:00
 module
 
 import CatLib.FusionCategory.Unitarity.Equivalences
-import CatLib.QuantumTopology.Polar
-import CatLib.QuantumTopology.UnitaryLattice
+import CatLib.FusionCategory.Unitarity.Lifting.LatticeExample
 import CatLib.FusionCategory.Unitarity.ModuleEquivalences
 import CatLib.FusionCategory.Unitarity.Polar.Semisimple
 import CatLib.FusionCategory.Unitarity.Braiding.Inverse
@@ -132,16 +131,40 @@ open CatLib CatLib.Unitary
 #print axioms unique_over
 #print axioms replace_braided
 #print axioms replace_braided_equivalence
+#print axioms AdmitsCStarNorm.toCStarCategory
+#print axioms CatLib.TensorCategory.IsUnitaryFusion.admitsCStarNorm
+#print axioms positiveRepresentative_iff
 #print axioms polar_representatives
 #print axioms Modules.replace_equivalence
-#print axioms QuantumTopology.moduleTransformation_iff
+#print axioms IsModuleNatTrans.iff_oplax
 #print axioms MultiplierGauge.exists_unitary_gauge_iff
-#print axioms QuantumTopology.GradedTwist.unitarizable_iff
-#print axioms QuantumTopology.GradedTwist.lattice_obstruction
+#print axioms CatLib.TensorCategory.VecG.unitarizable_iff
+#print axioms CatLib.TensorCategory.VecG.lattice_obstruction
 
 section
 open CategoryTheory MonoidalCategory Modules
 universe w v t
+
+-- Choosing the norm preserves the specified dagger by reduction.
+example {C : Type*} [Category* C] [Preadditive C] [Linear ℂ C]
+    [d : DaggerCategory C] [AdmitsCStarNorm C] :
+    (AdmitsCStarNorm.toCStarCategory C).toDaggerCategory = d := rfl
+
+-- Only the source of the equivalence needs a semisimple decomposition.
+example {C D : Type*} [Category.{w} C] [Category.{v} D]
+    [Abelian C] [Linear ℂ C] [CStarCategory C] [LocallyFinite ℂ C]
+    [Preadditive D] [Linear ℂ D] [CStarCategory D]
+    [MonoidalCategory C] [UnitaryMonoidalCategory C]
+    [MonoidalCategory D] [UnitaryMonoidalCategory D]
+    (s : ∀ X : C, IsFiniteSemisimple X)
+    (F : C ⥤ D) [F.Monoidal] [F.IsEquivalence] [F.Additive] [F.Linear ℂ] :
+    ∃ (G : C ⥤ D) (_ : G.Monoidal) (P : D ⥤ D) (_ : P.Monoidal) (i : F ≅ G ⋙ P),
+      IsUnitary G ∧ UnitaryEssSurj G ∧ P.IsEquivalence ∧ i.hom.IsMonoidal := by
+  let := CatLib.TensorCategory.IsSemisimpleCStarCategory.ofExisting C s
+  obtain ⟨G,m,P,n,i,⟨_,_,_,u,r⟩,p,t⟩ :=
+    polar_representatives (CatLib.TensorCategory.IsSemisimpleCStarCategory.semisimpleDagger C) F
+  obtain ⟨_,j,_,_⟩ := (positiveRepresentative_iff P).mp p
+  exact ⟨G,m,P,n,i,u,r,Functor.isEquivalence_of_iso j.symm,t⟩
 
 example {C M N : Type*} [Category.{w} C] [Category.{v} M] [Category.{t} N]
     [UnitaryFusionCategory C] [Abelian M] [Linear ℂ M] [Abelian N] [Linear ℂ N]

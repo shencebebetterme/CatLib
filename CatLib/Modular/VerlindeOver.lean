@@ -9,7 +9,7 @@ public import CatLib.TensorCategory.Premodular
 public import CatLib.Modular.HopfLinkCharacters
 public import Mathlib.Algebra.Algebra.Spectrum.Basic
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
-import CatLib.QuantumTopology.Verlinde
+import CatLib.Modular.Verlinde.Diagonalization.Theorems
 public import CatLib.FusionCategory.Grothendieck.TableRingEquiv
 public import CatLib.LinearAlgebra.ProportionalRows
 public import CatLib.TensorCategory.Pivotal.PivotalIntegrality
@@ -65,11 +65,18 @@ theorem hopfLinkRatio_isIntegral_over (i j : L) : IsIntegral ℤ (S i j / d i) :
   exact (IsIntegral.of_finite ℤ (GrothendieckRing.of j.rep)).map
     (hopfLinkCharacterOver k r i).toIntAlgHom
 
+/-- The product form is the input to diagonalization of all the fusion matrices. -/
+theorem sMatrix_product_factored_over (a i j : L) :
+    S a i * S a j = d a * ∑ l : L, (N i.rep j.rep l.rep : k) * S a l := by
+  let := AdmitsFusion.ofExisting k C
+  rw [← ribbonScalarDim_rep]
+  exact TensorCategory.sMatrix_mul_sMatrix k r.θ r.isRibbonTwist.1 a i j
+
 /-- EGNO 8.13.10. A Hopf-link row multiplies according to the actual tensor
 multiplicities, with one factor of the row dimension. -/
 theorem sMatrix_product_over (a i j : L) :
     S a i * S a j = ∑ l : L, (N i.rep j.rep l.rep : k) * S a l * d a := by
-  rw [QuantumTopology.verlindeProduct, mul_comm, Finset.sum_mul]
+  rw [sMatrix_product_factored_over, mul_comm, Finset.sum_mul]
 
 /-- With inputs in columns of the fusion matrices, the rows of `S` are left
 eigenvectors even before modularity is imposed. -/
@@ -78,7 +85,7 @@ theorem sMatrix_mul_fusionMatrix_over (i : L) :
       diagonal (fun a => S a i / d a) * S :=
   _root_.ModularData.S_mul_fusionMatrix
     («N» := fun i j l : L => N i.rep j.rep l.rep)
-    (QuantumTopology.verlindeProduct k r) (ribbonSimpleDimensionOver_ne_zero k r) i
+    (sMatrix_product_factored_over k r) (ribbonSimpleDimensionOver_ne_zero k r) i
 
 variable (hm : r.IsModular k)
 include hm
@@ -96,7 +103,7 @@ theorem fusionMatrix_conjugation_over (i : L) :
   _root_.ModularData.S_mul_fusionMatrix_mul_inv
     («N» := fun i j l : L => N i.rep j.rep l.rep)
     ((Matrix.isUnit_iff_isUnit_det _).mp (isUnit_sMatrix_over k r hm))
-    (QuantumTopology.verlindeProduct k r) (ribbonSimpleDimensionOver_ne_zero k r) i
+    (sMatrix_product_factored_over k r) (ribbonSimpleDimensionOver_ne_zero k r) i
 
 /-- The characteristic polynomial includes the multiplicities of the
 normalized Hopf-link eigenvalues, even when several of them coincide. -/
@@ -106,7 +113,7 @@ theorem fusionMatrix_charpoly_over (i : L) :
   _root_.ModularData.charpoly_fusionMatrix
     («N» := fun i j l : L => N i.rep j.rep l.rep)
     ((Matrix.isUnit_iff_isUnit_det _).mp (isUnit_sMatrix_over k r hm))
-    (QuantumTopology.verlindeProduct k r) (ribbonSimpleDimensionOver_ne_zero k r) i
+    (sMatrix_product_factored_over k r) (ribbonSimpleDimensionOver_ne_zero k r) i
 
 /-- R566. Fusion by a simple has precisely the normalized Hopf-link
 eigenvalues in the given field. -/
@@ -116,7 +123,7 @@ theorem fusionMatrix_spectrum_over (i : L) :
   _root_.ModularData.spectrum_fusionMatrix
     («N» := fun i j l : L => N i.rep j.rep l.rep)
     ((Matrix.isUnit_iff_isUnit_det _).mp (isUnit_sMatrix_over k r hm))
-    (QuantumTopology.verlindeProduct k r) (ribbonSimpleDimensionOver_ne_zero k r) i
+    (sMatrix_product_factored_over k r) (ribbonSimpleDimensionOver_ne_zero k r) i
 
 /-- Normalized rows give distinct characters of the actual Grothendieck ring. -/
 theorem hopfLinkCharacterOver_injective_of_isModular :
@@ -133,8 +140,12 @@ theorem hopfLinkCharacterOver_injective_of_isModular :
 choice of the square root of the global dimension. -/
 theorem categorical_verlinde_normalized_over {δ : k} (hδ : δ ^ 2 = D) (i j m : L) :
     (N i.rep j.rep m.rep : k) =
-      ∑ a : L, S i a / δ * (S j a / δ) * (S (fusionDualClass k m) a / δ) / (S u a / δ) :=
-  QuantumTopology.verlindeNormalized k r hm hδ i j m
+      ∑ a : L, S i a / δ * (S j a / δ) * (S (fusionDualClass k m) a / δ) / (S u a / δ) := by
+  let := AdmitsFusion.ofExisting k C
+  have h := (TensorCategory.verlinde_formula_proved r.θ hm δ
+    (hδ.trans (premodularDim_eq_sum_over k r).symm)).2.2.2.2.2 i j m
+  rw [SimpleClass.dual_eq_fusionDualClass] at h
+  simpa only [fusionUnitClass, SimpleClass.unit] using h
 
 /-- Pairing a row with the dimension vector selects the vacuum. -/
 theorem sMatrix_dimension_sum_over (a : L) :

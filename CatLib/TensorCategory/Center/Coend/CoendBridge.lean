@@ -7,6 +7,8 @@ module
 Universal dinatural families out of `Yᘁ ⊗ V ⊗ Y` and conjugation coends.
 -/
 public import CatLib.TensorCategory.Center.Averaging.InductionCoend.Properties
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Coend
+public import CatLib.CategoryTheory.Monoidal.Bimonad.Double.Tensor
 
 @[expose] public section
 /-!
@@ -22,9 +24,43 @@ dual.
 * `CentralMonad.conjCoendOfUniversal`: the conjugation coend of a universal dinatural family.
 -/
 
-open CategoryTheory MonoidalCategory
+open CategoryTheory MonoidalCategory Limits CatLib.HopfDouble
 
 universe v u
+
+namespace CategoryTheory.ConjCoend
+
+variable {C : Type u} [Category.{v} C] [MonoidalCategory C] {V : C}
+
+/-- Forget stability under tensoring to obtain the universal natural family. -/
+noncomputable def toUniversal (K : ConjCoend V) : Universal (tensorLeft V) (𝟭 C) where
+  obj := K.T
+  part := { app := K.u, naturality := fun _ _ f => K.u_natural f }
+  bij W := by
+    constructor
+    · exact fun f g e => K.hom_ext₀ f g fun X => congr_app e X
+    · intro n
+      exact ⟨K.desc₀ n.app (fun f => n.naturality f),
+        NatTrans.ext (funext fun X => K.u_desc₀ _ _ X)⟩
+
+/-- In a right rigid category the universal family remains universal
+after tensoring with any object. -/
+noncomputable def ofUniversal [RightRigidCategory C]
+    (p : Universal (tensorLeft V) (𝟭 C)) : ConjCoend V where
+  T := p.obj
+  u := p.part.app
+  u_natural f := p.part.naturality f
+  hom_ext {A _} g g' h := (p.tensor A).hom_ext fun Z => by
+    change (_ ▷ A ≫ _) ≫ Z ◁ g = (_ ▷ A ≫ _) ≫ Z ◁ g'
+    rw [Category.assoc, Category.assoc]
+    exact h Z
+  exists_desc {A W} ν hν := by
+    let n : Family (tensorLeft V ⋙ tensorRight A) (𝟭 C) W :=
+      { app := ν, naturality := fun _ _ f => hν f }
+    exact ⟨(p.tensor A).desc n, fun Z =>
+      (Category.assoc _ _ _).symm.trans ((p.tensor A).fac n Z)⟩
+
+end CategoryTheory.ConjCoend
 
 namespace CategoryTheory.CentralMonad
 
@@ -42,20 +78,8 @@ def bend (g : ∀ Y : C, (Yᘁ : C) ⊗ V ⊗ Y ⟶ W) (Y : C) : V ⊗ Y ⟶ Y �
 /-- The bent family of a dinatural family is natural. -/
 theorem bend_natural {g : ∀ Y : C, (Yᘁ : C) ⊗ V ⊗ Y ⟶ W} (hg : IsDinatural g) {A B : C}
     (f : A ⟶ B) : V ◁ f ≫ bend g B = bend g A ≫ f ▷ W := by
-  dsimp only [bend, tensorLeftHomEquiv, Equiv.coe_fn_mk]
-  calc
-    _ = 𝟙 _ ⊗≫ (𝟙_ C ◁ (V ◁ f) ≫ η_ B (Bᘁ : C) ▷ (V ⊗ B)) ⊗≫ B ◁ g B := by
-      monoidal
-    _ = 𝟙 _ ⊗≫ η_ B (Bᘁ : C) ▷ (V ⊗ A) ⊗≫ B ◁ ((Bᘁ : C) ◁ V ◁ f ≫ g B) := by
-      rw [whisker_exchange]; monoidal
-    _ = 𝟙 _ ⊗≫ (η_ B (Bᘁ : C) ≫ B ◁ (fᘁ : (Bᘁ : C) ⟶ (Aᘁ : C))) ▷ (V ⊗ A) ⊗≫ B ◁ g A := by
-      rw [← hg f]; monoidal
-    _ = 𝟙 _ ⊗≫ η_ A (Aᘁ : C) ▷ (V ⊗ A) ⊗≫ (f ▷ ((Aᘁ : C) ⊗ V ⊗ A) ≫ B ◁ g A) := by
-      rw [coevaluation_comp_rightAdjointMate]; monoidal
-    _ = 𝟙 _ ⊗≫ η_ A (Aᘁ : C) ▷ (V ⊗ A) ⊗≫ (A ◁ g A ≫ f ▷ W) := by
-      rw [whisker_exchange]
-    _ = _ := by
-      monoidal
+  exact (ofCowedge (A := tensorLeft V) (B := 𝟭 C)
+    (Cowedge.mk W g (fun _ _ f => hg f))).naturality f
 
 variable (i : ∀ Y : C, (Yᘁ : C) ⊗ V ⊗ Y ⟶ T)
 
@@ -71,14 +95,8 @@ theorem bend_whiskerRight_comp (Y : C) {A : C} (g : T ⊗ A ⟶ W) :
 theorem tensorRightHomEquiv_whiskerRight_comp {X X' A : C} (f : X ⟶ X') (g : X' ⊗ A ⟶ W) :
     tensorRightHomEquiv X A (Aᘁ : C) W (f ▷ A ≫ g) =
       f ≫ tensorRightHomEquiv X' A (Aᘁ : C) W g := by
-  dsimp only [tensorRightHomEquiv, Equiv.coe_fn_mk]
-  calc
-    _ = 𝟙 _ ⊗≫ (X ◁ η_ A (Aᘁ : C) ≫ f ▷ (A ⊗ (Aᘁ : C))) ⊗≫ g ▷ (Aᘁ : C) := by
-      monoidal
-    _ = 𝟙 _ ⊗≫ (f ▷ 𝟙_ C ≫ X' ◁ η_ A (Aᘁ : C)) ⊗≫ g ▷ (Aᘁ : C) := by
-      rw [whisker_exchange]
-    _ = _ := by
-      monoidal
+  apply (tensorRightHomEquiv _ A (Aᘁ) _).symm.injective
+  rw [Equiv.symm_apply_apply, tensorRightHomEquiv_symm_naturality, Equiv.symm_apply_apply]
 
 /-- The transposes of the bent-back morphisms of a natural family are dinatural. -/
 theorem isDinatural_transpose {A : C} (ν : ∀ Z, (V ⊗ Z) ⊗ A ⟶ Z ⊗ W)
@@ -98,25 +116,13 @@ theorem isDinatural_transpose {A : C} (ν : ∀ Z, (V ⊗ Z) ⊗ A ⟶ Z ⊗ W)
 conjugation coend of `V`. -/
 noncomputable def conjCoendOfUniversal (hi : IsDinatural i)
     (huniv : ∀ {W : C} (g : ∀ Y : C, (Yᘁ : C) ⊗ V ⊗ Y ⟶ W), IsDinatural g →
-      ∃! h : T ⟶ W, ∀ Y, i Y ≫ h = g Y) : ConjCoend V where
-  T := T
-  u := bend i
-  u_natural f := bend_natural hi f
-  hom_ext {A W} g g' h := by
-    apply (tensorRightHomEquiv T A (Aᘁ : C) W).injective
-    refine ExistsUnique.unique (huniv (fun Y => i Y ≫ tensorRightHomEquiv T A (Aᘁ : C) W g)
-      fun Y Y' f => by simp only [← Category.assoc, hi f]) (fun Y => rfl) fun Y => ?_
-    rw [← tensorRightHomEquiv_whiskerRight_comp, ← tensorRightHomEquiv_whiskerRight_comp]
-    congr 1
-    have h' := h Y
-    rw [bend_whiskerRight_comp, bend_whiskerRight_comp] at h'
-    exact ((cancel_epi _).mp ((tensorLeftHomEquiv _ _ _ _).injective h')).symm
-  exists_desc {A W} ν hν := by
-    obtain ⟨k, hk, -⟩ := huniv _ (isDinatural_transpose ν hν)
-    refine ⟨(tensorRightHomEquiv T A (Aᘁ : C) W).symm k, fun Y => ?_⟩
-    rw [bend_whiskerRight_comp, ← Equiv.eq_symm_apply, Iso.inv_comp_eq]
-    apply (tensorRightHomEquiv _ A (Aᘁ : C) W).injective
-    rw [tensorRightHomEquiv_whiskerRight_comp, Equiv.apply_symm_apply]
-    exact hk Y
+      ∃! h : T ⟶ W, ∀ Y, i Y ≫ h = g Y) : ConjCoend V := by
+  let c : Cowedge (integrand (tensorLeft V) (𝟭 C)) :=
+    Cowedge.mk T i (fun _ _ f => hi f)
+  have h (d : Cowedge (integrand (tensorLeft V) (𝟭 C))) :=
+    huniv d.π (fun _ _ f => Cowedge.condition d f)
+  exact ConjCoend.ofUniversal (universalOfColimit c
+    (Multicofork.IsColimit.mk _ (fun d => (h d).choose) (fun d => (h d).choose_spec.1)
+      (fun d f hf => (h d).choose_spec.2 f hf)))
 
 end CategoryTheory.CentralMonad

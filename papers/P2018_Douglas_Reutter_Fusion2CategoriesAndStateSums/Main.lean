@@ -5,6 +5,7 @@ Created: 2026-12-16 17:12:12 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Bicategory.HomModule.Reconstruction
 public import CatLib.TwoCategory
 
 /-! # Douglas–Reutter, Fusion 2-categories and a state-sum invariant for 4-manifolds
@@ -25,7 +26,9 @@ open CategoryTheory CatLib CatLib.TwoCategory
 #check simple_iff_end_fusion
 #check comp_ne_zero
 #check componentSetoid
+#check homDim_self
 #check Linked.loopDim_eq
+#check componentDim_componentOf
 #check dimension_eq_sum
 #check dimension_ne_zero
 
@@ -37,12 +40,16 @@ open CategoryTheory CatLib CatLib.TwoCategory
 #check ModCat.finitePresemisimple
 #check ModCat.finiteSemisimple_iff_condensationComplete
 #check Comparison.exists_reconstruction
+#check CategoryTheory.Bicategory.exists_multifusion_equivalence_semisimpleModuleCat
 
 /- §2.1. Semistrict tensor product and the two finiteness conditions. -/
 #check Gray.MonoidStructure
 #check Gray.MonoidStructure.DualPair
 #check Gray.TensorLinear
 #check Gray.IsPrefusion
+#check LinearGrayCat.tensorActions_ofTensorActions
+#check Gray.TensorLinear.hasDuals_iff
+#check Gray.MonoidStructure.actions_braided
 #check Gray.IsFusion.prefusion
 #check Gray.IsPrefusion.dimension_ne_zero
 #check Gray.IsFusion.omega
@@ -112,10 +119,12 @@ open CatLib.TwoCategory.StateSum.TenJ
 
 /- Theorem 3.3.13. Singular oriented PL four-manifolds and arbitrary label skeletons. -/
 #check FinitePresemisimple.isSimple_iff
-#check Gray.IsPrefusion.tensorActions
+#check Gray.MonoidStructure.isRightDual_iff
 #check Surface.ofStrict_frontCap
 #check Surface.ofStrict_backCap
 #check Surface.isSpherical_of_mates
+#check Gray.IsPrefusion.trace_eq_backTrace
+#check Gray.IsPrefusion.simpleDim_eq_denominator
 #check Gray.IsPrefusion.finite_states
 #check Gray.IsPrefusion.stateSum_dual_basis
 #check Gray.IsPrefusion.stateSumWith_independent

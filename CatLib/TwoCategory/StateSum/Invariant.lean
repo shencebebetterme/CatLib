@@ -5,8 +5,10 @@ Created: 2026-12-26 13:34:06 +08:00
 -/
 module
 
-public import CatLib.QuantumTopology.ComponentDimension
-public import CatLib.QuantumTopology.Surface
+public import CatLib.TwoCategory.Structural.Dimension.Presemisimple
+public import CatLib.TwoCategory.Gray.Dimension
+public import CatLib.CategoryTheory.Bicategory.Presemisimple.SimpleIdentity
+public import CatLib.TwoCategory.StateSum.Pivotal.RibbonSpherical
 public import CatLib.TwoCategory.StateSum.Pachner.Invariant
 public import CatLib.TwoCategory.StateSum.SingularManifold
 import CatLib.TwoCategory.StateSum.SingularManifold.Theorems
@@ -45,18 +47,33 @@ variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] [∀ X Y : B, Linear
     (hU : U.complex.IsSingularCombinatorialManifold 4)
     (o : T.Orientation 4) (o' : U.Orientation 4)
 
-include h in
-/-- The vertex normalization is exactly the intrinsic CatLib dimension. -/
-theorem stateSum_dimension_eq :
+open StateSum in
+omit [CharZero k] in
+/-- The cap computation in the PL invariant gives the front surface trace
+whenever all four closures agree. -/
+theorem trace_eq_backTrace (c : (Surface.ofStrict S).FourClosures)
+    {A D : B} {f : A ⟶ D} (u : f ⟶ f) :
     letI := h.finite
-    Bicategory.dim B k = dimension k B := by
+    letI := h.simple
+    ((Surface.ofStrict S).trace k h.linear A D).tr f u = h.endUnitEquiv (S.backTrace u) := by
   let := h.finite
-  exact FinitePresemisimple.dimension_eq k B
+  let := h.simple
+  exact congrArg (scalar k G.unit) ((c u).2.2.trans (Surface.ofStrict_backCap S u))
 
-include h in
-theorem stateSum_dimension_ne_zero : Bicategory.dim B k ≠ 0 := by
+open StateSum in
+omit [CharZero k] in
+/-- The triangulation formula and the 10j contraction use the same denominator
+for each simple edge label. -/
+theorem simpleDim_eq_denominator (c : (Surface.ofStrict S).FourClosures) (x : TenJ.Edge B) :
+    letI := h.finite
+    letI := h.simple
+    h.simpleDim S ⟨x.obj, x.simple⟩ = x.denominator k (Surface.ofStrict S) h.linear := by
   let := h.finite
-  exact h.stateSum_dimension_eq ▸ h.dimension_ne_zero
+  let := h.simple
+  change h.endUnitEquiv (S.backTrace (𝟙 (𝟙 x.obj))) * Bicategory.homDim k x.obj x.obj *
+    (x.count k : k) = _
+  rw [← h.trace_eq_backTrace S c, homDim_self]
+  rfl
 
 include hT o in
 theorem tetrahedra_bound (t : T.Simplex 3) :
@@ -65,11 +82,11 @@ theorem tetrahedra_bound (t : T.Simplex 3) :
 
 /-- Evaluation with a prescribed set of simple representatives. -/
 def stateSumWith (Ω : DouglasReutter.Skeleton G.actions) : k :=
-  DouglasReutter.stateSum h.tensorActions S hS (tetrahedra_bound hT o) Ω o
+  DouglasReutter.stateSum h S hS (tetrahedra_bound hT o) Ω o
 
 /-- Characterise the computed scalar, eliminating the existential side conditions. -/
 theorem isStateSum_iff (Ω : DouglasReutter.Skeleton G.actions) (z : k) :
-    IsStateSum h.tensorActions S Ω o z ↔ z = h.stateSumWith S hS hT o Ω := by
+    IsStateSum h S Ω o z ↔ z = h.stateSumWith S hS hT o Ω := by
   constructor
   · rintro ⟨_, _, e⟩
     exact e
@@ -81,7 +98,7 @@ theorem stateSumWith_bistellar (e : IsOrientedBistellarEquivalent o o')
     h.stateSumWith S hS hT o Ω = h.stateSumWith S hS hU o' Ω' := by
   obtain ⟨z, a, b⟩ :=
     (DouglasReutter.exists_isStateSum_of_isOrientedBistellarEquivalent_proved
-      S h.tensorActions hS).2 T U hT hU o o' e Ω Ω'
+      S h hS).2 T U hT hU o o' e Ω Ω'
   exact ((h.isStateSum_iff S hS hT o Ω z).mp a).symm.trans
     ((h.isStateSum_iff S hS hU o' Ω' z).mp b)
 
@@ -96,7 +113,7 @@ theorem stateSumWith_pl (e : IsOrientedPLHomeomorphic o o')
     h.stateSumWith S hS hT o Ω = h.stateSumWith S hS hU o' Ω' := by
   obtain ⟨z, a, b⟩ :=
     (DouglasReutter.exists_isStateSum_of_isOrientedPLHomeomorphic_proved
-      S h.tensorActions hS).2.2 T U hT hU o o' e Ω Ω'
+      S h hS).2.2 T U hT hU o o' e Ω Ω'
   exact ((h.isStateSum_iff S hS hT o Ω z).mp a).symm.trans
     ((h.isStateSum_iff S hS hU o' Ω' z).mp b)
 
@@ -114,7 +131,7 @@ theorem stateSum_pl (e : IsOrientedPLHomeomorphic o o') :
 include hS hT in
 /-- One and only one number satisfies the state sum condition for every skeleton. -/
 theorem existsUnique_stateSum :
-    ∃! z : k, ∀ Ω, IsStateSum h.tensorActions S Ω o z := by
+    ∃! z : k, ∀ Ω, IsStateSum h S Ω o z := by
   refine ⟨h.stateSum S hS hT o, fun Ω => (h.isStateSum_iff S hS hT o Ω _).mpr
     (h.stateSum_eq S hS hT o Ω), fun z hz => ?_⟩
   exact (h.isStateSum_iff S hS hT o G.hasSkeleton.some z).mp (hz _)
@@ -124,7 +141,7 @@ include h in
 theorem finite_states (Ω : DouglasReutter.Skeleton G.actions) :
     Finite {Γ : DouglasReutter.State G.actions T.complex.toPreAbstractSimplicialComplex //
       Γ.IsIn Ω} :=
-  DouglasReutter.finite_isIn h.tensorActions Ω
+  DouglasReutter.finite_isIn h Ω
 
 /-- Any basis in each positive associator space and any dual family in the
 negative space evaluate the same invariant, for any choice of labels. -/
@@ -136,10 +153,10 @@ theorem stateSum_dual_basis (Ω : DouglasReutter.Skeleton G.actions)
       (κ : T.complex.toPreAbstractSimplicialComplex.OrdTetrahedron),
       Fin (Module.finrank k (Γ.AssocSpace true κ)) → Γ.AssocSpace false κ)
     (hd : ∀ (Γ : DouglasReutter.State G.actions T.complex.toPreAbstractSimplicialComplex)
-      κ i j, Γ.pairing h.tensorActions S κ (d Γ κ i) (e Γ κ j) = if i = j then 1 else 0) :
-    DouglasReutter.stateSumWith h.tensorActions S Ω o e d = h.stateSum S hS hT o := by
+      κ i j, Γ.pairing h S κ (d Γ κ i) (e Γ κ j) = if i = j then 1 else 0) :
+    DouglasReutter.stateSumWith h S Ω o e d = h.stateSum S hS hT o := by
   rw [h.stateSum_eq S hS hT o Ω]
-  exact DouglasReutter.stateSumWith_eq_stateSum h.tensorActions S hS
+  exact DouglasReutter.stateSumWith_eq_stateSum h S hS
     (tetrahedra_bound hT o) Ω o e d hd
 
 open StateSum.Surface in

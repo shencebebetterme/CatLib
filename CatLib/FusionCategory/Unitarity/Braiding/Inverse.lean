@@ -5,6 +5,7 @@ Created: 2026-12-22 04:02:51 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Unitarity.Linear
 public import CatLib.FusionCategory.Unitarity.Braiding.Contraction
 public import CatLib.TensorCategory.Semisimple.SimpleTensorUnit
 
@@ -91,5 +92,13 @@ theorem automatic_braiding [BraidedCategory C] (X Y : C) : IsUnitaryIso (β_ X Y
   simp only [DaggerCategory.dagger_comp,dagger_whiskerRight,dagger_whiskerLeft,
     DaggerCategory.dagger_dagger,h] at t
   rw [← t,BraidedCategory.braiding_inv_naturality_right]
+
+/-- A braiding on a unitary fusion category is automatically compatible
+with its given dagger. -/
+theorem _root_.CatLib.TensorCategory.IsUnitaryBraidedFusion.ofExisting
+    (C : Type*) [Category* C] [UnitaryFusionCategory C] [BraidedCategory C]
+    [AdmitsFusion ℂ C] : CatLib.TensorCategory.IsUnitaryBraidedFusion C where
+  toIsUnitaryFusion := CatLib.TensorCategory.IsUnitaryFusion.ofExisting C
+  dagger_braiding := automatic_braiding
 
 end CatLib.Unitary

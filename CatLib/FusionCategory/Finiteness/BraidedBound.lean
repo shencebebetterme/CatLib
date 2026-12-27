@@ -8,7 +8,6 @@ module
 public import CatLib.FusionCategory.Finiteness.CenterRank
 public import CatLib.FusionCategory.Finiteness.RankFiniteness
 public import CatLib.FusionCategory.Sphericalization.CanonicalDimensions
-public import CatLib.FusionCategory.Sphericalization.CanonicalRank
 
 /-! # Rank bounds on braided fusion categories
 
@@ -60,7 +59,7 @@ theorem braided_globalFPDim_mem_candidates :
   let := CanonicalCover.fusion ℂ C
   let := CanonicalCover.braiding (C := C) ℂ
   have h := center_dimension_candidate
-    ((CanonicalCover.rank_le ℂ C).trans (Nat.mul_le_mul_left 2 hr))
+    ((CanonicalCover.rank_twice ℂ C).le.trans (Nat.mul_le_mul_left 2 hr))
     (CanonicalCover.pivotal ℂ) (CanonicalCover.pivotal_isSpherical ℂ)
   refine ⟨_,h,?_⟩
   dsimp only

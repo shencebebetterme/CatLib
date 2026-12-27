@@ -8,6 +8,7 @@ module
 Fusion subcategories of a fusion category, as properties of objects.
 -/
 public import CatLib.FusionCategory.Subcategory
+public import CatLib.TensorCategory.ThickMonoidal.Properties
 
 @[expose] public section
 open CatLib
@@ -24,9 +25,9 @@ over the field `k`: an object belongs to it when it belongs to every fusion subc
 that contains `S`.
 
 See more: dgno-braided-fusion-i p.7 -/
-def fusionClosure (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C]
+abbrev fusionClosure (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C]
     [Linear k C] [MonoidalCategory C] [AdmitsFusion k C] (S : ObjectProperty C) :
     ObjectProperty C :=
-  fun X => ∀ P : ObjectProperty C, IsFusionSubcategory k P → S ≤ P → P X
+  thickClosure S
 
 end CatLib.TensorCategory

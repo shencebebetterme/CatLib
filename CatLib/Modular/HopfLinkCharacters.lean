@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Center.Trace
 public import CatLib.FusionCategory.Grothendieck.GrothendieckEquiv
 public import CatLib.Modular.OrderTwoRows
 public import CatLib.TensorCategory.Ribbon.RibbonPivotal
+public import CatLib.TensorCategory.ModularRelations
 
 /-! # Hopf-link characters of a ribbon fusion category -/
 
@@ -59,6 +60,27 @@ omit [IsAlgClosed k] in
 theorem ribbonTrace_id_eq_ribbonSimpleDimensionOver (i : SimpleClass C) :
     ribbonTrace k r i.rep (𝟙 i.rep) = ribbonSimpleDimensionOver k r i :=
   ribbonTrace_id_eq_pivotalDimension k r i.rep
+
+omit [IsAlgClosed k] in
+/-- The dimension extracted from the twist is the scalar ribbon trace
+on every object, without a simplicity assumption. -/
+theorem ribbonScalarDim_eq_trace (X : C) :
+    TensorCategory.ribbonScalarDim k r.θ X = ribbonTrace k r X (𝟙 X) :=
+  TensorCategory.endScalar_eq_unitEndEquiv k (r.trace (𝟙 X))
+
+omit [IsAlgClosed k] in
+/-- Evaluate the twist dimension in the simple basis. -/
+theorem ribbonScalarDim_rep (i : SimpleClass C) :
+    TensorCategory.ribbonScalarDim k r.θ i.rep = ribbonSimpleDimensionOver k r i :=
+  (ribbonScalarDim_eq_trace k r i.rep).trans (ribbonTrace_id_eq_ribbonSimpleDimensionOver k r i)
+
+omit [IsAlgClosed k] in
+/-- The premodular dimension in the same basis, over the ground field. -/
+theorem premodularDim_eq_sum_over [Fintype (SimpleClass C)] :
+    TensorCategory.premodularDim k r.θ =
+      ∑ i : SimpleClass C, ribbonSimpleDimensionOver k r i ^ 2 := by
+  rw [(r.premodular k).premodularDim_eq_sum k]
+  exact Finset.sum_congr rfl fun i _ => congrArg (· ^ 2) (ribbonScalarDim_rep k r i)
 
 /-- The unnormalized Hopf-link trace on arbitrary objects. -/
 def hopfTraceOver (A X : C) : k := ribbonTrace k r (A ⊗ X) (doubleBraiding A X).hom

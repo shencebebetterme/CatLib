@@ -3,10 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.FusionCategory.BraidedDualizability.ProductExtension.Glue
-public import CatLib.TwoCategory.RTDefect.MonoidalExtension
+public import CatLib.CategoryTheory.Abelian.DeligneProduct.ExtensionIso
 public import CatLib.FusionCategory.ModularExtension.Relative.MonoidalIso
-public import CatLib.TensorCategory.DeligneProduct
 
 @[expose] public section
 /-!
@@ -22,8 +20,6 @@ open CategoryTheory CategoryTheory.Limits MonoidalCategory TensorProduct
 open CategoryTheory.Functor (MonoidallyIso)
 
 universe w v u₁ u₂ u₃ u₄
-
-attribute [local instance] BraidedDualizability.ProductExtension.pairBraiding
 
 namespace CatLib.TensorCategory
 
@@ -45,14 +41,7 @@ theorem IsDeligneProduct.exists_extension_monoidallyIso {T : C × D ⥤ P} [T.Mo
     (h : ∀ X Y, Centralizes (K.obj X) (L.obj Y)) :
     ∃ (Φ : P ⥤ Z) (_ : Φ.Braided), Φ.Additive ∧ Φ.Linear k ∧
       MonoidallyIso (T ⋙ Φ) (K.prod L ⋙ tensor Z) := by
-  have := hT.hasFiniteBiproducts
-  let _ : T.Braided := { braided := fun p q => hb p.1 q.1 p.2 q.2 }
-  let _ : (K.prod L ⋙ tensor Z).Braided :=
-    { braided := fun p q => isProdBraided_prod_comp_tensor K L h p.1 q.1 p.2 q.2 }
-  have hS : CatLib.TwoCategory.RTDefect.IsBilinear k (K.prod L ⋙ tensor Z) := fun X X' Y Y' =>
-    ⟨TensorProduct.lift ((tensorHomₗ k (K.obj X) (K.obj X') (L.obj Y) (L.obj Y')).compl₁₂
-      (K.mapLinearMap k) (L.mapLinearMap k)), fun f g => TensorProduct.lift.tmul f g⟩
-  obtain ⟨Φ, hΦ, hadd, hlin, e, he⟩ := hT.generates.exists_braided_extension (hS.isLinearOver hT)
+  obtain ⟨Φ, hΦ, hadd, hlin, e, he⟩ := hT.exists_braided_extension_iso hb K L h
   exact ⟨Φ, hΦ, hadd, hlin, e, he⟩
 
 end CatLib.TensorCategory

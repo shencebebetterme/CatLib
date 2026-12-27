@@ -74,7 +74,7 @@ theorem parity_grading :
         simp [hi, hj, hn]
       · have hp := h.product i.rep j.rep inferInstance inferInstance hi hj
         rw [← ClosedSimpleClasses.invertibles_property k C] at hp
-        have he := hp l ((fusion_coeff_ne_zero_iff k i j l).mp hl)
+        have he : (P).mem l := hp l ((fusion_coeff_ne_zero_iff k i j l).mp hl)
         simp [hi, hj, he, two] }
   refine ⟨δ, ?_, ?_⟩
   · intro g

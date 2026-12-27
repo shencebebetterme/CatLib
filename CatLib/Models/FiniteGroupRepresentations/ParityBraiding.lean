@@ -47,10 +47,9 @@ def parityStructure (hz : ∀ g, g * z = z * g) (sq : z * z = 1) :
     QuasitriangularStructure k k[G] :=
   ParityR.structureOfParity k ((j) z) (by rw [← map_mul, sq, map_one])
     (MonoidAlgebra.isGroupLikeElem_of (R := k) (A := k) z) (parity_central k z hz)
-    (FiniteFunctions.monoidAlgebra_antipode_involutive k).bijective
 
 theorem parityStructure_triangular : (parityStructure k z hz sq).IsTriangular :=
-  ParityR.isTriangular _ _ _ _ _ _
+  ParityR.isTriangular _ _ _ _ _
 
 local notation "L" => groupAlgebraFunctor k G
 local notation "Rz" => parityStructure k z hz sq

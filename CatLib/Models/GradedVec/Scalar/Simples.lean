@@ -55,6 +55,10 @@ theorem nonempty_out_simpleClassEquiv_iso (g : G) :
 instance finite_simpleClass [Finite G] : Finite (SimpleClass (VecG k ω)) :=
   Finite.of_equiv G (simpleClassEquiv k ω)
 
+/-- Infinite grading groups give infinitely many simple classes. -/
+theorem infinite_simpleClass [Infinite G] : Infinite (SimpleClass (VecG k ω)) :=
+  Infinite.of_injective _ (simpleClassEquiv k ω).injective
+
 /-- The rank of `Vec_G^ω` is the order of `G`. -/
 theorem rank_eq : simpleRank (VecG k ω) = Nat.card G :=
   (Nat.card_congr (simpleClassEquiv k ω)).symm
@@ -66,10 +70,12 @@ variable {k : Type u} [Field k] {G : Type v} [Group G]
 
 /-- The tensor product of the one-dimensional objects of degrees `g` and `h` is the
 one-dimensional object of degree `g * h`. -/
+def singleTensorIso (g h : G) : single k ω g ⊗ single k ω h ≅ single k ω (g * h) :=
+  monoIso (Equiv.prodPUnit PUnit) (fun _ => rfl) fun _ => 1
+
 theorem nonempty_single_tensor_single_iso (g h : G) :
     Nonempty (single k ω g ⊗ single k ω h ≅ single k ω (g * h)) :=
-  ⟨monoIso (X := single k ω g ⊗ single k ω h) (Y := single k ω (g * h))
-    (Equiv.prodPUnit PUnit) (fun _ => rfl) fun _ => 1⟩
+  ⟨singleTensorIso g h⟩
 
 /-- The unit object is the one-dimensional object of degree `1`. -/
 theorem nonempty_unit_iso_single : Nonempty (𝟙_ (VecG k ω) ≅ single k ω 1) :=

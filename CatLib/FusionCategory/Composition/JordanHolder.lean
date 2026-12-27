@@ -88,7 +88,12 @@ theorem exists_nilpotent (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]
       intro surj
       obtain ⟨x,rfl⟩ := surj i
       exact hg (hi.symm.trans x.property)
-    obtain ⟨s,p⟩ := ih _ small (γ.neutralClasses.nilpotent_subcategory nil) rfl
+    let e : γ.neutralClasses.Category ≌ γ.Component 1 := CategoryTheory.Equivalence.refl
+    let : e.functor.Monoidal := inferInstanceAs (𝟭 (γ.Component 1)).Monoidal
+    let : e.functor.Linear k := inferInstanceAs ((𝟭 (γ.Component 1)).Linear k)
+    have sub := IsNilpotentFusion.of_equivalence (k := k) (P := γ.neutralClasses.Category)
+      (C := γ.Component 1) (γ.neutralClasses.nilpotent_subcategory nil) e
+    obtain ⟨s,p⟩ := ih _ (C := γ.Component 1) small sub rfl
     exact ⟨factor L :: s,.cons (extension γ hf) p⟩
 
 theorem exists_composition (weak : IsWeaklyGroupTheoreticalFusion k C) :

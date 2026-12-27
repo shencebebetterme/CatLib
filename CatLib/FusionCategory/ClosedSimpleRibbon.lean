@@ -8,6 +8,8 @@ module
 public import CatLib.FusionCategory.ClosedSimpleClasses
 public import CatLib.TensorCategory.Ribbon.Hierarchy
 public import CatLib.TensorCategory.Ribbon.MonodromyTrace
+public import CatLib.TensorCategory.SubcategoryModular.Properties
+public import CatLib.TensorCategory.ModularSubcategory
 
 /-! # Restriction of a ribbon to a fusion subcategory
 
@@ -28,61 +30,36 @@ variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 @[simp] theorem rightDual_obj (X : S.Category) : (Xᘁ : S.Category).obj = X.objᘁ := rfl
 
 @[simp] theorem coevaluation_hom (X : S.Category) :
-    (η_ X (Xᘁ)).hom = η_ X.obj X.objᘁ := by
-  change S.property.ι.map (S.property.ι.preimage _) = _
-  rw [Functor.map_preimage]
-  change 𝟙 _ ≫ η_ X.obj X.objᘁ ≫ 𝟙 _ = _
-  simp
+    (η_ X (Xᘁ)).hom = η_ X.obj X.objᘁ := rfl
 
 @[simp] theorem evaluation_hom (X : S.Category) :
-    (ε_ X (Xᘁ)).hom = ε_ X.obj X.objᘁ := by
-  change S.property.ι.map (S.property.ι.preimage _) = _
-  rw [Functor.map_preimage]
-  change 𝟙 _ ≫ ε_ X.obj X.objᘁ ≫ 𝟙 _ = _
-  simp
+    (ε_ X (Xᘁ)).hom = ε_ X.obj X.objᘁ := rfl
 
 /-- Forming the dual morphism commutes with the inclusion. -/
 @[simp] theorem rightAdjointMate_hom {X Y : S.Category} (f : X ⟶ Y) :
-    (fᘁ).hom = (f.hom)ᘁ := by
-  simp [rightAdjointMate]
+    (fᘁ).hom = (f.hom)ᘁ := rfl
 
 variable [BraidedCategory C]
 
 /-- Restrict a chosen ambient ribbon to the full subcategory on the supported objects. -/
-def restrictRibbon (r : RibbonStructure C) : RibbonStructure S.Category where
-  θ := NatIso.ofComponents (fun X => S.property.isoMk (r.θ.app X.obj)) (by
-    intro X Y f
-    apply S.property.ι.map_injective
-    exact r.θ.hom.naturality f.hom)
-  tensor X Y := S.property.ι.map_injective (r.tensor X.obj Y.obj)
-  ribbon X := by
-    apply S.property.ι.map_injective
-    change (rightAdjointMate (S.property.homMk (r.θ.hom.app X.obj) : X ⟶ X)).hom = _
-    rw [rightAdjointMate_hom]
-    exact r.ribbon X.obj
+def restrictRibbon (r : RibbonStructure C) : RibbonStructure S.Category :=
+  RibbonStructure.ofTwist (TensorCategory.restrictTwist S.property r.θ)
+    (TensorCategory.isRibbon_restrictTwist S.property r.θ (fun _ => S.rightDual_mem) r.isRibbonTwist)
+
+/-- The supported subcategory is modular exactly when its inherited ribbon is. -/
+theorem isModularSubcategory_iff (r : RibbonStructure C) :
+    TensorCategory.IsModularSubcategory k r.θ S.property ↔ (S.restrictRibbon r).IsModular k :=
+  TensorCategory.isModularSubcategory_iff_restrictTwist k r.θ S.property (fun _ => S.rightDual_mem)
 
 /-- Under the inclusion, the trace on every endomorphism is the given ambient ribbon trace. -/
 theorem restrictRibbon_trace (r : RibbonStructure C) {X : S.Category} (f : X ⟶ X) :
-    ((S.restrictRibbon r).trace f).asHom.hom = (r.trace f.hom).asHom := by
-  rw [RibbonStructure.trace_eq_closure, RibbonStructure.trace_eq_closure]
-  change (η_ X (Xᘁ)).hom ≫ (f.hom ≫ r.θ.hom.app X.obj) ▷ X.objᘁ ≫
-    (β_ X.obj X.objᘁ).hom ≫ (ε_ X (Xᘁ)).hom = _
-  rw [coevaluation_hom, evaluation_hom]
+    ((S.restrictRibbon r).trace f).asHom.hom = (r.trace f.hom).asHom := rfl
 
 /-- In the inherited labeling, the S-matrix is the principal submatrix on supported simples. -/
 theorem restrictRibbon_sMatrix (r : RibbonStructure C) (i j : SimpleClass S.Category) :
-    (S.restrictRibbon r).sMatrix k i j = r.sMatrix k (S.simpleEquiv i).1 (S.simpleEquiv j).1 := by
-  rw [RibbonStructure.sMatrix_apply k, r.sMatrix_apply k]
-  let z := (TensorCategory.unitEndEquiv (C := C) (k := k)).symm
-    (r.trace (doubleBraiding (S.simpleEquiv i).1.rep (S.simpleEquiv j).1.rep).hom)
-  apply (TensorCategory.unitEndEquiv (C := S.Category) (k := k)).symm_apply_eq.mpr
-  apply End.ext
-  apply S.property.ι.map_injective
-  change ((S.restrictRibbon r).trace (doubleBraiding i.rep j.rep).hom).asHom.hom = z • 𝟙 _
-  rw [restrictRibbon_trace]
-  change (r.trace (doubleBraiding i.rep.obj j.rep.obj).hom).asHom = _
-  rw [r.trace_doubleBraiding_iso (S.underlyingRepIso i).symm (S.underlyingRepIso j).symm]
-  exact congrArg End.asHom ((TensorCategory.unitEndEquiv (C := C) (k := k)).apply_symm_apply _).symm
+    (S.restrictRibbon r).sMatrix k i j = r.sMatrix k (S.simpleEquiv i).1 (S.simpleEquiv j).1 :=
+  TensorCategory.sMatrix_restrictTwist k r.θ S.property (fun _ => S.rightDual_mem)
+    i j _ _ (S.underlyingRepIso i).symm (S.underlyingRepIso j).symm
 
 /-- On a closed set of labels, modularity is equivalent to nonsingularity of the
 corresponding principal block of the ambient S-matrix. -/

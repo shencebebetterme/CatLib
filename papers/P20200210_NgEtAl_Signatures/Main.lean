@@ -51,12 +51,22 @@ open CatLib
 #check Signature.prod
 #check Signature.center
 #check Signature.cat_class
+#check Signature.algebraicCat_class
+#check Signature.algebraicCat_eq_cat
+#check Signature.algebraicCat_gauss
 #check Signature.superCat_class
 #check Signature.cat_eq_fp
 
 -- Section 4. Higher charges, the normalized transform and its kernel.
 #check FusionCenter.ribbon_galois_normalized_twists
-#check Signature.higher
+#check Signature.higherCentralCharge_natCast
+#check Signature.conjugate_gauss_norm
+#check Signature.normalized_gauss_torsion
+#check Signature.unique_vacuum
+#check Signature.vacuum_of_row
+#check Signature.integer_gauss_formula
+#check Signature.higher_integer_formula
+#check Signature.higher_algebraic_formula
 #check Signature.higher_formula
 #check Signature.higher_direct
 #check Signature.independent

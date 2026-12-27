@@ -13,6 +13,7 @@ public import CatLib.FusionCategory.EssentialImage
 public import CatLib.FusionCategory.Dimension.ModuleCategory
 public import CatLib.FusionCategory.Dimension.FPCharacter
 public import CatLib.TensorCategory.Unitary.PseudoUnitary
+public import CatLib.TensorCategory.GaussSum
 import CatLib.CategoryTheory.Semisimple.FiniteNaturalMaps
 
 /-! # Detecting the positive ribbon twist by a closed crossing
@@ -91,6 +92,13 @@ theorem positiveRibbon_iff : PositiveRibbon r ↔
   constructor
   · exact fun h i => ⟨_, fusionFPDim_rep_pos ℂ i, h i⟩
   · exact fun h => PivotalStructure.dimension_eq_fpDim_of_positive r.toBraidingTwist.toPivotal h
+
+/-- The unbundled positivity test agrees with the FP dimension condition
+for a ribbon structure. -/
+theorem isPositiveTwist_iff_positiveRibbon :
+    TensorCategory.IsPositiveTwist (RingHom.id ℂ) r.θ ↔ PositiveRibbon r := by
+  rw [TensorCategory.IsPositiveTwist, and_iff_right (r.premodular ℂ), positiveRibbon_iff]
+  simp only [RingHom.id_apply, ribbonScalarDim_rep, ribbonSimpleDimension]
 
 /-- The ribbon dimension at a simple scalar twist is `θ_X` times the closed crossing.
 This also holds for a pairing different from the chosen rigid structure. -/

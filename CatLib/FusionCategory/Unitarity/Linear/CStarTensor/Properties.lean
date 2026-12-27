@@ -3,6 +3,11 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 Additional results from quantum-topology, TensorCat.Unitary.CStarTensor.
 -/
+/-
+Copyright (c) 2026 shence.
+Authors: shence
+Created: 2026-12-26 19:26:20 +08:00
+-/
 module
 public import CatLib.FusionCategory.Unitarity.Linear.CStarTensor
 
@@ -29,6 +34,14 @@ Convention: as on the cited page, rigidity and simplicity of the unit are separa
 class IsCStarTensorCategory [MonoidalCategory C] : Prop extends AdmitsCStarNorm C, UnitaryMonoidalCategory C where
   monoidalPreadditive : MonoidalPreadditive C
   monoidalLinear : @MonoidalLinear ℂ _ C _ _ _ _ monoidalPreadditive
+
+omit [DaggerLinear C] in
+/-- Forget the choice of a compatible norm on the given monoidal dagger. -/
+theorem IsCStarTensorCategory.ofExisting [MonoidalCategory C]
+    [AdmitsCStarNorm C] [MonoidalPreadditive C] [MonoidalLinear ℂ C]
+    [UnitaryMonoidalCategory C] : IsCStarTensorCategory C where
+  monoidalPreadditive := inferInstance
+  monoidalLinear := inferInstance
 
 end Category
 

@@ -145,4 +145,27 @@ def exteriorHomEquiv (P X : C) (Q Y : D) :
     T.exteriorHomEquiv P X Q Y (f ⊗ₜ[k] g) = (J).map (f ×ₘ g) :=
   T.tensor.mapTensor_tmul f g
 
+/-- Full faithfulness of the universal extension makes the given
+bifunctor's canonical map on tensor products of Hom spaces bijective.
+No projectivity or semisimplicity is required. -/
+theorem mapTensor_bijective_of_fullyFaithful_lift
+    {A : Type (max (v+1) l)} [Category.{v} A] [Abelian A] [Linear k A]
+    (H : RightExactBilinearFunctor k C D A) (h : (T.lift H).obj.FullyFaithful)
+    (P X : C) (Q Y : D) : Function.Bijective (H.mapTensor P X Q Y) := by
+  let L := T.lift H
+  let : L.obj.Additive := rightExactFunctor_le_additiveFunctor _ _ _ L.property.1
+  let : L.obj.Linear k := L.property.2
+  let a := T.liftIso H
+  let e := T.exteriorHomEquiv P X Q Y ≪≫ₗ LinearEquiv.ofBijective (L.obj.mapLinearMap k)
+    h.homEquiv.bijective ≪≫ₗ Linear.homCongr k (a.app (P,Q)) (a.app (X,Y))
+  have eq : H.mapTensor P X Q Y = e.toLinearMap := by
+    apply TensorProduct.ext'
+    intro f g
+    simp only [RightExactBilinearFunctor.mapTensor_tmul, e, LinearEquiv.coe_coe,
+      LinearEquiv.trans_apply, exteriorHomEquiv_tmul, Linear.homCongr_apply]
+    change _ = (a.inv.app _ ≫ (T.tensor.obj ⋙ (T.lift H).obj).map (f ×ₘ g)) ≫ a.hom.app _
+    rw [Category.assoc, a.hom.naturality, Iso.inv_hom_id_app_assoc]
+  rw [eq]
+  exact e.bijective
+
 end CatLib.DeligneTensorProduct

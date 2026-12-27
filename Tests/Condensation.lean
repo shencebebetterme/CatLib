@@ -31,6 +31,22 @@ example (M N : LocalModules A) :
       (β_ M.obj.A N.obj.A).hom ≫ RightModules.tensorQuotient N.obj M.obj :=
   LocalModules.quotient_braiding A M N
 
+-- The quotient crossing is uniquely determined by the ambient braiding.
+example (M N : RightModules A) (m : IsLocalModule A M) (n : IsLocalModule A N) :
+    ∃! e : M ⊗ N ≅ N ⊗ M, RightModules.tensorQuotient M N ≫ e.hom.f =
+      (β_ M.A N.A).hom ≫ RightModules.tensorQuotient N M := by
+  refine ⟨RightModules.localCrossingIso M N m n,
+    RightModules.tensorQuotient_localCrossing M N m, fun e he => ?_⟩
+  apply Iso.ext
+  apply (rightModuleMonad A).forget.map_injective
+  exact (cancel_epi (RightModules.tensorQuotient M N)).mp
+    (he.trans (RightModules.tensorQuotient_localCrossing M N m).symm)
+
+example (M N : RightModules A) (r : Retract N M) (m : IsLocalModule A M) :
+    IsLocalModule A N := by
+  let : Mono r.i.f := inferInstanceAs (Mono (r.map (rightModuleMonad A).forget).i)
+  exact isLocalModule_of_mono r.i m
+
 example (t : BraidingTwist C) (h : t.θ.hom.app A = 𝟙 A) (M : LocalModules A) :
     (LocalModules.forget A).map ((LocalModules.twist A t h).θ.hom.app M) = t.θ.hom.app M.obj.A :=
   rfl
@@ -51,6 +67,23 @@ example (r : RibbonStructure C) (ht : r.θ.hom.app A = 𝟙 A) (M : LocalModules
     letI := h.1.1
     (LocalModules.forget A).map ((LocalModules.ribbon k A h r ht).θ.hom.app M) = r.θ.hom.app M.obj.A := by
   rfl
+end
+
+section
+variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
+  [BraidedCategory C] (A : C) [MonObj A] [IsCommMonObj A] (h : IsConnectedEtaleAlgebraObject k A)
+
+include h in
+example (M N : RightModules A) (dual : Nonempty (ExactPairing M N) ∨ Nonempty (ExactPairing N M))
+    (m : IsLocalModule A M) : IsLocalModule A N := by
+  let := RightModules.rigid k A h.1.2
+  let := RightModules.fusion k A h
+  rw [LocalModules.property_eq k A h] at m ⊢
+  rcases dual with p | p
+  · exact (LocalModules.simpleSupport k A h).property.prop_of_iso
+      (rightDualIso HasRightDual.exact p.some) ((LocalModules.simpleSupport k A h).rightDual_mem m)
+  · exact (LocalModules.simpleSupport k A h).property.prop_of_iso
+      (leftDualIso HasLeftDual.exact p.some) ((LocalModules.simpleSupport k A h).leftDual_mem m)
 end
 
 #print axioms CatLib.RightModules.monoidal
@@ -87,6 +120,17 @@ example (M : LocalModules A) :
     letI := LocalModules.braidedFusion k A h
     (LocalModules.lagrangianEquivalence k A h nd lag).functor.obj M =
       FGModuleCat.of k (𝟙_ (LocalModules A) ⟶ M) := rfl
+
+include nd in
+example :
+    letI := h.1.1
+    letI := RightModules.rigid k A h.1.2
+    letI := LocalModules.braidedFusion k A h
+    (TensorCategory.globalDim k C / TensorCategory.globalDim k (RightModules A)) ^ 2 =
+      TensorCategory.globalDim k C ↔ ∃ e : LocalModules A ≌ FGModuleCat.{v} k,
+      e.functor.Linear k ∧ Nonempty e.functor.Braided :=
+  (isLagrangianAlgebra_iff_intrinsicIndex k A h nd).symm.trans
+    (isLagrangianAlgebra_iff_local_vec k A h nd)
 end
 
 #print axioms CatLib.LocalModules.lagrangianEquivalenceBraided
@@ -113,6 +157,29 @@ example (lag : IsLagrangianAlgebra k A) (M : LocalModules A) :
     letI := LocalModules.braidedFusion k A h
     ∃ n : ℕ, Nonempty (M ≅ ⨁ fun _ : Fin n => 𝟙_ (LocalModules A)) :=
   (isLagrangianAlgebra_iff_local_units k A h nd).mp lag M
+
+-- Reversing both sides gives the convention of the wall category.
+set_option backward.isDefEq.respectTransparency false in
+example :
+    letI := h.1.1
+    letI := RightModules.rigid k A h.1.2
+    let H := (CentralCondensation.induction A).prod (LocalModules.centerEmbedding A) ⋙
+      tensor (Center (RightModules A))
+    ∃ m : H.Monoidal,
+    @TensorCategory.IsProdBraided C _ _ _ (LocalModules A) _ _ (reverseBraiding (LocalModules A))
+      (Center (RightModules A)) _ _ (reverseBraiding (Center (RightModules A))) H m := by
+  let := h.1.1
+  let := RightModules.rigid k A h.1.2
+  let H := (CentralCondensation.induction A).prod (LocalModules.centerEmbedding A) ⋙
+    tensor (Center (RightModules A))
+  have hb := (CentralCondensation.center_isDeligneProduct k A h nd).2
+  let mon {T : C × LocalModules A ⥤ Center (RightModules A)} {m : T.Monoidal}
+      (_ : @TensorCategory.IsProdBraided C _ _ (reverseBraiding C) (LocalModules A) _ _ _
+        (Center (RightModules A)) _ _ _ T m) := m
+  refine ⟨mon hb, ?_⟩
+  intro X Y M N
+  exact (CommSq.vert_inv (g := β_ (H.obj (Y,N)) (H.obj (X,M)))
+    (h := H.mapIso ((β_ X Y).symm.prod (β_ N M))) ⟨hb Y X N M⟩).w
 end LocalDimension
 
 section CenterDecomposition
@@ -354,3 +421,37 @@ end BraidedBaseChange
 
 #print axioms CatLib.RightModules.mapAlgebraMonoidal
 #print axioms CatLib.RightModules.mapAlgebraNegativeMonoidal
+
+#print axioms CatLib.TensorCategory.IsDeligneProduct.globalDim_eq_mul
+#print axioms CatLib.CentralCondensation.center_isDeligneProduct
+#print axioms CatLib.LocalModules.intrinsicDim
+#print axioms CatLib.isLagrangianAlgebra_iff_intrinsicIndex
+#print axioms CatLib.RightModules.ribbonScalarDim_eq_index
+#print axioms CatLib.RightModules.ribbonTrace_twist_eq_zero_of_not_local
+#print axioms CatLib.LocalModules.intrinsicDim_mul_sq_ribbonDim
+
+section Ribbon
+open CatLib.TensorCategory
+
+variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
+    {C : Type*} [Category* C] [BraidedFusionCategory k C]
+    (A : C) [MonObj A] (h : IsConnectedEtaleAlgebraObject k A)
+    (r : RibbonStructure C) (ht : r.θ.hom.app A = 𝟙 A)
+
+example (hm : r.IsModular k) (M : LocalModules A) (ε : ℤˣ) :
+    letI := LocalModules.braidedFusion k A h
+    let l := LocalModules.ribbon k A h r ht
+    let a := ribbonScalarDim k r.θ A
+    a ≠ 0 ∧ l.IsModular k ∧
+      ribbonScalarDim k l.θ M = ribbonScalarDim k r.θ M.obj.A / a ∧
+      premodularDim k l.θ = premodularDim k r.θ / a ^ 2 ∧
+      gaussSum k l.θ ε = gaussSum k r.θ ε / a := by
+  let := LocalModules.braidedFusion k A h
+  obtain ⟨hl, hd, hg⟩ := LocalModules.modularData k A h r ht hm
+  have e : ribbonScalarDim k r.θ A = FusionCenter.pivotalDimension k r.toPivotal A := by
+    rw [FusionCenter.ribbonScalarDim_eq_trace, FusionCenter.ribbonTrace_id_eq_pivotalDimension]
+  refine ⟨?_, hl, LocalModules.ribbonScalarDim_eq_div k A h r ht M, ?_, ?_⟩
+  · rw [e]; exact h.pivotalDimension_ne_zero r ht
+  · rw [e]; exact hd
+  · rw [e]; exact hg ε
+end Ribbon

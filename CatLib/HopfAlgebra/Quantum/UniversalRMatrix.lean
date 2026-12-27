@@ -6,6 +6,7 @@ Created: 2026-12-07 16:48:57 +08:00
 module
 
 public import CatLib.HopfAlgebra.Coalgebra
+public import CatLib.HopfAlgebra.Ribbon.Laws
 public import CatLib.HopfAlgebra.Quantum.QuasiHopf
 
 /-! # Normalized twists, universal R-matrices, and ribbon elements
@@ -105,27 +106,123 @@ section Hopf
 
 variable (k H : Type*) [Field k] [Ring H] [HopfAlgebra k H]
 
-/-- A quasitriangular structure on `H` (§8.3.1). The invertible universal
-R-matrix satisfies the two hexagons and conjugates Δ to its opposite. The
-bijective antipode records the book's convention from Definition 5.3.10. -/
+/-- Bundle the invertible tensor with the universal R-matrix predicate (§8.3.1).
+Bijectivity of the antipode is a consequence, even in infinite dimension. -/
 structure QuasitriangularStructure where
-  /-- The antipode of the underlying Mathlib Hopf algebra is bijective. -/
-  antipode_bijective : HasBijectiveAntipode k H
-  /-- The universal R-matrix is a unit in the tensor-square algebra. -/
+  /-- The R-matrix as a unit in the tensor-square algebra. -/
   R : (H ⊗[k] H)ˣ
-  /-- The first hexagon is `(Δ ⊗ id)(R) = R₁₃ R₂₃`. -/
-  delta_first : TensorLeg.deltaFirst (Bialgebra.comulAlgHom k H) R.val =
-    TensorLeg.outerTwo R.val * TensorLeg.lastTwo R.val
-  /-- The second hexagon is `(id ⊗ Δ)(R) = R₁₃ R₁₂`. -/
-  delta_last : TensorLeg.deltaLast (Bialgebra.comulAlgHom k H) R.val =
-    TensorLeg.outerTwo R.val * TensorLeg.firstTwo R.val
-  /-- The opposite coproduct is conjugate to the given one by `R`. -/
-  intertwines (h : H) : Algebra.TensorProduct.comm k H H (Coalgebra.comul h) =
-    R.val * Coalgebra.comul h * (R⁻¹).val
+  /-- The hexagons and the intertwining law. -/
+  universalRMatrix : Hopf.IsUniversalRMatrix k R.val
 
 namespace QuasitriangularStructure
 
 variable {k H}
+
+theorem antipode_bijective (q : QuasitriangularStructure k H) : HasBijectiveAntipode k H :=
+  q.universalRMatrix.antipode_bijective
+
+/-- Bundle a universal R-matrix without changing the underlying tensor. -/
+def ofUniversalRMatrix {R : H ⊗[k] H} (h : Hopf.IsUniversalRMatrix k R) :
+    QuasitriangularStructure k H :=
+  ⟨h.isUnit.unit, h⟩
+
+@[simp] theorem ofUniversalRMatrix_val {R : H ⊗[k] H} (h : Hopf.IsUniversalRMatrix k R) :
+    (ofUniversalRMatrix h).R.val = R := rfl
+
+theorem exists_of_universalRMatrix {R : H ⊗[k] H} (h : Hopf.IsUniversalRMatrix k R) :
+    ∃ q : QuasitriangularStructure k H, q.R.val = R :=
+  ⟨ofUniversalRMatrix h, rfl⟩
+
+@[ext] theorem ext_val {p q : QuasitriangularStructure k H} (h : p.R.val = q.R.val) : p = q := by
+  cases p
+  cases q
+  cases Units.ext h
+  rfl
+
+@[simp] theorem ofUniversalRMatrix_universalRMatrix (q : QuasitriangularStructure k H) :
+    ofUniversalRMatrix q.universalRMatrix = q :=
+  ext_val rfl
+
+/-- The bundled and predicate presentations classify the same tensors. -/
+def universalRMatrixEquiv :
+    QuasitriangularStructure k H ≃ {R : H ⊗[k] H // Hopf.IsUniversalRMatrix k R} where
+  toFun q := ⟨q.R.val, q.universalRMatrix⟩
+  invFun R := ofUniversalRMatrix R.2
+  left_inv := ofUniversalRMatrix_universalRMatrix
+  right_inv _ := Subtype.ext rfl
+
+/-! The universal predicate associates the tensor cube to the left.
+The twist and representation formulas associate it to the right. -/
+section Hexagons
+open Coalgebra
+set_option backward.isDefEq.respectTransparency false
+local notation "E" => Algebra.TensorProduct.assoc k k k H H H
+
+private theorem assoc_leg12 (R : H ⊗[k] H) : E (Hopf.leg12 k R) = TensorLeg.firstTwo R := by
+  induction R with
+  | tmul x y => rfl
+  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
+
+private theorem assoc_leg13 (R : H ⊗[k] H) : E (Hopf.leg13 k R) = TensorLeg.outerTwo R := by
+  induction R with
+  | tmul x y => rfl
+  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
+
+private theorem assoc_leg23 (R : H ⊗[k] H) : E (Hopf.leg23 k R) = TensorLeg.lastTwo R := by
+  induction R with
+  | tmul x y => rfl
+  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
+
+theorem comul_fst_iff (R : H ⊗[k] H) :
+    (comul (R := k) (A := H)).rTensor H R = Hopf.leg13 k R * Hopf.leg23 k R ↔
+    TensorLeg.deltaFirst (Bialgebra.comulAlgHom k H) R =
+      TensorLeg.outerTwo R * TensorLeg.lastTwo R := by
+  rw [← (E).injective.eq_iff, map_mul, assoc_leg13, assoc_leg23]
+  rfl
+
+theorem comul_snd_iff (R : H ⊗[k] H) :
+    (TensorProduct.assoc k H H H).symm ((comul (R := k) (A := H)).lTensor H R) =
+      Hopf.leg13 k R * Hopf.leg12 k R ↔
+    TensorLeg.deltaLast (Bialgebra.comulAlgHom k H) R =
+      TensorLeg.outerTwo R * TensorLeg.firstTwo R := by
+  rw [← (E).injective.eq_iff, map_mul, assoc_leg13, assoc_leg12]
+  change E ((E).symm _) = _ ↔ _
+  rw [AlgEquiv.apply_symm_apply]
+  rfl
+
+/-- Construct a quasitriangular structure from the right-associated hexagons. -/
+def ofHexagons (R : (H ⊗[k] H)ˣ)
+    (first : TensorLeg.deltaFirst (Bialgebra.comulAlgHom k H) R.val =
+      TensorLeg.outerTwo R.val * TensorLeg.lastTwo R.val)
+    (last : TensorLeg.deltaLast (Bialgebra.comulAlgHom k H) R.val =
+      TensorLeg.outerTwo R.val * TensorLeg.firstTwo R.val)
+    (intertwines : ∀ h : H, Algebra.TensorProduct.comm k H H (comul h) =
+      R.val * comul h * (R⁻¹).val) : QuasitriangularStructure k H where
+  R := R
+  universalRMatrix := {
+    isUnit := R.isUnit
+    comul_fst := (comul_fst_iff _).mpr first
+    comul_snd := (comul_snd_iff _).mpr last
+    mul_comul x := by
+      change _ = Algebra.TensorProduct.comm k H H (comul x) * R.val
+      rw [intertwines, mul_assoc, Units.inv_mul, mul_one] }
+
+variable (q : QuasitriangularStructure k H)
+
+theorem delta_first : TensorLeg.deltaFirst (Bialgebra.comulAlgHom k H) q.R.val =
+    TensorLeg.outerTwo q.R.val * TensorLeg.lastTwo q.R.val :=
+  (comul_fst_iff _).mp q.universalRMatrix.comul_fst
+
+theorem delta_last : TensorLeg.deltaLast (Bialgebra.comulAlgHom k H) q.R.val =
+    TensorLeg.outerTwo q.R.val * TensorLeg.firstTwo q.R.val :=
+  (comul_snd_iff _).mp q.universalRMatrix.comul_snd
+
+theorem intertwines (x : H) : Algebra.TensorProduct.comm k H H (comul x) =
+    q.R.val * comul x * (q.R⁻¹).val := by
+  rw [q.universalRMatrix.mul_comul, mul_assoc, Units.mul_inv, mul_one]
+  rfl
+
+end Hexagons
 
 /-- The flipped R-matrix as a unit of the same tensor-square algebra. -/
 def flipped (q : QuasitriangularStructure k H) : (H ⊗[k] H)ˣ :=
@@ -135,41 +232,81 @@ def flipped (q : QuasitriangularStructure k H) : (H ⊗[k] H)ˣ :=
 def IsTriangular (q : QuasitriangularStructure k H) : Prop :=
   q.R⁻¹ = q.flipped
 
+theorem triangular_iff (q : QuasitriangularStructure k H) :
+    q.IsTriangular ↔ Hopf.IsTriangular k q.R.val := by
+  constructor
+  · intro h
+    refine ⟨q.universalRMatrix, ?_⟩
+    change q.flipped.val * q.R.val = 1
+    rw [← h, Units.inv_mul]
+  · intro h
+    apply Units.ext
+    have e : q.flipped.val * q.R.val = 1 := h.flip_mul
+    exact (one_mul _).symm.trans (by rw [← e, mul_assoc, Units.mul_inv, mul_one])
+
 /-- For a cocommutative Hopf algebra, `1 ⊗ 1` is a universal R-matrix (§8.3.4). -/
-def ofCocommutative [Coalgebra.IsCocomm k H] (hS : HasBijectiveAntipode k H) :
-    QuasitriangularStructure k H where
-  antipode_bijective := hS
-  R := 1
-  delta_first := by simp
-  delta_last := by simp
-  intertwines h := by
+def ofCocommutative [Coalgebra.IsCocomm k H] : QuasitriangularStructure k H :=
+  ofHexagons 1 (by simp) (by simp) fun h => by
     simp only [Units.val_one, inv_one, one_mul, mul_one]
     exact Coalgebra.comm_comul k h
 
 /-- The universal R-matrix `1 ⊗ 1` satisfies the triangularity equation. -/
-theorem ofCocommutative_isTriangular [Coalgebra.IsCocomm k H] (hS : HasBijectiveAntipode k H) :
-    (ofCocommutative hS).IsTriangular := by simp [IsTriangular, flipped, ofCocommutative]
+theorem ofCocommutative_isTriangular [Coalgebra.IsCocomm k H] :
+    (ofCocommutative (k := k) (H := H)).IsTriangular := by
+  simp [IsTriangular, flipped, ofCocommutative, ofHexagons]
 
-/-- A ribbon element for `q` (§8.11.1) is a central unit `v` fixed by the
-antipode whose coproduct is `(v ⊗ v)(R₂₁ R)⁻¹`. -/
+/-- A ribbon element for `q` (§8.11.1), with its inverse available as a unit. -/
 structure RibbonElement (q : QuasitriangularStructure k H) where
   /-- The ribbon element is invertible in `H`. -/
   v : Hˣ
-  /-- Multiplication by `v` commutes with every algebra element. -/
-  central (h : H) : Commute v.val h
-  /-- Formula for the coproduct of the ribbon element. -/
-  comul_eq : Coalgebra.comul v.val = (v.val ⊗ₜ[k] v.val) * ((q.flipped * q.R)⁻¹).val
-  /-- The antipode fixes the ribbon element. -/
-  antipode_eq : HopfAlgebra.antipode k v.val = v.val
+  /-- The ribbon identities for the underlying element. -/
+  isRibbonElement : Hopf.IsRibbonElement k q.R.val v.val
+
+variable {q : QuasitriangularStructure k H}
+
+theorem RibbonElement.central (r : q.RibbonElement) (h : H) : Commute r.v.val h :=
+  r.isRibbonElement.central h
+
+theorem RibbonElement.antipode_eq (r : q.RibbonElement) : HopfAlgebra.antipode k r.v.val = r.v.val :=
+  r.isRibbonElement.antipode_eq
+
+theorem RibbonElement.comul_eq (r : q.RibbonElement) :
+    Coalgebra.comul r.v.val = (r.v.val ⊗ₜ[k] r.v.val) * ((q.flipped * q.R)⁻¹).val := by
+  have e : Coalgebra.comul (R := k) r.v.val * (q.flipped * q.R).val = r.v.val ⊗ₜ[k] r.v.val :=
+    r.isRibbonElement.comul_mul
+  rw [← e, mul_assoc, Units.mul_inv, mul_one]
+
+/-- The short EGNO axioms suffice. The counit and square laws follow from them. -/
+def RibbonElement.ofLaws (v : Hˣ) (central : ∀ h : H, Commute v.val h)
+    (comul_eq : Coalgebra.comul v.val = (v.val ⊗ₜ[k] v.val) * ((q.flipped * q.R)⁻¹).val)
+    (antipode_eq : HopfAlgebra.antipode k v.val = v.val) : q.RibbonElement := by
+  refine ⟨v, q.universalRMatrix.isRibbonElement_of_antipode_eq v.isUnit
+    (fun x => (central x).eq) ?_ antipode_eq⟩
+  change Coalgebra.comul (R := k) v.val * (q.flipped * q.R).val = _
+  rw [comul_eq, mul_assoc, Units.inv_mul, mul_one]
+
+def ofIsRibbonElement (q : QuasitriangularStructure k H) {v : H}
+    (h : Hopf.IsRibbonElement k q.R.val v) : q.RibbonElement :=
+  ⟨h.isUnit_ribbon.unit, h⟩
+
+@[ext] theorem RibbonElement.ext_val {r s : q.RibbonElement} (h : r.v.val = s.v.val) : r = s := by
+  cases r
+  cases s
+  congr
+  exact Units.ext h
+
+def ribbonEquiv (q : QuasitriangularStructure k H) :
+    q.RibbonElement ≃ {v : H // Hopf.IsRibbonElement k q.R.val v} where
+  toFun r := ⟨r.v.val, r.isRibbonElement⟩
+  invFun v := q.ofIsRibbonElement v.2
+  left_inv _ := RibbonElement.ext_val rfl
+  right_inv _ := Subtype.ext rfl
 
 /-- Every triangular Hopf algebra has the ribbon element `v = 1` (§8.11.3(i)). -/
-def ribbonOne (q : QuasitriangularStructure k H) (h : q.IsTriangular) : q.RibbonElement where
-  v := 1
-  central _ := Commute.one_left _
-  comul_eq := by
-    have : q.flipped * q.R = 1 := by rw [← h, inv_mul_cancel]
-    simp [this, ← Algebra.TensorProduct.one_def]
-  antipode_eq := by simp
+def ribbonOne (q : QuasitriangularStructure k H) (h : q.IsTriangular) : q.RibbonElement := by
+  refine RibbonElement.ofLaws 1 (fun _ => Commute.one_left _) ?_ (by simp)
+  have : q.flipped * q.R = 1 := by rw [← h, inv_mul_cancel]
+  simp [this, ← Algebra.TensorProduct.one_def]
 
 end QuasitriangularStructure
 end Hopf

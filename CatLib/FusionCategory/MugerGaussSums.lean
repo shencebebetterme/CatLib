@@ -6,10 +6,7 @@ Created: 2026-12-26 18:48:54 +08:00
 module
 
 public import CatLib.FusionCategory.MugerModular
-public import CatLib.Modular.IntegerGaussSumOver
-public import CatLib.Modular.ProjectiveCongruenceOver
-import CatLib.QuantumTopology.Muger
-import CatLib.QuantumTopology.DeligneMoments
+public import CatLib.Modular.DeligneProduct
 
 /-! # Higher Gauss sums under Müger decomposition
 
@@ -47,31 +44,25 @@ theorem muger_sum_twist_dimension {M : Type*} [AddCommMonoid M] (f : k → k →
       ∑ i : SimpleClass S.Category, ∑ j : SimpleClass S.centralizer.Category,
         f (twistScalar k s i * twistScalar k t j)
           (ribbonSimpleDimensionOver k s i * ribbonSimpleDimensionOver k t j) := by
-  exact QuantumTopology.sumDeligne (k := k) (T := S.multiplication) s t r
-    (QuantumTopology.premodularFactorization S r hs)
-    (QuantumTopology.productBraided S.property S.centralizer.property (QuantumTopology.centralizer_eq S))
-    (S.multiplication_restrictTwist r) f
+  exact (S.isDeligneProduct_multiplication_of_modular r hs).sum_twist_dimension
+    s t r S.isProdBraided_multiplication (S.multiplication_restrictTwist r) f
 
 /-- Exact common period of the simple twists after Müger splitting. -/
 theorem muger_twistLevel :
     ribbonTwistLevelOver k r = Nat.lcm (ribbonTwistLevelOver k s) (ribbonTwistLevelOver k t) := by
-  exact QuantumTopology.levelDeligne (k := k) (T := S.multiplication) s t r
-    (QuantumTopology.premodularFactorization S r hs)
-    (QuantumTopology.productBraided S.property S.centralizer.property (QuantumTopology.centralizer_eq S))
-    (S.multiplication_restrictTwist r)
+  exact (S.isDeligneProduct_multiplication_of_modular r hs).ribbonTwistLevelOver_eq_lcm
+    s t r (S.multiplication_restrictTwist r)
 
 /-- Both signs and all higher integer indices. -/
 theorem muger_integerGaussSum (n : ℤ) :
     integerGaussSumOver k r n = integerGaussSumOver k s n * integerGaussSumOver k t n := by
-  exact QuantumTopology.gaussDeligne (k := k) (T := S.multiplication) s t r
-    (QuantumTopology.premodularFactorization S r hs)
-    (QuantumTopology.productBraided S.property S.centralizer.property (QuantumTopology.centralizer_eq S))
-    (S.multiplication_restrictTwist r) n
+  exact (S.isDeligneProduct_multiplication_of_modular r hs).integerGaussSumOver_eq_mul
+    s t r S.isProdBraided_multiplication (S.multiplication_restrictTwist r) n
 
 theorem muger_gaussSums :
     positiveGaussSum k r = positiveGaussSum k s * positiveGaussSum k t ∧
       negativeGaussSum k r = negativeGaussSum k s * negativeGaussSum k t :=
-  ⟨by simpa only [integerGaussSumOver_one] using S.muger_integerGaussSum r hs 1,
-    by simpa only [integerGaussSumOver_neg_one] using S.muger_integerGaussSum r hs (-1)⟩
+  (S.isDeligneProduct_multiplication_of_modular r hs).gaussSums_eq_mul
+    s t r S.isProdBraided_multiplication (S.multiplication_restrictTwist r)
 
 end CatLib.ClosedSimpleClasses

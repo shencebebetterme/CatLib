@@ -5,6 +5,7 @@ Created: 2026-12-19 04:04:38 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Unitarity.Lifting.LatticeExample
 public import CatLib.FusionCategory.Unitarity.Equivalences
 public import CatLib.FusionCategory.Unitarity.ModuleEquivalences
 public import CatLib.FusionCategory.Unitarity.Polar.Semisimple
@@ -14,7 +15,7 @@ public import CatLib.FusionCategory.Unitarity.EquivalenceGroupoid.Inverse
 /-! # Uniqueness of unitary structure for unitarizable fusion categories
 
 David Reutter, arXiv:1906.09710v2. The finite proofs use powers of
-positive squares and finiteness of isomorphism classes.
+positive squares and averaging of logarithms of positive cocycles.
 -/
 
 open CatLib CatLib.Unitary
@@ -50,6 +51,8 @@ open CatLib CatLib.Unitary
 #check of_tensor
 #check unitary_model
 #check Unitary.equivalence
+#check Unitary.replace_equivalence
+#check Unitary.unique_over
 
 -- Section 2.3. Theorem 2.
 #check finite_monoidalTransformations
@@ -60,6 +63,7 @@ open CatLib CatLib.Unitary
 
 -- Section 2.4. Theorem 5.
 #check braided_equivalence
+#check replace_braided_equivalence
 
 -- Module categories. Theorem 8.
 #check Modules.DaggerAction
@@ -72,6 +76,8 @@ open CatLib CatLib.Unitary
 #check Modules.boundary_normal
 #check Modules.boundary_commute
 #check Modules.normalize
+#check IsModuleNatTrans.iff_oplax
+#check Modules.replace_equivalence
 #check Modules.equivalence
 
 -- Sections 1.4–2.1. Polar decomposition and the arbitrary semisimple case.
@@ -104,6 +110,13 @@ open CatLib CatLib.Unitary
 #check dagger_model_unique
 #check semisimple_polar
 #check semisimple_equivalence
+#check positiveRepresentative_iff
+#check polar_representatives
+
+-- Remark 2.5. The lattice twist and the obstruction for abelian gradings.
+#check CatLib.TensorCategory.VecG.infinite_simpleClass
+#check CatLib.TensorCategory.VecG.unitarizable_iff
+#check CatLib.TensorCategory.VecG.lattice_obstruction
 
 -- Automatic unitarity for Corollary 6. Galindo, Theorem 3.2.
 #check order_bound

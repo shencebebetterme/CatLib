@@ -45,17 +45,13 @@ theorem ribbonTrace_tensorUnit (r : RibbonStructure C) :
     ribbonTrace k r (𝟙_ C) (𝟙 _) = 1 := by
   exact (congrArg (TensorCategory.unitEndEquiv (k := k) (C := C)).symm (ribbonTrace_id_unit r)).trans (map_one _)
 
-/-- Schur's lemma expresses the twist on a simple as a scalar. -/
-def twistScalar (r : RibbonStructure C) (i : SimpleClass C) : k :=
-  (AlgEquiv.ofBijective (Algebra.ofId k (End i.rep)) (split_of_isAlgClosed C k i.rep)).symm
-    (End.of (r.θ.hom.app i.rep))
+/-- The categorical twist scalar evaluated on a simple representative. -/
+abbrev twistScalar (r : RibbonStructure C) (i : SimpleClass C) : k :=
+  TensorCategory.twistScalar k r.θ i.rep
 
 theorem twistScalar_smul_id (r : RibbonStructure C) (i : SimpleClass C) :
-    twistScalar k r i • 𝟙 i.rep = r.θ.hom.app i.rep := by
-  let E := AlgEquiv.ofBijective (Algebra.ofId k (End i.rep)) (split_of_isAlgClosed C k i.rep)
-  have h := E.apply_symm_apply (End.of (r.θ.hom.app i.rep))
-  change (algebraMap k (End i.rep)) (twistScalar k r i) = _ at h
-  simpa [Algebra.algebraMap_eq_smul_one] using congrArg End.asHom h
+    twistScalar k r i • 𝟙 i.rep = r.θ.hom.app i.rep :=
+  endScalar_smul_id_eq (split_of_isAlgClosed C k i.rep) _
 
 /-- Triviality of the twist on an object forces triviality on each of its
 simple constituents, detected by a nonzero multiplicity. -/
@@ -71,10 +67,13 @@ theorem twistScalar_eq_one_of_occurs (r : RibbonStructure C) (Y : C)
 
 /-- Passing to the Schur scalar preserves finite order. -/
 theorem twistScalar_isOfFinOrder (r : RibbonStructure C) (i : SimpleClass C)
-    (hi : IsOfFinOrder (End.of (r.θ.hom.app i.rep))) : IsOfFinOrder (twistScalar k r i) :=
-  MonoidHom.isOfFinOrder
-    (AlgEquiv.ofBijective (Algebra.ofId k (End i.rep))
-      (split_of_isAlgClosed C k i.rep)).symm.toMonoidHom hi
+    (hi : IsOfFinOrder (End.of (r.θ.hom.app i.rep))) : IsOfFinOrder (twistScalar k r i) := by
+    let E := RingEquiv.ofBijective (algebraMap k (End i.rep)) (split_of_isAlgClosed C k i.rep)
+    have eq : E (twistScalar k r i) = End.of (r.θ.hom.app i.rep) := by
+      apply End.ext
+      exact (algebraMap_end_apply _ _).trans (twistScalar_smul_id k r i)
+    rw [← eq] at hi
+    simpa using MonoidHom.isOfFinOrder E.symm.toMonoidHom hi
 
 omit [IsAlgClosed k] in
 private theorem trace_simple_sum (r : RibbonStructure C) (a : 𝟭 C ⟶ 𝟭 C)

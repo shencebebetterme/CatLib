@@ -5,6 +5,7 @@ Created: 2026-12-10 18:17:53 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.Pivotal.ProjectedUnit
 public import CatLib.TensorCategory.Pivotal.TraceIdentities
 public import CatLib.TensorCategory.Pivotal.PivotalDimension
 public import CatLib.TensorCategory.Pivotal.Restriction
@@ -93,6 +94,10 @@ braiding. Their compatibility controls the trace and duality of a ribbon categor
 #check CatLib.RibbonStructure.drinfeldIso_inv_dual
 
 /-! ## The trace quotient -/
+
+-- The negligible quotient of an additive spherical category remains
+-- additive spherical and has a nondegenerate trace pairing.
+#check CategoryTheory.IsAdditiveSpherical.negligible_quotient
 
 -- A morphism `f : X ⟶ Y` is negligible if every closure `trace (f ≫ g)`
 -- vanishes. Two parallel maps agree in the quotient precisely when their

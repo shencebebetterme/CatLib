@@ -43,6 +43,18 @@ namespace PlanarPivotal
 
 variable (P : PlanarPivotal B) {a b : B} {f : a ⟶ b}
 
+/-- The chosen units of equal 1-morphisms. -/
+theorem adj_unit_congr {a b : B} {q q' : a ⟶ b} (h : q = q') :
+    (P.adj q).unit = (P.adj q').unit ≫ eqToHom (by rw [h]) := by
+  subst h
+  simp
+
+/-- The chosen counits of equal 1-morphisms. -/
+theorem adj_counit_congr {a b : B} {q q' : a ⟶ b} (h : q = q') :
+    (P.adj q).counit = eqToHom (by rw [h]) ≫ (P.adj q').counit := by
+  subst h
+  simp
+
 def leftTrace (α : f ⟶ f) : 𝟙 a ⟶ 𝟙 a :=
   (P.adj f).unit ≫ α ▷ P.dual f ≫ eqToHom (congrArg (· ≫ P.dual f) (P.dual_dual f).symm) ≫
     (P.adj (P.dual f)).counit

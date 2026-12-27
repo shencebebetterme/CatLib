@@ -133,8 +133,8 @@ def psi : unitary →+ Additive (Aut → Roots) where
 
 theorem psi_eval {x : unitary} {X : Model ℂ} [Fintype (SimpleClass X.C)]
     {r : RibbonStructure X.C} (hr : PositiveRibbon r) (e : classOf X = x.val)
-    (σ : Aut) (n : ℕ) (act : ∀ i, σ (twistScalar ℂ r i) = twistScalar ℂ r i ^ n) :
-    scalar ((psi x).toMul σ) = higher r n := by
+    (σ : Aut) (n : ℤ) (act : ∀ i, σ (twistScalar ℂ r i) = twistScalar ℂ r i ^ n) :
+    scalar ((psi x).toMul σ) = higherCentralCharge r n := by
   obtain ⟨γ,hγ⟩ := IsAlgClosed.exists_pow_nat_eq (multiplicativeCentralCharge r)
     (by decide : 0 < (3:ℕ))
   have eq : scalar (invariants x).1 = multiplicativeCentralCharge r := charge_eq hr e

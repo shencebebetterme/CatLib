@@ -10,7 +10,7 @@ public import CatLib.CategoryTheory.Abelian.DeligneProduct.FirstVariable
 public import CatLib.CategoryTheory.Abelian.DeligneProduct.Simples
 public import CatLib.TensorCategory.Pivotal.CyclicTrace
 public import CatLib.TensorCategory.Pivotal.HaarDecomposition
-public import CatLib.TensorCategory.DeligneProductPremodular
+public import CatLib.CategoryTheory.Abelian.DeligneProduct.Solvable.Fusion
 public import CatLib.TensorCategory.LocalModule.FreeMonodromy
 public import CatLib.TensorCategory.MugerCenterSimple
 public import CatLib.Models.GradedVec.Scalar.Braided.Laws
@@ -131,7 +131,7 @@ simple and transparent, hence isomorphic to the unit objects. -/
 theorem hasTrivialMugerCenter_of_isDeligneProduct [AdmitsFusion k C] [AdmitsFusion k D]
     (hT : IsDeligneProduct k T) (hb : IsProdBraided T) (hC : HasTrivialMugerCenter C)
     (hD : HasTrivialMugerCenter D) : HasTrivialMugerCenter E := by
-  have hE : AdmitsFusion k E := isFusion_of_isDeligneProduct hT
+  have hE : AdmitsFusion k E := hT.isFusion
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := D)
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := E)

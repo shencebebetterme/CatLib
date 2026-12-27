@@ -51,7 +51,7 @@ theorem exists_iso_of_conjCoend {Z : Centralizer C} (s : Z.Structure)
         (w V.1).hom ≫ r = actionOfBraiding K V.2 →
           e.hom.app V.1 ≫ r = actionOfBraiding Z.conjCoend V.2 := by
   refine ⟨MonadIso.mk (NatIso.ofComponents (fun V => cmp Z.conjCoend K V ≪≫ w V)
-    fun {V W} f => ?_) (fun V => ?_) (fun V => ?_), ⟨fun V W => ?_, ?_⟩, fun X Y => ?_,
+    fun {V W} f => ?_) (fun V => ?_) (fun V => ?_), ⟨?_, fun V W => ?_⟩, fun X Y => ?_,
     fun V => rfl, fun V r hr => ?_⟩
   · show Z.map f ≫ cmpHom Z.conjCoend K W ≫ (w W).hom =
       (cmpHom Z.conjCoend K V ≫ (w V).hom) ≫ M.map f
@@ -66,13 +66,13 @@ theorem exists_iso_of_conjCoend {Z : Centralizer C} (s : Z.Structure)
     simp only [Category.assoc]
     erw [cmp_natural_assoc Z.conjCoend K (w V).hom]
     simp only [hμ, Category.assoc]
+  · show (cmpHom Z.conjCoend K (𝟙_ C) ≫ (w (𝟙_ C)).hom) ≫ _ = s.ε
+    rw [Category.assoc, ← hε, ε_eq, comulUnit_cmp]
   · show (cmpHom Z.conjCoend K (V ⊗ W) ≫ (w (V ⊗ W)).hom) ≫ _ =
       s.δ V W ≫ ((cmpHom Z.conjCoend K V ≫ (w V).hom) ⊗ₘ (cmpHom Z.conjCoend K W ≫ (w W).hom))
     rw [δ_eq, ← MonoidalCategory.tensorHom_comp_tensorHom, ← Category.assoc (comul _ V W),
       comul_cmp]
     simp only [Category.assoc, hδ]
-  · show (cmpHom Z.conjCoend K (𝟙_ C) ≫ (w (𝟙_ C)).hom) ≫ _ = s.ε
-    rw [Category.assoc, ← hε, ε_eq, comulUnit_cmp]
   · show s.rMatrix X Y ≫
       ((cmpHom Z.conjCoend K Y ≫ (w Y).hom) ⊗ₘ (cmpHom Z.conjCoend K X ≫ (w X).hom)) = _
     rw [← MonoidalCategory.tensorHom_comp_tensorHom, rMatrix_eq, ← Category.assoc]

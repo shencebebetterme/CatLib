@@ -5,8 +5,7 @@ Created: 2026-12-24 00:09:10 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Center.IdentityAut
-public import CatLib.Models.FiniteGroupRepresentations.UniversalGrading
+public import CatLib.FusionCategory.Grading.InvertibleCharacters
 public import CatLib.FusionCategory.Grading.TensorOrder
 
 /-! # Simple generators and invertibles in nondegenerate braided categories -/
@@ -23,11 +22,13 @@ local notation "U" => fusionUniversalGradingGroup k C
 variable (nd : IsMugerNondegenerate C)
 
 include nd in
-/-- The choice of self-duality of the finite abelian universal group
+/-- The choice of self-duality of the finite abelian group of invertibles
 makes this identification noncanonical. -/
 theorem universal_invertibles : Nonempty (U ≃* (Skeleton C)ˣ) := by
-  obtain ⟨e⟩ := FiniteGroupRepresentations.universal_aut k C
-  exact ⟨e.trans (TensorIdentityAut.monodromyEquiv k nd).symm⟩
+  let := FusionCategory.simpleUnit (C := C) k
+  let := finite_tensorUnits (C := C)
+  obtain ⟨d⟩ := CommGroup.monoidHom_mulEquiv_of_hasEnoughRootsOfUnity (Skeleton C)ˣ k
+  exact ⟨((fusionUniversalGrading_isUniversal k C).invertibleCharacterEquiv nd).trans d⟩
 
 include nd in
 /-- Natale 4.9(i), with nondegeneracy alone in place of a modular structure. -/

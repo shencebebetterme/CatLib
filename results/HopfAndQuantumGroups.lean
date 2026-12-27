@@ -12,7 +12,8 @@ public import CatLib.HopfAlgebra.Exponent.Dimension
 public import CatLib.HopfAlgebra.HigherIndicators.Second
 public import CatLib.HopfAlgebra.PrimeDimensionClassification
 public import CatLib.HopfAlgebra.QuantumDouble.SemisimpleRibbon
-public import CatLib.QuantumTopology.DoubleMonad
+public import CatLib.HopfAlgebra.QuantumDouble.SimpleDimension
+public import CatLib.HopfAlgebra.DoubleCenter.CentralComparison
 public import CatLib.TensorCategory.Center.CentralMonad
 public import CatLib.HopfAlgebra.GrouplikeLines
 public import CatLib.HopfAlgebra.SubalgebraFreeness
@@ -163,9 +164,10 @@ because the representations are left modules.
 #check CatLib.HopfDouble.finiteCenter
 #check CatLib.HopfDouble.finiteDouble
 #check CatLib.HopfDouble.Centralizer.central_quasitriangular
-#check CatLib.InductionMonad.fusion
-#check CatLib.InductionMonad.comparison_strict
-#check CatLib.InductionMonad.matrix_app
+#check Hopf.FDRep.inductionMonad_fusion
+#check Hopf.FDRep.inductionComparison_strict
+#check Hopf.FDRep.inductionMatrix_app
+#check Hopf.FDRep.inductionMatrix_normalized
 #check CatLib.QuantumDouble.induction_hopf
 #check CatLib.QuantumDouble.central_iso_induction
 

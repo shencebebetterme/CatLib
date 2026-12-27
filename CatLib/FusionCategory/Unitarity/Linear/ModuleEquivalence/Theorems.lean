@@ -16,7 +16,7 @@ A linear module equivalence is conjugate to a module dagger functor. The endomor
 measure the failure of its lineators to be unitary form a positive cocycle of the action; its
 logarithm is an additive cocycle, hence a coboundary by averaging over the acting fusion
 category, and conjugating by the exponential of a primitive makes the equivalence unitary. The
-files with these steps are `CatLib.FusionCategory/Lemmas/CatLib.TensorCategory/Unitarise/Action*.lean`.
+proofs are in the action modules of `CatLib.FusionCategory.Unitarity.Lifting`.
 -/
 
 universe v₀ u₀ v₁ u₁ v₂ u₂
@@ -50,26 +50,12 @@ theorem exists_moduleIso_isUnitaryModuleEquivalence_proved {C : Type u₀} [Cate
     [IsUnitaryModuleCategory C N] :
     (∀ (F : M ⥤ N) [F.LeftLinear C] [F.Additive] [F.Linear ℂ] [F.IsEquivalence],
       ∃ (G : M ⥤ N) (_ : G.LeftLinear C) (η : F ≅ G),
-        IsUnitaryModuleEquivalence C G ∧ NatTrans.IsLeftModuleTransformation C η.hom) ∧
+        IsUnitaryModuleEquivalence C G ∧ IsModuleNatTrans C η.hom) ∧
     ((∃ (F : M ⥤ N) (_ : F.LeftLinear C), F.Additive ∧ F.Linear ℂ ∧ F.IsEquivalence) →
       ∃ (G : M ⥤ N) (_ : G.LeftLinear C), IsUnitaryModuleEquivalence C G) := by
-  have main : ∀ (F : M ⥤ N) [F.LeftLinear C] [F.Additive] [F.Linear ℂ] [F.IsEquivalence],
-      ∃ (G : M ⥤ N) (_ : G.LeftLinear C) (η : F ≅ G),
-        IsUnitaryModuleEquivalence C G ∧ NatTrans.IsLeftModuleTransformation C η.hom := by
-    intro F _ _ _ _
-    obtain ⟨G, hGl, i, hGe, hGa, hGlin, hGd, hμ, hnat⟩ :=
-      exists_iso_unitary_leftLinear_of_isEquivalence (C := C) F
-    refine ⟨G, hGl, i, ⟨hGa, hGlin, hGe, hGd, hμ⟩, fun c m => ?_⟩
-    -- the lineators are inverse to one another
-    calc Functor.OplaxLeftLinear.δₗ F c m ≫ c ⊴ₗ i.hom.app m
-        = Functor.OplaxLeftLinear.δₗ F c m ≫ (c ⊴ₗ i.hom.app m ≫
-            Functor.LaxLeftLinear.μₗ G c m) ≫ Functor.OplaxLeftLinear.δₗ G c m := by
-          rw [Category.assoc, Functor.LeftLinear.μₗ_comp_δₗ, Category.comp_id]
-      _ = i.hom.app (c ⊙ₗ m) ≫ Functor.OplaxLeftLinear.δₗ G c m := by
-          rw [← hnat, Category.assoc, Functor.LeftLinear.δₗ_comp_μₗ_assoc]
-  refine ⟨main, ?_⟩
-  rintro ⟨F, hFl, hFa, hFlin, hFe⟩
-  obtain ⟨G, hGl, -, hG, -⟩ := main F
+  refine ⟨fun F _ _ _ _ => exists_iso_unitary_leftLinear_of_isEquivalence (C := C) F, ?_⟩
+  rintro ⟨F, _, _, _, _⟩
+  obtain ⟨G, hGl, _, hG, _⟩ := exists_iso_unitary_leftLinear_of_isEquivalence (C := C) F
   exact ⟨G, hGl, hG⟩
 
 end CatLib.TensorCategory

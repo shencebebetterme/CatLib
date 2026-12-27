@@ -6,6 +6,7 @@ Created: 2026-12-10 18:16:56 +08:00
 module
 
 public import CatLib.FusionCategory.Sphericalization.BalancedCentralSign
+public import CatLib.FusionCategory.Sphericalization.CanonicalDimensions
 public import CatLib.FusionCategory.Sphericalization.QuarterDescent
 public import CatLib.FusionCategory.Sphericalization.QuarterFusion
 public import CatLib.FusionCategory.Sphericalization.Saturation
@@ -15,8 +16,9 @@ public import results.PivotalHeight
 
 /-! # Spherical covers and obstructions to sphericality
 
-Write `D` for the double-dual functor. Over ℂ the balanced construction
-produces a spherical fusion category above a given fusion category `C`.
+Write `D` for the double-dual functor. Over an algebraically closed field of
+characteristic different from two the canonical sphericalization of a
+fusion category `C` is a spherical fusion category of twice its dimension.
 Whether a spherical structure descends to `C` is a separate question.
 -/
 
@@ -27,6 +29,17 @@ Whether a spherical structure descends to `C` is a separate question.
 #check CatLib.NormalizedLift
 #check CatLib.SphericalCover
 #check CatLib.SphericalCover.forget
+
+-- ENO, Proposition 5.14 (R224). The normalized lifts give the canonical
+-- pivot. Every simple admits exactly two opposite lifts. The doubling
+-- formulas hold even if the intrinsic global dimension vanishes.
+#check CatLib.FusionCenter.CanonicalCover.fusion
+#check CatLib.FusionCenter.CanonicalCover.pivotal_isSpherical
+#check CatLib.FusionCenter.CanonicalCover.exists_two_lifts
+#check CatLib.FusionCenter.CanonicalCover.simpleClasses
+#check CatLib.FusionCenter.CanonicalCover.rank_twice
+#check CatLib.FusionCenter.CanonicalCover.globalDim_twice
+#check CatLib.FusionCenter.CanonicalCover.globalFPDim_twice
 
 -- A balanced natural comparison `𝟭 C ≅ D` has tensor-compatible square.
 -- This supplies the fourth-dual datum without assuming a pivotal structure.

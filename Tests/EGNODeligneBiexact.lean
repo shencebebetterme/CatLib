@@ -25,6 +25,15 @@ example (X : C) (Y : D) :
       PreservesFiniteLimits (Prod.sectR X D ⋙ T.tensor.obj) :=
   ⟨T.exterior_biexact.1 Y,T.exterior_biexact.2 X⟩
 
+-- No projectives are needed to identify the original action of a fully faithful lift.
+example {A : Type (max (v+1) l)} [Category.{v} A] [Abelian A] [Linear k A]
+    (H : RightExactBilinearFunctor k C D A) (h : (T.lift H).obj.FullyFaithful)
+    (X X' : C) (Y Y' : D) :
+    ∃ e : ((X ⟶ X') ⊗[k] (Y ⟶ Y')) ≃ₗ[k] (H.obj.obj (X,Y) ⟶ H.obj.obj (X',Y')),
+      ∀ f g, e (f ⊗ₜ[k] g) = H.obj.map (f ×ₘ g) :=
+  ⟨LinearEquiv.ofBijective _ (T.mapTensor_bijective_of_fullyFaithful_lift H h X X' Y Y'),
+    fun f g => H.mapTensor_tmul f g⟩
+
 variable [LocallyFinite k C] [LocallyFinite k D] [LocallyFinite k E]
 
 example [IsAlgClosed k] {A : Type (max (v+1) l)} [Category.{v} A] [Abelian A] [Linear k A]

@@ -184,7 +184,7 @@ theorem bicategoryDim_ne_zero [IsAlgClosed k] [CharZero k] (P : M.PlanarPivotal)
     Bicategory.dim B k ≠ 0 :=
   letI := h.locallyLinear
   letI := h.finite
-  CatLib.TwoCategory.FinitePresemisimple.dim_ne_zero P.toPlanarPivotal ⟨_, h.isSimple_tensorUnit⟩
+  CatLib.TwoCategory.FinitePresemisimple.dim_ne_zero P.toPlanarPivotal ⟨_, h.simple⟩
 
 end TensorActions.IsPrefusion
 

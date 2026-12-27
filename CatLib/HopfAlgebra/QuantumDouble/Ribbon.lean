@@ -7,7 +7,7 @@ module
 
 public import CatLib.HopfAlgebra.AntipodePeriod
 public import CatLib.HopfAlgebra.FiniteModuleRep.RibbonRecovery
-public import CatLib.QuantumTopology.DrinfeldDouble
+public import CatLib.HopfAlgebra.QuantumDouble.TensorModel
 import CatLib.HopfAlgebra.DrinfeldDoubleProperties.Theorems
 
 /-! # Kauffman–Radford's criterion for ribbon structures on the double

@@ -27,6 +27,7 @@ local notation "t" => twistScalar k r
 /-- The Gauss sum with arbitrary signed twist exponent. -/
 def integerGaussSumOver (n : ℤ) : k := ∑ i : I, d i ^ 2 * t i ^ n
 
+omit [IsAlgClosed k] in
 @[simp] theorem integerGaussSumOver_zero :
     integerGaussSumOver k r 0 = ∑ i : I, d i ^ 2 := by
   simp only [integerGaussSumOver, zpow_zero, mul_one]
@@ -36,9 +37,23 @@ def integerGaussSumOver (n : ℤ) : k := ∑ i : I, d i ^ 2 * t i ^ n
   change _ = ∑ i : I, t i * d i ^ 2
   exact Finset.sum_congr rfl fun i _ => by rw [zpow_one, mul_comm]
 
+omit [IsAlgClosed k] in
 @[simp] theorem integerGaussSumOver_neg_one :
     integerGaussSumOver k r (-1) = negativeGaussSum k r :=
   Finset.sum_congr rfl fun i _ => by rw [zpow_neg_one, mul_comm]
+
+omit [IsAlgClosed k] in
+/-- The two Gauss sums defined on twists are exactly the signed sums at ±1. -/
+theorem gaussSum_eq_integerGaussSumOver (ε : ℤˣ) :
+    TensorCategory.gaussSum k r.θ ε = integerGaussSumOver k r ε := by
+  rw [(r.premodular k).gaussSum_eq_sum k]
+  exact Finset.sum_congr rfl fun i _ => by rw [ribbonScalarDim_rep, mul_comm]
+
+theorem gaussSum_eq_positive : TensorCategory.gaussSum k r.θ 1 = positiveGaussSum k r :=
+  (gaussSum_eq_integerGaussSumOver k r 1).trans (integerGaussSumOver_one k r)
+
+theorem gaussSum_eq_negative : TensorCategory.gaussSum k r.θ (-1) = negativeGaussSum k r :=
+  (gaussSum_eq_integerGaussSumOver k r (-1)).trans (integerGaussSumOver_neg_one k r)
 
 theorem integerGaussSumOver_periodic {m : ℕ} (h : ∀ i : I, t i ^ m = 1) :
     Function.Periodic (integerGaussSumOver k r) (m : ℤ) := by
@@ -46,6 +61,7 @@ theorem integerGaussSumOver_periodic {m : ℕ} (h : ∀ i : I, t i ^ m = 1) :
   exact Finset.sum_congr rfl fun i _ => by
     rw [zpow_add₀ (show t i ≠ 0 from (Vafa.twistUnit k r i).ne_zero), zpow_natCast, h, mul_one]
 
+omit [IsAlgClosed k] in
 /-- Any subfield containing the twists and squared dimensions contains
 all signed sums. -/
 theorem integerGaussSumOver_mem (K : Subfield k) (ht : ∀ i, t i ∈ K)

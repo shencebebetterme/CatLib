@@ -9,6 +9,7 @@ public import CatLib.TensorCategory.CentralizerFunctor
 The factorization of the centre of the retracts of free modules over a connected étale algebra.
 -/
 public import CatLib.TensorCategory.DoubleCentralizerBraided
+public import CatLib.TensorCategory.NondegenerateFactorization.Theorems
 public import CatLib.TensorCategory.FreeModule.CentralFull
 public import CatLib.TensorCategory.LocalBridge.Equivalence
 
@@ -53,36 +54,6 @@ theorem exists_isBraidedEquivalent_essImage (k : Type w) [Field k]
   exact ⟨I₀, hI₀b, SubcategoryLift.additive α.essImage α _,
     SubcategoryLift.linear α.essImage α _, { }, rfl⟩
 
-/-- **A non-degenerate fusion subcategory splits off its centralizer**, from the lemmas on
-loops: the tensor product exhibits the category as the Deligne product of the subcategory and its
-centralizer, and the category is non-degenerate exactly when the centralizer is. -/
-theorem isDeligneProduct_tensor_centralizer_of_isNondegenerate_fullSubcategory
-    {k : Type w} [Field k] [IsAlgClosed k] {E : Type u} [Category.{v} E] [Preadditive E]
-    [Linear k E] [MonoidalCategory E] [BraidedCategory E] [AdmitsFusion k E] (K : ObjectProperty E)
-    [IsThickMonoidal K] (hK : IsNondegenerate k K.FullSubcategory) :
-    IsDeligneProduct k ((K.ι.prod (braidedCentralizer K).ι) ⋙ tensor E) ∧
-      (IsNondegenerate k E ↔ IsNondegenerate k (braidedCentralizer K).FullSubcategory) := by
-  classical
-  have hsplit : ∀ X : E, Simple X → ∀ f : X ⟶ X, ∃ c : k, f = c • 𝟙 X :=
-    AdmitsLocallyFinite.exists_eq_smul_id_of_simple k
-  have hfin : Finite (SimpleClass E) := SimpleClass.finite_of_admits k E
-  let _ : Fintype (SimpleClass E) := Fintype.ofFinite _
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := E)
-  have hsimple1 : Simple (𝟙_ E) := simple_unit_of_isSemisimple k
-  let _ : RigidCategory E := AdmitsMultitensor.rigidCategory k E
-  let X' : SimpleClass E → E := fun a => (a.rep)ᘁ
-  let _ : ∀ a : SimpleClass E, ExactPairing (X' a) a.rep := fun a =>
-    Pivotal.twistedSwap a.rep (a.rep)ᘁ (Iso.refl _)
-  choose m hm using fun v i : SimpleClass E =>
-    hsplit v.rep inferInstance (Pivotal.encircle i.rep (X' i) v.rep)
-  choose dR hdR using fun i : SimpleClass E =>
-    hsplit (𝟙_ E) hsimple1 (Pivotal.rightTrace i.rep (X' i) (𝟙 i.rep))
-  let Kf : Finset (SimpleClass E) := Finset.univ.filter fun a => K a.rep
-  have hKf : ∀ a, a ∈ Kf ↔ K a.rep := fun a => by simp [Kf]
-  obtain ⟨hT, φ, hφ⟩ := isDeligneProduct_tensor_centralizer_of_encircle k hsplit K Kf hKf X' m
-    hm dR hdR ((isNondegenerate_fullSubcategory_iff_isUnit_det k K X' m hm dR hdR Kf hKf).mp hK)
-  exact ⟨hT, isNondegenerate_iff_isNondegenerate_centralizer k K hK φ hφ⟩
-
 variable (k : Type w) [Field k] [IsAlgClosed k] [CharZero k]
   {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]
   [BraidedCategory C] [MonoidalPreadditive C] [MonoidalLinear k C] [AdmitsFusion k C]
@@ -121,7 +92,7 @@ theorem factorization_central (hM : HasTrivialMugerCenter C) (hA : IsConnectedEt
     have h : IsBraidedEquivalent k C (central A).essImage.FullSubcategory :=
       ⟨I, hIb, IsFaithfulExactLinear.of_isEquivalence I, hIe⟩
     exact (IsBraidedEquivalent.hasTrivialMugerCenter_iff h).mp hM
-  obtain ⟨hT, hiff⟩ := isDeligneProduct_tensor_centralizer_of_isNondegenerate_fullSubcategory
+  obtain ⟨⟨hT, -⟩, hiff⟩ := isDeligneProduct_tensor_centralizer_of_isNondegenerate
     (central A).essImage ((isNondegenerate_iff_hasTrivialMugerCenter k).mpr hKM)
   have hK'F : AdmitsFusion k (braidedCentralizer (central A).essImage).FullSubcategory :=
     IsThickMonoidal.isFusion_fullSubcategory k _

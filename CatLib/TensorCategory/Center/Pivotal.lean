@@ -167,14 +167,6 @@ open ExactPairing Pivotal
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RigidCategory C]
 
-/-- The forgetful functor of the centre sends the mate of a morphism to the mate of the
-underlying morphism. -/
-theorem forget_map_rightAdjointMate {X Y : Center C} (f : X ⟶ Y) :
-    (Center.forget C).map (fᘁ) = ((Center.forget C).map f)ᘁ := by
-  simp only [rightAdjointMate, Functor.map_comp, forget_map_whiskerLeft, forget_map_whiskerRight,
-    forget_map_associator_inv, forget_map_rightUnitor_inv, forget_map_leftUnitor_hom]
-  rfl
-
 /-- The forgetful functor of the centre sends the evaluation of the tensor product pairing of
 two objects of the centre to the evaluation of the tensor product pairing in `C`. -/
 theorem forget_map_tensor_evaluation (X Y : Center C) :
@@ -184,65 +176,6 @@ theorem forget_map_tensor_evaluation (X Y : Center C) :
   simp only [Functor.map_comp, forget_map_whiskerLeft, forget_map_whiskerRight,
     forget_map_associator_hom, forget_map_associator_inv, forget_map_leftUnitor_hom]
   rfl
-
-/-- The forgetful functor of the centre sends the comparison `(X ⊗ Y)ᘁ ⟶ Yᘁ ⊗ Xᘁ` to that of
-`C`. -/
-theorem forget_map_rightDualTensorIso_hom (X Y : Center C) :
-    (Center.forget C).map (rightDualTensorIso X Y).hom =
-      (rightDualTensorIso ((Center.forget C).obj X) ((Center.forget C).obj Y)).hom := by
-  apply ChosenPivotal.eq_of_whiskerRight_comp_evaluation_eq
-    (B := (Center.forget C).obj X ⊗ (Center.forget C).obj Y)
-    (B' := ((Center.forget C).obj Y)ᘁ ⊗ ((Center.forget C).obj X)ᘁ)
-  have hZ := congrArg (Center.forget C).map (ChosenPivotal.rightDualIso_hom_whiskerRight_evaluation
-    (X := X ⊗ Y) HasRightDual.exact
-    (ExactPairing.tensor (X₁ := X) (X₂ := Y) (Y₁ := (Xᘁ : Center C))
-      (Y₂ := (Yᘁ : Center C))))
-  have hC := ChosenPivotal.rightDualIso_hom_whiskerRight_evaluation
-    (X := (Center.forget C).obj X ⊗ (Center.forget C).obj Y) HasRightDual.exact
-    (ExactPairing.tensor (X₁ := (Center.forget C).obj X) (X₂ := (Center.forget C).obj Y)
-      (Y₁ := ((Center.forget C).obj X)ᘁ) (Y₂ := ((Center.forget C).obj Y)ᘁ))
-  rw [Functor.map_comp, forget_map_whiskerRight] at hZ
-  erw [forget_map_tensor_evaluation] at hZ
-  exact hZ.trans hC.symm
-
-/-- The forgetful functor of the centre sends the comparison `Yᘁ ⊗ Xᘁ ⟶ (X ⊗ Y)ᘁ` to that of
-`C`. -/
-theorem forget_map_rightDualTensorIso_inv (X Y : Center C) :
-    (Center.forget C).map (rightDualTensorIso X Y).inv =
-      (rightDualTensorIso ((Center.forget C).obj X) ((Center.forget C).obj Y)).inv := by
-  have h := congrArg (Center.forget C).map (rightDualTensorIso X Y).hom_inv_id
-  rw [Functor.map_comp, CategoryTheory.Functor.map_id, forget_map_rightDualTensorIso_hom] at h
-  exact Iso.inv_ext' h
-
-/-- The forgetful functor of the centre sends the comparison of double duals
-`(X ⊗ Y)ᘁᘁ ⟶ Xᘁᘁ ⊗ Yᘁᘁ` to that of `C`. -/
-theorem forget_map_doubleDualTensorHom (X Y : Center C) :
-    (Center.forget C).map ((doubleDualTensor X Y).inv) =
-      (doubleDualTensor ((Center.forget C).obj X) ((Center.forget C).obj Y)).inv := by
-  dsimp only [doubleDual, doubleDualTensor, dualIso, Iso.trans_inv, Iso.symm_inv]
-  rw [Functor.map_comp, forget_map_rightAdjointMate, forget_map_rightDualTensorIso_inv,
-    forget_map_rightDualTensorIso_hom]
-  rfl
-
-variable [PivotalStructure C]
-
-/-- The pivotal isomorphism of the underlying object commutes with the half-braidings of an
-object of the centre and of its double dual. -/
-theorem pivotalIso_hom_comm (X : Center C) (U : C) :
-    (ChosenPivotal.pivotalIso ((Center.forget C).obj X)).hom ▷ U ≫
-        (((Xᘁ : Center C)ᘁ : Center C).2.β U).hom =
-      (X.2.β U).hom ≫ U ◁ (ChosenPivotal.pivotalIso ((Center.forget C).obj X)).hom :=
-  HalfBraiding.pivotalIso_hom_comm (X := (Center.forget C).obj X) (Sigma.snd X)
-    (Sigma.snd (Xᘁ : Center C)) (Sigma.snd ((Xᘁ : Center C)ᘁ : Center C))
-    (Center.dual_crossing_eq_rotate X) (Center.dual_crossing_eq_rotate (Xᘁ : Center C)) U
-
-/-- The inverse pivotal isomorphism of the underlying object commutes with the half-braidings
-of the double dual of an object of the centre and of the object. -/
-theorem pivotalIso_inv_comm (X : Center C) (U : C) :
-    (ChosenPivotal.pivotalIso ((Center.forget C).obj X)).inv ▷ U ≫ (X.2.β U).hom =
-      (((Xᘁ : Center C)ᘁ : Center C).2.β U).hom ≫
-        U ◁ (ChosenPivotal.pivotalIso ((Center.forget C).obj X)).inv :=
-  Iso.inv_whiskerRight_comm_of_hom _ (pivotalIso_hom_comm X U)
 
 end Center
 

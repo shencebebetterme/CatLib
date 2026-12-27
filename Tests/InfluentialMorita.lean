@@ -171,6 +171,10 @@ end Doubles
 
 -- Theorems 4.1 and 4.5 for arbitrary complex ribbon dimensions.
 #print axioms LocalModules.etale_of_rigid
+#print axioms LocalModules.ribbonScalarDim_eq_div
+#print axioms LocalModules.sMatrix_restriction_over
+#print axioms LocalModules.modularData
+#print axioms LocalModules.normalized_modular_action
 #print axioms LocalModules.branch_induction
 #print axioms LocalModules.sMatrix_restriction
 #print axioms LocalModules.branch_dimension_sum

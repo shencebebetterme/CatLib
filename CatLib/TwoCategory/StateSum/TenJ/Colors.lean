@@ -68,19 +68,25 @@ omit [CharZero k] in
 theorem sphere_ne_zero (x : Edge B) : x.sphere k S h ≠ 0 :=
   S.planar.sphere_ne_zero k h (S.positive x.obj)
 
-/-- The local factor `(dim(X) * dim(End X) * n(X))⁻¹`. -/
-def weight (x : Edge B) : k := (x.sphere k S h * loopDim k x.obj * x.count k)⁻¹
+/-- The denominator `d(X)` of a simple region in Douglas–Reutter, Appendix B. -/
+def denominator (x : Edge B) : k := x.sphere k S h * loopDim k x.obj * x.count k
 
-theorem weight_ne_zero (x : Edge B) : x.weight k S h ≠ 0 := by
-  exact inv_ne_zero (mul_ne_zero (mul_ne_zero (x.sphere_ne_zero k S h)
-    (loopDim_ne_zero k x.obj)) (Nat.cast_ne_zero.mpr (x.count_pos k).ne'))
+/-- The local factor `(dim(X) * dim(End X) * n(X))⁻¹`. -/
+def weight (x : Edge B) : k := (x.denominator k S h)⁻¹
+
+theorem denominator_ne_zero (x : Edge B) : x.denominator k S h ≠ 0 :=
+  mul_ne_zero (mul_ne_zero (x.sphere_ne_zero k S h)
+    (loopDim_ne_zero k x.obj)) (Nat.cast_ne_zero.mpr (x.count_pos k).ne')
+
+theorem weight_ne_zero (x : Edge B) : x.weight k S h ≠ 0 :=
+  inv_ne_zero (x.denominator_ne_zero k S h)
 
 omit [CharZero k] in
 /-- The sphere cancels in the local factor before summing over colours. -/
 theorem sphere_mul_weight (x : Edge B) :
     x.sphere k S h * x.weight k S h =
       (loopDim k x.obj)⁻¹ * (x.count k : k)⁻¹ := by
-  rw [weight, mul_inv, mul_inv, ← mul_assoc, ← mul_assoc,
+  rw [weight, denominator, mul_inv, mul_inv, ← mul_assoc, ← mul_assoc,
     mul_inv_cancel₀ (x.sphere_ne_zero k S h), one_mul]
 
 /-- The normalized local factor lies in the real cyclotomic field,
@@ -116,7 +122,7 @@ theorem weighted_spheres [Fintype (Edge B)] :
       rw [count, x.property]
       exact Nat.card_eq_fintype_card (α := I)
     have d : loopDim k x.val.obj = componentDim k c :=
-      congrArg (componentDim k) x.property
+      (componentDim_componentOf k x.val.obj).symm.trans (congrArg (componentDim k) x.property)
     rw [sphere_mul_weight, hx, d]
   rw [Finset.sum_congr rfl (fun x _ => e x), Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   obtain ⟨x,hx⟩ := onto k c

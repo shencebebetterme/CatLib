@@ -7,7 +7,10 @@ module
 
 public import CatLib.TensorCategory.Center.FiniteMugerCriterion
 public import CatLib.Modular.HopfLinkCharacters
-import CatLib.QuantumTopology.CenterFactorization
+public import CatLib.TensorCategory.Deligne
+public import CatLib.CategoryTheory.DualityFunctor.Properties
+import CatLib.TensorCategory.Ribbon.RibbonPivotal
+import CatLib.TensorCategory.DrinfeldCenterFactorization.Theorems
 
 /-! # The factorization functor into the Drinfeld center
 
@@ -24,22 +27,52 @@ namespace CatLib.FusionCenter
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency false
 
+section Modular
+variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+    [BraidedFusionCategory k C] (r : RibbonStructure C) (hm : r.IsModular k)
+include hm
+
+/-- The paired central sections exhibit the center as a Deligne product (R507).
+The ribbon pivot recovers the original twist by the balancing equivalence. -/
+theorem pairFunctor_isDeligneProduct : TensorCategory.IsDeligneProduct k (pairFunctor C) := by
+  let := r.toBraidingTwist.toPivotal
+  have : TraceSpherical C := ⟨r.isTraceSpherical⟩
+  apply TensorCategory.Center.isDeligneProduct_pivotalTwist
+  change TensorCategory.IsModular k (pivotalBraidingTwist r.toBraidingTwist.toPivotal).θ
+  rw [pivotalBraidingTwist_toPivotal]
+  exact hm
+
+open MonoidalOpposite Opposite
+
+/-- On the ordinary opposite category the second central lift is preceded by duality. -/
+theorem pairFunctor_isDeligneProduct_op :
+    letI := Linear.opLinear k C
+    TensorCategory.IsDeligneProduct k
+      (((𝟭 C).prod (rightDualOpFunctor C ⋙ unmopFunctor C)) ⋙ pairFunctor C) :=
+  (pairFunctor_isDeligneProduct k r hm).comp_rightDual
+
 /-- The Hom comparison in R507 on arbitrary objects and in all universes. -/
-theorem pairFunctor_homEquiv (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
-    [BraidedFusionCategory k C] (r : RibbonStructure C) (hm : r.IsModular k) (X X' Y Y' : C) :
+theorem pairFunctor_homEquiv (X X' Y Y' : C) :
     ∃ e : ((X ⟶ X') ⊗[k] (Y ⟶ Y')) ≃ₗ[k]
       ((pairFunctor C).obj (X,Y) ⟶ (pairFunctor C).obj (X',Y')),
       ∀ (f : X ⟶ X') (g : Y ⟶ Y'), e (f ⊗ₜ[k] g) = (pairFunctor C).map (Prod.mkHom f g) :=
-  (QuantumTopology.centerProduct k r hm).exists_homEquiv X X' Y Y'
+  (pairFunctor_isDeligneProduct k r hm).exists_homEquiv X X' Y Y'
 
 /-- For the ordinary opposite category, use the dual of the second
 input and the mate of each morphism in the opposite direction. -/
-theorem pairFunctor_dual_homEquiv (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
-    [BraidedFusionCategory k C] (r : RibbonStructure C) (hm : r.IsModular k) (X X' Y Y' : C) :
+theorem pairFunctor_dual_homEquiv (X X' Y Y' : C) :
     ∃ e : ((X ⟶ X') ⊗[k] (Y' ⟶ Y)) ≃ₗ[k]
       ((pairFunctor C).obj (X,Yᘁ) ⟶ (pairFunctor C).obj (X',Y'ᘁ)),
-      ∀ (f : X ⟶ X') (g : Y' ⟶ Y), e (f ⊗ₜ[k] g) = (pairFunctor C).map (Prod.mkHom f (gᘁ)) :=
-  QuantumTopology.centerDualHom k r hm X X' Y Y'
+      ∀ (f : X ⟶ X') (g : Y' ⟶ Y), e (f ⊗ₜ[k] g) = (pairFunctor C).map (Prod.mkHom f (gᘁ)) := by
+  let := Linear.opLinear k C
+  obtain ⟨e, he⟩ := (pairFunctor_isDeligneProduct_op k r hm).exists_homEquiv X X' (op Y) (op Y')
+  let o : (Y' ⟶ Y) ≃ₗ[k] (op Y ⟶ op Y') :=
+    (AddEquiv.linearEquiv k { opEquiv (op Y) (op Y') with map_add' := fun _ _ => rfl }).symm
+  refine ⟨(TensorProduct.congr (LinearEquiv.refl k _) o).trans e, fun f g => ?_⟩
+  rw [LinearEquiv.trans_apply, TensorProduct.congr_tmul]
+  exact he f g.op
+
+end Modular
 
 universe u
 variable (k : Type u) [Field k] {C : Type (u+1)} [Category.{u} C] [BraidedFusionCategory k C]
@@ -54,11 +87,7 @@ variable [IsAlgClosed k] {P : Type (u+1)} [Category.{u} P] [Abelian P] [Linear k
 /-- R507 identifies the universal extension of the two lifts for any modular category. -/
 theorem isEquivalence_pairLift_of_modular (r : RibbonStructure C) (hm : r.IsModular k) :
     (T.lift (pairBilinear k)).obj.IsEquivalence :=
-  QuantumTopology.deligneLift T (pairBilinear k)
-    (DeligneTensorProduct.labelEquiv k C) (DeligneTensorProduct.labelEquiv k C)
-    (split_of_isAlgClosed _ k) (split_of_isAlgClosed _ k)
-    (IsMultifusionCategory.semisimple (k := k)) (IsMultifusionCategory.semisimple (k := k))
-    (QuantumTopology.centerProduct k r hm)
+  factorizable_of_trivialMuger k C T (r.isMugerNondegenerate_of_isModular k hm)
 
 include nd in
 /-- Trivial Müger center suffices without a pivotal structure in arbitrary characteristic. -/

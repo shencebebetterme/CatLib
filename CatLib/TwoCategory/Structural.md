@@ -4,6 +4,8 @@
 
 [Classification](Structural/Classification.lean) compares the space of marked multifusion 2-categories with the homotopy pullback of the Witt-class and restriction maps. The [identifying square](Structural/CenterDiagram.lean) uses a faithful dominant functor between symmetric multifusion categories. For a fusion 2-category both of these are fusion. See [the paper guide](../../docs/papers/Structural.md#p108) for the universe and marking conventions.
 
+[The one-object construction](Classification/Multifusion.lean) turns the two linear tensor actions into a Gray category. Taking endomorphisms of its sole object recovers both actions and the same interchanger. The [loop braiding](Gray/LoopInterchange.lean) is the inverse interchange on the swapped pair, so the classification uses the original braided category of unit loops.
+
 Start with the comparison at the tensor unit. For a Gray fusion 2-category `G` over an algebraically closed field of characteristic zero, it sends an object `X` to the module category `G.unit ⟶ X` over the braided fusion category `EndMonoidal G.unit`. The comparison is a biequivalence of underlying bicategories **exactly when the input is connected**. Without connectedness it still reconstructs the entire unit component.
 
 ```lean

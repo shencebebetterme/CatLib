@@ -6,6 +6,7 @@ module
 /-
 A full and faithful module functor between C*-module categories is isomorphic to a unitary one.
 -/
+public import CatLib.TensorCategory.Module.Basic
 public import CatLib.FusionCategory.Unitarity.Lifting.ActionCocycle
 public import CatLib.FusionCategory.Unitarity.Lifting.Daggerise
 public import CatLib.TensorCategory.UnitaryModule
@@ -278,7 +279,7 @@ theorem exists_iso_unitary_leftLinear (F : M ⥤ N) [F.LeftLinear C] [F.Additive
     ∃ (G : M ⥤ N) (_ : G.LeftLinear C) (i : F ≅ G), G.Additive ∧ G.Linear ℂ ∧
       CatLib.Unitary.PreservesDagger G ∧
       (∀ (c : C) (m : M), dagger (μₗ G c m) = δₗ G c m) ∧
-      ∀ (c : C) (m : M), μₗ F c m ≫ i.hom.app (c ⊙ₗ m) = c ⊴ₗ i.hom.app m ≫ μₗ G c m := by
+      IsModuleNatTrans C i.hom := by
   have : AdmitsLocallyFinite ℂ M := IsModuleCategory.toAdmitsLocallyFinite (C := C)
   have : HasSimpleBiproducts M := (IsUnitaryModuleCategory.finite_semisimple (C := C)).2
   have : AdmitsLocallyFinite ℂ N := IsModuleCategory.toAdmitsLocallyFinite (C := C)

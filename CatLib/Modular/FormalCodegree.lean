@@ -6,7 +6,9 @@ Created: 2026-12-11 03:07:10 +08:00
 module
 
 public import CatLib.Modular.CentralCharge
-import CatLib.QuantumTopology.ModularUnitary
+public import CatLib.Modular.ProjectiveActionOver
+import CatLib.Modular.SplitCriterion
+import CatLib.TensorCategory.ModularUnitary.Theorems
 public import CatLib.Modular.RibbonMatrixUnitary
 public import CatLib.FusionCategory.Dimension.CodegreeDNumber
 
@@ -40,7 +42,16 @@ theorem normalized_modular_unitary {z : ℂ} (hz : z ^ 2 = ∑ i : L, d i ^ 2) :
     (z⁻¹ • S) * (z⁻¹ • S)ᴴ = 1 ∧ (z⁻¹ • U) * (z⁻¹ • U)ᴴ = 1 ∧ T * Tᴴ = 1 ∧
       ∀ i j : L, IsAlgebraic ℚ ((z⁻¹ • S) i j) ∧ IsAlgebraic ℚ (T i j) := by
   let := BraidedFusionCategory.ofExisting ℂ C
-  exact QuantumTopology.modularUnitary r hm hz
+  have hd := hz.trans (r.intrinsicDim_eq_sum ℂ).symm
+  obtain ⟨_, ⟨u,v⟩, a⟩ := TensorCategory.sMatrix_tMatrix_unitary_proved r.θ hm z hd
+  have hd' := hz.trans (premodularDim_eq_sum_over ℂ r).symm
+  rw [hm.1.premodularDim_eq_sum ℂ] at hd'
+  have w := Matrix.mem_unitaryGroup_iff.mp (hm.inv_smul_sMatrix_mem_unitaryGroup hd')
+  rw [dualSMatrix_eq_over] at u
+  refine ⟨w, u, v, fun i j => ?_⟩
+  have x := (a (fusionDualClass ℂ i) j).1
+  rw [dualSMatrix_eq_over, Matrix.smul_apply, Matrix.of_apply, fusionDualClass_involutive] at x
+  exact ⟨x, (a i j).2⟩
 
 /-- Unitarity of the normalized Hopf link, in the form `Sᴴ S = D · 1`. -/
 theorem modular_sMatrix_conjTranspose_mul :

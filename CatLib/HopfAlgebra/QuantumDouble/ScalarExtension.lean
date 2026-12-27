@@ -43,6 +43,7 @@ local instance dualTower : IsScalarTower k K (T) := by
   apply WithConv.ext
   apply LinearMap.ext
   intro a
+  rw [ofConv_smul, ofConv_smul, LinearMap.smul_apply, LinearMap.smul_apply]
   simp [Algebra.smul_def]
 
 def functional : D →ₐ[k] Q :=

@@ -6,6 +6,7 @@ module
 /-
 The opmonoidal monad of a morphism of bialgebras and the family of a universal R-matrix on it.
 -/
+public import CatLib.CategoryTheory.AdjunctionHopfMonad.Monad
 public import CatLib.HopfAlgebra.FDRep.Braided
 public import CatLib.HopfAlgebra.FDRep.Induction
 
@@ -19,7 +20,7 @@ induces a natural family `X ⊗ Y ⟶ TY ⊗ TX`.
 
 ## Main definitions
 
-* `Hopf.FDRep.induceOplaxMonoidal φ`, `Hopf.FDRep.inductionMonadOplaxMonoidal φ`: the opmonoidal
+* `Hopf.FDRep.induceOplaxMonoidal φ`, `Hopf.FDRep.inductionBimonad φ`: the opmonoidal
   structures of induction and of the monad.
 * `Hopf.FDRep.inducedRMatrix φ hR`: the R-matrix induced by a universal R-matrix of `B`.
 -/
@@ -93,9 +94,9 @@ noncomputable instance induceOplaxMonoidal : (induce (φ : A →ₐ[k] B)).Oplax
 `B`: `T(X ⊗ Y) ⟶ TX ⊗ TY`, `b ⊗ (x ⊗ y) ↦ ∑ (b₁ ⊗ x) ⊗ (b₂ ⊗ y)`, and `b ⊗ c ↦ ε(b) c`.
 
 See more: standard textbooks -/
-noncomputable instance inductionMonadOplaxMonoidal :
-    (inductionMonad φ).toFunctor.OplaxMonoidal :=
-  inferInstanceAs (induce (φ : A →ₐ[k] B) ⋙ restrict (φ : A →ₐ[k] B)).OplaxMonoidal
+noncomputable instance inductionBimonad :
+    CatLib.IsBimonad (inductionMonad φ) :=
+  CatLib.Bimonad.ofAdjunction (induceAdjunction (φ : A →ₐ[k] B))
 
 end Bialgebra
 
@@ -110,14 +111,8 @@ monad `T = B ⊗_A -`: `x ⊗ y ↦ ∑ (β ⊗ y) ⊗ (α ⊗ x)`.
 See more: standard textbooks -/
 noncomputable def inducedRMatrix (hR : IsUniversalRMatrix k R) (X Y : FDRep k A) :
     X ⊗ Y ⟶ (inductionMonad φ).obj Y ⊗ (inductionMonad φ).obj X :=
-  ((inductionMonad φ).η.app X ⊗ₘ (inductionMonad φ).η.app Y) ≫
-    Functor.LaxMonoidal.μ (restrict (φ : A →ₐ[k] B)) ((induce (φ : A →ₐ[k] B)).obj X)
-      ((induce (φ : A →ₐ[k] B)).obj Y) ≫
-    (restrict (φ : A →ₐ[k] B)).map
-      ((braidedCategory hR).braiding ((induce (φ : A →ₐ[k] B)).obj X)
-        ((induce (φ : A →ₐ[k] B)).obj Y)).hom ≫
-    Functor.OplaxMonoidal.δ (restrict (φ : A →ₐ[k] B)) ((induce (φ : A →ₐ[k] B)).obj Y)
-      ((induce (φ : A →ₐ[k] B)).obj X)
+  letI := braidedCategory hR
+  (induceAdjunction (φ : A →ₐ[k] B)).braidingRMatrix X Y
 
 end Quasitriangular
 

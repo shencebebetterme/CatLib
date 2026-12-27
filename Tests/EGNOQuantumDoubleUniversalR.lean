@@ -52,6 +52,11 @@ example (h : 1 < Module.finrank k H) : ¬ (quasitriangular k H).IsTriangular :=
 #print axioms drinfeldMap_bijective
 #print axioms not_isTriangular
 
+example : (tensorModelStructure k H).R.val = Hopf.DrinfeldDouble.rMatrix k H := rfl
+
+example (φ : WithConv (Module.Dual k H)) :
+    dualInclusionBialgHom k H φ = Hopf.DrinfeldDouble.inlAlgHom k H φ := rfl
+
 -- The two inclusions and their ordered products commute with the comparison.
 example (x : H) (φ : WithConv (Module.Dual k H)) :
     tensorModel k H (ofDual k H φ * ofAlgebra k H x) =

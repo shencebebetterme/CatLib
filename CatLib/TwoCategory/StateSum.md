@@ -87,6 +87,8 @@ The factors are closed surface coupons by [`Skeleton.Z_eq_network`](StateSum/Piv
 
 ## Scope of the invariant
 
-[Theorem 3.3.13](StateSum/Invariant.lean) uses a CatLib prefusion Gray monoid and a spherical pivotal structure on its [semistrict presentation](../QuantumTopology/Gray.lean). It compares arbitrary skeletons along oriented bistellar chains and PL homeomorphisms. [The surface comparison](../QuantumTopology/Surface.lean) also accepts the open mate and ribbon laws to establish sphericality. The array contraction and the finite-group formula each have their own input types. Their comparison with this triangulation formula remains open.
+[Theorem 3.3.13](StateSum/Invariant.lean) compares arbitrary skeletons along oriented bistellar chains and PL homeomorphisms. Its input consists of a [prefusion Gray monoid](Prefusion.lean) and spherical pivotal data for its [tensor actions](Gray/TensorActions.lean). The [open mate and ribbon laws](StateSum/Pivotal/RibbonSpherical.lean) suffice to prove sphericality.
+
+The triangulation formula and the 10j contraction use the same [component dimension](Structural/Dimension/Basic.lean). When all four closures agree, `Gray.IsPrefusion.simpleDim_eq_denominator` identifies their edge factors on each simple representative. Comparing the full contractions and relating them to the finite-group formula remain open.
 
 The ordered presentation quotient does not impose manifold link conditions or identify move equivalence with PL homeomorphism. A proof using arbitrary PL manifolds would need this comparison. The boundary operators and their sewing laws supply part of a finite-group symmetry theory. Constructing a higher bordism functor with units, duals and coherent defect composition remains open.

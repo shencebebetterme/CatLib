@@ -2,10 +2,17 @@
 Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
+/-
+Copyright (c) 2026 shence.
+Authors: shence
+Created: 2026-12-26 19:32:00 +08:00
+-/
 module
 /-
 A positive twist of graded vector spaces that is not isomorphic to a unitary functor.
 -/
+public import CatLib.GroupTheory.UnitaryMultiplierGauge
+public import CatLib.Models.GradedVec.Scalar.Simples
 public import CatLib.FusionCategory.Unitarity.Linear
 public import CatLib.Models.GradedVec.Scalar.Cohomologous
 public import CatLib.Models.GradedVec.Scalar.TensoratorCochain
@@ -22,7 +29,8 @@ open CatLib
 For a commutative group `G` and a 2-cocycle `ψ` with values in `ℂˣ`, the identity functor of
 `Vec_G` with the scalar `ψ a b` on `δ_a ⊗ δ_b` as tensorator is a monoidal auto-equivalence.
 If it is monoidally isomorphic to a unitary monoidal functor, then the absolute value of `ψ`
-is symmetric (`CatLib.TensorCategory.VecG.norm_symm_of_iso_isUnitaryMonoidalFunctor`).  For `G = ℤ × ℤ`
+is symmetric. Conversely, a positive degree-wise change of basis replaces `ψ` by its phase
+(`CatLib.TensorCategory.VecG.unitarizable_iff`). For `G = ℤ × ℤ`
 the cocycle `exp (a₁ b₂)` is positive and is not symmetric, so its twist is a positive
 monoidal auto-equivalence of a semisimple C*-tensor category with infinitely many simple
 objects that is not isomorphic to a unitary one
@@ -41,15 +49,23 @@ open DaggerCategory groupCohomology
 
 variable {G : Type v}
 
+set_option backward.isDefEq.respectTransparency false
+
+/-- Relabelling by a gauge with values on the unit circle preserves the dagger
+and has unitary structure isomorphisms. -/
+theorem unitary_relabel [Group G] {ω ω' : associatorCocycles G ℂˣ} {ψ : G → G → ℂˣ}
+    (h : IsAssociatorGauge ω.val ω'.val ψ) (u : ∀ a b, ‖(ψ a b : ℂ)‖ = 1) :
+    letI := relabelMonoidal ψ h
+    CatLib.Unitary.IsUnitary (relabel (ω := ω) ω') := by
+  let := relabelMonoidal ψ h
+  refine ⟨fun _ => rfl, ?_, fun X Y => ?_⟩
+  · exact adjoint_monoIso _ _ _ fun _ => by simp [u]
+  · exact adjoint_monoIso _ _ _ fun _ => u _ _
+
 section Norm
 
 variable [CommGroup G] {ω : associatorCocycles G ℂˣ} (ψ : G → G → ℂˣ)
-  (h : ∀ a b c, ω.1 a b c * ψ b c * ψ a (b * c) = ω.1 a b c * ψ a b * ψ (a * b) c)
-
-/-- The isomorphism `δ_a ⊗ δ_b ≅ δ_{ab}` with scalar one. -/
-private def lineMul (a b : G) :
-    single ℂ ω a ⊗ single ℂ ω b ≅ single ℂ ω (a * b) :=
-  monoIso (Equiv.prodPUnit PUnit) (fun _ => rfl) (fun _ => 1)
+  (h : IsAssociatorGauge ω.val ω.val ψ)
 
 /-- The entry of a morphism between the lines of the same degree. -/
 private def lineScalar {a : G}
@@ -102,30 +118,21 @@ theorem norm_symm_of_iso_isUnitaryMonoidalFunctor (G' : VecG ℂ ω ⥤ VecG ℂ
             rw [adjoint_tensorHom, tensorHom_comp_tensorHom]
             rfl
     -- naturality at `δ_c ⊗ δ_d ≅ δ_{cd}`
-    have h2 : (relabel ω).map (lineMul c d).hom ≫ R (single ℂ ω (c * d)) ≫
-        dagger ((relabel ω).map (lineMul c d).hom) = R (X ⊗ Y) := by
-      have hσ : dagger (lineMul (ω := ω) c d).hom = (lineMul (ω := ω) c d).inv := by
-        change adjoint (lineMul (ω := ω) c d).hom = (lineMul (ω := ω) c d).inv
-        apply hom_ext
-        intro i j
-        change star (mat (lineMul (ω := ω) c d).hom j i) = mat (lineMul (ω := ω) c d).inv i j
-        obtain ⟨⟨⟩, ⟨⟩⟩ := j
-        cases i
-        change star (if PUnit.unit.{1} = PUnit.unit then ((1 : ℂˣ) : ℂ) else 0) =
-          if (PUnit.unit.{1}, PUnit.unit.{1}) = (PUnit.unit, PUnit.unit) then
-            (((1 : ℂˣ)⁻¹ : ℂˣ) : ℂ) else 0
-        simp
-      calc (relabel ω).map (lineMul c d).hom ≫ R (single ℂ ω (c * d)) ≫
-            dagger ((relabel ω).map (lineMul c d).hom)
-          = ((relabel ω).map (lineMul c d).hom ≫ e.hom.app (single ℂ ω (c * d))) ≫
-              dagger ((relabel ω).map (lineMul c d).hom ≫ e.hom.app (single ℂ ω (c * d))) := by
+    have h2 : (relabel ω).map (singleTensorIso c d).hom ≫ R (single ℂ ω (c * d)) ≫
+        dagger ((relabel ω).map (singleTensorIso c d).hom) = R (X ⊗ Y) := by
+      have hσ : dagger (singleTensorIso (ω := ω) c d).hom = (singleTensorIso (ω := ω) c d).inv := by
+        exact adjoint_monoIso _ _ _ fun _ => by simp
+      calc (relabel ω).map (singleTensorIso c d).hom ≫ R (single ℂ ω (c * d)) ≫
+            dagger ((relabel ω).map (singleTensorIso c d).hom)
+          = ((relabel ω).map (singleTensorIso c d).hom ≫ e.hom.app (single ℂ ω (c * d))) ≫
+              dagger ((relabel ω).map (singleTensorIso c d).hom ≫ e.hom.app (single ℂ ω (c * d))) := by
             rw [dagger_comp]
             simp only [R, Category.assoc]
         _ = R (X ⊗ Y) := by
             rw [e.hom.naturality, dagger_comp, ← hG.map, hσ, Category.assoc,
               ← G'.map_comp_assoc, Iso.hom_inv_id, G'.map_id, Category.id_comp]
     let μF := Functor.LaxMonoidal.μ (relabel ω) X Y
-    let σF := (relabel ω).map (lineMul (ω := ω) c d).hom
+    let σF := (relabel ω).map (singleTensorIso (ω := ω) c d).hom
     have e1 : mat (μF ≫ R (X ⊗ Y) ≫ dagger μF) u2 u2 =
         (ψ c d : ℂ) * (mat (R (X ⊗ Y)) u2 u2 * star (ψ c d : ℂ)) := by
       have hμ : mat μF u2 u2 = (ψ c d : ℂ) := by
@@ -139,7 +146,7 @@ theorem norm_symm_of_iso_isUnitaryMonoidalFunctor (G' : VecG ℂ ω ⥤ VecG ℂ
       exact (mat_adjoint_apply μF u2 u2).trans (congrArg star hμ)
     have e2 : mat (σF ≫ R (single ℂ ω (c * d)) ≫ dagger σF) u2 u2 = r (c * d) := by
       have hσ : mat σF u2 PUnit.unit = 1 := by
-        change mat (lineMul (ω := ω) c d).hom u2 PUnit.unit = 1
+        change mat (singleTensorIso (ω := ω) c d).hom u2 PUnit.unit = 1
         change (if PUnit.unit.{1} = PUnit.unit then ((1 : ℂˣ) : ℂ) else 0) = 1
         simp
       refine (mat_comp_of_forall_eq σF (R (single ℂ ω (c * d)) ≫ dagger σF) u2 u2 PUnit.unit (fun x => by cases x; rfl)).trans ?_
@@ -166,6 +173,39 @@ theorem norm_symm_of_iso_isUnitaryMonoidalFunctor (G' : VecG ℂ ω ⥤ VecG ℂ
 
 end Norm
 
+/-- For an unchanged associator a gauge is precisely an ordinary two-cocycle. -/
+theorem gauge_self_iff [Group G] (ω : associatorCocycles G ℂˣ) (ψ : G → G → ℂˣ) :
+    IsAssociatorGauge ω.val ω.val ψ ↔ ∀ x y z, ψ x y * ψ (x*y) z = ψ y z * ψ x (y*z) := by
+  simp only [IsAssociatorGauge, associatorCoboundary, eq_comm (a := ω.val _ _ _),
+    mul_eq_left, div_eq_one]
+  exact forall_congr' fun x => forall_congr' fun y => forall_congr' fun z => by
+    rw [mul_comm (ψ (x*y) z), eq_comm]
+
+section Abelian
+open MultiplierGauge
+variable {H : Type*} [CommGroup H] {w : associatorCocycles H ℂˣ} {ξ : H → H → ℂˣ}
+
+/-- The obstruction is precisely the nonsymmetric part of the absolute
+value. The witness is additive, complex linear and an equivalence. -/
+theorem unitarizable_iff (h : IsAssociatorGauge w.val w.val ξ) :
+    (∃ (F : CatLib.TensorCategory.VecG ℂ w ⥤ CatLib.TensorCategory.VecG ℂ w) (_ : F.Monoidal)
+        (i : relabel w ≅ F), F.Additive ∧ F.Linear ℂ ∧ F.IsEquivalence ∧
+        CatLib.Unitary.IsUnitary F ∧
+        (letI := relabelMonoidal ξ h; NatTrans.IsMonoidal i.hom)) ↔
+      ∀ a b, ‖(ξ a b : ℂ)‖ = ‖(ξ b a : ℂ)‖ := by
+  constructor
+  · rintro ⟨F,m,i,_,_,_,u,t⟩
+    exact norm_symm_of_iso_isUnitaryMonoidalFunctor ξ h F u i t
+  · intro s
+    have a := (gauge_self_iff w ξ).mp h
+    obtain ⟨c,_,t⟩ := exists_positive_gauge ξ a s
+    let φ (x y : H) := phase (ξ x y)
+    have hp : IsAssociatorGauge w.val w.val φ := (gauge_self_iff w φ).mpr (phase_cocycle ξ a)
+    exact ⟨relabel w,relabelMonoidal φ hp,rescale w c,inferInstance,inferInstance,inferInstance,
+      unitary_relabel hp (fun _ _ => norm_phase _),rescale_isMonoidal h hp c t⟩
+
+end Abelian
+
 section Lattice
 
 /-- The positive 2-cocycle `exp (a₁ b₂)` on the lattice `ℤ × ℤ`. -/
@@ -174,15 +214,15 @@ noncomputable def latticeTwist (a b : Multiplicative (ℤ × ℤ)) : ℂˣ :=
     (Complex.ofReal_ne_zero.2 (Real.exp_pos _).ne')
 
 /-- The lattice twist is a 2-cocycle. -/
-theorem latticeTwist_cocycle (a b c : Multiplicative (ℤ × ℤ)) :
-    (1 : associatorCocycles (Multiplicative (ℤ × ℤ)) ℂˣ).1 a b c * latticeTwist b c *
-        latticeTwist a (b * c) =
-      (1 : associatorCocycles (Multiplicative (ℤ × ℤ)) ℂˣ).1 a b c * latticeTwist a b *
-        latticeTwist (a * b) c := by
+theorem latticeTwist_cocycle :
+    let ω : associatorCocycles (Multiplicative (ℤ × ℤ)) ℂˣ := 1
+    IsAssociatorGauge ω.val ω.val latticeTwist := by
+  apply (gauge_self_iff _ _).mpr
+  intro a b c
   apply Units.ext
-  simp only [latticeTwist, Units.val_mul, Units.val_mk0, mul_assoc, ← Complex.ofReal_mul,
+  simp only [latticeTwist, Units.val_mul, Units.val_mk0, ← Complex.ofReal_mul,
     ← Real.exp_add, toAdd_mul, Prod.fst_add, Prod.snd_add, Int.cast_add]
-  congr 3
+  congr 2
   ring
 
 /-- The twist of the category of `ℤ × ℤ`-graded vector spaces by `exp (a₁ b₂)` is not

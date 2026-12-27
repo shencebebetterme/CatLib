@@ -29,20 +29,6 @@ section Modular
 variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
   [MonoidalCategory C] [BraidedCategory C] [RightRigidCategory C]
 
-/-- A class of objects is a modular subcategory if and only if it is a thick monoidal class
-that contains the duals of its objects and whose full subcategory is a modular category: the
-closure conditions in the definition of a modular subcategory are the fields of
-`CatLib.TensorCategory.IsThickMonoidal`. -/
-theorem isModularSubcategory_iff_isThickMonoidal (θ : 𝟭 C ≅ 𝟭 C) (P : ObjectProperty C) :
-    IsModularSubcategory k θ P ↔ ∃ (_ : IsThickMonoidal P) (h : ∀ X : C, P X → P Xᘁ),
-      letI := P.rightRigidFullSubcategory h
-      IsModular k (restrictTwist P θ) := by
-  constructor
-  · rintro ⟨hmon, hret, hsum, h, hm⟩
-    exact ⟨{ toIsMonoidal := hmon, toIsStableUnderRetracts := hret, prop_biprod := hsum }, h, hm⟩
-  · rintro ⟨hP, h, hm⟩
-    exact ⟨hP.toIsMonoidal, hP.toIsStableUnderRetracts, hP.prop_biprod, h, hm⟩
-
 /-- A fusion subcategory of a pre-modular category that contains the dual of each of its
 objects is a modular subcategory if and only if the block of the S-matrix of the ambient
 category on the classes of its simple objects is invertible. -/
@@ -50,9 +36,8 @@ theorem isModularSubcategory_iff_isUnit_det [DecidableEq (SimpleClass C)] (θ : 
     (P : ObjectProperty C) [IsThickMonoidal P] (h : ∀ X : C, P X → P Xᘁ)
     (hC : IsPremodular k θ) (K : Finset (SimpleClass C)) (hK : ∀ a, a ∈ K ↔ P a.rep) :
     IsModularSubcategory k θ P ↔ IsUnit (Matrix.of fun a b : K => sMatrix k θ a b).det := by
-  rw [← isModular_restrictTwist_iff_isUnit_det k θ P h hC K hK,
-    isModularSubcategory_iff_isThickMonoidal]
-  exact ⟨fun ⟨_, _, hm⟩ => hm, fun hm => ⟨inferInstance, h, hm⟩⟩
+  exact (isModularSubcategory_iff_restrictTwist k θ P h).trans
+    (isModular_restrictTwist_iff_isUnit_det k θ P h hC K hK)
 
 /-- The three facts on the centralizer of a fusion subcategory `D`, closed under duals, of a
 pre-modular category with split simple objects, on the classes of simple objects: a modular
@@ -178,8 +163,8 @@ theorem IsModularSubcategory.centralizer (θ : 𝟭 C ≅ 𝟭 C) (hC : IsModula
     (hsplit : ∀ X : C, Simple X → Function.Bijective (algebraMap k (End X)))
     (D : ObjectProperty C) (hm : IsModularSubcategory k θ D) :
     IsModularSubcategory k θ (braidedCentralizer D) := by
-  obtain ⟨_, hD, -⟩ := (isModularSubcategory_iff_isThickMonoidal k θ D).1 hm
-  exact (centralizer_aux k θ hC.1 hsplit D hD).2.2 hC hm
+  obtain ⟨h, hD, hr⟩ := hm
+  exact (centralizer_aux k θ hC.1 hsplit D hD).2.2 hC ⟨h, hD, hr⟩
 
 end Modular
 

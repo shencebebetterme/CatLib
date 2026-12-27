@@ -148,7 +148,7 @@ theorem objDim_mul_dim_assocRight {A X C D E : B} (hD : SimpleObject D)
 /-- The dimension of a 1-morphism into the unit object is the trace of its identity. -/
 theorem dim_eq_rightTrace {Z : B} (f : Z ⟶ M.tensorUnit) :
     h.dim S f = h.endUnitEquiv (P.rightTrace (𝟙 f)) := by
-  obtain ⟨r, hr, hf⟩ := exists_rightTrace_eq_smul h S h.isSimple_tensorUnit f
+  obtain ⟨r, hr, hf⟩ := exists_rightTrace_eq_smul h S h.simple f
   rw [hf, hr, h.objDim_tensorUnit, map_smul]
   rw [h.endUnitEquiv_id, smul_eq_mul]
 

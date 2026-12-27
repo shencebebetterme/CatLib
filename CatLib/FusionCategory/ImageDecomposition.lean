@@ -73,64 +73,15 @@ variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
   [BraidedCategory C] [BraidedCategory D] [BraidedCategory E]
   (F : C ⥤ E) [F.Braided] (G : D ⥤ E) [G.Braided]
 attribute [local instance] productBraiding
-open Functor.LaxMonoidal BraidedCategory
 
 /-- On commuting images, tensor multiplication preserves the componentwise braiding. -/
 @[instance_reducible] def pairBraided (comm : ∀ X Y, Centralizes (F.obj X) (G.obj Y)) :
-    (F.prod G ⋙ tensor E).Braided where
-  toMonoidal := inferInstance
-  braided X Y := by
-    have h := (centralizes_iff_braiding ..).mp (comm X.1 Y.2).symm
-    have cross := tensorμ_braiding_of_centralizes (F.obj X.1) (G.obj X.2) (F.obj Y.1) (G.obj Y.2) h
-    change (tensorμ _ _ _ _ ≫ (μ F X.1 Y.1 ⊗ₘ μ G X.2 Y.2)) ≫
-        (F.map (β_ X.1 Y.1).hom ⊗ₘ G.map (β_ X.2 Y.2).hom) =
-      (β_ _ _).hom ≫ tensorμ _ _ _ _ ≫ (μ F Y.1 X.1 ⊗ₘ μ G Y.2 X.2)
-    rw [Category.assoc, tensorHom_comp_tensorHom, Functor.LaxBraided.braided,
-      Functor.LaxBraided.braided, ← tensorHom_comp_tensorHom, reassoc_of% cross]
+    (F.prod G ⋙ tensor E).Braided :=
+  (TensorCategory.isProdBraided_prod_comp_tensor F G comm).braided
 
 end Braiding
 
 attribute [local instance] productBraiding
-universe u
-variable (k : Type u) [Field k] [IsAlgClosed k] {C D E : Type (u+1)}
-  [Category.{u} C] [Category.{u} D] [Category.{u} E]
-  [BraidedFusionCategory k C] [BraidedFusionCategory k D] [BraidedFusionCategory k E]
-  (F : C ⥤ E) [F.Additive] [F.Linear k] [F.Braided]
-  (G : D ⥤ E) [G.Additive] [G.Linear k] [G.Braided]
-
-/-- Tensor products of the two images give the bilinear functor `(X,Y) ↦ FX ⊗ GY`. -/
-def pairBilinear : RightExactBilinearFunctor k C D E := by
-  let (X : C) : Projective X := FusionCategory.projective k X
-  let (Y : D) : Projective Y := FusionCategory.projective k Y
-  let H := F.prod G ⋙ tensor E
-  refine ⟨H, ?_, ?_⟩
-  · intro Y
-    let L := Prod.sectL C Y ⋙ H
-    let : L.Additive := ⟨by
-      intro X Z f g
-      change F.map (f+g) ⊗ₘ G.map (𝟙 Y) = (F.map f ⊗ₘ G.map (𝟙 Y)) + (F.map g ⊗ₘ G.map (𝟙 Y))
-      simp⟩
-    let : L.Linear k := ⟨by
-      intro X Z f a
-      change F.map (a • f) ⊗ₘ G.map (𝟙 Y) = a • (F.map f ⊗ₘ G.map (𝟙 Y))
-      simp⟩
-    exact ⟨(exact_of_all_projective L).2, inferInstanceAs (L.Linear k)⟩
-  · intro X
-    let L := Prod.sectR X D ⋙ H
-    let : L.Additive := ⟨by
-      intro Y Z f g
-      change F.map (𝟙 X) ⊗ₘ G.map (f+g) = (F.map (𝟙 X) ⊗ₘ G.map f) + (F.map (𝟙 X) ⊗ₘ G.map g)
-      simp⟩
-    let : L.Linear k := ⟨by
-      intro Y Z f a
-      change F.map (𝟙 X) ⊗ₘ G.map (a • f) = a • (F.map (𝟙 X) ⊗ₘ G.map f)
-      simp⟩
-    exact ⟨(exact_of_all_projective L).2, inferInstanceAs (L.Linear k)⟩
-
-variable [CharZero k] (ff : F.FullyFaithful) (gg : G.FullyFaithful)
-  (test : ∀ W, G.essImage W ↔ ∀ X, Centralizes (F.obj X) W)
-  (nd : IsMugerNondegenerate C)
-
 /-- A fully faithful braided tensor functor on nondegenerate `C` has nondegenerate image. -/
 theorem nondegenerate_image (k : Type*) [Field k] [IsAlgClosed k] {C E : Type*}
     [Category* C] [Category* E] [BraidedFusionCategory k C] [BraidedFusionCategory k E]
@@ -160,13 +111,25 @@ theorem nondegenerate_image (k : Type*) [Field k] [IsAlgClosed k] {C E : Type*}
     exact ((Centralizes.biproduct_right (fun _ : Fin n => 𝟙_ S.Category)
       (fun _ => (Centralizes.unit_left Y).symm)).of_mono_right e.hom).symm
 
-/-- The simple labels of two complementary braided images, before any
-choice of Deligne model. This is also the label system for Witt products. -/
-def pairLabels :
-    Σ e : SimpleClass C × SimpleClass D ≃ SimpleClass E,
-      ∀ i j, (e (i,j)).rep ≅ F.obj i.rep ⊗ G.obj j.rep := by
-  letI := FiniteAbelianCategory.finite_simples (k := k) (C := E)
-  letI := Fintype.ofFinite (SimpleClass E)
+section
+universe v
+variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
+  {C : Type*} {D : Type*} {E : Type*} [Category.{v} C] [Category.{v} D] [Category.{v} E]
+  [BraidedFusionCategory k C] [BraidedFusionCategory k D] [BraidedFusionCategory k E]
+  (F : C ⥤ E) [F.Additive] [F.Linear k] [F.Braided]
+  (G : D ⥤ E) [G.Additive] [G.Linear k] [G.Braided]
+  (ff : F.FullyFaithful) (gg : G.FullyFaithful)
+  (test : ∀ W, G.essImage W ↔ ∀ X, Centralizes (F.obj X) W)
+  (nd : IsMugerNondegenerate C)
+
+include ff gg nd test in
+/-- Complementary braided embeddings exhibit their target as a Deligne product.
+Apply Müger decomposition to the first image and transport the two factors
+along their image equivalences. No model for the Deligne product is needed. -/
+theorem isDeligneProduct_pair :
+    TensorCategory.IsDeligneProduct k (F.prod G ⋙ tensor E) := by
+  let := FiniteAbelianCategory.finite_simples (k := k) (C := E)
+  let := Fintype.ofFinite (SimpleClass E)
   let S := classes k F ff
   have h : S.centralizer = classes k G gg := centralizer_eq k F ff G gg test
   let e := equivalenceToFullImage F ff S.property (property k F ff)
@@ -174,28 +137,54 @@ def pairLabels :
     intro W
     rw [h]
     exact property k G gg W)
-  let a := SimpleClass.equivOfEquivalence e
-  let b := SimpleClass.equivOfEquivalence f
-  have nd := nondegenerate_image k F ff nd
-  refine ⟨(a.prodCongr b).trans (S.multiplicationEquiv nd), fun i j => ?_⟩
-  let v := S.property.ι.mapIso (SimpleClass.mapRepIso e.functor i)
-  let w := S.centralizer.property.ι.mapIso (SimpleClass.mapRepIso f.functor j)
-  exact S.multiplicationRepIso nd (a i) (b j) ≪≫ asIso (v.hom ⊗ₘ w.hom)
+  let : e.functor.Additive := ⟨by intros; exact S.property.hom_ext F.map_add⟩
+  let : e.functor.Linear k := ⟨by intros; exact S.property.hom_ext (F.map_smul (R := k) _ _)⟩
+  let : f.functor.Additive := ⟨by intros; exact S.centralizer.property.hom_ext G.map_add⟩
+  let : f.functor.Linear k := ⟨by intros; exact S.centralizer.property.hom_ext (G.map_smul (R := k) _ _)⟩
+  let := S.fusionCategory
+  have hS := nondegenerate_image k F ff nd
+  exact (S.multiplication_factorization hS (FusionCategory.intrinsicDim_ne_zero k S.Category)).1.prod_comp
+    k e.functor f.functor
+
+/-- The simple labels of two complementary braided images, before any
+choice of Deligne model. This is also the label system for Witt products. -/
+def pairLabels :
+    Σ e : SimpleClass C × SimpleClass D ≃ SimpleClass E,
+      ∀ i j, (e (i,j)).rep ≅ F.obj i.rep ⊗ G.obj j.rep := by
+  letI := AdmitsFusion.ofExisting k C
+  letI := AdmitsFusion.ofExisting k D
+  have h := isDeligneProduct_pair k F G ff gg test nd
+  exact ⟨h.simpleEquiv, fun i j => h.simpleEquivRepIso (i,j)⟩
+
+end
+
+universe u
+variable (k : Type u) [Field k] [IsAlgClosed k] {C D E : Type (u+1)}
+  [Category.{u} C] [Category.{u} D] [Category.{u} E]
+  [BraidedFusionCategory k C] [BraidedFusionCategory k D] [BraidedFusionCategory k E]
+  (F : C ⥤ E) [F.Additive] [F.Linear k] [F.Braided]
+  (G : D ⥤ E) [G.Additive] [G.Linear k] [G.Braided]
+
+/-- Tensor products of the two images give the bilinear functor `(X,Y) ↦ FX ⊗ GY`. -/
+def pairBilinear : RightExactBilinearFunctor k C D E := by
+  let (X : C) : Projective X := FusionCategory.projective k X
+  let (Y : D) : Projective Y := FusionCategory.projective k Y
+  exact (MultiringCategory.tensorBilinear k E).precompose
+    ⟨F, (exact_of_all_projective F).2, inferInstance⟩
+    ⟨G, (exact_of_all_projective G).2, inferInstance⟩
+
+variable [CharZero k] (ff : F.FullyFaithful) (gg : G.FullyFaithful)
+  (test : ∀ W, G.essImage W ↔ ∀ X, Centralizes (F.obj X) W)
+  (nd : IsMugerNondegenerate C)
 
 variable {P : Type (u+1)} [Category.{u} P] [Abelian P] [Linear k P]
   (T : DeligneTensorProduct.{u,u+1} k C D P)
 
 include ff gg nd test in
 /-- Multiplying the two images extends to an equivalence `C ⊠ D ≌ E` for every Deligne model. -/
-theorem isEquivalence_pairLift : (T.lift (pairBilinear k F G)).obj.IsEquivalence := by
-  let c := DeligneTensorProduct.labelEquiv k C
-  let d := DeligneTensorProduct.labelEquiv k D
-  let p := pairLabels k F G ff gg test nd
-  apply T.isEquivalence_lift_of_simplePairs _ c d
-    (split_of_isAlgClosed _ k) (split_of_isAlgClosed _ k) (split_of_isAlgClosed E k)
-    (IsMultifusionCategory.semisimple (k := k)) (IsMultifusionCategory.semisimple (k := k))
-    (IsMultifusionCategory.semisimple (k := k)) ((c.prodCongr d).trans p.1)
-  exact fun i j => (p.2 (c i) (d j)).symm
+theorem isEquivalence_pairLift : (T.lift (pairBilinear k F G)).obj.IsEquivalence :=
+  (T.isDeligneProduct_iff_isEquivalence_lift_of_multifusion (pairBilinear k F G)).mp
+    (isDeligneProduct_pair k F G ff gg test nd)
 
 /-- The equivalence whose restriction to exterior products is `(X,Y) ↦ FX ⊗ GY`. -/
 def decomposition : P ≌ E :=

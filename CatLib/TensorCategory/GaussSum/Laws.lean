@@ -113,6 +113,19 @@ theorem isPremodular_iff_of_rightRigid (r₁ r₂ : RightRigidCategory C) (θ : 
     @IsPremodular k _ C _ _ _ _ _ r₁ θ ↔ @IsPremodular k _ C _ _ _ _ _ r₂ θ :=
   and_congr_right fun _ => isRibbon_iff_of_rightRigid r₁ r₂ θ
 
+/-- The unnormalized S-matrix is independent of the chosen right duals. -/
+theorem sMatrix_eq_of_rightRigid (r₁ r₂ : RightRigidCategory C) (θ : 𝟭 C ≅ 𝟭 C) :
+    @sMatrix k _ C _ _ _ _ _ r₁ θ = @sMatrix k _ C _ _ _ _ _ r₂ θ := by
+  ext i j
+  unfold sMatrix sPairing
+  rw [ribbonTrace_eq_of_rightRigid r₁ r₂]
+
+/-- Modularity is independent of the chosen right duals. -/
+theorem isModular_iff_of_rightRigid (r₁ r₂ : RightRigidCategory C) (θ : 𝟭 C ≅ 𝟭 C) :
+    @IsModular k _ C _ _ _ _ _ r₁ θ ↔ @IsModular k _ C _ _ _ _ _ r₂ θ := by
+  unfold IsModular
+  rw [isPremodular_iff_of_rightRigid k r₁ r₂, sMatrix_eq_of_rightRigid k r₁ r₂]
+
 /-- The Gauss sums do not depend on the choice of the duals. -/
 theorem gaussSum_eq_of_rightRigid (r₁ r₂ : RightRigidCategory C) (θ : 𝟭 C ≅ 𝟭 C) (ε : ℤˣ) :
     @gaussSum k _ C _ _ _ _ _ r₁ θ ε = @gaussSum k _ C _ _ _ _ _ r₂ θ ε := by

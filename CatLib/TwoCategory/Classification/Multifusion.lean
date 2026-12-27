@@ -2,10 +2,17 @@
 Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
+/-
+Copyright (c) 2026 shence.
+Authors: shence
+Created: 2026-12-26 15:27:28 +08:00
+-/
 module
 public import CatLib.TwoCategory.Classification.Multifusion.Central
 public import CatLib.TwoCategory.Classification.WeakEquivalence
 public import CatLib.TwoCategory.StrictEquivalence
+public import CatLib.TwoCategory.Prefusion
+public import CatLib.TwoCategory.Gray.LoopInterchange
 
 @[expose] public section
 open CatLib
@@ -52,6 +59,97 @@ structure LinearGrayCat.IsMultifusion (C : LinearGrayCat.{w, u} k (Fin 1)) : Pro
   isFiniteSemisimpleTwoCategory : IsFiniteSemisimpleTwoCategory (C.hom 0 0).Obj k
   /-- It is rigid. -/
   hasDuals : C.HasDuals
+
+namespace LinearGrayCat
+
+/-- In an endomorphism 2-category the classification lists the two objects
+in reverse order and orients both triangle isomorphisms towards the identity. -/
+theorem isDualPair_iff_isRightDual {ι : Type} (D : LinearGrayCat.{w,u} k ι)
+    (i : ι) (x y : D.hom i i) :
+    D.IsDualPair x y ↔ (D.tensorActions i).IsRightDual y x := by
+  constructor
+  · rintro ⟨e, c, ⟨a⟩, b⟩
+    exact ⟨e, c, b, ⟨a.symm⟩⟩
+  · rintro ⟨e, c, a, ⟨b⟩⟩
+    exact ⟨e, c, ⟨b.symm⟩, a⟩
+
+variable {B : LinearTwoCat.{w,u} k} (M : TensorActions B) (h : M.IsLinear k)
+
+/-- Deloop two strict linear actions without choosing a cubical extension. -/
+def ofTensorActions : LinearGrayCat.{w,u} k (Fin 1) where
+  hom _ _ := B
+  unit _ := M.tensorUnit
+  tensor := M.tensorObj
+  tensor_assoc := M.tensorObj_assoc
+  unit_tensor := M.tensorObj_unit_left
+  tensor_unit := M.tensorObj_unit_right
+  left a := ⟨M.actLeft a, fun x y => ⟨h.left_add a x y, h.left_linear a x y⟩⟩
+  right a := ⟨M.actRight a, fun x y => ⟨h.right_add a x y, h.right_linear a x y⟩⟩
+  left_unit := M.tensorLeft_unit
+  right_unit := M.tensorRight_unit
+  left_tensor := M.tensorLeft_tensorLeft
+  right_tensor := M.tensorRight_tensorRight
+  left_right := M.tensorLeft_tensorRight
+  interchange := M.interchanger
+  interchange_natural_left := M.interchanger_naturality_left
+  interchange_natural_right := M.interchanger_naturality_right
+  interchange_comp_left := M.interchanger_comp_left
+  interchange_comp_right := M.interchanger_comp_right
+  left_interchange := M.tensorLeft_interchange
+  right_interchange := M.tensorRight_interchange
+  middle_interchange := M.interchanger_middle
+
+/-- Taking endomorphisms recovers all the actions and their exchange. -/
+@[simp] theorem tensorActions_ofTensorActions (i : Fin 1) :
+    (ofTensorActions (B := B) M h).tensorActions i = M := rfl
+
+end LinearGrayCat
+
+namespace Gray
+variable {B : Type u} [Bicategory.{u,u} B] [Strict B]
+  [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)]
+  {G : MonoidStructure B}
+
+namespace TensorLinear
+variable [LocallyFiniteSemisimple k B] (h : TensorLinear k G)
+
+/-- The one-object presentation retains the original hom categories. -/
+def grayCat : LinearGrayCat.{w,u} k (Fin 1) :=
+  LinearGrayCat.ofTensorActions
+    (B := { Obj := B, locallyLinear := LocallyFiniteSemisimple.bicategoryLocallyLinear k })
+    G.actions h
+
+theorem hasDuals_iff : h.grayCat.HasDuals ↔ G.HasDuals := by
+  have pair (x y : B) : h.grayCat.IsDualPair (i := 0) (j := 0) x y ↔ Nonempty (G.DualPair y x) :=
+    (h.grayCat.isDualPair_iff_isRightDual 0 x y).trans MonoidStructure.isRightDual_iff
+  constructor
+  · intro d
+    exact ⟨fun x => (exists_congr fun y => pair y x).mp (d (i := 0) (j := 0) x).2,
+      fun x => (exists_congr fun y => pair x y).mp (d (i := 0) (j := 0) x).1⟩
+  · intro d i j x
+    exact ⟨(exists_congr fun y => pair x y).mpr (d.left x),
+      (exists_congr fun y => pair y x).mpr (d.right x)⟩
+
+end TensorLinear
+
+namespace IsMultifusion
+
+/-- The single-object presentation used by the classification theorem. -/
+abbrev grayCat (h : IsMultifusion k G) : LinearGrayCat.{w,u} k (Fin 1) :=
+  letI := h.finite
+  TensorLinear.grayCat h.linear
+
+theorem multifusion (h : IsMultifusion k G) : h.grayCat.IsMultifusion := by
+  let := h.finite
+  exact ⟨FiniteSemisimple.isFiniteSemisimpleTwoCategory (B := B) k,
+    (TensorLinear.hasDuals_iff h.linear).mpr h.rigid⟩
+
+/-- The loop braiding is independent of the chosen presentation. -/
+theorem endUnitBraided (h : IsMultifusion k G) : h.grayCat.endUnitBraided 0 = G.braided :=
+  G.actions_braided
+
+end IsMultifusion
+end Gray
 
 variable {E : Type u₁} [Category.{v₁} E] [Preadditive E] [Linear k E] [MonoidalCategory E]
   [BraidedCategory E] {F : Type u₂} [Category.{v₂} F] [Preadditive F] [Linear k F]

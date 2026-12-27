@@ -22,14 +22,14 @@ namespace VecG
 variable {k : Type u} [CommRing k] {G : Type v} [Group G]
   {ω : CatLib.associatorCocycles G kˣ}
 
-/-- The automorphism of an object of `Vec_G^ω` given by a character `χ` of `G`: the basis
+/-- A change of basis on each homogeneous summand: the basis
 vector `i` is multiplied by the value of `χ` at the degree of `i`. -/
-def characterAut (χ : G →* kˣ) (X : VecG k ω) : X ≅ X :=
+def characterAut (χ : G → kˣ) (X : VecG k ω) : X ≅ X :=
   monoIso (Equiv.refl X.ι) (Obj.DegPreserving.refl X) fun i => χ (X.deg i)
 
-/-- The automorphisms of a character commute with every morphism: a morphism has no entry
+/-- Degree-wise rescalings commute with every morphism: a morphism has no entry
 between basis vectors of different degrees. -/
-theorem characterAut_hom_naturality (χ : G →* kˣ) {X Y : VecG k ω} (f : X ⟶ Y) :
+theorem characterAut_hom_naturality (χ : G → kˣ) {X Y : VecG k ω} (f : X ⟶ Y) :
     f ≫ (characterAut χ Y).hom = (characterAut χ X).hom ≫ f := by
   refine hom_ext fun i j => ?_
   rw [characterAut, characterAut, monoIso_hom, monoIso_hom, mat_comp_mono, mat_mono_comp,

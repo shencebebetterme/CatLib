@@ -5,7 +5,7 @@ Created: 2026-12-26 15:41:12 +08:00
 -/
 module
 
-public import CatLib.QuantumTopology.MultifusionTwo
+public import CatLib.TwoCategory.Classification.Multifusion
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Tensor
 public import CatLib.CategoryTheory.Abelian.Subquotients
 import CatLib.TwoCategory.Classification.Centre.Dominant

@@ -115,23 +115,20 @@ theorem central (hc : ∀ x, Commute b x) (t : B ⊗[k] B) :
     rw [matrix, add_mul, mul_add]
     simp only [Algebra.TensorProduct.tmul_mul_tmul, e, o, (hc y).eq, mul_one, one_mul]
 
-variable [Coalgebra.IsCocomm k B] (hc : ∀ x, Commute b x) (hs : HasBijectiveAntipode k B)
+variable [Coalgebra.IsCocomm k B] (hc : ∀ x, Commute b x)
 
 /-- The universal R-matrix associated with a central group-like involution. -/
 def structureOfParity (hb : b * b = 1) (hg : IsGroupLikeElem k b)
-    (hc : ∀ x, Commute b x) (hs : HasBijectiveAntipode k B) :
-    QuasitriangularStructure k B where
-  antipode_bijective := hs
-  R := ⟨matrix k b, matrix k b, square k b hb, square k b hb⟩
-  delta_first := delta_first k b hb hg
-  delta_last := delta_last k b hb hg
-  intertwines x := by
+    (hc : ∀ x, Commute b x) :
+    QuasitriangularStructure k B :=
+  .ofHexagons ⟨matrix k b, matrix k b, square k b hb, square k b hb⟩
+    (delta_first k b hb hg) (delta_last k b hb hg) fun x => by
     change Algebra.TensorProduct.comm k B B (Coalgebra.comul x) =
       matrix k b * Coalgebra.comul x * matrix k b
     rw [(central k b hc _).eq, mul_assoc, square k b hb, mul_one]
     exact Coalgebra.comm_comul k x
 
-theorem isTriangular : (structureOfParity k b hb hg hc hs).IsTriangular := by
+theorem isTriangular : (structureOfParity k b hb hg hc).IsTriangular := by
   apply Units.ext
   change matrix k b = Algebra.TensorProduct.comm k B B (matrix k b)
   conv_lhs => rw [swap]

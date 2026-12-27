@@ -57,6 +57,7 @@ theorem supportProjector_eq_id_iff (X : C) :
     (simpleSupportProjector k S.mem).app X = 𝟙 X ↔ S.property X := by
   constructor
   · intro h i ⟨f,hf⟩
+    change S.mem i
     by_contra hn
     exact hf (by simpa [h, hn] using comp_simpleSupportProjector S.mem i f)
   · intro h
@@ -64,7 +65,7 @@ theorem supportProjector_eq_id_iff (X : C) :
     intro i f
     by_cases hf : f = 0
     · simp [hf]
-    · simp [comp_simpleSupportProjector, h i ⟨f,hf⟩]
+    · simp [comp_simpleSupportProjector, show S.mem i from h i ⟨f,hf⟩]
 
 variable [Fintype (SimpleClass C)]
 

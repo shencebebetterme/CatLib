@@ -51,13 +51,23 @@ open CatLib
 #print axioms Signature.prod
 #print axioms Signature.center
 #print axioms Signature.cat_class
+#print axioms Signature.algebraicCat_class
+#print axioms Signature.algebraicCat_eq_cat
+#print axioms Signature.algebraicCat_gauss
 #print axioms Signature.superCat_class
 #print axioms Signature.superCat_baseChange
 #print axioms Signature.cat_eq_fp
 
 -- Section 4. Higher charges, the normalized transform and its kernel.
 #print axioms FusionCenter.ribbon_galois_normalized_twists
-#print axioms Signature.higher
+#print axioms Signature.higherCentralCharge_natCast
+#print axioms Signature.conjugate_gauss_norm
+#print axioms Signature.normalized_gauss_torsion
+#print axioms Signature.unique_vacuum
+#print axioms Signature.vacuum_of_row
+#print axioms Signature.integer_gauss_formula
+#print axioms Signature.higher_integer_formula
+#print axioms Signature.higher_algebraic_formula
 #print axioms Signature.higher_formula
 #print axioms Signature.higher_direct
 #print axioms Signature.independent

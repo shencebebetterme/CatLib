@@ -3,7 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-09 17:47:41 +08:00
 -/
-import CatLib.CategoryTheory.Semisimple.Deligne
+import CatLib.CategoryTheory.Semisimple.DeligneEquivalence
 
 open CategoryTheory CategoryTheory.Limits CatLib
 open scoped TensorProduct
@@ -44,6 +44,13 @@ example (H : RightExactBilinearFunctor K E F B) :
   let T := DeligneTensorProduct.ofMultifusion K E F
   exact ⟨T.lift H, ⟨T.liftIso H⟩⟩
 
+-- The same exterior product is recognized by its Hom spaces and finite sums.
+example (H : RightExactBilinearFunctor K E F B) :
+    TensorCategory.IsDeligneProduct K H.obj ↔
+      ((DeligneTensorProduct.ofMultifusion K E F).lift H).obj.IsEquivalence :=
+  (DeligneTensorProduct.ofMultifusion K E F).isDeligneProduct_iff_isEquivalence_lift_of_multifusion H
+
+#print axioms CatLib.DeligneTensorProduct.isDeligneProduct_iff_isEquivalence_lift
 #print axioms CatLib.DeligneTensorProduct.ofMultifusion
 #print axioms CatLib.DeligneTensorProduct.simpleEquivRepIso
 end Fusion

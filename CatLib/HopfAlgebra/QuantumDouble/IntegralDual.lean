@@ -6,15 +6,13 @@ Created: 2026-12-12 00:16:06 +08:00
 module
 
 public import CatLib.HopfAlgebra.QuantumDouble.AntipodeCoalgebra
-public import CatLib.HopfAlgebra.Coopposite
 
 /-!
 # The ordinary Hopf dual and the bidual evaluation pairing
 
 For the duality in EGNO 7.18.14 we need the ordinary dual, whereas the
-second factor of the double has reversed coproduct. Reversing that
-coproduct once more gives the ordinary bialgebra. Its antipode is the
-transpose of S, as in the canonical tensor calculation of §7.14.
+second factor of the double has reversed coproduct. Both structures
+come from the same finite Hopf dual.
 -/
 
 @[expose] public section
@@ -29,42 +27,17 @@ variable (k H : Type*) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k
 local notation "D" => WithConv (Dual k H)
 local notation "DD" => WithConv (Dual k D)
 
-/-- The ordinary convolution dual reverses the coproduct of the second
-factor in the quantum double. This instance is deliberately local. -/
-@[instance_reducible] def dualBialgebra : Bialgebra k D := by
-  letI := dualCopBialgebra k H
-  exact inferInstanceAs (Bialgebra k (Coopposite D))
+/-- The ordinary bialgebra structure on the convolution dual. -/
+@[instance_reducible] def dualBialgebra : Bialgebra k D :=
+  inferInstanceAs (Bialgebra k (Hopf.Dual k H))
 
-section Bialgebra
-attribute [local instance] dualBialgebra
-
-theorem dual_comul (f : D) : comul (R := k) f = dualComul k H f := by
-  have e := dualCop_comul k H f
-  change TensorProduct.comm k D D _ = _
-  exact (congrArg (TensorProduct.comm k D D) e).trans
-    ((TensorProduct.comm k D D).symm_apply_apply _)
-
-/-- The ordinary dual Hopf algebra. This shares the convolution ring
-and counit with the coopposite dual. -/
-@[instance_reducible] def dualHopfAlgebra : HopfAlgebra k D where
-  toBialgebra := dualBialgebra k H
-  antipode := (dualAntipode k H).toLinearMap
-  mul_antipode_rTensor_comul := by
-    refine LinearMap.ext fun φ => ?_
-    change LinearMap.mul' k D ((dualAntipode k H).toLinearMap.rTensor D
-      (comul (R := k) φ)) = algebraMap k D (φ.ofConv 1)
-    rw [dual_comul, Algebra.algebraMap_eq_smul_one]
-    exact (dualAntipode_laws k H φ).1
-  mul_antipode_lTensor_comul := by
-    refine LinearMap.ext fun φ => ?_
-    change LinearMap.mul' k D ((dualAntipode k H).toLinearMap.lTensor D
-      (comul (R := k) φ)) = algebraMap k D (φ.ofConv 1)
-    rw [dual_comul, Algebra.algebraMap_eq_smul_one]
-    exact (dualAntipode_laws k H φ).2
-
-end Bialgebra
+/-- The ordinary Hopf algebra structure on the convolution dual. -/
+@[instance_reducible] def dualHopfAlgebra : HopfAlgebra k D :=
+  inferInstanceAs (HopfAlgebra k (Hopf.Dual k H))
 
 attribute [local instance] dualHopfAlgebra
+
+theorem dual_comul (f : D) : comul (R := k) f = dualComul k H f := rfl
 
 /-- The bidual identification with convolution wrappers on both dual spaces. -/
 def bidual : H ≃ₗ[k] DD :=

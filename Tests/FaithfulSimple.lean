@@ -23,6 +23,24 @@ open scoped Classical
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
     [FusionCategory k C] [Fintype (SimpleClass C)]
 
+-- The two grading groups need not live in the same universe.
+example {G H : Type*} [Group G] [Group H] (γ : FusionGrading k C G) (δ : FusionGrading k C H)
+    (h : γ.IsUniversal) (hd : δ.IsFaithful _) :
+    ∃! f : G →* H, Function.Surjective f ∧
+      ∀ g X, Simple X → γ.component k C g X → δ.component k C (f g) X := by
+  obtain ⟨f,hf,uniq⟩ := h.lift δ
+  exact ⟨f,⟨FusionGrading.surjective_of_map_degree hd hf,
+    (FusionGrading.map_degree_iff _).mp hf⟩,
+    fun e he => uniq e ((FusionGrading.map_degree_iff _).mpr he.2)⟩
+
+#print axioms fusionUniversalGrading_isUniversal
+#print axioms FusionGrading.IsUniversal.unique_equiv
+#print axioms FusionGrading.IsUniversal.neutral
+#print axioms FusionGrading.IsUniversal.characterEquiv_spec
+#print axioms FusionGrading.IsUniversal.invertibleCharacterEquiv_spec
+#print axioms adjoint_pointed_centralizers
+#print axioms simple_and_pointedSubcategory_iff
+
 -- No braiding or nilpotence is needed in this direction.
 example {X : C} [Simple X] (h : IsTensorGenerator X) :
     IsCyclic (fusionUniversalGradingGroup k C) ∧

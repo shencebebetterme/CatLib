@@ -15,6 +15,24 @@ Grothendieck rings, pivotal structures and Gray monoids. They update
 the declarations and imports for Lean and Mathlib 4.35. The build does
 not require a checkout of quantum-topology.
 
+## CatLib adaptations
+
+The 41 CatLib files consolidated into the subject modules below carried
+the following notice, retained here for the merged definitions and proofs.
+
+    Copyright (c) 2026 shence.
+    Authors: shence
+
+These contributions include the [bimonad extensionality lemma](../../CatLib/CategoryTheory/Monad/HopfMonad/Bimonad.lean),
+[Deligne product comparisons](../../CatLib/CategoryTheory/Abelian/DeligneProduct/ProductFunctor.lean),
+[central induction](../../CatLib/HopfAlgebra/DoubleCenter/InductionBraiding.lean),
+[Müger decomposition](../../CatLib/FusionCategory/MugerDecomposition.lean),
+[modular data](../../CatLib/Modular/DataEquiv.lean),
+[unitary module equivalences](../../CatLib/FusionCategory/Unitarity/Linear/ModuleEquivalence.lean),
+[rescaling graded functors](../../CatLib/Models/GradedVec/Scalar/Cohomologous.lean),
+and [multifusion 2-categories](../../CatLib/TwoCategory/Classification/Multifusion.lean).
+The original source notices continue to apply to the adapted proofs.
+
 ## Finite tensor categories
 
 [Shimizu's nondegeneracy theorem](../../CatLib/TensorCategory/Center/CoendPairing.lean)
@@ -23,6 +41,26 @@ objects from R959–961. CatLib supplies the abelian structure of the center, th
 exact forgetful functor and the criterion for its own Deligne center lift.
 The public statements use `HopfDouble.integrand`, Mathlib's coend and CatLib's
 finite tensor category instances. The supporting proofs are private imports.
+
+## Spherical quotients
+
+For Barrett–Westbury R258, the [trace radical](../../CatLib/TensorCategory/Pivotal/TraceIdeal.lean)
+determines a tensor congruence. Its [quotient](../../CatLib/TensorCategory/Pivotal/ProjectedUnit.lean)
+inherits the scalar unit and finite-dimensional Hom spaces. Cyclicity gives
+nondegeneracy in the second variable from nondegeneracy in the first.
+
+## Spherical covers and universal gradings
+
+* In characteristic different from two, each simple object has
+  [exactly two lifts](../../CatLib/FusionCategory/Sphericalization/CanonicalRank.lean)
+  in the canonical spherical cover. R224 doubles both the rank and the
+  [global dimension](../../CatLib/FusionCategory/Sphericalization/CanonicalDimensions.lean).
+* R595–596 characterize a [universal grading](../../CatLib/FusionCategory/Grading/UniversalCharacter.lean)
+  by its comparison maps and identify the neutral component with the adjoint
+  subcategory. For a nondegenerate braiding, R597–598 identify the universal grading group with the
+  [character group of invertible objects](../../CatLib/FusionCategory/Grading/InvertibleCharacters.lean)
+  by double braiding. The [centralizer identities](../../CatLib/FusionCategory/Grading/PointedCentralizer.lean)
+  exchange the pointed and adjoint subcategories.
 
 ## Intrinsic dimensions and the Verlinde formulas
 
@@ -33,35 +71,68 @@ finite tensor category instances. The supporting proofs are private imports.
   grading and equivariantization formulas use this common result.
 * [The split Müger criterion](../../CatLib/Modular/SplitCriterion.lean)
   retains the dimension condition from R506 and R509 in arbitrary characteristic.
-* [R565 and R566](../../CatLib/QuantumTopology/Verlinde.lean) have the same
-  dual output index and input-column convention as CatLib. The
-  [categorical consequences](../../CatLib/Modular/VerlindeOver.lean) include
-  the characteristic polynomial and spectrum of each fusion matrix.
+* [R565 and R566](../../CatLib/Modular/VerlindeOver.lean) use the
+  [row product formula](../../CatLib/TensorCategory/Premodular.lean) with
+  inputs in columns and a dual output index. They give the characteristic
+  polynomial and spectrum of each fusion matrix.
 
 ## Centralizers and Drinfeld centers
 
-* [The Deligne product comparison](../../CatLib/QuantumTopology/Deligne.lean)
+* [The Deligne product comparison](../../CatLib/CategoryTheory/Semisimple/DeligneEquivalence.lean)
   converts Hom tensor isomorphisms and finite biproduct decompositions
-  into the equivalence of the specified right exact lift. R160 applies
+  into the equivalence of the specified right exact lift. Its
+  [simple pairs](../../CatLib/CategoryTheory/Abelian/DeligneProduct/Simples.lean)
+  also index the FP dimensions and the ribbon sums. R160 applies
   with nonzero intrinsic dimension of the nondegenerate subcategory. R508
   gives the [multiplication equivalence](../../CatLib/FusionCategory/MugerDecomposition.lean)
   for a modular subcategory of a premodular category.
-* [R507](../../CatLib/QuantumTopology/CenterFactorization.lean) treats the
+* [R507](../../CatLib/FusionCategory/Center/DeligneFactorization.lean) treats the
   reversed braiding and also the ordinary opposite via duality. The lift
   is definitionally the functor used for finite tensor categories. This
   also removes the characteristic restriction on factorization without
   assuming a ribbon structure.
-* [The twist of a pivotal structure](../../CatLib/QuantumTopology/Pivotal.lean)
+* [The twist of a pivotal structure](../../CatLib/TensorCategory/Ribbon/Balancing.lean)
   is determined by its double-dual isomorphism. For R505 and R562 the
-  [center comparison](../../CatLib/QuantumTopology/CenterRibbon.lean)
-  identifies the twists through the forgetful functor and changes the
-  chosen duals. Both Gauss sums equal the intrinsic dimension, including
+  [center comparison](../../CatLib/FusionCategory/Center/NonzeroDimension.lean)
+  uses the [uniqueness of the induced pivot](../../CatLib/TensorCategory/Center/Fusion/InducedPivotal.lean)
+  to identify the twists through the forgetful functor. Both Gauss sums equal the intrinsic dimension, including
   in positive characteristic when that dimension is nonzero.
+
+## Condensation and the Witt group
+
+* R647–648 use the [braided structure on local modules](../../CatLib/FusionCategory/LocalModuleRibbon.lean)
+  and [nondegeneracy after condensation](../../CatLib/FusionCategory/Dimension/LocalGlobal.lean).
+  The [center factorization](../../CatLib/FusionCategory/Dimension/IntrinsicCondensation.lean)
+  computes the dimension of the local modules. Its two braiding conventions
+  give R650 and the wall category in R1127.
+* For R649, [averaging a twist](../../CatLib/FusionCategory/LocalModuleTwistTrace.lean)
+  kills its trace on nonlocal simples. The [free-module trace calculation](../../CatLib/FusionCategory/LocalModuleSMatrix.lean)
+  then gives the S-matrix identity without assuming nondegeneracy.
+  In the modular case, [both signed Gauss sums](../../CatLib/FusionCategory/LocalModuleGauss.lean)
+  scale by the ribbon dimension of the algebra, and the
+  [two normalized matrices](../../CatLib/FusionCategory/LocalModuleData.lean)
+  intertwine restriction and projected induction. These proofs adapt
+  the arguments in the original TwistTrace and SMatrix files.
+* The [Lagrangian criterion](../../CatLib/FusionCategory/Dimension/LagrangianCriterion.lean)
+  in R1128 uses the dimension index of the right modules and allows any
+  choice of right duals. For a twist-free algebra the
+  [adjunction index](../../CatLib/FusionCategory/Dimension/CondensationIndex.lean)
+  agrees with its ribbon dimension. R1129 uses the [universal property of the full center](../../CatLib/TensorCategory/Module/ActionEnd/FullCenter.lean)
+  to [classify module categories](../../CatLib/FusionCategory/Center/FullCenterClassification.lean)
+  by Lagrangian algebras in the Drinfeld center.
+* For R762–764, the [two embeddings of a braided Deligne product](../../CatLib/FusionCategory/Witt/DeligneProduct.lean)
+  witness addition in the Witt group. The [DMNO entry](../../papers/P2010_DavydovEtAl_WittGroup/Main.lean)
+  also records the classification by full centers and the uniqueness of
+  the completely anisotropic representative.
+* R1047–1048 give [dimension signatures](../../CatLib/FusionCategory/Signature/Intrinsic.lean)
+  on the Witt group and express [higher central charges](../../CatLib/FusionCategory/Signature/Higher.lean)
+  at integer powers through the Galois action on algebraic numbers.
 
 ## Congruence and cyclotomic data
 
-* The comparison of [S and T](../../CatLib/QuantumTopology/ModularMatrices.lean)
-  reindexes the simple objects, including the dual row convention for S.
+* The [modular relations](../../CatLib/Modular/ProjectiveActionOver.lean)
+  use a common twist scalar. Replacing the twists by inverse twists
+  exchanges the dual-row and ordinary conventions for S.
   [R473–475](../../CatLib/Modular/ProjectiveCongruenceOver.lean) give the exact
   projective level, a finite quotient with its two generators, and
   [unitarity and algebraicity](../../CatLib/Modular/FormalCodegree.lean).
@@ -98,10 +169,11 @@ finite tensor category instances. The supporting proofs are private imports.
   category's exact twist level in the modular case. In the premodular case,
   the twist level of the spherical center works simultaneously for all
   dimensions, twists, Hopf links and both Gauss sums.
-* [The Deligne comparison](../../CatLib/QuantumTopology/DeligneUniversal.lean)
+* [The Deligne comparison](../../CatLib/CategoryTheory/Abelian/DeligneExteriorHom.lean)
   also goes from right exact extensions to the Hom and biproduct description.
-  This lets the [summation formula from R569](../../CatLib/QuantumTopology/DeligneMoments.lean)
-  apply to both [Witt products](../../CatLib/FusionCategory/Witt/ProductGaussSums.lean)
+  The [weighted sum](../../CatLib/TensorCategory/DeligneGaussSum/Properties.lean)
+  over pairs of simple objects gives the [ribbon formulas from R569](../../CatLib/Modular/DeligneProduct.lean)
+  for both [Witt products](../../CatLib/FusionCategory/Witt/ProductGaussSums.lean)
   and [Müger decompositions](../../CatLib/FusionCategory/MugerGaussSums.lean).
   All signed higher Gauss sums multiply and the twist level is the least
   common multiple of the two levels. [Reversing the braiding](../../CatLib/Modular/ReverseRibbonData.lean)
@@ -151,10 +223,17 @@ and the [family of arbitrary size](../../CatLib/Modular/MignardSchauenburg/Famil
 Only the trace identities required in this calculation are included.
 
 CatLib's [fixed-cocycle equivalence](../../CatLib/Models/GradedVec/Scalar/Reconstruction.lean)
-and [ribbon comparison](../../CatLib/QuantumTopology/Ribbon.lean) transfer
+and [modular data equivalence](../../CatLib/Modular/DataEquiv.lean) transfer
 these proofs to [right modules of the twisted double](../../CatLib/Modular/MignardSchauenburg.lean).
 The [paper guide](../../papers/P20170809_Mignard_Schauenburg_ModularData/README.md)
 describes the normalization and the consequences for rank finiteness.
+
+## Reconstruction of finite semisimple 2-categories
+
+R1500 uses [the Hom pseudofunctor](../../CatLib/CategoryTheory/Bicategory/HomModule/Reconstruction.lean)
+from a generator to give a linear biequivalence with the 2-category
+of finite semisimple modules. The source and target of the equivalence
+can use different universes.
 
 ## Four-dimensional state sum
 
@@ -163,7 +242,10 @@ They combine the local (3,3), (2,4) and (1,5) calculations with vertex exchanges
 a comparison of skeletons and the singular version of Pachner's theorem.
 The [formula](../../CatLib/TwoCategory/StateSum/Pachner/Invariant.lean) sums over object, 1-morphism
 and basis labels. It applies to spherical prefusion 2-categories over an algebraically
-closed field of characteristic zero.
+closed field of characteristic zero. The [prefusion comparison](../../CatLib/TwoCategory/Gray/Prefusion.lean)
+uses the linearity of the two tensor actions. The [surface trace](../../CatLib/TwoCategory/StateSum/Pivotal/Surface.lean)
+and the [component dimension](../../CatLib/TwoCategory/Structural/Dimension/Basic.lean)
+enter the same state sum.
 
 The PL arguments use [CatLib's finite barycentric coordinates](../../CatLib/Topology/Barycentric.lean).
 The scalar identification of endomorphisms of the unit factors through
@@ -225,7 +307,7 @@ of the superspaces of nondegenerate categories and Witt contexts.
   convolution order with the order of the Drinfeld element. The characteristic-zero
   cubic period now descends without requiring equal universes.
 * R629–630 give [simple dimension divisibility](../../CatLib/HopfAlgebra/Quantum/SimpleDimension.lean).
-  The [R-matrix comparison](../../CatLib/QuantumTopology/RMatrix.lean) rebrackets the
+  The [R-matrix comparison](../../CatLib/HopfAlgebra/Quantum/UniversalRMatrix.lean) rebrackets the
   two hexagons, and the two contractions of the monodromy are transposes.
   [Both CatLib doubles](../../CatLib/HopfAlgebra/QuantumDouble/SimpleDimension.lean)
   inherit the bound by the dimension of the original Hopf algebra.
@@ -235,7 +317,7 @@ of the superspaces of nondegenerate categories and Witt contexts.
 
 ## Quantum doubles
 
-* The [tensor-product model of R857–859](../../CatLib/QuantumTopology/DrinfeldDouble.lean)
+* The [tensor-product model of R857–859](../../CatLib/HopfAlgebra/QuantumDouble/TensorModel.lean)
   uses the order dual then algebra. The comparison with the reconstructed
   and presented doubles identifies the inclusions, the R-matrices and the
   underlying vector space functor. Its
@@ -247,13 +329,13 @@ of the superspaces of nondegenerate categories and Witt contexts.
 
 ## Central Hopf monads
 
-* [R635–637](../../CatLib/QuantumTopology/CentralMonad.lean) identify all
+* [R635–637](../../CatLib/TensorCategory/Center/Monad/IdentityCentralizer.lean) identify all
   five structure maps of the central coend with those of CatLib's identity
   centralizer. Passing the algebra braiding through the classification
   recovers the original exchange and a strict comparison over the base.
-* [R638](../../CatLib/QuantumTopology/DoubleMonad.lean) identifies this
+* [R638](../../CatLib/HopfAlgebra/DoubleCenter/CentralComparison.lean) identifies this
   bimonad on the monoidal opposite with induction to the Drinfeld double.
-  The [induction argument](../../CatLib/QuantumTopology/InductionMonad.lean)
+  The [induction argument](../../CatLib/HopfAlgebra/DoubleCenter/InductionBraiding.lean)
   also works for bialgebra maps into a finite dimensional Hopf algebra.
 * [Finite centralizers](../../CatLib/TensorCategory/Center/FiniteCentralizer.lean)
   use CatLib's category of right exact linear functors. This proves existence
@@ -276,12 +358,13 @@ of the superspaces of nondegenerate categories and Witt contexts.
   replace a given tensor or braided equivalence with a unitary one and
   retain its monoidal comparison and unitary essential surjectivity.
   The fermionic applications use the comparison over the base.
-* [R735](../../CatLib/QuantumTopology/UnitaryModule.lean) converts the two
-  conventions for a module transformation and removes the common hom
-  universe from the module replacement theorem.
-* [R733](../../CatLib/QuantumTopology/Polar.lean) produces a positive
+* [R735](../../CatLib/FusionCategory/Unitarity/ModuleEquivalences.lean) converts the two
+  conventions for a module transformation. The proof constructs an
+  ordinary [module natural transformation](../../CatLib/TensorCategory/Module/Transformation.lean)
+  directly and allows distinct Hom universes.
+* [R733](../../CatLib/FusionCategory/Unitarity/Polar/Semisimple.lean) produces a positive
   representative with positive tensorator and inverse. The
-  [lattice example](../../CatLib/QuantumTopology/UnitaryLattice.lean) shows
+  [lattice example](../../CatLib/FusionCategory/Unitarity/Lifting/LatticeExample.lean) shows
   why a positive factor is needed. CatLib also proves the converse to the
   norm obstruction for any abelian grading group by constructing a
   [positive gauge](../../CatLib/GroupTheory/UnitaryMultiplierGauge.lean).

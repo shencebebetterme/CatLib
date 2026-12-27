@@ -150,6 +150,16 @@ theorem algebraToRep_comparison :
       fun b m => rfl
   exact CategoryTheory.Functor.hext obj fun M N f => hom (obj M) (obj N) _ _ HEq.rfl
 
+/-- Induction identifies representations of the target with all algebras of the monad. -/
+noncomputable def inductionComparison (φ : A →ₐc[k] B) :
+    IsoCat (FDRep k B) (inductionMonad φ).Algebra :=
+  ⟨Monad.comparison (induceAdjunction (φ : A →ₐ[k] B)), algebraToRep φ,
+    (comparison_algebraToRep φ).symm, algebraToRep_comparison φ⟩
+
+theorem inductionComparison_forget (φ : A →ₐc[k] B) :
+    (inductionComparison φ).functor ⋙ (inductionMonad φ).forget =
+      restrict (φ : A →ₐ[k] B) := rfl
+
 /-- The action of a module is a homomorphism of representations of `B`. -/
 theorem isRepHom_action (M : (inductionMonad φ).Algebra) :
     IsRepHom (inducedObj (φ : A →ₐ[k] B) M.A).ρ (algebraRho M) M.a.1 := fun b =>
@@ -160,8 +170,8 @@ theorem isRepHom_action (M : (inductionMonad φ).Algebra) :
     rfl
 
 /-- The action of `B` on a tensor product of modules is the tensor product of the actions. -/
-theorem algebraRho_tensor [(inductionMonad φ).IsBimonad] (M N : (inductionMonad φ).Algebra) :
-    algebraRho (Monad.Algebra.monoidalCategory.tensorObj M N) =
+theorem algebraRho_tensor (M N : (inductionMonad φ).Algebra) :
+    algebraRho (M ⊗ N) =
         tensorRep (algebraRho M) (algebraRho N) := by
   refine AlgHom.ext fun b => TensorProduct.ext' fun m n => ?_
   change TensorProduct.map M.a.1 N.a.1 ((Functor.OplaxMonoidal.δ
@@ -175,11 +185,11 @@ theorem algebraRho_tensor [(inductionMonad φ).IsBimonad] (M N : (inductionMonad
     (LinearMap.congr_fun (congrArg Subtype.val N.unit) n)
 
 /-- `B` acts on the unit module through its counit. -/
-theorem algebraRho_trivial [(inductionMonad φ).IsBimonad] :
-    algebraRho ((Monad.Algebra.monoidalCategory (T := (inductionMonad φ))).tensorUnit) =
+theorem algebraRho_trivial :
+    algebraRho (𝟙_ (inductionMonad φ).Algebra) =
         trivialRep k B :=
   AlgHom.ext fun b => LinearMap.ext fun c =>
-    (inductionMonad_counit_inducedMk φ b c).trans (trivialRep_apply b c).symm
+    (inductionMonad_counit_inducedMk φ b c).trans (trivialRep_apply (R := k) b c).symm
 
 /-- A map that commutes with the actions of `B` is a morphism of modules. -/
 theorem algebra_hom_of_isRepHom {M N : (inductionMonad φ).Algebra} (f : M.A ⟶ N.A)

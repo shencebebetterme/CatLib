@@ -56,7 +56,7 @@ theorem ribbonEquivalent :
     (q k).RibbonEquivalent (first k).toRibbonStructure (third k).toRibbonStructure :=
   (q k).ribbonEquivalent_of_gauge (E) (U) (bicharacterTwist _) (swap_gauge k) rfl
 
-theorem preserves_form (e : (G → k) ≃ₐc[k] (G → k)) (he : (q k).PreservesR e)
+theorem preserves_form (e : (G → k) ≃ₐc[k] (G → k)) (he : (q k).MapsR (q k) e)
     (x y : G) :
     braidingForm k (pointAut e x) (pointAut e y) = braidingForm k x y := by
   have h := congrArg (eval₂ k x y) (show _ = (q k).R.val from he)
@@ -68,7 +68,7 @@ theorem preserves_form (e : (G → k) ≃ₐc[k] (G → k)) (he : (q k).Preserve
 
 /-- Every automorphism preserving R carries the third axis into the radical.
 The first coordinate character is trivial there. -/
-theorem preserves_radical (e : (G → k) ≃ₐc[k] (G → k)) (he : (q k).PreservesR e) (t : Bit) :
+theorem preserves_radical (e : (G → k) ≃ₐc[k] (G → k)) (he : (q k).MapsR (q k) e) (t : Bit) :
     e (first k).v.val (1, 1, t) = 1 := by
   let x : G := (1, 1, t)
   let y : G := (1, Multiplicative.ofAdd 1, 1)

@@ -26,20 +26,21 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RigidCategory C]
 variable {Z : Centralizer C} (s : Z.Structure)
 
 /-- The monad of every structure is a bimonad. -/
-theorem isBimonad : s.toMonad.IsBimonad where
-  unit_δ X Y := by
+noncomputable instance isBimonad : CatLib.IsBimonad s.toMonad where
+  toOplaxMonoidal := s.oplaxMonoidal
+  unit_tensor X Y := by
     show s.η.app _ ≫ s.δ X Y = s.η.app X ⊗ₘ s.η.app Y
     rw [η_app, η_app, η_app, δ_eq]
     exact ι_comul Z.conjCoend X Y
-  unit_counit := by
+  unit_one := by
     show s.η.app _ ≫ s.ε = _
     rw [η_app, ε_eq]
     exact ι_comulUnit Z.conjCoend
-  mul_δ X Y := by
+  mul_tensor X Y := by
     show s.μ.app _ ≫ s.δ X Y = Z.map (s.δ X Y) ≫ s.δ _ _ ≫ (s.μ.app X ⊗ₘ s.μ.app Y)
     rw [μ_app, μ_app, μ_app, δ_eq, δ_eq, map_eq]
     exact mu_comul Z.conjCoend X Y
-  mul_counit := by
+  mul_one := by
     show s.μ.app _ ≫ s.ε = Z.map s.ε ≫ s.ε
     rw [μ_app, ε_eq, map_eq]
     exact mu_comulUnit Z.conjCoend

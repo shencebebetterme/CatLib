@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Semisimple.Schur
 public import CatLib.FusionCategory.Unitarity.Lifting.SemisimpleCStarSchur
 public import CatLib.FusionCategory.Unitarity.Linear.CStarTensor
 
@@ -30,5 +31,21 @@ theorem IsSemisimpleCStarCategory.of_isCStarCat [AdmitsLocallyFinite ℂ D] [Has
   exists_simples_biproduct X := by
     obtain ⟨n, S, b, hS, hb, hX⟩ := HasSimpleBiproducts.decompose X
     exact ⟨n, S, b, fun i => (have := hS i; bijective_algebraMap_end_of_simple' (S i)), hb, hX⟩
+
+/-- Objectwise finite semisimplicity suffices. No bound on the number of
+simple classes is needed. -/
+theorem IsSemisimpleCStarCategory.ofExisting (C : Type*) [Category* C] [Abelian C]
+    [Linear ℂ C] [DaggerCategory C] [DaggerLinear C] [PositiveDagger C] [LocallyFinite ℂ C]
+    (s : ∀ X : C, IsFiniteSemisimple X) : IsSemisimpleCStarCategory C := by
+  let := AdmitsLocallyFinite.ofExisting (C := C) ℂ
+  let := HasSchurDecomposition.ofAbelian s
+  exact IsSemisimpleCStarCategory.of_isCStarCat C
+
+/-- An algebraic unitary fusion datum supplies complete norms for its
+specified dagger, so no transport of tensor or braiding is needed. -/
+theorem IsUnitaryFusion.admitsCStarNorm [MonoidalCategory D] [AdmitsFusion ℂ D]
+    [IsUnitaryFusion D] : AdmitsCStarNorm D := by
+  have := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := D)
+  exact (IsSemisimpleCStarCategory.of_isCStarCat D).toAdmitsCStarNorm
 
 end CatLib.TensorCategory

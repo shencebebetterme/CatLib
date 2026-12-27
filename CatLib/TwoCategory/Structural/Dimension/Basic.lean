@@ -5,6 +5,7 @@ Created: 2026-12-12 20:13:46 +08:00
 -/
 module
 public import CatLib.TwoCategory.ComponentClasses
+public import CatLib.CategoryTheory.Bicategory.Presemisimple.ComponentDim
 
 public import CatLib.TwoCategory.Structural.Dimension.Loop
 public import CatLib.TwoCategory.Structural.Connected.Morita
@@ -66,9 +67,10 @@ theorem connected_iff_subsingleton_components :
 
 end Components
 
-instance FiniteSemisimple.finiteComponents (k : Type*) [Field k] (B : Type*) [Bicategory B]
+/-- Every component contains one of the finitely many simple representatives. -/
+instance (priority := low) FinitePresemisimple.finiteComponents (k : Type*) [Field k] (B : Type*) [Bicategory B]
     [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)]
-    [FiniteSemisimple k B] : Finite (Components k B) :=
+    [FinitePresemisimple k B] : Finite (Components k B) :=
   (FinitePresemisimple.finiteSimples (k := k)).finiteComponents k
 
 section Dimension
@@ -84,22 +86,23 @@ theorem Linked.loopDim_eq {X Y : B} [SimpleObject X] [SimpleObject Y] (h : Linke
   let := endFusion k Y
   exact (h.morita k).intrinsicDim
 
-/-- Dimension of the loops at any representative of a component. -/
-def componentDim : Components k B → k :=
-  Quotient.lift (fun X => letI := X.property; loopDim k X.1)
-    (fun X Y h => by
-      let := X.property
-      let := Y.property
-      exact Linked.loopDim_eq k h)
+/-- Use the bicategorical component weight on the quotient by linkedness. -/
+abbrev componentDim (c : Components k B) : k := Bicategory.componentDim k c
 
+/-- Morita invariance verifies the uniformity required by the general definition. -/
 @[simp] theorem componentDim_componentOf (X : B) [SimpleObject X] :
-    componentDim k (componentOf k X) = loopDim k X := rfl
+    componentDim k (componentOf k X) = loopDim k X := by
+  apply Bicategory.componentDim_eq
+  intro Y e
+  let := Y.property
+  exact (homDim_self k Y.1).trans (Linked.loopDim_eq k ((componentOf_eq_iff k Y.1 X).mp e))
 
 theorem componentDim_totallyPositive (c : Components k B) :
     IsTotallyPositiveAlgebraic (componentDim k c) := by
   induction c using Quotient.inductionOn with
   | _ X =>
     let := X.property
+    rw [show componentDim k ⟦X⟧ = loopDim k X.1 from componentDim_componentOf k X.1]
     exact loopDim_totallyPositive k X.1
 
 theorem componentDim_ne_zero (c : Components k B) : componentDim k c ≠ 0 :=
@@ -109,19 +112,20 @@ variable (B) [Finite (Components k B)]
 
 /-- Douglas–Reutter 1.2.28. A component represented by `X` contributes
 `(loopDim k X)⁻¹` exactly once, independently of its number of simple objects. -/
-def dimension : k := by
-  letI := Fintype.ofFinite (Components k B)
-  exact ∑ c : Components k B, (componentDim k c)⁻¹
+abbrev dimension : k := Bicategory.dim B k
 
+omit [IsAlgClosed k] [CharZero k] [Finite (Components k B)] in
 theorem dimension_eq_sum [s : Fintype (Components k B)] :
     dimension k B = ∑ c : Components k B, (componentDim k c)⁻¹ := by
-  unfold dimension
-  rw [Subsingleton.elim (Fintype.ofFinite (Components k B)) s]
+  let : Fintype (SimpleComponents B) := s
+  exact finsum_eq_sum_of_fintype _
 
+omit [IsAlgClosed k] [CharZero k] in
 /-- Evaluate the invariant on any enumeration of the components. -/
 theorem dimension_eq_sum_equiv {ι : Type*} [Fintype ι] (e : ι ≃ Components k B) :
     dimension k B = ∑ i, (componentDim k (e i))⁻¹ := by
   let := Fintype.ofFinite (Components k B)
+  rw [dimension_eq_sum]
   exact (Equiv.sum_comp e (fun c => (componentDim k c)⁻¹)).symm
 
 /-- Positivity holds after every complex embedding of the algebraic part
@@ -129,6 +133,7 @@ of the field. There is no chosen embedding of the whole ground field. -/
 theorem dimension_totallyPositive [Nonempty (Components k B)] :
     IsTotallyPositiveAlgebraic (dimension k B) := by
   let := Fintype.ofFinite (Components k B)
+  rw [dimension_eq_sum]
   exact IsTotallyPositiveAlgebraic.sum fun c : Components k B =>
     (componentDim_totallyPositive k c).inv
 
@@ -144,13 +149,14 @@ theorem dimension_eq_zero_iff : dimension k B = 0 ↔ IsEmpty (Components k B) :
     rw [dimension_eq_sum]
     simp
 
+omit [Finite (Components k B)] in
 /-- In the connected case a single simple object suffices to compute the dimension. -/
 theorem dimension_of_connected (h : Connected B) (X : B) [SimpleObject X] :
     dimension k B = (loopDim k X)⁻¹ := by
   let := (connected_iff_subsingleton_components k).mp h
   let : Unique (Components k B) := ⟨⟨componentOf k X⟩, fun _ => Subsingleton.elim _ _⟩
   rw [dimension_eq_sum, Fintype.sum_unique]
-  rfl
+  exact congrArg Inv.inv (componentDim_componentOf k X)
 
 end Dimension
 end CatLib.TwoCategory

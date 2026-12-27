@@ -16,7 +16,7 @@ with the regular algebra definition.
 
 The assumptions are an algebraically closed field of characteristic
 zero, local finite semisimplicity, adjoints and a finite component set.
-The last condition is automatic for the bundled `FiniteSemisimple k B`.
+The last condition already follows from `FinitePresemisimple k B`.
 No pivotal structure is chosen. The empty component set gives zero.
 For every nonempty component set the result is a totally positive
 algebraic number, even when the ground field has no embedding into
@@ -24,15 +24,15 @@ the complex numbers.
 
 ## Proof dependencies
 
-1. `Loop` packages the intrinsic sum of squared norms and its invariance
-   under linear tensor equivalence and categorical Morita equivalence.
-   The latter uses the ordinary center square in
-   [IntrinsicDimensionSquare](../../../FusionCategory/Center/IntrinsicDimensionSquare.lean).
-2. `Basic` uses [the Morita comparison](../Connected/Morita.lean)
-   for linked simples to descend this dimension to the quotient by
-   linkedness. This proves independence for the diagonal loop dimensions
-   used in the invariant. The off-diagonal norm formula of Proposition
-   1.2.27 lies outside this proof.
+1. [Loop](Loop.lean) computes the bicategorical squared norm of a simple
+   loop using the duality in its fusion category. Thus `homDim k X X`
+   agrees with `loopDim k X` for every simple `X`.
+2. [Basic](Basic.lean) uses [Morita invariance](../Connected/Morita.lean)
+   to show that this value is constant on linked simples. It therefore
+   computes the [bicategorical component dimension](../../../CategoryTheory/Bicategory/Linear/Presemisimple.lean)
+   used by the state sum. For finite presemisimple 2-categories,
+   [`homDim_eq_of_sameComponent`](../../../CategoryTheory/Bicategory/Presemisimple/HomDimUniform.lean)
+   gives the off-diagonal formula of Proposition 1.2.27 as well.
 3. `Invariance` transports the component set along a biequivalence.
    Linearity on the loop categories of simple objects suffices to
    preserve the sum.

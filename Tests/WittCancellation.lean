@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-11 00:25:21 +08:00
 -/
 import CatLib.FusionCategory.Witt.Cancellation
+import CatLib.FusionCategory.Witt.DeligneProduct
 
 /-! # Categorical clients for equality and zero in the Witt group -/
 
@@ -12,6 +13,11 @@ open CatLib CatLib.Witt CategoryTheory
 universe u
 variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
   {X Y Z : Model k}
+
+-- The product relation holds for every braided Deligne realization.
+example (T : X.C × Y.C ⥤ Z.C) [T.Monoidal] (h : TensorCategory.IsDeligneProduct k T)
+    (hb : TensorCategory.IsProdBraided T) : classOf X + classOf Y = classOf Z :=
+  (Product.ofDeligne (X := X) (Y := Y) (Z := Z) T h hb).add
 
 example (p : Product X Y Z) : LinearBraidedEquivalence k (X.tensor Y).C Z.C :=
   p.equivalence
@@ -44,6 +50,7 @@ example (A B : X.C) [MonObj A] [MonObj B] (a : IsConnectedEtaleAlgebraObject k A
 
 #print axioms DeligneTensorProduct.braidedLift
 #print axioms FusionImage.braidedEquivalence
+#print axioms Witt.Product.ofDeligne
 #print axioms Witt.tensorAssoc
 #print axioms Witt.class_eq_iff_lagrangian_product
 #print axioms Witt.class_eq_iff_isCenter

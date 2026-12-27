@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Finiteness.TensorFunctors
 public import CatLib.Models.FiniteGroupRepresentations.Fusion
 public import CatLib.TensorCategory.Crossed.EquivalenceOperations
 public import CatLib.TensorCategory.Crossed.GaugingCorrespondence
+public import CatLib.TensorCategory.Equivariantization.Rank
 
 /-! # Rank finiteness for braided G-crossed fusion categories
 

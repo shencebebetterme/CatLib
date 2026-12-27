@@ -173,7 +173,7 @@ theorem exists_extension_of_forall_charged (hC : IsSlightlyDegenerate ℂ C) :
     (hmm.1 (hiff.2 hcent)).globalDim_eq⟩
   · have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := C)
     have := AdmitsLocallyFinite.hasFiniteBiproducts ℂ C
-    exact (isFusionSubcategory_iff_isThickMonoidal ℂ _).2 (isThickMonoidal_essImage ι')
+    exact isThickMonoidal_essImage ι'
   · refine (isBraidedEquivalent_fullSubcategory_of_essImage ℂ ((mugerCenter C).ι ⋙ ι')
       (braidedCentralizer ι'.essImage) ?_).symm.trans (SuperCenter.slightlyDegenerate_iff.mp hC)
     rw [hcent]

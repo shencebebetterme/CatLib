@@ -7,6 +7,7 @@ module
 
 public import CatLib.TwoCategory.StateSum.Pivotal.Planar
 public import CatLib.TwoCategory.Components
+public import CatLib.CategoryTheory.Bicategory.Presemisimple.ScalarEnd
 import Mathlib.Tactic.CategoryTheory.Bicategory.Basic
 
 /-! # Nondegenerate trace pairings by opening one strand
@@ -86,17 +87,12 @@ theorem Planar.radical_left (P : Planar B) [SimpleObject X] (f g : X ⟶ Y) :
 variable [IsAlgClosed k]
 
 /-- Scalar extraction at a simple object, inverse to `r ↦ r • 𝟙 (𝟙 X)`. -/
-def scalar (X : B) [SimpleObject X] : (𝟙 X ⟶ 𝟙 X) ≃ₗ[k] k := by
-  let := LocallyFiniteSemisimple.finite (k := k) X X
-  exact ((AlgEquiv.ofBijective (Algebra.ofId k (End (𝟙 X)))
-      (split_of_isAlgClosed _ k (𝟙 X))).toLinearEquiv ≪≫ₗ End.linearEquiv).symm
+def scalar (X : B) [SimpleObject X] : (𝟙 X ⟶ 𝟙 X) ≃ₗ[k] k :=
+  (LocallyFiniteSemisimple.homSemisimple (k := k) X X).scalarEquiv _
 
 @[simp] theorem scalar_id (X : B) [SimpleObject X] :
-    scalar k X (𝟙 (𝟙 X)) = 1 := by
-  apply (scalar k X).symm.injective
-  rw [LinearEquiv.symm_apply_apply]
-  change _ = ((algebraMap k (End (𝟙 X))) 1).asHom
-  rw [map_one, End.one_asHom]
+    scalar k X (𝟙 (𝟙 X)) = 1 :=
+  (LocallyFiniteSemisimple.homSemisimple (k := k) X X).scalarEquiv_id _
 
 /-- The scalar trace of a strand starting at a simple object. -/
 def Planar.trace (P : Planar B) (X Y : B) [SimpleObject X] : CyclicTrace k (X ⟶ Y) k where

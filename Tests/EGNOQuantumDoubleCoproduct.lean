@@ -30,6 +30,14 @@ open scoped TensorProduct RingTheory.LinearMap
 universe u
 variable (k H : Type u) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
 
+-- On the underlying tensor space both coproducts now reduce definitionally.
+example (φ : WithConv (Module.Dual k H)) :
+    dualComul k H φ = Hopf.Dual.comul k H φ := rfl
+
+example (φ : WithConv (Module.Dual k H)) :
+    letI := dualCopHopfAlgebra k H
+    comul (R := k) φ = dualCopComul k H φ := rfl
+
 example (a : H) :
     comul (R := k) (ofAlgebra k H a) =
       TensorProduct.map (ofAlgebra k H).toLinearMap (ofAlgebra k H).toLinearMap
@@ -63,6 +71,7 @@ noncomputable example (A : Type v) [Ring A] [HopfAlgebra k A] [FiniteDimensional
 #print axioms CatLib.QuantumDouble.comul_ofAlgebra
 #print axioms CatLib.QuantumDouble.comul_ofDualLinear
 #print axioms CatLib.QuantumDouble.ofBialgebra
+#print axioms CatLib.QuantumDouble.dualCopEquiv_comul
 #print axioms CatLib.QuantumDouble.dualCop_comul
 #print axioms CatLib.QuantumDouble.dualCopHopfAlgebra
 #print axioms CatLib.QuantumDouble.ofDualBialgebra

@@ -48,6 +48,18 @@ theorem linear [AdmitsCStarNorm C] : DaggerLinear C := by
   rw [← h]
   exact @DaggerLinear.mk C _ _ _ c.toDaggerCategory c.dagger_add c.dagger_smul
 
+/-- Choose compatible norms, with the original dagger retained definitionally.
+This lets constructions on a fixed dagger use the analytic C*-category API. -/
+@[instance_reducible] def toCStarCategory [AdmitsCStarNorm C] : CStarCategory C :=
+  let c := (exists_compatible (C := C)).choose
+  have e : c.toDaggerCategory = d := (exists_compatible (C := C)).choose_spec
+  { c with
+    toDaggerCategory := d
+    dagger_add := by rw [← e]; exact c.dagger_add
+    dagger_smul := by rw [← e]; exact c.dagger_smul
+    norm_comp_dagger := by rw [← e]; exact c.norm_comp_dagger
+    comp_dagger_positive := by rw [← e]; exact c.comp_dagger_positive }
+
 /-- The seminorm criterion for a fixed conjugate-linear dagger. -/
 theorem iff_seminorms [DaggerLinear C] : AdmitsCStarNorm C ↔ IsCStarPositive C ∧
     ∃ N : ∀ X Y : C, Seminorm ℂ (X ⟶ Y),

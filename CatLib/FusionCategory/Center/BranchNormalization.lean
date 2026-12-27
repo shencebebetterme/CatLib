@@ -6,7 +6,7 @@ Created: 2026-12-24 11:57:31 +08:00
 module
 
 public import CatLib.FusionCategory.Center.BranchGauss
-public import CatLib.Modular.ProjectiveActionOver
+public import CatLib.Modular.NormalizedActionOver
 public import CatLib.Modular.MugerNondegeneracy
 
 /-! # Compatible normalizations of the two modular actions
@@ -33,41 +33,23 @@ def inverseLinkS (D : ℂ) : Matrix (SimpleClass C) (SimpleClass C) ℂ :=
 def positiveTwistT (ζ : ℂ) : Matrix (SimpleClass C) (SimpleClass C) ℂ :=
   ζ⁻¹ • Matrix.diagonal (twistScalar ℂ r)
 
+/-- Over the complex numbers conjugating the link reverses the first strand. -/
+theorem inverseLinkS_eq_dualSMatrix (D : ℂ) :
+    inverseLinkS r D = D⁻¹ • TensorCategory.dualSMatrix ℂ r.θ := by
+  rw [inverseLinkS, dualSMatrix_eq_over]
+  exact congrArg (D⁻¹ • ·) (Matrix.ext fun i j => (sMatrix_dual_left r i j).symm)
+
 /-- Equation (4.1) in the convention with positive twists. -/
 theorem positiveTwist_relations (hm : r.IsModular ℂ) {D ζ : ℂ}
     (sq : D^2 = ∑ i : SimpleClass C, ribbonSimpleDimension r i ^ 2)
     (cube : ζ^3 = ribbonGaussSum r / D) :
     inverseLinkS r D ^ 4 = 1 ∧
     (inverseLinkS r D * positiveTwistT r ζ) ^ 3 = inverseLinkS r D ^ 2 := by
-  have nd := nondegenerate_reverse (r.isMugerNondegenerate_of_isModular ℂ hm)
-  have nz : D ≠ 0 := fun e => ribbonGlobalDimension_ne_zero_over ℂ r hm
-    (sq.symm.trans (by simp [e]))
-  have gn := gaussSum_ne_zero r hm
-  let v := r.reverse
-  have s : (letI := reverseBraiding C; v.sMatrix ℂ) = (r.sMatrix ℂ).map conj :=
-    Matrix.ext (reverseRibbon_sMatrix r)
-  have t : (letI := reverseBraiding C; fun i => (twistScalar ℂ v i)⁻¹) = twistScalar ℂ r :=
-    funext fun i => (congrArg Inv.inv (reverseRibbon_twist r i)).trans (inv_inv _)
-  have d : (letI := reverseBraiding C; ∑ i : SimpleClass C, ribbonSimpleDimensionOver ℂ v i ^ 2) =
-      D^2 := by
-    rw [sq]
-    exact Finset.sum_congr rfl fun i _ => congrArg (· ^ 2) (reverseRibbon_dimension r i)
-  have g : (letI := reverseBraiding C; negativeGaussSum ℂ v) = ribbonGaussSum r :=
-    Finset.sum_congr rfl fun i _ => congrArg₂ (· * ·) (congrFun t i)
-      (congrArg (· ^ 2) (reverseRibbon_dimension r i))
-  have m := (letI := reverseBraiding C; letI := BraidedFusionCategory.ofExisting ℂ C
-    v.isModular_of_isMugerNondegenerate ℂ nd)
-  have four := (letI := reverseBraiding C; sMatrix_pow_four_over ℂ v m)
-  have three := (letI := reverseBraiding C; sMatrix_mul_inverseTwist_cube_over ℂ v m)
-  rw [s,d] at four
-  rw [s,t,g] at three
-  unfold inverseLinkS positiveTwistT
-  constructor
-  · rw [smul_pow,four,smul_smul,← pow_mul,inv_pow,inv_mul_cancel₀ (pow_ne_zero 4 nz),one_smul]
-  · rw [Matrix.smul_mul, Matrix.mul_smul,smul_smul,smul_pow,three,smul_smul,smul_pow]
-    congr 1
-    rw [mul_pow,inv_pow ζ,cube]
-    field_simp
+  rw [inverseLinkS_eq_dualSMatrix]
+  have h := hm.normalized_relations_of_roots ℂ (D := D) (ζ := ζ)
+    (sq.trans (premodularDim_eq_sum_over ℂ r).symm)
+    (cube.trans (congrArg (· / D) (gaussSum_eq_positive ℂ r).symm))
+  exact h.symm
 
 end CatLib.FusionCenter
 
@@ -122,35 +104,12 @@ theorem normalized_branching (D ζ : ℂ) :
     Bᵀ * positiveTwistT r ζ = positiveTwistT (b) ζ * Bᵀ := by
   let := braidedFusion ℂ A h
   let := (braidedFusion ℂ A h).rigid
-  have real (i : I) (j : J) : conj (B i j) = B i j := map_natCast _ _
-  have e : inverseLinkS r D * B = B * inverseLinkS (b) (D / (a)) := by
-    obtain ⟨x,_,ex⟩ := algebra_dimension_positive A h r ht nd
-    ext i j
-    have z := congrArg (fun M : Matrix I J ℂ => conj (M i j))
-      (sMatrix_restriction A h r ht nd).1
-    simp only [Matrix.mul_apply,Matrix.smul_apply,smul_eq_mul,map_mul,map_sum,real,
-      ex,Complex.conj_ofReal] at z
-    rw [inverseLinkS,inverseLinkS, Matrix.smul_mul,Matrix.mul_smul]
-    simp only [Matrix.smul_apply,smul_eq_mul,Matrix.mul_apply,Matrix.map_apply,z,ex]
-    rw [inv_div,div_eq_inv_mul,mul_assoc]
-  have f : positiveTwistT r ζ * B = B * positiveTwistT (b) ζ := by
-    rw [positiveTwistT,positiveTwistT,Matrix.smul_mul,Matrix.mul_smul]
-    exact congrArg (ζ⁻¹ • ·) (twist_restriction_matrix ℂ A h r ht)
-  refine ⟨e,?_,f,?_⟩
-  · have symm : (inverseLinkS r D)ᵀ = inverseLinkS r D :=
-      Matrix.ext fun i j => congrArg (fun z : ℂ => D⁻¹ • conj z) (r.sMatrix_comm ℂ j i)
-    have loc : (inverseLinkS (b) (D / (a)))ᵀ = inverseLinkS (b) (D / (a)) :=
-      Matrix.ext fun i j => congrArg (fun z : ℂ => (D / (a))⁻¹ • conj z) ((b).sMatrix_comm ℂ j i)
-    simpa only [Matrix.transpose_mul,symm,loc] using congrArg Matrix.transpose e
-  · simpa only [Matrix.transpose_mul,positiveTwistT,Matrix.transpose_smul,Matrix.diagonal_transpose]
-      using congrArg Matrix.transpose f
-
-omit nd [Fintype I] [Fintype J] in
-/-- The transpose records the free-module coefficients at local simples. -/
-theorem branch_induction (i : I) (j : J) :
-    (B)ᵀ j i = (Module.finrank ℂ ((rightModuleMonad A).free.obj i.rep ⟶ j.rep.obj) : ℂ) :=
-  congrArg (Nat.cast : ℕ → ℂ)
-    (adjointHomLinearEquiv ℂ (RightModules.freeAdjunction A) i.rep j.rep.obj).finrank_eq
+  have m := r.isModular_of_isMugerNondegenerate ℂ nd
+  have n := (b).isModular_of_isMugerNondegenerate ℂ (nondegenerate ℂ A h nd)
+  obtain ⟨e, f, g, q⟩ := normalized_branching_over ℂ A h r ht m n
+    (sMatrix_restriction A h r ht nd).1 D ζ
+  rw [inverseLinkS_eq_dualSMatrix, inverseLinkS_eq_dualSMatrix]
+  exact ⟨e, g, f, q⟩
 
 omit nd in
 /-- Kirillov–Ostrik Theorem 4.5 starting from the rigid algebra of

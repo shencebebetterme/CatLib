@@ -154,11 +154,10 @@ theorem intertwines_of_quasitriangular (q : QuasitriangularStructure k A)
   have hcomul : Algebra.TensorProduct.map I.toAlgHom I.toAlgHom (comul a) = comul (R := k) (I a) :=
     CoalgHomClass.map_comp_comul_apply I a
   have swap (t : H ⊗[k] H) : Algebra.TensorProduct.map I.toAlgHom I.toAlgHom (TensorProduct.comm k H H t) =
-      Algebra.TensorProduct.comm k A A (Algebra.TensorProduct.map I.toAlgHom I.toAlgHom t) := by
-    induction t with
-    | tmul x y => rfl
-    | add x y hx hy => simp only [map_add, hx, hy]
-  rw [swap, hcomul, q.intertwines, mul_assoc, Units.inv_mul, mul_one]
+      TensorProduct.comm k A A (Algebra.TensorProduct.map I.toAlgHom I.toAlgHom t) :=
+    TensorProduct.map_comm I.toAlgHom.toLinearMap I.toAlgHom.toLinearMap t
+  rw [swap, hcomul]
+  exact q.universalRMatrix.mul_comul _
 
 /-- EGNO 8.3.8, uniqueness clause for any competing Hopf multiplication,
 written on the common vector space H ⊗ H*. -/

@@ -7,9 +7,7 @@ module
 Fusion subcategories of a fusion category, as properties of objects.
 -/
 public import CatLib.TensorCategory.Existence
-public import Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts
-public import Mathlib.CategoryTheory.Monoidal.Subcategory
-public import Mathlib.CategoryTheory.ObjectProperty.Retract
+public import CatLib.TensorCategory.ThickMonoidal
 
 @[expose] public section
 open CatLib
@@ -30,9 +28,8 @@ retract of such an object has `P`.
 Convention: a direct summand is read as a retract (the same when idempotents split); a tensor subcategory has the unit object, tensor products and direct sums of two objects (points of bilimit binary bicones); closure under duals is not a condition but a theorem of the source (Corollary F.7).
 
 See more: dgno-braided-fusion-i p.7 -/
-class IsFusionSubcategory (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C]
-    [Linear k C] [MonoidalCategory C] [AdmitsFusion k C] (P : ObjectProperty C) : Prop
-    extends P.IsMonoidal, P.IsStableUnderRetracts where
-  prop_biprod : ∀ {X Y : C} (b : BinaryBicone X Y), b.IsBilimit → P X → P Y → P b.pt
+abbrev IsFusionSubcategory (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C]
+    [Linear k C] [MonoidalCategory C] [AdmitsFusion k C] (P : ObjectProperty C) : Prop :=
+  IsThickMonoidal P
 
 end CatLib.TensorCategory

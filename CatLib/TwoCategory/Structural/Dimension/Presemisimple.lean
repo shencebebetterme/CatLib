@@ -23,17 +23,11 @@ open CategoryTheory
 variable (k : Type*) [Field k] (B : Type*) [Bicategory B]
     [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)]
 
-/-- Every component contains one of the finitely many simple representatives. -/
-instance (priority := low) FinitePresemisimple.finiteComponents
-    [FinitePresemisimple k B] : Finite (Components k B) :=
-  (FinitePresemisimple.finiteSimples (k := k)).finiteComponents k
-
 variable {k B} [IsAlgClosed k] [CharZero k] [Bicategory.Strict B]
     {G : Gray.MonoidStructure B}
 
 /-- The simple tensor unit gives a summand of `dimension k B`. -/
 theorem Gray.IsPrefusion.dimension_ne_zero (h : Gray.IsPrefusion k G) :
-    letI := h.finite
     dimension k B ≠ 0 := by
   let := h.finite
   let := h.simple

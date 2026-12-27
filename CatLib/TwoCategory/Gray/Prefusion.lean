@@ -3,12 +3,12 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TwoCategory.Presemisimple
+public import CatLib.TwoCategory.Prefusion
 public import CatLib.TwoCategory.SimpleObjectClass
 public import CatLib.TwoCategory.Gray.ActionPasting
 public import CatLib.TwoCategory.Gray.Spherical
 public import CatLib.TwoCategory.Gray.Spherical.Properties
-public import CatLib.CategoryTheory.Semisimple.EndSimple
+public import CatLib.CategoryTheory.Bicategory.Presemisimple.ScalarEnd
 public import CatLib.CategoryTheory.Bicategory.Linear.PresemisimpleTwoCategory
 
 @[expose] public section
@@ -39,52 +39,38 @@ universe w' w v u
 
 variable {B : Type u} [Bicategory.{w, v} B] [Bicategory.Strict B]
 
-/-- The object `A'` is a *right dual* of the object `A` of a semistrict monoidal 2-category,
-or equivalently `A` is a *left dual* of `A'`: there are a counit 1-morphism `e : A ⊗ A' ⟶ I`,
-a unit 1-morphism `i : I ⟶ A' ⊗ A`, an invertible 2-morphism from the composite
-`(e ⊗ A) ∘ (A ⊗ i)` to the identity of `A`, and an invertible 2-morphism from the identity of
-`A'` to the composite `(A' ⊗ e) ∘ (i ⊗ A')`.  The composites are formed along the equalities
-`A ⊗ I = A = I ⊗ A` and `(A ⊗ A') ⊗ A = A ⊗ (A' ⊗ A)` of objects.
-
-See more: douglas-reutter-fusion-2-categories-4-manifolds p.37
-See more: bdsv-modular-categories-bordism p.61 -/
-def IsRightDual (M : TensorActions B) (A A' : B) : Prop :=
-  ∃ (e : M.tensorObj A A' ⟶ M.tensorUnit) (i : M.tensorUnit ⟶ M.tensorObj A' A),
-    Nonempty (eqToHom (M.tensorObj_unit_right A).symm ≫ (M.tensorLeft A).obj i ≫
-        eqToHom (M.tensorObj_assoc A A' A).symm ≫ (M.tensorRight A).obj e ≫
-        eqToHom (M.tensorObj_unit_left A) ≅ 𝟙 A) ∧
-      Nonempty (𝟙 A' ≅ eqToHom (M.tensorObj_unit_left A').symm ≫ (M.tensorRight A').obj i ≫
-        eqToHom (M.tensorObj_assoc A' A A') ≫ (M.tensorLeft A').obj e ≫
-        eqToHom (M.tensorObj_unit_right A'))
-
 variable (k : Type w') [Field k] [∀ a b : B, Preadditive (a ⟶ b)]
   [∀ a b : B, Linear k (a ⟶ b)]
-
-/-- A *prefusion 2-category* over a field `k`: a semistrict monoidal 2-category `M` on a linear
-2-category over `k` (its spaces of 2-morphisms are finite-dimensional and composition with a
-1-morphism is linear on them) which is finite presemisimple, with linear tensor products
-`A ⊗ -` and `- ⊗ A`, in which every object has a right dual and a left dual and the unit object
-is simple.  Finite presemisimple means: presemisimple, every category of 1-morphisms is finite
-semisimple, and the simple objects fall into finitely many classes under equivalence.
-
-See more: douglas-reutter-fusion-2-categories-4-manifolds p.37 -/
-structure IsPrefusion (M : TensorActions B) : Prop where
-  finite : CatLib.TwoCategory.FinitePresemisimple k B
-  tensorLeft_map_add (A : B) {X Y : B} {f g : X ⟶ Y} (α β : f ⟶ g) :
-    (M.tensorLeft A).map (α + β) = (M.tensorLeft A).map α + (M.tensorLeft A).map β
-  tensorLeft_map_smul (A : B) {X Y : B} {f g : X ⟶ Y} (r : k) (α : f ⟶ g) :
-    (M.tensorLeft A).map (r • α) = r • (M.tensorLeft A).map α
-  tensorRight_map_add (A : B) {X Y : B} {f g : X ⟶ Y} (α β : f ⟶ g) :
-    (M.tensorRight A).map (α + β) = (M.tensorRight A).map α + (M.tensorRight A).map β
-  tensorRight_map_smul (A : B) {X Y : B} {f g : X ⟶ Y} (r : k) (α : f ⟶ g) :
-    (M.tensorRight A).map (r • α) = r • (M.tensorRight A).map α
-  exists_isRightDual (A : B) : ∃ A' : B, M.IsRightDual A A'
-  exists_isLeftDual (A : B) : ∃ A' : B, M.IsRightDual A' A
-  isSimple_tensorUnit : SimpleObject M.tensorUnit
 
 namespace IsPrefusion
 
 variable {k} {M : TensorActions B} (h : M.IsPrefusion k)
+
+include h in
+theorem tensorLeft_map_add (A : B) {X Y : B} {f g : X ⟶ Y} (α β : f ⟶ g) :
+    (M.tensorLeft A).map (α + β) = (M.tensorLeft A).map α + (M.tensorLeft A).map β :=
+  have := h.linear.left_add A X Y
+  (M.tensorLeft A).map_add
+
+include h in
+theorem tensorLeft_map_smul (A : B) {X Y : B} {f g : X ⟶ Y} (r : k) (α : f ⟶ g) :
+    (M.tensorLeft A).map (r • α) = r • (M.tensorLeft A).map α :=
+  have := h.linear.left_add A X Y
+  have := h.linear.left_linear A X Y
+  (M.tensorLeft A).map_smul r α
+
+include h in
+theorem tensorRight_map_add (A : B) {X Y : B} {f g : X ⟶ Y} (α β : f ⟶ g) :
+    (M.tensorRight A).map (α + β) = (M.tensorRight A).map α + (M.tensorRight A).map β :=
+  have := h.linear.right_add A X Y
+  (M.tensorRight A).map_add
+
+include h in
+theorem tensorRight_map_smul (A : B) {X Y : B} {f g : X ⟶ Y} (r : k) (α : f ⟶ g) :
+    (M.tensorRight A).map (r • α) = r • (M.tensorRight A).map α :=
+  have := h.linear.right_add A X Y
+  have := h.linear.right_linear A X Y
+  (M.tensorRight A).map_smul r α
 
 include h in
 /-- Each space of 2-morphisms is finite-dimensional. -/
@@ -98,14 +84,8 @@ include h in
 for a unique scalar. -/
 theorem bijective_algebraMap [IsAlgClosed k] :
     Function.Bijective (algebraMap k (End (𝟙 M.tensorUnit))) :=
-  haveI := h.locallyLinear
-  haveI : Simple (𝟙 M.tensorUnit) :=
-    h.isSimple_tensorUnit
-  haveI := (h.finite.homSemisimple M.tensorUnit M.tensorUnit).toIsSemisimpleCategory
-  haveI : Module.Finite k (𝟙 M.tensorUnit ⟶ 𝟙 M.tensorUnit) :=
-    (h.finite.homSemisimple M.tensorUnit M.tensorUnit).finiteDimensional_hom _ _
-  haveI : Module.Finite k (End (𝟙 M.tensorUnit)) := Module.Finite.equiv (End.linearEquiv (R := k)).symm
-  bijective_algebraMap_end_of_simple k (𝟙 M.tensorUnit)
+  haveI := h.simple
+  (h.finite.homSemisimple M.tensorUnit M.tensorUnit).bijective_algebraMap_end _
 
 /-- The identification of the 2-endomorphisms of the identity 1-morphism `𝟙 I` of the unit
 object `I` of a prefusion 2-category over an algebraically closed field `k` with the scalars:
@@ -115,12 +95,14 @@ the 2-morphism `λ • 𝟙`.
 See more: douglas-reutter-fusion-2-categories-4-manifolds p.56
 Convention: the field `k` is algebraically closed, as the base field of the source is; over a field that is not, the 2-endomorphisms of `𝟙 I` can form a larger field than `k`. -/
 noncomputable def endUnitAlgEquiv [IsAlgClosed k] : End (𝟙 M.tensorUnit) ≃ₐ[k] k :=
-  (AlgEquiv.ofBijective (Algebra.ofId k (End (𝟙 M.tensorUnit))) h.bijective_algebraMap).symm
+  haveI := h.simple
+  (h.finite.homSemisimple M.tensorUnit M.tensorUnit).scalarAlgEquiv _
 
 /-- The scalar of a 2-endomorphism, as a linear map on the hom space. -/
 noncomputable def endUnitEquiv [IsAlgClosed k] :
     (𝟙 M.tensorUnit ⟶ 𝟙 M.tensorUnit) ≃ₗ[k] k :=
-  (End.linearEquiv (R := k)).symm.trans h.endUnitAlgEquiv.toLinearEquiv
+  haveI := h.simple
+  (h.finite.homSemisimple M.tensorUnit M.tensorUnit).scalarEquiv _
 
 @[simp] theorem endUnitEquiv_id [IsAlgClosed k] : h.endUnitEquiv (𝟙 _) = 1 :=
   map_one h.endUnitAlgEquiv

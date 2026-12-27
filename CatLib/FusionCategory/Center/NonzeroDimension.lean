@@ -12,13 +12,17 @@ public import CatLib.FusionCategory.Center.MugerNondegenerate
 public import CatLib.Modular.NondegenerateSMatrix
 public import CatLib.Modular.AlgebraicGaussSums
 public import CatLib.TensorCategory.Ribbon.Spherical
-import CatLib.QuantumTopology.CenterRibbon
+public import CatLib.FusionCategory.Center.RibbonCenter
+public import CatLib.Modular.IntegerGaussSumOver
+import CatLib.TensorCategory.Center.FusionPivotal.Properties
+import CatLib.TensorCategory.GlobalDimSpherical.Properties
+import CatLib.TensorCategory.Pivotal.SphericalTrace
 
 /-! # Müger's quantum double theorem in arbitrary characteristic
 
 A nonzero intrinsic dimension gives semisimplicity of the center and,
-by the square formula, of its center. Transport the twist in the quantum
-double theorem to the canonical center ribbon and reindex both Gauss sums.
+by the square formula, of its center. The pivot on the center gives the canonical
+ribbon directly, so its two Gauss sums use the same twist.
 The first inverse twist moment also computes the negative sum independently.
 -/
 
@@ -33,13 +37,24 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Fusion
   (p : PivotalStructure C) (hs : p.IsSpherical)
   (nz : categoricalDimOfIso k (fun i : SimpleClass C => p.iso.app i.rep) ≠ 0)
 
+include hs in
+/-- The canonical twist is modular and has both Gauss sums equal to the
+global dimension (R505 and R562). No enumeration of simples is required. -/
+theorem centerBraidingTwist_modular_gaussSums (h : TensorCategory.globalDim k C ≠ 0) :
+    let θ := (centerBraidingTwist p).θ
+    TensorCategory.IsModular k θ ∧
+      TensorCategory.gaussSum k θ 1 = TensorCategory.globalDim k C ∧
+      TensorCategory.gaussSum k θ (-1) = TensorCategory.globalDim k C := by
+  let := p
+  have : TraceSpherical C := ⟨p.isTraceSpherical_of_isSpherical k hs⟩
+  let := AdmitsFusion.ofExisting k C
+  rw [TensorCategory.globalDim_eq_categoryDim] at h ⊢
+  exact ⟨TensorCategory.Center.isModular_pivotalTwist k inferInstance h,
+    TensorCategory.Center.gaussSum_pivotalTwist_one k inferInstance h,
+    TensorCategory.Center.gaussSum_pivotalTwist_neg_one k inferInstance h⟩
+
 section
 variable [IsFusionCategory k (Center C)]
-
-/-- The induced ribbon whenever the center is fusion. -/
-def sphericalCenterRibbon (h : p.IsSpherical) : RibbonStructure (Center C) where
-  toBraidingTwist := centerBraidingTwist p
-  ribbon := (ribbonOfSphericalPivot k (centerPivotal p) (centerPivotal_spherical h)).ribbon
 
 include nz in
 /-- The center of the center is semisimple by the same dimension criterion. -/
@@ -56,7 +71,7 @@ theorem sphericalCenterRibbon_modular (h : p.IsSpherical) :
   let := FusionCategory.ofExisting k (Center C)
   let := BraidedFusionCategory.ofExisting k (Center C)
   rw [← FusionCategory.intrinsicDim_eq k C (fun i => p.iso.app i.rep)] at nz
-  exact (QuantumTopology.centerModularGaussSums k p h nz).1
+  exact (centerBraidingTwist_modular_gaussSums k p h nz).1
 
 local instance centerFusionForSums : FusionCategory k (Center C) := FusionCategory.ofExisting k _
 
@@ -90,9 +105,9 @@ theorem sphericalCenterRibbon_gaussSums_intrinsic (h : TensorCategory.globalDim 
     positiveGaussSum k r = TensorCategory.globalDim k C ∧
       negativeGaussSum k r = TensorCategory.globalDim k C := by
   let := BraidedFusionCategory.ofExisting k (Center C)
-  have s := (QuantumTopology.centerModularGaussSums k p hs h).2
-  exact ⟨(QuantumTopology.gaussSum_one k _).symm.trans s.1,
-    (QuantumTopology.gaussSum_neg_one k _).symm.trans s.2⟩
+  have s := (centerBraidingTwist_modular_gaussSums k p hs h).2
+  exact ⟨(gaussSum_eq_positive k _).symm.trans s.1,
+    (gaussSum_eq_negative k _).symm.trans s.2⟩
 
 include nz in
 omit [Fintype (SimpleClass C)] in

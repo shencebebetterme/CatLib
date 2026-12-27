@@ -56,22 +56,19 @@ theorem z_square : (j) z * (j) z = 1 := by rw [← map_mul, z_mul_z, map_one]
 
 /-- The symmetric group-algebra braiding. -/
 def triangular : QuasitriangularStructure k H :=
-  ofCocommutative (FiniteFunctions.monoidAlgebra_antipode_involutive k).bijective
+  ofCocommutative
 
 def trivialRibbon : (triangular k).RibbonElement :=
-  (triangular k).ribbonOne (ofCocommutative_isTriangular _)
+  (triangular k).ribbonOne ofCocommutative_isTriangular
 
-def hiddenRibbon : (triangular k).RibbonElement where
-  v := ⟨(j) z, (j) z, z_square k, z_square k⟩
-  central := z_central k
-  comul_eq := by
-    have ht : (triangular k).flipped * (triangular k).R = 1 := by
-      rw [← show (triangular k).IsTriangular from ofCocommutative_isTriangular _,
+def hiddenRibbon : (triangular k).RibbonElement := by
+  refine RibbonElement.ofLaws ⟨(j) z, (j) z, z_square k, z_square k⟩ (z_central k) ?_ ?_
+  · have ht : (triangular k).flipped * (triangular k).R = 1 := by
+      rw [← show (triangular k).IsTriangular from ofCocommutative_isTriangular,
         inv_mul_cancel]
     rw [ht, inv_one, Units.val_one, mul_one]
     exact (MonoidAlgebra.isGroupLikeElem_of (R := k) (A := k) z).comul_eq_tmul_self
-  antipode_eq := by
-    change HopfAlgebra.antipode k ((j) z) = (j) z
+  · change HopfAlgebra.antipode k ((j) z) = (j) z
     rw [FiniteFunctions.monoidAlgebra_antipode_of, inv_eq_of_mul_eq_one_right z_mul_z]
 
 theorem not_isomorphic :

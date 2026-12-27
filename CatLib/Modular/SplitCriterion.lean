@@ -12,7 +12,6 @@ public import CatLib.Modular.MugerNondegeneracy
 public import CatLib.FusionCategory.Dimension.IntrinsicNonzero
 public import CatLib.FusionCategory.Center.PivotalDimensionSquare
 public import CatLib.TensorCategory.Ribbon.Spherical
-import CatLib.QuantumTopology.RibbonMatrix
 import CatLib.TensorCategory.ModularityCriterion.Theorems
 
 /-! # The split Müger criterion in arbitrary characteristic
@@ -55,7 +54,7 @@ squared dimensions is nonzero and the Müger centre is trivial. -/
 theorem RibbonStructure.isModular_iff_of_split [Fintype (SimpleClass C)] (s : IsSplit k C) :
     r.IsModular k ↔ (∑ i : SimpleClass C, ribbonSimpleDimensionOver k r i ^ 2) ≠ 0 ∧
       IsMugerNondegenerate C := by
-  rw [← QuantumTopology.premodularDim,
+  rw [← FusionCenter.premodularDim_eq_sum_over,
     ← CatLib.hasTrivialMugerCenter_iff_isMugerNondegenerate]
   exact CatLib.TensorCategory.isModular_iff_premodularDim_ne_zero_and_hasTrivialMugerCenter
     k r.θ (r.premodular k) (fun X h => @s X h)

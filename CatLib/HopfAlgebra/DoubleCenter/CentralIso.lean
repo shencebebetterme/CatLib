@@ -7,6 +7,7 @@ module
 The central Hopf monad of the representations of a Hopf algebra is induction to the double.
 -/
 public import CatLib.CategoryTheory.Monad.HopfMonad.Opposite
+public import CatLib.CategoryTheory.Monad.HopfMonad.RMatrixHom
 public import CatLib.HopfAlgebra.DrinfeldDoubleInclusion
 public import CatLib.TensorCategory.Center.Coend.Transfer
 public import CatLib.HopfAlgebra.DoubleCenter.FreeStructure
@@ -271,8 +272,8 @@ to `D(H) ⊗_H -`: as monads, opmonoidally, compatibly with the R-matrices, and 
 of a representation of the double has the action of its right half-braiding. -/
 theorem exists_iso_inductionMonad [RigidCategory (FDRep k H)ᴹᵒᵖ]
     {Z : Centralizer (FDRep k H)ᴹᵒᵖ} (s : Z.Structure) :
-    ∃ e : s.toMonad ≅ (inductionMonad (inrBialgHom k H)).mop, Monad.IsBimonadHom e.hom ∧
-      (∀ X Y, s.rMatrix X Y ≫ (e.hom.app Y ⊗ₘ e.hom.app X) =
+    ∃ e : s.toMonad ≅ (inductionMonad (inrBialgHom k H)).mop,
+      Monad.IsQuasitriangularHom e.hom s.rMatrix (fun X Y =>
         (inducedRMatrix (inrBialgHom k H) (isUniversalRMatrix_rMatrix k H) Y.unmop X.unmop).mop) ∧
       ∀ M : FDRep k (DrinfeldDouble k H),
         e.hom.app (mop (restrictObj M)) ≫
@@ -287,7 +288,7 @@ theorem exists_iso_inductionMonad [RigidCategory (FDRep k H)ᴹᵒᵖ]
     (by
       rw [comulUnit_freeCoends]
       exact Quiver.Hom.unmop_inj freeComulUnit_freeInduced)
-  exact ⟨e, he, fun X Y => (hR X Y).trans (rMatrix_freeCoendsIso X Y),
+  exact ⟨e, ⟨he, fun X Y => (hR X Y).trans (rMatrix_freeCoendsIso X Y)⟩,
     fun M => (hact ⟨_, rightHalfBraiding M⟩ _ (comparison_action_freeCoendsIso M)).trans
       (Z.centerAction_eq ⟨_, rightHalfBraiding M⟩).symm⟩
 

@@ -9,7 +9,7 @@ public import CatLib.CategoryTheory.Semisimple.DeligneEquivalence
 public import CatLib.CategoryTheory.Monoidal.BraidedProduct
 public import CatLib.FusionCategory.Center.NondegeneratePairs
 public import Mathlib.CategoryTheory.Monoidal.Braided.Transport
-import CatLib.QuantumTopology.CenterFactorization
+import CatLib.TensorCategory.Center.Factorization.Properties
 
 /-! # The factorization functor into the Drinfeld center
 
@@ -42,7 +42,7 @@ theorem pairFunctor_braided (X Y : C × C) :
     Functor.LaxMonoidal.μ (pairFunctor C) X Y ≫ (pairFunctor C).map (β_ X Y).hom =
       (β_ ((pairFunctor C).obj X) ((pairFunctor C).obj Y)).hom ≫
         Functor.LaxMonoidal.μ (pairFunctor C) Y X :=
-  QuantumTopology.pairBraided C X.1 Y.1 X.2 Y.2
+  TensorCategory.Center.isProdBraided_ofBraided_ofReverseBraided X.1 Y.1 X.2 Y.2
 
 /-- The tensorator of the factorization bifunctor intertwines the two specified braidings. -/
 @[instance_reducible] def pairFunctorBraided : (pairFunctor C).Braided where

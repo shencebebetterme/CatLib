@@ -6,7 +6,6 @@ Created: 2026-12-12 03:21:00 +08:00
 module
 
 public import CatLib.Modular.VafaDimensionBound
-import CatLib.QuantumTopology.Vafa
 
 /-! # The dimension bound on the multiplicative central charge -/
 
@@ -50,6 +49,6 @@ square root in the normalization gives the same divisibility assertion. -/
 theorem centralChargeOrder_divides_five_halves {z : k}
     (hz : z^2 = ∑ i : I, ribbonSimpleDimensionOver k r i ^ 2) :
     IsIntegral ℤ (4 * (Fintype.card I : k) * z^5 / (orderOf (positiveGaussSum k r / z) : ℕ)) := by
-  exact ((QuantumTopology.andersonMooreVafa k r hz).2.2 hm).2
+  exact ((andersonMooreVafa k r hz).2.2 hm).2
 
 end CatLib.FusionCenter

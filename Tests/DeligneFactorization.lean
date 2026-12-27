@@ -32,6 +32,10 @@ example : IsFactorizable k C T ↔ IsMugerNondegenerate C := isFactorizable_iff_
 example (r : RibbonStructure C) (hm : r.IsModular k) : (centerLift k C T).IsEquivalence :=
   isEquivalence_pairLift_of_modular k T r hm
 
+example (r : RibbonStructure C) (hm : r.IsModular k) :
+    TensorCategory.IsDeligneProduct k (pairFunctor C) :=
+  pairFunctor_isDeligneProduct k r hm
+
 open scoped TensorProduct in
 example (r : RibbonStructure C) (hm : r.IsModular k) (X X' Y Y' : C) :
     ∃ e : ((X ⟶ X') ⊗[k] (Y' ⟶ Y)) ≃ₗ[k]
@@ -39,6 +43,8 @@ example (r : RibbonStructure C) (hm : r.IsModular k) (X X' Y Y' : C) :
       ∀ (f : X ⟶ X') (g : Y' ⟶ Y), e (f ⊗ₜ[k] g) = (pairFunctor C).map (Prod.mkHom f (gᘁ)) :=
   pairFunctor_dual_homEquiv k r hm X X' Y Y'
 
+#print axioms CatLib.FusionCenter.pairFunctor_isDeligneProduct
+#print axioms CatLib.FusionCenter.pairFunctor_isDeligneProduct_op
 #print axioms CatLib.FusionCenter.pairFunctor_homEquiv
 #print axioms CatLib.FusionCenter.pairFunctor_dual_homEquiv
 #print axioms CatLib.FusionCenter.isEquivalence_pairLift_of_modular

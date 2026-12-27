@@ -18,16 +18,23 @@ namespace CatLib.FusionCenter
 
 attribute [local instance] centerRigid
 
+/-- The spherical pivot lifts to a ribbon whenever the center is fusion.
+No characteristic hypothesis is needed for the lift. -/
+def sphericalCenterRibbon (k : Type*) [Field k] [IsAlgClosed k]
+    {C : Type*} [Category* C] [Abelian C] [Linear k C] [MonoidalCategory C]
+    [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C]
+    [IsFusionCategory k (Center C)]
+    (p : PivotalStructure C) (h : p.IsSpherical) : RibbonStructure (Center C) :=
+  ribbonOfSphericalPivot k (centerPivotal p) (centerPivotal_spherical h)
+
 /-- The spherical pivot on a fusion category over an algebraically closed field
 of characteristic zero gives its center the canonical ribbon structure. -/
 def ribbonCenterOfSpherical (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
     {C : Type*} [Category* C] [Abelian C] [Linear k C] [MonoidalCategory C]
     [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C]
-    (p : PivotalStructure C) (h : p.IsSpherical) : RibbonStructure (Center C) where
-  toBraidingTwist := centerBraidingTwist p
-  ribbon := by
-    let := fusionCategory_center k C
-    exact (ribbonOfSphericalPivot k (centerPivotal p) (centerPivotal_spherical h)).ribbon
+    (p : PivotalStructure C) (h : p.IsSpherical) : RibbonStructure (Center C) := by
+  let := fusionCategory_center k C
+  exact sphericalCenterRibbon k p h
 
 end CatLib.FusionCenter
 

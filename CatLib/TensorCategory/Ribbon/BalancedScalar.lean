@@ -23,9 +23,8 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
   [MonoidalPreadditive C] [IsFusionCategory k C]
 
 /-- The Schur scalar of a balancing, characterized by `θᵢ • 𝟙 i.rep = t.θ.hom.app i.rep`. -/
-def balancedTwistScalar (t : BraidingTwist C) (i : SimpleClass C) : k :=
-  (AlgEquiv.ofBijective (Algebra.ofId k (End i.rep)) (split_of_isAlgClosed C k i.rep)).symm
-    (End.of (t.θ.hom.app i.rep))
+abbrev balancedTwistScalar (t : BraidingTwist C) (i : SimpleClass C) : k :=
+  TensorCategory.twistScalar k t.θ i.rep
 
 @[simp] theorem balancedTwistScalar_ribbon (r : RibbonStructure C) (i : SimpleClass C) :
     balancedTwistScalar k r.toBraidingTwist i = twistScalar k r i := rfl
@@ -33,11 +32,8 @@ def balancedTwistScalar (t : BraidingTwist C) (i : SimpleClass C) : k :=
 variable (t : BraidingTwist C) (i : SimpleClass C)
 
 theorem balancedTwistScalar_smul_id :
-    balancedTwistScalar k t i • 𝟙 i.rep = t.θ.hom.app i.rep := by
-  let E := AlgEquiv.ofBijective (Algebra.ofId k (End i.rep)) (split_of_isAlgClosed C k i.rep)
-  have h := E.apply_symm_apply (End.of (t.θ.hom.app i.rep))
-  change (algebraMap k (End i.rep)) (balancedTwistScalar k t i) = _ at h
-  simpa [Algebra.algebraMap_eq_smul_one] using congrArg End.asHom h
+    balancedTwistScalar k t i • 𝟙 i.rep = t.θ.hom.app i.rep :=
+  endScalar_smul_id_eq (split_of_isAlgClosed C k i.rep) _
 
 theorem balancedTwistScalar_ne_zero : balancedTwistScalar k t i ≠ 0 := by
   intro hz

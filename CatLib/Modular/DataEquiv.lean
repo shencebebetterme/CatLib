@@ -6,6 +6,7 @@ Created: 2026-12-26 12:19:08 +08:00
 module
 
 public import CatLib.Modular.SMatrixEquiv
+public import CatLib.Modular.MignardSchauenburg.Families
 public import CatLib.FusionCategory.Center.PositiveTransport
 
 /-! # Equivalence of modular data
@@ -41,6 +42,12 @@ def refl : ModularDataEquiv k r r where
   twist _ := rfl
 
 variable {k r s} (e : ModularDataEquiv k r s)
+
+include e in
+/-- Forget the distinguished unit in a label equivalence. -/
+theorem haveSameModularData : TensorCategory.HaveSameModularData k r.θ s.θ :=
+  ⟨r.premodular k, s.premodular k, e.labels, fun i j => (e.entry i j).symm,
+    fun i => (e.twist i).symm⟩
 
 def symm : ModularDataEquiv k s r where
   labels := e.labels.symm
@@ -94,6 +101,17 @@ def ModularDataEquiv.ofPositive (hr : PositiveRibbon r) (hs : PositiveRibbon s)
     (h : ∀ i j, r.sMatrix ℂ i j = s.sMatrix ℂ (e i) (e j))
     (t : ∀ i, twistScalar ℂ r i = twistScalar ℂ s (e i)) : ModularDataEquiv ℂ r s :=
   ⟨⟨e, SMatrixEquiv.unit_of_positive hr hs hm e h, h⟩, t⟩
+
+/-- For positive twists and a modular target, the unmarked matrix
+criterion recovers a label equivalence preserving the vacuum. -/
+theorem haveSameModularData_iff (hr : PositiveRibbon r) (hs : PositiveRibbon s)
+    (hm : s.IsModular ℂ) :
+    TensorCategory.HaveSameModularData ℂ r.θ s.θ ↔ Nonempty (ModularDataEquiv ℂ r s) := by
+  constructor
+  · rintro ⟨_, _, f, a, b⟩
+    exact ⟨ModularDataEquiv.ofPositive hr hs hm f (fun i j => (a i j).symm) (fun i => (b i).symm)⟩
+  · rintro ⟨e⟩
+    exact e.haveSameModularData
 
 /-- A linear braided equivalence preserves both positive modular data. -/
 def FusionCenter.PositiveRibbon.modularDataEquiv (hr : PositiveRibbon r)

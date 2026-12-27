@@ -53,7 +53,7 @@ theorem coeff_power (m : ℕ) (i j : ι) (x : H) :
   | zero =>
     have e : (P) 0 x = algebraMap k H (counit (R := k) x) := LinearMap.convOne_apply _
     rw [e,AlgHom.commutes,AlgEquiv.commutes,pow_zero,Algebra.algebraMap_eq_smul_one]
-    by_cases h : i = j <;> simp [Matrix.one_apply,h,LinearMap.convOne_apply]
+    by_cases h : i = j <;> simp [Matrix.one_apply, h]
   | succ m ih =>
     let r := ℛ k x
     rw [HopfIndicator.power_succ k H m r,map_sum,map_sum,Matrix.sum_apply,pow_succ,
@@ -109,7 +109,7 @@ omit [FiniteDimensional k H] in
 theorem entry_one (m : ℕ) (v w : Fin m → ι) :
     (entry (C) v w).ofConv 1 = if v = w then 1 else 0 := by
   induction m with
-  | zero => simp [Subsingleton.elim v w, LinearMap.convOne_apply]
+  | zero => simp [Subsingleton.elim v w]
   | succ m ih =>
     obtain ⟨⟨i,v⟩,rfl⟩ := (Fin.consEquiv (n := m) (fun _ => ι)).surjective v
     obtain ⟨⟨j,w⟩,rfl⟩ := (Fin.consEquiv (n := m) (fun _ => ι)).surjective w

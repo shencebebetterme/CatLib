@@ -35,6 +35,24 @@ namespace CatLib.TensorCategory
 
 open CategoryTheory MonoidalCategory
 
+/-- A modular subcategory splits off already in a premodular ambient category.
+Only the centralizer's modularity requires the ambient S-matrix to be invertible. -/
+theorem IsModularSubcategory.isDeligneProduct
+    {k : Type w} [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
+    [MonoidalCategory C] [BraidedCategory C] [RightRigidCategory C]
+    {θ : 𝟭 C ≅ 𝟭 C} {D : ObjectProperty C} (hD : IsModularSubcategory k θ D)
+    (hC : IsPremodular k θ)
+    (hsplit : ∀ X : C, Simple X → Function.Bijective (algebraMap k (End X))) :
+    IsDeligneProduct k ((D.ι.prod (braidedCentralizer D).ι) ⋙ tensor C) := by
+  classical
+  obtain ⟨h, hdual, hr⟩ := hD
+  let := hC.1
+  let := SimpleClass.finite_of_admits k C
+  let := Fintype.ofFinite (SimpleClass C)
+  exact isDeligneProduct_tensor_centralizer k θ hC hsplit D
+    (Finset.univ.filter fun a => D a.rep) (fun a => by simp)
+    ((isModularSubcategory_iff_isUnit_det k θ D hdual hC _ (fun a => by simp)).mp ⟨h, hdual, hr⟩)
+
 /-- **Müger's factorization theorem for modular categories.** The centralizer of a modular
 subcategory `D` of a modular category `C` with split simple objects is a modular subcategory,
 and the tensor product functor on the product of `D` and its centralizer exhibits `C` as their
@@ -65,16 +83,9 @@ theorem isModularSubcategory_centralizer_and_isDeligneProduct_proved
         θ.hom.app (((D.ι.prod (braidedCentralizer D).ι) ⋙ tensor C).obj (Y, X)) =
           ((D.ι.prod (braidedCentralizer D).ι) ⋙ tensor C).map
             (Prod.mkHom ((restrictTwist D θ).hom.app Y)
-              ((restrictTwist (braidedCentralizer D) θ).hom.app X)) := by
-  classical
-  obtain ⟨hfus, hdual, -⟩ := (isModularSubcategory_iff_isThickMonoidal k θ D).1 hD
-  obtain ⟨hfin, -⟩ := hC.2
-  let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
-  refine ⟨IsModularSubcategory.centralizer k θ hC hsplit D hD, ?_,
-    isProdBraided_tensor_centralizer D, fun Y X => ?_⟩
-  · exact isDeligneProduct_tensor_centralizer k θ hC.1 hsplit D
-      (Finset.univ.filter fun a => D a.rep) (fun a => by simp)
-      ((isModularSubcategory_iff_isUnit_det k θ D hdual hC.1 _ (fun a => by simp)).mp hD)
-  · exact hC.1.2.1.app_tensor_of_centralize (X.property Y.obj Y.property).symm
+              ((restrictTwist (braidedCentralizer D) θ).hom.app X)) :=
+  ⟨IsModularSubcategory.centralizer k θ hC hsplit D hD, hD.isDeligneProduct hC.1 hsplit,
+    isProdBraided_tensor_centralizer D, fun Y X =>
+      hC.1.2.1.app_tensor_of_centralize (X.property Y.obj Y.property).symm⟩
 
 end CatLib.TensorCategory

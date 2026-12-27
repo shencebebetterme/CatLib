@@ -32,5 +32,6 @@ example (C : I → Type u) [∀ i, Category.{v} (C i)] [∀ i, FusionCategory k 
 #print axioms BraidedRankModel.exists_bound
 #print axioms finite_braided_family_of_rank_le_over
 #print axioms finite_ribbon_family_of_rank_le_over
+#print axioms EquivariantObject.rank_le
 #print axioms Gauging.Crossed.finite_classes_of_rank_le
 #print axioms Gauging.Crossed.exists_bound

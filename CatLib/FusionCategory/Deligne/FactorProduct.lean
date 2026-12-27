@@ -24,33 +24,10 @@ variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [CategoryTheory
 
 omit [Fintype (SimpleClass C)] in
 /-- Multiplication in a prescribed order, without a braiding. -/
-def ordered (S T : ClosedSimpleClasses k C) : RightExactBilinearFunctor k S.Category T.Category C := by
-  let (X : S.Category) : Projective X := FusionCategory.projective k X
-  let (Y : T.Category) : Projective Y := FusionCategory.projective k Y
-  let H := S.property.ι.prod T.property.ι ⋙ tensor C
-  refine ⟨H, ?_, ?_⟩
-  · intro Y
-    let L := Prod.sectL S.Category Y ⋙ H
-    let : L.Additive := ⟨by
-      intro X Z f g
-      change (f.hom + g.hom) ⊗ₘ 𝟙 Y.obj = f.hom ⊗ₘ 𝟙 Y.obj + g.hom ⊗ₘ 𝟙 Y.obj
-      simp⟩
-    let : L.Linear k := ⟨by
-      intro X Z f a
-      change (a • f.hom) ⊗ₘ 𝟙 Y.obj = a • (f.hom ⊗ₘ 𝟙 Y.obj)
-      simp⟩
-    exact ⟨(exact_of_all_projective L).2, inferInstanceAs (L.Linear k)⟩
-  · intro X
-    let R := Prod.sectR X T.Category ⋙ H
-    let : R.Additive := ⟨by
-      intro Y Z f g
-      change 𝟙 X.obj ⊗ₘ (f.hom + g.hom) = 𝟙 X.obj ⊗ₘ f.hom + 𝟙 X.obj ⊗ₘ g.hom
-      simp⟩
-    let : R.Linear k := ⟨by
-      intro Y Z f a
-      change 𝟙 X.obj ⊗ₘ (a • f.hom) = a • (𝟙 X.obj ⊗ₘ f.hom)
-      simp⟩
-    exact ⟨(exact_of_all_projective R).2, inferInstanceAs (R.Linear k)⟩
+def ordered (S T : ClosedSimpleClasses k C) : RightExactBilinearFunctor k S.Category T.Category C :=
+  (MultiringCategory.tensorBilinear k C).precompose
+    ⟨S.property.ι, S.exactInclusion.2, inferInstance⟩
+    ⟨T.property.ι, T.exactInclusion.2, inferInstance⟩
 
 variable (h : S.ExactFactorization T)
 

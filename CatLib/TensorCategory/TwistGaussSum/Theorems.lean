@@ -36,7 +36,7 @@ field of characteristic zero.
 
 Route: the source gives no proof of Proposition 6.7 and refers to Section 3.1 of Bakalov and
 Kirillov. Part (i) is `CatLib.TensorCategory.gaussSum_eq_mul_of_isDeligneProduct`, whose hypothesis on the twist
-of the product is `CatLib.TensorCategory.IsProdTwist` unfolded: the Deligne product is again a pre-modular
+of the product is `CatLib.TensorCategory.IsProdTwist`. The Deligne product is again a pre-modular
 category (`CatLib.TensorCategory.isPremodular_of_isDeligneProduct`), and its simple objects are the images
 `T (X, Y)` of pairs of simple objects, with twist and dimension the products
 (`CatLib.TensorCategory.twistScalar_map_prod`, `CatLib.TensorCategory.ribbonScalarDim_map_prod`). Part (ii): the twists have

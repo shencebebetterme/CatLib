@@ -24,19 +24,18 @@ variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [L
 /-- A fusion subcategory of a fusion category is a thick monoidal class of objects. -/
 theorem IsFusionSubcategory.isThickMonoidal (P : ObjectProperty C) [h : IsFusionSubcategory k P] :
     IsThickMonoidal P :=
-  { h.toIsMonoidal, h.toIsStableUnderRetracts with prop_biprod := h.prop_biprod }
+  h
 
 /-- A thick monoidal class of objects of a fusion category is a fusion subcategory. -/
 theorem IsThickMonoidal.isFusionSubcategory (P : ObjectProperty C) [h : IsThickMonoidal P] :
     IsFusionSubcategory k P :=
-  { h.toIsMonoidal, h.toIsStableUnderRetracts with prop_biprod := h.prop_biprod }
+  h
 
 /-- In a fusion category the fusion subcategories are the thick monoidal classes of
 objects. -/
 theorem isFusionSubcategory_iff_isThickMonoidal (P : ObjectProperty C) :
     IsFusionSubcategory k P ↔ IsThickMonoidal P :=
-  ⟨fun _ => IsFusionSubcategory.isThickMonoidal k P,
-    fun _ => IsThickMonoidal.isFusionSubcategory k P⟩
+  Iff.rfl
 
 end Fusion
 

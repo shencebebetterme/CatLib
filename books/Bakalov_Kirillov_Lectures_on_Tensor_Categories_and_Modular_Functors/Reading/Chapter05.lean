@@ -82,12 +82,12 @@ discussion resumes in the middle of 5.1.5 on p. 95.
 -- generate. Their product in the order ABA is S⁻¹.
 open ModularGroup Subgroup in
 theorem transverse_twists :
-    closure {T, S * T * S⁻¹} = ⊤ := by
+    Subgroup.closure {T, S * T * S⁻¹} = ⊤ := by
   have h : T * (S * T * S⁻¹) * T = S⁻¹ := by decide
   apply top_unique
-  rw [← SpecialLinearGroup.SL2Z_generators, closure_le]
-  have a : T ∈ closure {T, S * T * S⁻¹} := subset_closure (by simp)
-  have b : S * T * S⁻¹ ∈ closure {T, S * T * S⁻¹} := subset_closure (by simp)
+  rw [← SpecialLinearGroup.SL2Z_generators, Subgroup.closure_le]
+  have a : T ∈ Subgroup.closure {T, S * T * S⁻¹} := Subgroup.subset_closure (by simp)
+  have b : S * T * S⁻¹ ∈ Subgroup.closure {T, S * T * S⁻¹} := Subgroup.subset_closure (by simp)
   rintro x (rfl | hx)
   · have hm := mul_mem (mul_mem a b) a
     rw [h] at hm

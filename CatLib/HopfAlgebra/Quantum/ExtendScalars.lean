@@ -6,7 +6,6 @@ Created: 2026-12-18 18:21:53 +08:00
 module
 
 public import CatLib.HopfAlgebra.Quantum.UniversalRMatrix
-public import CatLib.HopfAlgebra.FiniteAntipode
 public import Mathlib.RingTheory.HopfAlgebra.TensorProduct
 
 /-! # Scalar extension of triangular and quasitriangular structures -/
@@ -92,19 +91,15 @@ theorem liftThree_right (t : H ⊗[k] H) :
     liftThree K (lastTwo t) = lastTwo (liftTwo K t) := by
   simp [lastTwo, Algebra.TensorProduct.one_def]
 
-variable [FiniteDimensional k H] (q : QuasitriangularStructure k H)
+variable (q : QuasitriangularStructure k H)
 
-def baseChange : QuasitriangularStructure K (E) where
-  antipode_bijective := finite_antipode_bijective K (E)
-  R := Units.map (liftTwo (k := k) (H := H) K).toMonoidHom q.R
-  delta_first := by
-    change deltaFirst (Δ) (liftTwo K q.R.val) = outerTwo (liftTwo K q.R.val) * lastTwo (liftTwo K q.R.val)
+def baseChange : QuasitriangularStructure K (E) := by
+  refine ofHexagons (Units.map (liftTwo (k := k) (H := H) K).toMonoidHom q.R) ?_ ?_ ?_
+  · change deltaFirst (Δ) (liftTwo K q.R.val) = outerTwo (liftTwo K q.R.val) * lastTwo (liftTwo K q.R.val)
     rw [← liftThree_first, q.delta_first, map_mul, liftThree_outer, liftThree_right]
-  delta_last := by
-    change deltaLast (Δ) (liftTwo K q.R.val) = outerTwo (liftTwo K q.R.val) * firstTwo (liftTwo K q.R.val)
+  · change deltaLast (Δ) (liftTwo K q.R.val) = outerTwo (liftTwo K q.R.val) * firstTwo (liftTwo K q.R.val)
     rw [← liftThree_last, q.delta_last, map_mul, liftThree_outer, liftThree_left]
-  intertwines := by
-    intro z
+  · intro z
     change _ = liftTwo K q.R.val * comul (R := K) z * liftTwo K (q.R⁻¹).val
     induction z with
     | add a b ha hb => rw [map_add, map_add, ha, hb, mul_add, add_mul]
