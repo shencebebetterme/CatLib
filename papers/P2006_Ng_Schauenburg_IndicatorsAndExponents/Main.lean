@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-16 17:12:12 +08:00
 -/
 module
+public import CatLib.FusionCategory.Grading.RotationBound
 
 public import CatLib.FusionCategory.Indicators.Exponent
 public import CatLib.FusionCategory.Indicators.HigherIndicator
@@ -30,3 +31,6 @@ open CatLib CatLib.FusionCenter
 -- same test detects the twist order in the original modular category.
 #check modular_rotationIndicator
 #check ribbonTwistLevel_dvd_iff_rotation
+#check ribbonTwistLevel_dvd_iff_simple_rotation
+#check frobeniusSchurExponent_eq_orderOf_twists
+#check rotationExponent_eq_orderOf_twists

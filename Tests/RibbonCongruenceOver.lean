@@ -3,6 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-26 18:39:06 +08:00
 -/
+import CatLib.Modular.RibbonIndicator
 import CatLib.Modular.RibbonLevelField
 import CatLib.Modular.CyclotomicRibbon
 import CatLib.Modular.FormalCodegree
@@ -24,6 +25,20 @@ example : orderOf (R ModularGroup.T) = orderOf (diagonal (twistScalar k r)) :=
   (projectiveTranslationOrder k r hm).trans (orderOf_twistMatrix_over k r).symm
 
 variable [CharZero k]
+
+-- The mass test requires no invertibility hypothesis on the S-matrix.
+example (n : ℕ) :
+    (∑ i : SimpleClass C, ribbonIndicatorNumerator k r n i * ribbonSimpleDimensionOver k r i) =
+      (∑ i : SimpleClass C, ribbonSimpleDimensionOver k r i ^ 2) ^ 2 ↔
+    diagonal (twistScalar k r) ^ n = 1 := by
+  rw [← ribbonTwistLevelOver_dvd_iff_bantay_mass, ← orderOf_twistMatrix_over,
+    orderOf_dvd_iff_pow_eq_one]
+
+example (n : ℕ) :
+    CongruenceSubgroup.Gamma n ≤ (R).ker ↔
+      ∀ i, ribbonIndicatorNumerator k r n i = (∑ j, ribbonSimpleDimensionOver k r j ^ 2) *
+        ribbonSimpleDimensionOver k r i :=
+  (ribbon_projective_gamma_le_ker_iff_over k r hm n).trans (ribbonTwistLevelOver_dvd_iff_bantay k r n)
 
 example (i j : SimpleClass C) :
     r.sMatrix k i j ∈ indicatorValueField k (orderOf (R ModularGroup.T)) := by

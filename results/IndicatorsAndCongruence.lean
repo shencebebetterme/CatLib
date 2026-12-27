@@ -4,6 +4,8 @@ Authors: Ce Shen
 Created: 2026-12-10 18:16:56 +08:00
 -/
 module
+public import CatLib.FusionCategory.Indicators.ModularFormula
+public import CatLib.FusionCategory.Grading.RotationBound
 
 public import CatLib.FusionCategory.Indicators.SecondIndicator
 public import CatLib.FusionCategory.Indicators.InvertibleIndicator
@@ -62,6 +64,21 @@ modular action on the center use sphericality.
 -- of `Z(C)`, dimensions in `C` and normalized center entries lie in `ℚ(ζ_N)`.
 #check CatLib.FusionCenter.pivotalDimension_mem_twistLevelField
 #check CatLib.FusionCenter.normalized_sMatrix_mem_twistLevelField
+
+/-! ## Frobenius–Schur exponent -/
+
+-- The dimension-weighted sum tests the twist level over an algebraically
+-- closed field of characteristic zero, including for degenerate braidings.
+#check CatLib.FusionCenter.ribbonIndicatorNumerator
+#check CatLib.FusionCenter.ribbonTwistLevelOver_dvd_iff_bantay_mass
+#check CatLib.FusionCenter.ribbonTwistLevelOver_dvd_iff_bantay
+
+-- For complex modular categories, the same formula computes the actual
+-- rotation traces. Simple representatives suffice to recover the exponent.
+#check CatLib.FusionCenter.modular_rotationIndicator
+#check CatLib.FusionCenter.ribbonTwistLevel_dvd_iff_simple_rotation
+#check CatLib.frobeniusSchurExponent_eq_orderOf_twists
+#check CatLib.rotationExponent_eq_orderOf_twists
 
 /-! ## Linear and projective modular actions -/
 

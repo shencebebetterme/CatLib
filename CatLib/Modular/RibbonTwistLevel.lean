@@ -6,8 +6,7 @@ Created: 2026-12-08 21:03:07 +08:00
 module
 
 public import CatLib.Modular.CongruenceCoordinates
-public import CatLib.TensorCategory.Ribbon.Vafa.Torsion
-public import Mathlib.Algebra.GCDMonoid.Finset
+public import CatLib.Modular.TwistPeriod
 
 /-! # The finite upper-unipotent action of a complex ribbon fusion category
 
@@ -28,24 +27,15 @@ variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory 
 local notation "V" => EuclideanSpace ℂ (SimpleClass C)
 
 /-- The common period of the categorical simple twists. -/
-def ribbonTwistLevel : ℕ := Finset.univ.lcm fun i : SimpleClass C => orderOf (twistScalar ℂ r i)
+abbrev ribbonTwistLevel : ℕ := ribbonTwistLevelOver ℂ r
 
-theorem ribbonTwistLevel_pos : 0 < ribbonTwistLevel r := by
-  apply Nat.pos_of_ne_zero
-  apply Finset.lcm_ne_zero_iff.mpr
-  exact fun i _ => (twistScalar_isOfFinOrder ℂ r i (Vafa.simpleTwist_isOfFinOrder ℂ r i)).orderOf_pos.ne'
-
-instance ribbonTwistLevel_neZero : NeZero (ribbonTwistLevel r) :=
-  ⟨(ribbonTwistLevel_pos r).ne'⟩
+theorem ribbonTwistLevel_pos : 0 < ribbonTwistLevel r :=
+  ribbonTwistLevelOver_pos ℂ r
 
 /-- The twist level divides precisely the simultaneous periods. -/
 theorem ribbonTwistLevel_dvd_iff (n : ℕ) :
-    ribbonTwistLevel r ∣ n ↔ ∀ i, twistScalar ℂ r i ^ n = 1 := by
-  constructor
-  · intro dvd i
-    exact orderOf_dvd_iff_pow_eq_one.mp ((Finset.dvd_lcm (Finset.mem_univ i)).trans dvd)
-  · intro fixed
-    exact Finset.lcm_dvd fun i _ => orderOf_dvd_iff_pow_eq_one.mpr (fixed i)
+    ribbonTwistLevel r ∣ n ↔ ∀ i, twistScalar ℂ r i ^ n = 1 :=
+  ribbonTwistLevelOver_dvd_iff ℂ r n
 
 /-- The unitary diagonal operator on the space of central or ordinary simple
 labels, obtained without assuming a modular-group representation. -/

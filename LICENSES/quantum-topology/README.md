@@ -67,6 +67,11 @@ finite tensor category instances. The supporting proofs are private imports.
   [unitarity and algebraicity](../../CatLib/Modular/FormalCodegree.lean).
   The order of the translation works in any characteristic. The congruence
   theorem uses characteristic zero.
+* [R476](../../CatLib/Modular/RibbonIndicator.lean) compares the twist
+  order and the Frobenius–Schur exponent. The [Bantay sum](../../CatLib/Modular/Data/Indicator.lean)
+  also detects the twist period by a single weighted equality. The
+  [rotation theorem](../../CatLib/FusionCategory/Grading/RotationBound.lean)
+  uses the pivotal structure of the given ribbon category.
 * [R567](../../CatLib/Modular/VafaDimensionBound.lean) gives the algebraic
   integer bound on each twist order in a premodular category. Bézout's
   identity yields the bound on the least common period. The independent

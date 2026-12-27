@@ -4,6 +4,8 @@ Authors: Ce Shen
 Created: 2026-12-12 13:24:26 +08:00
 -/
 module
+public import CatLib.FusionCategory.Indicators.RotationTransport
+public import CatLib.Modular.RibbonIndicator
 
 public import CatLib.FusionCategory.Center.BraidedPairLevel
 public import CatLib.FusionCategory.Center.GaussSums
@@ -43,11 +45,10 @@ include hm
 theorem modular_inductionTwistTrace [IsFusionCategory ℂ (Center C)]
     [Fintype (SimpleClass (Center C))] (u : RibbonStructure (Center C))
     (hu : CenterTwistInducedBy P u.toBraidingTwist) (a : L) (m : ℕ) :
-    inductionTwistTrace u a m = ∑ i : L, ∑ j : L,
-      (fusionMultiplicity ℂ i.rep j.rep a.rep : ℂ) * (t i / t j) ^ m * (d i * d j) := by
+    inductionTwistTrace u a m = ribbonIndicatorNumerator ℂ r m a := by
   let sep := hopfLinkCharacter_injective_of_isModular r hm
   let e := braidedPairEquiv r P r.isSpherical sep u hu
-  unfold inductionTwistTrace
+  unfold inductionTwistTrace ribbonIndicatorNumerator ModularData.bantaySum
   rw [ribbonTrace_twist_pow, ← Equiv.sum_comp e, Fintype.sum_prod_type]
   apply Finset.sum_congr rfl
   intro i _
@@ -69,8 +70,7 @@ theorem modular_inductionTwistTrace [IsFusionCategory ℂ (Center C)]
 /-- Bantay's formula. With `D = dim(C)` and `d i = dim(i)`,
 `D * ν₂(a) = ∑ i, ∑ j, N i j a * (t i / t j)^2 * d i * d j`. -/
 theorem modular_secondIndicator (a : L) :
-    D * secondIndicator P a.rep = ∑ i : L, ∑ j : L,
-      (fusionMultiplicity ℂ i.rep j.rep a.rep : ℂ) * (t i / t j) ^ 2 * (d i * d j) := by
+    D * secondIndicator P a.rep = ribbonIndicatorNumerator ℂ r 2 a := by
   let := fusionCategory_center ℂ C
   let : Finite (SimpleClass (Center C)) := FiniteAbelianCategory.finite_simples (k := ℂ)
   let := Fintype.ofFinite (SimpleClass (Center C))
@@ -83,8 +83,7 @@ theorem modular_secondIndicator (a : L) :
 CatLib takes forward rotation on the dual's invariant tensors. -/
 theorem modular_rotationIndicator (a : L) (n : ℕ) :
     D * LinearMap.trace ℂ _ (cyclicRotationLinear ℂ P (a.repᘁ : C) n) =
-      ∑ i : L, ∑ j : L, (fusionMultiplicity ℂ i.rep j.rep a.rep : ℂ) *
-        (t i / t j) ^ (n+1) * (d i * d j) := by
+      ribbonIndicatorNumerator ℂ r (n+1) a := by
   let := fusionCategory_center ℂ C
   let : Finite (SimpleClass (Center C)) := FiniteAbelianCategory.finite_simples (k := ℂ)
   let := Fintype.ofFinite (SimpleClass (Center C))
@@ -92,5 +91,22 @@ theorem modular_rotationIndicator (a : L) (n : ℕ) :
   have hu : CenterTwistInducedBy P u.toBraidingTwist := centerBraidingTwist_induced P
   exact (induction_twist_trace_rotation P r.isSpherical u hu a.rep n).symm.trans
     (modular_inductionTwistTrace r hm u hu a (n+1))
+
+/-- It is enough to test rotation on one representative of every simple
+class. The dual in the trace convention disappears by reindexing. -/
+theorem ribbonTwistLevel_dvd_iff_simple_rotation (n : ℕ) :
+    ribbonTwistLevel r ∣ n+1 ↔ ∀ a : L,
+      LinearMap.trace ℂ _ (cyclicRotationLinear ℂ P a.rep n) = d a := by
+  rw [ribbonTwistLevel, ribbonTwistLevelOver_dvd_iff_bantay]
+  refine Iff.trans (b := ∀ a : L,
+    LinearMap.trace ℂ _ (cyclicRotationLinear ℂ P (fusionDualClass ℂ a).rep n) =
+      d (fusionDualClass ℂ a)) ?_ ?_
+  · refine forall_congr' fun a => ?_
+    rw [← modular_rotationIndicator r hm a n, cyclicRotationTrace_iso ℂ P (fusionDualClassRepIso ℂ a),
+      ribbonSimpleDimension, ribbonSimpleDimension_dual_over]
+    exact mul_right_inj' (ribbonGlobalDimension_ne_zero_over ℂ r hm)
+  · refine ⟨fun h a => ?_, fun h a => h _⟩
+    obtain ⟨b, rfl⟩ := (fusionDualClass_involutive ℂ).surjective a
+    exact h b
 
 end CatLib.FusionCenter

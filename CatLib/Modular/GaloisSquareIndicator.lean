@@ -104,6 +104,7 @@ theorem secondIndicator_galois_square (z : L) (sd : fusionDualClass ℂ z = z)
   rw [map_mul,eq,map_natCast] at e
   rw [← mul_assoc _ D (N z z a),← e]
   have f := modular_secondIndicator r hm a
+  unfold ribbonIndicatorNumerator ModularData.bantaySum at f
   change D * _ = _ at f
   rw [f,map_sum,mul_sum]
   refine sum_congr rfl fun i _ => ?_

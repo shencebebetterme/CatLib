@@ -57,6 +57,17 @@ theorem rotationExponent_eq {C : Type*} [Category* C] [FusionCategory ℂ C]
   exact le_iInf fun n => ENat.natCast_le_natCast.mpr (Nat.le_of_dvd (Nat.succ_pos _)
     ((frobeniusSchurExponent_dvd_iff p hs n.val).mpr n.property))
 
+/-- The rotation definition of the exponent also gives the exact matrix
+order, with no choice of a simple basis for the Drinfeld center in the statement. -/
+theorem rotationExponent_eq_orderOf_twists {C : Type*} [Category* C] [FusionCategory ℂ C]
+    [BraidedCategory C] [Fintype (SimpleClass C)] (s : RibbonStructure C) (hm : s.IsModular ℂ) :
+    rotationExponent ℂ s.toBraidingTwist.toPivotal =
+      (orderOf (Matrix.diagonal (twistScalar ℂ s)) : ENat) := by
+  let := fusionCategory_center ℂ C
+  let : Finite (SimpleClass (Center C)) := FiniteAbelianCategory.finite_simples (k := ℂ)
+  let := Fintype.ofFinite (SimpleClass (Center C))
+  rw [rotationExponent_eq _ s.isSpherical, frobeniusSchurExponent_eq_orderOf_twists s hm]
+
 /-- Natale, Remark 3.2, using the order of the twist on the spherical center. -/
 theorem simpleTensorOrder_le_exponent {C : Type*} [Category* C] [FusionCategory ℂ C]
     [Fintype (SimpleClass C)] [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]

@@ -112,6 +112,16 @@ theorem frobeniusSchurExponent_dvd_iff (n : ℕ) :
       congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := C)).symm (hs i.rep).symm
     exact (congrArg (_ * ·) ((all _).trans dual)).trans (sq _).symm
 
+/-- For a modular category the Frobenius–Schur exponent is the order of
+the diagonal matrix of its twists, in the given simple basis. -/
+theorem frobeniusSchurExponent_eq_orderOf_twists [BraidedCategory C] (s : RibbonStructure C)
+    (hm : s.IsModular ℂ) :
+    frobeniusSchurExponent s.toBraidingTwist.toPivotal s.isSpherical =
+      orderOf (Matrix.diagonal (twistScalar ℂ s)) := by
+  rw [orderOf_twistMatrix_over]
+  exact braidedPairTwistLevel s s.toBraidingTwist.toPivotal (fun _ => rfl)
+    (hopfLinkCharacter_injective_of_isModular s hm) _ (centerBraidingTwist_induced _) s.isSpherical
+
 end Center
 
 /-- Ng–Schauenburg, Theorem 7.7. In a modular category, the least simultaneous
@@ -125,10 +135,8 @@ theorem ribbonTwistLevel_dvd_iff_rotation [BraidedCategory C] (s : RibbonStructu
   let : Finite (SimpleClass (Center C)) := FiniteAbelianCategory.finite_simples (k := ℂ)
   let := Fintype.ofFinite (SimpleClass (Center C))
   let q := s.toBraidingTwist.toPivotal
-  have level : frobeniusSchurExponent q s.isSpherical = ribbonTwistLevel s :=
-    braidedPairTwistLevel s q (fun _ => rfl) (hopfLinkCharacter_injective_of_isModular s hm)
-      _ (centerBraidingTwist_induced q) s.isSpherical
-  rw [← level]
+  rw [ribbonTwistLevel, ← orderOf_twistMatrix_over,
+    ← frobeniusSchurExponent_eq_orderOf_twists s hm]
   exact frobeniusSchurExponent_dvd_iff q s.isSpherical n
 
 end CatLib

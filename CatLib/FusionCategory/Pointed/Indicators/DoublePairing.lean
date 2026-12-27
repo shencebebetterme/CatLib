@@ -70,6 +70,7 @@ theorem modular_pairing (a : L) (l : ℕ) :
   refine (congrArg (· * LinearMap.trace ℂ _ (cyclicRotationLinear ℂ (P) (a.repᘁ : Z) l))
     (dimension h).symm).trans ((modular_rotationIndicator (C := Z) (centerRibbon h)
       (centerRibbon_modular h) a l).trans ?_)
+  dsimp only [ribbonIndicatorNumerator, ModularData.bantaySum]
   refine Finset.sum_equiv ((fusionDualClass_involutive («C» := Z) ℂ).toPerm _) (by simp)
     fun i _ => Finset.sum_congr rfl fun j _ => ?_
   change _ = (Module.finrank ℂ (j.rep ⟶ a.rep ⊗ (fusionDualClass ℂ i).rep) : ℂ) *

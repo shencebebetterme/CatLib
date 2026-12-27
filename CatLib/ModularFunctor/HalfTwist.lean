@@ -104,6 +104,7 @@ theorem indicator_twistColumn (k : L) :
       rw [sum_comm, mul_sum]
       refine sum_congr rfl fun a _ => ?_
       have h := modular_secondIndicator r hm a
+      unfold ribbonIndicatorNumerator ModularData.bantaySum at h
       change D * ν a = _ at h
       simp_rw [← mul_sum]
       rw [← h]

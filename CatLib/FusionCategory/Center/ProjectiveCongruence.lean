@@ -33,9 +33,8 @@ def ribbonTranslationGL : GL₁ :=
 
 /-- The matrix definition of the level agrees with the level of the
 unitary twist operator on the simple labels. -/
-theorem orderOf_twistMatrix : orderOf (Matrix.diagonal (twistScalar ℂ r)) = N := by
-  let := FusionCategory.ofExisting ℂ A
-  exact orderOf_twistMatrix_over ℂ r
+theorem orderOf_twistMatrix : orderOf (Matrix.diagonal (twistScalar ℂ r)) = N :=
+  orderOf_twistMatrix_over ℂ r
 
 /-- Changing the proof of invertibility leaves the actual S-generator unchanged. -/
 theorem ribbonHopfGL_eq_over :

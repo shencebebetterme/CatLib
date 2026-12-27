@@ -133,7 +133,17 @@ example {δ : ℂ} (hδ : δ ^ 2 = ∑ i : L, ribbonSimpleDimensionOver ℂ r i 
 example (a : L) (h : ¬ Nonempty (a.rep ≅ a.repᘁ)) :
     (∑ i : L, ∑ j : L, (fusionMultiplicity ℂ i.rep j.rep a.rep : ℂ) *
       (t i / t j) ^ 2 * (d i * d j)) = 0 := by
+  change ribbonIndicatorNumerator ℂ r 2 a = 0
   rw [← modular_secondIndicator r hm a, secondIndicator_of_not_selfDual P a.rep h, mul_zero]
+
+-- The simple representatives detect the full rotation period, with the
+-- same convention for the dual as the Bantay formula.
+example (n : ℕ) :
+    (∀ a : L, LinearMap.trace ℂ _ (cyclicRotationLinear ℂ P a.rep n) = d a) ↔
+      ∀ V : C, LinearMap.trace ℂ _ (cyclicRotationLinear ℂ P V n) =
+        pivotalDimension ℂ P V :=
+  (ribbonTwistLevel_dvd_iff_simple_rotation r hm n).symm.trans
+    (ribbonTwistLevel_dvd_iff_rotation r hm n)
 
 -- The projective kernel and the entire family of rotation traces give
 -- the same period test, including for non-simple objects.
