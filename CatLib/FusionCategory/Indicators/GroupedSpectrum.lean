@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Indicators.GroupedRotation
 public import CatLib.FusionCategory.Indicators.GaloisTrace
-public import CatLib.FusionCategory.Frobenius.LocalChainComparison
+public import CatLib.TensorCategory.TensorPower.Dual
 public import CatLib.TensorCategory.Pivotal.Trace
 
 /-! # Common spectrum for all factorizations of an indicator degree -/
@@ -39,13 +39,13 @@ theorem grouped_rotation_spectrum (p : PivotalStructure C) (X : C) (n : ℕ) (hn
   | zero => omega
   | succ n =>
     have dim := (invariant_degree_dual (tensorPowerObject X (n+1))).trans
-      (Linear.homCongr ℂ (Iso.refl (𝟙_ C)) (Frobenius.LocalChain.powerDual X (n+1))).finrank_eq
+      (Linear.homCongr ℂ (Iso.refl (𝟙_ C)) (tensorPowerDualIso X (n+1))).finrank_eq
     let E := finCongr dim
     obtain ⟨z,root,tr⟩ := finite_order_trace_spectrum (cyclicRotationLinear ℂ p (Xᘁ : C) n)
       (cyclicRotationLinear_pow ℂ p (Iso.ext (pivotal_unit_component p)) _ _)
     refine ⟨fun i => z (E i),fun i => root (E i),fun b d eq => ?_⟩
     have hb : 0 < b := Nat.pos_of_ne_zero fun h => by simp [h] at eq
     exact (E.sum_comp fun i => z i ^ b).trans ((tr b).symm.trans
-      (cyclicRotationLinear_trace_pow_groups p (Frobenius.LocalChain.powerDual X b) d n hb eq))
+      (cyclicRotationLinear_trace_pow_groups p (tensorPowerDualIso X b) d n hb eq))
 
 end CatLib

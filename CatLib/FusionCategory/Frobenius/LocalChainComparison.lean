@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-14 14:29:59 +08:00
 -/
 module
+public import CatLib.TensorCategory.TensorPower.Dual
 
 public import CatLib.FusionCategory.Frobenius.LocalChainGrowth
 
@@ -96,20 +97,10 @@ theorem local_eq_adjoint_of_commutes (X : C) [Simple X] (e : (X ⊗ Xᘁ) ≅ ((
     localSubcategory X = adjointSubcategory (generated X) :=
   (local_eq_adjoint_iff X).mpr ((local_tensor X).of_iso e (mem_generated _))
 
-attribute [local instance 2000] RightRigidCategory.rightDual
-
-/-- Express the dual of a power as a power of the chosen dual. -/
-def powerDual (X : C) (k : ℕ) : (tensorPowerObject X k)ᘁ ≅ tensorPowerObject (Xᘁ : C) k := by
-  induction k with
-  | zero => exact FusionCenter.unitRightDual
-  | succ k ih =>
-    exact rightDualTensorIso X (tensorPowerObject X k) ≪≫
-      (ih ⊗ᵢ (ρ_ (Xᘁ : C)).symm) ≪≫ powerCut (Xᘁ : C) k 1 (k+1) (Nat.add_comm 1 k)
-
 /-- The expression for D_k exactly as written in the manuscript. -/
 theorem chain_eq_generated (X : C) (k : ℕ) :
     chain X k = generated (tensorPowerObject X k ⊗ tensorPowerObject (Xᘁ : C) k) :=
-  generated_congr (whiskerLeftIso _ (powerDual X k))
+  generated_congr (whiskerLeftIso _ (tensorPowerDualIso X k))
 
 /-- Proposition 11.1. The chain is strictly increasing up to the first
 adjoint term, and then constant. The last two clauses are (11.1). -/

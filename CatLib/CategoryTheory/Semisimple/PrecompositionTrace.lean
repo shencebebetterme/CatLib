@@ -16,8 +16,23 @@ even when the target Hom spaces have different dimensions.
 -/
 
 public section
-namespace CategoryTheory.Semisimple.Decomposition
-open CategoryTheory
+namespace CategoryTheory
+
+/-- Two operators related by precomposing with an isomorphism have the same trace. -/
+theorem Linear.trace_precomp_iso {k : Type*} [Field k] {C : Type*} [Category* C]
+    [Preadditive C] [Linear k C] {A B Y : C} (e : A ≅ B)
+    (T : Module.End k (A ⟶ Y)) (S : Module.End k (B ⟶ Y))
+    (h : ∀ f, S (e.inv ≫ f) = e.inv ≫ T f) :
+    LinearMap.trace k _ T = LinearMap.trace k _ S := by
+  let E := Linear.homCongr k e (Iso.refl Y)
+  have nat (f) : S (E f) = E (T f) := by
+    simpa only [E, Linear.homCongr_apply, Iso.refl_hom, Category.comp_id] using h f
+  rw [← LinearMap.trace_conj' T E]
+  congr 1
+  ext x
+  rw [LinearEquiv.conj_apply_apply, ← nat, E.apply_symm_apply]
+
+namespace Semisimple.Decomposition
 
 variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
     [Preadditive C] [Linear k C] [Preadditive D] [Linear k D]
@@ -52,4 +67,5 @@ theorem trace_precomp_eq_sum (E : Decomposition X Z) (o : HomOrthogonal X)
     simp only [τ, e, LinearMap.id_comp]
   simpa only [one, nsmul_eq_mul] using E.cyclic_id_eq_sum_finrank_smul o hs h0 τ zero add cyc
 
-end CategoryTheory.Semisimple.Decomposition
+end Semisimple.Decomposition
+end CategoryTheory

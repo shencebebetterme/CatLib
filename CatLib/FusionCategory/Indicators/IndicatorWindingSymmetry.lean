@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-08 22:58:29 +08:00
 -/
 module
+public import CatLib.CategoryTheory.Semisimple.PrecompositionTrace
 
 public import CatLib.FusionCategory.Indicators.GeneralizedGaloisTrace
 public import CatLib.FusionCategory.Indicators.GeneralizedWindingTrace
@@ -20,30 +21,58 @@ variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory 
     [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory ℂ C] [RigidCategory (Center C)]
     (p : PivotalStructure C) (r : RibbonStructure (Center C)) (ht : CenterTwistInducedBy p r.toBraidingTwist)
 
-/-- Any natural power of rotation has the same trace on isomorphic central inputs. -/
+/-- Precomposition by a central morphism commutes with one turn. -/
+theorem centralRotationUnit_precomp {A B : Center C} (u : A ⟶ B) (V : C) (m : ℕ)
+    (f : B.1 ⟶ tensorPowerObject V (m+1)) :
+    (centralRotationUnit p r ht V A m).val (u.f ≫ f) =
+      u.f ≫ (centralRotationUnit p r ht V B m).val f := by
+  rw [centralRotationUnit_val, centralRotationUnit_val]
+  let H := powerCut V 1 m (m+1) (by omega)
+  let K := powerCut V m 1 (m+1) (by omega)
+  let X := tensorPowerObject V 1
+  let Y := tensorPowerObject V m
+  change centralRotate A p X Y ((u.f ≫ f) ≫ H.inv) ≫ K.hom =
+    u.f ≫ centralRotate B p X Y (f ≫ H.inv) ≫ K.hom
+  simp only [Category.assoc, centralRotate, centralRotateWith_precomp]
+
+/-- Naturality for arbitrary integer winding, including inverse powers. -/
+theorem centralRotationUnit_zpow_precomp {A B : Center C} (u : A ⟶ B) (V : C) (m : ℕ)
+    (l : ℤ) (f : B.1 ⟶ tensorPowerObject V (m+1)) :
+    (centralRotationUnit p r ht V A m ^ l).val (u.f ≫ f) =
+      u.f ≫ (centralRotationUnit p r ht V B m ^ l).val f := by
+  let R (Z : Center C) := centralRotationUnit p r ht V Z m
+  have h (g : B.1 ⟶ tensorPowerObject V (m+1)) :
+      (R A).inv (u.f ≫ g) = u.f ≫ (R B).inv g := by
+    have e := centralRotationUnit_precomp p r ht u V m ((R B).inv g)
+    change (R A).val _ = u.f ≫ ((R B).val * (R B).inv) g at e
+    rw [Units.val_inv, Module.End.one_apply] at e
+    rw [← e]
+    change ((R A).inv * (R A).val) _ = _
+    rw [Units.inv_val, Module.End.one_apply]
+  induction l using Int.induction_on with
+  | zero => simp
+  | succ n ih =>
+    rw [add_comm (n:ℤ) 1, zpow_add, zpow_add, zpow_one, zpow_one]
+    simp only [Units.val_mul, Module.End.mul_apply, ih, centralRotationUnit_precomp]
+  | pred n ih =>
+    rw [show -(n:ℤ) - 1 = -1 + -(n:ℤ) by ring, zpow_add, zpow_add, zpow_neg_one, zpow_neg_one]
+    simp only [Units.val_mul, Module.End.mul_apply, ih]
+    exact h _
+
+/-- Integer winding has the same trace on isomorphic central inputs. -/
+theorem trace_centralRotation_zpow_iso {Z W : Center C} (e : Z ≅ W) (T : C) (n : ℕ) (l : ℤ) :
+    LinearMap.trace ℂ _ (centralRotationUnit p r ht T Z n ^ l).val =
+      LinearMap.trace ℂ _ (centralRotationUnit p r ht T W n ^ l).val :=
+  Linear.trace_precomp_iso ((Center.forget C).mapIso e)
+    (centralRotationUnit p r ht T Z n ^ l).val (centralRotationUnit p r ht T W n ^ l).val
+    (centralRotationUnit_zpow_precomp p r ht e.inv T n l)
+
+/-- Natural powers are the nonnegative windings. -/
 theorem trace_centralRotation_pow_iso {Z W : Center C} (e : Z ≅ W) (T : C) (n l : ℕ) :
     LinearMap.trace ℂ _ ((centralRotationUnit p r ht T Z n).val ^ l) =
       LinearMap.trace ℂ _ ((centralRotationUnit p r ht T W n).val ^ l) := by
-  let R := centralRotationUnit p r ht T Z n
-  let R' := centralRotationUnit p r ht T W n
-  let E := Linear.homCongr ℂ ((Center.forget C).mapIso e) (Iso.refl (tensorPowerObject T (n+1)))
-  have move (f) : R'.val (E f) = E (R.val f) := by
-    dsimp only [R,R']; rw [centralRotationUnit_val,centralRotationUnit_val]
-    let H := powerCut T 1 n (n+1) (by omega)
-    let L := powerCut T n 1 (n+1) (by omega)
-    let X := tensorPowerObject T 1
-    let Y := tensorPowerObject T n
-    change centralRotate W p X Y ((((e.inv.f ≫ f) ≫ 𝟙 _) ≫ H.inv)) ≫ L.hom =
-      (e.inv.f ≫ (centralRotate Z p X Y (f ≫ H.inv) ≫ L.hom)) ≫ 𝟙 _
-    simp only [Category.comp_id,Category.assoc,centralRotate,centralRotateWith_precomp]
-  have eq : E.conjAlgEquiv ℂ R.val = R'.val := by
-    ext x
-    change E (R.val (E.symm x)) = R'.val x
-    rw [← move,E.apply_symm_apply]
-  change LinearMap.trace ℂ _ (R.val^l) = LinearMap.trace ℂ _ (R'.val^l)
-  have power : (E.conjAlgEquiv ℂ) (R.val^l) = R'.val^l :=
-    (map_pow (E.conjAlgEquiv ℂ) R.val l).trans (congrArg (· ^ l) eq)
-  exact (LinearMap.trace_conj' (R.val^l) E).symm.trans (congrArg (LinearMap.trace ℂ _) power)
+  simpa only [zpow_natCast, Units.val_pow_eq_pow_val] using
+    trace_centralRotation_zpow_iso p r ht e T n l
 
 variable [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
 

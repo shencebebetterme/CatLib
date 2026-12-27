@@ -58,6 +58,9 @@ modular action on the center use sphericality.
 -- a loop, and negative degree uses the dual object and opposite winding.
 #check CatLib.signedIndicator_rep
 #check CatLib.signedIndicator_zero_zero
+#check CatLib.signedIndicator_zero_natCast
+#check CatLib.signedIndicator_zero_neg_natCast
+#check CatLib.signedIndicator_iso
 #check CatLib.signedIndicator_neg
 #check CatLib.signedIndicator_eq_sum
 #check CatLib.signedIndicator_conj

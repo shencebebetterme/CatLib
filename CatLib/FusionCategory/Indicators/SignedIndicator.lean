@@ -3,6 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, FrobeniusSchur/Generalized.lean.
 -/
 module
+public import CatLib.TensorCategory.TensorPower.Grothendieck
+public import CatLib.TensorCategory.TensorPower.Dual
 
 public import CatLib.FusionCategory.Indicators.CentralRotationTrace
 
@@ -50,6 +52,33 @@ theorem signedIndicator_zero_zero (Z : Center C) (V : C) :
     ν Z V 0 0 = (Module.finrank ℂ (Z.1 ⟶ 𝟙_ C) : ℂ) := by
   change LinearMap.trace ℂ _ (functionalAction p Z (of (𝟙_ C))) = _
   rw [of_unit, map_one, LinearMap.trace_one]
+
+/-- Nonnegative zero-degree windings are repeated loops of the dual. -/
+theorem signedIndicator_zero_natCast (Z : Center C) (V : C) (n : ℕ) :
+    ν Z V 0 (n : ℤ) =
+      LinearMap.trace ℂ _ (functionalAction p Z (of (Vᘁ : C)) ^ n) := by
+  cases n with
+  | zero => rw [Nat.cast_zero, signedIndicator_zero_zero, pow_zero, LinearMap.trace_one]
+  | succ n =>
+    change loopTrace p Z (tensorPowerObject V (n+1))ᘁ = _
+    rw [loopTrace_congr p Z (tensorPowerDualIso V (n+1)), loopTrace, of_tensorPowerObject, map_pow]
+
+/-- Nonpositive zero-degree windings are repeated loops of the original object. -/
+theorem signedIndicator_zero_neg_natCast (Z : Center C) (V : C) (n : ℕ) :
+    ν Z V 0 (-(n : ℤ)) = LinearMap.trace ℂ _ (functionalAction p Z (of V) ^ n) := by
+  cases n with
+  | zero => rw [Nat.cast_zero, neg_zero, signedIndicator_zero_zero, pow_zero, LinearMap.trace_one]
+  | succ n =>
+    change loopTrace p Z (tensorPowerObject V (n+1)) = _
+    rw [loopTrace, of_tensorPowerObject, map_pow]
+
+/-- The trace does not depend on the choice of a central representative. -/
+theorem signedIndicator_iso {Z W : Center C} (e : Z ≅ W) (V : C) (m l : ℤ) :
+    ν Z V m l = ν W V m l := by
+  match m with
+  | .ofNat 0 => exact loopTrace_iso p e (windingLabel V l)
+  | .ofNat (n+1) => exact trace_centralRotation_zpow_iso p r ht e V n l
+  | .negSucc n => exact trace_centralRotation_zpow_iso p r ht e (Vᘁ : C) n (-l)
 
 theorem signedIndicator_pos (Z : Center C) (V : C) (m : ℕ) (l : ℤ) :
     ν Z V ((m+1:ℕ):ℤ) l = centralWindingTrace p r ht Z V m l := rfl

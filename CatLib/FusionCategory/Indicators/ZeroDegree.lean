@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lemmas/FrobeniusSchur/LoopIntegral.lean.
 -/
 module
+public import CatLib.CategoryTheory.Semisimple.PrecompositionTrace
 public import CatLib.NumberTheory.IndicatorCyclotomicField
 public import CatLib.FusionCategory.Indicators.TwistLevelField
 
@@ -83,17 +84,15 @@ theorem loopTrace_isIntegral (Z : Center C) (V : C) : IsIntegral ℤ (loopTrace 
   exact integral_trace_of_integral_endomorphism
     ((IsIntegral.of_finite ℤ (of V)).map (functionalAction p Z).toIntAlgHom)
 
+theorem functionalAction_precomp {Z W : Center C} (u : Z ⟶ W) (V : C) (f : W.1 ⟶ 𝟙_ C) :
+    functionalAction p Z (of V) (u.f ≫ f) = u.f ≫ functionalAction p W (of V) f := by
+  rw [functionalAction_of, functionalAction_of, transfer_precomp]
+
 theorem loopTrace_iso {Z W : Center C} (e : Z ≅ W) (V : C) :
-    loopTrace p Z V = loopTrace p W V := by
-  let E : (Z.1 ⟶ 𝟙_ C) ≃ₗ[ℂ] (W.1 ⟶ 𝟙_ C) := Linear.homCongr ℂ ((Center.forget C).mapIso e) (Iso.refl (𝟙_ C))
-  have h : E.conj (functionalAction p Z (of V)) = functionalAction p W (of V) := by
-    ext f
-    change E (functionalAction p Z (of V) (E.symm f)) = functionalAction p W (of V) f
-    rw [functionalAction_of, functionalAction_of]
-    change (e.inv.f ≫ transfer p V Z (e.hom.f ≫ f ≫ 𝟙 _)) ≫ 𝟙 _ = _
-    rw [Category.comp_id, Category.comp_id, transfer_precomp, ← Category.assoc, ← Center.comp_f,
-      Iso.inv_hom_id, Center.id_f, Category.id_comp]
-  exact (LinearMap.trace_conj' (functionalAction p Z (of V)) E).symm.trans (congrArg (LinearMap.trace ℂ _) h)
+    loopTrace p Z V = loopTrace p W V :=
+  Linear.trace_precomp_iso ((Center.forget C).mapIso e)
+    (functionalAction p Z (of V)) (functionalAction p W (of V))
+    (functionalAction_precomp p e.inv V)
 
 theorem loopTrace_congr (Z : Center C) {V W : C} (e : V ≅ W) :
     loopTrace p Z V = loopTrace p Z W := by
