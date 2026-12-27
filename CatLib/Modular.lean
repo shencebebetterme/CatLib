@@ -4,6 +4,8 @@ Authors: Ce Shen
 Created: 2026-12-09 00:10:56 +08:00
 -/
 module
+
+public import CatLib.TensorCategory.Bimodule.TorusInvariant
 public import CatLib.Modular.LinearLift
 
 -- Ribbon structure, categorical traces and nondegeneracy

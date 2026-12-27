@@ -5,6 +5,12 @@ Created: 2026-12-27 16:03:07 +08:00
 -/
 module
 
+public import CatLib.OperatorAlgebra.CompactQuantumGroup.Decomposition
+public import CatLib.OperatorAlgebra.CompactQuantumGroup.FreeOrthogonal.Classification
+public import CatLib.OperatorAlgebra.CompactQuantumGroup.FreeOrthogonal.SUqEquivalence
+public import CatLib.OperatorAlgebra.CompactQuantumGroup.Haar
+public import CatLib.OperatorAlgebra.CompactQuantumGroup.HopfAlgebra
+
 public import CatLib.OperatorAlgebra.Subfactor.IndexValues
 public import CatLib.OperatorAlgebra.Subfactor.TowerBasis
 public import CatLib.OperatorAlgebra.VonNeumann.JonesTowerRelations

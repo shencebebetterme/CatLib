@@ -5,6 +5,17 @@ Created: 2026-12-10 00:30:58 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Morita.BrauerPicardDiagramChange
+public import CatLib.AlgebraicTopology.CategoricalGroup.Cylinder
+
+public import CatLib.TwoCategory.Modules.Relative.EndBalanced
+
+public import CatLib.TensorCategory.Module.RegularCenterPair
+
+public import CatLib.TwoCategory.Modules.Relative.EndTensorExact
+
+public import CatLib.FusionCategory.Morita.BrauerPicardSpace
+
 public import CatLib.TensorCategory.Module.FiniteBimoduleCentralComparison
 public import CatLib.TensorCategory.Module.FiniteBimoduleCentralExact
 public import CatLib.TensorCategory.Module.FiniteRightExactBimodule
@@ -406,3 +417,27 @@ intertwining both actions, `F(X·m·Y) ≅ X·F(m)·Y`. -/
 #check CatLib.FiniteBimoduleCategory.composition_rightExact
 #check CatLib.FiniteBimoduleCategory.centerPair_braided
 #check CatLib.FiniteBimoduleCategory.centerPair_compare
+
+-- The Brauer–Picard classifying space and its homotopy groups
+#check CatLib.BrauerPicard.kanComplex
+#check CatLib.BrauerPicard.pathConnected
+#check CatLib.BrauerPicard.fundamentalGroup
+#check CatLib.BrauerPicard.second
+#check CatLib.BrauerPicard.third
+#check CatLib.BrauerPicard.higher
+
+-- Tensoring endomorphisms of general finite bimodule categories
+#check CatLib.FiniteBimoduleCategory.endTensorComparison
+#check CatLib.FiniteBimoduleCategory.endTensor_bilinear
+
+-- Regular bimodule and the two central actions
+#check CatLib.FiniteBimoduleCategory.regular_centerPair
+
+-- Balancing endomorphisms over the middle center
+#check CatLib.FiniteBimoduleCategory.endBalance_app
+#check CatLib.FiniteBimoduleCategory.endRexBalanced
+
+-- Tensor comparisons and diagrams on the cylinder
+#check CatLib.BrauerPicard.Comparison.pull
+#check CatLib.CategoricalGroup.Pentagon.Diagram.equiv
+#check CatLib.CategoricalGroup.Pentagon.Diagram.exists_homotopy_iff

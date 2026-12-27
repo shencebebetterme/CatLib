@@ -7,6 +7,7 @@ module
 
 public import CatLib.TensorCategory.Module.FiniteBimoduleCentralPair
 public import CatLib.FusionCategory.Center.Abelian
+public import CatLib.TensorCategory.Module.FiniteBimoduleEvaluation
 
 /-! # Right exactness of the central pair
 
@@ -53,12 +54,8 @@ private theorem rightExact_of_evaluation {J : Type*} [Category* J] [Abelian J]
     (h : ∀ m : M.carrier, PreservesFiniteColimits
       (((G ⋙ Center.forget B) ⋙ RelativeCenter.forget M.rightActionDual) ⋙ actionRight A m)) :
     PreservesFiniteColimits G := by
-  let F := (G ⋙ Center.forget B) ⋙ RelativeCenter.forget M.rightActionDual
-  have hc : ∀ {X Y : J} (f : X ⟶ Y), PreservesColimit (parallelPair f 0) F :=
-    fun f => DualModuleCategory.preservesCokernels_of_evaluation F h f
-  let : PreservesFiniteColimits F := Functor.preservesFiniteColimits_of_preservesCokernels F
   let : PreservesFiniteColimits (G ⋙ Center.forget B) :=
-    preservesFiniteColimits_of_reflects_of_preserves _ (RelativeCenter.forget M.rightActionDual)
+    M.preservesFiniteColimits_of_eval _ h
   let : ReflectsFiniteColimits (Center.forget B) := { reflects := fun _ _ _ => inferInstance }
   exact preservesFiniteColimits_of_reflects_of_preserves _ (Center.forget B)
 

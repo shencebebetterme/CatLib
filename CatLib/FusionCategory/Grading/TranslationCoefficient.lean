@@ -45,19 +45,6 @@ variable (hf : γ.IsFaithful) (e : h*g = l) (F : BimoduleFunctor (γ.Component 1
     (v : (γ.componentTranslations e).obj Z ≅ F.asRight)
 local notation "J" => F.overRight v
 
-include hf in
-theorem isIso_of_component {U V : C} (a : U ⟶ V) (g : G)
-    (h : ∀ X : M g, IsIso (a ▷ X.obj)) : IsIso a := by
-  let : Mono a := ⟨fun {T} f p q => γ.cancel_component hf g (fun X hx => by
-    let := h ⟨X,hx⟩
-    apply (cancel_mono (a ▷ X)).mp
-    rw [← comp_whiskerRight, ← comp_whiskerRight, q])⟩
-  let : Epi a := ⟨fun {T} f p q => γ.cancel_component hf g (fun X hx => by
-    let := h ⟨X,hx⟩
-    apply (cancel_epi (a ▷ X)).mp
-    rw [← comp_whiskerRight, ← comp_whiskerRight, q])⟩
-  exact isIso_of_mono_of_epi a
-
 /-- The transported lineator written in the ambient category. -/
 def actionComparison (A : D) (X : M g) :
     A.obj ⊗ (Z.obj ⊗ X.obj) ≅ Z.obj ⊗ (A.obj ⊗ X.obj) :=

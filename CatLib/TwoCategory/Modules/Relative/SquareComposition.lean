@@ -11,7 +11,7 @@ public import CatLib.TwoCategory.Modules.Relative.Square
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FiniteSemisimpleBimoduleCategory
+namespace CatLib.FiniteBimoduleCategory
 open CategoryTheory MonoidalCategory MonoidalOpposite Functor.LaxLeftLinear Limits
 open scoped MonoidalLeftAction MonoidalRightAction CategoryTheory.Prod
 attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
@@ -20,10 +20,10 @@ set_option maxHeartbeats 1200000
 universe u v
 
 variable {k : Type*} [Field k] {C D E : Type*} [Category.{v} C] [Category.{v} D] [Category.{v} E]
-    [FusionCategory k C] [FusionCategory k D] [FusionCategory k E]
-    {M M' M'' : FiniteSemisimpleBimoduleCategory.{u,v} k C D}
-    {N N' N'' : FiniteSemisimpleBimoduleCategory.{u,v} k D E}
-    {P P' P'' : FiniteSemisimpleBimoduleCategory.{u,v} k C E}
+    [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k D] [FiniteMultitensorCategory k E]
+    {M M' M'' : FiniteBimoduleCategory.{u,v} k C D}
+    {N N' N'' : FiniteBimoduleCategory.{u,v} k D E}
+    {P P' P'' : FiniteBimoduleCategory.{u,v} k C E}
     (T : BimoduleTensorProduct.{v,u} k C D E M.carrier N.carrier P.carrier)
     (S : BimoduleTensorProduct.{v,u} k C D E M'.carrier N'.carrier P'.carrier)
     (U : BimoduleTensorProduct.{v,u} k C D E M''.carrier N''.carrier P''.carrier)
@@ -113,4 +113,4 @@ def iso {J' : P ⟶ P'} (d : TensorSquare T S F G J) (e : TensorSquare T S F G J
 
 end TensorSquare
 
-end CatLib.FiniteSemisimpleBimoduleCategory
+end CatLib.FiniteBimoduleCategory

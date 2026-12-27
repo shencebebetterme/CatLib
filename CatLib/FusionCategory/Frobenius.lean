@@ -5,6 +5,8 @@ Created: 2026-12-13 20:48:10 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Frobenius.ModuleDynkin
+
 public import CatLib.FusionCategory.Frobenius.Divisibility
 public import CatLib.FusionCategory.Frobenius.SmallIndices
 

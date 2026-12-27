@@ -61,7 +61,7 @@ private theorem pivotWord_length_A1 (k : ℕ) : (A₁).pivotWord.length = 1 := b
       rw [Subsingleton.elim i 0]
       change (((A₁).d 0 : ℤ) * ((A₁).quantumDatum k).A 0 0 +
           wordPairing ((A₁).quantumDatum k) w 0) = _
-      rw [ih, Datum.diag, List.length_cons, Nat.cast_add, Nat.cast_one]
+      rw [ih, CartanDatum.diag, List.length_cons, Nat.cast_add, Nat.cast_one]
       norm_num [DynkinType.d]
       ring
   have e := (A₁).pivotWord_pairing k 0

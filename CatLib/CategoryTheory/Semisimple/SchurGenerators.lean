@@ -116,6 +116,36 @@ theorem finite_support (X : H) : {i : I | Nontrivial (d.obj i ⟶ X)}.Finite := 
   rw [← Category.comp_id f, ← e, Preadditive.comp_sum]
   exact Finset.sum_eq_zero fun t _ => by rw [← Category.assoc, d.orthogonal (h t) (f ≫ p t), zero_comp]
 
+/-- A family of linear maps on the multiplicities respects precomposition
+with every morphism between generators, by orthogonality and scalarity. -/
+theorem natural_on_generators {X Y : H}
+    (a : ∀ i, (d.obj i ⟶ X) →ₗ[k] (d.obj i ⟶ Y))
+    {i j : I} (u : d.obj i ⟶ d.obj j) (x : d.obj j ⟶ X) :
+    u ≫ a j x = a i (u ≫ x) := by
+  by_cases h : i = j
+  · subst j
+    obtain ⟨r, rfl⟩ := (d.endEquiv i).surjective u
+    change (r • 𝟙 _) ≫ _ = a i ((r • 𝟙 _) ≫ x)
+    simp
+  · rw [d.orthogonal h u, zero_comp, zero_comp, map_zero]
+
+/-- Every family of linear maps between multiplicity spaces is induced by
+a unique morphism, constructed using a finite resolution of the identity. -/
+theorem existsUnique_postcomp {X Y : H}
+    (a : ∀ i, (d.obj i ⟶ X) →ₗ[k] (d.obj i ⟶ Y)) :
+    ∃! f : X ⟶ Y, ∀ (i : I) (x : d.obj i ⟶ X), x ≫ f = a i x := by
+  obtain ⟨n,v,p,q,e⟩ := d.generate X
+  let f := ∑ t, p t ≫ a (v t) (q t)
+  have h (i : I) (x : d.obj i ⟶ X) : x ≫ f = a i x := by
+    calc
+      x ≫ f = ∑ t, a i (x ≫ p t ≫ q t) := by
+        unfold f
+        rw [Preadditive.comp_sum]
+        apply Finset.sum_congr rfl
+        intro t _
+        rw [← Category.assoc, d.natural_on_generators a, Category.assoc]
+      _ = _ := by rw [← map_sum, ← Preadditive.comp_sum, e, Category.comp_id]
+  exact ⟨f,h,fun g hg => d.hom_ext (fun i x => (hg i x).trans (h i x).symm)⟩
 end
 
 section
@@ -187,37 +217,6 @@ def generatorIso (i : I) : d.multiplicities.obj (d.obj i) ≅ GradedVec.line k i
     let := GradedVec.line_off k h
     exact (LinearEquiv.ofSubsingleton (R := k) (d.obj j ⟶ d.obj i)
       ((GradedVec.eval k j).obj (GradedVec.line k i))).toModuleIso
-
-/-- A family of linear maps on the multiplicities respects precomposition
-with every morphism between generators, by orthogonality and scalarity. -/
-theorem natural_on_generators {X Y : H}
-    (a : ∀ i, (d.obj i ⟶ X) →ₗ[k] (d.obj i ⟶ Y))
-    {i j : I} (u : d.obj i ⟶ d.obj j) (x : d.obj j ⟶ X) :
-    u ≫ a j x = a i (u ≫ x) := by
-  by_cases h : i = j
-  · subst j
-    obtain ⟨r, rfl⟩ := (d.endEquiv i).surjective u
-    change (r • 𝟙 _) ≫ _ = a i ((r • 𝟙 _) ≫ x)
-    simp
-  · rw [d.orthogonal h u, zero_comp, zero_comp, map_zero]
-
-/-- Every family of linear maps between multiplicity spaces is induced by
-a unique morphism, constructed using a finite resolution of the identity. -/
-theorem existsUnique_postcomp {X Y : H}
-    (a : ∀ i, (d.obj i ⟶ X) →ₗ[k] (d.obj i ⟶ Y)) :
-    ∃! f : X ⟶ Y, ∀ (i : I) (x : d.obj i ⟶ X), x ≫ f = a i x := by
-  obtain ⟨n,v,p,q,e⟩ := d.generate X
-  let f := ∑ t, p t ≫ a (v t) (q t)
-  have h (i : I) (x : d.obj i ⟶ X) : x ≫ f = a i x := by
-    calc
-      x ≫ f = ∑ t, a i (x ≫ p t ≫ q t) := by
-        unfold f
-        rw [Preadditive.comp_sum]
-        apply Finset.sum_congr rfl
-        intro t _
-        rw [← Category.assoc, d.natural_on_generators a, Category.assoc]
-      _ = _ := by rw [← map_sum, ← Preadditive.comp_sum, e, Category.comp_id]
-  exact ⟨f,h,fun g hg => d.hom_ext (fun i x => (hg i x).trans (h i x).symm)⟩
 
 /-- The multiplicity functor is fully faithful on the original category. -/
 def fullyFaithful : d.multiplicities.FullyFaithful := by

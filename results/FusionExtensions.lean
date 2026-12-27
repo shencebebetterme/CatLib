@@ -5,6 +5,11 @@ Created: 2026-12-11 01:20:23 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.DiagramExtension
+
+public import CatLib.FusionCategory.Grading.FixedExtension
+public import CatLib.FusionCategory.Grading.MarkedCrossedRealization
+
 public import CatLib.FusionCategory.Grading.PicardCrossedRealization
 
 public import CatLib.FusionCategory.Grading.PicardSectorPullback
@@ -315,3 +320,13 @@ open CatLib.PicardMultiplication
 #check CatLib.BraidedAutEquivClass.LiftClasses.HasSectors.sectorObstruction₄_eq_zero_iff_crossed
 #check CatLib.BraidedAutEquivClass.LiftClasses.HasSectors.crossed_twist
 #check CatLib.BraidedAutEquivClass.LiftClasses.HasSectors.crossed_vadd_iff
+
+-- Fixed-base extension data and crossed realizations
+#check CatLib.FusionGrading.fixedBrauerPicardClassification
+#check CatLib.FusionGrading.FixedExtension.realize_eq_iff
+#check CatLib.BraidedAutEquivClass.LiftClasses.HasSectors.sectorObstruction₄_eq_zero_iff_associated
+
+-- Coherent diagrams on the one-object category
+#check CatLib.FusionGrading.FixedExtension.diagramEquiv
+#check CatLib.FusionGrading.FixedExtension.extension_diagram
+#check CatLib.FusionGrading.FixedExtension.diagram_extension

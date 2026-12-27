@@ -5,6 +5,12 @@ Created: 2026-12-27 14:23:31 +08:00
 -/
 module
 
+public import CatLib.BraidGroup.Configuration.StrandHomotopy
+public import CatLib.BraidGroup.Configuration.ClassifyingSpace
+
+public import CatLib.BraidGroup.Configuration.Presentation
+public import CatLib.BraidGroup.Configuration.Strands
+
 public import CatLib.BraidGroup
 
 /-! # Braid groups
@@ -68,3 +74,18 @@ open CatLib
 -- The second highest-weight space of the tensor power of a Verma module
 #check CatLib.LawrenceKrammer.WeightTwo.pairEquiv_intertwines
 #check CatLib.LawrenceKrammer.WeightTwo.faithful_tensor_action
+
+-- Configuration spaces and geometric braids
+#check CatLib.PlaneConfiguration.artinEquiv
+#check CatLib.PlaneConfiguration.artinEquiv_generator
+#check CatLib.PlaneConfiguration.halfTwists_generate
+#check CatLib.PlaneConfiguration.noncommutative
+#check CatLib.PlaneConfiguration.strandMulEquiv
+#check CatLib.PlaneConfiguration.exists_graph
+
+-- Geometric deformation, asphericity and pure braid combing
+#check CatLib.PlaneConfiguration.mkClass_eq_iff_deforms
+#check CatLib.PlaneConfiguration.ordered_classifies_pure
+#check CatLib.PlaneConfiguration.unordered_classifies_artin
+#check CatLib.PlaneConfiguration.exists_semidirect
+#check CatLib.PlaneConfiguration.existsUnique_strand_factors

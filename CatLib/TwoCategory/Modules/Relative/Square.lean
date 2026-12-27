@@ -17,7 +17,7 @@ between such squares is equivariant as soon as its restriction is.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FiniteSemisimpleBimoduleCategory
+namespace CatLib.FiniteBimoduleCategory
 open CategoryTheory MonoidalCategory MonoidalOpposite Functor.LaxLeftLinear Limits
 open scoped MonoidalLeftAction MonoidalRightAction CategoryTheory.Prod
 attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
@@ -26,10 +26,10 @@ set_option maxHeartbeats 1200000
 universe u v
 
 variable {k : Type*} [Field k] {C D E : Type*} [Category.{v} C] [Category.{v} D] [Category.{v} E]
-    [FusionCategory k C] [FusionCategory k D] [FusionCategory k E]
-    {M M' M'' : FiniteSemisimpleBimoduleCategory.{u,v} k C D}
-    {N N' N'' : FiniteSemisimpleBimoduleCategory.{u,v} k D E}
-    {P P' P'' : FiniteSemisimpleBimoduleCategory.{u,v} k C E}
+    [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k D] [FiniteMultitensorCategory k E]
+    {M M' M'' : FiniteBimoduleCategory.{u,v} k C D}
+    {N N' N'' : FiniteBimoduleCategory.{u,v} k D E}
+    {P P' P'' : FiniteBimoduleCategory.{u,v} k C E}
     (T : BimoduleTensorProduct.{v,u} k C D E M.carrier N.carrier P.carrier)
     (S : BimoduleTensorProduct.{v,u} k C D E M'.carrier N'.carrier P'.carrier)
     (U : BimoduleTensorProduct.{v,u} k C D E M''.carrier N''.carrier P''.carrier)
@@ -138,5 +138,32 @@ def hom : J ⟶ J' :=
   ObjectProperty.homMk ⟨t, d.left_comm e α β t h, d.right_comm e α β t h⟩
 
 end TensorSquare
+
+end CatLib.FiniteBimoduleCategory
+
+namespace CatLib.FiniteSemisimpleBimoduleCategory
+open CategoryTheory MonoidalCategory MonoidalOpposite Functor.LaxLeftLinear Limits
+open scoped MonoidalLeftAction MonoidalRightAction CategoryTheory.Prod
+attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1200000
+universe u v
+
+variable {k : Type*} [Field k] {C D E : Type*} [Category.{v} C] [Category.{v} D] [Category.{v} E]
+    [FusionCategory k C] [FusionCategory k D] [FusionCategory k E]
+    {M M' M'' : FiniteSemisimpleBimoduleCategory.{u,v} k C D}
+    {N N' N'' : FiniteSemisimpleBimoduleCategory.{u,v} k D E}
+    {P P' P'' : FiniteSemisimpleBimoduleCategory.{u,v} k C E}
+    (T : BimoduleTensorProduct.{v,u} k C D E M.carrier N.carrier P.carrier)
+    (S : BimoduleTensorProduct.{v,u} k C D E M'.carrier N'.carrier P'.carrier)
+    (U : BimoduleTensorProduct.{v,u} k C D E M''.carrier N''.carrier P''.carrier)
+    (F : M ⟶ M') (G : N ⟶ N') (J : P ⟶ P')
+
+/-- A comparison of equivariant functors on semisimple bimodule categories. -/
+abbrev TensorSquare := FiniteBimoduleCategory.TensorSquare
+  (M := M.toFinite) (M' := M'.toFinite) (N := N.toFinite) (N' := N'.toFinite)
+  (P := P.toFinite) (P' := P'.toFinite) T S F G J
+
+export FiniteBimoduleCategory (moduleNatTrans_of_generators)
 
 end CatLib.FiniteSemisimpleBimoduleCategory

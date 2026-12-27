@@ -5,7 +5,7 @@ Created: 2026-12-25 09:45:43 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Monoidal.Twisting.Equivalence
+public import CatLib.CategoryTheory.Monoidal.Twisting.Square
 
 /-! # The group of tensor autoequivalences and the forgetful homomorphism
 
@@ -43,17 +43,9 @@ theorem of_mul (f g : Strong A A) : of f * of g = of (g.trans f) := rfl
 instance : Group (TensorAut A) := Group.ofRightAxioms
   (by
     intro a b c
-    refine Quotient.inductionOn₃ a b c fun f g h => (of_eq _ _).mpr ⟨Iso.refl _, fun X Y => ?_⟩
-    simp only [Strong.trans, Comparison.comp, CategoryTheory.Equivalence.trans_functor,
-      CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.comp_map,
-      Iso.refl_hom, NatTrans.id_app, Iso.trans_hom, CategoryTheory.Functor.mapIso_hom,
-      CategoryTheory.Functor.map_comp, assoc, A.map_id, comp_id, id_comp])
-  (by
-    intro a
-    refine Quotient.inductionOn a fun f => (of_eq _ _).mpr ⟨Iso.refl _, fun X Y => ?_⟩
-    change ((f.comparison.μ X Y).hom ≫ f.equiv.functor.map (𝟙 _)) ≫ 𝟙 _ =
-      A.map (𝟙 _) (𝟙 _) ≫ (f.comparison.μ X Y).hom
-    rw [A.map_id, f.equiv.functor.map_id, comp_id, comp_id, id_comp])
+    exact Quotient.inductionOn₃ a b c fun f g h =>
+      (of_eq _ _).mpr (Strong.associative h g f).symm)
+  (fun a => Quotient.inductionOn a fun f => (of_eq _ _).mpr f.left_identity)
   (fun a => by
     let f : Strong A A := Quotient.out a
     change a * of f.symm = 1

@@ -6,6 +6,9 @@ Created: 2026-12-27 15:47:21 +08:00
 module
 
 import CatLib.HopfAlgebra.Cohomology.Taft
+import CatLib.HopfAlgebra.Cohomology.TensorProduct
+import CatLib.HopfAlgebra.Cohomology.AbelianGroup
+import Mathlib.GroupTheory.SpecificGroups.Alternating
 import Mathlib.Algebra.Field.ZMod
 
 /-! # Hopf cohomology on both sides of the semisimple case -/
@@ -39,9 +42,41 @@ example [HopfAlgebra k H] {n : ℕ} {q : k}
       ∃ a : Fin m → CohomologyAlgebra k H, x = ∑ i, extAction k M (a i) * g i :=
   (of_taft T).exists_generators M
 
+/-- No condition on the elementary abelian rank. -/
+example (p r : ℕ) [Fact p.Prime] :
+    FiniteGeneration (ZMod p) (MonoidAlgebra (ZMod p) (Fin r → Multiplicative (ZMod p))) :=
+  of_commGroup _ _
+
+/-- The symmetric group of degree three is nonabelian and the characteristic
+divides its order. The sign kernel has order three. -/
+example : FiniteGeneration (ZMod 2) (MonoidAlgebra (ZMod 2) (Equiv.Perm (Fin 3))) := by
+  apply of_abelian_quotient Equiv.Perm.sign (Equiv.Perm.sign_surjective _)
+  rw [← alternatingGroup_eq_sign_ker, nat_card_alternatingGroup, Nat.card_fin]
+  decide
+
+open scoped TensorProduct
+
+example [HopfAlgebra k H] {n m : ℕ} {q r : k}
+    (T : TaftGenerators (Bialgebra.counitAlgHom k H) n q)
+    (B : Type u) [Ring B] [HopfAlgebra k B]
+    (U : TaftGenerators (Bialgebra.counitAlgHom k B) m r) :
+    FiniteGeneration k (H ⊗[k] B) :=
+  ((HasTensorPeriods.of_taft T).tensor (HasTensorPeriods.of_taft U)).finiteGeneration
+
+example [HopfAlgebra k H] [FiniteDimensional k H] (x : H) (hx : Algebra.adjoin k {x} = ⊤)
+    (G : Type u) [CommGroup G] [Finite G] :
+    FiniteGeneration k (H ⊗[k] MonoidAlgebra k G) := by
+  have h : HasTensorPeriods k (MonoidAlgebra k G) :=
+    HasTensorPeriods.of_abelian_quotient (MonoidHom.id G) Function.surjective_id (by simp)
+  exact ((HasTensorPeriods.of_monogenic k H x hx).tensor h).finiteGeneration
+
 #print axioms CatLib.YonedaAlgebra.interchange
 #print axioms CatLib.HopfCohomology.extAction_mul_of
 #print axioms CatLib.HopfCohomology.graded_commutative
 #print axioms CatLib.HopfCohomology.of_cocomm_charZero
 #print axioms CatLib.HopfCohomology.of_cyclic
 #print axioms CatLib.HopfCohomology.of_taft
+#print axioms CatLib.HopfCohomology.of_periods
+#print axioms CatLib.HopfCohomology.of_commGroup
+#print axioms CatLib.HopfCohomology.of_commutator
+#print axioms CatLib.HopfCohomology.HasTensorPeriods.tensor

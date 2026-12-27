@@ -20,29 +20,8 @@ noncomputable section
 namespace CatLib.QuantumGroup
 set_option backward.isDefEq.respectTransparency false
 
-variable {k R : Type*} [Field k] [Ring R] [Algebra k R]
-
-variable (q : kˣ)
-
-theorem weight_eq (a : ℤ) : weight q a = (q : k) ^ a :=
-  Units.val_zpow_eq_zpow_val _ _
-
-theorem quantumInteger_add (a b : ℤ) :
-    quantumInteger k q (a + b) =
-      weight q (-b) * quantumInteger k q a + weight q a * quantumInteger k q b := by
-  simp only [quantumInteger, ← weight_eq, ← mul_div_assoc, ← add_div, mul_sub,
-    ← weight_add, show -b + -a = -(a + b) by ring, show -b + a = a + -b by ring]
-  ring
-
-/-- Factorial of the symmetric quantum integers of EGNO Definition 5.6.4. -/
-def quantumFactorial : ℕ → k
-  | 0 => 1
-  | n + 1 => quantumFactorial n * quantumInteger k q (n + 1 : ℕ)
-
-@[simp] theorem quantumFactorial_zero : quantumFactorial q 0 = 1 := rfl
-
-theorem quantumFactorial_succ (n : ℕ) :
-    quantumFactorial q (n + 1) = quantumFactorial q n * quantumInteger k q (n + 1 : ℕ) := rfl
+section Gaussian
+variable {k : Type*} [CommRing k] (q : kˣ)
 
 /-- The symmetric Gaussian binomial, by its integral recurrence. -/
 def quantumChoose : ℕ → ℕ → k
@@ -73,6 +52,32 @@ theorem quantumChoose_eq_zero {n r : ℕ} (h : n < r) : quantumChoose q n r = 0 
   induction n with
   | zero => rfl
   | succ n ih => simp [quantumChoose_succ, quantumChoose_eq_zero q (Nat.lt_succ_self n), ih]
+
+end Gaussian
+
+variable {k R : Type*} [Field k] [Ring R] [Algebra k R]
+
+variable (q : kˣ)
+
+theorem weight_eq (a : ℤ) : weight q a = (q : k) ^ a :=
+  Units.val_zpow_eq_zpow_val _ _
+
+theorem quantumInteger_add (a b : ℤ) :
+    quantumInteger k q (a + b) =
+      weight q (-b) * quantumInteger k q a + weight q a * quantumInteger k q b := by
+  simp only [quantumInteger, ← weight_eq, ← mul_div_assoc, ← add_div, mul_sub,
+    ← weight_add, show -b + -a = -(a + b) by ring, show -b + a = a + -b by ring]
+  ring
+
+/-- Factorial of the symmetric quantum integers of EGNO Definition 5.6.4. -/
+def quantumFactorial : ℕ → k
+  | 0 => 1
+  | n + 1 => quantumFactorial n * quantumInteger k q (n + 1 : ℕ)
+
+@[simp] theorem quantumFactorial_zero : quantumFactorial q 0 = 1 := rfl
+
+theorem quantumFactorial_succ (n : ℕ) :
+    quantumFactorial q (n + 1) = quantumFactorial q n * quantumInteger k q (n + 1 : ℕ) := rfl
 
 /-- Factorial identity valid also at roots of unity. -/
 theorem quantumChoose_mul_factorials (n r : ℕ) (hr : r ≤ n) :

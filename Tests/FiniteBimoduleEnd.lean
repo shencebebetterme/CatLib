@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-27 15:55:00 +08:00
 -/
 import CatLib.TensorCategory.Module.FiniteBimoduleCentralExact
+import CatLib.TensorCategory.Module.RegularCenterPair
 import CatLib.TensorCategory.Module.FiniteBimoduleCentralComparison
 
 open CatLib CategoryTheory MonoidalCategory Limits
@@ -61,3 +62,16 @@ example : MonoidallyIsomorphic N.centerPair
 #print axioms CatLib.FiniteBimoduleCategory.centerPair_compare
 #print axioms CatLib.FiniteBimoduleCategory.centerPair_left
 #print axioms CatLib.FiniteBimoduleCategory.centerPair_right
+
+open CatLib.FiniteBimoduleCategory
+
+example (C : Type*) [Category* C] [FiniteMultitensorCategory k C] :
+    ∃ K : Center C ⥤ (regular k C).endCat, K.Additive ∧ K.Linear k ∧
+      ∃ (_ : K.Monoidal), ∃ (_ : K.IsEquivalence),
+        MonoidallyIsomorphic (regular k C).centerPair
+          (((FusionCenter.reverseBraided (A := Center C)).prod (Center.ofBraided (Center C)) ⋙
+            tensor (Center (Center C))) ⋙ FusionCenter.mapEquivalence K) :=
+  ⟨(regular k C).centerRight ⋙ Center.forget _, inferInstance, inferInstance,
+    inferInstance, inferInstance, regular_centerPair k C⟩
+
+#print axioms CatLib.FiniteBimoduleCategory.regular_centerPair

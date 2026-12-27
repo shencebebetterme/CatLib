@@ -79,6 +79,20 @@ theorem cancel_component (g : G) {f h : U ⟶ V}
   simpa only [contract_whisker] using congrArg (contract r) (e m ((γ.component_simple_rep g i).mpr hi))
 
 include hf in
+/-- Right tensoring on a whole component reflects isomorphisms. -/
+theorem isIso_of_component (a : U ⟶ V) (g : G)
+    (h : ∀ X : γ.Component g, IsIso (a ▷ X.obj)) : IsIso a := by
+  let : Mono a := ⟨fun {T} f p q => γ.cancel_component hf g (fun X hx => by
+    let := h ⟨X,hx⟩
+    apply (cancel_mono (a ▷ X)).mp
+    rw [← comp_whiskerRight, ← comp_whiskerRight, q])⟩
+  let : Epi a := ⟨fun {T} f p q => γ.cancel_component hf g (fun X hx => by
+    let := h ⟨X,hx⟩
+    apply (cancel_epi (a ▷ X)).mp
+    rw [← comp_whiskerRight, ← comp_whiskerRight, q])⟩
+  exact isIso_of_mono_of_epi a
+
+include hf in
 /-- The coefficient theorem for families defined only on the homogeneous component. -/
 theorem existsUnique_component_map_on (g : G)
     (d : ∀ X : C, γ.component k C g X → (U ⊗ X ⟶ V ⊗ X))

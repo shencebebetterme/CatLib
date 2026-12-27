@@ -66,6 +66,7 @@ public import results.UnitaryStrictification
 public import results.Reconstruction
 public import results.LieAndRepresentationTheory
 public import results.ConformalBlocksAndModularFunctors
+public import results.TopologicalFieldTheory
 
 -- Higher categories and four-dimensional topology
 public import results.FusionTwoCategories

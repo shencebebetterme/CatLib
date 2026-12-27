@@ -6,6 +6,7 @@ Created: 2026-12-27 16:10:26 +08:00
 module
 
 public import CatLib.FusionCategory.Morita.BrauerPicardScale
+public import CatLib.CategoryTheory.Monoidal.TensorChain
 
 /-! # Whiskering and reassociation along a chain of edges -/
 
@@ -58,33 +59,41 @@ theorem map_comp (f : a ⟶ a') (g : b ⟶ b') (f' : a' ⟶ a'') (g' : b' ⟶ b'
     x.map f g ≫ x.map f' g' = x.map (f ≫ f') (g ≫ g') :=
   ((x.triangle p q).tensor.obj.toFunctor.map_comp (f ×ₘ g) (f' ×ₘ g')).symm
 
+/-- Forget the balancing, retaining the category on each interval. -/
+def chain : TensorChain ι where
+  Obj p := x.Obj p
+  category p := inferInstanceAs (Category (x.Obj p))
+  tensor a b := x.mul a b
+  map f g := x.map f g
+  map_id a b := x.map_id a b
+  map_comp f g h k := x.map_comp f g h k
+  α a b c := x.α a b c
+  naturality {_ _ _ _} {p q r} _ _ _ _ _ _ f g h :=
+    (x.tetrahedron p q r).val.hom.naturality (f ×ₘ g ×ₘ h)
+
 theorem right_comp (f : a ⟶ a') (g : a' ⟶ a'') (b : x.Obj q) :
     (f ≫ g) ▷ b = f ▷ b ≫ g ▷ b :=
-  ((x.triangle p q).tensor.obj.first b).map_comp _ _
+  x.chain.right_comp f g b
 
 theorem left_comp (a : x.Obj p) (f : b ⟶ b') (g : b' ⟶ b'') :
     a ◁ (f ≫ g) = a ◁ f ≫ a ◁ g :=
-  ((x.triangle p q).tensor.obj.second a).map_comp _ _
+  x.chain.left_comp a f g
 
 @[reassoc] theorem naturality (f : a ⟶ a') (g : b ⟶ b') (h : c ⟶ c') :
     x.map (x.map f g) h ≫ x.α a' b' c' = x.α a b c ≫ x.map f (x.map g h) :=
-  (x.tetrahedron p q r).val.hom.naturality (f ×ₘ g ×ₘ h)
+  x.chain.naturality f g h
 
 @[reassoc] theorem naturality_first (f : a ⟶ a') (b : x.Obj q) (c : x.Obj r) :
-    (f ▷ b) ▷ c ≫ x.α a' b c = x.α a b c ≫ f ▷ (b ⋆ c) := by
-  have h := x.naturality f (𝟙 b) (𝟙 c)
-  rw [x.map_id] at h
-  exact h
+    (f ▷ b) ▷ c ≫ x.α a' b c = x.α a b c ≫ f ▷ (b ⋆ c) :=
+  x.chain.naturality_first f b c
 
 @[reassoc] theorem naturality_middle (a : x.Obj p) (g : b ⟶ b') (c : x.Obj r) :
     (a ◁ g) ▷ c ≫ x.α a b' c = x.α a b c ≫ a ◁ (g ▷ c) :=
-  x.naturality (𝟙 a) g (𝟙 c)
+  x.chain.naturality_middle a g c
 
 @[reassoc] theorem naturality_last (a : x.Obj p) (b : x.Obj q) (h : c ⟶ c') :
-    (a ⋆ b) ◁ h ≫ x.α a b c' = x.α a b c ≫ a ◁ b ◁ h := by
-  have e := x.naturality (𝟙 a) (𝟙 b) h
-  rw [x.map_id] at e
-  exact e
+    (a ⋆ b) ◁ h ≫ x.α a b c' = x.α a b c ≫ a ◁ b ◁ h :=
+  x.chain.naturality_last a b h
 
 theorem map_smul_left (a : x.Obj p) (z : kˣ) (g : b ⟶ b') :
     a ◁ (z • g) = z • (a ◁ g) := by

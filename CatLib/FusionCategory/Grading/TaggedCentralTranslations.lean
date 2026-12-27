@@ -45,10 +45,12 @@ open TensorIdentityAut
 
 /-- A full tensor family on the tagged objects covering the neutral tags
 gives crossings on all homogeneous test objects. -/
-theorem neutralCrossing_of_family {T : I → Center γ.Homogeneous}
+theorem neutralCrossing_compatible {T : I → Center γ.Homogeneous}
     (p : FullTensorFamily (Center.forget _) T)
     (cover : ∀ X : γ.Component 1, ∃ i, Nonempty ((T i).1 ≅ γ.neutralTags.obj X)) :
-    Nonempty γ.NeutralCrossing := by
+    ∃ b : γ.NeutralCrossing, ∀ i (q : γ.component k C 1 (γ.homogeneousInclusion.obj (T i).1))
+      (Y : γ.Homogeneous), ((b.half ⟨_,q⟩).β (γ.homogeneousInclusion.obj Y)).hom =
+        γ.homogeneousInclusion.map (((T i).2.β Y).hom) := by
   choose i e using cover
   let Z (X : γ.Component 1) : Center γ.Homogeneous :=
     ⟨γ.neutralTags.obj X,transportHalfBraiding (T (i X)).2 (e X).some⟩
@@ -59,7 +61,7 @@ theorem neutralCrossing_of_family {T : I → Center γ.Homogeneous}
     natural := ?_
     charge := ?_
     pair := ?_
-    tensor := ?_ }⟩
+    tensor := ?_ }, ?_⟩
   · intro X g M N m n f
     exact congrArg J.map ((Z X).2.naturality
       (U := ⟨g,M,m⟩) (U' := ⟨g,N,n⟩) (InducedCategory.homMk f))
@@ -75,6 +77,20 @@ theorem neutralCrossing_of_family {T : I → Center γ.Homogeneous}
     change 𝟙 _ ▷ M ≫ _ = _ ≫ M ◁ 𝟙 _ at t
     rw [id_whiskerRight,whiskerLeft_id,Category.id_comp,Category.comp_id] at t
     exact Iso.ext t
+
+  · rintro a q ⟨g,M,m⟩
+    let W : γ.Component 1 := ⟨J.obj (T a).1,q⟩
+    have u := p.comm (Iso.refl (T a)) (r W) (InducedCategory.homMk (𝟙 (J.obj (T a).1))) ⟨g,M,m⟩
+    have t := congrArg J.map u
+    change 𝟙 _ ▷ M ≫ _ = _ ≫ M ◁ 𝟙 _ at t
+    rw [id_whiskerRight,whiskerLeft_id,Category.id_comp,Category.comp_id] at t
+    refine (congrArg Iso.hom (NeutralCrossing.homogeneous _ W m)).trans ?_
+    exact t
+
+theorem neutralCrossing_of_family {T : I → Center γ.Homogeneous}
+    (p : FullTensorFamily (Center.forget _) T)
+    (cover : ∀ X : γ.Component 1, ∃ i, Nonempty ((T i).1 ≅ γ.neutralTags.obj X)) :
+    Nonempty γ.NeutralCrossing := ⟨(γ.neutralCrossing_compatible p cover).choose⟩
 
 end FusionGrading
 

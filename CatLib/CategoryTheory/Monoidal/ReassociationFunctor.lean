@@ -5,7 +5,7 @@ Created: 2026-12-11 14:42:55 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Monoidal.ReassociationUnit
+public import CatLib.CategoryTheory.Monoidal.TensorChainComparison
 public import Mathlib.CategoryTheory.Equivalence
 
 /-!
@@ -69,6 +69,14 @@ def comp : A.Comparison E (F ⋙ G) where
       ← G.map_comp, p.assoc]
     rw [G.map_comp, q.assoc_assoc]
 
+/-- Compare constant chains using the same tensorator on each interval. -/
+def constant (ι : Type) [Preorder ι] :
+    (TensorChain.constant ι A).Comparison (TensorChain.constant ι D) where
+  F _ := F
+  μ X Y := p.μ X Y
+  natural f g := p.natural f g
+  assoc X Y Z := p.assoc X Y Z
+
 include p in
 /-- Reflection needs just the one pentagon on the images of the four objects. -/
 theorem pentagon [F.Faithful] (W X Y Z : C)
@@ -79,21 +87,10 @@ theorem pentagon [F.Faithful] (W X Y Z : C)
         D.α (F.obj W) (F.obj X) (D.tensor (F.obj Y) (F.obj Z))) :
     A.right (A.α W X Y) Z ≫ A.α W (A.tensor X Y) Z ≫ A.left W (A.α X Y Z) =
       A.α (A.tensor W X) Y Z ≫ A.α W X (A.tensor Y Z) := by
-  apply F.map_injective
-  have e (X Y : C) (T : H) : IsIso (D.right (p.μ X Y).hom T) :=
-    (D.tensorRight T).map_isIso _
-  have i (X Y : C) (S T : H) : IsIso (D.right (D.right (p.μ X Y).hom S) T) :=
-    (D.tensorRight T).map_isIso _
-  apply (cancel_epi (p.μ (A.tensor (A.tensor W X) Y) Z).hom).mp
-  apply (cancel_epi (D.right (p.μ (A.tensor W X) Y).hom (F.obj Z))).mp
-  apply (cancel_epi (D.right (D.right (p.μ W X).hom (F.obj Y)) (F.obj Z))).mp
-  have r := congrArg (fun f => D.right f (F.obj Z)) (p.assoc W X Y)
-  have l := congrArg (D.left (F.obj W)) (p.assoc X Y Z)
-  simp only [D.right_comp, D.left_comp] at r l
-  rw [Functor.map_comp, Functor.map_comp, Functor.map_comp, ← p.natural_right_assoc,
-    reassoc_of% r, p.assoc_assoc, D.naturality_middle_assoc, ← p.natural_left, reassoc_of% l,
-    reassoc_of% h, p.assoc_assoc, D.naturality_first_assoc, ← D.exchange_assoc, p.assoc,
-    D.naturality_last_assoc]
+  let q := p.constant Unit
+  have : (q.F (le_refl ())).Faithful := inferInstanceAs F.Faithful
+  exact (q.pentagon_iff (p := le_refl ()) (q := le_refl ()) (r := le_refl ()) (s := le_refl ())
+    W X Y Z).mpr h
 
 section Inverse
 variable {J : H ⥤ C} (e : J ⋙ F ≅ 𝟭 H) (ff : F.FullyFaithful)

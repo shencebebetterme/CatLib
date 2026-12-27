@@ -5,6 +5,10 @@ Created: 2026-12-14 23:18:11 +08:00
 -/
 module
 
+public import CatLib.TwoCategory.Modules.Relative.EndBalanced
+
+public import CatLib.TwoCategory.Modules.Relative.EndTensorExact
+
 public import CatLib.FusionCategory.Morita.RelativeProductNonzero
 
 public import CatLib.TwoCategory.Monoidal

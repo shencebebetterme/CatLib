@@ -5,6 +5,10 @@ Created: 2026-12-10 18:16:32 +08:00
 -/
 module
 
+public import CatLib.Models.SlTwo.FourPuncturesAMU
+public import CatLib.Models.SlTwo.LowLevelImage
+public import CatLib.BraidGroup.BurauImage
+public import CatLib.Models.SlTwo.DiskPairing
 public import CatLib.Models.SlTwo.Habiro
 public import CatLib.NumberTheory.Habiro.Interpolation
 public import CatLib.NumberTheory.Habiro.Formal
@@ -219,3 +223,56 @@ A geometric construction of those approximations is a separate input.
 #check CatLib.HabiroRing.expand_injective
 #check CatLib.SlTwo.eq_of_eval_qPhase_eq
 #check CatLib.SlTwo.existsUnique_eval_qFactorial
+
+/-! ## Infinite projective order
+
+On an invariant block a scalar power would force a bound on every conjugate
+of the normalized trace. Disk pairings certify the independence of the states.
+The reduced Burau action realizes the two obstruction words explicitly.
+-/
+
+#check Matrix.norm_trace_pow_le_of_scalar_pow
+#check Matrix.scalar_pow_quotient
+#check CatLib.pow_ne_smul_one_of_trace_eq
+#check CatLib.pow_ne_smul_one_of_trace_sq_eq_ten
+#check CatLib.ProjectiveRep.conjugation_pow_eq_one_iff
+#check CatLib.ProjectiveRep.OnBlock.infinite_image
+#check CatLib.SlTwo.DiskTwists.infinite_image_of_quotient_twists
+#check CatLib.SlTwo.DiskTwists.infinite_image_of_two_pairings
+#check CatLib.SlTwo.DiskTwists.infinite_image_of_three_pairings
+#check CatLib.ArtinBraid.Burau.infinite_order_three
+#check CatLib.ArtinBraid.Burau.infinite_order_four
+#check CatLib.ArtinBraid.Burau.infinite_image_of_parameter
+
+/-! ## Finite projective images at small parameters
+
+The congruence criterion handles unbounded powers in the norms of closing
+brackets. The geometric construction of the closing forms is an input.
+-/
+
+#check CatLib.CyclotomicMean.finite_of_conjugates_le
+#check CatLib.norm_sq_eq_of_pow_congruent
+#check MonoidHom.finite_range_of_local_coefficients
+#check MonoidHom.finite_range_of_cyclotomic_norm_sq_pow
+#check LinearEquiv.finite_of_cyclotomic_norm_sq_le
+#check CatLib.HabiroRing.norm_sq_eval_eq_int
+#check CatLib.HabiroRing.norm_sq_laurent_eq_int
+#check CatLib.ProjectiveRep.conjugation_eq_one_of_finrank_le_one
+#check CatLib.ProjectiveRep.finite_image_of_cyclotomic_norm_sq_le
+#check CatLib.ProjectiveRep.finite_image_of_cyclotomic_norm_sq_pow
+#check CatLib.SlTwo.finite_image_of_small_brackets
+
+/-! ## Four punctures
+
+In Birman's presentation the two outer half-twists agree projectively.
+The matrix obstruction at i is hyperbolicity on torus homology.
+-/
+
+#check Complex.exists_isPrimitiveRoot_near_I
+#check Matrix.eventually_pow_ne_scalar
+#check CatLib.ArtinBraid.Burau.matrix_aut
+#check CatLib.ArtinBraid.Burau.matrix_I_trace_det
+#check CatLib.ArtinBraid.Burau.eventually_infinite_order_of_hyperbolic
+#check CatLib.SlTwo.FourPunctures.quantum_ofBraid
+#check CatLib.SlTwo.FourPunctures.bracket_crossing
+#check CatLib.SlTwo.FourPunctures.amu

@@ -6,7 +6,7 @@ Created: 2026-12-27 15:53:41 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.NeutralCrossing
-public import CatLib.FusionCategory.Grading.PicardCharge
+public import CatLib.FusionCategory.Grading.PicardPositiveCharge
 
 /-! # Central inclusions supplied by Picard sectors
 
@@ -47,6 +47,13 @@ structure NeutralCharge where
       (αₗ X Y m).hom ≫ X ⊴ₗ (iso g Y m).hom ≫
         μₗ (MonoidalRightAction.actionRight ((P.piece g).carrier) Y) X m ≫ (iso g X m).hom ⊵ᵣ Y
 
+/-- Positivity fixes the crossing on the neutral sector, including its orientation. -/
+def NeutralCharge.Positive [BraidedCategory C] {P : PicardMultiplication k H C} (b : P.NeutralCharge) :
+    Prop := ∀ g X Y m,
+    (b.iso g X (Y ⊙ₗ m)).hom =
+      (centralActionIso ((Center.ofBraided C).obj X) Y m).hom ≫
+        Y ⊴ₗ (b.iso g X m).hom ≫ μₗ (MonoidalRightAction.actionRight (P.piece g).carrier X) Y m
+
 end PicardMultiplication
 
 namespace PicardModule
@@ -66,8 +73,8 @@ theorem restrictedTensor_isModuleProduct (g h : H) :
 variable {nd F ι} {P : PicardMultiplication k H C}
 
 /-- The two hexagons hold before any reassociation is chosen. -/
-theorem IsSectorMultiplication.neutralCharge (s : IsSectorMultiplication nd F ι P) :
-    Nonempty P.NeutralCharge := by
+theorem IsSectorMultiplication.positiveCharge (s : IsSectorMultiplication nd F ι P) :
+    ∃ b : P.NeutralCharge, b.Positive := by
   obtain ⟨J,t⟩ := s
   exact ⟨{
     iso g := through.{u,u+1} (J g)
@@ -76,7 +83,11 @@ theorem IsSectorMultiplication.neutralCharge (s : IsSectorMultiplication nd F ι
     pair g h := through_pair.{u,u+1} (J g) (J h) (J (g*h)) (l := (P.product g h).outer)
       (r := (restrictedTensor nd F ι g h).outer) ⟨(t g h).choose,(t g h).choose_spec⟩
       (restrictedTensor_isModuleProduct nd F ι g h)
-    tensor g := through_tensor.{u,u+1} (J g) }⟩
+    tensor g := through_tensor.{u,u+1} (J g) },
+    fun g => through_action.{u,u+1} (J g)⟩
+
+theorem IsSectorMultiplication.neutralCharge (s : IsSectorMultiplication nd F ι P) :
+    Nonempty P.NeutralCharge := ⟨s.positiveCharge.choose⟩
 
 end PicardModule
 

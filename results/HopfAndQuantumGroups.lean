@@ -5,6 +5,18 @@ Created: 2026-12-10 18:15:46 +08:00
 -/
 module
 
+public import CatLib.HopfAlgebra.Quantum.Affine.ZeroModes
+public import CatLib.HopfAlgebra.Quantum.Affine.Classification
+
+public import CatLib.HopfAlgebra.Quantum.Cartan.RootPairing
+public import CatLib.HopfAlgebra.Quantum.Yangian.Classification
+
+public import CatLib.OperatorAlgebra.CompactQuantumGroup.Decomposition
+public import CatLib.OperatorAlgebra.CompactQuantumGroup.FreeOrthogonal.Classification
+public import CatLib.OperatorAlgebra.CompactQuantumGroup.FreeOrthogonal.SUqEquivalence
+public import CatLib.OperatorAlgebra.CompactQuantumGroup.Haar
+public import CatLib.OperatorAlgebra.CompactQuantumGroup.HopfAlgebra
+
 public import CatLib.HopfAlgebra.Quantum.SchurWeyl
 
 public import CatLib.HopfAlgebra.AntipodeComultiplication
@@ -230,3 +242,19 @@ are in `results.PointedAndGroupTheoretical`.
 
 -- The decomposition with the Specht specialization and uniqueness statements
 #check CatLib.QuantumGroup.GL.schurWeyl
+
+-- Compact matrix quantum groups and free orthogonal quantum groups
+#check CatLib.CompactMatrixQuantumGroup.existsUnique_isHaarState
+#check CatLib.CompactMatrixQuantumGroup.exists_irreducible_decomposition
+#check CatLib.CompactMatrixQuantumGroup.IsHopfStarSubalgebra.comul_star
+#check CatLib.CompactMatrixQuantumGroup.freeOrthogonal_isMonoidallyEquivalent_SUq
+#check CatLib.CompactMatrixQuantumGroup.freeOrthogonal_monoidal_classification
+
+-- Cartan data and finite-dimensional Yangian modules
+#check CatLib.QuantumGroup.CartanDatum.exists_of_base
+#check CatLib.QuantumGroup.CartanDatum.isIndecomposable_iff_connected
+#check CatLib.QuantumGroup.Yangian.irreducible_classification
+
+-- Quantum affine generators and Drinfeld polynomials
+#check CatLib.QuantumGroup.QuantumAffine.zeroModes
+#check CatLib.QuantumGroup.QuantumAffine.simple_typeOne_classification

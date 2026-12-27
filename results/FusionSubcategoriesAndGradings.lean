@@ -5,6 +5,8 @@ Created: 2026-12-10 18:20:55 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Frobenius.ModuleDynkin
+
 public import CatLib.FusionCategory.FusionTensorPowers
 public import CatLib.FusionCategory.Grading.Nilpotence
 public import CatLib.FusionCategory.Grading.TensorOrder
@@ -133,3 +135,6 @@ the braiding. The grading construction works without one.
 #check CatLib.FusionGrading.orderOf_dvd_of_unit_map
 #check CatLib.IsTensorGenerator.universalCard_dvd
 #check CatLib.TensorGenerates.exponent_dvd_lcm
+
+-- ADE graphs for the action of a simple tensor generator
+#check CatLib.IsTensorGenerator.ade_moduleGraph

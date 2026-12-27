@@ -69,7 +69,7 @@ theorem pivotWord_eq_singleton (ht : t.rank = 1) (i : Fin t.rank) : t.pivotWord 
     | cons j w ih =>
       rw [Subsingleton.elim j i]
       change ((t.d i : ℤ) * (t.quantumDatum 0).A i i + wordPairing (t.quantumDatum 0) w i) = _
-      rw [Datum.diag, ih, List.length_cons, Nat.cast_add, Nat.cast_one]
+      rw [CartanDatum.diag, ih, List.length_cons, Nat.cast_add, Nat.cast_one]
       ring
   have e := t.pivotWord_pairing 0 i
   rw [h] at e

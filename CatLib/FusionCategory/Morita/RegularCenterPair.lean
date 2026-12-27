@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Morita.BimoduleCentralComparison
 public import CatLib.TensorCategory.Center.RegularCentralSections
-public import CatLib.TensorCategory.Module.RegularCentralComparison
+public import CatLib.TensorCategory.Module.RegularCenterPair
 
 /-! # Central actions for the regular bimodule
 
@@ -41,26 +41,8 @@ local notation "R" => Center.ofBraided (Center C)
 
 /-- The half-braiding identifies left and right translation as bimodule functors. -/
 def regularLeftIso (Z : Center C) :
-    ((Reg).centerLeft.obj Z).1.unmop ≅ ((W).obj Z).unmop := by
-  let i : tensorLeft Z.1 ≅ tensorRight Z.1 :=
-    NatIso.ofComponents (Z.2.β) (fun f => Z.2.naturality f)
-  refine BimoduleFunctor.isoMk i ?_ ?_
-  · intro X m
-    change C at m
-    change (centralActionIso Z X m).inv ≫ ((χ).iso Z (X ⊙ₗ m)).hom =
-      X ⊴ₗ ((χ).iso Z m).hom ≫ μₗ (MonoidalRightAction.actionRight C Z.1) X m
-    erw [(χ).left, Iso.inv_hom_id_assoc]
-    rfl
-  intro Y m
-  change C at m
-  change Functor.OplaxLeftLinear.δₗ (MonoidalRightAction.actionRight C Y.unmop) Z.1 m ≫
-      ((χ).iso Z (Y ⊙ₗ m)).hom =
-    Y ⊴ₗ ((χ).iso Z m).hom ≫ (centralActionIso ((CenterOpposite.functor C).obj Z) Y m).inv
-  apply (cancel_epi (μₗ (MonoidalRightAction.actionRight C Y.unmop) Z.1 m)).mp
-  apply (cancel_mono (centralActionIso ((CenterOpposite.functor C).obj Z) Y m).hom).mp
-  simp only [Category.assoc, Functor.LeftLinear.μₗ_comp_δₗ_assoc, Iso.inv_hom_id,
-    Category.comp_id]
-  exact (χ).right Z Y m
+    ((Reg).centerLeft.obj Z).1.unmop ≅ ((W).obj Z).unmop :=
+  FiniteBimoduleCategory.regularLeftIso k C Z
 
 /-- The left action agrees with the negative central section. -/
 def regularLeftSectionIso (Z : Center C) :

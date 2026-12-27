@@ -185,7 +185,7 @@ private theorem norm_image (z : H) :
 include T in
 /-- Finite generation for Taft Hopf algebras, in every rank and in any
 characteristic admitting the required primitive root. -/
-theorem of_taft : FiniteGeneration k H := by
+theorem HasTensorPeriods.of_taft : HasTensorPeriods k H := by
   have hn := T.two_le
   let : NeZero n := ⟨by omega⟩
   have nz : (n : k) ≠ 0 := T.primitive.neZero'.out
@@ -241,6 +241,10 @@ theorem of_taft : FiniteGeneration k H := by
       (show val b • T.leftIntegral = val c • T.leftIntegral from congrArg Subtype.val h)
   obtain ⟨s, ps, qs, fin⟩ := exists_period_of_pair k H
     (P := ModuleCat.of H P) (Q := ModuleCat.of H Q) p d j sur hp hd hj
-  exact of_periodic k H s
+  exact HasTensorPeriods.of_periodic s
+
+include T in
+theorem of_taft : FiniteGeneration k H :=
+  (HasTensorPeriods.of_taft T).finiteGeneration
 
 end CatLib.HopfCohomology

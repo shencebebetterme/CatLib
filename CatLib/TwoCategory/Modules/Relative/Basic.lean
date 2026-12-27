@@ -9,7 +9,7 @@ public import CatLib.FusionCategory.Morita.RightTranslations
 public import CatLib.TensorCategory.Module.RightExactBimodule
 public import CatLib.TwoCategory.Modules.Strict
 
-/-! # The bicategory of finite semisimple bimodule categories
+/-! # The bicategory of finite bimodule categories
 
 Keep both actions on each object and both lineators on each 1-cell.
 Whiskering and composition act on the underlying natural transformations
@@ -47,32 +47,25 @@ theorem eq_of_over_eq {F G : BimoduleFunctor C D M N} (u : F ⟶ G)
 
 end BimoduleFunctor
 
-namespace FiniteSemisimpleBimoduleCategory
+namespace FiniteBimoduleCategory
+open MonoidalCategory
 universe u v w s t
 variable {k : Type w} [Field k] {C : Type s} {D : Type t} [Category.{v} C] [Category.{v} D]
-    [FusionCategory k C] [FusionCategory k D]
-
-instance : Quiver (FiniteSemisimpleBimoduleCategory.{u,v} k C D) where
-  Hom M N := RightExactBimoduleFunctor k C D M.carrier N.carrier
-
-variable {M N P : FiniteSemisimpleBimoduleCategory.{u,v} k C D}
-
-/-- An additive bimodule functor is automatically linear by equivariance
-and exact by semisimplicity. -/
-def homOf (F : BimoduleFunctor C D M.carrier N.carrier) [F.toFunctor.Additive] :
-    M ⟶ N := by
-  let (x : M.carrier) := projective_of_semisimple M.semisimple x
-  exact ⟨F, (exact_of_all_projective F.toFunctor).2, M.functor_linear N F⟩
+    [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k D]
 
 /-- The two original lineators give horizontal composition, and the
 bimodule isomorphisms over ordinary functor coherence supply the constraints. -/
-instance bicategory : Bicategory.{max v u,max v u s t}
-    (FiniteSemisimpleBimoduleCategory.{u,v} k C D) where
-  id M := ⟨BimoduleFunctor.id C D M.carrier,
-    inferInstanceAs (PreservesFiniteColimits (𝟭 M.carrier)), inferInstanceAs ((𝟭 M.carrier).Linear k)⟩
+@[instance_reducible]
+def bicategoryOf {I : Type*} (A : I → Type u) [∀ i, Category.{v} (A i)]
+    [∀ i, Abelian (A i)] [∀ i, Linear k (A i)]
+    [∀ i, MonoidalLeftAction C (A i)] [∀ i, MonoidalRightAction D (A i)]
+    [∀ i, BimoduleCategory C D (A i)] : Bicategory.{max v u,max v u s t} I where
+  Hom M N := RightExactBimoduleFunctor k C D (A M) (A N)
+  id M := ⟨BimoduleFunctor.id C D (A M),
+    inferInstanceAs (PreservesFiniteColimits (𝟭 (A M))), inferInstanceAs ((𝟭 (A M)).Linear k)⟩
   comp F G := ⟨F.obj.comp G.obj, rightExactLinear_comp k _
     (F := F.obj.toFunctor) (G := G.obj.toFunctor) F.property G.property⟩
-  homCategory M N := inferInstanceAs (Category (RightExactBimoduleFunctor k C D M.carrier N.carrier))
+  homCategory M N := inferInstanceAs (Category (RightExactBimoduleFunctor k C D (A M) (A N)))
   whiskerLeft F _ _ η := ObjectProperty.homMk (BimoduleFunctor.whiskerLeft F.obj η.hom)
   whiskerRight η H := ObjectProperty.homMk (BimoduleFunctor.whiskerRight η.hom H.obj)
   associator F G H := ObjectProperty.isoMk _ (BimoduleFunctor.associator F.obj G.obj H.obj)
@@ -102,6 +95,66 @@ instance bicategory : Bicategory.{max v u,max v u s t}
     (Functor.pentagon F.obj.toFunctor G.obj.toFunctor H.obj.toFunctor K.obj.toFunctor))
   triangle F G := ObjectProperty.hom_ext _ (BimoduleFunctor.Hom.ext
     (Functor.triangle F.obj.toFunctor G.obj.toFunctor))
+
+instance : Quiver (FiniteBimoduleCategory.{u,v} k C D) where
+  Hom M N := RightExactBimoduleFunctor k C D M.carrier N.carrier
+
+variable {M N P : FiniteBimoduleCategory.{u,v} k C D}
+
+instance bicategory : Bicategory.{max v u,max v u s t}
+    (FiniteBimoduleCategory.{u,v} k C D) := bicategoryOf (k := k) (C := C) (D := D) carrier
+
+/-- A bimodule 2-cell is determined by the underlying natural transformation. -/
+theorem hom_ext {F G : M ⟶ N} {η θ : F ⟶ G} (h : η.hom.hom = θ.hom.hom) : η = θ :=
+  ObjectProperty.hom_ext _ (BimoduleFunctor.Hom.ext h)
+
+instance additive (F : M ⟶ N) : F.obj.toFunctor.Additive :=
+  rightExactFunctor_le_additiveFunctor M.carrier N.carrier _ F.property.1
+
+instance functorLinear (F : M ⟶ N) : F.obj.toFunctor.Linear k := F.property.2
+
+variable (M N)
+open MonoidalCategory
+attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
+
+/-- Drop the right lineator and keep the left module functor. -/
+def forgetLeft : (M ⟶ N) ⥤ RightExactModuleFunctor C M.carrier N.carrier k where
+  obj F := ⟨F.obj.toModuleFunctor, F.property⟩
+  map η := ObjectProperty.homMk η.hom.asLeft
+
+/-- Keep the right module functor over the reversed tensor category. -/
+def forgetRight : (M ⟶ N) ⥤ RightExactModuleFunctor Dᴹᵒᵖ M.carrier N.carrier k where
+  obj F := ⟨F.obj.asRight, F.property⟩
+  map η := ObjectProperty.homMk η.hom.asRight
+
+instance homPreadditive : Preadditive (M ⟶ N) :=
+  inferInstanceAs (Preadditive (RightExactBimoduleFunctor k C D M.carrier N.carrier))
+
+instance homLinear : Linear k (M ⟶ N) :=
+  inferInstanceAs (Linear k (RightExactBimoduleFunctor k C D M.carrier N.carrier))
+
+end FiniteBimoduleCategory
+
+namespace FiniteSemisimpleBimoduleCategory
+universe u v w s t
+variable {k : Type w} [Field k] {C : Type s} {D : Type t} [Category.{v} C] [Category.{v} D]
+    [FusionCategory k C] [FusionCategory k D]
+
+instance : Quiver (FiniteSemisimpleBimoduleCategory.{u,v} k C D) where
+  Hom M N := RightExactBimoduleFunctor k C D M.carrier N.carrier
+
+variable {M N P : FiniteSemisimpleBimoduleCategory.{u,v} k C D}
+
+/-- An additive bimodule functor is automatically linear by equivariance
+and exact by semisimplicity. -/
+def homOf (F : BimoduleFunctor C D M.carrier N.carrier) [F.toFunctor.Additive] :
+    M ⟶ N := by
+  let (x : M.carrier) := projective_of_semisimple M.semisimple x
+  exact ⟨F, (exact_of_all_projective F.toFunctor).2, M.functor_linear N F⟩
+
+instance bicategory : Bicategory.{max v u,max v u s t}
+    (FiniteSemisimpleBimoduleCategory.{u,v} k C D) :=
+  FiniteBimoduleCategory.bicategoryOf (k := k) (C := C) (D := D) carrier
 
 open Bicategory
 
@@ -148,14 +201,12 @@ open MonoidalCategory
 attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
 
 /-- Drop the right lineator and keep the left module functor. -/
-def forgetLeft : (M ⟶ N) ⥤ RightExactModuleFunctor C M.carrier N.carrier k where
-  obj F := ⟨F.obj.toModuleFunctor, F.property⟩
-  map η := ObjectProperty.homMk η.hom.asLeft
+def forgetLeft : (M ⟶ N) ⥤ RightExactModuleFunctor C M.carrier N.carrier k :=
+  FiniteBimoduleCategory.forgetLeft M.toFinite N.toFinite
 
 /-- Keep the right module functor over the reversed tensor category. -/
-def forgetRight : (M ⟶ N) ⥤ RightExactModuleFunctor Dᴹᵒᵖ M.carrier N.carrier k where
-  obj F := ⟨F.obj.asRight, F.property⟩
-  map η := ObjectProperty.homMk η.hom.asRight
+def forgetRight : (M ⟶ N) ⥤ RightExactModuleFunctor Dᴹᵒᵖ M.carrier N.carrier k :=
+  FiniteBimoduleCategory.forgetRight M.toFinite N.toFinite
 
 instance : (forgetLeft M N).Faithful where
   map_injective h := hom_ext (congrArg (·.hom.hom) h)

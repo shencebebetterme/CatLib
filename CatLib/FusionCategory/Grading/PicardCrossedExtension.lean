@@ -34,10 +34,13 @@ variable [CharZero k] [BraidedFusionCategory k C] {G : Type (u+1)} [Group G]
     {ρ : G →* BraidedAutEquivClass k C} {nd : IsMugerNondegenerate C} {ι : H →* G}
     {x : LiftClasses ρ} {P : PicardMultiplication k H C}
 
-theorem HasSectors.neutralCharge (s : HasSectors nd ι x P) : Nonempty P.NeutralCharge := by
+theorem HasSectors.positiveCharge (s : HasSectors nd ι x P) : ∃ b : P.NeutralCharge, b.Positive := by
   let := PicardModule.monoidal k C nd
   obtain ⟨_,_,_,_,h⟩ := s
-  exact h.neutralCharge
+  exact h.positiveCharge
+
+theorem HasSectors.neutralCharge (s : HasSectors nd ι x P) : Nonempty P.NeutralCharge :=
+  ⟨s.positiveCharge.choose⟩
 
 end BraidedAutEquivClass.LiftClasses
 
@@ -51,19 +54,40 @@ def HasCrossedModel : Prop :=
     (δ : FusionGrading k D H) (_ : CategoricalGroupAction H D) (_ : TensorGroupAction k H D),
     δ.IsFaithful ∧ Nonempty (CrossedBraiding δ) ∧ Nonempty (δ.GradedEquivalence γ)
 
+/-- The crossed model has a specified neutral braided category. -/
+def HasMarkedCrossedModel (B : Type (u+1)) [Category.{u} B] [FusionCategory k B]
+    [BraidedCategory B] : Prop :=
+  ∃ (D : Type (u+1)) (_ : Category.{u} D) (_ : FusionCategory k D) (_ : Fintype (SimpleClass D))
+    (δ : FusionGrading k D H) (_ : CategoricalGroupAction H D) (_ : TensorGroupAction k H D),
+    δ.IsFaithful ∧ (∃ v : CrossedBraiding δ, letI := v.neutralBraided
+      Nonempty (LinearBraidedEquivalence k B (δ.Component 1))) ∧ Nonempty (δ.GradedEquivalence γ)
+
 variable [CharZero k] (hf : γ.IsFaithful)
 
 include hf in
-theorem hasCrossedModel_of_central {b : ∀ W : γ.Component 1, HalfBraiding W.obj}
-    (h : RelativeCenter.IsCentralInclusion b) : γ.HasCrossedModel := by
-  obtain ⟨d,r,t,δ,a,v,faith,br,⟨m⟩,l,e,hg⟩ := γ.exists_crossed_of_central hf h
+theorem hasMarkedCrossedModel_of_central {B : Type (u+1)} [Category.{u} B] [FusionCategory k B]
+    [BraidedCategory B] {b : ∀ W : γ.Component 1, HalfBraiding W.obj}
+    (h : RelativeCenter.IsCentralInclusion b)
+    (F : letI := h.braided; LinearBraidedEquivalence k B (γ.Component 1)) :
+    γ.HasMarkedCrossedModel B := by
+  obtain ⟨d,r,t,δ,a,v,faith,⟨p,⟨E⟩⟩,⟨m⟩,l,e,hg⟩ := γ.exists_marked_crossed_of_central hf h
+  let := h.braided
   let := AdmitsFusion.withDuals k (RelativeCenter.oppositeSection b).FullSubcategory
-  exact ⟨_,inferInstance,inferInstance,t,δ,a,v,faith,br,⟨{
+  let := p.neutralBraided
+  exact ⟨_,inferInstance,inferInstance,t,δ,a,v,faith,⟨p,⟨F.trans E.symm⟩⟩,⟨{
     equiv := (RelativeCenter.sectionForget b).asEquivalence
     additive := inferInstanceAs (RelativeCenter.sectionForget b).Additive
     linear := l
     monoidal := m
     preserves := fun g X => (hg g X).mp }⟩⟩
+
+include hf in
+theorem hasCrossedModel_of_central {b : ∀ W : γ.Component 1, HalfBraiding W.obj}
+    (h : RelativeCenter.IsCentralInclusion b) : γ.HasCrossedModel := by
+  let := h.braided
+  obtain ⟨D,c,f,i,δ,a,v,q,⟨p,_⟩,e⟩ := γ.hasMarkedCrossedModel_of_central
+    (B := γ.Component 1) hf h LinearBraidedEquivalence.refl
+  exact ⟨D,c,f,i,δ,a,v,q,⟨p⟩,e⟩
 
 theorem hasCrossedModel_of_charge (b : (γ.picardMultiplication hf).NeutralCharge) :
     γ.HasCrossedModel :=

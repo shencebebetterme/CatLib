@@ -51,20 +51,11 @@ def TensorReassociation.Comparison.ofOplax {C H : Type*} [Category* C] [Category
     simp only [Category.assoc]
     exact compatibility X Y Z
 
-namespace PicardMultiplication.ProductIso
+namespace PicardMultiplication.ProductMap
 universe u
-variable {k G : Type u} [Field k] [Group G] {B : Type (u+1)} [Category.{u} B]
-    [FusionCategory k B] {P Q : PicardMultiplication k G B} (j : P.ProductIso Q)
-
-instance functorLinear (g : G) : (j.F g).Linear k :=
-  (P.piece g).functor_linear (Q.piece g) (j.J g).functor
-
-instance additive (g : G) : (j.F g).Additive := by
-  let := preservesBinaryBiproducts_of_preservesBinaryCoproducts (j.J g).toEquivalence.functor
-  exact (j.J g).toEquivalence.functor.additive_of_preservesBinaryBiproducts
-
-instance faithful (g : G) : (j.F g).Faithful :=
-  inferInstanceAs (j.J g).toEquivalence.functor.Faithful
+variable {k G : Type u} [Field k] [Group G] {B C : Type (u+1)} [Category.{u} B] [Category.{u} C]
+    [FusionCategory k B] [FusionCategory k C] {P : PicardMultiplication k G B}
+    {Q : PicardMultiplication k G C} (j : P.ProductMap Q)
 
 /-- The piecewise functor `J` on the orthogonal sums. -/
 abbrev total : P.Homogeneous ⥤ Q.Homogeneous :=
@@ -96,7 +87,7 @@ theorem tensorator_natural {X X' Y Y' : P.Homogeneous} (f : X ⟶ X') (r : Y ⟶
     | @single h y y' r =>
       erw [P.presentation_map b f r, j.total_map, j.total_map f, j.total_map r,
         Q.presentation_map a ((j.F g).map f) ((j.F h).map r)]
-      have w := (BalancedBifunctor.forget.mapIso (j.i g h)).hom.naturality (f ×ₘ r)
+      have w := (j.i g h).hom.naturality (f ×ₘ r)
       exact ((Q.tag _).map_comp _ _).symm.trans
         ((congrArg (Q.tag (g*h)).map w).trans ((Q.tag _).map_comp _ _))
 
@@ -135,6 +126,64 @@ theorem tensorator_compat (w : j.Intertwines b a) (X Y Z : P.Homogeneous) :
 /-- The comparison between the two reassociations on homogeneous objects. -/
 def comparison (w : j.Intertwines b a) : (S).Comparison (T) j.total :=
   .ofOplax j.tensorator (j.tensorator_natural b a) (j.tensorator_compat b a w)
+
+end PicardMultiplication.ProductMap
+
+namespace PicardMultiplication.ProductIso
+universe u
+variable {k G : Type u} [Field k] [Group G] {B : Type (u+1)} [Category.{u} B]
+    [FusionCategory k B] {P Q : PicardMultiplication k G B} (j : P.ProductIso Q)
+
+instance functorLinear (g : G) : (j.F g).Linear k :=
+  j.toProductMap.linear g
+
+instance additive (g : G) : (j.F g).Additive := j.toProductMap.additive g
+
+instance faithful (g : G) : (j.F g).Faithful :=
+  j.toProductMap.faithful g
+
+/-- The piecewise functor `J` on the orthogonal sums. -/
+abbrev total : P.Homogeneous ⥤ Q.Homogeneous :=
+  j.toProductMap.total
+
+theorem total_map {g : G} {x y : (P.piece g).carrier} (f : x ⟶ y) :
+    j.total.map ((P.tag g).map f) = (Q.tag g).map ((j.F g).map f) :=
+  j.toProductMap.total_map f
+
+/-- The tensorator in the direction `J(X ⊗ Y) ≅ J(X) ⊗ J(Y)`. -/
+def tensorator (X Y : P.Homogeneous) :
+    j.total.obj (P.products.obj X Y) ≅ Q.products.obj (j.total.obj X) (j.total.obj Y) :=
+  j.toProductMap.tensorator X Y
+
+variable (b : P.Reassociation) (a : Q.Reassociation)
+local notation "S" => OrthogonalSum.Products.Comparisons.reassociation (P.comparisons b)
+local notation "T" => OrthogonalSum.Products.Comparisons.reassociation (Q.comparisons a)
+
+theorem tensorator_natural {X X' Y Y' : P.Homogeneous} (f : X ⟶ X') (r : Y ⟶ Y') :
+    j.total.map ((S).map f r) ≫ (j.tensorator X' Y').hom =
+      (j.tensorator X Y).hom ≫ (T).map (j.total.map f) (j.total.map r) := by
+  exact j.toProductMap.tensorator_natural b a f r
+
+/-- Tensorators commute with relabelling a product by `g*h = l`. -/
+@[reassoc] theorem tensorator_relabel {g h l : G} (e : g*h = l)
+    (x : (P.piece g).carrier) (y : (P.piece h).carrier) :
+    (j.tensorator ((P.tag g).obj x) ((P.tag h).obj y)).hom ≫
+      (Q.tagProductIso e).hom.app ((j.F g).obj x,(j.F h).obj y) =
+    j.total.map ((P.tagProductIso e).hom.app (x,y)) ≫
+      (Q.tag l).map (j.appTo e x y).hom := by
+  exact j.toProductMap.tensorator_relabel e x y
+
+theorem tensorator_compat (w : j.Intertwines b a) (X Y Z : P.Homogeneous) :
+    j.total.map ((S).α X Y Z) ≫ (j.tensorator X ((S).tensor Y Z)).hom ≫
+      (T).left (j.total.obj X) (j.tensorator Y Z).hom =
+    (j.tensorator ((S).tensor X Y) Z).hom ≫
+      (T).right (j.tensorator X Y).hom (j.total.obj Z) ≫
+        (T).α (j.total.obj X) (j.total.obj Y) (j.total.obj Z) := by
+  exact j.toProductMap.tensorator_compat b a w X Y Z
+
+/-- The comparison between the two reassociations on homogeneous objects. -/
+def comparison (w : j.Intertwines b a) : (S).Comparison (T) j.total :=
+  j.toProductMap.comparison b a w
 
 /-- Intertwined balanced reassociations have the same scalar pentagon defect. -/
 theorem obstruction₄_eq {b : P.Reassociation} {a : Q.Reassociation}

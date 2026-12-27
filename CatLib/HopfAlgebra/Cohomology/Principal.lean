@@ -5,7 +5,7 @@ Created: 2026-12-27 15:39:36 +08:00
 -/
 module
 
-public import CatLib.HopfAlgebra.Cohomology.Periodic
+public import CatLib.HopfAlgebra.Cohomology.Families
 public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 
@@ -129,10 +129,14 @@ theorem exists_period_of_principal (a : H) (comm : ∀ x, x * a = a * x)
   exact ⟨s, by rw [hP]; infer_instance, by rw [hQ]; infer_instance, hK⟩
 
 /-- A central generator of the augmentation ideal suffices in every characteristic. -/
-theorem of_principal (a : H) (comm : ∀ x, x * a = a * x)
-    (gen : ∀ x, ε x = 0 ↔ ∃ y, y * a = x) : FiniteGeneration k H := by
+theorem HasTensorPeriods.of_principal (a : H) (comm : ∀ x, x * a = a * x)
+    (gen : ∀ x, ε x = 0 ↔ ∃ y, y * a = x) : HasTensorPeriods k H := by
   obtain ⟨s, p, q, fin⟩ := exists_period_of_principal k H a comm gen
-  exact of_periodic k H s
+  exact HasTensorPeriods.of_periodic s
+
+theorem of_principal (a : H) (comm : ∀ x, x * a = a * x)
+    (gen : ∀ x, ε x = 0 ↔ ∃ y, y * a = x) : FiniteGeneration k H :=
+  (HasTensorPeriods.of_principal k H a comm gen).finiteGeneration
 
 /-- A single algebra generator suffices, without a condition on the
 characteristic or on the coproduct. -/
@@ -168,11 +172,15 @@ theorem exists_free_period_of_monogenic (b : H) (hb : Algebra.adjoin k {b} = ⊤
   · rintro ⟨y,rfl⟩
     simp [a]
 
-theorem of_monogenic (b : H) (hb : Algebra.adjoin k {b} = ⊤) : FiniteGeneration k H := by
+theorem HasTensorPeriods.of_monogenic (b : H) (hb : Algebra.adjoin k {b} = ⊤) :
+    HasTensorPeriods k H := by
   obtain ⟨s,hP,hQ,hK⟩ := exists_free_period_of_monogenic k H b hb
   let : Projective s.P := by rw [hP]; infer_instance
   let : Projective s.Q := by rw [hQ]; infer_instance
-  exact of_periodic k H s
+  exact HasTensorPeriods.of_periodic s
+
+theorem of_monogenic (b : H) (hb : Algebra.adjoin k {b} = ⊤) : FiniteGeneration k H :=
+  (HasTensorPeriods.of_monogenic k H b hb).finiteGeneration
 
 theorem cyclic_generator (G : Type v) [Group G] [Finite G] [IsCyclic G] :
     ∃ b : MonoidAlgebra k G, Algebra.adjoin k {b} = ⊤ := by

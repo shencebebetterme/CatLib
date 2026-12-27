@@ -6,7 +6,7 @@ Created: 2026-12-11 14:58:34 +08:00
 module
 
 public import CatLib.TensorCategory.Semisimple.UnitDecomposition
-public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import CatLib.RingTheory.SplitReduced
 public import Mathlib.RingTheory.Artinian.Module
 public import Mathlib.RingTheory.Nilpotent.Basic
 public import Mathlib.Algebra.Algebra.Pi
@@ -64,18 +64,6 @@ theorem isSemisimpleRing_end_tensorUnit : IsSemisimpleRing (End (𝟙_ C)) := by
   let : IsArtinianRing (End (𝟙_ C)) := isArtinian_of_tower k inferInstance
   let := isReduced_end_tensorUnit (C := C) k
   exact IsArtinianRing.isSemisimpleRing_of_isReduced (End (𝟙_ C))
-
-omit [MultiringCategory k C] in
-private theorem split_reduced_algebra (A : Type*) [CommRing A] [Algebra k A]
-    [FiniteDimensional k A] [IsReduced A] [IsAlgClosed k] :
-    ∃ n : ℕ, Nonempty (A ≃ₐ[k] (Fin n → k)) := by
-  let : IsArtinianRing A := isArtinian_of_tower k inferInstance
-  let := Fintype.ofFinite (MaximalSpectrum A)
-  let e (m : MaximalSpectrum A) : (A ⧸ m.asIdeal) ≃ₐ[k] k :=
-    (AlgEquiv.ofBijective (Algebra.ofId k _) IsAlgClosed.algebraMap_bijective_of_isIntegral).symm
-  exact ⟨_, ⟨((IsArtinianRing.equivPi A).restrictScalars k).trans
-    ((AlgEquiv.piCongrRight e).trans
-      (AlgEquiv.piCongrLeft' k (fun _ => k) (Fintype.equivFin (MaximalSpectrum A))))⟩⟩
 
 /-- EGNO 4.3.1 over an algebraically closed field, as an equivalence of
 `k`-algebras with the product of `n` copies of `k`. -/

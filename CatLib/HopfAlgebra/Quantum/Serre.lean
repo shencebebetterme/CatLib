@@ -24,7 +24,8 @@ noncomputable section
 namespace CatLib.QuantumGroup
 set_option backward.isDefEq.respectTransparency false
 
-variable {k R : Type*} [Field k] [Ring R] [Algebra k R]
+section Weight
+variable {k : Type*} [CommRing k]
 
 /-- The eigenvalue qᵃ of toral conjugation. -/
 def weight (q : kˣ) (a : ℤ) : k := ((q ^ a : kˣ) : k)
@@ -36,6 +37,10 @@ theorem weight_inv (q : kˣ) (a : ℤ) : weight q⁻¹ a = weight q (-a) := by
   simp [weight, zpow_neg]
 
 @[simp] theorem weight_zero (q : kˣ) : weight q 0 = 1 := by simp [weight]
+
+end Weight
+
+variable {k R : Type*} [Field k] [Ring R] [Algebra k R]
 
 /-- The braided commutator in an associative algebra. -/
 def bracket (t : k) (x y : R) : R := x * y - t • (y * x)

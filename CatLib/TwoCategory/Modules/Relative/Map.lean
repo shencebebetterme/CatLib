@@ -17,7 +17,7 @@ On 2-cells we descend the exterior product of the two transformations.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FiniteSemisimpleBimoduleCategory
+namespace CatLib.FiniteBimoduleCategory
 open CategoryTheory MonoidalCategory MonoidalOpposite
 open scoped MonoidalLeftAction MonoidalRightAction CategoryTheory.Prod
 attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
@@ -27,11 +27,11 @@ set_option maxHeartbeats 1200000
 universe u v
 
 variable {k : Type*} [Field k] {C D E : Type*} [Category.{v} C] [Category.{v} D] [Category.{v} E]
-    [FusionCategory k C] [FusionCategory k D] [FusionCategory k E]
+    [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k D] [FiniteMultitensorCategory k E]
 
-variable {M M' : FiniteSemisimpleBimoduleCategory.{u,v} k C D}
-    {N N' : FiniteSemisimpleBimoduleCategory.{u,v} k D E}
-    {P P' : FiniteSemisimpleBimoduleCategory.{u,v} k C E}
+variable {M M' : FiniteBimoduleCategory.{u,v} k C D}
+    {N N' : FiniteBimoduleCategory.{u,v} k D E}
+    {P P' : FiniteBimoduleCategory.{u,v} k C E}
     (T : BimoduleTensorProduct.{v,u} k C D E M.carrier N.carrier P.carrier)
     (S : BimoduleTensorProduct.{v,u} k C D E M'.carrier N'.carrier P'.carrier)
     (F : M ⟶ M') (G : N ⟶ N')
@@ -93,5 +93,61 @@ def tensorHom : (M ⟶ M') × (N ⟶ N') ⥤ (P ⟶ P') where
     apply hom_ext
     exact congrArg (fun t => t.hom) ((H).map_comp
       ((R).map a.1 ×ₘ (L).map a.2) ((R).map b.1 ×ₘ (L).map b.2))
+
+end CatLib.FiniteBimoduleCategory
+
+namespace CatLib.FiniteSemisimpleBimoduleCategory
+open CategoryTheory MonoidalCategory MonoidalOpposite
+open scoped MonoidalLeftAction MonoidalRightAction CategoryTheory.Prod
+attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1200000
+universe u v
+
+variable {k : Type*} [Field k] {C D E : Type*} [Category.{v} C] [Category.{v} D] [Category.{v} E]
+    [FusionCategory k C] [FusionCategory k D] [FusionCategory k E]
+
+variable {M M' : FiniteSemisimpleBimoduleCategory.{u,v} k C D}
+    {N N' : FiniteSemisimpleBimoduleCategory.{u,v} k D E}
+    {P P' : FiniteSemisimpleBimoduleCategory.{u,v} k C E}
+    (T : BimoduleTensorProduct.{v,u} k C D E M.carrier N.carrier P.carrier)
+    (S : BimoduleTensorProduct.{v,u} k C D E M'.carrier N'.carrier P'.carrier)
+    (F : M ⟶ M') (G : N ⟶ N')
+
+abbrev tensorLineators := FiniteBimoduleCategory.tensorLineators
+  (M := M.toFinite) (M' := M'.toFinite) (N := N.toFinite) (N' := N'.toFinite)
+  (P := P.toFinite) (P' := P'.toFinite) T S F G
+
+abbrev tensorMap : P ⟶ P' :=
+  FiniteBimoduleCategory.tensorMap
+    (M := M.toFinite) (M' := M'.toFinite) (N := N.toFinite) (N' := N'.toFinite)
+    (P := P.toFinite) (P' := P'.toFinite) T S F G
+
+abbrev tensorMapSquare : TensorSquare T S F G (tensorMap T S F G) :=
+  FiniteBimoduleCategory.tensorMapSquare
+    (M := M.toFinite) (M' := M'.toFinite) (N := N.toFinite) (N' := N'.toFinite)
+    (P := P.toFinite) (P' := P'.toFinite) T S F G
+
+variable {F G} {F' : M ⟶ M'} {G' : N ⟶ N'}
+
+abbrev tensorMap₂ (a : F ⟶ F') (b : G ⟶ G') : tensorMap T S F G ⟶ tensorMap T S F' G' :=
+  FiniteBimoduleCategory.tensorMap₂
+    (M := M.toFinite) (M' := M'.toFinite) (N := N.toFinite) (N' := N'.toFinite)
+    (P := P.toFinite) (P' := P'.toFinite) T S a b
+
+@[reassoc] theorem tensorMap₂_app (a : F ⟶ F') (b : G ⟶ G') (m : M.carrier) (n : N.carrier) :
+    (tensorMap₂ T S a b).hom.hom.app (T.tensor.obj.toFunctor.obj (m,n)) ≫
+      ((tensorMapSquare T S F' G').app m n).hom =
+    ((tensorMapSquare T S F G).app m n).hom ≫
+      S.tensor.obj.toFunctor.map (a.hom.hom.app m ×ₘ b.hom.hom.app n) :=
+  FiniteBimoduleCategory.tensorMap₂_app
+    (M := M.toFinite) (M' := M'.toFinite) (N := N.toFinite) (N' := N'.toFinite)
+    (P := P.toFinite) (P' := P'.toFinite) T S a b m n
+
+abbrev tensorHom : (M ⟶ M') × (N ⟶ N') ⥤ (P ⟶ P') :=
+  FiniteBimoduleCategory.tensorHom
+    (M := M.toFinite) (M' := M'.toFinite) (N := N.toFinite) (N' := N'.toFinite)
+    (P := P.toFinite) (P' := P'.toFinite) T S
 
 end CatLib.FiniteSemisimpleBimoduleCategory

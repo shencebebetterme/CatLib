@@ -21,7 +21,7 @@ variable {k : Type*} [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Li
 
 section Biproduct
 
-variable {ι : Type} [Fintype ι] (S : ι → C) [HasBiproduct S]
+variable {ι : Type*} [Fintype ι] (S : ι → C) [HasBiproduct S]
 
 /-- Morphisms into a finite biproduct are families of morphisms into the summands,
 as a linear equivalence. -/

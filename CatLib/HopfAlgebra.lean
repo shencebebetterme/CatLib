@@ -5,6 +5,15 @@ Created: 2026-12-13 00:04:11 +08:00
 -/
 module
 
+public import CatLib.HopfAlgebra.Quantum.Affine.ZeroModes
+public import CatLib.HopfAlgebra.Quantum.Affine.Classification
+
+public import CatLib.HopfAlgebra.Quantum.Cartan.RootPairing
+public import CatLib.HopfAlgebra.Quantum.Yangian.Classification
+
+public import CatLib.HopfAlgebra.Cohomology.AbelianGroup
+public import CatLib.HopfAlgebra.Cohomology.TensorProduct
+
 public import CatLib.HopfAlgebra.Cohomology.Taft
 
 public import CatLib.HopfAlgebra.Quantum.SchurWeyl

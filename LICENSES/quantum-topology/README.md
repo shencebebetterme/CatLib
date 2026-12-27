@@ -770,3 +770,53 @@ The Hopf version of the definition now extends the
 * R1535–1537 include [graded commutativity](../../CatLib/HopfAlgebra/Cohomology/Algebra.lean)
   with applications to [periodic resolutions](../../CatLib/HopfAlgebra/Cohomology/Periodic.lean)
   and [Taft algebras](../../CatLib/HopfAlgebra/Cohomology/Taft.lean).
+
+## Classifying spaces, finite gauge theory and tensor products
+
+* For R1248 the [Brauer–Picard space](../../CatLib/FusionCategory/Morita/BrauerPicardSpace.lean)
+  is pointed by the regular bimodule. The [Kan proof](../../CatLib/AlgebraicTopology/CategoricalGroup/Kan.lean)
+  and [homotopy group calculations](../../CatLib/AlgebraicTopology/CategoricalGroup/Third.lean)
+  use a categorical group, representatives of its products and a scalar action on
+  reassociations. The [center equivalence](../../CatLib/FusionCategory/Morita/BrauerPicardCenter.lean)
+  also computes its fundamental group.
+* The [fixed-base comparison](../../CatLib/FusionCategory/Grading/FixedExtension.lean)
+  and [diagram correspondence](../../CatLib/FusionCategory/Grading/DiagramExtension.lean)
+  use the same relative products. The [tensor comparison](../../CatLib/CategoryTheory/Monoidal/TensorChainComparison.lean)
+  compares pentagons for different categories on the edges of a simplex.
+  [Changes of representatives](../../CatLib/FusionCategory/Morita/BrauerPicardDiagramChange.lean)
+  act on all tetrahedra.
+* For R1132–1133 the [marked realization criterion](../../CatLib/FusionCategory/Grading/MarkedCrossedRealization.lean)
+  uses the [lift comparison](../../CatLib/FusionCategory/Grading/CrossedLift.lean).
+  For R964, the [balanced tensor of endomorphisms](../../CatLib/TwoCategory/Modules/Relative/EndBalanced.lean)
+  is defined for a general finite bimodule product.
+* R578 relates [finite gauge theory](../../CatLib/TQFT/FiniteGauge.lean)
+  to [holonomy](../../CatLib/Topology/Covering/Holonomy.lean) and
+  [groupoid cardinality](../../CatLib/CategoryTheory/GroupoidCardinality.lean).
+  R715 gives [boundary conditions as vector bundles](../../CatLib/CategoryTheory/Linear/Boundary/Classification.lean).
+  R1446–1447 concern [torus invariants](../../CatLib/TensorCategory/Bimodule/TorusInvariant.lean)
+  and [Morita invariance of multiplicities](../../CatLib/TensorCategory/Bimodule/Induction.lean).
+
+## Configuration spaces, quantum groups and module graphs
+
+* For R883–886 the [geometric strands](../../CatLib/BraidGroup/Configuration/StrandHomotopy.lean)
+  and [Artin generators](../../CatLib/BraidGroup/Configuration/Presentation.lean)
+  are compared by paths of unordered configurations. The
+  [classifying space theorem](../../CatLib/BraidGroup/Configuration/ClassifyingSpace.lean)
+  includes ordered configurations, and [pure braid combing](../../CatLib/BraidGroup/Configuration/Combing.lean)
+  uses the forgetful map and a free kernel.
+* Tools for R541–543 include the [infinite Burau image](../../CatLib/BraidGroup/BurauImage.lean),
+  [finite image tests](../../CatLib/Models/SlTwo/LowLevelImage.lean)
+  and [four-puncture trace criterion](../../CatLib/Models/SlTwo/FourPuncturesAMU.lean).
+* R926–929 include the [Haar state](../../CatLib/OperatorAlgebra/CompactQuantumGroup/Haar.lean),
+  [decomposition](../../CatLib/OperatorAlgebra/CompactQuantumGroup/Decomposition.lean) and
+  [Hopf structure](../../CatLib/OperatorAlgebra/CompactQuantumGroup/HopfAlgebra.lean).
+  The [free orthogonal classification](../../CatLib/OperatorAlgebra/CompactQuantumGroup/FreeOrthogonal/Classification.lean)
+  and [comparison with SUq](../../CatLib/OperatorAlgebra/CompactQuantumGroup/FreeOrthogonal/SUqEquivalence.lean)
+  address R782–784.
+* For R1245–1247, [Cartan data](../../CatLib/HopfAlgebra/Quantum/Cartan/Datum.lean)
+  are shared between the finite, [affine](../../CatLib/HopfAlgebra/Quantum/Affine/Classification.lean)
+  and [Yangian](../../CatLib/HopfAlgebra/Quantum/Yangian/Classification.lean) presentations.
+* For R1537, finite generation extends to [abelian groups](../../CatLib/HopfAlgebra/Cohomology/AbelianGroup.lean)
+  and [tensor products](../../CatLib/HopfAlgebra/Cohomology/TensorProduct.lean).
+  A separate [ADE criterion](../../CatLib/FusionCategory/Frobenius/ModuleDynkin.lean)
+  applies to module graphs of simple self-dual generators.

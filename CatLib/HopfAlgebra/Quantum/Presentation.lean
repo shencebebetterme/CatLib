@@ -5,6 +5,7 @@ Created: 2026-12-12 13:52:15 +08:00
 -/
 module
 
+public import CatLib.HopfAlgebra.Quantum.Cartan.Datum
 public import CatLib.HopfAlgebra.Quantum.SerreExpansion
 public import Mathlib.Algebra.FreeAlgebra
 public import Mathlib.Algebra.RingQuot
@@ -27,13 +28,7 @@ set_option backward.isDefEq.respectTransparency false
 /-- A symmetrized generalized Cartan matrix and an admissible parameter.
 The equality of the two weighted off-diagonal entries forces the zero
 pattern to be symmetric. There is no finite-type restriction. -/
-structure Datum (k ι : Type*) [Field k] where
-  A : Matrix ι ι ℤ
-  diag : ∀ i, A i i = 2
-  offDiag_nonpos : ∀ i j, i ≠ j → A i j ≤ 0
-  d : ι → ℕ
-  pos : ∀ i, 0 < d i
-  symm : ∀ i j, (d i : ℤ) * A i j = (d j : ℤ) * A j i
+structure Datum (k ι : Type*) [Field k] extends CartanDatum ι where
   q : kˣ
   admissible : ∀ i, ((q ^ d i : kˣ) : k) ≠ ((q ^ d i : kˣ) : k)⁻¹
 
@@ -46,7 +41,7 @@ def ofFinite [Fintype ι] [DecidableEq ι] {A : Matrix ι ι ℤ} (h : A.IsFinit
     (d : ι → ℕ) (pos : ∀ i, 0 < d i)
     (symm : ∀ i j, (d i : ℤ) * A i j = (d j : ℤ) * A j i) (q : kˣ)
     (ok : ∀ i, ((q ^ d i : kˣ) : k) ≠ ((q ^ d i : kˣ) : k)⁻¹) : Datum k ι :=
-  ⟨A, h.diag, h.offDiag_nonpos, d, pos, symm, q, ok⟩
+  ⟨⟨A, h.diag, h.offDiag_nonpos, d, pos, symm⟩, q, ok⟩
 
 /-- The local parameter qᵢ. -/
 def param (i : ι) : kˣ := D.q ^ D.d i
@@ -57,6 +52,12 @@ def mult (i j : ι) : ℕ := (-D.A i j).toNat
 theorem neg_mult {i j : ι} (h : i ≠ j) : -(D.mult i j : ℤ) = D.A i j := by
   have := D.offDiag_nonpos i j h
   unfold mult
+  omega
+
+/-- On different nodes the integral Serre exponent is one more than the edge multiplicity. -/
+theorem serreExp_eq {i j : ι} (h : i ≠ j) : D.serreExp i j = D.mult i j + 1 := by
+  unfold CartanDatum.serreExp
+  rw [← D.neg_mult h]
   omega
 
 /-- The scalar qᵢᵃⁱʲ in (5.12). -/

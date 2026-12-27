@@ -5,6 +5,11 @@ Created: 2026-12-09 00:10:56 +08:00
 -/
 module
 
+public import CatLib.Models.SlTwo.LowLevelImage
+public import CatLib.Models.SlTwo.FourPuncturesAMU
+
+public import CatLib.Models.SlTwo.DiskPairing
+
 public import CatLib.Models.Fibonacci.DimensionFive
 public import CatLib.Models.Fibonacci.Modular
 public import CatLib.Models.Fibonacci.UnitaryModular

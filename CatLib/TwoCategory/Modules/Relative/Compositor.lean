@@ -13,7 +13,7 @@ public import CatLib.TensorCategory.Module.RelativeDeligneCompositor
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FiniteSemisimpleBimoduleCategory
+namespace CatLib.FiniteBimoduleCategory
 open CategoryTheory MonoidalCategory MonoidalOpposite Functor.LaxLeftLinear Limits
 open scoped MonoidalLeftAction MonoidalRightAction CategoryTheory.Prod
 attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
@@ -23,10 +23,10 @@ set_option maxHeartbeats 1200000
 universe u v
 
 variable {k : Type*} [Field k] {C D E : Type*} [Category.{v} C] [Category.{v} D] [Category.{v} E]
-    [FusionCategory k C] [FusionCategory k D] [FusionCategory k E]
-    {M M' M'' : FiniteSemisimpleBimoduleCategory.{u,v} k C D}
-    {N N' N'' : FiniteSemisimpleBimoduleCategory.{u,v} k D E}
-    {P P' P'' : FiniteSemisimpleBimoduleCategory.{u,v} k C E}
+    [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k D] [FiniteMultitensorCategory k E]
+    {M M' M'' : FiniteBimoduleCategory.{u,v} k C D}
+    {N N' N'' : FiniteBimoduleCategory.{u,v} k D E}
+    {P P' P'' : FiniteBimoduleCategory.{u,v} k C E}
     (T : BimoduleTensorProduct.{v,u} k C D E M.carrier N.carrier P.carrier)
     (S : BimoduleTensorProduct.{v,u} k C D E M'.carrier N'.carrier P'.carrier)
     (U : BimoduleTensorProduct.{v,u} k C D E M''.carrier N''.carrier P''.carrier)
@@ -53,5 +53,36 @@ def tensorComp : tensorMap T S F G ≫ tensorMap S U H K ≅ tensorMap T U (F �
     (tensorMapSquare T U (F ≫ H) (G ≫ K))
     ((A₀).mapComposite (A₁) (A₂) f₀ g₀ h₀ k₀)
     ((A₀).mapComposite_app (A₁) (A₂) f₀ g₀ h₀ k₀)
+
+end CatLib.FiniteBimoduleCategory
+
+namespace CatLib.FiniteSemisimpleBimoduleCategory
+open CategoryTheory MonoidalCategory MonoidalOpposite Functor.LaxLeftLinear Limits
+open scoped MonoidalLeftAction MonoidalRightAction CategoryTheory.Prod
+attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+set_option maxHeartbeats 1200000
+universe u v
+
+variable {k : Type*} [Field k] {C D E : Type*} [Category.{v} C] [Category.{v} D] [Category.{v} E]
+    [FusionCategory k C] [FusionCategory k D] [FusionCategory k E]
+    {M M' M'' : FiniteSemisimpleBimoduleCategory.{u,v} k C D}
+    {N N' N'' : FiniteSemisimpleBimoduleCategory.{u,v} k D E}
+    {P P' P'' : FiniteSemisimpleBimoduleCategory.{u,v} k C E}
+    (T : BimoduleTensorProduct.{v,u} k C D E M.carrier N.carrier P.carrier)
+    (S : BimoduleTensorProduct.{v,u} k C D E M'.carrier N'.carrier P'.carrier)
+    (U : BimoduleTensorProduct.{v,u} k C D E M''.carrier N''.carrier P''.carrier)
+    (F : M ⟶ M') (G : N ⟶ N') (J : P ⟶ P')
+    (H : M' ⟶ M'') (K : N' ⟶ N'') (L : P' ⟶ P'')
+
+abbrev tensorId : tensorMap T T (𝟙 M) (𝟙 N) ≅ 𝟙 P :=
+  FiniteBimoduleCategory.tensorId (M := M.toFinite) (N := N.toFinite) (P := P.toFinite) T
+
+abbrev tensorComp : tensorMap T S F G ≫ tensorMap S U H K ≅ tensorMap T U (F ≫ H) (G ≫ K) :=
+  FiniteBimoduleCategory.tensorComp
+    (M := M.toFinite) (M' := M'.toFinite) (M'' := M''.toFinite)
+    (N := N.toFinite) (N' := N'.toFinite) (N'' := N''.toFinite)
+    (P := P.toFinite) (P' := P'.toFinite) (P'' := P''.toFinite) T S U F G H K
 
 end CatLib.FiniteSemisimpleBimoduleCategory

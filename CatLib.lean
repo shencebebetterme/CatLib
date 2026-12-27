@@ -5,6 +5,9 @@ Created: 2026-12-07 16:51:35 +08:00
 -/
 module
 
+public import CatLib.TQFT.FiniteGauge
+public import CatLib.CategoryTheory.Linear.Boundary.Classification
+
 public import CatLib.Models.SlTwo.Habiro
 public import CatLib.NumberTheory.Habiro.Interpolation
 public import CatLib.NumberTheory.Habiro.Formal
