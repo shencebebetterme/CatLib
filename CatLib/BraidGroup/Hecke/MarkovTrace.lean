@@ -89,7 +89,7 @@ theorem isMarkovTrace_and_apply_idem_iff {q η : k} {Tr : Limit k (q - 1) q →�
 /-- A family of traces on the stages of the tower with the Markov property for the generators,
 with parameter `q - η * (1 + q)`, induces a Markov trace for the idempotent generators, and that
 trace takes the value `η` on the first idempotent. -/
-theorem exists_isMarkovTrace_of_family (q η : k) (hq : 1 + q ≠ 0)
+theorem isMarkovTrace_liftLinear (q η : k) (hq : 1 + q ≠ 0)
     (tr : ∀ n, HeckeAlgebra k (q - 1) q n →ₗ[k] k)
     (h1 : ∀ n, tr n 1 = 1)
     (hincl : ∀ n x, tr (n + 1) (incl (q - 1) q (Nat.le_succ n) x) = tr n x)
@@ -97,8 +97,8 @@ theorem exists_isMarkovTrace_of_family (q η : k) (hq : 1 + q ≠ 0)
     (hM : ∀ (n : ℕ) (x : HeckeAlgebra k (q - 1) q (n + 1)),
       tr (n + 2) (incl (q - 1) q (Nat.le_succ (n + 1)) x * T (q - 1) q (Fin.last n)) =
         (q - η * (1 + q)) * tr (n + 1) x) :
-    ∃ Tr : Limit k (q - 1) q →ₗ[k] k,
-      IsMarkovTrace q Tr ∧ Tr (toLimit (q - 1) q 2 (idem q 0)) = η := by
+    let Tr := Limit.liftLinear (q - 1) q tr hincl
+    IsMarkovTrace q Tr ∧ Tr (toLimit (q - 1) q 2 (idem q 0)) = η := by
   have key : ∀ (n : ℕ) (x : HeckeAlgebra k (q - 1) q (n + 1)),
       tr (n + 2) (incl (q - 1) q (Nat.le_succ (n + 1)) x * idem q (Fin.last n)) =
         η * tr (n + 1) x := by
@@ -117,10 +117,23 @@ theorem exists_isMarkovTrace_of_family (q η : k) (hq : 1 + q ≠ 0)
     intro n x
     rw [← toLimit_incl (q - 1) q (Nat.le_succ (n + 1)) x, ← map_mul, hTr, hTr, key, hincl]
   have hone : Tr 1 = 1 := by rw [← map_one (toLimit (q - 1) q 0), hTr, h1]
-  refine ⟨Tr, isMarkovTrace_and_apply_idem_iff.mpr ⟨hone, ?_, markov⟩⟩
+  refine isMarkovTrace_and_apply_idem_iff.mpr ⟨hone, ?_, markov⟩
   intro x y
   obtain ⟨n, x', y', rfl, rfl⟩ := exists_toLimit_eq₂ (q - 1) q x y
   rw [← map_mul, ← map_mul, hTr, hTr, htr]
+
+/-- Existence on the limit from a compatible Markov family. -/
+theorem exists_isMarkovTrace_of_family (q η : k) (hq : 1 + q ≠ 0)
+    (tr : ∀ n, HeckeAlgebra k (q - 1) q n →ₗ[k] k)
+    (h1 : ∀ n, tr n 1 = 1)
+    (hincl : ∀ n x, tr (n + 1) (incl (q - 1) q (Nat.le_succ n) x) = tr n x)
+    (htr : ∀ n x y, tr n (x * y) = tr n (y * x))
+    (hM : ∀ (n : ℕ) (x : HeckeAlgebra k (q - 1) q (n + 1)),
+      tr (n + 2) (incl (q - 1) q (Nat.le_succ (n + 1)) x * T (q - 1) q (Fin.last n)) =
+        (q - η * (1 + q)) * tr (n + 1) x) :
+    ∃ Tr : Limit k (q - 1) q →ₗ[k] k,
+      IsMarkovTrace q Tr ∧ Tr (toLimit (q - 1) q 2 (idem q 0)) = η :=
+  ⟨_, isMarkovTrace_liftLinear q η hq tr h1 hincl htr hM⟩
 
 /-- For `1 + q ≠ 0` the generator is recovered from its idempotent: `g_i = q - (1 + q) e_i`. -/
 theorem T_eq_sub_smul_idem (q : k) (hq : 1 + q ≠ 0) {n : ℕ} (i : Fin (n - 1)) :

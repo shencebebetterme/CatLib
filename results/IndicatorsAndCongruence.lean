@@ -4,7 +4,8 @@ Authors: Ce Shen
 Created: 2026-12-10 18:16:56 +08:00
 -/
 module
-public import CatLib.Modular.LinearLift
+public import CatLib.Modular.PrimePowerLift
+public import CatLib.Modular.ReductionLevel
 public import CatLib.FusionCategory.Indicators.ModularFormula
 public import CatLib.FusionCategory.Grading.RotationBound
 
@@ -127,3 +128,17 @@ modular action on the center use sphericality.
 #check CatLib.FusionCenter.ribbon_linearLift_range
 #check CatLib.FusionCenter.ribbon_linearLift_mem_levelField
 #check CatLib.FusionCenter.ribbon_linearLift_model
+
+-- Consequences for the integral model at this exact level.
+#check CatLib.FusionCenter.ribbon_linearLift_integral_model
+#check CatLib.FusionCenter.ribbon_linearLift_mem_integralAway
+#check CatLib.FusionCenter.ribbon_linearLift_hermitian_model
+#check CatLib.FusionCenter.ribbon_linearLift_free_of_prime_power
+#check CatLib.FusionCenter.ribbon_linearLift_reduction_level
+
+-- General reduction of a lattice action and the tower at a prime-power root.
+#check MonoidHom.finite_reduction
+#check MonoidHom.cyclotomic_reduction
+#check MonoidHom.eventually_ker_modIdeal_pow
+#check IsPrimitiveRoot.residue_one_sub
+#check Module.Basis.modIdeal_apply

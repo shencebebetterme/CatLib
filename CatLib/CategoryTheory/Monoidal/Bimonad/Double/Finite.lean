@@ -23,8 +23,9 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 
 variable (k : Type*) [Field k] {D C : Type*} [Category* D] [Category* C]
     [Abelian D] [Linear k D] [FiniteAbelianCategory k D] [Abelian C] [Linear k C] [MonoidalCategory C]
-    [MonoidalPreadditive C] [MonoidalLinear k C] [RightRigidCategory C]
+    [MonoidalPreadditive C] [MonoidalLinear k C]
     (A B : D ⥤ C) [A.Additive] [A.Linear k] [B.Additive] [B.Linear k]
+    [∀ i : D, HasRightDual (B.obj i)]
     [PreservesFiniteColimits A]
 
 include k in
@@ -76,8 +77,13 @@ theorem finite_universal : Nonempty (Universal A B) := by
     exact coequalizer.π_desc _ _
 
 /-- Any right exact linear functor on a finite abelian category has
-the required universal centralizer in a rigid abelian tensor category. -/
-def finiteRelative [LeftRigidCategory C] [PreservesFiniteColimits B] : Relative B :=
+the required universal centralizer if its values admit right duals and
+left tensoring in the target preserves finite colimits. -/
+def finiteRelativeOfRightExact [∀ X : C, PreservesFiniteColimits (tensorLeft X)] [PreservesFiniteColimits B] : Relative B :=
   fun X => (finite_universal k (B ⋙ tensorLeft X) B).some
+
+/-- In a rigid target the exactness of left tensoring is automatic. -/
+def finiteRelative [LeftRigidCategory C] [PreservesFiniteColimits B] : Relative B :=
+  finiteRelativeOfRightExact k B
 
 end CatLib.HopfDouble

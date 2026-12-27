@@ -26,8 +26,8 @@ attribute [local instance] Abelian.hasFiniteBiproducts ClosedSimpleClasses.fusio
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 650000
 
-variable {k : Type*} {l : Type} [Field k] [Field l] [IsAlgClosed k] [IsAlgClosed l]
-    {C : Type*} {D : Type 1} [Category* C] [Category.{0} D]
+variable {k l : Type*} [Field k] [Field l] [IsAlgClosed k] [IsAlgClosed l]
+    {C D : Type*} [Category* C] [Category* D]
     [BraidedFusionCategory k C] [BraidedFusionCategory l D] (r : CommonBraidedForm k l C D)
 
 /-- Pull back a fusion subcategory along the correspondence of simples. -/

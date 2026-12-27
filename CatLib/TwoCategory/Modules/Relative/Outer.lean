@@ -16,19 +16,19 @@ remaining balancing squares are the balancedness of the comparison maps.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FiniteSemisimpleBimoduleCategory
+namespace CatLib.FiniteBimoduleCategory
 open CategoryTheory MonoidalCategory MonoidalOpposite
 open scoped CategoryTheory.Prod MonoidalLeftAction MonoidalRightAction
 open Functor.LaxLeftLinear Functor.LaxRightLinear
 attribute [local instance] endofunctorMonoidalCategory MonoidalLeftAction.monoidalOppositeLeftAction
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
-universe u
-variable {k : Type u} [Field k]
-    {C D E : Type (u+1)} [Category.{u} C] [Category.{u} D] [Category.{u} E]
-    [FusionCategory k C] [FusionCategory k D] [FusionCategory k E]
-    {M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D}
-    {N : FiniteSemisimpleBimoduleCategory.{u+1,u} k D E}
+universe u z
+variable {k : Type*} [Field k]
+    {C D E : Type z} [Category.{u} C] [Category.{u} D] [Category.{u} E]
+    [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k D] [FiniteMultitensorCategory k E]
+    {M : FiniteBimoduleCategory.{max u z,u} k C D}
+    {N : FiniteBimoduleCategory.{max u z,u} k D E}
 
 namespace BalancedProduct
 variable (S : M.BalancedProduct N)
@@ -37,7 +37,7 @@ local notation "B" => S.model.tensor.obj
 local notation "J" => S.model.endProduct
 local notation "L" => leftPair M N
 local notation "R" => rightPair M N
-local notation "P" => S.space.carrier
+local notation "P" => S.carrier
 
 theorem interchange (X : C) (m : M.carrier) (n : N.carrier) (Y : E) :
     μₗ (MonoidalRightAction.actionRight (P) Y) X ((B).toFunctor.obj (m,n)) ≫
@@ -107,16 +107,43 @@ def outer : (B).OuterActions C E where
   balance_right := S.balanceRight
 
 /-- The chosen balanced product with all its outer equivariance data. -/
-def tensor : BimoduleTensorProduct.{u,u+1} k C D E M.carrier N.carrier S.toBimodule.carrier where
+def tensor : BimoduleTensorProduct.{u,max u z} k C D E M.carrier N.carrier S.toBimodule.carrier where
   toRelativeDeligneTensorProduct := S.model
   outer := S.outer
 
 end BalancedProduct
 
 /-- The canonical bimodule pairing exhibiting the relative product. -/
-def relativeTensor [IsAlgClosed k] [CharZero k] (M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D)
-    (N : FiniteSemisimpleBimoduleCategory.{u+1,u} k D E) :
-    BimoduleTensorProduct.{u,u+1} k C D E M.carrier N.carrier (M.relativeProduct N).carrier :=
+def relativeTensor (M : FiniteBimoduleCategory.{max u z,u} k C D)
+    (N : FiniteBimoduleCategory.{max u z,u} k D E) :
+    BimoduleTensorProduct.{u,max u z} k C D E M.carrier N.carrier (M.relativeProduct N).carrier :=
+  (M.balancedProduct N).tensor
+
+end CatLib.FiniteBimoduleCategory
+
+namespace CatLib.FiniteSemisimpleBimoduleCategory
+open CategoryTheory MonoidalCategory MonoidalOpposite
+open scoped CategoryTheory.Prod MonoidalLeftAction MonoidalRightAction
+open Functor.LaxLeftLinear Functor.LaxRightLinear
+attribute [local instance] endofunctorMonoidalCategory MonoidalLeftAction.monoidalOppositeLeftAction
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1200000
+universe u z
+variable {k : Type*} [Field k]
+    {C D E : Type z} [Category.{u} C] [Category.{u} D] [Category.{u} E]
+    [MultifusionCategory k C] [MultifusionCategory k D] [MultifusionCategory k E]
+    {M : FiniteSemisimpleBimoduleCategory.{max u z,u} k C D}
+    {N : FiniteSemisimpleBimoduleCategory.{max u z,u} k D E}
+
+/-- The linear tensor of semisimple models has the same exterior actions. -/
+def BalancedProduct.tensor (S : M.BalancedProduct N) :
+    BimoduleTensorProduct.{u,max u z} k C D E M.carrier N.carrier S.toBimodule.carrier :=
+  S.toFinite.tensor
+
+/-- The canonical bimodule pairing exhibiting the relative product. -/
+def relativeTensor [IsAlgClosed k] [CharZero k] (M : FiniteSemisimpleBimoduleCategory.{max u z,u} k C D)
+    (N : FiniteSemisimpleBimoduleCategory.{max u z,u} k D E) :
+    BimoduleTensorProduct.{u,max u z} k C D E M.carrier N.carrier (M.relativeProduct N).carrier :=
   (M.balancedProduct N).tensor
 
 end CatLib.FiniteSemisimpleBimoduleCategory

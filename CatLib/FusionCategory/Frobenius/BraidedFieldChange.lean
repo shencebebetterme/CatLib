@@ -25,9 +25,10 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096
 
-variable {k : Type} [Field k] [CharZero k]
-    {K : IntermediateField ℚ k} {B C : Type 1}
-    [Category.{0} B] [Category.{0} C] [FusionCategory K B] [FusionCategory k C]
+universe u
+variable {k : Type u} [Field k] [CharZero k]
+    {K : IntermediateField ℚ k} {B C : Type (u+1)}
+    [Category.{u} B] [Category.{u} C] [FusionCategory K B] [FusionCategory k C]
     {J : B ⥤ C} (h : IsScalarExtension K J) (σ : k ≃ₐ[K] k)
 
 local notation "D" => ScalarExtension K k B

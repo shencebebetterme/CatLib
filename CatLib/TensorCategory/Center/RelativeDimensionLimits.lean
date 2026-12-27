@@ -46,17 +46,19 @@ def diagramCrossing (U : C) :
     (A ⋙ forget F) ⋙ tensorRight (F.obj U) ≅ (A ⋙ forget F) ⋙ tensorLeft (F.obj U) :=
   NatIso.ofComponents (fun j => (A.obj j).2.β U) fun f => (A.map f).comm U
 
-variable [RigidCategory D] (c : Cone (A ⋙ forget F)) (h : IsLimit c)
+variable (c : Cone (A ⋙ forget F)) (h : IsLimit c)
 
 /-- Left multiplication carries the underlying limit to a limit. -/
-def leftLimit (U : D) : IsLimit ((tensorLeft U).mapCone c) := by
+def leftLimit (U : D) [HasRightDual U] : IsLimit ((tensorLeft U).mapCone c) := by
   let := (tensorLeftAdjunction U Uᘁ).isRightAdjoint
   exact isLimitOfPreserves (tensorLeft U) h
 
 /-- Right multiplication carries the underlying limit to a limit. -/
-def rightLimit (U : D) : IsLimit ((tensorRight U).mapCone c) := by
+def rightLimit (U : D) [HasLeftDual U] : IsLimit ((tensorRight U).mapCone c) := by
   let := (tensorRightAdjunction (ᘁU) U).isRightAdjoint
   exact isLimitOfPreserves (tensorRight U) h
+
+variable [∀ X : C, HasLeftDual (F.obj X)] [∀ X : C, HasRightDual (F.obj X)]
 
 /-- The relative crossing on the point of the limit cone. -/
 def limitCrossing (U : C) : c.pt ⊗ F.obj U ≅ F.obj U ⊗ c.pt :=

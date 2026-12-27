@@ -23,8 +23,9 @@ open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts ClosedSimpleClasses.fusionCategory
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
-variable {k l : Type} [Field k] [Field l] [IsAlgClosed k] [IsAlgClosed l]
-    {C D : Type 1} [Category.{0} C] [Category.{0} D]
+section
+variable {k l : Type*} [Field k] [Field l] [IsAlgClosed k] [IsAlgClosed l]
+    {C D : Type*} [Category* C] [Category* D]
     [BraidedFusionCategory k C] [BraidedFusionCategory l D]
 
 theorem CommonBraidedForm.pull_center (r : CommonBraidedForm k l C D) :
@@ -53,6 +54,14 @@ theorem SuperCenter.center_dimension [Fintype (SimpleClass C)] (s : SuperCenter 
     rw [s.transparent]
     exact ⟨fun h X => h X trivial,fun h X _ => h X⟩
   rw [eq,FusionImage.fpDim,SVec.globalFPDim]
+
+end
+
+variable {k l : Type} [Field k] [Field l] [IsAlgClosed k] [IsAlgClosed l]
+    {C D : Type 1} [Category.{0} C] [Category.{0} D]
+    [BraidedFusionCategory k C] [BraidedFusionCategory l D]
+
+variable [CharZero k]
 
 /-- A center of dimension two is either a transparent copy of sVec or
 is itself Tannakian. -/

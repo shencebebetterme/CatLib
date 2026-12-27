@@ -33,7 +33,7 @@ def joined (B : D) : Family ((U ⋙ tensorLeft X) ⋙ tensorRight (U.obj B)) U
     change (X ◁ U.map f) ▷ U.obj B ≫ _ = (_ ≫ _ ≫ _) ≫ U.map f ▷ _
     rw [r_left_assoc,P.part_nat_assoc,l_left,assoc,assoc]
 
-variable [RightRigidCategory C]
+variable [∀ A : D, HasRightDual (U.obj A)]
 
 def crossing (B : D) : (P X).obj ⊗ U.obj B ⟶ U.obj B ⊗ (P X).obj :=
   ((P X).tensor (U.obj B)).desc (P.joined X B)
@@ -44,8 +44,8 @@ theorem cross (A B : D) :
       r U X A B ≫ (P X).part.app (A ⊗ B) ≫ l U A B (P X).obj :=
   (assoc _ _ _).symm.trans (((P X).tensor (U.obj B)).fac (P.joined X B) A)
 
-omit [MonoidalCategory D] [U.Monoidal] in
-theorem tensor_ext {Y Z : C} {f g : (P X).obj ⊗ Y ⟶ Z}
+omit [MonoidalCategory D] [U.Monoidal] [∀ A : D, HasRightDual (U.obj A)] in
+theorem tensor_ext {Y Z : C} [HasRightDual Y] {f g : (P X).obj ⊗ Y ⟶ Z}
     (h : ∀ A, (P X).part.app A ▷ Y ≫ (α_ _ _ _).hom ≫ U.obj A ◁ f =
       (P X).part.app A ▷ Y ≫ (α_ _ _ _).hom ≫ U.obj A ◁ g) : f = g := by
   apply ((P X).tensor Y).hom_ext

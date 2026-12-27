@@ -24,7 +24,7 @@ namespace CatLib
 open CategoryTheory MonoidalCategory MonoidalOpposite MonoidalLeftAction Limits
 set_option backward.isDefEq.respectTransparency false
 universe u v w uN vN vD uD
-variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] {C : Type u} [Category.{v} C] [FusionCategory k C]
+variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] {C : Type u} [Category.{v} C] [MultifusionCategory k C]
 
 attribute [local instance] Abelian.hasFiniteBiproducts
 

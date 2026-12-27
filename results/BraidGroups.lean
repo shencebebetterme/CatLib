@@ -47,3 +47,16 @@ open CatLib
 #check CatLib.LawrenceKrammer.isIrreducible_and_summand_bmw
 #check CatLib.BMW.exists_isMarkovFamily_complex
 #check CatLib.YangBaxter.EnhancedYangBaxterOperator.invariant_eq_of_markovEquiv
+
+-- Traces on the BMW and Hecke towers
+#check CatLib.BMWAlgebra.existsUnique_markovTrace
+#check CatLib.BMWAlgebra.IsMarkovFamily.invariant_eq_of_markovEquiv
+#check CatLib.Homfly.SkeinAlgebra.exists_positive_markovTrace
+#check CatLib.HeckeAlgebra.ocneanuInvariant_eq_of_markovEquiv
+#check CatLib.HeckeAlgebra.ocneanuInvariant_skein
+
+-- Positivity, simple modules and branching at roots of unity
+#check CatLib.HeckeAlgebra.markovTrace_positive_of_root
+#check CatLib.HeckeAlgebra.Wenzl.reducedTrace_faithful
+#check CatLib.HeckeAlgebra.Wenzl.existsUnique_simple
+#check CatLib.HeckeAlgebra.Wenzl.exists_restriction

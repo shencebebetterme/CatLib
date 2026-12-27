@@ -5,6 +5,7 @@ Created: 2026-12-14 22:27:14 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.Module.FiniteBimoduleCategory
 public import CatLib.FusionCategory.Morita.RightTranslations
 public import Mathlib.CategoryTheory.Monoidal.Action.Opposites
 
@@ -87,9 +88,9 @@ interchange isomorphism. -/
 
 end BimoduleCategory
 
-namespace FiniteSemisimpleBimoduleCategory
+namespace FiniteBimoduleCategory
 variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
-    [FusionCategory k C] [FusionCategory k D] (M : FiniteSemisimpleBimoduleCategory k C D)
+    [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k D] (M : FiniteBimoduleCategory k C D)
 
 /-- Left translation by `X` commutes with the right action and preserves
 finite colimits. Composition of translations reverses the tensor order. -/
@@ -101,5 +102,5 @@ instance : M.exactLeftTranslations.Monoidal :=
   monoidalLift (rightExactModuleFunctor Dᴹᵒᵖ M.carrier M.carrier k)
     M.bimodule.flip.rightTranslations (fun X => M.leftBy X.unmop)
 
-end FiniteSemisimpleBimoduleCategory
+end FiniteBimoduleCategory
 end CatLib

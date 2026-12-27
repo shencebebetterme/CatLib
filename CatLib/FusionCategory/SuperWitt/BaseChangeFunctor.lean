@@ -26,8 +26,8 @@ open scoped Classical TensorProduct
 attribute [local instance] Abelian.hasFiniteBiproducts ScalarExtension.linear
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
-variable {K L : Type} [Field K] [Field L] [IsAlgClosed K] [IsAlgClosed L]
-    {B C : Type 1} [Category.{0} B] [Category.{0} C]
+variable {K L : Type*} [Field K] [Field L] [IsAlgClosed K] [IsAlgClosed L]
+    {B C : Type*} [Category* B] [Category* C]
     [BraidedFusionCategory K B] [BraidedFusionCategory L C]
 
 namespace BraidedBaseChange
@@ -92,7 +92,8 @@ end BraidedBaseChange
 
 open FusionCenter
 attribute [local instance] ClosedSimpleClasses.fusionCategory
-variable [CharZero K] [CharZero L]
+variable {L : Type} [Field L] [IsAlgClosed L] [CharZero K] [CharZero L]
+    {C : Type 1} [Category.{0} C] [BraidedFusionCategory L C]
 
 /-- A transparent odd line of Drinfeld dimension `−1` rules out the
 Tannakian alternative after a change of field. -/

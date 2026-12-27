@@ -24,7 +24,7 @@ is the linear map `End (W ⊗ V) → End W` with `f ⊗ g ↦ tr g • f`.
 * `CatLib.YangBaxter.endTensorEndAlgEquiv`: the algebra isomorphism `End W ⊗ End V ≃ End (W ⊗ V)`.
 * `CatLib.YangBaxter.partialTraceRight`: the partial trace `End (W ⊗ V) → End W`.
 
-Its values and first properties are in `CatLib.Lemmas.CatLib.YangBaxter.PartialTrace`.
+Its values and first properties are in `CatLib.LinearAlgebra.YangBaxter.PartialTrace`.
 -/
 
 open TensorProduct

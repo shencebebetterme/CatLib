@@ -7,7 +7,7 @@ module
 
 public import CatLib.Modular.AlgebraicGaussSums
 public import CatLib.ModularFunctor.GradedBlowup
-public import CatLib.ModularFunctor.PointedRefinement
+public import CatLib.ModularFunctor.SpinIsometry
 public import CatLib.ModularFunctor.SurfaceInvariants
 public import CatLib.ModularFunctor.TorusSurgery
 public import CatLib.ModularFunctor.CyclicSurgery
@@ -44,3 +44,11 @@ open CatLib CatLib.FusionCenter CatLib.ModularFunctor
 #check GradedSurgery.pointed_decomposition
 #check GradedSurgery.cohomological_decomposition
 #check GradedSurgery.sign_decomposition
+
+-- Integral presentations with isometric torsion pairings and equal free
+-- ranks admit a matching of characteristic degrees preserving the scalar.
+#check Matrix.PresentsLinkingPairing.stable_congruence
+#check GradedSurgery.surgerySector_congruence
+#check GradedSurgery.surgerySector_stabilization
+#check GradedSurgery.match_of_pointed_isometry
+#check GradedSurgery.match_spin_of_isometry

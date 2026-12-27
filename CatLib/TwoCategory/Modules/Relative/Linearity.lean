@@ -10,7 +10,7 @@ public import CatLib.TwoCategory.Modules.Relative.Translations
 public import CatLib.TwoCategory.Modules.Relative.Actions
 public import CatLib.TensorCategory.Module.RelativeDeligneComposition
 
-/-! # The induced outer actions on a finite semisimple relative product -/
+/-! # The induced outer actions on a finite relative product -/
 
 @[expose] public section
 noncomputable section
@@ -20,14 +20,14 @@ open scoped CategoryTheory.Prod MonoidalLeftAction MonoidalRightAction
 attribute [local instance] endofunctorMonoidalCategory MonoidalLeftAction.monoidalOppositeLeftAction
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
-universe u
+universe u z
 
 namespace RelativeDeligneTensorProduct
-variable {k : Type u} [Field k] {D A M N P : Type (u+1)} [Category.{u} D] [Category.{u} A]
-    [Category.{u} M] [Category.{u} N] [Category.{u} P] [MonoidalCategory D] [FusionCategory k A]
+variable {k : Type*} [Field k] {D A : Type z} {M N P : Type (max u z)} [Category.{u} D] [Category.{u} A]
+    [Category.{u} M] [Category.{u} N] [Category.{u} P] [MonoidalCategory D] [MultifusionCategory k A]
     [MonoidalRightAction D M] [MonoidalLeftAction D N] [Abelian M] [Abelian N] [Abelian P]
     [Linear k M] [Linear k N] [Linear k P]
-    (T : RelativeDeligneTensorProduct.{u,u+1} (C := D) (M := M) (N := N) (P := P) k)
+    (T : RelativeDeligneTensorProduct.{u,max u z} (C := D) (M := M) (N := N) (P := P) k)
 
 local notation "B" => T.tensor.obj.toFunctor
 
@@ -65,26 +65,26 @@ theorem exactAt (F : A ⥤ P ⥤ P) (hF : ∀ X, rightExactLinear k P P (F.obj X
 
 end RelativeDeligneTensorProduct
 
-namespace FiniteSemisimpleBimoduleCategory
-variable {k : Type u} [Field k]
-    {C D E : Type (u+1)} [Category.{u} C] [Category.{u} D] [Category.{u} E]
-    [FusionCategory k C] [FusionCategory k D] [FusionCategory k E]
-    {M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D}
-    {N : FiniteSemisimpleBimoduleCategory.{u+1,u} k D E}
+namespace FiniteBimoduleCategory
+variable {k : Type*} [Field k]
+    {C D E : Type z} [Category.{u} C] [Category.{u} D] [Category.{u} E]
+    [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k D] [FiniteMultitensorCategory k E]
+    {M : FiniteBimoduleCategory.{max u z,u} k C D}
+    {N : FiniteBimoduleCategory.{max u z,u} k D E}
 
 namespace BalancedProduct
 variable (S : M.BalancedProduct N)
-local notation "P" => S.space.carrier
+local notation "P" => S.carrier
 local notation "T" => S.model
 
 /-- The pair of endofunctors acting by `X` on the left and trivially on the right. -/
-abbrev leftPair (M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D)
-    (N : FiniteSemisimpleBimoduleCategory.{u+1,u} k D E) :=
+abbrev leftPair (M : FiniteBimoduleCategory.{max u z,u} k C D)
+    (N : FiniteBimoduleCategory.{max u z,u} k D E) :=
   M.exactLeftTranslations ⋙ Prod.sectL _ (𝟙_ (RightExactModuleFunctor D N.carrier N.carrier k))
 
 /-- The pair of endofunctors acting by `Y` on the right and trivially on the left. -/
-abbrev rightPair (M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D)
-    (N : FiniteSemisimpleBimoduleCategory.{u+1,u} k D E) :=
+abbrev rightPair (M : FiniteBimoduleCategory.{max u z,u} k C D)
+    (N : FiniteBimoduleCategory.{max u z,u} k D E) :=
   N.exactTranslations ⋙ Prod.sectR (𝟙_ (RightExactModuleFunctor Dᴹᵒᵖ M.carrier M.carrier k)) _
 
 /-- The two induced actions commute by monoidality of the relative tensor product. -/
@@ -101,7 +101,7 @@ instance rightAction : MonoidalRightAction E (P) :=
 instance bimodule : BimoduleCategory C E (P) := S.commuting.bimodule
 
 theorem leftAt (p : P) : rightExactLinear k C (P) (MonoidalLeftAction.actionRight C p) :=
-  (T).exactAt (MonoidalLeftAction.curriedAction C (P))
+  (T).exactAt_of_pure (MonoidalLeftAction.curriedAction C (P))
     (fun X => (T).endProduct_exact ((leftPair M N).obj (mop X)))
     (fun m n => MonoidalLeftAction.actionRight C m ⋙ (T).tensor.obj.first n)
     (fun m n => rightExactLinear_comp k (P) (M.leftAt m) ((T).tensor.property.1 n))
@@ -109,28 +109,51 @@ theorem leftAt (p : P) : rightExactLinear k C (P) (MonoidalLeftAction.actionRigh
     (fun f m n => (T).endMap_app ((leftPair M N).map f.mop) m n) p
 
 theorem rightAt (p : P) : rightExactLinear k E (P) (MonoidalRightAction.actionLeft E p) :=
-  (T).exactAt (MonoidalRightAction.curriedAction E (P))
+  (T).exactAt_of_pure (MonoidalRightAction.curriedAction E (P))
     (fun Y => (T).endProduct_exact ((rightPair M N).obj Y))
     (fun m n => MonoidalRightAction.actionLeft E n ⋙ (T).tensor.obj.second m)
     (fun m n => rightExactLinear_comp k (P) (N.rightAt n) ((T).tensor.property.2 m))
     (fun Y m n => (T).pureIso ((rightPair M N).obj Y) m n)
     (fun f m n => (T).endMap_app ((rightPair M N).map f) m n) p
 
-/-- Equip a balanced product with its outer actions. -/
-def toBimodule : FiniteSemisimpleBimoduleCategory.{u+1,u} k C E where
-  carrier := P
-  semisimple := S.space.semisimple
-  leftAt := S.leftAt
-  rightAt := S.rightAt
-  leftBy X := (T).endProduct_exact ((leftPair M N).obj (mop X))
-  rightBy Y := (T).endProduct_exact ((rightPair M N).obj Y)
+/-- Equip the chosen model with both linear module structures. -/
+def toBimodule : FiniteBimoduleCategory.{max u z,u} k C E :=
+  .ofRightExact k C E (P) S.leftAt S.rightAt
+    (fun X => (T).endProduct_exact ((leftPair M N).obj (mop X)))
+    (fun Y => (T).endProduct_exact ((rightPair M N).obj Y))
 
 end BalancedProduct
 
+/-- The relative Deligne product of finite bimodule categories. -/
+def relativeProduct (M : FiniteBimoduleCategory.{max u z,u} k C D)
+    (N : FiniteBimoduleCategory.{max u z,u} k D E) :
+    FiniteBimoduleCategory.{max u z,u} k C E :=
+  (M.balancedProduct N).toBimodule
+
+end FiniteBimoduleCategory
+
+namespace FiniteSemisimpleBimoduleCategory
+variable {k : Type*} [Field k]
+    {C D E : Type z} [Category.{u} C] [Category.{u} D] [Category.{u} E]
+    [MultifusionCategory k C] [MultifusionCategory k D] [MultifusionCategory k E]
+    {M : FiniteSemisimpleBimoduleCategory.{max u z,u} k C D}
+    {N : FiniteSemisimpleBimoduleCategory.{max u z,u} k D E}
+
+
+/-- The induced outer actions on the finite semisimple model. -/
+def BalancedProduct.toBimodule (S : M.BalancedProduct N) :
+    FiniteSemisimpleBimoduleCategory.{max u z,u} k C E where
+  carrier := S.toFinite.toBimodule.carrier
+  semisimple := S.space.semisimple
+  leftAt := S.toFinite.toBimodule.leftAt
+  rightAt := S.toFinite.toBimodule.rightAt
+  leftBy := S.toFinite.toBimodule.leftBy
+  rightBy := S.toFinite.toBimodule.rightBy
+
 /-- The relative Deligne product of finite semisimple bimodule categories. -/
-def relativeProduct [IsAlgClosed k] [CharZero k] (M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D)
-    (N : FiniteSemisimpleBimoduleCategory.{u+1,u} k D E) :
-    FiniteSemisimpleBimoduleCategory.{u+1,u} k C E :=
+def relativeProduct [IsAlgClosed k] [CharZero k] (M : FiniteSemisimpleBimoduleCategory.{max u z,u} k C D)
+    (N : FiniteSemisimpleBimoduleCategory.{max u z,u} k D E) :
+    FiniteSemisimpleBimoduleCategory.{max u z,u} k C E :=
   (M.balancedProduct N).toBimodule
 
 end FiniteSemisimpleBimoduleCategory

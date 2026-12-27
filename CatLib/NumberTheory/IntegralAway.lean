@@ -40,6 +40,21 @@ def integralAway (d : ℕ) : Subalgebra ℤ ℂ where
 theorem mem_integralAway {x : ℂ} (d : ℕ) (h : IsIntegral ℤ x) : x ∈ integralAway d :=
   ⟨0,by simpa using h⟩
 
+/-- For a finite set of elements integral away from `N`, one power `N^m`
+clears all denominators simultaneously. -/
+theorem uniform_power_of_finite_integralAway {N : ℕ} {s : Set ℂ} (hs : s.Finite)
+    (h : ∀ x ∈ s, x ∈ integralAway N) :
+    ∃ m : ℕ, ∀ x ∈ s, IsIntegral ℤ ((N : ℂ)^m * x) := by
+  let := hs.fintype
+  have den (x : s) : ∃ m : ℕ, IsIntegral ℤ ((N : ℂ)^m * (x : ℂ)) := h x.val x.property
+  choose q hq using den
+  let m := ∑ x : s, q x
+  refine ⟨m,fun x hx => ?_⟩
+  let y : s := ⟨x,hx⟩
+  have le : q y ≤ m := Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ _)
+  rw [← Nat.sub_add_cancel le,pow_add,mul_assoc]
+  exact ((isIntegral_natCast (R := ℤ) (B := ℂ) N).pow _).mul (hq y)
+
 /-- A prime outside the denominator support is a nonunit in any such subring.
 Indeed `p⁻¹ ∈ T` would imply `p ∣ d ^ m`. -/
 theorem nonunit_of_le_integralAway {d p : ℕ} {T : Subalgebra ℤ ℂ}

@@ -5,7 +5,7 @@ Created: 2026-12-12 15:30:50 +08:00
 -/
 module
 
-public import CatLib.TensorCategory.Module.DiagonalCenterEquivalence
+public import CatLib.TensorCategory.Center.Indecomposable
 public import CatLib.TensorCategory.Module.ExactPairDominant
 public import CatLib.TensorCategory.Module.MultifusionSandwichFunctor
 public import CatLib.FusionCategory.SemisimpleDual
@@ -42,16 +42,6 @@ theorem IsDominant.reversed_comp {C D P : Type*} [Category* C] [Category* D] [Ca
   exact ⟨E.objPreimage (mop X), mop W, (mopFunctor D).map i ≫ e.inv,
     (mopFunctor D).map p, mono_comp ((mopFunctor D).map i) _, inferInstanceAs
       (Epi ((mopFunctor D).map p))⟩
-
-/-- A nonzero unit in a multifusion category has a simple summand. -/
-theorem exists_simple_unit_retract (k : Type*) [Field k] {B : Type*} [Category* B]
-    [MultifusionCategory k B] (nonzero : ¬ IsZero (𝟙_ B)) :
-    ∃ (U : B) (_ : Simple U), Nonempty (Retract U (𝟙_ B)) := by
-  obtain ⟨U,s,i,mi⟩ := (LocallyFinite.finite_length (k := k) _).exists_simple_mono nonzero
-  have ss : IsFiniteSemisimple (𝟙_ B) := IsMultifusionCategory.semisimple k _
-  obtain ⟨r,hr⟩ := ss.simple_map_retract
-    (show i ≠ 0 from fun z => Simple.not_isZero U (IsZero.of_mono_eq_zero i z))
-  exact ⟨U,s,⟨⟨i,r,hr⟩⟩⟩
 
 universe u v w
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]

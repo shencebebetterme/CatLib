@@ -511,7 +511,7 @@ end CatLib.BMW
 /-!
 # The Yang–Baxter equation for the one-step extension: the new lowest index
 
-The Yang–Baxter equation for the extended braiding of `CatLib.Lemmas.CatLib.BMW.Extend`, in the case
+The Yang–Baxter equation for the extended braiding of `CatLib.BraidGroup.BMW.Extend`, in the case
 where the first upper index is the new lowest index. The proof is a case analysis over the blocks of
 the five other indices; the cases in which the total weight is not preserved are trivial.
 -/
@@ -564,7 +564,7 @@ end CatLib.BMW
 /-!
 # The Yang–Baxter equation for the one-step extension: an old index
 
-The Yang–Baxter equation for the extended braiding of `CatLib.Lemmas.CatLib.BMW.Extend`, in the case
+The Yang–Baxter equation for the extended braiding of `CatLib.BraidGroup.BMW.Extend`, in the case
 where the first upper index is an old index. The proof is a case analysis over the blocks of
 the five other indices; the cases in which the total weight is not preserved are trivial.
 -/
@@ -617,7 +617,7 @@ end CatLib.BMW
 /-!
 # The Yang–Baxter equation for the one-step extension: the new highest index
 
-The Yang–Baxter equation for the extended braiding of `CatLib.Lemmas.CatLib.BMW.Extend`, in the case
+The Yang–Baxter equation for the extended braiding of `CatLib.BraidGroup.BMW.Extend`, in the case
 where the first upper index is the new highest index. The proof is a case analysis over the
 blocks of the five other indices; the cases in which the total weight is not preserved are
 trivial.
@@ -671,7 +671,7 @@ end CatLib.BMW
 /-!
 # Families of Birman–Murakami–Wenzl braiding data
 
-The one-step extension of `CatLib.Lemmas.CatLib.BMW.Extend` is again a braiding datum,
+The one-step extension of `CatLib.BraidGroup.BMW.Extend` is again a braiding datum,
 `CatLib.BMW.Datum.extend`. Starting from the trivial datum on a one-element index type, or from one
 of the two data on the empty index type, and iterating, we obtain for every `m` a datum whose
 twist parameter is `q ^ (2 * m)`, `q ^ (2 * m - 1)` or `- q ^ (2 * m + 1)`; these are the

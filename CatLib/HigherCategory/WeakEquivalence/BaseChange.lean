@@ -33,7 +33,7 @@ theorem exists_deformation_retraction_of_anodyne [SSet.KanComplex Y] [SSet.KanCo
   let r : N ⟶ Y := sq.lift
   have hr : j ≫ r = 𝟙 Y := sq.fac_left
   let e : (Δ[0] : SSet.{u}) ⟶ (ihom Y).obj N := homVertexEquiv j
-  obtain ⟨φ, hφ⟩ := BoundaryColimit.exists_desc_one
+  obtain ⟨φ, hφ⟩ := SSet.boundary.exists_desc_one
     ![homVertexEquiv (r ≫ j), homVertexEquiv (𝟙 N)]
   have := rlp_monomorphisms_pre_app hj (Z := N) inferInstance
     (∂Δ[1] : SSet.Subcomplex (Δ[1] : SSet.{u})).ι (inferInstanceAs (Mono _))

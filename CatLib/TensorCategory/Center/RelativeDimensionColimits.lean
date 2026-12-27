@@ -23,19 +23,21 @@ open CategoryTheory MonoidalCategory Limits RelativeHalfBraiding
 set_option backward.isDefEq.respectTransparency false
 
 variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C]
-    [MonoidalCategory D] {F : C ⥤ D} [F.Monoidal] [RigidCategory D]
+    [MonoidalCategory D] {F : C ⥤ D} [F.Monoidal]
     {J : Type*} [Category* J] (A : J ⥤ RelativeCenter F)
     (c : Cocone (A ⋙ forget F)) (h : IsColimit c)
 
 /-- Left multiplication carries the underlying colimit to a colimit. -/
-def leftColimit (U : D) : IsColimit ((tensorLeft U).mapCocone c) := by
+def leftColimit (U : D) [HasLeftDual U] : IsColimit ((tensorLeft U).mapCocone c) := by
   let := (tensorLeftAdjunction (ᘁU) U).isLeftAdjoint
   exact isColimitOfPreserves (tensorLeft U) h
 
 /-- Right multiplication carries the underlying colimit to a colimit. -/
-def rightColimit (U : D) : IsColimit ((tensorRight U).mapCocone c) := by
+def rightColimit (U : D) [HasRightDual U] : IsColimit ((tensorRight U).mapCocone c) := by
   let := (tensorRightAdjunction U (Uᘁ)).isLeftAdjoint
   exact isColimitOfPreserves (tensorRight U) h
+
+variable [∀ X : C, HasLeftDual (F.obj X)] [∀ X : C, HasRightDual (F.obj X)]
 
 /-- The crossing on the colimit of the underlying diagram. -/
 def colimitCrossing (U : C) : c.pt ⊗ F.obj U ≅ F.obj U ⊗ c.pt :=
@@ -62,6 +64,7 @@ def colimitHalfBraiding : RelativeHalfBraiding F c.pt where
     suffices eq : c.pt ◁ (Functor.Monoidal.μIso F U V).hom ≫ (colimitCrossing A c h (U ⊗ V)).hom =
         (crossTests (colimitCrossing A c h U) (colimitCrossing A c h V)).hom ≫
           (Functor.Monoidal.μIso F U V).hom ▷ c.pt by simpa [crossTests] using eq
+    let := hasRightDualTensor (X := F.obj U) (Y := F.obj V)
     apply (rightColimit A c h (F.obj U ⊗ F.obj V)).hom_ext
     intro j
     change c.ι.app j ▷ (F.obj U ⊗ F.obj V) ≫ _ = c.ι.app j ▷ (F.obj U ⊗ F.obj V) ≫ _

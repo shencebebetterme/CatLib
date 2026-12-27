@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Grading.CharacterRealization
 public import CatLib.Modular.PositiveTwist
+public import CatLib.FusionCategory.Pointed.BraidedQuadratic
 
 /-! # The neutral component and twists of lifted characters
 
@@ -37,9 +38,9 @@ theorem characterObject_invertible (χ : G →* kˣ) :
 
 theorem characterObject_tensor (χ ψ : G →* kˣ) :
     Nonempty (γ.characterObject nd χ ⊗ γ.characterObject nd ψ ≅ γ.characterObject nd (χ * ψ)) := by
-  apply toSkeleton_eq_toSkeleton_iff.mp
-  simp only [characterObject, Skeleton.toSkeleton_tensorObj, toSkeleton_fromSkeleton_obj, map_mul,
-    Units.val_mul]
+  unfold characterObject
+  rw [map_mul]
+  exact ⟨PointedBraiding.pair _ _⟩
 
 variable (r : RibbonStructure C) {c : G}
   (ht : ∀ χ : G →* kˣ, r.θ.hom.app (γ.characterObject nd χ) =

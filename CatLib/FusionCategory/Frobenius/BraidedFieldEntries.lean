@@ -28,12 +28,13 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxSize 4096
 
-variable {k : Type} [Field k] [CharZero k] [IsAlgClosed k]
-    {K : IntermediateField ℚ k} {B C : Type 1}
-    [Category.{0} C] [BraidedFusionCategory k C]
+universe u
+variable {k : Type u} [Field k] [CharZero k] [IsAlgClosed k]
+    {K : IntermediateField ℚ k} {B C : Type (u+1)}
+    [Category.{u} C] [BraidedFusionCategory k C]
 
 section
-variable [Category.{0} B] [FusionCategory K B]
+variable [Category.{u} B] [FusionCategory K B]
     {J : B ⥤ C} [J.Monoidal] (h : IsScalarExtension K J)
 local notation "D" => ScalarExtension K k B
 local notation "L" => ScalarExtension.of K k B
@@ -41,7 +42,7 @@ local notation "L" => ScalarExtension.of K k B
 include h in
 /-- A coefficient obtained by closing both sides of a crossing
 with morphisms of the split form has finite Galois orbit. -/
-theorem finite_entry {I : Type} [Finite I] (d : SchurGenerators K I B) (X Y U : B)
+theorem finite_entry {I : Type u} [Finite I] (d : SchurGenerators K I B) (X Y U : B)
     (f : U ⟶ X ⊗ Y) (g : Y ⊗ X ⟶ U) (s : k) (hn : 𝟙 (J.obj U) ≠ 0)
     (hs : J.map f ≫ (μIso J X Y).inv ≫ (β_ (J.obj X) (J.obj Y)).hom ≫
       (μIso J Y X).hom ≫ J.map g = s • 𝟙 (J.obj U)) :
@@ -102,9 +103,9 @@ theorem crossing_scalar (X Y : Framed K C) (i j : SimpleClass C)
   have := FiniteAbelianCategory.finite_simples (k := k) (C := C)
   let := h.fusion
   let := h.forgetMonoidal
-  let e := (equivShrink.{0} (SimpleClass C)).symm
+  let e := (equivShrink.{u} (SimpleClass C)).symm
   let d := Framed.reindex (Framed.generators K C) e
-  let : Finite (Shrink.{0} (SimpleClass C)) := Finite.of_equiv _ e.symm
+  let : Finite (Shrink.{u} (SimpleClass C)) := Finite.of_equiv _ e.symm
   have hz' := finite_entry (Framed.scalarExtension K C) d X Y (Framed.simple K C i) f g z
     (id_nonzero i.rep) (by
       change f.val ≫ 𝟙 _ ≫ (β_ X.obj Y.obj).hom ≫ 𝟙 _ ≫ g.val = _

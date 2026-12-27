@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lemmas/BMW/MarkovFamily, Lemmas/BMW/Finite.
 -/
 module
-
+-- Also adapted from Lemmas/BMW/RingTrace at the same revision.
 public import CatLib.BraidGroup.BMW.Representation
 public import CatLib.BraidGroup.BMW.Basic
 public import Mathlib.RingTheory.Finiteness.Prod
@@ -472,6 +472,91 @@ theorem IsMarkovFamily.ext_of_isUnit {M : Type w} [CommRing M] [Algebra R M]
 
 end LastStrand
 
+section ShiftedRing
+
+variable {R : Type*} [CommRing R] {a z δ : Rˣ} (hδ : (δ : R) = delta a z)
+include hδ
+
+/-- If the loop value is a unit `δ`, a Markov family, read from one strand on, has the properties
+of a Markov trace in the form with the inverse of the loop value. -/
+theorem IsMarkovFamily.shifted_of_unit {τ : ∀ n, CatLib.BMWAlgebra R a z n →ₗ[R] R}
+    (h : IsMarkovFamily a z τ) :
+    τ 1 1 = 1 ∧
+      (∀ (n : ℕ) (x : CatLib.BMWAlgebra R a z (n + 1)),
+        τ (n + 1 + 1) (incl a z (Nat.le_succ (n + 1)) x) = τ (n + 1) x) ∧
+      (∀ (n : ℕ) (x y : CatLib.BMWAlgebra R a z (n + 1)), τ (n + 1) (x * y) = τ (n + 1) (y * x)) ∧
+      (∀ (n : ℕ) (x : CatLib.BMWAlgebra R a z (n + 1)),
+        τ (n + 1 + 1) (incl a z (Nat.le_succ (n + 1)) x *
+            (g a z (Fin.last n) : (CatLib.BMWAlgebra R a z (n + 1 + 1))ˣ)) =
+          (a : R) * (δ⁻¹ : Rˣ) * τ (n + 1) x ∧
+        τ (n + 1 + 1) (incl a z (Nat.le_succ (n + 1)) x *
+            ((g a z (Fin.last n))⁻¹ : (CatLib.BMWAlgebra R a z (n + 1 + 1))ˣ)) =
+          (a⁻¹ : Rˣ) * (δ⁻¹ : Rˣ) * τ (n + 1) x) ∧
+      (∀ (n : ℕ) (x : CatLib.BMWAlgebra R a z (n + 1)),
+        τ (n + 1 + 1) (incl a z (Nat.le_succ (n + 1)) x *
+            (e a z (Fin.last n) : CatLib.BMWAlgebra R a z (n + 1 + 1))) =
+          (δ⁻¹ : Rˣ) * τ (n + 1) x) := by
+  refine ⟨h.one, fun n x => h.tower (n + 1) x, fun n x y => h.comm (n + 1) x y,
+    fun n x => ⟨?_, ?_⟩, fun n x => ?_⟩
+  · have := h.mul_g n x
+    rw [← hδ, smul_eq_mul, smul_eq_mul] at this
+    rw [mul_assoc, mul_left_comm, ← this, Units.inv_mul_cancel_left]
+  · have := h.mul_g_inv n x
+    rw [← hδ, smul_eq_mul, smul_eq_mul] at this
+    rw [mul_assoc, mul_left_comm, ← this, Units.inv_mul_cancel_left]
+  · have := h.mul_e n x
+    rw [← hδ, smul_eq_mul] at this
+    rw [← this, Units.inv_mul_cancel_left]
+
+omit hδ in
+/-- A family of linear maps on the algebras on one strand or more, extended to the algebra on no
+strand through the standard map of the tower. -/
+noncomputable def unshift (tr : ∀ n : ℕ, CatLib.BMWAlgebra R a z (n + 1) →ₗ[R] R) :
+    ∀ n : ℕ, CatLib.BMWAlgebra R a z n →ₗ[R] R
+  | 0 => tr 0 ∘ₗ (incl a z (Nat.le_succ 0)).toLinearMap
+  | n + 1 => tr n
+
+/-- If the loop value is a unit `δ`, a family of linear maps on the algebras on one strand or more
+that has the properties of a Markov trace, in the form with the inverse of the loop value, extends
+to a Markov family. -/
+theorem isMarkovFamily_unshift_of_unit {tr : ∀ n : ℕ, CatLib.BMWAlgebra R a z (n + 1) →ₗ[R] R}
+    (h : tr 0 1 = 1 ∧
+      (∀ (n : ℕ) (x : CatLib.BMWAlgebra R a z (n + 1)),
+        tr (n + 1) (incl a z (Nat.le_succ (n + 1)) x) = tr n x) ∧
+      (∀ (n : ℕ) (x y : CatLib.BMWAlgebra R a z (n + 1)), tr n (x * y) = tr n (y * x)) ∧
+      (∀ (n : ℕ) (x : CatLib.BMWAlgebra R a z (n + 1)),
+        tr (n + 1) (incl a z (Nat.le_succ (n + 1)) x *
+            (g a z (Fin.last n) : (CatLib.BMWAlgebra R a z (n + 1 + 1))ˣ)) =
+          (a : R) * (δ⁻¹ : Rˣ) * tr n x ∧
+        tr (n + 1) (incl a z (Nat.le_succ (n + 1)) x *
+            ((g a z (Fin.last n))⁻¹ : (CatLib.BMWAlgebra R a z (n + 1 + 1))ˣ)) =
+          (a⁻¹ : Rˣ) * (δ⁻¹ : Rˣ) * tr n x) ∧
+      (∀ (n : ℕ) (x : CatLib.BMWAlgebra R a z (n + 1)),
+        tr (n + 1) (incl a z (Nat.le_succ (n + 1)) x *
+            (e a z (Fin.last n) : CatLib.BMWAlgebra R a z (n + 1 + 1))) =
+          (δ⁻¹ : Rˣ) * tr n x)) :
+    IsMarkovFamily a z (unshift tr) := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := h
+  refine ⟨h1, fun n x => ?_, fun n x y => ?_, fun n x => ?_, fun n x => ?_, fun n x => ?_⟩
+  · cases n with
+    | zero => rfl
+    | succ n => exact h2 n x
+  · cases n with
+    | zero =>
+      change tr 0 (incl a z (Nat.le_succ 0) (x * y)) = tr 0 (incl a z (Nat.le_succ 0) (y * x))
+      rw [map_mul (incl a z (Nat.le_succ 0)), map_mul (incl a z (Nat.le_succ 0)), h3]
+    | succ n => exact h3 n x y
+  · change delta a z • tr (n + 1) _ = (a : R) • tr n x
+    rw [(h4 n x).1, ← hδ, smul_eq_mul, smul_eq_mul, mul_left_comm, mul_assoc,
+      Units.inv_mul_cancel_left]
+  · change delta a z • tr (n + 1) _ = ((a⁻¹ : Rˣ) : R) • tr n x
+    rw [(h4 n x).2, ← hδ, smul_eq_mul, smul_eq_mul, mul_left_comm, mul_assoc,
+      Units.inv_mul_cancel_left]
+  · change delta a z • tr (n + 1) _ = tr n x
+    rw [h5 n x, ← hδ, smul_eq_mul, Units.mul_inv_cancel_left]
+
+end ShiftedRing
+
 section Shifted
 
 variable {K : Type*} [Field K] {a z : Kˣ}
@@ -499,25 +584,8 @@ theorem IsMarkovFamily.shifted {τ : ∀ n, CatLib.BMWAlgebra K a z n →ₗ[K] 
         τ (n + 1 + 1) (incl a z (Nat.le_succ (n + 1)) x *
             (e a z (Fin.last n) : CatLib.BMWAlgebra K a z (n + 1 + 1))) =
           δ⁻¹ * τ (n + 1) x) := by
-  have hd : delta a z = δ := by rw [hδ, delta_eq_div]
-  refine ⟨h.one, fun n x => h.tower (n + 1) x, fun n x y => h.comm (n + 1) x y,
-    fun n x => ⟨?_, ?_⟩, fun n x => ?_⟩
-  · have := h.mul_g n x
-    rw [hd, smul_eq_mul, smul_eq_mul] at this
-    rw [mul_assoc, mul_left_comm, ← this, inv_mul_cancel_left₀ hδ0]
-  · have := h.mul_g_inv n x
-    rw [hd, smul_eq_mul, smul_eq_mul, Units.val_inv_eq_inv_val] at this
-    rw [mul_assoc, mul_left_comm, ← this, inv_mul_cancel_left₀ hδ0]
-  · have := h.mul_e n x
-    rw [hd, smul_eq_mul] at this
-    rw [← this, inv_mul_cancel_left₀ hδ0]
-
-/-- A family of linear maps on the algebras on one strand or more, extended to the algebra on no
-strand through the standard map of the tower. -/
-noncomputable def unshift (tr : ∀ n : ℕ, CatLib.BMWAlgebra K a z (n + 1) →ₗ[K] K) :
-    ∀ n : ℕ, CatLib.BMWAlgebra K a z n →ₗ[K] K
-  | 0 => tr 0 ∘ₗ (incl a z (Nat.le_succ 0)).toLinearMap
-  | n + 1 => tr n
+  have hd : ((Units.mk0 δ hδ0 : Kˣ) : K) = delta a z := hδ.trans (delta_eq_div a z).symm
+  simpa only [Units.val_inv_eq_inv_val, Units.val_mk0] using h.shifted_of_unit hd
 
 /-- A family of linear maps on the algebras on one strand or more that has the properties of a
 Markov trace, in the form with the inverse of the loop value, extends to a Markov family. -/
@@ -539,25 +607,9 @@ theorem isMarkovFamily_unshift {tr : ∀ n : ℕ, CatLib.BMWAlgebra K a z (n + 1
             (e a z (Fin.last n) : CatLib.BMWAlgebra K a z (n + 1 + 1))) =
           δ⁻¹ * tr n x)) :
     IsMarkovFamily a z (unshift tr) := by
-  obtain ⟨h1, h2, h3, h4, h5⟩ := h
-  have hd : delta a z = δ := by rw [hδ, delta_eq_div]
-  refine ⟨h1, fun n x => ?_, fun n x y => ?_, fun n x => ?_, fun n x => ?_, fun n x => ?_⟩
-  · cases n with
-    | zero => rfl
-    | succ n => exact h2 n x
-  · cases n with
-    | zero =>
-      change tr 0 (incl a z (Nat.le_succ 0) (x * y)) = tr 0 (incl a z (Nat.le_succ 0) (y * x))
-      rw [map_mul (incl a z (Nat.le_succ 0)), map_mul (incl a z (Nat.le_succ 0)), h3]
-    | succ n => exact h3 n x y
-  · change delta a z • tr (n + 1) _ = (a : K) • tr n x
-    rw [(h4 n x).1, hd, smul_eq_mul, smul_eq_mul, mul_left_comm, mul_assoc,
-      inv_mul_cancel_left₀ hδ0]
-  · change delta a z • tr (n + 1) _ = ((a⁻¹ : Kˣ) : K) • tr n x
-    rw [(h4 n x).2, hd, smul_eq_mul, smul_eq_mul, Units.val_inv_eq_inv_val, mul_left_comm,
-      mul_assoc, inv_mul_cancel_left₀ hδ0]
-  · change delta a z • tr (n + 1) _ = tr n x
-    rw [h5 n x, hd, smul_eq_mul, mul_inv_cancel_left₀ hδ0]
+  have hd : ((Units.mk0 δ hδ0 : Kˣ) : K) = delta a z := hδ.trans (delta_eq_div a z).symm
+  exact isMarkovFamily_unshift_of_unit hd (by simpa only [Units.val_inv_eq_inv_val,
+    Units.val_mk0] using h)
 
 end Shifted
 

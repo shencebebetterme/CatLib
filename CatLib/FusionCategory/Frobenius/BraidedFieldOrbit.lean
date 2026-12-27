@@ -19,16 +19,16 @@ noncomputable section
 namespace CatLib.Frobenius.ColoredBraid
 open MvPolynomial
 
-private def shiftAll (K ι : Type) [Field K] (m : ℕ) :
+private def shiftAll (K ι : Type*) [Field K] (m : ℕ) :
     MvPolynomial ι K ≃ₐ[K] MvPolynomial ι K :=
   AlgEquiv.ofAlgHom (aeval fun i => X i + (m : MvPolynomial ι K))
     (aeval fun i => X i - (m : MvPolynomial ι K))
     (by ext i; simp) (by ext i; simp)
 
-variable {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
 
 omit [CharZero k] in
-private theorem translate {K : Type} [Field K] [Algebra K k] {z : k}
+private theorem translate {K : Type*} [Field K] [Algebra K k] {z : k}
     (hz : Transcendental K z) (m : ℕ) :
     ∃ σ : k ≃ₐ[K] k, σ z = z + m := by
   classical
@@ -58,7 +58,7 @@ private theorem translate {K : Type} [Field K] [Algebra K k] {z : k}
     change σ z = _
     rw [← ez, comm, step, map_add, map_natCast]
 
-theorem algebraic_of_finite_conjugates (K : Type) [Field K] [Algebra K k]
+theorem algebraic_of_finite_conjugates (K : Type*) [Field K] [Algebra K k]
     (z : k) (h : (Set.range fun σ : k ≃ₐ[K] k => σ z).Finite) :
     IsAlgebraic K z := by
   by_contra ht

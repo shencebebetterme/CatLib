@@ -46,3 +46,15 @@ def consVertexPoint : (Functor.const SimplexCategory).obj ⦋0⦌ ⟶ consVertex
   naturality _ _ _ := Hom.ext _ _ (OrderHom.ext _ _ (funext fun _ => rfl))
 
 end SimplexCategory
+
+namespace SimplexCategory
+
+/-- Adjoining a new first vertex shifts the coface index. -/
+theorem consVertexMap_δ {k : ℕ} (i : Fin (k + 2)) :
+    consVertexMap (SimplexCategory.δ i) = SimplexCategory.δ i.succ := by
+  refine SimplexCategory.Hom.ext _ _ (OrderHom.ext _ _ (funext fun j => ?_))
+  induction j using Fin.cases with
+  | zero => exact (Fin.succ_succAbove_zero i).symm
+  | succ j => exact (Fin.succ_succAbove_succ i j).symm
+
+end SimplexCategory

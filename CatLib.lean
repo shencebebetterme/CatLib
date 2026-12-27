@@ -6,6 +6,7 @@ Created: 2026-12-07 16:51:35 +08:00
 module
 
 -- Foundations and arithmetic
+public import CatLib.AlgebraicTopology.ClassifyingSpace
 public import CatLib.Analysis.SphericalLaplacian
 public import CatLib.CategoryTheory
 public import CatLib.CommutativeAlgebra.DivisorReduction

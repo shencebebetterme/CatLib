@@ -61,4 +61,37 @@ See more: birman-brendle-braids-survey p.19; murakami-intro-volume-conjecture p.
 def MarkovEquiv (x y : Σ n, GroupOn n) : Prop :=
   Relation.EqvGen MarkovMove x y
 
+variable {V : Type*} (F : ∀ n, GroupOn n → V) {x y : Σ n, GroupOn n}
+
+/-- It suffices to check the positive and negative stabilisations. -/
+theorem IsStabilisation.invariant (h : IsStabilisation x y)
+    (pos : ∀ n β (i : Fin n), i.val + 1 = n →
+      F (n + 1) (GroupOn.inclSucc n β * GroupOn.σ (n := n + 1) i) = F n β)
+    (neg : ∀ n β (i : Fin n), i.val + 1 = n →
+      F (n + 1) (GroupOn.inclSucc n β * (GroupOn.σ (n := n + 1) i)⁻¹) = F n β) :
+    F x.1 x.2 = F y.1 y.2 := by
+  obtain ⟨i, hi, rfl | rfl⟩ := h
+  · exact (pos _ _ i hi).symm
+  · exact (neg _ _ i hi).symm
+
+/-- Conjugacy and stabilisation invariance imply invariance under each Markov move. -/
+theorem MarkovMove.invariant (h : MarkovMove x y)
+    (conj : ∀ n (α β : GroupOn n), F n (α⁻¹ * β * α) = F n β)
+    (stab : ∀ {u v}, IsStabilisation u v → F u.1 u.2 = F v.1 v.2) :
+    F x.1 x.2 = F y.1 y.2 := by
+  rcases h with ⟨α, rfl⟩ | h | h
+  · exact (conj _ α x.2).symm
+  · exact stab h
+  · exact (stab h).symm
+
+/-- A function constant under each move is constant on Markov classes. -/
+theorem MarkovEquiv.invariant (h : MarkovEquiv x y)
+    (move : ∀ {u v}, MarkovMove u v → F u.1 u.2 = F v.1 v.2) :
+    F x.1 x.2 = F y.1 y.2 := by
+  induction h with
+  | rel _ _ h => exact move h
+  | refl _ => rfl
+  | symm _ _ _ ih => exact ih.symm
+  | trans _ _ _ _ _ ih ih' => exact ih.trans ih'
+
 end CatLib.ArtinBraid

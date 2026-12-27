@@ -59,7 +59,7 @@ end
 def unit : X ⟶ (P X).obj :=
   (ρ_ X).inv ≫ X ◁ ε U ≫ (P X).part.app (𝟙_ D) ≫ η U ▷ (P X).obj ≫ (λ_ _).hom
 
-variable [RightRigidCategory C]
+variable [∀ A : D, HasRightDual (U.obj A)]
 local notation "Z" => Universal.obj (P X)
 
 theorem crossing_unit :

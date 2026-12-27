@@ -3,13 +3,13 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-27 15:12:43 +08:00
 -/
-import CatLib.FusionCategory.SuperWitt.ExtensionTransfer
+import CatLib.FusionCategory.SuperWitt.LiftTransport
 
 /-! # Minimal extensions and lifts across fields of characteristic zero -/
 
 open CategoryTheory CatLib CatLib.SuperWitt
 
-variable {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
 
 example (X : Model k) : ∃ (T : Witt.Model k) (i : LinearBraidedEmbedding k X.C T.C),
     IsMinimalExtension X T i ∧

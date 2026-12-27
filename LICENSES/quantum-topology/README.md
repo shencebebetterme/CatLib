@@ -646,8 +646,9 @@ The Hopf version of the definition now extends the
   adapted from TensorCat/GaussSum and Lemmas/TensorCat/GaussSum, gives an
   [additive invariant](../../CatLib/FusionCategory/ModularExtension/Minimal/AdditiveInvariant.lean)
   for R490–491. In R765 [the Ising generators](../../CatLib/FusionCategory/Fermionic/IsingGenerator.lean)
-  give an order-sixteen subgroup of the kernel over small algebraically closed
-  fields of characteristic zero, with equality over the complex numbers.
+  give an order-sixteen subgroup of the kernel over algebraically closed
+  fields of characteristic zero. The [kernel calculation](../../CatLib/FusionCategory/Fermionic/FieldKernel.lean)
+  proves equality and computes the order of every fiber over these fields.
 * R1605, R1607 and R1608 give [maximal condensation](../../CatLib/TwoCategory/Gray/LoopCondensation.lean)
   and the [residual sector](../../CatLib/TwoCategory/Gray/Braided/Residual.lean)
   for CatLib's Gray models. This includes the supergroup and parity
@@ -675,8 +676,10 @@ The Hopf version of the definition now extends the
   and [restriction of associators](../../CatLib/FusionCategory/Grading/PicardAssociatorPullback.lean)
   relate the obstruction classes to the balanced product of modules.
 * R765 uses [specialization of embeddings](../../CatLib/FusionCategory/SuperWitt/ExtensionTransfer.lean)
-  to descend minimal extensions from the complex numbers to small
-  algebraically closed fields of characteristic zero.
+  for a countable field of definition. [Scalar transport](../../CatLib/FusionCategory/SuperWitt/FieldTransport.lean)
+  compares base change through a common model. [Lifting](../../CatLib/FusionCategory/SuperWitt/LiftTransport.lean)
+  then gives minimal extensions over algebraically closed fields of
+  characteristic zero in any universe.
 * R1408–1412 and R1605 use [completion](../../CatLib/TwoCategory/Classification/CondensationEnvelope.lean)
   and [suspension](../../CatLib/TwoCategory/Suspension/Classification.lean)
   in the Gray model. The loop category carries the braiding.
@@ -693,3 +696,32 @@ The Hopf version of the definition now extends the
   on the BMW tower.
 * R871 combines [quantum Schur–Weyl duality](../../CatLib/HopfAlgebra/Quantum/SchurWeyl.lean)
   with specialization to Specht modules.
+
+## Trace quotients, stabilization and changes of basis
+
+* R805–807 give the [positive trace](../../CatLib/BraidGroup/Hecke/Wenzl/Positivity.lean)
+  at a root of unity, the [quotient by its radical](../../CatLib/BraidGroup/Hecke/Wenzl/Quotient.lean)
+  and the [classification and branching](../../CatLib/BraidGroup/Hecke/Wenzl/SimpleModules.lean)
+  of simple modules.
+* R345, R449 and R450 include the [BMW Markov family](../../CatLib/BraidGroup/BMW/MarkovInvariant.lean),
+  the [positive trace on the skein algebra](../../CatLib/BraidGroup/Hecke/SkeinPositiveTrace.lean)
+  and the [Ocneanu invariant](../../CatLib/BraidGroup/Hecke/SkeinInvariant.lean).
+  Invariance here is under algebraic Markov moves.
+* For R765, [stabilization](../../CatLib/FusionCategory/SuperWitt/Stabilization.lean)
+  characterizes equality in the super-Witt group. The
+  [relative center criterion](../../CatLib/FusionCategory/SuperWitt/RelativeCenterCriterion.lean)
+  detects the zero class.
+* For R1111–1113, [the refined sums](../../CatLib/ModularFunctor/SpinIsometry.lean)
+  match under isometries of the torsion linking form at fixed free rank.
+* For R1007–1008, R1010 and R4647–4648, the action admits
+  [free integral models at prime power level](../../CatLib/Modular/PrimePowerLift.lean).
+  The [reduction kernels](../../CatLib/Modular/ReductionLevel.lean)
+  recover the original level for sufficiently deep reductions.
+* R964 includes [nonvanishing of balanced products](../../CatLib/FusionCategory/Morita/RelativeProductNonzero.lean),
+  [the regular center pair](../../CatLib/FusionCategory/Morita/RegularCenterPair.lean)
+  and [finite right exact endomorphisms](../../CatLib/TensorCategory/Module/FiniteBimoduleEnd.lean).
+* Tools for R1132 and R1248 include the [pointed group classifying space](../../CatLib/AlgebraicTopology/ClassifyingSpace.lean),
+  the [pointed comparison for Kan realization](../../CatLib/AlgebraicTopology/Realization/PointedMaps.lean)
+  and its [homotopy groups](../../CatLib/AlgebraicTopology/Realization/HomotopyGroups.lean).
+  [Horn filling](../../CatLib/Topology/Simplex/Horn.lean) uses a relative
+  extension theorem for cubes.

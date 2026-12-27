@@ -19,9 +19,9 @@ variable {D C : Type*} [Category* D] [Category* C] [MonoidalCategory C]
 namespace Relative
 open Functor.LaxMonoidal Functor.OplaxMonoidal Functor.Monoidal
 variable [MonoidalCategory D] {U : D ⥤ C} [U.Monoidal]
-variable (P : Relative U) [RightRigidCategory C] [LeftRigidCategory D]
+variable (P : Relative U) [dual : ∀ A : D, HasRightDual (U.obj A)] [LeftRigidCategory D]
 
-omit [RightRigidCategory C] [LeftRigidCategory D] in
+omit dual [LeftRigidCategory D] in
 @[reassoc]
 theorem unit_natural {X Y : C} (f : X ⟶ Y) : P.unit X ≫ P.map f = f ≫ P.unit Y := by
   rw [unit,unit,assoc,assoc,assoc,assoc,← leftUnitor_naturality,← whisker_exchange_assoc,
@@ -55,12 +55,12 @@ def family : Family (U ⋙ tensorLeft V.1) U V.1 where
 
 def counit : (P V.1).obj ⟶ V.1 := (P V.1).desc (family V)
 
-omit [RightRigidCategory C] [LeftRigidCategory D] in
+omit dual [LeftRigidCategory D] in
 @[reassoc]
 theorem counit_spec (A : D) :
     (P V.1).part.app A ≫ U.obj A ◁ P.counit V = (V.2.β A).hom := (P V.1).fac _ A
 
-omit [RightRigidCategory C] [LeftRigidCategory D] in
+omit dual [LeftRigidCategory D] in
 theorem beta_tensor (A B : D) :
     r U V.1 A B ≫ (V.2.β (A ⊗ B)).hom ≫ l U A B V.1 =
       (V.2.β A).hom ▷ U.obj B ≫ (α_ _ _ _).hom ≫ U.obj A ◁ (V.2.β B).hom := by
@@ -80,7 +80,7 @@ theorem counit_crossing (B : D) :
     ← associator_naturality_right,← whisker_exchange_assoc,P.counit_spec_assoc]
   exact (beta_tensor V A B).symm
 
-omit [RightRigidCategory C] [LeftRigidCategory D] in
+omit dual [LeftRigidCategory D] in
 theorem unit_counit : P.unit V.1 ≫ P.counit V = 𝟙 _ := by
   rw [unit,assoc,assoc,assoc,assoc,← leftUnitor_naturality,← whisker_exchange_assoc,
     P.counit_spec_assoc,← assoc (V.2.β _).hom,V.2.unit]
@@ -95,7 +95,7 @@ theorem map_counit (X : C) : P.map (P.unit X) ≫ P.counit (P.free.obj X) = 𝟙
   rw [P.unit_crossing]
   simp
 
-omit [RightRigidCategory C] [LeftRigidCategory D] in
+omit dual [LeftRigidCategory D] in
 theorem counit_natural {V W : RelativeCenter U} (f : V ⟶ W) :
     P.map f.f ≫ P.counit W = P.counit V ≫ f.f := by
   apply (P V.1).hom_ext

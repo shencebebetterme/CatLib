@@ -20,7 +20,7 @@ public import CatLib.LieTheory.AffineCurrents
 public import CatLib.ModularFunctor.HandleBlocks
 public import CatLib.ModularFunctor.LevelThreeLinking
 public import CatLib.ModularFunctor.GradedBlowup
-public import CatLib.ModularFunctor.PointedRefinement
+public import CatLib.ModularFunctor.SpinIsometry
 public import CatLib.ModularFunctor.SurfaceInvariants
 public import CatLib.ModularFunctor.TorusCongruence
 
@@ -187,3 +187,11 @@ or lift data as explicit inputs.
 #check CatLib.ModularFunctor.GradedSurgery.pointed_decomposition_of_presentation
 #check CatLib.ModularFunctor.GradedSurgery.cohomological_decomposition
 #check CatLib.ModularFunctor.GradedSurgery.sign_decomposition
+
+-- Integral presentations with isometric torsion pairings and equal free
+-- ranks admit a matching of characteristic degrees preserving the scalar.
+#check Matrix.PresentsLinkingPairing.stable_congruence
+#check CatLib.ModularFunctor.GradedSurgery.surgerySector_congruence
+#check CatLib.ModularFunctor.GradedSurgery.surgerySector_stabilization
+#check CatLib.ModularFunctor.GradedSurgery.match_of_pointed_isometry
+#check CatLib.ModularFunctor.GradedSurgery.match_spin_of_isometry

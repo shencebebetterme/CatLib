@@ -14,10 +14,10 @@ public import CatLib.LinearAlgebra.YangBaxter.PartialTrace
 # The operators of a Birman–Murakami–Wenzl braiding datum on tensor powers
 
 For a braiding datum with index type `ι` over a field `F` and a vector space `V` with a basis
-indexed by `ι`, the matrices of `CatLib.Lemmas.CatLib.BMW.SiteMatrix` define the braiding operator
+indexed by `ι`, the matrices of `CatLib.BraidGroup.BMW.SiteMatrix` define the braiding operator
 `opX`, its inverse `opXinv` and the operator `opE` on `V ⊗ V`, and the charge operator `opμ` on
 `V`. This file transports the matrix relations to relations between endomorphisms of `V ⊗ V`
-and of `(V ⊗ V) ⊗ V`, in the form used by the site operators of `CatLib.CatLib.YangBaxter`, and
+and of `(V ⊗ V) ⊗ V`, in the form used by the site operators of `CatLib.YangBaxter`, and
 computes the partial traces of the three operators against the charge.
 -/
 

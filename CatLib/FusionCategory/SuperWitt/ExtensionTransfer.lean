@@ -35,11 +35,9 @@ set_option maxHeartbeats 1400000
 set_option maxRecDepth 4000
 set_option synthInstance.maxHeartbeats 200000
 
-variable {K L : Type} [Field K] [Field L] [IsAlgClosed K] [IsAlgClosed L]
-    [CharZero K] [CharZero L] {B : Type 1} [Category.{0} B] [BraidedFusionCategory K B]
-
-omit [IsAlgClosed L] [CharZero K] [CharZero L] in
-theorem ScalarExtension.embedding_descent [Algebra K L]
+theorem ScalarExtension.embedding_descent {K : Type} {L : Type*}
+    [Field K] [Field L] [IsAlgClosed K] [Algebra K L]
+    {B : Type 1} [Category.{0} B] [BraidedFusionCategory K B]
     {U : Type 1} [Category.{0} U] [BraidedFusionCategory K U]
     (G : ScalarExtension K L B ⥤ ScalarExtension K L U)
     [G.Additive] [G.Linear L] [G.Braided] (g : G.FullyFaithful) :
@@ -54,16 +52,18 @@ theorem ScalarExtension.embedding_descent [Algebra K L]
     intro U V
     let I := ScalarExtension.of K L B
     have d : Module.finrank K (U ⟶ V) = Module.finrank K (F.obj U ⟶ F.obj V) :=
-      (ScalarExtension.finrank (K:=K) L U V).symm.trans
+      (show Module.finrank L (L ⊗[K] (U ⟶ V)) = _ from Module.finrank_baseChange ..).symm.trans
         ((LinearEquiv.ofBijective (G.mapLinearMap L)
           (g.map_bijective (I.obj U) (I.obj V))).finrank_eq.trans
         ((Linear.homCongr L (e.app U) (e.app V)).finrank_eq.trans
-          (ScalarExtension.finrank (K:=K) L (F.obj U) (F.obj V))))
+          (show Module.finrank L (L ⊗[K] (F.obj U ⟶ F.obj V)) = _ from Module.finrank_baseChange ..)))
     exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
       (f := F.mapLinearMap K) d).mp F.map_injective
   exact ⟨{ F := F, ff := Functor.FullyFaithful.ofFullyFaithful F },⟨e⟩⟩
 
-variable {C D : Type 1} [Category.{0} C] [Category.{0} D]
+variable {K L : Type} [Field K] [Field L] [IsAlgClosed K] [IsAlgClosed L]
+    [CharZero K] [CharZero L] {B : Type 1} [Category.{0} B] [BraidedFusionCategory K B]
+    {C D : Type 1} [Category.{0} C] [Category.{0} D]
     [BraidedFusionCategory K C] [BraidedFusionCategory L D]
 
 omit [CharZero K] in
@@ -102,7 +102,7 @@ namespace SuperWitt
 
 /-- The existence of a minimal nondegenerate extension is independent of
 the chosen algebraically closed ground field of characteristic zero. -/
-theorem Model.exists_minimalExtension_over (X : Model K) :
+theorem Model.exists_minimalExtension_small (X : Model K) :
     ∃ (T : Witt.Model K) (i : LinearBraidedEmbedding K X.C T.C),
       IsMinimalExtension X T i := by
   obtain ⟨D,cat,fus,⟨r⟩⟩ := BraidedFusionCategory.exists_complex_form K X.C
@@ -112,19 +112,6 @@ theorem Model.exists_minimalExtension_over (X : Model K) :
   obtain ⟨T,⟨i⟩,a⟩ := r.transfer_embedding (Y:=U) j
   refine ⟨T,i,(isMinimalExtension_iff i).mpr ?_⟩
   exact (congrArg (2 * ·) r.globalFPDim).trans (d.symm.trans a.symm)
-
-theorem Model.exists_lift_over (X : Model K) :
-    ∃ T : Witt.Model K, baseChange K (Witt.classOf T) = classOf X := by
-  obtain ⟨T,i,m⟩ := X.exists_minimalExtension_over
-  exact ⟨T,baseChange_of_minimalExtension i m⟩
-
-/-- Superization is surjective over an arbitrary small algebraically
-closed field of characteristic zero. -/
-theorem baseChange_surjective_over : Function.Surjective (baseChange K) := by
-  intro x
-  obtain ⟨X,rfl⟩ := classOf_surjective_over x
-  obtain ⟨T,h⟩ := X.exists_lift_over
-  exact ⟨Witt.classOf T,h⟩
 
 end SuperWitt
 end CatLib

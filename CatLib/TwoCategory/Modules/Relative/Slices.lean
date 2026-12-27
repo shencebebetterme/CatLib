@@ -19,7 +19,7 @@ open Functor.LaxLeftLinear Functor.LaxMonoidal
 attribute [local instance] endofunctorMonoidalCategory MonoidalLeftAction.monoidalOppositeLeftAction
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
-universe u
+universe u z
 
 /-- Construct a module functor from isomorphisms satisfying the equations
 with inverse unitors and associators. -/
@@ -50,12 +50,12 @@ def ModuleFunctor.ofInverseLaws {C M P : Type*} [Category* C] [Category* M] [Cat
   letI (X : C) (m : M) : IsIso (μₗ F X m) := inferInstanceAs (IsIso (i X m).hom)
   exact {toFunctor := F, linear := ModuleInternalHom.leftLinearOfIsIso F}
 
-namespace FiniteSemisimpleBimoduleCategory.BalancedProduct
-variable {k : Type u} [Field k]
-    {C D E : Type (u+1)} [Category.{u} C] [Category.{u} D] [Category.{u} E]
-    [FusionCategory k C] [FusionCategory k D] [FusionCategory k E]
-    {M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D}
-    {N : FiniteSemisimpleBimoduleCategory.{u+1,u} k D E}
+namespace FiniteBimoduleCategory.BalancedProduct
+variable {k : Type*} [Field k]
+    {C D E : Type z} [Category.{u} C] [Category.{u} D] [Category.{u} E]
+    [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k D] [FiniteMultitensorCategory k E]
+    {M : FiniteBimoduleCategory.{max u z,u} k C D}
+    {N : FiniteBimoduleCategory.{max u z,u} k D E}
     (S : M.BalancedProduct N)
 local notation "T" => S.model
 local notation "B" => S.model.tensor.obj
@@ -74,7 +74,7 @@ abbrev rightIso (Y : E) (m : M.carrier) (n : N.carrier) :
   (T).pureIso ((R).obj Y) m n
 
 /-- Tensoring with a fixed object of the second category preserves the left action. -/
-def firstModule (n : N.carrier) : ModuleFunctor C M.carrier S.space.carrier :=
+def firstModule (n : N.carrier) : ModuleFunctor C M.carrier S.carrier :=
   ModuleFunctor.ofInverseLaws ((B).first n) (fun X m => S.leftIso X m n)
     (fun f m => (T).endMap_app ((L).map f.mop) m n)
     (fun X _ _ f => (T).pureIso_natural ((L).obj (mop X)) f (𝟙 n))
@@ -102,7 +102,7 @@ def firstModule (n : N.carrier) : ModuleFunctor C M.carrier S.space.carrier :=
       rfl)
 
 /-- Tensoring with a fixed object of the first category preserves the right action. -/
-def secondModule (m : M.carrier) : ModuleFunctor Eᴹᵒᵖ N.carrier S.space.carrier :=
+def secondModule (m : M.carrier) : ModuleFunctor Eᴹᵒᵖ N.carrier S.carrier :=
   ModuleFunctor.ofInverseLaws ((B).second m) (fun Y n => S.rightIso Y.unmop m n)
     (fun f n => (T).endMap_app ((R).map f.unmop) m n)
     (fun Y _ _ g => (T).pureIso_natural ((R).obj Y.unmop) (𝟙 m) g)
@@ -129,5 +129,5 @@ def secondModule (m : M.carrier) : ModuleFunctor Eᴹᵒᵖ N.carrier S.space.ca
       rw [Category.id_comp, Category.id_comp]
       rfl)
 
-end FiniteSemisimpleBimoduleCategory.BalancedProduct
+end FiniteBimoduleCategory.BalancedProduct
 end CatLib

@@ -547,7 +547,7 @@ The odd orthogonal family of braiding data, over the complex numbers and for a r
 `q > 1`, gives for every `m` a Markov family on the Birman–Murakami–Wenzl algebras with
 parameters `a = -i q ^ (2 * m)` and `z = i (q - q⁻¹)`. We choose `q` such that `q - q⁻¹` is
 transcendental; then `z` is transcendental, and the values of `a` are pairwise distinct. These
-are the specialisations to which the descent theorem of `CatLib.Lemmas.CatLib.BMW.Generic` applies.
+are the specialisations to which the descent theorem of `CatLib.BraidGroup.BMW.Generic` applies.
 -/
 
 namespace CatLib.BMW

@@ -5,6 +5,8 @@ Created: 2026-12-14 23:18:11 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Morita.RelativeProductNonzero
+
 public import CatLib.TwoCategory.Monoidal
 public import CatLib.TwoCategory.Modules.Relative.AssociatorCoherence
 public import CatLib.TwoCategory.Modules.Relative.UnitCoherence

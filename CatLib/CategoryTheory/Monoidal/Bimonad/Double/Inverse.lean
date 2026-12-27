@@ -22,7 +22,7 @@ open Functor.LaxMonoidal Functor.OplaxMonoidal Functor.Monoidal
 variable [MonoidalCategory D] {U : D ⥤ C} [U.Monoidal]
 variable (P : Relative U) (X : C)
 
-variable [RightRigidCategory C]
+variable [∀ A : D, HasRightDual (U.obj A)]
 local notation "Z" => Universal.obj (P X)
 
 def across (A B : D) : Z ⊗ (U.obj A ⊗ U.obj B) ⟶ (U.obj A ⊗ U.obj B) ⊗ Z :=

@@ -13,7 +13,7 @@ universe u
 
 open CategoryTheory Simplicial Opposite Limits
 
-namespace CatLib.FusionCategory.BoundaryColimit
+namespace SSet.boundary
 
 variable {n : ℕ} {X : SSet.{u}}
 
@@ -48,4 +48,27 @@ theorem exists_desc_one (f : Fin 2 → ((Δ[0] : SSet.{u}) ⟶ X)) :
   exact (SSet.boundary.faceSingletonComplIso_inv_ι_assoc j _).trans
     ((multicoequalizerDiagram 1).isColimit'.fac c (.right j))
 
-end CatLib.FusionCategory.BoundaryColimit
+
+set_option backward.isDefEq.respectTransparency.types false in
+set_option backward.defeqAttrib.useBackward true in
+open stdSimplex in
+/-- A family of maps `Δ[n + 1] ⟶ X` indexed by the faces of `Δ[n + 2]`, agreeing on the
+faces of codimension `2`, glues to a map `∂Δ[n + 2] ⟶ X`. -/
+lemma exists_desc (f : Fin (n + 3) → ((Δ[n + 1] : SSet.{u}) ⟶ X))
+    (hf : ∀ (j k : Fin (n + 3)) (hjk : j < k),
+      stdSimplex.δ (k.pred (Fin.ne_zero_of_lt hjk)) ≫ f j =
+        stdSimplex.δ (j.castPred (Fin.ne_last_of_lt hjk)) ≫ f k) :
+    ∃ φ : (∂Δ[n + 2] : SSet.{u}) ⟶ X, ∀ j, boundary.ι j ≫ φ = f j := by
+  let c : Multicofork ((multicoequalizerDiagram.{u} (n + 2)).multispanIndex.toLinearOrder.map
+      (Subcomplex.toSSetFunctor)) :=
+    Multicofork.ofπ _ X (fun j ↦ (stdSimplex.faceSingletonComplIso j).inv ≫ f j) (by
+      rintro ⟨⟨a, b⟩, hab : a < b⟩
+      dsimp
+      rw [homOfLE_faceSingletonComplIso_inv_eq_facePairComplIso_inv_δ_pred_assoc _ _ hab,
+        homOfLE_faceSingletonComplIso_inv_eq_facePairComplIso_inv_δ_castPred_assoc _ _ hab,
+        hf a b hab])
+  refine ⟨(multicoequalizerDiagram.{u} (n + 2)).isColimit'.desc c, fun j ↦ ?_⟩
+  rw [← cancel_epi (stdSimplex.faceSingletonComplIso j).inv]
+  simpa using! (multicoequalizerDiagram.{u} (n + 2)).isColimit'.fac c (.right j)
+
+end SSet.boundary

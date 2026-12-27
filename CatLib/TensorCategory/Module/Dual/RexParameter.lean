@@ -7,6 +7,7 @@ module
 Extension of right exact functors out of a Deligne tensor product, with parameters.
 -/
 public import CatLib.TensorCategory.Module.Dual.Generation
+public import CatLib.CategoryTheory.Linear.Cokernel
 
 @[expose] public section
 open CatLib
@@ -38,76 +39,6 @@ namespace CatLib.TensorCategory
 open CategoryTheory CategoryTheory.Limits
 
 universe w v u
-
-section Cokernel
-
-variable {k : Type w} [Field k]
-variable {J : Type u} [Category.{v} J] [Preadditive J] [Linear k J]
-variable {L : Type u} [Category.{v} L] [Preadditive L] [Linear k L]
-
-/-- Let `φ : F₁ ⟶ F₀` be a natural transformation between right exact linear functors
-between linear abelian categories and let `ψ : F₀ ⟶ F` be a natural transformation whose
-component at every object is a cokernel of the component of `φ`. Then `F` is right exact
-linear. -/
-theorem isRightExactLinear_of_cokernel
-    (hJ : ∃ a : Abelian J, a.toPreadditive = ‹Preadditive J›)
-    (hL : ∃ a : Abelian L, a.toPreadditive = ‹Preadditive L›) {F₁ F₀ F : J ⥤ L}
-    (φ : F₁ ⟶ F₀) (ψ : F₀ ⟶ F) (w : ∀ j, φ.app j ≫ ψ.app j = 0)
-    (hc : ∀ j, Nonempty (IsColimit (CokernelCofork.ofπ (ψ.app j) (w j))))
-    (h₁ : IsRightExactLinear k F₁) (h₀ : IsRightExactLinear k F₀) :
-    IsRightExactLinear k F := by
-  obtain ⟨aJ, haJ⟩ := hJ
-  subst haJ
-  obtain ⟨aL, haL⟩ := hL
-  subst haL
-  obtain ⟨h₁a, -, h₁c⟩ := h₁
-  obtain ⟨h₀a, h₀l, h₀c⟩ := h₀
-  have hepi : ∀ j, Epi (ψ.app j) := fun j => epi_of_isColimit_cofork (hc j).some
-  have hadd : F.Additive := ⟨fun {j j'} {f g} => by
-    rw [← cancel_epi (ψ.app j), Preadditive.comp_add, ← ψ.naturality, ← ψ.naturality,
-      ← ψ.naturality, F₀.map_add, Preadditive.add_comp]⟩
-  have hlin : F.Linear k := ⟨fun {j j'} f r => by
-    rw [← cancel_epi (ψ.app j), Linear.comp_smul, ← ψ.naturality, ← ψ.naturality,
-      F₀.map_smul, Linear.smul_comp]⟩
-  refine ⟨hadd, hlin, ?_⟩
-  have hcok : ∀ {X Y : J} (u : X ⟶ Y), PreservesColimit (parallelPair u 0) F := by
-    intro X Y u
-    refine preservesColimit_of_preserves_colimit_cocone (cokernelIsCokernel u) ?_
-    refine (isColimitMapCoconeCoforkEquiv' F (cokernel.condition u)).symm ?_
-    have c₀ : IsColimit (CokernelCofork.ofπ (F₀.map (cokernel.π u))
-        (by rw [← F₀.map_comp, cokernel.condition, F₀.map_zero])) :=
-      isColimitMapCoconeCoforkEquiv' F₀ (cokernel.condition u)
-        (isColimitOfPreserves F₀ (cokernelIsCokernel u))
-    have e₁ : Epi (F₁.map (cokernel.π u)) := inferInstance
-    have e₀ : Epi (F₀.map (cokernel.π u)) := inferInstance
-    have eF : Epi (F.map (cokernel.π u)) := by
-      have : Epi (ψ.app Y ≫ F.map (cokernel.π u)) := by
-        rw [← ψ.naturality]
-        exact epi_comp _ _
-      exact epi_of_epi (ψ.app Y) _
-    have key : ∀ {W : L} (g : F.obj Y ⟶ W), F.map u ≫ g = 0 →
-        ∃ d : F.obj (cokernel u) ⟶ W, F.map (cokernel.π u) ≫ d = g := by
-      intro W g hg
-      have h1 : F₀.map u ≫ ψ.app Y ≫ g = 0 := by
-        rw [← Category.assoc, ψ.naturality, Category.assoc, hg, comp_zero]
-      let g' : F₀.obj (cokernel u) ⟶ W := c₀.desc (CokernelCofork.ofπ (ψ.app Y ≫ g) h1)
-      have hg' : F₀.map (cokernel.π u) ≫ g' = ψ.app Y ≫ g :=
-        c₀.fac (CokernelCofork.ofπ (ψ.app Y ≫ g) h1) WalkingParallelPair.one
-      have h2 : φ.app (cokernel u) ≫ g' = 0 := by
-        rw [← cancel_epi (F₁.map (cokernel.π u)), ← Category.assoc, φ.naturality,
-          Category.assoc, hg', ← Category.assoc, w, zero_comp, comp_zero]
-      let g'' : F.obj (cokernel u) ⟶ W := (hc (cokernel u)).some.desc (CokernelCofork.ofπ g' h2)
-      have hg'' : ψ.app (cokernel u) ≫ g'' = g' :=
-        (hc (cokernel u)).some.fac (CokernelCofork.ofπ g' h2) WalkingParallelPair.one
-      refine ⟨g'', ?_⟩
-      rw [← cancel_epi (ψ.app Y), ← Category.assoc, ← ψ.naturality, Category.assoc, hg'', hg']
-    exact CokernelCofork.IsColimit.ofπ _ _ (fun g hg => (key g hg).choose)
-      (fun g hg => (key g hg).choose_spec)
-      (fun g hg m hm => by
-        rw [← cancel_epi (F.map (cokernel.π u)), hm, (key g hg).choose_spec])
-  exact Functor.preservesFiniteColimits_of_preservesCokernels F
-
-end Cokernel
 
 section Parameter
 
@@ -202,15 +133,7 @@ theorem IsDeligneTensorProduct.isRightExactLinear_flip_obj {T : M ⥤ N ⥤ P}
     (h : ∀ (m : M) (n : N), IsRightExactLinear k (G.flip.obj ((T.obj m).obj n))) (p : P) :
     IsRightExactLinear k (G.flip.obj p) := by
   obtain ⟨m₁, n₁, m₀, n₀, f, π, w, ⟨hc⟩⟩ := hT.exists_cokernel p
-  have hw : ∀ j, (G.flip.map f).app j ≫ (G.flip.map π).app j = 0 := fun j => by
-    have := (hG j).1
-    change (G.obj j).map f ≫ (G.obj j).map π = 0
-    rw [← Functor.map_comp, w, Functor.map_zero]
-  refine isRightExactLinear_of_cokernel hJ hL (G.flip.map f) (G.flip.map π) hw (fun j => ?_)
-    (h m₁ n₁) (h m₀ n₀)
-  have := (hG j).1
-  have := (hG j).2.2
-  exact ⟨(CokernelCofork.ofπ π w).mapIsColimit hc (G.obj j)⟩
+  exact isRightExactLinear_flip_of_cokernel hJ hL G hG f π w hc (h m₁ n₁) (h m₀ n₀)
 
 /-- Let `T : M × N → P` be a Deligne tensor product of finite linear abelian categories and
 `J`, `L` linear abelian categories. A functor `(M × N) × J → L` that is right exact linear

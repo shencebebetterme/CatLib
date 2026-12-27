@@ -6,6 +6,8 @@ Created: 2026-12-10 17:46:42 +08:00
 module
 
 public import CatLib.FusionCategory.Morita.DiagrammaticCenter
+public import CatLib.FusionCategory.Morita.RegularCenterPair
+public import CatLib.TensorCategory.Module.FiniteBimoduleEnd
 
 public import CatLib.CategoryTheory.Semisimple.DeligneUniversal
 public import CatLib.TensorCategory.Module.BimoduleCrossingEquivalence

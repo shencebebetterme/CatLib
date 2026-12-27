@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Witt.ScalarExtension.Embedding
 public import CatLib.FusionCategory.Frobenius.BraidedFieldEntries
+public import CatLib.FusionCategory.Finiteness.CountableForm
 
 /-! # Descent of nondegenerate braided fusion categories to algebraic numbers -/
 
@@ -23,34 +24,32 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 
 
 open Semisimple AlgebraicFrame
-variable {L : Type} [Field L] [CharZero L] [IsAlgClosed L]
+section
+universe u
+variable {L : Type u} [Field L] [CharZero L] [IsAlgClosed L]
 local notation "A" => algebraicClosure ℚ L
 
 /-- Tensor coordinates with algebraic entries also give algebraic
 braiding matrices. Finiteness of the set of braidings controls their orbits. -/
-theorem algebraic {C : Type 1} [Category.{0} C] [BraidedFusionCategory L C]
+theorem algebraic {C : Type (u+1)} [Category.{u} C] [BraidedFusionCategory L C]
     (P : AlgebraicTensorCoordinates L C) : P.BraidedOver (A) := by
   have := FiniteAbelianCategory.finite_simples (k:=L) (C:=C)
   obtain ⟨T,h⟩ := P.eventually_definedOver.exists
   let := numberField_fieldOfScalars T
-  refine ⟨⟨P.unit.defined_id,fun i j => (P.binary i j).defined_id,?_,?_,?_⟩,?_⟩
-  · intro i j t
-    have a := P.assoc (simple L i) (simple L j) (simple L t)
-    exact ⟨a,a.inv⟩
-  · intro i
-    have a := P.left (simple L i)
-    exact ⟨a,a.inv⟩
-  · intro i
-    have a := P.right (simple L i)
-    exact ⟨a,a.inv⟩
+  refine ⟨P.definedOver_algebraicClosure,?_⟩
   · intro i j
     have a : ((simple L i).tensor P.binary (simple L j)).Defined
         ((simple L j).tensor P.binary (simple L i)) (β_ i.rep j.rep).hom :=
       Frobenius.BraidedField.crossing_defined h (Framed.simple _ C i) (Framed.simple _ C j)
     exact ⟨a,a.inv⟩
 
-instance closed (L : Type) [Field L] [CharZero L] [IsAlgClosed L] :
+instance closed (L : Type*) [Field L] [CharZero L] [IsAlgClosed L] :
     IsAlgClosed (algebraicClosure ℚ L) := IsAlgClosure.isAlgClosed ℚ
+
+end
+
+variable {L : Type} [Field L] [CharZero L] [IsAlgClosed L]
+local notation "A" => algebraicClosure ℚ L
 
 omit [CharZero L] in
 theorem reflect {K : Type} [Field K] [IsAlgClosed K]

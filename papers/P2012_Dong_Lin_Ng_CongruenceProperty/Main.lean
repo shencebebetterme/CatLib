@@ -4,7 +4,8 @@ Authors: Ce Shen
 Created: 2026-12-16 17:12:12 +08:00
 -/
 module
-public import CatLib.Modular.LinearLift
+public import CatLib.Modular.PrimePowerLift
+public import CatLib.Modular.ReductionLevel
 
 public import CatLib.FusionCategory.Center.ProjectiveGalois
 public import CatLib.FusionCategory.Center.WindingOne
@@ -38,3 +39,10 @@ open CatLib CatLib.FusionCenter
 #check ribbon_galois_twist_ratios
 #check ribbon_galois_normalized_twists
 #check squaredGaloisSymmetry
+
+-- Consequences for the integral model at this exact level.
+#check ribbon_linearLift_integral_model
+#check ribbon_linearLift_mem_integralAway
+#check ribbon_linearLift_hermitian_model
+#check ribbon_linearLift_free_of_prime_power
+#check ribbon_linearLift_reduction_level

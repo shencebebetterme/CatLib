@@ -49,7 +49,8 @@ theorem scalarEnd [Preadditive D] [MonoidalPreadditive D]
 section Abelian
 variable [RigidCategory D] [Abelian D] [MonoidalPreadditive D]
 
-instance : Abelian (RelativeCenter F) :=
+omit [RigidCategory D] in
+instance [∀ X : C, HasLeftDual (F.obj X)] [∀ X : C, HasRightDual (F.obj X)] : Abelian (RelativeCenter F) :=
   CatLib.abelianOfConservativeFunctor (forget F)
 
 instance : PreservesFiniteLimits (restrict F) := by
@@ -64,7 +65,8 @@ instance : PreservesFiniteColimits (restrict F) := by
 
 variable (k : Type*) [Field k] [Linear k D] [MonoidalLinear k D]
 
-instance [LocallyFinite k D] : LocallyFinite k (RelativeCenter F) where
+omit [RigidCategory D] in
+instance [∀ X : C, HasLeftDual (F.obj X)] [∀ X : C, HasRightDual (F.obj X)] [LocallyFinite k D] : LocallyFinite k (RelativeCenter F) where
   hom_finite _ _ := FiniteDimensional.of_injective ((forget F).mapLinearMap k)
     (forget F).map_injective
   finite_length := HasFiniteLength.of_faithful_exact k (forget F)

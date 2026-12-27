@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.Grothendieck.TableRingEquiv
 public import CatLib.FusionRing.CharacterCompleteness
 public import CatLib.NumberTheory.RankUnitEquation
 public import CatLib.NumberTheory.RealCyclotomicIntersection
+public import CatLib.NumberTheory.IndicatorNumberField
 
 /-! # The proper S-unit equation attached to modular categories
 
@@ -42,10 +43,8 @@ theorem rankConductor_pos (n : ℕ) : 0 < rankConductor n := galoisPeriodBound_p
 /-- The cyclotomic field `ℚ(ζ_N)` with `N = rankConductor n`. -/
 def rankField (n : ℕ) : IntermediateField ℚ ℂ := indicatorValueField ℂ (rankConductor n)
 
-instance rankField.numberField (n : ℕ) : NumberField (rankField n) where
-  to_finiteDimensional := FiniteDimensional.of_finrank_pos (by
-    rw [rankField,indicatorValueField_degree (rankConductor_pos n)]
-    exact Nat.totient_pos.mpr (rankConductor_pos n))
+instance rankField.numberField (n : ℕ) : NumberField (rankField n) :=
+  indicatorValueField_numberField ℂ (rankConductor_pos n)
 
 /-- The subgroup of units with trivial valuation away from the rank conductor. -/
 def rankUnits (n : ℕ) : Subgroup (rankField n)ˣ :=
@@ -88,9 +87,11 @@ theorem ribbonDimension_norm_sq (i : L) : ((‖d i‖ ^ 2 : ℝ) : ℂ) = d i ^ 
 variable (hm : r.IsModular ℂ) {n : ℕ}
 
 include hm in
-/-- The rank bounds the dimension field and the denominator support of `D⁻¹`. -/
-theorem modular_rank_arithmetic (e : Fin n ≃ L) :
-    (∀ i, d i ∈ rankField n) ∧ ((D : ℝ) : ℂ)⁻¹ ∈ integralAway (rankConductor n) := by
+/-- The level controls the dimension field and the primes that may occur
+in denominators of the inverse global dimension. -/
+theorem modular_arithmetic_of_twistLevel_dvd (level : ribbonTwistLevel r ∣ n) :
+    (∀ i, d i ∈ indicatorValueField ℂ n) ∧
+      (∑ i : L, d i ^ 2)⁻¹ ∈ integralAway n := by
   let := fusionCategory_center ℂ C
   let : Finite (SimpleClass (Center C)) := FiniteAbelianCategory.finite_simples (k := ℂ)
   let := Fintype.ofFinite (SimpleClass (Center C))
@@ -98,9 +99,7 @@ theorem modular_rank_arithmetic (e : Fin n ≃ L) :
   let hs := r.isSpherical
   let u := ribbonCenterOfSpherical ℂ p hs
   have hu : CenterTwistInducedBy p u.toBraidingTwist := centerBraidingTwist_induced p
-  have period : frobeniusSchurExponent p hs ∣ rankConductor n := by
-    have level := ribbonTwistLevel_dvd_rankBound r hm
-    rw [← Fintype.card_congr e,Fintype.card_fin] at level
+  have period : frobeniusSchurExponent p hs ∣ n := by
     have eq : frobeniusSchurExponent p hs = ribbonTwistLevel r :=
       braidedPairTwistLevel r p (fun _ => rfl) (hopfLinkCharacter_injective_of_isModular r hm) u hu hs
     rwa [eq]
@@ -108,16 +107,22 @@ theorem modular_rank_arithmetic (e : Fin n ≃ L) :
   · intro i
     exact pivotalDimension_mem_twistLevelField p hs u hu
       ((ribbonTwistLevel_dvd_iff u _).mp period) i.rep
-  · have mass : ((D : ℝ) : ℂ) = (sphericalDimensionInteger p : ℂ) := by
-      simp only [Complex.ofReal_sum,ribbonDimension_norm_sq]
-      rfl
-    rw [mass]
+  · change (sphericalDimensionInteger p : ℂ)⁻¹ ∈ integralAway n
     apply inv_mem_integralAway_of_prime_support (sphericalGlobalDimension_ne_zero p hs)
     intro P hP h
     have hn := (categoricalCauchy p hs P).mp h
     obtain ⟨q,hq⟩ := period
     rw [hq,Nat.cast_mul]
     exact P.mul_mem_right _ hn
+
+include hm in
+/-- The rank bounds the dimension field and the denominator support of `D⁻¹`. -/
+theorem modular_rank_arithmetic (e : Fin n ≃ L) :
+    (∀ i, d i ∈ rankField n) ∧ ((D : ℝ) : ℂ)⁻¹ ∈ integralAway (rankConductor n) := by
+  have level := ribbonTwistLevel_dvd_rankBound r hm
+  rw [← Fintype.card_congr e,Fintype.card_fin] at level
+  simp only [Complex.ofReal_sum,ribbonDimension_norm_sq]
+  exact modular_arithmetic_of_twistLevel_dvd r hm level
 
 include hm in
 /-- Every complex modular category gives a proper `S`-unit solution in the same

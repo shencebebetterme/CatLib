@@ -5,7 +5,7 @@ Created: 2026-12-12 16:41:06 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Finiteness.BraidedComparison
+public import CatLib.FusionCategory.Finiteness.BaseChangeModels
 public import CatLib.FusionCategory.Center.IdentityAutTransport
 public import CatLib.TensorCategory.Semisimple.GradingCharacter
 public import CatLib.CategoryTheory.Semisimple.FiniteNaturalMaps
@@ -57,15 +57,6 @@ namespace BraidedBaseChange
 variable {K k : Type} [Field K] [Field k] [IsAlgClosed K] [IsAlgClosed k]
     {B C : Type 1} [Category.{0} B] [Category.{0} C]
     [BraidedFusionCategory K B] [BraidedFusionCategory k C] (a : BraidedBaseChange K k B C)
-
-theorem simple_iff (X : B) : Simple X ↔ Simple (a.F.obj X) := by
-  constructor
-  · intro h
-    exact (IsMultifusionCategory.semisimple (k := k) _).simple_of_end_finrank_one k
-      ((a.finrank _ _).symm.trans (finrank_endomorphism_simple_eq_one K X))
-  · intro h
-    exact (IsMultifusionCategory.semisimple (k := K) _).simple_of_end_finrank_one K
-      ((a.finrank _ _).trans (finrank_endomorphism_simple_eq_one k _))
 
 /-- Isomorphic images of simples imply isomorphic sources. -/
 theorem iso_of_simple {X Y : B} [Simple X] [Simple Y] (i : a.F.obj X ≅ a.F.obj Y) :

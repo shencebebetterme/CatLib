@@ -12,21 +12,26 @@ public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 public section
 namespace CatLib
 
+/-- With a primitive root present the indicator field is the entire
+cyclotomic extension. -/
+theorem indicatorValueField_isCyclotomicExtension {k : Type*} [Field k] [CharZero k]
+    {N : ℕ} [NeZero N] {ζ : k} (hζ : IsPrimitiveRoot ζ N) :
+    IsCyclotomicExtension {N} ℚ (indicatorValueField k N) := by
+  rw [indicatorValueField_eq_adjoin_root hζ]
+  have hζalg : IsAlgebraic ℚ ζ :=
+    ((hζ.isIntegral (NeZero.pos N)).tower_top (A := ℚ)).isAlgebraic
+  change IsCyclotomicExtension {N} ℚ (IntermediateField.adjoin ℚ {ζ}).toSubalgebra
+  rw [IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic hζalg]
+  exact hζ.adjoin_isCyclotomicExtension ℚ
+
 /-- The torsion order in the field of n-th roots of unity divides twice n. -/
 theorem indicatorValueField_pow_two_mul {k : Type*} [Field k] [CharZero k] {N : ℕ} [NeZero N]
     {ζ : k} (hζ : IsPrimitiveRoot ζ N) {ω : k}
     (hω : ω ∈ indicatorValueField k N) (hfin : IsOfFinOrder ω) :
     ω ^ (2 * N) = 1 := by
-  rw [indicatorValueField_eq_adjoin_root hζ] at hω
-  have hζalg : IsAlgebraic ℚ ζ :=
-    ((hζ.isIntegral (NeZero.pos N)).tower_top (A := ℚ)).isAlgebraic
-  have : IsCyclotomicExtension {N} ℚ (IntermediateField.adjoin ℚ {ζ}) := by
-    change IsCyclotomicExtension {N} ℚ (IntermediateField.adjoin ℚ {ζ}).toSubalgebra
-    rw [IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic hζalg]
-    exact hζ.adjoin_isCyclotomicExtension ℚ
-  have : NumberField (IntermediateField.adjoin ℚ {ζ}) :=
-    IsCyclotomicExtension.numberField {N} ℚ _
-  let w : IntermediateField.adjoin ℚ {ζ} := ⟨ω, hω⟩
+  have := indicatorValueField_isCyclotomicExtension hζ
+  have : NumberField (indicatorValueField k N) := IsCyclotomicExtension.numberField {N} ℚ _
+  let w : indicatorValueField k N := ⟨ω, hω⟩
   have hwfin : IsOfFinOrder w := by
     obtain ⟨m, hm, hm1⟩ := isOfFinOrder_iff_pow_eq_one.mp hfin
     exact isOfFinOrder_iff_pow_eq_one.mpr ⟨m, hm, Subtype.ext hm1⟩

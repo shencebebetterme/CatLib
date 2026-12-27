@@ -28,7 +28,7 @@ theorem mixed (U : D ⥤ C) [U.Monoidal] (A B : D) {V W Z : C} (f : V ⊗ W ⟶ 
   rw [l,l,comp_whiskerRight,assoc,whisker_exchange_assoc]
   monoidal
 
-variable [RightRigidCategory C]
+variable [∀ A : D, HasRightDual (U.obj A)]
 local notation "Z" => Universal.obj (P X)
 
 theorem triple (A B E : D) :
@@ -43,6 +43,7 @@ theorem crossing_tensor (B E : D) :
     r U Z B E ≫ P.crossing X (B ⊗ E) ≫ l U B E Z =
       P.crossing X B ▷ U.obj E ≫ (α_ _ _ _).hom ≫ U.obj B ◁ P.crossing X E := by
   apply (cancel_epi (α_ Z (U.obj B) (U.obj E)).inv).mp
+  let := hasRightDualTensor (X := U.obj B) (Y := U.obj E)
   apply P.tensor_ext X
   intro A
   apply (cancel_epi (α_ (X ⊗ U.obj A) (U.obj B) (U.obj E)).hom).mp

@@ -330,27 +330,18 @@ theorem invariant_stabilise_inv (n : ℕ) (γ : CatLib.ArtinBraid.GroupOn n) (i 
 /-- A stabilisation does not change the number `T`. -/
 theorem invariant_eq_of_isStabilisation {x y : Σ n, CatLib.ArtinBraid.GroupOn n}
     (h : CatLib.ArtinBraid.IsStabilisation x y) : E.invariant x.2 = E.invariant y.2 := by
-  obtain ⟨n, γ⟩ := x
-  obtain ⟨i, hi, rfl | rfl⟩ := h
-  · exact (E.invariant_stabilise n γ i hi).symm
-  · exact (E.invariant_stabilise_inv n γ i hi).symm
+  exact h.invariant (fun _ => E.invariant) E.invariant_stabilise E.invariant_stabilise_inv
 
 /-- A Markov move does not change the number `T`. -/
 theorem invariant_eq_of_markovMove {x y : Σ n, CatLib.ArtinBraid.GroupOn n} (h : CatLib.ArtinBraid.MarkovMove x y) :
     E.invariant x.2 = E.invariant y.2 := by
-  rcases h with ⟨α, rfl⟩ | h | h
-  · exact (E.invariant_conj α x.2).symm
-  · exact E.invariant_eq_of_isStabilisation h
-  · exact (E.invariant_eq_of_isStabilisation h).symm
+  exact h.invariant (fun _ => E.invariant) (fun _ => E.invariant_conj)
+    E.invariant_eq_of_isStabilisation
 
 /-- Markov equivalent braids have the same number `T`: the algebraic half of Turaev's theorem. -/
 theorem invariant_eq_of_markovEquiv {x y : Σ n, CatLib.ArtinBraid.GroupOn n} (h : CatLib.ArtinBraid.MarkovEquiv x y) :
     E.invariant x.2 = E.invariant y.2 := by
-  induction h with
-  | rel x y h => exact E.invariant_eq_of_markovMove h
-  | refl x => rfl
-  | symm x y _ ih => exact ih.symm
-  | trans x y z _ _ ih1 ih2 => exact ih1.trans ih2
+  exact h.invariant (fun _ => E.invariant) E.invariant_eq_of_markovMove
 
 end EnhancedYangBaxterOperator
 

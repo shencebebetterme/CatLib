@@ -5,7 +5,11 @@ Created: 2026-12-10 00:30:58 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Morita.RelativeProductNonzero
+
 public import CatLib.FusionCategory.Morita.DiagrammaticCenter
+public import CatLib.FusionCategory.Morita.RegularCenterPair
+public import CatLib.TensorCategory.Module.FiniteBimoduleEnd
 
 public import CatLib.FusionCategory.Dimension.MoritaCategorical
 public import CatLib.FusionCategory.Morita
@@ -374,3 +378,10 @@ intertwining both actions, `F(X·m·Y) ≅ X·F(m)·Y`. -/
 #check CatLib.FiniteSemisimpleBimoduleCategory.exists_envelopingDual
 #check CatLib.FiniteSemisimpleBimoduleCategory.centerPair_closed
 #check CatLib.FiniteSemisimpleBimoduleCategory.diagrammaticPair_closed
+
+-- Relative products and endomorphisms for finite bimodule categories
+#check CatLib.FiniteSemisimpleBimoduleCategory.regular_centerPair
+#check CatLib.FiniteBimoduleCategory.relativeProduct_nonzero
+#check CatLib.FiniteSemisimpleBimoduleCategory.relativeProduct_nonzero
+#check CatLib.FiniteBimoduleCategory.finiteEnd
+#check CatLib.FiniteBimoduleCategory.endTensor_rightExact

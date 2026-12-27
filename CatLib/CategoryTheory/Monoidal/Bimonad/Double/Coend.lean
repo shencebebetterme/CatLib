@@ -18,10 +18,10 @@ set_option backward.isDefEq.respectTransparency false
 variable {D C : Type*} [Category* D] [Category* C] [MonoidalCategory C]
 
 open Limits Opposite
-variable [RightRigidCategory C] {A B : D ⥤ C} {N : C}
+variable {A B : D ⥤ C} {N : C} [∀ i : D, HasRightDual (B.obj i)]
 
 /-- The integrand at (i,j) is the dual of B(i) tensored with A(j). -/
-def integrand (A B : D ⥤ C) : Dᵒᵖ ⥤ D ⥤ C where
+def integrand (A B : D ⥤ C) [∀ i : D, HasRightDual (B.obj i)] : Dᵒᵖ ⥤ D ⥤ C where
   obj i := A ⋙ tensorLeft ((B.obj i.unop)ᘁ)
   map f :=
     { app j := (B.map f.unop)ᘁ ▷ A.obj j
@@ -29,7 +29,7 @@ def integrand (A B : D ⥤ C) : Dᵒᵖ ⥤ D ⥤ C where
   map_id i := by ext; simp
   map_comp f g := by ext; simp [comp_rightAdjointMate,comp_whiskerRight]
 
-theorem slide {X Y Z : C} (f : X ⟶ Y) (p : Z ⟶ X ⊗ N) :
+theorem slide {X Y Z : C} [HasRightDual X] [HasRightDual Y] (f : X ⟶ Y) (p : Z ⟶ X ⊗ N) :
     fᘁ ▷ Z ≫ (tensorLeftHomEquiv Z X (Xᘁ) N).symm p =
       (tensorLeftHomEquiv Z Y (Yᘁ) N).symm (p ≫ f ▷ N) := by
   dsimp only [tensorLeftHomEquiv,Equiv.coe_fn_symm_mk]
@@ -99,7 +99,7 @@ theorem coend_iff : Nonempty (Universal A B) ↔ HasCoend (integrand A B) :=
   ⟨fun ⟨p⟩ => ⟨⟨p.cowedge,p.isColimit⟩⟩,fun _ =>
     ⟨universalOfColimit (colimit.cocone _) (colimit.isColimit _)⟩⟩
 
-def ofCoends (T : C ⥤ C) [∀ X, HasCoend (integrand (tensorLeft X) T)] : Centralizer T :=
+def ofCoends (T : C ⥤ C) [∀ i : C, HasRightDual (T.obj i)] [∀ X, HasCoend (integrand (tensorLeft X) T)] : Centralizer T :=
   fun X => universalOfColimit (A := tensorLeft X) (colimit.cocone _) (colimit.isColimit _)
 
 end CatLib.HopfDouble

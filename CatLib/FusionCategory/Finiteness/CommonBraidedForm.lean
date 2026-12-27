@@ -26,8 +26,8 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1400000
 
 /-- A comparison functor from a common field of definition. -/
-structure BraidedBaseChange (K : Type) (k : Type*) [Field K] [Field k]
-    (B : Type 1) (C : Type*) [Category.{0} B] [Category* C]
+structure BraidedBaseChange (K k : Type*) [Field K] [Field k]
+    (B C : Type*) [Category* B] [Category* C]
     [BraidedFusionCategory K B] [BraidedFusionCategory k C] where
   field : K →+* k
   F : B ⥤ C
@@ -43,8 +43,8 @@ attribute [instance] BraidedBaseChange.additive BraidedBaseChange.braided
 
 /-- A common form with a bijection of simples and chosen lifts of
 simple representatives to the middle category. -/
-structure CommonBraidedForm (k : Type*) (l : Type) [Field k] [Field l]
-    (C : Type*) (D : Type 1) [Category* C] [Category.{0} D]
+structure CommonBraidedForm (k l : Type*) [Field k] [Field l]
+    (C D : Type*) [Category* C] [Category* D]
     [BraidedFusionCategory k C] [BraidedFusionCategory l D] where
   K : Type
   [field : Field K]

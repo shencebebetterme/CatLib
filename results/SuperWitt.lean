@@ -5,7 +5,11 @@ Created: 2026-12-11 00:56:55 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.SuperWitt.ExtensionTransfer
+public import CatLib.FusionCategory.SuperWitt.Stabilization
+public import CatLib.FusionCategory.Fermionic.FieldKernel
+public import CatLib.FusionCategory.SuperWitt.DeligneSuperization
+
+public import CatLib.FusionCategory.SuperWitt.LiftTransport
 
 public import CatLib.FusionCategory.Fermionic.IsingGenerator
 public import CatLib.FusionCategory.ModularExtension.Sixteen.KitaevIndices
@@ -177,3 +181,14 @@ public import CatLib.FusionCategory.Fermionic.WeakGeneration
 #check CatLib.SuperWitt.exists_anisotropic
 #check CatLib.SuperWitt.Model.exists_minimalExtension_over
 #check CatLib.SuperWitt.baseChange_surjective_over
+
+-- The kernel and the fibers in characteristic zero
+#check CatLib.SuperWitt.class_eq_iff_stablyEquivalent
+#check CatLib.SuperWitt.class_eq_zero_iff_isRelativeCenter
+#check CatLib.SuperWitt.baseChange_of_deligne
+#check CatLib.SuperWitt.kernel_eq_isingSubgroup
+#check CatLib.SuperWitt.kernel_generated_by_ising
+#check CatLib.SuperWitt.cyclic_ker
+#check CatLib.SuperWitt.card_fiber_over
+#check CatLib.SuperWitt.baseChange_eq_classOf_iff_over
+#check CatLib.SuperWitt.ChangeField.transport_baseChange

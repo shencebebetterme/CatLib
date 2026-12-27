@@ -4,9 +4,7 @@ Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
 
-public import CatLib.LinearAlgebra.IntegralForm.StableDiagonal
-public import CatLib.LinearAlgebra.IntegralForm.StableEquivalence
-public import CatLib.LinearAlgebra.IntegralForm.LinkingPairing
+public import CatLib.LinearAlgebra.IntegralForm.StablePresentation
 public import CatLib.ModularFunctor.LinkingGaussSum
 
 /-! # Linking Gauss sums from the torsion pairing and free rank
@@ -83,25 +81,11 @@ theorem linkingGaussSum_eq_of_torsion (hA : A.IsSymm) (hB : B.IsSymm)
     (F : AddCommGroup.torsion G ≃+ AddCommGroup.torsion H)
     (hF : ∀ a b, l' (F a) (F b) = l a b) :
     linkingGaussSum N q A = linkingGaussSum N q B := by
-  obtain ⟨_, D, hD, hd, hc, e, he⟩ := hl.decompose hA hφ
-  obtain ⟨_, D', hD', hd', hc', e', he'⟩ := hl'.decompose hB hψ
-  let f := (e.trans F).trans e'.symm
-  obtain ⟨U, W, hU, hW, hu, hw, h⟩ := exists_unimodular_congruent_of_isometry
-    hD hD' hd hd' f fun x y x' y' hx hy => by
-      have eq := hF (e (Submodule.Quotient.mk x)) (e (Submodule.Quotient.mk y))
-      rw [show F (e (Submodule.Quotient.mk x)) = e' (Submodule.Quotient.mk x') from
-        (e'.apply_symm_apply _).symm.trans (congrArg e' hx),
-        show F (e (Submodule.Quotient.mk y)) = e' (Submodule.Quotient.mk y') from
-        (e'.apply_symm_apply _).symm.trans (congrArg e' hy), he, he', AddCircle.coe_neg,
-        AddCircle.coe_neg, neg_inj, eq_comm, ← sub_eq_zero, ← AddCircle.coe_sub,
-        AddCircle.coe_eq_zero_iff] at eq
-      obtain ⟨z, hz⟩ := eq
-      exact ⟨z, by rw [← hz, zsmul_one]⟩
-  have hq := ne_zero_of_period hN
-  rw [← linkingGaussSum_of_congruent h₂ hN hA hc, ← linkingGaussSum_of_congruent h₂ hN hB hc',
-    linkingGaussSum_fromBlocks hq, linkingGaussSum_fromBlocks hq,
-    linkingGaussSum_of_unimodular_stabilization h₂ hN hp hn hD hU hW hu hw h,
-    linkingGaussSum_zero, linkingGaussSum_zero, Fintype.card_fin, Fintype.card_fin, hr]
+  obtain ⟨_, _, a, b, ha, hb, h⟩ := hl.stable_congruence hA hB hφ hψ hl' hr F hF
+  exact linkingGaussSum_of_unimodular_stabilization h₂ hN hp hn hA
+    (isSymm_diagonal a) (isSymm_diagonal b)
+    (by rw [det_diagonal]; exact IsUnit.prod_iff.mpr fun i _ => ha i)
+    (by rw [det_diagonal]; exact IsUnit.prod_iff.mpr fun i _ => hb i) h
 
 /-- An isomorphism of presented groups preserving the torsion pairings suffices. -/
 theorem linkingGaussSum_eq_of_presentedPairing (hA : A.IsSymm) (hB : B.IsSymm)
