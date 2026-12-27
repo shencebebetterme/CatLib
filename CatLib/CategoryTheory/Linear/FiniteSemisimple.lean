@@ -64,6 +64,27 @@ theorem exists_finset (h : IsFiniteSemisimple k C) :
   have := h.finite_simpleClasses
   exact SimpleClass.exists_finset C
 
+attribute [local instance] Abelian.hasFiniteBiproducts
+
+/-- A finite abelian category with finite simple decompositions is finite semisimple. -/
+theorem of_finiteAbelian (k : Type*) [Field k] (A : Type*) [Category* A] [Abelian A]
+    [Linear k A] [FiniteAbelianCategory k A] (h : ∀ X : A, CatLib.IsFiniteSemisimple X) :
+    IsFiniteSemisimple k A where
+  toHasSchurDecomposition := HasSchurDecomposition.ofAbelian h
+  toHasFiniteBiproducts := inferInstance
+  toIsIdempotentComplete := inferInstance
+  finiteDimensional_hom := LocallyFinite.hom_finite (k := k)
+  finite_simpleClasses := FiniteAbelianCategory.finite_simples (k := k)
+
+/-- The same result for a compatible abelian structure on the given additive category. -/
+theorem of_admits (k : Type*) [Field k] (A : Type*) [Category* A] [Preadditive A]
+    [Linear k A] [AdmitsFiniteAbelian k A] [HasSimpleBiproducts A] :
+    IsFiniteSemisimple k A := by
+  let := abelianOfPreadditive _ (AdmitsFiniteAbelian.abelian (k := k) (C := A))
+  have := AdmitsFiniteAbelian.laws (k := k) (C := A)
+  exact of_finiteAbelian k A fun X => (hasSimpleBiproduct_iff X).mp
+    (HasSimpleBiproducts.decompose X)
+
 end Linear.IsFiniteSemisimple
 
 end CategoryTheory

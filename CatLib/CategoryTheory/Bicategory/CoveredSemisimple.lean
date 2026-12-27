@@ -86,7 +86,7 @@ theorem Linear.IsFiniteSemisimple.of_naturalSum {A : Type u₁} [Category.{v₁}
   have := SemisimpleAbelian.isFiniteAbelian_of_regular k hreg hfin
     (fun j : Σ i, S i => (G j.1).obj j.2.1) hG
   have := SemisimpleAbelian.isSemisimple_of_regular k hreg fun a : A => hfin a a
-  exact CatLib.TensorCategory.linearIsFiniteSemisimple_of_isFiniteAbelian k A
+  exact CategoryTheory.Linear.IsFiniteSemisimple.of_admits k A
 
 namespace Bicategory
 

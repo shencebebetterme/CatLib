@@ -75,7 +75,7 @@ theorem exists_coefficient_ne {α β : {α : F ⟶ G // NatTrans.IsMonoidal α}}
     by_contra! h'
     exact h (Subtype.ext (NatTrans.ext (funext h')))
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := D)
-  obtain ⟨m, s, i, p, hsum⟩ := exists_simpleClass_decomposition k (G.obj X)
+  obtain ⟨m, s, i, p, hsum⟩ := CatLib.SimpleClass.exists_total (G.obj X)
   obtain ⟨j, hj⟩ : ∃ j, α.1.app X ≫ p j ≠ β.1.app X ≫ p j := by
     by_contra! h'
     refine hX ?_

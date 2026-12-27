@@ -88,6 +88,6 @@ theorem of_naturalRetract [HasFiniteBiproducts A] [IsIdempotentComplete A]
     rw [← this, hp, comp_zero]
   have := SemisimpleAbelian.isFiniteAbelian_of_regular k hreg hfin (fun j : s => Ψ.obj j.1) hG
   have := SemisimpleAbelian.isSemisimple_of_regular k hreg fun X : A => hfin X X
-  exact CatLib.TensorCategory.linearIsFiniteSemisimple_of_isFiniteAbelian k A
+  exact CategoryTheory.Linear.IsFiniteSemisimple.of_admits k A
 
 end CategoryTheory.Linear.IsFiniteSemisimple

@@ -50,7 +50,7 @@ theorem full_of_forall_hom_unit_eq_zero
   have : Simple (F.obj (𝟙_ C)) := Simple.of_iso (Functor.Monoidal.εIso F).symm
   refine full_of_full_unit F (fun X => ⟨Xᘁ, ⟨inferInstance⟩⟩) fun Z g => ?_
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
-  obtain ⟨n, a, ι, π, hsum⟩ := exists_simpleClass_decomposition k Z
+  obtain ⟨n, a, ι, π, hsum⟩ := CatLib.SimpleClass.exists_total Z
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := D)
   have key : ∀ t, ∃ c : 𝟙_ C ⟶ (a t).rep, F.map c = g ≫ F.map (π t) := fun t => by
     by_cases hg : g ≫ F.map (π t) = 0

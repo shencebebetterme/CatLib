@@ -100,7 +100,7 @@ theorem exists_generator_of_isFiniteAbelian [AdmitsFiniteAbelian k M] [HasSimple
   let _ : Fintype (SimpleClass M) := Fintype.ofFinite _
   let S : SimpleClass M → M := fun a => a.rep
   refine ⟨⨁ S, fun n => ?_⟩
-  obtain ⟨t, a, ι, π, hsum⟩ := exists_simpleClass_decomposition k n
+  obtain ⟨t, a, ι, π, hsum⟩ := CatLib.SimpleClass.exists_total n
   let U : Fin t → C := fun _ => 𝟙_ C
   refine ⟨⨁ U,
     ∑ j, π j ≫ biproduct.ι S (a j) ≫ (λₗ[C] (⨁ S)).inv ≫ biproduct.ι U j ⊵ₗ (⨁ S),

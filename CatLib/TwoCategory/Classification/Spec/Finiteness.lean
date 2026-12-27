@@ -59,7 +59,7 @@ omit [IsAlgClosed k] [MonoidalCategory D] [Simple (𝟙_ D)] in
 theorem hom_ext_of_simple {X S : D} [Simple S] {g g' : X ⟶ S}
     (h : ∀ a : S ⟶ X, a ≫ g = a ≫ g') : g = g' := by
   have : HasKernels D := AdmitsLocallyFinite.hasKernels k D
-  obtain ⟨m, s, i, p, hsum⟩ := exists_simpleClass_decomposition k X
+  obtain ⟨m, s, i, p, hsum⟩ := CatLib.SimpleClass.exists_total X
   have h2 (j : Fin m) : i j ≫ g = i j ≫ g' := by
     by_cases hj : Nonempty (S ≅ (s j).rep)
     · obtain ⟨φ⟩ := hj

@@ -6,7 +6,7 @@ module
 public import CatLib.TwoCategory.Gray.ActionPasting
 public import CatLib.TwoCategory.Gray.Spherical
 public import CatLib.TwoCategory.Gray.Spherical.Properties
-public import CatLib.CategoryTheory.Bicategory.Presemisimple.EndSimple
+public import CatLib.CategoryTheory.Semisimple.EndSimple
 public import CatLib.CategoryTheory.Bicategory.Presemisimple.Unfold
 
 @[expose] public section

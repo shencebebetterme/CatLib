@@ -4,7 +4,7 @@ Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
 public import CatLib.TwoCategory.Classification.Centre.Monoidal
-public import CatLib.TwoCategory.Classification.Centre.Representing
+public import CatLib.CategoryTheory.Semisimple.Representable
 public import CatLib.TwoCategory.Reduction.ObjectGenerator
 
 @[expose] public section
@@ -127,7 +127,7 @@ theorem exists_universal_family [IsAlgClosed k] (y : D.hom i j)
     refine FiniteDimensional.of_injective ((LinearMap.proj R).comp (families b p).subtype) ?_
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     exact fun v hv => Subtype.ext (eq_zero_of_generator r v.2 hv)
-  refine exists_representing (fun p : y ⟶ y => families b p) hy (precompFamilies b _ _) ?_ ?_
+  refine Linear.IsFiniteSemisimple.exists_representing (fun p : y ⟶ y => families b p) hy (precompFamilies b _ _) ?_ ?_
   · exact fun p v => Subtype.ext (funext fun x => by simp [precompFamilies])
   · exact fun f g v => Subtype.ext (funext fun x => by simp [precompFamilies])
 

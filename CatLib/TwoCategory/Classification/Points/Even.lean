@@ -57,7 +57,7 @@ theorem eq_of_even [IsAlgClosed k] (h2 : (2 : k) ≠ 0) (K : (VecG.superVec k) �
     (h : ∀ a : 𝟙_ (VecG.superVec k) ⟶ v, K.map a ≫ g = K.map a ≫ g') : g = g' := by
   have : HasKernels (VecG.superVec k) := AdmitsLocallyFinite.hasKernels k _
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (VecG.superVec k))
-  obtain ⟨m, s, i, p, hsum⟩ := exists_simpleClass_decomposition k v
+  obtain ⟨m, s, i, p, hsum⟩ := CatLib.SimpleClass.exists_total v
   have h1 (j : Fin m) : K.map (i j) ≫ g = K.map (i j) ≫ g' := by
     have : Simple (s j).rep := inferInstance
     obtain ⟨⟨φ⟩⟩ | hβ := braiding_of_simple k (s j).rep

@@ -96,7 +96,7 @@ theorem actsAlike_obj [IsAlgClosed k] [CharZero k] (J : D.CentralFunctor (VecG.s
   have := (J.linear 0).1
   have : Limits.HasKernels (VecG.superVec k) := AdmitsLocallyFinite.hasKernels k _
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (VecG.superVec k))
-  obtain ⟨m, s, i, p, hsum⟩ := exists_simpleClass_decomposition k V
+  obtain ⟨m, s, i, p, hsum⟩ := CatLib.SimpleClass.exists_total V
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (D.EndUnit 0))
   refine .of_sum (fun t => J.lift.map (p t)) (fun t => J.lift.map (i t)) ?_ fun t => ?_
   · change ∑ t, (J.fn 0).map (p t) ≫ (J.fn 0).map (i t) = 𝟙 _

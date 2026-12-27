@@ -8,7 +8,7 @@ Objects of morphisms in linear Gray categories over a multifusion category.
 -/
 public import CatLib.TwoCategory.Classification.BaseChange.Cone
 public import CatLib.TwoCategory.Classification.Centre.Monoidal
-public import CatLib.TensorCategory.BoundaryStrip.Representable
+public import CatLib.CategoryTheory.Semisimple.Representable
 
 @[expose] public section
 open CatLib
@@ -25,7 +25,7 @@ parallel 1-morphisms with coefficients in `E` are the morphisms to an object of 
 
 universe w u v
 
-open CategoryTheory Opposite CatLib.TwoCategory CatLib.TensorCategory
+open CategoryTheory CatLib.TwoCategory CatLib.TensorCategory
 
 namespace CatLib.HigherCategory.MultifusionClassification
 
@@ -53,14 +53,9 @@ theorem exists_homObject [IsAlgClosed k] [AdmitsMultifusion k E] {d d' : D.toGra
   have h2 : T.Linear k := ⟨fun a r =>
     (congrArg (Bicategory.whiskerRight · g) ((centralAct D d).map_smul r a)).trans
       (Bicategory.LocallyLinear.smul_whiskerRight r _ g)⟩
-  let P : Eᵒᵖ ⥤ ModuleCat.{u} k := T.op ⋙ (linearYoneda k (d ⟶ d')).obj g'
-  have h3 : P.Additive := ⟨fun {_ _ _ _} => ModuleCat.hom_ext (LinearMap.ext fun x =>
-    (congrArg (· ≫ x) T.map_add).trans (Preadditive.add_comp _ _ _ _ _ _))⟩
-  have h4 (b : Eᵒᵖ) : Module.Finite k (P.obj b) :=
-    (Bicategory.LocallyLinear.homFinite (k := k) d d').finiteDimensional_hom _ _
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := E)
-  exact BoundaryStrip.exists_representing k P fun {_ _} r f =>
-    ModuleCat.hom_ext (LinearMap.ext fun x =>
-      (congrArg (· ≫ x) (T.map_smul r f)).trans (Linear.smul_comp _ _ _ _ _ _))
+  have : ∀ e : E, Module.Finite k (T.obj e ⟶ g') :=
+    fun e => (Bicategory.LocallyLinear.homFinite (k := k) d d').finiteDimensional_hom _ _
+  exact (Linear.IsFiniteSemisimple.of_admits k E).exists_universalArrow T g'
 
 end CatLib.HigherCategory.MultifusionClassification

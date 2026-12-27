@@ -94,7 +94,7 @@ theorem centralizer_of_forall_simple (k : Type w) [Field k] {N : Type u} [Catego
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := N)
   intro Y hY
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := K.FullSubcategory)
-  obtain ⟨m, a, i, p, hp⟩ := exists_simpleClass_decomposition k (⟨Y, hY⟩ : K.FullSubcategory)
+  obtain ⟨m, a, i, p, hp⟩ := CatLib.SimpleClass.exists_total (⟨Y, hY⟩ : K.FullSubcategory)
   refine (Centralizes.of_sum_comp_eq_id (fun j => (p j).hom) (fun j => (i j).hom) ?_
     fun j => (h (a j).rep inferInstance).symm).symm
   exact (K.ι.map_sum _ _).symm.trans (congrArg K.ι.map hp)

@@ -6,7 +6,7 @@ module
 public import CatLib.Models.GradedVec.Scalar.SuperLine
 public import CatLib.CategoryTheory.Bicategory.IdempotentCompletion
 public import CatLib.TwoCategory.Classification.SVectNondegenerate
-public import CatLib.CategoryTheory.Bicategory.Presemisimple.EndSimple
+public import CatLib.CategoryTheory.Semisimple.EndSimple
 public import CatLib.CategoryTheory.Bicategory.ConjugateLoop
 public import CatLib.TwoCategory.StateSum.Strictification.Deloop
 public import CatLib.TwoCategory.WittStrings

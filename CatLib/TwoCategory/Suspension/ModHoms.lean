@@ -17,8 +17,6 @@ category over a multifusion category is the category of left modules of a separa
 the module functors between two of these are the bimodules, which form a semisimple finite
 abelian category (Douglas–Reutter, Proposition 1.3.13; Etingof–Nikshych–Ostrik, Theorem 2.18).
 
-* `CatLib.TensorCategory.linearIsFiniteSemisimple_of_isFiniteAbelian`: semisimple finite abelian categories
-  are finite semisimple categories.
 * `CategoryTheory.SemisimpleModuleCat.isFiniteAbelian_and_isSemisimple_hom`,
   `CategoryTheory.SemisimpleModuleCat.linearIsFiniteSemisimple_hom`: the module functors.
 -/
@@ -29,23 +27,6 @@ open CategoryTheory Limits MonoidalCategory Bicategory
 
 attribute [local instance] Bimod.homZero Bimod.homAdd Bimod.homNeg Bimod.homSub Bimod.homNSMul
   Bimod.homZSMul Bimod.bimodAddCommGroup Bimod.bimodPreadditive Bimod.homSMul Bimod.bimodLinear
-
-attribute [local instance] CategoryTheory.Abelian.hasFiniteBiproducts
-
-/-- A semisimple finite abelian linear category is a finite semisimple category. -/
-theorem CatLib.TensorCategory.linearIsFiniteSemisimple_of_isFiniteAbelian (k : Type*) [Field k] (C : Type*)
-    [Category C] [Preadditive C] [Linear k C] [CatLib.AdmitsFiniteAbelian k C]
-    [CatLib.HasSimpleBiproducts C] : Linear.IsFiniteSemisimple k C := by
-  classical
-  obtain ⟨a, ha⟩ := CatLib.AdmitsLocallyFinite.abelian (k := k) (C := C)
-  subst ha
-  exact
-    { toHasSchurDecomposition := CatLib.HasSchurDecomposition.ofAbelian
-        (fun X => (CatLib.hasSimpleBiproduct_iff X).mp (CatLib.HasSimpleBiproducts.decompose X))
-      toHasFiniteBiproducts := inferInstance
-      toIsIdempotentComplete := inferInstance
-      finiteDimensional_hom := CatLib.AdmitsLocallyFinite.finite_hom
-      finite_simpleClasses := CatLib.AdmitsFiniteAbelian.finite_simples (k := k) }
 
 namespace CategoryTheory.Bicategory.SeparableMonad
 
@@ -177,6 +158,6 @@ a multifusion category are finite semisimple. -/
 theorem linearIsFiniteSemisimple_hom (M N : SemisimpleModuleCat.{v, max u v} k A) :
     Linear.IsFiniteSemisimple k (M ⟶ N) := by
   obtain ⟨_, _⟩ := isFiniteAbelian_and_isSemisimple_hom M N
-  exact CatLib.TensorCategory.linearIsFiniteSemisimple_of_isFiniteAbelian k (M ⟶ N)
+  exact CategoryTheory.Linear.IsFiniteSemisimple.of_admits k (M ⟶ N)
 
 end CategoryTheory.SemisimpleModuleCat

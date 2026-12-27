@@ -52,7 +52,7 @@ theorem exists_natural_section (H : N ⥤ N) [H.Additive] [H.Linear k] (e : H �
       obtain ⟨c, rfl⟩ := endomorphism_simple_eq_smul_id k g
       rw [Functor.map_smul, H.map_id, Linear.comp_smul, Linear.smul_comp, Category.comp_id,
         Category.id_comp]
-  choose p a ι π hsum using exists_simpleClass_decomposition (C := N) k
+  choose p a ι π hsum using CatLib.SimpleClass.exists_total (C := N)
   have hnat : ∀ {n n' : N} (f : n ⟶ n'),
       f ≫ ∑ u, π n' u ≫ s (a n' u) ≫ H.map (ι n' u) =
         (∑ t, π n t ≫ s (a n t) ≫ H.map (ι n t)) ≫ H.map f := by

@@ -78,7 +78,7 @@ theorem full_of_superVec {k : Type w} [Field k] (h2 : (2 : k) ≠ 0) {D : Type u
     rw [h, ← hc, Linear.smul_comp, Linear.comp_smul, Category.id_comp, η_ε]
   refine full_of_full_unit K (fun X => ⟨(Xᘁ : (VecG.superVec k)), ⟨inferInstance⟩⟩) fun Z g => ?_
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (VecG.superVec k))
-  obtain ⟨m, s, i, p, hsum⟩ := exists_simpleClass_decomposition k Z
+  obtain ⟨m, s, i, p, hsum⟩ := CatLib.SimpleClass.exists_total Z
   have h1 (j : Fin m) : ∃ h : 𝟙_ _ ⟶ (s j).rep, K.map h = g ≫ K.map (p j) := by
     have : Simple (s j).rep := inferInstance
     obtain ⟨⟨φ⟩⟩ | hβ := braiding_of_simple k (s j).rep

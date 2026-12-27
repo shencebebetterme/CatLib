@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Semisimple.Representable
 public import CatLib.TensorCategory.Existence
 public import CatLib.TensorCategory.SimpleClassDuality
 public import CatLib.TensorCategory.InternalHom
@@ -20,9 +21,6 @@ is representable: a representing object is the direct sum, over the classes `a` 
 objects of `C`, of `dim Hom(F a, n)` copies of the representative of `a`. For the functor
 `X ↦ X ⊙ₗ m` of an action of a multifusion category this gives the internal Homs.
 
-* `CatLib.TensorCategory.exists_simpleClass_decomposition`: every object of a semisimple locally finite
-  category is a direct sum of finitely many representatives of classes of simple objects, stated
-  with injections and projections.
 * `CatLib.TensorCategory.exists_bijective_of_isSemisimple`: the representing object of `X ↦ Hom(F X, n)`.
 * `CatLib.TensorCategory.nonempty_internalHom`: a locally finite category with a bilinear action of a
   multifusion category has all internal Homs.
@@ -33,31 +31,6 @@ universe w v u v' u'
 open CategoryTheory CategoryTheory.Limits
 
 namespace CatLib.TensorCategory
-
-section Decomposition
-
-variable {C : Type u} [Category.{v} C] [Preadditive C]
-
-/-- Every object of a semisimple locally finite category is a direct sum of finitely many
-chosen representatives of classes of simple objects: there are injections and projections whose
-composites sum to the identity. -/
-theorem exists_simpleClass_decomposition (k : Type w) [Field k] [Linear k C]
-    [AdmitsLocallyFinite k C] [HasSimpleBiproducts C] (X : C) :
-    ∃ (m : ℕ) (a : Fin m → SimpleClass C) (ι : ∀ i, (a i).rep ⟶ X) (π : ∀ i, X ⟶ (a i).rep),
-      ∑ i, π i ≫ ι i = 𝟙 X := by
-  obtain ⟨m, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := CatLib.HasSimpleBiproducts.decompose X
-  choose a ha using fun i => SimpleClass.exists_iso_rep (S i) (hS i)
-  let φ : ∀ i, S i ≅ (a i).rep := fun i => (ha i).some
-  refine ⟨m, a, fun i => (φ i).inv ≫ b.ι i ≫ e.inv, fun i => e.hom ≫ b.π i ≫ (φ i).hom, ?_⟩
-  have h : ∀ i, (e.hom ≫ b.π i ≫ (φ i).hom) ≫ (φ i).inv ≫ b.ι i ≫ e.inv =
-      e.hom ≫ (b.π i ≫ b.ι i) ≫ e.inv := by
-    intro i
-    simp
-  simp only [h]
-  rw [← Preadditive.comp_sum, ← Preadditive.sum_comp, IsBilimit.total hb]
-  simp
-
-end Decomposition
 
 section Representable
 
@@ -75,123 +48,9 @@ theorem exists_bijective_of_isSemisimple (n : M) :
     ∃ (R : C) (ψ : ∀ X : C, (X ⟶ R) → (F.obj X ⟶ n)),
       (∀ X, Function.Bijective (ψ X)) ∧
         ∀ (X' X : C) (f : X' ⟶ X) (g : X ⟶ R), ψ X' (f ≫ g) = F.map f ≫ ψ X g := by
-  classical
-  have : HasFiniteBiproducts C := AdmitsLocallyFinite.hasFiniteBiproducts k C
-  have : HasKernels C := AdmitsLocallyFinite.hasKernels k C
-  have : ∀ X Y : C, Module.Finite k (X ⟶ Y) := AdmitsLocallyFinite.finite_hom
-  have : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C
-  let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
-  let d : SimpleClass C → ℕ := fun a => Module.finrank k (F.obj a.rep ⟶ n)
-  let b : ∀ a : SimpleClass C, Module.Basis (Fin (d a)) k (F.obj a.rep ⟶ n) :=
-    fun a => Module.finBasis k _
-  let J : Type u := Σ a : SimpleClass C, Fin (d a)
-  let _ : Fintype J := inferInstanceAs (Fintype (Σ a : SimpleClass C, Fin (d a)))
-  let S : J → C := fun j => j.1.rep
-  let ψ : ∀ X : C, (X ⟶ ⨁ S) →ₗ[k] (F.obj X ⟶ n) := fun X =>
-    { toFun := fun g => ∑ j : J, F.map (g ≫ biproduct.π S j) ≫ b j.1 j.2
-      map_add' := fun g g' => by
-        simp only [Preadditive.add_comp, F.map_add, Finset.sum_add_distrib]
-      map_smul' := fun r g => by
-        simp only [Linear.smul_comp, F.map_smul, RingHom.id_apply, Finset.smul_sum] }
-  have hnat : ∀ (X' X : C) (f : X' ⟶ X) (g : X ⟶ ⨁ S), ψ X' (f ≫ g) = F.map f ≫ ψ X g := by
-    intro X' X f g
-    simp only [ψ, LinearMap.coe_mk, AddHom.coe_mk, Category.assoc, F.map_comp,
-      Preadditive.comp_sum]
-  -- the value on an injection of the direct sum
-  have hι : ∀ j₀ : J, ψ (S j₀) (biproduct.ι S j₀) = b j₀.1 j₀.2 := by
-    intro j₀
-    simp only [ψ, LinearMap.coe_mk, AddHom.coe_mk]
-    rw [Finset.sum_eq_single j₀]
-    · rw [biproduct.ι_π_self, F.map_id, Category.id_comp]
-    · intro j _ hj
-      rw [biproduct.ι_π_ne S (Ne.symm hj), F.map_zero, zero_comp]
-    · intro h
-      exact absurd (Finset.mem_univ _) h
-  -- a morphism from a representative is a combination of injections
-  have hrep : ∀ (a : SimpleClass C) (g : a.rep ⟶ ⨁ S),
-      ∃ c : Fin (d a) → k, g = ∑ i, c i • biproduct.ι S ⟨a, i⟩ := by
-    intro a g
-    have hc : ∀ i : Fin (d a), ∃ c : k, c • 𝟙 a.rep = g ≫ biproduct.π S ⟨a, i⟩ :=
-      fun i => endomorphism_simple_eq_smul_id k (g ≫ biproduct.π S ⟨a, i⟩ : a.rep ⟶ a.rep)
-    choose c hc using hc
-    refine ⟨c, ?_⟩
-    have h0 : ∀ j : J, j.1 ≠ a → g ≫ biproduct.π S j = 0 := by
-      intro j hj
-      by_contra h
-      have : IsIso (g ≫ biproduct.π S j) := isIso_of_hom_simple h
-      exact hj (SimpleClass.eq_of_nonempty_rep_iso ⟨(asIso (g ≫ biproduct.π S j)).symm⟩)
-    have htot : ∑ j : J, biproduct.π S j ≫ biproduct.ι S j = 𝟙 (⨁ S) := by
-      refine biproduct.hom_ext _ _ fun j' => ?_
-      rw [Preadditive.sum_comp, Category.id_comp, Finset.sum_eq_single j']
-      · rw [Category.assoc, biproduct.ι_π_self, Category.comp_id]
-      · intro j _ hj
-        rw [Category.assoc, biproduct.ι_π_ne S hj, comp_zero]
-      · intro h
-        exact absurd (Finset.mem_univ _) h
-    calc g = g ≫ ∑ j : J, biproduct.π S j ≫ biproduct.ι S j := by
-          rw [htot, Category.comp_id]
-      _ = ∑ j : J, (g ≫ biproduct.π S j) ≫ biproduct.ι S j := by
-          rw [Preadditive.comp_sum]
-          simp only [Category.assoc]
-      _ = ∑ a' : SimpleClass C, ∑ i : Fin (d a'),
-            (g ≫ biproduct.π S ⟨a', i⟩) ≫ biproduct.ι S ⟨a', i⟩ :=
-          Fintype.sum_sigma _
-      _ = ∑ i : Fin (d a), (g ≫ biproduct.π S ⟨a, i⟩) ≫ biproduct.ι S ⟨a, i⟩ := by
-          rw [Finset.sum_eq_single a]
-          · intro a' _ ha'
-            refine Finset.sum_eq_zero fun i _ => ?_
-            rw [h0 ⟨a', i⟩ ha', zero_comp]
-          · intro h
-            exact absurd (Finset.mem_univ _) h
-      _ = ∑ i, c i • biproduct.ι S ⟨a, i⟩ := by
-          refine Finset.sum_congr rfl fun i _ => ?_
-          rw [← hc i, Linear.smul_comp]
-          exact congrArg _ (Category.id_comp _)
-  -- bijectivity on the representatives
-  have hbij : ∀ a : SimpleClass C, Function.Bijective (ψ a.rep) := by
-    intro a
-    have hval : ∀ c : Fin (d a) → k,
-        ψ a.rep (∑ i, c i • biproduct.ι S ⟨a, i⟩) = ∑ i, c i • b a i := by
-      intro c
-      rw [map_sum]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [map_smul]
-      exact congrArg _ (hι ⟨a, i⟩)
-    constructor
-    · rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-      intro g hg
-      obtain ⟨c, rfl⟩ := hrep a g
-      rw [hval] at hg
-      have hc := Fintype.linearIndependent_iff.1 (b a).linearIndependent c hg
-      simp [hc]
-    · intro h
-      refine ⟨∑ i, (b a).repr h i • biproduct.ι S ⟨a, i⟩, ?_⟩
-      rw [hval]
-      exact (b a).sum_repr h
-  refine ⟨⨁ S, fun X => ψ X, fun X => ?_, hnat⟩
-  change Function.Bijective (ψ X)
-  obtain ⟨m, a, ι, π, hsum⟩ := exists_simpleClass_decomposition k X
-  constructor
-  · rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-    intro g hg
-    have h1 : ∀ i, ι i ≫ g = 0 := by
-      intro i
-      apply (hbij (a i)).1
-      rw [hnat, hg, comp_zero, map_zero]
-    calc g = (∑ i, π i ≫ ι i) ≫ g := by rw [hsum, Category.id_comp]
-      _ = 0 := by
-          rw [Preadditive.sum_comp]
-          refine Finset.sum_eq_zero fun i _ => ?_
-          rw [Category.assoc, h1 i, comp_zero]
-  · intro h
-    choose g hg using fun i => (hbij (a i)).2 (F.map (ι i) ≫ h)
-    refine ⟨∑ i, π i ≫ g i, ?_⟩
-    rw [map_sum]
-    calc ∑ i, ψ X (π i ≫ g i) = ∑ i, F.map (π i ≫ ι i) ≫ h := by
-          refine Finset.sum_congr rfl fun i _ => ?_
-          rw [hnat, hg i, F.map_comp, Category.assoc]
-      _ = h := by
-          rw [← Preadditive.sum_comp, ← F.map_sum, hsum, F.map_id, Category.id_comp]
+  obtain ⟨J, ε, hε⟩ := (Linear.IsFiniteSemisimple.of_admits k C).exists_universalArrow F n
+  exact ⟨J, fun _ f => F.map f ≫ ε, hε, fun _ _ f g =>
+    (congrArg (· ≫ ε) (F.map_comp f g)).trans (Category.assoc _ _ _)⟩
 
 end Representable
 

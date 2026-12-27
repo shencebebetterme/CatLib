@@ -64,7 +64,7 @@ theorem isFiniteSemisimple_pi (h : ∀ i (x y : B i), Linear.IsFiniteSemisimple 
     exact ⟨j, θ, fun h₀ => hF (funext fun i => hθ i (congrFun h₀ i))⟩
   have := SemisimpleAbelian.isFiniteAbelian_of_regular k hreg hfin _ hG
   have := SemisimpleAbelian.isSemisimple_of_regular k hreg fun F : ∀ i, (X i ⟶ Y i) => hfin F F
-  exact CatLib.TensorCategory.linearIsFiniteSemisimple_of_isFiniteAbelian k _
+  exact CategoryTheory.Linear.IsFiniteSemisimple.of_admits k _
 
 /-- The categories of 1-morphisms of a product of linear 2-categories are finite semisimple if those
 of the factors are. -/

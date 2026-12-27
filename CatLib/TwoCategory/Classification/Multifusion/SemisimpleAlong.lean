@@ -109,6 +109,6 @@ theorem isFiniteSemisimple_of_section (h : Linear.IsFiniteSemisimple k A) [H.Add
     rw [this, Category.assoc, h₀, comp_zero, comp_zero]
   have := SemisimpleAbelian.isFiniteAbelian_of_regular k hreg hfin (fun j : S => H.obj j.1) hG
   have := SemisimpleAbelian.isSemisimple_of_regular k hreg fun b : B => hfin b b
-  exact CatLib.TensorCategory.linearIsFiniteSemisimple_of_isFiniteAbelian k B
+  exact CategoryTheory.Linear.IsFiniteSemisimple.of_admits k B
 
 end CatLib.HigherCategory.MultifusionClassification

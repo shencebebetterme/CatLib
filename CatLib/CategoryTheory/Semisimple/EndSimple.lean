@@ -6,7 +6,7 @@ module
 /-
 Endomorphisms of a simple object over an algebraically closed field.
 -/
-public import CatLib.CategoryTheory.Bicategory.Linear.PresemisimpleTwoCategory
+public import CatLib.CategoryTheory.Linear.FiniteSemisimple
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 @[expose] public section
@@ -52,5 +52,14 @@ theorem bijective_algebraMap_end_of_simple (k : Type w) [Field k] [IsAlgClosed k
   have := noZeroDivisors_end_of_simple X
   have := nontrivial_end_of_simple X
   Algebra.bijective_algebraMap_of_noZeroDivisors k (End X)
+
+/-- Schur's lemma as a scalar formula in a finite semisimple category. -/
+theorem Linear.IsFiniteSemisimple.end_eq_smul_id {k : Type*} [Field k] [IsAlgClosed k]
+    {C : Type*} [Category* C] [Preadditive C] [Linear k C] (h : IsFiniteSemisimple k C)
+    {X : C} [Simple X] (f : X ⟶ X) : ∃ c : k, f = c • 𝟙 X := by
+  have := h.finiteDimensional_hom X X
+  have : Module.Finite k (End X) := Module.Finite.equiv (End.linearEquiv (R := k)).symm
+  obtain ⟨c, hc⟩ := (bijective_algebraMap_end_of_simple k X).surjective (End.of f)
+  exact ⟨c, congrArg End.asHom <| hc.symm.trans (Algebra.algebraMap_eq_smul_one c)⟩
 
 end CategoryTheory

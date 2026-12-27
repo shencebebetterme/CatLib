@@ -89,6 +89,6 @@ theorem isFiniteSemisimple_of_cover (h : ∀ i, Linear.IsFiniteSemisimple k (B i
   have := SemisimpleAbelian.isFiniteAbelian_of_regular k hreg hfin
     (fun j : Σ i, S i => g j.1 j.2.1) hG'
   have := SemisimpleAbelian.isSemisimple_of_regular k hreg fun b : A => hfin b b
-  exact CatLib.TensorCategory.linearIsFiniteSemisimple_of_isFiniteAbelian k A
+  exact CategoryTheory.Linear.IsFiniteSemisimple.of_admits k A
 
 end CatLib.HigherCategory.MultifusionClassification

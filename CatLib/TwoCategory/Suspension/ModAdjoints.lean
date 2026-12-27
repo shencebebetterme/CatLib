@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Bicategory.Linear.PresemisimpleTwoCategory
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
 public import CatLib.CategoryTheory.Semisimple.Abelian.Indecomposable
 public import CatLib.CategoryTheory.Semisimple.Abelian.Fusion

@@ -10,30 +10,10 @@ public import CatLib.CategoryTheory.Bicategory.Linear.Additive
 public import CatLib.CategoryTheory.Bicategory.Linear.Basic
 public import CatLib.CategoryTheory.Linear.FiniteSemisimple
 
-/-! # Finite semisimplicity of the original hom categories
-
-We retain CatLib's abelian and linear structures. The comparison uses
-the chosen biproduct of each decomposition and sends a simple isomorphism
-class to the CatLib label of its representative.
--/
+/-! # Semisimplicity and linearity on hom categories -/
 
 @[expose] public section
 attribute [local instance] CategoryTheory.Abelian.hasFiniteBiproducts
-namespace CatLib.QuantumTopology
-open CategoryTheory Limits
-
-variable (k : Type*) [Field k]
-
-theorem finiteSemisimple (C : Type*) [Category C] [Abelian C] [Linear k C]
-    [FiniteAbelianCategory k C] (h : ∀ X : C, IsFiniteSemisimple X) :
-    CategoryTheory.Linear.IsFiniteSemisimple k C where
-  toHasSchurDecomposition := HasSchurDecomposition.ofAbelian h
-  toHasFiniteBiproducts := inferInstance
-  toIsIdempotentComplete := inferInstance
-  finiteDimensional_hom := LocallyFinite.hom_finite (k := k)
-  finite_simpleClasses := FiniteAbelianCategory.finite_simples (k := k)
-
-end CatLib.QuantumTopology
 
 namespace CatLib.TwoCategory
 open CategoryTheory
@@ -51,7 +31,7 @@ variable (k : Type*) [Field k] [∀ X Y : B, Linear k (X ⟶ Y)] [LocallyFiniteS
 
 theorem homSemisimple (X Y : B) : Linear.IsFiniteSemisimple k (X ⟶ Y) := by
   let := finite (k := k) X Y
-  exact QuantumTopology.finiteSemisimple k _ (semisimple (k := k))
+  exact Linear.IsFiniteSemisimple.of_finiteAbelian k _ (semisimple (k := k))
 
 theorem bicategoryLocallyLinear : Bicategory.LocallyLinear k B where
   homFinite X Y := ⟨(homSemisimple k X Y).finiteDimensional_hom⟩

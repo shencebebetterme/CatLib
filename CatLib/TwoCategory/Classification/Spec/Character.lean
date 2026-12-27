@@ -44,7 +44,7 @@ theorem exists_hom_of_linear (S X : D) [Simple S] (c : (S ⟶ X) →ₗ[k] k) :
     ∃ χ : X ⟶ S, ∀ a : S ⟶ X, a ≫ χ = c a • 𝟙 S := by
   classical
   have : HasKernels D := AdmitsLocallyFinite.hasKernels k D
-  obtain ⟨m, s, ι, p, hsum⟩ := exists_simpleClass_decomposition k X
+  obtain ⟨m, s, ι, p, hsum⟩ := CatLib.SimpleClass.exists_total X
   have h : ∀ i, ∃ χ : (s i).rep ⟶ S, ∀ a : S ⟶ (s i).rep, a ≫ χ = c (a ≫ ι i) • 𝟙 S := by
     intro i
     by_cases hi : Nonempty ((s i).rep ≅ S)
@@ -166,7 +166,7 @@ theorem mul_comp_of_even (h2 : (2 : k) ≠ 0)
   have hz : ∀ {W : D} (z : W ⟶ R), (z ⊗ₘ z) ≫ μ[R] = 0 → z ≫ χ = 0 := by
     intro W z hzz
     by_contra hne
-    obtain ⟨m, s, ι, p, hsum⟩ := exists_simpleClass_decomposition k W
+    obtain ⟨m, s, ι, p, hsum⟩ := CatLib.SimpleClass.exists_total W
     obtain ⟨i, hi⟩ : ∃ i, ι i ≫ z ≫ χ ≠ 0 := by
       by_contra hall
       push Not at hall
@@ -213,7 +213,7 @@ theorem mul_comp_of_even (h2 : (2 : k) ≠ 0)
         · rw [hz y h, MonoidalPreadditive.tensor_zero]
       rw [← Category.assoc, hz _ (tensorHom_mul_self_comp_mul x y hxy),
         tensorHom_comp_tensorHom_assoc, h0, zero_comp]
-  obtain ⟨m, s, ι, p, hsum⟩ := exists_simpleClass_decomposition k R
+  obtain ⟨m, s, ι, p, hsum⟩ := CatLib.SimpleClass.exists_total R
   have hext : ∀ g : R ⊗ R ⟶ 𝟙_ D, g = ∑ i, ∑ j, (p i ⊗ₘ p j) ≫ (ι i ⊗ₘ ι j) ≫ g := fun g => by
     simp only [tensorHom_comp_tensorHom_assoc]
     conv_lhs => rw [← Category.id_comp g, ← id_tensorHom_id, ← hsum]

@@ -6,7 +6,7 @@ module
 public import CatLib.CategoryTheory.Bicategory.IdempotentCompletion
 public import CatLib.CategoryTheory.Linear.FiniteSemisimple
 public import CatLib.TwoCategory.Classification.Centre
-public import CatLib.CategoryTheory.Bicategory.Presemisimple.EndSimple
+public import CatLib.CategoryTheory.Semisimple.EndSimple
 public import CatLib.CategoryTheory.Bicategory.Presemisimple.ZeroObject
 public import CatLib.TwoCategory.Classification.WittVertices.WordEval
 public import CatLib.TensorCategory.SplitSimple

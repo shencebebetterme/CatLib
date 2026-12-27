@@ -6,7 +6,7 @@ module
 public import CatLib.Models.GradedVec.Scalar.SuperLine
 public import CatLib.TwoCategory.Classification.Centre
 public import CatLib.TwoCategory.Classification.WeakEquivalence
-public import CatLib.CategoryTheory.Bicategory.Presemisimple.EndSimple
+public import CatLib.CategoryTheory.Semisimple.EndSimple
 public import CatLib.CategoryTheory.Bicategory.Presemisimple.ZeroObject
 public import CatLib.CategoryTheory.Bicategory.ConjugateLoop
 public import CatLib.TwoCategory.StateSum.Strictification.Deloop
@@ -133,7 +133,7 @@ theorem isFiniteSemisimple_positiveWord [AdmitsMultifusion k C] :
     Linear.IsFiniteSemisimple k (PositiveWord C) :=
   haveI := isMultifusion_positiveWord C k
   haveI := AdmitsMultifusion.toHasSimpleBiproducts k (C := (PositiveWord C))
-  linearIsFiniteSemisimple_of_isFiniteAbelian k (PositiveWord C)
+  CategoryTheory.Linear.IsFiniteSemisimple.of_admits k (PositiveWord C)
 
 end Linear
 

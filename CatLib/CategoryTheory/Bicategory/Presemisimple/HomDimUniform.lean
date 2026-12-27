@@ -7,7 +7,7 @@ module
 The dimension of the categories of 1-morphisms is uniform within a component.
 -/
 public import CatLib.CategoryTheory.Bicategory.Biadjunction.Loop
-public import CatLib.CategoryTheory.Bicategory.Presemisimple.EndSimple
+public import CatLib.CategoryTheory.Semisimple.EndSimple
 public import CatLib.CategoryTheory.Bicategory.Presemisimple.TraceDecomposition
 public import CatLib.CategoryTheory.Bicategory.SameComponent
 public import CatLib.CategoryTheory.Bicategory.SquaredNorm
@@ -103,11 +103,7 @@ theorem isPresemisimple_hom (a b : C) : CatLib.HasSchurDecomposition (a ⟶ b) :
 include hC in
 /-- Every 2-endomorphism of a simple 1-morphism is a scalar. -/
 theorem exists_eq_smul_id (f : A ⟶ B) [Simple f] (φ : f ⟶ f) : ∃ c : k, φ = c • 𝟙 f := by
-  have := isPresemisimple_hom (k := k) A B
-  have : Module.Finite k (f ⟶ f) := (hC.isFiniteSemisimple A B).finiteDimensional_hom f f
-  have : Module.Finite k (End f) := Module.Finite.equiv (End.linearEquiv (R := k)).symm
-  obtain ⟨c, hc⟩ := (bijective_algebraMap_end_of_simple k f).2 (End.of φ)
-  exact ⟨c, congrArg End.asHom <| hc.symm.trans (Algebra.algebraMap_eq_smul_one c)⟩
+  exact (hC.isFiniteSemisimple A B).end_eq_smul_id φ
 
 include hC in
 /-- Every 2-endomorphism of the identity of a simple object is a scalar. -/

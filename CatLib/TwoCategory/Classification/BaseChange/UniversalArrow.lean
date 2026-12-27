@@ -7,7 +7,7 @@ module
 Universal arrows from linear functors on multifusion categories.
 -/
 public import CatLib.TwoCategory.Classification.BaseChange.Cone
-public import CatLib.TensorCategory.BoundaryStrip.Representable
+public import CatLib.CategoryTheory.Semisimple.Representable
 
 @[expose] public section
 open CatLib
@@ -22,7 +22,7 @@ open CatLib
 
 universe w u v₁ v₂
 
-open CategoryTheory Opposite MonoidalCategory CatLib.TensorCategory
+open CategoryTheory MonoidalCategory CatLib.TensorCategory
 
 namespace CatLib.HigherCategory.MultifusionClassification
 
@@ -33,14 +33,7 @@ theorem exists_isUniversalArrow {k : Type w} [Field k] [IsAlgClosed k] {E : Type
     {E' : Type v₂} [Category.{u} E'] [Preadditive E'] [Linear k E']
     [∀ a b : E', Module.Finite k (a ⟶ b)] (t : E ⥤ E') [t.Additive] [t.Linear k] (s : E') :
     ∃ (a : E) (ε : t.obj a ⟶ s), IsUniversalArrow t ε := by
-  let P : Eᵒᵖ ⥤ ModuleCat.{u} k := t.op ⋙ (linearYoneda k E').obj s
-  have h1 : P.Additive := ⟨fun {_ _ _ _} => ModuleCat.hom_ext (LinearMap.ext fun x =>
-    (congrArg (· ≫ x) t.map_add).trans (Preadditive.add_comp _ _ _ _ _ _))⟩
-  have h2 (b : Eᵒᵖ) : Module.Finite k (P.obj b) :=
-    inferInstanceAs (Module.Finite k (t.obj b.unop ⟶ s))
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := E)
-  exact BoundaryStrip.exists_representing k P fun {_ _} r f =>
-    ModuleCat.hom_ext (LinearMap.ext fun x =>
-      (congrArg (· ≫ x) (t.map_smul r f)).trans (Linear.smul_comp _ _ _ _ _ _))
+  exact (Linear.IsFiniteSemisimple.of_admits k E).exists_universalArrow t s
 
 end CatLib.HigherCategory.MultifusionClassification
