@@ -1,0 +1,19 @@
+/-
+Copyright (c) 2026 shence.
+Authors: shence
+Created: 2026-12-27 13:56:44 +08:00
+-/
+module
+
+public import CatLib.BraidGroup.ArtinRepresentation
+public import CatLib.BraidGroup.Band.NormalForm
+public import CatLib.BraidGroup.Coxeter.Squares
+public import CatLib.BraidGroup.Garside.Greedy
+public import CatLib.BraidGroup.Hecke.MarkovTrace
+public import CatLib.BraidGroup.Hecke.TensorPower
+public import CatLib.BraidGroup.LawrenceKrammer.Linearity
+public import CatLib.BraidGroup.Representation.Basic.Properties
+public import CatLib.BraidGroup.Representation.ShiftCentral
+public import CatLib.BraidGroup.WordProblem
+
+/-! # Braid groups, normal forms, linear representations and Hecke algebras -/

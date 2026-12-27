@@ -5,7 +5,7 @@ Created: 2026-12-14 12:45:14 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Frobenius.ExteriorPower
+public import CatLib.FusionCategory.Braid.Deligne
 public import CatLib.FusionCategory.Frobenius.BraidRetract
 public import CatLib.FusionCategory.Frobenius.TensorSemisimple
 public import CatLib.FusionCategory.Frobenius.ExteriorBlock
@@ -48,18 +48,8 @@ theorem onPairs_apply (x : A ⟶ word X n) (y : B ⟶ word Y n) :
 
 theorem onPairs_action (b : GroupOn n) (z : (A ⟶ word X n) ⊗[ℂ] (B ⟶ word Y n)) :
     onPairs X A Y B n ((multiplicities X A n).tprod (multiplicities Y B n) b z) =
-      multiplicities ((T).obj (X,Y)) ((T).obj (A,B)) n b (onPairs X A Y B n z) := by
-  induction z using TensorProduct.inductionOn with
-  | add x y hx hy => rw [map_add,map_add,hx,hy,map_add,map_add]
-  | tmul x y =>
-    have h := power_square (T) X Y b
-    unfold Square at h
-    rw [tprod_apply,TensorProduct.map_tmul,onPairs_apply,onPairs_apply]
-    apply (cancel_mono (powerIso (T) X Y n).hom).mp
-    change ((T).map ((x ×ₘ y) ≫ (move X b ×ₘ move Y b)) ≫ _) ≫ _ =
-      ((_ ≫ _) ≫ move ((T).obj (X,Y)) b) ≫ _
-    rw [Functor.map_comp,Category.assoc,Iso.inv_hom_id,Category.comp_id,
-      Category.assoc,Category.assoc,← h,Iso.inv_hom_id_assoc]
+      multiplicities ((T).obj (X,Y)) ((T).obj (A,B)) n b (onPairs X A Y B n z) :=
+  exterior_intertwines (T) X A Y B n (onPairs X A Y B n) (onPairs_apply X A Y B n) b z
 
 theorem pair_splitting_at (c : (multiplicities X A n).IsSemisimpleRepresentation)
     (d : (multiplicities Y B n).IsSemisimpleRepresentation) :

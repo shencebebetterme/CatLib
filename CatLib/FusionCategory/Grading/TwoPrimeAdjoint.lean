@@ -25,8 +25,8 @@ attribute [local instance] Abelian.hasFiniteBiproducts ClosedSimpleClasses.fusio
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 850000
 
-variable {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
-    {C : Type 1} [CategoryTheory.Category.{0} C] [BraidedFusionCategory k C]
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+    {C : Type*} [Category* C] [BraidedFusionCategory k C]
 
 namespace ClosedSimpleClasses
 

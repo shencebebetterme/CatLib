@@ -5,6 +5,7 @@ Created: 2026-12-12 16:56:14 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.SolvableInvertible
 public import CatLib.FusionCategory.Grading.TwoPrimeAdjoint
 public import CatLib.FusionCategory.Grading.TwoPrimeTannakian
 public import CatLib.FusionCategory.Grading.TwoPrimeNonintegral
@@ -31,7 +32,8 @@ attribute [local instance] Abelian.hasFiniteBiproducts centerRigid fusionCategor
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 
-variable {k : Type} [Field k] [IsAlgClosed k]
+universe w v
+variable {k : Type w} [Field k] [IsAlgClosed k]
 
 private theorem binary_card : 1 < Nat.card (Multiplicative (ZMod 2)) := by
   rw [Nat.card_eq_fintype_card]
@@ -55,9 +57,9 @@ theorem integral_or_binary_grading {C : Type*} [Category* C] [FusionCategory k C
 variable [CharZero k] {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
 include hp hq
 
-private theorem solvable_of_two_prime_step {C : Type 1} [Category.{0} C] [FusionCategory k C]
+private theorem solvable_of_two_prime_step {C : Type (v+1)} [Category.{v} C] [FusionCategory k C]
     {a b : ℕ} (dim : fusionGlobalFPDim (C := C) k = ((p ^ a * q ^ b : ℕ) : ℝ))
-    (ih : ∀ (D : Type 1) [Category.{0} D] [FusionCategory k D] (i j : ℕ),
+    (ih : ∀ (D : Type (v+1)) [Category.{v} D] [FusionCategory k D] (i j : ℕ),
       p ^ i * q ^ j < p ^ a * q ^ b → fusionGlobalFPDim (C := D) k = ((p ^ i * q ^ j : ℕ) : ℝ) →
         IsSolvableFusion k D) : IsSolvableFusion k C := by
   let := SimpleClass.fintype k C
@@ -76,7 +78,7 @@ private theorem solvable_of_two_prime_step {C : Type 1} [Category.{0} C] [Fusion
   · exact γ.solvable_of_two_prime hf hp hq dim binary_card ih
 
 private theorem solvable_of_two_prime_induction (n : ℕ)
-    (C : Type 1) [Category.{0} C] [FusionCategory k C] (a b : ℕ)
+    (C : Type (v+1)) [Category.{v} C] [FusionCategory k C] (a b : ℕ)
     (eq : p ^ a * q ^ b = n)
     (dim : fusionGlobalFPDim (C := C) k = ((p ^ a * q ^ b : ℕ) : ℝ)) :
     IsSolvableFusion k C := by
@@ -87,13 +89,28 @@ private theorem solvable_of_two_prime_induction (n : ℕ)
     exact ih _ (eq ▸ lt) D i j rfl dim'
 
 /-- EGNO 9.15.9. Every fusion category of dimension pᵃ qᵇ is solvable. -/
-theorem solvable_of_two_prime_dimension {C : Type*} [Category.{0} C] [FusionCategory k C]
+theorem solvable_of_two_prime_dimension {C : Type*} [Category.{v} C] [FusionCategory k C]
     {a b : ℕ} (dim : fusionGlobalFPDim (C := C) k = ((p ^ a * q ^ b : ℕ) : ℝ)) :
     IsSolvableFusion k C := by
-  obtain ⟨M,e,lin,⟨mon⟩⟩ := FusionCategory.exists_equivalentModel.{0,0,1} k C
+  obtain ⟨M,e,lin,⟨mon⟩⟩ := FusionCategory.exists_equivalentModel.{v,w,v+1} k C
   let : e.functor.Additive := Functor.additive_of_preserves_binary_products _
   have size := (fusionGlobalFPDim_equivalence k e).trans dim
   exact (HaveEquivalentCenters.ofTensorEquivalence e).symm.solvable
     (solvable_of_two_prime_induction hp hq _ M.carrier a b rfl size)
+
+/-- A nontrivial fusion category of two-prime dimension contains a
+nontrivial invertible object. This consequence of solvability removes
+integrality and nondegeneracy from EGNO 9.15.7 (quantum-topology R158). -/
+theorem exists_nontrivial_invertible_of_two_prime_dimension
+    {C : Type*} [Category* C] [FusionCategory k C] {a b : ℕ} (pos : 0 < a + b)
+    (dim : fusionGlobalFPDim (C := C) k = ((p ^ a * q ^ b : ℕ) : ℝ)) :
+    ∃ X : C, IsTensorInvertible X ∧ ¬ Nonempty (X ≅ 𝟙_ C) := by
+  have large : 1 < p ^ a * q ^ b := by
+    by_cases ha : a = 0
+    · simpa [ha] using one_lt_pow₀ hq.one_lt (show b ≠ 0 from by omega)
+    · exact (one_lt_pow₀ hp.one_lt ha).trans_le (Nat.le_mul_of_pos_right _ (pow_pos hq.pos b))
+  apply (solvable_of_two_prime_dimension hp hq dim).exists_invertible
+  rw [dim]
+  exact_mod_cast large.ne'
 
 end CatLib

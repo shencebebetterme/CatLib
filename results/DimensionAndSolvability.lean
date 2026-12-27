@@ -6,6 +6,7 @@ Created: 2026-12-16 20:01:54 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.CategoricalBurnside
+public import CatLib.FusionCategory.Grading.DeligneSolvable
 public import CatLib.FusionCategory.Grading.PrimePowerCenter
 public import CatLib.FusionCategory.Grading.PrimePowerNilpotence
 public import CatLib.FusionCategory.Grading.DimensionFourIsing
@@ -47,6 +48,9 @@ open CatLib
 -- A dimension supported on two primes forces solvability.
 #check integral_or_binary_grading
 #check solvable_of_two_prime_dimension
+#check exists_nontrivial_invertible_of_two_prime_dimension
+#check CatLib.TensorCategory.IsDeligneProduct.solvable
+#check CatLib.TensorCategory.IsDeligneProduct.weaklyGroupTheoretical
 
 -- If the center has no nontrivial invertibles the grading group is perfect.
 -- A solvable grading group must then be trivial, in particular below rank 60.

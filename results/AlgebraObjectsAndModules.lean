@@ -6,6 +6,7 @@ Created: 2026-12-09 22:23:21 +08:00
 module
 
 public import CatLib.FusionCategory.AlgebraModules
+public import CatLib.RingTheory.Frobenius.Dualizable
 
 /-! # Algebra objects and module categories -/
 
@@ -86,3 +87,11 @@ with carrier `X ⊗ M.A`. No commutativity of `A` is required.
 #check RightModules.carrier_isModuleFPDimension
 -- In an indecomposable finite semisimple module category the standard normalization fixes it uniquely.
 #check existsUnique_moduleFPDimension
+
+/-! ## Symmetric Frobenius algebras over commutative rings -/
+
+-- The trace pairing and its unique inverse tensor detect full dualizability.
+#check Frobenius.exists_dual_sums
+#check Frobenius.IsSymmetricFrobeniusTriple.dualizable
+#check Frobenius.IsFullyDualizable.exists_copairing
+#check Frobenius.separable_symmetric_iff_fullyDualizable_trace

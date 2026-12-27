@@ -26,18 +26,12 @@ namespace CatLib.FusionGrading
 open CategoryTheory MonoidalCategory FusionCenter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
-universe u
-variable {k G : Type u} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Fintype G]
+section
+variable {k G : Type*} [Field k] [IsAlgClosed k] [Group G]
     {C : Type*} [Category* C] [FusionCategory k C] [Fintype (SimpleClass C)] (γ : FusionGrading k C G)
-attribute [local instance] neutralFusionCategory centerRigid FusionCategory.center neutralCarriersFusion
-local notation "P" => γ.neutralCarriers
-local notation "E" => γ.neutralCarriers.FullSubcategory
+attribute [local instance] neutralFusionCategory
 local notation "B" => γ.Component 1
-local notation "M" => Deequivariantization.Modules γ.neutralRepresentation
 
-local instance : RigidCategory E := γ.neutralCarriersFusion.rigid
-
-omit [CharZero k] [Fintype G] in
 /-- The FP dimension computed inside the neutral component agrees with the
 sum over neutral simple labels in the ambient category. -/
 theorem globalFPDim_neutral_eq : fusionGlobalFPDim (C := B) k = γ.neutralClasses.fpDim := by
@@ -52,6 +46,19 @@ theorem globalFPDim_neutral_eq : fusionGlobalFPDim (C := B) k = γ.neutralClasse
     exact ⟨fun ⟨Y,⟨e⟩⟩ => (γ.component k C 1).prop_of_iso e Y.property,
       fun h => ⟨⟨_,h⟩,⟨Iso.refl _⟩⟩⟩
   rw [← eq, FusionImage.fpDim]
+
+end
+
+universe u
+variable {k G : Type u} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Fintype G]
+    {C : Type*} [Category* C] [FusionCategory k C] [Fintype (SimpleClass C)] (γ : FusionGrading k C G)
+attribute [local instance] neutralFusionCategory centerRigid FusionCategory.center neutralCarriersFusion
+local notation "P" => γ.neutralCarriers
+local notation "E" => γ.neutralCarriers.FullSubcategory
+local notation "B" => γ.Component 1
+local notation "M" => Deequivariantization.Modules γ.neutralRepresentation
+
+local instance : RigidCategory E := γ.neutralCarriersFusion.rigid
 
 omit [CharZero k] in
 /-- The essential image of the neutral-carrier inclusion is the centralizer of

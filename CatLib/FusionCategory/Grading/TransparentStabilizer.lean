@@ -18,7 +18,8 @@ namespace CatLib.ClosedSimpleClasses
 open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
-variable {k C : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Category* C]
+universe w
+variable {k : Type w} {C : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Category* C]
   [BraidedFusionCategory k C] [Fintype (SimpleClass C)]
 local notation "Sub" => ClosedSimpleClasses k C
 variable (nil : IsNilpotentFusion C)
@@ -59,6 +60,29 @@ theorem positive_of_stabilizer (Q : Sub) (central : Q ≤ (⊤ : Sub).centralize
   apply not_tensor_iso_of_drinfeldDimension k (c i.rep True.intro) ne
   exact ⟨whiskerRightIso e.symm i.rep ≪≫ h.2.some⟩
 
+/-- Realize a transparent Tannakian subcategory by a representation embedding
+and compute the dimension and support of its regular algebra. -/
+theorem exists_regular_embedding (Q : Sub) (central : Q ≤ (⊤ : Sub).centralizer)
+    (tan : letI := Q.symmetryOfTransparent central
+           IsTannakian k Q.Category) :
+    ∃ (G : Type w) (_ : Group G) (_ : Fintype G) (F : FDRep k G ⥤ C)
+      (_ : F.Braided) (_ : F.Additive) (_ : F.Linear k) (_ : F.Full) (_ : F.Faithful),
+      Q.property (Deequivariantization.algebra F).X ∧
+        fusionFPDim k (Deequivariantization.algebra F).X = Q.fpDim := by
+  let := Q.symmetryOfTransparent central
+  obtain ⟨G,group,finite,⟨E⟩⟩ := (isTannakian_iff_exists_fdRep k Q.Category).mp tan
+  let := Fintype.ofFinite G
+  let : NeZero (Nat.card G : k) := ⟨Nat.cast_ne_zero.mpr Nat.card_pos.ne'⟩
+  let := symmetricFusionStructure k G
+  let F := E.symm.equiv.functor ⋙ Q.property.ι
+  refine ⟨G,group,inferInstance,F,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
+    (E.symm.equiv.functor.obj (functions k G)).property,?_⟩
+  let b : Module.Basis G k (functions k G) := Pi.basisFun k G
+  change fusionFPDim k (F.obj (functions k G)) = fusionGlobalFPDim (C := Q.Category) k
+  rw [fusionFPDim_map k F (fun X Y => (Functor.Monoidal.μIso F X Y).symm)
+    (Functor.Monoidal.εIso F).symm, fusionFPDim_eq_finrank, Module.finrank_eq_nat_card_basis b,
+    fusionGlobalFPDim_equivalence k E.equiv, FiniteGroupRepresentations.globalFPDim]
+
 /-- The regular function algebra of a transparent Tannakian subcategory,
 viewed in the ambient category. -/
 theorem exists_regular_algebra (Q : Sub) (central : Q ≤ (⊤ : Sub).centralizer)
@@ -66,20 +90,8 @@ theorem exists_regular_algebra (Q : Sub) (central : Q ≤ (⊤ : Sub).centralize
            IsTannakian k Q.Category) :
     ∃ (A : C) (_ : MonObj A), IsConnectedEtaleAlgebraObject k A ∧
       Q.property A ∧ fusionFPDim k A = Q.fpDim := by
-  let := Q.symmetryOfTransparent central
-  obtain ⟨G,group,finite,⟨E⟩⟩ := (isTannakian_iff_exists_fdRep k Q.Category).mp tan
-  let := Fintype.ofFinite G
-  let : NeZero (Nat.card G : k) := ⟨Nat.cast_ne_zero.mpr Nat.card_pos.ne'⟩
-  let := symmetricFusionStructure k G
-  let F := E.symm.equiv.functor ⋙ Q.property.ι
-  let A := (Deequivariantization.algebra F).X
-  refine ⟨A,inferInstance,Deequivariantization.functionAlgebra_connectedEtale F,
-    (E.symm.equiv.functor.obj (functions k G)).property,?_⟩
-  let b : Module.Basis G k (functions k G) := Pi.basisFun k G
-  change fusionFPDim k (F.obj (functions k G)) = fusionGlobalFPDim (C := Q.Category) k
-  rw [fusionFPDim_map k F (fun X Y => (Functor.Monoidal.μIso F X Y).symm)
-    (Functor.Monoidal.εIso F).symm, fusionFPDim_eq_finrank, Module.finrank_eq_nat_card_basis b,
-    fusionGlobalFPDim_equivalence k E.equiv, FiniteGroupRepresentations.globalFPDim]
+  obtain ⟨G,g,f,F,b,a,l,full,faith,h,dim⟩ := Q.exists_regular_embedding central tan
+  exact ⟨_,_,Deequivariantization.functionAlgebra_connectedEtale F,h,dim⟩
 
 include nil in
 theorem transparent_prime_complement (proper : ∀ S : Sub, S < ⊤ → S.HasHallFactors)

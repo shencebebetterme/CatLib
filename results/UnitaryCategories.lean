@@ -13,6 +13,7 @@ public import CatLib.TensorCategory.Unitary.PseudoUnitary
 public import CatLib.FusionCategory.Dimension.PseudoUnitary
 public import CatLib.FusionCategory.Unitarity.Equivalences
 public import CatLib.FusionCategory.Unitarity.ModuleEquivalences
+public import CatLib.FusionCategory.Unitarity.ModuleCriterion
 public import CatLib.FusionCategory.Unitarity.Polar.Semisimple
 public import CatLib.FusionCategory.Unitarity.Lifting.LatticeExample
 
@@ -84,6 +85,15 @@ pseudo-unitarity condition compares two dimensions of a complex fusion category.
 -- If it is also spherical, the category is pseudo-unitary.
 #check CatLib.PivotalStructure.dimension_eq_fpDim_of_positive
 #check CatLib.PivotalStructure.isPseudoUnitary_of_positive
+
+/-! ## Unitary module categories -/
+
+-- On a semisimple C*-category of finite rank, a bilinear dagger action
+-- with unitary associator is exact in the acting variable. Its unit
+-- acts by a functor unitarily isomorphic to the identity.
+#check CatLib.Unitary.Modules.DaggerAction.of_assoc
+#check CatLib.TensorCategory.isUnitaryModuleCategory_iff
+#check CatLib.TensorCategory.IsUnitaryModuleCategory.unit_action
 
 /-! ## Unitary replacements and their limits -/
 

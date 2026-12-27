@@ -49,6 +49,8 @@ open CatLib PointedPicard
 #print axioms FusionCenter.induced_negative
 #print axioms FusionCenter.restrictionAction_val
 #print axioms FusionCenter.restriction_equivariant
+#print axioms DeligneTensorProduct.existsUnique_iso_of_exterior
+#print axioms DeligneTensorProduct.existsUnique_monoidalIso_of_exterior
 #print axioms DeligneTensorProduct.monoidallyIsomorphic_of_exterior
 #print axioms DeligneTensorProduct.braided_comparison
 #print axioms FusionCenter.centerProduct

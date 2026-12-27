@@ -6,7 +6,7 @@ Created: 2026-12-22 18:43:00 +08:00
 module
 
 public import CatLib.Models.WZW.Metaplectic.Table
-public import CatLib.Models.WZW.Metaplectic.TypeBSpectrum
+public import CatLib.Models.WZW.Metaplectic.Neutral
 public import CatLib.Models.WZW.Fields.TypeBLevels
 
 /-! # Naidu–Rowell for the quantum category of type B at level two -/
@@ -83,10 +83,5 @@ theorem square (h : 2*n+1 = t^2) :
     have : Odd (t^2) := ⟨n,h.symm⟩
     exact (Nat.odd_pow_iff (by decide : 2 ≠ 0)).mp this
   exact CatLib.Metaplectic.typeB odd ((integral_iff hn).mpr ⟨t,by rw [h,sq]⟩) (table hn h)
-
-theorem propertyF (int : IsIntegralFusion (C := W (T) 2) ℂ) :
-    PropertyF (W (T) 2) := by
-  obtain ⟨t,e⟩ := (integral_iff hn).mp int
-  exact (square hn (t := t) (by rw [sq,e])).2
 
 end CatLib.WZW.TypeB.LevelTwo

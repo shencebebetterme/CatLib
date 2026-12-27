@@ -87,6 +87,7 @@ See the [coverage guide](../docs/papers/GrothendieckRings.md) for the build comm
 
 | Subject | What to look for |
 | --- | --- |
+| [Braid groups](BraidGroups.lean) | Artin action, word problem, Garside and band normal forms, linearity and the Markov trace |
 | [Hopf algebras and quantum groups](HopfAndQuantumGroups.lean) | Finite duals, twists, quasi-Hopf algebras and universal R-matrices |
 | [Reconstruction](Reconstruction.lean) | Fiber functors, coends, weak and quasi-Hopf reconstruction, Nichols–Zoeller and Larson–Radford |
 | [Lie and representation theory](LieAndRepresentationTheory.lean) | Lie groups, highest weights, Weyl characters and compact group representations |

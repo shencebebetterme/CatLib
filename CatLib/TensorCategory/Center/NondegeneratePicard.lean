@@ -23,8 +23,8 @@ namespace CatLib.PicardClasses
 open CategoryTheory FusionCenter BraidedAutEquivClass
 attribute [local instance] Abelian.hasFiniteBiproducts
 
-universe u
-variable (k : Type u) [Field k] [IsAlgClosed k] (C : Type (u+1)) [Category.{u} C]
+universe u v
+variable (k : Type u) [Field k] [IsAlgClosed k] (C : Type v) [Category.{u} C]
     [FiniteTensorCategory k C] [BraidedCategory C] (nd : IsMugerNondegenerate C)
 
 include nd in
@@ -32,8 +32,8 @@ include nd in
 and the Müger criterion for factorizability. -/
 theorem positiveBoundary_bijective_of_nondegenerate :
     Function.Bijective (positiveBoundary k C) := by
-  obtain ⟨P, _, _, T, _⟩ := exists_finiteTensorDeligne k C C
-  exact (positiveBoundaryIso k C ((isFactorizable_iff_muger_finite k C T).mpr nd)).bijective
+  obtain ⟨T,h⟩ := exists_factorizable_of_trivialMuger k C nd
+  exact (positiveBoundaryIso k C h).bijective
 
 /-- The canonical group isomorphism from module classes to braided
 autoequivalence classes, with no Deligne product among the inputs. -/

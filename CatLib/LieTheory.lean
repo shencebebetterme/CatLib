@@ -16,6 +16,8 @@ public import CatLib.LieTheory.CompactKilling
 public import CatLib.LieTheory.CoordinateRotations
 public import CatLib.LieTheory.DerivedNilpotent
 public import CatLib.LieTheory.DetectingCasimir
+public import CatLib.LieTheory.DrinfeldKohno
+public import CatLib.LieTheory.KZ.HexagonParameter
 public import CatLib.LieTheory.EnvelopingAlgebra.Casimir
 public import CatLib.LieTheory.EnvelopingAlgebra.Commutator
 public import CatLib.LieTheory.EnvelopingAlgebra.Factorization

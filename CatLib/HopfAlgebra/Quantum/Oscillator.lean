@@ -5,7 +5,7 @@ Created: 2026-12-24 05:36:14 +08:00
 -/
 module
 
-public import CatLib.HopfAlgebra.Quantum.Presentation
+public import CatLib.HopfAlgebra.Quantum.TypeA
 public import Mathlib.LinearAlgebra.Finsupp.Pi
 public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 
@@ -29,15 +29,7 @@ variable {k : Type*} [Field k] (q : kˣ)
 local notation "Q" => quantumInteger k q
 local notation "W" => weight q
 
-def datum (ok : (q:k) ≠ (q:k)⁻¹) : Datum k (Fin 2) where
-  A := CartanMatrix.A 2
-  diag i := by simp [CartanMatrix.A]
-  offDiag_nonpos := CartanMatrix.A_apply_le_zero_of_ne _
-  d _ := 1
-  pos _ := by decide
-  symm i j := by simp [CartanMatrix.A,eq_comm,or_comm]
-  q := q
-  admissible _ := by simpa using ok
+def datum (ok : (q:k) ≠ (q:k)⁻¹) : Datum k (Fin 2) := Datum.typeA q 2 ok
 
 def down (s : ℤ) : k := if Q s = 0 then 0 else 1
 
@@ -125,19 +117,19 @@ theorem relations : Relations D (genOp q) where
     apply (b).ext
     rintro ⟨r,s,t⟩
     fin_cases i <;> fin_cases j <;>
-      simp [End.mul_apply,apply,smul_smul,Datum.w,Datum.param,datum,CartanMatrix.A] <;>
+      simp [End.mul_apply,apply,smul_smul,Datum.w,Datum.param,datum,Datum.typeA,CartanMatrix.A] <;>
       rw [← mul_assoc,← weight_add,mul_comm] <;> congr 3 <;> omega
   neg i j := by
     apply (b).ext
     rintro ⟨r,s,t⟩
     rw [Datum.w_inv,weight_inv]
     fin_cases i <;> fin_cases j <;>
-      simp [End.mul_apply,apply,smul_smul,Datum.param,datum,CartanMatrix.A] <;>
+      simp [End.mul_apply,apply,smul_smul,Datum.param,datum,Datum.typeA,CartanMatrix.A] <;>
       rw [← mul_assoc,← weight_add,mul_comm] <;> congr 3 <;> omega
   comm i := by
     apply (b).ext
     rintro ⟨r,s,t⟩
-    fin_cases i <;> simp [End.mul_apply,apply,smul_smul,Datum.coeff,Datum.param,datum]
+    fin_cases i <;> simp [End.mul_apply,apply,smul_smul,Datum.coeff,Datum.param,datum,Datum.typeA]
     all_goals
       rw [← sub_smul,← sub_smul,smul_smul]
       congr 1
@@ -155,8 +147,8 @@ theorem relations : Relations D (genOp q) where
     fin_cases i <;> fin_cases j <;> first | contradiction | simp [End.mul_apply,apply,smul_smul]
     all_goals (congr 1; ring)
   serreE i j ne := by
-    simpa [Datum.mult,Datum.param,datum,CartanMatrix.A,ne,show i.val + 1 = j.val ∨ j.val + 1 = i.val by omega] using (both q i j ne).1
+    simpa [Datum.mult,Datum.param,datum,Datum.typeA,CartanMatrix.A,ne,show i.val + 1 = j.val ∨ j.val + 1 = i.val by omega] using (both q i j ne).1
   serreF i j ne := by
-    simpa [Datum.mult,Datum.param,datum,CartanMatrix.A,ne,show i.val + 1 = j.val ∨ j.val + 1 = i.val by omega] using (both q i j ne).2
+    simpa [Datum.mult,Datum.param,datum,Datum.typeA,CartanMatrix.A,ne,show i.val + 1 = j.val ∨ j.val + 1 = i.val by omega] using (both q i j ne).2
 
 end CatLib.QuantumGroup.Oscillator

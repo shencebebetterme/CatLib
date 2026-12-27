@@ -28,7 +28,7 @@ include hq odd
 
 theorem diagonal (i : Fin 2) : IsPrimitiveRoot ((A).w i i) l := by
   rw [Datum.w,(A).diag,weight_eq,show (2:ℤ) = (↑(2:ℕ) : ℤ) by rfl,zpow_natCast]
-  have a : IsPrimitiveRoot ((A).param i) l := by simpa [Datum.param,datum] using hq
+  have a : IsPrimitiveRoot ((A).param i) l := by simpa [Datum.param, datum, Datum.typeA] using hq
   exact (IsPrimitiveRoot.coe_units_iff.mpr a).pow_of_coprime _ (Nat.coprime_two_left.mpr odd)
 
 theorem powerHopf [NeZero l] : Ideal.IsHopfIdeal k (simpleIdeal A l).asIdeal :=

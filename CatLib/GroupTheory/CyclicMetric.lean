@@ -5,7 +5,7 @@ Created: 2026-12-17 17:49:25 +08:00
 -/
 module
 
-public import CatLib.GroupTheory.AbelianTraceCyclic
+public import CatLib.GroupTheory.ZModCocycle
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 
 /-! # The negative cyclic metric form of order `4N²`
@@ -52,12 +52,8 @@ theorem rep_degree_one : rep N (degree N 1) = 1 := by
   rw [rep_degree, Nat.mod_eq_of_lt (by unfold modulus; nlinarith)]
 
 theorem carry (a b : G N) :
-    (modulus N : ℤ) ∣ (rep N a : ℤ) + rep N b - rep N (a*b) := by
-  let n := rep N a + rep N b
-  have eq : rep N (a*b) = n % modulus N := ZMod.val_add _ _
-  refine ⟨↑(n / modulus N), ?_⟩
-  rw [eq, ← Nat.cast_add, sub_eq_iff_eq_add, ← Nat.cast_mul, ← Nat.cast_add, add_comm (modulus N * _)]
-  exact_mod_cast (Nat.mod_add_div n (modulus N)).symm
+    (modulus N : ℤ) ∣ (rep N a : ℤ) + rep N b - rep N (a*b) :=
+  zmod_carry a b
 
 /-- The negative primitive `8N²`-th root. -/
 def root : ℂˣ := (Units.mk0
@@ -79,15 +75,13 @@ theorem period : root N ^ ((2 : ℤ) * modulus N) = 1 := by
 /-- The explicit carry cocycle gives the required metric form, including
 the nontrivial associator needed at even order. -/
 def cocycle : cocycles (G N) ℂˣ :=
-  ofCyclicLift (modulus N) (fun a => rep N a) (root N)
-    (square_period N) (period N) (carry N)
+  ofZMod (modulus N) (root N) (square_period N) (period N)
 
 def form : PreMetricForm ℂ (G N) := Laws.preMetricForm (cocycle N).property
 
 theorem crossing (a b : G N) :
-    (cocycle N).val.2 a b = root N ^ (rep N a * rep N b) := by
-  change root N ^ ((rep N a : ℤ) * rep N b) = _
-  rw [← Nat.cast_mul, zpow_natCast]
+    (cocycle N).val.2 a b = root N ^ (rep N a * rep N b) :=
+  ofZMod_crossing (square_period N) (period N) a b
 
 theorem quadratic (a : G N) : (form N).q a = root N ^ (rep N a ^ 2) := by
   rw [pow_two (rep N a)]
@@ -95,19 +89,15 @@ theorem quadratic (a : G N) : (form N).q a = root N ^ (rep N a ^ 2) := by
 
 theorem polar (a b : G N) :
     polarization (form N).q a b = root N ^ (2 * (rep N a * rep N b)) := by
-  change (cocycle N).val.2 (a*b) (a*b) / ((cocycle N).val.2 a a * (cocycle N).val.2 b b) = _
-  rw [diagonal_mul (cocycle N).property, mul_div_cancel_left, crossing, crossing,
-    mul_comm (rep N b), two_mul, pow_add]
+  rw [pow_mul]
+  exact ofZMod_polar (square_period N) (period N) a b
 
 theorem polar_one_iff (a b : G N) :
     polarization (form N).q a b = 1 ↔ modulus N ∣ rep N a * rep N b := by
   rw [polar, (primitive N).pow_eq_one_iff_dvd]
   exact Nat.mul_dvd_mul_iff_left (by decide)
 
-theorem metric : (form N).IsMetric := by
-  intro g h
-  have e := (polar_one_iff N g (degree N 1)).mp (h _)
-  rw [rep_degree_one, mul_one, ← degree_eq_one, degree_rep] at e
-  exact e
+theorem metric : (form N).IsMetric :=
+  ofZMod_isMetric (square_period N) (period N) ((primitive N).pow (NeZero.pos _) rfl)
 
 end CatLib.CyclicMetric

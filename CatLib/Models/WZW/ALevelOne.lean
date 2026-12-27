@@ -7,7 +7,7 @@ module
 
 public import CatLib.Modular.WZW.Twist
 public import CatLib.Models.GradedVec.Twist.PointedRibbon
-public import CatLib.GroupTheory.AbelianTraceCyclic
+public import CatLib.GroupTheory.ZModCocycle
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
@@ -230,17 +230,15 @@ theorem phase_period (m : ℤ) (h : 2 ∣ (n : ℤ)*m) :
 def lift (x : Multiplicative (ZMod (n+1))) : ℤ := x.toAdd.val
 
 theorem carry (x y : Multiplicative (ZMod (n+1))) :
-    ((n+1 : ℕ) : ℤ) ∣ lift n x + lift n y - lift n (x*y) := by
-  apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp
-  simp only [lift, Int.cast_sub, Int.cast_add, Int.cast_natCast, ZMod.natCast_zmod_val,
-    toAdd_mul, sub_self]
+    ((n+1 : ℕ) : ℤ) ∣ lift n x + lift n y - lift n (x*y) :=
+  zmod_carry x y
 
 /-- The crossing of degrees `x,y` is `p^(l x * l y)`. The associator is
 `p^(l x * (l y + l z - l (y*z)))` for the chosen integer lift `l`. -/
 def cocycle : cocycles (Multiplicative (ZMod (n+1))) ℂˣ :=
-  ofCyclicLift _ (lift n) (phase n)
+  ofZMod (n + 1) (phase n)
     (phase_period n _ (by exact_mod_cast Nat.two_dvd_mul_add_one n))
-    (phase_period n 2 (dvd_mul_left _ _)) (carry n)
+    (phase_period n 2 (dvd_mul_left _ _))
 
 /-- The polarization is the Fourier pairing `exp(-2πi xy/(n+1))`. -/
 theorem polarization_eq (a b : Multiplicative (ZMod (n+1))) :

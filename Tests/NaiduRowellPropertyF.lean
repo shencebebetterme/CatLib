@@ -9,6 +9,7 @@ import CatLib.FusionCategory.Braid.Metaplectic
 import CatLib.FusionCategory.Braid.NeutralCenter
 import CatLib.FusionCategory.Braid.SmallDimension
 import CatLib.FusionCategory.Braid.Two
+import CatLib.Models.WZW.Metaplectic.Anyons
 import CatLib.Models.WZW.Metaplectic.TypeBProperty
 import CatLib.Models.WZW.Metaplectic.TypeDProperty
 import CatLib.Models.TambaraYamagami.NeutralCenter
@@ -52,6 +53,8 @@ open CatLib
 #print axioms DegreeTwo.fixed_end
 #print axioms DegreeTwo.pointed_target
 #print axioms DegreeTwo.pointed_quotient
+#print axioms DegreeTwo.Small.groupTheoretical
+#print axioms DegreeTwo.weak_of_small_neutral
 #print axioms DegreeTwo.propertyF
 
 -- §4. Numerical obstructions and Theorem 1.1(ii).
@@ -132,3 +135,14 @@ open CatLib
 #print axioms TambaraYamagami.Double.integral
 #print axioms TambaraYamagami.Double.lagrangian_propertyF
 #print axioms TambaraYamagami.center_propertyF
+
+-- All orthogonal ranks, including irrational spin dimensions.
+#print axioms WZW.Metaplectic.odd_labels
+#print axioms WZW.Metaplectic.odd_propertyF
+#print axioms ArtinBraid.PropertyF.finite_multiplicities
+#print axioms ArtinBraid.PropertyF.nonuniversal
+
+example {n : ℕ} (hn : 1 ≤ n)
+    (X S : WZW.W (WZW.Metaplectic.oddType hn) (WZW.Metaplectic.oddLevel n)) (m : ℕ) :
+    (Set.range (Frobenius.braidMultiplicityAction ℂ X S m)).Finite :=
+  ArtinBraid.PropertyF.finite_multiplicities ℂ (WZW.Metaplectic.odd_propertyF hn) X S m

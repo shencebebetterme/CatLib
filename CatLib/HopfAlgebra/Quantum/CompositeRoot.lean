@@ -82,7 +82,7 @@ theorem detects :
         rw [ih,smul_smul,pow_succ']
     rw [u,weight,← Units.val_pow_eq_pow_val,← zpow_natCast,← zpow_mul,mul_comm,zpow_mul,
       zpow_natCast,Datum.param]
-    simp [datum,hq.pow_eq_one]
+    simp [datum, Datum.typeA, hq.pow_eq_one]
   have step (i : Fin 2) (x : Fin 3) :
       (vectorA 2).step k (-1) i (Pi.basisFun k (Fin 3) x) =
         if x = i.succ then Pi.basisFun k (Fin 3) i.castSucc else 0 := by

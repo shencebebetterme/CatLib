@@ -26,7 +26,7 @@ open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts neutralFusionCategory
 set_option backward.isDefEq.respectTransparency false
 universe u v w
-variable {k G : Type w} [Field k] [IsAlgClosed k] [Group G] [Fintype G]
+variable {k : Type w} {G : Type*} [Field k] [IsAlgClosed k] [Group G] [Fintype G]
     {C : Type u} [Category.{v} C] [FusionCategory k C] [Fintype (SimpleClass C)]
     (γ : FusionGrading k C G) (hf : γ.IsFaithful)
     {p q a b : ℕ} (hp : p.Prime) (hq : q.Prime)

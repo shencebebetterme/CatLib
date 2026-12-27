@@ -15,6 +15,10 @@ public import CatLib.FusionCategory.NearIntegral.Adjoint
 public import CatLib.FusionCategory.OddSquarefree.Index
 public import CatLib.FusionCategory.Pointed
 public import CatLib.FusionCategory.Braid.Metaplectic
+public import CatLib.FusionCategory.Braid.Muger
+public import CatLib.FusionCategory.Braid.Fibonacci
+public import CatLib.FusionCategory.Grading.DeligneSolvable
+public import CatLib.FusionCategory.Unitarity.ModuleCriterion
 public import CatLib.FusionCategory.Braid.NeutralCenter
 public import CatLib.FusionCategory.Codegree.Finiteness
 public import CatLib.FusionCategory.Codegree.PrimeNorm

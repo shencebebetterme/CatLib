@@ -62,6 +62,12 @@ public import CatLib.FusionCategory.BosonAlgebra
 #check CatLib.Witt.Product.hasLagrangian_iff_sphericalCenter
 #check CatLib.Witt.surfaceDefects_of_deligne
 
+-- For inputs and output in independent universes, the same criterion
+-- uses the intrinsic Witt class and a spherical center in Type 1.
+#check CatLib.NondegenerateBraidedFusion.wittClass_congr
+#check CatLib.Witt.exists_folded_product
+#check CatLib.Witt.folded_product_criterion
+
 -- Equality is equivalent to `C ⊠ Dʳᵉᵛ ≃ Z(B)` and to stable equivalence.
 #check CatLib.Witt.class_eq_iff_lagrangian_product
 #check CatLib.Witt.class_eq_iff_isCenter

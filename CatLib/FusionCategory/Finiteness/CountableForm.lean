@@ -80,6 +80,26 @@ theorem definedOver_algebraicClosure (P : AlgebraicTensorCoordinates k C) :
     have h := P.right (simple k i)
     exact ⟨h,h.inv⟩
 
+/-- Simple labels on the field of definition, with their specified
+representatives. The same comparison is used for braided descent. -/
+theorem DefinedOver.exists_labelIso {P : AlgebraicTensorCoordinates k C}
+    {K : IntermediateField ℚ k} [IsAlgClosed K] (h : P.DefinedOver K) :
+    letI := h.fusion
+    ∃ a : SimpleClass C ≃ SimpleClass (Framed K C),
+      ∀ i : SimpleClass C, Nonempty ((a i).rep ≅ Framed.simple K C i) := by
+  let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
+  let := h.fusion
+  let := h.monoidalPreadditive
+  let e := equivShrink.{u} (SimpleClass C)
+  let d := Framed.reindex (Framed.generators K C) e.symm
+  let F := Mat_.equivalenceSelfOfHasFiniteBiproducts (Framed K C)
+  let a := e.trans (d.simpleEquiv.trans (SimpleClass.equivOfEquivalence F))
+  refine ⟨a, fun i => ⟨?_⟩⟩
+  exact
+    SimpleClass.mapRepIso F.functor (d.simpleEquiv (e i)) ≪≫
+      F.functor.mapIso (d.repIso (e i)) ≪≫ F.counitIso.app _ ≪≫
+      eqToIso (congrArg (Framed.simple K C) (e.symm_apply_apply i))
+
 set_option maxHeartbeats 1500000 in
 /-- Restricting the matrix entries to a field of definition preserves the
 simple classes and their multiplication, hence the global FP dimension. -/
@@ -89,17 +109,10 @@ theorem DefinedOver.labels_globalFPDim {P : AlgebraicTensorCoordinates k C}
     ∃ a : SimpleClass C ≃ SimpleClass (Framed K C),
       (∀ {n : ℕ} (b : Fin n ≃ SimpleClass C), categoryTable K (b.trans a) = categoryTable k b) ∧
       fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := Framed K C) K := by
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
   let := h.fusion
   let := h.monoidalPreadditive
-  let e := equivShrink.{u} (SimpleClass C)
-  let d := Framed.reindex (Framed.generators K C) e.symm
-  let F := Mat_.equivalenceSelfOfHasFiniteBiproducts (Framed K C)
-  let a := e.trans (d.simpleEquiv.trans (SimpleClass.equivOfEquivalence F))
-  have rep (i : SimpleClass C) : (a i).rep ≅ Framed.simple K C i :=
-    SimpleClass.mapRepIso F.functor (d.simpleEquiv (e i)) ≪≫
-      F.functor.mapIso (d.repIso (e i)) ≪≫ F.counitIso.app _ ≪≫
-      eqToIso (congrArg (Framed.simple K C) (e.symm_apply_apply i))
+  obtain ⟨a,iso⟩ := h.exists_labelIso
+  let rep := fun i => (iso i).some
   have table {n : ℕ} (b : Fin n ≃ SimpleClass C) : categoryTable K (b.trans a) = categoryTable k b := by
     funext i j l
     exact (Linear.homCongr K (rep (b l)) (rep (b i) ⊗ᵢ rep (b j))).finrank_eq.trans
@@ -111,6 +124,21 @@ theorem DefinedOver.labels_globalFPDim {P : AlgebraicTensorCoordinates k C}
 
 end AlgebraicTensorCoordinates
 
+/-- Reindexing the scalar field by an isomorphism preserves Hom dimensions. -/
+theorem FusionCategory.finrank_reindexField {K : Type*} [Field K]
+    {C : Type*} [Category* C] [FusionCategory K C] {L : Type*} [Field L]
+    (f : L ≃+* K) (X Y : C) :
+    let n := Module.finrank K (X ⟶ Y)
+    letI := reindexField K C f
+    Module.finrank L (X ⟶ Y) = n := by
+  let V := (X ⟶ Y)
+  let b := @Module.Basis.mapCoeffs _ K V _ _ _ (Module.finBasis K V) L _ (Module.compHom V f.toRingHom)
+    f.symm (fun x v => by
+      change f (f.symm x) • v = x • v
+      rw [f.apply_symm_apply])
+  exact (@Module.finrank_eq_card_basis _ _ _ _ (Module.compHom V f.toRingHom) _ _ _ b).trans
+    (Fintype.card_fin _)
+
 /-- An isomorphism of fields does not change the fusion table. -/
 theorem FusionCategory.categoryTable_reindexField {K : Type*} [Field K]
     {C : Type*} [Category* C] [FusionCategory K C] {L : Type*} [Field L]
@@ -119,13 +147,7 @@ theorem FusionCategory.categoryTable_reindexField {K : Type*} [Field K]
     letI := reindexField K C f
     categoryTable L a = t := by
   funext i j r
-  let V := ((a r).rep ⟶ (a i).rep ⊗ (a j).rep)
-  let b := @Module.Basis.mapCoeffs _ K V _ _ _ (Module.finBasis K V) L _ (Module.compHom V f.toRingHom)
-    f.symm (fun x v => by
-      change f (f.symm x) • v = x • v
-      rw [f.apply_symm_apply])
-  exact (@Module.finrank_eq_card_basis _ _ _ _ (Module.compHom V f.toRingHom) _ _ _ b).trans
-    (Fintype.card_fin _)
+  exact finrank_reindexField f _ _
 
 set_option maxHeartbeats 1800000 in
 /-- Realize the numbered fusion table over an algebraically closed field in

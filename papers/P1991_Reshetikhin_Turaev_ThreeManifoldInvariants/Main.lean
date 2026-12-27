@@ -8,6 +8,7 @@ module
 public import CatLib.Modular.AlgebraicGaussSums
 public import CatLib.ModularFunctor.SurfaceInvariants
 public import CatLib.ModularFunctor.TorusSurgery
+public import CatLib.ModularFunctor.CyclicSurgery
 
 /-! # Invariants of 3-manifolds via link polynomials and quantum groups
 
@@ -24,3 +25,12 @@ open CatLib CatLib.FusionCenter CatLib.ModularFunctor
 #check positive_mul_negativeGaussSum
 #check surgeryScalar_split
 #check surgeryScalar_blowup
+
+-- Application to the cyclic pointed model of Murakami, Ohtsuki and Okada.
+-- These statements concern linking matrices and their categorical colour sums.
+#check linkingGaussSum_reorient
+#check linkingGaussSum_slide
+#check linkingGaussSum_eq_of_stable_congr
+#check CyclicSurgery.modular_of_labels
+#check CyclicSurgery.pointedColourSum_eq
+#check CyclicSurgery.linkingGaussSum_eq_pointedColourSum

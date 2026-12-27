@@ -27,8 +27,8 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
 attribute [local instance] Abelian.hasFiniteBiproducts
 
-universe u
-variable (k : Type u) [Field k] (C : Type (u+1)) [Category.{u} C]
+universe u v
+variable (k : Type u) [Field k] (C : Type v) [Category.{u} C]
     [FiniteTensorCategory k C] [BraidedCategory C]
 
 local instance sectionAdd {A : Type*} [Category* A] [MonoidalCategory A] [BraidedCategory A]
@@ -56,10 +56,12 @@ theorem sections_disjoint (nd : IsMugerNondegenerate C) :
     exact fun V _ => transparent_of_braidedLift_iso (e ≪≫ f.symm) V
   exact (IsSumOfTensorUnits.map (Center.ofBraided C) h).iso e
 
-variable [IsAlgClosed k] {P : Type (u+1)} [Category.{u} P] [Abelian P] [Linear k P]
-    (T : DeligneTensorProduct.{u,u+1} k C C P)
+variable [IsAlgClosed k]
 
-theorem factorizable_of_trivialMuger (nd : IsMugerNondegenerate C) : IsFactorizable k C T := by
+/-- For arbitrary object universes the two sections themselves present the
+center as a Deligne product, with the required target universe. -/
+theorem exists_factorizable_of_trivialMuger (nd : IsMugerNondegenerate C) :
+    ∃ S : DeligneTensorProduct.{u,max v u} k C C (Center C), IsFactorizable k C S := by
   let := CentralEnd.finiteTensor k C
   let : (Center.ofBraided C).Full := centerOfBraidedFullyFaithful.full
   let : (reverseBraided (A := C)).Full := @Functor.FullyFaithful.full _ _ _ _ _
@@ -70,9 +72,19 @@ theorem factorizable_of_trivialMuger (nd : IsMugerNondegenerate C) : IsFactoriza
   have m := (sections_disjoint k C nd).dimension_matching.2
     ((CentralEnd.globalFPDim_center k C).trans (pow_two _))
   let S := m.product
-  exact (isFactorizable_iff k C T S).mpr ((isFactorizable_iff_exists_equivalence k C S).mpr
+  exact ⟨S, (isFactorizable_iff_exists_equivalence k C S).mpr
     ⟨CategoryTheory.Equivalence.refl, inferInstanceAs ((𝟭 (Center C)).Linear k),
-      ⟨Functor.rightUnitor (pairFunctor C)⟩⟩)
+      ⟨Functor.rightUnitor (pairFunctor C)⟩⟩⟩
+
+theorem factorizable_of_trivialMuger {P : Type (max v u)} [Category.{u} P] [Abelian P] [Linear k P]
+    (T : DeligneTensorProduct.{u,max v u} k C C P) (nd : IsMugerNondegenerate C) :
+    IsFactorizable k C T := by
+  obtain ⟨S,h⟩ := exists_factorizable_of_trivialMuger k C nd
+  exact (isFactorizable_iff k C T S).mpr h
+
+variable (C : Type (u+1)) [Category.{u} C] [FiniteTensorCategory k C] [BraidedCategory C]
+    {P : Type (u+1)} [Category.{u} P] [Abelian P] [Linear k P]
+    (T : DeligneTensorProduct.{u,u+1} k C C P)
 
 theorem isFactorizable_iff_muger_finite : IsFactorizable k C T ↔ IsMugerNondegenerate C :=
   ⟨trivialMuger_of_factorizable k C T,factorizable_of_trivialMuger k C T⟩

@@ -26,6 +26,7 @@ attribute [local instance] Abelian.hasFiniteBiproducts ClosedSimpleClasses.fusio
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 750000
 
+section Small
 variable {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
     {C : Type 1} [Category.{0} C] [BraidedFusionCategory k C]
     (integral : IsIntegralFusion (C := C) k)
@@ -56,7 +57,7 @@ private theorem SuperCenter.tannakian_of_transparent_invertibles (s : SuperCente
   exact s.exists_tannakian_of_prime_power_of_charZero integral hq gt pos i (eq ▸ dim)
 
 /-- EGNO 9.15.9, applied inside the centralizer of the pointed part. -/
-theorem tannakian_of_two_prime_transparent_invertibles
+private theorem tannakian_of_two_prime_transparent_invertibles_small
     {p q a b : ℕ} (hp : p.Prime) (hq : q.Prime)
     (total : fusionGlobalFPDim (C := C) k = (p ^ a * q ^ b : ℕ)) :
     HasNontrivialTannakianSubcategory k C := by
@@ -99,5 +100,31 @@ theorem tannakian_of_two_prime_transparent_invertibles
       rw [mul_comm] at total
       exact s.tannakian_of_transparent_invertibles integral transparent large hp total
   · exact tan
+
+end Small
+
+/-- The EGNO 9.15.9 reduction is independent of universe choices. The
+common braided form preserves invertibility, centralization and dimension.
+The Tannakian subcategory pulls back by positivity of the Drinfeld trace. -/
+theorem tannakian_of_two_prime_transparent_invertibles
+    {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+    {C : Type*} [Category* C] [BraidedFusionCategory k C]
+    (integral : IsIntegralFusion (C := C) k)
+    (transparent : ∀ i : SimpleClass C, IsTensorInvertible i.rep → ∀ Y, Centralizes i.rep Y)
+    (large : 2 < fusionGlobalFPDim (C := C) k)
+    {p q a b : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (total : fusionGlobalFPDim (C := C) k = (p ^ a * q ^ b : ℕ)) :
+    HasNontrivialTannakianSubcategory k C := by
+  obtain ⟨D,_,_,⟨r⟩⟩ := BraidedFusionCategory.exists_complex_form k C
+  refine r.tannakian (tannakian_of_two_prime_transparent_invertibles_small (r.integral integral)
+    ?_ (large.trans_eq r.globalFPDim) hp hq (r.globalFPDim.symm.trans total))
+  intro j
+  obtain ⟨i,rfl⟩ := r.labels.surjective j
+  intro inv Y
+  suffices braidedCentralizer (⊤ : ObjectProperty D) (r.labels i).rep from this Y trivial
+  rw [transparent_iff_simple ℂ]
+  intro t
+  obtain ⟨v,rfl⟩ := r.labels.surjective t
+  exact (r.centralizes i v).mp (transparent i ((r.invertible_iff i).mpr inv) _)
 
 end CatLib

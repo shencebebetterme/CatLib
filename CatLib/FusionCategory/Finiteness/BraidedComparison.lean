@@ -26,8 +26,8 @@ open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 
-variable {K k l : Type} [Field K] [Field k] [Field l]
-    {B C D : Type 1} [Category.{0} B] [Category.{0} C] [Category.{0} D]
+variable {K l : Type} {k : Type*} [Field K] [Field k] [Field l]
+    {B D : Type 1} {C : Type*} [Category.{0} B] [Category* C] [Category.{0} D]
     [BraidedFusionCategory K B] [BraidedFusionCategory k C] [BraidedFusionCategory l D]
 
 namespace BraidedBaseChange

@@ -16,22 +16,18 @@ variable {n : ℕ}
 
 /-- The universal property of Artin's presentation: elements of a group that satisfy far
 commutation and the braid relation define a homomorphism from the braid group. -/
-def lift {G : Type*} [Group G] (f : Fin (n - 1) → G)
+abbrev lift {G : Type*} [Group G] (f : Fin (n - 1) → G)
     (hcomm : ∀ i j : Fin (n - 1), i.val + 2 ≤ j.val → f i * f j = f j * f i)
     (hbraid : ∀ i j : Fin (n - 1), i.val + 1 = j.val → f i * f j * f i = f j * f i * f j) :
     BraidGroup n →* G :=
-  PresentedGroup.toGroup (rels := artinRelators n) (f := f) (by
-    rintro r (⟨i, j, h, rfl⟩ | ⟨i, j, h, rfl⟩)
-    · simp [hcomm i j h]
-    · simp only [map_mul, map_inv, FreeGroup.lift_apply_of, mul_inv_eq_one]
-      exact hbraid i j h)
+  CatLib.ArtinBraid.lift f hcomm (fun i j h => hbraid i j h.symm)
 
 @[simp]
 theorem lift_σ {G : Type*} [Group G] (f : Fin (n - 1) → G)
     (hcomm : ∀ i j : Fin (n - 1), i.val + 2 ≤ j.val → f i * f j = f j * f i)
     (hbraid : ∀ i j : Fin (n - 1), i.val + 1 = j.val → f i * f j * f i = f j * f i * f j)
     (i : Fin (n - 1)) : lift f hcomm hbraid (σ i) = f i :=
-  PresentedGroup.toGroup.of _
+  CatLib.ArtinBraid.lift_generator ..
 
 /-- Two homomorphisms from a braid group that agree on the Artin generators are equal. -/
 @[ext]

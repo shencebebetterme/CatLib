@@ -408,3 +408,18 @@ The ambient trace calculation allows a negligible complement in each product.
 #check A1.invariant_ncard
 #check A1.quantum_invariant_iff_ade
 #check A1.quantum_invariant_ncard
+
+/-! ## Orthogonal level two
+
+For SO(2n+1)₂, `odd_labels` includes the A₁ level-four endpoint.
+The two spin labels are the right summand. For any object, including
+either spin, apply `PropertyF.finite_multiplicities` to obtain finite
+image and `PropertyF.nonuniversal` to restrict to an invariant subspace.
+-/
+
+#check WZW.Metaplectic.odd_labels
+#check WZW.Metaplectic.odd_propertyF
+#check TypeB.LevelTwo.propertyF
+#check TypeD.LevelTwo.propertyF
+#check ArtinBraid.PropertyF.finite_multiplicities
+#check ArtinBraid.PropertyF.nonuniversal

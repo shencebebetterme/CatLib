@@ -6,7 +6,7 @@ Created: 2026-12-22 18:43:25 +08:00
 module
 
 public import CatLib.Models.WZW.Metaplectic.Table
-public import CatLib.Models.WZW.Metaplectic.TypeDSpectrum
+public import CatLib.Models.WZW.Metaplectic.Neutral
 public import CatLib.Models.WZW.Fields.TypeDLevels
 
 /-! # Naidu–Rowell for the quantum category of type D at level two -/
@@ -115,10 +115,5 @@ theorem square (h : n = x^2) :
     IsGroupTheoreticalFusion ℂ (W (T) 2) ∧ PropertyF (W (T) 2) := by
   have pos : 0 < x := Nat.pos_of_ne_zero (fun e => by simp [e] at h; omega)
   exact CatLib.Metaplectic.typeD pos ((integral_iff hn).mpr ⟨x,by rw [h,sq]⟩) (table hn h)
-
-theorem propertyF (int : IsIntegralFusion (C := W (T) 2) ℂ) :
-    PropertyF (W (T) 2) := by
-  obtain ⟨x,e⟩ := (integral_iff hn).mp int
-  exact (square hn (x := x) (by rw [sq,e])).2
 
 end CatLib.WZW.TypeD.LevelTwo

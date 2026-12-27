@@ -15,8 +15,14 @@ public import CatLib.LinearAlgebra
 public import CatLib.NumberTheory
 
 -- Hopf algebras, representations and Lie theory
+public import CatLib.BraidGroup
 public import CatLib.HopfAlgebra
 public import CatLib.LieTheory
+public import CatLib.Topology.LensSpace.Weighted
+public import CatLib.RingTheory.Frobenius.Dualizable
+public import CatLib.RingTheory.Frobenius.RankTwo
+public import CatLib.Topology.Pachner.BistellarChain
+public import CatLib.Topology.Pachner.BistellarInvariance
 public import CatLib.RepresentationTheory
 
 -- Tensor categories, modules and reconstruction

@@ -19,7 +19,9 @@ public import CatLib.HopfAlgebra.GrouplikeLines
 public import CatLib.HopfAlgebra.SubalgebraFreeness
 public import CatLib.HopfAlgebra.IntegralPairingNakayama
 public import CatLib.HopfAlgebra.Quantum.FiberGauge
-public import CatLib.HopfAlgebra.Quantum.FRT
+public import CatLib.HopfAlgebra.Quantum.FRT.Braiding
+public import CatLib.HopfAlgebra.Quantum.JimboHecke
+public import CatLib.HopfAlgebra.Quantum.GLHecke
 public import CatLib.HopfAlgebra.Quantum.HopfUniqueness
 public import CatLib.HopfAlgebra.Quantum.OneDimensional
 public import CatLib.HopfAlgebra.Quantum.QuantumGroup
@@ -102,6 +104,11 @@ twisted double illustrates how an associator modifies coassociativity.
 #check CatLib.FRTAlgebra.existsUnique_comul_counit
 #check CatLib.FRTAlgebra.isComatrix_gen
 #check CatLib.FRTAlgebra.existsUnique_form
+#check CatLib.LeftComod.braidingEquiv
+#check CatLib.FRTAlgebra.existsUnique_braiding
+#check CatLib.QuantumGroup.jimboRMatrix_hecke
+#check CatLib.QuantumGroup.jimboHecke_generator
+#check CatLib.QuantumGroup.GL.hecke_gl_commute
 
 /-! ## Quantum sl₂ and twists -/
 
