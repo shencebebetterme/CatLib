@@ -213,6 +213,13 @@ theorem existsUnique_hom {H : Type*} [Group H] (s t : H)
   obtain ⟨ρ, hS, hT⟩ := exists_hom s t four cube
   exact ⟨ρ, ⟨hS, hT⟩, fun τ hτ => hom_ext (hτ.1.trans hS.symm) (hτ.2.trans hT.symm)⟩
 
+/-- The relations on the standard generators hold in every representation. -/
+theorem map_relations {H : Type*} [Monoid H] (f : SL(2, ℤ) →* H) :
+    (f S * f T) ^ 3 = f S ^ 2 ∧ f S ^ 4 = 1 := by
+  rw [← map_mul, ← map_pow, ← map_pow, ← map_pow,
+    show (S * T) ^ 3 = S ^ 2 by decide, show S ^ 4 = 1 by decide, map_one]
+  exact ⟨rfl, rfl⟩
+
 section
 variable {H : Type*} [Group H] (s t : H) (cube : (s * t) ^ 3 = s ^ 2) (four : s ^ 4 = 1)
 

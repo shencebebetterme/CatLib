@@ -66,7 +66,7 @@ theorem projectiveCongruence [CharZero k] (n : ℕ) :
     rw [projectiveComparison k r h ha hb ρ hs ht]
     rw [← twistOrder k r] at hn
     exact fun _ hg => hm.Gamma_le_ker_modularRep k
-      (modularReverse_mem_Gamma (ModularGroup.Gamma_le_Gamma_of_dvd hn hg))
+      (modularReverse_mem_Gamma (CatLib.CongruenceProjection.gamma_le_of_dvd hn hg))
 
 theorem projectiveFinite [CharZero k] : Finite ρ.range := by
   have ht' := h.isOfFinOrder_diagonal_twistScalar k

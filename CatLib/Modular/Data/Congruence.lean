@@ -117,10 +117,14 @@ theorem mul_eq_smul_of_mul_eq_smul {A : GL ι k} {s : Matrix ι ι k} {c : k}
     rw [h, smul_smul, mul_inv_cancel₀ hc, one_smul]
   rw [h2, Matrix.smul_mul, Units.inv_mul]
 
-/-- The class of an invertible matrix with entries in a subfield `F` comes from the projective
-general linear group over `F`. -/
-theorem mk_mem_range_map {F : Subfield k} (g : GL ι k) (hg : ∀ i j, g i j ∈ F) :
-    ProjGenLinGroup.mk g ∈ (ProjGenLinGroup.map (n := ι) F.subtype).range := by
+/-- An invertible matrix descends to a subfield precisely when all its entries do. -/
+theorem gl_mem_range_map_iff {F : Subfield k} (g : GL ι k) :
+    g ∈ (GeneralLinearGroup.map (n := ι) F.subtype).range ↔ ∀ i j, g i j ∈ F := by
+  constructor
+  · rintro ⟨M, rfl⟩ i j
+    rw [GeneralLinearGroup.map_apply]
+    exact (M i j).property
+  intro hg
   let M : Matrix ι ι F := fun i j => ⟨g i j, hg i j⟩
   have hM : F.subtype.mapMatrix M = (g : Matrix ι ι k) := by
     ext i j
@@ -130,12 +134,17 @@ theorem mk_mem_range_map {F : Subfield k} (g : GL ι k) (hg : ∀ i j, g i j ∈
     have h2 : (g : Matrix ι ι k).det = 0 := by
       rw [← hM, ← RingHom.map_det, h, map_zero]
     exact (Matrix.isUnits_det_units g).ne_zero h2
-  refine ⟨ProjGenLinGroup.mk (GeneralLinearGroup.mkOfDetNeZero M hdet), ?_⟩
-  rw [ProjGenLinGroup.map_mk]
-  congr 1
+  refine ⟨GeneralLinearGroup.mkOfDetNeZero M hdet, ?_⟩
   ext i j
   rw [GeneralLinearGroup.map_apply]
   rfl
+
+/-- The class of an invertible matrix with entries in a subfield `F` comes from the projective
+general linear group over `F`. -/
+theorem mk_mem_range_map {F : Subfield k} (g : GL ι k) (hg : ∀ i j, g i j ∈ F) :
+    ProjGenLinGroup.mk g ∈ (ProjGenLinGroup.map (n := ι) F.subtype).range := by
+  obtain ⟨M, rfl⟩ := (gl_mem_range_map_iff g).mpr hg
+  exact ⟨ProjGenLinGroup.mk M, ProjGenLinGroup.map_mk _ _⟩
 
 /-- Conjugation by a class that comes from the projective general linear group over a subfield
 `F` preserves the matrices with entries in `F`. -/
@@ -361,14 +370,7 @@ theorem Gamma_le_ker_of_trace_families
         exact hroot _ (hθ i)
       · rw [Matrix.diagonal_apply_ne _ hij]
         exact F.zero_mem
-    have h3 : Subgroup.closure {S, T} ≤
-        ((ProjGenLinGroup.map (n := ι) F.subtype).range).comap ρ := by
-      rw [Subgroup.closure_le]
-      rintro x (rfl | rfl)
-      · exact hSmem
-      · exact hTmem
-    rw [SpecialLinearGroup.SL2Z_generators] at h3
-    exact fun g => h3 (Subgroup.mem_top g)
+    exact mem_of_generators ((ProjGenLinGroup.map (n := ι) F.subtype).range.comap ρ) hSmem hTmem
   have hnF : ∀ a i j, ΘL a 1 0 i j ∈ F := by
     intro a i j
     obtain ⟨V, _, _, _, E, -, htr⟩ := hL a 1 i j le_rfl

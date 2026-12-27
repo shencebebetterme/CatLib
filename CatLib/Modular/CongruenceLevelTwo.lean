@@ -6,7 +6,7 @@ Created: 2026-12-08 22:19:05 +08:00
 module
 
 public import CatLib.Modular.CongruenceDescent
-public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+public import CatLib.Modular.Group.Level
 
 /-! # Congruence at level two for representations of the modular group -/
 
@@ -64,13 +64,9 @@ theorem gamma_two_le_ker_of_translation_sq (ρ : SL(2,ℤ) →* G) (tt : ρ T * 
       _ = (a*b)*1 := by rw [←mul_assoc,bb,one_mul,mul_one]
   intro g hg
   have mem : F g ∈ Subgroup.closure ({a,b} : Set (SL(2,ZMod 2) × G)) := by
-    have claim : (⊤ : Subgroup SL(2,ℤ)) ≤ (Subgroup.closure ({a,b} : Set _)).comap F := by
-      rw [←SpecialLinearGroup.SL2Z_generators,Subgroup.closure_le]
-      rintro z (rfl|hz)
-      · exact Subgroup.subset_closure (Set.mem_insert a _)
-      · obtain rfl := Set.mem_singleton_iff.mp hz
-        exact Subgroup.subset_closure (Set.mem_insert_of_mem _ rfl)
-    exact claim (Subgroup.mem_top g)
+    exact mem_of_generators ((Subgroup.closure ({a,b} : Set _)).comap F)
+      (Subgroup.subset_closure (Set.mem_insert a _))
+      (Subgroup.subset_closure (Set.mem_insert_of_mem _ rfl)) g
   have one : π g = 1 := hg
   rcases six_words a b aa bb braid mem with h|h|h|h|h|h
   · exact congrArg Prod.snd h

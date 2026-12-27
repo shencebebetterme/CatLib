@@ -6,7 +6,7 @@ Created: 2026-12-08 22:42:34 +08:00
 module
 
 public import CatLib.Modular.CongruenceDescent
-public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+public import CatLib.Modular.Group.Level
 
 /-! # A finite generator test for the principal congruence kernel -/
 
@@ -15,18 +15,6 @@ namespace CatLib.CongruenceProjection
 open Matrix Matrix.SpecialLinearGroup ModularGroup
 open scoped MatrixGroups
 variable {G : Type*} [Group G]
-
-/-- Increasing the level by a multiple decreases the principal subgroup. -/
-theorem gamma_le_of_dvd {n m : ℕ} (h : n ∣ m) :
-    CongruenceSubgroup.Gamma m ≤ CongruenceSubgroup.Gamma n := by
-  let f := ZMod.castHom h (ZMod n)
-  intro g hg
-  obtain ⟨a,b,c,d⟩ := CongruenceSubgroup.Gamma_mem.mp hg
-  apply CongruenceSubgroup.Gamma_mem.mpr
-  exact ⟨by simpa only [map_intCast,map_one] using congrArg f a,
-    by simpa only [map_intCast,map_zero] using congrArg f b,
-    by simpa only [map_intCast,map_zero] using congrArg f c,
-    by simpa only [map_intCast,map_one] using congrArg f d⟩
 
 /-- The order of the image of a congruence representation is bounded by
 the order of the finite special linear group at its level. -/
@@ -74,14 +62,9 @@ theorem gamma_le_ker_iff_generator_test (N : ℕ) [NeZero N] (ρ : SL(2,ℤ) →
         have eq := ha (x * (π a)⁻¹)
         change L (x * (π a)⁻¹ * π a) = L (x * (π a)⁻¹) * ρ a at eq
         simpa only [map_inv,mul_inv_cancel_right] using (eq_mul_inv_of_mul_eq (by simpa using eq.symm)) }
-    have all : (⊤ : Subgroup SL(2,ℤ)) ≤ K := by
-      rw [←SpecialLinearGroup.SL2Z_generators,Subgroup.closure_le]
-      rintro g (rfl|h)
-      · exact fun x => (test x).1
-      · obtain rfl := Set.mem_singleton_iff.mp h
-        exact fun x => (test x).2
     intro g hg
-    have h : L (1 * π g) = L 1 * ρ g := all (Subgroup.mem_top g) 1
+    have h : L (1 * π g) = L 1 * ρ g :=
+      mem_of_generators K (fun x => (test x).1) (fun x => (test x).2) g 1
     have id : π g = 1 := hg
     rw [id,one_mul] at h
     exact mul_left_cancel (show L 1 * ρ g = L 1 * 1 by simpa using h.symm)
@@ -107,12 +90,7 @@ theorem modular_functionals_of_generators {N : ℕ} {α β : Type*}
       have eq := ha (y * (π a)⁻¹) ((ρ a)⁻¹ w)
       change F (y * (π a)⁻¹ * π a) ((ρ a)⁻¹ w) = F (y * (π a)⁻¹) (ρ a ((ρ a)⁻¹ w)) at eq
       simpa using eq.symm }
-  have all : (⊤ : Subgroup SL(2,ℤ)) ≤ K := by
-    rw [←SpecialLinearGroup.SL2Z_generators,Subgroup.closure_le]
-    rintro h (rfl|mem)
-    · exact s
-    · exact (Set.mem_singleton_iff.mp mem) ▸ t
-  exact all (Subgroup.mem_top g) x v
+  exact mem_of_generators K s t g x v
 
 /-- Translation generates the entire modular group as a normal subgroup. -/
 theorem gamma_one_le_ker_of_translation (ρ : SL(2,ℤ) →* G) (period : ρ T = 1) :
@@ -120,12 +98,6 @@ theorem gamma_one_le_ker_of_translation (ρ : SL(2,ℤ) →* G) (period : ρ T =
   have relation : S*T*S = T⁻¹*S*T⁻¹ := by decide
   have ss : ρ S * ρ S = ρ S * 1 := by simpa [period] using congrArg ρ relation
   have s : ρ S = 1 := mul_left_cancel ss
-  have all : (⊤ : Subgroup SL(2,ℤ)) ≤ ρ.ker := by
-    rw [←SpecialLinearGroup.SL2Z_generators,Subgroup.closure_le]
-    rintro g (rfl|h)
-    · exact s
-    · obtain rfl := Set.mem_singleton_iff.mp h
-      exact period
-  exact le_trans le_top all
+  exact fun g _ => mem_of_generators ρ.ker s period g
 
 end CatLib.CongruenceProjection

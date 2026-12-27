@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-10 18:16:56 +08:00
 -/
 module
+public import CatLib.Modular.LinearLift
 public import CatLib.FusionCategory.Indicators.ModularFormula
 public import CatLib.FusionCategory.Grading.RotationBound
 
@@ -96,3 +97,14 @@ modular action on the center use sphericality.
 #check CatLib.FusionCenter.ribbon_projective_gamma_le_ker_iff
 #check CatLib.FusionCenter.ribbon_projective_range_finite
 #check CatLib.FusionCenter.ribbon_linearLift_scalar_on_gamma
+
+-- Every lift in characteristic zero has exact level n with N ∣ n ∣ 12N.
+#check CatLib.FusionCenter.card_ribbon_linearLifts
+#check ModularGroup.mk_comp_eq_iff
+#check CatLib.FusionCenter.ribbon_linearLift_order_eq_lcm
+#check CatLib.FusionCenter.ribbon_linearLift_level_dvd
+#check CatLib.FusionCenter.ribbon_linearLift_order_dvd
+#check CatLib.FusionCenter.ribbon_linearLift_gamma_le_ker_iff
+#check CatLib.FusionCenter.ribbon_linearLift_range
+#check CatLib.FusionCenter.ribbon_linearLift_mem_levelField
+#check CatLib.FusionCenter.ribbon_linearLift_model

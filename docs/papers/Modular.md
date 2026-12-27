@@ -144,7 +144,7 @@ For any matrix `Z` of nonnegative integers commuting with the categorical `S`, [
 
 [Lean reader](../../papers/P2008_Ng_Schauenburg_CongruenceSubgroups/Main.lean)
 
-**Theorems 6.7–6.8, complex coefficients.** For the [canonical linear action of a spherical center](../../CatLib/FusionCategory/Center/CongruenceTheorem.lean) and the [projective action of any modular category](../../CatLib/FusionCategory/Center/ProjectiveCongruence.lean), the kernel contains `Γ(m)` exactly when the twist order divides `m`. This permits calculations in a finite quotient of `SL(2,ℤ)`. The projective statement does not give the exact kernel of every linear lift.
+**Theorems 6.7–6.8, complex coefficients.** For the [canonical linear action of a spherical center](../../CatLib/FusionCategory/Center/CongruenceTheorem.lean) and the [projective action of any modular category](../../CatLib/FusionCategory/Center/ProjectiveCongruence.lean), the kernel contains `Γ(m)` exactly when the twist order divides `m`. This permits calculations in a finite quotient of `SL(2,ℤ)`. [The linear level](#p12) can be larger than the projective one.
 
 <a id="p11"></a>
 
@@ -160,9 +160,11 @@ For any matrix `Z` of nonnegative integers commuting with the categorical `S`, [
 
 [Lean reader](../../papers/P2012_Dong_Lin_Ng_CongruenceProperty/Main.lean)
 
-**Partial, Lemma 4.2 and Theorem II(iii).** [`centerSquaredTwistSymmetry`](../../CatLib/FusionCategory/Center/WindingOne.lean) treats the canonical center action. For a general complex modular category [`ribbon_galois_twist_ratios`](../../CatLib/FusionCategory/Center/ProjectiveGalois.lean) proves that the character permutation `π` also satisfies `σ²(θᵢ/θⱼ) = θ_{π(i)}/θ_{π(j)}`.
+**Theorem II(i–ii).** Over an algebraically closed field of characteristic zero the [twelve linear lifts](../../CatLib/Modular/LinearLift.lean) differ by characters. For each lift, put `n = ord(ρ(T))` and let `N` be the twist period. Then `N ∣ n ∣ 12N`, and `Γ(m) ≤ ker ρ` holds exactly when `n ∣ m`. The lift factors through a unique representation of `SL(2, ℤ/n)` with the prescribed entries in `ℚ(ζₙ)`. We use inverse twists for translation.
 
-For every cube root γ of the multiplicative central charge, [`ribbon_galois_normalized_twists`](../../CatLib/Modular/LinearGalois.lean) proves the exact relation `σ²(θᵢ/γ) = θ_{π(i)}/γ` from [equation (4.7)](https://arxiv.org/pdf/1201.6644v7#page=22). The [modular relations](../../CatLib/Modular/LinearCongruenceSymmetry.lean) reduce the discrepancy to a cube root of unity. A [central extension argument](../../CatLib/GroupTheory/CubicMultiplier/Descent.lean) kills it by transfer and descent along the levels divisible by nine. This covers the normalized translation and its inverse. The vertex-operator-algebra conjecture and the full linear congruence theorem remain outside this proof.
+**Lemma 4.2 and part of Theorem II(iii).** [`centerSquaredTwistSymmetry`](../../CatLib/FusionCategory/Center/WindingOne.lean) treats the canonical center action. For a general complex modular category [`ribbon_galois_twist_ratios`](../../CatLib/FusionCategory/Center/ProjectiveGalois.lean) proves that the character permutation `π` also satisfies `σ²(θᵢ/θⱼ) = θ_{π(i)}/θ_{π(j)}`.
+
+For every cube root γ of the multiplicative central charge, [`ribbon_galois_normalized_twists`](../../CatLib/Modular/LinearGalois.lean) proves the exact relation `σ²(θᵢ/γ) = θ_{π(i)}/γ` from [equation (4.7)](https://arxiv.org/pdf/1201.6644v7#page=22). The [modular relations](../../CatLib/Modular/LinearCongruenceSymmetry.lean) reduce the discrepancy to a cube root of unity. A [central extension argument](../../CatLib/GroupTheory/CubicMultiplier/Descent.lean) kills it by transfer and descent along the levels divisible by nine. This covers the normalized translation and its inverse. The vertex-operator-algebra statements are outside this proof.
 
 <a id="p13"></a>
 

@@ -72,6 +72,14 @@ finite tensor category instances. The supporting proofs are private imports.
   also detects the twist period by a single weighted equality. The
   [rotation theorem](../../CatLib/FusionCategory/Grading/RotationBound.lean)
   uses the pivotal structure of the given ribbon category.
+* [R477](../../CatLib/Modular/LinearLift.lean) computes the exact congruence
+  level of any linear lift. The [character action](../../CatLib/Modular/Group/LinearLift.lean)
+  gives twelve choices. The [central extension argument](../../CatLib/Modular/Group/CentralCover/Main.lean)
+  proves the [kernel criterion](../../CatLib/Modular/Group/LiftCongruence.lean).
+  The inverse-twist convention makes the negative Gauss sum the cubic scalar.
+  The resulting action of the finite modular group has a unique
+  [model with the given entries](../../CatLib/Modular/Data/LinearLift.lean)
+  over the cyclotomic field at the linear level.
 * [R567](../../CatLib/Modular/VafaDimensionBound.lean) gives the algebraic
   integer bound on each twist order in a premodular category. Bézout's
   identity yields the bound on the least common period. The independent

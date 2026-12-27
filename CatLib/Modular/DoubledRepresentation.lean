@@ -8,6 +8,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted matrix conjugation lemmas from quantum-topology 4934c65.
 -/
 module
+public import CatLib.Modular.Group.Level
 
 public import CatLib.Modular.CongruenceDescent
 public import CatLib.Modular.GroupPresentation
@@ -77,13 +78,6 @@ theorem modularPair_equivariant_of_generators {α β : Type*}
       simp only [map_inv,Equiv.Perm.coe_inv,Equiv.apply_symm_apply]
       rw [ha]
       simp }
-  have whole : (⊤ : Subgroup SL(2,ℤ)) ≤ K := by
-    rw [← SpecialLinearGroup.SL2Z_generators,Subgroup.closure_le]
-    rintro h (h|h)
-    · subst h
-      simpa [K] using inv
-    · obtain rfl := Set.mem_singleton_iff.mp h
-      simpa [K] using trans
-  exact whole (Subgroup.mem_top g) x y
+  exact ModularGroup.mem_of_generators K (by simpa [K] using inv) (by simpa [K] using trans) g x y
 
 end CatLib

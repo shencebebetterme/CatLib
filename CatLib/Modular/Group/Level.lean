@@ -2,12 +2,17 @@
 Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
+/-
+Copyright (c) 2026 Ce Shen.
+Authors: Ce Shen
+Transferred divisibility of levels from CatLib.Modular.CongruenceGeneratorTest.
+-/
 module
 /-
 The level of a normal congruence subgroup of the modular group.
 -/
 public import Mathlib.Data.Nat.Prime.Int
-public import Mathlib.Data.ZMod.Units
+public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 public import Mathlib.Tactic.Group
 public import Mathlib.Tactic.LinearCombination
@@ -32,19 +37,34 @@ theorem T_pow_mem_Gamma (m : ℕ) : T ^ m ∈ Gamma m := by
   have h := ModularGroup_T_pow_mem_Gamma (m : ℤ) (m : ℤ) dvd_rfl
   rwa [zpow_natCast, Int.natAbs_natCast] at h
 
-/-- The principal congruence subgroups decrease along divisibility. -/
-theorem Gamma_le_Gamma_of_dvd {d m : ℕ} (h : d ∣ m) : Gamma m ≤ Gamma d := by
+/-- Subgroup membership on the two standard generators suffices. -/
+theorem mem_of_generators (H : Subgroup SL(2, ℤ)) (s : S ∈ H) (t : T ∈ H)
+    (g : SL(2, ℤ)) : g ∈ H := by
+  have h : Subgroup.closure {S, T} ≤ H := by
+    rw [Subgroup.closure_le]
+    exact Set.insert_subset s (Set.singleton_subset_iff.mpr t)
+  rw [SpecialLinearGroup.SL2Z_generators] at h
+  exact h (Subgroup.mem_top g)
+
+end ModularGroup
+
+namespace CatLib.CongruenceProjection
+
+/-- Increasing the level by a multiple decreases the principal subgroup. -/
+theorem gamma_le_of_dvd {n m : ℕ} (h : n ∣ m) :
+    CongruenceSubgroup.Gamma m ≤ CongruenceSubgroup.Gamma n := by
+  let f := ZMod.castHom h (ZMod n)
   intro g hg
-  have key : ∀ x y : ℤ, (x : ZMod m) = y → (x : ZMod d) = y := by
-    intro x y hxy
-    rw [ZMod.intCast_eq_intCast_iff_dvd_sub] at hxy ⊢
-    exact dvd_trans (Int.natCast_dvd_natCast.mpr h) hxy
-  obtain ⟨h00, h01, h10, h11⟩ := Gamma_mem.mp hg
-  refine Gamma_mem.mpr ⟨?_, ?_, ?_, ?_⟩
-  · exact_mod_cast key _ 1 (by exact_mod_cast h00)
-  · exact_mod_cast key _ 0 (by exact_mod_cast h01)
-  · exact_mod_cast key _ 0 (by exact_mod_cast h10)
-  · exact_mod_cast key _ 1 (by exact_mod_cast h11)
+  obtain ⟨a,b,c,d⟩ := CongruenceSubgroup.Gamma_mem.mp hg
+  apply CongruenceSubgroup.Gamma_mem.mpr
+  exact ⟨by simpa only [map_intCast,map_one] using congrArg f a,
+    by simpa only [map_intCast,map_zero] using congrArg f b,
+    by simpa only [map_intCast,map_zero] using congrArg f c,
+    by simpa only [map_intCast,map_one] using congrArg f d⟩
+
+end CatLib.CongruenceProjection
+
+namespace ModularGroup
 
 section Hom
 

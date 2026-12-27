@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-19 01:01:50 +08:00
 -/
 module
+public import CatLib.Modular.Group.FiniteImage
 
 public import CatLib.GroupTheory.CubicMultiplier.Descent
 
@@ -24,13 +25,10 @@ theorem translation_derived {s t g : B} (s4 : s^4 = 1) (st : (s*t)^3 = s^2)
     {n : ℕ} (hn : ∃ k : ℕ, n = 1+12*k) :
     conj g t * (t^n)⁻¹ ∈ _root_.commutator B := by
   let f : B →* Abelianization B := Abelianization.of
-  have e := congrArg f st
-  rw [map_pow,map_mul,map_pow,mul_pow] at e
-  have a : f t ^ 3 = (f s)⁻¹ := by
-    apply mul_left_cancel (a := f s ^ 3)
-    rw [e,show f s ^ 3 = f s ^ 2 * f s from pow_succ _ _,mul_assoc,mul_inv_cancel,mul_one]
-  have b : f t ^ 12 = 1 := by
-    rw [show 12 = 3*4 by rfl,pow_mul,a,inv_pow,← map_pow,s4,map_one,inv_one]
+  have b : f t ^ 12 = 1 :=
+    ModularGroup.pow_twelve_eq_one_of_relations
+      (by rw [← map_mul, ← map_pow, st, map_pow]) (by rw [← map_pow, s4, map_one])
+      (Commute.all _ _)
   obtain ⟨k,rfl⟩ := hn
   rw [← Abelianization.ker_of,MonoidHom.mem_ker]
   change f _ = 1

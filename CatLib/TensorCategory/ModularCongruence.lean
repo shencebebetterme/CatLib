@@ -74,7 +74,7 @@ theorem IsModular.Gamma_le_ker_modularRep_of_trace_families {θ : 𝟭 C ≅ �
   set N := orderOf (twistMatrix k θ) with hNdef
   have : NeZero N := ⟨hNpos.ne'⟩
   have : NeZero (N : k) := ⟨Nat.cast_ne_zero.mpr hNpos.ne'⟩
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot k N
+  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot k N
   have hsplit : ∀ X : C, Simple X → ∀ f : X ⟶ X, ∃ c : k, f = c • 𝟙 X := fun X _ f =>
     (exists_smul_id_eq (AdmitsLocallyFinite.bijective_algebraMap_end k X) f).imp fun _ h => h.symm
   have hd : ∀ x : SimpleClass C, ribbonScalarDim k θ x.rep ≠ 0 :=
@@ -143,6 +143,7 @@ theorem IsModular.Gamma_le_ker_modularRep_of_trace_families {θ : 𝟭 C ≅ �
     rw [h0, SimpleClass.fusionCoeff_unit_right k hsplit, ite_eq_left rfl, Nat.cast_one]
     exact one_ne_zero
 
+omit [CharZero k] in
 /-- In a modular category over an algebraically closed field, if `Γ(N)` lies in the kernel of
 the projective modular representation, `N` being the order of the diagonal matrix of the
 twists, then no smaller positive level has this property. -/

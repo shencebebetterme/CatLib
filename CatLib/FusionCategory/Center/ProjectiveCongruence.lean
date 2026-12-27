@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-08 23:08:44 +08:00
 -/
 module
+public import CatLib.Modular.Group.LiftCongruence
 
 public import CatLib.FusionCategory.Center.CongruenceTheorem
 public import CatLib.Modular.ProjectiveKronecker
@@ -53,31 +54,29 @@ theorem exists_ribbon_projective_congruence :
   obtain ⟨ψ, hs, ht, _⟩ := exists_ribbon_projective_congruence_over ℂ r hm
   exact ⟨ψ, by rw [ribbonHopfGL_eq_over]; exact hs, ht⟩
 
-/-- The projective modular representation on simple labels, obtained by
-pulling back the action of the finite modular group. -/
-def ribbonProjectiveRepresentation : SL(2,ℤ) →* PGL(L,ℂ) :=
-  (exists_ribbon_projective_congruence r hm).choose.comp (reduction N)
+/-- The complex specialization of the projective action over the ground field. -/
+abbrev ribbonProjectiveRepresentation : SL(2,ℤ) →* PGL(L,ℂ) :=
+  letI := FusionCategory.ofExisting ℂ A
+  ribbonProjectiveRepresentationOver ℂ r hm
 
 @[simp] theorem ribbonProjectiveRepresentation_S :
     ribbonProjectiveRepresentation r hm ModularGroup.S = ProjGenLinGroup.mk (ribbonHopfGL r hm) := by
-  simp only [ribbonProjectiveRepresentation,MonoidHom.comp_apply,reduction_inversion]
-  exact (exists_ribbon_projective_congruence r hm).choose_spec.1
+  let := FusionCategory.ofExisting ℂ A
+  rw [ribbonHopfGL_eq_over]
+  exact ribbonProjectiveRepresentationOver_S ℂ r hm
 
 @[simp] theorem ribbonProjectiveRepresentation_T :
     ribbonProjectiveRepresentation r hm ModularGroup.T = ProjGenLinGroup.mk (ribbonTranslationGL r) := by
-  simp only [ribbonProjectiveRepresentation,MonoidHom.comp_apply,reduction_translation]
-  exact (exists_ribbon_projective_congruence r hm).choose_spec.2
+  let := FusionCategory.ofExisting ℂ A
+  exact ribbonProjectiveRepresentationOver_T ℂ r hm
 
 /-- The two categorical generators characterize the projective representation uniquely. -/
 theorem ribbonProjectiveRepresentation_unique (ψ : SL(2,ℤ) →* PGL(L,ℂ))
     (hs : ψ ModularGroup.S = ProjGenLinGroup.mk (ribbonHopfGL r hm))
     (ht : ψ ModularGroup.T = ProjGenLinGroup.mk (ribbonTranslationGL r)) :
     ψ = ribbonProjectiveRepresentation r hm := by
-  apply MonoidHom.eq_of_eqOn_dense SpecialLinearGroup.SL2Z_generators
-  rintro g (rfl|h)
-  · exact hs.trans (ribbonProjectiveRepresentation_S r hm).symm
-  · obtain rfl := Set.mem_singleton_iff.mp h
-    exact ht.trans (ribbonProjectiveRepresentation_T r hm).symm
+  exact ModularGroupPresentation.hom_ext (hs.trans (ribbonProjectiveRepresentation_S r hm).symm)
+    (ht.trans (ribbonProjectiveRepresentation_T r hm).symm)
 
 /-- The projective order of translation is the common period of the simple
 twists, since the vacuum twist fixes the scalar of a projectively trivial power. -/
@@ -87,21 +86,11 @@ theorem projective_translation_pow_eq_one_iff (m : ℕ) :
   rw [← orderOf_dvd_iff_pow_eq_one]
   exact (projectiveTranslationOrderOver ℂ r) ▸ Iff.rfl
 
-/-- The finite quotient construction and the abstract projective action
-over the ground field give the same representation on complex labels. -/
-theorem ribbonProjectiveRepresentation_eq_over :
-    letI := FusionCategory.ofExisting ℂ A
-    ribbonProjectiveRepresentation r hm = ribbonProjectiveRepresentationOver ℂ r hm := by
-  let := FusionCategory.ofExisting ℂ A
-  exact (ribbonProjectiveRepresentation_unique r hm _
-    (by rw [ribbonHopfGL_eq_over]; exact ribbonProjectiveRepresentationOver_S ℂ r hm) (ribbonProjectiveRepresentationOver_T ℂ r hm)).symm
-
 /-- The principal congruence subgroups in the projective kernel have
 exactly the levels divisible by the categorical twist level. -/
 theorem ribbon_projective_gamma_le_ker_iff (m : ℕ) :
     CongruenceSubgroup.Gamma m ≤ (ribbonProjectiveRepresentation r hm).ker ↔ N ∣ m := by
   let := FusionCategory.ofExisting ℂ A
-  rw [ribbonProjectiveRepresentation_eq_over]
   exact ribbon_projective_gamma_le_ker_iff_over ℂ r hm m
 
 /-- The projective image is finite with order bounded by the size of the finite modular group. -/
@@ -119,9 +108,6 @@ theorem ribbon_linearLift_scalar_on_gamma (ρ : SL(2,ℤ) →* GL₁)
     ∃ a : ℂˣ, ρ g = GeneralLinearGroup.scalar L a := by
   have unique := ribbonProjectiveRepresentation_unique r hm (ProjGenLinGroup.mk.comp ρ) hs ht
   have h := (ribbon_projective_gamma_le_ker_iff r hm _).mpr (dvd_refl _) hg
-  rw [←unique] at h
-  change ProjGenLinGroup.mk (ρ g) = 1 at h
-  rw [ProjGenLinGroup.mk_eq_one,GeneralLinearGroup.center_eq_range_scalar] at h
-  exact h.imp (fun _ eq => eq.symm)
+  exact ModularGroup.scalar_of_mem_projective_ker ρ unique h
 
 end CatLib.FusionCenter

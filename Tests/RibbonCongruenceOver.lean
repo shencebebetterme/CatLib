@@ -4,8 +4,8 @@ Authors: shence
 Created: 2026-12-26 18:39:06 +08:00
 -/
 import CatLib.Modular.RibbonIndicator
-import CatLib.Modular.RibbonLevelField
-import CatLib.Modular.CyclotomicRibbon
+import CatLib.Modular.LinearLift
+import CatLib.FusionCategory.Grading.RotationBound
 import CatLib.Modular.FormalCodegree
 import CatLib.Modular.PremodularTwistBound
 import CatLib.FusionCategory.Center.ProjectiveCongruence
@@ -25,6 +25,22 @@ example : orderOf (R ModularGroup.T) = orderOf (diagonal (twistScalar k r)) :=
   (projectiveTranslationOrder k r hm).trans (orderOf_twistMatrix_over k r).symm
 
 variable [CharZero k]
+
+example : Nat.card {ρ : SL(2, ℤ) →* GL (SimpleClass C) k // ProjGenLinGroup.mk.comp ρ = R} = 12 :=
+  card_ribbon_linearLifts k r hm
+
+example (ρ : SL(2, ℤ) →* GL (SimpleClass C) k) (hρ : ProjGenLinGroup.mk.comp ρ = R) :
+    let n := orderOf (ρ ModularGroup.T)
+    Finite ρ.range ∧ IsOfFinOrder (ρ ModularGroup.T) ∧
+      orderOf (R ModularGroup.T) ∣ n ∧ n ∣ 12 * orderOf (R ModularGroup.T) ∧
+      (∀ m : ℕ, CongruenceSubgroup.Gamma m ≤ ρ.ker ↔ n ∣ m) ∧
+      ∀ ζ : k, IsPrimitiveRoot ζ n → ∀ g i j, ρ g i j ∈ ℚ⟮ζ⟯ := by
+  rw [projectiveTranslationOrder]
+  exact ⟨(ribbon_linearLift_range k r hm ρ hρ).1,
+    isOfFinOrder_iff_pow_eq_one.mpr ⟨_, ribbon_linearLift_order_pos k r hm ρ hρ, pow_orderOf_eq_one _⟩,
+    ribbon_linearLift_level_dvd k r hm ρ hρ, ribbon_linearLift_order_dvd k r hm ρ hρ,
+    ribbon_linearLift_gamma_le_ker_iff k r hm ρ hρ,
+    fun _ h => ribbon_linearLift_mem_adjoin k r hm ρ hρ h⟩
 
 -- The mass test requires no invertibility hypothesis on the S-matrix.
 example (n : ℕ) :
@@ -66,12 +82,22 @@ section
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C]
     [Fintype (SimpleClass C)] (r : RibbonStructure C) (hm : r.IsModular ℂ)
 
+example : ribbonProjectiveRepresentation r hm = ribbonProjectiveRepresentationOver ℂ r hm := rfl
+
+example : rotationExponent ℂ r.toBraidingTwist.toPivotal =
+    (orderOf (ribbonProjectiveRepresentation r hm ModularGroup.T) : ENat) := by
+  rw [rotationExponent_eq_orderOf_twists r hm, orderOf_twistMatrix]
+  exact congrArg Nat.cast (projectiveTranslationOrder ℂ r hm).symm
+
 example (z : ℂ) (h : z ^ 2 = ∑ i : SimpleClass C, ribbonSimpleDimension r i ^ 2) :
     let A := z⁻¹ • r.sMatrix ℂ
     A * Aᴴ = 1 := (normalized_modular_unitary r hm h).1
 end
 
-#print axioms ribbonProjectiveRepresentation_eq_over
+#print axioms card_ribbon_linearLifts
+#print axioms ribbon_linearLift_gamma_le_ker_iff
+#print axioms ribbon_linearLift_mem_adjoin
+#print axioms ribbon_linearLift_model
 #print axioms ribbon_projective_gamma_le_ker_iff_twists
 #print axioms exists_ribbon_projective_congruence_over
 #print axioms ribbonData_cyclotomic
