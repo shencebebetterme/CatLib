@@ -32,8 +32,8 @@ open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 
-universe v w u
-variable {k G : Type} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Fintype G]
+universe v w u z
+variable {k G : Type z} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Fintype G]
   {I : Type u} {n : ℕ}
 
 namespace Marked
@@ -116,7 +116,7 @@ theorem finite_family_of_rank_le (X : I → Crossed.{v,w} k G)
 
 /-- **G-crossed rank finiteness.** Only finitely many crossed braided
 equivalence classes have rank bounded by n. -/
-theorem finite_classes_of_rank_le (k G : Type) [Field k] [IsAlgClosed k] [CharZero k]
+theorem finite_classes_of_rank_le (k G : Type z) [Field k] [IsAlgClosed k] [CharZero k]
     [Group G] [Fintype G] (n : ℕ) :
     {q : CrossedClasses.{v,w} k G | ∃ X : Crossed.{v,w} k G,
       Nat.card (SimpleClass X.carrier) ≤ n ∧ Quot.mk Crossed.Equivalent X = q}.Finite := by
@@ -129,7 +129,7 @@ theorem finite_classes_of_rank_le (k G : Type) [Field k] [IsAlgClosed k] [CharZe
 
 /-- Pigeonhole form. The bound is uniform over all input families and the
 two selected categories admit an actual crossed braided equivalence. -/
-theorem exists_bound (k G : Type) [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Finite G]
+theorem exists_bound (k G : Type z) [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Finite G]
     (n : ℕ) :
     ∃ N : ℕ, ∀ X : Fin (N + 1) → Crossed.{v,w} k G,
       (∀ i, Nat.card (SimpleClass (X i).carrier) ≤ n) →

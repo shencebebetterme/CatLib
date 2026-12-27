@@ -7,6 +7,8 @@ module
 
 public import CatLib.CategoryTheory.Abelian.SimpleEquivalence
 public import CatLib.FusionCategory.Finiteness.CrossedRank
+public import CatLib.TensorCategory.Crossed.Reindex
+public import Mathlib.Algebra.Group.Shrink
 
 /-! # Rank finiteness for crossed braidings on unbundled categories
 
@@ -14,7 +16,9 @@ The gauging correspondence uses an object universe containing the morphism
 universe. Gauging and recovering once gives an equivalent presentation in
 that universe, even when the original category has large morphism types.
 The resulting equivalence between two members of a family is on the input
-categories themselves.
+categories themselves. We first reindex the group by an isomorphic copy
+in the universe of the ground field. Both the grading and equivariance
+of the resulting equivalence are then recovered over the original group.
 -/
 
 @[expose] public section
@@ -106,26 +110,36 @@ theorem exists_gauging_model [NeZero (Fintype.card G : k)] :
 
 end Model
 
-/-- Jones–Morrison–Nikshych–Rowell, Corollary 4.7. The object and
-morphism universes of the input categories are independent. The group
-is fixed and the grading need not be faithful. -/
-theorem exists_bound (k G : Type) [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Finite G]
-    (r : ℕ) :
+open CategoricalGroupAction
+universe t
+
+/-- Jones–Morrison–Nikshych–Rowell, Corollary 4.7 (quantum-topology R227).
+The base field, group, objects and morphisms may all have different universes.
+No faithfulness of the grading is required. -/
+theorem exists_bound (k : Type u) (G : Type t) [Field k] [IsAlgClosed k]
+    [CharZero k] [Group G] [Finite G] (r : ℕ) :
     ∃ N : ℕ, ∀ (C : Fin (N + 1) → Type w) [∀ i, Category.{v} (C i)]
       [∀ i, FusionCategory k (C i)] [∀ i, Fintype (SimpleClass (C i))]
       [∀ i, CategoricalGroupAction G (C i)] [∀ i, TensorGroupAction k G (C i)]
       (γ : ∀ i, FusionGrading k (C i) G) (B : ∀ i, CrossedBraiding (γ i)),
       (∀ i, Nat.card (SimpleClass (C i)) ≤ r) →
         ∃ i j, i ≠ j ∧ Nonempty (CrossedEquivalence (B i) (B j)) := by
-  let := Fintype.ofFinite G
-  obtain ⟨N,hN⟩ := Gauging.Crossed.exists_bound.{v,w} k G r
+  let e : Shrink.{u} G ≃* G := Shrink.mulEquiv
+  let : Finite (Shrink.{u} G) := Finite.of_equiv G e.symm.toEquiv
+  let := Fintype.ofFinite (Shrink.{u} G)
+  obtain ⟨N,hN⟩ := Gauging.Crossed.exists_bound.{v,w} k (Shrink.{u} G) r
   refine ⟨N, ?_⟩
-  intro C _ _ _ _ _ γ B h
-  choose X e using fun i => (B i).exists_gauging_model
+  intro C _ _ _ _ _ γ B rank
+  let : ∀ i, CategoricalGroupAction (Shrink.{u} G) (C i) :=
+    fun i => restrict e.toMonoidHom (C i)
+  let : ∀ i, TensorGroupAction k (Shrink.{u} G) (C i) :=
+    fun i => restrictTensor e.toMonoidHom (C i) k
+  choose X a using fun i => ((B i).reindex e).exists_gauging_model
   have hX (i) : Nat.card (SimpleClass (X i).carrier) ≤ r := by
-    rw [← Nat.card_congr (SimpleClass.equivOfEquivalence (e i).some.equiv.toFunctor.asEquivalence)]
-    exact h i
+    rw [← Nat.card_congr (SimpleClass.equivOfEquivalence (a i).some.equiv.toFunctor.asEquivalence)]
+    exact rank i
   obtain ⟨i,j,ne,⟨f⟩⟩ := hN X hX
-  exact ⟨i,j,ne,⟨((e i).some.trans f).trans (e j).some.symm⟩⟩
+  exact ⟨i,j,ne,(nonempty_crossedEquivalence_reindex_iff e).mp
+    ⟨((a i).some.trans f).trans (a j).some.symm⟩⟩
 
 end CatLib.CrossedBraiding

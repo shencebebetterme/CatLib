@@ -206,8 +206,9 @@ be checked together in [ModularRankFiniteness](../../results/ModularRankFinitene
 * R227 uses [gauging and marked categories](../../CatLib/FusionCategory/Finiteness/CrossedRank.lean)
   and [inversion of crossed equivalences](../../CatLib/TensorCategory/Crossed/EquivalenceOperations.lean).
   The [family bound](../../CatLib/FusionCategory/Finiteness/CrossedRankFamily.lean)
-  allows independent object and morphism universes and nonfaithful gradings.
-  The field and the fixed finite group have type `Type` in the gauging model.
+  allows nonfaithful gradings and independent universes for the field, the
+  finite group, objects and morphisms. [Reindexing the action and grading](../../CatLib/TensorCategory/Crossed/Reindex.lean)
+  along a group isomorphism preserves and reflects crossed equivalences.
 
 ## Pointed braided categories
 

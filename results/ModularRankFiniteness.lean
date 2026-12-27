@@ -38,6 +38,7 @@ open CatLib CatLib.FusionCenter
 #check Gauging.Crossed.finite_family_of_rank_le
 #check Gauging.Crossed.finite_classes_of_rank_le
 #check Gauging.Crossed.exists_bound
+#check CrossedBraiding.nonempty_crossedEquivalence_reindex_iff
 #check CrossedBraiding.exists_bound
 #check CrossedBraiding.CrossedEquivalence.inverse_lineator_mul
 #check CrossedBraiding.CrossedEquivalence.cross_oplax
