@@ -120,7 +120,6 @@ instance locallyFiniteSemisimple :
   add_whiskerRight _ _ _ := ObjectProperty.hom_ext _ (LocallyAdditive.add_whiskerRight _ _ _)
   whiskerLeft_smul _ _ _ _ _ := ObjectProperty.hom_ext _ (LocallyLinear.whiskerLeft_smul _ _ _)
   smul_whiskerRight _ _ _ := ObjectProperty.hom_ext _ (LocallyLinear.smul_whiskerRight _ _ _)
-  finite := homFinite
-  semisimple := semisimple _ _
+  homSemisimple M N := Linear.IsFiniteSemisimple.of_finiteAbelian k (M ⟶ N) (semisimple M N)
 
 end CatLib.TwoCategory.TwoVect.BraidedModCat

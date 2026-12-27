@@ -89,7 +89,7 @@ noncomputable def State.posBasis (Γ : State M T.complex.toPreAbstractSimplicial
     (κ : T.complex.toPreAbstractSimplicialComplex.OrdTetrahedron) :
     Module.Basis (Fin (Module.finrank k (Γ.AssocSpace true κ))) k (Γ.AssocSpace true κ) :=
   have : FiniteDimensional k (Γ.AssocSpace true κ) :=
-    (h.isFiniteSemisimpleCategory _ _).finiteDimensional_hom _ _
+    (h.finite.homSemisimple _ _).finiteDimensional_hom _ _
   Module.finBasis k (Γ.AssocSpace true κ)
 
 /-- The dual family `eⁱ` in `V⁻(Γ, κ)` of a basis `eᵢ` of `V⁺(Γ, κ)`: the vector that pairs

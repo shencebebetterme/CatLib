@@ -4,9 +4,10 @@ Authors: shence
 Created: 2026-12-26 13:30:16 +08:00
 -/
 module
+public import CatLib.TwoCategory.Prefusion
 
 public import CatLib.TwoCategory.Gray.TensorActions
-public import CatLib.QuantumTopology.Presemisimple
+public import CatLib.CategoryTheory.Bicategory.Presemisimple.SimpleIdentity
 public import CatLib.TwoCategory.Gray.Prefusion
 
 /-! # Prefusion for a CatLib Gray monoid
@@ -36,10 +37,7 @@ including the finiteness of the quotient by object equivalences. -/
 theorem IsPrefusion.tensorActions (h : Gray.IsPrefusion k G) : G.actions.IsPrefusion k := by
   let := h.finite
   refine {
-    locallyLinear := LocallyFiniteSemisimple.bicategoryLocallyLinear k
-    isPresemisimple := FinitePresemisimple.presemisimple k
-    isFiniteSemisimpleCategory := LocallyFiniteSemisimple.homSemisimple k
-    finite_simple := SimpleObjectClass.finite (FinitePresemisimple.finiteSimples (k := k))
+    finite := h.finite
     tensorLeft_map_add := ?_
     tensorLeft_map_smul := ?_
     tensorRight_map_add := ?_

@@ -31,13 +31,6 @@ variable (k : Type*) [Field k] {B : Type*} [Bicategory B] [∀ X Y : B, Abelian 
 namespace FinitePresemisimple
 variable [FinitePresemisimple k B]
 
-theorem toBicategory :
-    letI := LocallyFiniteSemisimple.bicategoryLocallyLinear k (B := B)
-    Bicategory.IsFinitePresemisimple k B := by
-  let := LocallyFiniteSemisimple.bicategoryLocallyLinear k (B := B)
-  exact ⟨presemisimple k, LocallyFiniteSemisimple.homSemisimple k,
-    SimpleObjectClass.finite (finiteSimples (k := k))⟩
-
 variable [IsAlgClosed k]
 
 theorem loopSquaredNorm (X : B) [SimpleObject X] (f : X ⟶ X) [Simple f] :
@@ -48,14 +41,12 @@ theorem loopSquaredNorm (X : B) [SimpleObject X] (f : X ⟶ X) [Simple f] :
   let := endFusion k X
   let := endRigid X
   let := AdmitsFusion.ofExisting k (X ⟶ X)
-  let := LocallyFiniteSemisimple.bicategoryLocallyLinear k (B := B)
-  let := toBicategory k (B := B)
   obtain ⟨e⟩ := CatLib.TensorCategory.nonempty_iso_rightDual_rightDual k f
   rw [Bicategory.squaredNorm_eq_squaredNormWith k
     (LocallyLinear.whiskerLeft_smul (k := k)) (LocallyLinear.smul_whiskerRight (k := k))
     (adjunctionOfPairing f (fᘁ : X ⟶ X)) (adjunctionOfPairing (fᘁ : X ⟶ X)
       ((fᘁ : X ⟶ X)ᘁ : X ⟶ X)) e
-    (Bicategory.IsFinitePresemisimple.exists_eq_smul_id (k := k) f),
+    (FinitePresemisimple.exists_eq_smul_id (k := k) f),
     CatLib.TensorCategory.squaredNorm_eq_squaredNormOf k f e, Bicategory.squaredNormWith]
   rfl
 
@@ -71,12 +62,10 @@ variable [CharZero k]
 
 theorem componentDim_eq (c : SimpleComponents B) :
     Bicategory.componentDim k c = TwoCategory.componentDim k c := by
-  let := LocallyFiniteSemisimple.bicategoryLocallyLinear k (B := B)
-  let := toBicategory k (B := B)
   induction c using Quot.inductionOn with
   | _ X =>
     have := X.2
-    exact (Bicategory.IsFinitePresemisimple.componentDim_mk (k := k) X).trans (homDim_self k X.1)
+    exact (FinitePresemisimple.componentDim_mk (k := k) X).trans (homDim_self k X.1)
 
 theorem dimension_eq (B : Type*) [Bicategory B] [∀ X Y : B, Abelian (X ⟶ Y)]
     [∀ X Y : B, Linear k (X ⟶ Y)] [FinitePresemisimple k B] :

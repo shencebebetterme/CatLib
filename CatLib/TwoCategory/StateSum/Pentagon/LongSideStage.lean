@@ -119,7 +119,7 @@ theorem mem_span_stagePos (P : M.PlanarPivotal) {ι : Type*} (G : ι → (Y ⟶ 
     φ ∈ Submodule.span k {φ' | ∃ (i : ι) (x : A ⟶ r ≫ G i)
       (y : (M.tensorRight Q).obj (G i) ≫ t ⟶ C), φ' = stagePos x y} := by
   have := h.locallyLinear
-  have := (h.isFiniteSemisimpleCategory Y O).toIsSemisimpleCategory
+  have := (h.finite.homSemisimple Y O).toIsSemisimpleCategory
   obtain ⟨adj, hadj⟩ :=
     (P.adj ((M.tensorRight Q).obj r)).exists_congr_right (P.dual_tensorRight Q r)
   rw [P.unit_tensorRight] at hadj
@@ -162,7 +162,7 @@ theorem backTrace_stagePos_comp_stageNeg_eq_zero {g g' : Y ⟶ O} [Simple g] [Si
     (x' : r ≫ g' ⟶ A) (y' : C ⟶ (M.tensorRight Q).obj g' ≫ t) :
     h.endUnitEquiv (S.backTrace (stagePos x y ≫ stageNeg x' y')) = 0 := by
   have := h.locallyLinear
-  have := (h.isFiniteSemisimpleCategory Y O).toIsSemisimpleCategory
+  have := (h.finite.homSemisimple Y O).toIsSemisimpleCategory
   rw [backTrace_stagePos_comp_stageNeg]
   have hc : partialLoop (P.unitL r) (P.adj r).counit (x' ≫ x) = (0 : k) • (0 : g' ⟶ g) := by
     by_contra hu

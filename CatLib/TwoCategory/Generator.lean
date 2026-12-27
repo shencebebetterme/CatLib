@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 16:12:22 +08:00
 -/
 module
+public import CatLib.TwoCategory.Presemisimple
 
 public import CatLib.TwoCategory.Components
 public import CatLib.TwoCategory.SumCondensation
@@ -38,10 +39,14 @@ variable [∀ X Y : B, Abelian (X ⟶ Y)]
 §§1.2–1.4. The splitting condition uses nonunital 2-condensation monads. -/
 class FiniteSemisimple (k : Type*) [Field k] (B : Type*) [Bicategory B]
     [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)] : Prop
-    extends LocallyFiniteSemisimple k B, HasAdjoints B where
+    extends FinitePresemisimple k B where
   complete : CauchyComplete B
-  decomposition : HasSimpleDecompositions B
-  finiteSimples : FiniteSimpleObjects B
+
+/-- Closure under finite sums and condensations is the additional
+requirement on a finite presemisimple 2-category. -/
+theorem finiteSemisimple_iff {k : Type*} [Field k] [∀ X Y : B, Linear k (X ⟶ Y)] :
+    FiniteSemisimple k B ↔ FinitePresemisimple k B ∧ CauchyComplete B :=
+  ⟨fun h => ⟨h.toFinitePresemisimple, h.complete⟩, fun ⟨h, c⟩ => {h with complete := c}⟩
 
 /-- It suffices to condense onto the simple objects. The diagonal matrix
 of those condensations then reaches an arbitrary finite sum. -/
@@ -70,8 +75,8 @@ variable (k : Type*) [Field k] [∀ X Y : B, Linear k (X ⟶ Y)]
 theorem exists_multifusion_generator [FiniteSemisimple k B] :
     ∃ G : B, Generates G ∧ Nonempty (MultifusionCategory k (EndMonoidal G)) := by
   obtain ⟨G, hG⟩ := exists_generator_of_decomposition (B := B)
-    (FiniteSemisimple.complete (k := k)).1 (FiniteSemisimple.decomposition (k := k))
-    (FiniteSemisimple.finiteSimples (k := k))
+    (FiniteSemisimple.complete (k := k)).1 (FinitePresemisimple.decomposition (k := k))
+    (FinitePresemisimple.finiteSimples (k := k))
   exact ⟨G, hG, ⟨endMultifusion k G⟩⟩
 
 /-- Any two simple objects are linked by a nonzero 1-cell. -/
@@ -84,7 +89,7 @@ nonzero map from the chosen simple gives a condensation onto each simple. -/
 theorem simple_generates [FiniteSemisimple k B] (h : Connected B) (X : B)
     [hx : SimpleObject X] : Generates X := by
   apply generates_of_simples (FiniteSemisimple.complete (k := k)).1
-    (FiniteSemisimple.decomposition (k := k))
+    (FinitePresemisimple.decomposition (k := k))
   intro Y hy
   obtain ⟨f, hf⟩ := h X Y hx hy
   let := HasAdjoints.isLeftAdjoint f

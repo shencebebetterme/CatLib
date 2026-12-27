@@ -51,9 +51,9 @@ include h
 /-- Every 2-endomorphism of a simple 1-morphism of a prefusion 2-category is a scalar. -/
 theorem exists_eq_smul_id {A X : B} (f : A ⟶ X) [Simple f] (φ : f ⟶ f) :
     ∃ c : k, φ = c • 𝟙 f := by
-  have := (h.isFiniteSemisimpleCategory A X).toIsSemisimpleCategory
+  have := (h.finite.homSemisimple A X).toIsSemisimpleCategory
   have : Module.Finite k (f ⟶ f) :=
-    (h.isFiniteSemisimpleCategory A X).finiteDimensional_hom _ _
+    (h.finite.homSemisimple A X).finiteDimensional_hom _ _
   have : Module.Finite k (End f) := Module.Finite.equiv (End.linearEquiv (R := k)).symm
   obtain ⟨c, hc⟩ := (bijective_algebraMap_end_of_simple k f).2 (End.of φ)
   exact ⟨c, congrArg End.asHom <| hc.symm.trans (Algebra.algebraMap_eq_smul_one c)⟩
@@ -65,8 +65,8 @@ theorem rightTrace_id_ne_zero {Y : B} (g : Y ⟶ M.tensorUnit)
     (hg : ∀ φ : g ⟶ g, ∃ c : k, φ = c • 𝟙 g) (hg0 : ¬IsZero g) :
     P.rightTrace (𝟙 g) ≠ 0 := by
   have := h.locallyLinear
-  have := h.isPresemisimple.isLocallySemisimple
-  have := (h.isFiniteSemisimpleCategory M.tensorUnit M.tensorUnit).toIsSemisimpleCategory
+  have := h.finite.presemisimple.isLocallySemisimple
+  have := (h.finite.homSemisimple M.tensorUnit M.tensorUnit).toIsSemisimpleCategory
   have : Simple (𝟙 M.tensorUnit) := h.isSimple_tensorUnit
   have hg0' : ¬IsZero (P.dual g) := (P.adj g).not_isZero_right hg0
   let η : 𝟙 M.tensorUnit ⟶ P.dual g ≫ g :=
@@ -103,7 +103,7 @@ theorem rightTrace_id_ne_zero {Y : B} (g : Y ⟶ M.tensorUnit)
 /-- The dimension of a simple 1-morphism of a prefusion 2-category is not zero. -/
 theorem dim_ne_zero {A X : B} (f : A ⟶ X) [Simple f] : h.dim V f ≠ 0 := by
   have := h.locallyLinear
-  have := h.isPresemisimple.isLocallySemisimple
+  have := h.finite.presemisimple.isLocallySemisimple
   let F : (A ⟶ X) ⥤ (M.tensorObj A (V.dualObj X) ⟶ M.tensorUnit) :=
     M.tensorRight (V.dualObj X) ⋙ postcomp _ (V.ev X)
   have : F.IsEquivalence := V.isEquivalence_bend M A X
@@ -132,7 +132,7 @@ theorem objDim_ne_zero {A : B} (hA : SimpleObject A) : h.objDim V A ≠ 0 := by
 /-- A 2-morphism that pairs to zero with every 2-morphism in the opposite direction is zero. -/
 theorem eq_zero_of_tracePairing_left {A X : B} (f g : A ⟶ X) (α : f ⟶ g)
     (hα : ∀ β : g ⟶ f, h.tracePairing V f g α β = 0) : α = 0 := by
-  have := (h.isFiniteSemisimpleCategory A X).toIsSemisimpleCategory
+  have := (h.finite.homSemisimple A X).toIsSemisimpleCategory
   by_contra hne
   obtain ⟨S, hS, ⟨ι, _, _⟩, hι⟩ := CatLib.HasSimpleBiproducts.exists_simple_retract_comp_ne_zero hne
   obtain ⟨T, hT, ⟨_, p, _⟩, hp⟩ := CatLib.HasSimpleBiproducts.exists_simple_retract_of_comp_ne_zero hι
@@ -150,7 +150,7 @@ theorem eq_zero_of_tracePairing_left {A X : B} (f g : A ⟶ X) (α : f ⟶ g)
 theorem isPerfPair_tracePairing {A X : B} (f g : A ⟶ X) :
     (h.tracePairing V f g).IsPerfPair := by
   have : FiniteDimensional k (f ⟶ g) :=
-    (h.isFiniteSemisimpleCategory A X).finiteDimensional_hom _ _
+    (h.finite.homSemisimple A X).finiteDimensional_hom _ _
   refine LinearMap.IsPerfPair.of_injective ?_ ?_
   · rw [injective_iff_map_eq_zero]
     exact fun α hα => h.eq_zero_of_tracePairing_left V f g α fun β => by rw [hα]; rfl

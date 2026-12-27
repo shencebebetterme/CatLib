@@ -91,8 +91,8 @@ theorem finiteSimples (h : FiniteSimpleObjects B) : FiniteSimpleObjects (Compone
 instance [FiniteSemisimple k B] : FiniteSemisimple k (Component G) where
   complete := ⟨sums (FiniteSemisimple.complete (k := k)).1,
     complete (FiniteSemisimple.complete (k := k)).2⟩
-  decomposition := decompositions (FiniteSemisimple.decomposition (k := k))
-  finiteSimples := finiteSimples (FiniteSemisimple.finiteSimples (k := k))
+  decomposition := decompositions (FinitePresemisimple.decomposition (k := k))
+  finiteSimples := finiteSimples (FinitePresemisimple.finiteSimples (k := k))
 
 end Component
 
@@ -107,7 +107,7 @@ theorem condenses_iff_support :
   · intro c Y s p
     exact (c.some.comp (p.condenses k).some).linked
   intro h
-  obtain ⟨n, D, hs, ⟨q⟩⟩ := FiniteSemisimple.decomposition (k := k) X
+  obtain ⟨n, D, hs, ⟨q⟩⟩ := FinitePresemisimple.decomposition (k := k) X
   let d (i : Fin n) : Condensation X (D i) :=
     ⟨q.π i, q.ι₀ i, Retract.ofIso (q.diagonal i).symm⟩
   let E (i : Fin n) : Component G := by

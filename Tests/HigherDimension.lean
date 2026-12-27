@@ -57,7 +57,7 @@ variable (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]
 example : dimension k B = Nat.card (Components k B) ↔
     ∀ X : B, SimpleObject X → Nonempty (Biequivalence (Component X) (TwoVect.{u,u+1} k)) :=
   dimension_eq_card_iff_components_twoVect k
-    (FiniteSemisimple.complete (k := k)).1 (FiniteSemisimple.decomposition (k := k))
+    (FiniteSemisimple.complete (k := k)).1 (FinitePresemisimple.decomposition (k := k))
 
 end Recognition
 

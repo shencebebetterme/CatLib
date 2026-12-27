@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Presemisimple
 public import CatLib.TwoCategory.SimpleObjectClass
 public import CatLib.TwoCategory.Gray.ActionPasting
 public import CatLib.TwoCategory.Gray.Spherical
@@ -68,10 +69,7 @@ semisimple, and the simple objects fall into finitely many classes under equival
 
 See more: douglas-reutter-fusion-2-categories-4-manifolds p.37 -/
 structure IsPrefusion (M : TensorActions B) : Prop where
-  locallyLinear : LocallyFiniteLinear k B
-  isPresemisimple : Presemisimple B
-  isFiniteSemisimpleCategory (A X : B) : Linear.IsFiniteSemisimple k (A ⟶ X)
-  finite_simple : Finite (CatLib.TwoCategory.SimpleObjectClass B)
+  finite : CatLib.TwoCategory.FinitePresemisimple k B
   tensorLeft_map_add (A : B) {X Y : B} {f g : X ⟶ Y} (α β : f ⟶ g) :
     (M.tensorLeft A).map (α + β) = (M.tensorLeft A).map α + (M.tensorLeft A).map β
   tensorLeft_map_smul (A : B) {X Y : B} {f g : X ⟶ Y} (r : k) (α : f ⟶ g) :
@@ -89,6 +87,12 @@ namespace IsPrefusion
 variable {k} {M : TensorActions B} (h : M.IsPrefusion k)
 
 include h in
+/-- Each space of 2-morphisms is finite-dimensional. -/
+theorem locallyLinear : LocallyFiniteLinear k B := by
+  let := h.finite
+  exact CatLib.TwoCategory.LocallyFiniteSemisimple.bicategoryLocallyLinear k
+
+include h in
 /-- Every 2-endomorphism of the identity 1-morphism of the unit object of a prefusion
 2-category over an algebraically closed field is a scalar multiple of the identity 2-morphism,
 for a unique scalar. -/
@@ -97,9 +101,9 @@ theorem bijective_algebraMap [IsAlgClosed k] :
   haveI := h.locallyLinear
   haveI : Simple (𝟙 M.tensorUnit) :=
     h.isSimple_tensorUnit
-  haveI := (h.isFiniteSemisimpleCategory M.tensorUnit M.tensorUnit).toIsSemisimpleCategory
+  haveI := (h.finite.homSemisimple M.tensorUnit M.tensorUnit).toIsSemisimpleCategory
   haveI : Module.Finite k (𝟙 M.tensorUnit ⟶ 𝟙 M.tensorUnit) :=
-    (h.isFiniteSemisimpleCategory M.tensorUnit M.tensorUnit).finiteDimensional_hom _ _
+    (h.finite.homSemisimple M.tensorUnit M.tensorUnit).finiteDimensional_hom _ _
   haveI : Module.Finite k (End (𝟙 M.tensorUnit)) := Module.Finite.equiv (End.linearEquiv (R := k)).symm
   bijective_algebraMap_end_of_simple k (𝟙 M.tensorUnit)
 

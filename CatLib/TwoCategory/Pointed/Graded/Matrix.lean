@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 19:37:31 +08:00
 -/
 module
+public import CatLib.CategoryTheory.Semisimple.LinearSubcategory
 
 public import CatLib.TwoCategory.Pointed.Graded.Basic
 public import CatLib.TwoCategory.TwoVect.Sums
@@ -68,9 +69,9 @@ instance homFinite : FiniteAbelianCategory k (X ⟶ Y) :=
 
 instance locallyFiniteSemisimple : LocallyFiniteSemisimple k (GradedTwoVect k G) where
   toLocallyLinear := locallyLinear
-  finite A B := homFinite A B
-  semisimple {A B} :=
-    isFiniteSemisimple_of_equivalence (matrixEquivalence A B) (GradedVec.semisimple k)
+  homSemisimple A B := Linear.IsFiniteSemisimple.of_equivalence_target
+    (matrixEquivalence A B).functor
+    (.of_finiteAbelian k _ (GradedVec.semisimple k))
 
 omit [Finite G] in
 /-- Two graded categories are equivalent precisely when their ranks agree

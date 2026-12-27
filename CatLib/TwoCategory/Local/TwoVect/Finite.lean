@@ -51,8 +51,7 @@ instance locallyFiniteSemisimple : LocallyFiniteSemisimple k (LocalModule A) whe
     (X := X.external) (Y := Y.external) (Z := Z.external) f r u
   smul_whiskerRight {X Y Z} {_ _} r u f := LocallyLinear.smul_whiskerRight
     (X := X.external) (Y := Y.external) (Z := Z.external) r u f
-  finite := homFinite
-  semisimple {M N} F := BraidedModCat.semisimple M.external N.external F
+  homSemisimple M N := LocallyFiniteSemisimple.homSemisimple (k := k) M.external N.external
 
 def liftAdjunction {M N : LocalModule A} {F : M ⟶ N} {G : N ⟶ M}
     (a : Bicategory.Adjunction (show M.external ⟶ N.external from F)

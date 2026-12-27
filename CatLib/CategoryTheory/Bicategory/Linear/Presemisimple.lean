@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Presemisimple
 public import CatLib.TwoCategory.ComponentClasses
 public import CatLib.TwoCategory.SimpleObjectClass
 public import CatLib.TwoCategory.Components
@@ -22,13 +23,13 @@ open CatLib
 # Finite presemisimple 2-categories and their dimensions
 
 Presemisimple 2-categories over a field are defined in
-`CatLib.CategoryTheory.Bicategory.Linear.PresemisimpleTwoCategory`.  This file defines the finite
-ones, the components of the simple objects, the squared norm of a 1-morphism with a two-sided
+`CatLib.CategoryTheory.Bicategory.Linear.PresemisimpleTwoCategory`.  This file uses the finite presemisimple structure to define
+the components of the simple objects, the squared norm of a 1-morphism with a two-sided
 adjoint, the dimension of a category of 1-morphisms and the dimension of the whole 2-category.
 
 ## Main definitions
 
-* `CategoryTheory.Bicategory.IsFinitePresemisimple`: finite presemisimple 2-categories.
+* `CatLib.TwoCategory.FinitePresemisimple`: finite presemisimple 2-categories.
 * `CategoryTheory.Bicategory.SameComponent`, `CategoryTheory.Bicategory.SimpleComponents`: the
   relation between simple objects joined by a non-zero 1-morphism, and the set of components.
 * `CategoryTheory.Bicategory.squaredNorm`: the squared norm of a 1-morphism.
@@ -47,27 +48,6 @@ universe w' w v u
 namespace CategoryTheory.Bicategory
 
 open Limits
-
-section Finite
-
-variable (k : Type w') [Field k] (C : Type u) [Bicategory.{w, v} C]
-  [∀ a b : C, Preadditive (a ⟶ b)] [∀ a b : C, Linear k (a ⟶ b)] [LocallyFiniteLinear k C]
-
-/-- A linear 2-category `C` over a field `k` is *finite presemisimple* when it is presemisimple,
-each of its categories of 1-morphisms is a finite semisimple linear category over `k`, and its
-simple objects fall into finitely many classes under equivalence of objects.
-
-See more: douglas-reutter-fusion-2-categories-4-manifolds p.15
-Convention: any field `k` is allowed; an object is simple when its identity is simple; equivalence of objects means the existence of an adjoint equivalence. -/
-class IsFinitePresemisimple : Prop where
-  /-- The linear 2-category is presemisimple. -/
-  presemisimple : Presemisimple C
-  /-- Each category of 1-morphisms is finite semisimple over `k`. -/
-  isFiniteSemisimple (a b : C) : Linear.IsFiniteSemisimple k (a ⟶ b)
-  /-- There are finitely many simple objects up to equivalence. -/
-  finite_equivalenceClasses : Finite (CatLib.TwoCategory.SimpleObjectClass C)
-
-end Finite
 
 variable {C : Type u} [Bicategory.{w, v} C] [∀ a b : C, Preadditive (a ⟶ b)]
 

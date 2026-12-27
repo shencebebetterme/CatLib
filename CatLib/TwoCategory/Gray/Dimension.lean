@@ -26,8 +26,6 @@ Corollary B.5 of Douglas and Reutter.
 
 ## Main results
 
-* `CategoryTheory.Bicategory.TensorActions.IsPrefusion.isFinitePresemisimple`: a prefusion
-  2-category is finite presemisimple.
 * `CategoryTheory.Bicategory.TensorActions.IsPrefusion.objDim_tensorUnit`, `objDim_tensorObj`,
   `objDim_dualObj`: the dimensions of the unit, of a product and of a dual.
 * `CategoryTheory.Bicategory.TensorActions.IsPrefusion.sum_objDim_div_simpleDim`: the sum
@@ -82,16 +80,6 @@ namespace TensorActions.IsPrefusion
 
 variable [Bicategory.Strict B] {k : Type w'} [Field k] [∀ a b : B, Preadditive (a ⟶ b)]
   [∀ a b : B, Linear k (a ⟶ b)] {M : TensorActions B} (h : M.IsPrefusion k)
-
-include h in
-/-- The underlying 2-category of a prefusion 2-category is finite presemisimple. -/
-theorem isFinitePresemisimple :
-    letI := h.locallyLinear
-    IsFinitePresemisimple k B :=
-  letI := h.locallyLinear
-  { presemisimple := h.isPresemisimple
-    isFiniteSemisimple := h.isFiniteSemisimpleCategory
-    finite_equivalenceClasses := h.finite_simple }
 
 variable [IsAlgClosed k] {P : M.PlanarPivotal} (V : Pivotal P)
 
@@ -160,8 +148,8 @@ theorem sum_objDim_div_simpleDim [CharZero k] {ι : Type*} [Fintype ι]
     ∑ i, h.objDim V (s i).1 / h.simpleDim V (s i) = Bicategory.dim B k := by
   classical
   have := h.locallyLinear
-  have := h.isFinitePresemisimple
-  have := h.isPresemisimple.isLocallySemisimple
+  have := h.finite
+  have := h.finite.presemisimple.isLocallySemisimple
   let c : ι → SimpleComponents B := fun i => Quot.mk _ (s i)
   have hc : Function.Surjective c := fun q => by
     induction q using Quot.ind with
@@ -181,7 +169,7 @@ theorem sum_objDim_div_simpleDim [CharZero k] {ι : Type*} [Fintype ι]
         ((Finset.univ.filter fun j => c j = c i₀).card : k)⁻¹ := fun j hj => by
     have hj' : c j = c i₀ := (Finset.mem_filter.1 hj).2
     have hne := h.objDim_ne_zero V (s j).2
-    rw [IsPrefusion.simpleDim, hn j, hj', ← hj', IsFinitePresemisimple.componentDim_mk, hj']
+    rw [IsPrefusion.simpleDim, hn j, hj', ← hj', CatLib.TwoCategory.FinitePresemisimple.componentDim_mk, hj']
     field_simp
   rw [Finset.sum_congr rfl hterm, Finset.sum_const, nsmul_eq_mul]
   have hpos : ((Finset.univ.filter fun j => c j = c i₀).card : k) ≠ 0 :=
@@ -195,8 +183,8 @@ include h in
 theorem bicategoryDim_ne_zero [IsAlgClosed k] [CharZero k] (P : M.PlanarPivotal) :
     Bicategory.dim B k ≠ 0 :=
   letI := h.locallyLinear
-  letI := h.isFinitePresemisimple
-  IsFinitePresemisimple.dim_ne_zero P.toPlanarPivotal ⟨_, h.isSimple_tensorUnit⟩
+  letI := h.finite
+  CatLib.TwoCategory.FinitePresemisimple.dim_ne_zero P.toPlanarPivotal ⟨_, h.isSimple_tensorUnit⟩
 
 end TensorActions.IsPrefusion
 

@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 15:58:33 +08:00
 -/
 module
+public import CatLib.TwoCategory.LocallyFiniteSemisimple
 public import CatLib.TwoCategory.SimpleObject
 
 public import CatLib.TwoCategory.Linear
@@ -21,14 +22,6 @@ classes play no role in this local assertion.
 noncomputable section
 namespace CatLib.TwoCategory
 open CategoryTheory
-
-/-- Each hom category is finite abelian and every 1-cell is a finite
-biproduct of simple 1-cells. Whiskering is bilinear over `k`. -/
-class LocallyFiniteSemisimple (k : Type*) [Field k] (B : Type*) [Bicategory B]
-    [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)] : Prop
-    extends LocallyLinear k B where
-  finite (X Y : B) : FiniteAbelianCategory k (X ⟶ Y)
-  semisimple {X Y : B} (f : X ⟶ Y) : IsFiniteSemisimple f
 
 variable {B : Type*} [Bicategory B]
 

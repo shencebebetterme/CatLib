@@ -99,7 +99,7 @@ omit [IsAlgClosed k] in
 include h in
 /-- Complete families of simple 1-morphisms exist. -/
 theorem nonempty_homFamily (A X : B) : Nonempty (HomFamily A X) := by
-  have := (h.isFiniteSemisimpleCategory A X).finite_simpleClasses
+  have := (h.finite.homSemisimple A X).finite_simpleClasses
   let e := (Finite.equivFin (CatLib.SimpleClass (A ⟶ X))).symm
   refine ⟨⟨_, fun i => (e i).rep, fun i => inferInstance, fun _ _ hij =>
     e.injective (CatLib.SimpleClass.eq_of_nonempty_rep_iso hij), fun f hf => ?_⟩⟩

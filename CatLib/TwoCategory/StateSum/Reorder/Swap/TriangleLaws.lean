@@ -41,8 +41,8 @@ include h in
 /-- The chosen adjoint of a simple 1-morphism is simple. -/
 theorem simple_dual {a b : B} (f : a ⟶ b) [Simple f] : Simple (P.dual f) := by
   have := h.locallyLinear
-  have := h.isPresemisimple.isLocallySemisimple
-  have := (h.isFiniteSemisimpleCategory b a).toIsSemisimpleCategory
+  have := h.finite.presemisimple.isLocallySemisimple
+  have := (h.finite.homSemisimple b a).toIsSemisimpleCategory
   have hf : ¬IsZero f := fun hz => id_nonzero f (hz.eq_of_src _ _)
   refine CatLib.HasSimpleBiproducts.simple_of_end_scalar k ((P.adj f).not_isZero_right hf) fun φ => ?_
   obtain ⟨c, hc⟩ := h.exists_eq_smul_id f ((conjugateEquiv (P.adj f) (P.adj f)).symm φ)

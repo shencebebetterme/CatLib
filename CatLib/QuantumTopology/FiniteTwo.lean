@@ -5,7 +5,7 @@ Created: 2026-12-26 15:29:15 +08:00
 -/
 module
 
-public import CatLib.QuantumTopology.Presemisimple
+public import CatLib.CategoryTheory.Bicategory.Presemisimple.SimpleIdentity
 public import CatLib.TwoCategory.Generator
 public import CatLib.TwoCategory.Condensation.Splitting
 public import CatLib.CategoryTheory.Bicategory.Linear.FiniteSemisimpleTwoCategory
@@ -44,8 +44,8 @@ theorem FiniteSemisimple.isFiniteSemisimpleTwoCategory [FiniteSemisimple k B] :
     IsFiniteSemisimpleTwoCategory B k := by
   let := LocallyFiniteSemisimple.bicategoryLocallyLinear k (B := B)
   have c := FiniteSemisimple.complete (k := k) (B := B)
-  exact ⟨LocallyFiniteSemisimple.homSemisimple k, inferInstance,
+  exact ⟨LocallyFiniteSemisimple.homSemisimple (k := k), inferInstance,
     c.1, IsCondensationComplete.separableMonadsSplit c.2,
-    SimpleObjectClass.finite (FiniteSemisimple.finiteSimples (k := k))⟩
+    SimpleObjectClass.finite (FinitePresemisimple.finiteSimples (k := k))⟩
 
 end CatLib.TwoCategory

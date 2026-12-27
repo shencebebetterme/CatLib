@@ -193,7 +193,7 @@ include h in
 noncomputable def posBasis :
     Module.Basis (Fin (Module.finrank k (τ.left ⟶ τ.right))) k (τ.left ⟶ τ.right) :=
   have : FiniteDimensional k (τ.left ⟶ τ.right) :=
-    (h.isFiniteSemisimpleCategory _ _).finiteDimensional_hom _ _
+    (h.finite.homSemisimple _ _).finiteDimensional_hom _ _
   Module.finBasis k _
 
 /-- The family in the negative associator space that is dual to the basis under the trace

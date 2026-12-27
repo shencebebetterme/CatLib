@@ -112,8 +112,9 @@ theorem locallyFiniteSemisimple :
     add_whiskerRight := fun _ _ _ => ObjectProperty.hom_ext _ (LocallyAdditive.add_whiskerRight _ _ _)
     whiskerLeft_smul := fun _ _ _ _ _ => ObjectProperty.hom_ext _ (LocallyLinear.whiskerLeft_smul _ _ _)
     smul_whiskerRight := fun _ _ _ => ObjectProperty.hom_ext _ (LocallyLinear.smul_whiskerRight _ _ _)
-    finite := homFinite K
-    semisimple := semisimple K _ _ }
+    homSemisimple := fun M N => by
+      have := homFinite K M N
+      exact Linear.IsFiniteSemisimple.of_finiteAbelian K (M ⟶ N) (semisimple K M N) }
 
 /-- In particular, simplicity of the identity can be checked after
 forgetting locality. -/

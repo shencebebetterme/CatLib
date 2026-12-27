@@ -47,8 +47,8 @@ theorem sum_smul_rightTrace_id_dual :
     ∑ i, (h.simpleDim S ⟨O.obj i, O.isSimple i⟩)⁻¹ •
         ∑ j, h.dim S ((R i).hom j) • P.rightTrace (𝟙 (P.dual ((R i).hom j))) = 𝟙 (𝟙 A) := by
   have := h.locallyLinear
-  have := h.isPresemisimple.isLocallySemisimple
-  obtain ⟨n, Y, hY, ⟨p⟩⟩ := h.isPresemisimple.decomposition A
+  have := h.finite.presemisimple.isLocallySemisimple
+  obtain ⟨n, Y, hY, ⟨p⟩⟩ := h.finite.presemisimple.decomposition A
   apply p.toProductCone.eq_id
   intro m
   let q := p.π m

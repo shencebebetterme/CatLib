@@ -86,7 +86,7 @@ variable [RigidCategory C] [IsMultifusionCategory k C]
 /-- A multifusion category gives a locally finite semisimple bicategory.
 Its only hom category retains the original semisimple decompositions. -/
 instance singleLocallyFinite : LocallyFiniteSemisimple k (MonoidalSingleObj C) where
-  finite _ _ := inferInstanceAs (FiniteAbelianCategory k C)
-  semisimple f := IsMultifusionCategory.semisimple (k := k) (f : C)
+  homSemisimple _ _ :=
+    Linear.IsFiniteSemisimple.of_finiteAbelian k C (IsMultifusionCategory.semisimple (k := k))
 
 end CatLib.TwoCategory

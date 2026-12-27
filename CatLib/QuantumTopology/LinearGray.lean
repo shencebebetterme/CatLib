@@ -6,7 +6,7 @@ Created: 2026-12-26 15:27:28 +08:00
 module
 
 public import CatLib.TwoCategory.Gray.TensorActions
-public import CatLib.QuantumTopology.Semisimple
+public import CatLib.TwoCategory.Semisimple
 public import CatLib.TwoCategory.Gray.ExchangeForward
 public import CatLib.TwoCategory.Fusion
 public import CatLib.TwoCategory.Classification.WeakEquivalence

@@ -103,7 +103,7 @@ theorem sum_dim_mul_trace_leftComp {Y Z : B} (G : HomFamily Y Z) {u : Y ⟶ Z} (
     ∑ i, h.dim S (G.hom i) * LinearMap.trace k _ (Linear.leftComp k (G.hom i) ψ) =
       h.endUnitEquiv (S.backTrace ψ) := by
   classical
-  have := (h.isFiniteSemisimpleCategory Y Z).toIsSemisimpleCategory
+  have := (h.finite.homSemisimple Y Z).toIsSemisimpleCategory
   obtain ⟨D⟩ := SimpleDecomposition.nonempty G.exists_iso u
   have hsc : ∀ i (χ : G.hom i ⟶ G.hom i), ∃ c : k, χ = c • 𝟙 (G.hom i) := fun i χ =>
     have := G.simple i

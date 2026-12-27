@@ -70,9 +70,8 @@ namespace TwoCategory.ModCat
 semisimple hom categories `M ⟶ N` and bilinear whiskering. -/
 instance locallyFiniteSemisimple : LocallyFiniteSemisimple k (ModCat.{v,u} k C) where
   toLocallyLinear := locallyLinear
-  finite M N := homFinite M N
-  semisimple {M N} :=
-    RightExactModuleFunctor.semisimple_of_multifusion (C := C) k M.semisimple N.semisimple
+  homSemisimple M N := Linear.IsFiniteSemisimple.of_finiteAbelian k (M ⟶ N)
+    (RightExactModuleFunctor.semisimple_of_multifusion (C := C) k M.semisimple N.semisimple)
 
 end TwoCategory.ModCat
 end CatLib

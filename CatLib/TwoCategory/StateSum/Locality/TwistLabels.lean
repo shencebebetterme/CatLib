@@ -43,7 +43,7 @@ noncomputable def TetLabel.dualBasis (τ : TetLabel ω) :
     Module.Basis (Fin (Module.finrank k (τ.left ⟶ τ.right))) k (τ.right ⟶ τ.left) :=
   have := h.isPerfPair_tracePairing S τ.right τ.left
   have : FiniteDimensional k (τ.left ⟶ τ.right) :=
-    (h.isFiniteSemisimpleCategory _ _).finiteDimensional_hom _ _
+    (h.finite.homSemisimple _ _).finiteDimensional_hom _ _
   (τ.posBasis h).dualBasis.map (h.tracePairing S τ.right τ.left).toPerfPair.symm
 
 /-- The dual basis is the dual family. -/

@@ -19,22 +19,8 @@ the same as for CatLib's finite semisimple bicategories.
 namespace CatLib.TwoCategory
 open CategoryTheory
 
-/-- Finite local semisimplicity, adjoints, decomposition of each object
-and a finite family meeting all equivalence classes of simple objects. -/
-class FinitePresemisimple (k : Type*) [Field k] (B : Type*) [Bicategory B]
-    [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)] : Prop
-    extends LocallyFiniteSemisimple k B, HasAdjoints B where
-  decomposition : HasSimpleDecompositions B
-  finiteSimples : FiniteSimpleObjects B
-
 variable {k : Type*} [Field k] {B : Type*} [Bicategory B]
   [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)]
-
-/-- Isolate Cauchy completeness from the local and finiteness properties. -/
-theorem finiteSemisimple_iff :
-    FiniteSemisimple k B ↔ FinitePresemisimple k B ∧ CauchyComplete B :=
-  ⟨fun h => ⟨{ h with decomposition := h.decomposition, finiteSimples := h.finiteSimples },
-    h.complete⟩, fun ⟨h,c⟩ => { h with complete := c }⟩
 
 namespace Gray
 variable [Bicategory.Strict B]
@@ -53,18 +39,12 @@ variable {G : MonoidStructure B}
 
 /-- Forget closure under sums and condensation splittings. -/
 theorem IsFusion.prefusion (h : IsFusion k G) : IsPrefusion k G :=
-  ⟨(finiteSemisimple_iff.mp h.finite).1, h.linear, h.rigid, h.simple⟩
+  ⟨h.finite.toFinitePresemisimple, h.linear, h.rigid, h.simple⟩
 
 /-- Adding Cauchy completeness gives a fusion 2-category. -/
 theorem IsPrefusion.fusion (h : IsPrefusion k G) (c : CauchyComplete B) : IsFusion k G :=
-  ⟨⟨finiteSemisimple_iff.mpr ⟨h.finite,c⟩, h.linear, h.rigid⟩, h.simple⟩
+  ⟨⟨{ h.finite with complete := c }, h.linear, h.rigid⟩, h.simple⟩
 
 end Gray
-
-/-- Finite semisimplicity supplies every presemisimple hypothesis,
-without using the splitting or direct sum existence fields. -/
-instance (priority := low) FiniteSemisimple.toFinitePresemisimple
-    [h : FiniteSemisimple k B] : FinitePresemisimple k B :=
-  (finiteSemisimple_iff.mp h).1
 
 end CatLib.TwoCategory

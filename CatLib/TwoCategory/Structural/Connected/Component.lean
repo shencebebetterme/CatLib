@@ -127,8 +127,7 @@ variable {k : Type t} [Field k] [∀ X Y : B, Linear k (X ⟶ Y)]
 instance (X Y : Component G) : Linear k (X ⟶ Y) := inferInstanceAs (Linear k (X.obj ⟶ Y.obj))
 
 instance [LocallyFiniteSemisimple k B] : LocallyFiniteSemisimple k (Component G) where
-  finite X Y := LocallyFiniteSemisimple.finite (k := k) X.obj Y.obj
-  semisimple {X Y} f := LocallyFiniteSemisimple.semisimple (k := k) (X := X.obj) (Y := Y.obj) f
+  homSemisimple X Y := LocallyFiniteSemisimple.homSemisimple (k := k) X.obj Y.obj
   whiskerLeft_add {X Y Z} := LocallyAdditive.whiskerLeft_add (X := X.obj) (Y := Y.obj) (Z := Z.obj)
   add_whiskerRight {X Y Z} := LocallyAdditive.add_whiskerRight (X := X.obj) (Y := Y.obj) (Z := Z.obj)
   whiskerLeft_smul {X Y Z} := LocallyLinear.whiskerLeft_smul (k := k)

@@ -25,32 +25,32 @@ dimension `∑ 1 / dim End x` over the components is not zero (Douglas and Reutt
 
 ## Main results
 
-* `CategoryTheory.Bicategory.IsFinitePresemisimple.exists_monic_aeval_loops`
-* `CategoryTheory.Bicategory.IsFinitePresemisimple.dim_ne_zero`
+* `CatLib.TwoCategory.FinitePresemisimple.exists_monic_aeval_loops`
+* `CatLib.TwoCategory.FinitePresemisimple.dim_ne_zero`
 -/
 
 universe w' w v u u₁
 
-namespace CategoryTheory.Bicategory.IsFinitePresemisimple
+namespace CatLib.TwoCategory.FinitePresemisimple
 
-open Limits
+open CategoryTheory Bicategory Limits
 
 variable {C : Type u} [Bicategory.{w, v} C] [∀ a b : C, Preadditive (a ⟶ b)]
 
-variable {k : Type w'} [Field k] [∀ a b : C, Linear k (a ⟶ b)] [LocallyFiniteLinear k C]
-  [hC : IsFinitePresemisimple k C] [IsAlgClosed k] {A B : C}
+variable {k : Type w'} [Field k] [∀ a b : C, Linear k (a ⟶ b)]
+  [hC : FinitePresemisimple k C] [IsAlgClosed k] {A B : C}
 
 include hC in
 /-- In characteristic zero the multiplicity spaces in the two directions have one dimension. -/
 theorem finrank_hom_comm [CharZero k] (u s : A ⟶ B) [Simple s] :
     Module.finrank k (u ⟶ s) = Module.finrank k (s ⟶ u) := by
   classical
-  have := isPresemisimple_hom (k := k) A B
+  have := hC.homSemisimple A B
   obtain ⟨x, ⟨e⟩⟩ := CatLib.SimpleClass.exists_iso_rep s inferInstance
   obtain ⟨D⟩ := SimpleDecomposition.nonempty (s := fun x : CatLib.SimpleClass (A ⟶ B) => x.rep)
     CatLib.SimpleClass.exists_iso_rep u
-  have := (hC.isFiniteSemisimple A B).finiteDimensional_hom u x.rep
-  have := (hC.isFiniteSemisimple A B).finiteDimensional_hom x.rep u
+  have := (hC.homSemisimple A B).finiteDimensional_hom u x.rep
+  have := (hC.homSemisimple A B).finiteDimensional_hom x.rep u
   have hinj : ∀ i l : CatLib.SimpleClass (A ⟶ B), Nonempty (i.rep ≅ l.rep) → i = l :=
     fun i l h => CatLib.SimpleClass.eq_of_nonempty_rep_iso h
   have hsc : ∀ (i : CatLib.SimpleClass (A ⟶ B)) (φ : i.rep ⟶ i.rep), ∃ c : k, φ = c • 𝟙 i.rep :=
@@ -81,7 +81,7 @@ theorem endScalar_sourceLoop_eq_sum_finrank [Fintype (CatLib.SimpleClass (A ⟶ 
     (fun i l h => CatLib.SimpleClass.eq_of_nonempty_rep_iso h)
     CatLib.SimpleClass.exists_iso_rep (fun x => P.biadjunction x.rep) hA β]
   refine Finset.sum_congr rfl fun x _ => congrArg (· * _) ?_
-  have := (hC.isFiniteSemisimple A B).finiteDimensional_hom u x.rep
+  have := (hC.homSemisimple A B).finiteDimensional_hom u x.rep
   rw [← LinearMap.trace_one k (u ⟶ x.rep)]
   exact congrArg _ (LinearMap.ext fun φ => hβ.rotate_eq (P.isPivotal_biadjunction _) φ)
 
@@ -93,7 +93,7 @@ theorem exists_monic_aeval_loops (hA : SimpleObject A) (x : CatLib.SimpleClass (
         endScalar k (P.biadjunction x.rep).targetLoop) p = 0 ∧
       ∀ z : ℂ, Polynomial.aeval z p = 0 → ∃ r : ℝ, 0 ≤ r ∧ z = r := by
   classical
-  have := (hC.isFiniteSemisimple A A).finite_simpleClasses
+  have := (hC.homSemisimple A A).finite_simpleClasses
   have := Fintype.ofFinite (CatLib.SimpleClass (A ⟶ A))
   let β := fun y : CatLib.SimpleClass (A ⟶ A) => P.biadjunction y.rep
   have hβ : ∀ y, (β y).IsPivotal P := fun y => P.isPivotal_biadjunction _
@@ -131,7 +131,7 @@ theorem dim_ne_zero (hne : ∃ X : C, SimpleObject X) : Bicategory.dim C k ≠ 0
   have : Nonempty (SimpleComponents C) := ⟨Quot.mk _ ⟨X₀, hX₀⟩⟩
   choose rep hrep using fun c : SimpleComponents C => Quot.exists_rep c
   have hfin : ∀ c, Finite (CatLib.SimpleClass ((rep c).1 ⟶ (rep c).1)) := fun c =>
-    (hC.isFiniteSemisimple _ _).finite_simpleClasses
+    (hC.homSemisimple _ _).finite_simpleClasses
   let _ := fun c => Fintype.ofFinite (CatLib.SimpleClass ((rep c).1 ⟶ (rep c).1))
   have : ∀ c, Nonempty (CatLib.SimpleClass ((rep c).1 ⟶ (rep c).1)) := fun c =>
     have := (rep c).2
@@ -148,4 +148,4 @@ theorem dim_ne_zero (hne : ∃ X : C, SimpleObject X) : Bicategory.dim C k ≠ 0
   exact mul_ne_zero (endScalar_sourceLoop_ne_zero (rep c).2 _)
     (endScalar_sourceLoop_ne_zero (rep c).2 (P.biadjunction x.rep).symm)
 
-end CategoryTheory.Bicategory.IsFinitePresemisimple
+end CatLib.TwoCategory.FinitePresemisimple

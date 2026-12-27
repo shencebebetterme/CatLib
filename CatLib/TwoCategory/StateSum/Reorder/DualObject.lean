@@ -148,7 +148,7 @@ theorem mk_dualSimple_eq_iff {X Y : {X : B // SimpleObject X}} :
       (Quot.mk SameComponent X : SimpleComponents B) = Quot.mk _ Y →
         (Quot.mk SameComponent (dualSimple S X) : SimpleComponents B) =
           Quot.mk _ (dualSimple S Y) := fun {X Y} e => by
-    obtain ⟨f, hf⟩ := (simpleComponents_mk_eq_iff h.isPresemisimple).1 e
+    obtain ⟨f, hf⟩ := (simpleComponents_mk_eq_iff h.finite.presemisimple).1 e
     exact (Quot.sound ⟨(dualHom S X.1 Y.1).functor.obj f,
       fun hz => hf ((isZero_dualHom_iff S f).1 hz)⟩).symm
   exact ⟨fun e => by simpa [dualSimple, S.dualObj_dualObj] using key e, key⟩

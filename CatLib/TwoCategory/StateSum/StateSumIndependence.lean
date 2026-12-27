@@ -246,7 +246,7 @@ omit [IsAlgClosed k] in
 include h in
 /-- A simplicial skeleton of a prefusion 2-category has finitely many objects. -/
 theorem Skeleton.finite_obj (ω : Skeleton M) : ω.obj.Finite := by
-  have := h.finite_simple
+  have := h.finite.finite_equivalenceClasses
   exact CatLib.TwoCategory.SimpleObjectClass.finite_of_representatives
     ω.isSimple_of_mem ω.existsUnique_obj
 
@@ -258,7 +258,7 @@ theorem Skeleton.finite_hom (ω : Skeleton M) (A X Y : B) : (ω.hom A X Y).Finit
   by_cases hne : (ω.hom A X Y).Nonempty
   · obtain ⟨f₀, hf₀⟩ := hne
     obtain ⟨hA, hX, hY⟩ := ω.mem_obj_of_mem_hom hf₀
-    have := (h.isFiniteSemisimpleCategory (M.tensorObj A X) Y).finite_simpleClasses
+    have := (h.finite.homSemisimple (M.tensorObj A X) Y).finite_simpleClasses
     let g (x : CatLib.SimpleClass (M.tensorObj A X ⟶ Y)) :=
       (ω.existsUnique_hom x.rep hA hX hY inferInstance).choose
     refine (Set.finite_range g).subset fun f hf => ?_

@@ -32,11 +32,11 @@ Reutter, Proposition 1.2.27.)
 
 ## Main results
 
-* `CategoryTheory.Bicategory.IsFinitePresemisimple.exists_biadjunction`: two-sided adjoints.
-* `CategoryTheory.Bicategory.IsFinitePresemisimple.endScalar_sourceLoop_ne_zero`: loops are not
+* `CatLib.TwoCategory.FinitePresemisimple.exists_biadjunction`: two-sided adjoints.
+* `CatLib.TwoCategory.FinitePresemisimple.endScalar_sourceLoop_ne_zero`: loops are not
   zero.
-* `CategoryTheory.Bicategory.IsFinitePresemisimple.homDim_eq_of_sameComponent`: uniformity.
-* `CategoryTheory.Bicategory.IsFinitePresemisimple.componentDim_mk`: the dimension of a component
+* `CatLib.TwoCategory.FinitePresemisimple.homDim_eq_of_sameComponent`: uniformity.
+* `CatLib.TwoCategory.FinitePresemisimple.componentDim_mk`: the dimension of a component
   is that of the endomorphisms of any of its simple objects.
 -/
 
@@ -47,7 +47,7 @@ namespace CategoryTheory.Bicategory
 open Limits
 
 variable {C : Type u} [Bicategory.{w, v} C] [∀ a b : C, Preadditive (a ⟶ b)]
-  {k : Type w'} [Field k] [∀ a b : C, Linear k (a ⟶ b)] [LocallyFiniteLinear k C]
+  {k : Type w'} [Field k] [∀ a b : C, Linear k (a ⟶ b)] [CatLib.TwoCategory.LocallyLinear k C]
 
 section Linear
 
@@ -91,22 +91,20 @@ def Adjunction.homEquivLinear (adj : g ⊣ f) (w : b ⟶ c) (y : a ⟶ c) :
 
 end Linear
 
-namespace IsFinitePresemisimple
+end CategoryTheory.Bicategory
 
-variable [hC : IsFinitePresemisimple k C] [IsAlgClosed k] {A B D : C}
+namespace CatLib.TwoCategory.FinitePresemisimple
+open CategoryTheory Bicategory Limits
 
-omit [IsAlgClosed k] in
-omit [LocallyFiniteLinear k C] in
-include hC in
-/-- The categories of 1-morphisms are semisimple. -/
-theorem isPresemisimple_hom (a b : C) : CatLib.HasSchurDecomposition (a ⟶ b) :=
-  (hC.isFiniteSemisimple a b).1.toHasSchurDecomposition
+variable {C : Type u} [Bicategory.{w, v} C] [∀ a b : C, Preadditive (a ⟶ b)]
+  {k : Type w'} [Field k] [∀ a b : C, Linear k (a ⟶ b)]
 
-omit [LocallyFiniteLinear k C] in
+variable [hC : FinitePresemisimple k C] [IsAlgClosed k] {A B D : C}
+
 include hC in
 /-- Every 2-endomorphism of a simple 1-morphism is a scalar. -/
 theorem exists_eq_smul_id (f : A ⟶ B) [Simple f] (φ : f ⟶ f) : ∃ c : k, φ = c • 𝟙 f := by
-  exact (hC.isFiniteSemisimple A B).end_eq_smul_id φ
+  exact (hC.homSemisimple A B).end_eq_smul_id φ
 
 include hC in
 /-- Every 2-endomorphism of the identity of a simple object is a scalar. -/
@@ -121,8 +119,8 @@ right adjoint of its right adjoint. -/
 theorem exists_biadjunction (hA : SimpleObject A) (f : A ⟶ B) [Simple f] :
     ∃ g : B ⟶ A, Nonempty (Biadjunction f g) := by
   have := hC.presemisimple.isLocallySemisimple
-  have := isPresemisimple_hom (k := k) A A
-  have := isPresemisimple_hom (k := k) A B
+  have := hC.homSemisimple A A
+  have := hC.homSemisimple A B
   have := hA
   obtain ⟨⟨g, adj⟩⟩ := (hC.presemisimple.adjoints.isLeftAdjoint f).nonempty
   obtain ⟨⟨h, adj'⟩⟩ := (hC.presemisimple.adjoints.isLeftAdjoint g).nonempty
@@ -190,7 +188,7 @@ include hC in
 theorem sourceLoop_ne_zero (hA : SimpleObject A) {f : A ⟶ B} {g : B ⟶ A} [Simple f]
     (β : Biadjunction f g) : β.sourceLoop ≠ 0 := by
   have := hC.presemisimple.isLocallySemisimple
-  have := isPresemisimple_hom (k := k) A A
+  have := hC.homSemisimple A A
   have := hA
   have hf : ¬IsZero f := fun hz => id_nonzero f (hz.eq_of_src _ _)
   obtain ⟨S, hS, ⟨_, p, _⟩, hp⟩ :=
@@ -287,7 +285,7 @@ theorem endScalar_sourceLoop_eq_sum [Fintype ι] (hA : SimpleObject A) {u : A �
       endScalar k (γ i).sourceLoop := by
   classical
   have := hC.presemisimple.isLocallySemisimple
-  have := isPresemisimple_hom (k := k) A B
+  have := hC.homSemisimple A B
   have := hA
   obtain ⟨D⟩ := SimpleDecomposition.nonempty hsurj u
   have hsc : ∀ i (φ : s i ⟶ s i), ∃ c : k, φ = c • 𝟙 (s i) := fun i φ =>
@@ -336,7 +334,7 @@ theorem endScalar_targetLoop_eq_sum [Fintype ι] (hB : SimpleObject B) {u : A �
       endScalar k (γ i).targetLoop := by
   classical
   have := hC.presemisimple.isLocallySemisimple
-  have := isPresemisimple_hom (k := k) A B
+  have := hC.homSemisimple A B
   have := hB
   obtain ⟨D⟩ := SimpleDecomposition.nonempty hsurj u
   have hsc : ∀ i (φ : s i ⟶ s i), ∃ c : k, φ = c • 𝟙 (s i) := fun i φ =>
@@ -399,8 +397,8 @@ include hC in
 theorem homDim_eq_of_simple (hA : SimpleObject A) (hB : SimpleObject B) (hD : SimpleObject D) (h : A ⟶ B)
     [Simple h] : homDim k B D = homDim k A D := by
   obtain ⟨r, ⟨β⟩⟩ := exists_biadjunction (k := k) hA h
-  have := (hC.isFiniteSemisimple B D).finite_simpleClasses
-  have := (hC.isFiniteSemisimple A D).finite_simpleClasses
+  have := (hC.homSemisimple B D).finite_simpleClasses
+  have := (hC.homSemisimple A D).finite_simpleClasses
   have := Fintype.ofFinite (SimpleClass (B ⟶ D))
   have := Fintype.ofFinite (SimpleClass (A ⟶ D))
   have hW : ∀ x : SimpleClass (B ⟶ D), ∃ g, Nonempty (Biadjunction x.rep g) := fun x =>
@@ -459,8 +457,8 @@ include hC in
 theorem simple_of_biadjunction {f : A ⟶ B} {g : B ⟶ A} [Simple f] (δ : Biadjunction f g) :
     Simple g := by
   have := hC.presemisimple.isLocallySemisimple
-  have := isPresemisimple_hom (k := k) B A
-  have := isPresemisimple_hom (k := k) A B
+  have := hC.homSemisimple B A
+  have := hC.homSemisimple A B
   have hne : 𝟙 g ≠ 0 := fun h0 => δ.rightAdj.not_isZero_right
     (fun hz => id_nonzero f (hz.eq_of_src _ _)) ((IsZero.iff_id_eq_zero g).2 h0)
   obtain ⟨S, hS, ⟨_, p, _⟩, hp⟩ := CatLib.HasSimpleBiproducts.exists_simple_retract_of_comp_ne_zero hne
@@ -487,15 +485,15 @@ include hC in
 /-- The categories of 1-morphisms in the two directions between two simple objects have one
 dimension: the two-sided adjoints exchange their simple objects and the two loops of each. -/
 theorem homDim_comm (hA : SimpleObject A) (hB : SimpleObject B) : homDim k A B = homDim k B A := by
-  have := (hC.isFiniteSemisimple A B).finite_simpleClasses
+  have := (hC.homSemisimple A B).finite_simpleClasses
   have := Fintype.ofFinite (SimpleClass (A ⟶ B))
   have hW : ∀ x : SimpleClass (A ⟶ B), ∃ g, Nonempty (Biadjunction x.rep g) := fun x =>
     exists_biadjunction (k := k) hA x.rep
   choose t γ using hW
   let W := fun x => (γ x).some
   have := hC.presemisimple.isLocallySemisimple
-  have := isPresemisimple_hom (k := k) B A
-  have := isPresemisimple_hom (k := k) A B
+  have := hC.homSemisimple B A
+  have := hC.homSemisimple A B
   rw [homDim_eq_sum_loops W,
     homDim_eq_sum k (fun p _ _ t η => CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul p t η)
       (fun t η r => CatLib.TwoCategory.LocallyLinear.smul_whiskerRight t η r) t
@@ -526,7 +524,7 @@ theorem homDim_eq_of_sameComponent {X Y Z : {X : C // SimpleObject X}} (hXY : Sa
     intro X Y hXY W
     obtain ⟨f, hf⟩ := hXY
     have := hC.presemisimple.isLocallySemisimple
-    have := isPresemisimple_hom (k := k) X.1 Y.1
+    have := hC.homSemisimple X.1 Y.1
     obtain ⟨S, hS, ⟨ι, _, _⟩, -⟩ := CatLib.HasSimpleBiproducts.exists_simple_retract_comp_ne_zero
       (f := 𝟙 f) (fun h0 => hf ((IsZero.iff_id_eq_zero f).2 h0))
     exact homDim_eq_of_simple X.2 Y.2 W.2 S
@@ -543,6 +541,4 @@ theorem componentDim_mk (X : {X : C // SimpleObject X}) :
     homDim_eq_of_sameComponent ((simpleComponents_mk_eq_iff hC.presemisimple).1 hY.symm)
       ((simpleComponents_mk_eq_iff hC.presemisimple).1 hY.symm)
 
-end IsFinitePresemisimple
-
-end CategoryTheory.Bicategory
+end CatLib.TwoCategory.FinitePresemisimple

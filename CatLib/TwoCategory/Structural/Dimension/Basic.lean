@@ -69,7 +69,7 @@ end Components
 instance FiniteSemisimple.finiteComponents (k : Type*) [Field k] (B : Type*) [Bicategory B]
     [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)]
     [FiniteSemisimple k B] : Finite (Components k B) :=
-  (FiniteSemisimple.finiteSimples (k := k)).finiteComponents k
+  (FinitePresemisimple.finiteSimples (k := k)).finiteComponents k
 
 section Dimension
 variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] {B : Type*} [Bicategory B]

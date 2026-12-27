@@ -131,7 +131,7 @@ theorem mem_span_crossPos {P : M.PlanarPivotal} {ι : Type*}
     φ ∈ Submodule.span k {φ' | ∃ (i : ι) (x : A ⟶ (M.tensorLeft O').obj f ≫ G i)
       (y : (M.tensorRight Q').obj t ≫ G i ⟶ C), φ' = crossPos (M.interchange t f) x y} := by
   have := h.locallyLinear
-  have := (h.isFiniteSemisimpleCategory (M.tensorObj O' Q') Z).toIsSemisimpleCategory
+  have := (h.finite.homSemisimple (M.tensorObj O' Q') Z).toIsSemisimpleCategory
   obtain ⟨m, hm⟩ := P.exists_eq_interchange_crossing t f φ
   obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e₀⟩⟩ :=
     CatLib.HasSimpleBiproducts.decompose ((M.tensorLeft O').obj (P.dual f) ≫ A)
@@ -195,7 +195,7 @@ theorem backTrace_crossPos_comp_crossNeg_eq_zero {g g' : M.tensorObj O' Q' ⟶ Z
     h.endUnitEquiv
       (S.backTrace (crossPos (M.interchange t f) x y ≫ crossNeg (M.interchange t f) x' y')) =
       0 := by
-  have := (h.isFiniteSemisimpleCategory (M.tensorObj O' Q') Z).toIsSemisimpleCategory
+  have := (h.finite.homSemisimple (M.tensorObj O' Q') Z).toIsSemisimpleCategory
   rw [backTrace_crossPos_comp_crossNeg]
   have hc : ∀ u : g ⟶ g', u = 0 := fun u => by
     by_contra hu

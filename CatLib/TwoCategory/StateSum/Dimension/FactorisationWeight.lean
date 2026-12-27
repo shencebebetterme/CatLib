@@ -78,8 +78,8 @@ include h P in
 not zero. -/
 theorem homDim_self_ne_zero [CharZero k] {A : B} (hA : SimpleObject A) : homDim k A A ≠ 0 := by
   have := h.locallyLinear
-  have := h.isFinitePresemisimple
-  have := (IsFinitePresemisimple.isFiniteSemisimple (k := k) A A).finite_simpleClasses
+  have := h.finite
+  have := (h.finite.homSemisimple A A).finite_simpleClasses
   have := Fintype.ofFinite (CatLib.SimpleClass (A ⟶ A))
   have := hA
   have : Nonempty (CatLib.SimpleClass (A ⟶ A)) :=
@@ -89,11 +89,11 @@ theorem homDim_self_ne_zero [CharZero k] {A : B} (hA : SimpleObject A) : homDim 
       endScalar k (P.biadjunction x.rep).sourceLoop *
         endScalar k (P.biadjunction x.rep).targetLoop)
     (fun _ x => by
-      have := IsFinitePresemisimple.simple_of_biadjunction (k := k) (P.biadjunction x.rep)
-      exact mul_ne_zero (IsFinitePresemisimple.endScalar_sourceLoop_ne_zero hA _)
-        (IsFinitePresemisimple.endScalar_sourceLoop_ne_zero hA (P.biadjunction x.rep).symm))
-    fun _ x => IsFinitePresemisimple.exists_monic_aeval_loops P.toPlanarPivotal hA x
-  rw [IsFinitePresemisimple.homDim_eq_sum_loops fun x => P.biadjunction x.rep]
+      have := CatLib.TwoCategory.FinitePresemisimple.simple_of_biadjunction (k := k) (P.biadjunction x.rep)
+      exact mul_ne_zero (CatLib.TwoCategory.FinitePresemisimple.endScalar_sourceLoop_ne_zero hA _)
+        (CatLib.TwoCategory.FinitePresemisimple.endScalar_sourceLoop_ne_zero hA (P.biadjunction x.rep).symm))
+    fun _ x => CatLib.TwoCategory.FinitePresemisimple.exists_monic_aeval_loops P.toPlanarPivotal hA x
+  rw [CatLib.TwoCategory.FinitePresemisimple.homDim_eq_sum_loops fun x => P.biadjunction x.rep]
   intro h0
   simp [h0] at key
 
@@ -102,14 +102,14 @@ dimensions of their targets and the squared norm. -/
 theorem dim_mul_dim_dual {C Y : B} (hC : SimpleObject C) (hY : SimpleObject Y) (g : C ⟶ Y) [Simple g] :
     h.dim S g * h.dim S (P.dual g) = h.objDim S Y * h.objDim S C * squaredNorm k g := by
   have := h.locallyLinear
-  have := h.isFinitePresemisimple
-  rw [IsFinitePresemisimple.squaredNorm_eq_loops (P.biadjunction g)]
+  have := h.finite
+  rw [CatLib.TwoCategory.FinitePresemisimple.squaredNorm_eq_loops (P.biadjunction g)]
   have key : ∀ {A X : B} (f : A ⟶ X) (hX : SimpleObject X),
       h.dim S f = endScalar k (P.rightTrace (𝟙 f)) * h.objDim S X := fun {A X} f hX => by
     change h.endUnitEquiv (S.backTrace (𝟙 f)) = _
     rw [← S.backTrace_rightTrace,
-      ← IsFinitePresemisimple.endScalar_smul_eq (k := k) hX (P.rightTrace (𝟙 f)),
-      h.backTrace_smul, map_smul, IsFinitePresemisimple.endScalar_smul_eq (k := k) hX]
+      ← CatLib.TwoCategory.FinitePresemisimple.endScalar_smul_eq (k := k) hX (P.rightTrace (𝟙 f)),
+      h.backTrace_smul, map_smul, CatLib.TwoCategory.FinitePresemisimple.endScalar_smul_eq (k := k) hX]
     rfl
   rw [key g hY, key (P.dual g) hC, P.toPlanarPivotal.rightTrace_id_dual,
     P.toPlanarPivotal.rightTrace_id_eq_targetLoop]
@@ -124,8 +124,8 @@ theorem sum_dim_mul_dim_dual [CharZero k] (O : ObjectFamily B) {Y : B} (hY : Sim
         ∑ l, h.dim S ((G i).hom l) * h.dim S (P.dual ((G i).hom l)) = h.objDim S Y := by
   classical
   have := h.locallyLinear
-  have := h.isFinitePresemisimple
-  have := h.isPresemisimple.isLocallySemisimple
+  have := h.finite
+  have := h.finite.presemisimple.isLocallySemisimple
   let s : Fin O.card → {X : B // SimpleObject X} := fun i => ⟨O.obj i, O.isSimple i⟩
   let c : {X : B // SimpleObject X} → SimpleComponents B := Quot.mk SameComponent
   let m : SimpleComponents B := c ⟨Y, hY⟩
@@ -145,12 +145,12 @@ theorem sum_dim_mul_dim_dual [CharZero k] (O : ObjectFamily B) {Y : B} (hY : Sim
           (G i).eq_of_iso (G i).exists_iso
           (fun l φ => have := (G i).simple l; h.exists_eq_smul_id _ φ)
       have hsame : SameComponent (s i) ⟨Y, hY⟩ :=
-        (simpleComponents_mk_eq_iff h.isPresemisimple).1 hi
+        (simpleComponents_mk_eq_iff h.finite.presemisimple).1 hi
       rw [Finset.sum_congr rfl fun l _ =>
         have := (G i).simple l
         dim_mul_dim_dual h S (O.isSimple i) hY ((G i).hom l)]
       rw [← Finset.mul_sum, ← hdim,
-        IsFinitePresemisimple.homDim_eq_of_sameComponent
+        CatLib.TwoCategory.FinitePresemisimple.homDim_eq_of_sameComponent
           (SameComponent.refl (s i)) hsame, IsPrefusion.simpleDim, hn, hi]
       have hpos : ((Finset.univ.filter fun j => c (s j) = m).card : k) ≠ 0 :=
         Nat.cast_ne_zero.2 (Finset.card_ne_zero.2 ⟨i, by simp [hi]⟩)

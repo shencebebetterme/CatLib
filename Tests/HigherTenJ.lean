@@ -56,7 +56,7 @@ variable {B : Type u} [Bicategory.{w,v} B] [Strict B] {G : MonoidStructure B}
     [FiniteSemisimple k B] [SimpleObject G.unit] (S : Surface G) (h : TensorLinear k G)
 
 include k in
-example : Finite (TenJ.Edge B) := TenJ.Edge.finite (FiniteSemisimple.finiteSimples (k := k))
+example : Finite (TenJ.Edge B) := TenJ.Edge.finite (FinitePresemisimple.finiteSimples (k := k))
 example : Fintype (Coloring G Double.triangle) := colorFintype k G _
 example : k := Double.complex.partition k S h
 example : TenJ.empty.partition k S h = 1 := partition_empty k S h

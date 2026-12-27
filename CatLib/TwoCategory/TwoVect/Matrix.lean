@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 16:05:04 +08:00
 -/
 module
+public import CatLib.CategoryTheory.Semisimple.LinearSubcategory
 
 public import CatLib.TwoCategory.TwoVect.Evaluation
 public import CatLib.TwoCategory.Semisimple
@@ -96,10 +97,8 @@ instance homAbelian : Abelian (X ⟶ Y) := by
 
 instance locallyFiniteSemisimple : LocallyFiniteSemisimple k (TwoVect.{u,u+1} k) where
   toLocallyLinear := locallyLinear
-  finite A B := FiniteAbelianCategory.ofLinearEquivalence k
-    (matrixEquivalence A B (split_of_isAlgClosed A k) (split_of_isAlgClosed B k))
-  semisimple {A B} := isFiniteSemisimple_of_equivalence
-    (matrixEquivalence A B (split_of_isAlgClosed A k) (split_of_isAlgClosed B k))
-      (GradedVec.semisimple k)
+  homSemisimple A B := Linear.IsFiniteSemisimple.of_equivalence_target
+    (matrixEquivalence A B (split_of_isAlgClosed A k) (split_of_isAlgClosed B k)).functor
+    (.of_finiteAbelian k _ (GradedVec.semisimple k))
 
 end CatLib.TwoCategory.TwoVect

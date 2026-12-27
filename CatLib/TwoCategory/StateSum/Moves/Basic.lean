@@ -68,7 +68,7 @@ include h in
 noncomputable def homBasis {A X : B} (f g : A ⟶ X) :
     Module.Basis (Fin (Module.finrank k (f ⟶ g))) k (f ⟶ g) :=
   have : FiniteDimensional k (f ⟶ g) :=
-    (h.isFiniteSemisimpleCategory _ _).finiteDimensional_hom _ _
+    (h.finite.homSemisimple _ _).finiteDimensional_hom _ _
   Module.finBasis k _
 
 /-- The family that is dual to the basis under the trace pairing. -/

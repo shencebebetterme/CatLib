@@ -72,7 +72,7 @@ theorem exists_palette_completion (ω : Palette M) :
   refine ⟨⟨ω.obj, fun A X Y => ω.hom A X Y ∪ T A X Y, ω.finite_obj, fun A X Y => ?_,
     ω.isSimple_of_mem, ?_, ?_⟩, ⟨subset_rfl, fun _ _ _ => Set.subset_union_left⟩, rfl, T,
     fun _ _ _ => Set.subset_union_right, fun A hA X hX Y hY f hf => ?_⟩
-  · have := (h.isFiniteSemisimpleCategory (M.tensorObj A X) Y).finite_simpleClasses
+  · have := (h.finite.homSemisimple (M.tensorObj A X) Y).finite_simpleClasses
     exact (ω.finite_hom A X Y).union ((Set.finite_range fun q :
       CatLib.SimpleClass (M.tensorObj A X ⟶ Y) => q.rep).subset fun _ hg => hg.2.2.2)
   · rintro A X Y g (hg | ⟨-, -, -, q, rfl⟩)

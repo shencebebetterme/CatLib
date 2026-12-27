@@ -104,7 +104,7 @@ theorem sum_dim_mul_finrank [CharZero k] {A D E : B} (O : ObjectFamily B)
   refine Finset.sum_congr rfl fun i _ => congrArg _ <| Finset.sum_congr rfl fun j _ =>
     congrArg _ <| Finset.sum_congr rfl fun l _ => congrArg _ ?_
   have : FiniteDimensional k (f ⟶ (M.tensorRight D).obj ((R i).hom j) ≫ (G i).hom l) :=
-    (h.isFiniteSemisimpleCategory _ _).finiteDimensional_hom _ _
+    (h.finite.homSemisimple _ _).finiteDimensional_hom _ _
   rw [contraction_backTrace_comp, show Linear.leftComp k
     ((M.tensorRight D).obj ((R i).hom j) ≫ (G i).hom l) (𝟙 f) = LinearMap.id from
       LinearMap.ext fun a => Category.id_comp a, LinearMap.trace_id]
@@ -171,7 +171,7 @@ theorem sum_dim_sq [CharZero k] (O : ObjectFamily B) {Y : B}
     ∑ i, (h.simpleDim S ⟨O.obj i, O.isSimple i⟩)⁻¹ *
       ∑ l, h.dim S ((G i).hom l) * h.dim S ((G i).hom l) = h.objDim S Y := by
   have := h.locallyLinear
-  have := h.isFinitePresemisimple
+  have := h.finite
   let R := fun i => (nonempty_homFamily h Y (O.obj i)).some
   let T : (𝟙 Y ⟶ 𝟙 Y) →ₗ[k] k :=
     { toFun := fun x => h.endUnitEquiv (S.backTrace x)
@@ -194,11 +194,11 @@ theorem sum_dim_sq [CharZero k] (O : ObjectFamily B) {Y : B}
       hom := fun j => P.dual ((R i).hom j)
       simple := fun j =>
         have := (R i).simple j
-        IsFinitePresemisimple.simple_of_biadjunction (k := k) (P.biadjunction _)
+        CatLib.TwoCategory.FinitePresemisimple.simple_of_biadjunction (k := k) (P.biadjunction _)
       eq_of_iso := fun a b ⟨e⟩ => (R i).eq_of_iso a b
         ⟨((conjugateIsoEquiv (P.adj ((R i).hom a)) (P.adj ((R i).hom b))).symm e).symm⟩
       exists_iso := fun g hg => by
-        have := IsFinitePresemisimple.simple_of_biadjunction (k := k) (P.biadjunction g)
+        have := CatLib.TwoCategory.FinitePresemisimple.simple_of_biadjunction (k := k) (P.biadjunction g)
         obtain ⟨j, ⟨e⟩⟩ := (R i).exists_iso (P.dual g) this
         exact ⟨j, ⟨((conjugateIsoEquiv (P.adj ((R i).hom j)) (P.adj (P.dual g))) e ≪≫
           eqToIso (P.dual_dual g)).symm⟩⟩ }

@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Presemisimple
 public import CatLib.CategoryTheory.Bicategory.Linear.PresemisimpleTwoCategory
 public import CatLib.TwoCategory.ObjectEquivalence
 public import CatLib.TwoCategory.SummandInclusion
@@ -102,3 +103,15 @@ theorem Presemisimple.isSimple_iff (h : Presemisimple B) (X : B) :
   exact ⟨h.decomposition.simpleObject, fun _ => CatLib.TwoCategory.isSimple_of_simpleObject X⟩
 
 end CategoryTheory.Bicategory
+
+namespace CatLib.TwoCategory
+open CategoryTheory
+
+/-- In the presence of simple decompositions one may also test all
+representably fully faithful arrows into the given object. -/
+theorem FinitePresemisimple.isSimple_iff (k : Type*) [Field k] {B : Type*} [Bicategory B]
+    [∀ X Y : B, Preadditive (X ⟶ Y)] [∀ X Y : B, Linear k (X ⟶ Y)]
+    [h : FinitePresemisimple k B] (X : B) : Bicategory.IsSimple X ↔ SimpleObject X :=
+  h.presemisimple.isSimple_iff X
+
+end CatLib.TwoCategory
