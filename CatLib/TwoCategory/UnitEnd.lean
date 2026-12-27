@@ -89,7 +89,8 @@ theorem isMultifusion_end {a : B} (h : Linear.IsFiniteSemisimple k (a ⟶ a))
     (fun j => (s.equivFin.symm j).1) (fun A hA => Or.inr ?_)
     (nonempty_rigidCategory_end hadj) (monoidalPreadditive_end k a) (monoidalLinear_end k a)
   · have := hS; have := hT; exact h.isIso_of_ne_zero ht
-  · obtain ⟨n, S, c, hS, hc, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject X
+  · obtain ⟨n, S, c, hS, hc, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose X
+    let e := e₀.symm
     exact ⟨n, S, c, hS, hc, ⟨e.symm⟩⟩
   · obtain ⟨S, hS, ⟨e⟩⟩ := hs A hA
     exact ⟨s.equivFin ⟨S, hS⟩, ⟨e ≪≫ eqToIso (by rw [Equiv.symm_apply_apply])⟩⟩

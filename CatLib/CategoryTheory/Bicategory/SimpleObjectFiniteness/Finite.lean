@@ -126,7 +126,8 @@ theorem exists_monadSplitting_of_simple (hadj : ∀ {a b : B} (f : a ⟶ b), Has
   refine ⟨_, fun q => R (e.symm q).1 (e.symm q).2, fun b hb hf => ?_⟩
   obtain ⟨f, hf⟩ := hf
   have := (hB a b).1
-  obtain ⟨m, A, c, hA, ⟨hc⟩, ⟨ec⟩⟩ := IsPresemisimple.isSemisimpleObject f
+  obtain ⟨m, A, c, hA, ⟨hc⟩, ⟨ec₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose f
+  let ec := ec₀.symm
   obtain ⟨j₀⟩ : Nonempty (Fin m) := by
     by_contra hm
     rw [not_nonempty_iff] at hm
@@ -144,7 +145,8 @@ theorem exists_monadSplitting_of_simple (hadj : ∀ {a b : B} (f : a ⟶ b), Has
       _ = 0 := by rw [hz, zero_comp, comp_zero]
   obtain ⟨sec, hsec⟩ : ∃ sec : 𝟙 b ⟶ r ≫ l, sec ≫ adj.counit = 𝟙 (𝟙 b) := by
     have := (hB b b).1
-    obtain ⟨m', A', c', hA', ⟨hc'⟩, ⟨ec'⟩⟩ := IsPresemisimple.isSemisimpleObject (r ≫ l)
+    obtain ⟨m', A', c', hA', ⟨hc'⟩, ⟨ec'₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose (r ≫ l)
+    let ec' := ec'₀.symm
     obtain ⟨i, hi⟩ : ∃ i, c'.ι i ≫ ec'.hom ≫ adj.counit ≠ 0 := by
       by_contra! hall
       refine hε ?_

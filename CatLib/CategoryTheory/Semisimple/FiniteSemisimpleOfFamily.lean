@@ -39,17 +39,16 @@ theorem isFiniteSemisimpleCategory_of_family [HasFiniteBiproducts C]
   classical
   obtain ⟨-, hsimple, -, hall⟩ := isSemisimple_of_forall_decomposition o hs h0 hdec
   refine
-    { isSemisimpleObject := fun A => ?_
-      comp_ne_zero := fun {A B D} hA hB hD f g hf hg => ?_
+    { decompose := fun A => ?_
+      isIso_of_ne_zero := fun {A B} hA hB f hf => ?_
       out := HasFiniteBiproducts.out
       idempotents_split := fun A q hq => ?_
       finiteDimensional_hom := hfin
       finite_simpleClasses := ?_ }
   · obtain ⟨D⟩ := hdec A
     obtain ⟨b, hb, hbil⟩ := D.exists_bicone
-    exact ⟨D.n, fun j => X (D.idx j), b, fun j => hsimple _, hbil, ⟨eqToIso hb⟩⟩
-  · intro h
-    obtain ⟨i, ⟨a⟩⟩ := hall A hA
+    exact ⟨D.n, fun j => X (D.idx j), b, fun j => hsimple _, hbil, ⟨eqToIso hb.symm⟩⟩
+  · obtain ⟨i, ⟨a⟩⟩ := hall A hA
     obtain ⟨j, ⟨b⟩⟩ := hall B hB
     have hne : a.inv ≫ f ≫ b.hom ≠ 0 := fun h' => hf (by
       simpa using congrArg (fun t => a.hom ≫ t ≫ b.inv) h')
@@ -60,8 +59,9 @@ theorem isFiniteSemisimpleCategory_of_family [HasFiniteBiproducts C]
     have hc0 : c ≠ 0 := fun hc0 => hne (by rw [hc, hc0, zero_smul])
     have hf' : f = c • (a.hom ≫ b.inv) := by
       simpa using congrArg (fun t => a.hom ≫ t ≫ b.inv) hc
-    rw [hf', Linear.smul_comp, smul_eq_zero, or_iff_right hc0] at h
-    exact hg (by simpa using congrArg (fun t => b.hom ≫ a.inv ≫ t) h)
+    refine ⟨c⁻¹ • (b.hom ≫ a.inv), ?_, ?_⟩
+    · simp [hf', Linear.smul_comp, Linear.comp_smul, smul_smul, hc0]
+    · simp [hf', Linear.smul_comp, Linear.comp_smul, smul_smul, hc0]
   · obtain ⟨D⟩ := hdec A
     obtain ⟨T, hT, idx, a, b, hab, hab', hsum⟩ :=
       exists_orthonormal_of_sum_comp_of_finset o hs D.idx Finset.univ q (fun j => q ≫ D.π j)

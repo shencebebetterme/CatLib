@@ -135,7 +135,8 @@ theorem simple_id_of_splitting (hc : Linear.IsFiniteSemisimple k (c ⟶ c)) (hp 
   have hne : 𝟙 (𝟙 c) ≠ 0 := fun h0 => hp <| (IsZero.iff_id_eq_zero p).2 <| by
     rw [← hid, show 𝟙 (𝟙 c) = (0 : k) • 𝟙 (𝟙 c) by rw [zero_smul, h0], hsmul, zero_smul]
   have := hc.1
-  obtain ⟨n, S, d, hS, ⟨hd⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject (𝟙 c)
+  obtain ⟨n, S, d, hS, ⟨hd⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose (𝟙 c)
+  let e := e₀.symm
   rcases n with - | n
   · exact absurd (((IsZero.iff_id_eq_zero d.pt).2 (by
       rw [← IsBilimit.total hd, Finset.univ_eq_empty, Finset.sum_empty])).of_iso e.symm)
@@ -251,7 +252,8 @@ theorem exists_forall_retract [IsAlgClosed k] :
   have := (hB.isFiniteSemisimple b b).1
   have := (hB.isFiniteSemisimple b a).1
   have := (hB.isFiniteSemisimple a b).1
-  obtain ⟨n, S, d, hS, ⟨hd⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject (𝟙 b)
+  obtain ⟨n, S, d, hS, ⟨hd⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose (𝟙 b)
+  let e := e₀.symm
   have hfac (j : Fin n) : ∃ (r : b ⟶ a) (l : a ⟶ b), Nonempty (r ≫ l ≅ S j) :=
     haveI := hS j
     hB.exists_factorization_of_simple ha (i := d.ι j ≫ e.hom) (q := e.inv ≫ d.π j)

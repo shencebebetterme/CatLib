@@ -130,7 +130,8 @@ theorem exists_representing [IsAlgClosed k] (h : Linear.IsFiniteSemisimple k C)
       exact (congrArg (act e.hom) hf).trans (by rw [← act_comp, e.hom_inv_id, act_id])
   -- the general case
   refine ⟨J, u, fun X => ?_⟩
-  obtain ⟨n, T, c, hTs, ⟨hc⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject X
+  obtain ⟨n, T, c, hTs, ⟨hc⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose X
+  let e := e₀.symm
   have htot : ∑ j, (e.inv ≫ c.π j) ≫ c.ι j ≫ e.hom = 𝟙 X := by
     calc ∑ j, (e.inv ≫ c.π j) ≫ c.ι j ≫ e.hom = e.inv ≫ (∑ j, c.π j ≫ c.ι j) ≫ e.hom := by
           simp only [Preadditive.comp_sum, Preadditive.sum_comp, Category.assoc]

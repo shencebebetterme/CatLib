@@ -131,7 +131,8 @@ theorem mem_span_stagePos (P : M.PlanarPivotal) {ι : Type*} (G : ι → (Y ⟶ 
     conv_lhs => rw [← adj.homEquiv₁.symm_apply_apply φ, Adjunction.homEquiv₁_symm_apply]
     simp [x₀, m, stagePos, hadj, M.tensorRight_whiskerRight, Strict.associator_eqToIso,
       Strict.leftUnitor_eqToIso, eqToHom_map]
-  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject (P.dual r ≫ A)
+  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose (P.dual r ≫ A)
+  let e := e₀.symm
   choose j hj using fun l => hG (S l) (hS l)
   have hsum : ∑ l, (e.inv ≫ b.π l ≫ (hj l).some.hom) ≫ (hj l).some.inv ≫ b.ι l ≫ e.hom =
       𝟙 (P.dual r ≫ A) := by
@@ -166,7 +167,7 @@ theorem backTrace_stagePos_comp_stageNeg_eq_zero {g g' : Y ⟶ O} [Simple g] [Si
   have hc : partialLoop (P.unitL r) (P.adj r).counit (x' ≫ x) = (0 : k) • (0 : g' ⟶ g) := by
     by_contra hu
     rw [zero_smul] at hu
-    have := IsPresemisimple.isIso_of_simple hu
+    have := CatLib.HasSchurDecomposition.isIso_of_ne_zero inferInstance inferInstance hu
     exact hne.false (asIso (partialLoop (P.unitL r) (P.adj r).counit (x' ≫ x))).symm
   rw [hc, h.tensorRight_map_smul, LocallyLinear.smul_whiskerRight, Linear.smul_comp,
     h.backTrace_smul, zero_smul, map_zero]

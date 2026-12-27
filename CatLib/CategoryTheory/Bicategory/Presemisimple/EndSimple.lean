@@ -30,11 +30,11 @@ open Limits
 morphisms between simple objects compose to nonzero morphisms, the endomorphism ring of a simple
 object has no zero divisors. -/
 theorem noZeroDivisors_end_of_simple {C : Type u} [Category.{v} C] [Preadditive C]
-    [IsPresemisimple C] (X : C) [Simple X] : NoZeroDivisors (End X) :=
+    [CatLib.HasSchurDecomposition C] (X : C) [Simple X] : NoZeroDivisors (End X) :=
   ⟨fun {f g} h => by
     by_contra hc
     push Not at hc
-    exact IsPresemisimple.comp_ne_zero (f := g.asHom) (g := f.asHom)
+    exact CatLib.HasSchurDecomposition.comp_ne_zero (f := g.asHom) (g := f.asHom)
       (fun he => hc.2 (End.ext he)) (fun he => hc.1 (End.ext he)) (congrArg End.asHom h)⟩
 
 /-- The endomorphism ring of a simple object is nontrivial. -/
@@ -47,7 +47,7 @@ are finite direct sums of simple objects and in which nonzero morphisms between 
 compose to nonzero morphisms, every endomorphism of a simple object with a finite-dimensional
 space of endomorphisms is a scalar multiple of the identity, for a unique scalar. -/
 theorem bijective_algebraMap_end_of_simple (k : Type w) [Field k] [IsAlgClosed k] {C : Type u}
-    [Category.{v} C] [Preadditive C] [Linear k C] [IsPresemisimple C] (X : C) [Simple X]
+    [Category.{v} C] [Preadditive C] [Linear k C] [CatLib.HasSchurDecomposition C] (X : C) [Simple X]
     [Module.Finite k (End X)] : Function.Bijective (algebraMap k (End X)) :=
   have := noZeroDivisors_end_of_simple X
   have := nontrivial_end_of_simple X

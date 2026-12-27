@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.SimpleClassDuality
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
 public import CatLib.CategoryTheory.Semisimple.Schur
 public import Mathlib.CategoryTheory.Preadditive.Biproducts

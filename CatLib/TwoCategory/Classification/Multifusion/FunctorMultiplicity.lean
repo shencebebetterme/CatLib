@@ -41,7 +41,8 @@ theorem exists_bound_of_retracts (h : Linear.IsFiniteSemisimple k T) (G : T ⥤ 
     LinearMap.finrank_le_finrank_of_injective (f := Pieces.post k s₀ e.hom) fun v w hvw =>
       funext fun S => by simpa using congrFun hvw S
   refine ⟨s₀.sup fun S => ℓ (G.obj S), fun Q N s r hQ hsr hsr' => ?_⟩
-  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject Q
+  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose Q
+  let e := e₀.symm
   let ι (a) : S a ⟶ Q := b.ι a ≫ e.hom
   let p (a) : Q ⟶ S a := e.inv ≫ b.π a
   have hι (a) : ι a ≫ p a = 𝟙 (S a) := by simp [ι, p]

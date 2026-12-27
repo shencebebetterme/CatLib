@@ -133,8 +133,9 @@ theorem mem_span_crossPos {P : M.PlanarPivotal} {ι : Type*}
   have := h.locallyLinear
   have := (h.isFiniteSemisimpleCategory (M.tensorObj O' Q') Z).toIsSemisimpleCategory
   obtain ⟨m, hm⟩ := P.exists_eq_interchange_crossing t f φ
-  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ :=
-    IsPresemisimple.isSemisimpleObject ((M.tensorLeft O').obj (P.dual f) ≫ A)
+  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e₀⟩⟩ :=
+    CatLib.HasSimpleBiproducts.decompose ((M.tensorLeft O').obj (P.dual f) ≫ A)
+  let e := e₀.symm
   choose j hj using fun l => hG (S l) (hS l)
   have hsum : ∑ l, (e.inv ≫ b.π l ≫ (hj l).some.hom) ≫ (hj l).some.inv ≫ b.ι l ≫ e.hom =
       𝟙 ((M.tensorLeft O').obj (P.dual f) ≫ A) := by
@@ -198,7 +199,7 @@ theorem backTrace_crossPos_comp_crossNeg_eq_zero {g g' : M.tensorObj O' Q' ⟶ Z
   rw [backTrace_crossPos_comp_crossNeg]
   have hc : ∀ u : g ⟶ g', u = 0 := fun u => by
     by_contra hu
-    have := IsPresemisimple.isIso_of_simple hu
+    have := CatLib.HasSchurDecomposition.isIso_of_ne_zero inferInstance inferInstance hu
     exact hne.false (asIso u)
   rw [hc (partialLoop _ _ _), Limits.zero_comp]
   have h0 := h.backTrace_smul S (0 : k) (0 : g ⟶ g)

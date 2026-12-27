@@ -7,7 +7,7 @@ module
 Fully faithful functors onto classes closed under retracts and sums.
 -/
 public import CatLib.CategoryTheory.Linear.FiniteSemisimple
-public import CatLib.CategoryTheory.Bicategory.Presemisimple.SimpleFactor
+public import CatLib.CategoryTheory.Linear.Semisimple
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
@@ -35,7 +35,7 @@ variable {A : Type u₁} [Category.{v₁} A] [Preadditive A] {B : Type u₂} [Ca
 
 include hretract in
 /-- An object of the source is simple exactly when its image is. -/
-theorem simple_iff_of_closed [IsPresemisimple B] (X : A) : Simple (F.obj X) ↔ Simple X := by
+theorem simple_iff_of_closed [CatLib.HasSchurDecomposition B] (X : A) : Simple (F.obj X) ↔ Simple X := by
   constructor
   · intro hX
     refine ⟨fun {Y} f _ => ⟨fun hi h0 => ?_, fun hf => ?_⟩⟩
@@ -45,13 +45,14 @@ theorem simple_iff_of_closed [IsPresemisimple B] (X : A) : Simple (F.obj X) ↔ 
       exact Simple.not_isZero (F.obj X) ((IsZero.iff_id_eq_zero _).2 (by
         rw [← IsIso.inv_hom_id (0 : F.obj Y ⟶ F.obj X)]; exact comp_zero))
     · have hFf : F.map f ≠ 0 := fun h => hf (F.map_injective (h.trans (F.map_zero _ _).symm))
-      obtain ⟨S, hS, ι, hι⟩ := IsPresemisimple.exists_simple_comp_ne_zero hFf
-      have := IsPresemisimple.isIso_of_simple hι
+      obtain ⟨S, hS, ⟨ι, _, _⟩, hι⟩ := CatLib.HasSimpleBiproducts.exists_simple_retract_comp_ne_zero hFf
+      have := CatLib.HasSchurDecomposition.isIso_of_ne_zero inferInstance inferInstance hι
       have : IsSplitEpi f := IsSplitEpi.mk' ⟨F.preimage (inv (ι ≫ F.map f) ≫ ι),
         F.map_injective (by simp)⟩
       exact isIso_of_mono_of_isSplitEpi f
   · intro hX
-    obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject (F.obj X)
+    obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose (F.obj X)
+    let e := e₀.symm
     rcases n with _ | n
     · refine absurd ?_ (Simple.not_isZero X)
       rw [IsZero.iff_id_eq_zero]
@@ -111,8 +112,9 @@ theorem isFiniteSemisimple_of_closed {k : Type w} [Field k] [Linear k A] [Linear
     obtain ⟨Z, ⟨t⟩⟩ := hretract X Y ⟨i, e, h₁⟩
     exact ⟨Z, F.preimage (t.hom ≫ i), F.preimage (e ≫ t.inv),
       F.map_injective (by simp [reassoc_of% h₁]), F.map_injective (by simp [h₂])⟩⟩
-  refine ⟨{ isSemisimpleObject := fun X => ?_, comp_ne_zero := ?_ }, fun X Y => ?_, ?_⟩
-  · obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject (F.obj X)
+  refine ⟨{ decompose := fun X => ?_, isIso_of_ne_zero := ?_ }, fun X Y => ?_, ?_⟩
+  · obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose (F.obj X)
+    let e := e₀.symm
     choose Z hZ using fun j => hretract X (S j) ⟨b.ι j ≫ e.hom, e.inv ≫ b.π j, by simp⟩
     let i := fun j => (hZ j).some
     classical
@@ -130,14 +132,11 @@ theorem isFiniteSemisimple_of_closed {k : Type w} [Field k] [Linear k A] [Linear
     obtain ⟨b', hb', rfl⟩ := lift Z b₁ hb₁ e.symm
     exact ⟨n, Z, b', fun j => (simple_iff_of_closed F hretract (Z j)).1
       (have := hS j; Simple.of_iso (i j)), hb', ⟨Iso.refl _⟩⟩
-  · intro X Y Z hX hY hZ f g hf hg h
-    have := (simple_iff_of_closed F hretract X).2 hX
-    have := (simple_iff_of_closed F hretract Y).2 hY
-    have := (simple_iff_of_closed F hretract Z).2 hZ
-    exact IsPresemisimple.comp_ne_zero (f := F.map f) (g := F.map g)
-      (fun h0 => hf (F.map_injective (h0.trans (F.map_zero _ _).symm)))
-      (fun h0 => hg (F.map_injective (h0.trans (F.map_zero _ _).symm)))
-      (by rw [← F.map_comp, h, F.map_zero])
+  · intro X Y hX hY f hf
+    have := CatLib.HasSchurDecomposition.isIso_of_ne_zero
+      ((simple_iff_of_closed F hretract X).2 hX) ((simple_iff_of_closed F hretract Y).2 hY)
+      (f := F.map f) (fun h0 => hf (F.map_injective (h0.trans (F.map_zero _ _).symm)))
+    exact isIso_of_reflects_iso f F
   · have := hfin (F.obj X) (F.obj Y)
     exact FiniteDimensional.of_injective ((F.mapLinearMap k : (X ⟶ Y) →ₗ[k] _)) F.map_injective
   · classical

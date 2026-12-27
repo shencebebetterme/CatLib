@@ -51,8 +51,10 @@ theorem faithful_of_isZero (hF : ∀ X, IsZero (F.obj X) → IsZero X) : F.Faith
   refine ⟨fun {X Y} f g hfg => sub_eq_zero.1 ?_⟩
   have h0 : F.map (f - g) = 0 := by rw [F.map_sub, hfg, sub_self]
   generalize f - g = φ at h0 ⊢
-  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject X
-  obtain ⟨m, T, d, hT, ⟨hd⟩, ⟨u⟩⟩ := IsPresemisimple.isSemisimpleObject Y
+  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose X
+  let e := e₀.symm
+  obtain ⟨m, T, d, hT, ⟨hd⟩, ⟨u₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose Y
+  let u := u₀.symm
   have key : ∀ (i : Fin n) (j : Fin m), b.ι i ≫ e.hom ≫ φ ≫ u.inv ≫ d.π j = 0 := fun i j => by
     by_contra hne
     have := hS i
@@ -83,7 +85,8 @@ include hB hinj hsurj
 theorem simple_map (S : A) [Simple S] : Simple (F.obj S) := by
   have := hA.1
   have := hB.1
-  obtain ⟨n, T, b, hT, ⟨hb⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject (F.obj S)
+  obtain ⟨n, T, b, hT, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose (F.obj S)
+  let e := e₀.symm
   choose X hX using fun i => hsurj (T i)
   have hFX : ∀ i, ¬IsZero (X i) := fun i h =>
     have := hT i
@@ -117,8 +120,10 @@ theorem simple_map (S : A) [Simple S] : Simple (F.obj S) := by
 theorem full_of_isoClasses [IsAlgClosed k] [F.Linear k] : F.Full := by
   have := hA.1
   refine ⟨fun {X Y} f => ?_⟩
-  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject X
-  obtain ⟨m, T, d, hT, ⟨hd⟩, ⟨u⟩⟩ := IsPresemisimple.isSemisimpleObject Y
+  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose X
+  let e := e₀.symm
+  obtain ⟨m, T, d, hT, ⟨hd⟩, ⟨u₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose Y
+  let u := u₀.symm
   have key : ∀ i j, ∃ t : S i ⟶ T j,
       F.map t = F.map (b.ι i ≫ e.hom) ≫ f ≫ F.map (u.inv ≫ d.π j) := fun i j => by
     have := hS i

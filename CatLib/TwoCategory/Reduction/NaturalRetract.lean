@@ -35,7 +35,8 @@ theorem exists_cover (h : IsFiniteSemisimple k B) (X : B) :
     ∃ (n : ℕ) (S : Fin n → B) (ι : ∀ a, S a ⟶ X) (π : ∀ a, X ⟶ S a),
       (∀ a, Simple (S a)) ∧ ∑ a, π a ≫ ι a = 𝟙 X := by
   have := h.1
-  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject X
+  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose X
+  let e := e₀.symm
   exact SemisimpleAbelian.exists_cover_of_bicone (fun Z : B => Simple Z) b hb e.symm hS
 
 /-- Every morphism of a finite semisimple category has a generalised inverse. -/

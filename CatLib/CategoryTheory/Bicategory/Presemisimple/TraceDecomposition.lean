@@ -6,7 +6,7 @@ module
 /-
 Traces of operators on spaces of morphisms into or out of a decomposed object.
 -/
-public import CatLib.CategoryTheory.Bicategory.Presemisimple.SimpleFactor
+public import CatLib.CategoryTheory.Linear.Semisimple
 public import Mathlib.CategoryTheory.Linear.Basic
 public import Mathlib.LinearAlgebra.Trace
 
@@ -57,10 +57,11 @@ variable {ι : Type u₁} {s : ι → C} {u : C}
 
 /-- An object of a category whose objects are finite direct sums of simple objects decomposes
 into members of a family that meets every class of simple objects. -/
-protected theorem nonempty [IsPresemisimple C]
+protected theorem nonempty [CatLib.HasSchurDecomposition C]
     (hsurj : ∀ g : C, Simple g → ∃ i, Nonempty (g ≅ s i)) (u : C) :
     Nonempty (SimpleDecomposition s u) := by
-  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject u
+  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose u
+  let e := e₀.symm
   choose r φ using fun j => hsurj (S j) (hS j)
   refine ⟨{
     n := n
@@ -76,7 +77,7 @@ protected theorem nonempty [IsPresemisimple C]
       rw [← Preadditive.comp_sum, ← Preadditive.sum_comp, IsBilimit.total hb]
       simp
 
-variable {k : Type w} [Field k] [Linear k C] [IsPresemisimple C]
+variable {k : Type w} [Field k] [Linear k C] [CatLib.HasSchurDecomposition C]
 
 /-- A morphism between members of different kinds is zero. -/
 theorem eq_zero_of_ne (hs : ∀ i, Simple (s i)) (hinj : ∀ i l, Nonempty (s i ≅ s l) → i = l)
@@ -84,7 +85,7 @@ theorem eq_zero_of_ne (hs : ∀ i, Simple (s i)) (hinj : ∀ i l, Nonempty (s i 
   have := hs i
   have := hs l
   by_contra hf
-  have := IsPresemisimple.isIso_of_simple hf
+  have := CatLib.HasSchurDecomposition.isIso_of_ne_zero inferInstance inferInstance hf
   exact h (hinj i l ⟨asIso f⟩)
 
 /-- The trace of an operator on the morphisms from `u` to a member is the sum over the summands

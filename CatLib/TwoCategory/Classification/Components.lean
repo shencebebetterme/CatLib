@@ -7,7 +7,7 @@ module
 Simple objects and components of finite semisimple 2-categories.
 -/
 public import CatLib.CategoryTheory.Bicategory.DirectSum.ZeroComposite
-public import CatLib.CategoryTheory.Bicategory.Presemisimple.SimpleFactor
+public import CatLib.CategoryTheory.Linear.Semisimple
 public import CatLib.CategoryTheory.Bicategory.HomModule.Condensed
 
 @[expose] public section
@@ -27,13 +27,13 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 theorem isZero_of_retract {X Y : C} (h : Retract X Y) (hY : IsZero Y) : IsZero X := by
   rw [IsZero.iff_id_eq_zero, ← h.retract, hY.eq_zero_of_tgt h.i, zero_comp]
 
-variable [IsPresemisimple C]
+variable [CatLib.HasSchurDecomposition C]
 
 /-- In a semisimple category a nonzero morphism out of a simple object has a retraction. -/
 theorem exists_retraction_of_simple {X S : C} [Simple S] {f : S ⟶ X} (hf : f ≠ 0) :
     ∃ r : X ⟶ S, f ≫ r = 𝟙 S := by
-  obtain ⟨T, hT, p, hp⟩ := IsPresemisimple.exists_comp_simple_ne_zero hf
-  have := IsPresemisimple.isIso_of_simple hp
+  obtain ⟨T, hT, ⟨_, p, _⟩, hp⟩ := CatLib.HasSimpleBiproducts.exists_simple_retract_of_comp_ne_zero hf
+  have := CatLib.HasSchurDecomposition.isIso_of_ne_zero inferInstance inferInstance hp
   exact ⟨p ≫ inv (f ≫ p), by rw [← Category.assoc]; simp⟩
 
 end Category
@@ -156,7 +156,8 @@ theorem exists_simple_split [IsAlgClosed k] {X : B} {p : X ⟶ X} [Simple p]
 /-- Every object of a finite semisimple 2-category is a direct sum of simple objects. -/
 theorem exists_simpleSummands [IsAlgClosed k] (X : B) : Nonempty (SimpleSummands X) := by
   have := (hB.isFiniteSemisimple X X).1
-  obtain ⟨n, p, b, hp, ⟨hb⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject (𝟙 X)
+  obtain ⟨n, p, b, hp, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose (𝟙 X)
+  let e := e₀.symm
   have hsplit (i : Fin n) : ∃ (c : B) (ι : c ⟶ X) (ρ : X ⟶ c), Simple (𝟙 c) ∧
       Nonempty (ι ≫ ρ ≅ 𝟙 c) ∧ Nonempty (ρ ≫ ι ≅ p i) :=
     haveI := hp i

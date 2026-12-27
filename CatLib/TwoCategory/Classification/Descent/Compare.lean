@@ -125,7 +125,7 @@ theorem map_bijective_of_cover {x y : X.toGrayCat.hom 0 0} (f g : x ⟶ y) :
 
 /-- The simple 1-morphisms between its values are summands of values. -/
 theorem exists_retract_map_of_cover [IsAlgClosed k] [AdmitsMultifusion k E] {x y : X.toGrayCat.hom 0 0}
-    [IsPresemisimple (Ψ.functor.obj 0 0 x ⟶ Ψ.functor.obj 0 0 y)]
+    [CatLib.HasSchurDecomposition (Ψ.functor.obj 0 0 x ⟶ Ψ.functor.obj 0 0 y)]
     (v : Ψ.functor.obj 0 0 x ⟶ Ψ.functor.obj 0 0 y) [Simple v] :
     ∃ f : x ⟶ y, Nonempty (Retract v (((Ψ.functor.fn 0 0).map x y).obj f)) := by
   have : ∀ a b : (VecG.superVec k), Module.Finite k (a ⟶ b) := AdmitsLocallyFinite.finite_hom (k := k)
@@ -186,7 +186,8 @@ theorem isWeakEquivalence_of_isBaseChange [IsAlgClosed k] [CharZero k] [AdmitsMu
     have h₄ := (hs.isFiniteSemisimple x y).1
     have h₅ := (hs'.isFiniteSemisimple (Ψ.functor.obj 0 0 x) (Ψ.functor.obj 0 0 y)).1
     refine { essSurj := Functor.essSurj_of_sum_comp_eq_id _ fun v => ?_ }
-    obtain ⟨m, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject v
+    obtain ⟨m, S, b, hS, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose v
+    let e := e₀.symm
     choose W hW using fun q => exists_retract_map_of_cover hε hr hΦ hΨ (S q)
     refine ⟨Fin m, inferInstance, W, fun q => e.inv ≫ b.π q ≫ (hW q).some.i,
       fun q => (hW q).some.r ≫ b.ι q ≫ e.hom, ?_⟩

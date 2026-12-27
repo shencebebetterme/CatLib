@@ -32,34 +32,6 @@ namespace CatLib.HigherCategory.MultifusionClassification.WittInvertible
 
 variable {k : Type w} [Field k]
 
-/-- A nonzero morphism between simple objects of a presemisimple category is invertible. -/
-theorem isIso_of_ne_zero {C : Type*} [Category C] [Preadditive C] [IsPresemisimple C] {X Y : C}
-    [Simple X] [Simple Y] {f : X ⟶ Y} (hf : f ≠ 0) : IsIso f := by
-  have : Mono f := Preadditive.mono_of_cancel_zero f fun {W} g hg => by
-    obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject W
-    have h0 : e.hom ≫ g = 0 := hb.isColimit.hom_ext fun ⟨t⟩ => by
-      have := hS t
-      by_contra ht
-      refine IsPresemisimple.comp_ne_zero (f := b.ι t ≫ e.hom ≫ g)
-        (fun h' => ht (h'.trans Limits.comp_zero.symm)) hf ?_
-      rw [Category.assoc, Category.assoc, hg, comp_zero, comp_zero]
-    rw [← e.inv_hom_id_assoc g, h0, comp_zero]
-  exact isIso_of_mono_of_nonzero hf
-
-/-- A nonzero morphism out of a simple object of a presemisimple category is a split
-monomorphism. -/
-theorem exists_retraction_of_simple {C : Type*} [Category C] [Preadditive C] [IsPresemisimple C]
-    {S X : C} [Simple S] {f : S ⟶ X} (hf : f ≠ 0) : ∃ r : X ⟶ S, f ≫ r = 𝟙 S := by
-  obtain ⟨n, T, b, hT, ⟨hb⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject X
-  obtain ⟨t, ht⟩ : ∃ t, f ≫ e.inv ≫ b.π t ≠ 0 := by
-    by_contra! hall
-    have h0 : f ≫ e.inv = 0 := hb.isLimit.hom_ext fun ⟨t⟩ => by simpa using hall t
-    exact hf (by rw [← Category.comp_id f, ← e.inv_hom_id, reassoc_of% h0, zero_comp])
-  have := hT t
-  have := isIso_of_ne_zero ht
-  exact ⟨e.inv ≫ b.π t ≫ inv (f ≫ e.inv ≫ b.π t), by
-    simpa only [Category.assoc] using IsIso.hom_inv_id (f ≫ e.inv ≫ b.π t)⟩
-
 variable {B : LinearTwoCat.{w, u} k}
 
 /-- A left adjoint is zero against a 1-morphism when the unit is zero against it. -/
@@ -88,7 +60,8 @@ theorem generates_of_detectedBy (hss : ∀ a b : B, IsSemisimpleCategory (a ⟶ 
     (hp : B.DetectedBy p) : B.Generates p := by
   intro y
   have := hss y y
-  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject (𝟙 y)
+  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose (𝟙 y)
+  let e := e₀.symm
   have key : ∀ t, ∃ (a : α) (f : y ⟶ p a) (g : p a ⟶ y) (s : 𝟙 y ⟶ f ≫ g)
       (r : f ≫ g ⟶ 𝟙 y), s ≫ r = e.inv ≫ b.π t ≫ b.ι t ≫ e.hom := by
     intro t
@@ -100,7 +73,7 @@ theorem generates_of_detectedBy (hss : ∀ a b : B, IsSemisimpleCategory (a ⟶ 
     have hφ : (ρ_ (S t)).inv ≫ S t ◁ A.unit ≠ 0 := fun h0 => hf <|
       isZero_comp_of_whiskerLeft_unit (S t) A (by
         rw [← (ρ_ (S t)).hom_inv_id_assoc (S t ◁ A.unit), h0, comp_zero])
-    obtain ⟨ret, hret⟩ := exists_retraction_of_simple hφ
+    obtain ⟨ret, hret⟩ := CatLib.HasSchurDecomposition.exists_retraction_of_simple hφ
     let inc : S t ⟶ 𝟙 y := b.ι t ≫ e.hom
     let pr : 𝟙 y ⟶ S t := e.inv ≫ b.π t
     refine ⟨a, f, g, pr ≫ ((ρ_ (S t)).inv ≫ S t ◁ A.unit) ≫ inc ▷ (f ≫ g) ≫ (λ_ _).hom,

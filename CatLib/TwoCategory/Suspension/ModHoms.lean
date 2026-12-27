@@ -40,12 +40,8 @@ theorem CatLib.TensorCategory.linearIsFiniteSemisimple_of_isFiniteAbelian (k : T
   obtain ⟨n, S, -, hall⟩ := CatLib.AdmitsFiniteAbelian.simple_representatives (k := k) (C := C)
   refine ⟨?_, CatLib.AdmitsLocallyFinite.finite_hom, Finset.univ.image S, fun T hT => ?_⟩
   · exact
-      { isSemisimpleObject := fun X => by
-          obtain ⟨m, T, b, hT, hb, ⟨e⟩⟩ := CatLib.HasSimpleBiproducts.decompose X
-          exact ⟨m, T, b, hT, hb, ⟨e.symm⟩⟩
-        comp_ne_zero := fun {X Y Z} _ _ _ {f g} hf hg h => hg (by
-          have := isIso_of_hom_simple hf
-          rwa [← cancel_epi f, comp_zero])
+      { toHasSchurDecomposition := CatLib.HasSchurDecomposition.ofAbelian
+          (fun X => (CatLib.hasSimpleBiproduct_iff X).mp (CatLib.HasSimpleBiproducts.decompose X))
         out := fun n => (HasFiniteBiproducts.of_hasFiniteProducts (C := C)).out n
         idempotents_split := IsIdempotentComplete.idempotents_split }
   · obtain ⟨i, hi⟩ := hall T hT

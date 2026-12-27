@@ -46,12 +46,7 @@ variable (k : Type*) [Field k]
 theorem finiteSemisimple (C : Type*) [Category C] [Abelian C] [Linear k C]
     [FiniteAbelianCategory k C] (h : ∀ X : C, IsFiniteSemisimple X) :
     CategoryTheory.IsFiniteSemisimpleCategory C k where
-  isSemisimpleObject M := by
-    obtain ⟨n, S, hS, ⟨e⟩⟩ := h M
-    exact ⟨n, S, biproduct.bicone S, hS, ⟨biproduct.isBilimit S⟩, ⟨e.symm⟩⟩
-  comp_ne_zero {K L M} _ _ _ {f g} hf hg := by
-    let := isIso_of_hom_simple hf
-    exact fun e => hg ((cancel_epi f).mp (e.trans (comp_zero ..).symm))
+  toHasSchurDecomposition := HasSchurDecomposition.ofAbelian h
   toHasFiniteBiproducts := inferInstance
   toIsIdempotentComplete := inferInstance
   finiteDimensional_hom := LocallyFinite.hom_finite (k := k)

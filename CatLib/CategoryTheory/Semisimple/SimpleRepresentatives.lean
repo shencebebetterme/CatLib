@@ -8,7 +8,7 @@ Representatives of the simple objects of a finite semisimple category over an al
 closed field.
 -/
 public import CatLib.CategoryTheory.Bicategory.Presemisimple.EndSimple
-public import CatLib.CategoryTheory.Bicategory.Presemisimple.SimpleFactor
+public import CatLib.CategoryTheory.Linear.Semisimple
 public import CatLib.CategoryTheory.Semisimple.Completeness
 
 @[expose] public section
@@ -44,7 +44,7 @@ theorem IsFiniteSemisimpleCategory.exists_homOrthogonal_family (k : Type w) [Fie
     refine ⟨fun f g => ?_⟩
     have h : ∀ f : x.1.out ⟶ y.1.out, f = 0 := fun f => by
       by_contra hf
-      have := IsPresemisimple.isIso_of_simple hf
+      have := CatLib.HasSchurDecomposition.isIso_of_ne_zero inferInstance inferInstance hf
       exact hxy (Subtype.ext ((Quotient.out_eq x.1).symm.trans
         ((Quotient.sound (show (isIsomorphicSetoid C).r _ _ from ⟨asIso f⟩)).trans (Quotient.out_eq y.1))))
     rw [h f, h g]
@@ -56,7 +56,8 @@ theorem IsFiniteSemisimpleCategory.exists_homOrthogonal_family (k : Type w) [Fie
     obtain ⟨c, hc⟩ := (bijective_algebraMap_end_of_simple k x.1.out).surjective (End.of f)
     rw [Algebra.algebraMap_eq_smul_one] at hc
     exact ⟨c, congrArg End.asHom hc.symm⟩
-  · obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject A
+  · obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose A
+    let e := e₀.symm
     have hrep : ∀ i, Nonempty ((⟦S i⟧ : Quotient (isIsomorphicSetoid C)).out ≅ S i) := fun i =>
       Quotient.mk_out (s := isIsomorphicSetoid C) (S i)
     let σ : ∀ i, (⟦S i⟧ : Quotient (isIsomorphicSetoid C)).out ≅ S i := fun i => (hrep i).some

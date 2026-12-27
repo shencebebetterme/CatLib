@@ -5,7 +5,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 module
 public import CatLib.TwoCategory.Gray.ActionPasting
 public import CatLib.CategoryTheory.Bicategory.PlanarTraceCyclic
-public import CatLib.CategoryTheory.Bicategory.Presemisimple.SimpleFactor
+public import CatLib.CategoryTheory.Linear.Semisimple
 public import CatLib.TwoCategory.Gray.FoldEquivalence
 public import CatLib.CategoryTheory.Bicategory.SameComponent
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
@@ -73,8 +73,8 @@ theorem rightTrace_id_ne_zero {Y : B} (g : Y ⟶ M.tensorUnit)
   have hη : η ≠ 0 := fun h0 => (P.adj (P.dual g)).unit_ne_zero hg0' (by
     simpa [η] using congrArg
       (· ≫ eqToHom (congrArg (P.dual g ≫ ·) (P.dual_dual g)).symm) h0)
-  obtain ⟨S, hS, p, hp⟩ := CategoryTheory.IsPresemisimple.exists_comp_simple_ne_zero hη
-  have := CategoryTheory.IsPresemisimple.isIso_of_simple hp
+  obtain ⟨S, hS, ⟨_, p, _⟩, hp⟩ := CatLib.HasSimpleBiproducts.exists_simple_retract_of_comp_ne_zero hη
+  have := CatLib.HasSchurDecomposition.isIso_of_ne_zero inferInstance inferInstance hp
   -- a left inverse of `η`
   let y : P.dual g ≫ g ⟶ 𝟙 M.tensorUnit := p ≫ inv (η ≫ p)
   have hy : η ≫ y = 𝟙 _ := by rw [← Category.assoc, IsIso.hom_inv_id]
@@ -133,9 +133,9 @@ theorem eq_zero_of_tracePairing_left {A X : B} (f g : A ⟶ X) (α : f ⟶ g)
     (hα : ∀ β : g ⟶ f, h.tracePairing V f g α β = 0) : α = 0 := by
   have := (h.isFiniteSemisimpleCategory A X).toIsSemisimpleCategory
   by_contra hne
-  obtain ⟨S, hS, ι, hι⟩ := CategoryTheory.IsPresemisimple.exists_simple_comp_ne_zero hne
-  obtain ⟨T, hT, p, hp⟩ := CategoryTheory.IsPresemisimple.exists_comp_simple_ne_zero hι
-  have := CategoryTheory.IsPresemisimple.isIso_of_simple hp
+  obtain ⟨S, hS, ⟨ι, _, _⟩, hι⟩ := CatLib.HasSimpleBiproducts.exists_simple_retract_comp_ne_zero hne
+  obtain ⟨T, hT, ⟨_, p, _⟩, hp⟩ := CatLib.HasSimpleBiproducts.exists_simple_retract_of_comp_ne_zero hι
+  have := CatLib.HasSchurDecomposition.isIso_of_ne_zero inferInstance inferInstance hp
   refine h.dim_ne_zero V S ?_
   have h1 := hα (p ≫ inv ((ι ≫ α) ≫ p) ≫ ι)
   rw [h.tracePairing_comm V] at h1

@@ -39,16 +39,7 @@ variable {k : Type w} [Field k] {C : Type u₁} [Category.{v₁} C] [Preadditive
 theorem isIso_of_ne_zero (h : IsFiniteSemisimple k C) {S T : C} [Simple S] [Simple T]
     {t : S ⟶ T} (ht : t ≠ 0) : IsIso t := by
   have := h.1
-  have hm : Mono t := Preadditive.mono_of_cancel_zero t fun {X} u hu => by
-    obtain ⟨n, A, b, hA, ⟨hb⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject X
-    have h0 : e.hom ≫ u = 0 := by
-      refine SemisimpleAbelian.eq_zero_of_forall_ι_comp b.ι b.π (IsBilimit.total hb) _ fun j => ?_
-      have := hA j
-      by_contra hne
-      exact IsPresemisimple.comp_ne_zero hne ht
-        (by rw [Category.assoc, Category.assoc, hu, comp_zero, comp_zero])
-    rwa [← cancel_epi e.hom, comp_zero]
-  exact isIso_of_mono_of_nonzero ht
+  exact HasSchurDecomposition.isIso_of_ne_zero ‹_› ‹_› ht
 
 end Linear.IsFiniteSemisimple
 
@@ -135,7 +126,8 @@ theorem isIso_of_ne_zero {S T : HomCat a b} (hS : Simple S.hom) (hT : Simple T.h
 theorem exists_decomposition (X : HomCat a b) : ∃ (n : ℕ) (S : Fin n → HomCat a b) (c : Bicone S),
     (∀ i, Simple (S i).hom) ∧ Nonempty c.IsBilimit ∧ Nonempty (X ≅ c.pt) := by
   have := h.1
-  obtain ⟨n, S, c, hS, ⟨hc⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject X.hom
+  obtain ⟨n, S, c, hS, ⟨hc⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose X.hom
+  let e := e₀.symm
   obtain ⟨d, hd, hd'⟩ := exists_bicone (S := fun i => HomCat.of (S i)) c hc
   refine ⟨n, fun i => ⟨S i⟩, d, hS, hd', ⟨?_ ≪≫ eqToIso hd.symm⟩⟩
   exact { hom := e.inv, inv := e.hom, hom_inv_id := e.inv_hom_id, inv_hom_id := e.hom_inv_id }

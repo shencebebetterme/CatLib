@@ -138,8 +138,10 @@ theorem SameComponent.trans (hC : Presemisimple k C) (h₁ : SameComponent X Y)
   -- but `ε_f` and `η_g` are non-zero 2-morphisms to and from the simple 1-morphism `𝟙 Y`
   have hY : Simple (𝟙 Y.1) := hC.simple_id_of_isSimple Y.2
   have hss := IsLocallySemisimple.isSemisimpleCategory (B := C) Y.1 Y.1
-  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := hss.toIsPresemisimple.isSemisimpleObject (r ≫ f)
-  obtain ⟨m, T, b', hT, ⟨hb'⟩, ⟨e'⟩⟩ := hss.toIsPresemisimple.isSemisimpleObject (g ≫ s)
+  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose (r ≫ f)
+  let e := e₀.symm
+  obtain ⟨m, T, b', hT, ⟨hb'⟩, ⟨e'₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose (g ≫ s)
+  let e' := e'₀.symm
   have hε : e.hom ≫ adjf.counit ≠ 0 := fun h0 =>
     adjf.counit_ne_zero hf (by simpa using congrArg (e.inv ≫ ·) h0)
   have hη : adjg.unit ≫ e'.inv ≠ 0 := fun h0 =>
@@ -158,7 +160,7 @@ theorem SameComponent.trans (hC : Presemisimple k C) (h₁ : SameComponent X Y)
     exact Finset.sum_eq_zero fun l _ => by rw [← Category.assoc, hc l, zero_comp]
   have hS' := hS i
   have hT' := hT j
-  apply hss.toIsPresemisimple.comp_ne_zero hi hj
+  apply CatLib.HasSchurDecomposition.comp_ne_zero hi hj
   simp only [Category.assoc]
   rw [reassoc_of% hzero, zero_comp, comp_zero, comp_zero]
 

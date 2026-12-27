@@ -97,8 +97,8 @@ variable [hC : IsFinitePresemisimple k C] [IsAlgClosed k] {A B D : C}
 omit [IsAlgClosed k] in
 include hC in
 /-- The categories of 1-morphisms are semisimple. -/
-theorem isPresemisimple_hom (a b : C) : IsPresemisimple (a ⟶ b) :=
-  (hC.isFiniteSemisimple a b).1.toIsPresemisimple
+theorem isPresemisimple_hom (a b : C) : CatLib.HasSchurDecomposition (a ⟶ b) :=
+  (hC.isFiniteSemisimple a b).1.toHasSchurDecomposition
 
 include hC in
 /-- Every 2-endomorphism of a simple 1-morphism is a scalar. -/
@@ -128,8 +128,8 @@ theorem exists_biadjunction (hA : IsSimple A) (f : A ⟶ B) [Simple f] :
   obtain ⟨⟨g, adj⟩⟩ := (hC.presemisimple.isLeftAdjoint f).nonempty
   obtain ⟨⟨h, adj'⟩⟩ := (hC.presemisimple.isLeftAdjoint g).nonempty
   have hf : ¬IsZero f := fun hz => id_nonzero f (hz.eq_of_src _ _)
-  obtain ⟨S, hS, p, hp⟩ := IsPresemisimple.exists_comp_simple_ne_zero (adj.unit_ne_zero hf)
-  have := IsPresemisimple.isIso_of_simple hp
+  obtain ⟨S, hS, ⟨_, p, _⟩, hp⟩ := CatLib.HasSimpleBiproducts.exists_simple_retract_of_comp_ne_zero (adj.unit_ne_zero hf)
+  have := CatLib.HasSchurDecomposition.isIso_of_ne_zero inferInstance inferInstance hp
   let y : f ≫ g ⟶ 𝟙 A := p ≫ inv (adj.unit ≫ p)
   have hy : adj.unit ≫ y = 𝟙 _ := by rw [← Category.assoc, IsIso.hom_inv_id]
   let φ : f ⟶ h := adj'.homEquiv₂ y ≫ (λ_ h).hom
@@ -140,8 +140,8 @@ theorem exists_biadjunction (hA : IsSimple A) (f : A ⟶ B) [Simple f] :
     have h2 : y = adj'.homEquiv₂.symm 0 := by rw [← h1, Equiv.symm_apply_apply]
     rw [← hy, h2, Adjunction.homEquiv₂_symm_apply, IsLocallyAdditive.zero_whiskerRight,
       zero_comp, comp_zero]
-  obtain ⟨T, hT, q, hq⟩ := IsPresemisimple.exists_comp_simple_ne_zero hφ
-  have := IsPresemisimple.isIso_of_simple hq
+  obtain ⟨T, hT, ⟨_, q, _⟩, hq⟩ := CatLib.HasSimpleBiproducts.exists_simple_retract_of_comp_ne_zero hφ
+  have := CatLib.HasSchurDecomposition.isIso_of_ne_zero inferInstance inferInstance hq
   let ψ : h ⟶ f := q ≫ inv (φ ≫ q)
   have hψ : φ ≫ ψ = 𝟙 f := by rw [← Category.assoc, IsIso.hom_inv_id]
   obtain ⟨c, hc⟩ : ∃ c : k, ψ ≫ φ = c • 𝟙 h := by
@@ -194,9 +194,9 @@ theorem sourceLoop_ne_zero (hA : IsSimple A) {f : A ⟶ B} {g : B ⟶ A} [Simple
   have := isPresemisimple_hom (k := k) A A
   have := hC.presemisimple.simple_id_of_isSimple hA
   have hf : ¬IsZero f := fun hz => id_nonzero f (hz.eq_of_src _ _)
-  obtain ⟨S, hS, p, hp⟩ :=
-    IsPresemisimple.exists_comp_simple_ne_zero (β.rightAdj.unit_ne_zero hf)
-  have := IsPresemisimple.isIso_of_simple hp
+  obtain ⟨S, hS, ⟨_, p, _⟩, hp⟩ :=
+    CatLib.HasSimpleBiproducts.exists_simple_retract_of_comp_ne_zero (β.rightAdj.unit_ne_zero hf)
+  have := CatLib.HasSchurDecomposition.isIso_of_ne_zero inferInstance inferInstance hp
   let y : f ≫ g ⟶ 𝟙 A := p ≫ inv (β.rightAdj.unit ≫ p)
   have hy : β.rightAdj.unit ≫ y = 𝟙 _ := by rw [← Category.assoc, IsIso.hom_inv_id]
   let e := β.leftAdj.homEquiv₂ (g := f) (h := 𝟙 A)
@@ -483,10 +483,10 @@ theorem simple_of_biadjunction {f : A ⟶ B} {g : B ⟶ A} [Simple f] (δ : Biad
   have := isPresemisimple_hom (k := k) A B
   have hne : 𝟙 g ≠ 0 := fun h0 => δ.rightAdj.not_isZero_right
     (fun hz => id_nonzero f (hz.eq_of_src _ _)) ((IsZero.iff_id_eq_zero g).2 h0)
-  obtain ⟨S, hS, p, hp⟩ := IsPresemisimple.exists_comp_simple_ne_zero hne
+  obtain ⟨S, hS, ⟨_, p, _⟩, hp⟩ := CatLib.HasSimpleBiproducts.exists_simple_retract_of_comp_ne_zero hne
   rw [Category.id_comp] at hp
-  obtain ⟨T, hT, ι, hι⟩ := IsPresemisimple.exists_simple_comp_ne_zero hp
-  have := IsPresemisimple.isIso_of_simple hι
+  obtain ⟨T, hT, ⟨ι, _, _⟩, hι⟩ := CatLib.HasSimpleBiproducts.exists_simple_retract_comp_ne_zero hp
+  have := CatLib.HasSchurDecomposition.isIso_of_ne_zero inferInstance inferInstance hι
   let q : S ⟶ g := inv (ι ≫ p) ≫ ι
   have hq : q ≫ p = 𝟙 S := by rw [Category.assoc, IsIso.inv_hom_id]
   obtain ⟨c, hc⟩ : ∃ c : k, p ≫ q = c • 𝟙 g := by
@@ -551,8 +551,8 @@ theorem homDim_eq_of_sameComponent {X Y Z : {X : C // IsSimple X}} (hXY : SameCo
     obtain ⟨f, hf⟩ := hXY
     have := hC.presemisimple.isLocallySemisimple
     have := isPresemisimple_hom (k := k) X.1 Y.1
-    obtain ⟨S, hS, ι, -⟩ := IsPresemisimple.exists_simple_comp_ne_zero
-      (α := 𝟙 f) (fun h0 => hf ((IsZero.iff_id_eq_zero f).2 h0))
+    obtain ⟨S, hS, ⟨ι, _, _⟩, -⟩ := CatLib.HasSimpleBiproducts.exists_simple_retract_comp_ne_zero
+      (f := 𝟙 f) (fun h0 => hf ((IsZero.iff_id_eq_zero f).2 h0))
     exact homDim_eq_of_simple X.2 Y.2 W.2 S
   calc homDim k Y.1 Z.1 = homDim k X.1 Z.1 := key hXY Z
     _ = homDim k Z.1 X.1 := homDim_comm X.2 Z.2

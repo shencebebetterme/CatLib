@@ -49,7 +49,8 @@ theorem Linear.IsFiniteSemisimple.exists_family (h : Linear.IsFiniteSemisimple k
   let t := s.filter fun S => Simple S
   refine ⟨Fin t.card, inferInstance, fun j => (t.equivFin.symm j).1,
     fun j => (Finset.mem_filter.1 (t.equivFin.symm j).2).2, fun X => ?_⟩
-  obtain ⟨n, A, b, hA, ⟨hb⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject X
+  obtain ⟨n, A, b, hA, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose X
+  let e := e₀.symm
   have hmem : ∀ i, ∃ T ∈ t, Nonempty (A i ≅ T) := fun i => by
     obtain ⟨T, hT, ⟨f⟩⟩ := hs (A i) (hA i)
     have := hA i
@@ -166,7 +167,8 @@ theorem exists_orthogonal_retracts [Simple l] (Q : a ⟶ a) :
       Module.finrank k (Q ≫ l ⟶ l) ≤ Fintype.card α := by
   classical
   have := (hB a b).1
-  obtain ⟨n, A, c, hA, ⟨hc⟩, ⟨e⟩⟩ := IsPresemisimple.isSemisimpleObject (Q ≫ l)
+  obtain ⟨n, A, c, hA, ⟨hc⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose (Q ≫ l)
+  let e := e₀.symm
   let α := {i : Fin n // Nonempty (A i ≅ l)}
   let φ : ∀ i : α, A i ≅ l := fun i => i.2.some
   let πl : α → (Q ≫ l ⟶ l) := fun i => e.inv ≫ c.π i ≫ (φ i).hom
