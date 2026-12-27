@@ -3,7 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TwoCategory.Reduction.NaturalRetract
+public import CatLib.CategoryTheory.Bicategory.Linear.FiniteSemisimpleTwoCategory
+public import CatLib.CategoryTheory.Semisimple.NaturalRetract
 
 @[expose] public section
 /-!

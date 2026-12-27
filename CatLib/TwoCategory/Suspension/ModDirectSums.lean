@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Semisimple.Product
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
 public import CatLib.CategoryTheory.Semisimple.Abelian.Indecomposable
 public import CatLib.CategoryTheory.Semisimple.Abelian.Fusion
@@ -38,27 +39,7 @@ variable {k : Type w} [Field k] {A : Type u₁} [Category.{v₁} A] [Preadditive
   [MonoidalCategory A] [MonoidalPreadditive A] [MonoidalLinear k A]
   (M N : SemisimpleModuleCat.{v, u} k A)
 
-/-- The product of two module categories is preadditive coordinatewise. -/
-@[reducible]
-def prodPreadditive : Preadditive (M.carrier × N.carrier) where
-  homGroup X Y := inferInstanceAs (AddCommGroup ((X.1 ⟶ Y.1) × (X.2 ⟶ Y.2)))
-  add_comp _ _ _ f f' g := Prod.ext (Preadditive.add_comp _ _ _ f.1 f'.1 g.1)
-    (Preadditive.add_comp _ _ _ f.2 f'.2 g.2)
-  comp_add _ _ _ f g g' := Prod.ext (Preadditive.comp_add _ _ _ f.1 g.1 g'.1)
-    (Preadditive.comp_add _ _ _ f.2 g.2 g'.2)
-
-attribute [local instance] prodPreadditive
-
-/-- The product of two module categories is linear coordinatewise. -/
-@[reducible]
-def prodLinear : Linear k (M.carrier × N.carrier) where
-  homModule X Y := inferInstanceAs (Module k ((X.1 ⟶ Y.1) × (X.2 ⟶ Y.2)))
-  smul_comp _ _ _ r f g := Prod.ext (Linear.smul_comp _ _ _ r f.1 g.1)
-    (Linear.smul_comp _ _ _ r f.2 g.2)
-  comp_smul _ _ _ f r g := Prod.ext (Linear.comp_smul _ _ _ f.1 r g.1)
-    (Linear.comp_smul _ _ _ f.2 r g.2)
-
-attribute [local instance] prodLinear
+open scoped CatLib.AbelianProduct
 
 /-- The coordinatewise action on the product of two module categories. -/
 @[reducible]
@@ -96,81 +77,13 @@ theorem hasZeroObject_carrier : Limits.HasZeroObject M.carrier := by
   let a : Abelian M.carrier := CatLib.AdmitsLocallyFinite.toAbelian k M.carrier
   infer_instance
 
-/-- A finite semisimple module category has finite biproducts. -/
-theorem hasFiniteBiproducts_carrier : HasFiniteBiproducts M.carrier :=
-  CatLib.AdmitsLocallyFinite.hasFiniteBiproducts k M.carrier
-
-/-- Every nonzero object receives a nonzero map from one of finitely many simple objects. -/
-theorem exists_simple_family : ∃ (n : ℕ) (S : Fin n → M.carrier),
-    ∀ X : M.carrier, 𝟙 X ≠ 0 → ∃ (i : Fin n) (f : S i ⟶ X), f ≠ 0 := by
-  obtain ⟨n, S, -, hall⟩ := CatLib.AdmitsFiniteAbelian.simple_representatives (k := k) (C := M.carrier)
-  refine ⟨n, S, fun X hX => ?_⟩
-  obtain ⟨l, T, b, hT, ⟨hb⟩, ⟨e⟩⟩ := CatLib.HasSimpleBiproducts.decompose X
-  obtain ⟨j, hj⟩ : ∃ j, b.ι j ≠ 0 := by
-    by_contra! h
-    have h0 : 𝟙 b.pt = 0 := (IsBilimit.total hb).symm.trans
-      (Finset.sum_eq_zero fun j _ => by rw [h j, comp_zero])
-    exact hX (by rw [← e.hom_inv_id, ← Category.id_comp e.inv, h0, zero_comp, comp_zero])
-  obtain ⟨i, ⟨f⟩⟩ := hall (T j) (hT j)
-  exact ⟨i, f.inv ≫ b.ι j ≫ e.inv, by simpa [Preadditive.IsIso.comp_left_eq_zero] using hj⟩
-
-open ZeroObject in
-/-- The product of two finite semisimple module categories is finite abelian and semisimple. -/
-theorem isFiniteAbelian_and_isSemisimple_prod :
-    CatLib.AdmitsFiniteAbelian k (M.carrier × N.carrier) ∧
-      CatLib.HasSimpleBiproducts (M.carrier × N.carrier) := by
-  have := hasFiniteBiproducts_carrier M
-  have := hasFiniteBiproducts_carrier N
-  have := hasZeroObject_carrier M
-  have := hasZeroObject_carrier N
-  have hicM := SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite k
-    (C := M.carrier)
-  have hicN := SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite k
-    (C := N.carrier)
-  have : HasFiniteBiproducts (M.carrier × N.carrier) := ⟨fun n => ⟨fun F => HasBiproduct.mk
-    ⟨{  pt := (⨁ fun j => (F j).1, ⨁ fun j => (F j).2)
-        π := fun j => (biproduct.π _ j, biproduct.π _ j)
-        ι := fun j => (biproduct.ι (fun j => (F j).1) j, biproduct.ι (fun j => (F j).2) j)
-        ι_π := fun j j' => by
-          by_cases h : j = j'
-          · subst h
-            rw [dite_eq_left rfl]
-            exact Prod.ext (biproduct.ι_π_self _ _) (biproduct.ι_π_self _ _)
-          · rw [dite_eq_right h]
-            exact Prod.ext (biproduct.ι_π_ne _ h) (biproduct.ι_π_ne _ h) },
-      isBilimitOfTotal _ (Prod.ext (Prod.fst_sum.trans biproduct.total)
-        (Prod.snd_sum.trans biproduct.total))⟩⟩⟩
-  have : IsIdempotentComplete (M.carrier × N.carrier) := ⟨fun X e he => by
-    obtain ⟨Z, i, p, h, h'⟩ := IsIdempotentComplete.idempotents_split X.1 e.1
-      (congrArg (fun t : X ⟶ X => t.1) he)
-    obtain ⟨W, j, q, g, g'⟩ := IsIdempotentComplete.idempotents_split X.2 e.2
-      (congrArg (fun t : X ⟶ X => t.2) he)
-    exact ⟨(Z, W), (i, j), (p, q), Prod.ext h g, Prod.ext h' g'⟩⟩
-  have hreg : ∀ {X Y : M.carrier × N.carrier} (f : X ⟶ Y), ∃ g : Y ⟶ X, f ≫ g ≫ f = f := by
-    intro X Y f
-    obtain ⟨g, hg⟩ := SemisimpleAbelian.exists_regular_of_isSemisimple k f.1
-    obtain ⟨g', hg'⟩ := SemisimpleAbelian.exists_regular_of_isSemisimple k f.2
-    exact ⟨(g, g'), Prod.ext hg hg'⟩
-  have hfin : ∀ X Y : M.carrier × N.carrier, Module.Finite k (X ⟶ Y) := fun X Y =>
-    have : Module.Finite k (X.1 ⟶ Y.1) := CatLib.AdmitsLocallyFinite.finite_hom _ _
-    have : Module.Finite k (X.2 ⟶ Y.2) := CatLib.AdmitsLocallyFinite.finite_hom _ _
-    inferInstanceAs (Module.Finite k ((X.1 ⟶ Y.1) × (X.2 ⟶ Y.2)))
-  obtain ⟨n, S, hS⟩ := exists_simple_family M
-  obtain ⟨m, T, hT⟩ := exists_simple_family N
-  refine ⟨SemisimpleAbelian.isFiniteAbelian_of_regular k hreg hfin
-    (Sum.elim (fun i => (S i, (0 : N.carrier))) fun j => ((0 : M.carrier), T j)) fun X hX => ?_,
-    SemisimpleAbelian.isSemisimple_of_regular k hreg fun X => hfin X X⟩
-  by_cases h : 𝟙 X.1 = 0
-  · obtain ⟨j, f, hf⟩ := hT X.2 fun h' => hX (Prod.ext h h')
-    exact ⟨.inr j, (0, f), fun h0 => hf (congrArg (fun t : _ ⟶ X => t.2) h0)⟩
-  · obtain ⟨i, f, hf⟩ := hS X.1 h
-    exact ⟨.inl i, (f, 0), fun h0 => hf (congrArg (fun t : _ ⟶ X => t.1) h0)⟩
-
 /-- The product of two finite semisimple module categories. -/
 abbrev prodObj : SemisimpleModuleCat.{v, u} k A where
   carrier := M.carrier × N.carrier
-  isFiniteAbelian := (isFiniteAbelian_and_isSemisimple_prod M N).1
-  isSemisimple := (isFiniteAbelian_and_isSemisimple_prod M N).2
+  isFiniteAbelian := ((Linear.IsFiniteSemisimple.of_admits k M.carrier).prod
+    (Linear.IsFiniteSemisimple.of_admits k N.carrier)).admitsFiniteAbelian
+  isSemisimple := ((Linear.IsFiniteSemisimple.of_admits k M.carrier).prod
+    (Linear.IsFiniteSemisimple.of_admits k N.carrier)).toHasSimpleBiproducts
   isLinearRightAction :=
     { add_actionHomLeft := fun f g a => Prod.ext
         (IsLinearRightAction.add_actionHomLeft (k := k) f.1 g.1 a)

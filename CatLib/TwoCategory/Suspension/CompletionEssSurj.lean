@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Condensation.Separable
 public import CatLib.CategoryTheory.Bicategory.IdempotentCompletion
 public import CatLib.CategoryTheory.Bicategory.Whitehead
 public import CatLib.TwoCategory.Reduction.MonadSplits
@@ -24,10 +25,10 @@ variable {B : Type u} [Bicategory.{w, v} B] [∀ a b : B, IsIdempotentComplete (
 omit [∀ a b : B, IsIdempotentComplete (a ⟶ b)] in
 /-- An adjunction whose monad is isomorphic to a monad, with the multiplications matching, is a
 splitting of that monad. -/
-theorem exists_monadSplitting_of_splitsThrough {a c : B} (p : a ⟶ a) [MonObj p]
+theorem SplitsThrough.separableSplitting {a c : B} (p : a ⟶ a) [m : MonObj p]
     (h : SplitsThrough p (monadMul p) c) :
-    ∃ (l : a ⟶ c) (r : c ⟶ a) (S : MonadSplitting p l r), IsSplitEpi S.adj.counit := by
+    Nonempty (SeparableSplitting m) := by
   obtain ⟨l, r, adj, ⟨s, hs⟩, ψ, hψ⟩ := h
-  exact ⟨l, r, ⟨adj, ψ, hψ⟩, IsSplitEpi.mk' ⟨s, hs⟩⟩
+  exact ⟨⟨c, l, r, ⟨adj, ψ, hψ⟩, ⟨s, hs⟩⟩⟩
 
 end CatLib.TwoCategory

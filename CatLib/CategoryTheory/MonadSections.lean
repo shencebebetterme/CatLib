@@ -134,3 +134,34 @@ theorem separable_iff_element : Nonempty (MonadSeparation T) ↔ Nonempty (Separ
   ⟨fun ⟨s⟩ => ⟨element s⟩,fun ⟨e⟩ => ⟨e.separation⟩⟩
 
 end CatLib.MonadAlgebras
+
+namespace CatLib.MonadSeparation
+open CategoryTheory
+universe u v
+
+section
+variable {C : Type u} [Category.{v} C] {T : Monad C} (s : MonadSeparation T)
+
+/-- The algebra maps `R ⟶ T.free.obj R.A` are natural in `R`. -/
+def counitSection : 𝟭 T.Algebra ⟶ T.forget ⋙ T.free where
+  app R := (s.freeRetract R).i
+  naturality {R S} f := by
+    apply Monad.Algebra.Hom.ext
+    exact s.liftMap_naturality R f
+
+/-- The free–forgetful counit has section `s.counitSection`, so that
+`s.counitSection ≫ T.adj.counit = 𝟙 _`. -/
+@[reassoc (attr := simp)]
+theorem counitSection_counit : s.counitSection ≫ T.adj.counit = 𝟙 _ := by
+  apply NatTrans.ext
+  funext R
+  have h : T.adj.counit.app R = (s.freeRetract R).r := by
+    apply Monad.Algebra.Hom.ext
+    change T.map (𝟙 R.A) ≫ R.a = R.a
+    simp
+  rw [NatTrans.comp_app, h]
+  exact (s.freeRetract R).retract
+
+end
+
+end CatLib.MonadSeparation

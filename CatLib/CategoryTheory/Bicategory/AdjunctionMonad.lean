@@ -105,6 +105,18 @@ theorem unit_comp_hom_of_monadMulHom_comp_hom (adj : l ⊣ r) {p : a ⟶ a} [Mon
 end Bicategory.Adjunction
 
 namespace Bicategory
+/-- The zigzag of a unit and counit through the associator. -/
+theorem leftZigzag_eq {B : Type*} [Bicategory B] {a b : B} {f : a ⟶ b} {g : b ⟶ a}
+    (η : 𝟙 a ⟶ f ≫ g) (ε : g ≫ f ⟶ 𝟙 b) :
+    leftZigzag η ε = η ▷ f ≫ (α_ f g f).hom ≫ f ◁ ε := by
+  simp only [leftZigzag]; bicategory
+
+/-- The other zigzag of a unit and counit through the associator. -/
+theorem rightZigzag_eq {B : Type*} [Bicategory B] {a b : B} {f : a ⟶ b} {g : b ⟶ a}
+    (η : 𝟙 a ⟶ f ≫ g) (ε : g ≫ f ⟶ 𝟙 b) :
+    rightZigzag η ε = g ◁ η ≫ (α_ g f g).inv ≫ ε ▷ g := by
+  simp only [rightZigzag]; bicategory
+
 variable {B : Type u} [Bicategory.{w, v} B]
 
 abbrev monadUnit {a : B} (p : a ⟶ a) [MonObj p] : 𝟙 a ⟶ p := MonObj.one

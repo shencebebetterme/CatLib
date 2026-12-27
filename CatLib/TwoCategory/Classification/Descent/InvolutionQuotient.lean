@@ -89,7 +89,7 @@ theorem exists_isInvolutionQuotient (h2 : (2 : k) ≠ 0) (hB : SeparableMonadsSp
     ∃ (b : B) (l : a ⟶ b) (r : b ⟶ a) (β : r ≫ θ ⟶ r),
       IsInvolutionQuotient μ β ∧ Nonempty (Retract (𝟙 a) (l ≫ r)) := by
   obtain ⟨T, _, g, p, q, hT, hg, hp, hpq⟩ := exists_involutionMonad μ hμ h2
-  obtain ⟨b, l, r, S, ⟨⟨s, hs⟩⟩⟩ := hB a T hT
+  obtain ⟨⟨b, l, r, S, ⟨s, hs⟩⟩⟩ := hB a T hT
   let R := SplitAlgebra.rightModule S
   have hR : r ◁ monadUnit T ≫ R.actCod = (ρ_ r).hom :=
     ((Iso.inv_comp_eq _).1 R.actCod_one).trans (Category.comp_id _)

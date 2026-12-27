@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Abelian.Product
 public import CatLib.CategoryTheory.Linear.LocallyPresentable
 
 @[expose] public section
@@ -12,33 +13,7 @@ namespace CategoryTheory
 
 open Limits
 
-section Prod
-
-variable (R : Type w) [CommRing R]
-variable (C : Type u) (B : Type u')
-variable [Category.{v} C] [Category.{v'} B]
-
-instance Preadditive.prod [Preadditive C] [Preadditive B] :
-    Preadditive (C × B) where
-  homGroup X Y := inferInstanceAs (AddCommGroup ((X.1 ⟶ Y.1) × (X.2 ⟶ Y.2)))
-  add_comp := by
-    intros
-    exact Prod.ext (Preadditive.add_comp _ _ _ _ _ _) (Preadditive.add_comp _ _ _ _ _ _)
-  comp_add := by
-    intros
-    exact Prod.ext (Preadditive.comp_add _ _ _ _ _ _) (Preadditive.comp_add _ _ _ _ _ _)
-
-instance Linear.prod
-    [Preadditive C] [Preadditive B] [Linear R C] [Linear R B] : Linear R (C × B) where
-  homModule X Y := inferInstanceAs (Module R ((X.1 ⟶ Y.1) × (X.2 ⟶ Y.2)))
-  smul_comp := by
-    intros
-    exact Prod.ext (Linear.smul_comp _ _ _ _ _ _) (Linear.smul_comp _ _ _ _ _ _)
-  comp_smul := by
-    intros
-    exact Prod.ext (Linear.comp_smul _ _ _ _ _ _) (Linear.comp_smul _ _ _ _ _ _)
-
-end Prod
+open scoped CatLib.AbelianProduct
 
 def Functor.IsCompact
     {A : Type u} {B : Type u'} [Category.{v} A] [Category.{v'} B] (F : A ⥤ B) : Prop :=

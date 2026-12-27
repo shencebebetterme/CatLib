@@ -29,12 +29,7 @@ namespace CatLib.HigherCategory.GrayCategories
 variable {k : Type w} [Field k] {ι κ : Type} [Finite ι] [Finite κ] (B : ι → LinearTwoCat.{w, u} k)
   (C : κ → LinearTwoCat.{w, u} k)
 
-attribute [local instance] PiAbelian.preadditive
-
-instance (X Y : ∀ i, B i) : Linear k (∀ i, (X i ⟶ Y i)) where
-  homModule F G := inferInstanceAs (Module k (∀ i, F i ⟶ G i))
-  smul_comp _ _ _ c θ η := funext fun i => Linear.smul_comp _ _ _ c (θ i) (η i)
-  comp_smul _ _ _ θ c η := funext fun i => Linear.comp_smul _ _ _ (θ i) c (η i)
+open scoped PiAbelian
 
 /-- The product, in terms of whiskerings. -/
 def familiesCore : TwoCatCore.{w, u} k where

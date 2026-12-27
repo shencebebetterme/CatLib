@@ -114,9 +114,9 @@ theorem separableMonadsSplit_of_equivalence (hC : SeparableMonadsSplit C) :
   intro a p m hp
   let E := CatLib.TwoCategory.Gray.onEnd F a
   let _ : MonObj (F.map p) := E.monObjObj p
-  obtain ⟨x, l, r, S, hS⟩ := hC (F.obj a) (F.map p) (hp.map E p)
+  obtain ⟨⟨x, l, r, S, hS⟩⟩ := hC (F.obj a) (F.map p) (hp.map E p)
   have h₀ : SplitsThrough (F.map p) (mapMul F (monadMul p)) x :=
-    ⟨l, r, S.adj, ⟨section_ S.adj.counit, IsSplitEpi.id _⟩, S.ψ, S.mul⟩
+    ⟨l, r, S.adj, ⟨hS.section_, hS.id⟩, S.ψ, S.mul⟩
   obtain ⟨G, -, θ, θ', ⟨u⟩, ⟨c⟩⟩ := isEquivalence F he hs
   have h₁ := h₀.map G
   rw [← mapMul_comp] at h₁
@@ -125,7 +125,7 @@ theorem separableMonadsSplit_of_equivalence (hC : SeparableMonadsSplit C) :
   have h₃ : SplitsThrough p (monadMul p) (G.obj x) := by
     have : mapMul (Pseudofunctor.id B) (monadMul p) = monadMul p := Category.id_comp _
     rwa [this] at h₂
-  exact ⟨_, exists_monadSplitting_of_splitsThrough p h₃⟩
+  exact h₃.separableSplitting p
 
 variable {k : Type w} [Field k] [∀ a b : B, Preadditive (a ⟶ b)]
   [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]

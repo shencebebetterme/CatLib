@@ -10,7 +10,7 @@ public import CatLib.CategoryTheory.Bicategory.Linear.KLinear
 public import CatLib.CategoryTheory.Bicategory.Presemisimple.ZeroObject
 public import CatLib.CategoryTheory.Bicategory.SquareCalculus
 public import CatLib.CategoryTheory.Bicategory.ConjugateLoop
-public import CatLib.TwoCategory.Reduction.NaturalRetract
+public import CatLib.CategoryTheory.Semisimple.NaturalRetract
 public import CatLib.TwoCategory.Reduction.RetractAdjoint
 public import CatLib.TwoCategory.Reduction.SubcategorySemisimple
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor

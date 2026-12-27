@@ -38,9 +38,10 @@ theorem TwoDiagram.separableMonadsSplit
         one_mul := congrArg (fun η => Section.Hom₂.app η p) (MonObj.one_mul T)
         mul_one := congrArg (fun η => Section.Hom₂.app η p) (MonObj.mul_one T)
         mul_assoc := congrArg (fun η => Section.Hom₂.app η p) (MonObj.mul_assoc T) }
-    obtain ⟨b, l, r, S, hS⟩ := h' p (L.obj p) (T.app p) ⟨sec.app p,
+    obtain ⟨⟨b, l, r, S, hS⟩⟩ := h' p (L.obj p) (T.app p) ⟨sec.app p,
       ⟨congrArg (fun η => Section.Hom₂.app η p) h₁, congrArg (fun η => Section.Hom₂.app η p) h₂⟩,
       congrArg (fun η => Section.Hom₂.app η p) h₃⟩
+    have := IsSplitEpi.mk' hS
     exact ⟨b, l, ⟨Codescent.ofMonadSplitting S⟩⟩
   choose b l S' using hS
   obtain ⟨x, f, S, α, hα⟩ := exists_splitSection (fun p => (S' p).some) h
@@ -83,7 +84,7 @@ theorem TwoDiagram.separableMonadsSplit
         refine Eq.trans ?_ (ht p).symm
         rw [Codescent.congrRight_act, ← hα]
         rfl
-  refine ⟨x, f, g,
+  refine ⟨⟨x, f, g,
     { adj := A
       ψ := ψ.symm
       mul := by
@@ -91,7 +92,7 @@ theorem TwoDiagram.separableMonadsSplit
         refine Section.hom₂_ext fun p => ?_
         have := (R p).mul_ψ
         rw [← hR] at this
-        exact this }, IsSplitEpi.mk' ⟨t', Section.hom₂_ext fun p => ?_⟩⟩
+        exact this }, ⟨t', Section.hom₂_ext fun p => ?_⟩⟩⟩
   change t'.app p ≫ (A' p).counit = _
   rw [ht', hR]
   exact htε p

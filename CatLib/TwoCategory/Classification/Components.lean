@@ -65,63 +65,9 @@ structure SimpleSummands (X : B) where
   /-- Its point is the identity. -/
   ptIso : bicone.pt ≅ 𝟙 X
 
-omit [∀ a b : B, Preadditive (a ⟶ b)] in
-/-- Right whiskering with a 1-morphism `r` is injective if an identity is a retract of
-`r ≫ l`. -/
-theorem eq_of_whiskerRight_retract {x a c : B} {r : c ⟶ a} {l : a ⟶ c}
-    (h : Retract (𝟙 c) (r ≫ l)) {f f' : x ⟶ c} {θ θ' : f ⟶ f'} (e : θ ▷ r = θ' ▷ r) :
-    θ = θ' := by
-  have key (t : f ⟶ f') : t = (ρ_ f).inv ≫ f ◁ h.i ≫ (α_ f r l).inv ≫ (t ▷ r) ▷ l ≫
-      (α_ f' r l).hom ≫ f' ◁ h.r ≫ (ρ_ f').hom := by
-    calc t = (ρ_ f).inv ≫ f ◁ (h.i ≫ h.r) ≫ t ▷ 𝟙 c ≫ (ρ_ f').hom := by simp
-      _ = (ρ_ f).inv ≫ f ◁ h.i ≫ t ▷ (r ≫ l) ≫ f' ◁ h.r ≫ (ρ_ f').hom := by
-        rw [whiskerLeft_comp, Category.assoc, whisker_exchange_assoc]
-      _ = _ := by simp only [whiskerRight_comp, Category.assoc]
-  rw [key θ, key θ', e]
-
 variable (hB : IsFiniteSemisimpleTwoCategory B k)
 
 include hB
-
-/-- A simple summand of an identity is split by an object with simple identity. -/
-theorem exists_simple_split [IsAlgClosed k] {X : B} {p : X ⟶ X} [Simple p]
-    (h : Retract p (𝟙 X)) :
-    ∃ (c : B) (ι : c ⟶ X) (ρ : X ⟶ c), Simple (𝟙 c) ∧ Nonempty (ι ≫ ρ ≅ 𝟙 c) ∧
-      Nonempty (ρ ≫ ι ≅ p) := by
-  let _ := retractIdMonObj (i := h.i) (q := h.r) h.retract
-  obtain ⟨c, l, r, S, hS⟩ :=
-    hB.separableMonadsSplit X p (isSeparableMonad_retractId h.retract)
-  have hp : ∀ f : p ⟶ p, ∃ t : k, f = t • 𝟙 p :=
-    SemisimpleAbelian.exists_smul_id_of_division k
-      (fun f => (eq_or_ne f 0).imp_right ((hB.isFiniteSemisimple X X).isIso_of_ne_zero inferInstance inferInstance))
-      ((hB.isFiniteSemisimple X X).finiteDimensional_hom p p)
-  have hc : Simple (𝟙 c) := simple_id_of_splitting (section_ S.adj.counit) S.adj.counit
-    (IsSplitEpi.id _) S.ψ (hB.isFiniteSemisimple c c) (Simple.not_isZero p) hp
-  have hm : IsIso (monadMul p) :=
-    ⟨(ρ_ p).inv ≫ p ◁ h.r, retractId_mul_hom_inv h.retract, by
-      change ((ρ_ p).inv ≫ p ◁ h.r) ≫ p ◁ h.i ≫ (ρ_ p).hom = 𝟙 p
-      rw [Category.assoc]
-      erw [(retractIdMonObj h.retract).mul_one]
-      exact Iso.inv_hom_id _⟩
-  have hiso : IsIso (l ◁ (S.adj.counit ▷ r)) := by
-    have e := S.mul_ψ
-    have : IsIso ((α_ l r (l ≫ r)).hom ≫ l ◁ (α_ r l r).inv ≫ l ◁ (S.adj.counit ▷ r) ≫
-        l ◁ (λ_ r).hom ≫ S.ψ.hom) := by
-      rw [e]
-      infer_instance
-    have h1 := IsIso.of_isIso_comp_left (α_ l r (l ≫ r)).hom
-      (l ◁ (α_ r l r).inv ≫ l ◁ (S.adj.counit ▷ r) ≫ l ◁ (λ_ r).hom ≫ S.ψ.hom)
-    have h2 := IsIso.of_isIso_comp_left (l ◁ (α_ r l r).inv)
-      (l ◁ (S.adj.counit ▷ r) ≫ l ◁ (λ_ r).hom ≫ S.ψ.hom)
-    exact IsIso.of_isIso_comp_right (l ◁ (S.adj.counit ▷ r)) (l ◁ (λ_ r).hom ≫ S.ψ.hom)
-  let R : Retract (𝟙 c) (r ≫ l) := ⟨section_ S.adj.counit, S.adj.counit, IsSplitEpi.id _⟩
-  have he : (S.adj.counit ≫ section_ S.adj.counit) ▷ r = 𝟙 (r ≫ l) ▷ r := by
-    refine eq_of_whiskerLeft_eq_of_section R.i R.r R.retract (l := l) (r := r) ?_
-    rw [← cancel_mono (l ◁ (S.adj.counit ▷ r)), ← whiskerLeft_comp, ← comp_whiskerRight]
-    simp
-  have e : r ≫ l ≅ 𝟙 c :=
-    ⟨S.adj.counit, section_ S.adj.counit, eq_of_whiskerRight_retract R he, IsSplitEpi.id _⟩
-  exact ⟨c, r, l, hc, ⟨e⟩, ⟨S.ψ⟩⟩
 
 /-- Every object of a finite semisimple 2-category is a direct sum of simple objects. -/
 theorem exists_simpleSummands [IsAlgClosed k] (X : B) : Nonempty (SimpleSummands X) := by
@@ -131,7 +77,7 @@ theorem exists_simpleSummands [IsAlgClosed k] (X : B) : Nonempty (SimpleSummands
   have hsplit (i : Fin n) : ∃ (c : B) (ι : c ⟶ X) (ρ : X ⟶ c), Simple (𝟙 c) ∧
       Nonempty (ι ≫ ρ ≅ 𝟙 c) ∧ Nonempty (ρ ≫ ι ≅ p i) :=
     haveI := hp i
-    exists_simple_split hB ⟨b.ι i ≫ e.hom, e.inv ≫ b.π i, by simp⟩
+    hB.exists_simple_split ⟨b.ι i ≫ e.hom, e.inv ≫ b.π i, by simp⟩
   choose c ι ρ hc u f using hsplit
   let g (i : Fin n) : ρ i ≫ ι i ≅ p i := (f i).some
   let d : Bicone fun i => ρ i ≫ ι i :=

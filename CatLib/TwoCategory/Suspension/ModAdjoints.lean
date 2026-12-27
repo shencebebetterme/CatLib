@@ -9,7 +9,7 @@ public import CatLib.CategoryTheory.Semisimple.Abelian.Indecomposable
 public import CatLib.CategoryTheory.Semisimple.Abelian.Fusion
 public import CatLib.CategoryTheory.Semisimple.Exact
 public import CatLib.TensorCategory.Module.SemisimpleCat
-public import CatLib.CategoryTheory.Bicategory.FiniteSemisimpleCategories.Splitting
+public import CatLib.CategoryTheory.Bicategory.AdjunctionMonad
 public import CatLib.TensorCategory.ModuleAdjoint.AdjointChain
 
 @[expose] public section
@@ -89,12 +89,12 @@ def adjunctionMk {F : M ⟶ N} {G : N ⟶ M} (adj : F.functor ⊣ G.functor)
   counit := (⟨adj.counit, fun n a => by
     simpa [Functor.RightLinear.comp_μᵣ] using (hε n a).symm⟩ : compHom G F ⟶ idHom N)
   left_triangle := by
-    rw [FinSemisimpleLinCat.leftZigzag_eq]
+    rw [Bicategory.leftZigzag_eq]
     refine Subtype.ext (NatTrans.ext (funext fun X => ?_))
     change F.functor.map (adj.unit.app X) ≫ 𝟙 _ ≫ adj.counit.app (F.functor.obj X) = 𝟙 _ ≫ 𝟙 _
     simp
   right_triangle := by
-    rw [FinSemisimpleLinCat.rightZigzag_eq]
+    rw [Bicategory.rightZigzag_eq]
     refine Subtype.ext (NatTrans.ext (funext fun X => ?_))
     change adj.unit.app (G.functor.obj X) ≫ 𝟙 _ ≫ G.functor.map (adj.counit.app X) = 𝟙 _ ≫ 𝟙 _
     simp

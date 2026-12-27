@@ -6,7 +6,7 @@ module
 /-
 Finite semisimple linear categories from separable functors.
 -/
-public import CatLib.TwoCategory.Reduction.NaturalRetract
+public import CatLib.CategoryTheory.Semisimple.NaturalRetract
 
 @[expose] public section
 /-!
@@ -86,9 +86,7 @@ theorem isFiniteSemisimple_of_cover (h : ∀ i, Linear.IsFiniteSemisimple k (B i
       rw [← Category.comp_id (p j), ← φ.hom_inv_id, reassoc_of% h₀, zero_comp])
     obtain ⟨f', hf'⟩ := hreg f
     exact ⟨⟨i, U, hU⟩, f', fun h₀ => hf (by rw [← hf', h₀, zero_comp, comp_zero])⟩
-  have := SemisimpleAbelian.isFiniteAbelian_of_regular k hreg hfin
+  exact isFiniteSemisimpleCategory_of_regular k hreg hfin
     (fun j : Σ i, S i => g j.1 j.2.1) hG'
-  have := SemisimpleAbelian.isSemisimple_of_regular k hreg fun b : A => hfin b b
-  exact CategoryTheory.Linear.IsFiniteSemisimple.of_admits k A
 
 end CatLib.HigherCategory.MultifusionClassification

@@ -48,7 +48,8 @@ theorem exists_representing_at (a : B)
   have := EndCat.isMultifusion (a := a) hB
   have : (T.mapFunctor a a).Additive := hT.additive a a
   have : (T.mapFunctor a a).Linear k := hT.linear a a
-  obtain ⟨R, ⟨e⟩⟩ := hB.exists_homModule_equivalence a
+  obtain ⟨R, ⟨e⟩⟩ := IsFiniteSemisimpleTwoCategory.exists_homModule_equivalence
+    (hB.isFiniteSemisimple a) (hB.separableMonadsSplit a)
     (restrictModule T a I k (hB.isFiniteSemisimple _ _))
   let F := e.hom.functor
   let G := e.inv.functor

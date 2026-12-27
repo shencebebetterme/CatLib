@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Condensation.Splitting
 /-
 Module functors out of the 1-morphisms into a retract of a fixed object.
 -/
@@ -27,19 +28,6 @@ open MonoidalCategory.MonoidalRightAction Functor.LaxRightLinear Functor.OplaxRi
   Functor.RightLinear
 
 variable {B : Type u} [Bicategory.{w', v} B]
-
-/-- Two 2-morphisms out of a 1-morphism from a retract agree when they agree after composing
-with the 1-morphism that retracts onto it. -/
-theorem eq_of_whiskerLeft_eq_of_section {a b c : B} {l : a ⟶ b} {r : b ⟶ a} (η : 𝟙 b ⟶ r ≫ l)
-    (ε : r ≫ l ⟶ 𝟙 b) (hηε : η ≫ ε = 𝟙 (𝟙 b)) {f f' : b ⟶ c} {θ θ' : f ⟶ f'}
-    (h : l ◁ θ = l ◁ θ') : θ = θ' := by
-  have key (t : f ⟶ f') : t = (λ_ f).inv ≫ η ▷ f ≫ (α_ r l f).hom ≫ r ◁ (l ◁ t) ≫
-      (α_ r l f').inv ≫ ε ▷ f' ≫ (λ_ f').hom := by
-    calc t = (λ_ f).inv ≫ (𝟙 b) ◁ t ≫ (η ≫ ε) ▷ f' ≫ (λ_ f').hom := by simp [hηε]
-      _ = (λ_ f).inv ≫ η ▷ f ≫ (r ≫ l) ◁ t ≫ ε ▷ f' ≫ (λ_ f').hom := by
-        rw [comp_whiskerRight, Category.assoc, whisker_exchange_assoc]
-      _ = _ := by simp only [comp_whiskerLeft, Category.assoc]
-  rw [key θ, key θ', h]
 
 namespace HomCat
 
@@ -138,7 +126,7 @@ theorem homModulePseudofunctor_mapFunctor_full :
 theorem homModulePseudofunctor_mapFunctor_faithful :
     ((homModulePseudofunctor k h).mapFunctor b c).Faithful where
   map_injective he :=
-    eq_of_whiskerLeft_eq_of_section η ε hηε
+    (CatLib.TwoCategory.Condensation.mk l r ⟨η, ε, hηε⟩).whiskerLeft_injective
       (congrArg (fun t => (Subtype.val t).app (HomCat.of l)) he)
 
 /-- A module functor out of `HomCat a b` is a retract of a composition with a 1-morphism. -/

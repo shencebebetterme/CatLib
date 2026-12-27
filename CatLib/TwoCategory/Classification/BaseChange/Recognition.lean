@@ -9,7 +9,7 @@ A criterion for linear 2-categories to be finite semisimple.
 -/
 public import CatLib.CategoryTheory.Bicategory.HomModule.Linear
 public import CatLib.TwoCategory.Classification.BaseChange.Sums
-public import CatLib.TwoCategory.Reduction.NaturalRetract
+public import CatLib.CategoryTheory.Semisimple.NaturalRetract
 public import CatLib.TwoCategory.FiniteSemisimpleTransfer
 public import CatLib.TwoCategory.Suspension.ModFiniteSemisimple
 
@@ -110,49 +110,13 @@ theorem isMultifusion_endCat (h : Linear.IsFiniteSemisimple k (a ⟶ a))
 
 variable [IsAlgClosed k] [CharZero k]
 
-/-- If the separable monads on `a` split, every finite semisimple module category of the
-1-endomorphisms of `a` consists of the 1-morphisms from `a` to an object. -/
-theorem exists_equivalence_homModule (h : ∀ b : B, Linear.IsFiniteSemisimple k (a ⟶ b))
-    (h' : ∀ (p : a ⟶ a) [MonObj p], CatLib.IsSeparableAlgebraObject p →
-      ∃ (b : B) (l : a ⟶ b) (r : b ⟶ a) (S : MonadSplitting p l r), IsSplitEpi S.adj.counit)
-    [MonoidalPreadditive (EndCat a)] [MonoidalLinear k (EndCat a)]
-    [CatLib.AdmitsMultifusion k (EndCat a)]
-    (M : SemisimpleModuleCat.{w', max v w'} k (EndCat a)) :
-    ∃ b : B, Nonempty (Bicategory.Equivalence (homModule a b k (h b)) M) := by
-  obtain ⟨R, hR, F, hF, hadd, hlin, heq⟩ :=
-    CatLib.TensorCategory.Ostrik.exists_isSeparableAlgebra_leftMod_equivalence k (A := EndCat a)
-      (M := M.carrier)
-  let _ := monadOfAlgebra R
-  obtain ⟨b, l, r, S, hS⟩ := h' R.X.hom (isSeparableMonad_monadOfAlgebra hR)
-  have hb : IsIdempotentComplete (HomCat a b) := by
-    have := (HomCat.isFiniteAbelian (h b))
-    exact SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite k
-  have := SplitAlgebra.homToMod_isEquivalence S (section_ S.adj.counit) (IsSplitEpi.id _) hR hb
-  let e₁ := (SplitAlgebra.homToMod S).asEquivalence
-  let e₂ := F.asEquivalence
-  let _ : e₂.functor.RightLinear (EndCat a) := hF
-  have : e₂.functor.Additive := hadd
-  have : e₂.functor.Linear k := ⟨fun f t => hlin f t⟩
-  let _ := CatLib.TensorCategory.inverseRightLinear (A := EndCat a) e₂
-  have : (SplitAlgebra.homToMod S).Additive :=
-    ⟨fun {_ _ _ _} => Mod.hom_ext _ _ (CatLib.TwoCategory.LocallyAdditive.add_whiskerRight _ _ r)⟩
-  have : (SplitAlgebra.homToMod S).Linear k :=
-    ⟨fun _ _ => Mod.hom_ext _ _ (CatLib.TwoCategory.LocallyLinear.smul_whiskerRight _ _ r)⟩
-  let e : HomCat a b ≌ M.carrier := e₁.trans e₂.symm
-  let G := SplitAlgebra.homToMod S ⋙ e₂.inverse
-  let _ : e.functor.RightLinear (EndCat a) := (inferInstance : G.RightLinear (EndCat a))
-  have : e.functor.Additive := (inferInstance : G.Additive)
-  have : e.functor.Linear k := (inferInstance : G.Linear k)
-  exact ⟨b, SemisimpleModuleCat.nonempty_equivalence (N := homModule a b k (h b)) e⟩
-
 /-- **A criterion for finite semisimple 2-categories.**  A linear 2-category in which idempotent
 2-morphisms split is finite semisimple if every object is a retract of an object `a` whose category
 of 1-endomorphisms is finite semisimple with adjoints and on which separable monads split. -/
 theorem isFiniteSemisimpleTwoCategory_of_retracts (a : B)
     (h₁ : Linear.IsFiniteSemisimple k (a ⟶ a)) (h₂ : ∀ f : a ⟶ a, HasAdjoints f)
     (h₃ : ∀ b c : B, IsIdempotentComplete (b ⟶ c))
-    (h₄ : ∀ (p : a ⟶ a) [MonObj p], CatLib.IsSeparableAlgebraObject p →
-      ∃ (b : B) (l : a ⟶ b) (r : b ⟶ a) (S : MonadSplitting p l r), IsSplitEpi S.adj.counit)
+    (h₄ : SeparableMonadsSplitAt a)
     (h₅ : ∀ b : B, ∃ (l : b ⟶ a) (r : a ⟶ b), Nonempty (Retract (𝟙 b) (l ≫ r))) :
     IsFiniteSemisimpleTwoCategory B k := by
   have h (b : B) : Linear.IsFiniteSemisimple k (a ⟶ b) :=
@@ -170,7 +134,7 @@ theorem isFiniteSemisimpleTwoCategory_of_retracts (a : B)
     (fun b c =>
       let ⟨_, _, ⟨t⟩⟩ := h₅ b
       homModulePseudofunctor_mapFunctor_isEquivalence k h t.i t.r t.retract (h₃ b c))
-    (exists_equivalence_homModule h h₄)
+    (IsFiniteSemisimpleTwoCategory.exists_homModule_equivalence h h₄)
     (SemisimpleModuleCat.isFiniteSemisimpleTwoCategory k (EndCat a))
 
 end CatLib.HigherCategory.MultifusionClassification

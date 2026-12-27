@@ -51,9 +51,7 @@ variable {k : Type w} [Field k] {ι : Type}
 theorem exists_monadSplitting_completion (D : LinearGrayCat.{w, u} k ι) {i j : ι} (x : D.hom i j)
     (p : (completionInclusion.app D).obj i j x ⟶ (completionInclusion.app D).obj i j x)
     [M : MonObj p] (hp : CatLib.IsSeparableAlgebraObject p) :
-    ∃ (y : (completion.obj D).hom i j) (l : (completionInclusion.app D).obj i j x ⟶ y)
-      (r : y ⟶ (completionInclusion.app D).obj i j x) (S : MonadSplitting p l r),
-        IsSplitEpi S.adj.counit := by
+    Nonempty (CatLib.TwoCategory.SeparableSplitting M) := by
   let B := (Summand.functor.obj D).hom i j
   let G₁ := CatLib.TwoCategory.WeakEquivalence.toPseudofunctor (Splitting.wholeFun B)
   let G₂ := CatLib.TwoCategory.WeakEquivalence.toPseudofunctor
@@ -66,6 +64,6 @@ theorem exists_monadSplitting_completion (D : LinearGrayCat.{w, u} k ι) {i j : 
   have h := exists_splitsThrough_of_map (G₁.comp G₂) (x := x') fun q _ hq =>
     ⟨_, (mapMul_comp G₁ G₂ (monadMul q)).symm ▸ (Splitting.splitsThrough_ofMonad q hq).map G₂⟩
   obtain ⟨y, hy⟩ := @h p M hp
-  exact ⟨y, exists_monadSplitting_of_splitsThrough p hy⟩
+  exact hy.separableSplitting p
 
 end CatLib.HigherCategory.GrayCategories

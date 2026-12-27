@@ -3,6 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Semisimple.EndSimple
+public import CatLib.CategoryTheory.Bicategory.Presemisimple.ScalarEnd
 public import CatLib.TensorCategory.Module.SeparabilitySection
 /-
 Every object of a finite semisimple 2-category is a retract of one object.
@@ -85,7 +87,7 @@ def retractIdMonObj (hiq : i ≫ q = 𝟙 p) : MonObj p where
       retractId_mul_eq hiq]
 
 /-- A retract of an identity 1-morphism is a separable monad. -/
-theorem isSeparableMonad_retractId (hiq : i ≫ q = 𝟙 p) :
+theorem isSeparableAlgebraObject_retractId (hiq : i ≫ q = 𝟙 p) :
     letI := retractIdMonObj hiq
     CatLib.IsSeparableAlgebraObject p := by
   let _ := retractIdMonObj hiq
@@ -97,6 +99,24 @@ theorem isSeparableMonad_retractId (hiq : i ≫ q = 𝟙 p) :
   exact CatLib.IsSeparableAlgebraObject.of_mul_inverse ((ρ_ p).inv ≫ p ◁ q) h₁ h₂
 
 end Retract
+
+/-- The counit of a splitting with a section of an idempotent monad is invertible. -/
+theorem isIso_counit_of_mono_mul {b c : B} {p : b ⟶ b} [MonObj p] [Mono (monadMul p)] {l : b ⟶ c}
+    {r : c ⟶ b} (S : MonadSplitting p l r) [IsSplitEpi S.adj.counit] : IsIso S.adj.counit := by
+  have hs : section_ S.adj.counit ≫ S.adj.counit = 𝟙 _ := IsSplitEpi.id _
+  have hmono : Mono (l ◁ (S.adj.counit ▷ r)) := by
+    rw [show l ◁ (S.adj.counit ▷ r) = l ◁ (α_ r l r).hom ≫ (α_ l r (l ≫ r)).inv ≫
+      (S.ψ.hom ▷ (l ≫ r) ≫ p ◁ S.ψ.hom ≫ monadMul p) ≫ S.ψ.inv ≫ l ◁ (λ_ r).inv by
+        rw [← S.mul_ψ]; simp]
+    infer_instance
+  let D : CatLib.TwoCategory.Condensation b c :=
+    ⟨l, r, ⟨section_ S.adj.counit, S.adj.counit, hs⟩⟩
+  refine ⟨section_ S.adj.counit, ?_, hs⟩
+  apply D.whiskerRight_injective
+  apply D.whiskerLeft_injective
+  change l ◁ ((S.adj.counit ≫ section_ S.adj.counit) ▷ r) = l ◁ ((𝟙 _) ▷ r)
+  rw [← cancel_mono (l ◁ (S.adj.counit ▷ r))]
+  simp [← whiskerLeft_comp, ← comp_whiskerRight, hs]
 
 variable [∀ a b : B, Preadditive (a ⟶ b)] {k : Type w} [Field k]
   [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
@@ -120,49 +140,18 @@ theorem simple_id_of_splitting (hc : Linear.IsFiniteSemisimple k (c ⟶ c)) (hp 
       CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul]
   have hinj {θ θ' : 𝟙 c ⟶ 𝟙 c} (h : Φ θ = Φ θ') : θ = θ' := by
     simp only [Φ, cancel_epi, cancel_mono] at h
-    have h₁ := eq_of_whiskerLeft_eq_of_section s ε hsε h
+    let D : CatLib.TwoCategory.Condensation b c := ⟨l, r, ⟨s, ε, hsε⟩⟩
+    have h₁ := D.whiskerLeft_injective h
     simp only [cancel_epi, cancel_mono] at h₁
-    have key (t : 𝟙 c ⟶ 𝟙 c) : t = (ρ_ (𝟙 c)).inv ≫ (𝟙 c) ◁ s ≫ (α_ (𝟙 c) r l).inv ≫
-        (t ▷ r) ▷ l ≫ (α_ (𝟙 c) r l).hom ≫ (𝟙 c) ◁ ε ≫ (ρ_ (𝟙 c)).hom := by
-      calc t = (ρ_ (𝟙 c)).inv ≫ (𝟙 c) ◁ (s ≫ ε) ≫ t ▷ 𝟙 c ≫ (ρ_ (𝟙 c)).hom := by simp [hsε]
-        _ = (ρ_ (𝟙 c)).inv ≫ (𝟙 c) ◁ s ≫ t ▷ (r ≫ l) ≫ (𝟙 c) ◁ ε ≫ (ρ_ (𝟙 c)).hom := by
-          rw [whiskerLeft_comp, Category.assoc, whisker_exchange_assoc]
-        _ = _ := by simp only [whiskerRight_comp, Category.assoc]
-    rw [key θ, key θ', h₁]
+    exact D.whiskerRight_injective h₁
   have hscal (θ : 𝟙 c ⟶ 𝟙 c) : ∃ t : k, θ = t • 𝟙 _ := by
     obtain ⟨t, ht⟩ := hp' (Φ θ)
     exact ⟨t, hinj (ht.trans (hsmul t).symm)⟩
   have hne : 𝟙 (𝟙 c) ≠ 0 := fun h0 => hp <| (IsZero.iff_id_eq_zero p).2 <| by
     rw [← hid, show 𝟙 (𝟙 c) = (0 : k) • 𝟙 (𝟙 c) by rw [zero_smul, h0], hsmul, zero_smul]
-  have := hc.1
-  obtain ⟨n, S, d, hS, ⟨hd⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose (𝟙 c)
-  let e := e₀.symm
-  rcases n with - | n
-  · exact absurd (((IsZero.iff_id_eq_zero d.pt).2 (by
-      rw [← IsBilimit.total hd, Finset.univ_eq_empty, Finset.sum_empty])).of_iso e.symm)
-      fun h => hne ((IsZero.iff_id_eq_zero _).1 h)
-  obtain ⟨t, ht⟩ := hscal (e.inv ≫ d.π 0 ≫ d.ι 0 ≫ e.hom)
-  have := hS 0
-  have h00 : (d.ι 0 ≫ e.hom) ≫ (e.inv ≫ d.π 0) = 𝟙 (S 0) := by simp
-  have hid0 : 𝟙 (S 0) ≠ 0 := fun h => Simple.not_isZero (S 0) ((IsZero.iff_id_eq_zero _).2 h)
-  have ht0 : t ≠ 0 := by
-    rintro rfl
-    rw [zero_smul] at ht
-    apply hid0
-    have h := congrArg (fun x => (d.ι 0 ≫ e.hom) ≫ x ≫ (e.inv ≫ d.π 0)) ht
-    simpa using h
-  have htid : e.inv ≫ d.π 0 ≫ d.ι 0 ≫ e.hom = 𝟙 (𝟙 c) := by
-    have h : (e.inv ≫ d.π 0 ≫ d.ι 0 ≫ e.hom) ≫ (e.inv ≫ d.π 0 ≫ d.ι 0 ≫ e.hom) =
-        e.inv ≫ d.π 0 ≫ d.ι 0 ≫ e.hom := by simp
-    rw [ht, Linear.smul_comp, Category.id_comp, smul_smul] at h
-    have h' : (t - t * t) • 𝟙 (𝟙 c) = 0 := by rw [sub_smul, ← h, sub_self]
-    rcases smul_eq_zero.1 h' with h' | h'
-    · rw [ht]
-      rw [sub_eq_zero] at h'
-      have : t = 1 := (mul_eq_left₀ ht0).1 h'.symm
-      rw [this, one_smul]
-    · exact absurd h' hne
-  exact Simple.of_iso ⟨e.inv ≫ d.π 0, d.ι 0 ≫ e.hom, by simpa using htid, h00⟩
+  have := hc.toIsSemisimpleCategory
+  exact CatLib.HasSimpleBiproducts.simple_of_end_scalar k
+    (fun hz => hne ((IsZero.iff_id_eq_zero _).mp hz)) hscal
 
 end Splitting
 
@@ -224,24 +213,32 @@ theorem exists_forall_simple_retract :
     rwa [Equiv.symm_apply_apply] at this
   exact (hgen (Quot.eqvGen_exact (Quot.out_eq q))).1 hq
 
+/-- A simple summand of an identity is split by an object with simple identity. -/
+theorem exists_simple_split [IsAlgClosed k] {X : B} {p : X ⟶ X} [Simple p]
+    (h : Retract p (𝟙 X)) :
+    ∃ (c : B) (ι : c ⟶ X) (ρ : X ⟶ c), Simple (𝟙 c) ∧ Nonempty (ι ≫ ρ ≅ 𝟙 c) ∧
+      Nonempty (ρ ≫ ι ≅ p) := by
+  let _ := retractIdMonObj h.retract
+  obtain ⟨⟨c, l, r, S, hS⟩⟩ :=
+    hB.separableMonadsSplit X p (isSeparableAlgebraObject_retractId h.retract)
+  have hc : Simple (𝟙 c) := simple_id_of_splitting hS.section_ S.adj.counit
+    hS.id S.ψ (hB.isFiniteSemisimple c c) (Simple.not_isZero p)
+    (hB.isFiniteSemisimple X X).end_eq_smul_id
+  have : Mono (monadMul p) := mono_of_mono_fac (retractId_mul_hom_inv h.retract)
+  have := IsSplitEpi.mk' hS
+  have := isIso_counit_of_mono_mul S
+  exact ⟨c, r, l, hc, ⟨asIso S.adj.counit⟩, ⟨S.ψ⟩⟩
+
 /-- A simple summand of an identity 1-morphism factors through an object that has every simple
 object as a retract. -/
 theorem exists_factorization_of_simple [IsAlgClosed k] {a : B}
     (ha : ∀ s : B, Simple (𝟙 s) → ∃ (ι : s ⟶ a) (ρ : a ⟶ s), Nonempty (ι ≫ ρ ≅ 𝟙 s))
     {b : B} {p : b ⟶ b} [Simple p] {i : p ⟶ 𝟙 b} {q : 𝟙 b ⟶ p} (hiq : i ≫ q = 𝟙 p) :
     ∃ (r : b ⟶ a) (l : a ⟶ b), Nonempty (r ≫ l ≅ p) := by
-  let _ := retractIdMonObj hiq
-  obtain ⟨c, l, r, S, hS⟩ :=
-    hB.separableMonadsSplit b p (isSeparableMonad_retractId hiq)
-  have hp : ∀ f : p ⟶ p, ∃ t : k, f = t • 𝟙 p :=
-    SemisimpleAbelian.exists_smul_id_of_division k
-      (fun f => (eq_or_ne f 0).imp_right ((hB.isFiniteSemisimple b b).isIso_of_ne_zero inferInstance inferInstance))
-      ((hB.isFiniteSemisimple b b).finiteDimensional_hom p p)
-  have hc : Simple (𝟙 c) := simple_id_of_splitting (section_ S.adj.counit) S.adj.counit
-    (IsSplitEpi.id _) S.ψ (hB.isFiniteSemisimple c c) (Simple.not_isZero p) hp
+  obtain ⟨c, r, l, hc, -, ⟨e⟩⟩ := hB.exists_simple_split (p := p) ⟨i, q, hiq⟩
   obtain ⟨ι, ρ, ⟨d⟩⟩ := ha c hc
   exact ⟨l ≫ ι, ρ ≫ r, ⟨α_ l ι (ρ ≫ r) ≪≫
-    whiskerLeftIso l ((α_ ι ρ r).symm ≪≫ whiskerRightIso d r ≪≫ λ_ r) ≪≫ S.ψ⟩⟩
+    whiskerLeftIso l ((α_ ι ρ r).symm ≪≫ whiskerRightIso d r ≪≫ λ_ r) ≪≫ e⟩⟩
 
 /-- One object of a finite semisimple 2-category has every object as a retract. -/
 theorem exists_forall_retract [IsAlgClosed k] :

@@ -92,7 +92,7 @@ def monadOfAlgebra (R : Mon (EndCat a)) : MonObj (R.X.hom : a ⟶ a) where
   mul_assoc := (Iso.inv_comp_eq (α_ R.X.hom R.X.hom R.X.hom)).1 (MonObj.mul_assoc R.X).symm
 
 /-- A separable algebra of `EndCat a` is a separable monad on `a`. -/
-theorem isSeparableMonad_monadOfAlgebra {R : Mon (EndCat a)}
+theorem isSeparableAlgebraObject_monadOfAlgebra {R : Mon (EndCat a)}
     (hR : CatLib.IsSeparableAlgebraObject R.X) :
     letI := monadOfAlgebra R
     CatLib.IsSeparableAlgebraObject (R.X.hom : a ⟶ a) := by
@@ -384,22 +384,23 @@ variable {B : Type u} [Bicategory.{w', v} B] [∀ a b : B, Preadditive (a ⟶ b)
 
 /-- Every finite semisimple module category over `EndCat a` is equivalent to some
 `HomCat a b`. -/
-theorem exists_homModule_equivalence (hB : IsFiniteSemisimpleTwoCategory B k) (a : B)
+theorem exists_homModule_equivalence {a : B} (h : ∀ b : B, Linear.IsFiniteSemisimple k (a ⟶ b))
+    (hsplit : SeparableMonadsSplitAt a)
     [MonoidalPreadditive (EndCat a)] [MonoidalLinear k (EndCat a)]
     [CatLib.AdmitsMultifusion k (EndCat a)]
     (M : SemisimpleModuleCat.{w', max v w'} k (EndCat a)) :
     ∃ b : B, Nonempty
-      (Bicategory.Equivalence (homModule a b k (hB.isFiniteSemisimple a b)) M) := by
+      (Bicategory.Equivalence (homModule a b k (h b)) M) := by
   obtain ⟨R, hR, F, hF, hadd, hlin, heq⟩ :=
     CatLib.TensorCategory.Ostrik.exists_isSeparableAlgebra_leftMod_equivalence k (A := EndCat a)
       (M := M.carrier)
   let _ := monadOfAlgebra R
-  obtain ⟨b, l, r, S, hS⟩ :=
-    hB.separableMonadsSplit a R.X.hom (isSeparableMonad_monadOfAlgebra hR)
+  obtain ⟨⟨b, l, r, S, hS⟩⟩ :=
+    hsplit R.X.hom (isSeparableAlgebraObject_monadOfAlgebra hR)
   have hb : IsIdempotentComplete (HomCat a b) := by
-    have := (HomCat.isFiniteAbelian (hB.isFiniteSemisimple a b))
+    have := (HomCat.isFiniteAbelian (h b))
     exact SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite k
-  have := SplitAlgebra.homToMod_isEquivalence S (section_ S.adj.counit) (IsSplitEpi.id _) hR hb
+  have := SplitAlgebra.homToMod_isEquivalence S hS.section_ hS.id hR hb
   refine ⟨b, ?_⟩
   let _ : F.RightLinear (EndCat a) := hF
   let e₁ : HomCat a b ≌ Mod (EndCat a) R.X := (SplitAlgebra.homToMod S).asEquivalence
@@ -420,7 +421,7 @@ theorem exists_homModule_equivalence (hB : IsFiniteSemisimpleTwoCategory B k) (a
   have : e.functor.Additive := (inferInstance : (SplitAlgebra.homToMod S ⋙ e₂.inverse).Additive)
   have : e.functor.Linear k := (inferInstance : (SplitAlgebra.homToMod S ⋙ e₂.inverse).Linear k)
   exact SemisimpleModuleCat.nonempty_equivalence
-    (N := homModule a b k (hB.isFiniteSemisimple a b)) e
+    (N := homModule a b k (h b)) e
 
 end Bicategory.IsFiniteSemisimpleTwoCategory
 

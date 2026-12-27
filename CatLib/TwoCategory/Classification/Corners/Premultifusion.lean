@@ -37,9 +37,7 @@ theorem IsPremultifusion.isMultifusion {k : Type u} [Field k] [IsAlgClosed k] [C
     (h₂ : ∀ y y' : E.hom 0 0, IsIdempotentComplete (y ⟶ y'))
     (h₃ : ∀ {n : ℕ} (x : Fin n → D.hom 0 0),
       ∃ S : FamilyDirectSum fun s => (Φ.obj 0 0 (x s) : E.hom 0 0),
-        ∀ (p : S.pt ⟶ S.pt) [MonObj p], CatLib.IsSeparableAlgebraObject p →
-          ∃ (b : E.hom 0 0) (l : S.pt ⟶ b) (r : b ⟶ S.pt) (T : MonadSplitting p l r),
-            IsSplitEpi T.adj.counit) : E.IsMultifusion := by
+        SeparableMonadsSplitAt S.pt) : E.IsMultifusion := by
   have : IsLocallyAdditive (E.hom 0 0).Obj :=
     { homBiproducts := h₁ }
   obtain ⟨n, a, ha⟩ := hD.exists_generates

@@ -3,6 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import Mathlib.CategoryTheory.Linear.Basic
+public import Mathlib.Algebra.Module.Pi
 public import Mathlib.CategoryTheory.Abelian.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts
 public import Mathlib.CategoryTheory.Pi.Basic
@@ -38,10 +40,13 @@ def preadditive [∀ i, Preadditive (C i)] : Preadditive (∀ i, C i) where
   add_comp _ _ _ f f' g := funext fun i => Preadditive.add_comp _ _ _ (f i) (f' i) (g i)
   comp_add _ _ _ f g g' := funext fun i => Preadditive.comp_add _ _ _ (f i) (g i) (g' i)
 
-attribute [local instance] preadditive
+attribute [scoped instance] preadditive
 
-variable [∀ i, Abelian (C i)]
-
-variable {D : I → Type u'} [∀ i, Category.{v'} (D i)] [∀ i, Abelian (D i)]
+/-- Componentwise scalar action on natural families of morphisms. -/
+scoped instance linear (k : Type*) [Semiring k] [∀ i, Preadditive (C i)] [∀ i, Linear k (C i)] :
+    Linear k (∀ i, C i) where
+  homModule F G := inferInstanceAs (Module k (∀ i, F i ⟶ G i))
+  smul_comp _ _ _ c θ η := funext fun i => Linear.smul_comp _ _ _ c (θ i) (η i)
+  comp_smul _ _ _ θ c η := funext fun i => Linear.comp_smul _ _ _ (θ i) c (η i)
 
 end CategoryTheory.PiAbelian

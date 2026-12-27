@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Condensation.Splitting
 public import CatLib.CategoryTheory.Bicategory.Linear.PresemisimpleTwoCategory
 public import CatLib.CategoryTheory.Bicategory.Monad.Bimodule
 public import CatLib.TensorCategory.Module.AlgebraObjects
@@ -30,13 +31,14 @@ namespace CategoryTheory.Bicategory
 
 variable (B : Type u) [Bicategory.{w', v} B]
 
-/-- Every separable monad of `B` splits: it is isomorphic, as a monad, to the monad `l ≫ r` of an
-adjunction `l ⊣ r` whose counit `r ≫ l ⟶ 𝟙 b` has a section.
+variable {B} in
+/-- Every separable monad at an object is realized by a separable adjunction. -/
+def SeparableMonadsSplitAt (a : B) : Prop :=
+  ∀ (p : a ⟶ a) [m : MonObj p], CatLib.IsSeparableAlgebraObject p →
+    Nonempty (CatLib.TwoCategory.SeparableSplitting m)
 
-See more: douglas-reutter-fusion-2-categories-4-manifolds p.23 -/
-def SeparableMonadsSplit : Prop :=
-  ∀ (a : B) (p : a ⟶ a) [MonObj p], CatLib.IsSeparableAlgebraObject p →
-    ∃ (b : B) (l : a ⟶ b) (r : b ⟶ a) (S : MonadSplitting p l r), IsSplitEpi S.adj.counit
+/-- Separable monads split at every object, as in Douglas–Reutter, §1. -/
+def SeparableMonadsSplit : Prop := ∀ a : B, SeparableMonadsSplitAt a
 
 variable (k : Type w) [Field k] [∀ a b : B, Preadditive (a ⟶ b)]
   [∀ a b : B, Linear k (a ⟶ b)]

@@ -3,6 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
+public import CatLib.TensorCategory.Equivalence.Tensor
 public import CatLib.CategoryTheory.Semisimple.Dominance
 public import CatLib.TwoCategory.Classification.Centre.Dominant
 public import CatLib.TensorCategory.KongZheng.UniverseLift

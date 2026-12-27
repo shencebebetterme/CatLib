@@ -4,7 +4,7 @@ Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
 public import CatLib.CategoryTheory.Bicategory.Linear.FiniteSemisimpleTwoCategory
-public import CatLib.CategoryTheory.Bicategory.FiniteSemisimpleCategories.Splitting
+public import CatLib.CategoryTheory.Semisimple.SeparableMonad
 public import CatLib.TwoCategory.Suspension.ModDirectSums
 
 @[expose] public section
@@ -26,52 +26,24 @@ open CategoryTheory Limits MonoidalCategory MonoidalRightAction Bicategory
 open CategoryTheory.Semisimple
 open scoped MonoidalRightAction
 
-attribute [local instance] CatLib.TensorCategory.MonadAlgebra.linear
-
 namespace CategoryTheory.SemisimpleModuleCat
 
 variable {k : Type w} [Field k] {A : Type u₁} [Category.{v₁} A] [Preadditive A] [Linear k A]
   [MonoidalCategory A] [MonoidalPreadditive A] [MonoidalLinear k A]
 
-/-- The underlying category of a module category over an algebraically closed field is finite
-semisimple. -/
-theorem isFiniteSemisimpleCategory_carrier [IsAlgClosed k] (M : SemisimpleModuleCat.{v, u} k A) :
-    Linear.IsFiniteSemisimple k M.carrier := by
-  have := hasFiniteBiproducts_carrier M
-  have := SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite k (C := M.carrier)
-  obtain ⟨n, S, hS⟩ := exists_simple_family M
-  exact isFiniteSemisimpleCategory_of_regular k
-    (fun f => SemisimpleAbelian.exists_regular_of_isSemisimple k f)
-    CatLib.AdmitsLocallyFinite.finite_hom S hS
+variable {M : SemisimpleModuleCat.{v, u} k A} (p : M ⟶ M) [MonObj p]
 
-variable [IsAlgClosed k] {M : SemisimpleModuleCat.{v, u} k A} (p : M ⟶ M) [MonObj p]
-
-/-- The underlying category of a module category, as a finite semisimple category. -/
-abbrev underlying (M : SemisimpleModuleCat.{v, u} k A) : FinSemisimpleLinCat.{w, v, u} k where
-  carrier := M.carrier
-  homFinite := ⟨CatLib.AdmitsLocallyFinite.finite_hom⟩
-  finiteSemisimple := isFiniteSemisimpleCategory_carrier M
-
-/-- The underlying functor of a 1-morphism. -/
-abbrev underlyingMap : underlying M ⟶ underlying M where
-  functor := p.functor
-  additive := additive_functor p
-  linear := linear_functor p
-
-/-- The underlying monad of a monad of module categories. -/
-instance underlyingMonObj : MonObj (underlyingMap p) where
-  one := (monadUnit p).1
-  mul := (monadMul p).1
-  one_mul := congrArg Subtype.val (MonObj.one_mul p)
-  mul_one := congrArg Subtype.val (MonObj.mul_one p)
-  mul_assoc := congrArg Subtype.val (MonObj.mul_assoc p)
-
-/-- The monad of the underlying functor of a monad of module categories. -/
-abbrev underlyingMonad := FinSemisimpleLinCat.toMonad (underlyingMap p)
+/-- Forgetting the action sends a module monad to the monad of its underlying functor. -/
+abbrev underlyingMonad : Monad M.carrier where
+  toFunctor := p.functor
+  η := (monadUnit p).1
+  μ := (monadMul p).1
+  assoc X := (congr_app (congrArg Subtype.val (MonObj.mul_assoc p)) X).trans (Category.id_comp _)
+  left_unit X := congr_app (congrArg Subtype.val (MonObj.mul_one p)) X
+  right_unit X := congr_app (congrArg Subtype.val (MonObj.one_mul p)) X
 
 open Functor.LaxRightLinear Functor.OplaxRightLinear Functor.RightLinear
 
-omit [IsAlgClosed k] in
 /-- The unit commutes with the lineators. -/
 theorem unit_app_act (m : M.carrier) (c : A) :
     (monadUnit p).1.app (m ⊙ᵣ c) ≫ δᵣ p.functor m c = (monadUnit p).1.app m ⊵ᵣ c := by
@@ -81,7 +53,6 @@ theorem unit_app_act (m : M.carrier) (c : A) :
       (monadUnit p).1.app (m ⊙ᵣ c) := h.trans (Category.id_comp _)
   rw [← h', Category.assoc, μᵣ_comp_δᵣ, Category.comp_id]
 
-omit [IsAlgClosed k] in
 /-- The multiplication commutes with the lineators. -/
 theorem mul_app_act (m : M.carrier) (c : A) :
     (monadMul p).1.app (m ⊙ᵣ c) ≫ δᵣ p.functor m c =
@@ -259,54 +230,35 @@ attribute [local instance] additive_monad linear_monad
 
 section Separable
 
-variable {p} (c : p ⟶ p ≫ p)
-  (hdom : monadMul p ≫ c = Bicategory.whiskerLeft p c ≫ (Bicategory.associator p p p).inv ≫
-    Bicategory.whiskerRight (monadMul p) p)
-  (hcod : monadMul p ≫ c = Bicategory.whiskerRight c p ≫ (Bicategory.associator p p p).hom ≫
-    Bicategory.whiskerLeft p (monadMul p))
-  (hsec : c ≫ monadMul p = 𝟙 p)
+variable {p} (Δ : SeparabilitySection p)
 
-/-- The separability 2-morphism of the underlying monad. -/
-abbrev underlyingSection : underlyingMap p ⟶ underlyingMap p ≫ underlyingMap p := c.1
-
-/-- The section of the action of an algebra. -/
-abbrev section' (X : (underlyingMonad p).Algebra) : X.A ⟶ p.functor.obj X.A :=
-  (monadUnit p).1.app X.A ≫ c.1.app X.A ≫ p.functor.map (algMap p X)
+/-- Forgetting the action preserves both linearity laws of a separability section. -/
+def underlyingSeparation : MonadSeparation (underlyingMonad p) where
+  sectionMap := (show p ⟶ p ≫ p from Δ.sec).1
+  section_mul X := congr_app (congrArg Subtype.val Δ.sec_mul) X
+  left_linear X := (congr_app (congrArg Subtype.val Δ.bimodule.2) X).trans
+    (congrArg (_ ≫ ·) (Category.id_comp _))
+  right_linear X := (congr_app (congrArg Subtype.val Δ.bimodule.1) X).trans
+    (congrArg (_ ≫ ·) (Category.id_comp _))
 
 /-- The section of the action commutes with the lineators. -/
-theorem section'_act (X : (underlyingMonad p).Algebra) (a : A) :
-    section' c X ⊵ᵣ a ≫ μᵣ p.functor X.A a = section' c (algAct p X a) := by
+theorem liftMap_act (X : (underlyingMonad p).Algebra) (a : A) :
+    (underlyingSeparation Δ).liftMap X ⊵ᵣ a ≫ μᵣ p.functor X.A a =
+      (underlyingSeparation Δ).liftMap (algAct p X a) := by
+  let c : p ⟶ p ≫ p := Δ.sec
+  change ((monadUnit p).1.app X.A ≫ c.1.app X.A ≫ p.functor.map (algMap p X)) ⊵ᵣ a ≫
+    μᵣ p.functor X.A a = (monadUnit p).1.app (X.A ⊙ᵣ a) ≫ c.1.app (X.A ⊙ᵣ a) ≫
+      p.functor.map (algMap p (algAct p X a))
   have hc : c.1.app X.A ⊵ᵣ a ≫ μᵣ p.functor (p.functor.obj X.A) a ≫
       p.functor.map (μᵣ p.functor X.A a) = μᵣ p.functor X.A a ≫ c.1.app (X.A ⊙ᵣ a) := c.2 X.A a
   have hc' : c.1.app X.A ⊵ᵣ a ≫ μᵣ p.functor (p.functor.obj X.A) a =
       μᵣ p.functor X.A a ≫ c.1.app (X.A ⊙ᵣ a) ≫ p.functor.map (δᵣ p.functor X.A a) := by
     rw [← Category.assoc (μᵣ p.functor X.A a), ← hc, Category.assoc, Category.assoc,
       ← p.functor.map_comp, μᵣ_comp_δᵣ, p.functor.map_id, Category.comp_id]
-  simp only [section', comp_actionHomLeft, Category.assoc]
+  simp only [comp_actionHomLeft, Category.assoc]
   rw [μᵣ_naturality_left, reassoc_of% hc', ← p.functor.map_comp, ← unit_app_act p X.A a,
     Category.assoc, δᵣ_comp_μᵣ_assoc]
   rfl
-
-include hdom hcod hsec in
-/-- The algebras of a separable monad form a finite abelian semisimple category. -/
-theorem isFiniteAbelian_and_isSemisimple_algebra :
-    CatLib.AdmitsFiniteAbelian k (underlyingMonad p).Algebra ∧ CatLib.HasSimpleBiproducts
-        (underlyingMonad p).Algebra := by
-  have := FinSemisimpleLinCat.isFiniteSemisimpleCategory_algebra (underlyingSection c)
-    (congrArg Subtype.val hdom) (congrArg Subtype.val hcod) (congrArg Subtype.val hsec)
-  have hreg : ∀ {X Y : (underlyingMonad p).Algebra} (f : X ⟶ Y), ∃ g : Y ⟶ X, f ≫ g ≫ f = f := fun
-      f =>
-    (inferInstance : Linear.IsFiniteSemisimple k (underlyingMonad p).Algebra).exists_regular f
-  have hfin : ∀ X Y : (underlyingMonad p).Algebra, Module.Finite k (X ⟶ Y) :=
-    Linear.IsFiniteSemisimple.finiteDimensional_hom
-  obtain ⟨I, _, S, -, -, -, hd⟩ :=
-    Linear.IsFiniteSemisimple.exists_homOrthogonal_family (C := (underlyingMonad p).Algebra) k
-  refine ⟨SemisimpleAbelian.isFiniteAbelian_of_regular k hreg hfin S fun X hX => ?_,
-    SemisimpleAbelian.isSemisimple_of_regular k hreg fun X => hfin X X⟩
-  obtain ⟨d⟩ := hd X
-  by_contra! h
-  exact hX (d.total.symm.trans
-    (Finset.sum_eq_zero fun a _ => by rw [h (d.idx a) (d.ι a), comp_zero]))
 
 /-- The action on the algebras is bilinear. -/
 theorem isLinearRightAction_algebra : IsLinearRightAction k A (underlyingMonad p).Algebra where
@@ -326,25 +278,22 @@ variable (k A) in
 theorem separableMonadsSplit :
     SeparableMonadsSplit (SemisimpleModuleCat.{v, max u v} k A) := by
   intro M p _ hp
-  obtain ⟨c, ⟨hdom, hcod⟩, hsec⟩ := hp
-  have hsemi := isFiniteAbelian_and_isSemisimple_algebra c hdom hcod hsec
+  let Δ := hp.section_
+  let d := underlyingSeparation Δ
+  have hsemi := d.isFiniteSemisimple (Linear.IsFiniteSemisimple.of_admits k M.carrier)
   let E : SemisimpleModuleCat.{v, max u v} k A :=
-    { carrier := (FinSemisimpleLinCat.toMonad (underlyingMap p)).Algebra
+    { carrier := (underlyingMonad p).Algebra
       action := algAction p
-      isFiniteAbelian := hsemi.1
-      isSemisimple := hsemi.2
+      isFiniteAbelian := hsemi.admitsFiniteAbelian
+      isSemisimple := hsemi.toHasSimpleBiproducts
       isLinearRightAction := isLinearRightAction_algebra }
-  have := CatLib.TensorCategory.MonadAlgebra.forget_linear k (FinSemisimpleLinCat.toMonad (underlyingMap p))
   let l : M ⟶ E :=
-    { functor := (FinSemisimpleLinCat.toMonad (underlyingMap p)).free
+    { functor := (underlyingMonad p).free
       rightLinear := freeRightLinear p
-      isRightExactLinear :=
-        haveI hadd : (FinSemisimpleLinCat.toMonad (underlyingMap p)).free.Additive :=
-          ⟨Monad.Algebra.Hom.ext (additive_functor p).map_add⟩
-        ⟨hadd, ⟨fun f r => Monad.Algebra.Hom.ext
-          ((linear_functor p).map_smul f r)⟩, preservesFiniteColimits_of_additive M E _⟩ }
+      isRightExactLinear := ⟨inferInstance, inferInstance,
+        preservesFiniteColimits_of_additive M E _⟩ }
   let r : E ⟶ M :=
-    { functor := (FinSemisimpleLinCat.toMonad (underlyingMap p)).forget
+    { functor := (underlyingMonad p).forget
       rightLinear := forgetRightLinear p
       isRightExactLinear := ⟨inferInstance, inferInstance,
         preservesFiniteColimits_of_additive E M _⟩ }
@@ -365,14 +314,14 @@ theorem separableMonadsSplit :
     { unit := unit
       counit := counit
       left_triangle := by
-        rw [FinSemisimpleLinCat.leftZigzag_eq]
+        rw [Bicategory.leftZigzag_eq]
         refine hom₂_ext fun X => Monad.Algebra.Hom.ext ?_
         change p.functor.map ((monadUnit p).1.app X) ≫ 𝟙 _ ≫ (monadMul p).1.app X = 𝟙 _ ≫ 𝟙 _
         exact ((congrArg (p.functor.map ((monadUnit p).1.app X) ≫ ·) (Category.id_comp _)).trans
-          ((FinSemisimpleLinCat.toMonad (underlyingMap p)).right_unit X)).trans
+          ((underlyingMonad p).right_unit X)).trans
             (Category.id_comp _).symm
       right_triangle := by
-        rw [FinSemisimpleLinCat.rightZigzag_eq]
+        rw [Bicategory.rightZigzag_eq]
         refine hom₂_ext fun X => ?_
         change (monadUnit p).1.app X.A ≫ 𝟙 _ ≫ algMap p X = 𝟙 _ ≫ 𝟙 _
         exact (congrArg ((monadUnit p).1.app X.A ≫ ·) (Category.id_comp _)).trans
@@ -391,20 +340,12 @@ theorem separableMonadsSplit :
         rw [p.functor.map_id]
         exact congrArg (fun t => 𝟙 _ ≫ 𝟙 _ ≫ t)
           ((congrArg ((monadMul p).1.app X ≫ ·) (Category.id_comp _)).trans (Category.comp_id _)) }
-  have hd := congrArg Subtype.val hdom
-  have hc := congrArg Subtype.val hcod
   let s : 𝟙 E ⟶ r ≫ l :=
-    ⟨{ app := fun X => ⟨section' c X,
-         FinSemisimpleLinCat.algebraSection_isHom (underlyingSection c) hd hc X⟩
-       naturality := fun _ _ f => Monad.Algebra.Hom.ext
-         (FinSemisimpleLinCat.algebraSection_natural (underlyingSection c) f) },
-      fun X a => Monad.Algebra.Hom.ext (by
-        change section' c X ⊵ᵣ a ≫ μᵣ p.functor X.A a ≫ p.functor.map (𝟙 _) =
-          𝟙 _ ≫ section' c (algAct p X a)
-        rw [← section'_act, p.functor.map_id, Category.comp_id]
-        exact (Category.id_comp _).symm)⟩
-  exact ⟨E, l, r, S, IsSplitEpi.mk' ⟨s, hom₂_ext fun X => Monad.Algebra.Hom.ext
-    (FinSemisimpleLinCat.algebraSection_action (underlyingSection c)
-      (congrArg Subtype.val hsec) X)⟩⟩
+    ⟨d.counitSection, fun X a => Monad.Algebra.Hom.ext (by
+        change d.liftMap X ⊵ᵣ a ≫ μᵣ p.functor X.A a ≫ p.functor.map (𝟙 _) =
+          𝟙 _ ≫ d.liftMap (algAct p X a)
+        rw [p.functor.map_id, Category.comp_id, Category.id_comp]
+        exact liftMap_act Δ X a)⟩
+  exact ⟨⟨E, l, r, S, ⟨s, hom₂_ext fun X => (d.freeRetract X).retract⟩⟩⟩
 
 end CategoryTheory.SemisimpleModuleCat

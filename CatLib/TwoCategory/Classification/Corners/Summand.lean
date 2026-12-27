@@ -6,7 +6,7 @@ module
 /-
 Idempotents of the identity 1-morphism of an object split off a summand of the object.
 -/
-public import CatLib.CategoryTheory.Bicategory.HomModule.Decomposition
+public import CatLib.CategoryTheory.Bicategory.HomModule.Condensed
 
 @[expose] public section
 /-!
@@ -36,8 +36,9 @@ theorem exists_summand {k : Type w} [Field k] {B : Type u} [Bicategory.{w', v} B
   have := (hB.isFiniteSemisimple a a).1
   obtain ⟨q, i, e, hie, hei⟩ := IsIdempotentComplete.idempotents_split (𝟙 a) ε hε
   let _ := retractIdMonObj hie
-  obtain ⟨b, l, r, S, hS⟩ := hB.separableMonadsSplit a q (isSeparableMonad_retractId hie)
+  obtain ⟨⟨b, l, r, S, hS⟩⟩ := hB.separableMonadsSplit a q (isSeparableAlgebraObject_retractId hie)
   have : Mono (monadMul q) := mono_of_mono_fac (retractId_mul_hom_inv hie)
+  have := IsSplitEpi.mk' hS
   have := isIso_counit_of_mono_mul S
   exact ⟨b, l, r, e ≫ S.ψ.inv, S.ψ.hom ≫ i, by simp [hei], by simp [reassoc_of% hie],
     ⟨asIso S.adj.counit⟩⟩

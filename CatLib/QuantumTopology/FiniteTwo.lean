@@ -31,8 +31,7 @@ a section of the counit. -/
 theorem IsCondensationComplete.separableMonadsSplit (h : IsCondensationComplete B) :
     SeparableMonadsSplit B := by
   intro X p m hp
-  obtain ⟨s⟩ := (h.separable_iff_splits p).mp hp
-  exact ⟨s.target, s.f, s.g, s.splitting, IsSplitEpi.mk' s.split⟩
+  exact (h.separable_iff_splits p).mp hp
 
 variable [∀ X Y : B, Abelian (X ⟶ Y)]
 

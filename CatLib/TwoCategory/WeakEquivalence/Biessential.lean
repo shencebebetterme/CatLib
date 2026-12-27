@@ -98,8 +98,7 @@ theorem exists_equivalence_of_adjunction (G : M ⥤ᵖ D) {X : M} [(G.mapFunctor
   obtain ⟨_, hp, hmul⟩ := exists_monad_preimage G p
     (@CatLib.IsSeparableAlgebraObject.of_iso _ _ _ _ _ _ _ e.symm
       (isMonHom_ofIso e.symm) (adj.isSeparable_of_counit_section ht))
-  obtain ⟨b, m, m', S, hS⟩ := hsplit X p hp
-  obtain ⟨c, hc⟩ := hS.exists_splitEpi
+  obtain ⟨⟨b, m, m', S, ⟨c, hc⟩⟩⟩ := hsplit X p hp
   have h₃ : SplitsThrough p (monadMul p) b :=
     ⟨m, m', S.adj, ⟨c, hc⟩, S.ψ, S.mul⟩
   have h₄ : SplitsThrough (G.map p) (mapMul G (monadMul p)) y := by

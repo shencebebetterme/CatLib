@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.RetractImage
 public import CatLib.CategoryTheory.Semisimple.Dominance
 /-
 Identifications of the centres of a multifusion 2-category are universal characters.
@@ -166,7 +167,6 @@ theorem essSurj_toCharacters [IsAlgClosed k] [π.Additive] [π.Linear k] [IsComm
             centre := G
             centre_linear := ⟨hGa, hGl, inferInstance, inferInstance⟩
             essImage_centre := by
-              have := isStableUnderRetracts_essImage G
               ext b
               refine ⟨fun ⟨f, ⟨j⟩⟩ => ?_, fun hb => ?_⟩
               · obtain ⟨x, ⟨r⟩⟩ := exists_retract_of_isDominant k h f
@@ -181,8 +181,8 @@ theorem essSurj_toCharacters [IsAlgClosed k] [π.Additive] [π.Linear k] [IsComm
                 let j : z.app 0 ≅ G.obj (π.obj (J.objPreimage z)) :=
                   ((LinearGrayCat.CentralEnd.eval 0).mapIso (J.objObjPreimageIso z)).symm ≪≫
                     (i.app _).symm
-                exact G.essImage.prop_of_retract (⟨s ≫ j.hom, j.inv ≫ r, by simpa⟩ : Retract b _)
-                  (G.obj_mem_essImage _)
+                exact CatLib.mem_essImage_of_retract (.ofFullyFaithful G)
+                  (X := π.obj (J.objPreimage z)) ⟨s ≫ j.hom, j.inv ≫ r, by simpa⟩
             square := i.symm
             square_isMonoidal := (inferInstance : NatTrans.IsMonoidal i.inv) } }
     refine ⟨X, ⟨eqToIso (congrArg ((characters k A).elementsMk C) (UniversalCharacter.ext ?_))⟩⟩

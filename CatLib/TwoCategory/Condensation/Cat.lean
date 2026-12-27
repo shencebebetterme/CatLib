@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 16:03:43 +08:00
 -/
 module
+public import CatLib.CategoryTheory.MonadSections
 
 public import CatLib.TwoCategory.Condensation.Splitting
 public import Mathlib.CategoryTheory.Bicategory.Adjunction.Cat
@@ -29,31 +30,6 @@ invariant for 4-manifolds*, §1.3.
 namespace CatLib.MonadSeparation
 open CategoryTheory TwoCategory
 universe v u
-
-section
-variable {C : Type u} [Category.{v} C] {T : Monad C} (s : MonadSeparation T)
-
-/-- The algebra maps `R ⟶ T.free.obj R.A` are natural in `R`. -/
-def counitSection : 𝟭 T.Algebra ⟶ T.forget ⋙ T.free where
-  app R := (s.freeRetract R).i
-  naturality {R S} f := by
-    apply Monad.Algebra.Hom.ext
-    exact s.liftMap_naturality R f
-
-/-- The free–forgetful counit has section `s.counitSection`, so that
-`s.counitSection ≫ T.adj.counit = 𝟙 _`. -/
-@[reassoc (attr := simp)]
-theorem counitSection_counit : s.counitSection ≫ T.adj.counit = 𝟙 _ := by
-  apply NatTrans.ext
-  funext R
-  have h : T.adj.counit.app R = (s.freeRetract R).r := by
-    apply Monad.Algebra.Hom.ext
-    change T.map (𝟙 R.A) ≫ R.a = R.a
-    simp
-  rw [NatTrans.comp_app, h]
-  exact (s.freeRetract R).retract
-
-end
 
 variable {C : Type (max u v)} [Category.{v} C] {T : Monad C} (s : MonadSeparation T)
 

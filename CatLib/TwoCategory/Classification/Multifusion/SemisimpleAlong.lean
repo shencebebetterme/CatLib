@@ -6,7 +6,7 @@ module
 /-
 Finite semisimple linear categories from functors whose evaluations have a linear section.
 -/
-public import CatLib.TwoCategory.Reduction.NaturalRetract
+public import CatLib.CategoryTheory.Semisimple.NaturalRetract
 
 @[expose] public section
 /-!
@@ -107,8 +107,6 @@ theorem isFiniteSemisimple_of_section (h : Linear.IsFiniteSemisimple k A) [H.Add
     have : H.map (p c ≫ i c) = H.map (p c ≫ φ.hom) ≫ H.map (φ.inv ≫ i c) := by
       rw [← H.map_comp]; simp
     rw [this, Category.assoc, h₀, comp_zero, comp_zero]
-  have := SemisimpleAbelian.isFiniteAbelian_of_regular k hreg hfin (fun j : S => H.obj j.1) hG
-  have := SemisimpleAbelian.isSemisimple_of_regular k hreg fun b : B => hfin b b
-  exact CategoryTheory.Linear.IsFiniteSemisimple.of_admits k B
+  exact isFiniteSemisimpleCategory_of_regular k hreg hfin (fun j : S => H.obj j.1) hG
 
 end CatLib.HigherCategory.MultifusionClassification
