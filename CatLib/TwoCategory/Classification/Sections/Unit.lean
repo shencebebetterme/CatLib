@@ -40,7 +40,7 @@ theorem IsCell.eq_of_left {B : Type u} [Bicategory.{w, v} B] {a b c : B} {f g : 
   obtain ⟨θ, rfl⟩ := hx.exists_hom
   obtain ⟨η, rfl⟩ := hy.exists_hom
   rw [left_cell, left_cell] at h
-  exact congrArg cell (whiskerLeft_injective hq (cell_injective h))
+  exact congrArg cell (Bicategory.IsEquivalence.whiskerLeft_injective hq (cell_injective h))
 
 variable {k : Type w} [Field k] {P : Type u} [SmallCategory P] {D : TwoDiagram.{w, u} k P}
 
@@ -64,7 +64,7 @@ theorem isEquivalence_act_map_id (p : P) : Bicategory.IsEquivalence (D.act (𝟙
 variable (p) in
 /-- The comparison along an identity is trivial. -/
 noncomputable def unitIso : x.map (𝟙 p) ≅ eqToHom (D.onObj_id p (x.obj p)) :=
-  have := isEquivalence_precomp (x.isEquivalence_act_map_id p) (x.obj p)
+  have := Bicategory.IsEquivalence.precomp (x.isEquivalence_act_map_id p) (x.obj p)
   (precomp _ (D.act (𝟙 p) (x.map (𝟙 p)))).preimageIso (castIso rfl
     (by change arr (_ ≫ eqToHom _) = _
         rw [arr_comp_eqToHom, arr_act_id, arr_eqToHom_comp]
@@ -72,7 +72,7 @@ noncomputable def unitIso : x.map (𝟙 p) ≅ eqToHom (D.onObj_id p (x.obj p)) 
 
 theorem left_unitIso : left (x.map (𝟙 p)) (cell (x.unitIso p).hom) =
     cell (x.comp (𝟙 p) (𝟙 p)).hom := by
-  have := isEquivalence_precomp (x.isEquivalence_act_map_id p) (x.obj p)
+  have := Bicategory.IsEquivalence.precomp (x.isEquivalence_act_map_id p) (x.obj p)
   rw [← left_arr (arr_act_id (x.map (𝟙 p))), left_cell]
   exact (congrArg cell ((precomp _ (D.act (𝟙 p) (x.map (𝟙 p)))).map_preimage _)).trans
     (cell_castIso _ _ _)

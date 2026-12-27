@@ -39,6 +39,24 @@ def mapEquivalence (F : Pseudofunctor B C) (e : Bicategory.Equivalence X Y) :
     ((F.mapId X).symm ≪≫ F.map₂Iso e.unit ≪≫ F.mapComp _ _)
     ((F.mapComp _ _).symm ≪≫ F.map₂Iso e.counit ≪≫ F.mapId Y)
 
+/-- Postcomposition with an object equivalence is a local equivalence. -/
+noncomputable def postcompEquivalence (e : Bicategory.Equivalence X Y) (Z : B) :
+    CategoryTheory.Equivalence (Z ⟶ X) (Z ⟶ Y) :=
+  CategoryTheory.Equivalence.mk (postcomp Z e.hom) (postcomp Z e.inv)
+    ((rightUnitorNatIso Z X).symm ≪≫ (postcomposing Z X X).mapIso e.unit ≪≫
+      (associatorNatIsoLeft Z e.hom e.inv).symm)
+    (associatorNatIsoLeft Z e.inv e.hom ≪≫ (postcomposing Z Y Y).mapIso e.counit ≪≫
+      rightUnitorNatIso Z Y)
+
+/-- Precomposition with the inverse equivalence is a local equivalence. -/
+noncomputable def precompInvEquivalence (e : Bicategory.Equivalence X Y) (Z : B) :
+    CategoryTheory.Equivalence (X ⟶ Z) (Y ⟶ Z) :=
+  CategoryTheory.Equivalence.mk (precomp Z e.inv) (precomp Z e.hom)
+    ((leftUnitorNatIso X Z).symm ≪≫ (precomposing X X Z).mapIso e.unit ≪≫
+      associatorNatIsoRight e.hom e.inv Z)
+    ((associatorNatIsoRight e.inv e.hom Z).symm ≪≫ (precomposing Y Y Z).mapIso e.counit ≪≫
+      leftUnitorNatIso Y Z)
+
 /-- Local equivalences and essential surjectivity up to equivalence
 are the two tests on a pseudofunctor `F : B ⥤ᵖ C`. -/
 class IsBiequivalence (F : Pseudofunctor B C) : Prop where

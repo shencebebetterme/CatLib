@@ -36,16 +36,9 @@ a 1-endomorphism `h` of the source of `f` goes to `g ≫ h ≫ f`, for `g` a qua
 theorem IsEquivalence.nonempty_endEquivalence {x y : B} {f : x ⟶ y} (h : IsEquivalence f) :
     Nonempty ((x ⟶ x) ≌ (y ⟶ y)) := by
   obtain ⟨g, ⟨η⟩, ⟨ε⟩⟩ := h
-  let E₁ : (x ⟶ x) ≌ (x ⟶ y) := CategoryTheory.Equivalence.mk (postcomp x f) (postcomp x g)
-    ((rightUnitorNatIso x x).symm ≪≫ (postcomposing x x x).mapIso η ≪≫
-      (associatorNatIsoLeft x f g).symm)
-    (associatorNatIsoLeft x g f ≪≫ (postcomposing x y y).mapIso ε ≪≫ rightUnitorNatIso x y)
-  let E₂ : (x ⟶ y) ≌ (y ⟶ y) := CategoryTheory.Equivalence.mk (precomp y g) (precomp y f)
-    ((leftUnitorNatIso x y).symm ≪≫ (precomposing x x y).mapIso η ≪≫
-      associatorNatIsoRight f g y)
-    ((associatorNatIsoRight g f y).symm ≪≫ (precomposing y y y).mapIso ε ≪≫
-      leftUnitorNatIso y y)
-  exact ⟨E₁.trans E₂⟩
+  let e := Bicategory.Equivalence.mkOfAdjointifyCounit η ε
+  exact ⟨(CatLib.TwoCategory.postcompEquivalence e x).trans
+    (CatLib.TwoCategory.precompInvEquivalence e y)⟩
 
 /-- Equivalent objects of a bicategory are zero objects together. -/
 theorem isZeroObject_iff_of_equivalent {x y : B} (h : Equivalent B x y) :

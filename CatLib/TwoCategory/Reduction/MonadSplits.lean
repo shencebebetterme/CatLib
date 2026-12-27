@@ -201,21 +201,6 @@ theorem SplitsThrough.of_trans (θ : F ⟶ G) {a : B} {c : C} {t : a ⟶ a} {m :
   rw [← reassoc_of% h']
   simp
 
-/-- The components of an equivalence of pseudofunctors are equivalences. -/
-theorem isEquivalence_app (e : Bicategory.Equivalence F G) (a : B) :
-    Bicategory.IsEquivalence (e.hom.app a) ∧ Bicategory.IsEquivalence (e.inv.app a) := by
-  let η : 𝟙 (F.obj a) ≅ e.hom.app a ≫ e.inv.app a :=
-    { hom := e.unit.hom.as.app a
-      inv := e.unit.inv.as.app a
-      hom_inv_id := congrArg (fun x => x.as.app a) e.unit.hom_inv_id
-      inv_hom_id := congrArg (fun x => x.as.app a) e.unit.inv_hom_id }
-  let ε : e.inv.app a ≫ e.hom.app a ≅ 𝟙 (G.obj a) :=
-    { hom := e.counit.hom.as.app a
-      inv := e.counit.inv.as.app a
-      hom_inv_id := congrArg (fun x => x.as.app a) e.counit.hom_inv_id
-      inv_hom_id := congrArg (fun x => x.as.app a) e.counit.inv_hom_id }
-  exact ⟨⟨_, ⟨η⟩, ⟨ε⟩⟩, ⟨_, ⟨ε.symm⟩, ⟨η.symm⟩⟩⟩
-
 end Trans
 
 section Uniqueness

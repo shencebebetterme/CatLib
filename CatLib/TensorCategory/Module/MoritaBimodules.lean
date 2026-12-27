@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-09 22:14:11 +08:00
 -/
 module
+public import CatLib.TwoCategory.Biequivalence
 
 public import CatLib.TensorCategory.Module.AlgebraTensor
 
@@ -66,19 +67,6 @@ def unitBimodEquivalence : RightModules A.X ≌ Bimod (Mon.trivial C) A :=
 
 end RightModules
 
-section Bicategory
-open Bicategory
-variable {B : Type*} [Bicategory B] {a b : B}
-
-/-- Postcomposition by mutually inverse 1-morphisms is an equivalence on
-every representable hom category of a bicategory. -/
-def postcompEquivalence (d : B) (p : a ⟶ b) (q : b ⟶ a)
-    (u : p ≫ q ≅ 𝟙 a) (v : q ≫ p ≅ 𝟙 b) : (d ⟶ a) ≌ (d ⟶ b) :=
-  CategoryTheory.Equivalence.mk (postcomp d p) (postcomp d q)
-    ((associatorNatIsoLeft d p q ≪≫ (postcomposing d a a).mapIso u ≪≫ rightUnitorNatIso d a).symm)
-    (associatorNatIsoLeft d q p ≪≫ (postcomposing d b b).mapIso v ≪≫ rightUnitorNatIso d b)
-end Bicategory
-
 variable [HasCoequalizers C] [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
   [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 attribute [local instance] Bimod.monBicategory
@@ -89,6 +77,8 @@ def rightModulesEquivalenceOfBimodules {A B : Mon C} (P : Bimod A B) (Q : Bimod 
     (u : P.tensorBimod Q ≅ Bimod.regular A) (v : Q.tensorBimod P ≅ Bimod.regular B) :
     RightModules A.X ≌ RightModules B.X :=
   (RightModules.unitBimodEquivalence A).trans
-    ((postcompEquivalence (Mon.trivial C) P Q u v).trans (RightModules.unitBimodEquivalence B).symm)
+    ((TwoCategory.postcompEquivalence
+      (Bicategory.Equivalence.mkOfAdjointifyCounit (f := P) (g := Q) u.symm v)
+      (Mon.trivial C)).trans (RightModules.unitBimodEquivalence B).symm)
 
 end CatLib

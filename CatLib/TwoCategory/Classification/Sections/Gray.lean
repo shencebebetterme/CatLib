@@ -79,7 +79,7 @@ theorem isEquivalence_box (G : GrayBox.{w, u} k ι) {i j l : ι} {x x' : G.hom i
 theorem isEquivalence_eqToHom {B : Type*} [Bicategory B] {a b : B} (h : a = b) :
     Bicategory.IsEquivalence (eqToHom h) := by
   subst h
-  exact isEquivalence_id a
+  exact Bicategory.IsEquivalence.id a
 
 namespace GrayDiagram
 

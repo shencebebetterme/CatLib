@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Bicategory.PointwiseEquivalence
 public import CatLib.TwoCategory.Gray.Defs
 public import Mathlib.CategoryTheory.Monoidal.Free.Basic
 
@@ -190,25 +191,6 @@ def Paragraph.append {a b : BW G₀} {f g h : BS G₁ a b} :
   | .single x, q => .cons x q
   | .cons x p, q => .cons x (p.append q)
 
-/-- The component `F x ≌ G x` of an adjoint equivalence `F ≌ G` of pseudofunctors (the counit
-re-adjointified).
-See more: Schommer-Pries, The classification of two-dimensional extended TQFTs, Definition 2.73.
-Catalogue: qt-def-free-symmetric-monoidal-bicategory-on-a-symmetric-monoidal-2. -/
-def Equivalence.appEquivalence {B C : Type*} [Bicategory B] [Bicategory C] {F G : B ⥤ᵖ C}
-    (e : F ≌ G) (x : B) : F.obj x ≌ G.obj x :=
-  .mkOfAdjointifyCounit
-    ⟨e.unit.hom.as.app x, e.unit.inv.as.app x, congrArg (fun m => m.as.app x) e.unit.hom_inv_id,
-      congrArg (fun m => m.as.app x) e.unit.inv_hom_id⟩
-    ⟨e.counit.hom.as.app x, e.counit.inv.as.app x,
-      congrArg (fun m => m.as.app x) e.counit.hom_inv_id,
-      congrArg (fun m => m.as.app x) e.counit.inv_hom_id⟩
-
-/-- The reverse `b ≌ a` of an adjoint equivalence `a ≌ b` (the counit re-adjointified).
-See more: Schommer-Pries, The classification of two-dimensional extended TQFTs, Definition 2.3.
-Catalogue: qt-def-free-symmetric-monoidal-bicategory-on-a-symmetric-monoidal-2. -/
-def Equivalence.symm {B : Type*} [Bicategory B] {a b : B} (e : a ≌ b) : b ≌ a :=
-  .mkOfAdjointifyCounit e.counit.symm e.unit.symm
-
 namespace SymmetricMonoidalBicat
 
 variable (N : SymmetricMonoidalBicat.{u, u, u})
@@ -231,7 +213,7 @@ def evalSymbol₁ : {a b : BW G₀} → BinaryWord₁.Symbol G₀ a b → (N.eva
   | _, _, .assoc a b c => N.tensor.associator.appEquivalence
       ((N.evalObj o a, N.evalObj o b), N.evalObj o c)
   | _, _, .leftUnitor a => N.unit.leftUnitor.appEquivalence (N.evalObj o a)
-  | _, _, .rightUnitor a => (N.unit.rightUnitor.appEquivalence (N.evalObj o a)).symm
+  | _, _, .rightUnitor a => CatLib.TwoCategory.reverse (N.unit.rightUnitor.appEquivalence (N.evalObj o a))
   | _, _, .braid a b => N.str.braiding.appEquivalence (N.evalObj o a, N.evalObj o b)
 
 /-- A choice of adjoint inverse for the value of each Table 2.4 symbol `x`: a 1-cell `x•`, the

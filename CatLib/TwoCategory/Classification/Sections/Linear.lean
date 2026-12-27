@@ -3,7 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.CategoryTheory.Bicategory.QuasiInverse
+public import CatLib.CategoryTheory.Bicategory.TwoCore
+public import CatLib.TwoCategory.Biequivalence
 public import CatLib.TwoCategory.Classification.Sections.Basic
 public import Mathlib.CategoryTheory.ConnectedComponents
 
@@ -23,36 +24,6 @@ open CategoryTheory Bicategory CatLib.TwoCategory
 
 namespace CatLib.HigherCategory.CoherentSections
 
-section Equivalence
-
-variable {B : Type u} [Bicategory.{w, v} B] {a b : B} {f : a ⟶ b}
-
-/-- Composition with an equivalence on the left is an equivalence of categories. -/
-theorem isEquivalence_precomp (h : Bicategory.IsEquivalence f) (c : B) :
-    (precomp c f).IsEquivalence := by
-  obtain ⟨g, ⟨η⟩, ⟨ε⟩⟩ := h
-  exact ((Equivalence.mkOfAdjointifyCounit η ε).precompEquivalence c).isEquivalence_functor
-
-/-- Composition with an equivalence on the right is an equivalence of categories. -/
-theorem isEquivalence_postcomp (h : Bicategory.IsEquivalence f) (c : B) :
-    (postcomp c f).IsEquivalence := by
-  obtain ⟨g, ⟨η⟩, ⟨ε⟩⟩ := h
-  exact ((Equivalence.mkOfAdjointifyCounit η ε).postcompEquivalence c).isEquivalence_functor
-
-/-- Whiskering by an equivalence on the left is injective. -/
-theorem whiskerLeft_injective (h : Bicategory.IsEquivalence f) {c : B} {g g' : b ⟶ c} :
-    Function.Injective fun η : g ⟶ g' => f ◁ η :=
-  have := isEquivalence_precomp h c
-  (precomp c f).map_injective
-
-/-- Whiskering by an equivalence on the right is injective. -/
-theorem whiskerRight_injective (h : Bicategory.IsEquivalence f) {c : B} {g g' : c ⟶ a} :
-    Function.Injective fun η : g ⟶ g' => η ▷ f :=
-  have := isEquivalence_postcomp h c
-  (postcomp c f).map_injective
-
-end Equivalence
-
 variable {k : Type w} [Field k] {P : Type u} [SmallCategory P] {D : TwoDiagram.{w, u} k P}
 
 namespace TwoDiagram.Section
@@ -65,11 +36,11 @@ theorem app_eq_zero_iff (η : f ⟶ g) {p q : P} (u : p ⟶ q) : η.app p = 0 �
   · intro e
     rw [e, act₂_zero, zero_whiskerRight, Limits.zero_comp, ← Limits.comp_zero, cancel_epi,
       ← whiskerLeft_zero] at h
-    exact whiskerLeft_injective (x.isEquivalence u) h.symm
+    exact Bicategory.IsEquivalence.whiskerLeft_injective (x.isEquivalence u) h.symm
   · intro e
     rw [e, whiskerLeft_zero, Limits.comp_zero, ← Limits.zero_comp, cancel_mono,
       ← zero_whiskerRight, ← act₂_zero] at h
-    exact D.act₂_injective u (whiskerRight_injective (y.isEquivalence u) h)
+    exact D.act₂_injective u (Bicategory.IsEquivalence.whiskerRight_injective (y.isEquivalence u) h)
 
 theorem app_eq_zero_of_zigzag (η : f ⟶ g) {p q : P} (h : Zigzag p q) (hp : η.app p = 0) :
     η.app q = 0 := by

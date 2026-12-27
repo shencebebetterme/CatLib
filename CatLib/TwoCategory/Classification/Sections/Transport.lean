@@ -256,7 +256,7 @@ theorem exists_comp (z : E.Section) {a : ∀ p, E.cat p} (e : ∀ p, a p ⟶ z.o
       left (E.act v (E.act u (e p))) (cell (z.comp u v).hom) * cell w.hom =
         right (z.map v) (cell (E.act₂ v s.hom)) * left (E.act v f) (cell t.hom) *
           right (e r) (cell ξ.hom) := by
-  have := isEquivalence_postcomp he (E.onObj v (E.onObj u (a p)))
+  have := Bicategory.IsEquivalence.postcomp he (E.onObj v (E.onObj u (a p)))
   obtain ⟨K, hK⟩ := exists_prism E (z.comp u v) s t w
   refine ⟨(postcomp _ (e r)).preimageIso K, hK.trans (congrArg _ ?_)⟩
   rw [right_cell]
@@ -271,7 +271,7 @@ theorem exists_push (m : Mor (𝟭 P) D E) (hm : ∀ p a b, ((m.fn p).map a b).I
     m.onObj_natural u (x p)
   have h₁ {p q : P} (u : p ⟶ q) : ∃ f : D.onObj u (x p) ⟶ x q, Bicategory.IsEquivalence f ∧
       Nonempty (E.act u (e p) ≫ z.map u ≅ (eqToHom (h₀ u) ≫ m.app q f) ≫ e q) := by
-    have h₂ := isEquivalence_postcomp (he q) (m.onObj q (D.onObj u (x p)))
+    have h₂ := Bicategory.IsEquivalence.postcomp (he q) (m.onObj q (D.onObj u (x p)))
     have h₃ := hm q (D.onObj u (x p)) (x q)
     have h₄ : Bicategory.IsEquivalence (eqToHom (h₀ u).symm ≫ E.act u (e p) ≫ z.map u) :=
       (isEquivalence_eqToHom _).comp ((isEquivalence_map (E.fn u) (he p)).comp (z.isEquivalence u))

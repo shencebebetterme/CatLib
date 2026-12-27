@@ -28,7 +28,7 @@ open CategoryTheory Bicategory CatLib.TwoCategory
 namespace CatLib.HigherCategory.MultifusionClassification
 
 open Cells
-open CoherentSections (isEquivalence_precomp isUnit_cell whiskerLeft_injective)
+open CoherentSections (isUnit_cell)
 
 /-- Whiskering by an equivalence is injective, up to the names of the ends. -/
 theorem cell_eq_of_left {B : Type*} [Bicategory B] {a b c b' c' : B} {f : a ⟶ b}
@@ -39,7 +39,7 @@ theorem cell_eq_of_left {B : Type*} [Bicategory B] {a b c b' c' : B} {f : a ⟶ 
   obtain rfl := eq_of_heq hg
   obtain rfl := eq_of_heq hh
   rw [left_cell, left_cell, cell_inj] at H
-  exact congrArg cell (whiskerLeft_injective hf H)
+  exact congrArg cell (Bicategory.IsEquivalence.whiskerLeft_injective hf H)
 
 namespace ActedFamily
 
@@ -50,7 +50,7 @@ variable {k : Type w} [Field k] {ι : Type} {S : Type u} [Quiver.{u} S]
 theorem exists_whiskerLeft_eq (F : Trans U V) (h : ∀ x, Bicategory.IsEquivalence (F.app x))
     {G G' : Trans V W} (Δ : F.comp G ⟶ F.comp G') : ∃ Γ : G ⟶ G', whiskerLeft F Γ = Δ := by
   have H (x : M.hom j) : ∃ γ : G.app x ⟶ G'.app x, F.app x ◁ γ = component Δ x :=
-    have := isEquivalence_precomp (h x) (W.obj x)
+    have := Bicategory.IsEquivalence.precomp (h x) (W.obj x)
     (precomp (W.obj x) (F.app x)).map_surjective (component Δ x)
   choose γ hγ using H
   have hγ' (x : M.hom j) : left (F.app x) (cell (γ x)) = cell (component Δ x) :=
@@ -85,7 +85,7 @@ theorem nonempty_iso_id (F : Trans U U) (h : ∀ x, Bicategory.IsEquivalence (F.
     (e : F.comp F ≅ F) : Nonempty (F ≅ Trans.id U) :=
   have : (F.precompose U).Full := ⟨exists_whiskerLeft_eq F h⟩
   have : (F.precompose U).Faithful := ⟨fun e => Subtype.ext (funext fun x =>
-    whiskerLeft_injective (h x) (congrFun (congrArg Subtype.val e) x))⟩
+    Bicategory.IsEquivalence.whiskerLeft_injective (h x) (congrFun (congrArg Subtype.val e) x))⟩
   ⟨(F.precompose U).preimageIso (e ≪≫ eqToIso F.comp_id.symm)⟩
 
 end ActedFamily

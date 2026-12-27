@@ -27,7 +27,6 @@ namespace CatLib.HigherCategory.MultifusionClassification
 
 open Cells GrayWords
 open GrayCategories (mkTwoFun heq_functor)
-open CoherentSections (isEquivalence_precomp)
 
 variable {k : Type w} [Field k] {ι : Type} {D : LinearGrayCat.{w, u} k ι} {t : ι}
   {p : ∀ i, D.hom i t} {i j l m : ι}
@@ -134,7 +133,7 @@ include hp in
 /-- A 2-morphism of first sides determines one of second sides. -/
 theorem exists_matches (f g : Hom x y) (η : f.fst ⟶ g.fst) : ∃! θ, Matches f g η θ := by
   have h₁ := hp i x.snd y.snd
-  have h₂ := isEquivalence_precomp x.isEquivalence (D.tensor (p i) y.snd)
+  have h₂ := Bicategory.IsEquivalence.precomp x.isEquivalence (D.tensor (p i) y.snd)
   let Φ := (D.left (p i)).map x.snd y.snd ⋙ precomp _ x.arrow
   refine ⟨Φ.preimage (f.iso.inv ≫ ((D.right (p j)).map _ _).map η ▷ y.arrow ≫ g.iso.hom), ?_,
     fun θ h => Φ.map_injective ?_⟩

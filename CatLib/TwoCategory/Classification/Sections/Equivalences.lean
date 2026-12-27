@@ -121,8 +121,8 @@ theorem isEquivalence_of_transformation {F' : A → B} {Φ : LinearTwoFun A B F}
     Φ.IsEquivalence ↔ Ψ.IsEquivalence := by
   rw [isEquivalence_iff, isEquivalence_iff]
   refine and_congr (forall₂_congr fun a b => ?_) (forall_congr' fun b => exists_congr fun a => ?_)
-  · have h₁ := isEquivalence_postcomp (he b) (F a)
-    have h₂ := isEquivalence_precomp (he a) (F' b)
+  · have h₁ := Bicategory.IsEquivalence.postcomp (he b) (F a)
+    have h₂ := Bicategory.IsEquivalence.precomp (he a) (F' b)
     refine ⟨fun h => ?_, fun h => ?_⟩
     · have := CategoryTheory.Functor.isEquivalence_of_iso (n a b)
       exact CategoryTheory.Functor.isEquivalence_of_comp_right _ (precomp (F' b) (e a))

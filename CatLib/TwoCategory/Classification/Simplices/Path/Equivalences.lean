@@ -24,7 +24,6 @@ open CategoryTheory Bicategory CatLib.TwoCategory
 namespace CatLib.HigherCategory.MultifusionClassification
 
 open PathObj
-open CoherentSections (isEquivalence_precomp isEquivalence_postcomp)
 
 variable {k : Type w} [Field k] {ι : Type} {D : LinearGrayCat.{w, u} k ι} {t : ι}
   {p : ∀ i, D.hom i t} {i j : ι}
@@ -42,7 +41,7 @@ theorem PathObj.Hom.fst_surjective
     Function.Surjective (Hom.fst : Hom x y → (x.fst ⟶ y.fst)) := by
   intro f
   have h₁ := h x.snd y.snd
-  have h₂ := isEquivalence_precomp x.isEquivalence (D.tensor (p i) y.snd)
+  have h₂ := Bicategory.IsEquivalence.precomp x.isEquivalence (D.tensor (p i) y.snd)
   let Φ := (D.left (p i)).map x.snd y.snd ⋙ precomp _ x.arrow
   exact ⟨⟨f, Φ.objPreimage _, (Φ.objObjPreimageIso _).symm⟩, rfl⟩
 
@@ -67,7 +66,7 @@ theorem PathObj.Hom.exists_matches_fst
     (h : ∀ x y : D.hom i j, ((D.right (p j)).map x y).IsEquivalence) {x y : PathObj D p i j}
     (f g : Hom x y) (θ : f.snd ⟶ g.snd) : ∃! η, Matches f g η θ := by
   have h₁ := h x.fst y.fst
-  have h₂ := isEquivalence_postcomp y.isEquivalence (D.tensor x.fst (p j))
+  have h₂ := Bicategory.IsEquivalence.postcomp y.isEquivalence (D.tensor x.fst (p j))
   let Φ := (D.right (p j)).map x.fst y.fst ⋙ postcomp _ y.arrow
   refine ⟨Φ.preimage (f.iso.hom ≫ x.arrow ◁ ((D.left (p i)).map _ _).map θ ≫ g.iso.inv), ?_,
     fun η h => Φ.map_injective ?_⟩
@@ -81,7 +80,7 @@ theorem PathObj.Hom.snd_surjective
     Function.Surjective (Hom.snd : Hom x y → (x.snd ⟶ y.snd)) := by
   intro g
   have h₁ := h x.fst y.fst
-  have h₂ := isEquivalence_postcomp y.isEquivalence (D.tensor x.fst (p j))
+  have h₂ := Bicategory.IsEquivalence.postcomp y.isEquivalence (D.tensor x.fst (p j))
   let Φ := (D.right (p j)).map x.fst y.fst ⋙ postcomp _ y.arrow
   exact ⟨⟨Φ.objPreimage _, g, Φ.objObjPreimageIso _⟩, rfl⟩
 

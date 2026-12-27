@@ -80,7 +80,7 @@ theorem IsCell.eq_of_right {f g : a ⟶ b} {x y : Cells B} (hx : IsCell (arr f) 
   obtain ⟨θ, rfl⟩ := hx.exists_hom
   obtain ⟨η, rfl⟩ := hy.exists_hom
   rw [right_cell, right_cell] at h
-  exact congrArg cell (whiskerRight_injective hq (cell_injective h))
+  exact congrArg cell (Bicategory.IsEquivalence.whiskerRight_injective hq (cell_injective h))
 
 /-- Strict 2-functors that are faithful on 2-morphisms are injective. -/
 theorem IsCell.eq_of_mapFun {k : Type w} [Field k] {B C : LinearTwoCat.{w, u} k} {F : B → C}

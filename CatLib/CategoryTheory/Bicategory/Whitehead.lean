@@ -6,7 +6,6 @@ module
 /-
 The Whitehead theorem for homomorphisms of bicategories.
 -/
-public import CatLib.CategoryTheory.Bicategory.Transformation
 public import CatLib.CategoryTheory.Bicategory.PointwiseEquivalence
 
 @[expose] public section
@@ -33,7 +32,7 @@ def toBase (a : A) (b : B) : (a ⟶ g b) ⥤ (F.obj a ⟶ b) :=
 
 instance (a : A) (b : B) : (toBase F g e a b).IsEquivalence :=
   haveI : (postcomp (F.obj a) (e b).hom).IsEquivalence :=
-    ((e b).postcompEquivalence (F.obj a)).isEquivalence_functor
+    (CatLib.TwoCategory.postcompEquivalence (e b) (F.obj a)).isEquivalence_functor
   inferInstanceAs (F.mapFunctor a (g b) ⋙ postcomp (F.obj a) (e b).hom).IsEquivalence
 
 /-- The chosen 1-cell over a 1-cell. -/
@@ -300,26 +299,25 @@ theorem isEquivalence_unitApp (a : A) : Bicategory.IsEquivalence (unitApp F g e 
 
 end Whitehead
 
-/-- Equivalence of objects can be read in the other direction. -/
-theorem equivalent_symm' {C : Type u₃} [Bicategory.{w₃, v₃} C] {x y : C}
-    (h : Bicategory.Equivalent C x y) : Bicategory.Equivalent C y x :=
-  let ⟨f, f', ⟨u⟩, ⟨c⟩⟩ := h
-  ⟨f', f, ⟨c.symm⟩, ⟨u.symm⟩⟩
-
-omit [∀ a a', (F.mapFunctor a a').IsEquivalence] in
-/-- A homomorphism that is essentially surjective on objects and an equivalence on categories of
-1-cells is an equivalence of bicategories. -/
-theorem isEquivalence_of_essSurj_of_mapFunctor
-    (hs : ∀ b : B, ∃ a : A, Bicategory.Equivalent B (F.obj a) b)
-    (he : ∀ a a', (F.mapFunctor a a').IsEquivalence) : F.IsEquivalence := by
-  choose g f hf using hs
-  choose k hu hc using hf
-  let e : ∀ b, F.obj (g b) ≌ b := fun b =>
-    Bicategory.Equivalence.mkOfAdjointifyCounit (hu b).some (hc b).some
-  exact ⟨Whitehead.inverse F g e,
-    equivalent_symm' (StrongTrans.equivalent_of_app (Whitehead.counitTrans F g e) fun b =>
-      ⟨k b, hu b, ⟨(e b).counit⟩⟩),
-    equivalent_symm' (StrongTrans.equivalent_of_app (Whitehead.unitTrans F g e)
-      (Whitehead.isEquivalence_unitApp F g e))⟩
-
 end CategoryTheory.Pseudofunctor
+
+namespace CatLib.TwoCategory
+
+open CategoryTheory.Pseudofunctor
+
+/-- Whitehead's criterion constructs a quasi-inverse of a biequivalence
+and adjoint equivalences from both identity pseudofunctors to the composites. -/
+theorem IsBiequivalence.exists_quasiInverse
+    {A B : Type*} [Bicategory A] [Bicategory B] {F : A ⥤ᵖ B} (h : IsBiequivalence F) :
+    ∃ G : B ⥤ᵖ A, Nonempty (Bicategory.Equivalence (Pseudofunctor.id B) (G.comp F)) ∧
+      Nonempty (Bicategory.Equivalence (Pseudofunctor.id A) (F.comp G)) := by
+  choose g he using h.onObjects
+  let e : ∀ b, Bicategory.Equivalence (F.obj (g b)) b := fun b => (he b).some
+  have := h.onHom
+  exact ⟨Whitehead.inverse F g e,
+    (StrongTrans.equivalent_of_app (Whitehead.counitTrans F g e)
+      (fun b => (e b).isEquivalence)).map reverse,
+    (StrongTrans.equivalent_of_app (Whitehead.unitTrans F g e)
+      (Whitehead.isEquivalence_unitApp F g e)).map reverse⟩
+
+end CatLib.TwoCategory

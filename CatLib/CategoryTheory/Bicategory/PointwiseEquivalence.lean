@@ -3,11 +3,12 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Bicategory.TwoCore
 /-
 Pseudonatural transformations whose components are equivalences.
 -/
 public import CatLib.CategoryTheory.Bicategory.Basic
-public import CatLib.CategoryTheory.Bicategory.QuasiInverse
+public import CatLib.TwoCategory.Biequivalence
 public import Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Pseudo
 
 @[expose] public section
@@ -30,24 +31,41 @@ open scoped Pseudofunctor.StrongTrans
 
 namespace CategoryTheory
 
+namespace Bicategory
+
+/-- The component `F x ≌ G x` of an adjoint equivalence `F ≌ G` of pseudofunctors (the counit
+re-adjointified).
+See more: Schommer-Pries, The classification of two-dimensional extended TQFTs, Definition 2.73.
+Catalogue: qt-def-free-symmetric-monoidal-bicategory-on-a-symmetric-monoidal-2. -/
+def Equivalence.appEquivalence {B C : Type*} [Bicategory B] [Bicategory C] {F G : B ⥤ᵖ C}
+    (e : F ≌ G) (x : B) : F.obj x ≌ G.obj x :=
+  .mkOfAdjointifyCounit
+    ⟨e.unit.hom.as.app x, e.unit.inv.as.app x, congrArg (fun m => m.as.app x) e.unit.hom_inv_id,
+      congrArg (fun m => m.as.app x) e.unit.inv_hom_id⟩
+    ⟨e.counit.hom.as.app x, e.counit.inv.as.app x,
+      congrArg (fun m => m.as.app x) e.counit.hom_inv_id,
+      congrArg (fun m => m.as.app x) e.counit.inv_hom_id⟩
+
+end Bicategory
+
 namespace Bicategory.Equivalence
 
 variable {B : Type u₁} [Bicategory.{w₁, v₁} B] {a b : B} (e : a ≌ b) {x : B}
 
 /-- Whiskering on the right with an equivalence is injective on 2-cells. -/
 theorem whiskerRight_cancel {f g : x ⟶ a} {η θ : f ⟶ g} (h : η ▷ e.hom = θ ▷ e.hom) : η = θ :=
-  (e.postcompEquivalence x).functor.map_injective h
+  (CatLib.TwoCategory.postcompEquivalence e x).functor.map_injective h
 
 /-- An isomorphism of 1-cells into the source of an equivalence from one of their composites with
 it. -/
 noncomputable def cancelRightIso {f g : x ⟶ a} (i : f ≫ e.hom ≅ g ≫ e.hom) : f ≅ g :=
-  (e.postcompEquivalence x).fullyFaithfulFunctor.preimageIso i
+  (CatLib.TwoCategory.postcompEquivalence e x).fullyFaithfulFunctor.preimageIso i
 
 /-- The isomorphism obtained by cancelling an equivalence composes with it to the given one. -/
 @[simp]
 theorem cancelRightIso_hom_whiskerRight {f g : x ⟶ a} (i : f ≫ e.hom ≅ g ≫ e.hom) :
     (e.cancelRightIso i).hom ▷ e.hom = i.hom :=
-  (e.postcompEquivalence x).fullyFaithfulFunctor.map_preimage i.hom
+  (CatLib.TwoCategory.postcompEquivalence e x).fullyFaithfulFunctor.map_preimage i.hom
 
 end Bicategory.Equivalence
 
@@ -215,8 +233,16 @@ theorem isEquivalence_of_app (θ : F ⟶ G) (h : ∀ a, Bicategory.IsEquivalence
 /-- Homomorphisms joined by a strong transformation with equivalences as components are
 equivalent. -/
 theorem equivalent_of_app (θ : F ⟶ G) (h : ∀ a, Bicategory.IsEquivalence (θ.app a)) :
-    Bicategory.Equivalent (B ⥤ᵖ C) F G :=
-  ⟨θ, isEquivalence_of_app θ h⟩
+    Nonempty (Bicategory.Equivalence F G) := by
+  obtain ⟨_, ⟨η⟩, ⟨ε⟩⟩ := isEquivalence_of_app θ h
+  exact ⟨.mkOfAdjointifyCounit η ε⟩
+
+/-- A strong transformation is an equivalence exactly when it is one at every object. -/
+theorem isEquivalence_iff_app (θ : F ⟶ G) :
+    Bicategory.IsEquivalence θ ↔ ∀ a, Bicategory.IsEquivalence (θ.app a) := by
+  refine ⟨?_, isEquivalence_of_app θ⟩
+  rintro ⟨_, ⟨η⟩, ⟨ε⟩⟩ a
+  exact ((Bicategory.Equivalence.mkOfAdjointifyCounit η ε).appEquivalence a).isEquivalence
 
 end Pseudofunctor.StrongTrans
 

@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Biequivalence
 /-
 Copyright 2026 Anthropic PBC
 SPDX-License-Identifier: Apache-2.0
@@ -21,18 +22,12 @@ variable {B : Type u} [Bicategory.{w, v} B]
 /-- An equivalence of objects of a bicategory has an inverse equivalence. -/
 theorem nonempty_equivalence_symm {a b : B} (h : Nonempty (Bicategory.Equivalence a b)) :
     Nonempty (Bicategory.Equivalence b a) :=
-  h.map fun e => Bicategory.Equivalence.mkOfAdjointifyCounit e.counit.symm e.unit.symm
+  h.map CatLib.TwoCategory.reverse
 
 /-- Two equivalences of objects of a bicategory have a composite equivalence. -/
 theorem nonempty_equivalence_trans {a b c : B} (h : Nonempty (Bicategory.Equivalence a b))
     (h' : Nonempty (Bicategory.Equivalence b c)) : Nonempty (Bicategory.Equivalence a c) := by
-  obtain ⟨e⟩ := h
-  obtain ⟨e'⟩ := h'
-  exact ⟨Bicategory.Equivalence.mkOfAdjointifyCounit
-    (e.unit ≪≫ whiskerLeftIso e.hom ((λ_ e.inv).symm ≪≫ whiskerRightIso e'.unit e.inv ≪≫
-      α_ _ _ _) ≪≫ (α_ _ _ _).symm)
-    (α_ _ _ _ ≪≫ whiskerLeftIso e'.inv ((α_ _ _ _).symm ≪≫ whiskerRightIso e.counit e'.hom ≪≫
-      λ_ e'.hom) ≪≫ e'.counit)⟩
+  exact ⟨CatLib.TwoCategory.chain h.some h'.some⟩
 
 /-- Equivalence of objects, pulled back along a map into a bicategory, is an equivalence
 relation. -/

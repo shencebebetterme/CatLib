@@ -133,8 +133,8 @@ theorem isFiniteAbelian_and_isSemisimple_hom (M N : SemisimpleModuleCat.{v, max 
   let G : Bimod Q.algebra P.algebra ⥤ (M ⟶ N) :=
     bimodToHom k P Q ⋙ precomp _ eP.inv ⋙ postcomp _ eQ.hom
   have : (precomp (leftModObj k Q) eP.inv).IsEquivalence :=
-    (eP.precompEquivalence (leftModObj k Q)).isEquivalence_inverse
-  have : (postcomp M eQ.hom).IsEquivalence := (eQ.postcompEquivalence M).isEquivalence_functor
+    (CatLib.TwoCategory.precompInvEquivalence eP (leftModObj k Q)).isEquivalence_functor
+  have : (postcomp M eQ.hom).IsEquivalence := (CatLib.TwoCategory.postcompEquivalence eQ M).isEquivalence_functor
   have : G.IsEquivalence := inferInstanceAs (_ ⋙ _ ⋙ _).IsEquivalence
   have : G.Additive :=
     haveI : (precomp (leftModObj k Q) eP.inv).Additive :=

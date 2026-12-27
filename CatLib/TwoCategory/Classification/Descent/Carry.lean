@@ -36,7 +36,7 @@ variable {x y : D.Section} (f g : x ⟶ y) {p q r : P} (u : p ⟶ q) (v : q ⟶ 
 
 theorem exists_carry (η : f.app p ⟶ g.app p) : ∃ θ : f.app q ⟶ g.app q,
     D.act₂ u η ▷ y.map u ≫ (g.naturality u).hom = (f.naturality u).hom ≫ x.map u ◁ θ := by
-  have := isEquivalence_precomp (x.isEquivalence u) (y.obj q)
+  have := Bicategory.IsEquivalence.precomp (x.isEquivalence u) (y.obj q)
   refine ⟨(precomp _ (x.map u)).preimage
     ((f.naturality u).inv ≫ D.act₂ u η ▷ y.map u ≫ (g.naturality u).hom), ?_⟩
   exact (Iso.inv_comp_eq _).1 ((precomp _ (x.map u)).map_preimage _).symm
@@ -44,7 +44,7 @@ theorem exists_carry (η : f.app p ⟶ g.app p) : ∃ θ : f.app q ⟶ g.app q,
 variable {f g} in
 theorem carry_unique {θ θ' : f.app q ⟶ g.app q} (h : (f.naturality u).hom ≫ x.map u ◁ θ =
     (f.naturality u).hom ≫ x.map u ◁ θ') : θ = θ' :=
-  whiskerLeft_injective (x.isEquivalence u) ((cancel_epi _).1 h)
+  Bicategory.IsEquivalence.whiskerLeft_injective (x.isEquivalence u) ((cancel_epi _).1 h)
 
 theorem exists_carry_linear : ∃ c : (f.app p ⟶ g.app p) →ₗ[k] (f.app q ⟶ g.app q), ∀ η,
     D.act₂ u η ▷ y.map u ≫ (g.naturality u).hom = (f.naturality u).hom ≫ x.map u ◁ c η := by
@@ -77,7 +77,7 @@ theorem eq_carry {η : f.app p ⟶ g.app p} {θ : f.app q ⟶ g.app q}
     rw [cell_comp, cell_comp, ← left_cell, ← left_cell, ← cell_carry, h]))
 
 theorem carry_injective : Function.Injective (carry f g u) := fun η θ h =>
-  D.act₂_injective u (whiskerRight_injective (y.isEquivalence u)
+  D.act₂_injective u (Bicategory.IsEquivalence.whiskerRight_injective (y.isEquivalence u)
     ((cancel_mono (g.naturality u).hom).1 (by rw [carry_spec, carry_spec, h])))
 
 theorem carry_comp (η : f.app p ⟶ g.app p) :
@@ -126,7 +126,7 @@ theorem carry_bijective (h : ∀ a b, ((D.fn u).map a b).Full) :
     Function.Bijective (carry f g u) := by
   refine ⟨carry_injective f g u, fun θ => ?_⟩
   have := h (x.obj p) (y.obj p)
-  have := isEquivalence_postcomp (y.isEquivalence u) (D.onObj u (x.obj p))
+  have := Bicategory.IsEquivalence.postcomp (y.isEquivalence u) (D.onObj u (x.obj p))
   obtain ⟨η, hη⟩ := (postcomp _ (y.map u)).map_surjective (X := D.act u (f.app p))
     (Y := D.act u (g.app p)) ((f.naturality u).hom ≫ x.map u ◁ θ ≫ (g.naturality u).inv)
   obtain ⟨η, rfl⟩ := ((D.fn u).map (x.obj p) (y.obj p)).map_surjective η

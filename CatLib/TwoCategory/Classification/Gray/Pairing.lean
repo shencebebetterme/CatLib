@@ -281,7 +281,7 @@ theorem isEquivalence_boxPairing {ev : G.tensor y x ⟶ G.unit j} {coev : G.unit
     (hf : Bicategory.IsEquivalence f) (w : G.hom j i) : (boxPairing G ev f w).IsEquivalence := by
   have h₁ : (boxPairing G ev (𝟙 x) w).IsEquivalence :=
     isEquivalence_toPairing (D := G.toGrayCat) w h
-  have := isEquivalence_precomp (isEquivalence_box G (Bicategory.isEquivalence_id w) hf) (G.unit j)
+  have := Bicategory.IsEquivalence.precomp (isEquivalence_box G (Bicategory.IsEquivalence.id w) hf) (G.unit j)
   exact Functor.isEquivalence_of_iso (boxPairingIso G ev f w)
 
 end Box

@@ -6,8 +6,8 @@ module
 /-
 Pseudofunctors on homotopy categories of bicategories.
 -/
-public import CatLib.CategoryTheory.Bicategory.Biequivalence
-public import CatLib.CategoryTheory.Bicategory.Transformation
+public import CatLib.CategoryTheory.Bicategory.Basic
+public import Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Pseudo
 public import CatLib.TwoCategory.HomotopyOneCategory
 
 @[expose] public section

@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.ObjectEquivalence
 public import CatLib.CategoryTheory.Bicategory.AdjunctionTransport
 public import CatLib.TensorCategory.Module.SeparableFunctor
 public import CatLib.TwoCategory.Gray.End
@@ -35,15 +36,6 @@ namespace CatLib.HigherCategory.MultifusionClassification
 
 variable {B : Type u₁} [Bicategory.{w₁, v₁} B] {C : Type u₂} [Bicategory.{w₂, v₂} C]
 
-/-- The composite of two equivalences in a bicategory. -/
-theorem nonempty_equivalence_trans {a b c : C} (e : Bicategory.Equivalence a b)
-    (e' : Bicategory.Equivalence b c) : Nonempty (Bicategory.Equivalence a c) :=
-  ⟨.mkOfAdjointifyCounit
-    (e.unit ≪≫ whiskerLeftIso e.hom ((λ_ e.inv).symm ≪≫ whiskerRightIso e'.unit e.inv ≪≫
-      α_ _ _ _) ≪≫ (α_ _ _ _).symm)
-    (α_ _ _ _ ≪≫ whiskerLeftIso e'.inv ((α_ _ _ _).symm ≪≫ whiskerRightIso e.counit e'.hom
-      ≪≫ λ_ e'.hom) ≪≫ e'.counit)⟩
-
 variable (F : B ⥤ᵖ C) (he : ∀ a b, (F.mapFunctor a b).IsEquivalence)
 
 include he in
@@ -75,12 +67,6 @@ theorem nonempty_equivalence_of_map {a b : B}
 variable (hs : ∀ c : C, ∃ a : B, Nonempty (Bicategory.Equivalence (F.obj a) c))
 
 include he hs in
-/-- A pseudofunctor with these properties has a quasi-inverse. -/
-theorem isEquivalence : F.IsEquivalence :=
-  F.isEquivalence_of_essSurj_of_mapFunctor
-    (fun c => let ⟨a, ⟨e⟩⟩ := hs c; ⟨a, e.hom, e.inv, ⟨e.unit⟩, ⟨e.counit⟩⟩) he
-
-include he hs in
 /-- Separable monads split when those of the target do. -/
 theorem separableMonadsSplit_of_equivalence (hC : SeparableMonadsSplit C) :
     SeparableMonadsSplit B := by
@@ -90,11 +76,11 @@ theorem separableMonadsSplit_of_equivalence (hC : SeparableMonadsSplit C) :
   obtain ⟨⟨x, l, r, S, hS⟩⟩ := hC (F.obj a) (F.map p) (hp.map E p)
   have h₀ : SplitsThrough (F.map p) (mapMul F (monadMul p)) x :=
     ⟨l, r, S.adj, ⟨hS.section_, hS.id⟩, S.ψ, S.mul⟩
-  obtain ⟨G, -, θ, θ', ⟨u⟩, ⟨c⟩⟩ := isEquivalence F he hs
+  obtain ⟨G, -, ⟨θ⟩⟩ := (show IsBiequivalence F from ⟨he, hs⟩).exists_quasiInverse
   have h₁ := h₀.map G
   rw [← mapMul_comp] at h₁
-  have h₂ := SplitsThrough.of_trans (F := Pseudofunctor.id B) θ
-    (isEquivalence_app (.mkOfAdjointifyCounit u c) a).1 h₁
+  have h₂ := SplitsThrough.of_trans (F := Pseudofunctor.id B) θ.hom
+    (θ.appEquivalence a).isEquivalence h₁
   have h₃ : SplitsThrough p (monadMul p) (G.obj x) := by
     have : mapMul (Pseudofunctor.id B) (monadMul p) = monadMul p := Category.id_comp _
     rwa [this] at h₂
@@ -242,26 +228,10 @@ theorem finite_equivalenceClasses_of_equivalence (hC : IsFiniteSemisimpleTwoCate
   have := hC.finite_equivalenceClasses
   have down : ∀ (a : B), Simple (𝟙 a) ↔ Simple (𝟙 (F.obj a)) := fun a => by
     have := he a a
-    have := (hC.isFiniteSemisimple (F.obj a) (F.obj a)).1
-    rw [← Reduction.simple_iff_of_closed (F.mapFunctor a a) (exists_iso_of_retract _) (𝟙 a)]
-    exact ⟨fun (h : Simple (F.map (𝟙 a))) => Simple.of_iso (F.mapId a).symm,
-      fun h => show Simple (F.map (𝟙 a)) from Simple.of_iso (F.mapId a)⟩
+    exact (simple_obj_iff (F.mapFunctor a a) (𝟙 a)).symm.trans
+      (Simple.iff_of_iso (F.mapId a))
   have across : ∀ {x y : C}, Bicategory.Equivalence x y → Simple (𝟙 y) → Simple (𝟙 x) :=
-    fun {x y} e hy => by
-      let Φ : (y ⟶ y) ⥤ (x ⟶ x) := precomp y e.hom ⋙ postcomp x e.inv
-      have : Φ.IsEquivalence :=
-        ((e.precompEquivalence y).trans (Bicategory.Equivalence.postcompEquivalence
-          (Bicategory.Equivalence.mkOfAdjointifyCounit e.counit.symm e.unit.symm) x)).isEquivalence_functor
-      have : Φ.Additive := ⟨fun {f g η θ} => by
-        change (e.hom ◁ (η + θ)) ▷ e.inv = (e.hom ◁ η) ▷ e.inv + (e.hom ◁ θ) ▷ e.inv
-        rw [CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add, CatLib.TwoCategory.LocallyAdditive.add_whiskerRight]⟩
-      have := (hC.isFiniteSemisimple x x).1
-      have := (hC.isFiniteSemisimple y y).1
-      have := hy
-      have : Simple (Φ.obj (𝟙 y)) :=
-        (Reduction.simple_iff_of_closed Φ (exists_iso_of_retract _) (𝟙 y)).2 hy
-      have : Simple ((e.hom ≫ 𝟙 y) ≫ e.inv) := this
-      exact Simple.of_iso (e.unit ≪≫ whiskerRightIso (ρ_ e.hom).symm e.inv)
+    fun e => (simpleObject_iff_of_equivalence e).2
   choose g hg using fun X : {X : C // Simple (𝟙 X)} => hs X.1
   let φ : {X : C // Simple (𝟙 X)} → {X : B // Simple (𝟙 X)} := fun X =>
     ⟨g X, (down _).2 (across (hg X).some X.2)⟩
@@ -270,10 +240,8 @@ theorem finite_equivalenceClasses_of_equivalence (hC : IsFiniteSemisimpleTwoCate
       Quot fun X Y : {X : B // Simple (𝟙 X)} => Nonempty (Bicategory.Equivalence X.1 Y.1) :=
     Quot.lift (fun X => Quot.mk _ (φ X)) fun X Y h => Quot.sound (by
       obtain ⟨e⟩ := h
-      obtain ⟨f⟩ := nonempty_equivalence_trans (hg X).some e
-      obtain ⟨f'⟩ := nonempty_equivalence_trans f
-        (.mkOfAdjointifyCounit (hg Y).some.counit.symm (hg Y).some.unit.symm)
-      exact nonempty_equivalence_of_map F he f')
+      exact nonempty_equivalence_of_map F he
+        (chain (chain (hg X).some e) (reverse (hg Y).some)))
   refine Finite.of_surjective ψ fun z => ?_
   induction z using Quot.ind with
   | mk X =>

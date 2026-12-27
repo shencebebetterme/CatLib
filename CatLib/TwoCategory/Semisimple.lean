@@ -29,11 +29,13 @@ class LocallyFiniteSemisimple (k : Type*) [Field k] (B : Type*) [Bicategory B]
   finite (X Y : B) : FiniteAbelianCategory k (X ⟶ Y)
   semisimple {X Y : B} (f : X ⟶ Y) : IsFiniteSemisimple f
 
-variable {B : Type*} [Bicategory B] [∀ X Y : B, Abelian (X ⟶ Y)]
+variable {B : Type*} [Bicategory B]
 
 /-- Simplicity of an object means simplicity of its identity 1-cell. -/
-abbrev SimpleObject (X : B) : Prop := Simple (𝟙 X)
+abbrev SimpleObject [∀ X Y : B, Limits.HasZeroMorphisms (X ⟶ Y)] (X : B) : Prop :=
+  Simple (𝟙 X)
 
+variable [∀ X Y : B, Abelian (X ⟶ Y)]
 variable (k : Type*) [Field k] [∀ X Y : B, Linear k (X ⟶ Y)]
     [LocallyFiniteSemisimple k B] [HasAdjoints B]
 

@@ -128,9 +128,9 @@ theorem isEquivalence_map_iff_unit (h : D.IsDualPair x y) (w : D.hom j i) :
   have e := toPairing_comp_map Φ ev w
   have he {a b : E.hom (F j) (F j)} (h : a = b) : Bicategory.IsEquivalence (eqToHom h) := by
     subst h
-    exact Bicategory.isEquivalence_id a
-  have h₃ := isEquivalence_precomp (he (Φ.obj_tensor w x).symm) (Φ.obj j j (D.unit j))
-  have h₄ := isEquivalence_postcomp (he (Φ.obj_unit j)) (E.tensor (Φ.obj j i w) (Φ.obj i j x))
+    exact Bicategory.IsEquivalence.id a
+  have h₃ := Bicategory.IsEquivalence.precomp (he (Φ.obj_tensor w x).symm) (Φ.obj j j (D.unit j))
+  have h₄ := Bicategory.IsEquivalence.postcomp (he (Φ.obj_unit j)) (E.tensor (Φ.obj j i w) (Φ.obj i j x))
   constructor
   · intro h₅
     have h₆ : (toPairing ev w ⋙ (Φ.fn j j).map _ _ ⋙

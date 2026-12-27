@@ -81,10 +81,10 @@ theorem exists_comp_iso_id (f : x ⟶ y) (hf : ∀ p, Bicategory.IsEquivalence (
       eqToHom_whiskerRight, cell_eqToHom, one_mul, mul_one, left_cell, right_cell]
     rfl
   let n {p q : P} (u : p ⟶ q) : D.act u (g p) ≫ x.map u ≅ y.map u ≫ g q :=
-    have := isEquivalence_postcomp (hf q) (D.onObj u (y.obj p))
+    have := Bicategory.IsEquivalence.postcomp (hf q) (D.onObj u (y.obj p))
     (postcomp _ (f.app q)).preimageIso (K u)
   have hn {p q : P} (u : p ⟶ q) : right (f.app q) (cell (n u).hom) = cell (K u).hom := by
-    have := isEquivalence_postcomp (hf q) (D.onObj u (y.obj p))
+    have := Bicategory.IsEquivalence.postcomp (hf q) (D.onObj u (y.obj p))
     rw [right_cell]
     exact congrArg cell ((postcomp _ (f.app q)).map_preimage (K u).hom)
   let G : PreHom y x := { app := g, naturality := fun {_ _} u => n u }

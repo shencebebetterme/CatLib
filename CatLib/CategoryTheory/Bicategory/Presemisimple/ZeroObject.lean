@@ -50,32 +50,6 @@ theorem isZeroObject_of_forall_isZero {z : B} (h : ∀ f : z ⟶ z, Limits.IsZer
   have : F.IsEquivalence := {}
   exact ⟨F.asEquivalence⟩
 
-/-- The identity 1-morphism of an object is an equivalence. -/
-theorem isEquivalence_id (a : B) : IsEquivalence (𝟙 a) :=
-  ⟨𝟙 a, ⟨(λ_ (𝟙 a)).symm⟩, ⟨λ_ (𝟙 a)⟩⟩
-
-/-- A 1-morphism isomorphic to an equivalence is an equivalence. -/
-theorem IsEquivalence.of_iso {a b : B} {f f' : a ⟶ b} (e : f ≅ f') (h : IsEquivalence f) :
-    IsEquivalence f' := by
-  obtain ⟨g, ⟨η⟩, ⟨ε⟩⟩ := h
-  exact ⟨g, ⟨η ≪≫ whiskerRightIso e g⟩, ⟨whiskerLeftIso g e.symm ≪≫ ε⟩⟩
-
-/-- An equivalence has an inverse that is an equivalence. -/
-theorem IsEquivalence.exists_inverse {a b : B} {f : a ⟶ b} (h : IsEquivalence f) :
-    ∃ g : b ⟶ a, IsEquivalence g ∧ Nonempty (𝟙 a ≅ f ≫ g) ∧ Nonempty (g ≫ f ≅ 𝟙 b) := by
-  obtain ⟨g, ⟨η⟩, ⟨ε⟩⟩ := h
-  exact ⟨g, ⟨f, ⟨ε.symm⟩, ⟨η.symm⟩⟩, ⟨η⟩, ⟨ε⟩⟩
-
-/-- A 1-morphism is an equivalence exactly when it is isomorphic to the 1-morphism of an
-adjoint equivalence. -/
-theorem isEquivalence_iff_exists_equivalence {a b : B} (f : a ⟶ b) :
-    IsEquivalence f ↔ ∃ e : Bicategory.Equivalence a b, Nonempty (e.hom ≅ f) := by
-  constructor
-  · rintro ⟨g, ⟨η⟩, ⟨ε⟩⟩
-    exact ⟨Equivalence.mkOfAdjointifyCounit η ε, ⟨Iso.refl _⟩⟩
-  · rintro ⟨e, ⟨i⟩⟩
-    exact IsEquivalence.of_iso i ⟨e.inv, ⟨e.unit⟩, ⟨e.counit⟩⟩
-
 /-- The composite of two fully faithful 1-morphisms is fully faithful. -/
 theorem IsFullyFaithful.comp {A X Y : B} {f : A ⟶ X} {g : X ⟶ Y} (hf : IsFullyFaithful f)
     (hg : IsFullyFaithful g) : IsFullyFaithful (f ≫ g) := fun a =>
@@ -90,12 +64,8 @@ theorem IsFullyFaithful.comp {A X Y : B} {f : A ⟶ X} {g : X ⟶ Y} (hf : IsFul
 categories of 1-morphisms. -/
 theorem IsEquivalence.isFullyFaithful {A X : B} {f : A ⟶ X} (h : IsEquivalence f) :
     IsFullyFaithful f := fun a => by
-  obtain ⟨g, ⟨η⟩, ⟨ε⟩⟩ := h
-  let E : (a ⟶ A) ≌ (a ⟶ X) := CategoryTheory.Equivalence.mk (postcomp a f) (postcomp a g)
-    ((rightUnitorNatIso a A).symm ≪≫ (postcomposing a A A).mapIso η ≪≫
-      (associatorNatIsoLeft a f g).symm)
-    (associatorNatIsoLeft a g f ≪≫ (postcomposing a X X).mapIso ε ≪≫ rightUnitorNatIso a X)
-  exact ⟨E.full_functor, E.faithful_functor⟩
+  have := h.postcomp a
+  exact ⟨inferInstance, inferInstance⟩
 
 end General
 

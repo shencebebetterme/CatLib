@@ -6,7 +6,7 @@ module
 /-
 Equivalences descend to equivalences.
 -/
-public import CatLib.CategoryTheory.Bicategory.QuasiInverse
+public import CatLib.TwoCategory.Biequivalence
 public import CatLib.TwoCategory.Reduction.PointwiseSplit.Existence
 
 @[expose] public section
@@ -124,9 +124,9 @@ theorem isEquivalence_of_linear_equivalence (S : Codescent μ η l) (S' : Codesc
     [IsIdempotentComplete (c' ⟶ c)] (e : Bicategory.Equivalence a a')
     {π : p ≫ e.hom ≅ e.hom ≫ p'} (hπ : IsMonadSquare μ η μ' η' π) {v : c ⟶ c'}
     {σ : l ≫ v ≅ e.hom ≫ l'} (hσ : IsLinearSquare S.act S'.act π σ) : IsEquivalence v := by
-  let F := e.precompEquivalence a
+  let F := (CatLib.TwoCategory.precompInvEquivalence e a).symm
   have hfaith : ∀ {d : D} {f g : a' ⟶ d} {x y : f ⟶ g}, e.hom ◁ x = e.hom ◁ y → x = y :=
-    fun {d} _ _ _ _ h => (e.precompEquivalence d).functor.map_injective h
+    fun {d} _ _ _ _ h => (CatLib.TwoCategory.precompInvEquivalence e d).inverse.map_injective h
   let z : e.hom ≫ (p' ≫ e.inv) ≅ e.hom ≫ (e.inv ≫ p) :=
     (α_ e.hom p' e.inv).symm ≪≫ (whiskerRightIso π e.inv).symm ≪≫ α_ p e.hom e.inv ≪≫
       conjSquare (idNat p) e.unit e.unit ≪≫ α_ e.hom e.inv p

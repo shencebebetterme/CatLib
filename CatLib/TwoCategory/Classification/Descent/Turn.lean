@@ -69,7 +69,7 @@ theorem exists_turn {u v : p ⟶ q} (h : r.map u = r.map v) : ∃ θ : f.app q �
     (by rw [arr_comp, arr_comp, Section.arr_pull_map, Section.arr_pull_map, x.arr_map_congr h])
     (f.naturality v)
   have he : cell e.hom = cell (f.naturality v).hom := cell_castIso _ _ _
-  have := isEquivalence_precomp (((D.pull r).push x).isEquivalence u) (y.obj (r.obj q))
+  have := Bicategory.IsEquivalence.precomp (((D.pull r).push x).isEquivalence u) (y.obj (r.obj q))
   refine ⟨(precomp _ (((D.pull r).push x).map u)).preimage ((f.naturality u).inv ≫ e.hom), ?_⟩
   rw [← left_arr (x.arr_pull_map r u), left_cell, ← cell_comp, ← he]
   refine congrArg cell (Eq.symm ?_)
@@ -124,7 +124,7 @@ theorem turn_unique {u : p ⟶ q} {m : x.obj (r.obj q) ⟶ y.obj (r.obj q)} {θ 
       cell (f.naturality u).hom * left (x.map (r.map u)) (cell θ')) : θ = θ' := by
   have h' := (isUnit_cell _).mul_left_cancel h
   rw [left_cell, left_cell] at h'
-  exact whiskerLeft_injective (x.isEquivalence (r.map u)) (cell_injective h')
+  exact Bicategory.IsEquivalence.whiskerLeft_injective (x.isEquivalence (r.map u)) (cell_injective h')
 
 variable {τ : IdInvolution P} (hr : ∀ p, r.map (τ.app p) = r.map (𝟙 p))
 
