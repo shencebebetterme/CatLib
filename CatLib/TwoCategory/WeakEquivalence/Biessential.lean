@@ -125,7 +125,7 @@ theorem isWeakEquivalence_iff_exists_equivalence
       (∀ (i j : ι) (x y : D.hom i j), ((Φ.fn i j).map x y).IsEquivalence) ∧
         ∀ (i j : ι) (y : E.hom i j), ∃ x, Nonempty (Bicategory.Equivalence (Φ.obj i j x) y) := by
   refine ⟨fun h => ⟨h.isEquivalence, fun i j y => exists_equivalence_of_generates (Φ.fn i j)
-    (h.isEquivalence i j) (hD i j) (hE i j).isFiniteSemisimple
+    (h.isEquivalence i j) (hD i j) (hE i j).homSemisimple
     (fun f => (hE i j).adjoints.both f) (h.generates i j y)⟩, fun h => ⟨h.1, fun i j y => ?_⟩⟩
   obtain ⟨x, ⟨e⟩⟩ := h.2 i j y
   exact ⟨1, fun _ => x, fun _ => e.inv, fun _ => e.hom, fun _ => e.counit.inv,

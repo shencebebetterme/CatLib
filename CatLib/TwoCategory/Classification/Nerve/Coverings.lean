@@ -54,7 +54,7 @@ variable {L}
 
 /-- Every functor to a category of elements is given by its elements. -/
 theorem exists_eq_liftElements {x : J ⥤ L.Elements} {z : J ⥤ D}
-    (h : x ⋙ CategoryOfElements.π L = z) : ∃ σ hσ, x = liftElements L z σ hσ := by
+    (h : x ⋙ Functor.Elements.π L = z) : ∃ σ hσ, x = liftElements L z σ hσ := by
   subst h
   exact ⟨fun j => (x.obj j).2, fun _ _ f => (x.map f).2, rfl⟩
 
@@ -66,7 +66,7 @@ theorem liftElements_eq_iff {z : J ⥤ D} {σ τ : ∀ j, L.obj (z.obj j)} {hσ 
 
 /-- The projection of a category of elements is a covering if the functor inverts all morphisms. -/
 theorem isCovering_nerveMap_π (hL : ∀ ⦃a b : D⦄ (f : a ⟶ b), IsIso (L.map f)) :
-    IsCovering (nerveMap (CategoryOfElements.π L)) := by
+    IsCovering (nerveMap (Functor.Elements.π L)) := by
   intro d d' θ (z : Fin (d.unop.len + 1) ⥤ D) (x : Fin (d'.unop.len + 1) ⥤ L.Elements) hx
   let r := θ.unop.toOrderHom
   obtain ⟨σ, hσ, rfl⟩ := exists_eq_liftElements (x := x) (z := r.monotone.functor ⋙ z) hx

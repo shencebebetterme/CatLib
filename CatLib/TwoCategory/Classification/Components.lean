@@ -71,7 +71,7 @@ include hB
 
 /-- Every object of a finite semisimple 2-category is a direct sum of simple objects. -/
 theorem exists_simpleSummands [IsAlgClosed k] (X : B) : Nonempty (SimpleSummands X) := by
-  have := (hB.isFiniteSemisimple X X).1
+  have := (hB.homSemisimple X X).1
   obtain ⟨n, p, b, hp, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose (𝟙 X)
   let e := e₀.symm
   have hsplit (i : Fin n) : ∃ (c : B) (ι : c ⟶ X) (ρ : X ⟶ c), Simple (𝟙 c) ∧

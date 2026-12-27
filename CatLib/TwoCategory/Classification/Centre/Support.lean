@@ -65,9 +65,9 @@ variable {k : Type w₀} [Field k] [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b
 theorem exists_support (hB : IsFiniteSemisimpleTwoCategory B k) (y o : B) :
     ∃ (F : y ⟶ o) (G : o ⟶ y) (S : 𝟙 y ⟶ F ≫ G) (R : F ≫ G ⟶ 𝟙 y),
       ∀ g : y ⟶ o, (S ≫ R) ▷ g = 𝟙 _ := by
-  obtain ⟨F, hF⟩ := exists_generator (hB.isFiniteSemisimple y o)
+  obtain ⟨F, hF⟩ := exists_generator (hB.homSemisimple y o)
   obtain ⟨⟨G, adj⟩⟩ := (hB.adjoints.isLeftAdjoint F).nonempty
-  obtain ⟨R, hR⟩ := (hB.isFiniteSemisimple y y).exists_regular adj.unit
+  obtain ⟨R, hR⟩ := (hB.homSemisimple y y).exists_regular adj.unit
   have h₁ : (adj.unit ≫ R) ▷ F = 𝟙 _ := by
     have h : (adj.unit ≫ R) ▷ F ≫ leftZigzag adj.unit adj.counit =
         leftZigzag adj.unit adj.counit := by

@@ -62,14 +62,14 @@ variable {D} (Φ : P ⥤ Type u)
 /-- The restriction of a family with comparisons to a covering. -/
 @[reducible]
 def PreSection.elements (x : PreSection D) :
-    PreSection (D.restrict (CategoryOfElements.π Φ)) where
+    PreSection (D.restrict (Functor.Elements.π Φ)) where
   obj e := x.obj e.1
   map w := x.map w.1
   comp w w' := x.comp w.1 w'.1
 
 /-- The restriction of a coherent section to a covering. -/
 @[reducible]
-def Section.elements (x : D.Section) : (D.restrict (CategoryOfElements.π Φ)).Section where
+def Section.elements (x : D.Section) : (D.restrict (Functor.Elements.π Φ)).Section where
   obj e := x.obj e.1
   map w := x.map w.1
   isEquivalence w := x.isEquivalence w.1
@@ -87,7 +87,7 @@ theorem map_surjective {p q : P} (u : p ⟶ q) : Function.Surjective (Φ.map u) 
 /-- Comparisons are coherent if jointly faithful 1-morphisms to a coherent section on a covering
 commute with them. -/
 theorem PreSection.isCoherent_of_covering {x : PreSection D}
-    {L : (D.restrict (CategoryOfElements.π Φ)).Section} (f : PreSection.Hom (x.elements Φ) L)
+    {L : (D.restrict (Functor.Elements.π Φ)).Section} (f : PreSection.Hom (x.elements Φ) L)
     (hf : ∀ p, AreJointlyFaithful fun s : Φ.obj p => f.app (Φ.elementsMk p s)) :
     x.IsCoherent := by
   intro p q r s u v w

@@ -159,7 +159,7 @@ theorem HasBaseChanges.isFiniteSemisimple_of_cover [IsAlgClosed k] [AdmitsMultif
   have : ∀ a b : (VecG.superVec k), Module.Finite k (a ⟶ b) := AdmitsLocallyFinite.finite_hom (k := k)
   choose Y Φ hΦ using fun i => h (t i)
   refine isFiniteSemisimple_of_counits (fun i => (Φ i).functor.fn 0 0)
-    (fun i => (Y i).isMultifusion.isFiniteSemisimpleTwoCategory.isFiniteSemisimple _ _)
+    (fun i => (Y i).isMultifusion.isFiniteSemisimpleTwoCategory.homSemisimple _ _)
     (κ := fun i => (centralActUnit X y).hom ≫ (centralAct X y).map (c i))
     (κ' := fun i => (centralAct X y).map (r i) ≫ (centralActUnit X y).inv)
     (sum_centralAct_comp X y hr)

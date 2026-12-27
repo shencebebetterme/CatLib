@@ -33,7 +33,7 @@ namespace TwoDiagram
 
 section
 
-variable (L : (D.restrict (CategoryOfElements.π Φ)).Section) {p q r : P}
+variable (L : (D.restrict (Functor.Elements.π Φ)).Section) {p q r : P}
 
 /-- The values of a coherent section on a covering at the points of a fibre. -/
 def sheetObj (s : Φ.obj p) : D.cat p := L.obj (Φ.elementsMk p s)
@@ -61,7 +61,7 @@ variable [∀ {p q : P} (u : p ⟶ q), IsIso (Φ.map u)]
 
 /-- Comparisons of products with a coherent section on a covering. -/
 theorem exists_sumMap (h : ∀ p, IsLocallyAdditive (D.cat p))
-    {L : (D.restrict (CategoryOfElements.π Φ)).Section} {x : ∀ p, D.cat p}
+    {L : (D.restrict (Functor.Elements.π Φ)).Section} {x : ∀ p, D.cat p}
     {f : ∀ p (s : Φ.obj p), x p ⟶ sheetObj L s} (hf : ∀ p, AreProjections (f p))
     (hf' : ∀ p {C : LinearTwoCat.{w, u} k} {F : D.cat p → C} (G : LinearTwoFun (D.cat p) C F)
       [IsLocallyAdditive C.Obj], AreProjections fun s => (G.map _ _).obj (f p s))
@@ -82,7 +82,7 @@ theorem exists_sumMap (h : ∀ p, IsLocallyAdditive (D.cat p))
 
 /-- A family of products with comparisons with a coherent section on a covering has coherent
 comparisons. -/
-theorem exists_sumComp {L : (D.restrict (CategoryOfElements.π Φ)).Section} {x : ∀ p, D.cat p}
+theorem exists_sumComp {L : (D.restrict (Functor.Elements.π Φ)).Section} {x : ∀ p, D.cat p}
     {f : ∀ p (s : Φ.obj p), x p ⟶ sheetObj L s} (hf : ∀ p, AreProjections (f p))
     {m : ∀ {p q : P} (u : p ⟶ q), D.onObj u (x p) ⟶ x q}
     (n : ∀ {p q : P} (u : p ⟶ q) {s : Φ.obj p} {t : Φ.obj q} (h : Φ.map u s = t),
@@ -118,7 +118,7 @@ theorem exists_sumComp {L : (D.restrict (CategoryOfElements.π Φ)).Section} {x 
 section. -/
 theorem exists_projections [∀ p, Finite (Φ.obj p)]
     (hB : ∀ p, IsLocallyAdditive (D.cat p)) (h : ∀ p, HasFiniteSums (D.cat p))
-    (L : (D.restrict (CategoryOfElements.π Φ)).Section) : ∃ (x : D.Section) (f : x.elements Φ ⟶ L),
+    (L : (D.restrict (Functor.Elements.π Φ)).Section) : ∃ (x : D.Section) (f : x.elements Φ ⟶ L),
       ∀ p, AreProjections fun s : Φ.obj p => f.app (Φ.elementsMk p s) := by
   choose x f hf hf' using fun p => exists_areProjections (h p) fun s : Φ.obj p => sheetObj L s
   choose m hm n using fun {p q : P} (u : p ⟶ q) => exists_sumMap hB hf hf' u

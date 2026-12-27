@@ -141,7 +141,7 @@ def act {n : SimplexCategory} (z : ComposableArrows ParityCat.{w} n.len)
   sheets := x.sheets
   lift :=
     { app := fun m y => smulApp BZTwo.{w}.X B.X (n := op m)
-        (y ⋙ CategoryOfElements.π _ ⋙ z : ComposableArrows ParityCat.{w} m.len) (x.lift.app y)
+        (y ⋙ Functor.Elements.π _ ⋙ z : ComposableArrows ParityCat.{w} m.len) (x.lift.app y)
       map_app := fun _ _ φ y => (map_smulApp BZTwo.{w}.X B.X φ.op _ _).trans
         (congrArg (smulApp BZTwo.{w}.X B.X _) (x.lift.map_app φ y)) }
   value :=
@@ -176,8 +176,8 @@ theorem act_mul {n : SimplexCategoryᵒᵖ} (a b : BZTwo.{w}.X.obj n)
     act (mulApp BZTwo.{w}.X a b) x = act a (act b x) :=
   ext_maps
     (fun m y => mulApp_smulApp BZTwo.{w}.X B.X (n := op m)
-      (y ⋙ CategoryOfElements.π _ ⋙ a : ComposableArrows ParityCat.{w} m.len)
-      (y ⋙ CategoryOfElements.π _ ⋙ b : ComposableArrows ParityCat.{w} m.len) (x.lift.app y))
+      (y ⋙ Functor.Elements.π _ ⋙ a : ComposableArrows ParityCat.{w} m.len)
+      (y ⋙ Functor.Elements.π _ ⋙ b : ComposableArrows ParityCat.{w} m.len) (x.lift.app y))
     fun m y => mulApp_smulApp BZTwo.{w}.X W.X (n := op m)
       (y ⋙ Selection.forget _ ⋙ a : ComposableArrows ParityCat.{w} m.len)
       (y ⋙ Selection.forget _ ⋙ b : ComposableArrows ParityCat.{w} m.len) (x.value.app y)

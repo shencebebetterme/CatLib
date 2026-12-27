@@ -74,7 +74,7 @@ theorem sum_row [DecidableEq ι] {S : Submonoid (Function.End ι)} {D : LinearGr
       𝟙 (𝟙 (m l)) else (0 : 𝟙 (m l) ⟶ 𝟙 (m l))) = 𝟙 (𝟙 (inObj (shape S D) σ m)) :=
   funext fun l => (Finset.sum_apply l Finset.univ fun t l => if l = t then
     𝟙 (𝟙 (m l)) else (0 : 𝟙 (m l) ⟶ 𝟙 (m l))).trans
-      ((Finset.sum_ite_eq _ l _).trans (if_pos (Finset.mem_univ l)))
+      ((Finset.sum_ite_eq _ l _).trans (ite_eq_left (Finset.mem_univ l)))
 
 variable {E : Type u₁} [Category.{v₁} E] [Preadditive E] [Linear k E]
   [MonoidalCategory E] [BraidedCategory E] {X : Framed.{w, u} k ι E} (hX : X.IsSplit)
@@ -86,7 +86,7 @@ theorem exists_glued {x y : X.toCentralCat.toGrayCat.hom 0 0} (f : ι → (x ⟶
     ∃ (g : x ⟶ y) (u : ∀ i, g ⟶ f i) (v : ∀ i, f i ⟶ g), ∀ i,
       u i ≫ v i = scaled _ (X.frame i) g ∧ v i ≫ u i = scaled _ (X.frame i) (f i) := by
   classical
-  have := (hX.isMultifusion.isFiniteSemisimpleTwoCategory.isFiniteSemisimple x y).1
+  have := (hX.isMultifusion.isFiniteSemisimpleTwoCategory.homSemisimple x y).1
   choose g u v huv hvu using fun i => IsIdempotentComplete.idempotents_split (f i) _
     (scaled_comp_self _ (hX.idempotent i) (f i))
   have h (i j : ι) : scaled _ (X.frame i) (g j) =
@@ -156,7 +156,7 @@ theorem exists_hom_snd {a b : (pairs (S := S) X.part).Obj 0 0} (f : a.snd ⟶ b.
   obtain ⟨τ, y, hy, rfl⟩ := exists_diag b
   cases f with
   | zero =>
-    have := (hX.isMultifusion.isFiniteSemisimpleTwoCategory.isFiniteSemisimple x y).1
+    have := (hX.isMultifusion.isFiniteSemisimpleTwoCategory.homSemisimple x y).1
     obtain ⟨f, hf⟩ := HasZeroObject.zero (C := x ⟶ y)
     exact ⟨zeroHom f hf, ⟨Iso.refl _⟩⟩
   | of f =>
@@ -188,8 +188,8 @@ theorem exists_row (m : ∀ l, X.part.toGrayCat.hom l (σ.1 l)) (t : ι) :
       refine ⟨f, g, I.proj s, I.proj p, (congrArg I.proj (hsp.trans ?_)).trans
         (proj_scaled (hX.idempotent t) _)⟩
       rw [scaled_id, ← cornerPart_obj_iff.1 (m t).2, ← scalar_comp, hX.idempotent]
-    · have := (hC.isFiniteSemisimple (m l).1 y).1
-      have := (hC.isFiniteSemisimple y (m l).1).1
+    · have := (hC.homSemisimple (m l).1 y).1
+      have := (hC.homSemisimple y (m l).1).1
       obtain ⟨F, -⟩ := HasZeroObject.zero (C := (m l).1 ⟶ y)
       obtain ⟨G, -⟩ := HasZeroObject.zero (C := y ⟶ (m l).1)
       exact ⟨F, G, I.proj (0 : 𝟙 (m l).1 ⟶ F ≫ G), I.proj (0 : F ≫ G ⟶ 𝟙 (m l).1),

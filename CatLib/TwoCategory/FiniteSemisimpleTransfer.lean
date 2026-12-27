@@ -79,16 +79,17 @@ theorem isFiniteSemisimple_hom_of_equivalence
   exact Linear.IsFiniteSemisimple.of_equivalence_target (F.mapFunctor a b) (hC _ _)
 
 include he hs in
+omit [LocallyFiniteLinear k C] in
 /-- **Finite semisimplicity is reflected by equivalences.**  A linear pseudofunctor into a finite
 semisimple 2-category that is essentially surjective on objects and an equivalence on the
 categories of 1-morphisms has a finite semisimple source. -/
 theorem isFiniteSemisimpleTwoCategory_of_equivalence (hC : IsFiniteSemisimpleTwoCategory C k) :
     IsFiniteSemisimpleTwoCategory B k where
-  isFiniteSemisimple := isFiniteSemisimple_hom_of_equivalence F he hC.isFiniteSemisimple
+  homSemisimple := isFiniteSemisimple_hom_of_equivalence F he hC.homSemisimple
   adjoints := .of_forall fun f => HasBothAdjoints.of_map F he (hC.adjoints.both (F.map f))
   hasFiniteSums :=
     haveI (a b : B) :=
-      (isFiniteSemisimple_hom_of_equivalence F he hC.isFiniteSemisimple a b).1.toHasFiniteBiproducts
+      (isFiniteSemisimple_hom_of_equivalence F he hC.homSemisimple a b).1.toHasFiniteBiproducts
     (show IsBiequivalence F from ⟨he, hs⟩).hasFiniteSums hC.hasFiniteSums
   separableMonadsSplit := separableMonadsSplit_of_equivalence F he hs hC.separableMonadsSplit
   finite_equivalenceClasses :=

@@ -33,7 +33,7 @@ theorem exists_summand {k : Type w} [Field k] {B : Type u} [Bicategory.{w', v} B
     (hB : IsFiniteSemisimpleTwoCategory B k) {a : B} (ε : 𝟙 a ⟶ 𝟙 a) (hε : ε ≫ ε = ε) :
     ∃ (b : B) (l : a ⟶ b) (r : b ⟶ a) (s : 𝟙 a ⟶ l ≫ r) (p : l ≫ r ⟶ 𝟙 a),
       s ≫ p = ε ∧ p ≫ s = 𝟙 _ ∧ Nonempty (r ≫ l ≅ 𝟙 b) := by
-  have := (hB.isFiniteSemisimple a a).1
+  have := (hB.homSemisimple a a).1
   obtain ⟨q, i, e, hie, hei⟩ := IsIdempotentComplete.idempotents_split (𝟙 a) ε hε
   let _ := retractIdMonObj hie
   obtain ⟨⟨b, l, r, S, hS⟩⟩ := hB.separableMonadsSplit a q (isSeparableAlgebraObject_retractId hie)

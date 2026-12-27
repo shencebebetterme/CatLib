@@ -194,7 +194,7 @@ theorem exists_specValue_iso (V : SuperFiberFunctor k E ⥤ (VecG.superVec k))
   have hij : i = j := by
     by_contra h
     have h7 := σ.iso.hom.naturality (ComponentCenter.act (c j).retract (𝟙_ E))
-    rw [h2, h2, if_neg h, if_pos rfl, Limits.zero_comp, Category.comp_id] at h7
+    rw [h2, h2, ite_eq_right h, ite_eq_left rfl, Limits.zero_comp, Category.comp_id] at h7
     have := simple_map_unit (t i)
     refine id_nonzero ((t i).functor.obj (𝟙_ E)) ?_
     rw [← σ.iso.hom_inv_id_app, ← h7, Limits.zero_comp]

@@ -45,12 +45,12 @@ theorem exists_representing_at (a : B)
       ∀ g g' : a ⟶ R, Nonempty (T.map g ≫ ev ≅ T.map g' ≫ ev) → Nonempty (g ≅ g') := by
   have := EndCat.monoidalPreadditive (a := a) k
   have := EndCat.monoidalLinear (a := a) k
-  have := EndCat.isMultifusion (a := a) hB
+  have := EndCat.isMultifusion (hB.homSemisimple a a) hB.adjoints.both
   have : (T.mapFunctor a a).Additive := hT.additive a a
   have : (T.mapFunctor a a).Linear k := hT.linear a a
   obtain ⟨R, ⟨e⟩⟩ := IsFiniteSemisimpleTwoCategory.exists_homModule_equivalence
-    (hB.isFiniteSemisimple a) (hB.separableMonadsSplit a)
-    (restrictModule T a I k (hB.isFiniteSemisimple _ _))
+    (hB.homSemisimple a) (hB.separableMonadsSplit a)
+    (restrictModule T a I k (hB.homSemisimple _ _))
   let F := e.hom.functor
   let G := e.inv.functor
   let η : 𝟭 _ ≅ F ⋙ G :=
@@ -59,10 +59,10 @@ theorem exists_representing_at (a : B)
   let ε : G ⋙ F ≅ 𝟭 _ :=
     ⟨e.counit.hom.1, e.counit.inv.1, congrArg Subtype.val e.counit.hom_inv_id,
       congrArg Subtype.val e.counit.inv_hom_id⟩
-  have := (hB.isFiniteSemisimple a R).1
-  have := (hB.isFiniteSemisimple R R).1
-  have := (hB.isFiniteSemisimple (T.obj R) I).1
-  have := (hB.isFiniteSemisimple (T.obj a) I).1
+  have := (hB.homSemisimple a R).1
+  have := (hB.homSemisimple R R).1
+  have := (hB.homSemisimple (T.obj R) I).1
+  have := (hB.homSemisimple (T.obj a) I).1
   obtain ⟨hadd, -, -⟩ := e.hom.isRightExactLinear
   let E : (a ⟶ R) ⥤ (T.obj a ⟶ I) :=
     { obj g := (F.obj (HomCat.of g)).hom
@@ -112,10 +112,10 @@ theorem exists_representing : ∃ (R : B) (ev : T.obj R ⟶ I),
   · obtain ⟨D⟩ := exists_simpleSummands hB Y
     choose u v huv using fun i => ha (D.obj i) (D.simple i)
     choose g hg using fun i => hs (T.map (v i ≫ D.ι i) ≫ h)
-    have := (hB.isFiniteSemisimple Y R).1
-    have := (hB.isFiniteSemisimple Y Y).1
-    have := (hB.isFiniteSemisimple (T.obj Y) I).1
-    have := (hB.isFiniteSemisimple (T.obj Y) (T.obj Y)).1
+    have := (hB.homSemisimple Y R).1
+    have := (hB.homSemisimple Y Y).1
+    have := (hB.homSemisimple (T.obj Y) I).1
+    have := (hB.homSemisimple (T.obj Y) (T.obj Y)).1
     have : (T.mapFunctor Y R).Additive := hT.additive Y R
     have : (T.mapFunctor Y Y).Additive := hT.additive Y Y
     have : HasBiproduct fun i => D.ρ i ≫ D.ι i := HasBiproduct.mk ⟨D.bicone, D.isBilimit⟩
@@ -129,8 +129,8 @@ theorem exists_representing : ∃ (R : B) (ev : T.obj R ⟶ I),
       whiskerRightIso ((T.mapComp _ _).symm ≪≫ T.map₂Iso (Iso.refl _ ≪⊗≫
         whiskerLeftIso (D.ρ i) (whiskerRightIso (huv i).some (D.ι i)) ≪⊗≫ Iso.refl _)) h
   · obtain ⟨D⟩ := exists_simpleSummands hB Y
-    have := (hB.isFiniteSemisimple Y R).1
-    have := (hB.isFiniteSemisimple Y Y).1
+    have := (hB.homSemisimple Y R).1
+    have := (hB.homSemisimple Y Y).1
     have he : ∀ i, Nonempty (D.ι i ≫ g ≅ D.ι i ≫ g') := fun i => by
       obtain ⟨u, v, ⟨huv⟩⟩ := ha (D.obj i) (D.simple i)
       obtain ⟨j⟩ := hi ((v ≫ D.ι i) ≫ g) ((v ≫ D.ι i) ≫ g')

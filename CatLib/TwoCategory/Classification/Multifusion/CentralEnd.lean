@@ -51,7 +51,7 @@ theorem isMultifusion_centralEnd [IsAlgClosed k] [CharZero k] (hC : C.IsMultifus
   obtain ⟨s, hs, hs'⟩ := exists_linear_section (hu 0) (hB 0 0)
   have h' : Etale.IsCofree (LinearGrayCat.CentralEnd.eval (D := C) 0) c := fun z =>
     (Function.bijective_iff_existsUnique _).2 (h z)
-  refine h'.isMultifusion (hC.isFiniteSemisimpleTwoCategory.isFiniteSemisimple _ _) hs ?_
+  refine h'.isMultifusion (hC.isFiniteSemisimpleTwoCategory.homSemisimple _ _) hs ?_
   refine (congrArg (fun t => (λ_ (A.app 0)).inv ≫ s ▷ A.app 0 ≫ t) (Category.id_comp _)).trans
     (hs' ((h'.lift (Etale.prod c c)).app 0) fun x => ?_)
   refine (map_value (h'.lift (Etale.prod c c)) c x).trans

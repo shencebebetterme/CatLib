@@ -107,7 +107,7 @@ theorem exists_retract_orbitValue
     ((centralDiagram (orbitFamily P D hD) (faithful_orbitFamily P D hD)).hom 0 0)
       (isEquivalence_orbitFamily P D hD) hF hN hN' p h
   have hB : HasFiniteBiproducts (x ⟶ y) := Section.hasFiniteBiproducts _ _ _ fun p =>
-    ((hF p).isFiniteSemisimple _ _).1.toHasFiniteBiproducts
+    ((hF p).homSemisimple _ _).1.toHasFiniteBiproducts
   have : HasBinaryBiproducts (x ⟶ y) := hasBinaryBiproducts_of_finite_biproducts _
   have : HasFiniteBiproducts (VecG.superVec k) := VecG.instHasFiniteBiproducts
   have : HasBinaryBiproducts (VecG.superVec k) := hasBinaryBiproducts_of_finite_biproducts _

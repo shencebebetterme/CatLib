@@ -143,7 +143,7 @@ variable {J : Type*} [Category J]
 
 /-- Points of a covering by the objects of contexts mark these objects. -/
 def pointMarking (c : I ⥤ Context k) (y : J ⥤ ((c ⋙ numbers) ⋙ Numbers.elements).Elements)
-    (T : ℕ) : Marking (y ⋙ CategoryOfElements.π _ ⋙ c) T where
+    (T : ℕ) : Marking (y ⋙ Functor.Elements.π _ ⋙ c) T where
   toFun j _ := (y.obj j).2
   map_comp f := funext fun _ => (y.map f).2
 
@@ -159,11 +159,11 @@ def selectionMarking {m : ℕ} (c : I ⥤ Context k)
 /-- Points of a string of coverings are carried to each other. -/
 theorem carry_point {m : ℕ} (c : I ⥤ Context k)
     (y : ComposableArrows ((c ⋙ numbers) ⋙ Numbers.elements).Elements m) (a j : Fin (m + 1)) :
-    Equiv.toFun (Numbers.carry (y ⋙ CategoryOfElements.π _ ⋙ c ⋙ numbers) a j) (y.obj a).2 =
+    Equiv.toFun (Numbers.carry (y ⋙ Functor.Elements.π _ ⋙ c ⋙ numbers) a j) (y.obj a).2 =
       (y.obj j).2 := by
-  have h (l : Fin (m + 1)) : Equiv.toFun ((y ⋙ CategoryOfElements.π _ ⋙ c ⋙ numbers).map
+  have h (l : Fin (m + 1)) : Equiv.toFun ((y ⋙ Functor.Elements.π _ ⋙ c ⋙ numbers).map
       (homOfLE (Fin.zero_le l))) (y.obj 0).2 = (y.obj l).2 := (y.map (homOfLE (Fin.zero_le l))).2
-  exact (congrArg (Equiv.toFun ((y ⋙ CategoryOfElements.π _ ⋙ c ⋙ numbers).map
+  exact (congrArg (Equiv.toFun ((y ⋙ Functor.Elements.π _ ⋙ c ⋙ numbers).map
     (homOfLE (Fin.zero_le j)))) ((Equiv.symm_apply_eq _).2 (h a).symm)).trans (h j)
 
 /-! ### The map -/
@@ -249,12 +249,12 @@ theorem app_pointMarking_twist {m : SimplexCategory} {n : ℕ}
     (y : ComposableArrows ((x ⋙ numbers) ⋙ Numbers.elements).Elements m.len) :
     v.hom.app (op m) (restrict _ (pointMarking (twist z x) y 0)) =
       smulApp BZTwo.{u + 1}.X B.X (n := op m)
-        (y ⋙ CategoryOfElements.π _ ⋙ z : ComposableArrows ParityCat.{u + 1} m.len)
+        (y ⋙ Functor.Elements.π _ ⋙ z : ComposableArrows ParityCat.{u + 1} m.len)
         (v.hom.app (op m) (restrict _ (pointMarking x y 0))) :=
-  (congrArg (v.hom.app (op m)) (restrict_twist z x (y ⋙ CategoryOfElements.π _)
+  (congrArg (v.hom.app (op m)) (restrict_twist z x (y ⋙ Functor.Elements.π _)
     (pointMarking x y 0) (pointMarking (twist z x) y 0) rfl)).trans
       ((isModHom_iff_smulApp BZTwo.{u + 1}.X _ _ v.hom).1 inferInstance (op m)
-        (y ⋙ CategoryOfElements.π _ ⋙ z : ComposableArrows ParityCat.{u + 1} m.len)
+        (y ⋙ Functor.Elements.π _ ⋙ z : ComposableArrows ParityCat.{u + 1} m.len)
         (restrict _ (pointMarking x y 0)))
 
 theorem app_selectionMarking_twist {m : SimplexCategory} {n : ℕ}

@@ -49,17 +49,6 @@ theorem isFiniteSemisimple_hom_of_retracts [LocallyLinear k B] {a a' b b' : B}
   h.of_naturalRetract (precomp b' c.f ⋙ postcomp a d.g) (postcomp a d.f ⋙ precomp b' c.g)
     (c.homRetract d)
 
-/-- The 1-endomorphisms of an object form a multifusion category if they are finite semisimple and
-have adjoints. -/
-theorem isMultifusion_endCat (h : Linear.IsFiniteSemisimple k (a ⟶ a))
-    (h' : ∀ f : a ⟶ a, HasBothAdjoints f) : CatLib.AdmitsMultifusion k (EndCat a) :=
-  have h₁ := HomCat.isFiniteAbelian h
-  have h₂ := HomCat.isSemisimple h
-  have h₃ : AdmitsLocallyFinite k (EndCat a) := inferInstance
-  (h₃.multitensor (EndCat.nonempty_rigidCategory h') (EndCat.monoidalPreadditive k)
-    (EndCat.monoidalLinear k)).multifusion
-    (AdmitsFiniteAbelian.finite_simples (k := k) (C := HomCat a a)) h₂
-
 variable [IsAlgClosed k] [CharZero k]
 
 /-- **A criterion for finite semisimple 2-categories.**  A linear 2-category in which idempotent
@@ -75,7 +64,7 @@ theorem isFiniteSemisimpleTwoCategory_of_retracts (a : B)
     isFiniteSemisimple_hom_of_retracts h₁ (.refl a) (h₅ b).some
   have := EndCat.monoidalPreadditive (a := a) k
   have := EndCat.monoidalLinear (a := a) k
-  have := isMultifusion_endCat h₁ h₂
+  have := EndCat.isMultifusion h₁ h₂
   have := SemisimpleModuleCat.locallyLinear.{w', max v w'} (k := k) (A := EndCat a)
   have hF := homModulePseudofunctor_isLinear k h
   have := hF.additive

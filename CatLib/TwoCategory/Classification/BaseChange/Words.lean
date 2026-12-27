@@ -97,9 +97,9 @@ instance : Nonempty (Signs P p) := by
   have h3 (f) : s (σ f) = s f * Multiplicative.ofAdd 1 := by
     simp only [s, h1]
     rcases trichotomous_of WellOrderingRel f (σ f) with h | h | h
-    · rw [if_pos h, if_neg (asymm h), one_mul]
+    · rw [ite_eq_left h, ite_eq_right (asymm h), one_mul]
     · exact absurd h.symm (h2 f)
-    · rw [if_pos h, if_neg (asymm h)]
+    · rw [ite_eq_left h, ite_eq_right (asymm h)]
       decide
   exact ⟨fun {q} f => s ⟨q, f⟩ / s ⟨p, 𝟙 p⟩, div_self' _, fun {q} f => by
     rw [← mul_div_right_comm, ← h3 ⟨q, f⟩]⟩

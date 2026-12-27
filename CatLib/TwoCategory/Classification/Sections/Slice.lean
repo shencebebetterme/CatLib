@@ -46,7 +46,7 @@ theorem nonempty_sign {Q : Type w} [Category.{v} Q] {τ : IdInvolution Q}
     have h : ∀ z : Multiplicative (ZMod 2), z = 1 ∨ z = Multiplicative.ofAdd 1 := by
       unfold Multiplicative; decide
     exact (h z).imp (congrArg ULift.up) (congrArg ULift.up)
-  have hτε (y : Q) : τ.pow ε y = τ.app y := if_neg hε
+  have hτε (y : Q) : τ.pow ε y = τ.app y := ite_eq_right hε
   let r {x y : Q} (f g : x ⟶ y) : Prop := g = f ∨ g = f ≫ τ.app y
   have hr {x y : Q} (f : x ⟶ y) : (f ≫ τ.app y) ≫ τ.app y = f := by
     rw [Category.assoc, τ.square, Category.comp_id]
@@ -69,11 +69,11 @@ theorem nonempty_sign {Q : Type w} [Category.{v} Q] {τ : IdInvolution Q}
   have ht {x y : Q} (f : x ⟶ y) : t (f ≫ τ.app y) = t f * ε := by
     rcases hc f with h | h
     · have h3 : f ≫ τ.app y ≠ c (f ≫ τ.app y) := fun h' => hτ f (h'.trans ((hc' f).trans h.symm))
-      exact (if_neg h3).trans ((one_mul ε).symm.trans (congrArg (· * ε) (if_pos h).symm))
+      exact (ite_eq_right h3).trans ((one_mul ε).symm.trans (congrArg (· * ε) (ite_eq_left h).symm))
     · have h3 : f ≠ c f := fun h' => hτ (c f) (h.symm.trans h')
       have h4 : f ≫ τ.app y = c (f ≫ τ.app y) :=
         (congrArg (· ≫ τ.app y) h).trans ((hr _).trans (hc' f).symm)
-      exact (if_pos h4).trans (h2.symm.trans (congrArg (· * ε) (if_neg h3).symm))
+      exact (ite_eq_left h4).trans (h2.symm.trans (congrArg (· * ε) (ite_eq_right h3).symm))
   refine ⟨{ sign := fun {x y} f => t f * t (𝟙 x), sign_pow := fun {x y} f z => ?_,
             sign_id := fun x => ?_ }⟩
   · rcases hε' z with rfl | rfl

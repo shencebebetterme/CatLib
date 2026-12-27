@@ -101,9 +101,9 @@ theorem zigzag_orderHomMap {ρ : X → ℕ} (hρ : StrictMono ρ) {m : ℕ} (hm 
       · exact Finset.subset_union_right
       · exact Finset.subset_union_left
   have h₀ : s 0 = g := OrderHom.ext _ _ (funext fun x =>
-    (if_neg (ρ x).not_lt_zero : (if ρ x < 0 then f x else g x) = g x))
+    (ite_eq_right (ρ x).not_lt_zero : (if ρ x < 0 then f x else g x) = g x))
   have h₁ : s m = f := OrderHom.ext _ _ (funext fun x =>
-    (if_pos (hm x) : (if ρ x < m then f x else g x) = f x))
+    (ite_eq_left (hm x) : (if ρ x < m then f x else g x) = f x))
   rw [← h₁, ← h₀]
   exact key m
 

@@ -57,7 +57,7 @@ def constantCovering (b : points.{w} ⟨S.last⟩ ⊗ K ⟶ B.X) (w : codiscrete
     { sheets := constantString S m.unop.len
       lift :=
         { app := fun l y => b.app (op l)
-            (⟨(y.obj 0).2⟩, K.map (operator (y ⋙ CategoryOfElements.π _)).op x)
+            (⟨(y.obj 0).2⟩, K.map (operator (y ⋙ Functor.Elements.π _)).op x)
           map_app := fun l' l θ y => (NatTrans.naturality_apply b θ.op _).symm.trans
             (congrArg (b.app (op l')) (Prod.ext (congrArg ULift.up (point_eq y _))
               (map_operator_apply θ _ x))) }
@@ -68,7 +68,7 @@ def constantCovering (b : points.{w} ⟨S.last⟩ ⊗ K ⟶ B.X) (w : codiscrete
             (congrArg (w.app (op l')) (Prod.ext rfl (map_operator_apply θ _ x))) }
       comm := fun l y =>
         let z : (points.{w} ⟨S.last⟩ ⊗ K).obj (op l) :=
-          (⟨(y.obj 0).2⟩, K.map (operator (y ⋙ CategoryOfElements.π _)).op x)
+          (⟨(y.obj 0).2⟩, K.map (operator (y ⋙ Functor.Elements.π _)).op x)
         have e : (constants ⟨S.last⟩ ▷ K).app (op l) z = (⟨fun i => (y.obj i).2⟩, z.2) :=
           Prod.ext (congrArg ULift.up (funext fun i => point_eq y i)) rfl
         (congrArg (fun f => f.app (op l) z) h).trans (congrArg (w.app (op l)) e) }
@@ -76,7 +76,7 @@ def constantCovering (b : points.{w} ⟨S.last⟩ ⊗ K ⟶ B.X) (w : codiscrete
     ext x
     exact ext_maps (t := constantString S m'.unop.len)
       (fun l y => congrArg (fun z => b.app (op l) (⟨(y.obj 0).2⟩, z))
-        (K.map_comp_apply θ (operator (y ⋙ CategoryOfElements.π _)).op x).symm)
+        (K.map_comp_apply θ (operator (y ⋙ Functor.Elements.π _)).op x).symm)
       fun l y => congrArg (fun z => w.app (op l) (⟨fun i => (y.obj i).point⟩, z))
         (K.map_comp_apply θ (operator (y ⋙ Selection.forget _)).op x).symm
 
@@ -200,7 +200,7 @@ theorem comp_constantCovering {K' : SSet.{w}} (g : K' ⟶ K) (b : points.{w} ⟨
   ext m x
   exact ext_maps (t := constantString S m.unop.len)
     (fun l y => congrArg (fun z => b.app (op l) (⟨(y.obj 0).2⟩, z))
-      (NatTrans.naturality_apply g (operator (y ⋙ CategoryOfElements.π _)).op x).symm)
+      (NatTrans.naturality_apply g (operator (y ⋙ Functor.Elements.π _)).op x).symm)
     fun l y => congrArg (fun z => w.app (op l) (⟨fun i => (y.obj i).point⟩, z))
       (NatTrans.naturality_apply g (operator (y ⋙ Selection.forget _)).op x).symm
 

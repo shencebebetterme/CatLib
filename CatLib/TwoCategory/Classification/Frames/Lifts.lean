@@ -228,8 +228,8 @@ theorem exists_joined (A : Algebroid (gray z) G) : ∃ B : Algebroid (gray z) (B
   rw [joinedMul]
   split_ifs with hg
   · refine ⟨?_, ?_, rfl⟩
-    · rw [A.mul_left, joinedObj, joinedObj, if_pos ⟨hg.1, hg.2.1⟩, if_pos hg.2]
-    · rw [A.mul_right, joinedObj, if_pos ⟨hg.1, hg.2.2⟩]
+    · rw [A.mul_left, joinedObj, joinedObj, ite_eq_left ⟨hg.1, hg.2.1⟩, ite_eq_left hg.2]
+    · rw [A.mul_right, joinedObj, ite_eq_left ⟨hg.1, hg.2.2⟩]
   · refine liftMul_spec hθ _ (fun g h => ?_) g h l
     rw [joinedObj]
     split
@@ -248,9 +248,9 @@ theorem restrict_true_joined (A : Algebroid (gray z) G) : (joined hθ A).restric
   have h := (exists_joined hθ A).choose_spec
   exact ext_of_map _ (θ.2.isEquivalence 0 0)
     ((congrArg (fun o g h => o (true, g) (true, h)) h.1).trans
-      (funext₂ fun _ _ => if_pos ⟨rfl, rfl⟩))
+      (funext₂ fun _ _ => ite_eq_left ⟨rfl, rfl⟩))
     ((congrArg (fun o g h l => o (true, g) (true, h) (true, l)) h.2.1).trans
-      (funext₃ fun _ _ _ => if_pos ⟨rfl, rfl, rfl⟩)) (congrArg (restrict (true, ·)) h.2.2)
+      (funext₃ fun _ _ _ => ite_eq_left ⟨rfl, rfl, rfl⟩)) (congrArg (restrict (true, ·)) h.2.2)
 
 /-- The second copy. -/
 theorem restrict_false_joined (A : Algebroid (gray z) G) :
@@ -258,11 +258,11 @@ theorem restrict_false_joined (A : Algebroid (gray z) G) :
   have h := (exists_joined hθ A).choose_spec
   have h' := (exists_chosenLift hθ (A.map θ.1.functor)).choose_spec
   have ho (g h : G) : joinedObj θ A (false, g) (false, h) = liftObj θ _ :=
-    if_neg fun h => Bool.false_ne_true h.1
+    ite_eq_right fun h => Bool.false_ne_true h.1
   refine ext_of_map _ (θ.2.isEquivalence 0 0)
     ((congrArg (fun o g h => o (false, g) (false, h)) h.1).trans ((funext₂ ho).trans h'.1.symm))
     ((congrArg (fun o g h l => o (false, g) (false, h) (false, l)) h.2.1).trans (Eq.trans
-      (funext₃ fun g h l => (if_neg fun h => Bool.false_ne_true h.1).trans ?_) h'.2.1.symm))
+      (funext₃ fun g h l => (ite_eq_right fun h => Bool.false_ne_true h.1).trans ?_) h'.2.1.symm))
     ((congrArg (restrict (false, ·)) h.2.2).trans h'.2.2.symm)
   rw [liftMul, liftMul, ho, ho, ho]
   rfl

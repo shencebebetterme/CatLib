@@ -33,8 +33,8 @@ namespace TwoDiagram
 
 section
 
-variable {D Φ} {x y : D.Section} (f : (D.pull (CategoryOfElements.π Φ)).push x ⟶
-  (D.pull (CategoryOfElements.π Φ)).push y)
+variable {D Φ} {x y : D.Section} (f : (D.pull (Functor.Elements.π Φ)).push x ⟶
+  (D.pull (Functor.Elements.π Φ)).push y)
 
 /-- A 1-morphism of coherent sections on a covering at a point of a fibre. -/
 def sheet {p : P} (s : Φ.obj p) : x.obj p ⟶ y.obj p := f.app (Φ.elementsMk p s)
@@ -44,9 +44,9 @@ def sheetSquare {p q : P} (u : p ⟶ q) {s : Φ.obj p} {t : Φ.obj q} (h : Φ.ma
     D.act u (sheet f s) ≫ y.map u ≅ x.map u ≫ sheet f t :=
   let w := Functor.Elements.homMk (x := Φ.elementsMk p s) (y := Φ.elementsMk q t) u h
   castIso ((arr_comp _ _).trans ((congrArg (fun a => arr (D.act u (sheet f s)) * a)
-      (y.arr_pull_map (CategoryOfElements.π Φ) w).symm).trans (arr_comp _ _).symm))
+      (y.arr_pull_map (Functor.Elements.π Φ) w).symm).trans (arr_comp _ _).symm))
     ((arr_comp _ _).trans ((congrArg (fun a => a * arr (sheet f t))
-      (x.arr_pull_map (CategoryOfElements.π Φ) w).symm).trans (arr_comp _ _).symm)) (f.naturality w)
+      (x.arr_pull_map (Functor.Elements.π Φ) w).symm).trans (arr_comp _ _).symm)) (f.naturality w)
 
 theorem heq_sheetSquare {p q : P} (u : p ⟶ q) {s : Φ.obj p} {t : Φ.obj q} (h : Φ.map u s = t) :
     GrayCategories.cell (sheetSquare f u h).hom = GrayCategories.cell (f.naturality
@@ -62,7 +62,7 @@ theorem sheetSquare_comp {p q r : P} (u : p ⟶ q) (v : q ⟶ r) {s : Φ.obj p} 
           right (sheet f t') (cell (x.comp u v).hom) := by
   let w := Functor.Elements.homMk (x := Φ.elementsMk p s) (y := Φ.elementsMk q t) u h
   let w' := Functor.Elements.homMk (x := Φ.elementsMk q t) (y := Φ.elementsMk r t') v h'
-  let π := CategoryOfElements.π Φ
+  let π := Functor.Elements.π Φ
   have h₁ : cell (sheetSquare f (u ≫ v) h'').hom = cell (f.naturality (w ≫ w')).hom :=
     cell_of_cell (heq_sheetSquare f (u ≫ v) h'')
   have h₂ : cell (D.act₂ v (sheetSquare f u h).hom) =
@@ -105,8 +105,8 @@ end
 theorem exists_hom_of_covering [∀ p, Finite (Φ.obj p)]
     [∀ {p q : P} (u : p ⟶ q), IsIso (Φ.map u)] (x y : D.Section)
     (h : ∀ p, HasFiniteBiproducts (x.obj p ⟶ y.obj p))
-    (f : (D.pull (CategoryOfElements.π Φ)).push x ⟶
-      (D.pull (CategoryOfElements.π Φ)).push y) :
+    (f : (D.pull (Functor.Elements.π Φ)).push x ⟶
+      (D.pull (Functor.Elements.π Φ)).push y) :
     ∃ g : x ⟶ y, ∀ e : Φ.Elements, Nonempty (Retract (f.app e) (g.app e.1)) := by
   classical
   let S := Sheets.ofCovering f

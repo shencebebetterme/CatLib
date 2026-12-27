@@ -41,7 +41,7 @@ theorem IsBaseChange.hasFiniteBiproducts (hX : X.toGrayCat.IsMultifusion)
       ((Φ.functor.obj 0 0 x : Y.toGrayCat.hom 0 0) ⟶ Φ.functor.obj 0 0 y)) :
     HasFiniteBiproducts
       ((Φ.functor.obj 0 0 x : Y.toGrayCat.hom 0 0) ⟶ Φ.functor.obj 0 0 y) := by
-  have := (hX.isFiniteSemisimpleTwoCategory.isFiniteSemisimple x y).1.toHasFiniteBiproducts
+  have := (hX.isFiniteSemisimpleTwoCategory.homSemisimple x y).1.toHasFiniteBiproducts
   have : HasFiniteBiproducts (VecG.superVec k) := AdmitsLocallyFinite.hasFiniteBiproducts k _
   refine hasFiniteBiproducts_of_orthogonal fun n g => ?_
   choose f s r using fun j => hΦ.exists_retract (g j)

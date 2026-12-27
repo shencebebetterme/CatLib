@@ -41,7 +41,7 @@ def familyMap {p q : P} (u : p ⟶ q) {i j : I} (h : i = j) :
   subst h; exact (X i).map u
 
 /-- A family of coherent sections, as one on a trivial covering. -/
-def ofFamily : (D.restrict (CategoryOfElements.π ((Functor.const P).obj I))).Section where
+def ofFamily : (D.restrict (Functor.Elements.π ((Functor.const P).obj I))).Section where
   obj e := (X e.2).obj e.1
   map w := familyMap X w.1 w.2
   isEquivalence {e e'} w := by
@@ -142,7 +142,7 @@ variable (Φ : P ⥤ Type u) [∀ p, Finite (Φ.obj p)] [∀ {p q : P} (u : p �
 /-- The sum over the sheets of a coherent section on a finite covering. -/
 theorem exists_section_of_covering
     (hB : ∀ p, IsLocallyAdditive (D.cat p)) (h : ∀ p, HasFiniteSums (D.cat p))
-    (L : (D.restrict (CategoryOfElements.π Φ)).Section) :
+    (L : (D.restrict (Functor.Elements.π Φ)).Section) :
     ∃ x : D.Section, ∀ e : Φ.Elements, ∃ (i : L.obj e ⟶ x.obj e.1) (r : x.obj e.1 ⟶ L.obj e),
       Nonempty (i ≫ r ≅ 𝟙 (L.obj e)) := by
   classical

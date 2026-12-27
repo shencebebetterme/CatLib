@@ -22,7 +22,7 @@ public import Mathlib.Algebra.GroupWithZero.Units.Fintype
 public import Mathlib.Algebra.Ring.Int.Defs
 public import Mathlib.Algebra.Ring.Units
 public import Mathlib.CategoryTheory.EqToHom
-public import Mathlib.Data.Finite.Prod
+public import Mathlib.Basic.Finite.Prod
 public import Mathlib.GroupTheory.Subgroup.Center
 public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 

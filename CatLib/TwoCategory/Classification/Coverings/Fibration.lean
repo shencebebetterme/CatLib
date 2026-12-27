@@ -47,9 +47,9 @@ variable {B W : Superspace.{w}} {Br : B ⟶ W}
 def CoveringSimplex.renumber {n : SimplexCategory} (x : CoveringSimplex Br n)
     {s : ComposableArrows Numbers n.len} (r : s ⟶ x.sheets) : CoveringSimplex Br n where
   sheets := s
-  lift := x.lift.precomp (CategoryOfElements.map (Functor.whiskerRight r Numbers.elements))
+  lift := x.lift.precomp (NatTrans.mapElements (Functor.whiskerRight r Numbers.elements))
   value := x.value.precomp (Selection.map r)
-  comm _ y := x.comm (y ⋙ CategoryOfElements.map (Functor.whiskerRight r Numbers.elements))
+  comm _ y := x.comm (y ⋙ NatTrans.mapElements (Functor.whiskerRight r Numbers.elements))
 
 variable (Br) in
 /-- The action of isomorphisms of strings of finite sets. -/

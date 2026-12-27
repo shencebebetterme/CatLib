@@ -60,7 +60,7 @@ theorem HasBaseChanges.isMultifusion (h : HasBaseChanges X)
   choose m a ha using fun i => exists_hom_of_generates
     (Y i).isMultifusion.isFiniteSemisimpleTwoCategory ((hΦ i).generates 0 0)
   obtain ⟨o, ho⟩ := h₃.exists_retract_family fun j : Σ i, Fin (m i) => a j.1 j.2
-  refine ⟨⟨hB, .of_forall h₂, h₃, h₄, Bicategory.finite_equivalenceClasses_of_forall_exists_hom hB h₂ o
+  refine ⟨⟨{ homSemisimple := hB }, .of_forall h₂, h₃, h₄, Bicategory.finite_equivalenceClasses_of_forall_exists_hom hB h₂ o
     fun b hb => ?_⟩, h₅⟩
   obtain ⟨i, hi⟩ : ∃ i, ¬ IsZero (𝟙 ((Φ i).functor.obj 0 0 b)) := by
     by_contra! hcon

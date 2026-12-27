@@ -113,7 +113,7 @@ theorem stringValue_eq {m n : SimplexCategory} (b : m ⟶ n)
 /-- The nontrivial element of `ℤ/2` acts by the involution. -/
 theorem pow_ofAdd_one (θ : IdInvolution V) (X : V) :
     θ.pow (ULift.up (Multiplicative.ofAdd (1 : ZMod 2)) : ParityGroup.{max w v}) X = θ.app X :=
-  if_neg fun h => absurd (congrArg ULift.down h) (by decide)
+  ite_eq_right fun h => absurd (congrArg ULift.down h) (by decide)
 
 /-- Strictly equivariant maps of nerves are equivariant functors. -/
 theorem isIso_familyValue {Y : Superspace.{max w v}} (e : θ.superspace ⟶ Y) [IsIso e.hom] :

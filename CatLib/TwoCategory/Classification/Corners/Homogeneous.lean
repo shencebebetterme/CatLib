@@ -49,7 +49,7 @@ theorem isPremultifusion_of_isWeakEquivalence {k : Type w} [Field k] [IsAlgClose
     have : e.functor.Additive := h₁
     have : e.functor.Linear k := h₂
     exact Linear.IsFiniteSemisimple.of_equivalence e.inverse
-      (hD'.isFiniteSemisimpleTwoCategory.isFiniteSemisimple _ _)
+      (hD'.isFiniteSemisimpleTwoCategory.homSemisimple _ _)
   hasAdjoints f := HasBothAdjoints.of_map (Φ.fn 0 0).toPseudofunctor (hΦ.isEquivalence 0 0)
     (hD'.isFiniteSemisimpleTwoCategory.adjoints.both _)
   hasDuals := hD

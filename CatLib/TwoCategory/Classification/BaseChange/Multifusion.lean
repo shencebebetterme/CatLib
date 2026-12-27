@@ -60,12 +60,12 @@ theorem IsDenseEmbedding.isMultifusion {k : Type u} [Field k] [IsAlgClosed k] [C
   · have := (hΦ.isWeakEquivalence fun i j x y => by
       obtain rfl := Subsingleton.elim i 0
       obtain rfl := Subsingleton.elim j 0
-      exact (hD.isFiniteSemisimpleTwoCategory.isFiniteSemisimple x y).1.toIsIdempotentComplete
+      exact (hD.isFiniteSemisimpleTwoCategory.homSemisimple x y).1.toIsIdempotentComplete
       ).isEquivalence 0 0 a a
     have := ((Φ.fn 0 0).linear a a).1
     have := ((Φ.fn 0 0).linear a a).2
     exact Linear.IsFiniteSemisimple.of_equivalence ((Φ.fn 0 0).map a a)
-      (hD.isFiniteSemisimpleTwoCategory.isFiniteSemisimple a a)
+      (hD.isFiniteSemisimpleTwoCategory.homSemisimple a a)
   · obtain ⟨g, ⟨r⟩⟩ := hΦ.exists_retract f
     have h := hD.isFiniteSemisimpleTwoCategory.adjoints.both g
     have := h₁ (Φ.obj 0 0 a) (Φ.obj 0 0 a)

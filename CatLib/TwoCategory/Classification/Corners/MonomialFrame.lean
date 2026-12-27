@@ -73,7 +73,7 @@ theorem isDecomposed_monomial {k : Type u} [Field k] [CharZero k] {n : ℕ}
       if l = i then 𝟙 _ else 0
     exact (map_sum t δ Finset.univ).symm.trans (congrArg t (funext fun l =>
       (Finset.sum_apply l Finset.univ δ).trans ((Finset.sum_ite_eq Finset.univ l fun _ => 𝟙 _).trans
-        (if_pos (Finset.mem_univ l)))))
+        (ite_eq_left (Finset.mem_univ l)))))
   minimal i a := by
     obtain ⟨c, hc⟩ := (AdmitsTensor.unit_scalars (C := X.toGrayCat.EndUnit i) (k := k)).2 (End.of (a i))
     refine ⟨c, congrArg (twoHom (σ := 1)) (funext fun l => (ite_id_comp _).trans ?_)⟩
@@ -84,7 +84,7 @@ theorem isDecomposed_monomial {k : Type u} [Field k] [CharZero k] {n : ℕ}
     · exact (smul_zero (M := k) (A := 𝟙 (X.toGrayCat.unit l) ⟶ 𝟙 (X.toGrayCat.unit l)) c).symm
   ne_zero i h := by
     have h₁ : (if i = i then 𝟙 (𝟙 (X.toGrayCat.unit i)) else 0) = 0 := congrFun h i
-    rw [if_pos rfl] at h₁
+    rw [ite_eq_left rfl] at h₁
     exact zero_ne_one ((AdmitsTensor.unit_scalars (C := X.toGrayCat.EndUnit i) (k := k)).1 ((map_zero _).trans ((congrArg End.of h₁).symm.trans
       (map_one (algebraMap k (End (𝟙_ (X.toGrayCat.EndUnit i))))).symm)))
 

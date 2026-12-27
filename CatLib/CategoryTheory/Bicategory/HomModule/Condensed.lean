@@ -162,6 +162,7 @@ namespace IsFiniteSemisimpleTwoCategory
 variable (hB : IsFiniteSemisimpleTwoCategory B k)
 include hB
 
+omit [LocallyFiniteLinear k B] in
 /-- One object has every simple object as a retract. -/
 theorem exists_forall_simple_retract :
     ∃ a : B, ∀ s : B, Simple (𝟙 s) →
@@ -184,8 +185,8 @@ theorem exists_simple_split [IsAlgClosed k] {X : B} {p : X ⟶ X} [Simple p]
   obtain ⟨⟨c, l, r, S, hS⟩⟩ :=
     hB.separableMonadsSplit X p (isSeparableAlgebraObject_retractId h.retract)
   have hc : Simple (𝟙 c) := simple_id_of_splitting hS.section_ S.adj.counit
-    hS.id S.ψ (hB.isFiniteSemisimple c c) (Simple.not_isZero p)
-    (hB.isFiniteSemisimple X X).end_eq_smul_id
+    hS.id S.ψ (hB.homSemisimple c c) (Simple.not_isZero p)
+    (hB.homSemisimple X X).end_eq_smul_id
   have : Mono (monadMul p) := mono_of_mono_fac (retractId_mul_hom_inv h.retract)
   have := IsSplitEpi.mk' hS
   have := isIso_counit_of_mono_mul S
@@ -207,9 +208,9 @@ theorem exists_forall_retract [IsAlgClosed k] :
     ∃ a : B, ∀ b : B, Nonempty (CatLib.TwoCategory.Condensation a b) := by
   obtain ⟨a, ha⟩ := hB.exists_forall_simple_retract
   refine ⟨a, fun b => ?_⟩
-  have := (hB.isFiniteSemisimple b b).1
-  have := (hB.isFiniteSemisimple b a).1
-  have := (hB.isFiniteSemisimple a b).1
+  have := (hB.homSemisimple b b).1
+  have := (hB.homSemisimple b a).1
+  have := (hB.homSemisimple a b).1
   obtain ⟨n, S, d, hS, ⟨hd⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose (𝟙 b)
   let e := e₀.symm
   have hfac (j : Fin n) : ∃ (r : b ⟶ a) (l : a ⟶ b), Nonempty (r ≫ l ≅ S j) :=

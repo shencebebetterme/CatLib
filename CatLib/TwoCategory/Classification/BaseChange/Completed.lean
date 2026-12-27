@@ -47,7 +47,7 @@ theorem hasFiniteBiproducts_and_isIdempotentComplete {D : LinearGrayCat.{u, u} k
     Limits.HasFiniteBiproducts (x ⟶ y) ∧ IsIdempotentComplete (x ⟶ y) := by
   obtain rfl := Subsingleton.elim i 0
   obtain rfl := Subsingleton.elim j 0
-  have h := (hD.isFiniteSemisimpleTwoCategory.isFiniteSemisimple x y).1
+  have h := (hD.isFiniteSemisimpleTwoCategory.homSemisimple x y).1
   exact ⟨h.toHasFiniteBiproducts, h.toIsIdempotentComplete⟩
 
 /-! ### Completions -/

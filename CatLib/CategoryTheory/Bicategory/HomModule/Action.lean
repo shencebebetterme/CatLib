@@ -20,7 +20,7 @@ For an object `a` of a bicategory, `EndCat a` is the category of 1-endomorphisms
 tensor product `X ⊗ Y` being `Y` followed by `X`, and it acts on the right on `HomCat a b` by
 composing first.
 
-* `CategoryTheory.Bicategory.EndCat.isMultifusion`: in a finite semisimple 2-category `EndCat a`
+* `CategoryTheory.Bicategory.EndCat.isMultifusion`: for a finite semisimple hom category with adjoints, `EndCat a`
   is multifusion.
 * `CategoryTheory.Bicategory.homModule k a b`: `HomCat a b` as an object of `Mod (EndCat a)`.
 -/
@@ -132,13 +132,15 @@ theorem nonempty_rigidCategory (h : ∀ f : a ⟶ a, HasBothAdjoints f) :
              @HasLeftDual.mk _ _ _ X (of (rightAdjoint X.hom))
                (exactPairingOfAdjunction (Adjunction.ofIsLeftAdjoint X.hom)) }⟩
 
-/-- In a finite semisimple 2-category the category of 1-endomorphisms is multifusion. -/
-theorem isMultifusion (hB : IsFiniteSemisimpleTwoCategory B k) :
+/-- The endomorphism category in the larger universe is multifusion.
+Only the hom category at this object and adjoints of its loops are needed. -/
+theorem isMultifusion (hs : Linear.IsFiniteSemisimple k (a ⟶ a))
+    (hadj : ∀ f : a ⟶ a, HasBothAdjoints f) :
     CatLib.AdmitsMultifusion k (EndCat a) := by
-  have h := HomCat.isFiniteAbelian (hB.isFiniteSemisimple a a)
-  have h' := HomCat.isSemisimple (hB.isFiniteSemisimple a a)
+  have := HomCat.isFiniteAbelian hs
+  have h' := HomCat.isSemisimple hs
   exact (AdmitsLocallyFinite.multitensor (k := k) (C := EndCat a) inferInstance
-    (nonempty_rigidCategory hB.adjoints.both) (monoidalPreadditive k)
+    (nonempty_rigidCategory hadj) (monoidalPreadditive k)
     (monoidalLinear k)).multifusion (AdmitsFiniteAbelian.finite_simples (k := k)) h'
 
 end EndCat

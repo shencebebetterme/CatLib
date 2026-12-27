@@ -84,10 +84,10 @@ theorem exists_prism_homotopy {V X Y : (ActionSimplex G)ᵒᵖ ⥤ Type u} (f : 
       absurd (congrArg (fun s => SSet.stdSimplex.asOrderHom s 0) e) (zero_ne_one (α := Fin 2))
     let d : (pushout (prismEnd V 0) f).obj n' ⟶ Option (V.obj n') :=
       (sq.map ((evaluation _ _).obj n')).desc (↾fun x => if x.2 = top then some x.1 else none)
-        (↾fun _ => none) (ConcreteCategory.hom_ext _ _ fun x => if_neg (hne x))
+        (↾fun _ => none) (ConcreteCategory.hom_ext _ _ fun x => ite_eq_right (hne x))
     have hd (x : V.obj n') : d (j.app n' x) = some x :=
       (ConcreteCategory.congr_hom ((sq.map ((evaluation _ _).obj n')).inl_desc _ _ _)
-        ((prismEnd V 1).app n' x)).trans (if_pos rfl)
+        ((prismEnd V 1).app n' x)).trans (ite_eq_left rfl)
     exact Option.some_injective _ ((hd v).symm.trans ((congrArg d h).trans (hd w)))
   have sq' := IsPushout.of_hasPushout j c
   refine ⟨pushout j c, pushout.inr _ _ ≫ pushout.inl j c, pushout.inr j c,

@@ -152,7 +152,7 @@ theorem exists_cofree [IsAlgClosed k] : ∃ (R : D.CentralEnd) (κ : R.app l ⟶
     (∀ (z : D.CentralEnd) (f : z.app l ⟶ b), ∃! g : z ⟶ R, g.app l ≫ κ = f) ∧
       ∀ j, IsUniversal (centralFamily R κ j) := by
   choose J u hu using fun j => exists_universal_family b (D.unit j)
-    ((hD j j).isFiniteSemisimple _ _) (hD j l)
+    ((hD j j).homSemisimple _ _) (hD j l)
   refine ⟨cofree hu hD hd, counit (u l), fun z f => ?_, fun j => ?_⟩
   · obtain ⟨g, hg⟩ := exists_comp_counit hu hD hd z f
     exact ⟨g, hg, fun g' hg' => cofree_hom_ext hu hD hd (hg'.trans hg.symm)⟩

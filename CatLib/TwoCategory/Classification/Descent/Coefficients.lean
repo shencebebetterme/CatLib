@@ -88,7 +88,7 @@ theorem linear_coefficientFamily (f g : x ⟶ y) (q : P.Obj) :
 
 theorem finite_coefficientFamily (f g : x ⟶ y) (q : P.Obj) (s : (VecG.superVec k)) :
     FiniteDimensional k (((coefficientFamily P D hD f g).obj q).obj s) :=
-  ((D.obj q).isMultifusion.isFiniteSemisimpleTwoCategory.isFiniteSemisimple _ _).finiteDimensional_hom _ _
+  ((D.obj q).isMultifusion.isFiniteSemisimpleTwoCategory.homSemisimple _ _).finiteDimensional_hom _ _
 
 theorem isIso_coefficientFamily (f g : x ⟶ y) {q r : P.Obj} (u : q ⟶ r) :
     IsIso ((coefficientFamily P D hD f g).map u) := by

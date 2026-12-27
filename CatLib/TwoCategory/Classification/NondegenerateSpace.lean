@@ -50,7 +50,7 @@ instance parityPow_isMonoidal (z : ParityGroup.{u + 1}) : NatTrans.IsMonoidal (p
   · exact inferInstanceAs (NatTrans.IsMonoidal (𝟙 (𝟭 (VecG.superVec k))))
   · infer_instance
 
-theorem parityPow_one : parityPow k 1 = Iso.refl _ := if_pos rfl
+theorem parityPow_one : parityPow k 1 = Iso.refl _ := ite_eq_left rfl
 
 theorem parityPow_mul (a b : ParityGroup.{u + 1}) :
     parityPow k (a * b) = parityPow k a ≪≫ parityPow k b := by
@@ -67,7 +67,7 @@ theorem parityPow_mul (a b : ParityGroup.{u + 1}) :
   · rw [show (ULift.up (Multiplicative.ofAdd (1 : ZMod 2)) : ParityGroup.{u + 1}) *
         ULift.up (Multiplicative.ofAdd 1) = 1 from ULift.ext (by decide), parityPow_one]
     unfold parityPow
-    rw [if_neg hne]
+    rw [ite_eq_right hne]
     exact Iso.ext (NatTrans.ext (funext fun X => ((parity k).square X).symm))
 
 variable {k}
@@ -323,11 +323,11 @@ theorem Hom.iso_comp_pow (f : A ⟶ B) (z : ParityGroup.{u + 1}) :
     refine Eq.trans ?_ (congrArg ((Hom.iso f).hom.app e ≫ ·) (parityIso_app 1 B e)).symm
     rw [parityPow_one]
     exact ((congrArg (_ ≫ ·) (B.embedding.map_id e)).trans (Category.comp_id _)).symm
-  · rw [show (parityAction (k := k)).pow z B = twist B from if_neg h]
+  · rw [show (parityAction (k := k)).pow z B = twist B from ite_eq_right h]
     refine heq_of_eq (Iso.ext (NatTrans.ext (funext fun e => ?_)))
     refine (Hom.comp_iso f (twist B) e).trans ?_
     refine Eq.trans ?_ (congrArg ((Hom.iso f).hom.app e ≫ ·) (parityIso_app z B e)).symm
-    rw [twist_app, parityPow, if_neg h]
+    rw [twist_app, parityPow, ite_eq_right h]
     rfl
 
 end SVectNondegenerate

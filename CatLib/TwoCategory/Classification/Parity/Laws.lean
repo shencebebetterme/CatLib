@@ -29,7 +29,7 @@ variable {C : Type w} [Category.{v} C] (θ : IdInvolution C)
 
 /-- The element that is not neutral acts by the involution. -/
 theorem pow_odd (X : C) : θ.pow CatLib.SuperVectorSpaces.generator X = θ.app X :=
-  if_neg CatLib.SuperVectorSpaces.generator_ne_one
+  ite_eq_right CatLib.SuperVectorSpaces.generator_ne_one
 
 /-- The action of a product. -/
 theorem pow_comp_pow (z z' : ParityGroup.{max w v}) (X : C) :

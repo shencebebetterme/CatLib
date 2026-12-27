@@ -68,7 +68,7 @@ def coveringInvolution : IdInvolution (s ⋙ Numbers.elements).Elements where
 
 /-- The projection of a covering, as a map of superspaces. -/
 noncomputable def coveringMap : (coveringInvolution τ s hs).superspace ⟶ τ.superspace :=
-  IdInvolution.superspaceMap (CategoryOfElements.π (s ⋙ Numbers.elements)) fun _ => rfl
+  IdInvolution.superspaceMap (Functor.Elements.π (s ⋙ Numbers.elements)) fun _ => rfl
 
 end Covering
 

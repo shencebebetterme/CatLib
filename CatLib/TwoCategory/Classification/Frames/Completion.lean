@@ -57,7 +57,7 @@ theorem exists_completion [IsAlgClosed k] [CharZero k] :
           h₁ (fun i j => ?_) (fun {i j} => ?_) h₂.hasDuals
         · obtain rfl := Fin.eq_zero i
           obtain rfl := Fin.eq_zero j
-          exact h.isFiniteSemisimple
+          exact h.homSemisimple
         · obtain rfl := Fin.eq_zero i
           obtain rfl := Fin.eq_zero j
           exact h.adjoints.both)

@@ -142,6 +142,6 @@ theorem IsBaseChange.isFiniteSemisimple (hX : X.toGrayCat.IsMultifusion)
       ((Φ.functor.obj 0 0 x : Y.toGrayCat.hom 0 0) ⟶ Φ.functor.obj 0 0 y)) :
     Linear.IsFiniteSemisimple k
       ((Φ.functor.obj 0 0 x : Y.toGrayCat.hom 0 0) ⟶ Φ.functor.obj 0 0 y) :=
-  hΦ.isFiniteSemisimple_hom (hX.isFiniteSemisimpleTwoCategory.isFiniteSemisimple x y)
+  hΦ.isFiniteSemisimple_hom (hX.isFiniteSemisimpleTwoCategory.homSemisimple x y)
 
 end CatLib.HigherCategory.MultifusionClassification

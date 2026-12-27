@@ -99,7 +99,7 @@ theorem isEntry_or_isZero (m : (matrixPart S X).hom i j) :
         if σ.1 i = j then 𝟙 (𝟙 (a i)) else 0 :=
       congrFun (Cells.cell_injective ((tensorRight_monomialFrame X i ⟨σ, a⟩).symm.trans
         (hm.trans (tensorLeft_monomialFrame X j ⟨σ, a⟩)))) i
-    rw [if_pos rfl, if_neg hj] at h
+    rw [ite_eq_left rfl, ite_eq_right hj] at h
     have h' := (Submodule.Quotient.mk_eq_zero _).2 ((mem_killed_iff X
       (IsEntryTwo.mk (S := S) (i := i) fun l => 𝟙 (𝟙 (a l)))).2 h)
     exact .inr h'

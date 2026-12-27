@@ -145,7 +145,7 @@ theorem ext_at {x x' : CoveringSimplex Br n} {t : ComposableArrows Numbers n.len
   obtain ⟨t₂, l', v', c'⟩ := x'
   obtain rfl : t₁ = t := h
   obtain rfl : t₂ = t₁ := h'
-  exact ext_maps (fun m y => hl (operator (y ⋙ CategoryOfElements.π _)) (fun j => (y.obj j).2)
+  exact ext_maps (fun m y => hl (operator (y ⋙ Functor.Elements.π _)) (fun j => (y.obj j).2)
     fun f => (y.map f).2) fun m y => hv (operator (y ⋙ Selection.forget _)) fun j => (y.obj j).point
 
 theorem liftAt_eq (x : CoveringSimplex Br n) {t : ComposableArrows Numbers n.len}
@@ -200,10 +200,10 @@ noncomputable def fibreSimplex {n c : SimplexCategoryᵒᵖ}
     (φ : n ⟶ c) (x : ComposableArrows Q c.unop.len) : CoveringSimplex Br c.unop where
   sheets := x ⋙ s
   lift :=
-    { app := fun m y => b.1.app (op m) (φ ≫ (operator (y ⋙ CategoryOfElements.π _)).op)
+    { app := fun m y => b.1.app (op m) (φ ≫ (operator (y ⋙ Functor.Elements.π _)).op)
         (y ⋙ Selection.pullElements x s)
       map_app := fun _ _ θ y => (ConcreteCategory.congr_hom (b.1.naturality θ.op
-        (φ ≫ (operator (y ⋙ CategoryOfElements.π _)).op)) (y ⋙ Selection.pullElements x s)).symm }
+        (φ ≫ (operator (y ⋙ Functor.Elements.π _)).op)) (y ⋙ Selection.pullElements x s)).symm }
   value :=
     { app := fun m y => w.1.app (op m) (φ ≫ (operator (y ⋙ Selection.forget _)).op)
         (y ⋙ Selection.pull x s)
@@ -213,7 +213,7 @@ noncomputable def fibreSimplex {n c : SimplexCategoryᵒᵖ}
     let z : ComposableArrows (s ⋙ Numbers.elements).Elements m.len :=
       y ⋙ Selection.pullElements x s
     congrArg (fun a : (strictMaps (coveringInvolution τ s hs).superspace W).obj n =>
-      a.1.app (op m) (φ ≫ (operator (y ⋙ CategoryOfElements.π _)).op) z) h
+      a.1.app (op m) (φ ≫ (operator (y ⋙ Functor.Elements.π _)).op) z) h
 
 theorem fibreSimplex_congr {n c : SimplexCategoryᵒᵖ}
     {b b' : (strictMaps (coveringInvolution τ s hs).superspace B).obj n}
@@ -368,18 +368,18 @@ variable {τ s hs Br} {n : SimplexCategoryᵒᵖ}
 
 /-- Maps to the space of coverings with lifts that give the covering `s` give maps from it. -/
 noncomputable def liftOfFibre : (strictMaps (coveringInvolution τ s hs).superspace B).obj n :=
-  ⟨{ app := fun c φ => ↾fun y => liftAt (a.1.app c φ (y ⋙ CategoryOfElements.π _)) (h c φ _)
+  ⟨{ app := fun c φ => ↾fun y => liftAt (a.1.app c φ (y ⋙ Functor.Elements.π _)) (h c φ _)
       (fun j => (y.obj j).2) fun f => (y.map f).2
      naturality := fun {c d} θ φ => by
       ext y
       refine Eq.trans ?_ (map_liftAt θ.unop _ (h c φ _) _ _).symm
       exact liftAt_congr (ConcreteCategory.congr_hom (a.1.naturality θ φ)
-        (y ⋙ CategoryOfElements.π _)) _ _ _ _ fun _ => HEq.rfl },
+        (y ⋙ Functor.Elements.π _)) _ _ _ _ fun _ => HEq.rfl },
     fun c φ z y => by
       have e := (isModHom_iff_smulApp _ _ _ (coveringMap τ s hs).hom).1 inferInstance c z y
-      exact (liftAt_congr (x' := act z (a.1.app c φ (y ⋙ CategoryOfElements.π _)))
-        ((congrArg (a.1.app c φ) e).trans (a.2 c φ z (y ⋙ CategoryOfElements.π _)))
-        (h c φ _) (h c φ (y ⋙ CategoryOfElements.π _)) (i' := fun j => (y.obj j).2) _
+      exact (liftAt_congr (x' := act z (a.1.app c φ (y ⋙ Functor.Elements.π _)))
+        ((congrArg (a.1.app c φ) e).trans (a.2 c φ z (y ⋙ Functor.Elements.π _)))
+        (h c φ _) (h c φ (y ⋙ Functor.Elements.π _)) (i' := fun j => (y.obj j).2) _
         (fun f => (y.map f).2) fun _ => HEq.rfl).trans (act_liftAt z _ _ _ _)⟩
 
 /-- Maps to the space of coverings with lifts that give the covering `s` give maps from the
@@ -421,13 +421,13 @@ theorem isPullback_fibreMap :
     · refine Subtype.ext (Functor.HomObj.ext (funext fun c => funext fun φ => ?_))
       ext y
       have e' := congrArg (fun a : (strictMaps τ.superspace (coveringSpace Br)).obj n =>
-        a.1.app c φ (y ⋙ CategoryOfElements.π _)) e.1
+        a.1.app c φ (y ⋙ Functor.Elements.π _)) e.1
       exact (liftAt_fibreSimplex _ _ (strictLifts.condition_apply τ s hs Br p) φ
-        (y ⋙ CategoryOfElements.π _) rfl (i := fun j => (y.obj j).2) (fun f => (y.map f).2)
+        (y ⋙ Functor.Elements.π _) rfl (i := fun j => (y.obj j).2) (fun f => (y.map f).2)
         (i' := fun j => (y.obj j).2) (fun f => (y.map f).2) fun _ => HEq.rfl).symm.trans
           ((liftAt_congr e' rfl rfl _ _ fun _ => HEq.rfl).trans
             (liftAt_fibreSimplex _ _ (strictLifts.condition_apply τ s hs Br q) φ
-              (y ⋙ CategoryOfElements.π _) rfl (i := fun j => (y.obj j).2) (fun f => (y.map f).2)
+              (y ⋙ Functor.Elements.π _) rfl (i := fun j => (y.obj j).2) (fun f => (y.map f).2)
               (i' := fun j => (y.obj j).2) (fun f => (y.map f).2) fun _ => HEq.rfl))
     · refine Subtype.ext (Functor.HomObj.ext (funext fun c => funext fun φ => ?_))
       ext y
@@ -450,8 +450,8 @@ theorem isPullback_fibreMap :
         (valueOfFibre a h') (by
         refine Subtype.ext (Functor.HomObj.ext (funext fun c => funext fun φ => ?_))
         ext y
-        exact comm_liftAt (a.1.app c φ (y ⋙ CategoryOfElements.π _))
-          (h' c φ (y ⋙ CategoryOfElements.π _)) (fun j => (y.obj j).2) fun f => (y.map f).2)
+        exact comm_liftAt (a.1.app c φ (y ⋙ Functor.Elements.π _))
+          (h' c φ (y ⋙ Functor.Elements.π _)) (fun j => (y.obj j).2) fun f => (y.map f).2)
     refine ⟨p, Subtype.ext (Functor.HomObj.ext (funext fun c => funext fun φ => ?_)),
       SSet.stdSimplex.objEquiv.injective (Subsingleton.elim _ _)⟩
     ext x

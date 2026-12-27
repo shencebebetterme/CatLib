@@ -74,7 +74,7 @@ theorem generates_section (hD : ∀ {p q} (u : p ⟶ q), (D.fn u).IsEquivalence)
   obtain ⟨Φ, hf, hi, s, hc⟩ := P.exists_sheets p
   have := finite_connectedComponents hc
   let D' := D.restrict (Orbits.proj P.parity)
-  let D'' := D'.restrict (CategoryOfElements.π Φ)
+  let D'' := D'.restrict (Functor.Elements.π Φ)
   let e₀ : Φ.Elements := (Φ.elementsMk p s)
   have h₁ : (D''.evaluation e₀).IsEquivalence :=
     TwoDiagram.isEquivalence_evaluation (D := D'') (fun u => hD _) hc e₀
@@ -89,8 +89,8 @@ theorem generates_section (hD : ∀ {p q} (u : p ⟶ q), (D.fn u).IsEquivalence)
     exact isCondensate_of_iso x ε
   refine g₂.trans fun L => ?_
   obtain ⟨x, hx⟩ := D.exists_section_of_orbits two_ne_zero P.comp_parity_ne
-    (fun p x y => ⟨((h p).isFiniteSemisimple x y).1.toHasFiniteBiproducts,
-      ((h p).isFiniteSemisimple x y).1.toIsIdempotentComplete⟩)
+    (fun p x y => ⟨((h p).homSemisimple x y).1.toHasFiniteBiproducts,
+      ((h p).homSemisimple x y).1.toIsIdempotentComplete⟩)
     (fun p => (h p).separableMonadsSplit) L
   obtain ⟨i, r, ⟨ρ⟩⟩ := hx p
   exact isCondensate_of_retract x ρ
@@ -105,15 +105,15 @@ theorem exists_hom_section (hD : ∀ {p q} (u : p ⟶ q), (D.fn u).IsEquivalence
       (r' : g'.app _ ≫ N.app p ⟶ m), s ≫ r + s' ≫ r' = 𝟙 m := by
   obtain ⟨Φ, hf, hi, s, hc⟩ := P.exists_sheets p
   let π := Orbits.proj P.parity
-  let T := (D.restrict π).pull (CategoryOfElements.π Φ)
+  let T := (D.restrict π).pull (Functor.Elements.π Φ)
   obtain ⟨m', ⟨ε⟩⟩ := exists_hom_of_contracts
-    (D := (D.restrict π).restrict (CategoryOfElements.π Φ)) (fun u => hD _) hc
+    (D := (D.restrict π).restrict (Functor.Elements.π Φ)) (fun u => hD _) hc
     (x := T.push ((D.pull π).push x)) (y := T.push ((D.pull π).push y)) (p := (Φ.elementsMk p s)) m
   obtain ⟨l, hl⟩ := (D.restrict π).exists_hom_of_covering Φ _ _
-    (fun p => ((h _).isFiniteSemisimple _ _).1.toHasFiniteBiproducts) m'
+    (fun p => ((h _).homSemisimple _ _).1.toHasFiniteBiproducts) m'
   obtain ⟨ρ⟩ := hl (Φ.elementsMk p s)
   obtain ⟨g, g', hg⟩ := D.exists_hom_of_orbits two_ne_zero x y
-    (fun p => ((h p).isFiniteSemisimple _ _).1.toIsIdempotentComplete) hN hN' l
+    (fun p => ((h p).homSemisimple _ _).1.toIsIdempotentComplete) hN hN' l
   obtain ⟨s, r, s', r', e⟩ := hg p
   refine ⟨g, g', ε.inv ≫ ρ.i ≫ s, r ≫ ρ.r ≫ ε.hom, ε.inv ≫ ρ.i ≫ s', r' ≫ ρ.r ≫ ε.hom, ?_⟩
   exact sum_eq_id_of_retract ε ρ e

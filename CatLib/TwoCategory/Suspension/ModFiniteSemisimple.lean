@@ -102,7 +102,6 @@ theorem exists_hom_from_regular (b : SemisimpleModuleCat.{v, max u v} k A) (hb :
 /-- Over an algebraically closed field of characteristic zero those module categories of a multifusion
 category which are finite semisimple form a finite semisimple 2-category. -/
 theorem isFiniteSemisimpleTwoCategory :
-    haveI := locallyLinear.{v, max u v} (k := k) (A := A)
     Bicategory.IsFiniteSemisimpleTwoCategory (SemisimpleModuleCat.{v, max u v} k A) k := by
   have := locallyLinear.{v, max u v} (k := k) (A := A)
   have : CatLib.HasSimpleBiproducts A := CatLib.AdmitsMultifusion.toHasSimpleBiproducts (k := k)
@@ -110,7 +109,7 @@ theorem isFiniteSemisimpleTwoCategory :
     fun M N =>
       haveI := (isFiniteAbelian_and_isSemisimple_hom M N).1
       CatLib.AdmitsLocallyFinite.hasFiniteBiproducts k (M ⟶ N)
-  refine ⟨linearIsFiniteSemisimple_hom, .of_forall (fun F => hasAdjoints F), hasFiniteSums k A hbi,
+  refine ⟨{ homSemisimple := linearIsFiniteSemisimple_hom }, .of_forall (fun F => hasAdjoints F), hasFiniteSums k A hbi,
     separableMonadsSplit k A, ?_⟩
   exact Bicategory.finite_equivalenceClasses_of_forall_exists_hom
     linearIsFiniteSemisimple_hom (fun F => hasAdjoints F) (CatLib.TensorCategory.Suspension.regular k A)

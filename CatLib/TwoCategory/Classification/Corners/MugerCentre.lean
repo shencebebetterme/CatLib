@@ -90,7 +90,7 @@ theorem Framed.IsSplit.isFusion (i : Fin (n + 1)) :
     AdmitsFusion k ((Framed.corners.obj X).toGrayCat.EndUnit i) := by
   have h := hX.isMultifusion.isFiniteSemisimpleTwoCategory
   have h₁ : AdmitsMultifusion k ((Framed.corners.obj X).toGrayCat.EndUnit i) :=
-    isMultifusion_end (isFiniteSemisimple_corner _ _ hX.idempotent h.isFiniteSemisimple i i
+    isMultifusion_end (isFiniteSemisimple_corner _ _ hX.idempotent h.homSemisimple i i
       _ _) (hasAdjoints_corner _ _ h.adjoints.both)
   let a := 𝟙 (X.toCentralCat.toGrayCat.unit 0)
   let I := (X.part.ideal i i).mem a a
@@ -147,7 +147,7 @@ theorem Framed.IsSplit.exists_iso_of_corner (i : Fin (n + 1))
     (b : X.toCentralCat.toGrayCat.EndUnit 0) : ∃ b' : X.toCentralCat.toGrayCat.EndUnit 0,
       scaled X.toCentralCat.toGrayCat (X.frame i) b' = 𝟙 b' ∧
         Nonempty (@Iso ((Framed.corners.obj X).toGrayCat.EndUnit i) _ b' b) := by
-  have := (hX.isMultifusion.isFiniteSemisimpleTwoCategory.isFiniteSemisimple
+  have := (hX.isMultifusion.isFiniteSemisimpleTwoCategory.homSemisimple
     (X.toCentralCat.toGrayCat.unit 0) (X.toCentralCat.toGrayCat.unit 0)).1
   have hε : scaled X.toCentralCat.toGrayCat (X.frame i) b ≫
       scaled X.toCentralCat.toGrayCat (X.frame i) b =

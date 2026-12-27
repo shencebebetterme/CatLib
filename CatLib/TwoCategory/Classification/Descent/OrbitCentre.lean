@@ -61,13 +61,13 @@ theorem isMultifusion_orbitSections : (orbitSections P D hD).toGrayCat.IsMultifu
   refine (hasBaseChanges_orbitSections P D hD).isMultifusion (fun x y => ⟨?_, ?_⟩) (fun f => ?_)
     ?_ ?_ ?_
   · exact Section.hasFiniteBiproducts _ x y fun p =>
-      ((h p).isFiniteSemisimple _ _).1.toHasFiniteBiproducts
+      ((h p).homSemisimple _ _).1.toHasFiniteBiproducts
   · exact Section.isIdempotentComplete _ x y fun p =>
-      ((h p).isFiniteSemisimple _ _).1.toIsIdempotentComplete
+      ((h p).homSemisimple _ _).1.toIsIdempotentComplete
   · exact Section.hasAdjoints _ f fun p => (h p).adjoints.both _
   · exact hasFiniteSums _ (fun p => (h p).isLocallyAdditive) fun p => (h p).hasFiniteSums
   · exact separableMonadsSplit _ (fun p x y =>
-      ((h p).isFiniteSemisimple x y).1.toIsIdempotentComplete) fun p => (h p).separableMonadsSplit
+      ((h p).homSemisimple x y).1.toIsIdempotentComplete) fun p => (h p).separableMonadsSplit
   · exact GrayDiagram.hasDuals (centralDiagram (orbitFamily P D hD) (faithful_orbitFamily P D hD))
       (fun p => hasDuals_toBox (D.obj p.as).isMultifusion.hasDuals) h'
 

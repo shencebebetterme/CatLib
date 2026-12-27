@@ -68,7 +68,7 @@ theorem IsCompletion.isWeakEquivalence_map {η : 𝟭 _ ⟶ K} (hη : IsCompleti
   refine isWeakEquivalence_of_comp (fun i j x y => ?_) (hη X hX).1 ?_
   · obtain rfl := Subsingleton.elim i 0
     obtain rfl := Subsingleton.elim j 0
-    have h := ((hη X hX).2.isFiniteSemisimpleTwoCategory.isFiniteSemisimple x y).1
+    have h := ((hη X hX).2.isFiniteSemisimpleTwoCategory.homSemisimple x y).1
     exact ⟨h.toHasFiniteBiproducts, h.toIsIdempotentComplete⟩
   · have h : (η.app X).functor ≫ (K.map Φ).functor = Φ.functor ≫ (η.app Y).functor :=
       congrArg (fun Ψ : X ⟶ K.obj Y => Ψ.functor) (η.naturality Φ).symm

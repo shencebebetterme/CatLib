@@ -5,7 +5,7 @@ Created: 2026-12-26 15:33:58 +08:00
 -/
 module
 
-public import CatLib.QuantumTopology.FiniteTwo
+public import CatLib.CategoryTheory.Bicategory.Linear.FiniteSemisimpleTwoCategory
 public import CatLib.QuantumTopology.LinearGray
 public import CatLib.TwoCategory.Gray.LoopInterchange
 public import CatLib.TwoCategory.Classification.Multifusion

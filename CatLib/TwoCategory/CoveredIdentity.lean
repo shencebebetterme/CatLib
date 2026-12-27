@@ -62,10 +62,10 @@ theorem exists_lift_of_cover {J : Type*} [Fintype J] (Z : J → B)
     (ι : ∀ j, X ⟶ Z j) (π : ∀ j, Z j ⟶ X) (s : ∀ j, 𝟙 X ⟶ ι j ≫ π j)
     (r : ∀ j, ι j ≫ π j ⟶ 𝟙 X) (h : ∑ j, s j ≫ r j = 𝟙 (𝟙 X)) :
     ∃ c, Nonempty ((L X).obj c ≅ 𝟙 X) := by
-  have hA (Y : B) := hB.isFiniteSemisimple I (T.obj Y)
+  have hA (Y : B) := hB.homSemisimple I (T.obj Y)
   have (j : J) := Linear.IsFiniteSemisimple.faithful_of_isoClasses (hA (Z j)) (L (Z j)) (injZ j)
   have (j : J) := Linear.IsFiniteSemisimple.full_of_isoClasses (hA (Z j))
-    (hB.isFiniteSemisimple X (Z j)) (L (Z j)) (injZ j) (surjZ j)
+    (hB.homSemisimple X (Z j)) (L (Z j)) (injZ j) (surjZ j)
   -- faithfulness at the covered object
   have (Y : B) := (hA Y).1
   have hfX : (L X).Faithful := by
@@ -88,7 +88,7 @@ theorem exists_lift_of_cover {J : Type*} [Fintype J] (Z : J → B)
   let t (j : J) : (L X).obj (c₁ j) ≅ ι j ≫ π j :=
     e (c₀ j) (π j) ≪≫ whiskerRightIso (e₀ j).some (π j)
   have : ∀ a b : B, ∀ f g : a ⟶ b, FiniteDimensional k (f ⟶ g) := fun a b f g =>
-    (hB.isFiniteSemisimple a b).finiteDimensional_hom f g
+    (hB.homSemisimple a b).finiteDimensional_hom f g
   have hfull (j : J) (c : I ⟶ T.obj X) :
       Function.Surjective ((L X).mapLinearMap k : (c₁ j ⟶ c) →ₗ[k] _) := by
     obtain ⟨⟨π', adj⟩⟩ := (hB.adjoints.isLeftAdjoint (π j)).nonempty

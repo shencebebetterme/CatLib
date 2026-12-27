@@ -122,7 +122,7 @@ def centredValue (p : P) : centredCat hP F ⟶ (F.obj p).toCentralCat :=
 theorem isEquivalence_fn {X Y : Centred k E} (Φ : X ⟶ Y) : (Φ.1.functor.fn 0 0).IsEquivalence :=
   ⟨Φ.2.isEquivalence 0 0, fun y => exists_equivalence_of_generates (Φ.1.functor.fn 0 0)
     (Φ.2.isEquivalence 0 0) X.isMultifusion.isFiniteSemisimpleTwoCategory
-    Y.isMultifusion.isFiniteSemisimpleTwoCategory.isFiniteSemisimple
+    Y.isMultifusion.isFiniteSemisimpleTwoCategory.homSemisimple
     (fun f => Y.isMultifusion.isFiniteSemisimpleTwoCategory.adjoints.both f)
     (Φ.2.generates 0 0 y)⟩
 

@@ -53,7 +53,7 @@ theorem signHom_one (X : (VecG.superVec k)) : signHom k 1 X = 𝟙 X :=
 
 theorem signHom_neg (X : (VecG.superVec k)) :
     signHom k (Multiplicative.ofAdd 1) X = (parity k).app X :=
-  if_neg fun h => absurd (congrArg ULift.down h) (by decide)
+  ite_eq_right fun h => absurd (congrArg ULift.down h) (by decide)
 
 theorem signHom_comp (s t : Multiplicative (ZMod 2)) (X : (VecG.superVec k)) :
     signHom k s X ≫ signHom k t X = signHom k (s * t) X := by

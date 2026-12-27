@@ -76,11 +76,11 @@ theorem Point.toFun_projection (χ χ' : X.Point) :
   congrFun (X.bijective_toFun.2 fun χ' => if χ' = χ then 1 else 0).choose_spec χ'
 
 theorem Point.toFun_projection_self (χ : X.Point) : χ.toFun χ.projection = 1 := by
-  rw [toFun_projection, if_pos rfl]
+  rw [toFun_projection, ite_eq_left rfl]
 
 theorem Point.toFun_projection_of_ne {χ χ' : X.Point} (h : χ' ≠ χ) :
     χ'.toFun χ.projection = 0 := by
-  rw [toFun_projection, if_neg h]
+  rw [toFun_projection, ite_eq_right h]
 
 theorem unitMap_projection (Φ : X ⟶ Y) (χ : X.Point) :
     unitMap Φ χ.projection = (Point.equiv Φ χ).projection := by
@@ -170,7 +170,7 @@ theorem exists_framed_eq {n : ℕ} {X : Framed.{u, u} k (Fin (n + 1)) (VecG.supe
   have hinj : Function.Injective χ := fun i j hij => by
     by_contra h
     have h₁ := hχ i i
-    rw [hij, hχ, if_neg (Ne.symm h), if_pos rfl] at h₁
+    rw [hij, hχ, ite_eq_right (Ne.symm h), ite_eq_left rfl] at h₁
     exact zero_ne_one h₁
   have hsurj : Function.Surjective χ := fun ψ => by
     have h₁ : ∑ i, ψ.toFun (e i) = 1 :=

@@ -98,6 +98,6 @@ noncomputable def simplicesInvolution : IdInvolution (Simplices X) where
 /-- The categories of simplices, with their involutions. -/
 noncomputable def simplices : ((ActionSimplex BZTwo.{u}.X)ᵒᵖ ⥤ Type u) ⥤ InvolutiveCat.{u} where
   obj X := { carrier := Simplices X, involution := simplicesInvolution X }
-  map f := ⟨CategoryOfElements.map (Functor.whiskerLeft _ f), fun _ => Functor.Elements.hom_ext rfl⟩
+  map f := ⟨NatTrans.mapElements (Functor.whiskerLeft _ f), fun _ => Functor.Elements.hom_ext rfl⟩
 
 end CatLib.HigherCategory.MultifusionClassification

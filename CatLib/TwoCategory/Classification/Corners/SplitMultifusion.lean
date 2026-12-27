@@ -46,7 +46,7 @@ theorem Framed.IsSplit.isInvertible {k : Type u} [Field k] [IsAlgClosed k] [Char
     {X : Framed.{u, u} k (Fin (n + 1)) (VecG.superVec k)} (hX : X.IsSplit) :
     InvertibleContext k (Framed.corners.obj X) where
   isFiniteSemisimple := isFiniteSemisimple_corner _ _ hX.idempotent
-    hX.isMultifusion.isFiniteSemisimpleTwoCategory.isFiniteSemisimple
+    hX.isMultifusion.isFiniteSemisimpleTwoCategory.homSemisimple
   hasAdjoints := hasAdjoints_corner _ _ hX.isMultifusion.isFiniteSemisimpleTwoCategory.adjoints.both
   hasDuals := hasDuals_corner _ _ hX.isMultifusion.hasDuals
   isFusion := hX.isFusion

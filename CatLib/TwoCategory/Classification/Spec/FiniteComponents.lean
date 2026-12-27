@@ -60,8 +60,8 @@ theorem FreeModel.finite_connectedComponents (P : FreeModel k E) :
     have h₂ : g x • 𝟙 (F.obj (𝟙_ E)) = 0 := by
       have h₃ := congrArg F.map hg
       rw [F.map_sum, F.map_zero, Finset.sum_eq_single x] at h₃
-      · rwa [F.map_smul, h₁, if_pos rfl, one_smul] at h₃
-      · exact fun y _ hy => by rw [F.map_smul, h₁, if_neg hy.symm, zero_smul, smul_zero]
+      · rwa [F.map_smul, h₁, ite_eq_left rfl, one_smul] at h₃
+      · exact fun y _ hy => by rw [F.map_smul, h₁, ite_eq_right hy.symm, zero_smul, smul_zero]
       · exact fun h => absurd hx h
     refine (smul_eq_zero.1 h₂).resolve_right fun h₃ => ?_
     exact Simple.not_isZero (𝟙_ (VecG.superVec k))

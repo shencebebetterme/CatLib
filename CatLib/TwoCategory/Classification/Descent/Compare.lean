@@ -183,8 +183,8 @@ theorem isWeakEquivalence_of_isBaseChange [IsAlgClosed k] [CharZero k] [AdmitsMu
     have h₁ := map_bijective_of_cover hε hr hΦ hΨ (x := x) (y := y)
     have h₂ : ((Ψ.functor.fn 0 0).map x y).Full := ⟨fun {f g} => (h₁ f g).2⟩
     have h₃ : ((Ψ.functor.fn 0 0).map x y).Faithful := ⟨fun {f g} _ _ e => (h₁ f g).1 e⟩
-    have h₄ := (hs.isFiniteSemisimple x y).1
-    have h₅ := (hs'.isFiniteSemisimple (Ψ.functor.obj 0 0 x) (Ψ.functor.obj 0 0 y)).1
+    have h₄ := (hs.homSemisimple x y).1
+    have h₅ := (hs'.homSemisimple (Ψ.functor.obj 0 0 x) (Ψ.functor.obj 0 0 y)).1
     refine { essSurj := Functor.essSurj_of_sum_comp_eq_id _ fun v => ?_ }
     obtain ⟨m, S, b, hS, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose v
     let e := e₀.symm
@@ -197,7 +197,7 @@ theorem isWeakEquivalence_of_isBaseChange [IsAlgClosed k] [CharZero k] [AdmitsMu
       IsBilimit.total hb, Category.id_comp, e.inv_hom_id]
   · obtain rfl := Subsingleton.elim i 0
     obtain rfl := Subsingleton.elim j 0
-    exact generates_of_detectedBy (fun a b => (hs'.isFiniteSemisimple a b).1)
+    exact generates_of_detectedBy (fun a b => (hs'.homSemisimple a b).1)
       (fun f => hs'.adjoints.both f) (detectedBy_of_cover hε hr hΦ hΨ)
 
 end CatLib.HigherCategory.MultifusionClassification
