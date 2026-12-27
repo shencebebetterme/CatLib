@@ -3,6 +3,8 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-24 17:47:08 +08:00
 -/
+import CatLib.FusionCategory.Grading.RelativeModularity
+import CatLib.FusionCategory.Grading.RelativeProjectorAction
 import papers.P2009_Gelaki_Naidu_Nikshych_CentersOfGradedFusionCategories.Main
 
 /-! # The actual center of a faithfully graded fusion category -/
@@ -50,6 +52,30 @@ example :
     letI := reverseBraiding (Center D)
     LinearBraidedEquivalence k (Center D) (γ.relativeGrading.Component 1) :=
   γ.relativeNeutralEquivalence hf
+
+example (p : PivotalStructure C) :
+    FusionCenter.PivotalPair.Preserves (RelativeCenter.forget (γ.component k C 1).ι)
+      (RelativeCenter.pivotal γ.relativeRetracts p) p :=
+  RelativeCenter.pivotal_forget γ.relativeRetracts p
+
+example (p : PivotalStructure C) (hp : p.IsSpherical) :
+    letI := γ.relativeAction hf
+    letI := (γ.relativeTranslation hf).tensorAction
+    (γ.relativeCenterCrossing hf).IsRibbon (RelativeCenter.pivotal γ.relativeRetracts p) := by
+  let := γ.relativeAction hf
+  let := (γ.relativeTranslation hf).tensorAction
+  exact (γ.relativeCenter_isModular hf hp).ribbon
+
+example (p : PivotalStructure C) (hp : p.IsSpherical) :
+    letI := γ.relativeAction hf
+    letI := (γ.relativeTranslation hf).tensorAction
+    letI := γ.relativeGrading.neutralFusionCategory
+    letI := (γ.relativeCenterCrossing hf).neutralBraided
+    ((γ.relativeCenterCrossing hf).neutralRibbon (RelativeCenter.pivotal γ.relativeRetracts p)
+      (γ.relativePivotal_spherical hp)).IsModular k := by
+  let := γ.relativeAction hf
+  let := (γ.relativeTranslation hf).tensorAction
+  exact (γ.relativeCenter_isModular hf hp).neutral
 
 include hf in
 example : γ.relativeGrading.IsFaithful := γ.relativeGrading_faithful hf
@@ -154,3 +180,22 @@ example (γ : FusionGrading k C G) (hf : γ.IsFaithful) (Z : Center C) :
 #print axioms FusionGrading.relativeSupport_eq
 #print axioms FusionGrading.relativeNeutral
 #print axioms FusionGrading.relativeNeutralEquivalence
+#print axioms RelativeCenter.pivotal_forget
+#print axioms CrossedBraiding.twist_naturality
+#print axioms CrossedBraiding.neutralRibbon_twist
+#print axioms CrossedBraiding.IsModular.gauging
+#print axioms FusionGrading.relativeCenter_isModular
+
+-- The action and its monoidal structure are induced by the projectors
+-- for homogeneous objects of nonzero dimension.
+#print axioms FusionGrading.RelativeTranslation.transition_idempotent
+#print axioms FusionGrading.RelativeTranslation.transition_limit
+#print axioms FusionGrading.RelativeTranslation.monoidal_limit
+#print axioms FusionGrading.RelativeTranslation.halfBraiding_eq
+#print axioms FusionGrading.RelativeTranslation.map_eq
+#print axioms FusionGrading.RelativeTranslation.tensorator_eq
+#print axioms FusionGrading.RelativeTranslation.unit_eq
+#print axioms FusionGrading.RelativeTranslation.inverseMul_eq
+#print axioms FusionGrading.RelativeTranslation.actionUnit_eq
+#print axioms FusionGrading.RelativeTranslation.openExchange_projection
+#print axioms FusionGrading.RelativeTranslation.enhanced_cross

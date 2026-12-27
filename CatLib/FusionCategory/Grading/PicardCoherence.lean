@@ -5,7 +5,7 @@ Created: 2026-12-11 15:14:20 +08:00
 -/
 module
 
-public import CatLib.TensorCategory.Module.TripleBimoduleEquivalence
+public import CatLib.FusionCategory.Morita.TripleComparison
 public import CatLib.FusionCategory.Grading.PicardVanishing
 
 /-! # The third obstruction and associative bimodule products
@@ -47,11 +47,8 @@ variable {G : Type u} [Group G] (P : PicardMultiplication k G C)
 bimodule equivalence of the common target, respecting all four squares. -/
 theorem hasTripleComparisons : P.HasTripleComparisons := by
   intro g h l
-  let (p : (P.piece l).carrier) : Projective p := projective_of_semisimple (P.piece l).semisimple p
-  exact (P.product g h).exists_triple_equivalence (P.productTo (mul_assoc g h l))
-    (P.product h l) (P.product g (h*l)) (P.piece g).rightBy (P.piece (g*h)).rightBy
-    (P.piece (h*l)).leftBy (P.piece (g*(h*l))).leftBy (P.piece (g*(h*l))).rightBy
-    (P.piece (g*(h*l))).semisimple (split_of_isAlgClosed _ k)
+  exact (P.product g h).exists_triple_comparison (P.productTo (mul_assoc g h l))
+    (P.product h l) (P.product g (h*l))
 
 variable [CharZero k]
 

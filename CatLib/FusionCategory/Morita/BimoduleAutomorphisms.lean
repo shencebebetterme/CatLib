@@ -27,10 +27,10 @@ open scoped MonoidalLeftAction
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 700000
 attribute [local instance] linearModule
-universe u
+universe u z
 variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
-    {C D : Type (u+1)} [Category.{u} C] [Category.{u} D] [FusionCategory k C] [FusionCategory k D]
-    {M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D}
+    {C D : Type z} [Category.{u} C] [Category.{u} D] [FusionCategory k C] [FusionCategory k D]
+    {M : FiniteSemisimpleBimoduleCategory.{z,u} k C D}
 
 local notation "B" => BimoduleFunctor C D M.carrier M.carrier
 namespace HasInverse

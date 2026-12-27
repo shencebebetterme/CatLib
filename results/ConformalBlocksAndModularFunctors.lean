@@ -15,6 +15,7 @@ public import CatLib.ConformalBlocks.Monodromy
 public import CatLib.ConformalBlocks.TangentMarkings
 public import CatLib.LieTheory.AffineCurrents
 public import CatLib.ModularFunctor.HandleBlocks
+public import CatLib.ModularFunctor.LevelThreeLinking
 public import CatLib.ModularFunctor.SurfaceInvariants
 public import CatLib.ModularFunctor.TorusCongruence
 
@@ -128,3 +129,34 @@ or lift data as explicit inputs.
 -- Conjugate reductions at twelve times the twist level have the same
 -- uncorrected trace in every linear lift of the torus action.
 #check CatLib.FusionCenter.ribbon_linearLift_trace_eq
+
+/-! ## Linking matrices and cyclic colour sums -/
+
+-- A symmetric presentation has a unique nonsingular pairing on its torsion subgroup.
+#check Matrix.Presents.existsUnique_linkingPairing
+#check Matrix.PresentsLinkingPairing.symm
+#check Matrix.PresentsLinkingPairing.nondegenerate
+#check Matrix.Presents.finrank_eq_nullity
+
+-- A unimodular summand contributes one. Free rank and torsion pairing determine the sum.
+#check CatLib.IntegralForm.exists_stable_diagonal_of_unimodular
+#check CatLib.ModularFunctor.linkingGaussSum_of_isUnit_det
+#check CatLib.ModularFunctor.linkingGaussSum_eq_of_torsion
+#check CatLib.ModularFunctor.linkingGaussSum_eq_of_isometry
+
+-- The cyclic ribbon model computes the sum on the presentation matrix.
+-- The normalized scalar and the Gauss sum agree for a finite presented group.
+#check CatLib.ModularFunctor.CyclicSurgery.modular_of_labels
+#check CatLib.ModularFunctor.CyclicSurgery.pointedColourSum_eq
+#check CatLib.ModularFunctor.CyclicSurgery.linkingGaussSum_of_presentation
+#check CatLib.ModularFunctor.CyclicSurgery.linkingGaussSum_of_finite
+#check CatLib.ModularFunctor.CyclicSurgery.normalizedScalar_eq_of_isometry
+
+-- At level three the self-pairing detects vanishing. Nonzero values have
+-- a prescribed modulus, and reciprocity gives the full phase on the torsion group.
+#check Matrix.Presents.zmodHomEquiv
+#check CatLib.IntegralForm.sum_parityWeight
+#check CatLib.ModularFunctor.CyclicSurgery.levelThree_eq_zero_iff_self
+#check CatLib.ModularFunctor.CyclicSurgery.levelThree_nonzero
+#check CatLib.ModularFunctor.CyclicSurgery.levelThree_eq_linking
+#check CatLib.ModularFunctor.CyclicSurgery.levelThree_eq_exp_sum

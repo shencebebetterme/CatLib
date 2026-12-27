@@ -96,10 +96,6 @@ theorem BimoduleTensorProduct.centerEquivalence_isomorphic
     (T : BimoduleTensorProduct.{u,u+1} k C D E M.carrier N.carrier P.carrier)
     (a : M.HasInverse) (b : N.HasInverse) (d : P.HasInverse) :
     d.centerEquivalence.Isomorphic (a.centerEquivalence.trans b.centerEquivalence) := by
-  let (X : C) : PreservesFiniteColimits (MonoidalLeftAction.actionLeft P.carrier X) := (P.leftBy X).1
-  let (X : C) : (MonoidalLeftAction.actionLeft P.carrier X).Linear k := (P.leftBy X).2
-  let (Y : E) : PreservesFiniteColimits (MonoidalRightAction.actionRight P.carrier Y) := (P.rightBy Y).1
-  let (Y : E) : (MonoidalRightAction.actionRight P.carrier Y).Linear k := (P.rightBy Y).2
   exact (d.isomorphic_iff_translation
     (a.centerEquivalence.equiv.functor ⋙ b.centerEquivalence.equiv.functor)).mpr
     (T.exists_central_comparison a.translation b.translation)

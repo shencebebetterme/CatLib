@@ -25,8 +25,6 @@ variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
   {C : Type (u+1)} [Category.{u} C] [FusionCategory k C] [BraidedCategory C]
   {M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C C}
 attribute [local instance] linearModule
-local instance oneSidedColimits (X : C) : PreservesFiniteColimits (actionLeft M.carrier X) :=
-  (M.leftBy X).1
 local instance oneSidedUnmop (D : Type*) [Category* D] [MonoidalCategory D] :
     (unmopFunctor D).IsEquivalence := inferInstanceAs (unmopEquiv D).functor.IsEquivalence
 local notation "E" => exchange C
@@ -70,7 +68,6 @@ theorem IsOneSided.transport :
     exact ⟨mapEquivalenceComp _ _,inferInstance⟩
   exact ((assoc F (O) (mapEquivalence (V))).symm.whiskerRight _).trans <|
     (assoc _ _ _).trans <| (d.symm.whiskerLeft _).trans c.symm
-
 
 /-- The symmetry constructed by induction for an invertible one-sided bimodule. -/
 def IsOneSided.symmetry (h : M.HasInverse) (s : M.IsOneSided) :

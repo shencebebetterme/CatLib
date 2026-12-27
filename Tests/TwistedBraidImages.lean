@@ -69,3 +69,8 @@ open CatLib CatLib.ArtinBraid CatLib.TwistedBraid
 #print axioms model_pure_period
 #print axioms pure_iff
 #print axioms pure_pGroup
+
+-- Neither the Hom universe nor the object universe is tied to that of k.
+example {k C : Type*} [Field k] [IsAlgClosed k] [CategoryTheory.Category C]
+    [FusionCategory k C] [CategoryTheory.BraidedCategory C] (h : IsGroupTheoreticalFusion k C) :
+    ArtinBraid.PropertyF C := h.propertyF

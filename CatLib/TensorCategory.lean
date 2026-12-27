@@ -6,6 +6,7 @@ Created: 2026-12-09 00:10:56 +08:00
 module
 
 public import CatLib.TensorCategory.Braided.Trivalent
+public import CatLib.TensorCategory.Distinguished.QuadrupleDual
 public import CatLib.TensorCategory.Condensation.BraidedBaseChange
 public import CatLib.TensorCategory.Condensation.LocalBraiding
 public import CatLib.TensorCategory.Condensation.FreeCentral

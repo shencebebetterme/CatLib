@@ -9,6 +9,9 @@ public import CatLib.FusionCategory.Grading.DimensionFields
 public import CatLib.FusionCategory.Grading.DoubleCoset
 public import CatLib.FusionCategory.Grading.GeneratorIndex
 public import CatLib.FusionCategory.Grading.CategoricalBurnside
+public import CatLib.FusionCategory.Grading.CircleObstruction
+public import CatLib.FusionCategory.Grading.PicardSector
+public import CatLib.FusionCategory.Morita.PicardTwist
 public import CatLib.FusionCategory.Grading.CategoricalDimension
 public import CatLib.FusionCategory.Grading.CenterCategoricalDimension
 public import CatLib.FusionCategory.Grading.CentralGrading

@@ -28,17 +28,17 @@ namespace CatLib
 open CategoryTheory MonoidalCategory MonoidalOpposite
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] FiniteSemisimpleBimoduleCategory.linearModule
-universe u
-variable {k : Type u} [Field k] {C D : Type (u+1)} [Category.{u} C] [Category.{u} D]
+universe u z
+variable {k : Type u} [Field k] {C D : Type z} [Category.{u} C] [Category.{u} D]
     [FusionCategory k C] [FusionCategory k D]
-    {M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D}
-    {N : FiniteSemisimpleBimoduleCategory.{u+1,u} k D C}
+    {M : FiniteSemisimpleBimoduleCategory.{z,u} k C D}
+    {N : FiniteSemisimpleBimoduleCategory.{z,u} k D C}
 
 namespace InverseBimoduleCategories
-variable (p : InverseBimoduleCategories.{u,u+1} k C D M.carrier N.carrier)
+variable (p : InverseBimoduleCategories.{u,z} k C D M.carrier N.carrier)
 
 /-- Swapping the two pairings exhibits `N` as an inverse bimodule in the other direction. -/
-def swap : InverseBimoduleCategories.{u,u+1} k D C N.carrier M.carrier :=
+def swap : InverseBimoduleCategories.{u,z} k D C N.carrier M.carrier :=
   ⟨p.right, p.left⟩
 
 variable [IsAlgClosed k] [CharZero k]
@@ -97,7 +97,7 @@ theorem HasInverse.moritaDual_obj (h : M.HasInverse) (Y : D) :
       MonoidalRightAction.actionRight M.carrier Y := rfl
 
 /-- A two-sided inverse witnesses categorical Morita equivalence over `k`. -/
-theorem HasInverse.morita (h : M.HasInverse) : AreCategoricallyMoritaEquivalent.{u+1,u} k C D :=
+theorem HasInverse.morita (h : M.HasInverse) : AreCategoricallyMoritaEquivalent.{z,u} k C D :=
   ⟨M.carrier, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     fun _ _ _ => projective_of_semisimple M.semisimple _, ⟨h.moritaDual⟩⟩
 

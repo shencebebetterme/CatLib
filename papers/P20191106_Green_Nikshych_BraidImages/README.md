@@ -4,7 +4,7 @@ Jason Green and Dmitri Nikshych · [arXiv:1911.02633](https://arxiv.org/abs/1911
 
 ## Theorem 7.2
 
-[IsWeaklyGroupTheoreticalFusion.propertyF](../../CatLib/FusionCategory/Braid/WeaklyGroupTheoretical.lean) proves that for every object X and every n the image of the Artin braid group on X to the n-th tensor power is finite. The base field is algebraically closed of characteristic zero. The field and Hom types live in the same universe, with objects one universe higher. The center version requires no braiding on the original fusion category.
+[IsWeaklyGroupTheoreticalFusion.propertyF](../../CatLib/FusionCategory/Braid/WeaklyGroupTheoretical.lean) proves that for every object X and every n the image of the Artin braid group on X to the n-th tensor power is finite. The base field is algebraically closed of characteristic zero. The field, objects and morphisms may live in independent universes. The center version requires no braiding on the original fusion category.
 
 ## Proof route
 

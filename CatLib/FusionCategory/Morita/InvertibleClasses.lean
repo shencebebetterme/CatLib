@@ -59,6 +59,20 @@ def regular : FiniteSemisimpleBimoduleCategory k C C where
 
 variable {k C D} (M N : FiniteSemisimpleBimoduleCategory.{u,v} k C D)
 
+/-- The two outer actions of a finite semisimple bimodule are linear and
+preserve finite colimits. These instances also apply to every relative product. -/
+instance preservesFiniteColimits_leftBy (X : C) :
+    PreservesFiniteColimits (MonoidalLeftAction.actionLeft M.carrier X) := (M.leftBy X).1
+
+instance linear_leftBy (X : C) :
+    (MonoidalLeftAction.actionLeft M.carrier X).Linear k := (M.leftBy X).2
+
+instance preservesFiniteColimits_rightBy (Y : D) :
+    PreservesFiniteColimits (MonoidalRightAction.actionRight M.carrier Y) := (M.rightBy Y).1
+
+instance linear_rightBy (Y : D) :
+    (MonoidalRightAction.actionRight M.carrier Y).Linear k := (M.rightBy Y).2
+
 /-- The given bimodule is the relative product with the regular right factor,
 `{}_C M ⊠_D D_D ≃ {}_C M_D`, including both outer actions. -/
 def regularRightProduct : BimoduleTensorProduct k C D D M.carrier D M.carrier :=

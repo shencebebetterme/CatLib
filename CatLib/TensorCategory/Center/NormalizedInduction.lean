@@ -92,10 +92,7 @@ theorem normalized_iff :
 theorem boundary_comparison (S : LinearBraidedEquivalence k C C)
     (w : restrictionHom k C M.positiveSymmetry = of S) :
     MonoidallyIsomorphic (normalized M) (S.equiv.functor ⋙ A) := by
-  have r := (restriction_eq_iff M.positiveSymmetry _).mp w
-  change Restricts (N) (of M.morita.transport)⁻¹ (of S) at r
-  rw [← of_symm] at r
-  have p := (restricts_of_iff (N) M.morita.transport.symm S).mp r
+  have p := M.restrict_negative S w
   let := (E).inverseMonoidal
   let : S.equiv.functor.Monoidal := S.braided.toMonoidal
   have q := (p.whiskerRight (L)).trans (assoc S.equiv.functor (N) (L))

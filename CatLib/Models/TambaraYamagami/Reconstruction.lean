@@ -35,14 +35,22 @@ theorem associativity_fusionSystem (D : (rules A).Associativity k) :
 
 /-- A presentation of the binary tensor product of `C` suffices to reconstruct
 a parameter pair and a linear strong monoidal equivalence `C ≌ TY(A,χ,τ)`. -/
-theorem reconstruct (P : (rules A).Presentation k C) :
+theorem reconstructWithObjects (P : (rules A).Presentation k C) :
     ∃ (χ : A → A → kˣ) (τ : k) (_ : IsParameterPair χ τ)
-      (E : C ≌ Category χ τ), Nonempty E.functor.Monoidal ∧ E.functor.Linear k := by
+      (E : C ≌ Category χ τ), Nonempty E.functor.Monoidal ∧ E.functor.Linear k ∧
+      ∀ X : Category χ τ, Nonempty (E.functor.obj (P.equivalence.functor.obj X) ≅ X) := by
   have hs := associativity_fusionSystem P.constraints
   obtain ⟨χ, τ, hp, eq⟩ := hs.normalForm
-  refine ⟨χ, τ, hp, P.reconstruct (recoupling χ τ) hs.normalizingGauge ?_⟩
+  refine ⟨χ, τ, hp, P.reconstructWithObjects (recoupling χ τ) hs.normalizingGauge ?_⟩
   intro a b c d x y
   rw [eq]
   rfl
+
+/-- Forget the specified images of the objects in the reconstruction. -/
+theorem reconstruct (P : (rules A).Presentation k C) :
+    ∃ (χ : A → A → kˣ) (τ : k) (_ : IsParameterPair χ τ)
+      (E : C ≌ Category χ τ), Nonempty E.functor.Monoidal ∧ E.functor.Linear k := by
+  obtain ⟨χ,τ,p,E,m,l,_⟩ := reconstructWithObjects P
+  exact ⟨χ,τ,p,E,m,l⟩
 
 end CatLib.TambaraYamagami

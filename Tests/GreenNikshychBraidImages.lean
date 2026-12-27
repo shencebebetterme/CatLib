@@ -68,3 +68,8 @@ open CatLib
 #print axioms IsWeaklyGroupTheoreticalFusion.integral_nondegenerate
 #print axioms IsWeaklyGroupTheoreticalFusion.center_propertyF
 #print axioms IsWeaklyGroupTheoreticalFusion.propertyF
+
+-- Neither the Hom universe nor the object universe is tied to that of k.
+example {k C : Type*} [Field k] [IsAlgClosed k] [CharZero k] [CategoryTheory.Category C]
+    [FusionCategory k C] [CategoryTheory.BraidedCategory C] (h : IsWeaklyGroupTheoreticalFusion k C) :
+    ArtinBraid.PropertyF C := h.propertyF

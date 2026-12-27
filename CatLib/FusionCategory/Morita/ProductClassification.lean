@@ -27,26 +27,20 @@ open scoped MonoidalLeftAction MonoidalRightAction
 attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
-universe u
-variable {k : Type u} [Field k] {C D E : Type (u+1)}
+universe u z
+variable {k : Type u} [Field k] {C D E : Type z}
     [Category.{u} C] [Category.{u} D] [Category.{u} E]
     [FusionCategory k C] [FusionCategory k D] [FusionCategory k E]
-    {M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D}
-    {N : FiniteSemisimpleBimoduleCategory.{u+1,u} k D E}
-    {P : FiniteSemisimpleBimoduleCategory.{u+1,u} k C E}
-    {T U : BimoduleTensorProduct.{u,u+1} k C D E M.carrier N.carrier P.carrier}
+    {M : FiniteSemisimpleBimoduleCategory.{z,u} k C D}
+    {N : FiniteSemisimpleBimoduleCategory.{z,u} k D E}
+    {P : FiniteSemisimpleBimoduleCategory.{z,u} k C E}
+    {T U : BimoduleTensorProduct.{u,z} k C D E M.carrier N.carrier P.carrier}
     {F : Center C ⥤ Center D} [F.Monoidal] {G : Center D ⥤ Center E} [G.Monoidal]
     (e : CentralTranslationComparison M.carrier (F ⋙ CenterOpposite.functor D))
     (d : CentralTranslationComparison N.carrier (G ⋙ CenterOpposite.functor E))
 
 local notation "x" m:max n:max => T.tensor.obj.toFunctor.obj (m,n)
 local notation "I" => BimoduleFunctor.id C E P.carrier
-local instance (X : C) : PreservesFiniteColimits (MonoidalLeftAction.actionLeft P.carrier X) :=
-  (P.leftBy X).1
-local instance (X : C) : (MonoidalLeftAction.actionLeft P.carrier X).Linear k := (P.leftBy X).2
-local instance (Y : E) : PreservesFiniteColimits (MonoidalRightAction.actionRight P.carrier Y) :=
-  (P.rightBy Y).1
-local instance (Y : E) : (MonoidalRightAction.actionRight P.carrier Y).Linear k := (P.rightBy Y).2
 
 /-- An isomorphism between the pairings fixes the product translation. -/
 theorem IsEquivalent.preserves (h : T.IsEquivalent U) :

@@ -27,10 +27,10 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 attribute [local instance] linearModule
 
-universe u
+universe u z
 variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
-    {C D : Type (u+1)} [Category.{u} C] [Category.{u} D] [FusionCategory k C] [FusionCategory k D]
-    {M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D} (h : M.HasInverse)
+    {C D : Type z} [Category.{u} C] [Category.{u} D] [FusionCategory k C] [FusionCategory k D]
+    {M : FiniteSemisimpleBimoduleCategory.{z,u} k C D} (h : M.HasInverse)
     {F : Center C ⥤ Center Dᴹᵒᵖ} [F.Monoidal] (a b : CentralTranslationComparison M.carrier F)
 include h
 

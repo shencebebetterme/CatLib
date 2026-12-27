@@ -7,8 +7,7 @@ module
 
 public import CatLib.FusionCategory.Grading.PicardTriple
 public import CatLib.FusionCategory.Grading.RealizeComparisons
-public import CatLib.FusionCategory.Morita.TripleTransport
-public import CatLib.FusionCategory.Morita.PreservedTranslations
+public import CatLib.FusionCategory.Morita.TripleRealization
 
 /-!
 # Associativity on representatives and iterated central translations
@@ -93,34 +92,12 @@ theorem RealizesComparisons.productTo (w : P.RealizesComparisons t) {a b j : G} 
 theorem RealizesComparisons.left (w : P.RealizesComparisons t) :
     (P.leftTranslation g h l).Intertwines (I) (P.leftMap g h l t).hom := by
   let := (P.hasInverse (g*(h*l))).rightActionDual_isEquivalence
-  have f := ((V).comparisonProduct_intertwines (w g h).intertwines
-    (CentralTranslationComparison.intertwines_id (D))).comp
-      (w.productTo (mul_assoc g h l)).intertwines
-  intro Z x
-  unfold leftTranslation
-  rw [BimoduleTensorProduct.leftTranslation_app]
-  have eq := f Z x
-  change _ ≫ x ⊴ᵣ (((T l).map ((P.productMap t (a := g) (b := h) rfl).hom.app Z) ≫ 𝟙 _) ≫
-      (P.productMap t (mul_assoc g h l)).hom.app Z).f = _ at eq
-  change _ ≫ x ⊴ᵣ (𝟙 _ ≫ (T l).map ((P.productMap t (a := g) (b := h) rfl).hom.app Z) ≫
-      (P.productMap t (mul_assoc g h l)).hom.app Z).f = _
-  rw [Category.id_comp]
-  rw [Category.comp_id] at eq
-  exact eq
+  exact (w g h).leftTriple (w.productTo (mul_assoc g h l))
 
 /-- The second label change intertwines translations on the right-associated product. -/
 theorem RealizesComparisons.right (w : P.RealizesComparisons t) :
     (P.rightTranslation g h l).Intertwines (I) (P.rightMap g h l t).hom := by
-  have f := ((S).comparisonProduct_intertwines
-    (CentralTranslationComparison.intertwines_id (A)) (w h l).intertwines).comp
-      (w g (h*l)).intertwines
-  intro Z x
-  have eq := f Z x
-  change _ ≫ x ⊴ᵣ ((((T h ⋙ T l).map (𝟙 ((T g).obj Z))) ≫
-      (P.productMap t (a := h) (b := l) rfl).hom.app ((T g).obj Z)) ≫
-        (P.productMap t (a := g) (b := h*l) rfl).hom.app Z).f = _ at eq
-  rw [(T h ⋙ T l).map_id, Category.id_comp] at eq
-  exact eq
+  exact (w h l).rightTriple (w g (h*l))
 
 /-- The two label changes differ by the usual associativity defect. -/
 theorem rightMap_defect (Z : Center C) :

@@ -23,6 +23,12 @@ public import CatLib.FusionCategory.Dimension.Morita
 public import CatLib.FusionCategory.Morita.ProfileRetract
 public import CatLib.FusionCategory.Morita.RegularColumns
 public import CatLib.FusionCategory.Morita.InvertibleClasses
+public import CatLib.FusionCategory.Morita.PicardConstraints
+public import CatLib.FusionCategory.Morita.PicardTensor
+public import CatLib.FusionCategory.Morita.BimoduleEndMultifusion
+public import CatLib.FusionCategory.Morita.BimoduleConjugation
+public import CatLib.FusionCategory.Morita.BimoduleCentralComparison
+public import CatLib.FusionCategory.Morita.BimoduleClosure
 public import CatLib.FusionCategory.RelativeDeligne
 public import CatLib.FusionCategory.SemisimpleRelativeDeligne
 public import CatLib.TensorCategory.Module.RelativeDeligneFunctor

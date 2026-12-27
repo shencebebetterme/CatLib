@@ -143,3 +143,39 @@ public import CatLib.Symmetry
 #check CatLib.CrossedBraiding.gauged_mugerCenter_sup_iff
 -- `Cᴳ` is nondegenerate iff the grading is faithful and `C₁` is nondegenerate.
 #check CatLib.CrossedBraiding.gauging_nondegenerate_iff
+
+/-! ## Spherical graded centers -/
+
+-- The pivot can be detected on simple objects by its dimensions.
+-- A faithful crossed action preserves any pivot.
+#check CatLib.FusionCenter.PivotalPair.preserves_iff_scalarDim
+#check CatLib.CrossedBraiding.preservesPivot
+#check CatLib.CrossedBraiding.twist
+#check CatLib.CrossedBraiding.twist_naturality
+#check CatLib.CrossedBraiding.IsRibbon
+#check CatLib.CrossedBraiding.neutralRibbon_twist
+#check CatLib.CrossedBraiding.IsModular
+#check CatLib.CrossedBraiding.IsModular.gauging
+
+-- For a faithful grading of a spherical fusion category in characteristic
+-- zero, the relative center inherits the pivot, the crossed twist is
+-- self-dual and the induced neutral ribbon has invertible S-matrix.
+#check CatLib.RelativeCenter.pivotal_forget
+#check CatLib.FusionGrading.relativePivotal_spherical
+#check CatLib.FusionGrading.RelativeTranslation.twistDual
+#check CatLib.FusionGrading.relativeNeutral_nondegenerate
+#check CatLib.FusionGrading.relativeCenter_isModular
+
+-- The action and its monoidal structure are induced by the projectors
+-- for homogeneous objects of nonzero dimension.
+#check CatLib.FusionGrading.RelativeTranslation.transition_idempotent
+#check CatLib.FusionGrading.RelativeTranslation.transition_limit
+#check CatLib.FusionGrading.RelativeTranslation.monoidal_limit
+#check CatLib.FusionGrading.RelativeTranslation.halfBraiding_eq
+#check CatLib.FusionGrading.RelativeTranslation.map_eq
+#check CatLib.FusionGrading.RelativeTranslation.tensorator_eq
+#check CatLib.FusionGrading.RelativeTranslation.unit_eq
+#check CatLib.FusionGrading.RelativeTranslation.inverseMul_eq
+#check CatLib.FusionGrading.RelativeTranslation.actionUnit_eq
+#check CatLib.FusionGrading.RelativeTranslation.openExchange_projection
+#check CatLib.FusionGrading.RelativeTranslation.enhanced_cross

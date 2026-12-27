@@ -7,7 +7,6 @@ module
 
 public import CatLib.FusionCategory.Grading.PicardTripleComparison
 public import CatLib.FusionCategory.Grading.PicardTransport
-public import CatLib.TensorCategory.Module.TripleTarget
 
 /-!
 # The third obstruction and balanced reassociation
@@ -57,12 +56,8 @@ theorem HasTripleComparisons.exists_compatibleReassociation (q : P.HasTripleComp
   intro g h l
   obtain ⟨J,α,w⟩ := q g h l
   let := (P.hasInverse (g*(h*l))).rightActionDual_isEquivalence
-  have hJ : (P.leftTranslation g h l).PreservedBy (P.rightTranslation g h l) J.functor :=
-    (P.product g h).preservedBy_reassociation (P.productTo (mul_assoc g h l)) (P.product h l)
-      (P.product g (h*l)) (P.translationFor g) (P.translationFor h) (P.translationFor l) J α w
-  obtain ⟨i⟩ := (P.hasInverse (g*(h*l))).translation_equivalence_unique
-    (T := .refl C C _) (U := J) (r g h l) hJ
-  exact ⟨_, w.removeTarget i⟩
+  exact BimoduleTensorProduct.exists_reassociation_of_preservedBy
+    (P.hasInverse (g*(h*l))) J α w (r g h l)
 
 /-- For fixed realizing products, associativity of center maps is equivalent
 to the existence of a balanced reassociation of the homogeneous products. -/

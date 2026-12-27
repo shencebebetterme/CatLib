@@ -25,6 +25,17 @@ The group operation is written additively. The classification is over a field
 #check CatLib.TambaraYamagami.classification
 #check CatLib.TambaraYamagami.classification_of_split
 
+-- A pointed neutral component and a single odd simple suffice to recover
+-- the labels and the fusion rules for a grading by the group of order two.
+#check CatLib.TambaraYamagami.exists_labels_of_grading
+#check CatLib.TambaraYamagami.classification_of_grading
+
+-- Marked categorifications preserve every numbered simple. The complete
+-- pair then survives, equivalently a symmetric self-duality and a sign.
+#check CatLib.TambaraYamagami.markedEquiv
+#check CatLib.TambaraYamagami.nonempty_categorification_iff
+#check CatLib.TambaraYamagami.categorification_classification
+
 -- An equivalence exists exactly when `σ = τ` and some `e : A ≃+ B`
 -- satisfies `ψ (e a) (e b) = χ a b`. The isometry acts by relabeling lines.
 #check CatLib.TambaraYamagami.ParameterIso

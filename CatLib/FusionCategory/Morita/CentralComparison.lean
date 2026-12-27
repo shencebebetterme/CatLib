@@ -36,7 +36,6 @@ attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
 variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
     [FusionCategory k C] [FusionCategory k D] (M : FiniteSemisimpleBimoduleCategory k C D)
     [M.rightActionDual.IsEquivalence] {F : Center C ⥤ Center Dᴹᵒᵖ} [F.Monoidal]
-local instance (X : C) : PreservesFiniteColimits (actionLeft M.carrier X) := (M.leftBy X).1
 local notation "J" => DualModuleCategory.centerAction C M.carrier k
 local notation "R" => M.rightActionDual
 local notation "K" => FusionCenter.mapEquivalence R

@@ -45,6 +45,31 @@ theorem positive (M : PicardModule k C) : of M.morita.transport ∈ trivialOn k 
 def positiveSymmetry (M : PicardModule k C) : trivialOn k (P) :=
   ⟨(of M.morita.transport)⁻¹,(trivialOn k (P)).inv_mem M.positive⟩
 
+section Restriction
+local notation "N" => reverseBraided (A := C)
+
+/-- Restriction of the inverse center transport to the negative section. -/
+theorem restrict_negative (M : PicardModule k C) (S : LinearBraidedEquivalence k C C)
+    (w : restrictionHom k C M.positiveSymmetry = of S) :
+    MonoidallyIsomorphic ((N) ⋙ M.morita.transport.symm.equiv.functor) (S.equiv.functor ⋙ N) := by
+  have r := (restriction_eq_iff M.positiveSymmetry _).mp w
+  change Restricts (N) (of M.morita.transport)⁻¹ (of S) at r
+  rw [← of_symm] at r
+  exact (restricts_of_iff (N) M.morita.transport.symm S).mp r
+
+/-- The boundary action on the negative section cancels left-to-right
+center transport, including the tensor and unit constraints. -/
+theorem boundary_transport (M : PicardModule k C) (S : LinearBraidedEquivalence k C C)
+    (w : restrictionHom k C M.positiveSymmetry = of S) :
+    MonoidallyIsomorphic (S.equiv.functor ⋙ (N) ⋙ M.morita.transport.equiv.functor) (N) := by
+  let E := M.morita.transport.equiv
+  let := E.inverseMonoidal
+  exact (assoc _ _ _).symm.trans <|
+    ((M.restrict_negative S w).symm.whiskerRight _).trans <| (assoc _ _ _).trans <|
+    ((counit E).whiskerLeft (N)).trans (rightUnitor (N))
+
+end Restriction
+
 variable [IsAlgClosed k]
 
 theorem positiveSymmetry_eq_iff (M N : PicardModule k C) :

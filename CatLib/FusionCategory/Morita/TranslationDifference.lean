@@ -48,10 +48,10 @@ theorem TensorIdentityAut.existsUnique_of_fullyFaithful {C D : Type*} [Category*
 
 namespace FiniteSemisimpleBimoduleCategory.HasInverse
 open CentralTranslationComparison
-universe u
+universe u z
 variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
-    {C D : Type (u+1)} [Category.{u} C] [Category.{u} D] [FusionCategory k C] [FusionCategory k D]
-    {M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D} (h : M.HasInverse)
+    {C D : Type z} [Category.{u} C] [Category.{u} D] [FusionCategory k C] [FusionCategory k D]
+    {M : FiniteSemisimpleBimoduleCategory.{z,u} k C D} (h : M.HasInverse)
     {F : Center C ⥤ Center Dᴹᵒᵖ} [F.Monoidal] (a b : CentralTranslationComparison M.carrier F)
 
 include h in
@@ -60,7 +60,6 @@ every central object `Z` and every module object `m`. -/
 theorem translation_difference :
     ∃! s : TensorIdentityAut (Center C), ∀ Z m,
       (a.iso Z m).hom = (s.app Z).f ⊵ₗ m ≫ (b.iso Z m).hom := by
-  let (X : C) : PreservesFiniteColimits (actionLeft M.carrier X) := (M.leftBy X).1
   let := h.rightActionDual_isEquivalence
   let y := Classical.choice (h.moritaDual.nonempty_simples M.semisimple)
   let := DualModuleCategory.doubleDualIsEquivalence (C := C) k M.semisimple y.rep (Simple.not_isZero y.rep)

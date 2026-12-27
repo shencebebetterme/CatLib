@@ -31,7 +31,6 @@ section Comparison
 variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
     [FusionCategory k C] [FusionCategory k D] (M : FiniteSemisimpleBimoduleCategory k C D)
     [M.rightActionDual.IsEquivalence]
-local instance (X : C) : PreservesFiniteColimits (actionLeft M.carrier X) := (M.leftBy X).1
 local notation "J" => DualModuleCategory.centerAction C M.carrier k
 local notation "K" => Functor.asEquivalence (FusionCenter.mapEquivalence M.rightActionDual)
 
@@ -101,8 +100,6 @@ theorem HasInverse.centerEquivalence_isomorphic (h : M.HasInverse) (j : N.HasInv
   let := h.rightActionDual_isEquivalence
   let := j.rightActionDual_isEquivalence
   obtain ⟨v, hv⟩ := M.centralTransport_iso N T.functor T.toEquivalence.fullyFaithfulFunctor
-  let (X : C) : PreservesFiniteColimits (actionLeft M.carrier X) := (M.leftBy X).1
-  let (X : C) : PreservesFiniteColimits (actionLeft N.carrier X) := (N.leftBy X).1
   let (X : D) : (actionLeft D X).Additive := inferInstanceAs (tensorLeft X).Additive
   let (X : D) : (actionLeft D X).Linear k := inferInstanceAs ((tensorLeft X).Linear k)
   let (X : D) : (actionRight D X).Additive := inferInstanceAs (tensorRight X).Additive
@@ -151,7 +148,6 @@ left-to-right center equivalence `F_M`. -/
 theorem centerAction_of (M : InvertibleBimoduleRepresentative.{u+1,u} k C C) :
     centerAction (of M) = BraidedAutEquivClass.of M.property.centerEquivalence.symm :=
   (BraidedAutEquivClass.of_symm _).symm
-
 
 /-- Inserting the counit gives a natural monoidal cancellation
 `(A ⋙ (F⁻¹ ⋙ F)) ⋙ A⁻¹ ≅ 𝟭`. -/

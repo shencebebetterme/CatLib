@@ -4,7 +4,7 @@ Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
 public import CatLib.FusionCategory.Unitarity.Spherical.HomSpace
-public import CatLib.FusionCategory.Unitarity.Spherical.Positive
+public import CatLib.FusionCategory.Unitarity.Spherical.Coefficient
 
 @[expose] public section
 open CatLib
@@ -180,12 +180,8 @@ theorem comp_tensor_signEnd {s a b : SimpleClass C} {X X' : C} (e : s.rep ⟶ a.
   have hp : p ≠ 0 := fun h => h0 (by rw [h, MonoidalCategory.tensorHom_def]; simp)
   have hq : q ≠ 0 := fun h => h0 (by rw [h, MonoidalCategory.tensorHom_def]; simp)
   have hval : U.homInner (e ≫ (p ⊗ₘ q)) (e ≫ (p ⊗ₘ q)) =
-      U.homInner p p * U.homInner q q * U.homInner e e := by
-    refine HasScalarEnd.endScalar_eq_iff.2 ?_
-    rw [U.dagger_comp, U.tensor_dagger, Category.assoc, tensorHom_comp_tensorHom_assoc,
-      U.homInner_smul_id, U.homInner_smul_id, MonoidalCategory.tensorHom_def]
-    simp [MonoidalLinear.smul_whiskerRight, MonoidalLinear.whiskerLeft_smul, smul_smul,
-      U.homInner_smul_id, mul_comm]
+      U.homInner p p * U.homInner q q * U.homInner e e :=
+    U.homInner_comp_tensorHom e e p p q q
   have hs : U.homSign s (X ⊗ X') =
       U.homSign a X * U.homSign b X' * U.homSign s (a.rep ⊗ b.rep) := by
     refine U.homSign_eq h0 ?_ ?_

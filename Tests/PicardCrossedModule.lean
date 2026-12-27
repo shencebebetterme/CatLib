@@ -16,7 +16,7 @@ import CatLib.TensorCategory.Center.InductionInjectivity
 import CatLib.TensorCategory.Center.PicardClasses
 import CatLib.TensorCategory.Center.InnerDescent
 import CatLib.TensorCategory.Center.BrauerPicard
-import CatLib.TensorCategory.Center.NondegeneratePicard
+import CatLib.FusionCategory.Morita.PicardConstraints
 import CatLib.TensorCategory.Center.PicardCrossedModule
 import CatLib.TensorCategory.Center.NormalizedInduction
 import CatLib.TensorCategory.Center.MoritaInverse
@@ -388,6 +388,17 @@ open CatLib PointedPicard
 #print axioms CatLib.PicardClasses.nondegenerateBoundaryIso_mk
 #print axioms CatLib.PicardClasses.nondegenerateBoundaryIso_mk_eq_iff
 #print axioms CatLib.PicardClasses.nondegenerateBoundaryIso_action
+
+-- In the fusion case the boundary lifts from classes to a monoidal equivalence.
+#print axioms CatLib.PicardModule.picard_equivalent_braidedAutGroupoid
+#print axioms CatLib.PicardModule.isCategoricalGroup
+#print axioms CatLib.PicardModule.boundaryEquivalence_cls
+#print axioms CatLib.PicardModule.boundaryEquivalence_aut
+#print axioms CatLib.PicardModule.relativeProduct
+#print axioms CatLib.PicardModule.tensorHom_iff_isProductMap
+#print axioms CatLib.PicardModule.associator_iff_reassociation
+#print axioms CatLib.PicardModule.leftUnitor_iff_isProductMap
+#print axioms CatLib.PicardModule.rightUnitor_iff_isProductMap
 #print axioms CatLib.PicardClasses.positiveAction
 #print axioms CatLib.PicardClasses.positiveAction_apply
 #print axioms CatLib.PicardClasses.positive_equivariant

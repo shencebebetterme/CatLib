@@ -5,8 +5,11 @@ Created: 2026-12-11 01:20:23 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.CircleObstruction
+public import CatLib.FusionCategory.Grading.PicardSector
+public import CatLib.FusionCategory.Morita.PicardTwist
 public import CatLib.Symmetry
-public import CatLib.TensorCategory.Center.NondegeneratePicard
+public import CatLib.FusionCategory.Morita.PicardConstraints
 
 /-! # Faithful gradings, fusion extensions and cohomological obstructions -/
 
@@ -43,6 +46,22 @@ public import CatLib.TensorCategory.Center.NondegeneratePicard
 #check CatLib.PicardClasses.nondegenerateBoundaryIso_mk
 #check CatLib.PicardClasses.nondegenerateBoundaryIso_mk_eq_iff
 #check CatLib.PicardClasses.nondegenerateBoundaryIso_action
+
+-- In the fusion case the boundary lifts from classes to a monoidal equivalence.
+#check CatLib.PicardModule.picard_equivalent_braidedAutGroupoid
+#check CatLib.PicardModule.isCategoricalGroup
+#check CatLib.PicardModule.boundaryEquivalence_cls
+#check CatLib.PicardModule.boundaryEquivalence_aut
+#check CatLib.PicardModule.relativeProduct
+#check CatLib.PicardModule.tensorHom_iff_isProductMap
+#check CatLib.PicardModule.associator_iff_reassociation
+#check CatLib.PicardModule.leftUnitor_iff_isProductMap
+#check CatLib.PicardModule.rightUnitor_iff_isProductMap
+
+-- Lifting group homomorphisms and constructing relative products of sectors.
+#check CatLib.PicardModule.exists_monoidalLift_iff
+#check CatLib.PicardModule.vadd_liftClass_iff
+#check CatLib.PicardModule.exists_sectorMultiplication
 
 /-! ## Extension cohomology -/
 
@@ -218,6 +237,10 @@ open CatLib.PicardMultiplication
 #check AssociativeProducts.obstruction₄
 #check AssociativeProducts.obstruction₄_eq_zero_iff
 #check CatLib.PicardMultiplication.obstruction₄_eq_zero_iff
+
+-- For finite groups over the complex numbers one may take circle coefficients.
+#check CatLib.PicardMultiplication.circleObstruction₄_eq_zero_iff
+#check CatLib.PicardMultiplication.CoherentReassociation.circle_vadd_eq_iff
 #check AssociativeProducts.extension
 
 -- For fixed products, H³(G,kˣ) acts by rescaling the associators.

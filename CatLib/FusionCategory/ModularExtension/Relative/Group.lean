@@ -61,6 +61,33 @@ theorem productEquiv_cls {s : MugerCenterEmbedding ℂ E C}
     productEquiv s X.cls G.cls = Y.cls :=
   (productEquiv_apply_iff _ _ _ _).mpr ⟨X, Y, G, rfl, rfl, rfl, r⟩
 
+/-- A product with one factor the symmetric center is preserved by an equivalence
+of the output extensions over the base. -/
+theorem _root_.CatLib.FusionCategory.IsRelativeProduct.of_over {s : MugerCenterEmbedding ℂ E C}
+    {X Y Z : MinimalExtension C} {G : MinimalExtension E}
+    (h : IsRelativeProduct s.F (𝟭 E) X.ι G.ι Y.ι (s.F ⋙ Y.ι))
+    (e : LinearBraidedEquivalence.Over ℂ Y.ι Z.ι) :
+    IsRelativeProduct s.F (𝟭 E) X.ι G.ι Z.ι (s.F ⋙ Z.ι) := by
+  have := s.ff.full
+  have := s.ff.faithful
+  have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := E)
+  have := AdmitsMultitensor.monoidalLinear (k := ℂ) (C := E)
+  let _ := AdmitsMultitensor.rigidCategory ℂ E
+  obtain ⟨P, _, _, _, _, _, _, _, _, _, _, _, _, T, _, _, _, hd, he⟩ :=
+    h.exists_isEquivalentExtension_glue
+  exact isRelativeProduct_of_isEquivalentExtension_glue s.isBraidedFusionOver
+    X.isMinimalExtension G.isMinimalExtension T hd (he.trans e)
+
+/-- The class equation detects the relative product on the given representatives. -/
+theorem productEquiv_cls_iff (s : MugerCenterEmbedding ℂ E C)
+    (X : MinimalExtension C) (G : MinimalExtension E) (Y : MinimalExtension C) :
+    productEquiv s X.cls G.cls = Y.cls ↔ IsRelativeProduct s.F (𝟭 E) X.ι G.ι Y.ι (s.F ⋙ Y.ι) := by
+  refine ⟨fun h => ?_, fun r => productEquiv_cls (s := s) (X := X) (G := G) (Y := Y) r⟩
+  obtain ⟨Z, r⟩ := exists_isRelativeProduct s X G
+  have e : Z.cls = Y.cls := (productEquiv_cls (s := s) (X := X) (G := G) (Y := Z) r).symm.trans h
+  exact IsRelativeProduct.of_over (s := s) (X := X) (G := G) (Y := Z) (Z := Y) r
+    (MinimalMext.mk_eq_iff.mp e)
+
 /-- Symmetry of the relative product over the entire base. -/
 theorem productEquiv_comm (x y : MinimalMext E) :
     productEquiv I x y = productEquiv I y x := by

@@ -14,9 +14,8 @@ public import CatLib.FusionCategory.Morita.InvertibleClasses
 For inverse bimodule categories `M,N`, the relative product `N ⊠_C M ≃ D`
 turns each module transformation `R_X ⟶ R_Y` on `M` into one on the
 regular module `D`. The latter is right translation by a unique map
-`f : X ⟶ Y`. A slice of the opposite product containing `𝟙_ C` as a
-retract gives a faithful test on `M`, so the original transformation
-was already translation by `f`.
+`f : X ⟶ Y`. A nonzero pure tensor in the opposite product gives a faithful
+slice on `M`, so the original transformation was already translation by `f`.
 
 See Etingof, Nikshych and Ostrik, *Fusion categories and homotopy theory*,
 Proposition 4.2.
@@ -25,35 +24,57 @@ Proposition 4.2.
 @[expose] public section
 noncomputable section
 namespace CatLib
-open CategoryTheory MonoidalCategory MonoidalRightAction Limits
+open CategoryTheory MonoidalCategory Limits
 open Functor.LaxRightLinear
 open scoped MonoidalLeftAction MonoidalRightAction CategoryTheory.Prod
 set_option backward.isDefEq.respectTransparency false
-universe u
+universe u z
+
+namespace FiniteSemisimpleBimoduleCategory
+open MonoidalLeftAction
+variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
+    [FusionCategory k C] [FusionCategory k D] (M : FiniteSemisimpleBimoduleCategory k C D)
+
+private theorem additive_of_rightExact {P Q : Type*} [Category* P] [Category* Q] [Abelian P] [Abelian Q]
+    (F : P ⥤ Q) (h : PreservesFiniteColimits F) : F.Additive := by
+  let := Abelian.hasFiniteBiproducts (C := P)
+  let := preservesBinaryBiproducts_of_preservesBinaryCoproducts F
+  exact F.additive_of_preservesBinaryBiproducts
+
+/-- A separately right-exact bilinear action is exact in the fusion variable. -/
+theorem linearModule : LinearModuleCategory C M.carrier k := by
+  let (X : C) : Projective X := projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) _
+  let (m : M.carrier) : (actionRight C m).Additive :=
+    additive_of_rightExact (actionRight C m) (M.leftAt m).1
+  exact {
+    additive_left X := additive_of_rightExact (actionLeft M.carrier X) (M.leftBy X).1
+    linear_left X := (M.leftBy X).2
+    linear_right m := (M.leftAt m).2
+    leftExact_right m := (exact_of_all_projective _).1
+    rightExact_right m := (M.leftAt m).1 }
+
+end FiniteSemisimpleBimoduleCategory
 
 namespace InverseBimoduleCategories
-variable {k : Type u} [Field k] {C D : Type (u+1)} [Category.{u} C] [Category.{u} D]
+variable {k : Type u} [Field k] {C D : Type z} [Category.{u} C] [Category.{u} D]
     [FusionCategory k C] [FusionCategory k D]
-    {M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D}
-    {N : FiniteSemisimpleBimoduleCategory.{u+1,u} k D C}
-    (p : InverseBimoduleCategories.{u,u+1} k C D M.carrier N.carrier)
+    {M : FiniteSemisimpleBimoduleCategory.{z,u} k C D}
+    {N : FiniteSemisimpleBimoduleCategory.{z,u} k D C}
+    (p : InverseBimoduleCategories.{u,z} k C D M.carrier N.carrier)
 
 /-- The inverse pairing admits a faithful slice `n ⊠ − : M ⥤ D`. -/
 theorem exists_faithful_second :
     ∃ n, (p.right.tensor.obj.second n).Faithful := by
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
-  obtain ⟨m,n,⟨r⟩⟩ := p.left.toRelativeDeligneTensorProduct.exists_retract_simple_of_semisimple
-    (IsMultifusionCategory.semisimple (k := k)) (𝟙_ C)
-  let := p.left.outer.rightLinear m
-  exact ⟨n, p.right.toRelativeDeligneTensorProduct.faithful_second_of_retract
-    M.leftAt M.leftBy (p.left.tensor.obj.second m) (p.left.tensor.property.2 m) n r⟩
+  let := M.linearModule
+  obtain ⟨m,n,h⟩ := p.nonzero_pair
+  exact ⟨n,p.faithful_slice h⟩
 
 include p in
 /-- Both inverse pairings imply that `D → Fun_C(M,M)`, `X ↦ (− · X)` is fully faithful.
 This holds in arbitrary characteristic. -/
 def fullyFaithful_rightTranslations : M.bimodule.rightTranslations.FullyFaithful := by
-  let := p.right.faithful_rightTranslations
-  let := p.right.full_rightTranslations _ (Classical.choose_spec p.exists_faithful_second)
+  let := M.linearModule
+  obtain ⟨_,_⟩ := p.translations_fully_faithful
   exact Functor.FullyFaithful.ofFullyFaithful _
 
 end InverseBimoduleCategories

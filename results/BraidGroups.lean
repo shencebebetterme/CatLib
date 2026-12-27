@@ -20,6 +20,11 @@ open CatLib
 #check ArtinBraid.GroupOn.pow_ne_one
 #check ArtinBraid.GroupOn.dehornoy_word_problem
 #check ArtinBraid.GroupOn.dehornoy_not_right_invariant
+#check ArtinBraid.primrecPred_word_isConj
+#check ArtinBraid.Pure.combing_magnus_biOrdering
+#check ArtinBraid.Pure.positive_pure_wellOrdered
+#check ArtinBraid.Pure.exists_lieEquiv_lowerCentralGraded
+#check ArtinBraid.vassiliev_invariants_separate_braids
 
 -- Positive monoids and normal forms
 #check ArtinBraid.existsUnique_greedy_normal_form
@@ -28,4 +33,6 @@ open CatLib
 
 -- Linear representations and traces
 #check LawrenceKrammer.braidGroup_linear
+#check Burau.exists_ne_one_rowReducedBurau_eq_one
+#check Burau.reducedMat_quadratic
 #check HeckeAlgebra.existsUnique_isMarkovTrace

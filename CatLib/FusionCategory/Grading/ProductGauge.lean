@@ -83,7 +83,7 @@ universal pairings via one bimodule autoequivalence per degree. -/
 theorem classOf_eq_iff_productIso :
     m.classOf = n.classOf ↔ Nonempty ((P.withProducts m.val).ProductIso (P.withProducts n.val)) := by
   let (g : G) := (P.hasInverse g).rightActionDual_isEquivalence
-  let (g : G) := ((P.withProducts m.val).hasInverse g).rightActionDual_isEquivalence
+  let (g : G) := ((P.withProducts n.val).hasInverse g).rightActionDual_isEquivalence
   rw [classOf_eq_iff]
   constructor
   · rintro ⟨u,hu⟩
@@ -95,7 +95,9 @@ theorem classOf_eq_iff_productIso :
       (u.iso g⁻¹) (u.iso h⁻¹) (u.iso (g*h)⁻¹) (J g) (J h) (J (g*h))
       (hJ g) (hJ h) (hJ (g*h))).mpr ((m.multiplicative_iff n u).mp hu g h)
   · rintro ⟨j⟩
-    choose α hα e using fun g => (P.translationFor g).exists_changeIso (j.J g)
+    let α (g : G) := (P.translationFor g).changeIso (P.translationFor g) (j.J g)
+    have hα (g : G) : (α g).hom.IsMonoidal := inferInstance
+    have e (g : G) := (P.translationFor g).changeIso_preservedBy (P.translationFor g) (j.J g)
     obtain ⟨t,ht⟩ := inv_section (D := fun a => ((R).F a ≅ (R).F a)) α
     have hm (a : G) : (t a).hom.IsMonoidal := by
       obtain ⟨g,rfl⟩ := inv_surjective a

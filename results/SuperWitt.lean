@@ -5,6 +5,7 @@ Created: 2026-12-11 00:56:55 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.ModularExtension.Minimal.ByCharge
 public import CatLib.Witt
 public import CatLib.FusionCategory.Fermionic.Torsor
 public import CatLib.FusionCategory.Fermionic.WeakGeneration
@@ -29,6 +30,13 @@ public import CatLib.FusionCategory.Fermionic.WeakGeneration
 #check CatLib.TensorCategory.isRelativeProductOverSVec_iff_exists_isRelativeProduct
 #check CatLib.TensorCategory.MinimalExtension.exists_isGluingAlgebra
 #check CatLib.TensorCategory.Mext.equivMinimalSVec
+#check CatLib.TensorCategory.Mext.cyclicEquiv
+#check CatLib.TensorCategory.Mext.charge
+#check CatLib.TensorCategory.Mext.exp_charge
+#check CatLib.TensorCategory.IsMinimalExtension.ising_of_odd
+#check CatLib.TensorCategory.IsMinimalExtension.pointed_of_even
+#check CatLib.TensorCategory.IsMinimalExtension.toricCode
+#check CatLib.TensorCategory.IsMinimalExtension.threeFermion
 #check CatLib.Fermionic.Extension.not_equivalent_of_cls_ne
 #check CatLib.TensorCategory.MinimalExtension.invariantRootEquiv
 #check CatLib.TensorCategory.MinimalExtension.cls_eq_one_iff

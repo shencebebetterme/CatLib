@@ -34,8 +34,6 @@ variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
     (e : CentralTranslationComparison M.carrier (F ⋙ CenterOpposite.functor D))
     (d : CentralTranslationComparison M.carrier (G ⋙ CenterOpposite.functor D))
 
-local instance (X : C) : PreservesFiniteColimits (actionLeft M.carrier X) := (M.leftBy X).1
-
 open CentralTranslationComparison
 
 /-- Recover a monoidal isomorphism on centers with a specified effect on
@@ -59,14 +57,14 @@ theorem CentralTranslationComparison.exists_iso :
 
 end
 
-universe u
-variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] {C D E : Type (u+1)}
+universe u z
+variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] {C D E : Type z}
     [Category.{u} C] [Category.{u} D] [Category.{u} E]
     [FusionCategory k C] [FusionCategory k D] [FusionCategory k E]
-    {M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D}
-    {N : FiniteSemisimpleBimoduleCategory.{u+1,u} k D E}
-    {P : FiniteSemisimpleBimoduleCategory.{u+1,u} k C E}
-    (T : BimoduleTensorProduct.{u,u+1} k C D E M.carrier N.carrier P.carrier)
+    {M : FiniteSemisimpleBimoduleCategory.{z,u} k C D}
+    {N : FiniteSemisimpleBimoduleCategory.{z,u} k D E}
+    {P : FiniteSemisimpleBimoduleCategory.{z,u} k C E}
+    (T : BimoduleTensorProduct.{u,z} k C D E M.carrier N.carrier P.carrier)
     (p : P.HasInverse)
     {F : Center C ⥤ Center D} {G : Center D ⥤ Center E} {H : Center C ⥤ Center E}
     [F.Monoidal] [G.Monoidal] [H.Monoidal]
@@ -82,10 +80,6 @@ theorem BimoduleTensorProduct.exists_transport_iso :
       (T.outer.centralIso e d Z m n).hom ≫
         T.tensor.obj.toFunctor.obj (m,n) ⊴ᵣ (v.hom.app Z).f =
           (f.iso Z (T.tensor.obj.toFunctor.obj (m,n))).hom := by
-  let (X : C) : PreservesFiniteColimits (actionLeft P.carrier X) := (P.leftBy X).1
-  let (X : C) : (actionLeft P.carrier X).Linear k := (P.leftBy X).2
-  let (Y : E) : PreservesFiniteColimits (MonoidalRightAction.actionRight P.carrier Y) := (P.rightBy Y).1
-  let (Y : E) : (MonoidalRightAction.actionRight P.carrier Y).Linear k := (P.rightBy Y).2
   let := p.rightActionDual_isEquivalence
   obtain ⟨i,hi⟩ := T.exists_central_comparison_on_pure e d
   obtain ⟨v,hv,h⟩ := CentralTranslationComparison.exists_iso P i f

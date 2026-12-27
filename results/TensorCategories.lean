@@ -5,6 +5,7 @@ Created: 2026-12-10 18:15:31 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.Distinguished.QuadrupleDual
 public import CatLib.CategoryTheory.Monoidal.InvertibleClasses
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification
 public import CatLib.CategoryTheory.Monoidal.UnitUniqueness
@@ -110,3 +111,9 @@ laws for structures already in scope.
 #check CatLib.EquivariantObject
 #check CatLib.EquivariantObject.forget
 #check CatLib.EquivariantObject.braidingIso
+
+/-! ## Radford's formula for tensor categories -/
+
+#check CatLib.Radford.socleCrossing
+#check CatLib.Radford.quadrupleDual_conjugation
+#check CatLib.Radford.doubleLeftDual_conjugation

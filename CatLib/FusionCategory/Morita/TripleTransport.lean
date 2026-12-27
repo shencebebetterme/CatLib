@@ -26,20 +26,20 @@ open scoped MonoidalLeftAction MonoidalRightAction
 attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1100000
-universe u
-variable {k : Type u} [Field k] {C D E K : Type (u+1)}
+universe u z
+variable {k : Type u} [Field k] {C D E K : Type z}
     [Category.{u} C] [Category.{u} D] [Category.{u} E] [Category.{u} K]
     [FusionCategory k C] [FusionCategory k D] [FusionCategory k E] [FusionCategory k K]
-    {M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D}
-    {N : FiniteSemisimpleBimoduleCategory.{u+1,u} k D E}
-    {P : FiniteSemisimpleBimoduleCategory.{u+1,u} k E K}
-    {L : FiniteSemisimpleBimoduleCategory.{u+1,u} k C E}
-    {R : FiniteSemisimpleBimoduleCategory.{u+1,u} k D K}
-    {X : FiniteSemisimpleBimoduleCategory.{u+1,u} k C K}
-    (U : BimoduleTensorProduct.{u,u+1} k C D E M.carrier N.carrier L.carrier)
-    (V : BimoduleTensorProduct.{u,u+1} k C E K L.carrier P.carrier X.carrier)
-    (W : BimoduleTensorProduct.{u,u+1} k D E K N.carrier P.carrier R.carrier)
-    (S : BimoduleTensorProduct.{u,u+1} k C D K M.carrier R.carrier X.carrier)
+    {M : FiniteSemisimpleBimoduleCategory.{z,u} k C D}
+    {N : FiniteSemisimpleBimoduleCategory.{z,u} k D E}
+    {P : FiniteSemisimpleBimoduleCategory.{z,u} k E K}
+    {L : FiniteSemisimpleBimoduleCategory.{z,u} k C E}
+    {R : FiniteSemisimpleBimoduleCategory.{z,u} k D K}
+    {X : FiniteSemisimpleBimoduleCategory.{z,u} k C K}
+    (U : BimoduleTensorProduct.{u,z} k C D E M.carrier N.carrier L.carrier)
+    (V : BimoduleTensorProduct.{u,z} k C E K L.carrier P.carrier X.carrier)
+    (W : BimoduleTensorProduct.{u,z} k D E K N.carrier P.carrier R.carrier)
+    (S : BimoduleTensorProduct.{u,z} k C D K M.carrier R.carrier X.carrier)
     {F : Center C ⥤ Center D} {G : Center D ⥤ Center E} {H : Center E ⥤ Center K}
     [F.Monoidal] [G.Monoidal] [H.Monoidal]
     (a : CentralTranslationComparison M.carrier (F ⋙ CenterOpposite.functor D))
@@ -62,10 +62,6 @@ theorem preservedBy_of_pure_triples
     d.PreservedBy e J.functor := by
   let ff := J.toEquivalence.fullyFaithfulFunctor
   let l := e.pull J.functor ff
-  let (Y : C) : PreservesFiniteColimits (MonoidalLeftAction.actionLeft X.carrier Y) := (X.leftBy Y).1
-  let (Y : C) : (MonoidalLeftAction.actionLeft X.carrier Y).Linear k := (X.leftBy Y).2
-  let (Y : K) : PreservesFiniteColimits (MonoidalRightAction.actionRight X.carrier Y) := (X.rightBy Y).1
-  let (Y : K) : (MonoidalRightAction.actionRight X.carrier Y).Linear k := (X.rightBy Y).2
   intro Z x
   have eq : d.crossingNat Z = l.crossingNat Z := by
     apply V.toRelativeDeligneTensorProduct.natTrans_ext

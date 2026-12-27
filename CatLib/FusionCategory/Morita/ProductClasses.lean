@@ -23,14 +23,14 @@ namespace CatLib.BimoduleTensorProduct
 open CategoryTheory MonoidalCategory
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
-universe u
-variable {k : Type u} [Field k] {C D E : Type (u+1)}
+universe u z
+variable {k : Type u} [Field k] {C D E : Type z}
     [Category.{u} C] [Category.{u} D] [Category.{u} E]
     [FusionCategory k C] [FusionCategory k D] [FusionCategory k E]
-    {M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D}
-    {N : FiniteSemisimpleBimoduleCategory.{u+1,u} k D E}
-    {P : FiniteSemisimpleBimoduleCategory.{u+1,u} k C E}
-    {T U : BimoduleTensorProduct.{u,u+1} k C D E M.carrier N.carrier P.carrier}
+    {M : FiniteSemisimpleBimoduleCategory.{z,u} k C D}
+    {N : FiniteSemisimpleBimoduleCategory.{z,u} k D E}
+    {P : FiniteSemisimpleBimoduleCategory.{z,u} k C E}
+    {T U : BimoduleTensorProduct.{u,z} k C D E M.carrier N.carrier P.carrier}
     {F : Center C ⥤ Center D} [F.Monoidal] {G : Center D ⥤ Center E} [G.Monoidal]
     (e : CentralTranslationComparison M.carrier (F ⋙ CenterOpposite.functor D))
     (d : CentralTranslationComparison N.carrier (G ⋙ CenterOpposite.functor E))
@@ -39,7 +39,7 @@ variable {k : Type u} [Field k] {C D E : Type (u+1)}
     [IsAlgClosed k] [CharZero k] (p : P.HasInverse)
 
 /-- A product computes exactly one monoidal comparison of the three transports. -/
-theorem existsUnique_transport (T : BimoduleTensorProduct.{u,u+1} k C D E M.carrier N.carrier P.carrier)
+theorem existsUnique_transport (T : BimoduleTensorProduct.{u,z} k C D E M.carrier N.carrier P.carrier)
     (p : P.HasInverse) :
     ∃! v : F ⋙ G ≅ H, v.hom.IsMonoidal ∧ T.Realizes e d f v := by
   obtain ⟨v,hv,a⟩ := T.exists_transport_iso p e d f
@@ -48,19 +48,19 @@ theorem existsUnique_transport (T : BimoduleTensorProduct.{u,u+1} k C D E M.carr
 
 
 /-- The product's multiplication isomorphism on central objects. -/
-def transportMap (T : BimoduleTensorProduct.{u,u+1} k C D E M.carrier N.carrier P.carrier) : { v : F ⋙ G ≅ H // v.hom.IsMonoidal } :=
+def transportMap (T : BimoduleTensorProduct.{u,z} k C D E M.carrier N.carrier P.carrier) : { v : F ⋙ G ≅ H // v.hom.IsMonoidal } :=
   let h := existsUnique_transport e d f T p
   ⟨h.exists.choose,h.exists.choose_spec.1⟩
 
 /-- On pure tensors the computed isomorphism is given by the two central crossings. -/
-theorem transportMap_spec (T : BimoduleTensorProduct.{u,u+1} k C D E M.carrier N.carrier P.carrier) : T.Realizes e d f (transportMap e d f p T).val :=
+theorem transportMap_spec (T : BimoduleTensorProduct.{u,z} k C D E M.carrier N.carrier P.carrier) : T.Realizes e d f (transportMap e d f p T).val :=
   (existsUnique_transport e d f T p).exists.choose_spec.2
 
 /-- The isomorphism relation for these fixed sources and target. -/
-abbrev pairingSetoid (M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D)
-    (N : FiniteSemisimpleBimoduleCategory.{u+1,u} k D E)
-    (P : FiniteSemisimpleBimoduleCategory.{u+1,u} k C E) :
-    Setoid (BimoduleTensorProduct.{u,u+1} k C D E M.carrier N.carrier P.carrier) :=
+abbrev pairingSetoid (M : FiniteSemisimpleBimoduleCategory.{z,u} k C D)
+    (N : FiniteSemisimpleBimoduleCategory.{z,u} k D E)
+    (P : FiniteSemisimpleBimoduleCategory.{z,u} k C E) :
+    Setoid (BimoduleTensorProduct.{u,z} k C D E M.carrier N.carrier P.carrier) :=
   isomorphism C D E M.carrier N.carrier P.carrier k
 
 /-- The isomorphism class of a product determines a monoidal isomorphism. -/
@@ -70,7 +70,7 @@ def transportOnClasses : Quotient (pairingSetoid M N P) → { v : F ⋙ G ≅ H 
 
 /-- On fixed pieces admitting a product, the central isomorphism parametrizes
 all products modulo balanced bimodule isomorphism. -/
-def transportEquiv (T : BimoduleTensorProduct.{u,u+1} k C D E M.carrier N.carrier P.carrier) : Quotient (pairingSetoid M N P) ≃ { v : F ⋙ G ≅ H // v.hom.IsMonoidal } :=
+def transportEquiv (T : BimoduleTensorProduct.{u,z} k C D E M.carrier N.carrier P.carrier) : Quotient (pairingSetoid M N P) ≃ { v : F ⋙ G ≅ H // v.hom.IsMonoidal } :=
   Equiv.ofBijective (transportOnClasses e d f p) (by
     constructor
     · intro x y
@@ -88,7 +88,7 @@ def transportEquiv (T : BimoduleTensorProduct.{u,u+1} k C D E M.carrier N.carrie
         ⟨_,.refl U.outer⟩)⟩)
 
 /-- Evaluate the classification on any representative. -/
-theorem transportEquiv_spec (T U : BimoduleTensorProduct.{u,u+1} k C D E M.carrier N.carrier P.carrier) :
+theorem transportEquiv_spec (T U : BimoduleTensorProduct.{u,z} k C D E M.carrier N.carrier P.carrier) :
     U.Realizes e d f (transportEquiv e d f p T (Quotient.mk _ U)).val :=
   transportMap_spec e d f p U
 

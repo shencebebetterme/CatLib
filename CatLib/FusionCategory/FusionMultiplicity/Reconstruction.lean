@@ -67,10 +67,11 @@ set_option backward.isDefEq.respectTransparency false in
 /-- If the extracted symbols are gauge equivalent to `D`, the given category
 is linearly monoidally equivalent to the graded model `D.Space`. The tensorator
 is the comparison on graded spaces followed by vertex rescaling. -/
-theorem reconstruct
+theorem reconstructWithObjects
     (eq : ∀ a b c d x y, D.F a b c d (x, (), ()) (y, (), ()) =
       CatLib.Recoupling.gaugeTransform u P.constraints.symbol a b c d x y) :
-    ∃ E : C ≌ D.Space, Nonempty E.functor.Monoidal ∧ E.functor.Linear k := by
+    ∃ E : C ≌ D.Space, Nonempty E.functor.Monoidal ∧ E.functor.Linear k ∧
+      ∀ X : D.Space, Nonempty (E.functor.obj (P.equivalence.functor.obj X) ≅ X) := by
   let := P.monoidalCategory
   let J : GradedVec k I ≌ D.Space := CategoryTheory.Equivalence.refl
   have hJ : Nonempty J.functor.Monoidal :=
@@ -82,6 +83,15 @@ theorem reconstruct
   let := P.monoidalFunctor
   let := P.equivalence.inverseMonoidal
   exact ⟨P.equivalence.symm.trans J, ⟨inferInstance⟩,
-    (inferInstance : (P.equivalence.inverse ⋙ J.functor).Linear k)⟩
+    (inferInstance : (P.equivalence.inverse ⋙ J.functor).Linear k),
+    fun X => ⟨J.functor.mapIso (P.equivalence.unitIso.app X).symm⟩⟩
+
+/-- Reconstruction without specifying the image of the presented objects. -/
+theorem reconstruct
+    (eq : ∀ a b c d x y, D.F a b c d (x, (), ()) (y, (), ()) =
+      CatLib.Recoupling.gaugeTransform u P.constraints.symbol a b c d x y) :
+    ∃ E : C ≌ D.Space, Nonempty E.functor.Monoidal ∧ E.functor.Linear k := by
+  obtain ⟨E,m,l,_⟩ := P.reconstructWithObjects D u eq
+  exact ⟨E,m,l⟩
 
 end CatLib.FusionMultiplicity.Rules.Presentation

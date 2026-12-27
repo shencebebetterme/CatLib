@@ -7,8 +7,15 @@ module
 
 public import CatLib.BraidGroup.ArtinRepresentation
 public import CatLib.BraidGroup.Band.NormalForm
+public import CatLib.BraidGroup.Band.Conjugacy
+public import CatLib.BraidGroup.Conjugacy
+public import CatLib.BraidGroup.Pure.Order
+public import CatLib.BraidGroup.Pure.Kohno
+public import CatLib.BraidGroup.Vassiliev.Separation
 public import CatLib.BraidGroup.Coxeter.Squares
 public import CatLib.BraidGroup.Garside.Greedy
+public import CatLib.BraidGroup.Burau.Faithfulness
+public import CatLib.BraidGroup.Burau.Hecke
 public import CatLib.BraidGroup.Hecke.MarkovTrace
 public import CatLib.BraidGroup.Hecke.TensorPower
 public import CatLib.BraidGroup.LawrenceKrammer.Linearity

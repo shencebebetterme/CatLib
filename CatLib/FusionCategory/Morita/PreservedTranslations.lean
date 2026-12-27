@@ -19,15 +19,15 @@ namespace CatLib
 open CategoryTheory MonoidalCategory
 open scoped MonoidalLeftAction MonoidalRightAction
 set_option backward.isDefEq.respectTransparency false
-universe u
-variable {k : Type u} [Field k] {C : Type (u+1)} [Category.{u} C] [FusionCategory k C]
+universe u z
+variable {k : Type u} [Field k] {C : Type z} [Category.{u} C] [FusionCategory k C]
 
 namespace CentralTranslationComparison
 
 /-- Two comparisons of the same translations agree precisely when
 they give the same map into a fixed third comparison. -/
-theorem preservedBy_id_iff {E : Type (u+1)} [Category.{u} E] [FusionCategory k E]
-    {M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C E}
+theorem preservedBy_id_iff {E : Type z} [Category.{u} E] [FusionCategory k E]
+    {M : FiniteSemisimpleBimoduleCategory.{z,u} k C E}
     (p : M.HasInverse) {F H : Center C ⥤ Center E} [F.Monoidal] [H.Monoidal]
     {a b : CentralTranslationComparison M.carrier (F ⋙ CenterOpposite.functor E)}
     {c : CentralTranslationComparison M.carrier (H ⋙ CenterOpposite.functor E)}

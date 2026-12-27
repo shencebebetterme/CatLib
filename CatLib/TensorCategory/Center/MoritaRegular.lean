@@ -51,6 +51,33 @@ theorem bimodule_ext {C D M : Type*} [Category* C] [Category* D] [Category* M]
   cases ht
   rfl
 
+section
+variable (k : Type*) [Field k] (C : Type*) [Category* C] [FiniteTensorCategory k C]
+attribute [local instance] regularLinearModuleCategory
+local notation "R" => regularMoritaDualEquivalence k C
+
+theorem regularDual_right : (R).rightAction = selfRightAction (C := C) := by
+  refine right_ext (M := C) _ _ rfl HEq.rfl HEq.rfl (heq_of_eq ?_) (heq_of_eq ?_)
+  · funext m x y
+    apply Iso.ext
+    change ((α_ m x y).inv ≫ 𝟙 _) ≫ 𝟙 _ = (α_ m x y).inv
+    simp
+  · funext m
+    apply Iso.ext
+    change ((ρ_ m).hom ≫ 𝟙 _) ≫ 𝟙 _ = (ρ_ m).hom
+    simp
+
+theorem regularDual_bimodule : HEq (R).bimoduleCategory (BimoduleCategory.regular (C := C)) :=
+  bimodule_ext _ _ (regularDual_right k C) HEq.rfl
+
+/-- The two presentations of the regular right action have identical
+tensorators and interchange, so they can be substituted in any assertion. -/
+theorem regularDual_iff (Q : ∀ [_r : MonoidalRightAction C C], [BimoduleCategory C C C] → Prop) :
+    @Q (R).rightAction (R).bimoduleCategory ↔ @Q (selfRightAction C) (BimoduleCategory.regular (C := C)) := by
+  exact iff_of_eq (by congr 1 <;> first | exact regularDual_right k C | exact regularDual_bimodule k C)
+
+end
+
 universe u v
 variable (k : Type*) [Field k] (C : Type (max u v)) [Category.{v} C] [FiniteTensorCategory k C]
 
@@ -62,25 +89,15 @@ def regular : MoritaModule k C C where
 
 local notation "I" => regular k C
 
-theorem regular_right : (I).right = selfRightAction (C := C) := by
-  refine right_ext (M := C) _ _ rfl HEq.rfl HEq.rfl (heq_of_eq ?_) (heq_of_eq ?_)
-  · funext m x y
-    apply Iso.ext
-    change ((α_ m x y).inv ≫ 𝟙 _) ≫ 𝟙 _ = (α_ m x y).inv
-    simp
-  · funext m
-    apply Iso.ext
-    change ((ρ_ m).hom ≫ 𝟙 _) ≫ 𝟙 _ = (ρ_ m).hom
-    simp
+theorem regular_right : (I).right = selfRightAction (C := C) :=
+  regularDual_right k C
 
 theorem regular_bimodule : HEq (I).bimodule (BimoduleCategory.regular (C := C)) :=
-  bimodule_ext _ _ (regular_right k C) HEq.rfl
+  regularDual_bimodule k C
 
-/-- The two presentations of the regular right action have identical
-tensorators and interchange, so they can be substituted in any assertion. -/
 theorem regular_iff (Q : ∀ [_r : MonoidalRightAction C C], [BimoduleCategory C C C] → Prop) :
-    @Q (I).right (I).bimodule ↔ @Q (selfRightAction C) (BimoduleCategory.regular (C := C)) := by
-  exact iff_of_eq (by congr 1 <;> first | exact regular_right k C | exact regular_bimodule k C)
+    @Q (I).right (I).bimodule ↔ @Q (selfRightAction C) (BimoduleCategory.regular (C := C)) :=
+  regularDual_iff k C Q
 
 theorem regular_product : Nonempty (BimoduleTensorProduct.{v,max u v} k C C C
     (I).carrier (I).carrier (I).carrier) := by

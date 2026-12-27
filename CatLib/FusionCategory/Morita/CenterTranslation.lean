@@ -51,7 +51,6 @@ namespace FiniteSemisimpleBimoduleCategory
 section
 variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
     [FusionCategory k C] [FusionCategory k D] {M : FiniteSemisimpleBimoduleCategory k C D}
-local instance (X : C) : PreservesFiniteColimits (actionLeft M.carrier X) := (M.leftBy X).1
 
 /-- A monoidal change of the transported objects preserves the two action
 comparisons. In the center of `C*_M` this is ordinary right whiskering. -/
@@ -71,7 +70,6 @@ universe u
 variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
     {C D : Type (u+1)} [Category.{u} C] [Category.{u} D] [FusionCategory k C] [FusionCategory k D]
     {M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D}
-local instance (X : C) : PreservesFiniteColimits (actionLeft M.carrier X) := (M.leftBy X).1
 
 /-- Reversing the target half-braiding recovers the intermediate functor
 `Z(C) ⥤ Z(Dᴹᵒᵖ)` defined by the right translation equivalence. -/

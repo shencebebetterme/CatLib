@@ -28,29 +28,11 @@ noncomputable section
 namespace CatLib
 open CategoryTheory MonoidalCategory MonoidalLeftAction MonoidalOpposite Limits
 set_option backward.isDefEq.respectTransparency false
-universe u
+universe u z
 
 namespace FiniteSemisimpleBimoduleCategory
 variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
     [FusionCategory k C] [FusionCategory k D] (M : FiniteSemisimpleBimoduleCategory k C D)
-
-private theorem additive_of_rightExact {P Q : Type*} [Category* P] [Category* Q] [Abelian P] [Abelian Q]
-    (F : P ⥤ Q) (h : PreservesFiniteColimits F) : F.Additive := by
-  let := Abelian.hasFiniteBiproducts (C := P)
-  let := preservesBinaryBiproducts_of_preservesBinaryCoproducts F
-  exact F.additive_of_preservesBinaryBiproducts
-
-/-- A separately right-exact bilinear action is exact in the fusion variable. -/
-theorem linearModule : LinearModuleCategory C M.carrier k := by
-  let (X : C) : Projective X := projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) _
-  let (m : M.carrier) : (actionRight C m).Additive :=
-    additive_of_rightExact (actionRight C m) (M.leftAt m).1
-  exact {
-    additive_left X := additive_of_rightExact (actionLeft M.carrier X) (M.leftBy X).1
-    linear_left X := (M.leftBy X).2
-    linear_right m := (M.leftAt m).2
-    leftExact_right m := (exact_of_all_projective _).1
-    rightExact_right m := (M.leftAt m).1 }
 
 attribute [local instance] endofunctorMonoidalCategory linearModule
 
@@ -101,11 +83,11 @@ def fullyFaithful_rightActionDual (ff : M.bimodule.rightTranslations.FullyFaithf
 end FiniteSemisimpleBimoduleCategory
 
 namespace InverseBimoduleCategories
-variable {k : Type u} [Field k] {C D : Type (u+1)} [Category.{u} C] [Category.{u} D]
+variable {k : Type u} [Field k] {C D : Type z} [Category.{u} C] [Category.{u} D]
     [FusionCategory k C] [FusionCategory k D]
-    {M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D}
-    {N : FiniteSemisimpleBimoduleCategory.{u+1,u} k D C}
-    (p : InverseBimoduleCategories.{u,u+1} k C D M.carrier N.carrier)
+    {M : FiniteSemisimpleBimoduleCategory.{z,u} k C D}
+    {N : FiniteSemisimpleBimoduleCategory.{z,u} k D C}
+    (p : InverseBimoduleCategories.{u,z} k C D M.carrier N.carrier)
 
 attribute [local instance] FiniteSemisimpleBimoduleCategory.linearModule
 include p

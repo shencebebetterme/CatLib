@@ -4,6 +4,7 @@ Adapted for CatLib from quantum-topology 4934c65, Lemmas/ModularGroup/CentralCov
 -/
 module
 
+public import CatLib.GroupTheory.CentralCommutator
 public import CatLib.Modular.Group.CentralCover.OddBaseOne
 
 @[expose] public section
@@ -48,36 +49,6 @@ open Matrix MatrixGroups ModularGroup Matrix.SpecialLinearGroup
 open scoped commutatorElement
 
 universe u
-
-/-- If the commutator of `x` and `w` is central, then the commutator of `x` with a product
-`y * w` is the product of the commutators. -/
-theorem commutatorElement_mul_right_of_mem_center {G : Type*} [Group G] (x y w : G)
-    (h : ⁅x, w⁆ ∈ Subgroup.center G) : ⁅x, y * w⁆ = ⁅x, y⁆ * ⁅x, w⁆ := by
-  have hc : y⁻¹ * ⁅x, w⁆ = ⁅x, w⁆ * y⁻¹ := Subgroup.mem_center_iff.mp h y⁻¹
-  calc ⁅x, y * w⁆ = x * y * x⁻¹ * (⁅x, w⁆ * y⁻¹) := by
-        simp only [commutatorElement_def]; group
-    _ = x * y * x⁻¹ * (y⁻¹ * ⁅x, w⁆) := by rw [hc]
-    _ = ⁅x, y⁆ * ⁅x, w⁆ := by simp only [commutatorElement_def]; group
-
-/-- If the commutator of `y` and `w` is central, then the commutator of a product `x * y` with
-`w` is the product of the commutators. -/
-theorem commutatorElement_mul_left_of_mem_center {G : Type*} [Group G] (x y w : G)
-    (h : ⁅y, w⁆ ∈ Subgroup.center G) : ⁅x * y, w⁆ = ⁅x, w⁆ * ⁅y, w⁆ := by
-  have hc : x * ⁅y, w⁆ = ⁅y, w⁆ * x := Subgroup.mem_center_iff.mp h x
-  have hc' : ⁅x, w⁆ * ⁅y, w⁆ = ⁅y, w⁆ * ⁅x, w⁆ := Subgroup.mem_center_iff.mp h _
-  calc ⁅x * y, w⁆ = x * ⁅y, w⁆ * (w * x⁻¹ * w⁻¹) := by
-        simp only [commutatorElement_def]; group
-    _ = ⁅y, w⁆ * x * (w * x⁻¹ * w⁻¹) := by rw [hc]
-    _ = ⁅y, w⁆ * ⁅x, w⁆ := by simp only [commutatorElement_def]; group
-    _ = ⁅x, w⁆ * ⁅y, w⁆ := hc'.symm
-
-/-- Multiplying the first entry of a commutator by a central element does not change it. -/
-theorem commutatorElement_mul_left_eq_of_mem_center {G : Type*} [Group G] {z : G}
-    (hz : z ∈ Subgroup.center G) (x y : G) : ⁅z * x, y⁆ = ⁅x, y⁆ := by
-  have h1 : (x * y * x⁻¹) * z = z * (x * y * x⁻¹) := Subgroup.mem_center_iff.mp hz _
-  calc ⁅z * x, y⁆ = z * (x * y * x⁻¹) * z⁻¹ * y⁻¹ := by rw [commutatorElement_def]; group
-    _ = x * y * x⁻¹ * y⁻¹ := by rw [← h1]; group
-    _ = ⁅x, y⁆ := (commutatorElement_def x y).symm
 
 /-- Let `N` be a subgroup in which all commutators are central of odd order dividing `n`, and let
 `e`, `f`, `h` in `N` satisfy, for two elements `t`, `s` of the group and modulo central

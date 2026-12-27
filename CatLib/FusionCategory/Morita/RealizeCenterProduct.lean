@@ -40,7 +40,6 @@ variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
 structure. Its new components land in `p · F(Z)`. -/
 def FiniteSemisimpleBimoduleCategory.reindexTranslation :
     CentralTranslationComparison P.carrier (F ⋙ CenterOpposite.functor D) := by
-  let (X : C) : PreservesFiniteColimits (actionLeft P.carrier X) := (P.leftBy X).1
   let i := Functor.isoWhiskerRight v.symm (CenterOpposite.functor D)
   let : i.hom.IsMonoidal := inferInstanceAs
     (Functor.whiskerRight v.inv (CenterOpposite.functor D)).IsMonoidal
@@ -58,14 +57,14 @@ theorem FiniteSemisimpleBimoduleCategory.reindexTranslation_app (Z : Center C) (
 end
 
 namespace BimoduleTensorProduct
-universe u
-variable {k : Type u} [Field k] {C D E : Type (u+1)}
+universe u z
+variable {k : Type u} [Field k] {C D E : Type z}
     [Category.{u} C] [Category.{u} D] [Category.{u} E]
     [FusionCategory k C] [FusionCategory k D] [FusionCategory k E]
-    {M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C D}
-    {N : FiniteSemisimpleBimoduleCategory.{u+1,u} k D E}
-    {P : FiniteSemisimpleBimoduleCategory.{u+1,u} k C E}
-    (T : BimoduleTensorProduct.{u,u+1} k C D E M.carrier N.carrier P.carrier)
+    {M : FiniteSemisimpleBimoduleCategory.{z,u} k C D}
+    {N : FiniteSemisimpleBimoduleCategory.{z,u} k D E}
+    {P : FiniteSemisimpleBimoduleCategory.{z,u} k C E}
+    (T : BimoduleTensorProduct.{u,z} k C D E M.carrier N.carrier P.carrier)
     {F : Center C ⥤ Center D} {G : Center D ⥤ Center E} {H : Center C ⥤ Center E}
     [F.Monoidal] [G.Monoidal] [H.Monoidal]
     (e : CentralTranslationComparison M.carrier (F ⋙ CenterOpposite.functor D))
@@ -89,10 +88,6 @@ theorem exists_realizing_equivalence :
     ∃ J : BimoduleCategoryEquivalence C E P.carrier P.carrier,
       letI := P.functor_linear P J.functor
       (T.ofTargetEquivalence J).Realizes e d f v := by
-  let (X : C) : PreservesFiniteColimits (actionLeft P.carrier X) := (P.leftBy X).1
-  let (X : C) : (actionLeft P.carrier X).Linear k := (P.leftBy X).2
-  let (Y : E) : PreservesFiniteColimits (MonoidalRightAction.actionRight P.carrier Y) := (P.rightBy Y).1
-  let (Y : E) : (MonoidalRightAction.actionRight P.carrier Y).Linear k := (P.rightBy Y).2
   let := p.rightActionDual_isEquivalence
   obtain ⟨a, ha⟩ := T.exists_central_comparison_on_pure e d
   let c := FiniteSemisimpleBimoduleCategory.reindexTranslation f v
@@ -107,7 +102,7 @@ theorem exists_realizing_equivalence :
 /-- Realization of an arbitrary monoidal comparison by a relative tensor
 product on the same three bimodule categories. -/
 theorem exists_realizing_product :
-    ∃ U : BimoduleTensorProduct.{u,u+1} k C D E M.carrier N.carrier P.carrier,
+    ∃ U : BimoduleTensorProduct.{u,z} k C D E M.carrier N.carrier P.carrier,
       U.Realizes e d f v := by
   obtain ⟨J,hJ⟩ := T.exists_realizing_equivalence e d f v p
   let := P.functor_linear P J.functor

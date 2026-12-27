@@ -5,7 +5,8 @@ Created: 2026-12-16 17:12:12 +08:00
 -/
 module
 
-public import CatLib.Models.TambaraYamagami.ClassificationTheorem
+public import CatLib.Models.TambaraYamagami.GradedRecognition
+public import CatLib.Models.TambaraYamagami.MarkedClassification
 public import CatLib.Models.TambaraYamagami.EquivalenceCriterion
 
 /-! # Tensor Categories with Fusion Rules of Self-Duality for Finite Abelian Groups
@@ -23,4 +24,10 @@ open CatLib
 -- tensor category, and the ambiguity is exactly an isometry of parameters.
 #check TambaraYamagami.add_comm_of_fusion
 #check TambaraYamagami.classification_of_split
+#check TambaraYamagami.classification_of_grading
 #check TambaraYamagami.equivalent_iff
+
+-- Keeping each simple label fixed retains the complete parameter pair.
+#check TambaraYamagami.markedEquiv
+#check TambaraYamagami.nonempty_categorification_iff
+#check TambaraYamagami.categorification_classification

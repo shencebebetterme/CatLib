@@ -56,8 +56,6 @@ variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
   {C : Type (u+1)} [Category.{u} C] [FusionCategory k C] [BraidedCategory C]
   {M : FiniteSemisimpleBimoduleCategory.{u+1,u} k C C}
 attribute [local instance] linearModule
-local instance criterionColimits (X : C) : PreservesFiniteColimits (actionLeft M.carrier X) :=
-  (M.leftBy X).1
 local instance criterionUnmop (D : Type*) [Category* D] [MonoidalCategory D] :
     (unmopFunctor D).IsEquivalence := inferInstanceAs (unmopEquiv D).functor.IsEquivalence
 local notation "E" => exchange C
@@ -100,7 +98,6 @@ theorem oneSided_iff_exchange (h : M.HasInverse) :
     ⟨R.leftUnitor,inferInstanceAs (NatTrans.IsMonoidal R.leftUnitor.hom)⟩
   exact u.symm.trans <| ((inverse_right (V) L w).symm.whiskerRight _).trans <|
     (assoc _ _ _).trans (z.whiskerLeft _)
-
 
 /-- Theorem 4.3 on invertible bimodule representatives. In the left-to-right
 transport convention the distinguished section is the negative one. -/

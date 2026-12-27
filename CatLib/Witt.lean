@@ -9,6 +9,8 @@ public import CatLib.FusionCategory.Witt.ChargeInvariant
 public import CatLib.FusionCategory.Witt.ChargeObstruction
 public import CatLib.FusionCategory.Witt.ChargeRank
 public import CatLib.FusionCategory.Witt.SurfaceModels
+public import CatLib.FusionCategory.ModularExtension.Minimal.UnitaryWitt
+public import CatLib.FusionCategory.ModularExtension.Minimal.ByCharge
 public import CatLib.FusionCategory.Witt.DimensionField
 public import CatLib.FusionCategory.Witt.Extension
 public import CatLib.FusionCategory.Witt.FermionAnisotropy

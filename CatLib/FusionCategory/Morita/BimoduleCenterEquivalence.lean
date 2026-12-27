@@ -77,8 +77,6 @@ instance : M.fromRelativeCenter.Monoidal := by
 instance : M.fromRelativeCenter.IsEquivalence :=
   show M.bimoduleRelativeEquivalence.inverse.IsEquivalence from inferInstance
 
-local instance (X : C) : PreservesFiniteColimits (actionLeft P X) := (M.leftBy X).1
-
 /-- The functor `Z ↦ (m ↦ Z · m)`, including both module lineators. -/
 def centralEndofunctor : Center C ⥤ Bᴹᵒᵖ :=
   DualModuleCategory.centerAction C P k ⋙ RelativeCenter.restrict R ⋙ M.fromRelativeCenter

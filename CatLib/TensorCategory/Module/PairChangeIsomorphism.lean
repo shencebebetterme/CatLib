@@ -173,34 +173,7 @@ theorem precompose_comp {M'' N'' : Type*} [Category* M''] [Category* N'']
         precompose_right, precompose_right, precompose_right, second_map, Category.assoc, ← (B.second _).map_comp]
       rfl
 
-private theorem map_pair {m p : M} {n q : N} (a : m ⟶ p) (c : n ⟶ q) :
-    B.toFunctor.map (a ×ₘ c) = (B.first n).map a ≫ (B.second p).map c := by
-  change _ = B.toFunctor.map (a ×ₘ 𝟙 n) ≫ B.toFunctor.map (𝟙 p ×ₘ c)
-  simp [← B.toFunctor.map_comp]
-
-/-- Naturality of an outer lineator in the pair of input variables. -/
-@[reassoc] theorem left_map_pair {m p : M} {n q : N} (A : C) (a : m ⟶ p) (c : n ⟶ q) :
-    A ⊴ₗ B.toFunctor.map (a ×ₘ c) ≫ (b.leftIso A p q).hom =
-      (b.leftIso A m n).hom ≫ B.toFunctor.map (A ⊴ₗ a ×ₘ c) := by
-  let := b.leftLinear n
-  have l : A ⊴ₗ (B.first n).map a ≫ (b.leftIso A p n).hom =
-      (b.leftIso A m n).hom ≫ (B.first n).map (A ⊴ₗ a) := μₗ_naturality_right _ A a
-  erw [map_pair a c, map_pair (A ⊴ₗ a) c, MonoidalLeftAction.actionHomRight_comp, Category.assoc,
-    b.left_naturality, reassoc_of% l]
-  rfl
-
-/-- Naturality of the right lineator in both inputs. -/
-@[reassoc] theorem right_map_pair {m p : M} {n q : N} (A : E) (a : m ⟶ p) (c : n ⟶ q) :
-    B.toFunctor.map (a ×ₘ c) ⊵ᵣ A ≫ (b.rightIso p q A).hom =
-      (b.rightIso m n A).hom ≫ B.toFunctor.map (a ×ₘ c ⊵ᵣ A) := by
-  let := b.rightLinear p
-  have r : (B.second p).map c ⊵ᵣ A ≫ (b.rightIso p q A).hom =
-      (b.rightIso p n A).hom ≫ (B.second p).map (c ⊵ᵣ A) :=
-    Functor.LaxRightLinear.μᵣ_naturality_left _ c A
-  erw [map_pair a c, map_pair a (c ⊵ᵣ A), MonoidalRightAction.comp_actionHomLeft, Category.assoc,
-    r, reassoc_of% b.right_naturality]
-  rfl
-
+/-- Equivariantly isomorphic changes of input give linearly isomorphic pairings. -/
 theorem precompose_iso {F F' : BimoduleFunctor C D M' M} {G G' : BimoduleFunctor D E N' N}
     (i : F ≅ F') (j : G ≅ G') :
     (b.precompose F G).Isomorphic (b.precompose F' G') := by
@@ -231,17 +204,22 @@ theorem precompose_iso {F F' : BimoduleFunctor C D M' M} {G G' : BimoduleFunctor
     · intro A m n
       change _ ≫ B.toFunctor.map (i.hom.hom.app (A ⊙ₗ m) ×ₘ j.hom.hom.app n) =
         A ⊴ₗ B.toFunctor.map (i.hom.hom.app m ×ₘ j.hom.hom.app n) ≫ _
-      erw [precompose_left, precompose_left, Category.assoc, b.left_map_pair_assoc,
-        map_pair (i.hom.hom.app (A ⊙ₗ m)) (j.hom.hom.app n),
-        map_pair (A ⊴ₗ i.hom.hom.app m) (j.hom.hom.app n),
-        Category.assoc, map_exchange, ← (B.first _).map_comp_assoc, ← (B.first _).map_comp_assoc, i.hom.left]
+      erw [precompose_left, precompose_left, Category.assoc, b.left_map_assoc]
+      apply congrArg (_ ≫ ·)
+      change B.toFunctor.map (μₗ F.toFunctor A m ×ₘ 𝟙 _) ≫ _ =
+        _ ≫ B.toFunctor.map (μₗ F'.toFunctor A m ×ₘ 𝟙 _)
+      erw [← B.toFunctor.map_comp, ← B.toFunctor.map_comp]
+      exact congrArg B.toFunctor.map (CategoryTheory.Prod.hom_ext (i.hom.left A m)
+        ((Category.id_comp _).trans (Category.comp_id _).symm))
     · intro A m n
       change _ ≫ B.toFunctor.map (i.hom.hom.app m ×ₘ j.hom.hom.app (n ⊙ᵣ A)) =
         B.toFunctor.map (i.hom.hom.app m ×ₘ j.hom.hom.app n) ⊵ᵣ A ≫ _
-      erw [precompose_right, precompose_right, Category.assoc, b.right_map_pair_assoc,
-        map_pair (i.hom.hom.app m) (j.hom.hom.app (n ⊙ᵣ A)),
-        map_pair (i.hom.hom.app m) (j.hom.hom.app n ⊵ᵣ A), Category.assoc, map_exchange_assoc, ← (B.second _).map_comp,
-        ← (B.second _).map_comp, j.hom.right]
-      rfl
+      erw [precompose_right, precompose_right, Category.assoc, b.right_map_assoc]
+      apply congrArg (_ ≫ ·)
+      change B.toFunctor.map (𝟙 _ ×ₘ μₗ G.toFunctor (mop A) n) ≫ _ =
+        _ ≫ B.toFunctor.map (𝟙 _ ×ₘ μₗ G'.toFunctor (mop A) n)
+      erw [← B.toFunctor.map_comp, ← B.toFunctor.map_comp]
+      exact congrArg B.toFunctor.map (CategoryTheory.Prod.hom_ext
+        ((Category.id_comp _).trans (Category.comp_id _).symm) (j.hom.right (mop A) n))
 
 end CatLib.BalancedBifunctor.OuterActions

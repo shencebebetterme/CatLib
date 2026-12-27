@@ -21,7 +21,7 @@ public import CatLib.HopfAlgebra.IntegralPairingNakayama
 public import CatLib.HopfAlgebra.Quantum.FiberGauge
 public import CatLib.HopfAlgebra.Quantum.FRT.Braiding
 public import CatLib.HopfAlgebra.Quantum.JimboHecke
-public import CatLib.HopfAlgebra.Quantum.GLHecke
+public import CatLib.HopfAlgebra.Quantum.SchurWeyl.ShapeSupport
 public import CatLib.HopfAlgebra.Quantum.HopfUniqueness
 public import CatLib.HopfAlgebra.Quantum.OneDimensional
 public import CatLib.HopfAlgebra.Quantum.QuantumGroup
@@ -109,6 +109,10 @@ twisted double illustrates how an associator modifies coassociativity.
 #check CatLib.QuantumGroup.jimboRMatrix_hecke
 #check CatLib.QuantumGroup.jimboHecke_generator
 #check CatLib.QuantumGroup.GL.hecke_gl_commute
+#check CatLib.QuantumGroup.GL.hecke_gl_double_centralizer
+#check CatLib.QuantumSchurWeyl.schurWeylSplit
+#check CatLib.QuantumSchurWeyl.schurSpace_nontrivial
+#check CatLib.QuantumSchurWeyl.schurWeylSplit_apply
 
 /-! ## Quantum sl₂ and twists -/
 

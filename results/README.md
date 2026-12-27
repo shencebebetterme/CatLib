@@ -53,7 +53,7 @@ them in a single proof.
 | [Anyon condensation](AnyonCondensation.lean) | Local modules, their dimension and the Lagrangian criterion |
 | [Categorical Morita theory](CategoricalMoritaTheory.lean) | Dual categories, invertible bimodules and equivalence of centers |
 | [Categorical symmetry](CategoricalSymmetry.lean) | Group actions, Tannakian reconstruction, de-equivariantization and gauging |
-| [Fusion extensions](FusionExtensions.lean) | Graded extensions, obstructions and reconstruction of the neutral component |
+| [Fusion extensions](FusionExtensions.lean) | Picard groupoid equivalence, graded extensions and obstructions |
 | [Witt group](Witt.lean) | Centers, condensation and the unique completely anisotropic representative |
 | [Super-Witt group](SuperWitt.lean) | Base change to super vector spaces and minimal extensions |
 

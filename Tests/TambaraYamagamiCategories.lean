@@ -3,7 +3,8 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-10 20:44:06 +08:00
 -/
-import CatLib.Models.TambaraYamagami.ClassificationTheorem
+import CatLib.Models.TambaraYamagami.GradedRecognition
+import CatLib.Models.TambaraYamagami.MarkedClassification
 
 /-! Classification from the tensor multiplicities of an abstract category. -/
 
@@ -30,3 +31,8 @@ example [AddCommGroup A] [IsAlgClosed k] (e : Label A ≃ SimpleClass C)
 #print axioms CatLib.TambaraYamagami.categoricalNormalForm
 #print axioms CatLib.FusionMultiplicity.Rules.Presentation.reconstruct
 #print axioms CatLib.nonempty_monoidal_of_associativity
+
+#print axioms CatLib.TambaraYamagami.exists_labels_of_grading
+#print axioms CatLib.TambaraYamagami.classification_of_grading
+#print axioms CatLib.TambaraYamagami.nonempty_categorification_iff
+#print axioms CatLib.TambaraYamagami.categorification_classification

@@ -47,8 +47,23 @@ functor. Its left pairing version detects weak factorizability.
 
 For R1131, the [Picard boundary isomorphism](../../CatLib/TensorCategory/Center/NondegeneratePicard.lean)
 identifies the group of invertible module classes with braided autoequivalence
-classes of a nondegenerate braided finite tensor category. This statement
-concerns groups of classes. It leaves the groupoid comparison open.
+classes of a nondegenerate braided finite tensor category. For braided fusion
+categories over algebraically closed fields of characteristic zero the
+[monoidal equivalence of groupoids](../../CatLib/FusionCategory/Morita/PicardComparison.lean)
+induces this isomorphism. Its map on automorphisms is computed by negative
+induction and monodromy. Objects may live in any universe.
+
+The [groupoid of modules](../../CatLib/TensorCategory/Center/PicardGroupoid.lean)
+takes module equivalences modulo module isomorphism. The
+[target groupoid](../../CatLib/FusionCategory/BraidedAutGroupoid.lean)
+retains monoidal natural isomorphisms as arrows. For the usual choices of
+module universe, including categories small and large relative to the ground
+field, the [tensor on arrows](../../CatLib/FusionCategory/Morita/PicardRelativeProduct.lean)
+is characterized by the balanced square for relative Deligne products.
+[Associativity and the unit laws](../../CatLib/FusionCategory/Morita/PicardConstraints.lean)
+are realized by balanced reassociations and the two regular actions. The
+[regression tests](../../Tests/PicardMonoidalEquivalence.lean) also compare
+the induced group isomorphism on Mathlib's skeletons.
 
 ## Spherical quotients
 
@@ -526,3 +541,73 @@ The Hopf version of the definition now extends the
   give [surgery identities](../../CatLib/ModularFunctor/LinkingGaussSum.lean)
   and agree with the [cyclic pointed colour sum](../../CatLib/ModularFunctor/CyclicSurgery.lean).
   These calculations use a linking matrix and a choice of normalization.
+
+## Extensions and duality
+
+* For R1133, [circle coefficients](../../CatLib/GroupTheory/CircleCocycles.lean)
+  compute the degree-four obstruction and the degree-three action on
+  [coherent reassociations](../../CatLib/FusionCategory/Grading/CircleObstruction.lean)
+  for a fixed multiplication. R1449 gives the
+  [crossed ribbon structure](../../CatLib/TensorCategory/Crossed/Ribbon.lean)
+  and [relative modularity](../../CatLib/FusionCategory/Grading/RelativeModularity.lean)
+  for faithfully graded spherical fusion categories in characteristic zero.
+* The [central charge](../../CatLib/FusionCategory/ModularExtension/Minimal/UnitaryCharge.lean)
+  of R490 takes values in the half-integers modulo eight. For R491 its
+  [parity](../../CatLib/FusionCategory/ModularExtension/Minimal/ByCharge.lean)
+  distinguishes the Ising and pointed cases and determines the two real phases.
+  R492 uses the [relative product](../../CatLib/FusionCategory/ModularExtension/Minimal/UnitaryGroup.lean)
+  to describe unitary extensions of a slightly degenerate category.
+* R131–132 use the [duality of bicharacters](../../CatLib/Algebra/Bicharacter/Duality.lean)
+  to [classify labelled categorifications](../../CatLib/Models/TambaraYamagami/MarkedClassification.lean)
+  of Tambara–Yamagami fusion rules. [Recognition](../../CatLib/Models/TambaraYamagami/GradedRecognition.lean)
+  recovers these rules from a grading. The classification uses the small
+  field and Hom universes of CatLib's concrete models.
+* R674 constructs [monoidal conjugation formulas](../../CatLib/TensorCategory/Distinguished/QuadrupleDual.lean)
+  for the fourth dual and compares the left and right double duals.
+* For R963–965 the [two center actions](../../CatLib/FusionCategory/Morita/BimoduleCentralPair.lean)
+  on bimodule endofunctors are compatible with
+  [conjugation](../../CatLib/FusionCategory/Morita/BimoduleCentralComparison.lean).
+  The [closure result](../../CatLib/FusionCategory/Morita/BimoduleClosure.lean)
+  assumes a module duality equivalence.
+
+## Further braid representations and surgery formulas
+
+* R11 treats the [conjugacy problem](../../CatLib/BraidGroup/Conjugacy.lean)
+  in Artin and [band](../../CatLib/BraidGroup/Band/Conjugacy.lean) words.
+  R861–863 construct [pure braid combing and a bi-order](../../CatLib/BraidGroup/Pure/Order.lean).
+  R242 [separates braids](../../CatLib/BraidGroup/Vassiliev/Separation.lean)
+  by finite-type invariants. For R613–616 the reduced Burau representation
+  is faithful [through three strands](../../CatLib/BraidGroup/Burau/Three.lean)
+  and has [nontrivial kernel](../../CatLib/BraidGroup/Burau/Faithfulness.lean)
+  from five strands on.
+* R870 computes [both centralizers](../../CatLib/HopfAlgebra/Quantum/SchurWeyl/DoubleCentralizer.lean)
+  in quantum Schur–Weyl duality for generic parameters. R267 concerns
+  [finite braid images](../../CatLib/FusionCategory/Braid/WeaklyGroupTheoretical.lean)
+  for weakly group-theoretical categories. R269 derives property F from
+  [odd metaplectic fusion rules](../../CatLib/FusionCategory/Braid/OddMetaplectic.lean)
+  and treats actions on [fusion spaces](../../CatLib/FusionCategory/Braid/FusionSpaces.lean).
+* In R876–878 the [linking pairing](../../CatLib/LinearAlgebra/IntegralForm/LinkingPairing.lean)
+  and the free rank determine the [normalized Gauss sum](../../CatLib/ModularFunctor/PresentedGaussSum.lean).
+  R530 computes the [level-three phase and vanishing criterion](../../CatLib/ModularFunctor/LevelThreeLinking.lean).
+  R708–710 give [genus bounds](../../CatLib/ModularFunctor/HeegaardCoefficient.lean)
+  for coefficients of unitary operators on surface blocks. The formulas concern
+  algebraic presentations and operators, with no choice of a topological
+  realization of the surgery or gluing data.
+
+## Coherent lifts, projectors and representations
+
+* For R1132–1133 the [Picard lifting criterion](../../CatLib/FusionCategory/Morita/PicardLift.lean)
+  detects the degree-three obstruction to a monoidal lift of the prescribed
+  action. [Twisting such lifts](../../CatLib/FusionCategory/Morita/PicardTwist.lean)
+  realizes the degree-two action on classes. The
+  [Picard sector](../../CatLib/FusionCategory/Grading/PicardSector.lean)
+  uses relative products of invertible modules. For R1449,
+  [relative projectors](../../CatLib/FusionCategory/Grading/RelativeProjectorAction.lean)
+  recover the composition and unit maps of the action.
+* R920 identifies the [rational graded Lie algebra of pure braids](../../CatLib/BraidGroup/Pure/Kohno.lean)
+  with the Drinfeld–Kohno Lie algebra, respecting the grading.
+  R871 gives the [shape support and tensor power splitting](../../CatLib/HopfAlgebra/Quantum/SchurWeyl/ShapeSupport.lean)
+  for the generic Hecke action, including the action on multiplicity spaces.
+  For R268 the [rank-one fusion rules](../../CatLib/Models/SlTwo/PropertyF.lean)
+  determine the weakly integral levels. At these levels the braid images
+  are finite.

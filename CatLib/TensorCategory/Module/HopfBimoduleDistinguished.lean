@@ -10,6 +10,7 @@ public import CatLib.TensorCategory.Module.HopfBimoduleSocle
 public import CatLib.TensorCategory.Module.HopfBimoduleInjective
 public import CatLib.TensorCategory.Module.FusionInternalHom
 public import CatLib.TensorCategory.Distinguished.Tensor
+public import CatLib.TensorCategory.Distinguished.UnitSocle
 
 /-! # The distinguished invertible object from Hopf bimodules (EGNO 7.18.7)
 
@@ -41,26 +42,6 @@ variable [IsAlgClosed k] (J : C × C ⥤ E) (e : J ⋙ actionRight E (𝟙_ C) �
     (hom_tmul : ∀ (P Q X Y : C) (f : P ⟶ Q) (g : X ⟶ Y),
       hom P Q X Y (f ⊗ₜ[k] g) = J.map (f ×ₘ g))
     (proj : ∀ (P Q : C) [Projective P] [Projective Q], Projective (J.obj (P, Q)))
-
-include k in
-/-- The two simple subobjects needed in the exterior product. -/
-theorem unitCover_socles {P R : C} {p : P ⟶ 𝟙_ C} {q : (Pᘁ : C) ⟶ R} [Simple R]
-    (hp : IsProjectiveCover p) (hq : IsProjectiveCover q) :
-    (∃ i : (Rᘁ : C) ⟶ P, Mono i) ∧ (∃ j : 𝟙_ C ⟶ (Pᘁ : C), Mono j) := by
-  have := hp.epi
-  have := hq.epi
-  have hR : IsDistinguishedObject R := ⟨inferInstance, P, p, q, hp, hq⟩
-  have sp : (ShortComplex.mk _ _ (kernel.condition p)).ShortExact :=
-    { exact := ShortComplex.exact_kernel p }
-  have sq : (ShortComplex.mk _ _ (kernel.condition q)).ShortExact :=
-    { exact := ShortComplex.exact_kernel q }
-  have : Mono (pᘁ) := (rightDual_shortExact k _ sp).mono_f
-  have : Mono (ᘁq) := (leftDual_shortExact k _ sq).mono_f
-  let a := (hR.isTensorInvertible k).dualIso (ᘁR : C) (Rᘁ : C)
-  let b := leftDualIso (LeftRigidCategory.leftDual (Pᘁ : C)).exact
-    (RightRigidCategory.rightDual P).exact
-  let u := rightDualIso (RightRigidCategory.rightDual (𝟙_ C)).exact exactPairingUnit
-  exact ⟨⟨a.inv ≫ (ᘁq) ≫ b.hom, inferInstance⟩, ⟨u.inv ≫ pᘁ, inferInstance⟩⟩
 
 include h e hom_tmul proj in
 /-- The nonvanishing case of (7.60), without choosing a decomposition into

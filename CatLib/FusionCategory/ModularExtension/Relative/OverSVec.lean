@@ -144,6 +144,35 @@ variable {B : Type u} [Category.{0} B] [Preadditive B] [Linear ℂ B] [MonoidalC
   {κ : (SVec ℂ) ⥤ N} [κ.Braided] [κ.Additive] [κ.Linear ℂ] [κ.Full] [κ.Faithful]
   {j : B ⥤ Z} [j.Braided]
 
+/-- For a fixed marking, gluing over `sVec` amounts to condensing the two marked fermions. -/
+theorem isDiagonalCondensation_iff_isRelativeProduct {η : SVec ℂ ⥤ B} [η.Braided]
+    (hη : IsBraidedFusionOver ℂ η) (hι : IsMinimalExtension ι) (hκ : IsMinimalExtension κ) :
+    IsDiagonalCondensation ι κ j (η.obj (SVec.oddLine ℂ)) ↔
+      IsRelativeProduct η (𝟭 (SVec ℂ)) ι κ j (η ⋙ j) := by
+  have := hη.isFusion
+  have := hη.additive
+  have := hη.linear
+  have := hη.full
+  have := hη.faithful
+  have := hι.isFusion
+  have := hκ.isFusion
+  let _ := Functor.constUnitMonoidalB B (D := N)
+  constructor
+  · rintro ⟨P, _, _, _, _, _, _, _, _, _, _, T, _, hT, hb, A, _, _, hA, hX, H,
+      _, h₁, h₂, h₃, u, _, hu⟩
+    obtain ⟨e, _⟩ := exists_prod'_const_iso ι T
+    have hfree : IsFreeOn _ A (j ⋙ H) :=
+      ⟨u ≫ (Functor.associator j H (LocalModules.forget A)).inv, inferInstance, fun b => by
+        simpa using hu b⟩
+    exact isRelativeProduct_of_isCondensation hη hι hκ hT hb hA
+        ((isGluingAlgebra_sVec_iff (ι := η ⋙ ι) hT hb hA).2 hX)
+          ⟨H, _, h₁, h₂, h₃, hfree.of_iso_left e⟩
+  · rintro ⟨-, -, -, -, P, _, _, _, _, _, _, _, _, _, _, T, _, hT, hb, A, _, _, hA, hL, H,
+      _, h₁, h₂, h₃, h₄, -⟩
+    exact ⟨P, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›,
+      ‹_›, ‹_›, T, ‹_›, hT, hb, A, ‹_›, ‹_›, hA, (isGluingAlgebra_sVec_iff hT hb hA).1
+        ((IsGluingAlgebra.id_comp_iff (η ⋙ ι) κ T).1 hL), H, ‹_›, h₁, h₂, h₃, h₄⟩
+
 /-- **The relative product over `sVec` is the relative product over `E` for `E = sVec`**: some
 embedding of `sVec` onto the Müger centre of `B` makes `(Z, j)` the product of the extension
 `(M, ι)` of `B` and the extension `(N, κ)` of `sVec`. -/
@@ -151,25 +180,14 @@ theorem isRelativeProductOverSVec_iff_exists_isRelativeProduct [AdmitsFusion ℂ
     (hι : IsMinimalExtension ι) (hκ : IsMinimalExtension κ) :
     IsRelativeProductOverSVec ι κ j ↔
       ∃ (η : (SVec ℂ) ⥤ B) (_ : η.Braided), IsRelativeProduct η (𝟭 (SVec ℂ)) ι κ j (η ⋙ j) := by
-  have := hι.isFusion
-  have := hκ.isFusion
-  let _ := Functor.constUnitMonoidalB B (D := N)
   constructor
-  · rintro ⟨η, _, _, _, _, _, hη, P, _, _, _, _, _, _, _, _, _, _, T, _, hT, hb, A, _, _, hA, hX, H,
-      _, h₁, h₂, h₃, u, _, hu⟩
-    obtain ⟨e, _⟩ := exists_prod'_const_iso ι T
-    have hfree : IsFreeOn _ A (j ⋙ H) :=
-      ⟨u ≫ (Functor.associator j H (LocalModules.forget A)).inv, inferInstance, fun b => by
-        simpa using hu b⟩
-    exact ⟨η, inferInstance, isRelativeProduct_of_isCondensation ⟨inferInstance, inferInstance,
-      inferInstance, inferInstance, inferInstance, inferInstance, hη.symm⟩ hι hκ hT hb hA
-        ((isGluingAlgebra_sVec_iff (ι := η ⋙ ι) hT hb hA).2 hX)
-          ⟨H, _, h₁, h₂, h₃, hfree.of_iso_left e⟩⟩
-  · rintro ⟨η, _, hη, -, -, -, P, _, _, _, _, _, _, _, _, _, _, T, _, hT, hb, A, _, _, hA, hL, H,
-      _, h₁, h₂, h₃, h₄, -⟩
-    obtain ⟨-, -, _, _, _, _, hη⟩ := hη
-    exact ⟨η, inferInstance, ‹_›, ‹_›, ‹_›, ‹_›, hη.symm, P, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›,
-      ‹_›, ‹_›, T, ‹_›, hT, hb, A, ‹_›, ‹_›, hA, (isGluingAlgebra_sVec_iff hT hb hA).1
-        ((IsGluingAlgebra.id_comp_iff (η ⋙ ι) κ T).1 hL), H, ‹_›, h₁, h₂, h₃, h₄⟩
+  · rintro ⟨η, _, _, _, _, _, e, hd⟩
+    have hη : IsBraidedFusionOver ℂ η := ⟨inferInstance, inferInstance, inferInstance,
+      inferInstance, inferInstance, inferInstance, e.symm⟩
+    exact ⟨η, inferInstance, (isDiagonalCondensation_iff_isRelativeProduct hη hι hκ).mp hd⟩
+  · rintro ⟨η, _, h⟩
+    have hη : IsBraidedFusionOver ℂ η := h.1
+    exact ⟨η, inferInstance, hη.additive, hη.linear, hη.full, hη.faithful, hη.essImage_eq.symm,
+      (isDiagonalCondensation_iff_isRelativeProduct hη hι hκ).mpr h⟩
 
 end CatLib.TensorCategory

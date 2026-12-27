@@ -7,6 +7,7 @@ module
 
 public import CatLib.TensorCategory.Distinguished.ModularObject
 public import CatLib.TensorCategory.Distinguished.RadfordUnitComparison
+public import CatLib.TensorCategory.Distinguished.CrossingInverse
 
 /-! # The modular object under equivalence and the Radford formula -/
 
@@ -46,17 +47,7 @@ def modularMonoidal :
 
 /-- (3.25), with the modular object on the left. -/
 def modularLeft :
-    doubleLeftDual C ≅ doubleDual C ⋙ tensorLeft M ⋙ tensorRight (Mᘁ : C) := by
-  have := (modular_invertible k C).pairing_isIso (Mᘁ)
-  let := this.2
-  refine NatIso.ofComponents (fun X =>
-    (ρ_ _).symm ≪≫ whiskerLeftIso _ (asIso (η_ M (Mᘁ))) ≪≫
-      (α_ _ _ _).symm ≪≫ whiskerRightIso ((modularPair k C).component X) _) ?_
-  intro X Y f
-  have n := (modularPair k C).component_natural f
-  change (doubleLeftDual C).map f ≫ _ = _ ≫ (M ◁ (doubleDual C).map f) ▷ (Mᘁ)
-  simp only [Iso.trans_hom,Iso.symm_hom,whiskerLeftIso_hom,whiskerRightIso_hom,assoc]
-  rw [rightUnitor_inv_naturality_assoc,← whisker_exchange_assoc,
-    associator_inv_naturality_left_assoc,← comp_whiskerRight,n,comp_whiskerRight]
+    doubleLeftDual C ≅ doubleDual C ⋙ tensorLeft M ⋙ tensorRight (Mᘁ : C) :=
+  (modularCrossing k C).wrap (modular_invertible k C) (Mᘁ : C)
 
 end CatLib.Radford

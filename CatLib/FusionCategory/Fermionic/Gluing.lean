@@ -8,8 +8,7 @@ public import CatLib.FusionCategory.Dimension.FPCharacter
 
 public import CatLib.FusionCategory.Fermionic.Classes
 public import CatLib.FusionCategory.Witt.ThreeFactors
-public import CatLib.FusionCategory.ModularExtension.Relative.Product
-import CatLib.FusionCategory.ModularExtension.Relative.ProductExists
+public import CatLib.FusionCategory.ModularExtension.Relative.Group
 import CatLib.FusionCategory.Center.FPDimension
 
 /-! # Relative products over super vector spaces and addition in the Witt group
@@ -69,19 +68,8 @@ theorem RelativeProduct.of_over {M : Extension B} {N : Extension (SuperWitt.sVec
     {U Z : Extension B} (h : RelativeProduct M N U) (e : U.i.Over Z.i) :
     RelativeProduct M N Z := by
   let := AdmitsFusion.ofExisting ℂ B.C
-  have := B.base.ff.full
-  have := B.base.ff.faithful
-  let := AdmitsFusion.ofExisting ℂ M.X.C
-  let := AdmitsFusion.ofExisting ℂ N.X.C
-  have := M.i.ff.full
-  have := M.i.ff.faithful
-  have := N.i.ff.full
-  have := N.i.ff.faithful
-  obtain ⟨P, _, _, _, _, _, _, _, _, _, _, _, _, T, _, _, _, hd, he⟩ :=
-    h.exists_isEquivalentExtension_glue
-  exact CatLib.FusionCategory.isRelativeProduct_of_isEquivalentExtension_glue B.base.isBraidedFusionOver
-    M.isMinimalExtension N.isMinimalExtension
-    T hd (he.trans e)
+  exact CatLib.FusionCategory.IsRelativeProduct.of_over (s := B.base) (X := M)
+    (G := N) (Y := U) (Z := Z) h e
 
 theorem relativeProduct_witt (h : RelativeProduct M N Z) :
     classOf M.X + classOf N.X = classOf Z.X := by
