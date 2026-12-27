@@ -19,6 +19,7 @@ public import CatLib.FusionCategory.Finiteness.MultifusionRealizations
 public import CatLib.FusionCategory.Finiteness.MultifusionTargets
 public import CatLib.FusionCategory.Finiteness.NumberFieldTensorFunctor
 public import CatLib.FusionCategory.Finiteness.HopfRank
+public import CatLib.FusionCategory.Finiteness.SmallRankOver
 public import CatLib.FusionCategory.Finiteness.TensorFunctorForm
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.GoodReduction.FusionLift

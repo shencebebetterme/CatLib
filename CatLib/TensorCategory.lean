@@ -41,6 +41,7 @@ public import CatLib.TensorCategory.Ribbon.RibbonPivotal
 public import CatLib.TensorCategory.Ribbon.RibbonStructures
 public import CatLib.TensorCategory.Ribbon.SimpleDimension
 public import CatLib.TensorCategory.Pivotal.TraceIdentities
+public import CatLib.TensorCategory.ModifiedTrace.Ribbon
 public import CatLib.TensorCategory.Pivotal.Character
 public import CatLib.TensorCategory.Pivotal.Cover.Lift
 public import CatLib.TensorCategory.Pivotal.Cover.Scaling

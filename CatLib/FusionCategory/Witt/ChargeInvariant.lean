@@ -5,9 +5,8 @@ Created: 2026-12-11 00:33:51 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Witt.Cancellation
 public import CatLib.FusionCategory.Witt.LocalPositivity
-public import CatLib.FusionCategory.Witt.ProductPositivity
+public import CatLib.FusionCategory.Witt.SurfaceDefects
 
 /-! # The positive central charge is a Witt invariant
 
@@ -32,10 +31,9 @@ with no auxiliary positivity assumption on a witness to Witt equivalence. -/
 theorem charge_eq_of_class_eq (e : classOf X = classOf Y)
     (hr : PositiveRibbon r) (hs : PositiveRibbon s) :
     multiplicativeCentralCharge r = multiplicativeCentralCharge s := by
-  obtain ⟨B,c,f,⟨p⟩⟩ := (class_eq_iff_commonCenter X Y).mp e
   have hx : IsPseudoUnitary X.C := pseudoUnitary_iff_positiveRibbon.mpr ⟨r,hr⟩
   have hy : IsPseudoUnitary Y.C := pseudoUnitary_iff_positiveRibbon.mpr ⟨s,hs⟩
-  have hb : IsPseudoUnitary B := (pseudoUnitary_center_iff B).mp (p.pseudoUnitary hx hy)
+  obtain ⟨B,c,f,hb,⟨p⟩⟩ := (class_eq_iff_pseudoUnitary_commonCenter hx hy).mp e
   exact charge_eq_of_center_product hb p hr hs
 
 /-- The phase of a Witt-trivial category is one. Indeed, for `[X] = 0`,

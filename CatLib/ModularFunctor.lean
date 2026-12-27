@@ -6,6 +6,7 @@ Created: 2026-12-13 00:04:11 +08:00
 module
 
 public import CatLib.ModularFunctor.HandleBlocks
+public import CatLib.ModularFunctor.TorusCongruence
 public import CatLib.ModularFunctor.SurfaceBlocks
 public import CatLib.ModularFunctor.SurfaceInvariants
 public import CatLib.ModularFunctor.TorusExtension

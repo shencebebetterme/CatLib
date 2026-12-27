@@ -56,6 +56,12 @@ public import CatLib.FusionCategory.BosonAlgebra
 #check CatLib.Witt.Product.localEquivalence
 #check CatLib.Witt.Product.cancel_center
 
+-- Fold a surface defect into a boundary of the product with the reverse.
+#check CatLib.Witt.Product.hasLagrangian_iff_class_eq
+#check CatLib.Witt.class_eq_iff_pseudoUnitary_commonCenter
+#check CatLib.Witt.Product.hasLagrangian_iff_sphericalCenter
+#check CatLib.Witt.surfaceDefects_of_deligne
+
 -- Equality is equivalent to `C ⊠ Dʳᵉᵛ ≃ Z(B)` and to stable equivalence.
 #check CatLib.Witt.class_eq_iff_lagrangian_product
 #check CatLib.Witt.class_eq_iff_isCenter

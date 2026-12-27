@@ -6,6 +6,7 @@ Created: 2026-12-10 18:17:59 +08:00
 module
 
 public import CatLib.Models.Fibonacci.UnitaryModular
+public import CatLib.Models.Fibonacci.YangLee
 public import CatLib.Models.FiniteVectorSpaces.Fusion
 public import CatLib.Models.FiniteVectorSpaces.Dimension
 public import CatLib.Models.Ising.UnitaryModular
@@ -63,6 +64,23 @@ public import CatLib.Models.TambaraYamagami.Dimension
 -- `UMTC`. Forgetting the bases gives linear monoidal equivalences.
 #check CatLib.Fibonacci.hilbertUMTC
 #check CatLib.Fibonacci.hilbertEquivalence
+
+-- Conjugate the symbols by any complex field endomorphism.
+#check CatLib.Fibonacci.Conjugate.rigid
+#check CatLib.Fibonacci.Conjugate.labels
+#check CatLib.Fibonacci.Conjugate.tauTensorTau
+#check CatLib.Fibonacci.Conjugate.modular
+#check CatLib.Fibonacci.Conjugate.sMatrix_eq
+#check CatLib.Fibonacci.Conjugate.normalized_sMatrix
+#check CatLib.Fibonacci.Conjugate.twist_line
+#check CatLib.Fibonacci.Conjugate.simple_dimension
+
+-- The Yang–Lee dimensions rule out a unitary ribbon equivalence.
+#check CatLib.Fibonacci.dimension_tau
+#check CatLib.Fibonacci.twist_tau
+#check CatLib.Fibonacci.Conjugate.yangLee_dimension
+#check CatLib.Fibonacci.Conjugate.yangLee_twist
+#check CatLib.Fibonacci.Conjugate.yangLee_not_unitary
 #check CatLib.Ising.hilbertUMTC
 #check CatLib.Ising.hilbertEquivalence
 

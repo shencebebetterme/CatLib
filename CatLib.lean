@@ -53,6 +53,8 @@ public import CatLib.ConformalBlocks
 -- Concrete models and higher categories
 public import CatLib.Models
 public import CatLib.Models.FiniteGroups
+public import CatLib.OperatorAlgebra.Subfactor.IndexProduct
+public import CatLib.OperatorAlgebra.Subfactor.IndexSpectrum
 public import CatLib.TwoCategory
 
 -- Rigidity, classification and applications of low-rank results

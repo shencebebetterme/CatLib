@@ -17,7 +17,7 @@ Realize the numbered fusion table, and the braiding when present, over ℂ.
 The rank and global FP dimension are unchanged. The bound obtained over ℂ
 therefore applies over the original field, whether or not the whole field
 embeds into ℂ. Rigidity and the finite choice of braidings are applied over
-that original field (quantum-topology R221 and R226, 4934c65).
+that original field (quantum-topology R221, R225 and R226, 4934c65).
 -/
 
 @[expose] public section
@@ -30,47 +30,44 @@ set_option backward.isDefEq.respectTransparency false
 
 variable (k : Type z) [Field k] [IsAlgClosed k] [CharZero k] {n : ℕ}
 
+/-- A dimension bound gives a single bound on the number of tensor classes,
+before any particular family of categories has been chosen. -/
+theorem exists_tensor_bound_of_dimension (D : ℝ) :
+    ∃ N : ℕ, ∀ (C : Fin (N + 1) → Type u) [∀ i, Category.{v} (C i)]
+      [∀ i, FusionCategory k (C i)], (∀ i, fusionGlobalFPDim (C := C i) k ≤ D) →
+      ∃ i j, i ≠ j ∧ ∃ E : C i ≌ C j, E.functor.Linear k ∧ Nonempty E.functor.Monoidal := by
+  let I := {X : FusionModel.{u,v,z} k // fusionGlobalFPDim (C := X.carrier) k ≤ D}
+  let R := tensorFamilySetoid k (fun X : I => X.val.carrier)
+  have h : Finite (Quotient R) := (finite_quotient_iff_finite_representatives R).mpr
+    (finite_tensor_family_of_bounded_dimension k (fun X : I => X.val.carrier) (fun X => X.property))
+  obtain ⟨N, hN⟩ := exists_bound_of_finite_quotient R h
+  exact ⟨N, fun C _ _ hC => hN fun i => ⟨{carrier := C i}, hC i⟩⟩
+
 section WeaklyIntegral
 
-set_option maxHeartbeats 1500000 in
-private theorem weaklyIntegral_bound_standard {C : Type (z+1)} [Category.{z} C]
-    [FusionCategory k C]
-    (hw : IsWeaklyIntegralFusion (C := C) k) (hr : Nat.card (SimpleClass C) ≤ n) :
-    fusionGlobalFPDim (C := C) k ≤ weaklyIntegralDimensionBound n := by
-  obtain ⟨P⟩ := MultifusionCategory.exists_algebraic_coordinates k C
-  let K := algebraicClosure ℚ k
-  let : IsAlgClosed K := IsAlgClosure.isAlgClosed ℚ
-  let : Countable K := by
-    change Set.Countable (algebraicClosure ℚ k : Set k)
-    exact (Algebraic.countable ℚ k).mono fun _ h => mem_algebraicClosure_iff.mp h
-  let h := P.definedOver_algebraicClosure
-  let := h.fusion
-  obtain ⟨a,_,dim⟩ := h.labels_globalFPDim
-  obtain ⟨L,field,zero,closed,⟨f⟩⟩ := FusionCategory.exists_small_fieldEquiv K
-  let := FusionCategory.reindexField K (Semisimple.Framed K C) f
-  obtain ⟨D,cat,fus,e,_,_,dim',_⟩ :=
-    FusionCategory.exists_complex_simpleClasses L (Semisimple.Framed K C)
-  have eq := dim.trans dim'
-  rw [eq]
-  apply weaklyIntegral_globalFPDim_le_of_rank_le
-  · unfold IsWeaklyIntegralFusion at *
-    rwa [← eq]
-  · rwa [← Nat.card_congr (a.trans e)]
-
 variable {C : Type u} [Category.{v} C] [FusionCategory k C]
+
+/-- Transfer rank and global FP dimension simultaneously to a complex fusion
+category. No weak integrality, braiding or embedding of the original field
+into the complex numbers is needed. -/
+theorem exists_complex_dimensions :
+    ∃ (D : Type 1) (_ : Category.{0} D) (_ : FusionCategory ℂ D),
+      Nonempty (SimpleClass C ≃ SimpleClass D) ∧
+        fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) ℂ := by
+  obtain ⟨D,cat,fus,e,_,_,dim,_⟩ := FusionCategory.exists_complex_simpleClasses k C
+  exact ⟨D, cat, fus, ⟨e⟩, dim⟩
 
 /-- The weakly integral bound is uniform over all ground fields in
 characteristic zero. -/
 theorem weaklyIntegral_globalFPDim_le_of_rank_le_over
     (hw : IsWeaklyIntegralFusion (C := C) k) (hr : Nat.card (SimpleClass C) ≤ n) :
     fusionGlobalFPDim (C := C) k ≤ weaklyIntegralDimensionBound n := by
-  obtain ⟨M,cat,fus,e,lin,⟨mon⟩⟩ := FusionCategory.exists_standard_model k C
-  let := Functor.additive_of_preserves_binary_products e.functor
-  rw [fusionGlobalFPDim_equivalence k e]
-  apply weaklyIntegral_bound_standard
+  obtain ⟨D,cat,fus,⟨e⟩,eq⟩ := exists_complex_dimensions k (C := C)
+  rw [eq]
+  apply weaklyIntegral_globalFPDim_le_of_rank_le
   · unfold IsWeaklyIntegralFusion at *
-    rwa [← fusionGlobalFPDim_equivalence k e]
-  · rwa [← Nat.card_congr (SimpleClass.equivOfEquivalence e)]
+    rwa [← eq]
+  · rwa [← Nat.card_congr e]
 
 variable {I : Type w} (C : I → Type u) [∀ i, Category.{v} (C i)]
   [∀ i, FusionCategory k (C i)]
@@ -202,6 +199,25 @@ theorem finite_ribbon_family_of_rank_le_over (hr : ∀ i, Nat.card (SimpleClass 
   (finite_quotient_iff_finite_representatives _).mp (finite_ribbon_quotient_of_rank_le_over k r hr)
 
 end Family
+
+/-- A uniform bound up to linear ribbon equivalence, even for degenerate
+ribbons. In particular this gives R225 for modular categories over ℂ,
+without restricting the universe of morphisms. -/
+theorem exists_ribbon_bound_of_rank_le (n : ℕ) :
+    ∃ N : ℕ, ∀ (C : Fin (N + 1) → Type u) [∀ i, Category.{v} (C i)]
+      [∀ i, FusionCategory k (C i)] [∀ i, BraidedCategory (C i)]
+      (r : ∀ i, RibbonStructure (C i)), (∀ i, Nat.card (SimpleClass (C i)) ≤ n) →
+      ∃ i j, i ≠ j ∧ RibbonStructure.EquivalentOver k (r i) (r j) := by
+  let I := Σ M : {M : FusionModel.{u,v,z} k // Nat.card (SimpleClass M.carrier) ≤ n},
+    Σ b : BraidedCategory M.val.carrier, RibbonStructure M.val.carrier
+  let C (i : I) := i.1.val.carrier
+  let : ∀ i, Category.{v} (C i) := fun i => i.1.val.category
+  let : ∀ i, FusionCategory k (C i) := fun i => i.1.val.fusion
+  let : ∀ i, BraidedCategory (C i) := fun i => i.2.1
+  let r (i : I) : RibbonStructure (C i) := i.2.2
+  obtain ⟨N,hN⟩ := exists_bound_of_finite_quotient _
+    (finite_ribbon_quotient_of_rank_le_over k r (n := n) fun i => i.1.property)
+  exact ⟨N,fun D _ _ _ s hr => hN fun i => ⟨⟨{ carrier := D i }, hr i⟩, inferInstance, s i⟩⟩
 
 namespace BraidedRankModel
 

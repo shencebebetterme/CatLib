@@ -6,6 +6,7 @@ Created: 2026-12-12 16:09:27 +08:00
 module
 
 public import CatLib.FusionCategory.Finiteness.NumberFieldForm
+public import CatLib.FusionCategory.Finiteness.CountableForm
 public import CatLib.FusionCategory.Grading.PrimePowerComplex
 public import CatLib.FusionCategory.Grothendieck.TableDimension
 public import CatLib.FusionCategory.Pointed.Rank
@@ -24,7 +25,7 @@ namespace CatLib
 open CategoryTheory
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
-variable (k : Type) [Field k] [IsAlgClosed k] [CharZero k]
+variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
     {C : Type*} [Category* C] [FusionCategory k C]
 
 /-- Simultaneous transfer of the multiplicities, FP dimensions and
@@ -40,7 +41,9 @@ theorem FusionCategory.exists_complex_simpleClasses (C : Type*) [Category* C]
       (IsPointedTensorCategory (C := C) ↔ IsPointedTensorCategory (C := D)) := by
   let := SimpleClass.fintype k C
   let a := (Fintype.equivFin (SimpleClass C)).symm
-  obtain ⟨D,c,f,b,eq⟩ := exists_complex_categoryTable k a
+  obtain ⟨L,_,_,_,B,_,_,b',eq'⟩ := exists_small_field_table k a
+  obtain ⟨D,c,f,b,h⟩ := exists_complex_categoryTable L b'
+  have eq := eq'.trans h
   let := Fintype.ofEquiv _ b
   let e := a.symm.trans b
   have dim := (categoryTable_globalFPDim k a).symm.trans
@@ -88,7 +91,8 @@ end FusionGrading
 
 /-- EGNO 9.14.5. The cocycle and the tensor equivalence are both defined
 over the given field. -/
-theorem PointedFusionCategory.primePresentation_of_charZero {C : Type*} [Category.{0} C]
+theorem PointedFusionCategory.primePresentation_of_charZero (k : Type) [Field k] [IsAlgClosed k] [CharZero k]
+    {C : Type*} [Category.{0} C]
     [FusionCategory k C] {p : ℕ} (hp : p.Prime)
     (dim : fusionGlobalFPDim (C := C) k = (p : ℝ)) :
     ∃ (ω : Multiplicative (ZMod p) → Multiplicative (ZMod p) → Multiplicative (ZMod p) → kˣ)

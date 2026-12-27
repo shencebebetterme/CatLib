@@ -7,6 +7,7 @@ module
 
 public import CatLib.HopfAlgebra.Quantum.Coquasitriangular
 public import CatLib.HopfAlgebra.Quantum.DrinfeldFourth
+public import CatLib.HopfAlgebra.Quantum.FRT
 public import CatLib.HopfAlgebra.Quantum.HopfUniqueness
 public import CatLib.HopfAlgebra.Quantum.OneDimensional
 public import CatLib.HopfAlgebra.Quantum.DividedPowerPivot

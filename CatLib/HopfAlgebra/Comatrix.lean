@@ -7,6 +7,7 @@ module
 Comatrices over a Hopf algebra and their invariant vectors.
 -/
 public import CatLib.HopfAlgebra.Antipode
+public import CatLib.HopfAlgebra.Comatrix.Basic
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import Mathlib.LinearAlgebra.Matrix.Basis
 
@@ -34,25 +35,6 @@ namespace Hopf
 
 variable {k H : Type*} [CommRing k] [Ring H] [HopfAlgebra k H]
 variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
-
-variable (k) in
-/-- A matrix of elements of a coalgebra with `Δ Mᵢⱼ = ∑ Mᵢₗ ⊗ Mₗⱼ` and `ε Mᵢⱼ = δᵢⱼ`. -/
-structure IsComatrix (M : Matrix ι ι H) : Prop where
-  /-- The coproduct of an entry is a matrix product. -/
-  comul_eq : ∀ i j, comul (R := k) (M i j) = ∑ l, M i l ⊗ₜ[k] M l j
-  /-- The counit of the matrix is the identity matrix. -/
-  counit_eq : ∀ i j, counit (R := k) (M i j) = if i = j then 1 else 0
-
-/-- The comatrix of a tensor product of two comodules: the entry at `((i, a), (j, b))` is
-`M i j * N a b`. -/
-def comatrixProd (M : Matrix ι ι H) (N : Matrix κ κ H) : Matrix (ι × κ) (ι × κ) H :=
-  Matrix.of fun x y => M x.1 y.1 * N x.2 y.2
-
-omit [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] in
-/-- An entry of the comatrix of a tensor product. -/
-@[simp]
-theorem comatrixProd_apply (M : Matrix ι ι H) (N : Matrix κ κ H) (x y : ι × κ) :
-    comatrixProd M N x y = M x.1 y.1 * N x.2 y.2 := rfl
 
 namespace IsComatrix
 
@@ -82,25 +64,6 @@ theorem sum_antipode_mul_transpose (hM : IsComatrix k M)
         simp [antipode_mul_antidistrib, hS]
     _ = if i = j then 1 else 0 := by
         rw [hM.sum_antipode_mul, apply_ite (antipode k (A := H)), antipode_one, map_zero]
-
-/-- The tensor product of two comodules is a comodule. -/
-theorem prod (hM : IsComatrix k M) (hN : IsComatrix k N) :
-    IsComatrix k (comatrixProd M N) where
-  comul_eq x y := by
-    rw [comatrixProd_apply, Bialgebra.comul_mul, hM.comul_eq, hN.comul_eq, Finset.sum_mul_sum,
-      Fintype.sum_prod_type]
-    simp
-  counit_eq x y := by
-    rw [comatrixProd_apply, Bialgebra.counit_mul, hM.counit_eq, hN.counit_eq,
-      ite_zero_mul_ite_zero, mul_one]
-    exact if_congr Prod.ext_iff.symm rfl rfl
-
-/-- A comatrix may be reindexed. -/
-theorem reindex (hM : IsComatrix k M) (e : κ ≃ ι) : IsComatrix k (M.submatrix e e) where
-  comul_eq a b := by
-    simp only [Matrix.submatrix_apply, hM.comul_eq]
-    exact (e.sum_comp fun l => M (e a) l ⊗ₜ[k] M l (e b)).symm
-  counit_eq a b := by simp [hM.counit_eq]
 
 end IsComatrix
 

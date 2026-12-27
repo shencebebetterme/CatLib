@@ -424,3 +424,48 @@ use the spherical cover argument of R222. It yields a real cyclotomic integer
 for every loop category, and a common cyclotomic field for the component
 contributions, the [Douglas–Reutter dimension](../../CatLib/TwoCategory/Structural/Dimension/Cyclotomic.lean)
 and the [normalized edge factors](../../CatLib/TwoCategory/StateSum/TenJ/Colors.lean).
+
+## Index and dimension bounds
+
+* R30–31 give the [Jones restriction below four](../../CatLib/OperatorAlgebra/Subfactor/IndexSpectrum.lean)
+  for a finite-depth inclusion, using CatLib's principal graph. For R33
+  [multiplication of indices](../../CatLib/OperatorAlgebra/Subfactor/IndexProduct.lean)
+  and the index-one criterion use finite standard presentations.
+* For R225, R831 and R832, [transport of rank bounds](../../CatLib/FusionCategory/Finiteness/RankTransfer.lean)
+  and the [rank-three estimate](../../CatLib/FusionCategory/Finiteness/SmallRankOver.lean)
+  apply to algebraically closed fields of characteristic zero. The latter
+  estimate gives tensor finiteness up to rank three without a pivotal structure.
+* In R599 the [fusion table](../../CatLib/FusionCategory/Grading/PrimePowerTransfer.lean)
+  transfers the first prime cyclic grading. [Descent](../../CatLib/FusionCategory/Grading/PrimePowerDescent.lean)
+  and induction give [cyclic nilpotence](../../CatLib/FusionCategory/Grading/PrimePowerNilpotence.lean)
+  for prime-power FP dimension.
+
+## Bilinear forms on bialgebras
+
+For R891 the [FRT relations](../../CatLib/HopfAlgebra/Quantum/FRT/Basic.lean)
+determine the coproduct and counit of the generating matrix. The
+[comatrix lemmas](../../CatLib/HopfAlgebra/Comatrix/Basic.lean) apply to this
+bialgebra without an antipode. For R892 an invertible Yang–Baxter operator
+determines a [unique form](../../CatLib/HopfAlgebra/Quantum/FRT.lean).
+The Hopf version of the definition now extends the
+[bialgebra form](../../CatLib/HopfAlgebra/Quantum/CoquasitriangularForm.lean).
+
+## Traces, surfaces and models
+
+* R501 extends an [ambidextrous trace](../../CatLib/TensorCategory/ModifiedTrace/Extension.lean)
+  to the generated ideal. The [ribbon specialization](../../CatLib/TensorCategory/ModifiedTrace/Ribbon.lean)
+  identifies the partial traces and determines every trace by its normalization.
+* R574 computes [closed-surface block dimensions](../../CatLib/ModularFunctor/HandleBlocks.lean)
+  in both normalizations of the Verlinde formula. The [congruence argument](../../CatLib/ModularFunctor/TorusCongruence.lean)
+  of R1173 compares traces of linear lifts for matrices conjugate modulo
+  twelve times the twist level. The mapping-torus invariant and its framing
+  correction lie beyond this trace comparison.
+* R1240 uses [Galois transport of Fibonacci data](../../CatLib/Models/Fibonacci/Conjugate.lean)
+  to obtain the modular [Yang–Lee model](../../CatLib/Models/Fibonacci/YangLee.lean),
+  its simple dimensions, twists and nonunitarity.
+* R1411 identifies the [module biequivalence](../../CatLib/TwoCategory/Suspension/ModuleBiequivalence.lean)
+  on the completion of the delooping, including the action of bimodule
+  maps on relative tensor products.
+* R1511 tests for [surface defects](../../CatLib/FusionCategory/Witt/SurfaceDefects.lean)
+  by a Lagrangian algebra on the folded product. For pseudo-unitary inputs
+  the criterion also has a spherical center formulation.

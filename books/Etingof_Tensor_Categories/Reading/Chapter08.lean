@@ -342,9 +342,9 @@ open CategoryTheory MonoidalCategory
 -- inverse.
 #check CoquasitriangularStructure
 #check CoquasitriangularStructure.antipode_bijective
-#check CoquasitriangularStructure.mul_left
-#check CoquasitriangularStructure.mul_right
-#check CoquasitriangularStructure.interchange
+#check CoquasitriangularForm.mul_left
+#check CoquasitriangularForm.mul_right
+#check CoquasitriangularForm.interchange
 #check CoquasitriangularStructure.IsCotriangular
 
 -- Example 8.3.20 · p. 201. For finite-dimensional H the universal R defines a coquasitriangular

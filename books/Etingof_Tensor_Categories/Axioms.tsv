@@ -2470,11 +2470,11 @@ Chapter08.lean	326	ModuleRep.twistBraided	CatLib.ModuleRep.twistBraided	Classica
 Chapter08.lean	330	QuasitriangularStructure.flipped_isTwist	CatLib.QuasitriangularStructure.flipped_isTwist	Quot.sound, propext
 Chapter08.lean	333	QuasitriangularStructure.ofCocommutative_isTriangular	CatLib.QuasitriangularStructure.ofCocommutative_isTriangular	Quot.sound, propext
 Chapter08.lean	334	QuasitriangularStructure.twist_isTriangular_iff	CatLib.QuasitriangularStructure.twist_isTriangular_iff	Classical.choice, Quot.sound, propext
-Chapter08.lean	343	CoquasitriangularStructure	CatLib.CoquasitriangularStructure	Classical.choice, Quot.sound, propext
-Chapter08.lean	344	CoquasitriangularStructure.antipode_bijective	CatLib.CoquasitriangularStructure.antipode_bijective	Classical.choice, Quot.sound, propext
-Chapter08.lean	345	CoquasitriangularStructure.mul_left	CatLib.CoquasitriangularStructure.mul_left	Classical.choice, Quot.sound, propext
-Chapter08.lean	346	CoquasitriangularStructure.mul_right	CatLib.CoquasitriangularStructure.mul_right	Classical.choice, Quot.sound, propext
-Chapter08.lean	347	CoquasitriangularStructure.interchange	CatLib.CoquasitriangularStructure.interchange	Classical.choice, Quot.sound, propext
+Chapter08.lean	343	CoquasitriangularStructure	CatLib.CoquasitriangularStructure	Quot.sound, propext
+Chapter08.lean	344	CoquasitriangularStructure.antipode_bijective	CatLib.CoquasitriangularStructure.antipode_bijective	Quot.sound, propext
+Chapter08.lean	345	CoquasitriangularForm.mul_left	CatLib.CoquasitriangularForm.mul_left	Classical.choice, Quot.sound, propext
+Chapter08.lean	346	CoquasitriangularForm.mul_right	CatLib.CoquasitriangularForm.mul_right	Classical.choice, Quot.sound, propext
+Chapter08.lean	347	CoquasitriangularForm.interchange	CatLib.CoquasitriangularForm.interchange	Classical.choice, Quot.sound, propext
 Chapter08.lean	348	CoquasitriangularStructure.IsCotriangular	CatLib.CoquasitriangularStructure.IsCotriangular	Classical.choice, Quot.sound, propext
 Chapter08.lean	356	CoquasitriangularStructure.leftCrossing	CatLib.CoquasitriangularStructure.leftCrossing	Classical.choice, Quot.sound, propext
 Chapter08.lean	357	CoquasitriangularStructure.leftCrossing_tmul	CatLib.CoquasitriangularStructure.leftCrossing_tmul	Classical.choice, Quot.sound, propext
@@ -2621,7 +2621,7 @@ Chapter08.lean	786	RibbonCube.unmarked_counterexample	CatLib.RibbonCube.unmarked
 Chapter08.lean	787	InvisibleInvolution.infinite_dimensional	CatLib.InvisibleInvolution.infinite_dimensional	Classical.choice, Quot.sound, propext
 Chapter08.lean	788	InvisibleInvolution.invisible	CatLib.InvisibleInvolution.invisible	Classical.choice, Quot.sound, propext
 Chapter08.lean	789	InvisibleInvolution.distinct_classes_same_twist	CatLib.InvisibleInvolution.distinct_classes_same_twist	Classical.choice, Quot.sound, propext
-Chapter08.lean	794	QuasitriangularStructure.ribbonOne	CatLib.QuasitriangularStructure.ribbonOne	Quot.sound, propext
+Chapter08.lean	794	QuasitriangularStructure.ribbonOne	CatLib.QuasitriangularStructure.ribbonOne	Classical.choice, Quot.sound, propext
 Chapter08.lean	804	TensorFunctor.unitInternalHom	CatLib.TensorFunctor.unitInternalHom	Classical.choice, Quot.sound, propext
 Chapter08.lean	805	TensorFunctor.unitInternalHom_eval	CatLib.TensorFunctor.unitInternalHom_eval	Classical.choice, Quot.sound, propext
 Chapter08.lean	811	CentralEnd.finiteAdjunction	CatLib.CentralEnd.finiteAdjunction	Classical.choice, Quot.sound, propext

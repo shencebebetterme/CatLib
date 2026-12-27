@@ -9,6 +9,7 @@ import papers.P1994_Lyubashenko_MappingClassGroups.Main
 import papers.P2000_Bantay_VerlindeGeneralizations.Main
 import papers.P2018_Ng_Schopieray_Wang_HigherGaussSums.Main
 import papers.P1991_Reshetikhin_Turaev_ThreeManifoldInvariants.Main
+import CatLib.ModularFunctor.TorusCongruence
 
 /-! # Applications of the surface formulas and audits of the reader -/
 
@@ -64,11 +65,13 @@ example {X Y : Witt.Model ℂ} [Fintype (SimpleClass X.C)] [Fintype (SimpleClass
 #print axioms fusionMatrix_handleObject
 #print axioms fusionMatrix_surfaceObject
 #print axioms surfaceBlock_verlinde
+#print axioms closedSurface_verlinde
 #print axioms sMatrix_pow_four_over
 #print axioms sMatrix_mul_inverseTwist_cube_over
 #print axioms exists_ribbonProjectiveRepresentation_over
 #print axioms torus_involution_entry
 #print axioms torus_involution_trace
+#print axioms ribbon_linearLift_trace_eq
 #print axioms galois_normalized_weight
 #print axioms higherGaussSum_galois
 #print axioms higherGaussSum_ne_zero_of_coprime

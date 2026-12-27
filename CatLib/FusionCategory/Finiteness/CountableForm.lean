@@ -7,6 +7,8 @@ module
 
 public import CatLib.FusionCategory.Finiteness.FieldBraiding
 public import CatLib.FusionCategory.Grothendieck.TableDimension
+public import CatLib.FusionCategory.Grothendieck.EquivalentTables
+public import CatLib.FusionCategory.Resize
 
 /-! # Fusion tables over a countable field of coefficients -/
 
@@ -108,4 +110,46 @@ theorem DefinedOver.labels_globalFPDim {P : AlgebraicTensorCoordinates k C}
   rw [← categoryTable_globalFPDim k b, ← table b, categoryTable_globalFPDim K (b.trans a)]
 
 end AlgebraicTensorCoordinates
+
+/-- An isomorphism of fields does not change the fusion table. -/
+theorem FusionCategory.categoryTable_reindexField {K : Type*} [Field K]
+    {C : Type*} [Category* C] [FusionCategory K C] {L : Type*} [Field L]
+    (f : L ≃+* K) {n : ℕ} (a : Fin n ≃ SimpleClass C) :
+    let t := categoryTable K a
+    letI := reindexField K C f
+    categoryTable L a = t := by
+  funext i j r
+  let V := ((a r).rep ⟶ (a i).rep ⊗ (a j).rep)
+  let b := @Module.Basis.mapCoeffs _ K V _ _ _ (Module.finBasis K V) L _ (Module.compHom V f.toRingHom)
+    f.symm (fun x v => by
+      change f (f.symm x) • v = x • v
+      rw [f.apply_symm_apply])
+  exact (@Module.finrank_eq_card_basis _ _ _ _ (Module.compHom V f.toRingHom) _ _ _ b).trans
+    (Fintype.card_fin _)
+
+set_option maxHeartbeats 1800000 in
+/-- Realize the numbered fusion table over an algebraically closed field in
+the lowest universe, regardless of the size of the initial field. -/
+theorem FusionCategory.exists_small_field_table (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]
+    {C : Type*} [Category* C] [FusionCategory k C] {n : ℕ} (b : Fin n ≃ SimpleClass C) :
+    ∃ (L : Type) (_ : Field L) (_ : IsAlgClosed L) (_ : CharZero L)
+      (D : Type (u+1)) (_ : Category.{u} D) (_ : FusionCategory L D)
+      (d : Fin n ≃ SimpleClass D), categoryTable k b = categoryTable L d := by
+  obtain ⟨M,cat,fus,e,lin,⟨mon⟩⟩ := FusionCategory.exists_standard_model k C
+  let := Functor.additive_of_preserves_binary_products e.functor
+  obtain ⟨P⟩ := MultifusionCategory.exists_algebraic_coordinates k M
+  let K := algebraicClosure ℚ k
+  let : IsAlgClosed K := IsAlgClosure.isAlgClosed ℚ
+  let : Countable K := by
+    change Set.Countable (algebraicClosure ℚ k : Set k)
+    exact (Algebraic.countable ℚ k).mono fun _ h => mem_algebraicClosure_iff.mp h
+  let h := P.definedOver_algebraicClosure
+  let := h.fusion
+  obtain ⟨a,table,_⟩ := h.labels_globalFPDim
+  obtain ⟨L,field,zero,closed,⟨f⟩⟩ := FusionCategory.exists_small_fieldEquiv K
+  let m := b.trans (SimpleClass.equivOfEquivalence e)
+  exact ⟨L,field,closed,zero,Framed K M,inferInstance,reindexField K (Framed K M) f,m.trans a,
+    (categoryTable_of_equivalence e b).symm.trans
+      ((table m).symm.trans (categoryTable_reindexField f (m.trans a)).symm)⟩
+
 end CatLib

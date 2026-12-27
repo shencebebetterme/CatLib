@@ -9,11 +9,18 @@ public import CatLib.FusionCategory.Finiteness.CrossedRankFamily
 public import CatLib.FusionCategory.Finiteness.HopfRank
 public import CatLib.FusionCategory.Finiteness.ModularDataMultiplicity
 public import CatLib.FusionCategory.Finiteness.RankSubspaces
-public import CatLib.FusionCategory.Finiteness.SmallRank
+public import CatLib.FusionCategory.Finiteness.SmallRankOver
 
 /-! # Rank finiteness of braided, crossed braided, ribbon and modular categories -/
 
 open CatLib CatLib.FusionCenter
+
+-- Uniform bounds over algebraically closed fields of characteristic zero.
+#check exists_complex_dimensions
+#check exists_tensor_bound_of_dimension
+#check fusionGlobalFPDim_le_of_rank_le_three_over
+#check exists_tensor_bound_of_rank_le_three
+#check exists_ribbon_bound_of_rank_le
 
 -- No twist or nondegeneracy assumption on the braided input.
 #check ClosedSimpleClasses.rank_sup_le

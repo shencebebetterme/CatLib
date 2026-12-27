@@ -14,8 +14,9 @@ public import CatLib.ConformalBlocks.KnizhnikZamolodchikov
 public import CatLib.ConformalBlocks.Monodromy
 public import CatLib.ConformalBlocks.TangentMarkings
 public import CatLib.LieTheory.AffineCurrents
-public import CatLib.ModularFunctor.SurfaceBlocks
+public import CatLib.ModularFunctor.HandleBlocks
 public import CatLib.ModularFunctor.SurfaceInvariants
+public import CatLib.ModularFunctor.TorusCongruence
 
 /-! # Conformal blocks and modular functors
 
@@ -95,6 +96,11 @@ or lift data as explicit inputs.
 -- in `Hom(𝟙, H ⊗ ⋯ ⊗ H ⊗ X₁ ⊗ ⋯ ⊗ Xₙ ⊗ 𝟙)`.
 #check CatLib.ModularFunctor.surfaceBlock
 
+-- In a modular category the dimension is computed by the handle formula.
+-- On a closed surface this is the sum of the normalized vacuum entries to power 2 − 2g.
+#check CatLib.ModularFunctor.surfaceBlock_verlinde
+#check CatLib.ModularFunctor.closedSurface_verlinde
+
 -- For finite labels and finite-dimensional pieces, a supplied sewing isomorphism
 -- `(⨁ i, A i ⊗[k] B i) ≃ₗ[k] W` gives `dim W = ∑ i, dim (A i) * dim (B i)`.
 #check CatLib.ModularFunctor.sewing_finrank
@@ -118,3 +124,7 @@ or lift data as explicit inputs.
 #check CatLib.ModularFunctor.surgeryScalar
 #check CatLib.ModularFunctor.surgeryScalar_split
 #check CatLib.ModularFunctor.stabilization_scalar
+
+-- Conjugate reductions at twelve times the twist level have the same
+-- uncorrected trace in every linear lift of the torus action.
+#check CatLib.FusionCenter.ribbon_linearLift_trace_eq

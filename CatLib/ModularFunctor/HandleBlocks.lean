@@ -131,4 +131,28 @@ theorem surfaceBlock_verlinde (g : ℕ) (xs : List L) :
   rw [← h]
   rfl
 
+include hm in
+/-- The two normalizations of the Verlinde formula for a closed surface.
+The integer exponents include the sphere as well as surfaces of positive genus.
+Either choice of square root of the global dimension gives the same answer. -/
+theorem closedSurface_verlinde {D : k} (hD : D ^ 2 = ∑ i : L, d i ^ 2) (g : ℕ) :
+    (Module.finrank k (𝟙_ C ⟶ surfaceObject (C := C) k g []) : k) =
+      ∑ a : L, (D / d a) ^ (2 * (g : ℤ) - 2) ∧
+    (Module.finrank k (𝟙_ C ⟶ surfaceObject (C := C) k g []) : k) =
+      ∑ a : L, ((D⁻¹ • S) u a) ^ (2 - 2 * (g : ℤ)) := by
+  have h := ribbonGlobalDimension_ne_zero_over k r hm
+  have hD' : D ≠ 0 := fun hz => h (by rw [← hD, hz, zero_pow (by decide : 2 ≠ 0)])
+  suffices hf : (Module.finrank k (𝟙_ C ⟶ surfaceObject (C := C) k g []) : k) =
+      ∑ a : L, (D / d a) ^ (2 * (g : ℤ) - 2) by
+    refine ⟨hf, hf.trans (Finset.sum_congr rfl fun a _ => ?_)⟩
+    rw [Matrix.smul_apply, smul_eq_mul, sMatrix_vacuum_over,
+      ← neg_sub (2 * (g : ℤ)) 2, zpow_neg, ← inv_zpow, mul_inv_rev, inv_inv, mul_comm _ D, div_eq_mul_inv]
+  · apply mul_left_cancel₀ h
+    rw [surfaceBlock_verlinde k r hm, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    have hd := ribbonSimpleDimensionOver_ne_zero k r a
+    simp only [List.map_nil, List.prod_nil, mul_one]
+    rw [zpow_sub₀ (div_ne_zero hD' hd), zpow_mul, zpow_natCast, zpow_ofNat, div_pow D _ 2, hD]
+    field_simp
+
 end CatLib.ModularFunctor

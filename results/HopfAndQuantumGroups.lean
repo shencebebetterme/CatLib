@@ -19,6 +19,7 @@ public import CatLib.HopfAlgebra.GrouplikeLines
 public import CatLib.HopfAlgebra.SubalgebraFreeness
 public import CatLib.HopfAlgebra.IntegralPairingNakayama
 public import CatLib.HopfAlgebra.Quantum.FiberGauge
+public import CatLib.HopfAlgebra.Quantum.FRT
 public import CatLib.HopfAlgebra.Quantum.HopfUniqueness
 public import CatLib.HopfAlgebra.Quantum.OneDimensional
 public import CatLib.HopfAlgebra.Quantum.QuantumGroup
@@ -95,6 +96,12 @@ twisted double illustrates how an associator modifies coassociativity.
 
 -- A primitive element of a finite-dimensional bialgebra in characteristic zero vanishes.
 #check CatLib.finiteBialgebra_primitive_eq_zero
+
+/-! ## The Faddeev–Reshetikhin–Takhtajan construction -/
+
+#check CatLib.FRTAlgebra.existsUnique_comul_counit
+#check CatLib.FRTAlgebra.isComatrix_gen
+#check CatLib.FRTAlgebra.existsUnique_form
 
 /-! ## Quantum sl₂ and twists -/
 

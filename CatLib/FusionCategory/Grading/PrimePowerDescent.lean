@@ -22,41 +22,18 @@ open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 
-variable (k : Type) [Field k] [IsAlgClosed k] [CharZero k]
-    {C : Type*} [Category.{0} C] [FusionCategory k C]
+variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
+    {C : Type*} [Category* C] [FusionCategory k C]
 
 /-- A closed set of simple labels of prime-power dimension is built by
 cyclic extensions from the tensor unit. -/
 theorem cyclicallyNilpotent_of_primePower_of_charZero [Fintype (SimpleClass C)] {p n : ℕ}
     (hp : p.Prime) (S : ClosedSimpleClasses k C) (dim : S.fpDim = ((p^n : ℕ) : ℝ)) :
     CyclicallyNilpotentSubcategory S.property := by
-  induction n generalizing S with
-  | zero =>
-    let := S.fusionCategory
-    have one := (fusionGlobalFPDim_eq_one_iff_unitClass (C := S.Category) k).mp
-      (show S.fpDim = 1 by simpa using dim)
-    have eq : S.property = IsSumOfTensorUnits := by
-      funext X
-      apply propext
-      rw [← simpleSupport_unit_iff k X]
-      refine forall_congr' fun i => imp_congr_right fun _ => ⟨fun hi => ?_,fun h => h ▸ S.unit⟩
-      let j := S.simpleEquiv.symm ⟨i,hi⟩
-      exact (congrArg Subtype.val (S.simpleEquiv.apply_symm_apply ⟨i,hi⟩)).symm.trans
-        ((congrArg (fun l => (S.simpleEquiv l).val) (one j)).trans S.unit_label)
-    rw [eq,← tensorSerreClosure_unit k]
-    exact .trivial
-  | succ n ih =>
-    let := S.fusionCategory
-    let := SimpleClass.fintype k S.Category
-    let : Fact p.Prime := ⟨hp⟩
-    obtain ⟨d,h⟩ := FusionGrading.exists_prime_grading_of_charZero k
-      (C := S.Category) hp (Nat.succ_ne_zero n) dim
-    refine .extension (ih (S.neutralLabels d) ?_) S.isTensor (S.neutral_cyclicExtension d hp.pos h)
-    have e := S.neutral_fpDim d h
-    rw [dim,Nat.cast_pow,pow_succ'] at e
-    simp only [Fintype.card_multiplicative,ZMod.card] at e
-    rw [Nat.cast_pow]
-    exact (mul_left_cancel₀ (Nat.cast_ne_zero.mpr hp.ne_zero) e).symm
+  apply cyclicallyNilpotent_of_prime_gradings hp _ S dim
+  intro T _ m h
+  let := T.fusionCategory
+  exact FusionGrading.exists_prime_grading_of_charZero k hp (Nat.succ_ne_zero m) h
 
 /-- EGNO 9.14.3. The category itself is nilpotent. -/
 theorem nilpotent_of_primePower_of_charZero {p n : ℕ} (hp : p.Prime)

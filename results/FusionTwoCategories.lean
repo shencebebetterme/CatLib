@@ -11,6 +11,7 @@ public import CatLib.TwoCategory.Modules.Generator
 public import CatLib.TwoCategory.Strictification
 public import CatLib.TwoCategory.TwoVect
 public import CatLib.TwoCategory.Condensation
+public import CatLib.TwoCategory.Suspension.ModuleBiequivalence
 public import CatLib.TwoCategory.Strong
 
 /-! # From bicategories to fusion 2-categories -/
@@ -32,6 +33,10 @@ open CategoryTheory CatLib CatLib.TwoCategory
 #check SeparableMonad.splittingInCat
 #check SeparableMonad.separable_iff_splits_in_cat
 #check Condensation.comp
+
+-- Present module categories and their functors by separable algebras and bimodules.
+#check Bicategory.SeparableMonad.leftModPseudofunctor_isBiequivalence
+#check Bicategory.SeparableMonad.delooping_module_equivalence
 
 /-! ## Reconstruction from a generator -/
 

@@ -5,10 +5,10 @@ Created: 2026-12-12 22:44:50 +08:00
 -/
 module
 
+public import CatLib.HopfAlgebra.Quantum.CoquasitriangularForm
 public import CatLib.HopfAlgebra.PrimeDimensionLemmas
 public import CatLib.HopfAlgebra.FiniteComodule
 public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
-public import Mathlib.RingTheory.Coalgebra.TensorProduct
 
 /-! # Coquasitriangular Hopf algebras (EGNO 8.3.19)
 
@@ -25,25 +25,10 @@ open Coalgebra TensorProduct WithConv
 variable (k H : Type*) [Field k] [Ring H] [HopfAlgebra k H]
 local notation "Forms" => WithConv (H ⊗[k] H →ₗ[k] k)
 
-/-- The universal bilinear form of a coquasitriangular Hopf algebra. The order in
-the right argument is reversed, as in the coproduct identity for a universal R. -/
-structure CoquasitriangularStructure where
-  /-- The antipode is bijective in the convention of EGNO 5.3.10. -/
+/-- A coquasitriangular Hopf algebra in the convention of EGNO 5.3.10. -/
+structure CoquasitriangularStructure extends CoquasitriangularForm k H where
+  /-- The antipode is bijective. -/
   antipode_bijective : HasBijectiveAntipode k H
-  /-- The convolution-invertible R-form. -/
-  R : Formsˣ
-  mul_right (l g : H) :
-    toConv (R.val.ofConv.comp ((TensorProduct.mk k H H).flip (l * g))) =
-      toConv (R.val.ofConv.comp ((TensorProduct.mk k H H).flip g)) *
-      toConv (R.val.ofConv.comp ((TensorProduct.mk k H H).flip l))
-  mul_left (g h : H) :
-    toConv (R.val.ofConv.comp (TensorProduct.mk k H H (g * h))) =
-      toConv (R.val.ofConv.comp (TensorProduct.mk k H H g)) *
-      toConv (R.val.ofConv.comp (TensorProduct.mk k H H h))
-  interchange :
-    toConv ((Algebra.linearMap k H).comp R.val.ofConv) * toConv (LinearMap.mul' k H) =
-      toConv (TensorProduct.lift (LinearMap.mul k H).flip) *
-        toConv ((Algebra.linearMap k H).comp R.val.ofConv)
 
 namespace CoquasitriangularStructure
 
