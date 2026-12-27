@@ -17,7 +17,7 @@ by twisted translation of functions. In particular U(1,x) is invertible.
 noncomputable section
 namespace CatLib.TwistedActionAlgebra
 open scoped BigOperators Classical
-variable {X G k : Type*} [Group G] [Field k] [Fintype X] [Fintype G]
+variable {X G k : Type*} [Group G] [Field k] [Fintype X]
   {ρ : G →* Equiv.Perm X} {θ : X → G → G → kˣ} (h : IsActionGroupoidCocycle ρ θ)
 
 /-- The weighted translation U(f,x) has weight f(s) on every arrow ending at s. -/
@@ -37,7 +37,7 @@ theorem weighted_one : weighted h (fun _ => 1) 1 = 1 := by
   simpa [weighted] using sum_basis_one ρ θ h
 
 include h in
-omit [Fintype X] [Fintype G] in
+omit [Fintype X] in
 /-- Reversing an arrow interchanges θ(s,x,x⁻¹) and θ(x⁻¹s,x⁻¹,x). -/
 theorem theta_inverse (s : X) (x : G) : θ (ρ x⁻¹ s) x⁻¹ x = θ s x x⁻¹ := by
   simpa only [mul_inv_cancel, inv_mul_cancel, h.left_unit, h.right_unit, mul_one] using

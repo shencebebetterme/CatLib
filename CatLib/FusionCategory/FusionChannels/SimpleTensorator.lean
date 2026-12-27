@@ -35,19 +35,29 @@ structure Labels {C : Type*} [Category* C] [Abelian C] (V : I → C) where
 namespace Labels
 variable (v : Labels V) (w : Labels W)
 
-include v w in
-theorem equivalence [Finite I] :
-    ∃ E : C ≌ D, E.functor.Linear k ∧ Nonempty (∀ i, W i ≅ E.functor.obj (V i)) := by
-  let s := split_of_isAlgClosed C k
-  let t := split_of_isAlgClosed D k
-  let A := SimpleClass.gradedEquivalence v.index s (IsMultifusionCategory.semisimple (k := k))
-  let B := SimpleClass.gradedEquivalence w.index t (IsMultifusionCategory.semisimple (k := k))
+/-- Match prescribed simple objects in two split semisimple categories. -/
+theorem equivalence_of_semisimple {A B : Type*}
+    [Category.{0} A] [Abelian A] [Linear k A] [LocallyFinite k A]
+    [Category.{0} B] [Abelian B] [Linear k B] [LocallyFinite k B]
+    {U : I → A} {Z : I → B} (v : Labels U) (w : Labels Z) [Finite I]
+    (ss : ∀ X : A, IsFiniteSemisimple X) (tt : ∀ X : B, IsFiniteSemisimple X) :
+    ∃ E : A ≌ B, E.functor.Linear k ∧ Nonempty (∀ i, Z i ≅ E.functor.obj (U i)) := by
+  let s := split_of_isAlgClosed A k
+  let t := split_of_isAlgClosed B k
+  let A := SimpleClass.gradedEquivalence v.index s ss
+  let B := SimpleClass.gradedEquivalence w.index t tt
   let : A.functor.Linear k := inferInstanceAs ((SimpleClass.multiplicities (k := k) v.index).Linear k)
   let : B.functor.Linear k := inferInstanceAs ((SimpleClass.multiplicities (k := k) w.index).Linear k)
   refine ⟨A.trans B.symm, inferInstanceAs ((A.functor ⋙ B.inverse).Linear k), ⟨fun i => ?_⟩⟩
   exact w.iso i ≪≫ B.unitIso.app _ ≪≫ B.inverse.mapIso
     (SimpleClass.multiplicitiesRepIso w.index t i ≪≫
       (SimpleClass.multiplicitiesRepIso v.index s i).symm ≪≫ A.functor.mapIso (v.iso i).symm)
+
+include v w in
+theorem equivalence [Finite I] :
+    ∃ E : C ≌ D, E.functor.Linear k ∧ Nonempty (∀ i, W i ≅ E.functor.obj (V i)) := by
+  exact equivalence_of_semisimple v w (IsMultifusionCategory.semisimple (k:=k))
+    (IsMultifusionCategory.semisimple (k:=k))
 
 variable (F : C ⥤ D) [F.Additive] [F.Linear k]
     (μ : curriedTensorPre F ≅ curriedTensorPost F)

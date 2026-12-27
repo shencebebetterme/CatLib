@@ -5,6 +5,12 @@ Created: 2026-12-14 23:18:11 +08:00
 -/
 module
 
+public import CatLib.TwoCategory.Modules.Relative.EndUniqueness
+
+public import CatLib.TensorCategory.Module.RelativeUniqueness
+
+public import CatLib.TwoCategory.Modules.Relative.EndGenerator
+
 public import CatLib.TensorCategory.Module.ActionProbe
 public import CatLib.TensorCategory.Module.RelativeMiddleGenerator
 

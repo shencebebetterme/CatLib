@@ -9,7 +9,7 @@ public import CatLib.TemperleyLieb.Annular.Classification.TwoLt
 public import CatLib.TemperleyLieb.Annular.Classification.RootOfUnity
 public import CatLib.TemperleyLieb.Annular.CellModule.Surjection
 
-public import CatLib.TemperleyLieb.SlTwo
+public import CatLib.TemperleyLieb.VerlindeTwo
 
 public import CatLib.TemperleyLieb.Hecke
 public import CatLib.TemperleyLieb.Semisimple

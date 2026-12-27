@@ -5,6 +5,16 @@ Created: 2026-12-13 00:04:11 +08:00
 -/
 module
 
+public import CatLib.HopfAlgebra.Quantum.HighestWeight.VermaRadical
+public import CatLib.HopfAlgebra.Quantum.HighestWeight.WeylFiniteType
+
+public import CatLib.HopfAlgebra.Quantum.HighestWeight.SignTwist
+
+public import CatLib.HopfAlgebra.Quantum.CompleteReducibility
+public import CatLib.HopfAlgebra.Quantum.RationalParameter
+public import CatLib.HopfAlgebra.Quantum.SL2.VermaRMatrix
+public import CatLib.HopfAlgebra.Quantum.WeightLattice
+
 public import CatLib.HopfAlgebra.Quantum.Affine.Character.RepresentationRing
 public import CatLib.HopfAlgebra.Quantum.Affine.Character.Theorems.Algorithm
 public import CatLib.HopfAlgebra.Quantum.Affine.Character.Theorems.Fundamental

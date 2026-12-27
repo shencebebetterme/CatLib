@@ -6,7 +6,7 @@ module
 
 public import CatLib.HopfAlgebra.Quantum.Affine.Basic
 public import CatLib.HopfAlgebra.Quantum.Presentation
-public import Mathlib.Data.Finsupp.BigOperators
+public import CatLib.HopfAlgebra.Quantum.TorusMonomial
 
 @[expose] public section
 namespace CatLib
@@ -14,9 +14,6 @@ namespace CatLib
 /-
 The defining relations of the quantum affine algebra and the subalgebra on the finite nodes.
 -/
-
-
-
 
 /-!
 # The quantum affine algebra: relations and universal property
@@ -28,11 +25,6 @@ The defining relations of the quantum affine algebra and the subalgebra on the f
 -/
 
 namespace QuantumGroup
-
-/-- Evaluate the symmetric pairing with a simple root on the full root lattice. -/
-noncomputable def CartanDatum.rootPairing {I : Type*} (C : CartanDatum I) (j : I) :
-    (I →₀ ℤ) →+ ℤ :=
-  Finsupp.liftAddHom fun i => (zmultiplesHom ℤ) ((C.d i : ℤ) * C.A i j)
 
 namespace QuantumAffine
 
@@ -142,96 +134,31 @@ noncomputable def kUnit (i : I) : (QuantumAffine C q)ˣ where
   val_inv := k_mul_k_neg 1 i
   inv_val := by simpa using k_mul_k_neg (C := C) (q := q) (-1) i
 
-/-- The units `k_i` commute, with all their integer powers. -/
-theorem kUnit_zpow_comm (i j : I) (a b : ℤ) :
-    Commute (kUnit C q i ^ a) (kUnit C q j ^ b) :=
-  Commute.zpow_zpow (Units.ext (k_mul_k_comm i j)) a b
+theorem kUnit_comm (i j : I) : Commute (kUnit C q i) (kUnit C q j) :=
+  Units.ext (k_mul_k_comm i j)
 
 variable (C q) in
 /-- The monomial `∏ k_i ^ μ_i`. -/
-noncomputable def kMonomial (μ : I →₀ ℤ) : (QuantumAffine C q)ˣ :=
-  μ.support.noncommProd (fun i => kUnit C q i ^ μ i)
-    fun i _ j _ _ => kUnit_zpow_comm i j _ _
+noncomputable def kMonomial := torusMonomial (kUnit C q) kUnit_comm
 
-/-- The monomial can be taken over any finite set that contains the support. -/
-theorem kMonomial_eq {μ : I →₀ ℤ} {S : Finset I} (hS : μ.support ⊆ S) :
-    kMonomial C q μ =
-      S.noncommProd (fun i => kUnit C q i ^ μ i) fun i _ j _ _ => kUnit_zpow_comm i j _ _ := by
-  classical
-  induction S using Finset.strongInduction generalizing μ with
-  | _ S ih =>
-    by_cases h : μ.support = S
-    · subst h; rfl
-    · obtain ⟨a, haS, ha⟩ := Finset.exists_of_ssubset (hS.ssubset_of_ne h)
-      rw [← Finset.noncommProd_erase_mul S haS _ fun i _ j _ _ => kUnit_zpow_comm i j _ _,
-        ← ih (S.erase a) (Finset.erase_ssubset haS) (Finset.subset_erase.2 ⟨hS, ha⟩),
-        Finsupp.notMem_support_iff.1 ha, zpow_zero, mul_one]
+@[simp] theorem kMonomial_zero : kMonomial C q (0 : I →₀ ℤ) = 1 :=
+  torusMonomial_zero _ _
 
-/-- The monomial of zero is `1`. -/
-@[simp]
-theorem kMonomial_zero : kMonomial C q (0 : I →₀ ℤ) = 1 := by
-  simp [kMonomial]
-
-/-- The monomial of a sum is the product of the monomials. -/
 theorem kMonomial_add (μ ν : I →₀ ℤ) :
-    kMonomial C q (μ + ν) = kMonomial C q μ * kMonomial C q ν := by
-  classical
-  rw [kMonomial_eq (S := μ.support ∪ ν.support) Finsupp.support_add,
-    kMonomial_eq (μ := μ) (S := μ.support ∪ ν.support) Finset.subset_union_left,
-    kMonomial_eq (μ := ν) (S := μ.support ∪ ν.support) Finset.subset_union_right]
-  have h := Finset.noncommProd_mul_distrib (s := μ.support ∪ ν.support)
-    (fun i => kUnit C q i ^ μ i) (fun i => kUnit C q i ^ ν i)
-    (fun i _ j _ _ => kUnit_zpow_comm i j _ _) (fun i _ j _ _ => kUnit_zpow_comm i j _ _)
-    (fun i _ j _ _ => kUnit_zpow_comm i j _ _)
-  rw [← h]
-  exact Finset.noncommProd_congr rfl (fun i _ => by simp [zpow_add]) _
+    kMonomial C q (μ + ν) = kMonomial C q μ * kMonomial C q ν :=
+  torusMonomial_add _ _ _ _
 
-/-- The monomial of a unit vector is `k_i`. -/
-@[simp]
-theorem kMonomial_single (i : I) (n : ℤ) :
-    kMonomial C q (Finsupp.single i n) = kUnit C q i ^ n := by
-  classical
-  rw [kMonomial_eq (S := {i}) Finsupp.support_single_subset, Finset.noncommProd_singleton,
-    Finsupp.single_eq_same]
-
-/-- A unit that scales `x` scales it by the powers. -/
-theorem units_zpow_mul {B : Type*} [Ring B] [Algebra ℂ B] {u : Bˣ} {b : B} {c : ℂˣ}
-    (h : (u : B) * b = (c : ℂ) • (b * u)) (n : ℤ) :
-    ((u ^ n : Bˣ) : B) * b = ((c ^ n : ℂˣ) : ℂ) • (b * ((u ^ n : Bˣ) : B)) := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [zpow_add_one, zpow_add_one, Units.val_mul, mul_assoc, h, mul_smul_comm, ← mul_assoc, ih,
-      smul_mul_assoc, smul_smul, mul_assoc, Units.val_mul, mul_comm (c : ℂ)]
-  | pred n ih =>
-    have h' : ((u⁻¹ : Bˣ) : B) * b = ((c⁻¹ : ℂˣ) : ℂ) • (b * ((u⁻¹ : Bˣ) : B)) := by
-      have := congrArg (fun z => ((u⁻¹ : Bˣ) : B) * z * ((u⁻¹ : Bˣ) : B)) h
-      simp only [mul_smul_comm, smul_mul_assoc, ← mul_assoc, Units.inv_mul, one_mul,
-        Units.mul_inv_cancel_right] at this
-      rw [this, smul_smul, Units.inv_mul, one_smul]
-    rw [zpow_sub_one, zpow_sub_one, Units.val_mul, mul_assoc, h', mul_smul_comm, ← mul_assoc, ih,
-      smul_mul_assoc, smul_smul, mul_assoc, Units.val_mul, mul_comm ((c⁻¹ : ℂˣ) : ℂ)]
+@[simp] theorem kMonomial_single (i : I) (n : ℤ) :
+    kMonomial C q (Finsupp.single i n) = kUnit C q i ^ n :=
+  torusMonomial_single _ _ _ _
 
 /-- `k^μ x^s_{j,r} = q^{s (μ, α_j)} x^s_{j,r} k^μ`. -/
 theorem kMonomial_mul_x (μ : I →₀ ℤ) (s : ℤˣ) (j : I) (r : ℤ) :
     (kMonomial C q μ : QuantumAffine C q) * x C q s j r =
       ((q ^ ((s : ℤ) * C.rootPairing j μ) : ℂˣ) : ℂ) •
-        (x C q s j r * (kMonomial C q μ : QuantumAffine C q)) := by
-  induction μ using Finsupp.induction_linear with
-  | zero => simp
-  | add μ ν hμ hν =>
-    rw [kMonomial_add, Units.val_mul, mul_assoc, hν, mul_smul_comm, ← mul_assoc, hμ,
-      smul_mul_assoc, smul_smul, mul_assoc, ← Units.val_mul, ← zpow_add, map_add, mul_add,
-      add_comm]
-  | single i n =>
-    rw [kMonomial_single, units_zpow_mul (c := qPow C q i ^ ((s : ℤ) * C.A i j))
-      (show ((kUnit C q i : (QuantumAffine C q)ˣ) : QuantumAffine C q) * x C q s j r = _ from
-        k_mul_x s i j r) n]
-    congr 2
-    simp only [qPow, CartanDatum.rootPairing, Finsupp.liftAddHom_apply_single,
-      zmultiplesHom_apply, smul_eq_mul, ← zpow_natCast q (C.d i), ← zpow_mul]
-    congr 1
-    ring
+        (x C q s j r * (kMonomial C q μ : QuantumAffine C q)) :=
+  torusMonomial_mul (kUnit C q) kUnit_comm C q j s (x C q s j r)
+    (fun i => k_mul_x s i j r) μ
 
 end kMonomial
 

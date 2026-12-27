@@ -25,14 +25,7 @@ rigid category is invertible, by compatibility with the transported pairings. -/
 theorem isIso_of_monoidal {C D : Type*} [Category* C] [MonoidalCategory C] [RightRigidCategory C]
     [Category* D] [MonoidalCategory D] {F G : C ⥤ D} [F.Monoidal] [G.Monoidal]
     (a : F ⟶ G) [ha : NatTrans.IsMonoidal a] : IsIso a := by
-  let : IsComonoidal a := {
-    counit := by
-      apply (cancel_epi (ε F)).mp
-      rw [← Category.assoc, ha.unit, Functor.Monoidal.ε_η, Functor.Monoidal.ε_η]
-    tensor := fun X Y => by
-      apply (cancel_epi (μ F X Y)).mp
-      rw [← Category.assoc, ha.tensor, Category.assoc, Functor.Monoidal.μ_δ,
-        Category.comp_id, Functor.Monoidal.μ_δ_assoc] }
+  let _ := IsComonoidal.ofMonoidal a
   exact isIso_of_monoidal_comonoidal a
 
 universe w u v

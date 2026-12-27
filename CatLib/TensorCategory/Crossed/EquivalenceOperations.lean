@@ -28,7 +28,7 @@ set_option maxHeartbeats 1500000
 
 namespace CrossedBraiding
 universe u
-variable {k G : Type u} [Field k] [IsAlgClosed k] [Group G] [Finite G]
+variable {k : Type u} {G : Type*} [Field k] [IsAlgClosed k] [Group G] [Finite G]
     {C D R : Type*}
     [Category* C] [FusionCategory k C] [Fintype (SimpleClass C)]
     [CategoricalGroupAction G C] [TensorGroupAction k G C]
@@ -118,7 +118,7 @@ end CrossedBraiding
 namespace Gauging
 open CrossedBraiding
 universe v w u
-variable {k G : Type u} [Field k] [IsAlgClosed k] [Group G] [Finite G]
+variable {k : Type u} {G : Type*} [Field k] [IsAlgClosed k] [Group G] [Finite G]
 
 theorem Crossed.equivalence : Equivalence (Crossed.Equivalent.{v,w} (k := k) (G := G)) :=
   ⟨fun X => ⟨CrossedEquivalence.refl X.crossing⟩, fun ⟨a⟩ => ⟨a.symm⟩,

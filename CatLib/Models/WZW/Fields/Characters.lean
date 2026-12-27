@@ -6,7 +6,7 @@ Created: 2026-12-22 13:48:45 +08:00
 module
 
 public import CatLib.Models.WZW.Fields.Nonreal
-public import CatLib.Modular.PositiveTwist
+public import CatLib.Models.WZW.Positive
 
 /-! # Characters, FP dimensions and Verlinde eigenvalues at every type and level -/
 
@@ -21,13 +21,6 @@ set_option maxHeartbeats 800000
 variable {t : DynkinType} {k : ℕ}
 local notation "R" => RibbonCategory.ribbon (C := W t k)
 local notation "l" => Model.labels (quantumModel t k)
-
-theorem quantumModel_positive (t : DynkinType) (k : ℕ) :
-    PositiveRibbon (RibbonCategory.ribbon (C := W t k)) := by
-  apply (positiveRibbon_iff _).mpr
-  intro i
-  obtain ⟨a,rfl⟩ := (quantumModel t k).labels.surjective i
-  exact ⟨_,a.qdim_pos,quantumModel_qdim t k a⟩
 
 theorem quantumModel_fpDim (a : Weight t k) :
     fusionFPDim ℂ (l a).rep = a.qdim := by

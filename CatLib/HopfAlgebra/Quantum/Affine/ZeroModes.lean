@@ -6,7 +6,7 @@ module
 
 public import CatLib.HopfAlgebra.Quantum.Affine.ModeSerre
 public import CatLib.HopfAlgebra.Quantum.DividedPowerCoefficients
-public import CatLib.HopfAlgebra.Quantum.LatticeDatum
+public import CatLib.HopfAlgebra.Quantum.RootLattice
 
 /-!
 # The finite quantum group inside the current presentation
@@ -22,12 +22,6 @@ namespace CatLib.QuantumGroup
 
 variable {I : Type*}
 
-/-- The lattice in which each simple root is a basis vector. -/
-def Datum.rootLattice {k : Type*} [Field k] (D : Datum k I) : LatticeDatum D (I →₀ ℤ) where
-  root i := Finsupp.single i 1
-  pairing := D.rootPairing
-  compatible i j := by simp [CartanDatum.rootPairing]
-
 namespace QuantumAffine
 
 variable (D : Datum ℂ I)
@@ -39,7 +33,6 @@ theorem integralQuantumInteger_param (i : I) (n : ℤ) :
   obtain ⟨m, rfl | rfl⟩ := n.eq_nat_or_neg
   · exact h m
   · rw [integralQuantumInteger_neg, quantumInteger_neg, h]
-
 
 /-- At zero modes the symmetrized current relation implies the integral quantum Serre relation. -/
 theorem serre_x_zero (s : ℤˣ) {i j : I} (hij : i ≠ j) :

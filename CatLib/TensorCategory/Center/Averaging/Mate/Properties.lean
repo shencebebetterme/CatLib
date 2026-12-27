@@ -28,13 +28,8 @@ variable (X X')
 
 /-- The mate of a right unitor is an inverse left unitor. -/
 theorem rightMate_rightUnitor_hom :
-    rightMate (X ⊗ 𝟙_ C) (𝟙_ C ⊗ X') X X' (ρ_ X).hom = (λ_ X').inv := by
-  symm
-  apply eq_rightMate_of_coevaluation
-  simp only [ExactPairing.tensor_coevaluation]
-  have : η_ (𝟙_ C) (𝟙_ C) = (ρ_ (𝟙_ C)).inv := rfl
-  rw [this]
-  monoidal
+    rightMate (X ⊗ 𝟙_ C) (𝟙_ C ⊗ X') X X' (ρ_ X).hom = (λ_ X').inv :=
+  ExactPairing.areMates_rightUnitor.right_eq
 
 end Tensor
 
@@ -61,62 +56,32 @@ theorem eq_leftMate_of_coevaluation (f : X ⟶ Y) (g : Y' ⟶ X')
 /-- A morphism `g : Y' ⟶ X'` which slides through the evaluations `X ⊗ X' ⟶ 𝟙`,
 `Y ⊗ Y' ⟶ 𝟙` like the left mate of `f` is the left mate of `f`. -/
 theorem eq_leftMate_of_evaluation (f : X ⟶ Y) (g : Y' ⟶ X')
-    (h : X ◁ g ≫ ε_ X' X = f ▷ Y' ≫ ε_ Y' Y) : g = leftMate X X' Y Y' f := by
-  have h' := leftMate_evaluation X X' Y Y' f
-  have key : ∀ u : Y' ⟶ X', u = (λ_ Y').inv ≫ η_ X' X ▷ Y' ≫ (α_ X' X Y').hom ≫
-      X' ◁ (X ◁ u ≫ ε_ X' X) ≫ (ρ_ X').hom := by
-    intro u
-    symm
-    calc
-      _ = 𝟙 _ ⊗≫ (η_ X' X ▷ Y' ≫ (X' ⊗ X) ◁ u) ⊗≫ X' ◁ ε_ X' X ⊗≫ 𝟙 _ := by monoidal
-      _ = 𝟙 _ ⊗≫ u ⊗≫ (η_ X' X ▷ X' ⊗≫ X' ◁ ε_ X' X) ⊗≫ 𝟙 _ := by
-        rw [← whisker_exchange]; monoidal
-      _ = u := by rw [ExactPairing.evaluation_coevaluation'']; monoidal
-  rw [key g, key (leftMate X X' Y Y' f), h, h']
+    (h : X ◁ g ≫ ε_ X' X = f ▷ Y' ≫ ε_ Y' Y) : g = leftMate X X' Y Y' f :=
+  (ExactPairing.AreMates.left_eq (f := g) (g := f) h).symm
 
 /-- The left mate of an identity, for one and the same pairing, is the identity. -/
 theorem leftMate_id : leftMate X X' X X' (𝟙 X) = 𝟙 X' :=
-  (eq_leftMate_of_coevaluation X X' X X' (𝟙 X) (𝟙 X') (by simp)).symm
+  @leftAdjointMate_id C _ _ X ⟨X'⟩
 
 variable {X X' Y Y'}
 
 /-- The left mate of a composite is the composite of the left mates in the opposite order. -/
 theorem leftMate_comp {Z Z' : C} [ExactPairing Z' Z] (f : X ⟶ Y) (g : Y ⟶ Z) :
-    leftMate X X' Z Z' (f ≫ g) = leftMate Y Y' Z Z' g ≫ leftMate X X' Y Y' f := by
-  symm
-  apply eq_leftMate_of_coevaluation
-  rw [comp_whiskerRight, ← Category.assoc, coevaluation_leftMate,
-    Category.assoc, whisker_exchange, ← Category.assoc, coevaluation_leftMate]
-  simp
+    leftMate X X' Z Z' (f ≫ g) = leftMate Y Y' Z Z' g ≫ leftMate X X' Y Y' f :=
+  @comp_leftAdjointMate C _ _ X Y Z ⟨X'⟩ ⟨Y'⟩ ⟨Z'⟩ f g
 
 /-- For the tensor pairings, the left mate of `f ▷ U` is `U' ◁` the left mate of `f`. -/
 theorem leftMate_whiskerRight (f : X ⟶ Y) (U U' : C) [ExactPairing U' U] :
-    leftMate (X ⊗ U) (U' ⊗ X') (Y ⊗ U) (U' ⊗ Y') (f ▷ U) = U' ◁ leftMate X X' Y Y' f := by
-  symm
-  apply eq_leftMate_of_coevaluation
-  rw [ExactPairing.tensor_coevaluation, ExactPairing.tensor_coevaluation]
-  calc
-    _ = η_ U' U ⊗≫ U' ◁ (η_ Y' Y ≫ leftMate X X' Y Y' f ▷ Y) ▷ U ⊗≫ 𝟙 _ := by
-      monoidal
-    _ = _ := by
-      rw [coevaluation_leftMate]; monoidal
+    leftMate (X ⊗ U) (U' ⊗ X') (Y ⊗ U) (U' ⊗ Y') (f ▷ U) = U' ◁ leftMate X X' Y Y' f :=
+  (ExactPairing.AreMates.whiskerLeft (X₃ := U') (Y₃ := U)
+    (f := leftMate X X' Y Y' f) (g := f) (leftMate_evaluation _ _ _ _ f)).left_eq
 
 /-- For the tensor pairings, the left mate of `Z ◁ g` is the left mate of `g` whiskered by
 `Z'`. -/
 theorem leftMate_whiskerLeft (Z Z' : C) [ExactPairing Z' Z] (g : X ⟶ Y) :
-    leftMate (Z ⊗ X) (X' ⊗ Z') (Z ⊗ Y) (Y' ⊗ Z') (Z ◁ g) = leftMate X X' Y Y' g ▷ Z' := by
-  symm
-  apply eq_leftMate_of_coevaluation
-  rw [ExactPairing.tensor_coevaluation, ExactPairing.tensor_coevaluation]
-  calc
-    _ = η_ Y' Y ⊗≫ (Y' ◁ η_ Z' Z ≫ leftMate X X' Y Y' g ▷ (Z' ⊗ Z)) ▷ Y ⊗≫ 𝟙 _ := by
-      monoidal
-    _ = (η_ Y' Y ≫ leftMate X X' Y Y' g ▷ Y) ⊗≫ (X' ◁ η_ Z' Z) ▷ Y ⊗≫ 𝟙 _ := by
-      rw [whisker_exchange]; monoidal
-    _ = η_ X' X ⊗≫ X' ◁ (𝟙_ C ◁ g ≫ η_ Z' Z ▷ Y) ⊗≫ 𝟙 _ := by
-      rw [coevaluation_leftMate]; monoidal
-    _ = _ := by
-      rw [whisker_exchange]; monoidal
+    leftMate (Z ⊗ X) (X' ⊗ Z') (Z ⊗ Y) (Y' ⊗ Z') (Z ◁ g) = leftMate X X' Y Y' g ▷ Z' :=
+  (ExactPairing.AreMates.whiskerRight (X₃ := Z') (Y₃ := Z)
+    (f := leftMate X X' Y Y' g) (g := g) (leftMate_evaluation _ _ _ _ g)).left_eq
 
 end LeftBasic
 

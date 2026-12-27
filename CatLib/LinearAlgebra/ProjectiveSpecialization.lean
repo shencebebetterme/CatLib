@@ -4,12 +4,11 @@ Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
 
+public import CatLib.NumberTheory.PrimitiveAutomorphism
 public import CatLib.NumberTheory.PrimitiveQuarter
 public import CatLib.LinearAlgebra.ProjectiveTrace
-public import CatLib.NumberTheory.CodegreeNorm
 public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Topology.Algebra.GroupWithZero
-public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 
 /-! # Infinite projective order by specialization near i
 -/
@@ -54,10 +53,8 @@ theorem eventually_pow_ne_scalar (F : ℂˣ → Matrix ι ι ℂ) (hc : Continuo
     with p h ppos
   obtain ⟨y,hy,hry⟩ := h
   intro x hx m hm c hpow
-  obtain ⟨σ,hσ⟩ := exists_complex_lift_of_minpoly_root (hx.isIntegral ppos)
-    (show aeval (y:ℂ) (minpoly ℤ (x:ℂ)) = 0 by
-      rw [← cyclotomic_eq_minpoly hx ppos, cyclotomic_eq_minpoly hry ppos]
-      exact minpoly.aeval ..)
+  have : NeZero p := ⟨ppos.ne'⟩
+  obtain ⟨σ,hσ⟩ := hx.exists_aut hry
   have b := norm_trace_pow_le_of_scalar_pow (F x) (hu x) hm hpow σ
   have et : σ (F x).trace = (F y).trace := by
     simp [he x y σ hσ,Matrix.trace,map_sum]

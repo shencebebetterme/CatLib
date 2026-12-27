@@ -87,7 +87,7 @@ theorem pointed_degree (eq : table m = RankThree.pointedTable) : degree {i | S.m
     rw [dual]
     exact (pivotalDimension_dual_conj p (r 1)).trans (sphericalDimension_real p hs (r 1).rep)
   have sq := t.character p 1 1
-  norm_num [eq,RankThree.pointedTable,Fin.sum_univ_three] at sq
+  norm_num [eq,RankThree.pointedTable, FusionTable.ofAdd,Fin.sum_univ_three] at sq
   have nz : δ (r 1) ≠ 0 := simple_quantumDimension_ne_zero ℂ (X := (r 1).rep) (p.iso.app _)
   have v : δ (r 1) = 1 := mul_left_cancel₀ nz ((sq.trans d2).trans (mul_one _).symm)
   rw [← Fintype.card_fin 1]

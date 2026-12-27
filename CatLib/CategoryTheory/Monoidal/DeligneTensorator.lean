@@ -74,14 +74,16 @@ variable {k : Type*} [Field k]
     {C D P : Type*} [Category* C] [Category* D] [Category* P]
     [Abelian C] [Abelian D] [Abelian P] [Linear k C] [Linear k D] [Linear k P]
     {A : Type u} [Category.{v} A] [Abelian A] [Linear k A]
-    [MonoidalCategory (C × D)] [MonoidalCategory P] [RigidCategory P] [MonoidalPreadditive P] [MonoidalLinear k P]
-    [MonoidalCategory A] [RigidCategory A] [MonoidalPreadditive A] [MonoidalLinear k A]
+    [MonoidalCategory (C × D)] [MonoidalCategory P] [MonoidalPreadditive P] [MonoidalLinear k P]
+    [MonoidalCategory A] [MonoidalPreadditive A] [MonoidalLinear k A]
     (T : DeligneTensorProduct.{v,u} k C D P)
 variable [T.tensor.obj.Monoidal] (F : P ⥤ A) [F.Linear k] [PreservesFiniteColimits F]
     (G : C × D ⥤ A) [G.Monoidal] (e : T.tensor.obj ⋙ F ≅ G)
 local notation "rex" => rightExactLinear k P A
 
-omit [MonoidalCategory (C × D)] [MonoidalCategory P] [RigidCategory P] [MonoidalPreadditive P] [MonoidalLinear k P] in
+variable [∀ X : A, PreservesFiniteColimits (tensorLeft X)]
+    [∀ X : A, PreservesFiniteColimits (tensorRight X)] in
+omit [MonoidalCategory (C × D)] [MonoidalCategory P] [MonoidalPreadditive P] [MonoidalLinear k P] in
 /-- The functor `F(-) ⊗ F(-)` is separately right exact and linear. -/
 theorem tensorPre_bilinear : IsRightExactBilinear (k := k) (curriedTensorPre F) := by
   constructor
@@ -92,7 +94,9 @@ theorem tensorPre_bilinear : IsRightExactBilinear (k := k) (curriedTensorPre F) 
     change rex (F ⋙ tensorRight (F.obj y))
     exact ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstance⟩
 
-omit [MonoidalCategory (C × D)] [MonoidalCategory A] [RigidCategory A] [MonoidalPreadditive A] [MonoidalLinear k A] in
+variable [∀ X : P, PreservesFiniteColimits (tensorLeft X)]
+    [∀ X : P, PreservesFiniteColimits (tensorRight X)] in
+omit [MonoidalCategory (C × D)] [MonoidalCategory A] [MonoidalPreadditive A] [MonoidalLinear k A] in
 /-- The functor `F(- ⊗ -)` is separately right exact and linear. -/
 theorem tensorPost_bilinear : IsRightExactBilinear (k := k) (curriedTensorPost F) := by
   constructor
@@ -102,6 +106,8 @@ theorem tensorPost_bilinear : IsRightExactBilinear (k := k) (curriedTensorPost F
   · intro y
     change rex (tensorRight y ⋙ F)
     exact ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstance⟩
+
+variable [RigidCategory P] [RigidCategory A]
 
 /-- The isomorphism defining the descended tensorator. -/
 def tensoratorOfExterior (i : T.tensor.obj ⋙ F ≅ G) : curriedTensorPre F ≅ curriedTensorPost F := by

@@ -18,7 +18,7 @@ noncomputable section
 namespace CatLib.TwistedActionAlgebra
 open scoped BigOperators Classical
 variable {X G k B : Type*} [Group G] [Field k] [Semiring B] [Algebra k B]
-  [Fintype X] [Fintype G] {ρ : G →* Equiv.Perm X} {θ : X → G → G → kˣ}
+  [Fintype X] {ρ : G →* Equiv.Perm X} {θ : X → G → G → kˣ}
   (h : IsActionGroupoidCocycle ρ θ)
   (T : X × G → B) (unit : ∑ s : X, T (s,1) = 1)
   (mul : ∀ a b : X × G, T a * T b = if ρ a.2⁻¹ a.1 = b.1 then
@@ -41,10 +41,9 @@ def lift : algebra ρ θ h →ₐ[k] B := by
         exact congrArg (_ • ·) (fb _)
       · exact map_zero f
     intro x y
-    conv_lhs => rw [← b.sum_repr x, ← b.sum_repr y]
+    rw [← b.linearCombination_repr x, ← b.linearCombination_repr y]
+    simp only [Finsupp.linearCombination_apply, Finsupp.sum]
     simp only [Finset.sum_mul, Finset.mul_sum, smul_mul_assoc, mul_smul_comm, map_sum, map_smul, hm]
-    conv_rhs => rw [← b.sum_repr x, ← b.sum_repr y]
-    simp only [Finset.sum_mul, Finset.mul_sum, smul_mul_assoc, mul_smul_comm, map_sum, map_smul]
 
 /-- On the arrow basis, the extension evaluates to the specified element T(s,x). -/
 @[simp] theorem lift_basis (i : X × G) : lift h T unit mul (basis ρ θ h i) = T i :=

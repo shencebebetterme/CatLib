@@ -5,6 +5,12 @@ Created: 2026-12-11 01:20:23 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.LiftedModels
+public import CatLib.FusionCategory.Grading.MarkedObstruction
+
+public import CatLib.FusionCategory.Grading.CrossedExtensionClassification
+public import CatLib.FusionCategory.Grading.CrossedNeutralObstruction
+
 public import CatLib.FusionCategory.Grading.ExtensionClassification
 
 public import CatLib.FusionCategory.Grading.PicardLiftedRealization
@@ -352,3 +358,18 @@ open CatLib.PicardMultiplication
 #check CatLib.FusionGrading.MarkedModel.extensionMap
 #check CatLib.FusionGrading.MarkedModel.extensionClassification_eq_iff
 #check CatLib.FusionGrading.MarkedModel.existsUnique_classifyingClass
+
+-- Pointed classification over a braided neutral category
+#check CatLib.CrossedBraiding.sectorObstruction₄_eq_zero
+#check CatLib.FusionGrading.ChargedExtension.classesEquiv
+#check CatLib.BraidedCrossedExtension.reindexEquiv
+#check CatLib.pointedPicardClassification
+#check CatLib.crossedExtensionClassification
+#check CatLib.BraidedCrossedExtension.extensionMap
+#check CatLib.BraidedCrossedExtension.crossedExtensionClassification_eq_iff
+#check CatLib.BraidedCrossedExtension.isEquivalent_iff_common_class
+
+-- The obstruction for a prescribed lift and equivalence of lifted models
+#check CatLib.BraidedAutEquivClass.LiftClasses.exists_representing_iff
+#check CatLib.BraidedAut.nonempty_liftedExtension_iff
+#check CatLib.FusionGrading.ChargedExtension.RealizesLift.equivalent_iff

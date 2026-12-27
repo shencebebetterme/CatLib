@@ -22,14 +22,13 @@ set_option backward.isDefEq.respectTransparency false
 open Functor MonoidalOpposite DualModuleCategory
 attribute [local instance] endofunctorMonoidalCategory
 
+section
 variable (k : Type*) [Field k] (C M : Type*) [Category* C] [Category* M]
-    [FiniteTensorCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
+    [FiniteMultitensorCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
     [LinearModuleCategory C M k]
 
 variable [FiniteAbelianCategory k M]
 local notation "D" => DualModuleCategory C M k
-local notation "L" => curriedActionMop C M
-local notation "J" => centerAction (C := C) (M := M) (k := k)
 
 local instance exactLeft (X : C) : PreservesFiniteColimits (actionLeft M X) :=
   (actionLeft_exact X).2
@@ -39,6 +38,17 @@ local instance additiveRight (m : M) : (actionRight C m).Additive :=
 /-- The adjoint object of the module category, with its canonical half-braiding. -/
 def adjoint : Center C := (lift k C M).obj (𝟙_ D)
 
+end
+
+variable (k : Type*) [Field k] (C M : Type*) [Category* C] [Category* M]
+    [FiniteTensorCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
+    [LinearModuleCategory C M k]
+
+variable [FiniteAbelianCategory k M]
+local notation "D" => DualModuleCategory C M k
+local notation "J" => centerAction (C := C) (M := M) (k := k)
+
+attribute [local instance] exactLeft additiveRight
 variable [Nonempty (SimpleClass M)]
 
 omit [FiniteAbelianCategory k M] in

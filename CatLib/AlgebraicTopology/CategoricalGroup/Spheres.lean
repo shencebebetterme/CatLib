@@ -189,6 +189,13 @@ theorem higher (v : D.Simplex (Fin 1)) (n : ℕ) :
   exact SSet.subsingleton_pi_of_forall_sphere (X := D.nerve) (v := v)
     (n := n + 3) fun _ hx => Simplex.IsSphere.eq_const (n := n) (D := D) hx
 
+/-- All homotopy groups of the nerve in degrees at least four are trivial. -/
+theorem higher_of_four_le (v : D.Simplex (Fin 1)) (n : ℕ) (hn : 4 ≤ n) :
+    Subsingleton (HomotopyGroup.Pi n (SSet.toTop.obj D.nerve)
+      (SSet.realizationPoint (X := D.nerve) v)) := by
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hn
+  exact D.higher v m
+
 end Pentagon
 
 end CatLib.CategoricalGroup

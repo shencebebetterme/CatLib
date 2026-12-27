@@ -45,7 +45,7 @@ def lineGrading : FusionGrading k VecG G where
     change (fusionClassBasis k).repr (fusionClassBasis k (f a) * fusionClassBasis k (f b)) (f c) ≠ 0 at nz
     rw [fusionClassBasis_mul_coeff, Int.natCast_ne_zero] at nz
     change categoryTable k (e.trans (simpleClassEquiv k)) a b c ≠ 0 at nz
-    rw [gradedVec_categoryTable, pointedTable] at nz
+    rw [gradedVec_categoryTable, pointedTable, FusionTable.reindex, FusionTable.ofMul] at nz
     split at nz
     · next eq => simpa only [f, Equiv.trans_apply, Equiv.symm_apply_apply] using eq.symm
     · exact (nz rfl).elim

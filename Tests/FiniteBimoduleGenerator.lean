@@ -23,4 +23,10 @@ example : ∃ X : M.endCat, Projective X ∧ IsSeparator X := by
   obtain ⟨_, X, _, _, _, hp, hs, _⟩ := M.exists_free_end_generator
   exact ⟨X, hp, hs⟩
 
+example (m : M.carrier) [Projective m] :
+    ∃ (X : M.endCat) (f : m ⟶ (M.eval m).obj X),
+      ∀ Y : M.endCat, Function.Bijective (fun g : X ⟶ Y => f ≫ (M.eval m).map g) := by
+  obtain ⟨X,f,h⟩ := M.exists_freeEnd m
+  exact ⟨X,f,h.bijective⟩
+
 #print axioms CatLib.FiniteBimoduleCategory.exists_free_end_generator

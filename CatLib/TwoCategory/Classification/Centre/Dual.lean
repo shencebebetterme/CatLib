@@ -79,21 +79,13 @@ theorem arr_dom_lwhisker {B : Type*} [Bicategory B] {p : Quiver.Total B} {A : Ce
   cases h
   rw [← cell_whiskerLeft_eq, arr_comp_eq]
 
-/-- The right action preserves identities. -/
-theorem actRight_obj_id (x : D.hom i j) : (D.actRight x).obj (𝟙 (D.unit i)) = 𝟙 x :=
-  eq_of_arr (by simp [D.unit_tensor])
-
-/-- The left action preserves identities. -/
-theorem actLeft_obj_id (x : D.hom i j) : (D.actLeft x).obj (𝟙 (D.unit j)) = 𝟙 x :=
-  eq_of_arr (by simp [D.tensor_unit])
-
 /-- The image of an adjunction under the right action. -/
 def actRightAdj (x : D.hom i j) {z y : D.EndUnit i} (h : Bicategory.Adjunction z y) :
     Bicategory.Adjunction ((D.actRight x).obj z) ((D.actRight x).obj y) where
-  unit := eqToHom (actRight_obj_id x).symm ≫ (D.actRight x).map h.unit ≫
+  unit := eqToHom (D.actRight_obj_id x).symm ≫ (D.actRight x).map h.unit ≫
     eqToHom (D.actRight_comp x z y)
   counit := eqToHom (D.actRight_comp x y z).symm ≫ (D.actRight x).map h.counit ≫
-    eqToHom (actRight_obj_id x)
+    eqToHom (D.actRight_obj_id x)
   left_triangle := by
     have h' := congrArg (fun θ => cell ((D.actRight x).map θ)) h.left_triangle
     simp [-cell_actRight, bicategoricalComp, leftZigzag, actRight_map_whiskerRight,
@@ -114,10 +106,10 @@ def actRightAdj (x : D.hom i j) {z y : D.EndUnit i} (h : Bicategory.Adjunction z
 /-- The image of an adjunction under the left action. -/
 def actLeftAdj (x : D.hom i j) {z y : D.EndUnit j} (h : Bicategory.Adjunction z y) :
     Bicategory.Adjunction ((D.actLeft x).obj z) ((D.actLeft x).obj y) where
-  unit := eqToHom (actLeft_obj_id x).symm ≫ (D.actLeft x).map h.unit ≫
+  unit := eqToHom (D.actLeft_obj_id x).symm ≫ (D.actLeft x).map h.unit ≫
     eqToHom (D.actLeft_comp x z y)
   counit := eqToHom (D.actLeft_comp x y z).symm ≫ (D.actLeft x).map h.counit ≫
-    eqToHom (actLeft_obj_id x)
+    eqToHom (D.actLeft_obj_id x)
   left_triangle := by
     have h' := congrArg (fun θ => cell ((D.actLeft x).map θ)) h.left_triangle
     simp [-cell_actLeft, bicategoricalComp, leftZigzag, actLeft_map_whiskerRight,

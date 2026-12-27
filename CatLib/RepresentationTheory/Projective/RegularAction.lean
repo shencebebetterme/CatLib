@@ -54,6 +54,9 @@ def regularWeight : (G → k) →ₗ[k] T →ₗ[k] T where
     intro x
     simp [smul_smul]
 
+section
+omit [Fintype G]
+
 @[simp] theorem regularWeight_basis (φ : G → k) (x : L) :
     regularWeight hψ h1 φ (B x) = φ x.val • B x :=
   (B).constr_basis k _ _
@@ -80,6 +83,8 @@ theorem regularWeight_translate (g : L) (φ : G → k) (z : T) :
   simp only [LinearMap.comp_apply, LinearMap.mulLeft_apply, regularWeight_basis, basis_mul,
     map_smul, leftRegular_apply, Subgroup.coe_mul, inv_mul_cancel_left]
   exact smul_comm _ _ _
+
+end
 
 /-- The diagonal action is a morphism in the category of projective representations. -/
 def regularAction : (FunG) ⊙ₗ (R) ⟶ (R) where

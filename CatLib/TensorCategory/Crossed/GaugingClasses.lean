@@ -12,8 +12,8 @@ public import CatLib.TensorCategory.Equivariantization.Fusion
 
 The group is fixed, so equivalences on the braided side preserve the
 specified functor from Rep(G) up to monoidal natural isomorphism.
-The object universe contains the group and the morphism universe, making
-both constructions closed in the indicated universes.
+Crossed categories allow an independent universe for the group. For
+equivariantization, its universe agrees with that of the coefficient field.
 -/
 
 @[expose] public section
@@ -27,7 +27,8 @@ set_option backward.isDefEq.respectTransparency false
 -- The carrier needs the separate hom universe v and the arbitrary object universe w.
 set_option linter.checkUnivs false
 universe v w u
-variable (k G : Type u) [Field k] [IsAlgClosed k] [Group G]
+section
+variable (k : Type u) (G : Type*) [Field k] [IsAlgClosed k] [Group G]
 
 /-- A braided G-crossed fusion category with its chosen grading. -/
 structure Crossed where
@@ -41,6 +42,16 @@ structure Crossed where
   crossing : CrossedBraiding grading
 
 attribute [instance] Crossed.category Crossed.fusion Crossed.simples Crossed.action Crossed.tensorAction
+
+variable {k G}
+
+/-- Identify representatives related by an actual crossed braided equivalence. -/
+def Crossed.Equivalent (X Y : Crossed.{v,w} k G) : Prop :=
+  Nonempty (CrossedEquivalence X.crossing Y.crossing)
+
+end
+
+variable (k G : Type u) [Field k] [IsAlgClosed k] [Group G]
 
 /-- A braided fusion category with a fully faithful braided linear
 tensor functor from Rep(G). -/
@@ -61,10 +72,6 @@ attribute [instance] Marked.category Marked.fusion Marked.braiding Marked.braide
 
 variable {k G}
 
-/-- Identify representatives related by an actual crossed braided equivalence. -/
-def Crossed.Equivalent (X Y : Crossed.{v,w} k G) : Prop :=
-  Nonempty (CrossedEquivalence X.crossing Y.crossing)
-
 /-- Identify representatives related by a braided equivalence over Rep(G). -/
 def Marked.Equivalent (X Y : Marked.{v,w} k G) : Prop :=
   ∃ F : X.carrier ⥤ Y.carrier, F.IsEquivalence ∧
@@ -72,7 +79,7 @@ def Marked.Equivalent (X Y : Marked.{v,w} k G) : Prop :=
     F.Linear k ∧ ∃ i : Y.inclusion ≅ X.inclusion ⋙ F, i.hom.IsMonoidal
 
 /-- Braided crossed categories modulo crossed braided equivalences. -/
-abbrev CrossedClasses (k G : Type u) [Field k] [IsAlgClosed k] [Group G] :=
+abbrev CrossedClasses (k : Type u) (G : Type*) [Field k] [IsAlgClosed k] [Group G] :=
   Quot (Crossed.Equivalent.{v,w} (k := k) (G := G))
 
 /-- Braided categories modulo braided equivalences respecting the marking. -/

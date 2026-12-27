@@ -42,8 +42,6 @@ theorem onePointCocycle :
 abbrev TwistedGroupAlgebra :=
   TwistedActionAlgebra.algebra _ _ (onePointCocycle hψ h1)
 
-variable [Finite L]
-local instance : Fintype L := Fintype.ofFinite L
 local notation "T" => TwistedGroupAlgebra hψ h1
 local notation "b" => TwistedActionAlgebra.basis _ _ (onePointCocycle hψ h1)
 
@@ -79,7 +77,7 @@ def algebraAction (X : ProjectiveRep ψ) : T →ₐ[k] Module.End k X.V :=
 theorem algebraAction_comm {X Y : ProjectiveRep ψ} (f : X ⟶ Y) (a : T) (x : X.V) :
     f.hom.hom (algebraAction hψ h1 X a x) =
       algebraAction hψ h1 Y a (f.hom.hom x) := by
-  rw [← (basis hψ h1).sum_repr a]
+  rw [← (basis hψ h1).linearCombination_repr a, Finsupp.linearCombination_apply, Finsupp.sum]
   simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply,
     algebraAction_basis, f.comm]
 
@@ -129,7 +127,7 @@ def algebraEquivalence : ProjectiveRep ψ ≌ FiniteModuleRep k T where
   exact abelianOfEquivalence e.functor
 
 /-- There are finitely many simples and enough projectives in every characteristic. -/
-theorem finiteAbelian :
+theorem finiteAbelian [Finite L] :
     letI := abelian hψ h1
     FiniteAbelianCategory k (ProjectiveRep ψ) := by
   let := abelian hψ h1

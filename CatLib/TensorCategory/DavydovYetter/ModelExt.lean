@@ -6,7 +6,7 @@ Created: 2026-12-25 04:41:31 +08:00
 module
 
 public import CatLib.TensorCategory.DavydovYetter.AbsoluteExt
-public import Mathlib.Algebra.Homology.DerivedCategory.Ext.MapBijective
+public import CatLib.CategoryTheory.Homological.ExtAdjunction
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 /-! # Ordinary Ext in an equivalent model of the relative center
@@ -29,7 +29,7 @@ variable (k : Type*) [CommRing k] [MonoidalCategory C] [F.Monoidal]
   [Abelian D] [MonoidalPreadditive D] [Linear k D] [MonoidalLinear k D]
   [LeftRigidCategory C] [RigidCategory D]
   (p : HopfDouble.Relative F) (ss : ∀ V : D, IsFiniteSemisimple V)
-  {M : Type*} [Category* M] [Abelian M] [Linear k M] [EnoughProjectives M] [HasExt.{w} M]
+  {M : Type*} [Category* M] [Abelian M] [Linear k M] [HasExt.{w} M]
   (e : M ≌ RelativeCenter F) [e.functor.Additive] [e.functor.Linear k]
   (X Y Z : M) (m n : ℕ)
 local notation "E" => CategoryTheory.Equivalence.functor e
@@ -38,11 +38,11 @@ local notation "H" => fun X Y n => HomologicalComplex.homology (complex k p (Cat
 /-- A linear presentation of the relative center computes DY cohomology
 over a semisimple target using ordinary Ext in the presenting category. -/
 def modelExtEquiv : H X Y n ≃ₗ[k] Ext.{w} X Y n := by
-  have : EnoughProjectives (RelativeCenter F) := e.enoughProjectives_iff.mp inferInstance
+  have : EnoughProjectives (RelativeCenter F) :=
+    enoughProjectives_of_semisimple (projective_of_semisimple ss) p.adjunction
   have : HasExt.{v} (RelativeCenter F) := hasExt_of_enoughProjectives _
   exact (ordinaryExtEquiv k p ((E).obj X) ((E).obj Y) n ss).trans
-    (LinearEquiv.ofBijective ((E).mapExtLinearMap k X Y n)
-      ((E).mapExt_bijective_of_preservesProjectiveObjects X Y n)).symm
+    (e.mapExtLinearEquiv k X Y n).symm
 
 section
 variable [HasExt.{v} (RelativeCenter F)]
@@ -50,8 +50,7 @@ variable [HasExt.{v} (RelativeCenter F)]
 theorem map_modelExtEquiv (x : H X Y n) :
     Ext.mapExactFunctor.{w,v} (E) (modelExtEquiv k p ss e X Y n x) =
       toExt k p ((E).obj X) ((E).obj Y) n x := by
-  let l := LinearEquiv.ofBijective ((E).mapExtLinearMap k X Y n)
-    ((E).mapExt_bijective_of_preservesProjectiveObjects X Y n)
+  let l := e.mapExtLinearEquiv k X Y n
   exact l.apply_symm_apply (toExt k p ((E).obj X) ((E).obj Y) n x)
 
 end
@@ -60,11 +59,11 @@ theorem modelExtEquiv_yoneda (x : H X Y m) (y : H Y Z n) :
     modelExtEquiv k p ss e X Z (m+n)
       (yoneda k p ((E).obj X) ((E).obj Y) ((E).obj Z) m n x y) =
       (modelExtEquiv k p ss e X Y m x).comp (modelExtEquiv k p ss e Y Z n y) rfl := by
-  have : EnoughProjectives (RelativeCenter F) := e.enoughProjectives_iff.mp inferInstance
+  have : EnoughProjectives (RelativeCenter F) :=
+    enoughProjectives_of_semisimple (projective_of_semisimple ss) p.adjunction
   have : HasExt.{v} (RelativeCenter F) := hasExt_of_enoughProjectives _
-  apply ((E).mapExt_bijective_of_preservesProjectiveObjects X Z (m+n)).injective
-  rw [CategoryTheory.Functor.mapExtAddHom_apply, CategoryTheory.Functor.mapExtAddHom_apply,
-    map_modelExtEquiv, Ext.mapExactFunctor_comp, map_modelExtEquiv, map_modelExtEquiv]
+  apply (e.mapExtLinearEquiv k X Z (m+n)).injective
+  simp only [Equivalence.mapExtLinearEquiv_apply, map_modelExtEquiv, Ext.mapExactFunctor_comp]
   exact toExt_yoneda k p ((E).obj X) ((E).obj Y) ((E).obj Z) m n x y
 
 /-- A family of Ext identifications preserving every Yoneda product. -/

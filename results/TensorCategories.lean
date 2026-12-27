@@ -5,6 +5,8 @@ Created: 2026-12-10 18:15:31 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Monoidal.FreeRigid.IsotopyClasses
+
 public import CatLib.TensorCategory.Distinguished.QuadrupleDual
 public import CatLib.CategoryTheory.Monoidal.InvertibleClasses
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification
@@ -117,3 +119,7 @@ laws for structures already in scope.
 #check CatLib.Radford.socleCrossing
 #check CatLib.Radford.quadrupleDual_conjugation
 #check CatLib.Radford.doubleLeftDual_conjugation
+
+-- Planar diagrams of the free rigid category
+#check CatLib.Autonomous.Diagram.isotopyEquivHom
+#check CatLib.Autonomous.Diagram.read_tensor

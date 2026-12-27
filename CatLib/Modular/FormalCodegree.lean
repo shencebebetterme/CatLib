@@ -57,9 +57,8 @@ theorem normalized_modular_unitary {z : ℂ} (hz : z ^ 2 = ∑ i : L, d i ^ 2) :
 theorem modular_sMatrix_conjTranspose_mul :
     (r.sMatrix ℂ)ᴴ * r.sMatrix ℂ = ((D : ℝ) : ℂ) • (1 : Matrix L L ℂ) := by
   let z : ℂ := ‖ribbonGaussSum r‖
-  have nz : z ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (gaussSum_ne_zero r hm))
-  have mass : z ^ 2 = ∑ i : L, d i ^ 2 := by
-    rw [← gaussSum_mul_conj r hm, Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.ofReal_pow]
+  have nz : z ≠ 0 := gaussSum_norm_ne_zero r hm
+  have mass : z ^ 2 = ∑ i : L, d i ^ 2 := gaussSum_norm_sq r hm
   have hz : ((D : ℝ) : ℂ) = z ^ 2 := by
     rw [mass, Complex.ofReal_sum]
     exact Finset.sum_congr rfl fun i _ => by

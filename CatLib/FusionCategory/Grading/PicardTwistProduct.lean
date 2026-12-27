@@ -79,14 +79,16 @@ local notation "S" a => F.obj (Discrete.mk a)
 local notation "Act" a => Functor.obj (BraidedAut.action D) (Discrete.mk a)
 local notation "L" => Discrete.monoidalFunctor ι ⋙ D
 
-/-- A prescribed action lifts through any simultaneous normalization of
-the Picard sectors, with the original tensorator. -/
-theorem IsSectorMultiplication.exists_twist (s : IsSectorMultiplication nd F ι P)
+/-- Retain the chosen normalization of every component, hence the
+specific neutral charge in the conclusion. -/
+theorem normalizedCharge_twist
+    (J : ∀ g, BimoduleCategoryEquivalence C C (P.piece g).carrier (S (ι g)).fusionBimodule.carrier)
+    (p : ∀ g h, (P.product g h).IsProductMap (restrictedTensor nd F ι g h)
+      (J g) (J h) (J (g*h)))
     (w : letI := monoidal k C nd
          letI := boundaryMonoidal k C nd
          MonoidallyIsomorphic (F ⋙ (boundaryEquivalence k C nd).functor) D) :
-    ∃ b : P.NeutralCharge, b.Positive ∧ Nonempty (b.Twist L) := by
-  obtain ⟨J,p⟩ := s
+    Nonempty ((normalizedCharge J p).Twist L) := by
   obtain ⟨t,ht,r⟩ := exists_sectorCrossing.{u,u+1} nd F D w
   let q (g : G) := twistedCharge.{u,u+1} (S g) (t g)
   have prod (g h i : G) (e : i = g*h)
@@ -102,10 +104,10 @@ theorem IsSectorMultiplication.exists_twist (s : IsSectorMultiplication nd F ι 
     dsimp only
     erw [show Discrete.eqToHom (rfl : g*h = g*h) = 𝟙 _ from rfl,D.map_id,Category.comp_id]
     exact r g h X m n
-  refine ⟨normalizedCharge J p, fun g => through_action.{u,u+1} (J g), ⟨{
+  refine ⟨{
     charge := fun g => (q (ι g)).pull (J g).functor.toFunctor
       (J g).toEquivalence.fullyFaithfulFunctor
-    product := ?_ }⟩⟩
+    product := ?_ }⟩
   intro g h X m n
   let u := (actionMul L (Discrete.mk g) (Discrete.mk h)).hom.app X
   let Q := q (ι (g*h))
@@ -127,6 +129,16 @@ theorem IsSectorMultiplication.exists_twist (s : IsSectorMultiplication nd F ι 
     rfl
   · rw [Category.assoc]
     exact prod _ _ _ (map_mul ι g h) X _ _
+
+/-- A prescribed action lifts through any simultaneous normalization of
+the Picard sectors, with the original tensorator. -/
+theorem IsSectorMultiplication.exists_twist (s : IsSectorMultiplication nd F ι P)
+    (w : letI := monoidal k C nd
+         letI := boundaryMonoidal k C nd
+         MonoidallyIsomorphic (F ⋙ (boundaryEquivalence k C nd).functor) D) :
+    ∃ b : P.NeutralCharge, b.Positive ∧ Nonempty (b.Twist L) := by
+  obtain ⟨J,p⟩ := s
+  exact ⟨normalizedCharge J p,fun g => through_action.{u,u+1} (J g),normalizedCharge_twist D J p w⟩
 
 end PicardModule
 namespace BraidedAutEquivClass.LiftClasses

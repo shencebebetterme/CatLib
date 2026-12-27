@@ -1,4 +1,8 @@
 /-
+Copyright 2026 Anthropic PBC. Apache-2.0.
+Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
+-/
+/-
 Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-27 17:35:14 +08:00

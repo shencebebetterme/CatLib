@@ -36,10 +36,7 @@ theorem represents_iff (m : Model) (e : Fin 4 ≃ SimpleClass C) :
 theorem unique_of_represents (e : Fin 4 ≃ SimpleClass C) {m : Model} (hm : m.Represents C) :
     ∃! n : Model, n.Represents C := by
   refine ⟨m,hm,fun n hn => ?_⟩
-  obtain ⟨p,hp⟩ := (m.represents_iff e).mp hm
-  obtain ⟨q,hq⟩ := (n.represents_iff e).mp hn
-  apply eq_of_table_isomorphic
-  refine ⟨q.trans p.symm,fun i j k => ?_⟩
-  simpa using (hq i j k).trans (by simpa using (hp (p.symm (q i)) (p.symm (q j)) (p.symm (q k))).symm)
+  exact eq_of_table_isomorphic (FusionTable.Relabels.trans ((n.represents_iff e).mp hn)
+    (FusionTable.Relabels.symm ((m.represents_iff e).mp hm)))
 
 end CatLib.RankFour.Model

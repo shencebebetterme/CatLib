@@ -54,63 +54,23 @@ variable (X X' Y Y' : C)
 
 /-- Sliding `f` through the coevaluation `𝟙 ⟶ X ⊗ X'` turns it into its right mate. -/
 theorem coevaluation_rightMate [ExactPairing X X'] [ExactPairing Y Y'] (f : X ⟶ Y) :
-    η_ Y Y' ≫ Y ◁ rightMate X X' Y Y' f = η_ X X' ≫ f ▷ X' := by
-  dsimp only [rightMate]
-  calc
-    _ = 𝟙 _ ⊗≫ (η_ Y Y' ▷ 𝟙_ C ≫ (Y ⊗ Y') ◁ η_ X X') ⊗≫ Y ◁ Y' ◁ f ▷ X' ⊗≫
-          Y ◁ ε_ Y Y' ▷ X' ⊗≫ 𝟙 _ := by
-      monoidal
-    _ = η_ X X' ⊗≫ (η_ Y Y' ▷ (X ⊗ X') ≫ (Y ⊗ Y') ◁ f ▷ X') ⊗≫ Y ◁ ε_ Y Y' ▷ X' ⊗≫ 𝟙 _ := by
-      rw [← whisker_exchange]; monoidal
-    _ = η_ X X' ⊗≫ f ▷ X' ⊗≫ (η_ Y Y' ▷ Y ⊗≫ Y ◁ ε_ Y Y') ▷ X' ⊗≫ 𝟙 _ := by
-      rw [← whisker_exchange]; monoidal
-    _ = _ := by
-      rw [ExactPairing.evaluation_coevaluation'']; monoidal
+    η_ Y Y' ≫ Y ◁ rightMate X X' Y Y' f = η_ X X' ≫ f ▷ X' :=
+  @coevaluation_comp_rightAdjointMate C _ _ X Y ⟨X'⟩ ⟨Y'⟩ f
 
 /-- Sliding `f` through the evaluation `Y' ⊗ Y ⟶ 𝟙` turns it into its right mate. -/
 theorem rightMate_evaluation [ExactPairing X X'] [ExactPairing Y Y'] (f : X ⟶ Y) :
-    rightMate X X' Y Y' f ▷ X ≫ ε_ X X' = Y' ◁ f ≫ ε_ Y Y' := by
-  dsimp only [rightMate]
-  calc
-    _ = 𝟙 _ ⊗≫ Y' ◁ η_ X X' ▷ X ⊗≫ Y' ◁ f ▷ X' ▷ X ⊗≫
-          (ε_ Y Y' ▷ (X' ⊗ X) ≫ 𝟙_ C ◁ ε_ X X') ⊗≫ 𝟙 _ := by
-      monoidal
-    _ = 𝟙 _ ⊗≫ Y' ◁ η_ X X' ▷ X ⊗≫ Y' ◁ (f ▷ (X' ⊗ X) ≫ Y ◁ ε_ X X') ⊗≫ ε_ Y Y' := by
-      rw [← whisker_exchange]; monoidal
-    _ = 𝟙 _ ⊗≫ Y' ◁ (η_ X X' ▷ X ⊗≫ X ◁ ε_ X X') ⊗≫ Y' ◁ f ⊗≫ ε_ Y Y' := by
-      rw [← whisker_exchange]; monoidal
-    _ = _ := by
-      rw [ExactPairing.evaluation_coevaluation'']; monoidal
+    rightMate X X' Y Y' f ▷ X ≫ ε_ X X' = Y' ◁ f ≫ ε_ Y Y' :=
+  @rightAdjointMate_comp_evaluation C _ _ X Y ⟨X'⟩ ⟨Y'⟩ f
 
 /-- Sliding `f` through the coevaluation `𝟙 ⟶ X' ⊗ X` turns it into its left mate. -/
 theorem coevaluation_leftMate [ExactPairing X' X] [ExactPairing Y' Y] (f : X ⟶ Y) :
-    η_ Y' Y ≫ leftMate X X' Y Y' f ▷ Y = η_ X' X ≫ X' ◁ f := by
-  dsimp only [leftMate]
-  calc
-    _ = 𝟙 _ ⊗≫ (𝟙_ C ◁ η_ Y' Y ≫ η_ X' X ▷ (Y' ⊗ Y)) ⊗≫ (X' ◁ f) ▷ Y' ▷ Y ⊗≫
-          X' ◁ ε_ Y' Y ▷ Y ⊗≫ 𝟙 _ := by
-      monoidal
-    _ = η_ X' X ⊗≫ ((X' ⊗ X) ◁ η_ Y' Y ≫ (X' ◁ f) ▷ (Y' ⊗ Y)) ⊗≫ X' ◁ ε_ Y' Y ▷ Y ⊗≫ 𝟙 _ := by
-      rw [whisker_exchange]; monoidal
-    _ = η_ X' X ⊗≫ X' ◁ f ⊗≫ X' ◁ (Y ◁ η_ Y' Y ⊗≫ ε_ Y' Y ▷ Y) ⊗≫ 𝟙 _ := by
-      rw [whisker_exchange]; monoidal
-    _ = _ := by
-      rw [ExactPairing.coevaluation_evaluation'']; monoidal
+    η_ Y' Y ≫ leftMate X X' Y Y' f ▷ Y = η_ X' X ≫ X' ◁ f :=
+  @coevaluation_comp_leftAdjointMate C _ _ X Y ⟨X'⟩ ⟨Y'⟩ f
 
 /-- Sliding `f` through the evaluation `Y ⊗ Y' ⟶ 𝟙` turns it into its left mate. -/
 theorem leftMate_evaluation [ExactPairing X' X] [ExactPairing Y' Y] (f : X ⟶ Y) :
-    X ◁ leftMate X X' Y Y' f ≫ ε_ X' X = f ▷ Y' ≫ ε_ Y' Y := by
-  dsimp only [leftMate]
-  calc
-    _ = 𝟙 _ ⊗≫ X ◁ η_ X' X ▷ Y' ⊗≫ X ◁ X' ◁ f ▷ Y' ⊗≫
-          ((X ⊗ X') ◁ ε_ Y' Y ≫ ε_ X' X ▷ 𝟙_ C) ⊗≫ 𝟙 _ := by
-      monoidal
-    _ = 𝟙 _ ⊗≫ X ◁ η_ X' X ▷ Y' ⊗≫ ((X ⊗ X') ◁ f ≫ ε_ X' X ▷ Y) ▷ Y' ⊗≫ ε_ Y' Y := by
-      rw [whisker_exchange]; monoidal
-    _ = 𝟙 _ ⊗≫ (X ◁ η_ X' X ⊗≫ ε_ X' X ▷ X) ▷ Y' ⊗≫ f ▷ Y' ⊗≫ ε_ Y' Y := by
-      rw [whisker_exchange]; monoidal
-    _ = _ := by
-      rw [ExactPairing.coevaluation_evaluation'']; monoidal
+    X ◁ leftMate X X' Y Y' f ≫ ε_ X' X = f ▷ Y' ≫ ε_ Y' Y :=
+  @leftAdjointMate_comp_evaluation C _ _ X Y ⟨X'⟩ ⟨Y'⟩ f
 
 end
 

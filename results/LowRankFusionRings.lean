@@ -5,6 +5,8 @@ Created: 2026-12-09 16:58:32 +08:00
 -/
 module
 
+public import CatLib.Classification.Modular.WZW
+
 public import CatLib.Classification.RankTwo.MainTheorem
 public import CatLib.Classification.RankThree.MainTheorem
 public import CatLib.Classification.RankThree.Consequences
@@ -111,3 +113,39 @@ from bounds that require membership in a particular list of tables.
 #check CatLib.RankSix.rank_three_subring_count
 #check CatLib.RankSix.rank_three_subring_types
 #check CatLib.RankSix.rank_three_incidence
+
+/-! ## Prime modular categories in ranks two through five
+
+A prime complex modular category in this range categorifies a unique
+entry of the rank-two to rank-five catalogs. Its rank, number of
+invertible simples and number of self-dual simples determine the
+based ring.
+-/
+
+#check CatLib.categoryFusionSystem
+#check CatLib.categorification_iff_relabels
+#check CatLib.FusionRulesEquiv.nonempty_iff_relabels
+#check ModularData.IsPremodularData.dim_sq_and_twist_sq_of_isUnit_det
+#check CatLib.PrimeModularRule.card
+#check CatLib.PrimeModularRule.eq_of_relabels
+#check CatLib.FusionCenter.premodularData
+#check CatLib.FusionCenter.congruenceData
+#check CatLib.RibbonStructure.isPrimeModular_iff
+#check ModularData.IsCongruenceData.isStandardRule
+#check CatLib.RibbonStructure.IsPrimeModular.grothendieck_ring_classification
+#check CatLib.RibbonStructure.IsPrimeModular.fusionRulesEquiv_iff_signature
+
+-- Rank factors, the rank-four test and the twelve actual WZW models.
+#check CatLib.ClosedSimpleClasses.rank_factors
+#check CatLib.RibbonStructure.isPrimeModular_of_prime_rank
+#check CatLib.RibbonStructure.isPrimeModular_of_rank_four
+#check CatLib.WZW.EvenOrthogonalEight.levelOne
+#check CatLib.WZW.SpecialLinearThree.integral_mem
+#check CatLib.WZW.SpecialLinearThree.integral_table
+#check CatLib.WZW.SpecialLinearThree.integral_prime
+#check CatLib.PrimeModularRule.model
+#check CatLib.PrimeModularRule.Model.rank
+#check CatLib.PrimeModularRule.Model.unique
+#check CatLib.PrimeModularRule.model_pointed
+#check CatLib.PrimeModularRule.model_weaklyIntegral
+#check CatLib.RibbonStructure.IsPrimeModular.wzw_classification

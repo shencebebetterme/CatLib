@@ -15,7 +15,7 @@ public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 
 For `q = exp (2 π i / l)` with `l ≥ 3` the Hecke algebra on `n` strands acts on the functions on
 the bead paths of length `n`: a generator exchanges the moves at two neighbouring steps with the
-coefficients of `Canon.Lemmas.Hecke.Wenzl.Coeff`. The relations hold since the span of the paths
+coefficients of `CatLib.BraidGroup.Hecke.Wenzl.Coeff`. The relations hold since the span of the paths
 is stable under the exchange operators on all words of residues, and the matrices of the
 generators are unitary.
 

@@ -9,7 +9,7 @@ public import Mathlib.CategoryTheory.Abelian.Basic
 public import Mathlib.CategoryTheory.Monoidal.Action.End
 public import Mathlib.CategoryTheory.Monoidal.Action.Opposites
 public import Mathlib.CategoryTheory.Monoidal.Linear
-public import Mathlib.CategoryTheory.Monoidal.Rigid.Functor
+public import CatLib.CategoryTheory.Monoidal.Duality.MonoidalFunctors
 public import Mathlib.CategoryTheory.Monoidal.Transport
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
@@ -26,6 +26,8 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 
 namespace MonoidalCategory
 
+attribute [local instance] leftDualMonoidal rightDualMonoidal
+
 section Opposite
 
 attribute [local instance] endofunctorMonoidalCategory
@@ -35,33 +37,27 @@ variable (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C] (M : Type u₂
 /-- The *opposite module category* of a right `C`-module category `M`: `Mᵒᵖ` with the left action
 `X ⊙ₗ op m := op (m ⊙ᵣ ᘁX)`, through the left dual functor `C ⥤ (Cᵒᵖ)ᴹᵒᵖ`. Its associativity
 constraint comes from the canonical isomorphisms `ᘁ(X ⊗ Y) ≅ ᘁY ⊗ ᘁX` (Mathlib's
-`leftDualTensorIso`): the tensorator of the monoidal structure on the left dual functor is pinned to
-them by `hμ` (the unit constraint is then determined by unitality). The
-`Functor.Monoidal` instance built from `leftDualTensorIso` is not yet in Mathlib.
+`leftDualTensorIso`), with the monoidal structure supplied by `leftDualMonoidal`.
 
 See more: Etingof–Nikshych–Ostrik, Fusion categories and homotopy theory, §2.9, unnumbered (prose).
 Catalogue: rt-def-opposite-module-category. -/
 @[instance_reducible]
-def MonoidalRightAction.leftActionOnOpposite [LeftRigidCategory C] [(leftDualFunctor C).Monoidal]
-    [MonoidalRightAction C M]
-    (_hμ : ∀ X Y : C,
-      Functor.LaxMonoidal.μ (leftDualFunctor C) X Y = (leftDualTensorIso X Y).hom.op.mop) :
+def MonoidalRightAction.leftActionOnOpposite [LeftRigidCategory C]
+    [MonoidalRightAction C M] :
     MonoidalLeftAction C Mᵒᵖ :=
   letI := MonoidalRightAction.oppositeRightAction (C := C) (D := M)
   letI := MonoidalLeftAction.monoidalOppositeLeftAction (C := Cᵒᵖ) (D := Mᵒᵖ)
   actionOfMonoidalFunctorToEndofunctorMop (leftDualFunctor C ⋙ curriedActionMop (Cᵒᵖ)ᴹᵒᵖ Mᵒᵖ)
 
 /-- The *opposite module category* of a left `C`-module category `N`: `Nᵒᵖ` with the right action
-`op n ⊙ᵣ X := op (Xᘁ ⊙ₗ n)`, through the right dual functor, whose tensorator is pinned by `hμ` to
+`op n ⊙ᵣ X := op (Xᘁ ⊙ₗ n)`, through `rightDualMonoidal`, whose tensorator is given by
 the canonical isomorphisms `(X ⊗ Y)ᘁ ≅ Yᘁ ⊗ Xᘁ` (Mathlib's `rightDualTensorIso`).
 
 See more: Etingof–Nikshych–Ostrik, Fusion categories and homotopy theory, §2.9, unnumbered (prose).
 Catalogue: rt-def-opposite-module-category. -/
 @[instance_reducible]
 def MonoidalLeftAction.rightActionOnOpposite [RightRigidCategory C]
-    [(rightDualFunctor C).Monoidal] [MonoidalLeftAction C M]
-    (_hμ : ∀ X Y : C,
-      Functor.LaxMonoidal.μ (rightDualFunctor C) X Y = (rightDualTensorIso X Y).hom.op.mop) :
+    [MonoidalLeftAction C M] :
     MonoidalRightAction C Mᵒᵖ :=
   letI := MonoidalLeftAction.oppositeLeftAction (C := C) (D := M)
   letI := MonoidalRightAction.monoidalOppositeRightAction (C := Cᵒᵖ) (D := Mᵒᵖ)
@@ -77,6 +73,7 @@ variable (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C] (D : Type u₃
 
 namespace MonoidalCategory
 
+attribute [local instance] leftDualMonoidal rightDualMonoidal in
 open BimoduleAction in
 /-- The *opposite bimodule category*: for a `(C, D)`-bimodule `M`, `Mᵒᵖ` is a `(D, C)`-bimodule,
 with the left `D`-action `d ⊙ₗ op m = op (m ⊙ᵣ ᘁd)` of `leftActionOnOpposite`, the right
@@ -88,18 +85,14 @@ is the opposite of `M`'s pentagon against `αᵣ` (resp. `αₗ`), and likewise 
 See more: Etingof–Nikshych–Ostrik, Fusion categories and homotopy theory, §2.9, unnumbered (prose).
 Catalogue: rt-def-opposite-module-category. -/
 @[instance_reducible]
-def BimoduleAction.opposite [RightRigidCategory C] [(rightDualFunctor C).Monoidal]
-    [LeftRigidCategory D] [(leftDualFunctor D).Monoidal] [MonoidalLeftAction C M]
-    [MonoidalRightAction D M] [BimoduleAction C D M]
-    (hμD : ∀ X Y : D,
-      Functor.LaxMonoidal.μ (leftDualFunctor D) X Y = (leftDualTensorIso X Y).hom.op.mop)
-    (hμC : ∀ X Y : C,
-      Functor.LaxMonoidal.μ (rightDualFunctor C) X Y = (rightDualTensorIso X Y).hom.op.mop) :
-    letI := MonoidalRightAction.leftActionOnOpposite D M hμD
-    letI := MonoidalLeftAction.rightActionOnOpposite C M hμC
+def BimoduleAction.opposite [RightRigidCategory C]
+    [LeftRigidCategory D] [MonoidalLeftAction C M]
+    [MonoidalRightAction D M] [BimoduleAction C D M] :
+    letI := MonoidalRightAction.leftActionOnOpposite D M
+    letI := MonoidalLeftAction.rightActionOnOpposite C M
     BimoduleAction D C Mᵒᵖ :=
-  letI := MonoidalRightAction.leftActionOnOpposite D M hμD
-  letI := MonoidalLeftAction.rightActionOnOpposite C M hμC
+  letI := MonoidalRightAction.leftActionOnOpposite D M
+  letI := MonoidalLeftAction.rightActionOnOpposite C M
   { middleAssoc d m c := (middleAssoc (cᘁ : C) m.unop (ᘁd : D)).op
     middleAssoc_naturality_left f m c :=
       Quiver.Hom.unop_inj (middleAssoc_naturality_right (cᘁ : C) m.unop (ᘁf)).symm

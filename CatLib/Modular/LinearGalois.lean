@@ -56,10 +56,8 @@ theorem ribbon_galois_normalized_twists {γ : ℂ} (root : γ^3 = ξ)
     (σ : ℂ ≃+* ℂ) (π : Equiv.Perm L)
     (move : ∀ i j, σ (S i j / d i) = S (π i) j / d (π i)) (i : L) :
     σ (σ (t i / γ)) = t (π i) / γ := by
-  have sqD : δ ^ 2 = D := by
-    rw [← Complex.ofReal_pow, ← Complex.normSq_eq_norm_sq, ← Complex.mul_conj,
-      gaussSum_mul_conj r hm]
-  have nz : δ ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (gaussSum_ne_zero r hm))
+  have sqD : δ ^ 2 = D := gaussSum_norm_sq r hm
+  have nz : δ ≠ 0 := gaussSum_norm_ne_zero r hm
   have gn : γ ≠ 0 := by
     intro e
     have h := multiplicativeCentralCharge_norm r hm

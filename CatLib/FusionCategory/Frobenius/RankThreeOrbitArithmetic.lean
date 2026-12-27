@@ -118,7 +118,7 @@ theorem rankThreeArithmetic (a : Model) (w : Fin 3 → ℝ) (p : Fin 3 → ℕ)
     exact (((isIntegral_one.add ((integ 1).pow 2)).add ((integ 2).pow 2)).pow 2).mul
       (cubicInverse _ _ (integ 1) (integ 2) _ _ hu hv xx xy yy)
   | pointed =>
-    norm_num [table,pointedTable,Fin.sum_univ_three,unit,base] at xx xy yy hu hv
+    norm_num [table,pointedTable, FusionTable.ofAdd,Fin.sum_univ_three,unit,base] at xx xy yy hu hv
     have ab : w 1 = w 2 := by nlinarith [pos 1,pos 2]
     have wa : w 1 = 1 := by nlinarith [pos 1]
     have wb := ab.symm.trans wa

@@ -10,10 +10,12 @@ import CatLib.TQFT.ClassifyingSpace
 open Topology CatLib.FiniteGauge
 
 variable {G X : Type*} [Group G] [Finite G] [TopologicalSpace X]
-  (hX : IsEilenbergMacLaneOne G X) (d : ℕ) (M : Type*) [TopologicalSpace M] [CompactSpace M]
+  (hX : CatLib.IsEilenbergMacLaneOne G X) (d : ℕ) (M : Type*) [TopologicalSpace M] [CompactSpace M]
   [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin d)) M]
 
 include hX
+
+example : IsPiFiniteOfLevel 1 X := hX.isPiFiniteOfLevel
 
 example : IsPiFiniteOfLevel 1 C(M, X) :=
   ((classifyingSpace_isUntwistedDijkgraafWitten G X hX ℂ).1 d M).1

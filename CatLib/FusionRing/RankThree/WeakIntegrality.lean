@@ -200,6 +200,6 @@ theorem pointed_globalFPDim : pointedTable.globalFPDim = 3 := by
     · intro i
       norm_num
     · intro i j
-      simp [pointedTable]
+      simp [pointedTable, FusionTable.ofAdd]
   simp [FusionTable.globalFPDim, hd.fpDim_eq]
 end CatLib.RankThree

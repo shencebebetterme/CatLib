@@ -95,16 +95,55 @@ def extend₂Hom (a : T.restrict₂ F ⟶ T.restrict₂ G) : F ⟶ G where
   change (T.extendFirst hF hG a ((J).obj y)).app ((J).obj x) = _
   simp [extendFirst, extendSecond]
 
+/-- A family of objects detects transformations of right exact linear functors.
+Both ordinary and balanced exterior products have this property. -/
+abbrev DetectsTransformations (k : Type*) [Field k] (A : Type*) [Category* A]
+    [Abelian A] [Linear k A] {P X : Type*} [Category* P] [Abelian P] [Linear k P]
+    (u : X → P) : Prop :=
+  ∀ {F G : P ⥤ A}, rightExactLinear k P A F → rightExactLinear k P A G →
+    ∀ {a b : F ⟶ G}, (∀ x, a.app (u x) = b.app (u x)) → a = b
+
+section Detection
+variable {X : Type*} {u : X → P} (test : DetectsTransformations k A u)
+include test
+
 include hF hG in
-theorem hom₂_ext {a b : F ⟶ G}
-    (eq : ∀ x y, (a.app ((J).obj x)).app ((J).obj y) = (b.app ((J).obj x)).app ((J).obj y)) : a = b := by
+theorem hom₂_ext_of_detects {a b : F ⟶ G}
+    (eq : ∀ x y, (a.app (u x)).app (u y) = (b.app (u x)).app (u y)) : a = b := by
   apply NatTrans.ext
   funext x
-  apply T.hom_ext (hF.1 x) (hG.1 x)
+  apply test (hF.1 x) (hG.1 x)
   intro y
-  let e := (evaluation P A).obj ((J).obj y)
-  have h : whiskerRight a e = whiskerRight b e := T.hom_ext (hF.2 _) (hG.2 _) (fun z => eq z y)
+  let e := (evaluation P A).obj (u y)
+  have h : whiskerRight a e = whiskerRight b e := test (hF.2 _) (hG.2 _) (fun z => eq z y)
   exact NatTrans.congr_app h x
+
+/-- A transformation of trifunctors is determined on exterior triples if its
+source and target are right exact and linear separately. -/
+theorem hom₃_ext_of_detects {S U : P ⥤ P ⥤ P ⥤ A}
+    (sb : ∀ x, IsRightExactBilinear (k := k) (S.obj x))
+    (ub : ∀ x, IsRightExactBilinear (k := k) (U.obj x))
+    (sl : ∀ y z, rex ((S ⋙ (evaluation P (P ⥤ A)).obj y) ⋙ (evaluation P A).obj z))
+    (ul : ∀ y z, rex ((U ⋙ (evaluation P (P ⥤ A)).obj y) ⋙ (evaluation P A).obj z))
+    {a b : S ⟶ U} (eq : ∀ x y z,
+      (((a.app (u x)).app (u y)).app (u z)) =
+      (((b.app (u x)).app (u y)).app (u z))) : a = b := by
+  apply NatTrans.ext
+  funext x
+  apply hom₂_ext_of_detects (sb x) (ub x) test
+  intro y z
+  let v := (evaluation P (P ⥤ A)).obj (u y)
+  let w := (evaluation P A).obj (u z)
+  have h : whiskerRight (whiskerRight a v) w = whiskerRight (whiskerRight b v) w :=
+    test (sl _ _) (ul _ _) (fun t => eq t y z)
+  exact NatTrans.congr_app h x
+
+end Detection
+
+include hF hG in
+theorem hom₂_ext {a b : F ⟶ G}
+    (eq : ∀ x y, (a.app ((J).obj x)).app ((J).obj y) = (b.app ((J).obj x)).app ((J).obj y)) : a = b :=
+  hom₂_ext_of_detects hF hG T.hom_ext eq
 
 include hF hG in
 /-- An isomorphism on exterior pairs uniquely determines an isomorphism on all pairs. -/
@@ -123,15 +162,7 @@ theorem hom₃_ext {S U : P ⥤ P ⥤ P ⥤ A}
     (ul : ∀ y z, rex ((U ⋙ (evaluation P (P ⥤ A)).obj y) ⋙ (evaluation P A).obj z))
     {a b : S ⟶ U} (eq : ∀ x y z,
       (((a.app ((J).obj x)).app ((J).obj y)).app ((J).obj z)) =
-      (((b.app ((J).obj x)).app ((J).obj y)).app ((J).obj z))) : a = b := by
-  apply NatTrans.ext
-  funext x
-  apply T.hom₂_ext (sb x) (ub x)
-  intro y z
-  let v := (evaluation P (P ⥤ A)).obj ((J).obj y)
-  let w := (evaluation P A).obj ((J).obj z)
-  have h : whiskerRight (whiskerRight a v) w = whiskerRight (whiskerRight b v) w :=
-    T.hom_ext (sl _ _) (ul _ _) (fun t => eq t y z)
-  exact NatTrans.congr_app h x
+      (((b.app ((J).obj x)).app ((J).obj y)).app ((J).obj z))) : a = b :=
+  hom₃_ext_of_detects T.hom_ext sb ub sl ul eq
 
 end CatLib.DeligneTensorProduct

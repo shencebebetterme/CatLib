@@ -14,6 +14,15 @@ namespace CatLib.TemperleyLieb
 
 open CategoryTheory
 
+/-- The positive Temperley–Lieb loop value at level k. -/
+noncomputable abbrev loopValue (k : ℕ) : ℂ := ((2 * Real.cos (Real.pi / ((k+2 : ℕ) : ℝ)) : ℝ) : ℂ)
+
+theorem loop_values (k : ℕ) :
+    (∀ l : ℕ, l < k + 1 → (Polynomial.Chebyshev.S ℂ l).eval (loopValue k) ≠ 0) ∧
+    (Polynomial.Chebyshev.S ℂ ((k + 1 : ℕ) : ℤ)).eval (loopValue k) = 0 :=
+  ⟨fun l hl => ChebyshevValues.eval_S_complex_ne_zero (k+2) l (by omega),
+    eval_S_two_mul_cos_pi_div_eq_zero (k+2) (by omega)⟩
+
 /-- At level `k` the Jones–Wenzl objects label the simples, and tensor products in the
 semisimplification have the truncated Clebsch–Gordan multiplicities. -/
 theorem su2_level_k_fusion_rules (k : ℕ) (hk : 1 ≤ k) (δ : ℂ)
@@ -45,12 +54,7 @@ theorem su2_level_k_fusion_rules (k : ℕ) (hk : 1 ≤ k) (δ : ℂ)
   have hcast : (k : ℝ) + 2 = ((k + 2 : ℕ) : ℝ) := by push_cast; rfl
   rw [hcast] at hδ
   subst hδ
-  have hΔ : ∀ l : ℕ, l < k + 1 → (Polynomial.Chebyshev.S ℂ l).eval
-      ((2 * Real.cos (Real.pi / ((k + 2 : ℕ) : ℝ)) : ℝ) : ℂ) ≠ 0 := fun l hl =>
-    ChebyshevValues.eval_S_complex_ne_zero (k + 2) l (by omega)
-  have hs : (Polynomial.Chebyshev.S ℂ ((k + 1 : ℕ) : ℤ)).eval
-      ((2 * Real.cos (Real.pi / ((k + 2 : ℕ) : ℝ)) : ℝ) : ℂ) = 0 :=
-    eval_S_two_mul_cos_pi_div_eq_zero (k + 2) (by omega)
+  obtain ⟨hΔ,hs⟩ := loop_values k
   obtain ⟨h1, h2, h3, h4⟩ := semisimple_karoubiQuotient ℂ _ (k + 1) hΔ hs
   obtain ⟨o, hsc, h0, hdec⟩ := karoubiQuotient_schur ℂ _ (k + 1) hΔ hs
   have hzero := isZero_functor_obj_jwKaroubi ℂ _ (k + 1) hΔ hs

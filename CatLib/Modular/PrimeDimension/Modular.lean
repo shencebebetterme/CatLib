@@ -69,9 +69,7 @@ theorem prime_data :
     exact (pivotalDimension_isIntegral ℂ _ _).pow 2
   · exact IsOfFinOrder.of_pow (root.symm ▸ centralCharge_torsion r hm)
       (by decide : (3:ℕ) ≠ 0)
-  · have g : (‖ribbonGaussSum r‖:ℂ)^2 = p := by
-      rw [← Complex.ofReal_pow,← Complex.normSq_eq_norm_sq,← Complex.mul_conj,
-        gaussSum_mul_conj r hm,dim]
+  · have g : (‖ribbonGaussSum r‖:ℂ)^2 = p := (gaussSum_norm_sq r hm).trans dim
     have ag : (∑ i, ((‖d i‖^2:ℝ):ℂ)*t i) = ribbonGaussSum r :=
       Finset.sum_congr rfl fun i _ => by rw [ribbonDimension_norm_sq,mul_comm]
     rw [ag,show 6=3*2 by decide,pow_mul,root,multiplicativeCentralCharge,div_pow,g,

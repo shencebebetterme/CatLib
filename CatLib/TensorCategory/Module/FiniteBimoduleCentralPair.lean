@@ -59,29 +59,18 @@ instance : M.centerRightMop.Monoidal := by unfold centerRightMop; infer_instance
 
 @[instance_reducible] def centerLeftBraided : letI := reverseBraiding (Center C)
                                              M.centerLeft.Braided := by
-  have b : letI := reverseBraiding (Center C)
-           (L).Braided := by
-    letI := reverseBraiding (Center (DualModuleCategory C M.carrier k))
-    letI : (L).Braided := DualModuleCategory.centerActionBraided k C M.carrier
-    exact PositiveAction.reverseBoth (L)
+  let b := PositiveAction.centerActionReverseSource k C M.carrier
   letI := reverseBraiding (Center C)
   letI : (L).Braided := b
   unfold centerLeft
   infer_instance
 
 @[instance_reducible] def centerRightMopBraided : letI := reverseBraiding (Center Dᴹᵒᵖ)
-                                                 M.centerRightMop.Braided := by
-  letI := reverseBraiding (Center Dᴹᵒᵖ)
-  letI := RelativeCenter.pushLiftBraided R
-  unfold centerRightMop
-  infer_instance
+                                                 M.centerRightMop.Braided :=
+  RelativeCenter.pushLiftBraided R
 
 instance : M.centerRight.Braided := by
-  have a : letI := reverseBraiding (Center Dᴹᵒᵖ)
-           (CenterOpposite.functor D).Braided := by
-    letI := reverseBraiding (Center D)
-    letI := CenterOpposite.braided (C := D)
-    exact PositiveAction.reverseBoth (CenterOpposite.functor D)
+  let a := PositiveAction.centerOppositeReverseTarget D
   letI := reverseBraiding (Center Dᴹᵒᵖ)
   letI : (CenterOpposite.functor D).Braided := a
   letI := M.centerRightMopBraided

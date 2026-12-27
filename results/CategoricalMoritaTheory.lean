@@ -5,6 +5,17 @@ Created: 2026-12-10 00:30:58 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Morita.RelativeEndExact
+public import CatLib.TensorCategory.Module.ActionEnd.OrbitReconstruction
+
+public import CatLib.TwoCategory.Modules.Relative.EndUniqueness
+
+public import CatLib.TensorCategory.Module.RelativeUniqueness
+
+public import CatLib.TwoCategory.Modules.Relative.EndGenerator
+
+public import CatLib.FusionCategory.Morita.PicardSpace
+
 public import CatLib.FusionCategory.Morita.PicardPairingAssoc
 public import CatLib.FusionCategory.Morita.PicardPairingUnit
 
@@ -471,3 +482,25 @@ intertwining both actions, `F(X·m·Y) ≅ X·F(m)·Y`. -/
 #check CatLib.PicardModule.positiveUnitIso
 #check CatLib.PicardModule.IsModuleProduct.lift_assoc
 #check CatLib.PicardModule.IsModuleProduct.lift_change
+
+-- Homotopy groups of the Picard space
+#check CatLib.PicardModule.fundamentalGroup
+#check CatLib.PicardModule.second
+#check CatLib.PicardModule.third
+#check CatLib.PicardModule.higher
+
+-- Projective generators for relative products
+#check CatLib.FiniteBimoduleCategory.IsFreeEnd.endTensor_projective
+#check CatLib.FiniteBimoduleCategory.IsFreeEnd.endTensor_separator
+
+-- Uniqueness as a monoidal category over the balanced functor
+#check CatLib.RelativeDeligneTensorProduct.compare_over
+
+-- Universal property of relative composition
+#check CatLib.FiniteBimoduleCategory.endTensorProduct
+#check CatLib.FiniteBimoduleCategory.endTensorProduct_compatible
+#check CatLib.FiniteBimoduleCategory.endTensorProduct_unique
+
+-- Exactness of endofunctors and reconstruction across the central blocks
+#check CatLib.FiniteBimoduleCategory.endTensorProduct_target_exact
+#check CatLib.ActionEnd.algebra_iso_iff

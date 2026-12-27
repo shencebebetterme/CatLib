@@ -255,7 +255,7 @@ theorem leftEnd_comp (X : modules hA) :
 
 /-- Left multiplication with the identity. -/
 theorem leftEnd_unit (X : modules hA) : leftEnd (CentralEnd.unit D) hA X = 𝟙 X :=
-  ModuleHom.ext' (fun g => actRight_obj_id (A.value X g)) fun g h =>
+  ModuleHom.ext' (fun g => D.actRight_obj_id (A.value X g)) fun g h =>
     (Cells.cell_passing_unit (A.action X g h)).trans (cell_id_nat g h).symm
 
 /-- The naturality of left multiplication with a composite. -/

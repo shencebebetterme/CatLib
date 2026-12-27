@@ -5,7 +5,7 @@ Created: 2026-12-27 16:49:12 +08:00
 -/
 module
 
-import CatLib.Models.SlTwo.ExtensionGraphIso
+import CatLib.Models.SlTwo.ExtensionRealization
 
 /-! # Regression tests for the spectral and categorical ADE theorems -/
 
@@ -60,3 +60,37 @@ example (A : Mon (SU2 10)) (ha : IsConnectedEtaleAlgebraObject ℂ A.X)
 #print axioms CatLib.SlTwo.SU2.Boson.graph
 #print axioms CatLib.SlTwo.SU2.extension_classification
 #print axioms CatLib.SlTwo.SU2.mon_iso_iff_graph_iso
+
+example {G : RootedGraph} (shape : ∃ p, G.IsADEAt p 8) :
+    ∃ A : Mon (SU2 6), IsSeparableAlgebraObject A.X ∧
+      Nat.card (SimpleClass (RightModules A.X)) = Fintype.card G.V := by
+  obtain ⟨A,sep,_,_,_,_,e,_⟩ :=
+    SU2.module_realization (k:=6) (by decide) shape (Or.inl (by decide)) (Or.inl (by decide))
+  exact ⟨A,sep,(Nat.card_congr e).trans Nat.card_eq_fintype_card⟩
+
+#print axioms CatLib.SlTwo.SU2.extension_realization
+#print axioms CatLib.SlTwo.SU2.module_realization
+#print axioms CatLib.SlTwo.SU2.module_equiv_iff_graph_iso
+
+example (A B : Mon (SU2 28)) (ha : IsConnectedEtaleAlgebraObject ℂ A.X)
+    (hb : IsConnectedEtaleAlgebraObject ℂ B.X)
+    (ra : Nat.card (SimpleClass (RightModules A.X)) = 8)
+    (rb : Nat.card (SimpleClass (RightModules B.X)) = 8) : Nonempty (A ≅ B) :=
+  SU2.mon_iso_of_module_rank ha hb (ra.trans rb.symm)
+
+example {M N : Type*}
+    [Category* M] [Abelian M] [Linear ℂ M] [FiniteAbelianCategory ℂ M]
+    [Category* N] [Abelian N] [Linear ℂ N] [FiniteAbelianCategory ℂ N]
+    [MonoidalLeftAction (SU2 16) M] [MonoidalLeftAction (SU2 16) N]
+    [LinearModuleCategory (SU2 16) M ℂ] [LinearModuleCategory (SU2 16) N ℂ]
+    [Nonempty (SimpleClass M)] [Nonempty (SimpleClass N)]
+    (ss : ∀ m : M, IsFiniteSemisimple m) (tt : ∀ n : N, IsFiniteSemisimple n)
+    (irr : IsIndecomposableSemisimpleAction (C:=SU2 16) (M:=M))
+    (jrr : IsIndecomposableSemisimpleAction (C:=SU2 16) (M:=N))
+    (a : Nat.card (SimpleClass M) = 7) (b : Nat.card (SimpleClass N) = 7) :
+    Nonempty (ModuleEquivalence (SU2 16) M N) :=
+  SU2.module_equiv_of_rank (by decide) ss irr tt jrr (a.trans b.symm)
+
+#print axioms CatLib.SlTwo.RecouplingData.spinHalf_recognition
+#print axioms CatLib.IsConnectedEtaleAlgebraObject.morita_iff_iso
+#print axioms CatLib.SlTwo.SU2.mon_iso_of_module_rank

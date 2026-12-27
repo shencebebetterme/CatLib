@@ -142,4 +142,12 @@ To work with objects, tensor products, or coherence maps, import the constructio
 
 To identify a new example by its fusion rules, use [`FusionTable.Realization.ofTable`](../CatLib/FusionCategory/Grothendieck/TableRealization.lean). Its inputs include a numbering of the simple classes and equality of the computed coefficients with the proposed table. It returns the category together with the basis-preserving identification of its Grothendieck ring.
 
+For a prime complex modular category of rank two through five, import
+[`CatLib.Classification.Modular.WZW`](../CatLib/Classification/Modular/WZW.lean).
+Given `h : r.IsPrimeModular ℂ` and the two rank bounds, `h.wzw_classification lo hi`
+returns a unique `a : PrimeModularRule` with a fusion-rule equivalence to `a.model.C`.
+The field `a.model.identification` identifies the simple basis with the corresponding
+table. [Client examples](../Tests/PrimeModularModels.lean) check the twelve categories,
+including the full subcategories used for the integral weights.
+
 </details>

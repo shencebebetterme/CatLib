@@ -5,6 +5,7 @@ Adapted for CatLib from quantum-topology 4934c65, R1166.
 module
 
 public import CatLib.TQFT.BundleMass
+public import CatLib.Topology.EilenbergMacLane
 public import Mathlib.LinearAlgebra.Pi
 
 @[expose] public section
@@ -18,19 +19,7 @@ reciprocal automorphism order, and compute the mass without assuming a CW model.
 
 open CatLib CatLib.FiniteGauge CategoryTheory Topology
 
-namespace Topology
-
-universe u v w
-
-/-- The topological space `X` is an Eilenberg–MacLane space of type `K(G, 1)` for the group `G`:
-it is path-connected, and at every base point `x` its fundamental group is isomorphic to `G`
-and its homotopy groups `π_n(X, x)` are trivial for all `n ≥ 2`.
-
-See more: afw-3-manifold-groups p.32
-Convention: the space is path-connected, which the source's standing conventions assume, and the conditions on the homotopy groups are imposed at every base point. -/
-def IsEilenbergMacLaneOne (G : Type*) [Group G] (X : Type*) [TopologicalSpace X] : Prop :=
-  PathConnectedSpace X ∧
-    ∀ x : X, Nonempty (FundamentalGroup X x ≃* G) ∧ ∀ n ≥ 2, Subsingleton (π_ n X x)
+namespace CatLib
 
 /-- A classifying space of a finite group has finite homotopy in degrees zero and one. -/
 theorem IsEilenbergMacLaneOne.isPiFiniteOfLevel {G : Type*} [Group G] [Finite G]
@@ -43,6 +32,12 @@ theorem IsEilenbergMacLaneOne.isPiFiniteOfLevel {G : Type*} [Group G] [Finite G]
     exact Finite.of_equiv G (HomotopyGroup.pi1EquivFundamentalGroup.trans θ.toEquiv).symm
   · have := (hX.2 x).2 i hi
     exact Finite.of_subsingleton
+
+end CatLib
+
+namespace Topology
+
+universe u v w
 
 /-- On a compact manifold, the mapping space is a finite 1-groupoid whose homotopy
 cardinality is the sum of reciprocal automorphism orders over principal bundles.

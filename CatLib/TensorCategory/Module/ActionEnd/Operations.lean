@@ -40,7 +40,7 @@ theorem induced_unit {B D : Type*} [Category* B] [Category* D] [MonoidalCategory
 
 open MonoidalOpposite DualModuleCategory TensorFunctor
 variable (k : Type*) [Field k] (C M : Type*) [Category* C] [Category* M]
-    [FiniteTensorCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
+    [FiniteMultitensorCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
     [LinearModuleCategory C M k] [FiniteAbelianCategory k M]
 attribute [local instance] exactLeft additiveRight
 local notation "D" => DualModuleCategory C M k

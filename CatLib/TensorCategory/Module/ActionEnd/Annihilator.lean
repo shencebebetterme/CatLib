@@ -19,7 +19,7 @@ set_option maxHeartbeats 900000
 set_option maxRecDepth 4096
 set_option backward.isDefEq.respectTransparency false
 
-variable {k : Type*} [Field k] {C M N : Type*} [Category* C] [FiniteTensorCategory k C]
+variable {k : Type*} [Field k] {C M N : Type*} [Category* C] [FiniteMultitensorCategory k C]
     [Category* M] [Abelian M] [Linear k M] [MonoidalLeftAction C M] [LinearModuleCategory C M k]
     [FiniteAbelianCategory k M]
     [Category* N] [Abelian N] [Linear k N] [MonoidalLeftAction C N] [LinearModuleCategory C N k]

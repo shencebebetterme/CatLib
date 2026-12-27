@@ -165,6 +165,14 @@ def swapLeft {i j : ι} {x y : D.hom i j} (z : D.EndUnit j) (f : x ⟶ y) :
   castSquare (D.tensor_unit x) (D.tensor_unit y) (D.interchange f z).symm
     (heq_obj (D.tensor_unit x) (D.tensor_unit y) (D.right_unit x y) f)
 
+/-- The left action preserves identities. -/
+theorem actLeft_obj_id {i j : ι} (x : D.hom i j) : (D.actLeft x).obj (𝟙 (D.unit j)) = 𝟙 x :=
+  (congrArg (castEnd (D.tensor_unit x)).obj ((D.left x).map_id _)).trans (castEnd_id _)
+
+/-- The right action preserves identities. -/
+theorem actRight_obj_id {i j : ι} (x : D.hom i j) : (D.actRight x).obj (𝟙 (D.unit i)) = 𝟙 x :=
+  (congrArg (castEnd (D.unit_tensor x)).obj ((D.right x).map_id _)).trans (castEnd_id _)
+
 /-- The left action of a composite is the composite of the left actions. -/
 theorem actLeft_comp {i j : ι} (x : D.hom i j) (z z' : D.EndUnit j) :
     (D.actLeft x).obj (z ≫ z') = (D.actLeft x).obj z ≫ (D.actLeft x).obj z' :=

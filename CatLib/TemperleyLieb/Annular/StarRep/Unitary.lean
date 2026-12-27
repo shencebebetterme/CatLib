@@ -5,7 +5,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 module
 
 public import CatLib.TemperleyLieb.Annular.StarRep.Corner
-public import Mathlib.Analysis.Normed.Operator.Extend
+public import CatLib.Analysis.DenseSpanIsometry
 
 @[expose] public section
 namespace CatLib
@@ -23,7 +23,7 @@ are unitarily isomorphic when the two vectors give the same state on the maps at
 
 ## Main results
 
-* `StarFamily.exists_linearIsometryEquiv_of_inner_eq`: unitary from equal inner products.
+* `LinearIsometryEquiv.exists_of_inner_eq`: unitary from equal inner products.
 * `StarFamily.exists_intertwiner_of_state_eq`: intertwining unitaries from equal states.
 -/
 
@@ -31,31 +31,6 @@ open scoped InnerProductSpace
 open Submodule
 
 namespace StarFamily
-
-/-- Two families of vectors with dense spans and the same inner products are carried to each
-other by a unitary. -/
-theorem exists_linearIsometryEquiv_of_inner_eq {J E F : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℂ E] [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
-    [CompleteSpace F] {v : J → E} {w : J → F}
-    (hv : (span ℂ (Set.range v)).topologicalClosure = ⊤)
-    (hw : (span ℂ (Set.range w)).topologicalClosure = ⊤)
-    (h : ∀ i j, ⟪v i, v j⟫_ℂ = ⟪w i, w j⟫_ℂ) : ∃ U : E ≃ₗᵢ[ℂ] F, ∀ j, U (v j) = w j := by
-  have hdv : DenseRange (Finsupp.linearCombination ℂ v) := by
-    rw [DenseRange, ← LinearMap.coe_range, Finsupp.range_linearCombination]
-    exact dense_iff_topologicalClosure_eq_top.2 hv
-  have hdw : DenseRange (Finsupp.linearCombination ℂ w) := by
-    rw [DenseRange, ← LinearMap.coe_range, Finsupp.range_linearCombination]
-    exact dense_iff_topologicalClosure_eq_top.2 hw
-  have hn : ∀ l, ‖Finsupp.linearCombination ℂ w l‖ = ‖Finsupp.linearCombination ℂ v l‖ := by
-    intro l
-    rw [norm_eq_sqrt_re_inner (𝕜 := ℂ), norm_eq_sqrt_re_inner (𝕜 := ℂ)]
-    simp_rw [Finsupp.linearCombination_apply, Finsupp.sum, sum_inner, inner_sum, inner_smul_left,
-      inner_smul_right, h]
-  refine ⟨(LinearEquiv.refl ℂ (J →₀ ℂ)).extendOfIsometry (Finsupp.linearCombination ℂ v)
-    (Finsupp.linearCombination ℂ w) hdv hdw hn, fun j => ?_⟩
-  simpa using LinearEquiv.extendOfIsometry_eq (LinearEquiv.refl ℂ (J →₀ ℂ))
-    (Finsupp.linearCombination ℂ v) (Finsupp.linearCombination ℂ w) hdv hdw hn
-    (Finsupp.single j 1)
 
 variable {ι : Type*} {H : ι → ι → Type*} {V W : ι → Type*}
   [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℂ (V x)]
@@ -103,7 +78,7 @@ theorem exists_intertwiner_of_state_eq [∀ x, CompleteSpace (V x)] [∀ x, Comp
     exact hv (inner_self_eq_zero.1 this)
   have hd := span_range_act_topologicalClosure_eq_top @comp @hcomp one hone hirr hv
   have hd' := span_range_act_topologicalClosure_eq_top @comp @hcomp' one hone' hirr' hw
-  choose U hU using fun y => exists_linearIsometryEquiv_of_inner_eq (hd y) (hd' y) fun f g => by
+  choose U hU using fun y => LinearIsometryEquiv.exists_of_inner_eq (hd y) (hd' y) fun f g => by
     rw [hadj, hadj', ← hcomp, ← hcomp', hstate]
   refine ⟨U, fun y z g => ?_, ?_⟩
   · have he : (U z).toContinuousLinearEquiv.toContinuousLinearMap.comp (act y z g)

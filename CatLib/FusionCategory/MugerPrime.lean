@@ -29,7 +29,7 @@ variable (k : Type u) [Field k] [IsAlgClosed k]
 
 /-- A modular category is prime if the only full replete modular
 subcategories are the sums of units and the entire category. -/
-def IsPrimeModular {C : Type (u+1)} [Category.{u} C] [BraidedFusionCategory k C]
+def IsPrimeModular {C : Type*} [Category* C] [BraidedFusionCategory k C]
     (r : RibbonStructure C) : Prop :=
   letI := FiniteAbelianCategory.finite_simples (k := k) (C := C)
   letI := Fintype.ofFinite (SimpleClass C)
@@ -70,10 +70,7 @@ theorem prime_decomposition {C : Type (u+1)} [Category.{u} C] [BraidedFusionCate
     let := BraidedFusionCategory.ofExisting k S.Category
     let := BraidedFusionCategory.ofExisting k S.centralizer.Category
     have nd := (r.pullback S.property.ι).isMugerNondegenerate_of_isModular k hs
-    have proper' : S.centralizer ≠ ⊤ := by
-      intro eq
-      apply nontriv
-      simpa only [eq, inf_top_eq] using S.nondegenerate_iff_inf_centralizer.mp nd
+    have proper' := S.centralizer_ne_top nd nontriv
     obtain ⟨t,tw,eq⟩ := S.mugerRibbonSplitting nd r
     exact .product (a := r.pullback S.property.ι) (b := r.pullback S.centralizer.property.ι)
       t ((ofFusion k S.Category S.centralizer.Category).eq_productEnd_iff _ _ _ |>.mpr tw) eq

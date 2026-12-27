@@ -2,8 +2,11 @@
 Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 Additional results from quantum-topology, BraidRep.Basic.
+Copyright (c) 2026 Ce Shen.
+The tensor power comparison generalizes CatLib.TensorCategory.SchurGrowth.
 -/
 module
+public import Mathlib.CategoryTheory.Conj
 public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 public import Mathlib.GroupTheory.PresentedGroup
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
@@ -78,62 +81,88 @@ theorem braidFirst_yang_baxter (X Y : C) :
   have h := congrArg (fun f => f ▷ Y) (BraidedCategory.yang_baxter X X X)
   simpa only [comp_whiskerRight, Category.assoc] using h
 
+end BraidRep
+
+namespace CatLib
+open CategoryTheory MonoidalCategory BraidedCategory ArtinBraid
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 650000
+
+variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C] (X : C)
+local notation "P" => InvolutiveCrossing.power (tensorRight X) (𝟙_ C)
+
+/-- Identify the left-associated power carrying the action with the
+right-associated power in the growth hypothesis. -/
+def tensorPowerIso : ∀ d, P d ≅ tensorPowerObject X d
+  | 0 => Iso.refl _
+  | d+1 => ((tensorPowerIso d) ⊗ᵢ Iso.refl X) ≪≫ β_ (tensorPowerObject X d) X
+
+theorem tensorPowerIso_succ (n : ℕ) :
+    (tensorPowerIso X (n+1)).hom = (tensorPowerIso X n).hom ▷ X ≫
+      (β_ (tensorPowerObject X n) X).hom := by
+  rw [tensorPowerIso, Iso.trans_hom, tensorIso_hom, Iso.refl_hom, tensorHom_id]
+
+private theorem last_first (Y : C) :
+    (lastCrossing X Y).hom ≫ (β_ Y X).hom ▷ X ≫ (β_ (X ⊗ Y) X).hom =
+      (β_ Y X).hom ▷ X ≫ (β_ (X ⊗ Y) X).hom ≫ (BraidRep.braidFirst X Y).asIso.hom := by
+  have t : (β_ Y X).hom ▷ X ≫ (β_ (X ⊗ Y) X).hom =
+      (α_ Y X X).hom ≫ (β_ Y (X ⊗ X)).hom ≫ (β_ X X).hom ▷ Y ≫ (α_ X X Y).hom := by
+    simp only [braiding_tensor_left_hom, braiding_tensor_right_hom, Category.assoc,
+      Iso.hom_inv_id_assoc]
+  rw [← Category.assoc ((β_ Y X).hom ▷ X), t, lastCrossing, BraidRep.braidFirst_hom]
+  simp only [Iso.trans_hom, Iso.symm_hom, whiskerLeftIso_hom, Category.assoc,
+    Iso.inv_hom_id_assoc, Iso.hom_inv_id_assoc, braiding_naturality_right_assoc]
+
+/-- A placed crossing in either convention has the same Artin index. -/
+theorem tensorPowerIso_crossing (n : ℕ) (i : Fin n) :
+    (crossing X (𝟙_ C) (n+1) i).hom ≫ (tensorPowerIso X (n+1)).hom =
+      (tensorPowerIso X (n+1)).hom ≫ (BraidRep.gen X n i).asIso.hom := by
+  induction n with
+  | zero => exact i.elim0
+  | succ n ih =>
+    cases i using Fin.cases with
+    | zero =>
+      change (lastCrossing X (P n)).hom ≫ _ =
+        _ ≫ (BraidRep.braidFirst X (tensorPowerObject X n)).asIso.hom
+      rw [tensorPowerIso_succ, tensorPowerIso_succ, comp_whiskerRight, Category.assoc]
+      have e := lastCrossing_natural X (tensorPowerIso X n).hom
+      change _ ▷ X ▷ X ≫ _ = _ ≫ _ ▷ X ▷ X at e
+      rw [← Category.assoc, ← e, Category.assoc]
+      simp only [tensorPowerObject, Category.assoc, last_first]
+    | succ i =>
+      change (crossing X (𝟙_ C) (n+1) i).hom ▷ X ≫ _ =
+        _ ≫ X ◁ (BraidRep.gen X n i).asIso.hom
+      rw [tensorPowerIso_succ, ← comp_whiskerRight_assoc, ih, comp_whiskerRight, Category.assoc,
+        braiding_naturality_left, Category.assoc]
+
+theorem tensorPowerIso_conj_gen (n : ℕ) (i : Fin n) :
+    (BraidRep.gen X n i).asIso.hom = (tensorPowerIso X (n+1)).inv ≫
+      (crossing X (𝟙_ C) (n+1) i).hom ≫ (tensorPowerIso X (n+1)).hom :=
+  ((Iso.inv_comp_eq _).mpr (tensorPowerIso_crossing X n i)).symm
+
+end CatLib
+
+namespace BraidRep
+open CategoryTheory MonoidalCategory CatLib CatLib.ArtinBraid
+variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
+
 /-- Generators braiding disjoint pairs of tensor factors commute (on morphisms). -/
 theorem gen_hom_comm (X : C) : ∀ (n : ℕ) (i j : Fin n), (i : ℕ) + 2 ≤ (j : ℕ) →
     (gen X n i).asIso.hom ≫ (gen X n j).asIso.hom = (gen X n j).asIso.hom ≫ (gen X n i).asIso.hom
-  | 0, i, _, _ => i.elim0
-  | n + 1, i, j, h => by
-    induction i using Fin.cases with
-    | zero =>
-      induction j using Fin.cases with
-      | zero => simp at h
-      | succ j =>
-        induction n with
-        | zero => exact j.elim0
-        | succ n _ =>
-          induction j using Fin.cases with
-          | zero => simp at h
-          | succ j => exact braidFirst_comm X _
-    | succ i =>
-      induction j using Fin.cases with
-      | zero => simp at h
-      | succ j =>
-        have h' : (i : ℕ) + 2 ≤ (j : ℕ) := by
-          simp only [Fin.val_succ] at h
-          omega
-        have ih := gen_hom_comm X n i j h'
-        change X ◁ (gen X n i).asIso.hom ≫ X ◁ (gen X n j).asIso.hom =
-          X ◁ (gen X n j).asIso.hom ≫ X ◁ (gen X n i).asIso.hom
-        rw [← MonoidalCategory.whiskerLeft_comp, ih, MonoidalCategory.whiskerLeft_comp]
+  | n, i, j, h => by
+    rw [tensorPowerIso_conj_gen, tensorPowerIso_conj_gen X n j]
+    simp only [Category.assoc, Iso.hom_inv_id_assoc]
+    rw [reassoc_of% crossing_distant X (𝟙_ C) (n+1) i j h (by omega)]
 
 /-- Adjacent generators satisfy the braid relation (on morphisms). -/
 theorem gen_hom_braid (X : C) : ∀ (n : ℕ) (i j : Fin n), (i : ℕ) + 1 = (j : ℕ) →
     (gen X n i).asIso.hom ≫ (gen X n j).asIso.hom ≫ (gen X n i).asIso.hom =
       (gen X n j).asIso.hom ≫ (gen X n i).asIso.hom ≫ (gen X n j).asIso.hom
-  | 0, i, _, _ => i.elim0
-  | n + 1, i, j, h => by
-    induction i using Fin.cases with
-    | zero =>
-      induction j using Fin.cases with
-      | zero => simp at h
-      | succ j =>
-        induction n with
-        | zero => exact j.elim0
-        | succ n _ =>
-          induction j using Fin.cases with
-          | zero => exact braidFirst_yang_baxter X _
-          | succ j => simp at h
-    | succ i =>
-      induction j using Fin.cases with
-      | zero => simp at h
-      | succ j =>
-        have h' : (i : ℕ) + 1 = (j : ℕ) := by
-          simp only [Fin.val_succ] at h
-          omega
-        have ih := gen_hom_braid X n i j h'
-        change X ◁ (gen X n i).asIso.hom ≫ X ◁ (gen X n j).asIso.hom ≫ X ◁ (gen X n i).asIso.hom =
-          X ◁ (gen X n j).asIso.hom ≫ X ◁ (gen X n i).asIso.hom ≫ X ◁ (gen X n j).asIso.hom
-        simp only [← MonoidalCategory.whiskerLeft_comp, ih]
+  | n, i, j, h => by
+    rw [tensorPowerIso_conj_gen, tensorPowerIso_conj_gen X n j]
+    apply conj_braid_rel
+    rw [← h]
+    exact crossing_braid X (𝟙_ C) (n+1) i (by omega)
 
 /-- Generators braiding disjoint pairs of tensor factors commute. -/
 theorem gen_comm (X : C) (n : ℕ) (i j : Fin n) (h : (i : ℕ) + 2 ≤ (j : ℕ)) :
@@ -160,3 +189,34 @@ def rep (X : C) : (n : ℕ) → Braid.BraidGroup n →* Aut (tensorPowerObject X
   | n + 1 => Braid.BraidGroup.lift (gen X n) (gen_comm X n) (gen_braid X n)
 
 end BraidRep
+
+namespace CatLib
+open CategoryTheory MonoidalCategory ArtinBraid
+variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C] (X : C)
+
+/-- The canonical Artin action and the right-associated braid representation
+are conjugate as homomorphisms. -/
+theorem tensorPowerIso_action (n : ℕ) :
+    (tensorPowerIso X n).conjAut.toMonoidHom.comp (action X (𝟙_ C) n) = BraidRep.rep X n := by
+  apply Braid.BraidGroup.hom_ext
+  intro i
+  cases n with
+  | zero => exact i.elim0
+  | succ n =>
+    rw [MonoidHom.comp_apply, BraidRep.rep, Braid.BraidGroup.lift_σ]
+    apply Aut.ext
+    apply Iso.ext
+    change ((tensorPowerIso X (n+1)).conjAut
+      (action X (𝟙_ C) (n+1) (generator (n+1) i))).asIso.hom = _
+    rw [Iso.conjAut_apply, action_generator]
+    exact (tensorPowerIso_conj_gen X n i).symm
+
+/-- The intertwining equation as an equality of morphisms. -/
+theorem tensorPowerIso_action_hom (n : ℕ) (g : GroupOn n) :
+    (action X (𝟙_ C) n g).asIso.hom ≫ (tensorPowerIso X n).hom =
+      (tensorPowerIso X n).hom ≫ (BraidRep.rep X n g).asIso.hom := by
+  apply (Iso.inv_comp_eq _).mp
+  rw [← tensorPowerIso_action, MonoidHom.comp_apply]
+  exact congrArg Iso.hom ((tensorPowerIso X n).conjAut_apply (action X (𝟙_ C) n g)).symm
+
+end CatLib

@@ -1,0 +1,53 @@
+/-
+Copyright 2026 Anthropic PBC. Apache-2.0.
+Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
+-/
+module
+
+public import CatLib.FusionCategory.MugerPrime
+public import CatLib.FusionCategory.MugerDecomposition
+
+@[expose] public section
+
+/-! # Ranks of modular subcategories -/
+
+noncomputable section
+namespace CatLib
+
+open CategoryTheory
+attribute [local instance] Abelian.hasFiniteBiproducts ClosedSimpleClasses.fusionCategory
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 800000
+
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] {C : Type*} [Category* C]
+    [BraidedFusionCategory k C] {r : RibbonStructure C}
+
+/-- Müger factorization forces a composite rank whenever there is a
+nontrivial proper modular subcategory. -/
+theorem ClosedSimpleClasses.rank_factors (S : ClosedSimpleClasses k C)
+    (hs : (r.pullback S.property.ι).IsModular k) (h₁ : S ≠ ClosedSimpleClasses.trivial k)
+    (h₂ : S ≠ ⊤) :
+    Nat.card (SimpleClass S.Category) * Nat.card (SimpleClass S.centralizer.Category) =
+      Nat.card (SimpleClass C) ∧
+    Nat.card (SimpleClass S.Category) < Nat.card (SimpleClass C) ∧
+    Nat.card (SimpleClass S.centralizer.Category) < Nat.card (SimpleClass C) := by
+  let := SimpleClass.fintype k C
+  let := BraidedFusionCategory.ofExisting k S.Category
+  have nd := (r.pullback S.property.ι).isMugerNondegenerate_of_isModular k hs
+  have hc := S.centralizer_ne_top nd h₁
+  refine ⟨?_, S.rank_lt_of_ne_top h₂, S.centralizer.rank_lt_of_ne_top hc⟩
+  rw [← Nat.card_prod]
+  exact Nat.card_congr (S.multiplicationEquiv nd)
+
+/-- A modular category of prime rank has no nontrivial proper modular
+subcategory. The universes of objects, morphisms and scalars are independent. -/
+theorem RibbonStructure.isPrimeModular_of_prime_rank (hm : r.IsModular k)
+    (hp : Nat.Prime (Nat.card (SimpleClass C))) : r.IsPrimeModular k := by
+  refine ⟨hm, fun S hs => ?_⟩
+  by_contra! h
+  obtain ⟨e,lt,lt'⟩ := S.rank_factors hs h.1 h.2
+  rcases hp.dvd_mul.mp (dvd_of_eq e.symm) with ha | hb
+  · exact Nat.not_lt_of_ge (Nat.le_of_dvd (Nat.pos_of_mul_pos_right (e.symm ▸ hp.pos)) ha) lt
+  · exact Nat.not_lt_of_ge (Nat.le_of_dvd (Nat.pos_of_mul_pos_left (e.symm ▸ hp.pos)) hb) lt'
+
+end CatLib

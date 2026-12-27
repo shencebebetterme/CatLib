@@ -34,6 +34,25 @@ structure FusionRulesEquiv where
 namespace FusionRulesEquiv
 variable {k C D} {E : Type*} [Category* E] [FusionCategory k E] (r : FusionRulesEquiv k C D)
 
+/-- Relabeling the entire multiplication tensor forces preservation
+of the unit, so it is equivalent to a fusion-rule equivalence. -/
+theorem nonempty_iff_relabels :
+    Nonempty (FusionRulesEquiv k C D) ↔
+      FusionTable.Relabels (categoryRule k C) (categoryRule k D) := by
+  constructor
+  · rintro ⟨e⟩
+    exact ⟨e.labels, e.multiplicity⟩
+  · rintro ⟨p,hp⟩
+    refine ⟨⟨p, ?_, hp⟩⟩
+    let := SimpleClass.fintype k C
+    let := SimpleClass.fintype k D
+    classical
+    let y := fusionUnitClass (C := D) k
+    have h := hp (fusionUnitClass k) (p.symm y) (p.symm y)
+    rw [(categoryFusionSystem k).one_left, ite_eq_left rfl,
+      p.apply_symm_apply, (categoryFusionSystem k).one_right] at h
+    exact of_not_not fun hn => one_ne_zero (h.trans (ite_eq_right hn))
+
 def symm : FusionRulesEquiv k D C where
   labels := r.labels.symm
   unit := r.labels.symm_apply_eq.mpr r.unit.symm

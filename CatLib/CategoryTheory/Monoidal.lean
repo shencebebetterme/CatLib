@@ -5,6 +5,8 @@ Created: 2026-12-13 00:04:11 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Monoidal.FreeRigid.IsotopyClasses
+
 public import CatLib.CategoryTheory.Monoidal.ActionEquiv
 public import CatLib.CategoryTheory.Monoidal.Bimonad
 public import CatLib.CategoryTheory.Monoidal.CategoricalGroupClassification

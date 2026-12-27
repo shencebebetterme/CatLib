@@ -4,6 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 
+public import CatLib.HopfAlgebra.Quantum.GenericParameter
 public import CatLib.HopfAlgebra.Quantum.Balanced
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finite
@@ -32,16 +33,6 @@ open Module QuantumGroup
 namespace AffineCharacters
 
 variable {K V P : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup P]
-
-/-- A parameter that is not a root of unity differs from its inverse. -/
-theorem sub_inv_ne_zero_of_not_isOfFinOrder {v : Kˣ} (hv : ¬ IsOfFinOrder v) :
-    (v : K) - (v : K)⁻¹ ≠ 0 := fun h => hv <| by
-  refine isOfFinOrder_iff_pow_eq_one.2 ⟨2, two_pos, Units.ext ?_⟩
-  push_cast
-  rw [sub_eq_zero] at h
-  rw [pow_two]
-  nth_rewrite 1 [h]
-  exact inv_mul_cancel₀ v.ne_zero
 
 /-- Quantum integers vanish only at zero when `v` is not a root of unity. -/
 theorem integralQuantumInteger_ne_zero {v : Kˣ} (hv : ¬ IsOfFinOrder v) {n : ℤ} (hn : n ≠ 0) : integralQuantumInteger v n ≠ 0 := by

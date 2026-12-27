@@ -17,18 +17,18 @@ open scoped MonoidalLeftAction Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 
+section
 variable {k : Type*} [Field k] {C M : Type*} [Category* C] [Category* M]
-    [FiniteTensorCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
+    [FiniteMultitensorCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
     [LinearModuleCategory C M k]
 
-open FusionCenter
 variable [FiniteAbelianCategory k M]
 
 open MonoidalOpposite
 attribute [local instance] endofunctorMonoidalCategory
 
 def evaluation (k : Type*) [Field k] (C M : Type*) [Category* C] [Category* M]
-    [FiniteTensorCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
+    [FiniteMultitensorCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
     [LinearModuleCategory C M k] [FiniteAbelianCategory k M] :
     actionLeft M (adjoint k C M).1 ⟶ 𝟭 M :=
   ((adj k C M).counit.app (identity k C M)).hom
@@ -62,6 +62,16 @@ theorem evaluation_tensor (X : C) (m : M) :
     (centralActionIso (adjoint k C M) X m).hom ≫ X ⊴ₗ u.f.unmop.app m at e
   erw [hu, comp_id] at e
   exact e
+
+end
+
+variable {k : Type*} [Field k] {C M : Type*} [Category* C] [Category* M]
+    [FiniteTensorCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
+    [LinearModuleCategory C M k]
+
+variable [FiniteAbelianCategory k M]
+open FusionCenter MonoidalOpposite
+attribute [local instance] endofunctorMonoidalCategory
 
 namespace InternalTrace
 variable (t : InternalTrace k C M) (p : PivotalStructure C)

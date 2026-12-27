@@ -69,4 +69,20 @@ theorem categorification_iff_isomorphic {t : FusionTable n} {u d} (ht : t.Laws u
     rw [hf, categoryTableRingEquiv_basis]
     rfl
 
+/-- Test categorification without choosing a numbering of the simples or
+supplying a rank equality. The relabeling supplies both. -/
+theorem categorification_iff_relabels {t : FusionTable n} {u d} (ht : t.Laws u d) :
+    Nonempty (Categorification ht.basedRingData k C) ↔
+      FusionTable.Relabels (categoryRule k C) t := by
+  constructor
+  · rintro ⟨Q⟩
+    have h : FusionTable.Relabels t (categoryTable k Q.indices) :=
+      (categorification_iff_isomorphic k Q.indices ht).mp ⟨Q⟩
+    exact (h.trans (categoryTable_relabels k Q.indices)).symm
+  · rintro ⟨p,hp⟩
+    apply (categorification_iff_isomorphic k p.symm ht).mpr
+    refine ⟨Equiv.refl _, fun i j l => ?_⟩
+    simpa only [categoryTable, categoryRule, Equiv.refl_apply, Equiv.apply_symm_apply] using
+      (hp (p.symm i) (p.symm j) (p.symm l)).symm
+
 end CatLib

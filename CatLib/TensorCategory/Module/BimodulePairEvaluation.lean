@@ -6,8 +6,7 @@ Created: 2026-12-27 14:59:11 +08:00
 module
 
 public import CatLib.CategoryTheory.Abelian.RightExactFunctorSums
-public import CatLib.CategoryTheory.Semisimple.DeligneUniversal
-public import CatLib.FusionCategory.Morita.BimoduleRelativeCenter
+public import CatLib.TensorCategory.Module.FiniteBimoduleCategory
 public import CatLib.TensorCategory.Module.DeligneActionCrossing
 public import CatLib.TensorCategory.Module.PairMonoidal
 public import CatLib.TensorCategory.Module.RightExactEndAction
@@ -21,18 +20,17 @@ the middle two actions by the given bimodule interchange.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FiniteSemisimpleBimoduleCategory
+namespace CatLib.FiniteBimoduleCategory
 open CategoryTheory MonoidalCategory MonoidalLeftAction MonoidalOpposite Limits
 open Functor.LaxLeftLinear Functor.LeftLinear Functor.Monoidal Functor.LaxMonoidal
 open scoped MonoidalLeftAction MonoidalRightAction
 attribute [local instance] endofunctorMonoidalCategory MonoidalLeftAction.monoidalOppositeLeftAction
-  linearModule
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 750000
 set_option maxRecDepth 4200
 universe u v w z
 variable {k : Type*} [Field k] {C : Type u} {D : Type v} [Category.{w} C] [Category.{w} D]
-    [MultifusionCategory k C] [MultifusionCategory k D] (M : FiniteSemisimpleBimoduleCategory.{z,w} k C D)
+    [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k D] (M : FiniteBimoduleCategory.{z,w} k C D)
 
 local notation "P" => M.carrier
 local notation "A" => C × Dᴹᵒᵖ
@@ -143,4 +141,4 @@ def purePresentation :
     rw [RightExactLinearFunctor.actionAssoc_inv k G, ← M.pureAction_join]
     exact h
 
-end CatLib.FiniteSemisimpleBimoduleCategory
+end CatLib.FiniteBimoduleCategory

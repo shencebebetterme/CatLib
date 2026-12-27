@@ -184,6 +184,10 @@ The [rank finiteness entry point](../../results/ModularRankFiniteness.lean) also
 * For [braided categories](../../CatLib/FusionCategory/Finiteness/BraidedBound.lean), sphericalization and a bound on the rank of the Drinfeld center reduce the problem to the modular case. [Transfer to a complex model](../../CatLib/FusionCategory/Finiteness/RankTransfer.lean) preserves both rank and global FP dimension.
 * For a [fixed finite group](../../CatLib/FusionCategory/Finiteness/CrossedRank.lean), equivariantization has rank at most the original rank times the group order. There are finitely many markings by the representation category. The gauging correspondence gives a crossed braided equivalence preserving the grading and action.
 
+The [family bound for crossed braidings](../../CatLib/FusionCategory/Finiteness/CrossedRankFamily.lean) allows nonfaithful gradings. The field, finite group, object type and morphisms may lie in four independent universes.
+
+**Prime modular categories through rank five.** For ranks two through five over ℂ, [a prime modular category determines a unique based ring in the catalog](../../CatLib/Classification/Modular/Grothendieck.lean). The [WZW classification](../../CatLib/Classification/Modular/WZW.lean) supplies an actual prime modular representative for each of the twelve rings. Here equivalence preserves fusion coefficients on simple classes. Distinct braidings and twists can lead to the same entry.
+
 ### How many categories can share the same data?
 
 The [Mignard–Schauenburg reader](../../papers/P20170809_Mignard_Schauenburg_ModularData/README.md) gives two positive modular categories of rank 49 with matching S and T, and arbitrarily large families of pairwise braided-inequivalent examples. [Braided rank finiteness](../../CatLib/FusionCategory/Finiteness/ModularDataFiber.lean) makes each fiber of the modular-data map finite. The [family construction](../../CatLib/FusionCategory/Finiteness/ModularDataMultiplicity.lean) rules out a bound independent of the rank.

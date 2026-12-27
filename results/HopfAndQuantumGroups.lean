@@ -5,6 +5,16 @@ Created: 2026-12-10 18:15:46 +08:00
 -/
 module
 
+public import CatLib.HopfAlgebra.Quantum.HighestWeight.VermaRadical
+public import CatLib.HopfAlgebra.Quantum.HighestWeight.WeylFiniteType
+
+public import CatLib.HopfAlgebra.Quantum.HighestWeight.SignTwist
+
+public import CatLib.HopfAlgebra.Quantum.CompleteReducibility
+public import CatLib.HopfAlgebra.Quantum.RationalParameter
+public import CatLib.HopfAlgebra.Quantum.SL2.VermaRMatrix
+public import CatLib.HopfAlgebra.Quantum.WeightLattice
+
 public import CatLib.OperatorAlgebra.Planar.Graph.Dimension
 public import CatLib.OperatorAlgebra.FiniteTrace.TracialState
 
@@ -276,3 +286,17 @@ are in `results.PointedAndGroupTheoretical`.
 #check CatLib.ShadedPlanar.exists_embedding_graphPlanarAlgebra
 #check CatLib.ShadedPlanar.finrank_le_card_loops
 #check CatLib.FiniteTrace.isFaithfulTracialState_iff
+
+-- Triangular decomposition, complete reducibility and the Verma R-matrix
+#check CatLib.QuantumGroup.LatticeDatum.triangularEquiv
+#check CatLib.QuantumGroup.isSemisimpleModule_of_finiteDimensional
+#check CatLib.QuantumSL2.Verma.braiding_eq_flip_R
+
+-- Simple modules of generic finite type
+#check CatLib.QuantumGroup.exists_equiv_tensor_oneDim
+
+-- Highest weights and Weyl characters in finite type
+#check CatLib.QuantumGroup.existsUnique_dominant_equiv_simpleModule
+#check CatLib.QuantumGroup.sSup_eq_vermaPowSub
+#check CatLib.QuantumGroup.isSimpleModule_vermaModule_of_neg
+#check CatLib.QuantumGroup.CartanDatum.IsFiniteType.weylAlternant_rho_mul_weylCharacter

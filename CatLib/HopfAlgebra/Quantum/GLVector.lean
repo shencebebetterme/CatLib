@@ -30,7 +30,7 @@ def lattice : LatticeDatum D (Fin (m+1) → ℤ) where
   pairing i := Pi.evalAddMonoidHom (fun _ => ℤ) i.castSucc -
     Pi.evalAddMonoidHom (fun _ => ℤ) i.succ
   compatible i j := by
-    simp only [Datum.typeA, CartanMatrix.A, Matrix.of_apply, AddMonoidHom.sub_apply,
+    simp only [Datum.typeA, CartanDatum.typeA, CartanMatrix.A, Matrix.of_apply, AddMonoidHom.sub_apply,
       Pi.evalAddMonoidHom_apply, Pi.sub_apply, Pi.single_apply, Fin.ext_iff, Fin.val_castSucc,
       Fin.val_succ, Nat.cast_one, one_mul]
     split_ifs <;> omega
@@ -97,7 +97,7 @@ def vectorRep : AlgebraOf q m ok →ₐ[k] Module.End k V :=
       apply (e).ext
       intro a
       rw [diagonal_basis, root_apply, K, action_gen, generator, MinusculeOrbit.diagonal_basis]
-      simp [Datum.param, Datum.typeA]
+      simp [Datum.param, Datum.typeA, CartanDatum.typeA]
     pos := fun μ i => by
       apply (e).ext
       intro a

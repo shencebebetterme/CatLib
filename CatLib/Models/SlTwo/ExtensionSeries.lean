@@ -48,16 +48,22 @@ theorem vacuum_rank (k : ℕ) :
     Nat.card (SimpleClass (RightModules (𝟙_ (SU2 k)))) = k+1 :=
   rank_vacuum _ isSeparable_tensorUnit mult_unit
 
+theorem vacuum_unique_of_iso (A : Mon (SU2 k)) (e : A.X ≅ 𝟙_ (SU2 k)) :
+    Nonempty (Mon.trivial (SU2 k) ≅ A) := by
+  let := FusionCategory.simpleUnit (C := SU2 k) ℂ
+  let : Simple A.X := Simple.of_iso e
+  by_contra ne
+  have b := two_le_fusionFPDim_of_nontrivial_algebra ℂ A.X (Simple.not_isZero A.X) ne
+  rw [fusionFPDim_iso ℂ e,fusionFPDim_unit] at b
+  norm_num at b
+
 theorem vacuum_unique (A : Mon (SU2 k)) (h : IsConnectedEtaleAlgebraObject ℂ A.X)
     (rank : Nat.card (SimpleClass (RightModules A.X)) = k+1) :
     Nonempty (Mon.trivial (SU2 k) ≅ A) := by
   have u : IsConnectedEtaleAlgebraObject ℂ (𝟙_ (SU2 k)) :=
     isConnectedEtale_tensorUnit ℂ (TensorCategory.unitEndEquiv (SU2 k) ℂ).bijective
   obtain ⟨e⟩ := iso_of_module_rank h u (rank.trans (vacuum_rank k).symm)
-  by_contra ne
-  have b := two_le_fusionFPDim_of_nontrivial_algebra ℂ A.X h.not_isZero ne
-  rw [fusionFPDim_iso ℂ e,fusionFPDim_unit] at b
-  norm_num at b
+  exact vacuum_unique_of_iso A e
 
 namespace Boson
 variable (N : ℕ) (pos : 0 < N)
@@ -65,7 +71,7 @@ attribute [local instance] regular
 include pos
 
 theorem rank : Nat.card (SimpleClass (RightModules (T N))) = 2*N+2 := by
-  rw [rank_fork (by omega) (dvd_mul_right _ _) _ (etale N pos).1.2
+  rw [rank_fork (by omega) (Nat.even_iff.mpr (by omega)) _ (etale N pos).1.2
     (mult_pair (boson N) (boson_ne_zero pos))]
   omega
 
@@ -85,6 +91,19 @@ theorem e6_large : 1 < fusionFPDim ℂ (labels 10 6).rep := by
     show Real.pi * 7 / 12 = Real.pi - Real.pi * 5 / 12 by ring,Real.sin_pi_sub]
   apply Real.sin_lt_sin_of_lt_of_le_pi_div_two <;> linarith [Real.pi_pos]
 
+theorem e6_unique_of_separable (A B : Mon (SU2 10))
+    (sa : IsSeparableAlgebraObject A.X) (sb : IsSeparableAlgebraObject B.X)
+    (a : A.X ≅ (𝟙_ (SU2 10)) ⊞ (labels 10 6).rep) (e : B.X ≅ A.X) :
+    Nonempty (A ≅ B) := by
+  let := SimpleClass.fintype ℂ (SU2 10)
+  apply TwoSummandAlgebra.Splitting.nonempty_iso_of_separable ℂ e6_large _ _
+    a (e ≪≫ a) sa sb
+  · rw [hom_finrank_symmetric ℂ,
+      (Linear.homCongr ℂ (fusionUnitClassRepIso ℂ).symm (Iso.refl _)).finrank_eq]
+    exact (label_multiplicity 10 6 6 0).trans (by decide)
+  · rw [hom_finrank_symmetric ℂ]
+    exact (label_multiplicity 10 6 6 6).trans (by decide)
+
 theorem e6_unique (A B : Mon (SU2 10))
     (ha : IsConnectedEtaleAlgebraObject ℂ A.X) (hb : IsConnectedEtaleAlgebraObject ℂ B.X)
     (ra : Nat.card (SimpleClass (RightModules A.X)) = 6)
@@ -95,13 +114,6 @@ theorem e6_unique (A B : Mon (SU2 10))
   obtain ⟨e⟩ := iso_of_module_rank hb ha (rb.trans ra.symm)
   obtain ⟨a⟩ : Nonempty (A.X ≅ (𝟙_ (SU2 10)) ⊞ (labels 10 6).rep) :=
     iso_of_line_multiplicities fun i => (ma i).trans (mult_pair 6 (by decide) i).symm
-  let := SimpleClass.fintype ℂ (SU2 10)
-  apply TwoSummandAlgebra.Splitting.nonempty_iso_of_separable ℂ e6_large _ _
-    a (e ≪≫ a) ha.1.2 hb.1.2
-  · rw [hom_finrank_symmetric ℂ,
-      (Linear.homCongr ℂ (fusionUnitClassRepIso ℂ).symm (Iso.refl _)).finrank_eq]
-    exact (label_multiplicity 10 6 6 0).trans (by decide)
-  · rw [hom_finrank_symmetric ℂ]
-    exact (label_multiplicity 10 6 6 6).trans (by decide)
+  exact e6_unique_of_separable A B ha.1.2 hb.1.2 a e
 
 end CatLib.SlTwo.SU2

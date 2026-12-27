@@ -27,7 +27,8 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 
 universe u
-variable {k G : Type u} {C D : Type*} [Field k] [IsAlgClosed k] [Group G]
+section
+variable {k : Type u} {G : Type*} {C D : Type*} [Field k] [IsAlgClosed k] [Group G]
     [Category* C] [FusionCategory k C] [Fintype (SimpleClass C)]
     [CategoricalGroupAction G C] [TensorGroupAction k G C]
     {γ : FusionGrading k C G} {B : CrossedBraiding γ}
@@ -81,6 +82,15 @@ theorem preservesGauging : B.PreservesGauging A J := by
           braided := fun X Y => EquivariantObject.Hom.ext (e.preservesGauging X Y) }
 
 end CrossedFunctor
+end
+
+variable {k G : Type u} {C D : Type*} [Field k] [IsAlgClosed k] [Group G]
+    [Category* C] [FusionCategory k C] [Fintype (SimpleClass C)]
+    [CategoricalGroupAction G C] [TensorGroupAction k G C]
+    {γ : FusionGrading k C G} {B : CrossedBraiding γ}
+    [Category* D] [FusionCategory k D] [Fintype (SimpleClass D)]
+    [CategoricalGroupAction G D] [TensorGroupAction k G D]
+    {τ : FusionGrading k D G} {A : CrossedBraiding τ}
 
 namespace CrossedEquivalence
 variable (e : CrossedEquivalence B A)

@@ -29,6 +29,7 @@ variable {k : Type u} {G : Type v} [Field k] [Group G] {L : Subgroup G}
     {ψ : L → L → kˣ} [Finite L]
     (hψ : IsSubgroupAlgebraCochain (fun _ _ _ => 1) L ψ) (h1 : ψ 1 1 = 1)
 
+omit [Finite L] in
 include hψ h1 in
 /-- Exactness of the orbit functor in the acting representation. -/
 theorem actionRight_exact (X : ProjectiveRep ψ) :

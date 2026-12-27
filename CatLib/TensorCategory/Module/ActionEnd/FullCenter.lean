@@ -27,7 +27,7 @@ set_option maxHeartbeats 1500000
 set_option maxRecDepth 4096
 
 variable (k : Type*) [Field k] (C M : Type*) [Category* C] [Category* M]
-    [FiniteTensorCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
+    [FiniteMultitensorCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
     [LinearModuleCategory C M k] [FiniteAbelianCategory k M]
 
 local notation "D" => DualModuleCategory C M k

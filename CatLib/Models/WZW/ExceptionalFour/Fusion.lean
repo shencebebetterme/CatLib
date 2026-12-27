@@ -5,6 +5,8 @@ Created: 2026-12-17 18:41:27 +08:00
 -/
 module
 
+public import CatLib.Models.WZW.Multiplicity
+
 public import CatLib.Modular.WZW.TypeGFusion
 public import CatLib.Models.WZW.SymplecticFour.Charge
 
@@ -34,20 +36,13 @@ def Adj (a b : Label) : Prop :=
 instance (a b : Label) : Decidable (Adj a b) := by unfold Adj; infer_instance
 def neighbors (a : Label) := Finset.univ.filter (Adj a)
 
-private theorem model_finrank (t : DynkinType) (k : ℕ) (a b c : Weight t k) :
-    let e := (quantumModel t k).labels
-    (Module.finrank ℂ ((e c).rep ⟶ (e a).rep ⊗ (e b).rep) : ℂ) = t.verlinde k a b c :=
-  (t.categorical_verlinde k (RibbonCategory.ribbon (C := W t k))
-    (quantumModel t k).labels (quantumModel_labels_vacuum t k) _
-    (fun i j => congrFun (congrFun (quantumModel_normalizedS t k) i) j) a b c).symm
-
 
 theorem vector_fusion (a b : Label) :
     Module.finrank ℂ ((labels b).rep ⟶ (labels vector).rep ⊗ (labels a).rep) =
       if Adj a b then 1 else 0 := by
   unfold labels
   apply Nat.cast_injective (R := ℂ)
-  refine Eq.trans (model_finrank .G₂ 4 vector a b) ?_
+  refine Eq.trans (quantumModel_rep_finrank .G₂ 4 vector a b) ?_
   by_cases h : b = a
   · subst b
     refine (TypeG.vector_verlinde_self (k := 4) (by decide) a).trans ?_

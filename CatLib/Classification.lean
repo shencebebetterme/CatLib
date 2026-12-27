@@ -5,6 +5,8 @@ Created: 2026-12-09 00:10:56 +08:00
 -/
 module
 
+public import CatLib.Classification.Modular.WZW
+
 public import CatLib.Classification.RankFour.DualPairTables
 public import CatLib.Classification.RankFour.GradedMultiplicity
 public import CatLib.Classification.RankFour.ShortQuadraticChart

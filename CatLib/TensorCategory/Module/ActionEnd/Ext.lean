@@ -7,7 +7,7 @@ module
 
 public import CatLib.TensorCategory.Module.ActionEnd.SecondAdjoint
 public import CatLib.TensorCategory.Module.ActionEnd.Trace
-public import Mathlib.Algebra.Homology.DerivedCategory.Ext.MapAdjunction
+public import CatLib.CategoryTheory.Homological.ExtAdjunction
 
 /-! # Ext and the action adjunctions -/
 
@@ -35,23 +35,11 @@ universe w z
 section
 variable {B : Type*} [Category* B] [Abelian B] [Linear k B] [HasExt.{w} B]
 
-def extSource {X Y Z : B} (i : X ≅ Y) (n : ℕ) :
-    Ext.{w} X Z n ≃ₗ[k] Ext.{w} Y Z n where
-  toFun f := (Ext.mk₀ i.inv).comp f (zero_add n)
-  invFun f := (Ext.mk₀ i.hom).comp f (zero_add n)
-  left_inv f := by simp [Ext.mk₀_comp_mk₀_assoc]
-  right_inv f := by simp [Ext.mk₀_comp_mk₀_assoc]
-  map_add' _ _ := Ext.comp_add ..
-  map_smul' _ _ := Ext.comp_smul ..
+abbrev extSource {X Y Z : B} (i : X ≅ Y) (n : ℕ) :
+    Ext.{w} X Z n ≃ₗ[k] Ext.{w} Y Z n := Ext.congrSource k i n
 
-def extTarget {X Y Z : B} (i : Y ≅ Z) (n : ℕ) :
-    Ext.{w} X Y n ≃ₗ[k] Ext.{w} X Z n where
-  toFun f := f.comp (Ext.mk₀ i.hom) (add_zero n)
-  invFun f := f.comp (Ext.mk₀ i.inv) (add_zero n)
-  left_inv f := by simp [Ext.comp_assoc_of_second_deg_zero]
-  right_inv f := by simp [Ext.comp_assoc_of_second_deg_zero]
-  map_add' _ _ := Ext.add_comp ..
-  map_smul' _ _ := Ext.smul_comp ..
+abbrev extTarget {X Y Z : B} (i : Y ≅ Z) (n : ℕ) :
+    Ext.{w} X Y n ≃ₗ[k] Ext.{w} X Z n := Ext.congrTarget k i n
 
 end
 

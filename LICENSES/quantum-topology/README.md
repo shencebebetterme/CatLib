@@ -836,7 +836,9 @@ The Hopf version of the definition now extends the
 * For R728–730, see the [graph planar algebra](../../CatLib/OperatorAlgebra/Planar/Graph/Dimension.lean).
   The annular classification at [index parameter above two](../../CatLib/TemperleyLieb/Annular/Classification/TwoLt.lean)
   and at [roots of unity](../../CatLib/TemperleyLieb/Annular/Classification/RootOfUnity.lean)
-  treats R758, R759 and R761.
+  treats R758, R759 and R761. The [annular representation](../../CatLib/TemperleyLieb/Annular/StarRep/Unitary.lean)
+  and [GNS tower](../../CatLib/OperatorAlgebra/VonNeumann/TowerGNSUnique.lean)
+  proofs share the [unitary extension from a dense span](../../CatLib/Analysis/DenseSpanIsometry.lean).
 * For R1308–1312, see the [quantum affine character ring](../../CatLib/HopfAlgebra/Quantum/Affine/Character/RepresentationRing.lean).
   For R964, [relative middle generators](../../CatLib/TensorCategory/Module/RelativeMiddleGenerator.lean)
   supply a criterion for natural families of balanced maps.
@@ -847,7 +849,77 @@ The Hopf version of the definition now extends the
   and [cyclotomic expansion](../../CatLib/NumberTheory/CyclicExpansion/Recovery.lean)
   enter the study of R539 and R1122.
 * For R580 and R1163–1166, see [finite gauge theory](../../CatLib/TQFT/DijkgraafWitten.lean),
-  [classifying spaces](../../CatLib/TQFT/ClassifyingSpace.lean)
+  [classifying spaces](../../CatLib/TQFT/ClassifyingSpace.lean),
+  the [degree-one Eilenberg–Mac Lane condition](../../CatLib/Topology/EilenbergMacLane.lean)
   and [mapping spaces](../../CatLib/Topology/Homotopy/MappingSpace.lean).
   For R1461–1462, the [circle calculation](../../CatLib/AlgebraicTopology/Blob/Circle/Hochschild.lean)
   compares the blob complex and Hochschild chains.
+
+## Prime modular categories and their WZW models
+
+R223 classifies based rings of prime complex modular categories in ranks two through five.
+The [numerical argument](../../CatLib/Classification/Modular/SmallRank.lean) draws on
+the low-rank lemmas at the revision above, including the Galois and dimension constraints.
+The [categorical comparison](../../CatLib/Classification/Modular/Categorical.lean)
+applies it directly to CatLib simple classes. The [catalog](../../CatLib/Classification/Modular/Catalog.lean)
+reuses the existing verified tables and their fusion laws. The
+[Grothendieck theorem](../../CatLib/Classification/Modular/Grothendieck.lean)
+detects equivalence by the rank and the numbers of invertible and self-dual simples.
+
+The [twelve representatives](../../CatLib/Classification/Modular/WZW.lean)
+come with compatible ribbons and based-ring identifications.
+[Müger factorization](../../CatLib/FusionCategory/MugerRank.lean) treats prime ranks,
+and the [rank-four criterion](../../CatLib/Classification/RankFour/Modular/Primality.lean)
+tests rank-two closed sets. The constructions use the [full and integral SU(2) models](../../CatLib/Models/SlTwo/Prime.lean),
+the [cyclic models](../../CatLib/Models/WZW/CyclicRules.lean) and the
+[level-one D₄ twists](../../CatLib/Models/WZW/EvenOrthogonalEight/LevelOne.lean).
+At A₂ level four, the [vector graph](../../CatLib/Models/WZW/SpecialLinearThree/Graph.lean)
+determines the [integral fusion table](../../CatLib/Models/WZW/SpecialLinearThree/IntegralRows.lean).
+[Restriction of the ambient ribbon](../../CatLib/Models/WZW/SpecialLinearThree/Adjoint.lean)
+gives the final prime model. The [client checks](../../Tests/PrimeModularModels.lean)
+identify every category and test the classification in independent object and morphism universes.
+
+## Extensions, centers and reconstruction
+
+* R1132 identifies [marked braided crossed extensions](../../CatLib/FusionCategory/Grading/CrossedExtensionClassification.lean)
+  with pointed homotopy classes of maps into the [Picard space](../../CatLib/FusionCategory/Morita/PicardSpace.lean).
+  The base braiding can be degenerate. R1248 gives the corresponding
+  [Brauer–Picard classification](../../CatLib/FusionCategory/Grading/ExtensionClassification.lean).
+  The [paper reader](../../papers/P2009_Etingof_Nikshych_Ostrik_FusionCategoriesAndHomotopy/Main.lean)
+  compares these descriptions with the obstruction and torsor results.
+* R1133 includes the [existence criterion for a prescribed lift](../../CatLib/FusionCategory/Grading/MarkedObstruction.lean)
+  over a nondegenerate base and [equivalence of presented lifts](../../CatLib/FusionCategory/Grading/LiftedModels.lean).
+  The universal fourth-class pullback formula and the transfer of the third-cohomology torsor
+  to crossed extension classes remain open here.
+* For R964 the [balanced product of endofunctors](../../CatLib/TwoCategory/Modules/Relative/EndUniversal.lean)
+  has a [unique compatible monoidal comparison](../../CatLib/TwoCategory/Modules/Relative/EndUniqueness.lean).
+  [Target exactness](../../CatLib/FusionCategory/Morita/RelativeEndExact.lean) follows from the module hypotheses.
+  R965 includes [reconstruction of exact modules by their full centers](../../CatLib/TensorCategory/Module/ActionEnd/OrbitReconstruction.lean).
+  Turning every equivalence of closed center pairs into a comparison of enveloping actions
+  and realizing every closed center bimodule remain open here.
+
+## Other comparisons within CatLib
+
+* R305 constructs the [free rigid category](../../CatLib/CategoryTheory/Monoidal/FreeRigid/Freeness.lean)
+  using [isotopy classes](../../CatLib/CategoryTheory/Monoidal/FreeRigid/IsotopyClasses.lean).
+  For R168 the [tower shifts](../../CatLib/OperatorAlgebra/Subfactor/Tower/ShiftBy.lean)
+  and [vertical composition](../../CatLib/OperatorAlgebra/Subfactor/Tower/Vertical.lean)
+  use the existing algebraic Jones tower.
+* R127–130 include [triangular decomposition](../../CatLib/HopfAlgebra/Quantum/LatticeTriangular.lean),
+  [uniqueness of the Hopf structure](../../CatLib/HopfAlgebra/Quantum/HopfUniqueness.lean),
+  [complete reducibility](../../CatLib/HopfAlgebra/Quantum/CompleteReducibility.lean),
+  [classification by dominant weights](../../CatLib/HopfAlgebra/Quantum/HighestWeight/Classification.lean)
+  and the [Weyl character identity](../../CatLib/HopfAlgebra/Quantum/HighestWeight/WeylFiniteType.lean).
+  The joint tensor decomposition and character multiplication statement in R130 remains open here.
+* R338 includes the [Temperley–Lieb comparison](../../CatLib/TemperleyLieb/SlTwoRealization.lean)
+  and the [level-two quotient](../../CatLib/TemperleyLieb/VerlindeTwo.lean).
+  Identification with the quantum tilting quotient at general level remains open here.
+  R448 uses the [Hecke action](../../CatLib/Models/SlTwo/Hecke.lean).
+  R780 identifies the [second highest-weight representation with cover homology](../../CatLib/BraidGroup/LawrenceKrammer/WeightTwo/Homology.lean).
+* For R533 and R4614 see [encircling on the handle](../../CatLib/ModularFunctor/HandleEncircling.lean),
+  [the odd-level integral sector](../../CatLib/Models/SlTwo/EvenHandle.lean) and
+  [fusion operators](../../CatLib/Models/SlTwo/FusionOperators.lean).
+  Geometric identification with general skein spaces and mapping cylinders remains open here.
+* R1015–1016 compare [module categories and ADE graphs](../../CatLib/Models/SlTwo/ModuleClassification.lean)
+  and [connected étale algebras and their action graphs](../../CatLib/Models/SlTwo/ExtensionGraphIso.lean).
+  Uniqueness includes E₈. Existence for the E₇ and E₈ module categories and the E₈ algebra remains open here.

@@ -50,28 +50,18 @@ theorem comp (h : OnWords s a) (j : OnWords s b) : OnWords s (a ≫ b) where
     rw [NatTrans.comp_app, ← Category.assoc, h.tensor hx hy, Category.assoc, j.tensor hx hy,
       ← Category.assoc, tensorHom_comp_tensorHom, NatTrans.comp_app, NatTrans.comp_app]
 
-theorem counit (h : OnWords s a) : a.app (𝟙_ C) ≫ η G = η F := by
-  apply (cancel_epi (ε F)).mp
-  rw [← Category.assoc, h.unit, Functor.Monoidal.ε_η, Functor.Monoidal.ε_η]
+theorem counit (h : OnWords s a) : a.app (𝟙_ C) ≫ η G = η F :=
+  counit_of_unit (a := a.app) h.unit
 
 theorem cotensor (h : OnWords s a) {X Y} (hx : Word s X) (hy : Word s Y) :
-    a.app (X ⊗ Y) ≫ δ G X Y = δ F X Y ≫ (a.app X ⊗ₘ a.app Y) := by
-  apply (cancel_epi (μ F X Y)).mp
-  rw [← Category.assoc, h.tensor hx hy, Category.assoc, Functor.Monoidal.μ_δ,
-    Category.comp_id, Functor.Monoidal.μ_δ_assoc]
+    a.app (X ⊗ Y) ≫ δ G X Y = δ F X Y ≫ (a.app X ⊗ₘ a.app Y) :=
+  cotensor_of_tensor (a := a.app) (h.tensor hx hy)
 
 /-- Naturality with respect to the cup and cap suffices for invertibility
 on two paired letters. -/
 theorem isIso_pair (h : OnWords s a) {X Y} [ExactPairing X Y]
-    (hx : Word s X) (hy : Word s Y) : IsIso (a.app X) := by
-  let := mapFrobeniusPairing F X Y
-  let := mapFrobeniusPairing G X Y
-  apply isIso_of_pairing_maps (a.app X) (a.app Y)
-  · change (ε F ≫ F.map (η_ X Y) ≫ δ F X Y) ≫ _ = ε G ≫ G.map (η_ X Y) ≫ δ G X Y
-    rw [Category.assoc, Category.assoc, ← h.cotensor hx hy, a.naturality_assoc,
-      ← Category.assoc, h.unit]
-  · change _ ≫ μ G Y X ≫ G.map (ε_ X Y) ≫ η G = μ F Y X ≫ F.map (ε_ X Y) ≫ η F
-    rw [← Category.assoc, ← h.tensor hy hx, Category.assoc, ← a.naturality_assoc, h.counit]
+    (hx : Word s X) (hy : Word s Y) : IsIso (a.app X) :=
+  isIso_app_of_pairing_compatibility a X Y h.unit h.counit (h.tensor hy hx) (h.cotensor hx hy)
 
 theorem isIso [BraidedCategory C] (h : OnWords s a) {X} (hx : Word s X) :
     IsIso (a.app X) := by

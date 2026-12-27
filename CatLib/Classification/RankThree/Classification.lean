@@ -385,8 +385,8 @@ theorem spherical_iff_listed : AdmitsSphericalStructure C ↔
     cases a with
     | pointed =>
       have pointed := pointed_of_table_inverses f hf (fun i => -i)
-        (fun i k => by rw [ht]; simp [table, pointedTable, eq_comm])
-        (fun i k => by rw [ht]; simp [table, pointedTable, eq_comm])
+        (fun i k => by rw [ht]; simp [table, pointedTable, FusionTable.ofAdd, eq_comm])
+        (fun i k => by rw [ht]; simp [table, pointedTable, FusionTable.ofAdd, eq_comm])
       obtain ⟨p, hs, _⟩ := CatLib.pointed_spherical pointed
       exact ⟨p, hs⟩
     | ising | repS3 | evenE6 => exact near_group_spherical f hf ht
@@ -449,12 +449,9 @@ include he in
 /-- The five based Grothendieck rings are pairwise distinct, so the row of
 Table 1 belonging to a category is unique. -/
 theorem category_classification_unique : ∃! a, (categoryTable ℂ e).Isomorphic (table a) := by
-  obtain ⟨a, g, hg⟩ := category_classification e he
-  refine ⟨a, ⟨g, hg⟩, ?_⟩
-  rintro b ⟨f, hf⟩
-  apply eq_of_isomorphic
-  refine ⟨f.symm.trans g, fun i j k => ?_⟩
-  simpa using (hf (f.symm i) (f.symm j) (f.symm k)).symm.trans (hg _ _ _)
+  obtain ⟨a, ha⟩ := category_classification e he
+  refine ⟨a, ha, fun b hb => eq_of_isomorphic ?_⟩
+  exact (FusionTable.Relabels.symm hb).trans ha
 
 /-- Theorem 1.1 in based-ring form. The universal Grothendieck ring of any
 rank-three complex fusion category is isomorphic to a unique listed ring by
@@ -464,13 +461,11 @@ theorem grothendieck_ring_classification (hr : Fintype.card (SimpleClass C) = 3)
   let l := (Fintype.equivFinOfCardEq hr).symm
   let f := (Equiv.swap 0 (l.symm (fusionUnitClass ℂ))).trans l
   have hf : f 0 = fusionUnitClass ℂ := by simp [f]
-  have reverse {s t : FusionTable 3} (h : s.Isomorphic t) : t.Isomorphic s := by
-    obtain ⟨g,hg⟩ := h
-    exact ⟨g.symm, fun i j k => by simpa using (hg (g.symm i) (g.symm j) (g.symm k)).symm⟩
-  obtain ⟨a,ha,unique⟩ := category_classification_unique f hf
-  refine ⟨a, (categorification_iff_isomorphic ℂ f (table_laws a)).mpr (reverse ha), ?_⟩
+  obtain ⟨a, ha, unique⟩ := category_classification_unique f hf
+  have h := categoryTable_relabels ℂ f
+  refine ⟨a, (categorification_iff_relabels ℂ (table_laws a)).mpr (h.symm.trans ha), ?_⟩
   intro b hb
-  exact unique b (reverse ((categorification_iff_isomorphic ℂ f (table_laws b)).mp hb))
+  exact unique b (h.trans ((categorification_iff_relabels ℂ (table_laws b)).mp hb))
 
 /-- Theorem 4.4. Every rank-three complex fusion category admits a spherical
 structure, with no choice of labeling in the statement. -/

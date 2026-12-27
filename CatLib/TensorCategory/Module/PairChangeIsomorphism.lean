@@ -40,7 +40,17 @@ variable {C D E M N P : Type*} [Category* C] [Category* D] [Category* E]
 /-- A balanced isomorphism respecting both actions exists. -/
 def Isomorphic : Prop := ∃ i : B ≅ B', IsLinearIso b b' i
 
+/-- Retain the actual balanced isomorphism, including both linearity squares. -/
+abbrev LinearIso := { i : B ≅ B' // IsLinearIso b b' i }
+
 variable {b b'} {b'' : B''.OuterActions C E}
+
+def LinearIso.symm (h : b.LinearIso b') : b'.LinearIso b := ⟨_,h.property.symm⟩
+
+def LinearIso.trans (h : b.LinearIso b') (h' : b'.LinearIso b'') : b.LinearIso b'' :=
+  ⟨_,h.property.trans h'.property⟩
+
+theorem LinearIso.isomorphic (h : b.LinearIso b') : b.Isomorphic b' := ⟨_,h.property⟩
 
 theorem Isomorphic.symm (h : b.Isomorphic b') : b'.Isomorphic b := by
   obtain ⟨i, e⟩ := h
@@ -61,9 +71,10 @@ local notation "Fm" m:max => F.toFunctor.obj m
 local notation "Gn" n:max => G.toFunctor.obj n
 local notation "T" => K.toFunctor
 
-theorem Isomorphic.precompose (h : b.Isomorphic b') :
-    (b.precompose F G).Isomorphic (b'.precompose F G) := by
-  obtain ⟨i, e⟩ := h
+def LinearIso.precompose (h : b.LinearIso b') :
+    (b.precompose F G).LinearIso (b'.precompose F G) := by
+  let i := h.val
+  have e := h.property
   refine ⟨(precomposition F.asRight.toFunctor G.toFunctor).mapIso i, ?_⟩
   constructor
   · intro A m n
@@ -79,9 +90,15 @@ theorem Isomorphic.precompose (h : b.Isomorphic b') :
       Category.assoc]
     rfl
 
-theorem Isomorphic.postcompose (h : b.Isomorphic b') :
-    (b.postcompose K).Isomorphic (b'.postcompose K) := by
-  obtain ⟨i, e⟩ := h
+theorem Isomorphic.precompose (h : b.Isomorphic b') :
+    (b.precompose F G).Isomorphic (b'.precompose F G) := by
+  obtain ⟨i,e⟩ := h
+  exact (LinearIso.precompose F G ⟨i,e⟩).isomorphic
+
+def LinearIso.postcompose (h : b.LinearIso b') :
+    (b.postcompose K).LinearIso (b'.postcompose K) := by
+  let i := h.val
+  have e := h.property
   refine ⟨(postcomposition K.toFunctor).mapIso i, ?_⟩
   constructor
   · intro A m n
@@ -93,6 +110,11 @@ theorem Isomorphic.postcompose (h : b.Isomorphic b') :
       (mop A) ⊴ₗ (T).map (i.hom.hom.app _) ≫ μₗ T (mop A) _ ≫ (T).map (b'.rightIso m n A).hom
     erw [Category.assoc, ← (T).map_comp, e.right, (T).map_comp, μₗ_naturality_right_assoc]
     rfl
+
+theorem Isomorphic.postcompose (h : b.Isomorphic b') :
+    (b.postcompose K).Isomorphic (b'.postcompose K) := by
+  obtain ⟨i,e⟩ := h
+  exact (LinearIso.postcompose K ⟨i,e⟩).isomorphic
 
 variable (b)
 
@@ -109,8 +131,8 @@ theorem postcompose_iso {K K' : BimoduleFunctor C E P Q} (i : K ≅ K') :
       (mop A) ⊴ₗ i.hom.hom.app _ ≫ μₗ K'.toFunctor (mop A) _ ≫ K'.toFunctor.map (b.rightIso m n A).hom
     rw [Category.assoc, i.hom.hom.naturality, ← Category.assoc, i.hom.right, Category.assoc]
 
-theorem precompose_postcompose :
-    ((b.precompose F G).postcompose K).Isomorphic ((b.postcompose K).precompose F G) := by
+def interchangeIso :
+    ((b.precompose F G).postcompose K).LinearIso ((b.postcompose K).precompose F G) := by
   refine ⟨isoMk (Iso.refl _) ?_, ?_⟩
   · intro m d n
     change (T).map (B.contract d (δₗ F.toFunctor (mop d) m) (μₗ G.toFunctor d n)) ≫ 𝟙 _ =
@@ -129,6 +151,10 @@ theorem precompose_postcompose :
       erw [Category.comp_id, MonoidalRightAction.id_actionHomLeft, Category.id_comp,
         precompose_right, precompose_right, (T).map_comp, ← Category.assoc]
       rfl
+
+theorem precompose_postcompose :
+    ((b.precompose F G).postcompose K).Isomorphic ((b.postcompose K).precompose F G) :=
+  (b.interchangeIso F G K).isomorphic
 
 /-- Retain the actual identity isomorphism when precomposing a pairing. -/
 def precomposeId :
@@ -169,12 +195,12 @@ theorem identityChange_app {i : B ≅ B'} (h : IsLinearIso b b' i) (m : M) (n : 
   change (𝟙 _ ≫ _) ≫ 𝟙 _ = _
   rw [Category.id_comp, Category.comp_id]
 
-theorem precompose_comp {M'' N'' : Type*} [Category* M''] [Category* N'']
+def precomposeCompIso {M'' N'' : Type*} [Category* M''] [Category* N'']
     [MonoidalLeftAction C M''] [MonoidalRightAction D M'']
     [MonoidalLeftAction D N''] [MonoidalRightAction E N'']
     [BimoduleCategory C D M''] [BimoduleCategory D E N'']
     (H : BimoduleFunctor C D M'' M') (I : BimoduleFunctor D E N'' N') :
-    ((b.precompose F G).precompose H I).Isomorphic (b.precompose (H.comp F) (I.comp G)) := by
+    ((b.precompose F G).precompose H I).LinearIso (b.precompose (H.comp F) (I.comp G)) := by
   refine ⟨isoMk (Iso.refl _) ?_, ?_⟩
   · intro m d n
     change (B.precompose F.asRight.toFunctor G.toFunctor).contract d (δₗ H.toFunctor (mop d) m)
@@ -193,10 +219,18 @@ theorem precompose_comp {M'' N'' : Type*} [Category* M''] [Category* N'']
         precompose_right, precompose_right, precompose_right, second_map, Category.assoc, ← (B.second _).map_comp]
       rfl
 
+theorem precompose_comp {M'' N'' : Type*} [Category* M''] [Category* N'']
+    [MonoidalLeftAction C M''] [MonoidalRightAction D M'']
+    [MonoidalLeftAction D N''] [MonoidalRightAction E N'']
+    [BimoduleCategory C D M''] [BimoduleCategory D E N'']
+    (H : BimoduleFunctor C D M'' M') (I : BimoduleFunctor D E N'' N') :
+    ((b.precompose F G).precompose H I).Isomorphic (b.precompose (H.comp F) (I.comp G)) :=
+  (b.precomposeCompIso F G H I).isomorphic
+
 /-- Equivariantly isomorphic changes of input give linearly isomorphic pairings. -/
-theorem precompose_iso {F F' : BimoduleFunctor C D M' M} {G G' : BimoduleFunctor D E N' N}
+def precomposeIso {F F' : BimoduleFunctor C D M' M} {G G' : BimoduleFunctor D E N' N}
     (i : F ≅ F') (j : G ≅ G') :
-    (b.precompose F G).Isomorphic (b.precompose F' G') := by
+    (b.precompose F G).LinearIso (b.precompose F' G') := by
   let u := BimoduleFunctor.forget.mapIso i
   let v := BimoduleFunctor.forget.mapIso j
   have r (d : D) (m : M') : δₗ F.toFunctor (mop d) m ≫ i.hom.hom.app m ⊵ᵣ d =
@@ -241,5 +275,10 @@ theorem precompose_iso {F F' : BimoduleFunctor C D M' M} {G G' : BimoduleFunctor
       erw [← B.toFunctor.map_comp, ← B.toFunctor.map_comp]
       exact congrArg B.toFunctor.map (CategoryTheory.Prod.hom_ext
         ((Category.id_comp _).trans (Category.comp_id _).symm) (j.hom.right (mop A) n))
+
+theorem precompose_iso {F F' : BimoduleFunctor C D M' M} {G G' : BimoduleFunctor D E N' N}
+    (i : F ≅ F') (j : G ≅ G') :
+    (b.precompose F G).Isomorphic (b.precompose F' G') :=
+  (b.precomposeIso i j).isomorphic
 
 end CatLib.BalancedBifunctor.OuterActions

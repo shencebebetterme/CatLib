@@ -104,7 +104,7 @@ theorem map_actMul (Φ : X ⟶ Y) (x : X.toGrayCat.hom i j) (a b : E) :
 /-- The action of the unit as a cell. -/
 theorem cell_centralActUnit (x : X.toGrayCat.hom i j) : cell (centralActUnit X x).hom =
     cell ((X.toGrayCat.actRight x).map (ε (X.central.fn i))) :=
-  cell_eqToHom_comp (actRight_obj_id x).symm _
+  cell_eqToHom_comp (X.toGrayCat.actRight_obj_id x).symm _
 
 /-- A morphism over `E` respects the actions of the unit. -/
 theorem map_centralActUnit (Φ : X ⟶ Y) (x : X.toGrayCat.hom i j) :
@@ -119,7 +119,7 @@ theorem map_centralActUnit (Φ : X ⟶ Y) (x : X.toGrayCat.hom i j) :
     refine Eq.trans ?_ ((congrArg cell h).trans
       ((cell_eqToHom_comp _ _).trans (cell_comp_eqToHom _ _)))
     refine (congrArg cell (((Φ.functor.fn i j).map x x).map_comp
-      (eqToHom (actRight_obj_id x).symm) ((X.toGrayCat.actRight x).map (ε _)))).trans ?_
+      (eqToHom (X.toGrayCat.actRight_obj_id x).symm) ((X.toGrayCat.actRight x).map (ε _)))).trans ?_
     rw [eqToHom_map]
     exact cell_eqToHom_comp _ _
   have h₂ := (Φ.compat.isMonoidal i).unit

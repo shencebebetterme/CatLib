@@ -81,20 +81,32 @@ variable {k : Type*} [Field k]
     {C D P : Type*} [Category* C] [Category* D] [Category* P]
     [Abelian C] [Abelian D] [Abelian P] [Linear k C] [Linear k D] [Linear k P]
     {A : Type u} [Category.{v} A] [Abelian A] [Linear k A]
-    [MonoidalCategory (C × D)] [MonoidalCategory P] [RigidCategory P] [MonoidalPreadditive P] [MonoidalLinear k P]
-    [MonoidalCategory A] [RigidCategory A] [MonoidalPreadditive A] [MonoidalLinear k A]
+    [MonoidalCategory (C × D)] [MonoidalCategory P] [MonoidalPreadditive P] [MonoidalLinear k P]
+    [MonoidalCategory A] [MonoidalPreadditive A] [MonoidalLinear k A]
     (T : DeligneTensorProduct.{v,u} k C D P)
 variable [T.tensor.obj.Monoidal] (F : P ⥤ A) [F.Linear k] [PreservesFiniteColimits F]
     (G : C × D ⥤ A) [G.Monoidal] (e : T.tensor.obj ⋙ F ≅ G)
 local notation "rex" => rightExactLinear k P A
 
+section
+variable [∀ X : P, PreservesFiniteColimits (tensorLeft X)]
+    [∀ X : P, PreservesFiniteColimits (tensorRight X)]
+    [∀ X : A, PreservesFiniteColimits (tensorLeft X)]
+    [∀ X : A, PreservesFiniteColimits (tensorRight X)]
+variable {X : Type*} [Category* X] [MonoidalCategory X]
+    (U : X ⥤ P) [U.Monoidal] (H : X ⥤ A) [H.Monoidal] (i : U ⋙ F ≅ H)
+    (test : DetectsTransformations k A U.obj)
+    (j : curriedTensorPre F ≅ curriedTensorPost F)
+    (hj : ∀ x y, (j.hom.app (U.obj x)).app (U.obj y) =
+      (i.hom.app x ⊗ₘ i.hom.app y) ≫ μ H x y ≫ i.inv.app (x ⊗ y) ≫ F.map (δ U x y))
+
 set_option backward.defeqAttrib.useBackward true in
-/-- A right exact linear functor inherits a strong monoidal structure from
-a monoidal functor on exterior products and an isomorphism of restrictions. -/
-def coreMonoidalOfExterior : F.CoreMonoidal := by
+/-- Given a tensorator extending the prescribed one on a detecting family,
+all three coherence laws follow by testing on that family. -/
+def coreMonoidalOfTensorator : F.CoreMonoidal := by
   refine Functor.CoreMonoidal.ofBifunctor
-    (εIso G ≪≫ e.symm.app _ ≪≫ F.mapIso (εIso T.tensor.obj).symm) (T.tensoratorOfExterior F G e) ?_ ?_ ?_
-  · apply T.hom₃_ext
+    (εIso H ≪≫ i.symm.app _ ≪≫ F.mapIso (εIso U).symm) j ?_ ?_ ?_
+  · apply hom₃_ext_of_detects test
     · intro x
       constructor
       · intro y
@@ -117,17 +129,27 @@ def coreMonoidalOfExterior : F.CoreMonoidal := by
     · intro y z
       change rex (tensorRight (y ⊗ z) ⋙ F)
       exact ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstance⟩
-    · exact ExteriorTensorator.associativity T.tensor.obj F G e _ (T.tensoratorOfExterior_app F G e)
-  · apply T.hom_ext
+    · exact ExteriorTensorator.associativity U F H i _ hj
+  · apply test
     · change rex (F ⋙ tensorLeft (𝟙_ A))
       exact ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstance⟩
     · exact ⟨inferInstanceAs (PreservesFiniteColimits F),inferInstance⟩
-    · exact ExteriorTensorator.leftUnit T.tensor.obj F G e _ (T.tensoratorOfExterior_app F G e)
-  · apply T.hom_ext
+    · exact ExteriorTensorator.leftUnit U F H i _ hj
+  · apply test
     · change rex (F ⋙ tensorRight (𝟙_ A))
       exact ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstance⟩
     · exact ⟨inferInstanceAs (PreservesFiniteColimits F),inferInstance⟩
-    · exact ExteriorTensorator.rightUnit T.tensor.obj F G e _ (T.tensoratorOfExterior_app F G e)
+    · exact ExteriorTensorator.rightUnit U F H i _ hj
+
+end
+
+variable [RigidCategory P] [RigidCategory A]
+
+/-- A right exact linear functor inherits a strong monoidal structure from
+a monoidal functor on exterior products and an isomorphism of restrictions. -/
+def coreMonoidalOfExterior : F.CoreMonoidal :=
+  coreMonoidalOfTensorator (k := k) F T.tensor.obj G e T.hom_ext
+    (T.tensoratorOfExterior F G e) (T.tensoratorOfExterior_app F G e)
 
 @[instance_reducible]
 def monoidalOfExterior : F.Monoidal := (T.coreMonoidalOfExterior F G e).toMonoidal

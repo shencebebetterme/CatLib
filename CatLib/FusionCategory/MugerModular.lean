@@ -29,6 +29,7 @@ section
 variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [BraidedFusionCategory k C]
     [Fintype (SimpleClass C)] (S : ClosedSimpleClasses k C)
 
+omit [Fintype (SimpleClass C)] in
 /-- Restricting the twist or pulling back the ribbon gives the same structure. -/
 theorem restrictRibbon_eq_pullback (r : RibbonStructure C) :
     S.restrictRibbon r = r.pullback S.property.ι := by
@@ -45,6 +46,27 @@ theorem modular_centralizer (r : RibbonStructure C) (hm : r.IsModular k)
   rw [centralizer, centralizerClasses_property]
   exact TensorCategory.IsModularSubcategory.centralizer k r.θ hm
     (fun X _ => split_of_isAlgClosed C k X) S.property hs
+
+omit [IsAlgClosed k] in
+/-- Proper full replete fusion subcategories have strictly smaller rank. -/
+theorem rank_lt_of_ne_top (h : S ≠ ⊤) :
+    Nat.card (SimpleClass S.Category) < Nat.card (SimpleClass C) := by
+  classical
+  rw [Nat.card_congr S.simpleEquiv, Nat.card_eq_fintype_card, Nat.card_eq_fintype_card]
+  apply Fintype.card_lt_of_injective_not_surjective Subtype.val Subtype.val_injective
+  intro sur
+  apply h
+  apply top_unique
+  intro i _
+  obtain ⟨j,rfl⟩ := sur i
+  exact j.property
+
+/-- The centralizer of a nontrivial nondegenerate subcategory is proper. -/
+theorem centralizer_ne_top (nd : IsMugerNondegenerate S.Category)
+    (h : S ≠ trivial k) : S.centralizer ≠ ⊤ := by
+  intro eq
+  apply h
+  simpa only [eq, inf_top_eq] using S.nondegenerate_iff_inf_centralizer.mp nd
 
 end
 
@@ -64,18 +86,5 @@ theorem doubleCentralizerOver (nd : IsMugerNondegenerate C) :
   rw [← property_le_iff, centralizer, centralizerClasses_property, centralizer,
     centralizerClasses_property, S.isTensor.double_centralizer k]
   exact IsTensorSubcategory.join_le k S.isTensor le_rfl h
-
-/-- Proper full replete fusion subcategories have strictly smaller rank. -/
-theorem rank_lt_of_ne_top (h : S ≠ ⊤) :
-    Nat.card (SimpleClass S.Category) < Nat.card (SimpleClass C) := by
-  classical
-  rw [Nat.card_congr S.simpleEquiv, Nat.card_eq_fintype_card, Nat.card_eq_fintype_card]
-  apply Fintype.card_lt_of_injective_not_surjective Subtype.val Subtype.val_injective
-  intro sur
-  apply h
-  apply top_unique
-  intro i _
-  obtain ⟨j,rfl⟩ := sur i
-  exact j.property
 
 end CatLib.ClosedSimpleClasses

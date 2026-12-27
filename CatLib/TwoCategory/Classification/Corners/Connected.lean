@@ -44,7 +44,7 @@ variable (e x) in
 to `e`. -/
 def ActsAlike (z : D.CentralEnd) : Prop :=
   ∀ f : z.app 0 ⟶ 𝟙 (D.unit 0), value z f x ≫ scalar D e x =
-    (D.actRight x).map f ≫ eqToHom (actRight_obj_id D x) ≫ scalar D e x
+    (D.actRight x).map f ≫ eqToHom (D.actRight_obj_id x) ≫ scalar D e x
 
 /-- Summands that act alike add up to a central endomorphism that acts alike. -/
 theorem ActsAlike.of_sum {m : ℕ} {z : D.CentralEnd} {z' : Fin m → D.CentralEnd}
@@ -80,10 +80,10 @@ theorem actsAlike_unit (he : ∀ a, ∃ c : k, e ≫ a = c • e) (hx : scalar D
   have h : e ≫ a = a ≫ e := CatLib.TensorCategory.unit_end_comm (C := D.EndUnit 0) e a
   have h1 : coscalar D a x ≫ scalar D e x = scalar D a x ≫ scalar D e x := by
     rw [hx, ← coscalar_comp, ← h, hc, coscalar_smul, ← hx, ← scalar_smul, ← hc, h, scalar_comp]
-  have h2 : value (CentralEnd.unit D) a x = eqToHom (actRight_obj_id D x) ≫ coscalar D a x := by
+  have h2 : value (CentralEnd.unit D) a x = eqToHom (D.actRight_obj_id x) ≫ coscalar D a x := by
     simp [value, coscalar, CentralEnd.unit]
-  have h3 : (eqToHom (actRight_obj_id D x) ≫ coscalar D a x) ≫ scalar D e x =
-      (D.actRight x).map a ≫ eqToHom (actRight_obj_id D x) ≫ scalar D e x := by
+  have h3 : (eqToHom (D.actRight_obj_id x) ≫ coscalar D a x) ≫ scalar D e x =
+      (D.actRight x).map a ≫ eqToHom (D.actRight_obj_id x) ≫ scalar D e x := by
     rw [Category.assoc, h1, scalar]
     simp
   exact (congrArg (· ≫ scalar D e x) h2).trans h3

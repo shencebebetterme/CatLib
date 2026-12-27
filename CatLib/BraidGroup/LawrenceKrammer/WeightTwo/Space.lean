@@ -83,6 +83,57 @@ theorem lift_mem (n : ℕ) (x : Pair n → R) : lift q s (emb n x) ∈ highest q
   exact Submodule.add_mem _ (single_mem_supported R _ p.1.2.isLt)
     (Submodule.smul_mem _ _ (single_mem_supported R _ p.1.1.isLt))
 
+variable (n : ℕ)
+
+/-- Highest vectors obtained by clearing the denominator of the diagonal coordinates. -/
+def integralColumns : (Pair n → R) →ₗ[R] highest q s n :=
+  ((lift q s).comp (emb n)).codRestrict _ (lift_mem q s n)
+
+/-- The inverse up to a scalar reads off the two distinct positions. -/
+def mixedCoordinates : highest q s n →ₗ[R] (Pair n → R) where
+  toFun w i := w.val.1 (i.val.1.val,i.val.2.val)
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+theorem mixed_integralColumns :
+    (mixedCoordinates q s n).comp (integralColumns q s n) = raiseTwoCoeff q s • LinearMap.id := by
+  refine LinearMap.ext fun x => ?_
+  funext i
+  change (raiseTwoCoeff q s • emb n x) (i.val.1.val,i.val.2.val) = raiseTwoCoeff q s • x i
+  rw [Finsupp.smul_apply,emb_apply_apply]
+
+theorem integralColumns_mixed :
+    (integralColumns q s n).comp (mixedCoordinates q s n) = raiseTwoCoeff q s • LinearMap.id := by
+  refine LinearMap.ext fun w => ?_
+  obtain ⟨x,hx⟩ := w.property.1.1
+  have h : mixedCoordinates q s n w = x := by
+    funext i
+    change w.val.1 _ = _
+    rw [← hx,emb_apply_apply]
+  rw [LinearMap.comp_apply,h]
+  refine Subtype.ext (Prod.ext ?_ ?_)
+  · change raiseTwoCoeff q s • emb n x = raiseTwoCoeff q s • w.val.1
+    rw [hx]
+  · have e := LinearMap.mem_ker.mp w.property.2
+    change ((s : R) - (s⁻¹ : Rˣ)) • mixed q w.val.1 + raiseTwoCoeff q s • w.val.2 = 0 at e
+    change -((s : R) - (s⁻¹ : Rˣ)) • mixed q (emb n x) = raiseTwoCoeff q s • w.val.2
+    rw [hx,neg_smul,eq_neg_of_add_eq_zero_left e,neg_neg]
+
+/-- Two-sided inversion up to a nonzero common scalar gives a bijection. -/
+theorem bijective_of_comp_smul_id {k M N : Type*} [Field k] [AddCommMonoid M] [AddCommMonoid N]
+    [Module k M] [Module k N] (f : M →ₗ[k] N) (g : N →ₗ[k] M) {r : k} (hr : r ≠ 0)
+    (h₁ : g.comp f = r • LinearMap.id) (h₂ : f.comp g = r • LinearMap.id) :
+    Function.Bijective f := by
+  constructor
+  · intro x y h
+    have e : g.comp f x = g.comp f y := congrArg g h
+    rw [h₁,LinearMap.smul_apply,LinearMap.smul_apply] at e
+    exact smul_right_injective _ hr e
+  · intro y
+    refine ⟨r⁻¹ • g y,?_⟩
+    rw [map_smul,← LinearMap.comp_apply,h₂,LinearMap.smul_apply,
+      inv_smul_smul₀ hr,LinearMap.id_apply]
+
 variable {K : Type*} [Field K] {q s : Kˣ}
 
 theorem lift_injective (hr : raiseTwoCoeff q s ≠ (0 : K)) :
@@ -93,20 +144,9 @@ theorem lift_injective (hr : raiseTwoCoeff q s ≠ (0 : K)) :
 /-- Projection onto the mixed coordinates parametrizes the highest weight space. -/
 def equiv (hr : raiseTwoCoeff q s ≠ (0 : K)) (n : ℕ) :
     (Pair n → K) ≃ₗ[K] highest q s n :=
-  LinearEquiv.ofBijective
-    (((lift q s).comp (emb n)).codRestrict _ (lift_mem q s n)) (by
-      constructor
-      · exact fun _ _ h => emb_injective n (lift_injective hr (congrArg Subtype.val h))
-      · rintro ⟨⟨u,v⟩, ⟨⟨⟨x, hx⟩, -⟩, h⟩⟩
-        change emb n x = u at hx
-        subst u
-        refine ⟨(raiseTwoCoeff q s)⁻¹ • x, Subtype.ext (Prod.ext ?_ ?_)⟩
-        · change raiseTwoCoeff q s • emb n ((raiseTwoCoeff q s)⁻¹ • x) = emb n x
-          rw [map_smul, smul_inv_smul₀ hr]
-        · change ((s : K) - (s⁻¹ : Kˣ)) • mixed q (emb n x) + raiseTwoCoeff q s • v = 0 at h
-          change -((s : K) - (s⁻¹ : Kˣ)) • mixed q (emb n ((raiseTwoCoeff q s)⁻¹ • x)) = v
-          rw [map_smul, map_smul, smul_comm, neg_smul, eq_neg_of_add_eq_zero_left h, neg_neg,
-            inv_smul_smul₀ hr])
+  LinearEquiv.ofBijective (integralColumns q s n)
+    (bijective_of_comp_smul_id (integralColumns q s n) (mixedCoordinates q s n) hr
+      (mixed_integralColumns q s n) (integralColumns_mixed q s n))
 
 @[simp] theorem equiv_apply (hr : raiseTwoCoeff q s ≠ (0 : K)) (n : ℕ) (x : Pair n → K) :
     (equiv hr n x).val = lift q s (emb n x) := rfl

@@ -76,18 +76,12 @@ variable (k B) in
 /-- Every class is reached. The cylinder criterion proves injectivity
 before passage to topological realization. -/
 def diagramClasses : Classes k G B ≃ Diagram.Classes (𝒟) j₀ := by
-  let f : Classes k G B → Diagram.Classes (𝒟) j₀ :=
-    Quotient.lift (fun X => Diagram.classOf j₀ (X.classifyingDiagram e))
-      (fun X Y h => (Diagram.classOf_eq_iff j₀ _ _).mpr ((X.equivalent_iff_related e Y).mp h))
-  refine Equiv.ofBijective f ⟨?_,?_⟩
-  · intro x y
-    exact Quotient.inductionOn₂ x y fun X Y h =>
-      Quotient.sound ((X.equivalent_iff_related e Y).mpr ((Diagram.classOf_eq_iff j₀ _ _).mp h))
-  · intro t
-    obtain ⟨x,rfl⟩ := Diagram.classOf_surjective j₀ t
-    obtain ⟨y,hy,h⟩ := Diagram.exists_related j₀ x bp
-    obtain ⟨X,rfl⟩ := exists_classifyingDiagram e hy
-    exact ⟨Quotient.mk _ X,(Diagram.classOf_eq_iff _ _ _).mpr h.symm⟩
+  refine Diagram.classesEquiv j₀ (equivalence k G B) (fun X => X.classifyingDiagram e)
+    (fun X Y => X.equivalent_iff_related e Y) ?_
+  intro x
+  obtain ⟨y,hy,h⟩ := Diagram.exists_related j₀ x bp
+  obtain ⟨X,rfl⟩ := exists_classifyingDiagram e hy
+  exact ⟨X,h.symm⟩
 
 @[simp] theorem diagramClasses_mk :
     diagramClasses (e := e) k B (Quotient.mk _ X) =

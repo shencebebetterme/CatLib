@@ -17,15 +17,15 @@ open scoped MonoidalLeftAction Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 
+namespace InternalTrace
+section
 variable {k : Type*} [Field k] {C M : Type*} [Category* C] [Category* M]
-    [FiniteTensorCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
+    [FiniteMultitensorCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
     [LinearModuleCategory C M k]
 
-open FusionCenter
 variable [FiniteAbelianCategory k M]
 
-namespace InternalTrace
-variable (t : InternalTrace k C M) (ex : IsExactModuleAction C M) (split : IsSplit k M)
+variable (ex : IsExactModuleAction C M) (split : IsSplit k M)
 local notation "A" => Sigma.fst (adjoint k C M)
 
 include ex split
@@ -53,6 +53,20 @@ theorem simpleValues (T : C) [hp : Projective T]
   have n : F.map (P.π i) ≫ g.app i.rep = g.app (P.obj i) ≫ P.π i := g.naturality _
   erw [assoc, ← n, ← assoc, hj, id_comp] at h
   exact h.trans (Projective.factorThru_comp (v i) (P.π i))
+
+end
+
+variable {k : Type*} [Field k] {C M : Type*} [Category* C] [Category* M]
+    [FiniteTensorCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
+    [LinearModuleCategory C M k]
+
+open FusionCenter
+variable [FiniteAbelianCategory k M]
+
+variable (t : InternalTrace k C M) (ex : IsExactModuleAction C M) (split : IsSplit k M)
+local notation "A" => Sigma.fst (adjoint k C M)
+
+include ex split
 
 /-- Test a single irreducible character by a generalized element. -/
 theorem probe (i : SimpleClass M) :

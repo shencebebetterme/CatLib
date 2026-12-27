@@ -41,6 +41,26 @@ variable {A B : Type*} [Category* A] [Category* B] [MonoidalCategory A] [Monoida
 
 end
 
+/-- Central translations are braided with the reversed braiding on the source. -/
+@[instance_reducible] def centerActionReverseSource (k : Type*) [Field k]
+    (C M : Type*) [Category* C] [MonoidalCategory C] [Category* M] [Abelian M] [Linear k M]
+    [MonoidalLeftAction C M] [∀ X : C, (actionLeft M X).Linear k]
+    [∀ X : C, PreservesFiniteColimits (actionLeft M X)] :
+    letI := reverseBraiding (Center C)
+    (DualModuleCategory.centerAction C M k).Braided := by
+  letI := reverseBraiding (Center (DualModuleCategory C M k))
+  letI : (DualModuleCategory.centerAction C M k).Braided := centerActionBraided k C M
+  exact reverseBoth (DualModuleCategory.centerAction C M k)
+
+/-- Inverting half-braidings is braided with the reversed braiding on the target. -/
+@[instance_reducible] def centerOppositeReverseTarget (D : Type*) [Category* D]
+    [MonoidalCategory D] :
+    letI := reverseBraiding (Center Dᴹᵒᵖ)
+    (CenterOpposite.functor D).Braided := by
+  letI := reverseBraiding (Center D)
+  letI := CenterOpposite.braided (C := D)
+  exact reverseBoth (CenterOpposite.functor D)
+
 section
 variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
 

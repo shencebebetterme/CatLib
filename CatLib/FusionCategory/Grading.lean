@@ -5,6 +5,12 @@ Created: 2026-12-13 00:04:11 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.LiftedModels
+public import CatLib.FusionCategory.Grading.MarkedObstruction
+
+public import CatLib.FusionCategory.Grading.CrossedExtensionClassification
+public import CatLib.FusionCategory.Grading.CrossedNeutralObstruction
+
 public import CatLib.FusionCategory.Grading.ExtensionClassification
 
 public import CatLib.FusionCategory.Grading.PicardLiftedRealization

@@ -5,6 +5,11 @@ Created: 2026-12-06 19:14:56 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.ExtensionClassification
+public import CatLib.FusionCategory.Grading.CrossedExtensionClassification
+public import CatLib.FusionCategory.Morita.PicardComparison
+public import CatLib.FusionCategory.Finiteness.CrossedRankFamily
+public import CatLib.Classification.Modular.WZW
 public import CatLib.HopfAlgebra.Functions.Quasitriangular
 public import CatLib.Models.GradedVec.Twist.DoubleTMatrix
 public import CatLib.Models.SuperVectorSpaces
@@ -1656,11 +1661,15 @@ open CategoryTheory MonoidalCategory
 -- Brauer–Picard classifying space, with obstruction and torsor descriptions of the data.
 -- An existing faithful grading supplies the lift and vanishing of both obstructions.
 -- Conversely, when O₃ vanishes one can choose binary products realizing associative comparisons
--- on the center. This leaves the full homotopy classification as a separate step.
+-- on the center. Pointed maps classify marked graded extensions. In the crossed braided
+-- case the target is the Picard space of the chosen braided neutral category.
 #check FusionGrading.componentCenterLift
 #check FusionGrading.component_obstruction₃_eq_zero
 #check FusionGrading.component_obstruction₄_eq_zero
 #check PicardMultiplication.exists_realization_of_obstruction₃_eq_zero
+#check FusionGrading.extensionClassification
+#check crossedExtensionClassification
+#check PicardModule.picard_equivalent_braidedAutGroupoid
 
 -- §8.27.5 (p. 266). For SLₙ the representation and Verlinde rings are categorified by
 -- quantum groups up to cocycle twisting of the associator. The check gives the sl₂
@@ -1691,6 +1700,9 @@ open CategoryTheory MonoidalCategory
 -- CatLib proves the congruence and finiteness statements for complex modular categories.
 #check FusionCenter.ribbon_projective_gamma_le_ker_iff
 #check finite_modular_family_of_rank_le
+-- Related consequences at bounded rank, including the based rings of prime modular categories.
+#check CrossedBraiding.exists_bound
+#check RibbonStructure.IsPrimeModular.wzw_classification
 
 -- §8.27.11 (pp. 272–273) describes modular invariants via matrices commuting with the modular
 -- representation. The entries are nonnegative integers, with vacuum multiplicity one.

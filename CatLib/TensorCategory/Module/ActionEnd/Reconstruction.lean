@@ -25,7 +25,7 @@ set_option maxRecDepth 4096
 set_option backward.isDefEq.respectTransparency false
 
 universe v
-variable {k : Type*} [Field k] {C M N : Type*} [Category.{v} C] [FiniteTensorCategory k C]
+variable {k : Type*} [Field k] {C M N : Type*} [Category.{v} C] [FiniteMultitensorCategory k C]
     [Category.{v} M] [Abelian M] [Linear k M] [MonoidalLeftAction C M] [LinearModuleCategory C M k]
     [FiniteAbelianCategory k M]
     [Category.{v} N] [Abelian N] [Linear k N] [MonoidalLeftAction C N] [LinearModuleCategory C N k]

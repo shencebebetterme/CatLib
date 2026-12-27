@@ -32,7 +32,7 @@ private theorem rankThreeQuotient (a : Model) (d : Fin 3 → ℂ)
     apply mul_right_cancel₀ (nz 0)
     rw [one_mul]
     have e := h 0 0
-    cases a <;> simpa [Fin.sum_univ_three,table,selfDualTable,pointedTable] using e
+    cases a <;> simpa [Fin.sum_univ_three,table,selfDualTable,pointedTable, FusionTable.ofAdd] using e
   have inv (j : Fin 3) (u : ℂ) (hu : IsIntegral ℤ u) (eq : d j * u = 1) :
       IsIntegral ℤ (D / d j) := by
     rw [div_eq_mul_inv,inv_eq_of_mul_eq_one_right eq]
@@ -57,7 +57,7 @@ private theorem rankThreeQuotient (a : Model) (d : Fin 3 → ℂ)
   cases a with
   | pointed =>
     have e : d 1 * d 2 = 1 := by
-      simpa [Fin.sum_univ_three,table,pointedTable,unit] using xy
+      simpa [Fin.sum_univ_three,table,pointedTable, FusionTable.ofAdd,unit] using xy
     fin_cases i
     · exact triv
     · exact inv 1 _ (integ 2) e

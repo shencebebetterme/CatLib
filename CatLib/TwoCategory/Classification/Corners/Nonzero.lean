@@ -72,7 +72,7 @@ theorem exists_scalar_comp_coscalar_ne_zero [IsAlgClosed k] (hD : D.IsMultifusio
       exact hD.isFiniteSemisimpleTwoCategory) hD.hasDuals
   obtain ⟨t, r, hr, ht⟩ : ∃ (t : 𝟙 (D.unit 0) ⟶ A.app 0) (r : A.app 0 ⟶ 𝟙 (D.unit 0)),
       t ≫ r = 𝟙 _ ∧ ∀ x : D.hom 0 0, (D.actRight x).map t ≫ value A c x =
-        eqToHom (actRight_obj_id D x) ≫ coscalar D e' x := by
+        eqToHom (D.actRight_obj_id x) ≫ coscalar D e' x := by
     obtain ⟨g, hg, -⟩ := hA (CentralEnd.unit D) e'
     have hg0 : g ≠ 0 := fun h0 => he' (by
       rw [← hg, h0]
@@ -83,7 +83,7 @@ theorem exists_scalar_comp_coscalar_ne_zero [IsAlgClosed k] (hD : D.IsMultifusio
     simp [value, coscalar, CentralEnd.unit]
   have h1 : e ≫ t = 0 := eq_of_value (hu 0) fun x => by
     rw [Functor.map_comp, Category.assoc, ht, Functor.map_zero, Limits.zero_comp,
-      ← cancel_epi (eqToHom (actRight_obj_id D x).symm), Limits.comp_zero, ← h x, scalar]
+      ← cancel_epi (eqToHom (D.actRight_obj_id x).symm), Limits.comp_zero, ← h x, scalar]
     simp
   rw [← Category.comp_id e, ← hr, reassoc_of% h1, Limits.zero_comp] at he
   exact he rfl

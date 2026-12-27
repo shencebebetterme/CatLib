@@ -49,8 +49,7 @@ theorem third :
   (pentagon k C).third (vertex k C)
 
 theorem higher (n : ℕ) (hn : 4 ≤ n) :
-    Subsingleton (HomotopyGroup.Pi n (B).right (B).pt) := by
-  obtain ⟨m,rfl⟩ := Nat.exists_eq_add_of_le' hn
-  exact (pentagon k C).higher (vertex k C) m
+    Subsingleton (HomotopyGroup.Pi n (B).right (B).pt) :=
+  (pentagon k C).higher_of_four_le (vertex k C) n hn
 
 end CatLib.BrauerPicard

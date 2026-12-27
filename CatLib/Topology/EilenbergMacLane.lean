@@ -15,7 +15,8 @@ open scoped Topology
 namespace CatLib
 
 /-- A path connected space with fundamental group isomorphic to `G` and
-vanishing higher homotopy groups. -/
+vanishing higher homotopy groups at every base point. This follows the
+convention of Aschenbrenner, Friedl and Wilton, *3-Manifold Groups*, p. 32. -/
 def IsEilenbergMacLaneOne (G : Type*) [Group G] (X : Type*) [TopologicalSpace X] : Prop :=
   PathConnectedSpace X ∧
     ∀ x : X, Nonempty (FundamentalGroup X x ≃* G) ∧ ∀ n ≥ 2, Subsingleton (π_ n X x)

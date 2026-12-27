@@ -5,7 +5,7 @@ Created: 2026-12-07 16:55:11 +08:00
 -/
 module
 
-public import CatLib.FusionRing.Table.Laws
+public import CatLib.FusionRing.Table.Relabel
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.BigOperators
@@ -27,11 +27,11 @@ variable {n : ℕ}
 
 /-- An isomorphism of tables is a simultaneous relabeling of the three indices. -/
 def Isomorphic (t s : FusionTable n) : Prop :=
-  ∃ e : Equiv.Perm (Fin n), ∀ i j k, t i j k = s (e i) (e j) (e k)
+  Relabels t s
 
 instance (t s : FusionTable n) : Decidable (t.Isomorphic s) := by
   letI : Fintype (Equiv.Perm (Fin n)) := fintypePerm
-  unfold Isomorphic
+  unfold Isomorphic Relabels
   infer_instance
 
 /-- The squared norm of the structure tensor helps discard impossible relabelings. -/

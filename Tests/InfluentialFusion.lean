@@ -52,6 +52,14 @@ example (k G : Type u) [Field k] [IsAlgClosed k] [Group G] [Finite G]
     FusionGrading.MarkedModel.Classes k G B ≃ FusionGrading.MarkedBrauerPicardData.Classes k G B :=
   FusionGrading.markedBrauerPicardClassification k G B
 
+-- Compare the algebraic parameters directly with pointed homotopy classes.
+example (k G : Type u) [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Finite G]
+    (B : Type (u+1)) [Category.{u} B] [FusionCategory k B] :
+    FusionGrading.MarkedBrauerPicardData.Classes k G B ≃
+      PointedHomotopyClasses (nerveClassifyingSpace (ULift.{u+2} G)) (BrauerPicard.space k B) :=
+  (FusionGrading.markedBrauerPicardClassification k G B).symm.trans
+    (FusionGrading.pointedBrauerPicardClassification k B MulEquiv.ulift)
+
 -- 31. Recovery of a linear tensor equivalence from the self-duality rules.
 example {A : Type} [Fintype A] [DecidableEq A] [AddCommGroup A]
     {C : Type*} [Category.{0} C] [FusionCategory ℂ C]
@@ -160,6 +168,19 @@ example (C : Type*) [Category* C] [MonoidalCategory C] [Preadditive C]
 #print axioms InvertibleBimoduleClass.IsMultiplicative.extension_iff
 #print axioms PicardMultiplication.AssociativeProducts.associatorTorsor
 #print axioms FusionGrading.markedBrauerPicardClassification
+#print axioms FusionGrading.extensionClassification
+#print axioms FusionGrading.MarkedModel.extensionClassification_eq_iff
+#print axioms FusionGrading.MarkedModel.existsUnique_classifyingClass
+#print axioms crossedExtensionClassification
+#print axioms BraidedCrossedExtension.crossedExtensionClassification_eq_iff
+#print axioms BraidedCrossedExtension.isEquivalent_iff_common_class
+#print axioms PicardModule.fundamentalGroup
+#print axioms PicardModule.second
+#print axioms PicardModule.third
+#print axioms PicardModule.higher
+#print axioms PicardModule.picard_equivalent_braidedAutGroupoid
+#print axioms BraidedAutEquivClass.LiftClasses.exists_representing_iff
+#print axioms FusionGrading.ChargedExtension.RealizesLift.equivalent_iff
 #print axioms TambaraYamagami.add_comm_of_fusion
 #print axioms TambaraYamagami.classification_of_split
 #print axioms TambaraYamagami.equivalent_iff

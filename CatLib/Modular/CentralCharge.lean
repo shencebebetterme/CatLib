@@ -54,6 +54,16 @@ theorem gaussSum_ne_zero (hm : r.IsModular ℂ) : g ≠ 0 := by
   rw [hz,zero_mul] at h
   exact sphericalGlobalDimension_ne_zero _ r.isSpherical h.symm
 
+/-- The normalization of the linear modular representation uses the
+positive square root of the global dimension. -/
+theorem gaussSum_norm_sq (hm : r.IsModular ℂ) :
+    (‖g‖ : ℂ) ^ 2 = ∑ i : L, d i ^ 2 := by
+  rw [← Complex.ofReal_pow, ← Complex.normSq_eq_norm_sq, ← Complex.mul_conj,
+    gaussSum_mul_conj r hm]
+
+theorem gaussSum_norm_ne_zero (hm : r.IsModular ℂ) : (‖g‖ : ℂ) ≠ 0 :=
+  Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr (gaussSum_ne_zero r hm))
+
 /-- The positive square root is `|τ⁺(C)| = √(∑ i, |dᵢ|²)`. -/
 theorem gaussSum_norm (hm : r.IsModular ℂ) :
     ‖g‖ = Real.sqrt (∑ i : L, ‖d i‖^2) := by

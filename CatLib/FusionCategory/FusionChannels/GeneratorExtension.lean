@@ -39,7 +39,7 @@ theorem Covers.test (h : Covers X) (G : C ⥤ D) [G.Additive]
   have b := G.map r.i ≫= eq (r.r ≫ a)
   rwa [← assoc,← assoc,← G.map_comp,r.retract_assoc] at b
 
-private theorem restrictIso {A B : Type*} [Category* A] [Category* B] (G H : A ⥤ B)
+theorem restrictIso {A B : Type*} [Category* A] [Category* B] (G H : A ⥤ B)
     {W Z : A} (u : G.obj W ≅ H.obj W)
     (t : ∀ f : W ⟶ W, G.map f ≫ u.hom = u.hom ≫ H.map f)
     (r : Retract Z W) :

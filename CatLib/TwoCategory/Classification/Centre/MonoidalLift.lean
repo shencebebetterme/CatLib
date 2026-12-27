@@ -60,10 +60,10 @@ theorem comm_ε {i j : ι} (x : D.hom i j) :
     NatIso.ofComponents (fun e => J.halfBraiding e x) fun f => J.natural_hom f x
   have h' := ε_comp_app_of_tensor h ?_
   · simp only [Functor.LaxMonoidal.comp_ε, Category.assoc] at h'
-    have e : ε (D.actRight x) = eqToHom (actRight_obj_id x).symm := rfl
-    have e' : ε (D.actLeft x) = eqToHom (actLeft_obj_id x).symm := rfl
+    have e : ε (D.actRight x) = eqToHom (D.actRight_obj_id x).symm := rfl
+    have e' : ε (D.actLeft x) = eqToHom (D.actLeft_obj_id x).symm := rfl
     rw [e, e'] at h'
-    refine (cancel_epi (eqToHom (actRight_obj_id x).symm)).1 (h'.trans ?_)
+    refine (cancel_epi (eqToHom (D.actRight_obj_id x).symm)).1 (h'.trans ?_)
     rw [eqToHom_trans_assoc]
   · simp only [Functor.LaxMonoidal.comp_μ, Category.assoc]
     refine (congrArg (μ (D.actRight x) _ _ ≫ ·) (J.monoidal (𝟙_ E) (𝟙_ E) x)).trans ?_

@@ -34,7 +34,7 @@ variable {k : Type w} [Field k] {ι : Type} {D : LinearGrayCat.{w, u} k ι} {i j
 /-- The value at `x` of a 2-morphism from a central endomorphism to an identity. -/
 def value (z : D.CentralEnd) (f : z.app l ⟶ 𝟙 _) (x : D.hom j l) :
     (D.actRight x).obj (z.app j) ⟶ 𝟙 x :=
-  (z.halfBraiding x).hom ≫ (D.actLeft x).map f ≫ eqToHom (actLeft_obj_id x)
+  (z.halfBraiding x).hom ≫ (D.actLeft x).map f ≫ eqToHom (D.actLeft_obj_id x)
 
 /-- Values are natural in the object. -/
 theorem value_natural (z : D.CentralEnd) (f : z.app l ⟶ 𝟙 _) {x x' : D.hom j l} (g : x ⟶ x') :
@@ -49,8 +49,8 @@ theorem value_natural (z : D.CentralEnd) (f : z.app l ⟶ 𝟙 _) {x x' : D.hom 
 
 /-- The image of a 2-morphism to an identity is natural in the object. -/
 theorem actRight_natural {p : D.EndUnit j} (f : p ⟶ 𝟙 _) {x x' : D.hom j l} (g : x ⟶ x') :
-    ((D.actRight x).map f ≫ eqToHom (actRight_obj_id x)) ▷ g ≫ (λ_ g).hom ≫ (ρ_ g).inv =
-      (D.swapRight p g).hom ≫ g ◁ ((D.actRight x').map f ≫ eqToHom (actRight_obj_id x')) := by
+    ((D.actRight x).map f ≫ eqToHom (D.actRight_obj_id x)) ▷ g ≫ (λ_ g).hom ≫ (ρ_ g).inv =
+      (D.swapRight p g).hom ≫ g ◁ ((D.actRight x').map f ≫ eqToHom (D.actRight_obj_id x')) := by
   have h := legsComm_swapRight D f g
   unfold LegsComm at h
   replace h := congrArg cell h
@@ -68,8 +68,8 @@ theorem value_comp (z z' : D.CentralEnd) (f : z.app l ⟶ 𝟙 _) (f' : z'.app l
     (x : D.hom j l) : value (CentralEnd.comp z z') (f ▷ z'.app l ≫ (λ_ _).hom ≫ f') x =
       eqToHom (D.actRight_comp x _ _) ≫ value z f x ▷ _ ≫ (λ_ _).hom ≫ value z' f' x := by
   have h : (z.halfBraiding x).hom ▷ _ ≫ _ ◁ (z'.halfBraiding x).hom ≫
-      ((D.actLeft x).map f ≫ eqToHom (actLeft_obj_id x)) ▷ _ ≫ (λ_ _).hom ≫ (D.actLeft x).map f' ≫
-        eqToHom (actLeft_obj_id x) = value z f x ▷ _ ≫ (λ_ _).hom ≫ value z' f' x := by
+      ((D.actLeft x).map f ≫ eqToHom (D.actLeft_obj_id x)) ▷ _ ≫ (λ_ _).hom ≫ (D.actLeft x).map f' ≫
+        eqToHom (D.actLeft_obj_id x) = value z f x ▷ _ ≫ (λ_ _).hom ≫ value z' f' x := by
     simp only [value, comp_whiskerRight, Category.assoc]
     rw [whisker_exchange_assoc, whisker_exchange_assoc, leftUnitor_naturality_assoc]
   replace h := congrArg cell h
@@ -120,7 +120,7 @@ variable {A : D.CentralEnd} {c : A.app l ⟶ 𝟙 (D.unit l)}
 /-- The value past a unit. -/
 theorem value_unit (z : D.CentralEnd) (f : z.app l ⟶ 𝟙 _) :
     value z f (D.unit l) =
-      (D.actRight (D.unit l)).map f ≫ eqToHom (actRight_obj_id (D.unit l)) := by
+      (D.actRight (D.unit l)).map f ≫ eqToHom (D.actRight_obj_id (D.unit l)) := by
   apply eq_of_cell
   simp [value, CentralEnd.cell_halfBraiding_unit]
   exact id_vcomp rfl
@@ -129,8 +129,8 @@ include hu in
 /-- The idempotents of the component of the unit, as a section of the counit. -/
 theorem exists_section : ∃ s : 𝟙 (D.unit l) ⟶ A.app l, s ≫ c = 𝟙 _ ∧ ∀ x : D.hom l l,
     (D.actRight x).map s ≫ value A c x =
-      eqToHom (actRight_obj_id x) ≫ (exists_component hD (D.unit l) x).choose := by
-  obtain ⟨s, hs⟩ := exists_value hu (fun x => eqToHom (actRight_obj_id x) ≫
+      eqToHom (D.actRight_obj_id x) ≫ (exists_component hD (D.unit l) x).choose := by
+  obtain ⟨s, hs⟩ := exists_value hu (fun x => eqToHom (D.actRight_obj_id x) ≫
     (exists_component hD (D.unit l) x).choose) fun {x x'} f => by
       have h := congrArg cell (component_natural hD (D.unit l) f)
       apply eq_of_cell
@@ -150,7 +150,7 @@ theorem exists_section : ∃ s : 𝟙 (D.unit l) ⟶ A.app l, s ≫ c = 𝟙 _ �
 /-- Values and images agree on the component of the unit. -/
 theorem whiskerLeft_value (z : D.CentralEnd) (f : z.app l ⟶ 𝟙 _) {x : D.hom l l}
     (g : D.unit l ⟶ x) :
-    g ◁ (value z f x - (D.actRight x).map f ≫ eqToHom (actRight_obj_id x)) = 0 := by
+    g ◁ (value z f x - (D.actRight x).map f ≫ eqToHom (D.actRight_obj_id x)) = 0 := by
   have h₁ := value_natural z f g
   have h₂ := actRight_natural f g
   rw [value_unit, h₂, cancel_epi] at h₁
@@ -170,7 +170,7 @@ theorem exists_linear_section : ∃ s : 𝟙 (D.unit l) ⟶ A.app l, s ≫ c = �
   have hx := hs x
   set θ := (exists_component hD (D.unit l) x).choose
   have h : θ ▷ _ ≫ (λ_ _).hom ≫ value A c x =
-      (λ_ _).hom ≫ (D.actRight x).map c ≫ eqToHom (actRight_obj_id x) ≫ θ := by
+      (λ_ _).hom ≫ (D.actRight x).map c ≫ eqToHom (D.actRight_obj_id x) ≫ θ := by
     have h := h₂ _ (whiskerLeft_value A c)
     rw [id_whiskerLeft, ← Category.assoc, ← Category.assoc] at h
     replace h := Limits.zero_of_comp_mono _ h
@@ -180,7 +180,7 @@ theorem exists_linear_section : ∃ s : 𝟙 (D.unit l) ⟶ A.app l, s ≫ c = �
       simp
     rw [h, hθ, Category.assoc]
   have h₄ : (D.actRight x).map (s ▷ A.app l ≫ m) ≫ value A c x =
-      eqToHom (D.actRight_comp x _ _) ≫ (eqToHom (actRight_obj_id x) ≫ θ) ▷ _ ≫ (λ_ _).hom ≫
+      eqToHom (D.actRight_comp x _ _) ≫ (eqToHom (D.actRight_obj_id x) ≫ θ) ▷ _ ≫ (λ_ _).hom ≫
         value A c x := by
     rw [Functor.map_comp, Category.assoc, hm, actRight_map_whiskerRight, ← hx]
     simp

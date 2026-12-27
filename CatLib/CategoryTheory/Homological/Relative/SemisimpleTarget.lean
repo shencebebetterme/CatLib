@@ -27,6 +27,16 @@ variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
 include ss
 
 omit [Abelian C] [Abelian D] in
+/-- The counit supplies a projective presentation when objects of the
+target of a faithful right adjoint are projective. -/
+theorem enoughProjectives_of_semisimple [U.Faithful] {L : D ⥤ C} (a : L ⊣ U) :
+    EnoughProjectives C where
+  presentation X := ⟨{
+    p := L.obj (U.obj X)
+    projective := a.map_projective _ (ss _)
+    f := a.counit.app X }⟩
+
+omit [Abelian C] [Abelian D] in
 theorem split_epi_map_of_semisimple {X Y : C} (q : X ⟶ Y) [Epi q] :
     IsSplitEpi (U.map q) := by
   let := ss (U.obj Y)

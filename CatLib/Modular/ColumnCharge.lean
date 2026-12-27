@@ -105,9 +105,7 @@ theorem centralCharge_fixed_square (σ : ℂ ≃ₐ[ℚ] ℂ) (fix : ∀ i, σ (
     simp only [map_sum, map_mul, map_pow, fix, twist]
     exact (Finset.sum_congr rfl fun i _ => congrArg (t (π i) * ·) (weight i)).trans
       (Equiv.sum_comp π (fun j => t j * d j ^ 2))
-  have h : (‖g‖ : ℂ) ^ 2 = ∑ i : L, d i ^ 2 := by
-    rw [← Complex.ofReal_pow, ← Complex.normSq_eq_norm_sq, ← Complex.mul_conj,
-      gaussSum_mul_conj r hm]
+  have h : (‖g‖ : ℂ) ^ 2 = ∑ i : L, d i ^ 2 := gaussSum_norm_sq r hm
   have sq : σ (‖g‖ : ℂ) ^ 2 = (‖g‖ : ℂ) ^ 2 := by
     rw [← map_pow, h]
     simp only [map_sum, map_pow, fix]
@@ -141,10 +139,7 @@ theorem centralCharge_det : ξ ^ (4 * Fintype.card L) = (∏ i : L, t i) ^ 12 :=
   let δ : ℂ := ‖g‖
   let A := δ⁻¹ • (S)
   let T := Matrix.diagonal (fun i : L => (t i)⁻¹)
-  have h : δ ^ 2 = ∑ i : L, d i ^ 2 := by
-    unfold δ
-    rw [← Complex.ofReal_pow, ← Complex.normSq_eq_norm_sq, ← Complex.mul_conj,
-      gaussSum_mul_conj r hm]
+  have h : δ ^ 2 = ∑ i : L, d i ^ 2 := gaussSum_norm_sq r hm
   obtain ⟨four, cube⟩ := normalized_modular_relations ℂ r hm h
   have f : A.det ^ 4 = 1 := by rw [← Matrix.det_pow, show A ^ 4 = 1 from four, Matrix.det_one]
   have eq : (A * T) ^ 3 = (ξ)⁻¹ • A ^ 2 := cube

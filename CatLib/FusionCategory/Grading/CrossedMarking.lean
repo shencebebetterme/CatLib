@@ -37,6 +37,26 @@ def total : Gauging.Crossed.{u,u+1} k G where
   grading := γ
   crossing := B
 
+/-- Mark a crossed grading by a fully faithful braided parametrization of
+its neutral component. -/
+def marked (hf : γ.IsFaithful)
+    (V : C ⥤ D) [V.Monoidal] [V.Full] [V.Faithful] [V.Additive] [V.Linear k]
+    (image : ∀ m, V.essImage m ↔ γ.component k D 1 m)
+    (br : ∀ X Y (p : γ.component k D 1 (V.obj X)), μ V X Y ≫ V.map (β_ X Y).hom =
+      (B.neutralIso p (V.obj Y)).hom ≫ μ V Y X) :
+    BraidedCrossedExtension k G C :=
+  letI := B.neutralBraided
+  ⟨B.total,hf,γ.neutralEquivalence V image (fun X Y p _ => br X Y p)⟩
+
+theorem marked_tensorator (hf : γ.IsFaithful)
+    (V : C ⥤ D) [V.Monoidal] [V.Full] [V.Faithful] [V.Additive] [V.Linear k]
+    (image : ∀ m, V.essImage m ↔ γ.component k D 1 m)
+    (br : ∀ X Y (p : γ.component k D 1 (V.obj X)), μ V X Y ≫ V.map (β_ X Y).hom =
+      (B.neutralIso p (V.obj Y)).hom ≫ μ V Y X)
+    (X Y : C) : μ (B.marked hf V image br).inclusion X Y = μ V X Y := by
+  change 𝟙 _ ≫ μ V X Y = _
+  rw [Category.id_comp]
+
 /-- Mark the extension with a prescribed action, retaining the grading,
 crossed structure, and tensorator of the marking. -/
 theorem exists_lifted (hf : γ.IsFaithful)
@@ -46,16 +66,13 @@ theorem exists_lifted (hf : γ.IsFaithful)
       (B.neutralIso p (V.obj Y)).hom ≫ μ V Y X)
     {L : Discrete G ⥤ BraidedAut k C} [L.Monoidal] (w : B.LiftCrossing V L) :
     ∃ E : LiftedExtension L, E.extension.total = B.total := by
-  let := B.neutralBraided
-  let e := γ.neutralEquivalence V image (fun X Y p _ => br X Y p)
-  let E : BraidedCrossedExtension k G C := ⟨B.total,hf,e⟩
+  let E := B.marked hf V image br
   let : (show C ⥤ D from E.inclusion).Monoidal := E.instMonoidalCarrierTotalInclusion
   suffices Nonempty (B.LiftCrossing E.inclusion L) by
     obtain ⟨z⟩ := this
     exact ⟨⟨E,z.toComparison hf⟩,rfl⟩
-  have v (X Y : C) : μ E.inclusion X Y = μ V X Y := by
-    change 𝟙 _ ≫ μ V X Y = _
-    rw [Category.id_comp]
+  have v (X Y : C) : μ E.inclusion X Y = μ V X Y :=
+    B.marked_tensorator hf V image br X Y
   refine ⟨{
     iso := fun h X => w.iso h X
     natural := fun h j f X => w.natural h j f X
@@ -77,12 +94,12 @@ variable {d : K → G} {I : K ⥤ D} [I.Monoidal] (c : γ.SectorCover d I)
 local notation "F" => Z ⋙ Center.forget K
 local notation "V" => (F) ⋙ I
 
-/-- A central family whose braiding is the neutral restriction of the crossed extension. -/
+/-- A central family whose braiding is the neutral crossing of the crossed extension. -/
 structure Marking : Prop where
   image : ∀ m, (V).essImage m ↔ γ.component k D 1 m
   neutral : ∀ Y X (p : γ.component k D 1 ((V).obj Y)),
-    (B.neutralIso p ((V).obj X)).hom =
-      (ChargeSquare.map I ((Z.obj Y).2.β ((F).obj X))).hom
+    (B.neutralIso p (I.obj X)).hom =
+      (ChargeSquare.map I ((Z.obj Y).2.β X)).hom
 
 namespace Marking
 variable {Z B} (r : Marking B (I := I) Z)
@@ -102,7 +119,7 @@ theorem braided (X Y : C) (p : γ.component k D 1 ((V).obj X)) :
     change (μ Z X Y).f ≫ (Z.map (β_ X Y).hom).f = _
     rw [← Center.comp_f,Functor.Braided.braided]
     rfl
-  rw [r.neutral,ChargeSquare.map_hom,comp_μ,comp_μ (F) I Y X,Functor.comp_map,Category.assoc,
+  erw [r.neutral X ((F).obj Y),ChargeSquare.map_hom,comp_μ,comp_μ (F) I Y X,Functor.comp_map,Category.assoc,
     ← I.map_comp,j,I.map_comp,Category.assoc,Category.assoc]
   erw [δ_μ_assoc]
   rfl
@@ -116,7 +133,7 @@ theorem neutral_rep (X Y : C) {n : K} (i : (F).obj Y ≅ n)
   have q := (r.image ((V).obj Y)).mp ⟨Y,⟨Iso.refl _⟩⟩
   apply (cancel_epi (I.map i.hom ▷ (V).obj X)).mp
   have s := ChargeSquare.map_square I (ChargeSquare.square ((Z.obj Y).2.β ((F).obj X)) i)
-  rw [B.neutralIso_left q p,r.neutral]
+  erw [B.neutralIso_left q p,r.neutral Y ((F).obj X)]
   exact s.eq
 
 end Marking

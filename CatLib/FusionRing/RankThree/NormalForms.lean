@@ -63,6 +63,6 @@ theorem non_self_dual_normal_form {t : FusionTable 3} {d : Fin 3 → Fin 3}
   have hone : t 1 1 2 = 1 := by simpa [hzero, Nat.pow_eq_one] using hsq
   funext i j k
   fin_cases i <;> fin_cases j <;> fin_cases k <;>
-    simp [pointedTable, hu, hv, hp, h₁, h₂] <;> omega
+    simp [pointedTable, FusionTable.ofAdd, hu, hv, hp, h₁, h₂] <;> omega
 
 end CatLib.RankThree

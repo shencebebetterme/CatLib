@@ -4,6 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 
+public import CatLib.HopfAlgebra.Quantum.GenericParameter
 public import CatLib.HopfAlgebra.Quantum.Affine.Character.Lowering
 public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Data.Finsupp.Order
@@ -156,19 +157,6 @@ theorem monomialEigen_nodeExponent [DecidableEq I] (d : I → ℕ) (q : Kˣ) (i 
     rw [monomialSeriesInfty, monomialSeriesInfty, AddMonoidHom.comp_apply, AddMonoidHom.comp_apply,
       hinv, show (fun _ : Unit => ((q ^ d i) ^ 1)⁻¹) = fun _ : Unit => (fun j => (q ^ d j)⁻¹) i from
         funext fun _ => by rw [pow_one], monomialSeries_nodeExponent (fun j => (q ^ d j)⁻¹)]
-
-/-- `qᵢ - qᵢ⁻¹` is nonzero when `q` is not a root of unity. -/
-theorem sub_inv_pow_ne_zero {q : Kˣ} (hq : ¬ IsOfFinOrder q) {e : ℕ} (he : 0 < e) :
-    (q : K) ^ e - ((q : K) ^ e)⁻¹ ≠ 0 := by
-  intro h
-  have h2 : q ^ (e + e) = q ^ 0 := by
-    rw [pow_zero, pow_add]
-    refine Units.ext ?_
-    rw [Units.val_mul, Units.val_pow_eq_pow_val, Units.val_one]
-    nth_rw 2 [sub_eq_zero.mp h]
-    exact mul_inv_cancel₀ (pow_ne_zero _ q.ne_zero)
-  have := injective_pow_iff_not_isOfFinOrder.mpr hq h2
-  omega
 
 namespace LoopAction
 

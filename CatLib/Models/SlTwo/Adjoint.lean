@@ -5,6 +5,7 @@ Created: 2026-12-19 06:19:58 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grothendieck.Restriction
 public import CatLib.Models.SlTwo.SU2
 public import CatLib.Models.SlTwo.EvenFusion
 public import CatLib.FusionCategory.Grading.Adjoint
@@ -119,21 +120,16 @@ instance evenFusion : FusionCategory ℂ (EvenPart k) := (adjoint k).fusionCateg
 instance evenBraiding : BraidedCategory (EvenPart k) :=
   (adjoint k).property.fullBraidedSubcategory
 
-def evenLabels : Fin (k / 2 + 1) ≃ SimpleClass (EvenPart k) := by
-  let f : Fin (k / 2 + 1) → {i // (adjoint k).mem i} :=
-    fun j => ⟨labels k (evenWeight k j),(adjoint_iff k _).mpr ⟨j.val,by simp [evenWeight,two_mul]⟩⟩
-  refine (Equiv.ofBijective f ⟨?_,?_⟩).trans (adjoint k).simpleEquiv.symm
-  · intro a b h
-    exact (evenWeight k).injective ((labels k).injective (congrArg Subtype.val h))
-  · rintro ⟨i,h⟩
-    obtain ⟨a,rfl⟩ := (labels k).surjective i
-    obtain ⟨b,_,rfl⟩ := Finset.mem_map.mp (mem_evenWeight_image.mpr ((adjoint_iff k a).mp h))
-    exact ⟨b,rfl⟩
+theorem adjoint_indices (a : Weight k) :
+    (adjoint k).mem (labels k a) ↔ a ∈ Finset.univ.map (evenWeight k) :=
+  (adjoint_iff k a).trans mem_evenWeight_image.symm
+
+def evenLabels : Fin (k / 2 + 1) ≃ SimpleClass (EvenPart k) :=
+  (adjoint k).restrictedLabels (labels k) (evenWeight k) (adjoint_indices k)
 
 theorem evenLabels_val (j : Fin (k / 2 + 1)) :
-    ((adjoint k).simpleEquiv (evenLabels k j)).val = labels k (evenWeight k j) := by
-  unfold evenLabels
-  simp
+    ((adjoint k).simpleEquiv (evenLabels k j)).val = labels k (evenWeight k j) :=
+  (adjoint k).restrictedLabels_val _ _ _ j
 
 theorem evenLabels_zero : evenLabels k 0 = fusionUnitClass ℂ := by
   apply (adjoint k).simpleEquiv.injective
@@ -142,9 +138,7 @@ theorem evenLabels_zero : evenLabels k 0 = fusionUnitClass ℂ := by
   exact label_zero k
 
 theorem even_categoryTable : categoryTable ℂ (evenLabels k) = evenTable k := by
-  funext i j l
-  unfold categoryTable
-  rw [(adjoint k).multiplicity,evenLabels_val,evenLabels_val,evenLabels_val,label_multiplicity]
-  rfl
+  rw [evenLabels,ClosedSimpleClasses.categoryTable_restrictedLabels]
+  exact congrArg (fun t : FusionTable (k+1) => t.restrict (evenWeight k)) (data k).categoryTable_eq
 
 end CatLib.SlTwo.SU2

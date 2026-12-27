@@ -72,19 +72,31 @@ theorem restrictedTensor_isModuleProduct (g h : H) :
 
 variable {nd F ι} {P : PicardMultiplication k H C}
 
+/-- Recover the central charge from positive models of all sectors.
+No reassociations or nondegeneracy assumption enter this construction. -/
+def chargeOfProducts (M : H → PicardModule k C)
+    (T : ∀ g h, BimoduleTensorProduct.{u,u+1} k C C C
+      (M g).fusionBimodule.carrier (M h).fusionBimodule.carrier (M (g*h)).fusionBimodule.carrier)
+    (v : ∀ g h, IsModuleProduct.{u,u+1} (T g h))
+    (J : ∀ g, BimoduleCategoryEquivalence C C (P.piece g).carrier (M g).fusionBimodule.carrier)
+    (t : ∀ g h, (P.product g h).IsProductMap (T g h) (J g) (J h) (J (g*h))) :
+    P.NeutralCharge where
+  iso g := through.{u,u+1} (J g)
+  natural g X _ _ f := through_naturality.{u,u+1} (J g) X f
+  charge g _ _ f m := through_charge.{u,u+1} (J g) f m
+  pair g h := through_pair.{u,u+1} (J g) (J h) (J (g*h)) (l := (P.product g h).outer)
+      (r := (T g h).outer) ⟨(t g h).choose,(t g h).choose_spec⟩
+      (v g h)
+  tensor g := through_tensor.{u,u+1} (J g)
+
 /-- The neutral charge obtained from fixed identifications of all sectors. -/
 def normalizedCharge
     (J : ∀ g, BimoduleCategoryEquivalence C C (P.piece g).carrier
       (F.obj (Discrete.mk (ι g))).fusionBimodule.carrier)
     (t : ∀ g h, (P.product g h).IsProductMap (restrictedTensor nd F ι g h)
-      (J g) (J h) (J (g*h))) : P.NeutralCharge where
-  iso g := through.{u,u+1} (J g)
-  natural g X _ _ f := through_naturality.{u,u+1} (J g) X f
-  charge g _ _ f m := through_charge.{u,u+1} (J g) f m
-  pair g h := through_pair.{u,u+1} (J g) (J h) (J (g*h)) (l := (P.product g h).outer)
-      (r := (restrictedTensor nd F ι g h).outer) ⟨(t g h).choose,(t g h).choose_spec⟩
-      (restrictedTensor_isModuleProduct nd F ι g h)
-  tensor g := through_tensor.{u,u+1} (J g)
+      (J g) (J h) (J (g*h))) : P.NeutralCharge :=
+  chargeOfProducts (fun g => F.obj (Discrete.mk (ι g))) (restrictedTensor nd F ι)
+    (restrictedTensor_isModuleProduct nd F ι) J t
 
 /-- The two hexagons hold before any reassociation is chosen. -/
 theorem IsSectorMultiplication.positiveCharge (s : IsSectorMultiplication nd F ι P) :

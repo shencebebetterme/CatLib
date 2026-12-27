@@ -5,7 +5,7 @@ Created: 2026-12-27 13:52:09 +08:00
 -/
 module
 
-public import CatLib.TensorCategory.Module.PairChangeIsomorphism
+public import CatLib.TensorCategory.Module.PairChangePasting
 
 /-! # Maps of bimodule tensor products
 
@@ -87,15 +87,9 @@ theorem of_iso {J' : BimoduleCategoryEquivalence C D M M'}
 the bimodule unit and counits. -/
 theorem symm (h : T.IsProductMap U J L K) :
     U.IsProductMap T J.symm L.symm K.symm := by
-  unfold IsProductMap at h
-  have s := ((U.outer.precompose_comp J.functor L.functor J.inverse L.inverse).trans
-    (U.outer.precompose_iso J.counitIso L.counitIso)).trans U.outer.precompose_id
-  have t : ((T.outer.postcompose K.functor).postcompose K.inverse).Isomorphic T.outer :=
-    ⟨_, (isLinearIso_postcompose_comp T.outer K.functor K.inverse).trans
-      (isLinearIso_of_trivialization T.outer K.unitIso).symm⟩
-  exact (((s.symm.trans (h.precompose J.inverse L.inverse).symm).postcompose K.inverse).trans
-    ((T.outer.postcompose K.functor).precompose_postcompose J.inverse L.inverse K.inverse)).trans
-    (t.precompose J.inverse L.inverse)
+  obtain ⟨i,p⟩ := h
+  let a : PairChange T.outer U.outer J.functor L.functor K.functor := ⟨i,p⟩
+  exact ⟨_,a.symm.linear⟩
 
 variable {M'' N'' R : Type*} [Category* M''] [Category* N''] [Category* R]
     [MonoidalLeftAction C M''] [MonoidalRightAction D M'']
@@ -111,14 +105,11 @@ variable {M'' N'' R : Type*} [Category* M''] [Category* N''] [Category* R]
 /-- Paste two squares of balanced pairings. -/
 theorem trans (h : T.IsProductMap U J L K) (h' : U.IsProductMap V J' L' K') :
     T.IsProductMap V (J.trans J') (L.trans L') (K.trans K') := by
-  unfold IsProductMap at h h'
-  have t : ((T.outer.postcompose K.functor).postcompose K'.functor).Isomorphic
-      (T.outer.postcompose (K.functor.comp K'.functor)) :=
-    ⟨_, isLinearIso_postcompose_comp T.outer K.functor K'.functor⟩
-  exact (((t.symm.trans (h.postcompose K'.functor)).trans
-    (U.outer.precompose_postcompose J.functor L.functor K'.functor)).trans
-    (h'.precompose J.functor L.functor)).trans
-    (V.outer.precompose_comp J'.functor L'.functor J.functor L.functor)
+  obtain ⟨i,p⟩ := h
+  obtain ⟨j,q⟩ := h'
+  let a : PairChange T.outer U.outer J.functor L.functor K.functor := ⟨i,p⟩
+  let b : PairChange U.outer V.outer J'.functor L'.functor K'.functor := ⟨j,q⟩
+  exact ⟨_,(a.trans b).linear⟩
 
 end IsProductMap
 end CatLib.BimoduleTensorProduct

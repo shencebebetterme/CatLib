@@ -103,6 +103,66 @@ Habiro’s [cyclotomic completion](../../CatLib/NumberTheory/Habiro/Basic.lean) 
 
 At level `k`, [the symmetric quantum factorial](../../CatLib/Models/SlTwo/Habiro.lean) converts each cyclotomic term into the Racah convention with `q = exp(2πi/(k+2))`. The values for arbitrarily high levels with `k+2` ranging over all sufficiently large powers of two determine the unified element. Producing a compatible family from surgery on a homology sphere and identifying its Taylor series with a geometric perturbative invariant remain separate problems. [Client checks](../../Tests/HabiroRing.lean) include non-domain coefficients, Laurent evaluation and integrality of the quantum factorial sum.
 
+## Twists of disks and braid group images
+
+If a power of an invertible complex matrix is scalar, then every field conjugate of its trace raised to the dimension has [absolute value bounded by the determinant times the dimension raised to itself](../../CatLib/LinearAlgebra/ProjectiveTrace.lean), with the same conjugation applied to the determinant. Two explicit [cyclotomic obstructions](../../CatLib/NumberTheory/ProjectiveOrder.lean) detect infinite projective order on a quotient of an invariant block. The [disk pairing calculation](../../CatLib/Models/SlTwo/DiskPairing.lean) verifies independence for two and three states. Application to a closed surface requires a geometric realization of the pairings and the two twist formulas.
+
+For the [reduced Burau representation](../../CatLib/BraidGroup/Burau.lean) with parameter `v²` of order `r ≥ 5`, `r ≠ 6`, the [projective image is infinite](../../CatLib/BraidGroup/BurauImage.lean) on at least three strands when `r ≠ 10`. At `r = 10` a three-strand full twist within four strands gives the obstruction, which then persists on more strands. The [level specialization](../../Tests/BurauImage.lean) takes `v = exp(πi/(k+2))` and `r = k+2`.
+
+## Finite images and closing forms
+
+Choose a set of states spanning a complex space and closing forms separating the vectors. If every matrix coefficient lies in one cyclotomic order and has bounded integer squared norm, the [possible values form a finite set](../../CatLib/NumberTheory/CyclotomicNormBounds.lean). For a group preserving the states, the norms may instead be unbounded powers of a single integer at least two. The proof [reduces the integral span modulo a high power](../../CatLib/RepresentationTheory/FiniteCongruence.lean), after which the norms in the kernel agree with the original ones. These arguments also apply to [projective lifts chosen separately](../../CatLib/RepresentationTheory/Projective/FiniteImage.lean).
+
+For the [small-parameter criterion](../../CatLib/Models/SlTwo/LowLevelImage.lean) the squared norms at parameters 3, 4 and 6 are respectively one, zero or bounded powers of two, and arbitrary powers of three. One can evaluate the closing coefficient at one primitive root and check its squared norm at another by [Habiro specialization](../../CatLib/NumberTheory/Habiro/Norm.lean). [Tests](../../Tests/CyclotomicImage.lean) cover these cases and the trivial projective action in dimension at most one. Identifying these coefficients with geometric link brackets and proving their prescribed lengths for arbitrary surfaces remain open here.
+
+## Four punctures and the Andersen–Masbaum–Ueno theorem
+
+[Birman’s presentation](../../CatLib/Models/SlTwo/FourPunctures.lean) starts with the four-strand braid group, then imposes the sphere and full-twist relations. Send both outer generators to the second three-strand generator and the inner one to the first. The reduced Burau matrices with `v = A²` give the [Kauffman resolutions of the three half-twists](../../CatLib/Models/SlTwo/FourPuncturesAMU.lean) up to a common scalar. Conjugation on operators descends to the quotient. At every primitive `2p`-th root with `p ≥ 7` the two pairing states have nonsingular Gram matrix.
+
+At `v = i` a diagonal change of basis gives the [integral homology matrices](../../CatLib/BraidGroup/BurauHomology.lean). The absolute trace is independent of the braid lift. When it exceeds two, [continuity and Galois conjugation](../../CatLib/LinearAlgebra/ProjectiveSpecialization.lean) imply infinite projective order for every primitive parameter of all sufficiently large orders. The [test word](../../Tests/FourPunctures.lean) has homology trace three. This proves the four-puncture theorem for the presentation and the colour-one pairing model. Comparison with smooth mapping classes and the odd-level even-colour geometric realization require further input.
+
+## Cyclic trace expansions
+
+[Character averages](../../CatLib/NumberTheory/CyclicExpansion/Recovery.lean) recover each Laurent coefficient of a cyclic expansion. The profiles need only be continuous with compact support. For a periodic operator, the [absolute coefficient sum](../../CatLib/NumberTheory/CyclicExpansion/Kernel.lean) controls how many eigenvalues must lie among roots of a fixed product of binomials.
+
+On a lattice with a finite number of vectors per site, the [rank per site of large blocks](../../CatLib/LinearAlgebra/BandedFamily/Density.lean) over rational functions bounds the specialized rank at high levels. If periodic operators occur at arbitrarily large levels, this rank density and the absolute coefficient sum [add up to at most the normalized dimension](../../CatLib/NumberTheory/CyclicExpansion/MassBound.lean). Thus for normalized dimension `n` and rank density at least `n - 1`, a nonzero nonunit Laurent polynomial [forces infinite projective order](../../CatLib/RepresentationTheory/Projective/CyclicExpansion.lean) given torsion determinants for the letters. [Tests](../../Tests/CyclicExpansion.lean) cover a constant trace and a three-dimensional fibre.
+
+## Paired paths and the free group action
+
+For the existing SU(2) categories the [handle matrix](../../CatLib/Models/SlTwo/HandleBlocks.lean) counts [paths through paired labels](../../CatLib/Models/SlTwo/PetalPaths.lean). In genus `g ≥ 2` the interior lattice has `3g - 3` coordinates. At fixed even boundary weight `j`, the [boundary estimate](../../CatLib/Models/SlTwo/CombVolume.lean) gives the upper dimension bound with `n = j + 1`. [Regression tests](../../Tests/CombTrace.lean) give genus-two dimensions ten and six at level two, for boundary weights zero and two.
+
+Every nontrivial word in the [generic rotations](../../CatLib/GroupTheory/GenericRotations.lean) has transcendental trace. On symmetric tensors of even degree the [axis pairing](../../CatLib/RepresentationTheory/GenericRotationAxis.lean) detects all generalized fixed spaces of its positive powers. If the axis pairings land in a space of at most the vacuum path count then [some large cube](../../CatLib/Models/SlTwo/CombSeed.lean) realizes rank density at least `j`. The [projective order theorem](../../CatLib/Models/SlTwo/CombTrace.lean) uses this bound. Applying it to geometric point pushing requires the trace comparison, the letter actions and their limits, independence of the states, and the vacuum dimension bound on the paired images.
+
+## Irreducibility via curve operators
+
+At a primitive root of order `2r`, with `r = 2m + 1`, suppose each generating curve operator satisfies `S_(r-1) = 0` and `C_r + 2 = 0` for the [Chebyshev polynomials](../../CatLib/Algebra/ChebyshevSpectrum.lean). Its [possible eigenvalues](../../CatLib/Models/SlTwo/OddLoopSpectrum.lean) are the first `m` encircling values. [Interpolating the corresponding twists](../../CatLib/Models/SlTwo/OddTwistPolynomial.lean) gives an invertible operator of period dividing `2r`. The two punctured-torus skein relations suffice to verify conjugation on a curve crossing once.
+
+For prime `r`, the twist values are distinct, so the interpolation can be reversed. If the curve algebra acts onto all endomorphisms, the [projective action is irreducible](../../CatLib/Models/SlTwo/OddTwistIrreducible.lean) provided its lifts act on the generators by these local moves. The geometric generation and surjectivity statements for a closed surface remain separate inputs. [Tests at order ten](../../Tests/OddTwist.lean) check spectral recovery, the vacuum circle and the period.
+
+## Asymptotic faithfulness
+
+The [SU(2) torus action](../../CatLib/Models/SlTwo/TorusFaithfulness.lean) has translation order `4(k+2)` for `k ≥ 2`. Self-duality puts the centre of the modular group in every projective kernel. Conversely, if a noncentral matrix acts trivially, its entries [bound the translation order](../../CatLib/Modular/Group/CongruenceKernel.lean). The argument works for any congruence representation and includes composite levels. It gives a uniform [detection threshold](../../CatLib/ModularFunctor/TorusFaithfulness.lean) for all modular categories of sufficiently large twist level.
+
+At [any primitive bracket parameter](../../CatLib/Models/SlTwo/TorusParameter.lean), Galois transport gives the same kernel. The action is independent of the choice of automorphism. Its translation is diagonal with the inverse bracket twists, and the intersection of kernels over every infinite set of parameters is exactly the centre. [The tests](../../Tests/AsymptoticFaithfulness.lean) include levels two and five and the standard generator S.
+
+In other genera the [specialization criterion](../../CatLib/RepresentationTheory/Projective/AsymptoticFaithfulness.lean) requires a generic module with separating Laurent pairings and equivariant operators on the state spaces. A moved vector at a formal specialization gives [eventual detection](../../CatLib/Models/SlTwo/AsymptoticFaithfulness.lean) at the local bracket parameters. Finite-order elements in the classical kernel lift by [congruence rigidity](../../CatLib/LinearAlgebra/CongruenceTorsion.lean). Applying this to a general closed surface still requires the geometric operators, separation, generation and the computation of the classical kernel.
+
+## Fusion and Hopf-link operators
+
+The [two families in Verlinde diagonalization](../../CatLib/Modular/FusionOperators.lean) generate the full matrix algebra on the simple labels. The dimension-weighted sum of Hopf-link diagonals gives a nonzero multiple of the vacuum projector. Multiplying this projector on the left by fusion with i and on the right by fusion with the dual of j gives the matrix unit in row i, column j.
+
+The [projective modular representation](../../CatLib/Modular/OperatorRepresentation.lean) is determined by its action on these operators. Inversion exchanges the two families, applying duality on the return trip. Translation fixes the diagonals and multiplies each fusion entry by the ratio of the input twist to the output twist. These identities hold over any algebraically closed ground field in the modular case and can be checked with [any lifts](../../CatLib/LinearAlgebra/ProjectiveIntertwining.lean).
+
+For [SU(2) at positive level](../../CatLib/Models/SlTwo/FusionOperators.lean) the fundamental fusion matrix and the corresponding diagonal suffice. The path recursion gives all other fusion matrices, and the same argument in the diagonal basis supplies their eigenvalues. Four intertwining equations therefore determine the action, also after transport to any primitive bracket parameter. This is a characterization on the simple labels. Comparison with geometric mapping cylinders requires a separate identification of state spaces and operators. [Tests](../../Tests/FusionOperators.lean) cover the trivial level, the two-weight case, a higher fusion rule and arbitrary lifts of inversion.
+
+## The one-handle basis
+
+The [coevaluations](../../CatLib/ModularFunctor/HandleBasis.lean) form a basis of the one-handle block. The vector at the tensor unit is the handlebody vacuum. The meridian twist and all [encircling operators](../../CatLib/ModularFunctor/HandleEncircling.lean) are diagonal in this basis. Closing the probe by a partial trace gives the Hopf-link entry divided by the dimension of the channel.
+
+At odd level k, [the even part of SU(2) is modular](../../CatLib/Models/SlTwo/EvenModularity.lean). Choose any primitive root A of order k + 2 and [transport scalars](../../CatLib/ModularFunctor/HandleConjugate.lean) so the quantum phase becomes −A². On the channel of even colour m the highest even probe then acts by −A^(2m+2) − A^(−2m−2). [These eigenvalues are distinct](../../CatLib/Models/SlTwo/EvenHandle.lean) throughout the allowed range. [Tests](../../Tests/EvenHandle.lean) include the rank-one case and orders five and seven.
+
+These statements concern the categorical block. Identifying it with a geometric skein quotient would require a comparison of the two state spaces and the curve operators.
+
 ## Checking this collection
 
 Run `lake build papers`, `lake env lean Tests/InfluentialTopology.lean` and `lake env lean Tests/LinkingGaussSum.lean`. The presentation, reciprocity and gluing tests are `Tests/PresentedGaussSum.lean`, `Tests/LevelThree.lean` and `Tests/HeegaardBound.lean`. The character, sublink and graded normalization checks are in `Tests/GradedSurgery.lean` and `Tests/SectorIsometry.lean`. The client derives the dimension of the empty torus and checks that the coprime higher Gauss sums define phases.

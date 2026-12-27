@@ -26,7 +26,7 @@ set_option backward.defeqAttrib.useBackward true
 set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096
 universe u
-variable (k G : Type u) [Field k] [IsAlgClosed k] [Group G]
+variable (k : Type u) (G : Type*) [Field k] [IsAlgClosed k] [Group G]
     (C : Type*) [Category* C] [BraidedFusionCategory k C]
 
 /-- A faithful crossed fusion category with a braided marking of its neutral component. -/

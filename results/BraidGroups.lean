@@ -5,6 +5,9 @@ Created: 2026-12-27 14:23:31 +08:00
 -/
 module
 
+public import CatLib.BraidGroup.LawrenceKrammer.WeightTwo.Integral
+public import CatLib.BraidGroup.LawrenceKrammer.WeightTwo.Restriction
+
 public import CatLib.BraidGroup.LawrenceKrammer.Homology.Comparison
 
 public import CatLib.BraidGroup.LawrenceKrammer.Homology.Leray.FreeRank
@@ -104,3 +107,7 @@ open CatLib
 #check CatLib.DiscBraid.coverHomologyRep_injective
 #check CatLib.DiscBraid.artinEquivDisc
 #check CatLib.DiscBraid.artinEquivDisc_generator
+
+-- Comparison with the second highest-weight space of Verma tensor powers
+#check CatLib.LawrenceKrammer.WeightTwo.lkb_equiv_highestWeight
+#check CatLib.LawrenceKrammer.WeightTwo.quantumEmbedding_comp

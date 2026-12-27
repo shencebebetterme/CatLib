@@ -5,6 +5,7 @@ Created: 2026-12-12 16:17:30 +08:00
 -/
 module
 
+public import CatLib.BraidGroup.Representation.Basic.Properties
 public import CatLib.CategoryTheory.Monoidal.SchurInvariants
 public import CatLib.RepresentationTheory.SpechtDimension
 public import CatLib.TensorCategory.SchurObstruction
@@ -24,12 +25,6 @@ namespace CatLib
 open CategoryTheory Limits MonoidalCategory Filter AlternatingPower RectangularTableau
 open scoped Topology
 variable {C : Type*} [Category* C] [MonoidalCategory C] [SymmetricCategory C]
-
-/-- Identify the left-associated power carrying the action with the
-right-associated power in the growth hypothesis. -/
-def tensorPowerIso (X : C) : ∀ d, obj X d ≅ tensorPowerObject X d
-  | 0 => Iso.refl _
-  | d+1 => ((tensorPowerIso X d) ⊗ᵢ Iso.refl X) ≪≫ β_ (tensorPowerObject X d) X
 
 namespace HasSubexponentialGrowth
 

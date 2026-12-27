@@ -22,7 +22,7 @@ open MonoidalOpposite DualModuleCategory
 attribute [local instance] endofunctorMonoidalCategory
 
 variable (k : Type*) [Field k] (C M : Type*) [Category* C] [Category* M]
-    [FiniteTensorCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
+    [FiniteMultitensorCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
     [LinearModuleCategory C M k]
 
 variable [FiniteAbelianCategory k M]

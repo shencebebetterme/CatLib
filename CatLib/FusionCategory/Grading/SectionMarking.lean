@@ -47,8 +47,8 @@ theorem canonical_cover : S.grading.SectorCover S.degree S.inclusion where
 theorem canonical_marking [(V).Full]
     (image : ∀ X, (V).essImage X ↔ S.grading.component k S.Total 1 X) :
     ∃ v : S.grading.NeutralCrossing, ∀ Y X (p : S.grading.component k S.Total 1 ((V).obj Y)),
-      ((v.half ⟨_,p⟩).β ((V).obj X)).hom =
-        (ChargeSquare.map S.inclusion ((Z.obj Y).2.β ((F).obj X))).hom := by
+      ((v.half ⟨_,p⟩).β (S.inclusion.obj X)).hom =
+        (ChargeSquare.map S.inclusion ((Z.obj Y).2.β X)).hom := by
   let : S.canonical.tags.IsEquivalence := S.canonical.tagEquivalence.isEquivalence_functor
   let T := Z ⋙ FusionCenter.mapEquivalence S.canonical.tags
   let W := T ⋙ Center.forget S.grading.Homogeneous ⋙ S.grading.homogeneousInclusion
@@ -56,11 +56,11 @@ theorem canonical_marking [(V).Full]
   obtain ⟨v,h⟩ := S.grading.compatible_neutralCrossing T image
   refine ⟨v,?_⟩
   intro Y X p
-  have r := h Y p (S.canonical.tags.obj ((F).obj X))
+  have r := h Y p (S.canonical.tags.obj X)
   refine r.trans ?_
   change S.grading.homogeneousInclusion.map
     ((((FusionCenter.mapEquivalence S.canonical.tags).obj (Z.obj Y)).2.β
-      (S.canonical.tags.obj ((F).obj X))).hom) = _
+      (S.canonical.tags.obj X)).hom) = _
   rw [FusionCenter.mapEquivalence_crossing]
   rfl
 
@@ -94,8 +94,8 @@ attribute [local instance] relativeFusion relativeFintype
 omit [BraidedFusionCategory k C] [Z.Braided] in
 theorem section_marking (image : ∀ X, ((F) ⋙ I).essImage X ↔ (P₀) X)
     (good : ∀ Y X (p : (P₀) (((F) ⋙ I).obj Y)),
-      ((v.half ⟨_,p⟩).β (((F) ⋙ I).obj X)).hom =
-        (ChargeSquare.map I ((Z.obj Y).2.β ((F).obj X))).hom) :
+      ((v.half ⟨_,p⟩).β (I.obj X)).hom =
+        (ChargeSquare.map I ((Z.obj Y).2.β X)).hom) :
     letI := γ.relativeAction hf
     letI := (γ.relativeTranslation hf).tensorAction
     let t := (γ.relativeTranslation hf).oppositeSection_stable v.half
@@ -118,7 +118,7 @@ theorem section_marking (image : ∀ X, ((F) ⋙ I).essImage X ↔ (P₀) X)
       exact ⟨Y,⟨oppositeSectionIso e⟩⟩
   · intro Y X p
     let M := (J).obj ((F).obj Y)
-    let N := (J).obj ((F).obj X)
+    let N := (J).obj X
     apply (U).map_injective
     have hM := (γ.relativeGrading_component 1 M.obj).mpr
       ((γ.sectionGrading_component _ _).mp p)

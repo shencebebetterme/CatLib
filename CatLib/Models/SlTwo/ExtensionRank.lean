@@ -72,14 +72,14 @@ theorem rank_e8 (A : SU2 28) [MonObj A] (sep : IsSeparableAlgebraObject A)
   rw [Nat.card_eq_fintype_card,IntegralGram.card (inductionMatrix A) e8Induction e8Sections
     g e8Sections_left (inductionMatrix_dom A),Fintype.card_fin]
 
-theorem rank_fork (hk : 4 ≤ k) (div : 4 ∣ k)
+theorem rank_fork (hk : 0 < k) (even : Even k)
     (A : SU2 k) [MonObj A] (sep : IsSeparableAlgebraObject A)
     (sup : ∀ a, Module.finrank ℂ (line k a ⟶ A) = if a.val ∈ ({0,k} : Finset ℕ) then 1 else 0) :
     Nat.card (SimpleClass (RightModules A)) = k/2 + 2 := by
   let := RightModules.finiteAbelian_of_separable ℂ A sep
   let := SimpleClass.fintype ℂ (RightModules A)
   rw [Nat.card_eq_fintype_card]
-  apply IntegralGram.reflection_card (Nat.even_iff.mpr (by omega)) (inductionMatrix A)
+  apply IntegralGram.reflection_card even (inductionMatrix A)
     _ (fun _ _ => Nat.cast_nonneg _) (inductionMatrix_dom A)
   intro i j
   let m : Weight k := ⟨k,Nat.lt_succ_self k⟩
@@ -108,7 +108,7 @@ theorem extension_support_rank (A : SU2 k) [MonObj A] (h : IsConnectedEtaleAlgeb
   refine ⟨s,?_,e⟩
   rcases hs with rfl|⟨l,d,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
   · exact .inl ⟨rfl,rank_vacuum A h.1.2 e⟩
-  · exact .inr (.inl ⟨l,d,rfl,rank_fork l d A h.1.2 e⟩)
+  · exact .inr (.inl ⟨l,d,rfl,rank_fork (by omega) (Nat.even_iff.mpr (by omega)) A h.1.2 e⟩)
   · exact .inr (.inr (.inl ⟨rfl,rfl,rank_e6 A h.1.2 e⟩))
   · exact .inr (.inr (.inr ⟨rfl,rfl,rank_e8 A h.1.2 e⟩))
 

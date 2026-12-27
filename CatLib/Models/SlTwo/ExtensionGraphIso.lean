@@ -6,13 +6,14 @@ Created: 2026-12-27 17:27:41 +08:00
 module
 
 public import CatLib.Models.SlTwo.ExtensionClassification
-public import CatLib.TwoCategory.ChangeAlgebra
+public import CatLib.Models.SlTwo.ModuleClassification
+public import CatLib.FusionCategory.Morita.CommutativeAlgebras
 public import CatLib.TensorCategory.Module.RestrictionDominant
 
 /-! # The algebra isomorphism criterion for SU(2) extension graphs
 
 At a fixed level the number of vertices determines the connected étale
-algebra except for the remaining E₈ case. Conversely, an algebra isomorphism
+algebra, including in the E₈ case. Conversely, an algebra isomorphism
 transports the entire action on the category of right modules.
 -/
 
@@ -41,19 +42,27 @@ variable {k : ℕ} {A B : Mon (SU2 k)}
 
 theorem mon_iso_of_module_rank (ha : IsConnectedEtaleAlgebraObject ℂ A.X)
     (hb : IsConnectedEtaleAlgebraObject ℂ B.X)
-    (other : k ≠ 28 ∨ Nat.card (SimpleClass (RightModules A.X)) ≠ 8)
     (rank : Nat.card (SimpleClass (RightModules A.X)) = Nat.card (SimpleClass (RightModules B.X))) :
     Nonempty (A ≅ B) := by
-  obtain ⟨s,hs,_⟩ := extension_support_rank A.X ha ((standard_positive k).twist_eq_id ha)
-  obtain ⟨R,_,_,unique⟩ := (extension_classification _ _ other).mpr (by
-    rcases hs with t|t|t|t <;> omega)
-  exact ⟨(unique A ha rfl).some ≪≫ (unique B hb rank.symm).some.symm⟩
+  by_cases hk : 1 ≤ k
+  · let := RightModules.linearModuleCategory ℂ A.X
+    let := RightModules.finiteAbelian_of_separable ℂ A.X ha.1.2
+    let ss := RightModules.semisimple_of_fusion ℂ ha.1.2
+    let := RightModules.simple_regular_of_finrank_one ℂ A.X (ss _) ha.2
+    let : Nonempty (SimpleClass (RightModules A.X)) := ⟨SimpleClass.of (RightModules.regular A.X)⟩
+    obtain ⟨E⟩ := module_equiv_of_model hk ss
+      (RightModules.indecomposable_of_separable_of_finrank_one ℂ A.X ha.1.2 ha.2)
+      B hb.1.2 hb.2 rank.symm
+    exact IsConnectedEtaleAlgebraObject.iso_of_moduleEquivalence ha hb E
+  · obtain ⟨_,hs,_⟩ := extension_support_rank A.X ha ((standard_positive k).twist_eq_id ha)
+    have r : Nat.card (SimpleClass (RightModules A.X)) = k+1 := by
+      rcases hs with t|t|t|t <;> omega
+    exact ⟨(vacuum_unique A ha r).some.symm ≪≫ (vacuum_unique B hb (rank.symm.trans r)).some⟩
 
 /-- The comparison uses arbitrary enumerations of the graphs. Neither
 the choice of root nor a choice of representatives is part of the test. -/
 theorem mon_iso_iff_graph_iso (ha : IsConnectedEtaleAlgebraObject ℂ A.X)
     (hb : IsConnectedEtaleAlgebraObject ℂ B.X)
-    (other : k ≠ 28 ∨ Nat.card (SimpleClass (RightModules A.X)) ≠ 8)
     {G H : RootedGraph} (a : SimpleClass (RightModules A.X) ≃ G.V)
     (b : SimpleClass (RightModules B.X) ≃ H.V) (X : SU2 k)
     (ga : ∀ i j, G.adj (a i) (a j) = Module.finrank ℂ (j.rep ⟶ X ⊙ₗ i.rep))
@@ -62,15 +71,9 @@ theorem mon_iso_iff_graph_iso (ha : IsConnectedEtaleAlgebraObject ℂ A.X)
   constructor
   · rintro ⟨u⟩
     obtain ⟨e,h⟩ := RightModules.actionMatrices_of_iso ℂ u
-    refine ⟨a.symm.trans (e.trans b),fun i j => ?_⟩
-    obtain ⟨i,rfl⟩ := a.surjective i
-    obtain ⟨j,rfl⟩ := a.surjective j
-    simp only [Equiv.trans_apply,Equiv.symm_apply_apply,ga,gb]
-    have same := h X i j
-    unfold moduleActionMatrix at same
-    exact_mod_cast same
+    exact (RootedGraph.unrootedIso_iff_action ℂ a b X ga gb).mpr ⟨e,h X⟩
   · rintro ⟨e,_⟩
-    exact mon_iso_of_module_rank ha hb other (Nat.card_congr (a.trans (e.trans b.symm)))
+    exact mon_iso_of_module_rank ha hb (Nat.card_congr (a.trans (e.trans b.symm)))
 
 end SlTwo.SU2
 end CatLib

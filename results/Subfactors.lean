@@ -29,3 +29,7 @@ specialization of the Hecke tower.
 #check CatLib.Subfactor.kosakiIndex_comp
 #check CatLib.Subfactor.kosakiIndex_eq_one_iff
 #check CatLib.Subfactor.temperleyLieb_jones_relations
+
+-- Relative commutants in a Jones tower
+#check CatLib.Subfactor.IsJonesTower.relativeCommutant_bound
+#check CatLib.Subfactor.IsJonesTower.finite_relativeCommutant

@@ -31,7 +31,7 @@ variable {k : Type w} [Field k] {ι : Type} (D : LinearGrayCat.{w, u} k ι) {i j
 /-- An endomorphism of the identity of a unit acts on the identity of an object from the other
 side. -/
 def coscalar (a : 𝟙 (D.unit j) ⟶ 𝟙 (D.unit j)) (x : D.hom i j) : 𝟙 x ⟶ 𝟙 x :=
-  eqToHom (actLeft_obj_id x).symm ≫ (D.actLeft x).map a ≫ eqToHom (actLeft_obj_id x)
+  eqToHom (D.actLeft_obj_id x).symm ≫ (D.actLeft x).map a ≫ eqToHom (D.actLeft_obj_id x)
 
 /-- The element of the action. -/
 theorem cell_coscalar (a : 𝟙 (D.unit j) ⟶ 𝟙 (D.unit j)) (x : D.hom i j) :

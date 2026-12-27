@@ -5,6 +5,8 @@ Created: 2026-12-14 23:13:38 +08:00
 -/
 module
 
+public import CatLib.Models.WZW.Multiplicity
+
 public import CatLib.Models.WZW.SymplecticFour.Comparison
 public import CatLib.Models.WZW.AllTypes
 public import CatLib.Models.WZW.SymplecticFour.Steps
@@ -46,13 +48,6 @@ theorem J_ne_unit : J ≠ fusionUnitClass ℂ := by
   rw [← labels_empty]
   exact labels.injective.ne (show rectangle ≠ empty by decide)
 
-private theorem model_finrank (t : DynkinType) (k : ℕ) (a b c : Weight t k) :
-    let e := (quantumModel t k).labels
-    (Module.finrank ℂ ((e c).rep ⟶ (e a).rep ⊗ (e b).rep) : ℂ) = t.verlinde k a b c :=
-  (t.categorical_verlinde k (RibbonCategory.ribbon (C := W t k))
-    (quantumModel t k).labels (quantumModel_labels_vacuum t k) _
-    (fun i j => congrFun (congrFun (quantumModel_normalizedS t k) i) j) a b c).symm
-
 /-- The multiplicity in `V ⊗ X` is one for each addition or removal of
 a box and zero otherwise. -/
 theorem vector_fusion (a b : Label) :
@@ -60,7 +55,7 @@ theorem vector_fusion (a b : Label) :
       if Adj a b then 1 else 0 := by
   unfold labels
   apply Nat.cast_injective (R := ℂ)
-  refine Eq.trans (model_finrank (.C 3) 4 vector a b) ?_
+  refine Eq.trans (quantumModel_rep_finrank (.C 3) 4 vector a b) ?_
   refine (TypeC.vector_verlinde (n := 3) (k := 4) (by decide) (by decide) a b).trans ?_
   simp only [step_iff, Nat.cast_ite, Nat.cast_one, Nat.cast_zero]
 

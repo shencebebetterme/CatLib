@@ -5,6 +5,9 @@ Created: 2026-12-10 18:16:32 +08:00
 -/
 module
 
+public import CatLib.Models.SlTwo.EvenHandle
+public import CatLib.Models.SlTwo.FusionOperators
+public import CatLib.Models.SlTwo.AsymptoticFaithfulness
 public import CatLib.Models.SlTwo.OddTwistIrreducible
 public import CatLib.Models.SlTwo.HandleBlocks
 public import CatLib.Models.SlTwo.CombAxis
@@ -336,3 +339,58 @@ effect of conjugating these operators, and recovers its curve at primes.
 #check CatLib.SlTwo.Bracket.exists_aeval_oddTwistPolynomial
 #check CatLib.ProjectiveRep.eq_smul_of_intertwines
 #check CatLib.SlTwo.Bracket.irreducible_of_curve_relations
+
+/-! ## Asymptotic faithfulness
+
+The SU(2) torus representation detects every noncentral element at all
+large levels, uniformly in the primitive root. The general specialization
+criterion uses equivariance, separated pairings and a classical kernel.
+-/
+
+#check CatLib.CongruenceProjection.translation_order_dvd
+#check CatLib.FusionCenter.ribbon_projective_detects
+#check CatLib.SlTwo.SU2.translation_order
+#check CatLib.SlTwo.SU2.torusAt_translation
+#check CatLib.SlTwo.SU2.torusAt_kernel
+#check CatLib.SlTwo.SU2.torusAt_eventually
+#check CatLib.SlTwo.SU2.torusAt_common_kernel
+#check Module.End.eq_one_of_finite_order_congruent
+#check CatLib.ProjectiveRep.HasSeparatedPairings.kernel_iff
+#check CatLib.ProjectiveRep.HasSeparatedPairings.asymptotic_faithfulness
+#check CatLib.ProjectiveRep.HasSeparatedPairings.eventually_detected_local
+
+/-! ## Fusion and Hopf-link operators
+
+The two families on the simple labels generate every matrix. Their
+intertwining equations specify the projective modular action. For
+SU(2) at positive level, the fundamental weight suffices.
+-/
+
+#check Matrix.ProjGenLinGroup.onOperators_iff
+#check Matrix.ProjGenLinGroup.onOperators_injective
+#check CatLib.FusionCenter.fusion_vacuum_fusion
+#check CatLib.FusionCenter.hopf_diagonal_sum
+#check CatLib.FusionCenter.adjoin_fusionOperators
+#check CatLib.FusionCenter.ribbonProjectiveRepresentationOver_iff_intertwines
+#check CatLib.FusionCenter.adjoin_fusion_pair
+#check CatLib.SlTwo.SU2.adjoin_fundamental
+#check CatLib.SlTwo.SU2.torusAction_iff_intertwines
+#check CatLib.SlTwo.SU2.torusAt_iff_intertwines
+
+/-! ## Handle bases and odd-order parameters
+
+The coevaluations give a basis of the one-handle block. They diagonalize
+the meridian and every probe. For the even part at odd level the largest
+even probe separates all labels at any primitive odd-order parameter.
+-/
+
+#check CatLib.ModularFunctor.handleBasis_apply
+#check CatLib.ModularFunctor.handleBasis_vacuum
+#check CatLib.ModularFunctor.handleBasis_meridian
+#check CatLib.ModularFunctor.handleBasis_encircling
+#check CatLib.ModularFunctor.vacuumTorusCoordinates_encircling
+#check CatLib.ModularFunctor.conjugate_handle_basis
+#check CatLib.SlTwo.SU2.even_modular
+#check CatLib.SlTwo.SU2.even_last_ratio
+#check CatLib.SlTwo.SU2.even_loopEigen_inj
+#check CatLib.SlTwo.SU2.exists_even_handle_basis

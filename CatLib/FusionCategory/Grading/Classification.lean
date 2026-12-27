@@ -44,58 +44,86 @@ attribute [instance] Comparison.additive Comparison.linear Comparison.monoidal
 
 variable [IsAlgClosed k] [Finite G] {S T}
 
-/-- A comparison on the pieces identifies the first multiplication with its
-image inside the second extension. -/
-def Comparison.realization (e : S.Comparison T) : S.Realization T.grading where
-  functor := e.equiv.functor ⋙ T.inclusion
-  ff := e.equiv.fullyFaithfulFunctor.comp T.singletons.ff
+section
+variable {C : Type (u+1)} [Category.{u} C] [FusionCategory k C] [Fintype (SimpleClass C)]
+    {γ : FusionGrading k C G}
+
+/-- Index a given realization by the source of a comparison. -/
+def Comparison.pull (e : S.Comparison T) (r : T.Realization γ) : S.Realization γ where
+  functor := e.equiv.functor ⋙ r.functor
+  ff := e.equiv.fullyFaithfulFunctor.comp r.ff
   generate X := by
-    obtain ⟨n,V,⟨i⟩⟩ := T.singletons.generate X
+    obtain ⟨n,V,⟨i⟩⟩ := r.generate X
     exact ⟨n,e.equiv.inverse.obj ∘ V,⟨biproduct.mapIso
-      (fun t => T.inclusion.mapIso (e.equiv.counitIso.app (V t))) ≪≫ i⟩⟩
+      (fun t => r.functor.mapIso (e.equiv.counitIso.app (V t))) ≪≫ i⟩⟩
   preserves X := by
     rw [← e.degree X]
-    exact T.component _
+    exact r.preserves _
+
+end
+
+/-- A comparison on the pieces identifies the first multiplication with its
+image inside the second extension. -/
+def Comparison.realization (e : S.Comparison T) : S.Realization T.grading :=
+  e.pull T.canonical
 
 /-- Realize the comparison by a graded strong monoidal equivalence on mixed sums. -/
 def Comparison.extend (e : S.Comparison T) : S.grading.GradedEquivalence T.grading :=
   e.realization.extend
 
+section
+variable {C : Type (u+1)} [Category.{u} C] [FusionCategory k C] [Fintype (SimpleClass C)]
+    {γ : FusionGrading k C G}
+
 /-- Conversely, use the chosen tagged inverses to compare two systems inside
 one graded category. The degree statement also holds for the zero objects. -/
-def Realization.compare (r : S.Realization T.grading) : S.Comparison T := by
+def Realization.compareWith (r : S.Realization γ) (s : T.Realization γ) : S.Comparison T := by
   let a := r.tagEquivalence
-  let b := T.canonical.tagEquivalence
+  let b := s.tagEquivalence
   letI := b.inverseMonoidal
   exact {
     equiv := a.trans b.symm
     additive := inferInstanceAs (a.functor ⋙ b.inverse).Additive
     linear := inferInstanceAs ((a.functor ⋙ b.inverse).Linear k)
     monoidal := inferInstanceAs (a.functor ⋙ b.inverse).Monoidal
-    degree := fun X => T.canonical.tagEquivalence_inverse_degree (r.tags.obj X) }
+    degree := fun X => s.tagEquivalence_inverse_degree (r.tags.obj X) }
 
 /-- The comparison with the second system realizes the initial functor on
 each homogeneous piece. -/
-def Realization.compareIso (r : S.Realization T.grading) :
-    r.compare.equiv.functor ⋙ T.inclusion ≅ r.functor :=
+def Realization.compareWithIso (r : S.Realization γ) (s : T.Realization γ) :
+    (r.compareWith s).equiv.functor ⋙ s.functor ≅ r.functor :=
   let a := r.tagEquivalence
-  let b := T.canonical.tagEquivalence
-  let U := T.grading.homogeneousInclusion
-  (Functor.isoWhiskerLeft (a.functor ⋙ b.inverse) T.canonical.forgetTags.symm) ≪≫
+  let b := s.tagEquivalence
+  let U := γ.homogeneousInclusion
+  (Functor.isoWhiskerLeft (a.functor ⋙ b.inverse) s.forgetTags.symm) ≪≫
     (Functor.associator a.functor b.inverse (b.functor ⋙ U)) ≪≫
     Functor.isoWhiskerLeft a.functor (b.invFunIdAssoc U) ≪≫ r.forgetTags
 
-instance (r : S.Realization T.grading) : r.compareIso.hom.IsMonoidal := by
+instance (r : S.Realization γ) (s : T.Realization γ) : (r.compareWithIso s).hom.IsMonoidal := by
   let a := r.tagEquivalence
-  let b := T.canonical.tagEquivalence
-  let U := T.grading.homogeneousInclusion
+  let b := s.tagEquivalence
+  let U := γ.homogeneousInclusion
   let := b.inverseMonoidal
   have h : (b.invFunIdAssoc U).hom.IsMonoidal :=
     inferInstanceAs (NatTrans.IsMonoidal ((Functor.associator b.inverse b.functor U).inv ≫
       Functor.whiskerRight b.counitIso.hom U ≫ U.leftUnitor.hom))
-  exact (inferInstance : (Functor.whiskerLeft (a.functor ⋙ b.inverse) T.canonical.forgetTags.inv ≫
+  exact (inferInstance : (Functor.whiskerLeft (a.functor ⋙ b.inverse) s.forgetTags.inv ≫
     (Functor.associator a.functor b.inverse (b.functor ⋙ U)).hom ≫
     Functor.whiskerLeft a.functor (b.invFunIdAssoc U).hom ≫ r.forgetTags.hom).IsMonoidal)
+
+end
+
+/-- Compare a realization in the completion with the singleton inclusion. -/
+def Realization.compare (r : S.Realization T.grading) : S.Comparison T :=
+  r.compareWith T.canonical
+
+/-- The comparison agrees with the prescribed realization. -/
+def Realization.compareIso (r : S.Realization T.grading) :
+    r.compare.equiv.functor ⋙ T.inclusion ≅ r.functor :=
+  r.compareWithIso T.canonical
+
+instance (r : S.Realization T.grading) : r.compareIso.hom.IsMonoidal :=
+  inferInstanceAs (r.compareWithIso T.canonical).hom.IsMonoidal
 
 variable (S T)
 

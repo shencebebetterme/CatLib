@@ -7,7 +7,7 @@ module
 
 public import CatLib.Models.WZW.SymplecticFour.Fusion
 public import CatLib.Models.WZW.SymplecticFour.Condensation
-public import CatLib.Models.WZW.SymplecticFour.Positive
+public import CatLib.Models.WZW.Positive
 
 /-! # The order-two simple current in `W(sp₆,4)`
 

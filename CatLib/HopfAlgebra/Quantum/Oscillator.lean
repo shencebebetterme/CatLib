@@ -117,19 +117,19 @@ theorem relations : Relations D (genOp q) where
     apply (b).ext
     rintro ⟨r,s,t⟩
     fin_cases i <;> fin_cases j <;>
-      simp [End.mul_apply,apply,smul_smul,Datum.w,Datum.param,datum,Datum.typeA,CartanMatrix.A] <;>
+      simp [End.mul_apply,apply,smul_smul,Datum.w,Datum.param,datum,Datum.typeA, CartanDatum.typeA,CartanMatrix.A] <;>
       rw [← mul_assoc,← weight_add,mul_comm] <;> congr 3 <;> omega
   neg i j := by
     apply (b).ext
     rintro ⟨r,s,t⟩
     rw [Datum.w_inv,weight_inv]
     fin_cases i <;> fin_cases j <;>
-      simp [End.mul_apply,apply,smul_smul,Datum.param,datum,Datum.typeA,CartanMatrix.A] <;>
+      simp [End.mul_apply,apply,smul_smul,Datum.param,datum,Datum.typeA, CartanDatum.typeA,CartanMatrix.A] <;>
       rw [← mul_assoc,← weight_add,mul_comm] <;> congr 3 <;> omega
   comm i := by
     apply (b).ext
     rintro ⟨r,s,t⟩
-    fin_cases i <;> simp [End.mul_apply,apply,smul_smul,Datum.coeff,Datum.param,datum,Datum.typeA]
+    fin_cases i <;> simp [End.mul_apply,apply,smul_smul,Datum.coeff,Datum.param,datum,Datum.typeA, CartanDatum.typeA]
     all_goals
       rw [← sub_smul,← sub_smul,smul_smul]
       congr 1
@@ -147,8 +147,8 @@ theorem relations : Relations D (genOp q) where
     fin_cases i <;> fin_cases j <;> first | contradiction | simp [End.mul_apply,apply,smul_smul]
     all_goals (congr 1; ring)
   serreE i j ne := by
-    simpa [Datum.mult,Datum.param,datum,Datum.typeA,CartanMatrix.A,ne,show i.val + 1 = j.val ∨ j.val + 1 = i.val by omega] using (both q i j ne).1
+    simpa [Datum.mult,Datum.param,datum,Datum.typeA, CartanDatum.typeA,CartanMatrix.A,ne,show i.val + 1 = j.val ∨ j.val + 1 = i.val by omega] using (both q i j ne).1
   serreF i j ne := by
-    simpa [Datum.mult,Datum.param,datum,Datum.typeA,CartanMatrix.A,ne,show i.val + 1 = j.val ∨ j.val + 1 = i.val by omega] using (both q i j ne).2
+    simpa [Datum.mult,Datum.param,datum,Datum.typeA, CartanDatum.typeA,CartanMatrix.A,ne,show i.val + 1 = j.val ∨ j.val + 1 = i.val by omega] using (both q i j ne).2
 
 end CatLib.QuantumGroup.Oscillator

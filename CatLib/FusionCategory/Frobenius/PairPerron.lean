@@ -222,7 +222,7 @@ theorem rankThree_small (hr : Fintype.card I = 3) (i : I) :
   have h := prod 0 0
   have unit : w 0 = 1 := by
     apply mul_right_cancel₀ (show w 0 ≠ 0 from (pos _).ne')
-    cases a <;> simpa [Fin.sum_univ_three,table,selfDualTable,RankThree.pointedTable] using h
+    cases a <;> simpa [Fin.sum_univ_three,table,selfDualTable,RankThree.pointedTable, FusionTable.ofAdd] using h
   have xx := prod 1 1
   have xy := prod 1 2
   have yy := prod 2 2
@@ -250,7 +250,7 @@ theorem rankThree_small (hr : Fintype.card I = 3) (i : I) :
   | repS3 => exact ng 1 (by decide) rfl
   | evenE6 => exact ng 2 (by decide) rfl
   | pointed =>
-    norm_num [table,RankThree.pointedTable,Fin.sum_univ_three,unit] at xx xy yy
+    norm_num [table,RankThree.pointedTable, FusionTable.ofAdd,Fin.sum_univ_three,unit] at xx xy yy
     have ab : w 1 = w 2 := by nlinarith
     have wa : w 1 = 1 := by nlinarith
     fin_cases j <;> norm_num [unit,wa,ab.symm.trans wa]

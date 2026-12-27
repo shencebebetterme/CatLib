@@ -5,6 +5,7 @@ Created: 2026-12-27 16:39:27 +08:00
 -/
 module
 
+public import CatLib.NumberTheory.PrimitiveAutomorphism
 public import CatLib.NumberTheory.Habiro.Laurent
 public import CatLib.NumberTheory.CyclotomicNormBounds
 
@@ -32,10 +33,7 @@ theorem norm_sq_eval_eq_int (ha : IsPrimitiveRoot a n) (hb : IsPrimitiveRoot b n
     (h : ‖eval a (ha.isOfFinOrder (NeZero.ne n)) x‖ ^ 2 = c) :
     ‖eval b (hb.isOfFinOrder (NeZero.ne n)) x‖ ^ 2 = c := by
   have hn := NeZero.pos n
-  obtain ⟨σ,rfl⟩ := exists_complex_lift_of_minpoly_root (ha.isIntegral hn)
-    (show aeval b (minpoly ℤ a) = 0 by
-      rw [← cyclotomic_eq_minpoly ha hn, cyclotomic_eq_minpoly hb hn]
-      exact minpoly.aeval ..)
+  obtain ⟨σ,rfl⟩ := ha.exists_aut hb
   have e := map_eval (σ.toAlgHom.restrictScalars ℤ) (ha.isOfFinOrder hn.ne')
     (hb.isOfFinOrder hn.ne') x
   exact e ▸ norm_sq_eq_int hn (eval_mem_cyclotomic ha.pow_eq_one x) h σ

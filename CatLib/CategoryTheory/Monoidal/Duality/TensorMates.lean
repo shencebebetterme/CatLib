@@ -6,6 +6,7 @@ Created: 2026-12-13 16:54:49 +08:00
 module
 
 public import CatLib.CategoryTheory.Monoidal.Duality.DualBraiding
+public import CatLib.CategoryTheory.Monoidal.Duality.MateNaturality
 
 /-! # Mates for the tensor product of exact pairings -/
 
@@ -14,24 +15,6 @@ namespace CatLib
 open CategoryTheory MonoidalCategory BraidedCategory
 variable {C : Type*} [Category* C] [MonoidalCategory C]
 set_option backward.isDefEq.respectTransparency false
-
-/-- To recognize a mate between two chosen right duals, compare its two evaluations. -/
-theorem exactPairing_mate_of_cap {X Y D E : C} [ExactPairing X D] [ExactPairing Y E]
-    (f : X ⟶ Y) (g : E ⟶ D) (h : g ▷ X ≫ ε_ X D = E ◁ f ≫ ε_ Y E) :
-    @rightAdjointMate C _ _ X Y ⟨D⟩ ⟨E⟩ f = g := by
-  let e := tensorRightHomEquiv E X D (𝟙_ C)
-  apply (cancel_mono (λ_ D).inv).mp
-  exact (@tensorRightHomEquiv_whiskerLeft_comp_evaluation C _ _ X Y ⟨D⟩ ⟨E⟩ f).symm.trans
-    ((congrArg e h.symm).trans (@tensorRightHomEquiv_whiskerRight_comp_evaluation C _ _ X E ⟨D⟩ g))
-
-/-- The mate of reassociation reverses the order of the duals (BK 2.1.11). -/
-theorem exactPairing_mate_associator {X Y Z D E F : C}
-    [ExactPairing X D] [ExactPairing Y E] [ExactPairing Z F] :
-    @rightAdjointMate C _ _ ((X ⊗ Y) ⊗ Z) (X ⊗ (Y ⊗ Z))
-      ⟨F ⊗ (E ⊗ D)⟩ ⟨(F ⊗ E) ⊗ D⟩ (α_ X Y Z).hom = (α_ F E D).hom := by
-  apply exactPairing_mate_of_cap
-  simp only [ExactPairing.tensor_evaluation]
-  monoidal
 
 variable [BraidedCategory C]
 

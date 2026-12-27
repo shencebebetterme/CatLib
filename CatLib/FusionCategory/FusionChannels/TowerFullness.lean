@@ -58,28 +58,42 @@ private theorem scalar_remainder (h : OneNew k X Y) (f : X ⟶ X) :
   right
   rw [Preadditive.comp_sub,Linear.comp_smul,comp_id,hc d,sub_self]
 
-/-- Modulo maps factoring through Y the identity spans the endomorphism space. -/
-theorem oneNew_full (h : OneNew k X Y) (a : P.FullPair Q) (b : Q.FullPair P) :
-    P.FullPair P := by
-  intro f
+/-- Endomorphisms of a step of the tower are generated additively by
+scalars and morphisms factoring through the preceding step of the same parity. -/
+theorem OneNew.induction (h : OneNew k X Y) (p : (X ⟶ X) → Prop)
+    (zero : p 0) (add : ∀ f g, p f → p g → p (f + g))
+    (scalar : ∀ c : k, p (c • 𝟙 X)) (factor : ∀ (u : X ⟶ Y) (v : Y ⟶ X), p (u ≫ v))
+    (f : X ⟶ X) : p f := by
   obtain ⟨c,hc⟩ := scalar_remainder h f
   let g := f - c • 𝟙 X
-  suffices t : P.Lifts P g by
-    have l := t.add (P.lift_id.smul c)
+  suffices t : p g by
+    have l := add g _ t (scalar c)
     rwa [show g + c • 𝟙 X = f from sub_add_cancel _ _] at l
   obtain ⟨B⟩ := Semisimple.AlgebraicFrame.nonempty (k := k) (IsMultifusionCategory.semisimple (k := k) X)
   rw [← id_comp g,← B.total,Preadditive.sum_comp]
-  apply lift_sum
+  have closed {ι : Type} (s : Finset ι) (a : ι → (X ⟶ X))
+      (ha : ∀ i, p (a i)) : p (∑ i ∈ s, a i) := by
+    induction s using Finset.induction_on with
+    | empty => rw [Finset.sum_empty]; exact zero
+    | @insert i s hi ih => rw [Finset.sum_insert hi]; exact add _ _ (ha i) ih
+  apply closed
   intro i
   rw [assoc]
   rcases hc (B.label i) (B.ι i) with pos | z
   · obtain ⟨u,hu⟩ := Module.finrank_pos_iff_exists_ne_zero.mp pos
     obtain ⟨v,r⟩ := (IsMultifusionCategory.semisimple (k := k) Y).simple_map_retract hu
-    have l := (a (B.π i ≫ u)).comp (b (v ≫ B.ι i ≫ g))
+    have l := factor (B.π i ≫ u) (v ≫ B.ι i ≫ g)
     rwa [assoc,← assoc u,r,id_comp] at l
   · change B.ι i ≫ g = 0 at z
     rw [z,Limits.comp_zero]
-    exact P.lift_zero P
+    exact zero
+
+/-- Modulo maps factoring through Y the identity spans the endomorphism space. -/
+theorem oneNew_full (h : OneNew k X Y) (a : P.FullPair Q) (b : Q.FullPair P) :
+    P.FullPair P := by
+  intro f
+  exact h.induction (P.Lifts P) (P.lift_zero P) (fun _ _ x y => x.add y)
+    (fun c => P.lift_id.smul c) (fun u v => (a u).comp (b v)) f
 
 omit [CharZero k] [F.Additive] in
 theorem simple_full (P : TensorLink F X X') [Simple X] : P.FullPair P := by

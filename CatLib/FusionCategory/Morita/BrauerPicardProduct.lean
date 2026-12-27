@@ -40,10 +40,7 @@ variable {k : Type u} [Field k] {C D : Type z} [Category.{u} C] [Category.{u} D]
 /-- Exactness implies semisimplicity by acting with the projective unit. -/
 theorem semisimple (m : M.carrier) : IsFiniteSemisimple m := by
   have : Projective (𝟙_ C) := projective_of_semisimple (IsMultifusionCategory.semisimple k) _
-  apply semisimple_of_split_sequences _ (LocallyFinite.finite_length (k := k) m)
-  intro S hS _
-  have := (isExactModuleAction_iff_of_projective_unit C).mp M.exactAction S.X₃
-  exact ⟨hS.splittingOfProjective⟩
+  exact M.exactAction.semisimple k m
 
 variable {C D : Type (u+1)} [Category.{u} C] [Category.{u} D]
     [FusionCategory k C] [FusionCategory k D] (M : MoritaModule k C D)

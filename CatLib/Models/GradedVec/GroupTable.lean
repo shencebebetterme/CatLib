@@ -20,8 +20,8 @@ universe u
 variable {n : ℕ} {G : Type u} [Group G] [DecidableEq G]
 
 /-- The fusion rule of a group in a numbered basis. -/
-def pointedTable (e : Fin n ≃ G) : FusionTable n := fun i j k =>
-  if e i * e j = e k then 1 else 0
+def pointedTable (e : Fin n ≃ G) : FusionTable n :=
+  FusionTable.reindex (FusionTable.ofMul G) e
 
 /-- The simple objects of the graded category are the homogeneous lines. Tensoring
 two such lines gives one copy of the line of product degree. -/
@@ -36,7 +36,7 @@ theorem gradedVec_categoryTable (K : Type u) [Field K] [IsAlgClosed K] (e : Fin 
       (φ (e i * e j)).symm)).finrank_eq).trans ?_
   classical
   rw [simpleClass_hom_finrank]
-  simp [pointedTable, eq_comm]
+  simp [pointedTable, FusionTable.reindex, FusionTable.ofMul, eq_comm]
 
 /-- Number the cyclic group of order `n` by its exponents. -/
 def cyclicLabels (n : ℕ) : Fin n ≃ Multiplicative (Fin n) := Equiv.refl _

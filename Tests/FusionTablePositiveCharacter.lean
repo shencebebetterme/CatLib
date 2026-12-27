@@ -41,7 +41,7 @@ example (i : Fin 3) : RankThree.pointedTable.fpDim i = 1 := by
     · intro j
       exact one_pos
     · intro j k
-      simp [RankThree.pointedTable]
+      simp [RankThree.pointedTable, FusionTable.ofAdd]
   exact one.fpDim_eq i
 
 -- The self-dual presentation uses the canonical row of the same regular algebra.

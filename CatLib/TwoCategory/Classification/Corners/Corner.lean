@@ -41,13 +41,9 @@ section
 
 variable (D : LinearGrayCat.{w, u} k ι) {i j l : ι} (a : 𝟙 (D.unit i) ⟶ 𝟙 (D.unit i))
 
-/-- The action of the identity of a unit is the identity. -/
-theorem actRight_obj_id (x : D.hom i j) : (D.actRight x).obj (𝟙 (D.unit i)) = 𝟙 x :=
-  (congrArg (castEnd (D.unit_tensor x)).obj ((D.right x).map_id _)).trans (castEnd_id _)
-
 /-- An endomorphism of the identity of a unit acts on the identity of an object. -/
 def scalar (x : D.hom i j) : 𝟙 x ⟶ 𝟙 x :=
-  eqToHom (actRight_obj_id D x).symm ≫ (D.actRight x).map a ≫ eqToHom (actRight_obj_id D x)
+  eqToHom (D.actRight_obj_id x).symm ≫ (D.actRight x).map a ≫ eqToHom (D.actRight_obj_id x)
 
 /-- The element of the action. -/
 theorem cell_scalar (x : D.hom i j) : cell (scalar D a x) = tensorRight D x (cell a) := by

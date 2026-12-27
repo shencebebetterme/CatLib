@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Tactic.LinearCombination
 
-/-! # The twisted algebra of a finite action groupoid
+/-! # The twisted algebra of an action groupoid with finitely many objects
 
 For a permutation action ρ and a normalized groupoid cocycle θ, the algebra
 has one basis element [s,x] for each arrow from ρ(x⁻¹)s to s. Composition
@@ -89,11 +89,11 @@ def algebra : Subalgebra k (Module.End k V) := by
   · intro r a b _ _ hab; simpa only [smul_mul_assoc] using S.smul_mem r hab
   · intro r a b _ _ hab; simpa only [mul_smul_comm] using S.smul_mem r hab
 
-variable [Fintype G]
+omit [Fintype X] in
 /-- Evaluation on the indicator of all identity arrows separates the regular operators. -/
 theorem regular_independent : LinearIndependent k (regular ρ θ) := by
-  rw [Fintype.linearIndependent_iff]
-  intro c eq i
+  rw [linearIndependent_iff']
+  intro s c eq i hi
   let v : V := fun p => if p.2 = 1 then 1 else 0
   have eval (a : X × G) : regular ρ θ a v i = if a = i then 1 else 0 := by
     obtain ⟨s,x⟩ := a
@@ -106,7 +106,7 @@ theorem regular_independent : LinearIndependent k (regular ρ θ) := by
     · simp [regular, v, hs, Ne.symm hs]
   have eq' := congrArg (fun f : Module.End k V => f v i) eq
   simpa only [LinearMap.sum_apply, LinearMap.smul_apply, Finset.sum_apply, Pi.smul_apply,
-    smul_eq_mul, eval, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
+    smul_eq_mul, eval, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', hi, ite_true,
     LinearMap.zero_apply, Pi.zero_apply] using eq'
 
 /-- The homogeneous arrows form a basis of the actual associative algebra. -/

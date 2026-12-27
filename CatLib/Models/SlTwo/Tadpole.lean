@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.FusionChannels.GeneratorRecognition
 public import CatLib.Models.SlTwo.EvenFusion
+public import CatLib.Models.SlTwo.Walk
 
 /-! # Tensor powers at the far end of the odd-level even alcove -/
 
@@ -53,35 +54,16 @@ theorem bounds {n : ℕ} {i j : J} (h : height n i ≤ n) (s : step i j ≠ 0) :
 theorem walk (a : ℕ → J → ℕ) (base : ∀ i, a 0 i = if i = 0 then 1 else 0)
     (mul : ∀ n j, a (n+1) j = ∑ i, a n i * step i j) (n : ℕ) (j : J) :
     (0 < a n j ↔ height n j ≤ n) ∧ (height n j = n → a n j = 1) := by
-  induction n generalizing j with
-  | zero =>
+  refine walk_count (step (r:=r)) (fun m l => height m l ≤ m) (fun m l => height m l = m)
+    predecessor bounds ?_ a ?_ mul
+    (fun h => h.le) n j
+  · intro m l i e f
+    unfold height at e f
+    split_ifs at * <;> omega
+  · intro i
     rw [base]
     simp only [height, Nat.zero_mod, ite_true,Fin.ext_iff,Fin.val_zero]
     split <;> omega
-  | succ n ih =>
-    rw [mul]
-    have prop (i : J) (nz : a n i * step i j ≠ 0) :=
-      bounds ((ih i).1.mp (Nat.pos_of_ne_zero (left_ne_zero_of_mul nz))) (right_ne_zero_of_mul nz)
-    constructor
-    · constructor
-      · intro p
-        obtain ⟨i,_,nz⟩ := Finset.exists_ne_zero_of_sum_ne_zero p.ne'
-        exact (prop i nz).1
-      · intro h
-        obtain ⟨i,hi,hs⟩ := predecessor h
-        exact lt_of_lt_of_le (show 0 < a n i * step i j by rw [hs,mul_one]; exact (ih i).1.mpr hi)
-          (Finset.single_le_sum (f := fun i => a n i * step i j)
-            (fun _ _ => Nat.zero_le _) (Finset.mem_univ i))
-    · intro h
-      obtain ⟨i,hi,hs⟩ := predecessor h.le
-      have e := (bounds hi (by rw [hs]; decide)).2 h
-      rw [Finset.sum_eq_single_of_mem i (Finset.mem_univ i),hs,mul_one,(ih i).2 e]
-      intro l _ ne
-      by_contra nz
-      have eq := (prop l nz).2 h
-      unfold height at e eq
-      split_ifs at * <;> omega
-
 
 variable {C : Type*} [Category.{0} C] {k : Type} [Field k] [IsAlgClosed k] [FusionCategory k C]
 

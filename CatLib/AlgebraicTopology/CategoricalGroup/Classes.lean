@@ -49,6 +49,24 @@ theorem classOf_eq_iff (j : J) (x y : D.Diagram J) :
 theorem classOf_surjective (j : J) : Function.Surjective (classOf (D := D) j) :=
   fun a => Quotient.inductionOn a fun x => ⟨x,rfl⟩
 
+/-- A presentation by algebraic data modulo their own equivalence relation.
+The cylinder test gives injectivity. Surjectivity only requires a choice of
+presentation up to a cylinder preserving the distinguished point. -/
+def classesEquiv {X : Type*} (j : J) (R : Setoid X) (d : X → D.Diagram J)
+    (e : ∀ x y, R.r x y ↔ Related j (d x) (d y))
+    (h : ∀ y, ∃ x, Related j (d x) y) : Quotient R ≃ Classes D j := by
+  let f : Quotient R → Classes D j :=
+    Quotient.lift (fun x => classOf j (d x))
+      (fun x y a => (classOf_eq_iff _ _ _).mpr ((e x y).mp a))
+  refine Equiv.ofBijective f ⟨?_,?_⟩
+  · intro x y
+    exact Quotient.inductionOn₂ x y fun a b w =>
+      Quotient.sound ((e a b).mpr ((classOf_eq_iff j _ _).mp w))
+  · intro t
+    obtain ⟨y,rfl⟩ := classOf_surjective j t
+    obtain ⟨x,hx⟩ := h y
+    exact ⟨Quotient.mk _ x,(classOf_eq_iff j _ _).mpr hx⟩
+
 variable (j : J) (p : D.nerve _⦋0⦌)
 
 universe r

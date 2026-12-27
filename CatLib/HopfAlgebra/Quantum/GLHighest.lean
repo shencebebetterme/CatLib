@@ -89,7 +89,7 @@ theorem IsHighestWeight.antitone (h : ∀ d : ℕ, 0 < d → (q:k) ^ d ≠ 1)
     Antitone l := by
   obtain ⟨x, hnx, ex, tx⟩ := hx.highest
   refine Fin.antitone_iff_succ_le.mpr fun i => sub_nonneg.mp ?_
-  have hp : (D).param i = q := by simp [Datum.param, Datum.typeA]
+  have hp : (D).param i = q := by simp [Datum.param, Datum.typeA, CartanDatum.typeA]
   refine dominant_at D (X.ρ.comp (L).ofRoot) i (x := x) ?_ (by rw [hp]; exact h) hnx (ex i)
   rw [hp, AlgHom.comp_apply, LatticeDatum.ofRoot_K, weight_eq]
   let a : Fin (m+1) → ℤ := Pi.single i.castSucc 1

@@ -24,7 +24,7 @@ def selfDualTable (k l m n : ℕ) : FusionTable 3 :=
     ![![0,0,1], ![0,k,l], ![1,l,n]]]
 
 /-- The pointed table, the group ring of the cyclic group of order three. -/
-def pointedTable : FusionTable 3 := fun i j k => if i+j=k then 1 else 0
+def pointedTable : FusionTable 3 := FusionTable.ofAdd (Fin 3)
 
 /-- For self-dual labels, K(k,l,m,n) is associative precisely for the
 single Diophantine constraint (2.2). -/

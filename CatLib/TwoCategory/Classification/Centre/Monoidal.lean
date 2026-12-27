@@ -79,7 +79,7 @@ def comp (z z' : D.CentralEnd) : D.CentralEnd where
 /-- The actions of an identity agree. -/
 theorem actRight_id (x : D.hom i j) :
     (D.actRight x).obj (𝟙 (D.unit i)) = (D.actLeft x).obj (𝟙 (D.unit j)) :=
-  eq_of_arr (by simp [D.unit_tensor, D.tensor_unit])
+  (D.actRight_obj_id x).trans (D.actLeft_obj_id x).symm
 
 variable (D) in
 /-- The identity central endomorphism. -/

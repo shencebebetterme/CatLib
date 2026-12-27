@@ -84,7 +84,7 @@ theorem category_table :
   change categoryTable (C := Category) ℂ (GradedVec.simpleClassEquiv ℂ) = _ at h
   rw [h]
   funext i j k
-  simp [channels, RankThree.pointedTable]
+  simp [channels, RankThree.pointedTable, FusionTable.ofAdd]
 
 end
 end CatLib.CyclicThree
