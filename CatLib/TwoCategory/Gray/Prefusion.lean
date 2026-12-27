@@ -7,9 +7,10 @@ public import CatLib.TwoCategory.Gray.ActionPasting
 public import CatLib.TwoCategory.Gray.Spherical
 public import CatLib.TwoCategory.Gray.Spherical.Properties
 public import CatLib.CategoryTheory.Semisimple.EndSimple
-public import CatLib.CategoryTheory.Bicategory.Presemisimple.Unfold
+public import CatLib.CategoryTheory.Bicategory.Linear.PresemisimpleTwoCategory
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-!
 # Prefusion 2-categories and the dimensions of a spherical prefusion 2-category
 
@@ -67,10 +68,10 @@ semisimple, and the simple objects fall into finitely many classes under equival
 See more: douglas-reutter-fusion-2-categories-4-manifolds p.37 -/
 structure IsPrefusion (M : TensorActions B) : Prop where
   locallyLinear : LocallyFiniteLinear k B
-  isPresemisimple : Presemisimple k B
+  isPresemisimple : Presemisimple B
   isFiniteSemisimpleCategory (A X : B) : Linear.IsFiniteSemisimple k (A ⟶ X)
   finite_simple :
-    Finite (Quot fun X Y : {X : B // IsSimple X} => Nonempty (Bicategory.Equivalence X.1 Y.1))
+    Finite (Quot fun X Y : {X : B // SimpleObject X} => Nonempty (Bicategory.Equivalence X.1 Y.1))
   tensorLeft_map_add (A : B) {X Y : B} {f g : X ⟶ Y} (α β : f ⟶ g) :
     (M.tensorLeft A).map (α + β) = (M.tensorLeft A).map α + (M.tensorLeft A).map β
   tensorLeft_map_smul (A : B) {X Y : B} {f g : X ⟶ Y} (r : k) (α : f ⟶ g) :
@@ -81,7 +82,7 @@ structure IsPrefusion (M : TensorActions B) : Prop where
     (M.tensorRight A).map (r • α) = r • (M.tensorRight A).map α
   exists_isRightDual (A : B) : ∃ A' : B, M.IsRightDual A A'
   exists_isLeftDual (A : B) : ∃ A' : B, M.IsRightDual A' A
-  isSimple_tensorUnit : IsSimple M.tensorUnit
+  isSimple_tensorUnit : SimpleObject M.tensorUnit
 
 namespace IsPrefusion
 
@@ -95,7 +96,7 @@ theorem bijective_algebraMap [IsAlgClosed k] :
     Function.Bijective (algebraMap k (End (𝟙 M.tensorUnit))) :=
   haveI := h.locallyLinear
   haveI : Simple (𝟙 M.tensorUnit) :=
-    h.isPresemisimple.simple_id_of_isSimple h.isSimple_tensorUnit
+    h.isSimple_tensorUnit
   haveI := (h.isFiniteSemisimpleCategory M.tensorUnit M.tensorUnit).toIsSemisimpleCategory
   haveI : Module.Finite k (𝟙 M.tensorUnit ⟶ 𝟙 M.tensorUnit) :=
     (h.isFiniteSemisimpleCategory M.tensorUnit M.tensorUnit).finiteDimensional_hom _ _
@@ -171,7 +172,7 @@ See more: douglas-reutter-fusion-2-categories-4-manifolds p.105
 See more: douglas-reutter-fusion-2-categories-4-manifolds p.105
 See more: douglas-reutter-fusion-2-categories-4-manifolds p.106
 Convention: `d(X)` is the product of three factors, no quotient: the last display of p. 106 divides by `dim(C)·dim(End C)·n(C)` where p. 105 has `d(C)`, and p. 107 turns `dim(C)/d(C)` into `1/(dim(End C)·n(C))`; `k` is algebraically closed, as there; a pivotal structure suffices, `dim(X)` by the back trace. -/
-noncomputable def simpleDim (X : {X : B // IsSimple X}) : k :=
+noncomputable def simpleDim (X : {X : B // SimpleObject X}) : k :=
   h.objDim V X.1 * homDim k X.1 X.1 * (numSimpleClassesInComponent X : k)
 
 /-- The *trace pairing* `⟨α, β⟩ = Tr(α · β)` of the spaces of 2-morphisms `f ⟹ g` and

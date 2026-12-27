@@ -8,6 +8,7 @@ public import CatLib.TwoCategory.Gray.Prefusion
 public import CatLib.Topology.SimplicialComplex.OrdFourSimplex
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-!
 # States of an ordered complex in a prefusion 2-category
 
@@ -49,11 +50,11 @@ structure Skeleton (M : TensorActions B) where
   obj : Set B
   /-- The chosen simple 1-morphisms from `A □ X` to `Y`. -/
   hom (A X Y : B) : Set (M.tensorObj A X ⟶ Y)
-  isSimple_of_mem {A : B} : A ∈ obj → IsSimple A
+  isSimple_of_mem {A : B} : A ∈ obj → SimpleObject A
   simple_of_mem {A X Y : B} {f : M.tensorObj A X ⟶ Y} : f ∈ hom A X Y → Simple f
   mem_obj_of_mem_hom {A X Y : B} {f : M.tensorObj A X ⟶ Y} :
     f ∈ hom A X Y → A ∈ obj ∧ X ∈ obj ∧ Y ∈ obj
-  existsUnique_obj (A : B) : IsSimple A →
+  existsUnique_obj (A : B) : SimpleObject A →
     ∃! X : B, X ∈ obj ∧ Nonempty (Bicategory.Equivalence A X)
   existsUnique_hom {A X Y : B} (f : M.tensorObj A X ⟶ Y) : A ∈ obj → X ∈ obj → Y ∈ obj →
     Simple f → ∃! g : M.tensorObj A X ⟶ Y, g ∈ hom A X Y ∧ Nonempty (f ≅ g)
@@ -85,7 +86,7 @@ structure State (M : TensorActions B) (K : PreAbstractSimplicialComplex V) where
   /-- The simple 1-morphism on a triangle `x < y < z`, from `obj (x, y) □ obj (y, z)` to
   `obj (x, z)`. -/
   hom (t : K.OrdTriangle) : M.tensorObj (obj t.edge2) (obj t.edge0) ⟶ obj t.edge1
-  isSimple_obj (e : K.OrdEdge) : IsSimple (obj e)
+  isSimple_obj (e : K.OrdEdge) : SimpleObject (obj e)
   simple_hom (t : K.OrdTriangle) : Simple (hom t)
 
 namespace State

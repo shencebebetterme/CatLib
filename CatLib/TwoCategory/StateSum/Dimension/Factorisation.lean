@@ -31,50 +31,6 @@ of the simple 1-morphisms out of `A`, weighted by `dim h / d(C)`, sum to the ide
 
 universe w' w v u
 
-namespace CategoryTheory.Bicategory
-
-open Limits
-
-variable {B : Type u} [Bicategory.{w, v} B] [∀ a b : B, Preadditive (a ⟶ b)]
-  [IsLocallyAdditive B]
-
-/-- An endomorphism of the identity of an object that is equivalent to a direct sum is the
-identity as soon as it whiskers to identities on the 1-morphisms to the summands. -/
-theorem eq_id_of_isDirectSum {A S : B} {n : ℕ} {Y : Fin n → B} (hS : IsDirectSum Y S)
-    (hAS : Equivalent B A S) (ω : 𝟙 A ⟶ 𝟙 A)
-    (hω : ∀ i (q : A ⟶ Y i), (λ_ q).inv ≫ ω ▷ q ≫ (λ_ q).hom = 𝟙 q) : ω = 𝟙 (𝟙 A) := by
-  obtain ⟨inc, pr, -, -, c, ⟨hc⟩, ⟨e⟩⟩ := hS
-  obtain ⟨a, b, ⟨η⟩, -⟩ := hAS
-  let Q := fun {Z : B} (u : A ⟶ Z) => (λ_ u).inv ≫ ω ▷ u ≫ (λ_ u).hom
-  have nat : ∀ {Z : B} {u v : A ⟶ Z} (α : u ⟶ v), Q u ≫ α = α ≫ Q v := fun {Z u v} α => by
-    calc
-      _ = 𝟙 u ⊗≫ (ω ▷ u ≫ 𝟙 A ◁ α) ⊗≫ 𝟙 v := by simp only [Q]; bicategory
-      _ = 𝟙 u ⊗≫ (𝟙 A ◁ α ≫ ω ▷ v) ⊗≫ 𝟙 v := by rw [whisker_exchange]
-      _ = _ := by simp only [Q]; bicategory
-  have comp : ∀ {Z W : B} (u : A ⟶ Z) (v : Z ⟶ W), Q (u ≫ v) = Q u ▷ v := fun u v => by
-    simp only [Q]
-    bicategory
-  have iso : ∀ {Z : B} {u v : A ⟶ Z} (ε : u ≅ v), Q u = 𝟙 u → Q v = 𝟙 v := fun ε hu => by
-    rw [← cancel_epi ε.hom, ← nat ε.hom, hu]
-    simp
-  have hterm : ∀ i, Q (a ≫ pr i ≫ inc i) = 𝟙 _ := fun i => by
-    refine iso (α_ a (pr i) (inc i)) ?_
-    rw [comp, show Q (a ≫ pr i) = 𝟙 _ from hω i _, id_whiskerRight]
-  have hpt : Q (a ≫ c.pt) = 𝟙 _ := by
-    have htot : ∑ i, a ◁ (c.π i ≫ c.ι i) = 𝟙 (a ≫ c.pt) :=
-      (map_sum (AddMonoidHom.mk' (fun x : c.pt ⟶ c.pt => a ◁ x)
-        (fun x y => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add a x y)) _ _).symm.trans
-        ((congrArg (a ◁ ·) (IsBilimit.total hc)).trans (whiskerLeft_id _ _))
-    rw [← Category.comp_id (Q (a ≫ c.pt)), ← htot, Preadditive.comp_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [whiskerLeft_comp, ← Category.assoc, nat, hterm, Category.comp_id]
-  have ha : Q a = 𝟙 a := iso (whiskerLeftIso a e ≪≫ ρ_ a) hpt
-  have hA : Q (𝟙 A) = 𝟙 _ := iso η.symm (by rw [comp, ha, id_whiskerRight])
-  calc ω = Q (𝟙 A) := by simp only [Q]; bicategory
-    _ = _ := hA
-
-end CategoryTheory.Bicategory
-
 namespace DouglasReutter.Moves
 
 open CategoryTheory Bicategory TensorActions
@@ -92,10 +48,11 @@ theorem sum_smul_rightTrace_id_dual :
         ∑ j, h.dim S ((R i).hom j) • P.rightTrace (𝟙 (P.dual ((R i).hom j))) = 𝟙 (𝟙 A) := by
   have := h.locallyLinear
   have := h.isPresemisimple.isLocallySemisimple
-  have := h.isPresemisimple.1.locallyPointed
-  obtain ⟨n, Y, A', hY, hS, hAS⟩ := h.isPresemisimple.2.2.1 A
-  refine eq_id_of_isDirectSum hS hAS _ fun m q => ?_
-  have hYm := (hY m).isSimple
+  obtain ⟨n, Y, hY, ⟨p⟩⟩ := h.isPresemisimple.decomposition A
+  apply p.toProductCone.eq_id
+  intro m
+  let q := p.π m
+  have hYm := hY m
   have hfam : ∀ i, Nonempty (HomFamily (O.obj i) (Y m)) := fun i =>
     nonempty_homFamily h _ _
   let G := fun i => (hfam i).some

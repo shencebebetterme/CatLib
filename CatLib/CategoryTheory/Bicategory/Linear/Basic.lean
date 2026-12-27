@@ -33,15 +33,8 @@ class LocallyFiniteLinear
     extends CatLib.TwoCategory.LocallyLinear k B where
   homFinite (x y : B) (f g : x ⟶ y) : Module.Finite k (f ⟶ g)
 
-class LocallyPointed : Prop where
-  hasZeroObject (x y : B) : HasZeroObject (x ⟶ y)
-
 def IsZeroObject {E : Type u} [Bicategory.{w', v} E] (o : E) : Prop :=
   Nonempty ((o ⟶ o) ≌ Discrete PUnit.{1})
-
-class HasZeroObject : Prop
-    extends LocallyPointed B where
-  exists_isZeroObject : ∃ z : B, IsZeroObject z
 
 end Bicategory
 

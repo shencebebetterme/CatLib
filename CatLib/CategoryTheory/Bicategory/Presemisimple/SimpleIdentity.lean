@@ -3,26 +3,23 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Bicategory.Linear.PresemisimpleTwoCategory
+public import CatLib.TwoCategory.ObjectEquivalence
+public import CatLib.TwoCategory.SummandInclusion
+public import CatLib.TwoCategory.SimpleInclusion
 /-
 Objects of a presemisimple 2-category with a simple identity 1-morphism.
 -/
 public import CatLib.CategoryTheory.Bicategory.Presemisimple.DirectSum
 public import CatLib.CategoryTheory.Bicategory.Presemisimple.Simple
-public import CatLib.CategoryTheory.Bicategory.Presemisimple.Unfold
 
 @[expose] public section
 /-!
 # Objects with a simple identity
 
-An object of a presemisimple 2-category is equivalent to a direct sum of simple objects, so its
-identity is a direct sum of 1-morphisms through these objects.  When the identity is simple it is
-isomorphic to one of them, and the object is equivalent to that simple object.
-
-## Main results
-
-* `CategoryTheory.exists_isIso_π_of_simple`: a simple direct sum is one of its summands.
-* `CategoryTheory.Bicategory.Presemisimple.isSimple_of_simple_id`: an object whose identity
-  1-morphism is simple is simple.
+The identity bicone detects when a simple object is a single summand.
+The converse comparison with representably fully faithful subobjects uses
+the Schur condition only on endomorphisms of the target.
 -/
 
 universe w' w v u
@@ -46,30 +43,62 @@ theorem exists_isIso_π_of_simple {C : Type u} [Category.{v} C] [Preadditive C] 
   rw [show b.π j = inv (b.ι j) from IsIso.eq_inv_of_hom_inv_id (bicone_ι_π_self b j)]
   infer_instance
 
-namespace Bicategory
-
-variable {k : Type w'} [Field k] {B : Type u} [Bicategory.{w, v} B]
-  [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
-
-/-- An object of a presemisimple 2-category whose identity 1-morphism is simple is simple. -/
-theorem Presemisimple.isSimple_of_simple_id (h : Presemisimple k B) {X : B} [Simple (𝟙 X)] :
-    IsSimple X := by
-  have := h.1.locallyPointed
-  obtain ⟨n, Y, S, hY, ⟨ι, ρ, hιρ, -, b, ⟨hb⟩, ⟨e⟩⟩, hXS⟩ := h.2.2.1 X
-  obtain ⟨f, hf⟩ := hXS
-  obtain ⟨g, -, ⟨η⟩, ⟨ε⟩⟩ := hf.exists_inverse
-  obtain ⟨c, ⟨hc⟩, hpt⟩ := exists_bicone_comp_comp f g hb
-  let a : c.pt ≅ 𝟙 X := eqToIso hpt ≪≫
-    whiskerLeftIso f (whiskerRightIso e g ≪≫ λ_ g) ≪≫ η.symm
-  have : Simple c.pt := Simple.of_iso a
-  obtain ⟨j, hj⟩ := exists_isIso_π_of_simple hc
-  obtain ⟨r⟩ := hιρ j
-  refine (hY j).isSimple.of_equivalent ⟨ι j ≫ g, f ≫ ρ j, ⟨?_⟩, ⟨?_⟩⟩
-  · exact r.symm ≪≫ whiskerLeftIso (ι j) ((λ_ (ρ j)).symm ≪≫ whiskerRightIso ε.symm (ρ j) ≪≫
-      α_ g f (ρ j)) ≪≫ (α_ (ι j) g (f ≫ ρ j)).symm
-  · exact α_ f (ρ j) (ι j ≫ g) ≪≫ whiskerLeftIso f (α_ (ρ j) (ι j) g).symm ≪≫
-      (asIso (c.π j)).symm ≪≫ a
-
-end Bicategory
-
 end CategoryTheory
+
+namespace CatLib.TwoCategory
+open CategoryTheory Bicategory Limits
+variable {B : Type*} [Bicategory B] [∀ X Y : B, Preadditive (X ⟶ Y)]
+
+/-- A simple object admitting a finite direct sum diagram is equivalent
+to one of its summands. No assumptions on the summands are required. -/
+theorem DirectSum.exists_equivalence_of_simple [LocallyAdditive B]
+    {ι : Type*} [Fintype ι] {D : ι → B} {P : B} (p : DirectSum D P) [SimpleObject P] :
+    ∃ i, Nonempty (Bicategory.Equivalence (D i) P) := by
+  have : Simple p.identityBicone.pt := ‹SimpleObject P›
+  obtain ⟨i, hi⟩ := exists_isIso_π_of_simple p.identityBilimit
+  exact ⟨i, ⟨Bicategory.Equivalence.mkOfAdjointifyCounit (p.diagonal i).symm
+    (asIso (p.identityBicone.π i)).symm⟩⟩
+
+/-- A subobject-simple object has a nonzero summand, which must be an equivalence. -/
+theorem HasSimpleDecompositions.simpleObject [IsLocallyAdditive B]
+    (d : HasSimpleDecompositions B) {X : B} (h : Bicategory.IsSimple X) : SimpleObject X := by
+  obtain ⟨n, D, hD, ⟨p⟩⟩ := d X
+  have ne : Nonempty (Fin n) := by
+    by_contra! hn
+    exact h.1 ((IsLocallyAdditive.isZeroObject_iff_isZero_id X).mpr p.isZero_id_of_isEmpty)
+  obtain ⟨i⟩ := ne
+  have := hD i
+  have nz : ¬ IsZeroObject (D i) := fun z =>
+    Simple.not_isZero _ ((IsLocallyAdditive.isZeroObject_iff_isZero_id _).mp z)
+  obtain ⟨e, -⟩ := (h.2 _ (p.ι₀ i) fun Z =>
+    ⟨(p.inclusionFullyFaithful i Z).full, (p.inclusionFullyFaithful i Z).faithful⟩).resolve_left nz
+  exact (simpleObject_iff_of_equivalence e).mp (hD i)
+
+/-- The implication from a simple identity only needs local semisimplicity and adjoints. -/
+theorem isSimple_of_simpleObject [IsLocallyAdditive B] [TwoCategory.HasAdjoints B]
+    (X : B) [HasSchurDecomposition (X ⟶ X)] [SimpleObject X] : Bicategory.IsSimple X := by
+  refine ⟨fun h => Simple.not_isZero _ ((IsLocallyAdditive.isZeroObject_iff_isZero_id X).mp h), ?_⟩
+  intro A f hf
+  obtain ⟨full, faithful⟩ := hf A
+  by_cases h : IsZero f
+  · exact Or.inl ((IsLocallyAdditive.isZeroObject_iff_isZero_id A).mpr
+      (isZero_id_of_isZero_postcomp h))
+  obtain ⟨⟨⟨_, a⟩⟩⟩ := TwoCategory.HasAdjoints.isLeftAdjoint f
+  exact Or.inr ⟨equivalenceOfInclusion a h, ⟨Iso.refl f⟩⟩
+
+end CatLib.TwoCategory
+
+namespace CategoryTheory.Bicategory
+open CatLib.TwoCategory (SimpleObject)
+variable {B : Type*} [Bicategory B] [∀ X Y : B, Preadditive (X ⟶ Y)]
+
+/-- In a presemisimple bicategory the subobject criterion agrees with
+simplicity of the identity. -/
+theorem Presemisimple.isSimple_iff (h : Presemisimple B) (X : B) :
+    IsSimple X ↔ SimpleObject X := by
+  let := h.isLocallySemisimple
+  let := h.adjoints
+  let := h.isLocallySemisimple.isSemisimpleCategory X X
+  exact ⟨h.decomposition.simpleObject, fun _ => CatLib.TwoCategory.isSimple_of_simpleObject X⟩
+
+end CategoryTheory.Bicategory

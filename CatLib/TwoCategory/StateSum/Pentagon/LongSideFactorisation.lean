@@ -11,6 +11,7 @@ public import CatLib.TwoCategory.StateSum.Dimension.Factorisation
 public import CatLib.TwoCategory.StateSum.Pentagon.LongSide
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-!
 # Cancellation from the factorisation through simple objects
 
@@ -65,7 +66,7 @@ theorem sum_homDual_comp_homBasis_eq_id {A A' X : B} (e : A' = A) {ι : Type*} [
 /-- **Cancellation** (Corollary 4.3.10), from the expansion of the identity of a 1-morphism out of
 a product through the simple objects (Corollary B.7). -/
 theorem isCancelling_of_expansion
-    (hB : ∀ {A D E : B}, IsSimple D → IsSimple E → ∀ (O : ObjectFamily B)
+    (hB : ∀ {A D E : B}, SimpleObject D → SimpleObject E → ∀ (O : ObjectFamily B)
         (R : ∀ i, HomFamily A (O.obj i)) (G : ∀ i, HomFamily (M.tensorObj (O.obj i) D) E)
         (f : M.tensorObj A D ⟶ E),
       ∑ i, (h.simpleDim S ⟨O.obj i, O.isSimple i⟩)⁻¹ •

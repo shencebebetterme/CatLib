@@ -127,6 +127,27 @@ def resolutionBicone : Bicone (fun j => (b ≫ p.π j) ≫ p.ι₀ j) where
 def resolutionBilimit : (p.resolutionBicone b).IsBilimit :=
   isBilimitOfTotal _ (p.resolution_total b)
 
+/-- The identity 1-cell is a biproduct of the diagonal matrix entries.
+Removing the left unitors gives literal composites of the projections with
+their inclusions, as used in the matrix description of direct sums. -/
+def identityBicone : Bicone (fun j => p.π j ≫ p.ι₀ j) where
+  pt := 𝟙 P
+  π j := p.componentProjection (𝟙 P) j ≫ (λ_ (p.π j)).hom ▷ p.ι₀ j
+  ι j := (λ_ (p.π j)).inv ▷ p.ι₀ j ≫ p.componentInclusion (𝟙 P) j
+  ι_π i j := by
+    by_cases h : i = j
+    · subst j
+      simp [reassoc_of% p.componentInclusion_projection (𝟙 P) i]
+    · simp [h, reassoc_of% p.componentInclusion_projection_ne (𝟙 P) h]
+
+theorem identity_total :
+    (∑ j, p.identityBicone.π j ≫ p.identityBicone.ι j) = 𝟙 (𝟙 P) := by
+  simpa [identityBicone] using! p.resolution_total (𝟙 P)
+
+/-- The identity bicone is a biproduct, including for the empty family. -/
+def identityBilimit : p.identityBicone.IsBilimit :=
+  isBilimitOfTotal _ p.identity_total
+
 /-- A retraction through `P` is the sum of the composites through its
 individual summands. Unlike the resolution of `b` itself, this resolution
 of a retract need not be orthogonal. -/

@@ -10,6 +10,7 @@ public import CatLib.TwoCategory.Gray.ActionPasting
 public import CatLib.TwoCategory.StateSum.Pachner.Invariant
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-!
 # The identities of the bistellar moves
 
@@ -44,9 +45,9 @@ structure ObjectFamily where
   card : ℕ
   /-- The representatives. -/
   obj : Fin card → B
-  isSimple : ∀ i, IsSimple (obj i)
+  isSimple : ∀ i, SimpleObject (obj i)
   eq_of_equivalence : ∀ i j, Nonempty (Bicategory.Equivalence (obj i) (obj j)) → i = j
-  exists_equivalence : ∀ A : B, IsSimple A → ∃ i, Nonempty (Bicategory.Equivalence A (obj i))
+  exists_equivalence : ∀ A : B, SimpleObject A → ∃ i, Nonempty (Bicategory.Equivalence A (obj i))
 
 /-- A complete family of simple 1-morphisms between two objects, one from each isomorphism
 class. -/
@@ -116,10 +117,10 @@ end Values
 complete families on the two interior triangles. -/
 def IdentityThreeThree : Prop :=
   ∀ {o01 o02 o03 o04 o05 o12 o13 o14 o15 o23 o24 o25 o34 o35 o45 : B}
-    (_ : IsSimple o01) (_ : IsSimple o02) (_ : IsSimple o03) (_ : IsSimple o04) (_ : IsSimple o05)
-      (_ : IsSimple o12) (_ : IsSimple o13) (_ : IsSimple o14) (_ : IsSimple o15)
-      (_ : IsSimple o23) (_ : IsSimple o24) (_ : IsSimple o25) (_ : IsSimple o34)
-      (_ : IsSimple o35) (_ : IsSimple o45)
+    (_ : SimpleObject o01) (_ : SimpleObject o02) (_ : SimpleObject o03) (_ : SimpleObject o04) (_ : SimpleObject o05)
+      (_ : SimpleObject o12) (_ : SimpleObject o13) (_ : SimpleObject o14) (_ : SimpleObject o15)
+      (_ : SimpleObject o23) (_ : SimpleObject o24) (_ : SimpleObject o25) (_ : SimpleObject o34)
+      (_ : SimpleObject o35) (_ : SimpleObject o45)
     (t012 : M.tensorObj o01 o12 ⟶ o02) (_ : Simple t012)
     (t013 : M.tensorObj o01 o13 ⟶ o03) (_ : Simple t013)
     (t014 : M.tensorObj o01 o14 ⟶ o04) (_ : Simple t014)
@@ -184,10 +185,10 @@ def IdentityThreeThree : Prop :=
 complete families on the interior edge and triangles. -/
 def IdentityTwoFour : Prop :=
   ∀ {o01 o02 o03 o04 o05 o12 o13 o14 o15 o23 o25 o34 o35 o45 : B}
-    (_ : IsSimple o01) (_ : IsSimple o02) (_ : IsSimple o03) (_ : IsSimple o04) (_ : IsSimple o05)
-      (_ : IsSimple o12) (_ : IsSimple o13) (_ : IsSimple o14) (_ : IsSimple o15)
-      (_ : IsSimple o23) (_ : IsSimple o25) (_ : IsSimple o34) (_ : IsSimple o35)
-      (_ : IsSimple o45)
+    (_ : SimpleObject o01) (_ : SimpleObject o02) (_ : SimpleObject o03) (_ : SimpleObject o04) (_ : SimpleObject o05)
+      (_ : SimpleObject o12) (_ : SimpleObject o13) (_ : SimpleObject o14) (_ : SimpleObject o15)
+      (_ : SimpleObject o23) (_ : SimpleObject o25) (_ : SimpleObject o34) (_ : SimpleObject o35)
+      (_ : SimpleObject o45)
     (t012 : M.tensorObj o01 o12 ⟶ o02) (_ : Simple t012)
     (t013 : M.tensorObj o01 o13 ⟶ o03) (_ : Simple t013)
     (t014 : M.tensorObj o01 o14 ⟶ o04) (_ : Simple t014)
@@ -256,9 +257,9 @@ def IdentityTwoFour : Prop :=
 complete families on the interior edges and triangles, with the weight of the new vertex. -/
 def IdentityOneFive : Prop :=
   ∀ {o01 o02 o03 o05 o12 o13 o15 o23 o25 o35 : B}
-    (_ : IsSimple o01) (_ : IsSimple o02) (_ : IsSimple o03) (_ : IsSimple o05) (_ : IsSimple o12)
-      (_ : IsSimple o13) (_ : IsSimple o15) (_ : IsSimple o23) (_ : IsSimple o25)
-      (_ : IsSimple o35)
+    (_ : SimpleObject o01) (_ : SimpleObject o02) (_ : SimpleObject o03) (_ : SimpleObject o05) (_ : SimpleObject o12)
+      (_ : SimpleObject o13) (_ : SimpleObject o15) (_ : SimpleObject o23) (_ : SimpleObject o25)
+      (_ : SimpleObject o35)
     (t012 : M.tensorObj o01 o12 ⟶ o02) (_ : Simple t012)
     (t013 : M.tensorObj o01 o13 ⟶ o03) (_ : Simple t013)
     (t015 : M.tensorObj o01 o15 ⟶ o05) (_ : Simple t015)

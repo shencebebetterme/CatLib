@@ -34,15 +34,6 @@ def CauchyComplete (B : Type*) [Bicategory B] [∀ X Y : B, Abelian (X ⟶ Y)] :
 
 variable [∀ X Y : B, Abelian (X ⟶ Y)]
 
-/-- Each object is a finite direct sum of objects with simple identity 1-cell. -/
-def HasSimpleDecompositions (B : Type*) [Bicategory B] [∀ X Y : B, Abelian (X ⟶ Y)] : Prop :=
-  ∀ Y : B, ∃ (n : ℕ) (D : Fin n → B), (∀ i, SimpleObject (D i)) ∧ Nonempty (DirectSum D Y)
-
-/-- A finite family meeting every equivalence class of simple objects. -/
-def FiniteSimpleObjects (B : Type*) [Bicategory B] [∀ X Y : B, Abelian (X ⟶ Y)] : Prop :=
-  ∃ (n : ℕ) (D : Fin n → B), (∀ i, SimpleObject (D i)) ∧
-    ∀ Y : B, SimpleObject Y → ∃ i, Nonempty (Bicategory.Equivalence (D i) Y)
-
 /-- The decomposed version of finite semisimplicity, following Douglas–Reutter
 §§1.2–1.4. The splitting condition uses nonunital 2-condensation monads. -/
 class FiniteSemisimple (k : Type*) [Field k] (B : Type*) [Bicategory B]

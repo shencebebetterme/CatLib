@@ -11,6 +11,7 @@ public import CatLib.TwoCategory.StateSum.CraneYetter.TraceDual
 public import CatLib.LinearAlgebra.DualContraction
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-! # The state sum of Douglas and Reutter does not depend on the bases, and is finite -/
 
 namespace DouglasReutter
@@ -246,7 +247,7 @@ include h in
 /-- A simplicial skeleton of a prefusion 2-category has finitely many objects. -/
 theorem Skeleton.finite_obj (ω : Skeleton M) : ω.obj.Finite := by
   have := h.finite_simple
-  let f : Quot (fun X Y : {X : B // IsSimple X} => Nonempty (Bicategory.Equivalence X.1 Y.1)) → B :=
+  let f : Quot (fun X Y : {X : B // SimpleObject X} => Nonempty (Bicategory.Equivalence X.1 Y.1)) → B :=
     Quot.lift (fun X => (ω.existsUnique_obj X.1 X.2).choose) fun X Y hXY => by
       obtain ⟨⟨hm, hY⟩, -⟩ := (ω.existsUnique_obj Y.1 Y.2).choose_spec
       exact ((ω.existsUnique_obj X.1 X.2).choose_spec.2 _

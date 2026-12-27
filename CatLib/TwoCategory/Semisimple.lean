@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 15:58:33 +08:00
 -/
 module
+public import CatLib.TwoCategory.SimpleObject
 
 public import CatLib.TwoCategory.Linear
 public import CatLib.TwoCategory.Adjoints
@@ -30,10 +31,6 @@ class LocallyFiniteSemisimple (k : Type*) [Field k] (B : Type*) [Bicategory B]
   semisimple {X Y : B} (f : X ⟶ Y) : IsFiniteSemisimple f
 
 variable {B : Type*} [Bicategory B]
-
-/-- Simplicity of an object means simplicity of its identity 1-cell. -/
-abbrev SimpleObject [∀ X Y : B, Limits.HasZeroMorphisms (X ⟶ Y)] (X : B) : Prop :=
-  Simple (𝟙 X)
 
 variable [∀ X Y : B, Abelian (X ⟶ Y)]
 variable (k : Type*) [Field k] [∀ X Y : B, Linear k (X ⟶ Y)]

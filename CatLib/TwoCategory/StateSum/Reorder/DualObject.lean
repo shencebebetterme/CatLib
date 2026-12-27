@@ -7,10 +7,10 @@ module
 Passing to dual objects in a spherical prefusion 2-category.
 -/
 public import CatLib.TwoCategory.Gray.ActionPasting
-public import CatLib.CategoryTheory.Bicategory.Presemisimple.SimpleIdentity
 public import CatLib.TwoCategory.StateSum.Moves.Balance
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-!
 # Dual objects
 
@@ -124,43 +124,41 @@ theorem simple_dualHom_iff (f : A ⟶ X) : Simple ((dualHom S A X).functor.obj f
 
 variable {k : Type w'} [Field k] [∀ a b : B, Linear k (a ⟶ b)] (h : M.IsPrefusion k)
 
-include h in
 /-- The dual of a simple object is simple. -/
-theorem isSimple_dualObj (hA : IsSimple A) : IsSimple (S.dualObj A) := by
-  have := h.locallyLinear
-  have := h.isPresemisimple.simple_id_of_isSimple hA
+theorem isSimple_dualObj (hA : SimpleObject A) : SimpleObject (S.dualObj A) := by
   obtain ⟨e⟩ := nonempty_dualHom_id S A
-  have := (simple_dualHom_iff S (𝟙 A)).2 this
-  have : Simple (𝟙 (S.dualObj A)) := Simple.of_iso e.symm
-  exact h.isPresemisimple.isSimple_of_simple_id
+  have := (simple_dualHom_iff S (𝟙 A)).2 hA
+  exact Simple.of_iso e.symm
 
 /-- The duality of simple objects, an involution. -/
-def dualSimple : {X : B // IsSimple X} ≃ {X : B // IsSimple X} where
-  toFun X := ⟨S.dualObj X.1, isSimple_dualObj S h X.2⟩
-  invFun X := ⟨S.dualObj X.1, isSimple_dualObj S h X.2⟩
+def dualSimple : {X : B // SimpleObject X} ≃ {X : B // SimpleObject X} where
+  toFun X := ⟨S.dualObj X.1, isSimple_dualObj S X.2⟩
+  invFun X := ⟨S.dualObj X.1, isSimple_dualObj S X.2⟩
   left_inv X := Subtype.ext (S.dualObj_dualObj X.1)
   right_inv X := Subtype.ext (S.dualObj_dualObj X.1)
 
+include h in
 /-- The dual objects of two simple objects lie in one component exactly when the objects do. -/
-theorem mk_dualSimple_eq_iff {X Y : {X : B // IsSimple X}} :
-    (Quot.mk SameComponent (dualSimple S h X) : SimpleComponents B) =
-        Quot.mk _ (dualSimple S h Y) ↔
+theorem mk_dualSimple_eq_iff {X Y : {X : B // SimpleObject X}} :
+    (Quot.mk SameComponent (dualSimple S X) : SimpleComponents B) =
+        Quot.mk _ (dualSimple S Y) ↔
       (Quot.mk SameComponent X : SimpleComponents B) = Quot.mk _ Y := by
   have := h.locallyLinear
-  have key : ∀ {X Y : {X : B // IsSimple X}},
+  have key : ∀ {X Y : {X : B // SimpleObject X}},
       (Quot.mk SameComponent X : SimpleComponents B) = Quot.mk _ Y →
-        (Quot.mk SameComponent (dualSimple S h X) : SimpleComponents B) =
-          Quot.mk _ (dualSimple S h Y) := fun {X Y} e => by
+        (Quot.mk SameComponent (dualSimple S X) : SimpleComponents B) =
+          Quot.mk _ (dualSimple S Y) := fun {X Y} e => by
     obtain ⟨f, hf⟩ := (simpleComponents_mk_eq_iff h.isPresemisimple).1 e
     exact (Quot.sound ⟨(dualHom S X.1 Y.1).functor.obj f,
       fun hz => hf ((isZero_dualHom_iff S f).1 hz)⟩).symm
   exact ⟨fun e => by simpa [dualSimple, S.dualObj_dualObj] using key e, key⟩
 
+include h in
 /-- A simple object and its dual have the same number of classes of simple objects in their
 components. -/
-theorem numSimpleClassesInComponent_dualSimple (X : {X : B // IsSimple X}) :
-    numSimpleClassesInComponent (dualSimple S h X) = numSimpleClassesInComponent X :=
-  (Nat.card_congr (Quot.congr ((dualSimple S h).subtypeEquiv fun Y => (mk_dualSimple_eq_iff S h
+theorem numSimpleClassesInComponent_dualSimple (X : {X : B // SimpleObject X}) :
+    numSimpleClassesInComponent (dualSimple S X) = numSimpleClassesInComponent X :=
+  (Nat.card_congr (Quot.congr ((dualSimple S).subtypeEquiv fun Y => (mk_dualSimple_eq_iff S h
     (X := Y) (Y := X)).symm) fun _ _ => (nonempty_equivalence_dualObj_iff S).symm)).symm
 
 variable [IsAlgClosed k]
@@ -183,23 +181,24 @@ theorem dim_dualHom (hS : S.IsSpherical) (f : A ⟶ X) :
 include h in
 /-- The category of 1-morphisms between two dual objects has the dimension of that between the
 objects. -/
-theorem homDim_dualObj (hS : S.IsSpherical) (hA : IsSimple A) (hX : IsSimple X) :
+theorem homDim_dualObj (hS : S.IsSpherical) (hA : SimpleObject A) (hX : SimpleObject X) :
     homDim k (S.dualObj X) (S.dualObj A) = homDim k A X := by
   let E := dualHom S A X
   let F := CatLib.SimpleClass.equivOfEquivalence E
   refine (finsum_eq_of_bijective F F.bijective fun x => ?_).symm
   let e : (F x).rep ≅ E.functor.obj x.rep := CatLib.SimpleClass.mapRepIso E.functor x
-  have hA' := isSimple_dualObj S h hA
-  have hX' := isSimple_dualObj S h hX
+  have hA' := isSimple_dualObj S hA
+  have hX' := isSimple_dualObj S hX
   refine mul_left_cancel₀ (mul_ne_zero (h.objDim_ne_zero S hX) (h.objDim_ne_zero S hA)) ?_
   rw [← dim_mul_dim_dual h S hA hX, dim_dual h S, mul_comm (h.objDim S X),
     ← h.objDim_dualObj S hS A, ← h.objDim_dualObj S hS X,
     ← dim_mul_dim_dual h S hX' hA' (F x).rep, dim_dual h S, dim_congr_iso h S e,
     dim_dualHom S h hS]
 
+include h in
 /-- A simple object and its dual have the same `d`. -/
-theorem simpleDim_dualObj (hS : S.IsSpherical) (hA : IsSimple A) :
-    h.simpleDim S ⟨S.dualObj A, isSimple_dualObj S h hA⟩ = h.simpleDim S ⟨A, hA⟩ := by
+theorem simpleDim_dualObj (hS : S.IsSpherical) (hA : SimpleObject A) :
+    h.simpleDim S ⟨S.dualObj A, isSimple_dualObj S hA⟩ = h.simpleDim S ⟨A, hA⟩ := by
   rw [IsPrefusion.simpleDim, IsPrefusion.simpleDim, h.objDim_dualObj S hS,
     homDim_dualObj S h hS hA hA]
   exact congrArg (fun n : ℕ => _ * (n : k))

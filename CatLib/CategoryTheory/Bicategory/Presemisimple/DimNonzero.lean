@@ -11,6 +11,7 @@ public import CatLib.CategoryTheory.Bicategory.Presemisimple.HomDimUniform
 public import CatLib.FusionCategory.Dimension.SquaredNorm.Positivity
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 open CatLib
 /-!
 # The dimension of a planar pivotal finite presemisimple 2-category
@@ -71,7 +72,7 @@ omit [CharZero k] in
 include hC in
 /-- The loop on the source of a compatible pair is the sum of the multiplicities of the simple
 1-morphisms times their loops. -/
-theorem endScalar_sourceLoop_eq_sum_finrank [Fintype (CatLib.SimpleClass (A ⟶ B))] (hA : IsSimple A)
+theorem endScalar_sourceLoop_eq_sum_finrank [Fintype (CatLib.SimpleClass (A ⟶ B))] (hA : SimpleObject A)
     {u : A ⟶ B} {u' : B ⟶ A} {β : Biadjunction u u'} (hβ : β.IsPivotal P) :
     endScalar k β.sourceLoop = ∑ x : CatLib.SimpleClass (A ⟶ B),
       (Module.finrank k (u ⟶ x.rep) : k) *
@@ -86,7 +87,7 @@ theorem endScalar_sourceLoop_eq_sum_finrank [Fintype (CatLib.SimpleClass (A ⟶ 
 
 include hC in
 /-- **The squared norm of a simple 1-endomorphism of a simple object is totally nonnegative.** -/
-theorem exists_monic_aeval_loops (hA : IsSimple A) (x : CatLib.SimpleClass (A ⟶ A)) :
+theorem exists_monic_aeval_loops (hA : SimpleObject A) (x : CatLib.SimpleClass (A ⟶ A)) :
     ∃ p : Polynomial ℤ, p.Monic ∧
       Polynomial.aeval (endScalar k (P.biadjunction x.rep).sourceLoop *
         endScalar k (P.biadjunction x.rep).targetLoop) p = 0 ∧
@@ -121,18 +122,14 @@ theorem exists_monic_aeval_loops (hA : IsSimple A) (x : CatLib.SimpleClass (A �
 include hC P in
 /-- **The dimension of a finite presemisimple 2-category with a planar pivotal structure is not
 zero**, over an algebraically closed field of characteristic zero, if it has a simple object. -/
-theorem dim_ne_zero (hne : ∃ X : C, IsSimple X) : Bicategory.dim C k ≠ 0 := by
+theorem dim_ne_zero (hne : ∃ X : C, SimpleObject X) : Bicategory.dim C k ≠ 0 := by
   classical
   have : Finite (SimpleComponents C) := by
     have := hC.finite_equivalenceClasses
     have := hC.presemisimple.isLocallySemisimple
-    let f : (Quot fun X Y : {X : C // IsSimple X} =>
+    let f : (Quot fun X Y : {X : C // SimpleObject X} =>
         Nonempty (Bicategory.Equivalence X.1 Y.1)) → SimpleComponents C :=
-      Quot.lift (fun X => Quot.mk _ X) fun X Y h => by
-        obtain ⟨e⟩ := h
-        refine Quot.sound ⟨e.hom, fun hz => X.2.1 ?_⟩
-        refine (IsLocallyAdditive.isZeroObject_iff_isZero_id X.1).2 ?_
-        exact (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight e.inv hz).of_iso e.unit
+      Quot.lift (fun X => Quot.mk _ X) fun _ _ => simpleComponents_mk_eq_of_equivalence
     exact Finite.of_surjective f fun c => Quot.inductionOn c fun X => ⟨Quot.mk _ X, rfl⟩
   have := Fintype.ofFinite (SimpleComponents C)
   obtain ⟨X₀, hX₀⟩ := hne
@@ -142,7 +139,7 @@ theorem dim_ne_zero (hne : ∃ X : C, IsSimple X) : Bicategory.dim C k ≠ 0 := 
     (hC.isFiniteSemisimple _ _).finite_simpleClasses
   let _ := fun c => Fintype.ofFinite (CatLib.SimpleClass ((rep c).1 ⟶ (rep c).1))
   have : ∀ c, Nonempty (CatLib.SimpleClass ((rep c).1 ⟶ (rep c).1)) := fun c =>
-    have := hC.presemisimple.simple_id_of_isSimple (rep c).2
+    have := (rep c).2
     ⟨CatLib.SimpleClass.of (𝟙 (rep c).1)⟩
   have hdim : ∀ c, componentDim k c = ∑ x : CatLib.SimpleClass ((rep c).1 ⟶ (rep c).1),
       endScalar k (P.biadjunction x.rep).sourceLoop *

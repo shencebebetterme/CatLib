@@ -10,6 +10,7 @@ public import CatLib.TwoCategory.Gray.ActionPasting
 public import CatLib.TwoCategory.StateSum.Moves.Basic
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-!
 # Cancellation of the two 10j symbols of a 4-simplex
 
@@ -64,9 +65,9 @@ noncomputable def longSum (t012 : M.tensorObj o01 o12 ⟶ o02) (t023 : M.tensorO
 divided by the dimension of the short triangle when that is the same 1-morphism in both symbols,
 and zero when the two are not isomorphic. -/
 def IsCancelling : Prop :=
-  ∀ {o01 o12 o23 o34 o02 o24 o03 o14 o04 : B} (_ : IsSimple o01) (_ : IsSimple o12)
-    (_ : IsSimple o23) (_ : IsSimple o34) (_ : IsSimple o02) (_ : IsSimple o24)
-    (_ : IsSimple o03) (_ : IsSimple o14) (_ : IsSimple o04)
+  ∀ {o01 o12 o23 o34 o02 o24 o03 o14 o04 : B} (_ : SimpleObject o01) (_ : SimpleObject o12)
+    (_ : SimpleObject o23) (_ : SimpleObject o34) (_ : SimpleObject o02) (_ : SimpleObject o24)
+    (_ : SimpleObject o03) (_ : SimpleObject o14) (_ : SimpleObject o04)
     (t012 : M.tensorObj o01 o12 ⟶ o02) (_ : Simple t012)
     (t023 : M.tensorObj o02 o23 ⟶ o03) (_ : Simple t023)
     (t034 : M.tensorObj o03 o34 ⟶ o04) (_ : Simple t034)

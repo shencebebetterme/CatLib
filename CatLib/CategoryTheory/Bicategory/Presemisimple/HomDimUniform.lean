@@ -13,6 +13,7 @@ public import CatLib.CategoryTheory.Bicategory.SameComponent
 public import CatLib.CategoryTheory.Bicategory.SquaredNorm
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 open CatLib
 /-!
 # The dimension of the categories of 1-morphisms is uniform within a component
@@ -95,11 +96,13 @@ namespace IsFinitePresemisimple
 variable [hC : IsFinitePresemisimple k C] [IsAlgClosed k] {A B D : C}
 
 omit [IsAlgClosed k] in
+omit [LocallyFiniteLinear k C] in
 include hC in
 /-- The categories of 1-morphisms are semisimple. -/
 theorem isPresemisimple_hom (a b : C) : CatLib.HasSchurDecomposition (a ⟶ b) :=
   (hC.isFiniteSemisimple a b).1.toHasSchurDecomposition
 
+omit [LocallyFiniteLinear k C] in
 include hC in
 /-- Every 2-endomorphism of a simple 1-morphism is a scalar. -/
 theorem exists_eq_smul_id (f : A ⟶ B) [Simple f] (φ : f ⟶ f) : ∃ c : k, φ = c • 𝟙 f := by
@@ -107,22 +110,22 @@ theorem exists_eq_smul_id (f : A ⟶ B) [Simple f] (φ : f ⟶ f) : ∃ c : k, �
 
 include hC in
 /-- Every 2-endomorphism of the identity of a simple object is a scalar. -/
-theorem exists_eq_smul_id_id (hA : IsSimple A) (φ : 𝟙 A ⟶ 𝟙 A) :
+theorem exists_eq_smul_id_id (hA : SimpleObject A) (φ : 𝟙 A ⟶ 𝟙 A) :
     ∃ c : k, φ = c • 𝟙 (𝟙 A) :=
-  have := hC.presemisimple.simple_id_of_isSimple hA
+  have := hA
   exists_eq_smul_id _ φ
 
 include hC in
 /-- A simple 1-morphism between simple objects has a two-sided adjoint: it is isomorphic to the
 right adjoint of its right adjoint. -/
-theorem exists_biadjunction (hA : IsSimple A) (f : A ⟶ B) [Simple f] :
+theorem exists_biadjunction (hA : SimpleObject A) (f : A ⟶ B) [Simple f] :
     ∃ g : B ⟶ A, Nonempty (Biadjunction f g) := by
   have := hC.presemisimple.isLocallySemisimple
   have := isPresemisimple_hom (k := k) A A
   have := isPresemisimple_hom (k := k) A B
-  have := hC.presemisimple.simple_id_of_isSimple hA
-  obtain ⟨⟨g, adj⟩⟩ := (hC.presemisimple.isLeftAdjoint f).nonempty
-  obtain ⟨⟨h, adj'⟩⟩ := (hC.presemisimple.isLeftAdjoint g).nonempty
+  have := hA
+  obtain ⟨⟨g, adj⟩⟩ := (hC.presemisimple.adjoints.isLeftAdjoint f).nonempty
+  obtain ⟨⟨h, adj'⟩⟩ := (hC.presemisimple.adjoints.isLeftAdjoint g).nonempty
   have hf : ¬IsZero f := fun hz => id_nonzero f (hz.eq_of_src _ _)
   obtain ⟨S, hS, ⟨_, p, _⟩, hp⟩ := CatLib.HasSimpleBiproducts.exists_simple_retract_of_comp_ne_zero (adj.unit_ne_zero hf)
   have := CatLib.HasSchurDecomposition.isIso_of_ne_zero inferInstance inferInstance hp
@@ -184,11 +187,11 @@ theorem exists_biadjunction (hA : IsSimple A) (f : A ⟶ B) [Simple f] :
 
 include hC in
 /-- The loop on the source of a simple 1-morphism out of a simple object is not zero. -/
-theorem sourceLoop_ne_zero (hA : IsSimple A) {f : A ⟶ B} {g : B ⟶ A} [Simple f]
+theorem sourceLoop_ne_zero (hA : SimpleObject A) {f : A ⟶ B} {g : B ⟶ A} [Simple f]
     (β : Biadjunction f g) : β.sourceLoop ≠ 0 := by
   have := hC.presemisimple.isLocallySemisimple
   have := isPresemisimple_hom (k := k) A A
-  have := hC.presemisimple.simple_id_of_isSimple hA
+  have := hA
   have hf : ¬IsZero f := fun hz => id_nonzero f (hz.eq_of_src _ _)
   obtain ⟨S, hS, ⟨_, p, _⟩, hp⟩ :=
     CatLib.HasSimpleBiproducts.exists_simple_retract_of_comp_ne_zero (β.rightAdj.unit_ne_zero hf)
@@ -215,16 +218,16 @@ theorem sourceLoop_ne_zero (hA : IsSimple A) {f : A ⟶ B} {g : B ⟶ A} [Simple
 
 include hC in
 /-- The scalar of an endomorphism of the identity of a simple object. -/
-theorem endScalar_smul_eq (hA : IsSimple A) (φ : 𝟙 A ⟶ 𝟙 A) :
+theorem endScalar_smul_eq (hA : SimpleObject A) (φ : 𝟙 A ⟶ 𝟙 A) :
     endScalar k φ • 𝟙 (𝟙 A) = φ := by
-  have := hC.presemisimple.simple_id_of_isSimple hA
+  have := hA
   obtain ⟨c, rfl⟩ := exists_eq_smul_id_id (k := k) hA φ
   rw [endScalar_smul_id k (id_nonzero (𝟙 A))]
 
 include hC in
 /-- The scalar of the loop on the source of a simple 1-morphism out of a simple object is not
 zero. -/
-theorem endScalar_sourceLoop_ne_zero (hA : IsSimple A) {f : A ⟶ B} {g : B ⟶ A} [Simple f]
+theorem endScalar_sourceLoop_ne_zero (hA : SimpleObject A) {f : A ⟶ B} {g : B ⟶ A} [Simple f]
     (β : Biadjunction f g) : endScalar k β.sourceLoop ≠ 0 := fun h0 =>
   sourceLoop_ne_zero (k := k) hA β (by rw [← endScalar_smul_eq (k := k) hA β.sourceLoop, h0,
     zero_smul])
@@ -240,7 +243,7 @@ theorem squaredNorm_eq_loops {f : A ⟶ B} {g : B ⟶ A} [Simple f] (β : Biadju
 
 include hC in
 /-- The loop on the source of a composite is the product of the loops on the sources. -/
-theorem endScalar_sourceLoop_comp (hB : IsSimple B) {f : A ⟶ B} {g : B ⟶ A}
+theorem endScalar_sourceLoop_comp (hB : SimpleObject B) {f : A ⟶ B} {g : B ⟶ A}
     {f' : B ⟶ D} {g' : D ⟶ B} (β : Biadjunction f g) (γ : Biadjunction f' g') :
     endScalar k (β.comp γ).sourceLoop =
       endScalar k γ.sourceLoop * endScalar k β.sourceLoop := by
@@ -249,13 +252,13 @@ theorem endScalar_sourceLoop_comp (hB : IsSimple B) {f : A ⟶ B} {g : B ⟶ A}
     CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, id_whiskerRight, Category.id_comp, Iso.inv_hom_id,
     whiskerLeft_id]
   rw [endScalar_smul]
-  have := hC.presemisimple.simple_id_of_isSimple hB
+  have := hB
   rw [endScalar_smul_id k (id_nonzero (𝟙 B))]
   rfl
 
 include hC in
 /-- The loop on the target of a composite is the product of the loops on the targets. -/
-theorem endScalar_targetLoop_comp (hB : IsSimple B) {f : A ⟶ B} {g : B ⟶ A}
+theorem endScalar_targetLoop_comp (hB : SimpleObject B) {f : A ⟶ B} {g : B ⟶ A}
     {f' : B ⟶ D} {g' : D ⟶ B} (β : Biadjunction f g) (γ : Biadjunction f' g') :
     endScalar k (β.comp γ).targetLoop =
       endScalar k β.targetLoop * endScalar k γ.targetLoop := by
@@ -264,7 +267,7 @@ theorem endScalar_targetLoop_comp (hB : IsSimple B) {f : A ⟶ B} {g : B ⟶ A}
     CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul, id_whiskerRight, Category.id_comp, Iso.inv_hom_id,
     whiskerLeft_id]
   rw [endScalar_smul]
-  have := hC.presemisimple.simple_id_of_isSimple hB
+  have := hB
   rw [endScalar_smul_id k (id_nonzero (𝟙 B))]
   rfl
 
@@ -278,14 +281,14 @@ variable {ι : Type u₁} {s : ι → (A ⟶ B)} {t : ι → (B ⟶ A)} (hs : �
 include hC hs hinj hsurj in
 /-- The loop on the source of a 1-morphism `u` is the sum over the simple 1-morphisms of the
 trace of the rotation on their multiplicity space times their loops. -/
-theorem endScalar_sourceLoop_eq_sum [Fintype ι] (hA : IsSimple A) {u : A ⟶ B} {u' : B ⟶ A}
+theorem endScalar_sourceLoop_eq_sum [Fintype ι] (hA : SimpleObject A) {u : A ⟶ B} {u' : B ⟶ A}
     (β : Biadjunction u u') :
     endScalar k β.sourceLoop = ∑ i, LinearMap.trace k _ (Biadjunction.rotateLinear k β (γ i)) *
       endScalar k (γ i).sourceLoop := by
   classical
   have := hC.presemisimple.isLocallySemisimple
   have := isPresemisimple_hom (k := k) A B
-  have := hC.presemisimple.simple_id_of_isSimple hA
+  have := hA
   obtain ⟨D⟩ := SimpleDecomposition.nonempty hsurj u
   have hsc : ∀ i (φ : s i ⟶ s i), ∃ c : k, φ = c • 𝟙 (s i) := fun i φ =>
     have := hs i
@@ -327,14 +330,14 @@ theorem endScalar_sourceLoop_eq_sum [Fintype ι] (hA : IsSimple A) {u : A ⟶ B}
 include hC hs hinj hsurj in
 /-- The loop on the target of a 1-morphism `u` is the sum over the simple 1-morphisms of the
 trace of the rotation on their multiplicity space times their loops. -/
-theorem endScalar_targetLoop_eq_sum [Fintype ι] (hB : IsSimple B) {u : A ⟶ B} {u' : B ⟶ A}
+theorem endScalar_targetLoop_eq_sum [Fintype ι] (hB : SimpleObject B) {u : A ⟶ B} {u' : B ⟶ A}
     (β : Biadjunction u u') :
     endScalar k β.targetLoop = ∑ i, LinearMap.trace k _ (Biadjunction.rotateLinear k (γ i) β) *
       endScalar k (γ i).targetLoop := by
   classical
   have := hC.presemisimple.isLocallySemisimple
   have := isPresemisimple_hom (k := k) A B
-  have := hC.presemisimple.simple_id_of_isSimple hB
+  have := hB
   obtain ⟨D⟩ := SimpleDecomposition.nonempty hsurj u
   have hsc : ∀ i (φ : s i ⟶ s i), ∃ c : k, φ = c • 𝟙 (s i) := fun i φ =>
     have := hs i
@@ -393,7 +396,7 @@ theorem homDim_eq_sum_loops [Fintype (SimpleClass (A ⟶ B))] {t : SimpleClass (
 include hC in
 /-- For a simple 1-morphism `A ⟶ B` between simple objects, the categories of 1-morphisms from
 `B` and from `A` to a simple object have one dimension. -/
-theorem homDim_eq_of_simple (hA : IsSimple A) (hB : IsSimple B) (hD : IsSimple D) (h : A ⟶ B)
+theorem homDim_eq_of_simple (hA : SimpleObject A) (hB : SimpleObject B) (hD : SimpleObject D) (h : A ⟶ B)
     [Simple h] : homDim k B D = homDim k A D := by
   obtain ⟨r, ⟨β⟩⟩ := exists_biadjunction (k := k) hA h
   have := (hC.isFiniteSemisimple B D).finite_simpleClasses
@@ -483,7 +486,7 @@ theorem simple_of_biadjunction {f : A ⟶ B} {g : B ⟶ A} [Simple f] (δ : Biad
 include hC in
 /-- The categories of 1-morphisms in the two directions between two simple objects have one
 dimension: the two-sided adjoints exchange their simple objects and the two loops of each. -/
-theorem homDim_comm (hA : IsSimple A) (hB : IsSimple B) : homDim k A B = homDim k B A := by
+theorem homDim_comm (hA : SimpleObject A) (hB : SimpleObject B) : homDim k A B = homDim k B A := by
   have := (hC.isFiniteSemisimple A B).finite_simpleClasses
   have := Fintype.ofFinite (SimpleClass (A ⟶ B))
   have hW : ∀ x : SimpleClass (A ⟶ B), ∃ g, Nonempty (Biadjunction x.rep g) := fun x =>
@@ -516,10 +519,10 @@ theorem homDim_comm (hA : IsSimple A) (hB : IsSimple B) : homDim k A B = homDim 
 include hC in
 /-- The dimension of the categories of 1-morphisms is uniform within a component: for simple
 objects `X`, `Y` and `Z` of one component, `dim Hom(Y, Z) = dim Hom(X, X)`. -/
-theorem homDim_eq_of_sameComponent {X Y Z : {X : C // IsSimple X}} (hXY : SameComponent X Y)
+theorem homDim_eq_of_sameComponent {X Y Z : {X : C // SimpleObject X}} (hXY : SameComponent X Y)
     (hXZ : SameComponent X Z) : homDim k Y.1 Z.1 = homDim k X.1 X.1 := by
-  have key : ∀ {X Y : {X : C // IsSimple X}}, SameComponent X Y →
-      ∀ W : {X : C // IsSimple X}, homDim k Y.1 W.1 = homDim k X.1 W.1 := by
+  have key : ∀ {X Y : {X : C // SimpleObject X}}, SameComponent X Y →
+      ∀ W : {X : C // SimpleObject X}, homDim k Y.1 W.1 = homDim k X.1 W.1 := by
     intro X Y hXY W
     obtain ⟨f, hf⟩ := hXY
     have := hC.presemisimple.isLocallySemisimple
@@ -534,7 +537,7 @@ theorem homDim_eq_of_sameComponent {X Y Z : {X : C // IsSimple X}} (hXY : SameCo
 include hC in
 /-- The dimension of a component is the dimension of the category of endomorphisms of any simple
 object in it. -/
-theorem componentDim_mk (X : {X : C // IsSimple X}) :
+theorem componentDim_mk (X : {X : C // SimpleObject X}) :
     componentDim k (Quot.mk SameComponent X : SimpleComponents C) = homDim k X.1 X.1 :=
   componentDim_eq k fun _ hY =>
     homDim_eq_of_sameComponent ((simpleComponents_mk_eq_iff hC.presemisimple).1 hY.symm)

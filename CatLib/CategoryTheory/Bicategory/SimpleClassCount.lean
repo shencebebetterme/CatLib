@@ -11,6 +11,7 @@ SPDX-License-Identifier: Apache-2.0
 public import CatLib.TwoCategory.Gray.Spherical
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-! # Counting the classes of simple objects in a component -/
 
 namespace CategoryTheory.Bicategory
@@ -36,15 +37,17 @@ theorem equivalence_nonempty_equivalence {ι : Type*} (F : ι → B) :
   ⟨fun X => ⟨Bicategory.Equivalence.id (F X)⟩, nonempty_equivalence_symm,
     nonempty_equivalence_trans⟩
 
+variable [∀ a b : B, Preadditive (a ⟶ b)]
+
 /-- In a complete family of pairwise inequivalent simple objects, `n(A)` members lie in the
 component of `A`. -/
 theorem numSimpleClassesInComponent_eq_card {ι : Type*} [Fintype ι]
-    (s : ι → {X : B // IsSimple X})
+    (s : ι → {X : B // SimpleObject X})
     (hinj : ∀ i j, Nonempty (Bicategory.Equivalence (s i).1 (s j).1) → i = j)
-    (hsurj : ∀ X : {X : B // IsSimple X}, ∃ i, Nonempty (Bicategory.Equivalence X.1 (s i).1))
-    (hcomp : ∀ {X Y : {X : B // IsSimple X}}, Nonempty (Bicategory.Equivalence X.1 Y.1) →
+    (hsurj : ∀ X : {X : B // SimpleObject X}, ∃ i, Nonempty (Bicategory.Equivalence X.1 (s i).1))
+    (hcomp : ∀ {X Y : {X : B // SimpleObject X}}, Nonempty (Bicategory.Equivalence X.1 Y.1) →
       (Quot.mk SameComponent X : SimpleComponents B) = Quot.mk _ Y)
-    [DecidableEq (SimpleComponents B)] (A : {X : B // IsSimple X}) :
+    [DecidableEq (SimpleComponents B)] (A : {X : B // SimpleObject X}) :
     numSimpleClassesInComponent A = (Finset.univ.filter fun j =>
       (Quot.mk SameComponent (s j) : SimpleComponents B) = Quot.mk _ A).card := by
   rw [numSimpleClassesInComponent, ← Fintype.card_subtype, ← Nat.card_eq_fintype_card]
@@ -54,7 +57,7 @@ theorem numSimpleClassesInComponent_eq_card {ι : Type*} [Fintype ι]
   · intro j l hjl
     exact Subtype.ext (hinj _ _
       ((equivalence_nonempty_equivalence
-        (fun Y : {Y : {X : B // IsSimple X} //
+        (fun Y : {Y : {X : B // SimpleObject X} //
           (Quot.mk SameComponent Y : SimpleComponents B) = Quot.mk _ A} => Y.1.1)).eqvGen_iff.1
             (Quot.eqvGen_exact hjl)))
   · intro q

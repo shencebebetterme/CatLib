@@ -45,8 +45,8 @@ theorem HasFiniteSums.hasFiniteDirectSums [LocallyAdditive B] (s : HasFiniteSums
   intro X Y
   let D : Fin 2 → B := ![X,Y]
   obtain ⟨P,⟨p⟩⟩ := s 2 D
-  obtain ⟨i,r,d,o,c,⟨h⟩,e⟩ := p.isDirectSum
-  let b : BinaryBicone (r 0 ≫ i 0) (r 1 ≫ i 1) := {
+  let c := p.identityBicone
+  let b : BinaryBicone (p.π 0 ≫ p.ι₀ 0) (p.π 1 ≫ p.ι₀ 1) := {
     pt := c.pt
     fst := c.π 0
     snd := c.π 1
@@ -56,8 +56,10 @@ theorem HasFiniteSums.hasFiniteDirectSums [LocallyAdditive B] (s : HasFiniteSums
     inl_snd := by simp
     inr_fst := by simp
     inr_snd := by simp }
-  exact ⟨⟨P,i 0,i 1,r 0,r 1,(d 0).some,(d 1).some,o 0 1 (by decide),o 1 0 (by decide),
-    b,isBinaryBilimitOfTotal b (by simpa only [Fin.sum_univ_two] using IsBilimit.total h),e.some⟩⟩
+  exact ⟨⟨P,p.ι₀ 0,p.ι₀ 1,p.π 0,p.π 1,p.diagonal 0,p.diagonal 1,
+    p.offDiagonal 0 1 (by decide),p.offDiagonal 1 0 (by decide),
+    b,isBinaryBilimitOfTotal b (by simpa only [Fin.sum_univ_two] using! p.identity_total),
+    Iso.refl _⟩⟩
 
 variable (k : Type*) [Field k] [∀ X Y : B, Linear k (X ⟶ Y)]
 

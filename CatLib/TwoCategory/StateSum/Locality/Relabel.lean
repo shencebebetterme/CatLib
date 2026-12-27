@@ -12,6 +12,7 @@ public import CatLib.TwoCategory.StateSum.Locality.Sum
 public import Mathlib.GroupTheory.Perm.Basic
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-!
 # Changes of the order of the vertices
 
@@ -320,7 +321,7 @@ omit [IsAlgClosed k] in
 /-- Complete choices of two palettes have labels together. -/
 theorem nonempty_label_of_isComplete {ρ₀ : Palette M} {R : Choice ω ℕ} (hR : R.IsComplete)
     (l : Label ρ₀ k) : Nonempty (Label ω k) := by
-  obtain ⟨A, hA⟩ : ∃ A : B, IsSimple A := by
+  obtain ⟨A, hA⟩ : ∃ A : B, SimpleObject A := by
     rcases l with a | ⟨A, X, Y, f⟩ | ⟨τ, -⟩
     · exact ⟨a.1, ρ₀.isSimple_of_mem a.2⟩
     · exact ⟨A, ρ₀.isSimple_of_mem (ρ₀.mem_obj_of_mem_hom f.2).1⟩

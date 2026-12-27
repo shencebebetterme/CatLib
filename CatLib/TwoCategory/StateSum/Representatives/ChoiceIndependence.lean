@@ -12,6 +12,7 @@ public import CatLib.TwoCategory.StateSum.Representatives.Starring
 public import CatLib.TwoCategory.StateSum.Locality.Choices
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-!
 # The state sum over labellings does not depend on the representatives
 
@@ -113,7 +114,7 @@ theorem complexSum_eq_of_starFacets_invariant {V : Type*} [LinearOrder V] [Infin
     fun A X Y => Set.subset_union_right.trans (hle.hom A X Y)⟩
   -- the data a complete choice may have at a simplex
   let objComplete (E : Set B) : Prop :=
-    ∀ A : B, IsSimple A → ∃! X : B, X ∈ E ∧ Nonempty (Bicategory.Equivalence A X)
+    ∀ A : B, SimpleObject A → ∃! X : B, X ∈ E ∧ Nonempty (Bicategory.Equivalence A X)
   let homComplete (A X Y : B) (H : Set (M.tensorObj A X ⟶ Y)) : Prop :=
     ∀ f : M.tensorObj A X ⟶ Y, Simple f → ∃! g, g ∈ H ∧ Nonempty (f ≅ g)
   let D := {p : Set B × (∀ A X Y : B, Set (M.tensorObj A X ⟶ Y)) //

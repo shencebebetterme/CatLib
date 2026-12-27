@@ -13,6 +13,7 @@ public import CatLib.TwoCategory.StateSum.Moves.OneFive
 public import CatLib.TwoCategory.StateSum.Reorder.Bend
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-!
 # The balance at a new vertex
 
@@ -109,10 +110,10 @@ theorem sum_dim_mul_finrank [CharZero k] {A D E : B} (O : ObjectFamily B)
       LinearMap.ext fun a => Category.id_comp a, LinearMap.trace_id]
 
 /-- The loop of a 1-morphism into a simple object is the ratio of the dimensions. -/
-theorem exists_rightTrace_eq_smul {A X : B} (hX : IsSimple X) (g : A ⟶ X) :
+theorem exists_rightTrace_eq_smul {A X : B} (hX : SimpleObject X) (g : A ⟶ X) :
     ∃ r : k, P.rightTrace (𝟙 g) = r • 𝟙 (𝟙 X) ∧ h.dim S g = r * h.objDim S X := by
   have := h.locallyLinear
-  have := h.isPresemisimple.simple_id_of_isSimple hX
+  have := hX
   obtain ⟨r, hr⟩ := h.exists_eq_smul_id (𝟙 X) (P.rightTrace (𝟙 g))
   refine ⟨r, hr, ?_⟩
   change h.endUnitEquiv (S.backTrace (𝟙 g)) = _
@@ -132,7 +133,7 @@ theorem dim_comp_of_rightTrace {a b c : B} {p : a ⟶ b} (t : b ⟶ c) {r : k}
 
 /-- **Dimensions are relatively multiplicative** (Proposition B.1) on the right side of an
 associator. -/
-theorem objDim_mul_dim_assocRight {A X C D E : B} (hD : IsSimple D)
+theorem objDim_mul_dim_assocRight {A X C D E : B} (hD : SimpleObject D)
     (g : M.tensorObj X C ⟶ D) (t : M.tensorObj A D ⟶ E) :
     h.objDim S D * h.dim S (assocRight M g t) = h.dim S g * h.dim S t := by
   have := h.locallyLinear

@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Components
 public import CatLib.CategoryTheory.Linear.EndScalar
 /-
 Finite presemisimple 2-categories, components, squared norms of 1-morphisms and dimensions.
@@ -13,12 +14,13 @@ public import CatLib.CategoryTheory.Linear.FiniteSemisimple
 public import Mathlib.Algebra.BigOperators.Finprod
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 open CatLib
 /-!
 # Finite presemisimple 2-categories and their dimensions
 
 Presemisimple 2-categories over a field are defined in
-`CatLib.FusionCategory.CategoryTheory.Bicategory.Linear.PresemisimpleTwoCategory`.  This file defines the finite
+`CatLib.CategoryTheory.Bicategory.Linear.PresemisimpleTwoCategory`.  This file defines the finite
 ones, the components of the simple objects, the squared norm of a 1-morphism with a two-sided
 adjoint, the dimension of a category of 1-morphisms and the dimension of the whole 2-category.
 
@@ -54,15 +56,15 @@ each of its categories of 1-morphisms is a finite semisimple linear category ove
 simple objects fall into finitely many classes under equivalence of objects.
 
 See more: douglas-reutter-fusion-2-categories-4-manifolds p.15
-Convention: any field `k` is allowed; simple objects are taken in the sense of `IsSimple`, which agrees with `IsSimpleObject` over `k` in a linear 2-category; equivalence of objects means the existence of an adjoint equivalence. -/
+Convention: any field `k` is allowed; an object is simple when its identity is simple; equivalence of objects means the existence of an adjoint equivalence. -/
 class IsFinitePresemisimple : Prop where
   /-- The linear 2-category is presemisimple. -/
-  presemisimple : Presemisimple k C
+  presemisimple : Presemisimple C
   /-- Each category of 1-morphisms is finite semisimple over `k`. -/
   isFiniteSemisimple (a b : C) : Linear.IsFiniteSemisimple k (a ⟶ b)
   /-- There are finitely many simple objects up to equivalence. -/
   finite_equivalenceClasses :
-    Finite (Quot fun X Y : {X : C // IsSimple X} => Nonempty (Bicategory.Equivalence X.1 Y.1))
+    Finite (Quot fun X Y : {X : C // SimpleObject X} => Nonempty (Bicategory.Equivalence X.1 Y.1))
 
 end Finite
 
@@ -73,8 +75,8 @@ from `X` to `Y`, that is, when the category of 1-morphisms from `X` to `Y` is no
 category.  In a presemisimple 2-category this is an equivalence relation.
 
 See more: douglas-reutter-fusion-2-categories-4-manifolds p.18 -/
-def SameComponent (X Y : {X : C // IsSimple X}) : Prop :=
-  ∃ f : X.1 ⟶ Y.1, ¬IsZero f
+abbrev SameComponent (X Y : {X : C // SimpleObject X}) : Prop :=
+  CatLib.TwoCategory.Linked X.1 Y.1
 
 variable (C) in
 /-- The set `π₀ C` of components of a presemisimple 2-category `C`: the simple objects, two of
@@ -128,7 +130,7 @@ open scoped Classical in
 endomorphisms of every simple object of `c` has dimension `d`, and `0` when the simple objects of
 `c` do not all have a category of endomorphisms of the same dimension. -/
 noncomputable def componentDim (c : SimpleComponents C) : k :=
-  if h : ∃ d : k, ∀ X : {X : C // IsSimple X}, Quot.mk _ X = c → homDim k X.1 X.1 = d then
+  if h : ∃ d : k, ∀ X : {X : C // SimpleObject X}, Quot.mk _ X = c → homDim k X.1 X.1 = d then
     h.choose
   else 0
 

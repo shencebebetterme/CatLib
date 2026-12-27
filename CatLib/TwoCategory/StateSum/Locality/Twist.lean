@@ -11,6 +11,7 @@ public import CatLib.TwoCategory.StateSum.Locality.Faces
 public import CatLib.TwoCategory.StateSum.Reorder.DualObject
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-!
 # Twisted representatives
 
@@ -100,7 +101,7 @@ def Twist.palette : Palette M where
     · exact hg.2.2.2
   isSimple_of_mem := by
     rintro A (hA | ⟨A, hA, rfl⟩)
-    exacts [ω.isSimple_of_mem hA, Reorder.isSimple_dualObj S h (ω.isSimple_of_mem hA)]
+    exacts [ω.isSimple_of_mem hA, Reorder.isSimple_dualObj S (ω.isSimple_of_mem hA)]
   simple_of_mem := by
     rintro A X Y g ⟨-, -, -, hg | ⟨⟨A', X', Y', f, hf⟩, he⟩⟩
     · exact ω.simple_of_mem hg
@@ -286,10 +287,10 @@ theorem isComplete_choice (hR : R.IsComplete)
   refine ⟨fun e he A hA => ?_, fun x' y' z' hxy' hyz' A hA X hX Y hY f hf => ?_⟩
   · have hc : (e.image K.perm.symm).card = 2 := by
       rw [Finset.card_image_of_injective _ K.perm.symm.injective, he]
-    have hsimple : IsSimple (K.edge (e.image K.perm.symm) A) := by
+    have hsimple : SimpleObject (K.edge (e.image K.perm.symm) A) := by
       unfold edge
       split_ifs
-      exacts [Reorder.isSimple_dualObj S h hA, hA]
+      exacts [Reorder.isSimple_dualObj S hA, hA]
     have hmap : ∀ U W : B, Nonempty (Bicategory.Equivalence U W) →
         Nonempty (Bicategory.Equivalence (K.edge (e.image K.perm.symm) U)
           (K.edge (e.image K.perm.symm) W)) := by

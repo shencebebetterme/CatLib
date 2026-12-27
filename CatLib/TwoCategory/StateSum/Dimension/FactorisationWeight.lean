@@ -11,6 +11,7 @@ public import CatLib.TwoCategory.Gray.Dimension
 public import CatLib.TwoCategory.StateSum.Moves.Basic
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 open CatLib
 /-!
 # The weights of the factorisations
@@ -75,12 +76,12 @@ variable {B : Type u} [Bicategory.{w, v} B] [Bicategory.Strict B]
 include h P in
 /-- In characteristic zero the dimension of the category of endomorphisms of a simple object is
 not zero. -/
-theorem homDim_self_ne_zero [CharZero k] {A : B} (hA : IsSimple A) : homDim k A A ≠ 0 := by
+theorem homDim_self_ne_zero [CharZero k] {A : B} (hA : SimpleObject A) : homDim k A A ≠ 0 := by
   have := h.locallyLinear
   have := h.isFinitePresemisimple
   have := (IsFinitePresemisimple.isFiniteSemisimple (k := k) A A).finite_simpleClasses
   have := Fintype.ofFinite (CatLib.SimpleClass (A ⟶ A))
-  have := h.isPresemisimple.simple_id_of_isSimple hA
+  have := hA
   have : Nonempty (CatLib.SimpleClass (A ⟶ A)) :=
     ⟨CatLib.SimpleClass.of (𝟙 A)⟩
   have key := SquaredNorm.sum_inv_sum_ne_zero_of_nonneg_roots
@@ -98,12 +99,12 @@ theorem homDim_self_ne_zero [CharZero k] {A : B} (hA : IsSimple A) : homDim k A 
 
 /-- The product of the dimensions of a simple 1-morphism and of its dual is the product of the
 dimensions of their targets and the squared norm. -/
-theorem dim_mul_dim_dual {C Y : B} (hC : IsSimple C) (hY : IsSimple Y) (g : C ⟶ Y) [Simple g] :
+theorem dim_mul_dim_dual {C Y : B} (hC : SimpleObject C) (hY : SimpleObject Y) (g : C ⟶ Y) [Simple g] :
     h.dim S g * h.dim S (P.dual g) = h.objDim S Y * h.objDim S C * squaredNorm k g := by
   have := h.locallyLinear
   have := h.isFinitePresemisimple
   rw [IsFinitePresemisimple.squaredNorm_eq_loops (P.biadjunction g)]
-  have key : ∀ {A X : B} (f : A ⟶ X) (hX : IsSimple X),
+  have key : ∀ {A X : B} (f : A ⟶ X) (hX : SimpleObject X),
       h.dim S f = endScalar k (P.rightTrace (𝟙 f)) * h.objDim S X := fun {A X} f hX => by
     change h.endUnitEquiv (S.backTrace (𝟙 f)) = _
     rw [← S.backTrace_rightTrace,
@@ -117,7 +118,7 @@ theorem dim_mul_dim_dual {C Y : B} (hC : IsSimple C) (hY : IsSimple Y) (g : C �
 /-- **The weights sum to the dimension**: over complete families of simple objects `C` and of
 simple 1-morphisms `g : C ⟶ Y` into a simple object `Y` the sum of `dim g * dim g* / d(C)` is
 `dim Y`. -/
-theorem sum_dim_mul_dim_dual [CharZero k] (O : ObjectFamily B) {Y : B} (hY : IsSimple Y)
+theorem sum_dim_mul_dim_dual [CharZero k] (O : ObjectFamily B) {Y : B} (hY : SimpleObject Y)
     (G : ∀ i, HomFamily (O.obj i) Y) :
     ∑ i, (h.simpleDim S ⟨O.obj i, O.isSimple i⟩)⁻¹ *
         ∑ l, h.dim S ((G i).hom l) * h.dim S (P.dual ((G i).hom l)) = h.objDim S Y := by
@@ -125,8 +126,8 @@ theorem sum_dim_mul_dim_dual [CharZero k] (O : ObjectFamily B) {Y : B} (hY : IsS
   have := h.locallyLinear
   have := h.isFinitePresemisimple
   have := h.isPresemisimple.isLocallySemisimple
-  let s : Fin O.card → {X : B // IsSimple X} := fun i => ⟨O.obj i, O.isSimple i⟩
-  let c : {X : B // IsSimple X} → SimpleComponents B := Quot.mk SameComponent
+  let s : Fin O.card → {X : B // SimpleObject X} := fun i => ⟨O.obj i, O.isSimple i⟩
+  let c : {X : B // SimpleObject X} → SimpleComponents B := Quot.mk SameComponent
   let m : SimpleComponents B := c ⟨Y, hY⟩
   have hn : ∀ i, numSimpleClassesInComponent (s i) =
       (Finset.univ.filter fun j => c (s j) = c (s i)).card := fun i =>

@@ -10,6 +10,7 @@ public import CatLib.TwoCategory.Gray.ActionPasting
 public import CatLib.TwoCategory.StateSum.Pachner.Invariant
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-!
 # The local weights of the state sum
 
@@ -48,7 +49,7 @@ structure Palette (M : TensorActions B) where
   hom (A X Y : B) : Set (M.tensorObj A X ⟶ Y)
   finite_obj : obj.Finite
   finite_hom (A X Y : B) : (hom A X Y).Finite
-  isSimple_of_mem {A : B} : A ∈ obj → IsSimple A
+  isSimple_of_mem {A : B} : A ∈ obj → SimpleObject A
   simple_of_mem {A X Y : B} {f : M.tensorObj A X ⟶ Y} : f ∈ hom A X Y → Simple f
   mem_obj_of_mem_hom {A X Y : B} {f : M.tensorObj A X ⟶ Y} :
     f ∈ hom A X Y → A ∈ obj ∧ X ∈ obj ∧ Y ∈ obj
@@ -74,7 +75,7 @@ object of each edge, and for objects of the edges of a triangle `x < y < z` ever
 1-morphism from the product of those of `xy` and `yz` to that of `xz` is isomorphic to exactly
 one of the triangle. -/
 def Choice.IsComplete {ω : Palette M} {V : Type*} [LinearOrder V] (R : Choice ω V) : Prop :=
-  (∀ e : Finset V, e.card = 2 → ∀ A : B, IsSimple A →
+  (∀ e : Finset V, e.card = 2 → ∀ A : B, SimpleObject A →
       ∃! X : B, X ∈ R.obj e ∧ Nonempty (Bicategory.Equivalence A X)) ∧
     ∀ (x y z : V), x < y → y < z → ∀ A ∈ R.obj {x, y}, ∀ X ∈ R.obj {y, z}, ∀ Y ∈ R.obj {x, z},
       ∀ f : M.tensorObj A X ⟶ Y, Simple f →

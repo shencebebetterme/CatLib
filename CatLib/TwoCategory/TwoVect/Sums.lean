@@ -65,36 +65,6 @@ theorem ProductCone.couniversal_of_adjoints {B : Type*} [Bicategory B] [HasAdjoi
       ((a i).comp (Bicategory.Adjunction.ofIsRightAdjoint (p.lift r)))).symm
         (p.liftπ r i).symm
 
-variable {B : Type*} [Bicategory B] {P Q : B}
-variable {ι : Type*} {D : ι → B}
-
-/-- Projection and inclusion across a change of apex have the same
-composite, up to the counit and bicategory constraints. -/
-def DirectSum.compositeIso (s : DirectSum D Q) (e : Bicategory.Equivalence P Q) (i j : ι) :
-    (s.ι₀ i ≫ e.inv) ≫ e.hom ≫ s.π j ≅ s.ι₀ i ≫ s.π j :=
-  (α_ _ _ _) ≪≫ (s.ι₀ i ◁ᵢ ((α_ _ _ _).symm ≪≫ e.counit ▷ᵢ s.π j ≪≫ λ_ _))
-
-/-- Both universal properties and the diagonal relations are invariant
-under equivalence of the apex. -/
-def DirectSum.transport (s : DirectSum D Q) (e : Bicategory.Equivalence P Q) :
-    DirectSum D P where
-  π i := e.hom ≫ s.π i
-  ι₀ i := s.ι₀ i ≫ e.inv
-  universal Z := by
-    let := s.universal Z
-    have t : (postcompEquivalence e Z).functor ⋙ project s.π Z ≅
-        project (D := D) (fun i => e.hom ≫ s.π i) Z :=
-      NatIso.pi' (fun i => associatorNatIsoLeft Z e.hom (s.π i))
-    exact Functor.isEquivalence_of_iso t
-  couniversal Z := by
-    let := s.couniversal Z
-    have t : (precompInvEquivalence e Z).functor ⋙ restrict s.ι₀ Z ≅
-        restrict (D := D) (fun i => s.ι₀ i ≫ e.inv) Z :=
-      NatIso.pi' (fun i => (associatorNatIsoRight (s.ι₀ i) e.inv Z).symm)
-    exact Functor.isEquivalence_of_iso t
-  diagonal i := s.compositeIso e i i ≪≫ s.diagonal i
-  offDiagonal i j h := (s.offDiagonal i j h).of_iso (s.compositeIso e i j)
-
 end Mates
 
 namespace TwoVect

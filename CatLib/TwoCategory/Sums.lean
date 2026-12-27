@@ -59,6 +59,16 @@ theorem hom_ext {f g : Z ⟶ P} {u v : f ⟶ g} (h : ∀ i, u ▷ p.π i = v ▷
   let := p.universal Z
   exact (project p.π Z).map_injective (funext h)
 
+/-- Test an endomorphism of the identity 1-cell on the projections.
+Only the product universal property is needed, even for the empty family. -/
+theorem eq_id {ω : 𝟙 P ⟶ 𝟙 P}
+    (h : ∀ i, (λ_ (p.π i)).inv ≫ ω ▷ p.π i ≫ (λ_ (p.π i)).hom = 𝟙 (p.π i)) :
+    ω = 𝟙 (𝟙 P) := by
+  apply p.hom_ext
+  intro i
+  rw [← cancel_epi (λ_ (p.π i)).inv, ← cancel_mono (λ_ (p.π i)).hom]
+  simp only [Category.assoc, h, id_whiskerRight, Category.id_comp, Iso.inv_hom_id]
+
 /-- Fullness gives the unique 2-cell with the prescribed projected components. -/
 theorem existsUnique_cell {f g : Z ⟶ P} (w : ∀ i, f ≫ p.π i ⟶ g ≫ p.π i) :
     ∃! u : f ⟶ g, ∀ i, u ▷ p.π i = w i := by
@@ -135,6 +145,33 @@ the off-diagonal composites are zero objects of the appropriate hom category. -/
 structure DirectSum (D : ι → B) (P : B) extends ProductCone D P, CoproductCocone D P where
   diagonal (i : ι) : ι₀ i ≫ π i ≅ 𝟙 (D i)
   offDiagonal (i j : ι) : i ≠ j → IsZero (ι₀ i ≫ π j)
+
+/-- Projection and inclusion across a change of apex have the same
+composite, up to the counit and bicategory constraints. -/
+def DirectSum.compositeIso (s : DirectSum D Q) (e : Bicategory.Equivalence P Q) (i j : ι) :
+    (s.ι₀ i ≫ e.inv) ≫ e.hom ≫ s.π j ≅ s.ι₀ i ≫ s.π j :=
+  (α_ _ _ _) ≪≫ (s.ι₀ i ◁ᵢ ((α_ _ _ _).symm ≪≫ e.counit ▷ᵢ s.π j ≪≫ λ_ _))
+
+/-- Both universal properties and the diagonal relations are invariant
+under equivalence of the apex. -/
+def DirectSum.transport (s : DirectSum D Q) (e : Bicategory.Equivalence P Q) :
+    DirectSum D P where
+  π i := e.hom ≫ s.π i
+  ι₀ i := s.ι₀ i ≫ e.inv
+  universal Z := by
+    let := s.universal Z
+    have t : (postcompEquivalence e Z).functor ⋙ project s.π Z ≅
+        project (D := D) (fun i => e.hom ≫ s.π i) Z :=
+      NatIso.pi' (fun i => associatorNatIsoLeft Z e.hom (s.π i))
+    exact Functor.isEquivalence_of_iso t
+  couniversal Z := by
+    let := s.couniversal Z
+    have t : (precompInvEquivalence e Z).functor ⋙ restrict s.ι₀ Z ≅
+        restrict (D := D) (fun i => s.ι₀ i ≫ e.inv) Z :=
+      NatIso.pi' (fun i => (associatorNatIsoRight (s.ι₀ i) e.inv Z).symm)
+    exact Functor.isEquivalence_of_iso t
+  diagonal i := s.compositeIso e i i ≪≫ s.diagonal i
+  offDiagonal i j h := (s.offDiagonal i j h).of_iso (s.compositeIso e i j)
 
 /-- Finite sums of objects include the empty sum, a zero object. -/
 def HasFiniteSums (B : Type*) [Bicategory B] : Prop :=

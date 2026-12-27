@@ -13,6 +13,7 @@ public import CatLib.TwoCategory.Gray.TraceNondegenerate
 public import CatLib.CategoryTheory.Bicategory.SimpleClassCount
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-!
 # Dimensions of objects in a prefusion 2-category
 
@@ -76,16 +77,6 @@ theorem PlanarPivotal.rightTrace_id_id (P : PlanarPivotal B) (a : B) :
     simp
   rw [P.rightTrace_eq_loopTrace, h1, h4, loopTrace]
   simp
-
-/-- Equivalent simple objects lie in one component. -/
-theorem simpleComponents_mk_eq_of_equivalence [∀ a b : B, Preadditive (a ⟶ b)]
-    [IsLocallyAdditive B] {X Y : {X : B // IsSimple X}}
-    (he : Nonempty (Bicategory.Equivalence X.1 Y.1)) :
-    (Quot.mk SameComponent X : SimpleComponents B) = Quot.mk _ Y := by
-  obtain ⟨e⟩ := he
-  refine Quot.sound ⟨e.hom, fun hz => X.2.1 ?_⟩
-  refine (IsLocallyAdditive.isZeroObject_iff_isZero_id X.1).2 ?_
-  exact (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerRight e.inv hz).of_iso e.unit
 
 namespace TensorActions.IsPrefusion
 
@@ -163,9 +154,9 @@ theorem objDim_dualObj (hV : V.IsSpherical) (A : B) :
 one simple object `X` of each class sum to the dimension of the underlying 2-category: in each
 component the `n` summands are equal, so each component counts once. -/
 theorem sum_objDim_div_simpleDim [CharZero k] {ι : Type*} [Fintype ι]
-    (s : ι → {X : B // IsSimple X})
+    (s : ι → {X : B // SimpleObject X})
     (hinj : ∀ i j, Nonempty (Bicategory.Equivalence (s i).1 (s j).1) → i = j)
-    (hsurj : ∀ X : {X : B // IsSimple X}, ∃ i, Nonempty (Bicategory.Equivalence X.1 (s i).1)) :
+    (hsurj : ∀ X : {X : B // SimpleObject X}, ∃ i, Nonempty (Bicategory.Equivalence X.1 (s i).1)) :
     ∑ i, h.objDim V (s i).1 / h.simpleDim V (s i) = Bicategory.dim B k := by
   classical
   have := h.locallyLinear

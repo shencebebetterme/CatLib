@@ -6,6 +6,7 @@ module
 public import CatLib.CategoryTheory.Bicategory.Linear.Presemisimple
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-!
 # The number of simple objects in a component
 
@@ -26,15 +27,17 @@ namespace CategoryTheory.Bicategory
 
 variable {B : Type u} [Bicategory.{w, v} B]
 
+variable [∀ a b : B, Preadditive (a ⟶ b)]
+
 /-- `n(A)`: the number of equivalence classes (under `Bicategory.Equivalence`) of simple objects
 lying in the same component as the simple object `A`. It is a `Nat.card`, hence `0` if there are
 infinitely many classes (never in a finite presemisimple 2-category).
 See more: Douglas–Reutter, Fusion 2-categories and a state-sum invariant for 4-manifolds,
 Appendix B, p. 105, introductory paragraph.
 Catalogue: qt-not-n-a-number-of-simples-in-the-component-of-a-simple-object.
-Convention: the value is `0` when the component of `A` holds infinitely many equivalence classes of simple objects, which can happen since the definition is stated for every bicategory; a spherical prefusion 2-category has finitely many simple objects up to equivalence, so there it is the number of classes. -/
-noncomputable def numSimpleClassesInComponent (A : {X : B // IsSimple X}) : ℕ :=
-  Nat.card (Quot fun X Y : {Y : {X : B // IsSimple X} //
+Convention: the value is `0` when the component of `A` holds infinitely many equivalence classes of simple objects, which is possible without finiteness assumptions; a spherical prefusion 2-category has finitely many simple objects up to equivalence, so there it is the number of classes. -/
+noncomputable def numSimpleClassesInComponent (A : {X : B // SimpleObject X}) : ℕ :=
+  Nat.card (Quot fun X Y : {Y : {X : B // SimpleObject X} //
       (Quot.mk SameComponent Y : SimpleComponents B) = Quot.mk _ A} =>
     Nonempty (Bicategory.Equivalence X.1.1 Y.1.1))
 

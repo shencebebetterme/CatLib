@@ -11,6 +11,7 @@ public import CatLib.TwoCategory.Gray.Dimension
 public import CatLib.TwoCategory.StateSum.Moves.Basic
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-!
 # Traces on spaces of 2-morphisms
 
@@ -208,12 +209,12 @@ theorem sum_dim_smul_homBasis_comp_homDual (p : X ⟶ Y) (f : X ⟶ Z) (G : HomF
 include h in
 /-- Whiskering on the right with a 1-morphism out of a simple object multiplies the trace by the
 ratio of the dimensions. -/
-theorem objDim_mul_backTrace_whiskerRight (hY : IsSimple Y) {q : X ⟶ Y} (φ : q ⟶ q)
+theorem objDim_mul_backTrace_whiskerRight (hY : SimpleObject Y) {q : X ⟶ Y} (φ : q ⟶ q)
     (e : Y ⟶ Z) :
     h.objDim S Y * h.endUnitEquiv (S.backTrace (φ ▷ e)) =
       h.dim S e * h.endUnitEquiv (S.backTrace φ) := by
   have := h.locallyLinear
-  have := h.isPresemisimple.simple_id_of_isSimple hY
+  have := hY
   obtain ⟨c, hc⟩ := h.exists_eq_smul_id (𝟙 Y) (P.rightTrace φ)
   have h1 : S.backTrace φ = c • S.backTrace (𝟙 (𝟙 Y)) := by
     rw [← S.backTrace_rightTrace φ, hc, h.backTrace_smul]

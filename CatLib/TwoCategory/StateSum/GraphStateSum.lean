@@ -11,6 +11,7 @@ public import CatLib.TwoCategory.StateSum.State
 public import CatLib.CategoryTheory.Bicategory.SimpleClassCount
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-! # State sums of graphs -/
 
 namespace DouglasReutter
@@ -26,10 +27,10 @@ variable {B : Type u} [Bicategory.{w, v} B] [Bicategory.Strict B]
 under equivalence, and one 1-morphism in each class of simple 1-morphisms under isomorphism. -/
 theorem nonempty_skeleton_semistrictMonoidal (M : TensorActions B) : Nonempty (Skeleton M) := by
   classical
-  let R : {X : B // IsSimple X} → {X : B // IsSimple X} → Prop :=
+  let R : {X : B // SimpleObject X} → {X : B // SimpleObject X} → Prop :=
     fun X Y => Nonempty (Bicategory.Equivalence X.1 Y.1)
   have hR : _root_.Equivalence R :=
-    equivalence_nonempty_equivalence fun X : {X : B // IsSimple X} => X.1
+    equivalence_nonempty_equivalence fun X : {X : B // SimpleObject X} => X.1
   refine ⟨{
     obj := Set.range fun q : Quot R => (q.out).1
     hom := fun A X Y => {f | A ∈ Set.range (fun q : Quot R => (q.out).1) ∧

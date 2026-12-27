@@ -11,6 +11,7 @@ public import CatLib.CategoryTheory.Bicategory.SameComponent
 public import Mathlib.LinearAlgebra.PerfectPairing.Basic
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-!
 # The trace pairing of a prefusion 2-category is nondegenerate
 
@@ -66,7 +67,7 @@ theorem rightTrace_id_ne_zero {Y : B} (g : Y ⟶ M.tensorUnit)
   have := h.locallyLinear
   have := h.isPresemisimple.isLocallySemisimple
   have := (h.isFiniteSemisimpleCategory M.tensorUnit M.tensorUnit).toIsSemisimpleCategory
-  have : Simple (𝟙 M.tensorUnit) := h.isPresemisimple.simple_id_of_isSimple h.isSimple_tensorUnit
+  have : Simple (𝟙 M.tensorUnit) := h.isSimple_tensorUnit
   have hg0' : ¬IsZero (P.dual g) := (P.adj g).not_isZero_right hg0
   let η : 𝟙 M.tensorUnit ⟶ P.dual g ≫ g :=
     (P.adj (P.dual g)).unit ≫ eqToHom (congrArg (P.dual g ≫ ·) (P.dual_dual g))
@@ -123,9 +124,9 @@ theorem dim_ne_zero {A X : B} (f : A ⟶ X) [Simple f] : h.dim V f ≠ 0 := by
   exact h1
 
 /-- The dimension of a simple object of a prefusion 2-category is not zero. -/
-theorem objDim_ne_zero {A : B} (hA : IsSimple A) : h.objDim V A ≠ 0 := by
+theorem objDim_ne_zero {A : B} (hA : SimpleObject A) : h.objDim V A ≠ 0 := by
   have := h.locallyLinear
-  have := h.isPresemisimple.simple_id_of_isSimple hA
+  have := hA
   exact h.dim_ne_zero V (𝟙 A)
 
 /-- A 2-morphism that pairs to zero with every 2-morphism in the opposite direction is zero. -/

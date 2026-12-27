@@ -9,6 +9,7 @@ The dimension of a component of a bicategory.
 public import CatLib.CategoryTheory.Bicategory.Linear.Presemisimple
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-! # The dimension of a component -/
 
 namespace CategoryTheory.Bicategory
@@ -21,9 +22,9 @@ variable {C : Type u} [Bicategory.{w, v} C] [∀ a b : C, Preadditive (a ⟶ b)]
 /-- The dimension of a component is `d` when the category of endomorphisms of every simple
 object of the component has dimension `d`. -/
 theorem componentDim_eq {c : SimpleComponents C} {d : k}
-    (h : ∀ X : {X : C // IsSimple X}, Quot.mk _ X = c → homDim k X.1 X.1 = d) :
+    (h : ∀ X : {X : C // SimpleObject X}, Quot.mk _ X = c → homDim k X.1 X.1 = d) :
     componentDim k c = d := by
-  have hex : ∃ d : k, ∀ X : {X : C // IsSimple X}, Quot.mk _ X = c → homDim k X.1 X.1 = d :=
+  have hex : ∃ d : k, ∀ X : {X : C // SimpleObject X}, Quot.mk _ X = c → homDim k X.1 X.1 = d :=
     ⟨d, h⟩
   rw [componentDim, dite_eq_left hex]
   obtain ⟨X, rfl⟩ := Quot.exists_rep c

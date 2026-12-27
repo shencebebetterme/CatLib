@@ -30,15 +30,15 @@ variable (k : Type*) [Field k] [∀ X Y : B, Abelian (X ⟶ Y)] [∀ X Y : B, Li
 
 include k in
 theorem FinitePresemisimple.finite_simple [FinitePresemisimple k B] :
-    Finite (Quot fun X Y : {X : B // Bicategory.IsSimple X} =>
+    Finite (Quot fun X Y : {X : B // SimpleObject X} =>
       Nonempty (Bicategory.Equivalence X.1 Y.1)) := by
   obtain ⟨n, D, hD, cover⟩ := finiteSimples (k := k) (B := B)
   refine Finite.of_surjective
-    (fun i : Fin n => Quot.mk _ ⟨D i, (isSimple_iff k _).mpr (hD i)⟩) ?_
+    (fun i : Fin n => Quot.mk _ ⟨D i, hD i⟩) ?_
   intro q
   induction q using Quot.inductionOn with
   | _ X =>
-    obtain ⟨i, e⟩ := cover X.1 ((isSimple_iff k _).mp X.2)
+    obtain ⟨i, e⟩ := cover X.1 X.2
     exact ⟨i, Quot.sound e⟩
 
 namespace Gray
@@ -59,7 +59,7 @@ theorem IsPrefusion.tensorActions (h : Gray.IsPrefusion k G) : G.actions.IsPrefu
     tensorRight_map_smul := ?_
     exists_isRightDual := ?_
     exists_isLeftDual := ?_
-    isSimple_tensorUnit := (FinitePresemisimple.isSimple_iff k _).mpr h.simple }
+    isSimple_tensorUnit := h.simple }
   · intro A X Y f g α β
     let := h.linear.left_add A X Y
     exact ((leftTensor G A).mapFunctor X Y).map_add

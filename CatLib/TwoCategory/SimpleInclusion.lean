@@ -40,7 +40,7 @@ theorem unit_isIso_of_postcomp_fullyFaithful (a : Bicategory.Adjunction f g)
     _ = 𝟙 _ ⊗≫ (u ▷ 𝟙 X ≫ 𝟙 X ◁ a.unit) ⊗≫ 𝟙 _ := by bicategory
     _ = _ := by rw [← whisker_exchange]; bicategory
 
-variable [∀ X Y : B, Abelian (X ⟶ Y)]
+variable [∀ X Y : B, Preadditive (X ⟶ Y)]
 
 /-- Faithful postcomposition with a zero 1-cell forces the identity of its
 source to vanish. -/
@@ -51,14 +51,13 @@ theorem isZero_id_of_isZero_postcomp [LocallyAdditive B] [(postcomp X f).Faithfu
   rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_zero]
   exact (IsZero.iff_id_eq_zero _).mp (hf.of_iso (λ_ f))
 
-variable (k : Type*) [Field k] [∀ X Y : B, Linear k (X ⟶ Y)] [LocallyFiniteSemisimple k B]
+variable [LocallyAdditive B] [HasSchurDecomposition (Y ⟶ Y)]
 
-include k in
 /-- The triangle implies that whiskering the counit gives an isomorphism.
 The split counit makes this whiskering faithful. -/
 theorem counit_isIso_of_unit_isIso [SimpleObject Y]
     (a : Bicategory.Adjunction f g) (hf : ¬ IsZero f) [IsIso a.unit] : IsIso a.counit := by
-  let := counit_isSplitEpi k a hf
+  let := HasSchurDecomposition.isSplitEpi_of_nonzero (a.counit_ne_zero hf)
   let c : Condensation X Y := ⟨f,g,⟨section_ a.counit, a.counit, IsSplitEpi.id _⟩⟩
   have h : IsIso (leftZigzag a.unit a.counit) := by rw [a.left_triangle]; infer_instance
   have m : Mono (f ◁ a.counit) := by
@@ -67,14 +66,14 @@ theorem counit_isIso_of_unit_isIso [SimpleObject Y]
     infer_instance
   let : Mono a.counit := ⟨fun _ _ eq => c.whiskerLeft_injective
     ((cancel_mono (f ◁ a.counit)).mp (by rw [← whiskerLeft_comp, ← whiskerLeft_comp, eq]))⟩
-  exact isIso_of_mono_of_epi _
+  exact isIso_of_mono_of_isSplitEpi _
 
 /-- A nonzero fully faithful left adjoint with simple target exhibits
 an equivalence with its source. -/
 def equivalenceOfInclusion [SimpleObject Y] [(postcomp X f).Full] [(postcomp X f).Faithful]
     (a : Bicategory.Adjunction f g) (hf : ¬ IsZero f) : Bicategory.Equivalence X Y := by
   let := unit_isIso_of_postcomp_fullyFaithful a
-  let := counit_isIso_of_unit_isIso k a hf
+  let := counit_isIso_of_unit_isIso a hf
   exact Bicategory.Equivalence.mkOfAdjointifyCounit (asIso a.unit) (asIso a.counit)
 
 end CatLib.TwoCategory

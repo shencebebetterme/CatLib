@@ -92,7 +92,9 @@ def equivalenceOfSimple [IsAlgClosed k] [SimpleObject X] [SimpleObject Y] [Simpl
     Bicategory.Equivalence X Y := by
   let := LocallyFiniteSemisimple.finite (k := k) X Y
   let := unit_isIso_of_rank_one k a (split_of_isAlgClosed _ k) hr
-  let := counit_isIso_of_unit_isIso k a (Simple.not_isZero f)
+  let := HasSchurDecomposition.ofAbelian
+    (C := Y ⟶ Y) (LocallyFiniteSemisimple.semisimple (k := k))
+  let := counit_isIso_of_unit_isIso a (Simple.not_isZero f)
   exact Bicategory.Equivalence.mkOfAdjointifyCounit (asIso a.unit) (asIso a.counit)
 
 include k in

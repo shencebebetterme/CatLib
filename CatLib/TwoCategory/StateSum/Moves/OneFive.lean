@@ -10,6 +10,7 @@ public import CatLib.TwoCategory.Gray.ActionPasting
 public import CatLib.TwoCategory.StateSum.Moves.TwoFour
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-!
 # The identity of the (1,5) move
 
@@ -55,7 +56,7 @@ noncomputable def vertexSum {o03 o35 o05 : B} (t035 : M.tensorObj o03 o35 ⟶ o0
 /-- The number at a new vertex is the dimension of the 2-category times that of the triangle
 (Appendix B of the source). -/
 def IsBalanced : Prop :=
-  ∀ {o03 o35 o05 : B} (_ : IsSimple o03) (_ : IsSimple o35) (_ : IsSimple o05)
+  ∀ {o03 o35 o05 : B} (_ : SimpleObject o03) (_ : SimpleObject o35) (_ : SimpleObject o05)
     (t035 : M.tensorObj o03 o35 ⟶ o05) (_ : Simple t035) (E04 E34 E45 : ObjectFamily B)
     (R034 : ∀ i04 i34, HomFamily (M.tensorObj o03 (E34.obj i34)) (E04.obj i04))
     (R045 : ∀ i04 i45, HomFamily (M.tensorObj (E04.obj i04) (E45.obj i45)) o05)

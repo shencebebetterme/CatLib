@@ -11,6 +11,7 @@ public import CatLib.TwoCategory.StateSum.Moves.Cancellation
 public import CatLib.TwoCategory.StateSum.Pentagon.LongSideHalf
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-!
 # Cancellation along the long side of the pentagon
 
@@ -174,8 +175,8 @@ theorem longSum_eq_tracePairing (t₀₂₄' : M.tensorObj O₀₂ O₂₄ ⟶ O
 /-- **Cancellation** (Corollary 4.3.10), given the factorisation of the identity of a 1-morphism
 through the simple objects. -/
 theorem isCancelling_of_factorisation
-    (hfac : ∀ {O₁₂ O₂₃ O₃₄ O₂₄ O₁₄ : B}, IsSimple O₁₂ → IsSimple O₂₃ → IsSimple O₃₄ →
-      IsSimple O₂₄ → IsSimple O₁₄ → ∀ (t₂₃₄ : M.tensorObj O₂₃ O₃₄ ⟶ O₂₄), Simple t₂₃₄ →
+    (hfac : ∀ {O₁₂ O₂₃ O₃₄ O₂₄ O₁₄ : B}, SimpleObject O₁₂ → SimpleObject O₂₃ → SimpleObject O₃₄ →
+      SimpleObject O₂₄ → SimpleObject O₁₄ → ∀ (t₂₃₄ : M.tensorObj O₂₃ O₃₄ ⟶ O₂₄), Simple t₂₃₄ →
       ∀ (t₁₂₄ : M.tensorObj O₁₂ O₂₄ ⟶ O₁₄), Simple t₁₂₄ → ∀ (E : ObjectFamily B)
         (R₁₂₃ : ∀ i, HomFamily (M.tensorObj O₁₂ O₂₃) (E.obj i))
         (R₁₃₄ : ∀ i, HomFamily (M.tensorObj (E.obj i) O₃₄) O₁₄),

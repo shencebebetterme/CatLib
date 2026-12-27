@@ -11,6 +11,7 @@ public import CatLib.TwoCategory.StateSum.Locality.Choices
 public import CatLib.TwoCategory.StateSum.Locality.FromIdentities.Peel
 
 @[expose] public section
+open CatLib.TwoCategory (SimpleObject)
 /-!
 # The local identities of the state sum
 
@@ -261,7 +262,7 @@ theorem isLocalIdentity_of_identityThreeThree (hI : Moves.IdentityThreeThree h S
       [{0, 2, 4}, {0, 1, 2, 4}, {0, 2, 3, 4}, {0, 2, 4, 5}, {0, 2, 3, 4, 5}, {0, 1, 2, 4, 5},
       {0, 1, 2, 3, 4}].foldr insert ∅ by decide +kernel]
   simp only [List.foldr]
-  have hs {e : Finset (Fin 6)} {A : B} (hA : A ∈ R.obj e) : IsSimple A :=
+  have hs {e : Finset (Fin 6)} {A : B} (hA : A ∈ R.obj e) : SimpleObject A :=
     ρ.isSimple_of_mem (R.obj_subset e hA)
   have ht {A X Y : B} (g : ρ.hom A X Y) : Simple g.1 := ρ.simple_of_mem g.2
   refine Eq.trans ?_ (Eq.trans (hI
@@ -344,7 +345,7 @@ theorem isLocalIdentity_of_identityTwoFour (hI : Moves.IdentityTwoFour h S) :
       {0, 2, 4, 5}, {1, 2, 3, 4}, {1, 2, 4, 5}, {2, 3, 4, 5}, {1, 2, 3, 4, 5}, {0, 2, 3, 4, 5},
       {0, 1, 2, 4, 5}, {0, 1, 2, 3, 4}].foldr insert ∅ by decide +kernel]
   simp only [List.foldr]
-  have hs {e : Finset (Fin 6)} {A : B} (hA : A ∈ R.obj e) : IsSimple A :=
+  have hs {e : Finset (Fin 6)} {A : B} (hA : A ∈ R.obj e) : SimpleObject A :=
     ρ.isSimple_of_mem (R.obj_subset e hA)
   have ht {A X Y : B} (g : ρ.hom A X Y) : Simple g.1 := ρ.simple_of_mem g.2
   refine Eq.trans ?_ (Eq.trans (hI
@@ -427,7 +428,7 @@ theorem isLocalIdentity_of_identityOneFive (hI : Moves.IdentityOneFive h S) :
       {1, 2, 4, 5}, {1, 3, 4, 5}, {2, 3, 4, 5}, {1, 2, 3, 4, 5}, {0, 2, 3, 4, 5}, {0, 1, 3, 4, 5},
       {0, 1, 2, 4, 5}, {0, 1, 2, 3, 4}].foldr insert ∅ by decide +kernel]
   simp only [List.foldr]
-  have hs {e : Finset (Fin 6)} {A : B} (hA : A ∈ R.obj e) : IsSimple A :=
+  have hs {e : Finset (Fin 6)} {A : B} (hA : A ∈ R.obj e) : SimpleObject A :=
     ρ.isSimple_of_mem (R.obj_subset e hA)
   have ht {A X Y : B} (g : ρ.hom A X Y) : Simple g.1 := ρ.simple_of_mem g.2
   refine Eq.trans ?_ (Eq.trans (hI

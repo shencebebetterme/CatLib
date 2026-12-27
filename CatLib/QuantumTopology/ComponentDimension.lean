@@ -37,16 +37,6 @@ theorem toBicategory :
   let := LocallyFiniteSemisimple.bicategoryLocallyLinear k (B := B)
   exact ⟨presemisimple k, LocallyFiniteSemisimple.homSemisimple k, finite_simple k⟩
 
-/-- The two quotients of the simple objects by the relation of admitting
-a nonzero arrow agree, without any choice of representatives. -/
-def componentsEquiv : SimpleComponents B ≃ Components k B where
-  toFun := Quot.lift (fun X => Quotient.mk (componentSetoid k B)
-    ⟨X.1, (isSimple_iff k X.1).mp X.2⟩) (fun _ _ h => Quotient.sound h)
-  invFun := Quotient.lift (fun X => Quot.mk SameComponent
-    ⟨X.1, (isSimple_iff k X.1).mpr X.2⟩) (fun _ _ h => Quot.sound h)
-  left_inv q := Quot.inductionOn q (fun _ => rfl)
-  right_inv q := Quotient.inductionOn q (fun _ => rfl)
-
 variable [IsAlgClosed k]
 
 theorem loopSquaredNorm (X : B) [SimpleObject X] (f : X ⟶ X) [Simple f] :
@@ -79,20 +69,20 @@ theorem homDim_self (X : B) [SimpleObject X] : Bicategory.homDim k X X = loopDim
 variable [CharZero k]
 
 theorem componentDim_eq (c : SimpleComponents B) :
-    Bicategory.componentDim k c = TwoCategory.componentDim k (componentsEquiv k c) := by
+    Bicategory.componentDim k c = TwoCategory.componentDim k c := by
   let := LocallyFiniteSemisimple.bicategoryLocallyLinear k (B := B)
   let := toBicategory k (B := B)
   induction c using Quot.inductionOn with
   | _ X =>
-    have := (isSimple_iff k X.1).mp X.2
+    have := X.2
     exact (Bicategory.IsFinitePresemisimple.componentDim_mk (k := k) X).trans (homDim_self k X.1)
 
 theorem dimension_eq (B : Type*) [Bicategory B] [∀ X Y : B, Abelian (X ⟶ Y)]
     [∀ X Y : B, Linear k (X ⟶ Y)] [FinitePresemisimple k B] :
     Bicategory.dim B k = dimension k B := by
   let := Fintype.ofFinite (Components k B)
-  let := Fintype.ofEquiv _ (componentsEquiv k (B := B)).symm
-  rw [Bicategory.dim, finsum_eq_sum_of_fintype, dimension_eq_sum_equiv k B (componentsEquiv k)]
+  change (∑ᶠ c : Components k B, (Bicategory.componentDim k c)⁻¹) = dimension k B
+  rw [finsum_eq_sum_of_fintype, dimension_eq_sum k B]
   exact Finset.sum_congr rfl fun c _ => congrArg Inv.inv (componentDim_eq k c)
 
 end FinitePresemisimple
