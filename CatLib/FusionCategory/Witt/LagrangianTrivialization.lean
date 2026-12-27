@@ -62,6 +62,7 @@ theorem exists_partner_trivializing_representation
   let := RightModules.fusion k L rev.1
   let M : FusionModel.{max v w,w,u} k :=
     { carrier := RightModules L, fusion := RightModules.fusion k L rev.1 }
+  let : MonoidalPreadditive M.carrier := M.fusion.monoidalPreadditive
   let J := induction L
   let : J.IsEquivalence := lagrangian_induction k L rev nr
   let brJ := inductionBraided L
