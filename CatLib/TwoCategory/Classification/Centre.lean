@@ -452,14 +452,14 @@ instance category : Category (CentralCat.{w, u} k ι E) where
     exact congrArg (_ ≫ ·) (congrArg (_ ≫ ·) (Category.id_comp _).symm)
 
 /-- The isomorphisms of a twist. -/
-def twistIso (θ : MonoidalInvolution E) (X : CentralCat.{w, u} k ι E) (i : ι) :
+def twistIso (θ : Parity E) (X : CentralCat.{w, u} k ι E) (i : ι) :
     X.central.fn i ⋙ LinearGrayCat.Functor.endMap (𝟙 X.toGrayCat) i ≅ X.central.fn i :=
   ((Hom.id X).compat.iso i) ≪≫ (CategoryTheory.Functor.leftUnitor _).symm ≪≫
     CategoryTheory.Functor.isoWhiskerRight θ.natIso (X.central.fn i) ≪≫
     CategoryTheory.Functor.leftUnitor _
 
 /-- The isomorphisms of a twist carry half-braidings to half-braidings. -/
-theorem twist_halfBraiding (θ : MonoidalInvolution E) (X : CentralCat.{w, u} k ι E) (e : E)
+theorem twist_halfBraiding (θ : Parity E) (X : CentralCat.{w, u} k ι E) (e : E)
     {i j : ι} (x : X.toGrayCat.hom i j) :
     ((LinearGrayCat.Functor.fn (𝟙 X.toGrayCat) i j).map x x).map
           (X.central.halfBraiding e x).hom ≫
@@ -480,7 +480,7 @@ theorem twist_halfBraiding (θ : MonoidalInvolution E) (X : CentralCat.{w, u} k 
     (X.central.natural_hom (θ.natIso.hom.app e) x).symm).trans (Category.id_comp _).symm
 
 /-- The isomorphisms of a twist are monoidal. -/
-theorem twist_isMonoidal (θ : MonoidalInvolution E) (X : CentralCat.{w, u} k ι E) (i : ι) :
+theorem twist_isMonoidal (θ : Parity E) (X : CentralCat.{w, u} k ι E) (i : ι) :
     NatTrans.IsMonoidal (twistIso θ X i).hom :=
   have h : NatTrans.IsMonoidal ((CategoryTheory.Functor.leftUnitor (X.central.fn i)).inv ≫
       CategoryTheory.Functor.whiskerRight θ.natIso.hom (X.central.fn i) ≫
@@ -489,7 +489,7 @@ theorem twist_isMonoidal (θ : MonoidalInvolution E) (X : CentralCat.{w, u} k ι
     ((Hom.id X).compat.isMonoidal i) h
 
 /-- The morphism given by the identity functor and a monoidal involution of `E`. -/
-def Hom.twist (θ : MonoidalInvolution E) (X : CentralCat.{w, u} k ι E) : X ⟶ X where
+def Hom.twist (θ : Parity E) (X : CentralCat.{w, u} k ι E) : X ⟶ X where
   functor := 𝟙 X.toGrayCat
   compat :=
     { iso := twistIso θ X
@@ -497,7 +497,7 @@ def Hom.twist (θ : MonoidalInvolution E) (X : CentralCat.{w, u} k ι E) : X ⟶
       halfBraiding := fun e {_ _} x => twist_halfBraiding θ X e x }
 
 /-- The component of a twist. -/
-theorem Hom.twist_app (θ : MonoidalInvolution E) (X : CentralCat.{w, u} k ι E) (i : ι) (e : E) :
+theorem Hom.twist_app (θ : Parity E) (X : CentralCat.{w, u} k ι E) (i : ι) (e : E) :
     ((Hom.twist θ X).compat.iso i).hom.app e = (X.central.fn i).map (θ.natIso.hom.app e) :=
   (Category.id_comp _).trans ((Category.id_comp _).trans (Category.comp_id _))
 
@@ -519,7 +519,7 @@ spaces is the identity in exactly two ways, which differ by the parity
 See more: dhjnppry-classification-fusion-2 p.9
 See more: standard textbooks
 Convention: a monoidal automorphism of the identity of `E` acts on central actions of `E` by precomposition, and so on the category of linear Gray categories with one as a natural involution of the identity functor. -/
-def twist (θ : MonoidalInvolution E) : IdInvolution (CentralCat.{w, u} k ι E) where
+def twist (θ : Parity E) : IdInvolution (CentralCat.{w, u} k ι E) where
   app := Hom.twist θ
   naturality {X Y} f :=
     Hom.ext' ((Category.comp_id _).trans (Category.id_comp _).symm) fun i e => by
@@ -536,7 +536,7 @@ def twist (θ : MonoidalInvolution E) : IdInvolution (CentralCat.{w, u} k ι E) 
     change (X.central.fn i).map (θ.natIso.hom.app e) ≫
       (X.central.fn i).map (θ.natIso.hom.app e) = 𝟙 _
     rw [← Functor.map_comp]
-    exact (congrArg _ (θ.toIdInvolution.square e)).trans ((X.central.fn i).map_id e)
+    exact (congrArg _ (θ.square e)).trans ((X.central.fn i).map_id e)
 
 /-- The functor on endomorphisms of a unit induced by a composite morphism is the composite. -/
 theorem endMap_comp_eq {X Y Z : CentralCat.{w, u} k ι E} (f : X ⟶ Y) (g : Y ⟶ Z) (i : ι) :

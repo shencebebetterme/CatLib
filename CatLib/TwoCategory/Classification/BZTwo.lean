@@ -83,22 +83,16 @@ noncomputable def pow (z : ParityGroup.{max u v}) (X : C) : X ⟶ X :=
   if z = 1 then 𝟙 X else θ.app X
 
 @[simp]
-theorem pow_one (X : C) : θ.pow 1 X = 𝟙 X := if_pos rfl
+theorem pow_one (X : C) : θ.pow 1 X = 𝟙 X := ite_eq_left rfl
 
 theorem pow_mul (a b : ParityGroup.{max u v}) (X : C) : θ.pow (a * b) X = θ.pow b X ≫ θ.pow a X := by
-  have h : ∀ z : Multiplicative (ZMod 2), z = 1 ∨ z = Multiplicative.ofAdd 1 := by
-    unfold Multiplicative; decide
-  have hne : (ULift.up (Multiplicative.ofAdd (1 : ZMod 2)) : ParityGroup.{max u v}) ≠ 1 := fun h' =>
-    absurd (congrArg ULift.down h') (by decide)
-  obtain ⟨a⟩ := a
-  obtain ⟨b⟩ := b
-  rcases h a with rfl | rfl <;> rcases h b with rfl | rfl
-  · rw [show (ULift.up 1 : ParityGroup.{max u v}) = 1 from rfl]; simp
-  · rw [show (ULift.up 1 : ParityGroup.{max u v}) = 1 from rfl]; simp
-  · rw [show (ULift.up 1 : ParityGroup.{max u v}) = 1 from rfl]; simp
-  · rw [show (ULift.up (Multiplicative.ofAdd (1 : ZMod 2)) : ParityGroup.{max u v}) *
-        ULift.up (Multiplicative.ofAdd 1) = 1 from ULift.ext (by decide)]
-    simp [pow, hne, θ.square]
+  let f := ParityGroup.lift.{max u v} (End.of (θ.app X)) (congrArg End.of (θ.square X))
+  have h (z : ParityGroup.{max u v}) : θ.pow z X = (f z).asHom := by
+    change (if z = 1 then 𝟙 X else θ.app X) =
+      (if z = 1 then (1 : End X) else End.of (θ.app X)).asHom
+    split <;> rfl
+  rw [h, h, h, map_mul]
+  rfl
 
 @[reassoc]
 theorem pow_naturality (z : ParityGroup.{max u v}) {X Y : C} (f : X ⟶ Y) :

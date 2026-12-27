@@ -45,12 +45,8 @@ theorem map_braiding_of_superBraiding {hu : u ∈ Subgroup.center G} {hv : v ∈
       FDRep.superBraiding v hv (F.obj X) (F.obj Y) ≫ μ F Y X)
     (hp : ∀ X, F.map (FDRep.parity u hu X) = FDRep.parity v hv (F.obj X)) (X Y : FDRep k G) :
     μ F X Y ≫ F.map (β_ X Y).hom = (β_ (F.obj X) (F.obj Y)).hom ≫ μ F Y X := by
-  have h1 : ∀ {K : Type w} [Group K] (w : K) (hw : w ∈ Subgroup.center K) (X Y : FDRep k K),
-      FDRep.superBraiding w hw X Y =
-        signTwist k (FDRep.parity w hw X) (FDRep.parity w hw Y) ≫ (β_ X Y).hom :=
-    fun w hw X Y => (Linear.smul_comp _ _ _ _ _ _).symm
   have h2 := hF X Y
-  rw [h1, h1, F.map_comp, ← Category.assoc, μ_comp_map_signTwist, hp, hp, Category.assoc,
+  rw [FDRep.superBraiding_eq_signTwist, FDRep.superBraiding_eq_signTwist, F.map_comp, ← Category.assoc, μ_comp_map_signTwist, hp, hp, Category.assoc,
     Category.assoc] at h2
   have h3 : signTwist k (FDRep.parity v hv (F.obj X)) (FDRep.parity v hv (F.obj Y)) ≫
       signTwist k (FDRep.parity v hv (F.obj X)) (FDRep.parity v hv (F.obj Y)) = 𝟙 _ := by

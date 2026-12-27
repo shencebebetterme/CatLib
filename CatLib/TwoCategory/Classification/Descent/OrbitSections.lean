@@ -248,15 +248,15 @@ theorem cross_parity {X : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)} {Φ Ψ 
         cross X.toGrayCat ((X.central.fn 0).obj s) m =
       right n (tensorRight X.toGrayCat (Ψ.functor.obj 0 0 x) (cell (compatIso Ψ 0 s).hom)) *
         cross X.toGrayCat ((X.central.fn 0).obj s) n *
-          left n (cell ((centralAct X y).map ((parity k).toIdInvolution.app s))) := by
+          left n (cell ((centralAct X y).map ((parity k).app s))) := by
   subst hΦ hΨ
   obtain rfl : m = n := GrayCategories.dom_eq h
-  let η := (X.central.fn 0).map ((parity k).toIdInvolution.app s)
+  let η := (X.central.fn 0).map ((parity k).app s)
   have h₁ : cell (compatIso ((CentralCat.twist (parity k)).app X) 0 s).hom =
       cell (compatIso (𝟙 X) 0 s).hom * cell η :=
     (congrArg cell (CentralCat.Hom.twist_app _ X 0 s)).trans
       ((one_mul _).symm.trans (congrArg (· * _) (cell_compatIso_id X 0 s).symm))
-  have h₂ : cell ((centralAct X y).map ((parity k).toIdInvolution.app s)) =
+  have h₂ : cell ((centralAct X y).map ((parity k).app s)) =
     tensorRight X.toGrayCat y (cell η) := cell_actRight _ _ _
   rw [h₂]
   exact (congrArg (fun c => right m (tensorRight X.toGrayCat x c) * _) h₁).trans
@@ -273,7 +273,7 @@ noncomputable def orbitTurn (N : upstairs P D hD x ⟶ upstairs P D hD y) : N �
 
 theorem orbitTurn_act (s : (VecG.superVec k)) :
     orbitTurn P D hD ((centralAct (superSections P D) (upstairs P D hD y)).obj s) =
-      (centralAct (superSections P D) (upstairs P D hD y)).map ((parity k).toIdInvolution.app s) :=
+      (centralAct (superSections P D) (upstairs P D hD y)).map ((parity k).app s) :=
   over_map_injective (F := superFamily P D) (faithful_superFamily P D) fun p => by
     let N := (centralAct (superSections P D) (upstairs P D hD y)).obj s
     have h := cell_turn (D := (centralDiagram (orbitFamily P D hD)
@@ -286,7 +286,7 @@ theorem orbitTurn_act (s : (VecG.superVec k)) :
     have h₁ (u : p ⟶ p) := cell_overSquare_centralAct (F := superFamily P D)
       (faithful_superFamily P D) (x := upstairs P D hD y) u s
     have h₂ := cell_map_centralAct (F := superFamily P D) (faithful_superFamily P D)
-      (upstairs P D hD y) ((parity k).toIdInvolution.app s) p
+      (upstairs P D hD y) ((parity k).app s) p
     have h₃ : arr (overStep (F := superFamily P D) (faithful_superFamily P D) (P.parity.app p)
         (upstairs P D hD y)) = arr (overStep (F := superFamily P D) (faithful_superFamily P D)
           (𝟙 p) (upstairs P D hD y)) :=

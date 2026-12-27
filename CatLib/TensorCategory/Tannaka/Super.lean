@@ -5,7 +5,7 @@ Created: 2026-12-10 23:42:00 +08:00
 -/
 module
 
-public import CatLib.TensorCategory.Tannaka.Koszul
+public import CatLib.Models.FiniteGroupRepresentations.Parity
 public import CatLib.TensorCategory.Tannaka.Reconstruction
 
 /-! # Super fiber functors and representations of a group with parity
@@ -27,25 +27,6 @@ open CategoryTheory MonoidalCategory Functor.LaxMonoidal
 set_option backward.isDefEq.respectTransparency false
 
 universe w u v
-
-/-- A central element `u` with `u² = 1` gives parity `X ↦ ρ_X(u)`
-on the category of group actions in any monoidal category. -/
-def groupParity (V : Type*) [Category* V] [MonoidalCategory V] {G : Type*} [Group G]
-    (u : G) (hu : ∀ g, g * u = u * g) (sq : u * u = 1) : Parity (Action V G) where
-  app X := ⟨(X.ρ u).asHom, fun g => by
-    have e := congrArg X.ρ (hu g).symm
-    rw [map_mul, map_mul] at e
-    exact congrArg End.asHom e⟩
-  natural f := Action.hom_ext _ _ (f.comm u).symm
-  square X := Action.hom_ext _ _ (congrArg End.asHom (show X.ρ u * X.ρ u = 1 by
-    rw [← map_mul, sq, map_one]))
-  tensor X Y := Action.hom_ext _ _ rfl
-
-/-- The symmetry on `Repₖ(G,u)`, with parity `ρ(u)` on every representation. -/
-@[instance_reducible] def representationSymmetry (k : Type w) [Field k] [NeZero (2 : k)]
-    {G : Type w} [Group G] (u : G) (hu : ∀ g, g * u = u * g) (sq : u * u = 1) :
-    SymmetricCategory (FDRep k G) :=
-  (groupParity (FGModuleCat k) u hu sq).koszul k
 
 variable {k : Type w} [Field k] {C : Type u} [Category.{v} C] [Abelian C] [Linear k C]
   [MonoidalCategory C] [BraidedCategory C] {F : C ⥤ ModuleCat.{w} k} [F.Monoidal]

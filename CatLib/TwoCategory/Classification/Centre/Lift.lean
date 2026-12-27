@@ -84,7 +84,7 @@ noncomputable def centralLiftInclusion : 𝟭 (CentralCat.{w, u} k ι E) ⟶ cen
   naturality _ _ Φ := (toPushed_liftMap η hη Φ).symm
 
 /-- The lift carries twists to twists. -/
-theorem centralLift_map_twist (θ : MonoidalInvolution E) (X : CentralCat.{w, u} k ι E) :
+theorem centralLift_map_twist (θ : Parity E) (X : CentralCat.{w, u} k ι E) :
     (centralLift η hη).map ((CentralCat.twist θ).app X) =
       (CentralCat.twist θ).app ((centralLift η hη).obj X) :=
   hom_ext_of_comp (η := toPushed X (hη _)) (F.map_id _)

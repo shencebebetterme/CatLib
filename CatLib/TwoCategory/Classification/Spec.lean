@@ -86,13 +86,13 @@ def parityAction : IdInvolution (SuperFiberFunctor k E) where
         dsimp only [Iso.trans_hom, Iso.symm_hom, Functor.isoWhiskerLeft_hom]
         infer_instance }
   naturality {F G} f := Hom.ext (Iso.ext (NatTrans.ext (funext fun e => by
-    change f.iso.hom.app e ≫ 𝟙 _ ≫ (parity k).toIdInvolution.app _ ≫ 𝟙 _ =
-      (𝟙 _ ≫ (parity k).toIdInvolution.app _ ≫ 𝟙 _) ≫ f.iso.hom.app e
-    simp [(parity k).toIdInvolution.naturality (f.iso.hom.app e)])))
+    change f.iso.hom.app e ≫ 𝟙 _ ≫ (parity k).app _ ≫ 𝟙 _ =
+      (𝟙 _ ≫ (parity k).app _ ≫ 𝟙 _) ≫ f.iso.hom.app e
+    simp [(parity k).natural (f.iso.hom.app e)])))
   square F := Hom.ext (Iso.ext (NatTrans.ext (funext fun e => by
-    change (𝟙 _ ≫ (parity k).toIdInvolution.app _ ≫ 𝟙 _) ≫
-      𝟙 _ ≫ (parity k).toIdInvolution.app _ ≫ 𝟙 _ = 𝟙 _
-    simp [(parity k).toIdInvolution.square])))
+    change (𝟙 _ ≫ (parity k).app _ ≫ 𝟙 _) ≫
+      𝟙 _ ≫ (parity k).app _ ≫ 𝟙 _ = 𝟙 _
+    simp [(parity k).square])))
 
 variable {E' : Type u'} [Category.{v'} E'] [Preadditive E'] [Linear k E'] [MonoidalCategory E']
   [BraidedCategory E'] (π : E ⥤ E') [π.Braided] [π.Additive] [π.Linear k]

@@ -52,7 +52,7 @@ theorem signHom_one (X : (VecG.superVec k)) : signHom k 1 X = 𝟙 X :=
   (parity k).toIdInvolution.pow_one X
 
 theorem signHom_neg (X : (VecG.superVec k)) :
-    signHom k (Multiplicative.ofAdd 1) X = (parity k).toIdInvolution.app X :=
+    signHom k (Multiplicative.ofAdd 1) X = (parity k).app X :=
   if_neg fun h => absurd (congrArg ULift.down h) (by decide)
 
 theorem signHom_comp (s t : Multiplicative (ZMod 2)) (X : (VecG.superVec k)) :
@@ -179,6 +179,6 @@ theorem relabelHom_parity (l : L) : relabelHom k id (fun _ => Multiplicative.ofA
   refine Eq.trans ?_ (congrArg InducedCategory.Hom.hom
     (SVectNondegenerate.twist_app (labelled k l) e)).symm
   refine (signHom_neg k _).trans (((Iso.inv_comp_eq _).2 ?_).symm)
-  exact ((parity k).toIdInvolution.naturality _).symm
+  exact ((parity k).natural _).symm
 
 end CatLib.HigherCategory.MultifusionClassification

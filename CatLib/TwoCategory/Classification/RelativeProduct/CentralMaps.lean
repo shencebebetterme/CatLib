@@ -180,7 +180,7 @@ theorem liesOver_id : LiesOver (𝟙 (⟨relativeProduct X D, productCentral X J
     rfl (cell_compatIso_id (⟨D.toGrayCat, J⟩ : CentralCat.{w, u} k ι B) i s).symm
 
 omit [AdmitsMultifusion k E'] in
-theorem liesOver_twist (θ : MonoidalInvolution B) :
+theorem liesOver_twist (θ : Parity B) :
     LiesOver ((CentralCat.twist θ).app
         (⟨relativeProduct X D, productCentral X J⟩ : CentralCat.{w, u} k ι B))
       ((CentralCat.twist θ).app (⟨D.toGrayCat, J⟩ : CentralCat.{w, u} k ι B)) := fun i s =>

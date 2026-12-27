@@ -43,7 +43,7 @@ theorem exists_point [IsAlgClosed k] [CharZero k] [AdmitsMultifusion k E] [Simpl
       (∀ t' : SuperFiberFunctor k E, t'.functor.map (R.r ≫ R.i) ≠ 0 → Nonempty (t ⟶ t')) ∧
       (∀ {X Y : E} (f : X ⟶ Y), t.functor.map f = 0 → ComponentCenter.act R X ≫ f = 0) ∧
       ∃ (G : Type v) (_ : Group G) (g₀ : G) (a : Equivariantization t.functor G g₀
-        fun V => (CatLib.TwoCategory.parity k).toIdInvolution.app V),
+        fun V => (CatLib.TwoCategory.parity k).app V),
           ∀ σ : t ⟶ t, ∃ g, ∀ X, σ.iso.hom.app X = a.act g X := by
   obtain ⟨G, _, _, u, hu, hu2, Q, _, _, _, _, _, hQ⟩ := exists_functor_super R k
   obtain ⟨s⟩ := nonempty_superFiberFunctor k u

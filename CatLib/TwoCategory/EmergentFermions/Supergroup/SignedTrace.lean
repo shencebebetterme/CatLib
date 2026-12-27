@@ -127,7 +127,7 @@ theorem coevaluation_superBraiding [NeZero (2 : k)] (hu2 : u * u = 1) {X Y : FDR
     simp only [Preadditive.comp_add, Preadditive.comp_sub, Category.comp_id, e1, e2, hf,
       comp_whiskerRight, two_smul]
     abel
-  rw [FDRep.superBraiding, Linear.comp_smul, Linear.comp_smul, ← Category.assoc (f ▷ Y),
+  rw [FDRep.superBraiding_eq_smul, Linear.comp_smul, Linear.comp_smul, ← Category.assoc (f ▷ Y),
     ← Category.assoc t, h2, Linear.smul_comp, smul_smul, inv_mul_cancel₀ (two_ne_zero (α := k)),
     one_smul, Category.assoc]
 

@@ -50,14 +50,11 @@ theorem exists_equivalence_signTwist (F : C ⥤ ModuleCat.{v} k) [F.Braided] [F.
   obtain ⟨G, _, _, u, hu, Φ, _, hu2, _, _, hΦ⟩ := exists_braided_equivalence F θ hθ
   refine ⟨G, inferInstance, inferInstance, u, hu, hu2, Φ.asEquivalence,
     inferInstanceAs Φ.Monoidal, inferInstanceAs (Φ.Linear k), fun X Y => ?_⟩
-  have h1 : FDRep.superBraiding u hu (Φ.obj X) (Φ.obj Y) =
-      signTwist k (FDRep.parity u hu (Φ.obj X)) (FDRep.parity u hu (Φ.obj Y)) ≫
-        (β_ (Φ.obj X) (Φ.obj Y)).hom := (Linear.smul_comp _ _ _ _ _ _).symm
   have : Φ.Additive := Functor.additive_of_preserves_binary_products Φ
   change Functor.LaxMonoidal.μ Φ X Y ≫ Φ.map _ =
     FDRep.superBraiding u hu (Φ.obj X) (Φ.obj Y) ≫ Functor.LaxMonoidal.μ Φ Y X
   rw [Φ.map_comp, ← Category.assoc, μ_comp_map_signTwist, hΦ, hΦ, Category.assoc,
-    Functor.LaxBraided.braided, h1, Category.assoc]
+    Functor.LaxBraided.braided, FDRep.superBraiding_eq_signTwist, Category.assoc]
 
 end Untwist
 

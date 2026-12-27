@@ -105,13 +105,13 @@ representations of finite groups preserve the underlying spaces and the parities
 theorem exists_superSpace : ∃ (W : (VecG.superVec k) ⥤ ModuleCat.{u} k) (_ : W.Monoidal), W.Faithful ∧
     (∀ X, Module.Finite k (W.obj X)) ∧
     (∀ {X Y : (VecG.superVec k)} (f : W.obj X ⟶ W.obj Y),
-      W.map ((CatLib.TwoCategory.parity k).toIdInvolution.app X) ≫ f =
-        f ≫ W.map ((CatLib.TwoCategory.parity k).toIdInvolution.app Y) → ∃ g, W.map g = f) ∧
+      W.map ((CatLib.TwoCategory.parity k).app X) ≫ f =
+        f ≫ W.map ((CatLib.TwoCategory.parity k).app Y) → ∃ g, W.map g = f) ∧
     ∀ {G : Type u} [Group G] [Finite G] {u : G} {hu : u ∈ Subgroup.center G} (_ : u * u = 1)
       (F : FDRep k G ⥤ (VecG.superVec k)) [F.Monoidal] [F.Additive] [F.Linear k]
       (_ : ∀ X Y, μ F X Y ≫ F.map (FDRep.superBraiding u hu X Y) =
         (β_ (F.obj X) (F.obj Y)).hom ≫ μ F Y X),
-      (∀ X, F.map (FDRep.parity u hu X) = (CatLib.TwoCategory.parity k).toIdInvolution.app (F.obj X)) ∧
+      (∀ X, F.map (FDRep.parity u hu X) = (CatLib.TwoCategory.parity k).app (F.obj X)) ∧
         ∃ κ : F ⋙ W ≅ space k G, NatTrans.IsMonoidal κ.hom := by
   let H := SuperVectorSpaces.ParityGroup.{u}
   let v : H := SuperVectorSpaces.generator

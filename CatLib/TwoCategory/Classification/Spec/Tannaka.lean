@@ -56,7 +56,7 @@ structure IsRepresentation (V : P.Obj ⥤ (VecG.superVec k)) : Prop where
   isIso {p q : P.Obj} (f : p ⟶ q) : IsIso (V.map f)
   /-- The parity acts by the parity. -/
   map_parity (p : P.Obj) :
-    V.map (P.parity.app p) = (CatLib.TwoCategory.parity k).toIdInvolution.app (V.obj p)
+    V.map (P.parity.app p) = (CatLib.TwoCategory.parity k).app (V.obj p)
 
 variable [AdmitsMultifusion k E] [IsAlgClosed k] [CharZero k]
 
@@ -82,11 +82,11 @@ theorem exists_evaluation_iso {V : P.Obj ⥤ (VecG.superVec k)} (hV : P.IsRepres
     have := (P.contracts t).isConnected
     obtain ⟨x⟩ : Nonempty (CostructuredArrow P.fiber t) := inferInstance
     rw [← cancel_epi (W.map x.hom), ← W.map_comp, SuperFiberFunctor.parityAction.naturality,
-      W.map_comp, (CatLib.TwoCategory.parity k).toIdInvolution.naturality, ← P.fiber_parity]
+      W.map_comp, (CatLib.TwoCategory.parity k).natural, ← P.fiber_parity]
     refine congrArg (· ≫ W.map x.hom) ((cancel_epi (i.hom.app x.left)).1 ?_)
     refine (i.hom.naturality (P.parity.app x.left)).symm.trans ?_
     rw [hV.map_parity]
-    exact ((CatLib.TwoCategory.parity k).toIdInvolution.naturality (i.hom.app x.left)).symm
+    exact ((CatLib.TwoCategory.parity k).natural (i.hom.app x.left)).symm
   exact ⟨X, ⟨Functor.isoWhiskerLeft P.fiber j ≪≫ i.symm⟩⟩
 
 end CatLib.HigherCategory.MultifusionClassification.FreeModel

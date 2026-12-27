@@ -41,7 +41,7 @@ theorem restrictOver_twist_comp (t : SuperFiberFunctor k E)
     refine ((X.central.fn i).map_comp _ _).symm.trans ?_
     refine (congrArg (X.central.fn i).map ?_).trans ((X.central.fn i).map_id _)
     refine (congrArg (_ ≫ ·) ((Category.id_comp _).trans (Category.comp_id _))).trans ?_
-    exact (parity k).toIdInvolution.square (t.functor.obj e))
+    exact (parity k).square (t.functor.obj e))
 
 /-- The parity acts trivially on the restrictions of an equivariant family. -/
 theorem restrictFamily_map_parity (P : FreeModel k E) (D : P.Obj ⥤ SuperMultifusion k) (p : P.Obj)

@@ -62,7 +62,7 @@ open MonoidalCategory
 
 /-- The odd line has parity `-1`. -/
 theorem parity_fermionLine (k : Type w) [Field k] :
-    (parity k).toIdInvolution.app (VecG.fermionLine k) =
+    (parity k).app (VecG.fermionLine k) =
       (-1 : k) • 𝟙 (VecG.fermionLine k) :=
   (VecG.parityMap_odd k).trans (neg_one_smul k _).symm
 

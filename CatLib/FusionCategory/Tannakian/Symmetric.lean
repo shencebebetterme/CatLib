@@ -3,6 +3,8 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.SignTwist
+public import CatLib.Models.FiniteGroupRepresentations.Parity
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.RepresentationTheory.FDRep
 public import Mathlib.Tactic.Module
@@ -12,7 +14,7 @@ public import Mathlib.Tactic.Module
 
 universe w v u
 
-open CategoryTheory
+open CategoryTheory CatLib
 open MonoidalCategory TensorProduct
 
 namespace FDRep
@@ -21,23 +23,29 @@ variable {k : Type w} [Field k]
 variable {G : Type w} [Group G] {u : G}
 
 /-- A central element acts on each representation by an equivariant map. -/
-def parity (z : G) (hz : z ∈ Subgroup.center G)
-    (M : FDRep k G) : M ⟶ M where
-  hom := (Action.ρ M z).asHom
-  comm g := by
-    have swap : Commute z g := (Subgroup.mem_center_iff.mp hz g).symm
-    have acts := (swap.map (Action.ρ M)).eq
-    exact congrArg End.asHom acts
+abbrev parity (z : G) (hz : z ∈ Subgroup.center G)
+    (M : FDRep k G) : M ⟶ M :=
+  (Tannaka.centralAction (FGModuleCat k) z (Subgroup.mem_center_iff.mp hz)).hom.app M
 
 /-- The flip of tensor factors with a sign `-1` where both factors are negated by the central
 element. The formula divides by `2`, so it is the zero map if `2 = 0` in the field. -/
 noncomputable def superBraiding (z : G) (hz : z ∈ Subgroup.center G)
     (M N : FDRep k G) : M ⊗ N ⟶ N ⊗ M :=
-  (2 : k)⁻¹ •
-    ((𝟙 (M ⊗ N) + parity z hz M ▷ N
-        + M ◁ parity z hz N
-        - parity z hz M ▷ N ≫ M ◁ parity z hz N) ≫
-      (β_ M N).hom)
+  Parity.sign k (parity z hz M) (parity z hz N) ≫ (β_ M N).hom
+
+/-- Expand the projectors into the commuting parity involutions. -/
+theorem superBraiding_eq_signTwist (z : G) (hz : z ∈ Subgroup.center G) (M N : FDRep k G) :
+    superBraiding z hz M N =
+      TensorCategory.signTwist k (parity z hz M) (parity z hz N) ≫ (β_ M N).hom := by
+  rw [superBraiding, TensorCategory.parity_sign_eq_signTwist]
+
+/-- Polynomial form of the crossing, also valid in characteristic two. -/
+theorem superBraiding_eq_smul (z : G) (hz : z ∈ Subgroup.center G) (M N : FDRep k G) :
+    superBraiding z hz M N = (2 : k)⁻¹ •
+      ((𝟙 (M ⊗ N) + parity z hz M ▷ N + M ◁ parity z hz N -
+        parity z hz M ▷ N ≫ M ◁ parity z hz N) ≫ (β_ M N).hom) := by
+  rw [superBraiding_eq_signTwist]
+  exact Linear.smul_comp _ _ _ _ _ _
 
 section Grading
 
@@ -59,6 +67,7 @@ theorem superBraiding_pure (hz : z ∈ Subgroup.center G)
     (M N : FDRep k G) (m : M) (n : N) :
     (superBraiding z hz M N).hom.hom.hom (m ⊗ₜ[k] n) =
       n ⊗ₜ evenPart z M m + N.ρ z n ⊗ₜ oddPart z M m := by
+  rw [superBraiding_eq_smul]
   change (2 : k)⁻¹ • (β_ M N).hom.hom.hom (m ⊗ₜ n + M.ρ z m ⊗ₜ n +
     m ⊗ₜ N.ρ z n - M.ρ z m ⊗ₜ N.ρ z n) = _
   rw [map_sub]
@@ -155,13 +164,8 @@ theorem superBraiding_comp (zz : z ^ 2 = 1) (M : FDRep k G) [NeZero (2 : k)]
     (hz : z ∈ Subgroup.center G) (N : FDRep k G) :
     superBraiding z hz M N ≫ superBraiding z hz N M =
       𝟙 (M ⊗ N) := by
-  refine ext_pure fun m n => ?_
-  obtain ⟨stays, flips⟩ := rho_part zz M m
-  obtain ⟨even_n, odd_n⟩ := part_rho zz N n
-  rw [comp_eval, id_eval, superBraiding_pure, map_add]
-  rw [superBraiding_pure, superBraiding_pure, stays, flips, even_n, odd_n]
-  rw [neg_tmul, tmul_neg, neg_neg, ← tmul_add, ← tmul_add]
-  rw [part_add (u := z) N n, ← add_tmul, part_add (u := z) M m]
+  exact (Tannaka.groupParity (FGModuleCat k) z (Subgroup.mem_center_iff.mp hz)
+    ((pow_two z).symm.trans zz)).cross_square k M N
 
 /-- The first hexagon: moving `M` past `N ⊗ P` is moving it past `N`, then past `P`. -/
 theorem superBraiding_tensor (zz : z ^ 2 = 1) (M : FDRep k G) [NeZero (2 : k)]
@@ -169,37 +173,16 @@ theorem superBraiding_tensor (zz : z ^ 2 = 1) (M : FDRep k G) [NeZero (2 : k)]
     (α_ M N P).hom ≫
         superBraiding z hz M (N ⊗ P) ≫ (α_ N P M).hom =
       superBraiding z hz M N ▷ P ≫
-        (α_ N M P).hom ≫ N ◁ superBraiding z hz M P := by
-  ext : 2
-  refine TensorProduct.ext_threefold fun m n p => ?_
-  change (α_ N P M).hom.hom.hom.hom ((superBraiding z hz M (N ⊗ P)).hom.hom.hom
-      (m ⊗ₜ (n ⊗ₜ p))) =
-    (N ◁ superBraiding z hz M P).hom.hom.hom ((α_ N M P).hom.hom.hom.hom
-      ((superBraiding z hz M N).hom.hom.hom (m ⊗ₜ n) ⊗ₜ p))
-  -- Evaluate the outer flip on the left-hand side, and the inner one on the right-hand side.
-  refine ((congrArg _
-    (superBraiding_pure hz M (N ⊗ P) m (n ⊗ₜ p))).trans (map_add
-      (α_ N P M).hom.hom.hom.hom _ _)).trans ?_
-  refine Eq.trans ?_ (congrArg
-    (fun t => (N ◁ superBraiding z hz M P).hom.hom.hom ((α_ N M P).hom.hom.hom.hom (t ⊗ₜ p)))
-    (superBraiding_pure hz M N m n)).symm
-  rw [add_tmul]
-  rw [map_add, map_add]
-  change n ⊗ₜ (p ⊗ₜ evenPart z M m) +
-      N.ρ z n ⊗ₜ (P.ρ z p ⊗ₜ oddPart z M m) =
-    n ⊗ₜ (superBraiding z hz M P).hom.hom.hom (evenPart z M m ⊗ₜ p) +
-      N.ρ z n ⊗ₜ (superBraiding z hz M P).hom.hom.hom (oddPart z M m ⊗ₜ p)
-  -- The flips that remain act on purely even or purely odd vectors.
-  obtain ⟨⟨even_even, odd_even⟩, even_odd, odd_odd⟩ := part_idem zz M m
-  rw [superBraiding_pure, superBraiding_pure, even_even, odd_even, even_odd, odd_odd]
-  rw [tmul_zero, tmul_zero, add_zero, zero_add]
+        (α_ N M P).hom ≫ N ◁ superBraiding z hz M P :=
+  (Tannaka.groupParity (FGModuleCat k) z (Subgroup.mem_center_iff.mp hz)
+    ((pow_two z).symm.trans zz)).cross_hexagon k M N P
 
 /-- The signed flip as an isomorphism. -/
 noncomputable def superFlip (zz : z ^ 2 = 1) (M : FDRep k G) [NeZero (2 : k)]
     (hz : z ∈ Subgroup.center G) (N : FDRep k G) :
     M ⊗ N ≅ N ⊗ M :=
-  ⟨superBraiding z hz M N, superBraiding z hz N M,
-    superBraiding_comp zz M hz N, superBraiding_comp zz N hz M⟩
+  (Tannaka.representationSymmetry k z (Subgroup.mem_center_iff.mp hz)
+    ((pow_two z).symm.trans zz)).braiding M N
 
 /-- The second hexagon, obtained by inverting the first one for `P` and `M ⊗ N`. -/
 theorem tensor_superBraiding (zz : z ^ 2 = 1) (M : FDRep k G) [NeZero (2 : k)]
@@ -207,15 +190,9 @@ theorem tensor_superBraiding (zz : z ^ 2 = 1) (M : FDRep k G) [NeZero (2 : k)]
     (α_ M N P).inv ≫
         superBraiding z hz (M ⊗ N) P ≫ (α_ P M N).inv =
       M ◁ superBraiding z hz N P ≫
-        (α_ M P N).inv ≫ superBraiding z hz M P ▷ N := by
-  have forward :
-      α_ P M N ≪≫ superFlip zz P hz (M ⊗ N) ≪≫ α_ M N P =
-        whiskerRightIso (superFlip zz P hz M) N ≪≫
-          α_ M P N ≪≫ whiskerLeftIso M (superFlip zz P hz N) := by
-    refine Iso.ext ?_
-    exact superBraiding_tensor zz P hz M N
-  have backward := congrArg Iso.inv forward
-  simpa [superFlip] using backward
+        (α_ M P N).inv ≫ superBraiding z hz M P ▷ N :=
+  (Tannaka.representationSymmetry k z (Subgroup.mem_center_iff.mp hz)
+    ((pow_two z).symm.trans zz)).hexagon_reverse M N P
 
 end Grading
 
@@ -245,32 +222,9 @@ variable [zz : Fact (u ^ 2 = 1)]
 
 /-- The signed flip makes `Rep(G, u)` a symmetric category. -/
 noncomputable instance instSymmetricCategory :
-    SymmetricCategory (Super k G u) where
-  braiding M N := superFlip zz.out M hz.out N
-  braiding_naturality_right (M N P : FDRep k G) (p : N ⟶ P) := by
-    change M ◁ p ≫ superBraiding u hz.out M P =
-      superBraiding u hz.out M N ≫ p ▷ M
-    refine ext_pure fun m n => ?_
-    have equivariant : p.hom.hom.hom (N.ρ u n) = P.ρ u (p.hom.hom.hom n) :=
-      congr($(p.comm u).hom.hom n)
-    rw [comp_eval, comp_eval]
-    rw [superBraiding_pure, map_add]
-    refine (superBraiding_pure hz.out M P m (p.hom.hom.hom n)).trans ?_
-    rw [← equivariant]
-    rfl
-  braiding_naturality_left {M N : FDRep k G} (p : M ⟶ N) (P : FDRep k G) := by
-    change p ▷ P ≫ superBraiding u hz.out N P =
-      superBraiding u hz.out M P ≫ P ◁ p
-    refine ext_pure fun m n => ?_
-    obtain ⟨on_even, on_odd⟩ := part_natural (z := u) p m
-    rw [comp_eval, comp_eval]
-    rw [superBraiding_pure, map_add]
-    refine (superBraiding_pure hz.out N P (p.hom.hom.hom m) n).trans ?_
-    rw [← on_even, ← on_odd]
-    rfl
-  hexagon_forward M N P := superBraiding_tensor zz.out M hz.out N P
-  hexagon_reverse M N P := tensor_superBraiding zz.out M hz.out N P
-  symmetry M N := superBraiding_comp zz.out M hz.out N
+    SymmetricCategory (Super k G u) :=
+  Tannaka.representationSymmetry k u (Subgroup.mem_center_iff.mp hz.out)
+    ((pow_two u).symm.trans zz.out)
 
 end Super
 

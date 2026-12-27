@@ -90,7 +90,7 @@ theorem relabel_comp (Φ : X ⟶ (reindex f).obj Y) (Ψ : Y ⟶ (reindex g).obj 
     exact (classes_unit Y.part _).symm.trans (cell_compatIso_relabel Φ i e).symm
 
 /-- The corners respect the twists by monoidal involutions. -/
-theorem corners_map_twist (θ : MonoidalInvolution E) (Φ : X ⟶ X)
+theorem corners_map_twist (θ : Parity E) (Φ : X ⟶ X)
     (h : Φ.1 = (CentralCat.twist θ).app X.toCentralCat) :
     corners.map Φ = (CentralCat.twist θ).app (corners.obj X) := by
   obtain ⟨Φ, hΦ⟩ := Φ

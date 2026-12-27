@@ -41,16 +41,16 @@ variable (k : Type u) [Field k]
 
 /-- The parity of super vector spaces is `-1` on the odd line. -/
 theorem isParity_superVec :
-    IsParity fun V : (VecG.superVec k) => (CatLib.TwoCategory.parity k).toIdInvolution.app V where
-  natural f := (CatLib.TwoCategory.parity k).toIdInvolution.naturality f
+    IsParity fun V : (VecG.superVec k) => (CatLib.TwoCategory.parity k).app V where
+  natural f := (CatLib.TwoCategory.parity k).natural f
   unit := (CatLib.TwoCategory.parity k).unit
   simple V _ hV := by
     obtain ⟨⟨i⟩⟩ | ⟨⟨i⟩⟩ := VecG.iso_unit_or_fermionLine_of_simple V
     · exact hV.elim i
-    · have h1 : (CatLib.TwoCategory.parity k).toIdInvolution.app (VecG.fermionLine k) = -𝟙 _ :=
+    · have h1 : (CatLib.TwoCategory.parity k).app (VecG.fermionLine k) = -𝟙 _ :=
         VecG.parityMap_odd k
       rw [← cancel_mono i.hom]
-      refine ((CatLib.TwoCategory.parity k).toIdInvolution.naturality i.hom).symm.trans ?_
+      refine ((CatLib.TwoCategory.parity k).natural i.hom).symm.trans ?_
       rw [h1]
       simp
 
@@ -61,12 +61,7 @@ variable [CharZero k]
 /-- On the representation model the signed flip is exactly the Koszul braiding. -/
 theorem superBraiding_generator (hv : generator.{u} ∈ Subgroup.center ParityGroup)
     (X Y : SVec k) :
-    FDRep.superBraiding generator hv (k := k) X Y = (β_ X Y).hom := by
-  have h (X Y : FDRep k ParityGroup.{u}) : FDRep.superBraiding generator hv (k := k) X Y =
-      Parity.sign k (FDRep.parity generator hv X) (FDRep.parity generator hv Y) ≫
-        (β_ (X : FDRep k ParityGroup.{u}) (Y : FDRep k ParityGroup.{u})).hom :=
-    by rw [parity_sign_eq_signTwist]; exact (Linear.smul_comp _ _ _ _ _ _).symm
-  exact h X Y
+    FDRep.superBraiding generator hv (k := k) X Y = (β_ X Y).hom := rfl
 
 /-- The coordinate equivalence identifies the chosen parity generator and its
 signed braiding. This also specifies the equivalence without any reconstruction
@@ -78,7 +73,7 @@ theorem superVec_equivalence :
     ∃ (_ : e.functor.Monoidal), e.functor.Linear k ∧
       (∀ X Y, μ e.functor X Y ≫ e.functor.map (β_ X Y).hom =
         FDRep.superBraiding generator hv (e.functor.obj X) (e.functor.obj Y) ≫ μ e.functor Y X) ∧
-      ∀ X, e.functor.map ((CatLib.TwoCategory.parity k).toIdInvolution.app X) =
+      ∀ X, e.functor.map ((CatLib.TwoCategory.parity k).app X) =
         FDRep.parity generator hv (e.functor.obj X) := by
   let F := (VecG.sVecEquivalence k).equiv.functor
   refine ⟨inferInstanceAs F.Monoidal, inferInstanceAs (F.Linear k), fun X Y => ?_,

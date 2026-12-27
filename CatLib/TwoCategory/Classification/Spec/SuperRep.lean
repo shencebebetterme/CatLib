@@ -38,46 +38,27 @@ variable (k u) in
 omit [IsAlgClosed k] in
 /-- The representations of a group with a signed flip have a super fibre functor. -/
 theorem nonempty_superFiberFunctor : Nonempty (SuperFiberFunctor k (FDRep.Super k G u)) := by
-  classical
-  let H := SuperVectorSpaces.ParityGroup.{u}
-  let v : H := SuperVectorSpaces.generator
-  have hv : v ∈ Subgroup.center H := Subgroup.mem_center_iff.mpr fun _ => mul_comm _ _
-  have hv2 : v * v = 1 := SuperVectorSpaces.generator_sq
-  have hH : ∀ h : H, h = 1 ∨ h = v := SuperVectorSpaces.eq_one_or_generator
-  let e : VecG.superVec k ≌ FDRep k H := (VecG.sVecEquivalence k).equiv
-  have h1 : v ≠ 1 := SuperVectorSpaces.generator_ne_one
-  obtain ⟨hMon, hl, he, -⟩ := superVec_equivalence k
-  have : Fact (v ∈ Subgroup.center H) := ⟨hv⟩
-  have : Fact (v ^ 2 = 1) := ⟨(pow_two v).trans hv2⟩
-  let E : (VecG.superVec k) ≌ FDRep.Super k H v := e
-  let _ : E.functor.Braided := { toMonoidal := hMon, braided := he }
-  let _ := CatLib.inverseBraided E
-  have hu' : u * u = 1 := (pow_two u).symm.trans hu2.out
-  let f : H →* G := MonoidHom.mk' (fun h => if h = 1 then 1 else u) fun a b => by
-    obtain rfl | rfl := hH a <;> obtain rfl | rfl := hH b <;> simp [h1, hv2, hu']
-  have hf : f v = u := by change (if v = 1 then 1 else u) = u; exact ite_eq_right h1
-  let R : FDRep.Super k G u ⥤ FDRep.Super k H v := Action.res (FGModuleCat k) f
+  let f := SuperVectorSpaces.ParityGroup.lift.{u} u ((pow_two u).symm.trans hu2.out)
+  have hf : f SuperVectorSpaces.generator = u :=
+    SuperVectorSpaces.ParityGroup.lift_generator _ _
+  let R : FDRep.Super k G u ⥤ SVec k := Action.res (FGModuleCat k) f
   let _ : R.Monoidal := Checks.RepNilpotent.resMonoidal (FGModuleCat k) f
   let _ : R.Braided :=
     { braided := fun X Y => by
         let F (a : X.V ⟶ X.V) (b : Y.V ⟶ Y.V) : X.V ⊗ Y.V ⟶ Y.V ⊗ X.V :=
-          (2 : k)⁻¹ • ((𝟙 _ + a ▷ Y.V + X.V ◁ b - a ▷ _ ≫ _ ◁ b) ≫ (β_ _ _).hom)
+          Parity.sign k a b ≫ (β_ _ _).hom
         refine Action.Hom.ext ((Category.id_comp _).trans (Eq.trans ?_ (Category.comp_id _).symm))
         exact congrArg₂ F (congrArg End.asHom (congrArg (Action.ρ X) hf.symm)) (congrArg End.asHom (congrArg (Action.ρ Y) hf.symm)) }
   have : R.Additive := inferInstanceAs (Action.res (FGModuleCat k) f).Additive
   have : R.Linear k := inferInstanceAs ((Action.res (FGModuleCat k) f).Linear k)
-  have : E.inverse.Additive := Functor.additive_of_preserves_binary_products e.inverse
-  have : E.symm.functor.Additive := this
-  have : E.functor.Additive := inferInstanceAs E.symm.inverse.Additive
-  have : E.functor.Linear k := hl
-  have : E.inverse.Linear k := E.inverseLinear k
-  exact ⟨{ functor := R ⋙ E.inverse, linear := ⟨inferInstance, inferInstance⟩ }⟩
+  let E := (VecG.sVecEquivalence k).symm
+  exact ⟨{ functor := R ⋙ E.equiv.functor, linear := ⟨inferInstance, inferInstance⟩ }⟩
 
 variable [Finite G]
 
 /-- **Tannaka duality** for the representations of a finite group with a signed flip. -/
 theorem exists_equivariantization_super (s : SuperFiberFunctor k (FDRep.Super k G u)) :
-    ∃ a : Equivariantization s.functor G u fun V => (CatLib.TwoCategory.parity k).toIdInvolution.app V,
+    ∃ a : Equivariantization s.functor G u fun V => (CatLib.TwoCategory.parity k).app V,
       ∀ σ : s ⟶ s, ∃ g, ∀ X, σ.iso.hom.app X = a.act g X := by
   have h (F : FDRep k G ⥤ (VecG.superVec k)) (_ : F.Monoidal) (_ : F.Additive) (_ : F.Linear k) hF :=
     exists_equivariantization (hu := hu.out) ((pow_two u).symm.trans hu2.out) F hF

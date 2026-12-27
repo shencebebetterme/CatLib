@@ -67,7 +67,7 @@ theorem exists_equivariantization [IsAlgClosed k] [CharZero k] [Finite G] {u : G
     {hu : u ∈ Subgroup.center G} (hu2 : u * u = 1) (F : FDRep k G ⥤ (VecG.superVec k)) [F.Monoidal]
     [F.Additive] [F.Linear k] (hF : ∀ X Y, μ F X Y ≫ F.map (FDRep.superBraiding u hu X Y) =
       (β_ (F.obj X) (F.obj Y)).hom ≫ μ F Y X) :
-    ∃ t : Equivariantization F G u fun V => (CatLib.TwoCategory.parity k).toIdInvolution.app V,
+    ∃ t : Equivariantization F G u fun V => (CatLib.TwoCategory.parity k).app V,
       ∀ σ : F ≅ F, NatTrans.IsMonoidal σ.hom → ∃ g, ∀ X, σ.hom.app X = t.act g X := by
   obtain ⟨W, _, _, hW, hfull, h⟩ := exists_superSpace k
   obtain ⟨hp, κ, hκ⟩ := h hu2 F hF
@@ -98,7 +98,7 @@ theorem exists_equivariantization [IsAlgClosed k] [CharZero k] [Finite G] {u : G
     simp [ξ, ρ]
   have h3 {X Y : FDRep k G} (f : X ⟶ Y) : W.map (F.map f) ≫ κ.hom.app Y =
       κ.hom.app X ≫ (space k G).map f := κ.hom.naturality f
-  let t : Equivariantization F G u fun V => (CatLib.TwoCategory.parity k).toIdInvolution.app V :=
+  let t : Equivariantization F G u fun V => (CatLib.TwoCategory.parity k).app V :=
     { act := fun g X => (a g).hom.app X
       act_one := fun X => hκ' (by
         rw [h2, spaceAct_one, W.map_id, Category.id_comp]
@@ -132,7 +132,7 @@ theorem exists_equivariantization [IsAlgClosed k] [CharZero k] [Finite G] {u : G
                 map_one' := End.ext <| ObjectProperty.hom_ext _ ((congrArg W.map h₁).trans (W.map_id V))
                 map_mul' := fun g h =>
                   End.ext <| ObjectProperty.hom_ext _ ((congrArg W.map (h₂ g h)).trans (W.map_comp _ _)) } }
-        have h4 : (spaceAct k u).app Y = W.map ((CatLib.TwoCategory.parity k).toIdInvolution.app V) :=
+        have h4 : (spaceAct k u).app Y = W.map ((CatLib.TwoCategory.parity k).app V) :=
           congrArg W.map h₀
         obtain ⟨i, hi⟩ := hfull (X := F.obj Y) (Y := V) (κ.hom.app Y) (by
           rw [← h4, ← hp]

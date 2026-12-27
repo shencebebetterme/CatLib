@@ -36,7 +36,7 @@ theorem exists_universal (M : P.Obj ⥤ (VecG.superVec k) ⥤ ModuleCat.{u} k)
     (hM' : ∀ q s, FiniteDimensional k ((M.obj q).obj s))
     (hi : ∀ {q r : P.Obj} (u : q ⟶ r), IsIso (M.map u))
     (hτ : ∀ q s, (M.map (P.parity.app q)).app s =
-      (M.obj q).map ((CatLib.TwoCategory.parity k).toIdInvolution.app s)) :
+      (M.obj q).map ((CatLib.TwoCategory.parity k).app s)) :
     ∃ (e : E) (θ : ∀ q, (M.obj q).obj ((P.evaluation.obj e).obj q)),
       (∀ {q r : P.Obj} (u : q ⟶ r),
         (M.map u).app _ ((M.obj q).map ((P.evaluation.obj e).map u) (θ q)) = θ r) ∧
@@ -57,9 +57,9 @@ theorem exists_universal (M : P.Obj ⥤ (VecG.superVec k) ⥤ ModuleCat.{u} k)
       rfl
     · refine (congrArg Function.Bijective (funext fun m => (hm _ m _).symm)).mp
         ((hv' q s).comp ((i.app q).homFromEquiv (Z := s)).bijective)
-  · have h := congrArg ((M.obj q).map ((CatLib.TwoCategory.parity k).toIdInvolution.app (V.obj q)))
+  · have h := congrArg ((M.obj q).map ((CatLib.TwoCategory.parity k).app (V.obj q)))
       (hv (P.parity.app q))
-    rw [hτ, hm, IdInvolution.square, (M.obj q).map_id] at h
+    rw [hτ, hm, Parity.square, (M.obj q).map_id] at h
     exact h
 
 end CatLib.HigherCategory.MultifusionClassification.FreeModel

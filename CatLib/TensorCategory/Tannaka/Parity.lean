@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-10 23:38:43 +08:00
 -/
 module
+public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 
 public import Mathlib.CategoryTheory.Monoidal.Linear
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
@@ -29,6 +30,33 @@ structure Parity (C : Type*) [Category* C] [MonoidalCategory C] where
   tensor : ∀ X Y : C, app (X ⊗ Y) = app X ⊗ₘ app Y
 
 namespace Parity
+
+section Monoidal
+variable {C : Type*} [Category* C] [MonoidalCategory C] (p : Parity C)
+
+/-- The unit component is forced by multiplicativity and invertibility. -/
+theorem unit : p.app (𝟙_ C) = 𝟙 _ := by
+  have e (X : C) : p.app (𝟙_ C) ▷ X = 𝟙 _ := by
+    have h := p.natural (λ_ X).hom
+    rw [p.tensor, MonoidalCategory.tensorHom_def, Category.assoc, leftUnitor_naturality] at h
+    have : IsIso (p.app X) := ⟨p.app X, p.square X, p.square X⟩
+    apply (cancel_mono (λ_ X).hom).mp
+    apply (cancel_mono (p.app X)).mp
+    simpa only [Category.id_comp, Category.assoc] using h.symm
+  have h := rightUnitor_naturality (p.app (𝟙_ C))
+  rw [e, Category.id_comp] at h
+  exact (cancel_epi (ρ_ _).hom).mp (h.symm.trans (Category.comp_id _).symm)
+
+/-- Parity is an involutive natural automorphism of the identity. -/
+def natIso : 𝟭 C ≅ 𝟭 C :=
+  NatIso.ofComponents (fun X => ⟨p.app X, p.app X, p.square X, p.square X⟩)
+    (fun f => p.natural f)
+
+instance natIso_isMonoidal : NatTrans.IsMonoidal p.natIso.hom where
+  unit := by simp [natIso, p.unit]
+  tensor X Y := by simp [natIso, p.tensor]
+
+end Monoidal
 variable (k : Type*) [Field k] {C : Type*} [Category* C] [Preadditive C] [Linear k C]
   {X Y X' Y' : C}
 

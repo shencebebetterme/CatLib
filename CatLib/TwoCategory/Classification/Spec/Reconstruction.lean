@@ -75,7 +75,7 @@ theorem exists_componentPoints : ∃ (n : ℕ) (c : Fin n → UnitComponent E)
         ComponentCenter.act (c i).retract X ≫ f = 0) ∧
       (∀ X : E, ∑ i, ComponentCenter.act (c i).retract X = 𝟙 X) ∧
       ∀ i, ∃ (G : Type v) (_ : Group G) (g₀ : G) (a : Equivariantization (t i).functor G g₀
-        fun V => (CatLib.TwoCategory.parity k).toIdInvolution.app V),
+        fun V => (CatLib.TwoCategory.parity k).app V),
           ∀ σ : t i ⟶ t i, ∃ g, ∀ X, σ.iso.hom.app X = a.act g X := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := E)
   obtain ⟨n, c, horth, hsum, -⟩ := exists_fin_unitComponent k (C := E)
@@ -157,7 +157,7 @@ theorem nonempty_iso_of_representatives {S C : Type*} [Groupoid S] [Category* C]
 objects. -/
 theorem exists_specValue_iso (V : SuperFiberFunctor k E ⥤ (VecG.superVec k))
     (hV : ∀ t, V.map (SuperFiberFunctor.parityAction.app t) =
-      (CatLib.TwoCategory.parity k).toIdInvolution.app (V.obj t)) :
+      (CatLib.TwoCategory.parity k).app (V.obj t)) :
     ∃ X : E, Nonempty (specValue k X ≅ V) := by
   obtain ⟨n, c, t, h1, h2, -, -, h5⟩ := exists_componentPoints k E
   have h6 (i) : ∃ (X : E) (e : (t i).functor.obj X ≅ V.obj (t i)),

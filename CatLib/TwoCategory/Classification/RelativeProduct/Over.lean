@@ -106,7 +106,7 @@ theorem mapOver_id (f : t ≅ 𝟭 E ⋙ t) [NatTrans.IsMonoidal f.hom] (hf : �
   exact (congrArg cell ((V.central.fn i).map_id _)).trans (cell_id _)
 
 /-- The morphism of relative tensor products given by twists is a twist. -/
-theorem mapOver_twist (θ : MonoidalInvolution E') (f : t ≅ 𝟭 E ⋙ t) [NatTrans.IsMonoidal f.hom]
+theorem mapOver_twist (θ : Parity E') (f : t ≅ 𝟭 E ⋙ t) [NatTrans.IsMonoidal f.hom]
     (hf : ∀ e, f.hom.app e = θ.natIso.hom.app (t.obj e)) :
     mapOver f (overIdentity (𝟙 X)) ((CentralCat.twist θ).app V) =
       (CentralCat.twist θ).app (productOver X t V) := by
@@ -117,12 +117,12 @@ theorem mapOver_twist (θ : MonoidalInvolution E') (f : t ≅ 𝟭 E ⋙ t) [Nat
       cell ((V.central.fn i).map (θ.natIso.hom.app (t.obj e))) :=
     congrArg cell (CentralCat.Hom.twist_app θ V i (t.obj e))
   rw [h, hf, ← cell_fn_comp]
-  exact (congrArg (fun a => cell ((V.central.fn i).map a)) (θ.toIdInvolution.square _)).trans
+  exact (congrArg (fun a => cell ((V.central.fn i).map a)) (θ.square _)).trans
     ((congrArg cell ((V.central.fn i).map_id _)).trans (cell_id _))
 
 omit [IsAlgClosed k] [AdmitsMultifusion k E] in
 /-- A functor with the isomorphisms of a twist is the identity up to the involution. -/
-theorem square_twist (θ : MonoidalInvolution E) {X : CentralCat.{w, u} k ι E}
+theorem square_twist (θ : Parity E) {X : CentralCat.{w, u} k ι E}
     {Φ : X ⟶ restricted (𝟭 E) X} (h : under Φ = LinearGrayCat.Functor.id _)
     (h' : ∀ i e, compat Φ i e = cell ((X.central.fn i).map (θ.natIso.hom.app e))) :
     Square Φ (overIdentity (𝟙 X)) (overIdentity (𝟙 X)) (overIdentity (𝟙 X))
@@ -133,11 +133,11 @@ theorem square_twist (θ : MonoidalInvolution E) {X : CentralCat.{w, u} k ι E}
     have h₂ (e : E) : compat (overIdentity (𝟙 X)) i ((𝟭 E).obj e) = 1 := cell_compatIso_id X i e
     rw [h', h₂, h₁, map_one, mul_one, mul_one]
     refine (congrArg (· * _) (mapFun_id _)).trans ((cell_fn_comp X.central i _ _).symm.trans ?_)
-    exact (congrArg (fun a => cell ((X.central.fn i).map a)) (θ.toIdInvolution.square e)).trans
+    exact (congrArg (fun a => cell ((X.central.fn i).map a)) (θ.square e)).trans
       (cell_fn_id X.central i e)
 
 /-- The morphism of products given by two twists is a twist. -/
-theorem mapOver_twist_twist (θ : MonoidalInvolution E) (f : 𝟭 E ≅ 𝟭 E ⋙ 𝟭 E)
+theorem mapOver_twist_twist (θ : Parity E) (f : 𝟭 E ≅ 𝟭 E ⋙ 𝟭 E)
     [NatTrans.IsMonoidal f.hom] (hf : ∀ e, f.hom.app e = 𝟙 _) (X V : CentralCat.{w, u} k ι E) :
     mapOver f (overIdentity ((CentralCat.twist θ).app X)) ((CentralCat.twist θ).app V) =
       (CentralCat.twist θ).app (productOver X (𝟭 E) V) := by

@@ -49,7 +49,7 @@ theorem isDenseEmbedding_completedInclusion (X : CentralCat.{w, u} k ι E) :
   isDenseEmbedding_completionInclusion X.toGrayCat
 
 /-- The completion carries twists to twists. -/
-theorem completed_map_twist (θ : MonoidalInvolution E) (X : CentralCat.{w, u} k ι E) :
+theorem completed_map_twist (θ : Parity E) (X : CentralCat.{w, u} k ι E) :
     completed.map ((CentralCat.twist θ).app X) = (CentralCat.twist θ).app (completed.obj X) :=
   centralLift_map_twist _ _ θ X
 

@@ -31,14 +31,6 @@ set_option backward.isDefEq.respectTransparency false
 namespace Parity
 variable {C : Type*} [Category* C] [MonoidalCategory C] (p : Parity C)
 
-/-- The unit is even because its parity is both idempotent and invertible. -/
-@[simp] theorem unit : p.app (𝟙_ C) = 𝟙 _ := by
-  let a := p.app (𝟙_ C)
-  have h := p.natural (λ_ (𝟙_ C)).hom
-  rw [p.tensor, tensorHom_def, Category.assoc, leftUnitor_naturality, unitors_equal,
-    rightUnitor_naturality_assoc, p.square, Category.comp_id] at h
-  exact (cancel_epi (ρ_ (𝟙_ C)).hom).mp (h.trans (Category.comp_id _).symm)
-
 variable {D : Type*} [Category* D] [MonoidalCategory D] (F : C ⥤ D) [F.Monoidal]
 
 /-- Parity on `F` obtained by applying the tensor functor to each component. -/

@@ -205,7 +205,7 @@ def parityAction : IdInvolution (SVectNondegenerate k) where
       rw [twist_app]
       change A.embedding.map _ ≫ A.embedding.map _ = 𝟙 _
       rw [← Functor.map_comp]
-      exact (congrArg _ ((parity k).toIdInvolution.square e)).trans (A.embedding.map_id e))))
+      exact (congrArg _ ((parity k).square e)).trans (A.embedding.map_id e))))
 
 end SVectNondegenerate
 

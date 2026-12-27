@@ -68,7 +68,7 @@ theorem parityPow_mul (a b : ParityGroup.{u + 1}) :
         ULift.up (Multiplicative.ofAdd 1) = 1 from ULift.ext (by decide), parityPow_one]
     unfold parityPow
     rw [if_neg hne]
-    exact Iso.ext (NatTrans.ext (funext fun X => ((parity k).toIdInvolution.square X).symm))
+    exact Iso.ext (NatTrans.ext (funext fun X => ((parity k).square X).symm))
 
 variable {k}
 

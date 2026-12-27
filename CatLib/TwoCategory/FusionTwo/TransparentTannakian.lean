@@ -103,7 +103,7 @@ theorem superBraiding_one {G : Type w} [Group G] (X Y : FDRep k G) :
     FDRep.superBraiding 1 (Subgroup.one_mem _) X Y = (β_ X Y).hom := by
   have hp : ∀ Z : FDRep k G, FDRep.parity 1 (Subgroup.one_mem _) Z = 𝟙 Z := fun Z =>
     Action.Hom.ext (congrArg End.asHom (map_one (Action.ρ Z)))
-  rw [FDRep.superBraiding, hp, hp, id_whiskerRight, whiskerLeft_id, Category.id_comp,
+  rw [FDRep.superBraiding_eq_smul, hp, hp, id_whiskerRight, whiskerLeft_id, Category.id_comp,
     add_sub_cancel_right, Preadditive.add_comp, Category.id_comp, ← two_smul k, smul_smul,
     inv_mul_cancel₀ (two_ne_zero (α := k)), one_smul]
 

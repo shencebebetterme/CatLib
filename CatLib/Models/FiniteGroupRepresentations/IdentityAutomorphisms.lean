@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-19 07:12:17 +08:00
 -/
 module
+public import CatLib.Models.FiniteGroupRepresentations.Parity
 
 public import CatLib.Models.FiniteGroupRepresentations.AdjointAction
 public import CatLib.TensorCategory.Semisimple.GradingCharacter
@@ -26,23 +27,12 @@ local notation "D" => FDRep k G
 open TannakaDuality.FiniteGroup
 variable (k)
 
-def centralAction (a : Subgroup.center G) : 𝟭 D ≅ 𝟭 D :=
-  NatIso.ofComponents (fun X => Action.mkIso (equivApp a.val X) fun g => by
-    change operator X g ≫ operator X a.val = operator X a.val ≫ operator X g
-    rw [← op_mul,← op_mul,(Subgroup.mem_center_iff.mp a.property g).symm])
-    (fun f => Action.hom_ext _ _ (f.comm a.val).symm)
+abbrev centralAction (a : Subgroup.center G) : 𝟭 D ≅ 𝟭 D :=
+  Tannaka.centralAction (FGModuleCat k) a.val (Subgroup.mem_center_iff.mp a.property)
 
 /-- The central action is monoidal and multiplicative. -/
 def centerHom : Subgroup.center G →* TensorIdentityAut D where
-  toFun a := ⟨Aut.of (centralAction k a),show (centralAction k a).hom.IsMonoidal from {
-    unit := by
-      change 𝟙 _ ≫ _ = 𝟙 _
-      rw [id_comp]
-      exact Action.hom_ext _ _ rfl
-    tensor X Y := by
-      change 𝟙 _ ≫ _ = _ ≫ 𝟙 _
-      rw [id_comp,comp_id]
-      exact Action.hom_ext _ _ rfl }⟩
+  toFun a := ⟨Aut.of (centralAction k a), inferInstanceAs (centralAction k a).hom.IsMonoidal⟩
   map_one' := TensorIdentityAut.ext fun X => Action.hom_ext _ _ (op_one X)
   map_mul' a b := TensorIdentityAut.ext fun X => Action.hom_ext _ _ (op_mul X a.val b.val)
 

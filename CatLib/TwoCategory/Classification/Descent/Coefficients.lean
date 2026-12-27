@@ -101,7 +101,7 @@ theorem isIso_coefficientFamily (f g : x ⟶ y) {q r : P.Obj} (u : q ⟶ r) :
 /-- The action of the parity on multiples. -/
 theorem orbitTurn_multiples (g : x ⟶ y) (s : (VecG.superVec k)) :
     orbitTurn P D hD ((multiples P D hD g).obj s) =
-      (multiples P D hD g).map ((parity k).toIdInvolution.app s) := by
+      (multiples P D hD g).map ((parity k).app s) := by
   refine (turn_comp (D := (centralDiagram (orbitFamily P D hD)
     (faithful_orbitFamily P D hD)).hom 0 0) (r := Orbits.proj P.parity) (x := x) (y := y) (z := y)
       (upstairsHom P D hD g) proj_map_parity
@@ -109,7 +109,7 @@ theorem orbitTurn_multiples (g : x ⟶ y) (s : (VecG.superVec k)) :
   refine Eq.trans (b := Bicategory.whiskerRight (𝟙 (upstairsHom P D hD g)) _ ≫
     Bicategory.whiskerLeft (upstairsHom P D hD g)
       ((centralAct (superSections P D) (upstairs P D hD y)).map
-        ((parity k).toIdInvolution.app s))) ?_ ?_
+        ((parity k).app s))) ?_ ?_
   · exact congrArg₂ (fun a b => Bicategory.whiskerRight a _ ≫ Bicategory.whiskerLeft _ b)
       (turn_pushHom _ _) (orbitTurn_act P D hD s)
   · rw [Bicategory.id_whiskerRight, Category.id_comp]
@@ -117,7 +117,7 @@ theorem orbitTurn_multiples (g : x ⟶ y) (s : (VecG.superVec k)) :
 
 theorem coefficientFamily_parity (f g : x ⟶ y) (q : P.Obj) (s : (VecG.superVec k)) :
     ((coefficientFamily P D hD f g).map (P.parity.app q)).app s =
-      ((coefficientFamily P D hD f g).obj q).map ((parity k).toIdInvolution.app s) := by
+      ((coefficientFamily P D hD f g).obj q).map ((parity k).app s) := by
   refine ModuleCat.hom_ext (LinearMap.ext fun η => ?_)
   have h := turn_comp_carry (D := (centralDiagram (orbitFamily P D hD)
     (faithful_orbitFamily P D hD)).hom 0 0) (r := Orbits.proj P.parity) (x := x) (y := y)

@@ -42,4 +42,19 @@ theorem ParityGroup.mul_self (z : ParityGroup.{u}) : z * z = 1 := by
 theorem ParityGroup.mul_mul_self (z z' : ParityGroup.{u}) : z * (z * z') = z' := by
   rw [← mul_assoc, ParityGroup.mul_self, one_mul]
 
+/-- The homomorphism sending the generator to an involution. -/
+def ParityGroup.lift {G : Type*} [Monoid G] (z : G) (hz : z * z = 1) :
+    ParityGroup.{u} →* G where
+  toFun a := if a = 1 then 1 else z
+  map_one' := by simp
+  map_mul' a b := by
+    rcases eq_one_or_generator a with rfl | rfl <;>
+      rcases eq_one_or_generator b with rfl | rfl <;>
+      simp [generator_sq, generator_ne_one, hz]
+
+@[simp] theorem ParityGroup.lift_generator {G : Type*} [Monoid G] (z : G)
+    (hz : z * z = 1) : ParityGroup.lift z hz generator.{u} = z := by
+  change (if generator.{u} = 1 then 1 else z) = z
+  exact ite_eq_right generator_ne_one
+
 end CatLib.SuperVectorSpaces
