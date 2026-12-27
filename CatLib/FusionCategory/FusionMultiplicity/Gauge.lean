@@ -17,11 +17,13 @@ The tensorator below realizes the change of basis on graded vector spaces.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 namespace CatLib.FusionMultiplicity.Rules.Recoupling
 open CategoryTheory MonoidalCategory FusionChannels
 
-variable {I M k : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] [Field k]
+variable {I : Type z} {M : Type} {k : Type z} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] [Field k]
     {N : Rules I M} {A B : N.Recoupling k} {u : I → I → I → kˣ}
 set_option backward.isDefEq.respectTransparency false
 

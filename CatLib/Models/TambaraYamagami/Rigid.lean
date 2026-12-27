@@ -4,16 +4,10 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 /-
-Rigidity of categories with the Tambara–Yamagami F-symbols: in a category generated under
-finite direct sums by a unital realisation of the Tambara–Yamagami fusion rules with the
-standard F-symbols, the object `a⁻¹` is dual to `a` and `m` is dual to itself.
-
-The arithmetic of the duals in the standard F-symbols: the unit label occurs only in the
-product of a label with its dual, the four zigzag F-symbols of every label have the inverse
-`c_a = 1`, `c_m = τ⁻¹`, and the two rotations of every fusion channel have the same
-coefficient (`fSymbol_pivotal`).  Hence such a category has a spherical pivotal structure
-(`exists_isSpherical`), and for every square root `δ` of `|A|` one in which the objects `a`
-have dimension `1` and the object `m` has dimension `δ` (`exists_isSpherical_dim`).
+Zigzag coefficients of the standard Tambara–Yamagami F-symbols and their
+inverses. For the construction of a spherical structure on the model with
+prescribed dimension of the extra object, see
+`CatLib.TambaraYamagami.exists_spherical_dimension` in Spherical.lean.
 -/
 public import CatLib.FusionCategory.FSymbol.Dual
 public import CatLib.CategoryTheory.Semisimple.Completeness

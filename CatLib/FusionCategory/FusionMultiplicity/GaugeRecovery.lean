@@ -18,11 +18,13 @@ functor to an associator expansion then recovers the gauge equation.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 namespace CatLib.FusionMultiplicity.Rules.Recoupling
 open CategoryTheory MonoidalCategory CatLib.Recoupling
 
-variable {I J k : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] [Field k]
+variable {I J k : Type z} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J] [Field k]
     {N : Rules I Unit} {P : Rules J Unit} {A : N.Recoupling k} {B : P.Recoupling k}
     (e : A.Space ≌ B.Space)
 

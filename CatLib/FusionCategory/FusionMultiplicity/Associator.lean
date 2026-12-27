@@ -15,15 +15,17 @@ have different coefficients in a non-orthogonal basis.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 open CategoryTheory CatLib
 open CatLib.FusionChannels
 namespace CatLib.FusionMultiplicity
 
-abbrev Path (I M : Type) := I × M × M
+abbrev Path (I : Type z) (M : Type) := I × M × M
 
 namespace Rules
-variable {I M : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] (N : Rules I M)
+variable {I : Type z} {M : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] (N : Rules I M)
 
 def leftValid (a b c d : I) (p : Path I M) : Bool :=
   N.allows a b p.1 p.2.1 && N.allows p.1 c d p.2.2
@@ -33,7 +35,7 @@ def rightValid (a b c d : I) (p : Path I M) : Bool :=
 
 /-- Forward and inverse associator matrices satisfying polynomial identities.
 The equations make sense over a commutative ring before passage to a field. -/
-structure Recoupling (k : Type) [CommRing k] where
+structure Recoupling (k : Type z) [CommRing k] where
   F : I → I → I → I → Path I M → Path I M → k
   G : I → I → I → I → Path I M → Path I M → k
   supportF (a b c d : I) (x y : Path I M) : F a b c d x y ≠ 0 → N.leftValid a b c d x ∧ N.rightValid a b c d y
@@ -48,7 +50,7 @@ structure Recoupling (k : Type) [CommRing k] where
     (∑ q : Path I M, ∑ v : M, F a b c p (x,i,j) q * F a q.1 d e (p,q.2.2,k) (t,v,n) *
       F b c d t (q.1,q.2.1,v) (z,l,m)) = ∑ g : M, F x c d e (p,j,k) (z,l,g) * F a b z e (x,i,g) (t,m,n)
 
-variable {k : Type} [Field k]
+variable {k : Type z} [Field k]
 
 def rightTree (X Y Z : GradedVec k I) (a b c d : I) (q : Path I M) :
     Fiber X a →ₗ[k] Fiber Y b →ₗ[k] Fiber Z c →ₗ[k] Fiber (N.tensor X (N.tensor Y Z)) d :=

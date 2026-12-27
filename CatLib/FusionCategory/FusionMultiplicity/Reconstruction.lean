@@ -17,13 +17,15 @@ tensor comparison on arbitrary graded spaces.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 
 open CategoryTheory CatLib.FusionChannels
 namespace CatLib.FusionMultiplicity.Rules.Presentation
 
-variable {I k : Type} [Fintype I] [DecidableEq I] [Field k] {N : Rules I Unit}
-    {C : Type*} [Category.{0} C] [FusionCategory k C] (P : N.Presentation k C)
+variable {I k : Type z} [Fintype I] [DecidableEq I] [Field k] {N : Rules I Unit}
+    {C : Type*} [Category.{z} C] [FusionCategory k C] (P : N.Presentation k C)
     (D : N.Recoupling k) (u : I → I → I → kˣ)
 
 open CatLib.FusionMultiplicity.Rules.Recoupling

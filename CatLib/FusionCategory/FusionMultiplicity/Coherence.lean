@@ -14,12 +14,14 @@ morphisms on arbitrary finite graded vector spaces.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 open CategoryTheory CatLib
 open CatLib.FusionChannels
 namespace CatLib.FusionMultiplicity.Rules
 
-variable {I M k : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] [Field k]
+variable {I : Type z} {M : Type} {k : Type z} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] [Field k]
   {N : Rules I M} (A : N.Recoupling k)
 
 /-- Forward and reverse matrices induce mutually inverse maps of graded spaces. -/
@@ -67,7 +69,7 @@ private theorem fourfold_hom_ext (W X Y Z : GradedVec k I) {V : GradedVec k I}
     N.tensor_ext W X x fun a b i _ v w => h a b c d e x y i j m v w s t
   exact DFunLike.congr_fun eq vw
 
-private abbrev Output (I M : Type) := I × M × M × I × M
+private abbrev Output (I : Type z) (M : Type) := I × M × M × I × M
 
 private def leftOrder : (Path I M × Path I M × Path I M) ≃ Output I M × Path I M × M where
   toFun | (q,(t,v,n),(z,l,m)) => ((z,l,m,t,n),q,v)

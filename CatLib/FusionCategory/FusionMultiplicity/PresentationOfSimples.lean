@@ -21,6 +21,8 @@ the fibres and then extending by bilinearity supplies the tensor comparisons.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory
@@ -40,8 +42,8 @@ def SimpleClass.gradedEquivalenceLineIso {k I : Type u} [Field k] [Finite I] {C 
 
 namespace FusionMultiplicity.Rules
 
-variable {I M : Type} [Fintype M] [DecidableEq M] [Fintype I] [DecidableEq I]
-  (N : Rules I M) (k : Type) [Field k] {C : Type*} [Category.{0} C] [FusionCategory k C]
+variable {I : Type z} {M : Type} [Fintype M] [DecidableEq M] [Fintype I] [DecidableEq I]
+  (N : Rules I M) (k : Type z) [Field k] {C : Type*} [Category.{z} C] [FusionCategory k C]
   (e : I ≃ SimpleClass C) (split : IsSplit k C)
   (hunit : e N.unit = fusionUnitClass (C := C) k)
   (hmul : ∀ a b c : I, fusionMultiplicity k (e a).rep (e b).rep (e c).rep =

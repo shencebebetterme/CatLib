@@ -17,11 +17,13 @@ normalizing gauge corrects the binary comparison to a strong monoidal one.
 -/
 
 @[expose] public section
+
+universe z
 namespace CatLib.TambaraYamagami
 open CategoryTheory FusionMultiplicity
 
-variable {A k : Type} [AddCommGroup A] [Fintype A] [DecidableEq A] [Field k]
-    {C : Type*} [CategoryTheory.Category.{0} C] [FusionCategory k C]
+variable {A k : Type z} [AddCommGroup A] [Fintype A] [DecidableEq A] [Field k]
+    {C : Type*} [CategoryTheory.Category.{z} C] [FusionCategory k C]
 
 /-- The associator of any tensor product with these fusion channels gives
 a supported scalar pentagon with no zero rows. -/

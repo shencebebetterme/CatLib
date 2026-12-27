@@ -19,17 +19,19 @@ See Etingof–Gelaki–Nikshych–Ostrik, *Tensor Categories*, sections 4.9–4.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory
 namespace CatLib.FusionMultiplicity.Rules
 
-variable {I M : Type} [Fintype M] [DecidableEq M] [Fintype I] [DecidableEq I]
+variable {I : Type z} {M : Type} [Fintype M] [DecidableEq M] [Fintype I] [DecidableEq I]
 
 /-- A linear equivalence `F : GradedVec k I ≌ C`, with comparisons for the
 unit and the binary tensor product. The coherence maps on graded spaces will
 be recovered from those of `C`. -/
-structure Presentation (N : Rules I M) (k : Type) [Field k] (C : Type*) [Category.{0} C]
+structure Presentation (N : Rules I M) (k : Type z) [Field k] (C : Type*) [Category.{z} C]
     [FusionCategory k C] where
   /-- The equivalence `F` from graded spaces to the given category. -/
   equivalence : GradedVec k I ≌ C
@@ -47,7 +49,7 @@ structure Presentation (N : Rules I M) (k : Type) [Field k] (C : Type*) [Categor
 
 namespace Presentation
 
-variable {N : Rules I M} {k : Type} [Field k] {C : Type*} [Category.{0} C] [FusionCategory k C]
+variable {N : Rules I M} {k : Type z} [Field k] {C : Type*} [Category.{z} C] [FusionCategory k C]
   (P : N.Presentation k C)
 
 /-- Conjugate `α_ (P.equivalence.functor.obj X) (P.equivalence.functor.obj Y) (P.equivalence.functor.obj Z)` by the two iterated comparisons. -/

@@ -19,13 +19,15 @@ for finite abelian groups*, J. Algebra 209 (1998), 692–707.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 
 open CategoryTheory
 namespace CatLib.TambaraYamagami
 
-variable {A : Type} [AddGroup A] [DecidableEq A] [Fintype A]
-  (k : Type) [Field k] {C : Type*} [Category.{0} C] [FusionCategory k C]
+variable {A : Type z} [AddGroup A] [DecidableEq A] [Fintype A]
+  (k : Type z) [Field k] {C : Type*} [Category.{z} C] [FusionCategory k C]
   (e : Label A ≃ SimpleClass C) (split : IsSplit k C)
   (hmul : ∀ a b c : Label A, fusionMultiplicity k (e a).rep (e b).rep (e c).rep = fusion a b c)
 

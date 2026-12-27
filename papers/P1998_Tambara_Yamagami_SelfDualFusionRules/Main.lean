@@ -7,7 +7,8 @@ module
 
 public import CatLib.Models.TambaraYamagami.GradedRecognition
 public import CatLib.Models.TambaraYamagami.MarkedClassification
-public import CatLib.Models.TambaraYamagami.EquivalenceCriterion
+public import CatLib.Models.TambaraYamagami.Relabel
+public import CatLib.Models.TambaraYamagami.Spherical
 
 /-! # Tensor Categories with Fusion Rules of Self-Duality for Finite Abelian Groups
 
@@ -25,7 +26,11 @@ open CatLib
 #check TambaraYamagami.add_comm_of_fusion
 #check TambaraYamagami.classification_of_split
 #check TambaraYamagami.classification_of_grading
+#check TambaraYamagami.classification_with_group
 #check TambaraYamagami.equivalent_iff
+#check TambaraYamagami.equivalent_of_presentations_iff
+#check TambaraYamagami.exists_parity_grading
+#check TambaraYamagami.exists_spherical_dimension
 
 -- Keeping each simple label fixed retains the complete parameter pair.
 #check TambaraYamagami.markedEquiv

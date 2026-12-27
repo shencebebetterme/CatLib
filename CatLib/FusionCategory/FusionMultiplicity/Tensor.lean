@@ -15,6 +15,8 @@ may depend on all three simple labels.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 open CategoryTheory CatLib
 open CatLib.FusionChannels
@@ -23,7 +25,7 @@ namespace CatLib.FusionMultiplicity
 
 /-- A table of fusion channels, indexed by a finite set of possible
 multiplicity labels. The tensor unit has a unique basis index. -/
-structure Rules (I M : Type) [DecidableEq I] [DecidableEq M] where
+structure Rules (I : Type z) (M : Type) [DecidableEq I] [DecidableEq M] where
   unit : I
   unitSlot : M
   allows : I → I → I → M → Bool
@@ -31,7 +33,7 @@ structure Rules (I M : Type) [DecidableEq I] [DecidableEq M] where
   unit_right (a c : I) (i : M) : allows a unit c i = decide (a = c ∧ i = unitSlot)
 
 namespace Rules
-variable {I M k : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] [Field k] (N : Rules I M)
+variable {I : Type z} {M : Type} {k : Type z} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] [Field k] (N : Rules I M)
 
 abbrev Inputs (c : I) := {p : I × I × M // N.allows p.1 p.2.1 c p.2.2}
 

@@ -17,6 +17,8 @@ lines therefore extends to a natural isomorphism on all graded spaces.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory
@@ -33,7 +35,7 @@ theorem GradedVec.isSplit (k I : Type u) [Field k] : IsSplit k (GradedVec k I) :
 
 namespace FusionMultiplicity.Rules
 
-variable {I M k : Type} [Fintype M] [DecidableEq M] [Fintype I] [DecidableEq I] [Field k]
+variable {I : Type z} {M : Type} {k : Type z} [Fintype M] [DecidableEq M] [Fintype I] [DecidableEq I] [Field k]
   (N : Rules I M)
 
 /-- Apply the channel bifunctor to isomorphisms `X ≅ X'` and `Y ≅ Y'`. -/

@@ -22,6 +22,8 @@ simple lines in `LineProduct` gives the S-matrix computation in `Modularity`.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 
 open CategoryTheory
@@ -31,7 +33,7 @@ namespace CatLib
 
 /-- A multiplicity-free fusion table with distinguished unit. The Boolean
 `allows a b c` records whether the simple `c` occurs in `a ⊗ b`. -/
-structure FusionChannels (I : Type) [DecidableEq I] where
+structure FusionChannels (I : Type z) [DecidableEq I] where
   unit : I
   allows : I → I → I → Bool
   unit_left (a c : I) : allows unit a c = decide (a = c)
@@ -39,7 +41,7 @@ structure FusionChannels (I : Type) [DecidableEq I] where
 
 namespace FusionChannels
 
-variable {I k : Type} [Fintype I] [DecidableEq I] [Field k] (N : FusionChannels I)
+variable {I k : Type z} [Fintype I] [DecidableEq I] [Field k] (N : FusionChannels I)
 
 /-- The degree-`a` vector space of a graded object. -/
 abbrev Fiber (X : GradedVec k I) (a : I) := X.obj.obj ⟨a⟩

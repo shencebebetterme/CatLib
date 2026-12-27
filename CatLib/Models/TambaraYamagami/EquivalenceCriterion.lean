@@ -19,10 +19,12 @@ for Finite Abelian Groups* (1998).
 -/
 
 @[expose] public section
+
+universe z
 namespace CatLib.TambaraYamagami
 open CategoryTheory FusionMultiplicity.Rules.Recoupling
 
-variable {A B k : Type} [AddCommGroup A] [AddCommGroup B] [DecidableEq A] [DecidableEq B]
+variable {A B k : Type z} [AddCommGroup A] [AddCommGroup B] [DecidableEq A] [DecidableEq B]
     [Fintype A] [Fintype B] [Field k] {χ : A → A → kˣ} {ψ : B → B → kˣ} {τ σ : k}
     [IsParameterPair χ τ] [IsParameterPair ψ σ]
 

@@ -18,11 +18,13 @@ recoupling with inverse coefficients `fSymbol χ⁻¹ τ`.
 
 @[expose] public section
 
+universe z
+
 namespace CatLib.TambaraYamagami
 
 open Label FusionMultiplicity
 
-variable {A k : Type} [AddCommGroup A] [DecidableEq A] [Field k]
+variable {A k : Type z} [AddCommGroup A] [DecidableEq A] [Field k]
     (χ : A → A → kˣ) (τ : k)
 
 theorem fSymbol_valid (a b c d : Label A) (p q : FusionMultiplicity.Path (Label A) Unit)

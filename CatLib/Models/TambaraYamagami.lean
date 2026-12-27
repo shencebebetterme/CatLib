@@ -7,6 +7,8 @@ module
 
 public import CatLib.Models.TambaraYamagami.GradedRecognition
 public import CatLib.Models.TambaraYamagami.MarkedClassification
+public import CatLib.Models.TambaraYamagami.Relabel
+public import CatLib.Models.TambaraYamagami.Spherical
 public import CatLib.Models.TambaraYamagami.CategoricalDimension
 public import CatLib.Models.TambaraYamagami.Cyclic
 public import CatLib.Models.TambaraYamagami.Lens.Equivalence

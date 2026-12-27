@@ -17,6 +17,8 @@ the associator. Each triangle contracts a single recoupling coefficient.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 
 open CatLib CatLib.FusionChannels
@@ -24,7 +26,7 @@ open CategoryTheory CategoryTheory.Limits
 
 namespace CatLib.FusionMultiplicity.Rules
 
-variable {I M k : Type} [Fintype M] [DecidableEq M] [Fintype I] [DecidableEq I] [Field k] (N : Rules I M)
+variable {I : Type z} {M : Type} {k : Type z} [Fintype M] [DecidableEq M] [Fintype I] [DecidableEq I] [Field k] (N : Rules I M)
 
 /-- The two successive unit slots in a cup-cap contraction. -/
 abbrev vacuum : Path I M := (N.unit, N.unitSlot, N.unitSlot)

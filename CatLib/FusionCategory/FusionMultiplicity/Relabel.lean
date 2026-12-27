@@ -17,12 +17,14 @@ equivalence of the associated categories.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 namespace CatLib.FusionMultiplicity.Rules
 open CategoryTheory MonoidalCategory FusionChannels
 open scoped TensorProduct
 
-variable {I J M k : Type} [DecidableEq I] [DecidableEq J] [DecidableEq M] [Field k]
+variable {I J : Type z} {M : Type} {k : Type z} [DecidableEq I] [DecidableEq J] [DecidableEq M] [Field k]
   {N : Rules I M} {P : Rules J M}
 
 /-- Relabel the simple indices by `e : I ≃ J` while keeping each multiplicity
@@ -88,8 +90,8 @@ def tensorIso (X Y : GradedVec k J) :
     ext x
     exact (e.tensorLinear X Y c).apply_symm_apply x
 
-private theorem piCongrLeft_single {L O : Type} [DecidableEq L] [DecidableEq O]
-    (V : O → Type) [∀ p, AddCommGroup (V p)] [∀ p, Module k (V p)] (f : L ≃ O)
+private theorem piCongrLeft_single {L O : Type z} [DecidableEq L] [DecidableEq O]
+    (V : O → Type z) [∀ p, AddCommGroup (V p)] [∀ p, Module k (V p)] (f : L ≃ O)
     (i : L) (x : V (f i)) :
     LinearEquiv.piCongrLeft k V f (Pi.single i x) = Pi.single (f i) x := by
   apply (LinearEquiv.piCongrLeft k V f).symm.injective

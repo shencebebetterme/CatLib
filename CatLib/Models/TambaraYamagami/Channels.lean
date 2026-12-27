@@ -16,19 +16,21 @@ forward and inverse associator matrices, as required for non-real bicharacters.
 
 @[expose] public section
 
+universe z
+
 namespace CatLib.TambaraYamagami
 
 open FusionMultiplicity
 
 /-- The unit is `.grp 0` and the sole slot `()` is present precisely when `fusion a b c ≠ 0`. -/
-def rules (A : Type) [AddGroup A] [DecidableEq A] : Rules (Label A) Unit where
+def rules (A : Type z) [AddGroup A] [DecidableEq A] : Rules (Label A) Unit where
   unit := .grp 0
   unitSlot := ()
   allows a b c _ := decide (fusion a b c ≠ 0)
   unit_left a c i := by simp
   unit_right a c i := by simp
 
-variable {A : Type} [AddGroup A] [DecidableEq A]
+variable {A : Type z} [AddGroup A] [DecidableEq A]
 
 @[simp] theorem rules_allows (a b c : Label A) (i : Unit) :
     (rules A).allows a b c i ↔ fusion a b c ≠ 0 := by

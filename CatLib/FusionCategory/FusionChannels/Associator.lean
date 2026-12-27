@@ -15,14 +15,16 @@ are orthogonal, as in the real gauges used for Ising and Fibonacci.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 open CategoryTheory
 namespace CatLib.FusionChannels
-variable {I k : Type} [Fintype I] [DecidableEq I] [Field k] (N : FusionChannels I)
+variable {I k : Type z} [Fintype I] [DecidableEq I] [Field k] (N : FusionChannels I)
 
 /-- Recoupling coefficients in an orthogonal gauge. The two orthogonality laws
 give the inverse change of basis, and the pentagon compares fourfold products. -/
-structure Recoupling (k : Type) [Field k] where
+structure Recoupling (k : Type z) [Field k] where
   F : I → I → I → I → I → I → k
   supported (a b c d x y : I) : F a b c d x y ≠ 0 →
     (N.allows a b x && N.allows x c d && N.allows b c y && N.allows a y d) = true

@@ -40,14 +40,8 @@ private theorem root_sq (z : ℂ) : root z ^ 2 = z := by
 
 /-- On a simple object the quantum trace determines a comparison with its double dual. -/
 theorem lift_eq_of_trace_eq {X : C} [Simple X] (f g : X ≅ (doubleDual C).obj X)
-    (h : quantumDimension ℂ f.hom = quantumDimension ℂ g.hom) : f.hom = g.hom := by
-  obtain ⟨c, hc⟩ := endomorphism_simple_eq_smul_id ℂ (f.hom ≫ g.inv)
-  have hf : c • g.hom = f.hom := by simpa [Linear.smul_comp] using hc =≫ g.hom
-  have hd : c * quantumDimension ℂ g.hom = 1 * quantumDimension ℂ g.hom := by
-    calc
-      _ = quantumDimension ℂ (c • g.hom) := (map_smul (quantumDimensionLinear ℂ _) c g.hom).symm
-      _ = _ := by rw [hf,h,one_mul]
-  simpa [mul_right_cancel₀ (simple_quantumDimension_ne_zero ℂ g) hd] using hf.symm
+    (h : quantumDimension ℂ f.hom = quantumDimension ℂ g.hom) : f.hom = g.hom :=
+  FusionCenter.simpleLift_eq_of_trace_eq ℂ f g h
 
 variable [Fintype (SimpleClass C)]
 

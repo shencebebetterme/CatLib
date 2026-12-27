@@ -16,13 +16,15 @@ the associator. Each triangle contracts a single recoupling coefficient.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CatLib.FusionChannels
 
-variable {I k : Type} [Fintype I] [DecidableEq I] [Field k] (N : FusionChannels I)
+variable {I k : Type z} [Fintype I] [DecidableEq I] [Field k] (N : FusionChannels I)
 
 /-- The basis vector of the homogeneous line in degree `a`. -/
 def lineOne (a : I) : Fiber (GradedVec.line k a) a := fun _ ↦ 1

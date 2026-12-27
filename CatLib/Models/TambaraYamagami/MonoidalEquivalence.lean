@@ -16,11 +16,13 @@ equivalence. On a homogeneous line, it sends `a` to `e(a)` and fixes `m`.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 namespace CatLib.TambaraYamagami
 open CategoryTheory FusionMultiplicity
 
-variable {A B k : Type} [AddCommGroup A] [AddCommGroup B] [DecidableEq A] [DecidableEq B]
+variable {A B k : Type z} [AddCommGroup A] [AddCommGroup B] [DecidableEq A] [DecidableEq B]
     [Field k] {χ : A → A → kˣ} {ψ : B → B → kˣ} {τ σ : k}
 
 /-- The relabeling of the single-slot fusion rules induced by `f : A ≃+ B`. -/

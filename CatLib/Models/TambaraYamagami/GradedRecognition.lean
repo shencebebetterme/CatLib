@@ -7,11 +7,13 @@ module
 
 public import CatLib.Models.TambaraYamagami.ClassificationTheorem
 public import CatLib.Models.TambaraYamagami.Parity
+public import CatLib.Models.TambaraYamagami.Relabel
+public import CatLib.FusionCategory.Resize
+public import CatLib.FusionCategory.Grothendieck.EquivalentTables
 public import CatLib.TensorCategory.SimpleGroup.Properties
 public import CatLib.CategoryTheory.Monoidal.InvertibleMap
 public import CatLib.CategoryTheory.Monoidal.InvertibleEquivalence
 public import CatLib.CategoryTheory.Monoidal.InversePairing
-public import Mathlib.Algebra.Group.Shrink
 
 /-!
 # Recognition of Tambara–Yamagami categories from a grading
@@ -27,6 +29,8 @@ self-duality for finite abelian groups* and quantum-topology R131.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 namespace CatLib.TambaraYamagami
 open CategoryTheory MonoidalCategory
@@ -125,7 +129,7 @@ the grading. No assumption about the size of the Hom spaces relative to
 the ground field is needed for this step. -/
 theorem exists_labels_of_grading (pt : IsPointedTensorCategory (C := γ.Component 1))
     (one : ∃! i, γ.degree i = odd) :
-    ∃ (G : Type) (_ : Group G) (_ : Fintype G) (_ : DecidableEq G)
+    ∃ (G : Type z) (_ : Group G) (_ : Fintype G) (_ : DecidableEq G)
       (x : G → γ.Component 1) (e : Label (Additive G) ≃ SimpleClass C),
       TensorCategory.IsGroupOfSimples x ∧
       (∀ a, Nonempty ((e (.grp (Additive.ofMul a))).rep ≅ (x a).obj)) ∧
@@ -138,8 +142,8 @@ theorem exists_labels_of_grading (pt : IsPointedTensorCategory (C := γ.Componen
   let s := simpleClassEquivTensorUnits pt
   let U := (Skeleton (γ.Component 1))ˣ
   let : Finite U := Finite.of_equiv _ s
-  let G := Shrink.{0} U
-  let u : G ≃* U := { (equivShrink _).symm with map_mul' := equivShrink_symm_mul }
+  let G := Shrink.{z} U
+  let u : G ≃* U := Shrink.mulEquiv
   let : Finite G := Finite.of_equiv _ u.symm.toEquiv
   let := Fintype.ofFinite G
   let x (a : G) := (s.symm (u a)).rep
@@ -184,24 +188,95 @@ namespace CatLib.TambaraYamagami
 open CategoryTheory
 set_option backward.isDefEq.respectTransparency false
 
-/-- Recognition in the universe of the matrix model. The abelian group
+/-- Recognition with no universe restriction on the category. The abelian group
 identifies the simple classes of the neutral component and the given
 category is tensor equivalent to the associated Tambara–Yamagami model. -/
-theorem classification_of_grading {k : Type} [Field k] [IsAlgClosed k]
-    {C : Type*} [CategoryTheory.Category.{0} C] [FusionCategory k C] [Fintype (SimpleClass C)]
+theorem classification_of_grading {k : Type z} [Field k] [IsAlgClosed k]
+    {C : Type*} [CategoryTheory.Category C] [FusionCategory k C] [Fintype (SimpleClass C)]
     (γ : FusionGrading k C (Multiplicative (ZMod 2)))
     (pt : IsPointedTensorCategory (C := γ.Component 1))
     {X : C} [Simple X] (hx : γ.component k C (Multiplicative.ofAdd 1) X)
     (uniq : ∀ Y, γ.component k C (Multiplicative.ofAdd 1) Y → Simple Y → Nonempty (Y ≅ X)) :
-    ∃ (A : Type) (_ : AddCommGroup A) (_ : Fintype A) (_ : DecidableEq A)
+    ∃ (A : Type z) (_ : AddCommGroup A) (_ : Fintype A) (_ : DecidableEq A)
       (χ : A → A → kˣ) (τ : k) (_ : IsParameterPair χ τ)
       (E : C ≌ Category χ τ), Nonempty E.functor.Monoidal ∧ E.functor.Linear k ∧
       ∃ x : Multiplicative A → γ.Component 1, TensorCategory.IsGroupOfSimples x := by
   obtain ⟨G,group,fin,dec,x,e,hx',_,_,h⟩ :=
-    exists_labels_of_grading γ pt (γ.existsUnique_degree_of_simple hx uniq)
-  let := commutativeGroupOfFusion k e (split_of_isAlgClosed C k) h
-  obtain ⟨χ,τ,params,E,mono,lin⟩ := classification k e h
-  exact ⟨Additive G, inferInstance, inferInstance, inferInstance,
-    χ, τ, params, E, mono, lin, x, hx'⟩
+    exists_labels_of_grading.{z} γ pt (γ.existsUnique_degree_of_simple hx uniq)
+  obtain ⟨D, cat, fus, F, lin, ⟨mon⟩⟩ := FusionCategory.exists_standard_model k C
+  let := Functor.additive_of_preserves_binary_products F.functor
+  let f := e.trans (SimpleClass.equivOfEquivalence F)
+  have hf (a b c) : fusionMultiplicity k (f a).rep (f b).rep (f c).rep = fusion a b c := by
+    let q := SimpleClass.mapRepIso F.functor
+    exact (fusionMultiplicity_congr k (q (e a)) (q (e b)) (q (e c))).trans
+      ((fusionMultiplicity_map k F.functor _ _ _).trans (h a b c))
+  let := commutativeGroupOfFusion k f (split_of_isAlgClosed D k) hf
+  obtain ⟨χ, τ, params, E, ⟨mono⟩, linear⟩ := classification k f hf
+  let := Functor.additive_of_preserves_binary_products E.functor
+  exact ⟨Additive G, inferInstance, inferInstance, inferInstance, χ, τ, params,
+    F.trans E, ⟨inferInstanceAs (F.functor ⋙ E.functor).Monoidal⟩,
+    (inferInstance : (F.functor ⋙ E.functor).Linear k), x, hx'⟩
+
+open scoped Classical in
+/-- The pairing can be read on any given abelian group of neutral simples,
+even when its universe differs from those of the category and the field.
+Only the graded vector space model needs a copy in the field universe. -/
+theorem classification_with_group {k : Type z} [Field k] [IsAlgClosed k]
+    {C : Type*} [CategoryTheory.Category C] [FusionCategory k C] [Fintype (SimpleClass C)]
+    (γ : FusionGrading k C (Multiplicative (ZMod 2)))
+    {H : Type*} [AddCommGroup H] [Fintype H] {x : Multiplicative H → γ.Component 1}
+    (group : TensorCategory.IsGroupOfSimples x)
+    {X : C} [Simple X] (hx : γ.component k C (Multiplicative.ofAdd 1) X)
+    (uniq : ∀ Y, γ.component k C (Multiplicative.ofAdd 1) Y → Simple Y → Nonempty (Y ≅ X)) :
+    ∃ (χ : H → H → kˣ) (τ : k) (_ : IsParameterPair χ τ),
+      TensorCategory.IsTensorEquivalent k C (Category
+        (reindexedPairing χ (Shrink.addEquiv : Shrink.{z} H ≃+ H)) τ) := by
+  obtain ⟨A, _, _, _, α, τ, p, E, ⟨mon⟩, lin, y, grp⟩ :=
+    classification_of_grading γ group.isPointed hx uniq
+  obtain ⟨e, _⟩ := group.exists_mulEquiv grp
+  let a : H ≃+ A := { e.toEquiv with map_add' := fun x y => e.map_mul x y }
+  let χ := reindexedPairing α a
+  let iso : ParameterIso χ τ α τ := ⟨a, fun _ _ => rfl, rfl⟩
+  obtain ⟨F, ⟨m⟩, l⟩ := equivalent_of_parameterIso ((resizedParameterIso χ τ).trans iso).symm
+  refine ⟨χ, τ, inferInstance, ?_⟩
+  exact ((TensorCategory.isTensorEquivalent_iff k _ _).mpr
+    ⟨E, mon, Functor.additive_of_preserves_binary_products E.functor, lin⟩).trans
+    ((TensorCategory.isTensorEquivalent_iff k _ _).mpr
+      ⟨F, m, Functor.additive_of_preserves_binary_products F.functor, l⟩)
+
+section Model
+open scoped Classical
+
+variable {A k : Type z} [AddCommGroup A] [Fintype A] [DecidableEq A] [Field k] [IsAlgClosed k]
+    (χ : A → A → kˣ) (τ : k) [IsParameterPair χ τ] [Fintype (SimpleClass (Category χ τ))]
+
+local notation "T" => Category χ τ
+local notation "L" => line χ τ
+local notation "M" => line χ τ Label.duality
+
+/-- The parity grading of the model has the specified even group and
+the extra line as the sole odd simple. -/
+theorem exists_parity_grading :
+    ∃ γ : FusionGrading k T (Multiplicative (ZMod 2)), γ.IsFaithful ∧
+      IsPointedTensorCategory (C := γ.Component 1) ∧
+      (∃ x : Multiplicative A → γ.Component 1, TensorCategory.IsGroupOfSimples x ∧
+        ∀ a, (x a).obj = L (.grp a.toAdd)) ∧
+      γ.component k T (Multiplicative.ofAdd 1) M ∧
+      ∀ X, γ.component k T (Multiplicative.ofAdd 1) X → Simple X → Nonempty (X ≅ M) := by
+  let e := simpleEquiv χ τ
+  let i (a) : (e a).rep ≅ L a := SimpleClass.repOfIso _
+  have h (a b c) : fusionMultiplicity k (e a).rep (e b).rep (e c).rep = fusion a b c :=
+    (fusionMultiplicity_congr k (i a) (i b) (i c)).trans (line_multiplicity χ τ a b c)
+  let γ := parityGrading k e h
+  have mem (a) : γ.component k T (parity a) (L a) :=
+    (γ.component k T _).prop_of_iso (i a)
+      ((γ.component_simple_rep _ _).mpr (parity_degree k e h a))
+  let x (a : Multiplicative A) : γ.Component 1 := ⟨_, mem (.grp a.toAdd)⟩
+  have group := even_isGroupOfSimples k e h x (fun a => (i _).symm)
+  refine ⟨γ, parity_faithful k e h, group.isPointed, ⟨x, group, fun _ => rfl⟩,
+    mem .duality, fun X hx s => ?_⟩
+  exact ⟨(odd_unique k e h hx).some ≪≫ i .duality⟩
+
+end Model
 
 end CatLib.TambaraYamagami

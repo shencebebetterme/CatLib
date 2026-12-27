@@ -21,13 +21,15 @@ for Finite Abelian Groups*, J. Algebra 209 (1998), 692–707.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 namespace CatLib.TambaraYamagami
 open Label
 local notation "m" => Label.duality
 local notation "g" => Label.grp
 
-variable {A k : Type} [AddGroup A] [Fintype A] [DecidableEq A] [Field k]
+variable {A k : Type z} [AddGroup A] [Fintype A] [DecidableEq A] [Field k]
     (D : (rules A).Associativity k)
 
 /-- The unique matrix entry on `(a ⊗ m) ⊗ b → a ⊗ (m ⊗ b)` is a unit. -/

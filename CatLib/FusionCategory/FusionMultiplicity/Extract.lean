@@ -16,16 +16,18 @@ the actual associator to a left path and evaluating a right path coordinate.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 open CategoryTheory CatLib.FusionChannels
 
 namespace CatLib.FusionMultiplicity.Rules
 
-variable {I k : Type} [Fintype I] [DecidableEq I] [Field k] (N : Rules I Unit)
+variable {I k : Type z} [Fintype I] [DecidableEq I] [Field k] (N : Rules I Unit)
 local notation "L" => GradedVec.line k
 
 /-- An associator on the tensor bifunctor of `N`, before choosing any unit constraints. -/
-structure Associativity (N : Rules I Unit) (k : Type) [Field k] where
+structure Associativity (N : Rules I Unit) (k : Type z) [Field k] where
   iso (X Y Z : GradedVec k I) : N.tensor (N.tensor X Y) Z ≅ N.tensor X (N.tensor Y Z)
   naturality {X Y Z X' Y' Z' : GradedVec k I} (f : X ⟶ X') (g : Y ⟶ Y') (h : Z ⟶ Z') :
     N.tensorHom (N.tensorHom f g) h ≫ (iso X' Y' Z').hom =

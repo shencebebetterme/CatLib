@@ -16,13 +16,15 @@ the resulting basis of two-vertex composites.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 open CategoryTheory MonoidalCategory
 open CatLib.FusionChannels
 
 namespace CatLib.FusionMultiplicity.Rules
 
-variable {I : Type} [Fintype I] [DecidableEq I] (N : Rules I Unit) (k : Type) [Field k]
+variable {I : Type z} [Fintype I] [DecidableEq I] (N : Rules I Unit) (k : Type z) [Field k]
 
 /-- Include the summand `L c` of `L a ⊗ L b`, or use the zero map if absent. -/
 def vertex (a b c : I) : GradedVec.line k c ⟶ N.tensor (GradedVec.line k a) (GradedVec.line k b) :=
@@ -98,7 +100,7 @@ theorem vertex_assoc (a b c d p : I) :
 
 /-- Projecting onto an admissible intermediate line recovers its tree
 coefficient. The indexing can use any bijection of labels. -/
-theorem right_coeff_unique {J : Type} [Fintype J] (r : J ≃ I) (a b c d : I) (q : J)
+theorem right_coeff_unique {J : Type z} [Fintype J] (r : J ≃ I) (a b c d : I) (q : J)
     (hq : N.allows b c (r q) ()) (hd : N.allows a (r q) d ()) (s t : J → k)
     (h : ∑ j, s j • (A.vertex a (r j) d ≫ A.simpleLine a ◁ A.vertex b c (r j)) =
          ∑ j, t j • (A.vertex a (r j) d ≫ A.simpleLine a ◁ A.vertex b c (r j))) :

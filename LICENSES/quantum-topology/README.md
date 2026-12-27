@@ -560,8 +560,10 @@ The Hopf version of the definition now extends the
 * R131–132 use the [duality of bicharacters](../../CatLib/Algebra/Bicharacter/Duality.lean)
   to [classify labelled categorifications](../../CatLib/Models/TambaraYamagami/MarkedClassification.lean)
   of Tambara–Yamagami fusion rules. [Recognition](../../CatLib/Models/TambaraYamagami/GradedRecognition.lean)
-  recovers these rules from a grading. The classification uses the small
-  field and Hom universes of CatLib's concrete models.
+  recovers these rules from a grading. The field can live in any universe.
+  The input fusion category may have independent object and morphism
+  universes. [Reconstruction](../../CatLib/FusionCategory/FusionMultiplicity/Reconstruction.lean)
+  retains the specified images of simple objects.
 * R674 constructs [monoidal conjugation formulas](../../CatLib/TensorCategory/Distinguished/QuadrupleDual.lean)
   for the fourth dual and compares the left and right double duals.
 * For R963–965 the [two center actions](../../CatLib/FusionCategory/Morita/BimoduleCentralPair.lean)

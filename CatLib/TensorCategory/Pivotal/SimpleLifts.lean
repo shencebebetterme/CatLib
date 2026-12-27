@@ -30,17 +30,20 @@ theorem selfDualCup_ne_zero {X : C} [Simple X] (e : X ≅ Xᘁ) : selfDualCup e 
   exact simple_leftQuantumTrace_ne_zero k X (selfDualLift e)
     (End.ext (by simp [leftQuantumTrace, hz]))
 
+/-- On a simple object the quantum trace determines a comparison with its double dual. -/
+theorem simpleLift_eq_of_trace_eq {X : C} [Simple X] (f g : X ≅ (doubleDual C).obj X)
+    (h : quantumDimension k f.hom = quantumDimension k g.hom) : f.hom = g.hom := by
+  obtain ⟨c, hc⟩ := endomorphism_simple_eq_smul_id k (f.hom ≫ g.inv)
+  have hf : c • g.hom = f.hom := by simpa [Linear.smul_comp] using hc =≫ g.hom
+  have hd : c * quantumDimension k g.hom = 1 * quantumDimension k g.hom := by
+    calc
+      _ = quantumDimension k (c • g.hom) := (map_smul (quantumDimensionLinear k _) c g.hom).symm
+      _ = _ := by rw [hf,h,one_mul]
+  simpa [mul_right_cancel₀ (simple_quantumDimension_ne_zero k g) hd] using hf.symm
+
 /-- Trace one determines a comparison with the double dual on a simple object. -/
 theorem simpleLift_eq_of_trace_one {X : C} [Simple X] (f g : X ≅ (doubleDual C).obj X)
-    (hf : quantumDimension k f.hom = 1) (hg : quantumDimension k g.hom = 1) : f.hom = g.hom := by
-  obtain ⟨c, hc⟩ := endomorphism_simple_eq_smul_id k (f.hom ≫ g.inv)
-  have eq : f.hom = c • g.hom := by
-    apply (cancel_mono g.inv).mp
-    simp [Linear.smul_comp, ← hc]
-  have one : c = 1 := by
-    change quantumDimensionLinear k X f.hom = 1 at hf
-    rw [eq, map_smul] at hf
-    simpa [show quantumDimensionLinear k X g.hom = 1 from hg] using hf
-  simpa [one] using eq
+    (hf : quantumDimension k f.hom = 1) (hg : quantumDimension k g.hom = 1) : f.hom = g.hom :=
+  simpleLift_eq_of_trace_eq k f g (hf.trans hg.symm)
 
 end CatLib.FusionCenter

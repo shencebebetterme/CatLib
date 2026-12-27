@@ -17,13 +17,15 @@ full set of simples, and the category is fusion.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory
 
 namespace CatLib.FusionChannels
 
-variable {I k : Type} [Fintype I] [DecidableEq I] [Field k] (N : FusionChannels I)
+variable {I k : Type z} [Fintype I] [DecidableEq I] [Field k] (N : FusionChannels I)
 
 /-- Pure tensors determine a morphism out of the tensor product. -/
 theorem tensor_hom_ext {X Y Z : GradedVec k I} {f g : N.tensor X Y ⟶ Z}

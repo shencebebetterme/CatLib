@@ -18,6 +18,8 @@ full set of simples, and the category is fusion.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 
 open CatLib CatLib.FusionChannels
@@ -25,7 +27,7 @@ open CategoryTheory CategoryTheory.MonoidalCategory
 
 namespace CatLib.FusionMultiplicity.Rules
 
-variable {I M k : Type} [Fintype M] [DecidableEq M] [Fintype I] [DecidableEq I] [Field k] (N : Rules I M)
+variable {I : Type z} {M : Type} {k : Type z} [Fintype M] [DecidableEq M] [Fintype I] [DecidableEq I] [Field k] (N : Rules I M)
 
 /-- Pure tensors determine a morphism out of the tensor product. -/
 theorem tensor_hom_ext {X Y Z : GradedVec k I} {f g : N.tensor X Y ⟶ Z}

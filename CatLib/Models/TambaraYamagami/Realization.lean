@@ -22,6 +22,8 @@ Self-Duality for Finite Abelian Groups* (1998).
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 
 open CategoryTheory MonoidalCategory
@@ -29,7 +31,7 @@ namespace CatLib.TambaraYamagami
 
 open Label
 
-variable {A k : Type} [AddCommGroup A] [DecidableEq A] [Fintype A] [Field k]
+variable {A k : Type z} [AddCommGroup A] [DecidableEq A] [Fintype A] [Field k]
     (χ : A → A → kˣ) (τ : k) [IsParameterPair χ τ]
 
 /-- Finite graded spaces with associator `fSymbol χ τ` and tensor unit in degree `.grp 0`. -/

@@ -14,14 +14,16 @@ right unitors act by scalar multiplication on the unique surviving summand.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 
 open CategoryTheory
 
 namespace CatLib.FusionChannels
 
-variable {I : Type} [DecidableEq I] (N : FusionChannels I)
-variable (k : Type) [Field k]
+variable {I : Type z} [DecidableEq I] (N : FusionChannels I)
+variable (k : Type z) [Field k]
 
 /-- The homogeneous line concentrated in the unit degree. -/
 abbrev tensorUnit := GradedVec.line k N.unit

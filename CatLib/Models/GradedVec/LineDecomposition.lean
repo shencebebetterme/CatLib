@@ -51,16 +51,19 @@ def isoLineOfFinrank (X : GradedVec k I) (a : I)
 
 /-- A family `f : J → I` of degrees specifies the summands of `X` if it
 lists each degree exactly as many times as the dimension of its fibre. -/
-def isoBiproductOfLines {J : Type} [Fintype J] (X : GradedVec k I) (f : J → I)
+def isoBiproductOfLines {J : Type*} [Fintype J] (X : GradedVec k I) (f : J → I)
     (dim : ∀ i : I, Module.finrank k (X.obj.obj ⟨i⟩) = ∑ j, if f j = i then 1 else 0) :
     X ≅ ⨁ fun j => line k (f j) := by
-  let L (j : J) := line k (f j)
+  let r := (Fintype.equivFin J).symm
+  let L (j : Fin (Fintype.card J)) := line k (f (r j))
+  refine Iso.trans (Y := ⨁ L) ?_ (biproduct.whiskerEquiv (f := L) (g := fun j => line k (f j)) r (fun _ => Iso.refl _))
   apply isoOfFiberFinrankEq
   intro i
   let e := (eval k i).mapBiproduct L ≪≫ ModuleCat.biproductIsoPi ((eval k i).obj ∘ L)
   refine (dim i).trans (Eq.trans ?_ e.toLinearEquiv.finrank_eq.symm)
-  let (j : J) : Module.Finite k (((eval k i).obj ∘ L) j) := (L j).property.2 i
+  let (j : Fin (Fintype.card J)) : Module.Finite k (((eval k i).obj ∘ L) j) := (L j).property.2 i
   rw [Module.finrank_pi_fintype]
-  exact Finset.sum_congr rfl fun j _ => (line_finrank k (f j) i).symm
+  rw [← r.sum_comp (fun j => if f j = i then (1 : ℕ) else 0)]
+  exact Finset.sum_congr rfl fun j _ => (line_finrank k (f (r j)) i).symm
 
 end CatLib.GradedVec

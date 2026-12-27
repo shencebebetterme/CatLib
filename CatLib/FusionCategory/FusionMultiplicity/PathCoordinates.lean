@@ -15,12 +15,14 @@ contraction reads the coefficient of any such path.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 open CategoryTheory CatLib.FusionChannels
 
 namespace CatLib.FusionMultiplicity.Rules
 
-variable {I k : Type} [Fintype I] [DecidableEq I] [Field k] (N : Rules I Unit)
+variable {I k : Type z} [Fintype I] [DecidableEq I] [Field k] (N : Rules I Unit)
 local notation "L" => GradedVec.line k
 
 /-- The coordinate functional of the canonical generator of a homogeneous line. -/

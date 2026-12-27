@@ -19,11 +19,13 @@ using `(Fintype.card A : k) * τ ^ 2 = 1`.
 
 @[expose] public section
 
+universe z
+
 namespace CatLib.TambaraYamagami
 
 open Label
 
-variable {A k : Type} [AddCommGroup A] [DecidableEq A] [Field k]
+variable {A k : Type z} [AddCommGroup A] [DecidableEq A] [Field k]
     (χ : A → A → kˣ) (τ : k)
 
 /-- A nonzero entry has two admissible fusion paths. -/

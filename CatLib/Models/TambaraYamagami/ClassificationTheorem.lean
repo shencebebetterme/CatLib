@@ -22,11 +22,13 @@ of self-duality for finite abelian groups*, J. Algebra 209 (1998), 692–707.
 -/
 
 @[expose] public section
+
+universe z
 namespace CatLib.TambaraYamagami
 open CategoryTheory
 
-variable {A : Type} [Fintype A] [DecidableEq A] (k : Type) [Field k]
-    {C : Type*} [CategoryTheory.Category.{0} C] [FusionCategory k C]
+variable {A : Type z} [Fintype A] [DecidableEq A] (k : Type z) [Field k]
+    {C : Type*} [CategoryTheory.Category.{z} C] [FusionCategory k C]
 
 section Group
 variable [AddGroup A] (e : Label A ≃ SimpleClass C) (split : IsSplit k C)

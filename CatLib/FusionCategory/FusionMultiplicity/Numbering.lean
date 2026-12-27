@@ -12,11 +12,13 @@ public import CatLib.FusionCategory.Grothendieck.NumberedFusionTable
 /-! # The numbered Grothendieck table of a recoupling category -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 open CategoryTheory CatLib
 namespace CatLib.FusionMultiplicity.Rules.Recoupling
 
-variable {I M k : Type} [Field k] [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
+variable {I : Type z} {M : Type} {k : Type z} [Field k] [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
   {N : Rules I M} (A : N.Recoupling k) {n : ℕ}
 
 /-- Number the simple isomorphism classes by the homogeneous lines. -/

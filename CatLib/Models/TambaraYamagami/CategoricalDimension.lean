@@ -17,11 +17,13 @@ and an arbitrary object is measured by the weighted sum of its homogeneous dimen
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 open CategoryTheory
 namespace CatLib.TambaraYamagami
 
-variable {A k : Type} [AddCommGroup A] [DecidableEq A] [Fintype A] [Field k]
+variable {A k : Type z} [AddCommGroup A] [DecidableEq A] [Fintype A] [Field k]
     (χ : A → A → kˣ) (τ : k) [IsParameterPair χ τ]
 
 /-- Maps from the simple representative of degree `x` recover the dimension of `V x`. -/

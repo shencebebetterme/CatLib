@@ -29,6 +29,9 @@ The group operation is written additively. The classification is over a field
 -- the labels and the fusion rules for a grading by the group of order two.
 #check CatLib.TambaraYamagami.exists_labels_of_grading
 #check CatLib.TambaraYamagami.classification_of_grading
+#check CatLib.TambaraYamagami.classification_with_group
+#check CatLib.TambaraYamagami.exists_parity_grading
+#check CatLib.TambaraYamagami.exists_spherical_dimension
 
 -- Marked categorifications preserve every numbered simple. The complete
 -- pair then survives, equivalently a symmetric self-duality and a sign.
@@ -42,6 +45,8 @@ The group operation is written additively. The classification is over a field
 #check CatLib.TambaraYamagami.ParameterIso.equivalence
 #check CatLib.TambaraYamagami.ParameterIso.equivalenceLine
 #check CatLib.TambaraYamagami.equivalent_iff
+#check CatLib.TambaraYamagami.resizedParameterIso
+#check CatLib.TambaraYamagami.equivalent_of_presentations_iff
 
 /-! ## Construction and tensor products -/
 

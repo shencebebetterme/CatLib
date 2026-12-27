@@ -15,13 +15,15 @@ normalizes the cup, even when the simple lines are not self-dual.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 open CatLib.FusionChannels
 
 namespace CatLib.FusionMultiplicity.Rules
 
-variable {I M k : Type} [Fintype M] [DecidableEq M] [Fintype I] [DecidableEq I] [Field k]
+variable {I : Type z} {M : Type} {k : Type z} [Fintype M] [DecidableEq M] [Fintype I] [DecidableEq I] [Field k]
     (N : Rules I M)
 
 /-- Include the distinguished vacuum slot in `L a ⊗ L b` with coefficient `s`. -/

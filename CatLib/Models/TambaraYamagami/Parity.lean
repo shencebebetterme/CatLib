@@ -7,18 +7,21 @@ module
 
 public import CatLib.Models.TambaraYamagami.Presentation
 public import CatLib.FusionCategory.GradedComponents
+public import CatLib.TensorCategory.SimpleGroup.Laws
 
 /-! # The canonical parity grading from the Tambara–Yamagami fusion rules -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 namespace CatLib.TambaraYamagami
 open CategoryTheory MonoidalCategory
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
-variable {A : Type} [AddCommGroup A] [DecidableEq A]
-    (k : Type) [Field k] [IsAlgClosed k] {C : Type*} [Category.{0} C] [FusionCategory k C]
+variable {A : Type z} [AddCommGroup A] [DecidableEq A]
+    (k : Type z) [Field k] [IsAlgClosed k] {C : Type*} [Category.{z} C] [FusionCategory k C]
     [Fintype (SimpleClass C)] (e : Label A ≃ SimpleClass C)
     (hmul : ∀ a b c : Label A, fusionMultiplicity k (e a).rep (e b).rep (e c).rep = fusion a b c)
 
@@ -85,5 +88,37 @@ theorem group_tensor (a : A) (b : Label A) :
     Module.finrank k ((e c).rep ⟶ (e _).rep)
   rw [hmul,simpleClass_hom_finrank]
   cases b <;> cases c <;> simp [fusion,eq_comm]
+
+
+/-- The given even labels form the whole group of simple objects of the
+neutral component. The choice of representatives can be arbitrary. -/
+theorem even_isGroupOfSimples [Finite A] (x : Multiplicative A → (γ).Component 1)
+    (r : ∀ a, (x a).obj ≅ (e (.grp a.toAdd)).rep) : TensorCategory.IsGroupOfSimples x := by
+  let := (γ).neutralFusionCategory
+  let P := (γ).component k C 1
+  let f := evenLabels k e hmul
+  let j (a) : x a ≅ (f a).rep := P.isoMk (r a ≪≫ (evenRep k e hmul a).symm)
+  refine TensorCategory.IsGroupOfSimples.of_simple_unit (FusionCategory.simpleUnit k)
+    (fun a => Simple.of_iso (j a)) (fun X hX => ?_) (fun a b => ?_)
+  · obtain ⟨a,ha⟩ := f.surjective (SimpleClass.of X)
+    refine ⟨a, ⟨(SimpleClass.repOfIso X).symm ≪≫
+      eqToIso (congrArg SimpleClass.rep ha.symm) ≪≫ (j a).symm⟩, fun b h => ?_⟩
+    apply f.injective
+    rw [ha]
+    exact (SimpleClass.eq_of_iso ((j b).symm ≪≫ h.some.symm ≪≫ (SimpleClass.repOfIso X).symm))
+  · obtain ⟨i⟩ := group_tensor k e hmul a.toAdd (.grp b.toAdd)
+    exact ⟨P.isoMk ((r a ⊗ᵢ r b) ≪≫ i ≪≫ (r (a * b)).symm)⟩
+
+/-- The odd sector has exactly one isomorphism class of simple objects. -/
+theorem odd_unique {X : C} [Simple X] (hx : (γ).component k C (Multiplicative.ofAdd 1) X) :
+    Nonempty (X ≅ (e .duality).rep) := by
+  have d : (γ).degree (SimpleClass.of X) = Multiplicative.ofAdd 1 :=
+    ((γ).component_simple_rep _ _).mp
+      (((γ).component k C _).prop_of_iso (SimpleClass.repOfIso X).symm hx)
+  obtain ⟨a,ha⟩ := e.surjective (SimpleClass.of X)
+  rw [← ha, parity_degree] at d
+  cases a with
+  | grp _ => exact absurd d (show (1 : Multiplicative (ZMod 2)) ≠ Multiplicative.ofAdd 1 by decide)
+  | duality => exact ⟨(SimpleClass.repOfIso X).symm ≪≫ eqToIso (congrArg SimpleClass.rep ha.symm)⟩
 
 end CatLib.TambaraYamagami

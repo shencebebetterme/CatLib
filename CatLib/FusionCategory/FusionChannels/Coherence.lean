@@ -14,10 +14,12 @@ because homogeneous pure tensors span each iterated tensor product.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 open CategoryTheory
 namespace CatLib.FusionChannels
-variable {I k : Type} [Fintype I] [DecidableEq I] [Field k] {N : FusionChannels I}
+variable {I k : Type z} [Fintype I] [DecidableEq I] [Field k] {N : FusionChannels I}
 variable (A : N.Recoupling k)
 
 /-- In an orthogonal gauge, the transpose undoes recoupling on every channel. -/

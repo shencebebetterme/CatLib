@@ -15,11 +15,13 @@ associator and contracting onto a single left path.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 open CategoryTheory CatLib.FusionChannels
 namespace CatLib.FusionMultiplicity.Rules
 
-variable {I k : Type} [Fintype I] [DecidableEq I] [Field k] (N : Rules I Unit)
+variable {I k : Type z} [Fintype I] [DecidableEq I] [Field k] (N : Rules I Unit)
 local notation "L" => GradedVec.line k
 
 /-- The left path coordinate dual to `((a ⊗ b → x) ⊗ c → d)`. -/

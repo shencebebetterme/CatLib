@@ -25,6 +25,8 @@ the Tambara–Yamagami classification, quantum-topology R132.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 namespace CatLib.TambaraYamagami
 open CategoryTheory FusionMultiplicity.Rules.Recoupling
@@ -32,8 +34,8 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 
 section
-variable {A : Type} [AddGroup A] [Fintype A] [DecidableEq A] {n : ℕ} (e : Fin n ≃ Label A)
-    {k : Type} [Field k] [IsAlgClosed k]
+variable {A : Type z} [AddGroup A] [Fintype A] [DecidableEq A] {n : ℕ} (e : Fin n ≃ Label A)
+    {k : Type z} [Field k] [IsAlgClosed k]
 
 /-- Read off the prescribed table with the numbering undone. -/
 theorem fusion_of_marking {C : Type*} [CategoryTheory.Category C] [FusionCategory k C]
@@ -48,13 +50,13 @@ theorem fusion_of_marking {C : Type*} [CategoryTheory.Category C] [FusionCategor
 
 end
 
-variable {A : Type} [AddCommGroup A] [DecidableEq A] [Fintype A]
+variable {A : Type z} [AddCommGroup A] [DecidableEq A] [Fintype A]
     {n : ℕ} (e : Fin n ≃ Label A)
-    {k : Type} [Field k] [IsAlgClosed k]
+    {k : Type z} [Field k] [IsAlgClosed k]
 
 /-- The marked class associated to a parameter pair. -/
 def markedClass (p : {p : (A → A → kˣ) × k // IsParameterPair p.1 p.2}) :
-    Quotient (Categorification.modelSetoid.{1,0} (table_laws e).basedRingData k) := by
+    Quotient (Categorification.modelSetoid.{z + 1,z} (table_laws e).basedRingData k) := by
   let := p.property
   exact Quotient.mk _ ⟨⟨Category p.val.1 p.val.2⟩, (realization p.val.1 p.val.2 e).identification⟩
 
@@ -101,7 +103,7 @@ theorem markedClass_surjective : Function.Surjective (markedClass (k := k) e) :=
 /-- With labels fixed, the full pair classifies the marked categorification.
 No quotient by automorphisms of the group is taken. -/
 def markedEquiv :
-    Quotient (Categorification.modelSetoid.{1,0} (table_laws e).basedRingData k) ≃
+    Quotient (Categorification.modelSetoid.{z + 1,z} (table_laws e).basedRingData k) ≃
       {p : (A → A → kˣ) × k // IsParameterPair p.1 p.2} :=
   (Equiv.ofBijective (markedClass e) ⟨markedClass_injective e, markedClass_surjective e⟩).symm
 
@@ -148,15 +150,15 @@ theorem nonempty_parameterEquiv :
 /-- The quotient by label-preserving linear tensor equivalence is
 parametrized by symmetric self-dualities and a sign. -/
 theorem categorification_classification :
-    Nonempty (Quotient (Categorification.modelSetoid.{1,0} (table_laws e).basedRingData k) ≃
+    Nonempty (Quotient (Categorification.modelSetoid.{z + 1,z} (table_laws e).basedRingData k) ≃
       {φ : Multiplicative A ≃* (Multiplicative A →* kˣ) // ∀ a b, φ a b = φ b a} × ℤˣ) :=
   nonempty_parameterEquiv.map (markedEquiv e |>.trans)
 
 /-- The Tambara–Yamagami ring is categorifiable if and only if its group
 is abelian. This includes groups of order one and two. -/
-theorem nonempty_categorification_iff {B : Type} [AddGroup B] [Fintype B] [DecidableEq B]
-    (k : Type) [Field k] [IsAlgClosed k] [CharZero k] (b : Fin n ≃ Label B) :
-    Nonempty (Categorification.Model.{1,0} (table_laws b).basedRingData k) ↔
+theorem nonempty_categorification_iff {B : Type z} [AddGroup B] [Fintype B] [DecidableEq B]
+    (k : Type z) [Field k] [IsAlgClosed k] [CharZero k] (b : Fin n ≃ Label B) :
+    Nonempty (Categorification.Model.{z + 1,z} (table_laws b).basedRingData k) ↔
       ∀ x y : B, x + y = y + x := by
   constructor
   · rintro ⟨⟨X,Q⟩⟩

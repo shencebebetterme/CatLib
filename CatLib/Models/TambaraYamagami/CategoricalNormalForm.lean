@@ -18,10 +18,12 @@ identity functor with a different tensor structure.
 
 @[expose] public section
 
+universe z
+
 namespace CatLib.TambaraYamagami
 open CategoryTheory FusionMultiplicity Recoupling
 
-variable {A k : Type} [AddCommGroup A] [Fintype A] [DecidableEq A] [Field k]
+variable {A k : Type z} [AddCommGroup A] [Fintype A] [DecidableEq A] [Field k]
   (D : (rules A).Recoupling k)
 
 /-- Forget the unique slot in each of the two paths of a recoupling coefficient. -/

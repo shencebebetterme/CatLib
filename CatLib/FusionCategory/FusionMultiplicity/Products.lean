@@ -17,13 +17,15 @@ has one independent generator for each allowed slot.
 -/
 
 @[expose] public section
+
+universe z
 noncomputable section
 open CategoryTheory CatLib
 open CatLib.FusionChannels
 open scoped TensorProduct
 namespace CatLib.FusionMultiplicity
 
-variable {I M k : Type} [Field k] [DecidableEq I]
+variable {I : Type z} {M : Type} {k : Type z} [Field k] [DecidableEq I]
 
 /-- Evaluation on the homogeneous generator identifies maps from a line with the fibre. -/
 def homFromLine (c : I) (X : GradedVec k I) : (GradedVec.line k c ⟶ X) ≃ₗ[k] Fiber X c where
