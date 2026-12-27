@@ -315,9 +315,9 @@ theorem IsCofree.isMultifusion [CharZero k] [SymmetricCategory S] [BraidedCatego
     obtain ⟨g, hg⟩ := Linear.IsFiniteSemisimple.exists_regular hT (U.map f)
     exact h.exists_regular hr (ᘁX) (ᘁY) f hg
   have hfin (X Y : S) : Module.Finite k (X ⟶ Y) := by
-    have := hT.2.1 (U.obj X) (U.obj Y)
+    have := hT.finiteDimensional_hom (U.obj X) (U.obj Y)
     exact Module.Finite.of_injective (U.mapLinearMap k : (X ⟶ Y) →ₗ[k] _) U.map_injective
-  obtain ⟨t, ht⟩ := hT.2.2
+  obtain ⟨t, ht⟩ := hT.exists_finset
   let J := {j : t // ∃ (z : S) (p : U.obj z ⟶ j.1), p ≠ 0}
   choose z p hp using fun j : J => j.2
   have hG (X : S) (hX : 𝟙 X ≠ 0) : ∃ (j : J) (f : Aᘁ ⊗ z j ⟶ X), f ≠ 0 := by
@@ -335,7 +335,7 @@ theorem IsCofree.isMultifusion [CharZero k] [SymmetricCategory S] [BraidedCatego
     let j : J := ⟨⟨W, hW⟩, X, q a ≫ e.hom, hq⟩
     obtain ⟨g, hg⟩ := Linear.IsFiniteSemisimple.exists_regular hT (p j)
     have hiso : IsIso (g ≫ p j) := by
-      refine hT.isIso_of_ne_zero (S := W) (T := W) fun h0 => hp j ?_
+      refine hT.isIso_of_ne_zero (X := W) (Y := W) inferInstance inferInstance fun h0 => hp j ?_
       rw [← hg, h0, comp_zero]
     obtain ⟨f, hf⟩ := (h.slice_bijective (w := z j) (ᘁX)).2 (p j ≫ e.inv ≫ i a)
     refine ⟨j, (tensorLeftHomEquiv (z j) A Aᘁ X).symm f, fun h0 => ha ?_⟩

@@ -186,34 +186,15 @@ objects. -/
 theorem homDim_dualObj (hS : S.IsSpherical) (hA : IsSimple A) (hX : IsSimple X) :
     homDim k (S.dualObj X) (S.dualObj A) = homDim k A X := by
   let E := dualHom S A X
-  let F : {x : Quotient (isIsomorphicSetoid (A ⟶ X)) // Simple x.out} →
-      {x : Quotient (isIsomorphicSetoid (S.dualObj X ⟶ S.dualObj A)) // Simple x.out} := fun x =>
-    ⟨⟦E.functor.obj x.1.out⟧, by
-      obtain ⟨e⟩ := Quotient.mk_out (s := isIsomorphicSetoid _) (E.functor.obj x.1.out)
-      have := (simple_dualHom_iff S x.1.out).2 x.2
-      exact Simple.of_iso e⟩
-  have hF : Function.Bijective F := by
-    refine ⟨fun x y hxy => ?_, fun y => ?_⟩
-    · obtain ⟨e⟩ := Quotient.exact (congrArg Subtype.val hxy)
-      exact Subtype.ext (Quotient.out_equiv_out.1 ⟨E.functor.preimageIso e⟩)
-    · obtain ⟨f, ⟨e⟩⟩ : ∃ f, Nonempty (E.functor.obj f ≅ y.1.out) :=
-        ⟨_, ⟨E.functor.objObjPreimageIso y.1.out⟩⟩
-      obtain ⟨r⟩ := Quotient.mk_out (s := isIsomorphicSetoid _) f
-      have := y.2
-      have : Simple f := (simple_dualHom_iff S f).1 (Simple.of_iso e)
-      refine ⟨⟨⟦f⟧, Simple.of_iso r⟩, Subtype.ext ?_⟩
-      exact (Quotient.sound (s := isIsomorphicSetoid _)
-        (show IsIsomorphic _ _ from ⟨E.functor.mapIso r ≪≫ e⟩)).trans (Quotient.out_eq y.1)
-  refine (finsum_eq_of_bijective F hF fun x => ?_).symm
-  have := x.2
-  have := (F x).2
-  obtain ⟨e⟩ := Quotient.mk_out (s := isIsomorphicSetoid _) (E.functor.obj x.1.out)
+  let F := CatLib.SimpleClass.equivOfEquivalence E
+  refine (finsum_eq_of_bijective F F.bijective fun x => ?_).symm
+  let e : (F x).rep ≅ E.functor.obj x.rep := CatLib.SimpleClass.mapRepIso E.functor x
   have hA' := isSimple_dualObj S h hA
   have hX' := isSimple_dualObj S h hX
   refine mul_left_cancel₀ (mul_ne_zero (h.objDim_ne_zero S hX) (h.objDim_ne_zero S hA)) ?_
   rw [← dim_mul_dim_dual h S hA hX, dim_dual h S, mul_comm (h.objDim S X),
     ← h.objDim_dualObj S hS A, ← h.objDim_dualObj S hS X,
-    ← dim_mul_dim_dual h S hX' hA' (F x).1.out, dim_dual h S, dim_congr_iso h S e,
+    ← dim_mul_dim_dual h S hX' hA' (F x).rep, dim_dual h S, dim_congr_iso h S e,
     dim_dualHom S h hS]
 
 /-- A simple object and its dual have the same `d`. -/

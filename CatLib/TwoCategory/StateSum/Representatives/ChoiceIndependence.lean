@@ -67,25 +67,19 @@ theorem exists_palette_completion (ω : Palette M) :
           ∃! g, g ∈ T A X Y ∧ Nonempty (f ≅ g) := by
   let T : ∀ A X Y : B, Set (M.tensorObj A X ⟶ Y) := fun A X Y =>
     {g | A ∈ ω.obj ∧ X ∈ ω.obj ∧ Y ∈ ω.obj ∧
-      ∃ q : {q : Quotient (isIsomorphicSetoid (M.tensorObj A X ⟶ Y)) // Simple q.out},
-        q.1.out = g}
+      g ∈ Set.range (fun q : CatLib.SimpleClass (M.tensorObj A X ⟶ Y) => q.rep)}
   refine ⟨⟨ω.obj, fun A X Y => ω.hom A X Y ∪ T A X Y, ω.finite_obj, fun A X Y => ?_,
     ω.isSimple_of_mem, ?_, ?_⟩, ⟨subset_rfl, fun _ _ _ => Set.subset_union_left⟩, rfl, T,
     fun _ _ _ => Set.subset_union_right, fun A hA X hX Y hY f hf => ?_⟩
   · have := (h.isFiniteSemisimpleCategory (M.tensorObj A X) Y).finite_simpleClasses
     exact (ω.finite_hom A X Y).union ((Set.finite_range fun q :
-      {q : Quotient (isIsomorphicSetoid (M.tensorObj A X ⟶ Y)) // Simple q.out} => q.1.out).subset
-        fun g hg => hg.2.2.2)
+      CatLib.SimpleClass (M.tensorObj A X ⟶ Y) => q.rep).subset fun _ hg => hg.2.2.2)
   · rintro A X Y g (hg | ⟨-, -, -, q, rfl⟩)
-    exacts [ω.simple_of_mem hg, q.2]
+    exacts [ω.simple_of_mem hg, inferInstance]
   · rintro A X Y g (hg | hg)
     exacts [ω.mem_obj_of_mem_hom hg, ⟨hg.1, hg.2.1, hg.2.2.1⟩]
-  · obtain ⟨i⟩ : Nonempty ((⟦f⟧ : Quotient (isIsomorphicSetoid _)).out ≅ f) :=
-      Quotient.mk_out (s := isIsomorphicSetoid _) f
-    refine ⟨_, ⟨⟨hA, hX, hY, ⟨⟦f⟧, Simple.of_iso i⟩, rfl⟩, ⟨i.symm⟩⟩, ?_⟩
-    rintro g ⟨⟨-, -, -, q, rfl⟩, ⟨j⟩⟩
-    exact congrArg Quotient.out ((Quotient.out_eq q.1).symm.trans
-      (Quotient.sound (⟨j.symm⟩ : Nonempty (q.1.out ≅ f))))
+  · obtain ⟨g, ⟨hg, he⟩, hu⟩ := CatLib.SimpleClass.existsUnique_in_range f hf
+    exact ⟨g, ⟨⟨hA, hX, hY, hg⟩, he⟩, fun _ h => hu _ ⟨h.1.2.2.2, h.2⟩⟩
 
 variable [IsAlgClosed k] (S : Pivotal P)
 

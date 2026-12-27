@@ -100,17 +100,12 @@ include h in
 /-- Complete families of simple 1-morphisms exist. -/
 theorem nonempty_homFamily (A X : B) : Nonempty (HomFamily A X) := by
   have := (h.isFiniteSemisimpleCategory A X).finite_simpleClasses
-  let e := (Finite.equivFin {x : Quotient (isIsomorphicSetoid (A ⟶ X)) // Simple x.out}).symm
-  refine ⟨⟨_, fun i => (e i).1.out, fun i => (e i).2, fun i j hij => e.injective ?_,
-    fun f hf => ?_⟩⟩
-  · refine Subtype.ext ?_
-    rw [← Quotient.out_eq (e i).1, ← Quotient.out_eq (e j).1]
-    exact Quotient.sound hij
-  · obtain ⟨a⟩ : Nonempty ((Quotient.mk (isIsomorphicSetoid (A ⟶ X)) f).out ≅ f) :=
-      Quotient.mk_out (s := isIsomorphicSetoid (A ⟶ X)) f
-    refine ⟨e.symm ⟨_, Simple.of_iso a⟩, ?_⟩
-    rw [Equiv.apply_symm_apply]
-    exact ⟨a.symm⟩
+  let e := (Finite.equivFin (CatLib.SimpleClass (A ⟶ X))).symm
+  refine ⟨⟨_, fun i => (e i).rep, fun i => inferInstance, fun _ _ hij =>
+    e.injective (CatLib.SimpleClass.eq_of_nonempty_rep_iso hij), fun f hf => ?_⟩⟩
+  refine ⟨e.symm (CatLib.SimpleClass.of f), ?_⟩
+  rw [Equiv.apply_symm_apply]
+  exact ⟨(CatLib.SimpleClass.repOfIso f).symm⟩
 
 omit [IsAlgClosed k] in
 include h in

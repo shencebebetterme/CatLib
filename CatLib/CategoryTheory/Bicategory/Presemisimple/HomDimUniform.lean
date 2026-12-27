@@ -104,7 +104,7 @@ include hC in
 /-- Every 2-endomorphism of a simple 1-morphism is a scalar. -/
 theorem exists_eq_smul_id (f : A ⟶ B) [Simple f] (φ : f ⟶ f) : ∃ c : k, φ = c • 𝟙 f := by
   have := isPresemisimple_hom (k := k) A B
-  have : Module.Finite k (f ⟶ f) := (hC.isFiniteSemisimple A B).2.1 f f
+  have : Module.Finite k (f ⟶ f) := (hC.isFiniteSemisimple A B).finiteDimensional_hom f f
   have : Module.Finite k (End f) := Module.Finite.equiv (End.linearEquiv (R := k)).symm
   obtain ⟨c, hc⟩ := (bijective_algebraMap_end_of_simple k f).2 (End.of φ)
   exact ⟨c, congrArg End.asHom <| hc.symm.trans (Algebra.algebraMap_eq_smul_one c)⟩
@@ -380,26 +380,19 @@ theorem endScalar_targetLoop_eq_sum [Fintype ι] (hB : IsSimple B) {u : A ⟶ B}
 
 end Family
 
-/-- The representatives of the classes of simple 1-morphisms from `A` to `B`. -/
-abbrev SimpleHom (A B : C) : Type v :=
-  {x : Quotient (isIsomorphicSetoid (A ⟶ B)) // Simple x.out}
-
 include hC in
 /-- The dimension of a category of 1-morphisms as a sum over the classes of simple objects, for
 a choice of two-sided adjoints. -/
-theorem homDim_eq_sum_loops [Fintype (SimpleHom A B)] {t : SimpleHom A B → (B ⟶ A)}
-    (γ : ∀ x, Biadjunction x.1.out (t x)) :
+theorem homDim_eq_sum_loops [Fintype (SimpleClass (A ⟶ B))] {t : SimpleClass (A ⟶ B) → (B ⟶ A)}
+    (γ : ∀ x, Biadjunction x.rep (t x)) :
     homDim k A B = ∑ x, endScalar k (γ x).sourceLoop * endScalar k (γ x).targetLoop := by
   rw [homDim_eq_sum k (fun p _ _ t η => LocallyLinear.whiskerLeft_smul p t η)
     (fun t η r => LocallyLinear.smul_whiskerRight t η r)
-    (fun x : SimpleHom A B => x.1.out) (fun x => x.2)
-    (fun x y h => Subtype.ext (Quotient.out_equiv_out.1 h))
-    (fun g hg => by
-      obtain ⟨e⟩ : Nonempty ((⟦g⟧ : Quotient (isIsomorphicSetoid (A ⟶ B))).out ≅ g) :=
-        Quotient.mk_out (s := isIsomorphicSetoid (A ⟶ B)) g
-      exact ⟨⟨⟦g⟧, Simple.of_iso e⟩, ⟨e.symm⟩⟩)
-    (fun x φ => have := x.2; exists_eq_smul_id x.1.out φ)]
-  exact Finset.sum_congr rfl fun x _ => have := x.2; squaredNorm_eq_loops (γ x)
+    (fun x : SimpleClass (A ⟶ B) => x.rep) (fun x => inferInstance)
+    (fun x y h => SimpleClass.eq_of_nonempty_rep_iso h)
+    SimpleClass.exists_iso_rep
+    (fun x φ => exists_eq_smul_id x.rep φ)]
+  exact Finset.sum_congr rfl fun x _ => squaredNorm_eq_loops (γ x)
 
 include hC in
 /-- For a simple 1-morphism `A ⟶ B` between simple objects, the categories of 1-morphisms from
@@ -409,31 +402,19 @@ theorem homDim_eq_of_simple (hA : IsSimple A) (hB : IsSimple B) (hD : IsSimple D
   obtain ⟨r, ⟨β⟩⟩ := exists_biadjunction (k := k) hA h
   have := (hC.isFiniteSemisimple B D).finite_simpleClasses
   have := (hC.isFiniteSemisimple A D).finite_simpleClasses
-  have := Fintype.ofFinite (SimpleHom B D)
-  have := Fintype.ofFinite (SimpleHom A D)
-  have hW : ∀ x : SimpleHom B D, ∃ g, Nonempty (Biadjunction x.1.out g) := fun x =>
-    have := x.2
-    exists_biadjunction (k := k) hB x.1.out
-  have hF : ∀ x : SimpleHom A D, ∃ g, Nonempty (Biadjunction x.1.out g) := fun x =>
-    have := x.2
-    exists_biadjunction (k := k) hA x.1.out
+  have := Fintype.ofFinite (SimpleClass (B ⟶ D))
+  have := Fintype.ofFinite (SimpleClass (A ⟶ D))
+  have hW : ∀ x : SimpleClass (B ⟶ D), ∃ g, Nonempty (Biadjunction x.rep g) := fun x =>
+    exists_biadjunction (k := k) hB x.rep
+  have hF : ∀ x : SimpleClass (A ⟶ D), ∃ g, Nonempty (Biadjunction x.rep g) := fun x =>
+    exists_biadjunction (k := k) hA x.rep
   choose tW γW using hW
   choose tF γF using hF
   let W := fun x => (γW x).some
   let F := fun x => (γF x).some
-  have hsurjA : ∀ g : A ⟶ D, Simple g → ∃ x : SimpleHom A D, Nonempty (g ≅ x.1.out) :=
-    fun g hg => by
-      obtain ⟨e⟩ : Nonempty ((⟦g⟧ : Quotient (isIsomorphicSetoid (A ⟶ D))).out ≅ g) :=
-        Quotient.mk_out (s := isIsomorphicSetoid (A ⟶ D)) g
-      exact ⟨⟨⟦g⟧, Simple.of_iso e⟩, ⟨e.symm⟩⟩
-  have hsurjB : ∀ g : B ⟶ D, Simple g → ∃ x : SimpleHom B D, Nonempty (g ≅ x.1.out) :=
-    fun g hg => by
-      obtain ⟨e⟩ : Nonempty ((⟦g⟧ : Quotient (isIsomorphicSetoid (B ⟶ D))).out ≅ g) :=
-        Quotient.mk_out (s := isIsomorphicSetoid (B ⟶ D)) g
-      exact ⟨⟨⟦g⟧, Simple.of_iso e⟩, ⟨e.symm⟩⟩
   have htr : ∀ w f, LinearMap.trace k _ (Biadjunction.rotateLinear k (β.comp (W w)) (F f)) =
       LinearMap.trace k _ (Biadjunction.rotateLinear k (W w) (β.symm.comp (F f))) := fun w f => by
-    let e := Adjunction.homEquivLinear k β.leftAdj w.1.out f.1.out
+    let e := Adjunction.homEquivLinear k β.leftAdj w.rep f.rep
     rw [← LinearMap.trace_conj' (Biadjunction.rotateLinear k (β.comp (W w)) (F f)) e]
     congr 1
     refine LinearMap.ext fun z => ?_
@@ -460,15 +441,15 @@ theorem homDim_eq_of_simple (hA : IsSimple A) (hB : IsSimple B) (hD : IsSimple D
     _ = ∑ w, ∑ f, (LinearMap.trace k _ (Biadjunction.rotateLinear k (W w) (β.symm.comp (F f))) *
           endScalar k (W w).targetLoop) * endScalar k (F f).sourceLoop :=
         Finset.sum_congr rfl fun w _ => by
-          rw [endScalar_sourceLoop_eq_sum (fun x => x.2)
-            (fun x y h => Subtype.ext (Quotient.out_equiv_out.1 h)) hsurjA F hA (β.comp (W w)),
+          rw [endScalar_sourceLoop_eq_sum (fun x => SimpleClass.simple_rep x)
+            (fun x y h => SimpleClass.eq_of_nonempty_rep_iso h) SimpleClass.exists_iso_rep F hA (β.comp (W w)),
             Finset.sum_mul]
           exact Finset.sum_congr rfl fun f _ => by rw [htr]; ring
     _ = ∑ f, endScalar k (β.symm.comp (F f)).targetLoop * endScalar k (F f).sourceLoop := by
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun f _ => ?_
-        rw [endScalar_targetLoop_eq_sum (fun x => x.2)
-          (fun x y h => Subtype.ext (Quotient.out_equiv_out.1 h)) hsurjB W hD (β.symm.comp (F f)),
+        rw [endScalar_targetLoop_eq_sum (fun x => SimpleClass.simple_rep x)
+          (fun x y h => SimpleClass.eq_of_nonempty_rep_iso h) SimpleClass.exists_iso_rep W hD (β.symm.comp (F f)),
           Finset.sum_mul]
     _ = _ := Finset.sum_congr rfl fun f _ => by
         rw [endScalar_targetLoop_comp hA β.symm (F f), Biadjunction.targetLoop_symm]
@@ -508,10 +489,9 @@ include hC in
 dimension: the two-sided adjoints exchange their simple objects and the two loops of each. -/
 theorem homDim_comm (hA : IsSimple A) (hB : IsSimple B) : homDim k A B = homDim k B A := by
   have := (hC.isFiniteSemisimple A B).finite_simpleClasses
-  have := Fintype.ofFinite (SimpleHom A B)
-  have hW : ∀ x : SimpleHom A B, ∃ g, Nonempty (Biadjunction x.1.out g) := fun x =>
-    have := x.2
-    exists_biadjunction (k := k) hA x.1.out
+  have := Fintype.ofFinite (SimpleClass (A ⟶ B))
+  have hW : ∀ x : SimpleClass (A ⟶ B), ∃ g, Nonempty (Biadjunction x.rep g) := fun x =>
+    exists_biadjunction (k := k) hA x.rep
   choose t γ using hW
   let W := fun x => (γ x).some
   have := hC.presemisimple.isLocallySemisimple
@@ -520,22 +500,19 @@ theorem homDim_comm (hA : IsSimple A) (hB : IsSimple B) : homDim k A B = homDim 
   rw [homDim_eq_sum_loops W,
     homDim_eq_sum k (fun p _ _ t η => LocallyLinear.whiskerLeft_smul p t η)
       (fun t η r => LocallyLinear.smul_whiskerRight t η r) t
-      (fun x => have := x.2; simple_of_biadjunction (k := k) (W x))
-      (fun x y ⟨e⟩ => Subtype.ext (Quotient.out_equiv_out.1
-        ⟨((conjugateIsoEquiv (W x).rightAdj (W y).rightAdj).symm e).symm⟩))
+      (fun x => simple_of_biadjunction (k := k) (W x))
+      (fun x y ⟨e⟩ => SimpleClass.eq_of_nonempty_rep_iso
+        ⟨((conjugateIsoEquiv (W x).rightAdj (W y).rightAdj).symm e).symm⟩)
       (fun g hg => by
         obtain ⟨g', ⟨δ⟩⟩ := exists_biadjunction (k := k) hB g
         have := simple_of_biadjunction (k := k) δ
-        obtain ⟨e⟩ : Nonempty ((⟦g'⟧ : Quotient (isIsomorphicSetoid (A ⟶ B))).out ≅ g') :=
-          Quotient.mk_out (s := isIsomorphicSetoid (A ⟶ B)) g'
-        let x : SimpleHom A B := ⟨⟦g'⟧, Simple.of_iso e⟩
+        let x : SimpleClass (A ⟶ B) := SimpleClass.of g'
+        let e := SimpleClass.repOfIso g'
         exact ⟨x, ⟨conjugateIsoEquiv δ.leftAdj (W x).rightAdj e⟩⟩)
       (fun x φ => by
-        have := x.2
         have := simple_of_biadjunction (k := k) (W x)
         exact exists_eq_smul_id (t x) φ)]
   refine Finset.sum_congr rfl fun x _ => ?_
-  have := x.2
   have := simple_of_biadjunction (k := k) (W x)
   rw [squaredNorm_eq_loops (W x).symm, Biadjunction.sourceLoop_symm, Biadjunction.targetLoop_symm]
   exact mul_comm _ _

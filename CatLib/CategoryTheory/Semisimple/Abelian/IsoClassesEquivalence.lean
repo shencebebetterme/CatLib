@@ -59,7 +59,7 @@ theorem faithful_of_isZero (hF : ∀ X, IsZero (F.obj X) → IsZero X) : F.Faith
     by_contra hne
     have := hS i
     have := hT j
-    have := hA.isIso_of_ne_zero hne
+    have := hA.isIso_of_ne_zero inferInstance inferInstance hne
     have : F.map (b.ι i ≫ e.hom ≫ φ ≫ u.inv ≫ d.π j) = 0 := by simp [h0]
     refine Simple.not_isZero (S i) (hF _ ?_)
     generalize b.ι i ≫ e.hom ≫ φ ≫ u.inv ≫ d.π j = g at *
@@ -133,10 +133,10 @@ theorem full_of_isoClasses [IsAlgClosed k] [F.Linear k] : F.Full := by
     have := simple_map hA hB F hinj hsurj (T j)
     by_cases hg : g = 0
     · exact ⟨0, by rw [hg, F.map_zero]⟩
-    have := hB.isIso_of_ne_zero hg
+    have := hB.isIso_of_ne_zero inferInstance inferInstance hg
     obtain ⟨v⟩ := hinj _ _ ⟨asIso g⟩
     obtain ⟨r, hr⟩ := SemisimpleAbelian.exists_smul_id_of_division k
-      (fun t => (eq_or_ne t 0).imp_right hB.isIso_of_ne_zero) (hB.2.1 _ _) (g ≫ F.map v.inv)
+      (fun t => (eq_or_ne t 0).imp_right (hB.isIso_of_ne_zero inferInstance inferInstance)) (hB.finiteDimensional_hom _ _) (g ≫ F.map v.inv)
     refine ⟨r • v.hom, ?_⟩
     rw [F.map_smul, ← Category.id_comp (F.map v.hom), ← Linear.smul_comp, ← hr, Category.assoc,
       ← F.map_comp, v.inv_hom_id, F.map_id, Category.comp_id]

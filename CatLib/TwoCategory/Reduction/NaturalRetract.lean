@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Semisimple.RegularGenerators
 /-
 A category whose identity is a natural retract through a finite semisimple category.
 -/
@@ -18,7 +19,6 @@ Let linear functors `Φ : A ⥤ B` and `Ψ : B ⥤ A` make the identity of `A` a
 from that of `Φ f`, so `A` is finite semisimple as soon as it has finite biproducts and split
 idempotents.
 
-* `CategoryTheory.Linear.IsFiniteSemisimple.exists_regular`: generalised inverses.
 * `CategoryTheory.Linear.IsFiniteSemisimple.of_naturalRetract`: the criterion.
 -/
 
@@ -29,21 +29,6 @@ open CategoryTheory Limits
 namespace CategoryTheory.Linear.IsFiniteSemisimple
 
 variable {k : Type w} [Field k] {B : Type u₂} [Category.{v₂} B] [Preadditive B] [Linear k B]
-
-/-- In a finite semisimple category every object is covered by simple objects. -/
-theorem exists_cover (h : IsFiniteSemisimple k B) (X : B) :
-    ∃ (n : ℕ) (S : Fin n → B) (ι : ∀ a, S a ⟶ X) (π : ∀ a, X ⟶ S a),
-      (∀ a, Simple (S a)) ∧ ∑ a, π a ≫ ι a = 𝟙 X := by
-  have := h.1
-  obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose X
-  let e := e₀.symm
-  exact SemisimpleAbelian.exists_cover_of_bicone (fun Z : B => Simple Z) b hb e.symm hS
-
-/-- Every morphism of a finite semisimple category has a generalised inverse. -/
-theorem exists_regular (h : IsFiniteSemisimple k B) {X Y : B} (f : X ⟶ Y) :
-    ∃ g : Y ⟶ X, f ≫ g ≫ f = f :=
-  SemisimpleAbelian.exists_regular_of_schur (fun Z : B => Simple Z)
-    (fun hS hT _ ht => @isIso_of_ne_zero _ _ _ _ _ _ h _ _ hS hT _ ht) (exists_cover h) f
 
 variable {A : Type u₁} [Category.{v₁} A] [Preadditive A] [Linear k A]
   (Φ : A ⥤ B) [Φ.Additive] [Φ.Linear k] (Ψ : B ⥤ A) [Ψ.Additive]
@@ -77,12 +62,12 @@ theorem of_naturalRetract [HasFiniteBiproducts A] [IsIdempotentComplete A]
     (h : IsFiniteSemisimple k B) : IsFiniteSemisimple k A := by
   classical
   have hfin (X Y : A) : Module.Finite k (X ⟶ Y) := by
-    have := h.2.1 (Φ.obj X) (Φ.obj Y)
+    have := h.finiteDimensional_hom (Φ.obj X) (Φ.obj Y)
     refine Module.Finite.of_injective (Φ.mapLinearMap k : (X ⟶ Y) →ₗ[k] _) fun f g hfg => ?_
     rw [← eq_cut Φ Ψ i p hip f, ← eq_cut Φ Ψ i p hip g]
     exact congrArg (fun t => _ ≫ Ψ.map t ≫ _) hfg
   have hreg {X Y : A} (f : X ⟶ Y) := exists_regular_of_naturalRetract Φ Ψ i p hip h f
-  obtain ⟨s, hs⟩ := h.2.2
+  obtain ⟨s, hs⟩ := h.exists_finset
   have hG : ∀ X : A, 𝟙 X ≠ 0 → ∃ (j : s) (f : Ψ.obj j.1 ⟶ X), f ≠ 0 := by
     intro X hX
     obtain ⟨n, S, ι, π, hS, hsum⟩ := exists_cover h (Φ.obj X)

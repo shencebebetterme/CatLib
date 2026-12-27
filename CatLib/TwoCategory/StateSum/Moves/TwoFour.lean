@@ -8,6 +8,7 @@ The identity of the move exchanging two 4-simplices for four.
 -/
 public import CatLib.TwoCategory.Gray.ActionPasting
 public import CatLib.TwoCategory.StateSum.Moves.Cancellation
+public import CatLib.TwoCategory.StateSum.Moves.Contraction
 
 @[expose] public section
 /-!
@@ -17,7 +18,6 @@ Lemma 4.3.5 of Douglas and Reutter.  The three symbols on the side with four sim
 exchanged by the (3,3) identity for three symbols, one of which cancels against the negative
 symbol of `12345`; only the triangle `135` of the other side survives.
 
-* `DouglasReutter.Moves.HomFamily.exists_hom_eq`: a complete family through a given 1-morphism.
 * `DouglasReutter.Moves.sum_tracePairing_homDual_mul`: expansion of a linear function.
 * `DouglasReutter.Moves.identityTwoFour_of`: the identity, from the (3,3) identity and the
   cancellation.
@@ -33,43 +33,6 @@ variable {B : Type u} [Bicategory.{w, v} B] [Bicategory.Strict B]
   [∀ a b : B, Preadditive (a ⟶ b)] {M : TensorActions B} {k : Type w'} [Field k]
   [∀ a b : B, Linear k (a ⟶ b)] [IsAlgClosed k] (h : M.IsPrefusion k) {P : M.PlanarPivotal}
   (S : Pivotal P)
-
-omit [IsAlgClosed k] in
-include h in
-/-- Every simple 1-morphism is a member of some complete family. -/
-theorem HomFamily.exists_hom_eq {A X : B} (t : A ⟶ X) (ht : Simple t) :
-    ∃ (R : HomFamily A X) (j : Fin R.card), R.hom j = t := by
-  classical
-  let _ : Setoid (A ⟶ X) := isIsomorphicSetoid (A ⟶ X)
-  have := (h.isFiniteSemisimpleCategory A X).finite_simpleClasses
-  let C := {x : Quotient (isIsomorphicSetoid (A ⟶ X)) // Simple x.out}
-  let e := Finite.equivFin C
-  have hsimple : ∀ {f g : A ⟶ X}, Simple f → IsIsomorphic f g → Simple g := fun hf ⟨i⟩ =>
-    Simple.of_iso i.symm
-  let c : C := ⟨Quotient.mk _ t, hsimple ht (Setoid.symm (Quotient.mk_out t))⟩
-  refine ⟨{ card := Nat.card C
-            hom := fun i => if i = e c then t else (e.symm i).1.out
-            simple := fun i => by
-              split_ifs
-              exacts [ht, (e.symm i).2]
-            eq_of_iso := fun i j hij => ?_
-            exists_iso := fun f hf => ?_ }, e c, ite_eq_left rfl⟩
-  · have hval : ∀ i, Quotient.mk (isIsomorphicSetoid (A ⟶ X))
-        (if i = e c then t else (e.symm i).1.out) = (e.symm i).1 := fun i => by
-      split_ifs with hi
-      · rw [hi, Equiv.symm_apply_apply]
-      · exact Quotient.out_eq _
-    have : (e.symm i).1 = (e.symm j).1 := by
-      rw [← hval i, ← hval j]
-      exact Quotient.sound hij
-    exact e.symm.injective (Subtype.ext this)
-  · let d : C := ⟨Quotient.mk _ f, hsimple hf (Setoid.symm (Quotient.mk_out f))⟩
-    refine ⟨e d, ?_⟩
-    change IsIsomorphic f _
-    refine Quotient.exact (s := isIsomorphicSetoid (A ⟶ X)) ?_
-    split_ifs with hd
-    · exact congrArg Subtype.val (e.injective hd)
-    · rw [Equiv.symm_apply_apply, Quotient.out_eq]
 
 /-- A linear function is the sum of its values on the basis, weighted by the pairings with the
 dual family. -/
@@ -201,7 +164,7 @@ theorem identityTwoFour_of (h33 : IdentityThreeThree h S) (hc : IsCancelling h S
     s15 s23 s25 s34 s35 s45 t012 u012 t013 u013 t014 u014 t015 u015 t023 u023 t025 u025 t034 u034
     t035 u035 t045 u045 t123 u123 t125 u125 t134 u134 t135 u135 t145 u145 t235 u235 t345 u345
     a0123 b0125 a0134 a0145 b0235 b0345 a1235 a1345 E24 R024 R124 R234 R245
-  obtain ⟨R135, j₀, hj₀⟩ := HomFamily.exists_hom_eq h t135 u135
+  obtain ⟨R135, j₀, hj₀⟩ := exists_homFamily_hom_eq h t135
   subst hj₀
   let G : ∀ j, (assocLeft M t123 (R135.hom j) ⟶ assocRight M t235 t125) →
       (assocLeft M t134 t145 ⟶ assocRight M t345 (R135.hom j)) → k := fun j c1235 c1345 =>

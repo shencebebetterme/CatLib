@@ -82,8 +82,7 @@ include hretract hsum in
 /-- The source of such a functor into a finite semisimple category is finite semisimple. -/
 theorem isFiniteSemisimple_of_closed {k : Type w} [Field k] [Linear k A] [Linear k B]
     [F.Linear k] (hB : Linear.IsFiniteSemisimple k B) : Linear.IsFiniteSemisimple k A := by
-  obtain ⟨hss, hfin, s, hs⟩ := hB
-  have := hss
+  have := hB.toIsSemisimpleCategory
   have lift : ∀ {n : ℕ} (X : Fin n → A) {Z : A} (b : Bicone fun i => F.obj (X i)),
       b.IsBilimit → (F.obj Z ≅ b.pt) → ∃ b' : Bicone X, Nonempty b'.IsBilimit ∧ b'.pt = Z := by
     intro n X Z b hb i
@@ -112,7 +111,8 @@ theorem isFiniteSemisimple_of_closed {k : Type w} [Field k] [Linear k A] [Linear
     obtain ⟨Z, ⟨t⟩⟩ := hretract X Y ⟨i, e, h₁⟩
     exact ⟨Z, F.preimage (t.hom ≫ i), F.preimage (e ≫ t.inv),
       F.map_injective (by simp [reassoc_of% h₁]), F.map_injective (by simp [h₂])⟩⟩
-  refine ⟨{ decompose := fun X => ?_, isIso_of_ne_zero := ?_ }, fun X Y => ?_, ?_⟩
+  refine { decompose := fun X => ?_, isIso_of_ne_zero := ?_,
+           finiteDimensional_hom := fun X Y => ?_, finite_simpleClasses := ?_ }
   · obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose (F.obj X)
     let e := e₀.symm
     choose Z hZ using fun j => hretract X (S j) ⟨b.ι j ≫ e.hom, e.inv ≫ b.π j, by simp⟩
@@ -137,15 +137,10 @@ theorem isFiniteSemisimple_of_closed {k : Type w} [Field k] [Linear k A] [Linear
       ((simple_iff_of_closed F hretract X).2 hX) ((simple_iff_of_closed F hretract Y).2 hY)
       (f := F.map f) (fun h0 => hf (F.map_injective (h0.trans (F.map_zero _ _).symm)))
     exact isIso_of_reflects_iso f F
-  · have := hfin (F.obj X) (F.obj Y)
+  · have := hB.finiteDimensional_hom (F.obj X) (F.obj Y)
     exact FiniteDimensional.of_injective ((F.mapLinearMap k : (X ⟶ Y) →ₗ[k] _)) F.map_injective
-  · classical
-    let g : ∀ S : B, Option A := fun S =>
-      if h : ∃ Z : A, Nonempty (F.obj Z ≅ S) then some h.choose else none
-    refine ⟨(s.image g).eraseNone, fun T hT => ?_⟩
-    obtain ⟨S, hSs, ⟨e⟩⟩ := hs (F.obj T) ((simple_iff_of_closed F hretract T).2 hT)
-    have h : ∃ Z : A, Nonempty (F.obj Z ≅ S) := ⟨T, ⟨e⟩⟩
-    refine ⟨h.choose, Finset.mem_eraseNone.2 (Finset.mem_image.2 ⟨S, hSs, dif_pos h⟩),
-      ⟨F.preimageIso (e ≪≫ h.choose_spec.some.symm)⟩⟩
+  · have := hB.finite_simpleClasses
+    exact Finite.of_injective _ (CatLib.SimpleClass.map_injective F
+      (fun X => (simple_iff_of_closed F hretract X).2))
 
 end CatLib.TwoCategory.Reduction

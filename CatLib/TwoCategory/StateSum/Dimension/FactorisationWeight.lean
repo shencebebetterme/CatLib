@@ -79,22 +79,20 @@ theorem homDim_self_ne_zero [CharZero k] {A : B} (hA : IsSimple A) : homDim k A 
   have := h.locallyLinear
   have := h.isFinitePresemisimple
   have := (IsFinitePresemisimple.isFiniteSemisimple (k := k) A A).finite_simpleClasses
-  have := Fintype.ofFinite (IsFinitePresemisimple.SimpleHom A A)
+  have := Fintype.ofFinite (CatLib.SimpleClass (A ⟶ A))
   have := h.isPresemisimple.simple_id_of_isSimple hA
-  have : Nonempty (IsFinitePresemisimple.SimpleHom A A) :=
-    let ⟨x, _⟩ := IsFinitePresemisimple.exists_iso_out (𝟙 A)
-    ⟨x⟩
+  have : Nonempty (CatLib.SimpleClass (A ⟶ A)) :=
+    ⟨CatLib.SimpleClass.of (𝟙 A)⟩
   have key := SquaredNorm.sum_inv_sum_ne_zero_of_nonneg_roots
-    (fun (_ : Unit) (x : IsFinitePresemisimple.SimpleHom A A) =>
-      endScalar k (P.biadjunction x.1.out).sourceLoop *
-        endScalar k (P.biadjunction x.1.out).targetLoop)
+    (fun (_ : Unit) (x : CatLib.SimpleClass (A ⟶ A)) =>
+      endScalar k (P.biadjunction x.rep).sourceLoop *
+        endScalar k (P.biadjunction x.rep).targetLoop)
     (fun _ x => by
-      have := x.2
-      have := IsFinitePresemisimple.simple_of_biadjunction (k := k) (P.biadjunction x.1.out)
+      have := IsFinitePresemisimple.simple_of_biadjunction (k := k) (P.biadjunction x.rep)
       exact mul_ne_zero (IsFinitePresemisimple.endScalar_sourceLoop_ne_zero hA _)
-        (IsFinitePresemisimple.endScalar_sourceLoop_ne_zero hA (P.biadjunction x.1.out).symm))
+        (IsFinitePresemisimple.endScalar_sourceLoop_ne_zero hA (P.biadjunction x.rep).symm))
     fun _ x => IsFinitePresemisimple.exists_monic_aeval_loops P.toPlanarPivotal hA x
-  rw [IsFinitePresemisimple.homDim_eq_sum_loops fun x => P.biadjunction x.1.out]
+  rw [IsFinitePresemisimple.homDim_eq_sum_loops fun x => P.biadjunction x.rep]
   intro h0
   simp [h0] at key
 

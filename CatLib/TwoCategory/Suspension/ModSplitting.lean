@@ -36,7 +36,7 @@ variable {k : Type w} [Field k] {A : Type u₁} [Category.{v₁} A] [Preadditive
 /-- The underlying category of a module category over an algebraically closed field is finite
 semisimple. -/
 theorem isFiniteSemisimpleCategory_carrier [IsAlgClosed k] (M : SemisimpleModuleCat.{v, u} k A) :
-    IsFiniteSemisimpleCategory M.carrier k := by
+    Linear.IsFiniteSemisimple k M.carrier := by
   have := hasFiniteBiproducts_carrier M
   have := SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite k (C := M.carrier)
   obtain ⟨n, S, hS⟩ := exists_simple_family M
@@ -296,11 +296,11 @@ theorem isFiniteAbelian_and_isSemisimple_algebra :
     (congrArg Subtype.val hdom) (congrArg Subtype.val hcod) (congrArg Subtype.val hsec)
   have hreg : ∀ {X Y : (underlyingMonad p).Algebra} (f : X ⟶ Y), ∃ g : Y ⟶ X, f ≫ g ≫ f = f := fun
       f =>
-    IsFiniteSemisimpleCategory.exists_regular k f
+    (inferInstance : Linear.IsFiniteSemisimple k (underlyingMonad p).Algebra).exists_regular f
   have hfin : ∀ X Y : (underlyingMonad p).Algebra, Module.Finite k (X ⟶ Y) :=
-    IsFiniteSemisimpleCategory.finiteDimensional_hom
+    Linear.IsFiniteSemisimple.finiteDimensional_hom
   obtain ⟨I, _, S, -, -, -, hd⟩ :=
-    IsFiniteSemisimpleCategory.exists_homOrthogonal_family (C := (underlyingMonad p).Algebra) k
+    Linear.IsFiniteSemisimple.exists_homOrthogonal_family (C := (underlyingMonad p).Algebra) k
   refine ⟨SemisimpleAbelian.isFiniteAbelian_of_regular k hreg hfin S fun X hX => ?_,
     SemisimpleAbelian.isSemisimple_of_regular k hreg fun X => hfin X X⟩
   obtain ⟨d⟩ := hd X

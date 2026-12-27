@@ -35,11 +35,7 @@ theorem toBicategory :
     letI := LocallyFiniteSemisimple.bicategoryLocallyLinear k (B := B)
     Bicategory.IsFinitePresemisimple k B := by
   let := LocallyFiniteSemisimple.bicategoryLocallyLinear k (B := B)
-  refine ⟨presemisimple k, ?_, finite_simple k⟩
-  intro X Y
-  have h := LocallyFiniteSemisimple.homSemisimple k X Y
-  exact Linear.IsFiniteSemisimple.mk_of_finite_simpleClasses h.toIsSemisimpleCategory
-    (fun f g => h.finiteDimensional_hom f g) h.finite_simpleClasses
+  exact ⟨presemisimple k, LocallyFiniteSemisimple.homSemisimple k, finite_simple k⟩
 
 /-- The two quotients of the simple objects by the relation of admitting
 a nonzero arrow agree, without any choice of representatives. -/
@@ -77,12 +73,8 @@ theorem homDim_self (X : B) [SimpleObject X] : Bicategory.homDim k X X = loopDim
   let := endRigid X
   let := AdmitsFusion.ofExisting k (X ⟶ X)
   unfold loopDim
-  rw [CatLib.TensorCategory.globalDim_eq_finsum, Bicategory.homDim,
-    ← finsum_comp_equiv (QuantumTopology.quotientLabels (X ⟶ X))]
-  refine finsum_congr fun q => ?_
-  have := q.2
-  exact (loopSquaredNorm k X q.1.out).trans (CatLib.TensorCategory.squaredNorm_eq_of_iso k
-    (SimpleClass.repOfIso q.1.out)).symm
+  rw [CatLib.TensorCategory.globalDim_eq_finsum, Bicategory.homDim]
+  exact finsum_congr fun q => loopSquaredNorm k X q.rep
 
 variable [CharZero k]
 

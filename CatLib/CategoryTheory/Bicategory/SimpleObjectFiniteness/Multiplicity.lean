@@ -43,22 +43,15 @@ theorem Linear.IsFiniteSemisimple.exists_family (h : Linear.IsFiniteSemisimple k
     ∃ (J : Type) (_ : Fintype J) (S : J → C), (∀ j, Simple (S j)) ∧
       haveI := h.1
       ∀ X : C, ∃ (n : ℕ) (idx : Fin n → J), Nonempty (X ≅ ⨁ fun i => S (idx i)) := by
-  classical
-  obtain ⟨s, hs⟩ := h.2.2
-  have := h.1
-  let t := s.filter fun S => Simple S
-  refine ⟨Fin t.card, inferInstance, fun j => (t.equivFin.symm j).1,
-    fun j => (Finset.mem_filter.1 (t.equivFin.symm j).2).2, fun X => ?_⟩
+  have := h.finite_simpleClasses
+  have := h.toIsSemisimpleCategory
+  let e := Finite.equivFin (CatLib.SimpleClass C)
+  refine ⟨Fin (Nat.card (CatLib.SimpleClass C)), inferInstance, fun i => (e.symm i).rep, fun _ => inferInstance, fun X => ?_⟩
   obtain ⟨n, A, b, hA, ⟨hb⟩, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose X
-  let e := e₀.symm
-  have hmem : ∀ i, ∃ T ∈ t, Nonempty (A i ≅ T) := fun i => by
-    obtain ⟨T, hT, ⟨f⟩⟩ := hs (A i) (hA i)
-    have := hA i
-    exact ⟨T, Finset.mem_filter.2 ⟨hT, Simple.of_iso f.symm⟩, ⟨f⟩⟩
-  choose T hT f using hmem
-  refine ⟨n, fun i => t.equivFin ⟨T i, hT i⟩, ⟨?_⟩⟩
-  exact e.symm ≪≫ (biproduct.uniqueUpToIso A hb) ≪≫
-    biproduct.mapIso fun i => (f i).some ≪≫ eqToIso (by simp)
+  refine ⟨n, fun i => e (@CatLib.SimpleClass.of C _ _ (A i) (hA i)),
+    ⟨e₀ ≪≫ biproduct.uniqueUpToIso A hb ≪≫ biproduct.mapIso fun i => ?_⟩⟩
+  simp only [Equiv.symm_apply_apply]
+  exact (@CatLib.SimpleClass.repOfIso C _ _ (A i) (hA i)).symm
 
 /-- Finitely many retracts, indexed by members of a family, whose sum is the identity. -/
 def IsCoveredBy {J : Type} (S : J → C) (X : C) (N : ℕ) : Prop :=
@@ -156,7 +149,7 @@ omit [LocallyLinear k B] in
 /-- A simple 1-morphism has only scalar endomorphisms. -/
 theorem exists_smul_id_of_simple [Simple l] (f : l ⟶ l) : ∃ c : k, f = c • 𝟙 l :=
   SemisimpleAbelian.exists_smul_id_of_division k
-    (fun f => (eq_or_ne f 0).imp_right (hB a b).isIso_of_ne_zero) ((hB a b).2.1 l l) f
+    (fun f => (eq_or_ne f 0).imp_right ((hB a b).isIso_of_ne_zero inferInstance inferInstance)) ((hB a b).finiteDimensional_hom l l) f
 
 omit [LocallyLinear k B] in
 /-- A simple 1-morphism occurs in `Q ≫ l` at least as many times as the dimension of the maps
@@ -176,7 +169,7 @@ theorem exists_orthogonal_retracts [Simple l] (Q : a ⟶ a) :
     fun i j hij => ?_, ?_⟩
   · simp [πl, bicone_ι_π_self_assoc]
   · simp [πl, bicone_ι_π_ne_assoc c fun h => hij (Subtype.ext h)]
-  · have := (hB a b).2.1 (Q ≫ l) l
+  · have := (hB a b).finiteDimensional_hom (Q ≫ l) l
     have htop : ⊤ ≤ Submodule.span k (Set.range πl) := by
       rintro t -
       have ht : t = ∑ i, e.inv ≫ c.π i ≫ c.ι i ≫ e.hom ≫ t := by
@@ -194,7 +187,7 @@ theorem exists_orthogonal_retracts [Simple l] (Q : a ⟶ a) :
       · have := hA i
         have h0 : c.ι i ≫ e.hom ≫ t = 0 := by
           by_contra hne
-          have := (hB a b).isIso_of_ne_zero hne
+          have := (hB a b).isIso_of_ne_zero inferInstance inferInstance hne
           exact h ⟨asIso (c.ι i ≫ e.hom ≫ t)⟩
         rw [h0, comp_zero, comp_zero]
         exact Submodule.zero_mem _
@@ -207,8 +200,8 @@ omit [IsAlgClosed k] in
 theorem card_mul_finrank_le {Q W : a ⟶ a} {α : Type} [Fintype α] (ι : α → (l ⟶ Q ≫ l))
     (π : α → (Q ≫ l ⟶ l)) (h1 : ∀ i, ι i ≫ π i = 𝟙 l) (h0 : ∀ i j, i ≠ j → ι i ≫ π j = 0) :
     Fintype.card α * Module.finrank k (W ≫ l ⟶ l) ≤ Module.finrank k ((W ≫ Q) ≫ l ⟶ l) := by
-  have := (hB a b).2.1 ((W ≫ Q) ≫ l) l
-  have := (hB a b).2.1 (W ≫ l) l
+  have := (hB a b).finiteDimensional_hom ((W ≫ Q) ≫ l) l
+  have := (hB a b).finiteDimensional_hom (W ≫ l) l
   let φ : (α → (W ≫ l ⟶ l)) →ₗ[k] ((W ≫ Q) ≫ l ⟶ l) :=
     ∑ i, (Linear.leftComp k l ((α_ W Q l).hom ≫ W ◁ π i)) ∘ₗ LinearMap.proj i
   have hφ : Function.Injective φ := by
@@ -244,7 +237,7 @@ theorem exists_forall_finrank_comp_le (Q : a ⟶ a) :
     exact ⟨α, hα, i, ι, π, hc.trans (Finset.single_le_sum (f := n) (fun _ _ => Nat.zero_le _)
       (Finset.mem_univ j)), hs⟩
   refine ⟨D, fun b l hl => ?_⟩
-  have hfin := fun f : a ⟶ a => (hB a b).2.1 (f ≫ l) l
+  have hfin := fun f : a ⟶ a => (hB a b).finiteDimensional_hom (f ≫ l) l
   obtain ⟨α, _, ι, π, h1, h0, hle⟩ := exists_orthogonal_retracts hB (l := l) Q
   refine hle.trans ?_
   let W : ℕ → (a ⟶ a) := fun m => Nat.rec (𝟙 a) (fun _ w => w ≫ Q) m
@@ -293,7 +286,7 @@ theorem exists_iso_biproduct_le {J : Type} [Fintype J] (S : J → (a ⟶ a))
     ∃ (n : Fin (∑ j, D j + 1)) (idx : Fin n → J), Nonempty (X ≅ ⨁ fun i => S (idx i)) := by
   classical
   obtain ⟨n, idx, ⟨e⟩⟩ := hdec X
-  have := fun j => (hB a a).2.1 (S j) X
+  have := fun j => (hB a a).finiteDimensional_hom (S j) X
   let φ : (Fin n → k) →ₗ[k] ∀ j, (S j ⟶ X) :=
     LinearMap.pi fun j => ∑ i, (LinearMap.proj i).smulRight
       (if h : idx i = j then eqToHom (congrArg S h.symm) ≫ biproduct.ι (fun i => S (idx i)) i ≫

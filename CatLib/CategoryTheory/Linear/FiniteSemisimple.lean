@@ -3,6 +3,11 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import Mathlib.Util.TermReduce
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.CategoryTheory.IsomorphismClasses
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import CatLib.CategoryTheory.Semisimple.SimpleClasses
 /-
 Finite semisimple linear categories.
 -/
@@ -29,19 +34,36 @@ namespace CategoryTheory
 
 universe w v u
 
-/-- A linear category `C` over a field `k` is *finite semisimple* when it is a semisimple
-category (it is additive, every object is a direct sum of finitely many simple objects,
-composites of nonzero morphisms between simple objects are nonzero, and idempotents split), its
-spaces of morphisms are finite-dimensional over `k`, and finitely many simple objects represent
-all simple objects up to isomorphism.
+open CatLib
 
-See more: douglas-reutter-fusion-2-categories-4-manifolds p.13
-See more: douglas-reutter-fusion-2-categories-4-manifolds p.11
-See more: douglas-reutter-fusion-2-categories-4-manifolds p.12
-Convention: the finite-dimensionality of the spaces of morphisms, which the source builds into the words "linear category", is the second clause; the finitely many isomorphism classes of simple objects are given by a finite set of objects meeting every class. -/
-def Linear.IsFiniteSemisimple (k : Type w) [Field k] (C : Type u) [Category.{v} C]
-    [Preadditive C] [Linear k C] : Prop :=
-  IsSemisimpleCategory C ∧ (∀ X Y : C, Module.Finite k (X ⟶ Y)) ∧
-    ∃ s : Finset C, ∀ T : C, Simple T → ∃ S ∈ s, Nonempty (T ≅ S)
+/-- Finite semisimplicity consists of Schur decompositions, finite biproducts,
+split idempotents, finite-dimensional Hom spaces and a finite simple skeleton.
+See Douglas–Reutter, *Fusion 2-categories and a state-sum invariant for
+4-manifolds*, §1.1. -/
+class Linear.IsFiniteSemisimple (k : Type w) [Field k] (C : Type u) [Category.{v} C]
+    [Preadditive C] [Linear k C] : Prop extends IsSemisimpleCategory C where
+  /-- Every morphism space is finite-dimensional. -/
+  finiteDimensional_hom : ∀ X Y : C, Module.Finite k (X ⟶ Y)
+  /-- The skeleton of the simple objects is finite. -/
+  finite_simpleClasses : Finite (SimpleClass C)
+
+namespace Linear.IsFiniteSemisimple
+variable {k : Type w} [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
+
+/-- The covering-family formulation of finite semisimplicity. -/
+theorem of_finset (h : IsSemisimpleCategory C) (hf : ∀ X Y : C, Module.Finite k (X ⟶ Y))
+    (s : Finset C) (hs : ∀ X : C, Simple X → ∃ Y ∈ s, Nonempty (X ≅ Y)) :
+    IsFiniteSemisimple k C :=
+  { toIsSemisimpleCategory := h, finiteDimensional_hom := hf,
+    finite_simpleClasses := SimpleClass.finite_of_finset hs }
+
+include k in
+/-- Read off a finite family of representatives from the simple skeleton. -/
+theorem exists_finset (h : IsFiniteSemisimple k C) :
+    ∃ s : Finset C, ∀ X : C, Simple X → ∃ Y ∈ s, Nonempty (X ≅ Y) := by
+  have := h.finite_simpleClasses
+  exact SimpleClass.exists_finset C
+
+end Linear.IsFiniteSemisimple
 
 end CategoryTheory

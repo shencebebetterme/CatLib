@@ -99,10 +99,7 @@ theorem isFinitePresemisimple :
     IsFinitePresemisimple k B :=
   letI := h.locallyLinear
   { presemisimple := h.isPresemisimple
-    isFiniteSemisimple := fun a b =>
-      have hab := h.isFiniteSemisimpleCategory a b
-      Linear.IsFiniteSemisimple.mk_of_finite_simpleClasses hab.toIsSemisimpleCategory
-        (fun f g => hab.finiteDimensional_hom f g) hab.finite_simpleClasses
+    isFiniteSemisimple := h.isFiniteSemisimpleCategory
     finite_equivalenceClasses := h.finite_simple }
 
 variable [IsAlgClosed k] {P : M.PlanarPivotal} (V : Pivotal P)

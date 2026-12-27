@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Semisimple.SimpleClasses
 
 public import CatLib.TensorCategory.Existence
 public import CatLib.TensorCategory.Duality.Simplicity
@@ -27,34 +28,6 @@ variable {C : Type u} [Category.{v} C]
 for an infinite skeleton. -/
 def simpleRank (C : Type u) [Category.{v} C] [HasZeroMorphisms C] : ℕ :=
   Nat.card (SimpleClass C)
-
-namespace SimpleClass
-section
-variable [HasZeroMorphisms C]
-
-theorem eq_of_iso {a b : SimpleClass C} (e : a.rep ≅ b.rep) : a = b := by
-  rw [← of_rep a, ← of_rep b]
-  exact of_eq_iff.mpr ⟨e⟩
-
-theorem rep_iso (X : C) [Simple X] : Nonempty ((of X).rep ≅ X) :=
-  ⟨repOfIso X⟩
-
-theorem eq_of_nonempty_rep_iso {a b : SimpleClass C} (h : Nonempty (a.rep ≅ b.rep)) :
-    a = b := eq_of_iso h.some
-
-theorem of_surjective (a : SimpleClass C) : ∃ (X : C) (_ : Simple X), of X = a :=
-  ⟨a.rep, inferInstance, a.of_rep⟩
-
-theorem exists_rep (a : SimpleClass C) :
-    ∃ (X : C) (h : Simple X), a = @of _ _ _ X h :=
-  ⟨a.rep, inferInstance, a.of_rep.symm⟩
-
-theorem exists_iso_rep (X : C) (_hX : Simple X) :
-    ∃ a : SimpleClass C, Nonempty (X ≅ a.rep) :=
-  ⟨of X, ⟨(repOfIso X).symm⟩⟩
-
-end
-end SimpleClass
 
 variable (k : Type w) [Field k] [Preadditive C] [Linear k C] [MonoidalCategory C]
 

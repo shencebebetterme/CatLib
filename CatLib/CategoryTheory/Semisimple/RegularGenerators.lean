@@ -26,20 +26,24 @@ namespace CategoryTheory
 
 variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
 
-/-- Over an algebraically closed field every morphism of a finite semisimple category is
-regular. -/
-theorem IsFiniteSemisimpleCategory.exists_regular [IsAlgClosed k]
-    [IsFiniteSemisimpleCategory C k] {A B : C} (f : A ⟶ B) : ∃ g : B ⟶ A, f ≫ g ≫ f = f := by
-  obtain ⟨I, _, X, o, -, hs, hd⟩ :=
-    IsFiniteSemisimpleCategory.exists_homOrthogonal_family (C := C) k
-  refine SemisimpleAbelian.exists_regular_of_schur (fun S => ∃ i, S = X i) ?_ (fun Z => ?_) f
-  · rintro S T ⟨i, rfl⟩ ⟨j, rfl⟩ t ht
-    obtain rfl : i = j := by
-      by_contra h
-      exact ht (o.eq_zero h t)
-    exact (SemisimpleAbelian.eq_zero_or_isIso_of_scalar k (hs i) t).resolve_left ht
-  · obtain ⟨D⟩ := hd Z
-    exact ⟨D.n, fun a => X (D.idx a), D.ι, D.π, fun a => ⟨_, rfl⟩, D.total⟩
+namespace Linear.IsFiniteSemisimple
+
+variable {k}
+
+/-- In a finite semisimple category every object is covered by simple objects. -/
+theorem exists_cover (h : IsFiniteSemisimple k C) (X : C) :
+    ∃ (n : ℕ) (S : Fin n → C) (ι : ∀ a, S a ⟶ X) (π : ∀ a, X ⟶ S a),
+      (∀ a, Simple (S a)) ∧ ∑ a, π a ≫ ι a = 𝟙 X := by
+  obtain ⟨n, S, π, ι, hS, -, hsum⟩ := (h.decompose X).exists_total
+  exact ⟨n, S, ι, π, hS, hsum⟩
+
+/-- Every morphism of a finite semisimple category has a generalised inverse. -/
+theorem exists_regular (h : IsFiniteSemisimple k C) {X Y : C} (f : X ⟶ Y) :
+    ∃ g : Y ⟶ X, f ≫ g ≫ f = f :=
+  SemisimpleAbelian.exists_regular_of_schur (fun Z : C => Simple Z)
+    (fun hS hT _ ht => h.isIso_of_ne_zero hS hT ht) (exists_cover h) f
+
+end Linear.IsFiniteSemisimple
 
 /-- A linear category over an algebraically closed field with finite biproducts, split
 idempotents, finite-dimensional spaces of morphisms and regular morphisms is finite semisimple
@@ -49,7 +53,7 @@ theorem isFiniteSemisimpleCategory_of_regular [IsAlgClosed k] [HasFiniteBiproduc
     [IsIdempotentComplete C] (hreg : ∀ {X Y : C} (f : X ⟶ Y), ∃ g : Y ⟶ X, f ≫ g ≫ f = f)
     (hfin : ∀ X Y : C, Module.Finite k (X ⟶ Y)) {J : Type*} [Finite J] (G : J → C)
     (hG : ∀ A : C, 𝟙 A ≠ 0 → ∃ (j : J) (f : G j ⟶ A), f ≠ 0) :
-    IsFiniteSemisimpleCategory C k := by
+    Linear.IsFiniteSemisimple k C := by
   let P : C → Prop := fun S => 𝟙 S ≠ 0 ∧ ∀ f : S ⟶ S, ∃ c : k, f = c • 𝟙 S
   have schur : ∀ {S T : C}, P S → P T → ∀ t : S ⟶ T, t ≠ 0 → IsIso t := fun hS hT t ht =>
     SemisimpleAbelian.isIso_of_regular_of_scalar k hreg hS.2 hT.2 t ht

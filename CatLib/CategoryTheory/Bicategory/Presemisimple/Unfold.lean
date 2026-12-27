@@ -19,43 +19,6 @@ namespace CategoryTheory
 
 open Limits
 
-namespace Linear
-
-variable {k : Type w'} [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
-
-/-- The simple objects of a finite semisimple category fall into finitely many isomorphism
-classes. -/
-theorem IsFiniteSemisimple.finite_simpleClasses (h : IsFiniteSemisimple k C) :
-    Finite {x : Quotient (isIsomorphicSetoid C) // Simple x.out} := by
-  obtain ⟨-, -, s, hs⟩ := h
-  have hex : ∀ x : {x : Quotient (isIsomorphicSetoid C) // Simple x.out},
-      ∃ S : s, Nonempty (x.1.out ≅ S.1) := fun x =>
-    let ⟨S, hS, hi⟩ := hs x.1.out x.2
-    ⟨⟨S, hS⟩, hi⟩
-  choose F hF using hex
-  refine Finite.of_injective F fun x y hxy => ?_
-  obtain ⟨ex⟩ := hF x
-  obtain ⟨ey⟩ := hF y
-  refine Subtype.ext ?_
-  rw [← Quotient.out_eq x.1, ← Quotient.out_eq y.1]
-  exact Quotient.sound ⟨ex ≪≫ eqToIso (congrArg Subtype.val hxy) ≪≫ ey.symm⟩
-
-/-- A semisimple category with finite-dimensional spaces of morphisms and finitely many
-isomorphism classes of simple objects is finite semisimple. -/
-theorem IsFiniteSemisimple.mk_of_finite_simpleClasses (hss : IsSemisimpleCategory C)
-    (hfin : ∀ X Y : C, Module.Finite k (X ⟶ Y))
-    (hcl : Finite {x : Quotient (isIsomorphicSetoid C) // Simple x.out}) :
-    IsFiniteSemisimple k C := by
-  classical
-  have := Fintype.ofFinite {x : Quotient (isIsomorphicSetoid C) // Simple x.out}
-  refine ⟨hss, hfin, Finset.univ.image
-    fun x : {x : Quotient (isIsomorphicSetoid C) // Simple x.out} => x.1.out, fun T hT => ?_⟩
-  obtain ⟨e⟩ : Nonempty ((⟦T⟧ : Quotient (isIsomorphicSetoid C)).out ≅ T) :=
-    Quotient.mk_out (s := isIsomorphicSetoid C) T
-  exact ⟨_, Finset.mem_image.2 ⟨⟨⟦T⟧, Simple.of_iso e⟩, Finset.mem_univ _, rfl⟩, ⟨e.symm⟩⟩
-
-end Linear
-
 namespace Bicategory
 
 variable {k : Type w'} [Field k] {B : Type u} [Bicategory.{w, v} B]

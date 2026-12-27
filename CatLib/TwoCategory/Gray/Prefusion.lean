@@ -68,7 +68,7 @@ See more: douglas-reutter-fusion-2-categories-4-manifolds p.37 -/
 structure IsPrefusion (M : TensorActions B) : Prop where
   locallyLinear : LocallyLinear k B
   isPresemisimple : Presemisimple k B
-  isFiniteSemisimpleCategory (A X : B) : IsFiniteSemisimpleCategory (A ⟶ X) k
+  isFiniteSemisimpleCategory (A X : B) : Linear.IsFiniteSemisimple k (A ⟶ X)
   finite_simple :
     Finite (Quot fun X Y : {X : B // IsSimple X} => Nonempty (Bicategory.Equivalence X.1 Y.1))
   tensorLeft_map_add (A : B) {X Y : B} {f g : X ⟶ Y} (α β : f ⟶ g) :

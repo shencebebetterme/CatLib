@@ -84,7 +84,7 @@ theorem isFiniteSemisimple_of_section (h : Linear.IsFiniteSemisimple k A) [H.Add
   have hfin (b b' : B) : Module.Finite k (b ⟶ b') := by
     obtain ⟨a, ⟨r⟩⟩ := hr b
     obtain ⟨a', ⟨r'⟩⟩ := hr b'
-    have := h.2.1 a (P.obj a')
+    have := h.finiteDimensional_hom a (P.obj a')
     refine Module.Finite.of_surjective ((Linear.leftComp k b' r.i) ∘ₗ
       (Linear.rightComp k (H.obj a) (e.app a' ≫ r'.r)) ∘ₗ
         (H.mapLinearMap k : (a ⟶ P.obj a') →ₗ[k] _)) fun t => ?_
@@ -93,7 +93,7 @@ theorem isFiniteSemisimple_of_section (h : Linear.IsFiniteSemisimple k A) [H.Add
     change r.i ≫ H.map f ≫ e.app a' ≫ r'.r = t
     rw [reassoc_of% hf]
     simp
-  obtain ⟨S, hS⟩ := h.2.2
+  obtain ⟨S, hS⟩ := h.exists_finset
   have hG (b : B) (hb : 𝟙 b ≠ 0) : ∃ (j : S) (f : H.obj j.1 ⟶ b), f ≠ 0 := by
     obtain ⟨a, ⟨r⟩⟩ := hr b
     obtain ⟨n, T, i, p, hT, hsum⟩ := Linear.IsFiniteSemisimple.exists_cover h a

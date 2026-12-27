@@ -235,8 +235,8 @@ theorem exists_factorization_of_simple [IsAlgClosed k] {a : B}
     hB.separableMonadsSplit b p (isSeparableMonad_retractId hiq)
   have hp : ∀ f : p ⟶ p, ∃ t : k, f = t • 𝟙 p :=
     SemisimpleAbelian.exists_smul_id_of_division k
-      (fun f => (eq_or_ne f 0).imp_right (hB.isFiniteSemisimple b b).isIso_of_ne_zero)
-      ((hB.isFiniteSemisimple b b).2.1 p p)
+      (fun f => (eq_or_ne f 0).imp_right ((hB.isFiniteSemisimple b b).isIso_of_ne_zero inferInstance inferInstance))
+      ((hB.isFiniteSemisimple b b).finiteDimensional_hom p p)
   have hc : Simple (𝟙 c) := simple_id_of_splitting (section_ S.adj.counit) S.adj.counit
     (IsSplitEpi.id _) S.ψ (hB.isFiniteSemisimple c c) (Simple.not_isZero p) hp
   obtain ⟨ι, ρ, ⟨d⟩⟩ := ha c hc

@@ -30,6 +30,8 @@ open CategoryTheory Limits MonoidalCategory Bicategory
 attribute [local instance] Bimod.homZero Bimod.homAdd Bimod.homNeg Bimod.homSub Bimod.homNSMul
   Bimod.homZSMul Bimod.bimodAddCommGroup Bimod.bimodPreadditive Bimod.homSMul Bimod.bimodLinear
 
+attribute [local instance] CategoryTheory.Abelian.hasFiniteBiproducts
+
 /-- A semisimple finite abelian linear category is a finite semisimple category. -/
 theorem CatLib.TensorCategory.linearIsFiniteSemisimple_of_isFiniteAbelian (k : Type*) [Field k] (C : Type*)
     [Category C] [Preadditive C] [Linear k C] [CatLib.AdmitsFiniteAbelian k C]
@@ -37,15 +39,13 @@ theorem CatLib.TensorCategory.linearIsFiniteSemisimple_of_isFiniteAbelian (k : T
   classical
   obtain ⟨a, ha⟩ := CatLib.AdmitsLocallyFinite.abelian (k := k) (C := C)
   subst ha
-  obtain ⟨n, S, -, hall⟩ := CatLib.AdmitsFiniteAbelian.simple_representatives (k := k) (C := C)
-  refine ⟨?_, CatLib.AdmitsLocallyFinite.finite_hom, Finset.univ.image S, fun T hT => ?_⟩
-  · exact
-      { toHasSchurDecomposition := CatLib.HasSchurDecomposition.ofAbelian
-          (fun X => (CatLib.hasSimpleBiproduct_iff X).mp (CatLib.HasSimpleBiproducts.decompose X))
-        out := fun n => (HasFiniteBiproducts.of_hasFiniteProducts (C := C)).out n
-        idempotents_split := IsIdempotentComplete.idempotents_split }
-  · obtain ⟨i, hi⟩ := hall T hT
-    exact ⟨S i, Finset.mem_image_of_mem S (Finset.mem_univ i), hi⟩
+  exact
+    { toHasSchurDecomposition := CatLib.HasSchurDecomposition.ofAbelian
+        (fun X => (CatLib.hasSimpleBiproduct_iff X).mp (CatLib.HasSimpleBiproducts.decompose X))
+      toHasFiniteBiproducts := inferInstance
+      toIsIdempotentComplete := inferInstance
+      finiteDimensional_hom := CatLib.AdmitsLocallyFinite.finite_hom
+      finite_simpleClasses := CatLib.AdmitsFiniteAbelian.finite_simples (k := k) }
 
 namespace CategoryTheory.Bicategory.SeparableMonad
 

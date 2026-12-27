@@ -176,17 +176,17 @@ include hdom hcod hsec in
 /-- The algebras of a separable linear monad on a finite semisimple category over an algebraically
 closed field form a finite semisimple category. -/
 theorem isFiniteSemisimpleCategory_algebra [IsAlgClosed k] :
-    IsFiniteSemisimpleCategory (toMonad p).Algebra k := by
+    Linear.IsFiniteSemisimple k (toMonad p).Algebra := by
   have := isIdempotentComplete_algebra p
   have := hasFiniteBiproducts_algebra p
   obtain ⟨I, _, X, -, -, -, hd⟩ :=
-    IsFiniteSemisimpleCategory.exists_homOrthogonal_family (C := C) k
+    Linear.IsFiniteSemisimple.exists_homOrthogonal_family (C := C) k
   refine isFiniteSemisimpleCategory_of_regular k (fun {A B} f => ?_)
     (fun A B => haveI : Module.Finite k (A.A ⟶ B.A) :=
-      IsFiniteSemisimpleCategory.finiteDimensional_hom _ _
+      Linear.IsFiniteSemisimple.finiteDimensional_hom _ _
       CatLib.TensorCategory.MonadAlgebra.finite_hom k _ A B)
     (fun i => (toMonad p).free.obj (X i)) fun A hA => ?_
-  · obtain ⟨g, hg⟩ := IsFiniteSemisimpleCategory.exists_regular (C := C) k f.f
+  · obtain ⟨g, hg⟩ := (inferInstance : Linear.IsFiniteSemisimple k C).exists_regular f.f
     let s : B ⟶ (toMonad p).free.obj B.A :=
       ⟨algebraSection c B, algebraSection_isHom c hdom hcod B⟩
     let act : (toMonad p).free.obj A.A ⟶ A := ⟨A.a, A.assoc.symm⟩

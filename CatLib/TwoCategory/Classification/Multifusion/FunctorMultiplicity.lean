@@ -34,8 +34,8 @@ theorem exists_bound_of_retracts (h : Linear.IsFiniteSemisimple k T) (G : T ⥤ 
       𝟙 Q ≠ 0 → (∀ i, s i ≫ r i = 𝟙 Q) → (∀ i j, i ≠ j → s i ≫ r j = 0) → N ≤ c := by
   classical
   have := h.1
-  have := h.2.1
-  obtain ⟨s₀, hs₀⟩ := h.2.2
+  have := h.finiteDimensional_hom
+  obtain ⟨s₀, hs₀⟩ := h.exists_finset
   let ℓ (X : T) : ℕ := Module.finrank k (Pieces s₀ X)
   have hℓ {X Y : T} (e : X ≅ Y) : ℓ X ≤ ℓ Y :=
     LinearMap.finrank_le_finrank_of_injective (f := Pieces.post k s₀ e.hom) fun v w hvw =>

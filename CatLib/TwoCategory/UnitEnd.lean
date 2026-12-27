@@ -83,12 +83,12 @@ theorem isMultifusion_end {a : B} (h : Linear.IsFiniteSemisimple k (a ⟶ a))
     (hadj : ∀ f : a ⟶ a, HasAdjoints f) : CatLib.AdmitsMultifusion k (EndMonoidal a) := by
   classical
   have := h.1
-  obtain ⟨s, hs⟩ := h.2.2
+  obtain ⟨s, hs⟩ := h.exists_finset
   refine SemisimpleAbelian.isMultifusion_of_schur k (fun X : a ⟶ a => Simple X)
-    (fun hS hT t ht => ?_) (fun S T _ _ => h.2.1 S T) (fun X => ?_)
+    (fun hS hT t ht => ?_) (fun S T _ _ => h.finiteDimensional_hom S T) (fun X => ?_)
     (fun j => (s.equivFin.symm j).1) (fun A hA => Or.inr ?_)
     (nonempty_rigidCategory_end hadj) (monoidalPreadditive_end k a) (monoidalLinear_end k a)
-  · have := hS; have := hT; exact h.isIso_of_ne_zero ht
+  · exact h.isIso_of_ne_zero hS hT ht
   · obtain ⟨n, S, c, hS, hc, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose X
     let e := e₀.symm
     exact ⟨n, S, c, hS, hc, ⟨e.symm⟩⟩

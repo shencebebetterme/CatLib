@@ -65,11 +65,11 @@ theorem isFiniteSemisimple_of_cover (h : ∀ i, Linear.IsFiniteSemisimple k (B i
     rw [← Category.comp_id η, ← hcr a', Preadditive.comp_sum]
     exact Finset.sum_eq_zero fun i _ => by rw [reassoc_of% h₁ i, zero_comp]
   have hfin (a a' : A) : Module.Finite k (a ⟶ a') := by
-    have (i : I) := (h i).2.1 ((H i).obj a) ((H i).obj a')
+    have (i : I) := (h i).finiteDimensional_hom ((H i).obj a) ((H i).obj a')
     refine Module.Finite.of_injective (LinearMap.pi fun i =>
       ((H i).mapLinearMap k : (a ⟶ a') →ₗ[k] _)) ((injective_iff_map_eq_zero _).2 fun η hη => ?_)
     exact hfaith fun i => congrFun hη i
-  choose S hS using fun i => (h i).2.2
+  choose S hS using fun i => (h i).exists_finset
   choose g hg using hG
   have hG' (b : A) (hb : 𝟙 b ≠ 0) : ∃ (j : Σ i, S i) (f : g j.1 j.2.1 ⟶ b), f ≠ 0 := by
     obtain ⟨i, hi⟩ : ∃ i, (H i).map (𝟙 b) ≠ 0 := by

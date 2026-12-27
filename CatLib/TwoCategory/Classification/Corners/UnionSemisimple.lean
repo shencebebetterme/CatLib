@@ -46,7 +46,7 @@ theorem isFiniteSemisimple_pi (h : ∀ i (x y : B i), Linear.IsFiniteSemisimple 
   have hreg {F G : ∀ i, (X i ⟶ Y i)} (θ : F ⟶ G) : ∃ η : G ⟶ F, θ ≫ η ≫ θ = θ := by
     choose η hη using fun i => Linear.IsFiniteSemisimple.exists_regular (h i (X i) (Y i)) (θ i)
     exact ⟨η, funext hη⟩
-  choose s hs using fun i => (h i (X i) (Y i)).2.2
+  choose s hs using fun i => (h i (X i) (Y i)).exists_finset
   let g (i : ι) (t : Option (s i)) : X i ⟶ Y i := t.elim 0 (·.1)
   have hG (F : ∀ i, (X i ⟶ Y i)) (hF : 𝟙 F ≠ 0) :
       ∃ (j : ∀ i, Option (s i)) (θ : (fun i => g i (j i)) ⟶ F), θ ≠ 0 := by

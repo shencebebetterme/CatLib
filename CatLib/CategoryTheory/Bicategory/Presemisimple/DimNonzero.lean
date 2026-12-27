@@ -36,14 +36,6 @@ open Limits
 
 variable {C : Type u} [Bicategory.{w, v} C] [∀ a b : C, Preadditive (a ⟶ b)]
 
-/-- The representatives of the classes of simple 1-morphisms meet every class. -/
-theorem exists_iso_out {A B : C} (g : A ⟶ B) [Simple g] :
-    ∃ x : SimpleHom A B, Nonempty (g ≅ x.1.out) := by
-  let q := _root_.Quotient.mk (isIsomorphicSetoid (A ⟶ B)) g
-  have h : Nonempty (q.out ≅ g) := _root_.Quotient.mk_out (s := isIsomorphicSetoid (A ⟶ B)) g
-  obtain ⟨e⟩ := h
-  exact ⟨⟨q, Simple.of_iso e⟩, ⟨e.symm⟩⟩
-
 variable {k : Type w'} [Field k] [∀ a b : C, Linear k (a ⟶ b)] [LocallyLinear k C]
   [hC : IsFinitePresemisimple k C] [IsAlgClosed k] {A B : C}
 
@@ -53,22 +45,21 @@ theorem finrank_hom_comm [CharZero k] (u s : A ⟶ B) [Simple s] :
     Module.finrank k (u ⟶ s) = Module.finrank k (s ⟶ u) := by
   classical
   have := isPresemisimple_hom (k := k) A B
-  obtain ⟨x, ⟨e⟩⟩ := exists_iso_out s
-  obtain ⟨D⟩ := SimpleDecomposition.nonempty (s := fun x : SimpleHom A B => x.1.out)
-    (fun g hg => exists_iso_out g) u
-  have := x.2
-  have := (hC.isFiniteSemisimple A B).2.1 u x.1.out
-  have := (hC.isFiniteSemisimple A B).2.1 x.1.out u
-  have hinj : ∀ i l : SimpleHom A B, Nonempty (i.1.out ≅ l.1.out) → i = l :=
-    fun i l h => Subtype.ext (Quotient.out_equiv_out.1 h)
-  have hsc : ∀ (i : SimpleHom A B) (φ : i.1.out ⟶ i.1.out), ∃ c : k, φ = c • 𝟙 i.1.out :=
-    fun i φ => have := i.2; exists_eq_smul_id i.1.out φ
-  have key : Module.finrank k (u ⟶ x.1.out) = Module.finrank k (x.1.out ⟶ u) := by
-    refine Nat.cast_injective (R := k) (smul_left_injective k (id_nonzero x.1.out) ?_)
-    change (_ : k) • 𝟙 x.1.out = _ • 𝟙 x.1.out
-    rw [← LinearMap.trace_one k (u ⟶ x.1.out), ← LinearMap.trace_one k (x.1.out ⟶ u),
-      D.trace_smul_eq_sum_hom_to (fun i => i.2) hinj hsc (fun i => 1) x,
-      D.trace_smul_eq_sum_hom_from (fun i => i.2) hinj hsc (fun i => 1) x]
+  obtain ⟨x, ⟨e⟩⟩ := CatLib.SimpleClass.exists_iso_rep s inferInstance
+  obtain ⟨D⟩ := SimpleDecomposition.nonempty (s := fun x : CatLib.SimpleClass (A ⟶ B) => x.rep)
+    CatLib.SimpleClass.exists_iso_rep u
+  have := (hC.isFiniteSemisimple A B).finiteDimensional_hom u x.rep
+  have := (hC.isFiniteSemisimple A B).finiteDimensional_hom x.rep u
+  have hinj : ∀ i l : CatLib.SimpleClass (A ⟶ B), Nonempty (i.rep ≅ l.rep) → i = l :=
+    fun i l h => CatLib.SimpleClass.eq_of_nonempty_rep_iso h
+  have hsc : ∀ (i : CatLib.SimpleClass (A ⟶ B)) (φ : i.rep ⟶ i.rep), ∃ c : k, φ = c • 𝟙 i.rep :=
+    fun i φ => exists_eq_smul_id i.rep φ
+  have key : Module.finrank k (u ⟶ x.rep) = Module.finrank k (x.rep ⟶ u) := by
+    refine Nat.cast_injective (R := k) (smul_left_injective k (id_nonzero x.rep) ?_)
+    change (_ : k) • 𝟙 x.rep = _ • 𝟙 x.rep
+    rw [← LinearMap.trace_one k (u ⟶ x.rep), ← LinearMap.trace_one k (x.rep ⟶ u),
+      D.trace_smul_eq_sum_hom_to (fun i => CatLib.SimpleClass.simple_rep i) hinj hsc (fun i => 1) x,
+      D.trace_smul_eq_sum_hom_from (fun i => CatLib.SimpleClass.simple_rep i) hinj hsc (fun i => 1) x]
     refine Finset.sum_congr rfl fun j _ => ?_
     simp
   rw [(Linear.homCongr k (Iso.refl u) e).finrank_eq, key,
@@ -80,40 +71,39 @@ omit [CharZero k] in
 include hC in
 /-- The loop on the source of a compatible pair is the sum of the multiplicities of the simple
 1-morphisms times their loops. -/
-theorem endScalar_sourceLoop_eq_sum_finrank [Fintype (SimpleHom A B)] (hA : IsSimple A)
+theorem endScalar_sourceLoop_eq_sum_finrank [Fintype (CatLib.SimpleClass (A ⟶ B))] (hA : IsSimple A)
     {u : A ⟶ B} {u' : B ⟶ A} {β : Biadjunction u u'} (hβ : β.IsPivotal P) :
-    endScalar k β.sourceLoop = ∑ x : SimpleHom A B,
-      (Module.finrank k (u ⟶ x.1.out) : k) *
-        endScalar k (P.biadjunction x.1.out).sourceLoop := by
-  rw [endScalar_sourceLoop_eq_sum (fun x : SimpleHom A B => x.2)
-    (fun i l h => Subtype.ext (Quotient.out_equiv_out.1 h))
-    (fun g hg => exists_iso_out g) (fun x => P.biadjunction x.1.out) hA β]
+    endScalar k β.sourceLoop = ∑ x : CatLib.SimpleClass (A ⟶ B),
+      (Module.finrank k (u ⟶ x.rep) : k) *
+        endScalar k (P.biadjunction x.rep).sourceLoop := by
+  rw [endScalar_sourceLoop_eq_sum (fun x : CatLib.SimpleClass (A ⟶ B) => CatLib.SimpleClass.simple_rep x)
+    (fun i l h => CatLib.SimpleClass.eq_of_nonempty_rep_iso h)
+    CatLib.SimpleClass.exists_iso_rep (fun x => P.biadjunction x.rep) hA β]
   refine Finset.sum_congr rfl fun x _ => congrArg (· * _) ?_
-  have := (hC.isFiniteSemisimple A B).2.1 u x.1.out
-  rw [← LinearMap.trace_one k (u ⟶ x.1.out)]
+  have := (hC.isFiniteSemisimple A B).finiteDimensional_hom u x.rep
+  rw [← LinearMap.trace_one k (u ⟶ x.rep)]
   exact congrArg _ (LinearMap.ext fun φ => hβ.rotate_eq (P.isPivotal_biadjunction _) φ)
 
 include hC in
 /-- **The squared norm of a simple 1-endomorphism of a simple object is totally nonnegative.** -/
-theorem exists_monic_aeval_loops (hA : IsSimple A) (x : SimpleHom A A) :
+theorem exists_monic_aeval_loops (hA : IsSimple A) (x : CatLib.SimpleClass (A ⟶ A)) :
     ∃ p : Polynomial ℤ, p.Monic ∧
-      Polynomial.aeval (endScalar k (P.biadjunction x.1.out).sourceLoop *
-        endScalar k (P.biadjunction x.1.out).targetLoop) p = 0 ∧
+      Polynomial.aeval (endScalar k (P.biadjunction x.rep).sourceLoop *
+        endScalar k (P.biadjunction x.rep).targetLoop) p = 0 ∧
       ∀ z : ℂ, Polynomial.aeval z p = 0 → ∃ r : ℝ, 0 ≤ r ∧ z = r := by
   classical
   have := (hC.isFiniteSemisimple A A).finite_simpleClasses
-  have := Fintype.ofFinite (SimpleHom A A)
-  let β := fun y : SimpleHom A A => P.biadjunction y.1.out
+  have := Fintype.ofFinite (CatLib.SimpleClass (A ⟶ A))
+  let β := fun y : CatLib.SimpleClass (A ⟶ A) => P.biadjunction y.rep
   have hβ : ∀ y, (β y).IsPivotal P := fun y => P.isPivotal_biadjunction _
-  let N : Matrix (SimpleHom A A) (SimpleHom A A) ℤ :=
-    fun j l => (Module.finrank k (x.1.out ≫ j.1.out ⟶ l.1.out) : ℤ)
+  let N : Matrix (CatLib.SimpleClass (A ⟶ A)) (CatLib.SimpleClass (A ⟶ A)) ℤ :=
+    fun j l => (Module.finrank k (x.rep ≫ j.rep ⟶ l.rep) : ℤ)
   refine ⟨(N.transpose * N).charpoly, Matrix.charpoly_monic _, ?_,
     fun z hz => CatLib.exists_nonneg_of_aeval_gram N hz⟩
   rw [mul_comm]
   refine SquaredNorm.aeval_mul_charpoly_eq_zero N
     (fun j => endScalar k (β j).sourceLoop) (fun h => ?_) _ _ (fun j => ?_) fun l => ?_
-  · have := x.2
-    exact endScalar_sourceLoop_ne_zero (k := k) hA (β x) (congrFun h x)
+  · exact endScalar_sourceLoop_ne_zero (k := k) hA (β x) (congrFun h x)
   · have := endScalar_sourceLoop_eq_sum_finrank (k := k) P hA ((hβ x).comp (hβ j))
     rw [endScalar_sourceLoop_comp (k := k) hA (β x) (β j)] at this
     simp only [N, Int.cast_natCast]
@@ -125,9 +115,8 @@ theorem exists_monic_aeval_loops (hA : IsSimple A) (x : SimpleHom A A) :
     simp only [N, Int.cast_natCast]
     rw [mul_comm (endScalar k (β x).targetLoop)]
     refine Eq.trans (Finset.sum_congr rfl fun j _ => ?_) this.symm
-    have := j.2
-    rw [finrank_hom_comm (k := k) (P.dual x.1.out ≫ l.1.out) j.1.out,
-      ← (Adjunction.homEquivLinear k (β x).leftAdj j.1.out l.1.out).finrank_eq]
+    rw [finrank_hom_comm (k := k) (P.dual x.rep ≫ l.rep) j.rep,
+      ← (Adjunction.homEquivLinear k (β x).leftAdj j.rep l.rep).finrank_eq]
 
 include hC P in
 /-- **The dimension of a finite presemisimple 2-category with a planar pivotal structure is not
@@ -149,24 +138,22 @@ theorem dim_ne_zero (hne : ∃ X : C, IsSimple X) : Bicategory.dim C k ≠ 0 := 
   obtain ⟨X₀, hX₀⟩ := hne
   have : Nonempty (SimpleComponents C) := ⟨Quot.mk _ ⟨X₀, hX₀⟩⟩
   choose rep hrep using fun c : SimpleComponents C => Quot.exists_rep c
-  have hfin : ∀ c, Finite (SimpleHom (rep c).1 (rep c).1) := fun c =>
+  have hfin : ∀ c, Finite (CatLib.SimpleClass ((rep c).1 ⟶ (rep c).1)) := fun c =>
     (hC.isFiniteSemisimple _ _).finite_simpleClasses
-  let _ := fun c => Fintype.ofFinite (SimpleHom (rep c).1 (rep c).1)
-  have : ∀ c, Nonempty (SimpleHom (rep c).1 (rep c).1) := fun c =>
+  let _ := fun c => Fintype.ofFinite (CatLib.SimpleClass ((rep c).1 ⟶ (rep c).1))
+  have : ∀ c, Nonempty (CatLib.SimpleClass ((rep c).1 ⟶ (rep c).1)) := fun c =>
     have := hC.presemisimple.simple_id_of_isSimple (rep c).2
-    let ⟨x, _⟩ := exists_iso_out (𝟙 (rep c).1)
-    ⟨x⟩
-  have hdim : ∀ c, componentDim k c = ∑ x : SimpleHom (rep c).1 (rep c).1,
-      endScalar k (P.biadjunction x.1.out).sourceLoop *
-        endScalar k (P.biadjunction x.1.out).targetLoop := fun c => by
+    ⟨CatLib.SimpleClass.of (𝟙 (rep c).1)⟩
+  have hdim : ∀ c, componentDim k c = ∑ x : CatLib.SimpleClass ((rep c).1 ⟶ (rep c).1),
+      endScalar k (P.biadjunction x.rep).sourceLoop *
+        endScalar k (P.biadjunction x.rep).targetLoop := fun c => by
     conv_lhs => rw [← hrep c]
-    rw [componentDim_mk, homDim_eq_sum_loops fun x => P.biadjunction x.1.out]
+    rw [componentDim_mk, homDim_eq_sum_loops fun x => P.biadjunction x.rep]
   rw [Bicategory.dim, finsum_eq_sum_of_fintype, Finset.sum_congr rfl fun c _ => by rw [hdim c]]
   refine SquaredNorm.sum_inv_sum_ne_zero_of_nonneg_roots _ (fun c x => ?_)
     fun c x => exists_monic_aeval_loops P (rep c).2 x
-  have := x.2
-  have := simple_of_biadjunction (k := k) (P.biadjunction x.1.out)
+  have := simple_of_biadjunction (k := k) (P.biadjunction x.rep)
   exact mul_ne_zero (endScalar_sourceLoop_ne_zero (rep c).2 _)
-    (endScalar_sourceLoop_ne_zero (rep c).2 (P.biadjunction x.1.out).symm)
+    (endScalar_sourceLoop_ne_zero (rep c).2 (P.biadjunction x.rep).symm)
 
 end CategoryTheory.Bicategory.IsFinitePresemisimple

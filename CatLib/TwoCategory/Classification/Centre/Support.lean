@@ -30,7 +30,7 @@ theorem exists_generator {k : Type w₀} [Field k] {A : Type u} [Category.{v} A]
       ∃ (n : ℕ) (a : Fin n → (g ⟶ F)) (b : Fin n → (F ⟶ g)), ∑ t, a t ≫ b t = 𝟙 g := by
   classical
   have := h.1
-  obtain ⟨s, hs⟩ := h.2.2
+  obtain ⟨s, hs⟩ := h.exists_finset
   refine ⟨⨁ fun T : s => T.1, fun g => ?_⟩
   obtain ⟨n, S, i, p, hS, hsum⟩ := h.exists_cover g
   choose T hT e using fun t => hs (S t) (hS t)

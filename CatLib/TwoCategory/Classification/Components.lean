@@ -123,8 +123,8 @@ theorem exists_simple_split [IsAlgClosed k] {X : B} {p : X ⟶ X} [Simple p]
     hB.separableMonadsSplit X p (isSeparableMonad_retractId h.retract)
   have hp : ∀ f : p ⟶ p, ∃ t : k, f = t • 𝟙 p :=
     SemisimpleAbelian.exists_smul_id_of_division k
-      (fun f => (eq_or_ne f 0).imp_right (hB.isFiniteSemisimple X X).isIso_of_ne_zero)
-      ((hB.isFiniteSemisimple X X).2.1 p p)
+      (fun f => (eq_or_ne f 0).imp_right ((hB.isFiniteSemisimple X X).isIso_of_ne_zero inferInstance inferInstance))
+      ((hB.isFiniteSemisimple X X).finiteDimensional_hom p p)
   have hc : Simple (𝟙 c) := simple_id_of_splitting (section_ S.adj.counit) S.adj.counit
     (IsSplitEpi.id _) S.ψ (hB.isFiniteSemisimple c c) (Simple.not_isZero p) hp
   have hm : IsIso (monadMul p) :=

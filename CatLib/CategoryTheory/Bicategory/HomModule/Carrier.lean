@@ -18,8 +18,6 @@ The theorem that a finite semisimple 2-category is a 2-category of module catego
 module categories whose objects live in one universe large enough for the 1-morphisms and the
 2-morphisms. `HomCat a b` is the category `a ⟶ b` with its objects placed there.
 
-* `CategoryTheory.Linear.IsFiniteSemisimple.isIso_of_ne_zero`: Schur's lemma in a finite
-  semisimple category.
 * `CategoryTheory.Bicategory.HomCat.isFiniteAbelian`,
   `CategoryTheory.Bicategory.HomCat.isSemisimple`: `HomCat a b` is a finite semisimple abelian
   category when `a ⟶ b` is finite semisimple.
@@ -30,18 +28,6 @@ universe w w' v u v₁ u₁
 namespace CategoryTheory
 
 open Limits
-
-namespace Linear.IsFiniteSemisimple
-
-variable {k : Type w} [Field k] {C : Type u₁} [Category.{v₁} C] [Preadditive C] [Linear k C]
-
-/-- In a finite semisimple category a non-zero morphism between simple objects is invertible. -/
-theorem isIso_of_ne_zero (h : IsFiniteSemisimple k C) {S T : C} [Simple S] [Simple T]
-    {t : S ⟶ T} (ht : t ≠ 0) : IsIso t := by
-  have := h.1
-  exact HasSchurDecomposition.isIso_of_ne_zero ‹_› ‹_› ht
-
-end Linear.IsFiniteSemisimple
 
 namespace Bicategory
 
@@ -98,9 +84,9 @@ theorem exists_bicone {n : ℕ} {S : Fin n → HomCat a b} (c : Bicone fun i => 
         (IsBilimit.total (C := (a ⟶ b)) hc))⟩⟩
   by_cases hij : i = j
   · subst hij
-    rw [dif_pos rfl, eqToHom_refl]
+    rw [dite_eq_left rfl, eqToHom_refl]
     exact bicone_ι_π_self c i
-  · rw [dif_neg hij]
+  · rw [dite_eq_right hij]
     exact bicone_ι_π_ne c hij
 
 omit [∀ a b : B, Linear k (a ⟶ b)] in
@@ -118,7 +104,7 @@ include h
 /-- Schur's lemma in `HomCat a b`. -/
 theorem isIso_of_ne_zero {S T : HomCat a b} (hS : Simple S.hom) (hT : Simple T.hom) {t : S ⟶ T}
     (ht : t ≠ 0) : IsIso t := by
-  have : IsIso (C := (a ⟶ b)) t := h.isIso_of_ne_zero ht
+  have : IsIso (C := (a ⟶ b)) t := h.isIso_of_ne_zero hS hT ht
   exact ⟨⟨inv (C := (a ⟶ b)) t, IsIso.hom_inv_id (C := (a ⟶ b)) t,
     IsIso.inv_hom_id (C := (a ⟶ b)) t⟩⟩
 
@@ -136,9 +122,9 @@ theorem exists_decomposition (X : HomCat a b) : ∃ (n : ℕ) (S : Fin n → Hom
 theorem isFiniteAbelian : CatLib.AdmitsFiniteAbelian k (HomCat a b) := by
   have := h.1
   have := hasFiniteBiproducts (a := a) (b := b)
-  obtain ⟨s, hs⟩ := h.2.2
+  obtain ⟨s, hs⟩ := h.exists_finset
   refine SemisimpleAbelian.isFiniteAbelian_of_schur k (fun X : HomCat a b => Simple X.hom)
-    (fun hS hT t ht => isIso_of_ne_zero h hS hT ht) (fun S T _ _ => h.2.1 S.hom T.hom)
+    (fun hS hT t ht => isIso_of_ne_zero h hS hT ht) (fun S T _ _ => h.finiteDimensional_hom S.hom T.hom)
     (exists_decomposition h) (fun j => ⟨(s.equivFin.symm j).1⟩) fun A hA => Or.inr ?_
   obtain ⟨S, hS, ⟨e⟩⟩ := hs A.hom hA
   refine ⟨s.equivFin ⟨S, hS⟩, ⟨?_ ≪≫ eqToIso (by rw [Equiv.symm_apply_apply] :

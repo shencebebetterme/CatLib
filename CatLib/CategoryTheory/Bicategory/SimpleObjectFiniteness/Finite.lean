@@ -116,7 +116,7 @@ theorem exists_monadSplitting_of_simple (hadj : ∀ {a b : B} (f : a ⟶ b), Has
   have := (hB a a).1
   have := EndCat.monoidalPreadditive (a := a) k
   have := EndCat.monoidalLinear (a := a) k
-  have : ∀ Y Z : EndCat a, Module.Finite k (Y ⟶ Z) := fun Y Z => (hB a a).2.1 Y.hom Z.hom
+  have : ∀ Y Z : EndCat a, Module.Finite k (Y ⟶ Z) := fun Y Z => (hB a a).finiteDimensional_hom Y.hom Z.hom
   obtain ⟨J, _, S, hS, hdec⟩ := (hB a a).exists_family
   choose D hD using fun j => exists_forall_finrank_comp_le a hB (S j)
   let I := Σ n : Fin (∑ j, D j + 1), Fin n → J
@@ -154,11 +154,11 @@ theorem exists_monadSplitting_of_simple (hadj : ∀ {a b : B} (f : a ⟶ b), Has
         ← IsBilimit.total hc', Preadditive.sum_comp]
       exact Finset.sum_eq_zero fun i _ => by rw [Category.assoc, hall, comp_zero]
     have := hA' i
-    have := (hB b b).isIso_of_ne_zero hi
+    have := (hB b b).isIso_of_ne_zero inferInstance inferInstance hi
     exact ⟨inv (c'.ι i ≫ ec'.hom ≫ adj.counit) ≫ c'.ι i ≫ ec'.hom, by simp⟩
   have hX : ∀ j, Module.finrank k (S j ⟶ l ≫ r) ≤ D j := fun j => by
     refine le_trans ?_ (hD j b l hl)
-    have := (hB a b).2.1 (S j ≫ l) l
+    have := (hB a b).finiteDimensional_hom (S j ≫ l) l
     let φ : (S j ⟶ l ≫ r) →ₗ[k] (S j ≫ l ⟶ l) :=
       Linear.rightComp k (S j ≫ l) ((α_ l r l).hom ≫ l ◁ adj.counit ≫ (ρ_ l).hom) ∘ₗ
         whiskerRightLinear k (S j) (l ≫ r) l

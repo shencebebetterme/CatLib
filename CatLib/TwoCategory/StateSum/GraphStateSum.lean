@@ -34,10 +34,12 @@ theorem nonempty_skeleton_semistrictMonoidal (M : TensorActions B) : Nonempty (S
     obj := Set.range fun q : Quot R => (q.out).1
     hom := fun A X Y => {f | A ∈ Set.range (fun q : Quot R => (q.out).1) ∧
       X ∈ Set.range (fun q : Quot R => (q.out).1) ∧
-      Y ∈ Set.range (fun q : Quot R => (q.out).1) ∧ Simple f ∧
-      (Quotient.mk (isIsomorphicSetoid _) f).out = f}
+      Y ∈ Set.range (fun q : Quot R => (q.out).1) ∧
+      f ∈ Set.range (fun q : CatLib.SimpleClass (M.tensorObj A X ⟶ Y) => q.rep)}
     isSimple_of_mem := ?_
-    simple_of_mem := fun hf => hf.2.2.2.1
+    simple_of_mem := fun hf => by
+      obtain ⟨_, _, _, q, rfl⟩ := hf
+      infer_instance
     mem_obj_of_mem_hom := fun hf => ⟨hf.1, hf.2.1, hf.2.2.1⟩
     existsUnique_obj := ?_
     existsUnique_hom := ?_ }⟩
@@ -50,12 +52,7 @@ theorem nonempty_skeleton_semistrictMonoidal (M : TensorActions B) : Nonempty (S
       exact congrArg (fun p : Quot R => p.out.1)
         ((Quot.out_eq q).symm.trans (Quot.sound hq).symm)
   · intro A X Y f hA hX hY hf
-    have he : Nonempty (f ≅ (Quotient.mk (isIsomorphicSetoid _) f).out) :=
-      Quotient.exact (Quotient.out_eq (Quotient.mk (isIsomorphicSetoid _) f)).symm
-    refine ⟨_, ⟨⟨hA, hX, hY, Simple.of_iso he.some.symm, ?_⟩, he⟩, ?_⟩
-    · rw [Quotient.out_eq]
-    · rintro g ⟨⟨_, _, _, _, hg⟩, hfg⟩
-      rw [← hg]
-      exact congrArg Quotient.out (Quotient.sound hfg).symm
+    obtain ⟨g, ⟨hg, he⟩, hu⟩ := CatLib.SimpleClass.existsUnique_in_range f hf
+    exact ⟨g, ⟨⟨hA, hX, hY, hg⟩, he⟩, fun _ h => hu _ ⟨h.1.2.2.2, h.2⟩⟩
 
 end DouglasReutter

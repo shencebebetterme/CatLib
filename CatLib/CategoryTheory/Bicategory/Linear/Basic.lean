@@ -4,7 +4,7 @@ Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
 public import CatLib.CategoryTheory.Bicategory.Basic
-public import CatLib.FusionCategory.GlobalDimension
+public import CatLib.CategoryTheory.Linear.FiniteSemisimple
 public import Mathlib.Algebra.MonoidAlgebra.Defs
 public import Mathlib.Algebra.RingQuot
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
@@ -79,7 +79,7 @@ structure FinSemisimpleLinCat
     (k : Type w) [Field k] where
   (carrier : Type u) [str : Category.{v} carrier]
   [preadditive : Preadditive carrier] [linear : Linear k carrier]
-  [homFinite : Linear.HomFinite k carrier] [finiteSemisimple : IsFiniteSemisimpleCategory carrier k]
+  [homFinite : Linear.HomFinite k carrier] [finiteSemisimple : Linear.IsFiniteSemisimple k carrier]
 
 namespace FinSemisimpleLinCat
 

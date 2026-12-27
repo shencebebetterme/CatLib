@@ -8,7 +8,7 @@ module
 public import CatLib.TwoCategory.Semisimple
 public import CatLib.CategoryTheory.Bicategory.Linear.Additive
 public import CatLib.CategoryTheory.Bicategory.Linear.Basic
-public import CatLib.FusionCategory.GlobalDimension
+public import CatLib.CategoryTheory.Linear.FiniteSemisimple
 
 /-! # Finite semisimplicity of the original hom categories
 
@@ -22,37 +22,16 @@ attribute [local instance] CategoryTheory.Abelian.hasFiniteBiproducts
 namespace CatLib.QuantumTopology
 open CategoryTheory Limits
 
-/-- Labels obtained by restricting the quotient of all objects to simple
-classes agree with the quotient formed inside the simple objects. -/
-noncomputable def quotientLabels (C : Type*) [Category C] [HasZeroMorphisms C] :
-    {x : Quotient (isIsomorphicSetoid C) // Simple x.out} ≃ SimpleClass C where
-  toFun x := @SimpleClass.of C _ _ x.1.out x.2
-  invFun i := by
-    let a : Quotient (isIsomorphicSetoid C) := ⟦i.rep⟧
-    have e : Nonempty (a.out ≅ i.rep) := Quotient.exact (Quotient.out_eq a)
-    exact ⟨a, Simple.of_iso e.some⟩
-  left_inv x := by
-    have := x.2
-    apply Subtype.ext
-    exact (Quotient.sound (s := isIsomorphicSetoid C) ⟨SimpleClass.repOfIso x.1.out⟩).trans (Quotient.out_eq x.1)
-  right_inv i := by
-    let a : Quotient (isIsomorphicSetoid C) := ⟦i.rep⟧
-    have e : Nonempty (a.out ≅ i.rep) := Quotient.exact (Quotient.out_eq a)
-    have := Simple.of_iso e.some
-    exact (SimpleClass.of_eq_iff.mpr e).trans (SimpleClass.of_rep i)
-
 variable (k : Type*) [Field k]
 
 theorem finiteSemisimple (C : Type*) [Category C] [Abelian C] [Linear k C]
     [FiniteAbelianCategory k C] (h : ∀ X : C, IsFiniteSemisimple X) :
-    CategoryTheory.IsFiniteSemisimpleCategory C k where
+    CategoryTheory.Linear.IsFiniteSemisimple k C where
   toHasSchurDecomposition := HasSchurDecomposition.ofAbelian h
   toHasFiniteBiproducts := inferInstance
   toIsIdempotentComplete := inferInstance
   finiteDimensional_hom := LocallyFinite.hom_finite (k := k)
-  finite_simpleClasses := by
-    let := SimpleClass.fintype k C
-    exact Finite.of_equiv (SimpleClass C) (quotientLabels C).symm
+  finite_simpleClasses := FiniteAbelianCategory.finite_simples (k := k)
 
 end CatLib.QuantumTopology
 
@@ -70,7 +49,7 @@ theorem LocallyAdditive.toIsLocallyAdditive [LocallyAdditive B] :
 namespace LocallyFiniteSemisimple
 variable (k : Type*) [Field k] [∀ X Y : B, Linear k (X ⟶ Y)] [LocallyFiniteSemisimple k B]
 
-theorem homSemisimple (X Y : B) : IsFiniteSemisimpleCategory (X ⟶ Y) k := by
+theorem homSemisimple (X Y : B) : Linear.IsFiniteSemisimple k (X ⟶ Y) := by
   let := finite (k := k) X Y
   exact QuantumTopology.finiteSemisimple k _ (semisimple (k := k))
 

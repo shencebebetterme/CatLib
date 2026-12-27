@@ -24,32 +24,6 @@ namespace CatLib.HigherCategory.MultifusionClassification
 
 variable {k : Type w} [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
 
-/-- A finite semisimple category has a finite family of simple objects, no two of them
-isomorphic, that represents every simple object. -/
-theorem exists_skeleton_simple (h : Linear.IsFiniteSemisimple k C) :
-    ∃ s : Finset C, (∀ S ∈ s, Simple S) ∧
-      (∀ S ∈ s, ∀ T ∈ s, Nonempty (S ≅ T) → S = T) ∧
-      ∀ T : C, Simple T → ∃ S ∈ s, Nonempty (T ≅ S) := by
-  classical
-  obtain ⟨s, hs⟩ := h.2.2
-  have hex : ∃ n : ℕ, ∃ s : Finset C, s.card = n ∧ (∀ S ∈ s, Simple S) ∧
-      ∀ T : C, Simple T → ∃ S ∈ s, Nonempty (T ≅ S) := by
-    refine ⟨_, s.filter fun S => Simple S, rfl, fun S hS => (Finset.mem_filter.1 hS).2,
-      fun T hT => ?_⟩
-    obtain ⟨S, hS, ⟨e⟩⟩ := hs T hT
-    exact ⟨S, Finset.mem_filter.2 ⟨hS, Simple.of_iso e.symm⟩, ⟨e⟩⟩
-  obtain ⟨t, ht, hsimple, hall⟩ := Nat.find_spec hex
-  refine ⟨t, hsimple, fun S hS T hT ⟨e⟩ => ?_, hall⟩
-  by_contra hne
-  refine Nat.find_min hex (m := (t.erase S).card)
-    (ht ▸ Finset.card_erase_lt_of_mem hS) ⟨t.erase S, rfl,
-      fun X hX => hsimple X (Finset.mem_of_mem_erase hX), fun X hX => ?_⟩
-  obtain ⟨Y, hY, ⟨f⟩⟩ := hall X hX
-  by_cases hYS : Y = S
-  · subst hYS
-    exact ⟨T, Finset.mem_erase.2 ⟨fun h' => hne h'.symm, hT⟩, ⟨f ≪≫ e⟩⟩
-  · exact ⟨Y, Finset.mem_erase.2 ⟨hYS, hY⟩, ⟨f⟩⟩
-
 variable (V : C → Type w') [∀ X, AddCommGroup (V X)] [∀ X, Module k (V X)]
   [∀ X, FiniteDimensional k (V X)]
 
@@ -62,10 +36,11 @@ theorem exists_representing [IsAlgClosed k] (h : Linear.IsFiniteSemisimple k C)
     ∃ (J : C) (u : V J), ∀ X : C, Function.Bijective fun f : X ⟶ J => act f u := by
   classical
   have := h.1
-  obtain ⟨s, hsimple, hiso, hall⟩ := exists_skeleton_simple h
-  let ι := Σ S : s, Fin (Module.finrank k (V S.1))
-  let F : ι → C := fun i => i.1.1
-  let b (S : s) := Module.finBasis k (V S.1)
+  have := h.finite_simpleClasses
+  letI : Fintype (SimpleClass C) := Fintype.ofFinite _
+  let ι := Σ S : SimpleClass C, Fin (Module.finrank k (V S.rep))
+  let F : ι → C := fun i => i.1.rep
+  let b (S : SimpleClass C) := Module.finBasis k (V S.rep)
   let J : C := ⨁ F
   obtain ⟨u, hu⟩ : ∃ u : V J, ∀ i : ι, act (biproduct.ι F i) u = b i.1 i.2 := by
     refine ⟨∑ i : ι, act (biproduct.π F i) (b i.1 i.2), fun i => ?_⟩
@@ -76,17 +51,15 @@ theorem exists_representing [IsAlgClosed k] (h : Linear.IsFiniteSemisimple k C)
       rw [biproduct.ι_π_ne F hj.symm, map_zero, LinearMap.zero_apply]
     · simp
   -- the case of a member of the family
-  have hS (S : s) : Function.Bijective fun f : S.1 ⟶ J => act f u := by
-    have := hsimple S.1 S.2
-    have hzero (T : s) (hT : T ≠ S) (f : S.1 ⟶ T.1) : f = 0 := by
+  have hS (S : SimpleClass C) : Function.Bijective fun f : S.rep ⟶ J => act f u := by
+    have hzero (T : SimpleClass C) (hT : T ≠ S) (f : S.rep ⟶ T.rep) : f = 0 := by
       by_contra hf
-      have := hsimple T.1 T.2
-      have := h.isIso_of_ne_zero hf
-      exact hT (Subtype.ext (hiso _ T.2 _ S.2 ⟨(asIso f).symm⟩))
-    have hend (f : S.1 ⟶ S.1) : ∃ c : k, f = c • 𝟙 S.1 :=
+      have := h.isIso_of_ne_zero inferInstance inferInstance hf
+      exact hT (SimpleClass.eq_of_iso (asIso f).symm)
+    have hend (f : S.rep ⟶ S.rep) : ∃ c : k, f = c • 𝟙 S.rep :=
       SemisimpleAbelian.exists_smul_id_of_division k
-        (fun f => (eq_or_ne f 0).imp_right h.isIso_of_ne_zero) (h.2.1 _ _) f
-    have hdec (f : S.1 ⟶ J) : ∃ c : Fin (Module.finrank k (V S.1)) → k,
+        (fun f => (eq_or_ne f 0).imp_right (h.isIso_of_ne_zero inferInstance inferInstance)) (h.finiteDimensional_hom _ _) f
+    have hdec (f : S.rep ⟶ J) : ∃ c : Fin (Module.finrank k (V S.rep)) → k,
         f = ∑ j, c j • biproduct.ι F ⟨S, j⟩ := by
       choose c hc using fun j => hend (f ≫ biproduct.π F ⟨S, j⟩)
       refine ⟨c, biproduct.hom_ext _ _ fun i => ?_⟩
@@ -100,7 +73,7 @@ theorem exists_representing [IsAlgClosed k] (h : Linear.IsFiniteSemisimple k C)
           simpa [ι] using h'
         · simp
       · exact (hzero T hT _).trans (hzero T hT _).symm
-    have hact (c : Fin (Module.finrank k (V S.1)) → k) :
+    have hact (c : Fin (Module.finrank k (V S.rep)) → k) :
         act (∑ j, c j • biproduct.ι F ⟨S, j⟩) u = ∑ j, c j • b S j := by
       rw [map_sum, LinearMap.sum_apply]
       exact Finset.sum_congr rfl fun j _ => by
@@ -117,13 +90,13 @@ theorem exists_representing [IsAlgClosed k] (h : Linear.IsFiniteSemisimple k C)
     · exact ⟨∑ j, (b S).repr a j • biproduct.ι F ⟨S, j⟩, (hact _).trans ((b S).sum_repr a)⟩
   -- the case of a simple object
   have hT (T : C) [Simple T] : Function.Bijective fun f : T ⟶ J => act f u := by
-    obtain ⟨S, hSs, ⟨e⟩⟩ := hall T inferInstance
+    let e := (SimpleClass.repOfIso T).symm
     refine ⟨fun f g hfg => ?_, fun a => ?_⟩
-    · refine (cancel_epi e.inv).1 ((hS ⟨S, hSs⟩).1 ?_)
+    · refine (cancel_epi e.inv).1 ((hS (SimpleClass.of T)).1 ?_)
       change act _ u = act _ u
       rw [act_comp, act_comp]
       exact congrArg (act e.inv) hfg
-    · obtain ⟨f, hf⟩ := (hS ⟨S, hSs⟩).2 (act e.inv a)
+    · obtain ⟨f, hf⟩ := (hS (SimpleClass.of T)).2 (act e.inv a)
       refine ⟨e.hom ≫ f, ?_⟩
       change act _ u = a
       rw [act_comp]

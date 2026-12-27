@@ -121,7 +121,7 @@ of its simple objects, one taken from each isomorphism class.
 See more: douglas-reutter-fusion-2-categories-4-manifolds p.20
 Convention: the sum is `0` when infinitely many isomorphism classes of simple 1-morphisms have a non-zero squared norm. -/
 noncomputable def homDim (A B : C) : k :=
-  ∑ᶠ x : {x : Quotient (isIsomorphicSetoid (A ⟶ B)) // Simple x.out}, squaredNorm k x.1.out
+  ∑ᶠ x : CatLib.SimpleClass (A ⟶ B), squaredNorm k x.rep
 
 open scoped Classical in
 /-- The dimension of a component `c` of `C`: the element `d` of `k` such that the category of

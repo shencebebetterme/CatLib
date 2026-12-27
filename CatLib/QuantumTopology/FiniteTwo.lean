@@ -62,16 +62,6 @@ theorem HasFiniteSums.hasFiniteDirectSums [LocallyAdditive B] (s : HasFiniteSums
 
 variable (k : Type*) [Field k] [∀ X Y : B, Linear k (X ⟶ Y)]
 
-theorem LocallyFiniteSemisimple.linearSemisimple [LocallyFiniteSemisimple k B]
-    (X Y : B) : Linear.IsFiniteSemisimple k (X ⟶ Y) := by
-  classical
-  let := LocallyFiniteSemisimple.finite (k := k) X Y
-  let := SimpleClass.fintype k (X ⟶ Y)
-  have h := LocallyFiniteSemisimple.homSemisimple k X Y
-  exact ⟨h.toIsSemisimpleCategory,h.finiteDimensional_hom,
-    Finset.univ.image SimpleClass.rep,fun f hf => ⟨(SimpleClass.of f).rep,
-      Finset.mem_image_of_mem _ (Finset.mem_univ _),⟨(SimpleClass.repOfIso f).symm⟩⟩⟩
-
 /-- The original finite list of simple objects covers all equivalence
 classes. No choice of a skeleton of the 2-category is needed. -/
 theorem FiniteSemisimple.isFiniteSemisimpleTwoCategory [FiniteSemisimple k B] :
@@ -79,7 +69,7 @@ theorem FiniteSemisimple.isFiniteSemisimpleTwoCategory [FiniteSemisimple k B] :
     IsFiniteSemisimpleTwoCategory B k := by
   let := LocallyFiniteSemisimple.bicategoryLocallyLinear k (B := B)
   have c := FiniteSemisimple.complete (k := k) (B := B)
-  refine ⟨LocallyFiniteSemisimple.linearSemisimple k,fun f => TwoCategory.HasAdjoints.both f,
+  refine ⟨LocallyFiniteSemisimple.homSemisimple k,fun f => TwoCategory.HasAdjoints.both f,
     c.1.hasFiniteDirectSums,IsCondensationComplete.separableMonadsSplit c.2,?_⟩
   obtain ⟨n,D,hD,cov⟩ := FiniteSemisimple.finiteSimples (k := k) (B := B)
   refine Finite.of_surjective (fun i : Fin n => Quot.mk _ ⟨D i,hD i⟩) ?_

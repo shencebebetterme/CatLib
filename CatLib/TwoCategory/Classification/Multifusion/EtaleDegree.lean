@@ -100,7 +100,7 @@ theorem exists_one_comp_eq_id [CharZero k] [Linear k S]
       | succ N ih => exact ih.succ hc hd (comp_traceForm A' hc hd) hN
     obtain ⟨c, hc'⟩ := exists_bound_hasPoints hd h U t
     exact absurd (hc' _ (h1 c)) (by simp)
-  have := h.2.1 (U.obj (𝟙_ S)) (U.obj (𝟙_ S))
+  have := h.finiteDimensional_hom (U.obj (𝟙_ S)) (U.obj (𝟙_ S))
   have : Module.Finite k (𝟙_ S ⟶ 𝟙_ S) :=
     Module.Finite.of_injective (U.mapLinearMap k : (𝟙_ S ⟶ 𝟙_ S) →ₗ[k] _) U.map_injective
   have h2 : Function.Injective (Linear.leftComp k (𝟙_ S) t) := by

@@ -264,14 +264,13 @@ theorem Skeleton.finite_hom (ω : Skeleton M) (A X Y : B) : (ω.hom A X Y).Finit
   · obtain ⟨f₀, hf₀⟩ := hne
     obtain ⟨hA, hX, hY⟩ := ω.mem_obj_of_mem_hom hf₀
     have := (h.isFiniteSemisimpleCategory (M.tensorObj A X) Y).finite_simpleClasses
-    let g : {x : Quotient (isIsomorphicSetoid (M.tensorObj A X ⟶ Y)) // Simple x.out} →
-        (M.tensorObj A X ⟶ Y) := fun x => (ω.existsUnique_hom x.1.out hA hX hY x.2).choose
+    let g (x : CatLib.SimpleClass (M.tensorObj A X ⟶ Y)) :=
+      (ω.existsUnique_hom x.rep hA hX hY inferInstance).choose
     refine (Set.finite_range g).subset fun f hf => ?_
     have := ω.simple_of_mem hf
-    obtain ⟨i⟩ : Nonempty ((⟦f⟧ : Quotient (isIsomorphicSetoid _)).out ≅ f) :=
-      Quotient.mk_out (s := isIsomorphicSetoid _) f
-    exact ⟨⟨⟦f⟧, Simple.of_iso i⟩,
-      ((ω.existsUnique_hom _ hA hX hY (Simple.of_iso i)).choose_spec.2 f ⟨hf, ⟨i⟩⟩).symm⟩
+    let q := CatLib.SimpleClass.of f
+    exact ⟨q, ((ω.existsUnique_hom q.rep hA hX hY inferInstance).choose_spec.2 f
+      ⟨hf, ⟨CatLib.SimpleClass.repOfIso f⟩⟩).symm⟩
   · rw [Set.not_nonempty_iff_eq_empty.1 hne]
     exact Set.finite_empty
 

@@ -7,7 +7,7 @@ module
 A category with a finite Hom-orthogonal family of which every object is a sum is finite
 semisimple.
 -/
-public import CatLib.FusionCategory.GlobalDimension
+public import CatLib.CategoryTheory.Linear.FiniteSemisimple
 public import CatLib.CategoryTheory.Semisimple.FullImage
 
 @[expose] public section
@@ -35,7 +35,7 @@ theorem isFiniteSemisimpleCategory_of_family [HasFiniteBiproducts C]
     (hfin : ∀ A B : C, FiniteDimensional k (A ⟶ B)) {I : Type u'} [Finite I] {X : I → C}
     (o : HomOrthogonal X) (h0 : ∀ i, 𝟙 (X i) ≠ 0)
     (hs : ∀ i (f : X i ⟶ X i), ∃ c : k, f = c • 𝟙 (X i))
-    (hdec : ∀ A : C, Nonempty (Decomposition X A)) : IsFiniteSemisimpleCategory C k := by
+    (hdec : ∀ A : C, Nonempty (Decomposition X A)) : Linear.IsFiniteSemisimple k C := by
   classical
   obtain ⟨-, hsimple, -, hall⟩ := isSemisimple_of_forall_decomposition o hs h0 hdec
   refine
@@ -77,13 +77,10 @@ theorem isFiniteSemisimpleCategory_of_family [HasFiniteBiproducts C]
         simp [hab]
       · simp [hab' t s h, h]
     · rw [biproduct.lift_desc, hsum]
-  · refine Finite.of_surjective
-      (fun i => (⟨⟦X i⟧, ?_⟩ : {x : Quotient (isIsomorphicSetoid C) // Simple x.out})) ?_
-    · have := hsimple i
-      exact Simple.of_iso (Quotient.mk_out (s := isIsomorphicSetoid C) (X i)).some
-    · rintro ⟨x, hx⟩
-      obtain ⟨i, ⟨e⟩⟩ := hall x.out hx
-      exact ⟨i, Subtype.ext ((Quotient.sound (show (isIsomorphicSetoid C).r _ _ from ⟨e.symm⟩)).trans
-        (Quotient.out_eq x))⟩
+  · refine Finite.of_surjective (fun i => @CatLib.SimpleClass.of C _ _ (X i) (hsimple i)) ?_
+    intro x
+    obtain ⟨i, ⟨e⟩⟩ := hall x.rep inferInstance
+    have := hsimple i
+    exact ⟨i, (CatLib.SimpleClass.of_eq_iff.mpr ⟨e.symm⟩).trans x.of_rep⟩
 
 end CategoryTheory

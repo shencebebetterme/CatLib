@@ -108,23 +108,11 @@ theorem homDim_eq_sum
     (hsurj : ∀ g : A ⟶ B, Simple g → ∃ i, Nonempty (g ≅ s i))
     (hsc : ∀ i (φ : s i ⟶ s i), ∃ c : k, φ = c • 𝟙 (s i)) :
     homDim k A B = ∑ i, squaredNorm k (s i) := by
-  have hout : ∀ i, Nonempty ((⟦s i⟧ : Quotient (isIsomorphicSetoid (A ⟶ B))).out ≅ s i) :=
-    fun i => Quotient.exact (Quotient.out_eq (⟦s i⟧ : Quotient (isIsomorphicSetoid (A ⟶ B))))
-  let E : ι → {x : Quotient (isIsomorphicSetoid (A ⟶ B)) // Simple x.out} := fun i =>
-    ⟨⟦s i⟧, have := hs i; Simple.of_iso (hout i).some⟩
-  have hE : Function.Bijective E := by
-    constructor
-    · intro i j hij
-      exact hinj i j (Quotient.exact (congrArg Subtype.val hij))
-    · rintro ⟨x, hx⟩
-      obtain ⟨i, ⟨e⟩⟩ := hsurj x.out hx
-      refine ⟨i, Subtype.ext ?_⟩
-      change (⟦s i⟧ : Quotient (isIsomorphicSetoid (A ⟶ B))) = x
-      rw [← Quotient.out_eq x]
-      exact Quotient.sound ⟨e.symm⟩
-  rw [homDim, ← finsum_comp_equiv (Equiv.ofBijective E hE), finsum_eq_sum_of_fintype]
+  let e := CatLib.SimpleClass.equivOfRepresentatives s hs hinj hsurj
+  rw [homDim, ← finsum_comp_equiv e, finsum_eq_sum_of_fintype]
   refine Finset.sum_congr rfl fun i _ => ?_
-  exact squaredNorm_eq_of_iso k hl hr (hout i).some.symm (hsc i)
+  have := hs i
+  exact squaredNorm_eq_of_iso k hl hr (CatLib.SimpleClass.repOfIso (s i)).symm (hsc i)
 
 end Dimension
 

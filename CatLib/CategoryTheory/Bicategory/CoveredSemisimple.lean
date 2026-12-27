@@ -60,12 +60,12 @@ theorem Linear.IsFiniteSemisimple.of_naturalSum {A : Type u₁} [Category.{v₁}
     refine ⟨∑ i, (s i).app b ≫ (G i).map (g i) ≫ (r i).app a, ?_⟩
     rw [Preadditive.sum_comp, Preadditive.comp_sum, Finset.sum_congr rfl fun i _ => h₁ i, hcut]
   have hfin (a b : A) : Module.Finite k (a ⟶ b) := by
-    have (i : I) := (h i).2.1 ((F i).obj a) ((F i).obj b)
+    have (i : I) := (h i).finiteDimensional_hom ((F i).obj a) ((F i).obj b)
     refine Module.Finite.of_injective (LinearMap.pi fun i =>
       ((F i).mapLinearMap k : (a ⟶ b) →ₗ[k] _)) fun f g hfg => ?_
     rw [← hcut f, ← hcut g]
     exact Finset.sum_congr rfl fun i _ => congrArg (fun z => _ ≫ (G i).map z ≫ _) (congrFun hfg i)
-  choose S hS using fun i => (h i).2.2
+  choose S hS using fun i => (h i).exists_finset
   have hG (a : A) (ha : 𝟙 a ≠ 0) : ∃ (j : Σ i, S i) (f : (G j.1).obj j.2.1 ⟶ a), f ≠ 0 := by
     by_contra! hcon
     refine ha ?_

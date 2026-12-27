@@ -90,7 +90,7 @@ theorem exists_lift_of_cover {J : Type*} [Fintype J] (Z : J → B)
   have hl : ∀ (z : B) {y y' : B} (g : y ⟶ y'), (postcomp z g).Linear k := fun z y y' g =>
     ⟨fun θ r => LocallyLinear.smul_whiskerRight r θ g⟩
   have : ∀ a b : B, ∀ f g : a ⟶ b, FiniteDimensional k (f ⟶ g) := fun a b f g =>
-    (hB.isFiniteSemisimple a b).2.1 f g
+    (hB.isFiniteSemisimple a b).finiteDimensional_hom f g
   have hfull (j : J) (c : I ⟶ T.obj X) :
       Function.Surjective ((L X).mapLinearMap k : (c₁ j ⟶ c) →ₗ[k] _) := by
     obtain ⟨⟨π', ⟨adj⟩⟩, -⟩ := hB.hasAdjoints (π j)
