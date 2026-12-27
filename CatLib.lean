@@ -16,6 +16,7 @@ public import CatLib.NumberTheory
 
 -- Hopf algebras, representations and Lie theory
 public import CatLib.BraidGroup
+public import CatLib.TemperleyLieb
 public import CatLib.HopfAlgebra
 public import CatLib.LieTheory
 public import CatLib.Topology.LensSpace.Weighted

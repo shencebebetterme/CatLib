@@ -5,7 +5,11 @@ Created: 2026-12-11 00:56:55 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.ModularExtension.Minimal.ByCharge
+public import CatLib.FusionCategory.Fermionic.IsingGenerator
+public import CatLib.FusionCategory.ModularExtension.Sixteen.KitaevIndices
+
+public import CatLib.FusionCategory.ModularExtension.Minimal.AdditiveInvariant
+public import CatLib.FusionCategory.ModularExtension.Sixteen.Charge
 public import CatLib.Witt
 public import CatLib.FusionCategory.Fermionic.Torsor
 public import CatLib.FusionCategory.Fermionic.WeakGeneration
@@ -33,6 +37,12 @@ public import CatLib.FusionCategory.Fermionic.WeakGeneration
 #check CatLib.TensorCategory.Mext.cyclicEquiv
 #check CatLib.TensorCategory.Mext.charge
 #check CatLib.TensorCategory.Mext.exp_charge
+#check CatLib.TensorCategory.HalfCharges.rootEquiv
+#check CatLib.TensorCategory.MinimalExtension.additiveInvariantEquiv_forget
+#check CatLib.TensorCategory.MinimalExtension.additiveInvariant_of_product
+#check CatLib.TensorCategory.MinimalExtension.additiveInvariant_eq
+#check CatLib.TensorCategory.MinimalExtension.type_of_half_index
+#check CatLib.TensorCategory.Sixteen.odd_trace
 #check CatLib.TensorCategory.IsMinimalExtension.ising_of_odd
 #check CatLib.TensorCategory.IsMinimalExtension.pointed_of_even
 #check CatLib.TensorCategory.IsMinimalExtension.toricCode
@@ -149,3 +159,12 @@ public import CatLib.FusionCategory.Fermionic.WeakGeneration
 #check CatLib.Fermionic.Zest.Marked.relativeProduct_step
 #check CatLib.Fermionic.UnitaryClosure.glueEquiv_eq_iff
 #check CatLib.Fermionic.UnitaryClosure.exists_relativeProduct
+
+-- Braiding parameters and the Ising subgroup
+#check CatLib.TensorCategory.Sixteen.Kitaev.card_solutions
+#check CatLib.TensorCategory.Sixteen.Kitaev.table
+#check CatLib.TensorCategory.Sixteen.Kitaev.isStandard_of_charge
+#check CatLib.Witt.Model.ising_generator
+#check CatLib.Witt.card_isingSubgroup
+#check CatLib.Witt.Model.order_of_ising
+#check CatLib.Fermionic.kernel_generated_by_ising

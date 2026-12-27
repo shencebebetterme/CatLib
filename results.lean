@@ -58,6 +58,7 @@ public import results.LowRankFusionRings
 
 -- Representations and surfaces
 public import results.BraidGroups
+public import results.TemperleyLieb
 public import results.HopfAndQuantumGroups
 public import results.Reconstruction
 public import results.LieAndRepresentationTheory

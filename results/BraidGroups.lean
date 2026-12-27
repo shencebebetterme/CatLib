@@ -36,3 +36,8 @@ open CatLib
 #check Burau.exists_ne_one_rowReducedBurau_eq_one
 #check Burau.reducedMat_quadratic
 #check HeckeAlgebra.existsUnique_isMarkovTrace
+
+-- Universal finite-type invariants
+#check CatLib.ArtinBraid.magnus_universal_vassiliev
+#check CatLib.ArtinBraid.magnus_injective
+#check CatLib.ArtinBraid.exists_magnus_mul_ne

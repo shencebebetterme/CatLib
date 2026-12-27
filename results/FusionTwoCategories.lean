@@ -12,7 +12,7 @@ public import CatLib.TwoCategory.Strictification
 public import CatLib.TwoCategory.TwoVect
 public import CatLib.TwoCategory.Condensation
 public import CatLib.TwoCategory.Suspension.ModuleBiequivalence
-public import CatLib.TwoCategory.Strong
+public import CatLib.TwoCategory.Gray.Braided.Residual
 
 /-! # From bicategories to fusion 2-categories -/
 
@@ -65,3 +65,22 @@ open CategoryTheory CatLib CatLib.TwoCategory
 -- Strong fusion can be detected on the rank or the equivalence class of the loop category.
 #check Gray.IsFusion.stronglyFusion_iff_rank_one
 #check Gray.IsFusion.stronglyFusion_iff_omega_vec
+
+
+/-! ## Point particles and condensation -/
+
+-- A maximal connected étale algebra in the loop category has a simple
+-- splitting object. Its local modules are completely anisotropic.
+#check SeparableSplitting.simple_of_connected
+#check LocalModules.anisotropic_iff_maximal
+#check Gray.IsFusion.exists_maximal_condensation
+#check Gray.IsFusion.full_iff_unique_arrow
+
+-- The supergroup and its parity classify the point-particle sector.
+-- Condensation leaves Vec or sVec according to that parity.
+#check Gray.BraidedFusion.pointParticles
+#check Gray.BraidedFusion.fermions_iff_nontrivial_parity
+#check Gray.BraidedFusion.hasEmergentFermions_iff
+#check Gray.BraidedFusion.no_fermions_of_odd
+#check Gray.BraidedFusion.no_fermions_iff_rank_one_condensation
+#check Gray.BraidedFusion.residual_dichotomy

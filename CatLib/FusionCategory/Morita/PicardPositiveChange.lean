@@ -58,8 +58,6 @@ theorem positive_crossing (X : C) :
   exact (congrArg (fun f => SectionTransport.ev M f m) h).symm
 
 variable [IsAlgClosed k] [CharZero k]
-local instance : M.fusionBimodule.rightActionDual.IsEquivalence :=
-  (hasInverse.{u,z} M).rightActionDual_isEquivalence
 variable (J : BimoduleCategoryEquivalence C C M.fusionBimodule.carrier M.fusionBimodule.carrier)
 local notation "F" => J.functor.toFunctor
 

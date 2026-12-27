@@ -5,6 +5,8 @@ Created: 2026-12-10 18:15:46 +08:00
 -/
 module
 
+public import CatLib.HopfAlgebra.Quantum.SchurWeyl.HighestWeight
+
 public import CatLib.HopfAlgebra.AntipodeComultiplication
 public import CatLib.HopfAlgebra.FiniteDualCoalgebra
 public import CatLib.HopfAlgebra.GroupAlgebraIntegral
@@ -220,3 +222,9 @@ are in `results.PointedAndGroupTheoretical`.
 -- The units `U_a = ∑ g, E(g,a)` give the invertible two-tensor `R = ∑ a, p_a ⊗ U_a`.
 #check CatLib.TwistedDouble.translation
 #check CatLib.TwistedDouble.rMatrix
+
+-- Highest weights and the bimodule decomposition
+#check CatLib.QuantumGroup.GL.schurModule_highest
+#check CatLib.QuantumGroup.GL.schurModule_unique
+#check CatLib.QuantumGroup.GL.schurSpecht_simple_pairwise
+#check CatLib.QuantumGroup.GL.schurWeyl_decomposition

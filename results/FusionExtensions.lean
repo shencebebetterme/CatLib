@@ -5,6 +5,9 @@ Created: 2026-12-11 01:20:23 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.PicardSectorObstruction
+public import CatLib.FusionCategory.Grading.PicardCrossingTensor
+
 public import CatLib.FusionCategory.Grading.CircleObstruction
 public import CatLib.FusionCategory.Grading.PicardSector
 public import CatLib.FusionCategory.Morita.PicardTwist
@@ -288,3 +291,9 @@ open CatLib.PicardMultiplication
 #check CatLib.FusionGrading.markedBrauerPicardClassification
 #check CatLib.FusionGrading.markedBrauerPicardClassification_mk
 #check CatLib.FusionGrading.markedBrauerPicardClassification_symm_mk
+
+-- The four-cocycle of a Picard lift and its crossing maps
+#check CatLib.BraidedAutEquivClass.LiftClasses.sectorObstruction₄
+#check CatLib.BraidedAutEquivClass.LiftClasses.HasSectors.sectorObstruction₄_eq_zero_iff
+#check CatLib.PicardModule.boundaryCrossing_action
+#check CatLib.PicardModule.boundaryCrossing_tensor

@@ -5,6 +5,11 @@ Created: 2026-12-13 00:04:11 +08:00
 -/
 module
 
+public import CatLib.ModularFunctor.HeegaardDensity
+public import CatLib.ModularFunctor.TorusFilling
+public import CatLib.ModularFunctor.PointedRefinement
+public import CatLib.ModularFunctor.GradedBlowup
+
 public import CatLib.ModularFunctor.HandleBlocks
 public import CatLib.ModularFunctor.LevelThreeLinking
 public import CatLib.ModularFunctor.HeegaardCoefficient

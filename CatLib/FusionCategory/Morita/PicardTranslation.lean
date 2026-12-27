@@ -85,7 +85,7 @@ theorem hasInverse : M.fusionBimodule.HasInverse := by
 
 variable [CharZero k]
 
-local instance : M.fusionBimodule.rightActionDual.IsEquivalence :=
+instance transportRightActionDual : M.fusionBimodule.rightActionDual.IsEquivalence :=
   (hasInverse.{u,z} M).rightActionDual_isEquivalence
 
 /-- A change of bimodule representative acts by a monoidal automorphism of

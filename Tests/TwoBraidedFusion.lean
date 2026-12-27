@@ -3,7 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-12 18:30:13 +08:00
 -/
-import CatLib.TwoCategory.Gray.Braided.Fusion
+import CatLib.TwoCategory.Gray.Braided.Residual
 
 noncomputable section
 open CategoryTheory CategoryTheory.Bicategory CatLib CatLib.TwoCategory
@@ -44,3 +44,24 @@ example (h : IsFusion k G)
 #print axioms BraidedFusion.canonicalRibbon
 #print axioms BraidedFusion.canonical_modular_iff
 #print axioms IsFusion.no_braiding_of_nondegenerate_loops
+
+
+example [CharZero k] (S : FiniteSupergroup)
+    (h : letI := G.braided; S.Presents k (EndMonoidal G.unit)) (p : S.parity = 1) :
+    letI := G.braided
+    ∃ (A : EndMonoidal G.unit) (m : MonObj A) (_ : IsConnectedEtaleAlgebraObject k A)
+      (s : SeparableSplitting m), SimpleObject s.target ∧
+        Subsingleton (SimpleClass (G.unit ⟶ s.target)) :=
+  C.no_fermions_iff_rank_one_condensation.mp (fun f => (C.fermions_iff_nontrivial_parity h).mp f p)
+
+#print axioms SeparableSplitting.simple_of_connected
+#print axioms LocalModules.anisotropic_iff_maximal
+#print axioms isTannakian_iff_full_condensation
+#print axioms IsFusion.exists_maximal_condensation
+#print axioms IsFusion.full_iff_unique_arrow
+#print axioms BraidedFusion.pointParticles
+#print axioms BraidedFusion.fermions_iff_nontrivial_parity
+#print axioms BraidedFusion.hasEmergentFermions_iff
+#print axioms BraidedFusion.no_fermions_of_odd
+#print axioms BraidedFusion.no_fermions_iff_rank_one_condensation
+#print axioms BraidedFusion.residual_dichotomy

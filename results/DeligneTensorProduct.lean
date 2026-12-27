@@ -5,6 +5,9 @@ Created: 2026-12-09 17:47:41 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Semisimple.DeligneUniversal
+public import CatLib.TensorCategory.Module.BimoduleCrossingEquivalence
+
 public import CatLib.FusionCategory.Deligne.Nondegenerate
 
 /-! # Deligne tensor products -/
@@ -44,3 +47,7 @@ public import CatLib.FusionCategory.Deligne.Nondegenerate
 -- When `C` is nondegenerate its full centralizer is `D`.
 #check CatLib.DeligneTensorProduct.right_essImage_iff
 #check CatLib.DeligneTensorProduct.fusionProduct_nondegenerate
+
+-- Universal functor and the two module actions
+#check CatLib.TensorCategory.IsDeligneProduct.universal
+#check CatLib.BimoduleCategory.split

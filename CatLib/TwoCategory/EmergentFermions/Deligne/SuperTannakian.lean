@@ -10,6 +10,7 @@ Symmetric fusion categories are categories of representations of finite supergro
 public import CatLib.TwoCategory.EmergentFermions.Deligne.FibreRepresentation
 public import CatLib.TwoCategory.EmergentFermions.Deligne.FusionFibre
 public import CatLib.TwoCategory.FusionTwo.TransparentTannakian
+public import CatLib.TensorCategory.Tannaka.DeligneClassification
 
 @[expose] public section
 open CatLib
@@ -65,42 +66,14 @@ variable (k : Type v) [Field k] [IsAlgClosed k] [CharZero k] {E : Type u} [Categ
 theorem isSupergroupRep_of_symmetric (hsym : ∀ X Y : E, Centralizes X Y) :
     CatLib.TwoCategory.IsSupergroupRep k E := by
   obtain ⟨ab, rfl⟩ := AdmitsLocallyFinite.abelian (k := k) (C := E)
-  have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := E)
-  have := AdmitsMultitensor.monoidalLinear (k := k) (C := E)
-  let _ : RightRigidCategory E := (AdmitsMultitensor.rigidCategory k E).toRightRigidCategory
-  obtain ⟨V, _, θ, hV⟩ := exists_isSuperFibre k hsym
-  have := hV.additive
-  have := hV.linear
-  have := hV.faithful
-  have := hV.finite
-  have := hV.isMonoidal
-  have hθ : ∀ X, θ.app X ≫ θ.app X = 𝟙 X := fun X => congr($(hV.comp_self).app X)
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := E)
-  obtain ⟨_, _⟩ := HasSimpleBiproducts.exact V
-  have hfin : Module.Finite k (CoendCoalgebra V) := by
-    have : Finite (CatLib.SimpleClass E) := SimpleClass.finite_of_admits k E
-    let e := (Finite.equivFin (CatLib.SimpleClass E)).symm
-    refine finite_coendCoalgebra V (fun i => (e i).rep) fun X => ?_
-    obtain ⟨D⟩ := nonempty_decomposition_out k X
-    refine ⟨D.n, fun j => e.symm (D.idx j), fun j => D.π j ≫ eqToHom (by simp),
-      fun j => eqToHom (by simp) ≫ D.ι j, ?_⟩
-    simpa using D.total
-  let t : ∀ X Y : E, X ⊗ Y ≅ X ⊗ Y := fun X Y =>
-    { hom := signTwist k (θ.app X) (θ.app Y)
-      inv := signTwist k (θ.app X) (θ.app Y)
-      hom_inv_id := signTwist_comp_self _ _ (hθ X) (hθ Y)
-      inv_hom_id := signTwist_comp_self _ _ (hθ X) (hθ Y) }
-  have h0 := hV.braided
-  have h1 := hV.comp_self
-  have h2 : ∀ X Y : E, signTwist k (θ.app X) (θ.app Y) ≫ (t X Y ≪≫ β_ X Y).hom = (β_ X Y).hom :=
-    fun X Y => by
-      rw [Iso.trans_hom, ← Category.assoc]
-      exact (congrArg (· ≫ _) (t X Y).hom_inv_id).trans (Category.id_comp _)
-  let b : BraidedCategory E := BraidedCategory.ofFaithful V (fun X Y => t X Y ≪≫ β_ X Y) h0
-  obtain ⟨G, _, _, u, hu, hu2, e, _, he, h⟩ := @exists_equivalence_signTwist k _ _ _ E _ _ _ _ b _ V
-    (@Functor.Braided.mk E _ _ b _ _ _ _ V _ h0) _ _ _ _ _ _ _ θ _ h1
-  refine ⟨G, inferInstance, inferInstance, u, hu, hu2, e, inferInstance, he, fun X Y => ?_⟩
-  rw [← h]
-  exact congrArg (fun f => Functor.LaxMonoidal.μ e.functor X Y ≫ e.functor.map f) (h2 X Y).symm
+  let := AdmitsMultitensor.monoidalPreadditive (k := k) (C := E)
+  let := AdmitsMultitensor.rigidCategory k E
+  have : IsFusionCategory k E := @AdmitsFusion.laws k _ E _ _ _ _ inferInstance inferInstance
+  let := FusionCategory.ofExisting k E
+  let : SymmetricCategory E := { symmetry := hsym }
+  obtain ⟨G, g, fin, u, hu, sq, ⟨e⟩⟩ := exists_super_rep_equivalence_over k E
+  let : BraidedCategory (FDRep k G) := (Tannaka.representationSymmetry k u hu sq).toBraidedCategory
+  exact ⟨G, g, fin, u, Subgroup.mem_center_iff.mpr hu, (pow_two u).trans sq, e.equiv,
+    e.braided.toMonoidal, e.linear, fun X Y => Functor.LaxBraided.braided (F := e.equiv.functor) X Y⟩
 
 end CatLib.HigherCategory.EmergentFermions

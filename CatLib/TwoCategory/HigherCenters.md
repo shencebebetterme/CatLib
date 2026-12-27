@@ -8,6 +8,8 @@ import CatLib.TwoCategory.HigherCenters
 open CategoryTheory CatLib.TwoCategory
 #check Gray.Braiding.centralFullyFaithful
 #check Gray.BraidedFusion.omega_sMatrix_rank
+#check Gray.BraidedFusion.pointParticles
+#check Gray.BraidedFusion.residual_dichotomy
 #check HigherCenter.centerToEnd
 #check HigherCenter.Bitorsor.braidedCenters
 #check Gray.Ordered.Alg.braidedCenterEquivalence
@@ -20,6 +22,7 @@ The comparison theorems have different hypotheses. Choose the row that matches t
 | Input | Available construction | Scope |
 | --- | --- | --- |
 | A strict bicategory with a Gray tensor | [Braiding](Gray/Braided/Basic.lean), [syllepsis and symmetry](Gray/Braided/Symmetry.lean), [central objects and hom categories](Gray/Braided/Half.lean) | General Gray setting. A braiding gives a canonical half-braiding and a fully faithful lift on each hom category. |
+| A braided fusion Gray monoid over an algebraically closed field of characteristic zero | [Point particles](Gray/Braided/PointParticles.lean), [loop condensation](Gray/LoopCondensation.lean) and [residual categories](Gray/Braided/Residual.lean) | The loops determine a finite group with central parity up to isomorphism. Maximal condensation leaves vector spaces for trivial parity and super vector spaces otherwise. This result concerns local modules of the loop algebra. It does not classify gapped boundaries. |
 | A group $G$, an abelian scalar group $K$ and $r:H\to G$ | [Relative center](Center/Comparison.lean) and [bimodule endofunctors](Center/Action.lean) | A full biequivalence in scalar coordinates. The absolute center also has a [normalized Gray braiding](Center/Braiding.lean). |
 | A commuting pair of simply transitive group actions | [Braided transport](Center/Invariance.lean) | Scalar centers with fixed $K$. The [balanced products](Center/Balanced.lean) are products of bisets. |
 | Algebra corners in a partially ordered monoid with monotone multiplication | [Braided Morita equivalence](Morita/Ordered/Center/Gray.lean) | Inverse bimodules give an equivalence of ordinary Drinfeld centers and a braided biequivalence of their locally discrete lifts. |
@@ -90,4 +93,4 @@ foreach ($name in 'GrayBraided','GrayHalf','TwoCenter','TwoAmbient','TwoRealizat
 }
 ```
 
-The fifteen subject clients contain 253 axiom checks. The [paper client](../../Tests/InfluentialHigherCenters.lean) checks all 95 declarations in the [reader](../../docs/papers/HigherCenters.md).
+The fifteen subject clients contain 264 axiom checks. The [paper client](../../Tests/InfluentialHigherCenters.lean) checks all 95 declarations in the [reader](../../docs/papers/HigherCenters.md).

@@ -3,9 +3,8 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-27 14:32:32 +08:00
 -/
-import CatLib.Models.SlTwo.PropertyF
+import CatLib.Models.SlTwo.BraidImages
 import CatLib.Models.SlTwo.SU2
-import CatLib.FusionCategory.Braid.FusionSpaces
 
 open CategoryTheory CatLib CatLib.SlTwo CatLib.ArtinBraid
 
@@ -34,3 +33,21 @@ example (k : ℕ) (h : IsWeaklyIntegralFusion (C := SU2 k) ℂ) :
 #print axioms CatLib.SlTwo.nonintegral_two
 #print axioms CatLib.SlTwo.nonintegral_four
 #print axioms CatLib.SlTwo.propertyF_of_weaklyIntegral
+
+example (k : ℕ) : PropertyF (SU2 k) ↔ k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 4 :=
+  (propertyF_iff_weaklyIntegral (SU2.labels k) (SU2.data k).categoryTable_eq).trans
+    (weaklyIntegral_iff ℂ (SU2.labels k) (SU2.data k).categoryTable_eq)
+
+example : ¬ (Set.range (rep (SU2.line 8 1) 4)).Finite :=
+  infinite_fundamental_image (SU2.labels 8) (SU2.data 8).categoryTable_eq (by decide) (by decide)
+    (SimpleClass.repOfIso (SU2.line 8 1)).symm
+
+example : ¬ (Set.range (rep (SU2.line 3 1) 3)).Finite :=
+  infinite_fundamental_image (SU2.labels 3) (SU2.data 3).categoryTable_eq (by decide) (by decide)
+    (SimpleClass.repOfIso (SU2.line 3 1)).symm
+
+#print axioms CatLib.SlTwo.spherical_of_table
+#print axioms CatLib.SlTwo.fundamental_bracket
+#print axioms CatLib.SlTwo.infinite_fundamental_image
+#print axioms CatLib.SlTwo.propertyF_tfae
+#print axioms CatLib.SlTwo.propertyF_iff_weaklyIntegral

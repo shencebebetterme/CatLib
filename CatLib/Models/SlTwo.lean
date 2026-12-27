@@ -12,7 +12,7 @@ public import CatLib.Models.SlTwo.GenericParameter
 public import CatLib.Models.SlTwo.GenericClebschGordan
 public import CatLib.Models.SlTwo.RacahFundamentalRows
 public import CatLib.Models.SlTwo.LowLevels
-public import CatLib.Models.SlTwo.PropertyF
+public import CatLib.Models.SlTwo.BraidImages
 public import CatLib.Models.SlTwo.LevelOne
 public import CatLib.Models.SlTwo.LevelTwoCategory
 public import CatLib.Models.SlTwo.EvenFusion

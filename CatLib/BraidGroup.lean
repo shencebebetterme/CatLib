@@ -5,6 +5,8 @@ Created: 2026-12-27 13:56:44 +08:00
 -/
 module
 
+public import CatLib.BraidGroup.Vassiliev.Magnus
+
 public import CatLib.BraidGroup.ArtinRepresentation
 public import CatLib.BraidGroup.Band.NormalForm
 public import CatLib.BraidGroup.Band.Conjugacy

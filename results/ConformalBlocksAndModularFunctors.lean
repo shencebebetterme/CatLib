@@ -5,6 +5,9 @@ Created: 2026-12-10 18:16:32 +08:00
 -/
 module
 
+public import CatLib.ModularFunctor.HeegaardDensity
+public import CatLib.ModularFunctor.TorusFilling
+
 public import CatLib.ConformalBlocks.Coinvariants
 public import CatLib.CommutativeAlgebra.FreeThickenings
 public import CatLib.ConformalBlocks.CurrentDescent
@@ -16,6 +19,8 @@ public import CatLib.ConformalBlocks.TangentMarkings
 public import CatLib.LieTheory.AffineCurrents
 public import CatLib.ModularFunctor.HandleBlocks
 public import CatLib.ModularFunctor.LevelThreeLinking
+public import CatLib.ModularFunctor.GradedBlowup
+public import CatLib.ModularFunctor.PointedRefinement
 public import CatLib.ModularFunctor.SurfaceInvariants
 public import CatLib.ModularFunctor.TorusCongruence
 
@@ -160,3 +165,25 @@ or lift data as explicit inputs.
 #check CatLib.ModularFunctor.CyclicSurgery.levelThree_nonzero
 #check CatLib.ModularFunctor.CyclicSurgery.levelThree_eq_linking
 #check CatLib.ModularFunctor.CyclicSurgery.levelThree_eq_exp_sum
+
+-- Projectively dense gluings and filling along slopes
+#check CatLib.ModularFunctor.closure_norm_heegaardValue_of_projective
+#check CatLib.ModularFunctor.fillTori_norm_sq_le
+#check CatLib.ModularFunctor.fillTori_sameSlope
+#check CatLib.ModularFunctor.existsUnique_fillTori_norm_sq
+
+/-! ## Graded Gauss sums and characteristic sublinks -/
+
+#check CatLib.FusionGrading.characterLift_braiding
+#check CatLib.FusionGrading.characterLift_unique
+#check CatLib.FusionGrading.characterObject_neutral
+#check CatLib.monodromyParity.existsUnique_sign
+#check CatLib.monodromyParity.character_twist
+#check Matrix.Presents.homEquiv
+#check CatLib.ModularFunctor.GradedSurgery.exists_characteristic_sublink
+#check CatLib.ModularFunctor.GradedSurgery.characteristicEquiv
+#check CatLib.ModularFunctor.GradedSurgery.gaussSector_factors
+#check CatLib.ModularFunctor.GradedSurgery.graded_blowup
+#check CatLib.ModularFunctor.GradedSurgery.pointed_decomposition_of_presentation
+#check CatLib.ModularFunctor.GradedSurgery.cohomological_decomposition
+#check CatLib.ModularFunctor.GradedSurgery.sign_decomposition

@@ -63,8 +63,6 @@ theorem lift_iso_negative (e : ModuleEquivalence C M.carrier M.carrier)
   exact ⟨(M.positiveLift M).mapIso t ≪≫ negativeLift.{u,z} M X⟩
 
 variable [IsAlgClosed k] [CharZero k]
-local instance : M.fusionBimodule.rightActionDual.IsEquivalence :=
-  (hasInverse.{u,z} M).rightActionDual_isEquivalence
 
 /-- A central translation by W changes transport by the source monodromy
 of W, followed by the transport functor. -/

@@ -125,8 +125,8 @@ theorem pointedColourSum_eq [Fintype (SimpleClass C)] {ι : Type*} [Fintype ι]
   rw [pointedColourSum, quadraticGaussSum_eq_diagonal_upper (show q ≠ 0 from (phase hq).ne_zero) hA]
   symm
   refine Fintype.sum_equiv ((Equiv.refl ι).arrowCongr e) _ _ fun x => ?_
-  simp only [Equiv.arrowCongr_apply, Equiv.refl_symm, Equiv.refl_apply, Function.comp_apply,
-    ht, sMatrix_of_labels hq r e hmul hd ht]
+  simp only [GradedSurgery.colourWeight, GradedSurgery.rowWeight, Equiv.arrowCongr_apply,
+    Equiv.refl_symm, Equiv.refl_apply, Function.comp_apply, ht, sMatrix_of_labels hq r e hmul hd ht]
 
 end Realizations
 

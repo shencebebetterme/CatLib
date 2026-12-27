@@ -54,8 +54,6 @@ theorem positiveSection :
 /-- An initial identification of regular transport with the identity. -/
 theorem regular_transport :
     ∃ a : ((transportFunctor.{u,z} k C)).obj I ≅ 𝟭 (Center C), a.hom.IsMonoidal := by
-  let : (I).fusionBimodule.rightActionDual.IsEquivalence :=
-    (hasInverse.{u,z} I).rightActionDual_isEquivalence
   let : (FiniteSemisimpleBimoduleCategory.regular k C).rightActionDual.IsEquivalence :=
     regular_hasInverse.rightActionDual_isEquivalence
   obtain ⟨a,h,_⟩ := (I).translation.exists_changeIso_of_equivalence
@@ -66,18 +64,29 @@ theorem regular_transport :
 variable (nd : IsMugerNondegenerate C)
 local notation "E" => CategoryTheory.Equivalence.functor (boundaryEquivalence k C nd)
 
-/-- On a nondegenerate category the center transport of Picard modules
-admits unit and multiplication comparisons satisfying all four diagrams. -/
-theorem nonempty_coherentTransport :
-    let := monoidal k C nd
-    Nonempty (CoherentTransport (transportFunctor.{u,z} k C)) := by
+/-- Choose coherent comparisons together with their positive and negative
+section identifications, so that tensorators can be evaluated on both. -/
+theorem exists_coherentTransport :
+    letI := monoidal k C nd
+    letI := boundaryMonoidal k C nd
+    ∃ S : CoherentTransport (transportFunctor.{u,z} k C),
+      (∃ p : BraidedAut.SectionIso (transportFunctor.{u,z} k C) P D, S.Matches p) ∧
+      (∃ n : BraidedAut.SectionIso (transportFunctor.{u,z} k C) R E, S.Matches n) := by
   let := monoidal k C nd
   let := boundaryMonoidal k C nd
   obtain ⟨p⟩ := positiveSection.{u,z} k C
   obtain ⟨s, hs, hn⟩ := exists_negativeSection.{u,z} k C nd
   let n : BraidedAut.SectionIso (transportFunctor.{u,z} k C) R E := ⟨s, hs, hn⟩
   obtain ⟨a, ha⟩ := regular_transport.{u,z} k C
-  exact FusionCenter.nonempty_coherentTransport (transportFunctor.{u,z} k C) nd p n
+  obtain ⟨S,hp,hn⟩ := FusionCenter.exists_coherentTransport (transportFunctor.{u,z} k C) nd p n
     (fun M N => productComparison.{u,z} M N) a
+  exact ⟨S,⟨p,hp⟩,⟨n,hn⟩⟩
+
+/-- On a nondegenerate category the center transport of Picard modules
+admits unit and multiplication comparisons satisfying all four diagrams. -/
+theorem nonempty_coherentTransport :
+    let := monoidal k C nd
+    Nonempty (CoherentTransport (transportFunctor.{u,z} k C)) :=
+  ⟨(exists_coherentTransport.{u,z} k C nd).choose⟩
 
 end CatLib.PicardModule

@@ -5,6 +5,9 @@ Created: 2026-12-10 17:46:42 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Semisimple.DeligneUniversal
+public import CatLib.TensorCategory.Module.BimoduleCrossingEquivalence
+
 public import CatLib.FusionCategory.DualUnit
 public import CatLib.FusionCategory.DoubleDual
 public import CatLib.FusionCategory.Center.EquivalentDimensions

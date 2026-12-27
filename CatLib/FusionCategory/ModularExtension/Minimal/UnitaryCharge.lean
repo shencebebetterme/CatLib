@@ -57,6 +57,50 @@ abbrev HalfCharges := AddSubgroup.zmultiples ((1 / 2 : ℚ) : AddCircle (8 : ℚ
 
 namespace HalfCharges
 
+theorem mem_halfCharges_iff (c : AddCircle (8 : ℚ)) :
+    c ∈ HalfCharges ↔ chargePhase c ^ 16 = 1 := by
+  rw [← chargePhase_nsmul, ← chargePhase_zero, chargePhase_injective.eq_iff]
+  constructor
+  · rintro ⟨n, rfl⟩
+    change (16 : ℕ) • (n • ((1 / 2 : ℚ) : AddCircle (8 : ℚ))) = 0
+    rw [smul_comm, ← AddCircle.coe_nsmul, show 16 • (1 / 2 : ℚ) = 8 by norm_num,
+      AddCircle.coe_period, smul_zero]
+  · intro h
+    induction c using QuotientAddGroup.induction_on with
+    | H q =>
+      rw [← AddCircle.coe_nsmul, AddCircle.coe_eq_zero_iff] at h
+      obtain ⟨n, hn⟩ := h
+      refine ⟨n, ?_⟩
+      change n • ((1 / 2 : ℚ) : AddCircle (8 : ℚ)) = _
+      rw [← AddCircle.coe_zsmul]
+      congr 1
+      simp only [zsmul_eq_mul, nsmul_eq_mul] at hn ⊢
+      push_cast at hn
+      linarith
+
+private theorem root_pow (z : rootsOfUnity 16 ℂ) : (z.val : ℂ) ^ 16 = 1 := by
+  simpa using congrArg Units.val ((mem_rootsOfUnity _ _).mp z.property)
+
+private theorem phase_log_root (z : rootsOfUnity 16 ℂ) :
+    chargePhase (chargeOfPhase (z.val : ℂ)) = (z.val : ℂ) :=
+  chargePhase_chargeOfPhase (isOfFinOrder_iff_pow_eq_one.mpr ⟨16, by decide, root_pow z⟩)
+
+/-- Exponentiation identifies half-integer charges modulo eight with
+sixteenth roots of unity. Its inverse takes the rational logarithm. -/
+def rootEquiv : HalfCharges ≃+ Additive (rootsOfUnity 16 ℂ) where
+  toFun c := Additive.ofMul (rootsOfUnity.mkOfPowEq (chargePhase c)
+    ((mem_halfCharges_iff c).mp c.property))
+  invFun z := ⟨chargeOfPhase (z.toMul.val : ℂ), by
+    rw [mem_halfCharges_iff, phase_log_root, root_pow]⟩
+  left_inv c := Subtype.ext (chargeOfPhase_chargePhase c)
+  right_inv z := by
+    exact Additive.toMul.injective (Subtype.ext (Units.ext (phase_log_root z.toMul)))
+  map_add' c d := Additive.toMul.injective (Subtype.ext (Units.ext (chargePhase_add c d)))
+
+@[simp] theorem phase_rootEquiv_symm (z : rootsOfUnity 16 ℂ) :
+    chargePhase (rootEquiv.symm (Additive.ofMul z)) = (z.val : ℂ) :=
+  congrArg (fun w => (w.toMul.val : ℂ)) (rootEquiv.apply_symm_apply (Additive.ofMul z))
+
 def generator : HalfCharges := ⟨_, AddSubgroup.mem_zmultiples _⟩
 
 theorem generates (x : HalfCharges) : x ∈ AddSubgroup.zmultiples generator := by

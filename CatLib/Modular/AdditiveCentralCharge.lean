@@ -2,6 +2,10 @@
 Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-27 14:17:11 +08:00
+
+Copyright 2026 Anthropic PBC. Apache-2.0.
+The rational circle and phase computations are adapted from quantum-topology
+4934c65, TensorCat/GaussSum.lean and Lemmas/TensorCat/GaussSum.lean.
 -/
 module
 
@@ -53,6 +57,28 @@ def chargePhase : AddCircle (8 : ℚ) → ℂ :=
 theorem chargePhase_coe (q : ℚ) :
     chargePhase q = Complex.exp (2 * Real.pi * Complex.I * q / 8) := rfl
 
+@[simp] theorem chargePhase_zero : chargePhase 0 = 1 := by
+  change chargePhase ((0 : ℚ) : AddCircle (8 : ℚ)) = 1
+  rw [chargePhase_coe]
+  simp
+
+theorem chargePhase_add (c d : AddCircle (8 : ℚ)) :
+    chargePhase (c + d) = chargePhase c * chargePhase d := by
+  refine Quotient.inductionOn₂ c d ?_
+  intro q r
+  change chargePhase ((q : AddCircle (8 : ℚ)) + (r : AddCircle (8 : ℚ))) =
+    chargePhase q * chargePhase r
+  rw [← AddCircle.coe_add, chargePhase_coe, chargePhase_coe, chargePhase_coe, ← Complex.exp_add]
+  congr 1
+  push_cast
+  ring
+
+theorem chargePhase_nsmul (n : ℕ) (c : AddCircle (8 : ℚ)) :
+    chargePhase (n • c) = chargePhase c ^ n := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [succ_nsmul, chargePhase_add, ih, pow_succ]
+
 theorem chargePhase_injective : Function.Injective chargePhase := by
   intro x y
   exact Quotient.inductionOn₂ x y fun q r => (coe_charge_eq_iff q r).mpr
@@ -85,6 +111,11 @@ def chargeOfPhase (z : ℂ) : AddCircle (8 : ℚ) :=
   rw [chargeOfPhase, dite_eq_left h]
   exact chargePhase_injective h.choose_spec
 
+theorem chargePhase_chargeOfPhase {z : ℂ} (h : IsOfFinOrder z) :
+    chargePhase (chargeOfPhase z) = z := by
+  obtain ⟨c, rfl⟩ := exists_chargePhase h
+  rw [chargeOfPhase_chargePhase]
+
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCategory C]
     [Fintype (SimpleClass C)] (r : RibbonStructure C)
 
@@ -94,9 +125,8 @@ def additiveCentralCharge : AddCircle (8 : ℚ) :=
 
 /-- Modularity ensures that exponentiating the charge recovers the normalized Gauss sum. -/
 theorem chargePhase_additiveCentralCharge (hm : r.IsModular ℂ) :
-    chargePhase (additiveCentralCharge r) = multiplicativeCentralCharge r := by
-  obtain ⟨c,h⟩ := exists_chargePhase (centralCharge_torsion r hm)
-  rw [additiveCentralCharge, ← h, chargeOfPhase_chargePhase]
+    chargePhase (additiveCentralCharge r) = multiplicativeCentralCharge r :=
+  chargePhase_chargeOfPhase (centralCharge_torsion r hm)
 
 theorem additiveCentralCharge_eq_iff (hm : r.IsModular ℂ) (q : ℚ) :
     additiveCentralCharge r = q ↔

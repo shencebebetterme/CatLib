@@ -85,6 +85,25 @@ open CatLib.SlTwo
 #check sineMatrix_def
 #check verlinde
 
+/-! ## Finite braid images
+
+Jones (1986) and Freedman, Larsen and Wang (2002). We write `k` for the
+level, so the order of the squared quantum parameter is `k+2`. Every
+complex realization of the fusion table admits a spherical structure.
+For any braiding the images are finite exactly at levels 0, 1, 2, 4.
+In all other cases the spin-half object gives an infinite image already
+on three strands, except at level eight where four strands suffice.
+-/
+
+#check spherical_of_table
+#check fundamental_bracket
+#check infinite_fundamental_image
+#check propertyF_tfae
+#check propertyF_iff_weaklyIntegral
+#check weaklyIntegral_iff
+#check nonintegral_two
+#check nonintegral_four
+
 /-! ## The associator and its coherence proofs -/
 
 -- The real quantum 6j coefficients use the root `q = exp(π i/(k+2))`.

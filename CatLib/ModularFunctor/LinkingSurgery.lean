@@ -5,6 +5,7 @@ Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 module
 
 public import CatLib.ModularFunctor.LinkingGaussSum
+public import CatLib.ModularFunctor.ColourWeight
 public import CatLib.ModularFunctor.TorusSurgery
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 
@@ -116,8 +117,7 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 The framings are exponents of twists and the pairwise linking numbers are exponents
 of Hopf-link entries. -/
 def pointedColourSum {ι : Type*} [Fintype ι] [LinearOrder ι] (A : Matrix ι ι ℤ) : k :=
-  ∑ x : ι → SimpleClass C, ∏ i, twistScalar k r (x i) ^ A i i *
-    ∏ j ∈ Finset.univ.filter (i < ·), r.sMatrix k (x i) (x j) ^ A i j
+  ∑ x, GradedSurgery.colourWeight (twistScalar k r) (r.sMatrix k) A x
 
 include hd ht in
 /-- A cyclic labelling with quadratic twists identifies the positive categorical Gauss sum. -/

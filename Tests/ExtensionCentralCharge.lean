@@ -3,13 +3,54 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-27 14:30:29 +08:00
 -/
-import CatLib.FusionCategory.ModularExtension.Minimal.ByCharge
+import CatLib.FusionCategory.ModularExtension.Minimal.AdditiveInvariant
+import CatLib.FusionCategory.ModularExtension.Sixteen.Charge
 
 /-! # Additive central charge, fusion rules and the two real phases -/
 
 open CategoryTheory CatLib CatLib.TensorCategory CatLib.FusionCenter
 
 noncomputable section
+
+section Minimal
+open MinimalExtension
+
+example : Additive (MinimalMext (SVec ℂ)) ≃+
+    AddSubgroup.zmultiples ((1 / 2 : ℚ) : AddCircle (8 : ℚ)) := additiveInvariantEquiv
+
+example (A B R : MinimalExtension (SVec ℂ))
+    (h : IsRelativeProductOverSVec A.ι B.ι R.ι) :
+    R.additiveInvariant = A.additiveInvariant + B.additiveInvariant :=
+  additiveInvariant_of_product h
+
+example (E : MinimalExtension (SVec ℂ)) (n : ℤ) (hn : Odd n)
+    (h : E.additiveInvariant = ((n / 2 : ℚ) : AddCircle (8 : ℚ))) :
+    Sixteen.IsIsingType (E.invariantRoot.val : ℂ) E.ι := by
+  rw [← chargePhase_additiveInvariant,h]
+  exact (type_of_half_index E n h).1 hn
+
+example (E : MinimalExtension (SVec ℂ)) (h : E.additiveInvariant = 0) :
+    Sixteen.IsKleinType 1 E.ι := by
+  have he := type_of_half_index E 0 (by simpa using h)
+  simpa using he.2.1 (dvd_zero _)
+
+example (m n : ℤ) (e : chargePhase ((m / 2 : ℚ) : AddCircle (8 : ℚ)) =
+    chargePhase ((n / 2 : ℚ) : AddCircle (8 : ℚ))) : (16 : ℤ) ∣ m - n :=
+  (half_index_eq_iff m n).mp (chargePhase_injective e)
+
+example (A : ModularExtension (SVec ℂ)) :
+    A.toMinimal.additiveInvariant = (Mext.charge (Additive.ofMul A.cls)).val :=
+  congrArg Subtype.val (additiveInvariantEquiv_forget A.cls)
+
+#print axioms additiveCentralCharge_eq_iff
+#print axioms additiveInvariantEquiv_forget
+#print axioms Sixteen.odd_trace
+#print axioms HalfCharges.rootEquiv
+#print axioms additiveInvariantEquiv
+#print axioms additiveInvariant_of_product
+#print axioms type_of_half_index
+
+end Minimal
 
 example : Additive (Mext (SVec ℂ)) ≃+
     AddSubgroup.zmultiples ((1 / 2 : ℚ) : AddCircle (8 : ℚ)) :=

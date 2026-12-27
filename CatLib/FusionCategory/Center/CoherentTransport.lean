@@ -52,6 +52,13 @@ structure CoherentTransport where
 
 attribute [instance] CoherentTransport.mul_monoidal CoherentTransport.unit_monoidal
 
+variable {T} in
+/-- Compatibility of the unit and product comparisons with a given section. -/
+structure CoherentTransport.Matches (S : CoherentTransport T) {J : C ⥤ Center C} [J.Monoidal]
+    {A : B ⥤ BraidedAut k C} [A.Monoidal] (s : BraidedAut.SectionIso T J A) : Prop where
+  mul : ∀ X Y U, (S.mul X Y).hom.app (J.obj U) = (s.mul X Y).hom.app U
+  unit : ∀ U, S.unit.hom.app (J.obj U) = s.unit.hom.app U
+
 variable (nd : IsMugerNondegenerate C)
   [∀ X, (T.obj X).IsEquivalence] [∀ {X Y} (f : X ⟶ Y), (T.map f).IsMonoidal]
   [IsGroupoid B]
@@ -78,11 +85,11 @@ private theorem extend_eq
 
 include nd p n in
 /-- Coherence on both sections upgrades the existence of individual comparisons
-to a coherent family on the whole center. -/
-theorem nonempty_coherentTransport
+to a coherent family on the whole center, with the prescribed restrictions. -/
+theorem exists_coherentTransport
     (v₀ : ∀ X Y, T.obj X ⋙ T.obj Y ≅ T.obj (X ⊗ Y)) [∀ X Y, (v₀ X Y).hom.IsMonoidal]
     (a₀ : T.obj (𝟙_ B) ≅ 𝟭 (Center C)) [a₀.hom.IsMonoidal] :
-    Nonempty (CoherentTransport T) := by
+    ∃ S : CoherentTransport T, S.Matches p ∧ S.Matches n := by
   choose v hv using fun X Y =>
     (existsUnique_iso_of_sections k nd (v₀ X Y) (p.mul X Y) (n.mul X Y)).exists
   have hm X Y := (hv X Y).1
@@ -99,7 +106,7 @@ theorem nonempty_coherentTransport
     (ap X).trans (Category.comp_id _)
   have an' X : a.hom.app ((reverseBraided (A := C)).obj X) = n.unit.hom.app X :=
     (an X).trans (Category.comp_id _)
-  refine ⟨v, a, hm, ha, ?_, ?_, ?_, ?_⟩
+  refine ⟨⟨v, a, hm, ha, ?_, ?_, ?_, ?_⟩, ⟨hp, ap'⟩, ⟨hn, an'⟩⟩
   · intro X X' Y Y' f g Z
     have h := extend_eq nd
       (Functor.isoWhiskerLeft (T.obj X) (T.mapIso (asIso g)) ≪≫
@@ -130,5 +137,14 @@ theorem nonempty_coherentTransport
       (fun U => (p.mul_rightUnit v hp a ap' X U).trans (Category.comp_id _).symm)
       (fun U => (n.mul_rightUnit v hn a an' X U).trans (Category.comp_id _).symm)
     exact (NatTrans.congr_app (congrArg Iso.hom h) Z).trans (Category.comp_id _)
+
+include nd p n in
+/-- Coherence on both sections upgrades the existence of individual comparisons
+to a coherent family on the whole center. -/
+theorem nonempty_coherentTransport
+    (v₀ : ∀ X Y, T.obj X ⋙ T.obj Y ≅ T.obj (X ⊗ Y)) [∀ X Y, (v₀ X Y).hom.IsMonoidal]
+    (a₀ : T.obj (𝟙_ B) ≅ 𝟭 (Center C)) [a₀.hom.IsMonoidal] :
+    Nonempty (CoherentTransport T) :=
+  ⟨(exists_coherentTransport T nd p n v₀ a₀).choose⟩
 
 end CatLib.FusionCenter

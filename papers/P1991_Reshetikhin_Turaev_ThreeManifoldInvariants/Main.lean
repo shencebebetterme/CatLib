@@ -6,6 +6,8 @@ Created: 2026-12-16 17:12:12 +08:00
 module
 
 public import CatLib.Modular.AlgebraicGaussSums
+public import CatLib.ModularFunctor.GradedBlowup
+public import CatLib.ModularFunctor.PointedRefinement
 public import CatLib.ModularFunctor.SurfaceInvariants
 public import CatLib.ModularFunctor.TorusSurgery
 public import CatLib.ModularFunctor.CyclicSurgery
@@ -34,3 +36,11 @@ open CatLib CatLib.FusionCenter CatLib.ModularFunctor
 #check CyclicSurgery.modular_of_labels
 #check CyclicSurgery.pointedColourSum_eq
 #check CyclicSurgery.linkingGaussSum_eq_pointedColourSum
+
+-- Graded variants of the scalar calculation. Arbitrary modular categories
+-- give the blow-up factors. The full matrix sum uses dimension-one data.
+#check GradedSurgery.gaussSector_support
+#check GradedSurgery.graded_blowup
+#check GradedSurgery.pointed_decomposition
+#check GradedSurgery.cohomological_decomposition
+#check GradedSurgery.sign_decomposition

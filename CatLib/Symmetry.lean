@@ -5,6 +5,9 @@ Created: 2026-12-10 23:48:38 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.PicardSectorObstruction
+public import CatLib.FusionCategory.Grading.PicardCrossingTensor
+
 public import CatLib.FusionCategory.Grading.Nilpotence
 public import CatLib.TensorCategory.Equivariantization.Dimension
 public import CatLib.TensorCategory.Equivariantization.StabilizerIrreducible

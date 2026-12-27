@@ -30,9 +30,6 @@ variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
     {C : Type (max z u)} [Category.{u} C] [BraidedFusionCategory k C]
     (nd : IsMugerNondegenerate C) (M N L : PicardModule k C)
 
-local instance : M.fusionBimodule.rightActionDual.IsEquivalence :=
-  (hasInverse.{u,z} M).rightActionDual_isEquivalence
-
 /-- The associator agrees with the balanced reassociation on pure triples,
 including its two balancing conditions and both outer actions. -/
 theorem associator_iff_reassociation

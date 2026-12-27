@@ -49,7 +49,22 @@ theorem transportFunctor_faithful : (transportFunctor.{u,z} k C).Faithful where
 def coherentTransport :
     letI := monoidal k C nd
     CoherentTransport (transportFunctor.{u,z} k C) :=
-  (nonempty_coherentTransport.{u,z} k C nd).some
+  (exists_coherentTransport.{u,z} k C nd).choose
+
+/-- Positive transport restricts coherently to the trivial action. -/
+theorem coherentTransport_positive :
+    letI := monoidal k C nd
+    ∃ p : BraidedAut.SectionIso (transportFunctor.{u,z} k C) (Center.ofBraided C)
+      (BraidedAut.trivial (PicardModule k C) k C), (coherentTransport.{u,z} nd).Matches p :=
+  (exists_coherentTransport.{u,z} k C nd).choose_spec.1
+
+/-- Negative transport restricts coherently to the boundary action. -/
+theorem coherentTransport_negative :
+    letI := monoidal k C nd
+    letI := boundaryMonoidal k C nd
+    ∃ n : BraidedAut.SectionIso (transportFunctor.{u,z} k C) R E,
+      (coherentTransport.{u,z} nd).Matches n :=
+  (exists_coherentTransport.{u,z} k C nd).choose_spec.2
 
 variable (M N : PicardModule k C)
 
@@ -74,9 +89,6 @@ theorem relativeProduct_realizes :
     (relativeProduct.{u,z} nd M N).Realizes M.translation N.translation
       (M.product N).translation ((coherentTransport.{u,z} nd).mul M N) :=
   (exists_relativeProduct.{u,z} nd M N).choose_spec
-
-local instance : M.fusionBimodule.rightActionDual.IsEquivalence :=
-  (hasInverse.{u,z} M).rightActionDual_isEquivalence
 
 variable {M N} {M' N' : PicardModule k C}
 

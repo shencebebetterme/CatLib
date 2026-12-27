@@ -28,9 +28,6 @@ universe u z
 variable (k : Type u) [Field k] (C : Type (max z u)) [Category.{u} C]
     [FusionCategory k C] [BraidedCategory C] [IsAlgClosed k] [CharZero k]
 
-local instance transportRightActionDual (M : PicardModule k C) : M.fusionBimodule.rightActionDual.IsEquivalence :=
-  (hasInverse.{u,z} M).rightActionDual_isEquivalence
-
 /-- The action of the Picard groupoid by central transports. -/
 def transportFunctor : PicardModule k C ⥤ Center C ⥤ Center C where
   obj M := M.centralTransport

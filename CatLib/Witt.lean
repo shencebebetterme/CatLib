@@ -5,12 +5,16 @@ Created: 2026-12-10 23:48:38 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Fermionic.IsingGenerator
+public import CatLib.FusionCategory.ModularExtension.Sixteen.KitaevIndices
+
 public import CatLib.FusionCategory.Witt.ChargeInvariant
 public import CatLib.FusionCategory.Witt.ChargeObstruction
 public import CatLib.FusionCategory.Witt.ChargeRank
 public import CatLib.FusionCategory.Witt.SurfaceModels
 public import CatLib.FusionCategory.ModularExtension.Minimal.UnitaryWitt
-public import CatLib.FusionCategory.ModularExtension.Minimal.ByCharge
+public import CatLib.FusionCategory.ModularExtension.Minimal.AdditiveInvariant
+public import CatLib.FusionCategory.ModularExtension.Sixteen.Charge
 public import CatLib.FusionCategory.Witt.DimensionField
 public import CatLib.FusionCategory.Witt.Extension
 public import CatLib.FusionCategory.Witt.FermionAnisotropy

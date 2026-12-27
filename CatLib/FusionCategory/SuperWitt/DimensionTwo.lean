@@ -6,6 +6,7 @@ Created: 2026-12-12 16:36:50 +08:00
 module
 
 public import CatLib.FusionCategory.SuperWitt.Basic
+public import CatLib.Models.FiniteGroupRepresentations.TrivialParity
 public import CatLib.TensorCategory.Tannaka.DeligneClassification
 public import CatLib.FusionCategory.Dimension.TensorAdjunction
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
@@ -25,35 +26,15 @@ open Functor.LaxMonoidal
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 
-variable (k : Type) [Field k] [CharZero k] {G : Type} [Group G]
+universe w
+variable (k : Type w) [Field k] [CharZero k] {G : Type w} [Group G]
 
 namespace Tannaka
-
-/-- Trivial group parity recovers the usual symmetry. -/
-theorem trivial_crossing (X Y : FDRep k G) :
-    ((representationSymmetry k (1 : G) (by simp) (by simp)).braiding X Y).hom = (β_ X Y).hom := by
-  let p := groupParity (FGModuleCat k) (1 : G) (by simp) (by simp)
-  have e (W : FDRep k G) : p.app W = 𝟙 W := by
-    apply Action.hom_ext
-    exact congrArg End.asHom (map_one (Action.ρ W))
-  change Parity.sign k (p.app X) (p.app Y) ≫ (β_ X Y).hom = _
-  rw [e,e,Parity.sign,tensorHom_id,tensorHom_id,← MonoidalPreadditive.add_whiskerRight,
-    Parity.even_add_odd,id_whiskerRight,Category.id_comp]
-
-theorem trivial_symmetry :
-    (representationSymmetry k (1 : G) (by simp) (by simp)).toBraidedCategory =
-      (inferInstance : BraidedCategory (FDRep k G)) := by
-  suffices ∀ a b : BraidedCategory (FDRep k G), a.braiding = b.braiding → a = b by
-    exact this _ _ (funext fun X => funext fun Y => Iso.ext (trivial_crossing k X Y))
-  rintro ⟨a,_⟩ ⟨b,_⟩ h
-  change a = b at h
-  subst b
-  rfl
 
 /-- Restrict along an isomorphism which sends the parity generator
 to the chosen involution. -/
 def parityEquivalence (u : G) (hu : ∀ g, g * u = u * g) (sq : u * u = 1)
-    (e : ParityGroup.{0} ≃* G) (he : e generator = u) :
+    (e : ParityGroup.{w} ≃* G) (he : e generator = u) :
     letI : BraidedCategory (FDRep k G) := (representationSymmetry k u hu sq).toBraidedCategory
     LinearBraidedEquivalence k (FDRep k G) (SVec k) := by
   let F := Action.res (FGModuleCat k) e.toMonoidHom
@@ -100,7 +81,7 @@ theorem tannakian_or_sVec_of_two [IsAlgClosed k] {C : Type*} [Category* C]
     have E' := @Nonempty.intro _ E
     rw [trivial_symmetry] at E'
     exact E'
-  · let e : ParityGroup.{0} ≃* G := mulEquivOfPrimeCardEq (by simp [ParityGroup,
+  · let e : ParityGroup.{w} ≃* G := mulEquivOfPrimeCardEq (by simp [ParityGroup,
       Nat.card_eq_fintype_card,ZMod.card]) card
     have he : e generator = u := by
       rcases eq_one_or_generator (e.symm u) with h | h

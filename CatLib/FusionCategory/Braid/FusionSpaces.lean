@@ -64,10 +64,16 @@ private theorem finite_observation {G M N : Type*} (f : G → M) (g : M → N)
   rw [← Function.comp_def, Set.range_comp]
   exact h.image _
 
+/-- A finite automorphism image on one tensor power gives a finite action
+on morphisms into that tensor power, for every source label. -/
+theorem homRep_finite_of_rep (k : Type*) [Field k] [Preadditive C] [Linear k C]
+    (a X : C) (n : ℕ) (h : (Set.range (rep X n)).Finite) : (Set.range (homRep k a X n)).Finite :=
+  finite_observation (rep X n) (fun f => Linear.homCongr k (Iso.refl a) f.asIso) h
+
 /-- Property F gives finite linear images for arbitrary source labels. -/
 theorem PropertyF.homRep_finite (h : PropertyF C) (k : Type*) [Field k] [Preadditive C]
     [Linear k C] (X : C) (n : ℕ) (a : C) : (Set.range (homRep k a X n)).Finite :=
-  finite_observation (rep X n) (fun f => Linear.homCongr k (Iso.refl a) f.asIso) (h X n)
+  homRep_finite_of_rep k a X n (h X n)
 
 /-- The same statement for maps to a label, using precomposition. -/
 theorem PropertyF.into_finite (h : PropertyF C) (X : C) (n : ℕ) (a : C) :

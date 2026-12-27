@@ -611,3 +611,48 @@ The Hopf version of the definition now extends the
   For R268 the [rank-one fusion rules](../../CatLib/Models/SlTwo/PropertyF.lean)
   determine the weakly integral levels. At these levels the braid images
   are finite.
+
+## Braids, tensor powers and diagram categories
+
+* R243 proves [universality of the Magnus expansion](../../CatLib/BraidGroup/Vassiliev/Magnus.lean)
+  on pure braids as well as its injectivity and the failure of multiplicativity.
+  For R331–337 the [diagram category](../../CatLib/TemperleyLieb/Category.lean)
+  supplies the [Hecke quotient](../../CatLib/TemperleyLieb/Hecke.lean),
+  [generic standard modules](../../CatLib/TemperleyLieb/Semisimple.lean)
+  and the [negligible quotient](../../CatLib/TemperleyLieb/Semisimplification.lean).
+  For R871 the [highest weight characterization](../../CatLib/HopfAlgebra/Quantum/SchurWeyl/HighestWeight.lean)
+  identifies the multiplicity spaces and gives the simple bimodule decomposition.
+* For R268, [braid images for the sl₂ rules](../../CatLib/Models/SlTwo/BraidImages.lean)
+  are finite exactly at the weakly integral levels. The single-power test uses
+  four strands at level eight and three otherwise. The proof uses
+  [cup relations](../../CatLib/FusionCategory/Braid/Kauffman.lean) from
+  Lemmas/BraidRep/Kauffman and the [trace obstruction](../../CatLib/FusionCategory/Braid/FourStrandTrace.lean)
+  and [four-strand action](../../CatLib/FusionCategory/Braid/FourStrands.lean)
+  from Lemmas/BraidRep/TemperleyLieb.
+
+## Picard lifts, condensation and modular invariants
+
+* For R1132–1133 [the fourth obstruction](../../CatLib/FusionCategory/Grading/PicardSectorObstruction.lean)
+  depends only on the lift class. Its vanishing characterizes the existence
+  of a fusion realization for the prescribed sector products, and third
+  cohomology acts simply transitively on coherent reassociation classes.
+  [Crossing formulas](../../CatLib/FusionCategory/Grading/PicardCrossingTensor.lean)
+  use the negative section. For R963 the [splitting functor](../../CatLib/TensorCategory/Module/BimoduleCrossingEquivalence.lean)
+  identifies ordered half-braidings with pairs of module linearities.
+* R489 computes [the eight solutions in the Kitaev gauge](../../CatLib/FusionCategory/ModularExtension/Sixteen/KitaevIndices.lean).
+  The [rational central charge](../../CatLib/Modular/AdditiveCentralCharge.lean),
+  adapted from TensorCat/GaussSum and Lemmas/TensorCat/GaussSum, gives an
+  [additive invariant](../../CatLib/FusionCategory/ModularExtension/Minimal/AdditiveInvariant.lean)
+  for R490–491. In R765 [the Ising generators](../../CatLib/FusionCategory/Fermionic/IsingGenerator.lean)
+  give an order-sixteen subgroup of the kernel over small algebraically closed
+  fields of characteristic zero, with equality over the complex numbers.
+* R1605, R1607 and R1608 give [maximal condensation](../../CatLib/TwoCategory/Gray/LoopCondensation.lean)
+  and the [residual sector](../../CatLib/TwoCategory/Gray/Braided/Residual.lean)
+  for CatLib's Gray models. This includes the supergroup and parity
+  of point particles.
+* R1111–1113 refine [pointed surgery sums](../../CatLib/ModularFunctor/PointedRefinement.lean)
+  by degree, cohomology and characteristic sublink. For R1124 the
+  [density argument](../../CatLib/ModularFunctor/HeegaardDensity.lean)
+  assumes a projectively dense family of gluings. For R1520 the
+  [torus filling bound](../../CatLib/ModularFunctor/TorusFilling.lean)
+  uses the vacuum column and a choice of slopes.
