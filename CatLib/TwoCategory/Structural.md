@@ -8,6 +8,10 @@
 
 Start with the comparison at the tensor unit. For a Gray fusion 2-category `G` over an algebraically closed field of characteristic zero, it sends an object `X` to the module category `G.unit ⟶ X` over the braided fusion category `EndMonoidal G.unit`. The comparison is a biequivalence of underlying bicategories **exactly when the input is connected**. Without connectedness it still reconstructs the entire unit component.
 
+The [Gray suspension](Suspension/GrayCompletion.lean) starts with the single-object delooping on positive words, adds finite sums and splits condensations. For a braided fusion category small in the same universe as the field, the resulting multifusion Gray monoid has simple generating unit and recovers the original braided category as its loops. [Reconstruction](Suspension/Connected.lean) uses right modules over the reverse-order endomorphism category. The tensor product lives on the completed Gray monoid.
+
+[Classification by loops](Suspension/Classification.lean) compares connected fusion 2-categories in this universe. A linear braided equivalence of the loops gives a common delooping. Completing both maps gives a zigzag of strict Gray monoid maps inducing biequivalences, with all intervening Gray monoids multifusion. Conversely each such map induces a linear braided equivalence of loops.
+
 ```lean
 import CatLib.TwoCategory.Structural
 open CategoryTheory CatLib CatLib.TwoCategory
@@ -18,6 +22,8 @@ open CategoryTheory CatLib CatLib.TwoCategory
 #check Gray.IsFusion.componentReconstruction
 #check Gray.IsFusion.regularLoops_functor
 #check Gray.IsFusion.reconstruction_iff
+#check Suspension.exists_connected
+#check Gray.IsFusion.equivalent_iff_omega
 #check Condensation.equivalent_iff_morita
 #check Structural.connected_of_summands
 #check Structural.Resolution.reduction

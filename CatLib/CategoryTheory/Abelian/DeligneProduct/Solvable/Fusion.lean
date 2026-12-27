@@ -28,10 +28,9 @@ variable {k : Type w} [Field k] [IsAlgClosed k]
   {E : Type u₃} [Category.{v} E] [Preadditive E] [Linear k E] [MonoidalCategory E]
   {T : C × D ⥤ E} [T.Monoidal]
 
-/-- D.1. The Deligne product of two fusion categories over an algebraically closed field is a
-fusion category (no braiding or duals asked of the product). -/
-theorem IsDeligneProduct.isFusion [AdmitsFusion k C] [AdmitsFusion k D]
-    (hT : IsDeligneProduct k T) : AdmitsFusion k E := by
+/-- A monoidal Deligne product of multifusion categories is multifusion. -/
+theorem IsDeligneProduct.isMultifusion [AdmitsMultifusion k C] [AdmitsMultifusion k D]
+    (hT : IsDeligneProduct k T) : AdmitsMultifusion k E := by
   have : Finite (SimpleClass C) := SimpleClass.finite_of_admits k C
   have : Finite (SimpleClass D) := SimpleClass.finite_of_admits k D
   let S : SimpleClass C × SimpleClass D → E := fun p => T.obj (p.1.rep, p.2.rep)
@@ -47,12 +46,21 @@ theorem IsDeligneProduct.isFusion [AdmitsFusion k C] [AdmitsFusion k D]
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := D)
   have hadd : MonoidalPreadditive E := hT.monoidalPreadditiveB
   have hlin : MonoidalLinear k E := hT.monoidalLinear
-  refine SemisimpleAbelian.isFusion_of_split_family k S (fun p => (hs p).exists_smul) (fun i j hij f => o.eq_zero hij f)
+  have orth (i j) (hij : i ≠ j) (f : S i ⟶ S j) : f = 0 := o.eq_zero hij f
+  refine SemisimpleAbelian.isMultifusion_of_family k S
+    (SemisimpleAbelian.eq_zero_or_isIso_of_split k S (fun p => (hs p).exists_smul) orth)
+    (SemisimpleAbelian.finite_hom_of_split k S (fun p => (hs p).exists_smul) orth)
     (fun Z => ?_) hT.nonempty_rigidCategory hadd hlin
-    (hT.bijective_algebraMap_end_unit AdmitsTensor.unit_scalars AdmitsTensor.unit_scalars)
   obtain ⟨DZ⟩ := hdec Z
   obtain ⟨b, hb, hbil⟩ := DZ.exists_bicone
   exact ⟨DZ.n, DZ.idx, b, hbil, ⟨eqToIso hb.symm⟩⟩
+
+/-- D.1. The Deligne product of two fusion categories over an algebraically closed field is a
+fusion category (no braiding or duals asked of the product). -/
+theorem IsDeligneProduct.isFusion [AdmitsFusion k C] [AdmitsFusion k D]
+    (hT : IsDeligneProduct k T) : AdmitsFusion k E :=
+  hT.isMultifusion.fusion
+    (hT.bijective_algebraMap_end_unit AdmitsTensor.unit_scalars AdmitsTensor.unit_scalars)
 
 end Fusion
 

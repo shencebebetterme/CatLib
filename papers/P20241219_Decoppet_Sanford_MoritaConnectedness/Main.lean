@@ -23,6 +23,7 @@ public import CatLib.TwoCategory.Structural.Cover.Symmetry
 public import CatLib.TwoCategory.Structural.Cover.Trivialization
 public import CatLib.TwoCategory.Structural.Witt.Action
 public import CatLib.TwoCategory.Structural.Witt.Relation
+public import CatLib.TwoCategory.Suspension.Classification
 
 /-! # Compact Semisimple Tensor 2-Categories are Morita Connected
 
@@ -47,6 +48,9 @@ open CategoryTheory CatLib CatLib.TwoCategory
 #check Gray.IsFusion.regularLoops
 #check Gray.IsFusion.regularLoops_functor
 #check Gray.IsFusion.reconstruction_iff
+#check connected_iff_condenses
+#check Gray.IsFusion.connected_iff
+#check Gray.IsFusion.equivalent_iff_omega
 #check TwoCategory.generates_iff_linked
 #check TwoCategory.DirectSum.simple_inclusion
 #check Structural.connected_iff

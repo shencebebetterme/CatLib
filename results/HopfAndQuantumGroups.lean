@@ -5,7 +5,7 @@ Created: 2026-12-10 18:15:46 +08:00
 -/
 module
 
-public import CatLib.HopfAlgebra.Quantum.SchurWeyl.HighestWeight
+public import CatLib.HopfAlgebra.Quantum.SchurWeyl
 
 public import CatLib.HopfAlgebra.AntipodeComultiplication
 public import CatLib.HopfAlgebra.FiniteDualCoalgebra
@@ -23,7 +23,6 @@ public import CatLib.HopfAlgebra.IntegralPairingNakayama
 public import CatLib.HopfAlgebra.Quantum.FiberGauge
 public import CatLib.HopfAlgebra.Quantum.FRT.Braiding
 public import CatLib.HopfAlgebra.Quantum.JimboHecke
-public import CatLib.HopfAlgebra.Quantum.SchurWeyl.ShapeSupport
 public import CatLib.HopfAlgebra.Quantum.HopfUniqueness
 public import CatLib.HopfAlgebra.Quantum.OneDimensional
 public import CatLib.HopfAlgebra.Quantum.QuantumGroup
@@ -228,3 +227,6 @@ are in `results.PointedAndGroupTheoretical`.
 #check CatLib.QuantumGroup.GL.schurModule_unique
 #check CatLib.QuantumGroup.GL.schurSpecht_simple_pairwise
 #check CatLib.QuantumGroup.GL.schurWeyl_decomposition
+
+-- The decomposition with the Specht specialization and uniqueness statements
+#check CatLib.QuantumGroup.GL.schurWeyl

@@ -34,7 +34,7 @@ set_option maxHeartbeats 450000
 set_option maxRecDepth 4600
 set_option synthInstance.maxSize 4096
 variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
-    [FusionCategory k C] [FusionCategory k D] (M : FiniteSemisimpleBimoduleCategory k C D)
+    [MultifusionCategory k C] [MultifusionCategory k D] (M : FiniteSemisimpleBimoduleCategory k C D)
 local notation "B" => (BimoduleFunctor C D M.carrier M.carrier)ᴹᵒᵖ
 local notation "L" => DualModuleCategory.centerAction C M.carrier k
 local notation "R" => M.rightActionDual

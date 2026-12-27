@@ -5,6 +5,8 @@ Created: 2026-12-10 23:48:38 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.SuperWitt.ExtensionTransfer
+
 public import CatLib.FusionCategory.Fermionic.IsingGenerator
 public import CatLib.FusionCategory.ModularExtension.Sixteen.KitaevIndices
 

@@ -32,7 +32,7 @@ universe u z
 
 namespace FiniteSemisimpleBimoduleCategory
 variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
-    [FusionCategory k C] [FusionCategory k D] (M : FiniteSemisimpleBimoduleCategory k C D)
+    [MultifusionCategory k C] [MultifusionCategory k D] (M : FiniteSemisimpleBimoduleCategory k C D)
 
 attribute [local instance] endofunctorMonoidalCategory linearModule
 

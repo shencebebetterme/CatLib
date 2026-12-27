@@ -5,6 +5,7 @@ Created: 2026-12-12 19:12:10 +08:00
 -/
 module
 
+public import CatLib.TwoCategory.Classification.CondensationEnvelope
 public import CatLib.TwoCategory.Local.Gray.Equivalence
 public import CatLib.TwoCategory.Local.Gray.Etale
 public import CatLib.TwoCategory.Local.Gray.Semisimple

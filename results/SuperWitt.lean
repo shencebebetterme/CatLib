@@ -5,6 +5,8 @@ Created: 2026-12-11 00:56:55 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.SuperWitt.ExtensionTransfer
+
 public import CatLib.FusionCategory.Fermionic.IsingGenerator
 public import CatLib.FusionCategory.ModularExtension.Sixteen.KitaevIndices
 
@@ -168,3 +170,10 @@ public import CatLib.FusionCategory.Fermionic.WeakGeneration
 #check CatLib.Witt.card_isingSubgroup
 #check CatLib.Witt.Model.order_of_ising
 #check CatLib.Fermionic.kernel_generated_by_ising
+
+-- Condensation, specialization and extension of scalars
+#check CatLib.SuperWitt.exists_product
+#check CatLib.SuperWitt.classOf_surjective_over
+#check CatLib.SuperWitt.exists_anisotropic
+#check CatLib.SuperWitt.Model.exists_minimalExtension_over
+#check CatLib.SuperWitt.baseChange_surjective_over

@@ -87,6 +87,27 @@ theorem preservesGauging_of_braided (line : ∀ g : G, (lineatorIso (L) g).hom.I
 variable (p : B.PreservesGauging A F)
 include p
 
+/-- Testing the target on any homogeneous column of the image suffices.
+This allows the image of a simple object to have several summands. -/
+theorem induction_column_comparison_map {X : C} {g h : G} (hx : γ.component k C g X)
+    {W : D} (hf : τ.component k D h W) (f : W ⟶ (L).obj X) (Y : C) :
+    f ▷ (L).obj Y ≫ μ (L) X Y ≫ (L).map (B.cross hx Y).hom ≫
+        (L).map (biproduct.ι (orbit G Y) g ⊗ₘ inductionι G X) =
+      (A.cross hf ((L).obj Y)).hom ≫ ((lineatorIso (L) h).hom.app Y ⊗ₘ f) ≫
+        μ (L) ((act C h).obj Y) X ≫ (L).map (biproduct.ι (orbit G Y) h ⊗ₘ inductionι G X) := by
+  let U := (induction G C).obj X
+  let V := (induction G C).obj Y
+  have t := congrArg (((f ≫ (L).map (inductionι G X)) ⊗ₘ (L).map (inductionι G Y)) ≫ ·) (p U V)
+  have l : (f ≫ (L).map (inductionι G X)) ⊗ₘ (L).map (inductionι G Y) =
+      f ▷ (L).obj Y ≫ ((L).map (inductionι G X) ⊗ₘ (L).map (inductionι G Y)) := by
+    rw [← tensorHom_id, tensorHom_comp_tensorHom, Category.id_comp]
+  erw [A.gauged_column_assoc hf (U := mapObject F U) (V := mapObject F V)
+      (f ≫ (L).map (inductionι G X)) ((L).map (inductionι G Y)),
+    map_induction_column F Y h, ← tensorHom_comp_tensorHom, l, Category.assoc,
+    μ_natural_assoc, ← Functor.map_comp, B.induction_column hx Y, Functor.map_comp,
+    Category.assoc, μ_natural] at t
+  exact t
+
 /-- Before projection, the source and target crossings produce columns
 in the summands indexed by their respective degrees. -/
 theorem induction_column_comparison {X : C} {g h : G} (hx : γ.component k C g X)
@@ -95,14 +116,7 @@ theorem induction_column_comparison {X : C} {g h : G} (hx : γ.component k C g X
         (L).map (biproduct.ι (orbit G Y) g ⊗ₘ inductionι G X) =
       (A.cross hf ((L).obj Y)).hom ≫ (lineatorIso (L) h).hom.app Y ▷ (L).obj X ≫
         μ (L) ((act C h).obj Y) X ≫ (L).map (biproduct.ι (orbit G Y) h ⊗ₘ inductionι G X) := by
-  let U := (induction G C).obj X
-  let V := (induction G C).obj Y
-  have t := congrArg ((((L).map (inductionι G X)) ⊗ₘ ((L).map (inductionι G Y))) ≫ ·) (p U V)
-  erw [μ_natural_assoc, ← Functor.map_comp, B.induction_column hx Y, Functor.map_comp,
-    A.gauged_column_assoc hf (U := mapObject F U) (V := mapObject F V)
-      ((L).map (inductionι G X)) ((L).map (inductionι G Y)), map_induction_column F Y h,
-    tensorHom_def ((lineatorIso (L) h).hom.app Y ≫ _), comp_whiskerRight,
-    Category.assoc, Category.assoc, ← tensorHom_def_assoc, μ_natural] at t
-  exact t
+  simpa only [id_whiskerRight, Category.id_comp, tensorHom_id] using
+    B.induction_column_comparison_map A F p hx hf (𝟙 _) Y
 
 end CatLib.CrossedBraiding

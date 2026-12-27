@@ -297,6 +297,27 @@ theorem isEquivalence_unitApp (a : A) : Bicategory.IsEquivalence (unitApp F g e 
       (F.mapComp _ _ ≪≫ whiskerRightIso qi _ ≪≫ whiskerLeftIso _ (unitAppIso F g e a) ≪≫
         (e (F.obj a)).counit ≪≫ (F.mapId _).symm)⟩⟩
 
+/-- With the object representatives fixed, the constructed inverse is
+equivalent on both sides to the respective identity pseudofunctors. -/
+theorem inverse_equivalences :
+    Nonempty (Bicategory.Equivalence (Pseudofunctor.id B) ((inverse F g e).comp F)) ∧
+      Nonempty (Bicategory.Equivalence (Pseudofunctor.id A) (F.comp (inverse F g e))) :=
+  ⟨(StrongTrans.equivalent_of_app (counitTrans F g e)
+      (fun b => (e b).isEquivalence)).map CatLib.TwoCategory.reverse,
+    (StrongTrans.equivalent_of_app (unitTrans F g e)
+      (isEquivalence_unitApp F g e)).map CatLib.TwoCategory.reverse⟩
+
+/-- Any specified lift of an arrow across the inverse equivalences agrees
+with the arrow selected by Whitehead's construction. -/
+def inverseMapIso {b b' : B} (f : b ⟶ b') (p : g b ⟶ g b')
+    (j : f ≫ (e b').inv ≅ (e b).inv ≫ F.map p) :
+    (inverse F g e).map f ≅ p :=
+  (F.mapFunctor _ _).preimageIso
+    ((ρ_ _).symm ≪≫ whiskerLeftIso _ (e b').unit ≪≫ (α_ _ _ _).symm ≪≫
+      whiskerRightIso (square F g e f) _ ≪≫ α_ _ _ _ ≪≫
+      whiskerLeftIso (e b).hom j ≪≫ (α_ _ _ _).symm ≪≫
+      whiskerRightIso (e b).unit.symm _ ≪≫ λ_ _)
+
 end Whitehead
 
 end CategoryTheory.Pseudofunctor
@@ -314,10 +335,6 @@ theorem IsBiequivalence.exists_quasiInverse
   choose g he using h.onObjects
   let e : ∀ b, Bicategory.Equivalence (F.obj (g b)) b := fun b => (he b).some
   have := h.onHom
-  exact ⟨Whitehead.inverse F g e,
-    (StrongTrans.equivalent_of_app (Whitehead.counitTrans F g e)
-      (fun b => (e b).isEquivalence)).map reverse,
-    (StrongTrans.equivalent_of_app (Whitehead.unitTrans F g e)
-      (Whitehead.isEquivalence_unitApp F g e)).map reverse⟩
+  exact ⟨Whitehead.inverse F g e, Whitehead.inverse_equivalences F g e⟩
 
 end CatLib.TwoCategory

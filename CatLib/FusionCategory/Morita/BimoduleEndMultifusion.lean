@@ -6,7 +6,7 @@ Created: 2026-12-27 14:08:55 +08:00
 module
 
 public import CatLib.FusionCategory.Morita.BimoduleCenterEquivalence
-public import CatLib.FusionCategory.SemisimpleDual
+public import CatLib.FusionCategory.MultifusionDual
 public import CatLib.TensorCategory.DavydovYetter.Semisimplicity
 public import CatLib.TensorCategory.Equivalence.Tensor
 public import CatLib.TensorCategory.Module.BimoduleFunctorLinear
@@ -34,7 +34,7 @@ set_option synthInstance.maxSize 2048
 universe u v w z
 variable {k : Type*} [Field k]
     {C : Type u} {D : Type v} [Category.{w} C] [Category.{w} D]
-    [FusionCategory k C] [FusionCategory k D] (M : FiniteSemisimpleBimoduleCategory.{z,w} k C D)
+    [MultifusionCategory k C] [MultifusionCategory k D] (M : FiniteSemisimpleBimoduleCategory.{z,w} k C D)
 attribute [local instance] linearModule
 local notation "P" => M.carrier
 local notation "R" => M.rightActionDual
@@ -48,7 +48,7 @@ variable [IsAlgClosed k] [CharZero k]
 
 /-- Bimodule endofunctors under functional composition form a multifusion category. -/
 theorem multifusion_oppositeEnd : AdmitsMultifusion k Bᴹᵒᵖ := by
-  let d := DualModuleCategory.multifusion (C := C) k M.semisimple
+  let d := DualModuleCategory.multifusionOfSemisimple (C := C) k M.semisimple
   let := d.rigid
   let := d.abelian
   let := d.monoidalPreadditive

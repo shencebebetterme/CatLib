@@ -238,7 +238,8 @@ def CrossedEquivalence.reindex (J : CrossedEquivalence B A) :
       toModuleFunctor :=
         RestrictAction.restrict (Discrete.monoidalFunctor e.toMonoidHom) J.equiv.toModuleFunctor
       isEquivalence := J.equiv.isEquivalence }
-    linear := J.linear
+    kLinear := J.kLinear
+    additive := J.additive
     monoidal := J.monoidal
     lineator h := J.lineator (e h)
     component {X h} hx :=
@@ -255,7 +256,8 @@ def CrossedEquivalence.ofReindex (J : ReindexedEquivalence B A e) :
   letI := restrictTensor e.toMonoidHom D k
   exact {
     equiv := extendEquivalence e J.equiv
-    linear := J.linear
+    kLinear := J.kLinear
+    additive := J.additive
     monoidal := J.monoidal
     lineator g := by
       obtain ⟨h, rfl⟩ := e.surjective g

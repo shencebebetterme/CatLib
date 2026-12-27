@@ -9,7 +9,7 @@ public import CatLib.TensorCategory.Crossed.CrossingComparison
 
 /-! # Gauging reflects preservation of the grading and crossed braiding
 
-For a tensor equivalence compatible with the group actions, braidedness
+For a tensor functor compatible with the group actions, braidedness
 on equivariantizations already implies compatibility with every homogeneous
 crossing. No faithfulness of either grading is needed.
 -/
@@ -54,15 +54,16 @@ theorem PreservesGauging.cross {X : C} {g : G} (hx : γ.component k C g X)
   rw [← Functor.map_comp _ _ q, id, (L).map_id, Category.comp_id, Category.comp_id] at e
   exact e
 
-variable [F.toFunctor.IsEquivalence]
+variable [F.toFunctor.PreservesZeroMorphisms]
 
-/-- A nonzero object cannot change degree. The column in the original
-degree would be simultaneously invertible and zero. -/
-theorem PreservesGauging.degree_eq {X : C} {g h : G} (nz : ¬ IsZero X)
-    (hx : γ.component k C g X) (hf : τ.component k D h ((L).obj X)) : h = g := by
+/-- Every nonzero homogeneous column in the image lies in the original
+degree, even when the image of a simple object splits. -/
+theorem PreservesGauging.degree_eq_of_column {X : C} {W : D} {g h : G}
+    (hx : γ.component k C g X) (hf : τ.component k D h W)
+    (f : W ⟶ (L).obj X) (nz : f ≠ 0) : h = g := by
   by_contra ne
   let Y := 𝟙_ C
-  have eq := B.induction_column_comparison A F p hx hf Y
+  have eq := B.induction_column_comparison_map A F p hx hf f Y
   let q := biproduct.π (orbit G Y) g ⊗ₘ inductionπ G X
   have e := congrArg (· ≫ (L).map q) eq
   have id : (biproduct.ι (orbit G Y) g ⊗ₘ inductionι G X) ≫ q = 𝟙 _ := by
@@ -76,34 +77,26 @@ theorem PreservesGauging.degree_eq {X : C} {g h : G} (nz : ¬ IsZero X)
   simp only [Category.assoc] at e
   rw [← Functor.map_comp _ _ q, id, (L).map_id, Category.comp_id,
     ← Functor.map_comp _ _ q, z, (L).map_zero, comp_zero, comp_zero, comp_zero] at e
-  have b : (L).map (B.cross hx Y).hom = 0 := (cancel_epi (μ (L) X Y)).mp (by rw [e, comp_zero])
-  have hz := (L).map_eq_zero_iff.mp b
-  have zero : IsZero (X ⊗ Y) := (IsZero.iff_id_eq_zero _).mpr
-    (by rw [← (B.cross hx Y).hom_inv_id, hz, zero_comp])
-  exact nz (zero.of_iso (ρ_ X).symm)
+  have t : f ▷ (L).obj Y = 0 :=
+    (cancel_mono (μ (L) X Y ≫ (L).map (B.cross hx Y).hom)).mp (by rw [e, zero_comp])
+  have a : f ▷ (𝟙_ D) = 0 := by
+    apply (cancel_mono ((L).obj X ◁ ε (L))).mp
+    erw [← whisker_exchange, t, comp_zero, zero_comp]
+  exact nz ((cancel_epi (ρ_ W).hom).mp (by rw [← rightUnitor_naturality, a, zero_comp, comp_zero]))
 
-/-- A gauged braided equivariant equivalence preserves all homogeneous
-components, not just the degrees of simple representatives. -/
+/-- Gauging reflects preservation of each homogeneous component by an
+equivariant tensor functor. Neither dominance nor fullness is required. -/
 theorem PreservesGauging.component {X : C} {g : G} (hx : γ.component k C g X) :
     τ.component k D g ((L).obj X) := by
   rintro i ⟨f,nz⟩
-  let Y := (L).objPreimage i.rep
-  let e : (L).obj Y ≅ i.rep := (L).objObjPreimageIso i.rep
-  have : Simple ((L).obj Y) := Simple.of_iso e
-  have : Simple Y := (L).simple_of_simple_obj Y
-  let j := SimpleClass.of Y
-  let d : j.rep ≅ Y := SimpleClass.repOfIso Y
-  let a := (L).preimage (e.hom ≫ f)
-  have ha : d.hom ≫ a ≠ 0 := by
-    intro h
-    have z : a = 0 := (cancel_epi d.hom).mp (by rw [h,comp_zero])
-    have eq : (L).map a = e.hom ≫ f := (L).map_preimage _
-    exact nz ((cancel_epi e.hom).mp (by rw [← eq, z, (L).map_zero, comp_zero]))
-  have hj := hx j ⟨_, ha⟩
-  have hy : γ.component k C g Y :=
-    (γ.component k C g).prop_of_iso d ((γ.component_simple_rep g j).mpr hj)
-  have hf : τ.component k D (τ.degree i) ((L).obj Y) :=
-    (τ.component k D _).prop_of_iso e.symm ((τ.component_simple_rep _ i).mpr rfl)
-  exact p.degree_eq (Simple.not_isZero Y) hy hf
+  exact p.degree_eq_of_column hx ((τ.component_simple_rep _ i).mpr rfl) f nz
+
+/-- A nonzero object of homogeneous image keeps its degree. -/
+theorem PreservesGauging.degree_eq [F.toFunctor.Faithful] {X : C} {g h : G} (nz : ¬ IsZero X)
+    (hx : γ.component k C g X) (hf : τ.component k D h ((L).obj X)) : h = g := by
+  apply p.degree_eq_of_column hx hf (𝟙 _)
+  intro e
+  apply nz
+  exact (IsZero.iff_id_eq_zero _).mpr ((L).map_eq_zero_iff.mp (by rw [(L).map_id, e]))
 
 end CatLib.CrossedBraiding

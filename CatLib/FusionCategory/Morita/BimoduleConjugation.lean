@@ -32,7 +32,7 @@ set_option maxRecDepth 4800
 set_option synthInstance.maxSize 2048
 universe u v
 variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
-    [FusionCategory k C] [FusionCategory k D]
+    [MultifusionCategory k C] [MultifusionCategory k D]
     {M N : FiniteSemisimpleBimoduleCategory k C D}
     (T : BimoduleFunctor C D M.carrier N.carrier)
 

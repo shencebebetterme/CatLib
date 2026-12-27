@@ -30,7 +30,7 @@ set_option maxHeartbeats 650000
 set_option maxRecDepth 4600
 set_option synthInstance.maxSize 4096
 variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
-    [FusionCategory k C] [FusionCategory k D] {M N : FiniteSemisimpleBimoduleCategory k C D}
+    [MultifusionCategory k C] [MultifusionCategory k D] {M N : FiniteSemisimpleBimoduleCategory k C D}
 
 theorem centerLeft_tensor (Z W : Center C) :
     (μ M.centerLeft Z W).f = μ M.centralEndofunctor Z W := by

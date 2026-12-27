@@ -24,6 +24,27 @@ universe w w' v u
 namespace CategoryTheory.Bicategory
 open CatLib CatLib.TwoCategory
 
+/-- Reconstruction at any chosen object from which all others condense.
+In particular the generator need not list the simple objects without repetitions. -/
+theorem homModulePseudofunctor_isBiequivalence_of_condensations
+    {k : Type w} [Field k] [IsAlgClosed k] [CharZero k] {B : Type u} [Bicategory.{w', v} B]
+    [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)]
+    (hB : IsFiniteSemisimpleTwoCategory B k) (a : B) (ha : ∀ b, Nonempty (Condensation a b)) :
+    let := hB.toLocallyFiniteSemisimple
+    let := LocallyFiniteSemisimple.bicategoryLocallyLinear (B := B) k
+    let := EndCat.monoidalPreadditive (a := a) k
+    let := EndCat.monoidalLinear (a := a) k
+    IsBiequivalence (homModulePseudofunctor k (hB.homSemisimple a)) := by
+  intro _ _ _ _
+  let := EndCat.isMultifusion (hB.homSemisimple a a) hB.adjoints.both
+  constructor
+  · intro b c
+    let t := (ha b).some.retraction
+    exact homModulePseudofunctor_mapFunctor_isEquivalence k (hB.homSemisimple a)
+      t.i t.r t.retract (hB.homSemisimple b c).1.toIsIdempotentComplete
+  · exact IsFiniteSemisimpleTwoCategory.exists_homModule_equivalence
+      (hB.homSemisimple a) (hB.separableMonadsSplit a)
+
 /-- The linear biequivalence with finite semisimple module categories over
 a multifusion category. The equality on underlying natural transformations
 records the componentwise linearity of the comparison on 2-cells. -/
@@ -46,7 +67,8 @@ theorem exists_multifusion_equivalence_semisimpleModuleCat (k : Type w) [Field k
   let F := homModulePseudofunctor k (hB.homSemisimple a)
   have hF := homModulePseudofunctor_isLinear k (hB.homSemisimple a)
   refine ⟨EndCat a, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
-    inferInstance, inferInstance, F, ?_, hF, ?_, ?_⟩
+    inferInstance, inferInstance, F, ?_, hF,
+    homModulePseudofunctor_isBiequivalence_of_condensations hB a ha⟩
   · intro b c f g η θ r
     let := hF.additive b c
     let := hF.linear b c
@@ -54,11 +76,5 @@ theorem exists_multifusion_equivalence_semisimpleModuleCat (k : Type w) [Field k
         (F.mapFunctor b c).map η + r • (F.mapFunctor b c).map θ := by
       rw [Functor.map_add, Functor.map_smul]
     exact congrArg Subtype.val e
-  · intro b c
-    let t := (ha b).some.retraction
-    exact homModulePseudofunctor_mapFunctor_isEquivalence k (hB.homSemisimple a)
-      t.i t.r t.retract (hB.homSemisimple b c).1.toIsIdempotentComplete
-  · exact IsFiniteSemisimpleTwoCategory.exists_homModule_equivalence
-      (hB.homSemisimple a) (hB.separableMonadsSplit a)
 
 end CategoryTheory.Bicategory

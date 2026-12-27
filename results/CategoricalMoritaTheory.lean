@@ -5,6 +5,8 @@ Created: 2026-12-10 00:30:58 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Morita.DiagrammaticCenter
+
 public import CatLib.FusionCategory.Dimension.MoritaCategorical
 public import CatLib.FusionCategory.Morita
 public import CatLib.FusionCategory.AlgebraBlocks
@@ -367,3 +369,8 @@ intertwining both actions, `F(X·m·Y) ≅ X·F(m)·Y`. -/
 #check InvertibleBimoduleClass.of_eq_iff
 #check InvertibleBimoduleClass.regular
 #check FiniteSemisimpleBimoduleCategory.regularRightProduct
+
+-- The center actions on a nonzero bimodule category
+#check CatLib.FiniteSemisimpleBimoduleCategory.exists_envelopingDual
+#check CatLib.FiniteSemisimpleBimoduleCategory.centerPair_closed
+#check CatLib.FiniteSemisimpleBimoduleCategory.diagrammaticPair_closed

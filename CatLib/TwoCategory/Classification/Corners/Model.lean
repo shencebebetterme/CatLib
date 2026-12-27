@@ -60,19 +60,28 @@ def IsCompletion (η : 𝟭 _ ⟶ K) : Prop :=
   ∀ X, IsPremultifusion X.toGrayCat →
     IsWeakEquivalence (η.app X).functor ∧ (K.obj X).toGrayCat.IsMultifusion
 
+/-- Three weak equivalences in a commutative square imply the fourth
+when its source is multifusion. This applies to completions both with and
+without a prescribed central action. -/
+theorem isWeakEquivalence_of_completion_square
+    {X Y X' Y' : LinearGrayCat.{u, u} k (Fin 1)} {a : X ⟶ X'} {b : Y ⟶ Y'}
+    {f : X ⟶ Y} {g : X' ⟶ Y'} (hX : X'.IsMultifusion)
+    (ha : IsWeakEquivalence a) (hb : IsWeakEquivalence b) (hf : IsWeakEquivalence f)
+    (e : f ≫ b = a ≫ g) : IsWeakEquivalence g := by
+  refine isWeakEquivalence_of_comp (fun i j x y => ?_) ha ?_
+  · obtain rfl := Subsingleton.elim i 0
+    obtain rfl := Subsingleton.elim j 0
+    have h := (hX.isFiniteSemisimpleTwoCategory.homSemisimple x y).1
+    exact ⟨h.toHasFiniteBiproducts, h.toIsIdempotentComplete⟩
+  · exact e ▸ hf.comp hb
+
 /-- Completions preserve weak equivalences. -/
 theorem IsCompletion.isWeakEquivalence_map {η : 𝟭 _ ⟶ K} (hη : IsCompletion η)
     {X Y : CentralCat.{u, u} k (Fin 1) E} {Φ : X ⟶ Y} (hX : IsPremultifusion X.toGrayCat)
     (hY : IsPremultifusion Y.toGrayCat) (hΦ : IsWeakEquivalence Φ.functor) :
     IsWeakEquivalence (K.map Φ).functor := by
-  refine isWeakEquivalence_of_comp (fun i j x y => ?_) (hη X hX).1 ?_
-  · obtain rfl := Subsingleton.elim i 0
-    obtain rfl := Subsingleton.elim j 0
-    have h := ((hη X hX).2.isFiniteSemisimpleTwoCategory.homSemisimple x y).1
-    exact ⟨h.toHasFiniteBiproducts, h.toIsIdempotentComplete⟩
-  · have h : (η.app X).functor ≫ (K.map Φ).functor = Φ.functor ≫ (η.app Y).functor :=
-      congrArg (fun Ψ : X ⟶ K.obj Y => Ψ.functor) (η.naturality Φ).symm
-    exact h ▸ hΦ.comp (hη Y hY).1
+  exact isWeakEquivalence_of_completion_square (hη X hX).2 (hη X hX).1 (hη Y hY).1 hΦ
+    (congrArg (fun Ψ : X ⟶ K.obj Y => Ψ.functor) (η.naturality Φ))
 
 end
 

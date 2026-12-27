@@ -28,7 +28,7 @@ attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
   endofunctorMonoidalCategory linearModule
 
 variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
-    [FusionCategory k C] [FusionCategory k D] (M : FiniteSemisimpleBimoduleCategory k C D)
+    [MultifusionCategory k C] [MultifusionCategory k D] (M : FiniteSemisimpleBimoduleCategory k C D)
 local notation "P" => M.carrier
 local notation "R" => M.rightActionDual
 local notation "A" => DualModuleCategory C P k

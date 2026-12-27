@@ -31,7 +31,6 @@ set_option synthInstance.maxSize 512
 
 namespace CrossedEquivalence
 open MonoidalCategory CategoricalGroupAction Functor.LaxMonoidal Functor.OplaxMonoidal
-attribute [local instance] CrossedEquivalence.monoidal
 variable {k G C D : Type*} [Field k] [IsAlgClosed k] [Group G]
     [Category* C] [FusionCategory k C] [Fintype (SimpleClass C)]
     [CategoricalGroupAction G C] [TensorGroupAction k G C]

@@ -31,6 +31,12 @@ open CategoryTheory CatLib CatLib.TwoCategory
 
 In the Gray convention the action goes from `X ⊗ A` to `X`. The Deligne comparison starts with a left action and uses the inverse braiding to present it on the right. [The action calculation](Local/TwoVect/Basic.lean) recovers the left associator and proves equivalence of the two sets of holonomy equations.
 
+## Condensation envelopes
+
+The [envelope theorem](Classification/CondensationEnvelope.lean) treats premultifusion Gray monoids with a fixed braided linear category acting centrally. It assumes an algebraically closed field of characteristic zero. The completion adds direct sums, splits idempotents and realizes separable monads. The result is multifusion.
+
+The homotopy category inverts central functors inducing biequivalences of the underlying 2-categories. An envelope only needs a local equivalence whose image generates the target under sums and condensations. Restriction along any envelope induces a bijection on maps to a multifusion target. Two envelopes of the same source are uniquely isomorphic over it, and every second completion is a biequivalence. See [the test client](../../Tests/CondensationEnvelope.lean). These statements use the linear two-dimensional model. The arbitrary-dimensional case remains open.
+
 ## Proof dependencies
 
 ```mermaid

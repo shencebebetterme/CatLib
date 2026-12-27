@@ -45,7 +45,8 @@ theorem exists_gaugedRepIso (K : FDRep k G ⥤ E) [K.Monoidal]
     (unit : ι (𝟙_ (FDRep k G)) (1 : k) = (ε K).hom)
     (tensor : ∀ (V W : FDRep k G) (v : V) (w : W),
       (λ_ (𝟙_ D)).inv ≫ (ι V v ⊗ₘ ι W w) ≫ (μ K V W).hom = ι (V ⊗ W) (v ⊗ₜ[k] w)) :
-    ∃ e : K ≅ gaugedRep k G D, e.hom.IsMonoidal := by
+    ∃ e : K ≅ gaugedRep k G D, e.hom.IsMonoidal ∧
+      ∀ (V : FDRep k G) (v : V), FiniteCopower.ι k V (𝟙_ D) v ≫ (e.inv.app V).hom = ι V v := by
   let := b.gauging
   let H := K ⋙ Center.ofBraided E
   let a : RepFrame H := {
@@ -69,7 +70,7 @@ theorem exists_gaugedRepIso (K : FDRep k G ⥤ E) [K.Monoidal]
       rfl }
   let e := a.iso (RegularRep.frame k G D)
   let j : K ≅ gaugedRep k G D := Functor.isoWhiskerRight e (Center.forget E)
-  refine ⟨j, ⟨?_,?_⟩⟩
+  refine ⟨j, ⟨?_,?_⟩, ?_⟩
   · have eq := congrArg (fun f => f.f) (NatTrans.IsMonoidal.unit (τ := e.hom))
     change (𝟙 _ ≫ ε K) ≫ (e.hom.app _).f = _ at eq
     change ε K ≫ (e.hom.app _).f = 𝟙 _ ≫ _
@@ -81,5 +82,11 @@ theorem exists_gaugedRepIso (K : FDRep k G ⥤ E) [K.Monoidal]
     change μ K V W ≫ (e.hom.app _).f = _ ≫ 𝟙 _ ≫ _
     rw [Category.id_comp] at eq ⊢
     exact eq
+  · intro V v
+    have h : ι V v ≫ (j.hom.app V).hom = FiniteCopower.ι k V (𝟙_ D) v :=
+      a.ι_iso_hom (RegularRep.frame k G D) V v
+    rw [← h, Category.assoc]
+    have t := congrArg EquivariantObject.Hom.hom (j.hom_inv_id_app V)
+    exact (congrArg (fun f => ι V v ≫ f) t).trans (Category.comp_id _)
 
 end CatLib.CrossedBraiding

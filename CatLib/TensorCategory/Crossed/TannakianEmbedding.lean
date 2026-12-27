@@ -50,7 +50,9 @@ theorem exists_gaugedRepIso :
     letI : TensorGroupAction k G D := GaloisAlgebra.tensorAction k A ρ
     letI := comparisonMonoidal A ρ
     ∀ {γ : FusionGrading k D G} (_ : CrossedBraiding γ),
-      ∃ e : F ⋙ Q ≅ CrossedBraiding.gaugedRep k G D, e.hom.IsMonoidal := by
+      ∃ e : F ⋙ Q ≅ CrossedBraiding.gaugedRep k G D, e.hom.IsMonoidal ∧
+        ∀ (V : FDRep k G) (v : V), FiniteCopower.ι k V (𝟙_ D) v ≫ (e.inv.app V).hom =
+          moduleColumn F V v := by
   let et := functionAlgebra_connectedEtale F
   let := et.1.1
   let := fusion k (A).X et

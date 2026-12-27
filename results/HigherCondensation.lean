@@ -34,3 +34,14 @@ open CategoryTheory CatLib CatLib.TwoCategory
 
 -- In the ordered model interfaces admit a coset description.
 #check Gray.Ordered.Alg.interfaceCosets
+
+/-! ## Condensation envelopes -/
+
+-- Central functors between premultifusion Gray monoids are localized
+-- at biequivalences of the underlying 2-categories.
+open CatLib.HigherCategory.MultifusionClassification
+#check PreMultifusion.exists_envelope
+#check PreMultifusion.IsEnvelope.universal
+#check PreMultifusion.IsEnvelope.unique_iso
+#check PreMultifusion.IsEnvelope.equivalence
+#check PreMultifusion.IsEnvelope.idempotent

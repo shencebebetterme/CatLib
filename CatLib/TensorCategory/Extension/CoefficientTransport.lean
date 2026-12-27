@@ -7,7 +7,7 @@ module
 
 public import CatLib.TensorCategory.Extension.TwistedTwo
 public import Mathlib.Algebra.Torsor.Defs
-public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+public import CatLib.GroupTheory.CohomologyMap
 
 /-! # Equivariant change of multiplicative coefficients
 
@@ -74,21 +74,9 @@ theorem cohomology_mk {n : ℕ} (f : (Fin n → G) → Additive A)
     cohomology e h n (π _ n (cocyclesMk (A := twistedCoefficients σ) f hf)) =
       π _ n (cocyclesMk (A := twistedCoefficients τ) g hg) := by
   let φ := (iso e h).hom
-  let z := cocyclesMk (A := twistedCoefficients σ) f hf
-  change groupCohomology.map (MonoidHom.id G) φ n (π (twistedCoefficients σ) n z) = _
-  rw [π_map_apply]
-  apply congrArg
-  apply (ModuleCat.mono_iff_injective (iCocycles (twistedCoefficients τ) n)).mp inferInstance
-  have a := HomologicalComplex.cyclesMap_i
-    (cochainsMap (A := twistedCoefficients σ) (MonoidHom.id G) φ) n
-  have t := ConcreteCategory.congr_hom a z
-  change iCocycles _ n (cocyclesMap (MonoidHom.id G) φ n z) =
-    (cochainsMap (A := twistedCoefficients σ) (MonoidHom.id G) φ).f n (iCocycles _ n z) at t
-  rw [t, iCocycles_mk]
-  dsimp only [z]
-  rw [iCocycles_mk]
-  funext p
-  exact eq p
+  change groupCohomology.map (A := twistedCoefficients σ) (MonoidHom.id G) φ n (π _ n _) = _
+  exact cohomology_map_cycle (A := twistedCoefficients σ) (B := twistedCoefficients τ)
+    (f := f) (g := g) (MonoidHom.id G) φ hf hg (fun p => eq p)
 
 include h in
 /-- Equivariance carries the twisted two-cocycle equation to the new coefficients. -/

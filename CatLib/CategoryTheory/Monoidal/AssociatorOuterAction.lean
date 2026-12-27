@@ -5,9 +5,8 @@ Created: 2026-12-11 17:50:26 +08:00
 -/
 module
 
-public import CatLib.GroupTheory.AssociatorCohomology
+public import CatLib.GroupTheory.CohomologyMap
 public import CatLib.GroupTheory.AssociatorTransgression
-public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 public import CatLib.GroupTheory.OuterAut
 public import Mathlib.GroupTheory.GroupAction.Defs
 
@@ -36,28 +35,13 @@ abbrev AssociatorH3 (G A : Type u) [Group G] [CommGroup A] : Type u :=
 /-- The pullback from Mathlib's functoriality of the inhomogeneous bar complex. -/
 def associatorPullback (A : Type u) [CommGroup A] (f : G →* G) :
     Module.End (ULift.{u} ℤ) (AssociatorH3 G A) :=
-  (groupCohomology.map (A := trivialAssociatorCoefficients G A)
-    (B := trivialAssociatorCoefficients G A) f (𝟙 _) 3).hom
+  scalarPullback A f 3
 
 /-- On a representative, pullback precomposes all three arguments. -/
 theorem associatorPullback_class (f : G →* G) {ω : G → G → G → A}
     (h : IsAssociatorCocycle ω) :
     associatorPullback A f h.cohomologyClass = (h.comap f).cohomologyClass := by
-  let V := trivialAssociatorCoefficients G A
-  let z := cocyclesMk (A := V) _ (d₃_zero h)
-  change groupCohomology.map (A := V) (B := V) f (𝟙 V) 3 (π V 3 z) = _
-  rw [π_map_apply]
-  unfold IsAssociatorCocycle.cohomologyClass
-  apply congrArg (π V 3)
-  apply (ModuleCat.mono_iff_injective (iCocycles V 3)).mp inferInstance
-  have eq := ConcreteCategory.congr_hom (HomologicalComplex.cyclesMap_i
-    (cochainsMap (A := V) (B := V) f (𝟙 V)) 3) z
-  change iCocycles V 3 (cocyclesMap (A := V) (B := V) f (𝟙 V) 3 z) =
-    (cochainsMap (A := V) (B := V) f (𝟙 V)).f 3 (iCocycles V 3 z) at eq
-  rw [eq, iCocycles_mk]
-  dsimp only [z]
-  rw [iCocycles_mk]
-  rfl
+  exact h.pullback_class f
 
 /-- The left action of automorphisms uses inverse pullback. -/
 def associatorAutAction (G A : Type u) [Group G] [CommGroup A] :

@@ -41,3 +41,9 @@ open CatLib
 #check CatLib.ArtinBraid.magnus_universal_vassiliev
 #check CatLib.ArtinBraid.magnus_injective
 #check CatLib.ArtinBraid.exists_magnus_mul_ne
+
+-- Diagram quotients, their generic simple objects and the Markov moves
+#check CatLib.generic_semisimple_classification_bmw_hecke_temperleyLieb
+#check CatLib.LawrenceKrammer.isIrreducible_and_summand_bmw
+#check CatLib.BMW.exists_isMarkovFamily_complex
+#check CatLib.YangBaxter.EnhancedYangBaxterOperator.invariant_eq_of_markovEquiv

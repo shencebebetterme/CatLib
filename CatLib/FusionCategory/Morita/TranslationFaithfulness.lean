@@ -33,7 +33,7 @@ universe u z
 namespace FiniteSemisimpleBimoduleCategory
 open MonoidalLeftAction
 variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
-    [FusionCategory k C] [FusionCategory k D] (M : FiniteSemisimpleBimoduleCategory k C D)
+    [MultifusionCategory k C] [MultifusionCategory k D] (M : FiniteSemisimpleBimoduleCategory k C D)
 
 private theorem additive_of_rightExact {P Q : Type*} [Category* P] [Category* Q] [Abelian P] [Abelian Q]
     (F : P ⥤ Q) (h : PreservesFiniteColimits F) : F.Additive := by

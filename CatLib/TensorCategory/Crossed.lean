@@ -5,7 +5,7 @@ Created: 2026-12-13 00:04:11 +08:00
 -/
 module
 
-public import CatLib.TensorCategory.Crossed.GaugingCorrespondence
+public import CatLib.TensorCategory.Crossed.Gauging.Biequivalence
 public import CatLib.TensorCategory.Crossed.RecoverCrossing
 public import CatLib.TensorCategory.Crossed.RecoverGauging
 public import CatLib.TensorCategory.Crossed.RepresentationEmbedding

@@ -35,13 +35,12 @@ variable {k G : Type u} {C D : Type*} [Field k] [IsAlgClosed k] [Group G]
     [CategoricalGroupAction G D] [TensorGroupAction k G D]
     {τ : FusionGrading k D G} {A : CrossedBraiding τ}
 
-    (e : CrossedEquivalence B A)
-attribute [local instance] CrossedEquivalence.monoidal CrossedEquivalence.linear
 
-namespace CrossedEquivalence
+namespace CrossedFunctor
+variable (e : CrossedFunctor B A)
 
-local notation "L" => e.equiv.toFunctor
-local notation "J" => e.equiv.toModuleFunctor
+local notation "L" => e.toFunctor
+local notation "J" => e.toModuleFunctor
 local notation "H" => mapFunctor J
 local notation "E" => EquivariantObject G C
 
@@ -61,7 +60,6 @@ theorem preservesGauging : B.PreservesGauging A J := by
   let Z := mapObject J Y
   change μ (L) X.obj Y.obj ≫ (L).map (B.exchange X.obj Y).hom =
     (A.exchange ((L).obj X.obj) Z).hom ≫ μ (L) Y.obj X.obj
-  let : (L).Additive := Functor.additive_of_preserves_binary_products (L)
   apply Semisimple.map_ext_simple ((L) ⋙ tensorRight ((L).obj Y.obj))
     (IsMultifusionCategory.semisimple (k := k) X.obj)
   intro i f
@@ -72,7 +70,7 @@ theorem preservesGauging : B.PreservesGauging A J := by
   change _ = _ ≫ (L).obj Y.obj ◁ (L).map f ≫ _
   rw [μ_natural_right]
 
-/-- The induced equivalence is braided for its canonical monoidal structure. -/
+/-- The induced functor is braided for its canonical monoidal structure. -/
 @[instance_reducible] def gaugingBraided :
     letI := B.gauging
     letI := A.gauging
@@ -81,6 +79,15 @@ theorem preservesGauging : B.PreservesGauging A J := by
   letI := A.gauging
   exact { toMonoidal := mapFunctorMonoidal J e.lineator
           braided := fun X Y => EquivariantObject.Hom.ext (e.preservesGauging X Y) }
+
+end CrossedFunctor
+
+namespace CrossedEquivalence
+variable (e : CrossedEquivalence B A)
+local notation "L" => e.equiv.toFunctor
+local notation "J" => e.equiv.toModuleFunctor
+local notation "H" => mapFunctor J
+local notation "E" => EquivariantObject G C
 
 include e in
 /-- Gauging respects the marked representation category. -/

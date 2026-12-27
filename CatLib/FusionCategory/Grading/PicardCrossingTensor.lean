@@ -42,24 +42,21 @@ local notation "J" => DualModuleCategory.centerAction C M.fusionBimodule.carrier
 
 /-- The negative section, lifted to the center of the module dual. -/
 def boundaryCenterIso : (A ⋙ R) ⋙ J ≅ (R ⋙ O) ⋙ K :=
-  Functor.isoWhiskerLeft (A ⋙ R) (toCenter B M.translation) ≪≫
-    (Functor.associator (A ⋙ R) (T ⋙ O) K).symm ≪≫
-      Functor.isoWhiskerRight ((Functor.associator (A ⋙ R) T O).symm ≪≫
-        Functor.isoWhiskerRight (Functor.associator A R T ≪≫ s) O) K
+  sectionCenterIso.{u,z} M (Functor.associator A R T ≪≫ s)
 
 instance boundaryCenterIso_monoidal : (boundaryCenterIso.{u,z} M s).hom.IsMonoidal := by
-  simp only [boundaryCenterIso, Iso.trans_hom, Iso.symm_hom,
-    Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom]
+  unfold boundaryCenterIso
+  let : ((Functor.associator A R T) ≪≫ s).hom.IsMonoidal := by
+    rw [Iso.trans_hom]
+    infer_instance
   infer_instance
 
 omit [A.Monoidal] [s.hom.IsMonoidal] in
 theorem boundaryCenterIso_eval (X : C) (m : (B).carrier) :
     eval B ((boundaryCenterIso.{u,z} M s).hom.app X).f m =
       (M.boundaryCrossing s X m).hom := by
-  simp only [boundaryCenterIso, Iso.trans_hom, Iso.symm_hom, Functor.isoWhiskerLeft_hom,
-    Functor.isoWhiskerRight_hom, NatTrans.comp_app, Functor.whiskerLeft_app,
-    Functor.whiskerRight_app, Functor.associator_hom_app, Functor.associator_inv_app,
-    Category.id_comp]
+  rw [boundaryCenterIso, sectionCenterIso_eval]
+  simp only [Iso.trans_hom, NatTrans.comp_app, Functor.associator_hom_app, Category.id_comp]
   rfl
 
 omit [A.Monoidal] [s.hom.IsMonoidal] in

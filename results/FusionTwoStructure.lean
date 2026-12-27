@@ -30,6 +30,14 @@ open CategoryTheory CatLib CatLib.TwoCategory
 #check Gray.IsFusion.componentReconstruction
 #check Gray.IsFusion.reconstruction_iff
 
+-- The suspension recovers a braided fusion category as loops. For connected
+-- fusion input those loops classify the monoidal structure up to equivalence.
+#check Suspension.exists_connected
+#check Bicategory.EndCat.reverseEquivalence
+#check LinearGrayCat.IsMultifusion.reconstruction
+#check Gray.IsFusion.connected_iff
+#check Gray.IsFusion.equivalent_iff_omega
+
 -- Morita equivalence of separable loop algebras detects equivalence of condensates.
 #check Condensation.equivalent_iff_morita
 

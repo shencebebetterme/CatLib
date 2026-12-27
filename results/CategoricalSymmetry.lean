@@ -6,6 +6,7 @@ Created: 2026-12-10 23:48:38 +08:00
 module
 
 public import CatLib.Symmetry
+public import CatLib.TensorCategory.Crossed.Gauging.Biequivalence
 
 /-! # Symmetry, reconstruction and gauging -/
 
@@ -140,6 +141,11 @@ public import CatLib.Symmetry
 #check CatLib.CrossedBraiding.neutralBraidedFusion
 #check CatLib.CrossedBraiding.gauging
 #check CatLib.CrossedBraiding.gaugedFusion
+-- The two operations are inverse on equivalence classes and on bicategories.
+#check CatLib.Gauging.correspondence
+#check CatLib.Gauging.gauging_localEquivalence
+#check CatLib.Gauging.ungaugingMapIso
+#check CatLib.Gauging.bicategoricalCorrespondence
 #check CatLib.CrossedBraiding.gauged_mugerCenter_sup_iff
 -- `Cᴳ` is nondegenerate iff the grading is faithful and `C₁` is nondegenerate.
 #check CatLib.CrossedBraiding.gauging_nondegenerate_iff

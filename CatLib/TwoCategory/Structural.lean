@@ -16,6 +16,7 @@ public import CatLib.TwoCategory.Structural.Dimension.Fusion
 public import CatLib.TwoCategory.Structural.Dimension.Pointed
 public import CatLib.TwoCategory.Structural.Rigidity.Specialization
 public import CatLib.TwoCategory.Structural.Rigidity.Wreath
+public import CatLib.TwoCategory.Suspension.Classification
 public import CatLib.TwoCategory.Structural.Symmetry
 public import CatLib.TwoCategory.Structural.Witt.Relation
 

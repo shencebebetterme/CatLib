@@ -6,6 +6,7 @@ Created: 2026-12-12 15:23:12 +08:00
 module
 
 public import CatLib.TensorCategory.Crossed.MarkedReduction
+public import CatLib.TensorCategory.Crossed.Gauging.Crossed
 public import CatLib.TensorCategory.Crossed.CrossedBaseChange
 
 /-! # De-equivariantization descends to equivalence classes
@@ -37,26 +38,46 @@ local notation "R" => functionAlgebra k G
 local notation "ρ" => mapAction U R (rightTranslation k G)
 local notation "σ" => mapAction V R (rightTranslation k G)
 
+namespace Marked.Hom
+variable (F : X ⟶ Y)
+
+/-- The algebra comparison obtained by evaluating the marking. -/
+def functionIso : B ≅ F.toFunctor.mapMon.obj A :=
+  (Functor.mapMonNatIso F.square).app R ≪≫
+    (Functor.mapMonCompIso (F := U) (G := F.toFunctor)).app R
+
+omit [IsAlgClosed k] in
+theorem functionIso_hom : F.functionIso.hom.hom = F.square.hom.app (R).X :=
+  Category.comp_id _
+
+omit [IsAlgClosed k] in
+/-- Naturality at right translation gives the compatibility for base change. -/
+theorem translation (g : G) :
+    actHom B σ g ≫ F.functionIso.hom.hom =
+      F.functionIso.hom.hom ≫ F.toFunctor.map (actHom A ρ g) := by
+  rw [functionIso_hom]
+  exact F.square.hom.naturality (actHom R (rightTranslation k G) g)
+
+/-- Descend any marked braided tensor functor between the chosen fibers. -/
+def descend (P : X.Reduction) (Q : Y.Reduction) : P.crossed ⟶ Q.crossed :=
+  crossedBaseChange k F.toFunctor A B
+    (functionAlgebra_connectedEtale U) (functionAlgebra_connectedEtale V)
+    ρ σ F.functionIso F.translation P.crossing Q.crossing
+    P.component Q.component P.quotient Q.quotient
+
+end Marked.Hom
+
 /-- Equivalent marked categories have equal de-equivariantizations as
 classes of braided crossed categories. -/
 theorem Marked.IsReduction.congr {x y : CrossedClasses.{v,w} k G}
     (hx : X.IsReduction x) (hy : Y.IsReduction y) (h : X.Equivalent Y) : x = y := by
-  obtain ⟨F,eq,br,lin,i,mono⟩ := h
-  let := eq
-  let := br
-  let := lin
-  let := mono
-  let j : B ≅ F.mapMon.obj A :=
-    (Functor.mapMonNatIso i).app R ≪≫ (Functor.mapMonCompIso (F := U) (G := F)).app R
-  have ij : j.hom.hom = i.hom.app (R).X := Category.comp_id _
-  have compat (g : G) : actHom B σ g ≫ j.hom.hom = j.hom.hom ≫ F.map (actHom A ρ g) := by
-    rw [ij]
-    exact i.hom.naturality (actHom R (rightTranslation k G) g)
-  obtain ⟨γ,b,c₁,q₁,rfl⟩ := hx
-  obtain ⟨τ,d,c₂,q₂,rfl⟩ := hy
-  exact Quot.sound (r := Crossed.Equivalent) (crossed_equivalence_of_baseChange k F A B
+  obtain ⟨F,eq⟩ := Marked.equivalent_iff.mp h
+  obtain ⟨P,rfl⟩ := hx
+  obtain ⟨Q,rfl⟩ := hy
+  exact Quot.sound (r := Crossed.Equivalent) (crossed_equivalence_of_baseChange k F.toFunctor A B
     (functionAlgebra_connectedEtale U) (functionAlgebra_connectedEtale V)
-    ρ σ j compat b d c₁ c₂ q₁ q₂)
+    ρ σ F.functionIso F.translation P.crossing Q.crossing
+    P.component Q.component P.quotient Q.quotient)
 
 /-- A choice of the descended braiding and grading has no effect on
 the crossed equivalence class. -/
@@ -65,22 +86,23 @@ theorem Marked.IsReduction.unique {x y : CrossedClasses.{v,w} k G}
   exact hx.congr hy ⟨𝟭 X.carrier, inferInstance, inferInstance, inferInstance,
     (U).rightUnitor.symm, inferInstanceAs (U).rightUnitor.inv.IsMonoidal⟩
 
-variable [NeZero (Fintype.card G : k)]
-
 /-- De-equivariantization by the function algebra, as a map on classes. -/
 def deequivariantize : MarkedClasses.{v,w} k G → CrossedClasses.{v,w} k G :=
-  Quot.lift (fun Y => Y.exists_reduction.choose) fun X Y h =>
-    X.exists_reduction.choose_spec.1.congr Y.exists_reduction.choose_spec.1 h
+  Quot.lift (fun Y => Quot.mk _ Y.reduction.crossed) fun X Y h =>
+    Marked.IsReduction.congr ⟨X.reduction,rfl⟩ ⟨Y.reduction,rfl⟩ h
 
 /-- On representatives, de-equivariantization uses precisely the
 twisted-local grading and quotient crossing. -/
 theorem isReduction_deequivariantize (Y : Marked.{v,w} k G) :
     Y.IsReduction (deequivariantize (Quot.mk _ Y)) :=
-  Y.exists_reduction.choose_spec.1
+  ⟨Y.reduction,rfl⟩
+
+variable [NeZero (Fintype.card G : k)]
 
 /-- Regauging the reduction recovers the marked category. -/
 theorem equivariantize_deequivariantize (y : MarkedClasses.{v,w} k G) :
     equivariantize (deequivariantize y) = y :=
-  Quot.inductionOn y (fun Y => Y.exists_reduction.choose_spec.2)
+  Quot.inductionOn y (fun Y => Eq.symm (Quot.sound (r := Marked.Equivalent)
+    (Marked.equivalent_iff.mpr ⟨Y.reduction.regauge, inferInstance⟩)))
 
 end CatLib.Gauging

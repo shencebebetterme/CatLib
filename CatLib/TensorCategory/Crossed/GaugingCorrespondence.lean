@@ -34,7 +34,7 @@ gauging. The witness uses the projection formula for the induced unit. -/
 theorem Crossed.isReduction_gauged (X : Crossed.{v,w} k G) :
     X.gauged.IsReduction (Quot.mk _ X) := by
   obtain ⟨τ,b,c,q,e⟩ := X.crossing.exists_crossed_equivalence
-  exact ⟨τ,b,c,q,Quot.sound (r := Crossed.Equivalent) e⟩
+  exact ⟨⟨τ,b,c,q⟩,Quot.sound (r := Crossed.Equivalent) e⟩
 
 /-- De-equivariantizing after gauging recovers every crossed class. -/
 theorem deequivariantize_equivariantize (x : CrossedClasses.{v,w} k G) :

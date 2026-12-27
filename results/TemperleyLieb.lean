@@ -23,3 +23,6 @@ open CatLib.TemperleyLieb
 #check negligible_eq_generatedBy_jonesWenzl
 #check isSemisimpleRing_quotient_negligibleIdeal
 #check semisimple_karoubi_quotient_negligible
+
+-- The fusion coefficients at a fixed level
+#check CatLib.TemperleyLieb.su2_level_k_fusion_rules

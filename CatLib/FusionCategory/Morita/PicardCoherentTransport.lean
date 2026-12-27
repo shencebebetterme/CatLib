@@ -21,6 +21,7 @@ normalize the unit and product comparisons simultaneously.
 noncomputable section
 namespace CatLib.PicardModule
 open CategoryTheory MonoidalCategory FusionCenter
+open scoped MonoidalLeftAction
 open FiniteSemisimpleBimoduleCategory
 
 universe u z
@@ -37,19 +38,35 @@ local notation "R" => reverseBraided (A := C)
 local notation "I" => regularRepresentative k C
 local notation "D" => BraidedAut.trivial (PicardModule k C) k C
 
+/-- The identification with the positive section cancels the central
+crossing objectwise. -/
+def NormalizedPositive
+    (p : BraidedAut.SectionIso (transportFunctor.{u,z} k C) P D) : Prop :=
+  ∀ (M : PicardModule k C) X (m : M.fusionBimodule.carrier),
+    (M.translation.iso ((P).obj X) m).hom ≫ ((p.iso M).hom.app X).f ⊵ₗ m = 𝟙 _
+
+theorem exists_normalizedPositiveSection :
+    ∃ p : BraidedAut.SectionIso (transportFunctor.{u,z} k C) P D,
+      NormalizedPositive.{u,z} k C p := by
+  choose t h hn using fun M : PicardModule k C => exists_normalizedPositive.{u,z} M
+  refine ⟨⟨fun M => ((P) ⋙ M.centralTransport).leftUnitor ≪≫ t M, ?_, ?_⟩, ?_⟩
+  · intro M
+    exact inferInstanceAs (NatTrans.IsMonoidal (((P) ⋙ M.centralTransport).leftUnitor.hom ≫ (t M).hom))
+  · intro M N f X
+    change ((transportFunctor.{u,z} k C).map f).app ((P).obj X) ≫ N.centralTransport.map ((P).map (𝟙 X)) ≫
+      𝟙 _ ≫ (t N).hom.app X = 𝟙 _ ≫ (t M).hom.app X
+    erw [CategoryTheory.Functor.map_id,
+      Category.id_comp, Category.id_comp, Category.id_comp]
+    exact normalizedPositive_natural.{u,z} t hn f X
+  · intro M X m
+    change _ ≫ (𝟙 _ ≫ (t M).hom.app X).f ⊵ₗ m = _
+    rw [Category.id_comp]
+    exact hn M X m
+
 /-- The positive section has trivial compensating action. -/
 theorem positiveSection :
-    Nonempty (BraidedAut.SectionIso (transportFunctor.{u,z} k C) P D) := by
-  obtain ⟨t, h, hn⟩ := exists_positiveSection.{u,z} k C
-  refine ⟨fun M => ((P) ⋙ ((transportFunctor.{u,z} k C)).obj M).leftUnitor ≪≫ t M, ?_, ?_⟩
-  · intro M
-    exact inferInstanceAs (NatTrans.IsMonoidal (((P) ⋙ ((transportFunctor.{u,z} k C)).obj M).leftUnitor.hom ≫ (t M).hom))
-  · intro M N f X
-    change (((transportFunctor.{u,z} k C)).map f).app ((P).obj X) ≫ (((transportFunctor.{u,z} k C)).obj N).map ((P).map (𝟙 X)) ≫
-      𝟙 _ ≫ (t N).hom.app X = 𝟙 _ ≫ (t M).hom.app X
-    rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id,
-      Category.id_comp, Category.id_comp, Category.id_comp]
-    exact hn f X
+    Nonempty (BraidedAut.SectionIso (transportFunctor.{u,z} k C) P D) :=
+  ⟨(exists_normalizedPositiveSection.{u,z} k C).choose⟩
 
 /-- An initial identification of regular transport with the identity. -/
 theorem regular_transport :
@@ -70,17 +87,18 @@ theorem exists_coherentTransport :
     letI := monoidal k C nd
     letI := boundaryMonoidal k C nd
     ∃ S : CoherentTransport (transportFunctor.{u,z} k C),
-      (∃ p : BraidedAut.SectionIso (transportFunctor.{u,z} k C) P D, S.Matches p) ∧
+      (∃ p : BraidedAut.SectionIso (transportFunctor.{u,z} k C) P D,
+        S.Matches p ∧ NormalizedPositive.{u,z} k C p) ∧
       (∃ n : BraidedAut.SectionIso (transportFunctor.{u,z} k C) R E, S.Matches n) := by
   let := monoidal k C nd
   let := boundaryMonoidal k C nd
-  obtain ⟨p⟩ := positiveSection.{u,z} k C
+  obtain ⟨p,hp₀⟩ := exists_normalizedPositiveSection.{u,z} k C
   obtain ⟨s, hs, hn⟩ := exists_negativeSection.{u,z} k C nd
   let n : BraidedAut.SectionIso (transportFunctor.{u,z} k C) R E := ⟨s, hs, hn⟩
   obtain ⟨a, ha⟩ := regular_transport.{u,z} k C
   obtain ⟨S,hp,hn⟩ := FusionCenter.exists_coherentTransport (transportFunctor.{u,z} k C) nd p n
     (fun M N => productComparison.{u,z} M N) a
-  exact ⟨S,⟨p,hp⟩,⟨n,hn⟩⟩
+  exact ⟨S,⟨p,hp,hp₀⟩,⟨n,hn⟩⟩
 
 /-- On a nondegenerate category the center transport of Picard modules
 admits unit and multiplication comparisons satisfying all four diagrams. -/

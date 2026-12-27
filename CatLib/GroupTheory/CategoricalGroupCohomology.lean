@@ -46,22 +46,9 @@ def pullback (σ : H →* MulAut B) (f : G →* H) (n : ℕ) :
 /-- Pullback on third cohomology precomposes all three arguments of a representative. -/
 theorem pullback_three (f : G →* H) (hη : IsTwistedThreeCocycle σ η) :
     pullback σ f 3 hη.cohomologyClass = (hη.comap f).cohomologyClass := by
-  let V := twistedCoefficients σ
-  let W := twistedCoefficients (σ.comp f)
-  let z := cocyclesMk (A := V) _ ((twisted_d₃_zero_iff σ η).mpr hη)
-  change groupCohomology.map (A := V) (B := W) f (𝟙 W) 3 (π V 3 z) = _
-  rw [π_map_apply]
-  unfold IsTwistedThreeCocycle.cohomologyClass
-  apply congrArg (π W 3)
-  apply (ModuleCat.mono_iff_injective (iCocycles W 3)).mp inferInstance
-  have eq := ConcreteCategory.congr_hom (HomologicalComplex.cyclesMap_i
-    (cochainsMap (A := V) (B := W) f (𝟙 W)) 3) z
-  change iCocycles W 3 (cocyclesMap (A := V) (B := W) f (𝟙 W) 3 z) =
-    (cochainsMap (A := V) (B := W) f (𝟙 W)).f 3 (iCocycles V 3 z) at eq
-  rw [eq, iCocycles_mk]
-  dsimp only [z]
-  rw [iCocycles_mk]
-  rfl
+  exact cohomology_map_cycle (A := twistedCoefficients σ) (B := twistedCoefficients (σ.comp f))
+    f (𝟙 _) ((twisted_d₃_zero_iff σ η).mpr hη)
+    ((twisted_d₃_zero_iff _ _).mpr (hη.comap f)) (fun _ => rfl)
 
 end CoefficientTransport
 

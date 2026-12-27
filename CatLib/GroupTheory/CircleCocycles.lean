@@ -6,6 +6,7 @@ Created: 2026-12-27 14:15:43 +08:00
 module
 
 public import CatLib.GroupTheory.CircleCohomology
+public import CatLib.GroupTheory.CohomologyMap
 public import CatLib.GroupTheory.FourCocycle
 
 /-! # Circle coefficients on scalar cocycles
@@ -39,26 +40,6 @@ def scalarEquiv (n : ℕ) :
 
 variable {G}
 
-omit [Finite G] in
-private theorem map_cycle {A B : Rep.{0} (ULift.{0} ℤ) G} (φ : A ⟶ B) {n : ℕ}
-    {f : (Fin n → G) → A} {g : (Fin n → G) → B}
-    (hf : inhomogeneousCochains.d A n f = 0) (hg : inhomogeneousCochains.d B n g = 0)
-    (h : ∀ p, φ.hom (f p) = g p) :
-    groupCohomology.map (MonoidHom.id G) φ n (π A n (cocyclesMk (A := A) f hf)) =
-      π B n (cocyclesMk (A := B) g hg) := by
-  rw [π_map_apply]
-  apply congrArg (π B n)
-  apply (ModuleCat.mono_iff_injective (iCocycles B n)).mp inferInstance
-  let z := cocyclesMk (A := A) f hf
-  have e := ConcreteCategory.congr_hom (HomologicalComplex.cyclesMap_i
-    (cochainsMap (A := A) (MonoidHom.id G) φ) n) z
-  change iCocycles B n (cocyclesMap (MonoidHom.id G) φ n z) =
-    (cochainsMap (A := A) (MonoidHom.id G) φ).f n (iCocycles A n z) at e
-  rw [e, iCocycles_mk]
-  dsimp only [z]
-  rw [iCocycles_mk]
-  exact funext h
-
 /-- The third-class comparison is inclusion of the values of the associator. -/
 theorem scalarEquiv_three {ω : G → G → G → Circle} (h : IsAssociatorCocycle ω) :
     scalarEquiv G 2 h.cohomologyClass = (h.map Circle.toUnits).cohomologyClass := by
@@ -67,7 +48,7 @@ theorem scalarEquiv_three {ω : G → G → G → Circle} (h : IsAssociatorCocyc
   let j := liftIso G ℂˣ
   change (F.map i.hom ≫ F.map (inclusion G) ≫ F.map j.inv) h.cohomologyClass = _
   rw [← F.map_comp, ← F.map_comp]
-  exact map_cycle _ (d₃_zero h) (d₃_zero (h.map Circle.toUnits)) (fun _ => rfl)
+  exact cohomology_map_cycle (MonoidHom.id G) _ (d₃_zero h) (d₃_zero (h.map Circle.toUnits)) (fun _ => rfl)
 
 /-- The phase of the pentagon defect computes the inverse comparison. -/
 theorem scalarEquiv_four {ω : G → G → G → G → ℂˣ} (h : IsFourCocycle ω)
@@ -78,6 +59,6 @@ theorem scalarEquiv_four {ω : G → G → G → G → ℂˣ} (h : IsFourCocycle
   let j := liftIso G ℂˣ
   change (F.map j.hom ≫ F.map (retraction G) ≫ F.map i.inv) h.cohomologyClass = _
   rw [← F.map_comp, ← F.map_comp]
-  exact map_cycle _ ((d₄_zero_iff _).mpr h) ((d₄_zero_iff _).mpr p) (fun _ => rfl)
+  exact cohomology_map_cycle (MonoidHom.id G) _ ((d₄_zero_iff _).mpr h) ((d₄_zero_iff _).mpr p) (fun _ => rfl)
 
 end CatLib.CircleCohomology

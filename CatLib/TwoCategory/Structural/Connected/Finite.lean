@@ -121,19 +121,25 @@ theorem Connected.condenses (h : Connected B) (G : B) [s : SimpleObject G] (X : 
     Nonempty (Condensation G X) :=
   (condenses_iff_support k).mpr fun Y t _ => h G Y s t
 
+/-- Linkage of the simple objects is equivalent to generation by
+condensations of any fixed simple object. -/
+theorem connected_iff_condenses (G : B) [SimpleObject G] :
+    Connected B ↔ ∀ X, Nonempty (Condensation G X) := by
+  refine ⟨fun h => h.condenses k G, ?_⟩
+  intro c X Y s t
+  exact Linked.trans k (c X).some.linked.symm (c Y).some.linked
+
 /-- The inclusion of the component based at a simple object is a
 biequivalence exactly in the connected case. -/
 theorem Component.inclusion_iff (G : B) [SimpleObject G] :
     IsBiequivalence (inclusion G).toPseudofunctor ↔ Connected B := by
+  rw [connected_iff_condenses k G]
   constructor
-  · intro h X Y s t
+  · intro h X
     obtain ⟨U,⟨e⟩⟩ := h.onObjects X
-    obtain ⟨V,⟨f⟩⟩ := h.onObjects Y
-    have p : Linked G X := (U.condenses.some.comp (Condensation.ofEquivalence e)).linked
-    have q : Linked G Y := (V.condenses.some.comp (Condensation.ofEquivalence f)).linked
-    exact Linked.trans k p.symm q
+    exact ⟨U.condenses.some.comp (Condensation.ofEquivalence e)⟩
   · intro h
     exact ⟨fun X Y => inferInstanceAs (𝟭 (X.obj ⟶ Y.obj)).IsEquivalence,
-      fun X => ⟨⟨X,h.condenses k G X⟩,⟨Bicategory.Equivalence.id X⟩⟩⟩
+      fun X => ⟨⟨X,h X⟩,⟨Bicategory.Equivalence.id X⟩⟩⟩
 
 end CatLib.TwoCategory

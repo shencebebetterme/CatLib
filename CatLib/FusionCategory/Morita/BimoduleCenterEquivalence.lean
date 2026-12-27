@@ -31,8 +31,9 @@ set_option maxHeartbeats 850000
 attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
   linearModule
 
+section
 variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
-    [FusionCategory k C] [FusionCategory k D] (M : FiniteSemisimpleBimoduleCategory k C D)
+    [MultifusionCategory k C] [MultifusionCategory k D] (M : FiniteSemisimpleBimoduleCategory k C D)
 local notation "P" => M.carrier
 local notation "R" => M.rightActionDual
 local notation "A" => DualModuleCategory C P k
@@ -77,6 +78,7 @@ instance : M.fromRelativeCenter.Monoidal := by
 instance : M.fromRelativeCenter.IsEquivalence :=
   show M.bimoduleRelativeEquivalence.inverse.IsEquivalence from inferInstance
 
+
 /-- The functor `Z ↦ (m ↦ Z · m)`, including both module lineators. -/
 def centralEndofunctor : Center C ⥤ Bᴹᵒᵖ :=
   DualModuleCategory.centerAction C P k ⋙ RelativeCenter.restrict R ⋙ M.fromRelativeCenter
@@ -91,6 +93,11 @@ instance : M.centralEndofunctor.Monoidal := by unfold centralEndofunctor; infer_
 theorem centralEndofunctor_map {Z W : Center C} (f : Z ⟶ W) (m : P) :
     (M.centralEndofunctor.map f).unmop.hom.app m = f.f ⊵ₗ m := rfl
 
+end
+
+variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
+    [FusionCategory k C] [FusionCategory k D] (M : FiniteSemisimpleBimoduleCategory k C D)
+local notation "P" => M.carrier
 /-- If right translations exhaust the dual and the module is nonzero,
 all bimodule endofunctors are central translations. -/
 theorem centralEndofunctor_isEquivalence [M.rightActionDual.IsEquivalence]

@@ -5,7 +5,7 @@ Created: 2026-12-13 00:04:11 +08:00
 -/
 module
 
-public import CatLib.HopfAlgebra.Quantum.SchurWeyl.HighestWeight
+public import CatLib.HopfAlgebra.Quantum.SchurWeyl
 
 public import CatLib.HopfAlgebra.AntipodeComultiplication
 public import CatLib.HopfAlgebra.AntipodeInvolutive

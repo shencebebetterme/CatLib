@@ -656,3 +656,38 @@ The Hopf version of the definition now extends the
   assumes a projectively dense family of gluings. For R1520 the
   [torus filling bound](../../CatLib/ModularFunctor/TorusFilling.lean)
   uses the vacuum column and a choice of slopes.
+
+## Gauging, central actions and scalar extension
+
+* R670 gives a [biequivalence](../../CatLib/TensorCategory/Crossed/Gauging/Biequivalence.lean)
+  between crossed braided categories and braided categories equipped with
+  a functor from the representation category. The [comparison on functors](../../CatLib/TensorCategory/Crossed/Gauging/DescentIso.lean)
+  identifies the inverse on morphisms with change of scalars. It applies
+  to noninvertible functors as well.
+* R963 identifies the center of bimodule endofunctors with the Deligne
+  product of the centers, for a nonzero finite semisimple bimodule over
+  indecomposable multifusion categories. Both the [enveloping category](../../CatLib/FusionCategory/Morita/BimoduleEnveloping.lean)
+  and [diagrammatic composition](../../CatLib/FusionCategory/Morita/DiagrammaticCenter.lean)
+  descriptions use the two given central actions.
+* For R1132–1133, [twists of sector products](../../CatLib/FusionCategory/Grading/PicardSectorTwist.lean)
+  and [restriction of associators](../../CatLib/FusionCategory/Grading/PicardAssociatorPullback.lean)
+  relate the obstruction classes to the balanced product of modules.
+* R765 uses [specialization of embeddings](../../CatLib/FusionCategory/SuperWitt/ExtensionTransfer.lean)
+  to descend minimal extensions from the complex numbers to small
+  algebraically closed fields of characteristic zero.
+* R1408–1412 and R1605 use [completion](../../CatLib/TwoCategory/Classification/CondensationEnvelope.lean)
+  and [suspension](../../CatLib/TwoCategory/Suspension/Classification.lean)
+  in the Gray model. The loop category carries the braiding.
+
+## Generic diagrams and Markov moves
+
+* R28 identifies the [Lawrence–Krammer representation](../../CatLib/BraidGroup/LawrenceKrammer/BMWSummand.lean)
+  as an irreducible summand of the BMW algebra. R334 and R693 give the
+  [generic simple modules](../../CatLib/BraidGroup/GenericClassification.lean)
+  of the BMW, Hecke and Temperley–Lieb algebras. R338 gives the
+  [truncated fusion rule](../../CatLib/TemperleyLieb/SlTwo.lean).
+* R96 proves [Markov invariance](../../CatLib/LinearAlgebra/YangBaxter/Markov.lean)
+  for enhanced Yang–Baxter operators. R345 provides [Markov traces](../../CatLib/BraidGroup/BMW/MarkovFamily.lean)
+  on the BMW tower.
+* R871 combines [quantum Schur–Weyl duality](../../CatLib/HopfAlgebra/Quantum/SchurWeyl.lean)
+  with specialization to Specht modules.

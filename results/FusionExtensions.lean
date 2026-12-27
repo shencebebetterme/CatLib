@@ -5,6 +5,10 @@ Created: 2026-12-11 01:20:23 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.PicardSectorPullback
+public import CatLib.FusionCategory.Grading.PicardAssociatorPullback
+public import CatLib.FusionCategory.Grading.PicardSectorTwist
+
 public import CatLib.FusionCategory.Grading.PicardSectorObstruction
 public import CatLib.FusionCategory.Grading.PicardCrossingTensor
 
@@ -297,3 +301,10 @@ open CatLib.PicardMultiplication
 #check CatLib.BraidedAutEquivClass.LiftClasses.HasSectors.sectorObstruction₄_eq_zero_iff
 #check CatLib.PicardModule.boundaryCrossing_action
 #check CatLib.PicardModule.boundaryCrossing_tensor
+
+-- Balanced products, twists and restriction of both obstruction classes
+#check CatLib.PicardModule.relativeProduct_isModuleProduct
+#check CatLib.PicardModule.sectorTensor_isModuleProduct
+#check CatLib.PicardModule.exists_sectorTwist
+#check CatLib.BraidedAutEquivClass.LiftClasses.sectorObstruction₄_comap
+#check CatLib.PicardMultiplication.CoherentReassociation.comapClasses_vadd

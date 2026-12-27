@@ -51,12 +51,22 @@ def coherentTransport :
     CoherentTransport (transportFunctor.{u,z} k C) :=
   (exists_coherentTransport.{u,z} k C nd).choose
 
+/-- The positive section comparison cancels each central crossing. -/
+theorem coherentTransport_normalized :
+    letI := monoidal k C nd
+    ∃ p : BraidedAut.SectionIso (transportFunctor.{u,z} k C) (Center.ofBraided C)
+      (BraidedAut.trivial (PicardModule k C) k C), (coherentTransport.{u,z} nd).Matches p ∧
+        NormalizedPositive.{u,z} k C p :=
+  (exists_coherentTransport.{u,z} k C nd).choose_spec.1
+
 /-- Positive transport restricts coherently to the trivial action. -/
 theorem coherentTransport_positive :
     letI := monoidal k C nd
     ∃ p : BraidedAut.SectionIso (transportFunctor.{u,z} k C) (Center.ofBraided C)
-      (BraidedAut.trivial (PicardModule k C) k C), (coherentTransport.{u,z} nd).Matches p :=
-  (exists_coherentTransport.{u,z} k C nd).choose_spec.1
+      (BraidedAut.trivial (PicardModule k C) k C), (coherentTransport.{u,z} nd).Matches p := by
+  let := monoidal k C nd
+  obtain ⟨p,h,_⟩ := coherentTransport_normalized.{u,z} nd
+  exact ⟨p,h⟩
 
 /-- Negative transport restricts coherently to the boundary action. -/
 theorem coherentTransport_negative :

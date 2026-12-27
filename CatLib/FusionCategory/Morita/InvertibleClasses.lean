@@ -23,7 +23,8 @@ noncomputable section
 namespace CatLib
 open CategoryTheory MonoidalCategory Limits
 universe u v
-variable (k : Type*) [Field k] (C D : Type*) [Category* C] [Category* D] [FusionCategory k C] [FusionCategory k D]
+section
+variable (k : Type*) [Field k] (C D : Type*) [Category* C] [Category* D] [MultifusionCategory k C] [MultifusionCategory k D]
 
 /-- A finite semisimple `(C,D)`-bimodule category with separately right-exact
 `k`-linear actions `(X,m) ↦ X · m` and `(m,Y) ↦ m · Y`. -/
@@ -85,6 +86,13 @@ theorem functor_linear (F : BimoduleFunctor C D M.carrier N.carrier) : F.toFunct
   let (m : M.carrier) : (MonoidalLeftAction.actionRight C m).Linear k := (M.leftAt m).2
   let (n : N.carrier) : (MonoidalLeftAction.actionRight C n).Linear k := (N.leftAt n).2
   exact ModuleFunctor.linearOfAction k F.toModuleFunctor
+
+end FiniteSemisimpleBimoduleCategory
+end
+
+variable (k : Type*) [Field k] (C D : Type*) [Category* C] [Category* D] [FusionCategory k C] [FusionCategory k D]
+namespace FiniteSemisimpleBimoduleCategory
+variable {k C D} (M : FiniteSemisimpleBimoduleCategory.{u,v} k C D)
 
 /-- Invertibility means that both universal products with a reverse bimodule
 are the regular bimodule categories, `M ⊠_D N ≃ C` and `N ⊠_C M ≃ D`. -/

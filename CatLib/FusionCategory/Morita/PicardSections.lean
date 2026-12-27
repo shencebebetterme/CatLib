@@ -9,7 +9,7 @@ public import CatLib.CategoryTheory.Monoidal.TwoSided
 public import CatLib.FusionCategory.BraidedAutAction
 public import CatLib.FusionCategory.Morita.PicardComparison
 public import CatLib.FusionCategory.Morita.PicardMonodromy
-public import CatLib.FusionCategory.Morita.PicardTransportFunctor
+public import CatLib.FusionCategory.Morita.PicardPositiveSection
 
 /-! # The Picard boundary on the two sections of the center
 
@@ -42,33 +42,8 @@ theorem exists_positiveSection :
       (∀ M, (t M).hom.IsMonoidal) ∧
       ∀ {M N} (f : M ⟶ N) X, ((transportFunctor.{u,z} k C).map f).app ((P).obj X) ≫ (t N).hom.app X =
         (t M).hom.app X := by
-  let Q (M : PicardModule k C) :=
-    {t : (P) ⋙ M.centralTransport ≅ (P) // t.hom.IsMonoidal}
-  let W {M N} (p : Q M) (q : Q N) (f : M ⟶ N) :=
-    Functor.whiskerLeft (P) ((transportFunctor.{u,z} k C).map f) ≫ q.val.hom = p.val.hom
-  have base (M : PicardModule k C) :
-      MonoidallyIsomorphic ((P) ⋙ M.centralTransport) (P) :=
-    (mem_trivialOn k (P) _).mp M.positive
-  obtain ⟨t, ht⟩ := Groupoid.exists_compatible_family Q W (by
-    intro M N L p q r f g a b
-    unfold W at *
-    rw [Functor.map_comp, Functor.whiskerLeft_comp, Category.assoc, b, a]) (by
-    intro M N i q
-    let t := Functor.isoWhiskerLeft (P) ((transportFunctor.{u,z} k C).mapIso i)
-    let u := q.val
-    have : u.hom.IsMonoidal := q.property
-    refine ⟨⟨t ≪≫ u, ?_⟩, rfl, ?_⟩
-    · exact inferInstanceAs (NatTrans.IsMonoidal
-        (Functor.whiskerLeft (P) ((transportFunctor.{u,z} k C).map i.hom) ≫ u.hom))
-    · exact t.inv_hom_id_assoc u.hom)
-    (fun M => ⟨_, (base M).choose_spec⟩) (by
-      intro M f
-      obtain ⟨e, rfl⟩ := ofEquivalence_surjective f
-      apply NatTrans.ext
-      funext X
-      erw [NatTrans.comp_app, Functor.whiskerLeft_app, transportFunctor_map_aut,
-        centralChange_lift, Category.id_comp])
-  exact ⟨fun M => (t M).val, fun M => (t M).property, fun f X => NatTrans.congr_app (ht f) X⟩
+  choose t h hn using fun M : PicardModule k C => exists_normalizedPositive.{u,z} M
+  exact ⟨t,h,fun f X => normalizedPositive_natural.{u,z} t hn f X⟩
 
 variable (nd : IsMugerNondegenerate C)
 local notation "E" => CategoryTheory.Equivalence.functor (boundaryEquivalence k C nd)

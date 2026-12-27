@@ -31,7 +31,7 @@ set_option maxHeartbeats 1600000
 set_option maxRecDepth 4800
 set_option synthInstance.maxSize 2048
 variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
-    [FusionCategory k C] [FusionCategory k D]
+    [MultifusionCategory k C] [MultifusionCategory k D]
     (M : FiniteSemisimpleBimoduleCategory k C D)
 
 /-- The right center acts on bimodule endofunctors in functional order. -/

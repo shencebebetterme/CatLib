@@ -5,6 +5,8 @@ Created: 2026-12-10 17:46:42 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Morita.DiagrammaticCenter
+
 public import CatLib.CategoryTheory.Semisimple.DeligneUniversal
 public import CatLib.TensorCategory.Module.BimoduleCrossingEquivalence
 
@@ -31,7 +33,7 @@ public import CatLib.FusionCategory.Morita.PicardTensor
 public import CatLib.FusionCategory.Morita.BimoduleEndMultifusion
 public import CatLib.FusionCategory.Morita.BimoduleConjugation
 public import CatLib.FusionCategory.Morita.BimoduleCentralComparison
-public import CatLib.FusionCategory.Morita.BimoduleClosure
+public import CatLib.FusionCategory.Morita.BimoduleEnveloping
 public import CatLib.FusionCategory.RelativeDeligne
 public import CatLib.FusionCategory.SemisimpleRelativeDeligne
 public import CatLib.TensorCategory.Module.RelativeDeligneFunctor
