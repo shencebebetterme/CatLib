@@ -72,6 +72,7 @@ variable {E : Type u₀} [Category.{v₀} E] [Preadditive E] [Linear ℂ E] [Mon
   [κ.Braided] {j : C ⥤ Z} [j.Braided] {a : M ⥤ Center F} [a.Braided]
   {b : N ⥤ Center F} [b.Braided] {z : RevBraided Z ⥤ Center F} [z.Braided]
 
+omit [AdmitsFusion ℂ C] in
 /-- **The third extension of a central triple** is the category of local modules over the gluing
 algebra. -/
 theorem isEquivalentExtension_glue [MonoidalPreadditive E] [MonoidalLinear ℂ E]
@@ -82,7 +83,7 @@ theorem isEquivalentExtension_glue [MonoidalPreadditive E] [MonoidalLinear ℂ E
     (dN : fusionGlobalFPDim (C := N) ℂ = fusionGlobalFPDim (C := E) ℂ * fusionGlobalFPDim (C := E) ℂ)
     (dZ : fusionGlobalFPDim (C := Z) ℂ = fusionGlobalFPDim (C := C) ℂ * fusionGlobalFPDim (C := E) ℂ)
     (T : M × N ⥤ P) [T.Monoidal] [hT : Fact (IsDeligneProduct ℂ T)] [hb : Fact (IsProdBraided T)]
-    {A : P} [MonObj A] [IsCommMonObj A] (hA : IsCondensable ℂ A) (i : glue (η ⋙ ι) κ T ≅ A)
+    {A : P} [MonObj A] [IsCommMonObj A] (hA : IsConnectedEtaleAlgebraObject ℂ A) (i : glue (η ⋙ ι) κ T ≅ A)
     [IsMonHom i.hom] (hd : ∀ c, Centralizes ((ι ⋙ fstFunctor T).obj c) A) :
     LinearBraidedEquivalence.Over ℂ (freeOn (ι ⋙ fstFunctor T) A hd) j := by
   have : Fact (IsProdBraided (revRev T)) := hb
@@ -101,6 +102,7 @@ theorem isEquivalentExtension_glue [MonoidalPreadditive E] [MonoidalLinear ℂ E
     rw [dM, dN, dZ]
     exact le_of_eq (by ring)
 
+omit [AdmitsFusion ℂ E] in
 /-- **The second extension of a central triple**, with the reverse braiding, is the category of
 local modules over the canonical algebra of `C`. -/
 theorem isEquivalentExtension_canonicalAlgebra [MonoidalPreadditive C] [MonoidalLinear ℂ C]
@@ -111,7 +113,7 @@ theorem isEquivalentExtension_canonicalAlgebra [MonoidalPreadditive C] [Monoidal
     (dN : fusionGlobalFPDim (C := N) ℂ = fusionGlobalFPDim (C := E) ℂ * fusionGlobalFPDim (C := E) ℂ)
     (dZ : fusionGlobalFPDim (C := Z) ℂ = fusionGlobalFPDim (C := C) ℂ * fusionGlobalFPDim (C := E) ℂ)
     (T : RevBraided Z × M ⥤ P) [T.Monoidal] [hT : Fact (IsDeligneProduct ℂ T)]
-    [hb : Fact (IsProdBraided T)] {A : P} [MonObj A] [IsCommMonObj A] (hA : IsCondensable ℂ A)
+    [hb : Fact (IsProdBraided T)] {A : P} [MonObj A] [IsCommMonObj A] (hA : IsConnectedEtaleAlgebraObject ℂ A)
     (i : canonicalAlgebra j ι T ≅ A) [IsMonHom i.hom]
     (hd : ∀ c, Centralizes (((η ⋙ ι) ⋙ sndFunctor T).obj c) A) :
     LinearBraidedEquivalence.Over ℂ (freeOn ((η ⋙ ι) ⋙ sndFunctor T) A hd) (RevBraided.toRev κ) := by

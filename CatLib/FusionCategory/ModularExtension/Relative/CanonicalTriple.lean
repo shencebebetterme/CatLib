@@ -45,12 +45,13 @@ variable {E : Type u₀} [Category.{v₀} E] [Preadditive E] [Linear ℂ E] [Mon
   [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
   {η : E ⥤ C} [η.Braided] {ι : C ⥤ M} [ι.Braided] [ι.Additive] [ι.Linear ℂ] [ι.Full]
 
+omit [AdmitsFusion ℂ C] in
 /-- **The central triple of the gluing algebra**, whose third extension are the local modules. -/
 theorem isCentralTriple_glue [MonoidalPreadditive E] [MonoidalLinear ℂ E] [RightRigidCategory E]
     [η.Additive] [η.Linear ℂ] [η.Full] {κ : E ⥤ N} [κ.Braided] [κ.Additive] [κ.Linear ℂ] [κ.Full]
     (T : M × N ⥤ P) [T.Monoidal] [hT : Fact (IsDeligneProduct ℂ T)] [hb : Fact (IsProdBraided T)]
     (hd : ∀ c, Centralizes ((ι ⋙ fstFunctor T).obj c) (glue (η ⋙ ι) κ T))
-    (hL : IsSeparableAlgebra (glue (η ⋙ ι) κ T)) [AdmitsFusion ℂ (ProjMod (glue (η ⋙ ι) κ T))]
+    (hL : IsSeparableAlgebraObject (glue (η ⋙ ι) κ T)) [AdmitsFusion ℂ (ProjMod (glue (η ⋙ ι) κ T))]
     (hdim : fusionGlobalFPDim (C := M) ℂ * fusionGlobalFPDim (C := N) ℂ = fusionGlobalFPDim (C := C) ℂ * fusionGlobalFPDim (C := E) ℂ ^ 3) :
     IsCentralTriple η ι κ (freeOn (ι ⋙ fstFunctor T) _ hd)
       (fstFunctor T ⋙ ProjMod.central (glue (η ⋙ ι) κ T))
@@ -78,6 +79,7 @@ theorem isCentralTriple_glue [MonoidalPreadditive E] [MonoidalLinear ℂ E] [Rig
     rw [h₂, hT.out.FPdimCat_eq_mul, hdim] at h₁
     exact mul_right_cancel₀ h₃.ne' (h₁.trans (by ring))
 
+omit [AdmitsFusion ℂ E] in
 /-- **The central triple of two extensions**, whose second extension are the local modules over the
 canonical algebra of `C`, with the reverse braiding. -/
 theorem isCentralTriple_canonicalAlgebra [MonoidalPreadditive C] [MonoidalLinear ℂ C]
@@ -86,7 +88,7 @@ theorem isCentralTriple_canonicalAlgebra [MonoidalPreadditive C] [MonoidalLinear
     [j.Linear ℂ] [j.Full] (T : RevBraided Z × M ⥤ P) [T.Monoidal]
     [hT : Fact (IsDeligneProduct ℂ T)] [hb : Fact (IsProdBraided T)]
     (hd : ∀ c, Centralizes (((η ⋙ ι) ⋙ sndFunctor T).obj c) (canonicalAlgebra j ι T))
-    (hL : IsSeparableAlgebra (canonicalAlgebra j ι T))
+    (hL : IsSeparableAlgebraObject (canonicalAlgebra j ι T))
     [AdmitsFusion ℂ (ProjMod (canonicalAlgebra j ι T))]
     (hdim : fusionGlobalFPDim (C := Z) ℂ * fusionGlobalFPDim (C := M) ℂ = fusionGlobalFPDim (C := C) ℂ ^ 2 * fusionGlobalFPDim (C := E) ℂ ^ 2) :
     IsCentralTriple η ι (RevBraided.toRev (freeOn ((η ⋙ ι) ⋙ sndFunctor T) _ hd)) j

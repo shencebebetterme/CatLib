@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Module.SeparableFunctor
 /-
 The super fibre functor of a symmetric fusion category.
 -/
@@ -47,7 +48,7 @@ theorem exists_isSuperFibre (hsym : ∀ X Y : E, Centralizes X Y) :
     obtain ⟨X', ⟨r⟩⟩ := hF X
     obtain ⟨Y', ⟨t⟩⟩ := hF Y
     exact ((((hsym X' Y').map F).of_retract r).symm.of_retract t).symm
-  have hani (B : S) [MonObj B] (hB : IsCondensable k B) : Nonempty (B ≅ 𝟙_ S) :=
+  have hani (B : S) [MonObj B] (hB : IsConnectedEtaleAlgebraObject k B) : Nonempty (B ≅ 𝟙_ S) :=
     hani' B hB fun Y => hS Y B
   obtain ⟨V, _, π, hV, hπ⟩ := exists_isSuperFibre_of_anisotropic k hS hani
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := S)
@@ -81,7 +82,7 @@ theorem exists_isSuperFibre (hsym : ∀ X Y : E, Centralizes X Y) :
         exact (Module.finrank_pos (R := k) (M := F.obj X ⟶ 𝟙_ S)).ne'
           ((hFA X).symm.trans Module.finrank_zero_of_subsingleton)
       obtain ⟨r, hr⟩ := GroupTheoretical.exists_retraction_of_ne_zero k hg
-      have : IsCommMonObj A := hA.1
+      have : IsCommMonObj A := hA.1.1
       refine ⟨𝟙 X, ?_⟩
       rw [F.map_id, ← sum_app_eq π D, ← D.total]
       refine Finset.sum_congr rfl fun j _ => ?_
@@ -90,7 +91,7 @@ theorem exists_isSuperFibre (hsym : ∀ X Y : E, Centralizes X Y) :
       · rw [hπ1 _ hj]
         exact congrArg (D.π j ≫ ·) (Category.id_comp _).symm
       · have h0 : D.ι j ≫ F.map g = 0 := hom_eq_zero_of_symmetric_of_anisotropic k hS hani
-          (F.obj A) (GroupTheoretical.isSeparableAlgebra_obj F A hA.2.1) _ hj _
+          (F.obj A) (hA.1.2.map F A) _ hj _
         have h1 : D.ι j = 0 := by
           rw [← Category.comp_id (D.ι j), ← F.map_id, ← hr, F.map_comp, ← Category.assoc, h0,
             zero_comp]

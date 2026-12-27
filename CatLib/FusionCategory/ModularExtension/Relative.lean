@@ -7,7 +7,7 @@ public import CatLib.CategoryTheory.ConstMonoidal
 public import CatLib.FusionCategory.ModularExtension.Basic
 public import CatLib.FusionCategory.ModularExtension.GluingAlgebra
 public import CatLib.FusionCategory.ModularExtension.Over
-public import CatLib.TensorCategory.Condensable
+public import CatLib.TensorCategory.Module.AlgebraTensor
 public import CatLib.TensorCategory.LocalModule.Braided
 public import CatLib.TensorCategory.ProdBraided
 
@@ -90,7 +90,7 @@ def IsRelativeProduct {E : Type u₀} [Category.{v} E] [Preadditive E] [Linear �
     (T : M × N ⥤ P) (_ : T.Monoidal),
     IsDeligneProduct ℂ T ∧ IsProdBraided T ∧
     ∃ (A : P) (_ : MonObj A) (_ : IsCommMonObj A),
-      IsCondensable ℂ A ∧ IsGluingAlgebra ((η ⋙ ι).prod (θ ⋙ κ) ⋙ T) A ∧
+      IsConnectedEtaleAlgebraObject ℂ A ∧ IsGluingAlgebra ((η ⋙ ι).prod (θ ⋙ κ) ⋙ T) A ∧
       ∃ (H : Z ⥤ LocalModules A) (_ : H.Braided),
         H.IsEquivalence ∧ H.Additive ∧ H.Linear ℂ ∧
         (letI := Functor.constUnitMonoidalB C (D := N)

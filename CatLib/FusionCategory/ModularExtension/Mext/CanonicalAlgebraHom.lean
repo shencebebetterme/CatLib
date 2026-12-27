@@ -340,8 +340,8 @@ is braided for the product of the reverse braiding of `N` and the braiding of `N
 full. -/
 theorem canonicalAlgebra.isCondensable [BraidedCategory P] [MonoidalLinear ℂ P]
     [Fact (IsProdBraided T)] [AdmitsFusion ℂ N] [AdmitsFusion ℂ N'] [ι'.Full] :
-    IsCondensable ℂ (canonicalAlgebra ι ι' T) :=
-  ⟨inferInstance, canonicalAlgebra.isSeparableAlgebra ι ι' T,
+    IsConnectedEtaleAlgebraObject ℂ (canonicalAlgebra ι ι' T) :=
+  ⟨⟨inferInstance, canonicalAlgebra.isSeparableAlgebra ι ι' T⟩,
     canonicalAlgebra.finrank_hom_unit ι ι' T⟩
 
 end Algebra

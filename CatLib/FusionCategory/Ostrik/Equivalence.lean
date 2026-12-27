@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Module.AlgebraTensor
 /-
 The functor to the right modules of the algebra of internal endomorphisms of a generator is an
 equivalence.
@@ -145,10 +146,11 @@ theorem nonempty_free_iso_rightMod (X : C) [IsIso (tau ih X m)] :
 lineators at `m` are isomorphisms, the algebra of internal endomorphisms is separable and
 idempotents split in `M`. -/
 theorem toRightMod_essSurj [IsIdempotentComplete M] (hiso : ∀ X : C, IsIso (tau ih X m))
-    (hsep : IsSeparableAlgebra (endMon ih).X) [(toRightMod ih).Full]
+    (hsep : IsSeparableAlgebraObject (endMon ih).X) [(toRightMod ih).Full]
     [(toRightMod ih).Faithful] : (toRightMod ih).EssSurj := by
   refine ⟨fun N => ?_⟩
-  obtain ⟨i, r, hir⟩ := Bimod.exists_retract_free isSeparableAlgebra_trivial hsep N
+  obtain ⟨i, r, hir⟩ := Bimod.exists_retract_free
+    (show IsSeparableAlgebraObject (Mon.trivial _).X from isSeparable_tensorUnit) hsep N
   have := hiso N.X
   obtain ⟨e⟩ := nonempty_free_iso_rightMod ih N.X
   have := isStableUnderRetracts_essImage (toRightMod ih)
@@ -160,7 +162,7 @@ are isomorphisms, the algebra of internal endomorphisms is separable and idempot
 `M`. -/
 theorem toRightMod_isEquivalence [IsIdempotentComplete M] (hiso : ∀ X : C, IsIso (tau ih X m))
     (hgen : ∀ n : M, ∃ (X : C) (i : n ⟶ X ⊙ₗ m) (r : X ⊙ₗ m ⟶ n), i ≫ r = 𝟙 n)
-    (hsep : IsSeparableAlgebra (endMon ih).X) : (toRightMod ih).IsEquivalence := by
+    (hsep : IsSeparableAlgebraObject (endMon ih).X) : (toRightMod ih).IsEquivalence := by
   have h1 := toRightMod_faithful ih hgen
   have h2 := toRightMod_full ih (fun X => have := hiso X; inferInstance) hgen
   have h3 := toRightMod_essSurj ih hiso hsep

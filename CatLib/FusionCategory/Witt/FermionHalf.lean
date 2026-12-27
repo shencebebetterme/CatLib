@@ -13,7 +13,7 @@ public import CatLib.FusionCategory.Pointed.Braided.MugerCentre
 public import CatLib.TensorCategory.UnitPairing
 public import CatLib.Models.GradedVec.Scalar.SVecBridge
 public import CatLib.TensorCategory.WeaklyIntegralGrading
-public import CatLib.TensorCategory.Condensable
+public import CatLib.TensorCategory.Module.AlgebraTensor
 public import CatLib.TensorCategory.LocalModule.Braided
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
 public import Mathlib.Algebra.CharP.CharAndCard

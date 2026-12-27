@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.FusionCategory.Dimension.LocalGlobal
 public import CatLib.TensorCategory.CentralizerFunctor
 /-
 The factorization of the centre of the retracts of free modules over a connected étale algebra.
@@ -91,7 +92,7 @@ namespace ProjMod
 
 /-- The Drinfeld centre of the category of modules over a condensable algebra of a braided fusion
 category is a fusion category with trivial Müger centre. -/
-theorem isFusion_drinfeldCenter (hA : IsCondensable k A) :
+theorem isFusion_drinfeldCenter (hA : IsConnectedEtaleAlgebraObject k A) :
     AdmitsFusion k (Center (ProjMod A)) ∧
       HasTrivialMugerCenter (Center (ProjMod A)) := by
   let _ : RigidCategory C := AdmitsMultitensor.rigidCategory k C
@@ -104,14 +105,14 @@ algebra `A` of a braided fusion category `C` with trivial Müger centre the func
 `(X, Y) ↦ central X ⊗ Y`, on the product of `C` and the centralizer `K'` of the image of the
 central functor, exhibits the Drinfeld centre of `ProjMod A` as their Deligne product, and `K'`
 is a fusion category with trivial Müger centre. -/
-theorem factorization_central (hM : HasTrivialMugerCenter C) (hA : IsCondensable k A) :
+theorem factorization_central (hM : HasTrivialMugerCenter C) (hA : IsConnectedEtaleAlgebraObject k A) :
     IsDeligneProduct k (((central A).prod (braidedCentralizer (central A).essImage).ι) ⋙
         tensor (Center (ProjMod A))) ∧
       AdmitsFusion k (braidedCentralizer (central A).essImage).FullSubcategory ∧
       HasTrivialMugerCenter (braidedCentralizer (central A).essImage).FullSubcategory := by
   obtain ⟨hZ, hZM⟩ := isFusion_drinfeldCenter k hA
-  have := central_full hM hA.2.2
-  have := central_faithful_of_finrank_eq_one hA.2.2
+  have := central_full hM hA.2
+  have := central_faithful_of_finrank_eq_one hA.2
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := Center (ProjMod A))
   obtain ⟨hK, I, hIb, hIa, hIl, hIe, -⟩ := exists_isBraidedEquivalent_essImage k (central A)
   have hKF : AdmitsFusion k (central A).essImage.FullSubcategory :=
@@ -150,25 +151,30 @@ set_option backward.isDefEq.respectTransparency false
 variable [HasCoequalizers C] [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
   [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 
-/-- The local modules over a condensable algebra of a braided fusion category with trivial Müger
-centre form a fusion category. -/
-theorem isFusion_of_isNondegenerate (hM : HasTrivialMugerCenter C) (hA : IsCondensable k A) :
+omit [CharZero k] in
+/-- Local modules over a connected étale algebra admit a fusion structure. -/
+theorem admitsFusion (hA : IsConnectedEtaleAlgebraObject k A) :
     AdmitsFusion k (LocalModules A) := by
-  have : IsIdempotentComplete C :=
-    SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite (k := k)
-  obtain ⟨-, hF, -⟩ := ProjMod.factorization_central k hM hA
-  exact IsTensorEquivalent.isFusion (IsTensorEquivalent.symm
-    ⟨toCentralizer hA.2.1, inferInstance, IsFaithfulExactLinear.of_isEquivalence _, inferInstance⟩)
+  let _ := AdmitsMultitensor.rigidCategory k C
+  let _ := AdmitsFusion.withDuals k C
+  let _ := braidedFusion k A hA
+  let _ := (braidedFusion k A hA).rigid
+  let _ := (braidedFusion k A hA).monoidalPreadditive
+  exact AdmitsFusion.ofExisting k _
 
-/-- The local modules over a condensable algebra of a braided fusion category with trivial Müger
-centre have trivial Müger centre. -/
-theorem hasTrivialMugerCenter (hM : HasTrivialMugerCenter C) (hA : IsCondensable k A) :
-    HasTrivialMugerCenter (LocalModules A) := by
-  have : IsIdempotentComplete C :=
-    SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite (k := k)
-  obtain ⟨-, -, hK⟩ := ProjMod.factorization_central k hM hA
-  exact TensorCategory.HasTrivialMugerCenter.of_essSurj (toCentralizer hA.2.1)
-    (RevBraided.hasTrivialMugerCenter_iff.mpr hK)
+omit [MonoidalLinear k C] in
+/-- Triviality of the Müger center is preserved by local condensation. -/
+theorem hasTrivialMugerCenter (hM : HasTrivialMugerCenter C)
+    (hA : IsConnectedEtaleAlgebraObject k A) : HasTrivialMugerCenter (LocalModules A) := by
+  let _ := AdmitsMultitensor.rigidCategory k C
+  let _ := AdmitsFusion.withDuals k C
+  let _ := braidedFusion k A hA
+  let _ := (braidedFusion k A hA).rigid
+  let _ := (braidedFusion k A hA).monoidalPreadditive
+  let _ := Abelian.hasFiniteBiproducts (C := C)
+  let _ := Abelian.hasFiniteBiproducts (C := LocalModules A)
+  exact hasTrivialMugerCenter_iff_isMugerNondegenerate.mpr
+    (nondegenerate k A hA (hasTrivialMugerCenter_iff_isMugerNondegenerate.mp hM))
 
 omit [HasCoequalizers C] [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
   [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)] in
@@ -177,20 +183,20 @@ condensable algebra `A` of a braided fusion category `C` with trivial Müger cen
 `(X, M) ↦ central X ⊗ centerLift M` exhibits the Drinfeld centre of `ProjMod A` as the Deligne
 product of `C` and the category of local modules. -/
 theorem isDeligneProduct_central_prod_centerLift (hM : HasTrivialMugerCenter C)
-    (hA : IsCondensable k A) :
-    IsDeligneProduct k (((ProjMod.central A).prod (centerLift hA.2.1)) ⋙
+    (hA : IsConnectedEtaleAlgebraObject k A) :
+    IsDeligneProduct k (((ProjMod.central A).prod (centerLift hA.1.2)) ⋙
       MonoidalCategory.tensor (Center (ProjMod A))) := by
   have : IsIdempotentComplete C :=
     SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite (k := k)
   obtain ⟨hT, -, -⟩ := ProjMod.factorization_central k hM hA
   let L : LocalModules A ⥤ (braidedCentralizer (ProjMod.central A).essImage).FullSubcategory :=
-    (braidedCentralizer (ProjMod.central A).essImage).lift (centerLift hA.2.1)
-      (centralizer_centerLift hA.2.1)
-  have : L.Additive := toCentralizer_additive hA.2.1
-  have : L.Linear k := toCentralizer_linear k hA.2.1
-  have : L.EssSurj := toCentralizer_essSurj hA.2.1
-  have : L.Full := toCentralizer_full hA.2.1
-  have : L.Faithful := toCentralizer_faithful hA.2.1
+    (braidedCentralizer (ProjMod.central A).essImage).lift (centerLift hA.1.2)
+      (centralizer_centerLift hA.1.2)
+  have : L.Additive := toCentralizer_additive hA.1.2
+  have : L.Linear k := toCentralizer_linear k hA.1.2
+  have : L.EssSurj := toCentralizer_essSurj hA.1.2
+  have : L.Full := toCentralizer_full hA.1.2
+  have : L.Faithful := toCentralizer_faithful hA.1.2
   exact hT.prod_comp k (𝟭 C) L
 
 end CatLib.LocalModules

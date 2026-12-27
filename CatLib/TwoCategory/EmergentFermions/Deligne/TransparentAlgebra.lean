@@ -3,12 +3,15 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.CentralAlgebra.Dimension
+public import CatLib.FusionCategory.Ostrik.Representable
+public import CatLib.TensorCategory.CentralAlgebra.Central
 /-
 Transparent algebras of a braided fusion category.
 -/
 public import CatLib.TwoCategory.MaximalAlgebra
 public import CatLib.TensorCategory.UnitarySubcategory
-public import CatLib.FusionCategory.Witt.CenterCancellation
+public import CatLib.FusionCategory.LagrangianTransport
 public import CatLib.FusionCategory.Witt.Products
 
 @[expose] public section
@@ -107,29 +110,29 @@ theorem centralize_of_finrank_eq {Q : Type u'} [Category.{v'} Q] [Preadditive Q]
 
 /-- Some transparent connected étale algebra has the largest dimension. -/
 theorem exists_isCondensable_transparent :
-    ∃ (T : B) (_ : MonObj T), IsCondensable k T ∧ (∀ Y, Centralizes T Y) ∧
-      ∀ (A : B) [MonObj A], IsCondensable k A → (∀ Y, Centralizes A Y) → FPdim A ≤ FPdim T := by
+    ∃ (T : B) (_ : MonObj T), IsConnectedEtaleAlgebraObject k T ∧ (∀ Y, Centralizes T Y) ∧
+      ∀ (A : B) [MonObj A], IsConnectedEtaleAlgebraObject k A → (∀ Y, Centralizes A Y) → FPdim A ≤ FPdim T := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := B)
   have : AdmitsFusion k (mugerCenter B).FullSubcategory :=
     IsThickMonoidal.isFusion_fullSubcategory k (mugerCenter B)
   obtain ⟨T, _, hT, hmax⟩ :=
     CatLib.TwoCategory.exists_isCondensable_maximal k (C := (mugerCenter B).FullSubcategory)
-  refine ⟨(mugerCenter B).ι.obj T, inferInstance, isCondensable_map T k (mugerCenter B).ι hT,
+  refine ⟨(mugerCenter B).ι.obj T, inferInstance, hT.map _ (mugerCenter B).fullyFaithfulι,
     mugerCenter_iff.1 T.property, fun A _ hA hAt => ?_⟩
   have hA' : mugerCenter B A := mugerCenter_iff.2 hAt
   let _ := monObjFullSubcategory (mugerCenter B) A hA'
-  have h := hmax ⟨A, hA'⟩ ⟨⟨ObjectProperty.hom_ext _ ?_⟩, ?_, ?_⟩
+  have h := hmax ⟨A, hA'⟩ ⟨⟨⟨ObjectProperty.hom_ext _ ?_⟩, ?_⟩, ?_⟩
   · rwa [FPdim_fullSubcategory k (mugerCenter B), FPdim_fullSubcategory k (mugerCenter B)] at h
-  · exact hA.1.mul_comm
-  · obtain ⟨s, h1, h2, h3⟩ := hA.2.1
-    exact ⟨ObjectProperty.homMk s, ObjectProperty.hom_ext _ h1, ObjectProperty.hom_ext _ h2,
-      ObjectProperty.hom_ext _ h3⟩
-  · exact (finrank_hom_fullSubcategory k (mugerCenter B) _ _).trans hA.2.2
+  · exact hA.1.1.mul_comm
+  · obtain ⟨s, ⟨h2, h3⟩, h1⟩ := hA.1.2
+    exact ⟨ObjectProperty.homMk s,
+      ⟨ObjectProperty.hom_ext _ h2, ObjectProperty.hom_ext _ h3⟩, ObjectProperty.hom_ext _ h1⟩
+  · exact (finrank_hom_fullSubcategory k (mugerCenter B) _ _).trans hA.2
 
 /-- A braided functor goes to a category that is not smaller than the quotient of `B` by a largest
 transparent algebra. -/
 theorem le_FPdimCat_of_transparent [CharZero k] {A : B}
-    (hmax : ∀ (A' : B) [MonObj A'], IsCondensable k A' → (∀ Y, Centralizes A' Y) →
+    (hmax : ∀ (A' : B) [MonObj A'], IsConnectedEtaleAlgebraObject k A' → (∀ Y, Centralizes A' Y) →
       FPdim A' ≤ FPdim A) {r : ℝ} (hr : fusionGlobalFPDim (C := B) k = r * FPdim A)
     {Q : Type u'} [Category.{v'} Q] [Preadditive Q] [Linear k Q] [MonoidalCategory Q]
     [BraidedCategory Q] [AdmitsFusion k Q] (F : B ⥤ Q) [F.Braided] [F.Additive] [F.Linear k] :

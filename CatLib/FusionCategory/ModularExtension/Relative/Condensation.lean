@@ -50,7 +50,7 @@ theorem map {P' : Type u₃} [Category.{v₃} P'] [Preadditive P'] [Linear ℂ P
     [BraidedCategory P'] [MonoidalPreadditive P'] [MonoidalLinear ℂ P'] [HasCoequalizers P']
     [∀ X : P', PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
     [∀ X : P', PreservesColimitsOfSize.{0, 0} (tensorRight X)] (h : IsCondensation t A j)
-    (hA : IsSeparableAlgebra A) (F : P ⥤ P') [F.Braided] [F.IsEquivalence] [F.Additive]
+    (hA : IsSeparableAlgebraObject A) (F : P ⥤ P') [F.Braided] [F.IsEquivalence] [F.Additive]
     [F.Linear ℂ] : IsCondensation (t ⋙ F) (F.obj A) j := by
   obtain ⟨H, _, _, _, _, h⟩ := h
   let _ := mapBraided F hA

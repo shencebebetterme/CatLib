@@ -80,7 +80,7 @@ isomorphisms, the algebra of internal endomorphisms is separable and idempotents
 theorem toRightModule_isEquivalence [Preadditive C] [MonoidalPreadditive C]
     [IsIdempotentComplete M] (hiso : ∀ X : C, IsIso (tau ih X m))
     (hgen : ∀ n : M, ∃ (X : C) (i : n ⟶ X ⊙ₗ m) (r : X ⊙ₗ m ⟶ n), i ≫ r = 𝟙 n)
-    (hsep : IsSeparableAlgebra (endMon ih).X) : (toRightModule ih).IsEquivalence := by
+    (hsep : IsSeparableAlgebraObject (endMon ih).X) : (toRightModule ih).IsEquivalence := by
   have := toRightMod_isEquivalence ih hiso hgen hsep
   unfold toRightModule
   infer_instance

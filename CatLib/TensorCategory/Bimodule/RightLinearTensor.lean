@@ -143,19 +143,19 @@ end Functor
 /-- A module functor from left modules over a separable algebra is the tensor product with its
 bimodule. -/
 noncomputable def tensorFunctorDataOfRightLinear (F : Mod A R.X ⥤ Mod A S.X) [F.RightLinear A]
-    (hR : CatLib.TensorCategory.IsSeparableAlgebra R.X) : TensorFunctorData (ofRightLinear F) F where
+    (hR : CatLib.IsSeparableAlgebraObject R.X) : TensorFunctorData (ofRightLinear F) F where
   π X := (actProj F X).hom
   balanced X := actProj_balanced F X
   isColimit X := Cofork.IsColimit.mk _
-    (fun c => (F.map (actModSection hR.choose hR.choose_spec.2.1 hR.choose_spec.2.2 X)).hom ≫
+    (fun c => (F.map (actModSection hR.choose hR.choose_spec.1.1.symm hR.choose_spec.1.2.symm X)).hom ≫
       (δᵣ F (regularLeft R) X.X).hom ≫ c.π)
     (fun c => by
-      let σ := actModSection hR.choose hR.choose_spec.2.1 hR.choose_spec.2.2 X
+      let σ := actModSection hR.choose hR.choose_spec.1.1.symm hR.choose_spec.1.2.symm X
       have h1 := congrArg Mod.Hom.hom (actProj_naturality F σ)
       have h2 := congrArg Mod.Hom.hom (actProj_μᵣ F (regularLeft R) X.X)
       have h3 := congrArg Mod.Hom.hom (Functor.RightLinear.μᵣ_comp_δᵣ F (regularLeft R) X.X)
       have h4 := congrArg Mod.Hom.hom
-        (actModSection_comp hR.choose hR.choose_spec.1 hR.choose_spec.2.1 hR.choose_spec.2.2 X)
+        (actModSection_comp hR.choose hR.choose_spec.2 hR.choose_spec.1.1.symm hR.choose_spec.1.2.symm X)
       have hc : (actProj F (regularLeft R)).hom ▷ X.X ≫ c.π =
           (α_ (F.obj (regularLeft R)).X R.X X.X).hom ≫
             (F.obj (regularLeft R)).X ◁ ModObj.smul (M := R.X) (X := X.X) ≫ c.π :=
@@ -173,10 +173,10 @@ noncomputable def tensorFunctorDataOfRightLinear (F : Mod A R.X ⥤ Mod A S.X) [
       erw [reassoc_of% h3, hc, Iso.inv_hom_id_assoc, ← whiskerLeft_comp_assoc, h4, whiskerLeft_id,
         Category.id_comp])
     (fun c m hm => by
-      let σ := actModSection hR.choose hR.choose_spec.2.1 hR.choose_spec.2.2 X
+      let σ := actModSection hR.choose hR.choose_spec.1.1.symm hR.choose_spec.1.2.symm X
       have h : F.map σ ≫ δᵣ F (regularLeft R) X.X ≫ actProj F X = 𝟙 _ := by
         rw [actProj, Functor.RightLinear.δᵣ_comp_μᵣ_assoc, ← F.map_comp, actModSection_comp
-          hR.choose hR.choose_spec.1 hR.choose_spec.2.1 hR.choose_spec.2.2 X, F.map_id]
+          hR.choose hR.choose_spec.2 hR.choose_spec.1.1.symm hR.choose_spec.1.2.symm X, F.map_id]
       change (actProj F X).hom ≫ m = c.π at hm
       rw [← hm]
       have h' := congrArg Mod.Hom.hom h

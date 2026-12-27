@@ -73,7 +73,7 @@ variable {B : Type u₁} [Category.{v₁} B] [Preadditive B] [Linear ℂ B] [Mon
 
 /-- The theorem for extensions of a category in the Deligne product. -/
 theorem isEquivalentExtension_freeOn (hM₁ : HasTrivialMugerCenter M₁)
-    (hM₂ : HasTrivialMugerCenter M₂) (hA : IsCondensable ℂ A) (i : canonicalAlgebra ι₁ ι₂ T ≅ A)
+    (hM₂ : HasTrivialMugerCenter M₂) (hA : IsConnectedEtaleAlgebraObject ℂ A) (i : canonicalAlgebra ι₁ ι₂ T ≅ A)
     [IsMonHom i.hom] (x₁ : RevBraided M₁ ⥤ Center F) [x₁.Braided]
     (hx₁ : IsCentralEmbedding x₁) (x₂ : M₂ ⥤ Center F) [x₂.Braided]
     (hx₂ : IsCentralEmbedding x₂) (w : RevBraided W ⥤ Center F) [w.Braided]
@@ -112,7 +112,7 @@ theorem isEquivalentExtension_freeOn (hM₁ : HasTrivialMugerCenter M₁)
 
 /-- The theorem for extensions of a category in the first factor. -/
 theorem isEquivalentExtension_fst (hM₁ : HasTrivialMugerCenter M₁)
-    (hM₂ : HasTrivialMugerCenter M₂) (hA : IsCondensable ℂ A) (i : canonicalAlgebra ι₁ ι₂ T ≅ A)
+    (hM₂ : HasTrivialMugerCenter M₂) (hA : IsConnectedEtaleAlgebraObject ℂ A) (i : canonicalAlgebra ι₁ ι₂ T ≅ A)
     [IsMonHom i.hom] (x₁ : RevBraided M₁ ⥤ Center F) [x₁.Braided]
     (hx₁ : IsCentralEmbedding x₁) (x₂ : M₂ ⥤ Center F) [x₂.Braided]
     (hx₂ : IsCentralEmbedding x₂) (w : RevBraided W ⥤ Center F) [w.Braided]
@@ -147,7 +147,7 @@ theorem isEquivalentExtension_fst (hM₁ : HasTrivialMugerCenter M₁)
 
 /-- The theorem for extensions of a category in the second factor. -/
 theorem isEquivalentExtension_snd (hM₁ : HasTrivialMugerCenter M₁)
-    (hM₂ : HasTrivialMugerCenter M₂) (hA : IsCondensable ℂ A) (i : canonicalAlgebra ι₁ ι₂ T ≅ A)
+    (hM₂ : HasTrivialMugerCenter M₂) (hA : IsConnectedEtaleAlgebraObject ℂ A) (i : canonicalAlgebra ι₁ ι₂ T ≅ A)
     [IsMonHom i.hom] (x₁ : RevBraided M₁ ⥤ Center F) [x₁.Braided]
     (hx₁ : IsCentralEmbedding x₁) (x₂ : M₂ ⥤ Center F) [x₂.Braided]
     (hx₂ : IsCentralEmbedding x₂) (w : RevBraided W ⥤ Center F) [w.Braided]

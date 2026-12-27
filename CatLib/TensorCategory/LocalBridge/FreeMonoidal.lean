@@ -37,12 +37,12 @@ variable {A : C} [MonObj A]
 
 /-- The morphism of free modules from the free module on `X` to the free module on a module
 `M` given by a morphism `g : X ⟶ M` of `C` followed by the section of the action. -/
-noncomputable def ofFreeHom (hA : IsSeparableAlgebra A) (M : LocalModules A) {X : C}
+noncomputable def ofFreeHom (hA : IsSeparableAlgebraObject A) (M : LocalModules A) {X : C}
     (g : X ⟶ M.obj.A) : (FreeMod.of X : FreeMod A) ⟶ FreeMod.of M.obj.A :=
   ⟨g ≫ sec hA M⟩
 
 /-- The morphism of `C` of `ofFreeHom hA M g` is `g` followed by the section of the action. -/
-@[simp] theorem ofFreeHom_hom (hA : IsSeparableAlgebra A) (M : LocalModules A) {X : C}
+@[simp] theorem ofFreeHom_hom (hA : IsSeparableAlgebraObject A) (M : LocalModules A) {X : C}
     (g : X ⟶ M.obj.A) : (ofFreeHom hA M g).hom = g ≫ sec hA M := rfl
 
 variable [IsCommMonObj A]
@@ -75,7 +75,7 @@ theorem comp_hom_tensorπ_act (M N : LocalModules A) {V W : FreeMod A} (ψ : V �
 /-- The tensor product of the morphisms of free modules given by `g : X ⟶ M` and
 `g' : Y ⟶ N`, followed by the projection to `M ⊗_A N` and the action, is `g ⊗ g'` followed by
 the projection. -/
-theorem tensorHom_ofFreeHom_hom_tensorπ_act (hA : IsSeparableAlgebra A) (M N : LocalModules A)
+theorem tensorHom_ofFreeHom_hom_tensorπ_act (hA : IsSeparableAlgebraObject A) (M N : LocalModules A)
     {X Y : C} (g : X ⟶ M.obj.A) (g' : Y ⟶ N.obj.A) :
     (ofFreeHom hA M g ⊗ₘ ofFreeHom hA N g').hom ≫ tensorπ M N ▷ A ≫ (M ⊗ N).obj.a =
       (g ⊗ₘ g') ≫ tensorπ M N := by
@@ -94,7 +94,7 @@ theorem tensorHom_ofFreeHom_hom_tensorπ_act (hA : IsSeparableAlgebra A) (M N : 
 
 section Monoidal
 
-variable (hA : IsSeparableAlgebra A) [(toProjMod hA).Monoidal]
+variable (hA : IsSeparableAlgebraObject A) [(toProjMod hA).Monoidal]
 
 /-- The tensor product of the morphisms from free modules given by `g : X ⟶ M` and
 `g' : Y ⟶ N`, followed by the tensorator of `toProjMod hA`, corresponds to `g ⊗ g'` followed by
@@ -133,7 +133,7 @@ theorem ε_comp_free_f :
   change (𝟙 (FreeMod.of (𝟙_ C) : FreeMod A) ≫ 𝟙 _) ≫ FreeMod.inc (ε G) = _
   rw [Category.id_comp, Category.id_comp]
 
-variable (hA : IsSeparableAlgebra A) [(toProjMod hA).Monoidal]
+variable (hA : IsSeparableAlgebraObject A) [(toProjMod hA).Monoidal]
 
 /-- **The free local modules are the free modules, monoidally.**  If the tensorators and the
 unit morphism of a monoidal structure on `toProjMod hA` correspond to the projections

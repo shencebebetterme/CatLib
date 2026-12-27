@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.Condensable
+public import CatLib.TensorCategory.Module.AlgebraTensor
 public import CatLib.TensorCategory.Deligne
 public import CatLib.TensorCategory.LocalModule.Braided
 public import CatLib.TensorCategory.ProdBraided

@@ -8,7 +8,7 @@ The algebra of internal endomorphisms of a generator is separable when the dual 
 semisimple, and connected when the generator is simple.
 -/
 public import CatLib.FusionCategory.Ostrik.Lineator
-public import CatLib.TensorCategory.SeparableAlgebra
+public import CatLib.TensorCategory.Module.AlgebraObjects
 public import Mathlib.Algebra.Module.Submodule.Defs
 public import Mathlib.Algebra.Module.TransferInstance
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
@@ -46,18 +46,16 @@ theorem exists_section_comp [IsIso (tau ih (ih m).obj m)]
     (σ : m ⟶ (ih m).obj ⊙ₗ m) (h₁ : σ ≫ (ih m).ev = 𝟙 m)
     (h₂ : (ih m).ev ≫ σ = (ih m).obj ⊴ₗ σ ≫ (αₗ (ih m).obj (ih m).obj m).inv ≫
       InternalHom.comp (ih m) (ih m) (ih m) ⊵ₗ m) :
-    ∃ s : (ih m).obj ⟶ (ih m).obj ⊗ (ih m).obj,
-      s ≫ InternalHom.comp (ih m) (ih m) (ih m) = 𝟙 (ih m).obj ∧
-      (ih m).obj ◁ s ≫ (α_ (ih m).obj (ih m).obj (ih m).obj).inv ≫
-          InternalHom.comp (ih m) (ih m) (ih m) ▷ (ih m).obj =
-        InternalHom.comp (ih m) (ih m) (ih m) ≫ s ∧
-      s ▷ (ih m).obj ≫ (α_ (ih m).obj (ih m).obj (ih m).obj).hom ≫
-          (ih m).obj ◁ InternalHom.comp (ih m) (ih m) (ih m) =
-        InternalHom.comp (ih m) (ih m) (ih m) ≫ s := by
+    IsSeparableAlgebraObject (endMon ih).X := by
   have hμ := comp_eq_tau_comp_ihomMap_ev ih (m := m)
-  refine ⟨ihomMap ih σ ≫ inv (tau ih (ih m).obj m), ?_, ?_, ?_⟩
-  · rw [hμ, Category.assoc, IsIso.inv_hom_id_assoc, ← ihomMap_comp, h₁, ihomMap_id]
-  · have hassoc : tau ih ((ih m).obj ⊗ (ih m).obj) m =
+  let s := ihomMap ih σ ≫ inv (tau ih (ih m).obj m)
+  refine ⟨s, ⟨?_, ?_⟩, ?_⟩
+  · change InternalHom.comp (ih m) (ih m) (ih m) ≫ s =
+      (ih m).obj ◁ s ≫ (α_ (ih m).obj (ih m).obj (ih m).obj).inv ≫
+        InternalHom.comp (ih m) (ih m) (ih m) ▷ (ih m).obj
+    dsimp only [s]
+    symm
+    have hassoc : tau ih ((ih m).obj ⊗ (ih m).obj) m =
         (α_ (ih m).obj (ih m).obj (ih m).obj).hom ≫ (ih m).obj ◁ tau ih (ih m).obj m ≫
           tau ih (ih m).obj ((ih m).obj ⊙ₗ m) ≫
             ihomMap ih (αₗ (ih m).obj (ih m).obj m).inv := by
@@ -74,7 +72,12 @@ theorem exists_section_comp [IsIso (tau ih (ih m).obj m)]
       whiskerLeft_inv_hom'_assoc]
     rw [tau_naturality_right_assoc, ← ihomMap_comp, ← ihomMap_comp, ← h₂, ihomMap_comp, hμ,
       Category.assoc]
-  · have hr : inv (tau ih (ih m).obj m) ▷ (ih m).obj ≫
+  · change InternalHom.comp (ih m) (ih m) (ih m) ≫ s =
+      s ▷ (ih m).obj ≫ (α_ (ih m).obj (ih m).obj (ih m).obj).hom ≫
+        (ih m).obj ◁ InternalHom.comp (ih m) (ih m) (ih m)
+    dsimp only [s]
+    symm
+    have hr : inv (tau ih (ih m).obj m) ▷ (ih m).obj ≫
         (α_ (ih m).obj (ih m).obj (ih m).obj).hom ≫ (ih m).obj ◁ ract ih m =
         ract ih ((ih m).obj ⊙ₗ m) ≫ inv (tau ih (ih m).obj m) := by
       rw [← cancel_epi (tau ih (ih m).obj m ▷ (ih m).obj), ← cancel_mono (tau ih (ih m).obj m)]
@@ -82,6 +85,9 @@ theorem exists_section_comp [IsIso (tau ih (ih m).obj m)]
       exact (tau_ract ih (ih m).obj m).symm
     change _ ▷ _ ≫ _ ≫ _ ◁ ract ih m = ract ih m ≫ _
     rw [comp_whiskerRight, Category.assoc, hr, ract_ihomMap_assoc]
+  · change s ≫ InternalHom.comp (ih m) (ih m) (ih m) = 𝟙 (ih m).obj
+    dsimp only [s]
+    rw [hμ, Category.assoc, IsIso.inv_hom_id_assoc, ← ihomMap_comp, h₁, ihomMap_id]
 
 /-- The structure isomorphism `X ⊙ₗ (Hom(m, n) ⊙ₗ m) ≅ Hom(m, X ⊙ₗ n) ⊙ₗ m` of the functor
 `n ↦ Hom(m, n) ⊙ₗ m`: the associativity constraint of the action followed by the lineator of the

@@ -9,7 +9,7 @@ public import CatLib.TensorCategory.TensorPower
 The cyclic algebra of a central trivialisation of a tensor power is separable.
 -/
 public import CatLib.TensorCategory.CyclicAlgebra
-public import CatLib.TensorCategory.SeparableAlgebra
+public import CatLib.TensorCategory.Module.AlgebraObjects
 
 @[expose] public section
 open CatLib (tensorPowerObject tensorPowerShift tensorPowerSplit)
@@ -415,9 +415,9 @@ include hφ in
 /-- The cyclic algebra of a central isomorphism `φ : z^{⊗(m+1)} ≅ 𝟙` is separable, when
 `m + 1` is invertible in the ground field. -/
 theorem isSeparableAlgebra [IsIso φ] (hl : ((m + 1 : ℕ) : k) ≠ 0) :
-    IsSeparableAlgebra (mon z m φ hφ).X :=
-  ⟨sec z m φ k, sec_mul z m φ k hφ hl, whiskerLeft_sec z m φ k hφ,
-    whiskerRight_sec z m φ k hφ⟩
+    IsSeparableAlgebraObject (mon z m φ hφ).X :=
+  ⟨sec z m φ k, ⟨(whiskerLeft_sec z m φ k hφ).symm,
+    (whiskerRight_sec z m φ k hφ).symm⟩, sec_mul z m φ k hφ hl⟩
 
 end Average
 

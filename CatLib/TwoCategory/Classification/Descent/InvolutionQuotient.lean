@@ -63,7 +63,7 @@ theorem exists_involutionMonad (h2 : (2 : k) ≠ 0) [HasFiniteBiproducts (a ⟶ 
     rw [comp_whiskerRight, Category.assoc, hμ]
     bicategory
   have : IsIso φ := inferInstanceAs (IsIso (θ ◁ (ρ_ θ).hom ≫ μ.hom))
-  obtain ⟨s, hs, hl, hr⟩ := CyclicAlgebra.isSeparableAlgebra θ 1 φ k hφ (by exact_mod_cast h2)
+  obtain ⟨s, ⟨hl, hr⟩, hs⟩ := CyclicAlgebra.isSeparableAlgebra θ 1 φ k hφ (by exact_mod_cast h2)
   let T : a ⟶ a := CyclicAlgebra.obj θ 1
   let _ : MonObj T := CyclicAlgebra.monObj θ 1 φ hφ
   let g : θ ⟶ T := CyclicAlgebra.gen θ 1 φ
@@ -76,7 +76,7 @@ theorem exists_involutionMonad (h2 : (2 : k) ≠ 0) [HasFiniteBiproducts (a ⟶ 
     Category.assoc, cancel_epi] at e₂
   let p : T ⟶ 𝟙 a := CyclicAlgebra.proj θ 1 0
   let q : T ⟶ θ ≫ 𝟙 a := CyclicAlgebra.proj θ 1 1
-  refine ⟨T, inferInstance, g, p, q ≫ (ρ_ θ).hom, ⟨s, hl.symm, hr.symm, hs⟩, e₂,
+  refine ⟨T, inferInstance, g, p, q ≫ (ρ_ θ).hom, ⟨s, hl, hr, hs⟩, e₂,
     CyclicAlgebra.incl_proj_self θ 1 0, ?_⟩
   rw [Category.assoc, e₁]
   exact (congrArg (fun t => p ≫ monadUnit T + q ≫ t) (CyclicAlgebra.pow_val θ 1 φ 1)).trans

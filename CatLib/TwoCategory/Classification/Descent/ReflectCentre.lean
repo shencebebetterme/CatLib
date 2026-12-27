@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.RetractImage
 /-
 Base changes of linear Gray monoids reflect the centre.
 -/
@@ -108,6 +109,6 @@ theorem HasBaseChanges.isEquivalence_lift [IsAlgClosed k] [CharZero k] [AdmitsMu
       (Cells.cell_endMap _ _))⟩
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := X.toGrayCat.CentralEnd)
   obtain ⟨q, hq⟩ := exists_retraction k f
-  exact J.essImage_of_retract ⟨f, q, hq⟩
+  exact CatLib.mem_essImage_of_retract (.ofFullyFaithful J) ⟨f, q, hq⟩
 
 end CatLib.HigherCategory.MultifusionClassification

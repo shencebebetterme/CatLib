@@ -3,12 +3,13 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Bimodule.Regular
 /-
 Finitely many separable algebra structures on an object of a linear monoidal category.
 -/
 public import CatLib.AlgebraicGeometry.OpenOrbits
 public import CatLib.FusionCategory.Deformation.HomPoly
-public import CatLib.TensorCategory.FullCentre.Existence
+public import CatLib.TensorCategory.Module.SeparableAlgebra
 
 @[expose] public section
 /-!
@@ -40,29 +41,17 @@ section Cohomology
 
 variable [Preadditive C] [MonoidalPreadditive C] [MonObj X]
 
-omit [Preadditive C] [MonoidalPreadditive C] in
-/-- The value at the unit of a bimodule section of the multiplication commutes with the algebra. -/
-theorem casimir {s : X ⟶ X ⊗ X}
-    (hl : X ◁ s ≫ (α_ X X X).inv ≫ μ[X] ▷ X = μ[X] ≫ s)
-    (hr : s ▷ X ≫ (α_ X X X).hom ≫ X ◁ μ[X] = μ[X] ≫ s) :
-    X ◁ (η[X] ≫ s) ≫ (α_ X X X).inv ≫ μ[X] ▷ X = (ρ_ X).hom ≫ s ∧
-      (η[X] ≫ s) ▷ X ≫ (α_ X X X).hom ≫ X ◁ μ[X] = (λ_ X).hom ≫ s := by
-  constructor
-  · rw [MonoidalCategory.whiskerLeft_comp_assoc, hl, MonObj.mul_one_assoc]
-  · rw [comp_whiskerRight_assoc, hr, MonObj.one_mul_assoc]
-
 /-- **A separable algebra has no infinitesimal deformations.** A first-order change `a` of the
 multiplication and `b` of the unit satisfying the linearised associativity and left unit laws is
 the first-order transport of the algebra by an endomorphism. -/
-theorem exists_end_of_linearised (h : IsSeparableAlgebra X) (a : X ⊗ X ⟶ X) (b : 𝟙_ C ⟶ X)
+theorem exists_end_of_linearised (h : IsSeparableAlgebraObject X) (a : X ⊗ X ⟶ X) (b : 𝟙_ C ⟶ X)
     (hassoc : a ▷ X ≫ μ[X] + μ[X] ▷ X ≫ a =
       (α_ X X X).hom ≫ X ◁ a ≫ μ[X] + (α_ X X X).hom ≫ X ◁ μ[X] ≫ a)
     (hunit : b ▷ X ≫ μ[X] + η[X] ▷ X ≫ a = 0) :
     ∃ h : X ⟶ X, a = μ[X] ≫ h - (h ▷ X ≫ μ[X] + X ◁ h ≫ μ[X]) ∧ b = η[X] ≫ h := by
-  obtain ⟨s, hs, hl, hr⟩ := h
+  obtain ⟨s, ⟨hl, hr⟩, hs⟩ := h
   let c : 𝟙_ C ⟶ X ⊗ X := η[X] ≫ s
   have hc : c ≫ μ[X] = η[X] := by simp only [c, Category.assoc, hs, Category.comp_id]
-  obtain ⟨hcl, hcr⟩ := casimir hl hr
   let f : X ⟶ X := (λ_ X).inv ≫ c ▷ X ≫ (α_ X X X).hom ≫ X ◁ a ≫ μ[X]
   let P : X ⊗ X ⟶ X ⊗ ((X ⊗ X) ⊗ X) :=
     (λ_ (X ⊗ X)).inv ≫ c ▷ (X ⊗ X) ≫ (α_ X X (X ⊗ X)).hom ≫ X ◁ (α_ X X X).inv
@@ -81,7 +70,7 @@ theorem exists_end_of_linearised (h : IsSeparableAlgebra X) (a : X ⊗ X ⟶ X) 
             X ◁ a ≫ μ[X] := by
           rw [whisker_exchange]
           monoidal
-      _ = _ := by rw [hcl, Iso.inv_hom_id_assoc]
+      _ = _ := by rw [Bimod.whiskerLeft_unit_section_mul s hl.symm]
   have h2 : P ≫ X ◁ (μ[X] ▷ X ≫ a) ≫ μ[X] = X ◁ f ≫ μ[X] := by
     rw [hf]
     calc P ≫ X ◁ (μ[X] ▷ X ≫ a) ≫ μ[X]
@@ -89,7 +78,7 @@ theorem exists_end_of_linearised (h : IsSeparableAlgebra X) (a : X ⊗ X ⟶ X) 
             X ◁ a ≫ μ[X] := by
           simp only [P]
           monoidal
-      _ = _ := by rw [hcr, Iso.inv_hom_id_assoc]
+      _ = _ := by rw [Bimod.unit_section_whiskerRight_mul s hr.symm]
   have hP : ∀ g : X ⊗ (X ⊗ X) ⟶ X, P ≫ X ◁ ((α_ X X X).hom ≫ g) =
       (λ_ (X ⊗ X)).inv ≫ c ▷ (X ⊗ X) ≫ (α_ X X (X ⊗ X)).hom ≫ X ◁ g := fun g => by
     simp only [P, MonoidalCategory.whiskerLeft_comp]
@@ -151,7 +140,7 @@ variable {X}
 
 /-- A pair is a separable algebra structure. -/
 def IsSeparableStructure (x : Structure X) : Prop :=
-  ∃ R : MonObj X, R.mul = x.1 ∧ R.one = x.2 ∧ @IsSeparableAlgebra C _ _ X R
+  ∃ R : MonObj X, R.mul = x.1 ∧ R.one = x.2 ∧ @IsSeparableAlgebraObject C _ _ X R
 
 /-- The transport of a pair by an endomorphism `u` with inverse `v`. -/
 def transport (x : End X × End X × Structure X) : Structure X :=
@@ -180,7 +169,7 @@ theorem isSeparableStructure_transport (u : (End X)ˣ) {x : Structure X}
   · simp only [MonObj.ofIso_mul, transport, ← h1, isoOfUnit, MonoidalCategory.tensorHom_def]
   · simp only [MonObj.ofIso_one, transport, ← h2, isoOfUnit]
   · let e := isoOfUnit u
-    exact @FullCentre.isSeparableAlgebra_of_iso C _ _ X X R (MonObj.ofIso e) e (isMonHom_ofIso e) h3
+    exact @IsSeparableAlgebraObject.of_iso C _ _ X R X (MonObj.ofIso e) e (isMonHom_ofIso e) h3
 
 variable [Preadditive C]
 
@@ -264,7 +253,7 @@ theorem exists_hasPolyDeriv_transport (x : Structure X) :
 /-- **Separable algebras are rigid.** Over an algebraically closed field an object carries only
 finitely many separable algebra structures up to isomorphism. -/
 theorem exists_finite_separable_algebras [IsAlgClosed k] (X : C) :
-    ∃ (n : ℕ) (R : Fin n → Mon C), ∀ Q : Mon C, IsSeparableAlgebra Q.X → Nonempty (Q.X ≅ X) →
+    ∃ (n : ℕ) (R : Fin n → Mon C), ∀ Q : Mon C, IsSeparableAlgebraObject Q.X → Nonempty (Q.X ≅ X) →
       ∃ i, Nonempty (Q ≅ R i) := by
   have : Module.Finite k (End X) := Module.Finite.equiv (End.linearEquiv (R := k) (X := X)).symm
   choose dp hdp hker using exists_hasPolyDeriv_defect k (X := X)
@@ -289,8 +278,8 @@ theorem exists_finite_separable_algebras [IsAlgClosed k] (X : C) :
   refine ⟨s.card, fun i => @Mon.mk C _ _ X (R (s.equivFin.symm i)), ?_⟩
   intro Q hQ ⟨φ⟩
   let _ : MonObj X := MonObj.ofIso φ
-  have hQ' : IsSeparableAlgebra X :=
-    @FullCentre.isSeparableAlgebra_of_iso C _ _ Q.X X Q.mon (MonObj.ofIso φ) φ (isMonHom_ofIso φ) hQ
+  have hQ' : IsSeparableAlgebraObject X :=
+    @IsSeparableAlgebraObject.of_iso C _ _ Q.X Q.mon X (MonObj.ofIso φ) φ (isMonHom_ofIso φ) hQ
   obtain ⟨y, hy, u, hu⟩ := hs (μ[X], η[X]) ⟨inferInstance, rfl, rfl, hQ'⟩
   refine ⟨s.equivFin ⟨y, hy⟩, ?_⟩
   let e : X ≅ X := isoOfUnit u

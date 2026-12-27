@@ -16,7 +16,7 @@ public import CatLib.TensorCategory.CentralMod.Connected
 public import CatLib.TensorCategory.ComponentCenter
 public import CatLib.TensorCategory.CyclicAlgebraComm
 public import CatLib.TensorCategory.CyclicAlgebraSeparable
-public import CatLib.TensorCategory.GroupTheoretical.CentralAlgebra
+public import CatLib.TensorCategory.Module.SeparableFunctor
 public import CatLib.CategoryTheory.Monoidal.InvertibleEquivalence
 public import CatLib.FusionCategory.Pointed.Braided.SelfBraiding
 public import CatLib.TensorCategory.UnitComponentFamily
@@ -55,8 +55,8 @@ include k in
 /-- In a completely anisotropic symmetric fusion category a commutative separable algebra
 receives no morphism from a simple object other than the unit object. -/
 theorem hom_eq_zero_of_symmetric_of_anisotropic (hsym : ∀ X Y : S, Centralizes X Y)
-    (hA : ∀ (E : S) [MonObj E], IsCondensable k E → Nonempty (E ≅ 𝟙_ S))
-    (A : S) [MonObj A] [IsCommMonObj A] (hsep : IsSeparableAlgebra A) (x : S) [Simple x]
+    (hA : ∀ (E : S) [MonObj E], IsConnectedEtaleAlgebraObject k E → Nonempty (E ≅ 𝟙_ S))
+    (A : S) [MonObj A] [IsCommMonObj A] (hsep : IsSeparableAlgebraObject A) (x : S) [Simple x]
     (hx : ¬ Nonempty (x ≅ 𝟙_ S)) (f : x ⟶ A) : f = 0 := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := S)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := S)
@@ -69,7 +69,7 @@ theorem hom_eq_zero_of_symmetric_of_anisotropic (hsym : ∀ X Y : S, Centralizes
     (hsym y A).map _
   have hM : AdmitsMultifusion k (ProjMod L.1) :=
     CentralMod.isMultifusion L k
-      (CentralMod.forget_isSeparableAlgebra L (GroupTheoretical.isSeparableAlgebra_obj _ A hsep))
+      (IsSeparableAlgebraObject.map (Center.forget S) L (hsep.map (Center.ofBraided S) A))
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (ProjMod L.1))
   obtain ⟨n, c, -, hsum, -⟩ :=
     exists_fin_unitComponent k (C := ProjMod L.1)
@@ -112,7 +112,7 @@ include k in
 sum of the `X* ⊗ X` over the simple objects `X` is a commutative separable algebra, so each
 `X* ⊗ X` is a multiple of the unit object. -/
 theorem isInvertible_of_symmetric_of_anisotropic (hsym : ∀ X Y : S, Centralizes X Y)
-    (hA : ∀ (E : S) [MonObj E], IsCondensable k E → Nonempty (E ≅ 𝟙_ S))
+    (hA : ∀ (E : S) [MonObj E], IsConnectedEtaleAlgebraObject k E → Nonempty (E ≅ 𝟙_ S))
     (x : S) [Simple x] : CatLib.IsTensorInvertible x := by
   classical
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := S)
@@ -142,7 +142,7 @@ theorem isInvertible_of_symmetric_of_anisotropic (hsym : ∀ X Y : S, Centralize
     exact tensorμ_braiding a b a' b'
   have hunit : Function.Bijective (algebraMap k (End (𝟙_ S))) := AdmitsTensor.unit_scalars
   have hsimple : Simple (𝟙_ S) := AdmitsTensor.simple_unit k S
-  have hsep : IsSeparableAlgebra L := by
+  have hsep : IsSeparableAlgebraObject L := by
     let ψ : ∀ a : SimpleClass S, a.rep ≅ ((a.repᘁ : S)ᘁ : S) := fun a =>
       (nonempty_iso_rightDual_rightDual k a.rep).some
     refine CanonicalAlgebra.isSeparableAlgebra X' hE hss
@@ -197,7 +197,7 @@ include k in
 trivially with itself is the unit object: otherwise its powers make a commutative separable
 algebra. -/
 theorem nonempty_iso_unit_of_braiding_eq_id (hsym : ∀ X Y : S, Centralizes X Y)
-    (hA : ∀ (E : S) [MonObj E], IsCondensable k E → Nonempty (E ≅ 𝟙_ S))
+    (hA : ∀ (E : S) [MonObj E], IsConnectedEtaleAlgebraObject k E → Nonempty (E ≅ 𝟙_ S))
     {z : S} (hz : CatLib.IsTensorInvertible z) (hβ : (β_ z z).hom = 𝟙 (z ⊗ z)) :
     Nonempty (z ≅ 𝟙_ S) := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := S)
@@ -228,7 +228,7 @@ include k in
 /-- **A completely anisotropic symmetric fusion category is `Vec` or `sVec`**: any two simple
 objects other than the unit object are isomorphic. -/
 theorem nonempty_iso_of_symmetric_of_anisotropic (hsym : ∀ X Y : S, Centralizes X Y)
-    (hA : ∀ (E : S) [MonObj E], IsCondensable k E → Nonempty (E ≅ 𝟙_ S))
+    (hA : ∀ (E : S) [MonObj E], IsConnectedEtaleAlgebraObject k E → Nonempty (E ≅ 𝟙_ S))
     (x y : S) [Simple x] [Simple y] (hx : ¬ Nonempty (x ≅ 𝟙_ S))
     (hy : ¬ Nonempty (y ≅ 𝟙_ S)) : Nonempty (x ≅ y) := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := S)

@@ -123,7 +123,7 @@ variable [IsCommMonObj A]
 separable algebra `A`, the retract `(toProjMod hA).obj N` of the free module on `N` has the
 half-braiding given by the inverse braidings `(β_ W N)⁻¹` of `C`, cut down by the
 idempotents. -/
-noncomputable def projectiveHalfBraiding (hA : IsSeparableAlgebra A) (N : LocalModules A) :
+noncomputable def projectiveHalfBraiding (hA : IsSeparableAlgebraObject A) (N : LocalModules A) :
     HalfBraiding ((toProjMod hA).obj N) :=
   Karoubi.halfBraidingOfIdem (toProjModObj hA N)
     (fun W => (FreeMod.incIso (β_ W.obj N.obj.A)).symm)
@@ -134,7 +134,7 @@ noncomputable def projectiveHalfBraiding (hA : IsSeparableAlgebra A) (N : LocalM
 
 /-- The half-braiding of a local module `N` at a retract `(W, p)` of a free module: the inverse
 braiding `(β_ W N)⁻¹` of `C` cut down by the idempotents of `N` and of `(W, p)`. -/
-theorem projectiveHalfBraiding_β_hom_f (hA : IsSeparableAlgebra A) (N : LocalModules A) (U : ProjMod A) :
+theorem projectiveHalfBraiding_β_hom_f (hA : IsSeparableAlgebraObject A) (N : LocalModules A) (U : ProjMod A) :
     ((projectiveHalfBraiding hA N).β U).hom.f =
       (idem hA N ⊗ₘ U.p) ≫ FreeMod.inc (β_ U.X.obj N.obj.A).inv := by
   rw [tensorHom_def', Category.assoc]
@@ -143,7 +143,7 @@ theorem projectiveHalfBraiding_β_hom_f (hA : IsSeparableAlgebra A) (N : LocalMo
 /-- **A local module centralizes the free modules.**  The retract of the free module on a
 local module `N`, with the half-braiding of `N`, is an object of the Drinfeld centre of the
 retracts of free modules that centralizes the image of the central functor. -/
-theorem centralizer_mk (hA : IsSeparableAlgebra A) (N : LocalModules A) :
+theorem centralizer_mk (hA : IsSeparableAlgebraObject A) (N : LocalModules A) :
     braidedCentralizer (ProjMod.central A).essImage
       (Sigma.mk ((toProjMod hA).obj N) (projectiveHalfBraiding hA N)) := by
   apply (Center.centralizer_essImage_iff (ProjMod.central A)

@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Module.SeparableAlgebra
 /-
 Finitely many simple objects reached from one object.
 -/
@@ -44,7 +45,7 @@ include hB
 /-- Two objects that split one separable algebra through adjunctions with split counits are
 equivalent. -/
 theorem nonempty_equivalence_of_monadSplitting {a b b' : B} {R : Mon (EndCat a)}
-    (hR : CatLib.TensorCategory.IsSeparableAlgebra R.X) {l : a ⟶ b} {r : b ⟶ a} {l' : a ⟶ b'} {r' : b' ⟶ a}
+    (hR : CatLib.IsSeparableAlgebraObject R.X) {l : a ⟶ b} {r : b ⟶ a} {l' : a ⟶ b'} {r' : b' ⟶ a}
     (S : letI := monadOfAlgebra R; MonadSplitting R.X.hom l r)
     (S' : letI := monadOfAlgebra R; MonadSplitting R.X.hom l' r')
     {sec : 𝟙 b ⟶ r ≫ l} {sec' : 𝟙 b' ⟶ r' ≫ l'}
@@ -109,7 +110,7 @@ theorem exists_monadSplitting_of_simple (hadj : ∀ {a b : B} (f : a ⟶ b), Has
     ∃ (n : ℕ) (R : Fin n → Mon (EndCat a)), ∀ b : B, Simple (𝟙 b) →
       (∃ f : a ⟶ b, ¬ IsZero f) → ∃ (i : Fin n) (l : a ⟶ b) (r : b ⟶ a),
         letI := monadOfAlgebra (R i)
-        CatLib.TensorCategory.IsSeparableAlgebra (R i).X ∧ ∃ (S : MonadSplitting (R i).X.hom l r)
+        CatLib.IsSeparableAlgebraObject (R i).X ∧ ∃ (S : MonadSplitting (R i).X.hom l r)
           (sec : 𝟙 b ⟶ r ≫ l), sec ≫ S.adj.counit = 𝟙 (𝟙 b) := by
   classical
   have := (hB a a).1
@@ -180,13 +181,13 @@ theorem exists_monadSplitting_of_simple (hadj : ∀ {a b : B} (f : a ⟶ b), Has
   dsimp only
   suffices key : ∀ q, q = (⟨⟨m', idx⟩, i⟩ : Σ p, Fin (n p)) →
       letI := monadOfAlgebra (R q.1 q.2)
-      CatLib.TensorCategory.IsSeparableAlgebra (R q.1 q.2).X ∧
+      CatLib.IsSeparableAlgebraObject (R q.1 q.2).X ∧
         ∃ (S : MonadSplitting (R q.1 q.2).X.hom l r) (sec : 𝟙 b ⟶ r ≫ l),
           sec ≫ S.adj.counit = 𝟙 (𝟙 b) from key _ (Equiv.symm_apply_apply e _)
   rintro q rfl
   obtain ⟨T, hT⟩ := exists_monadSplitting_of_iso adj φ
-  exact ⟨@CatLib.TensorCategory.FullCentre.isSeparableAlgebra_of_iso (EndCat a) _ _
-    (adjunctionAlgebra adj).X _ (adjunctionAlgebra adj).mon (R _ _).mon
+  exact ⟨@CatLib.IsSeparableAlgebraObject.of_iso (EndCat a) _ _
+    (adjunctionAlgebra adj).X (adjunctionAlgebra adj).mon _ (R _ _).mon
     ((Mon.forget (EndCat a)).mapIso φ) φ.hom.isMonHom_hom hsep, T, sec, by rw [hT]; exact hsec⟩
 
 /-- **Finitely many simple objects.** If every simple object receives a non-zero 1-morphism from

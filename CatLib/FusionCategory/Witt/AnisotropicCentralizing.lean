@@ -34,7 +34,7 @@ include k in
 full. -/
 theorem full_central_of_anisotropic (i : C ⥤ Center A) [i.Braided] [i.Additive]
     [i.Linear k]
-    (hC : ∀ (E : C) [MonObj E], IsCondensable k E → Nonempty (E ≅ 𝟙_ C)) :
+    (hC : ∀ (E : C) [MonObj E], IsConnectedEtaleAlgebraObject k E → Nonempty (E ≅ 𝟙_ C)) :
     (i ⋙ Center.forget A).Full := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
   obtain ⟨E, _, hE, hdim⟩ := exists_condensable_of_central k i

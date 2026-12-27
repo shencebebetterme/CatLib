@@ -153,7 +153,7 @@ functor with underlying functor `F : P ⥤ M`, and `e : F A ⟶ 𝟙` a morphism
 condensable algebra `A`. If every morphism `F X ⟶ 𝟙` factors through `e` by a morphism `X ⟶ A`, and
 the dimension of `M` is at most that of the category of `A`-modules, then the modules over `A` are
 monoidally equivalent to `M`, the free module on `V` corresponding to `F V`. -/
-theorem exists_equivalence_of_central (hA : IsCondensable k A) (G : P ⥤ Center M)
+theorem exists_equivalence_of_central (hA : IsConnectedEtaleAlgebraObject k A) (G : P ⥤ Center M)
     [G.Braided] [(G ⋙ Center.forget M).Additive]
     [(G ⋙ Center.forget M).Linear k]
     (e : (G ⋙ Center.forget M).obj A ⟶ 𝟙_ M)
@@ -210,7 +210,7 @@ theorem exists_equivalence_of_central (hA : IsCondensable k A) (G : P ⥤ Center
     refine essSurj_of_FPdimCat_le k (H ⋙ q.inverse) ?_
     have h0 : 0 < FPdim A := zero_lt_one.trans_le (FrobeniusPerron.one_le_FPdim k A fun h => by
       have h1 : Subsingleton (𝟙_ P ⟶ A) := ⟨fun f g => h.eq_of_tgt f g⟩
-      exact zero_ne_one ((Module.finrank_zero_of_subsingleton (R := k)).symm.trans hA.2.2))
+      exact zero_ne_one ((Module.finrank_zero_of_subsingleton (R := k)).symm.trans hA.2))
     refine le_of_mul_le_mul_right ?_ h0
     rwa [ProjMod.FPdimCat_mul_FPdim k]
   have := isMonoidal_inverseMonoidal q

@@ -41,7 +41,7 @@ to `N ⊗ a`, on which `R` acts on the factor `N`.
 See more: douglas-reutter-fusion-2-categories-4-manifolds p.25
 Convention: separability is the property that some bimodule section of the multiplication exists; it and the multifusion hypothesis on `A` enter only the proofs of finiteness and semisimplicity, not the data. -/
 @[reducible]
-noncomputable def leftModules (R : Mon A) (hR : CatLib.TensorCategory.IsSeparableAlgebra R.X) :
+noncomputable def leftModules (R : Mon A) (hR : CatLib.IsSeparableAlgebraObject R.X) :
     SemisimpleModuleCat.{v, max u v} k A where
   carrier := Mod A R.X
   isFiniteAbelian := Bimod.isFiniteAbelian_leftMod k hR

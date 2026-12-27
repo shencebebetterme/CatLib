@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Module.SeparableFunctor
 /-
 Ostrik's theorem for right module categories over multifusion categories.
 -/
@@ -37,34 +38,17 @@ section Translation
 
 variable {A : Type u} [Category.{v} A] [MonoidalCategory A]
 
-/-- An algebra of the monoidal opposite as an algebra: the opposite order of the factors. -/
-def unmopAlgebra (R : Mon Aᴹᵒᵖ) : Mon A where
-  X := unmop R.X
-  mon :=
-    { one := η[R.X].unmop
-      mul := μ[R.X].unmop
-      one_mul := congrArg Quiver.Hom.unmop (MonObj.mul_one R.X)
-      mul_one := congrArg Quiver.Hom.unmop (MonObj.one_mul R.X)
-      mul_assoc := (Iso.inv_comp_eq _).1 (congrArg Quiver.Hom.unmop (MonObj.mul_assoc R.X)).symm }
-
-/-- The algebra is separable when the one in the monoidal opposite is. -/
-theorem isSeparableAlgebra_unmopAlgebra {R : Mon Aᴹᵒᵖ} (h : IsSeparableAlgebra R.X) :
-    IsSeparableAlgebra (unmopAlgebra R).X := by
-  obtain ⟨s, hs, hl, hr⟩ := h
-  exact ⟨s.unmop, congrArg Quiver.Hom.unmop hs, congrArg Quiver.Hom.unmop hr,
-    congrArg Quiver.Hom.unmop hl⟩
-
 /-- A right module in the monoidal opposite as a left module. -/
 @[reducible]
-def leftModOfRightModMop (R : Mon Aᴹᵒᵖ) (N : RightModules R.X) : Mod A (unmopAlgebra R).X :=
-  letI : ModObj (unmopAlgebra R).X (unmop N.A) :=
+def leftModOfRightModMop (R : Mon Aᴹᵒᵖ) (N : RightModules R.X) : Mod A (unmop R.X) :=
+  letI : ModObj (unmop R.X) (unmop N.A) :=
     { smul := N.a.unmop
       one_smul := congrArg Quiver.Hom.unmop N.action.unit
       mul_smul := congrArg Quiver.Hom.unmop N.action.assoc }
   ⟨unmop N.A⟩
 
 /-- Right modules in the monoidal opposite as left modules. -/
-def rightModMopToLeftMod (R : Mon Aᴹᵒᵖ) : RightModules R.X ⥤ Mod A (unmopAlgebra R).X where
+def rightModMopToLeftMod (R : Mon Aᴹᵒᵖ) : RightModules R.X ⥤ Mod A (unmop R.X) where
   obj N := leftModOfRightModMop R N
   map f := Mod.Hom.mk' f.f.unmop (congrArg Quiver.Hom.unmop f.h.symm)
   map_id _ := Mod.hom_ext _ _ rfl
@@ -78,9 +62,9 @@ theorem rightModMopToLeftMod_isEquivalence (R : Mon Aᴹᵒᵖ) :
     Mod.hom_ext _ _ rfl⟩⟩
   essSurj := ⟨fun Y =>
     ⟨RightModules.ofAction (X := mop Y.X) {
-       act := (ModObj.smul (M := (unmopAlgebra R).X) (X := Y.X)).mop
-       unit := Quiver.Hom.unmop_inj (ModObj.one_smul_self (unmopAlgebra R).X Y.X)
-       assoc := Quiver.Hom.unmop_inj (ModObj.mul_smul_self (unmopAlgebra R).X Y.X) },
+       act := (ModObj.smul (M := (unmop R.X)) (X := Y.X)).mop
+       unit := Quiver.Hom.unmop_inj (ModObj.one_smul_self (unmop R.X) Y.X)
+       assoc := Quiver.Hom.unmop_inj (ModObj.mul_smul_self (unmop R.X) Y.X) },
       ⟨Iso.refl _⟩⟩⟩
 
 attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
@@ -141,7 +125,7 @@ attribute [local instance] mopPreadditiveStructure mopLinearStructure
 semisimple one in characteristic `0` is, as a linear module category, the category of left
 modules of a separable algebra. -/
 theorem exists_isSeparableAlgebra_leftMod_equivalence [AdmitsFiniteAbelian k M] [HasSimpleBiproducts M] :
-    ∃ R : Mon A, IsSeparableAlgebra R.X ∧
+    ∃ R : Mon A, IsSeparableAlgebraObject R.X ∧
       ∃ (F : M ⥤ Mod A R.X) (_ : F.RightLinear A), F.Additive ∧
         (∀ {X Y : M} (f : X ⟶ Y) (r : k), F.map (r • f) = r • F.map f) ∧ F.IsEquivalence := by
   have := unmopFunctor_additive A
@@ -155,7 +139,7 @@ theorem exists_isSeparableAlgebra_leftMod_equivalence [AdmitsFiniteAbelian k M] 
   let _ := rightModMopToLeftModLeftLinear R
   let _ : (F ⋙ rightModMopToLeftMod R).LeftLinear Aᴹᵒᵖ := inferInstance
   have := rightModMopToLeftMod_isEquivalence R
-  refine ⟨unmopAlgebra R, isSeparableAlgebra_unmopAlgebra hR, F ⋙ rightModMopToLeftMod R,
+  refine ⟨Mon.mk (unmop R.X), hR.unmop R.X, F ⋙ rightModMopToLeftMod R,
     rightLinearOfMop _, ⟨fun {X Y f g} => ?_⟩, fun {X Y} f r => ?_, inferInstance⟩
   · refine Mod.hom_ext _ _ ?_
     change (F.map (f + g)).f.unmop = (F.map f).f.unmop + (F.map g).f.unmop

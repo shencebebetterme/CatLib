@@ -51,6 +51,7 @@ variable {E : Type u₀} [Category.{v} E] [Preadditive E] [Linear ℂ E] [Monoid
   [∀ X : R, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 
 open scoped Obj in
+omit [AdmitsFusion ℂ M] [AdmitsFusion ℂ N] [AdmitsFusion ℂ Q] in
 /-- Let `Z` be a relative product of `M` and `N`, and let `F : M ⥤ R`, `G : N ⥤ R` and `L : Q ⥤ R`
 be braided functors whose images centralize each other, where `R` has the dimension of the Deligne
 product of `M`, `N` and `Q`.  Then the category of local modules over the gluing algebra `A` of `F`
@@ -82,12 +83,12 @@ theorem exists_localMod (hR : HasTrivialMugerCenter R) {η : E ⥤ C} [η.Braide
   have hs' (y : Q) : Centralizes (L.obj y) (Φ.obj A) := (hs y A).symm
   let _ : RigidCategory P := AdmitsMultitensor.rigidCategory ℂ P
   have hPm : HasTrivialMugerCenter P := hasTrivialMugerCenter_of_isDeligneProduct hT hb hM hN
-  have := LocalModules.isFusion_of_isNondegenerate ℂ hPm hA
-  have := LocalModules.isFusion_of_isNondegenerate ℂ hR (isCondensable_obj hPm Φ hA)
+  have := LocalModules.admitsFusion ℂ hA
+  have := LocalModules.admitsFusion ℂ (isCondensable_obj hPm Φ hA)
   have hZ : IsBraidedEquivalent ℂ Z (LocalModules A) :=
     ⟨H, inferInstance, IsFaithfulExactLinear.of_isEquivalence H, inferInstance⟩
   let K := CatLib.LocalModules.map Φ A
-  let _ : K.Braided := CatLib.LocalModules.mapBraided Φ hA.2.1
+  let _ : K.Braided := CatLib.LocalModules.mapBraided Φ hA.1.2
   let _ := Functor.constUnitMonoidalB C (D := N)
   let _ := Functor.constUnitMonoidalB D (D := M)
   have h5 : IsFreeOn (Functor.prod' ι ((Functor.const C).obj (𝟙_ N)) ⋙ T) A (j ⋙ H) :=
@@ -119,8 +120,8 @@ theorem exists_localMod (hR : HasTrivialMugerCenter R) {η : E ⥤ C} [η.Braide
     inferInstance, inferInstance, inferInstance, H ⋙ K, inferInstance, inferInstance, inferInstance,
     freeOn L _ hs', inferInstance, inferInstance, inferInstance, ?_,
     fun X Y => ((centralizes_free_iff (hs' Y) _).mpr (hs Y _).symm).symm, .free hs',
-    ((h6.map hA.2.1 Φ).of_iso_left f').of_iso_right (Functor.associator j H K),
-    ((h7.map hA.2.1 Φ).of_iso_left g').of_iso_right (Functor.associator l H K),
+    ((h6.map hA.1.2 Φ).of_iso_left f').of_iso_right (Functor.associator j H K),
+    ((h7.map hA.1.2 Φ).of_iso_left g').of_iso_right (Functor.associator l H K),
     (isGlue_of_isGluingAlgebra (η ⋙ ι) (θ ⋙ κ) T hT hg).map Φ e₂
       (CanonicalAlgebra.isBilinear_pairFunctor (η ⋙ ι) (θ ⋙ κ) hT) (isBilinear_prod_tensor _ _)⟩
   rw [FPdimCat_eq_of_isTensorEquivalent ℂ hZ.isTensorEquivalent]

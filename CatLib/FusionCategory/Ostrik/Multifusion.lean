@@ -126,7 +126,7 @@ multifusion category in characteristic `0` form a separable algebra. -/
 theorem isSeparableAlgebra_endMon_of_isMultifusion [AdmitsLocallyFinite k M] [HasSimpleBiproducts M] {m : M}
     (ih : ∀ n : M, InternalHom C m n)
     (hgen : ∀ n : M, ∃ (X : C) (i : n ⟶ X ⊙ₗ m) (r : X ⊙ₗ m ⟶ n), i ≫ r = 𝟙 n) :
-    IsSeparableAlgebra (endMon ih).X := by
+    IsSeparableAlgebraObject (endMon ih).X := by
   obtain ⟨rig⟩ := (inferInstance : AdmitsMultitensor k C).rigid
   obtain ⟨D, hD⟩ := exists_averagingDatum_of_isMultifusion k C
   obtain ⟨q, hqn, hq⟩ := exists_natural_section_ev k ih hgen
@@ -139,7 +139,7 @@ characteristic `0`, not necessarily indecomposable, is equivalent, as a linear m
 to the category of right modules of a separable algebra. -/
 theorem exists_isSeparableAlgebra_rightMod_equivalence_of_isMultifusion [MonoidalLinear k C]
     [AdmitsFiniteAbelian k M] [HasSimpleBiproducts M] :
-    ∃ A : Mon C, IsSeparableAlgebra A.X ∧
+    ∃ A : Mon C, IsSeparableAlgebraObject A.X ∧
       ∃ (F : M ⥤ CatLib.RightModules A.X) (_ : F.LeftLinear C) (_ : F.Additive),
         F.Linear k ∧ F.IsEquivalence := by
   obtain ⟨m, hgen⟩ := exists_generator_of_isFiniteAbelian k (C := C) (M := M)

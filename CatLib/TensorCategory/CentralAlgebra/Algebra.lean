@@ -67,7 +67,7 @@ theorem exists_separableAlgebra_of_surjective [CharZero k]
     ∃ (A : C) (_ : MonObj A) (e : F.obj A ⟶ 𝟙_ D),
       (∀ X : C, Function.Bijective fun g : X ⟶ A => F.map g ≫ e) ∧
         F.map μ[A] ≫ e = δ F A A ≫ (e ⊗ₘ e) ≫ (λ_ (𝟙_ D)).hom ∧
-        F.map η[A] ≫ e = Functor.OplaxMonoidal.η F ∧ IsSeparableAlgebra A := by
+        F.map η[A] ≫ e = Functor.OplaxMonoidal.η F ∧ IsSeparableAlgebraObject A := by
   have hreg : ActionLinear k D D :=
     { add_actionHomLeft := fun f g m => MonoidalPreadditive.add_whiskerRight f g
       actionHomRight_add := fun c _ _ f g => MonoidalPreadditive.whiskerLeft_add f g

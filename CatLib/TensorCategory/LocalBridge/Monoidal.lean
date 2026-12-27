@@ -48,7 +48,7 @@ variable {A : C} [MonObj A]
 /-- The action of `A` on a module `M`, as a morphism of free modules, followed by the
 idempotent of `M`, is the action of `A` on the free module on `M` followed by the
 idempotent: the section of the action is a morphism of modules. -/
-theorem inc_act_comp_idem (hA : IsSeparableAlgebra A) (M : LocalModules A) :
+theorem inc_act_comp_idem (hA : IsSeparableAlgebraObject A) (M : LocalModules A) :
     (FreeMod.inc M.obj.a : (FreeMod.of (M.obj.A ⊗ A) : FreeMod A) ⟶ FreeMod.of M.obj.A) ≫ idem hA M =
       FreeMod.counit A M.obj.A ≫ idem hA M := by
   ext
@@ -56,30 +56,30 @@ theorem inc_act_comp_idem (hA : IsSeparableAlgebra A) (M : LocalModules A) :
   exact act_sec hA M
 
 /-- The idempotent of a module `M` acts trivially on the morphisms of modules out of `M`. -/
-theorem pull_idem (hA : IsSeparableAlgebra A) {M K : LocalModules A} (f : M ⟶ K) :
+theorem pull_idem (hA : IsSeparableAlgebraObject A) {M K : LocalModules A} (f : M ⟶ K) :
     pull K (idem hA M) f.hom.f = f.hom.f := by
   rw [pull_def, idem_hom, ← (hom_comm f), sec_act_assoc]
 
 /-- The idempotent of a module `M` acts trivially on the identity of `M`. -/
-theorem pull_idem_id (hA : IsSeparableAlgebra A) (M : LocalModules A) :
+theorem pull_idem_id (hA : IsSeparableAlgebraObject A) (M : LocalModules A) :
     pull M (idem hA M) (𝟙 M.obj.A) = 𝟙 M.obj.A :=
   pull_idem hA (𝟙 M)
 
 /-- The morphism to a module `M` that corresponds to a morphism `φ` to the image of `M` is
 the action of the underlying morphism of free modules on the identity of `M`. -/
-theorem pull_id_eq_ev (hA : IsSeparableAlgebra A) {U : ProjMod A} {M : LocalModules A}
+theorem pull_id_eq_ev (hA : IsSeparableAlgebraObject A) {U : ProjMod A} {M : LocalModules A}
     (φ : U ⟶ (toProjMod hA).obj M) : pull M φ.f (𝟙 M.obj.A) = ev hA φ :=
   congrArg (φ.f.hom ≫ ·)
     ((congrArg (· ≫ M.obj.a) (id_whiskerRight M.obj.A A)).trans (Category.id_comp _))
 
 /-- The identity of the image of a module `M` corresponds to the identity of `M`. -/
-theorem ev_id (hA : IsSeparableAlgebra A) (M : LocalModules A) :
+theorem ev_id (hA : IsSeparableAlgebraObject A) (M : LocalModules A) :
     ev hA (𝟙 ((toProjMod hA).obj M)) = 𝟙 M.obj.A :=
   sec_act hA M
 
 /-- A morphism of modules `s` from a module `K` to the free module on `W`, as a morphism of
 free modules from the free module on `K`, is fixed by the idempotent of `K`. -/
-theorem idem_comp_kl (hA : IsSeparableAlgebra A) (K : LocalModules A) {W : C} (s : K.obj.A ⟶ W ⊗ A)
+theorem idem_comp_kl (hA : IsSeparableAlgebraObject A) (K : LocalModules A) {W : C} (s : K.obj.A ⟶ W ⊗ A)
     (hs : K.obj.a ≫ s = s ▷ A ≫ FreeMod.act A W) :
     idem hA K ≫ FreeMod.kl s = FreeMod.kl s := by
   ext
@@ -87,7 +87,7 @@ theorem idem_comp_kl (hA : IsSeparableAlgebra A) (K : LocalModules A) {W : C} (s
 
 /-- The morphism to the image of a module `K` given by a morphism `g` of `C`, followed by a
 morphism of modules `s` from `K` to the free module on `W`, is the composite `g ≫ s`. -/
-theorem lift_f_comp_kl (hA : IsSeparableAlgebra A) {U : ProjMod A} {K : LocalModules A}
+theorem lift_f_comp_kl (hA : IsSeparableAlgebraObject A) {U : ProjMod A} {K : LocalModules A}
     (g : U.X.obj ⟶ K.obj.A) (hg : U.p.hom ≫ g ▷ A ≫ K.obj.a = g) {W : C} (s : K.obj.A ⟶ W ⊗ A)
     (hs : K.obj.a ≫ s = s ▷ A ≫ FreeMod.act A W) :
     (lift hA g hg).f ≫ FreeMod.kl s = (⟨g ≫ s⟩ : U.X ⟶ FreeMod.of W) := by
@@ -100,7 +100,7 @@ section Unitor
 variable [IsCommMonObj A]
 
 /-- The left unitor of the image of a module `M` corresponds to the left unitor of `M`. -/
-theorem ev_leftUnitor_hom (hA : IsSeparableAlgebra A) (M : LocalModules A) :
+theorem ev_leftUnitor_hom (hA : IsSeparableAlgebraObject A) (M : LocalModules A) :
     ev hA (λ_ ((toProjMod hA).obj M)).hom = (λ_ M.obj.A).hom := by
   have h : pull M ((𝟙_ (FreeMod A) ◁ idem hA M) ≫
       (FreeMod.inc (λ_ M.obj.A).hom : (FreeMod.of (𝟙_ C ⊗ M.obj.A) : FreeMod A) ⟶ FreeMod.of M.obj.A))
@@ -109,7 +109,7 @@ theorem ev_leftUnitor_hom (hA : IsSeparableAlgebra A) (M : LocalModules A) :
   exact (pull_id_eq_ev hA (λ_ ((toProjMod hA).obj M)).hom).symm.trans h
 
 /-- The right unitor of the image of a module `M` corresponds to the right unitor of `M`. -/
-theorem ev_rightUnitor_hom (hA : IsSeparableAlgebra A) (M : LocalModules A) :
+theorem ev_rightUnitor_hom (hA : IsSeparableAlgebraObject A) (M : LocalModules A) :
     ev hA (ρ_ ((toProjMod hA).obj M)).hom = (ρ_ M.obj.A).hom := by
   have h : pull M ((idem hA M ▷ 𝟙_ (FreeMod A)) ≫
       (FreeMod.inc (ρ_ M.obj.A).hom : (FreeMod.of (M.obj.A ⊗ 𝟙_ C) : FreeMod A) ⟶ FreeMod.of M.obj.A))
@@ -125,26 +125,26 @@ section Tensor
 
 /-- The tensor product of the idempotents of two modules, an endomorphism of the free module
 on the tensor product of their underlying objects. -/
-noncomputable def tensorIdem (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
+noncomputable def tensorIdem (hA : IsSeparableAlgebraObject A) (M N : LocalModules A) :
     (FreeMod.of (M.obj.A ⊗ N.obj.A) : FreeMod A) ⟶ FreeMod.of (M.obj.A ⊗ N.obj.A) :=
   idem hA M ⊗ₘ idem hA N
 
 /-- The tensor product of the idempotents of two modules, as a composite of whiskered
 idempotents. -/
-theorem tensorIdem_eq (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
+theorem tensorIdem_eq (hA : IsSeparableAlgebraObject A) (M N : LocalModules A) :
     tensorIdem hA M N = idem hA M ▷ FreeMod.of N.obj.A ≫ FreeMod.of M.obj.A ◁ idem hA N :=
   rfl
 
 variable [IsCommMonObj A]
 
 /-- The tensor product of the idempotents of two modules is idempotent. -/
-theorem tensorIdem_comp_tensorIdem (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
+theorem tensorIdem_comp_tensorIdem (hA : IsSeparableAlgebraObject A) (M N : LocalModules A) :
     tensorIdem hA M N ≫ tensorIdem hA M N = tensorIdem hA M N := by
   rw [tensorIdem, tensorHom_comp_tensorHom, idem_comp_idem, idem_comp_idem]
 
 /-- The tensor product of the idempotents of two modules is linear for the action of `A` on
 the second factor. -/
-theorem inc_act_comp_tensorIdem (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
+theorem inc_act_comp_tensorIdem (hA : IsSeparableAlgebraObject A) (M N : LocalModules A) :
     (FreeMod.inc ((α_ M.obj.A N.obj.A A).hom ≫ M.obj.A ◁ N.obj.a) :
         (FreeMod.of ((M.obj.A ⊗ N.obj.A) ⊗ A) : FreeMod A) ⟶ FreeMod.of (M.obj.A ⊗ N.obj.A)) ≫
       tensorIdem hA M N = FreeMod.counit A (M.obj.A ⊗ N.obj.A) ≫ tensorIdem hA M N := by
@@ -157,7 +157,7 @@ theorem inc_act_comp_tensorIdem (hA : IsSeparableAlgebra A) (M N : LocalModules 
 
 /-- The action of `A` on the first factor, followed by the tensor product of the idempotents
 of two modules, moves the factor `A` past the second factor. -/
-theorem inc_act_whiskerRight_comp_tensorIdem (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
+theorem inc_act_whiskerRight_comp_tensorIdem (hA : IsSeparableAlgebraObject A) (M N : LocalModules A) :
     (FreeMod.inc (M.obj.a ▷ N.obj.A) :
         (FreeMod.of ((M.obj.A ⊗ A) ⊗ N.obj.A) : FreeMod A) ⟶ FreeMod.of (M.obj.A ⊗ N.obj.A)) ≫
       tensorIdem hA M N = FreeMod.kl (FreeMod.slide A M.obj.A N.obj.A) ≫ tensorIdem hA M N := by
@@ -167,7 +167,7 @@ theorem inc_act_whiskerRight_comp_tensorIdem (hA : IsSeparableAlgebra A) (M N : 
 
 /-- The left action of `A` on the second factor, followed by the tensor product of the
 idempotents of two modules, moves the factor `A` past the second factor. -/
-theorem inc_lact_comp_tensorIdem (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
+theorem inc_lact_comp_tensorIdem (hA : IsSeparableAlgebraObject A) (M N : LocalModules A) :
     (FreeMod.inc ((α_ M.obj.A A N.obj.A).hom ≫ M.obj.A ◁ ((β_ A N.obj.A).hom ≫ N.obj.a)) :
         (FreeMod.of ((M.obj.A ⊗ A) ⊗ N.obj.A) : FreeMod A) ⟶ FreeMod.of (M.obj.A ⊗ N.obj.A)) ≫
       tensorIdem hA M N = FreeMod.kl (FreeMod.slide A M.obj.A N.obj.A) ≫ tensorIdem hA M N := by
@@ -181,7 +181,7 @@ theorem inc_lact_comp_tensorIdem (hA : IsSeparableAlgebra A) (M N : LocalModules
 
 /-- The tensor product of the idempotents of two modules does not see on which factor the
 algebra acts. -/
-theorem act_whiskerRight_comp_tensorIdem_hom (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
+theorem act_whiskerRight_comp_tensorIdem_hom (hA : IsSeparableAlgebraObject A) (M N : LocalModules A) :
     M.obj.a ▷ N.obj.A ≫ (tensorIdem hA M N).hom =
       (α_ M.obj.A A N.obj.A).hom ≫ M.obj.A ◁ ((β_ A N.obj.A).hom ≫ N.obj.a) ≫ (tensorIdem hA M N).hom := by
   have h := congrArg FreeMod.Hom.hom
@@ -195,7 +195,7 @@ variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 
 /-- The projection `M ⊗ N ⟶ M ⊗_A N` is fixed by the tensor product of the idempotents of the
 two modules. -/
-theorem pull_tensorIdem (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
+theorem pull_tensorIdem (hA : IsSeparableAlgebraObject A) (M N : LocalModules A) :
     pull (M ⊗ N) (tensorIdem hA M N) (tensorπ M N) = tensorπ M N := by
   rw [tensorIdem, pull_tensorHom_tensorπ, pull_idem_id, pull_idem_id, id_tensorHom_id,
     Category.id_comp]
@@ -204,19 +204,19 @@ theorem pull_tensorIdem (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
 
 /-- The morphism of modules from `M ⊗_A N` to the free module on `M ⊗ N` induced by the
 tensor product of the idempotents of the two modules. -/
-noncomputable def tensorSec (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
+noncomputable def tensorSec (hA : IsSeparableAlgebraObject A) (M N : LocalModules A) :
     (M ⊗ N).obj.A ⟶ (M.obj.A ⊗ N.obj.A) ⊗ A :=
   tensorDesc (tensorIdem hA M N).hom (act_whiskerRight_comp_tensorIdem_hom hA M N)
 
 /-- The tensor product of the idempotents of two modules factors through the projection
 `M ⊗ N ⟶ M ⊗_A N`. -/
 @[reassoc]
-theorem tensorπ_tensorSec (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
+theorem tensorπ_tensorSec (hA : IsSeparableAlgebraObject A) (M N : LocalModules A) :
     tensorπ M N ≫ tensorSec hA M N = (tensorIdem hA M N).hom :=
   tensorπ_desc _ (act_whiskerRight_comp_tensorIdem_hom hA M N)
 
 /-- The morphism from `M ⊗_A N` to the free module on `M ⊗ N` commutes with the actions. -/
-theorem act_comp_tensorSec (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
+theorem act_comp_tensorSec (hA : IsSeparableAlgebraObject A) (M N : LocalModules A) :
     (M ⊗ N).obj.a ≫ tensorSec hA M N =
       tensorSec hA M N ▷ A ≫ FreeMod.act A (M.obj.A ⊗ N.obj.A) := by
   have h := congrArg FreeMod.Hom.hom (inc_act_comp_tensorIdem hA M N)
@@ -227,7 +227,7 @@ theorem act_comp_tensorSec (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
 
 /-- The morphism from `M ⊗_A N` to the free module on `M ⊗ N`, followed by the projection, is
 the identity. -/
-theorem pull_kl_tensorSec (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
+theorem pull_kl_tensorSec (hA : IsSeparableAlgebraObject A) (M N : LocalModules A) :
     pull (M ⊗ N) (FreeMod.kl (tensorSec hA M N)) (tensorπ M N) = 𝟙 (M ⊗ N).obj.A := by
   rw [← cancel_epi (tensorπ M N), pull_def, FreeMod.kl_hom, tensorπ_tensorSec_assoc,
     Category.comp_id]
@@ -235,7 +235,7 @@ theorem pull_kl_tensorSec (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
 
 /-- The morphism from `M ⊗_A N` to the free module on `M ⊗ N` is fixed by the tensor product
 of the idempotents of the two modules. -/
-theorem kl_tensorSec_comp_tensorIdem (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
+theorem kl_tensorSec_comp_tensorIdem (hA : IsSeparableAlgebraObject A) (M N : LocalModules A) :
     FreeMod.kl (tensorSec hA M N) ≫ tensorIdem hA M N = FreeMod.kl (tensorSec hA M N) := by
   ext
   rw [FreeMod.comp_hom, FreeMod.kl_hom, ← cancel_epi (tensorπ M N), tensorπ_tensorSec_assoc,
@@ -246,7 +246,7 @@ product over `A`.**  For local modules `M` and `N` over a separable commutative 
 the isomorphism, among the retracts of free `A`-modules, from the tensor product of the images
 of `M` and `N` to the image of `M ⊗_A N`: it corresponds to the projection
 `M ⊗ N ⟶ M ⊗_A N`. -/
-noncomputable def toProjModTensorIso (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
+noncomputable def toProjModTensorIso (hA : IsSeparableAlgebraObject A) (M N : LocalModules A) :
     (toProjMod hA).obj M ⊗ (toProjMod hA).obj N ≅ (toProjMod hA).obj (M ⊗ N) where
   hom := lift hA (U := (toProjMod hA).obj M ⊗ (toProjMod hA).obj N) (tensorπ M N)
     (pull_tensorIdem hA M N)
@@ -270,7 +270,7 @@ noncomputable def toProjModTensorIso (hA : IsSeparableAlgebra A) (M N : LocalMod
 /-- The tensorator of the images of two local modules corresponds to the projection
 `M ⊗ N ⟶ M ⊗_A N`. -/
 @[simp]
-theorem ev_toProjModTensorIso_hom (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
+theorem ev_toProjModTensorIso_hom (hA : IsSeparableAlgebraObject A) (M N : LocalModules A) :
     ev hA (toProjModTensorIso hA M N).hom = tensorπ M N :=
   ev_lift hA (U := (toProjMod hA).obj M ⊗ (toProjMod hA).obj N) (tensorπ M N)
     (pull_tensorIdem hA M N)
@@ -278,7 +278,7 @@ theorem ev_toProjModTensorIso_hom (hA : IsSeparableAlgebra A) (M N : LocalModule
 /-- The tensor product of two morphisms to the images of local modules `M` and `N`, followed
 by the tensorator, corresponds to the tensor product of the corresponding morphisms of `C`
 followed by the projection `M ⊗ N ⟶ M ⊗_A N`. -/
-theorem ev_tensorHom_comp_toProjModTensorIso_hom (hA : IsSeparableAlgebra A) {U U' : ProjMod A}
+theorem ev_tensorHom_comp_toProjModTensorIso_hom (hA : IsSeparableAlgebraObject A) {U U' : ProjMod A}
     {M N : LocalModules A} (φ : U ⟶ (toProjMod hA).obj M) (φ' : U' ⟶ (toProjMod hA).obj N) :
     ev hA ((φ ⊗ₘ φ') ≫ (toProjModTensorIso hA M N).hom) = (ev hA φ ⊗ₘ ev hA φ') ≫ tensorπ M N :=
   (ev_comp hA _ _).trans
@@ -289,7 +289,7 @@ theorem ev_tensorHom_comp_toProjModTensorIso_hom (hA : IsSeparableAlgebra A) {U 
 
 /-- A morphism to the image of a local module `M`, whiskered on the right by the image of a
 local module `N` and followed by the tensorator. -/
-theorem ev_whiskerRight_comp_toProjModTensorIso_hom (hA : IsSeparableAlgebra A) {U : ProjMod A}
+theorem ev_whiskerRight_comp_toProjModTensorIso_hom (hA : IsSeparableAlgebraObject A) {U : ProjMod A}
     {M : LocalModules A} (φ : U ⟶ (toProjMod hA).obj M) (N : LocalModules A) :
     ev hA (φ ▷ (toProjMod hA).obj N ≫ (toProjModTensorIso hA M N).hom) =
       ev hA φ ▷ N.obj.A ≫ tensorπ M N :=
@@ -301,7 +301,7 @@ theorem ev_whiskerRight_comp_toProjModTensorIso_hom (hA : IsSeparableAlgebra A) 
 
 /-- A morphism to the image of a local module `N`, whiskered on the left by the image of a
 local module `M` and followed by the tensorator. -/
-theorem ev_whiskerLeft_comp_toProjModTensorIso_hom (hA : IsSeparableAlgebra A) {U : ProjMod A}
+theorem ev_whiskerLeft_comp_toProjModTensorIso_hom (hA : IsSeparableAlgebraObject A) {U : ProjMod A}
     (M : LocalModules A) {N : LocalModules A} (φ : U ⟶ (toProjMod hA).obj N) :
     ev hA ((toProjMod hA).obj M ◁ φ ≫ (toProjModTensorIso hA M N).hom) =
       M.obj.A ◁ ev hA φ ≫ tensorπ M N :=
@@ -340,7 +340,7 @@ theorem pull_one :
 separable commutative algebra `A`, the isomorphism from the unit object of the retracts of
 free `A`-modules, the free module on the unit object of `C`, to the image of the local module
 `A`: it corresponds to the unit `𝟙 ⟶ A` of the algebra. -/
-noncomputable def toProjModUnitIso (hA : IsSeparableAlgebra A) :
+noncomputable def toProjModUnitIso (hA : IsSeparableAlgebraObject A) :
     𝟙_ (ProjMod A) ≅ (toProjMod hA).obj (𝟙_ (LocalModules A)) where
   hom := lift hA (U := 𝟙_ (ProjMod A)) (N := 𝟙_ (LocalModules A)) η[A] pull_one
   inv := ⟨FreeMod.kl (V := (𝟙_ (LocalModules A)).obj.A) (W := 𝟙_ C) (λ_ A).inv,
@@ -361,14 +361,14 @@ noncomputable def toProjModUnitIso (hA : IsSeparableAlgebra A) :
 
 /-- The unit isomorphism corresponds to the unit `𝟙 ⟶ A` of the algebra. -/
 @[simp]
-theorem ev_toProjModUnitIso_hom (hA : IsSeparableAlgebra A) :
+theorem ev_toProjModUnitIso_hom (hA : IsSeparableAlgebraObject A) :
     ev hA (toProjModUnitIso hA).hom = η[A] :=
   ev_lift hA (U := 𝟙_ (ProjMod A)) (N := 𝟙_ (LocalModules A)) η[A] pull_one
 
 /-! ### The monoidal structure -/
 
 /-- The tensorator is natural in the first module. -/
-theorem map_whiskerRight_comp_toProjModTensorIso_hom (hA : IsSeparableAlgebra A)
+theorem map_whiskerRight_comp_toProjModTensorIso_hom (hA : IsSeparableAlgebraObject A)
     {M₁ M₂ : LocalModules A} (f : M₁ ⟶ M₂) (N : LocalModules A) :
     (toProjMod hA).map f ▷ (toProjMod hA).obj N ≫ (toProjModTensorIso hA M₂ N).hom =
       (toProjModTensorIso hA M₁ N).hom ≫ (toProjMod hA).map (f ▷ N) := by
@@ -378,7 +378,7 @@ theorem map_whiskerRight_comp_toProjModTensorIso_hom (hA : IsSeparableAlgebra A)
   exact (tensorπ_whiskerRight f N).symm
 
 /-- The tensorator is natural in the second module. -/
-theorem whiskerLeft_map_comp_toProjModTensorIso_hom (hA : IsSeparableAlgebra A) (M : LocalModules A)
+theorem whiskerLeft_map_comp_toProjModTensorIso_hom (hA : IsSeparableAlgebraObject A) (M : LocalModules A)
     {N₁ N₂ : LocalModules A} (f : N₁ ⟶ N₂) :
     (toProjMod hA).obj M ◁ (toProjMod hA).map f ≫ (toProjModTensorIso hA M N₂).hom =
       (toProjModTensorIso hA M N₁).hom ≫ (toProjMod hA).map (M ◁ f) := by
@@ -389,13 +389,13 @@ theorem whiskerLeft_map_comp_toProjModTensorIso_hom (hA : IsSeparableAlgebra A) 
 
 /-- The iterated projection `(M ⊗ N) ⊗ K ⟶ (M ⊗_A N) ⊗_A K` is fixed by the tensor product of
 the idempotents of the three modules. -/
-theorem pull_tensorIdem_whiskerRight (hA : IsSeparableAlgebra A) (M N K : LocalModules A) :
+theorem pull_tensorIdem_whiskerRight (hA : IsSeparableAlgebraObject A) (M N K : LocalModules A) :
     pull ((M ⊗ N) ⊗ K) (tensorIdem hA M N ⊗ₘ idem hA K)
       (tensorπ M N ▷ K.obj.A ≫ tensorπ (M ⊗ N) K) = tensorπ M N ▷ K.obj.A ≫ tensorπ (M ⊗ N) K := by
   rw [← tensorHom_id, pull_tensorHom, pull_tensorIdem, pull_idem_id]
 
 /-- The tensorator is compatible with the associators. -/
-theorem toProjModTensorIso_associativity (hA : IsSeparableAlgebra A) (M N K : LocalModules A) :
+theorem toProjModTensorIso_associativity (hA : IsSeparableAlgebraObject A) (M N K : LocalModules A) :
     (toProjModTensorIso hA M N).hom ▷ (toProjMod hA).obj K ≫
         (toProjModTensorIso hA (M ⊗ N) K).hom ≫ (toProjMod hA).map (α_ M N K).hom =
       (α_ ((toProjMod hA).obj M) ((toProjMod hA).obj N) ((toProjMod hA).obj K)).hom ≫
@@ -416,7 +416,7 @@ theorem toProjModTensorIso_associativity (hA : IsSeparableAlgebra A) (M N K : Lo
     pull_tensorIdem_whiskerRight]
 
 /-- The unit isomorphism and the tensorator are compatible with the left unitors. -/
-theorem toProjModTensorIso_left_unitality (hA : IsSeparableAlgebra A) (M : LocalModules A) :
+theorem toProjModTensorIso_left_unitality (hA : IsSeparableAlgebraObject A) (M : LocalModules A) :
     (λ_ ((toProjMod hA).obj M)).hom =
       (toProjModUnitIso hA).hom ▷ (toProjMod hA).obj M ≫
         (toProjModTensorIso hA (𝟙_ (LocalModules A)) M).hom ≫ (toProjMod hA).map (λ_ M).hom := by
@@ -427,7 +427,7 @@ theorem toProjModTensorIso_left_unitality (hA : IsSeparableAlgebra A) (M : Local
     ((congrArg (η[A] ▷ M.obj.A ≫ ·) (tensorπ_leftUnitor M)).trans (lact_one M))).symm
 
 /-- The unit isomorphism and the tensorator are compatible with the right unitors. -/
-theorem toProjModTensorIso_right_unitality (hA : IsSeparableAlgebra A) (M : LocalModules A) :
+theorem toProjModTensorIso_right_unitality (hA : IsSeparableAlgebraObject A) (M : LocalModules A) :
     (ρ_ ((toProjMod hA).obj M)).hom =
       (toProjMod hA).obj M ◁ (toProjModUnitIso hA).hom ≫
         (toProjModTensorIso hA M (𝟙_ (LocalModules A))).hom ≫ (toProjMod hA).map (ρ_ M).hom := by
@@ -442,7 +442,7 @@ separable commutative algebra `A`, the functor from the local `A`-modules, with 
 product over `A`, to the retracts of free `A`-modules is monoidal: the tensorator corresponds
 to the projection `M ⊗ N ⟶ M ⊗_A N` and the unit isomorphism to the unit `𝟙 ⟶ A` of the
 algebra. -/
-noncomputable instance toProjMod_monoidal (hA : IsSeparableAlgebra A) :
+noncomputable instance toProjMod_monoidal (hA : IsSeparableAlgebraObject A) :
     (toProjMod hA).Monoidal :=
   Functor.CoreMonoidal.toMonoidal
     { εIso := toProjModUnitIso hA
@@ -456,14 +456,14 @@ noncomputable instance toProjMod_monoidal (hA : IsSeparableAlgebra A) :
 /-- The tensor comparison of the functor to the retracts of free modules corresponds to the
 projection `M ⊗ N ⟶ M ⊗_A N`. -/
 @[simp]
-theorem ev_μ (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
+theorem ev_μ (hA : IsSeparableAlgebraObject A) (M N : LocalModules A) :
     ev hA (Functor.LaxMonoidal.μ (toProjMod hA) M N) = tensorπ M N :=
   ev_toProjModTensorIso_hom hA M N
 
 /-- The unit comparison of the functor to the retracts of free modules corresponds to the
 unit `𝟙 ⟶ A` of the algebra. -/
 @[simp]
-theorem ev_ε (hA : IsSeparableAlgebra A) :
+theorem ev_ε (hA : IsSeparableAlgebraObject A) :
     ev hA (Functor.LaxMonoidal.ε (toProjMod hA)) = η[A] :=
   ev_toProjModUnitIso_hom hA
 

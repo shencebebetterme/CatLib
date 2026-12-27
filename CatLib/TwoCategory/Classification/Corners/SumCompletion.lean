@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.RetractImage
 /-
 The completion of a premultifusion 2-category with direct sums.
 -/
@@ -114,7 +115,7 @@ theorem IsAdditivelyDense.isWeakEquivalence_comp {Φ : LinearGrayCat.Functor D D
       obtain ⟨g, ⟨r⟩⟩ := hΨ.exists_retract c
       obtain ⟨n, f, s, p, hs⟩ := hΦ.exists_sum g
       obtain ⟨a, ⟨r'⟩⟩ := exists_retract_of_sum ((Φ.fn i j).map x y) hs
-      exact F.essImage_of_retract (r.trans (r'.map ((Ψ.fn i j).map _ _)))⟩
+      exact CatLib.mem_essImage_of_retract (.ofFullyFaithful F) (r.trans (r'.map ((Ψ.fn i j).map _ _)))⟩
     exact { : F.IsEquivalence }
   generates i j := (hΨ.generates i j).trans fun z => (hΦ.generates i j z).map (Ψ.fn i j)
 

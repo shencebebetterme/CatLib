@@ -5,7 +5,8 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 module
 public import CatLib.TensorCategory.LocalModule.FreeMonodromy
 public import CatLib.TensorCategory.LocalModule.Map
-public import CatLib.FusionCategory.Witt.CenterCancellation
+public import CatLib.FusionCategory.LagrangianTransport
+public import CatLib.FusionCategory.Witt.FullyFaithful
 public import CatLib.FusionCategory.Witt.LocalDimension
 
 @[expose] public section
@@ -39,11 +40,11 @@ variable {P : Type u₁} [Category.{v} P] [Preadditive P] [Linear ℂ P] [Monoid
 /-- A braided functor out of a non-degenerate braided fusion category takes condensable algebras to
 condensable algebras, as it is fully faithful. -/
 theorem isCondensable_obj (hP : HasTrivialMugerCenter P) (r : P ⥤ R) [r.Braided] [r.Additive]
-    [r.Linear ℂ] {A : P} [MonObj A] (hA : IsCondensable ℂ A) : IsCondensable ℂ (r.obj A) := by
+    [r.Linear ℂ] {A : P} [MonObj A] (hA : IsConnectedEtaleAlgebraObject ℂ A) : IsConnectedEtaleAlgebraObject ℂ (r.obj A) := by
   have := AdmitsTensor.simple_unit ℂ R
   have : r.Faithful := faithful_of_monoidal ℂ r (id_nonzero _)
   have : r.Full := full_of_hasTrivialMugerCenter ℂ r hP (AdmitsTensor.unit_scalars (k := ℂ) (C := R)).2
-  exact isCondensable_map A ℂ r hA
+  exact hA.map r (.ofFullyFaithful r)
 
 variable [MonoidalPreadditive P] [MonoidalLinear ℂ P] [HasCoequalizers P]
   [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
@@ -56,11 +57,11 @@ variable [MonoidalPreadditive P] [MonoidalLinear ℂ P] [HasCoequalizers P]
 modules over `r A` is `d` times that of the category of local modules over `A`. -/
 theorem FPdimCat_localMod_obj (hP : HasTrivialMugerCenter P) (hR : HasTrivialMugerCenter R)
     (r : P ⥤ R) [r.Braided] [r.Additive] [r.Linear ℂ] {A : P} [MonObj A] [IsCommMonObj A]
-    (hA : IsCondensable ℂ A) [AdmitsFusion ℂ (LocalModules A)] [AdmitsFusion ℂ (LocalModules (r.obj A))] {d : ℝ}
+    (hA : IsConnectedEtaleAlgebraObject ℂ A) [AdmitsFusion ℂ (LocalModules A)] [AdmitsFusion ℂ (LocalModules (r.obj A))] {d : ℝ}
     (hd : fusionGlobalFPDim (C := R) ℂ = fusionGlobalFPDim (C := P) ℂ * d) :
     fusionGlobalFPDim (C := LocalModules (r.obj A)) ℂ = fusionGlobalFPDim (C := LocalModules A) ℂ * d := by
-  have h1 := LocalModules.FPdimCat_mul_FPdim_sq ℂ hP hA
-  have h2 := LocalModules.FPdimCat_mul_FPdim_sq ℂ hR (isCondensable_obj hP r hA)
+  have h1 := LocalModules.globalFPDim_mul_sq ℂ hP hA
+  have h2 := LocalModules.globalFPDim_mul_sq ℂ hR (isCondensable_obj hP r hA)
   have := AdmitsMultifusion.toHasSimpleBiproducts ℂ (C := P)
   have h3 : FPdim (r.obj A) = FPdim A := by
     let _ := AdmitsLocallyFinite.toAbelian ℂ P

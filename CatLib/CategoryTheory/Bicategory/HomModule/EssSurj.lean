@@ -93,10 +93,11 @@ def monadOfAlgebra (R : Mon (EndCat a)) : MonObj (R.X.hom : a ⟶ a) where
 
 /-- A separable algebra of `EndCat a` is a separable monad on `a`. -/
 theorem isSeparableMonad_monadOfAlgebra {R : Mon (EndCat a)}
-    (hR : CatLib.TensorCategory.IsSeparableAlgebra R.X) :
+    (hR : CatLib.IsSeparableAlgebraObject R.X) :
     letI := monadOfAlgebra R
     IsSeparableMonad (R.X.hom : a ⟶ a) := by
-  obtain ⟨s, hs, hl, hr⟩ := hR
+  obtain ⟨s, ⟨hl, hr⟩, hs⟩ := hR
+  symm at hl hr
   exact ⟨s, hr.symm, hl.symm, hs⟩
 
 namespace SplitAlgebra
@@ -284,11 +285,12 @@ theorem homToMod_full : (homToMod S).Full where
             whiskerLeft_id, Category.id_comp]
 
 /-- Composing with the right adjoint is essentially surjective. -/
-theorem homToMod_essSurj (hR : CatLib.TensorCategory.IsSeparableAlgebra R.X)
+theorem homToMod_essSurj (hR : CatLib.IsSeparableAlgebraObject R.X)
     (hb : IsIdempotentComplete (HomCat a b)) : (homToMod S).EssSurj where
   mem_essImage X := by
     let _ := monadOfAlgebra R
-    obtain ⟨s, hs, hl, hr⟩ := hR
+    obtain ⟨s, ⟨hl, hr⟩, hs⟩ := hR
+    symm at hl hr
     let g : HomCat a b := ⟨X.X.hom ≫ l⟩
     let τ : EndCat.of (g.hom ≫ r) ≅ MonoidalCategory.tensorObj R.X X.X :=
       EndCat.isoMk (α_ X.X.hom l r ≪≫ whiskerLeftIso X.X.hom S.ψ)
@@ -340,7 +342,7 @@ theorem homToMod_essSurj (hR : CatLib.TensorCategory.IsSeparableAlgebra R.X)
 
 /-- Composing with the right adjoint of a splitting of a separable algebra identifies the
 1-morphisms into the splitting object with the left modules. -/
-theorem homToMod_isEquivalence (hR : CatLib.TensorCategory.IsSeparableAlgebra R.X)
+theorem homToMod_isEquivalence (hR : CatLib.IsSeparableAlgebraObject R.X)
     (hb : IsIdempotentComplete (HomCat a b)) : (homToMod S).IsEquivalence where
   faithful := homToMod_faithful S sec hsec
   full := homToMod_full S sec hsec

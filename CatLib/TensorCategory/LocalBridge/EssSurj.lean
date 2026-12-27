@@ -298,7 +298,7 @@ end Split
 
 section Separable
 
-variable (hA : IsSeparableAlgebra A) (U : ProjMod A) (N : LocalModules A) (ι : N.obj.A ⟶ U.X.obj ⊗ A)
+variable (hA : IsSeparableAlgebraObject A) (U : ProjMod A) (N : LocalModules A) (ι : N.obj.A ⟶ U.X.obj ⊗ A)
   (π : U.X.obj ⊗ A ⟶ N.obj.A)
 
 omit [IsCommMonObj A] in
@@ -357,7 +357,7 @@ separable commutative algebra of an idempotent complete braided monoidal categor
 underlying retract of a free module of every object of the Drinfeld centre of
 `CatLib.TensorCategory.ProjMod A` that centralizes the image of the central functor is isomorphic to the
 retract given by a local `A`-module. -/
-theorem exists_toProjMod_iso_of_centralizer [IsIdempotentComplete C] (hA : IsSeparableAlgebra A)
+theorem exists_toProjMod_iso_of_centralizer [IsIdempotentComplete C] (hA : IsSeparableAlgebraObject A)
     {Z : Center (ProjMod A)} (hZ : braidedCentralizer (ProjMod.central A).essImage Z) :
     ∃ N : LocalModules A,
       Nonempty ((toProjMod hA).obj N ≅ Z.1) := by

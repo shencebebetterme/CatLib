@@ -6,7 +6,7 @@ module
 /-
 Dense embeddings of linear Gray categories.
 -/
-public import CatLib.CategoryTheory.Idempotents.EssImage
+public import CatLib.CategoryTheory.RetractImage
 public import CatLib.TwoCategory.Classification.BaseChange.Along
 public import CatLib.TwoCategory.Classification.BaseChange.Composite
 
@@ -79,7 +79,7 @@ theorem isWeakEquivalence (hD : ∀ (i j : ι) (x y : D.hom i j), IsIdempotentCo
     have := hΦ.full x y
     { essSurj := ⟨fun h => by
         obtain ⟨f, ⟨r⟩⟩ := hΦ.exists_retract h
-        exact ((Φ.fn i j).map x y).essImage_of_retract r⟩ }
+        exact CatLib.mem_essImage_of_retract (.ofFullyFaithful ((Φ.fn i j).map x y)) r⟩ }
   generates := hΦ.generates
 
 /-- Dense embeddings compose. -/

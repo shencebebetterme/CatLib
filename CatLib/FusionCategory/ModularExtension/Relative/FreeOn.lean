@@ -171,7 +171,7 @@ theorem map {P' : Type u₃} [Category.{v₃} P'] [MonoidalCategory P']
     [BraidedCategory P'] [HasCoequalizers P']
     [∀ X : P', PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
     [∀ X : P', PreservesColimitsOfSize.{0, 0} (tensorRight X)] (h : IsFreeOn t A G)
-    (hA : IsSeparableAlgebra A) (F : P ⥤ P') [F.Braided]  :
+    (hA : IsSeparableAlgebraObject A) (F : P ⥤ P') [F.Braided]  :
     letI := mapBraided F hA
     IsFreeOn (t ⋙ F) (F.obj A) (G ⋙ CatLib.LocalModules.map F A) := by
   obtain ⟨u, _, hu⟩ := h

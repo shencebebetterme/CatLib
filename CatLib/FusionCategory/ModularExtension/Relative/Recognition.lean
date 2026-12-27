@@ -115,7 +115,7 @@ theorem isRelativeProduct_of_isCondensation (hη : IsBraidedFusionOver ℂ η)
     [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
     [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorRight X)] {T : M × N ⥤ P} [T.Monoidal]
     (hT : IsDeligneProduct ℂ T) (hb : IsProdBraided T) {A : P} [MonObj A] [IsCommMonObj A]
-    (hA : IsCondensable ℂ A) (hg : CatLib.FusionCategory.IsGluingAlgebra ((η ⋙ ι).prod κ ⋙ T) A)
+    (hA : IsConnectedEtaleAlgebraObject ℂ A) (hg : CatLib.FusionCategory.IsGluingAlgebra ((η ⋙ ι).prod κ ⋙ T) A)
     (h : IsCondensation (ι ⋙ fstFunctor T) A j) : IsRelativeProduct η (𝟭 E) ι κ j (η ⋙ j) := by
   have := hT.isFusion
   let _ := Functor.constUnitMonoidalB C (D := N)

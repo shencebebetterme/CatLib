@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Module.SeparableAlgebra
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
 public import CatLib.CategoryTheory.Monoidal.Duality.MapPairing
 public import CatLib.TensorCategory.Bimodule.FreeRetract
@@ -13,7 +14,7 @@ public import CatLib.TensorCategory.ExactPairingRetract
 public import CatLib.TensorCategory.LocalModule.Biproducts
 public import CatLib.TensorCategory.LocalModule.FreeFunctor
 public import CatLib.TensorCategory.LocalModule.MonoidalLinear
-public import CatLib.TensorCategory.Condensable
+public import CatLib.TensorCategory.Module.AlgebraTensor
 public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.Algebra.Category.ModuleCat.EpiMono
@@ -82,7 +83,7 @@ variable [IsCommMonObj A]
 /-- Averaging over a separability idempotent: if every morphism of the ambient category is
 von Neumann regular, so is every morphism of local modules over a separable commutative
 algebra. -/
-theorem exists_comp_comp_eq (hA : IsSeparableAlgebra A)
+theorem exists_comp_comp_eq (hA : IsSeparableAlgebraObject A)
     (hreg : ∀ {X Y : C} (f : X ⟶ Y), ∃ g : Y ⟶ X, f ≫ g ≫ f = f) {M N : LocalModules A}
     (f : M ⟶ N) : ∃ g : N ⟶ M, f ≫ g ≫ f = f := by
   obtain ⟨g, hg⟩ := Bimod.exists_comp_comp_eq (A := Mon.mk A) (B := Mon.mk A) hA hA hreg
@@ -92,16 +93,11 @@ theorem exists_comp_comp_eq (hA : IsSeparableAlgebra A)
 /-- A local module over a separable commutative algebra whose underlying object centralizes
 the algebra is a retract of the free module on its underlying object: the action map
 `N ⊗ A ⟶ N` has a section that is a module map. -/
-theorem exists_retract_free (hA : IsSeparableAlgebra A) (N : LocalModules A)
+theorem exists_retract_free (hA : IsSeparableAlgebraObject A) (N : LocalModules A)
     (h : Centralizes N.obj.A A) :
     ∃ (i : N ⟶ free A N.obj.A h) (r : free A N.obj.A h ⟶ N), i ≫ r = 𝟙 N := by
-  obtain ⟨i, h1, h2⟩ := Bimod.exists_section_actRight (A := Mon.mk A) (B := Mon.mk A) hA
-    (RightModules.braidedBimodule (Mon.mk A) N.obj)
-  refine ⟨homMk i h2, freeDesc h N (𝟙 N.obj.A), hom_ext ?_⟩
-  rw [comp_val, freeDesc_val]
-  change i ≫ 𝟙 N.obj.A ▷ A ≫ N.obj.a = 𝟙 N.obj.A
-  erw [id_whiskerRight, Category.id_comp]
-  exact h1
+  obtain ⟨r⟩ := RightModules.nonempty_freeRetract hA N.obj
+  exact ⟨⟨r.i⟩, ⟨r.r⟩, ObjectProperty.hom_ext _ r.retract⟩
 
 end Regular
 
@@ -184,7 +180,7 @@ split idempotents have left and right duals when the underlying object of every 
 centralizes `A`: a local module is a retract of the free module on its underlying object `Y`,
 and the free module on `Y` is dual to the free modules on the duals of `Y`. -/
 theorem nonempty_rigidCategory [RigidCategory C] [IsIdempotentComplete C]
-    (hA : IsSeparableAlgebra A) (hloc : ∀ N : LocalModules A, Centralizes N.obj.A A) :
+    (hA : IsSeparableAlgebraObject A) (hloc : ∀ N : LocalModules A, Centralizes N.obj.A A) :
     Nonempty (RigidCategory (LocalModules A)) := by
   have := isIdempotentComplete (C := C) A
   let Q : ObjectProperty C := fun Y => Y = A
@@ -259,7 +255,7 @@ variable [MonoidalLinear k C] [HasCoequalizers C]
 /-- The local modules over a separable connected commutative algebra `A` of a braided fusion
 category form a fusion category, provided the underlying object of every local module
 centralizes `A`. -/
-theorem isFusion_of_centralize (A : C) [MonObj A] [IsCommMonObj A] (hsep : IsSeparableAlgebra A)
+theorem isFusion_of_centralize (A : C) [MonObj A] [IsCommMonObj A] (hsep : IsSeparableAlgebraObject A)
     (hconn : Module.finrank k (𝟙_ C ⟶ A) = 1)
     (hloc : ∀ N : LocalModules A, Centralizes N.obj.A A) : AdmitsFusion k (LocalModules A) := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
@@ -282,9 +278,9 @@ theorem isFusion_of_centralize (A : C) [MonObj A] [IsCommMonObj A] (hsep : IsSep
 
 /-- The local modules over a condensable algebra `A` of a braided fusion category form a
 fusion category, provided the underlying object of every local module centralizes `A`. -/
-theorem isFusion_of_isCondensable (A : C) [MonObj A] [IsCommMonObj A] (hA : IsCondensable k A)
+theorem isFusion_of_isCondensable (A : C) [MonObj A] [IsCommMonObj A] (hA : IsConnectedEtaleAlgebraObject k A)
     (hloc : ∀ N : LocalModules A, Centralizes N.obj.A A) : AdmitsFusion k (LocalModules A) :=
-  isFusion_of_centralize k A hA.2.1 hA.2.2 hloc
+  isFusion_of_centralize k A hA.1.2 hA.2 hloc
 
 end Fusion
 

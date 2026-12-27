@@ -5,7 +5,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 module
 public import CatLib.CategoryTheory.ConstMonoidal
 public import CatLib.FusionCategory.ModularExtension.Basic
-public import CatLib.TensorCategory.Condensable
+public import CatLib.TensorCategory.Module.AlgebraTensor
 public import CatLib.TensorCategory.Deligne
 public import CatLib.TensorCategory.LocalModule.Braided
 public import CatLib.TensorCategory.ProdBraided
@@ -61,7 +61,7 @@ def IsDiagonalCondensation (ι : B ⥤ M) [ι.Monoidal] (ι' : (SVec ℂ) ⥤ K)
     (T : M × K ⥤ P) (_ : T.Monoidal),
     IsDeligneProduct ℂ T ∧ IsProdBraided T ∧
     ∃ (A : P) (_ : MonObj A) (_ : IsCommMonObj A),
-      IsCondensable ℂ A ∧
+      IsConnectedEtaleAlgebraObject ℂ A ∧
       (∃ (b : BinaryBicone (𝟙_ P) (T.obj (ι.obj ψ, ι'.obj (SVec.oddLine ℂ)))) (e : A ≅ b.pt),
         Nonempty b.IsBilimit ∧ η[A] ≫ e.hom = b.inl ∧
         ∃ φ : T.obj (ι.obj ψ, ι'.obj (SVec.oddLine ℂ)) ⊗ T.obj (ι.obj ψ, ι'.obj (SVec.oddLine ℂ)) ≅ 𝟙_ P,

@@ -48,39 +48,6 @@ universe w v u
 
 open CategoryTheory CategoryTheory.Idempotents MonoidalCategory MonObj
 
-namespace CatLib.TensorCategory
-
-variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
-
-namespace IsSeparableAlgebra
-
-variable {A : C} [MonObj A]
-
-/-- The image of the unit under a bimodule section of the multiplication absorbs a factor `A`
-multiplied on the left as it does one multiplied on the right: multiplied on the left it is
-the section. -/
-theorem unit_section_mul_left (hA : IsSeparableAlgebra A) :
-    (ρ_ A).inv ≫ A ◁ (η[A] ≫ hA.choose) ≫ (α_ A A A).inv ≫ μ[A] ▷ A = hA.choose := by
-  rw [MonoidalCategory.whiskerLeft_comp, Category.assoc, hA.choose_spec.2.1, MonObj.mul_one_assoc,
-    Iso.inv_hom_id_assoc]
-
-/-- The image of the unit under a bimodule section of the multiplication, multiplied on the
-right, is the section. -/
-theorem unit_section_mul_right (hA : IsSeparableAlgebra A) :
-    (λ_ A).inv ≫ (η[A] ≫ hA.choose) ▷ A ≫ (α_ A A A).hom ≫ A ◁ μ[A] = hA.choose := by
-  rw [comp_whiskerRight, Category.assoc, hA.choose_spec.2.2, MonObj.one_mul_assoc,
-    Iso.inv_hom_id_assoc]
-
-/-- Tensoring a bimodule section with the identity splits the right module monad. -/
-noncomputable def separation (hA : IsSeparableAlgebra A) :
-    MonadSeparation (rightModuleMonad A) :=
-  rightModuleSeparation hA.choose ⟨hA.choose_spec.2.1.symm, hA.choose_spec.2.2.symm⟩
-    hA.choose_spec.1
-
-end IsSeparableAlgebra
-
-end CatLib.TensorCategory
-
 namespace CatLib.LocalModules
 open CatLib.TensorCategory
 set_option backward.isDefEq.respectTransparency false
@@ -90,17 +57,17 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C] 
 /-- The section of the action of a separable algebra `A` on a module `M`: the morphism
 `M ⟶ M ⊗ A`, `m ↦ m s₁ ⊗ s₂`, where `s₁ ⊗ s₂` is the image of the unit of `A` under a
 bimodule section of the multiplication. -/
-noncomputable def sec (hA : IsSeparableAlgebra A) (M : LocalModules A) : M.obj.A ⟶ M.obj.A ⊗ A :=
+noncomputable def sec (hA : IsSeparableAlgebraObject A) (M : LocalModules A) : M.obj.A ⟶ M.obj.A ⊗ A :=
   hA.separation.liftMap M.obj
 
 /-- The section of the action followed by the action is the identity. -/
 @[reassoc (attr := simp)]
-theorem sec_act (hA : IsSeparableAlgebra A) (M : LocalModules A) : sec hA M ≫ M.obj.a = 𝟙 M.obj.A := by
+theorem sec_act (hA : IsSeparableAlgebraObject A) (M : LocalModules A) : sec hA M ≫ M.obj.a = 𝟙 M.obj.A := by
   exact congrArg (fun f => f.f) (hA.separation.freeRetract M.obj).retract
 
 /-- The action followed by its section is the bimodule section of the multiplication followed
 by the action on the first factor. -/
-theorem act_sec_eq (hA : IsSeparableAlgebra A) (M : LocalModules A) :
+theorem act_sec_eq (hA : IsSeparableAlgebraObject A) (M : LocalModules A) :
     M.obj.a ≫ sec hA M = M.obj.A ◁ hA.choose ≫ (α_ M.obj.A A A).inv ≫ M.obj.a ▷ A := by
   have h := hA.separation.liftMap_naturality _ (hA.separation.freeRetract M.obj).r
   rw [MonadSeparation.liftMap_free] at h
@@ -109,12 +76,12 @@ theorem act_sec_eq (hA : IsSeparableAlgebra A) (M : LocalModules A) :
 /-- The section of the action whiskered by `A` and followed by the multiplication of the two
 factors `A` is the bimodule section of the multiplication followed by the action on the first
 factor. -/
-theorem sec_whiskerRight_act_eq (hA : IsSeparableAlgebra A) (M : LocalModules A) :
+theorem sec_whiskerRight_act_eq (hA : IsSeparableAlgebraObject A) (M : LocalModules A) :
     sec hA M ▷ A ≫ FreeMod.act A M.obj.A = M.obj.A ◁ hA.choose ≫ (α_ M.obj.A A A).inv ≫ M.obj.a ▷ A := by
   exact (hA.separation.lift_linear M.obj).trans (act_sec_eq hA M)
 
 /-- The section of a module action is a right module morphism. -/
-theorem act_sec (hA : IsSeparableAlgebra A) (M : LocalModules A) :
+theorem act_sec (hA : IsSeparableAlgebraObject A) (M : LocalModules A) :
     M.obj.a ≫ sec hA M = sec hA M ▷ A ≫ FreeMod.act A M.obj.A :=
   (hA.separation.lift_linear M.obj).symm
 
@@ -126,23 +93,23 @@ theorem freeModAct_act (M : LocalModules A) :
 
 /-- The idempotent endomorphism of the free module on `M` that cuts out `M`: the morphism
 `sec hA M` as a morphism of free modules. -/
-noncomputable def idem (hA : IsSeparableAlgebra A) (M : LocalModules A) :
+noncomputable def idem (hA : IsSeparableAlgebraObject A) (M : LocalModules A) :
     (FreeMod.of M.obj.A : FreeMod A) ⟶ FreeMod.of M.obj.A :=
   ⟨sec hA M⟩
 
 /-- The morphism of `C` of the idempotent of `M` is the section of the action. -/
-@[simp] theorem idem_hom (hA : IsSeparableAlgebra A) (M : LocalModules A) :
+@[simp] theorem idem_hom (hA : IsSeparableAlgebraObject A) (M : LocalModules A) :
     (idem hA M).hom = sec hA M := rfl
 
 /-- A morphism of free modules with values in the free module on `M`, followed by the
 idempotent of `M`, is the morphism followed by the action and its section. -/
-theorem comp_idem_hom (hA : IsSeparableAlgebra A) (M : LocalModules A) {V : FreeMod A}
+theorem comp_idem_hom (hA : IsSeparableAlgebraObject A) (M : LocalModules A) {V : FreeMod A}
     (φ : V ⟶ FreeMod.of M.obj.A) : (φ ≫ idem hA M).hom = φ.hom ≫ M.obj.a ≫ sec hA M := by
   rw [FreeMod.comp_hom, idem_hom, act_sec]
 
 /-- A morphism of free modules with values in the free module on `M` is fixed by the
 idempotent of `M` exactly when it is its composite with the action followed by the section. -/
-theorem comp_idem_eq_iff (hA : IsSeparableAlgebra A) (M : LocalModules A) {V : FreeMod A}
+theorem comp_idem_eq_iff (hA : IsSeparableAlgebraObject A) (M : LocalModules A) {V : FreeMod A}
     (φ : V ⟶ FreeMod.of M.obj.A) : φ ≫ idem hA M = φ ↔ (φ.hom ≫ M.obj.a) ≫ sec hA M = φ.hom := by
   rw [FreeMod.Hom.ext_iff, comp_idem_hom, Category.assoc]
 
@@ -155,25 +122,25 @@ theorem comp_hom_act (M : LocalModules A) {V W : FreeMod A} (ψ : V ⟶ W)
     Category.assoc]
 
 /-- The morphism `sec hA M` of free modules is idempotent. -/
-theorem idem_comp_idem (hA : IsSeparableAlgebra A) (M : LocalModules A) :
+theorem idem_comp_idem (hA : IsSeparableAlgebraObject A) (M : LocalModules A) :
     idem hA M ≫ idem hA M = idem hA M := by
   rw [comp_idem_eq_iff, idem_hom, sec_act, Category.id_comp]
 
 /-- Two morphisms of free modules with values in the free module on `M` that are fixed by the
 idempotent of `M` are equal when they agree after the action of `A` on `M`. -/
-theorem hom_ext_of_comp_idem (hA : IsSeparableAlgebra A) (M : LocalModules A) {V : FreeMod A}
+theorem hom_ext_of_comp_idem (hA : IsSeparableAlgebraObject A) (M : LocalModules A) {V : FreeMod A}
     {φ ψ : V ⟶ FreeMod.of M.obj.A} (hφ : φ ≫ idem hA M = φ) (hψ : ψ ≫ idem hA M = ψ)
     (h : φ.hom ≫ M.obj.a = ψ.hom ≫ M.obj.a) : φ = ψ := by
   ext
   rw [← (comp_idem_eq_iff hA M φ).1 hφ, ← (comp_idem_eq_iff hA M ψ).1 hψ, h]
 
 /-- The retract of the free module on `M` cut out by the idempotent of `M`. -/
-noncomputable def toProjModObj (hA : IsSeparableAlgebra A) (M : LocalModules A) : ProjMod A :=
+noncomputable def toProjModObj (hA : IsSeparableAlgebraObject A) (M : LocalModules A) : ProjMod A :=
   ⟨FreeMod.of M.obj.A, idem hA M, idem_comp_idem hA M⟩
 
 /-- A morphism `f` of modules followed by the section of the action on its target is the
 section of the action on its source followed by `f` on the free modules. -/
-theorem comp_sec {M N : LocalModules A} (hA : IsSeparableAlgebra A) (f : M.obj.A ⟶ N.obj.A)
+theorem comp_sec {M N : LocalModules A} (hA : IsSeparableAlgebraObject A) (f : M.obj.A ⟶ N.obj.A)
     (hf : M.obj.a ≫ f = f ▷ A ≫ N.obj.a) :
     sec hA M ≫ (f ≫ sec hA N) ▷ A ≫ FreeMod.act A N.obj.A = f ≫ sec hA N := by
   rw [comp_whiskerRight, Category.assoc, ← act_sec, ← Category.assoc (f ▷ A), ← hf,
@@ -181,7 +148,7 @@ theorem comp_sec {M N : LocalModules A} (hA : IsSeparableAlgebra A) (f : M.obj.A
 
 /-- A morphism `f` of modules gives the morphism `f ≫ sec hA N` of free modules, which is
 fixed by the idempotents of the two modules. -/
-theorem idem_comp_map_comp_idem (hA : IsSeparableAlgebra A) {M N : LocalModules A} (f : M.obj.A ⟶ N.obj.A)
+theorem idem_comp_map_comp_idem (hA : IsSeparableAlgebraObject A) {M N : LocalModules A} (f : M.obj.A ⟶ N.obj.A)
     (hf : M.obj.a ≫ f = f ▷ A ≫ N.obj.a) :
     idem hA M ≫ (⟨f ≫ sec hA N⟩ : (FreeMod.of M.obj.A : FreeMod A) ⟶ FreeMod.of N.obj.A) ≫ idem hA N =
       ⟨f ≫ sec hA N⟩ := by
@@ -198,7 +165,7 @@ theorem idem_comp_map_comp_idem (hA : IsSeparableAlgebra A) {M N : LocalModules 
 local modules over a separable algebra `A` to the retracts of free `A`-modules: a module `M`
 goes to the free module on `M` with the idempotent `sec hA M`, and a morphism `f : M ⟶ N` of
 modules to the morphism `f ≫ sec hA N` of free modules. -/
-noncomputable def toProjMod (hA : IsSeparableAlgebra A) : LocalModules A ⥤ ProjMod A where
+noncomputable def toProjMod (hA : IsSeparableAlgebraObject A) : LocalModules A ⥤ ProjMod A where
   obj M := toProjModObj hA M
   map {M N} f := ⟨⟨f.hom.f ≫ sec hA N⟩, idem_comp_map_comp_idem hA f.hom.f (hom_comm f)⟩
   map_id M := by
@@ -214,24 +181,24 @@ noncomputable def toProjMod (hA : IsSeparableAlgebra A) : LocalModules A ⥤ Pro
 /-- The morphism of `C` from the generating object of a retract `U` of a free module to a
 module `N` that corresponds to a morphism `φ` from `U` to the image of `N`: the morphism `φ`
 followed by the action of `A` on `N`. -/
-noncomputable def ev (hA : IsSeparableAlgebra A) {U : ProjMod A} {N : LocalModules A}
+noncomputable def ev (hA : IsSeparableAlgebraObject A) {U : ProjMod A} {N : LocalModules A}
     (φ : U ⟶ (toProjMod hA).obj N) : U.X.obj ⟶ N.obj.A :=
   φ.f.hom ≫ N.obj.a
 
 /-- Two morphisms of retracts of free modules with values in the image of a module `N` are
 equal when the corresponding morphisms to `N` are. -/
-theorem toProjMod_hom_ext (hA : IsSeparableAlgebra A) {U : ProjMod A} {N : LocalModules A}
+theorem toProjMod_hom_ext (hA : IsSeparableAlgebraObject A) {U : ProjMod A} {N : LocalModules A}
     {φ ψ : U ⟶ (toProjMod hA).obj N} (h : ev hA φ = ev hA ψ) : φ = ψ :=
   Karoubi.Hom.ext (hom_ext_of_comp_idem hA N (Karoubi.comp_p φ) (Karoubi.comp_p ψ) h)
 
 /-- The morphism to a module that corresponds to a composite. -/
-theorem ev_comp (hA : IsSeparableAlgebra A) {U V : ProjMod A} {N : LocalModules A} (ψ : U ⟶ V)
+theorem ev_comp (hA : IsSeparableAlgebraObject A) {U V : ProjMod A} {N : LocalModules A} (ψ : U ⟶ V)
     (φ : V ⟶ (toProjMod hA).obj N) : ev hA (ψ ≫ φ) = ψ.f.hom ≫ ev hA φ ▷ A ≫ N.obj.a :=
   comp_hom_act N ψ.f φ.f
 
 /-- The morphism to a module `N` that corresponds to a morphism from a retract `U` of a free
 module is fixed by the idempotent of `U`. -/
-theorem p_ev (hA : IsSeparableAlgebra A) {U : ProjMod A} {N : LocalModules A}
+theorem p_ev (hA : IsSeparableAlgebraObject A) {U : ProjMod A} {N : LocalModules A}
     (φ : U ⟶ (toProjMod hA).obj N) : U.p.hom ≫ ev hA φ ▷ A ≫ N.obj.a = ev hA φ :=
   (comp_hom_act N U.p φ.f).symm.trans (congrArg (fun t : U.X ⟶ FreeMod.of N.obj.A => t.hom ≫ N.obj.a)
     (Karoubi.p_comp φ))
@@ -239,7 +206,7 @@ theorem p_ev (hA : IsSeparableAlgebra A) {U : ProjMod A} {N : LocalModules A}
 /-- The morphism from a retract `U` of a free module to the image of a module `N` given by a
 morphism `g` of `C` from the generating object of `U` to `N` that is fixed by the idempotent
 of `U`: the morphism `g ≫ sec hA N` of free modules. -/
-noncomputable def lift (hA : IsSeparableAlgebra A) {U : ProjMod A} {N : LocalModules A}
+noncomputable def lift (hA : IsSeparableAlgebraObject A) {U : ProjMod A} {N : LocalModules A}
     (g : U.X.obj ⟶ N.obj.A) (hg : U.p.hom ≫ g ▷ A ≫ N.obj.a = g) : U ⟶ (toProjMod hA).obj N :=
   ⟨⟨g ≫ sec hA N⟩, by
     have h1 : (⟨g ≫ sec hA N⟩ : U.X ⟶ FreeMod.of N.obj.A) ≫ idem hA N = ⟨g ≫ sec hA N⟩ := by
@@ -254,20 +221,20 @@ noncomputable def lift (hA : IsSeparableAlgebra A) {U : ProjMod A} {N : LocalMod
       ← Category.assoc U.p.hom, hg]⟩
 
 /-- The morphism of `C` that corresponds to the morphism of retracts given by `g` is `g`. -/
-@[simp] theorem ev_lift (hA : IsSeparableAlgebra A) {U : ProjMod A} {N : LocalModules A}
+@[simp] theorem ev_lift (hA : IsSeparableAlgebraObject A) {U : ProjMod A} {N : LocalModules A}
     (g : U.X.obj ⟶ N.obj.A) (hg : U.p.hom ≫ g ▷ A ≫ N.obj.a = g) : ev hA (lift hA g hg) = g := by
   change (g ≫ sec hA N) ≫ N.obj.a = g
   rw [Category.assoc, sec_act, Category.comp_id]
 
 /-- The morphism of `C` that corresponds to the image of a morphism `f` of modules is `f`. -/
-theorem ev_map (hA : IsSeparableAlgebra A) {M N : LocalModules A} (f : M ⟶ N) :
+theorem ev_map (hA : IsSeparableAlgebraObject A) {M N : LocalModules A} (f : M ⟶ N) :
     ev hA ((toProjMod hA).map f) = f.hom.f := by
   change (f.hom.f ≫ sec hA N) ≫ N.obj.a = f.hom.f
   rw [Category.assoc f.hom.f, sec_act, Category.comp_id]
 
 /-- The morphism to a module that corresponds to a composite with the image of a morphism `f`
 of modules is the composite with `f`. -/
-theorem ev_comp_map (hA : IsSeparableAlgebra A) {U : ProjMod A} {M N : LocalModules A}
+theorem ev_comp_map (hA : IsSeparableAlgebraObject A) {U : ProjMod A} {M N : LocalModules A}
     (ψ : U ⟶ (toProjMod hA).obj M) (f : M ⟶ N) :
     ev hA (ψ ≫ (toProjMod hA).map f) = ev hA ψ ≫ f.hom.f :=
   calc ev hA (ψ ≫ (toProjMod hA).map f)
@@ -279,7 +246,7 @@ theorem ev_comp_map (hA : IsSeparableAlgebra A) {U : ProjMod A} {M N : LocalModu
 
 /-- A morphism `g : M ⟶ N` of `C` between modules that is fixed by the section of the action
 on `M` is a morphism of modules. -/
-theorem act_comp_of_sec_comp (hA : IsSeparableAlgebra A) {M N : LocalModules A} (g : M.obj.A ⟶ N.obj.A)
+theorem act_comp_of_sec_comp (hA : IsSeparableAlgebraObject A) {M N : LocalModules A} (g : M.obj.A ⟶ N.obj.A)
     (hg : sec hA M ≫ g ▷ A ≫ N.obj.a = g) : M.obj.a ≫ g = g ▷ A ≫ N.obj.a := by
   have h2 : M.obj.a ≫ sec hA M ≫ g ▷ A ≫ N.obj.a = (sec hA M ≫ g ▷ A ≫ N.obj.a) ▷ A ≫ N.obj.a := by
     rw [← Category.assoc, act_sec, Category.assoc, ← FreeMod.act_naturality_assoc, freeModAct_act,
@@ -290,7 +257,7 @@ theorem act_comp_of_sec_comp (hA : IsSeparableAlgebra A) {M N : LocalModules A} 
 
 /-- The morphism of `C` that corresponds to a morphism between the images of two modules is a
 morphism of modules. -/
-theorem act_ev (hA : IsSeparableAlgebra A) {M N : LocalModules A}
+theorem act_ev (hA : IsSeparableAlgebraObject A) {M N : LocalModules A}
     (φ : (toProjMod hA).obj M ⟶ (toProjMod hA).obj N) :
     M.obj.a ≫ ev hA φ = ev hA φ ▷ A ≫ N.obj.a :=
   act_comp_of_sec_comp hA (ev hA φ) (p_ev hA φ)
@@ -298,13 +265,13 @@ theorem act_ev (hA : IsSeparableAlgebra A) {M N : LocalModules A}
 /-- The functor from the modules over a separable algebra to the retracts of free modules is
 full: a morphism `φ` between the images of `M` and `N` is the image of `φ` followed by the
 action of `A` on `N`. -/
-instance toProjMod_full (hA : IsSeparableAlgebra A) : (toProjMod hA).Full where
+instance toProjMod_full (hA : IsSeparableAlgebraObject A) : (toProjMod hA).Full where
   map_surjective φ :=
     ⟨homMk (ev hA φ) (act_ev hA φ), toProjMod_hom_ext hA (ev_map hA _)⟩
 
 /-- The functor from the modules over a separable algebra to the retracts of free modules is
 faithful. -/
-instance toProjMod_faithful (hA : IsSeparableAlgebra A) : (toProjMod hA).Faithful where
+instance toProjMod_faithful (hA : IsSeparableAlgebraObject A) : (toProjMod hA).Faithful where
   map_injective {M N} f g h := by
     apply hom_ext
     have hf := ev_map hA f
@@ -317,7 +284,7 @@ variable [Preadditive C] [MonoidalPreadditive C]
 
 /-- The functor from the modules over a separable algebra to the retracts of free modules is
 additive. -/
-instance toProjMod_additive (hA : IsSeparableAlgebra A) : (toProjMod hA).Additive where
+instance toProjMod_additive (hA : IsSeparableAlgebraObject A) : (toProjMod hA).Additive where
   map_add {_ N} {f g} := by
     apply Karoubi.Hom.ext
     ext
@@ -326,7 +293,7 @@ instance toProjMod_additive (hA : IsSeparableAlgebra A) : (toProjMod hA).Additiv
 /-- The functor from the modules over a separable algebra to the retracts of free modules is
 linear. -/
 instance toProjMod_linear (k : Type w) [Field k] [Linear k C] [MonoidalLinear k C]
-    (hA : IsSeparableAlgebra A) : (toProjMod hA).Linear k where
+    (hA : IsSeparableAlgebraObject A) : (toProjMod hA).Linear k where
   map_smul {_ N} f c := by
     apply Karoubi.Hom.ext
     ext

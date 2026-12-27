@@ -9,7 +9,7 @@ The connected étale algebra of a central functor.
 public import CatLib.TensorCategory.CentralAlgebra.Algebra
 public import CatLib.TensorCategory.FusionSubcategory
 public import CatLib.TensorCategory.SubcategoryLift
-public import CatLib.TensorCategory.Condensable
+public import CatLib.TensorCategory.Module.AlgebraTensor
 
 @[expose] public section
 set_option backward.isDefEq.respectTransparency false
@@ -94,7 +94,7 @@ include k in
 functor to the Drinfeld centre of a fusion category is commutative, separable and connected. -/
 theorem exists_condensable_of_central [CharZero k] (G : C ⥤ Center D) [G.Braided]
     [(G ⋙ Center.forget D).Additive] [(G ⋙ Center.forget D).Linear k] :
-    ∃ (A : C) (_ : MonObj A), IsCondensable k A ∧
+    ∃ (A : C) (_ : MonObj A), IsConnectedEtaleAlgebraObject k A ∧
       ∀ X : C, Module.finrank k (X ⟶ A) =
         Module.finrank k ((G ⋙ Center.forget D).obj X ⟶ 𝟙_ D) := by
   let F := G ⋙ Center.forget D
@@ -124,8 +124,8 @@ theorem exists_condensable_of_central [CharZero k] (G : C ⥤ Center D) [G.Braid
         map_add' := fun f g => by rw [F.map_add, Preadditive.add_comp]
         map_smul' := fun r f => by rw [F.map_smul, Linear.smul_comp, RingHom.id_apply] }
     exact (LinearEquiv.ofBijective l (hbij' X)).finrank_eq
-  refine ⟨A, mA, ⟨isCommMonObj_of_central G A e.hom (fun f g h => (hbij' _).1 h)
-    (congrArg InducedCategory.Hom.hom hmul), hsep, ?_⟩, heq⟩
+  refine ⟨A, mA, ⟨⟨isCommMonObj_of_central G A e.hom (fun f g h => (hbij' _).1 h)
+    (congrArg InducedCategory.Hom.hom hmul), hsep⟩, ?_⟩, heq⟩
   rw [heq, (Linear.homCongr k (Functor.Monoidal.εIso F).symm (Iso.refl (𝟙_ D))).finrank_eq]
   have := AdmitsLocallyFinite.hasKernels k D
   have := fun X Y : D => AdmitsLocallyFinite.finite_hom (k := k) X Y

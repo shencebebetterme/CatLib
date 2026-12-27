@@ -158,7 +158,7 @@ variable [∀ X : D, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
 variable [∀ X : D, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 
 /-- For a separable algebra `A` the functor preserves the tensor products over `A`. -/
-theorem isLaxLift_map (hA : IsSeparableAlgebra A) : IsLaxLift (map F A) := by
+theorem isLaxLift_map (hA : IsSeparableAlgebraObject A) : IsLaxLift (map F A) := by
   refine .mk (fun M N => ?_) (fun M N => ?_) (fun M N => ?_) ?_
   · rw [compTensor_map]
     change (Functor.LaxMonoidal.μ F M.obj.A A ≫ F.map M.obj.a) ▷ F.obj N.obj.A ≫
@@ -207,7 +207,7 @@ the comparison `F M ⊗ F N ≅ F (M ⊗ N)`.
 
 For fusion categories the requisite coequalizers and preservation hold automatically. -/
 @[instance_reducible]
-noncomputable def mapBraided (hA : IsSeparableAlgebra A) : (map F A).Braided :=
+noncomputable def mapBraided (hA : IsSeparableAlgebraObject A) : (map F A).Braided :=
   (isLaxLift_map F hA).braided fun M N => by
     rw [compTensor_map, compTensor_map]
     change (Functor.LaxMonoidal.μ F M.obj.A N.obj.A ≫ F.map (LocalModules.tensorπ M N)) ≫

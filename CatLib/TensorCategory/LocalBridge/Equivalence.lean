@@ -44,7 +44,7 @@ variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 
 /-- The unit morphism of `toProjMod hA` commutes with the half-braidings of the unit of the
 centre and of the unit local module. -/
-theorem ε_whiskerRight_comp_halfBraiding (hA : IsSeparableAlgebra A) (U : ProjMod A) :
+theorem ε_whiskerRight_comp_halfBraiding (hA : IsSeparableAlgebraObject A) (U : ProjMod A) :
     Functor.LaxMonoidal.ε (toProjMod hA) ▷ U ≫ ((projectiveHalfBraiding hA (𝟙_ (LocalModules A))).β U).hom =
       ((𝟙_ (Center (ProjMod A))).2.β U).hom ≫ U ◁ Functor.LaxMonoidal.ε (toProjMod hA) :=
   Center.whiskerRight_comp_halfBraiding_of_centralizer_essImage (ProjMod.central A)
@@ -54,7 +54,7 @@ theorem ε_whiskerRight_comp_halfBraiding (hA : IsSeparableAlgebra A) (U : ProjM
 
 /-- The tensorators of `toProjMod hA` commute with the half-braidings of the tensor product,
 in the centre, of two local modules and of their tensor product over `A`. -/
-theorem μ_whiskerRight_comp_halfBraiding (hA : IsSeparableAlgebra A) (M N : LocalModules A)
+theorem μ_whiskerRight_comp_halfBraiding (hA : IsSeparableAlgebraObject A) (M N : LocalModules A)
     (U : ProjMod A) :
     Functor.LaxMonoidal.μ (toProjMod hA) M N ▷ U ≫ ((projectiveHalfBraiding hA (M ⊗ N)).β U).hom =
       ((α_ ((toProjMod hA).obj M) ((toProjMod hA).obj N) U).hom ≫
@@ -71,7 +71,7 @@ theorem μ_whiskerRight_comp_halfBraiding (hA : IsSeparableAlgebra A) (M N : Loc
 
 /-- The functor from the local modules to the Drinfeld centre of the retracts of free modules
 is monoidal, with the structure morphisms of `toProjMod hA`. -/
-noncomputable instance centerLiftMonoidal (hA : IsSeparableAlgebra A) :
+noncomputable instance centerLiftMonoidal (hA : IsSeparableAlgebraObject A) :
     (centerLift hA).Monoidal :=
   Center.liftFunctorMonoidal (toProjMod hA) (projectiveHalfBraiding hA)
     (map_whiskerRight_comp_halfBraiding hA) (ε_whiskerRight_comp_halfBraiding hA)
@@ -79,7 +79,7 @@ noncomputable instance centerLiftMonoidal (hA : IsSeparableAlgebra A) :
 
 /-- The tensorators of `toProjMod hA` carry the inverse of the braiding of two local modules to
 the half-braiding of the first at the second. -/
-theorem μ_comp_map_braiding_inv (hA : IsSeparableAlgebra A) (M N : LocalModules A) :
+theorem μ_comp_map_braiding_inv (hA : IsSeparableAlgebraObject A) (M N : LocalModules A) :
     Functor.LaxMonoidal.μ (toProjMod hA) M N ≫ (toProjMod hA).map (β_ N M).inv =
       ((projectiveHalfBraiding hA M).β ((toProjMod hA).obj N)).hom ≫
         Functor.LaxMonoidal.μ (toProjMod hA) N M := by
@@ -99,7 +99,7 @@ theorem μ_comp_map_braiding_inv (hA : IsSeparableAlgebra A) (M N : LocalModules
 /-- The functor from the local modules to the Drinfeld centre of the retracts of free modules
 is braided for the reverse braiding of the local modules. -/
 @[instance_reducible]
-noncomputable def centerLiftBraided (hA : IsSeparableAlgebra A) :
+noncomputable def centerLiftBraided (hA : IsSeparableAlgebraObject A) :
     @Functor.Braided (LocalModules A) _ _ (reverseBraiding (LocalModules A))
       (Center (ProjMod A)) _ _ _ (centerLift hA) :=
   @Center.liftFunctorBraided (LocalModules A) _ (ProjMod A) _ _ (toProjMod hA) (projectiveHalfBraiding hA)
@@ -109,14 +109,14 @@ noncomputable def centerLiftBraided (hA : IsSeparableAlgebra A) :
 
 /-- The functor from the local modules to the centralizer of the image of the central functor
 is monoidal, with the structure morphisms of `toProjMod hA`. -/
-noncomputable instance toCentralizerMonoidal (hA : IsSeparableAlgebra A) :
+noncomputable instance toCentralizerMonoidal (hA : IsSeparableAlgebraObject A) :
     (toCentralizer hA).Monoidal :=
   SubcategoryLift.monoidal (braidedCentralizer (ProjMod.central A).essImage) (centerLift hA)
     (centralizer_centerLift hA)
 
 /-- The functor from the local modules to the centralizer of the image of the central functor,
 taken with the reverse braiding, is braided. -/
-noncomputable instance toCentralizerBraided (hA : IsSeparableAlgebra A) :
+noncomputable instance toCentralizerBraided (hA : IsSeparableAlgebraObject A) :
     (toCentralizer hA).Braided where
   braided X Y := by
     have hb : Functor.LaxMonoidal.μ (centerLift hA) Y X ≫ (centerLift hA).map (β_ X Y).inv =

@@ -7,7 +7,7 @@ public import CatLib.FusionCategory.ModularExtension.Sixteen.Structure
 public import CatLib.TensorCategory.CyclicAlgebraComm
 public import CatLib.TensorCategory.CyclicAlgebraSeparable
 public import CatLib.TensorCategory.DeligneProductPremodular
-public import CatLib.TensorCategory.Condensable
+public import CatLib.TensorCategory.Module.AlgebraTensor
 
 @[expose] public section
 /-! # The diagonal boson of a Deligne product and its algebra -/

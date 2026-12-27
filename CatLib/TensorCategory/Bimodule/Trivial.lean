@@ -10,7 +10,7 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 @[expose] public section
 /-! # Bimodules over the trivial algebra -/
 
-universe w v u
+universe v u
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 
@@ -25,31 +25,4 @@ theorem actRight_eq {B : Mon C} (M : Bimod B (Mon.trivial C)) : M.actRight = (ρ
     rwa [whiskerLeft_id, Category.id_comp] at ha
   exact h M.actRight M.actRight_one
 
-variable {R S T U : Mon C}
-
-variable [HasCoequalizers C]
-
-variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
-  [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
-
 end Bimod.Trivial
-
-namespace CatLib.TensorCategory
-
-variable (k : Type w) [Field k] [IsAlgClosed k] [CharZero k]
-variable {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]
-
-omit [Preadditive C] in
-/-- The unit object, as the trivial algebra, is separable. -/
-theorem isSeparableAlgebra_trivial : IsSeparableAlgebra (Mon.trivial C).X := by
-  refine ⟨(λ_ (𝟙_ C)).inv, ?_, ?_, ?_⟩
-  · show (λ_ (𝟙_ C)).inv ≫ (λ_ (𝟙_ C)).hom = 𝟙 (𝟙_ C)
-    simp
-  · show 𝟙_ C ◁ (λ_ (𝟙_ C)).inv ≫ (α_ (𝟙_ C) (𝟙_ C) (𝟙_ C)).inv ≫ (λ_ (𝟙_ C)).hom ▷ 𝟙_ C =
-      (λ_ (𝟙_ C)).hom ≫ (λ_ (𝟙_ C)).inv
-    monoidal
-  · show (λ_ (𝟙_ C)).inv ▷ 𝟙_ C ≫ (α_ (𝟙_ C) (𝟙_ C) (𝟙_ C)).hom ≫ 𝟙_ C ◁ (λ_ (𝟙_ C)).hom =
-      (λ_ (𝟙_ C)).hom ≫ (λ_ (𝟙_ C)).inv
-    monoidal
-
-end CatLib.TensorCategory

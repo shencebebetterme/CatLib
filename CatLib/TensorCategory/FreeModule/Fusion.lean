@@ -7,7 +7,7 @@ public import CatLib.CategoryTheory.KaroubiLeftRigid
 public import CatLib.CategoryTheory.Semisimple.Abelian.Indecomposable
 public import CatLib.TensorCategory.FreeModule.Forget
 public import CatLib.TensorCategory.FreeModule.Rigid
-public import CatLib.TensorCategory.Condensable
+public import CatLib.TensorCategory.Module.AlgebraTensor
 public import Mathlib.CategoryTheory.Idempotents.Biproducts
 
 @[expose] public section
@@ -205,9 +205,9 @@ theorem bijective_algebraMap_end_unit (h : Module.finrank k (𝟙_ C ⟶ A) = 1)
 algebra (commutative, separable and connected) of a braided fusion category `C` over a field
 `k`.  Then the idempotent completion of the category of free `A`-modules, with the tensor
 product over `A`, is a fusion category. -/
-theorem isFusion [AdmitsFusion k C] (hA : IsCondensable k A) : AdmitsFusion k (ProjMod A) := by
+theorem isFusion [AdmitsFusion k C] (hA : IsConnectedEtaleAlgebraObject k A) : AdmitsFusion k (ProjMod A) := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
-  obtain ⟨-, hsep, hconn⟩ := hA
+  obtain ⟨⟨-, hsep⟩, hconn⟩ := hA
   have hbi : HasFiniteBiproducts C := AdmitsLocallyFinite.hasFiniteBiproducts k C
   obtain ⟨r⟩ := AdmitsMultitensor.hasDuals (k := k) (C := C)
   have hfin : ∀ P Q : ProjMod A, Module.Finite k (P ⟶ Q) := fun P Q =>

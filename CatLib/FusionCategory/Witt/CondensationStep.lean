@@ -6,7 +6,7 @@ module
 public import CatLib.CategoryTheory.Abelian.DeligneProduct.LinearLift
 public import CatLib.TensorCategory.DeligneProductBox
 public import CatLib.TensorCategory.ModularDeligneProduct
-public import CatLib.FusionCategory.Witt.CenterCancellation
+public import CatLib.FusionCategory.LagrangianTransport
 public import CatLib.FusionCategory.Witt.LagrangianCenter
 public import CatLib.FusionCategory.Witt.Products
 public import CatLib.TensorCategory.WittRelation.ProductExtension

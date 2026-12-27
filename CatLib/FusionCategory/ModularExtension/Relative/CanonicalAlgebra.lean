@@ -117,7 +117,7 @@ variable [hT : Fact (IsDeligneProduct ℂ T)] [κ.Full]
 
 /-- The canonical algebra is condensable. -/
 theorem isCondensable_glue [BraidedCategory P] [MonoidalLinear ℂ P] [AdmitsFusion ℂ M] [AdmitsFusion ℂ N]
-    (hb : IsProdBraided T) : IsCondensable ℂ (glue ι κ T) := by
+    (hb : IsProdBraided T) : IsConnectedEtaleAlgebraObject ℂ (glue ι κ T) := by
   have : Fact (IsProdBraided (revRev T)) := ⟨hb⟩
   exact canonicalAlgebra.isCondensable _ κ (revRev T)
 

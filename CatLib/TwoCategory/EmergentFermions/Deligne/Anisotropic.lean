@@ -53,7 +53,7 @@ theorem isSuperFibre_fgModuleCat :
 /-- **A completely anisotropic symmetric fusion category is that of vector spaces or of super vector
 spaces.** -/
 theorem forall_iso_unit_or_isBraidedEquivalent (hsym : ∀ X Y : S, Centralizes X Y)
-    (hA : ∀ (B : S) [MonObj B], IsCondensable k B → Nonempty (B ≅ 𝟙_ S)) :
+    (hA : ∀ (B : S) [MonObj B], IsConnectedEtaleAlgebraObject k B → Nonempty (B ≅ 𝟙_ S)) :
     (∀ X : S, Simple X → Nonempty (X ≅ 𝟙_ S)) ∨ IsBraidedEquivalent k (SuperVec k).1 S := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := S)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := S)
@@ -92,7 +92,7 @@ theorem forall_iso_unit_or_isBraidedEquivalent (hsym : ∀ X Y : S, Centralizes 
 
 /-- **Completely anisotropic symmetric fusion categories have a super fibre functor.** -/
 theorem exists_isSuperFibre_of_anisotropic (hsym : ∀ X Y : S, Centralizes X Y)
-    (hA : ∀ (B : S) [MonObj B], IsCondensable k B → Nonempty (B ≅ 𝟙_ S)) :
+    (hA : ∀ (B : S) [MonObj B], IsConnectedEtaleAlgebraObject k B → Nonempty (B ≅ 𝟙_ S)) :
     ∃ (V : S ⥤ ModuleCat.{v} k) (_ : V.Monoidal) (π : 𝟭 S ⟶ 𝟭 S), IsSuperFibre k V π ∧
       ∀ X : S, Simple X → ¬ Nonempty (X ≅ 𝟙_ S) → π.app X = -𝟙 X := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := S)

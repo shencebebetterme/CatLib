@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.RetractImage
 /-
 Fully faithful exact functors into a braided rigid category: the image is closed under subquotients.
 -/
@@ -129,31 +130,6 @@ theorem exists_greatest_quotient [Preadditive P] [HasBinaryBiproducts P]
   exact ⟨Abelian.epiDesc q f hf, Abelian.comp_epiDesc q f hf⟩
 
 end Subquotient
-
-/-- A retract of a value of a fully faithful functor on an abelian category is a value. -/
-theorem mem_essImage_of_retract {P : Type u'} [Category.{v'} P] [Abelian P] {E : Type u}
-    [Category.{v} E] {G : P ⥤ E} [G.Full] [G.Faithful] {N : P} {V : E}
-    (s : V ⟶ G.obj N) (r : G.obj N ⟶ V) (h : s ≫ r = 𝟙 V) : G.essImage V := by
-  let e : N ⟶ N := G.preimage (r ≫ s)
-  have he : G.map e = r ≫ s := G.map_preimage _
-  have hee : e ≫ e = e := G.map_injective (by
-    rw [G.map_comp, he, Category.assoc, reassoc_of% h])
-  let a := Abelian.factorThruImage e
-  let b := Abelian.image.ι e
-  have hab : a ≫ b = e := Abelian.image.fac e
-  have hba : b ≫ a = 𝟙 _ := by
-    rw [← cancel_mono b, ← cancel_epi a]
-    simp [hab, reassoc_of% hab, hee]
-  refine ⟨Abelian.image e, ⟨⟨G.map b ≫ r, s ≫ G.map a, ?_, ?_⟩⟩⟩
-  · calc (G.map b ≫ r) ≫ s ≫ G.map a = G.map b ≫ (r ≫ s) ≫ G.map a := by
-          simp only [Category.assoc]
-      _ = G.map (b ≫ (a ≫ b) ≫ a) := by rw [← he, hab, G.map_comp, G.map_comp]
-      _ = 𝟙 _ := by
-          rw [Category.assoc, hba, Category.comp_id, hba, G.map_id]
-  · calc (s ≫ G.map a) ≫ G.map b ≫ r = s ≫ G.map (a ≫ b) ≫ r := by
-          simp only [Category.assoc, G.map_comp]
-      _ = (s ≫ r) ≫ s ≫ r := by simp only [hab, he, Category.assoc]
-      _ = 𝟙 V := by rw [h, Category.comp_id]
 
 section Monoidal
 
@@ -326,8 +302,8 @@ theorem exists_epi_unit_forall_mem_essImage :
     whiskerLeftIso V (β_ Qᘁ Q) ≪≫ (α_ V Q Qᘁ).symm
   obtain ⟨h, hh⟩ := injYQ (hV.tensor hmul hQ) (IsImageSubquotient.obj N) (s ≫ i)
     (mono_comp s i) e.hom
-  exact mem_essImage_of_retract (s ≫ i) (h ≫ e.inv) (by
-    rw [← Category.assoc (s ≫ i), hh, Iso.hom_inv_id])
+  exact CatLib.mem_essImage_of_retract (.ofFullyFaithful G) ⟨s ≫ i, h ≫ e.inv, by
+    rw [← Category.assoc (s ≫ i), hh, Iso.hom_inv_id]⟩
 
 /-- The essential image of a fully faithful exact functor with these properties consists of
 all subquotients of its values, so it is closed under subobjects and quotients. -/

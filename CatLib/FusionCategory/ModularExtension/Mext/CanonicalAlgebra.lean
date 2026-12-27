@@ -8,7 +8,7 @@ public import CatLib.TensorCategory.Center.Regular
 public import CatLib.TensorCategory.Center.CanonicalAlgebra.Separable
 public import CatLib.TensorCategory.Center.CanonicalAlgebra.Swap
 public import CatLib.TensorCategory.RevBraided
-public import CatLib.TensorCategory.Condensable
+public import CatLib.TensorCategory.Module.AlgebraTensor
 public import CatLib.TensorCategory.ProdBraided
 
 @[expose] public section
@@ -234,7 +234,7 @@ multiplication by the sum over the simple objects `x` of the coevaluations of `x
 one of the two dimensions of `x`; the sum of the squared norms of the simple objects of `B` is
 not zero. -/
 theorem canonicalAlgebra.isSeparableAlgebra [MonoidalLinear ℂ P]
-    [Fact (IsDeligneProduct ℂ T)] : IsSeparableAlgebra (canonicalAlgebra ι ι' T) := by
+    [Fact (IsDeligneProduct ℂ T)] : IsSeparableAlgebraObject (canonicalAlgebra ι ι' T) := by
   classical
   have hC : AdmitsFusion ℂ B := inferInstance
   have hunit : Function.Bijective (algebraMap ℂ (End (𝟙_ B))) := AdmitsTensor.unit_scalars (k := ℂ) (C := B)

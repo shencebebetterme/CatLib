@@ -33,7 +33,7 @@ variable {A : C} [MonObj A] [IsCommMonObj A]
 
 /-- For a separable algebra `A` the two actions of `A` on the tensor product of two local modules
 have a split coequalizer. -/
-theorem hasSplitCoequalizer_tensor [IsIdempotentComplete C] (hA : IsSeparableAlgebra A)
+theorem hasSplitCoequalizer_tensor [IsIdempotentComplete C] (hA : IsSeparableAlgebraObject A)
     (M N : LocalModules A) : HasSplitCoequalizer (M.obj.a ▷ N.obj.A)
       ((α_ M.obj.A A N.obj.A).hom ≫ M.obj.A ◁ ((β_ A N.obj.A).hom ≫ N.obj.a)) := by
   obtain ⟨i, hi, hl, -⟩ := CatLib.TensorCategory.Bimod.exists_section_actLeft (A := ⟨A⟩) (B := ⟨A⟩) hA (RightModules.braidedBimodule (Mon.mk A) N.obj)

@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.SeparableAlgebra
+public import CatLib.TensorCategory.Module.AlgebraObjects
 public import Mathlib.CategoryTheory.Monoidal.Bimod
 public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
@@ -312,11 +312,13 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] {A B : Mon C}
 
 /-- Averaging over separability idempotents: if every morphism of the ambient category
 is von Neumann regular, so is every morphism of bimodules over separable algebras. -/
-theorem Bimod.exists_comp_comp_eq (hA : IsSeparableAlgebra A.X) (hB : IsSeparableAlgebra B.X)
+theorem Bimod.exists_comp_comp_eq (hA : IsSeparableAlgebraObject A.X) (hB : IsSeparableAlgebraObject B.X)
     (hreg : ∀ {X Y : C} (f : X ⟶ Y), ∃ g : Y ⟶ X, f ≫ g ≫ f = f) {M N : Bimod A B}
     (f : M ⟶ N) : ∃ g : N ⟶ M, f ≫ g ≫ f = f := by
-  obtain ⟨s, hs1, hsL, hsR⟩ := hA
-  obtain ⟨t, ht1, htL, htR⟩ := hB
+  obtain ⟨s, ⟨hsL, hsR⟩, hs1⟩ := hA
+  symm at hsL hsR
+  obtain ⟨t, ⟨htL, htR⟩, ht1⟩ := hB
+  symm at htL htR
   obtain ⟨g₀, hg₀⟩ := hreg f.hom
   have hl : N.actLeft ≫ Bimod.leftAverage s N.actLeft M.actLeft g₀ =
       A.X ◁ Bimod.leftAverage s N.actLeft M.actLeft g₀ ≫ M.actLeft :=

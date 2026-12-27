@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.FusionCategory.LagrangianTransport
 public import CatLib.TensorCategory.LocalModule.FreeTrace
 public import CatLib.TensorCategory.LocalModule.FreeMonodromy
 public import CatLib.TwoCategory.EmergentFermions.Deligne.TransparentAlgebra
@@ -107,8 +108,8 @@ theorem nonempty_iso_unit_of_transparent {E : Type u₁} [Category.{v₁} E] [Pr
     [Linear k E] [MonoidalCategory E] [BraidedCategory E] [AdmitsFusion k E] {S : Type u}
     [Category.{v} S] [Preadditive S] [Linear k S] [MonoidalCategory S] [BraidedCategory S]
     [AdmitsFusion k S] (F : E ⥤ S) [F.Braided] [F.Additive] [F.Linear k] {A : E}
-    (hA : ∀ (A' : E) [MonObj A'], IsCondensable k A' → (∀ Y, Centralizes A' Y) → FPdim A' ≤ FPdim A)
-    (hd : fusionGlobalFPDim (C := E) k = fusionGlobalFPDim (C := S) k * FPdim A) (B : S) [MonObj B] (hB : IsCondensable k B)
+    (hA : ∀ (A' : E) [MonObj A'], IsConnectedEtaleAlgebraObject k A' → (∀ Y, Centralizes A' Y) → FPdim A' ≤ FPdim A)
+    (hd : fusionGlobalFPDim (C := E) k = fusionGlobalFPDim (C := S) k * FPdim A) (B : S) [MonObj B] (hB : IsConnectedEtaleAlgebraObject k B)
     (h : ∀ Y, Centralizes Y B) : Nonempty (B ≅ 𝟙_ S) := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := S)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := S)
@@ -117,17 +118,17 @@ theorem nonempty_iso_unit_of_transparent {E : Type u₁} [Category.{v₁} E] [Pr
     AdmitsMultitensor.preservesColimits_tensorLeft k
   have : ∀ X : S, PreservesColimitsOfSize.{0, 0} (tensorRight X) :=
     AdmitsMultitensor.preservesColimits_tensorRight k
-  have : IsCommMonObj B := hB.1
+  have : IsCommMonObj B := hB.1.1
   have : AdmitsFusion k (LocalModules B) := LocalModules.isFusion_of_isCondensable k B hB fun N => h N.obj.A
   let L : S ⥤ LocalModules B := LocalModules.freeOn (𝟭 S) _ h
   have h1 := FPdimCat_eq_mul_FPdim_of_surjective k L B
     (LocalModules.finrank_hom_freeOn k (𝟭 S) h (Iso.refl B)) fun N _ => by
-      obtain ⟨i, r, hir⟩ := LocalModules.exists_retract_free hB.2.1 N (h N.obj.A)
+      obtain ⟨i, r, hir⟩ := LocalModules.exists_retract_free hB.1.2 N (h N.obj.A)
       exact ⟨N.obj.A, r, fun h0 => id_nonzero N (hir.symm.trans (h0 ▸ comp_zero))⟩
   have h2 := CatLib.HigherCategory.EmergentFermions.le_FPdimCat_of_transparent k hA hd (F ⋙ L)
   have h3 := zero_lt_one.trans_le (one_le_FPdimCat_of_isFusion k (LocalModules B))
   rw [h1] at h2
-  exact ⟨(exists_isMonHom_iso_unit_of_FPdim_lt_two k hB.2.2 (by nlinarith)).choose⟩
+  exact ⟨(exists_isMonHom_iso_unit_of_FPdim_lt_two k hB.2 (by nlinarith)).choose⟩
 
 /-- The dimension of the centralizer of a completely anisotropic symmetric subcategory. -/
 theorem FPdimCat_mul_FPdimCat_centralizer_of_anisotropic {N : Type u} [Category.{v} N]
@@ -135,7 +136,7 @@ theorem FPdimCat_mul_FPdimCat_centralizer_of_anisotropic {N : Type u} [Category.
     (hN : HasTrivialMugerCenter N) (K : ObjectProperty N) [IsThickMonoidal K]
     [AdmitsFusion k K.FullSubcategory] [AdmitsFusion k (braidedCentralizer K).FullSubcategory]
     (hK : K ≤ braidedCentralizer K)
-    (hA : ∀ (B : K.FullSubcategory) [MonObj B], IsCondensable k B → Nonempty (B ≅ 𝟙_ _)) :
+    (hA : ∀ (B : K.FullSubcategory) [MonObj B], IsConnectedEtaleAlgebraObject k B → Nonempty (B ≅ 𝟙_ _)) :
     fusionGlobalFPDim (C := K.FullSubcategory) k * fusionGlobalFPDim (C := (braidedCentralizer K).FullSubcategory) k = fusionGlobalFPDim (C := N) k := by
   classical
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := N)
@@ -206,9 +207,9 @@ theorem FPdimCat_mul_FPdimCat_centralizer {M : Type u} [Category.{v} M] [Preaddi
   obtain ⟨T, _, hT, -, hmax⟩ :=
     CatLib.HigherCategory.EmergentFermions.exists_isCondensable_transparent k (B := P.FullSubcategory)
   let A : M := P.ι.obj T
-  have hA : IsCondensable k A := isCondensable_map T k P.ι hT
-  have : IsCommMonObj A := hA.1
-  have : AdmitsFusion k (LocalModules A) := LocalModules.isFusion_of_isNondegenerate k hM hA
+  have hA : IsConnectedEtaleAlgebraObject k A := hT.map P.ι P.fullyFaithfulι
+  have : IsCommMonObj A := hA.1.1
+  have : AdmitsFusion k (LocalModules A) := LocalModules.admitsFusion k hA
   have h (X : P.FullSubcategory) : Centralizes (P.ι.obj X) A := hP _ X.property _ T.property
   have h' (X : (braidedCentralizer P).FullSubcategory) : Centralizes ((braidedCentralizer P).ι.obj X) A :=
     X.property _ T.property
@@ -241,7 +242,7 @@ theorem FPdimCat_mul_FPdimCat_centralizer {M : Type u} [Category.{v} M] [Preaddi
     have hN' : braidedCentralizer P N.obj.A := fun Z hZ =>
       ((LocalModules.centralizes_free_iff (h ⟨Z, hZ⟩) N).mp
         (hN _ ⟨⟨Z, hZ⟩, ⟨.refl _⟩⟩).symm).symm
-    obtain ⟨i, r, hir⟩ := LocalModules.exists_retract_free hA.2.1 N (h' ⟨N.obj.A, hN'⟩)
+    obtain ⟨i, r, hir⟩ := LocalModules.exists_retract_free hA.1.2 N (h' ⟨N.obj.A, hN'⟩)
     exact ⟨⟨N.obj.A, hN'⟩, ⟨i, r, hir⟩⟩
   let _ : (K.lift F fun X => ⟨X, ⟨.refl _⟩⟩).Monoidal := SubcategoryLift.monoidal K F _
   let _ : (K.lift F fun X => ⟨X, ⟨.refl _⟩⟩).Braided :=
@@ -253,7 +254,7 @@ theorem FPdimCat_mul_FPdimCat_centralizer {M : Type u} [Category.{v} M] [Preaddi
       nonempty_iso_unit_of_transparent k (K.lift F fun X => ⟨X, ⟨.refl _⟩⟩) hmax h1 B hB
         fun Y => Centralizes.of_map K.ι (hKK _ Y.property _ B.property)
   rw [h1, h2, FPdim_fullSubcategory k P, FPdim_fullSubcategory k (braidedCentralizer P),
-    ← LocalModules.FPdimCat_mul_FPdim_sq k hM hA, ← h3]
+    ← LocalModules.globalFPDim_mul_sq k hM hA, ← h3]
   change _ * FPdim A * (_ * FPdim A) = _
   ring
 

@@ -81,10 +81,10 @@ theorem adjunctionMul_section (sec : 𝟙 b ⟶ r ≫ l) :
 /-- A section of the counit makes the algebra of the adjunction separable. -/
 theorem isSeparableAlgebra_adjunctionAlgebra {sec : 𝟙 b ⟶ r ≫ l}
     (hsec : sec ≫ adj.counit = 𝟙 (𝟙 b)) :
-    CatLib.TensorCategory.IsSeparableAlgebra (adjunctionAlgebra adj).X := by
+    CatLib.IsSeparableAlgebraObject (adjunctionAlgebra adj).X := by
   obtain ⟨h1, h2⟩ := adjunctionMul_section adj sec
-  refine ⟨l ◁ ((λ_ r).inv ≫ sec ▷ r ≫ (α_ r l r).hom) ≫ (α_ l r (l ≫ r)).inv, ?_, h1.symm,
-    h2.symm⟩
+  refine ⟨l ◁ ((λ_ r).inv ≫ sec ▷ r ≫ (α_ r l r).hom) ≫ (α_ l r (l ≫ r)).inv,
+    ⟨h1, h2⟩, ?_⟩
   change (l ◁ ((λ_ r).inv ≫ sec ▷ r ≫ (α_ r l r).hom) ≫ (α_ l r (l ≫ r)).inv) ≫
     adjunctionMul adj = 𝟙 (l ≫ r)
   calc _ = 𝟙 _ ⊗≫ l ◁ (sec ≫ adj.counit) ▷ r ⊗≫ 𝟙 _ := by

@@ -31,32 +31,32 @@ variable {P : Type u} [Category.{v} P] [MonoidalCategory P] [BraidedCategory P] 
 
 /-- The functor from the local modules over a separable commutative algebra, with the reverse
 braiding, to the Drinfeld centre of the category of modules. -/
-noncomputable def revLift (hA : IsSeparableAlgebra A) :
+noncomputable def revLift (hA : IsSeparableAlgebraObject A) :
     RevBraided (LocalModules A) ⥤ Center (ProjMod A) :=
   centerLift hA
 
 /-- The local modules with the reverse braiding are embedded in the category of modules. -/
 theorem revLift_embedding [Preadditive P] [Linear ℂ P] [MonoidalPreadditive P] [MonoidalLinear ℂ P]
-    (hA : IsSeparableAlgebra A) : IsCentralEmbedding (revLift hA) where
+    (hA : IsSeparableAlgebraObject A) : IsCentralEmbedding (revLift hA) where
   additive := centerLift_additive hA
   linear := centerLift_linear ℂ hA
   full := inferInstanceAs (toProjMod hA).Full
   faithful := inferInstanceAs (toProjMod hA).Faithful
 
 /-- The image of a local module in the centre centralizes the values of the central functor. -/
-theorem centralize_revLift (hA : IsSeparableAlgebra A) (X : P) (Y : RevBraided (LocalModules A)) :
+theorem centralize_revLift (hA : IsSeparableAlgebraObject A) (X : P) (Y : RevBraided (LocalModules A)) :
     Centralizes ((ProjMod.central A).obj X) ((revLift hA).obj Y) :=
   (centralizer_centerLift hA Y _ ((ProjMod.central A).obj_mem_essImage X)).symm
 
 variable [HasCoequalizers P] [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
   [∀ X : P, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 
-noncomputable instance (hA : IsSeparableAlgebra A) : (revLift hA).Braided :=
+noncomputable instance (hA : IsSeparableAlgebraObject A) : (revLift hA).Braided :=
   centerLiftBraided hA
 
 /-- The free local modules along a functor `d` are the free modules on its values. -/
 theorem freeOn_revLift {D : Type u₁} [Category.{v₁} D] [MonoidalCategory D] [BraidedCategory D]
-    (d : D ⥤ P) [d.Braided] (hd : ∀ c, Centralizes (d.obj c) A) (hA : IsSeparableAlgebra A) :
+    (d : D ⥤ P) [d.Braided] (hd : ∀ c, Centralizes (d.obj c) A) (hA : IsSeparableAlgebraObject A) :
     MonoidallyIso (d ⋙ ProjMod.central A ⋙ Center.forget (ProjMod A))
       (RevBraided.toRev (freeOn d _ hd) ⋙ revLift hA ⋙ Center.forget (ProjMod A)) := by
   let r : RevBraided (LocalModules A) ⥤ ProjMod A := toProjMod hA

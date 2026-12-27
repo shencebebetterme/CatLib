@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.RetractImage
 public import CatLib.TensorCategory.Recognition
 /-
 The endomorphisms of the units of the corners of a multifusion 2-category.
@@ -223,6 +224,6 @@ theorem Framed.IsSplit.mugerCenter_eq (i : Fin (n + 1)) :
       ⟨(X.part.ideal i i).proj (s ≫ ψ.inv), (X.part.ideal i i).proj (ψ.hom ≫ r),
         congrArg (X.part.ideal i i).proj (by
           rw [Category.assoc, ψ.inv_hom_id_assoc, hsr] : (s ≫ ψ.inv) ≫ ψ.hom ≫ r = 𝟙 b')⟩
-    exact Functor.essImage.ofIso φ (Functor.essImage_of_retract _ t)
+    exact Functor.essImage.ofIso φ (CatLib.mem_essImage_of_retract (.ofFullyFaithful _) t)
 
 end CatLib.HigherCategory.MultifusionClassification

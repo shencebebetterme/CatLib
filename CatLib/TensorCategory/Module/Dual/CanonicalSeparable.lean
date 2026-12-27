@@ -109,7 +109,7 @@ theorem isSeparableAlgebra_endMon_of_natural_section (ih : ∀ n : N, InternalHo
     (hD : D.IsAdditivelyPresented) (q : ∀ n, n ⟶ (ih n).obj ⊙ₗ m)
     (hqn : ∀ {n n' : N} (f : n ⟶ n'), f ≫ q n' = q n ≫ ihomMap ih f ⊵ₗ m)
     (hq : ∀ n, q n ≫ (ih n).ev = 𝟙 n) :
-    IsSeparableAlgebra (endMon ih).X := by
+    IsSeparableAlgebraObject (endMon ih).X := by
   have hiso : ∀ (X : E) (n : N), IsIso (tau ih X n) := fun X n => by
     obtain ⟨X', ⟨e⟩⟩ := hdual X
     exact isIso_tau ih X X' n

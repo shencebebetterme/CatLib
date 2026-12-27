@@ -296,7 +296,7 @@ theorem isSeparableAlgebra_of_exactPairing [MonoidalLinear k P] [∀ i, ExactPai
     (hd : ∀ i, leftTrace (X i) (X' i) (𝟙 _) = d i • 𝟙 _)
     (hc : ∀ i, η_ (X i) (X' i) ≫ (β_ (X i) (X' i)).hom ≫ ε_ (X i) (X' i) = c i • 𝟙 (𝟙_ B))
     (hdim : ∑ i, d i * c i ≠ 0) :
-    @IsSeparableAlgebra P _ _ (coendObj E X X') (monObj E X' hE h) := by
+    @IsSeparableAlgebraObject P _ _ (coendObj E X X') (monObj E X' hE h) := by
   let _ := monObj E X' hE h
   set b : 𝟙_ P ⟶ coendObj E X X' ⊗ coendObj E X X' :=
     (∑ i, d i * c i)⁻¹ • ∑ i, d i • copairingTerm E X' h (X i) (X' i) with hb
@@ -331,7 +331,7 @@ theorem isSeparableAlgebra [MonoidalLinear k P] (hu : ∃ u, Nonempty (X u ≅ �
     (hd : ∀ i, η_ (X i) (X' i) ≫ (β_ (X' i) (X i)).inv ≫ ε_ (X i) (X' i) = d i • 𝟙 (𝟙_ B))
     (hc : ∀ i, η_ (X i) (X' i) ≫ (β_ (X i) (X' i)).hom ≫ ε_ (X i) (X' i) = c i • 𝟙 (𝟙_ B))
     (hdim : ∑ i, d i * c i ≠ 0) :
-    @IsSeparableAlgebra P _ _ (coendObj E X X') (monObj E X' hE h) := by
+    @IsSeparableAlgebraObject P _ _ (coendObj E X X') (monObj E X' hE h) := by
   let _ : ∀ i, ExactPairing (X' i) (X i) := fun i =>
     BraidedCategory.exactPairing_swap (X i) (X' i)
   refine isSeparableAlgebra_of_exactPairing X' hE h (fun i => rfl) (fun i => rfl) hu h0 d c

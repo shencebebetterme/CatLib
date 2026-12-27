@@ -36,7 +36,7 @@ variable (k : Type v) [Field k] {E : Type u} [Category.{v} E]
 
 include k in
 /-- The free module functor of a transparent connected étale algebra. -/
-theorem exists_free_functor (A : E) [MonObj A] [IsCommMonObj A] (hA : IsCondensable k A)
+theorem exists_free_functor (A : E) [MonObj A] [IsCommMonObj A] (hA : IsConnectedEtaleAlgebraObject k A)
     (h : ∀ X : E, Centralizes X A) :
     ∃ (S : Type (max u v)) (_ : Category.{v} S) (_ : Preadditive S) (_ : Linear k S)
       (_ : MonoidalCategory S) (_ : BraidedCategory S) (_ : AdmitsFusion k S) (F : E ⥤ S)
@@ -54,7 +54,7 @@ theorem exists_free_functor (A : E) [MonObj A] [IsCommMonObj A] (hA : IsCondensa
   refine ⟨LocalModules A, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, hS,
     LocalModules.freeOn (𝟭 E) A h, inferInstance, inferInstance, inferInstance, fun N => ?_,
     fun X => ?_⟩
-  · obtain ⟨i, r, hir⟩ := LocalModules.exists_retract_free hA.2.1 N (h N.obj.A)
+  · obtain ⟨i, r, hir⟩ := LocalModules.exists_retract_free hA.1.2 N (h N.obj.A)
     exact ⟨N.obj.A, ⟨⟨i, r, hir⟩⟩⟩
   · exact (LocalModules.genLinearEquiv (k := k) (LocalModules.free A X (h X))
       (LocalModules.freeGen X (h X)) (LocalModules.isIso_freeGen_whiskerRight_act X (h X))
@@ -66,15 +66,15 @@ to a smaller category. -/
 theorem exists_anisotropic_functor [IsAlgClosed k] [CharZero k] :
     ∃ (A : E) (_ : MonObj A) (S : Type (max u v)) (_ : Category.{v} S) (_ : Preadditive S)
       (_ : Linear k S) (_ : MonoidalCategory S) (_ : BraidedCategory S) (_ : AdmitsFusion k S)
-      (F : E ⥤ S) (_ : F.Braided), IsCondensable k A ∧ F.Additive ∧ F.Linear k ∧
+      (F : E ⥤ S) (_ : F.Braided), IsConnectedEtaleAlgebraObject k A ∧ F.Additive ∧ F.Linear k ∧
         (∀ Y : S, ∃ X : E, Nonempty (Retract Y (F.obj X))) ∧
         (∀ X : E, Module.finrank k (X ⟶ A) = Module.finrank k (F.obj X ⟶ 𝟙_ S)) ∧
-        (∀ (B : S) [MonObj B], IsCondensable k B → (∀ Y, Centralizes Y B) → Nonempty (B ≅ 𝟙_ S)) ∧
+        (∀ (B : S) [MonObj B], IsConnectedEtaleAlgebraObject k B → (∀ Y, Centralizes Y B) → Nonempty (B ≅ 𝟙_ S)) ∧
         ∀ (Q : Type u') [Category.{v'} Q] [Preadditive Q] [Linear k Q] [MonoidalCategory Q]
           [BraidedCategory Q] [AdmitsFusion k Q] (Φ : E ⥤ Q) [Φ.Braided] [Φ.Additive] [Φ.Linear k],
           fusionGlobalFPDim (C := S) k ≤ fusionGlobalFPDim (C := Q) k := by
   obtain ⟨A, _, hA, hAt, hmax⟩ := exists_isCondensable_transparent k (B := E)
-  have : IsCommMonObj A := hA.1
+  have : IsCommMonObj A := hA.1.1
   obtain ⟨S, _, _, _, _, _, _, F, _, _, _, hF, hFA⟩ :=
     exists_free_functor k A hA fun X => (hAt X).symm
   have hdim := FPdimCat_eq_mul_FPdim_of_surjective k F A hFA fun Y _ => by
@@ -83,7 +83,7 @@ theorem exists_anisotropic_functor [IsAlgClosed k] [CharZero k] :
   refine ⟨A, inferInstance, S, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, F, inferInstance, hA, inferInstance, inferInstance, hF, hFA,
     fun B _ hB hBt => ?_, fun Q _ _ _ _ _ _ Φ _ _ _ => le_FPdimCat_of_transparent k hmax hdim Φ⟩
-  have : IsCommMonObj B := hB.1
+  have : IsCommMonObj B := hB.1.1
   obtain ⟨S', _, _, _, _, _, _, F', _, _, _, hF', hFB⟩ := exists_free_functor k B hB hBt
   have hdim' := FPdimCat_eq_mul_FPdim_of_surjective k F' B hFB fun Y _ => by
     obtain ⟨X, ⟨r⟩⟩ := hF' Y
@@ -94,6 +94,6 @@ theorem exists_anisotropic_functor [IsAlgClosed k] [CharZero k] :
   have h3 : FPdim B < 2 := by
     rw [hdim'] at h1
     nlinarith
-  exact ⟨(exists_isMonHom_iso_unit_of_FPdim_lt_two k hB.2.2 h3).choose⟩
+  exact ⟨(exists_isMonHom_iso_unit_of_FPdim_lt_two k hB.2 h3).choose⟩
 
 end CatLib.HigherCategory.EmergentFermions

@@ -6,7 +6,7 @@ module
 /-
 Functors that are summands of equivalences.
 -/
-public import CatLib.CategoryTheory.Idempotents.EssImage
+public import CatLib.CategoryTheory.RetractImage
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 
@@ -90,7 +90,7 @@ theorem isEquivalence_of_sum_eq_id [HasFiniteBiproducts A] [IsIdempotentComplete
       exact congrArg (_ ≫ ·) ((congrArg _ (Φ.map_id _)).trans (Category.comp_id _))
     · rw [Category.assoc, Category.assoc, ← Φ.map_comp, biproduct.ι_π_ne S hij]
       simp
-  refine Φ.essImage_of_retract ⟨a, ∑ i, Φ.map (biproduct.π S i) ≫ (e i).hom ≫ (r' i).app W, ?_⟩
+  refine CatLib.mem_essImage_of_retract (.ofFullyFaithful Φ) ⟨a, ∑ i, Φ.map (biproduct.π S i) ≫ (e i).hom ≫ (r' i).app W, ?_⟩
   simpa [Preadditive.comp_sum, reassoc_of% ha, NatTrans.app_sum] using
     congrArg (fun t => t.app W) h'
 

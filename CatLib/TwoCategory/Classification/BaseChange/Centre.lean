@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.KaroubiComparison
 public import CatLib.CategoryTheory.Monoidal.Duality.MapPairing
 /-
 The centre of a base change of a multifusion 2-category.
@@ -226,12 +227,10 @@ theorem IsBaseChange.isEquivalence_lift {k : Type u} [Field k] [IsAlgClosed k] [
     SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite k
   obtain ⟨_, _⟩ := hΦ.full_faithful_lift hX' hE hE'
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := Y.toGrayCat.CentralEnd)
-  have : Y.central.lift.EssSurj := MoritaCentre.essSurj_of_retract _ fun z => by
-    obtain ⟨s, ⟨r⟩⟩ := hΦ.exists_retract_lift hX' hX.hasDuals (fun j => by
+  exact equivalenceOfRetracts Y.central.lift (.ofFullyFaithful _) <|
+    hΦ.exists_retract_lift hX' hX.hasDuals (fun j => by
       obtain rfl := Subsingleton.elim 0 j
       exact SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite k) hE hE'
-      (fun f => AdmitsLocallyFinite.isSplitEpi k f) z
-    exact ⟨s, r.i, r.r, r.retract⟩
-  exact { }
+      (fun f => AdmitsLocallyFinite.isSplitEpi k f)
 
 end CatLib.HigherCategory.MultifusionClassification

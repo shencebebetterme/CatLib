@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Module.AlgebraTensor
 /-
 A connected étale algebra of largest dimension in a braided fusion category.
 -/
@@ -37,11 +38,11 @@ variable (k : Type w) [Field k] [IsAlgClosed k] {C : Type u} [Category.{v} C] [P
   [Linear k C] [MonoidalCategory C] [BraidedCategory C] [AdmitsFusion k C]
 
 /-- A connected étale algebra has at most the dimension of the category. -/
-theorem FPdim_le_FPdimCat_of_isCondensable {A : C} [MonObj A] (hA : IsCondensable k A) :
+theorem FPdim_le_FPdimCat_of_isCondensable {A : C} [MonObj A] (hA : IsConnectedEtaleAlgebraObject k A) :
     FPdim A ≤ fusionGlobalFPDim (C := C) k := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := C)
-  have : IsCommMonObj A := hA.1
+  have : IsCommMonObj A := hA.1.1
   have : AdmitsFusion k (ProjMod A) := ProjMod.isFusion k hA
   rw [← ProjMod.FPdimCat_mul_FPdim k (A := A)]
   exact le_mul_of_one_le_left (FrobeniusPerron.FPdim_nonneg A)
@@ -49,13 +50,13 @@ theorem FPdim_le_FPdimCat_of_isCondensable {A : C} [MonObj A] (hA : IsCondensabl
 
 /-- **Some connected étale algebra has the largest dimension.** -/
 theorem exists_isCondensable_maximal :
-    ∃ (A : C) (_ : MonObj A), IsCondensable k A ∧
-      ∀ (B : C) [MonObj B], IsCondensable k B → FPdim B ≤ FPdim A := by
+    ∃ (A : C) (_ : MonObj A), IsConnectedEtaleAlgebraObject k A ∧
+      ∀ (B : C) [MonObj B], IsConnectedEtaleAlgebraObject k B → FPdim B ≤ FPdim A := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := C)
   have hfin := SimpleClass.finite_of_admits k C
   let _ : Fintype (SimpleClass C) := Fintype.ofFinite _
-  let S : Set ℝ := {r | ∃ (A : C) (_ : MonObj A), IsCondensable k A ∧ FPdim A = r}
+  let S : Set ℝ := {r | ∃ (A : C) (_ : MonObj A), IsConnectedEtaleAlgebraObject k A ∧ FPdim A = r}
   have hS : S.Finite := by
     obtain ⟨N, hN⟩ := exists_nat_ge (fusionGlobalFPDim (C := C) k)
     let val : (SimpleClass C → Fin (N + 1)) → ℝ := fun m =>
@@ -78,14 +79,7 @@ theorem exists_isCondensable_maximal :
       exact Nat.lt_succ_of_le (by exact_mod_cast h₃)
     exact ⟨fun x => ⟨_, hb x⟩, he.symm⟩
   have hne : S.Nonempty := by
-    refine ⟨_, 𝟙_ C, inferInstance, ⟨inferInstance, ⟨(λ_ (𝟙_ C)).inv, ?_, ?_, ?_⟩,
-      ((LinearEquiv.ofBijective (Algebra.linearMap k (End (𝟙_ C)))
-        AdmitsTensor.unit_scalars).trans (End.linearEquiv (R := k))).finrank_eq.symm.trans (Module.finrank_self k)⟩, rfl⟩
-    · simp
-    · simp
-      monoidal_coherence
-    · simp
-      monoidal_coherence
+    exact ⟨_, 𝟙_ C, inferInstance, isConnectedEtale_tensorUnit k AdmitsTensor.unit_scalars, rfl⟩
   obtain ⟨A, _, hA, hr⟩ := hne.csSup_mem hS
   exact ⟨A, inferInstance, hA, fun B _ hB =>
     hr ▸ le_csSup hS.bddAbove ⟨B, inferInstance, hB, rfl⟩⟩

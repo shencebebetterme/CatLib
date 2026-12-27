@@ -6,7 +6,7 @@ module
 public import CatLib.CategoryTheory.Bicategory.IdempotentCompletion
 public import CatLib.CategoryTheory.Bicategory.MonoidalDelooping
 public import CatLib.TensorCategory.Existence
-public import CatLib.TensorCategory.SeparableAlgebra
+public import CatLib.TensorCategory.Module.AlgebraObjects
 public import Mathlib.CategoryTheory.Monoidal.Bimod
 public import Mathlib.CategoryTheory.Monoidal.Opposite.Mon
 
@@ -73,10 +73,11 @@ def algebra (P : SeparableMonad (MonoidalDelooping A)) : Mon A where
 /-- The algebra of an object is separable: a bimodule section of the multiplication of the
 monad is one of the multiplication of the algebra. -/
 theorem isSeparableAlgebra_algebra (P : SeparableMonad (MonoidalDelooping A)) :
-    CatLib.TensorCategory.IsSeparableAlgebra P.algebra.X := by
+    CatLib.IsSeparableAlgebraObject P.algebra.X := by
   obtain ⟨Δ⟩ := P.separable
-  exact ⟨Quiver.Hom.unmop (C := A) Δ.sec, congrArg Quiver.Hom.unmop Δ.sec_mul,
-    (congrArg Quiver.Hom.unmop Δ.mul_sec_cod).symm, (congrArg Quiver.Hom.unmop Δ.mul_sec_dom).symm⟩
+  exact ⟨Quiver.Hom.unmop (C := A) Δ.sec,
+    ⟨congrArg Quiver.Hom.unmop Δ.mul_sec_cod, congrArg Quiver.Hom.unmop Δ.mul_sec_dom⟩,
+    congrArg Quiver.Hom.unmop Δ.sec_mul⟩
 
 /-- The `Q`-`P`-bimodule in `A` of a 1-morphism `P ⟶ Q` of the idempotent completion of the
 delooping of `A`: its underlying object, the monad of `Q` acting from the left and that of `P`

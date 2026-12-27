@@ -92,10 +92,18 @@ theorem rightModuleSeparation_tensor (s : A ⟶ A ⊗ A) (hs : IsBimoduleComulti
     X ◁ (((ρ_ M.A).inv ≫ M.A ◁ η[A]) ≫ (M.A ◁ s ≫ (α_ _ _ _).inv) ≫ M.a ▷ A) ≫ (α_ _ _ _).inv
   monoidal
 
+namespace IsSeparableAlgebraObject
+
+/-- Tensoring a bimodule section with the identity splits the right module monad. -/
+noncomputable def separation (hA : IsSeparableAlgebraObject A) :
+    MonadSeparation (rightModuleMonad A) :=
+  rightModuleSeparation hA.choose hA.choose_spec.1 hA.choose_spec.2
+
+end IsSeparableAlgebraObject
+
 /-- The action of a module over a separable algebra has a right-linear section. -/
 theorem RightModules.nonempty_freeRetract (sep : IsSeparableAlgebraObject A) (R : RightModules A) :
-    Nonempty (Retract R ((rightModuleMonad A).free.obj R.A)) := by
-  obtain ⟨s, hs, split⟩ := sep
-  exact ⟨(rightModuleSeparation s hs split).freeRetract R⟩
+    Nonempty (Retract R ((rightModuleMonad A).free.obj R.A)) :=
+  ⟨sep.separation.freeRetract R⟩
 
 end CatLib

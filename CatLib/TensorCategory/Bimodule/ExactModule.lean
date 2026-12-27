@@ -40,8 +40,8 @@ variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [L
 
 /-- Bimodules over two separable algebras of a multifusion category form a finite abelian
 category. -/
-theorem Bimod.isFiniteAbelian_of_isSeparableAlgebra (hA : IsSeparableAlgebra A.X)
-    (hB : IsSeparableAlgebra B.X) : AdmitsFiniteAbelian k (Bimod A B) := by
+theorem Bimod.isFiniteAbelian_of_isSeparableAlgebra (hA : IsSeparableAlgebraObject A.X)
+    (hB : IsSeparableAlgebraObject B.X) : AdmitsFiniteAbelian k (Bimod A B) := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   have hbi : HasFiniteBiproducts C := AdmitsLocallyFinite.hasFiniteBiproducts k C
   have hic : IsIdempotentComplete C := by
@@ -60,8 +60,8 @@ theorem Bimod.isFiniteAbelian_of_isSeparableAlgebra (hA : IsSeparableAlgebra A.X
 include k in
 /-- Bimodules over two separable algebras of a multifusion category form a semisimple
 category. -/
-theorem Bimod.isSemisimple_of_isSeparableAlgebra (hA : IsSeparableAlgebra A.X)
-    (hB : IsSeparableAlgebra B.X) : HasSimpleBiproducts (Bimod A B) := by
+theorem Bimod.isSemisimple_of_isSeparableAlgebra (hA : IsSeparableAlgebraObject A.X)
+    (hB : IsSeparableAlgebraObject B.X) : HasSimpleBiproducts (Bimod A B) := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   have hic : IsIdempotentComplete C := by
     let _ := AdmitsLocallyFinite.toAbelian k C

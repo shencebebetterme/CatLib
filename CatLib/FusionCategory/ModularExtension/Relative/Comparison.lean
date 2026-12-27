@@ -168,7 +168,7 @@ and whose values centralize those of `G`. If the dimension of `W` is at least th
 of local `A`-modules, then `W` is equivalent to that category. The equivalence is compatible with
 braided functors `d : D ⥤ P`, with values centralizing `A`, and `j : D ⥤ W` that agree in `F`. -/
 theorem isEquivalentExtension_of_centralize (hP : HasTrivialMugerCenter P)
-    (hA : IsCondensable ℂ A) (K : ProjMod A ⥤ F) [K.Monoidal] [K.IsEquivalence] [K.Additive]
+    (hA : IsConnectedEtaleAlgebraObject ℂ A) (K : ProjMod A ⥤ F) [K.Monoidal] [K.IsEquivalence] [K.Additive]
     [K.Linear ℂ] (G : P ⥤ Center F) [G.Braided]
     (hK : MonoidallyIso (ProjMod.free A ⋙ K) (G ⋙ Center.forget F))
     (w : RevBraided W ⥤ Center F) [w.Braided] [w.Additive] [w.Linear ℂ]
@@ -203,7 +203,7 @@ theorem isEquivalentExtension_of_centralize (hP : HasTrivialMugerCenter P)
       (Centralizes.of_iso_left (t.app _) (Centralizes.map Z (hw _ Y))).symm)
   have : IsIdempotentComplete P :=
     SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite (k := ℂ)
-  have hsep : IsSeparableAlgebra A := hA.2.1
+  have hsep : IsSeparableAlgebraObject A := hA.1.2
   let V := centralizerForget A
   let q := toCentralizer hsep
   let c := RevBraided.lift S w' hw'
@@ -249,7 +249,7 @@ theorem isEquivalentExtension_of_centralize (hP : HasTrivialMugerCenter P)
   have : Q.IsMonoidal := isMonoidal_inverseMonoidal Q
   have : Q.functor.Additive := toCentralizer_additive hsep
   have : Q.functor.Linear ℂ := toCentralizer_linear ℂ hsep
-  have : AdmitsFusion ℂ (LocalModules A) := LocalModules.isFusion_of_isNondegenerate ℂ hP hA
+  have : AdmitsFusion ℂ (LocalModules A) := LocalModules.admitsFusion ℂ hA
   have : E.functor.Additive := ‹K.Additive›
   have : E.functor.Linear ℂ := ‹K.Linear ℂ›
   have : Z.Additive :=
@@ -260,10 +260,10 @@ theorem isEquivalentExtension_of_centralize (hP : HasTrivialMugerCenter P)
   have hA0 : 0 < FPdim A ^ 2 := pow_pos (zero_lt_one.trans_le
     (FrobeniusPerron.one_le_FPdim ℂ A fun h => by
       have h1 : Subsingleton (𝟙_ P ⟶ A) := ⟨fun f g => h.eq_of_tgt f g⟩
-      exact zero_ne_one ((Module.finrank_zero_of_subsingleton (R := ℂ)).symm.trans hA.2.2))) 2
+      exact zero_ne_one ((Module.finrank_zero_of_subsingleton (R := ℂ)).symm.trans hA.2))) 2
   have : (c ⋙ Q.inverse).EssSurj := by
     refine essSurj_of_FPdimCat_le ℂ (c ⋙ Q.inverse) (le_of_mul_le_mul_right ?_ hA0)
-    rwa [LocalModules.FPdimCat_mul_FPdim_sq ℂ hP hA]
+    rwa [LocalModules.globalFPDim_mul_sq ℂ hP hA]
   apply LinearBraidedEquivalence.Over.symm
   refine LinearBraidedEquivalence.Over.iff_exists_functor.mpr ⟨c ⋙ Q.inverse, inferInstance, { }, inferInstance,
     inferInstance, ?_⟩

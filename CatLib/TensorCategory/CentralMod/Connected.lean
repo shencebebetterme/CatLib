@@ -29,31 +29,6 @@ open FreeMod (inc)
 
 variable {M : Type u} [Category.{v} M] [MonoidalCategory M] (L : Center M) [MonObj L]
 
-/-- The underlying algebra of a separable algebra of the centre is separable. -/
-theorem forget_isSeparableAlgebra (h : IsSeparableAlgebra L) :
-    IsSeparableAlgebra L.1 := by
-  obtain ⟨s, h1, h2, h3⟩ := h
-  have e : μ[(forget M).obj L] = (forget M).map μ[L] := Category.id_comp _
-  have k2 := congrArg (forget M).map h2
-  have k3 := congrArg (forget M).map h3
-  have w1 : ∀ {Y Z : Center M} (f : Y ⟶ Z),
-      (forget M).map (L ◁ f) = (forget M).obj L ◁ (forget M).map f := fun _ => rfl
-  have w2 : ∀ {Y Z : Center M} (f : Y ⟶ Z),
-      (forget M).map (f ▷ L) = (forget M).map f ▷ (forget M).obj L := fun _ => rfl
-  have w3 : (forget M).map (α_ L L L).hom =
-      (α_ L.1 L.1 L.1).hom := rfl
-  have w4 : (forget M).map (α_ L L L).inv =
-      (α_ L.1 L.1 L.1).inv :=
-    congrArg Iso.inv (Iso.ext (α := (forget M).mapIso (α_ L L L)) w3)
-  simp only [Functor.map_comp, w1, w2, w3, w4] at k2 k3
-  refine ⟨(forget M).map s, ?_, ?_, ?_⟩
-  · rw [e]
-    exact congrArg (forget M).map h1
-  · rw [e]
-    exact k2
-  · rw [e]
-    exact k3
-
 variable [IsCommMonObj L] [Preadditive M] [MonoidalPreadditive M] (k : Type w) [Field k]
   [Linear k M] [MonoidalLinear k M]
 

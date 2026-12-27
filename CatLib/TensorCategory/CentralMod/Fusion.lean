@@ -97,7 +97,7 @@ instance free_linear : (free L).Linear k where
   map_smul f c := Karoubi.Hom.ext (FreeMod.inc_smul k c f)
 
 /-- **The modules over a central separable algebra form a multifusion category.** -/
-theorem isMultifusion [AdmitsFusion k M] (hsep : IsSeparableAlgebra L.1) :
+theorem isMultifusion [AdmitsFusion k M] (hsep : IsSeparableAlgebraObject L.1) :
     AdmitsMultifusion k (ProjMod L.1) := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := M)
   have hbi : HasFiniteBiproducts M := AdmitsLocallyFinite.hasFiniteBiproducts k M

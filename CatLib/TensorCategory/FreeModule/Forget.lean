@@ -84,10 +84,11 @@ theorem undMap_mk {V W : FreeMod A} (h : V.obj ⊗ A ⟶ W.obj ⊗ A)
 
 /-- Averaging over a separability idempotent: if every morphism of the ambient category is von
 Neumann regular, so is every morphism of free modules over a separable algebra. -/
-theorem exists_comp_comp_eq (hA : IsSeparableAlgebra A)
+theorem exists_comp_comp_eq (hA : IsSeparableAlgebraObject A)
     (hreg : ∀ {X Y : C} (f : X ⟶ Y), ∃ g : Y ⟶ X, f ≫ g ≫ f = f) {V W : FreeMod A}
     (f : V ⟶ W) : ∃ g : W ⟶ V, f ≫ g ≫ f = f := by
-  obtain ⟨s, hs1, hsL, hsR⟩ := hA
+  obtain ⟨s, ⟨hsL, hsR⟩, hs1⟩ := hA
+  symm at hsL hsR
   obtain ⟨g₀, hg₀⟩ := hreg (undMap f)
   have hf := act_comp_undMap f
   have hg : act A W.obj ≫ Bimod.rightAverage s (act A W.obj) (act A V.obj) g₀ =

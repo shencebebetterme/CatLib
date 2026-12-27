@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Module.AlgebraTensor
 /-
 Left modules over a separable algebra of a multifusion category.
 -/
@@ -93,19 +94,19 @@ variable [CatLib.AdmitsMultifusion k A]
 include k in
 /-- Left modules over a separable algebra of a multifusion category form a semisimple
 category. -/
-theorem isSemisimple_leftMod {R : Mon A} (hR : CatLib.TensorCategory.IsSeparableAlgebra R.X) :
+theorem isSemisimple_leftMod {R : Mon A} (hR : CatLib.IsSeparableAlgebraObject R.X) :
     CatLib.HasSimpleBiproducts (Mod A R.X) := by
   have := CatLib.TensorCategory.Bimod.isSemisimple_of_isSeparableAlgebra k hR
-    (CatLib.TensorCategory.isSeparableAlgebra_trivial (C := A))
+    (show CatLib.IsSeparableAlgebraObject (Mon.trivial A).X from CatLib.isSeparable_tensorUnit)
   have := leftModToBimod_isEquivalence R
   exact CatLib.HasSimpleBiproducts.of_isEquivalence (leftModToBimod R).asEquivalence.inverse
 
 /-- Left modules over a separable algebra of a multifusion category form a finite abelian
 category. -/
-theorem isFiniteAbelian_leftMod {R : Mon A} (hR : CatLib.TensorCategory.IsSeparableAlgebra R.X) :
+theorem isFiniteAbelian_leftMod {R : Mon A} (hR : CatLib.IsSeparableAlgebraObject R.X) :
     CatLib.AdmitsFiniteAbelian k (Mod A R.X) := by
   have := CatLib.TensorCategory.Bimod.isFiniteAbelian_of_isSeparableAlgebra k hR
-    (CatLib.TensorCategory.isSeparableAlgebra_trivial (C := A))
+    (show CatLib.IsSeparableAlgebraObject (Mon.trivial A).X from CatLib.isSeparable_tensorUnit)
   have := leftModToBimod_isEquivalence R
   have hadd : (leftModToBimod R).Additive := ⟨fun {_ _ _ _} => Bimod.hom_ext _ _ rfl⟩
   have hlin : (leftModToBimod R).Linear k := ⟨fun {_ _} _ _ => Bimod.hom_ext _ _ rfl⟩

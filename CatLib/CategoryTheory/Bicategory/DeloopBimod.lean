@@ -21,9 +21,10 @@ namespace CategoryTheory.Bicategory.SeparableMonad
 variable {A : Type u} [Category.{v} A] [MonoidalCategory A]
 
 /-- The monad in the delooping of a separable algebra. -/
-theorem exists_algebra_eq (R : Mon A) (hR : CatLib.TensorCategory.IsSeparableAlgebra R.X) :
+theorem exists_algebra_eq (R : Mon A) (hR : CatLib.IsSeparableAlgebraObject R.X) :
     ∃ P : SeparableMonad (MonoidalDelooping A), P.algebra = R := by
-  obtain ⟨s, hs, hl, hr⟩ := hR
+  obtain ⟨s, ⟨hl, hr⟩, hs⟩ := hR
+  symm at hl hr
   let o : MonoidalDelooping A := MonoidalDelooping.star A
   let p : o ⟶ o := (MonoidalOpposite.mop R.X : Aᴹᵒᵖ)
   let _ : MonObj p :=

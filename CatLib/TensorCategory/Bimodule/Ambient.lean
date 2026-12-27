@@ -6,7 +6,7 @@ module
 public import CatLib.TensorCategory.Bimodule.Basic
 public import CatLib.TensorCategory.Existence
 public import CatLib.TensorCategory.Graded
-public import CatLib.TensorCategory.SeparableAlgebra
+public import CatLib.TensorCategory.Module.AlgebraObjects
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
 public import Mathlib.CategoryTheory.Abelian.SerreClass.Basic
 public import Mathlib.CategoryTheory.Adjunction.Limits

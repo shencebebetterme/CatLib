@@ -84,6 +84,6 @@ theorem exists_isCondensation {η : E ⥤ C} [η.Braided] {θ : E ⥤ D} [θ.Bra
     have : NatTrans.IsMonoidal e₃.hom :=
       inferInstanceAs (NatTrans.IsMonoidal (Functor.whiskerLeft ι e₁.hom ≫ e₂.hom ≫
         Functor.whiskerLeft _ e.inv ≫ (Functor.associator _ T G).inv))
-    exact (h1.map hA.2.1 G).of_iso e₃
+    exact (h1.map hA.1.2 G).of_iso e₃
 
 end CatLib.FusionCategory.RelativeProduct

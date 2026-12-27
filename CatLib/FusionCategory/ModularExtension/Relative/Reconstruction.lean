@@ -50,6 +50,7 @@ variable {k : Type*} [Field k] [IsAlgClosed k]
   [MonoidalPreadditive F]
 
 include k in
+omit [IsAlgClosed k] in
 /-- Full and faithful monoidal functors `S` and `S'` between fusion categories agree at `m` and the
 dual of `n` when there is a morphism `S m ⊗ S' n ⟶ 𝟙` that is not zero. -/
 theorem nonempty_iso_obj_rightDual (S : C ⥤ F) [S.Additive] [S.Linear k] [S.Full] [S.Faithful]
@@ -180,7 +181,7 @@ on `B`, as described above, is the category of modules over the canonical algebr
 algebra `A` isomorphic to it: there is a braided functor `Φ` to the centre of `F` extending `x₁` and
 `x₂`, and an equivalence `K` from the modules over `A` to `F` that carries the free module on `X` to
 `Φ X`. -/
-theorem exists_equivalence [ι₂.Full] (hA : IsCondensable ℂ A) (i : canonicalAlgebra ι₁ ι₂ T ≅ A)
+theorem exists_equivalence [ι₂.Full] (hA : IsConnectedEtaleAlgebraObject ℂ A) (i : canonicalAlgebra ι₁ ι₂ T ≅ A)
     [IsMonHom i.hom] (x₁ : RevBraided M₁ ⥤ Center F) [x₁.Braided] [x₁.Additive]
     [x₁.Linear ℂ] [(x₁ ⋙ Center.forget F).Full] [(x₁ ⋙ Center.forget F).Faithful]
     (x₂ : M₂ ⥤ Center F) [x₂.Braided] [x₂.Additive] [x₂.Linear ℂ]
@@ -235,7 +236,7 @@ theorem exists_equivalence [ι₂.Full] (hA : IsCondensable ℂ A) (i : canonica
     exact ⟨b, y, ⟨(x₁ ⋙ U).preimageIso (a ≪≫ (x₂ ⋙ U).mapIso c ≪≫ (σ.app b).symm)⟩,
       ⟨leftDualIso (inferInstance : ExactPairing n nᘁ) (exactPairingCongrRight c)⟩⟩
   have he₄ := exists_map_comp_eq ι₁ ι₂ T (Φ ⋙ U) e he₃ hsupp
-  have := hA.1
+  have := hA.1.1
   let G := Φ ⋙ U
   let e' : G.obj A ⟶ 𝟙_ F := G.map i.inv ≫ e
   have he₁' : Functor.LaxMonoidal.ε G ≫ G.map MonObj.one ≫ e' = 𝟙 (𝟙_ F) := by
