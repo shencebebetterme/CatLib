@@ -820,3 +820,34 @@ The Hopf version of the definition now extends the
   and [tensor products](../../CatLib/HopfAlgebra/Cohomology/TensorProduct.lean).
   A separate [ADE criterion](../../CatLib/FusionCategory/Frobenius/ModuleDynkin.lean)
   applies to module graphs of simple self-dual generators.
+
+### Pointed maps, geometric braids and representation theory
+
+* For R1248, [coherent products](../../CatLib/FusionCategory/Grading/DiagramExtension.lean)
+  give maps out of the classifying space. The [cylinder comparison](../../CatLib/FusionCategory/Grading/CylinderComparison.lean)
+  and [pointed classification](../../CatLib/FusionCategory/Grading/ExtensionClassification.lean)
+  identify precisely the maps that represent a given marked extension.
+  The [realization of a prescribed Picard action](../../CatLib/FusionCategory/Grading/PicardLiftedRealization.lean)
+  treats R1133. [Positive pairings](../../CatLib/FusionCategory/Morita/PicardPairingChange.lean)
+  also apply to degenerate braided categories.
+* For R26 and R27, the [integral calculation](../../CatLib/BraidGroup/LawrenceKrammer/Homology/Leray/FreeRank.lean)
+  and [comparison of the half twists](../../CatLib/BraidGroup/LawrenceKrammer/Homology/Comparison.lean)
+  relate the homology of the configuration cover to the faithful representation.
+* For R728–730, see the [graph planar algebra](../../CatLib/OperatorAlgebra/Planar/Graph/Dimension.lean).
+  The annular classification at [index parameter above two](../../CatLib/TemperleyLieb/Annular/Classification/TwoLt.lean)
+  and at [roots of unity](../../CatLib/TemperleyLieb/Annular/Classification/RootOfUnity.lean)
+  treats R758, R759 and R761.
+* For R1308–1312, see the [quantum affine character ring](../../CatLib/HopfAlgebra/Quantum/Affine/Character/RepresentationRing.lean).
+  For R964, [relative middle generators](../../CatLib/TensorCategory/Module/RelativeMiddleGenerator.lean)
+  supply a criterion for natural families of balanced maps.
+* For R1016, see [the E₆ algebra](../../CatLib/Models/SlTwo/E6Algebra.lean)
+  and [extension graphs](../../CatLib/Models/SlTwo/ExtensionGraphIso.lean).
+  Related calculations of [handle multiplicities](../../CatLib/Models/SlTwo/HandleBlocks.lean),
+  [odd twists](../../CatLib/Models/SlTwo/OddTwistIrreducible.lean)
+  and [cyclotomic expansion](../../CatLib/NumberTheory/CyclicExpansion/Recovery.lean)
+  enter the study of R539 and R1122.
+* For R580 and R1163–1166, see [finite gauge theory](../../CatLib/TQFT/DijkgraafWitten.lean),
+  [classifying spaces](../../CatLib/TQFT/ClassifyingSpace.lean)
+  and [mapping spaces](../../CatLib/Topology/Homotopy/MappingSpace.lean).
+  For R1461–1462, the [circle calculation](../../CatLib/AlgebraicTopology/Blob/Circle/Hochschild.lean)
+  compares the blob complex and Hochschild chains.

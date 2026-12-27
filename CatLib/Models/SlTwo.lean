@@ -5,6 +5,14 @@ Created: 2026-12-10 21:17:46 +08:00
 -/
 module
 
+public import CatLib.Models.SlTwo.CombAxis
+public import CatLib.Models.SlTwo.HandleBlocks
+public import CatLib.Models.SlTwo.OddTwistIrreducible
+
+public import CatLib.Models.SlTwo.ExtensionGraphIso
+
+public import CatLib.Models.SlTwo.ExtensionSeries
+
 public import CatLib.Models.SlTwo.SU2
 public import CatLib.Models.SlTwo.CategoricalADE
 public import CatLib.Models.SlTwo.WeylString

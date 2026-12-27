@@ -111,58 +111,76 @@ def midpoint : Unordered (m+1) where
       norm_num [rotate,Fin.ext_iff,show π * (1/2) = π/2 by ring]
     exact .inl (rotate_lt i _ h he)
 
-def quarterLeft : Path (midpoint i) (base (m+1)) where
-  toFun t := project (rotate i ((1 - (t : ℝ)) / 2))
-  continuous_toFun := continuous_project ((rotate_continuous i).comp
-    (show Continuous fun t : I => (1-(t : ℝ))/2 by fun_prop)) (fun _ => rotate_injective i _)
-  source' := by simp only [Set.Icc.coe_zero,sub_zero];exact project_val (midpoint i)
-  target' := by simp
-
-def quarterRight : Path (midpoint i) (base (m+1)) where
-  toFun t := project (rotate i ((1 + (t : ℝ)) / 2))
-  continuous_toFun := continuous_project ((rotate_continuous i).comp
-    (show Continuous fun t : I => (1+(t : ℝ))/2 by fun_prop)) (fun _ => rotate_injective i _)
-  source' := by simp only [Set.Icc.coe_zero,add_zero];exact project_val (midpoint i)
-  target' := by norm_num
-
-def halfTwist : Path (base (m+1)) (base (m+1)) :=
-  (quarterLeft i).symm.trans (quarterRight i)
-
-theorem halfTwist_apply (t : I) : halfTwist i t = project (rotate i t) := by
-  rw [halfTwist,Path.trans_apply]
-  split
-  · change project (rotate i ((1 - (1 - 2 * (t : ℝ))) / 2)) = _
-    rw [show (1 - (1 - 2 * (t : ℝ))) / 2 = (t : ℝ) by ring]
-  · change project (rotate i ((1 + (2 * (t : ℝ)-1)) / 2)) = _
-    rw [show (1 + (2 * (t : ℝ)-1)) / 2 = (t : ℝ) by ring]
-
 open Path.Homotopic.Quotient renaming mk → pathClass
 
-private lemma quarter_eq {p : Perm (Fin (m+1))} (γ : Path (midpoint i) (base (m+1)))
-    (f : I → ℝ) (hc : Continuous f) (hs : f 0 = 1/2) (he : rotate i (f 1) = (base (m+1)).val ∘ p)
-    (hg : ∀ t, project (rotate i (f t)) = γ t) (ha : ∀ t, Admits (rotate i (f t)) p)
-    (h : Admits (midpoint i).val p) :
-    pathClass γ = pathClass (stretch (midpoint i) h) := by
-  have hx : Admits (midpoint i).val (1*p) := by simpa
-  have ht := admissible_triangle (p := p) γ (rotate i ∘ f) ((rotate_continuous i).comp hc)
-    (fun _ => rotate_injective _ _) hg (by rw [comp_apply,hs];rfl) he
+private lemma quarter_eq {n : ℕ} (z : ℝ → Fin n → ℂ) (hz : Continuous z)
+    (hi : ∀ t, Injective (z t)) (x : Unordered n) (hm : z (1/2) = x.val)
+    {p : Perm (Fin n)} (γ : Path x (base n))
+    (f : I → ℝ) (hc : Continuous f) (hs : f 0 = 1/2) (he : z (f 1) = (base n).val ∘ p)
+    (hg : ∀ t, project (z (f t)) = γ t) (ha : ∀ t, Admits (z (f t)) p)
+    (h : Admits x.val p) :
+    pathClass γ = pathClass (stretch x h) := by
+  have hx : Admits x.val (1*p) := by simpa
+  have ht := admissible_triangle (p := p) γ (z ∘ f) (hz.comp hc)
+    (fun _ => hi _) hg (by rw [comp_apply,hs];exact hm) he
     (fun s => by simpa using ha s) hx (admits_one _)
   simpa only [stretch_base,Path.Homotopic.Quotient.mk_refl,Path.Homotopic.Quotient.trans_refl,
     one_mul] using ht
 
-theorem halfTwist_class : loop (halfTwist i) = geometric (adjSwap i) := by
-  have hp : Admits (midpoint i).val (adjSwap i) :=
-    rotate_admits_right _ le_rfl (by norm_num)
-  have h1 := quarter_eq i (quarterLeft i) (fun t => (1 - (t : ℝ)) / 2) (by fun_prop)
-    (by simp) (by simp) (fun _ => rfl) (fun t =>
-      rotate_admits_left _ (by linarith [t.property.2]) (by linarith [t.property.1])) (admits_one _)
-  have h2 := quarter_eq i (quarterRight i) (fun t => (1 + (t : ℝ)) / 2) (by fun_prop)
-    (by simp) (by norm_num) (fun _ => rfl) (fun t =>
-      rotate_admits_right _ (by linarith [t.property.1]) (by linarith [t.property.2])) hp
-  rw [← adjSwap_inv i, ← arc_eq hp]
-  unfold loop halfTwist
+
+/-- A motion staying within two adjacent order chambers has the class of the associated
+permutation braid. Several pairs of strands may cross at the same instant. -/
+theorem two_chambers {n : ℕ} {p : Perm (Fin n)} (z : ℝ → Fin n → ℂ)
+    (hz : Continuous z) (hi : ∀ t, Injective (z t)) (x : Unordered n)
+    (hm : z (1/2) = x.val) (h₀ : z 0 = (base n).val) (h₁ : z 1 = (base n).val ∘ p)
+    (ha : ∀ t, 0 ≤ t → t ≤ 1/2 → Admits (z t) 1)
+    (hb : ∀ t, 1/2 ≤ t → t ≤ 1 → Admits (z t) p)
+    (γ : Path (base n) (base n)) (hg : ∀ t, γ t = project (z t)) :
+    loop γ = geometric p⁻¹ := by
+  let l (t : I) := (1 - (t : ℝ))/2
+  let r (t : I) := (1 + (t : ℝ))/2
+  have hl : Continuous l := by unfold l; fun_prop
+  have hr : Continuous r := by unfold r; fun_prop
+  let ql : Path x (base n) :=
+    ⟨⟨_, continuous_project (hz.comp hl) (fun _ => hi _)⟩,
+      by simp [l,-one_div,hm],by simp [l,h₀]⟩
+  let qr : Path x (base n) :=
+    ⟨⟨_, continuous_project (hz.comp hr) (fun _ => hi _)⟩,
+      by simp [r,-one_div,hm],by norm_num [r,h₁]⟩
+  have he : γ = ql.symm.trans qr := by
+    ext1
+    funext t
+    rw [hg, Path.trans_apply]
+    split
+    · change _ = project (z ((1 - (1 - 2 * (t : ℝ))) / 2))
+      rw [show (1 - (1 - 2 * (t : ℝ))) / 2 = (t : ℝ) by ring]
+    · change _ = project (z ((1 + (2 * (t : ℝ)-1)) / 2))
+      rw [show (1 + (2 * (t : ℝ)-1)) / 2 = (t : ℝ) by ring]
+  have hp : Admits x.val p := hm ▸ hb (1/2) le_rfl (by norm_num)
+  have h1 := quarter_eq z hz hi x hm ql l hl (by simp [l]) (by simp [l,h₀])
+    (fun _ => rfl) (fun t => ha _ (by unfold l; linarith [t.property.2])
+      (by unfold l; linarith [t.property.1])) (admits_one _)
+  have h2 := quarter_eq z hz hi x hm qr r hr (by simp [r]) (by norm_num [r,h₁])
+    (fun _ => rfl) (fun t => hb _ (by unfold r; linarith [t.property.1])
+      (by unfold r; linarith [t.property.2])) hp
+  rw [he, ← arc_eq hp]
+  unfold loop
   rw [Path.Homotopic.Quotient.mk_trans,Path.Homotopic.Quotient.mk_symm,h1,h2]
   rfl
+
+def halfTwist : Path (base (m+1)) (base (m+1)) where
+  toFun t := project (rotate i t)
+  continuous_toFun := continuous_project ((rotate_continuous i).comp continuous_subtype_val)
+    (fun _ => rotate_injective i _)
+  source' := by simp
+  target' := by simp
+
+theorem halfTwist_apply (t : I) : halfTwist i t = project (rotate i t) := rfl
+
+theorem halfTwist_class : loop (halfTwist i) = geometric (adjSwap i) := by
+  simpa using two_chambers (rotate i) (rotate_continuous i) (rotate_injective i)
+    (midpoint i) rfl (rotate_zero i) (rotate_one i) (fun _ => rotate_admits_left i)
+    (fun _ => rotate_admits_right i) (halfTwist i) (halfTwist_apply i)
 
 end
 end CatLib.PlaneConfiguration

@@ -5,9 +5,13 @@ Created: 2026-12-11 01:20:23 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Grading.DiagramExtension
+public import CatLib.FusionCategory.Grading.ExtensionClassification
 
-public import CatLib.FusionCategory.Grading.FixedExtension
+public import CatLib.FusionCategory.Grading.PicardLiftedRealization
+
+public import CatLib.FusionCategory.Grading.ComponentCriterion
+
+
 public import CatLib.FusionCategory.Grading.MarkedCrossedRealization
 
 public import CatLib.FusionCategory.Grading.PicardCrossedRealization
@@ -330,3 +334,21 @@ open CatLib.PicardMultiplication
 #check CatLib.FusionGrading.FixedExtension.diagramEquiv
 #check CatLib.FusionGrading.FixedExtension.extension_diagram
 #check CatLib.FusionGrading.FixedExtension.diagram_extension
+
+-- Balanced comparisons of marked extensions
+#check CatLib.FusionGrading.FixedExtension.equivalent_of_productIso
+
+-- Crossed sectors and the cylinder criterion for marked extensions
+#check CatLib.BraidedAutEquivClass.LiftClasses.HasSectors.sectorObstruction₄_eq_zero_iff_lifted
+#check CatLib.BraidedAutEquivClass.LiftClasses.exists_representing
+#check CatLib.BraidedAut.nonempty_liftedExtension
+#check CatLib.FusionGrading.FixedExtension.realize_eq_iff_productIso
+#check CatLib.FusionGrading.FixedExtension.equivalent_iff_cylinder
+
+-- Classification of faithful marked extensions by pointed maps
+#check CatLib.FusionGrading.MarkedModel.reindexEquiv
+#check CatLib.FusionGrading.pointedBrauerPicardClassification
+#check CatLib.FusionGrading.extensionClassification
+#check CatLib.FusionGrading.MarkedModel.extensionMap
+#check CatLib.FusionGrading.MarkedModel.extensionClassification_eq_iff
+#check CatLib.FusionGrading.MarkedModel.existsUnique_classifyingClass

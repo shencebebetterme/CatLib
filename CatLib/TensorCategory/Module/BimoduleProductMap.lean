@@ -67,9 +67,7 @@ theorem transport [J.functor.toFunctor.Linear k] [L.functor.toFunctor.Linear k]
 /-- Identity equivalences preserve a product. -/
 theorem refl :
     T.IsProductMap T (.refl C D M) (.refl D E N) (.refl C E P) := by
-  have e : T.outer.Isomorphic (T.outer.postcompose (BimoduleFunctor.id C E P)) :=
-    ⟨_, isLinearIso_of_trivialization T.outer (Iso.refl _)⟩
-  exact e.symm.trans T.outer.precompose_id.symm
+  exact ⟨_, (T.outer.identityChange (IsLinearIso.refl T.outer)).linear⟩
 
 variable {T U J L K}
 

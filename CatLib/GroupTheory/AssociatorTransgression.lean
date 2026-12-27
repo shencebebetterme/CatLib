@@ -5,6 +5,7 @@ Created: 2026-12-10 12:15:15 +08:00
 -/
 module
 
+public import CatLib.GroupTheory.AssociatorPrism
 public import CatLib.GroupTheory.SubgroupAlgebraCochain
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Algebra.Group.Subgroup.Map
@@ -94,29 +95,18 @@ theorem doubleTheta_cocycle (g x y z : G) :
     linear_combination (norm := abel) q - p - r + s
   simpa only [a, b, c, doubleTheta, conjugate_twice, mul_assoc, w, toMul_add, toMul_sub, toMul_ofMul] using congrArg Additive.toMul eq
 
+open CategoryTheory in
 /-- The cochain γ supplies the gauge ω^x = ω · δγ_x. -/
 theorem conjugationCochain_gauge (x : G) :
     IsAssociatorGauge (fun a b c => ω (rightConjugation x a) (rightConjugation x b) (rightConjugation x c))
       ω (conjugationCochain ω x) := by
-  intro a b c
-  let a' := rightConjugation x a
-  let b' := rightConjugation x b
-  let c' := rightConjugation x c
-  have eq : (W a b x + W x a' b' - W a x b') +
-      (W (a*b) c x + W x (a'*b') c' - W (a*b) x c') + W a' b' c' =
-      W a b c + (W b c x + W x b' c' - W b x c') + (W a (b*c) x + W x a' (b'*c') - W a x (b'*c')) := by
-    have p := pentagon h a b c x
-    have q := pentagon h a b x c'
-    have r := pentagon h a x b' c'
-    have s := pentagon h x a' b' c'
-    rw [show x*c' = c*x from slide ..] at q
-    rw [show x*b' = b*x from slide ..] at r
-    rw [show x*a' = a*x from slide ..] at s
-    linear_combination (norm := abel) p - q + r - s
-  rw [associatorCoboundary, ← mul_div_assoc, eq_div_iff_mul_eq']
-  simp only [conjugationCochain, map_mul]
-  simpa only [w, a', b', c', toMul_add, toMul_sub, toMul_ofMul,
-    mul_assoc, mul_comm, mul_left_comm] using congrArg Additive.toMul eq
+  let F := ((rightConjugation x).toMonoidHom.op).toFunctor
+  let η : 𝟭 (SingleObj Gᵐᵒᵖ) ⟶ F := {
+    app _ := MulOpposite.op x
+    naturality := by
+      intro i j f
+      exact congrArg MulOpposite.op (slide x (MulOpposite.unop (f : Gᵐᵒᵖ))).symm }
+  exact h.category.gauge η
 
 /-- The compatibility between θ and γ makes the twisted-double coproduct
 multiplicative on composable arrows in the conjugation groupoid. -/

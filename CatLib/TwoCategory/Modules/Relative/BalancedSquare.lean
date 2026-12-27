@@ -18,7 +18,7 @@ over the identity on the factors.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.FiniteSemisimpleBimoduleCategory
+namespace CatLib.FiniteBimoduleCategory
 open CategoryTheory MonoidalCategory MonoidalOpposite
 open Functor.LaxLeftLinear Functor.OplaxLeftLinear
 open scoped MonoidalLeftAction MonoidalRightAction CategoryTheory.Prod
@@ -28,10 +28,10 @@ set_option maxHeartbeats 1500000
 set_option quotPrecheck false
 universe u v
 variable {k : Type*} [Field k] {C D E : Type*} [Category.{v} C] [Category.{v} D] [Category.{v} E]
-    [FusionCategory k C] [FusionCategory k D] [FusionCategory k E]
-    {M M' : FiniteSemisimpleBimoduleCategory.{u,v} k C D}
-    {N N' : FiniteSemisimpleBimoduleCategory.{u,v} k D E}
-    {P P' Q Q' : FiniteSemisimpleBimoduleCategory.{u,v} k C E}
+    [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k D] [FiniteMultitensorCategory k E]
+    {M M' : FiniteBimoduleCategory.{u,v} k C D}
+    {N N' : FiniteBimoduleCategory.{u,v} k D E}
+    {P P' Q Q' : FiniteBimoduleCategory.{u,v} k C E}
     {T : BimoduleTensorProduct.{v,u} k C D E M.carrier N.carrier P.carrier}
     {S : BimoduleTensorProduct.{v,u} k C D E M'.carrier N'.carrier P'.carrier}
     {U : BimoduleTensorProduct.{v,u} k C D E M.carrier N.carrier Q.carrier}
@@ -90,6 +90,57 @@ def comparison : J ≅ J' :=
   d.comparison_app e hd he m n
 
 end Comparison
+
+end TensorSquare
+end CatLib.FiniteBimoduleCategory
+
+namespace CatLib.FiniteSemisimpleBimoduleCategory
+open CategoryTheory MonoidalCategory MonoidalOpposite
+open Functor.LaxLeftLinear Functor.OplaxLeftLinear
+open scoped MonoidalLeftAction MonoidalRightAction CategoryTheory.Prod
+attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction ModuleFunctor.toRightLinear
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1500000
+set_option quotPrecheck false
+universe u v
+variable {k : Type*} [Field k] {C D E : Type*} [Category.{v} C] [Category.{v} D] [Category.{v} E]
+    [FusionCategory k C] [FusionCategory k D] [FusionCategory k E]
+    {M M' : FiniteSemisimpleBimoduleCategory.{u,v} k C D}
+    {N N' : FiniteSemisimpleBimoduleCategory.{u,v} k D E}
+    {P P' Q Q' : FiniteSemisimpleBimoduleCategory.{u,v} k C E}
+    {T : BimoduleTensorProduct.{v,u} k C D E M.carrier N.carrier P.carrier}
+    {S : BimoduleTensorProduct.{v,u} k C D E M'.carrier N'.carrier P'.carrier}
+    {U : BimoduleTensorProduct.{v,u} k C D E M.carrier N.carrier Q.carrier}
+    {V : BimoduleTensorProduct.{v,u} k C D E M'.carrier N'.carrier Q'.carrier}
+    {F : M ⟶ M'} {G : N ⟶ N'} {J : P ⟶ P'} {H : P ⟶ Q} {L : P' ⟶ Q'}
+
+local notation "f" => F.obj.toFunctor
+local notation "g" => G.obj.toFunctor
+local notation "j" => J.obj.toFunctor
+local notation "x" m:max n:max => T.tensor.obj.toFunctor.obj (m,n)
+
+namespace TensorSquare
+
+section
+variable {J' : P ⟶ P'} (d : TensorSquare T S F G J) (e : TensorSquare T S F G J')
+  (hd : d.Balanced) (he : e.Balanced)
+
+/-- Restriction of the general comparison to finite semisimple bimodule categories. -/
+abbrev comparison : J ≅ J' :=
+  FiniteBimoduleCategory.TensorSquare.comparison d e hd he
+
+@[reassoc] theorem comparison_hom_app (m : M.carrier) (n : N.carrier) :
+    (d.comparison e hd he).hom.hom.hom.app (x m n) ≫ (e.app m n).hom = (d.app m n).hom :=
+  FiniteBimoduleCategory.TensorSquare.comparison_hom_app d e hd he m n
+end
+
+/-- The canonical tensor square is balanced. -/
+theorem tensorMap_balanced (T : BimoduleTensorProduct.{v,u} k C D E M.carrier N.carrier P.carrier)
+    (S : BimoduleTensorProduct.{v,u} k C D E M'.carrier N'.carrier P'.carrier)
+    (F : M ⟶ M') (G : N ⟶ N') : (tensorMapSquare T S F G).Balanced :=
+  CatLib.FiniteBimoduleCategory.TensorSquare.tensorMap_balanced (M := M.toFinite)
+    (M' := M'.toFinite) (N := N.toFinite) (N' := N'.toFinite) (P := P.toFinite)
+    (P' := P'.toFinite) T S F G
 
 /-- A linear isomorphism of pairings defines a square over identity functors. -/
 def ofLinearIso (i : T.tensor.obj.postcompose H.obj.toFunctor ≅ U.tensor.obj)

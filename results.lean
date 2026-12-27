@@ -35,6 +35,7 @@ public import results.CategoricalMoritaTheory
 
 -- Symmetry and Witt theory
 public import results.CategoricalSymmetry
+public import results.ADEModuleGraphs
 public import results.FusionExtensions
 public import results.Witt
 public import results.SuperWitt

@@ -4,7 +4,7 @@ The proof of the zero mode Serre relation is adapted from quantum-topology 4934c
 -/
 module
 
-public import CatLib.HopfAlgebra.Quantum.Affine.Presentation
+public import CatLib.HopfAlgebra.Quantum.Affine.ModeSerre
 public import CatLib.HopfAlgebra.Quantum.DividedPowerCoefficients
 public import CatLib.HopfAlgebra.Quantum.LatticeDatum
 
@@ -43,32 +43,8 @@ theorem integralQuantumInteger_param (i : I) (n : ℤ) :
 
 /-- At zero modes the symmetrized current relation implies the integral quantum Serre relation. -/
 theorem serre_x_zero (s : ℤˣ) {i j : I} (hij : i ≠ j) :
-    serre (D.param i) (D.mult i j) (x D.toCartanDatum D.q s i 0) (x D.toCartanDatum D.q s j 0) = 0 := by
-  have h := mk_eq_of_rel (C := D.toCartanDatum) (q := D.q)
-    (u := freeSerre D.toCartanDatum D.q s i j (m := D.toCartanDatum.serreExp i j) (fun _ => 0) 0) (v := 0)
-    (.inr <| .inr <| .inr <| .inr <| .inr <| .inr <| .inr <| .inr <| .inr <| .inr <| .inr
-      ⟨s, i, j, fun _ => 0, 0, hij, rfl, rfl⟩)
-  rw [map_zero, D.serreExp_eq hij] at h
-  let m := D.mult i j + 1
-  have key : mk D.toCartanDatum D.q (freeSerre D.toCartanDatum D.q s i j (m := m) (fun _ => 0) 0) =
-      (m.factorial : ℂ) • ((-1 : ℂ) ^ m •
-        serre (D.param i) (D.mult i j) (x D.toCartanDatum D.q s i 0) (x D.toCartanDatum D.q s j 0)) := by
-    simp only [freeSerre, List.ofFn_const, List.take_replicate, List.drop_replicate,
-      List.prod_replicate, Finset.sum_const, Finset.card_univ, Fintype.card_perm,
-      Fintype.card_fin, ← Nat.cast_smul_eq_nsmul ℂ, map_sum, map_smul, map_mul, map_pow]
-    congr 1
-    rw [serre_expansion, Finset.smul_sum, ← Finset.sum_range_reflect]
-    refine Finset.sum_congr rfl fun t ht => ?_
-    have ht' : t ≤ m := Finset.mem_range_succ_iff.1 ht
-    rw [show m + 1 - 1 - t = m - t by omega, smul_smul, quantumChoose_symm _ ht',
-      min_eq_left (Nat.sub_le m t), Nat.sub_sub_self ht']
-    refine congrArg₂ (fun a b => a • b) ?_ rfl
-    have h₃ : (-1 : ℂ) ^ m = (-1) ^ (m - t) * (-1) ^ t := by
-      rw [← pow_add, Nat.sub_add_cancel ht']
-    rw [h₃, mul_assoc, ← mul_assoc ((-1 : ℂ) ^ t), ← pow_add, ← two_mul, pow_mul]
-    simp [Datum.param, qPow, m]
-  rw [key] at h
-  simpa [smul_eq_zero, Nat.factorial_ne_zero] using h
+    serre (D.param i) (D.mult i j) (x D.toCartanDatum D.q s i 0) (x D.toCartanDatum D.q s j 0) = 0 :=
+  serre_x s hij 0 0
 
 /-- The Drinfeld–Jimbo generators at mode zero. -/
 def zeroGenerator : Generator I → QuantumAffine D.toCartanDatum D.q

@@ -86,6 +86,77 @@ the generating subcategory. -/
 theorem homogeneous_associator (X Y Z : γ.Homogeneous) :
     γ.homogeneousReassociation.α X Y Z = (α_ X Y Z).hom := rfl
 
+section
+variable {D : Type*} [Category* D] [FusionCategory k D] [Fintype (SimpleClass D)]
+    (δ : FusionGrading k D G)
+
+/-- An equivalence of graded categories is linear and strong monoidal, and sends
+every object of degree `g` to degree `g`. -/
+structure GradedEquivalence where
+  equiv : C ≌ D
+  [additive : equiv.functor.Additive]
+  [linear : equiv.functor.Linear k]
+  [monoidal : equiv.functor.Monoidal]
+  preserves (g : G) (X : C) : γ.component k C g X → δ.component k D g (equiv.functor.obj X)
+
+attribute [instance] GradedEquivalence.additive GradedEquivalence.linear GradedEquivalence.monoidal
+
+variable {γ δ}
+
+/-- A graded tensor equivalence reflects degrees as well as preserving them.
+A nonzero simple summand of `X` remains nonzero in its image. -/
+theorem GradedEquivalence.component_iff (e : γ.GradedEquivalence δ) (g : G) (X : C) :
+    δ.component k D g (e.equiv.functor.obj X) ↔ γ.component k C g X := by
+  refine ⟨fun h i hi => ?_,e.preserves g X⟩
+  obtain ⟨f,hf⟩ := hi
+  have hj := e.preserves _ _ ((γ.component_simple_rep (γ.degree i) i).mpr rfl)
+  by_contra ne
+  exact hf (e.equiv.functor.map_injective
+    ((δ.hom_eq_zero_of_ne hj h ne (e.equiv.functor.map f)).trans
+      (e.equiv.functor.map_zero _ _).symm))
+
+variable {E : Type*} [Category* E] [FusionCategory k E] [Fintype (SimpleClass E)]
+    {J : Type*} [Category* J] [FusionCategory k J] [Fintype (SimpleClass J)]
+    {ν : FusionGrading k E G} {ρ : FusionGrading k J G}
+
+namespace GradedEquivalence
+
+/-- The identity equivalence preserves every homogeneous component. -/
+def refl (γ : FusionGrading k C G) : γ.GradedEquivalence γ where
+  equiv := CategoryTheory.Equivalence.refl
+  additive := inferInstanceAs (𝟭 C).Additive
+  linear := inferInstanceAs ((𝟭 C).Linear k)
+  monoidal := inferInstanceAs (𝟭 C).Monoidal
+  preserves _ _ := id
+
+/-- The inverse is again graded since a graded equivalence reflects support. -/
+def symm (e : γ.GradedEquivalence δ) : δ.GradedEquivalence γ where
+  equiv := e.equiv.symm
+  additive := by
+    let := preservesBinaryBiproducts_of_preservesBinaryCoproducts e.equiv.inverse
+    exact e.equiv.inverse.additive_of_preservesBinaryBiproducts
+  linear := inferInstanceAs (e.equiv.inverse.Linear k)
+  monoidal := e.equiv.inverseMonoidal
+  preserves g Y h := (e.component_iff g _).mp
+    ((δ.component k D g).prop_of_iso (e.equiv.counitIso.app Y).symm h)
+
+/-- Compose the underlying linear monoidal equivalences in order. -/
+def trans (e : γ.GradedEquivalence δ) (f : δ.GradedEquivalence ν) : γ.GradedEquivalence ν where
+  equiv := e.equiv.trans f.equiv
+  additive := inferInstanceAs (e.equiv.functor ⋙ f.equiv.functor).Additive
+  linear := inferInstanceAs ((e.equiv.functor ⋙ f.equiv.functor).Linear k)
+  monoidal := inferInstanceAs (e.equiv.functor ⋙ f.equiv.functor).Monoidal
+  preserves g X h := f.preserves g _ (e.preserves g X h)
+
+/-- Transport existence of graded equivalences along equivalences at both ends. -/
+theorem congr (e : γ.GradedEquivalence δ) (f : ν.GradedEquivalence ρ) :
+    Nonempty (δ.GradedEquivalence ρ) ↔ Nonempty (γ.GradedEquivalence ν) :=
+  ⟨fun ⟨i⟩ => ⟨(e.trans i).trans f.symm⟩, fun ⟨i⟩ => ⟨(e.symm.trans i).trans f⟩⟩
+
+end GradedEquivalence
+
+end
+
 section Large
 variable {k : Type u} [Field k] [IsAlgClosed k] {G : Type u} [Group G]
   {C D : Type (u+1)} [Category.{u} C] [Category.{u} D] [FusionCategory k C]
@@ -104,17 +175,6 @@ def homogeneousGenerators : TensorGenerators k γ.Homogeneous C where
 /-- Evaluation `[Xᵢ] ↦ ⨁ i, Xᵢ` reconstructs the full category, with its tensor product. -/
 abbrev homogeneousEquivalence : Mat_ γ.Homogeneous ≌ C :=
   γ.homogeneousGenerators.envelope
-
-/-- An equivalence of graded categories is linear and strong monoidal, and sends
-every object of degree `g` to degree `g`. -/
-structure GradedEquivalence where
-  equiv : C ≌ D
-  [additive : equiv.functor.Additive]
-  [linear : equiv.functor.Linear k]
-  [monoidal : equiv.functor.Monoidal]
-  preserves (g : G) (X : C) : γ.component k C g X → δ.component k D g (equiv.functor.obj X)
-
-attribute [instance] GradedEquivalence.additive GradedEquivalence.linear GradedEquivalence.monoidal
 
 /-- Data on the components alone. The tensorator compares multiplication on
 every pair of components, subject to the unit and associativity diagrams. -/
@@ -155,18 +215,6 @@ necessary and sufficient for equivalence of the graded fusion categories. -/
 theorem gradedEquivalence_iff (γ : FusionGrading k C G) (δ : FusionGrading k D G) :
     Nonempty (γ.GradedEquivalence δ) ↔ Nonempty (γ.HomogeneousComparison δ) :=
   ⟨Nonempty.map GradedEquivalence.restrict,Nonempty.map HomogeneousComparison.extend⟩
-
-/-- A graded tensor equivalence reflects degrees as well as preserving them.
-A nonzero simple summand of `X` remains nonzero in its image. -/
-theorem GradedEquivalence.component_iff (e : γ.GradedEquivalence δ) (g : G) (X : C) :
-    δ.component k D g (e.equiv.functor.obj X) ↔ γ.component k C g X := by
-  refine ⟨fun h i hi => ?_,e.preserves g X⟩
-  obtain ⟨f,hf⟩ := hi
-  have hj := e.preserves _ _ ((γ.component_simple_rep (γ.degree i) i).mpr rfl)
-  by_contra ne
-  exact hf (e.equiv.functor.map_injective
-    ((δ.hom_eq_zero_of_ne hj h ne (e.equiv.functor.map f)).trans
-      (e.equiv.functor.map_zero _ _).symm))
 
 /-- The marking of the neutral component among the homogeneous generators. -/
 def neutralTags (γ : FusionGrading k C G) : γ.Component 1 ⥤ γ.Homogeneous where

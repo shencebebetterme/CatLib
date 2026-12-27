@@ -84,7 +84,8 @@ private theorem positiveRightTensor (X Y : C) (m : (B).carrier) :
   exact Category.comp_id _
 
 omit [IsAlgClosed k] [CharZero k] [s.hom.IsMonoidal] in
-private theorem positive_ext {X Y : C} {f g : X ⟶ Y} (h : ∀ m : (B).carrier, f ⊵ₗ m = g ⊵ₗ m) :
+/-- Positive induction detects a morphism from its action on all module objects. -/
+theorem positive_ext {X Y : C} {f g : X ⟶ Y} (h : ∀ m : (B).carrier, f ⊵ₗ m = g ⊵ₗ m) :
     f = g := by
   let := M.positiveTest
   apply (DualModuleCategory.positiveInduction k C M.carrier).map_injective

@@ -27,7 +27,7 @@ open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 universe u
-variable {k G : Type u} [Field k] [IsAlgClosed k] [Group G]
+variable {k : Type u} {G : Type*} [Field k] [IsAlgClosed k] [Group G]
 
 /-- A full linear tensor embedding `B ⥤ C` with essential image `C₁`. -/
 structure Model.Marking (X : Model k G) (B : Type (u+1)) [Category.{u} B] [FusionCategory k B] where

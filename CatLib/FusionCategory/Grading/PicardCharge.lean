@@ -104,31 +104,58 @@ variable (K : BimoduleCategoryEquivalence C C N B.fusionBimodule.carrier)
 local notation "p" => H.functor.toFunctor
 local notation "q" => K.functor.toFunctor
 
+include t in
+/-- A comparison for multiplication can be tested after a simultaneous
+change of the three sector representatives. The charges on each of the
+two inputs and on the output need only match at the balancing. -/
+theorem change_pair {X Y Z : C} (m : M) (n : N)
+    (f : Z ⊙ₗ m ⟶ m ⊙ᵣ Y) (g : Y ⊙ₗ n ⟶ n ⊙ᵣ X)
+    (h : Z ⊙ₗ T.toFunctor.obj (m,n) ⟶ T.toFunctor.obj (m,n) ⊙ᵣ X)
+    (a : Z ⊙ₗ (F).obj m ⟶ (F).obj m ⊙ᵣ Y) (b : Y ⊙ₗ (q).obj n ⟶ (q).obj n ⊙ᵣ X)
+    (c : ∀ y : D.fusionBimodule.carrier, Z ⊙ₗ y ⟶ y ⊙ᵣ X)
+    (hf : μₗ F Z m ≫ (F).map f = a ≫ μₗ F (mop Y) m)
+    (hg : μₗ q Y n ≫ (q).map g = b ≫ μₗ q (mop X) n)
+    (hh : μₗ p Z (T.toFunctor.obj (m,n)) ≫ (p).map h =
+      c ((p).obj (T.toFunctor.obj (m,n))) ≫ μₗ p (mop X) (T.toFunctor.obj (m,n)))
+    (hc : ∀ {x y} (v : x ⟶ y), c x ≫ v ⊵ᵣ X = Z ⊴ₗ v ≫ c y)
+    (pair : c (U.toFunctor.obj ((F).obj m,(q).obj n)) ≫ (r.rightIso ((F).obj m) ((q).obj n) X).hom =
+      (r.leftIso Z ((F).obj m) ((q).obj n)).hom ≫ U.contract Y a b) :
+    h ≫ (l.rightIso m n X).hom = (l.leftIso Z m n).hom ≫ T.contract Y f g := by
+  let : (p).IsEquivalence := H.toEquivalence.isEquivalence_functor
+  apply (p).map_injective
+  apply (cancel_epi (μₗ p Z (T.toFunctor.obj (m,n)))).mp
+  apply (cancel_mono (t.app m (n ⊙ᵣ X)).hom).mp
+  simp only [BalancedBifunctor.contract_eq,CategoryTheory.Functor.map_comp,Category.assoc]
+  erw [reassoc_of% hh,t.right,t.second,t.balance_assoc,t.first_assoc f n,t.left_assoc Z m n,
+    reassoc_of% hc (t.app m n).hom,reassoc_of% pair,BalancedBifunctor.contract_eq,BalancedBifunctor.contract_eq]
+  let R := U.first ((q).obj n)
+  let S := U.second ((F).obj m)
+  have l₁ : R.map (μₗ F Z m) ≫ R.map ((F).map f) ≫ R.map (δₗ F (mop Y) m) = R.map a := by
+    rw [← R.map_comp,← R.map_comp,reassoc_of% hf]
+    apply congrArg R.map
+    change
+      a ≫ (μₗIso F (mop Y) m).hom ≫ (μₗIso F (mop Y) m).inv = a
+    rw [Iso.hom_inv_id, Category.comp_id]
+  have l₂ : S.map (μₗ q Y n) ≫ S.map ((q).map g) = S.map b ≫ S.map (μₗ q (mop X) n) := by
+    rw [← S.map_comp,hg,S.map_comp]
+  simp only [Category.assoc]
+  erw [l₂, reassoc_of% l₁]
+
 include t s in
 /-- Left and right multiplication on the output agree after crossing
 each input and applying the middle balancing. -/
 theorem through_pair (X : C) (m : M) (n : N) :
     (through H X (T.toFunctor.obj (m,n))).hom ≫ (l.rightIso m n X).hom =
       (l.leftIso X m n).hom ≫ T.contract X (through J X m).hom (through K X n).hom := by
-  let : (p).IsEquivalence := H.toEquivalence.isEquivalence_functor
-  apply (p).map_injective
-  apply (cancel_epi (μₗ p X (T.toFunctor.obj (m,n)))).mp
-  apply (cancel_mono (t.app m (n ⊙ᵣ X)).hom).mp
-  simp only [BalancedBifunctor.contract_eq,CategoryTheory.Functor.map_comp,Category.assoc]
-  erw [through_spec_assoc,t.right,t.second,t.balance_assoc,t.first_assoc (through J X m).hom n,t.left_assoc X m n,s,
-    BalancedBifunctor.contract_eq]
-  have e : μₗ F X m ≫ (F).map (through J X m).hom ≫ δₗ F (mop X) m = 𝟙 _ := by
-    rw [through_spec_assoc]
-    exact (μₗIso F (mop X) m).hom_inv_id
-  let R := U.first ((q).obj n)
-  let S := U.second ((F).obj m)
-  have l₁ : R.map (μₗ F X m) ≫ R.map ((F).map (through J X m).hom) ≫
-      R.map (δₗ F (mop X) m) = 𝟙 _ := by
-    rw [← R.map_comp,← R.map_comp,e,R.map_id]
-  have l₂ : S.map (μₗ q X n) ≫ S.map ((q).map (through K X n).hom) = S.map (μₗ q (mop X) n) := by
-    rw [← S.map_comp,through_spec]
-  simp only [Category.assoc]
-  erw [l₂, reassoc_of% l₁]
-  rfl
+  refine change_pair.{u,z} J K H t m n _ _ _ (𝟙 _) (𝟙 _) (fun _ => 𝟙 _)
+    ?_ ?_ ?_ ?_ ?_
+  · rw [through_spec,Category.id_comp]
+  · rw [through_spec,Category.id_comp]
+  · rw [through_spec,Category.id_comp]
+  · intro x y v
+    rw [Category.id_comp,Category.comp_id]
+    rfl
+  · rw [Category.id_comp,s,BalancedBifunctor.contract_eq]
+    erw [(U.first ((q).obj n)).map_id,(U.second ((F).obj m)).map_id,Category.id_comp,Category.comp_id]
 
 end CatLib.PicardModule

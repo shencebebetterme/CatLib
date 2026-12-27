@@ -54,12 +54,15 @@ local notation "D" => ObjectProperty.FullSubcategory (oppositeSection b)
 /-- The restriction of the forgetful functor detects all morphisms. -/
 abbrev sectionForget : D ⥤ C := (oppositeSection b).ι ⋙ forget P.ι
 
+/-- Every underlying arrow respects the canonical opposite half-braiding. -/
+def sectionMap {X Y : D} (f : X.obj.1 ⟶ Y.obj.1) : X ⟶ Y := by
+  refine (oppositeSection b).homMk ⟨f,?_⟩
+  intro W
+  rw [X.property W,Y.property W,Iso.comp_inv_eq,Category.assoc,Iso.eq_inv_comp]
+  exact ((b W).naturality f).symm
+
 instance : (sectionForget b).Full where
-  map_surjective {X Y} f := by
-    refine ⟨(oppositeSection b).homMk ⟨f,?_⟩,rfl⟩
-    intro W
-    rw [X.property W,Y.property W,Iso.comp_inv_eq,Category.assoc,Iso.eq_inv_comp]
-    exact ((b W).naturality f).symm
+  map_surjective f := ⟨sectionMap b f,rfl⟩
 
 /-- A natural, multiplicative family of central objects gives a section
 of the forgetful functor on the whole ambient category. -/
@@ -70,28 +73,29 @@ def IsCentralInclusion : Prop :=
     (RelativeHalfBraiding.crossProduct ((b V).β X) ((b W).β X)).hom
 
 variable {b} (h : IsCentralInclusion b)
+/-- The unique lift whose underlying object is precisely X. -/
+def IsCentralInclusion.object (X : C) : D := by
+  let s : RelativeHalfBraiding P.ι X := {
+    β U := ((b U).β X).symm
+    naturality := by
+      intro V W f
+      change X ◁ f.hom ≫ ((b W).β X).inv = ((b V).β X).inv ≫ f.hom ▷ X
+      rw [Iso.comp_inv_eq,Category.assoc,Iso.eq_inv_comp]
+      exact (h.1 f X).symm
+    monoidal := by
+      intro V W
+      have e : (b (V ⊗ W)).β X =
+          RelativeHalfBraiding.crossProduct ((b V).β X) ((b W).β X) := Iso.ext (h.2 V W X)
+      change X ◁ 𝟙 _ ≫ ((b (V ⊗ W)).β X).inv = _ ≫ _ ≫ _ ≫ _ ≫ _ ≫ 𝟙 _ ▷ X
+      simp only [e,whiskerLeft_id,id_whiskerRight,Category.id_comp,Category.comp_id,
+        RelativeHalfBraiding.crossProduct,Iso.trans_inv,Iso.symm_inv,whiskerLeftIso_inv,
+        whiskerRightIso_inv,Category.assoc]
+      rfl }
+  exact ⟨⟨X,s⟩,fun _ => rfl⟩
+
 include h in
 theorem IsCentralInclusion.isEquivalence : (sectionForget b).IsEquivalence := by
-  have : (sectionForget b).EssSurj := by
-    constructor
-    intro X
-    let s : RelativeHalfBraiding P.ι X := {
-      β U := ((b U).β X).symm
-      naturality := by
-        intro V W f
-        change X ◁ f.hom ≫ ((b W).β X).inv = ((b V).β X).inv ≫ f.hom ▷ X
-        rw [Iso.comp_inv_eq,Category.assoc,Iso.eq_inv_comp]
-        exact (h.1 f X).symm
-      monoidal := by
-        intro V W
-        have e : (b (V ⊗ W)).β X =
-            RelativeHalfBraiding.crossProduct ((b V).β X) ((b W).β X) := Iso.ext (h.2 V W X)
-        change X ◁ 𝟙 _ ≫ ((b (V ⊗ W)).β X).inv = _ ≫ _ ≫ _ ≫ _ ≫ _ ≫ 𝟙 _ ▷ X
-        simp only [e,whiskerLeft_id,id_whiskerRight,Category.id_comp,Category.comp_id,
-          RelativeHalfBraiding.crossProduct,Iso.trans_inv,Iso.symm_inv,whiskerLeftIso_inv,
-          whiskerRightIso_inv,Category.assoc]
-        rfl }
-    exact ⟨⟨⟨X,s⟩,fun _ => rfl⟩,⟨Iso.refl _⟩⟩
+  have : (sectionForget b).EssSurj := ⟨fun X => ⟨h.object X,⟨Iso.refl _⟩⟩⟩
   exact {}
 
 end CatLib.RelativeCenter

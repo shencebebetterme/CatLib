@@ -5,6 +5,7 @@ Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 module
 
 public import CatLib.Models.SlTwo.FourPunctures
+public import CatLib.Models.SlTwo.Bracket
 
 /-! # Four-puncture bracket action and the Andersen–Masbaum–Ueno theorem
 -/
@@ -16,8 +17,7 @@ open ArtinBraid ArtinBraid.Burau Matrix
 
 variable {k : Type*} [Field k]
 
-/-- Value of a contractible circle in the bracket convention. -/
-def loop (a : k) := -a^2 - a⁻¹^2
+export Bracket (loop)
 
 /-- Capping two neighbors and inserting a cup in the two-pairing basis. -/
 def cap (a : k) (i : Fin 3) : Matrix (Fin 2) (Fin 2) k :=

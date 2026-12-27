@@ -5,6 +5,10 @@ Created: 2026-12-27 15:03:02 +08:00
 -/
 module
 
+public import CatLib.TemperleyLieb.Annular.Classification.TwoLt
+public import CatLib.TemperleyLieb.Annular.Classification.RootOfUnity
+public import CatLib.TemperleyLieb.Annular.CellModule.Surjection
+
 public import CatLib.TemperleyLieb.SlTwo
 
 public import CatLib.TemperleyLieb.Hecke

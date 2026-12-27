@@ -32,15 +32,8 @@ attribute [local instance] neutralFusionCategory
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 universe u
-variable (k G : Type u) [Field k] [Group G]
-
-/-- Brauer–Picard data with varying base `B` and class family `c : G → BrPic(B)`.
-The extension contains actual products and balanced associators satisfying the pentagon. -/
-structure BrauerPicardData where
-  base : FusionModel.{u+1,u,u} k
-  classes : G → InvertibleBimoduleClass.{u+1,u} k base.carrier base.carrier
-  extension : InvertibleBimoduleClass.Extension classes
-
+section
+variable (k : Type u) (G : Type*) [Field k] [Group G]
 variable [IsAlgClosed k]
 
 /-- A fusion category equipped with a grading whose support is all of `G`. -/
@@ -61,19 +54,6 @@ def model {C : Type (u+1)} [Category.{u} C] [FusionCategory k C] [Fintype (Simpl
   grading := γ
   faithful := hf
 
-/-- Bundle an extension over a chosen base and class family. -/
-def _root_.CatLib.InvertibleBimoduleClass.Extension.data
-    {B : Type (u+1)} [Category.{u} B] [FusionCategory k B]
-    {c : G → InvertibleBimoduleClass.{u+1,u} k B B}
-    (X : InvertibleBimoduleClass.Extension c) : BrauerPicardData k G where
-  base := { carrier := B }
-  classes := c
-  extension := X
-
-/-- Extract the system `C_g ⊠_(C₁) C_h ≃ C_(gh)` with its associators. -/
-def Model.extract (X : Model k G) : BrauerPicardData k G :=
-  (X.grading.brauerPicardExtension X.faithful).data
-
 variable (k G) in
 /-- Equivalence by a degree-preserving linear strong monoidal functor. -/
 def Model.equivalence : Setoid (Model k G) where
@@ -91,6 +71,32 @@ abbrev Model.classOf (X : Model k G) : Classes k G := Quotient.mk _ X
 theorem Model.classOf_eq_iff (X Y : Model k G) :
     X.classOf = Y.classOf ↔ Nonempty (X.grading.GradedEquivalence Y.grading) :=
   Quotient.eq
+
+end
+
+variable (k G : Type u) [Field k] [Group G]
+
+/-- Brauer–Picard data with varying base `B` and class family `c : G → BrPic(B)`.
+The extension contains actual products and balanced associators satisfying the pentagon. -/
+structure BrauerPicardData where
+  base : FusionModel.{u+1,u,u} k
+  classes : G → InvertibleBimoduleClass.{u+1,u} k base.carrier base.carrier
+  extension : InvertibleBimoduleClass.Extension classes
+
+variable {k G} [IsAlgClosed k]
+
+/-- Bundle an extension over a chosen base and class family. -/
+def _root_.CatLib.InvertibleBimoduleClass.Extension.data
+    {B : Type (u+1)} [Category.{u} B] [FusionCategory k B]
+    {c : G → InvertibleBimoduleClass.{u+1,u} k B B}
+    (X : InvertibleBimoduleClass.Extension c) : BrauerPicardData k G where
+  base := { carrier := B }
+  classes := c
+  extension := X
+
+/-- Extract the system `C_g ⊠_(C₁) C_h ≃ C_(gh)` with its associators. -/
+def Model.extract (X : Model k G) : BrauerPicardData k G :=
+  (X.grading.brauerPicardExtension X.faithful).data
 
 variable [Finite G]
 

@@ -5,6 +5,9 @@ Created: 2026-12-10 17:46:42 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Morita.PicardPairingAssoc
+public import CatLib.FusionCategory.Morita.PicardPairingUnit
+
 public import CatLib.FusionCategory.Morita.BrauerPicardDiagramChange
 public import CatLib.AlgebraicTopology.CategoricalGroup.Cylinder
 

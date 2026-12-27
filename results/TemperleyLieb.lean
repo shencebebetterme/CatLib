@@ -5,6 +5,10 @@ Created: 2026-12-27 15:03:02 +08:00
 -/
 module
 
+public import CatLib.TemperleyLieb.Annular.Classification.TwoLt
+public import CatLib.TemperleyLieb.Annular.Classification.RootOfUnity
+public import CatLib.TemperleyLieb.Annular.CellModule.Surjection
+
 public import CatLib.TemperleyLieb
 
 /-! # Temperley–Lieb algebras and categories
@@ -26,3 +30,8 @@ open CatLib.TemperleyLieb
 
 -- The fusion coefficients at a fixed level
 #check CatLib.TemperleyLieb.su2_level_k_fusion_rules
+
+-- Irreducible annular representations and cell modules
+#check CatLib.AnnularTL.irreducible_classification_of_two_lt
+#check CatLib.AnnularTL.irreducible_classification_by_positive_forms
+#check CatLib.AnnularTL.exists_cellModule_surjection

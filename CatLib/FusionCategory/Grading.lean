@@ -5,6 +5,12 @@ Created: 2026-12-13 00:04:11 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.ExtensionClassification
+
+public import CatLib.FusionCategory.Grading.PicardLiftedRealization
+
+public import CatLib.FusionCategory.Grading.ComponentCriterion
+
 public import CatLib.FusionCategory.Grading.DimensionFields
 public import CatLib.FusionCategory.Grading.DoubleCoset
 public import CatLib.FusionCategory.Grading.GeneratorIndex

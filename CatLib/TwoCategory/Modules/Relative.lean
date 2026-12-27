@@ -5,6 +5,12 @@ Created: 2026-12-14 23:18:11 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.Module.ActionProbe
+public import CatLib.TensorCategory.Module.RelativeMiddleGenerator
+
+public import CatLib.TwoCategory.Modules.Relative.EndOuterMonoidal
+public import CatLib.TensorCategory.Module.FiniteBimoduleGenerator
+
 public import CatLib.TwoCategory.Modules.Relative.EndBalanced
 
 public import CatLib.TwoCategory.Modules.Relative.EndTensorExact

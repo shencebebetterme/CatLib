@@ -5,6 +5,8 @@ Created: 2026-12-13 00:04:11 +08:00
 -/
 module
 
+public import CatLib.NumberTheory.CyclicExpansion.Recovery
+
 public import CatLib.LinearAlgebra.CliffordPairing
 public import CatLib.LinearAlgebra.GramColumns
 public import CatLib.LinearAlgebra.GramExtraction

@@ -1,0 +1,62 @@
+/-
+Copyright (c) 2026 shence.
+Authors: shence
+Created: 2026-12-27 16:49:12 +08:00
+-/
+module
+
+import CatLib.Models.SlTwo.ExtensionGraphIso
+
+/-! # Regression tests for the spectral and categorical ADE theorems -/
+
+open CatLib SlTwo CategoryTheory MonoidalCategory
+
+example (G : RootedGraph) (b : G.perron.r < 2) :
+    ∃ p h, G.IsADEAt p h := G.exists_ade_of_perron_lt_two b
+
+example (k : ℕ) (hk : 1 ≤ k)
+    (M : Type*) [Category* M] [Abelian M] [Linear ℂ M]
+    [MonoidalLeftAction (SU2 k) M] [LinearModuleCategory (SU2 k) M ℂ]
+    [FiniteAbelianCategory ℂ M] [Nonempty (SimpleClass M)]
+    (ss : ∀ m : M, IsFiniteSemisimple m)
+    (irr : IsIndecomposableSemisimpleAction (C:=SU2 k) (M:=M)) :
+    IsADEModuleGraph M (SU2.line k ⟨1,by omega⟩) (k+2) :=
+  SU2.ade_moduleGraph hk M ss irr
+
+#print axioms CatLib.RootedGraph.dynkin_of_eigenvalue
+#print axioms CatLib.Semisimple.adjunction_weights
+#print axioms CatLib.IsTensorGenerator.ade_moduleGraph
+#print axioms CatLib.SlTwo.SU2.ade_moduleGraph
+
+open MonObj
+example (k : ℕ) (hk : 1 ≤ k) (A : SU2 k) [MonObj A] [IsCommMonObj A]
+    (ht : (RibbonCategory.ribbon (C:=SU2 k)).θ.hom.app A = 𝟙 A)
+    (connected : Module.finrank ℂ (𝟙_ (SU2 k) ⟶ A) = 1) (t : A ⟶ 𝟙_ (SU2 k))
+    (p : ExactPairing A A) (cap : p.evaluation' = μ[A] ≫ t)
+    (ne : t ≠ 0) :
+    SU2.HasExtensionGraph hk A :=
+  SU2.extension_graph_of_perfect_pairing hk A ht connected t p ne cap
+
+#print axioms CatLib.SlTwo.SU2.extension_graph_of_perfect_pairing
+#print axioms CatLib.SlTwo.SU2.extension_support
+#print axioms CatLib.SlTwo.SU2.extension_support_rank
+#print axioms CatLib.FusionCenter.PositiveRibbon.connectedEtale_iff_exactPairing
+#print axioms CatLib.FusionCenter.PositiveRibbon.connectedEtale_iff_normalized
+#print axioms CatLib.SlTwo.SU2.iso_of_module_rank
+#print axioms CatLib.SlTwo.SU2.vacuum_unique
+#print axioms CatLib.SlTwo.SU2.Boson.rank
+#print axioms CatLib.SlTwo.SU2.Boson.unique
+#print axioms CatLib.SlTwo.SU2.e6_unique
+
+example : IsConnectedEtaleAlgebraObject ℂ SU2.E6.algebra.X := SU2.E6.etale
+
+example : Nat.card (SimpleClass (RightModules SU2.E6.algebra.X)) = 6 := SU2.E6.rank
+
+example (A : Mon (SU2 10)) (ha : IsConnectedEtaleAlgebraObject ℂ A.X)
+    (r : Nat.card (SimpleClass (RightModules A.X)) = 6) : Nonempty (A ≅ SU2.E6.algebra) :=
+  SU2.E6.unique A ha r
+
+#print axioms CatLib.SlTwo.SU2.E6.graph
+#print axioms CatLib.SlTwo.SU2.Boson.graph
+#print axioms CatLib.SlTwo.SU2.extension_classification
+#print axioms CatLib.SlTwo.SU2.mon_iso_iff_graph_iso

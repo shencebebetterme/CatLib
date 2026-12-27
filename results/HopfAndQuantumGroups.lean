@@ -5,6 +5,13 @@ Created: 2026-12-10 18:15:46 +08:00
 -/
 module
 
+public import CatLib.OperatorAlgebra.Planar.Graph.Dimension
+public import CatLib.OperatorAlgebra.FiniteTrace.TracialState
+
+public import CatLib.HopfAlgebra.Quantum.Affine.Character.RepresentationRing
+public import CatLib.HopfAlgebra.Quantum.Affine.Character.Theorems.Algorithm
+public import CatLib.HopfAlgebra.Quantum.Affine.Character.Theorems.Fundamental
+
 public import CatLib.HopfAlgebra.Quantum.Affine.ZeroModes
 public import CatLib.HopfAlgebra.Quantum.Affine.Classification
 
@@ -258,3 +265,14 @@ are in `results.PointedAndGroupTheoretical`.
 -- Quantum affine generators and Drinfeld polynomials
 #check CatLib.QuantumGroup.QuantumAffine.zeroModes
 #check CatLib.QuantumGroup.QuantumAffine.simple_typeOne_classification
+
+-- Screening operators and the Frenkel–Mukhin algorithm
+#check CatLib.QuantumGroup.QuantumAffine.qCharacterRingEquiv
+#check CatLib.QuantumGroup.QuantumAffine.RepGroup.of_tensor
+#check CatLib.QuantumGroup.QuantumAffine.algorithm_computes_qCharacter
+#check CatLib.QuantumGroup.QuantumAffine.fundamentalModule_special
+
+-- Graph planar algebras and finite-dimensional traces
+#check CatLib.ShadedPlanar.exists_embedding_graphPlanarAlgebra
+#check CatLib.ShadedPlanar.finrank_le_card_loops
+#check CatLib.FiniteTrace.isFaithfulTracialState_iff

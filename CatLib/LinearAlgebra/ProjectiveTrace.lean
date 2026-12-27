@@ -5,7 +5,7 @@ Created: 2026-12-27 16:12:01 +08:00
 -/
 module
 
-public import CatLib.LinearAlgebra.TraceRootsOfUnity
+public import CatLib.LinearAlgebra.FiniteOrderSpectrum
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 
@@ -22,19 +22,14 @@ theorem _root_.LinearMap.norm_conjugate_trace_le {V : Type*} [AddCommGroup V] [M
     [FiniteDimensional ℂ V] (T : Module.End ℂ V) {m : ℕ} (hm : 0 < m)
     (h : T ^ m = 1) (σ : ℂ ≃ₐ[ℚ] ℂ) :
     ‖σ (LinearMap.trace ℂ V T)‖ ≤ finrank ℂ V := by
-  let ζ := Complex.exp (2 * Real.pi * Complex.I / m)
-  have hζ : IsPrimitiveRoot ζ m := Complex.isPrimitiveRoot_exp m hm.ne'
-  have ht := Module.End.trace_pow_eq_sum_of_pow_eq_one hm hζ h
-  have hzero := ht 0
-  have hone := ht 1
-  simp only [pow_zero, LinearMap.trace_one, Nat.mul_zero, mul_one, ← Nat.cast_sum] at hzero
-  have hdim : (finrank ℂ V : ℝ) =
-      ∑ i ∈ Finset.range m, (finrank ℂ (T.eigenspace (ζ ^ i)) : ℝ) := by exact_mod_cast hzero
-  have hn : ‖σ ζ‖ = 1 :=
-    Complex.norm_eq_one_of_pow_eq_one (by rw [← map_pow, hζ.pow_eq_one, map_one]) hm.ne'
-  rw [pow_one] at hone
-  rw [hone, map_sum, hdim]
-  exact (norm_sum_le _ _).trans (by simp [norm_pow, hn])
+  let : NeZero m := ⟨hm.ne'⟩
+  obtain ⟨z, hz, ht⟩ := CatLib.finite_order_trace_spectrum T h
+  have e := ht 1
+  simp only [pow_one] at e
+  have hn (i) : ‖σ (z i)‖ = 1 :=
+    Complex.norm_eq_one_of_pow_eq_one (by rw [← map_pow, hz, map_one]) hm.ne'
+  rw [e, map_sum]
+  exact (norm_sum_le _ _).trans (by simp [hn])
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 

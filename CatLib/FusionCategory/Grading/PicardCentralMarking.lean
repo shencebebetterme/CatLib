@@ -33,9 +33,13 @@ variable {k G : Type u} [Field k] [Group G] [IsAlgClosed k] [Finite G]
     (h : P.CompatibleReassociation a) (j : (P.homogeneousGrading a).Correction) (b : P.NeutralCharge)
 local notation "K" => corrected h j
 
-theorem marked_neutralCrossing (hb : b.Positive) :
-    ∃ v : (h.system j).grading.NeutralCrossing, letI := v.central.braided
-      Nonempty (LinearBraidedEquivalence k C ((h.system j).grading.Component 1)) := by
+local notation "V₀" => (centerFunctor h j b ⋙ Center.forget (K)) ⋙ HomogeneousSystem.inclusion (system h j)
+
+omit [BraidedCategory C] in
+/-- The specified central functor itself identifies the neutral component. -/
+theorem centerFunctor_image :
+    (V₀).Full ∧ (V₀).Faithful ∧ (V₀).Additive ∧ (V₀).Linear k ∧
+      ∀ X, (V₀).essImage X ↔ (h.system j).grading.component k _ 1 X := by
   let S := h.system j
   let W : P.Homogeneous := 𝟙_ K
   have d : W.degree = 1 := (h.neutralTensor j).neutral _
@@ -48,17 +52,15 @@ theorem marked_neutralCrossing (hb : b.Positive) :
   let : O.Additive := inferInstanceAs (actionRight C W.obj ⋙ P.tag W.degree).Additive
   let : O.Linear k := inferInstanceAs ((actionRight C W.obj ⋙ P.tag W.degree).Linear k)
   let R := O ⋙ S.inclusion
-  let := h.centerBraided j b hb
-  let : S.canonical.tags.IsEquivalence := S.canonical.tagEquivalence.isEquivalence_functor
-  let T := h.centerFunctor j b ⋙ FusionCenter.mapEquivalence S.canonical.tags
-  let V := T ⋙ Center.forget S.grading.Homogeneous ⋙ S.grading.homogeneousInclusion
+  let V := V₀
   let e : V ≅ R := Functor.isoWhiskerRight (Functor.isoWhiskerLeft (h.actionFunctor j b)
     (BimoduleFunctor.centerEvaluation (K))) S.inclusion
   let := Functor.Full.of_iso e.symm
   let := Functor.Faithful.of_iso e.symm
   let := Functor.additive_of_iso e.symm
   let := Functor.linear_of_iso k e.symm
-  apply S.grading.marked_neutralCrossing T
+  refine ⟨inferInstanceAs V.Full,inferInstanceAs V.Faithful,inferInstanceAs V.Additive,
+    inferInstanceAs (V.Linear k),?_⟩
   intro X
   constructor
   · rintro ⟨Y,⟨f⟩⟩
@@ -70,5 +72,20 @@ theorem marked_neutralCrossing (hb : b.Positive) :
     obtain ⟨Y,t,⟨f⟩⟩ := S.exists_singleton 1 q
     obtain ⟨Z,⟨i⟩⟩ := value_cover W.obj Y (t.trans d.symm)
     exact ⟨Z,⟨e.app Z ≪≫ S.inclusion.mapIso i ≪≫ f⟩⟩
+
+theorem marked_neutralCrossing (hb : b.Positive) :
+    ∃ v : (h.system j).grading.NeutralCrossing, letI := v.central.braided
+      Nonempty (LinearBraidedEquivalence k C ((h.system j).grading.Component 1)) := by
+  let S := h.system j
+  obtain ⟨f,g,d,l,image⟩ := h.centerFunctor_image j b
+  let := h.centerBraided j b hb
+  let : S.canonical.tags.IsEquivalence := S.canonical.tagEquivalence.isEquivalence_functor
+  let T := h.centerFunctor j b ⋙ FusionCenter.mapEquivalence S.canonical.tags
+  let V := T ⋙ Center.forget S.grading.Homogeneous ⋙ S.grading.homogeneousInclusion
+  let : V.Full := f
+  let : V.Faithful := g
+  let : V.Additive := d
+  let : V.Linear k := l
+  exact S.grading.marked_neutralCrossing T image
 
 end CatLib.PicardMultiplication.CompatibleReassociation

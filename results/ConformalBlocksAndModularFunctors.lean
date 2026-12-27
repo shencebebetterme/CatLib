@@ -5,6 +5,11 @@ Created: 2026-12-10 18:16:32 +08:00
 -/
 module
 
+public import CatLib.Models.SlTwo.OddTwistIrreducible
+public import CatLib.Models.SlTwo.HandleBlocks
+public import CatLib.Models.SlTwo.CombAxis
+public import CatLib.RepresentationTheory.Projective.CyclicExpansion
+public import CatLib.NumberTheory.CyclicExpansion.Recovery
 public import CatLib.Models.SlTwo.FourPuncturesAMU
 public import CatLib.Models.SlTwo.LowLevelImage
 public import CatLib.BraidGroup.BurauImage
@@ -276,3 +281,58 @@ The matrix obstruction at i is hyperbolicity on torus homology.
 #check CatLib.SlTwo.FourPunctures.quantum_ofBraid
 #check CatLib.SlTwo.FourPunctures.bracket_crossing
 #check CatLib.SlTwo.FourPunctures.amu
+
+/-! ## Cyclic expansions and projective order
+
+Averaging over Galois conjugates recovers the Laurent polynomial. A lower
+bound on generic lattice rank then forces infinite projective order for a
+word with nonzero nonunit trace polynomial. The word, its action and the
+rank certificate are inputs.
+-/
+
+#check CatLib.finite_order_trace_basis
+#check CatLib.CyclicExpansion.tendsto_average
+#check CatLib.CyclicExpansion.unique
+#check CatLib.CyclicExpansion.exists_eigenMass
+#check CatLib.CyclicExpansion.exists_rank_gap
+#check CatLib.BandedFamily.HasRankDensity.eventually_le_finrank_range
+#check CatLib.CyclicExpansion.sum_abs_coeff_add_density_le
+#check CatLib.CyclicExpansion.rank_density_of_limit
+#check CatLib.ProjectiveRep.exists_infinite_order_test
+#check CatLib.ProjectiveRep.eventually_infinite_image
+#check CatLib.ProjectiveRep.eventually_infinite_order_of_banded_word
+
+/-! ## Paired SU(2) paths and periodic kernels
+
+The paired-path count gives the categorical surface rank. The interior
+lattice estimate and an axis pairing reduce the asymptotic criterion to
+conditions on the limiting tensors and the quantum action.
+-/
+
+#check CatLib.SlTwo.petalMultiplicity_eq_card_colourPaths
+#check CatLib.SlTwo.SU2.handleMatrix_pow_apply
+#check CatLib.SlTwo.SU2.finrank_surfaceObject
+#check CatLib.SlTwo.SU2.finrank_closed_surface
+#check CatLib.SlTwo.Comb.eventually_lattice_level
+#check CatLib.SlTwo.Comb.exists_cubes
+#check CatLib.SlTwo.Comb.rank_density_of_periodic_kernel
+#check CatLib.transcendental_trace_genericRotations
+#check CatLib.rotationAxis_detects
+#check CatLib.SlTwo.Comb.DetectsPeriodicKernel.of_rotationAxis
+#check CatLib.SlTwo.Comb.eventually_infinite_order
+
+/-! ## Irreducibility at odd prime parameters
+
+The curve operators satisfy two Chebyshev relations and generate the
+endomorphism algebra. A lift of a twist is fixed up to scalar by the
+effect of conjugating these operators, and recovers its curve at primes.
+-/
+
+#check CatLib.SlTwo.Bracket.twistValue_casimir
+#check CatLib.SlTwo.Bracket.chebyshev_loopEigen
+#check CatLib.SlTwo.Bracket.aeval_oddTwistPolynomial_pow
+#check CatLib.SlTwo.Bracket.aeval_oddTwistPolynomial_mul
+#check CatLib.SlTwo.Bracket.injOn_twistValue
+#check CatLib.SlTwo.Bracket.exists_aeval_oddTwistPolynomial
+#check CatLib.ProjectiveRep.eq_smul_of_intertwines
+#check CatLib.SlTwo.Bracket.irreducible_of_curve_relations

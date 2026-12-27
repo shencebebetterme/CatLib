@@ -5,6 +5,10 @@ Created: 2026-12-27 14:23:31 +08:00
 -/
 module
 
+public import CatLib.BraidGroup.LawrenceKrammer.Homology.Comparison
+
+public import CatLib.BraidGroup.LawrenceKrammer.Homology.Leray.FreeRank
+
 public import CatLib.BraidGroup.Configuration.StrandHomotopy
 public import CatLib.BraidGroup.Configuration.ClassifyingSpace
 
@@ -89,3 +93,14 @@ open CatLib
 #check CatLib.PlaneConfiguration.unordered_classifies_artin
 #check CatLib.PlaneConfiguration.exists_semidirect
 #check CatLib.PlaneConfiguration.existsUnique_strand_factors
+
+-- Lawrence homology of the cover over standard punctures
+#check CatLib.DiscBraid.coverHomologyRep
+#check CatLib.DiscBraid.Leray.free_rank_coverHomology_standardPunctures
+
+-- Lawrence–Krammer matrices on the geometric homology representation
+#check CatLib.DiscBraid.coverHomologyRep_halfTwist
+#check CatLib.DiscBraid.coverHomologyRep_toMatrix
+#check CatLib.DiscBraid.coverHomologyRep_injective
+#check CatLib.DiscBraid.artinEquivDisc
+#check CatLib.DiscBraid.artinEquivDisc_generator

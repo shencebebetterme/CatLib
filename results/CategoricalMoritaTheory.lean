@@ -5,6 +5,15 @@ Created: 2026-12-10 00:30:58 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Morita.PicardPairingAssoc
+public import CatLib.FusionCategory.Morita.PicardPairingUnit
+
+public import CatLib.TensorCategory.Module.ActionProbe
+public import CatLib.TensorCategory.Module.RelativeMiddleGenerator
+
+public import CatLib.TwoCategory.Modules.Relative.EndOuterMonoidal
+public import CatLib.TensorCategory.Module.FiniteBimoduleGenerator
+
 public import CatLib.FusionCategory.Morita.BrauerPicardDiagramChange
 public import CatLib.AlgebraicTopology.CategoricalGroup.Cylinder
 
@@ -441,3 +450,24 @@ intertwining both actions, `F(X·m·Y) ≅ X·F(m)·Y`. -/
 #check CatLib.BrauerPicard.Comparison.pull
 #check CatLib.CategoricalGroup.Pentagon.Diagram.equiv
 #check CatLib.CategoricalGroup.Pentagon.Diagram.exists_homotopy_iff
+
+-- The outer actions and projective generators of bimodule endofunctors
+#check CatLib.FiniteBimoduleCategory.outerComparison
+#check CatLib.FiniteBimoduleCategory.outerComparison_monoidal
+#check CatLib.FiniteBimoduleCategory.outerComparison_crossing
+#check CatLib.FiniteBimoduleCategory.exists_free_end_generator
+
+-- Projective generators and relative products
+#check CatLib.RelativeDeligneTensorProduct.projective_middle
+#check CatLib.RelativeDeligneTensorProduct.pair_separator
+#check CatLib.RelativeDeligneTensorProduct.middle_rex_detection
+#check CatLib.RightExactBilinearFunctor.exists_probe
+#check CatLib.IsRightExactProbe.exists_leftLinear
+
+-- Positive pairings for braided fusion categories
+#check CatLib.PicardModule.positiveProduct
+#check CatLib.PicardModule.positiveProduct_isModuleProduct
+#check CatLib.PicardModule.toBrauerPicard
+#check CatLib.PicardModule.positiveUnitIso
+#check CatLib.PicardModule.IsModuleProduct.lift_assoc
+#check CatLib.PicardModule.IsModuleProduct.lift_change

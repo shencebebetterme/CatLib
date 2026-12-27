@@ -5,6 +5,10 @@ Created: 2026-12-13 00:04:11 +08:00
 -/
 module
 
+public import CatLib.HopfAlgebra.Quantum.Affine.Character.RepresentationRing
+public import CatLib.HopfAlgebra.Quantum.Affine.Character.Theorems.Algorithm
+public import CatLib.HopfAlgebra.Quantum.Affine.Character.Theorems.Fundamental
+
 public import CatLib.HopfAlgebra.Quantum.Coquasitriangular
 public import CatLib.HopfAlgebra.Quantum.DrinfeldFourth
 public import CatLib.HopfAlgebra.Quantum.FRT.Braiding

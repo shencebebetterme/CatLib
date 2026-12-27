@@ -5,6 +5,7 @@ Created: 2026-12-27 13:49:08 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.Module.PairChange
 public import CatLib.TensorCategory.Module.BimoduleTensorSource
 public import CatLib.TensorCategory.Module.ProductTargetCancel
 
@@ -129,8 +130,11 @@ theorem precompose_postcompose :
         precompose_right, precompose_right, (T).map_comp, ← Category.assoc]
       rfl
 
-theorem precompose_id :
-    (b.precompose (BimoduleFunctor.id C D M) (BimoduleFunctor.id D E N)).Isomorphic b := by
+/-- Retain the actual identity isomorphism when precomposing a pairing. -/
+def precomposeId :
+    { i : B.precompose (BimoduleFunctor.id C D M).asRight.toFunctor
+        (BimoduleFunctor.id D E N).toFunctor ≅ B //
+      IsLinearIso (b.precompose (BimoduleFunctor.id C D M) (BimoduleFunctor.id D E N)) b i } := by
   refine ⟨isoMk (Iso.refl _) ?_, ?_⟩
   · intro m d n
     change B.contract d (𝟙 (m ⊙ᵣ d)) (𝟙 (d ⊙ₗ n)) ≫ 𝟙 _ = 𝟙 _ ≫ (B.balance m d n).hom
@@ -148,6 +152,22 @@ theorem precompose_id :
       change _ ≫ (B.second m).map (𝟙 _) = _
       erw [CategoryTheory.Functor.map_id, Category.comp_id]
       rfl
+
+theorem precompose_id :
+    (b.precompose (BimoduleFunctor.id C D M) (BimoduleFunctor.id D E N)).Isomorphic b :=
+  ⟨_, b.precomposeId.property⟩
+
+/-- A linear isomorphism as a comparison over identity functors. -/
+def identityChange {i : B ≅ B'} (h : IsLinearIso b b' i) :
+    PairChange b b' (BimoduleFunctor.id C D M) (BimoduleFunctor.id D E N)
+      (BimoduleFunctor.id C E P) :=
+  let t := isLinearIso_of_trivialization b (Iso.refl (BimoduleFunctor.id C E P))
+  ⟨_, (t.symm.trans h).trans b'.precomposeId.property.symm⟩
+
+theorem identityChange_app {i : B ≅ B'} (h : IsLinearIso b b' i) (m : M) (n : N) :
+    (b.identityChange h).i.hom.hom.app (m,n) = i.hom.hom.app (m,n) := by
+  change (𝟙 _ ≫ _) ≫ 𝟙 _ = _
+  rw [Category.id_comp, Category.comp_id]
 
 theorem precompose_comp {M'' N'' : Type*} [Category* M''] [Category* N'']
     [MonoidalLeftAction C M''] [MonoidalRightAction D M'']

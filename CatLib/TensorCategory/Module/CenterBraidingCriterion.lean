@@ -66,21 +66,25 @@ regular bimodule interchanges functors on the two factors. -/
     rw [← (R).map_comp_assoc (μ L Y X) (δ L Y X),μ_δ,(R).map_id,Category.id_comp]
     exact q
 
-variable (T) in
-/-- In particular, use the canonical inverse to the regular action. -/
-@[implicit_reducible] def inverseBraided (h : InterchangesBraiding T) :
-    (T ⋙ (regularCenterEquivalence C).inverse).Braided :=
-  by
+variable (T)
+
+/-- Compare an action with the regular action of its associated central functor. -/
+def regularComparison : T ≅ (T ⋙ (regularCenterEquivalence C).inverse) ⋙ regularCenter C :=
+  (Functor.rightUnitor T).symm ≪≫
+    Functor.isoWhiskerLeft T (regularCenterEquivalence C).counitIso.symm ≪≫
+    (Functor.associator T (regularCenterEquivalence C).inverse (regularCenter C)).symm
+
+instance : (regularComparison T).hom.IsMonoidal := by
   let e := regularCenterEquivalence C
   let : e.functor.Monoidal := regularCenter_monoidal C
   let : e.inverse.Monoidal := e.inverseMonoidal
   let : e.counitIso.hom.IsMonoidal := inferInstanceAs e.counit.IsMonoidal
-  let i : T ≅ (T ⋙ e.inverse) ⋙ e.functor := (Functor.rightUnitor T).symm ≪≫
-    Functor.isoWhiskerLeft T e.counitIso.symm ≪≫
-    (Functor.associator T e.inverse e.functor).symm
-  let : i.hom.IsMonoidal := by
-    simp only [i,Iso.trans_hom,Iso.symm_hom,Functor.isoWhiskerLeft_hom]
-    infer_instance
-  exact braidedOfInterchange _ (h.of_iso i)
+  simp only [regularComparison,Iso.trans_hom,Iso.symm_hom,Functor.isoWhiskerLeft_hom]
+  infer_instance
+
+/-- In particular, use the canonical inverse to the regular action. -/
+@[implicit_reducible] def inverseBraided (h : InterchangesBraiding T) :
+    (T ⋙ (regularCenterEquivalence C).inverse).Braided :=
+  braidedOfInterchange _ (h.of_iso (regularComparison T))
 
 end CatLib.BimoduleFunctor

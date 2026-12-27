@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Fermionic.LevelTwo
 public import CatLib.Models.SlTwo.LowLevels
+public import CatLib.Models.SlTwo.RibbonWeights
 
 /-! # The SU(2) level-two Witt generator -/
 
@@ -21,12 +22,6 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
 variable (k : ℕ)
 local notation "R" => RibbonCategory.ribbon (C:=SU2 k)
-
-theorem standard_positive : PositiveRibbon (R) := by
-  apply (positiveRibbon_iff _).mpr
-  intro j
-  obtain ⟨i,rfl⟩ := (labels k).surjective j
-  exact ⟨_,qdim_pos k i,weight_dim k i⟩
 
 abbrev wittModel : Witt.Model ℂ :=
   Witt.ofCategory ℂ (SU2 k)

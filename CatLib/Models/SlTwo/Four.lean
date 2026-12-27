@@ -6,9 +6,7 @@ Created: 2026-12-23 03:38:56 +08:00
 module
 
 public import CatLib.Models.SlTwo.SixPhase
-public import CatLib.Models.SlTwo.EvenSector
-public import CatLib.Modular.PositiveInvertible
-public import CatLib.FusionCategory.BosonAlgebra
+public import CatLib.Models.SlTwo.BosonAlgebra
 public import CatLib.FusionCategory.Dimension.LocalGlobal
 
 /-! # The regular order-two algebra at level four -/
@@ -27,31 +25,14 @@ set_option backward.defeqAttrib.useBackward true
 abbrev J := labels 4 4
 abbrev T := 𝟙_ (SU2 4) ⊞ J.rep
 
-theorem dim : fusionFPDim ℂ J.rep = 1 :=
-  ((data 4).fpDim 4).trans (qdim_boson 1)
+theorem dim : fusionFPDim ℂ J.rep = 1 := Boson.dim 1
+theorem square : Nonempty (J.rep ⊗ J.rep ≅ 𝟙_ (SU2 4)) := Boson.square 1
+theorem self : (β_ J.rep J.rep).hom = 𝟙 _ := Boson.self 1
 
-theorem square : Nonempty (J.rep ⊗ J.rep ≅ 𝟙_ (SU2 4)) := by
-  have inv := tensorInvertible_of_fusionFPDim_sq ℂ J (by rw [dim,one_pow])
-  let := (inv.pairing_isIso (J.repᘁ : SU2 4)).2
-  let t : (fusionDualClass ℂ J).rep ≅ (J.repᘁ : SU2 4) :=
-    fusionDualClassRepIso ℂ J
-  let u : J.rep ≅ (J.repᘁ : SU2 4) :=
-    eqToIso (congrArg SimpleClass.rep (label_dual 4 4).symm) ≪≫ t
-  exact ⟨whiskerLeftIso J.rep u ≪≫ (asIso (η_ J.rep (J.repᘁ : SU2 4))).symm⟩
-
-theorem self : (β_ J.rep J.rep).hom = 𝟙 _ := by
-  rw [PositiveRibbon.self_braiding_eq_twist (standard_positive 4) J dim,weight_twist,
-    show twist 4 4 = 1 from twist_boson 1,one_smul]
-
-@[instance_reducible] def regular : MonObj T := BosonAlgebra.algebra square.some self
+@[instance_reducible] def regular : MonObj T := Boson.regular 1
 attribute [local instance] regular
 
-theorem etale : IsConnectedEtaleAlgebraObject ℂ T := by
-  apply BosonAlgebra.connectedEtale square.some self
-  rintro ⟨u⟩
-  let : Simple (𝟙_ (SU2 4)) := FusionCategory.simpleUnit ℂ
-  have h : labels 4 4 = labels 4 0 := J.of_rep.symm.trans (SimpleClass.of_eq_iff.mpr ⟨u⟩)
-  exact absurd ((labels 4).injective h) (by decide)
+theorem etale : IsConnectedEtaleAlgebraObject ℂ T := Boson.etale 1 (by decide)
 
 theorem total : fusionGlobalFPDim (C:=SU2 4) ℂ = 12 := by
   rw [globalFPDim]

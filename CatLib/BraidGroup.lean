@@ -5,6 +5,10 @@ Created: 2026-12-27 13:56:44 +08:00
 -/
 module
 
+public import CatLib.BraidGroup.LawrenceKrammer.Homology.Comparison
+
+public import CatLib.BraidGroup.LawrenceKrammer.Homology.Leray.FreeRank
+
 public import CatLib.BraidGroup.Configuration.StrandHomotopy
 public import CatLib.BraidGroup.Configuration.ClassifyingSpace
 

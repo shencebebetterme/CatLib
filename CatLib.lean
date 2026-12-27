@@ -5,6 +5,12 @@ Created: 2026-12-07 16:51:35 +08:00
 -/
 module
 
+public import CatLib.AlgebraicTopology.Blob.Circle.Hochschild
+
+public import CatLib.TQFT.DijkgraafWitten
+public import CatLib.TQFT.ClassifyingSpace
+public import CatLib.RepresentationTheory.Projective.CyclicExpansion
+
 public import CatLib.TQFT.FiniteGauge
 public import CatLib.CategoryTheory.Linear.Boundary.Classification
 

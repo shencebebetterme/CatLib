@@ -7,8 +7,7 @@ module
 
 public import CatLib.Models.SlTwo.ADE
 public import CatLib.Modular.Invariant
-public import CatLib.Models.SlTwo.Adjoint
-public import CatLib.Modular.PositiveTwist
+public import CatLib.Models.SlTwo.RibbonWeights
 
 /-! # Physical invariants of the ribbon and Hilbert models of SU(2)
 
@@ -46,17 +45,8 @@ theorem invariant_ncard_of_labels :
 
 end Realization
 
-theorem RecouplingData.twistScalar_label {k : ℕ} (D : RecouplingData k) (a : Weight k) :
-    twistScalar ℂ D.ribbon (D.labels a) = twist k a := by
-  let i : (D.labels a).rep ≅ D.line a := SimpleClass.repOfIso (D.line a)
-  exact twistScalar_of_iso (C := D.Category) (k := ℂ) D.ribbon (D.labels a) i (D.twist_line a)
-
 namespace SU2
 variable (k : ℕ)
-
-theorem twistScalar_label (a : Weight k) :
-    twistScalar ℂ (RibbonCategory.ribbon (C := SU2 k)) (labels k a) = twist k a :=
-  (data k).twistScalar_label a
 
 theorem hilbertLabel_zero : hilbertLabels k 0 = fusionUnitClass ℂ := by
   let e := SimpleClass.equivOfEquivalence (forgetBases k)

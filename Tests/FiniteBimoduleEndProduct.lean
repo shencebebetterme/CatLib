@@ -3,7 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-27 16:33:02 +08:00
 -/
-import CatLib.TwoCategory.Modules.Relative.EndBalanced
+import CatLib.TwoCategory.Modules.Relative.EndOuterMonoidal
 
 noncomputable section
 
@@ -44,3 +44,16 @@ example (F : M.endCat) (G : N.endCat) (Z : Center D) :
 #print axioms CatLib.FiniteBimoduleCategory.middleExchange_app
 #print axioms CatLib.FiniteBimoduleCategory.endBalance_app
 #print axioms CatLib.FiniteBimoduleCategory.endRexBalanced
+
+example : BalancedBifunctor.TensorCompatible M.centerRight N.centerLeft (endBalanced T) :=
+  endBalanced_compatible T
+#print axioms CatLib.FiniteBimoduleCategory.endBalanced_compatible
+
+example : NatTrans.IsMonoidal (outerComparison T).hom := inferInstance
+example (X : Center C) (Y : Center E) :
+    Nonempty ((endTensor T).obj ((M.centerLeft.obj X).1, (N.centerRight.obj Y).1) ≅
+      (P.centerPair.obj (X,Y)).1) := ⟨outerIso T X Y⟩
+
+#print axioms CatLib.FiniteBimoduleCategory.outerComparison
+#print axioms CatLib.FiniteBimoduleCategory.outerComparison_monoidal
+#print axioms CatLib.FiniteBimoduleCategory.outerComparison_crossing
