@@ -6,7 +6,7 @@ Created: 2026-12-14 22:37:12 +08:00
 module
 
 public import CatLib.FusionCategory.Morita.RightTranslations
-public import CatLib.TensorCategory.Module.BimoduleFunctorLinear
+public import CatLib.TensorCategory.Module.RightExactBimodule
 public import CatLib.TwoCategory.Modules.Strict
 
 /-! # The bicategory of finite semisimple bimodule categories
@@ -21,24 +21,6 @@ noncomputable section
 namespace CatLib
 open CategoryTheory Limits MonoidalOpposite TwoCategory
 set_option backward.isDefEq.respectTransparency false
-
-section
-open MonoidalCategory
-variable (k : Type*) [Field k] (C D M N : Type*) [Category* C] [Category* D]
-    [Category* M] [Category* N] [MonoidalCategory C] [MonoidalCategory D]
-    [MonoidalLeftAction C M] [MonoidalRightAction D M] [BimoduleCategory C D M]
-    [MonoidalLeftAction C N] [MonoidalRightAction D N] [BimoduleCategory C D N]
-    [Abelian M] [Abelian N] [Linear k M] [Linear k N]
-
-/-- Right exactness and linearity of the underlying bimodule functor. -/
-def rightExactBimoduleFunctor : ObjectProperty (BimoduleFunctor C D M N) :=
-  fun F => rightExactLinear k M N F.toFunctor
-
-/-- The hom category with all bimodule transformations between right exact
-linear bimodule functors. -/
-abbrev RightExactBimoduleFunctor := (rightExactBimoduleFunctor k C D M N).FullSubcategory
-
-end
 
 namespace BimoduleFunctor
 open MonoidalCategory

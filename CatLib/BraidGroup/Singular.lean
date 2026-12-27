@@ -27,7 +27,7 @@ of Baez and Birman.
 * `CatLib.ArtinBraid.SingularBraidMonoid.lift`: the homomorphism out of the singular braid monoid given by a
   homomorphism on braids and images of the `τ_i` that respect the relations.
 
-The relations in explicit form and the first lemmas are in `CatLib.Lemmas.CatLib.ArtinBraid.Singular`.
+The relations in explicit form and the first lemmas are in `CatLib.BraidGroup.Singular`.
 -/
 
 namespace CatLib.ArtinBraid

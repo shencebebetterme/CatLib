@@ -41,6 +41,7 @@ open CategoryTheory CatLib CatLib.TwoCategory
 #check ModCat.finiteSemisimple_iff_condensationComplete
 #check Comparison.exists_reconstruction
 #check CategoryTheory.Bicategory.exists_multifusion_equivalence_semisimpleModuleCat
+#check SemisimpleModuleCat.exists_relativeProduct
 
 /- §2.1. Semistrict tensor product and the two finiteness conditions. -/
 #check Gray.MonoidStructure

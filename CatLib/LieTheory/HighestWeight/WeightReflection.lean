@@ -35,24 +35,6 @@ private theorem weight_shift {z y : L} {a c : K} (hy : ⁅z,y⁆ = a • y)
     ring
 
 local notation "F" => toEnd K L V f
-include t in
-omit [CharZero K] in
-private theorem raise_bound {v : V} {c : K} (hv : ⁅h,v⁆ = c • v)
-    {d : ℕ} (hd : (F ^ d) v = 0) : (F ^ (d+1)) ⁅e,v⁆ = 0 := by
-  induction d generalizing v c with
-  | zero =>
-    have he : v = 0 := by simpa using hd
-    simp [he]
-  | succ d ih =>
-    rw [pow_succ, End.mul_apply, toEnd_apply_apply] at hd
-    have hw : ⁅h,⁅f,v⁆⁆ = (c-2) • ⁅f,v⁆ := by
-      rw [leibniz_lie, t.lie_lie_smul_f K, neg_lie, smul_lie, hv, lie_smul, sub_smul,
-        sub_eq_neg_add]
-    have h0 : (F ^ (d+1)) v = 0 := by rw [pow_succ, End.mul_apply]; exact hd
-    rw [pow_succ, End.mul_apply, toEnd_apply_apply, leibniz_lie, ← lie_skew f e,
-      t.lie_e_f, neg_lie, hv, map_add, map_neg, map_smul, h0, ih hw hd, smul_zero, neg_zero,
-      zero_add]
-
 variable [FiniteDimensional K V]
 
 include t in
@@ -60,21 +42,8 @@ include t in
 early would raise to another such vector until a primitive vector is reached. -/
 theorem lowering_injective_weight {v : V} {n : ℕ} (hv : ⁅h,v⁆ = (n : K) • v)
     (h0 : (F ^ n) v = 0) : v = 0 := by
-  obtain ⟨d,hd⟩ := nilpotent_weight_operator (V := V) h e two_ne_zero (t.lie_h_e_smul K)
-  have kill : (toEnd K L V e ^ d) v = 0 := by rw [hd]; rfl
-  clear hd
-  induction d generalizing v n with
-  | zero => simpa using kill
-  | succ d ih =>
-    rw [pow_succ, End.mul_apply, toEnd_apply_apply] at kill
-    have hw : ⁅h,⁅e,v⁆⁆ = ((n+2 : ℕ) : K) • ⁅e,v⁆ := by
-      rw [leibniz_lie, t.lie_h_e_smul K, smul_lie, hv, lie_smul, ← add_smul, add_comm]
-      push_cast
-      rfl
-    have he := ih hw (by rw [pow_succ', End.mul_apply, raise_bound t hv h0, map_zero]) kill
-    by_contra hn
-    have hp : t.HasPrimitiveVectorWith v (n : K) := ⟨hn,hv,he⟩
-    exact hp.pow_toEnd_f_ne_zero_of_eq_nat rfl (le_refl n) h0
+  by_contra hne
+  exact t.pow_toEnd_f_ne_zero_of_lie_h hne hv h0
 
 omit [CharZero K] in
 private theorem le_dim {X Y : Submodule K V} {T : End K V}
@@ -128,12 +97,12 @@ theorem lowering_bijective_weight (n : ℕ) :
   rw [neg, neg, neg_neg] at opp
   exact bijOn_of_back hm hi opp.1 opp.2
 
-variable [IsAlgClosed K] [FiniteDimensional K L] [IsKilling K L]
-    (H : LieSubalgebra K L) [H.IsCartanSubalgebra]
+variable [FiniteDimensional K L] [IsKilling K L]
+    (H : LieSubalgebra K L) [H.IsCartanSubalgebra] [IsTriangularizable K H L]
 local notation "Q" => IsKilling.rootSystem H
 local notation "D" => Module.Dual K H
 
-omit [IsAlgClosed K] [FiniteDimensional K L] [IsKilling K L] [H.IsCartanSubalgebra] in
+omit [FiniteDimensional K L] [IsKilling K L] [H.IsCartanSubalgebra] [IsTriangularizable K H L] in
 private theorem shift_injection {h : H} {e f : L} (t : IsSl2Triple (h : L) e f)
     (μ ν : D) {r : H → K} (hf : ∀ z : H, ⁅(z : L),f⁆ = r z • f)
     {n : ℕ} (hn : μ h = (n : K)) (eq : ∀ z, ν z = μ z + n * r z) :
@@ -185,6 +154,16 @@ private theorem reflection_le (α : H.root) (μ : D) :
     rw [← hk, neg_mul, sub_neg_eq_add]
 
 variable (V) in
+/-- Weight multiplicities are preserved by each root reflection over a splitting field. -/
+theorem reflection_weight_multiplicity (α : H.root) (μ : D) :
+    finrank K (weightSpace V ((Q).reflection α μ : H → K)) =
+      finrank K (weightSpace V (μ : H → K)) := by
+  apply le_antisymm _ (reflection_le V H α μ)
+  have step := reflection_le V H α ((Q).reflection α μ)
+  exact step.trans_eq (congrArg (fun u : D => finrank K (weightSpace V (u : H → K)))
+    ((Q).reflection_same α μ))
+
+variable (V) in
 /-- The full Cartan weight multiplicity is invariant under every Weyl element.
 The proof uses root-string injections in each direction, including for singular
 weights and for weights with zero multiplicity. -/
@@ -194,11 +173,7 @@ theorem weyl_weight_multiplicity (w : (Q).weylGroup) (μ : D) :
   refine RootPairing.weylGroup.induction Q (pred := fun g _ => ∀ x : D,
     finrank K (weightSpace V (g.weightEquiv x : H → K)) =
       finrank K (weightSpace V (x : H → K))) ?_ ?_ ?_ w.property μ
-  · intro α x
-    apply le_antisymm _ (reflection_le V H α x)
-    have step := reflection_le V H α ((Q).reflection α x)
-    exact step.trans_eq (congrArg (fun u : D => finrank K (weightSpace V (u : H → K)))
-      ((Q).reflection_same α x))
+  · exact reflection_weight_multiplicity V H
   · intro x; rfl
   · exact fun a b _ _ ha hb x => (ha (b.weightEquiv x)).trans (hb x)
 

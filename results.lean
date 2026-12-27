@@ -58,8 +58,11 @@ public import results.LowRankFusionRings
 
 -- Representations and surfaces
 public import results.BraidGroups
+public import results.Subfactors
 public import results.TemperleyLieb
 public import results.HopfAndQuantumGroups
+public import results.HopfCohomology
+public import results.UnitaryStrictification
 public import results.Reconstruction
 public import results.LieAndRepresentationTheory
 public import results.ConformalBlocksAndModularFunctors

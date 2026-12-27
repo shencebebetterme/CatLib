@@ -88,6 +88,19 @@ theorem IsRexDense.natTrans_ext (hU : IsRexDense k U₁) {E : Type*} [Category E
   obtain ⟨x, π, hπ⟩ := hU.1 p
   rw [← cancel_epi (F.map π), γ.naturality, γ'.naturality, h]
 
+/-- Precomposition by `U` is full on right exact linear functors with
+target `L`. The target need not be abelian, for example it can be the
+Drinfeld center of a nonrigid monoidal category. -/
+def IsRexFull (k : Type w) [Field k] {P : Type u} [Category.{v} P] [Preadditive P]
+    [Linear k P] (U : X₁ ⥤ P) (L : Type u) [Category.{v} L] [Preadditive L] [Linear k L] : Prop :=
+  ∀ {F G : P ⥤ L}, IsRightExactLinear k F → IsRightExactLinear k G →
+    ∀ τ : U ⋙ F ⟶ U ⋙ G, ∃ γ : F ⟶ G, ∀ x, γ.app (U.obj x) = τ.app x
+
+theorem IsRexDense.full (hU : IsRexDense k U₁)
+    (hL : ∃ a : Abelian L, a.toPreadditive = ‹Preadditive L›) : IsRexFull k U₁ L := by
+  obtain ⟨a, rfl⟩ := hL
+  exact fun {F G} => hU.2 L F G
+
 /-- Morphisms between the values of two right exact linear functors at the objects in the
 image of a dense functor, natural in these objects, are the components of a natural
 transformation of the two functors. -/
@@ -96,10 +109,8 @@ theorem IsRexDense.exists_natTrans (hU : IsRexDense k U₁)
     (hF : IsRightExactLinear k F) (hG : IsRightExactLinear k G)
     (θ : ∀ x, F.obj (U₁.obj x) ⟶ G.obj (U₁.obj x))
     (hθ : ∀ {x y : X₁} (f : x ⟶ y), F.map (U₁.map f) ≫ θ y = θ x ≫ G.map (U₁.map f)) :
-    ∃ γ : F ⟶ G, ∀ x, γ.app (U₁.obj x) = θ x := by
-  obtain ⟨a, ha⟩ := hL
-  subst ha
-  exact hU.2 L F G hF hG { app := θ, naturality := fun _ _ f => hθ f }
+    ∃ γ : F ⟶ G, ∀ x, γ.app (U₁.obj x) = θ x :=
+  hU.full hL hF hG { app := θ, naturality := fun _ _ f => hθ f }
 
 /-- A natural transformation of two variables out of a functor that is right exact linear
 in each variable is determined by its components at the pairs of objects in the images of
@@ -120,8 +131,8 @@ theorem IsRexDense.natTrans_ext₂ (hU₁ : IsRexDense k U₁) (hU₂ : IsRexDen
 /-- Morphisms between the values of two functors of two variables, right exact linear in
 each variable, at the pairs of objects in the images of two dense functors, natural in each
 of the two objects, are the components of a natural transformation of the two functors. -/
-theorem IsRexDense.exists_natTrans₂ (hU₁ : IsRexDense k U₁) (hU₂ : IsRexDense k U₂)
-    (hL : ∃ a : Abelian L, a.toPreadditive = ‹Preadditive L›) {F G : P₁ ⥤ P₂ ⥤ L}
+theorem IsRexDense.exists_natTrans₂_of_full (hU₁ : IsRexDense k U₁) (hU₂ : IsRexDense k U₂)
+    (full₁ : IsRexFull k U₁ L) (full₂ : IsRexFull k U₂ L) {F G : P₁ ⥤ P₂ ⥤ L}
     (hF : IsRightExactBilinear k F) (hG : IsRightExactBilinear k G)
     (θ : ∀ x₁ x₂, (F.obj (U₁.obj x₁)).obj (U₂.obj x₂) ⟶ (G.obj (U₁.obj x₁)).obj (U₂.obj x₂))
     (hθ₁ : ∀ {x₁ y₁ : X₁} (f : x₁ ⟶ y₁) (x₂ : X₂),
@@ -133,7 +144,7 @@ theorem IsRexDense.exists_natTrans₂ (hU₁ : IsRexDense k U₁) (hU₂ : IsRex
     ∃ γ : F ⟶ G, ∀ x₁ x₂, (γ.app (U₁.obj x₁)).app (U₂.obj x₂) = θ x₁ x₂ := by
   have h₁ : ∀ x₁, ∃ γ₁ : F.obj (U₁.obj x₁) ⟶ G.obj (U₁.obj x₁),
       ∀ x₂, γ₁.app (U₂.obj x₂) = θ x₁ x₂ := fun x₁ =>
-    hU₂.exists_natTrans hL (hF.1 _) (hG.1 _) (θ x₁) (hθ₂ x₁)
+    full₂ (hF.1 _) (hG.1 _) { app := θ x₁, naturality := fun _ _ f => hθ₂ x₁ f }
   choose γ₁ hγ₁ using h₁
   have hγ₁nat : ∀ {x₁ y₁ : X₁} (f : x₁ ⟶ y₁),
       F.map (U₁.map f) ≫ γ₁ y₁ = γ₁ x₁ ≫ G.map (U₁.map f) := by
@@ -144,8 +155,8 @@ theorem IsRexDense.exists_natTrans₂ (hU₁ : IsRexDense k U₁) (hU₂ : IsRex
     exact hθ₁ f x₂
   have h₂ : ∀ p₂, ∃ γ₂ : F.flip.obj p₂ ⟶ G.flip.obj p₂,
       ∀ x₁, γ₂.app (U₁.obj x₁) = (γ₁ x₁).app p₂ := fun p₂ =>
-    hU₁.exists_natTrans hL (hF.2 p₂) (hG.2 p₂) (fun x₁ => (γ₁ x₁).app p₂)
-      (fun f => congrArg (fun t => t.app p₂) (hγ₁nat f))
+    full₁ (hF.2 p₂) (hG.2 p₂) { app := fun x₁ => (γ₁ x₁).app p₂,
+                                  naturality := fun _ _ f => congrArg (fun t => t.app p₂) (hγ₁nat f) }
   choose γ₂ hγ₂ using h₂
   have hγ₂nat : ∀ {p₂ q₂ : P₂} (g : p₂ ⟶ q₂),
       F.flip.map g ≫ γ₂ q₂ = γ₂ p₂ ≫ G.flip.map g := by
@@ -162,6 +173,56 @@ theorem IsRexDense.exists_natTrans₂ (hU₁ : IsRexDense k U₁) (hU₂ : IsRex
               exact (γ₂ p₂).naturality f }, fun x₁ x₂ => ?_⟩
   change (γ₂ (U₂.obj x₂)).app (U₁.obj x₁) = θ x₁ x₂
   rw [hγ₂, hγ₁]
+
+theorem IsRexDense.exists_natTrans₂ (hU₁ : IsRexDense k U₁) (hU₂ : IsRexDense k U₂)
+    (hL : ∃ a : Abelian L, a.toPreadditive = ‹Preadditive L›) {F G : P₁ ⥤ P₂ ⥤ L}
+    (hF : IsRightExactBilinear k F) (hG : IsRightExactBilinear k G)
+    (θ : ∀ x₁ x₂, (F.obj (U₁.obj x₁)).obj (U₂.obj x₂) ⟶ (G.obj (U₁.obj x₁)).obj (U₂.obj x₂))
+    (hθ₁ : ∀ {x₁ y₁ : X₁} (f : x₁ ⟶ y₁) (x₂ : X₂),
+      (F.map (U₁.map f)).app (U₂.obj x₂) ≫ θ y₁ x₂ =
+        θ x₁ x₂ ≫ (G.map (U₁.map f)).app (U₂.obj x₂))
+    (hθ₂ : ∀ (x₁ : X₁) {x₂ y₂ : X₂} (g : x₂ ⟶ y₂),
+      (F.obj (U₁.obj x₁)).map (U₂.map g) ≫ θ x₁ y₂ =
+        θ x₁ x₂ ≫ (G.obj (U₁.obj x₁)).map (U₂.map g)) :
+    ∃ γ : F ⟶ G, ∀ x₁ x₂, (γ.app (U₁.obj x₁)).app (U₂.obj x₂) = θ x₁ x₂ :=
+  hU₁.exists_natTrans₂_of_full hU₂ (hU₁.full hL) (hU₂.full hL) hF hG θ hθ₁ hθ₂
+
+/-- Isomorphisms of separately right exact functors extend from pairs of generators. -/
+theorem IsRexDense.exists_natIso₂_of_full (hU₁ : IsRexDense k U₁) (hU₂ : IsRexDense k U₂)
+    (full₁ : IsRexFull k U₁ L) (full₂ : IsRexFull k U₂ L) {F G : P₁ ⥤ P₂ ⥤ L}
+    (hF : IsRightExactBilinear k F) (hG : IsRightExactBilinear k G)
+    (θ : ∀ x₁ x₂, (F.obj (U₁.obj x₁)).obj (U₂.obj x₂) ≅ (G.obj (U₁.obj x₁)).obj (U₂.obj x₂))
+    (hθ₁ : ∀ {x₁ y₁ : X₁} (f : x₁ ⟶ y₁) (x₂ : X₂),
+      (F.map (U₁.map f)).app (U₂.obj x₂) ≫ (θ y₁ x₂).hom =
+        (θ x₁ x₂).hom ≫ (G.map (U₁.map f)).app (U₂.obj x₂))
+    (hθ₂ : ∀ (x₁ : X₁) {x₂ y₂ : X₂} (g : x₂ ⟶ y₂),
+      (F.obj (U₁.obj x₁)).map (U₂.map g) ≫ (θ x₁ y₂).hom =
+        (θ x₁ x₂).hom ≫ (G.obj (U₁.obj x₁)).map (U₂.map g)) :
+    ∃ γ : F ≅ G, ∀ x₁ x₂, (γ.hom.app (U₁.obj x₁)).app (U₂.obj x₂) = (θ x₁ x₂).hom := by
+  obtain ⟨γ, hγ⟩ := hU₁.exists_natTrans₂_of_full hU₂ full₁ full₂ hF hG (fun x₁ x₂ => (θ x₁ x₂).hom) hθ₁ hθ₂
+  obtain ⟨δ, hδ⟩ := hU₁.exists_natTrans₂_of_full hU₂ full₁ full₂ hG hF (fun x₁ x₂ => (θ x₁ x₂).inv)
+    (fun f x₂ => by rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp, hθ₁])
+    (fun x₁ _ _ g => by rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp, hθ₂])
+  refine ⟨⟨γ, δ, ?_, ?_⟩, hγ⟩
+  · refine hU₁.natTrans_ext₂ hU₂ hF fun x₁ x₂ => ?_
+    rw [NatTrans.comp_app, NatTrans.comp_app, hγ, hδ, Iso.hom_inv_id]
+    rfl
+  · refine hU₁.natTrans_ext₂ hU₂ hG fun x₁ x₂ => ?_
+    rw [NatTrans.comp_app, NatTrans.comp_app, hγ, hδ, Iso.inv_hom_id]
+    rfl
+
+theorem IsRexDense.exists_natIso₂ (hU₁ : IsRexDense k U₁) (hU₂ : IsRexDense k U₂)
+    (hL : ∃ a : Abelian L, a.toPreadditive = ‹Preadditive L›) {F G : P₁ ⥤ P₂ ⥤ L}
+    (hF : IsRightExactBilinear k F) (hG : IsRightExactBilinear k G)
+    (θ : ∀ x₁ x₂, (F.obj (U₁.obj x₁)).obj (U₂.obj x₂) ≅ (G.obj (U₁.obj x₁)).obj (U₂.obj x₂))
+    (hθ₁ : ∀ {x₁ y₁ : X₁} (f : x₁ ⟶ y₁) (x₂ : X₂),
+      (F.map (U₁.map f)).app (U₂.obj x₂) ≫ (θ y₁ x₂).hom =
+        (θ x₁ x₂).hom ≫ (G.map (U₁.map f)).app (U₂.obj x₂))
+    (hθ₂ : ∀ (x₁ : X₁) {x₂ y₂ : X₂} (g : x₂ ⟶ y₂),
+      (F.obj (U₁.obj x₁)).map (U₂.map g) ≫ (θ x₁ y₂).hom =
+        (θ x₁ x₂).hom ≫ (G.obj (U₁.obj x₁)).map (U₂.map g)) :
+    ∃ γ : F ≅ G, ∀ x₁ x₂, (γ.hom.app (U₁.obj x₁)).app (U₂.obj x₂) = (θ x₁ x₂).hom :=
+  hU₁.exists_natIso₂_of_full hU₂ (hU₁.full hL) (hU₂.full hL) hF hG θ hθ₁ hθ₂
 
 variable (k) in
 /-- A functor of three variables, given in curried form, is right exact trilinear when it
@@ -300,16 +361,17 @@ theorem IsRexDense.exists_natIso₃ (hU₁ : IsRexDense k U₁) (hU₂ : IsRexDe
 /-- Isomorphisms between the values of two right exact linear functors at the objects in the
 image of a dense functor, natural in these objects, are the components of a natural
 isomorphism of the two functors. -/
-theorem IsRexDense.exists_natIso (hU : IsRexDense k U₁)
-    (hL : ∃ a : Abelian L, a.toPreadditive = ‹Preadditive L›) {F G : P₁ ⥤ L}
+theorem IsRexDense.exists_natIso_of_full (hU : IsRexDense k U₁)
+    (h₁ : IsRexFull k U₁ L) {F G : P₁ ⥤ L}
     (hF : IsRightExactLinear k F) (hG : IsRightExactLinear k G)
     (θ : ∀ x, F.obj (U₁.obj x) ≅ G.obj (U₁.obj x))
     (hθ : ∀ {x y : X₁} (f : x ⟶ y),
       F.map (U₁.map f) ≫ (θ y).hom = (θ x).hom ≫ G.map (U₁.map f)) :
     ∃ γ : F ≅ G, ∀ x, γ.hom.app (U₁.obj x) = (θ x).hom := by
-  obtain ⟨γ, hγ⟩ := hU.exists_natTrans hL hF hG (fun x => (θ x).hom) hθ
-  obtain ⟨δ, hδ⟩ := hU.exists_natTrans hL hG hF (fun x => (θ x).inv)
-    (fun f => by rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp, hθ])
+  obtain ⟨γ, hγ⟩ := h₁ hF hG { app := fun x => (θ x).hom, naturality := fun _ _ f => hθ f }
+  obtain ⟨δ, hδ⟩ := h₁ hG hF
+    { app := fun x => (θ x).inv,
+      naturality := fun _ _ f => by rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp, Functor.comp_map, Functor.comp_map, hθ] }
   have := hF.preservesEpimorphisms
   have := hG.preservesEpimorphisms
   refine ⟨⟨γ, δ, ?_, ?_⟩, hγ⟩
@@ -319,6 +381,15 @@ theorem IsRexDense.exists_natIso (hU : IsRexDense k U₁)
   · refine hU.natTrans_ext fun x => ?_
     rw [NatTrans.comp_app, hγ, hδ, Iso.inv_hom_id]
     rfl
+
+theorem IsRexDense.exists_natIso (hU : IsRexDense k U₁)
+    (hL : ∃ a : Abelian L, a.toPreadditive = ‹Preadditive L›) {F G : P₁ ⥤ L}
+    (hF : IsRightExactLinear k F) (hG : IsRightExactLinear k G)
+    (θ : ∀ x, F.obj (U₁.obj x) ≅ G.obj (U₁.obj x))
+    (hθ : ∀ {x y : X₁} (f : x ⟶ y),
+      F.map (U₁.map f) ≫ (θ y).hom = (θ x).hom ≫ G.map (U₁.map f)) :
+    ∃ γ : F ≅ G, ∀ x, γ.hom.app (U₁.obj x) = (θ x).hom :=
+  hU.exists_natIso_of_full (hU.full hL) hF hG θ hθ
 
 section Trilinear
 

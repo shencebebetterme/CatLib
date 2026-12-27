@@ -6,6 +6,8 @@ Created: 2026-12-27 15:46:08 +08:00
 module
 
 public import CatLib.TensorCategory.Module.BalancedRightExact
+public import CatLib.TensorCategory.Module.DualLinear
+public import CatLib.CategoryTheory.Monoidal.RelativeCenterLinear
 public import CatLib.TensorCategory.Module.BimoduleCategory
 public import CatLib.CategoryTheory.Monoidal.LaxTensorLift
 
@@ -99,6 +101,45 @@ def exactTranslations : D ⥤ RightExactModuleFunctor C M.carrier M.carrier k :=
 
 instance : M.exactTranslations.Monoidal :=
   monoidalLift (rightExactModuleFunctor C M.carrier M.carrier k) M.bimodule.rightTranslations M.rightBy
+
+instance rightAdditive (Y : D) : (MonoidalRightAction.actionRight M.carrier Y).Additive :=
+  rightExactFunctor_le_additiveFunctor _ _ _ (M.rightBy Y).1
+
+instance rightLinear (Y : D) : (MonoidalRightAction.actionRight M.carrier Y).Linear k :=
+  (M.rightBy Y).2
+
+instance rightPreservesFiniteColimits (Y : D) :
+    PreservesFiniteColimits (MonoidalRightAction.actionRight M.carrier Y) := (M.rightBy Y).1
+
+instance leftPreservesFiniteColimits (X : C) :
+    PreservesFiniteColimits (MonoidalLeftAction.actionLeft M.carrier X) := (M.leftBy X).1
+
+/-- Right translations are linear and preserve finite colimits. -/
+def rightActionDual : Dᴹᵒᵖ ⥤ DualModuleCategory C M.carrier k := reversedFunctor M.exactTranslations
+
+instance : M.rightActionDual.Monoidal := inferInstanceAs (reversedFunctor M.exactTranslations).Monoidal
+
+instance : M.rightActionDual.Additive where
+  map_add {X Y f g} := by
+    apply Quiver.Hom.unmop_inj
+    apply ObjectProperty.hom_ext
+    apply ModuleFunctor.Hom.ext
+    ext m
+    let F := actionRight Dᴹᵒᵖ m
+    let : F.Additive := rightExactFunctor_le_additiveFunctor _ _ _ (LinearModuleCategory.rightExact_right (k := k) m)
+    exact F.map_add (f := f) (g := g)
+
+instance : M.rightActionDual.Linear k where
+  map_smul {X Y} f r := by
+    apply Quiver.Hom.unmop_inj
+    apply ObjectProperty.hom_ext
+    apply ModuleFunctor.Hom.ext
+    ext m
+    exact (actionRight Dᴹᵒᵖ m).map_smul r f
+
+/-- The relative-center model of the category of right exact bimodule
+endofunctors under functional composition. -/
+abbrev endCat := RelativeCenter M.rightActionDual
 
 end FiniteBimoduleCategory
 end CatLib

@@ -5,6 +5,10 @@ Created: 2026-12-10 18:16:32 +08:00
 -/
 module
 
+public import CatLib.Models.SlTwo.Habiro
+public import CatLib.NumberTheory.Habiro.Interpolation
+public import CatLib.NumberTheory.Habiro.Formal
+public import CatLib.NumberTheory.Habiro.Specialization
 public import CatLib.ModularFunctor.HeegaardDensity
 public import CatLib.ModularFunctor.TorusFilling
 
@@ -195,3 +199,23 @@ or lift data as explicit inputs.
 #check CatLib.ModularFunctor.GradedSurgery.surgerySector_stabilization
 #check CatLib.ModularFunctor.GradedSurgery.match_of_pointed_isometry
 #check CatLib.ModularFunctor.GradedSurgery.match_spin_of_isometry
+
+/-! ## Cyclotomic interpolation
+
+A compatible family of integral polynomial approximations gives a unique
+element of the Habiro ring. Its values and Taylor expansions use the same
+Laurent coefficients. The `sl₂` specialization uses the Racah convention.
+A geometric construction of those approximations is a separate input.
+-/
+
+#check CatLib.HabiroRing.existsUnique_eval_iff
+#check CatLib.HabiroRing.isIntegral_eval
+#check CatLib.HabiroRing.exists_cyclotomic_expansion
+#check CatLib.HabiroRing.convergesAtPrime_iff
+#check CatLib.HabiroRing.eq_taylor_of_convergesAtPrime
+#check CatLib.HabiroRing.taylor_injective
+#check CatLib.HabiroRing.map_taylor_one_injective
+#check CatLib.HabiroRing.seriesValue_injective
+#check CatLib.HabiroRing.expand_injective
+#check CatLib.SlTwo.eq_of_eval_qPhase_eq
+#check CatLib.SlTwo.existsUnique_eval_qFactorial

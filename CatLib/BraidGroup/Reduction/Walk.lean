@@ -24,7 +24,7 @@ This file sets up walks and the elementary transformations of walks that keep th
 the exchange of two neighbouring letters whose generators commute, the two reversing moves for a
 pair of generators that satisfy the braid relation, and the deletion of a letter next to its
 inverse. They are the steps of Dehornoy's handle reduction, read inside a set of divisors of a
-power of Garside's element; see `CatLib.Lemmas.CatLib.ArtinBraid.Dehornoy.HandleReduction`.
+power of Garside's element; see `CatLib.BraidGroup.Reduction.Handles`.
 -/
 
 namespace CatLib.HandleReduction

@@ -17,6 +17,61 @@ use the same bifunctor diagrams as Mathlib's monoidal localization theorem.
 
 @[expose] public section
 noncomputable section
+namespace CatLib.ExteriorTensorator
+open CategoryTheory Limits MonoidalCategory Functor MonoidalCategory.Functor
+open Functor.Monoidal Functor.LaxMonoidal Functor.OplaxMonoidal
+set_option backward.isDefEq.respectTransparency false
+variable {X P A : Type*} [Category* X] [Category* P] [Category* A]
+    [MonoidalCategory X] [MonoidalCategory P] [MonoidalCategory A]
+    (U : X ⥤ P) [U.Monoidal] (F : P ⥤ A) (G : X ⥤ A) [G.Monoidal] (e : U ⋙ F ≅ G)
+
+variable (j : curriedTensorPre F ≅ curriedTensorPost F)
+    (hj : ∀ x y, (j.hom.app (U.obj x)).app (U.obj y) =
+      (e.hom.app x ⊗ₘ e.hom.app y) ≫ μ G x y ≫ e.inv.app (x ⊗ y) ≫ F.map (δ U x y))
+
+include hj
+
+open CategoryTheory.Functor.LaxMonoidal.ofBifunctor
+
+set_option backward.defeqAttrib.useBackward true in
+theorem associativity (x y z : X) :
+    (((firstMap j.hom).app (U.obj x)).app (U.obj y)).app (U.obj z) =
+      (((secondMap j.hom).app (U.obj x)).app (U.obj y)).app (U.obj z) := by
+  dsimp
+  rw [hj, hj,
+    app_iso U F G e j hj (μIso U _ _) (Iso.refl _),
+    app_iso U F G e j hj (Iso.refl _) (μIso U _ _)]
+  monoidal_simps
+  simp only [comp_obj, μIso_hom, Iso.refl_hom, Category.id_comp, μIso_inv, Iso.refl_inv,
+    MonoidalCategory.whiskerLeft_id, Category.comp_id, Functor.map_comp, Category.assoc,
+    ← comp_whiskerRight_assoc, δ_μ_map_assoc, Iso.inv_hom_id_app, id_whiskerRight,
+    whisker_exchange_assoc, ← MonoidalCategory.whiskerLeft_comp_assoc, whiskerRight_tensor]
+  simp [← whisker_exchange_assoc, tensor_whiskerLeft_symm, -tensor_whiskerLeft,
+    ← Functor.LaxMonoidal.associativity_assoc G, ← Functor.map_comp]
+
+set_option backward.defeqAttrib.useBackward true in
+theorem leftUnit (x : X) :
+    (leftMapₗ F).app (U.obj x) =
+      (topMapₗ (εIso G ≪≫ e.symm.app _ ≪≫ F.mapIso (εIso U).symm).hom ≫
+        j.hom.app (𝟙_ P) ≫ bottomMapₗ F).app (U.obj x) := by
+  have h := NatTrans.congr_app ((j).hom.naturality (εIso U).inv) (U.obj x)
+  dsimp at h ⊢
+  monoidal_simps
+  simp [reassoc_of% h, hj, ← comp_whiskerRight_assoc,
+    -comp_whiskerRight, tensorHom_def, ← whisker_exchange_assoc, ← Functor.map_comp]
+
+set_option backward.defeqAttrib.useBackward true in
+theorem rightUnit (x : X) :
+    (leftMapᵣ F).app (U.obj x) =
+      (topMapᵣ (εIso G ≪≫ e.symm.app _ ≪≫ F.mapIso (εIso U).symm).hom ≫
+        ((flipFunctor _ _ _).map j.hom).app (𝟙_ P) ≫ bottomMapᵣ F).app (U.obj x) := by
+  have h := ((j).hom.app (U.obj x)).naturality (εIso U).inv
+  dsimp at h ⊢
+  monoidal_simps
+  simp [reassoc_of% h, hj, tensorHom_def,
+    whisker_exchange_assoc, ← MonoidalCategory.whiskerLeft_comp_assoc, ← Functor.map_comp]
+end CatLib.ExteriorTensorator
+
 namespace CatLib.DeligneTensorProduct
 open CategoryTheory Limits MonoidalCategory Functor MonoidalCategory.Functor
 open Functor.Monoidal Functor.LaxMonoidal Functor.OplaxMonoidal
@@ -62,38 +117,17 @@ def coreMonoidalOfExterior : F.CoreMonoidal := by
     · intro y z
       change rex (tensorRight (y ⊗ z) ⋙ F)
       exact ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstance⟩
-    · intro x y z
-      dsimp
-      rw [tensoratorOfExterior_app, tensoratorOfExterior_app,
-        tensoratorOfExterior_app_iso T F G e (μIso T.tensor.obj _ _) (Iso.refl _),
-        tensoratorOfExterior_app_iso T F G e (Iso.refl _) (μIso T.tensor.obj _ _)]
-      monoidal_simps
-      simp only [comp_obj, μIso_hom, Iso.refl_hom, Category.id_comp, μIso_inv, Iso.refl_inv,
-        MonoidalCategory.whiskerLeft_id, Category.comp_id, Functor.map_comp, Category.assoc,
-        ← comp_whiskerRight_assoc, δ_μ_map_assoc, Iso.inv_hom_id_app, id_whiskerRight,
-        whisker_exchange_assoc, ← MonoidalCategory.whiskerLeft_comp_assoc, whiskerRight_tensor]
-      simp [← whisker_exchange_assoc, tensor_whiskerLeft_symm, -tensor_whiskerLeft,
-        ← Functor.LaxMonoidal.associativity_assoc G, ← Functor.map_comp]
+    · exact ExteriorTensorator.associativity T.tensor.obj F G e _ (T.tensoratorOfExterior_app F G e)
   · apply T.hom_ext
     · change rex (F ⋙ tensorLeft (𝟙_ A))
       exact ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstance⟩
     · exact ⟨inferInstanceAs (PreservesFiniteColimits F),inferInstance⟩
-    · intro x
-      have h := NatTrans.congr_app ((T.tensoratorOfExterior F G e).hom.naturality (εIso T.tensor.obj).inv) (T.tensor.obj.obj x)
-      dsimp at h ⊢
-      monoidal_simps
-      simp [reassoc_of% h, tensoratorOfExterior_app, ← comp_whiskerRight_assoc,
-        -comp_whiskerRight, tensorHom_def, ← whisker_exchange_assoc, ← Functor.map_comp]
+    · exact ExteriorTensorator.leftUnit T.tensor.obj F G e _ (T.tensoratorOfExterior_app F G e)
   · apply T.hom_ext
     · change rex (F ⋙ tensorRight (𝟙_ A))
       exact ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstance⟩
     · exact ⟨inferInstanceAs (PreservesFiniteColimits F),inferInstance⟩
-    · intro x
-      have h := ((T.tensoratorOfExterior F G e).hom.app (T.tensor.obj.obj x)).naturality (εIso T.tensor.obj).inv
-      dsimp at h ⊢
-      monoidal_simps
-      simp [reassoc_of% h, tensoratorOfExterior_app, tensorHom_def,
-        whisker_exchange_assoc, ← MonoidalCategory.whiskerLeft_comp_assoc, ← Functor.map_comp]
+    · exact ExteriorTensorator.rightUnit T.tensor.obj F G e _ (T.tensoratorOfExterior_app F G e)
 
 @[instance_reducible]
 def monoidalOfExterior : F.Monoidal := (T.coreMonoidalOfExterior F G e).toMonoidal

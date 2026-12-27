@@ -6,7 +6,7 @@ Created: 2026-12-11 14:11:56 +08:00
 module
 
 public import CatLib.FusionCategory.Morita.RightTranslations
-public import CatLib.TensorCategory.Module.ActionRelativeCenter
+public import CatLib.TensorCategory.Module.RightExactBimodule
 public import CatLib.TensorCategory.Module.AutomaticAdditivity
 
 /-!
@@ -53,50 +53,19 @@ def underlyingDual (T : B) : A := mop ⟨T.toModuleFunctor, M.endofunctor_rightE
 /-- The inverse of the right lineator is the relative crossing
 `T ⊗ R(Y) ≅ R(Y) ⊗ T`. -/
 def relativeCrossingIso (T : B) (Y : Dᴹᵒᵖ) :
-    M.underlyingDual T ⊗ (R).obj Y ≅ (R).obj Y ⊗ M.underlyingDual T := by
-  let S := (M.underlyingDual T ⊗ (R).obj Y).unmop.obj
-  let U := ((R).obj Y ⊗ M.underlyingDual T).unmop.obj
-  let i : S.toFunctor ≅ U.toFunctor :=
-    ((ModuleFunctor.actionCrossing Dᴹᵒᵖ P T.asRight).β Y).unmop
-  have w : IsModuleNatTrans C i.inv := by
-    intro X m
-    change (μₗ (MonoidalRightAction.actionRight P Y.unmop) X (T.toFunctor.obj m) ≫
-        μₗ T.toFunctor X m ⊵ᵣ Y.unmop) ≫ μₗ T.toFunctor Y (X ⊙ₗ m) = _
-    rw [Category.assoc]
-    exact T.interchange X m Y.unmop
-  exact (ObjectProperty.isoMk _ (ModuleFunctor.isoMk i (w.inv i.symm) w)).mop
+    M.underlyingDual T ⊗ (R).obj Y ≅ (R).obj Y ⊗ M.underlyingDual T :=
+  ((M.toFinite.liftBimodule T (M.endofunctor_rightExact T)).2.β Y)
 
 /-- Right linearity is exactly a relative half-braiding with the right
 translation functor. -/
-def relativeCrossing (T : B) : RelativeHalfBraiding R (M.underlyingDual T) where
-  β := M.relativeCrossingIso T
-  naturality f := by
-    apply Quiver.Hom.unmop_inj
-    apply ObjectProperty.hom_ext
-    apply ModuleFunctor.Hom.ext
-    ext m
-    exact δₗ_naturality_left T.toFunctor f m
-  monoidal Y Z := by
-    apply Quiver.Hom.unmop_inj
-    apply ObjectProperty.hom_ext
-    apply ModuleFunctor.Hom.ext
-    ext m
-    exact congrArg (fun t => t.unmop.app m)
-      ((ModuleFunctor.actionCrossing Dᴹᵒᵖ P T.asRight).monoidal Y Z)
+def relativeCrossing (T : B) : RelativeHalfBraiding R (M.underlyingDual T) :=
+  (M.toFinite.liftBimodule T (M.endofunctor_rightExact T)).2
 
 /-- Send an actual bimodule endofunctor to the relative center of `R`.
 On morphisms the underlying natural transformation is unchanged. -/
 def toRelativeCenter : B ⥤ RelativeCenter R where
   obj T := ⟨M.underlyingDual T, M.relativeCrossing T⟩
-  map {S T} a := ⟨(ObjectProperty.homMk a.asLeft).mop, fun Y => by
-    apply Quiver.Hom.unmop_inj
-    apply ObjectProperty.hom_ext
-    apply ModuleFunctor.Hom.ext
-    ext m
-    change a.hom.app _ ≫ δₗ T.toFunctor Y m =
-      δₗ S.toFunctor Y m ≫ Y ⊴ₗ a.hom.app m
-    apply (cancel_epi (μₗ S.toFunctor Y m)).mp
-    rw [μₗ_comp_δₗ_assoc, ← Category.assoc, a.right, Category.assoc, μₗ_comp_δₗ, Category.comp_id]⟩
+  map a := M.toFinite.liftBimoduleMap a
 
 instance : M.toRelativeCenter.Faithful where
   map_injective w := BimoduleFunctor.Hom.ext (congrArg (fun a => a.f.unmop.hom.hom) w)
@@ -115,27 +84,13 @@ instance : M.toRelativeCenter.Full where
 /-- Forgetting left module structure, a relative crossing becomes a
 crossing with the right action on the underlying category. -/
 def rightActionCrossing (Z : RelativeCenter R) :
-    RelativeHalfBraiding (curriedActionMop Dᴹᵒᵖ P) (mop Z.1.unmop.obj.toFunctor) where
-  β Y := (ModuleFunctor.forget.mapIso ((ObjectProperty.ι _).mapIso (Z.2.β Y).unmop)).mop
-  naturality f := by
-    apply Quiver.Hom.unmop_inj
-    ext m
-    exact congrArg (fun t => t.unmop.hom.hom.app m) (Z.2.naturality f)
-  monoidal Y W := by
-    apply Quiver.Hom.unmop_inj
-    ext m
-    exact congrArg (fun t => t.unmop.hom.hom.app m) (Z.2.monoidal Y W)
+    RelativeHalfBraiding (curriedActionMop Dᴹᵒᵖ P) (mop Z.1.unmop.obj.toFunctor) :=
+  BimoduleFunctor.rightActionCrossing C D P (M.toFinite.forgetRex.obj Z)
 
 /-- Recover the original right module structure from a relative crossing.
 Left linearity of the inverse crossing gives precisely the interchange. -/
-def ofRelativeCenter (Z : RelativeCenter R) : B where
-  toModuleFunctor := Z.1.unmop.obj
-  rightLinear := (M.rightActionCrossing Z).moduleFunctor.linear
-  interchange X m Y := by
-    have h := (Z.2.β (mop Y)).inv.unmop.hom.comm X m
-    change (_ ≫ _) ≫ _ = _ at h
-    rw [Category.assoc] at h
-    exact h
+def ofRelativeCenter (Z : RelativeCenter R) : B :=
+  (M.toFinite.endEmbedding.obj Z).unmop
 
 /-- Forgetting and recovering the right lineator preserves every crossing. -/
 def relativeCenterIso (Z : RelativeCenter R) :

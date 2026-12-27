@@ -6,7 +6,7 @@ Created: 2026-12-12 16:23:40 +08:00
 module
 
 public import CatLib.TwoCategory.Condensation
-public import CatLib.TwoCategory.Suspension.ModuleBiequivalence
+public import CatLib.TwoCategory.Suspension.ModuleProduct
 public import CatLib.CategoryTheory.Bicategory.HomModule.Reconstruction
 public import CatLib.TwoCategory.Connected
 public import CatLib.TwoCategory.Gray.Actions

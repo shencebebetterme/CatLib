@@ -64,11 +64,8 @@ local notation "Y" Z:max => unmop (N.rightCentralEndofunctor.obj Z)
 
 /-- The right lineator also intertwines left translation, by the interchange law. -/
 def rightCentralEndofunctorIso (Z : Center Dᴹᵒᵖ) :
-    T.comp (Y Z) ≅ (X Z).comp T := by
-  let i := ModuleFunctor.centralTranslationCrossing Z T.asRight
-  refine BimoduleFunctor.isoMk (ModuleFunctor.forget.mapIso i) ?_ i.hom.comm
-  intro c m
-  exact (Category.assoc _ _ _).trans (T.interchange c m Z.1.unmop)
+    T.comp (Y Z) ≅ (X Z).comp T :=
+  FiniteBimoduleCategory.rightCentralEndofunctorIso (M := M.toFinite) (N := N.toFinite) T Z
 
 variable [T.toFunctor.IsEquivalence]
 

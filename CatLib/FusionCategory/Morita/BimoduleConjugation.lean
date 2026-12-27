@@ -6,8 +6,7 @@ Created: 2026-12-27 14:13:02 +08:00
 module
 
 public import CatLib.FusionCategory.Morita.BimoduleCenterEquivalence
-public import CatLib.TensorCategory.Module.BimoduleConjugation
-public import CatLib.TensorCategory.Module.ActionConjugation
+public import CatLib.TensorCategory.Module.FiniteBimoduleIntertwiner
 
 /-! # Conjugation preserves the central action on bimodule endofunctors
 
@@ -42,17 +41,8 @@ local notation "Y" Z:max => unmop (N.centralEndofunctor.obj Z)
 
 /-- A bimodule functor intertwines the two actions of a central object. -/
 def centralEndofunctorIso (Z : Center C) :
-    T.comp (Y Z) ≅ (X Z).comp T := by
-  let i := ModuleFunctor.centralTranslationCrossing Z T.toModuleFunctor
-  refine BimoduleFunctor.isoMk (ModuleFunctor.forget.mapIso i) i.hom.comm ?_
-  intro d m
-  change (δₗ (R N.carrier d.unmop) Z.1 (T.toFunctor.obj m) ≫ Z.1 ⊴ₗ μₗ T.toFunctor d m) ≫
-      μₗ T.toFunctor Z.1 (m ⊙ᵣ d.unmop) =
-    μₗ T.toFunctor Z.1 m ⊵ᵣ d.unmop ≫ μₗ T.toFunctor d (Z.1 ⊙ₗ m) ≫
-      T.toFunctor.map (δₗ (R M.carrier d.unmop) Z.1 m)
-  apply (cancel_epi (μₗ (R N.carrier d.unmop) Z.1 (T.toFunctor.obj m))).mp
-  erw [Category.assoc, μₗ_comp_δₗ_assoc, reassoc_of% T.interchange,
-    ← T.toFunctor.map_comp, μₗ_comp_δₗ, T.toFunctor.map_id, Category.comp_id]
+    T.comp (Y Z) ≅ (X Z).comp T :=
+  FiniteBimoduleCategory.centralEndofunctorIso (M := M.toFinite) (N := N.toFinite) T Z
 
 variable [T.toFunctor.IsEquivalence]
 
@@ -63,17 +53,6 @@ def conjugateCentralObj (Z : Center C) : Y Z ≅ T.conjugation.functor.obj (X Z)
 theorem conjugateCentralObj_app (Z : Center C) (n : N.carrier) :
     (conjugateCentralObj T Z).hom.hom.app n =
       (ModuleFunctor.conjugateTranslation T.leftEquivalence Z).hom.hom.app n := rfl
-
-theorem _root_.CatLib.ModuleFunctor.conjugateTranslation_natural
-    {E A B : Type*} [Category* E] [Category* A] [Category* B] [MonoidalCategory E]
-    [MonoidalLeftAction E A] [MonoidalLeftAction E B] (P : ModuleEquivalence E A B)
-    {Z W : Center E} (f : Z ⟶ W) (n : B) :
-    f.f ⊵ₗ n ≫ (ModuleFunctor.conjugateTranslation P W).hom.hom.app n =
-      (ModuleFunctor.conjugateTranslation P Z).hom.hom.app n ≫
-        P.toFunctor.map (f.f ⊵ₗ P.toFunctor.asEquivalence.inverse.obj n) := by
-  rw [ModuleFunctor.conjugateTranslation_app, ModuleFunctor.conjugateTranslation_app, Category.assoc,
-    ← μₗ_naturality_left, ← action_exchange_assoc]
-  rfl
 
 /-- The preceding comparison is natural in the central object. -/
 def conjugateCentral :

@@ -10,6 +10,8 @@ Start with the comparison at the tensor unit. For a Gray fusion 2-category `G` o
 
 The [Gray suspension](Suspension/GrayCompletion.lean) starts with the single-object delooping on positive words, adds finite sums and splits condensations. For a braided fusion category small in the same universe as the field, the resulting multifusion Gray monoid has simple generating unit and recovers the original braided category as its loops. [Reconstruction](Suspension/Connected.lean) uses right modules over the reverse-order endomorphism category. The tensor product lives on the completed Gray monoid.
 
+For a braided multifusion category over an algebraically closed field of characteristic zero, [relative Deligne products](Suspension/ModuleProduct.lean) of finite semisimple right modules are again finite semisimple right modules. In [algebra presentations](Suspension/AlgebraProduct.lean), the balanced functor tensors the underlying objects and every slice in the second variable is right linear. This gives the product on objects. Coherent associators and unitors for this module model remain separate from the Gray construction.
+
 [Classification by loops](Suspension/Classification.lean) compares connected fusion 2-categories in this universe. A linear braided equivalence of the loops gives a common delooping. Completing both maps gives a zigzag of strict Gray monoid maps inducing biequivalences, with all intervening Gray monoids multifusion. Conversely each such map induces a linear braided equivalence of loops.
 
 ```lean

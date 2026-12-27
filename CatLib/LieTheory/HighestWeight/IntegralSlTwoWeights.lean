@@ -6,6 +6,7 @@ Created: 2026-12-13 19:05:50 +08:00
 module
 
 public import CatLib.LieTheory.HighestWeight.SlTwoStrings
+public import CatLib.LieTheory.HighestWeight.SlTwoEigenvectors
 public import Mathlib.Algebra.Lie.Weights.RootSystem
 public import CatLib.LieTheory.RootSlTwo
 public import CatLib.LieTheory.CompleteReducibility
@@ -80,22 +81,18 @@ theorem slTwo_integral_eigenspaces_span_of_triple (t : IsSl2Triple h e f) :
   obtain ⟨a,b,c,eq⟩ := IsSl2Triple.mem_toLieSubalgebra_iff.mp x.property
   exact ⟨a,b,c,Subtype.ext (by simpa [t.lie_e_f] using eq)⟩
 
+omit [IsAlgClosed K] [FiniteDimensional K L] in
 /-- Every eigenvalue of the Cartan element of an sl₂ triple is an integer. -/
 theorem slTwo_eigenvalue_integral (t : IsSl2Triple h e f) {q : K} (hq : (toEnd K L V h).HasEigenvalue q) :
     ∃ k : ℤ, (k : K) = q := by
-  by_contra! contra
-  let F := toEnd K L V h
-  have hd := F.eigenspaces_iSupIndep q
-  have le : (⨆ k : ℤ, F.eigenspace (k : K)) ≤ ⨆ x, ⨆ (_ : x ≠ q), F.eigenspace x :=
-    iSup_le fun k ↦ le_iSup_of_le (k : K) (le_iSup_of_le (contra k) le_rfl)
-  have ht := hd.mono_right le
-  rw [show (⨆ k : ℤ, F.eigenspace (k : K)) = ⊤ from slTwo_integral_eigenspaces_span_of_triple t,
-    disjoint_top] at ht
-  exact hq ht
+  obtain ⟨v, hv, hv0⟩ := hq.exists_hasEigenvector
+  obtain ⟨k, hk⟩ := t.exists_int_of_lie_h (R := K) hv0 (Module.End.mem_eigenspace_iff.mp hv)
+  exact ⟨k, hk.symm⟩
 
+omit [IsAlgClosed K] in
 /-- Each ordinary weight of a representation takes an integral value on every coroot. -/
 theorem ordinaryWeight_coroot_integral [IsKilling K L] (H : LieSubalgebra K L) [H.IsCartanSubalgebra]
-    {α : Weight K H L} (hα : α.IsNonZero) {χ : H → K} {v : V} (hv : v ≠ 0)
+    [IsTriangularizable K H L] {α : Weight K H L} (hα : α.IsNonZero) {χ : H → K} {v : V} (hv : v ≠ 0)
     (hw : v ∈ weightSpace V χ) : ∃ k : ℤ, (k : K) = χ (IsKilling.coroot α) := by
   obtain ⟨h,e,f,t,he,hf⟩ := IsKilling.exists_isSl2Triple_of_weight_isNonZero hα
   obtain rfl := t.h_eq_coroot hα he hf

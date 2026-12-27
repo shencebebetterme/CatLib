@@ -41,21 +41,13 @@ local notation "B" => BimoduleFunctor C D P P
 
 /-- Recover a bimodule transformation from an intertwiner of relative crossings. -/
 def ofRelativeCenterMap {X Y : RelativeCenter R} (f : X ⟶ Y) :
-    M.ofRelativeCenter X ⟶ M.ofRelativeCenter Y where
-  hom := f.f.unmop.hom.hom
-  left := f.f.unmop.hom.comm
-  right Z m := by
-    have a : (X.2.β Z).inv ≫ f.f ▷ (R).obj Z =
-        (R).obj Z ◁ f.f ≫ (Y.2.β Z).inv := by
-      rw [Iso.inv_comp_eq, ← Category.assoc, ← f.comm, Category.assoc, Iso.hom_inv_id,
-        Category.comp_id]
-    exact congrArg (fun t => t.unmop.hom.hom.app m) a
+    M.ofRelativeCenter X ⟶ M.ofRelativeCenter Y :=
+  (M.toFinite.endEmbedding.map f).unmop
 
 /-- Inverse to the relative center functor, without any choice of
 representatives of endofunctors. -/
-def fromRelativeCenter : RelativeCenter R ⥤ Bᴹᵒᵖ where
-  obj X := mop (M.ofRelativeCenter X)
-  map f := (M.ofRelativeCenterMap f).mop
+def fromRelativeCenter : RelativeCenter R ⥤ Bᴹᵒᵖ :=
+  M.toFinite.endEmbedding
 
 /-- The unit and counit have identity components on the underlying functors. -/
 def bimoduleRelativeEquivalence : Bᴹᵒᵖ ≌ RelativeCenter R :=

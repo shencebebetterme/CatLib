@@ -5,6 +5,15 @@ Created: 2026-12-10 17:46:42 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.Module.FiniteBimoduleCentralComparison
+public import CatLib.TensorCategory.Module.FiniteBimoduleCentralExact
+public import CatLib.TensorCategory.Module.FiniteRightExactBimodule
+public import CatLib.FusionCategory.Morita.BrauerPicardPentagon
+public import CatLib.FusionCategory.Morita.BrauerPicardUnit
+
+public import CatLib.FusionCategory.Morita.BrauerPicardCenter
+public import CatLib.FusionCategory.Morita.BrauerPicardCoherence
+
 public import CatLib.FusionCategory.Morita.DiagrammaticCenter
 public import CatLib.FusionCategory.Morita.RegularCenterPair
 public import CatLib.TensorCategory.Module.FiniteBimoduleEnd

@@ -5,6 +5,10 @@ Created: 2026-12-10 18:18:06 +08:00
 -/
 module
 
+public import CatLib.LieTheory.DrinfeldKohno.Finite
+public import CatLib.LieTheory.DrinfeldKohno.KZ
+public import CatLib.LieTheory.HighestWeight.AdamsTrace
+
 public import CatLib.LieTheory.EnvelopingAlgebra.Casimir
 public import CatLib.LieTheory.DerivedNilpotent
 public import CatLib.LieTheory.EnvelopingAlgebra.Commutator
@@ -258,3 +262,8 @@ public import CatLib.RepresentationTheory.Unitary
 -- vector space over a field, irreducibility means every nonzero orbit spans the space.
 #check CatLib.RepresentationTheory.unitaryRepresentation_semisimple
 #check CatLib.ProjectiveRightAction.irreducible_iff_span
+
+-- Traces of exponentials and the infinitesimal braid relations
+#check LieAlgebra.IsKilling.existsUnique_adamsOperation_trace
+#check CatLib.LieTheory.KZ.form_flat
+#check CatLib.LieTheory.DrinfeldKohno.gradedPart_finite

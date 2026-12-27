@@ -7,117 +7,67 @@ module
 Central algebras: tensor categories with a central structure over a pair of braided tensor
 categories, the 1-morphisms of the Morita theory of braided tensor categories.
 -/
-public import CatLib.TensorCategory.BimoduleFunctor
-public import CatLib.TensorCategory.DeligneTensor
+public import CatLib.CategoryTheory.Monoidal.PairSections
 public import CatLib.TensorCategory.ProdBraided
-public import Mathlib.Algebra.Category.ModuleCat.Basic
-public import Mathlib.Algebra.Category.ModuleCat.Colimits
-public import Mathlib.Algebra.Category.ModuleCat.EpiMono
-public import Mathlib.Algebra.Category.ModuleCat.FilteredColimits
-public import Mathlib.Algebra.Category.ModuleCat.Limits
-public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
-public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Symmetric
-public import Mathlib.CategoryTheory.Bicategory.Basic
-public import Mathlib.CategoryTheory.Category.Cat
-public import Mathlib.CategoryTheory.Functor.Currying
-public import Mathlib.CategoryTheory.Limits.Preserves.Basic
-public import Mathlib.CategoryTheory.Limits.Yoneda
-public import Mathlib.CategoryTheory.Linear.Yoneda
-public import Mathlib.CategoryTheory.Monoidal.Action.End
-public import Mathlib.CategoryTheory.Monoidal.Center
-public import Mathlib.CategoryTheory.Monoidal.Functor
-public import Mathlib.CategoryTheory.Monoidal.Linear
-public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
-public import Mathlib.CategoryTheory.ObjectProperty.ColimitsClosure
-public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
-public import Mathlib.CategoryTheory.Presentable.Finite
-public import Mathlib.CategoryTheory.Presentable.LocallyPresentable
-public import Mathlib.CategoryTheory.Presentable.StrongGenerator
-public import Mathlib.LinearAlgebra.Contraction
-public import Mathlib.LinearAlgebra.Dimension.Constructions
-public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-public import Mathlib.Tactic.CategoryTheory.Monoidal.PureCoherence
+
+/-! # Reassembling a braided tensor functor from its two restrictions -/
 
 @[expose] public section
-/-! # Central algebras -/
+noncomputable section
+namespace CatLib.TensorCategory
+open CategoryTheory MonoidalCategory MonoidallyIsomorphic
+set_option backward.isDefEq.respectTransparency false
+variable {C D Z : Type*} [Category* C] [Category* D] [Category* Z]
+  [MonoidalCategory C] [MonoidalCategory D] [MonoidalCategory Z]
 
-namespace PrTensor
+/-- Each pair is the product of the two unit sections. -/
+def pairUnitIso : (Prod.sectL C (𝟙_ D)).prod (Prod.sectR (𝟙_ C) D) ⋙
+    tensor (C × D) ≅ 𝟭 (C × D) :=
+  NatIso.ofComponents (fun p => (ρ_ p.1).prod (λ_ p.2)) fun {p q} f => by
+    apply Prod.ext
+    · change (f.1 ⊗ₘ 𝟙 _) ≫ (ρ_ _).hom = (ρ_ _).hom ≫ f.1
+      rw [tensorHom_id, rightUnitor_naturality]
+    · change (𝟙 _ ⊗ₘ f.2) ≫ (λ_ _).hom = (λ_ _).hom ≫ f.2
+      rw [id_tensorHom, leftUnitor_naturality]
 
-open CategoryTheory MonoidalCategory
+/-- Tensor comparison followed by the two unitors. -/
+def prodSectIso (F : C × D ⥤ Z) [F.Monoidal] :
+    (Prod.sectL C (𝟙_ D) ⋙ F).prod (Prod.sectR (𝟙_ C) D ⋙ F) ⋙ tensor Z ≅ F :=
+  Functor.isoWhiskerLeft ((Prod.sectL C (𝟙_ D)).prod (Prod.sectR (𝟙_ C) D))
+    (tensorComparison F) ≪≫ Functor.isoWhiskerRight pairUnitIso F
 
-open Functor.LaxMonoidal Functor.OplaxMonoidal
+attribute [local instance] productBraiding
+variable [BraidedCategory C] [BraidedCategory D]
 
-open scoped MonoidalLeftAction MonoidalRightAction
+theorem pairUnitIso_isMonoidal : (pairUnitIso (C := C) (D := D)).hom.IsMonoidal := by
+  refine isMonoidal_of_tensor _ fun p q => ?_
+  apply Prod.ext
+  · change (tensorμ p.1 (𝟙_ C) q.1 (𝟙_ C) ≫ (𝟙 _ ⊗ₘ (λ_ (𝟙_ C)).hom)) ≫
+      (ρ_ (p.1 ⊗ q.1)).hom = ((ρ_ p.1).hom ⊗ₘ (ρ_ q.1).hom) ≫ 𝟙 _
+    rw [Category.comp_id, Category.assoc, id_tensorHom, rightUnitor_monoidal]
+  · change (tensorμ (𝟙_ D) p.2 (𝟙_ D) q.2 ≫ ((λ_ (𝟙_ D)).hom ⊗ₘ 𝟙 _)) ≫
+      (λ_ (p.2 ⊗ q.2)).hom = ((λ_ p.2).hom ⊗ₘ (λ_ q.2).hom) ≫ 𝟙 _
+    rw [Category.comp_id, Category.assoc, tensorHom_id, leftUnitor_monoidal]
 
-universe u
+theorem prodSectIso_isMonoidal [BraidedCategory Z] {F : C × D ⥤ Z} [F.Monoidal]
+    (h : IsProdBraided F) : (prodSectIso F).hom.IsMonoidal := by
+  let : F.Braided := { braided := fun p q => h p.1 q.1 p.2 q.2 }
+  have := pairUnitIso_isMonoidal (C := C) (D := D)
+  have := tensorComparison_isMonoidal F
+  let K := (Prod.sectL C (𝟙_ D)).prod (Prod.sectR (𝟙_ C) D)
+  have h₁ := NatTrans.IsMonoidal.tensor (τ := Functor.whiskerLeft K (tensorComparison F).hom)
+  have h₂ := NatTrans.IsMonoidal.tensor (τ := Functor.whiskerRight (pairUnitIso (C := C) (D := D)).hom F)
+  refine isMonoidal_of_tensor _ fun p q => ?_
+  have a := h₁ p q
+  have b := h₂ p q
+  simp only [Functor.LaxMonoidal.comp_μ, Functor.id_obj, Functor.LaxMonoidal.id_μ, Functor.map_id, Category.comp_id] at b
+  unfold prodSectIso
+  rw [Iso.trans_hom, NatTrans.comp_app, NatTrans.comp_app, NatTrans.comp_app, ← Category.assoc,
+    ← tensorHom_comp_tensorHom_assoc]
+  simp only [K, Functor.LaxMonoidal.comp_μ, Functor.comp_map, Functor.map_comp,
+    Functor.comp_obj, Category.assoc] at a b ⊢
+  rw [← Functor.map_comp_assoc] at a
+  rw [Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom, ← b]
+  exact (reassoc_of% a) _
 
-section UnitSection
-
-variable (C : Type*) [Category C] [MonoidalCategory C] (D : Type*) [Category D]
-  [MonoidalCategory D]
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The functor `c ↦ (c, 𝟙)` into a product of monoidal categories is monoidal. -/
-@[instance_reducible]
-def sectLMonoidal : (Prod.sectL C (𝟙_ D)).Monoidal :=
-  Functor.CoreMonoidal.toMonoidal
-    { εIso := Iso.refl _
-      μIso := fun X Y => Iso.prod (Iso.refl (X ⊗ Y)) (λ_ (𝟙_ D))
-      μIso_hom_natural_left := by
-        intro X Y f Z
-        ext <;> simp [Prod.sectL]
-      μIso_hom_natural_right := by
-        intro X Y Z f
-        ext <;> simp [Prod.sectL]
-      associativity := by
-        intro X Y Z
-        ext
-        · simp [Prod.sectL]
-        · simp [Prod.sectL]
-          monoidal_coherence
-      left_unitality := by
-        intro X
-        ext <;> simp [Prod.sectL]
-      right_unitality := by
-        intro X
-        ext
-        · simp [Prod.sectL]
-        · simp [Prod.sectL]
-          monoidal_coherence }
-
-set_option backward.isDefEq.respectTransparency false in
-/-- The functor `d ↦ (𝟙, d)` into a product of monoidal categories is monoidal. -/
-@[instance_reducible]
-def sectRMonoidal : (Prod.sectR (𝟙_ C) D).Monoidal :=
-  Functor.CoreMonoidal.toMonoidal
-    { εIso := Iso.refl _
-      μIso := fun X Y => Iso.prod (λ_ (𝟙_ C)) (Iso.refl (X ⊗ Y))
-      μIso_hom_natural_left := by
-        intro X Y f Z
-        ext <;> simp [Prod.sectR]
-      μIso_hom_natural_right := by
-        intro X Y Z f
-        ext <;> simp [Prod.sectR]
-      associativity := by
-        intro X Y Z
-        ext
-        · simp [Prod.sectR]
-          monoidal_coherence
-        · simp [Prod.sectR]
-      left_unitality := by
-        intro X
-        ext <;> simp [Prod.sectR]
-      right_unitality := by
-        intro X
-        ext
-        · simp [Prod.sectR]
-          monoidal_coherence
-        · simp [Prod.sectR] }
-
-end UnitSection
-
-attribute [local instance] sectLMonoidal sectRMonoidal
-
-variable {k : Type u} [Field k]
-
-end PrTensor
+end CatLib.TensorCategory

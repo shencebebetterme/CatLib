@@ -27,7 +27,7 @@ descending runs of generators.
 * `CatLib.ArtinBraid.garside n`: the Garside element `Δ_n` of the braid group.
 
 The universal property, the comparison homomorphism to the braid group and the first lemmas on
-`Δ_n` are in `CatLib.Lemmas.CatLib.ArtinBraid.Positive`.
+`Δ_n` are in `CatLib.BraidGroup.Positive`.
 -/
 
 namespace CatLib.ArtinBraid

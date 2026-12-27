@@ -9,7 +9,6 @@ public import CatLib.FusionCategory.Morita.RightTranslations
 public import CatLib.FusionCategory.SemisimpleRelativeDeligne
 public import CatLib.TwoCategory.TwoVect.Bimodule.Relative
 
-public import CatLib.TensorCategory.Module.FiniteBimoduleCategory
 public import CatLib.TensorCategory.Module.RelativeDeligneCover
 
 /-! # Finite categories of balanced products
@@ -66,10 +65,6 @@ variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
     [MultifusionCategory k C] [MultifusionCategory k D] [MultifusionCategory k E]
     (M : FiniteSemisimpleBimoduleCategory.{max u z,u} k C D)
     (N : FiniteSemisimpleBimoduleCategory.{max u z,u} k D E)
-
-/-- Forget semisimplicity while keeping the two commuting actions. -/
-def toFinite : FiniteBimoduleCategory k C D :=
-  .ofRightExact k C D M.carrier M.leftAt M.rightAt M.leftBy M.rightBy
 
 /-- A finite semisimple model for the product of the underlying modules. -/
 structure BalancedProduct where

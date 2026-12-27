@@ -89,17 +89,25 @@ theorem pair_right : MonoidallyIsomorphic (Prod.sectR (𝟙_ A) B ⋙ F.prod G �
     (assoc _ _ _).trans <| (h.whiskerLeft G).trans (rightUnitor G)
 
 
+/-- The natural comparison between multiplying after a tensor functor
+and applying it after multiplication. -/
+def tensorComparison {D : Type*} [Category* D] [MonoidalCategory D]
+    (H : C ⥤ D) [H.Monoidal] : H.prod H ⋙ tensor D ≅ tensor C ⋙ H :=
+  NatIso.ofComponents (fun X => μIso H X.1 X.2) (fun f => μ_natural H f.1 f.2)
+
+theorem tensorComparison_isMonoidal {D : Type*} [Category* D] [MonoidalCategory D]
+    [BraidedCategory D] (H : C ⥤ D) [H.Braided] : (tensorComparison H).hom.IsMonoidal := by
+  refine isMonoidal_of_tensor _ fun X Y => ?_
+  change (tensorμ _ _ _ _ ≫ (μ H X.1 Y.1 ⊗ₘ μ H X.2 Y.2)) ≫ μ H _ _ =
+    (μ H X.1 X.2 ⊗ₘ μ H Y.1 Y.2) ≫ μ H _ _ ≫ H.map (tensorμ _ _ _ _)
+  rw [Category.assoc,tensorμ_comp_μ_tensorHom_μ_comp_μ]
+
 /-- The tensorator of a braided functor gives a monoidal comparison
 between the multiplication functors. -/
 theorem tensor_comp {D : Type*} [Category* D] [MonoidalCategory D] [BraidedCategory D]
     (H : C ⥤ D) [H.Braided] :
-    MonoidallyIsomorphic (H.prod H ⋙ tensor D) (tensor C ⋙ H) := by
-  let i : H.prod H ⋙ tensor D ≅ tensor C ⋙ H :=
-    NatIso.ofComponents (fun X => μIso H X.1 X.2) (fun f => μ_natural H f.1 f.2)
-  refine ⟨i,isMonoidal_of_tensor i.hom fun X Y => ?_⟩
-  change (tensorμ _ _ _ _ ≫ (μ H X.1 Y.1 ⊗ₘ μ H X.2 Y.2)) ≫ μ H _ _ =
-    (μ H X.1 X.2 ⊗ₘ μ H Y.1 Y.2) ≫ μ H _ _ ≫ H.map (tensorμ _ _ _ _)
-  rw [Category.assoc,tensorμ_comp_μ_tensorHom_μ_comp_μ]
+    MonoidallyIsomorphic (H.prod H ⋙ tensor D) (tensor C ⋙ H) :=
+  ⟨tensorComparison H, tensorComparison_isMonoidal H⟩
 
 omit [BraidedCategory C] in
 theorem prod {F' : A ⥤ C} {G' : B ⥤ C} [F'.Monoidal] [G'.Monoidal]

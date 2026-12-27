@@ -22,7 +22,6 @@ open CategoryTheory MonoidalCategory
 open CategoryTheory.Functor.LaxMonoidal
 open CategoryTheory.Functor (MonoidallyIso)
 
-attribute [local instance] PrTensor.sectLMonoidal PrTensor.sectRMonoidal
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 

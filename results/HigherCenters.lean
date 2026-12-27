@@ -40,3 +40,11 @@ open CategoryTheory CatLib CatLib.TwoCategory
 #check Pairing.inversion
 #check Pairing.factorization_iff
 #check Pairing.matrix_kronecker
+
+/-! ## Monoidal bimodules over two braided monoidal categories -/
+
+-- Tensoring need only be right exact and linear on each side.
+#check TensorCategory.finiteColimits_center
+#check MonoidalBimodule.exists_reversed
+#check MonoidalBimodule.restriction_isEquivalence
+#check MonoidalBimodule.comparison

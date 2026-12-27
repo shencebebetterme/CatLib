@@ -5,6 +5,8 @@ Created: 2026-12-11 01:20:23 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.PicardCrossedRealization
+
 public import CatLib.FusionCategory.Grading.PicardSectorPullback
 public import CatLib.FusionCategory.Grading.PicardAssociatorPullback
 public import CatLib.FusionCategory.Grading.PicardSectorTwist
@@ -308,3 +310,8 @@ open CatLib.PicardMultiplication
 #check CatLib.PicardModule.exists_sectorTwist
 #check CatLib.BraidedAutEquivClass.LiftClasses.sectorObstruction₄_comap
 #check CatLib.PicardMultiplication.CoherentReassociation.comapClasses_vadd
+
+-- The obstruction and actual crossed braidings
+#check CatLib.BraidedAutEquivClass.LiftClasses.HasSectors.sectorObstruction₄_eq_zero_iff_crossed
+#check CatLib.BraidedAutEquivClass.LiftClasses.HasSectors.crossed_twist
+#check CatLib.BraidedAutEquivClass.LiftClasses.HasSectors.crossed_vadd_iff

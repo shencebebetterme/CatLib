@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 18:12:39 +08:00
 -/
 module
+public import CatLib.TwoCategory.MonoidalBimodule.Comparison
 
 public import CatLib.TwoCategory.Gray.Braided.Adjoint
 public import CatLib.TwoCategory.Gray.Braided.Compare

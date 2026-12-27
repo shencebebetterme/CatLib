@@ -5,6 +5,14 @@ Created: 2026-12-10 00:30:58 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.Module.FiniteBimoduleCentralComparison
+public import CatLib.TensorCategory.Module.FiniteBimoduleCentralExact
+public import CatLib.TensorCategory.Module.FiniteRightExactBimodule
+public import CatLib.FusionCategory.Morita.BrauerPicardPentagon
+
+public import CatLib.FusionCategory.Morita.BrauerPicardCenter
+public import CatLib.FusionCategory.Morita.BrauerPicardCoherence
+
 public import CatLib.FusionCategory.Morita.RelativeProductNonzero
 
 public import CatLib.FusionCategory.Morita.DiagrammaticCenter
@@ -385,3 +393,16 @@ intertwining both actions, `F(X·m·Y) ≅ X·F(m)·Y`. -/
 #check CatLib.FiniteSemisimpleBimoduleCategory.relativeProduct_nonzero
 #check CatLib.FiniteBimoduleCategory.finiteEnd
 #check CatLib.FiniteBimoduleCategory.endTensor_rightExact
+
+-- The categorical Brauer–Picard group and its multiplication arrows
+#check CatLib.BrauerPicard.centerEquivalence
+#check CatLib.BrauerPicard.ofProduct_eq_iff
+#check CatLib.BrauerPicard.ofProduct_surjective
+#check CatLib.BrauerPicard.reassociation_iff
+#check CatLib.BrauerPicard.unitAut
+
+-- The center and exactness for all finite bimodule categories
+#check CatLib.FiniteBimoduleCategory.finiteRightExact
+#check CatLib.FiniteBimoduleCategory.composition_rightExact
+#check CatLib.FiniteBimoduleCategory.centerPair_braided
+#check CatLib.FiniteBimoduleCategory.centerPair_compare

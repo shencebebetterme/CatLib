@@ -21,15 +21,25 @@ namespace CategoryTheory.Bicategory.SeparableMonad
 variable {A : Type u} [Category.{v} A] [MonoidalCategory A]
 
 /-- The monad in the delooping of a separable algebra. -/
+def ofAlgebra (R : Mon A) (hR : CatLib.IsSeparableAlgebraObject R.X) :
+    SeparableMonad (MonoidalDelooping A) where
+  obj := MonoidalDelooping.star A
+  p := MonoidalOpposite.mop R.X
+  monObj :=
+    let m := MonObj.mopMonObj R.X
+    { one := m.one, mul := m.mul, one_mul := m.one_mul,
+      mul_one := m.mul_one, mul_assoc := m.mul_assoc }
+  separable := by
+    obtain ⟨d, ⟨hl, hr⟩, hs⟩ := hR.mop R.X
+    exact ⟨d, ⟨hl, hr⟩, hs⟩
+
+@[simp] theorem algebra_ofAlgebra (R : Mon A) (hR : CatLib.IsSeparableAlgebraObject R.X) :
+    (ofAlgebra R hR).algebra = R := rfl
+
+/-- Every separable algebra occurs in the idempotent completion. -/
 theorem exists_algebra_eq (R : Mon A) (hR : CatLib.IsSeparableAlgebraObject R.X) :
-    ∃ P : SeparableMonad (MonoidalDelooping A), P.algebra = R := by
-  let m := MonObj.mopMonObj R.X
-  obtain ⟨d, ⟨hl, hr⟩, hs⟩ := hR.mop R.X
-  exact ⟨{ obj := MonoidalDelooping.star A
-           p := MonoidalOpposite.mop R.X
-           monObj := { one := m.one, mul := m.mul, one_mul := m.one_mul,
-                       mul_one := m.mul_one, mul_assoc := m.mul_assoc }
-           separable := ⟨d, ⟨hl, hr⟩, hs⟩ }, rfl⟩
+    ∃ P : SeparableMonad (MonoidalDelooping A), P.algebra = R :=
+  ⟨ofAlgebra R hR, rfl⟩
 
 variable {P Q : SeparableMonad (MonoidalDelooping A)}
 

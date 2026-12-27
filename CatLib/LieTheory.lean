@@ -5,6 +5,10 @@ Created: 2026-12-13 00:04:11 +08:00
 -/
 module
 
+public import CatLib.LieTheory.DrinfeldKohno.Finite
+public import CatLib.LieTheory.DrinfeldKohno.KZ
+public import CatLib.LieTheory.HighestWeight.AdamsTrace
+
 public import CatLib.LieTheory.AdjointFixedVectors
 public import CatLib.LieTheory.AdjointInterpolation
 public import CatLib.LieTheory.AffineCurrents

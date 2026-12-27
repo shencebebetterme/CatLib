@@ -6,6 +6,7 @@
 import CatLib.TwoCategory.HigherCenters
 
 open CategoryTheory CatLib.TwoCategory
+#check MonoidalBimodule.comparison
 #check Gray.Braiding.centralFullyFaithful
 #check Gray.BraidedFusion.omega_sMatrix_rank
 #check Gray.BraidedFusion.pointParticles
@@ -21,6 +22,7 @@ The comparison theorems have different hypotheses. Choose the row that matches t
 
 | Input | Available construction | Scope |
 | --- | --- | --- |
+| Finite braided monoidal categories $C$, $D$ and a finite monoidal category $M$, with separately right exact linear tensor products | [Monoidal bimodules](MonoidalBimodule/Comparison.lean) via the [braided Deligne product](../TensorCategory/Module/Dual/ProductBraided.lean) | Restriction from $C^{\mathrm{rev}} \boxtimes D$ to two commuting central actions on $M$ is an equivalence of groupoids. Both actions are right exact and linear. Rigidity is unnecessary. |
 | A strict bicategory with a Gray tensor | [Braiding](Gray/Braided/Basic.lean), [syllepsis and symmetry](Gray/Braided/Symmetry.lean), [central objects and hom categories](Gray/Braided/Half.lean) | General Gray setting. A braiding gives a canonical half-braiding and a fully faithful lift on each hom category. |
 | A braided fusion Gray monoid over an algebraically closed field of characteristic zero | [Point particles](Gray/Braided/PointParticles.lean), [loop condensation](Gray/LoopCondensation.lean) and [residual categories](Gray/Braided/Residual.lean) | The loops determine a finite group with central parity up to isomorphism. Maximal condensation leaves vector spaces for trivial parity and super vector spaces otherwise. This result concerns local modules of the loop algebra. It does not classify gapped boundaries. |
 | A group $G$, an abelian scalar group $K$ and $r:H\to G$ | [Relative center](Center/Comparison.lean) and [bimodule endofunctors](Center/Action.lean) | A full biequivalence in scalar coordinates. The absolute center also has a [normalized Gray braiding](Center/Braiding.lean). |

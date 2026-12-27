@@ -6,6 +6,7 @@ Created: 2026-12-11 13:28:33 +08:00
 module
 
 public import CatLib.FusionCategory.Morita.TranslationFaithfulness
+public import CatLib.TensorCategory.Module.FiniteBimoduleCategory
 public import CatLib.CategoryTheory.Monoidal.LaxTensorLift
 public import CatLib.CategoryTheory.Abelian.DeligneSemisimple
 public import CatLib.CategoryTheory.Semisimple.SchurGenerators
@@ -36,42 +37,24 @@ variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
 
 attribute [local instance] endofunctorMonoidalCategory linearModule
 
+/-- Forget semisimplicity while keeping the two commuting actions. -/
+def toFinite : FiniteBimoduleCategory k C D :=
+  .ofRightExact k C D M.carrier M.leftAt M.rightAt M.leftBy M.rightBy
+
 /-- Right translation `R_X(m) = m · X` with its given left lineator. -/
 def exactTranslations : D ⥤ RightExactModuleFunctor C M.carrier M.carrier k :=
-  (rightExactModuleFunctor C M.carrier M.carrier k).lift M.bimodule.rightTranslations M.rightBy
+  M.toFinite.exactTranslations
 
-instance : M.exactTranslations.Monoidal :=
-  monoidalLift (rightExactModuleFunctor C M.carrier M.carrier k) M.bimodule.rightTranslations M.rightBy
+instance : M.exactTranslations.Monoidal := inferInstanceAs M.toFinite.exactTranslations.Monoidal
 
 /-- The right action as a tensor functor `Dᴹᵒᵖ ⥤ C*_M`. The tensorator uses
 the original action associator `(m · Y) · X ≅ m · (Y ⊗ X)`. -/
 def rightActionDual : Dᴹᵒᵖ ⥤ DualModuleCategory C M.carrier k :=
-  reversedFunctor M.exactTranslations
+  M.toFinite.rightActionDual
 
-instance : M.rightActionDual.Monoidal := inferInstanceAs (reversedFunctor M.exactTranslations).Monoidal
-
-instance : M.rightActionDual.Additive where
-  map_add {X Y f g} := by
-    apply Quiver.Hom.unmop_inj
-    apply ObjectProperty.hom_ext
-    apply ModuleFunctor.Hom.ext
-    ext m
-    let F := MonoidalRightAction.actionLeft D m
-    let : PreservesFiniteColimits F := (M.rightAt m).1
-    let := Abelian.hasFiniteBiproducts (C := D)
-    let := preservesBinaryBiproducts_of_preservesBinaryCoproducts F
-    let := F.additive_of_preservesBinaryBiproducts
-    exact F.map_add (f := f.unmop) (g := g.unmop)
-
-instance : M.rightActionDual.Linear k where
-  map_smul {X Y} f r := by
-    apply Quiver.Hom.unmop_inj
-    apply ObjectProperty.hom_ext
-    apply ModuleFunctor.Hom.ext
-    ext m
-    let F := MonoidalRightAction.actionLeft D m
-    let : F.Linear k := (M.rightAt m).2
-    exact F.map_smul r f.unmop
+instance : M.rightActionDual.Monoidal := inferInstanceAs M.toFinite.rightActionDual.Monoidal
+instance : M.rightActionDual.Additive := inferInstanceAs M.toFinite.rightActionDual.Additive
+instance : M.rightActionDual.Linear k := inferInstanceAs (M.toFinite.rightActionDual.Linear k)
 
 /-- Full faithfulness is unchanged by corestriction and reversing both tensor orders. -/
 def fullyFaithful_rightActionDual (ff : M.bimodule.rightTranslations.FullyFaithful) :

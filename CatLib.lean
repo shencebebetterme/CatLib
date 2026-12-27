@@ -5,6 +5,11 @@ Created: 2026-12-07 16:51:35 +08:00
 -/
 module
 
+public import CatLib.Models.SlTwo.Habiro
+public import CatLib.NumberTheory.Habiro.Interpolation
+public import CatLib.NumberTheory.Habiro.Formal
+public import CatLib.NumberTheory.Habiro.Specialization
+
 -- Foundations and arithmetic
 public import CatLib.AlgebraicTopology.ClassifyingSpace
 public import CatLib.Analysis.SphericalLaplacian
@@ -61,8 +66,7 @@ public import CatLib.ConformalBlocks
 -- Concrete models and higher categories
 public import CatLib.Models
 public import CatLib.Models.FiniteGroups
-public import CatLib.OperatorAlgebra.Subfactor.IndexProduct
-public import CatLib.OperatorAlgebra.Subfactor.IndexSpectrum
+public import CatLib.OperatorAlgebra
 public import CatLib.TwoCategory
 
 -- Rigidity, classification and applications of low-rank results

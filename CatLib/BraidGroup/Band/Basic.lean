@@ -34,7 +34,7 @@ two families of relations, which involve no inverses and therefore also present 
 
 The relations between the band generators in the braid group, the comparison homomorphism
 from `CatLib.ArtinBraid.BandMonoid n` to the braid group and the first lemmas on `δ_n` are in
-`CatLib.Lemmas.CatLib.ArtinBraid.Band`.
+`CatLib.BraidGroup.Band.Basic`.
 -/
 
 namespace CatLib.ArtinBraid
@@ -140,7 +140,7 @@ end CatLib.ArtinBraid
 
 This file connects the band generators `CatLib.ArtinBraid.band`, the element `CatLib.ArtinBraid.dualGarside` and the
 monoid `CatLib.ArtinBraid.BandMonoid` with the general results on families satisfying the braid relations
-(`CatLib.Lemmas.CatLib.ArtinBraid.ArtinFamily`), applied to the family `CatLib.ArtinBraid.GroupOn.adjacent`.
+(`CatLib.BraidGroup.Band.Family`), applied to the family `CatLib.ArtinBraid.GroupOn.adjacent`.
 
 ## Main results
 

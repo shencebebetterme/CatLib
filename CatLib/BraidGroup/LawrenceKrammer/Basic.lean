@@ -20,7 +20,7 @@ strands on a free module with basis `v_{j,k}`, `1 ≤ j < k ≤ n`, by an explic
 image of each basis vector under each Artin generator. This file records that formula, over an
 arbitrary commutative ring `R` with two parameters `q` and `t`.
 
-All indices are numbered from `0`, as are the Artin generators in `CatLib.CatLib.ArtinBraid.Basic`: the basis
+All indices are numbered from `0`, as are the Artin generators in `CatLib.BraidGroup.Words`: the basis
 vectors are indexed by the pairs `(j, k)` with `j < k < n`, and the generator with index `i`
 exchanges the positions `i` and `i + 1`. The six cases of the formula are invariant under a
 common shift of `i`, `j` and `k`, so they read as in the source.

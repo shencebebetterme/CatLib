@@ -725,3 +725,48 @@ The Hopf version of the definition now extends the
   and its [homotopy groups](../../CatLib/AlgebraicTopology/Realization/HomotopyGroups.lean).
   [Horn filling](../../CatLib/Topology/Simplex/Horn.lean) uses a relative
   extension theorem for cubes.
+
+## Products, classifying data and crossed realizations
+
+* R964 compares [the two braided center actions](../../CatLib/TensorCategory/Module/FiniteBimoduleCentralComparison.lean)
+  under a bimodule equivalence. [Finite right exact bimodule functors](../../CatLib/TensorCategory/Module/FiniteRightExactBimodule.lean)
+  form a finite abelian category, with composition right exact in each variable.
+* For R1248, [the Brauer–Picard groupoid](../../CatLib/FusionCategory/Morita/BrauerPicardGroupoid.lean)
+  uses equivalences modulo bimodule isomorphism. Its monoidal structure
+  [compares with braided autoequivalences](../../CatLib/FusionCategory/Morita/BrauerPicardCenter.lean)
+  of the center. [Reassociation](../../CatLib/FusionCategory/Morita/BrauerPicardCoherence.lean)
+  and the [pentagon ratio](../../CatLib/FusionCategory/Morita/BrauerPicardPentagon.lean)
+  use the actual balanced functors on the specified bimodule categories.
+* R1132–1133 now include [existence of a crossed braiding](../../CatLib/FusionCategory/Grading/PicardCrossedRealization.lean)
+  on a realization of the sector data exactly when the fourth obstruction
+  vanishes, with the third cohomology action on reassociations.
+* For R1412 and R1605, a [relative tensor product](../../CatLib/TwoCategory/Suspension/ModuleProduct.lean)
+  is constructed for finite semisimple module categories using separable algebras.
+* R4638 gives the [restriction equivalence](../../CatLib/TwoCategory/MonoidalBimodule/Comparison.lean),
+  including the reverse braiding and the uniquely determined extension of isomorphisms.
+* For R1205–1207 the [trace pairing](../../CatLib/FusionCategory/Unitarity/TracePairing.lean)
+  and [strictification](../../CatLib/FusionCategory/Unitarity/StrictModular.lean)
+  compare unitary structures, twists and traces across equivalences.
+
+## Subfactors, braid representations and cohomology
+
+* For R30–33, [the range of the Jones index](../../CatLib/OperatorAlgebra/Subfactor/IndexValues.lean)
+  includes the discrete and continuous realizations. The
+  [Kosaki comparison](../../CatLib/OperatorAlgebra/VonNeumann/Kosaki/Jones.lean),
+  [multiplicativity](../../CatLib/OperatorAlgebra/VonNeumann/Kosaki/Multiplicative.lean)
+  and [tower relations](../../CatLib/OperatorAlgebra/VonNeumann/JonesTowerRelations.lean)
+  use concrete factors and conditional expectations. R808 constructs
+  [the Wenzl subfactors](../../CatLib/BraidGroup/Hecke/Wenzl/Subfactor.lean).
+* R8 includes [biautomaticity](../../CatLib/BraidGroup/Garside/Biautomatic.lean)
+  and [a time bound for the braid word problem](../../CatLib/BraidGroup/WordProgram.lean).
+  R780 identifies [the second highest-weight space](../../CatLib/BraidGroup/LawrenceKrammer/WeightTwo/TensorAction.lean)
+  of a Verma tensor power with the Lawrence–Krammer representation.
+* R725 includes [the Adams trace formula](../../CatLib/LieTheory/HighestWeight/AdamsTrace.lean).
+  R921 includes [flatness of the logarithmic form](../../CatLib/LieTheory/DrinfeldKohno/KZ.lean).
+* For R545–546 and R548–552 the [Habiro ring](../../CatLib/NumberTheory/Habiro/Basic.lean)
+  supplies [interpolation](../../CatLib/NumberTheory/Habiro/Interpolation.lean),
+  Taylor expansion and [specialization](../../CatLib/Models/SlTwo/Habiro.lean).
+  The surgery input is separate.
+* R1535–1537 include [graded commutativity](../../CatLib/HopfAlgebra/Cohomology/Algebra.lean)
+  with applications to [periodic resolutions](../../CatLib/HopfAlgebra/Cohomology/Periodic.lean)
+  and [Taft algebras](../../CatLib/HopfAlgebra/Cohomology/Taft.lean).

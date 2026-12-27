@@ -60,3 +60,11 @@ open CatLib
 #check CatLib.HeckeAlgebra.Wenzl.reducedTrace_faithful
 #check CatLib.HeckeAlgebra.Wenzl.existsUnique_simple
 #check CatLib.HeckeAlgebra.Wenzl.exists_restriction
+
+-- Automatic structures and a RAM algorithm for the word problem
+#check CatLib.ArtinBraid.isBiautomatic_braidGroup
+#check CatLib.ArtinBraid.word_problem_quadratic_time
+
+-- The second highest-weight space of the tensor power of a Verma module
+#check CatLib.LawrenceKrammer.WeightTwo.pairEquiv_intertwines
+#check CatLib.LawrenceKrammer.WeightTwo.faithful_tensor_action
