@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Bicategory.AdjunctionTransport
 public import CatLib.TensorCategory.Module.SeparableFunctor
 public import CatLib.TwoCategory.Gray.End
 /-
@@ -43,16 +44,6 @@ theorem nonempty_equivalence_trans {a b c : C} (e : Bicategory.Equivalence a b)
     (α_ _ _ _ ≪≫ whiskerLeftIso e'.inv ((α_ _ _ _).symm ≪≫ whiskerRightIso e.counit e'.hom
       ≪≫ λ_ e'.hom) ≪≫ e'.counit)⟩
 
-/-- An equivalence has adjoints. -/
-theorem hasAdjoints_of_isEquivalence {a b : B} {f : a ⟶ b} (h : Bicategory.IsEquivalence f) :
-    HasBothAdjoints f := by
-  obtain ⟨g, ⟨η⟩, ⟨ε⟩⟩ := h
-  let e := Bicategory.Equivalence.mkOfAdjointifyCounit η ε
-  let e' := Bicategory.Equivalence.mkOfAdjointifyCounit ε.symm η.symm
-  exact .ofAdjunctions (r := g) (l := g)
-    ⟨e.unit.hom, e.counit.hom, e.left_triangle_hom, e.right_triangle_hom⟩
-    ⟨e'.unit.hom, e'.counit.hom, e'.left_triangle_hom, e'.right_triangle_hom⟩
-
 variable (F : B ⥤ᵖ C) (he : ∀ a b, (F.mapFunctor a b).IsEquivalence)
 
 include he in
@@ -88,23 +79,6 @@ include he hs in
 theorem isEquivalence : F.IsEquivalence :=
   F.isEquivalence_of_essSurj_of_mapFunctor
     (fun c => let ⟨a, ⟨e⟩⟩ := hs c; ⟨a, e.hom, e.inv, ⟨e.unit⟩, ⟨e.counit⟩⟩) he
-
-include he hs in
-/-- One-morphisms have adjoints when those of the target do. -/
-theorem hasAdjoints_of_equivalence [∀ a b : B, IsIdempotentComplete (a ⟶ b)]
-    (hC : ∀ {x y : C} (g : x ⟶ y), HasBothAdjoints g) {a b : B} (f : a ⟶ b) : HasBothAdjoints f := by
-  have := he a b
-  have := he b a
-  obtain ⟨G, -, θ, θ', ⟨u⟩, ⟨c⟩⟩ := isEquivalence F he hs
-  obtain ⟨g₁, ⟨η₁⟩, ⟨ε₁⟩⟩ := (isEquivalence_app (.mkOfAdjointifyCounit u c) a).1
-  obtain ⟨g₂, ⟨η₂⟩, ⟨ε₂⟩⟩ := (isEquivalence_app (.mkOfAdjointifyCounit u c) b).1
-  have h₁ : HasBothAdjoints (θ.app a) := hasAdjoints_of_isEquivalence ⟨g₁, ⟨η₁⟩, ⟨ε₁⟩⟩
-  have h₂ : HasBothAdjoints g₂ := hasAdjoints_of_isEquivalence ⟨θ.app b, ⟨ε₂.symm⟩, ⟨η₂.symm⟩⟩
-  have h₃ : HasBothAdjoints ((F.comp G).map f) := (hC (F.map f)).map G
-  let i : f ≅ (θ.app a ≫ (F.comp G).map f) ≫ g₂ :=
-    (ρ_ f).symm ≪≫ whiskerLeftIso f η₂ ≪≫ (α_ _ _ _).symm ≪≫
-      whiskerRightIso (θ.naturality f) g₂
-  exact ((h₁.comp h₃).comp h₂).of_retract ⟨i.hom, i.inv, i.hom_inv_id⟩
 
 include he hs in
 /-- Separable monads split when those of the target do. -/
@@ -316,7 +290,7 @@ theorem isFiniteSemisimpleTwoCategory_of_equivalence (hC : IsFiniteSemisimpleTwo
   adjoints :=
     haveI : ∀ a b : B, IsIdempotentComplete (a ⟶ b) := fun a b =>
       (isFiniteSemisimple_hom_of_equivalence F he hC.isFiniteSemisimple a b).1.toIsIdempotentComplete
-    .of_forall fun f => hasAdjoints_of_equivalence F he hs hC.adjoints.both f
+    .of_forall fun f => HasBothAdjoints.of_map F he (hC.adjoints.both (F.map f))
   hasFiniteDirectSums :=
     haveI := hC.hasFiniteDirectSums
     hasFiniteDirectSums_of_equivalence F he hs k fun a b =>

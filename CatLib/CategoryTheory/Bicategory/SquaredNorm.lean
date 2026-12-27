@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Bicategory.AdjunctionTransport
 /-
 The squared norm of a 1-morphism does not depend on the adjoints chosen to compute it.
 -/

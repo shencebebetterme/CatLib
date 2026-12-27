@@ -55,49 +55,6 @@ theorem Adjunction.conjugateEquiv_counit (α : l₂ ⟶ l₁) :
 
 end Conjugate
 
-section Transport
-
-variable {f f' : c ⟶ d} {g : d ⟶ c}
-
-/-- An adjunction `f ⊣ g` carried along an isomorphism `e : f ≅ f'` of its left adjoint: the unit
-is followed by `e`, the counit is preceded by the inverse of `e`. -/
-def Adjunction.ofIsoLeft (adj : f ⊣ g) (e : f ≅ f') : f' ⊣ g where
-  unit := adj.unit ≫ e.hom ▷ g
-  counit := g ◁ e.inv ≫ adj.counit
-  left_triangle := by
-    calc
-      _ = 𝟙 _ ⊗≫ adj.unit ▷ f' ⊗≫ (e.hom ▷ (g ≫ f') ≫ f' ◁ g ◁ e.inv) ⊗≫
-            f' ◁ adj.counit ⊗≫ 𝟙 _ := by
-        dsimp only [leftZigzag]
-        bicategory
-      _ = 𝟙 _ ⊗≫ (adj.unit ▷ f' ≫ (f ≫ g) ◁ e.inv) ⊗≫
-            (e.hom ▷ (g ≫ f) ≫ f' ◁ adj.counit) ⊗≫ 𝟙 _ := by
-        rw [← whisker_exchange]
-        bicategory
-      _ = 𝟙 _ ⊗≫ 𝟙 c ◁ e.inv ⊗≫ leftZigzag adj.unit adj.counit ⊗≫ e.hom ▷ 𝟙 d ⊗≫ 𝟙 _ := by
-        rw [← whisker_exchange, ← whisker_exchange]
-        dsimp only [leftZigzag]
-        bicategory
-      _ = (λ_ f').hom ≫ (e.inv ≫ e.hom) ≫ (ρ_ f').inv := by
-        rw [adj.left_triangle]
-        bicategory
-      _ = _ := by
-        rw [Iso.inv_hom_id, Category.id_comp]
-  right_triangle := by
-    calc
-      _ = 𝟙 _ ⊗≫ g ◁ adj.unit ⊗≫ g ◁ (e.hom ≫ e.inv) ▷ g ⊗≫ adj.counit ▷ g ⊗≫ 𝟙 _ := by
-        dsimp only [rightZigzag]
-        bicategory
-      _ = 𝟙 _ ⊗≫ rightZigzag adj.unit adj.counit ⊗≫ 𝟙 _ := by
-        rw [Iso.hom_inv_id]
-        dsimp only [rightZigzag]
-        bicategory
-      _ = _ := by
-        rw [adj.right_triangle]
-        bicategory
-
-end Transport
-
 section Loops
 
 variable {f f' : c ⟶ d} {g g' : d ⟶ c} {h h' : c ⟶ d}

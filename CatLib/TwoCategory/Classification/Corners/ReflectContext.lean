@@ -7,8 +7,7 @@ public import CatLib.TensorCategory.CentralizerFunctor
 /-
 Weak equivalences of linear Gray categories reflect Morita contexts.
 -/
-public import CatLib.FusionCategory.BraidedDualizability.AdjointCorrector
-public import CatLib.HigherCategory.Cobordism.Values.AdjunctionReflect
+public import CatLib.CategoryTheory.Bicategory.AdjunctionTransport
 public import CatLib.TwoCategory.Classification.BaseChange.Multifusion
 public import CatLib.TwoCategory.Classification.BaseChange.Reach
 public import CatLib.TwoCategory.Classification.Centre.WeakEquivalence
@@ -20,8 +19,6 @@ public import CatLib.TwoCategory.WittInvertible
 
 ## Main results
 
-* `CatLib.HigherCategory.MultifusionClassification.hasAdjoints_of_map`: strict 2-functors that are
-  equivalences on 1-morphisms reflect adjoints.
 * `CatLib.HigherCategory.MultifusionClassification.InvertibleContext.of_isWeakEquivalence`: the source of
   a weak equivalence to a Morita context is a Morita context if its objects have duals.
 * `CatLib.HigherCategory.MultifusionClassification.InvertibleContext.of_isWeakEquivalence_source`: the
@@ -32,31 +29,11 @@ public import CatLib.TwoCategory.WittInvertible
 universe w u
 
 open CategoryTheory Bicategory CatLib.TwoCategory CatLib.TensorCategory Limits
-open BraidedDualizability.ThreeCells (nonempty_adjunction_of_iso_left
-  nonempty_adjunction_of_iso_right)
 open LinearGrayCat.Functor (IsWeakEquivalence)
 open CatLib.HigherCategory.MultifusionClassification (InvertibleContext)
 open CatLib.HigherCategory.MultifusionClassification.WittInvertible (detectedBy_of_generates generates_unit)
 
 namespace CatLib.HigherCategory.MultifusionClassification
-
-/-- Strict 2-functors that are equivalences on 1-morphisms reflect adjoints. -/
-theorem hasAdjoints_of_map {k : Type w} [Field k] {B C : LinearTwoCat.{w, u} k} {F : B → C}
-    (Φ : LinearTwoFun B C F) (hΦ : ∀ x y, (Φ.map x y).IsEquivalence) {x y : B} {f : x ⟶ y}
-    (hf : HasBothAdjoints ((Φ.map x y).obj f)) : HasBothAdjoints f := by
-  obtain ⟨⟨⟨g₁, a₁⟩⟩, ⟨⟨g₂, a₂⟩⟩⟩ := hf
-  have h (x y) : (Φ.toPseudofunctor.mapFunctor x y).IsEquivalence := hΦ x y
-  have := h x x
-  have := h x y
-  have := h y x
-  have := h y y
-  obtain ⟨b₁⟩ := nonempty_adjunction_of_iso_right a₁ ((Φ.map y x).objObjPreimageIso g₁).symm
-  obtain ⟨b₂⟩ := nonempty_adjunction_of_iso_left a₂ ((Φ.map y x).objObjPreimageIso g₂).symm
-  obtain ⟨c₁, -⟩ := CobordismGeneral.Values.exists_adjunction_of_map Φ.toPseudofunctor (f := f)
-    (g := (Φ.map y x).objPreimage g₁) b₁
-  obtain ⟨c₂, -⟩ := CobordismGeneral.Values.exists_adjunction_of_map Φ.toPseudofunctor
-    (f := (Φ.map y x).objPreimage g₂) (g := f) b₂
-  exact .ofAdjunctions c₁ c₂
 
 /-- The image of a 1-morphism under a strict 2-functor that is an equivalence on 1-morphisms is zero
 only if the 1-morphism is. -/
@@ -82,7 +59,7 @@ theorem InvertibleContext.of_isWeakEquivalence (hY : InvertibleContext k Y) (Φ 
     have : e.functor.Additive := h₁
     have : e.functor.Linear k := h₂
     exact isFiniteSemisimple_of_isEquivalence e.inverse (hY.isFiniteSemisimple _ _ _ _)
-  hasAdjoints {i j x y} f := hasAdjoints_of_map (Φ.functor.fn i j) (hΦ.isEquivalence i j)
+  hasAdjoints {i j x y} f := HasBothAdjoints.of_map (Φ.functor.fn i j).toPseudofunctor (hΦ.isEquivalence i j)
     (hY.hasAdjoints _)
   hasDuals := hX
   isFusion i := by

@@ -8,7 +8,7 @@ module
 -/
 public import CatLib.CategoryTheory.Bicategory.DirectSum.Adjoint
 public import CatLib.CategoryTheory.Bicategory.DirectSum.Inclusion
-public import CatLib.TwoCategory.Reduction.Adjoints
+public import CatLib.CategoryTheory.Bicategory.AdjunctionTransport
 
 @[expose] public section
 /-!
@@ -70,9 +70,9 @@ theorem hasAdjoints_of_incl {W : B} (g : S.pt ⟶ W) (h : ∀ j, HasBothAdjoints
   obtain ⟨r₂, e₂⟩ := exists_comp_iso_of_orthogonal S.π S.incl (fun j => ⟨S.unit j⟩) S.orth g₂
   exact .ofAdjunctions
     ((S.leftAdjunctionOfProjections r₁ fun j =>
-      adjOfIsoRight (Adjunction.ofIsLeftAdjoint _) (e₁ j).some.symm).ofIsoLeft (S.isoBiproduct g).symm)
-    (adjOfIsoRight (S.rightAdjunctionOfProjections r₂ fun j =>
-      (Adjunction.ofIsRightAdjoint _).ofIsoLeft (e₂ j).some.symm) (S.isoBiproduct g).symm)
+      (Adjunction.ofIsLeftAdjoint _).ofIsoRight (e₁ j).some.symm).ofIsoLeft (S.isoBiproduct g).symm)
+    ((S.rightAdjunctionOfProjections r₂ fun j =>
+      (Adjunction.ofIsRightAdjoint _).ofIsoLeft (e₂ j).some.symm).ofIsoRight (S.isoBiproduct g).symm)
 
 /-- **A 1-morphism between sums has adjoints if its components have them.** -/
 theorem hasAdjoints {I : Type} [Fintype I] {y : I → B} (T : FamilyDirectSum y) (g : S.pt ⟶ T.pt)

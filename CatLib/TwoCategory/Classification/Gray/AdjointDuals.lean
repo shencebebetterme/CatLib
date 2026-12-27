@@ -6,7 +6,7 @@ module
 /-
 Local properties of linear Gray categories whose objects are products through one object.
 -/
-public import CatLib.FusionCategory.BraidedDualizability.AdjointCorrector
+public import CatLib.CategoryTheory.Bicategory.AdjunctionTransport
 public import CatLib.TwoCategory.Classification.BaseChange.Multifusion
 public import CatLib.TwoCategory.Classification.Gray.Endomorphisms
 
@@ -33,8 +33,6 @@ universe w u
 
 open CategoryTheory Bicategory CatLib.TwoCategory
 open CatLib.HigherCategory.CoherentSections
-open BraidedDualizability.ThreeCells (nonempty_adjunction_of_iso_left
-  nonempty_adjunction_of_iso_right)
 
 namespace CatLib.HigherCategory.MultifusionClassification
 
@@ -45,12 +43,6 @@ variable {k : Type w} [Field k]
 section
 
 variable {B C : LinearTwoCat.{w, u} k} {a b : B}
-
-/-- Isomorphic 1-morphisms have the same adjoints. -/
-theorem hasAdjoints_of_iso {f g : a ⟶ b} (e : f ≅ g) (h : HasBothAdjoints f) : HasBothAdjoints g := by
-  obtain ⟨⟨⟨_, a₁⟩⟩, ⟨⟨_, a₂⟩⟩⟩ := h
-  exact .ofAdjunctions (nonempty_adjunction_of_iso_left a₁ e).some
-    (nonempty_adjunction_of_iso_right a₂ e).some
 
 /-- Equalities of objects have adjoints. -/
 theorem hasAdjoints_eqToHom (h : a = b) : HasBothAdjoints (eqToHom h) :=
@@ -68,7 +60,7 @@ theorem IsLocallyFinite.map {F : B → C} (Φ : LinearTwoFun B C F) [(Φ.map a b
     (h : IsLocallyFinite a b) : IsLocallyFinite (F a) (F b) := by
   obtain ⟨_, _⟩ := Φ.linear a b
   exact ⟨isFiniteSemisimple_of_isEquivalence (Φ.map a b) h.1, fun f =>
-    hasAdjoints_of_iso ((Φ.map a b).objObjPreimageIso f) ((h.2 _).map Φ.toPseudofunctor)⟩
+    HasBothAdjoints.of_iso ((Φ.map a b).objObjPreimageIso f) ((h.2 _).map Φ.toPseudofunctor)⟩
 
 end
 
@@ -164,7 +156,7 @@ theorem isLocallyFinite_iff_unit (h : IsAdjointPair x y) (w : D.hom j i) :
     inferInstanceAs (((D.right x).map w y ⋙ postcomp _ ev).Linear k)
   let E := (toPairing ev w).asEquivalence
   refine ⟨fun h₁ => ⟨isFiniteSemisimple_of_isEquivalence E.functor h₁.1, fun f =>
-    hasAdjoints_of_iso ((toPairing ev w).objObjPreimageIso f) (((h₁.2 _).map (D.right x).toPseudofunctor).comp he)⟩, fun h₁ =>
+    HasBothAdjoints.of_iso ((toPairing ev w).objObjPreimageIso f) (((h₁.2 _).map (D.right x).toPseudofunctor).comp he)⟩, fun h₁ =>
     ⟨isFiniteSemisimple_of_isEquivalence E.inverse h₁.1, fun f => ?_⟩⟩
   have e : Nonempty (((D.left y).map _ _).obj coev ≫
       eqToHom (D.tensor_assoc y x y).symm ≫ ((D.right y).map _ _).obj ev ≅
@@ -172,7 +164,7 @@ theorem isLocallyFinite_iff_unit (h : IsAdjointPair x y) (w : D.hom j i) :
     rw [← ArrowClasses.cls_eq_iff]
     simpa only [ArrowClasses.cls_comp, ArrowClasses.cls_eqToHom, one_mul, ArrowClasses.map_cls]
       using h.2
-  exact hasAdjoints_of_iso (unitIsoApp e.some f) (((hasAdjoints_eqToHom _).comp
+  exact HasBothAdjoints.of_iso (unitIsoApp e.some f) (((hasAdjoints_eqToHom _).comp
     ((hc.map (D.left w).toPseudofunctor).comp (hasAdjoints_eqToHom _))).comp
       (((h₁.2 _).map (D.right y).toPseudofunctor).comp (hasAdjoints_eqToHom _)))
 
