@@ -46,7 +46,7 @@ theorem _root_.CatLib.IsSlightlyDegenerate.exists_minimal_extension {C : Type u}
       HasTrivialMugerCenter M ∧ IsFaithfulExactLinear ℂ ι ∧ ι.Full ∧
         IsMinimalExtension ι ∧ IsFusionSubcategory ℂ ι.essImage ∧
         braidedCentralizer ι.essImage = (mugerCenter C).map ι ∧
-        IsBraidedEquivalent ℂ (braidedCentralizer ι.essImage).FullSubcategory (SuperVec ℂ).1 ∧
+        IsBraidedEquivalent ℂ (braidedCentralizer ι.essImage).FullSubcategory (SVec ℂ) ∧
         globalDim ℂ M = 2 * globalDim ℂ C := by
   have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := C)
   have := AdmitsMultitensor.monoidalLinear (k := ℂ) (C := C)

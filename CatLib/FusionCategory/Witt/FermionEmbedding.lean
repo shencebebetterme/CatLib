@@ -20,7 +20,6 @@ public import CatLib.TensorCategory.ProdBraided.Laws
 public import CatLib.TensorCategory.SignTwist
 public import CatLib.TensorCategory.SubcategoryCentralizer
 public import CatLib.Models.GradedVec.Scalar.SuperLine
-public import CatLib.TensorCategory.SuperVec
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 public import Mathlib.Algebra.CharP.CharAndCard
@@ -94,7 +93,7 @@ vector spaces whose image contains its centralizer. -/
 theorem exists_superVec_embedding {ψ : M} (hψ : Simple ψ) (hψ1 : IsEmpty (ψ ≅ 𝟙_ M))
     (hψψ : Nonempty (ψ ⊗ ψ ≅ 𝟙_ M)) (hβ : (β_ ψ ψ).hom = (-1 : k) • 𝟙 (ψ ⊗ ψ))
     (hc : ∀ Y : M, Simple Y → Centralizes Y ψ → Nonempty (Y ≅ 𝟙_ M) ∨ Nonempty (Y ≅ ψ)) :
-    ∃ (s : (SuperVec k).1 ⥤ M) (_ : s.Braided), s.Additive ∧ s.Linear k ∧ s.Full ∧ s.Faithful ∧
+    ∃ (s : (VecG.superVec k) ⥤ M) (_ : s.Braided), s.Additive ∧ s.Linear k ∧ s.Full ∧ s.Faithful ∧
       braidedCentralizer s.essImage ≤ s.essImage := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := M)
   classical
@@ -169,7 +168,7 @@ theorem exists_superVec_embedding {ψ : M} (hψ : Simple ψ) (hψ1 : IsEmpty (ψ
         exact ObjectProperty.hom_ext _ hβ
   obtain ⟨G, hGb, hGt, hGe⟩ := VecG.isBraidedEquivalent_of_diag_eq (MulEquiv.refl _)
     (ζ := VecG.sVecCocycle k) (ζ' := ζ) fun g => Units.ext (hdiag g)
-  let G' : (SuperVec k).1 ⥤ VecG k (AbelianThreeCocycle.associator ζ) := G
+  let G' : (VecG.superVec k) ⥤ VecG k (AbelianThreeCocycle.associator ζ) := G
   let hG' : G'.Braided := hGb
   have : G'.Additive := hGt.additive
   have : G'.Linear k := hGt.linear

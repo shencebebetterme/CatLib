@@ -137,7 +137,7 @@ noncomputable def superHom [A.embedding.IsEquivalence] [B.embedding.IsEquivalenc
 /-- A linear category with an equivalence from `sVect`, as a braided fusion category over
 `sVect`. -/
 noncomputable def superModel {C : Type u} [Category.{u} C] [Preadditive C] [Linear k C]
-    (J : (SuperVec k).1 ⥤ C) [J.Additive] [J.Linear k] [J.IsEquivalence] :
+    (J : (VecG.superVec k) ⥤ C) [J.Additive] [J.Linear k] [J.IsEquivalence] :
     SVectNondegenerate k where
   carrier := C
   monoidal := inferInstanceAs (MonoidalCategory (Monoidal.Transported J.asEquivalence))
@@ -145,7 +145,6 @@ noncomputable def superModel {C : Type u} [Category.{u} C] [Preadditive C] [Line
   isFusion := by
     have : J.asEquivalence.functor.Additive := inferInstanceAs J.Additive
     have : J.asEquivalence.functor.Linear k := inferInstanceAs (J.Linear k)
-    have : AdmitsFusion k (SuperVec k).1 := VecG.isFusion
     exact isFusion_transport k J.asEquivalence
   embedding := J
   braided := inferInstanceAs (Monoidal.equivalenceTransported J.asEquivalence).functor.Braided

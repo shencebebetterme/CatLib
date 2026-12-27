@@ -37,14 +37,14 @@ open MonoidalCategory (tensorHom)
 open CatLib.HigherCategory.MultifusionClassification (InvertibleContext)
 open Functor.LaxMonoidal (ε μ)
 
-variable {k : Type u} [Field k] {n : ℕ} {X : CentralCat.{u, u} k (Fin (n + 1)) (SuperVec k).1}
+variable {k : Type u} [Field k] {n : ℕ} {X : CentralCat.{u, u} k (Fin (n + 1)) (VecG.superVec k)}
   (hX : InvertibleContext k X)
 
 include hX
 
 /-- Isomorphisms of the values of two central functors at one object come from isomorphisms of the
 central functors. -/
-theorem exists_hom_of_iso (J : X.toGrayCat.CentralFunctor (SuperVec k).1) (o : Fin (n + 1))
+theorem exists_hom_of_iso (J : X.toGrayCat.CentralFunctor (VecG.superVec k)) (o : Fin (n + 1))
     (τ : J.fn o ≅ X.central.fn o) (hτ : NatTrans.IsMonoidal τ.hom) :
     ∃ Ψ : CentralCat.mk X.toGrayCat J ⟶ X, Ψ.functor = 𝟙 _ ∧
       ∀ e, cell (compatIso Ψ o e).hom = cell (τ.hom.app e) := by
@@ -53,11 +53,11 @@ theorem exists_hom_of_iso (J : X.toGrayCat.CentralFunctor (SuperVec k).1) (o : F
   have : ev.Full := ⟨fun ν => hX.exists_hom_app ν⟩
   have : ev.Faithful := ⟨fun h => hX.hom_eq_of_app h⟩
   let σ : J.lift ≅ X.central.lift := Functor.fullyFaithfulCancelRight ev τ
-  have hσ (e : (SuperVec k).1) : (σ.hom.app e).app o = τ.hom.app e :=
+  have hσ (e : (VecG.superVec k)) : (σ.hom.app e).app o = τ.hom.app e :=
     ev.map_preimage (X := J.lift.obj e) (Y := X.central.lift.obj e) (τ.hom.app e)
   have h₁ : ε J.lift ≫ σ.hom.app _ = ε X.central.lift :=
     hX.hom_eq_of_app ((congrArg (_ ≫ ·) (hσ _)).trans hτ.unit)
-  have h₂ (e e' : (SuperVec k).1) : μ J.lift e e' ≫ σ.hom.app _ =
+  have h₂ (e e' : (VecG.superVec k)) : μ J.lift e e' ≫ σ.hom.app _ =
       tensorHom (σ.hom.app e) (σ.hom.app e') ≫ μ X.central.lift e e' :=
     hX.hom_eq_of_app ((congrArg (_ ≫ ·) (hσ _)).trans ((hτ.tensor e e').trans
       (congrArg₂ (fun a b => tensorHom a b ≫ _) (hσ e).symm (hσ e').symm)))

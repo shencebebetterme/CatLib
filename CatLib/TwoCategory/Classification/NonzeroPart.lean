@@ -83,9 +83,9 @@ def nonzeroRelation : GrayRelation X.toCentralCat.toGrayCat (zeroGray.{u, u} k (
   two_interchange _ _ := trivial
 
 /-- The nonzero objects, as a relation that respects the central functors. -/
-def nonzero : Related.{u, u} k (Fin (n + 1)) (SuperVec k).1 where
+def nonzero : Related.{u, u} k (Fin (n + 1)) (VecG.superVec k) where
   left := X.toCentralCat
-  right := zeroCat k (Fin (n + 1)) (SuperVec k).1
+  right := zeroCat k (Fin (n + 1)) (VecG.superVec k)
   rel := X.nonzeroRelation
   one_fn _ _ := trivial
   two_fn _ _ _ _ := trivial
@@ -170,7 +170,7 @@ theorem cell_nonzero {i j : Fin (n + 1)} {a b a' b' : Y.nonzeroRelation.pairs i 
   exact congrArg GrayCategories.cell (eq_of_heq h₅)
 
 /-- Morphisms to the nonzero objects are equal if they are equal in the context. -/
-theorem nonzero_hom_ext {Z : CentralCat.{u, u} k (Fin (m + 1)) (SuperVec k).1}
+theorem nonzero_hom_ext {Z : CentralCat.{u, u} k (Fin (m + 1)) (VecG.superVec k)}
     {Θ Θ' : Z ⟶ CentralCat.reindex f Y.nonzero.cat} (h : Θ ≫ inclusion f Y = Θ' ≫ inclusion f Y) :
     Θ = Θ' :=
   hom_ext_of_faithful (inclusion f Y)

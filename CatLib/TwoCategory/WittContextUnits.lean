@@ -31,16 +31,16 @@ variable {k : Type w} [Field k]
 
 /-- Witt equivalences over `sVect` are not zero. -/
 theorem CentralCat.IsWittEquivalence.not_isZero {ι : Type}
-    {X : CentralCat.{w, u} k ι (SuperVec k).1} {i j : ι} {x : X.toGrayCat.hom i j}
+    {X : CentralCat.{w, u} k ι (VecG.superVec k)} {i j : ι} {x : X.toGrayCat.hom i j}
     (h : X.IsWittEquivalence x) : ¬ IsZero (𝟙 x) := by
   intro h0
   have hz (f : x ⟶ x) : IsZero f := (LinearTwoCat.isZero_comp_right f h0).of_iso (λ_ f).symm
   have := h.isWittEquivalenceOver.fullyFaithful.2
-  have h1 : 𝟙 (MonoidalCategoryStruct.tensorUnit (SuperVec k).1) = 0 :=
+  have h1 : 𝟙 (MonoidalCategoryStruct.tensorUnit (VecG.superVec k)) = 0 :=
     (X.central.fn j ⋙ X.toGrayCat.centralLeft x).map_injective
       ((Center.forget _).map_injective ((hz _).eq_of_src _ _))
   have he : Function.Bijective (algebraMap k (End (MonoidalCategoryStruct.tensorUnit
-    (SuperVec k).1))) := VecG.unit_end
+    (VecG.superVec k)))) := VecG.unit_end
   exact one_ne_zero (he.1 (((map_one _).trans (congrArg End.of h1)).trans (map_zero _).symm))
 
 namespace WittContext
@@ -61,7 +61,6 @@ theorem mugerCenter_eq (i : Fin (n + 1)) :
 /-- The endomorphisms of each unit are a fusion category. -/
 theorem isFusion (i : Fin (n + 1)) : AdmitsFusion k (X.1.toGrayCat.EndUnit i) := by
   obtain ⟨hB, ⟨_, _⟩, ⟨_, _⟩, -⟩ := isNondegenerateOver X i
-  have : AdmitsFusion k (SuperVec k).1 := VecG.isFusion
   exact isFusion_of_fullyFaithful k hB (X.1.central.fn i)
 
 /-- No morphism between two objects is zero. -/

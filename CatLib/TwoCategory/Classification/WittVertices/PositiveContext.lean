@@ -70,13 +70,13 @@ end Gray
 variable {k : Type u} [Field k] (A : SVectNondegenerate k)
 
 /-- The identification of the Müger centre of `A`, as positive words. -/
-noncomputable abbrev positiveEmbedding : (SuperVec k).1 ⥤ PositiveWord A.carrier :=
+noncomputable abbrev positiveEmbedding : (VecG.superVec k) ⥤ PositiveWord A.carrier :=
   A.embedding ⋙ single A.carrier
 
 instance single_isEquivalence : (single A.carrier).IsEquivalence :=
   inferInstanceAs (positiveEquiv A.carrier).inverse.IsEquivalence
 
-theorem mugerCenter_positiveEmbedding (e : (SuperVec k).1) :
+theorem mugerCenter_positiveEmbedding (e : (VecG.superVec k)) :
     mugerCenter (PositiveWord A.carrier) ((positiveEmbedding A).obj e) :=
   mugerCenter_map_of_essSurj (single A.carrier)
     ((congrFun A.essImage_embedding _).mp ⟨e, ⟨Iso.refl _⟩⟩)

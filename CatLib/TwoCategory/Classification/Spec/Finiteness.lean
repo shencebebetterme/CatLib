@@ -205,8 +205,7 @@ theorem nonempty_iso_of_evaluation (h : DominantBySimpleSubobjects π) {A : E} {
   have hE : ∀ X : E, ∃ Y : E, Nonempty (ExactPairing X Y) := fun X => by
     obtain ⟨_⟩ := AdmitsMultitensor.hasDuals (k := k) (C := E)
     exact ⟨Xᘁ, ⟨inferInstance⟩⟩
-  have hS : AdmitsFusion k (SuperVec k).1 := SuperVec.isFusion k
-  have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := (SuperVec k).1)
+  have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := (VecG.superVec k))
   have := x.left.linear.1
   have := y.left.linear.1
   let κ := x.hom ≫ Groupoid.inv y.hom
@@ -227,22 +226,21 @@ theorem finite_fibre (h : DominantBySimpleSubobjects π) (t : SuperFiberFunctor 
     Finite (Quotient (isIsomorphicSetoid
       (CostructuredArrow (SuperFiberFunctor.restrict (k := k) π) t))) := by
   have : ∀ X Y : F, Module.Finite k (X ⟶ Y) := AdmitsLocallyFinite.finite_hom
-  have hS : AdmitsFusion k (SuperVec k).1 := SuperVec.isFusion k
-  have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := (SuperVec k).1)
-  have : Simple (𝟙_ (SuperVec k).1) := AdmitsTensor.simple_unit k _
+  have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := (VecG.superVec k))
+  have : Simple (𝟙_ (VecG.superVec k)) := AdmitsTensor.simple_unit k _
   obtain ⟨A, _, _, e, he, he₁, he₂⟩ := exists_unit_algebra k π
   -- the character of a point of the fibre
   let χ (x : CostructuredArrow (SuperFiberFunctor.restrict (k := k) π) t) :
-      t.functor.obj A ⟶ 𝟙_ (SuperVec k).1 :=
+      t.functor.obj A ⟶ 𝟙_ (VecG.superVec k) :=
     x.hom.iso.inv.app A ≫ x.left.functor.map e ≫ Functor.OplaxMonoidal.η x.left.functor
-  have hχ (x) : η[t.functor.obj A] ≫ χ x = 𝟙 (𝟙_ (SuperVec k).1) ∧
-      μ[t.functor.obj A] ≫ χ x = (χ x ⊗ₘ χ x) ≫ (λ_ (𝟙_ (SuperVec k).1)).hom :=
+  have hχ (x) : η[t.functor.obj A] ≫ χ x = 𝟙 (𝟙_ (VecG.superVec k)) ∧
+      μ[t.functor.obj A] ≫ χ x = (χ x ⊗ₘ χ x) ≫ (λ_ (𝟙_ (VecG.superVec k))).hom :=
     isCharacter_evaluation he₁ he₂ (Groupoid.inv x.hom).iso.hom (Groupoid.inv x.hom).isMonoidal rfl
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (SuperVec k).fst)
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (VecG.superVec k))
   have := (finite_character k (t.functor.obj A)).to_subtype
-  refine Finite.of_injective (fun q => (⟨χ q.out, hχ _⟩ : {χ : t.functor.obj A ⟶ 𝟙_ (SuperVec k).1 |
-    η[t.functor.obj A] ≫ χ = 𝟙 (𝟙_ (SuperVec k).1) ∧
-      μ[t.functor.obj A] ≫ χ = (χ ⊗ₘ χ) ≫ (λ_ (𝟙_ (SuperVec k).1)).hom})) fun q r hqr => ?_
+  refine Finite.of_injective (fun q => (⟨χ q.out, hχ _⟩ : {χ : t.functor.obj A ⟶ 𝟙_ (VecG.superVec k) |
+    η[t.functor.obj A] ≫ χ = 𝟙 (𝟙_ (VecG.superVec k)) ∧
+      μ[t.functor.obj A] ≫ χ = (χ ⊗ₘ χ) ≫ (λ_ (𝟙_ (VecG.superVec k))).hom})) fun q r hqr => ?_
   rw [← q.out_eq, ← r.out_eq]
   exact Quotient.sound (nonempty_iso_of_evaluation k π h he (congrArg Subtype.val hqr))
 

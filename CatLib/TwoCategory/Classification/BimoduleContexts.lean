@@ -39,7 +39,7 @@ variable (k : Type u) [Field k]
 /-- A context of invertible bimodules over super vector spaces, on `n + 1` objects. -/
 structure BimoduleContext (n : ℕ) where
   /-- The linear Gray category with its central functor. -/
-  toCentralCat : CentralCat.{u, u} k (Fin (n + 1)) (SuperVec k).1
+  toCentralCat : CentralCat.{u, u} k (Fin (n + 1)) (VecG.superVec k)
   /-- Its bimodules are invertible. -/
   isInvertible : InvertibleContext k toCentralCat
 

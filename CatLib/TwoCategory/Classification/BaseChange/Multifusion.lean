@@ -110,7 +110,7 @@ theorem IsDenseEmbedding.isMultifusion {k : Type u} [Field k] [IsAlgClosed k] [C
 
 variable {k : Type u} [Field k] {E : Type (u + 1)} [Category.{u} E] [Preadditive E] [Linear k E]
   [MonoidalCategory E] [SymmetricCategory E] {t : SuperFiberFunctor k E}
-  {X : CentralCat.{u, u} k (Fin 1) E} {Y : CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+  {X : CentralCat.{u, u} k (Fin 1) E} {Y : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
 
 /-- **A base change of a multifusion 2-category to super vector spaces is multifusion** if
 idempotents split, separable monads on values split, and every object is a retract of a value. -/

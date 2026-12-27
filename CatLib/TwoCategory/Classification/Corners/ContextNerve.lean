@@ -55,15 +55,15 @@ variable [CharZero k] {n : ℕ}
 
 /-- The multifusion 2-categories with projections as linear Gray monoids with projections. -/
 def forget : SplitMultifusion k n ⥤ ObjectProperty.FullSubcategory
-    (C := Framed.{u, u} k (Fin (n + 1)) (SuperVec k).1) Framed.IsSplit where
+    (C := Framed.{u, u} k (Fin (n + 1)) (VecG.superVec k)) Framed.IsSplit where
   obj X := ⟨X.toFramed, X.isSplit⟩
   map Φ := ObjectProperty.homMk Φ.1
 
 /-- **A multifusion 2-category is weakly equivalent to that of its context.** -/
 theorem zigzag_context_ofContext {S : Submonoid (Function.End (Fin (n + 1)))} (hS : IsRegular S)
-    {K : CentralCat.{u, u} k (Fin 1) (SuperVec k).1 ⥤ CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+    {K : CentralCat.{u, u} k (Fin 1) (VecG.superVec k) ⥤ CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
     {η : 𝟭 _ ⟶ K} (hη : IsCompletion η) : Zigzag (context ⋙ ofContext hS hη) (𝟭 _) := by
-  obtain ⟨R, p, q, hR⟩ := exists_homogeneous.{u, u} (k := k) (E := (SuperVec k).1) hS
+  obtain ⟨R, p, q, hR⟩ := exists_homogeneous.{u, u} (k := k) (E := (VecG.superVec k)) hS
   have hR' (X : SplitMultifusion k n) := hR (forget.obj X)
   have hX (X : SplitMultifusion k n) := X.isSplit.isMultifusion.isPremultifusion
   have h₁ (X : SplitMultifusion k n) : ((Framed.extend K η).obj X.toFramed).IsSplit :=
@@ -109,7 +109,7 @@ as contexts.** -/
 theorem isWeakEquivalence_nerveMap_context :
     HigherCat.IsWeakEquivalence (nerveMap (context (k := k) (n := n))) := by
   obtain ⟨S, hS⟩ := exists_isRegular n
-  obtain ⟨K, η, -, hη⟩ := exists_multifusion_completion k (SuperVec k).1
+  obtain ⟨K, η, -, hη⟩ := exists_multifusion_completion k (VecG.superVec k)
   exact isWeakEquivalence_nerveMap_of_zigzag context (ofContext hS hη)
     (zigzag_context_ofContext hS hη) (zigzag_ofContext_context hS hη)
 

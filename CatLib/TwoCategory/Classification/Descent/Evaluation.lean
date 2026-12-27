@@ -62,9 +62,9 @@ open MonoidalCategory
 
 /-- The odd line has parity `-1`. -/
 theorem parity_fermionLine (k : Type w) [Field k] :
-    (parity k).toIdInvolution.app (SuperVec.fermionLine k) =
-      (-1 : k) • 𝟙 (SuperVec.fermionLine k) :=
-  (EmergentFermions.parityMap_odd k).trans (neg_one_smul k _).symm
+    (parity k).toIdInvolution.app (VecG.fermionLine k) =
+      (-1 : k) • 𝟙 (VecG.fermionLine k) :=
+  (VecG.parityMap_odd k).trans (neg_one_smul k _).symm
 
 variable {k : Type u} [Field k] {E : Type (u + 1)} [Category.{u} E] [Preadditive E] [Linear k E]
   [MonoidalCategory E] [SymmetricCategory E] (P : FreeModel k E) (D : P.Obj ⥤ SuperMultifusion k)
@@ -88,12 +88,12 @@ variable [Finite (ConnectedComponents P.Obj)] [Finite (ConnectedComponents (Orbi
 /-- The 1-morphisms between values of coherent sections are summands of multiples. -/
 theorem exists_retract_orbitValue
     (h : (orbitValue P D hD p).functor.obj 0 0 x ⟶ (orbitValue P D hD p).functor.obj 0 0 y) :
-    ∃ (f : x ⟶ y) (s : (SuperVec k).1),
+    ∃ (f : x ⟶ y) (s : (VecG.superVec k)),
       Nonempty (Retract h ((((orbitValue P D hD p).functor.fn 0 0).map x y).obj f ≫
         (centralAct ((superFamily P D).obj p)
           ((orbitValue P D hD p).functor.obj 0 0 y)).obj s)) := by
-  let π := SuperVec.fermionLine k
-  obtain ⟨ν⟩ := SuperVec.nonempty_fermionLine_tensor_iso_unit k
+  let π := VecG.fermionLine k
+  obtain ⟨ν⟩ := VecG.nonempty_fermionLine_tensor_iso_unit k
   let N := (centralAct (superSections P D) (upstairs P D hD y)).obj π
   have hN : orbitTurn P D hD N = (-1 : k) • 𝟙 N := by
     refine (orbitTurn_act P D hD π).trans ((congrArg _ (parity_fermionLine k)).trans ?_)
@@ -109,8 +109,8 @@ theorem exists_retract_orbitValue
   have hB : HasFiniteBiproducts (x ⟶ y) := Section.hasFiniteBiproducts _ _ _ fun p =>
     ((hF p).isFiniteSemisimple _ _).1.toHasFiniteBiproducts
   have : HasBinaryBiproducts (x ⟶ y) := hasBinaryBiproducts_of_finite_biproducts _
-  have : HasFiniteBiproducts (SuperVec k).1 := VecG.instHasFiniteBiproducts
-  have : HasBinaryBiproducts (SuperVec k).1 := hasBinaryBiproducts_of_finite_biproducts _
+  have : HasFiniteBiproducts (VecG.superVec k) := VecG.instHasFiniteBiproducts
+  have : HasBinaryBiproducts (VecG.superVec k) := hasBinaryBiproducts_of_finite_biproducts _
   let V := ((orbitValue P D hD p).functor.fn 0 0).map x y
   let Y := (superFamily P D).obj p
   let J := centralAct Y ((orbitValue P D hD p).functor.obj 0 0 y)

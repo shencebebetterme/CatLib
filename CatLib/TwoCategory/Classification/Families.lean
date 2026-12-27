@@ -39,7 +39,7 @@ variable (k : Type u) [Field k]
 /-! ### Multifusion 2-categories with centre `sVect` -/
 
 /-- Multifusion 2-categories whose central endomorphisms are identified with `sVect`. -/
-abbrev SuperMultifusion : Type (u + 1) := Centred k (SuperVec k).1
+abbrev SuperMultifusion : Type (u + 1) := Centred k (VecG.superVec k)
 
 namespace SuperMultifusion
 

@@ -43,7 +43,7 @@ open RelativeProduct
 
 variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] {E : Type (u + 1)} [Category.{u} E]
   [Preadditive E] [Linear k E] [MonoidalCategory E] [SymmetricCategory E] [AdmitsMultifusion k E]
-  {P : FreeModel k E} {V : P.Obj ⥤ CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+  {P : FreeModel k E} {V : P.Obj ⥤ CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
   (hV : ∀ p, IsDelooping (V.obj p))
   (hP : ∀ p, V.map (P.parity.app p) = (CentralCat.twist (parity k)).app (V.obj p))
 

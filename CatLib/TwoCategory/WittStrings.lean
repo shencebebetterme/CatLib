@@ -41,7 +41,7 @@ theorem CatLib.HigherCategory.MultifusionClassification.InvertibleContext.isWitt
 
 /-- A context of invertible bimodules without zero morphisms, as a Witt context. -/
 abbrev CatLib.HigherCategory.MultifusionClassification.InvertibleContext.toWittContext {k : Type w} [Field k] {n : ℕ}
-    {X : CatLib.TwoCategory.CentralCat.{w, u} k (Fin (n + 1)) (SuperVec k).1} (h : InvertibleContext k X)
+    {X : CatLib.TwoCategory.CentralCat.{w, u} k (Fin (n + 1)) (VecG.superVec k)} (h : InvertibleContext k X)
     (h0 : ∀ {i j : Fin (n + 1)} (x : X.toGrayCat.hom i j), ¬ Limits.IsZero (𝟙 x)) :
     CatLib.TwoCategory.WittContext.{w, u} k n :=
   ⟨X, WittInvertible.generates_unit h, fun i j => ⟨⟨(h.exists_not_isZero i j).choose⟩, fun x y =>

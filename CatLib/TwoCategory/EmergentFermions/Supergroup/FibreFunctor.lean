@@ -102,20 +102,25 @@ variable (k) in
 /-- **The underlying spaces of super vector spaces** are finite-dimensional, the linear maps between
 them that commute with the parities come from unique morphisms, and the super fibre functors of the
 representations of finite groups preserve the underlying spaces and the parities. -/
-theorem exists_superSpace : ∃ (W : (SuperVec k).1 ⥤ ModuleCat.{u} k) (_ : W.Monoidal), W.Faithful ∧
+theorem exists_superSpace : ∃ (W : (VecG.superVec k) ⥤ ModuleCat.{u} k) (_ : W.Monoidal), W.Faithful ∧
     (∀ X, Module.Finite k (W.obj X)) ∧
-    (∀ {X Y : (SuperVec k).1} (f : W.obj X ⟶ W.obj Y),
+    (∀ {X Y : (VecG.superVec k)} (f : W.obj X ⟶ W.obj Y),
       W.map ((CatLib.TwoCategory.parity k).toIdInvolution.app X) ≫ f =
         f ≫ W.map ((CatLib.TwoCategory.parity k).toIdInvolution.app Y) → ∃ g, W.map g = f) ∧
     ∀ {G : Type u} [Group G] [Finite G] {u : G} {hu : u ∈ Subgroup.center G} (_ : u * u = 1)
-      (F : FDRep k G ⥤ (SuperVec k).1) [F.Monoidal] [F.Additive] [F.Linear k]
+      (F : FDRep k G ⥤ (VecG.superVec k)) [F.Monoidal] [F.Additive] [F.Linear k]
       (_ : ∀ X Y, μ F X Y ≫ F.map (FDRep.superBraiding u hu X Y) =
         (β_ (F.obj X) (F.obj Y)).hom ≫ μ F Y X),
       (∀ X, F.map (FDRep.parity u hu X) = (CatLib.TwoCategory.parity k).toIdInvolution.app (F.obj X)) ∧
         ∃ κ : F ⋙ W ≅ space k G, NatTrans.IsMonoidal κ.hom := by
-  obtain ⟨H, _, _, v, hv, hv2, -, hH, e, _, _, he, hπ⟩ := exists_superVec_equivalence k
-  have : e.symm.functor.Additive := Functor.additive_of_preserves_binary_products _
-  have : e.functor.Additive := inferInstanceAs e.symm.inverse.Additive
+  let H := SuperVectorSpaces.ParityGroup.{u}
+  let v : H := SuperVectorSpaces.generator
+  have hv : v ∈ Subgroup.center H := Subgroup.mem_center_iff.mpr fun _ => mul_comm _ _
+  have hv2 : v * v = 1 := SuperVectorSpaces.generator_sq
+  have hH : ∀ h : H, h = 1 ∨ h = v := SuperVectorSpaces.eq_one_or_generator
+  let e : VecG.superVec k ≌ FDRep k H := (VecG.sVecEquivalence k).equiv
+  obtain ⟨hMon, _, he, hπ⟩ := superVec_equivalence k
+  have : e.functor.Additive := (VecG.sVecEquivalence k).additive
   refine ⟨e.functor ⋙ space k H, inferInstance, inferInstance,
     fun X => (e.functor.obj X).V.property, fun {X Y} f hf => ?_,
     fun {G _ _ u hu} hu2 F _ _ _ hF => ?_⟩
@@ -125,7 +130,7 @@ theorem exists_superSpace : ∃ (W : (SuperVec k).1 ⥤ ModuleCat.{u} k) (_ : W.
           obtain rfl | rfl := hH h
           · rw [map_one, map_one]
             exact (Category.id_comp f).trans (Category.comp_id f).symm
-          · have h1 (Z : (SuperVec k).1) := congrArg (space k H).map (hπ Z)
+          · have h1 (Z : (VecG.superVec k)) := congrArg (space k H).map (hπ Z)
             exact ((congrArg (· ≫ f) (h1 X)).symm.trans hf).trans (congrArg (f ≫ ·) (h1 Y))) }
     exact ⟨e.functor.preimage g, congrArg (space k H).map (e.functor.map_preimage g)⟩
   · have h1 (X Y) : μ (F ⋙ e.functor) X Y ≫ (F ⋙ e.functor).map (FDRep.superBraiding u hu X Y) =
@@ -166,7 +171,7 @@ theorem exists_monoidal_iso_of_whiskerRight {A B C : Type*} [Category* A] [Monoi
 
 /-- **Super fibre functors of the representations of a group** are isomorphic. -/
 theorem exists_monoidal_iso_of_superBraiding {u : G} {hu : u ∈ Subgroup.center G}
-    (hu2 : u * u = 1) (F F' : FDRep k G ⥤ (SuperVec k).1) [F.Monoidal] [F.Additive] [F.Linear k]
+    (hu2 : u * u = 1) (F F' : FDRep k G ⥤ (VecG.superVec k)) [F.Monoidal] [F.Additive] [F.Linear k]
     [F'.Monoidal] [F'.Additive] [F'.Linear k]
     (hF : ∀ X Y, μ F X Y ≫ F.map (FDRep.superBraiding u hu X Y) =
       (β_ (F.obj X) (F.obj Y)).hom ≫ μ F Y X)

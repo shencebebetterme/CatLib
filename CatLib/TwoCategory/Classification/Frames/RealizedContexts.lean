@@ -40,7 +40,7 @@ variable {k : Type u} [Field k]
 
 /-- Morita contexts do not depend on the names of their objects. -/
 theorem InvertibleContext.of_reindex_id {n : ℕ}
-    {X : CentralCat.{u, u} k (Fin (n + 1)) (SuperVec k).1}
+    {X : CentralCat.{u, u} k (Fin (n + 1)) (VecG.superVec k)}
     (h : InvertibleContext k (X.reindex fun i => i)) : InvertibleContext k X := h
 
 /-- The free left modules at the elements of an algebroid give it back. -/
@@ -104,7 +104,7 @@ theorem Algebroid.IsRealized.isInvertible {z : BimoduleContext k 0} {G : Type u}
 
 /-- The linear Gray category of words over the trivial algebroid and some others. -/
 abbrev pointedCat {n : ℕ} {z : BimoduleContext k 0} (m : Fin n → RealizedAlgebroid z) :
-    CentralCat.{u, u} k (Fin (n + 1)) (SuperVec k).1 :=
+    CentralCat.{u, u} k (Fin (n + 1)) (VecG.superVec k) :=
   wordCentralCat (A := fun i => (pointed m i).toAlgebroid)
     (fun i => (pointed m i).isRealized.isCoherent) (fun i => (pointed m i).nonempty)
     (fun i => (pointed m i).isRealized.exists_retract) z.toCentralCat.central

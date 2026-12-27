@@ -3,11 +3,9 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.SuperVec
 public import CatLib.Models.GradedVec.Scalar.SVecBridge
 public import CatLib.FusionCategory.ModularExtension.Laws
 public import CatLib.CategoryTheory.Semisimple.Abelian.FullSubcategory
-public import CatLib.Models.GradedVec.Scalar.SimpleFamily
 public import CatLib.Models.GradedVec.Scalar.SuperLine
 public import CatLib.FusionCategory.SuperWitt.Basic
 
@@ -31,15 +29,14 @@ simple transparent object whose self-braiding is `-𝟙`, with `δ ⊗ δ ≅ �
 isomorphic to the unit object.  It is the object of the Müger centre that corresponds to the
 odd line, and every simple transparent object is isomorphic to the unit object or to `δ`. -/
 theorem IsBraidedEquivalent.exists_simple_fermion
-    (h : IsBraidedEquivalent k (mugerCenter C).FullSubcategory (SuperVec k).1) :
+    (h : IsBraidedEquivalent k (mugerCenter C).FullSubcategory (VecG.superVec k)) :
     ∃ δ : C, mugerCenter C δ ∧ Simple δ ∧ (β_ δ δ).hom = -𝟙 (δ ⊗ δ) ∧
       Nonempty (δ ⊗ δ ≅ 𝟙_ C) ∧ ¬ Nonempty (δ ≅ 𝟙_ C) ∧
       ∀ X : C, mugerCenter C X → Simple X → Nonempty (X ≅ 𝟙_ C) ∨ Nonempty (X ≅ δ) := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   obtain ⟨F, _, ⟨_, _, _, _, _⟩, _⟩ := h
   have : MonoidalPreadditive C := AdmitsMultitensor.monoidalPreadditive k
-  let f : VecG k (AbelianThreeCocycle.associator (VecG.sVecCocycle k)) :=
-    VecG.single k _ (Multiplicative.ofAdd 1)
+  let f := VecG.fermionLine k
   let X' : (mugerCenter C).FullSubcategory := F.objPreimage f
   let e : F.obj X' ≅ f := F.objObjPreimageIso f
   have h1 : (β_ (F.obj X') (F.obj X')).hom = -𝟙 _ :=
@@ -54,9 +51,7 @@ theorem IsBraidedEquivalent.exists_simple_fermion
   · have h3 := congrArg (mugerCenter C).ι.map h2
     rw [Functor.map_neg, CategoryTheory.Functor.map_id] at h3
     exact h3
-  · obtain ⟨t⟩ := VecG.nonempty_single_tensor_single_iso (k := k)
-      (ω := AbelianThreeCocycle.associator (VecG.sVecCocycle k)) (Multiplicative.ofAdd 1)
-      (Multiplicative.ofAdd 1)
+  · obtain ⟨t⟩ := VecG.nonempty_fermionLine_tensor_iso_unit k
     let i : F.obj (X' ⊗ X') ≅ F.obj (𝟙_ _) :=
       (Functor.Monoidal.μIso F X' X').symm ≪≫ (e ⊗ᵢ e) ≪≫ t ≪≫ Functor.Monoidal.εIso F
     exact ⟨(mugerCenter C).ι.mapIso (F.preimageIso i)⟩
@@ -70,10 +65,8 @@ theorem IsBraidedEquivalent.exists_simple_fermion
     let Y : (mugerCenter C).FullSubcategory := ⟨X, hX⟩
     have hY : Simple Y :=
       (SemisimpleAbelian.simple_fullSubcategory_iff k (mugerCenter C) Y).2 hXs
-    obtain ⟨g, ⟨φ⟩, -⟩ := VecG.existsUnique_iso_single_of_simple _ (F.obj Y) (simple_obj F Y)
-    have hg : ∀ g : Multiplicative (ZMod 2), g = 1 ∨ g = Multiplicative.ofAdd (1 : ZMod 2) := by
-      decide
-    rcases hg g with rfl | rfl
+    have : Simple (F.obj Y) := simple_obj F Y
+    rcases VecG.iso_unit_or_fermionLine_of_simple (F.obj Y) with ⟨⟨φ⟩⟩ | ⟨⟨φ⟩⟩
     · exact Or.inl ⟨(mugerCenter C).ι.mapIso (F.preimageIso (φ ≪≫ Functor.Monoidal.εIso F))⟩
     · exact Or.inr ⟨(mugerCenter C).ι.mapIso (F.preimageIso (φ ≪≫ e.symm))⟩
 
@@ -83,20 +76,20 @@ end CatLib.TensorCategory
 
 namespace CatLib.IsSlightlyDegenerate
 open CategoryTheory MonoidalCategory TensorCategory
-variable {C : Type*} [Category* C] [Preadditive C] [Linear ℂ C]
+variable {k : Type*} [Field k] [CharZero k] {C : Type*} [Category* C] [Preadditive C] [Linear k C]
     [MonoidalCategory C] [BraidedCategory C]
 
-/-- The matrix formulation in the complex case follows by identifying the action
+/-- The matrix formulation in characteristic zero follows by identifying the action
 of the parity generator on homogeneous coordinates. -/
 theorem iff_matrix :
-    IsSlightlyDegenerate ℂ C ↔
-      IsBraidedEquivalent ℂ (mugerCenter C).FullSubcategory (SuperVec ℂ).1 := by
+    IsSlightlyDegenerate k C ↔
+      IsBraidedEquivalent k (mugerCenter C).FullSubcategory (VecG.superVec k) := by
   rw [SuperCenter.slightlyDegenerate_iff]
-  exact ⟨fun h => h.trans VecG.isBraidedEquivalent_sVec.symm,
+  exact ⟨fun h => h.trans (VecG.isBraidedEquivalent_sVec (k := k)).symm,
     fun h => h.trans VecG.isBraidedEquivalent_sVec⟩
 
 /-- The odd line generates the transparent simples together with the tensor unit. -/
-theorem exists_simple_fermion [AdmitsFusion ℂ C] (h : IsSlightlyDegenerate ℂ C) :
+theorem exists_simple_fermion [AdmitsFusion k C] (h : IsSlightlyDegenerate k C) :
     ∃ δ : C, mugerCenter C δ ∧ Simple δ ∧ (β_ δ δ).hom = -𝟙 (δ ⊗ δ) ∧
       Nonempty (δ ⊗ δ ≅ 𝟙_ C) ∧ ¬ Nonempty (δ ≅ 𝟙_ C) ∧
       ∀ X : C, mugerCenter C X → Simple X → Nonempty (X ≅ 𝟙_ C) ∨ Nonempty (X ≅ δ) :=

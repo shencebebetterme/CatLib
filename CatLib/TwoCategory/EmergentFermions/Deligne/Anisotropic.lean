@@ -54,7 +54,7 @@ theorem isSuperFibre_fgModuleCat :
 spaces.** -/
 theorem forall_iso_unit_or_isBraidedEquivalent (hsym : ∀ X Y : S, Centralizes X Y)
     (hA : ∀ (B : S) [MonObj B], IsConnectedEtaleAlgebraObject k B → Nonempty (B ≅ 𝟙_ S)) :
-    (∀ X : S, Simple X → Nonempty (X ≅ 𝟙_ S)) ∨ IsBraidedEquivalent k (SuperVec k).1 S := by
+    (∀ X : S, Simple X → Nonempty (X ≅ 𝟙_ S)) ∨ IsBraidedEquivalent k (VecG.superVec k) S := by
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := S)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := S)
   by_cases h1 : ∀ X : S, Simple X → Nonempty (X ≅ 𝟙_ S)
@@ -114,7 +114,7 @@ theorem exists_isSuperFibre_of_anisotropic (hsym : ∀ X Y : S, Centralizes X Y)
     obtain ⟨V, _, π, hV, hπ⟩ := exists_superVec_fibre k
     obtain ⟨θ, hθ, hVθ⟩ := hV.comp F fun X => F.map_surjective _
     refine ⟨F ⋙ V, inferInstance, θ, hVθ, fun X hX hX1 => F.map_injective ((hθ X).trans ?_)⟩
-    obtain ⟨J, _, p₀, i₀, p₁, i₁, hd⟩ := (SuperVec.pointData k).decomp (F.obj X)
+    obtain ⟨J, _, p₀, i₀, p₁, i₁, hd⟩ := (VecG.zmodTwoPointData k (AbelianThreeCocycle.associator (VecG.sVecCocycle k))).decomp (F.obj X)
     have := AdmitsLocallyFinite.hasKernels k S
     have : Simple (𝟙_ S) := AdmitsTensor.simple_unit k S
     -- the maps to the unit object are zero, and the parity of the odd line is `-1`

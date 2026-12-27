@@ -118,7 +118,7 @@ theorem hom_ext_of_faithful {k : Type w} [Field k] {ι : Type} {E : Type u₁} [
 /-- A strict functor out of a Morita context is an equivalence on 1-morphisms if it is one on the
 endomorphisms of one object. -/
 theorem isEquivalence_map_of_corner {k : Type u} [Field k] {n : ℕ}
-    {X : CentralCat.{u, u} k (Fin (n + 1)) (SuperVec k).1} (hX : InvertibleContext k X) {ι : Type}
+    {X : CentralCat.{u, u} k (Fin (n + 1)) (VecG.superVec k)} (hX : InvertibleContext k X) {ι : Type}
     {D : LinearGrayCat.{u, u} k ι} {F : Fin (n + 1) → ι}
     (Φ : LinearGrayCat.Functor X.toGrayCat D F) (o : Fin (n + 1))
     (h : ∀ r s : X.toGrayCat.hom o o, ((Φ.fn o o).map r s).IsEquivalence) (i j : Fin (n + 1))

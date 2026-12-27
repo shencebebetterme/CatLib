@@ -132,8 +132,8 @@ See more: dhjnppry-classification-fusion-2 p.55
 See more: dhjnppry-classification-fusion-2 p.31
 Convention: for the fibre of `Z_2` a simplicial category with that realisation (cited, not proved): the Čech nerve of `[-]` from `BMF1C^ndeg(sVect)` (p.9), onto components; semistrict, 2-morphisms invertible or not, up to sums and condensations, no zero objects; `x ⊗ y` is `y`, then `x`; any field; level `n` has `n + 1` braided categories with all Witt equivalences between them, and weak equivalences (functors that are equivalences on the braided categories); a path from `B 0` to `B 1` is a Witt equivalence, up to Morita equivalence; categories stand for their 2-categories of modules. -/
 def WittContext : SimplicialCat.{max 1 u, max (u + 1) w} where
-  obj n := .of <| InducedWideCategory (CentralCat.{w, u} k (Fin (n.unop.len + 1)) (SuperVec k).1)
-    (fun X : {X : CentralCat.{w, u} k (Fin (n.unop.len + 1)) (SuperVec k).1 //
+  obj n := .of <| InducedWideCategory (CentralCat.{w, u} k (Fin (n.unop.len + 1)) (VecG.superVec k))
+    (fun X : {X : CentralCat.{w, u} k (Fin (n.unop.len + 1)) (VecG.superVec k) //
       (∀ i, (X.toGrayCat.hom i i).Generates fun _ : PUnit.{1} => X.toGrayCat.unit i) ∧
       (∀ i j, Nonempty (X.toGrayCat.hom i j) ∧ ∀ x y : X.toGrayCat.hom i j,
         X.IsWittEquivalence x ∧ Linear.IsFiniteSemisimple k (x ⟶ y) ∧
@@ -156,7 +156,7 @@ variable {k} {m n : ℕ}
 
 /-- The linear Gray category of a simplex, with its central functor from super vector spaces. -/
 abbrev toCentralCat (X : WittContext.{w, u} k n) :
-    CentralCat.{w, u} k (Fin (n + 1)) (SuperVec k).1 := X.1
+    CentralCat.{w, u} k (Fin (n + 1)) (VecG.superVec k) := X.1
 
 /-- Restriction along any map of sets of objects. -/
 def reindex (f : Fin (m + 1) → Fin (n + 1)) : WittContext.{w, u} k n ⥤ WittContext.{w, u} k m where

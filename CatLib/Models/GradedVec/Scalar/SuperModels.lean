@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.Models.SuperVectorSpaces.ParityGroup
 /-
 Graded vector spaces in the matrix model: braidings given by signs, and super vector spaces,
 the toric code and the three fermion category as pointed braided categories.
@@ -101,6 +102,40 @@ theorem sVecCocycle_pairing (a b : Multiplicative (ZMod 2)) :
   rw [sVecCocycle, signCocycle_pairing, mul_comm b.toAdd, CharTwo.add_self_eq_zero, zsign_zero]
 
 end Data
+
+open CategoryTheory MonoidalCategory SuperVectorSpaces
+
+/-- The small coordinate model of super vector spaces, also defined when
+the Koszul sign is trivial in the base ring. -/
+abbrev superVec (k : Type u) [CommRing k] :=
+  VecG k (AbelianThreeCocycle.associator (sVecCocycle k))
+
+/-- In the category of `ℤ/2`-graded vector spaces with the Koszul sign, exchanging two factors
+twice is the identity: the two signs are equal. -/
+theorem braiding_comp_braiding_sVecCocycle (k : Type u) [CommRing k]
+    (X Y : superVec k) :
+    (β_ X Y).hom ≫ (β_ Y X).hom = 𝟙 (X ⊗ Y) := by
+  rw [VecG.double_braiding_eq, VecG.id_eq_mono]
+  exact VecG.mono_congr (fun _ => rfl) fun p => by
+    rw [VecG.sVecCocycle_pairing, Units.val_one]
+
+instance superVecSymmetric (k : Type u) [CommRing k] : SymmetricCategory (superVec k) where
+  toBraidedCategory := braidedCategory (sVecCocycle k)
+  symmetry := braiding_comp_braiding_sVecCocycle k
+
+variable (k : Type u) [CommRing k]
+
+/-- The sign character of the group with two elements. -/
+def parityCharacter : Multiplicative (ZMod 2) →* kˣ where
+  toFun a := VecG.zsign k a.toAdd
+  map_one' := VecG.zsign_zero k
+  map_mul' _ _ := VecG.zsign_add k _ _
+
+/-- The sign of a degree has square one. -/
+theorem parityCharacter_mul_self (a : Multiplicative (ZMod 2)) :
+    (parityCharacter k a : k) * (parityCharacter k a : k) = 1 := by
+  have h : a * a = 1 := congrArg ULift.down (ParityGroup.mul_self.{0} ⟨a⟩)
+  rw [← Units.val_mul, ← map_mul, h, map_one, Units.val_one]
 
 end VecG
 

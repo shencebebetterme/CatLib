@@ -44,7 +44,7 @@ variable {k : Type u} [Field k] {E : Type (u + 1)} [Category.{u} E] [Preadditive
     (hD : ∀ p, D.map (P.parity.app p) = SuperMultifusion.parityAction.app (D.obj p))
 
 /-- The underlying family. -/
-def superFamily : P.Obj ⥤ CentralCat.{u, u} k (Fin 1) (SuperVec k).1 where
+def superFamily : P.Obj ⥤ CentralCat.{u, u} k (Fin 1) (VecG.superVec k) where
   obj p := (D.obj p).toCentralCat
   map f := (D.map f).1
   map_id p := congrArg Subtype.val (D.map_id p)
@@ -77,7 +77,7 @@ abbrev orbitSections : CentralCat.{u, u} k (Fin 1) E :=
   sectionsOver (orbitFamily P D hD) (faithful_orbitFamily P D hD)
 
 /-- The coherent sections over the model. -/
-abbrev superSections : CentralCat.{u, u} k (Fin 1) (SuperVec k).1 :=
+abbrev superSections : CentralCat.{u, u} k (Fin 1) (VecG.superVec k) :=
   sectionsOver (superFamily P D) (faithful_superFamily P D)
 
 /-- The restriction of a coherent section to the model. -/
@@ -240,10 +240,10 @@ theorem cell_orbitCarry (f g : x ⟶ y) (e : E)
 end
 
 /-- The parity acts on the squares of the actions. -/
-theorem cross_parity {X : CentralCat.{u, u} k (Fin 1) (SuperVec k).1} {Φ Ψ : X ⟶ X}
+theorem cross_parity {X : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)} {Φ Ψ : X ⟶ X}
     (hΦ : Φ = (CentralCat.twist (parity k)).app X) (hΨ : Ψ = 𝟙 X) {x y : X.toGrayCat.hom 0 0}
     {m : Φ.functor.obj 0 0 x ⟶ y} {n : Ψ.functor.obj 0 0 x ⟶ y} (h : arr m = arr n)
-    (s : (SuperVec k).1) :
+    (s : (VecG.superVec k)) :
     right m (tensorRight X.toGrayCat (Φ.functor.obj 0 0 x) (cell (compatIso Φ 0 s).hom)) *
         cross X.toGrayCat ((X.central.fn 0).obj s) m =
       right n (tensorRight X.toGrayCat (Ψ.functor.obj 0 0 x) (cell (compatIso Ψ 0 s).hom)) *
@@ -271,7 +271,7 @@ noncomputable def orbitTurn (N : upstairs P D hD x ⟶ upstairs P D hD y) : N �
   turn (D := (centralDiagram (orbitFamily P D hD) (faithful_orbitFamily P D hD)).hom 0 0)
     (r := Orbits.proj P.parity) (x := x) (y := y) N proj_map_parity
 
-theorem orbitTurn_act (s : (SuperVec k).1) :
+theorem orbitTurn_act (s : (VecG.superVec k)) :
     orbitTurn P D hD ((centralAct (superSections P D) (upstairs P D hD y)).obj s) =
       (centralAct (superSections P D) (upstairs P D hD y)).map ((parity k).toIdInvolution.app s) :=
   over_map_injective (F := superFamily P D) (faithful_superFamily P D) fun p => by

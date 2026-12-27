@@ -80,9 +80,9 @@ theorem exists_sum_multiples_eq_id (X : CentralCat.{u, u} k (Fin 1) E) {I : Type
 /-- A strict functor that is compatible with a base change is bijective on the 2-morphisms into
 multiples by universal arrows. -/
 theorem IsBaseChange.map_bijective_of_comp_left {t : SuperFiberFunctor k E}
-    {Y : CentralCat.{u, u} k (Fin 1) (SuperVec k).1} {Φ : X' ⟶ restricted t.functor Y}
+    {Y : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)} {Φ : X' ⟶ restricted t.functor Y}
     (hΦ : IsBaseChange Φ) {Ψ : X ⟶ X'} (h : IsBaseChange (t := t.functor) (Y := Y) (Ψ ≫ Φ))
-    {x y : X.toGrayCat.hom 0 0} (f g : x ⟶ y) {a : E} {s : (SuperVec k).1} {ε : t.functor.obj a ⟶ s}
+    {x y : X.toGrayCat.hom 0 0} (f g : x ⟶ y) {a : E} {s : (VecG.superVec k)} {ε : t.functor.obj a ⟶ s}
     (hε : IsUniversalArrow t.functor ε) :
     Function.Bijective fun θ : f ⟶ g ≫ (centralAct X y).obj a =>
       ((Ψ.functor.fn 0 0).map x y).map θ := by
@@ -94,9 +94,9 @@ theorem IsBaseChange.map_bijective_of_comp_left {t : SuperFiberFunctor k E}
 section Cover
 
 variable {I : Type*} [Fintype I] {t : I → SuperFiberFunctor k E} {A : I → E}
-  {ε : ∀ i, (t i).functor.obj (A i) ⟶ 𝟙_ (SuperVec k).1} {c : ∀ i, 𝟙_ E ⟶ A i}
+  {ε : ∀ i, (t i).functor.obj (A i) ⟶ 𝟙_ (VecG.superVec k)} {c : ∀ i, 𝟙_ E ⟶ A i}
   {r : ∀ i, A i ⟶ 𝟙_ E} (hε : ∀ i, IsUniversalArrow (t i).functor (ε i))
-  (hr : ∑ i, c i ≫ r i = 𝟙 (𝟙_ E)) {Y : I → CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+  (hr : ∑ i, c i ≫ r i = 𝟙 (𝟙_ E)) {Y : I → CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
   {Φ : ∀ i, X' ⟶ restricted (t i).functor (Y i)} (hΦ : ∀ i, IsBaseChange (Φ i))
 
 include hε hr hΦ
@@ -128,12 +128,11 @@ theorem exists_retract_map_of_cover [IsAlgClosed k] [AdmitsMultifusion k E] {x y
     [IsPresemisimple (Ψ.functor.obj 0 0 x ⟶ Ψ.functor.obj 0 0 y)]
     (v : Ψ.functor.obj 0 0 x ⟶ Ψ.functor.obj 0 0 y) [Simple v] :
     ∃ f : x ⟶ y, Nonempty (Retract v (((Ψ.functor.fn 0 0).map x y).obj f)) := by
-  have : AdmitsFusion k (SuperVec k).1 := VecG.isFusion
-  have : ∀ a b : (SuperVec k).1, Module.Finite k (a ⟶ b) := AdmitsLocallyFinite.finite_hom (k := k)
+  have : ∀ a b : (VecG.superVec k), Module.Finite k (a ⟶ b) := AdmitsLocallyFinite.finite_hom (k := k)
   obtain ⟨i, hi⟩ := exists_not_isZero_map hε hr hΦ (Simple.not_isZero v)
   let F := ((Φ i).functor.fn 0 0).map (Ψ.functor.obj 0 0 x) (Ψ.functor.obj 0 0 y)
   let J := centralAct (Y i) ((Φ i).functor.obj 0 0 (Ψ.functor.obj 0 0 y))
-  obtain ⟨f, s, ⟨ρ⟩⟩ : ∃ (f : x ⟶ y) (s : (SuperVec k).1),
+  obtain ⟨f, s, ⟨ρ⟩⟩ : ∃ (f : x ⟶ y) (s : (VecG.superVec k)),
     Nonempty (Retract (F.obj v) (F.obj (((Ψ.functor.fn 0 0).map x y).obj f) ≫ J.obj s)) :=
     (h i).exists_retract (F.obj v)
   obtain ⟨a, e, he⟩ := exists_isUniversalArrow (k := k) (t i).functor s

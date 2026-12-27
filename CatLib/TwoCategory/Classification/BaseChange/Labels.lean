@@ -45,28 +45,28 @@ variable (k : Type u) [Field k]
 /-! ### Signs -/
 
 /-- The action of a sign on super vector spaces. -/
-noncomputable abbrev signHom (s : Multiplicative (ZMod 2)) (X : (SuperVec k).1) : X ⟶ X :=
+noncomputable abbrev signHom (s : Multiplicative (ZMod 2)) (X : (VecG.superVec k)) : X ⟶ X :=
   (parity k).toIdInvolution.pow ⟨s⟩ X
 
-theorem signHom_one (X : (SuperVec k).1) : signHom k 1 X = 𝟙 X :=
+theorem signHom_one (X : (VecG.superVec k)) : signHom k 1 X = 𝟙 X :=
   (parity k).toIdInvolution.pow_one X
 
-theorem signHom_neg (X : (SuperVec k).1) :
+theorem signHom_neg (X : (VecG.superVec k)) :
     signHom k (Multiplicative.ofAdd 1) X = (parity k).toIdInvolution.app X :=
   if_neg fun h => absurd (congrArg ULift.down h) (by decide)
 
-theorem signHom_comp (s t : Multiplicative (ZMod 2)) (X : (SuperVec k).1) :
+theorem signHom_comp (s t : Multiplicative (ZMod 2)) (X : (VecG.superVec k)) :
     signHom k s X ≫ signHom k t X = signHom k (s * t) X := by
   rw [mul_comm]
   exact ((parity k).toIdInvolution.pow_mul ⟨t⟩ ⟨s⟩ X).symm
 
 @[reassoc]
-theorem signHom_naturality (s : Multiplicative (ZMod 2)) {X Y : (SuperVec k).1} (f : X ⟶ Y) :
+theorem signHom_naturality (s : Multiplicative (ZMod 2)) {X Y : (VecG.superVec k)} (f : X ⟶ Y) :
     f ≫ signHom k s Y = signHom k s X ≫ f :=
   (parity k).toIdInvolution.pow_naturality ⟨s⟩ f
 
 /-- The action of a sign as an isomorphism. -/
-noncomputable def signIso (s : Multiplicative (ZMod 2)) (X : (SuperVec k).1) : X ≅ X where
+noncomputable def signIso (s : Multiplicative (ZMod 2)) (X : (VecG.superVec k)) : X ≅ X where
   hom := signHom k s X
   inv := signHom k s⁻¹ X
   hom_inv_id := by rw [signHom_comp, mul_inv_cancel, signHom_one]
@@ -74,22 +74,21 @@ noncomputable def signIso (s : Multiplicative (ZMod 2)) (X : (SuperVec k).1) : X
 
 /-! ### Labels -/
 
-instance : EssentiallySmall.{u} (SuperVec k).1 :=
-  have : AdmitsFusion k (SuperVec k).1 := VecG.isFusion
+instance : EssentiallySmall.{u} (VecG.superVec k) :=
   essentiallySmall_of_isFiniteAbelian k _
 
 /-- Small super vector spaces with labels in `L`. -/
 abbrev Labelled (L : Type u) : Type u :=
-  InducedCategory (SuperVec k).1 fun x : SmallModel.{u} (SuperVec k).1 × L =>
-    (equivSmallModel.{u} (SuperVec k).1).inverse.obj x.1
+  InducedCategory (VecG.superVec k) fun x : SmallModel.{u} (VecG.superVec k) × L =>
+    (equivSmallModel.{u} (VecG.superVec k)).inverse.obj x.1
 
 variable {L L' L'' : Type u}
 
 /-- Super vector spaces with the label `l`. -/
-noncomputable def label (l : L) : (SuperVec k).1 ⥤ Labelled k L where
-  obj X := ((equivSmallModel.{u} (SuperVec k).1).functor.obj X, l)
-  map {X Y} f := InducedCategory.homMk (((equivSmallModel.{u} (SuperVec k).1).unitIso.app X).inv ≫
-    f ≫ ((equivSmallModel.{u} (SuperVec k).1).unitIso.app Y).hom)
+noncomputable def label (l : L) : (VecG.superVec k) ⥤ Labelled k L where
+  obj X := ((equivSmallModel.{u} (VecG.superVec k)).functor.obj X, l)
+  map {X Y} f := InducedCategory.homMk (((equivSmallModel.{u} (VecG.superVec k)).unitIso.app X).inv ≫
+    f ≫ ((equivSmallModel.{u} (VecG.superVec k)).unitIso.app Y).hom)
 
 instance (l : L) : (label k l).Additive where
   map_add := InducedCategory.hom_ext (by
@@ -104,11 +103,11 @@ instance (l : L) : (label k l).Linear k where
 instance (l : L) : (label k l).IsEquivalence where
   faithful := ⟨fun h => (Iso.cancel_iso_hom_right _ _ _).1 ((Iso.cancel_iso_inv_left _ _ _).1
     (congrArg InducedCategory.Hom.hom h))⟩
-  full := ⟨fun {X Y} f => ⟨((equivSmallModel.{u} (SuperVec k).1).unitIso.app X).hom ≫ f.hom ≫
-    ((equivSmallModel.{u} (SuperVec k).1).unitIso.app Y).inv, InducedCategory.hom_ext (by
+  full := ⟨fun {X Y} f => ⟨((equivSmallModel.{u} (VecG.superVec k)).unitIso.app X).hom ≫ f.hom ≫
+    ((equivSmallModel.{u} (VecG.superVec k)).unitIso.app Y).inv, InducedCategory.hom_ext (by
       simp [label])⟩⟩
-  essSurj := ⟨fun x => ⟨(equivSmallModel.{u} (SuperVec k).1).inverse.obj x.1,
-    ⟨InducedCategory.isoMk ((equivSmallModel.{u} (SuperVec k).1).unitIso.symm.app _)⟩⟩⟩
+  essSurj := ⟨fun x => ⟨(equivSmallModel.{u} (VecG.superVec k)).inverse.obj x.1,
+    ⟨InducedCategory.isoMk ((equivSmallModel.{u} (VecG.superVec k)).unitIso.symm.app _)⟩⟩⟩
 
 /-- The functor of a map of labels `a` and a sign for every label. -/
 noncomputable def relabel (a : L → L') (χ : L → Multiplicative (ZMod 2)) :

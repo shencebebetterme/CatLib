@@ -70,7 +70,7 @@ theorem isZero_of_isZero_map {k : Type w} [Field k] {B C : LinearTwoCat.{w, u} k
   exact hf.eq_of_src _ _
 
 variable {k : Type u} [Field k] {n : ℕ}
-  {X Y : CentralCat.{u, u} k (Fin (n + 1)) (SuperVec k).1}
+  {X Y : CentralCat.{u, u} k (Fin (n + 1)) (VecG.superVec k)}
 
 /-- The source of a weak equivalence to a Morita context is one if its objects have duals. -/
 theorem InvertibleContext.of_isWeakEquivalence (hY : InvertibleContext k Y) (Φ : X ⟶ Y)

@@ -30,7 +30,7 @@ variable {k : Type u} [Field k] {E : Type (u + 1)} [Category.{u} E] [Preadditive
 
 /-- The actions of the parity on a super fibre functor and on a central functor cancel. -/
 theorem restrictOver_twist_comp (t : SuperFiberFunctor k E)
-    (X : CentralCat.{u, u} k (Fin 1) (SuperVec k).1) :
+    (X : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)) :
     (restrictOver t.functor).map ((CentralCat.twist (parity k)).app X) ≫
       (restrictAlong.map (SuperFiberFunctor.parityAction.app t)).app X =
         𝟙 (restricted t.functor X) :=

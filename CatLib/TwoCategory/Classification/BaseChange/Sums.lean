@@ -62,7 +62,7 @@ theorem hasFiniteBiproducts_of_orthogonal {C : Type u} [Category.{v} C] [Preaddi
 
 variable {k : Type u} [Field k] {E : Type (u + 1)} [Category.{u} E] [Preadditive E] [Linear k E]
   [MonoidalCategory E] [SymmetricCategory E] (t : SuperFiberFunctor k E)
-  {X : CentralCat.{u, u} k (Fin 1) E} {Y : CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+  {X : CentralCat.{u, u} k (Fin 1) E} {Y : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
 
 /-- The 1-morphisms between values of a base change of a multifusion 2-category to super vector
 spaces have direct sums if their idempotents split. -/
@@ -73,8 +73,7 @@ theorem IsBaseChange.hasFiniteBiproducts (hX : X.toGrayCat.IsMultifusion)
     HasFiniteBiproducts
       ((Φ.functor.obj 0 0 x : Y.toGrayCat.hom 0 0) ⟶ Φ.functor.obj 0 0 y) := by
   have := (hX.isFiniteSemisimpleTwoCategory.isFiniteSemisimple x y).1.toHasFiniteBiproducts
-  have : AdmitsFusion k (SuperVec k).1 := VecG.isFusion
-  have : HasFiniteBiproducts (SuperVec k).1 := AdmitsLocallyFinite.hasFiniteBiproducts k _
+  have : HasFiniteBiproducts (VecG.superVec k) := AdmitsLocallyFinite.hasFiniteBiproducts k _
   refine hasFiniteBiproducts_of_orthogonal fun n g => ?_
   choose f s r using fun j => hΦ.exists_retract (g j)
   let F := (Φ.functor.fn 0 0).map x y

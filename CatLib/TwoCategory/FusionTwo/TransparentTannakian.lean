@@ -20,7 +20,6 @@ public import CatLib.TensorCategory.SimpleFamily
 public import CatLib.TensorCategory.SimpleGroup.Laws
 public import CatLib.Models.GradedVec.Scalar.SuperLine
 public import CatLib.TensorCategory.Pivotal.Chosen
-public import CatLib.TensorCategory.SuperVec
 public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.Category.FGModuleCat.Basic

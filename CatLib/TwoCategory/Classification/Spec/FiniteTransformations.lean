@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.NilpotentSubcategory
 public import CatLib.TwoCategory.Classification.Spec.Finiteness
 public import CatLib.FusionCategory.Deformation.GaugeSpace
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
@@ -143,7 +144,6 @@ variable [Preadditive E] [Linear k E] [AdmitsMultifusion k E] [BraidedCategory E
 
 /-- The isomorphisms of super fibre functors are finitely many. -/
 theorem finite_superFiberFunctor_hom (t t' : SuperFiberFunctor k E) : Finite (t ⟶ t') := by
-  have := SuperVec.isFusion k
   have := t.linear.1
   have := finite_natTrans_isMonoidal k t.functor t'.functor
   exact Finite.of_injective (fun f => (⟨f.iso.hom, f.isMonoidal⟩ :

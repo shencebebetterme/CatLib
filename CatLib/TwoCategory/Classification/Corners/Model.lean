@@ -84,7 +84,7 @@ variable {k : Type u} [Field k] {n : ℕ}
 
 /-- Functors to the contexts. -/
 def BimoduleContext.lift {A : Type u₁} [Category.{v₁} A]
-    (F : A ⥤ CentralCat.{u, u} k (Fin (n + 1)) (SuperVec k).1)
+    (F : A ⥤ CentralCat.{u, u} k (Fin (n + 1)) (VecG.superVec k))
     (h : ∀ a, InvertibleContext k (F.obj a))
     (h' : ∀ {a b} (f : a ⟶ b), IsWeakEquivalence (F.map f).functor) :
     A ⥤ BimoduleContext k n where
@@ -95,7 +95,7 @@ def BimoduleContext.lift {A : Type u₁} [Category.{v₁} A]
 
 /-- The contexts as linear Gray categories with central functors. -/
 def BimoduleContext.forget :
-    BimoduleContext k n ⥤ CentralCat.{u, u} k (Fin (n + 1)) (SuperVec k).1 where
+    BimoduleContext k n ⥤ CentralCat.{u, u} k (Fin (n + 1)) (VecG.superVec k) where
   obj X := X.toCentralCat
   map Φ := Φ.1
 
@@ -106,7 +106,7 @@ end
 section
 
 variable {k : Type u} [Field k] {n : ℕ} {S : Submonoid (Function.End (Fin (n + 1)))}
-  (hS : IsRegular S) {X : CentralCat.{u, u} k (Fin (n + 1)) (SuperVec k).1} {o : Fin (n + 1)}
+  (hS : IsRegular S) {X : CentralCat.{u, u} k (Fin (n + 1)) (VecG.superVec k)} {o : Fin (n + 1)}
   (hX : Cells.IsConnectedAt X.toGrayCat o)
 
 include hS hX
@@ -120,7 +120,7 @@ theorem isPremultifusion_monomial :
       exact ⟨m, fun _ => 0, h⟩
 
 variable [CharZero k]
-  {K : CentralCat.{u, u} k (Fin 1) (SuperVec k).1 ⥤ CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+  {K : CentralCat.{u, u} k (Fin 1) (VecG.superVec k) ⥤ CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
   {η : 𝟭 _ ⟶ K} (hη : IsCompletion η)
 
 include hη
@@ -134,11 +134,11 @@ omit hX in
 /-- A connected linear Gray category is weakly equivalent to the corners of its completed monomial
 matrices, by a natural zigzag. -/
 theorem exists_corners_extend :
-    ∃ (Z : CentralCat.{u, u} k (Fin (n + 1)) (SuperVec k).1 ⥤ CentralCat k _ _) (p : Z ⟶ 𝟭 _)
+    ∃ (Z : CentralCat.{u, u} k (Fin (n + 1)) (VecG.superVec k) ⥤ CentralCat k _ _) (p : Z ⟶ 𝟭 _)
       (q : Z ⟶ monomial S ⋙ Framed.extend K η ⋙ Framed.corners), ∀ X o,
         Cells.IsConnectedAt X.toGrayCat o → IsWeakEquivalence (p.app X).functor ∧
           IsWeakEquivalence (q.app X).functor ∧ (Z.obj X).toGrayCat.HasDuals := by
-  obtain ⟨Z, p, q, h⟩ := exists_entries.{u, u} (k := k) (E := (SuperVec k).1) hS
+  obtain ⟨Z, p, q, h⟩ := exists_entries.{u, u} (k := k) (E := (VecG.superVec k)) hS
   refine ⟨Z, p, q ≫ Functor.whiskerRight (Functor.whiskerLeft (monomial S) (Framed.toExtend K η))
     Framed.corners, fun X o hX => ?_⟩
   obtain ⟨h₁, h₂, h₃⟩ := h X hX.isFiniteSemisimple fun i j => ⟨(hX.exists_not_isZero i j).choose⟩
@@ -165,7 +165,7 @@ namespace SplitMultifusion
 variable {k : Type u} [Field k] {n : ℕ}
 
 /-- Functors to the multifusion 2-categories with projections. -/
-def lift {A : Type u₁} [Category.{v₁} A] (F : A ⥤ Framed.{u, u} k (Fin (n + 1)) (SuperVec k).1)
+def lift {A : Type u₁} [Category.{v₁} A] (F : A ⥤ Framed.{u, u} k (Fin (n + 1)) (VecG.superVec k))
     (h : ∀ a, (F.obj a).IsSplit)
     (h' : ∀ {a b} (f : a ⟶ b), IsWeakEquivalence (F.map f).1.functor) :
     A ⥤ SplitMultifusion k n where
@@ -175,7 +175,7 @@ def lift {A : Type u₁} [Category.{v₁} A] (F : A ⥤ Framed.{u, u} k (Fin (n 
   map_comp f g := Subtype.ext (F.map_comp f g)
 
 variable [CharZero k] {S : Submonoid (Function.End (Fin (n + 1)))} (hS : IsRegular S)
-  {K : CentralCat.{u, u} k (Fin 1) (SuperVec k).1 ⥤ CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+  {K : CentralCat.{u, u} k (Fin 1) (VecG.superVec k) ⥤ CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
   {η : 𝟭 _ ⟶ K} (hη : IsCompletion η)
 
 include hS hη

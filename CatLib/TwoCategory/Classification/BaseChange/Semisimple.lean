@@ -131,7 +131,7 @@ end
 variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] {E : Type (u + 1)} [Category.{u} E]
   [Preadditive E] [Linear k E] [MonoidalCategory E] [SymmetricCategory E] [AdmitsMultifusion k E]
   (t : SuperFiberFunctor k E) {X : CentralCat.{u, u} k (Fin 1) E}
-  {Y : CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+  {Y : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
 
 /-- The 1-morphisms between values of a base change of a multifusion 2-category form a finite
 semisimple category as soon as they have direct sums and their idempotents split. -/
@@ -142,7 +142,6 @@ theorem IsBaseChange.isFiniteSemisimple (hX : X.toGrayCat.IsMultifusion)
       ((Φ.functor.obj 0 0 x : Y.toGrayCat.hom 0 0) ⟶ Φ.functor.obj 0 0 y)) :
     Linear.IsFiniteSemisimple k
       ((Φ.functor.obj 0 0 x : Y.toGrayCat.hom 0 0) ⟶ Φ.functor.obj 0 0 y) :=
-  have : AdmitsFusion k (SuperVec k).1 := VecG.isFusion
   hΦ.isFiniteSemisimple_hom (hX.isFiniteSemisimpleTwoCategory.isFiniteSemisimple x y)
 
 end CatLib.HigherCategory.MultifusionClassification

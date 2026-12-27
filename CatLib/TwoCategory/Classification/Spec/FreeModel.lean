@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.Models.GradedVec.Scalar.SuperLine
 /-
 A small model of the spectrum of a symmetric multifusion category on which the parity acts freely.
 -/
@@ -10,7 +11,6 @@ public import CatLib.TwoCategory.Classification.Spec
 public import CatLib.TwoCategory.Classification.Contracts
 public import CatLib.TwoCategory.GappedBoundary.FiniteEssentiallySmall
 public import CatLib.CategoryTheory.Abelian.Morita
-public import CatLib.FusionCategory.Witt.SuperPresentation
 public import Mathlib.Algebra.Category.FGModuleCat.EssentiallySmall
 
 @[expose] public section
@@ -79,21 +79,20 @@ theorem essentiallySmall_superFiberFunctor (E : Type (u + 1)) [Category.{u} E] [
     [Linear k E] [MonoidalCategory E] [SymmetricCategory E] [AdmitsMultifusion k E] :
     EssentiallySmall.{u} (SuperFiberFunctor k E) := by
   have h1 : EssentiallySmall.{u} E := essentiallySmall_of_isFiniteAbelian k E
-  have h2 : AdmitsFusion k (SuperVec k).1 := SuperVec.isFusion k
-  have h3 : EssentiallySmall.{u} (SuperVec k).1 := essentiallySmall_of_isFiniteAbelian k _
-  have h4 := essentiallySmall_functor.{u} E (SuperVec k).1
+  have h3 : EssentiallySmall.{u} (VecG.superVec k) := essentiallySmall_of_isFiniteAbelian k _
+  have h4 := essentiallySmall_functor.{u} E (VecG.superVec k)
   have h5 : EssentiallySmall.{u} (E × E) := (essentiallySmall_congr
     ((equivSmallModel.{u} E).prod (equivSmallModel.{u} E))).2 inferInstance
-  have h6 := essentiallySmall_functor.{u} (E × E) (SuperVec k).1
-  let K := (equivSmallModel.{u} (E ⥤ (SuperVec k).1)).inverse
-  let T := Σ n, ((K.obj n).prod (K.obj n) ⋙ tensor (SuperVec k).1 ⟶ tensor E ⋙ K.obj n) ×
-    (𝟙_ (SuperVec k).1 ⟶ (K.obj n).obj (𝟙_ E))
+  have h6 := essentiallySmall_functor.{u} (E × E) (VecG.superVec k)
+  let K := (equivSmallModel.{u} (E ⥤ (VecG.superVec k))).inverse
+  let T := Σ n, ((K.obj n).prod (K.obj n) ⋙ tensor (VecG.superVec k) ⟶ tensor E ⋙ K.obj n) ×
+    (𝟙_ (VecG.superVec k) ⟶ (K.obj n).obj (𝟙_ E))
   have h7 : Small.{u} T := inferInstance
   have h8 (F : SuperFiberFunctor k E) : ∃ (τ : T) (α : F.functor ≅ K.obj τ.1),
       Functor.LaxMonoidal.ε F.functor ≫ α.hom.app (𝟙_ E) = τ.2.2 ∧ ∀ X Y,
         Functor.LaxMonoidal.μ F.functor X Y ≫ α.hom.app (X ⊗ Y) =
           (α.hom.app X ⊗ₘ α.hom.app Y) ≫ τ.2.1.app (X, Y) := by
-    let α := (equivSmallModel.{u} (E ⥤ (SuperVec k).1)).unitIso.app F.functor
+    let α := (equivSmallModel.{u} (E ⥤ (VecG.superVec k))).unitIso.app F.functor
     refine ⟨⟨_, Functor.whiskerRight (NatTrans.prod α.inv α.inv) (tensor _) ≫
       (Functor.Monoidal.μNatIso F.functor).hom ≫ Functor.whiskerLeft (tensor E) α.hom,
       Functor.LaxMonoidal.ε F.functor ≫ α.hom.app (𝟙_ E)⟩, α, rfl, fun X Y => ?_⟩

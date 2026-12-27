@@ -83,7 +83,7 @@ theorem orbitLeg_map {p q : P.Obj} (f : p ⟶ q) : orbitLeg P D hD s p ≫
     (source s (𝟭 P.Obj) p ⋙ Orbits.proj P.parity) (sliceHom P D hD s p)
     (precompose (s := s) (p := 𝟭 P.Obj) (fun _ => rfl) f)
     (Functor.whiskerRight (precomposeHom (s := s) (p := 𝟭 P.Obj) (fun _ => rfl) D f)
-      (underlyingCentral k (SuperVec k).1))
+      (underlyingCentral k (VecG.superVec k)))
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ _) h₁).trans ?_
   refine (overRestrict_change (faithful_orbitFamily P D hD)

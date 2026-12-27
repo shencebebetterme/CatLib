@@ -4,7 +4,7 @@ Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
 public import CatLib.TwoCategory.Classification.Superspace
-public import CatLib.TensorCategory.SuperVec
+public import CatLib.Models.GradedVec.Scalar.SuperLine
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 
 @[expose] public section
@@ -60,64 +60,16 @@ open CatLib.TensorCategory CatLib.TensorCategory.VecG
 
 variable (k : Type w) [Field k]
 
-/-- The sign of a degree in `ℤ/2`. -/
-def paritySign (g : Multiplicative (ZMod 2)) : k := (zsign k g.toAdd : k)
-
-theorem paritySign_mul (g h : Multiplicative (ZMod 2)) :
-    paritySign k (g * h) = paritySign k g * paritySign k h := by
-  simp [paritySign, zsign_add]
-
-theorem paritySign_one : paritySign k 1 = 1 := by simp [paritySign, zsign_zero]
-
-theorem paritySign_mul_self (g : Multiplicative (ZMod 2)) :
-    paritySign k g * paritySign k g = 1 := by
-  rw [← paritySign_mul, show g * g = 1 from ?_, paritySign_one]
-  revert g; unfold Multiplicative; decide
-
-/-- The signs of the degrees on the matrix model of `ℤ/2`-graded vector spaces. -/
-def signInvolution : IdInvolution
-    (VecG k (AbelianThreeCocycle.associator (sVecCocycle k))) where
-  app X := mono (Equiv.refl X.ι) (Obj.DegPreserving.refl X) (fun i => paritySign k (X.deg i))
-  naturality {X Y} f := by
-    apply hom_ext
-    intro i j
-    rw [mat_comp_mono, mat_mono_comp]
-    simp only [Equiv.refl_symm, Equiv.refl_apply]
-    by_cases h : X.deg i = Y.deg j
-    · rw [h]; ring
-    · simp [mat_eq_zero f h]
-  square X := by
-    rw [mono_comp_mono, VecG.id_eq_mono]
-    exact mono_congr (fun _ => rfl) fun i => paritySign_mul_self k _
-
-theorem signInvolution_tensor (X Y : VecG k
-    (AbelianThreeCocycle.associator (sVecCocycle k))) :
-    (signInvolution k).app (X ⊗ Y) =
-      ((signInvolution k).app X ⊗ₘ (signInvolution k).app Y) := by
-  dsimp only [signInvolution]
-  rw [show (mono (Equiv.refl X.ι) (Obj.DegPreserving.refl X)
-      (fun i => paritySign k (X.deg i)) ⊗ₘ mono (Equiv.refl Y.ι) (Obj.DegPreserving.refl Y)
-      (fun i => paritySign k (Y.deg i))) = _ from tensorHom_mono_mono _ _ _ _ _ _]
-  exact mono_congr (he := Obj.DegPreserving.refl (X ⊗ Y)) (fun _ => rfl)
-    fun p => paritySign_mul k _ _
-
-theorem signInvolution_unit : (signInvolution k).app (𝟙_ _) =
-    𝟙 (𝟙_ (VecG k (AbelianThreeCocycle.associator (sVecCocycle k)))) := by
-  dsimp only [signInvolution]
-  rw [VecG.id_eq_mono]
-  exact mono_congr (fun _ => rfl) fun _ => paritySign_one k
-
-/-- The parity automorphism on the matrix model of `ℤ/2`-graded vector spaces. -/
-def parityVec : MonoidalInvolution
-    (VecG k (AbelianThreeCocycle.associator (sVecCocycle k))) where
-  toIdInvolution := signInvolution k
-  tensor := signInvolution_tensor k
-  unit := signInvolution_unit k
-
 /-- The parity automorphism `(-1)^f` of the category of super vector spaces: multiplication of
 each homogeneous basis vector of degree `a` by `(-1)^a`.
 
 See more: dhjnppry-classification-fusion-2 p.8 -/
-def parity : MonoidalInvolution (SuperVec k).1 := parityVec k
+def parity : MonoidalInvolution (VecG.superVec k) where
+  toIdInvolution := {
+    app := (parityMap k).app
+    naturality := fun f => (parityMap k).naturality f
+    square := parityMap_comp_self k }
+  tensor := parityMap_tensor k
+  unit := parityMap_unit k
 
 end CatLib.TwoCategory

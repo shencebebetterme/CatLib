@@ -35,19 +35,27 @@ variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] {G : Type u} [Group
   [hu : Fact (u ∈ Subgroup.center G)] [hu2 : Fact (u ^ 2 = 1)]
 
 variable (k u) in
+omit [IsAlgClosed k] in
 /-- The representations of a group with a signed flip have a super fibre functor. -/
 theorem nonempty_superFiberFunctor : Nonempty (SuperFiberFunctor k (FDRep.Super k G u)) := by
   classical
-  obtain ⟨H, _, _, v, hv, hv2, h1, hH, e, _, hl, he, -⟩ := exists_superVec_equivalence k
+  let H := SuperVectorSpaces.ParityGroup.{u}
+  let v : H := SuperVectorSpaces.generator
+  have hv : v ∈ Subgroup.center H := Subgroup.mem_center_iff.mpr fun _ => mul_comm _ _
+  have hv2 : v * v = 1 := SuperVectorSpaces.generator_sq
+  have hH : ∀ h : H, h = 1 ∨ h = v := SuperVectorSpaces.eq_one_or_generator
+  let e : VecG.superVec k ≌ FDRep k H := (VecG.sVecEquivalence k).equiv
+  have h1 : v ≠ 1 := SuperVectorSpaces.generator_ne_one
+  obtain ⟨hMon, hl, he, -⟩ := superVec_equivalence k
   have : Fact (v ∈ Subgroup.center H) := ⟨hv⟩
   have : Fact (v ^ 2 = 1) := ⟨(pow_two v).trans hv2⟩
-  let E : (SuperVec k).1 ≌ FDRep.Super k H v := e
-  let _ : E.functor.Braided := { toMonoidal := ‹_›, braided := he }
+  let E : (VecG.superVec k) ≌ FDRep.Super k H v := e
+  let _ : E.functor.Braided := { toMonoidal := hMon, braided := he }
   let _ := CatLib.inverseBraided E
   have hu' : u * u = 1 := (pow_two u).symm.trans hu2.out
   let f : H →* G := MonoidHom.mk' (fun h => if h = 1 then 1 else u) fun a b => by
     obtain rfl | rfl := hH a <;> obtain rfl | rfl := hH b <;> simp [h1, hv2, hu']
-  have hf : f v = u := if_neg h1
+  have hf : f v = u := by change (if v = 1 then 1 else u) = u; exact ite_eq_right h1
   let R : FDRep.Super k G u ⥤ FDRep.Super k H v := Action.res (FGModuleCat k) f
   let _ : R.Monoidal := Checks.RepNilpotent.resMonoidal (FGModuleCat k) f
   let _ : R.Braided :=
@@ -71,7 +79,7 @@ variable [Finite G]
 theorem exists_equivariantization_super (s : SuperFiberFunctor k (FDRep.Super k G u)) :
     ∃ a : Equivariantization s.functor G u fun V => (CatLib.TwoCategory.parity k).toIdInvolution.app V,
       ∀ σ : s ⟶ s, ∃ g, ∀ X, σ.iso.hom.app X = a.act g X := by
-  have h (F : FDRep k G ⥤ (SuperVec k).1) (_ : F.Monoidal) (_ : F.Additive) (_ : F.Linear k) hF :=
+  have h (F : FDRep k G ⥤ (VecG.superVec k)) (_ : F.Monoidal) (_ : F.Additive) (_ : F.Linear k) hF :=
     exists_equivariantization (hu := hu.out) ((pow_two u).symm.trans hu2.out) F hF
   obtain ⟨a, ha⟩ := h s.functor s.braided.toMonoidal s.linear.1 s.linear.2 fun X Y =>
     Functor.LaxBraided.braided (F := s.functor) X Y
@@ -80,7 +88,7 @@ theorem exists_equivariantization_super (s : SuperFiberFunctor k (FDRep.Super k 
 /-- **Super fibre functors of the representations of a finite group** are isomorphic. -/
 theorem nonempty_hom_super (s s' : SuperFiberFunctor k (FDRep.Super k G u)) :
     Nonempty (s ⟶ s') := by
-  have h (F F' : FDRep k G ⥤ (SuperVec k).1) (_ : F.Monoidal) (_ : F.Additive) (_ : F.Linear k)
+  have h (F F' : FDRep k G ⥤ (VecG.superVec k)) (_ : F.Monoidal) (_ : F.Additive) (_ : F.Linear k)
       (_ : F'.Monoidal) (_ : F'.Additive) (_ : F'.Linear k) hF hF' :=
     exists_monoidal_iso_of_superBraiding (hu := hu.out) ((pow_two u).symm.trans hu2.out) F F' hF hF'
   obtain ⟨e, he⟩ := h s.functor s'.functor s.braided.toMonoidal s.linear.1 s.linear.2

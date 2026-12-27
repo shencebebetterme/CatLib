@@ -212,18 +212,17 @@ super vector spaces. -/
 theorem IsBaseChange.isEquivalence_lift {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
     {E : Type (u + 1)} [Category.{u} E] [Preadditive E] [Linear k E] [MonoidalCategory E]
     [SymmetricCategory E] [AdmitsMultifusion k E] (t : SuperFiberFunctor k E)
-    {X : CentralCat.{u, u} k (Fin 1) E} {Y : CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+    {X : CentralCat.{u, u} k (Fin 1) E} {Y : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
     (hX : X.toGrayCat.IsMultifusion) (hX' : X.central.lift.IsEquivalence)
     (hY : Y.toGrayCat.IsMultifusion) {Φ : X ⟶ restricted t.functor Y} (hΦ : IsBaseChange Φ) :
     Y.central.lift.IsEquivalence := by
-  have : AdmitsFusion k (SuperVec k).1 := VecG.isFusion
-  let _ : RigidCategory (SuperVec k).1 := AdmitsMultitensor.rigidCategory k (SuperVec k).1
+  let _ : RigidCategory (VecG.superVec k) := AdmitsMultitensor.rigidCategory k (VecG.superVec k)
   have := isMultifusion_endUnit hX
   have := isMultifusion_centralEnd hY
-  have (s s' : (SuperVec k).1) : Module.Finite k (s ⟶ s') := AdmitsLocallyFinite.finite_hom s s'
+  have (s s' : (VecG.superVec k)) : Module.Finite k (s ⟶ s') := AdmitsLocallyFinite.finite_hom s s'
   have hE := exists_isUniversalArrow (k := k) t.functor
-  have hE' (s : (SuperVec k).1) : ∃ s', Nonempty (ExactPairing s s') := ⟨sᘁ, ⟨inferInstance⟩⟩
-  have : IsIdempotentComplete (SuperVec k).1 :=
+  have hE' (s : (VecG.superVec k)) : ∃ s', Nonempty (ExactPairing s s') := ⟨sᘁ, ⟨inferInstance⟩⟩
+  have : IsIdempotentComplete (VecG.superVec k) :=
     SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite k
   obtain ⟨_, _⟩ := hΦ.full_faithful_lift hX' hE hE'
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := Y.toGrayCat.CentralEnd)

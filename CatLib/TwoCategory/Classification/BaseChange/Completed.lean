@@ -54,7 +54,7 @@ theorem hasFiniteBiproducts_and_isIdempotentComplete {D : LinearGrayCat.{u, u} k
 
 section
 
-variable {Y W : CentralCat.{u, u} k (Fin 1) (SuperVec k).1} {Φ : Y ⟶ W}
+variable {Y W : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)} {Φ : Y ⟶ W}
   (hΦ : IsDenseEmbedding Φ.functor) (hY : Y.toGrayCat.IsMultifusion)
 
 include hΦ hY
@@ -81,7 +81,7 @@ variable [IsAlgClosed k]
 theorem IsBaseChange.isMultifusion_completed [CharZero k] {E : Type (u + 1)} [Category.{u} E]
     [Preadditive E] [Linear k E] [MonoidalCategory E] [SymmetricCategory E] [AdmitsMultifusion k E]
     {X : CentralCat.{u, u} k (Fin 1) E} {t : SuperFiberFunctor k E}
-    {W : CentralCat.{u, u} k (Fin 1) (SuperVec k).1} {Φ : X ⟶ restricted t.functor W}
+    {W : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)} {Φ : X ⟶ restricted t.functor W}
     (hΦ : IsBaseChange Φ) (h : Function.Surjective (Φ.functor.obj 0 0))
     (hX : X.toGrayCat.IsMultifusion) : (completed.obj W).toGrayCat.IsMultifusion := by
   refine IsBaseChange.isMultifusion hX
@@ -99,7 +99,7 @@ section
 
 variable {E : Type (u + 1)} [Category.{u} E] [Preadditive E] [Linear k E] [MonoidalCategory E]
   [SymmetricCategory E] [AdmitsMultifusion k E] {X X' : CentralCat.{u, u} k (Fin 1) E}
-  {t t' : SuperFiberFunctor k E} {V V' : CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+  {t t' : SuperFiberFunctor k E} {V V' : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
 
 /-- The completed relative tensor product with a delooping is a base change. -/
 theorem isBaseChange_extensionLeg (hV : IsDelooping V) :
@@ -108,13 +108,12 @@ theorem isBaseChange_extensionLeg (hV : IsDelooping V) :
 
 /-- A comparison of two base changes of a linear Gray monoid is a weak equivalence. -/
 theorem IsBaseChange.isWeakEquivalence_comparison
-    {Y Z : CentralCat.{u, u} k (Fin 1) (SuperVec k).1} (hY : Y.toGrayCat.IsMultifusion)
+    {Y Z : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)} (hY : Y.toGrayCat.IsMultifusion)
     {Φ : X ⟶ restricted t.functor Y} (hΦ : IsBaseChange Φ) {Ψ : Y ⟶ Z}
     (h : IsBaseChange (t := t.functor) (Y := Z) (Φ ≫ restrictHom t.functor Ψ)) :
     LinearGrayCat.Functor.IsWeakEquivalence Ψ.functor := by
-  have := SuperVec.isFusion k
-  have : ∀ a b : (SuperVec k).1, Module.Finite k (a ⟶ b) := AdmitsLocallyFinite.finite_hom
-  have : RigidCategory (SuperVec k).1 := (AdmitsMultitensor.hasDuals (k := k)).some
+  have : ∀ a b : (VecG.superVec k), Module.Finite k (a ⟶ b) := AdmitsLocallyFinite.finite_hom
+  have : RigidCategory (VecG.superVec k) := (AdmitsMultitensor.hasDuals (k := k)).some
   exact hΦ.isWeakEquivalence_of_comp (exists_isUniversalArrow (k := k) t.functor)
     (fun s => ⟨sᘁ, ⟨inferInstance⟩⟩) (hasFiniteBiproducts_and_isIdempotentComplete hY) h
 
@@ -151,7 +150,7 @@ end
 
 section
 
-variable {Y Y' V V' : CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+variable {Y Y' V V' : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
 
 /-- A multifusion 2-category is weakly equivalent to its completed product with a delooping. -/
 theorem isWeakEquivalence_thickeningLeg (hY : Y.toGrayCat.IsMultifusion) (hV : IsDelooping V) :

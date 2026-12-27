@@ -68,7 +68,7 @@ theorem overConst_orbitCone (C : BaseChangeCone P) (s : Sign P.parity) (p : P.Ob
     (fun u => faithful_centred (source s (𝟭 P.Obj) p ⋙ C.target) u) (orbitCone C)
     (Y := (C.target.obj p).toCentralCat) _ (sliceHom P C.target C.map_parity s p)
     (Functor.whiskerRight (sliceCone s (p := 𝟭 P.Obj) C.target p)
-      (underlyingCentral k (SuperVec k).1)) (C.leg p) fun x => leg_comp_inv C x.hom).symm
+      (underlyingCentral k (VecG.superVec k))) (C.leg p) fun x => leg_comp_inv C x.hom).symm
 
 theorem comp_orbitCone {C C' : BaseChangeCone P} (f : C ⟶ C') :
     f.source.1 ≫ overConst (F := orbitFamily P C'.target C'.map_parity)

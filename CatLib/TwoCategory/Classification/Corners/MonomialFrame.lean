@@ -61,7 +61,7 @@ end
 /-- The matrix units on the diagonal are the projections to the simple summands of the unit. -/
 theorem isDecomposed_monomial {k : Type u} [Field k] [CharZero k] {n : ℕ}
     {S : Submonoid (Function.End (Fin (n + 1)))}
-    {X : CentralCat.{u, u} k (Fin (n + 1)) (SuperVec k).1}
+    {X : CentralCat.{u, u} k (Fin (n + 1)) (VecG.superVec k)}
     (hX : ∀ i, AdmitsFusion k (X.toGrayCat.EndUnit i)) : ((monomial S).obj X).IsDecomposed where
   idempotent i := congrArg (twoHom (σ := 1)) (funext fun l => ite_id_comp_self)
   orthogonal {i j} h := congrArg (twoHom (σ := 1)) (funext fun l =>

@@ -103,7 +103,7 @@ theorem orbitLeg_comp (s : Sign P.parity) {F F' : EquivariantFunctor P.parity
     (fun u => faithful_centred (source s (𝟭 P.Obj) p ⋙ F'.obj) u) _
     (sliceHom P F.obj F.property s p) (𝟭 _) (Functor.whiskerRight
       (Functor.whiskerLeft (source s (𝟭 P.Obj) p) φ.hom)
-        (underlyingCentral k (SuperVec k).1))).trans ?_
+        (underlyingCentral k (VecG.superVec k)))).trans ?_
   refine Eq.trans ?_ (map_overRestrict (t := (P.fiber.obj p).functor)
     (F := sliceFamily P F'.obj s p) (H := orbitFamily P F'.obj F'.property)
     (faithful_orbitFamily P F'.obj F'.property)

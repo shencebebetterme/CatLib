@@ -34,17 +34,16 @@ variable (k : Type u) [Field k] [IsAlgClosed k] [CharZero k] (E : Type (u + 1)) 
 /-- Finitely many super fibre functors see all of a symmetric multifusion category: the unit is a
 summand of the sum of their algebras of functions. -/
 theorem exists_cover : ∃ (n : ℕ) (t : Fin n → SuperFiberFunctor k E) (A : Fin n → E)
-    (ε : ∀ i, (t i).functor.obj (A i) ⟶ 𝟙_ (SuperVec k).1) (c : ∀ i, 𝟙_ E ⟶ A i)
+    (ε : ∀ i, (t i).functor.obj (A i) ⟶ 𝟙_ (VecG.superVec k)) (c : ∀ i, 𝟙_ E ⟶ A i)
     (r : ∀ i, A i ⟶ 𝟙_ E), (∀ i, IsUniversalArrow (t i).functor (ε i)) ∧
       (∀ i, (t i).functor.map (c i) ≫ ε i = Functor.OplaxMonoidal.η (t i).functor) ∧
       ∑ i, c i ≫ r i = 𝟙 (𝟙_ E) := by
-  have := SuperVec.isFusion k
-  have : ∀ a b : (SuperVec k).1, Module.Finite k (a ⟶ b) := AdmitsLocallyFinite.finite_hom
+  have : ∀ a b : (VecG.superVec k), Module.Finite k (a ⟶ b) := AdmitsLocallyFinite.finite_hom
   have : HasKernels E := AdmitsLocallyFinite.hasKernels k E
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := E)
   obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨e⟩⟩ := CatLib.HasSimpleBiproducts.decompose (𝟙_ E)
   choose t ht using fun i => exists_superFiberFunctor_not_isZero (k := k) (Simple.not_isZero (S i))
-  choose A ε hε using fun i => exists_isUniversalArrow (k := k) (t i).functor (𝟙_ (SuperVec k).1)
+  choose A ε hε using fun i => exists_isUniversalArrow (k := k) (t i).functor (𝟙_ (VecG.superVec k))
   choose c hc using fun i => (hε i (𝟙_ E)).2 (Functor.OplaxMonoidal.η (t i).functor)
   have hj (i : Fin n) : (b.ι i ≫ e.inv) ≫ e.hom ≫ b.π i = 𝟙 (S i) := by simp
   have hne (i : Fin n) : (b.ι i ≫ e.inv) ≫ c i ≠ 0 := fun h => ht i <| by

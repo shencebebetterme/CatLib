@@ -35,8 +35,8 @@ variable {k : Type u} [Field k] {E : Type (u + 1)} [Category.{u} E] [Preadditive
 
 /-- Universal elements are universal among the invariant families of elements. -/
 theorem FreeModel.exists_hom_of_universal [AdmitsMultifusion k E] [IsAlgClosed k] [CharZero k]
-    {M : P.Obj ⥤ (SuperVec k).1 ⥤ ModuleCat.{u} k}
-    (hi : ∀ {q r : P.Obj} (u : q ⟶ r) (s : (SuperVec k).1), Function.Injective ((M.map u).app s))
+    {M : P.Obj ⥤ (VecG.superVec k) ⥤ ModuleCat.{u} k}
+    (hi : ∀ {q r : P.Obj} (u : q ⟶ r) (s : (VecG.superVec k)), Function.Injective ((M.map u).app s))
     {e : E} {θ : ∀ q, (M.obj q).obj ((P.evaluation.obj e).obj q)}
     (hθ : ∀ {q r : P.Obj} (u : q ⟶ r),
       (M.map u).app _ ((M.obj q).map ((P.evaluation.obj e).map u) (θ q)) = θ r)
@@ -86,7 +86,7 @@ theorem linear_coefficientFamily (f g : x ⟶ y) (q : P.Obj) :
       (F := multiples P D hD g) m c)
     exact (congrArg (η ≫ ·) h₁).trans (Linear.comp_smul _ _ _ _ _ _)
 
-theorem finite_coefficientFamily (f g : x ⟶ y) (q : P.Obj) (s : (SuperVec k).1) :
+theorem finite_coefficientFamily (f g : x ⟶ y) (q : P.Obj) (s : (VecG.superVec k)) :
     FiniteDimensional k (((coefficientFamily P D hD f g).obj q).obj s) :=
   ((D.obj q).isMultifusion.isFiniteSemisimpleTwoCategory.isFiniteSemisimple _ _).2.1 _ _
 
@@ -99,7 +99,7 @@ theorem isIso_coefficientFamily (f g : x ⟶ y) {q r : P.Obj} (u : q ⟶ r) :
       fun a b => ((D.map u).2.isEquivalence 0 0 a b).full
 
 /-- The action of the parity on multiples. -/
-theorem orbitTurn_multiples (g : x ⟶ y) (s : (SuperVec k).1) :
+theorem orbitTurn_multiples (g : x ⟶ y) (s : (VecG.superVec k)) :
     orbitTurn P D hD ((multiples P D hD g).obj s) =
       (multiples P D hD g).map ((parity k).toIdInvolution.app s) := by
   refine (turn_comp (D := (centralDiagram (orbitFamily P D hD)
@@ -115,7 +115,7 @@ theorem orbitTurn_multiples (g : x ⟶ y) (s : (SuperVec k).1) :
   · rw [Bicategory.id_whiskerRight, Category.id_comp]
     rfl
 
-theorem coefficientFamily_parity (f g : x ⟶ y) (q : P.Obj) (s : (SuperVec k).1) :
+theorem coefficientFamily_parity (f g : x ⟶ y) (q : P.Obj) (s : (VecG.superVec k)) :
     ((coefficientFamily P D hD f g).map (P.parity.app q)).app s =
       ((coefficientFamily P D hD f g).obj q).map ((parity k).toIdInvolution.app s) := by
   refine ModuleCat.hom_ext (LinearMap.ext fun η => ?_)
@@ -131,7 +131,7 @@ theorem coefficientFamily_parity (f g : x ⟶ y) (q : P.Obj) (s : (SuperVec k).1
 
 /-- The 2-morphisms of coherent sections with coefficientFamily. -/
 theorem coefficientMap_orbitValue_bijective [AdmitsMultifusion k E] [IsAlgClosed k] [CharZero k]
-    (f g : x ⟶ y) (p : P.Obj) {a : E} {s : (SuperVec k).1} (ε : (P.fiber.obj p).functor.obj a ⟶ s)
+    (f g : x ⟶ y) (p : P.Obj) {a : E} {s : (VecG.superVec k)} (ε : (P.fiber.obj p).functor.obj a ⟶ s)
     (hε : IsUniversalArrow (P.fiber.obj p).functor ε) :
     Function.Bijective (coefficientMap (t := (P.fiber.obj p).functor) (Y := (superFamily P D).obj p)
       (orbitValue P D hD p) (f := f) (g := g) ε) := by

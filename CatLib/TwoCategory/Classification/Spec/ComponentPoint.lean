@@ -52,9 +52,8 @@ theorem exists_point [IsAlgClosed k] [CharZero k] [AdmitsMultifusion k E] [Simpl
   have hE : Limits.HasKernels E := AdmitsLocallyFinite.hasKernels k E
   have hF : AdmitsFusion k (FDRep.Super k G u) := fdRep_isFusion k G
   have hF' : Simple (𝟙_ (FDRep.Super k G u)) := AdmitsTensor.simple_unit k _
-  have hS : AdmitsFusion k (SuperVec k).1 := SuperVec.isFusion k
-  have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := (SuperVec k).1)
-  have : Simple (𝟙_ (SuperVec k).1) := AdmitsTensor.simple_unit k _
+  have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := (VecG.superVec k))
+  have : Simple (𝟙_ (VecG.superVec k)) := AdmitsTensor.simple_unit k _
   have hs : s.functor.Faithful := faithful_of_isFusion k s.functor (id_nonzero _)
   have h1 {X Y : E} (f : X ⟶ Y) (h : s.functor.map (Q.map f) = 0) :
       ComponentCenter.act R X ≫ f = 0 := (hQ f).1 (s.functor.map_eq_zero_iff.1 h)

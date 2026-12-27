@@ -43,7 +43,7 @@ def HasDuals {k : Type w} [Field k] {ι : Type} {X Y : LinearGrayCat.{w, u} k ι
   ∀ {i j : ι} (a : R.P.Obj i j), (∃ b : R.P.Obj j i, X.IsDualPair a.fst b.fst) ∧
     ∃ b : R.P.Obj j i, X.IsDualPair b.fst a.fst
 
-variable {k : Type u} [Field k] {n : ℕ} {X : CentralCat.{u, u} k (Fin (n + 1)) (SuperVec k).1}
+variable {k : Type u} [Field k] {n : ℕ} {X : CentralCat.{u, u} k (Fin (n + 1)) (VecG.superVec k)}
   {Y : LinearGrayCat.{u, u} k (Fin (n + 1))} {R : GrayRelation X.toGrayCat Y}
 
 variable (hX : InvertibleContext k X) (hR : R.HasDuals) {o : Fin (n + 1)}

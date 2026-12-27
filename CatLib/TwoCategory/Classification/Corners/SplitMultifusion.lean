@@ -43,7 +43,7 @@ namespace CatLib.HigherCategory.MultifusionClassification
 
 /-- **The corners of a multifusion 2-category with centre `sVect` are a Morita context.** -/
 theorem Framed.IsSplit.isInvertible {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] {n : ℕ}
-    {X : Framed.{u, u} k (Fin (n + 1)) (SuperVec k).1} (hX : X.IsSplit) :
+    {X : Framed.{u, u} k (Fin (n + 1)) (VecG.superVec k)} (hX : X.IsSplit) :
     InvertibleContext k (Framed.corners.obj X) where
   isFiniteSemisimple := isFiniteSemisimple_corner _ _ hX.idempotent
     hX.isMultifusion.isFiniteSemisimpleTwoCategory.isFiniteSemisimple
@@ -61,7 +61,7 @@ units. -/
 @[ext]
 structure SplitMultifusion (n : ℕ) where
   /-- The linear Gray monoid with its central functor and the projections. -/
-  toFramed : Framed.{u, u} k (Fin (n + 1)) (SuperVec k).1
+  toFramed : Framed.{u, u} k (Fin (n + 1)) (VecG.superVec k)
   /-- It is multifusion, and these are the projections. -/
   isSplit : toFramed.IsSplit
 

@@ -63,7 +63,7 @@ end
 
 variable {k : Type u} [Field k] {E : Type (u + 1)} [Category.{u} E] [Preadditive E] [Linear k E]
   [MonoidalCategory E] [SymmetricCategory E] (t : SuperFiberFunctor k E)
-  {X : CentralCat.{u, u} k (Fin 1) E} {Y : CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+  {X : CentralCat.{u, u} k (Fin 1) E} {Y : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
 
 /-- The 1-morphisms between values of a base change of a multifusion 2-category to super vector
 spaces have adjoints. -/
@@ -72,8 +72,7 @@ theorem IsBaseChange.hasAdjoints (hX : X.toGrayCat.IsMultifusion)
     (hY : ∀ x y : Y.toGrayCat.hom 0 0, IsIdempotentComplete (x ⟶ y)) {x y : X.toGrayCat.hom 0 0}
     (h : (Φ.functor.obj 0 0 x : Y.toGrayCat.hom 0 0) ⟶ Φ.functor.obj 0 0 y) :
     Bicategory.HasAdjoints h := by
-  have : AdmitsFusion k (SuperVec k).1 := VecG.isFusion
-  let _ : RigidCategory (SuperVec k).1 := AdmitsMultitensor.rigidCategory k (SuperVec k).1
+  let _ : RigidCategory (VecG.superVec k) := AdmitsMultitensor.rigidCategory k (VecG.superVec k)
   obtain ⟨f, s, ⟨r⟩⟩ := hΦ.exists_retract h
   have := hY (Φ.functor.obj 0 0 y) (Φ.functor.obj 0 0 x)
   obtain ⟨⟨g, ⟨a⟩⟩, g', ⟨a'⟩⟩ := hX.isFiniteSemisimpleTwoCategory.hasAdjoints f

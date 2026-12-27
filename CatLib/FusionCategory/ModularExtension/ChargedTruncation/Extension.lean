@@ -110,7 +110,7 @@ theorem exists_extension_of_isCharged (hC : IsSlightlyDegenerate ℂ C)
       HasTrivialMugerCenter M ∧ IsFaithfulExactLinear ℂ ι ∧ ι.Full ∧
         IsMinimalExtension ι ∧ IsFusionSubcategory ℂ ι.essImage ∧
         braidedCentralizer ι.essImage = (mugerCenter C).map ι ∧
-        IsBraidedEquivalent ℂ (braidedCentralizer ι.essImage).FullSubcategory (SuperVec ℂ).1 ∧
+        IsBraidedEquivalent ℂ (braidedCentralizer ι.essImage).FullSubcategory (SVec ℂ) ∧
         globalDim ℂ M = 2 * globalDim ℂ C := by
   let _ := AdmitsLocallyFinite.toAbelian ℂ Z
   obtain ⟨lam, hlam'⟩ := IsAlgClosed.exists_pow_nat_eq τ⁻¹ two_pos

@@ -52,12 +52,11 @@ theorem eq_zero_of_braiding (h2 : (2 : k) ≠ 0) {S : D} (hS : (β_ S S).hom = -
 
 /-- **A morphism to the unit is determined by the even part**, from a value of a braided functor on
 super vector spaces. -/
-theorem eq_of_even [IsAlgClosed k] (h2 : (2 : k) ≠ 0) (K : (SuperVec k).1 ⥤ D) [K.Braided]
-    [K.Additive] {v : (SuperVec k).1} {g g' : K.obj v ⟶ 𝟙_ D}
-    (h : ∀ a : 𝟙_ (SuperVec k).1 ⟶ v, K.map a ≫ g = K.map a ≫ g') : g = g' := by
-  have hS : AdmitsFusion k (SuperVec k).1 := SuperVec.isFusion k
-  have : HasKernels (SuperVec k).1 := AdmitsLocallyFinite.hasKernels k _
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (SuperVec k).fst)
+theorem eq_of_even [IsAlgClosed k] (h2 : (2 : k) ≠ 0) (K : (VecG.superVec k) ⥤ D) [K.Braided]
+    [K.Additive] {v : (VecG.superVec k)} {g g' : K.obj v ⟶ 𝟙_ D}
+    (h : ∀ a : 𝟙_ (VecG.superVec k) ⟶ v, K.map a ≫ g = K.map a ≫ g') : g = g' := by
+  have : HasKernels (VecG.superVec k) := AdmitsLocallyFinite.hasKernels k _
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (VecG.superVec k))
   obtain ⟨m, s, i, p, hsum⟩ := exists_simpleClass_decomposition k v
   have h1 (j : Fin m) : K.map (i j) ≫ g = K.map (i j) ≫ g' := by
     have : Simple (s j).rep := inferInstance

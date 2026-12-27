@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.UnitPairing
 /-
 No corner of a multifusion 2-category with simple centre is zero.
 -/
@@ -38,31 +39,30 @@ variable {k : Type u} [Field k] {D : LinearGrayCat.{u, u} k (Fin 1)}
 
 open MonoidalCategory in
 /-- Morphisms from the identity central endomorphism that are not zero have a retraction. -/
-theorem exists_comp_eq_id {J : D.CentralFunctor (SuperVec k).1} (hJ : J.lift.IsEquivalence)
+theorem exists_comp_eq_id {J : D.CentralFunctor (VecG.superVec k)} (hJ : J.lift.IsEquivalence)
     {A : D.CentralEnd} {g : 𝟙_ D.CentralEnd ⟶ A} (hg : g ≠ 0) : ∃ r : A ⟶ 𝟙_ _, g ≫ r = 𝟙 _ := by
-  have hS : AdmitsFusion k (SuperVec k).1 := SuperVec.isFusion k
-  have : Simple (𝟙_ (SuperVec k).1) := AdmitsTensor.simple_unit k _
-  have : Limits.HasKernels (SuperVec k).1 := AdmitsLocallyFinite.hasKernels k _
+  have : Simple (𝟙_ (VecG.superVec k)) := AdmitsTensor.simple_unit k _
+  have : Limits.HasKernels (VecG.superVec k) := AdmitsLocallyFinite.hasKernels k _
   let ε := Functor.Monoidal.εIso J.lift
   let i := J.lift.objObjPreimageIso A
   obtain ⟨γ, hγ⟩ := J.lift.map_surjective (ε.inv ≫ g ≫ i.inv)
   have hγ0 : γ ≠ 0 := by
     rintro rfl
-    have h : J.lift.map (0 : 𝟙_ (SuperVec k).1 ⟶ J.lift.objPreimage A) = 0 :=
+    have h : J.lift.map (0 : 𝟙_ (VecG.superVec k) ⟶ J.lift.objPreimage A) = 0 :=
       CentralEnd.hom_ext fun i => by
         have := (J.linear i).1
         exact (J.fn i).map_zero _ _
     refine hg ?_
     rw [← cancel_epi ε.inv, ← cancel_mono i.inv, Category.assoc, ← hγ, h]
     simp
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (SuperVec k).fst)
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (VecG.superVec k))
   obtain ⟨ρ, hρ⟩ := HasSimpleBiproduct.exists_comp_eq_id (CatLib.HasSimpleBiproducts.decompose _) hγ0
   refine ⟨i.inv ≫ J.lift.map ρ ≫ ε.inv, ?_⟩
   simpa [hγ] using congrArg (ε.hom ≫ · ≫ ε.inv) (congrArg J.lift.map hρ)
 
 /-- Endomorphisms of the identity of the unit that are not zero act together on some object. -/
 theorem exists_scalar_comp_coscalar_ne_zero [IsAlgClosed k] (hD : D.IsMultifusion)
-    {J : D.CentralFunctor (SuperVec k).1} (hJ : J.lift.IsEquivalence) (he : e ≠ 0) (he' : e' ≠ 0) :
+    {J : D.CentralFunctor (VecG.superVec k)} (hJ : J.lift.IsEquivalence) (he : e ≠ 0) (he' : e' ≠ 0) :
     ∃ x : D.hom 0 0, scalar D e x ≫ coscalar D e' x ≠ 0 := by
   by_contra! h
   obtain ⟨A, c, hA, hu⟩ := exists_cofree (D := D) (𝟙 (D.unit 0))
@@ -91,7 +91,7 @@ theorem exists_scalar_comp_coscalar_ne_zero [IsAlgClosed k] (hD : D.IsMultifusio
 end
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {n : ℕ}
-  {X : Framed.{u, u} k (Fin (n + 1)) (SuperVec k).1} (hX : X.IsSplit)
+  {X : Framed.{u, u} k (Fin (n + 1)) (VecG.superVec k)} (hX : X.IsSplit)
 
 include hX in
 /-- **No corner is zero.** -/

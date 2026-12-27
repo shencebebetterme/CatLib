@@ -55,7 +55,7 @@ variable {k : Type u} [Field k]
 /-- **Morita contexts are recognised on the pairs of the first object and another one**, if all
 objects between two different objects are products through the first one. -/
 theorem invertibleContext_of_pairs {n : ℕ}
-    (D : CentralCat.{u, u} k (Fin (n + 1)) (SuperVec k).1)
+    (D : CentralCat.{u, u} k (Fin (n + 1)) (VecG.superVec k))
     (h : ∀ j, InvertibleContext k (D.reindex ![0, j]))
     (h' : ∀ i j, i ≠ j → ∀ x : D.toGrayCat.hom i j, ∃ (y : D.toGrayCat.hom i 0)
       (y' : D.toGrayCat.hom 0 j), D.toGrayCat.tensor y y' = x) : InvertibleContext k D := by

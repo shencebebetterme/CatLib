@@ -64,7 +64,7 @@ theorem exists_spaceAct_eq [Finite G] (σ : space k G ≅ space k G) [hσ : NatT
 finite group identifies them with the super vector spaces with an action of the group in which the
 central element acts by the parity, and the group with the automorphisms of the functor. -/
 theorem exists_equivariantization [IsAlgClosed k] [CharZero k] [Finite G] {u : G}
-    {hu : u ∈ Subgroup.center G} (hu2 : u * u = 1) (F : FDRep k G ⥤ (SuperVec k).1) [F.Monoidal]
+    {hu : u ∈ Subgroup.center G} (hu2 : u * u = 1) (F : FDRep k G ⥤ (VecG.superVec k)) [F.Monoidal]
     [F.Additive] [F.Linear k] (hF : ∀ X Y, μ F X Y ≫ F.map (FDRep.superBraiding u hu X Y) =
       (β_ (F.obj X) (F.obj Y)).hom ≫ μ F Y X) :
     ∃ t : Equivariantization F G u fun V => (CatLib.TwoCategory.parity k).toIdInvolution.app V,
@@ -89,7 +89,7 @@ theorem exists_equivariantization [IsAlgClosed k] [CharZero k] [Finite G] {u : G
       rw [← hp]
       exact (ξ g).inv.naturality _)
   choose a ha ha' using h1
-  have hκ' {X : (SuperVec k).1} {Y : FDRep k G} {f g : X ⟶ F.obj Y}
+  have hκ' {X : (VecG.superVec k)} {Y : FDRep k G} {f g : X ⟶ F.obj Y}
       (h : W.map f ≫ κ.hom.app Y = W.map g ≫ κ.hom.app Y) : f = g :=
     W.map_injective ((cancel_mono (κ.hom.app Y)).1 h)
   have h2 (g : G) (X : FDRep k G) : W.map ((a g).hom.app X) ≫ κ.hom.app X =

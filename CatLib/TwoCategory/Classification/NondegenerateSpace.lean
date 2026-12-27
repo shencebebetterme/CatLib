@@ -41,13 +41,13 @@ variable (k : Type u) [Field k]
 
 open scoped Classical in
 /-- The power of the parity automorphism of `sVect` by an element of `ℤ/2`. -/
-def parityPow (z : ParityGroup.{u + 1}) : 𝟭 (SuperVec k).1 ≅ 𝟭 (SuperVec k).1 :=
+def parityPow (z : ParityGroup.{u + 1}) : 𝟭 (VecG.superVec k) ≅ 𝟭 (VecG.superVec k) :=
   if z = 1 then Iso.refl _ else (parity k).natIso
 
 instance parityPow_isMonoidal (z : ParityGroup.{u + 1}) : NatTrans.IsMonoidal (parityPow k z).hom := by
   unfold parityPow
   split
-  · exact inferInstanceAs (NatTrans.IsMonoidal (𝟙 (𝟭 (SuperVec k).1)))
+  · exact inferInstanceAs (NatTrans.IsMonoidal (𝟙 (𝟭 (VecG.superVec k))))
   · infer_instance
 
 theorem parityPow_one : parityPow k 1 = Iso.refl _ := if_pos rfl
@@ -92,7 +92,7 @@ def parityIso (z : ParityGroup.{u + 1}) (A : SVectNondegenerate k) : A.embedding
   (Functor.leftUnitor A.embedding).symm ≪≫ Functor.isoWhiskerRight (parityPow k z) A.embedding ≪≫
     Functor.leftUnitor A.embedding
 
-theorem parityIso_app (z : ParityGroup.{u + 1}) (A : SVectNondegenerate k) (e : (SuperVec k).1) :
+theorem parityIso_app (z : ParityGroup.{u + 1}) (A : SVectNondegenerate k) (e : (VecG.superVec k)) :
     (parityIso z A).hom.app e = A.embedding.map ((parityPow k z).hom.app e) :=
   (Category.id_comp _).trans (Category.comp_id _)
 
@@ -120,7 +120,7 @@ structure NondegenerateSimplex (ι : Type) [Preorder ι] where
   /-- The monoidal natural isomorphisms. -/
   comp {i j l : ι} (p : i ≤ j) (q : j ≤ l) : hom p ≫ hom q ⟶ hom (p.trans q)
   /-- They are compatible with the identifications. -/
-  comp_iso {i j l : ι} (p : i ≤ j) (q : j ≤ l) (e : (SuperVec k).1) :
+  comp_iso {i j l : ι} (p : i ≤ j) (q : j ≤ l) (e : (VecG.superVec k)) :
     (natTrans (comp p q)).app ((obj i).embedding.obj e) ≫ (iso (p.trans q)).hom.app e =
       (functorOf (hom q)).map ((iso p).hom.app e) ≫ (iso q).hom.app e
   /-- They are associative. -/
@@ -166,7 +166,7 @@ def smulIso {i j : Fin (n + 1)} (p : i ≤ j) :
     (x.obj i).embedding ⋙ functorOf (x.hom p) ≅ (x.obj j).embedding :=
   x.iso p ≪≫ parityIso (z.map (homOfLE p)) (x.obj j)
 
-theorem smulIso_app {i j : Fin (n + 1)} (p : i ≤ j) (e : (SuperVec k).1) :
+theorem smulIso_app {i j : Fin (n + 1)} (p : i ≤ j) (e : (VecG.superVec k)) :
     (smulIso z x p).hom.app e = (x.iso p).hom.app e ≫
       (x.obj j).embedding.map ((parityPow k (z.map (homOfLE p))).hom.app e) :=
   congrArg ((x.iso p).hom.app e ≫ ·) (parityIso_app _ _ e)
@@ -177,7 +177,7 @@ theorem smulIso_isMonoidal {i j : Fin (n + 1)} (p : i ≤ j) :
   dsimp only [smulIso, parityIso, Iso.trans_hom, Iso.symm_hom, Functor.isoWhiskerRight_hom]
   infer_instance
 
-theorem comp_smulIso {i j l : Fin (n + 1)} (p : i ≤ j) (q : j ≤ l) (e : (SuperVec k).1) :
+theorem comp_smulIso {i j l : Fin (n + 1)} (p : i ≤ j) (q : j ≤ l) (e : (VecG.superVec k)) :
     (natTrans (x.comp p q)).app ((x.obj i).embedding.obj e) ≫
         (smulIso z x (p.trans q)).hom.app e =
       (functorOf (x.hom q)).map ((smulIso z x p).hom.app e) ≫ (smulIso z x q).hom.app e := by
@@ -285,7 +285,7 @@ theorem natTrans_eqToHom {f g : A.toBraidedFusionCat ⟶ B.toBraidedFusionCat} (
   rfl
 
 theorem Hom.toEquivalenceComp_iso (f : A ⟶ B) (g : B ⟶ C) (h : A ⟶ C) (w : h = f ≫ g)
-    (e : (SuperVec k).1) :
+    (e : (VecG.superVec k)) :
     (natTrans (toEquivalenceComp f g h w)).app (A.embedding.obj e) ≫ (Hom.iso h).hom.app e =
       (Hom.functor g).map ((Hom.iso f).hom.app e) ≫ (Hom.iso g).hom.app e := by
   subst w

@@ -117,7 +117,7 @@ end
 /-- Strict functors to Morita contexts that are equivalences on 1-morphisms are weak equivalences if
 no 2-category of morphisms of the source is zero. -/
 theorem _root_.CatLib.HigherCategory.MultifusionClassification.InvertibleContext.isWeakEquivalence {k : Type u} [Field k]
-    [IsAlgClosed k] [CharZero k] {n : ℕ} {X Y : CentralCat.{u, u} k (Fin (n + 1)) (SuperVec k).1}
+    [IsAlgClosed k] [CharZero k] {n : ℕ} {X Y : CentralCat.{u, u} k (Fin (n + 1)) (VecG.superVec k)}
     (hY : InvertibleContext k Y) (Φ : X ⟶ Y)
     (h : ∀ i j (x y : X.toGrayCat.hom i j), ((Φ.functor.fn i j).map x y).IsEquivalence)
     (hX : ∀ i j, ∃ x : X.toGrayCat.hom i j, ¬ IsZero (𝟙 x)) :

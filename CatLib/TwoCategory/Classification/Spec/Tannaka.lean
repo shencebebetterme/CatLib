@@ -39,7 +39,7 @@ variable {k : Type u} [Field k] {E : Type (u + 1)} [Category.{u} E] [Preadditive
   [MonoidalCategory E] [SymmetricCategory E] (P : FreeModel k E)
 
 /-- The values of an object at the points of a model of the spectrum. -/
-def evaluation : E ⥤ P.Obj ⥤ (SuperVec k).1 where
+def evaluation : E ⥤ P.Obj ⥤ (VecG.superVec k) where
   obj e :=
     { obj := fun p => (P.fiber.obj p).functor.obj e
       map := fun f => (P.fiber.map f).iso.hom.app e
@@ -51,7 +51,7 @@ def evaluation : E ⥤ P.Obj ⥤ (SuperVec k).1 where
 
 /-- A functor from a model of the spectrum to super vector spaces is a *representation* if its
 morphisms are isomorphisms and the parity acts by the parity of super vector spaces. -/
-structure IsRepresentation (V : P.Obj ⥤ (SuperVec k).1) : Prop where
+structure IsRepresentation (V : P.Obj ⥤ (VecG.superVec k)) : Prop where
   /-- The morphisms act by isomorphisms. -/
   isIso {p q : P.Obj} (f : p ⟶ q) : IsIso (V.map f)
   /-- The parity acts by the parity. -/
@@ -75,7 +75,7 @@ theorem full_faithful_evaluation : P.evaluation.Full ∧ P.evaluation.Faithful :
     exact congrArg (· ≫ _) congr($(h).app x.left)
 
 /-- **Tannaka duality**, second half: every representation is the values of an object. -/
-theorem exists_evaluation_iso {V : P.Obj ⥤ (SuperVec k).1} (hV : P.IsRepresentation V) :
+theorem exists_evaluation_iso {V : P.Obj ⥤ (VecG.superVec k)} (hV : P.IsRepresentation V) :
     ∃ e : E, Nonempty (P.evaluation.obj e ≅ V) := by
   obtain ⟨W, ⟨i⟩⟩ := exists_iso_comp_of_contracts P.contracts V hV.isIso
   obtain ⟨X, ⟨j⟩⟩ := exists_specValue_iso W fun t => by

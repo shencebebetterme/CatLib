@@ -154,11 +154,11 @@ end
 spectrum with the delooping of `sVect` as value everywhere. -/
 theorem exists_words {E : Type (u + 1)} [Category.{u} E] [Preadditive E] [Linear k E]
     [MonoidalCategory E] [SymmetricCategory E] (P : FreeModel k E) :
-    ∃ V : P.Obj ⥤ CentralCat.{u, u} k (Fin 1) (SuperVec k).1,
+    ∃ V : P.Obj ⥤ CentralCat.{u, u} k (Fin 1) (VecG.superVec k),
       (∀ p, V.map (P.parity.app p) = (CentralCat.twist (parity k)).app (V.obj p)) ∧
       ∀ p, Subsingleton ((V.obj p).toGrayCat.hom 0 0) ∧
         ((V.obj p).central.fn 0).IsEquivalence := by
-  let T : WittContext.{u, u} k 0 ⥤ CentralCat.{u, u} k (Fin 1) (SuperVec k).1 :=
+  let T : WittContext.{u, u} k 0 ⥤ CentralCat.{u, u} k (Fin 1) (VecG.superVec k) :=
     { obj := fun X => X.1
       map := fun Φ => Φ.1 }
   refine ⟨signedSuper P ⋙ positiveDelooping k ⋙ T, fun p => ?_,

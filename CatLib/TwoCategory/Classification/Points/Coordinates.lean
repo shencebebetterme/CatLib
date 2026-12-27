@@ -120,10 +120,9 @@ theorem Corresponds.eq_character [CharZero k] [AdmitsMultifusion k F]
     {χ χ' : UniversalCharacter X.base A} (h : X.Corresponds e χ σ)
     (h' : X.Corresponds e χ' σ) : χ = χ' := by
   obtain ⟨θ, hθ⟩ := (χ.bijective A).2 χ'.hom
-  have := SuperVec.isFusion k
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (SuperVec k).1)
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (VecG.superVec k))
   have h1 : θ = 𝟙 A := N.hom_ext_of_character e fun p i => hom_ext_of_simple k fun a =>
-    congrArg End.asHom <| (unitScalar k (SuperVec k).1).injective <| by
+    congrArg End.asHom <| (unitScalar k (VecG.superVec k)).injective <| by
       rw [CategoryTheory.Functor.map_id, Category.id_comp, ← h' p i a, ← hθ, ← Category.assoc, ← h,
         unitValue_comp, X.map_comp_pushLeg]
   subst h1
@@ -133,9 +132,9 @@ theorem Corresponds.eq_character [CharZero k] [AdmitsMultifusion k F]
 
 variable {B : E} [MonObj B] (ε : UniversalCharacter X.base B)
   {ζ : ∀ p, Fin ((N.sheets.obj p).last + 1) →
-    ((P.fiber.obj p).functor.obj B ⟶ 𝟙_ (SuperVec k).1)}
+    ((P.fiber.obj p).functor.obj B ⟶ 𝟙_ (VecG.superVec k))}
   (hζ : ∀ p i b, (σ.equiv p i).toFun (unitValue (X.target.obj p).central (X.pushLeg ε.hom p) b) =
-    unitScalar k (SuperVec k).1 (End.of (b ≫ ζ p i)))
+    unitScalar k (VecG.superVec k) (End.of (b ≫ ζ p i)))
 
 include hζ
 
@@ -143,17 +142,16 @@ include hζ
 private theorem map_coordinates {p q : P.Obj} (g : p ⟶ q)
     (i : Fin ((N.sheets.obj p).last + 1)) :
     (P.fiber.map g).iso.hom.app B ≫ ζ q (Equiv.toFun (N.sheets.map g) i) = ζ p i := by
-  have := SuperVec.isFusion k
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (SuperVec k).1)
-  refine hom_ext_of_simple k fun b => congrArg End.asHom <| (unitScalar k (SuperVec k).1).injective ?_
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (VecG.superVec k))
+  refine hom_ext_of_simple k fun b => congrArg End.asHom <| (unitScalar k (VecG.superVec k)).injective ?_
   rw [← Category.assoc, ← hζ, ← X.unitMap_unitValue, σ.equiv_map, hζ]
 
 variable [AdmitsMultifusion k E]
 
 /-- The elements are determined by the coordinates, which are arbitrary. -/
 private theorem bijective_coordinates (p : P.Obj) : Function.Bijective
-    fun (b : 𝟙_ _ ⟶ (P.fiber.obj p).functor.obj B) i => unitScalar k (SuperVec k).1 (End.of (b ≫ ζ p i)) := by
-  have h1 : (fun (b : 𝟙_ _ ⟶ (P.fiber.obj p).functor.obj B) i => unitScalar k (SuperVec k).1 (End.of (b ≫ ζ p i))) =
+    fun (b : 𝟙_ _ ⟶ (P.fiber.obj p).functor.obj B) i => unitScalar k (VecG.superVec k) (End.of (b ≫ ζ p i)) := by
+  have h1 : (fun (b : 𝟙_ _ ⟶ (P.fiber.obj p).functor.obj B) i => unitScalar k (VecG.superVec k) (End.of (b ≫ ζ p i))) =
       (fun (a : (X.target.obj p).Unit) i => (σ.equiv p i).toFun a) ∘
         unitValue (X.target.obj p).central (X.pushLeg ε.hom p) :=
     funext fun b => funext fun i => (hζ p i b).symm
@@ -186,10 +184,9 @@ private theorem exists_hom_of_coordinates : ∃ θ : A ⟶ B, ∀ p i,
     (P.fiber.obj p).functor.map θ ≫ ζ p i = pointCharacter e (N.point i) := by
   choose f hf using fun p (i : Fin ((N.sheets.obj p).last + 1)) =>
     (bijective_coordinates ε hζ p).2 (Pi.single i 1)
-  have := SuperVec.isFusion k
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (SuperVec k).1)
-  have hf' (p i j) : f p i ≫ ζ p j = (Pi.single i 1 : _ → k) j • 𝟙 (𝟙_ (SuperVec k).1) :=
-    congrArg End.asHom <| (unitScalar k (SuperVec k).1).injective
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (VecG.superVec k))
+  have hf' (p i j) : f p i ≫ ζ p j = (Pi.single i 1 : _ → k) j • 𝟙 (𝟙_ (VecG.superVec k)) :=
+    congrArg End.asHom <| (unitScalar k (VecG.superVec k)).injective
       ((congrFun (hf p i) j).trans (unitScalar_smul k _).symm)
   let θ (p : P.Obj) : (P.fiber.obj p).functor.obj A ⟶ (P.fiber.obj p).functor.obj B :=
     ∑ i, pointCharacter e (N.point i) ≫ f p i
@@ -244,12 +241,11 @@ private theorem isIso_of_coordinates (hπ : DominantBySimpleSubobjects π) : IsI
     rw [← hθ, ← Functor.map_comp_assoc, h, Functor.map_comp_assoc]⟩
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := E)
   obtain ⟨r, hr⟩ := exists_retraction k θ
-  have := SuperVec.isFusion k
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (SuperVec k).1)
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (VecG.superVec k))
   refine ⟨r, hr, hom_ext_of_map_coordinates ε hζ fun p i => hom_ext_of_simple k fun b => ?_⟩
   let t := (P.fiber.obj p).functor
   -- the characters of the points take arbitrary values
-  let c (i : Fin ((N.sheets.obj p).last + 1)) : {χ : t.obj A ⟶ 𝟙_ (SuperVec k).1 //
+  let c (i : Fin ((N.sheets.obj p).last + 1)) : {χ : t.obj A ⟶ 𝟙_ (VecG.superVec k) //
       η[t.obj A] ≫ χ = 𝟙 _ ∧ μ[t.obj A] ≫ χ = (χ ⊗ₘ χ) ≫ (λ_ _).hom} :=
     ⟨pointCharacter e (N.point i), one_comp_pointCharacter e _, mul_comp_pointCharacter e _⟩
   have hc : Function.Injective c := fun i j hij => by
@@ -257,9 +253,9 @@ private theorem isIso_of_coordinates (hπ : DominantBySimpleSubobjects π) : IsI
     exact N.eq_of_hom f.hom
   obtain ⟨a, ha⟩ := surjective_of_linearIndependent
     ((linearIndependent_character k (t.obj A)).comp c hc)
-      fun i => unitScalar k (SuperVec k).1 (End.of (b ≫ ζ p i))
+      fun i => unitScalar k (VecG.superVec k) (End.of (b ≫ ζ p i))
   have h1 : a ≫ t.map θ = b := (bijective_coordinates ε hζ p).1 (funext fun i =>
-    (congrArg (unitScalar k (SuperVec k).1) (congrArg End.of ((Category.assoc _ _ _).trans
+    (congrArg (unitScalar k (VecG.superVec k)) (congrArg End.of ((Category.assoc _ _ _).trans
       (congrArg (a ≫ ·) (hθ p i))))).trans (congrFun ha i))
   rw [← h1, Category.assoc, Category.assoc, ← t.map_comp_assoc, ← t.map_comp_assoc, reassoc_of% hr,
     Category.comp_id]

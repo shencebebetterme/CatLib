@@ -134,7 +134,7 @@ theorem exists_extension_of_forall_charged (hC : IsSlightlyDegenerate ℂ C) :
       HasTrivialMugerCenter M ∧ IsFaithfulExactLinear ℂ ι ∧ ι.Full ∧
         IsMinimalExtension ι ∧ IsFusionSubcategory ℂ ι.essImage ∧
         braidedCentralizer ι.essImage = (mugerCenter C).map ι ∧
-        IsBraidedEquivalent ℂ (braidedCentralizer ι.essImage).FullSubcategory (SuperVec ℂ).1 ∧
+        IsBraidedEquivalent ℂ (braidedCentralizer ι.essImage).FullSubcategory (SVec ℂ) ∧
         globalDim ℂ M = 2 * globalDim ℂ C := by
   obtain ⟨M₀, iC, iP, iL, iM, hF, G, hGm, hGt, hGe⟩ :=
     exists_small_isFusion_isTensorEquivalent.{0, v, u} ℂ M
@@ -175,7 +175,7 @@ theorem exists_extension_of_forall_charged (hC : IsSlightlyDegenerate ℂ C) :
     have := AdmitsLocallyFinite.hasFiniteBiproducts ℂ C
     exact (isFusionSubcategory_iff_isThickMonoidal ℂ _).2 (isThickMonoidal_essImage ι')
   · refine (isBraidedEquivalent_fullSubcategory_of_essImage ℂ ((mugerCenter C).ι ⋙ ι')
-      (braidedCentralizer ι'.essImage) ?_).symm.trans (IsSlightlyDegenerate.iff_matrix.mp hC)
+      (braidedCentralizer ι'.essImage) ?_).symm.trans (SuperCenter.slightlyDegenerate_iff.mp hC)
     rw [hcent]
     ext Y
     exact ⟨fun ⟨X, e⟩ => ⟨X.obj, X.property, e⟩, fun ⟨X, hX, e⟩ => ⟨⟨X, hX⟩, e⟩⟩

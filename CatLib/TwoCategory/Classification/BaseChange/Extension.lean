@@ -44,7 +44,7 @@ variable {k : Type u} [Field k] {E : Type (u + 1)} [Category.{u} E] [Preadditive
 section
 
 variable {t t' : SuperFiberFunctor k E} {X X' : CentralCat.{u, u} k (Fin 1) E}
-  {Y Y' Z Z' : CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+  {Y Y' Z Z' : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
 
 /-- The identity of a super fibre functor does not change morphisms. -/
 theorem comp_restrictAlong_id (c : X ⟶ restricted t.functor Y) :
@@ -81,11 +81,11 @@ variable [AdmitsMultifusion k E]
 
 /-- The completed base change of a linear Gray monoid over `E` along `t : E ⥤ sVect`. -/
 noncomputable def extension (X : CentralCat.{u, u} k (Fin 1) E) (t : SuperFiberFunctor k E)
-    (V : CentralCat.{u, u} k (Fin 1) (SuperVec k).1) : CentralCat.{u, u} k (Fin 1) (SuperVec k).1 :=
+    (V : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)) : CentralCat.{u, u} k (Fin 1) (VecG.superVec k) :=
   completed.obj (along X t V)
 
 variable {X X' X'' : CentralCat.{u, u} k (Fin 1) E} {t t' t'' : SuperFiberFunctor k E}
-  {V V' V'' : CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+  {V V' V'' : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
 
 /-- Completed base changes are functorial. -/
 noncomputable def extensionMap (Φ : X ⟶ X') (f : t ⟶ t') (Ψ : V ⟶ V') :
@@ -93,7 +93,7 @@ noncomputable def extensionMap (Φ : X ⟶ X') (f : t ⟶ t') (Ψ : V ⟶ V') :
   completed.map (alongMap Φ f Ψ)
 
 theorem extensionMap_id (X : CentralCat.{u, u} k (Fin 1) E) (t : SuperFiberFunctor k E)
-    (V : CentralCat.{u, u} k (Fin 1) (SuperVec k).1) : extensionMap (𝟙 X) (𝟙 t) (𝟙 V) = 𝟙 _ :=
+    (V : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)) : extensionMap (𝟙 X) (𝟙 t) (𝟙 V) = 𝟙 _ :=
   (congrArg completed.map (alongMap_id X t V)).trans (completed.map_id _)
 
 theorem extensionMap_comp (Φ : X ⟶ X') (Φ' : X' ⟶ X'') (f : t ⟶ t') (f' : t' ⟶ t'') (Ψ : V ⟶ V')
@@ -103,7 +103,7 @@ theorem extensionMap_comp (Φ : X ⟶ X') (Φ' : X' ⟶ X'') (f : t ⟶ t') (f' 
 
 /-- The parity of `t` and of `V` gives the parity of the completed base change. -/
 theorem extensionMap_parity (X : CentralCat.{u, u} k (Fin 1) E) (t : SuperFiberFunctor k E)
-    (V : CentralCat.{u, u} k (Fin 1) (SuperVec k).1) :
+    (V : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)) :
     extensionMap (𝟙 X) (SuperFiberFunctor.parityAction.app t)
       ((CentralCat.twist (parity k)).app V) =
         (CentralCat.twist (parity k)).app (extension X t V) :=
@@ -111,7 +111,7 @@ theorem extensionMap_parity (X : CentralCat.{u, u} k (Fin 1) E) (t : SuperFiberF
 
 /-- The morphism to the completed base change. -/
 noncomputable def extensionLeg (X : CentralCat.{u, u} k (Fin 1) E) (t : SuperFiberFunctor k E)
-    (V : CentralCat.{u, u} k (Fin 1) (SuperVec k).1) :
+    (V : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)) :
     X ⟶ restricted t.functor (extension X t V) :=
   alongLeg X t V ≫ restrictHom t.functor (completedInclusion.app (along X t V))
 
@@ -127,18 +127,18 @@ end
 
 section
 
-variable {Y Y' Y'' V V' V'' : CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+variable {Y Y' Y'' V V' V'' : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
 
 /-- The completed product of two linear Gray monoids over `sVect`. -/
-noncomputable def thickening (Y V : CentralCat.{u, u} k (Fin 1) (SuperVec k).1) :
-    CentralCat.{u, u} k (Fin 1) (SuperVec k).1 :=
+noncomputable def thickening (Y V : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)) :
+    CentralCat.{u, u} k (Fin 1) (VecG.superVec k) :=
   completed.obj (overSuperVec Y V)
 
 /-- Completed products are functorial. -/
 noncomputable def thickeningMap (Φ : Y ⟶ Y') (Ψ : V ⟶ V') : thickening Y V ⟶ thickening Y' V' :=
   completed.map (overMap Φ Ψ)
 
-theorem thickeningMap_id (Y V : CentralCat.{u, u} k (Fin 1) (SuperVec k).1) :
+theorem thickeningMap_id (Y V : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)) :
     thickeningMap (𝟙 Y) (𝟙 V) = 𝟙 _ :=
   (congrArg completed.map (overMap_id Y V)).trans (completed.map_id _)
 
@@ -147,13 +147,13 @@ theorem thickeningMap_comp (Φ : Y ⟶ Y') (Φ' : Y' ⟶ Y'') (Ψ : V ⟶ V') (�
   (congrArg completed.map (overMap_comp Φ Φ' Ψ Ψ')).trans (completed.map_comp _ _)
 
 /-- The parities of the factors give the parity of the completed product. -/
-theorem thickeningMap_parity (Y V : CentralCat.{u, u} k (Fin 1) (SuperVec k).1) :
+theorem thickeningMap_parity (Y V : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)) :
     thickeningMap ((CentralCat.twist (parity k)).app Y) ((CentralCat.twist (parity k)).app V) =
       (CentralCat.twist (parity k)).app (thickening Y V) :=
   (congrArg completed.map (overMap_parity Y V)).trans (completed_map_twist _ _)
 
 /-- The morphism to the completed product. -/
-noncomputable def thickeningLeg (Y V : CentralCat.{u, u} k (Fin 1) (SuperVec k).1) :
+noncomputable def thickeningLeg (Y V : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)) :
     Y ⟶ thickening Y V :=
   overLeg id Y V ≫ completedInclusion.app (overSuperVec Y V)
 
@@ -171,12 +171,12 @@ end
 section
 
 variable [AdmitsMultifusion k E] {t t' : SuperFiberFunctor k E} {X X' : CentralCat.{u, u} k (Fin 1) E}
-  {Y Y' V V' : CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+  {Y Y' V V' : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
 
 /-- The comparison of the completed base change of a linear Gray monoid over `sVect` with its
 completed product. -/
 noncomputable def compare (t : SuperFiberFunctor k E)
-    (Y V : CentralCat.{u, u} k (Fin 1) (SuperVec k).1) :
+    (Y V : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)) :
     extension (restricted t.functor Y) t V ⟶ thickening Y V :=
   completed.map (alongToOver t Y V)
 
@@ -187,7 +187,7 @@ theorem compare_naturality (f : t ⟶ t') (Φ : Y ⟶ Y') (Ψ : V ⟶ V') :
     (alongToOver_naturality f Φ Ψ)).trans (completed.map_comp _ _))
 
 theorem extensionLeg_compare (t : SuperFiberFunctor k E)
-    (Y V : CentralCat.{u, u} k (Fin 1) (SuperVec k).1) :
+    (Y V : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)) :
     extensionLeg (restricted t.functor Y) t V ≫ restrictHom t.functor (compare t Y V) =
       restrictHom t.functor (thickeningLeg Y V) := by
   refine (Category.assoc _ _ _).trans ((congrArg (alongLeg _ t V ≫ ·)
@@ -201,11 +201,11 @@ theorem extensionLeg_compare (t : SuperFiberFunctor k E)
 /-- The comparison of the completed base change of a linear Gray monoid over `E` with the completed
 product of a linear Gray monoid over `sVect` to which it is mapped. -/
 noncomputable def compareLeg (c : X ⟶ restricted t.functor Y)
-    (V : CentralCat.{u, u} k (Fin 1) (SuperVec k).1) : extension X t V ⟶ thickening Y V :=
+    (V : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)) : extension X t V ⟶ thickening Y V :=
   extensionMap c (𝟙 t) (𝟙 V) ≫ compare t Y V
 
 theorem extensionLeg_compareLeg (c : X ⟶ restricted t.functor Y)
-    (V : CentralCat.{u, u} k (Fin 1) (SuperVec k).1) :
+    (V : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)) :
     extensionLeg X t V ≫ restrictHom t.functor (compareLeg c V) =
       c ≫ restrictHom t.functor (thickeningLeg Y V) := by
   have h : extensionLeg X t V ≫ restrictHom t.functor (extensionMap c (𝟙 t) (𝟙 V)) =

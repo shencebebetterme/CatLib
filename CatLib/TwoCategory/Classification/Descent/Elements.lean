@@ -41,23 +41,23 @@ variable {k : Type u} [Field k] {E : Type (u + 1)} [Category.{u} E] [Preadditive
 
 /-- The multiples of a 1-morphism over the model. -/
 def multiples (g : x ⟶ y) :
-    (SuperVec k).1 ⥤ (upstairs P D hD x ⟶ upstairs P D hD y) :=
+    (VecG.superVec k) ⥤ (upstairs P D hD x ⟶ upstairs P D hD y) :=
   centralAct (superSections P D) (upstairs P D hD y) ⋙
     Bicategory.precomp (upstairs P D hD y) (upstairsHom P D hD g)
 
 /-- The 2-morphisms from the values of a 1-morphism to the multiples of another one. -/
-noncomputable def coefficientFamily (f g : x ⟶ y) : P.Obj ⥤ (SuperVec k).1 ⥤ ModuleCat.{u} k :=
+noncomputable def coefficientFamily (f g : x ⟶ y) : P.Obj ⥤ (VecG.superVec k) ⥤ ModuleCat.{u} k :=
   Section.values (D := (centralDiagram (superFamily P D) (faithful_superFamily P D)).hom 0 0)
     (x := upstairs P D hD x) (y := upstairs P D hD y) (upstairsHom P D hD f) (multiples P D hD g)
 
 /-- The 2-morphism of an element. -/
-def ofElement {f g : x ⟶ y} {q : P.Obj} {s : (SuperVec k).1}
+def ofElement {f g : x ⟶ y} {q : P.Obj} {s : (VecG.superVec k)}
     (θ : ((coefficientFamily P D hD f g).obj q).obj s) :
     overApp (F := superFamily P D) (faithful_superFamily P D) (upstairsHom P D hD f) q ⟶
       overApp (F := superFamily P D) (faithful_superFamily P D) (upstairsHom P D hD g ≫
         (centralAct (superSections P D) (upstairs P D hD y)).obj s) q := θ
 
-theorem cell_coefficientFamily_map {f g : x ⟶ y} {q : P.Obj} {s s' : (SuperVec k).1} (m : s ⟶ s')
+theorem cell_coefficientFamily_map {f g : x ⟶ y} {q : P.Obj} {s s' : (VecG.superVec k)} (m : s ⟶ s')
     (θ : ((coefficientFamily P D hD f g).obj q).obj s) :
     cell (ofElement P D hD (((coefficientFamily P D hD f g).obj q).map m θ)) =
       cell (ofElement P D hD θ) *
@@ -74,7 +74,7 @@ def orbitValue (p : P.Obj) : orbitSections P D hD ⟶
   valueOver (orbitFamily P D hD) (faithful_orbitFamily P D hD) ((Orbits.proj P.parity).obj p)
 
 omit [Finite (ConnectedComponents P.Obj)] in
-theorem cell_coefficientMap {f g : x ⟶ y} {p : P.Obj} {a : E} {s : (SuperVec k).1}
+theorem cell_coefficientMap {f g : x ⟶ y} {p : P.Obj} {a : E} {s : (VecG.superVec k)}
     (ε : (P.fiber.obj p).functor.obj a ⟶ s)
     (η : f ⟶ g ≫ (centralAct (orbitSections P D hD) y).obj a) :
     cell (coefficientMap (t := (P.fiber.obj p).functor) (Y := (superFamily P D).obj p)
@@ -170,7 +170,7 @@ theorem exists_toElement {f g : x ⟶ y} {a : E}
         rw [hη, hη, hθ]
   exact ⟨κ, fun q => (congrArg (toElement P D hD) (hκ _)).trans (hη q)⟩
 
-theorem exists_coefficientMap_eq (f g : x ⟶ y) (p : P.Obj) (s : (SuperVec k).1) :
+theorem exists_coefficientMap_eq (f g : x ⟶ y) (p : P.Obj) (s : (VecG.superVec k)) :
     ∃ T : ((coefficientFamily P D hD f g).obj p).obj s →
       ((((orbitValue P D hD p).functor.fn 0 0).map x y).obj f ⟶
         (((orbitValue P D hD p).functor.fn 0 0).map x y).obj g ≫

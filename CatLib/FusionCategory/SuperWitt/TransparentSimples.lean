@@ -4,6 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 05:15:31 +08:00
 -/
 module
+public import CatLib.Models.GradedVec.Scalar.SVecBridge
 
 public import CatLib.FusionCategory.SuperWitt.Basic
 public import CatLib.FusionCategory.SuperWitt.OddLineLabels
@@ -21,24 +22,18 @@ set_option backward.isDefEq.respectTransparency false
 universe u
 variable (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]
 
+omit [IsAlgClosed k] in
 /-- A simple super vector space is an even or an odd line. -/
 theorem SVec.simple_iso_unit_or_odd (V : SVec k) [Simple V] :
     Nonempty (V ≅ 𝟙_ (SVec k)) ∨ Nonempty (V ≅ oddLine k) := by
-  let := SimpleClass.fintype k (SVec k)
-  let := oddLine_simple k
-  let := FusionCategory.simpleUnit (C := SVec k) k
-  let a := SimpleClass.of (𝟙_ (SVec k))
-  let b := SimpleClass.of (oddLine k)
-  have distinct : a ≠ b := fun h => oddLine_not_unit k (SimpleClass.of_eq_iff.mp h.symm)
-  have rank := rank_le_globalFPDim (C := SVec k) k
-  rw [globalFPDim k] at rank
-  have small : Fintype.card (SimpleClass (SVec k)) ≤ 2 := by exact_mod_cast rank
-  have pair : ({a, b} : Finset _) = Finset.univ := Finset.eq_of_subset_of_card_le (Finset.subset_univ _)
-    (by simpa [distinct] using small)
-  have mem : SimpleClass.of V ∈ ({a, b} : Finset _) := pair ▸ Finset.mem_univ _
-  rcases Finset.mem_insert.mp mem with h | h
-  · exact Or.inl (SimpleClass.of_eq_iff.mp h)
-  · exact Or.inr (SimpleClass.of_eq_iff.mp (Finset.mem_singleton.mp h))
+  let e := (TensorCategory.VecG.sVecEquivalence k).equiv
+  have : Simple (e.inverse.obj V) := simple_obj e.inverse V
+  rcases TensorCategory.VecG.iso_unit_or_fermionLine_of_simple (e.inverse.obj V) with
+    ⟨⟨i⟩⟩ | ⟨⟨i⟩⟩
+  · exact Or.inl ⟨(e.counitIso.app V).symm ≪≫ e.functor.mapIso i ≪≫
+      (Functor.Monoidal.εIso e.functor).symm⟩
+  · exact Or.inr ⟨(e.counitIso.app V).symm ≪≫ e.functor.mapIso i ≪≫
+      TensorCategory.VecG.sVecOddIso k⟩
 
 namespace SuperCenter
 variable {k} {C : Type*} [Category* C] [BraidedFusionCategory k C] (s : SuperCenter k C)

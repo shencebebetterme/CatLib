@@ -45,11 +45,11 @@ theorem cell_of_arr_of_cell {B : Type*} [Bicategory B] {x y x' y' : B} {f g : x 
 
 section
 
-variable {k : Type u} [Field k] {n n' : ℕ} {X : CentralCat.{u, u} k (Fin (n + 1)) (SuperVec k).1}
-  {Y : CentralCat.{u, u} k (Fin (n' + 1)) (SuperVec k).1}
+variable {k : Type u} [Field k] {n n' : ℕ} {X : CentralCat.{u, u} k (Fin (n + 1)) (VecG.superVec k)}
+  {Y : CentralCat.{u, u} k (Fin (n' + 1)) (VecG.superVec k)}
 
 /-- The image of a 2-morphism of the endomorphisms of an object. -/
-def endCell {o : Fin (n + 1)} {z : CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+def endCell {o : Fin (n + 1)} {z : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
     (θ : X.reindex (fun _ => o) ⟶ z) {x y : X.toGrayCat.hom o o} {p q : x ⟶ y} (α : p ⟶ q) :
     GrayCategories.Cells (z.toGrayCat.hom 0 0) :=
   let Φ : LinearTwoFun (X.toGrayCat.hom o o) (z.toGrayCat.hom 0 0) (θ.functor.obj 0 0) :=
@@ -58,7 +58,7 @@ def endCell {o : Fin (n + 1)} {z : CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
 
 /-- A morphism on the endomorphisms of an object, with other names of the objects. -/
 def ofReindex (f : Fin (n + 1) → Fin (n' + 1)) {o : Fin (n + 1)}
-    {z : CentralCat.{u, u} k (Fin 1) (SuperVec k).1} (η : Y.reindex (fun _ => f o) ⟶ z) :
+    {z : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)} (η : Y.reindex (fun _ => f o) ⟶ z) :
     (Y.reindex f).reindex (fun _ => o) ⟶ z := η
 
 /-- **Relations carry Morita contexts to Morita contexts** if both sides have equal images at one

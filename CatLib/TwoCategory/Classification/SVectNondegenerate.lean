@@ -42,7 +42,7 @@ structure SVectNondegenerate where
   /-- It is a fusion category. -/
   [isFusion : AdmitsFusion k carrier]
   /-- The functor from `sVect`. -/
-  embedding : (SuperVec k).1 ⥤ carrier
+  embedding : (VecG.superVec k) ⥤ carrier
   /-- The functor is braided. -/
   [braided : embedding.Braided]
   /-- The functor is linear, full and faithful. -/
@@ -138,7 +138,7 @@ theorem Hom.comp_μ {A B C : SVectNondegenerate k} (f : Hom A B) (g : Hom B C) (
 
 /-- The compatibility of a composite morphism. -/
 theorem Hom.comp_iso {A B C : SVectNondegenerate k} (f : Hom A B) (g : Hom B C)
-    (e : (SuperVec k).1) :
+    (e : (VecG.superVec k)) :
     (f.comp g).iso.hom.app e = g.functor.map (f.iso.hom.app e) ≫ g.iso.hom.app e :=
   Category.id_comp _
 
@@ -179,7 +179,7 @@ def twist (A : SVectNondegenerate k) : Hom A A where
     infer_instance
 
 /-- The component of a twist. -/
-theorem twist_app (A : SVectNondegenerate k) (e : (SuperVec k).1) :
+theorem twist_app (A : SVectNondegenerate k) (e : (VecG.superVec k)) :
     (twist A).iso.hom.app e = A.embedding.map ((parity k).natIso.hom.app e) :=
   (Category.id_comp _).trans ((Category.id_comp _).trans (Category.comp_id _))
 

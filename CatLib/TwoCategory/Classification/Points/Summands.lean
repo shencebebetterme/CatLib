@@ -88,7 +88,7 @@ variable {π : E ⥤ F} [π.Braided] [π.Additive] [π.Linear k] {A : E} [MonObj
 
 /-- The character of a point of `Spec F`. -/
 def pointCharacter (x : CostructuredArrow (SuperFiberFunctor.restrict (k := k) π) t) :
-    t.functor.obj A ⟶ 𝟙_ (SuperVec k).1 :=
+    t.functor.obj A ⟶ 𝟙_ (VecG.superVec k) :=
   push (J := π) x.left.functor x.hom.iso e.hom
 
 theorem one_comp_pointCharacter
@@ -169,7 +169,7 @@ theorem map_pushLeg {a : E} (f : X.base.obj a ⟶ 𝟙_ (X.source.toCentralCat.t
 /-- The values are natural. -/
 theorem unitMap_unitValue {a : E}
     (f : X.base.obj a ⟶ 𝟙_ (X.source.toCentralCat.toGrayCat.EndUnit 0))
-    {p q : P.Obj} (g : p ⟶ q) (b : 𝟙_ (SuperVec k).1 ⟶ (P.fiber.obj p).functor.obj a) :
+    {p q : P.Obj} (g : p ⟶ q) (b : 𝟙_ (VecG.superVec k) ⟶ (P.fiber.obj p).functor.obj a) :
     SuperMultifusion.unitMap (X.target.map g) (unitValue _ (X.pushLeg f p) b) =
       unitValue (X.target.obj q).central (X.pushLeg f q) (b ≫ (P.fiber.map g).iso.hom.app a) := by
   rw [SuperMultifusion.unitMap_unitValue, ← X.map_pushLeg, unitValue_comp]
@@ -243,7 +243,7 @@ points. -/
 def Corresponds (χ : UniversalCharacter X.base A) (σ : PointNumbering N X.target) : Prop :=
   ∀ p i (a : 𝟙_ _ ⟶ (P.fiber.obj p).functor.obj A),
     (σ.equiv p i).toFun (unitValue (X.target.obj p).central (X.pushLeg χ.hom p) a) =
-      unitScalar k (SuperVec k).1 (End.of (a ≫ pointCharacter e (N.point i)))
+      unitScalar k (VecG.superVec k) (End.of (a ≫ pointCharacter e (N.point i)))
 
 variable {X}
 
@@ -280,11 +280,11 @@ theorem exists_numbering (hπ : DominantBySimpleSubobjects π) (N : Numbering π
     (X.target.obj p).exists_point (X.one_pushLeg χ.one p) (X.mul_pushLeg χ.mul p) (hb p)
       (one_comp_pointCharacter e (N.point i)) (mul_comp_pointCharacter e (N.point i))
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := F)
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (SuperVec k).fst)
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (VecG.superVec k))
   have hc' (p : P.Obj) : Function.Bijective (c p) := by
     refine ⟨fun i j hij => ?_, fun χ' => ?_⟩
     · have h1 : pointCharacter e (N.point i) = pointCharacter e (N.point j) :=
-        hom_ext_of_simple k fun a => congrArg End.asHom <| (unitScalar k (SuperVec k).1).injective
+        hom_ext_of_simple k fun a => congrArg End.asHom <| (unitScalar k (VecG.superVec k)).injective
           ((hc p i a).symm.trans ((congrArg (fun t : (X.target.obj p).Point => t.toFun _) hij).trans
             (hc p j a)))
       obtain ⟨f⟩ := nonempty_iso_of_evaluation k π hπ e.bijective h1
@@ -297,9 +297,9 @@ theorem exists_numbering (hπ : DominantBySimpleSubobjects π) (N : Numbering π
       have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := E)
       have := AdmitsMultitensor.monoidalLinear (k := k) (C := E)
       have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := F)
-      have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := (SuperVec k).1)
-      have : Limits.HasFiniteBiproducts (SuperVec k).1 := AdmitsLocallyFinite.hasFiniteBiproducts k _
-      have : IsIdempotentComplete (SuperVec k).1 :=
+      have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := (VecG.superVec k))
+      have : Limits.HasFiniteBiproducts (VecG.superVec k) := AdmitsLocallyFinite.hasFiniteBiproducts k _
+      have : IsIdempotentComplete (VecG.superVec k) :=
         SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite (k := k)
       have := (P.fiber.obj p).linear.1
       have := (P.fiber.obj p).linear.2

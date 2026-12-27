@@ -77,9 +77,7 @@ theorem unitValue_push {D' : Type*} [Category* D'] [MonoidalCategory D'] {K' : S
 
 end
 
-instance (k : Type u) [Field k] : AdmitsFusion k (SuperVec k).1 := SuperVec.isFusion k
-
-instance (k : Type u) [Field k] : Simple (𝟙_ (SuperVec k).1) := AdmitsTensor.simple_unit k _
+instance (k : Type u) [Field k] : Simple (𝟙_ (VecG.superVec k)) := AdmitsTensor.simple_unit k _
 
 namespace SuperMultifusion
 
@@ -89,16 +87,16 @@ variable {k : Type u} [Field k]
 abbrev central (Y : SuperMultifusion k) := Y.toCentralCat.central.fn 0
 
 /-- Weak equivalences carry values to values. -/
-theorem unitMap_unitValue {Y Z : SuperMultifusion k} (Φ : Y ⟶ Z) {v : (SuperVec k).1}
-    (f : Y.central.obj v ⟶ 𝟙_ (Y.toCentralCat.toGrayCat.EndUnit 0)) (a : 𝟙_ (SuperVec k).1 ⟶ v) :
+theorem unitMap_unitValue {Y Z : SuperMultifusion k} (Φ : Y ⟶ Z) {v : (VecG.superVec k)}
+    (f : Y.central.obj v ⟶ 𝟙_ (Y.toCentralCat.toGrayCat.EndUnit 0)) (a : 𝟙_ (VecG.superVec k) ⟶ v) :
     unitMap Φ (unitValue Y.central f a) = unitValue Z.central (pushCentral Φ.1 f) a :=
   (unitValue_push Y.central (Φ.1.functor.endMap 0) (Φ.1.compat.iso 0) (Φ.1.compat.isMonoidal 0) f
     a).symm
 
 /-- The values as a linear map. -/
-def valueMap (Y : SuperMultifusion k) {R : (SuperVec k).1}
+def valueMap (Y : SuperMultifusion k) {R : (VecG.superVec k)}
     (f : Y.central.obj R ⟶ 𝟙_ (Y.toCentralCat.toGrayCat.EndUnit 0)) :
-    (𝟙_ (SuperVec k).1 ⟶ R) →ₗ[k] Y.Unit where
+    (𝟙_ (VecG.superVec k) ⟶ R) →ₗ[k] Y.Unit where
   toFun := unitValue Y.central f
   map_add' a b := by
     have := (Y.toCentralCat.central.linear 0).1
@@ -107,7 +105,7 @@ def valueMap (Y : SuperMultifusion k) {R : (SuperVec k).1}
     have := (Y.toCentralCat.central.linear 0).2
     simp [unitValue, Y.central.map_smul]
 
-variable [IsAlgClosed k] (Y : SuperMultifusion k) {R : (SuperVec k).1} [MonObj R]
+variable [IsAlgClosed k] (Y : SuperMultifusion k) {R : (VecG.superVec k)} [MonObj R]
   {f : Y.central.obj R ⟶ 𝟙_ (Y.toCentralCat.toGrayCat.EndUnit 0)}
   (h₁ : Functor.LaxMonoidal.ε Y.central ≫ Y.central.map η[R] ≫ f = 𝟙 _)
   (h₂ : Functor.LaxMonoidal.μ Y.central R R ≫ Y.central.map μ[R] ≫ f = (f ⊗ₘ f) ≫ (λ_ _).hom)
@@ -116,13 +114,13 @@ include h₁ h₂
 
 /-- **Characters of an algebra are simple summands of the unit**, if its elements are the
 endomorphisms of the identity of the unit. -/
-theorem exists_point (hf : Function.Bijective (unitValue Y.central f)) {ξ : R ⟶ 𝟙_ (SuperVec k).1}
+theorem exists_point (hf : Function.Bijective (unitValue Y.central f)) {ξ : R ⟶ 𝟙_ (VecG.superVec k)}
     (hξ₁ : η[R] ≫ ξ = 𝟙 _) (hξ₂ : μ[R] ≫ ξ = (ξ ⊗ₘ ξ) ≫ (λ_ _).hom) :
     ∃ χ : Y.Point, ∀ a,
-      χ.toFun (unitValue Y.central f a) = unitScalar k (SuperVec k).1 (End.of (a ≫ ξ)) := by
+      χ.toFun (unitValue Y.central f a) = unitScalar k (VecG.superVec k) (End.of (a ≫ ξ)) := by
   let T := LinearEquiv.ofBijective (Y.valueMap f) hf
-  let c : (𝟙_ (SuperVec k).1 ⟶ R) →ₗ[k] k :=
-    (unitScalar k (SuperVec k).1).toLinearMap ∘ₗ (End.linearEquiv (R := k)).symm.toLinearMap ∘ₗ Linear.rightComp k (𝟙_ (SuperVec k).1) ξ
+  let c : (𝟙_ (VecG.superVec k) ⟶ R) →ₗ[k] k :=
+    (unitScalar k (VecG.superVec k)).toLinearMap ∘ₗ (End.linearEquiv (R := k)).symm.toLinearMap ∘ₗ Linear.rightComp k (𝟙_ (VecG.superVec k)) ξ
   have hT a : T.symm (unitValue Y.central f a) = a := T.symm_apply_apply a
   refine ⟨{
     toFun := c ∘ₗ T.symm
@@ -132,27 +130,27 @@ theorem exists_point (hf : Function.Bijective (unitValue Y.central f)) {ξ : R �
     obtain ⟨b, rfl⟩ := hf.2 b
     rw [← unitValue_mul _ h₂]
     refine (congrArg c (hT _)).trans (Eq.trans ?_ (congrArg₂ (c · * c ·) (hT a) (hT b)).symm)
-    have h : ((λ_ (𝟙_ (SuperVec k).1)).inv ≫ (b ⊗ₘ a) ≫ μ[R]) ≫ ξ = (a ≫ ξ) ≫ b ≫ ξ := by
+    have h : ((λ_ (𝟙_ (VecG.superVec k))).inv ≫ (b ⊗ₘ a) ≫ μ[R]) ≫ ξ = (a ≫ ξ) ≫ b ≫ ξ := by
       rw [Category.assoc, Category.assoc, hξ₂, tensorHom_comp_tensorHom_assoc, unit_tensorHom]
-    let x : End (𝟙_ (SuperVec k).1) := End.of (a ≫ ξ)
-    let y : End (𝟙_ (SuperVec k).1) := End.of (b ≫ ξ)
-    exact (congrArg (unitScalar k (SuperVec k).1) (congrArg End.of h)).trans
-      ((map_mul (unitScalar k (SuperVec k).1) y x).trans (mul_comm _ _))
+    let x : End (𝟙_ (VecG.superVec k)) := End.of (a ≫ ξ)
+    let y : End (𝟙_ (VecG.superVec k)) := End.of (b ≫ ξ)
+    exact (congrArg (unitScalar k (VecG.superVec k)) (congrArg End.of h)).trans
+      ((map_mul (unitScalar k (VecG.superVec k)) y x).trans (mul_comm _ _))
   · have h3 : unitValue Y.central f η[R] = 𝟙 _ := h₁
     rw [← h3]
     refine (congrArg c (hT η[R])).trans ?_
-    exact (congrArg (unitScalar k (SuperVec k).1) (congrArg End.of hξ₁)).trans (map_one (unitScalar k (SuperVec k).1))
+    exact (congrArg (unitScalar k (VecG.superVec k)) (congrArg End.of hξ₁)).trans (map_one (unitScalar k (VecG.superVec k)))
 
 /-- **Simple summands of the unit are characters** of the algebras with values in the endomorphisms
 of the identity of the unit. -/
 theorem exists_character_of_point (h2 : (2 : k) ≠ 0) [IsCommMonObj R] (χ : Y.Point) :
-    ∃ ξ : R ⟶ 𝟙_ (SuperVec k).1, η[R] ≫ ξ = 𝟙 _ ∧ μ[R] ≫ ξ = (ξ ⊗ₘ ξ) ≫ (λ_ _).hom ∧
-      ∀ a, χ.toFun (unitValue Y.central f a) = unitScalar k (SuperVec k).1 (End.of (a ≫ ξ)) := by
-  have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := (SuperVec k).1)
-  have := AdmitsMultitensor.monoidalLinear (k := k) (C := (SuperVec k).1)
-  let c : (𝟙_ (SuperVec k).1 ⟶ R) →ₗ[k] k := χ.toFun ∘ₗ Y.valueMap f
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (SuperVec k).fst)
-  obtain ⟨ξ, hξ⟩ := exists_hom_of_linear k (𝟙_ (SuperVec k).1) R c
+    ∃ ξ : R ⟶ 𝟙_ (VecG.superVec k), η[R] ≫ ξ = 𝟙 _ ∧ μ[R] ≫ ξ = (ξ ⊗ₘ ξ) ≫ (λ_ _).hom ∧
+      ∀ a, χ.toFun (unitValue Y.central f a) = unitScalar k (VecG.superVec k) (End.of (a ≫ ξ)) := by
+  have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := (VecG.superVec k))
+  have := AdmitsMultitensor.monoidalLinear (k := k) (C := (VecG.superVec k))
+  let c : (𝟙_ (VecG.superVec k) ⟶ R) →ₗ[k] k := χ.toFun ∘ₗ Y.valueMap f
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (VecG.superVec k))
+  obtain ⟨ξ, hξ⟩ := exists_hom_of_linear k (𝟙_ (VecG.superVec k)) R c
   refine ⟨ξ, ?_, mul_comp_of_even k h2 (braiding_of_simple k) (c := c) (fun a b => ?_) hξ,
     fun a => ?_⟩
   · rw [hξ]

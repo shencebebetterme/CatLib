@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.Models.GradedVec.Scalar.SuperLine
 /-
 Symmetric multifusion categories have enough super fibre functors.
 -/
@@ -11,7 +12,6 @@ public import CatLib.TwoCategory.EmergentFermions.Deligne.Anisotropic
 public import CatLib.TwoCategory.EmergentFermions.Deligne.FreeModules
 public import CatLib.TwoCategory.Classification.Spec.Corner
 public import CatLib.TwoCategory.Classification.Spec.Extension
-public import CatLib.FusionCategory.Witt.SuperPresentation
 
 @[expose] public section
 open CatLib
@@ -75,7 +75,7 @@ theorem exists_braided_of_forall_iso_unit (k : Type w) [Field k] [IsAlgClosed k]
 theorem exists_braided_superVec (k : Type v) [Field k] [IsAlgClosed k] [CharZero k] {E : Type u}
     [Category.{v} E] [Preadditive E] [Linear k E] [MonoidalCategory E] [BraidedCategory E]
     [AdmitsFusion k E] (hsym : ∀ X Y : E, Centralizes X Y) :
-    ∃ (G : E ⥤ (SuperVec k).1) (_ : G.Braided), G.Additive ∧ G.Linear k := by
+    ∃ (G : E ⥤ (VecG.superVec k)) (_ : G.Braided), G.Additive ∧ G.Linear k := by
   obtain ⟨A, _, S, _, _, _, _, _, _, F, _, hA, _, _, hF, -, hani, -⟩ :=
     exists_anisotropic_functor.{v, u, v, u} k (E := E)
   have hS (X Y : S) : Centralizes X Y := by
@@ -84,13 +84,12 @@ theorem exists_braided_superVec (k : Type v) [Field k] [IsAlgClosed k] [CharZero
     exact ((((hsym X' Y').map F).of_retract r).symm.of_retract t).symm
   obtain h | h := forall_iso_unit_or_isBraidedEquivalent k hS
     fun B _ hB => hani B hB fun Y => hS Y B
-  · have := SuperVec.isFusion k
-    have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := (SuperVec k).1)
-    have := AdmitsMultitensor.monoidalLinear (k := k) (C := (SuperVec k).1)
-    have := AdmitsLocallyFinite.hasFiniteBiproducts k (SuperVec k).1
-    have : IsIdempotentComplete (SuperVec k).1 :=
+  · have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := (VecG.superVec k))
+    have := AdmitsMultitensor.monoidalLinear (k := k) (C := (VecG.superVec k))
+    have := AdmitsLocallyFinite.hasFiniteBiproducts k (VecG.superVec k)
+    have : IsIdempotentComplete (VecG.superVec k) :=
       SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite k
-    obtain ⟨G, _, _, _⟩ := exists_braided_of_forall_iso_unit k h (SuperVec k).1
+    obtain ⟨G, _, _, _⟩ := exists_braided_of_forall_iso_unit k h (VecG.superVec k)
     exact ⟨F ⋙ G, inferInstance, inferInstance, inferInstance⟩
   · obtain ⟨G, _, hG, -⟩ := h.symm
     have := hG.additive
@@ -122,8 +121,7 @@ theorem exists_superFiberFunctor_not_isZero {k : Type v} [Field k] [IsAlgClosed 
   have := isFusion_component k R (hS i)
   obtain ⟨F, _, _, _⟩ := exists_braided_superVec k (E := Corner R) fun X Y =>
     ObjectProperty.hom_ext _ (SymmetricCategory.symmetry X.obj Y.obj)
-  have := SuperVec.isFusion k
-  have : Simple (𝟙_ (SuperVec k).1) := AdmitsTensor.simple_unit k _
+  have : Simple (𝟙_ (VecG.superVec k)) := AdmitsTensor.simple_unit k _
   have : F.Faithful := faithful_of_isFusion k F (id_nonzero _)
   refine ⟨⟨toCorner R ⋙ F, inferInstance, inferInstance⟩, fun h => hi ?_⟩
   have h1 : 𝟙 ((toCorner R).obj e) = 0 := F.map_injective (h.eq_of_src _ _)

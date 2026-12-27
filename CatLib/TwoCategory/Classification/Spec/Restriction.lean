@@ -3,11 +3,11 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.Models.GradedVec.Scalar.SuperLine
 public import CatLib.TwoCategory.Classification.Spec
 public import CatLib.TwoCategory.Classification.Spec.BaseChange
 public import CatLib.TwoCategory.Classification.Spec.Character
 public import CatLib.TensorCategory.Module.Dual.BilinearLifting
-public import CatLib.FusionCategory.Witt.SuperVecEmbedding
 public import CatLib.CategoryTheory.Semisimple.Dominance
 
 @[expose] public section
@@ -67,13 +67,12 @@ end Dominant
 section Restrict
 
 /-- The self-braiding of a simple super vector space that is not the unit. -/
-theorem braiding_of_simple (k : Type w) [Field k] (S : (SuperVec k).1) [Simple S] :
-    Nonempty (S ≅ 𝟙_ (SuperVec k).1) ∨ (β_ S S).hom = -𝟙 (S ⊗ S) := by
-  have hS : AdmitsFusion k (SuperVec k).1 := SuperVec.isFusion k
-  have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := (SuperVec k).1)
-  refine (SuperVec.iso_unit_or_fermionLine_of_simple S).imp_right fun ⟨φ⟩ => ?_
-  have hψ : (β_ (SuperVec.fermionLine k) (SuperVec.fermionLine k)).hom =
-    -𝟙 (SuperVec.fermionLine k ⊗ SuperVec.fermionLine k) := VecG.braiding_single_sVec k
+theorem braiding_of_simple (k : Type w) [Field k] (S : (VecG.superVec k)) [Simple S] :
+    Nonempty (S ≅ 𝟙_ (VecG.superVec k)) ∨ (β_ S S).hom = -𝟙 (S ⊗ S) := by
+  have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := (VecG.superVec k))
+  refine (VecG.iso_unit_or_fermionLine_of_simple S).imp_right fun ⟨φ⟩ => ?_
+  have hψ : (β_ (VecG.fermionLine k) (VecG.fermionLine k)).hom =
+    -𝟙 (VecG.fermionLine k ⊗ VecG.fermionLine k) := VecG.braiding_single_sVec k
   rw [← cancel_mono (φ.hom ⊗ₘ φ.hom), ← BraidedCategory.braiding_naturality, hψ]
   simp
 
@@ -127,12 +126,11 @@ theorem exists_restrict_iso [IsAlgClosed k] (h2 : (2 : k) ≠ 0) [AdmitsMultifus
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := E)
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := F)
   have : ∀ X Y : F, Module.Finite k (X ⟶ Y) := AdmitsLocallyFinite.finite_hom
-  have hS : AdmitsFusion k (SuperVec k).1 := SuperVec.isFusion k
-  have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := (SuperVec k).1)
-  have := AdmitsMultitensor.monoidalLinear (k := k) (C := (SuperVec k).1)
-  have : Simple (𝟙_ (SuperVec k).1) := AdmitsTensor.simple_unit k _
-  have : HasFiniteBiproducts (SuperVec k).1 := AdmitsLocallyFinite.hasFiniteBiproducts k _
-  have : IsIdempotentComplete (SuperVec k).1 :=
+  have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := (VecG.superVec k))
+  have := AdmitsMultitensor.monoidalLinear (k := k) (C := (VecG.superVec k))
+  have : Simple (𝟙_ (VecG.superVec k)) := AdmitsTensor.simple_unit k _
+  have : HasFiniteBiproducts (VecG.superVec k) := AdmitsLocallyFinite.hasFiniteBiproducts k _
+  have : IsIdempotentComplete (VecG.superVec k) :=
     SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite (k := k)
   have := ω.linear.1
   have := ω.linear.2
@@ -141,7 +139,7 @@ theorem exists_restrict_iso [IsAlgClosed k] (h2 : (2 : k) ≠ 0) [AdmitsMultifus
   have hR : η[ω.functor.obj A] ≠ 0 := fun h0 => hω η[A] e he₁ (by
     rw [Functor.obj.η_def] at h0
     rw [← cancel_epi (Functor.LaxMonoidal.ε ω.functor), h0, comp_zero])
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (SuperVec k).fst)
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (VecG.superVec k))
   obtain ⟨χ, hχ₁, hχ₂⟩ := exists_character k h2 (braiding_of_simple k) (ω.functor.obj A) hR
   have hE : ∀ X : E, ∃ Y : E, Nonempty (ExactPairing X Y) := fun X => by
     obtain ⟨_⟩ := AdmitsMultitensor.hasDuals (k := k) (C := E)
@@ -165,13 +163,12 @@ theorem essSurj_restrict [IsAlgClosed k] (h2 : (2 : k) ≠ 0) [AdmitsMultifusion
       rw [← cancel_mono (Functor.OplaxMonoidal.η π), ← h1, ← Functor.map_comp_assoc, hg,
         Functor.map_comp_assoc])⟩
     obtain ⟨r, hr⟩ := exists_retraction k f
-    have hS : AdmitsFusion k (SuperVec k).1 := SuperVec.isFusion k
-    have : Simple (𝟙_ (SuperVec k).1) := AdmitsTensor.simple_unit k _
+    have : Simple (𝟙_ (VecG.superVec k)) := AdmitsTensor.simple_unit k _
     have := ω.linear.1
     have h1 : ω.functor.map f ≫ ω.functor.map r = 𝟙 _ := by
       rw [← ω.functor.map_comp, hr, ω.functor.map_id]
     rw [h0, zero_comp] at h1
-    refine id_nonzero (𝟙_ (SuperVec k).1) ?_
+    refine id_nonzero (𝟙_ (VecG.superVec k)) ?_
     rw [← Functor.Monoidal.ε_η (F := ω.functor), ← Category.id_comp (Functor.OplaxMonoidal.η _),
       ← h1, zero_comp, comp_zero]
 

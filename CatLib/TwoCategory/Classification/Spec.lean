@@ -41,7 +41,7 @@ Convention: a symmetric monoidal functor is a braided strong monoidal functor. -
 structure SuperFiberFunctor (E : Type u) [Category.{v} E] [Preadditive E] [Linear k E]
     [MonoidalCategory E] [BraidedCategory E] where
   /-- The functor. -/
-  functor : E ⥤ (SuperVec k).1
+  functor : E ⥤ (VecG.superVec k)
   /-- It is braided monoidal. -/
   [braided : functor.Braided]
   /-- It is linear. -/

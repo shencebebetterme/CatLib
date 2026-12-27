@@ -90,13 +90,12 @@ theorem actsAlike_unit (he : ∀ a, ∃ c : k, e ≫ a = c • e) (hx : scalar D
 
 open MonoidalCategory in
 /-- **Values of 2-morphisms to the identity**, on an object where `e` acts alike from both sides. -/
-theorem actsAlike_obj [IsAlgClosed k] [CharZero k] (J : D.CentralFunctor (SuperVec k).1)
+theorem actsAlike_obj [IsAlgClosed k] [CharZero k] (J : D.CentralFunctor (VecG.superVec k))
     [AdmitsMultifusion k (D.EndUnit 0)] (he : ∀ a, ∃ c : k, e ≫ a = c • e)
-    (hx : scalar D e x = coscalar D e x) (V : (SuperVec k).1) : ActsAlike e x (J.obj V) := by
-  have hS : AdmitsFusion k (SuperVec k).1 := SuperVec.isFusion k
+    (hx : scalar D e x = coscalar D e x) (V : (VecG.superVec k)) : ActsAlike e x (J.obj V) := by
   have := (J.linear 0).1
-  have : Limits.HasKernels (SuperVec k).1 := AdmitsLocallyFinite.hasKernels k _
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (SuperVec k).fst)
+  have : Limits.HasKernels (VecG.superVec k) := AdmitsLocallyFinite.hasKernels k _
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (VecG.superVec k))
   obtain ⟨m, s, i, p, hsum⟩ := exists_simpleClass_decomposition k V
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (D.EndUnit 0))
   refine .of_sum (fun t => J.lift.map (p t)) (fun t => J.lift.map (i t)) ?_ fun t => ?_
@@ -116,7 +115,7 @@ theorem actsAlike_obj [IsAlgClosed k] [CharZero k] (J : D.CentralFunctor (SuperV
 
 /-- **The component of the unit contains the objects on which `e` acts alike from both sides.** -/
 theorem component_comp_scalar [IsAlgClosed k] [CharZero k] (hD : D.IsMultifusion)
-    {J : D.CentralFunctor (SuperVec k).1} (hJ : J.lift.IsEquivalence)
+    {J : D.CentralFunctor (VecG.superVec k)} (hJ : J.lift.IsEquivalence)
     (he : ∀ a, ∃ c : k, e ≫ a = c • e) (hx : scalar D e x = coscalar D e x) :
     (exists_component hD.isFiniteSemisimpleTwoCategory (D.unit 0) x).choose ≫ scalar D e x =
       scalar D e x := by
@@ -135,7 +134,7 @@ theorem component_comp_scalar [IsAlgClosed k] [CharZero k] (hD : D.IsMultifusion
 /-- **The unit detects 1-morphisms to the objects on which `e` acts alike from both sides**, up to
 `e`. -/
 theorem scaled_eq_zero_of_unit [IsAlgClosed k] [CharZero k] (hD : D.IsMultifusion)
-    {J : D.CentralFunctor (SuperVec k).1} (hJ : J.lift.IsEquivalence) (he' : e ≫ e = e)
+    {J : D.CentralFunctor (VecG.superVec k)} (hJ : J.lift.IsEquivalence) (he' : e ≫ e = e)
     (he : ∀ a, ∃ c : k, e ≫ a = c • e) (hx : scalar D e x = coscalar D e x) {y : D.hom 0 0}
     {h : y ⟶ x} (hh : ∀ f : x ⟶ D.unit 0, scaled D e (h ≫ f) = 0) : scaled D e h = 0 := by
   obtain ⟨-, -, -, h1⟩ :=
@@ -165,7 +164,7 @@ theorem isZero_corner_iff {x y : (cornerPart C e).hom i j} (f : x.1 ⟶ y.1) :
 end
 
 variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] {n : ℕ}
-  {X : Framed.{u, u} k (Fin (n + 1)) (SuperVec k).1} (hX : X.IsSplit)
+  {X : Framed.{u, u} k (Fin (n + 1)) (VecG.superVec k)} (hX : X.IsSplit)
 
 include hX in
 /-- **The units generate the diagonal corners.** -/

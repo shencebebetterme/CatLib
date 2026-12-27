@@ -46,7 +46,7 @@ theorem isPremultifusion_context (z : BimoduleContext k 0) :
 theorem exists_completion [IsAlgClosed k] [CharZero k] :
     ∃ (Q : BimoduleContext k 0 ⥤ BimoduleContext k 0) (_ : 𝟭 _ ⟶ Q),
       ∀ z, isComplete (Q.obj z) := by
-  obtain ⟨K, η, -, hη⟩ := exists_multifusion_completion.{u} k (SuperVec k).1
+  obtain ⟨K, η, -, hη⟩ := exists_multifusion_completion.{u} k (VecG.superVec k)
   let Q : BimoduleContext k 0 ⥤ BimoduleContext k 0 :=
     BimoduleContext.lift (BimoduleContext.forget ⋙ K)
       (fun z => by

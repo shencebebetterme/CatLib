@@ -57,9 +57,8 @@ instance : Nonempty X.Point := by
   have := X.isEquivalence_lift
   have h0 : 𝟙 (𝟙_ (X.toCentralCat.toGrayCat.EndUnit 0)) = 0 :=
     X.bijective_toFun.1 (funext fun χ => (h.false χ).elim)
-  have : AdmitsFusion k (SuperVec k).1 := SuperVec.isFusion k
-  have : Simple (𝟙_ (SuperVec k).1) := AdmitsTensor.simple_unit k _
-  refine id_nonzero (𝟙_ (SuperVec k).1) (J.lift.map_injective (LinearGrayCat.CentralEnd.Hom.ext
+  have : Simple (𝟙_ (VecG.superVec k)) := AdmitsTensor.simple_unit k _
+  refine id_nonzero (𝟙_ (VecG.superVec k)) (J.lift.map_injective (LinearGrayCat.CentralEnd.Hom.ext
     (funext fun i => ?_)))
   obtain rfl := Subsingleton.elim i 0
   let e := Functor.Monoidal.εIso (J.fn 0)
@@ -94,7 +93,7 @@ theorem unitMap_projection (Φ : X ⟶ Y) (χ : X.Point) :
 
 /-- A linear Gray monoid with the projections to the simple summands of its unit. -/
 noncomputable abbrev framed {n : ℕ} (X : SuperMultifusion k) (ν : Fin (n + 1) ≃ X.Point) :
-    Framed.{u, u} k (Fin (n + 1)) (SuperVec k).1 := ⟨X.toCentralCat, fun i => (ν i).projection⟩
+    Framed.{u, u} k (Fin (n + 1)) (VecG.superVec k) := ⟨X.toCentralCat, fun i => (ν i).projection⟩
 
 /-- The projections split the unit. -/
 theorem isDecomposed_framed {n : ℕ} (ν : Fin (n + 1) ≃ X.Point) : (X.framed ν).IsDecomposed where
@@ -133,7 +132,7 @@ theorem isDecomposed_framed {n : ℕ} (ν : Fin (n + 1) ≃ X.Point) : (X.framed
     exact zero_ne_one h₁
 
 /-- **Every splitting of the unit is given by a numbering of its simple summands.** -/
-theorem exists_framed_eq {n : ℕ} {X : Framed.{u, u} k (Fin (n + 1)) (SuperVec k).1}
+theorem exists_framed_eq {n : ℕ} {X : Framed.{u, u} k (Fin (n + 1)) (VecG.superVec k)}
     (hX : X.IsSplit) :
     ∃ ν : Fin (n + 1) ≃ Point ⟨X.toCentralCat, hX.isMultifusion, hX.isEquivalence_lift⟩,
       framed _ ν = X := by

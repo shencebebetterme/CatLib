@@ -46,9 +46,9 @@ variable {k : Type u} [Field k] {E : Type (u + 1)} [Category.{u} E] [Preadditive
 
 /-- 2-morphisms agree if their images under the base changes along a covering do. -/
 theorem eq_of_cover {n : ℕ} {t : Fin n → SuperFiberFunctor k E} {A : Fin n → E}
-    {ε : ∀ i, (t i).functor.obj (A i) ⟶ 𝟙_ (SuperVec k).1} {c : ∀ i, 𝟙_ E ⟶ A i}
+    {ε : ∀ i, (t i).functor.obj (A i) ⟶ 𝟙_ (VecG.superVec k)} {c : ∀ i, 𝟙_ E ⟶ A i}
     {r : ∀ i, A i ⟶ 𝟙_ E} (hε : ∀ i, IsUniversalArrow (t i).functor (ε i))
-    (hr : ∑ i, c i ≫ r i = 𝟙 (𝟙_ E)) {Y : Fin n → CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+    (hr : ∑ i, c i ≫ r i = 𝟙 (𝟙_ E)) {Y : Fin n → CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
     {Φ : ∀ i, X ⟶ restricted (t i).functor (Y i)} (hΦ : ∀ i, IsBaseChange (Φ i))
     {x y : X.toGrayCat.hom 0 0} {f g : x ⟶ y} {η η' : f ⟶ g}
     (h : ∀ i, (((Φ i).functor.fn 0 0).map x y).map η = (((Φ i).functor.fn 0 0).map x y).map η') :
@@ -65,8 +65,7 @@ theorem HasBaseChanges.isEquivalence_lift [IsAlgClosed k] [CharZero k] [AdmitsMu
     (h : HasBaseChanges X) (hX : X.toGrayCat.IsMultifusion) : X.central.lift.IsEquivalence := by
   obtain ⟨n, t, A, ε, c, r, hε, -, hr⟩ := exists_cover k E
   choose Y Φ hΦ using fun i => h (t i)
-  have := SuperVec.isFusion k
-  have : ∀ a b : (SuperVec k).1, Module.Finite k (a ⟶ b) := AdmitsLocallyFinite.finite_hom
+  have : ∀ a b : (VecG.superVec k), Module.Finite k (a ⟶ b) := AdmitsLocallyFinite.finite_hom
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := E)
   have := AdmitsLocallyFinite.hasFiniteBiproducts k E
   have := isMultifusion_centralEnd hX

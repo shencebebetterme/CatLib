@@ -64,10 +64,9 @@ open MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal Functor.Monoidal
 target are the scalars. -/
 theorem full_of_superVec {k : Type w} [Field k] (h2 : (2 : k) ≠ 0) {D : Type u} [Category.{v} D]
     [Preadditive D] [Linear k D] [MonoidalCategory D] [BraidedCategory D] [AdmitsLocallyFinite k D]
-    [HasSimpleBiproducts D] (K : (SuperVec k).1 ⥤ D) [K.Braided] [K.Additive] [K.Linear k]
+    [HasSimpleBiproducts D] (K : (VecG.superVec k) ⥤ D) [K.Braided] [K.Additive] [K.Linear k]
     (hD : Function.Surjective (algebraMap k (End (𝟙_ D)))) : K.Full := by
-  have hS : AdmitsFusion k (SuperVec k).1 := SuperVec.isFusion k
-  let _ : RigidCategory (SuperVec k).1 := AdmitsMultitensor.rigidCategory k _
+  let _ : RigidCategory (VecG.superVec k) := AdmitsMultitensor.rigidCategory k _
   have hK (f : K.obj (𝟙_ _) ⟶ K.obj (𝟙_ _)) : ∃ c : k, f = c • 𝟙 _ := by
     obtain ⟨c, hc⟩ := hD (End.of (ε K ≫ f ≫ η K))
     refine ⟨c, ?_⟩
@@ -76,8 +75,8 @@ theorem full_of_superVec {k : Type w} [Field k] (h2 : (2 : k) ≠ 0) {D : Type u
     have h : f = η K ≫ (ε K ≫ f ≫ η K) ≫ ε K := by
       rw [Category.assoc, Category.assoc, η_ε, Category.comp_id, η_ε_assoc]
     rw [h, ← hc, Linear.smul_comp, Linear.comp_smul, Category.id_comp, η_ε]
-  refine full_of_full_unit K (fun X => ⟨(Xᘁ : (SuperVec k).1), ⟨inferInstance⟩⟩) fun Z g => ?_
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (SuperVec k).fst)
+  refine full_of_full_unit K (fun X => ⟨(Xᘁ : (VecG.superVec k)), ⟨inferInstance⟩⟩) fun Z g => ?_
+  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := (VecG.superVec k))
   obtain ⟨m, s, i, p, hsum⟩ := exists_simpleClass_decomposition k Z
   have h1 (j : Fin m) : ∃ h : 𝟙_ _ ⟶ (s j).rep, K.map h = g ≫ K.map (p j) := by
     have : Simple (s j).rep := inferInstance
@@ -99,7 +98,7 @@ theorem full_of_superVec {k : Type w} [Field k] (h2 : (2 : k) ≠ 0) {D : Type u
 
 end
 
-variable {k : Type u} [Field k] {n : ℕ} {X : Framed.{u, u} k (Fin (n + 1)) (SuperVec k).1}
+variable {k : Type u} [Field k] {n : ℕ} {X : Framed.{u, u} k (Fin (n + 1)) (VecG.superVec k)}
   (hX : X.IsSplit)
 
 include hX
@@ -191,7 +190,6 @@ theorem Framed.IsSplit.mugerCenter_eq (i : Fin (n + 1)) :
       ((Framed.corners.obj X).central.fn i).essImage =
         mugerCenter ((Framed.corners.obj X).toGrayCat.EndUnit i) := by
   have h := hX.isFusion i
-  have hS : AdmitsFusion k (SuperVec k).1 := SuperVec.isFusion k
   have := ((Framed.corners.obj X).central.linear i).1
   have := ((Framed.corners.obj X).central.linear i).2
   have := AdmitsMultitensor.monoidalPreadditive (k := k)
@@ -217,7 +215,7 @@ theorem Framed.IsSplit.mugerCenter_eq (i : Fin (n + 1)) :
     let V := X.toCentralCat.central.lift.objPreimage z
     let ψ : (X.toCentralCat.central.fn 0).obj V ≅ z.app 0 :=
       (LinearGrayCat.CentralEnd.eval 0).mapIso (X.toCentralCat.central.lift.objObjPreimageIso z)
-    have : IsIdempotentComplete (SuperVec k).1 :=
+    have : IsIdempotentComplete (VecG.superVec k) :=
       SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite k
     let t : @Retract ((Framed.corners.obj X).toGrayCat.EndUnit i) _ b'
         (((Framed.corners.obj X).central.fn i).obj V) :=

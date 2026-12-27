@@ -159,7 +159,8 @@ identities. This file can be imported separately from the classification
 of the sixteen extensions.
 
 The [coordinate equivalence](../../CatLib/Models/GradedVec/Scalar/SVecBridge.lean)
-identifies the odd homogeneous line with the sign representation and preserves the braiding.
+works over any field of characteristic zero. It identifies the odd homogeneous
+line with the sign representation and intertwines the parity actions and braidings.
 [Minimality](../../CatLib/FusionCategory/ModularExtension/Minimality.lean) compares the
 centralizers for the given embedding. [The resulting existence theorem](../../CatLib/FusionCategory/SuperWitt/ExtensionExistence.lean)
 gives the two dimension identities and the surjection onto the super-Witt group.

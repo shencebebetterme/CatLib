@@ -65,7 +65,7 @@ noncomputable def compPositive (Φ : positiveContext A ⟶ X) : A ⟶ WittContex
   toPositiveUnit A ≫ WittContext.endUnitFunctor.map Φ
 
 /-- The compatibility of a restriction. -/
-theorem compPositive_iso (Φ : positiveContext A ⟶ X) (e : (SuperVec k).1) :
+theorem compPositive_iso (Φ : positiveContext A ⟶ X) (e : (VecG.superVec k)) :
     (compPositive A X Φ).iso.hom.app e = (Φ.1.compat.iso 0).hom.app e :=
   (SVectNondegenerate.Hom.comp_iso (toPositiveUnit A) (WittContext.endUnitMap Φ) e).trans
     ((congrArg (· ≫ _) ((LinearGrayCat.Functor.endMap Φ.1.functor 0).map_id _)).trans

@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.Models.GradedVec.Scalar.SuperLine
 public import CatLib.TwoCategory.Classification.Centre
 public import CatLib.TwoCategory.Classification.WeakEquivalence
 public import CatLib.CategoryTheory.Bicategory.Presemisimple.EndSimple
@@ -11,7 +12,6 @@ public import CatLib.CategoryTheory.Bicategory.ConjugateLoop
 public import CatLib.TwoCategory.StateSum.Strictification.Deloop
 public import CatLib.TensorCategory.CentralizerFunctor
 public import CatLib.TwoCategory.Suspension.ModHoms
-public import CatLib.FusionCategory.Witt.SuperPresentation
 public import Mathlib.AlgebraicTopology.SimplicialComplex.Basic
 public import Mathlib.Data.Finset.Insert
 public import Mathlib.Order.Defs.LinearOrder

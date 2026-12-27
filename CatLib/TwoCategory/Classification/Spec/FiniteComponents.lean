@@ -54,8 +54,7 @@ theorem FreeModel.finite_connectedComponents (P : FreeModel k E) :
     let F := (P.fiber.obj p).functor
     have : F.Additive := (P.fiber.obj p).linear.1
     have : F.Linear k := (P.fiber.obj p).linear.2
-    have : AdmitsFusion k (SuperVec k).1 := VecG.isFusion
-    have : Simple (𝟙_ (SuperVec k).1) := AdmitsTensor.simple_unit k _
+    have : Simple (𝟙_ (VecG.superVec k)) := AdmitsTensor.simple_unit k _
     have h₁ (y : ConnectedComponents P.Obj) :
         F.map (v y) = (if x = y then (1 : k) else 0) • 𝟙 (F.obj (𝟙_ E)) := hp ▸ congr_app (hv y) p
     have h₂ : g x • 𝟙 (F.obj (𝟙_ E)) = 0 := by
@@ -65,7 +64,7 @@ theorem FreeModel.finite_connectedComponents (P : FreeModel k E) :
       · exact fun y _ hy => by rw [F.map_smul, h₁, if_neg hy.symm, zero_smul, smul_zero]
       · exact fun h => absurd hx h
     refine (smul_eq_zero.1 h₂).resolve_right fun h₃ => ?_
-    exact Simple.not_isZero (𝟙_ (SuperVec k).1)
+    exact Simple.not_isZero (𝟙_ (VecG.superVec k))
       (((IsZero.iff_id_eq_zero _).2 h₃).of_iso (Functor.Monoidal.εIso F))
   exact h.finite_of_isNoetherian
 

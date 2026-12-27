@@ -43,21 +43,19 @@ variable {k : Type v} [Field k] {E : Type u} [Category.{v} E] [MonoidalCategory 
 
 variable (k) in
 /-- The values of an object at the super fibre functors. -/
-def specValue (X : E) : SuperFiberFunctor k E ⥤ (SuperVec k).1 where
+def specValue (X : E) : SuperFiberFunctor k E ⥤ (VecG.superVec k) where
   obj t := t.functor.obj X
   map f := f.iso.hom.app X
 
 /-- The value of the unit at a super fibre functor is simple. -/
 theorem simple_map_unit (t : SuperFiberFunctor k E) : Simple (t.functor.obj (𝟙_ E)) := by
-  have hS : AdmitsFusion k (SuperVec k).1 := SuperVec.isFusion k
-  have : Simple (𝟙_ (SuperVec k).1) := AdmitsTensor.simple_unit k _
+  have : Simple (𝟙_ (VecG.superVec k)) := AdmitsTensor.simple_unit k _
   exact Simple.of_iso (Functor.Monoidal.εIso t.functor).symm
 
 /-- An idempotent endomorphism of the unit is the identity or zero at a super fibre functor. -/
 theorem map_eq_id_of_ne_zero (t : SuperFiberFunctor k E) {a : 𝟙_ E ⟶ 𝟙_ E} (ha : a ≫ a = a)
     (h : t.functor.map a ≠ 0) : t.functor.map a = 𝟙 _ := by
-  have hS : AdmitsFusion k (SuperVec k).1 := SuperVec.isFusion k
-  have := AdmitsLocallyFinite.hasKernels k (SuperVec k).1
+  have := AdmitsLocallyFinite.hasKernels k (VecG.superVec k)
   have := simple_map_unit t
   have : IsIso (t.functor.map a) := isIso_of_hom_simple h
   rw [← cancel_epi (t.functor.map a), ← Functor.map_comp, ha, Category.comp_id]
@@ -84,8 +82,7 @@ theorem exists_componentPoints : ∃ (n : ℕ) (c : Fin n → UnitComponent E)
   have hc (i : Fin n) : Simple (c i).obj := (c i).simple_obj k
   choose t h1 h2 h3 h4 using fun i => exists_point k (c i).retract
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := E)
-  have hS : AdmitsFusion k (SuperVec k).1 := SuperVec.isFusion k
-  have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := (SuperVec k).1)
+  have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := (VecG.superVec k))
   have h5 (i) : (c i).retract.r ≫ (c i).retract.i = (c i).idem := (c i).π_comp_ι
   have h6 (i) : (t i).functor.map (c i).idem = 𝟙 _ :=
     map_eq_id_of_ne_zero _ (c i).idem_comp_idem (h5 i ▸ h1 i)
@@ -158,7 +155,7 @@ theorem nonempty_iso_of_representatives {S C : Type*} [Groupoid S] [Category* C]
 
 /-- **Functors on the spectrum** in which the parity acts by the parity are the values of
 objects. -/
-theorem exists_specValue_iso (V : SuperFiberFunctor k E ⥤ (SuperVec k).1)
+theorem exists_specValue_iso (V : SuperFiberFunctor k E ⥤ (VecG.superVec k))
     (hV : ∀ t, V.map (SuperFiberFunctor.parityAction.app t) =
       (CatLib.TwoCategory.parity k).toIdInvolution.app (V.obj t)) :
     ∃ X : E, Nonempty (specValue k X ≅ V) := by

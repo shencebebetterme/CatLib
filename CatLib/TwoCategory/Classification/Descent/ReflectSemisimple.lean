@@ -41,7 +41,7 @@ variable {k : Type u} [Field k] {E : Type (u + 1)} [Category.{u} E] [Preadditive
 
 section
 
-variable {t : SuperFiberFunctor k E} {Y : CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+variable {t : SuperFiberFunctor k E} {Y : CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
 
 /-- A composite of morphisms with an isomorphism and its inverse. -/
 private theorem comp_comp_inv_of_eq {C : Type*} [Category* C] {a b c d b' f g : C} {p : a ⟶ b}
@@ -53,14 +53,14 @@ private theorem comp_comp_inv_of_eq {C : Type*} [Category* C] {a b c d b' f g : 
 
 /-- A morphism from the value of an object to the unit acts as a 2-morphism to the identity. -/
 def valueCounit (Φ : X ⟶ restricted t.functor Y) (y : X.toGrayCat.hom 0 0) {a : E}
-    (e : t.functor.obj a ⟶ 𝟙_ (SuperVec k).1) :
+    (e : t.functor.obj a ⟶ 𝟙_ (VecG.superVec k)) :
     ((Φ.functor.fn 0 0).map y y).obj ((centralAct X y).obj a) ⟶ 𝟙 (Φ.functor.obj 0 0 y) :=
   (valueActIso Φ y a).hom ≫ (centralAct Y (Φ.functor.obj 0 0 y)).map e ≫
     (centralActUnit Y (Φ.functor.obj 0 0 y)).inv
 
 /-- The counit of a morphism that splits on the value. -/
 theorem map_comp_valueCounit (Φ : X ⟶ restricted t.functor Y) (y : X.toGrayCat.hom 0 0) {a : E}
-    {e : t.functor.obj a ⟶ 𝟙_ (SuperVec k).1} {c : 𝟙_ E ⟶ a}
+    {e : t.functor.obj a ⟶ 𝟙_ (VecG.superVec k)} {c : 𝟙_ E ⟶ a}
     (h : t.functor.map c ≫ e = η t.functor) :
     ((Φ.functor.fn 0 0).map y y).map ((centralActUnit X y).hom ≫ (centralAct X y).map c) ≫
       valueCounit Φ y e = eqToHom ((Φ.functor.fn 0 0).map_id y) := by
@@ -74,7 +74,7 @@ theorem map_comp_valueCounit (Φ : X ⟶ restricted t.functor Y) (y : X.toGrayCa
 
 /-- The map on 2-morphisms with coefficients in the unit. -/
 theorem coefficientMap_comp_inv (Φ : X ⟶ restricted t.functor Y) {x y : X.toGrayCat.hom 0 0}
-    {f g : x ⟶ y} {a : E} (e : t.functor.obj a ⟶ 𝟙_ (SuperVec k).1)
+    {f g : x ⟶ y} {a : E} (e : t.functor.obj a ⟶ 𝟙_ (VecG.superVec k))
     (η : f ⟶ g ≫ (centralAct X y).obj a) :
     coefficientMap Φ e η ≫ Bicategory.whiskerLeft (((Φ.functor.fn 0 0).map x y).obj g)
         (centralActUnit Y (Φ.functor.obj 0 0 y)).inv =
@@ -86,7 +86,7 @@ theorem coefficientMap_comp_inv (Φ : X ⟶ restricted t.functor Y) {x y : X.toG
 
 /-- The map on 2-morphisms with coefficients takes zero to zero. -/
 theorem coefficientMap_zero (Φ : X ⟶ restricted t.functor Y) {x y : X.toGrayCat.hom 0 0}
-    (f g : x ⟶ y) {a : E} {s : (SuperVec k).1} (e : t.functor.obj a ⟶ s) :
+    (f g : x ⟶ y) {a : E} {s : (VecG.superVec k)} (e : t.functor.obj a ⟶ s) :
     coefficientMap Φ e (0 : f ⟶ g ≫ (centralAct X y).obj a) = 0 := by
   have := ((Φ.functor.fn 0 0).linear x y).1
   exact (congrArg (· ≫ _) (Functor.map_zero _ _ _)).trans zero_comp
@@ -132,9 +132,9 @@ theorem sum_centralAct_comp (X : CentralCat.{u, u} k (Fin 1) E) (y : X.toGrayCat
 
 /-- The base changes along super fibre functors that see all of `E` see all 2-morphisms. -/
 theorem eq_zero_of_map_eq_zero {n : ℕ} {t : Fin n → SuperFiberFunctor k E} {A : Fin n → E}
-    {e : ∀ i, (t i).functor.obj (A i) ⟶ 𝟙_ (SuperVec k).1} {c : ∀ i, 𝟙_ E ⟶ A i}
+    {e : ∀ i, (t i).functor.obj (A i) ⟶ 𝟙_ (VecG.superVec k)} {c : ∀ i, 𝟙_ E ⟶ A i}
     {r : ∀ i, A i ⟶ 𝟙_ E} (he : ∀ i, IsUniversalArrow (t i).functor (e i))
-    (hr : ∑ i, c i ≫ r i = 𝟙 (𝟙_ E)) {Y : Fin n → CentralCat.{u, u} k (Fin 1) (SuperVec k).1}
+    (hr : ∑ i, c i ≫ r i = 𝟙 (𝟙_ E)) {Y : Fin n → CentralCat.{u, u} k (Fin 1) (VecG.superVec k)}
     {Φ : ∀ i, X ⟶ restricted (t i).functor (Y i)}
     (hΦ : ∀ i, IsBaseChange (t := (t i).functor) (Y := Y i) (Φ i))
     {x y : X.toGrayCat.hom 0 0} {f g : x ⟶ y} {θ : f ⟶ g}
@@ -150,14 +150,13 @@ if finitely many super fibre functors see all of `E`. -/
 theorem HasBaseChanges.isFiniteSemisimple_of_cover [IsAlgClosed k] [AdmitsMultifusion k E]
     (h : HasBaseChanges X) (x y : X.toGrayCat.hom 0 0) {n : ℕ} {t : Fin n → SuperFiberFunctor k E}
     {A : Fin n → E}
-    {e : ∀ i, (t i).functor.obj (A i) ⟶ 𝟙_ (SuperVec k).1} {c : ∀ i, 𝟙_ E ⟶ A i}
+    {e : ∀ i, (t i).functor.obj (A i) ⟶ 𝟙_ (VecG.superVec k)} {c : ∀ i, 𝟙_ E ⟶ A i}
     {r : ∀ i, A i ⟶ 𝟙_ E} (he : ∀ i, IsUniversalArrow (t i).functor (e i))
     (hc : ∀ i, (t i).functor.map (c i) ≫ e i = η (t i).functor)
     (hr : ∑ i, c i ≫ r i = 𝟙 (𝟙_ E))
     (h₁ : HasFiniteBiproducts (x ⟶ y)) (h₂ : IsIdempotentComplete (x ⟶ y)) :
     Linear.IsFiniteSemisimple k (x ⟶ y) := by
-  have : AdmitsFusion k (SuperVec k).1 := VecG.isFusion
-  have : ∀ a b : (SuperVec k).1, Module.Finite k (a ⟶ b) := AdmitsLocallyFinite.finite_hom (k := k)
+  have : ∀ a b : (VecG.superVec k), Module.Finite k (a ⟶ b) := AdmitsLocallyFinite.finite_hom (k := k)
   choose Y Φ hΦ using fun i => h (t i)
   refine isFiniteSemisimple_of_counits (fun i => (Φ i).functor.fn 0 0)
     (fun i => (Y i).isMultifusion.isFiniteSemisimpleTwoCategory.isFiniteSemisimple _ _)

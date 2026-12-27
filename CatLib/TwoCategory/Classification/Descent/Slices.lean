@@ -109,8 +109,8 @@ variable (P) (D : P.Obj ⥤ SuperMultifusion k)
     (s : Sign P.parity) (p : P.Obj)
 
 /-- The family over a slice. -/
-def sliceFamily : PositiveSlice s (𝟭 P.Obj) p ⥤ CentralCat.{u, u} k (Fin 1) (SuperVec k).1 :=
-  (source s (𝟭 P.Obj) p ⋙ D) ⋙ underlyingCentral k (SuperVec k).1
+def sliceFamily : PositiveSlice s (𝟭 P.Obj) p ⥤ CentralCat.{u, u} k (Fin 1) (VecG.superVec k) :=
+  (source s (𝟭 P.Obj) p ⋙ D) ⋙ underlyingCentral k (VecG.superVec k)
 
 /-- The comparison of the family over the orbits with that over a slice. -/
 def sliceHom : (source s (𝟭 P.Obj) p ⋙ Orbits.proj P.parity) ⋙ orbitFamily P D hD ⟶

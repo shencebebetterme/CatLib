@@ -178,7 +178,7 @@ instance {t t' : SuperFiberFunctor k E} (f : t ⟶ t') : NatTrans.IsMonoidal f.i
 
 /-- The restriction of linear Gray categories over `sVect` along the super fibre functors. -/
 def restrictAlong : SuperFiberFunctor k E ⥤
-    CentralCat.{w, u} k ι (SuperVec k).1 ⥤ CentralCat.{w, u} k ι E where
+    CentralCat.{w, u} k ι (VecG.superVec k) ⥤ CentralCat.{w, u} k ι E where
   obj t := restrictOver t.functor
   map f := restrictOverMap f.iso
   map_id t := NatTrans.ext (funext fun X => CentralCat.Hom.ext' rfl fun i e =>
