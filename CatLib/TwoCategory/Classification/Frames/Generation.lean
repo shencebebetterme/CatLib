@@ -56,7 +56,7 @@ theorem Frame.exists_retract {n : ℕ} {W : BimoduleContext k n} {a i : Fin (n +
       (s : (gray W).unit a ⟶ (gray W).tensor y.obj y.dual), arr ev = y.ev ∧
         Nonempty (Retract (𝟙 ((gray W).unit a)) (s ≫ ev)) := by
   obtain ⟨ev, coev, h, -, ⟨e⟩⟩ := y.isEvaluation
-  obtain ⟨-, s, ⟨A⟩⟩ := W.isInvertible.hasAdjoints ev
+  obtain ⟨⟨s, A⟩⟩ := (W.isInvertible.hasAdjoints ev).2.nonempty
   have := W.isInvertible.isFusion a
   have hη : A.unit ≠ 0 := unit_ne_zero A fun h₀ => y.2.2 <| by
     have := (((gray W).right y.obj).linear ((gray W).tensor y.obj y.dual) ((gray W).unit a)).1

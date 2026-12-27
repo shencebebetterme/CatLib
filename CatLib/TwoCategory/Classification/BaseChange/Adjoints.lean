@@ -50,14 +50,14 @@ theorem nonempty_adjunction_of_exactPairing {D : LinearGrayCat.{w, u} k ι} (z z
 /-- The action of an object with duals on an object has adjoints. -/
 theorem hasAdjoints_centralAct {E : Type u₁} [Category.{v₁} E] [Preadditive E] [Linear k E]
     [MonoidalCategory E] [BraidedCategory E] [RigidCategory E] (X : CentralCat.{w, u} k ι E)
-    (x : X.toGrayCat.hom i j) (e : E) : Bicategory.HasAdjoints ((centralAct X x).obj e) := by
+    (x : X.toGrayCat.hom i j) (e : E) : Bicategory.HasBothAdjoints ((centralAct X x).obj e) := by
   let _ := CatLib.mapExactPairing (X.central.fn i) e eᘁ
   let _ := CatLib.mapExactPairing (X.central.fn i) (ᘁe) e
   obtain ⟨a⟩ := nonempty_adjunction_of_exactPairing ((X.central.fn i).obj e)
     ((X.central.fn i).obj eᘁ)
   obtain ⟨b⟩ := nonempty_adjunction_of_exactPairing ((X.central.fn i).obj (ᘁe))
     ((X.central.fn i).obj e)
-  exact ⟨⟨_, ⟨actRightAdj x a⟩⟩, _, ⟨actRightAdj x b⟩⟩
+  exact .ofAdjunctions (actRightAdj x a) (actRightAdj x b)
 
 end
 
@@ -71,13 +71,13 @@ theorem IsBaseChange.hasAdjoints (hX : X.toGrayCat.IsMultifusion)
     {Φ : X ⟶ restricted t.functor Y} (hΦ : IsBaseChange Φ)
     (hY : ∀ x y : Y.toGrayCat.hom 0 0, IsIdempotentComplete (x ⟶ y)) {x y : X.toGrayCat.hom 0 0}
     (h : (Φ.functor.obj 0 0 x : Y.toGrayCat.hom 0 0) ⟶ Φ.functor.obj 0 0 y) :
-    Bicategory.HasAdjoints h := by
+    Bicategory.HasBothAdjoints h := by
   let _ : RigidCategory (VecG.superVec k) := AdmitsMultitensor.rigidCategory k (VecG.superVec k)
   obtain ⟨f, s, ⟨r⟩⟩ := hΦ.exists_retract h
   have := hY (Φ.functor.obj 0 0 y) (Φ.functor.obj 0 0 x)
-  obtain ⟨⟨g, ⟨a⟩⟩, g', ⟨a'⟩⟩ := hX.isFiniteSemisimpleTwoCategory.hasAdjoints f
-  exact Bicategory.HasAdjoints.of_retract (Bicategory.HasAdjoints.comp
-    ⟨⟨_, ⟨mapAdjunction (Φ.functor.fn 0 0) a⟩⟩, _, ⟨mapAdjunction (Φ.functor.fn 0 0) a'⟩⟩
+  obtain ⟨⟨⟨g, a⟩⟩, ⟨⟨g', a'⟩⟩⟩ := hX.isFiniteSemisimpleTwoCategory.adjoints.both f
+  exact Bicategory.HasBothAdjoints.of_retract (Bicategory.HasBothAdjoints.comp
+    (.ofAdjunctions (mapAdjunction (Φ.functor.fn 0 0) a) (mapAdjunction (Φ.functor.fn 0 0) a'))
     (hasAdjoints_centralAct Y _ s)) r
 
 end CatLib.HigherCategory.MultifusionClassification

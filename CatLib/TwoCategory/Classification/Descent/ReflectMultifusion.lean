@@ -48,7 +48,7 @@ theorem HasBaseChanges.isFiniteSemisimple (h : HasBaseChanges X) (x y : X.toGray
 complete and has adjoints and duals. -/
 theorem HasBaseChanges.isMultifusion (h : HasBaseChanges X)
     (h₁ : ∀ x y : X.toGrayCat.hom 0 0, HasFiniteBiproducts (x ⟶ y) ∧ IsIdempotentComplete (x ⟶ y))
-    (h₂ : ∀ {x y : X.toGrayCat.hom 0 0} (f : x ⟶ y), Bicategory.HasAdjoints f)
+    (h₂ : ∀ {x y : X.toGrayCat.hom 0 0} (f : x ⟶ y), Bicategory.HasBothAdjoints f)
     (h₃ : Bicategory.HasFiniteDirectSums (X.toGrayCat.hom 0 0).Obj)
     (h₄ : Bicategory.SeparableMonadsSplit (X.toGrayCat.hom 0 0).Obj) (h₅ : X.toGrayCat.HasDuals) :
     X.toGrayCat.IsMultifusion := by
@@ -59,7 +59,7 @@ theorem HasBaseChanges.isMultifusion (h : HasBaseChanges X)
   choose m a ha using fun i => exists_hom_of_generates
     (Y i).isMultifusion.isFiniteSemisimpleTwoCategory ((hΦ i).generates 0 0)
   obtain ⟨o, ho⟩ := exists_retract_family h₃ fun j : Σ i, Fin (m i) => a j.1 j.2
-  refine ⟨⟨hB, h₂, h₃, h₄, Bicategory.finite_equivalenceClasses_of_forall_exists_hom hB h₂ o
+  refine ⟨⟨hB, .of_forall h₂, h₃, h₄, Bicategory.finite_equivalenceClasses_of_forall_exists_hom hB h₂ o
     fun b hb => ?_⟩, h₅⟩
   obtain ⟨i, hi⟩ : ∃ i, ¬ IsZero (𝟙 ((Φ i).functor.obj 0 0 b)) := by
     by_contra! hcon

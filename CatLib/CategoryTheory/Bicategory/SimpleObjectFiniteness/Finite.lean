@@ -106,7 +106,7 @@ variable [IsAlgClosed k]
 
 /-- The algebra of a non-zero 1-morphism into a simple object, on one of finitely many underlying
 objects. -/
-theorem exists_monadSplitting_of_simple (hadj : ∀ {a b : B} (f : a ⟶ b), HasAdjoints f) (a : B) :
+theorem exists_monadSplitting_of_simple (hadj : ∀ {a b : B} (f : a ⟶ b), HasBothAdjoints f) (a : B) :
     ∃ (n : ℕ) (R : Fin n → Mon (EndCat a)), ∀ b : B, Simple (𝟙 b) →
       (∃ f : a ⟶ b, ¬ IsZero f) → ∃ (i : Fin n) (l : a ⟶ b) (r : b ⟶ a),
         letI := monadOfAlgebra (R i)
@@ -135,7 +135,7 @@ theorem exists_monadSplitting_of_simple (hadj : ∀ {a b : B} (f : a ⟶ b), Has
     rw [← IsBilimit.total hc, Finset.univ_eq_empty, Finset.sum_empty]
   let l : a ⟶ b := A j₀
   have hl : Simple l := hA j₀
-  obtain ⟨r, ⟨adj⟩⟩ := (hadj l).1
+  obtain ⟨⟨r, adj⟩⟩ := (hadj l).1.nonempty
   have hε : adj.counit ≠ 0 := fun h0 => id_nonzero l <| by
     have hz : leftZigzag adj.unit adj.counit = 0 := by
       have h1 : l ◁ (0 : r ≫ l ⟶ 𝟙 b) = 0 := (whiskerLeftLinear k l _ _).map_zero
@@ -195,7 +195,7 @@ theorem exists_monadSplitting_of_simple (hadj : ∀ {a b : B} (f : a ⟶ b), Has
 /-- **Finitely many simple objects.** If every simple object receives a non-zero 1-morphism from
 `a`, there are finitely many simple objects up to equivalence. -/
 theorem finite_equivalenceClasses_of_forall_exists_hom
-    (hadj : ∀ {a b : B} (f : a ⟶ b), HasAdjoints f) (a : B)
+    (hadj : ∀ {a b : B} (f : a ⟶ b), HasBothAdjoints f) (a : B)
     (ha : ∀ b : B, Simple (𝟙 b) → ∃ f : a ⟶ b, ¬ IsZero f) :
     Finite (Quot fun X Y : {X : B // Simple (𝟙 X)} =>
       Nonempty (Bicategory.Equivalence X.1 Y.1)) := by

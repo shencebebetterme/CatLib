@@ -60,7 +60,7 @@ structure IsPremultifusion (D : LinearGrayCat.{w, u} k (Fin 1)) : Prop where
   /-- The categories of 2-morphisms are finite semisimple. -/
   isFiniteSemisimple (x y : D.hom 0 0) : Linear.IsFiniteSemisimple k (x ⟶ y)
   /-- Every 1-morphism has adjoints. -/
-  hasAdjoints {x y : D.hom 0 0} (f : x ⟶ y) : HasAdjoints f
+  hasAdjoints {x y : D.hom 0 0} (f : x ⟶ y) : HasBothAdjoints f
   /-- Every object has duals. -/
   hasDuals : D.HasDuals
   /-- Finitely many objects generate. -/

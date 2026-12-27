@@ -137,7 +137,7 @@ def WittContext : SimplicialCat.{max 1 u, max (u + 1) w} where
       (∀ i, (X.toGrayCat.hom i i).Generates fun _ : PUnit.{1} => X.toGrayCat.unit i) ∧
       (∀ i j, Nonempty (X.toGrayCat.hom i j) ∧ ∀ x y : X.toGrayCat.hom i j,
         X.IsWittEquivalence x ∧ Linear.IsFiniteSemisimple k (x ⟶ y) ∧
-          ∀ f : x ⟶ y, HasAdjoints f) ∧
+          ∀ f : x ⟶ y, HasBothAdjoints f) ∧
       X.toGrayCat.HasDuals} => X.1) CentralCat.weakEquivalences
   map φ :=
     let f := φ.unop.toOrderHom

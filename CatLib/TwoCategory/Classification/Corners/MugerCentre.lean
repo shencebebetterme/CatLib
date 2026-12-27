@@ -38,25 +38,6 @@ open CategoryTheory Bicategory CatLib.TwoCategory CatLib.TensorCategory Limits
 
 namespace CatLib.HigherCategory.MultifusionClassification
 
-/-- The endomorphisms of an object form a multifusion category if they are finite semisimple and
-have adjoints. -/
-theorem isMultifusion_endMonoidal {k : Type w} [Field k] {B : Type u} [Bicategory.{w', v} B]
-    [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B] {a : B}
-    (h : Linear.IsFiniteSemisimple k (a ⟶ a)) (h' : ∀ f : a ⟶ a, HasAdjoints f) :
-    AdmitsMultifusion k (EndMonoidal a) := by
-  have := h.1
-  obtain ⟨s, hs⟩ := h.exists_finset
-  refine SemisimpleAbelian.isMultifusion_of_schur k (fun X : a ⟶ a => Simple X)
-    (fun hS hT t ht => ?_) (fun S T _ _ => h.finiteDimensional_hom S T) (fun X => ?_)
-    (fun j => (s.equivFin.symm j).1) (fun A hA => Or.inr ?_)
-    (nonempty_rigidCategory_end h') (monoidalPreadditive_end k a) (monoidalLinear_end k a)
-  · exact h.isIso_of_ne_zero hS hT ht
-  · obtain ⟨n, S, c, hS, hc, ⟨e₀⟩⟩ := CatLib.HasSimpleBiproducts.decompose X
-    let e := e₀.symm
-    exact ⟨n, S, c, hS, hc, ⟨e.symm⟩⟩
-  · obtain ⟨S, hS, ⟨e⟩⟩ := hs A hA
-    exact ⟨s.equivFin ⟨S, hS⟩, ⟨e ≪≫ eqToIso (by rw [Equiv.symm_apply_apply])⟩⟩
-
 section
 
 open MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal Functor.Monoidal
@@ -109,8 +90,8 @@ theorem Framed.IsSplit.isFusion (i : Fin (n + 1)) :
     AdmitsFusion k ((Framed.corners.obj X).toGrayCat.EndUnit i) := by
   have h := hX.isMultifusion.isFiniteSemisimpleTwoCategory
   have h₁ : AdmitsMultifusion k ((Framed.corners.obj X).toGrayCat.EndUnit i) :=
-    isMultifusion_endMonoidal (isFiniteSemisimple_corner _ _ hX.idempotent h.isFiniteSemisimple i i
-      _ _) (hasAdjoints_corner _ _ h.hasAdjoints)
+    isMultifusion_end (isFiniteSemisimple_corner _ _ hX.idempotent h.isFiniteSemisimple i i
+      _ _) (hasAdjoints_corner _ _ h.adjoints.both)
   let a := 𝟙 (X.toCentralCat.toGrayCat.unit 0)
   let I := (X.part.ideal i i).mem a a
   have hI (c : k) (f : a ⟶ a) : c • 𝟙 a - f ∈ I ↔ X.frame i ≫ f = c • X.frame i := by

@@ -103,7 +103,7 @@ variable [CatLib.AdmitsMultitensor k A]
 
 /-- Every module functor between finite semisimple module categories has a left and a right
 adjoint. -/
-theorem hasAdjoints (F : M ⟶ N) : HasAdjoints F := by
+theorem hasAdjoints (F : M ⟶ N) : HasBothAdjoints F := by
   obtain ⟨rigid⟩ := CatLib.AdmitsMultitensor.hasDuals (k := k) (C := A)
   obtain ⟨hadd, hlin, hcolim⟩ := F.isRightExactLinear
   obtain ⟨G, ⟨adj⟩, hG⟩ :=
@@ -120,8 +120,8 @@ theorem hasAdjoints (F : M ⟶ N) : HasAdjoints F := by
     { functor := L
       isRightExactLinear := ⟨hLadd, hLlin,
         (AdmitsLocallyFinite.exact_of_semisimple k L).2⟩ }
-  refine ⟨⟨G', ⟨adjunctionMk (G := G') adj (fun m a => ?_) (fun n a => ?_)⟩⟩,
-    ⟨L', ⟨adjunctionMk (F := L') adj' (fun n a => ?_) (fun m a => ?_)⟩⟩⟩
+  refine .ofAdjunctions (adjunctionMk (G := G') adj (fun m a => ?_) (fun n a => ?_))
+    (adjunctionMk (F := L') adj' (fun n a => ?_) (fun m a => ?_))
   · change adj.unit.app m ⊵ᵣ a ≫ CatLib.TensorCategory.rightAdjointμᵣ adj (F.functor.obj m) a ≫ _ = _
     rw [← Category.assoc, ← CatLib.TensorCategory.unit_comp_map_δᵣ, Category.assoc, ← G.map_comp,
       δᵣ_comp_μᵣ, G.map_id]

@@ -45,12 +45,13 @@ theorem nonempty_equivalence_trans {a b c : C} (e : Bicategory.Equivalence a b)
 
 /-- An equivalence has adjoints. -/
 theorem hasAdjoints_of_isEquivalence {a b : B} {f : a ⟶ b} (h : Bicategory.IsEquivalence f) :
-    HasAdjoints f := by
+    HasBothAdjoints f := by
   obtain ⟨g, ⟨η⟩, ⟨ε⟩⟩ := h
   let e := Bicategory.Equivalence.mkOfAdjointifyCounit η ε
   let e' := Bicategory.Equivalence.mkOfAdjointifyCounit ε.symm η.symm
-  exact ⟨⟨g, ⟨⟨e.unit.hom, e.counit.hom, e.left_triangle_hom, e.right_triangle_hom⟩⟩⟩,
-    ⟨g, ⟨⟨e'.unit.hom, e'.counit.hom, e'.left_triangle_hom, e'.right_triangle_hom⟩⟩⟩⟩
+  exact .ofAdjunctions (r := g) (l := g)
+    ⟨e.unit.hom, e.counit.hom, e.left_triangle_hom, e.right_triangle_hom⟩
+    ⟨e'.unit.hom, e'.counit.hom, e'.left_triangle_hom, e'.right_triangle_hom⟩
 
 variable (F : B ⥤ᵖ C) (he : ∀ a b, (F.mapFunctor a b).IsEquivalence)
 
@@ -91,17 +92,17 @@ theorem isEquivalence : F.IsEquivalence :=
 include he hs in
 /-- One-morphisms have adjoints when those of the target do. -/
 theorem hasAdjoints_of_equivalence [∀ a b : B, IsIdempotentComplete (a ⟶ b)]
-    (hC : ∀ {x y : C} (g : x ⟶ y), HasAdjoints g) {a b : B} (f : a ⟶ b) : HasAdjoints f := by
+    (hC : ∀ {x y : C} (g : x ⟶ y), HasBothAdjoints g) {a b : B} (f : a ⟶ b) : HasBothAdjoints f := by
   have := he a b
   have := he b a
-  obtain ⟨⟨r, ⟨α⟩⟩, l, ⟨β⟩⟩ := hC (F.map f)
+  obtain ⟨⟨⟨r, α⟩⟩, ⟨⟨l, β⟩⟩⟩ := hC (F.map f)
   obtain ⟨G, -, θ, θ', ⟨u⟩, ⟨c⟩⟩ := isEquivalence F he hs
   obtain ⟨g₁, ⟨η₁⟩, ⟨ε₁⟩⟩ := (isEquivalence_app (.mkOfAdjointifyCounit u c) a).1
   obtain ⟨g₂, ⟨η₂⟩, ⟨ε₂⟩⟩ := (isEquivalence_app (.mkOfAdjointifyCounit u c) b).1
-  have h₁ : HasAdjoints (θ.app a) := hasAdjoints_of_isEquivalence ⟨g₁, ⟨η₁⟩, ⟨ε₁⟩⟩
-  have h₂ : HasAdjoints g₂ := hasAdjoints_of_isEquivalence ⟨θ.app b, ⟨ε₂.symm⟩, ⟨η₂.symm⟩⟩
-  have h₃ : HasAdjoints ((F.comp G).map f) :=
-    ⟨⟨_, ⟨CatLib.TwoCategory.mapAdjunction G α⟩⟩, ⟨_, ⟨CatLib.TwoCategory.mapAdjunction G β⟩⟩⟩
+  have h₁ : HasBothAdjoints (θ.app a) := hasAdjoints_of_isEquivalence ⟨g₁, ⟨η₁⟩, ⟨ε₁⟩⟩
+  have h₂ : HasBothAdjoints g₂ := hasAdjoints_of_isEquivalence ⟨θ.app b, ⟨ε₂.symm⟩, ⟨η₂.symm⟩⟩
+  have h₃ : HasBothAdjoints ((F.comp G).map f) :=
+    .ofAdjunctions (CatLib.TwoCategory.mapAdjunction G α) (CatLib.TwoCategory.mapAdjunction G β)
   let i : f ≅ (θ.app a ≫ (F.comp G).map f) ≫ g₂ :=
     (ρ_ f).symm ≪≫ whiskerLeftIso f η₂ ≪≫ (α_ _ _ _).symm ≪≫
       whiskerRightIso (θ.naturality f) g₂
@@ -314,10 +315,10 @@ categories of 1-morphisms has a finite semisimple source. -/
 theorem isFiniteSemisimpleTwoCategory_of_equivalence (hC : IsFiniteSemisimpleTwoCategory C k) :
     IsFiniteSemisimpleTwoCategory B k where
   isFiniteSemisimple := isFiniteSemisimple_hom_of_equivalence F he hC.isFiniteSemisimple
-  hasAdjoints f :=
+  adjoints :=
     haveI : ∀ a b : B, IsIdempotentComplete (a ⟶ b) := fun a b =>
       (isFiniteSemisimple_hom_of_equivalence F he hC.isFiniteSemisimple a b).1.toIsIdempotentComplete
-    hasAdjoints_of_equivalence F he hs hC.hasAdjoints f
+    .of_forall fun f => hasAdjoints_of_equivalence F he hs hC.adjoints.both f
   hasFiniteDirectSums :=
     haveI := hC.hasFiniteDirectSums
     hasFiniteDirectSums_of_equivalence F he hs k fun a b =>

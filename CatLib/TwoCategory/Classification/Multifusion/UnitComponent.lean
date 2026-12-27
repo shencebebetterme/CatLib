@@ -33,7 +33,7 @@ theorem exists_component (hB : IsFiniteSemisimpleTwoCategory B k) (a x : B) :
       (∀ {y : B} {p q : x ⟶ y} (β : p ⟶ q), (∀ f : a ⟶ x, f ◁ β = 0) → θ ▷ p ≫ 𝟙 x ◁ β = 0) ∧
       ∀ {y : B} {p q : y ⟶ x} (β : p ⟶ q), (∀ g : x ⟶ a, β ▷ g = 0) → β ▷ 𝟙 x ≫ q ◁ θ = 0 := by
   obtain ⟨F, G, S, R, h⟩ := exists_support hB x a
-  refine ⟨S ≫ R, fun f => whiskerLeft_eq_id h f (hB.hasAdjoints f).1, h, fun {y p q} β hβ => ?_,
+  refine ⟨S ≫ R, fun f => whiskerLeft_eq_id h f (hB.adjoints.isLeftAdjoint f), h, fun {y p q} β hβ => ?_,
     fun {y p q} β hβ => ?_⟩
   · let L := AddMonoidHom.mk' (fun t : G ≫ p ⟶ G ≫ q => F ◁ t)
       fun _ _ => CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add _ _ _

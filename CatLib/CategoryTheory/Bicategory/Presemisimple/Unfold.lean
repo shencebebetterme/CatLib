@@ -34,8 +34,7 @@ theorem Presemisimple.isLocallySemisimple (h : Presemisimple k B) : IsLocallySem
 /-- Every 1-morphism of a presemisimple 2-category has a right adjoint. -/
 theorem Presemisimple.isLeftAdjoint (h : Presemisimple k B) {a b : B} (f : a ⟶ b) :
     IsLeftAdjoint f :=
-  let ⟨_, ⟨adj⟩⟩ := (h.2.1 f).1
-  IsLeftAdjoint.mk adj
+  h.2.1.isLeftAdjoint f
 
 /-- A simple object of a bicategory with linear structure over `k` and pointed categories of
 1-morphisms is a simple object of the linear 2-category. -/

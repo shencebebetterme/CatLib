@@ -130,7 +130,7 @@ adjoints, then every object of the target is equivalent to a value. -/
 theorem exists_equivalence_of_generates {Φ : B → C} (F : LinearTwoFun B C Φ)
     (hF : ∀ x y, (F.map x y).IsEquivalence) (hB : IsFiniteSemisimpleTwoCategory B.Obj k)
     (hC : ∀ x y : C, Linear.IsFiniteSemisimple k (x ⟶ y))
-    (hadj : ∀ {x y : C} (f : x ⟶ y), HasAdjoints f) {y : C} (hy : C.IsCondensate Φ y) :
+    (hadj : ∀ {x y : C} (f : x ⟶ y), HasBothAdjoints f) {y : C} (hy : C.IsCondensate Φ y) :
     ∃ x : B, Nonempty (Bicategory.Equivalence (Φ x) y) := by
   obtain ⟨n, a, f, g, s, r, hsr⟩ := hy
   -- all the values lie in the value of a direct sum
@@ -154,7 +154,7 @@ theorem exists_equivalence_of_generates {Φ : B → C} (F : LinearTwoFun B C Φ)
   have := (hC (Φ X) y).1
   obtain ⟨f, g, s, r, hsr⟩ := isCondensate_const_iff.1 h1
   -- the condensation is split by an adjunction with a split counit
-  obtain ⟨-, l, ⟨adj⟩⟩ := hadj f
+  obtain ⟨⟨l, adj⟩⟩ := (hadj f).2.nonempty
   let t : 𝟙 y ⟶ f ≫ l := s ≫ f ◁ (𝟙 _ ⊗≫ adj.unit ▷ g ⊗≫ l ◁ r ⊗≫ 𝟙 l)
   have ht : t ≫ adj.counit = 𝟙 (𝟙 y) := by
     rw [Category.assoc, whiskerLeft_mate_comp_counit, hsr]
@@ -177,7 +177,7 @@ theorem isWeakEquivalence_iff_exists_equivalence
         ∀ (i j : ι) (y : E.hom i j), ∃ x, Nonempty (Bicategory.Equivalence (Φ.obj i j x) y) := by
   refine ⟨fun h => ⟨h.isEquivalence, fun i j y => exists_equivalence_of_generates (Φ.fn i j)
     (h.isEquivalence i j) (hD i j) (hE i j).isFiniteSemisimple
-    (fun f => (hE i j).hasAdjoints f) (h.generates i j y)⟩, fun h => ⟨h.1, fun i j y => ?_⟩⟩
+    (fun f => (hE i j).adjoints.both f) (h.generates i j y)⟩, fun h => ⟨h.1, fun i j y => ?_⟩⟩
   obtain ⟨x, ⟨e⟩⟩ := h.2 i j y
   exact ⟨1, fun _ => x, fun _ => e.inv, fun _ => e.hom, fun _ => e.counit.inv,
     fun _ => e.counit.hom, (Fin.sum_univ_one _).trans e.counit.inv_hom_id⟩

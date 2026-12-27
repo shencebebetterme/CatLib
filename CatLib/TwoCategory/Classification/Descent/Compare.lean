@@ -198,6 +198,6 @@ theorem isWeakEquivalence_of_isBaseChange [IsAlgClosed k] [CharZero k] [AdmitsMu
   · obtain rfl := Subsingleton.elim i 0
     obtain rfl := Subsingleton.elim j 0
     exact generates_of_detectedBy (fun a b => (hs'.isFiniteSemisimple a b).1)
-      (fun f => hs'.hasAdjoints f) (detectedBy_of_cover hε hr hΦ hΨ)
+      (fun f => hs'.adjoints.both f) (detectedBy_of_cover hε hr hΦ hΨ)
 
 end CatLib.HigherCategory.MultifusionClassification

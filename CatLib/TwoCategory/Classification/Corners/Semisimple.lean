@@ -138,10 +138,9 @@ theorem isFiniteSemisimple_corner (he : ∀ i, e i ≫ e i = e i)
     (fun θ => (Submodule.Quotient.mk_eq_zero _).trans Iff.rfl) (hC x.1 y.1)
 
 /-- The 1-morphisms of the corners have adjoints. -/
-theorem hasAdjoints_corner (hC : ∀ {x y : C.hom 0 0} (f : x ⟶ y), HasAdjoints f) {i j : ι}
-    {x y : (cornerPart C e).toGrayCat.hom i j} (f : x ⟶ y) : HasAdjoints f :=
-  have h := hC (x := x.1) (y := y.1) f
-  ⟨h.1.imp fun _ ⟨adj⟩ => ⟨Cells.classAdjunction _ adj⟩,
-    h.2.imp fun _ ⟨adj⟩ => ⟨Cells.classAdjunction _ adj⟩⟩
+theorem hasAdjoints_corner (hC : ∀ {x y : C.hom 0 0} (f : x ⟶ y), HasBothAdjoints f) {i j : ι}
+    {x y : (cornerPart C e).toGrayCat.hom i j} (f : x ⟶ y) : HasBothAdjoints f := by
+  obtain ⟨⟨⟨_, a⟩⟩, ⟨⟨_, b⟩⟩⟩ := hC (x := x.1) (y := y.1) f
+  exact .ofAdjunctions (Cells.classAdjunction _ a) (Cells.classAdjunction _ b)
 
 end CatLib.HigherCategory.MultifusionClassification

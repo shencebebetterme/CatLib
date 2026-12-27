@@ -100,7 +100,7 @@ theorem isFiniteSemisimple_hom_of_retracts {a a' b b' : B}
 /-- The 1-endomorphisms of an object form a multifusion category if they are finite semisimple and
 have adjoints. -/
 theorem isMultifusion_endCat (h : Linear.IsFiniteSemisimple k (a ⟶ a))
-    (h' : ∀ f : a ⟶ a, HasAdjoints f) : CatLib.AdmitsMultifusion k (EndCat a) :=
+    (h' : ∀ f : a ⟶ a, HasBothAdjoints f) : CatLib.AdmitsMultifusion k (EndCat a) :=
   have h₁ := HomCat.isFiniteAbelian h
   have h₂ := HomCat.isSemisimple h
   have h₃ : AdmitsLocallyFinite k (EndCat a) := inferInstance
@@ -114,7 +114,7 @@ variable [IsAlgClosed k] [CharZero k]
 2-morphisms split is finite semisimple if every object is a retract of an object `a` whose category
 of 1-endomorphisms is finite semisimple with adjoints and on which separable monads split. -/
 theorem isFiniteSemisimpleTwoCategory_of_retracts (a : B)
-    (h₁ : Linear.IsFiniteSemisimple k (a ⟶ a)) (h₂ : ∀ f : a ⟶ a, HasAdjoints f)
+    (h₁ : Linear.IsFiniteSemisimple k (a ⟶ a)) (h₂ : ∀ f : a ⟶ a, HasBothAdjoints f)
     (h₃ : ∀ b c : B, IsIdempotentComplete (b ⟶ c))
     (h₄ : SeparableMonadsSplitAt a)
     (h₅ : ∀ b : B, ∃ (l : b ⟶ a) (r : a ⟶ b), Nonempty (Retract (𝟙 b) (l ≫ r))) :

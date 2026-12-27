@@ -67,7 +67,7 @@ theorem exists_family_of_mugerCenter (hD : IsFiniteSemisimpleTwoCategory (D.hom 
       apply eq_of_cell
       simp [crossInv_of_mugerCenter hb]) (fun x => by
       obtain ⟨F, G, S, R, h⟩ := exists_support hD x (D.unit l)
-      exact ⟨F, G, S, R, h, fun g => whiskerLeft_eq_id h g (hD.hasAdjoints g).1⟩)
+      exact ⟨F, G, S, R, h, fun g => whiskerLeft_eq_id h g (hD.adjoints.isLeftAdjoint g)⟩)
   let v' (x : D.hom l l) : ((D.right x).map _ _).obj b ⟶
       (D.actLeft (D.tensor (D.unit l) x)).obj b :=
     castCell (v x) (by simp) (by simp [D.unit_tensor])

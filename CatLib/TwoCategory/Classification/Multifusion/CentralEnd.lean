@@ -46,7 +46,7 @@ theorem isMultifusion_centralEnd [IsAlgClosed k] [CharZero k] (hC : C.IsMultifus
     obtain rfl := Subsingleton.elim 0 i
     let _ := AdmitsLocallyFinite.toAbelian k (C.EndUnit 0)
     exact Idempotents.isIdempotentComplete_of_abelian _
-  obtain ⟨_⟩ := CentralEnd.nonempty_rigidCategory (D := C) fun i z => ((hB i i).hasAdjoints z).1
+  obtain ⟨_⟩ := CentralEnd.nonempty_rigidCategory (D := C) fun i z => ((hB i i).adjoints.isLeftAdjoint z)
   obtain ⟨A, c, h, hu⟩ := exists_cofree (𝟙 (C.unit 0)) hB hC.hasDuals
   obtain ⟨s, hs, hs'⟩ := exists_linear_section (hu 0) (hB 0 0)
   have h' : Etale.IsCofree (LinearGrayCat.CentralEnd.eval (D := C) 0) c := fun z =>

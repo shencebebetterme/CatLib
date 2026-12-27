@@ -189,22 +189,22 @@ theorem exists_evaluation (x : (D.hom i j).Section)
 values have adjoints. -/
 theorem hasDuals [Finite (ConnectedComponents P)] (D : GrayDiagram.{w, u} k P ι)
     (h : ∀ p, (D.box p).toGrayCat.HasDuals)
-    (hadj : ∀ (p : P) {i j : ι} {a b : (D.box p).hom i j} (f : a ⟶ b), Bicategory.HasAdjoints f) :
+    (hadj : ∀ (p : P) {i j : ι} {a b : (D.box p).hom i j} (f : a ⟶ b), Bicategory.HasBothAdjoints f) :
     D.sections.toGrayCat.HasDuals := by
   intro i j x
-  have hS {i j : ι} {a b : (D.hom i j).Section} (f : a ⟶ b) : Bicategory.HasAdjoints f :=
+  have hS {i j : ι} {a b : (D.hom i j).Section} (f : a ⟶ b) : Bicategory.HasBothAdjoints f :=
     Section.hasAdjoints _ f fun p => hadj p _
   obtain ⟨y, e, he⟩ := exists_evaluation (D := D) x fun p => (h p _).1
   obtain ⟨x', e', he'⟩ := exists_evaluation y fun p => (h p _).1
-  obtain ⟨c, ⟨adj⟩⟩ := (hS e').2
+  obtain ⟨⟨c, adj⟩⟩ := (hS e').2.nonempty
   obtain ⟨coev, h'⟩ := ArrowClasses.exists_isDual_of_values (D := D.sections.toGrayCat)
     (x := x) (x' := x') (y := y)
     (fun p => (D.evaluation p).toFunctor) (fun f hf => Section.isEquivalence_of_app f hf) hadj
     (e := e) (e' := e') (c := c) adj
     (fun p => (he p).imp fun _ h => h.congr (ArrowClasses.cls_mapEv (D.evaluation p).toFunctor _))
     (fun p => (he' p).imp fun _ h => h.congr (ArrowClasses.cls_mapEv (D.evaluation p).toFunctor _))
-  obtain ⟨e₁, ⟨a₁⟩⟩ := (hS e).1
-  obtain ⟨c₁, ⟨a₂⟩⟩ := (hS coev).1
+  obtain ⟨⟨e₁, a₁⟩⟩ := (hS e).1.nonempty
+  obtain ⟨⟨c₁, a₂⟩⟩ := (hS coev).1.nonempty
   exact ⟨⟨y, ArrowClasses.isDualPair_iff.2 ⟨e, coev, h'⟩⟩,
     ⟨y, ArrowClasses.isDualPair_iff.2 ⟨c₁, e₁, (ArrowClasses.isDual_reverse_iff a₁ a₂).1 h'⟩⟩⟩
 

@@ -44,8 +44,8 @@ namespace CatLib.HigherCategory.MultifusionClassification
 /-- Strict 2-functors that are equivalences on 1-morphisms reflect adjoints. -/
 theorem hasAdjoints_of_map {k : Type w} [Field k] {B C : LinearTwoCat.{w, u} k} {F : B → C}
     (Φ : LinearTwoFun B C F) (hΦ : ∀ x y, (Φ.map x y).IsEquivalence) {x y : B} {f : x ⟶ y}
-    (hf : HasAdjoints ((Φ.map x y).obj f)) : HasAdjoints f := by
-  obtain ⟨⟨g₁, ⟨a₁⟩⟩, g₂, ⟨a₂⟩⟩ := hf
+    (hf : HasBothAdjoints ((Φ.map x y).obj f)) : HasBothAdjoints f := by
+  obtain ⟨⟨⟨g₁, a₁⟩⟩, ⟨⟨g₂, a₂⟩⟩⟩ := hf
   have h (x y) : ((toPseudofunctor Φ).mapFunctor x y).IsEquivalence := hΦ x y
   have := h x x
   have := h x y
@@ -57,7 +57,7 @@ theorem hasAdjoints_of_map {k : Type w} [Field k] {B C : LinearTwoCat.{w, u} k} 
     (g := (Φ.map y x).objPreimage g₁) b₁
   obtain ⟨c₂, -⟩ := CobordismGeneral.Values.exists_adjunction_of_map (toPseudofunctor Φ)
     (f := (Φ.map y x).objPreimage g₂) (g := f) b₂
-  exact ⟨⟨_, ⟨c₁⟩⟩, _, ⟨c₂⟩⟩
+  exact .ofAdjunctions c₁ c₂
 
 /-- The image of a 1-morphism under a strict 2-functor that is an equivalence on 1-morphisms is zero
 only if the 1-morphism is. -/
@@ -136,7 +136,7 @@ are locally finite semisimple with adjoints and its objects have duals. -/
 theorem InvertibleContext.of_isWeakEquivalence_source (hX : InvertibleContext k X) (Φ : X ⟶ Y)
     (hΦ : IsWeakEquivalence Φ.functor)
     (h₁ : ∀ (i j : Fin (n + 1)) (x y : Y.toGrayCat.hom i j), Linear.IsFiniteSemisimple k (x ⟶ y))
-    (h₂ : ∀ {i j : Fin (n + 1)} {x y : Y.toGrayCat.hom i j} (f : x ⟶ y), HasAdjoints f)
+    (h₂ : ∀ {i j : Fin (n + 1)} {x y : Y.toGrayCat.hom i j} (f : x ⟶ y), HasBothAdjoints f)
     (h₃ : Y.toGrayCat.HasDuals) : InvertibleContext k Y where
   isFiniteSemisimple := h₁
   hasAdjoints := h₂

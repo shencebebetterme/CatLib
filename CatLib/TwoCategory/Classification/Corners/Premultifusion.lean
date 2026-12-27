@@ -59,9 +59,9 @@ theorem IsPremultifusion.isMultifusion {k : Type u} [Field k] [IsAlgClosed k] [C
   · have := hΦ.isEquivalence 0 0 (a s) (a t)
     obtain ⟨g, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage (F := (Φ.fn 0 0).map (a s) (a t))
       (S.incl s ≫ f ≫ S.π t)
-    obtain ⟨⟨g₁, ⟨a₁⟩⟩, g₂, ⟨a₂⟩⟩ := hD.hasAdjoints g
-    exact Bicategory.HasAdjoints.of_retract ⟨⟨_, ⟨mapAdjunction (Φ.fn 0 0) a₁⟩⟩, _,
-      ⟨mapAdjunction (Φ.fn 0 0) a₂⟩⟩ (Retract.ofIso e.symm)
+    obtain ⟨⟨⟨g₁, a₁⟩⟩, ⟨⟨g₂, a₂⟩⟩⟩ := hD.hasAdjoints g
+    exact Bicategory.HasBothAdjoints.of_retract (.ofAdjunctions
+      (mapAdjunction (Φ.fn 0 0) a₁) (mapAdjunction (Φ.fn 0 0) a₂)) (Retract.ofIso e.symm)
   · obtain ⟨m, b, f, g, s, r, h⟩ := (hΦ.generates 0 0).trans (fun x => (ha x).map (Φ.fn 0 0)) y
     exact S.exists_retract_id h
 

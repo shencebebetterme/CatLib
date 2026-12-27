@@ -89,14 +89,8 @@ def exactPairingOfAdjunction {f g : a ⟶ a} (adj : Bicategory.Adjunction f g) :
     ExactPairing (C := EndCat a) (of g) (of f) where
   coevaluation' := adj.unit
   evaluation' := adj.counit
-  coevaluation_evaluation' := by
-    change adj.unit ▷ f ≫ (α_ f g f).hom ≫ f ◁ adj.counit = (λ_ f).hom ≫ (ρ_ f).inv
-    rw [← adj.left_triangle]
-    bicategory
-  evaluation_coevaluation' := by
-    change g ◁ adj.unit ≫ (α_ g f g).inv ≫ adj.counit ▷ g = (ρ_ g).hom ≫ (λ_ g).inv
-    rw [← adj.right_triangle]
-    bicategory
+  coevaluation_evaluation' := (CatLib.TwoCategory.endPairing adj).evaluation_coevaluation'
+  evaluation_coevaluation' := (CatLib.TwoCategory.endPairing adj).coevaluation_evaluation'
 
 variable [∀ a b : B, Preadditive (a ⟶ b)] (k : Type w) [Field k]
   [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B]
@@ -127,15 +121,16 @@ variable {k}
 
 omit [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B] in
 /-- `EndCat a` is rigid when all 1-endomorphisms of `a` have adjoints. -/
-theorem nonempty_rigidCategory (h : ∀ f : a ⟶ a, HasAdjoints f) :
+theorem nonempty_rigidCategory (h : ∀ f : a ⟶ a, HasBothAdjoints f) :
     Nonempty (RigidCategory (EndCat a)) := by
-  have hr (X : EndCat a) : Nonempty (HasRightDual X) := by
-    obtain ⟨g, ⟨adj⟩⟩ := (h X.hom).2
-    exact ⟨@HasRightDual.mk _ _ _ X (of g) (exactPairingOfAdjunction adj)⟩
-  have hl (X : EndCat a) : Nonempty (HasLeftDual X) := by
-    obtain ⟨g, ⟨adj⟩⟩ := (h X.hom).1
-    exact ⟨@HasLeftDual.mk _ _ _ X (of g) (exactPairingOfAdjunction adj)⟩
-  exact ⟨{ rightDual := fun X => (hr X).some, leftDual := fun X => (hl X).some }⟩
+  have (f : a ⟶ a) := (h f).1
+  have (f : a ⟶ a) := (h f).2
+  exact ⟨{ rightDual := fun X =>
+             @HasRightDual.mk _ _ _ X (of (leftAdjoint X.hom))
+               (exactPairingOfAdjunction (Adjunction.ofIsRightAdjoint X.hom))
+           leftDual := fun X =>
+             @HasLeftDual.mk _ _ _ X (of (rightAdjoint X.hom))
+               (exactPairingOfAdjunction (Adjunction.ofIsLeftAdjoint X.hom)) }⟩
 
 /-- In a finite semisimple 2-category the category of 1-endomorphisms is multifusion. -/
 theorem isMultifusion (hB : IsFiniteSemisimpleTwoCategory B k) :
@@ -143,7 +138,7 @@ theorem isMultifusion (hB : IsFiniteSemisimpleTwoCategory B k) :
   have h := HomCat.isFiniteAbelian (hB.isFiniteSemisimple a a)
   have h' := HomCat.isSemisimple (hB.isFiniteSemisimple a a)
   exact (AdmitsLocallyFinite.multitensor (k := k) (C := EndCat a) inferInstance
-    (nonempty_rigidCategory fun f => hB.hasAdjoints f) (monoidalPreadditive k)
+    (nonempty_rigidCategory hB.adjoints.both) (monoidalPreadditive k)
     (monoidalLinear k)).multifusion (AdmitsFiniteAbelian.finite_simples (k := k)) h'
 
 end EndCat

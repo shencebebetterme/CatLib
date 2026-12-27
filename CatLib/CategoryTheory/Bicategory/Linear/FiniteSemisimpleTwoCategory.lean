@@ -55,7 +55,7 @@ structure IsFiniteSemisimpleTwoCategory [LocallyFiniteLinear k B] : Prop where
   /-- Each category of 1-morphisms is finite semisimple. -/
   isFiniteSemisimple (a b : B) : Linear.IsFiniteSemisimple k (a ⟶ b)
   /-- Every 1-morphism has a left and a right adjoint. -/
-  hasAdjoints {a b : B} (f : a ⟶ b) : HasAdjoints f
+  adjoints : CatLib.TwoCategory.HasAdjoints B
   /-- There are a zero object and direct sums of objects. -/
   hasFiniteDirectSums : HasFiniteDirectSums B
   /-- Separable monads split. -/

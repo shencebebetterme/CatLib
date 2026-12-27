@@ -122,10 +122,9 @@ def adjunctionOfMates {f : x ⟶ y} {g : y ⟶ x} (adj : ∀ p, f.app p ⊣ g.ap
   right_triangle := hom₂_ext fun p => (adj p).right_triangle
 
 /-- A 1-morphism of coherent sections has a right adjoint if its components have them. -/
-theorem exists_rightAdjoint (f : x ⟶ y)
-    (h : ∀ p, ∃ g : y.obj p ⟶ x.obj p, Nonempty (f.app p ⊣ g)) : ∃ g : y ⟶ x, Nonempty (f ⊣ g) := by
-  choose g adj using h
-  replace adj p := (adj p).some
+theorem isLeftAdjoint (f : x ⟶ y) (h : ∀ p, IsLeftAdjoint (f.app p)) : IsLeftAdjoint f := by
+  let g p := rightAdjoint (f.app p)
+  let adj p : f.app p ⊣ g p := Adjunction.ofIsLeftAdjoint (f.app p)
   let m {p q : P} (u : p ⟶ q) : D.act u (g p) ≫ x.map u ⟶ y.map u ≫ g q :=
     Bicategory.mateEquiv (D.actAdjunction u (adj p)) (adj q) (f.naturality u).inv
   have hm {p q : P} (u : p ⟶ q) : IsIso (m u) :=
@@ -152,13 +151,12 @@ theorem exists_rightAdjoint (f : x ⟶ y)
       congrArg (mapFun (D.fn v)) (cell_actAdjunction_counit u (adj p))
     simp only [cell_actAdjunction_counit, left_eqToHom_comp, right_eqToHom_comp, left_act,
       cell_act₂, e₃]
-  exact ⟨G.toHom hG, ⟨adjunctionOfMates adj fun _ => rfl⟩⟩
+  exact IsLeftAdjoint.mk (g := G.toHom hG) (adjunctionOfMates adj fun _ => rfl)
 
 /-- A 1-morphism of coherent sections has a left adjoint if its components have them. -/
-theorem exists_leftAdjoint (f : x ⟶ y)
-    (h : ∀ p, ∃ g : y.obj p ⟶ x.obj p, Nonempty (g ⊣ f.app p)) : ∃ g : y ⟶ x, Nonempty (g ⊣ f) := by
-  choose g adj using h
-  replace adj p := (adj p).some
+theorem isRightAdjoint (f : x ⟶ y) (h : ∀ p, IsRightAdjoint (f.app p)) : IsRightAdjoint f := by
+  let g p := leftAdjoint (f.app p)
+  let adj p : g p ⊣ f.app p := Adjunction.ofIsRightAdjoint (f.app p)
   let m {p q : P} (u : p ⟶ q) : y.map u ≫ g q ⟶ D.act u (g p) ≫ x.map u :=
     (Bicategory.mateEquiv (D.actAdjunction u (adj p)) (adj q)).symm (f.naturality u).hom
   have hm {p q : P} (u : p ⟶ q) :
@@ -196,13 +194,13 @@ theorem exists_leftAdjoint (f : x ⟶ y)
     refine mul_eq_of_mul_eq e₄ ?_ ?_ (hG' _)
     · rw [← map_mul, hG, map_one]
     · rw [← map_mul, ← mapFun_fn_cell, ← mapFun_fn_cell, ← map_mul, hG, map_one, map_one]
-  exact ⟨G.toHom hc, ⟨adjunctionOfMates adj hm⟩⟩
+  exact IsRightAdjoint.mk (f := G.toHom hc) (adjunctionOfMates adj hm)
 
 variable (D) in
 /-- A 1-morphism of coherent sections has adjoints if its components have them. -/
-theorem hasAdjoints (f : x ⟶ y) (h : ∀ p, Bicategory.HasAdjoints (f.app p)) :
-    Bicategory.HasAdjoints f :=
-  ⟨exists_rightAdjoint f fun p => (h p).1, exists_leftAdjoint f fun p => (h p).2⟩
+theorem hasAdjoints (f : x ⟶ y) (h : ∀ p, Bicategory.HasBothAdjoints (f.app p)) :
+    Bicategory.HasBothAdjoints f :=
+  ⟨isLeftAdjoint f fun p => (h p).1, isRightAdjoint f fun p => (h p).2⟩
 
 end Section
 

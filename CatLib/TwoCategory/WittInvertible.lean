@@ -56,7 +56,7 @@ theorem isZero_comp_of_whiskerLeft_unit {a y c : B} (S : a ⟶ y) {f : y ⟶ c} 
 /-- In a linear 2-category with semisimple categories of 1-morphisms and adjoints, a family that
 detects generates under sums and condensations. -/
 theorem generates_of_detectedBy (hss : ∀ a b : B, IsSemisimpleCategory (a ⟶ b))
-    (hadj : ∀ {a b : B} (f : a ⟶ b), HasAdjoints f) {α : Sort*} {p : α → B}
+    (hadj : ∀ {a b : B} (f : a ⟶ b), HasBothAdjoints f) {α : Sort*} {p : α → B}
     (hp : B.DetectedBy p) : B.Generates p := by
   intro y
   have := hss y y
@@ -69,7 +69,7 @@ theorem generates_of_detectedBy (hss : ∀ a b : B, IsSemisimpleCategory (a ⟶ 
     obtain ⟨a, f, hf⟩ : ∃ a, ∃ f : y ⟶ p a, ¬ IsZero (S t ≫ f) := by
       by_contra! hall
       exact Simple.not_isZero (S t) (hp (S t) hall)
-    obtain ⟨g, ⟨A⟩⟩ := (hadj f).1
+    obtain ⟨⟨g, A⟩⟩ := (hadj f).1.nonempty
     have hφ : (ρ_ (S t)).inv ≫ S t ◁ A.unit ≠ 0 := fun h0 => hf <|
       isZero_comp_of_whiskerLeft_unit (S t) A (by
         rw [← (ρ_ (S t)).hom_inv_id_assoc (S t ◁ A.unit), h0, comp_zero])

@@ -59,7 +59,7 @@ theorem exists_completion [IsAlgClosed k] [CharZero k] :
           exact h.isFiniteSemisimple
         · obtain rfl := Fin.eq_zero i
           obtain rfl := Fin.eq_zero j
-          exact h.hasAdjoints)
+          exact h.adjoints.both)
       fun {z z'} θ => IsCompletion.isWeakEquivalence_map hη (isPremultifusion_context z)
         (isPremultifusion_context z') θ.2
   refine ⟨Q,

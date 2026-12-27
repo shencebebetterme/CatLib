@@ -98,7 +98,7 @@ theorem exists_generates_monomialMatrices
 /-- **Monomial matrices over a connected linear Gray category are premultifusion.** -/
 theorem isPremultifusion_monomialMatrices (hS : IsRegular S)
     (hfs : ∀ i j (x y : D.hom i j), Linear.IsFiniteSemisimple k (x ⟶ y))
-    (hadj : ∀ {i j} {x y : D.hom i j} (f : x ⟶ y), HasAdjoints f) (hdual : D.HasDuals)
+    (hadj : ∀ {i j} {x y : D.hom i j} (f : x ⟶ y), HasBothAdjoints f) (hdual : D.HasDuals)
     (hgen : ∀ i j, ∃ a : D.hom i j, (D.hom i j).Generates fun _ : Fin 1 => a) :
     IsPremultifusion (monomialMatrices S D) where
   isFiniteSemisimple := isFiniteSemisimple_union fun σ =>

@@ -51,7 +51,7 @@ theorem isPremultifusion_of_isWeakEquivalence {k : Type w} [Field k] [IsAlgClose
     exact isFiniteSemisimple_of_isEquivalence e.inverse
       (hD'.isFiniteSemisimpleTwoCategory.isFiniteSemisimple _ _)
   hasAdjoints f := hasAdjoints_of_map (Φ.fn 0 0) (hΦ.isEquivalence 0 0)
-    (hD'.isFiniteSemisimpleTwoCategory.hasAdjoints _)
+    (hD'.isFiniteSemisimpleTwoCategory.adjoints.both _)
   hasDuals := hD
   exists_generates := by
     obtain ⟨a, ha⟩ := hD'.isFiniteSemisimpleTwoCategory.exists_forall_retract

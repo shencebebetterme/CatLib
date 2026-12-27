@@ -28,7 +28,7 @@ variable {k : Type w} [Field k] {C : LinearGrayCat.{w, u} k (Fin 1)}
 /-- The endomorphisms of the unit of a multifusion 2-category form a multifusion category. -/
 theorem isMultifusion_endUnit (hC : C.IsMultifusion) : AdmitsMultifusion k (C.EndUnit 0) :=
   isMultifusion_end (hC.isFiniteSemisimpleTwoCategory.isFiniteSemisimple _ _)
-    fun f => hC.isFiniteSemisimpleTwoCategory.hasAdjoints f
+    fun f => hC.isFiniteSemisimpleTwoCategory.adjoints.both f
 
 /-- The Müger centre of the endomorphisms of the unit is multifusion. -/
 theorem isMultifusion_mugerCenter (hC : C.IsMultifusion) :

@@ -28,13 +28,6 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 
 variable {B : Type*} [Bicategory B] [∀ X Y : B, Abelian (X ⟶ Y)]
 
-omit [∀ X Y : B, Abelian (X ⟶ Y)] in
-theorem HasAdjoints.both [TwoCategory.HasAdjoints B] {X Y : B} (f : X ⟶ Y) :
-    Bicategory.HasAdjoints f := by
-  obtain ⟨⟨⟨_, a⟩⟩⟩ := TwoCategory.HasAdjoints.isLeftAdjoint f
-  obtain ⟨⟨⟨_, b⟩⟩⟩ := TwoCategory.HasAdjoints.isRightAdjoint f
-  exact ⟨⟨_, ⟨a⟩⟩, _, ⟨b⟩⟩
-
 theorem DirectSum.isDirectSum [LocallyAdditive B] {n : ℕ} {D : Fin n → B} {X : B}
     (p : DirectSum D X) : Bicategory.IsDirectSum D X := by
   refine ⟨p.ι₀, p.π, fun i => ⟨p.diagonal i⟩, p.offDiagonal,
@@ -91,13 +84,13 @@ theorem presemisimple :
   have h : Bicategory.LocallySemisimple k B :=
     fun X Y => (LocallyFiniteSemisimple.homSemisimple k X Y).toIsSemisimpleCategory
   have := h.locallyPointed
-  refine ⟨h, fun f => TwoCategory.HasAdjoints.both f, ?_, ?_⟩
+  refine ⟨h, inferInstance, ?_, ?_⟩
   · intro X
     obtain ⟨n, D, hD, ⟨p⟩⟩ := decomposition (k := k) X
     exact ⟨n, D, X, fun i => ((isSimple_iff k _).mpr (hD i)).isSimpleObject, p.isDirectSum,
       𝟙 X, 𝟙 X, ⟨(ρ_ _).symm⟩, ⟨ρ_ _⟩⟩
   · intro X hX
-    exact ⟨h X X, fun f => TwoCategory.HasAdjoints.both f, (isSimple_iff k X).mp hX.isSimple⟩
+    exact ⟨h X X, fun f => TwoCategory.HasAdjoints.both inferInstance f, (isSimple_iff k X).mp hX.isSimple⟩
 
 end FinitePresemisimple
 end CatLib.TwoCategory

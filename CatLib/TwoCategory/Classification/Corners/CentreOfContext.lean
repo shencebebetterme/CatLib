@@ -42,7 +42,7 @@ structure IsConnectedAt (D : LinearGrayCat.{w, u} k ι) (o : ι) : Prop where
   /-- The categories of 2-morphisms are finite semisimple. -/
   isFiniteSemisimple (i j : ι) (x y : D.hom i j) : Linear.IsFiniteSemisimple k (x ⟶ y)
   /-- Every 1-morphism of the 2-categories of morphisms has adjoints. -/
-  hasAdjoints {i j : ι} {x y : D.hom i j} (f : x ⟶ y) : HasAdjoints f
+  hasAdjoints {i j : ι} {x y : D.hom i j} (f : x ⟶ y) : HasBothAdjoints f
   /-- Every object has duals. -/
   hasDuals : D.HasDuals
   /-- The endomorphisms of each unit form a fusion category. -/

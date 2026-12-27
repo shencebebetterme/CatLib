@@ -60,7 +60,7 @@ one object that has duals, on which separable monads split, and whose 1-endomorp
 and form a finite semisimple category. -/
 theorem isMultifusion_of_retracts {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
     {D : LinearGrayCat.{u, u} k (Fin 1)} (a : D.hom 0 0) (h₁ : Linear.IsFiniteSemisimple k (a ⟶ a))
-    (h₂ : ∀ f : a ⟶ a, HasAdjoints f) (h₃ : ∀ b c : D.hom 0 0, IsIdempotentComplete (b ⟶ c))
+    (h₂ : ∀ f : a ⟶ a, HasBothAdjoints f) (h₃ : ∀ b c : D.hom 0 0, IsIdempotentComplete (b ⟶ c))
     (h₄ : SeparableMonadsSplitAt a)
     (h₅ : ∀ b : D.hom 0 0, ∃ (l : b ⟶ a) (r : a ⟶ b), Nonempty (Retract (𝟙 b) (l ≫ r)))
     (h₆ : ∃ z, D.IsDualPair a z) (h₇ : ∃ z, D.IsDualPair z a) : D.IsMultifusion := by
@@ -96,10 +96,10 @@ theorem IsDenseEmbedding.isMultifusion {k : Type u} [Field k] [IsAlgClosed k] [C
     exact isFiniteSemisimple_of_isEquivalence ((Φ.fn 0 0).map a a)
       (hD.isFiniteSemisimpleTwoCategory.isFiniteSemisimple a a)
   · obtain ⟨g, ⟨r⟩⟩ := hΦ.exists_retract f
-    obtain ⟨⟨g₁, ⟨a₁⟩⟩, g₂, ⟨a₂⟩⟩ := hD.isFiniteSemisimpleTwoCategory.hasAdjoints g
+    obtain ⟨⟨⟨g₁, a₁⟩⟩, ⟨⟨g₂, a₂⟩⟩⟩ := hD.isFiniteSemisimpleTwoCategory.adjoints.both g
     have := h₁ (Φ.obj 0 0 a) (Φ.obj 0 0 a)
-    exact Bicategory.HasAdjoints.of_retract ⟨⟨_, ⟨mapAdjunction (Φ.fn 0 0) a₁⟩⟩, _,
-      ⟨mapAdjunction (Φ.fn 0 0) a₂⟩⟩ r
+    exact Bicategory.HasBothAdjoints.of_retract (.ofAdjunctions
+      (mapAdjunction (Φ.fn 0 0) a₁) (mapAdjunction (Φ.fn 0 0) a₂)) r
   · obtain ⟨x, l, r, ⟨i⟩⟩ := hΦ.exists_retract_id y
     obtain ⟨r', l', η, ε, h⟩ := ha x
     obtain ⟨j⟩ := LinearTwoFun.nonempty_retract_id (Φ.fn 0 0) ⟨η, ε, h⟩

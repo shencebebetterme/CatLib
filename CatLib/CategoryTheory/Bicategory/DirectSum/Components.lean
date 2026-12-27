@@ -60,27 +60,28 @@ theorem nonempty_iso_of_incl {W : B} {g g' : S.pt ⟶ W}
     (S.isoBiproduct g').symm⟩
 
 /-- A 1-morphism out of a sum has adjoints if its composites with the inclusions have them. -/
-theorem hasAdjoints_of_incl {W : B} (g : S.pt ⟶ W) (h : ∀ j, HasAdjoints (S.incl j ≫ g)) :
-    HasAdjoints g := by
-  choose h₁ h₂ using h
-  choose g₁ a₁ using h₁
-  choose g₂ a₂ using h₂
+theorem hasAdjoints_of_incl {W : B} (g : S.pt ⟶ W) (h : ∀ j, HasBothAdjoints (S.incl j ≫ g)) :
+    HasBothAdjoints g := by
+  have (j : J) := (h j).1
+  have (j : J) := (h j).2
+  let g₁ j := rightAdjoint (S.incl j ≫ g)
+  let g₂ j := leftAdjoint (S.incl j ≫ g)
   obtain ⟨r₁, e₁⟩ := exists_comp_iso_of_orthogonal S.π S.incl (fun j => ⟨S.unit j⟩) S.orth g₁
   obtain ⟨r₂, e₂⟩ := exists_comp_iso_of_orthogonal S.π S.incl (fun j => ⟨S.unit j⟩) S.orth g₂
-  exact ⟨⟨r₁, ⟨(S.leftAdjunctionOfProjections r₁ fun j =>
-      adjOfIsoRight (a₁ j).some (e₁ j).some.symm).ofIsoLeft (S.isoBiproduct g).symm⟩⟩,
-    r₂, ⟨adjOfIsoRight (S.rightAdjunctionOfProjections r₂ fun j =>
-      (a₂ j).some.ofIsoLeft (e₂ j).some.symm) (S.isoBiproduct g).symm⟩⟩
+  exact .ofAdjunctions
+    ((S.leftAdjunctionOfProjections r₁ fun j =>
+      adjOfIsoRight (Adjunction.ofIsLeftAdjoint _) (e₁ j).some.symm).ofIsoLeft (S.isoBiproduct g).symm)
+    (adjOfIsoRight (S.rightAdjunctionOfProjections r₂ fun j =>
+      (Adjunction.ofIsRightAdjoint _).ofIsoLeft (e₂ j).some.symm) (S.isoBiproduct g).symm)
 
 /-- **A 1-morphism between sums has adjoints if its components have them.** -/
 theorem hasAdjoints {I : Type} [Fintype I] {y : I → B} (T : FamilyDirectSum y) (g : S.pt ⟶ T.pt)
-    (h : ∀ j i, HasAdjoints (S.incl j ≫ g ≫ T.π i)) : HasAdjoints g := by
+    (h : ∀ j i, HasBothAdjoints (S.incl j ≫ g ≫ T.π i)) : HasBothAdjoints g := by
   have h' (i : I) := S.hasAdjoints_of_incl (g ≫ T.π i) fun j => h j i
-  choose h₁ h₂ using h'
-  choose g₁ a₁ using h₁
-  choose g₂ a₂ using h₂
-  exact ⟨⟨_, ⟨T.rightAdjunctionOfProjections g fun i => (a₁ i).some⟩⟩,
-    _, ⟨T.leftAdjunctionOfProjections g fun i => (a₂ i).some⟩⟩
+  have (i : I) := (h' i).1
+  have (i : I) := (h' i).2
+  exact .ofAdjunctions (T.rightAdjunctionOfProjections g fun _ => Adjunction.ofIsLeftAdjoint _)
+    (T.leftAdjunctionOfProjections g fun _ => Adjunction.ofIsRightAdjoint _)
 
 /-- An object whose identity is a retract of a sum of composites through summands is a retract of
 the sum. -/

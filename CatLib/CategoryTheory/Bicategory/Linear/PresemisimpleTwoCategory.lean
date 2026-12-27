@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TwoCategory.Adjoints
 /-
 Presemisimple 2-categories.
 -/
@@ -20,7 +21,7 @@ under composition, is an infusion category: a semisimple category with duals who
 
 ## Main definitions
 
-* `CategoryTheory.Bicategory.HasAdjoints`: a 1-morphism with a right adjoint and a left adjoint.
+* `CategoryTheory.Bicategory.HasBothAdjoints`: a 1-morphism with a right adjoint and a left adjoint.
 * `CategoryTheory.Bicategory.IsDirectSum`: an object that is a direct sum, in the 2-categorical
   sense, of a finite family of objects.
 * `CategoryTheory.Bicategory.IsInfusionEnd`: an object whose category of 1-endomorphisms is an
@@ -37,11 +38,6 @@ universe w w' v u
 section
 
 variable {B : Type u} [Bicategory.{w', v} B]
-
-/-- A 1-morphism `f` of a bicategory *has adjoints* when some 1-morphism is right adjoint to `f`
-and some 1-morphism is left adjoint to `f`. -/
-def HasAdjoints {a b : B} (f : a ⟶ b) : Prop :=
-  (∃ g : b ⟶ a, Nonempty (f ⊣ g)) ∧ ∃ g : b ⟶ a, Nonempty (g ⊣ f)
 
 variable [∀ a b : B, Preadditive (a ⟶ b)]
 
@@ -61,7 +57,7 @@ def IsDirectSum {n : ℕ} (Y : Fin n → B) (X : B) : Prop :=
 semisimple category, each of its objects has a right dual and a left dual, which are a right
 adjoint and a left adjoint 1-morphism, and its unit is a simple object. -/
 def IsInfusionEnd (A : B) : Prop :=
-  IsSemisimpleCategory (A ⟶ A) ∧ (∀ f : A ⟶ A, HasAdjoints f) ∧ Simple (𝟙 A)
+  IsSemisimpleCategory (A ⟶ A) ∧ (∀ f : A ⟶ A, HasBothAdjoints f) ∧ Simple (𝟙 A)
 
 end
 
@@ -77,7 +73,7 @@ def Presemisimple (k : Type w) [Field k] (B : Type u) [Bicategory.{w', v} B]
     [∀ a b : B, Preadditive (a ⟶ b)] [∀ a b : B, Linear k (a ⟶ b)] [LocallyFiniteLinear k B] : Prop :=
   ∃ h : LocallySemisimple k B,
     haveI := h.locallyPointed
-    (∀ {a b : B} (f : a ⟶ b), HasAdjoints f) ∧
+    CatLib.TwoCategory.HasAdjoints B ∧
     (∀ X : B, ∃ (n : ℕ) (Y : Fin n → B) (S : B),
       (∀ i, IsSimpleObject k (Y i)) ∧ IsDirectSum Y S ∧ Equivalent B X S) ∧
     ∀ A : B, IsSimpleObject k A → IsInfusionEnd A

@@ -47,26 +47,27 @@ section
 variable {B C : LinearTwoCat.{w, u} k} {a b : B}
 
 /-- Isomorphic 1-morphisms have the same adjoints. -/
-theorem hasAdjoints_of_iso {f g : a ⟶ b} (e : f ≅ g) (h : HasAdjoints f) : HasAdjoints g := by
-  obtain ⟨⟨_, ⟨a₁⟩⟩, _, ⟨a₂⟩⟩ := h
-  exact ⟨⟨_, nonempty_adjunction_of_iso_left a₁ e⟩, _, nonempty_adjunction_of_iso_right a₂ e⟩
+theorem hasAdjoints_of_iso {f g : a ⟶ b} (e : f ≅ g) (h : HasBothAdjoints f) : HasBothAdjoints g := by
+  obtain ⟨⟨⟨_, a₁⟩⟩, ⟨⟨_, a₂⟩⟩⟩ := h
+  exact .ofAdjunctions (nonempty_adjunction_of_iso_left a₁ e).some
+    (nonempty_adjunction_of_iso_right a₂ e).some
 
 /-- Equalities of objects have adjoints. -/
-theorem hasAdjoints_eqToHom (h : a = b) : HasAdjoints (eqToHom h) :=
-  ⟨⟨_, ⟨ArrowClasses.eqToHomAdjunction h⟩⟩, _, ⟨ArrowClasses.eqToHomAdjunction h.symm⟩⟩
+theorem hasAdjoints_eqToHom (h : a = b) : HasBothAdjoints (eqToHom h) :=
+  .ofAdjunctions (ArrowClasses.eqToHomAdjunction h) (ArrowClasses.eqToHomAdjunction h.symm)
 
 /-- Strict 2-functors preserve adjoints. -/
-theorem hasAdjoints_map {F : B → C} (Φ : LinearTwoFun B C F) {f : a ⟶ b} (h : HasAdjoints f) :
-    HasAdjoints ((Φ.map a b).obj f) := by
-  obtain ⟨⟨_, ⟨a₁⟩⟩, _, ⟨a₂⟩⟩ := h
-  exact ⟨⟨_, ⟨mapAdjunction Φ a₁⟩⟩, _, ⟨mapAdjunction Φ a₂⟩⟩
+theorem hasAdjoints_map {F : B → C} (Φ : LinearTwoFun B C F) {f : a ⟶ b} (h : HasBothAdjoints f) :
+    HasBothAdjoints ((Φ.map a b).obj f) := by
+  obtain ⟨⟨⟨_, a₁⟩⟩, ⟨⟨_, a₂⟩⟩⟩ := h
+  exact .ofAdjunctions (mapAdjunction Φ a₁) (mapAdjunction Φ a₂)
 
 /-- The 1-morphisms between two objects form a finite semisimple category and have adjoints. -/
 structure IsLocallyFinite (a b : B) : Prop where
   /-- The category is finite semisimple. -/
   isFiniteSemisimple : Linear.IsFiniteSemisimple k (a ⟶ b)
   /-- The 1-morphisms have adjoints. -/
-  hasAdjoints (f : a ⟶ b) : HasAdjoints f
+  hasAdjoints (f : a ⟶ b) : HasBothAdjoints f
 
 /-- Strict 2-functors that are equivalences on 1-morphisms preserve local finiteness. -/
 theorem IsLocallyFinite.map {F : B → C} (Φ : LinearTwoFun B C F) [(Φ.map a b).IsEquivalence]
@@ -84,7 +85,7 @@ variable {ι : Type} {D : LinearGrayCat.{w, u} k ι} {i j l : ι}
 /-- A dual pair whose evaluation and coevaluation have adjoints. -/
 def IsAdjointPair (x : D.hom i j) (y : D.hom j i) : Prop :=
   ∃ (ev : D.tensor y x ⟶ D.unit j) (coev : D.unit i ⟶ D.tensor x y),
-    ArrowClasses.IsDual ev coev ∧ HasAdjoints ev ∧ HasAdjoints coev
+    ArrowClasses.IsDual ev coev ∧ HasBothAdjoints ev ∧ HasBothAdjoints coev
 
 variable {x : D.hom i j} {y : D.hom j i}
 

@@ -103,7 +103,7 @@ theorem halfBraiding_comp (y : D.hom i j) (x : D.hom j l) :
 theorem halfBraiding_natural {y z : D.hom i j} (g : y ⟶ z) :
     halfBraiding hu hD hd y ▷ g ≫ (D.swapLeft (J j) g).hom =
       (D.swapRight (J i) g).hom ≫ g ◁ halfBraiding hu hD hd z := by
-  obtain ⟨g', ⟨adj⟩⟩ := ((hD i j).hasAdjoints g).1
+  obtain ⟨⟨g', adj⟩⟩ := ((hD i j).adjoints.isLeftAdjoint g).nonempty
   refine ((hu j).leftFamily hD hd z).eq_of_comp adj fun x => ?_
   rw [swapLeft_comp_leftFamily, halfBraiding_comp, ← swapRight_comp_shift,
     ← halfBraiding_comp hu hD hd]

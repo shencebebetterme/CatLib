@@ -394,7 +394,7 @@ theorem exists_isDual_of_values {κ : Type*} {E : κ → LinearGrayCat.{w, u} k 
     (Φ : ∀ p, LinearGrayCat.Functor D (E p) fun i => i)
     (hΦ : ∀ {i j : ι} {a b : D.hom i j} (f : a ⟶ b),
       (∀ p, Bicategory.IsEquivalence ((((Φ p).fn i j).map a b).obj f)) → Bicategory.IsEquivalence f)
-    (hE : ∀ p {i j : ι} {a b : (E p).hom i j} (f : a ⟶ b), Bicategory.HasAdjoints f)
+    (hE : ∀ p {i j : ι} {a b : (E p).hom i j} (f : a ⟶ b), Bicategory.HasBothAdjoints f)
     {e : D.tensor y x ⟶ D.unit j} {e' : D.tensor x' y ⟶ D.unit i} {c : D.unit i ⟶ D.tensor x' y}
     (adj : c ⊣ e') (he : ∀ p, ∃ coev, IsDual (mapEv (Φ p) e) coev)
     (he' : ∀ p, ∃ coev, IsDual (mapEv (Φ p) e') coev) : ∃ coev, IsDual e coev := by
@@ -405,7 +405,7 @@ theorem exists_isDual_of_values {κ : Type*} {E : κ → LinearGrayCat.{w, u} k 
   have hb' : Bicategory.IsEquivalence b := hΦ b fun p => by
     obtain ⟨coev, h⟩ := he p
     obtain ⟨coev', h'⟩ := he' p
-    obtain ⟨d, ⟨adj'⟩⟩ := (hE p coev').2
+    obtain ⟨⟨d, adj'⟩⟩ := (hE p coev').2.nonempty
     refine h.isEquivalence_comparison ((isDual_reverse_iff adj' (mapAdjunction (Φ p) adj)).2 h') ?_
     rw [← map_cls, hb, map_mul, map_tensorLeft, map_tensorRight, cls_mapEv, cls_mapCoev]
   obtain ⟨a, h₁, h₂⟩ := exists_cls_of_isEquivalence hb'

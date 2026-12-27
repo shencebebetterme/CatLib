@@ -79,12 +79,13 @@ def familiesAdjunction (adj : ∀ i, Bicategory.Adjunction (B := B i) (F i) (G i
         ((rightZigzag_eq_iff _ _).1 (adj i).right_triangle).symm).symm)
 
 /-- Families of 1-morphisms with adjoints have adjoints. -/
-theorem hasAdjoints_families (h : ∀ i {x y : B i} (f : x ⟶ y), HasAdjoints f) (F : X ⟶ Y) :
-    HasAdjoints F := by
-  choose G hG using fun i => (h i (F i)).1
-  choose G' hG' using fun i => (h i (F i)).2
-  exact ⟨⟨G, ⟨familiesAdjunction fun i => (hG i).some⟩⟩,
-    ⟨G', ⟨familiesAdjunction fun i => (hG' i).some⟩⟩⟩
+theorem hasAdjoints_families (h : ∀ i {x y : B i} (f : x ⟶ y), HasBothAdjoints f) (F : X ⟶ Y) :
+    HasBothAdjoints F := by
+  have (i : ι) := (h i (F i)).1
+  have (i : ι) := (h i (F i)).2
+  exact .ofAdjunctions
+    (familiesAdjunction (G := fun i => rightAdjoint (F i)) fun i => Adjunction.ofIsLeftAdjoint (F i))
+    (familiesAdjunction (F := fun i => leftAdjoint (F i)) fun i => Adjunction.ofIsRightAdjoint (F i))
 
 end
 
@@ -112,15 +113,16 @@ theorem isZero_zeroHom (a b : union B) : IsZero (zeroHom a b) :=
   (IsZero.iff_id_eq_zero _).2 rfl
 
 /-- The 1-morphisms of a disjoint union have adjoints if those of its members have them. -/
-theorem hasAdjoints_union (h : ∀ j {x y : B j} (f : x ⟶ y), HasAdjoints f) {a b : union B}
-    (F : a ⟶ b) : HasAdjoints F := by
+theorem hasAdjoints_union (h : ∀ j {x y : B j} (f : x ⟶ y), HasBothAdjoints f) {a b : union B}
+    (F : a ⟶ b) : HasBothAdjoints F := by
   cases F with
-  | zero => exact ⟨⟨_, ⟨zeroAdjunction (isZero_zeroHom a b) (isZero_zeroHom b a)⟩⟩,
-      ⟨_, ⟨zeroAdjunction (isZero_zeroHom b a) (isZero_zeroHom a b)⟩⟩⟩
+  | zero =>
+    exact .ofAdjunctions (zeroAdjunction (isZero_zeroHom a b) (isZero_zeroHom b a))
+      (zeroAdjunction (isZero_zeroHom b a) (isZero_zeroHom a b))
   | of f =>
-    obtain ⟨⟨g, ⟨adj⟩⟩, g', ⟨adj'⟩⟩ := h _ f
-    exact ⟨⟨_, ⟨MultifusionClassification.mapAdjunction (inclusionFun B _) adj⟩⟩,
-      ⟨_, ⟨MultifusionClassification.mapAdjunction (inclusionFun B _) adj'⟩⟩⟩
+    obtain ⟨⟨⟨g, adj⟩⟩, ⟨⟨g', adj'⟩⟩⟩ := h _ f
+    exact .ofAdjunctions (MultifusionClassification.mapAdjunction (inclusionFun B _) adj)
+      (MultifusionClassification.mapAdjunction (inclusionFun B _) adj')
 
 end
 

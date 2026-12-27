@@ -275,7 +275,7 @@ theorem IsUniversal.tensorFamily (hy : ∃ y', D.IsDualPair y y')
     (hu : IsUniversal u) :
     IsUniversal (tensorFamily (q := (D.actLeft y).obj J) y u (by simp)) := by
   obtain ⟨y', ev, coev, ⟨e⟩, -⟩ := hy
-  obtain ⟨e', ⟨adj⟩⟩ := (hj.hasAdjoints ev).1
+  obtain ⟨⟨e', adj⟩⟩ := (hj.adjoints.isLeftAdjoint ev).nonempty
   let ζ : coevLeft coev ≫ evRight ev ≅ 𝟙 y := castIso e (by simp) rfl
   exact fun p => ⟨fun θ θ' h => eq_of_comp_tensorFamily ev coev ζ adj hu h,
     fun v => exists_comp_tensorFamily ev coev ζ adj hu v⟩

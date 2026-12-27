@@ -45,8 +45,8 @@ variable {B : Type u} [Bicategory.{w, v} B]
 /-- A 2-morphism of identities that acts trivially on the 1-morphisms to `o` does so on those from
 `o`, if these have right adjoints. -/
 theorem whiskerLeft_eq_id {o y : B} {e : 𝟙 y ⟶ 𝟙 y} (he : ∀ g : y ⟶ o, e ▷ g = 𝟙 _) (h : o ⟶ y)
-    (hh : ∃ h' : y ⟶ o, Nonempty (h ⊣ h')) : h ◁ e = 𝟙 _ := by
-  obtain ⟨h', ⟨adj⟩⟩ := hh
+    (hh : IsLeftAdjoint h) : h ◁ e = 𝟙 _ := by
+  obtain ⟨⟨h', adj⟩⟩ := hh.nonempty
   have h₁ : leftZigzag adj.unit adj.counit ≫ h ◁ e = leftZigzag adj.unit adj.counit := by
     have h₂ : adj.counit ≫ e = adj.counit := by
       calc adj.counit ≫ e = 𝟙 _ ⊗≫ (𝟙 y ◁ adj.counit ≫ e ▷ 𝟙 y) ⊗≫ 𝟙 _ := by bicategory
@@ -66,7 +66,7 @@ theorem exists_support (hB : IsFiniteSemisimpleTwoCategory B k) (y o : B) :
     ∃ (F : y ⟶ o) (G : o ⟶ y) (S : 𝟙 y ⟶ F ≫ G) (R : F ≫ G ⟶ 𝟙 y),
       ∀ g : y ⟶ o, (S ≫ R) ▷ g = 𝟙 _ := by
   obtain ⟨F, hF⟩ := exists_generator (hB.isFiniteSemisimple y o)
-  obtain ⟨G, ⟨adj⟩⟩ := (hB.hasAdjoints F).1
+  obtain ⟨⟨G, adj⟩⟩ := (hB.adjoints.isLeftAdjoint F).nonempty
   obtain ⟨R, hR⟩ := (hB.isFiniteSemisimple y y).exists_regular adj.unit
   have h₁ : (adj.unit ≫ R) ▷ F = 𝟙 _ := by
     have h : (adj.unit ≫ R) ▷ F ≫ leftZigzag adj.unit adj.counit =

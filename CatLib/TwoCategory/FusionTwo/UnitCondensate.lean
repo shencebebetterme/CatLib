@@ -59,11 +59,11 @@ theorem eq_zero_of_comp_unit {B : LinearTwoCat.{w, u} k} {y z : B} {f : y ⟶ z}
 composite through its target. -/
 theorem isCondensate_unit_dual {ι : Type} (D : LinearGrayCat.{w, u} k ι) {i j : ι}
     [AdmitsFusion k (D.EndUnit i)]
-    (hadj : ∀ {x y : D.hom i i} (f : x ⟶ y), HasAdjoints f) {x : D.hom i j} (hx : ¬ IsZero (𝟙 x))
+    (hadj : ∀ {x y : D.hom i i} (f : x ⟶ y), HasBothAdjoints f) {x : D.hom i j} (hx : ¬ IsZero (𝟙 x))
     {y : D.hom j i} (hxy : D.IsDualPair x y) :
     (D.hom i i).IsCondensate (fun _ : PUnit.{1} => D.tensor x y) (D.unit i) := by
   obtain ⟨ev, coev, ⟨z⟩, -⟩ := hxy
-  obtain ⟨⟨g, ⟨A⟩⟩, -⟩ := hadj coev
+  obtain ⟨⟨g, A⟩⟩ := (hadj coev).1.nonempty
   have hcoev : ¬ IsZero coev := fun hc => by
     have := ((D.right x).linear (D.unit i) (D.tensor x y)).1
     exact hx (IsZero.of_iso (CatLib.TwoCategory.LocallyAdditive.isZero_whiskerLeft _

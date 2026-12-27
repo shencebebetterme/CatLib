@@ -48,8 +48,8 @@ theorem TwoDiagram.separableMonadsSplit
   have hm (p : P) : T.app p ◁ oneApp (monadUnit T) p ≫ mulApp (monadMul T) p =
       (ρ_ (T.app p)).hom :=
     congrArg (fun η => Section.Hom₂.app η p) (MonObj.mul_one T)
-  obtain ⟨g, ⟨A⟩⟩ := Section.exists_rightAdjoint f fun p =>
-    ⟨(S p).r, ⟨(S p).adjunction (hm p)⟩⟩
+  obtain ⟨⟨g, A⟩⟩ := (Section.isLeftAdjoint f fun p =>
+    .mk ((S p).adjunction (hm p))).nonempty
   let A' (p : P) : Bicategory.Adjunction (f.app p) (g.app p) :=
     { unit := A.unit.app p
       counit := A.counit.app p

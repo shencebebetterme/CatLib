@@ -18,6 +18,27 @@ category, with the Mathlib convention that the right adjoint is the right dual.
 
 @[expose] public section
 noncomputable section
+namespace CategoryTheory.Bicategory
+
+variable {B : Type*} [Bicategory B] {X Y Z : B}
+
+/-- A 1-cell has both adjoints precisely when it is both a left adjoint
+and a right adjoint. -/
+def HasBothAdjoints (f : X ⟶ Y) : Prop := IsLeftAdjoint f ∧ IsRightAdjoint f
+
+/-- Exhibit both adjoints by giving their units and counits. -/
+theorem HasBothAdjoints.ofAdjunctions {f : X ⟶ Y} {l r : Y ⟶ X}
+    (a : f ⊣ r) (b : l ⊣ f) : HasBothAdjoints f := ⟨.mk a, .mk b⟩
+
+/-- Composition reverses the order of both adjoints. -/
+theorem HasBothAdjoints.comp {f : X ⟶ Y} {g : Y ⟶ Z} (hf : HasBothAdjoints f)
+    (hg : HasBothAdjoints g) : HasBothAdjoints (f ≫ g) := by
+  obtain ⟨⟨⟨_, a⟩⟩, ⟨⟨_, b⟩⟩⟩ := hf
+  obtain ⟨⟨⟨_, c⟩⟩, ⟨⟨_, d⟩⟩⟩ := hg
+  exact .ofAdjunctions (a.comp c) (d.comp b)
+
+end CategoryTheory.Bicategory
+
 namespace CatLib.TwoCategory
 open CategoryTheory Bicategory
 
@@ -28,6 +49,16 @@ Mathlib existence predicates for `l ⊣ f` and `f ⊣ r`. -/
 class HasAdjoints (B : Type*) [Bicategory B] : Prop where
   isLeftAdjoint {X Y : B} (f : X ⟶ Y) : Bicategory.IsLeftAdjoint f
   isRightAdjoint {X Y : B} (f : X ⟶ Y) : Bicategory.IsRightAdjoint f
+
+/-- Specialize the global adjoint condition to a single 1-cell. -/
+theorem HasAdjoints.both (h : HasAdjoints B) (f : X ⟶ Y) : HasBothAdjoints f :=
+  ⟨h.isLeftAdjoint f, h.isRightAdjoint f⟩
+
+/-- Assemble the global condition from local witnesses. -/
+theorem HasAdjoints.of_forall (h : ∀ {X Y : B} (f : X ⟶ Y), HasBothAdjoints f) :
+    HasAdjoints B where
+  isLeftAdjoint f := (h f).1
+  isRightAdjoint f := (h f).2
 
 /-- The mate of `𝟙 f` is the canonical isomorphism between two right adjoints. -/
 def rightAdjointIso {f : X ⟶ Y} {r s : Y ⟶ X} (a : Bicategory.Adjunction f r)
@@ -79,16 +110,21 @@ def adjunctionEquivPairing (f g : X ⟶ X) :
   right_inv _ := rfl
 
 /-- Use the chosen right and left adjoints of each loop as the two duals. -/
-@[instance_reducible] def endRigid [HasAdjoints B] (X : B) : RigidCategory (X ⟶ X) where
+@[instance_reducible] def endRigidOfAdjoints (X : B)
+    (h : ∀ f : X ⟶ X, HasBothAdjoints f) : RigidCategory (X ⟶ X) where
   toRightRigidCategory := {
     rightDual := fun f => by
-      letI := HasAdjoints.isLeftAdjoint f
+      letI := (h f).1
       exact {rightDual := Bicategory.rightAdjoint f
              exact := endPairing (Bicategory.Adjunction.ofIsLeftAdjoint f)} }
   toLeftRigidCategory := {
     leftDual := fun f => by
-      letI := HasAdjoints.isRightAdjoint f
+      letI := (h f).2
       exact {leftDual := Bicategory.leftAdjoint f
              exact := endPairing (Bicategory.Adjunction.ofIsRightAdjoint f)} }
+
+/-- In a bicategory with adjoints every endomorphism category is rigid. -/
+@[instance_reducible] def endRigid [h : HasAdjoints B] (X : B) : RigidCategory (X ⟶ X) :=
+  endRigidOfAdjoints X h.both
 
 end CatLib.TwoCategory

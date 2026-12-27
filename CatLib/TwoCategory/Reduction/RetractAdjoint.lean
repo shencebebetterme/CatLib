@@ -16,9 +16,9 @@ public import Mathlib.CategoryTheory.Bicategory.Adjunction.Mate
 A retract of a 1-morphism with an adjoint has one, cut out of that adjoint by the mate of the
 idempotent, as soon as this idempotent splits.
 
-* `CategoryTheory.Bicategory.exists_rightAdjoint_of_retract`,
-  `CategoryTheory.Bicategory.exists_leftAdjoint_of_retract`: the adjoints.
-* `CategoryTheory.Bicategory.HasAdjoints.of_retract`, `CategoryTheory.Bicategory.HasAdjoints.comp`:
+* `CategoryTheory.Bicategory.IsLeftAdjoint.of_retract`,
+  `CategoryTheory.Bicategory.IsRightAdjoint.of_retract`: the adjoints.
+* `CategoryTheory.Bicategory.HasBothAdjoints.of_retract`:
   closure of the 1-morphisms with adjoints.
 -/
 
@@ -29,8 +29,9 @@ namespace CategoryTheory.Bicategory
 variable {B : Type u} [Bicategory.{w, v} B] {a b c : B} {f g : a ⟶ b}
 
 /-- A retract of a left adjoint is a left adjoint. -/
-theorem exists_rightAdjoint_of_retract [IsIdempotentComplete (b ⟶ a)] {g' : b ⟶ a}
-    (adj : g ⊣ g') (r : Retract f g) : ∃ f' : b ⟶ a, Nonempty (f ⊣ f') := by
+theorem IsLeftAdjoint.of_retract [IsIdempotentComplete (b ⟶ a)]
+    (h : IsLeftAdjoint g) (r : Retract f g) : IsLeftAdjoint f := by
+  obtain ⟨⟨g', adj⟩⟩ := h.nonempty
   let e : g' ⟶ g' := 𝟙 g' ⊗≫ g' ◁ adj.unit ⊗≫ g' ◁ (r.r ≫ r.i) ▷ g' ⊗≫ adj.counit ▷ g' ⊗≫ 𝟙 g'
   have hm : (r.r ≫ r.i) ≫ r.r ≫ r.i = r.r ≫ r.i := by simp
   have hC : e ▷ g ≫ adj.counit = g' ◁ (r.r ≫ r.i) ≫ adj.counit := by
@@ -56,9 +57,10 @@ theorem exists_rightAdjoint_of_retract [IsIdempotentComplete (b ⟶ a)] {g' : b 
             adj.counit ▷ g' ⊗≫ 𝟙 _ := by rw [hC]; bicategory
       _ = e := by rw [hm]
   obtain ⟨f', j, q, hjq, hqj⟩ := IsIdempotentComplete.idempotents_split g' e he
-  refine ⟨f', ⟨{ unit := adj.unit ≫ r.r ▷ g' ≫ f ◁ q,
-                 counit := j ▷ f ≫ g' ◁ r.i ≫ adj.counit,
-                 left_triangle := ?_, right_triangle := ?_ }⟩⟩
+  refine IsLeftAdjoint.mk (g := f') {
+    unit := adj.unit ≫ r.r ▷ g' ≫ f ◁ q,
+    counit := j ▷ f ≫ g' ◁ r.i ≫ adj.counit,
+    left_triangle := ?_, right_triangle := ?_ }
   · calc leftZigzag (adj.unit ≫ r.r ▷ g' ≫ f ◁ q) (j ▷ f ≫ g' ◁ r.i ≫ adj.counit)
         = adj.unit ▷ f ⊗≫ r.r ▷ g' ▷ f ⊗≫ f ◁ ((q ≫ j) ▷ f ≫ g' ◁ r.i) ⊗≫ f ◁ adj.counit := by
           rw [leftZigzag]; bicategory
@@ -90,8 +92,9 @@ theorem exists_rightAdjoint_of_retract [IsIdempotentComplete (b ⟶ a)] {g' : b 
       _ = _ := by rw [hjq]; bicategory
 
 /-- A retract of a right adjoint is a right adjoint. -/
-theorem exists_leftAdjoint_of_retract [IsIdempotentComplete (b ⟶ a)] {g' : b ⟶ a}
-    (adj : g' ⊣ g) (r : Retract f g) : ∃ f' : b ⟶ a, Nonempty (f' ⊣ f) := by
+theorem IsRightAdjoint.of_retract [IsIdempotentComplete (b ⟶ a)]
+    (h : IsRightAdjoint g) (r : Retract f g) : IsRightAdjoint f := by
+  obtain ⟨⟨g', adj⟩⟩ := h.nonempty
   let e : g' ⟶ g' := 𝟙 g' ⊗≫ adj.unit ▷ g' ⊗≫ g' ◁ (r.r ≫ r.i) ▷ g' ⊗≫ g' ◁ adj.counit ⊗≫ 𝟙 g'
   have hm : (r.r ≫ r.i) ≫ r.r ≫ r.i = r.r ≫ r.i := by simp
   have hC : g ◁ e ≫ adj.counit = (r.r ≫ r.i) ▷ g' ≫ adj.counit := by
@@ -118,9 +121,10 @@ theorem exists_leftAdjoint_of_retract [IsIdempotentComplete (b ⟶ a)] {g' : b �
             g' ◁ adj.counit ⊗≫ 𝟙 _ := by rw [hC]; bicategory
       _ = e := by rw [hm]
   obtain ⟨f', j, q, hjq, hqj⟩ := IsIdempotentComplete.idempotents_split g' e he
-  refine ⟨f', ⟨{ unit := adj.unit ≫ g' ◁ r.r ≫ q ▷ f,
-                 counit := f ◁ j ≫ r.i ▷ g' ≫ adj.counit,
-                 left_triangle := ?_, right_triangle := ?_ }⟩⟩
+  refine IsRightAdjoint.mk (f := f') {
+    unit := adj.unit ≫ g' ◁ r.r ≫ q ▷ f,
+    counit := f ◁ j ≫ r.i ▷ g' ≫ adj.counit,
+    left_triangle := ?_, right_triangle := ?_ }
   · calc leftZigzag (adj.unit ≫ g' ◁ r.r ≫ q ▷ f) (f ◁ j ≫ r.i ▷ g' ≫ adj.counit)
         = adj.unit ▷ f' ⊗≫ g' ◁ r.r ▷ f' ⊗≫ (q ▷ (f ≫ f') ≫ f' ◁ f ◁ j) ⊗≫
             f' ◁ r.i ▷ g' ⊗≫ f' ◁ adj.counit := by rw [leftZigzag]; bicategory
@@ -152,16 +156,8 @@ theorem exists_leftAdjoint_of_retract [IsIdempotentComplete (b ⟶ a)] {g' : b �
       _ = _ := by rw [r.retract]; bicategory
 
 /-- A retract of a 1-morphism with adjoints has adjoints. -/
-theorem HasAdjoints.of_retract [IsIdempotentComplete (b ⟶ a)] (h : HasAdjoints g)
-    (r : Retract f g) : HasAdjoints f := by
-  obtain ⟨⟨g₁, ⟨adj₁⟩⟩, g₂, ⟨adj₂⟩⟩ := h
-  exact ⟨exists_rightAdjoint_of_retract adj₁ r, exists_leftAdjoint_of_retract adj₂ r⟩
-
-/-- A composite of 1-morphisms with adjoints has adjoints. -/
-theorem HasAdjoints.comp {g : b ⟶ c} (hf : HasAdjoints f) (hg : HasAdjoints g) :
-    HasAdjoints (f ≫ g) := by
-  obtain ⟨⟨f₁, ⟨a₁⟩⟩, f₂, ⟨a₂⟩⟩ := hf
-  obtain ⟨⟨g₁, ⟨b₁⟩⟩, g₂, ⟨b₂⟩⟩ := hg
-  exact ⟨⟨g₁ ≫ f₁, ⟨a₁.comp b₁⟩⟩, g₂ ≫ f₂, ⟨b₂.comp a₂⟩⟩
+theorem HasBothAdjoints.of_retract [IsIdempotentComplete (b ⟶ a)] (h : HasBothAdjoints g)
+    (r : Retract f g) : HasBothAdjoints f :=
+  ⟨h.1.of_retract r, h.2.of_retract r⟩
 
 end CategoryTheory.Bicategory

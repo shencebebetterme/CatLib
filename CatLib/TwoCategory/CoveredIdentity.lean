@@ -91,7 +91,7 @@ theorem exists_lift_of_cover {J : Type*} [Fintype J] (Z : J → B)
     (hB.isFiniteSemisimple a b).finiteDimensional_hom f g
   have hfull (j : J) (c : I ⟶ T.obj X) :
       Function.Surjective ((L X).mapLinearMap k : (c₁ j ⟶ c) →ₗ[k] _) := by
-    obtain ⟨⟨π', ⟨adj⟩⟩, -⟩ := hB.hasAdjoints (π j)
+    obtain ⟨⟨π', adj⟩⟩ := (hB.adjoints.isLeftAdjoint (π j)).nonempty
     let adjA := (T.mapAdjunction adj).postcompAdj I
     let adjB := adj.postcompAdj X
     refine (LinearMap.injective_iff_surjective_of_finrank_eq_finrank ?_).1 (L X).map_injective

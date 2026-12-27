@@ -54,17 +54,17 @@ theorem hasBaseChanges_orbitSections : HasBaseChanges (orbitSections P D hD) := 
 theorem isMultifusion_orbitSections : (orbitSections P D hD).toGrayCat.IsMultifusion := by
   have h := isFiniteSemisimpleTwoCategory_orbitFamily P D hD
   have h' (p) {i j : Fin 1} {a b : ((orbitFamily P D hD).obj p).toGrayCat.hom i j} (f : a ⟶ b) :
-      Bicategory.HasAdjoints f := by
+      Bicategory.HasBothAdjoints f := by
     obtain rfl := Subsingleton.elim i 0
     obtain rfl := Subsingleton.elim j 0
-    exact (h p).hasAdjoints f
+    exact (h p).adjoints.both f
   refine (hasBaseChanges_orbitSections P D hD).isMultifusion (fun x y => ⟨?_, ?_⟩) (fun f => ?_)
     ?_ ?_ ?_
   · exact Section.hasFiniteBiproducts _ x y fun p =>
       ((h p).isFiniteSemisimple _ _).1.toHasFiniteBiproducts
   · exact Section.isIdempotentComplete _ x y fun p =>
       ((h p).isFiniteSemisimple _ _).1.toIsIdempotentComplete
-  · exact Section.hasAdjoints _ f fun p => (h p).hasAdjoints _
+  · exact Section.hasAdjoints _ f fun p => (h p).adjoints.both _
   · exact hasFiniteDirectSums _ fun p => (h p).hasFiniteDirectSums
   · exact separableMonadsSplit _ (fun p x y =>
       ((h p).isFiniteSemisimple x y).1.toIsIdempotentComplete) fun p => (h p).separableMonadsSplit

@@ -115,7 +115,7 @@ def positiveTensorWith (f : positiveTwoCat C k → positiveTwoCat C k) :
   map_whiskerRight _ _ := ((Category.id_comp _).trans (Category.comp_id _)).symm
 
 /-- The 1-morphisms of the 2-category of positive words have both adjoints. -/
-theorem hasAdjoints_positiveTwoCat {x y : positiveTwoCat C k} (f : x ⟶ y) : HasAdjoints f := by
+theorem hasAdjoints_positiveTwoCat {x y : positiveTwoCat C k} (f : x ⟶ y) : HasBothAdjoints f := by
   have := isMultifusion_positiveWord C k
   let r := (CatLib.AdmitsMultitensor.hasDuals (k := k) (C := PositiveWord C)).some
   have key : ∀ {a b : PositiveDeloop C} (g : a ⟶ b) (h : b ⟶ a)
@@ -136,8 +136,8 @@ theorem hasAdjoints_positiveTwoCat {x y : positiveTwoCat C k} (f : x ⟶ y) : Ha
             Category.id_comp, Bicategory.id_whiskerRight]
           exact e }⟩
   let g : PositiveWord C := f
-  exact ⟨⟨(gᘁ : PositiveWord C), key f _ (inferInstanceAs (ExactPairing g (gᘁ)))⟩,
-    (ᘁg : PositiveWord C), key _ f (inferInstanceAs (ExactPairing (ᘁg) g))⟩
+  exact .ofAdjunctions (key f (gᘁ : PositiveWord C) (inferInstanceAs (ExactPairing g (gᘁ)))).some
+    (key (ᘁg : PositiveWord C) f (inferInstanceAs (ExactPairing (ᘁg) g))).some
 
 variable [BraidedCategory C]
 
@@ -175,7 +175,7 @@ noncomputable def positiveGray : LinearGrayCat.{w, u} k (Fin 1) where
 
 /-- The 1-morphisms of the delooping on positive words have both adjoints. -/
 theorem hasAdjoints_positive {i j : Fin 1} {x y : (positiveGray C k).hom i j} (f : x ⟶ y) :
-    HasAdjoints f :=
+    HasBothAdjoints f :=
   hasAdjoints_positiveTwoCat C k f
 
 /-- The only object of the delooping on positive words is its own dual. -/

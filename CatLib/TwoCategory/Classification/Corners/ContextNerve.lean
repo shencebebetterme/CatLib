@@ -40,7 +40,7 @@ variable {k : Type u} [Field k] [IsAlgClosed k]
 theorem _root_.CatLib.TwoCategory.LinearGrayCat.IsMultifusion.isPremultifusion
     {C : LinearGrayCat.{u, u} k (Fin 1)} (hC : C.IsMultifusion) : IsPremultifusion C where
   isFiniteSemisimple := hC.isFiniteSemisimpleTwoCategory.isFiniteSemisimple
-  hasAdjoints := hC.isFiniteSemisimpleTwoCategory.hasAdjoints
+  hasAdjoints := hC.isFiniteSemisimpleTwoCategory.adjoints.both
   hasDuals := hC.hasDuals
   exists_generates := by
     obtain ⟨c, hc⟩ := hC.isFiniteSemisimpleTwoCategory.exists_forall_retract

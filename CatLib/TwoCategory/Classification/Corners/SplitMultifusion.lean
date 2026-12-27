@@ -47,7 +47,7 @@ theorem Framed.IsSplit.isInvertible {k : Type u} [Field k] [IsAlgClosed k] [Char
     InvertibleContext k (Framed.corners.obj X) where
   isFiniteSemisimple := isFiniteSemisimple_corner _ _ hX.idempotent
     hX.isMultifusion.isFiniteSemisimpleTwoCategory.isFiniteSemisimple
-  hasAdjoints := hasAdjoints_corner _ _ hX.isMultifusion.isFiniteSemisimpleTwoCategory.hasAdjoints
+  hasAdjoints := hasAdjoints_corner _ _ hX.isMultifusion.isFiniteSemisimpleTwoCategory.adjoints.both
   hasDuals := hasDuals_corner _ _ hX.isMultifusion.hasDuals
   isFusion := hX.isFusion
   mugerCenter_eq := hX.mugerCenter_eq

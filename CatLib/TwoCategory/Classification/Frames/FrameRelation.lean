@@ -45,7 +45,7 @@ open Cells (tensorLeft tensorRight mapFun)
 section
 
 variable {k : Type w} [Field k] {ι : Type} {D : LinearGrayCat.{w, u} k ι} {i j : ι}
-  (hD : ∀ {i j : ι} {x y : D.hom i j} (f : x ⟶ y), HasAdjoints f) {x : D.hom i j} {y : D.hom j i}
+  (hD : ∀ {i j : ι} {x y : D.hom i j} (f : x ⟶ y), HasBothAdjoints f) {x : D.hom i j} {y : D.hom j i}
 
 include hD
 
@@ -57,8 +57,8 @@ theorem isAdjointPair_of_isDualPair (h : D.IsDualPair x y) : IsAdjointPair x y :
 /-- If all 1-morphisms have adjoints, then the members of dual pairs may be exchanged. -/
 theorem isAdjointPair_symm (h : IsAdjointPair x y) : IsAdjointPair y x := by
   obtain ⟨ev, coev, h, he, hc⟩ := h
-  obtain ⟨ev', ⟨a⟩⟩ := he.1
-  obtain ⟨coev', ⟨b⟩⟩ := hc.1
+  obtain ⟨⟨ev', a⟩⟩ := he.1.nonempty
+  obtain ⟨⟨coev', b⟩⟩ := hc.1.nonempty
   exact ⟨coev', ev', (ArrowClasses.isDual_reverse_iff a b).1 h, hD _, hD _⟩
 
 end
@@ -104,7 +104,7 @@ def frameRelation (hy : ∀ i, A i = (ofFrames W o (y i)).map θ)
 
 /-- **Objects with a name have duals with a name**, if all 1-morphisms have adjoints. -/
 theorem IsNamed.exists_isAdjointPair
-    (hW : ∀ {i j : ι} {x y : W.hom i j} (f : x ⟶ y), HasAdjoints f) (hW' : W.HasDuals)
+    (hW : ∀ {i j : ι} {x y : W.hom i j} (f : x ⟶ y), HasBothAdjoints f) (hW' : W.HasDuals)
     {x : W.hom i j} {U : (moduleFamily hA).Fun i j} (h : IsNamed θ y hA x U) :
     ∃ (x' : W.hom j i) (V : (moduleFamily hA).Fun j i),
       IsNamed θ y hA x' V ∧ IsWord hA V ∧ IsAdjointPair x x' := by
@@ -125,7 +125,7 @@ theorem IsNamed.exists_isAdjointPair
 /-- **The frame relation has duals.** -/
 theorem frameRelation_hasDuals (hy : ∀ i, A i = (ofFrames W o (y i)).map θ)
     (hG : ∀ i, Nonempty (G i)) (hs : ∀ i, (A i).IsSplit)
-    (hW : ∀ {i j : ι} {x y : W.hom i j} (f : x ⟶ y), HasAdjoints f) (hW' : W.HasDuals) :
+    (hW : ∀ {i j : ι} {x y : W.hom i j} (f : x ⟶ y), HasBothAdjoints f) (hW' : W.HasDuals) :
     (frameRelation hy (words hA hG hs)).HasDuals := fun a => by
   obtain ⟨x, V, h, hV, h'⟩ := a.mem.exists_isAdjointPair hW hW'
   exact ⟨⟨⟨x, ⟨V, hV⟩, h⟩, h'.isDualPair⟩, ⟨x, ⟨V, hV⟩, h⟩, (isAdjointPair_symm hW h').isDualPair⟩

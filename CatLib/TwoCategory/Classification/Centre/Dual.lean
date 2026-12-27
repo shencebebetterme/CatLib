@@ -278,19 +278,19 @@ def exactPairing : ExactPairing z (dual z h) where
   coevaluation' := coevaluation z h
   evaluation' := evaluation z h
   coevaluation_evaluation' := hom_ext fun i =>
-    (exactPairingEnd (h i)).coevaluation_evaluation'
+    (CatLib.TwoCategory.endPairing (h i)).coevaluation_evaluation'
   evaluation_coevaluation' := hom_ext fun i =>
-    (exactPairingEnd (h i)).evaluation_coevaluation'
+    (CatLib.TwoCategory.endPairing (h i)).evaluation_coevaluation'
 
 /-- The central endomorphisms are rigid if the endomorphisms of the units have right adjoints. -/
 theorem nonempty_rigidCategory
-    (h : ∀ i (z : D.EndUnit i), ∃ y : D.EndUnit i, Nonempty (Bicategory.Adjunction z y)) :
+    (h : ∀ i (z : D.EndUnit i), Bicategory.IsLeftAdjoint z) :
     Nonempty (RigidCategory D.CentralEnd) := by
-  choose y h using h
+  have (i) (z : D.EndUnit i) := h i z
   have : RightRigidCategory D.CentralEnd :=
     { rightDual := fun z =>
-        { rightDual := dual z fun i => (h i (z.app i)).some
-          exact := exactPairing z fun i => (h i (z.app i)).some } }
+        { rightDual := dual z fun i => Bicategory.Adjunction.ofIsLeftAdjoint (z.app i)
+          exact := exactPairing z fun i => Bicategory.Adjunction.ofIsLeftAdjoint (z.app i) } }
   exact ⟨BraidedCategory.rigidCategoryOfRightRigidCategory⟩
 
 end CentralEnd
