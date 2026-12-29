@@ -72,5 +72,8 @@ public import CatLib.Models.Fibonacci.MixedProduct
 public import CatLib.Models.RankFour.FibonacciProductEquivalence
 public import CatLib.Models.SlTwo.VacuumShift
 public import CatLib.Models.SlTwo.EvenFibers
+public import CatLib.Models.Ising.ExchangeParameters
+public import CatLib.Models.TambaraYamagami.CyclicClasses
+public import CatLib.Models.TambaraYamagami.Klein.Center
 
 /-! # Concrete tensor categories and low-rank fusion rules -/

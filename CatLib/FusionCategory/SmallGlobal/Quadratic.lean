@@ -5,6 +5,7 @@ Created: 2026-12-22 20:12:50 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Frobenius.FPCodegree
 public import CatLib.FusionCategory.SmallGlobal.Ramification
 
 /-! # The only quadratic Perron field in global dimension eight -/
@@ -31,14 +32,8 @@ local notation "v" => (fun i : SimpleClass C => (fusionFPDim ℂ (SimpleClass.re
 
 theorem fp_degree (τ : ℂ ≃+* ℂ) :
     dualCodegree (τ.toRingHom.comp f) = τ F := by
-  have pos (i : L) : 0 < fusionFPCharacter ℂ (GrothendieckRing.of i.rep) := by
-    rw [fusionFPCharacter_of]
-    exact fusionFPDim_rep_pos ℂ i
-  have h : dualCodegree f = F := by
-    rw [ModularDimension.globalFPDim_of_character (fusionFPCharacter ℂ) pos]
-    simp [dualCodegree,ModularDimension.character_rightDual _ pos,pow_two]
-  rw [← h]
-  simp [dualCodegree]
+  rw [dualCodegree_comp,Frobenius.Tower.OrbitDegree.fp_codegree]
+  rfl
 
 theorem real_perron (τ : ℂ ≃+* ℂ) : ∃ y : ℝ, 0 < y ∧ τ F = y := by
   rw [← fp_degree]

@@ -5,6 +5,7 @@ Created: 2026-12-19 08:08:47 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Frobenius.FPCodegree
 public import CatLib.FusionCategory.Frobenius.VacuumGap
 public import CatLib.FusionCategory.Frobenius.StageVacuum
 public import CatLib.FusionCategory.Dimension.CharacterEquality
@@ -43,22 +44,10 @@ attribute [local instance] centerRigid Abelian.hasFiniteBiproducts ClosedSimpleC
 local notation "F" => (fusionGlobalFPDim (C := C) ℂ : ℂ)
 local notation "e₀" => fusionUnitClass (C := C) ℂ
 
-
-theorem fp_codegree :
-    dualCodegree (Complex.ofRealHom.comp (fusionFPCharacter (C := C) ℂ)) = (F) := by
-  let χ := fusionFPCharacter (C := C) ℂ
-  have pos (i : I) : 0 < χ (GrothendieckRing.of i.rep) := by
-    rw [show χ = fusionFPCharacter ℂ from rfl,fusionFPCharacter_of]
-    exact fusionFPDim_rep_pos ℂ _
-  rw [ModularDimension.globalFPDim_of_character χ pos]
-  change dualCodegree (Complex.ofRealHom.comp χ) = _
-  simp only [dualCodegree,RingHom.comp_apply,ModularDimension.character_rightDual χ pos]
-  simp [sq]
-
 theorem fp_positive (σ : A) : IsTotallyPositiveAlgebraic (σ (F)) := by
   let χ := Complex.ofRealHom.comp (fusionFPCharacter (C := C) ℂ)
-  have e : dualCodegree (σ.toRingEquiv.toRingHom.comp χ) = σ (dualCodegree χ) := by
-    simp [dualCodegree]
+  have e : dualCodegree (σ.toRingEquiv.toRingHom.comp χ) = σ (dualCodegree χ) :=
+    dualCodegree_comp _ _
   rw [← fp_codegree,← e]
   exact dualCodegree_totallyPositive _
 

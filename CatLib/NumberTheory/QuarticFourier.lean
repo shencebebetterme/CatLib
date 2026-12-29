@@ -15,7 +15,7 @@ public import Mathlib.GroupTheory.SpecificGroups.KleinFour
 @[expose] public section
 noncomputable section
 namespace CatLib.QuarticFourier
-open scoped Classical
+open scoped Classical ComplexConjugate
 open Complex
 
 /-- The squared absolute values of the three nontrivial Fourier
@@ -74,6 +74,42 @@ private theorem fourier_norm_sq (b : Bool) (j : Fin 3) (q : Fin 4 → ℝ) :
     simp [fourierSquares,coefficient,Fin.sum_univ_four,Complex.sq_norm,Complex.normSq_apply,
       Complex.add_re,Complex.add_im,Complex.mul_re,Complex.mul_im] <;> ring
 
+private def numberedWeight {H : Type*} [Group H] (b : Bool) (e : Fin 4 ≃ H)
+    (one : e 0 = 1) (law : ∀ i j, e (quarticMul b i j) = e i * e j) (j : Fin 3) :
+    H →* ℂ where
+  toFun g := coefficient b j (e.symm g)
+  map_one' := by rw [← one,e.symm_apply_apply]; cases b <;> fin_cases j <;> rfl
+  map_mul' g h := by
+    obtain ⟨i,rfl⟩ := e.surjective g
+    obtain ⟨l,rfl⟩ := e.surjective h
+    rw [← law]; simp only [e.symm_apply_apply]; exact coefficient_mul b j i l
+
+private theorem numberedWeight_apply {H : Type*} [Group H] (b : Bool) (e : Fin 4 ≃ H)
+    (one : e 0 = 1) (law : ∀ i j, e (quarticMul b i j) = e i * e j) (j : Fin 3) (i : Fin 4) :
+    numberedWeight b e one law j (e i) = coefficient b j i := by
+  simp only [numberedWeight,MonoidHom.coe_mk,OneHom.coe_mk,e.symm_apply_apply]
+
+/-- The faithful mode for a *specified* cyclic ordering, with no choice of a
+Galois generator hidden in the enumeration of the quotient. -/
+theorem cyclic_mode {H : Type*} [Group H] (e : Fin 4 ≃ H)
+    (law : ∀ i j, e (i+j) = e i * e j) :
+    ∃ η : H →* ℂˣ, (η (e 1) : ℂ) = I ∧ ∀ q : Fin 4 → ℂ,
+      (∀ i, conj (q i) = q i) → ‖∑ i, (η (e i) : ℂ) * q i‖ ^ 2 =
+        ((q 0).re - (q 2).re)^2 + ((q 1).re - (q 3).re)^2 := by
+  have one : e 0 = 1 := mul_right_cancel (show e 0 * e 0 = 1 * e 0 by
+    rw [← law,zero_add,one_mul])
+  let w := numberedWeight true e one law 1
+  refine ⟨w.toHomUnits,?_,fun q real => ?_⟩
+  · rw [MonoidHom.coe_toHomUnits,show w (e 1) = _ from numberedWeight_apply true e one law 1 1]
+    rfl
+  · have re (i) : ((q i).re : ℂ) = q i := Complex.conj_eq_iff_re.mp (real i)
+    have h := fourier_norm_sq true 1 (fun i => (q i).re)
+    simp only [re] at h
+    have atLabel (i : Fin 4) : w (e i) = coefficient true 1 i :=
+      numberedWeight_apply true e one law 1 i
+    simp only [MonoidHom.coe_toHomUnits,atLabel]
+    exact h.symm
+
 /-- A numbering of a quartic group and its character table, pulled back to the
 cyclotomic units. The inverse in the pullback accounts for the permutation of
 basis vectors in the diagonal action. -/
@@ -101,13 +137,7 @@ theorem quartic_quotient_characters {N : ℕ} {H : Type*} [Group H] [Fintype H]
     (size : Nat.card H=4) : Nonempty (QuotientFourierCharacters φ) := by
   classical
   obtain ⟨b,e,one,law⟩ := numbered_group size
-  let W (j : Fin 3) : H →* ℂ := {
-    toFun g := coefficient b j (e.symm g)
-    map_one' := by rw [←one,e.symm_apply_apply]; cases b <;> fin_cases j <;> rfl
-    map_mul' g h := by
-      obtain ⟨i,rfl⟩ := e.surjective g
-      obtain ⟨l,rfl⟩ := e.surjective h
-      rw [←law]; simp only [e.symm_apply_apply]; exact coefficient_mul b j i l }
+  let W := numberedWeight b e one law
   let χ (j : Fin 3) : DirichletCharacter ℂ N :=
     MulChar.ofUnitHom (((W j).toHomUnits.comp φ)⁻¹)
   have val (j : Fin 3) (u : (ZMod N)ˣ) : χ j u=(W j (φ u))⁻¹ := by
@@ -115,7 +145,7 @@ theorem quartic_quotient_characters {N : ℕ} {H : Type*} [Group H] [Fintype H]
     change (↑(((W j).toHomUnits (φ u))⁻¹):ℂ)=_
     rw [Units.val_inv_eq_inv_val,MonoidHom.coe_toHomUnits]
   have atLabel j i : W j (e i) = coefficient b j i := by
-    simp only [W,MonoidHom.coe_mk,OneHom.coe_mk,e.symm_apply_apply]
+    exact numberedWeight_apply b e one law j i
   refine ⟨⟨b,e,one,W,χ,?_,?_,?_,?_,?_,?_⟩⟩
   · intro j g
     obtain ⟨i,rfl⟩ := e.surjective g

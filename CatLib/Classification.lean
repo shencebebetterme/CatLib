@@ -66,5 +66,11 @@ public import CatLib.Classification.RankThree.EvenE6.Classes
 public import CatLib.Classification.RankThree.EvenE6.NoBraiding
 public import CatLib.Classification.Modular.DataClasses
 public import CatLib.Classification.SmallRankCounts
+public import CatLib.Classification.Modular.WittFibers
+public import CatLib.Classification.Modular.WittOrbits
+public import CatLib.Classification.RankFive.DyadicCover
+public import CatLib.Classification.RankFive.QuarticCategory
+public import CatLib.Classification.RankFive.TraceDescent
+public import CatLib.Classification.RankFive.TwoPairs
 
 /-! # Classification theorems by rank -/
