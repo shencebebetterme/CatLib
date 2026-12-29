@@ -46,6 +46,22 @@ private theorem injective_of_prime_orbit {p : ℕ} (hp : p.Prime)
   obtain ⟨b,rfl⟩ := surj k
   exact congrArg orbit (inj eq)
 
+/-- A prime Frobenius orbit separates a table unless every entry is
+fixed by Frobenius. The latter case can be handled by any independent
+test on the base-field rows. -/
+theorem dyadic_rows_injective_of_fixed {p : ℕ} (hp : p.Prime)
+    {F : Type*} [Field F] (A : Matrix (Fin p) (Fin p) F)
+    (σ : Equiv.Perm (Fin p)) (period : σ^p = 1) (act : ∀ i j, A i j ^ 2 = A (σ i) j)
+    (fixed : (∀ i j, A i j ^ 2 = A i j) → Function.Injective A) :
+    Function.Injective A := by
+  by_cases moves : ∀ i j, A i j ^ 2 = A i j
+  · exact fixed moves
+  push Not at moves
+  obtain ⟨i,j,move⟩ := moves
+  have inj := injective_of_prime_orbit hp (fun x : F => x^2) (fun i => A i j)
+    σ period (fun i => act i j) (i := i) move
+  exact fun _ _ eq => inj (congrFun eq j)
+
 /-- An orthogonal table of units in characteristic two, on which
 Frobenius acts by a permutation with period dividing the odd prime
 rank, has distinct rows. No prior distinctness after reduction is used. -/
@@ -54,20 +70,15 @@ theorem dyadic_rows_injective {p : ℕ} (hp : p.Prime) (odd : Odd p)
     (nz : ∀ i j, A i j ≠ 0) (orth : ∀ i k, i ≠ k → ∑ j, A i j*A k j = 0)
     (σ : Equiv.Perm (Fin p)) (period : σ^p = 1) (act : ∀ i j, A i j ^ 2 = A (σ i) j) :
     Function.Injective A := by
-  have moves : ∃ i j, A i j ^ 2 ≠ A i j := by
-    by_contra! fixed
-    have ones (i j) : A i j = 1 := by
-      apply (IsIdempotentElem.iff_eq_zero_or_one.mp ?_).resolve_left (nz i j)
-      rw [isIdempotentElem_iff,← sq,fixed]
-    have e := orth ⟨0,hp.pos⟩ ⟨1,hp.one_lt⟩ (by simp)
-    simp only [ones,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,
-      mul_one] at e
-    exact odd.not_two_dvd_nat ((CharP.cast_eq_zero_iff F 2 p).mp e)
-  obtain ⟨i,j,move⟩ := moves
-  have inj := injective_of_prime_orbit hp (fun x : F => x^2) (fun i => A i j)
-    σ period (fun i => act i j) (i := i) move
-  exact fun _ _ eq => inj (congrFun eq j)
-
+  refine dyadic_rows_injective_of_fixed hp A σ period act fun fixed => ?_
+  exfalso
+  have ones (i j) : A i j = 1 := by
+    apply (IsIdempotentElem.iff_eq_zero_or_one.mp ?_).resolve_left (nz i j)
+    rw [isIdempotentElem_iff,← sq,fixed]
+  have e := orth ⟨0,hp.pos⟩ ⟨1,hp.one_lt⟩ (by simp)
+  simp only [ones,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,
+    mul_one] at e
+  exact odd.not_two_dvd_nat ((CharP.cast_eq_zero_iff F 2 p).mp e)
 /-- The diagonal pairing of a nonzero row of an invertible orthogonal
 matrix cannot vanish, even for a bilinear form in positive characteristic. -/
 theorem sum_sq_row_ne_zero {ι F : Type*} [Fintype ι] [DecidableEq ι] [Field F]

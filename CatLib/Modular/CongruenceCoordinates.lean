@@ -5,7 +5,8 @@ Created: 2026-12-08 20:52:48 +08:00
 -/
 module
 
-public import CatLib.NumberTheory.CongruenceProjection
+public import CatLib.NumberTheory.CongruenceProjection.Support
+public import CatLib.NumberTheory.CongruenceProjection.Product
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 
@@ -61,11 +62,7 @@ upper-generator eigenvalue in the simple basis. -/
 theorem CongruenceMatrices.upper_pow_level (j : L) : θ j^N=1 := by
   classical
   have h := upper_coord_pow M N (basisVector j) j
-  have zero : upper (0 : ZMod N)=1 := by
-    apply Subtype.ext
-    change !![1,0;0,1]=(1 : Matrix (Fin 2) (Fin 2) (ZMod N))
-    ext i k; fin_cases i <;> fin_cases k <;> rfl
-  simpa [ZMod.natCast_self,zero,basisVector] using h.symm
+  simpa [ZMod.natCast_self,upper_zero,basisVector] using h.symm
 
 private theorem projected_coordinate (k : ℕ) (w : V) (j : L) (fixed : θ j ^ k = 1) :
     unipotentProjection M.action k w j = w j := by
@@ -76,13 +73,51 @@ private theorem projected_coordinate (k : ℕ) (w : V) (j : L) (fixed : θ j ^ k
   change (N:ℂ)⁻¹ * (∑ t : R, M.action (upper ((k:R)*t)) w j) = _
   simp [term,ZMod.card,NeZero.ne N]
 
-private theorem norm_sq_orbit {I : Type*} [Fintype I] (X : I ↪ L) (a : I → ℂ)
+theorem norm_sq_orbit {I : Type*} [Fintype I] (X : I ↪ L) (a : I → ℂ)
     (unit : ∀ i, ‖a i‖=1) : ‖∑ i, a i • basisVector (X i)‖^2 = (Fintype.card I:ℝ) := by
   classical
   have on : Orthonormal ℂ (fun i => basisVector (X i)) :=
     (EuclideanSpace.orthonormal_single (𝕜 := ℂ) (ι := L)).comp _ X.injective
   rw [@InnerProductSpace.norm_sq_eq_re_inner ℂ, on.inner_sum]
   simp [Complex.conj_mul',unit]
+
+/-- The upper parameter at an arbitrary residue. -/
+theorem CongruenceMatrices.upper_param (t : R) (v : V) (j : L) :
+    M.action (upper t) v j = θ j ^ t.val * v j := by
+  simpa only [ZMod.natCast_zmod_val] using upper_coord_pow M t.val v j
+
+omit [NeZero N] in
+theorem CongruenceMatrices.upper_fixed_basis (k : ℕ) (i : L) (h : θ i^k=1) :
+    M.action (upper (k:R)) (basisVector i) = basisVector i := by
+  ext j
+  rw [upper_coord_pow M]
+  by_cases eq : i = j
+  · subst j; rw [h,one_mul]
+  · simp [basisVector,Ne.symm eq]
+
+omit [NeZero N] in
+/-- Character-weighted sums over a permutation orbit have the associated
+diagonal type. -/
+theorem CongruenceMatrices.orbit_upper_type {I : Type*} [Fintype I]
+    (χ : DirichletCharacter ℂ N) (k : ℕ) (X : I ↪ L) (a : I → ℂ)
+    (fixedX : ∀ i, θ (X i)^k=1)
+    (diagonals : ∀ u : Rˣ, ∃ π : Equiv.Perm I,
+      (∀ i, M.action (diagonal u) (basisVector (X i)) = basisVector (X (π i))) ∧
+      ∀ i, a i = χ u * a (π i)) :
+    UpperType M.action χ k (∑ i, a i • basisVector (X i)) := by
+  let v := ∑ i, a i • basisVector (X i)
+  have fixedBasis (i) := M.upper_fixed_basis k (X i) (fixedX i)
+  have fixed : M.action (upper (k:R)) v = v := by simp [v,map_sum,map_smul,fixedBasis]
+  have eigen (u : Rˣ) : M.action (diagonal u) v = χ u • v := by
+    obtain ⟨π,move,coeff⟩ := diagonals u
+    simp only [v,map_sum,map_smul,move,Finset.smul_sum]
+    calc
+      _ = ∑ i, χ u • (a (π i) • basisVector (X (π i))) := by
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [smul_smul,← coeff]
+      _ = _ := Equiv.sum_comp π (fun i => χ u • a i • basisVector (X i))
+  exact ⟨fixed, eigen⟩
 
 /-- Summing squared Fourier coordinates over any family of twist-fixed output
 labels costs at most the conductor estimate times the number of input labels.
@@ -97,23 +132,8 @@ theorem conductor_bound_coordinates {I O : Type*} [Fintype I] [Fintype O]
       (Fintype.card I:ℝ) * ((χ.conductor.gcd (k^2):ℝ) / χ.conductor) := by
   classical
   let v := ∑ i, a i • basisVector (X i)
-  have fixedBasis i : M.action (upper (k:R)) (basisVector (X i)) = basisVector (X i) := by
-    ext j
-    rw [upper_coord_pow M]
-    by_cases eq : X i=j
-    · subst j; rw [fixedX,one_mul]
-    · simp [basisVector,Ne.symm eq]
-  have fixed : M.action (upper (k:R)) v = v := by simp [v,map_sum,map_smul,fixedBasis]
-  have eigen (u : Rˣ) : M.action (diagonal u) v = χ u • v := by
-    obtain ⟨π,move,coeff⟩ := diagonals u
-    simp only [v,map_sum,map_smul,move,Finset.smul_sum]
-    calc
-      _ = ∑ i, χ u • (a (π i) • basisVector (X (π i))) := by
-        apply Finset.sum_congr rfl
-        intro i _
-        rw [smul_smul,← coeff]
-      _ = _ := Equiv.sum_comp π (fun i => χ u • a i • basisVector (X i))
-  have bound := projected_norm_sq_le_mul M.action χ k v fixed eigen
+  have hv := M.orbit_upper_type χ k X a fixedX diagonals
+  have bound := projected_norm_sq_le_mul M.action χ k v hv.fixed hv.eigen
   rw [show ‖v‖^2 = (Fintype.card I:ℝ) from norm_sq_orbit X a unit] at bound
   let w := unipotentProjection M.action k (M.action (inversion R) v)
   have coord j : w (Y j) = ∑ i, a i * S (X i) (Y j) := by

@@ -33,5 +33,7 @@ public import CatLib.NumberTheory.TraceLattice
 public import CatLib.NumberTheory.UltrametricDeterminant
 public import CatLib.NumberTheory.WittTrace
 public import CatLib.NumberTheory.CongruenceProjection.Local
+public import CatLib.NumberTheory.CongruenceProjection.Centered
+public import CatLib.NumberTheory.CongruenceProjection.Quadratic
 
 /-! # Algebraic integers, cyclotomic fields and moment bounds -/

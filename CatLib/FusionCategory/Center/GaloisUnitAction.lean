@@ -42,6 +42,24 @@ private theorem unitAction_scalar (p : PivotalStructure C) {Z : Center C} (e : Z
   have nz : pivotalDimension ℂ p X ≠ 0 := simple_quantumDimension_ne_zero ℂ (X := X) (p.iso.app X)
   rw [← hc, eq, mul_div_cancel_right₀ _ nz]
 
+/-- On a line over the tensor unit, the ratio of its transfer value
+to the pivotal dimension is multiplicative on every fusion channel. -/
+theorem unit_ratio_on_channel (p : PivotalStructure C) {Z : Center C} (e : Z.1 ≅ 𝟙_ C)
+    (v : C → ℂ) (val : ∀ A : C, transfer p A Z e.hom = v A • e.hom)
+    (X Y L : C) [Simple X] [Simple Y] [Simple L] (nz : fusionMultiplicity ℂ X Y L ≠ 0) :
+    let q (A : C) := v A / pivotalDimension ℂ p A
+    q L = q X * q Y := by
+  intro q
+  obtain ⟨f, nf⟩ := Module.finrank_pos_iff_exists_ne_zero.mp (Nat.pos_of_ne_zero nz)
+  have scalar (A : C) [Simple A] : (unitAction e A).hom = q A • 𝟙 A :=
+    unitAction_scalar p e A (val A)
+  have h := (unitAction_naturality e f).symm
+  rw [unitAction_tensor, scalar L, scalar X, scalar Y, tensorHom_def] at h
+  simp only [MonoidalLinear.smul_whiskerRight, MonoidalLinear.whiskerLeft_smul, Linear.smul_comp,
+    Linear.comp_smul, id_whiskerRight, whiskerLeft_id, Category.id_comp, Category.comp_id,
+    smul_smul] at h
+  simpa only [mul_comm (q X) (q Y)] using smul_left_injective ℂ nf h
+
 variable [Fintype (SimpleClass C)] [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
 
 /-- If σ fixes the global Frobenius–Perron dimension, the ratios σ(d)/d
@@ -52,17 +70,8 @@ theorem galois_ratio_on_channel_of_fixed_fp (p : PivotalStructure C) (hs : p.IsS
     (X Y L : C) [Simple X] [Simple Y] [Simple L] (nz : fusionMultiplicity ℂ X Y L ≠ 0) :
     let q (A : C) := σ (pivotalDimension ℂ p A) / pivotalDimension ℂ p A
     q L = q X * q Y := by
-  intro q
   obtain ⟨b, e, val⟩ := exists_galois_unit_of_fixed_fp p hs σ fixD
-  obtain ⟨f, nf⟩ := Module.finrank_pos_iff_exists_ne_zero.mp (Nat.pos_of_ne_zero nz)
-  have scalar (A : C) [Simple A] : (unitAction e A).hom = q A • 𝟙 A :=
-    unitAction_scalar p e A (val A)
-  have h := (unitAction_naturality e f).symm
-  rw [unitAction_tensor, scalar L, scalar X, scalar Y, tensorHom_def] at h
-  simp only [MonoidalLinear.smul_whiskerRight, MonoidalLinear.whiskerLeft_smul, Linear.smul_comp,
-    Linear.comp_smul, id_whiskerRight, whiskerLeft_id, Category.id_comp, Category.comp_id,
-    smul_smul] at h
-  simpa only [mul_comm (q X) (q Y)] using smul_left_injective ℂ nf h
+  exact unit_ratio_on_channel p e _ val X Y L nz
 
 theorem galois_ratio_on_channel (p : PivotalStructure C) (hs : p.IsSpherical)
     (sd : SelfDualSimples C) (σ : ℂ ≃+* ℂ)

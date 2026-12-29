@@ -56,28 +56,11 @@ variable (sep : SeparatedMasses C) (e : Fin 5 ≃ SimpleClass C) (e0 : e 0 = fus
 variable (T : PerronRows C)
     (deg : Module.finrank ℚ (dimensionField C) = 5)
 
-include T deg in
-private theorem quintic_order (σ : G) :
-    (m).renumber e σ ^ 5 = 1 := by
-  rw [← map_pow]
-  apply Equiv.ext
-  intro i
-  apply e.injective
-  rw [MassProfile.renumber_apply,Equiv.Perm.one_apply]
-  have a := aut_pow_finrank _ (perronMass_mem nd (e i)) σ
-  change (σ ^ Module.finrank ℚ (dimensionField C)) (perronMass C (e i) : ℂ) =
-    (perronMass C (e i) : ℂ) at a
-  rw [deg,perronMass_action nd,Complex.ofReal_inj] at a
-  exact T.injective a
-
-
 include deg maximum e in
 theorem quintic_full (i : I) : ∃ σ, signedPerm nd σ o = i := by
-  have eq : (m).orbit = Finset.univ := Finset.eq_univ_of_card _
-    (by rw [(m).card_orbit,Fintype.card_congr e.symm,Fintype.card_fin]; exact deg)
-  exact (m).in_orbit.mp (by rw [eq]; exact Finset.mem_univ _)
+  exact (m).in_orbit.mp ((m).orbit_full e deg i)
 
-include T deg maximum e0 in
+include deg maximum e0 in
 private theorem dyadic_rows
     (w : SimpleClass C → ℂ) (A : SimpleClass C → SimpleClass C → ℂ)
     (M : SimpleClass C → SimpleClass C → SimpleClass C → ℤ)
@@ -92,8 +75,8 @@ private theorem dyadic_rows
       (fun i j l => M (e i) (e j) (e l)) := by
   have u := transitive_row_units o (signedPerm nd) (quintic_full nd γ maximum e deg)
     w A nz square weight action integral
-  refine ⟨fun i j => mem _ _,fun i j => integral _ _,fun i j => (u _ _).2,
-    fun i j => (u _ _).1,?_,?_,?_,?_⟩
+  refine ⟨⟨fun i j => mem _ _,fun i j => integral _ _,?_,?_,?_⟩,
+    fun i j => (u _ _).2,fun i j => (u _ _).1,?_⟩
   · intro i
     rw [Matrix.of_apply,e0,one]
   · intro i k ne
@@ -103,7 +86,7 @@ private theorem dyadic_rows
     exact (mul (e i) (e j) (e k)).trans
       (e.sum_comp (fun l => (M (e j) (e k) l : ℂ) * A (e i) l)).symm
   · intro σ
-    refine ⟨(m).renumber e σ,quintic_order nd γ maximum e T deg σ,fun i j => ?_⟩
+    refine ⟨(m).renumber e σ,(m).renumber_order e deg σ,fun i j => ?_⟩
     rw [Matrix.of_apply,Matrix.of_apply,MassProfile.renumber_apply]
     exact action σ _ _
 
@@ -112,7 +95,7 @@ include nd maximum e0 T deg in
 private theorem ordinary_units :
     DyadicCharacterTable (dimensionField C) (Matrix.of fun i j => T.row (e i) (e j))
       (fun i j l => (categoryTable ℂ e i j l : ℤ)) := by
-  refine dyadic_rows nd γ maximum e e0 T deg
+  refine dyadic_rows nd γ maximum e e0 deg
     (fun i => (perronMass C i : ℂ)) T.row
     (fun j k l => (fusionMultiplicity ℂ j.rep k.rep l.rep : ℤ))
     (fun i => Complex.ofReal_ne_zero.mpr (perronMass_pos _).ne') ?_
@@ -129,7 +112,7 @@ include nd maximum e0 T deg in
 private theorem signed_units :
     DyadicCharacterTable (dimensionField C) (Matrix.of fun i j => signedRow nd (e i) (e j))
       (fun i j l => signedCoefficient C (e i) (e j) (e l)) := by
-  refine dyadic_rows nd γ maximum e e0 T deg
+  refine dyadic_rows nd γ maximum e e0 deg
     (signedMass C) (signedRow nd) (signedCoefficient C)
     signedMass_ne ?_ (signedMass_action nd) (signedRow_action nd)
     (signedRow_mem nd T.separated) (signedRow_integral nd) (signedRow_unit nd)

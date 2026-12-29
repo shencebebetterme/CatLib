@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.Frobenius.FourTwistCubic
 public import CatLib.FusionCategory.Center.WindingOne
 public import CatLib.FusionCategory.Center.PositiveCharacter
-public import CatLib.FusionCategory.Center.GaloisModularRows
+public import CatLib.FusionCategory.Center.CharacterLabel
 public import CatLib.FusionCategory.Grading.DimensionFields
 public import CatLib.FusionCategory.Dimension.MoritaIntegrality
 public import CatLib.NumberTheory.RealCyclotomicIntersection
@@ -65,10 +65,9 @@ theorem character_moment (i : SimpleClass C) (χ : GrothendieckRing C →+* ℂ)
           twistScalar ℂ (ribbonCenterOfSpherical ℂ p hs) j ^ (m+1) := by
   let r := ribbonCenterOfSpherical ℂ p hs
   let ht := centerBraidingTwist_induced p
-  obtain ⟨a,ha⟩ := InducedUnit.characterModularRows p hs (fun _ : Unit => χ)
-    (fun _ _ _ => Subsingleton.elim ..)
-  let b := (a ()).1
-  obtain ⟨tw,_,row⟩ := ha ()
+  let b := characterLabel p hs χ
+  obtain ⟨tw,-,row⟩ := characterLabel_spec p hs χ
+  change ∀ j, r.sMatrix ℂ b j / (∑ a : SimpleClass C, pivotalDimension ℂ p a.rep ^ 2) = _ at row
   let T := generalizedRotationUnit p r ht b i.rep m
   have period : T.val ^ (m+1) = 1 := by
     rw [generalizedRotationUnit_val,generalizedRotationLinear_pow_simple p r ht b i.rep m,

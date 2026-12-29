@@ -6,6 +6,7 @@ Created: 2026-12-19 02:31:00 +08:00
 module
 
 public import CatLib.FusionCategory.Frobenius.PairFirst
+public import CatLib.FusionCategory.Center.CharacterLabel
 
 /-! # Normalized character values on central restrictions
 
@@ -37,16 +38,15 @@ theorem normalized_character [IsFusionCategory ℂ (Center C)] [Fintype (SimpleC
       χ (GrothendieckRing.of j.rep.1) / pivotalDimension ℂ p j.rep.1) := by
   let := FusionCategory.ofExisting ℂ (Center C)
   let r := ribbonCenterOfSpherical ℂ p hs
-  obtain ⟨a,ha⟩ := InducedUnit.characterModularRows p hs (fun _ : Unit => χ)
-    (fun _ _ _ => Subsingleton.elim ..)
-  obtain ⟨_,_,row⟩ := ha ()
+  obtain ⟨-,-,row⟩ := characterLabel_spec p hs χ
+  let a := characterLabel p hs χ
   have link := grothendieck_character_isIntegral (hopfLinkCharacter r j)
-    (GrothendieckRing.of (a ()).1.rep)
+    (GrothendieckRing.of a.rep)
   rw [hopfLinkCharacter_simple,sMatrix_swap,
     centerDimension_eq_pivotalDimension p r (centerBraidingTwist_induced p)] at link
   have nz := sphericalGlobalDimension_ne_zero p hs
-  have eq := (div_eq_iff nz).mp (row j)
-  rw [show r.sMatrix ℂ (a ()).1 j = _ from eq] at link
+  have eq := (div_eq_iff nz).mp (show r.sMatrix ℂ a j / _ = _ from row j)
+  rw [show r.sMatrix ℂ a j = _ from eq] at link
   convert link using 1
   ring
 

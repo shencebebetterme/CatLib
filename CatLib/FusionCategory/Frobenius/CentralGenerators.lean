@@ -63,7 +63,7 @@ theorem detectors_generate (p : PivotalStructure C) (hs : p.IsSpherical) (n : �
       ((Algebra.IsIntegral.isIntegral (R := ℚ) (⟨z,hz⟩ : K (n+1))).map (K (n+1)).val)
   intro z hz
   by_contra out
-  obtain ⟨σ,fix,move⟩ := RankFour.exists_aut_fixing_field_moving (sub.trans inside) (inside hz) out
+  obtain ⟨σ,fix,move⟩ := exists_aut_fixing_field_moving (sub.trans inside) (inside hz) out
   obtain ⟨a,ha,det,mv⟩ := detected_actor (n := n) p hs σ.toRatAlgEquiv (fun le => move (le hz))
   apply mv
   exact fix _ (IntermediateField.subset_adjoin ℚ _

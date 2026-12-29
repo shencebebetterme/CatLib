@@ -44,6 +44,51 @@ theorem five_le_even_conductor {N : ℕ} [NeZero N] (χ : DirichletCharacter k N
   · rw [h,map_one]
   · rw [h,sign]
 
+/-- An even, nontrivial character of order two has conductor five or at
+least eight. At levels six and seven every cube is a sign. -/
+theorem five_or_eight_le_even_quadratic_conductor {N : ℕ} [NeZero N]
+    (χ : DirichletCharacter k N) (even : χ.Even) (quad : ∀ u, (χ.toUnitHom u)^2 = 1)
+    (moves : ∃ u, χ.toUnitHom u ≠ 1) : χ.conductor = 5 ∨ 8 ≤ χ.conductor := by
+  have le := five_le_even_conductor χ even moves
+  obtain ⟨factor,sign⟩ := even_primitive_values χ even
+  by_contra! small
+  have cubes (m : ℕ) (hm : 6 ≤ m) (hn : m < 8) :
+      ∀ u : (ZMod m)ˣ, u^3 = 1 ∨ u^3 = -1 := by
+    interval_cases m <;> decide +kernel
+  obtain ⟨u,hu⟩ := moves
+  have cube : (χ.toUnitHom u)^3 = 1 := by
+    rw [factor, ← map_pow]
+    rcases cubes χ.conductor (by omega) small.2 (ZMod.unitsMap χ.conductor_dvd_level u) with h | h
+    · rw [h, map_one]
+    · rw [h, sign]
+  exact hu (by simpa only [pow_succ _ 2, quad, one_mul] using cube)
+
+/-- A primitive nontrivial even character at five takes the value `−1`
+at two. The level of the given imprimitive character need not be odd. -/
+theorem primitive_two_of_conductor_five {N : ℕ} (χ : DirichletCharacter k N)
+    (even : χ.Even) (moves : ∃ u, χ.toUnitHom u ≠ 1) (five : χ.conductor = 5) :
+    χ.primitiveCharacter 2 = -1 := by
+  obtain ⟨factor,sign⟩ := even_primitive_values χ even
+  obtain ⟨u,hu⟩ := moves
+  rw [factor] at hu
+  suffices ∀ {n : ℕ}, n = 5 → ∀ ψ : DirichletCharacter k n, ψ.toUnitHom (-1) = 1 →
+      ∀ v, ψ.toUnitHom v ≠ 1 → ψ 2 = -1 from
+    this five χ.primitiveCharacter sign _ hu
+  rintro _ rfl ψ hψ v move
+  let z : (ZMod 5)ˣ := ZMod.unitOfCoprime 2 (by decide)
+  have hz : (z:ZMod 5) = 2 := by decide +kernel
+  have hsq : z^2 = -1 := by decide +kernel
+  have eq : (ψ 2)^2 = 1 := by
+    rw [← hz, ← MulChar.coe_toUnitHom, ← Units.val_pow_eq_pow_val, ← map_pow, hsq, hψ,
+      Units.val_one]
+  rcases sq_eq_one_iff.mp eq with one | neg
+  · have hz' : ψ.toUnitHom z = 1 := Units.ext (by rw [MulChar.coe_toUnitHom, hz, one, Units.val_one])
+    have all : ∀ t : (ZMod 5)ˣ, t = 1 ∨ t = -1 ∨ t = z ∨ t = (-1) * z := by decide +kernel
+    apply False.elim
+    apply move
+    rcases all v with h | h | h | h <;> rw [h] <;> simp only [map_one, hψ, hz', map_mul, one_mul]
+  · exact neg
+
 /-- An even character of order four has conductor at least fifteen.
 For every smaller positive modulus each thirtieth power of a unit is a sign. -/
 theorem fifteen_le_even_quartic_conductor {N : ℕ} [NeZero N] (χ : DirichletCharacter k N)

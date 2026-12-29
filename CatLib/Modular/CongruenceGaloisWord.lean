@@ -5,6 +5,7 @@ Created: 2026-12-08 21:16:32 +08:00
 -/
 module
 
+import CatLib.NumberTheory.CongruenceProjection.Product
 public import CatLib.NumberTheory.CongruenceProjection
 
 /-! # Diagonal Galois symmetry from squared-twist symmetry
@@ -66,11 +67,7 @@ theorem galois_inversion_eq_diagonal_word {N : ℕ} [NeZero N] {H : Type*} [Grou
     simpa only [pow_two,mul_assoc,Units.mul_inv, mul_one] using h
   have word : ∀ v : (ZMod N)ˣ,t (v:ZMod N)*s*t (↑v⁻¹:ZMod N)*s*t (v:ZMod N)=ρ (diagonal v)*s :=
     fun v => by simpa only [t,s,map_mul] using congrArg ρ (diagonal_word v)
-  have one : diagonal (1:(ZMod N)ˣ)=1 := by
-    apply Subtype.ext
-    change !![_,0;0,_]=(1 : Matrix (Fin 2) _ (ZMod N))
-    ext i j; fin_cases i <;> fin_cases j <;> rfl
-  have relation : t 1*s*t 1*s*t 1=s := by simpa only [Units.val_one,inv_one,one,map_one,one_mul] using word 1
+  have relation : t 1*s*t 1*s*t 1=s := by simpa only [Units.val_one,inv_one,diagonal_one,map_one,one_mul] using word 1
   have applied := congrArg σ relation
   change σ (t 1)=t (u:ZMod N) at power
   simp only [map_mul,power] at applied

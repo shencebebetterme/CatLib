@@ -6,9 +6,8 @@ Created: 2026-12-11 02:34:18 +08:00
 module
 
 public import CatLib.FusionCategory.Indicators.Regular
-public import CatLib.FusionCategory.Center.CyclotomicDiagonals
+public import CatLib.FusionCategory.Center.CoprimeMoments
 public import CatLib.FusionCategory.Dimension.SphericalGlobalDNumber
-public import CatLib.Modular.VacuumMoment
 
 /-! # The regular indicator is a unit at coprime orders
 
@@ -73,20 +72,15 @@ include hs ht in
 /-- If `gcd(q,N) = 1`, then `ν_q = D / σ(D)` for a cyclotomic automorphism. -/
 theorem regularIndicator_galois_ratio (n : ℕ) (co : (n+1).Coprime N) :
     ∃ σ : ℂ ≃ₐ[ℚ] ℂ, regularIndicator p n = D / σ D := by
-  let M := centerCongruenceMatrices p hs r ht
-  obtain ⟨γ,_,diag⟩ := centerCyclotomicDiagonals p hs r ht M
-  let u := (-(ZMod.unitOfCoprime (n+1) co))⁻¹
-  have hu : (↑u⁻¹ : ZMod N) = -((↑(n+1) : ZMod N)) := by simp [u]
+  obtain ⟨σ,hσ⟩ := coprime_moments p hs r ht _ co
   let := FusionCategory.ofExisting ℂ (Center C)
-  have a := M.vacuum_moment v (by rw [twistScalar_vacuum, inv_one]) (n+1) u hu
-  rw [diag u v v] at a
+  have a := hσ v v (twistScalar_vacuum r) (twistScalar_vacuum r)
   have one : r.sMatrix ℂ v v = 1 := by
     rw [ModularDimension.sMatrix_vacuum, ribbonTrace_id_eq_pivotalDimension]
     exact (congrArg _ (pivotalDimension_iso _ (fusionUnitClassRepIso ℂ))).trans (pivotalDimension_unit _)
-  refine ⟨(γ u).toRatAlgEquiv, ?_⟩
-  simp only [inv_inv] at a
+  refine ⟨σ,?_⟩
   rw [regularIndicator_vacuum p hs r ht, a]
-  change D * γ u (r.sMatrix ℂ v v / D) = D / γ u D
+  change D * σ (r.sMatrix ℂ v v / D) = D / σ D
   rw [one, map_div₀, map_one, one_div, div_eq_mul_inv]
 
 /-- Every integral representative of the order-`q` regular indicator is

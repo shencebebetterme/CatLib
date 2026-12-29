@@ -54,7 +54,7 @@ theorem unit_field_of_small (p : PivotalStructure C) (hs : p.IsSpherical)
       ((Algebra.IsIntegral.isIntegral (R := ℚ) (⟨z,hz⟩ : K (n+1))).map (K (n+1)).val)
   intro z hz
   by_contra out
-  obtain ⟨σ,fix,mv⟩ := RankFour.exists_aut_fixing_field_moving (sub.trans inside) (inside hz) out
+  obtain ⟨σ,fix,mv⟩ := exists_aut_fixing_field_moving (sub.trans inside) (inside hz) out
   have keep : dimField (unitActors (n+1) x) ≤ fixedBy σ.toRatAlgEquiv := fun _ h => fix _ h
   exact (gap_over_units (σ := σ.toRatAlgEquiv) (n := n) (x := x) p hs (fun le => mv (le hz)) keep).not_ge (small _ keep)
 

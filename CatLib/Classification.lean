@@ -109,5 +109,10 @@ public import CatLib.Classification.RankFive.PerfectDimensions
 public import CatLib.Classification.RankFive.RepA5.Classes
 public import CatLib.Classification.RankFive.RepD14.Recognition
 public import CatLib.Classification.RankFive.RepS4.Classes
+public import CatLib.Classification.RankFive.Counts
+public import CatLib.Classification.RankFive.Indicators
+public import CatLib.Classification.RankFive.PerfectRows
+public import CatLib.Classification.RankFive.QuinticNorm
+public import CatLib.Classification.RankFive.SignedRank
 
 /-! # Classification theorems by rank -/

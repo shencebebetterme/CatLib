@@ -28,6 +28,13 @@ local notation "D" => Cover C
 local notation "q" => quotientMap (signClass C + 1)
 local notation "P" => coverPivotal C
 
+variable {C} in
+theorem simpleDimension_ne (i : SimpleClass C) : simpleDimension C i ≠ 0 := by
+  obtain ⟨r,hr,h⟩ := positive_rep i
+  unfold simpleDimension
+  rw [h]
+  exact Complex.ofReal_ne_zero.mpr hr.ne'
+
 /-- A character in the negative sector factors through the signed quotient. -/
 def signedCharacterOf (χ : GrothendieckRing (D) →+* ℂ) (h : χ (signClass C) = -1) :
     signedGrothendieckRing C →+* ℂ :=

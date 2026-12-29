@@ -63,5 +63,6 @@ public import CatLib.Modular.WZW
 public import CatLib.Modular.JointObstruction
 public import CatLib.Modular.PointedMatrices
 public import CatLib.Modular.MugerMoments
+public import CatLib.Modular.GaloisSecond
 
 /-! # Modular data, categorical S-matrices and the Verlinde formula -/

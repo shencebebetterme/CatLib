@@ -44,10 +44,11 @@ theorem generalizedRotation_pow_of_negative_twist (Y : Center D)
 
 include sp
 
-/-- A single exponent works for every central source with twist minus
-the identity, every ordinary object and every power of two. -/
-theorem exists_uniform_two_pow_dvd_finrank_tensorPower :
-    ∃ v : ℕ, ∀ Y : Center D, (centerBraidingTwist p).θ.hom.app Y = (-1 : ℂ) • 𝟙 Y →
+/-- If a specified power of a full turn acts by minus one, the dimensions
+of these multiplicity spaces tend to zero 2-adically. -/
+theorem exists_two_pow_dvd_of_turn :
+    ∃ v : ℕ, ∀ (Y : Center D) (t : ℕ),
+      (∀ (X : D) (m : ℕ), (generalizedRotationLinear ℂ Y p X m ^ (m+1)) ^ t = -1) →
       ∀ (X : D) (n : ℕ), 2^(n-v) ∣ Module.finrank ℂ (Y.1 ⟶ tensorPowerObject X (2^n)) := by
   classical
   let : Finite (SimpleClass D) := FiniteAbelianCategory.finite_simples (k := ℂ)
@@ -61,18 +62,30 @@ theorem exists_uniform_two_pow_dvd_finrank_tensorPower :
   obtain ⟨v,b,hb,level⟩ := Nat.exists_eq_two_pow_mul_odd (show N ≠ 0 from
     (ribbonTwistLevelOver_pos ℂ r).ne')
   refine ⟨v,?_⟩
-  intro Y hY X n
+  intro Y t hY X n
   obtain ⟨m,hm⟩ := Nat.exists_eq_succ_of_ne_zero (show (2:ℕ)^n ≠ 0 from pow_ne_zero n (by decide))
   rw [hm]
-  apply Module.End.two_pow_dvd_finrank_of_trace_mem (E := generalizedRotationLinear ℂ Y p X m) hb
-  · rw [hm]
-    exact generalizedRotation_pow_of_negative_twist p Y hY X m
+  apply Module.End.two_pow_dvd_finrank_of_trace_mem (E := generalizedRotationLinear ℂ Y p X m ^ t) hb
+  · rw [pow_right_comm,hm]
+    exact hY X m
   · intro j
+    rw [← pow_mul]
     have mem := signedIndicator_mem_twistField p r (centerBraidingTwist_induced p)
-      sp period Y X ((m+1:ℕ):ℤ) (j:ℤ)
-    change centralWindingTrace p r _ Y X m (j:ℤ) ∈ indicatorValueField ℂ N at mem
+      sp period Y X ((m+1:ℕ):ℤ) ((t*j:ℕ):ℤ)
+    change centralWindingTrace p r _ Y X m ((t*j:ℕ):ℤ) ∈ indicatorValueField ℂ N at mem
     rw [centralWindingTrace,zpow_natCast,Units.val_pow_eq_pow_val,centralRotationUnit_val,level] at mem
     exact mem
+
+/-- A single exponent works for every central source with twist minus
+the identity, every ordinary object and every power of two. -/
+theorem exists_uniform_two_pow_dvd_finrank_tensorPower :
+    ∃ v : ℕ, ∀ Y : Center D, (centerBraidingTwist p).θ.hom.app Y = (-1 : ℂ) • 𝟙 Y →
+      ∀ (X : D) (n : ℕ), 2^(n-v) ∣ Module.finrank ℂ (Y.1 ⟶ tensorPowerObject X (2^n)) := by
+  obtain ⟨v,dvd⟩ := exists_two_pow_dvd_of_turn p sp
+  refine ⟨v,fun Y h => dvd Y 1 ?_⟩
+  intro X m
+  rw [pow_one]
+  exact generalizedRotation_pow_of_negative_twist p Y h X m
 
 /-- The multiplicities `[X^(2^n) : F Y]` tend to zero 2-adically in the
 sense of Hom-space dimensions, even for a nonsimple central source. -/

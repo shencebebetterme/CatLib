@@ -188,4 +188,37 @@ theorem orbit_inequalities
 
 
 end MassProfile
+/-- Simultaneously renumber both characters by one equivalence. -/
+def MassProfile.renumber {k : ℕ} {ι : Type*} [Fintype ι] (p : MassProfile ι)
+    (r : Fin k ≃ ι) : G →* Equiv.Perm (Fin k) :=
+  r.symm.permCongrHom.toMonoidHom.comp p.π
+
+theorem MassProfile.renumber_apply {k : ℕ} {ι : Type*} [Fintype ι] (p : MassProfile ι)
+    (r : Fin k ≃ ι) (σ : G) (i : Fin k) :
+    r (p.renumber r σ i) = p.π σ (r i) :=
+  r.apply_symm_apply _
+
+
+namespace MassProfile
+variable {ι : Type*} [Fintype ι] (m : MassProfile ι)
+    {k : ℕ} (r : Fin k ≃ ι)
+
+include r in
+theorem orbit_full (deg : Module.finrank ℚ m.K = k) (i : ι) :
+    i ∈ m.orbit := by
+  have eq : m.orbit = Finset.univ := Finset.eq_univ_of_card _
+    (by rw [m.card_orbit,Fintype.card_congr r.symm,Fintype.card_fin]; exact deg)
+  rw [eq]
+  exact Finset.mem_univ _
+
+theorem renumber_order (deg : Module.finrank ℚ m.K = k) (σ : G) :
+    m.renumber r σ ^ k = 1 := by
+  rw [← map_pow]
+  apply Equiv.ext
+  intro i
+  apply r.injective
+  rw [renumber_apply,Equiv.Perm.one_apply,map_pow]
+  exact m.π_pow_on_orbit deg σ (m.orbit_full r deg _)
+
+end MassProfile
 end CatLib.RankFive

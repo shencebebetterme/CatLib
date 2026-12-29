@@ -12,7 +12,7 @@ import Mathlib.Logic.Equiv.Fintype
 /-!
 # Identifying a complete character table from all but one codegree
 
-A agree label matching extends to the full character table when at
+A partial label matching extends to the full character table when at
 most one weight remains. The last value is forced by the unit column.
 -/
 
@@ -24,12 +24,9 @@ open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 580000
 
-variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] [Fintype (SimpleClass C)]
-local notation "I" => SimpleClass C
-local notation "R" => (GrothendieckRing C →+* ℂ)
-
 /-- Complete rows evaluated on an object recover the tensor-unit multiplicity. -/
-theorem full_unit_object (χ : SimpleClass C → GrothendieckRing C →+* ℂ)
+theorem full_unit_object {C : Type*} [Category* C] [FusionCategory ℂ C]
+    [Fintype (SimpleClass C)] (χ : SimpleClass C → GrothendieckRing C →+* ℂ)
     (inj : Function.Injective χ) (X : C) :
     ∑ i, χ i (of X) / dualCodegree (χ i) =
       (Module.finrank ℂ ((fusionUnitClass (C := C) ℂ).rep ⟶ X) : ℂ) := by
@@ -40,6 +37,10 @@ theorem full_unit_object (χ : SimpleClass C → GrothendieckRing C →+* ℂ)
   simp_rw [← Finset.mul_sum,full_unit_column χ inj rfl]
   simp
 
+
+variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] [Fintype (SimpleClass C)]
+local notation "I" => SimpleClass C
+local notation "R" => (GrothendieckRing C →+* ℂ)
 
 /-- Matching distinct candidate weights on all but one label matches every label. -/
 theorem rows_of_distinct_weights (w : SimpleClass C → ℂ) (inj : Function.Injective w)

@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Sphericalization.BraidedPairs
 public import CatLib.FusionCategory.Sphericalization.SignedSymmetries
-public import CatLib.FusionCategory.Sphericalization.BalancedCentralSign
+public import CatLib.FusionCategory.Sphericalization.SignedDimensionCharacter
 public import CatLib.FusionCategory.Sphericalization.SignedGaloisUnits
 public import CatLib.FusionCategory.Sphericalization.LiftFieldMembership
 public import CatLib.FusionCategory.Center.PairedTransfer
@@ -102,13 +102,11 @@ open CentralInvolution
 
 /-- A complete signed character table, indexed by the underlying simple objects. -/
 def signedCharacter (i : I) : signedGrothendieckRing C →+* ℂ :=
-  (quotientLift (signClass C + 1) (pairCharacter nd i).toIntAlgHom (by
-    change pairCharacter nd i _ = 0
-    rw [map_add,map_one,pairCharacter_sign,neg_add_cancel])).toRingHom
+  signedCharacterOf C (pairCharacter nd i) (pairCharacter_sign nd i)
 
 theorem signedCharacter_pullback (i : I) :
     (signedCharacter nd i).comp (quotientMap (signClass C + 1)) = pairCharacter nd i :=
-  RingHom.ext fun _ => rfl
+  signedCharacterOf_pullback C _ _
 
 theorem signedCharacter_bijective : Function.Bijective (signedCharacter nd) := by
   have inj : Function.Injective (signedCharacter nd) := by

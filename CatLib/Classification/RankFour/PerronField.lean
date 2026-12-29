@@ -9,7 +9,7 @@ public import CatLib.TensorCategory.Basic
 
 public import CatLib.Classification.RankFour.GradedConjugate
 public import CatLib.FusionCategory.Sphericalization.SignedPerronBound
-public import CatLib.Classification.RankThree.Codegrees.CodegreeGalois
+public import CatLib.NumberTheory.FixedField
 public import CatLib.FusionCategory.Dimension.GaloisDimension
 public import CatLib.FusionRing.Dimension.FPDimIntegrality
 
@@ -20,29 +20,6 @@ open CategoryTheory CategoryTheory.MonoidalCategory CatLib.SelfDualSphericalizat
 open IntermediateField
 open scoped ComplexConjugate IntermediateField Classical
 namespace CatLib.RankFour
-
-/-- An algebraic complex number outside a number field is moved by an
-automorphism fixing every element of that field. -/
-theorem exists_aut_fixing_field_moving {K : IntermediateField ℚ ℂ}
-    (inc : K ≤ algebraicClosure ℚ ℂ) {z : ℂ} (hz : z ∈ algebraicClosure ℚ ℂ) (hn : z ∉ K) :
-    ∃ σ : ℂ ≃+* ℂ, (∀ x ∈ K, σ x=x) ∧ σ z≠z := by
-  let A := algebraicClosure ℚ ℂ
-  let L := K.comap A.val
-  let t : A := ⟨z,hz⟩
-  have h : t ∉ Set.range (algebraMap L A) := by
-    rintro ⟨x,eq⟩
-    have he : ((x:L):A).val=z := congrArg Subtype.val eq
-    apply hn
-    rw [←he]
-    exact x.property
-  rw [InfiniteGalois.mem_range_algebraMap_iff_fixed] at h
-  push Not at h
-  obtain ⟨f,hf⟩ := h
-  obtain ⟨σ,hσ⟩ := RankThree.extend_algebraicNumbers_aut f.toRingEquiv
-  refine ⟨σ,?_,fun e => hf (Subtype.val_injective ((hσ t).symm.trans e))⟩
-  intro x hx
-  let y : L := ⟨⟨x,inc hx⟩,hx⟩
-  exact (hσ (algebraMap L A y)).trans (congrArg Subtype.val (f.commutes y))
 
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
 

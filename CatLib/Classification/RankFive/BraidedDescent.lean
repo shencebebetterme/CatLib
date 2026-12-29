@@ -68,17 +68,6 @@ theorem conjugate_signed_entry (i j : Fin 5) :
       γ (signedRow nd (e i) (e j)) := by
   rw [← map_div₀,e0,signedS_unit,signedS_row,mul_div_cancel_right₀ _ (simpleDimension_ne _)]
 
-/-- Simultaneously renumber both characters by one equivalence. -/
-def MassProfile.renumber {ι : Type*} [Fintype ι] (p : MassProfile ι)
-    (r : Fin 5 ≃ ι) : G →* Equiv.Perm (Fin 5) :=
-  r.symm.permCongrHom.toMonoidHom.comp p.π
-
-theorem MassProfile.renumber_apply {ι : Type*} [Fintype ι] (p : MassProfile ι)
-    (r : Fin 5 ≃ ι) (σ : G) (i : Fin 5) :
-    r (p.renumber r σ i) = p.π σ (r i) :=
-  r.apply_symm_apply _
-
-
 /-- The conjugated signed S matrix, together with the unrotated positive weights. -/
 def braidedDescent : DescentMatrix where
   K := dimensionField C

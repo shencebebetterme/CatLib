@@ -97,10 +97,6 @@ theorem ribbonTwistLevel_dvd_congruenceLevel {N : ℕ} [NeZero N]
     (M : CongruenceMatrices (N := N) (twistScalar ℂ r) S) : ribbonTwistLevel r ∣ N := by
   apply (ribbonTwistOperator_pow_eq_one_iff r N).mp
   rw [← congruence_upper_eq_twist r M,← map_pow,CongruenceProjection.upper_pow,one_mul,ZMod.natCast_self]
-  have zero : upper (0:ZMod N) = 1 := by
-    apply Subtype.ext
-    change !![1,0;0,1] = (1 : Matrix (Fin 2) (Fin 2) (ZMod N))
-    ext i j; fin_cases i <;> fin_cases j <;> rfl
-  rw [zero,map_one]
+  rw [upper_zero,map_one]
 
 end CatLib.FusionCenter

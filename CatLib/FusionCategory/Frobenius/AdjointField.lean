@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.GlobalConjugacy
 public import CatLib.FusionCategory.Center.GaloisUnitAction
-public import CatLib.Classification.RankFour.PerronField
+public import CatLib.NumberTheory.FixedField
 
 /-! # The adjoint dimension field lies in the global FP field
 
@@ -132,7 +132,7 @@ theorem adjoint_field (n : ℕ) : dimField (T (n+1)) ≤ ℚ⟮(F)⟯ := by
   apply adjoin_le_iff.mpr
   rintro _ ⟨i,rfl⟩
   by_contra out
-  obtain ⟨σ,fix,move⟩ := RankFour.exists_aut_fixing_field_moving inc
+  obtain ⟨σ,fix,move⟩ := exists_aut_fixing_field_moving inc
     (mem_algebraicClosure_iff'.mpr ((dim_integral C i.val).tower_top (A := ℚ))) out
   exact move ((fixed_channels p hs σ (fix _ (mem_adjoin_simple_self ℚ _))).2 n _
     (mem_filter.mp i.property).2)

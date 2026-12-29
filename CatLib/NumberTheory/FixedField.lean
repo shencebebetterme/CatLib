@@ -35,4 +35,12 @@ theorem mem_of_fixed_complex (K : IntermediateField ℚ ℂ)
   rw [← he]
   exact (mem_restrict ha b.val).mp b.property
 
+/-- An algebraic complex number outside a number field is moved by an
+automorphism fixing every element of that field. -/
+theorem exists_aut_fixing_field_moving {K : IntermediateField ℚ ℂ}
+    (inc : K ≤ algebraicClosure ℚ ℂ) {z : ℂ} (hz : z ∈ algebraicClosure ℚ ℂ) (hn : z ∉ K) :
+    ∃ σ : ℂ ≃+* ℂ, (∀ x ∈ K, σ x=x) ∧ σ z≠z := by
+  by_contra! fixed
+  exact hn (mem_of_fixed_complex K inc hz fixed)
+
 end CatLib

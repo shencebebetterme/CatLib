@@ -73,6 +73,22 @@ theorem galois_vacuum_entry (p : PivotalStructure C) (hs : p.IsSpherical)
   have nz : D ≠ 0 := sphericalGlobalDimension_ne_zero p hs
   field_simp [nz]
 
+omit [Fintype (SimpleClass (Center C))] in
+/-- The normalized Hopf row of a specified transfer constituent. -/
+theorem normalizedTransferCharacter (p : PivotalStructure C) (hs : p.IsSpherical)
+    {b : SimpleClass (Center C)} {χ : GrothendieckRing C →+* ℂ}
+    (dim : pivotalDimension ℂ p b.rep.1 =
+      (∑ a : SimpleClass C, pivotalDimension ℂ p a.rep ^ 2) / dualCodegree χ)
+    (transfer : HasTransferCharacter p b.rep χ) (W : SimpleClass (Center C)) :
+    let D := ∑ a : SimpleClass C, pivotalDimension ℂ p a.rep ^ 2
+    (ribbonCenterOfSpherical ℂ p hs).sMatrix ℂ b W / D =
+      χ (GrothendieckRing.of W.rep.1) / dualCodegree χ := by
+  intro D
+  rw [sMatrix_eq_transfer_character p _ (centerBraidingTwist_induced p) transfer,dim]
+  have nz : D ≠ 0 := sphericalGlobalDimension_ne_zero p hs
+  change _ * (D / _) / D = _
+  field_simp [nz]
+
 /-- The transfer constituents have twist one, occur once, and have
 normalized Hopf-link row given by the character divided by its codegree. -/
 theorem characterModularRows {ι : Type*} (p : PivotalStructure C) (hs : p.IsSpherical)
@@ -85,13 +101,9 @@ theorem characterModularRows {ι : Type*} (p : PivotalStructure C) (hs : p.IsSph
       ∀ W, r.sMatrix ℂ (b i).1 W / D = χ i (GrothendieckRing.of W.rep.1) / dualCodegree (χ i) := by
   let := FusionCategory.ofExisting ℂ C
   intro r D
-  have nz : D ≠ 0 := sphericalGlobalDimension_ne_zero p hs
   obtain ⟨b,hb⟩ := character_constituent_lines p hs χ inj
-  refine ⟨b, fun i => ⟨inducedUnitSupport_twist p r (centerBraidingTwist_induced p) _ (b i).2,
-    (hb i).2.2,fun W => ?_⟩⟩
-  rw [sMatrix_eq_transfer_character p r (centerBraidingTwist_induced p) (hb i).2.1,(hb i).1]
-  change _ * (D / _) / D = _
-  field_simp [nz]
+  exact ⟨b, fun i => ⟨inducedUnitSupport_twist p r (centerBraidingTwist_induced p) _ (b i).2,
+    (hb i).2.2,normalizedTransferCharacter p hs (hb i).1 (hb i).2.1⟩⟩
 
 /-- The twist-fixed rows for distinct conjugates of the dimension character
 are distinct. Their normalized entries in every column are the conjugates of

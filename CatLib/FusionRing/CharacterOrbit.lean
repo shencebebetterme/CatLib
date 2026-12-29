@@ -30,20 +30,49 @@ theorem finite : FiniteDimensional ℚ (fieldOfValues B χ) := by
   rintro _ ⟨i,rfl⟩
   exact ((IsIntegral.of_finite ℤ (B i)).map χ.toIntAlgHom).tower_top
 
+/-- Restriction to the field of character values identifies the conjugates
+of a character with all complex embeddings of that number field. -/
+theorem exists_orbit_equiv :
+    let K := fieldOfValues B χ
+    ∃ σ : (K →ₐ[ℚ] ℂ) → (ℂ ≃ₐ[ℚ] ℂ),
+      Function.Bijective (fun i =>
+        (⟨(σ i).toRingHom.comp χ, σ i, rfl⟩ :
+          Set.range fun τ : ℂ ≃ₐ[ℚ] ℂ => τ.toRingHom.comp χ)) := by
+  let K := fieldOfValues B χ
+  let := finite B χ
+  choose σ ext using extend_complex_embedding K
+  refine ⟨σ,?_,?_⟩
+  · intro i j h
+    apply adjoin_algHom_ext ℚ
+    rintro _ ⟨a,rfl⟩
+    let x : K := ⟨χ (B a),subset_adjoin ℚ _ (Set.mem_range_self a)⟩
+    change i x = j x
+    rw [← ext i x,← ext j x]
+    exact DFunLike.congr_fun (congrArg Subtype.val h) (B a)
+  · rintro ⟨_,τ,rfl⟩
+    let f : K →ₐ[ℚ] ℂ := τ.toAlgHom.comp K.val
+    refine ⟨f,Subtype.ext (RingHom.ext fun a => ?_)⟩
+    have h : χ a ∈ K := by
+      rw [← B.sum_repr a,map_sum]
+      apply K.sum_mem
+      intro i _
+      rw [map_zsmul,zsmul_eq_mul]
+      exact K.mul_mem (K.intCast_mem _) (subset_adjoin ℚ _ (Set.mem_range_self i))
+    exact ext f ⟨χ a,h⟩
+
+theorem card :
+    Nat.card (Set.range fun σ : ℂ ≃ₐ[ℚ] ℂ => σ.toRingHom.comp χ) =
+      Module.finrank ℚ (fieldOfValues B χ) := by
+  let := finite B χ
+  obtain ⟨σ,hσ⟩ := exists_orbit_equiv B χ
+  rw [← Nat.card_congr (Equiv.ofBijective _ hσ),Nat.card_eq_fintype_card,AlgHom.card]
+
 theorem orbit :
     let K := fieldOfValues B χ
     ∃ σ : (K →ₐ[ℚ] ℂ) → (ℂ ≃ₐ[ℚ] ℂ),
       Function.Injective (fun i => (σ i).toRingHom.comp χ) := by
-  let K := fieldOfValues B χ
-  let := finite B χ
-  choose σ ext using extend_complex_embedding K
-  refine ⟨σ,fun i j h => ?_⟩
-  apply adjoin_algHom_ext ℚ
-  rintro _ ⟨a,rfl⟩
-  let x : K := ⟨χ (B a),subset_adjoin ℚ _ (Set.mem_range_self a)⟩
-  change i x = j x
-  rw [← ext i x,← ext j x]
-  exact DFunLike.congr_fun h (B a)
+  obtain ⟨σ,hσ⟩ := exists_orbit_equiv B χ
+  exact ⟨σ,fun _ _ h => hσ.1 (Subtype.ext h)⟩
 
 theorem rank_le (indep : LinearIndependent ℤ fun i => χ (B i)) :
     Fintype.card I ≤ Module.finrank ℚ (fieldOfValues B χ) := by

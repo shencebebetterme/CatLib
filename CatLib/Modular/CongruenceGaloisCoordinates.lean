@@ -25,6 +25,20 @@ local notation "A" => Matrix L L ℂ
 
 variable {θ : L → ℂ} {S : L → L → ℂ} (M : CongruenceMatrices (N := N) θ S)
 
+/-- The Galois power on the upper generator in the distinguished basis. -/
+theorem CongruenceMatrices.galois_upper_matrix
+    (u : Rˣ) (σ : ℂ ≃+* ℂ) {ζ : ℂ} (primitive : IsPrimitiveRoot ζ N)
+    (power : σ ζ = ζ^(u:R).val) :
+    σ.toRingHom.mapMatrix (coordinateMatrix (M.action (upper 1))) =
+      coordinateMatrix (M.action (upper (u:R))) := by
+  have field (i : L) : σ (θ i) = θ i^(u:R).val := by
+    obtain ⟨k,_,hk⟩ := primitive.eq_pow_of_pow_eq_one (M.upper_pow_level i)
+    rw [←hk,map_pow,power,←pow_mul,←pow_mul,mul_comm]
+  ext i j
+  change σ (coordinateMatrix (M.action (upper 1)) i j) = _
+  rw [coordinateMatrix_apply, coordinateMatrix_apply, M.upper_coord, M.upper_param]
+  by_cases h : i = j <;> simp [h, basisVector, field]
+
 /-- The diagonal Galois symmetry on normalized entries follows from the
 signed permutation of the rows and the squared-twist symmetry of its labels.
 Only the power of the automorphism on a primitive level root is needed. -/
@@ -46,14 +60,7 @@ theorem CongruenceMatrices.diagonal_action_of_signed_galois
     rw [coordinateMatrix_apply,upper_coord_pow]
     by_cases h : i=j <;> simp [h,basisVector]
   have entry (x : Aˣ) (i j : L) : (φ x).val i j=σ (x.val i j) := rfl
-  have field (i : L) : σ (θ i) = θ i^(u:R).val := by
-    obtain ⟨k,_,hk⟩ := primitive.eq_pow_of_pow_eq_one (M.upper_pow_level i)
-    rw [←hk,map_pow,power,←pow_mul,←pow_mul,mul_comm]
-  have hp : φ (t 1)=t (u:R) := by
-    apply Units.ext
-    ext i j
-    rw [entry,←(show ((1:ℕ):R)=1 from Nat.cast_one),ct,←ZMod.natCast_zmod_val (u:R),ct]
-    by_cases h : i=j <;> simp [h,field]
+  have hp : φ (t 1) = t (u:R) := Units.ext (M.galois_upper_matrix u σ primitive power)
   have rat : φ (s^2)=s^2 := by
     apply Units.ext
     ext i j
@@ -73,7 +80,7 @@ theorem CongruenceMatrices.diagonal_action_of_signed_galois
     rw [Matrix.mul_apply,entry,cs,row]
     simp [g,ite_mul,cs]
   have move : (φ s * s⁻¹).val = g := by
-    rw [Units.val_mul,←gs,mul_assoc,Units.mul_inv,mul_one] 
+    rw [Units.val_mul,←gs,mul_assoc,Units.mul_inv,mul_one]
   have adj : (φ s*s⁻¹) * t 1 * (φ s*s⁻¹)⁻¹ = t ((u:R)^2) := by
     apply (mul_inv_eq_iff_eq_mul).2
     apply Units.ext

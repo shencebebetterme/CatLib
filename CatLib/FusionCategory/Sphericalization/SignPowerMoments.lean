@@ -24,21 +24,21 @@ adds the two lifts while the signed sector subtracts them.
 noncomputable section
 namespace CatLib
 
-/-- The normalized column of a bilinearly orthogonal table recovers the
-corresponding coordinate by weighting with inverse row norms. -/
-theorem weighted_orthogonal_row_sum {ι F : Type*} [Fintype ι] [DecidableEq ι] [Field F]
-    (A : Matrix ι ι F) (u : ι) (one : ∀ i, A i u = 1)
-    (orth : ∀ i k, i ≠ k → ∑ j, A i j*A k j = 0)
-    (D : ι → F) (norm : ∀ i, D i = ∑ j, A i j ^ 2) (nz : ∀ i, D i ≠ 0)
+/-- A normalized column in the dual table recovers one coordinate.
+The two tables may differ, for example by conjugation. -/
+theorem weighted_biorthogonal_row_sum {ι F : Type*} [Fintype ι] [DecidableEq ι] [Field F]
+    (A B : Matrix ι ι F) (u : ι) (one : ∀ i, B i u = 1)
+    (orth : ∀ i k, i ≠ k → ∑ j, A i j * B k j = 0)
+    (D : ι → F) (norm : ∀ i, D i = ∑ j, A i j * B i j) (nz : ∀ i, D i ≠ 0)
     (v : ι → F) : ∑ i, (∑ j, A i j * v j) / D i = v u := by
-  let V := Matrix.of (fun i j => A j i * (D j)⁻¹)
+  let V := Matrix.of (fun i j => B j i * (D j)⁻¹)
   have eq : A * V = 1 := by
     ext i k
     rw [Matrix.mul_apply,Matrix.one_apply]
     simp only [V,Matrix.of_apply,← mul_assoc,← Finset.sum_mul]
     split
     · subst k
-      simp only [← sq,← norm,mul_inv_cancel₀ (nz i)]
+      simp only [← norm,mul_inv_cancel₀ (nz i)]
     · rename_i h
       rw [orth i k h,zero_mul]
   have inv : V * A = 1 := mul_eq_one_comm.mp eq
@@ -46,8 +46,17 @@ theorem weighted_orthogonal_row_sum {ι F : Type*} [Fintype ι] [DecidableEq ι]
     rw [Matrix.mulVec_mulVec,inv,Matrix.one_mulVec]
   refine Eq.trans ?_ recov
   exact Finset.sum_congr rfl fun i _ => by
-    change (∑ j, A i j * v j) / D i = A i u * (D i)⁻¹ * (∑ j, A i j*v j)
+    change (∑ j, A i j * v j) / D i = B i u * (D i)⁻¹ * (∑ j, A i j*v j)
     rw [one,one_mul,div_eq_mul_inv,mul_comm]
+
+/-- The normalized column of a bilinearly orthogonal table recovers the
+corresponding coordinate by weighting with inverse row norms. -/
+theorem weighted_orthogonal_row_sum {ι F : Type*} [Fintype ι] [DecidableEq ι] [Field F]
+    (A : Matrix ι ι F) (u : ι) (one : ∀ i, A i u = 1)
+    (orth : ∀ i k, i ≠ k → ∑ j, A i j*A k j = 0)
+    (D : ι → F) (norm : ∀ i, D i = ∑ j, A i j ^ 2) (nz : ∀ i, D i ≠ 0)
+    (v : ι → F) : ∑ i, (∑ j, A i j * v j) / D i = v u :=
+  weighted_biorthogonal_row_sum A A u one orth D (fun i => by simpa only [sq] using norm i) nz v
 
 namespace IntrinsicSphericalization
 open CategoryTheory MonoidalCategory BalancedCover

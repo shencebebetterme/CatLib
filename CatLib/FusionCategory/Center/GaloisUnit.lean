@@ -28,7 +28,7 @@ set_option backward.isDefEq.respectTransparency false
 variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory C]
   [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory ℂ C] [Fintype (SimpleClass C)]
 
-private theorem functional_iso_of_positive_dimension_one (χ : GrothendieckRing C →+* ℝ)
+theorem functional_iso_of_positive_dimension_one (χ : GrothendieckRing C →+* ℝ)
     (pos : ∀ i : SimpleClass C, 0 < χ (GrothendieckRing.of i.rep)) {X : C}
     (one : χ (GrothendieckRing.of X) = 1) {f : X ⟶ 𝟙_ C} (nf : f ≠ 0) : IsIso f := by
   classical
