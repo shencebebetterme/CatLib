@@ -45,20 +45,6 @@ private theorem gauge_absolute (p : Parameters) {x y z : ℤ}
   rcases hx with rfl | rfl <;> rcases hy with rfl | rfl <;> rcases hz with rfl | rfl <;>
     simp [Parameters.gauge, Parameters.absolute]
 
-theorem Coefficients.polynomial_injective : Function.Injective Coefficients.polynomial := by
-  intro p q h
-  have hc (i : ℕ) := congrArg (fun f : Polynomial ℤ => f.coeff i) h
-  have hc3 := hc 3
-  have hc2 := hc 2
-  have hc1 := hc 1
-  have hc0 := hc 0
-  cases p
-  cases q
-  norm_num only [Coefficients.polynomial, Polynomial.coeff_add, Polynomial.coeff_X_pow,
-    Polynomial.coeff_C_mul_X_pow, Polynomial.coeff_C_mul_X, Polynomial.coeff_C,
-    reduceCtorEq, Nat.reduceEqDiff, ite_true, ite_false, add_zero, zero_add] at hc3 hc2 hc1 hc0
-  congr
-
 theorem coefficients_gauge (p : Parameters) {x y z : ℤ}
     (hx : Parameters.IsSign x) (hy : Parameters.IsSign y) (hz : Parameters.IsSign z) :
     coefficients (p.gauge x y z).casimir = coefficients p.casimir := by

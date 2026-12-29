@@ -149,19 +149,25 @@ theorem fusion_coefficient (i j k : Fin 4) :
       simp only [Finset.mul_sum]
     _ = _ := by simp [R.column_pair]
 
-/-- A non-Perron codegree less than four bounds every entry of the row by two. -/
-theorem entry_lt_two (a i : Fin 4) (h : R.degree a < 4) : |R.row a i| < 2 := by
+/-- A bound on the degree gives a bound on all the character values. -/
+theorem entry_abs_lt (a i : Fin 4) {t : ℝ} (tp : 0 < t) (h : R.degree a < t^2) :
+    |R.row a i| < t := by
   have le : R.row a i ^ 2 ≤ R.degree a :=
     Finset.single_le_sum (fun j _ => sq_nonneg (R.row a j)) (Finset.mem_univ i)
-  exact abs_lt_of_sq_lt_sq (by linarith) (by norm_num)
+  exact abs_lt_of_sq_lt_sq (le.trans_lt h) tp.le
+
+/-- A non-Perron codegree less than four bounds every entry of the row by two. -/
+theorem entry_lt_two (a i : Fin 4) (h : R.degree a < 4) : |R.row a i| < 2 :=
+  R.entry_abs_lt a i (by norm_num) (by norm_num; exact h)
 
 /-- An upper bound for the diagonal coefficient using the remaining three rows. -/
-theorem diagonal_upper (i : Fin 4) (small : ∀ a ≠ 0, R.degree a < 4) :
-    (P.tensor i i i : ℝ) ≤ d i ^ 3 / R.degree 0 + 2*(1-d i ^ 2 / R.degree 0) := by
+theorem diagonal_upper_of_bound (i : Fin 4) {t : ℝ} (tpos : 0 < t)
+    (small : ∀ a ≠ 0, R.degree a < t^2) :
+    (P.tensor i i i : ℝ) ≤ d i ^ 3 / R.degree 0 + t*(1-d i ^ 2 / R.degree 0) := by
   have term (a : Fin 4) (ha : a ≠ 0) :
       R.row a i * R.row a i * R.row a i / R.degree a ≤
-        2*(R.row a i * R.row a i / R.degree a) := by
-    have ax := (abs_lt.mp (R.entry_lt_two a i (small a ha))).2
+        t*(R.row a i * R.row a i / R.degree a) := by
+    have ax := (abs_lt.mp (R.entry_abs_lt a i tpos (small a ha))).2
     rw [←mul_div_assoc]
     apply (div_le_div_iff_of_pos_right (R.degree_pos a)).mpr
     nlinarith only [mul_nonneg (sq_nonneg (R.row a i)) (sub_nonneg.mpr ax.le)]
@@ -171,8 +177,12 @@ theorem diagonal_upper (i : Fin 4) (small : ∀ a ≠ 0, R.degree a < 4) :
   rw [←Finset.add_sum_erase _ _ (Finset.mem_univ 0),R.first] at total cubic
   rw [←Finset.mul_sum] at bound
   simp only [ite_true] at total
-  simp only [pow_succ,pow_zero,one_mul] 
-  linarith only [bound,total,cubic]
+  simp only [pow_succ,pow_zero,one_mul]
+  linarith only [bound,congrArg (t * ·) total,cubic]
+
+theorem diagonal_upper (i : Fin 4) (small : ∀ a ≠ 0, R.degree a < 4) :
+    (P.tensor i i i : ℝ) ≤ d i ^ 3 / R.degree 0 + 2*(1-d i ^ 2 / R.degree 0) :=
+  R.diagonal_upper_of_bound i (by norm_num) (by norm_num; exact small)
 
 /-- Diagonalizing multiplication by any basis element using the same frame. -/
 theorem diagonalizes (i : Fin 4) :
@@ -205,6 +215,22 @@ theorem trace_eq_sum (i : Fin 4) :
   rw [←Matrix.mul_assoc,Matrix.nonsing_inv_mul _ un,one_mul,
     Matrix.trace_mul_cycle',←Matrix.mul_assoc,Matrix.mul_nonsing_inv _ un,one_mul] at h
   exact (h.trans (Matrix.trace_diagonal _))
+
+/-- The diagonal Casimir gives the sum of squares of character values. -/
+theorem casimir_diagonal (assoc : Associative P.tensor) (i : Fin 4) :
+    (P.casimir i i : ℝ) = ∑ a, R.row a i ^ 2 := by
+  have e (j k : Fin 4) : P.tensor j i k = P.tensor i j k ∧ P.tensor j i k = P.tensor i k j := by
+    fin_cases i <;> fin_cases j <;> fin_cases k <;> exact ⟨rfl,rfl⟩
+  have u (j : Fin 4) :
+      ∑ k, P.tensor i i k * P.tensor k j j = ∑ k, P.tensor j i k * P.tensor j i k := by
+    rw [assoc]
+    exact Finset.sum_congr rfl (fun k _ => by rw [← (e j k).1, ← (e j k).2])
+  simp only [casimir,Matrix.sum_apply,Matrix.mul_apply,Matrix.transpose_apply,Matrix.of_apply,← u]
+  rw [Finset.sum_comm]
+  simp only [← Finset.mul_sum, Int.cast_sum, Int.cast_mul, R.trace_eq_sum,
+    sq, (R.character _).2]
+  simp only [Finset.mul_sum]
+  exact Finset.sum_comm
 
 end RealCharacterFrame
 

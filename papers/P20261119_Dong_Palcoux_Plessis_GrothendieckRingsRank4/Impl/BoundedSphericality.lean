@@ -5,6 +5,7 @@ Created: 2026-12-16 17:24:03 +08:00
 -/
 module
 
+public import CatLib.Classification.RankFour.Census.PerronBound
 public import CatLib.TensorCategory.Basic
 
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.SignedCorrectness
@@ -31,9 +32,6 @@ the contradiction in Theorem 12.3.
 namespace Papers.Rank4
 
 open CategoryTheory CategoryTheory.MonoidalCategory CatLib CatLib.RankFour CatLib.SelfDualSphericalization
-
-def Coefficients.realQuartic (q : Coefficients) : Quartic :=
-  ⟨q.cubic,q.quadratic,q.linear,q.constant⟩
 
 theorem norm_survivor_moment {p n : Parameters} (hn : n ∈ ordinaryFieldCandidates)
     (ha : Associative p.tensor) (hd : (signedDomains n).Admits p) (hs : p.absolute ≠ n)
@@ -80,25 +78,11 @@ theorem spherical_of_census_and_squared_moments
 
 namespace Coefficients
 
-/-- The reciprocal-square power sum, evaluated over the rationals. -/
-def rationalMoment (q : Coefficients) : ℚ :=
-  ((q.linear : ℚ)/q.constant)^2-2*q.quadratic/q.constant
+export CatLib.RankFour.Census.Coefficients (rationalMoment rationalMoment_complex)
 
 theorem rationalMoment_real (q : Coefficients) :
     (q.rationalMoment : ℝ) = q.realQuartic.reciprocalMoment := by
   simp [rationalMoment,realQuartic,Quartic.reciprocalMoment]
-
-theorem rationalMoment_complex (p : Parameters) :
-    ((coefficients p.casimir).rationalMoment : ℂ) =
-      reciprocalSquareMoment (tensorCasimirPolynomial p.tensor) := by
-  rw [tensorCasimirPolynomial_parameters,← coefficients_polynomial]
-  generalize coefficients p.casimir = q
-  have coeff {R : Type} [Ring R] (z : ℤ) (k : ℕ) (hk : k ≠ 0) :
-      ((z : Polynomial R).coeff k) = 0 := by
-    rw [← map_intCast (Polynomial.C : R →+* Polynomial R) z,Polynomial.coeff_C]
-    simp [hk]
-  simp [rationalMoment,reciprocalSquareMoment,Coefficients.polynomial,Polynomial.coeff_X_pow,
-    Polynomial.coeff_X,coeff]
 
 end Coefficients
 

@@ -73,23 +73,25 @@ theorem simple_of_gram (k : Type*) [Field k] [IsAlgClosed k] {C : Type*}
   · simp [e] at weight
     linarith [fusionFPDim_rep_pos k i]
 
-/-- Include one copy of the tensor unit in a virtual object. -/
+/-- Use an arbitrary integral coefficient for the tensor unit. -/
 theorem simple_of_gram_with_unit (k : Type*) [Field k] [IsAlgClosed k] {C : Type*}
     [Category* C] [FusionCategory k C] {J : Type*} [Fintype J]
-    (X : J → C) (a : J → ℤ)
-    (gram : (∑ j, ∑ l, a j * a l * (Module.finrank k (X j ⟶ X l) : ℤ)) +
-      2 * ∑ j, a j * (Module.finrank k (X j ⟶ 𝟙_ C) : ℤ) = 0)
-    {d : ℝ} (dim : 1 + ∑ j, (a j : ℝ) * fusionFPDim k (X j) = d) (pos : 0 < d) :
+    (X : J → C) (a : J → ℤ) (b : ℤ)
+    (gram : b^2 + (∑ j, ∑ l, a j * a l * (Module.finrank k (X j ⟶ X l) : ℤ)) +
+      2*b * ∑ j, a j * (Module.finrank k (X j ⟶ 𝟙_ C) : ℤ) = 1)
+    {d : ℝ} (dim : (b : ℝ) + ∑ j, (a j : ℝ) * fusionFPDim k (X j) = d) (pos : 0 < d) :
     ∃ i : SimpleClass C, fusionFPDim k i.rep = d := by
   let Y : Option J → C := Option.rec (𝟙_ C) X
-  let b : Option J → ℤ := Option.rec 1 a
-  apply simple_of_gram k Y b _ _ pos
+  let c : Option J → ℤ := Option.rec b a
+  apply simple_of_gram k Y c _ _ pos
   · let := FusionCategory.simpleUnit (C:=C) k
     have e : Module.finrank k (𝟙_ C ⟶ 𝟙_ C) = 1 := by
       rw [finrank_hom_simple_simple k,ite_eq_left ⟨Iso.refl _⟩]
-    simp only [Fintype.sum_option,Y,b,one_mul,mul_one,e,Nat.cast_one,sum_add_distrib]
+    simp only [Fintype.sum_option,Y,c,mul_one,e,Nat.cast_one,sum_add_distrib]
     simp_rw [simple_hom_finrank_swap k (𝟙_ C)]
+    simp_rw [show ∀ i, a i * b = b * a i by intro i; rw [mul_comm],
+      mul_assoc b, ← mul_sum]
     linarith
-  · simpa [Fintype.sum_option,Y,b,fusionFPDim_unit] using dim
+  · simpa [Fintype.sum_option,Y,c,fusionFPDim_unit] using dim
 
 end CatLib.FusionCategory

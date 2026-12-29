@@ -69,5 +69,27 @@ theorem card_braided_eq_iff (n : ℕ) :
   exact ((Nat.bijective_iff_injective_and_card (admitBraided (n := n))).mpr
     ⟨admitBraided.injective,h⟩).2 _
 
+/-- Discarding the twist and identifying equivalent braidings have the same image. -/
+theorem forgetRibbon_range (n : ℕ) :
+    Set.range (forgetRibbon.{u} (n := n)) =
+      Set.range (admitBraided.{u} (n := n)) := by
+  ext x
+  constructor
+  · rintro ⟨q,rfl⟩
+    obtain ⟨P,rfl⟩ := Quotient.exists_rep q
+    exact ⟨Quotient.mk _ P,rfl⟩
+  · rintro ⟨q,rfl⟩
+    obtain ⟨P,rfl⟩ := Quotient.exists_rep q
+    exact ⟨Quotient.mk _ P,rfl⟩
+
+/-- Forgetting the ribbon is onto precisely when every nondegenerate
+braided category of the given rank carries at least one ribbon. -/
+theorem forgetRibbon_surjective_iff (n : ℕ) :
+    Function.Surjective (forgetRibbon.{u} (n := n)) ↔
+      ∀ P : BraidedRankModel.Nondegenerate.{u,0} n, Nonempty (RibbonStructure P.val.carrier) := by
+  change (∀ x, x ∈ Set.range (forgetRibbon.{u} (n := n))) ↔ _
+  rw [forgetRibbon_range,Quotient.forall]
+  exact forall_congr' admitBraided_range
+
 end ModularRankModel
 end CatLib

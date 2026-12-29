@@ -11,7 +11,6 @@ public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.UniformBounds
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.TableOne
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.CyclotomicClassification
-public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.OstrikSurvivors
 
 /-! # Grothendieck rings of complex fusion categories of rank four — full classification
 
@@ -25,8 +24,9 @@ The unconditional Lean proof constructs the center action at its ribbon
 twist level. Corollary 3.2 constructs an actual pseudo-unitary model in both
 cases. These results are also available in the default reader.
 
-The Table 1 census is used for the based-ring classification and its sharp
-bounds. Separate model calculations recover the dimensions of its rows.
+The kernel checks the bounded search and the d-number obstructions
+used in the Table 1 classification. The earlier supplementary census
+is independent of the results in this reader.
 -/
 
 open CatLib CatLib.RankFour Papers.Rank4
@@ -56,11 +56,11 @@ open CatLib CatLib.RankFour Papers.Rank4
 
 -- §§5–6 and Table 1. The uniform bounds feed the census. The based
 -- equivalence takes the distinguished integral basis to the simple classes.
-#check rank_four_uniform_bounds
-#check classification_of_nonselfdual
-#check classification_of_selfDual_invertible
-#check classification_of_rank_four
-#check grothendieck_ring_iso_table_one
+#check CatLib.RankFour.rank_four_uniform_bounds
+#check CatLib.RankFour.classification_of_nonselfdual
+#check CatLib.RankFour.classification_of_selfDual_invertible
+#check CatLib.RankFour.classification_of_rank_four
+#check CatLib.RankFour.grothendieck_ring_iso_table_one
 #check grothendieck_ring_iso_table_one_of_center_cyclotomic
-#check unique_table_one_row
-#check rank_four_sharp_bounds
+#check CatLib.RankFour.unique_table_one_row
+#check CatLib.RankFour.rank_four_sharp_bounds

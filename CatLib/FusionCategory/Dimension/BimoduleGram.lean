@@ -27,11 +27,11 @@ local notation "D" => DualModuleCategory C (RightModules A.X) k
 
 theorem simple_bimodule_of_free_gram [Simple (RightModules.regular A.X)]
     (sep : IsSeparableAlgebraObject A.X)
-    {J : Type*} [Fintype J] (X : J → C) (a : J → ℤ)
-    (gram : (∑ j, ∑ l, a j * a l *
+    {J : Type*} [Fintype J] (X : J → C) (a : J → ℤ) (b : ℤ)
+    (gram : b^2 + (∑ j, ∑ l, a j * a l *
         (Module.finrank k (X j ⟶ A.X ⊗ (X l ⊗ A.X)) : ℤ)) +
-        2 * ∑ j, a j * (Module.finrank k (X j ⟶ A.X) : ℤ) = 0)
-    {d : ℝ} (dim : 1 + ∑ j, (a j : ℝ) * (fusionFPDim k A.X * fusionFPDim k (X j)) = d)
+        2*b * ∑ j, a j * (Module.finrank k (X j ⟶ A.X) : ℤ) = 1)
+    {d : ℝ} (dim : (b : ℝ) + ∑ j, (a j : ℝ) * (fusionFPDim k A.X * fusionFPDim k (X j)) = d)
     (pos : 0 < d) :
     letI : Nonempty (SimpleClass (RightModules A.X)) := ⟨SimpleClass.of (RightModules.regular A.X)⟩
     let irr := RightModules.indecomposable_of_simple_regular A.X
@@ -52,7 +52,7 @@ theorem simple_bimodule_of_free_gram [Simple (RightModules.regular A.X)]
   let E := bimoduleDualReverseEquivalence k A
   let : E.functor.Additive := Functor.additive_of_preserves_binary_products _
   let H := E.trans (unmopEquiv (D))
-  obtain ⟨i,hi⟩ := simple_of_free_gram k A sep X a gram dim pos
+  obtain ⟨i,hi⟩ := simple_of_free_gram k A sep X a b gram dim pos
   obtain ⟨j,rfl⟩ := (SimpleClass.equivOfEquivalence H).surjective i
   refine ⟨j,?_⟩
   have eq : fusionFPDim k (H.functor.obj j.rep) = d :=

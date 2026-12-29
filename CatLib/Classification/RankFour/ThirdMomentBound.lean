@@ -6,6 +6,7 @@ Created: 2026-12-08 00:09:42 +08:00
 module
 
 public import CatLib.TensorCategory.Basic
+public import CatLib.Classification.RankFour.ThirdMomentTest
 
 public import CatLib.Classification.RankFour.SphericalArithmetic
 
@@ -19,10 +20,6 @@ open CatLib.SelfDualSphericalization CatLib.CasimirSignBlocks Polynomial
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] centerRigid
-
-/-- Squared norm of the vector of coefficients in the third-moment bound. -/
-def Parameters.thirdWeightNorm (P : Parameters) : ℤ :=
-  100+(8+2*P.a)^2+(8+2*P.g)^2+(8+2*P.j)^2
 
 /-- The quantities from the real third-moment bound obey a quadratic
 inequality independent of the signs of the chosen dimension character. -/

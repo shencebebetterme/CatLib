@@ -24,16 +24,16 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
     [FusionCategory k C] (A : Mon C)
 local notation "D" => DualModuleCategory C (RightModules A.X) k
 
-/-- The virtual sum of the unit and free bimodules with coefficients
+/-- The virtual sum of `b` units and free bimodules with coefficients
 `a` is simple if its Gram norm is one and its dimension is positive.
 All numerical inputs are calculated in the original category. -/
 theorem simple_of_free_gram [Simple (RightModules.regular A.X)]
     (sep : IsSeparableAlgebraObject A.X)
-    {J : Type*} [Fintype J] (X : J → C) (a : J → ℤ)
-    (gram : (∑ j, ∑ l, a j * a l *
+    {J : Type*} [Fintype J] (X : J → C) (a : J → ℤ) (b : ℤ)
+    (gram : b^2 + (∑ j, ∑ l, a j * a l *
         (Module.finrank k (X j ⟶ A.X ⊗ (X l ⊗ A.X)) : ℤ)) +
-        2 * ∑ j, a j * (Module.finrank k (X j ⟶ A.X) : ℤ) = 0)
-    {d : ℝ} (dim : 1 + ∑ j, (a j : ℝ) * (fusionFPDim k A.X * fusionFPDim k (X j)) = d)
+        2*b * ∑ j, a j * (Module.finrank k (X j ⟶ A.X) : ℤ) = 1)
+    {d : ℝ} (dim : (b : ℝ) + ∑ j, (a j : ℝ) * (fusionFPDim k A.X * fusionFPDim k (X j)) = d)
     (pos : 0 < d) :
     letI : Nonempty (SimpleClass (RightModules A.X)) := ⟨SimpleClass.of (RightModules.regular A.X)⟩
     let irr := RightModules.indecomposable_of_simple_regular A.X
@@ -74,7 +74,7 @@ theorem simple_of_free_gram [Simple (RightModules.regular A.X)]
     exact (Linear.homCongr k (Iso.refl _) (e (X l))).finrank_eq
   have unit (j : J) : Module.finrank k (F.obj (X j) ⟶ 𝟙_ (D)) = Module.finrank k (X j ⟶ A.X) :=
     (LinearAdjunction.homEquiv k adj (X j) (𝟙_ (D))).finrank_eq.symm
-  apply FusionCategory.simple_of_gram_with_unit k (fun j => F.obj (X j)) a _ _ pos
+  apply FusionCategory.simple_of_gram_with_unit k (fun j => F.obj (X j)) a b _ _ pos
   · simp_rw [pair,unit]
     exact gram
   · simp_rw [free]

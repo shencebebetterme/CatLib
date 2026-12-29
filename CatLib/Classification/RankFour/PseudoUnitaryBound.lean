@@ -21,7 +21,8 @@ open CatLib.FusionCenter
 open scoped Classical
 attribute [local instance] centerRigid
 
-private theorem order_nonunit_three (d : Fin 4 → ℝ) :
+/-- Fix the unit and put three real values into the order used by the moment bounds. -/
+theorem order_nonunit_three (d : Fin 4 → ℝ) :
     ∃ s : Equiv.Perm (Fin 4), s 0=0 ∧ d (s 2)≤d (s 3) ∧ d (s 3)≤d (s 1) := by
   rcases le_total (d 1) (d 2) with xy | yx
   · rcases le_total (d 2) (d 3) with yz | zy
@@ -38,27 +39,24 @@ private theorem order_nonunit_three (d : Fin 4 → ℝ) :
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
   [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
 
-/-- DPP's bound for all self-dual rank-four fusion categories admitting a
-spherical structure whose dimensions become the positive dimensions at some
-embedding. In particular the bound holds for a pseudo-unitary category with
-its positive spherical structure. -/
-theorem globalFPDim_lt_3600_of_galois_norm (sd : SelfDualSimples C)
-    (rank : Fintype.card (SimpleClass C)=4) (p : PivotalStructure C) (hs : p.IsSpherical)
+/-- With the FP character in the first row, the two short indicator bounds
+are valid in every numbering fixing the unit. -/
+theorem exists_perron_frame (sd : SelfDualSimples C) (f : Fin 4 ≃ SimpleClass C)
+    (un : f 0 = fusionUnitClass ℂ) (p : PivotalStructure C) (hs : p.IsSpherical)
     (σ : ℂ ≃ₐ[ℚ] ℂ) (positive : ∀ i : SimpleClass C,
-      ‖σ (pivotalDimension ℂ p i.rep)‖=fusionFPDim ℂ i.rep) :
-    fusionGlobalFPDim (C:=C) ℂ<3600 := by
-  classical
-  let l := (Fintype.equivFinOfCardEq rank).symm
-  let e := (Equiv.swap 0 (l.symm (fusionUnitClass ℂ))).trans l
-  have unit : e 0=fusionUnitClass ℂ := by simp [e]
-  obtain ⟨π,π0,yz,zx⟩ := order_nonunit_three (fun i => fusionFPDim ℂ (e i).rep)
-  let f := π.trans e
-  have un : f 0=fusionUnitClass ℂ := by simp [f,π0,unit]
+      ‖σ (pivotalDimension ℂ p i.rep)‖ = fusionFPDim ℂ i.rep) :
+    let d := (categoryTable ℂ f).fpDim
+    let P := Parameters.read (ordinaryTensor f)
+    ∃ R : P.RealCharacterFrame d, (∀ i, 1 ≤ d i) ∧
+      9*R.degree 0*(∑ a,((R.degree a)⁻¹)^2) ≤ 3*R.degree 0+4+2*(∑ i,d i) ∧
+      36*R.degree 0*(∑ a,((R.degree a)⁻¹)^2) ≤
+        10*R.degree 0+16+8*(∑ i,d i)+2*(∑ i,d i*(P.tensor i i i : ℝ)) := by
   let P := Parameters.read (ordinaryTensor f)
   have tab : P.tensor=ordinaryTensor f := read_ordinaryTensor sd f un
   have assoc : Associative P.tensor := tab ▸ ordinaryTensor_associative f
-  obtain ⟨d,hd⟩ := (categoryTable_laws ℂ f).exists_dimensionCharacter
-  have fp (i) : d i=fusionFPDim ℂ (f i).rep := (hd.fpDim_eq i).symm.trans (categoryTable_fpDim ℂ f i)
+  let d := (categoryTable ℂ f).fpDim
+  have hd := (categoryTable_laws ℂ f).fpDim_dimensionCharacter
+  have fp (i) : d i=fusionFPDim ℂ (f i).rep := categoryTable_fpDim ℂ f i
   have mult (i j) : d i*d j=∑ k,(P.tensor i j k:ℝ)*d k := by
     simpa [tab,ordinaryTensor] using hd.map_mul i j
   have ch : P.IsCharacter d := by
@@ -74,11 +72,29 @@ theorem globalFPDim_lt_3600_of_galois_norm (sd : SelfDualSimples C)
   have one (i) : 1≤d i := by
     rw [fp,fusionFPDim_eq_basedRing,fusionObjectClass_rep]
     exact (b.toPositiveBasis.fpDim_basis_integral_conjugates hb (b.isTransitive_of_unital hb) (f i)).2.1
+  exact ⟨R,one,m₂,by rw [read_ordinaryTensor sd f un]; exact m₃⟩
+
+/-- DPP's bound for all self-dual rank-four fusion categories admitting a
+spherical structure whose dimensions become the positive dimensions at some
+embedding. In particular the bound holds for a pseudo-unitary category with
+its positive spherical structure. -/
+theorem globalFPDim_lt_3600_of_galois_norm (sd : SelfDualSimples C)
+    (rank : Fintype.card (SimpleClass C)=4) (p : PivotalStructure C) (hs : p.IsSpherical)
+    (σ : ℂ ≃ₐ[ℚ] ℂ) (positive : ∀ i : SimpleClass C,
+      ‖σ (pivotalDimension ℂ p i.rep)‖=fusionFPDim ℂ i.rep) :
+    fusionGlobalFPDim (C:=C) ℂ<3600 := by
+  classical
+  obtain ⟨e,unit,_⟩ := category_number_duality ℂ rank
+  obtain ⟨π,π0,yz,zx⟩ := order_nonunit_three (fun i => fusionFPDim ℂ (e i).rep)
+  let f := π.trans e
+  have un : f 0=fusionUnitClass ℂ := by simp [f,π0,unit]
+  obtain ⟨R,one,m₂,m₃⟩ := exists_perron_frame sd f un p hs σ positive
+  have tab := read_ordinaryTensor sd f un
   have bound := Parameters.degree_lt_3600_of_short_moments R one
-    (fun i j k => by rw [tab]; exact Int.natCast_nonneg _) (by simpa only [fp,f,Equiv.trans_apply] using yz)
-    (by simpa only [fp,f,Equiv.trans_apply] using zx) m₂ (by simpa only [tab] using m₃)
+    (fun i j k => by rw [tab]; exact Int.natCast_nonneg _) (by simpa only [categoryTable_fpDim,f,Equiv.trans_apply] using yz)
+    (by simpa only [categoryTable_fpDim,f,Equiv.trans_apply] using zx) m₂ m₃
   rw [←categoryTable_globalFPDim ℂ f]
-  simpa only [Parameters.RealCharacterFrame.degree,R.first,FusionTable.globalFPDim,hd.fpDim_eq] using bound
+  simpa only [Parameters.RealCharacterFrame.degree,R.first,FusionTable.globalFPDim] using bound
 
 /-- It suffices for the spherical global dimension at one embedding to
 equal the global Frobenius–Perron dimension. -/

@@ -5,6 +5,7 @@ Created: 2026-12-16 17:24:03 +08:00
 -/
 module
 
+public import CatLib.Classification.RankFour.Census.Elimination
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.SearchCorrectness
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.Casimir
 
@@ -16,15 +17,7 @@ namespace Papers.Rank4
 
 open CatLib.RankFour
 
-/-- Relabel the three nonunit basis elements, in the six orders
-`123, 132, 213, 231, 312, 321`. -/
-def relabelings (p : Parameters) : List Parameters :=
-  [p,
-   ⟨p.a,p.c,p.b,p.f,p.e,p.d,p.j,p.i,p.h,p.g⟩,
-   ⟨p.g,p.d,p.h,p.b,p.e,p.i,p.a,p.c,p.f,p.j⟩,
-   ⟨p.g,p.h,p.d,p.i,p.e,p.b,p.j,p.f,p.c,p.a⟩,
-   ⟨p.j,p.f,p.i,p.c,p.e,p.h,p.a,p.b,p.d,p.g⟩,
-   ⟨p.j,p.i,p.f,p.h,p.e,p.c,p.g,p.d,p.b,p.a⟩]
+export CatLib.RankFour.Census (relabelings admissibleSquares)
 
 /-- The paper minimizes the repeated-index entry `b` first, then uses the
 original tuple order to break ties. -/
@@ -66,11 +59,5 @@ def ordinarySlice (bound : ℕ) (limit b : ℤ) : List Parameters := do
 
 def ordinaryCensus (bound : ℕ) (limit : ℤ) : List Parameters :=
   (entryDomain bound).flatMap (ordinarySlice bound limit)
-
-/-- Remove the nontrivial invertibles and the rank-two subrings
-`X² = 1 + m X` for `m ≥ 2`. The remaining isolated square has `m = 1`. -/
-def admissibleSquares (p : Parameters) : Bool :=
-  decide ((p.b = 0 ∧ p.c = 0 → p.a = 1) ∧ (p.d = 0 ∧ p.h = 0 → p.g = 1) ∧
-    (p.f = 0 ∧ p.i = 0 → p.j = 1))
 
 end Papers.Rank4

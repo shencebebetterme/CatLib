@@ -88,7 +88,7 @@ theorem category_thirdMomentTest {C : Type*} [Category* C] [FusionCategory ℂ C
   obtain ⟨σ,hσ⟩ := exists_complex_lift_of_minpoly_root gi root
   obtain ⟨H,bnd,sq⟩ := spherical_third_moment_bound sd e hu p hs σ
   have moment : ((q.rationalMoment:ℚ):ℝ)=(reciprocalSquareMoment (tensorCasimirPolynomial P.tensor)).re := by
-    have comp := congrArg Complex.re (Coefficients.rationalMoment_complex P)
+    have comp := congrArg Complex.re (CatLib.RankFour.Census.Coefficients.rationalMoment_complex P)
     simpa only [Complex.ratCast_re] using comp
   change (36*(reciprocalSquareMoment (tensorCasimirPolynomial P.tensor)).re-10)*(σ G).re-16≤H at bnd
   change H^2≤P.thirdWeightNorm*(σ G).re at sq

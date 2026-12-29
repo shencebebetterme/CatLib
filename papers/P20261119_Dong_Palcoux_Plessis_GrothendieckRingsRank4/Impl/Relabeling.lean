@@ -6,7 +6,7 @@ Created: 2026-12-16 17:24:03 +08:00
 module
 
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.OrdinarySearch
-public import CatLib.Classification.RankFour.SphericalDescent
+public import CatLib.Classification.RankFour.Census.Relabeling
 public import Mathlib.Data.List.Lex
 public import Mathlib.Data.Set.Finite.Lemmas
 
@@ -18,31 +18,7 @@ namespace Papers.Rank4
 
 open CatLib.RankFour
 
-def relabel (k : Fin 6) (p : Parameters) : Parameters :=
-  (relabelings p)[k.val]'(by simp [relabelings])
-
-/-- The six permutations of the nonunit labels, extended by fixing the unit. -/
-def labelPerm : Fin 6 → Equiv.Perm (Fin 4) :=
-  ![Equiv.refl _, Equiv.swap 2 3, Equiv.swap 1 2,
-    (Equiv.swap 1 2).trans (Equiv.swap 1 3),
-    (Equiv.swap 1 3).trans (Equiv.swap 1 2), Equiv.swap 1 3]
-
-theorem labelPerm_zero (k : Fin 6) : labelPerm k 0 = 0 := by fin_cases k <;> rfl
-
-/-- The ten coefficients read in the new numbering agree with the corresponding
-permutation used by the executable census. -/
-theorem read_permuted_tensor (k : Fin 6) (p : Parameters) :
-    Parameters.read (fun i j l => p.tensor (labelPerm k i) (labelPerm k j) (labelPerm k l)) =
-      relabel k p := by
-  fin_cases k <;> rfl
-
-theorem mem_relabelings (p q : Parameters) : q ∈ relabelings p ↔ ∃ k, q = relabel k p := by
-  constructor
-  · intro h
-    obtain ⟨i,hi,hq⟩ := List.mem_iff_getElem.mp h
-    exact ⟨⟨i,by simpa [relabelings] using hi⟩,hq.symm⟩
-  · rintro ⟨i,rfl⟩
-    exact List.getElem_mem ..
+export CatLib.RankFour.Census (relabel labelPerm labelPerm_zero read_permuted_tensor mem_relabelings)
 
 private theorem relabel_closed (j k : Fin 6) (p : Parameters) :
     ∃ i : Fin 6, relabel j (relabel k p) = relabel i p := by

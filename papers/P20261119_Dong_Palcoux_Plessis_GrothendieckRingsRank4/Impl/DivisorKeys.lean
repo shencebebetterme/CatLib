@@ -22,17 +22,6 @@ private def quad (u c : ℤ) : ℤ[X] := X^2-C u*X+C c
 
 private def cubic (a b c : ℤ) : ℤ[X] := X^3+C a*X^2+C b*X+C c
 
-theorem Coefficients.monic (q : Coefficients) : q.polynomial.Monic := by
-  unfold Coefficients.polynomial
-  monicity <;> norm_num
-
-theorem Coefficients.natDegree (q : Coefficients) : q.polynomial.natDegree = 4 := by
-  unfold Coefficients.polynomial
-  compute_degree <;> norm_num
-
-@[simp] theorem Coefficients.coeff_zero (q : Coefficients) : q.polynomial.coeff 0 = q.constant := by
-  simp [Coefficients.polynomial]
-
 private theorem linear_split (q : Coefficients) (u : ℤ) (root : q.evalInt u = 0) :
     q.polynomial = (X-C u)*cubic (q.cubic+u) (q.quadratic+(q.cubic+u)*u)
       (q.linear+(q.quadratic+(q.cubic+u)*u)*u) := by

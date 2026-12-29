@@ -8,7 +8,7 @@ module
 public import CatLib.TensorCategory.Basic
 
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.CensusEntry
-public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.OrdinarySquares
+public import CatLib.Classification.RankFour.Census.Relabeling
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.PivotalSearchCorrectness
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.OrdinaryCodegreeSieve
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.Sphericality
@@ -32,7 +32,7 @@ theorem pivotal_census_entry (sd : SelfDualSimples C)
       let p := Parameters.read (ordinaryTensor e)
       p ∈ ordinaryCensus 59 3600 ∧ admissibleSquares p=true := by
   obtain ⟨e,hu,mem⟩ := exists_mem_ordinaryCensus_of_cutoff 59 3600 (by norm_num) sd base unit (by simpa using cut)
-  exact ⟨e,hu,mem,category_admissibleSquares sd e hu noninv⟩
+  exact ⟨e,hu,mem,Census.category_admissibleSquares sd e hu noninv⟩
 
 /-- Every self-dual rank-four category with no nonunit invertibles enters
 the pivotal search, including its codegree tests, without any numerical

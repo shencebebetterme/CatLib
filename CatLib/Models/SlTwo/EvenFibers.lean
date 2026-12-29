@@ -6,6 +6,7 @@ Created: 2026-12-30 02:36:13 +08:00
 module
 
 public import CatLib.Models.SlTwo.EvenLevelOne
+public import CatLib.Classification.ForgetEquivalence
 
 /-! # Fibers of the forgetful maps for the odd adjoint rule
 
@@ -65,18 +66,10 @@ theorem even_braiding_fiber (q : Quotient (Realization.tensorSetoid.{u,v,0} ℂ 
 /-- The actual map forgetting the ribbon, in arbitrary universes. -/
 def evenForgetRibbon :
     Quotient (RibbonRealization.ribbonSetoid.{u,v,0} ℂ H) ≃
-      Quotient (BraidedRealization.braidedSetoid.{u,v,0} ℂ H) := by
-  refine Equiv.ofBijective (RibbonRealization.forgetRibbon ℂ H) ⟨?_,?_⟩
-  · intro x y
-    obtain ⟨P,rfl⟩ := Quotient.exists_rep x
-    obtain ⟨Q,rfl⟩ := Quotient.exists_rep y
-    rw [RibbonRealization.forgetRibbon_mk,RibbonRealization.forgetRibbon_mk,Quotient.eq,
-      BraidedRealization.braidedSetoid_iff,Quotient.eq,RibbonRealization.ribbonSetoid_iff]
-    let := even_unique_pivot odd P.labels P.table_eq
-    exact (P.ribbon.ribbon_iff_braided_of_unique_pivot ℂ Q.ribbon).mpr
-  · intro q
-    obtain ⟨P,rfl⟩ := Quotient.exists_rep q
-    exact ⟨Quotient.mk _ ⟨P,(even_odd_ribbon odd P.labels P.table_eq).some⟩,rfl⟩
+      Quotient (BraidedRealization.braidedSetoid.{u,v,0} ℂ H) :=
+  RibbonRealization.forgetEquivOfUniquePivot ℂ H
+    (fun P => even_odd_ribbon odd P.labels P.table_eq)
+    (fun P => even_unique_pivot odd P.labels P.table_eq)
 
 /-- Nondegeneracy imposes no extra condition on braided realizations. -/
 def evenNondegenerateClasses :
@@ -107,20 +100,13 @@ theorem evenForgetModularRibbon_apply
   obtain ⟨P,rfl⟩ := Quotient.exists_rep q
   rfl
 
-omit odd in
-private theorem cardinal_fiber_of_bijective {X Y : Type*} {f : X → Y}
-    (hf : Function.Bijective f) (y : Y) : Nat.card {x // f x = y} = 1 := by
-  obtain ⟨x,hx⟩ := hf.surjective y
-  exact Nat.card_eq_one_iff_unique.mpr
-    ⟨⟨fun a b => Subtype.ext (hf.injective (a.property.trans b.property.symm))⟩,⟨⟨x,hx⟩⟩⟩
-
 theorem even_ribbon_fiber (q : Quotient (BraidedRealization.braidedSetoid.{u,v,0} ℂ H)) :
     Nat.card {x // RibbonRealization.forgetRibbon ℂ H x = q} = 1 :=
-  cardinal_fiber_of_bijective (evenForgetRibbon odd).bijective q
+  Function.Bijective.natCard_fiber (evenForgetRibbon odd).bijective q
 
 theorem even_modular_fiber (q : Quotient (BraidedRealization.nondegenerateSetoid.{u,v} H)) :
     Nat.card {x // RibbonRealization.forgetModularRibbon H x = q} = 1 := by
-  apply cardinal_fiber_of_bijective
+  apply Function.Bijective.natCard_fiber
   rw [← funext (evenForgetModularRibbon_apply odd)]
   exact Equiv.bijective _
 

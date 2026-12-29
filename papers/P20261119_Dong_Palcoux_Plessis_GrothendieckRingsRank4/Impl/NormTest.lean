@@ -39,9 +39,6 @@ theorem mem_quadraticEntries {x s p : ℤ} :
   · rw [abs_of_nonpos h]
     omega
 
-def Coefficients.evalInt (q : Coefficients) (x : ℤ) : ℤ :=
-  (((x + q.cubic)*x + q.quadratic)*x + q.linear)*x + q.constant
-
 /-- The degree and absolute norm of a monic factor. -/
 abbrev NormKey := ℕ × ℕ
 

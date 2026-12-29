@@ -75,5 +75,8 @@ public import CatLib.Models.SlTwo.EvenFibers
 public import CatLib.Models.Ising.ExchangeParameters
 public import CatLib.Models.TambaraYamagami.CyclicClasses
 public import CatLib.Models.TambaraYamagami.Klein.Center
+public import CatLib.Models.Haagerup.FusionRules
+public import CatLib.Models.RankFour.DimensionOrbits
+public import CatLib.Models.RankFour.AdjointE8
 
 /-! # Concrete tensor categories and low-rank fusion rules -/

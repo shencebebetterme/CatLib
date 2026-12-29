@@ -8,7 +8,7 @@ module
 public import CatLib.TensorCategory.Basic
 
 public import CatLib.Classification.RankFour.SphericalArithmetic
-public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.BoundedSphericality
+public import CatLib.Classification.RankFour.Census.PerronBound
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.OrdinaryCodegreeSieve
 
 /-! # Spherical global dimensions in the primitive ordinary census -/
@@ -36,6 +36,24 @@ theorem Factor.rootTrace_eq (F : Factor) : F.rootTrace = -F.polynomial.nextCoeff
 every monic divisor, even if that divisor has repeated factors. -/
 def passesSphericalNorm (q : Coefficients) (h : Factor) : Bool :=
   dominatesNorms (h.degree,(h.evalInt 0).natAbs) (divisorKeys q)
+
+/-- Keep just the constraint from the entire quartic for the first
+pass through the arithmetic certificates. -/
+def quarticNorm (q : Coefficients) (h : Factor) : Bool :=
+  decide (q.constant.natAbs ^ h.degree ∣ (h.evalInt 0).natAbs ^ 4)
+
+theorem quarticNorm_of_passes {q : Coefficients} {h : Factor}
+    (all : passesSphericalNorm q h = true) : quarticNorm q h = true := by
+  exact decide_eq_true (of_decide_eq_true (List.all_eq_true.mp all
+    (4,q.constant.natAbs) (List.mem_cons_self)))
+
+/-- Split a finite list of arithmetic certificates for independent kernel
+reduction. Each slice has bounded evaluation depth and memory usage. -/
+theorem check_parts {L : List Parameters} {test : Parameters → Bool} (n : ℕ)
+    (a : (L.take n).all test = true) (b : (L.drop n).all test = true) :
+    L.all test = true := by
+  rw [← List.take_append_drop n L,List.all_append,a,b]
+  rfl
 
 /-- The first two twist moments, averaged over all embeddings of the
 spherical dimension field. -/
@@ -90,7 +108,7 @@ theorem actual_spherical_arithmetic_factor (sd : SelfDualSimples C) (e : Fin 4 �
     exact tensorCasimirPolynomial_parameters P
   have eval (z : ℂ) : aeval z q.polynomial=B.eval z := by rw [poly,aeval_def,eval₂_eq_eval_map];rfl
   have realW : (reciprocalSquareMoment B).re=(w:ℝ) := by
-    have eq := congrArg Complex.re (Coefficients.rationalMoment_complex P)
+    have eq := congrArg Complex.re (CatLib.RankFour.Census.Coefficients.rationalMoment_complex P)
     simpa only [Complex.ratCast_re] using eq.symm
   have int : IsIntegral ℤ G := IsIntegral.sum _ fun j _ => (pivotalDimension_isIntegral ℂ p j.rep).pow 2
   have cn (σ : ℂ ≃ₐ[ℚ] ℂ) := spherical_conjugate_constraints sd e hu p hs σ

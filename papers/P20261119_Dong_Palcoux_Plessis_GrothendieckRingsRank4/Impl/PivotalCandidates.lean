@@ -5,6 +5,7 @@ Created: 2026-12-16 17:24:03 +08:00
 -/
 module
 
+public import CatLib.Classification.RankFour.Census.PrimitiveModels
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.Data
 
 /-! # The primitive part of the Dong–Palcoux–Plessis census
@@ -18,10 +19,7 @@ and categorical exclusion are separate theorems about these lists.
 namespace Papers.Rank4
 open CatLib.RankFour
 
-/-- Canonical tuples for the four primitive Table 1 rows. -/
-def primitiveModels : List Parameters :=
-  [⟨0,0,1,1,1,0,1,1,1,1⟩, ⟨0,0,1,1,1,1,1,1,2,2⟩, ⟨1,0,0,0,1,1,1,0,1,1⟩,
-   ⟨1,0,0,0,1,1,1,1,2,3⟩]
+export CatLib.RankFour.Census (primitiveModels)
 
 /-- Canonical tuples for the ten quadratic twist candidates. -/
 def quadraticFamilyRows : List Parameters :=

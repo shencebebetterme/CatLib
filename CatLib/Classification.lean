@@ -72,5 +72,11 @@ public import CatLib.Classification.RankFive.DyadicCover
 public import CatLib.Classification.RankFive.QuarticCategory
 public import CatLib.Classification.RankFive.TraceDescent
 public import CatLib.Classification.RankFive.TwoPairs
+public import CatLib.Classification.RankFour.Braiding
+public import CatLib.Classification.RankFour.ModelDimension
+public import CatLib.Classification.Modular.GaloisCounts
+public import CatLib.Classification.Modular.GaloisPositive
+public import CatLib.Classification.Modular.GaloisRecognition
+public import CatLib.Classification.RankFour.AdjointSixClasses
 
 /-! # Classification theorems by rank -/

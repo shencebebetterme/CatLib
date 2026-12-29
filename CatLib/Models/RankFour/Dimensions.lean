@@ -74,10 +74,10 @@ private theorem twoDtwo_character : evenPart2D2.table.DimensionCharacter twoDtwo
       nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 5)]
 
 /-- Positive character on the Haagerup even part. -/
-private noncomputable def haagerupDims : Fin 4 → ℝ :=
+noncomputable def haagerupDims : Fin 4 → ℝ :=
   ![1, (1+Real.sqrt 13)/2, (3+Real.sqrt 13)/2, (5+Real.sqrt 13)/2]
 
-private theorem haagerup_character : haagerupH1.table.DimensionCharacter haagerupDims := by
+theorem haagerup_character : haagerupH1.table.DimensionCharacter haagerupDims := by
   constructor
   · intro i
     fin_cases i <;> norm_num [haagerupDims, Matrix.cons_val] <;> positivity
