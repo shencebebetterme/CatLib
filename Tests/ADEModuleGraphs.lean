@@ -61,13 +61,36 @@ example (A : Mon (SU2 10)) (ha : IsConnectedEtaleAlgebraObject ℂ A.X)
 #print axioms CatLib.SlTwo.SU2.extension_classification
 #print axioms CatLib.SlTwo.SU2.mon_iso_iff_graph_iso
 
-example {G : RootedGraph} (shape : ∃ p, G.IsADEAt p 8) :
-    ∃ A : Mon (SU2 6), IsSeparableAlgebraObject A.X ∧
+example (k : ℕ) (hk : 1 ≤ k) {G : RootedGraph} (shape : ∃ p, G.IsADEAt p (k+2)) :
+    ∃ A : Mon (SU2 k), IsSeparableAlgebraObject A.X ∧
       Nat.card (SimpleClass (RightModules A.X)) = Fintype.card G.V := by
-  obtain ⟨A,sep,_,_,_,_,e,_⟩ :=
-    SU2.module_realization (k:=6) (by decide) shape (Or.inl (by decide)) (Or.inl (by decide))
+  obtain ⟨A,sep,_,_,_,_,e,_⟩ := SU2.module_realization hk shape
   exact ⟨A,sep,(Nat.card_congr e).trans Nat.card_eq_fintype_card⟩
 
+example : IsSeparableAlgebraObject SU2.E7.algebra.X := SU2.E7.separable
+
+example (i : Weight 16) : Module.finrank ℂ (SU2.line 16 i ⟶ SU2.E7.algebra.X) =
+    if i.val ∈ ({0,8,16} : Finset ℕ) then 1 else 0 :=
+  SU2.E7.mult i
+
+example : Nat.card (SimpleClass (RightModules SU2.E7.algebra.X)) = 7 := SU2.E7.rank
+
+example (r : ℕ) : SU2.IsModuleRank 16 r ↔ r = 17 ∨ r = 10 ∨ r = 7 := by
+  rw [SU2.IsModuleRank,Nat.even_iff]
+  omega
+
+example (r : ℕ) : SU2.IsModuleRank 28 r ↔ r = 29 ∨ r = 16 ∨ r = 8 := by
+  rw [SU2.IsModuleRank,Nat.even_iff]
+  omega
+
+#print axioms CatLib.SlTwo.SU2.E7.graph
+#print axioms CatLib.SlTwo.SU2.E7.not_commutative
+#print axioms CatLib.SlTwo.SU2.iso_of_induction_factor
+#print axioms CatLib.IsADEModuleGraph.small
+#print axioms CatLib.SlTwo.SU2.module_realization_iff
+#print axioms CatLib.SlTwo.SU2.module_rank_iff
+#print axioms CatLib.SlTwo.SU2.module_equiv_iff_rank
+#print axioms CatLib.SlTwo.SU2.module_model
 #print axioms CatLib.SlTwo.SU2.extension_realization
 #print axioms CatLib.SlTwo.SU2.module_realization
 #print axioms CatLib.SlTwo.SU2.module_equiv_iff_graph_iso

@@ -6,7 +6,7 @@ Created: 2026-12-15 14:13:47 +08:00
 module
 
 public import CatLib.FusionCategory.Center.RestrictionEigen
-public import CatLib.TensorCategory.Equivariantization.FPDim
+public import CatLib.CategoryTheory.Monoidal.GrothendieckBiproduct
 
 /-! # The restricted induced unit in an extension by invertibles
 

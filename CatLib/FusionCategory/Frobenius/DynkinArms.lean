@@ -53,20 +53,27 @@ theorem fork_of_rank {n : ℕ} (shape : ∃ p, G.IsADEAt p (2*(n+3)))
   · rwa [show b = 0 by omega,show c = n by omega] at e
   · split_ifs at h <;> omega
 
-theorem e6_of_rank (shape : ∃ p, G.IsADEAt p 12) (r : Fintype.card G.V = 6) :
-    G.HasThreeArms 1 1 := by
+/-- The trivalent diagram has arms of lengths one, two and r−4
+when its number of vertices r excludes both the path and the fork. -/
+theorem exceptional_of_rank {h r : ℕ} (shape : ∃ p, G.IsADEAt p h)
+    (rank : Fintype.card G.V = r) (short : 0 < r ∧ r < h-1)
+    (nonfork : h ≠ 2*(r-1)) : G.HasThreeArms 1 (r-5) := by
   obtain ⟨b,c,e,t⟩ := branch shape (by omega) (by omega)
   have := e.card
-  rcases t with h|h
+  rcases t with t|t
   · omega
-  · rwa [show b = 1 by omega,show c = 1 by omega] at e
+  · rwa [show b = 1 by omega,show c = r-5 by omega] at e
+
+theorem e6_of_rank (shape : ∃ p, G.IsADEAt p 12) (r : Fintype.card G.V = 6) :
+    G.HasThreeArms 1 1 :=
+  exceptional_of_rank shape r (by decide) (by decide)
+
+theorem e7_of_rank (shape : ∃ p, G.IsADEAt p 18) (r : Fintype.card G.V = 7) :
+    G.HasThreeArms 1 2 :=
+  exceptional_of_rank shape r (by decide) (by decide)
 
 theorem e8_of_rank (shape : ∃ p, G.IsADEAt p 30) (r : Fintype.card G.V = 8) :
-    G.HasThreeArms 1 3 := by
-  obtain ⟨b,c,e,t⟩ := branch shape (by omega) (by omega)
-  have := e.card
-  rcases t with h|h
-  · omega
-  · rwa [show b = 1 by omega,show c = 3 by omega] at e
+    G.HasThreeArms 1 3 :=
+  exceptional_of_rank shape r (by decide) (by decide)
 
 end CatLib.RootedGraph

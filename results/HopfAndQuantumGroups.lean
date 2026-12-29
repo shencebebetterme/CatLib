@@ -6,8 +6,7 @@ Created: 2026-12-10 18:15:46 +08:00
 module
 
 public import CatLib.HopfAlgebra.Quantum.HighestWeight.VermaRadical
-public import CatLib.HopfAlgebra.Quantum.HighestWeight.WeylFiniteType
-
+public import CatLib.HopfAlgebra.Quantum.HighestWeight.SimpleClasses
 public import CatLib.HopfAlgebra.Quantum.HighestWeight.SignTwist
 
 public import CatLib.HopfAlgebra.Quantum.CompleteReducibility
@@ -300,3 +299,43 @@ are in `results.PointedAndGroupTheoretical`.
 #check CatLib.QuantumGroup.sSup_eq_vermaPowSub
 #check CatLib.QuantumGroup.isSimpleModule_vermaModule_of_neg
 #check CatLib.QuantumGroup.CartanDatum.IsFiniteType.weylAlternant_rho_mul_weylCharacter
+
+/-! ## Ordinary type-one representations and the representation ring
+
+For any Cartan datum `D` over a field `k`, assume that `D.q` has infinite
+multiplicative order. Formal characters of finite-dimensional type-one modules
+add on short exact sequences and multiply on tensor products. These identities
+give a homomorphism from the Grothendieck ring to the integral group ring of
+the weight lattice.
+-/
+
+#check CatLib.QuantumGroup.FiniteTypeOne.tensorCategory
+#check CatLib.QuantumGroup.FiniteTypeOne.rootCharacter_shortExact
+#check CatLib.QuantumGroup.FiniteTypeOne.formalCharacter_tensor
+#check CatLib.QuantumGroup.FiniteTypeOne.characterRingHom
+#check CatLib.QuantumGroup.FiniteTypeOne.characterRingHom_of
+
+-- Now take a finite index set, D of finite type and an algebraically closed
+-- field k with 2 ≠ 0. Keep the assumption that q has infinite order.
+-- For dominant x and y a single finite list of dominant weights zⱼ gives both
+-- an intertwining isomorphism L(x) ⊗ L(y) ≅ ⨁ⱼ L(zⱼ) and χₓ χᵧ = ∑ⱼ χ(zⱼ).
+#check CatLib.QuantumGroup.exists_tensorRep_highestSimple_equiv
+
+-- Dominant weights index the simple classes. Their formal characters are
+-- the Weyl characters, and their classes form an integral basis.
+-- The character identifies the representation ring with ℤ[P]ᵂ, where P is
+-- the weight lattice. It also distinguishes actual objects up to isomorphism.
+#check CatLib.QuantumGroup.FiniteTypeOne.exists_decomposition
+#check CatLib.QuantumGroup.FiniteTypeOne.simpleClassEquiv
+#check CatLib.QuantumGroup.FiniteTypeOne.formalCharacter_highestObject
+#check CatLib.QuantumGroup.FiniteTypeOne.highestBasis
+#check CatLib.QuantumGroup.CartanDatum.mem_weylInvariants_iff
+#check CatLib.QuantumGroup.FiniteTypeOne.characterRingEquiv
+#check CatLib.QuantumGroup.FiniteTypeOne.formalCharacter_eq_iff
+
+-- The coefficient of [L(z)] in [L(x)] [L(y)] is dim Hom(L(z), L(x) ⊗ L(y)).
+-- It is the coefficient at z + ρ in the product of the Weyl alternant
+-- at x + ρ with the Weyl character of y.
+#check CatLib.QuantumGroup.FiniteTypeOne.highestBasis_repr_of
+#check CatLib.QuantumGroup.FiniteTypeOne.tensor_multiplicity
+#check CatLib.QuantumGroup.FiniteTypeOne.finrank_hom_tensor

@@ -5,6 +5,7 @@ Created: 2026-12-10 18:17:53 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Monoidal.GrothendieckBiproduct
 public import CatLib.FusionCategory.Grothendieck.TableRealization
 public import CatLib.FusionCategory.Grothendieck.TableDimension
 public import CatLib.FusionCategory.Grothendieck.MultifusionRing
@@ -31,9 +32,11 @@ starting with a based ring or a multiplication table, see `results.FusionRings`.
 -- `[X₂] = [X₁] + [X₃]`, and tensor product gives `[X ⊗ Y] = [X] * [Y]`.
 #check CatLib.GrothendieckRing.of_iso
 #check CatLib.GrothendieckRing.of_shortExact
+#check CatLib.GrothendieckRing.of_biproduct
 #check CatLib.GrothendieckRing.of_tensor
 
 -- An invariant respecting these relations and the unit extends to a ring map.
+-- For the character of type-one modules, see `results.HopfAndQuantumGroups`.
 #check CatLib.GrothendieckRing.lift
 #check CatLib.GrothendieckRing.lift_of
 

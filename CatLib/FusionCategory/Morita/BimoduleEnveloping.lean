@@ -56,28 +56,49 @@ theorem exists_envelopingAction :
     (TwoCategory.RTDefect.IsBilinear.of_separate M.toFinite.pureAction)
 
 include p in
+/-- A simultaneous presentation of the two actions over any enveloping
+Deligne product, with their original interchange. -/
+theorem exists_envelopingPresentation :
+    ∃ (_ : MonoidalLeftAction E P) (_ : LinearModuleCategory E P k),
+      Nonempty (PairInterchange.Presentation (BimoduleCategory.pairInterchange C D P)
+        (J ⋙ curriedActionMop E P)) := by
+  obtain ⟨G, _, _, _, e, _⟩ := M.exists_envelopingAction p
+  let (Z : E) : Projective Z := projective_of_semisimple (IsMultifusionCategory.semisimple k) _
+  let : MonoidalLeftAction E P := RightExactLinearFunctor.action k G
+  let : LinearModuleCategory E P k := RightExactLinearFunctor.linearModule_of_projective k G
+  exact ⟨inferInstance, inferInstance, ⟨M.toFinite.purePresentation J G e⟩⟩
+
+include p in
 /-- The module dual for the enveloping action is monoidally equivalent
 to bimodule endofunctors with functional composition. -/
 theorem exists_envelopingDual :
     ∃ (_ : MonoidalLeftAction E P) (_ : LinearModuleCategory E P k)
       (F : DualModuleCategory E P k ⥤ B) (_ : F.Monoidal) (_ : F.Additive) (_ : F.Linear k),
       F.IsEquivalence := by
-  obtain ⟨G, _, _, _, e, _⟩ := M.exists_envelopingAction p
+  obtain ⟨_, _, ⟨q⟩⟩ := M.exists_envelopingPresentation p
   let := MultifusionCategory.reverseTensor k D
   let (X : C) : Projective X := projective_of_semisimple (IsMultifusionCategory.semisimple k) _
   let (Y : Dᴹᵒᵖ) : Projective Y := projective_of_semisimple (IsMultifusionCategory.semisimple k) _
   let (Z : E) : Projective Z := projective_of_semisimple (IsMultifusionCategory.semisimple k) _
   let T : DeligneTensorProduct.{w,w} k C Dᴹᵒᵖ E := p.universal
   let : T.tensor.obj.Monoidal := mon
-  let : MonoidalLeftAction E P := RightExactLinearFunctor.action k G
-  let : LinearModuleCategory E P k := RightExactLinearFunctor.linearModule_of_projective k G
-  let q : PairInterchange.Presentation (BimoduleCategory.pairInterchange C D P)
-      (J ⋙ curriedActionMop E P) := M.toFinite.purePresentation J G e
   let F := T.dualToBimodule q
   exact ⟨inferInstance, inferInstance, F, inferInstance, inferInstance, inferInstance,
     T.dualToBimodule_isEquivalence q M.endofunctor_rightExact⟩
 
 end Enveloping
+
+/-- A nonzero bimodule detects nonzero tensor units on both sides. -/
+theorem units_nonzero (s : M.carrier) (nz : ¬ IsZero s) :
+    ¬ IsZero (𝟙_ C) ∧ ¬ IsZero (𝟙_ D) := by
+  have nc : ¬ IsZero (𝟙_ C) := by
+    let : (actionRight C s).Additive := rightExactFunctor_le_additiveFunctor _ _ _ (M.leftAt s).1
+    exact fun h => nz (((actionRight C s).map_isZero h).of_iso (λₗ[C] s).symm)
+  have nd : ¬ IsZero (𝟙_ D) := by
+    let H := MonoidalRightAction.actionLeft D s
+    let : H.Additive := rightExactFunctor_le_additiveFunctor _ _ _ (M.rightAt s).1
+    exact fun h => nz ((H.map_isZero h).of_iso (ρᵣ[D] s).symm)
+  exact ⟨nc,nd⟩
 
 variable [IsAlgClosed k] [CharZero k]
 
@@ -97,13 +118,7 @@ theorem centerPair_closed
   let := d.rigid.some
   let := AdmitsMultifusion.withDuals k (DeligneProduct k C Dᴹᵒᵖ)
   obtain ⟨_, _, F, _, _, _, _⟩ := M.exists_envelopingDual p
-  have nc : ¬ IsZero (𝟙_ C) := by
-    let : (actionRight C s).Additive := rightExactFunctor_le_additiveFunctor _ _ _ (M.leftAt s).1
-    exact fun h => nz (((actionRight C s).map_isZero h).of_iso (λₗ[C] s).symm)
-  have nd : ¬ IsZero (𝟙_ D) := by
-    let H := MonoidalRightAction.actionLeft D s
-    let : H.Additive := rightExactFunctor_le_additiveFunctor _ _ _ (M.rightAt s).1
-    exact fun h => nz ((H.map_isZero h).of_iso (ρᵣ[D] s).symm)
+  obtain ⟨nc, nd⟩ := M.units_nonzero s nz
   exact M.centerPair_closed_of_moduleDual hc hd nc nd p M.semisimple s nz F
 
 end CatLib.FiniteSemisimpleBimoduleCategory

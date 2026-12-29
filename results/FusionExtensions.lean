@@ -6,7 +6,7 @@ Created: 2026-12-11 01:20:23 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.LiftedModels
-public import CatLib.FusionCategory.Grading.MarkedObstruction
+public import CatLib.FusionCategory.Grading.LiftedTwist
 
 public import CatLib.FusionCategory.Grading.CrossedExtensionClassification
 public import CatLib.FusionCategory.Grading.CrossedNeutralObstruction
@@ -373,3 +373,15 @@ open CatLib.PicardMultiplication
 #check CatLib.BraidedAutEquivClass.LiftClasses.exists_representing_iff
 #check CatLib.BraidedAut.nonempty_liftedExtension_iff
 #check CatLib.FusionGrading.ChargedExtension.RealizesLift.equivalent_iff
+
+-- Fix the categorical lift, including its comparison with the sector action.
+-- A normalized cocycle twists the actual extension. Its class gives the
+-- unique translation between two points of the H³ torsor.
+#check CatLib.BraidedAut.liftedExtension_torsor
+#check CatLib.LiftedExtension.Presentation.classification
+#check CatLib.LiftedExtension.cocycleTwist
+#check CatLib.LiftedExtension.cocycleTwist_equivalent_iff
+#check CatLib.LiftedExtension.classification
+#check CatLib.LiftedExtension.classification_cocycle
+#check CatLib.LiftedExtension.isTwist_iff_normalized
+#check CatLib.LiftedExtension.existsUnique_twist

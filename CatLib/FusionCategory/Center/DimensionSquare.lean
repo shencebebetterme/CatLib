@@ -5,6 +5,7 @@ Created: 2026-12-07 16:48:57 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Monoidal.GrothendieckBiproduct
 public import CatLib.FusionCategory.Center.Fusion
 public import CatLib.FusionCategory.Center.DimensionComparison
 public import CatLib.FusionCategory.Center.AdjunctionMultiplicities
@@ -24,6 +25,28 @@ open CatLib CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 attribute [local instance] centerRigid Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 
+/-- A Grothendieck ring character takes finite biproducts to sums. -/
+theorem character_sum_objects {C : Type*} [Category* C] [Abelian C] [MonoidalCategory C]
+    {K : Type*} [Semiring K] (χ : GrothendieckRing C →+* K)
+    {ι : Type*} [Fintype ι] (V : ι → C) :
+    χ (GrothendieckRing.of (⨁ V)) = ∑ j, χ (GrothendieckRing.of (V j)) := by
+  rw [GrothendieckRing.of_biproduct, map_sum]
+
+/-- Inducing an object multiplies its character by the scalar attached to the
+sum of the simple tensor-dual pairs in the base. -/
+theorem character_induction_over {C : Type*} [Category* C] [Abelian C] [MonoidalCategory C]
+    [RigidCategory C] [Fintype (SimpleClass C)] {K : Type*} [CommSemiring K]
+    (χ : GrothendieckRing C →+* K) (V : C) :
+    χ (GrothendieckRing.of (inductionEnd V)) =
+      (∑ i : SimpleClass C, χ (GrothendieckRing.of i.rep) * χ (GrothendieckRing.of (i.repᘁ : C))) *
+        χ (GrothendieckRing.of V) := by
+  unfold inductionEnd
+  rw [character_sum_objects χ, Finset.sum_mul]
+  simp only [GrothendieckRing.of_tensor, map_mul]
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
+
 section
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Abelian C] [Linear k C] [MonoidalCategory C]
   [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C] [Fintype (SimpleClass C)]
@@ -36,36 +59,6 @@ private theorem character_sum_simples (V : C) :
       (Module.finrank k (i.rep ⟶ V) : K) * χ (GrothendieckRing.of i.rep) := by
   conv_lhs => rw [GrothendieckRing.of_eq_sum_simples k V]
   simp [zsmul_eq_mul]
-
-/-- A Grothendieck ring character takes finite biproducts to sums. -/
-theorem character_sum_objects {ι : Type*} [Fintype ι] (V : ι → C) :
-    χ (GrothendieckRing.of (⨁ V)) = ∑ j, χ (GrothendieckRing.of (V j)) := by
-  rw [character_sum_simples k χ (⨁ V)]
-  simp_rw [character_sum_simples k χ (V _)]
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro i _
-  let e : (i.rep ⟶ ⨁ V) ≃ₗ[k] ((j : ι) → i.rep ⟶ V j) := {
-    toFun := fun f j => f ≫ biproduct.π V j
-    invFun := biproduct.lift
-    left_inv := fun f => by ext; simp
-    right_inv := fun f => by funext; simp
-    map_add' := fun f g => by funext; simp
-    map_smul' := fun a f => by funext; simp }
-  rw [e.finrank_eq, Module.finrank_pi_fintype, Nat.cast_sum, Finset.sum_mul]
-
-/-- Inducing an object multiplies its character by the scalar attached to the
-sum of the simple tensor-dual pairs in the base. -/
-theorem character_induction_over (V : C) :
-    χ (GrothendieckRing.of (inductionEnd V)) =
-      (∑ i : SimpleClass C, χ (GrothendieckRing.of i.rep) * χ (GrothendieckRing.of (i.repᘁ : C))) *
-        χ (GrothendieckRing.of V) := by
-  unfold inductionEnd
-  rw [character_sum_objects k χ, Finset.sum_mul]
-  simp only [GrothendieckRing.of_tensor, map_mul]
-  apply Finset.sum_congr rfl
-  intro i _
-  ring
 
 variable [IsFusionCategory k (Center C)] [Fintype (SimpleClass (Center C))]
 
@@ -119,7 +112,7 @@ theorem center_globalDimension_square_over
   apply induction_gram_square k (fun V => χ (GrothendieckRing.of V)) (character_sum_simples k χ)
   intro i
   change χ (GrothendieckRing.of (inductionEnd i.rep)) = _
-  simpa only [hdual, ← sq] using character_induction_over k χ i.rep
+  simpa only [hdual, ← sq] using character_induction_over χ i.rep
 
 /-- The ribbon dimension of the Drinfeld center of a spherical fusion category
 is the square of its pivotal global dimension. -/
@@ -143,12 +136,7 @@ variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory 
   [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory ℂ C] [Fintype (SimpleClass C)]
   {K : Type*} [Field K] (χ : GrothendieckRing C →+* K)
 
-/-- Central induction over the complex numbers scales the character by the regular dimension. -/
-theorem character_induction (V : C) :
-    χ (GrothendieckRing.of (inductionEnd V)) =
-      (∑ i : SimpleClass C, χ (GrothendieckRing.of i.rep) * χ (GrothendieckRing.of (i.repᘁ : C))) *
-        χ (GrothendieckRing.of V) :=
-  character_induction_over ℂ χ V
+alias character_induction := character_induction_over
 
 variable [IsFusionCategory ℂ (Center C)] [Fintype (SimpleClass (Center C))]
 

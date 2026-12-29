@@ -7,12 +7,15 @@ module
 
 public import CatLib.Models.SlTwo.EvenLevelAlgebra
 public import CatLib.Models.SlTwo.E6Extension
+public import CatLib.Models.SlTwo.E7Extension
+public import CatLib.Models.SlTwo.E8Extension
+public import CatLib.Models.SlTwo.InductionRecognition
 public import CatLib.FusionCategory.Frobenius.DynkinIso
 
-/-! # Models for the A, D and E₆ module categories
+/-! # Models for all ADE module categories
 
 For each rank we produce a connected separable algebra whose multiplication
-is determined by its carrier up to isomorphism. For the odd D diagrams the
+is determined by its carrier up to isomorphism. For odd D and for E₇ the
 algebra is allowed to be noncommutative.
 -/
 
@@ -25,13 +28,25 @@ set_option maxHeartbeats 1200000
 universe u
 variable {k r : ℕ}
 
-theorem model_of_rank (ranks : r=k+1 ∨ (4≤k ∧ Even k ∧ r=k/2+2) ∨ (k=10 ∧ r=6)) :
+/-- The seven-vertex model cannot carry a commutative multiplication. -/
+theorem E7.not_commutative : ¬ IsCommMonObj E7.algebra.X := by
+  intro comm
+  have h : IsConnectedEtaleAlgebraObject ℂ E7.algebra.X := ⟨⟨comm,E7.separable⟩,E7.connected⟩
+  obtain ⟨G,e,shape,_⟩ := extension_graph (by decide) E7.algebra.X
+    ((standard_positive 16).twist_eq_id h) h
+  exact shape.ne_seven rfl (((Nat.card_congr e).trans Nat.card_eq_fintype_card).symm.trans E7.rank)
+
+/-- The possible numbers of simple modules in an indecomposable action at level `k`. -/
+def IsModuleRank (k r : ℕ) : Prop :=
+  r=k+1 ∨ (4≤k ∧ Even k ∧ r=k/2+2) ∨ (k=10 ∧ r=6) ∨ (k=16 ∧ r=7) ∨ (k=28 ∧ r=8)
+
+theorem model_of_rank (ranks : IsModuleRank k r) :
     ∃ A : Mon (SU2 k), IsSeparableAlgebraObject A.X ∧
       Module.finrank ℂ (𝟙_ (SU2 k) ⟶ A.X) = 1 ∧
       Nat.card (SimpleClass (RightModules A.X)) = r ∧
       ∀ B : Mon (SU2 k), IsSeparableAlgebraObject B.X →
         Module.finrank ℂ (𝟙_ (SU2 k) ⟶ B.X) = 1 → Nonempty (B.X ≅ A.X) → Nonempty (B ≅ A) := by
-  rcases ranks with rfl|⟨pos,even,rfl⟩|⟨rfl,rfl⟩
+  rcases ranks with rfl|⟨pos,even,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
   · have u : IsConnectedEtaleAlgebraObject ℂ (𝟙_ (SU2 k)) :=
       isConnectedEtale_tensorUnit ℂ (TensorCategory.unitEndEquiv (SU2 k) ℂ).bijective
     refine ⟨Mon.trivial _,u.1.2,u.2,vacuum_rank k,?_⟩
@@ -51,11 +66,16 @@ theorem model_of_rank (ranks : r=k+1 ∨ (4≤k ∧ Even k ∧ r=k/2+2) ∨ (k=1
     let t : (labels 10 6).rep ≅ E6.J := SimpleClass.repOfIso E6.J
     exact e6_unique_of_separable B E6.algebra sb E6.etale.1.2
       (e ≪≫ biprod.mapIso (Iso.refl _) t.symm) e.symm
+  · exact ⟨E7.algebra,E7.separable,E7.connected,E7.rank,
+      iso_of_induction_support (by decide) E7.algebra E7.separable E7.connected E7.mult
+        e7Induction e7Sections e7Sections_left (by decide +kernel) e7_gram⟩
+  · exact ⟨E8.algebra,E8.etale.1.2,E8.etale.2,E8.rank,
+      iso_of_induction_support (by decide) E8.algebra E8.etale.1.2 E8.etale.2 E8.mult
+        e8Induction e8Sections e8Sections_left (by decide +kernel) e8_gram⟩
 
-theorem model_ranks {G : RootedGraph.{u}} (hk : 1 ≤ k) (shape : ∃ p, G.IsADEAt p (k+2))
-    (seven : k ≠ 16 ∨ Fintype.card G.V ≠ 7) (eight : k ≠ 28 ∨ Fintype.card G.V ≠ 8) :
-    Fintype.card G.V=k+1 ∨ (4≤k ∧ Even k ∧ Fintype.card G.V=k/2+2) ∨
-      (k=10 ∧ Fintype.card G.V=6) := by
+theorem model_ranks {G : RootedGraph.{u}} (hk : 1 ≤ k) (shape : ∃ p, G.IsADEAt p (k+2)) :
+    IsModuleRank k (Fintype.card G.V) := by
+  unfold IsModuleRank
   rw [Nat.even_iff]
   rcases RootedGraph.ade_shapes shape (by omega) with
     ⟨r,_⟩|⟨n,h,r⟩|⟨h,r⟩|⟨h,r⟩|⟨h,r⟩

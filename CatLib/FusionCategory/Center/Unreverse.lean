@@ -74,17 +74,21 @@ theorem unreverse_transport (e : C ≌ D) [e.functor.Monoidal] :
   exact (((assoc _ _ _).trans (a.whiskerLeft (functor Cᴹᵒᵖ))).whiskerRight (functor D)).trans
     (opposite_transport (reversedEquivalence e))
 
+/-- Transport of the center by the identity tensor equivalence is
+monoidally isomorphic to the identity. -/
+theorem _root_.CatLib.FusionCenter.mapEquivalence_identity (A : Type*) [Category* A]
+    [MonoidalCategory A] : MonoidallyIsomorphic (mapEquivalence (𝟭 A)) (𝟭 (Center A)) := by
+  refine ⟨mapEquivalenceId, ⟨Center.ext _ _ ?_, fun X Y => Center.ext _ _ ?_⟩⟩
+  · change (𝟙 _ ≫ 𝟙 _) ≫ 𝟙 _ = 𝟙 _
+    simp
+  · change (𝟙 _ ≫ 𝟙 _) ≫ 𝟙 _ = (𝟙 _ ⊗ₘ 𝟙 _) ≫ 𝟙 _
+    simp
+
 theorem unreverse_functor :
     MonoidallyIsomorphic (unreverse C ⋙ functor C) (𝟭 (Center Cᴹᵒᵖ)) := by
-  have t (A : Type _) [Category A] [MonoidalCategory A] : MonoidallyIsomorphic (mapEquivalence (𝟭 A)) (𝟭 (Center A)) := by
-    refine ⟨mapEquivalenceId, ⟨Center.ext _ _ ?_, fun X Y => Center.ext _ _ ?_⟩⟩
-    · change (𝟙 _ ≫ 𝟙 _) ≫ 𝟙 _ = 𝟙 _
-      simp
-    · change (𝟙 _ ≫ 𝟙 _) ≫ 𝟙 _ = (𝟙 _ ⊗ₘ 𝟙 _) ≫ 𝟙 _
-      simp
-  have hi := ((t C).whiskerLeft (unreverse C)).trans (MonoidallyIsomorphic.rightUnitor _)
+  have hi := ((mapEquivalence_identity C).whiskerLeft (unreverse C)).trans (MonoidallyIsomorphic.rightUnitor _)
   exact (hi.symm.whiskerRight (functor C)).trans
-    ((unreverse_transport (CategoryTheory.Equivalence.refl : C ≌ C)).trans (t Cᴹᵒᵖ))
+    ((unreverse_transport (CategoryTheory.Equivalence.refl : C ≌ C)).trans (mapEquivalence_identity Cᴹᵒᵖ))
 
 /-- Reversal commutes with transport of a center along a tensor equivalence. -/
 theorem unreverse_naturality (e : C ≌ D) [e.functor.Monoidal] :

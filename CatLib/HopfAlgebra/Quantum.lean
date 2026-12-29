@@ -6,7 +6,7 @@ Created: 2026-12-13 00:04:11 +08:00
 module
 
 public import CatLib.HopfAlgebra.Quantum.HighestWeight.VermaRadical
-public import CatLib.HopfAlgebra.Quantum.HighestWeight.WeylFiniteType
+public import CatLib.HopfAlgebra.Quantum.HighestWeight.SimpleClasses
 
 public import CatLib.HopfAlgebra.Quantum.HighestWeight.SignTwist
 

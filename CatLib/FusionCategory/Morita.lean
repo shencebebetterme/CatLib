@@ -59,7 +59,8 @@ public import CatLib.FusionCategory.Morita.PicardTensor
 public import CatLib.FusionCategory.Morita.BimoduleEndMultifusion
 public import CatLib.FusionCategory.Morita.BimoduleConjugation
 public import CatLib.FusionCategory.Morita.BimoduleCentralComparison
-public import CatLib.FusionCategory.Morita.BimoduleEnveloping
+public import CatLib.FusionCategory.Morita.CenterFullyFaithful
+public import CatLib.FusionCategory.Finiteness.IndecomposableProduct
 public import CatLib.FusionCategory.RelativeDeligne
 public import CatLib.FusionCategory.SemisimpleRelativeDeligne
 public import CatLib.TensorCategory.Module.RelativeDeligneFunctor

@@ -29,11 +29,9 @@ theorem qFactorial_complement (k n : ℕ) (hn : n ≤ k+1) :
     have reflect : qNumber k (k-n+1) = qNumber k (n+1) := by
       rw [← Racah.bracket_nat, ← Racah.bracket_nat,
         show ((k-n+1 : ℕ) : ℤ) = (k : ℤ)+2-((n+1 : ℕ) : ℤ) by omega, Racah.bracket_reflect]
-    have step (j : ℕ) : qFactorial k (j+1) = qFactorial k j * qNumber k (j+1) := by
-      rw [qFactorial, Finset.prod_range_succ, qFactorial]
     have h := ih (by omega)
-    rw [show k+1-n = k-n+1 by omega, step (k-n), reflect] at h
-    rw [step n, show k+1-(n+1) = k-n by omega, mul_right_comm, mul_assoc]
+    rw [show k+1-n = k-n+1 by omega, qFactorial_step k (k-n), reflect] at h
+    rw [qFactorial_step k n, show k+1-(n+1) = k-n by omega, mul_right_comm, mul_assoc]
     exact h
 
 namespace Racah

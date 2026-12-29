@@ -30,7 +30,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 520000
 set_option maxRecDepth 3400
 
-private theorem inv_crossing {P : Type*} [Category* P] [MonoidalCategory P] {Z A B : P}
+theorem CrossingSquare.inv_comm {P : Type*} [Category* P] [MonoidalCategory P] {Z A B : P}
     {a : Z ⊗ A ≅ A ⊗ Z} {b : Z ⊗ B ≅ B ⊗ Z} {f : A ⟶ B} (e : CrossingSquare a b f) :
     f ▷ Z ≫ b.inv = a.inv ≫ Z ◁ f := by
   rw [← cancel_epi a.hom, Iso.hom_inv_id_assoc, ← Category.assoc, Iso.comp_inv_eq]
@@ -51,11 +51,11 @@ local notation "A" => T.tensor.obj ⋙ curriedActionMop E M
 def exteriorOfCrossing {H : M ⥤ M} (b : RelativeHalfBraiding (A) (mop H)) : ExteriorLineator T H where
   iso P m := ((b.β P).unmop.app m).symm
   left f m := by
-    exact congrArg (fun t => t.unmop.app m) (inv_crossing (a := b.β _) (b := b.β _)
+    exact congrArg (fun t => t.unmop.app m) (CrossingSquare.inv_comm (a := b.β _) (b := b.β _)
       (f := (A).map f) (b.naturality f))
   right P _ _ g := (b.β P).unmop.inv.naturality g
   assoc P Q m := by
-    have e := congrArg (fun t => t.unmop.app m) (inv_crossing (b.cross_μ P Q))
+    have e := congrArg (fun t => t.unmop.app m) (CrossingSquare.inv_comm (b.cross_μ P Q))
     let X := (J).obj P
     let Y := (J).obj Q
     let t := (μIso (J) P Q).hom

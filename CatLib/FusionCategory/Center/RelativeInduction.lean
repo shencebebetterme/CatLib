@@ -140,7 +140,7 @@ FP dimension of the testing fusion subcategory. -/
 theorem fpDim_relativeInductionObj :
     fusionFPDim k (relativeInductionObj k S V).1 = S.fpDim * fusionFPDim k V := by
   change fusionFPDim k (⨁ Subtype.restrict S.mem W) = _
-  rw [← fusionFPCharacter_of, character_sum_objects k, S.fpDim_eq_sum,
+  rw [← fusionFPCharacter_of, character_sum_objects, S.fpDim_eq_sum,
     Finset.sum_subtype _ (by simp : ∀ i, i ∈ Finset.univ.filter S.mem ↔ S.mem i), Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro i _

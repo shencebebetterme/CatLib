@@ -5,6 +5,8 @@ Created: 2026-12-10 00:30:58 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Finiteness.IndecomposableProduct
+public import CatLib.FusionCategory.Morita.CenterFullyFaithful
 public import CatLib.FusionCategory.Morita.RelativeEndExact
 public import CatLib.TensorCategory.Module.ActionEnd.OrbitReconstruction
 
@@ -413,17 +415,158 @@ intertwining both actions, `F(X·m·Y) ≅ X·F(m)·Y`. -/
 #check InvertibleBimoduleClass.regular
 #check FiniteSemisimpleBimoduleCategory.regularRightProduct
 
--- The center actions on a nonzero bimodule category
-#check CatLib.FiniteSemisimpleBimoduleCategory.exists_envelopingDual
-#check CatLib.FiniteSemisimpleBimoduleCategory.centerPair_closed
-#check CatLib.FiniteSemisimpleBimoduleCategory.diagrammaticPair_closed
+/-! ## The center functor on finite bimodule categories
 
--- Relative products and endomorphisms for finite bimodule categories
-#check CatLib.FiniteSemisimpleBimoduleCategory.regular_centerPair
-#check CatLib.FiniteBimoduleCategory.relativeProduct_nonzero
-#check CatLib.FiniteSemisimpleBimoduleCategory.relativeProduct_nonzero
-#check CatLib.FiniteBimoduleCategory.finiteEnd
-#check CatLib.FiniteBimoduleCategory.endTensor_rightExact
+Over an algebraically closed field, the center of a nonzero indecomposable
+finite multitensor category is a finite tensor category. For a finite
+`C`–`D` bimodule `M`, the right exact bimodule endofunctors form a finite
+abelian category. Composition preserves finite colimits separately. The
+central pair is right exact in each variable and conjugation by a bimodule
+equivalence carries it to the corresponding pair. The regular bimodule
+gives the identity pair. -/
+
+#check CentralEnd.finiteAbelian
+#check CentralEnd.isTensorOfIndecomposable
+#check FiniteBimoduleCategory.finiteRightExact
+#check FiniteBimoduleCategory.composition_rightExact
+#check FiniteBimoduleCategory.finiteEnd
+#check FiniteBimoduleCategory.endTensor_rightExact
+#check FiniteBimoduleCategory.centerPair_left
+#check FiniteBimoduleCategory.centerPair_right
+#check FiniteBimoduleCategory.centerPair_braided
+#check FiniteBimoduleCategory.centerPair_compare
+#check FiniteBimoduleCategory.regular_centerPair
+
+/-! ### Composition over the middle center
+
+Let `P` realize the relative product of `M` and `N` over an indecomposable
+finite multitensor category `D`. In a common small universe over an
+algebraically closed field, tensoring endofunctors exhibits `P.endCat` as
+the relative Deligne product of `M.endCat` and `N.endCat` over `Center D`.
+The comparison respects the tensor product and both outer central actions.
+This step works in arbitrary characteristic. -/
+
+#check FiniteBimoduleCategory.relativeProduct
+#check FiniteBimoduleCategory.relativeTensor
+#check FiniteBimoduleCategory.relativeProduct_nonzero
+#check FiniteBimoduleCategory.endTensorComparison
+#check FiniteBimoduleCategory.endTensor_bilinear
+#check FiniteBimoduleCategory.endBalance_app
+#check FiniteBimoduleCategory.endRexBalanced
+#check FiniteBimoduleCategory.endTensorProduct
+#check FiniteBimoduleCategory.endTensorProduct_tensor
+#check FiniteBimoduleCategory.endTensorProduct_compatible
+#check FiniteBimoduleCategory.outerComparison
+#check FiniteBimoduleCategory.outerComparison_monoidal
+#check FiniteBimoduleCategory.outerComparison_crossing
+
+/-! Uniqueness compares a second realization whose tensor product is
+separately right exact, whose balancing respects tensor products and
+whose outer comparison is monoidal and respects half-braidings. In
+characteristic zero, with multifusion outer categories and semisimple
+`P`, every additive endofunctor of the second realization is exact.
+This supplies both exactness conditions on its tensor product. -/
+
+#check RelativeDeligneTensorProduct.compare_over
+#check FiniteBimoduleCategory.endTensorProduct_unique
+#check FiniteBimoduleCategory.endTensorProduct_target_exact
+
+/-! ### Projective generators in the composition proof -/
+
+#check FiniteBimoduleCategory.exists_free_end_generator
+#check FiniteBimoduleCategory.IsFreeEnd.endTensor_projective
+#check FiniteBimoduleCategory.IsFreeEnd.endTensor_separator
+#check RelativeDeligneTensorProduct.projective_middle
+#check RelativeDeligneTensorProduct.pair_separator
+#check RelativeDeligneTensorProduct.middle_rex_detection
+#check RightExactBilinearFunctor.exists_probe
+#check IsRightExactProbe.exists_leftLinear
+
+/-! ## Full faithfulness on bimodule classes
+
+For the Kong–Zheng bijection, let `k` be algebraically closed of
+characteristic zero and let `C` and `D` be indecomposable multifusion
+categories over `k`. Objects and morphisms lie in the same universe
+`v`, independent of the universe of `k`. The hypotheses `hc` and `hd`
+rule out nontrivial monoidal product decompositions. The hypotheses
+`nc` and `nd` say that the two tensor units are nonzero.
+
+The source consists of **nonzero** finite semisimple bimodules up to
+bimodule equivalence. A bimodule can be decomposable. The target consists
+of multifusion categories `X` with a monoidal functor
+`Center C × Center D ⥤ Center X` presenting a Deligne product, braided
+with the left braiding reversed. Closedness requires the tensor product
+formula for Hom spaces on pairs and generation under finite direct sums.
+Equivalence of closed pairs requires a linear tensor equivalence of
+targets and a monoidal isomorphism of the transported central functors,
+including their half-braidings. -/
+
+#check indecomposable_iff_products
+#check FusionCenter.fusion_center_of_indecomposable
+#check FiniteSemisimpleBimoduleCategory.NonzeroRepresentative
+#check FiniteSemisimpleBimoduleCategory.NonzeroClasses
+#check FiniteSemisimpleBimoduleCategory.nonzeroClass_eq_iff
+#check TensorCategory.IsDeligneProduct
+#check TensorCategory.IsDeligneProduct.universal
+#check ClosedCenterPair
+#check ClosedCenterPair.IsEquivalent
+#check ClosedCenterPair.Classes
+#check ClosedCenterPair.classOf_eq_iff
+
+/-! The equivalence
+`centerPairEquiv hc hd nc nd : NonzeroClasses k C D ≃ ClosedCenterPair.Classes k C D`
+sends `M` to its bimodule endofunctors with `F ⊗ G = F ∘ G` and their
+canonical central pair. The inverse sends a closed pair `P` to the
+unique class of bimodules whose closed pair is equivalent to `P`. The
+two computation rules apply directly to representatives. -/
+
+#check FiniteSemisimpleBimoduleCategory.multifusion_oppositeEnd
+#check FiniteSemisimpleBimoduleCategory.centerPair_braided
+#check FiniteSemisimpleBimoduleCategory.centerPair_closed
+#check FiniteSemisimpleBimoduleCategory.closedPair
+#check FiniteSemisimpleBimoduleCategory.closedPair_equivalent_iff
+#check FiniteSemisimpleBimoduleCategory.centerPairMap
+#check FiniteSemisimpleBimoduleCategory.centerPairMap_injective
+#check FiniteSemisimpleBimoduleCategory.centerPairMap_surjective
+#check FiniteSemisimpleBimoduleCategory.centerPairEquiv
+#check FiniteSemisimpleBimoduleCategory.centerPairEquiv_nonzeroClass
+#check FiniteSemisimpleBimoduleCategory.centerPairEquiv_symm_classOf_iff
+
+/-! ### Recognition and realization before passing to classes
+
+A nonzero source bimodule already detects nonzero units on both sides.
+The joint action extends to the enveloping category `C ⊠ Dᴹᵒᵖ`.
+Its central translations recover the two original central actions.
+A compatible equivalence of endofunctor categories therefore recovers
+a module equivalence over the enveloping category. Restricting to the
+two factors preserves the interchange law. Conversely, every closed
+pair is realized by a nonzero semisimple bimodule. -/
+
+#check FiniteSemisimpleBimoduleCategory.units_nonzero
+#check FiniteSemisimpleBimoduleCategory.exists_envelopingPresentation
+#check FiniteSemisimpleBimoduleCategory.exists_envelopingDual
+#check DeligneTensorProduct.isDeligneProduct_envelopingCenter
+#check EnvelopingAction.compare
+#check ActionEnd.algebra_iso_iff
+#check ActionEnd.reconstruct_of_action
+#check EnvelopingAction.recover
+#check LineatorRestriction.bimoduleEquivalence
+#check FiniteSemisimpleBimoduleCategory.equivalent_of_centerPair
+#check FiniteSemisimpleBimoduleCategory.exists_of_centerPair
+
+/-! The regular bimodule realizes the identity. Relative products over
+an indecomposable middle multifusion category preserve semisimplicity
+and nonvanishing. In diagrammatic order `F ⊗ G = G ∘ F`, the right
+braiding is reversed. -/
+
+#check FiniteSemisimpleBimoduleCategory.regular_centerPair
+#check FiniteSemisimpleBimoduleCategory.relativeTensor
+#check FiniteSemisimpleBimoduleCategory.relativeProduct_nonzero
+#check RelativeDeligneTensorProduct.exists_nonzero
+#check FiniteSemisimpleBimoduleCategory.diagrammaticPair_braided
+#check FiniteSemisimpleBimoduleCategory.diagrammaticPair_closed
+
+/-! ## Brauer–Picard and Picard spaces -/
 
 -- The categorical Brauer–Picard group and its multiplication arrows
 #check CatLib.BrauerPicard.centerEquivalence
@@ -431,12 +574,6 @@ intertwining both actions, `F(X·m·Y) ≅ X·F(m)·Y`. -/
 #check CatLib.BrauerPicard.ofProduct_surjective
 #check CatLib.BrauerPicard.reassociation_iff
 #check CatLib.BrauerPicard.unitAut
-
--- The center and exactness for all finite bimodule categories
-#check CatLib.FiniteBimoduleCategory.finiteRightExact
-#check CatLib.FiniteBimoduleCategory.composition_rightExact
-#check CatLib.FiniteBimoduleCategory.centerPair_braided
-#check CatLib.FiniteBimoduleCategory.centerPair_compare
 
 -- The Brauer–Picard classifying space and its homotopy groups
 #check CatLib.BrauerPicard.kanComplex
@@ -446,34 +583,10 @@ intertwining both actions, `F(X·m·Y) ≅ X·F(m)·Y`. -/
 #check CatLib.BrauerPicard.third
 #check CatLib.BrauerPicard.higher
 
--- Tensoring endomorphisms of general finite bimodule categories
-#check CatLib.FiniteBimoduleCategory.endTensorComparison
-#check CatLib.FiniteBimoduleCategory.endTensor_bilinear
-
--- Regular bimodule and the two central actions
-#check CatLib.FiniteBimoduleCategory.regular_centerPair
-
--- Balancing endomorphisms over the middle center
-#check CatLib.FiniteBimoduleCategory.endBalance_app
-#check CatLib.FiniteBimoduleCategory.endRexBalanced
-
 -- Tensor comparisons and diagrams on the cylinder
 #check CatLib.BrauerPicard.Comparison.pull
 #check CatLib.CategoricalGroup.Pentagon.Diagram.equiv
 #check CatLib.CategoricalGroup.Pentagon.Diagram.exists_homotopy_iff
-
--- The outer actions and projective generators of bimodule endofunctors
-#check CatLib.FiniteBimoduleCategory.outerComparison
-#check CatLib.FiniteBimoduleCategory.outerComparison_monoidal
-#check CatLib.FiniteBimoduleCategory.outerComparison_crossing
-#check CatLib.FiniteBimoduleCategory.exists_free_end_generator
-
--- Projective generators and relative products
-#check CatLib.RelativeDeligneTensorProduct.projective_middle
-#check CatLib.RelativeDeligneTensorProduct.pair_separator
-#check CatLib.RelativeDeligneTensorProduct.middle_rex_detection
-#check CatLib.RightExactBilinearFunctor.exists_probe
-#check CatLib.IsRightExactProbe.exists_leftLinear
 
 -- Positive pairings for braided fusion categories
 #check CatLib.PicardModule.positiveProduct
@@ -488,19 +601,3 @@ intertwining both actions, `F(X·m·Y) ≅ X·F(m)·Y`. -/
 #check CatLib.PicardModule.second
 #check CatLib.PicardModule.third
 #check CatLib.PicardModule.higher
-
--- Projective generators for relative products
-#check CatLib.FiniteBimoduleCategory.IsFreeEnd.endTensor_projective
-#check CatLib.FiniteBimoduleCategory.IsFreeEnd.endTensor_separator
-
--- Uniqueness as a monoidal category over the balanced functor
-#check CatLib.RelativeDeligneTensorProduct.compare_over
-
--- Universal property of relative composition
-#check CatLib.FiniteBimoduleCategory.endTensorProduct
-#check CatLib.FiniteBimoduleCategory.endTensorProduct_compatible
-#check CatLib.FiniteBimoduleCategory.endTensorProduct_unique
-
--- Exactness of endofunctors and reconstruction across the central blocks
-#check CatLib.FiniteBimoduleCategory.endTensorProduct_target_exact
-#check CatLib.ActionEnd.algebra_iso_iff

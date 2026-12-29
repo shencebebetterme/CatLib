@@ -6,6 +6,7 @@ Created: 2026-12-27 17:02:00 +08:00
 module
 
 public import CatLib.FusionCategory.Frobenius.DynkinRank
+public import CatLib.FusionCategory.Frobenius.DynkinTransport
 public import CatLib.Models.SlTwo.ExtensionRank
 
 /-! # The ADE restriction on SU(2) extension graphs
@@ -59,17 +60,35 @@ def HasExtensionGraph (hk : 1 ≤ k) (A : SU2 k) [MonObj A] : Prop :=
       Module.finrank ℂ (j.rep ⟶ line k ⟨1,Nat.lt_succ_of_le hk⟩ ⊙ₗ i.rep)
 
 include ht in
-theorem extension_graph (h : IsConnectedEtaleAlgebraObject ℂ A) : HasExtensionGraph hk A := by
-  obtain ⟨G,e,shape,adj⟩ := ade_rightModules hk A h.1.2 h.2
+/-- The vacuum support excludes the forbidden ranks for any labeling of
+an ADE diagram by the simple modules. -/
+theorem extension_diagram_of_shape (h : IsConnectedEtaleAlgebraObject ℂ A)
+    {G : RootedGraph.{u}} (e : SimpleClass (RightModules A) ≃ G.V)
+    (shape : ∃ p, G.IsADEAt p (k+2)) : G.IsExtensionDiagram (k+2) := by
   have card : Nat.card (SimpleClass (RightModules A)) = Fintype.card G.V :=
     (Nat.card_congr e).trans Nat.card_eq_fintype_card
   obtain ⟨s,support,_⟩ := extension_support_rank A h ht
-  refine ⟨G,e,⟨shape,?_,?_⟩,adj⟩
+  refine ⟨shape,?_,?_⟩
   · intro n hn count
     rw [Nat.even_iff]
     rcases support with h|h|h|h <;> omega
   · intro height
     rcases support with h|h|h|h <;> omega
+
+include ht in
+theorem extension_graph (h : IsConnectedEtaleAlgebraObject ℂ A) : HasExtensionGraph hk A := by
+  obtain ⟨G,e,shape,adj⟩ := ade_rightModules hk A h.1.2 h.2
+  exact ⟨G,e,extension_diagram_of_shape A ht h e shape,adj⟩
+
+include ht in
+/-- A presentation by a graph in the lowest universe, with no change
+to the adjacency coefficients. -/
+theorem extension_graph_small (h : IsConnectedEtaleAlgebraObject ℂ A) :
+    ∃ (G : RootedGraph.{0}) (e : SimpleClass (RightModules A) ≃ G.V),
+      G.IsExtensionDiagram (k+2) ∧ ∀ i j, G.adj (e i) (e j) =
+        Module.finrank ℂ (j.rep ⟶ line k ⟨1,Nat.lt_succ_of_le hk⟩ ⊙ₗ i.rep) := by
+  obtain ⟨G,e,shape,adj⟩ := (ade_rightModules hk A h.1.2 h.2).small
+  exact ⟨G,e,extension_diagram_of_shape A ht h e shape,adj⟩
 
 end SlTwo.SU2
 end CatLib

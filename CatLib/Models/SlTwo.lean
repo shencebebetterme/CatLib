@@ -9,9 +9,7 @@ public import CatLib.Models.SlTwo.CombAxis
 public import CatLib.Models.SlTwo.HandleBlocks
 public import CatLib.Models.SlTwo.OddTwistIrreducible
 
-public import CatLib.Models.SlTwo.ExtensionGraphIso
-
-public import CatLib.Models.SlTwo.ExtensionSeries
+public import CatLib.Models.SlTwo.ExtensionClasses
 
 public import CatLib.Models.SlTwo.SU2
 public import CatLib.Models.SlTwo.CategoricalADE
@@ -31,5 +29,6 @@ public import CatLib.Models.SlTwo.Fibonacci
 `CatLib.SlTwo.SU2 k` is the modular tensor category and
 `CatLib.SlTwo.SU2.Hilbert k` is its unitary realization. The low-level
 files also give closed formulas for the semion and Ising examples.
-For a guide to the proofs and numerical conventions see `results.SlTwo`.
+See `results.SlTwo` for numerical conventions and `results.ADEModuleGraphs`
+for the classification of module categories and connected étale algebras.
 -/

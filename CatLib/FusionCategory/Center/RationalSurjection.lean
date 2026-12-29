@@ -8,7 +8,7 @@ module
 public import CatLib.FusionRing.Dimension.CentralAverageRational
 public import CatLib.TensorCategory.Semisimple.GrothendieckRing
 public import CatLib.TensorCategory.ProjectiveActions
-public import CatLib.TensorCategory.Equivariantization.FPDim
+public import CatLib.CategoryTheory.Monoidal.GrothendieckBiproduct
 public import CatLib.FusionCategory.Finiteness.GrothendieckMaps
 public import CatLib.FusionCategory.Center.Induction
 public import CatLib.TensorCategory.Center.Finite

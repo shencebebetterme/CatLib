@@ -63,7 +63,7 @@ omit [IsFusionCategory k (Center C)] [Fintype (SimpleClass (Center C))] in
 theorem fpDim_centralInductionObj (V : C) :
     fusionFPDim k (centralInductionObj k V).1 = fusionGlobalFPDim (C := C) k * fusionFPDim k V := by
   change fusionFPDim k (inductionEnd V) = _
-  rw [← fusionFPCharacter_of, character_induction_over k, fusionGlobalFPDim_numbering k (Equiv.refl (SimpleClass C))]
+  rw [← fusionFPCharacter_of, character_induction_over, fusionGlobalFPDim_numbering k (Equiv.refl (SimpleClass C))]
   simp [fusionFPCharacter_of, fusionFPDim_dual_rep, sq]
 
 omit [Fintype (SimpleClass C)] [Fintype (SimpleClass (Center C))] in

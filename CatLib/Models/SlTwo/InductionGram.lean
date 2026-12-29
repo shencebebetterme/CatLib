@@ -75,6 +75,15 @@ theorem induction_gram [Fintype J] (sep : IsSeparableAlgebraObject A)
     (Linear.homCongr ℂ (Iso.refl (line k i)) ((tensorLeft (line k j)).mapIso e)).finrank_eq]
   exact congrArg (fun n : ℕ => (Module.finrank ℂ (line k a ⟶ A) : ℤ) * n) (multiplicity k j a i)
 
+omit [MonObj A] in
+theorem induction_gram_sum_support {s : Finset ℕ}
+    (sup : ∀ a, Module.finrank ℂ (line k a ⟶ A) = if a.val ∈ s then 1 else 0)
+    (i j : Weight k) :
+    ∑ a : Weight k, (Module.finrank ℂ (line k a ⟶ A) : ℤ) * fusion k j a i =
+      ∑ a ∈ Finset.univ.filter (fun a : Weight k => a.val ∈ s), (fusion k j a i : ℤ) := by
+  rw [Finset.sum_filter]
+  simp only [sup,Nat.cast_ite,Nat.cast_one,Nat.cast_zero,ite_mul,one_mul,zero_mul]
+
 /-- Computing the Gram matrix only needs the support because the
 multiplicities in the vacuum block are at most one. -/
 theorem induction_gram_support [Fintype J] (sep : IsSeparableAlgebraObject A)
@@ -82,7 +91,6 @@ theorem induction_gram_support [Fintype J] (sep : IsSeparableAlgebraObject A)
       if a.val ∈ s then 1 else 0) (i j : Weight k) :
     (inductionMatrix A * (inductionMatrix A)ᵀ) i j =
       ∑ a ∈ Finset.univ.filter (fun a : Weight k => a.val ∈ s), (fusion k j a i : ℤ) := by
-  rw [induction_gram A sep,Finset.sum_filter]
-  simp only [sup,Nat.cast_ite,Nat.cast_one,Nat.cast_zero,ite_mul,one_mul,zero_mul]
+  rw [induction_gram A sep,induction_gram_sum_support A sup]
 
 end CatLib.SlTwo.SU2

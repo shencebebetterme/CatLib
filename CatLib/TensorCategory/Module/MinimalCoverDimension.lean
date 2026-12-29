@@ -8,7 +8,7 @@ module
 public import CatLib.CategoryTheory.FiniteBiproduct
 public import CatLib.CategoryTheory.Abelian.ProjectiveCoverSums
 public import CatLib.TensorCategory.Distinguished.Dimension
-public import CatLib.TensorCategory.Equivariantization.FPDim
+public import CatLib.CategoryTheory.Monoidal.GrothendieckBiproduct
 
 /-! # Minimizing the dimension of a projective cover
 

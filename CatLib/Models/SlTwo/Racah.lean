@@ -37,9 +37,13 @@ def qFactorial (k n : ℕ) : ℝ := ∏ j ∈ Finset.range n, qNumber k (j+1)
 theorem qNumber_succ (k : ℕ) (a : Weight k) : qNumber k (a.val + 1) = qdim k a := by
   simp [qNumber, qdim_eq_div_sin]
 
+theorem qFactorial_step (k n : ℕ) :
+    qFactorial k (n+1) = qFactorial k n * qNumber k (n+1) := by
+  rw [qFactorial, Finset.prod_range_succ, qFactorial]
+
 theorem qFactorial_succ (k : ℕ) (a : Weight k) :
     qFactorial k (a.val + 1) = qFactorial k a.val * qdim k a := by
-  rw [qFactorial, Finset.prod_range_succ, qNumber_succ, qFactorial]
+  rw [qFactorial_step,qNumber_succ]
 
 theorem qFactorial_pos (k n : ℕ) (hn : n ≤ k+1) : 0 < qFactorial k n := by
   apply Finset.prod_pos

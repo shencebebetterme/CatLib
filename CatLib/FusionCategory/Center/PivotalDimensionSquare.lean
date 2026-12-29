@@ -101,7 +101,7 @@ theorem pivotal_center_dimension_square (p : PivotalStructure C)
     simp_rw [pivotalDimension_centerPivotal, adjoint_multiplicity k adj] at ex
     refine ex.symm.trans ?_
     change pivotalDimension k p (inductionEnd i.rep) = _
-    simpa only [pivotalCharacterOver_of] using character_induction_over k (pivotalCharacterOver k p) i.rep
+    simpa only [pivotalCharacterOver_of] using character_induction_over (pivotalCharacterOver k p) i.rep
   rw [categoricalDimOfIso_eq_pivotal_sum k (centerPivotal p), categoricalDimOfIso_eq_pivotal_sum k p]
   simp_rw [pivotalDimension_centerPivotal]
   change (∑ b : SimpleClass (Center C), d (F.obj b.rep) * d ((F.obj b.rep)ᘁ : C)) = D^2

@@ -22,16 +22,12 @@ noncomputable section
 namespace CatLib.SlTwo
 namespace Racah
 
-private theorem fac_step (k n : ℕ) :
-    qFactorial k (n+1) = qFactorial k n * qNumber k (n+1) := by
-  simp only [qFactorial, Finset.prod_range_succ]
-
 private theorem fac_pred (k n : ℕ) (hn : 0 < n) :
     qFactorial k n = qFactorial k (n-1) * qNumber k n := by
-  simpa only [Nat.sub_add_cancel hn] using fac_step k (n-1)
+  simpa only [Nat.sub_add_cancel hn] using qFactorial_step k (n-1)
 
 private theorem fac_one (k : ℕ) : qFactorial k 1 = 1 := by
-  simpa using fac_step k 0
+  simpa using qFactorial_step k 0
 
 private theorem delta_one (k n : ℕ) (hn : n < k) :
     deltaSq k (n+1) 1 n = (qNumber k (n+1) * qNumber k (n+2))⁻¹ := by
@@ -39,7 +35,7 @@ private theorem delta_one (k n : ℕ) (hn : n < k) :
   unfold deltaSq
   simp only [show (n+1+1+n)/2 = n+1 by omega, Nat.sub_self, Nat.add_sub_cancel,
     Nat.add_sub_cancel_left, qFactorial_zero, fac_one, one_mul, mul_one]
-  rw [fac_step k (n+1), fac_step k n]
+  rw [qFactorial_step k (n+1), qFactorial_step k n]
   field_simp
 
 /-- A triangle incident to the fundamental edge removes the intermediate
@@ -138,7 +134,7 @@ theorem entry_one_up_down {k a b d x y p s t r : ℕ}
       (by omega) (by omega) (by omega) (by omega),
       face (n := p) (s := s-1) (t := t) (r := r-1)
         (by omega) (by omega) (by omega) (by omega),
-      fac_pred k s hs, fac_step k p]
+      fac_pred k s hs, qFactorial_step k p]
     have hfp := qFactorial_pos k p (by omega)
     have hqp := qNumber_pos k (p+1) (by omega) (by omega)
     field_simp
@@ -164,7 +160,7 @@ theorem entry_one_down_up {k a b d x y p s t r : ℕ}
       (by omega) (by omega) (by omega) (by omega),
       face (n := p+1) (s := s) (t := t-1) (r := r)
         (by omega) (by omega) (by omega) (by omega),
-      fac_pred k s hs, fac_step k p]
+      fac_pred k s hs, qFactorial_step k p]
     have hfp := qFactorial_pos k p (by omega)
     have hqp := qNumber_pos k (p+1) (by omega) (by omega)
     field_simp

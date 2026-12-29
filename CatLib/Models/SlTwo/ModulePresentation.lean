@@ -24,6 +24,20 @@ open scoped Classical MonoidalLeftAction
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1100000
 
+theorem RightModules.moduleActionMatrix_regular_column (k : Type*) [Field k] [IsAlgClosed k]
+    {C : Type*} [Category* C] [FusionCategory k C]
+    (A : C) [MonObj A] (sep : IsSeparableAlgebraObject A) [Simple (RightModules.regular A)]
+    (X : C) (i : SimpleClass (RightModules A)) :
+    moduleActionMatrix k X i (SimpleClass.of (RightModules.regular A)) =
+      (Module.finrank k ((rightModuleMonad A).free.obj X ⟶ i.rep) : ℤ) := by
+  let m := SimpleClass.of (RightModules.regular A)
+  let t : m.rep ≅ RightModules.regular A := SimpleClass.repOfIso _
+  let F := (rightModuleMonad A).free
+  change (Module.finrank k (i.rep ⟶ X ⊙ₗ m.rep) : ℤ) = _
+  erw [(Linear.homCongr k (Iso.refl i.rep) ((actionLeft (RightModules A) X).mapIso t)).finrank_eq]
+  let := RightModules.finiteAbelian_of_separable k A sep
+  exact congrArg Nat.cast ((RightModules.semisimple_of_fusion k sep (F.obj X)).finrank_simple_swap k i)
+
 theorem RightModules.moduleActionMatrix_regular (k : Type*) [Field k] [IsAlgClosed k]
     {C : Type*} [Category* C] [FusionCategory k C]
     (A : C) [MonObj A] (sep : IsSeparableAlgebraObject A) [Simple (RightModules.regular A)]
@@ -32,12 +46,7 @@ theorem RightModules.moduleActionMatrix_regular (k : Type*) [Field k] [IsAlgClos
       (Module.finrank k (X ⟶ A) : ℤ) := by
   let m := SimpleClass.of (RightModules.regular A)
   let t : m.rep ≅ RightModules.regular A := SimpleClass.repOfIso _
-  let F := (rightModuleMonad A).free
-  change (Module.finrank k (m.rep ⟶ X ⊙ₗ m.rep) : ℤ) = _
-  erw [(Linear.homCongr k (Iso.refl m.rep) ((actionLeft (RightModules A) X).mapIso t)).finrank_eq]
-  change (Module.finrank k (m.rep ⟶ F.obj X) : ℤ) = _
-  let := RightModules.finiteAbelian_of_separable k A sep
-  rw [(RightModules.semisimple_of_fusion k sep (F.obj X)).finrank_simple_swap k m,
+  rw [RightModules.moduleActionMatrix_regular_column k A sep,
     (Linear.homCongr k (Iso.refl _) t).finrank_eq]
   exact congrArg Nat.cast (LinearAdjunction.homEquiv k
     (RightModules.freeAdjunction A) X (RightModules.regular A)).finrank_eq.symm

@@ -7,6 +7,7 @@ module
 
 public import CatLib.Models.SlTwo.InductionGram
 public import CatLib.Models.SlTwo.E6Induction
+public import CatLib.Models.SlTwo.E7Induction
 public import CatLib.Models.SlTwo.E8Induction
 public import CatLib.Models.SlTwo.ForkInduction
 
@@ -44,33 +45,69 @@ theorem rank_vacuum (A : SU2 k) [MonObj A] (sep : IsSeparableAlgebraObject A)
   have h := IntegralGram.card (inductionMatrix A) (1 : Matrix (Weight k) (Weight k) ℤ) 1 (by simpa using g) (by simp) (inductionMatrix_dom A)
   exact h.trans (Weight_card k)
 
-theorem rank_e6 (A : SU2 10) [MonObj A] (sep : IsSeparableAlgebraObject A)
-    (sup : ∀ a, Module.finrank ℂ (line 10 a ⟶ A) = if a.val ∈ ({0,6} : Finset ℕ) then 1 else 0) :
-    Nat.card (SimpleClass (RightModules A)) = 6 := by
+/-- A split integral Gram factor computes the number of simple modules
+from the support of a multiplicity-free algebra. -/
+theorem rank_of_gram (A : SU2 k) [MonObj A] (sep : IsSeparableAlgebraObject A)
+    {s : Finset ℕ} (sup : ∀ a, Module.finrank ℂ (line k a ⟶ A) =
+      if a.val ∈ s then 1 else 0) {r : ℕ}
+    (H : Matrix (Weight k) (Fin r) ℤ) (L : Matrix (Fin r) (Weight k) ℤ) (left : L * H = 1)
+    (gram : ∀ i j, (H * Hᵀ) i j =
+      ∑ a ∈ Finset.univ.filter (fun a : Weight k => a.val ∈ s), (fusion k j a i : ℤ)) :
+    Nat.card (SimpleClass (RightModules A)) = r := by
   let := RightModules.finiteAbelian_of_separable ℂ A sep
   let := SimpleClass.fintype ℂ (RightModules A)
-  have g : inductionMatrix A * (inductionMatrix A)ᵀ = e6Induction * e6Inductionᵀ := by
-    ext i j
-    rw [induction_gram_support A sep sup]
-    have e : Finset.univ.filter (fun a : Weight 10 => a.val ∈ ({0,6} : Finset ℕ)) = {0,6} := by
-      ext a; simp only [Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_insert,Finset.mem_singleton,Fin.ext_iff,Fin.val_zero]; rfl
-    rw [e,Finset.sum_insert (by decide),Finset.sum_singleton,e6Induction_gram]
-  rw [Nat.card_eq_fintype_card,IntegralGram.card (inductionMatrix A) e6Induction e6Sections
-    g e6Sections_left (inductionMatrix_dom A),Fintype.card_fin]
+  have g : inductionMatrix A * (inductionMatrix A)ᵀ = H * Hᵀ :=
+    Matrix.ext fun i j => (induction_gram_support A sep sup i j).trans (gram i j).symm
+  rw [Nat.card_eq_fintype_card,IntegralGram.card (inductionMatrix A) H L g left
+    (inductionMatrix_dom A),Fintype.card_fin]
+
+theorem e6_gram (i j : Weight 10) :
+    (e6Induction * e6Inductionᵀ) i j =
+      ∑ a ∈ Finset.univ.filter (fun a : Weight 10 => a.val ∈ ({0,6} : Finset ℕ)),
+        (fusion 10 j a i : ℤ) := by
+  have e : Finset.univ.filter (fun a : Weight 10 => a.val ∈ ({0,6} : Finset ℕ)) = {0,6} := by
+    ext a
+    simp only [Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_insert,
+      Finset.mem_singleton,Fin.ext_iff,Fin.val_zero]
+    rfl
+  rw [e6Induction_gram,e,Finset.sum_insert (by decide),Finset.sum_singleton]
+
+theorem rank_e6 (A : SU2 10) [MonObj A] (sep : IsSeparableAlgebraObject A)
+    (sup : ∀ a, Module.finrank ℂ (line 10 a ⟶ A) = if a.val ∈ ({0,6} : Finset ℕ) then 1 else 0) :
+    Nat.card (SimpleClass (RightModules A)) = 6 :=
+  rank_of_gram A sep sup e6Induction e6Sections e6Sections_left e6_gram
+
+theorem e7_gram (i j : Weight 16) :
+    (e7Induction * e7Inductionᵀ) i j =
+      ∑ a ∈ Finset.univ.filter (fun a : Weight 16 => a.val ∈ ({0,8,16} : Finset ℕ)),
+        (fusion 16 j a i : ℤ) := by
+  have e : Finset.univ.filter (fun a : Weight 16 => a.val ∈ ({0,8,16} : Finset ℕ)) = {0,8,16} := by
+    ext a
+    simp only [Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_insert,
+      Finset.mem_singleton,Fin.ext_iff,Fin.val_zero]
+    rfl
+  rw [e7Induction_gram,e,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]
+
+theorem rank_e7 (A : SU2 16) [MonObj A] (sep : IsSeparableAlgebraObject A)
+    (sup : ∀ a, Module.finrank ℂ (line 16 a ⟶ A) = if a.val ∈ ({0,8,16} : Finset ℕ) then 1 else 0) :
+    Nat.card (SimpleClass (RightModules A)) = 7 :=
+  rank_of_gram A sep sup e7Induction e7Sections e7Sections_left e7_gram
+
+theorem e8_gram (i j : Weight 28) :
+    (e8Induction * e8Inductionᵀ) i j =
+      ∑ a ∈ Finset.univ.filter (fun a : Weight 28 => a.val ∈ ({0,10,18,28} : Finset ℕ)),
+        (fusion 28 j a i : ℤ) := by
+  have e : Finset.univ.filter (fun a : Weight 28 => a.val ∈ ({0,10,18,28} : Finset ℕ)) = {0,10,18,28} := by
+    ext a
+    simp only [Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_insert,
+      Finset.mem_singleton,Fin.ext_iff,Fin.val_zero]
+    rfl
+  rw [e8Induction_gram,e,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]
 
 theorem rank_e8 (A : SU2 28) [MonObj A] (sep : IsSeparableAlgebraObject A)
     (sup : ∀ a, Module.finrank ℂ (line 28 a ⟶ A) = if a.val ∈ ({0,10,18,28} : Finset ℕ) then 1 else 0) :
-    Nat.card (SimpleClass (RightModules A)) = 8 := by
-  let := RightModules.finiteAbelian_of_separable ℂ A sep
-  let := SimpleClass.fintype ℂ (RightModules A)
-  have g : inductionMatrix A * (inductionMatrix A)ᵀ = e8Induction * e8Inductionᵀ := by
-    ext i j
-    rw [induction_gram_support A sep sup]
-    have e : Finset.univ.filter (fun a : Weight 28 => a.val ∈ ({0,10,18,28} : Finset ℕ)) = {0,10,18,28} := by
-      ext a; simp only [Finset.mem_filter,Finset.mem_univ,true_and,Finset.mem_insert,Finset.mem_singleton,Fin.ext_iff,Fin.val_zero]; rfl
-    rw [e,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton,e8Induction_gram]
-  rw [Nat.card_eq_fintype_card,IntegralGram.card (inductionMatrix A) e8Induction e8Sections
-    g e8Sections_left (inductionMatrix_dom A),Fintype.card_fin]
+    Nat.card (SimpleClass (RightModules A)) = 8 :=
+  rank_of_gram A sep sup e8Induction e8Sections e8Sections_left e8_gram
 
 theorem rank_fork (hk : 0 < k) (even : Even k)
     (A : SU2 k) [MonObj A] (sep : IsSeparableAlgebraObject A)

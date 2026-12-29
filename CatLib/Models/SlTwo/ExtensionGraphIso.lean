@@ -5,7 +5,7 @@ Created: 2026-12-27 17:27:41 +08:00
 -/
 module
 
-public import CatLib.Models.SlTwo.ExtensionClassification
+public import CatLib.Models.SlTwo.ExtensionSeries
 public import CatLib.Models.SlTwo.ModuleClassification
 public import CatLib.FusionCategory.Morita.CommutativeAlgebras
 public import CatLib.TensorCategory.Module.RestrictionDominant
@@ -38,6 +38,7 @@ theorem RightModules.actionMatrices_of_iso (k : Type*) [Field k]
     T.moduleActionMatrix_map k⟩
 
 namespace SlTwo.SU2
+universe u v
 variable {k : ℕ} {A B : Mon (SU2 k)}
 
 theorem mon_iso_of_module_rank (ha : IsConnectedEtaleAlgebraObject ℂ A.X)
@@ -63,7 +64,7 @@ theorem mon_iso_of_module_rank (ha : IsConnectedEtaleAlgebraObject ℂ A.X)
 the choice of root nor a choice of representatives is part of the test. -/
 theorem mon_iso_iff_graph_iso (ha : IsConnectedEtaleAlgebraObject ℂ A.X)
     (hb : IsConnectedEtaleAlgebraObject ℂ B.X)
-    {G H : RootedGraph} (a : SimpleClass (RightModules A.X) ≃ G.V)
+    {G : RootedGraph.{u}} {H : RootedGraph.{v}} (a : SimpleClass (RightModules A.X) ≃ G.V)
     (b : SimpleClass (RightModules B.X) ≃ H.V) (X : SU2 k)
     (ga : ∀ i j, G.adj (a i) (a j) = Module.finrank ℂ (j.rep ⟶ X ⊙ₗ i.rep))
     (gb : ∀ i j, H.adj (b i) (b j) = Module.finrank ℂ (j.rep ⟶ X ⊙ₗ i.rep)) :

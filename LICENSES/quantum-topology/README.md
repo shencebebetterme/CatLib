@@ -889,14 +889,20 @@ identify every category and test the classification in independent object and mo
   compares these descriptions with the obstruction and torsor results.
 * R1133 includes the [existence criterion for a prescribed lift](../../CatLib/FusionCategory/Grading/MarkedObstruction.lean)
   over a nondegenerate base and [equivalence of presented lifts](../../CatLib/FusionCategory/Grading/LiftedModels.lean).
-  The universal fourth-class pullback formula and the transfer of the third-cohomology torsor
-  to crossed extension classes remain open here.
+  On each nonempty fiber the [third-cohomology torsor](../../CatLib/FusionCategory/Grading/LiftedTorsor.lean)
+  acts on equivalence classes preserving the neutral marking and the lift comparison.
+  [Normalized cocycle twists](../../CatLib/FusionCategory/Grading/LiftedTwist.lean)
+  compute the translation between any two extensions.
 * For R964 the [balanced product of endofunctors](../../CatLib/TwoCategory/Modules/Relative/EndUniversal.lean)
   has a [unique compatible monoidal comparison](../../CatLib/TwoCategory/Modules/Relative/EndUniqueness.lean).
   [Target exactness](../../CatLib/FusionCategory/Morita/RelativeEndExact.lean) follows from the module hypotheses.
   R965 includes [reconstruction of exact modules by their full centers](../../CatLib/TensorCategory/Module/ActionEnd/OrbitReconstruction.lean).
-  Turning every equivalence of closed center pairs into a comparison of enveloping actions
-  and realizing every closed center bimodule remain open here.
+  Recovering the [enveloping action](../../CatLib/FusionCategory/Morita/EnvelopingRecovery.lean)
+  from a closed center pair detects bimodule equivalences.
+  [Realization of every closed pair](../../CatLib/FusionCategory/Morita/BimoduleRealization.lean)
+  gives the [bijection on nonzero bimodule classes](../../CatLib/FusionCategory/Morita/CenterFullyFaithful.lean).
+  The [product criterion](../../CatLib/FusionCategory/Finiteness/IndecomposableProduct.lean)
+  identifies the two formulations of indecomposability.
 
 ## Other comparisons within CatLib
 
@@ -910,7 +916,10 @@ identify every category and test the classification in independent object and mo
   [complete reducibility](../../CatLib/HopfAlgebra/Quantum/CompleteReducibility.lean),
   [classification by dominant weights](../../CatLib/HopfAlgebra/Quantum/HighestWeight/Classification.lean)
   and the [Weyl character identity](../../CatLib/HopfAlgebra/Quantum/HighestWeight/WeylFiniteType.lean).
-  The joint tensor decomposition and character multiplication statement in R130 remains open here.
+  In R130 the [tensor decomposition and character identity](../../CatLib/HopfAlgebra/Quantum/HighestWeight/SimpleTensor.lean)
+  use one list of dominant weights. The [representation ring](../../CatLib/HopfAlgebra/Quantum/HighestWeight/RepresentationRing.lean)
+  is the Weyl-invariant ring. The coefficients count the
+  [simple summands](../../CatLib/HopfAlgebra/Quantum/HighestWeight/SimpleClasses.lean).
 * R338 includes the [Temperley–Lieb comparison](../../CatLib/TemperleyLieb/SlTwoRealization.lean)
   and the [level-two quotient](../../CatLib/TemperleyLieb/VerlindeTwo.lean).
   Identification with the quantum tilting quotient at general level remains open here.
@@ -922,4 +931,9 @@ identify every category and test the classification in independent object and mo
   Geometric identification with general skein spaces and mapping cylinders remains open here.
 * R1015–1016 compare [module categories and ADE graphs](../../CatLib/Models/SlTwo/ModuleClassification.lean)
   and [connected étale algebras and their action graphs](../../CatLib/Models/SlTwo/ExtensionGraphIso.lean).
-  Uniqueness includes E₈. Existence for the E₇ and E₈ module categories and the E₈ algebra remains open here.
+  The [E₇ algebra](../../CatLib/Models/SlTwo/E7Extension.lean) at level 16
+  and the [connected étale E₈ algebra](../../CatLib/Models/SlTwo/E8Extension.lean)
+  at level 28 realize the two exceptional module categories.
+  [Module equivalence classes](../../CatLib/Models/SlTwo/ModuleClasses.lean)
+  and [algebra isomorphism classes](../../CatLib/Models/SlTwo/ExtensionClasses.lean)
+  are classified by their allowed ranks in CatLib’s complex SU(2) model.

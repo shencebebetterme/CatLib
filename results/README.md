@@ -51,9 +51,9 @@ them in a single proof.
 | --- | --- |
 | [Algebra objects and modules](AlgebraObjectsAndModules.lean) | Internal Homs, module actions and reconstruction from a separator |
 | [Anyon condensation](AnyonCondensation.lean) | Local modules, their dimension and the Lagrangian criterion |
-| [Categorical Morita theory](CategoricalMoritaTheory.lean) | Dual categories, invertible bimodules and equivalence of centers |
+| [Categorical Morita theory](CategoricalMoritaTheory.lean) | Dual categories, invertible bimodules and the bijection between nonzero bimodules and closed center pairs |
 | [Categorical symmetry](CategoricalSymmetry.lean) | Group actions, Tannakian reconstruction, de-equivariantization and gauging |
-| [Fusion extensions](FusionExtensions.lean) | Picard groupoid equivalence, graded extensions and obstructions |
+| [Fusion extensions](FusionExtensions.lean) | Picard groupoids, graded extensions, obstructions and the H³ torsor at a fixed lift |
 | [Witt group](Witt.lean) | Centers, condensation and the unique completely anisotropic representative |
 | [Super-Witt group](SuperWitt.lean) | Base change to super vector spaces and minimal extensions |
 
@@ -75,6 +75,7 @@ them in a single proof.
 | [Concrete fusion categories](ConcreteFusionCategories.lean) | Fibonacci, Ising and even E₆ models with explicit tensor rules |
 | [Tambara–Yamagami categories](TambaraYamagami.lean) | Construction, classification and tensor equivalence |
 | [Quantum sl₂ and SU(2)ₖ](SlTwo.lean) | Generic Clebsch–Gordan rules, the level-two quotient and unitary models at every level |
+| [ADE module graphs](ADEModuleGraphs.lean) | Existence and uniqueness of SU(2) module categories and connected étale algebras, including the exceptional levels |
 | [WZW categories](WZW.lean) | All simple Lie types, alcove labels, quantum dimensions and fusion multiplicities |
 | [Pointed and group-theoretical categories](PointedAndGroupTheoretical.lean) | Graded spaces, twisted doubles, module categories and their centers |
 | [Low-rank fusion rings](LowRankFusionRings.lean) | Rank-two and rank-three classifications, rank-four criteria and restrictions in ranks five and six |
@@ -88,7 +89,7 @@ See the [coverage guide](../docs/papers/GrothendieckRings.md) for the build comm
 | Subject | What to look for |
 | --- | --- |
 | [Braid groups](BraidGroups.lean) | Artin action, word problem, Garside and band normal forms, linearity and the Markov trace |
-| [Hopf algebras and quantum groups](HopfAndQuantumGroups.lean) | Finite duals, twists, quasi-Hopf algebras and universal R-matrices |
+| [Hopf algebras and quantum groups](HopfAndQuantumGroups.lean) | Finite duals, twists, universal R-matrices and the generic type-one representation ring |
 | [Reconstruction](Reconstruction.lean) | Fiber functors, coends, weak and quasi-Hopf reconstruction, Nichols–Zoeller and Larson–Radford |
 | [Lie and representation theory](LieAndRepresentationTheory.lean) | Lie groups, highest weights, Weyl characters and compact group representations |
 | [Conformal blocks and modular functors](ConformalBlocksAndModularFunctors.lean) | Coinvariants, sewing, torus relations and surgery normalizations |
