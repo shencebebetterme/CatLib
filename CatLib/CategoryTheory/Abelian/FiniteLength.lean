@@ -87,3 +87,16 @@ theorem of_faithful_exact (k : Type*) [Field k] {B : Type*} [Category* B]
         (s S.X₁) (s S.X₂) (s S.X₃)) |>.trans (Multiset.card_add _ _)
 
 end CatLib.HasFiniteLength
+
+namespace CatLib
+open CategoryTheory Limits
+
+/-- The first assertion of EGNO 1.10.1 holds with any locally finite target. -/
+theorem LocallyFinite.of_faithful_exact (k : Type*) [Field k] {C D : Type*}
+    [Category* C] [Category* D] [Abelian C] [Abelian D] [Linear k C] [Linear k D]
+    [LocallyFinite k D] (F : C ⥤ D) [F.Additive] [F.Linear k] [F.Faithful]
+    [PreservesFiniteLimits F] [PreservesFiniteColimits F] : LocallyFinite k C where
+  hom_finite _ _ := FiniteDimensional.of_injective (F.mapLinearMap k) F.map_injective
+  finite_length := HasFiniteLength.of_faithful_exact k F
+
+end CatLib

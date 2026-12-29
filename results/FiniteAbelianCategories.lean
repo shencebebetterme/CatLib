@@ -34,6 +34,11 @@ index both composition factors and the direct summands of semisimple objects.
 #check CatLib.LocallyFinite
 #check CatLib.FiniteAbelianCategory
 
+-- Faithful exact linear functors reflect local finiteness. A linear equivalence
+-- also transports finite abelianness via a projective separator.
+#check CatLib.LocallyFinite.of_faithful_exact
+#check CatLib.FiniteAbelianCategory.ofLinearEquivalence
+
 -- For locally finite `C`, a projective separator characterizes finiteness.
 -- The free algebra on such a separator works for a right-exact linear monad `T`.
 #check CatLib.FiniteAbelianCategory.exists_projective_separator

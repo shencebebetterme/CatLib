@@ -7,7 +7,7 @@ module
 
 public import CatLib.Models.GradedVec.Monoidal
 public import CatLib.Models.GradedVec.Line
-import Mathlib.CategoryTheory.Conj
+public import CatLib.CategoryTheory.Linear.EndAlgebraEquivalence
 
 /-! # Convolution of homogeneous lines
 
@@ -23,19 +23,6 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CategoryTheory.GradedObject.Monoidal
 
 namespace CatLib
-
-/-- If every endomorphism of `X` is a unique scalar, the same holds for an
-isomorphic object `Y`. Conjugation by `e` preserves scalar multiples of the identity. -/
-theorem bijective_algebraMap_end_of_iso {k : Type*} [Field k] {C : Type*} [Category* C] [Preadditive C] [Linear k C]
-    {X Y : C} (e : X ≅ Y) (h : Function.Bijective (algebraMap k (End X))) :
-    Function.Bijective (algebraMap k (End Y)) := by
-  have natural : ⇑(algebraMap k (End Y)) = e.conj ∘ algebraMap k (End X) := by
-    funext a
-    apply End.ext
-    change a • 𝟙 _ = e.inv ≫ (a • 𝟙 _) ≫ e.hom
-    simp
-  rw [natural]
-  exact e.conj.bijective.comp h
 
 namespace GradedVec
 

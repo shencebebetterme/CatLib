@@ -77,14 +77,6 @@ end UnitAction
 
 namespace Summand
 
-/-- A basis permutation which intertwines the operators gives a source isomorphism. -/
-def permIso (X Y : Summand G) (e : Y.I ≃ X.I)
-    (h : DividedIntertwines Y.act X.act ((1 : Matrix X.I X.I k).submatrix e id)) : X ≅ Y where
-  hom := ⟨_,h⟩
-  inv := ⟨_,h.reindex_inverse⟩
-  hom_inv_id := Subtype.ext (DividedIntertwines.reindex_inv_hom e)
-  inv_hom_id := Subtype.ext (DividedIntertwines.reindex_hom_inv e)
-
 /-- The reassociation matrix in the category of arbitrary summands. -/
 def tensorAssoc (X Y Z : Summand G) :
     tensorObj (tensorObj X Y) Z ≅ tensorObj X (tensorObj Y Z) :=

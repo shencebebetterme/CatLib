@@ -8,6 +8,7 @@ module
 public import CatLib.TensorCategory.Equivariantization.Adjunction
 public import CatLib.CategoryTheory.Abelian.ProjectiveGeneratorCriterion
 public import CatLib.CategoryTheory.Abelian.FiniteLength
+public import CatLib.CategoryTheory.Linear.EndAlgebraEquivalence
 public import CatLib.CategoryTheory.LinearAdjunction
 
 /-! # Finite abelian equivariantizations
@@ -25,6 +26,14 @@ open CategoryTheory Limits CategoricalGroupAction
 
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
+
+/-- For any group, the faithful exact forgetful functor detects finite length
+and embeds each equivariant Hom space into a finite-dimensional space. -/
+theorem locallyFiniteOfAction (k G C : Type*) [Field k] [Group G] [Category* C]
+    [CategoricalGroupAction G C] [Abelian C] [Linear k C] [LocallyFinite k C]
+    [∀ g : G, (act C g).Linear k] :
+    LocallyFinite k (EquivariantObject G C) :=
+  LocallyFinite.of_faithful_exact k (forget G C)
 
 variable {G C : Type*} [Group G] [Category* C] [CategoricalGroupAction G C] [Abelian C]
 
@@ -65,10 +74,8 @@ end Induction
 variable (k : Type*) [Field k] [Linear k C] [∀ g : G, (act C g).Linear k]
 
 /-- Finite length and Hom-finiteness are detected by the exact faithful functor `U`. -/
-instance locallyFinite [FiniteAbelianCategory k C] : LocallyFinite k (EquivariantObject G C) where
-  hom_finite _ _ := FiniteDimensional.of_injective ((forget G C).mapLinearMap k)
-    (forget G C).map_injective
-  finite_length := HasFiniteLength.of_faithful_exact k (forget G C)
+instance locallyFinite [FiniteAbelianCategory k C] : LocallyFinite k (EquivariantObject G C) :=
+  locallyFiniteOfAction k G C
 
 /-- Induction takes a projective separator `P` of `C` to one of `Cᴳ`. -/
 instance finiteAbelian [Finite G] [FiniteAbelianCategory k C] :
@@ -82,15 +89,7 @@ instance finiteAbelian [Finite G] [FiniteAbelianCategory k C] :
 equivariant endomorphisms of `X` are scalars. -/
 theorem scalarEnd (X : EquivariantObject G C)
     (h : Function.Bijective (algebraMap k (End X.obj))) :
-    Function.Bijective (algebraMap k (End X)) := by
-  have scalar (r : k) : ((algebraMap k (End X) r).asHom).hom =
-      (algebraMap k (End X.obj) r).asHom := rfl
-  constructor
-  · intro r s hrs
-    apply h.injective
-    exact End.ext (by simpa only [scalar] using congrArg (fun z : End X => z.asHom.hom) hrs)
-  · intro f
-    obtain ⟨r, hr⟩ := h.surjective (End.of f.asHom.hom)
-    exact ⟨r, End.ext (Hom.ext ((scalar r).trans (congrArg End.asHom hr)))⟩
+    Function.Bijective (algebraMap k (End X)) :=
+  bijective_algebraMap_end_of_faithful (forget G C) X h
 
 end CatLib.EquivariantObject

@@ -7,7 +7,7 @@ module
 
 public import CatLib.TensorCategory.Basic
 public import Mathlib.CategoryTheory.Monoidal.Functor
-import CatLib.Models.GradedVec.LineTensor
+public import CatLib.CategoryTheory.Linear.EndAlgebraEquivalence
 
 /-! # Faithful tensor functors reflect the fusion condition -/
 
@@ -16,21 +16,22 @@ namespace CatLib
 open CategoryTheory MonoidalCategory
 variable {k C D : Type*} [Field k] [Category* C] [Category* D]
 
-/-- Reflection of scalar endomorphisms only needs faithfulness. -/
-theorem bijective_algebraMap_end_of_faithful [Preadditive C] [Preadditive D]
-    [Linear k C] [Linear k D] (F : C ⥤ D) [F.Linear k] [F.Faithful] (X : C)
-    (h : Function.Bijective (algebraMap k (End (F.obj X)))) :
-    Function.Bijective (algebraMap k (End X)) := by
-  have scalar (a : k) : F.map (algebraMap k (End X) a).asHom =
-      (algebraMap k (End (F.obj X)) a).asHom := by
-    change F.map (a • 𝟙 _) = a • 𝟙 _
-    rw [F.map_smul, F.map_id]
-  constructor
-  · intro a b e
-    exact h.injective (End.ext ((scalar a).symm.trans (e ▸ scalar b)))
-  · intro f
-    obtain ⟨a, e⟩ := h.surjective (End.of (F.map f.asHom))
-    exact ⟨a, End.ext (F.map_injective ((scalar a).trans (congrArg End.asHom e)))⟩
+/-- A faithful linear tensor functor reflects the scalar condition on the unit. -/
+theorem unit_scalars_of_faithful [Preadditive C] [Preadditive D] [Linear k C] [Linear k D]
+    [MonoidalCategory C] [MonoidalCategory D] (F : C ⥤ D) [F.Linear k] [F.Monoidal] [F.Faithful]
+    (h : Function.Bijective (algebraMap k (End (𝟙_ D)))) :
+    Function.Bijective (algebraMap k (End (𝟙_ C))) :=
+  bijective_algebraMap_end_of_faithful F _
+    (bijective_algebraMap_end_of_iso (Functor.Monoidal.εIso F) h)
+
+/-- A linear tensor equivalence pulls scalar unit endomorphisms back from
+any tensor category, without semisimplicity on the target. -/
+theorem unit_scalars_of_equivalence (k : Type*) [Field k]
+    {C D : Type*} [Category* C] [Category* D] [Preadditive C] [Linear k C] [MonoidalCategory C]
+    [Abelian D] [Linear k D] [MonoidalCategory D] [RigidCategory D] [MonoidalPreadditive D]
+    [IsTensorCategory k D] (e : C ≌ D) [e.functor.Linear k] [e.functor.Monoidal] :
+    Function.Bijective (algebraMap k (End (𝟙_ C))) :=
+  unit_scalars_of_faithful e.functor (IsTensorCategory.unit_scalars (k := k) (C := D))
 
 /-- A multifusion category admitting a faithful linear tensor functor to
 a category with scalar unit endomorphisms is fusion. -/
@@ -39,7 +40,6 @@ theorem isFusion_of_faithful [MultifusionCategory k C]
     [F.Linear k] [F.Monoidal] [F.Faithful]
     (h : Function.Bijective (algebraMap k (End (𝟙_ D)))) : IsFusionCategory k C :=
   { (inferInstance : IsMultifusionCategory k C) with
-    unit_scalars := bijective_algebraMap_end_of_faithful F _
-      (bijective_algebraMap_end_of_iso (Functor.Monoidal.εIso F) h) }
+    unit_scalars := unit_scalars_of_faithful F h }
 
 end CatLib

@@ -8,7 +8,7 @@ import CatLib.FusionCategory.Deligne.Small
 
 /-! # Linear transport and Deligne products in independent universes -/
 
-open CategoryTheory CatLib
+open CategoryTheory MonoidalCategory CatLib
 open scoped CatLib.LinearTransport
 
 universe v w
@@ -21,6 +21,24 @@ example : Linear k (Monoidal.Transported e) := inferInstance
 example : (Monoidal.equivalenceTransported e).functor.Linear k := inferInstance
 example : (Monoidal.equivalenceTransported e).inverse.Linear k := inferInstance
 end
+
+section
+variable (k : Type w) [Field k] {C D : Type*} [Category* C] [Category* D]
+    [Preadditive C] [Linear k C] [MonoidalCategory C]
+
+-- Pulling back scalars does not require semisimplicity.
+example [TensorCategory k D] (e : C ≌ D) [e.functor.Linear k] [e.functor.Monoidal] :
+    Function.Bijective (algebraMap k (End (𝟙_ C))) :=
+  unit_scalars_of_equivalence k e
+
+-- A choice of duals on the source survives transport definitionally.
+example [r : RigidCategory C] [FusionCategory k D] (e : C ≌ D)
+    [e.functor.Additive] [e.functor.Linear k] [e.functor.Monoidal] :
+    (FusionCategory.ofEquivalenceWithRigid k e).rigid = r := rfl
+end
+
+#print axioms CatLib.unit_scalars_of_equivalence
+#print axioms CatLib.FusionCategory.ofEquivalenceWithRigid
 
 example (k : Type w) [Field k] [IsAlgClosed k] (C D : Type v) [Category.{v} C] [Category.{v} D]
     [MultifusionCategory k C] [MultifusionCategory k D] :

@@ -44,25 +44,6 @@ structure SchurGenerators (k I H : Type*) [Field k] [Category* H] [Preadditive H
   generate (X : H) : ∃ (n : ℕ) (a : Fin n → I) (p : ∀ t, X ⟶ obj (a t))
     (q : ∀ t, obj (a t) ⟶ X), ∑ t, p t ≫ q t = 𝟙 X
 
-/-- A linear fully faithful functor preserves and reflects the condition
-`End(X) = k` via the canonical scalar homomorphism. -/
-theorem bijective_algebraMap_end_map_iff (k : Type*) [Field k]
-    {H C : Type*} [Category* H] [Category* C] [Preadditive H] [Preadditive C] [Linear k H] [Linear k C]
-    (J : H ⥤ C) [J.Linear k] (ff : J.FullyFaithful) (X : H) :
-    Function.Bijective (algebraMap k (End (J.obj X))) ↔ Function.Bijective (algebraMap k (End X)) := by
-  let F : End X → End (J.obj X) := fun f => End.of (J.map f.asHom)
-  have b : Function.Bijective F := by
-    constructor
-    · exact fun f g h => End.ext (ff.map_injective (congrArg End.asHom h))
-    · exact fun f => ⟨End.of (ff.preimage f.asHom), End.ext (ff.map_preimage _)⟩
-  have e : ⇑(algebraMap k (End (J.obj X))) = F ∘ algebraMap k (End X) := by
-    funext a
-    apply End.ext
-    change a • 𝟙 _ = J.map (a • 𝟙 _)
-    rw [J.map_smul, J.map_id]
-  rw [e]
-  exact b.of_comp_iff' _
-
 /-- Identify the representative of the inverse image of a simple class
 using a specified isomorphism in the target of an equivalence. -/
 def SimpleClass.inverseRepIso {A B : Type*} [Category* A] [Category* B]

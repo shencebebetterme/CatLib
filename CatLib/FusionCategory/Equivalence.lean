@@ -6,7 +6,8 @@ Created: 2026-12-08 08:24:32 +08:00
 module
 
 public import CatLib.CategoryTheory.Abelian.SimpleEquivalence
-public import CatLib.TensorCategory.Basic
+public import CatLib.TensorCategory.Semisimple.Faithful
+import CatLib.CategoryTheory.Abelian.FiniteLength
 public import CatLib.TensorCategory.Semisimple.FusionConstructors
 public import CatLib.CategoryTheory.Abelian.SemisimpleLength
 public import Mathlib.CategoryTheory.Abelian.Transfer
@@ -65,10 +66,7 @@ theorem IsMultifusionCategory.ofMonoidalEquivalence
   have ss := isFiniteSemisimple_of_equivalence f (IsMultifusionCategory.semisimple (k := k) (C := D))
   let : Finite (SimpleClass D) := FiniteAbelianCategory.finite_simples (k := k)
   let : Finite (SimpleClass A) := Finite.of_equiv (SimpleClass D) (SimpleClass.equivOfEquivalence f).symm
-  let : LocallyFinite k A :=
-    { hom_finite := fun X Y => FiniteDimensional.of_injective
-        (f.functor.mapLinearMap k) f.functor.map_injective
-      finite_length := fun X => (ss X).hasFiniteLength }
+  let : LocallyFinite k A := LocallyFinite.of_faithful_exact k f.functor
   let : MonoidalLinear k A := MonoidalLinear.ofFaithful k f.functor
   let : IsMultitensorCategory k A := {}
   exact IsMultifusionCategory.ofSemisimple k A ss
@@ -87,31 +85,6 @@ end Multifusion
 
 variable [IsFusionCategory k D]
 
-include e in
-omit [e.functor.Additive] in
-/-- A linear tensor equivalence identifies the scalar actions on the tensor units. -/
-theorem unit_scalars_of_equivalence :
-    Function.Bijective (algebraMap k (End (𝟙_ C))) := by
-  let F := e.functor
-  let u := Functor.Monoidal.εIso F
-  let T (a : End (𝟙_ C)) : End (𝟙_ D) := .of (u.hom ≫ F.map a.asHom ≫ u.inv)
-  have inj : Function.Injective T := by
-    intro f g h
-    apply End.ext
-    exact F.map_injective ((cancel_mono u.inv).mp ((cancel_epi u.hom).mp (congrArg End.asHom h)))
-  have scalar (r : k) : T (algebraMap k _ r) = algebraMap k _ r := by
-    apply End.ext
-    change u.hom ≫ F.map (r • 𝟙 _) ≫ u.inv = r • 𝟙 _
-    simp [Linear.comp_smul, Linear.smul_comp]
-  have bij := IsTensorCategory.unit_scalars (k := k) (C := D)
-  constructor
-  · intro r s h
-    apply bij.injective
-    exact (scalar r).symm.trans ((congrArg T h).trans (scalar s))
-  · intro f
-    obtain ⟨r, hr⟩ := bij.surjective (T f)
-    exact ⟨r, inj ((scalar r).trans hr)⟩
-
 /-- Pull back the fusion laws to a category with its given abelian
 and rigid structures. This avoids replacing any of the chosen instances
 when the equivalence comes from an induced or transported category. -/
@@ -123,14 +96,20 @@ theorem IsFusionCategory.ofMonoidalEquivalence
   exact { IsMultifusionCategory.ofMonoidalEquivalence k f with
     unit_scalars := unit_scalars_of_equivalence k f }
 
-/-- A complex-linear or field-linear strong monoidal equivalence pulls a fusion
-structure back to the given tensor product on its source. -/
-@[instance_reducible] def FusionCategory.ofMonoidalEquivalence : FusionCategory k C := by
+/-- Transfer a fusion structure keeping both the chosen tensor product
+and the chosen duals. The equivalence supplies the abelian structure. -/
+@[instance_reducible] def FusionCategory.ofEquivalenceWithRigid [RigidCategory C] :
+    FusionCategory k C := by
   letI : HasFiniteProducts C := ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence e.functor⟩
   letI := abelianOfEquivalence e.functor
-  letI := rigidCategoryOfEquivalence e.toAdjunction
   letI := monoidalPreadditive_of_faithful e.functor
   letI := IsFusionCategory.ofMonoidalEquivalence k e
   exact FusionCategory.ofExisting k C
+
+/-- A linear strong monoidal equivalence pulls a fusion structure back to
+the given tensor product on its source. -/
+@[instance_reducible] def FusionCategory.ofMonoidalEquivalence : FusionCategory k C := by
+  letI := rigidCategoryOfEquivalence e.toAdjunction
+  exact FusionCategory.ofEquivalenceWithRigid k e
 
 end CatLib

@@ -4,6 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 public import CatLib.TensorCategory.Recognition
+import CatLib.TensorCategory.Semisimple.Faithful
 /-
 Multitensor, tensor, multifusion and fusion categories are invariant under tensor
 equivalence.
@@ -70,33 +71,8 @@ theorem bijective_algebraMap_end_unit_of_equivalence (e : C ≌ D) [e.functor.Mo
     [e.functor.Additive] [e.functor.Linear k]
     (h : Function.Bijective (algebraMap k (End (𝟙_ C)))) :
     Function.Bijective (algebraMap k (End (𝟙_ D))) := by
-  let ε : 𝟙_ D ≅ e.functor.obj (𝟙_ C) := Functor.Monoidal.εIso e.functor
-  have hφ : Function.Bijective
-      (fun g : End (𝟙_ C) => (End.of (ε.hom ≫ e.functor.map g.asHom ≫ ε.inv) : End (𝟙_ D))) := by
-    constructor
-    · intro g g' hgg
-      apply End.ext
-      apply e.functor.map_injective
-      have h1 : ε.hom ≫ e.functor.map g.asHom ≫ ε.inv = ε.hom ≫ e.functor.map g'.asHom ≫ ε.inv := congrArg End.asHom hgg
-      rwa [cancel_epi, cancel_mono] at h1
-    · intro f
-      obtain ⟨g, hg⟩ := e.functor.map_surjective (ε.inv ≫ f.asHom ≫ ε.hom)
-      refine ⟨End.of g, End.ext ?_⟩
-      change ε.hom ≫ e.functor.map g ≫ ε.inv = f.asHom
-      rw [hg]
-      simp
-  have hcomp : (algebraMap k (End (𝟙_ D)) : k → End (𝟙_ D)) =
-      (fun g : End (𝟙_ C) => (End.of (ε.hom ≫ e.functor.map g.asHom ≫ ε.inv) : End (𝟙_ D))) ∘
-        algebraMap k (End (𝟙_ C)) := by
-    funext a
-    apply End.ext
-    change (algebraMap k (End (𝟙_ D)) a).asHom =
-      ε.hom ≫ e.functor.map (algebraMap k (End (𝟙_ C)) a).asHom ≫ ε.inv
-    rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one, End.smul_asHom, End.smul_asHom, End.one_asHom, End.one_asHom,
-      Functor.map_smul, CategoryTheory.Functor.map_id, Linear.smul_comp, Linear.comp_smul,
-      Category.id_comp, ε.hom_inv_id]
-  rw [hcomp]
-  exact hφ.comp h
+  let := e.inverseMonoidal
+  exact unit_scalars_of_faithful e.inverse h
 
 /-- A category equivalent to a multitensor category by a linear monoidal functor is a
 multitensor category. -/

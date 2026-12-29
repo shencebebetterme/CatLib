@@ -30,6 +30,10 @@ theorem E8.unique (A : Mon (SU2 28)) (h : IsConnectedEtaleAlgebraObject ℂ A.X)
     Nonempty (A ≅ E8.algebra) :=
   mon_iso_of_module_rank h E8.etale (r.trans E8.rank.symm)
 
+/-- Ranks of the A, even D, E₆ and E₈ extension diagrams at level `k`. -/
+abbrev IsExtensionRank (k r : ℕ) : Prop :=
+  r = k+1 ∨ (4 ≤ k ∧ 4 ∣ k ∧ r = k/2+2) ∨ (k = 10 ∧ r = 6) ∨ (k = 28 ∧ r = 8)
+
 /-- A representative and uniqueness up to algebra isomorphism for every
 allowed pair of level and rank. -/
 theorem extension_classification (k r : ℕ) :
@@ -37,7 +41,8 @@ theorem extension_classification (k r : ℕ) :
       Nat.card (SimpleClass (RightModules A.X)) = r ∧
       ∀ B : Mon (SU2 k), IsConnectedEtaleAlgebraObject ℂ B.X →
         Nat.card (SimpleClass (RightModules B.X)) = r → Nonempty (B ≅ A)) ↔
-       r=k+1 ∨ (4≤k ∧ 4 ∣ k ∧ r=k/2+2) ∨ (k=10 ∧ r=6) ∨ (k=28 ∧ r=8) := by
+    IsExtensionRank k r := by
+  unfold IsExtensionRank
   constructor
   · rintro ⟨A,h,rank,_⟩
     obtain ⟨s,hs,_⟩ := extension_support_rank A.X h ((standard_positive k).twist_eq_id h)

@@ -35,14 +35,6 @@ section Finiteness
 variable (k G C : Type*) [Field k] [Group G] [Category* C] [CategoricalGroupAction G C]
     [Abelian C] [Linear k C] [LocallyFinite k C]
 
-/-- For any group, the faithful exact forgetful functor detects finite length
-and embeds each equivariant Hom space into a finite-dimensional space. -/
-theorem locallyFiniteOfAction [∀ g : G, (act C g).Linear k] :
-    LocallyFinite k (EquivariantObject G C) where
-  hom_finite _ _ := FiniteDimensional.of_injective ((forget G C).mapLinearMap k)
-    (forget G C).map_injective
-  finite_length := HasFiniteLength.of_faithful_exact k (forget G C)
-
 variable [Finite G]
 
 include k in

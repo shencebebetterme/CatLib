@@ -59,6 +59,18 @@ theorem reindex_inverse (h : DividedIntertwines B A ((1 : Matrix I I k).submatri
 
 end DividedIntertwines
 
+namespace Generators.Summand
+
+/-- A basis permutation which intertwines the operators gives a source isomorphism. -/
+def permIso (X Y : Summand G) (e : Y.I ≃ X.I)
+    (h : DividedIntertwines Y.act X.act ((1 : Matrix X.I X.I k).submatrix e id)) : X ≅ Y where
+  hom := ⟨_,h⟩
+  inv := ⟨_,h.reindex_inverse⟩
+  hom_inv_id := Subtype.ext (DividedIntertwines.reindex_inv_hom e)
+  inv_hom_id := Subtype.ext (DividedIntertwines.reindex_hom_inv e)
+
+end Generators.Summand
+
 namespace Generators.Word
 
 /-- A tensor-word presentation after changing the basis indices. -/
@@ -82,11 +94,8 @@ def reindex (w : Word G A) (B : DividedOperators k J) (e : J ≃ I)
 /-- The reindexed word is isomorphic to the original word. -/
 def reindexIso (w : Word G A) (B : DividedOperators k J) (e : J ≃ I)
     (h : DividedIntertwines B A ((1 : Matrix I I k).submatrix e _root_.id)) :
-    Summand.ofWord G w ≅ w.reindex B e h where
-  hom := ⟨_,h⟩
-  inv := ⟨_,h.reindex_inverse⟩
-  hom_inv_id := Subtype.ext (DividedIntertwines.reindex_inv_hom e)
-  inv_hom_id := Subtype.ext (DividedIntertwines.reindex_hom_inv e)
+    Summand.ofWord G w ≅ w.reindex B e h :=
+  Summand.permIso _ _ e h
 
 end Generators.Word
 

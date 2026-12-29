@@ -25,14 +25,6 @@ open CategoryTheory Limits Opposite Module
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency false
 
-/-- The first assertion of EGNO 1.10.1 holds with any locally finite target. -/
-theorem LocallyFinite.of_faithful_exact (k : Type*) [Field k] {C D : Type*}
-    [Category* C] [Category* D] [Abelian C] [Abelian D] [Linear k C] [Linear k D]
-    [LocallyFinite k D] (F : C ⥤ D) [F.Additive] [F.Linear k] [F.Faithful]
-    [PreservesFiniteLimits F] [PreservesFiniteColimits F] : LocallyFinite k C where
-  hom_finite _ _ := FiniteDimensional.of_injective (F.mapLinearMap k) F.map_injective
-  finite_length := HasFiniteLength.of_faithful_exact k F
-
 namespace MatrixCoefficient
 
 universe u

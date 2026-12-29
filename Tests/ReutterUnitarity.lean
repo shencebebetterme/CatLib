@@ -127,8 +127,8 @@ open CatLib CatLib.Unitary
 #print axioms EquivalenceGroupoid.all_equivalences
 
 -- R731–735. The acting, source and target hom universes may differ.
-#print axioms replace_equivalence
-#print axioms unique_over
+#print axioms Unitary.replace_equivalence
+#print axioms Unitary.unique_over
 #print axioms replace_braided
 #print axioms replace_braided_equivalence
 #print axioms AdmitsCStarNorm.toCStarCategory
@@ -140,6 +140,7 @@ open CatLib CatLib.Unitary
 #print axioms MultiplierGauge.exists_unitary_gauge_iff
 #print axioms CatLib.TensorCategory.VecG.unitarizable_iff
 #print axioms CatLib.TensorCategory.VecG.lattice_obstruction
+#print axioms CatLib.TensorCategory.VecG.infinite_simpleClass
 
 section
 open CategoryTheory MonoidalCategory Modules

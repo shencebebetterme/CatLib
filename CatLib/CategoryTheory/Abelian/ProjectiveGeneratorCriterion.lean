@@ -132,9 +132,7 @@ image of a projective separator of `B` generates `A`. -/
 theorem FiniteAbelianCategory.ofLinearEquivalence (e : A ≌ B) [e.functor.Linear k] :
     FiniteAbelianCategory k A := by
   let : e.functor.Additive := Functor.additive_of_preserves_binary_products _
-  let : LocallyFinite k A := {
-    hom_finite := fun X Y => FiniteDimensional.of_injective (e.functor.mapLinearMap k) e.functor.map_injective
-    finite_length := HasFiniteLength.of_faithful_exact k e.functor }
+  let : LocallyFinite k A := LocallyFinite.of_faithful_exact k e.functor
   obtain ⟨P,proj,gen⟩ := FiniteAbelianCategory.exists_projective_separator (C := B) k
   let : Projective (e.inverse.obj P) := e.symm.toAdjunction.map_projective P proj
   exact FiniteAbelianCategory.ofProjectiveSeparator k (e.inverse.obj P) (gen.leftAdjoint_obj e.symm.toAdjunction)

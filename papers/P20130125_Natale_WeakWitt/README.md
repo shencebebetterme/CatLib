@@ -1,6 +1,6 @@
 # On weakly group-theoretical non-degenerate braided fusion categories
 
-Sonia Natale · [arXiv:1301.6078v1](https://arxiv.org/abs/1301.6078v1) · [Lean reader](Main.lean) · [Axiom checks](../../Tests/NataleWeakWitt.lean)
+Sonia Natale · [arXiv:1301.6078v1](https://arxiv.org/abs/1301.6078v1) · [Lean reader](Main.lean) · [Axiom checks](../../Tests/NataleWeakWitt.lean) · [Super Witt checks](../../Tests/SuperWittHom.lean)
 
 ## Witt classes
 

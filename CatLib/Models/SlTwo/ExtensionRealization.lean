@@ -32,9 +32,8 @@ theorem extension_realization {k : ℕ} (hk : 1 ≤ k) {G : RootedGraph.{u}}
         Module.finrank ℂ (j.rep ⟶ line k ⟨1,Nat.lt_succ_of_le hk⟩ ⊙ₗ i.rep)) ∧
       ∀ B : Mon (SU2 k), IsConnectedEtaleAlgebraObject ℂ B.X →
         Nat.card (SimpleClass (RightModules B.X)) = Fintype.card G.V → Nonempty (B ≅ A) := by
-  have rank : Fintype.card G.V=k+1 ∨
-      (4≤k ∧ 4 ∣ k ∧ Fintype.card G.V=k/2+2) ∨
-      (k=10 ∧ Fintype.card G.V=6) ∨ (k=28 ∧ Fintype.card G.V=8) := by
+  have rank : IsExtensionRank k (Fintype.card G.V) := by
+    unfold IsExtensionRank
     rcases RootedGraph.ade_shapes shape.shape (by omega) with
       ⟨r,_⟩|⟨n,h,r⟩|⟨h,r⟩|⟨h,r⟩|⟨h,r⟩
     · omega

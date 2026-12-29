@@ -197,6 +197,21 @@ and [quantum sl₂ reader](../results/SlTwo.lean).
 * [`LinearTransport`](../CatLib/CategoryTheory/Linear/MonoidalTransport.lean)
   provides scoped additive and linear instances on transported monoidal categories
   and on both functors of the equivalence.
+* [Fusion category transport](../CatLib/FusionCategory/Equivalence.lean)
+  lets you keep the given abelian structure and duals, keep just the duals,
+  or pull both back. In particular `FusionCategory.ofEquivalenceWithRigid`
+  preserves the chosen duals by definitional equality, as checked in the
+  [transport tests](../Tests/MultifusionTransport.lean).
+  [Local finiteness](../CatLib/CategoryTheory/Abelian/FiniteLength.lean) pulls
+  back along faithful exact linear functors. For
+  [scalar endomorphisms](../CatLib/CategoryTheory/Linear/EndAlgebraEquivalence.lean)
+  a faithful linear functor suffices.
+* [`ObjectPresentation`](../CatLib/FusionCategory/ObjectPresentation.lean)
+  adds labels to objects and forgets them on morphisms. Labels on tensor
+  products and duals can depend on the input labels. Evaluation gives a strict
+  tensor equivalence and computes pivotal traces. Both
+  [sum frames](../CatLib/FusionCategory/Frobenius/PresentedWords.lean) and
+  [marked words](../CatLib/FusionCategory/Frobenius/TargetTags.lean) use this construction.
 * [`ClassifiedBy`](../CatLib/Classification/Invariant.lean) separates realization
   of the allowed labels from recognition of the equivalence relation.
   Use [`ofEquiv` or `ofLabels`](../CatLib/Classification/InvariantEquivalence.lean)

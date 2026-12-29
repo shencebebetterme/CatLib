@@ -24,10 +24,6 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 variable {k : ℕ}
 
-/-- The four alternatives in `extension_classification`. -/
-abbrev IsExtensionRank (k r : ℕ) : Prop :=
-  r = k+1 ∨ (4 ≤ k ∧ 4 ∣ k ∧ r = k/2+2) ∨ (k = 10 ∧ r = 6) ∨ (k = 28 ∧ r = 8)
-
 theorem mon_iso_iff_module_rank {A B : Mon (SU2 k)}
     (ha : IsConnectedEtaleAlgebraObject ℂ A.X) (hb : IsConnectedEtaleAlgebraObject ℂ B.X) :
     Nonempty (A ≅ B) ↔

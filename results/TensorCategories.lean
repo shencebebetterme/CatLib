@@ -11,7 +11,9 @@ public import CatLib.TensorCategory.Distinguished.QuadrupleDual
 public import CatLib.CategoryTheory.Monoidal.InvertibleClasses
 public import CatLib.CategoryTheory.Monoidal.MonoidalStrictification
 public import CatLib.CategoryTheory.Monoidal.UnitUniqueness
+public import CatLib.FusionCategory.ObjectPresentation
 public import CatLib.FusionCategory.Pointed.Basic
+public import CatLib.TensorCategory.Resize
 public import CatLib.TensorCategory.Basic
 public import CatLib.TensorCategory.FiniteTensor
 public import CatLib.TensorCategory.Exactness.ProjectiveTensorPairing
@@ -47,6 +49,28 @@ laws for structures already in scope.
 #check CatLib.IsFusionCategory
 #check CatLib.FusionCategory.ofExisting
 #check CatLib.FusionCategory.ofSemisimple
+
+/-! ## Transport along tensor equivalences
+
+Use the law-level constructors with an existing abelian and rigid structure.
+If only the duals have been chosen, the equivalence supplies the abelian structure.
+With no choice of duals it supplies those as well.
+-/
+#check CatLib.unit_scalars_of_faithful
+#check CatLib.unit_scalars_of_equivalence
+#check CatLib.IsMultifusionCategory.ofMonoidalEquivalence
+#check CatLib.IsFusionCategory.ofMonoidalEquivalence
+#check CatLib.FusionCategory.ofEquivalenceWithRigid
+#check CatLib.FusionCategory.ofMonoidalEquivalence
+#check CatLib.FiniteTensorCategory.ofMonoidalEquivalence
+#check CatLib.FiniteTensorCategory.model
+
+-- Objects with extra labels can retain the labels under tensor products
+-- and duals. Evaluation is a strict tensor equivalence preserving traces.
+#check CatLib.ObjectPresentation
+#check CatLib.ObjectPresentation.equivalence
+#check CatLib.ObjectPresentation.eval_tensor
+#check CatLib.ObjectPresentation.trace
 
 /-! ## Coherence, exactness and duality -/
 

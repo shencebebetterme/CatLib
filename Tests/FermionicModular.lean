@@ -5,6 +5,9 @@ Created: 2026-12-19 00:35:44 +08:00
 -/
 module
 
+import CatLib.FusionCategory.ModularExtension.Minimal.UnitaryCount
+import CatLib.FusionCategory.ModularExtension.Minimal.SVecGroup
+import CatLib.FusionCategory.ModularExtension.Minimal.Kinds
 import CatLib.FusionCategory.Fermionic.Duality
 import CatLib.FusionCategory.Fermionic.Fiber
 import CatLib.FusionCategory.Fermionic.Torsor
@@ -329,6 +332,7 @@ example {B : SuperWitt.Model ℂ} {X Y : Witt.Model ℂ}
     Fermionic.RibbonEquivalent X Y ↔ Witt.classOf X = Witt.classOf Y :=
   x.ribbon_iff_class y
 
+#print axioms Fermionic.Extends.ribbon_iff_class
 #print axioms Fermionic.ribbon_sixteen
 #print axioms Fermionic.UnitaryExtends.exhausts
 
@@ -358,8 +362,25 @@ example (x y : Classes B) :
     (∃ n : ZMod 8, n +ᵥ x = y) ↔ (forget y -ᵥ forget x : ZMod 16).val % 2 = 0 :=
   orbit_iff x y
 
+#print axioms Fermionic.Zest.Marked.zest
+#print axioms Fermionic.Zest.Marked.zest_cls
+#print axioms Fermionic.Zest.Marked.invariant_iterate
+#print axioms Fermionic.Zest.Marked.eight_distinct
+#print axioms Fermionic.Zest.Marked.Shift.comp
+#print axioms Fermionic.Zest.Marked.Shift.trivial
+#print axioms Fermionic.Zest.Marked.two_shift
+#print axioms Fermionic.Zest.Marked.four_iterates
+#print axioms Fermionic.Zest.Marked.periodic
+#print axioms Fermionic.Zest.Marked.action
+#print axioms Fermionic.Zest.Marked.generator
+#print axioms Fermionic.Zest.Marked.free
 #print axioms Fermionic.Zest.Marked.classesEquiv
+#print axioms Fermionic.Zest.Marked.card
+#print axioms Fermionic.Zest.Marked.charge_shift_iff
 #print axioms Fermionic.Zest.Marked.invariant_injective
+#print axioms Fermionic.Zest.Marked.forget_zest
+#print axioms Fermionic.Zest.Marked.forget_action
+#print axioms Fermionic.Zest.Marked.even_injective
 #print axioms Fermionic.Zest.Marked.orbit_iff
 end
 
@@ -418,3 +439,13 @@ example [CStarCategory B.C] [UnitaryMonoidalCategory B.C]
   (UnitaryClosure.glueEquiv M.cls).bijective.existsUnique Z.cls
 
 end
+
+-- Minimal extension classes and their cyclic and Ising labels.
+#print axioms CatLib.TensorCategory.MinimalExtension.cyclicEquiv
+#print axioms CatLib.TensorCategory.MinimalExtension.kindEquiv
+#print axioms CatLib.TensorCategory.MinimalExtension.mk_eq_kindEquiv_inl_iff
+#print axioms CatLib.TensorCategory.MinimalExtension.mk_eq_kindEquiv_inr_iff
+#print axioms CatLib.TensorCategory.MinimalExtension.card_kinds
+#print axioms CatLib.TensorCategory.Mext.equivMinimal
+#print axioms CatLib.TensorCategory.card_mext_eq_sixteen_of_isSlightlyDegenerate
+#print axioms CatLib.TensorCategory.card_mext_eq_sixteen

@@ -6,6 +6,9 @@ Each link below opens a Lean file organized by mathematical question. Hover over
 after `#check` to see the statement with all its hypotheses. Use **Go to Definition** to
 read the proof. To use it in your own file, import the module containing the declaration.
 
+The [tensor category comparison guide](../docs/TensorCategoryComparisons.md) records
+the hypotheses behind the ADE, center, extension, character ring and tilting results.
+
 For example, [low-rank fusion rings](LowRankFusionRings.lean) lists both the sharp dimension
 bound and the multiplicity criterion. The [rank-three example](../Tests/Readme.lean) combines
 them in a single proof.
@@ -17,7 +20,7 @@ them in a single proof.
 | Subject | What to look for |
 | --- | --- |
 | [Finite abelian categories](FiniteAbelianCategories.lean) | Simple objects, projective generators and semisimple reconstruction |
-| [Tensor and fusion categories](TensorCategories.lean) | The hypotheses of `FusionCategory k C`, rigidity and finite tensor structure |
+| [Tensor and fusion categories](TensorCategories.lean) | Fusion axioms, rigidity, finite tensor structure and transport along equivalences |
 | [Deligne tensor products](DeligneTensorProduct.lean) | Universal properties and constructions of external products |
 | [Pivotal and ribbon structures](PivotalAndRibbon.lean) | Left and right traces, twists and sphericality in categories and bicategories |
 | [Unitary categories](UnitaryCategories.lean) | Dagger structures, standard duality solutions and positivity |
