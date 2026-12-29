@@ -34,6 +34,16 @@ theorem corrected_sq : ((-printed : ℂˣ) : ℂ) * ((-printed : ℂˣ) : ℂ) =
   rw [Units.val_neg,neg_mul_neg]
   exact Complex.I_mul_I
 
+instance : Gluing (IsFermion (C := C)) where
+  weight := -printed
+  square h := h.square
+  ne_unit h := h.ne_unit
+  neutral {f} hf := by
+    apply ScalarMonodromy.one_iff.mpr
+    change (β_ f f).hom ≫ (β_ f f).hom = _
+    simp [hf.crossing]
+  crossing hf := by rw [corrected_sq,neg_one_smul,hf.crossing]
+
 theorem phase_relation : (phase : ℂ) * phase = -((-printed : ℂˣ) : ℂ) := by
   rw [phase_sq,Units.val_neg,neg_neg]
   rfl

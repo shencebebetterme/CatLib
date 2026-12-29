@@ -19,6 +19,16 @@ example (m : Model) : Nat.card (SimpleClass m.realization.C) = 4 ∧
 example : Nat.card (FusionModel.RuleClasses 4) = 15 :=
   FusionModel.small_rule_counts.2.2
 
+example : Nat.card (Quotient (BraidedRankModel.ruleSetoid.{1,0} 4)) = 8 :=
+  BraidedRankModel.small_rule_counts.2.2
+
+example : Nat.card (Quotient (BraidedRankModel.ruleSetoid.{0,1} 3)) = 4 :=
+  BraidedRankModel.small_rule_counts.2.1
+
+example (m : RankThree.Model) :
+    Nonempty (FusionTable.BraidedRealization.{1,0} ℂ (RankThree.table_laws m)) ↔ m ≠ .evenE6 :=
+  RankThree.braided_realization_iff m
+
 example : (FusionModel.rankCounts 4).2 = (57,101) :=
   braided_ribbon_counts
 
@@ -27,3 +37,4 @@ example : (FusionModel.rankCounts 4).2 = (57,101) :=
 #print axioms CatLib.FusionModel.small_rule_counts
 #print axioms CatLib.RankFour.braided_ribbon_counts
 #print axioms CatLib.LowRankModular.rule_count
+#print axioms CatLib.BraidedRankModel.small_rule_counts

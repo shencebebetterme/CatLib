@@ -94,7 +94,9 @@ private theorem root_cases (m : Model) (z : ℂ) (h : aeval z (polynomial m)=0) 
     · obtain ⟨b,hb,eq⟩ := ih root
       exact ⟨b,List.mem_cons_of_mem _ hb,eq⟩
 
-private theorem principal_conjugate (m : Model) {z w : ℂ}
+/-- The roots of the principal factor form a single orbit under automorphisms
+of the complex field. -/
+theorem principal_conjugate (m : Model) {z w : ℂ}
     (hz : aeval z (principal m)=0) (hw : aeval w (principal m)=0) :
     ∃ σ : ℂ ≃ₐ[ℚ] ℂ, σ z=w := by
   have mon := principal_monic m
@@ -107,6 +109,26 @@ private theorem principal_conjugate (m : Model) {z w : ℂ}
   have min : principal m=minpoly ℤ z :=
     Polynomial.map_injective (algebraMap ℤ ℚ) (Int.cast_injective (α:=ℚ)) minq
   exact exists_complex_lift_of_minpoly_root int (min ▸ hw)
+
+/-- The principal orbit has the full degree of the corresponding
+irreducible factor. -/
+theorem card_principal_roots (m : Model) :
+    Nat.card {z : ℂ // aeval z (principal m) = 0} = (principal m).natDegree := by
+  let p := (principal m).map (algebraMap ℤ ℚ)
+  have irr : Irreducible p :=
+    (principal_monic m).irreducible_iff_irreducible_map_fraction_map.mp
+      (principal_irreducible m)
+  let e : {z : ℂ // aeval z (principal m) = 0} ≃ p.rootSet ℂ :=
+    Equiv.subtypeEquivRight fun z => by
+      rw [mem_rootSet_of_ne irr.ne_zero]
+      exact (congrArg (· = 0) (aeval_map_algebraMap ℚ z (principal m))).symm.to_iff
+  rw [Nat.card_congr e,Nat.card_eq_fintype_card,
+    card_rootSet_eq_natDegree irr.separable (IsAlgClosed.splits _)]
+  exact (principal_monic m).natDegree_map _
+
+theorem card_adjointE8_roots :
+    Nat.card {z : ℂ // aeval z (principal .adjointE8) = 0} = 4 :=
+  (card_principal_roots _).trans (degree_eq _)
 
 /-- The absolute norm of a root in the principal orbit. -/
 private def norm : Model → ℕ

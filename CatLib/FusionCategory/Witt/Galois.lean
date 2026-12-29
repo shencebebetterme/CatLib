@@ -28,14 +28,7 @@ abbrev Model.conjugate (X : Model k) : Model k := by
   letI := FusionCategory.conjugate (C := X.C) σ
   exact ofCategory k X.C X.nd
 
-/-- A linear functor stays linear when both scalar actions are twisted by `σ`. -/
-theorem conjugate_linear {C D : Type*} [Category* C] [Category* D]
-    [FusionCategory k C] [FusionCategory k D] (F : C ⥤ D) [F.Linear k] :
-    letI := FusionCategory.conjugate (C := C) σ
-    letI := FusionCategory.conjugate (C := D) σ
-    F.Linear k := by
-  exact @Functor.Linear.mk k _ C D _ _ _ _ (conjugateLinear σ) (conjugateLinear σ) F
-    (fun f r => F.map_smul (σ.symm r) f)
+export CatLib (conjugate_linear)
 
 /-- Conjugation preserves a linear braided equivalence. -/
 def conjugateEquivalence {X Y : Model k} (e : LinearBraidedEquivalence k X.C Y.C) :

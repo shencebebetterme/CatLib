@@ -60,6 +60,49 @@ theorem positive_of_stabilizer (Q : Sub) (central : Q ≤ (⊤ : Sub).centralize
   apply not_tensor_iso_of_drinfeldDimension k (c i.rep True.intro) ne
   exact ⟨whiskerRightIso e.symm i.rep ≪≫ h.2.some⟩
 
+/-- A transparent Tannakian subcategory is exactly the essential image of
+a braided representation embedding of a group of the predicted order. -/
+theorem exists_transparent_presentation (Q : Sub) (central : Q ≤ (⊤ : Sub).centralizer)
+    (tan : letI := Q.symmetryOfTransparent central
+           IsTannakian k Q.Category) :
+    ∃ (G : Type w) (_ : Group G) (_ : Fintype G) (F : FDRep k G ⥤ C)
+      (_ : F.Braided) (_ : F.Additive) (_ : F.Linear k) (_ : F.Full) (_ : F.Faithful),
+      (∀ X, F.essImage X ↔ Q.property X) ∧
+      (∀ V X, Centralizes X (F.obj V)) ∧ (Nat.card G : ℝ) = Q.fpDim := by
+  let := Q.symmetryOfTransparent central
+  obtain ⟨G,group,finite,⟨E⟩⟩ := (isTannakian_iff_exists_fdRep k Q.Category).mp tan
+  let := Fintype.ofFinite G
+  let : NeZero (Nat.card G : k) := ⟨Nat.cast_ne_zero.mpr Nat.card_pos.ne'⟩
+  let := symmetricFusionStructure k G
+  let F := E.symm.equiv.functor ⋙ Q.property.ι
+  refine ⟨G,group,inferInstance,F,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
+    ?_,?_,?_⟩
+  · intro X
+    constructor
+    · rintro ⟨V,⟨e⟩⟩
+      exact Q.property.prop_of_iso e (E.symm.equiv.functor.obj V).property
+    · intro h
+      let W : Q.Category := ⟨X,h⟩
+      exact ⟨E.equiv.functor.obj W,⟨Q.property.ι.mapIso (E.equiv.unitIso.app W).symm⟩⟩
+  · intro V X
+    have c : Q.property (F.obj V) := (E.symm.equiv.functor.obj V).property
+    have tr := (property_le_iff ..).mpr central _ c
+    rw [centralizer,centralizerClasses_property,property_top] at tr
+    exact (tr X True.intro).symm
+  · rw [fpDim,fusionGlobalFPDim_equivalence k E.equiv,FiniteGroupRepresentations.globalFPDim]
+
+omit [Fintype (SimpleClass C)] in
+/-- The image of the regular function algebra has dimension the group order. -/
+theorem fpDim_regular_embedding {G : Type w} [Group G] [Fintype G]
+    (F : FDRep k G ⥤ C) [F.Braided] [F.Additive] [F.Linear k] [F.Full] [F.Faithful] :
+    fusionFPDim k (Deequivariantization.algebra F).X = (Nat.card G : ℝ) := by
+  let : NeZero (Nat.card G : k) := ⟨Nat.cast_ne_zero.mpr Nat.card_pos.ne'⟩
+  let := symmetricFusionStructure k G
+  let b : Module.Basis G k (functions k G) := Pi.basisFun k G
+  change fusionFPDim k (F.obj (functions k G)) = _
+  rw [fusionFPDim_map k F (fun X Y => (Functor.Monoidal.μIso F X Y).symm)
+    (Functor.Monoidal.εIso F).symm, fusionFPDim_eq_finrank, Module.finrank_eq_nat_card_basis b]
+
 /-- Realize a transparent Tannakian subcategory by a representation embedding
 and compute the dimension and support of its regular algebra. -/
 theorem exists_regular_embedding (Q : Sub) (central : Q ≤ (⊤ : Sub).centralizer)
@@ -69,19 +112,9 @@ theorem exists_regular_embedding (Q : Sub) (central : Q ≤ (⊤ : Sub).centrali
       (_ : F.Braided) (_ : F.Additive) (_ : F.Linear k) (_ : F.Full) (_ : F.Faithful),
       Q.property (Deequivariantization.algebra F).X ∧
         fusionFPDim k (Deequivariantization.algebra F).X = Q.fpDim := by
-  let := Q.symmetryOfTransparent central
-  obtain ⟨G,group,finite,⟨E⟩⟩ := (isTannakian_iff_exists_fdRep k Q.Category).mp tan
-  let := Fintype.ofFinite G
-  let : NeZero (Nat.card G : k) := ⟨Nat.cast_ne_zero.mpr Nat.card_pos.ne'⟩
-  let := symmetricFusionStructure k G
-  let F := E.symm.equiv.functor ⋙ Q.property.ι
-  refine ⟨G,group,inferInstance,F,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
-    (E.symm.equiv.functor.obj (functions k G)).property,?_⟩
-  let b : Module.Basis G k (functions k G) := Pi.basisFun k G
-  change fusionFPDim k (F.obj (functions k G)) = fusionGlobalFPDim (C := Q.Category) k
-  rw [fusionFPDim_map k F (fun X Y => (Functor.Monoidal.μIso F X Y).symm)
-    (Functor.Monoidal.εIso F).symm, fusionFPDim_eq_finrank, Module.finrank_eq_nat_card_basis b,
-    fusionGlobalFPDim_equivalence k E.equiv, FiniteGroupRepresentations.globalFPDim]
+  obtain ⟨G,group,finite,F,b,a,l,full,faith,im,_,card⟩ := Q.exists_transparent_presentation central tan
+  exact ⟨G,group,finite,F,b,a,l,full,faith,(im _).mp (F.obj_mem_essImage _),
+    (fpDim_regular_embedding F).trans card⟩
 
 /-- The regular function algebra of a transparent Tannakian subcategory,
 viewed in the ambient category. -/

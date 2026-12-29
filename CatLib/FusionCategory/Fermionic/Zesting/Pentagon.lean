@@ -27,7 +27,7 @@ theorem z10 : (true ^^ false) = true := rfl
 theorem z11 : (true ^^ true) = false := rfl
 
 theorem pentagon (f : C) (w : ℂˣ)
-    (hf : (β_ f f).hom = (-1 : ℂ) • 𝟙 _) (hw : (w : ℂ) * w = -1)
+    (hf : (β_ f f).hom = ((w : ℂ) * w) • 𝟙 _)
     (a b c d : Bool) (W X Y Z : C) :
     pair f (a ^^ b ^^ c) d (assoc f w a b c W X Y).hom (𝟙 Z) ≫
       eqToHom (congrArg (fun g => tensor f g d (tensor f a (b ^^ c) W (tensor f b c X Y)) Z)
@@ -45,7 +45,7 @@ theorem pentagon (f : C) (w : ℂˣ)
     whiskerLeftIso_hom, whiskerRightIso_hom,
     tensorHom_id, id_tensorHom,
     braiding_tensor_right_hom,hf,MonoidalLinear.smul_whiskerRight,MonoidalLinear.whiskerLeft_smul,
-    Linear.comp_smul,Linear.smul_comp,smul_smul,hw,id_whiskerRight,Category.id_comp]
+    Linear.comp_smul,Linear.smul_comp,smul_smul,id_whiskerRight,Category.id_comp]
   all_goals first | monoidal | (congr 1; monoidal)
 
 end CatLib.Fermionic.Zest

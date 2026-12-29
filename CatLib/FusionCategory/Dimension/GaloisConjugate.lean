@@ -60,6 +60,15 @@ abelian and rigid monoidal categories. -/
   letI := IsFusionCategory.ofSemisimple k C semi (units.comp σ.symm.bijective)
   exact FusionCategory.ofExisting k C
 
+/-- A linear functor stays linear when both scalar actions are twisted by `σ`. -/
+theorem conjugate_linear (σ : k ≃+* k) {C D : Type*} [Category* C] [Category* D]
+    [FusionCategory k C] [FusionCategory k D] (F : C ⥤ D) [F.Linear k] :
+    letI := FusionCategory.conjugate (C := C) σ
+    letI := FusionCategory.conjugate (C := D) σ
+    F.Linear k := by
+  exact @Functor.Linear.mk k _ C D _ _ _ _ (conjugateLinear σ) (conjugateLinear σ) F
+    (fun f r => F.map_smul (σ.symm r) f)
+
 /-- Both scalar structures give identical fusion coefficients, with the
 identity identification on simple objects. -/
 theorem conjugate_fusionMultiplicity (σ : k ≃+* k) (X Y Z : C) :
@@ -133,7 +142,7 @@ theorem pseudoUnitary_conjugate_iff_dimension {D : Type*} [Category* D] [FusionC
   refine ⟨?_, pseudoUnitary_conjugate_of_dimension σ e⟩
   have dim := conjugate_categoricalDim σ.toRingEquiv e
   have fp := conjugate_globalFPDim (C:=D) σ.toRingEquiv
-  letI := FusionCategory.conjugate (C:=D) σ.toRingEquiv
+  let := FusionCategory.conjugate (C:=D) σ.toRingEquiv
   rintro ⟨e',h⟩
   exact dim.symm.trans ((FusionCenter.categoricalDimOfIso_independent ℂ e e').trans
     (h.trans (congrArg ((↑) : ℝ → ℂ) fp)))

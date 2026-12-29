@@ -31,13 +31,10 @@ def LinearBraidedEquivalence.conjugateScalars (E : LinearBraidedEquivalence k C 
     letI := FusionCategory.conjugate (C := D) σ
     LinearBraidedEquivalence k C D := by
   obtain ⟨F⟩ := E
-  have h {X Y : C} (f : X ⟶ Y) (a : k) :
-      F.functor.map (a • f) = a • F.functor.map f :=
-    F.functor.map_smul _ _
+  have lin := conjugate_linear σ F.functor
   letI := FusionCategory.conjugate (C := C) σ
   letI := FusionCategory.conjugate (C := D) σ
-  exact { equiv := F, braided := inferInstance, additive := inferInstance
-          linear := ⟨fun f a => h f (σ.symm a)⟩ }
+  exact { equiv := F, braided := inferInstance, additive := inferInstance, linear := lin }
 
 theorem RibbonStructure.EquivalentOver.conjugateScalars
     {r : RibbonStructure C} {s : RibbonStructure D} (h : r.EquivalentOver k s) (σ : k ≃+* k) :

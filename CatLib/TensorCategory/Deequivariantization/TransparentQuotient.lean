@@ -36,25 +36,11 @@ theorem full_representation (tan : letI := (Z).symmetryOfTransparent le_rfl
       (_ : F.Braided) (_ : F.Additive) (_ : F.Linear k) (_ : F.Full) (_ : F.Faithful),
       (∀ V X, Centralizes X (F.obj V)) ∧ (∀ X, (∀ Y, Centralizes X Y) → F.essImage X) ∧
       (Nat.card G : ℝ) = (Z).fpDim := by
-  let := (Z).symmetryOfTransparent le_rfl
-  obtain ⟨G,group,finite,⟨E⟩⟩ := (isTannakian_iff_exists_fdRep k (Z).Category).mp tan
-  let := Fintype.ofFinite G
-  let : NeZero (Nat.card G : k) := ⟨Nat.cast_ne_zero.mpr Nat.card_pos.ne'⟩
-  let := symmetricFusionStructure k G
-  let F := E.symm.equiv.functor ⋙ (Z).property.ι
-  refine ⟨G,group,inferInstance,F,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,?_,?_,?_⟩
-  · intro V X
-    have h : (Z).property (F.obj V) := (E.symm.equiv.functor.obj V).property
-    rw [centralizer,centralizerClasses_property,property_top] at h
-    exact (h X trivial).symm
-  · intro X h
-    have c : (Z).property X := by
-      rw [centralizer,centralizerClasses_property,property_top]
-      exact fun Y _ => h Y
-    let W : (Z).Category := ⟨X,c⟩
-    exact ⟨E.equiv.functor.obj W,⟨(Z).property.ι.mapIso (E.equiv.unitIso.app W).symm⟩⟩
-  · rw [fpDim,fusionGlobalFPDim_equivalence k E.equiv,FiniteGroupRepresentations.globalFPDim]
+  obtain ⟨G,gr,fg,F,b,a,l,full,faith,im,tr,size⟩ :=
+    (Z).exists_transparent_presentation le_rfl tan
+  refine ⟨G,gr,fg,F,b,a,l,full,faith,tr,fun X h => (im X).mpr ?_,size⟩
+  rw [centralizer,centralizerClasses_property,property_top]
+  exact fun Y _ => h Y
 
 /-- A dominant braided tensor functor to a nondegenerate target, with
 kernel the full Müger center, given by forgetting a braided group action. -/

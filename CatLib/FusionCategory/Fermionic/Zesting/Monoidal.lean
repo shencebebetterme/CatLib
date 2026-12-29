@@ -18,16 +18,17 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] {f : C}
+variable {L : C → Prop} [Gluing L]
 
-variable {hf : IsFermion f}
+variable {hf : L f}
 namespace Piece
 local notation "P" => Piece hf
 
 theorem hom_assoc (X Y Z : P) :
-    hom (α_ X Y Z).hom = (assoc f (-printed) X.odd Y.odd Z.odd X.obj Y.obj Z.obj).hom := rfl
+    hom (α_ X Y Z).hom = (assoc f (Gluing.weight L) X.odd Y.odd Z.odd X.obj Y.obj Z.obj).hom := rfl
 
 theorem hom_assoc_inv (X Y Z : P) :
-    hom (α_ X Y Z).inv = (assoc f (-printed) X.odd Y.odd Z.odd X.obj Y.obj Z.obj).inv := rfl
+    hom (α_ X Y Z).inv = (assoc f (Gluing.weight L) X.odd Y.odd Z.odd X.obj Y.obj Z.obj).inv := rfl
 
 theorem natural {X Y Z U V W : P} (x : X ⟶ U) (y : Y ⟶ V) (z : Z ⟶ W) :
     ((x ⊗ₘ y) ⊗ₘ z) ≫ (α_ U V W).hom = (α_ X Y Z).hom ≫ (x ⊗ₘ (y ⊗ₘ z)) := by
@@ -44,7 +45,7 @@ theorem natural {X Y Z U V W : P} (x : X ⟶ U) (y : Y ⟶ V) (z : Z ⟶ W) :
         dsimp only at a b c
         subst i j k
         simp only [eqToHom_refl,Category.comp_id]
-        exact natural_assoc f (-printed) (hom x) (hom y) (hom z) X.odd Y.odd Z.odd
+        exact natural_assoc f (Gluing.weight L) (hom x) (hom y) (hom z) X.odd Y.odd Z.odd
       · simp [off c z]
     · simp [off b y]
   · simp [off a x]
@@ -57,7 +58,7 @@ theorem pent (W X Y Z : P) :
     hom_map _ _ (Bool.xor_assoc W.odd X.odd Y.odd) rfl,
     hom_map _ _ rfl (Bool.xor_assoc X.odd Y.odd Z.odd),
     hom_id,hom_id,hom_assoc,hom_assoc,hom_assoc,hom_assoc,hom_assoc,Category.assoc]
-  exact pentagon f (-printed) (by rw [neg_one_smul,hf.crossing]) corrected_sq
+  exact pentagon f (Gluing.weight L) (Gluing.crossing hf)
     W.odd X.odd Y.odd Z.odd W.obj X.obj Y.obj Z.obj
 
 instance monoidal : MonoidalCategory P := MonoidalCategory.ofTensorHom

@@ -19,7 +19,8 @@ open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
-variable {C : Type 1} [Category.{0} C] [BraidedFusionCategory ℂ C] {f : C} (hf : IsFermion f)
+variable {C : Type 1} [Category.{0} C] [BraidedFusionCategory ℂ C] {f : C}
+variable {L : C → Prop} [Gluing L] (hf : L f)
 namespace Piece
 local notation "P" => Piece hf
 
@@ -45,10 +46,10 @@ def grade : FusionGrading ℂ C ℂˣ := by
   let d (i : SimpleClass C) := sign (parity hf i.rep).choose
   have spec (i : SimpleClass C) : ScalarMonodromy (d i) f i.rep := (parity hf i.rep).choose_spec
   refine ⟨d,fun i j l n => ?_⟩
-  let := hf.simple
+  let := Gluing.simple hf
   obtain ⟨u,hu⟩ := (fusion_coeff_ne_zero_iff ℂ i j l).mp n
   let := mono_of_nonzero_from_simple hu
-  let := hf.invertible.isEquivalence_tensorLeft
+  let := (Gluing.invertible hf).isEquivalence_tensorLeft
   let : Mono (f ◁ u) := (tensorLeft f).map_mono u
   exact (spec l).unique (Simple.not_isZero f) (((spec i).tensor_right (spec j)).of_mono_right u)
 
@@ -69,9 +70,9 @@ theorem support (z : ℂˣ) (X : C) :
       Category.id_comp,Category.comp_id]
   intro h i u
   obtain ⟨g,p⟩ := u
-  let := hf.simple
+  let := Gluing.simple hf
   let := mono_of_nonzero_from_simple p
-  let := hf.invertible.isEquivalence_tensorLeft
+  let := (Gluing.invertible hf).isEquivalence_tensorLeft
   let : Mono (f ◁ g) := (tensorLeft f).map_mono g
   exact (spec i).unique (Simple.not_isZero f) (h.of_mono_right g)
 

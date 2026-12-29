@@ -68,6 +68,7 @@ theorem cancel_assoc (X Y Z : P) :
     simp only [whiskerLeft_comp,Category.assoc,contract_natural]
   · rw [contract_right]
     simp only [MonoidalLinear.whiskerLeft_smul,Linear.comp_smul,Linear.smul_comp,smul_smul,
+      show Gluing.weight (IsFermion (C := C)) = -printed from rfl,
       corrected_sq,neg_mul_neg,one_mul,one_smul,Category.assoc]
     rw [← contract_natural,contract_left]
     simp only [whiskerLeft_comp,Category.assoc,move,Iso.trans_hom,Iso.symm_hom,whiskerRightIso_hom]

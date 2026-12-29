@@ -17,14 +17,15 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] {f : C}
+variable {L : C → Prop}
 
 
-structure Piece (hf : IsFermion f) where
+structure Piece (hf : L f) where
   odd : Bool
   obj : C
   degree : ScalarMonodromy (sign odd) f obj
 
-variable {hf : IsFermion f}
+variable {hf : L f}
 namespace Piece
 local notation "P" => Piece hf
 
@@ -32,8 +33,8 @@ instance : Category P := inferInstanceAs (Category (InducedCategory C (obj (hf :
 instance : Preadditive P := inferInstanceAs (Preadditive (InducedCategory C (obj (hf := hf))))
 instance : Linear ℂ P := inferInstanceAs (Linear ℂ (InducedCategory C (obj (hf := hf))))
 
-def forget (hf : IsFermion f) : Piece hf ⥤ C := inducedFunctor obj
-def ff (hf : IsFermion f) : (forget hf).FullyFaithful := fullyFaithfulInducedFunctor obj
+def forget (hf : L f) : Piece hf ⥤ C := inducedFunctor obj
+def ff (hf : L f) : (forget hf).FullyFaithful := fullyFaithfulInducedFunctor obj
 instance : (forget hf).Additive where map_add := rfl
 instance : (forget hf).Linear ℂ where map_smul _ _ := rfl
 
@@ -53,8 +54,10 @@ def iso {X Y : P} (e : X.obj ≅ Y.obj) : X ≅ Y where
 @[simp] theorem hom_id (X : P) : hom (𝟙 X) = 𝟙 _ := rfl
 @[simp] theorem hom_zero (X Y : P) : hom (0 : X ⟶ Y) = 0 := rfl
 
+variable [Gluing L]
+
 theorem off {X Y : P} (n : X.odd ≠ Y.odd) (g : X ⟶ Y) : g = 0 := by
-  let := hf.invertible.isEquivalence_tensorLeft
+  let := (Gluing.invertible hf).isEquivalence_tensorLeft
   apply ext
   rw [hom_zero]
   apply (tensorLeft f).map_injective
@@ -75,15 +78,12 @@ def prod (X Y : P) : P where
       cases X.odd <;> cases Y.odd <;> simp [sign]
     rw [e]
     have a := X.degree.tensor_right Y.degree
-    have m : ScalarMonodromy (1 : ℂˣ) f f := by
-      apply ScalarMonodromy.one_iff.mpr
-      change (β_ f f).hom ≫ (β_ f f).hom = _
-      simp [hf.crossing]
+    have m := Gluing.neutral hf
     have b := m.tensor_right a
     rw [one_mul] at b
     cases hx : X.odd <;> cases hy : Y.odd <;> rw [hx,hy] at a b <;> first | exact a | exact b
 
-def one (hf : IsFermion f) : Piece hf := ⟨false,𝟙_ C,ScalarMonodromy.unit_right f⟩
+def one (hf : L f) : Piece hf := ⟨false,𝟙_ C,ScalarMonodromy.unit_right f⟩
 
 def map {X Y U V : P} (g : X ⟶ U) (k : Y ⟶ V) : prod X Y ⟶ prod U V :=
   if a : X.odd = U.odd then
@@ -105,7 +105,7 @@ instance : MonoidalCategoryStruct P where
   whiskerRight g Y := map g (𝟙 Y)
   leftUnitor X := iso (λ_ X.obj)
   rightUnitor X := iso (unitRight X)
-  associator X Y Z := iso (assoc f (-printed) X.odd Y.odd Z.odd X.obj Y.obj Z.obj)
+  associator X Y Z := iso (assoc f (Gluing.weight L) X.odd Y.odd Z.odd X.obj Y.obj Z.obj)
 
 end Piece
 end CatLib.Fermionic.Zest

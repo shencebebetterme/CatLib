@@ -23,9 +23,9 @@ set_option maxHeartbeats 600000
 variable (k : Type*) [Field k] [IsAlgClosed k]
   {C D : Type*} [Category* C] [Category* D] [FusionCategory k C] [FusionCategory k D]
 
-private theorem square_divisibility {p m n : ℕ} (prime : p.Prime) (hm : 0 < m)
-    {x y : ℝ} (hx : 0 < x) (sq : x ^ 2 = n) (eq : (p : ℝ) * y = m * x)
-    (le : m * y ≤ x) (int : IsIntegral ℤ y) : p ^ 2 ∣ n := by
+private theorem prime_ratio_integral {p m : ℕ} (prime : p.Prime) (hm : 0 < m)
+    {x y : ℝ} (hx : 0 < x) (ix : IsIntegral ℤ x) (eq : (p : ℝ) * y = m * x)
+    (le : m * y ≤ x) (int : IsIntegral ℤ y) : IsIntegral ℤ (x / p) := by
   have b : (m : ℝ) ^ 2 ≤ p := by
     apply le_of_mul_le_mul_right _ hx
     calc
@@ -38,20 +38,23 @@ private theorem square_divisibility {p m n : ℕ} (prime : p.Prime) (hm : 0 < m)
     exact (lt_mul_of_one_lt_right prime.pos prime.one_lt).not_ge
       ((Nat.mul_le_mul ge ge).trans (by simpa [pow_two] using a))
   have cop := prime.coprime_iff_not_dvd.mpr (Nat.not_dvd_of_pos_of_lt hm small)
-  apply ((cop.pow_left 2).pow_right 2).dvd_of_dvd_mul_left
-  apply dvd_of_integral_natCast_div (K := ℝ) (pow_ne_zero _ prime.ne_zero)
-  rw [Nat.cast_mul,Nat.cast_pow,Nat.cast_pow,← sq,← mul_pow,← eq,mul_pow,
-    mul_div_cancel_left₀ _ (pow_ne_zero _ (Nat.cast_ne_zero.mpr prime.ne_zero))]
-  exact int.pow 2
+  have bez := Nat.gcd_eq_gcd_ab p m
+  rw [cop.gcd_eq_one] at bez
+  have b' : (1 : ℝ) = p * (p.gcdA m : ℝ) + m * (p.gcdB m : ℝ) := by exact_mod_cast bez
+  have v : x / (p : ℝ) = x * p.gcdA m + y * p.gcdB m := by
+    apply (div_eq_iff (Nat.cast_ne_zero.mpr prime.ne_zero)).mpr
+    linear_combination x * b' - (p.gcdB m : ℝ) * eq
+  rw [v]
+  exact (ix.mul (isIntegral_intCast _)).add (int.mul (isIntegral_intCast _))
 
-/-- Suppose the right adjoint scales FP dimensions by p. If the return
-of a simple X is isotypic of type X, then p² divides FPdim(X)². -/
-theorem prime_square_dvd_of_isotypic (F : C ⥤ D) [F.Additive] [F.Linear k] [F.Monoidal]
+/-- If the right adjoint scales FP dimensions by a prime and the return of
+a simple is isotypic, its FP dimension divided by that prime is an algebraic
+integer. No weak integrality hypothesis is needed. -/
+theorem prime_ratio_of_isotypic (F : C ⥤ D) [F.Additive] [F.Linear k] [F.Monoidal]
     {U : D ⥤ C} [U.Additive] [U.PreservesMonomorphisms] (adj : F ⊣ U)
     {p : ℕ} (prime : p.Prime) (scale : ∀ Y, fusionFPDim k (U.obj Y) = p * fusionFPDim k Y)
-    (i : SimpleClass C) (iso : simpleSupport {i} (U.obj (F.obj i.rep)))
-    (weak : IsWeaklyIntegralFusion (C := C) k) :
-    ∃ n : ℕ, fusionFPDim k i.rep ^ 2 = ((p ^ 2 * n : ℕ) : ℝ) := by
+    (i : SimpleClass C) (iso : simpleSupport {i} (U.obj (F.obj i.rep))) :
+    IsIntegral ℤ (fusionFPDim k i.rep / (p : ℝ)) := by
   let := SimpleClass.fintype k C
   let := SimpleClass.fintype k D
   have fp := fusionFPDim_map k F (fun X Y => (Functor.Monoidal.μIso F X Y).symm)
@@ -84,9 +87,25 @@ theorem prime_square_dvd_of_isotypic (F : C ⥤ D) [F.Additive] [F.Linear k] [F.
     exact Finset.single_le_sum (f := fun a : SimpleClass D =>
       (Module.finrank k (a.rep ⟶ F.obj i.rep) : ℝ) * fusionFPDim k a.rep)
       (fun a _ => mul_nonneg (Nat.cast_nonneg _) (fusionFPDim_rep_pos k a).le) (Finset.mem_univ j)
+  exact prime_ratio_integral prime mp pos (fusionFPDim_isIntegral k i.rep)
+    val le (fusionFPDim_isIntegral k j.rep)
+
+/-- Suppose the right adjoint scales FP dimensions by p. If the return
+of a simple X is isotypic of type X, then p² divides FPdim(X)². -/
+theorem prime_square_dvd_of_isotypic (F : C ⥤ D) [F.Additive] [F.Linear k] [F.Monoidal]
+    {U : D ⥤ C} [U.Additive] [U.PreservesMonomorphisms] (adj : F ⊣ U)
+    {p : ℕ} (prime : p.Prime) (scale : ∀ Y, fusionFPDim k (U.obj Y) = p * fusionFPDim k Y)
+    (i : SimpleClass C) (iso : simpleSupport {i} (U.obj (F.obj i.rep)))
+    (weak : IsWeaklyIntegralFusion (C := C) k) :
+    ∃ n : ℕ, fusionFPDim k i.rep ^ 2 = ((p ^ 2 * n : ℕ) : ℝ) := by
+  have int := prime_ratio_of_isotypic k F adj prime scale i iso
   obtain ⟨n,_,e⟩ := weak.simple_fpDim_sqrt k i.rep
   have s : fusionFPDim k i.rep ^ 2 = n := by rw [e,Real.sq_sqrt (by positivity)]
-  obtain ⟨r,hr⟩ := square_divisibility prime mp pos s val le (fusionFPDim_isIntegral k j.rep)
+  have dvd : p ^ 2 ∣ n := by
+    apply dvd_of_integral_natCast_div (K := ℝ) (pow_ne_zero _ prime.ne_zero)
+    rw [Nat.cast_pow,← s,← div_pow]
+    exact int.pow 2
+  obtain ⟨r,hr⟩ := dvd
   exact ⟨r,by rw [s,hr]⟩
 
 end CatLib

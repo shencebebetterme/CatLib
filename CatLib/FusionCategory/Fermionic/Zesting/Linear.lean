@@ -17,14 +17,17 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] {f : C}
+variable {L : C → Prop}
 
-variable {hf : IsFermion f}
+variable {hf : L f}
 namespace Piece
 local notation "P" => Piece hf
 
 
 @[simp] theorem hom_add {X Y : P} (a b : X ⟶ Y) : hom (a + b) = hom a + hom b := rfl
 @[simp] theorem hom_smul {X Y : P} (r : ℂ) (a : X ⟶ Y) : hom (r • a) = r • hom a := rfl
+
+variable [Gluing L]
 
 section
 variable (X : Piece hf) {Y Z : Piece hf} (a b : Y ⟶ Z)

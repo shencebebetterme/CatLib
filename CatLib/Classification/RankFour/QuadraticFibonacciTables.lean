@@ -9,7 +9,7 @@ public import CatLib.Models.RankFour.Membership
 public import CatLib.FusionCategory.Dimension.SphericalPerron
 public import CatLib.Classification.RankFour.SphericalDescent
 public import CatLib.Classification.RankFour.NormalForm
-public import Mathlib.NumberTheory.Real.GoldenRatio
+public import CatLib.FusionCategory.Dimension.GoldenCoordinates
 public import Mathlib.Tactic
 
 /-! # The Fibonacci product from its four simple dimensions
@@ -30,29 +30,12 @@ def fibonacciPhi : Fin 4 → ℕ := ![0,1,1,1]
 /-- The simple Perron dimensions of the Fibonacci product in the model order. -/
 noncomputable def fibonacciDimensions (i : Fin 4) : ℝ := (fibonacciConstant i:ℝ)+fibonacciPhi i*φ
 
-private theorem golden_coefficients {a b c d : ℕ}
-    (eq : (a:ℝ)+b*φ=(c:ℝ)+d*φ) : a=c ∧ b=d := by
-  by_cases h : b=d
-  · subst d;exact ⟨by exact_mod_cast add_right_cancel eq,rfl⟩
-  · have ne : (b:ℝ)-d≠0 := sub_ne_zero.mpr (by exact_mod_cast h)
-    exfalso
-    apply Real.goldenRatio_irrational
-    refine ⟨((c:ℚ)-a)/(b-d),?_⟩
-    push_cast;apply (div_eq_iff ne).mpr;linarith only [eq]
-
 /-- Comparing the constant and golden-ratio coordinates in each product
 of two simples determines the whole symmetric fusion table. -/
 theorem table_of_fibonacci_dimensions (t : FusionTable 4) (normal : t=selfDualPresentation t)
     (mult : ∀ i j,fibonacciDimensions i*fibonacciDimensions j=∑ k,(t i j k:ℝ)*fibonacciDimensions k) :
     t=Model.fibonacciSquared.table := by
-  have eq (i j : Fin 4) :
-      fibonacciConstant i*fibonacciConstant j+fibonacciPhi i*fibonacciPhi j=∑ k,t i j k*fibonacciConstant k ∧
-      fibonacciConstant i*fibonacciPhi j+fibonacciPhi i*fibonacciConstant j+fibonacciPhi i*fibonacciPhi j=∑ k,t i j k*fibonacciPhi k := by
-    apply golden_coefficients
-    push_cast
-    have h := mult i j
-    simp only [fibonacciDimensions,mul_add,Finset.sum_add_distrib,←mul_assoc,←Finset.sum_mul] at h
-    linear_combination h - (fibonacciPhi i:ℝ)*fibonacciPhi j*Real.goldenRatio_sq
+  have eq := FusionTable.golden_coordinates (t := t) fibonacciConstant fibonacciPhi mult
   have aa := eq 1 1
   have ab := eq 1 2
   have az := eq 1 3

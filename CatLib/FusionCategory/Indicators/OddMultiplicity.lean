@@ -26,7 +26,8 @@ open CategoryTheory CategoryTheory.MonoidalCategory Semisimple
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency false
 
-private theorem not_skew_of_odd {V : Type*} [AddCommGroup V] [Module ℂ V]
+/-- An alternating pairing on an odd-dimensional complex space has nonzero radical. -/
+theorem not_skew_of_odd {V : Type*} [AddCommGroup V] [Module ℂ V]
     [Module.Finite ℂ V] (B : LinearMap.BilinForm ℂ V)
     (nondeg : B.SeparatingLeft) (skew : ∀ f g, B f g = - B g f)
     (odd : Odd (Module.finrank ℂ V)) : False := by

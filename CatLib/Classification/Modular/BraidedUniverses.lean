@@ -8,7 +8,7 @@ module
 public import CatLib.Classification.Modular.BraidedAdmission
 public import CatLib.FusionCategory.BraidedResize
 
-/-! # Arbitrary object and morphism universes for nondegenerate braided classes
+/-! # Arbitrary object and morphism universes for braided classes
 
 Both universes can be chosen independently. Passing to a small model
 and lifting its objects and morphisms preserves the linear braiding.
@@ -16,7 +16,7 @@ and lifting its objects and morphisms preserves the linear braiding.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.BraidedRankModel.Nondegenerate
+namespace CatLib.BraidedRankModel
 open CategoryTheory TensorCategory
 open scoped CatLib.LinearTransport
 attribute [local instance] Abelian.hasFiniteBiproducts uliftCategory
@@ -29,9 +29,10 @@ variable {n : ℕ} {C D : Type*}
     (hc : IsMugerNondegenerate C) (rc : Nat.card (SimpleClass C) = n)
     (hd : IsMugerNondegenerate D) (rd : Nat.card (SimpleClass D) = n)
 
-include hc rc in
+include rc in
+/-- Choose the two universes independently while preserving the braiding. -/
 theorem exists_model_in :
-    ∃ P : Nondegenerate.{u,v} n, Nonempty (LinearBraidedEquivalence ℂ P.val.carrier C) := by
+    ∃ P : BraidedRankModel.{u,v} n, Nonempty (LinearBraidedEquivalence ℂ P.carrier C) := by
   let := MultifusionCategory.essentiallySmall ℂ C
   let E := (equivSmallModel.{0} C).trans (ULiftHomULiftCategory.equiv.{v,u} _)
   let e := Monoidal.equivalenceTransported E
@@ -44,8 +45,16 @@ theorem exists_model_in :
   let := BraidedFusionCategory.ofExisting ℂ C
   have r : Nat.card (SimpleClass B) = n :=
     (Nat.card_congr (SimpleClass.equivOfEquivalence e.symm)).trans rc
-  exact ⟨⟨{ carrier := B, rank := r },Frobenius.nondegenerate_pullback ℂ e.symm hc⟩,
-    ⟨{ equiv := e.symm }⟩⟩
+  exact ⟨{ carrier := B, rank := r },⟨{ equiv := e.symm }⟩⟩
+
+namespace Nondegenerate
+
+include hc rc in
+theorem exists_model_in :
+    ∃ P : Nondegenerate.{u,v} n, Nonempty (LinearBraidedEquivalence ℂ P.val.carrier C) := by
+  let := BraidedFusionCategory.ofExisting ℂ C
+  obtain ⟨P,⟨e⟩⟩ := BraidedRankModel.exists_model_in.{u,v} rc
+  exact ⟨⟨P,Frobenius.nondegenerate_pullback ℂ e.equiv hc⟩,⟨e⟩⟩
 
 /-- Canonical standard class of a nondegenerate braiding. No ribbon
 structure is specified. -/
@@ -95,4 +104,5 @@ def classesResize (n : ℕ) : Classes.{u,v} n ≃ Classes.{u',v'} n := by
     obtain ⟨F⟩ := resize_equivalent.{u',v'} (resize.{u,v} P)
     exact ⟨resize.{u,v} P,⟨F.trans E⟩⟩
 
-end CatLib.BraidedRankModel.Nondegenerate
+end Nondegenerate
+end CatLib.BraidedRankModel

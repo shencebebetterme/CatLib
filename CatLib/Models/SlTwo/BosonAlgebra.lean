@@ -49,11 +49,13 @@ theorem self : (β_ (J N).rep (J N).rep).hom = 𝟙 _ := by
 @[instance_reducible] def regular : MonObj (T N) := BosonAlgebra.algebra (square N).some (self N)
 attribute [local instance] regular
 
-theorem etale (hn : 0 < N) : IsConnectedEtaleAlgebraObject ℂ (T N) := by
-  apply BosonAlgebra.connectedEtale (square N).some (self N)
+theorem ne_unit (hn : 0 < N) : ¬ Nonempty ((J N).rep ≅ 𝟙_ (SU2 (4*N))) := by
   rintro ⟨u⟩
   let : Simple (𝟙_ (SU2 (4*N))) := FusionCategory.simpleUnit ℂ
   have h : J N = labels (4*N) 0 := (J N).of_rep.symm.trans (SimpleClass.of_eq_iff.mpr ⟨u⟩)
   exact boson_ne_zero hn ((labels (4*N)).injective h)
+
+theorem etale (hn : 0 < N) : IsConnectedEtaleAlgebraObject ℂ (T N) :=
+  BosonAlgebra.connectedEtale (square N).some (self N) (ne_unit N hn)
 
 end CatLib.SlTwo.SU2.Boson

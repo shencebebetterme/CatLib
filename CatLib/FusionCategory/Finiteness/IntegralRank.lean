@@ -40,11 +40,12 @@ def weaklyIntegralDimensionBound (r : ℕ) : ℕ :=
 
 /-- A weighted class equation. Zero weights impose no divisibility condition.
 The squared norm of the multiplicity vector controls the number of terms. -/
-theorem le_of_weighted_class_equation {J : Type*} [Fintype J] {r D : ℕ}
+theorem exists_of_weighted_class_equation {J : Type*} [Fintype J] {r D : ℕ}
     (w m : J → ℕ) (hr : ∑ j, w j * w j ≤ r) (hD : D = ∑ j, w j * m j)
     (hu : ∃ j, w j ≠ 0 ∧ m j = 1)
     (hd : ∀ j, w j ≠ 0 → 0 < m j ∧ m j ∣ D) :
-    D ≤ weaklyIntegralDimensionBound r := by
+    ∃ (n : ℕ) (f : Fin n → ℕ), n ≤ r ∧ D = ∑ i, f i ∧
+      (∃ i, f i = 1) ∧ ∀ i, 0 < f i ∧ f i ∣ D := by
   let I := Σ j, Fin (w j)
   let e := (Fintype.equivFin I).symm
   have hI : Fintype.card I ≤ r := by
@@ -59,11 +60,26 @@ theorem le_of_weighted_class_equation {J : Type*} [Fintype J] {r D : ℕ}
   have h1 : ∃ i, f i = 1 := by
     obtain ⟨i,hi⟩ := e.surjective ⟨j,⟨0,Nat.pos_of_ne_zero hj⟩⟩
     exact ⟨i, by simpa only [f,hi] using mj⟩
-  refine le_trans (b := modularDimensionBound (Fintype.card I)) ?_
+  exact ⟨_,f,hI,hsum,h1,hf⟩
+
+/-- A class equation of bounded length has bounded total. -/
+theorem le_of_class_equation {n r D : ℕ} (f : Fin n → ℕ)
+    (hI : n ≤ r) (hsum : D = ∑ i, f i) (h1 : ∃ i, f i = 1)
+    (hf : ∀ i, 0 < f i ∧ f i ∣ D) : D ≤ weaklyIntegralDimensionBound r := by
+  refine le_trans (b := modularDimensionBound n) ?_
     (Finset.le_sup (Finset.mem_range.mpr (Nat.lt_succ_of_le hI)))
   rw [hsum]
   exact (exists_bound_of_dvd_sum _).choose_spec f (fun i => (hf i).1) h1
     (fun i => hsum ▸ (hf i).2)
+
+/-- A weighted class equation of bounded length has bounded total. -/
+theorem le_of_weighted_class_equation {J : Type*} [Fintype J] {r D : ℕ}
+    (w m : J → ℕ) (hr : ∑ j, w j * w j ≤ r) (hD : D = ∑ j, w j * m j)
+    (hu : ∃ j, w j ≠ 0 ∧ m j = 1)
+    (hd : ∀ j, w j ≠ 0 → 0 < m j ∧ m j ∣ D) :
+    D ≤ weaklyIntegralDimensionBound r := by
+  obtain ⟨n,f,hI,hsum,h1,hf⟩ := exists_of_weighted_class_equation w m hr hD hu hd
+  exact le_of_class_equation f hI hsum h1 hf
 
 section Center
 attribute [local instance] centerRigid fusionCategory_center FusionCategory.center
@@ -113,22 +129,22 @@ theorem FusionCenter.Restriction.vacuum_fpDim_dvd [Fintype (SimpleClass C)]
   exact modular_square_dvd_global (C := Center C) _ (centerRibbon_isModular p hs) hwz b hz
     (by rw [hm,Nat.cast_pow])
 
-/-- The global dimension of a complex weakly integral fusion category is
-bounded by its rank alone. No braiding or pivotal structure is required. -/
-theorem weaklyIntegral_globalFPDim_le_of_rank_le {r : ℕ}
-    (hw : IsWeaklyIntegralFusion (C := C) ℂ) (hr : Nat.card (SimpleClass C) ≤ r) :
-    fusionGlobalFPDim (C := C) ℂ ≤ weaklyIntegralDimensionBound r := by
+/-- The list of dimensions above the vacuum, repeated with multiplicity,
+has length at most the rank, contains one and consists of divisors of the
+global dimension. No braiding or pivotal structure is required. -/
+theorem FusionCenter.Restriction.exists_class_equation {D : ℕ}
+    (hD : fusionGlobalFPDim (C := C) ℂ = D) :
+    ∃ (n : ℕ) (f : Fin n → ℕ), n ≤ Nat.card (SimpleClass C) ∧ D = ∑ i, f i ∧
+      (∃ i, f i = 1) ∧ ∀ i, 0 < f i ∧ f i ∣ D := by
   let := SimpleClass.fintype ℂ C
   let := SimpleClass.fintype ℂ (Center C)
-  obtain ⟨D,hD⟩ := nat_value_of_positive (fusionGlobalFPDim_pos (C := C)) hw
   have each (b : L) : ∃ m : ℕ, vacuum b ≠ 0 → fusionFPDim ℂ b.rep = m ∧ m ∣ D := by
     by_cases hb : vacuum b = 0
     · exact ⟨0, fun h => (h hb).elim⟩
     obtain ⟨m,hm⟩ := vacuum_fpDim_dvd hD b hb
     exact ⟨m, fun _ => hm⟩
   choose m hm using each
-  rw [hD, Nat.cast_le]
-  apply le_of_weighted_class_equation vacuum m (by rw [vacuum_norm]; exact hr)
+  apply exists_of_weighted_class_equation vacuum m (by rw [vacuum_norm])
   · apply Nat.cast_injective (R := ℝ)
     rw [← hD, vacuum_class_equation, Nat.cast_sum]
     apply Finset.sum_congr rfl
@@ -145,6 +161,17 @@ theorem weaklyIntegral_globalFPDim_le_of_rank_le {r : ℕ}
     have h := fusionFPDim_rep_pos ℂ b
     rw [(hm b hb).1] at h
     exact ⟨by exact_mod_cast h, (hm b hb).2⟩
+
+/-- The global dimension of a complex weakly integral fusion category is
+bounded by its rank alone. No braiding or pivotal structure is required. -/
+theorem weaklyIntegral_globalFPDim_le_of_rank_le {r : ℕ}
+    (hw : IsWeaklyIntegralFusion (C := C) ℂ) (hr : Nat.card (SimpleClass C) ≤ r) :
+    fusionGlobalFPDim (C := C) ℂ ≤ weaklyIntegralDimensionBound r := by
+  let := SimpleClass.fintype ℂ C
+  obtain ⟨D,hD⟩ := nat_value_of_positive (fusionGlobalFPDim_pos (C := C)) hw
+  obtain ⟨n,f,hn,hf,hu,hd⟩ := exists_class_equation hD
+  rw [hD,Nat.cast_le]
+  exact le_of_class_equation f (hn.trans hr) hf hu hd
 end Center
 
 /-- Finite dimension spectrum, also for large Hom universes. -/

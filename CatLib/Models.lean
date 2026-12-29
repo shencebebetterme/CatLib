@@ -81,5 +81,6 @@ public import CatLib.Models.RankFour.AdjointE8
 public import CatLib.Models.TwoDTwo.Unitary
 public import CatLib.Models.IzumiXu.Catalog
 public import CatLib.Models.SlTwo.OddStandard
+public import CatLib.Models.RankFive.LPR12
 
 /-! # Concrete tensor categories and low-rank fusion rules -/

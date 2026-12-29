@@ -87,5 +87,10 @@ public import CatLib.Classification.RankFour.RepD10.Quotient
 public import CatLib.Classification.SmallRankRules
 public import CatLib.Classification.Modular.ToricData
 public import CatLib.Classification.RankFour.RepD10.Choices
+public import CatLib.Classification.RankFive.BraidedClassification
+public import CatLib.Classification.FusionRuleQuotient
+public import CatLib.Classification.RankFour.AdjointE8.Conjugates
+public import CatLib.Classification.LowRankRules
+public import CatLib.Classification.RankFive.RuleRecognition
 
 /-! # Classification theorems by rank -/

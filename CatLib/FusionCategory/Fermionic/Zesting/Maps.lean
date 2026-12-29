@@ -17,8 +17,9 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] {f : C}
+variable {L : C → Prop} [Gluing L]
 
-variable {hf : IsFermion f}
+variable {hf : L f}
 namespace Piece
 local notation "P" => Piece hf
 
