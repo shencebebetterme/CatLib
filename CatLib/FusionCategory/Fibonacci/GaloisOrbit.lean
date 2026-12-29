@@ -7,8 +7,7 @@ module
 
 public import CatLib.FusionCategory.Fibonacci.BraidedForm
 public import CatLib.FusionCategory.Dimension.GaloisConjugate
-public import CatLib.NumberTheory.CodegreeNorm
-public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+public import CatLib.NumberTheory.PrimitiveAutomorphism
 
 /-! # Braided Fibonacci categories form a single Galois orbit -/
 
@@ -47,10 +46,7 @@ theorem Admits.conjugate {A : C} {z : ℂ} (h : Admits A z) (σ : ℂ ≃+* ℂ)
 
 theorem primitive_conjugate {x y : ℂ} (p : IsPrimitiveRoot (-x) 5) (q : IsPrimitiveRoot (-y) 5) :
     ∃ σ : ℂ ≃ₐ[ℚ] ℂ, σ x = y := by
-  obtain ⟨σ,e⟩ := exists_complex_lift_of_minpoly_root (p.isIntegral (by decide))
-    (show aeval (-y) (minpoly ℤ (-x)) = 0 by
-      rw [← cyclotomic_eq_minpoly p (by decide),cyclotomic_eq_minpoly q (by decide)]
-      exact minpoly.aeval ..)
+  obtain ⟨σ,e⟩ := p.exists_aut q
   exact ⟨σ,by simpa using e⟩
 
 /-- Conjugation changes the complex scalar action, retaining the original

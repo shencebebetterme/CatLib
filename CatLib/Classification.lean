@@ -7,6 +7,7 @@ module
 
 public import CatLib.Classification.InvariantEquivalence
 public import CatLib.Classification.Modular.WZW
+public import CatLib.Classification.RankFive.Modular.AdjointSpectrum
 
 public import CatLib.Classification.RankFour.DualPairTables
 public import CatLib.Classification.RankFour.GradedMultiplicity

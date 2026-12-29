@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.SmallGlobal.CubicPaths
 public import CatLib.FusionCategory.Braid.Tower.Comparison
+public import CatLib.Modular.CrossingSpectrum
 
 /-! # Recovering the signs of the three crossing eigenvalues from the trace -/
 
@@ -74,53 +75,22 @@ private theorem signs {u v y : ℂ} (hu : u^2 = 1) (hv : v^2 = w^6) (hy : y^2 = 
   · exact (h3 (by linear_combination h/2)).elim
   exact (h1 (by linear_combination -h/2)).elim
 
-def OnLine (j : SimpleClass C) (z : ℂ) : Prop :=
-  ∀ f : j.rep ⟶ X ⊗ X, f ≫ (w • (β_ X X).hom) = z • f
-
-private theorem on_all (j : L) : ∃ z, T.OnLine j z ∧ (Edge X (b 0) j → z^2 = t j) := by
-  by_cases h : Edge X (b 0) j
-  · obtain ⟨f,n⟩ := Module.finrank_pos_iff_exists_ne_zero.mp (occurs_iff.mp h)
-    have e : Module.finrank ℂ (j.rep ⟶ X ⊗ X) = 1 :=
-      le_antisymm (T.multiplicityFree _ _) (occurs_iff.mp h)
-    have span := (finrank_eq_one_iff_of_nonzero' f n).mp e
-    obtain ⟨c,hc⟩ := span (f ≫ (w • (β_ X X).hom))
-    refine ⟨c,?_,fun _ => smul_left_injective ℂ n ?_⟩
-    · intro u
-      obtain ⟨l,rfl⟩ := span u
-      rw [Linear.smul_comp,← hc,smul_comm]
-    have sq := channelCrossing_sq ℂ r (b 0) j f
-    change (f ≫ (w • (β_ X X).hom)) ≫ (w • (β_ X X).hom) = _ at sq
-    rwa [← hc,Linear.smul_comp,← hc,smul_smul,← pow_two] at sq
-  refine ⟨0,fun f => ?_,fun hh => (h hh).elim⟩
-  have e : f = 0 := by by_contra n; exact h (occurs_of_in n)
-  simp [e]
+abbrev OnLine (j : SimpleClass C) (z : ℂ) : Prop :=
+  CrossingEigenvalue ℂ r (b 0) j z
 
 theorem spectrum : T.OnLine (a 0) 1 ∧ T.OnLine (a 2) (-w^3) ∧ T.OnLine (b 1) (w^8) := by
-  choose z hz hs using T.on_all
-  have e := twist_sq_dimension ℂ r (b 0)
-  have tr (i : L) : LinearMap.trace ℂ _ (channelCrossing ℂ r (b 0) i) =
-      z i * fusionMultiplicity ℂ X X i.rep := by
-    have eq : channelCrossing ℂ r (b 0) i = z i • LinearMap.id := by
-      ext f
-      exact hz i f
-    rw [eq,map_smul,LinearMap.trace_id,smul_eq_mul]
-    rfl
-  simp_rw [tr] at e
+  obtain ⟨z,hz,hs,e⟩ := crossing_spectrum ℂ r (b 0) (T.multiplicityFree _)
   have main := T.square 0 (fun i => z i * d i)
   rw [← T.unit,T.da,T.da,T.db] at main
   have eq : z (a 0) + z (a 2) + z (b 1) * q 1 = w^2 * q 0 := by
     rw [← T.db 0]
     refine Eq.trans ?_ e.symm
-    simp only [show sign 0 = 1 by rfl,show sign 2 = 1 by rfl,mul_one,zero_add] at main
-    rw [← main]
-    apply Finset.sum_congr rfl
-    intro i _
-    change _ = d i * _
-    ring
+    simpa only [show sign 0 = 1 by rfl,show sign 2 = 1 by rfl,mul_one,zero_add] using main.symm
+  have root (j : L) (h : Edge X (b 0) j) : z j ^ 2 = t j := hs j (occurs_iff.mp h)
   obtain ⟨h0,_,h2,h4,_⟩ := T.twists
-  obtain ⟨u,v,y⟩ := T.signs ((hs _ ((T.edge 3 0).mpr (by decide))).trans h0)
-    ((hs _ ((T.edge 3 2).mpr (by decide))).trans h2)
-    ((hs _ ((T.edge 3 4).mpr (by decide))).trans h4) eq
+  obtain ⟨u,v,y⟩ := T.signs ((root _ ((T.edge 3 0).mpr (by decide))).trans h0)
+    ((root _ ((T.edge 3 2).mpr (by decide))).trans h2)
+    ((root _ ((T.edge 3 4).mpr (by decide))).trans h4) eq
   rw [← u,← v,← y]
   exact ⟨hz _,hz _,hz _⟩
 

@@ -6,7 +6,7 @@ Created: 2026-12-27 19:21:24 +08:00
 module
 
 public import CatLib.Classification.Modular.Grothendieck
-public import CatLib.FusionCategory.Grothendieck.TableRealization
+public import CatLib.FusionCategory.Grothendieck.RealizationClasses
 
 @[expose] public section
 
@@ -25,13 +25,9 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 
 /-- A realization by a prime modular ribbon category. -/
-structure Model (a : PrimeModularRule) extends FusionTable.Realization.{1,0,0} ℂ a.entry.laws where
-  [braiding : BraidedCategory C]
-  ribbon : RibbonStructure C
+structure Model (a : PrimeModularRule) extends FusionTable.RibbonRealization.{1,0,0} ℂ a.entry.laws where
   prime : letI := BraidedFusionCategory.ofExisting ℂ C
           ribbon.IsPrimeModular ℂ
-
-attribute [instance] Model.braiding
 
 variable {a b : PrimeModularRule}
 

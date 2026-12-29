@@ -38,6 +38,20 @@ theorem twist_tau : (twist tau : ℂ) = Complex.exp (4 * Real.pi * Complex.I / 5
   norm_num [SlTwo.fibonacciWeight]
   ring
 
+/-- The trace of the nontrivial line is fixed by its twist, up to reversing
+the braiding. -/
+theorem twist_add_inv_tau :
+    (twist tau : ℂ) + (twist tau : ℂ)⁻¹ = -dimension tau := by
+  let x := Real.pi - Real.pi / 5
+  rw [twist_tau, dimension_tau, show 4 * (Real.pi : ℂ) * Complex.I / 5 =
+    (x : ℂ) * Complex.I by unfold x; push_cast; ring,
+    ← Complex.exp_neg, ← neg_mul, ← Complex.ofReal_neg,
+    Complex.exp_ofReal_mul_I, Complex.exp_ofReal_mul_I, Real.cos_neg, Real.sin_neg]
+  unfold x
+  rw [Real.cos_pi_sub, Real.cos_pi_div_five]
+  push_cast
+  ring
+
 namespace Conjugate
 variable (σ : ℂ →+* ℂ)
 variable [RigidCategory (Category σ)]
@@ -100,12 +114,7 @@ theorem yangLee_twist :
       Complex.exp_ofReal_mul_I, Complex.exp_ofReal_mul_I, Real.cos_neg, Real.sin_neg]
     push_cast
     ring
-  have t : (twist tau : ℂ) + (twist tau : ℂ)⁻¹ = -dimension tau := by
-    rw [twist_tau, dimension_tau, show 4 * (Real.pi : ℂ) * Complex.I / 5 =
-      ((Real.pi - Real.pi / 5 : ℝ) : ℂ) * Complex.I by push_cast; ring,
-      sum, Real.cos_pi_sub, Real.cos_pi_div_five]
-    push_cast
-    ring
+  have t := twist_add_inv_tau
   have z : w + w⁻¹ = -σ (dimension tau) := by
     rw [yangLee_dimension σ hσ]
     unfold w

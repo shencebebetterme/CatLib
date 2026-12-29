@@ -5,6 +5,7 @@ Created: 2026-12-14 23:17:01 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Dimension.GaloisRibbon
 public import CatLib.FusionCategory.Witt.DimensionSignature
 public import CatLib.FusionCategory.Witt.ChargeInvariant
 public import CatLib.Modular.MugerCriterion
@@ -28,12 +29,8 @@ variable (σ : ℂ ≃+* ℂ) (X : Model ℂ)
 /-- The scalar of a fixed twist changes by `σ` after conjugating the scalar action. -/
 theorem balancedTwistScalar_conjugate (t : BraidingTwist X.C) (i : SimpleClass X.C) :
     balancedTwistScalar (C := (X.conjugate σ).C) ℂ t i =
-      σ (balancedTwistScalar (C := X.C) ℂ t i) := by
-  have h := balancedTwistScalar_smul_id (C := (X.conjugate σ).C) ℂ t i
-  change σ.symm (balancedTwistScalar (C := (X.conjugate σ).C) ℂ t i) •
-    𝟙 i.rep = t.θ.hom.app i.rep at h
-  exact σ.symm_apply_eq.mp
-    (smul_left_injective ℂ (id_nonzero i.rep) (h.trans (balancedTwistScalar_smul_id ℂ t i).symm))
+      σ (balancedTwistScalar (C := X.C) ℂ t i) :=
+  conjugate_balancedTwistScalar (C := X.C) σ t i
 
 /-- The mixed pivotal Gauss sum is conjugated term by term. -/
 theorem pivotalGaussSum_conjugate (p : PivotalStructure X.C) :

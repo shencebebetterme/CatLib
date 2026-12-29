@@ -8,7 +8,7 @@ module
 public import CatLib.Classification.FiniteRepresentatives
 public import CatLib.FusionCategory.Finiteness.PointedRank
 public import CatLib.FusionCategory.Grothendieck.EquivalentTables
-public import CatLib.TensorCategory.BraidedAutoequivalence
+public import CatLib.FusionCategory.Finiteness.BraidedClasses
 
 /-! # From tensor representatives to ribbon representatives
 
@@ -29,52 +29,9 @@ open CategoryTheory
 universe u v w
 
 namespace RibbonStructure
-section Equivalence
-variable (k : Type*) [Field k] {C D E : Type*} [Category* C] [Category* D] [Category* E]
-    [MonoidalCategory C] [MonoidalCategory D] [MonoidalCategory E]
-    [Preadditive C] [Preadditive D] [Preadditive E] [Linear k C] [Linear k D] [Linear k E]
-    [RigidCategory C] [RigidCategory D] [RigidCategory E]
-    [BraidedCategory C] [BraidedCategory D] [BraidedCategory E]
-
-/-- A `k`-linear braided equivalence `F` preserving the ribbon twists,
-so `F.map (θᶜ X) = θᴰ (F.obj X)` for every object `X`. -/
-def EquivalentOver (r : RibbonStructure C) (s : RibbonStructure D) : Prop :=
-  ∃ F : LinearBraidedEquivalence k C D,
-    ∀ X, F.equiv.functor.map (r.θ.hom.app X) = s.θ.hom.app (F.equiv.functor.obj X)
-
-theorem EquivalentOver.refl (r : RibbonStructure C) : EquivalentOver k r r :=
-  ⟨LinearBraidedEquivalence.refl,fun _ => rfl⟩
-
-variable {k} {r : RibbonStructure C} {s : RibbonStructure D} {t : RibbonStructure E}
-
-theorem EquivalentOver.symm (h : EquivalentOver k r s) : EquivalentOver k s r := by
-  obtain ⟨F,hF⟩ := h
-  refine ⟨F.symm,fun X => ?_⟩
-  change F.equiv.inverse.map (s.θ.hom.app X) = r.θ.hom.app (F.equiv.inverse.obj X)
-  apply F.equiv.functor.map_injective
-  rw [hF]
-  apply (cancel_mono (F.equiv.counitIso.hom.app X)).mp
-  exact (F.equiv.counitIso.hom.naturality (s.θ.hom.app X)).trans
-    (s.θ.hom.naturality (F.equiv.counitIso.hom.app X))
-
-theorem EquivalentOver.trans (h : EquivalentOver k r s) (g : EquivalentOver k s t) :
-    EquivalentOver k r t := by
-  obtain ⟨F,hF⟩ := h
-  obtain ⟨G,hG⟩ := g
-  refine ⟨F.trans G,fun X => ?_⟩
-  exact (congrArg G.equiv.functor.map (hF X)).trans (hG _)
-
-end Equivalence
-
 variable (k : Type*) [Field k] {I : Type w} {C : I → Type u} [∀ i, Category.{v} (C i)]
     [∀ i, FusionCategory k (C i)] [∀ i, BraidedCategory (C i)]
     (r : ∀ i, RibbonStructure (C i))
-
-/-- Two indices represent the same ribbon category if they are related
-by a linear braided equivalence preserving the twist. -/
-def familySetoid : Setoid I where
-  r i j := EquivalentOver k (r i) (r j)
-  iseqv := ⟨fun _ => EquivalentOver.refl k _,fun h => h.symm,fun h g => h.trans g⟩
 
 /-- Refine a finite list of tensor representatives to a finite list
 of ribbon representatives, still drawn from the given family. -/

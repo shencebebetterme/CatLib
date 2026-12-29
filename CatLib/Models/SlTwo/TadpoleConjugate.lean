@@ -6,7 +6,7 @@ Created: 2026-12-19 12:05:40 +08:00
 module
 
 public import CatLib.Models.SlTwo.TadpoleRecognition
-public import CatLib.FusionCategory.Dimension.GaloisConjugate
+public import CatLib.FusionCategory.Dimension.GaloisRibbon
 
 /-! # Galois transport of the ribbon recognition criterion -/
 
@@ -32,21 +32,14 @@ omit [IsAlgClosed k] in
 theorem conjugate_dim (i : SimpleClass D) :
     let a := ribbonSimpleDimensionOver k S i
     letI := FusionCategory.conjugate (C := D) σ
-    ribbonSimpleDimensionOver k S i = σ a := by
-  have u := conjugate_unit_scalar (C := D) σ (S.trace (𝟙 i.rep))
-  have w := ribbonTrace_id_eq_ribbonSimpleDimensionOver k S i
-  let := FusionCategory.conjugate (C := D) σ
-  exact (ribbonTrace_id_eq_ribbonSimpleDimensionOver k S i).symm.trans (u.trans (congrArg σ w))
+    ribbonSimpleDimensionOver k S i = σ a :=
+  conjugate_ribbonSimpleDimension S σ i
 
 theorem conjugate_twist (i : SimpleClass D) :
     let a := twistScalar k S i
     letI := FusionCategory.conjugate (C := D) σ
-    twistScalar k S i = σ a := by
-  let a := twistScalar k S i
-  have u : σ.symm (σ a) • 𝟙 i.rep = S.θ.hom.app i.rep := by
-    rw [σ.symm_apply_apply]; exact twistScalar_smul_id k S i
-  let := FusionCategory.conjugate (C := D) σ
-  exact smul_left_injective k (id_nonzero i.rep) ((twistScalar_smul_id k S i).trans u.symm)
+    twistScalar k S i = σ a :=
+  conjugate_twistScalar S σ i
 
 variable (A : Alcove k r C) (R : RibbonStructure C) (B : Alcove k r D)
 

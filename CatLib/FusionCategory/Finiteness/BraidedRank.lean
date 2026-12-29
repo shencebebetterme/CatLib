@@ -6,6 +6,7 @@ Created: 2026-12-26 11:39:15 +08:00
 module
 
 public import CatLib.FusionCategory.Finiteness.BraidedBound
+public import CatLib.FusionCategory.Finiteness.BraidedClasses
 
 /-! # Rank finiteness for complex braided fusion categories
 
@@ -26,11 +27,6 @@ namespace LinearBraidedEquivalence
 
 variable (k : Type*) [Field k] {I : Type w} (C : I → Type u)
   [∀ i, Category.{v} (C i)] [∀ i, FusionCategory k (C i)] [∀ i, BraidedCategory (C i)]
-
-/-- Identify two members when there is a linear braided tensor equivalence. -/
-def familySetoid : Setoid I where
-  r i j := Nonempty (LinearBraidedEquivalence k (C i) (C j))
-  iseqv := ⟨fun _ => ⟨refl⟩, fun ⟨F⟩ => ⟨F.symm⟩, fun ⟨F⟩ ⟨G⟩ => ⟨F.trans G⟩⟩
 
 /-- Refine tensor representatives to braided representatives by pulling back
 the braiding. Each new representative is chosen in the original family. -/
