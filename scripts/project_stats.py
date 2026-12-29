@@ -1,4 +1,4 @@
-"""Print the README statistics for committed sources. Use --write to refresh the table."""
+"""Print the README statistics for committed sources. Use --write to refresh or --check to verify them."""
 
 import argparse
 from collections import Counter
@@ -85,15 +85,41 @@ def statistics():
     ])
 
 
+def reader_count(source, root):
+    """Count distinct public subject or paper imports, including only main paper readers."""
+    suffix = r"\.Main" if root == "papers" else ""
+    pattern = rf"^public import {re.escape(root)}\.(\w+){suffix}[ \t]*$"
+    return len(set(re.findall(pattern, code(source), re.MULTILINE)))
+
+
+def refresh_readme(text, table, subjects, papers):
+    before, rest = text.split("<!-- core-stats -->")
+    _, after = rest.split("<!-- /core-stats -->")
+    for label, count in (("subjects", subjects), ("indexed papers", papers)):
+        before, hits = re.subn(rf"\*\*[0-9,]+ {label}\*\*", f"**{count:,} {label}**", before)
+        if hits != 1:
+            raise ValueError(f"Expected one README count for {label}")
+    return before + "<!-- core-stats -->\n" + table + "\n<!-- /core-stats -->" + after
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--write", action="store_true")
+    mode.add_argument("--check", action="store_true")
     args = parser.parse_args()
     table = statistics()
     print(table)
-    if args.write:
+    if args.write or args.check:
+        counts = [
+            reader_count(subprocess.check_output(
+                ["git", "show", f"HEAD:{root}.lean"], encoding="utf-8"), root)
+            for root in ("results", "papers")
+        ]
         readme = Path("README.md")
-        before, rest = readme.read_text(encoding="utf-8").split("<!-- core-stats -->")
-        _, after = rest.split("<!-- /core-stats -->")
-        readme.write_text(before + "<!-- core-stats -->\n" + table +
-                          "\n<!-- /core-stats -->" + after, encoding="utf-8")
+        text = readme.read_text(encoding="utf-8")
+        updated = refresh_readme(text, table, *counts)
+        if args.write:
+            readme.write_text(updated, encoding="utf-8")
+        elif updated != text:
+            raise SystemExit("README statistics differ from HEAD. Run python scripts/project_stats.py --write")

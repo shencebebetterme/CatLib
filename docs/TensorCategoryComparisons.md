@@ -212,6 +212,20 @@ and [quantum sl₂ reader](../results/SlTwo.lean).
   tensor equivalence and computes pivotal traces. Both
   [sum frames](../CatLib/FusionCategory/Frobenius/PresentedWords.lean) and
   [marked words](../CatLib/FusionCategory/Frobenius/TargetTags.lean) use this construction.
+* [Central translation](../CatLib/TensorCategory/Module/DualCenterAction.lean)
+  gives the same comparison `ModuleFunctor.centralTranslationCrossing` for
+  endofunctors and for functors between different module categories.
+  For a rigid acting category, enable
+  `attribute [local instance] CatLib.actionLeft_preservesFiniteColimits`.
+  This [consequence of the two adjunctions](../CatLib/TensorCategory/Module/ExactActionProjectives.lean)
+  requires no abelian or linear structure.
+* [`IsFourCocycle.comap`](../CatLib/GroupTheory/FourCocycle.lean) pulls back
+  cocycles along homomorphisms between groups in different universes.
+  [`pullback_class`](../CatLib/GroupTheory/FourCocyclePullback.lean) computes
+  the induced map on fourth cohomology in a common universe.
+* [`HasWeight.torusInv_apply`](../CatLib/HopfAlgebra/Quantum/DividedPowerWeights.lean)
+  computes the inverse torus action directly from the weight equation.
+  It works in arbitrary characteristic.
 * [`ClassifiedBy`](../CatLib/Classification/Invariant.lean) separates realization
   of the allowed labels from recognition of the equivalence relation.
   Use [`ofEquiv` or `ofLabels`](../CatLib/Classification/InvariantEquivalence.lean)
@@ -222,3 +236,90 @@ and [quantum sl₂ reader](../results/SlTwo.lean).
   allows independent universes for labels, scalars, objects and morphisms.
   Identifying the simple classes requires no chosen sums. Finite sums give the
   equivalence with graded vector spaces. See the [regression tests](../Tests/SchurGenerators.lean).
+
+## Compilation cost and imports
+
+A clean build of [the Lean sources at d1ac55a5f](https://github.com/shencebebetterme/CatLib/commit/d1ac55a5f030cdc0038b9611ecb250e3bd6bbd04)
+took **1 h 26 min 39 s** with `LEAN_NUM_THREADS=24 lake --no-cache build`.
+This builds the default targets `CatLib`, `books`, `papers` and `results`.
+The project build directory started empty. Pinned dependencies, including Mathlib,
+were already built. Lake completed 28,922 jobs, including dependency checks.
+A second pass with `LEAN_NUM_THREADS=24 lake --no-cache --no-build build`
+confirmed that all targets were current in 8.05 seconds.
+
+In the same build, the [public axiom audit](../scripts/audit_catlib.lean)
+checked 311,424 exported declarations across the 14,999 CatLib modules
+reached by `import CatLib`. It accepts only `propext`, `Classical.choice`
+and `Quot.sound`.
+
+For an edit to one module, the following measurements include loading its dependencies,
+checking the file and writing a temporary `.olean`. Each sample starts a fresh
+`lean -j2 -DautoImplicit=false` process with the imports already built.
+Counts refer to distinct CatLib modules. The total includes direct imports and
+their dependencies, with each module counted once. Module names omit the `CatLib.` prefix.
+
+| Module | Direct | Total | Three runs (s) | Median (s) |
+| --- | ---: | ---: | ---: | ---: |
+| [`Classification.InvariantEquivalence`](../CatLib/Classification/InvariantEquivalence.lean) | 1 | 2 | 3.030, 2.489, 2.707 | 2.707 |
+| [`CategoryTheory.Semisimple.SchurComparison`](../CatLib/CategoryTheory/Semisimple/SchurComparison.lean) | 5 | 65 | 8.047, 7.034, 7.963 | 7.963 |
+| [`CategoryTheory.Linear.MonoidalTransport`](../CatLib/CategoryTheory/Linear/MonoidalTransport.lean) | 1 | 1 | 3.334, 3.558, 3.179 | 3.334 |
+| [`CategoryTheory.Linear.EndAlgebraEquivalence`](../CatLib/CategoryTheory/Linear/EndAlgebraEquivalence.lean) | 0 | 0 | 4.018, 3.130, 3.453 | 3.453 |
+| [`FusionCategory.Equivalence`](../CatLib/FusionCategory/Equivalence.lean) | 5 | 33 | 5.754, 5.915, 6.846 | 5.915 |
+| [`FusionCategory.ObjectPresentation`](../CatLib/FusionCategory/ObjectPresentation.lean) | 3 | 153 | 7.262, 7.350, 6.535 | 7.262 |
+| [`TensorCategory.Resize`](../CatLib/TensorCategory/Resize.lean) | 4 | 34 | 5.651, 7.694, 7.164 | 7.164 |
+| [`Models.SlTwo.E7Extension`](../CatLib/Models/SlTwo/E7Extension.lean) | 3 | 1,461 | 11.501, 14.313, 11.013 | 11.501 |
+| [`Models.SlTwo.E8Extension`](../CatLib/Models/SlTwo/E8Extension.lean) | 3 | 1,464 | 10.522, 8.615, 9.390 | 9.390 |
+| [`Models.SlTwo.QuantumModuleProducts`](../CatLib/Models/SlTwo/QuantumModuleProducts.lean) | 2 | 2,069 | 7.579, 6.922, 6.604 | 6.922 |
+| [`Models.SlTwo.QuantumRibbon`](../CatLib/Models/SlTwo/QuantumRibbon.lean) | 3 | 2,088 | 6.736, 7.866, 6.802 | 6.802 |
+| [`FusionCategory.Grading.PicardExtensionCriterion`](../CatLib/FusionCategory/Grading/PicardExtensionCriterion.lean) | 2 | 2,031 | 6.245, 6.052, 5.953 | 6.052 |
+| [`FusionCategory.Grading.LiftedClassification`](../CatLib/FusionCategory/Grading/LiftedClassification.lean) | 4 | 2,057 | 9.604, 9.569, 9.243 | 9.569 |
+| [`FusionCategory.Morita.CenterFullyFaithful`](../CatLib/FusionCategory/Morita/CenterFullyFaithful.lean) | 3 | 1,676 | 5.439, 5.518, 5.780 | 5.518 |
+| [`HopfAlgebra.Quantum.HighestWeight.SimpleTensor`](../CatLib/HopfAlgebra/Quantum/HighestWeight/SimpleTensor.lean) | 2 | 96 | 6.407, 5.708, 5.621 | 5.708 |
+| [`HopfAlgebra.Quantum.HighestWeight.RepresentationRing`](../CatLib/HopfAlgebra/Quantum/HighestWeight/RepresentationRing.lean) | 2 | 211 | 5.485, 5.380, 5.768 | 5.485 |
+| [`HopfAlgebra.Quantum.HighestWeight.SimpleClasses`](../CatLib/HopfAlgebra/Quantum/HighestWeight/SimpleClasses.lean) | 4 | 223 | 5.509, 5.587, 5.166 | 5.509 |
+| [`HopfAlgebra.Quantum.HighestWeight.GenericRealization`](../CatLib/HopfAlgebra/Quantum/HighestWeight/GenericRealization.lean) | 2 | 74 | 6.235, 6.097, 6.002 | 6.097 |
+| [`HopfAlgebra.Quantum.HighestWeight.GenericEquivalence`](../CatLib/HopfAlgebra/Quantum/HighestWeight/GenericEquivalence.lean) | 6 | 281 | 5.055, 4.785, 6.403 | 5.055 |
+| [`Models.SlTwo.GenericClebschGordan`](../CatLib/Models/SlTwo/GenericClebschGordan.lean) | 5 | 302 | 4.822, 5.040, 5.142 | 5.040 |
+| [`Models.SlTwo.QuantumMonoidal`](../CatLib/Models/SlTwo/QuantumMonoidal.lean) | 4 | 676 | 5.776, 5.592, 6.175 | 5.776 |
+| [`TemperleyLieb.TiltingMonoidal`](../CatLib/TemperleyLieb/TiltingMonoidal.lean) | 3 | 737 | 5.294, 5.131, 4.969 | 5.131 |
+| [`Models.VerlindeTwo.Alcove`](../CatLib/Models/VerlindeTwo/Alcove.lean) | 2 | 23 | 6.370, 6.741, 6.740 | 6.740 |
+| [`Models.VerlindeTwo.TensorAction`](../CatLib/Models/VerlindeTwo/TensorAction.lean) | 2 | 25 | 3.490, 3.667, 3.709 | 3.667 |
+| [`Models.VerlindeTwo.Negligible`](../CatLib/Models/VerlindeTwo/Negligible.lean) | 1 | 25 | 38.757, 37.328, 38.423 | 38.423 |
+
+### Level-two comparison
+
+The same measurement on [c3a52b35b](https://github.com/shencebebetterme/CatLib/commit/c3a52b35b2ff361b4bf513bc41ad293b411c6f1a) gives a baseline for the three
+level-two clients. The alcove now imports Weyl relations directly.
+The [trace calculation](../CatLib/Models/VerlindeTwo/Negligible.lean) contracts
+a diagonal index of $\Delta(E)$ before splitting on the two weights. It also
+discards missing channels before expanding sums. Its direct import count is
+unchanged. The proof, transitive dependencies and host load all affect these
+measurements.
+
+| Module | Direct, before → after | Total, before → after | Median (s), before → after |
+| --- | ---: | ---: | ---: |
+| [`Models.VerlindeTwo.Alcove`](../CatLib/Models/VerlindeTwo/Alcove.lean) | 2 → 2 | 150 → 23 | 14.433 → 6.740 |
+| [`Models.VerlindeTwo.TensorAction`](../CatLib/Models/VerlindeTwo/TensorAction.lean) | 1 → 2 | 151 → 25 | 4.155 → 3.667 |
+| [`Models.VerlindeTwo.Negligible`](../CatLib/Models/VerlindeTwo/Negligible.lean) | 1 → 1 | 152 → 25 | 557.825 → 38.423 |
+
+### Reproducing the measurements
+
+After building the targets, pass one or more full module names to the
+[measurement script](../scripts/measure_modules.lean).
+
+```sh
+lake env lean --run scripts/measure_modules.lean \
+  CatLib.Classification.InvariantEquivalence \
+  CatLib.Models.VerlindeTwo.Negligible
+```
+
+To reproduce the earlier measurements, keep a copy of this script outside
+the checkout. Build the baseline revision and run the script by its absolute path
+from that revision’s project root with the same module names.
+
+The runs used Lean 4.35.0 on a shared Linux x86-64 host with AMD EPYC 9654
+processors. Other builds ran concurrently. The host limits the number of memory
+mappings per process. On this host an additional `LD_PRELOAD` setting made
+Lean use its portable reader for small mapped regions up to 128 KiB. The
+measurement script itself leaves memory mapping to Lean. Wall times vary
+with load and filesystem caching.

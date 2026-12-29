@@ -14,26 +14,26 @@ construct WZW categories, classify fusion rings and prove new theorems about top
 
 | [Browse theorems](results/README.md) | [Explore research papers](papers/README.md) | [Read EGNO](books/Etingof_Tensor_Categories/Coverage.md#coverage-by-chapter) |
 | --- | --- | --- |
-| **48 subjects** organized by mathematical question | **174 indexed papers** with Lean readers | **99.75%** of numbered results have direct Lean checks |
+| **55 subjects** organized by mathematical question | **175 indexed papers** with Lean readers | **99.75%** of numbered results have direct Lean checks |
 
 [Mathematical highlights](docs/MathematicalHighlights.md) · [Try CatLib](#try-catlib) · [Proof coverage](#proof-coverage-and-verification) · [Install](#build-catlib) · [Choose an import](docs/UsingCatLib.md)
 
 <!-- core-stats -->
 | Core modules | Definitions | Theorems and lemmas | Lines of Lean code |
 | ---: | ---: | ---: | ---: |
-| **12,154** | **23,173** | **53,419** | **951,976** |
+| **18,691** | **37,499** | **98,297** | **1,706,233** |
 
 <details>
-<summary>Inside the core library and the 14,314 Lean files in the repository</summary>
+<summary>Inside the core library and the 21,125 Lean files in the repository</summary>
 
 | Core directory | Modules | Core directory | Modules |
 | --- | ---: | --- | ---: |
-| [FusionCategory](CatLib/FusionCategory/) | 4,294 | [TwoCategory](CatLib/TwoCategory/) | 612 |
-| [TensorCategory](CatLib/TensorCategory/) | 2,063 | [RepresentationTheory](CatLib/RepresentationTheory/) | 358 |
-| [CategoryTheory](CatLib/CategoryTheory/) | 1,052 | [Classification](CatLib/Classification/) | 324 |
-| [HopfAlgebra](CatLib/HopfAlgebra/) | 923 | [GroupTheory](CatLib/GroupTheory/) | 314 |
-| [Models](CatLib/Models/) | 879 | [NumberTheory](CatLib/NumberTheory/) | 211 |
-| [Modular](CatLib/Modular/) | 666 | [FusionRing](CatLib/FusionRing/) | 150 |
+| [FusionCategory](CatLib/FusionCategory/) | 5,187 | [Modular](CatLib/Modular/) | 793 |
+| [TensorCategory](CatLib/TensorCategory/) | 3,208 | [RepresentationTheory](CatLib/RepresentationTheory/) | 393 |
+| [CategoryTheory](CatLib/CategoryTheory/) | 2,106 | [GroupTheory](CatLib/GroupTheory/) | 374 |
+| [TwoCategory](CatLib/TwoCategory/) | 1,486 | [Classification](CatLib/Classification/) | 373 |
+| [HopfAlgebra](CatLib/HopfAlgebra/) | 1,470 | [BraidGroup](CatLib/BraidGroup/) | 313 |
+| [Models](CatLib/Models/) | 1,068 | [OperatorAlgebra](CatLib/OperatorAlgebra/) | 273 |
 
 Core counts cover CatLib/ only. Definitions include abbreviations. The script counts
 explicit declarations in source files and excludes blank and comment-only lines.
@@ -74,6 +74,12 @@ The [quantum-group construction](CatLib/Models/WZW/AllTypes.lean) identifies the
 with alcove weights and computes their dimensions, duals, twists, normalized S-matrix and
 Verlinde multiplicities. For example, in type $A_2$ at level 3, the adjoint simple occurs
 [exactly twice in its own tensor square](Tests/WZWAllTypes.lean).
+
+For SU(2) at positive level the [ADE classification](results/ADEModuleGraphs.lean)
+includes E₇ at level 16 and E₈ at level 28. The
+[tensor category comparison guide](docs/TensorCategoryComparisons.md) explains
+which Temperley–Lieb and quantum group comparisons preserve the tensor structure.
+It also records the hypotheses behind the center, extension and character ring results.
 
 ### 03 · Classification of low-rank fusion rings
 
@@ -160,10 +166,9 @@ Tambara–Yamagami categories and WZW families.
 
 ## Research highlights
 
-The [paper catalog](papers/README.md) lists all 174 papers by date. It includes the
-[113 papers in the thematic guide](docs/papers/README.md), the
-[52-paper expansion on fusion and modular categories](docs/papers/Expansion.md)
-and nine other papers.
+The [paper catalog](papers/README.md) lists all papers by date. Two collections
+have their own guides, the [113 thematic papers](docs/papers/README.md) and the
+[52-paper expansion on fusion and modular categories](docs/papers/Expansion.md).
 
 The expansion covers exact sequences and factorizations, Hopf monads, character theory
 and modular invariants. Its [progress notes](docs/papers/Expansion.md#progress) identify
@@ -253,7 +258,8 @@ hypotheses and constructions with their mathematical sources.
   of the declarations in each reader. A reader may cover only part of a paper.
 
 To reproduce the source counts from the current Git commit, run
-`python scripts/project_stats.py`. Add `--write` to refresh the table.
+`python scripts/project_stats.py`. Use `--check` to verify the table and the
+subject and paper counts, or `--write` to refresh them.
 
 ## Browse definitions and theorems
 
@@ -266,6 +272,7 @@ For a book or paper, start with the [textbooks](#textbooks) or [paper catalog](p
 Use `import CatLib` for the [main library](CatLib.lean) or a focused import such as
 `import CatLib.Models.WZW`. The [import guide](docs/UsingCatLib.md) covers the category hierarchy,
 module categories, concrete models and typeclass inference.
+For selected modules, compare the [measured build times and imports](docs/TensorCategoryComparisons.md#compilation-cost-and-imports).
 
 ### Textbooks
 
