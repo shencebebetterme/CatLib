@@ -21,10 +21,10 @@ variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
-variable {p : Parameters}
+variable {p : Parameters} {σ : Shape}
 
 variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
-    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X} {t : Skein p X'}
+    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X σ} {t : Skein p X' σ}
 open Skein
 open TensorLink
 variable {n : ℕ}

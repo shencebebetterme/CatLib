@@ -5,6 +5,7 @@ Created: 2026-12-17 18:18:59 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.CondensationModel
 public import CatLib.FusionCategory.ModularHeight.IsingPairReverse
 public import CatLib.FusionCategory.Witt.Galois
 public import CatLib.FusionCategory.Witt.HalfDimension
@@ -29,10 +30,8 @@ variable (X : Witt.Model ℂ) (σ : ℂ ≃+* ℂ)
 
 /-- The old basis, now semilinearly transported, computes the same rank. -/
 theorem conjugate_hom (V W : X.C) :
-    Module.finrank ℂ ((show (X.conjugate σ).C from V) ⟶ W) = Module.finrank ℂ (V ⟶ W) := by
-  let b := conjugateBasis (V := V ⟶ W) σ
-  exact (@Module.finrank_eq_card_basis _ _ _ _ (Module.compHom _ σ.symm.toRingHom) _ _ _ b).trans
-    (Fintype.card_fin _)
+    Module.finrank ℂ ((show (X.conjugate σ).C from V) ⟶ W) = Module.finrank ℂ (V ⟶ W) :=
+  conjugate_hom_finrank σ V W
 
 /-- Frobenius–Perron dimension is unchanged on every object. -/
 theorem conjugate_fpDim (V : X.C) :
@@ -102,26 +101,15 @@ def IsingFactor.conjugate (F : IsingFactor X b)
 theorem conjugate_etale (σ : ℂ ≃+* ℂ) (K : X.C) [MonObj K]
     (hK : IsConnectedEtaleAlgebraObject ℂ K) :
     IsConnectedEtaleAlgebraObject ℂ (show (X.conjugate σ).C from K) :=
-  ⟨hK.1, (conjugate_hom X σ (𝟙_ X.C) K).trans hK.2⟩
+  (conjugate_etale_iff σ K).mpr hK
 
 /-- Condensation and conjugation have the same objects, tensor product
 and braiding. The identity equivalence avoids identifying choices of duals. -/
 def localConjugateEquiv (σ : ℂ ≃+* ℂ) (K : X.C) [MonObj K]
     (hK : IsConnectedEtaleAlgebraObject ℂ K) :
     ModelEquivalence ((X.condense K hK).conjugate σ)
-      ((X.conjugate σ).condense K (conjugate_etale (X := X) σ K hK)) := by
-  letI := hK.1.1
-  let modelLinear (Y : Witt.Model ℂ) : Linear ℂ Y.C := inferInstance
-  let a := modelLinear ((X.condense K hK).conjugate σ)
-  let b := modelLinear ((X.conjugate σ).condense K (conjugate_etale (X := X) σ K hK))
-  refine @LinearBraidedEquivalence.mk ℂ _ (LocalModules K) (LocalModules K) _ _ _ _ _ _ _ a _ b
-    CategoryTheory.Equivalence.refl (inferInstanceAs (𝟭 (LocalModules K)).Braided)
-    (inferInstanceAs (𝟭 (LocalModules K)).Additive) ?_
-  refine @CategoryTheory.Functor.Linear.mk ℂ _ (LocalModules K) (LocalModules K) _ _ _ _ a b _ ?_
-  intro U V f r
-  apply ObjectProperty.hom_ext
-  apply Monad.Algebra.Hom.ext
-  rfl
+      ((X.conjugate σ).condense K (conjugate_etale (X := X) σ K hK)) :=
+  X.condenseConjugateEquiv σ K hK
 
 theorem IsingFactor.map_objects {Y : Witt.Model ℂ} (F : IsingFactor X b)
     (E : LinearBraidedEquivalence ℂ X.C Y.C) :

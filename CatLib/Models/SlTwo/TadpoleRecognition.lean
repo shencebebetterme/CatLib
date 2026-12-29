@@ -77,12 +77,9 @@ theorem braided : Nonempty F.Braided := by
   let := exactPairingCongrRight (X := B.gen) B.dual
   obtain ⟨U⟩ := edges A.graph
   obtain ⟨V⟩ := edges B.graph
-  obtain ⟨s,w⟩ := match_of_dim U V R S (closure R A.dual) (closure S B.dual) d
-  obtain ⟨P,l⟩ := U.link V F e s
-  have p := U.dual V F e s l w
-  let a := eqToIso (congrArg SimpleClass.rep A.zero) ≪≫ fusionUnitClassRepIso k
-  let b := eqToIso (congrArg SimpleClass.rep B.zero) ≪≫ fusionUnitClassRepIso k
-  let v := b.symm ≪≫ e 0 ≪≫ F.mapIso a
+  obtain ⟨P,p⟩ := A.selfDualLink B F e
+    (match_of_dim U V R S (closure R A.dual) (closure S B.dual) d)
+  let v := A.unitIso B F e
   obtain ⟨g,q⟩ := A.square_full F p (β_ A.gen A.gen).hom
   have z : g = (β_ B.gen B.gen).hom := (cancel_mono ((P.mul P).value v).hom).mp
     ((q.value_natural v).trans (A.compare_square R B S h d t F e _))
@@ -115,9 +112,7 @@ theorem ribbon :
     ∃ E : LinearBraidedEquivalence k C D,
       (∀ i, Nonempty ((B.label i).rep ≅ E.equiv.functor.obj (A.label i).rep)) ∧
       ∀ Z, E.equiv.functor.map (R.θ.hom.app Z) = S.θ.hom.app (E.equiv.functor.obj Z) := by
-  let v : ChannelComparison.Labels (fun i => (A.label i).rep) := ⟨A.label,fun _ => Iso.refl _⟩
-  let w : ChannelComparison.Labels (fun i => (B.label i).rep) := ⟨B.label,fun _ => Iso.refl _⟩
-  obtain ⟨E,lin,⟨g⟩⟩ := v.equivalence (k := k) w
+  obtain ⟨E,lin,⟨g⟩⟩ := A.labels.equivalence (k := k) B.labels
   let : E.functor.Additive := Functor.additive_of_preserves_binary_products E.functor
   let : E.functor.Linear k := lin
   obtain ⟨b⟩ := A.braided R B S h d t E.functor g

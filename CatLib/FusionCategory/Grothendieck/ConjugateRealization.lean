@@ -43,4 +43,30 @@ def RibbonRealization.conjugate (P : RibbonRealization k h) (σ : k ≃+* k) :
 @[simp] theorem Realization.conjugate_labels (P : Realization k h) (σ : k ≃+* k) :
     (P.conjugate σ).labels = P.labels := rfl
 
+open FusionCenter
+
+/-- Reading numerical invariants at the original labels avoids unfolding
+the realization and its transported scalar action. -/
+theorem RibbonRealization.conjugate_twistScalar (P : RibbonRealization k h) (σ : k ≃+* k)
+    (i : Fin n) :
+    twistScalar k (P.conjugate σ).ribbon ((P.conjugate σ).labels i) =
+      σ (twistScalar k P.ribbon (P.labels i)) :=
+  CatLib.conjugate_twistScalar P.ribbon σ (P.labels i)
+
+theorem RibbonRealization.conjugate_dimension (P : RibbonRealization k h) (σ : k ≃+* k)
+    (i : Fin n) :
+    ribbonSimpleDimensionOver k (P.conjugate σ).ribbon ((P.conjugate σ).labels i) =
+      σ (ribbonSimpleDimensionOver k P.ribbon (P.labels i)) :=
+  CatLib.conjugate_ribbonSimpleDimension P.ribbon σ (P.labels i)
+
+theorem RibbonRealization.conjugate_sMatrix (P : RibbonRealization k h) (σ : k ≃+* k)
+    (i j : Fin n) :
+    (P.conjugate σ).ribbon.sMatrix k ((P.conjugate σ).labels i) ((P.conjugate σ).labels j) =
+      σ (P.ribbon.sMatrix k (P.labels i) (P.labels j)) :=
+  CatLib.conjugate_sMatrix P.ribbon σ (P.labels i) (P.labels j)
+
+theorem RibbonRealization.conjugate_modular_iff (P : RibbonRealization k h) (σ : k ≃+* k) :
+    (P.conjugate σ).ribbon.IsModular k ↔ P.ribbon.IsModular k :=
+  CatLib.conjugate_isModular_iff P.ribbon σ
+
 end CatLib.FusionTable

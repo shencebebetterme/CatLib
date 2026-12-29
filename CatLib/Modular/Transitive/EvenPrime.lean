@@ -6,6 +6,7 @@ Created: 2026-12-19 12:11:29 +08:00
 module
 
 public import CatLib.Modular.Transitive.RibbonClassification
+public import CatLib.Models.SlTwo.EvenRule
 
 /-! # Primeness and twist order from the odd-level even fusion table -/
 
@@ -25,6 +26,7 @@ local notation "Sub" => ClosedSimpleClasses ℂ C
 variable {k : ℕ}
 set_option backward.isDefEq.respectTransparency false
 
+omit [Fintype (SimpleClass C)] in
 theorem even_prime (hk : 3 ≤ k) (odd : k % 2 = 1)
     (e : Fin (k/2+1) ≃ SimpleClass C) (u : e 0 = fusionUnitClass ℂ)
     (tab : categoryTable ℂ e = evenTable k) : Prime (⊤ : Sub) := by
@@ -37,35 +39,7 @@ theorem even_prime (hk : 3 ≤ k) (odd : k % 2 = 1)
     have m : e g ∈ (⊤ : Sub) := trivial
     rw [h] at m
     exact n m
-  intro A _
-  by_cases all : ∀ i ∈ A, i = fusionUnitClass ℂ
-  · exact Or.inl (le_antisymm all (trivial_le _))
-  push Not at all
-  obtain ⟨i,hi,ni⟩ := all
-  obtain ⟨a,rfl⟩ := e.surjective i
-  have pos : 0 < a.val := by
-    by_contra! z
-    exact ni ((congrArg e (Fin.ext (by simpa using z : a.val = (0:Fin (k/2+1)).val))).trans u)
-  have gen : e g ∈ A := by
-    apply A.mul (e a) (e a) _ hi hi
-    change categoryTable ℂ e a a g ≠ 0
-    rw [tab]
-    change fusionCoeff k (2*a.val) (2*a.val) (2*1) ≠ 0
-    simp only [fusionCoeff,Nat.even_iff]
-    split <;> omega
-  right
-  apply top_unique
-  intro i _
-  obtain ⟨a,rfl⟩ := e.surjective i
-  induction a using Fin.induction with
-  | zero => rw [u]; exact A.unit
-  | succ j ih =>
-    apply A.mul (e j.castSucc) (e g) _ (ih trivial) gen
-    change categoryTable ℂ e j.castSucc g j.succ ≠ 0
-    rw [tab]
-    change fusionCoeff k (2*j.val) (2*1) (2*(j.val+1)) ≠ 0
-    simp only [fusionCoeff,Nat.even_iff]
-    split <;> omega
+  exact fun A _ => even_closed odd e tab A
 
 theorem even_prime_action (r : RibbonStructure C) (hk : 3 ≤ k) (pr : (k+2).Prime)
     (e : Fin (k/2+1) ≃ SimpleClass C) (u : e 0 = fusionUnitClass ℂ)

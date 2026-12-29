@@ -58,11 +58,7 @@ theorem from_table (e : Fin 2 ≃ SimpleClass C) (u : e 0 = fusionUnitClass ℂ)
     change _ = (categoryTable ℂ e 1 1 0 : ℝ) * _ + (categoryTable ℂ e 1 1 1 : ℝ) * _ at d
     rw [m,m,u,fusionFPDim_iso ℂ (fusionUnitClassRepIso ℂ),fusionFPDim_unit] at d
     simpa [pow_two] using d
-  have dim : fusionFPDim ℂ (e 1).rep = φ := by
-    have factor : (fusionFPDim ℂ (e 1).rep - φ) * (fusionFPDim ℂ (e 1).rep * φ + 1) = 0 := by
-      linear_combination φ * eq - fusionFPDim ℂ (e 1).rep * Real.goldenRatio_sq
-    exact sub_eq_zero.mp ((mul_eq_zero.mp factor).resolve_right
-      (add_pos (mul_pos (fusionFPDim_rep_pos ℂ (e 1)) Real.goldenRatio_pos) one_pos).ne')
+  have dim := fibonacci_fpDim ℂ eq
   have ne : fusionUnitClass ℂ ≠ e 1 := u ▸ e.injective.ne (by decide : (0 : Fin 2) ≠ 1)
   have all : ∀ i, i ≠ e 1 → i = fusionUnitClass ℂ := by
     intro i h

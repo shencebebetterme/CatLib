@@ -18,49 +18,46 @@ The pentagon then propagates δJ=ω from the third entry g to every power.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.AbelianThreeCocycle
+namespace CatLib
 
 variable {G A : Type*} [CommGroup G] [CommGroup A]
 
-private theorem rotate_product (g : G) (f : G → A) :
-    ∏ i ∈ Finset.range (orderOf g), f (g^i * g) = ∏ i ∈ Finset.range (orderOf g), f (g^i) := by
-  let N := orderOf g
-  have e := (Finset.prod_range_succ' (fun i => f (g^i)) N).symm.trans
-    (Finset.prod_range_succ (fun i => f (g^i)) N)
-  simpa only [N, pow_zero, pow_orderOf_eq_one, pow_succ, mul_left_inj] using e
+private theorem rotate_product_pow (g : G) (f : G → A) {m : ℕ} (hm : g^m = 1) :
+    ∏ i ∈ Finset.range m, f (g^i * g) = ∏ i ∈ Finset.range m, f (g^i) := by
+  have e := (Finset.prod_range_succ' (fun i => f (g^i)) m).symm.trans
+    (Finset.prod_range_succ (fun i => f (g^i)) m)
+  simpa only [pow_zero, hm, pow_succ, mul_left_inj] using e
 
-/-- For any finite cyclic group, the underlying ordinary associator class
-vanishes when the diagonal trace is trivial. -/
-theorem exists_cyclic_associator_cochain [Finite G] [IsCyclic G] (v : cocycles G A)
-    (diag : ∀ x, v.val.2 x x = 1) :
-    ∃ j : G → G → A, v.val.1 = associatorCoboundary j := by
-  classical
-  let ω := v.val.1
-  let c := v.val.2
-  have h : Laws ω c := v.property
-  obtain ⟨η, hη, nη, j₀, hj₀⟩ := h.pentagon.exists_normalized
-  let w := v / boundary G A j₀
-  have hw : Laws w.val.1 w.val.2 := w.property
-  have wη (x y z) : w.val.1 x y z = η x y z :=
-    (div_eq_iff_eq_mul).mpr (hj₀ x y z)
-  have wd (x : G) : w.val.2 x x = 1 := by
-    change v.val.2 x x / (j₀ x x / j₀ x x) = 1
-    simp [diag]
-  obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := G)
-  have repr (a : G) : ∃ n : ℕ, g^n = a := mem_powers_iff_mem_zpowers.mpr (hg a)
-  let l (a : G) := (repr a).choose
-  have hl (a : G) := (repr a).choose_spec
+private theorem rotate_product (g : G) (f : G → A) :
+    ∏ i ∈ Finset.range (orderOf g), f (g^i * g) = ∏ i ∈ Finset.range (orderOf g), f (g^i) :=
+  rotate_product_pow g f (pow_orderOf_eq_one g)
+
+/-- The cyclic period is unchanged by arbitrary changes of tensorator,
+including those which change the unit constraints. -/
+theorem AssociatorCohomologous.period_eq {ω η : G → G → G → A}
+    (h : AssociatorCohomologous ω η) (g : G) {m : ℕ} (hm : g^m = 1) :
+    ∏ i ∈ Finset.range m, ω g (g^i) g = ∏ i ∈ Finset.range m, η g (g^i) g := by
+  obtain ⟨j,hj⟩ := h
+  have e := Finset.prod_congr (s₁ := Finset.range m) rfl
+    (fun i _ => hj.coherence g (g^i) g)
+  simp only [Finset.prod_mul_distrib, mul_comm g (g^_)] at e
+  rw [rotate_product_pow g (fun z => j z g) hm, rotate_product_pow g (j g) hm] at e
+  apply mul_left_cancel (a := (∏ i ∈ Finset.range m, j g (g^i)) *
+    (∏ i ∈ Finset.range m, j (g^i) g))
+  exact e.trans (by ac_rfl)
+
+namespace IsAssociatorCocycle
+
+variable {η : G → G → G → A} (hη : IsAssociatorCocycle η) (nη : IsNormalizedAssociator η)
+include hη nη
+
+/-- Multiplying the pentagon over a generator orbit computes the period
+with any power of that generator in the first variable. -/
+theorem period_pow (g : G) (m : ℕ) :
+    ∏ i ∈ Finset.range (orderOf g), η (g^m) (g^i) g =
+      (∏ i ∈ Finset.range (orderOf g), η g (g^i) g) ^ m := by
   let N := orderOf g
   let P (a : G) (m : ℕ) := ∏ i ∈ Finset.range m, η a (g^i) g
-  have step (a : G) (m : ℕ) : P a (m+1) = P a m * η a (g^m) g := Finset.prod_range_succ _ _
-  have period_g : P g N = 1 := by
-    have base (y : G) : η g y g * w.val.2 g (y*g) = w.val.2 g y := by
-      have e := hw.hexagon_right g y g
-      rw [wd, one_mul, wη, wη] at e
-      exact mul_left_cancel (a := η y g g) (by simpa only [mul_assoc, mul_left_comm, mul_comm] using e)
-    have he := Finset.prod_congr (s₁ := Finset.range N) rfl (fun i _ => base (g^i))
-    rw [Finset.prod_mul_distrib, rotate_product g] at he
-    simpa only [P, N, mul_eq_right] using he
   have period_succ (a : G) : P (a*g) N = P a N * P g N := by
     have he := Finset.prod_congr (s₁ := Finset.range N) rfl (fun i _ => hη a g (g^i) g)
     simp only [Finset.prod_mul_distrib, mul_comm g (g^_)] at he
@@ -68,11 +65,25 @@ theorem exists_cyclic_associator_cochain [Finite G] [IsCyclic G] (v : cocycles G
     change P (a*g) N * _ = _ * P a N * P g N at he
     apply mul_right_cancel (b := ∏ i ∈ Finset.range N, η a g (g^i))
     exact he.trans (by ac_rfl)
+  change P (g^m) N = (P g N) ^ m
+  induction m with
+  | zero => simp [P, nη.left]
+  | succ m ih => rw [pow_succ, period_succ, ih, pow_succ]
+
+/-- A normalized cocycle with trivial period at a generator is a coboundary.
+No braiding or choice of roots of scalar values is required. -/
+theorem exists_cochain_of_period (g : G) (repr : ∀ a, ∃ m : ℕ, g^m = a)
+    (period_g : ∏ i ∈ Finset.range (orderOf g), η g (g^i) g = 1) :
+    ∃ j : G → G → A, η = associatorCoboundary j := by
+  classical
+  let l (a : G) := (repr a).choose
+  have hl (a : G) := (repr a).choose_spec
+  let N := orderOf g
+  let P (a : G) (m : ℕ) := ∏ i ∈ Finset.range m, η a (g^i) g
+  have step (a : G) (m : ℕ) : P a (m+1) = P a m * η a (g^m) g := Finset.prod_range_succ _ _
   have period (a : G) : P a N = 1 := by
     obtain ⟨m, rfl⟩ := repr a
-    induction m with
-    | zero => simp [P, nη.left]
-    | succ m ih => rw [pow_succ, period_succ, ih, period_g, mul_one]
+    exact (hη.period_pow nη g m).trans (by rw [period_g, one_pow])
   have shift (a : G) (m : ℕ) : P a (m+N) = P a m := by
     rw [Nat.add_comm, show P a (N+m) = P a N *
       ∏ i ∈ Finset.range m, η a (g^(N+i)) g from Finset.prod_range_add _ _ _]
@@ -102,10 +113,44 @@ theorem exists_cyclic_associator_cochain [Finite G] [IsCyclic G] (v : cocycles G
       have e := associatorCoboundary_isCocycle j a b (g^m) g
       rw [base, ih, base, base, ← hη a b (g^m) g] at e
       exact mul_left_cancel (a := η (a*b) (g^m) g) (by simpa only [pow_succ] using e)
+  exact ⟨j, funext fun a => funext fun b => funext fun z => (all a b z).symm⟩
+
+end IsAssociatorCocycle
+
+namespace AbelianThreeCocycle
+
+/-- Multiplying the hexagon over a cyclic subgroup identifies the
+associator period with a power of the self-crossing. -/
+theorem Laws.period {ω : G → G → G → A} {c : G → G → A} (h : Laws ω c)
+    (g : G) {m : ℕ} (hm : g^m = 1) :
+    ∏ i ∈ Finset.range m, ω g (g^i) g = c g g ^ m := by
+  have base (y : G) : ω g y g * c g (y*g) = c g g * c g y := by
+    apply mul_left_cancel (a := ω y g g)
+    exact Eq.trans (by ac_rfl) ((h.hexagon_right g y g).trans (by ac_rfl))
+  have e := Finset.prod_congr (s₁ := Finset.range m) rfl (fun i _ => base (g^i))
+  rw [Finset.prod_mul_distrib, rotate_product_pow g (c g) hm,
+    Finset.prod_mul_distrib, Finset.prod_const, Finset.card_range, mul_left_inj] at e
+  exact e
+
+/-- For any finite cyclic group, the underlying ordinary associator class
+vanishes when the diagonal trace is trivial. -/
+theorem exists_cyclic_associator_cochain [Finite G] [IsCyclic G] (v : cocycles G A)
+    (diag : ∀ x, v.val.2 x x = 1) :
+    ∃ j : G → G → A, v.val.1 = associatorCoboundary j := by
+  classical
+  obtain ⟨η, hη, nη, gauge⟩ := v.property.pentagon.exists_normalized
+  obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := G)
+  have repr (a : G) : ∃ n : ℕ, g^n = a := mem_powers_iff_mem_zpowers.mpr (hg a)
+  have period_g : ∏ i ∈ Finset.range (orderOf g), η g (g^i) g = 1 := by
+    rw [← gauge.period_eq g (pow_orderOf_eq_one g), v.property.period g (pow_orderOf_eq_one g),
+      diag,one_pow]
+  obtain ⟨j₀,hj₀⟩ := gauge
+  obtain ⟨j,hj⟩ := hη.exists_cochain_of_period nη g repr period_g
   refine ⟨j*j₀, ?_⟩
   funext x y z
   calc
     _ = η x y z * associatorCoboundary j₀ x y z := hj₀ x y z
-    _ = _ := by rw [← all]; simp [associatorCoboundary, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
+    _ = _ := by rw [hj]; simp [associatorCoboundary, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
 
-end CatLib.AbelianThreeCocycle
+end AbelianThreeCocycle
+end CatLib

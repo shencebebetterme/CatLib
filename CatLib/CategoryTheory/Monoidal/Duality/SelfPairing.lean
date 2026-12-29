@@ -70,4 +70,15 @@ theorem map (p : ExactPairing X X) (a : k)
   let := p
   exact ⟨mapExactPairing F X X,map_loop F p a h⟩
 
+omit [MonoidalPreadditive C] [MonoidalLinear k C] in
+/-- The same scalar closes every pairing on a Schur object isomorphic
+to the image of the original one. -/
+theorem map_iso {Z : D} [p : ExactPairing X X] [q : ExactPairing Z Z] {a : k}
+    (e : F.obj X ≅ Z) (scalar : ∀ f : Z ⟶ Z, ∃ c : k, f = c • 𝟙 Z)
+    (h : η_ X X ≫ ε_ X X = a • 𝟙 (𝟙_ C)) :
+    η_ Z Z ≫ ε_ Z Z = a • 𝟙 (𝟙_ D) := by
+  obtain ⟨r,hr⟩ := map F p a h
+  obtain ⟨s,hs⟩ := transport e r
+  exact (loop_eq q s scalar).trans (hs.trans hr)
+
 end CatLib.SelfPairing

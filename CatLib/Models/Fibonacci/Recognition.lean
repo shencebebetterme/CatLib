@@ -37,12 +37,7 @@ def simpleLabels : Labels (Split.obj tauLine) where
 
 local instance tauLineSimple : Simple tauLine := GradedVec.simple_line ℂ tau
 
-theorem tau_fp : fusionFPDim ℂ tauLine = φ := by
-  have pos := fusionFPDim_pos_of_nonzero ℂ tauLine (Simple.not_isZero _)
-  have factor : (fusionFPDim ℂ tauLine - φ) * (fusionFPDim ℂ tauLine * φ + 1) = 0 := by
-    linear_combination φ * tau_square - fusionFPDim ℂ tauLine * Real.goldenRatio_sq
-  exact sub_eq_zero.mp ((mul_eq_zero.mp factor).resolve_right
-    (add_pos (mul_pos pos Real.goldenRatio_pos) one_pos).ne')
+theorem tau_fp : fusionFPDim ℂ tauLine = φ := fibonacci_fpDim ℂ tau_square
 
 /-- The intrinsic dimension of the pseudo-unitary form. -/
 theorem standard_globalDim :

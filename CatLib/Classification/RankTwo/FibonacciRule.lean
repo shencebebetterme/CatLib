@@ -24,7 +24,7 @@ noncomputable section
 namespace CatLib
 universe v w
 open CategoryTheory MonoidalCategory FusionCenter
-open scoped Classical
+open scoped Classical goldenRatio
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 
@@ -69,6 +69,16 @@ theorem rank : Nat.card (SimpleClass C) = 2 := by
 theorem table : categoryTable ℂ N.label = RankTwo.table 1 := by
   let := SimpleClass.fintype ℂ C
   rw [RankTwo.category_table_normal_form ℂ N.label N.unit, N.square]
+
+theorem generatorFPDim : fusionFPDim ℂ (N.label 1).rep = φ :=
+  (Split.from_table N.label N.unit N.square).2.1
+
+theorem globalFPDim_real : fusionGlobalFPDim (C := C) ℂ = 2 + φ := by
+  let := SimpleClass.fintype ℂ C
+  rw [fusionGlobalFPDim_numbering ℂ N.label, Fin.sum_univ_two, N.unit,
+    fusionFPDim_iso ℂ (fusionUnitClassRepIso ℂ), fusionFPDim_unit, N.generatorFPDim,
+    Real.goldenRatio_sq]
+  ring
 
 theorem nonpointed : ¬ IsPointedTensorCategory (C := C) := by
   let := SimpleClass.fintype ℂ C

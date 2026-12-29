@@ -136,5 +136,8 @@ public import CatLib.FusionCategory.Symmetric.NaturalDimension
 public import CatLib.FusionCategory.Unitarity.Equivalences
 public import CatLib.FusionCategory.Unitarity.ModuleEquivalences
 public import CatLib.Modular.Transitive.Classification
+public import CatLib.FusionCategory.Pointed.EtaleExtremes
+public import CatLib.FusionCategory.Pointed.EtaleTower
+public import CatLib.FusionCategory.SuperWitt.FibonacciImage
 
 /-! # Fusion categories, indicators and intrinsic dimensions -/

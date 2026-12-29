@@ -5,8 +5,7 @@ Created: 2026-12-30 00:47:33 +08:00
 -/
 module
 
-public import CatLib.Classification.RankThree.Modular.IsingIndicator
-public import CatLib.Models.Ising.ChargeRibbon
+public import CatLib.Classification.RankThree.Modular.IsingMatrices
 
 /-! # Joint realizability of Ising modular data
 
@@ -32,40 +31,23 @@ include h
 /-- The sign of the spin dimension selects the ribbon structure. -/
 theorem exists_spin_sign :
     ∃ b : Bool, d = (spinSign b 2 : ℂ) * Ising.dimension 2 := by
-  have h₂ : Ising.dimension 2 ^ 2 = 2 := by
-    rw [Ising.dimension_spin]
-    exact_mod_cast Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)
-  rcases sq_eq_sq_iff_eq_or_eq_neg.mp (h.spin.trans h₂.symm) with eq | eq
-  · exact ⟨false, by simp [spinSign, eq]⟩
-  · exact ⟨true, by simp [spinSign, eq]⟩
+  exact ising_spin_sign h.spin
 
 /-- The joint S,T criterion in the Ising case. No fusion-table hypothesis
 and no positivity assumption on the ribbon dimensions are necessary. -/
 theorem realizable_iff_spin : D.IsRealizable ↔ z ^ 8 = -1 := by
   refine ⟨h.spin_twist_of_realizable, fun hz => ?_⟩
-  obtain ⟨b,hb⟩ := h.exists_spin_sign
-  let θ := (spinSign b 2 : ℂ) * z
-  have hθ : θ ^ 8 = -1 := by
-    rw [show θ = _ from rfl, mul_pow, hz]
-    cases b <;> norm_num [spinSign]
-  obtain ⟨X,r,f,_,hu,hs,ht⟩ := Ising.exists_signed_data θ hθ b
-  let E := e.symm.trans f
-  have u : E D.vacuum = fusionUnitClass ℂ := by rw [← h.unit]; simpa [E] using hu
-  have s (i j : I) : r.sMatrix ℂ (E i) (E j) = D.S i j := by
-    obtain ⟨p,rfl⟩ := e.surjective i
-    obtain ⟨q,rfl⟩ := e.surjective j
-    simp only [E, Equiv.trans_apply, Equiv.symm_apply_apply, hs, h.matrix, hb]
-    cases b <;> fin_cases p <;> fin_cases q <;> norm_num [Ising.S,spinSign]
-  have t (i : I) : twistScalar ℂ r (E i) = (↑(D.T i)⁻¹ : ℂ) := by
-    obtain ⟨p,rfl⟩ := e.surjective i
-    simp only [E, Equiv.trans_apply, Equiv.symm_apply_apply, ht]
-    fin_cases p
-    · simp [spinSign, h.unit, D.T_vacuum]
-    · change (spinSign b 1 : ℂ) * (-1) = (↑(D.T (e 1))⁻¹ : ℂ)
-      rw [h.fermion_twist]
-      simp [spinSign]
-    · cases b <;> simp [spinSign, θ]
-  exact ⟨X.C, inferInstance, inferInstance, ⟨D.categorificationOfMatrices r E u s t⟩⟩
+  have h₁ : D.S (e 0) (e 1) = 1 := h.unit ▸ h.fermion
+  have h₂ : D.S (e 0) (e 2) ^ 2 = 2 := h.unit ▸ h.spin
+  rw [D.realizable_iff_joint, ← h.unit, jointRealizable_ising_iff e h₁ h₂]
+  refine ⟨fun i j => ?_, ?_, ?_, ?_⟩
+  · rw [h.unit]
+    exact h.matrix i j
+  · rw [h.unit, D.T_vacuum, Units.val_one]
+  · apply inv_injective
+    rw [← Units.val_inv_eq_inv_val, h.fermion_twist, inv_neg, inv_one]
+  · apply inv_injective
+    rw [← inv_pow, ← Units.val_inv_eq_inv_val, hz, inv_neg, inv_one]
 
 /-- The degree-two spin indicator is a complete test in this family. -/
 theorem realizable_iff_indicator :

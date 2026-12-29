@@ -20,10 +20,10 @@ variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
-variable {p : Parameters}
+variable {p : Parameters} {σ : Shape}
 
 variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
-    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X} {t : Skein p X'}
+    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X σ} {t : Skein p X' σ}
 open Skein
 open TensorLink
 variable {n : ℕ}
@@ -44,14 +44,14 @@ theorem Scalars.joint : Joint (Scalars Y Y') where
     rintro c _ _ ⟨d,rfl,rfl⟩
     exact ⟨c*d,smul_smul ..,smul_smul ..⟩
 
-def Both (s : Skein p X) (t : Skein p X') : ∀ n, Reln (tower X n) (tower X' n)
+def Both (s : Skein p X σ) (t : Skein p X' σ) : ∀ n, Reln (tower X n) (tower X' n)
   | 0 => Scalars _ _
   | 1 => Scalars _ _
   | n+2 => Step s t (Y:=tower X n) (Y':=tower X' n) (Both s t (n+1))
 
 namespace Both
 
-theorem joint (s : Skein p X) (t : Skein p X') (n : ℕ) : Joint (Both s t n) := by
+theorem joint (s : Skein p X σ) (t : Skein p X' σ) (n : ℕ) : Joint (Both s t n) := by
   induction n using Nat.strong_induction_on with
   | h n ih =>
     match n with
@@ -73,11 +73,11 @@ theorem up {f f'} (h : Both s t n f f') : Both s t (n+1) (f ▷ X) (f' ▷ X') :
       by rw [smul_whiskerRight,id_whiskerRight]; rfl⟩
   | succ n => exact Step.up (Y:=tower X n) (Y':=tower X' n) h
 
-theorem cross (s : Skein p X) (t : Skein p X') (n : ℕ) :
+theorem cross (s : Skein p X σ) (t : Skein p X' σ) (n : ℕ) :
     Both s t (n+2) (g X (tower X n)) (g X' (tower X' n)) :=
   Step.cross (Y:=tower X n) (Y':=tower X' n) (joint s t (n+1))
 
-theorem proj (s : Skein p X) (t : Skein p X') (n : ℕ) :
+theorem proj (s : Skein p X σ) (t : Skein p X' σ) (n : ℕ) :
     Both s t (n+2) (s.e (tower X n)) (t.e (tower X' n)) :=
   Step.proj (Y:=tower X n) (Y':=tower X' n) (joint s t (n+1))
 

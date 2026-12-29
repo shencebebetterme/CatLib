@@ -26,6 +26,16 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 500000
 
+/-- On an explicit graded model the sign obtained from pivotal dimensions
+is the character used to modify the ribbon structure. -/
+theorem signed_dimension {G : Type} [CommGroup G] [Fintype G] (v : cocycles G ℂˣ)
+    (χ : G →* ℂˣ) (hχ : ∀ x, χ x ^ 2 = 1) (g : G) :
+    dimensionSign (C := RibbonModel v) ℂ (x := RibbonModel.line v) (line_groupOfSimples v)
+      (RibbonModel.signedRibbon v χ hχ) g = χ g := by
+  apply Units.ext
+  rw [dimensionSign_apply, ← ribbonTrace_id_eq_pivotalDimension]
+  exact RibbonModel.signedRibbon_dimension_line _ _ _ _
+
 namespace Label
 
 /-- An explicit braided pointed fusion category for the row. -/
@@ -62,10 +72,8 @@ theorem modular (a : RibbonLabel) : a.ribbon.IsModular ℂ :=
   RibbonModel.signedRibbon_isModular _ a.sign a.sign_sq a.label.cocycle_metric
 
 theorem dimension (a : RibbonLabel) (g : a.1.G) :
-    dimensionSign ℂ a.label.groupOfSimples a.ribbon g = a.sign g := by
-  apply Units.ext
-  rw [dimensionSign_apply, ← ribbonTrace_id_eq_pivotalDimension]
-  exact RibbonModel.signedRibbon_dimension_line _ _ _ _
+    dimensionSign ℂ a.label.groupOfSimples a.ribbon g = a.sign g :=
+  signed_dimension a.label.cocycle a.sign a.sign_sq g
 
 theorem twist (a : RibbonLabel) (g : a.1.G) : a.ribbon.θ.hom.app (a.label.line g) =
     ((a.sign g : ℂ) * a.label.form.q g) • 𝟙 (a.label.line g) := by
@@ -99,15 +107,8 @@ theorem Label.braided_iff (a : Label) :
     letI := finiteUnits ℂ C
     Nonempty (LinearBraidedEquivalence ℂ a.Model C) ↔ a.Describes (fusionForm ℂ C) := by
   let := finiteUnits ℂ C
-  constructor
-  · rintro ⟨E⟩
-    obtain ⟨e,_,h⟩ := simple_isometry_of_equivalence
-      (q := a.form.q) (r := (fusionForm ℂ C).q) a.groupOfSimples
-      (units_groupOfSimples ℂ C) a.self (self_fusionForm ℂ C) E
-    exact ⟨e,h⟩
-  · rintro ⟨e,h⟩
-    exact ((exists_equivalence_on_simples_iff (q := a.form.q) (r := (fusionForm ℂ C).q)
-      a.groupOfSimples (units_groupOfSimples ℂ C) a.self (self_fusionForm ℂ C) e).mpr h).nonempty
+  exact braided_equivalent_iff_simple_isometry ℂ a.groupOfSimples (units_groupOfSimples ℂ C)
+    (q := a.form.q) (q' := (fusionForm ℂ C).q) a.self (self_fusionForm ℂ C)
 
 variable {C} (r : RibbonStructure C)
 

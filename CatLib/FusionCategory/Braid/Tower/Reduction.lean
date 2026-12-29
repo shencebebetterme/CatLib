@@ -20,10 +20,10 @@ variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
-variable {p : Parameters}
+variable {p : Parameters} {σ : Shape}
 
 variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
-    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X} {t : Skein p X'}
+    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X σ} {t : Skein p X' σ}
 open Skein
 local notation "U" => Y ⊗ X
 local notation "V" => Y' ⊗ X'
@@ -58,7 +58,7 @@ theorem Test.proj (P : Joint R) (Q : Joint M) : Test s t M E E' := by
   have u : N (J ▷ X ≫ s.e (U)) (J' ▷ X' ≫ t.e (V)) := (Step.proj Q).pre Q v
   constructor
   · rw [s.slide_g,t.slide_g]
-    exact ((Step.cut v c).add (((Step.cross Q).post Q d).smul _)).add (u.smul _)
+    exact (((Step.cut v c).smul _).add (((Step.cross Q).post Q d).smul _)).add (u.smul _)
   rw [s.slide_e,t.slide_e]
   exact u.smul _
 

@@ -8,22 +8,12 @@ public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.LinearAlgebra.Lagrange
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-public import Mathlib.Tactic.LinearCombination
+public import CatLib.NumberTheory.ReciprocalPair
 
 @[expose] public section
 /-! # Arithmetic for the inequivalence of twisted doubles of groups of order `pq` -/
 
 namespace CatLib.TensorCategory.MignardSchauenburg
-
-/-- A sum `x + x⁻¹` determines `x` up to inversion. -/
-theorem pow_eq_or_eq_inv_of_add_inv_eq {K : Type*} [Field K] {x y : K} (hx : x ≠ 0) (hy : y ≠ 0)
-    (h : x + x⁻¹ = y + y⁻¹) : x = y ∨ x = y⁻¹ := by
-  have h1 : (x - y) * (x * y - 1) = 0 := by
-    field_simp at h
-    linear_combination h
-  rcases mul_eq_zero.mp h1 with h1 | h1
-  · exact Or.inl (sub_eq_zero.mp h1)
-  · exact Or.inr (eq_inv_of_mul_eq_one_left (sub_eq_zero.mp h1))
 
 /-- The exponents `c` with `n ^ c + n ^ (-c) = n + n⁻¹`, for `n` of order `p`. -/
 theorem modEq_one_or_modEq_neg_one {K : Type*} [Field K] {n : Kˣ} {p : ℕ} (hn : orderOf n = p)
@@ -33,7 +23,7 @@ theorem modEq_one_or_modEq_neg_one {K : Type*} [Field K] {n : Kˣ} {p : ℕ} (hn
     rw [ZMod.intCast_eq_intCast_iff_dvd_sub, ← hn, orderOf_dvd_iff_zpow_eq_one, zpow_sub, hd]
     exact mul_inv_cancel _
   rw [zpow_neg, Units.val_inv_eq_inv_val, Units.val_inv_eq_inv_val] at h
-  rcases pow_eq_or_eq_inv_of_add_inv_eq (Units.ne_zero _) (Units.ne_zero _) h with h | h
+  rcases (add_inv_eq_add_inv_iff (Units.ne_zero _) (Units.ne_zero _)).mp h with h | h
   · refine Or.inl ?_
     simpa using key 1 (by rw [zpow_one]; exact Units.ext h)
   · refine Or.inr ?_

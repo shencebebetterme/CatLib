@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.SimpleGroup.Laws
+public import CatLib.TensorCategory.PointedVecG.Labelled
 public import CatLib.Models.GradedVec.Scalar.PointedSystem
 public import CatLib.TensorCategory.BraidedEquivalence
 
@@ -83,20 +83,10 @@ theorem exists_isBraidedEquivalence_vecG (hx : IsGroupOfSimples x) :
     ∃ (ζ : AbelianThreeCocycle.cocycles G kˣ) (F : VecG k (AbelianThreeCocycle.associator ζ) ⥤ C)
       (_ : F.Braided), IsBraidedEquivalence k F ∧
         ∀ g, Nonempty (F.obj (VecG.single k _ g) ≅ x g) := by
-  have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := C)
   have := AdmitsLocallyFinite.hasFiniteBiproducts k C
-  have := AdmitsLocallyFinite.hasKernels k C
-  let P : GroupFamily k C G :=
-    { obj := x
-      mulIso := fun a b => (hx.tensor_iso a b).some
-      unitIso := (hx.unit_iso hx.simple_unit).some.symm
-      exists_smul := fun g f => by
-        have := hx.simple g
-        obtain ⟨a, ha⟩ := exists_smul_id_eq (AdmitsLocallyFinite.bijective_algebraMap_end k (x g)) f
-        exact ⟨a, ha.symm⟩
-      id_ne_zero := fun g => haveI := hx.simple g; id_nonzero (x g) }
+  obtain ⟨P,rfl,h⟩ := hx.exists_vecFamily (k := k)
   -- the braiding scalars
   have hc : ∀ a b, ∃ r : kˣ, (β_ (P.obj a) (P.obj b)).hom ≫ (P.mulIso b a).hom =
       (r : k) • ((P.mulIso a b).hom ≫ P.eqHom (a * b) (b * a)) := fun a b => by
@@ -116,23 +106,9 @@ theorem exists_isBraidedEquivalence_vecG (hx : IsGroupOfSimples x) :
     let B : BraidedCategory (VecG k P.cocycle) :=
       BraidedCategory.ofFaithful P.vecFunctor (VecG.braidingIso c) hcomp
     exact VecG.laws_of_braiding c fun _ _ => rfl
-  have hzero : ∀ a b : G, a ≠ b → ∀ f : P.obj a ⟶ P.obj b, f = 0 := by
-    intro a b hab f
-    by_contra hf
-    have : Simple (P.obj a) := hx.simple a
-    have : Simple (P.obj b) := hx.simple b
-    have : IsIso f := isIso_of_hom_simple hf
-    exact hab (hx.eq_of_iso (asIso f))
-  have hsum : ∀ Y : C, ∃ (n : ℕ) (a : Fin n → G), Nonempty (P.sumObj a ≅ Y) := by
-    intro Y
-    obtain ⟨n, S, b, hS, ⟨hb⟩, ⟨i⟩⟩ := CatLib.HasSimpleBiproducts.decompose Y
-    choose a ha using fun j => hx.exists_iso (S j) (hS j)
-    exact ⟨n, a, ⟨biproduct.mapIso (fun j => (ha j).some.symm) ≪≫
-      (biproduct.uniqueUpToIso S hb).symm ≪≫ i.symm⟩⟩
-  have := P.vecFunctor_isEquivalence hzero hsum
   let ζ : AbelianThreeCocycle.cocycles G kˣ := ⟨(P.cocycle.1, c), hζ⟩
   exact ⟨ζ, VecG.exists_isBraidedEquivalence_of_cocycle_eq (ω := P.cocycle) ζ rfl P.vecFunctor hcomp
-    fun g => ⟨biproductUniqueIso fun _ : PUnit => x g⟩⟩
+    fun g => ⟨biproductUniqueIso fun _ : PUnit => P.obj g⟩⟩
 
 end IsGroupOfSimples
 

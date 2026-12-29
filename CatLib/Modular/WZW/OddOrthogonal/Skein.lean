@@ -135,7 +135,7 @@ def skein : Skein (parameters q D) X where
     rw [ribbonTrace_self_braiding]
     change T x * d x = I * D
     rw [V.twist,V.dim]
-  square := V.quad
+  square := by simpa only [Shape.constant,one_smul,Shape.cut] using V.quad
   eigen := V.eigen
   active := V.active
 

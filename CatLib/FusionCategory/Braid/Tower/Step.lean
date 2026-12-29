@@ -20,10 +20,10 @@ variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
-variable {p : Parameters}
+variable {p : Parameters} {σ : Shape}
 
 variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
-    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X} {t : Skein p X'}
+    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X σ} {t : Skein p X' σ}
 open Skein
 local notation "U" => Y ⊗ X
 local notation "V" => Y' ⊗ X'
@@ -37,7 +37,7 @@ variable {R : Reln (Y ⊗ X) (Y' ⊗ X')}
     {a b : (Y ⊗ X) ⟶ (Y ⊗ X)} {a' b' : (Y' ⊗ X') ⟶ (Y' ⊗ X')}
     {f h : ((Y ⊗ X)) ⊗ X ⟶ ((Y ⊗ X)) ⊗ X} {f' h' : ((Y' ⊗ X')) ⊗ X' ⟶ ((Y' ⊗ X')) ⊗ X'}
 
-def Test (s : Skein p X) (t : Skein p X') (R : Reln (Y ⊗ X) (Y' ⊗ X'))
+def Test (s : Skein p X σ) (t : Skein p X' σ) (R : Reln (Y ⊗ X) (Y' ⊗ X'))
     (a : Y ⊗ X ⟶ Y ⊗ X) (a' : Y' ⊗ X' ⟶ Y' ⊗ X') : Prop :=
   Step s t R (G ≫ a ▷ X ≫ G) (G' ≫ a' ▷ X' ≫ G') ∧
   Step s t R (G ≫ a ▷ X ≫ s.e Y) (G' ≫ a' ▷ X' ≫ t.e Y')
@@ -54,22 +54,20 @@ theorem Test.smul (c : ℂ) (u : Test s t R a a') :
   simp only [smul_whiskerRight,Linear.smul_comp,Linear.comp_smul]
   exact ⟨u.1.smul _,u.2.smul _⟩
 
-private theorem twist_ne (s : Skein p X) : p.twist ≠ 0 := by
-  intro h
-  have e := s.eigen
-  rw [h,zero_smul] at e
-  have t := s.trace_projector
-  rw [← e,map_zero] at t
-  exact zero_ne_one t
-
 theorem Test.one (P : Joint R) : Test s t R (𝟙 _) (𝟙 _) := by
   unfold Test
   simp only [id_whiskerRight,id_comp]
   constructor
   · rw [s.quad,t.quad]
-    exact ((id P).add ((cross P).smul _)).add ((proj P).smul _)
+    exact (((id P).smul _).add ((cross P).smul _)).add ((proj P).smul _)
+  by_cases z : p.twist = 0
+  · have l := s.unit_cross Y
+    have r := t.unit_cross Y'
+    rw [z,zero_smul] at l r
+    rw [← l,← r,comp_zero,comp_zero]
+    simpa only [zero_smul] using (id (s:=s) (t:=t) P).smul 0
   have c := (proj (s:=s) (t:=t) P).smul p.twist⁻¹
-  rw [← s.unit_cross,← t.unit_cross,inv_smul_smul₀ (twist_ne s),inv_smul_smul₀ (twist_ne s),
+  rw [← s.unit_cross,← t.unit_cross,inv_smul_smul₀ z,inv_smul_smul₀ z,
     ← s.cross_unit,← t.cross_unit] at c
   exact c
 
@@ -106,7 +104,7 @@ theorem mul_cross (v : Step s t R f f') : Step s t R (G ≫ f) (G' ≫ f') := by
 
 theorem mul_proj (v : Step s t R f f') : Step s t R (E ≫ f) (E' ≫ f') := by
   have u := mul_cross P test v
-  have w := ((mul_cross P test u).sub v).sub (u.smul p.linear)
+  have w := ((mul_cross P test u).sub (v.smul σ.constant)).sub (u.smul p.linear)
   have l := congrArg (fun z => z ≫ f) (s.reduce Y)
   have l' := congrArg (fun z => z ≫ f') (t.reduce Y')
   simp only [Preadditive.sub_comp,assoc,id_comp,Linear.smul_comp] at l l'

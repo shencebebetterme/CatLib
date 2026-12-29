@@ -24,7 +24,7 @@ namespace CatLib.ModularDatum
 open CategoryTheory FusionCenter Fibonacci Fibonacci.Label
 set_option backward.isDefEq.respectTransparency false
 
-variable {I : Type} [Fintype I] [DecidableEq I] (D : ModularDatum ℂ I)
+variable {I : Type*} [Fintype I] [DecidableEq I] (D : ModularDatum ℂ I)
   (hr : Fintype.card I = 2) {x : I} (hx : x ≠ D.vacuum)
 
 local notation "o" => D.vacuum

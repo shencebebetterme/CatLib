@@ -74,44 +74,64 @@ variable (t : Table G n)
 /-- Exponents of double braidings. -/
 def polar (x y : G) : ZMod n := t.q (x*y) - (t.q x + t.q y)
 
-/-- The conditions on a finite table are checked in residue rings. -/
-def Valid : Prop :=
+/-- The requirements on a premetric form and a sign, in residue rings. -/
+def Coherent : Prop :=
   (∀ x, t.q x⁻¹ = t.q x) ∧
   (∀ x y z, t.polar (x*y) z = t.polar x z + t.polar y z) ∧
-  (∀ x, (∀ y, t.polar x y = 0) → x = 1) ∧
   (∀ x y, t.sign (x*y) = t.sign x + t.sign y)
 
-instance [Fintype G] [DecidableEq G] : Decidable t.Valid := by
-  unfold Valid
+instance [Fintype G] : Decidable t.Coherent := by unfold Coherent; infer_instance
+
+/-- The additional condition for the polar form to have trivial radical. -/
+def Nondegenerate : Prop := ∀ x, (∀ y, t.polar x y = 0) → x = 1
+
+instance [Fintype G] [DecidableEq G] : Decidable t.Nondegenerate := by
+  unfold Nondegenerate
   infer_instance
+
+/-- A metric table also has trivial radical. -/
+def Valid : Prop := t.Coherent ∧ t.Nondegenerate
+
+instance [Fintype G] [DecidableEq G] : Decidable t.Valid := by unfold Valid; infer_instance
 
 omit [Finite G] in
 theorem polarization_root (x y : G) :
     polarization (fun g => root (t.q g)) x y = root (t.polar x y) := by
   rw [polarization, polar, root_sub, root_add]
 
-variable {t} (h : t.Valid)
+variable {t}
 
-/-- Decode the quadratic function in a valid table. -/
-def Valid.form (h : t.Valid) : PreMetricForm ℂ G where
+/-- Decode the quadratic function before testing nondegeneracy. -/
+def Coherent.form (h : t.Coherent) : PreMetricForm ℂ G where
   q x := root (t.q x)
   inv x := congrArg root (h.1 x)
   polar_mul x y z := by simp only [polarization_root, h.2.1, root_add]
 
-theorem Valid.metric (h : t.Valid) : h.form.IsMetric := by
-  intro x hx
-  refine h.2.2.1 x fun y => root_injective ?_
-  rw [root_zero, ← polarization_root]
-  exact hx y
+theorem Coherent.metric_iff (h : t.Coherent) : h.form.IsMetric ↔ t.Nondegenerate := by
+  have eq (x y : G) : polarization h.form.q x y = 1 ↔ t.polar x y = 0 := by
+    change polarization (fun g => root (t.q g)) x y = 1 ↔ _
+    rw [polarization_root, ← root_zero (n := n), root_injective.eq_iff]
+  unfold PreMetricForm.IsMetric Nondegenerate
+  simp only [eq]
 
-/-- Decode the sign character in a valid table. -/
-def Valid.character (h : t.Valid) : G →* ℂˣ :=
-  MonoidHom.mk' (fun x => root (t.sign x)) (fun x y => by rw [h.2.2.2, root_add])
+/-- Decode the sign character. -/
+def Coherent.character (h : t.Coherent) : G →* ℂˣ :=
+  MonoidHom.mk' (fun x => root (t.sign x)) (fun x y => by rw [h.2.2, root_add])
 
 omit [NeZero n] [Finite G] in
-theorem Valid.character_sq (h : t.Valid) (x : G) : h.character x ^ 2 = 1 := by
+theorem Coherent.character_sq (h : t.Coherent) (x : G) : h.character x ^ 2 = 1 := by
   change root (t.sign x) ^ 2 = 1
   rw [← root_nsmul, nsmul_eq_mul, ZMod.natCast_self, zero_mul, root_zero]
+
+abbrev Valid.form (h : t.Valid) : PreMetricForm ℂ G := h.1.form
+
+theorem Valid.metric (h : t.Valid) : h.form.IsMetric := h.1.metric_iff.mpr h.2
+
+abbrev Valid.character (h : t.Valid) : G →* ℂˣ := h.1.character
+
+omit [NeZero n] [Finite G] in
+theorem Valid.character_sq (h : t.Valid) (x : G) : h.character x ^ 2 = 1 :=
+  h.1.character_sq x
 
 variable {H : Type*} [CommGroup H] [Finite H]
 
@@ -127,16 +147,20 @@ theorem Describes.polarization (d : t.Describes Q χ e) (x y : G) :
   rw [← polarization_root, CatLib.polarization, CatLib.polarization, ← map_mul, d.1, d.1, d.1]
 
 omit [Finite G] in
-theorem Describes.valid (d : t.Describes Q χ e) (hm : Q.IsMetric) : t.Valid := by
+theorem Describes.coherent (d : t.Describes Q χ e) : t.Coherent := by
   refine ⟨fun x => root_injective ?_, fun x y z => root_injective ?_,
-    fun x hx => e.injective ?_, fun x y => root_injective ?_⟩
+    fun x y => root_injective ?_⟩
   · rw [← d.1, ← d.1, map_inv, Q.inv]
   · rw [root_add, ← d.polarization, ← d.polarization, ← d.polarization, map_mul, Q.polar_mul]
-  · rw [map_one]
-    refine hm _ fun y => ?_
-    obtain ⟨z,rfl⟩ := e.surjective y
-    rw [d.polarization, hx, root_zero]
   · rw [root_add, ← d.2, ← d.2, ← d.2, map_mul, map_mul]
+
+omit [Finite G] in
+theorem Describes.valid (d : t.Describes Q χ e) (hm : Q.IsMetric) : t.Valid := by
+  refine ⟨d.coherent,fun x hx => e.injective ?_⟩
+  rw [map_one]
+  refine hm _ fun y => ?_
+  obtain ⟨z,rfl⟩ := e.surjective y
+  rw [d.polarization, hx, root_zero]
 
 /-- Two simultaneous equalities test whether a relabeling identifies two tables. -/
 def Agrees (t u : Table G n) (f : G → G) : Prop :=

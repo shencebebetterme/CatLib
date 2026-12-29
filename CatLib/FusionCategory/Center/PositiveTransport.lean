@@ -6,6 +6,7 @@ Created: 2026-12-15 13:02:15 +08:00
 module
 
 public import CatLib.FusionCategory.Witt.CenterPositivity
+public import CatLib.Modular.RibbonEquiv
 public import CatLib.FusionCategory.Center.DualDimension
 public import CatLib.FusionCategory.Center.MoritaCriterion
 public import CatLib.FusionCategory.Dimension.Morita
@@ -35,44 +36,14 @@ include hr hs
 
 /-- Positive ribbon twists agree on corresponding simple classes. -/
 theorem PositiveRibbon.twist_map (i : SimpleClass C) :
-    twistScalar ℂ s (SimpleClass.mapEquivalence E.equiv.functor i) = twistScalar ℂ r i := by
-  let F := E.equiv.functor
-  let j := SimpleClass.mapEquivalence F i
-  let f : j.rep ≅ F.obj i.rep := SimpleClass.mapRepIso F i
-  have h : f.hom ≫ s.θ.hom.app (F.obj i.rep) = s.θ.hom.app j.rep ≫ f.hom :=
-    s.θ.hom.naturality f.hom
-  rw [hr.map_twist hs F E.equiv.fullyFaithfulFunctor, ← twistScalar_smul_id ℂ s j] at h
-  have nz : f.hom ≠ 0 := by
-    intro z
-    apply id_nonzero j.rep
-    rw [← f.hom_inv_id, z, zero_comp]
-  apply smul_left_injective ℂ nz
-  change twistScalar ℂ s j • f.hom = twistScalar ℂ r i • f.hom
-  exact (show _ = (twistScalar ℂ s j • 𝟙 j.rep) ≫ f.hom by
-    rw [Linear.smul_comp, Category.id_comp]).trans (h.symm.trans (by
-      rw [Linear.comp_smul, Category.comp_id]))
+    twistScalar ℂ s (SimpleClass.mapEquivalence E.equiv.functor i) = twistScalar ℂ r i :=
+  E.twistScalar_map (r := r) (s := s) (hr.map_app hs _ E.equiv.fullyFaithfulFunctor) i
 
-/-- Balancing computes the Hopf-link matrix from the fusion coefficients,
-simple dimensions and twist scalars. All three are preserved. -/
+/-- A braided equivalence preserves positive twists and thus also the Hopf-link matrix. -/
 theorem PositiveRibbon.sMatrix_map (i j : SimpleClass C) :
     s.sMatrix ℂ (SimpleClass.mapEquivalence E.equiv.functor i)
-      (SimpleClass.mapEquivalence E.equiv.functor j) = r.sMatrix ℂ i j := by
-  let := SimpleClass.fintype ℂ C
-  let := SimpleClass.fintype ℂ D
-  have nz (x : SimpleClass C) : twistScalar ℂ r x ≠ 0 :=
-    (twistScalar_isOfFinOrder ℂ r x (Vafa.simpleTwist_isOfFinOrder ℂ r x)).isUnit.ne_zero
-  let F := E.equiv.functor
-  let e := SimpleClass.equivOfEquivalence E.equiv
-  let f (x : SimpleClass C) : (e x).rep ≅ F.obj x.rep := SimpleClass.mapRepIso F x
-  have twist (x) : twistScalar ℂ s (e x) = twistScalar ℂ r x := hr.twist_map hs E x
-  change s.sMatrix ℂ (e i) (e j) = _
-  apply mul_left_cancel₀ (mul_ne_zero (nz i) (nz j))
-  rw [sMatrix_balancing_sum, ← twist i, ← twist j, sMatrix_balancing_sum, ← e.sum_comp]
-  refine Finset.sum_congr rfl fun x _ => ?_
-  rw [fusionMultiplicity_congr ℂ (f i) (f j) (f x), fusionMultiplicity_map ℂ F,
-    twist, hs.dimension_eq_fpDim, hr.dimension_eq_fpDim, fusionFPDim_iso ℂ (f x),
-    fusionFPDim_map ℂ F (fun U V => (Functor.Monoidal.μIso F U V).symm)
-      (Functor.Monoidal.εIso F).symm]
+      (SimpleClass.mapEquivalence E.equiv.functor j) = r.sMatrix ℂ i j :=
+  E.sMatrix_map (r := r) (s := s) (hr.map_app hs _ E.equiv.fullyFaithfulFunctor) i j
 
 end Positive
 

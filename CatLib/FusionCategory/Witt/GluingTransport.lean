@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Witt.FreeLocalEmbedding
 public import CatLib.TensorCategory.Condensation.BraidedBaseChange
 public import CatLib.TensorCategory.Module.RightModuleActionLinear
+public import CatLib.TensorCategory.LocalModule.Map
 
 /-! # Local modules under a braided tensor embedding
 
@@ -30,46 +31,11 @@ variable {C D : Type*} [Category* C] [Category* D]
     [MonoidalCategory C] [BraidedCategory C] [MonoidalCategory D] [BraidedCategory D]
     (F : C ⥤ D) [F.Braided] (A : C) [MonObj A]
 
-/-- Image of a local module under a braided tensor functor. -/
-theorem isLocal_mapAlgebra (M : LocalModules A) :
-    IsLocalModule (F.obj A) ((mapAlgebra F A).obj M.obj) := by
-  have h := M.property
-  change ((β_ M.obj.A A).hom ≫ (β_ A M.obj.A).hom) ≫ M.obj.a = M.obj.a at h
-  rw [Category.assoc] at h
-  change ((β_ (F.obj M.obj.A) (F.obj A)).hom ≫ (β_ (F.obj A) (F.obj M.obj.A)).hom) ≫
-      μ F M.obj.A A ≫ F.map M.obj.a = μ F M.obj.A A ≫ F.map M.obj.a
-  rw [Category.assoc, ← Functor.LaxBraided.braided_assoc, ← Functor.LaxBraided.braided_assoc,
-    ← F.map_comp, ← F.map_comp, h]
-
-/-- Base change on local modules. The carrier of the new module is the
-image of the old carrier under the original functor. -/
-def mapAlong : LocalModules A ⥤ LocalModules (F.obj A) :=
-  (IsLocalModule (F.obj A)).lift ((IsLocalModule A).ι ⋙ mapAlgebra F A)
-    (isLocal_mapAlgebra F A)
-
 /-- Base change along an embedding remains fully faithful. -/
-def mapAlongFullyFaithful (ff : F.FullyFaithful) : (mapAlong F A).FullyFaithful :=
-  let q := mapAlgebraFullyFaithful F A ff
-  { preimage := fun f => (IsLocalModule A).homMk (q.preimage f.hom)
-    map_preimage := fun f => ObjectProperty.hom_ext _ (q.map_preimage f.hom)
-    preimage_map := fun f => ObjectProperty.hom_ext _ (q.preimage_map f.hom) }
-
-section
-variable (k : Type*) [Field k] [Preadditive C] [Preadditive D]
-    [MonoidalPreadditive C] [MonoidalPreadditive D]
-    [Linear k C] [Linear k D] [MonoidalLinear k C] [MonoidalLinear k D]
-
-instance mapAlongAdditive [F.Additive] : (mapAlong F A).Additive where
-  map_add := by
-    intro X Y f g
-    exact ObjectProperty.hom_ext _ (Monad.Algebra.Hom.ext (F.map_add (f := f.hom.f) (g := g.hom.f)))
-
-instance mapAlongLinear [F.Linear k] : (mapAlong F A).Linear k where
-  map_smul := by
-    intro X Y f a
-    exact ObjectProperty.hom_ext _ (Monad.Algebra.Hom.ext (F.map_smul a f.hom.f))
-
-end
+def mapFullyFaithful (ff : F.FullyFaithful) : (LocalModules.map F A).FullyFaithful := by
+  let := ff.full
+  let := ff.faithful
+  exact Functor.FullyFaithful.ofFullyFaithful _
 
 variable [IsCommMonObj A] [HasCoequalizers C]
     [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorLeft X)]
@@ -104,13 +70,13 @@ local instance imageComm : IsCommMonObj (F.obj A) := (F.mapCommMon.obj (CommMon.
 
 /-- The balanced tensorator for the image functor respects the descended
 braidings, by the quotient formulas on both sides. -/
-@[instance_reducible] def mapAlongBraided : (mapAlong F A).Braided := by
+@[instance_reducible] def mapBraidedOfPreservesCoequalizers : (LocalModules.map F A).Braided := by
   letI := mapAlgebraMonoidal F A
-  let m : (mapAlong F A).Monoidal :=
+  let m : (LocalModules.map F A).Monoidal :=
     monoidalLift (IsLocalModule (F.obj A)) ((IsLocalModule A).ι ⋙ mapAlgebra F A)
-      (isLocal_mapAlgebra F A)
+      (isLocalModule_map F A)
   refine { toMonoidal := m, braided := ?_ }
-  let G := mapAlong F A
+  let G := LocalModules.map F A
   have μeq (M N : LocalModules A) :
       (μ G M N).hom = laxImageTensorator F (CommMon.mk A) M.obj N.obj := by
     change μ (mapAlgebra F A) M.obj N.obj ≫ (mapAlgebra F A).map (𝟙 (M.obj ⊗ N.obj)) = _

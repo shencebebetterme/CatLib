@@ -6,6 +6,7 @@ Created: 2026-12-27 19:20:40 +08:00
 module
 
 public import CatLib.Models.SlTwo.EvenModularity
+public import CatLib.Models.SlTwo.EvenRule
 public import CatLib.Classification.Modular.ModelRules
 public import CatLib.Classification.RankFour.Modular.Primality
 public import CatLib.FusionCategory.Pointed.Rank
@@ -49,23 +50,16 @@ theorem integral_rule (m : ℕ) : FusionTable.Relabels (ModularData.psu2Rule m)
   rw [← even_categoryTable]
   exact categoryTable_relabels ℂ _
 
+/-- All odd-level even sectors are prime, without restrictions on rank. -/
+theorem even_prime_of_odd (odd : k % 2 = 1) : (evenRibbon k).IsPrimeModular ℂ :=
+  ⟨even_modular odd,fun S _ => even_closed odd (evenLabels k) (even_categoryTable k) S⟩
+
+set_option linter.unusedVariables false in
 theorem even_prime_of_prime_rank (odd : k % 2 = 1) (hp : Nat.Prime (k / 2 + 1)) :
     (evenRibbon k).IsPrimeModular ℂ :=
-  RibbonStructure.isPrimeModular_of_prime_rank (even_modular odd) ((even_rank k).symm ▸ hp)
+  even_prime_of_odd k odd
 
-/-- At level seven every nonvacuum integral spin has another
-nonvacuum constituent in its square. Thus no rank-two factor splits off. -/
-theorem even_prime_seven : (evenRibbon 7).IsPrimeModular ℂ := by
-  refine RibbonStructure.isPrimeModular_of_rank_four (even_modular (by decide)) (even_rank 7) ?_
-  intro y hy _ closed
-  obtain ⟨i,rfl⟩ := (evenLabels 7).surjective y
-  rw [← evenLabels_zero] at hy closed
-  have ne : i ≠ 0 := (evenLabels 7).injective.ne_iff.mp hy
-  obtain ⟨j,hj,nz,n⟩ := (show ∀ i : Fin 4, i ≠ 0 → ∃ j, evenTable 7 i i j ≠ 0 ∧
-    j ≠ 0 ∧ j ≠ i by decide +kernel) i ne
-  have h : categoryTable ℂ (evenLabels 7) i i j ≠ 0 := by rwa [even_categoryTable]
-  rcases closed _ h with e|e
-  · exact (nz ((evenLabels 7).injective e)).elim
-  · exact (n ((evenLabels 7).injective e)).elim
+theorem even_prime_seven : (evenRibbon 7).IsPrimeModular ℂ :=
+  even_prime_of_odd 7 (by decide)
 
 end CatLib.SlTwo.SU2

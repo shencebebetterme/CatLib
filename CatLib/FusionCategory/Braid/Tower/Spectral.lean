@@ -57,46 +57,59 @@ theorem eigen (r : RibbonStructure C) {i : L} (f : i.rep ⟶ X) :
     rw [← twistScalar_smul_id ℂ r i,Linear.smul_comp]
     exact congrArg (fun v => twistScalar ℂ r i • v) (id_comp f))
 
+/-- Lagrange projector for the eigenvalue `c`. Repetitions in the list of
+eigenvalues are harmless. The formula makes sense over different categories
+with the same scalar field. -/
+def interpolate (θ : X ⟶ X) (c : ℂ) : List ℂ → (X ⟶ X)
+  | [] => 𝟙 X
+  | b :: bs => if c = b then interpolate θ c bs else
+      (c - b)⁻¹ • ((θ + (-b) • 𝟙 X) ≫ interpolate θ c bs)
+
+omit [BraidedCategory C] in
+theorem Closed.interpolate {R : (X ⟶ X) → Prop} (h : Closed R) {θ : X ⟶ X} (hw : R θ)
+    (c : ℂ) (bs : List ℂ) : R (BraidTower.interpolate θ c bs) := by
+  induction bs with
+  | nil => exact h.id
+  | cons b bs ih =>
+    rw [BraidTower.interpolate]
+    split
+    · exact ih
+    exact h.smul _ (h.comp (h.add hw (h.smul _ h.id)) ih)
+
+omit [BraidedCategory C] in
+theorem interpolate_on {θ : X ⟶ X} {a c : ℂ} (f : Y ⟶ X) (w : f ≫ θ = a • f)
+    (bs : List ℂ) (e : a = c ∨ a ∈ bs) :
+    f ≫ interpolate θ c bs = if a = c then f else 0 := by
+  induction bs with
+  | nil =>
+    have eq := e.resolve_right (List.not_mem_nil)
+    rw [interpolate,comp_id,ite_eq_left eq]
+  | cons b bs ih =>
+    rw [interpolate]
+    simp only [List.mem_cons] at e
+    by_cases h : c = b
+    · rw [ite_eq_left h]
+      apply ih
+      rcases e with eq | eq | mem
+      · exact .inl eq
+      · exact .inl (eq.trans h.symm)
+      exact .inr mem
+    rw [ite_eq_right h,Linear.comp_smul,← assoc,Preadditive.comp_add,w,Linear.comp_smul,
+      comp_id,neg_smul,← sub_eq_add_neg,← sub_smul,Linear.smul_comp]
+    by_cases ha : a = c
+    · rw [ih (.inl ha),ite_eq_left ha,ha,inv_smul_smul₀ (sub_ne_zero.mpr h)]
+    rw [ite_eq_right ha]
+    rcases e.resolve_left ha with rfl | hm
+    · rw [sub_self,zero_smul,smul_zero]
+    rw [ih (.inr hm),ite_eq_right ha,smul_zero,smul_zero]
+
 theorem spectral_fibre {R : (X ⟶ X) → Prop} (h : Closed R) (tw : R (r.θ.hom.app X))
     (i : L) :
     ∃ p : X ⟶ X, R p ∧ ∀ (j : L) (f : j.rep ⟶ X), f ≫ p = if t j = t i then f else 0 := by
-  let θ : X ⟶ X := r.θ.hom.app X
-  change R θ at tw
   let := SimpleClass.fintype ℂ C
-  suffices ∀ s : Finset L, ∃ p : X ⟶ X, R p ∧
-      ∀ j ∈ s, ∀ f : SimpleClass.rep j ⟶ X, f ≫ p = if t j = t i then f else 0 by
-    obtain ⟨p,hp,e⟩ := this Finset.univ
-    exact ⟨p,hp,fun j => e _ (Finset.mem_univ j)⟩
-  intro s
-  have aux (a : Finset L) : ∃ p : X ⟶ X, R p ∧
-      (∀ (j : L), t j = t i → ∀ f : j.rep ⟶ X, f ≫ p = f) ∧
-      ∀ j ∈ a, t j ≠ t i → ∀ f : SimpleClass.rep j ⟶ X, f ≫ p = 0 := by
-    induction a using Finset.induction_on with
-    | empty => exact ⟨_,h.id,fun _ _ _ => comp_id _,by simp⟩
-    | insert k a _ ih =>
-      obtain ⟨p,hp,fix,z⟩ := ih
-      by_cases e : t k = t i
-      · refine ⟨p,hp,fix,fun j hj ne => z j ?_ ne⟩
-        exact (Finset.mem_insert.mp hj).resolve_left (ne ∘ (fun a => (congrArg (twistScalar ℂ r) a).trans e))
-      let b : X ⟶ X := θ - t k • 𝟙 X
-      have val (j : L) (f : j.rep ⟶ X) : f ≫ b = (t j - t k) • f := by
-        unfold b
-        rw [Preadditive.comp_sub,show f ≫ θ = t j • f from eigen r f,Linear.comp_smul,comp_id,sub_smul]
-      refine ⟨_,h.smul (t i - t k)⁻¹ (h.comp hp (h.sub tw (h.smul (t k) h.id))),?_,?_⟩
-      · intro j eq f
-        change f ≫ ((t i - t k)⁻¹ • (p ≫ b)) = _
-        rw [Linear.comp_smul,← assoc,fix j eq,val,eq,inv_smul_smul₀ (sub_ne_zero.mpr (Ne.symm e))]
-      intro j hj ne f
-      change f ≫ ((t i - t k)⁻¹ • (p ≫ b)) = _
-      rw [Linear.comp_smul,← assoc]
-      rcases Finset.mem_insert.mp hj with rfl|hj
-      · rw [val j,sub_self,zero_smul,smul_zero]
-      rw [z _ hj ne,zero_comp,smul_zero]
-  obtain ⟨p,hp,fix,z⟩ := aux s
-  refine ⟨p,hp,fun j hj f => ?_⟩
-  split_ifs with eq
-  · exact fix j eq f
-  exact z j hj eq f
+  let bs := (Finset.univ.image (twistScalar ℂ r)).toList
+  refine ⟨_,h.interpolate tw (t i) bs,fun j f => interpolate_on f (eigen r f) bs (.inr ?_)⟩
+  exact Finset.mem_toList.mpr (Finset.mem_image_of_mem _ (Finset.mem_univ _))
 
 theorem spectral {R : (X ⟶ X) → Prop} (h : Closed R) (tw : R (r.θ.hom.app X))
     (sep : Function.Injective (twistScalar ℂ r)) (i : L) :

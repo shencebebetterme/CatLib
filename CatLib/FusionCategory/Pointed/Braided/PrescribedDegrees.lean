@@ -214,13 +214,8 @@ open scoped CatLib.GradedVec.Convolution
 variable {k G : Type u} [Field k] [CommGroup G]
 
 theorem line_groupOfSimples [Finite G] (v : cocycles G kˣ) :
-    CatLib.TensorCategory.IsGroupOfSimples (C := Vec v) (G := G) (line k) := by
-  refine ⟨simple_line k, ?_, fun g h => ⟨tensorLines _ v.property.pentagon g h⟩,
-    (TwistedGradedVec.pointed _ v.property.pentagon), inferInstance⟩
-  intro X s
-  obtain ⟨g,⟨e⟩⟩ := @line_iso_simple k _ G X s
-  exact ⟨g,⟨e.symm⟩, fun a i => (simpleClassEquiv k (G := G)).injective
-    (SimpleClass.of_eq_iff.mpr ⟨i.some.symm ≪≫ e.symm⟩)⟩
+    CatLib.TensorCategory.IsGroupOfSimples (C := Vec v) (G := G) (line k) :=
+  TwistedGradedVec.line_groupOfSimples v.property.pentagon
 
 /-- Identify CatLib's finite-dimensional graded spaces with the upstream
 model, respecting both the braiding and the chosen simple labels. The field

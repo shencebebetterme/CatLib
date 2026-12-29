@@ -5,6 +5,7 @@ Created: 2026-12-23 03:27:33 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Witt.MinimalDimension
 public import CatLib.FusionCategory.Witt.PrimePowerDouble
 public import CatLib.FusionCategory.Grading.PrimePowerComplex
 public import CatLib.FusionCategory.Dimension.MoritaIntegrality
@@ -22,15 +23,6 @@ set_option maxHeartbeats 1200000
 set_option synthInstance.maxSize 4096
 
 variable {X Y : Model ℂ}
-
-theorem anisotropic_of_lt_four (d : fusionGlobalFPDim (C:=X.C) ℂ < 4) :
-    IsCompletelyAnisotropic ℂ X.C := by
-  intro A m h
-  by_contra n
-  let _ := LocalModules.braidedFusion ℂ A h
-  let _ := (LocalModules.braidedFusion ℂ A h).rigid
-  have q := LocalModules.four_mul_globalFPDim_le ℂ A h X.nd n
-  linarith [one_le_fusionGlobalFPDim ℂ (LocalModules A)]
 
 variable [Fintype (SimpleClass X.C)] [Fintype (SimpleClass Y.C)]
     {r : RibbonStructure X.C} {s : RibbonStructure Y.C}

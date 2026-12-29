@@ -46,11 +46,10 @@ theorem ChannelComparison.Basis.tensorRecognition {I : Type} [Fintype I]
 
 open TensorIdentityAut
 
-/-- If every simple occurs in its own tensor square, the grading relation
-forces the ratio of two pivots to be the trivial character. -/
-theorem subsingleton_pivotal_of_squares (k : Type*) [Field k] [IsAlgClosed k]
+/-- It suffices to show that the characters on the simple objects are trivial. -/
+theorem subsingleton_pivotal_of_simple_scalars (k : Type*) [Field k] [IsAlgClosed k]
     {C : Type*} [Category* C] [FusionCategory k C]
-    (h : ∀ i : SimpleClass C, ∃ f : i.rep ⟶ i.rep ⊗ i.rep, f ≠ 0) :
+    (h : ∀ (s : TensorIdentityAut C) (i : SimpleClass C), s.simpleScalar k i = 1) :
     Subsingleton (PivotalStructure C) := by
   have ss := IsMultifusionCategory.semisimple (k := k) (C := C)
   have trivial (s : TensorIdentityAut C) : s = 1 := by
@@ -59,13 +58,36 @@ theorem subsingleton_pivotal_of_squares (k : Type*) [Field k] [IsAlgClosed k]
     apply MonoidHom.ext
     intro g
     obtain ⟨i,rfl⟩ := semisimpleUniversalGrading_faithful k ss g
-    obtain ⟨f,hf⟩ := h i
     change s.character k ss _ = 1
-    rw [character_degree]
-    exact (mul_left_cancel ((s.simpleScalar_tensor k i i i hf).symm.trans (mul_one _).symm))
+    rw [character_degree,h]
   constructor
   intro p q
   exact p.parameterize.symm.injective ((trivial _).trans (trivial _).symm)
+
+/-- If every simple occurs in its own tensor square, the grading relation
+forces the ratio of two pivots to be the trivial character. -/
+theorem subsingleton_pivotal_of_squares (k : Type*) [Field k] [IsAlgClosed k]
+    {C : Type*} [Category* C] [FusionCategory k C]
+    (h : ∀ i : SimpleClass C, ∃ f : i.rep ⟶ i.rep ⊗ i.rep, f ≠ 0) :
+    Subsingleton (PivotalStructure C) := by
+  apply subsingleton_pivotal_of_simple_scalars k
+  intro s i
+  obtain ⟨f,hf⟩ := h i
+  exact mul_left_cancel ((s.simpleScalar_tensor k i i i hf).symm.trans (mul_one _).symm)
+
+/-- If a single simple tensor square contains every simple object, all
+simple scalars are equal, and therefore the pivot is unique if it exists. -/
+theorem subsingleton_pivotal_of_full_square (k : Type*) [Field k] [IsAlgClosed k]
+    {C : Type*} [Category* C] [FusionCategory k C] (j : SimpleClass C)
+    (h : ∀ i : SimpleClass C, ∃ f : i.rep ⟶ j.rep ⊗ j.rep, f ≠ 0) :
+    Subsingleton (PivotalStructure C) := by
+  apply subsingleton_pivotal_of_simple_scalars k
+  intro s i
+  have eq (l : SimpleClass C) : s.simpleScalar k l = s.simpleScalar k j * s.simpleScalar k j := by
+    obtain ⟨_,hf⟩ := h l
+    exact s.simpleScalar_tensor k j j l hf
+  have one : s.simpleScalar k j = 1 := mul_left_cancel ((eq j).symm.trans (mul_one _).symm)
+  rw [eq i,one,one_mul]
 
 /-- A linear tensor equivalence identifying the two pivotal structures. -/
 def PivotallyEquivalent (k : Type*) [Field k] {C D : Type*} [Category* C] [Category* D]

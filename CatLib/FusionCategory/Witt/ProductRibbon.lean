@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Witt.ProductRibbonDescent
 public import CatLib.FusionCategory.Witt.SimplePairs
-public import CatLib.TensorCategory.DeligneProductPremodular.Properties
+public import CatLib.TensorCategory.Ribbon.Deligne
 
 /-! # Ribbon structures on braided products
 
@@ -41,15 +41,13 @@ theorem isProdBraided : TensorCategory.IsProdBraided extProd :=
 
 /-- The product ribbon obtained by extending the two twists from exterior pairs. -/
 def ribbon : RibbonStructure Z.C :=
-  RibbonStructure.ofTwist (p.isDeligneProduct.prodTwist r.θ s.θ)
-    (TensorCategory.isRibbon_of_isDeligneProduct r.isRibbonTwist s.isRibbonTwist
-      p.isDeligneProduct p.isProdBraided ((p.isDeligneProduct.eq_prodTwist_iff _ _ _).mp rfl))
+  p.isDeligneProduct.ribbon p.isProdBraided r s
 
 /-- The product twist on a pure tensor. -/
 theorem ribbon_pair (V : X.C) (W : Y.C) :
     (p.ribbon r s).θ.hom.app (p.F.obj V ⊗ p.G.obj W) =
       p.F.map (r.θ.hom.app V) ⊗ₘ p.G.map (s.θ.hom.app W) :=
-  (p.isDeligneProduct.eq_prodTwist_iff r.θ s.θ _).mp rfl V W
+  p.isDeligneProduct.ribbon_twist p.isProdBraided r s V W
 
 /-- The product of two scalar twists is the scalar on the corresponding
 block, including blocks whose factors need not be simple. -/

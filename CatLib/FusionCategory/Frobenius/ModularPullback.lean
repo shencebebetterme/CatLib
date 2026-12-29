@@ -42,13 +42,20 @@ theorem trace_pullback {X : C} (f : X ⟶ X) :
   exact h.symm
 
 omit [e.functor.Additive] in
-theorem dimension_pullback (X : D) :
-    pivotalDimension k (r.pullback e.functor).toBraidingTwist.toPivotal (e.inverse.obj X) =
-      pivotalDimension k r.toBraidingTwist.toPivotal X := by
+/-- Pullback dimensions for any chosen representatives related by the functor. -/
+theorem dimension_pullback_of_iso {X : C} {Y : D} (f : e.functor.obj X ≅ Y) :
+    pivotalDimension k (r.pullback e.functor).toBraidingTwist.toPivotal X =
+      pivotalDimension k r.toBraidingTwist.toPivotal Y := by
   rw [← ribbonTrace_id_eq_pivotalDimension, trace_pullback, e.functor.map_id,
     ribbonTrace_id_eq_pivotalDimension]
   exact congrArg (TensorCategory.unitEndEquiv (k := k) (C := D)).symm
-    (pivotalDimension_iso _ (e.counitIso.app X))
+    (pivotalDimension_iso _ f)
+
+omit [e.functor.Additive] in
+theorem dimension_pullback (X : D) :
+    pivotalDimension k (r.pullback e.functor).toBraidingTwist.toPivotal (e.inverse.obj X) =
+      pivotalDimension k r.toBraidingTwist.toPivotal X :=
+  dimension_pullback_of_iso k e r (e.counitIso.app X)
 
 include e in
 omit [e.functor.Linear k] in

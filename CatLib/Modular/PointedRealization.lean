@@ -5,14 +5,11 @@ Created: 2026-12-30 00:35:07 +08:00
 -/
 module
 
-public import CatLib.Modular.Realization
+public import CatLib.Modular.DatumReindex
 public import CatLib.Modular.PointedCriterion
-public import CatLib.Models.GradedVec.Twist.SignedRibbon
-public import CatLib.GroupTheory.PreMetricGroup
-import CatLib.GroupTheory.AbelianTraceSurjective
+public import CatLib.Models.GradedVec.Twist.SignedMetric
 import CatLib.Modular.CategoricalDimensionQuotient
 import CatLib.Modular.CharacterTranslation
-import CatLib.Modular.PositiveTwist
 import CatLib.TensorCategory.GroupRingCategorification
 
 /-! # Pointed categorifications of modular data
@@ -75,27 +72,24 @@ theorem exists_graded_categorification :
       Q.indices = labels v ∧
       Q.ribbon = signedRibbon v (D.dimensionSign hm) (D.dimensionSign_sq hm) ∧
       ∀ g, v.val.2 g g = D.pointedQuadratic hm g := by
-  obtain ⟨v,hv⟩ := exists_cocycle (D.pointedForm hm).toQuadraticForm
-  change ∀ g, v.val.2 g g = D.pointedQuadratic hm g at hv
-  let := BraidedFusionCategory.ofExisting ℂ (RibbonModel v)
   let χ := D.dimensionSign hm
   let hχ : ∀ g, χ g ^ 2 = 1 := D.dimensionSign_sq hm
+  obtain ⟨v,hv,_,hu,hs,ht⟩ :=
+    (D.pointedForm hm).exists_signed_model (D.pointedForm_isMetric hm) χ hχ
+  let := BraidedFusionCategory.ofExisting ℂ (RibbonModel v)
   let r := signedRibbon v χ hχ
-  have hu : labels v D.vacuum = fusionUnitClass ℂ := by
-    rw [D.vacuum_eq_one hm, SimpleClass.eq_fusionUnitClass_iff]
-    exact ⟨SimpleClass.repOfIso (line v 1) ≪≫ TwistedGradedVec.lineUnitIso _ v.property.pentagon⟩
-  have hs (i j : G) : r.sMatrix ℂ (labels v i) (labels v j) = D.S i j := by
-    have hq : (Laws.preMetricForm v.property).q = (D.pointedForm hm).q := funext hv
-    rw [D.pointedForm_sMatrix hm, signedRibbon_sMatrix, PreMetricForm.pointedS, hq]
-    rfl
-  have ht (i : G) : twistScalar ℂ r (labels v i) = (↑(D.T i)⁻¹ : ℂ) := by
-    rw [twistScalar_of_iso r (labels v i) (SimpleClass.repOfIso (line v i)) (signedRibbon_twist_line v χ hχ i),
-      hv, pointedQuadratic, ← Units.val_mul, ← mul_assoc, ← pow_two, hχ, one_mul]
-  exact ⟨v, D.categorificationOfMatrices r (labels v) hu hs ht, rfl, rfl, hv⟩
+  have u : labels v D.vacuum = fusionUnitClass ℂ := D.vacuum_eq_one hm ▸ hu
+  have s (i j : G) : r.sMatrix ℂ (labels v i) (labels v j) = D.S i j :=
+    (hs i j).trans (D.pointedForm_sMatrix hm i j).symm
+  have t (i : G) : twistScalar ℂ r (labels v i) = (↑(D.T i)⁻¹ : ℂ) := by
+    refine (ht i).trans ?_
+    change (χ i : ℂ) * ((χ i * (D.T i)⁻¹ : ℂˣ) : ℂ) = _
+    rw [← Units.val_mul, ← mul_assoc, ← pow_two, hχ, one_mul]
+  exact ⟨v, D.categorificationOfMatrices r (labels v) u s t, rfl, rfl, hv⟩
 
 end Graded
 
-variable {I : Type} [Fintype I] [DecidableEq I] (D : ModularDatum ℂ I)
+variable {I : Type*} [Fintype I] [DecidableEq I] (D : ModularDatum ℂ I)
 
 /-- Existence of a pointed complex modular tensor category realizing
 both matrices, with no prescribed group law and no positivity assumption. -/
@@ -107,11 +101,13 @@ theorem pointed_realization_iff :
   · rintro ⟨C, _, _, pt, ⟨Q⟩⟩
     exact Q.pointed_iff_dim_sq.mp pt
   · intro hd
-    have hp := D.pointed_iff_dim_sq.mpr hd
-    let := hp.labelCommGroup D.vacuum_basis
-    obtain ⟨v, Q, _⟩ := D.exists_graded_categorification hp.basis_product
+    let e := (Fintype.equivFin I).symm
+    have hp := (D.reindex e).pointed_iff_dim_sq.mpr (by intro i; simp [hd])
+    let := hp.labelCommGroup (D.reindex e).vacuum_basis
+    obtain ⟨v, Q, _⟩ := (D.reindex e).exists_graded_categorification hp.basis_product
     let := BraidedFusionCategory.ofExisting ℂ (RibbonModel v)
-    exact ⟨RibbonModel v, inferInstance, inferInstance, Q.pointed_iff_dim_sq.mpr hd, ⟨Q⟩⟩
+    let Q' := Q.unreindex e
+    exact ⟨RibbonModel v, inferInstance, inferInstance, Q'.pointed_iff_dim_sq.mpr hd, ⟨Q'⟩⟩
 
 /-- Every abstract pointed complex modular datum is realizable. -/
 theorem realizable_of_pointed (hp : D.based.IsPointed) : D.IsRealizable := by

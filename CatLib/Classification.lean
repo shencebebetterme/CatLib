@@ -32,5 +32,17 @@ public import CatLib.Classification.RankTwo.Modular.Realization
 public import CatLib.Classification.RankThree.Modular.IsingRealization
 public import CatLib.Classification.RankFive.LevelFour
 public import CatLib.Classification.RankFive.Modular.AdjointSpherical
+public import CatLib.Classification.Modular.AdjointSU2
+public import CatLib.Classification.Modular.LowRankRows
+public import CatLib.Classification.Pointed.Rank
+public import CatLib.Classification.RankTwo.FibonacciRepresentatives
+public import CatLib.Classification.RankTwo.FibonacciBraidings
+public import CatLib.Classification.RankTwo.Modular.Abstract
+public import CatLib.Classification.RankThree.Modular.Realization
+public import CatLib.Classification.RankThree.Modular.IsingObstruction
+public import CatLib.Classification.RankFive.LevelFourFibers
+public import CatLib.Classification.RankFive.LevelFourComparisons
+public import CatLib.Classification.RankFive.Modular.AdjointClasses
+public import CatLib.Classification.RankTwo.FibonacciEtale
 
 /-! # Classification theorems by rank -/

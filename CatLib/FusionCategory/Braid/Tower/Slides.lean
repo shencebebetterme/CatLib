@@ -20,10 +20,10 @@ variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
-variable {p : Parameters}
+variable {p : Parameters} {σ : Shape}
 
 namespace Skein
-variable [Simple X] (s : Skein p X)
+variable [Simple X] (s : Skein p X σ)
 local notation "G" => g X (Y ⊗ X)
 local notation "H" => (g X Y) ▷ X
 local notation "E" => s.e (Y ⊗ X)
@@ -69,7 +69,7 @@ theorem slide_e : G ≫ D ≫ E = p.dim⁻¹ • (J ≫ E) := by
     Linear.comp_smul]
 
 theorem slide_g : G ≫ D ≫ G =
-    (J ≫ E ≫ H) + p.linear • (G ≫ D) + (p.vacuum * (p.twist / p.dim)) • (J ≫ E) := by
+    σ.constant • (J ≫ E ≫ H) + p.linear • (G ≫ D) + (p.vacuum * (p.twist / p.dim)) • (J ≫ E) := by
   have q : G ≫ G = _ := s.quad (Y ⊗ X)
   rw [← assoc,s.slide,assoc,assoc,assoc,q]
   simp only [Preadditive.comp_add,Linear.comp_smul,comp_id,s.local_sandwich,smul_smul]

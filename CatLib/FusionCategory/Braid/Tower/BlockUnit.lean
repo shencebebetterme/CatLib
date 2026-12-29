@@ -5,7 +5,7 @@ Created: 2026-12-22 22:04:42 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Braid.Tower.BlockBraids
+public import CatLib.FusionCategory.Braid.Tower.BlockOperators
 
 /-! # The distinguished unit summand in a block of four strands -/
 
@@ -20,10 +20,10 @@ variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
-variable {p : Parameters}
+variable {p : Parameters} {σ : Shape}
 
 variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
-    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X} {t : Skein p X'}
+    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X σ} {t : Skein p X' σ}
 open Skein
 open TensorLink
 variable {n : ℕ}
@@ -43,8 +43,22 @@ theorem unitPair_proj (d : Retract (𝟙_ C) A) :
     (unitPair d).r ≫ (unitPair d).i = (d.r ≫ d.i) ⊗ₘ (d.r ≫ d.i) := by
   simp only [unitPair,assoc,Iso.hom_inv_id_assoc,tensorHom_comp_tensorHom]
 
-def pair (s : Skein p X) (t : Skein p X') := (single s t).join (single s t)
-def four (s : Skein p X) (t : Skein p X') := (pair s t).join (pair s t)
+def Anchored (a : Strands s t A A') (u : Retract (𝟙_ C) A) (v : Retract (𝟙_ D) A') : Prop :=
+  a.Matches (u.r ≫ u.i) (v.r ≫ v.i)
+
+theorem Anchored.projection {a : Strands s t A A'} {u : Retract (𝟙_ C) A}
+    {v : Retract (𝟙_ D) A'} (h : a.Anchored u v) :
+    Matched s t a.point a.point (u.r ≫ u.i) (v.r ≫ v.i) :=
+  Matches.point h
+
+theorem Anchored.double {a : Strands s t A A'} {u : Retract (𝟙_ C) A}
+    {v : Retract (𝟙_ D) A'} (h : a.Anchored u v) :
+    (a.join a).Anchored (unitPair u) (unitPair v) := by
+  rw [Anchored,unitPair_proj,unitPair_proj]
+  exact Matches.tensor h h
+
+def pair (s : Skein p X σ) (t : Skein p X' σ) := (single s t).join (single s t)
+def four (s : Skein p X σ) (t : Skein p X' σ) := (pair s t).join (pair s t)
 
 theorem pair_unit (s : Skein p X) (t : Skein p X') (P : Place X X' Z Z') :
     Matched s t ((single s t).act ((single s t).act P))
@@ -65,21 +79,18 @@ theorem unit_on_pair (s : Skein p X) (t : Skein p X') (P : Place X X' Z Z') :
       (Z ◁ projector s.unit) (Z' ◁ projector t.unit) := by
   have h := ((single s t).assoc_inv (single s t) P).comp
     ((pair_unit s t P).comp ((single s t).assoc_hom (single s t) P))
-  simpa only [pair,Skein.e,last,assoc,Iso.inv_hom_id_assoc,Iso.inv_hom_id,comp_id] using h
+  simpa only [pair,Skein.e,Shape.cut,last,assoc,Iso.inv_hom_id_assoc,Iso.inv_hom_id,comp_id] using h
 
 theorem unit_at_point (s : Skein p X) (t : Skein p X') :
-    Matched s t (pair s t).point (pair s t).point (projector s.unit) (projector t.unit) := by
-  have h := (pair s t).into.comp ((unit_on_pair s t (empty X X')).comp (pair s t).out)
-  simpa only [leftUnitor_naturality,Iso.inv_hom_id_assoc] using h
+    Matched s t (pair s t).point (pair s t).point (projector s.unit) (projector t.unit) :=
+  Anchored.projection (u:=s.unit) (v:=t.unit) (unit_on_pair s t)
 
 theorem unit_four (s : Skein p X) (t : Skein p X') :
     Matched s t (four s t).point (four s t).point
       ((unitPair s.unit).r ≫ (unitPair s.unit).i)
-      ((unitPair t.unit).r ≫ (unitPair t.unit).i) := by
-  let u := pair s t
-  have h := (u.ungroup u).comp (((u.right (unit_at_point s t)).comp
-    (unit_on_pair s t u.point)).comp (u.group u))
-  simpa only [four,u,id_comp,comp_id,unitPair_proj,projector,MonoidalCategory.tensorHom_def] using h
+      ((unitPair t.unit).r ≫ (unitPair t.unit).i) :=
+  Anchored.projection (a:=four s t) (u:=unitPair s.unit) (v:=unitPair t.unit)
+    (Anchored.double (a:=pair s t) (u:=s.unit) (v:=t.unit) (unit_on_pair s t))
 
 end Strands
 end CatLib.BraidTower

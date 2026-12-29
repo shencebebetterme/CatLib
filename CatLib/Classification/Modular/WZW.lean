@@ -40,7 +40,7 @@ local instance : BraidedFusionCategory ℂ WZW.SpecialLinearThree.Integral :=
 for each entry. The ribbon on every integral sector is restricted from
 the full model. -/
 def model : (a : PrimeModularRule) → Model a
-  | .fibonacci => .ofRule _ (SU2.even_prime_of_prime_rank 3 (by decide) (by decide))
+  | .fibonacci => .ofRule _ (SU2.even_prime_of_odd 3 (by decide))
       (fibonacci_labels.trans (SU2.integral_rule 1))
   | .cyclicTwo => .ofRule _ (SU2.prime_of_succ_prime 1 (by decide))
       ((show FusionTable.Relabels (entry .cyclicTwo).table (table 1) from
@@ -49,18 +49,18 @@ def model : (a : PrimeModularRule) → Model a
       (cyclicThree_labels.trans (cyclic_rule 2))
   | .ising => .ofRule _ (SU2.prime_of_succ_prime 2 (by decide))
       (ising_labels.trans (SU2.fusion_rule 2))
-  | .adjointFive => .ofRule _ (SU2.even_prime_of_prime_rank 5 (by decide) (by decide))
+  | .adjointFive => .ofRule _ (SU2.even_prime_of_odd 5 (by decide))
       (adjointFive_labels.trans (SU2.integral_rule 2))
   | .cyclicFour => .ofRule _ prime_three (cyclicFour_labels.trans (cyclic_rule 3))
   | .kleinFour => .ofRule _ WZW.EvenOrthogonalEight.levelOne.1
       WZW.EvenOrthogonalEight.levelOne.2.2.symm
-  | .adjointSeven => .ofRule _ SU2.even_prime_seven
+  | .adjointSeven => .ofRule _ (SU2.even_prime_of_odd 7 (by decide))
       (adjointSeven_labels.trans (SU2.integral_rule 3))
   | .cyclicFive => .ofRule _ (prime_of_succ_prime 4 (by decide))
       (cyclicFive_labels.trans (cyclic_rule 4))
   | .suTwoFour => .ofRule _ (SU2.prime_of_succ_prime 4 (by decide))
       (suTwoFour_labels.trans (SU2.fusion_rule 4))
-  | .adjointNine => .ofRule _ (SU2.even_prime_of_prime_rank 9 (by decide) (by decide))
+  | .adjointNine => .ofRule _ (SU2.even_prime_of_odd 9 (by decide))
       (adjointNine_labels.trans (SU2.integral_rule 4))
   | .adjointThreeFour => .ofRule _ WZW.SpecialLinearThree.integral_prime
       ⟨WZW.SpecialLinearThree.integralLabels,fun i j k =>

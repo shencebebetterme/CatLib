@@ -7,6 +7,7 @@ module
 
 public import CatLib.Modular.WZW.OddOrthogonal.Leaf
 public import CatLib.FusionCategory.Braid.Tower.Even
+public import CatLib.FusionCategory.Braid.Tower.Occurrence
 
 /-! # Occurrence at each depth of the orthogonal vector tower -/
 
@@ -36,23 +37,7 @@ structure Graph (n : ℕ) (x : SimpleClass C) where
 
 namespace Graph
 
-theorem zero : Occurs (tower x.rep 0) i ↔ i = (o) := by
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit ℂ
-  rw [occurs_iff,tower,finrank_hom_simple_simple ℂ,← SimpleClass.of_eq_iff,SimpleClass.of_rep]
-  change 0 < (if i = (o) then (1:ℕ) else 0) ↔ _
-  split <;> simp_all
-
-theorem step : Occurs (tower x.rep (m+1)) i ↔
-    ∃ j, Occurs (tower x.rep m) j ∧ Edge x.rep j i := by
-  let := SimpleClass.fintype ℂ C
-  rw [occurs_iff]
-  change 0 < Module.finrank ℂ (i.rep ⟶ (tensorRight x.rep).obj (tower x.rep m)) ↔ _
-  rw [hom_finrank_map_eq_sum_simples]
-  simp_rw [Edge,occurs_iff]
-  rw [Nat.pos_iff_ne_zero,Ne,Finset.sum_eq_zero_iff_of_nonneg (fun _ _ => Nat.zero_le _)]
-  simp only [Finset.mem_univ,forall_const,mul_eq_zero,Nat.pos_iff_ne_zero]
-  push Not
-  rfl
+export BraidTower.Occurs (zero step)
 
 variable (g : Graph n x)
 include g

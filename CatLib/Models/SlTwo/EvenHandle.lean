@@ -6,7 +6,7 @@ Created: 2026-12-27 18:29:27 +08:00
 module
 
 public import CatLib.Models.SlTwo.EvenModularity
-import CatLib.Modular.MignardSchauenburg.Arithmetic
+import CatLib.NumberTheory.ReciprocalPair
 public import CatLib.ModularFunctor.HandleConjugate
 public import CatLib.Models.SlTwo.TorusParameter
 
@@ -97,8 +97,7 @@ theorem even_loopEigen_inj {A : ℂˣ} {N m n : ℕ} (odd : Odd N) (h : IsPrimit
   have hx : x ≠ 0 := hp.ne_zero (by omega)
   have he : x^(m+1)+(x^(m+1))⁻¹ = x^(n+1)+(x^(n+1))⁻¹ := by
     simpa only [loopEigen_eq,neg_inj,x,← pow_mul,mul_add,mul_one] using e
-  rcases TensorCategory.MignardSchauenburg.pow_eq_or_eq_inv_of_add_inv_eq
-    (pow_ne_zero _ hx) (pow_ne_zero _ hx) he with q|q
+  rcases (add_inv_eq_add_inv_iff (pow_ne_zero _ hx) (pow_ne_zero _ hx)).mp he with q|q
   · exact Nat.succ.inj (hp.pow_inj (by omega) (by omega) q)
   have d := hp.dvd_of_pow_eq_one (m+1+(n+1)) (by
     rw [pow_add]

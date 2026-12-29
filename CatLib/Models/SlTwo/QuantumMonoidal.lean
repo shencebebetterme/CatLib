@@ -5,6 +5,7 @@ Created: 2026-12-29 12:43:57 +08:00
 -/
 module
 
+public import CatLib.NumberTheory.ReciprocalPair
 public import CatLib.Models.SlTwo.PhaseOrder
 public import CatLib.Models.SlTwo.QuantumComparison
 public import CatLib.Models.SlTwo.QuantumAdjunction
@@ -42,19 +43,9 @@ theorem quantumInteger_two_eq_iff_of_ne_inv {k : Type*} [Field k] {q r : kˣ}
       quantumInteger k x 2 = (x : k) + (x : k)⁻¹ := by
     rw [quantumInteger, div_eq_iff (sub_ne_zero.mpr hx), zpow_neg, zpow_ofNat, ← inv_pow]
     ring
-  rw [two q h, two r g]
-  constructor
-  · intro he
-    have z : ((q : k) - r) * ((q : k) - (r : k)⁻¹) = 0 := by
-      calc
-        _ = (q : k) * ((q : k) - ((r : k) + (r : k)⁻¹)) + (r : k) * (r : k)⁻¹ := by ring
-        _ = 0 := by rw [← he]; simp [mul_neg]
-    rw [← Units.val_inv_eq_inv_val] at z
-    exact (mul_eq_zero.mp z).imp (fun h => Units.ext (sub_eq_zero.mp h))
-      (fun h => Units.ext (sub_eq_zero.mp h))
-  · rintro (rfl | rfl)
-    · rfl
-    · simp [add_comm]
+  rw [two q h,two r g,add_inv_eq_add_inv_iff (Units.ne_zero _) (Units.ne_zero _),
+    ← Units.val_inv_eq_inv_val]
+  exact or_congr Units.ext_iff.symm Units.ext_iff.symm
 
 /-- Specialization to the parameters of two arbitrary levels. -/
 theorem quantumInteger_two_eq_iff {k : Type} [Field k] {ℓ m : ℕ} {q r : kˣ}

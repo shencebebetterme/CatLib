@@ -6,6 +6,7 @@ Created: 2026-12-19 12:33:03 +08:00
 module
 
 public import CatLib.Modular.Transitive.EvenPerron
+public import CatLib.NumberTheory.ReciprocalPair
 
 /-! # Normalized even SU(2) rows and the weight-two test -/
 
@@ -50,18 +51,7 @@ theorem row_three (prim : IsPrimitiveRoot (q^2) (k+2)) {n : ℕ} (pos : 0 < n) (
 
 theorem trace_iff {x y : ℂ} (a : x ≠ 0) (b : y ≠ 0) :
     1 + x + x⁻¹ = 1 + y + y⁻¹ ↔ x = y ∨ x = y⁻¹ := by
-  constructor
-  · intro e
-    have f : (x - y) * (x*y - 1) = 0 := by
-      field_simp at e
-      linear_combination e
-    rcases mul_eq_zero.mp f with c|c
-    · exact .inl (sub_eq_zero.mp c)
-    exact .inr (eq_inv_of_mul_eq_one_left (sub_eq_zero.mp c))
-  rintro (rfl|rfl)
-  · rfl
-  rw [inv_inv]
-  ring
+  rw [add_assoc,add_assoc,add_right_inj,add_inv_eq_add_inv_iff a b]
 
 theorem test (prim : IsPrimitiveRoot (q^2) (k+2)) {n : ℕ} (pos : 0 < n) (lt : n < k+2)
     (σ : ℂ ≃ₐ[ℚ] ℂ) (eq : σ (bracket q 3) = bracket (q^n) 3) : n.Coprime (k+2) := by

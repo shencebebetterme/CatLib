@@ -35,6 +35,15 @@ structure ModularDataEquiv extends SMatrixEquiv k r s where
 
 namespace ModularDataEquiv
 
+/-- A linear braided equivalence preserving the specified twists transports
+all the modular data, including the vacuum. Neither ribbon need be positive. -/
+def ofPreservesTwist (E : LinearBraidedEquivalence k C D)
+    (h : TensorCategory.PreservesTwist E.equiv.functor r.θ s.θ) : ModularDataEquiv k r s where
+  labels := SimpleClass.equivOfEquivalence E.equiv
+  unit := (FusionRulesEquiv.ofEquivalence k E.equiv).unit
+  entry i j := (E.sMatrix_map (r := r) (s := s) h i j).symm
+  twist i := (E.twistScalar_map (r := r) (s := s) h i).symm
+
 def refl : ModularDataEquiv k r r where
   labels := Equiv.refl _
   unit := rfl
@@ -115,10 +124,7 @@ theorem haveSameModularData_iff (hr : PositiveRibbon r) (hs : PositiveRibbon s)
 
 /-- A linear braided equivalence preserves both positive modular data. -/
 def FusionCenter.PositiveRibbon.modularDataEquiv (hr : PositiveRibbon r)
-    (hs : PositiveRibbon s) (E : LinearBraidedEquivalence ℂ C D) : ModularDataEquiv ℂ r s where
-  labels := SimpleClass.equivOfEquivalence E.equiv
-  unit := (FusionRulesEquiv.ofEquivalence ℂ E.equiv).unit
-  entry i j := (hr.sMatrix_map hs E i j).symm
-  twist i := (hr.twist_map hs E i).symm
+    (hs : PositiveRibbon s) (E : LinearBraidedEquivalence ℂ C D) : ModularDataEquiv ℂ r s :=
+  ModularDataEquiv.ofPreservesTwist ℂ r s E (hr.map_app hs _ E.equiv.fullyFaithfulFunctor)
 
 end CatLib

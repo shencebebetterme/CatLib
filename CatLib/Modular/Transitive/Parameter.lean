@@ -74,12 +74,8 @@ theorem twist_eq (i : Fin (k/2+1)) :
     ring
   rw [P.spin,a,map_inv₀,map_pow,P.phase_eq]
 
-def alcove (odd : k % 2 = 1) : Alcove ℂ (k/2) C where
-  label := P.label
-  zero := P.unit
-  rule i j := by
-    change categoryTable ℂ P.label i (Fin.last _) j = _
-    rw [P.table,even_top odd]
+def alcove (odd : k % 2 = 1) : Alcove ℂ (k/2) C :=
+  Alcove.ofTable odd P.label P.table
 
 variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
     {s : RibbonStructure D} (Q : Profile s k w)
@@ -97,16 +93,19 @@ theorem dim_eq (e : z = w) (i : Fin (k/2+1)) :
     neg_sub_neg,neg_sub_neg]
   exact (neg_div_neg_eq _ _).symm.trans (by rw [neg_sub,neg_sub])
 
-theorem equivalent (hk : 3 ≤ k) (pr : (k+2).Prime) (e : z = w) :
+theorem equivalent_of_odd (hk : 3 ≤ k) (odd : k % 2 = 1) (e : z = w) :
     ∃ E : LinearBraidedEquivalence ℂ C D,
       ∀ Z, E.equiv.functor.map (r.θ.hom.app Z) = s.θ.hom.app (E.equiv.functor.obj Z) := by
-  have n := pr.odd_of_ne_two (by omega)
-  rw [Nat.odd_iff] at n
-  have odd : k % 2 = 1 := by omega
   have a (i : Fin (k/2+1)) : twistScalar ℂ r (P.label i) = twistScalar ℂ s (Q.label i) := by
     rw [P.twist_eq,Q.twist_eq,e]
   obtain ⟨E,_,t⟩ := (P.alcove odd).ribbon r (Q.alcove odd) s (by omega) (P.dim_eq Q e) a
   exact ⟨E,t⟩
+
+theorem equivalent (hk : 3 ≤ k) (pr : (k+2).Prime) (e : z = w) :
+    ∃ E : LinearBraidedEquivalence ℂ C D,
+      ∀ Z, E.equiv.functor.map (r.θ.hom.app Z) = s.θ.hom.app (E.equiv.functor.obj Z) := by
+  have n := Nat.odd_iff.mp (pr.odd_of_ne_two (by omega))
+  exact P.equivalent_of_odd Q hk (by omega) e
 
 end Profile
 

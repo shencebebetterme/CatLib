@@ -40,7 +40,7 @@ theorem standard_twist : twistScalar ℂ ribbon (standard.label 1) = (twist tau 
 
 /-- An automorphism interchanging the two real dimensions. -/
 theorem exists_yangLee : ∃ σ : ℂ ≃ₐ[ℚ] ℂ, σ s₅ = -s₅ := by
-  obtain ⟨σ,h,_⟩ := Split.root_exchange (b := u) (by linear_combination u_sq)
+  obtain ⟨σ,h,_⟩ := exists_oriented_yangLee
   exact ⟨σ,h⟩
 
 namespace Conjugate
@@ -168,25 +168,12 @@ theorem globalDim_of_twist :
   rw [a.isTensorEquivalent.globalDim_eq,Conjugate.globalDim,sub_eq_add_neg]
   exact congrArg (2 + ·) d
 
-private theorem sum_inv_eq {x y : ℂ} (hx : x ≠ 0) (hy : y ≠ 0) :
-    x + x⁻¹ = y + y⁻¹ ↔ x = y ∨ x = y⁻¹ := by
-  constructor
-  · intro h
-    have q : (x-y)*(x-y⁻¹) = 0 := by
-      calc
-        _ = x * ((x+x⁻¹) - (y+y⁻¹)) := by field_simp; ring
-        _ = 0 := by rw [h,sub_self,mul_zero]
-    exact (mul_eq_zero.mp q).imp sub_eq_zero.mp sub_eq_zero.mp
-  · rintro (rfl|rfl)
-    · rfl
-    · rw [inv_inv,add_comm]
-
 theorem tensor_iff_twist :
     TensorCategory.IsTensorEquivalent ℂ C D ↔
       twistScalar ℂ r (N.label 1) = twistScalar ℂ s (M.label 1) ∨
       twistScalar ℂ r (N.label 1) = (twistScalar ℂ s (M.label 1))⁻¹ := by
   rw [N.tensor_iff M,N.globalDim_of_twist r,M.globalDim_of_twist s,sub_right_inj]
-  exact sum_inv_eq ((N.primitive r).ne_zero (by decide)) ((M.primitive s).ne_zero (by decide))
+  exact add_inv_eq_add_inv_iff ((N.primitive r).ne_zero (by decide)) ((M.primitive s).ne_zero (by decide))
 
 include N M in
 /-- Forgetting the braiding identifies exactly the two opposite orientations. -/

@@ -52,15 +52,15 @@ def condenseRight : Product X (Y.condense A h) (Z.condense (p.G.obj A) (h.map p.
   have central : ∀ V, Centralizes (p.F.obj V) (p.G.obj A) :=
     (p.centralizer _).mp (p.G.obj_mem_essImage A)
   let F := freeOn p.F (p.G.obj A) central
-  let G := mapAlong p.G A
+  let G := LocalModules.map p.G A
   let ff := freeOnFullyFaithful k p.F (p.G.obj A) central p.ff X.nd ha.2
-  let gg := mapAlongFullyFaithful p.G A p.gg
+  let gg := mapFullyFaithful p.G A p.gg
   letI : F.Braided := freeOnBraided p.F (p.G.obj A) central
   letI : F.Additive := freeOnAdditive p.F (p.G.obj A) central
   letI : F.Linear k := freeOnLinear k p.F (p.G.obj A) central
-  letI : G.Braided := mapAlongBraided p.G A
-  letI : G.Additive := mapAlongAdditive p.G A
-  letI : G.Linear k := mapAlongLinear p.G A k
+  letI : G.Braided := mapBraidedOfPreservesCoequalizers p.G A
+  letI : G.Additive := map_additive p.G A
+  letI : G.Linear k := map_linear p.G A k
   refine { F := F, G := G, ff := ff, gg := gg, centralizer := ?_ }
   apply FusionImage.centralizer_of_globalFPDim k F ff G gg
     (LocalModules.nondegenerate k (p.G.obj A) ha Z.nd)
@@ -82,7 +82,7 @@ def condenseRight_forget (V : X.C) (W : LocalModules A) :
       p.F.obj V ⊗ p.G.obj W.obj.A := by
   let := (h.map p.G p.gg).1.1
   exact (rightModuleMonad (p.G.obj A)).forget.mapIso
-    (RightModules.freeTensorIso (p.G.obj A) (p.F.obj V) ((mapAlong p.G A).obj W).obj).symm
+    (RightModules.freeTensorIso (p.G.obj A) (p.F.obj V) ((LocalModules.map p.G A).obj W).obj).symm
 
 end
 

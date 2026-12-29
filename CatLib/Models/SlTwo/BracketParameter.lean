@@ -60,7 +60,8 @@ theorem fundamental_sum {K : Type*} [Semiring K] (d : Weight k → K) (hk : 1 �
   rw [← weight_sum_at, ← weight_sum_at]
   simp only [eq_comm]
 
-private theorem dimension_geom_sum {K : Type*} [Field K] {d : ℕ → K} {q : K}
+/-- Quantum integers from the two-step recurrence, including its final boundary value. -/
+theorem dimension_geom_sum {K : Type*} [Field K] {d : ℕ → K} {q : K}
     (hq : q ≠ 0) (h₀ : d 0 = 1) (h₁ : d 1 = q + q⁻¹)
     (rec : ∀ n < k, d 1 * d (n+1) = d n + d (n+2)) (n : ℕ) (hn : n ≤ k+1) :
     q ^ n * d n = ∑ j ∈ Finset.range (n+1), (q ^ 2) ^ j := by

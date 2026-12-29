@@ -91,6 +91,17 @@ variable {q : G → kˣ} {q' : H → kˣ}
   (hq' : ∀ g, (β_ (y g) (y g)).hom = (q' g : k) • 𝟙 _)
 include hx hy hq hq'
 
+/-- Classification of the underlying braided categories with arbitrary
+groups of simple labels, before the dimension signs are specified. -/
+theorem braided_equivalent_iff_simple_isometry :
+    Nonempty (LinearBraidedEquivalence k C D) ↔ ∃ e : G ≃* H, ∀ g, q' (e g) = q g := by
+  constructor
+  · rintro ⟨E⟩
+    obtain ⟨e,_,h⟩ := simple_isometry_of_equivalence hx hy hq hq' E
+    exact ⟨e,h⟩
+  · rintro ⟨e,h⟩
+    exact ((exists_equivalence_on_simples_iff hx hy hq hq' e).mpr h).nonempty
+
 /-- A lift of an isometry preserves the twists precisely when it preserves
 the dimension characters. -/
 theorem map_twist_iff_sign (e : G ≃* H) (eq : ∀ g, q' (e g) = q g)

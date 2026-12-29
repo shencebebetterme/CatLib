@@ -8,6 +8,7 @@ module
 public import CatLib.Models.Fibonacci.Conjugate
 public import CatLib.Models.SlTwo.LowLevels
 public import CatLib.Modular.VerlindeOver
+public import CatLib.NumberTheory.ReciprocalPair
 public import CatLib.TensorCategory.Ribbon.BraidedTrace
 public import CatLib.TensorCategory.Unitary.Modular
 
@@ -51,6 +52,22 @@ theorem twist_add_inv_tau :
   rw [Real.cos_pi_sub, Real.cos_pi_div_five]
   push_cast
   ring
+
+/-- The reciprocal sum of the positively oriented Yang–Lee twist. -/
+theorem yangLee_add_inv :
+    Complex.exp (2 * Real.pi * Complex.I / 5) + (Complex.exp (2 * Real.pi * Complex.I / 5))⁻¹ =
+      -(((1 - Real.sqrt 5) / 2 : ℝ) : ℂ) := by
+  have sum (x : ℝ) : Complex.exp (x * Complex.I) + (Complex.exp (x * Complex.I))⁻¹ =
+      2 * (Real.cos x : ℂ) := by
+    rw [← Complex.exp_neg, ← neg_mul, ← Complex.ofReal_neg,
+      Complex.exp_ofReal_mul_I, Complex.exp_ofReal_mul_I, Real.cos_neg, Real.sin_neg]
+    push_cast
+    ring
+  rw [show 2 * (Real.pi : ℂ) * Complex.I / 5 =
+    ((2 * (Real.pi / 5) : ℝ) : ℂ) * Complex.I by push_cast; ring, sum, Real.cos_two_mul,
+    Real.cos_pi_div_five]
+  norm_cast
+  nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
 
 namespace Conjugate
 variable (σ : ℂ →+* ℂ)
@@ -107,33 +124,13 @@ omit [RigidCategory (Category σ)] in
 theorem yangLee_twist :
     σ (twist tau : ℂ) = Complex.exp (2 * Real.pi * Complex.I / 5) ∨
     σ (twist tau : ℂ) = Complex.exp (-(2 * Real.pi * Complex.I / 5)) := by
-  let w := Complex.exp (2 * Real.pi * Complex.I / 5)
-  have sum (x : ℝ) : Complex.exp (x * Complex.I) + (Complex.exp (x * Complex.I))⁻¹ =
-      2 * (Real.cos x : ℂ) := by
-    rw [← Complex.exp_neg, ← neg_mul, ← Complex.ofReal_neg,
-      Complex.exp_ofReal_mul_I, Complex.exp_ofReal_mul_I, Real.cos_neg, Real.sin_neg]
-    push_cast
-    ring
-  have t := twist_add_inv_tau
-  have z : w + w⁻¹ = -σ (dimension tau) := by
-    rw [yangLee_dimension σ hσ]
-    unfold w
-    rw [show 2 * (Real.pi : ℂ) * Complex.I / 5 =
-      ((2 * (Real.pi / 5) : ℝ) : ℂ) * Complex.I by push_cast; ring, sum, Real.cos_two_mul,
-      Real.cos_pi_div_five]
-    norm_cast
-    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
-  have e := congrArg σ t
+  have z := yangLee_add_inv
+  rw [← yangLee_dimension σ hσ] at z
+  have e := congrArg σ twist_add_inv_tau
   rw [map_add, map_inv₀, map_neg, ← z] at e
   rw [Complex.exp_neg]
-  apply or_iff_not_imp_left.mpr
-  intro ne
-  apply sub_eq_zero.mp
-  apply (mul_eq_zero.mp (show (σ (twist tau : ℂ) - w) *
-      (σ (twist tau : ℂ) - w⁻¹) = 0 from ?_)).resolve_left (sub_ne_zero.mpr ne)
   have hn : σ (twist tau : ℂ) ≠ 0 := (map_ne_zero_iff σ σ.injective).mpr (twist tau).ne_zero
-  have hw : w ≠ 0 := Complex.exp_ne_zero _
-  linear_combination σ (twist tau : ℂ) * e + inv_mul_cancel₀ hw - inv_mul_cancel₀ hn
+  exact (add_inv_eq_add_inv_iff hn (Complex.exp_ne_zero _)).mp e
 
 /-- Even a linear braided equivalence preserving only the twist on the
 nontrivial line cannot have a unitary ribbon target. -/

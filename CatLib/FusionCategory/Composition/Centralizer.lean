@@ -99,17 +99,17 @@ def centralizerEquivalence :
   let := LocalModules.braidedFusion k (I.F.obj A) b
   let := (LocalModules.braidedFusion k (I.F.obj A) b).rigid
   let := (Semisimple.exact_of_semisimple (IsMultifusionCategory.semisimple k) I.F).2
-  let F := mapAlong I.F A
-  let br : F.Braided := mapAlongBraided I.F A
-  let add : F.Additive := mapAlongAdditive I.F A
-  let lin : F.Linear k := mapAlongLinear I.F A k
+  let F := LocalModules.map I.F A
+  let br : F.Braided := mapBraidedOfPreservesCoequalizers I.F A
+  let add : F.Additive := map_additive I.F A
+  let lin : F.Linear k := map_linear I.F A k
   have dim : fusionFPDim k A = Nat.card G := by
     change fusionFPDim k (p.F.obj (functions k G)) = _
     rw [fusionFPDim_map k p.F (fun V W => (Functor.Monoidal.μIso p.F V W).symm)
       (Functor.Monoidal.εIso p.F).symm,fusionFPDim_eq_finrank,
       Module.finrank_eq_nat_card_basis (Pi.basisFun k G)]
   let : F.IsEquivalence := FusionImage.isEquivalence_of_globalFPDim k F
-    (mapAlongFullyFaithful I.F A I.ff) (by
+    (mapFullyFaithful I.F A I.ff) (by
       rw [fusionGlobalFPDim_equivalence k T.equiv,RightModules.globalFPDim k A a,
         LocalModules.globalFPDim k _ b X.nd, ← centralizer_dim I p test,
         fusionFPDim_map k I.F (fun V W => (Functor.Monoidal.μIso I.F V W).symm)

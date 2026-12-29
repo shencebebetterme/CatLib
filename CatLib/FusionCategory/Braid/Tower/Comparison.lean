@@ -21,15 +21,15 @@ variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
-variable {p : Parameters}
+variable {p : Parameters} {σ : Shape}
 
 variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
-    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X} {t : Skein p X'}
+    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X σ} {t : Skein p X' σ}
 open Skein
 open TensorLink
 variable {n : ℕ}
 
-def Skein.Spans (s : Skein p X) : Prop :=
+def Skein.Spans (s : Skein p X σ) : Prop :=
   ∀ R : ∀ n, (tower X n ⟶ tower X n) → Prop,
     (∀ n, Closed (R n)) →
     (∀ n f, R n f → R (n+1) (f ▷ X)) →
@@ -69,7 +69,7 @@ theorem symm (v : Both s t n f f') : Both t s n f' f := by
       | add _ _ a b => exact .add a b
       | smul c _ a => exact .smul c a
 
-theorem total (a : s.Spans) (t : Skein p X') (n : ℕ) (f : tower X n ⟶ tower X n) :
+theorem total (a : s.Spans) (t : Skein p X' σ) (n : ℕ) (f : tower X n ⟶ tower X n) :
     ∃ f', Both s t n f f' := by
   refine a (fun i g => ∃ g', Both s t i g g') ?_ ?_ ?_ ?_ n f
   · intro i

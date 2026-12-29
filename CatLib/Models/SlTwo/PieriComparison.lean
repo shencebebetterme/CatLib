@@ -32,18 +32,6 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1300000
 set_option synthInstance.maxSize 4096
 
-/-- Closing a self-adjoint right tensor action produces the loop scalar
-on every object. -/
-theorem tensorRightAdjunction_loop {M : Type*} [Category* M] [MonoidalCategory M]
-    [Preadditive M] [Linear ℂ M] [MonoidalPreadditive M] [MonoidalLinear ℂ M]
-    {X : M} [p : ExactPairing X X] {t : ℂ}
-    (h : η_ X X ≫ ε_ X X = t • 𝟙 (𝟙_ M)) (Z : M) :
-    (tensorRightAdjunction X X).unit.app Z ≫ (tensorRightAdjunction X X).counit.app Z =
-      t • 𝟙 Z := by
-  change p.coevaluation' ≫ p.evaluation' = _ at h
-  rw [Frobenius.LocalTrace.loop p p, h]
-  simp [BlockMorita.rightUnitAction]
-
 namespace SlTwo.Pieri
 variable {ℓ : ℕ} {pos : 0 < ℓ}
     {C D : Type*} [Category.{0} C] [FusionCategory ℂ C] [Category.{0} D] [FusionCategory ℂ D]
@@ -125,14 +113,13 @@ theorem monoidal_iff_loop {b : ℂ} (g' : η_ Y Y ≫ ε_ Y Y = b • 𝟙 (𝟙
   · rintro ⟨m⟩
     let i : Weight ℓ := ⟨1,by omega⟩
     let u : F.obj X ≅ e.obj i := F.mapIso r.one.some.symm ≪≫ (lines i).some
-    obtain ⟨p,hp⟩ := SelfPairing.map F (inferInstance : ExactPairing X X) a h
-    obtain ⟨p',hp'⟩ := SelfPairing.transport u p
-    obtain ⟨q,hq⟩ := SelfPairing.transport s.one.some.symm (inferInstance : ExactPairing Y Y)
-    have w := SelfPairing.loop_eq p' q (e.scalar_end i)
+    let := e.simple_obj i
+    let : Simple Y := Simple.of_iso s.one.some.symm
     let := e.simple_obj 0
     let : Simple (𝟙_ D) := Simple.of_iso s.zero.some.symm
-    exact smul_left_injective ℂ (id_nonzero (𝟙_ D))
-      ((hp'.trans hp).symm.trans (w.trans (hq.trans g')))
+    have w := SelfPairing.map_iso F (u ≪≫ s.one.some) (fun f =>
+      ⟨endScalar ℂ f, (HasScalarEnd.smul_id f).symm⟩) h
+    exact smul_left_injective ℂ (id_nonzero (𝟙_ D)) (w.symm.trans g')
   · rintro rfl
     exact r.monoidal_of_loop s h g' F lines
 

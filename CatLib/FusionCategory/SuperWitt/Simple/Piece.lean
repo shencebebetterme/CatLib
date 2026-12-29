@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.SuperWitt.Simple.Orthogonality
 public import CatLib.FusionCategory.SuperWitt.Anisotropic
 public import CatLib.FusionCategory.SuperWitt.TannakianAlternative
-public import CatLib.FusionCategory.LagrangianTransport
+public import CatLib.FusionCategory.EtaleTransport
 
 /-! # Subcategories over sVec in an anisotropic model -/
 
@@ -23,20 +23,11 @@ set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 4000
 
-open scoped CategoryTheory.Obj in
-theorem anisotropic_of_embedding {k C D : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+theorem anisotropic_of_embedding {k C D : Type*} [Field k] [IsAlgClosed k]
     [Category* C] [BraidedFusionCategory k C] [Category* D] [BraidedFusionCategory k D]
     (j : LinearBraidedEmbedding k C D) (a : IsCompletelyAnisotropic k D) :
-    IsCompletelyAnisotropic k C := by
-  intro A m h
-  by_contra ne
-  have d := two_le_fusionFPDim_of_nontrivial_algebra k A h.not_isZero ne
-  obtain ⟨e⟩ := a _ (h.map j.F j.ff)
-  have eq : fusionFPDim k (𝟙_ D) = fusionFPDim k (j.F.obj A) :=
-    fusionFPDim_iso k ((Mon.forget D).mapIso e)
-  rw [fusionFPDim_unit,fusionFPDim_map k j.F (fun V W => (Functor.Monoidal.μIso j.F V W).symm)
-    (Functor.Monoidal.εIso j.F).symm] at eq
-  linarith
+    IsCompletelyAnisotropic k C :=
+  a.of_embedding j.F j.ff
 
 variable (X : Model ℂ) [Fintype (SimpleClass X.C)]
 local notation "Sub" => ClosedSimpleClasses ℂ X.C

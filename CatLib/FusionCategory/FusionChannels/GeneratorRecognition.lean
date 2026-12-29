@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.FusionChannels.GeneratorExtension
 
-/-! # Recognition of a braided tensor structure from one self-dual generator -/
+/-! # Recognition of tensor and braided structures from one self-dual generator -/
 
 @[expose] public section
 noncomputable section
@@ -63,6 +63,32 @@ theorem Covers.association (c : Covers X) (t : ∀ A,
   association_of_family u (fun _ : Unit => X) (fun i => ⟨(),c i⟩)
     (fun A _ _ => t A) A B T
 
+include e in
+private theorem extend_cover (c : Covers X) (h : P.FullPair P) (w : P.FullPair (P.mul P)) :
+    ∃ v : curriedTensorPre F ≅ curriedTensorPost F,
+      (∀ A, (v.hom.app A).app X = (P.μ e A).hom) ∧
+      ∃ _ : F.Monoidal, ∀ A B, Functor.LaxMonoidal.μ F A B = (v.hom.app A).app B := by
+  obtain ⟨v,t⟩ := extend e c h
+  have a := compatible e c w v t
+  have s := c.association v (by
+    intro A
+    change (v.hom.app A).app X ▷ F.obj X ≫ (v.hom.app _).app X ≫ _ =
+      _ ≫ F.obj A ◁ (v.hom.app X).app X ≫ (v.hom.app _).app _
+    rw [t,t,t]
+    erw [a]
+    exact (P.μ_mul e P A).symm)
+  let z := coreMonoidalOfAssociativity F e (fun A B => (v.app A).app B) (ChannelComparison.Labels.natural F v) s
+  exact ⟨v,t,z.toMonoidal,fun _ _ => rfl⟩
+
+include e in
+/-- A self-dual link determines the tensor structure if its even powers
+cover the simple objects and at most one new summand enters at a time. -/
+theorem Dual.monoidal_of_even [CharZero k] [Simple X] [ExactPairing X X] [ExactPairing X' X']
+    (d : P.Dual) (h : ∀ n, OneNew k (tower X (n+2)) (tower X n))
+    (n : ℕ) (c : Covers (tower X (n+n))) : Nonempty F.Monoidal := by
+  obtain ⟨_,_,z,_⟩ := extend_cover e c (d.full h _) (d.square n (d.full h _))
+  exact ⟨z⟩
+
 variable [BraidedCategory C] [BraidedCategory D]
 open BraidedCategory
 
@@ -82,17 +108,10 @@ theorem Covers.crossing (c : Covers X) (t :
 include e in
 theorem of_cover (c : Covers X) (h : P.FullPair P) (w : P.FullPair (P.mul P))
     (b : P.Cross P) : Nonempty F.Braided := by
-  obtain ⟨v,t⟩ := extend e c h
-  have a := compatible e c w v t
-  have s := c.association v (by
-    intro A
-    change (v.hom.app A).app X ▷ F.obj X ≫ (v.hom.app _).app X ≫ _ =
-      _ ≫ F.obj A ◁ (v.hom.app X).app X ≫ (v.hom.app _).app _
-    rw [t,t,t]
-    erw [a]
-    exact (P.μ_mul e P A).symm)
-  let z := coreMonoidalOfAssociativity F e (fun A B => (v.app A).app B) (ChannelComparison.Labels.natural F v) s
-  refine ⟨{ z.toMonoidal with braided := c.crossing v ?_ }⟩
+  obtain ⟨v,t,z,g⟩ := extend_cover e c h w
+  refine ⟨{ z with braided := fun A B => ?_ }⟩
+  rw [g,g]
+  apply c.crossing v _ A B
   change (v.hom.app X).app X ≫ _ = _ ≫ (v.hom.app X).app X
   rw [t]
   exact Pairs.braiding e b

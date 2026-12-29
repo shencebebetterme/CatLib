@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Pointed.Basic
 public import CatLib.Models.GradedVec.Twist
+public import CatLib.TensorCategory.SimpleGroup
 
 /-! # Tensor and pointed fusion structures on cocycle twists -/
 
@@ -28,5 +29,20 @@ instance pointedTensorStructure : PointedTensorCategory k (TwistedGradedVec ω h
 instance pointedFusionStructure [Finite G] : PointedFusionCategory k (TwistedGradedVec ω hω) where
   toFusionCategory := FusionCategory.ofExisting k _
   pointed := (pointedTensorStructure ω hω).pointed
+
+open GradedVec
+open scoped CatLib.GradedVec.Convolution
+
+/-- The homogeneous lines identify the group of simples for an arbitrary
+twisted group category, including those which admit no braiding. -/
+theorem line_groupOfSimples {H : Type u} [Group H] [Finite H]
+    {ω : H → H → H → kˣ} (hω : IsAssociatorCocycle ω) :
+    CatLib.TensorCategory.IsGroupOfSimples (C := TwistedGradedVec ω hω) (G := H) (line k) := by
+  refine ⟨simple_line k, ?_, fun g h => ⟨tensorLines _ hω g h⟩,
+    (TwistedGradedVec.pointed _ hω), inferInstance⟩
+  intro X s
+  obtain ⟨g,⟨e⟩⟩ := @line_iso_simple k _ H X s
+  exact ⟨g,⟨e.symm⟩, fun a i => (simpleClassEquiv k (G := H)).injective
+    (SimpleClass.of_eq_iff.mpr ⟨i.some.symm ≪≫ e.symm⟩)⟩
 
 end CatLib.TwistedGradedVec

@@ -33,4 +33,17 @@ theorem exists_parameter {t : ℂ} (ht : IsPrimitiveRoot t 5) :
   exact ⟨σ,h,by rw [← neg_eq_iff_eq_neg.mpr twist_add_inv_tau,
     map_neg, map_add, map_inv₀, h]⟩
 
+/-- Choose the Yang–Lee orientation with twist exp(2πi/5). -/
+theorem exists_oriented_yangLee :
+    ∃ σ : ℂ ≃ₐ[ℚ] ℂ, σ (Real.sqrt 5 : ℂ) = -(Real.sqrt 5 : ℂ) ∧
+      σ (twist tau : ℂ) = Complex.exp (2 * Real.pi * Complex.I / 5) := by
+  have p : IsPrimitiveRoot (Complex.exp (2 * Real.pi * Complex.I / 5)) 5 := by
+    simpa using Complex.isPrimitiveRoot_exp 5 (by decide)
+  obtain ⟨σ,t,d⟩ := exists_parameter p
+  refine ⟨σ,?_,t⟩
+  rw [yangLee_add_inv,neg_neg,dimension_tau] at d
+  push_cast at d
+  rw [map_div₀,map_add,map_one,map_ofNat] at d
+  linear_combination 2*d
+
 end CatLib.Fibonacci

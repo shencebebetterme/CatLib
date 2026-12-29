@@ -31,6 +31,16 @@ set_option backward.isDefEq.respectTransparency false
 variable (k : Type*) [Field k] [IsAlgClosed k]
     {C : Type*} [Category* C] [FusionCategory k C]
 
+/-- The nonnegative dimension character takes the golden value on
+an object satisfying the Fibonacci square equation. -/
+theorem fibonacci_fpDim {X : C}
+    (sq : fusionFPDim k X ^ 2 = 1 + fusionFPDim k X) : fusionFPDim k X = φ := by
+  have pos : 0 ≤ fusionFPDim k X := by
+    by_cases z : IsZero X
+    · exact (fusionFPDim_of_isZero k z).ge
+    exact (fusionFPDim_pos_of_nonzero k _ z).le
+  nlinarith [Real.goldenRatio_sq, Real.one_lt_goldenRatio]
+
 /-- If every constituent of `X` has dimension at least `a`, a positive
 dimension below `2 * a` forces the decomposition to have just one term. -/
 theorem simple_of_fusionFPDim_lt_twice {X : C} {a : ℝ} (pos : 0 < fusionFPDim k X)
@@ -290,13 +300,10 @@ theorem IsModuleFPDimension.fibonacci_partner {d : M → ℝ}
     d ((moduleActionMatrix_isFibonacci k ss sd sq).partner i).rep = φ * d i.rep := by
   let h := moduleActionMatrix_isFibonacci k ss sd sq
   have fp : fusionFPDim k X = φ := by
+    apply fibonacci_fpDim
     have eq := biprod_dimension k sq
     rw [fusionFPDim_tensor, fusionFPDim_unit] at eq
-    have pos : 0 ≤ fusionFPDim k X := by
-      by_cases z : IsZero X
-      · exact (fusionFPDim_of_isZero k z).ge
-      exact (fusionFPDim_pos_of_nonzero k _ z).le
-    nlinarith [Real.goldenRatio_sq, Real.one_lt_goldenRatio]
+    exact (pow_two _).trans eq
   apply h.partner_weight (d := fun j => d j.rep) _ noLoop
   intro j
   simp_rw [h.symm j]

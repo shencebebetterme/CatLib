@@ -39,11 +39,7 @@ theorem even_twist (i : Fin (k/2+1)) :
   rw [evenLabels_val,weight_twist] at d
   exact d.symm
 
-def evenAlcove (odd : k % 2 = 1) : Tadpole.Alcove ℂ (k/2) (EvenPart k) where
-  label := evenLabels k
-  zero := evenLabels_zero k
-  rule i j := by
-    change categoryTable ℂ (evenLabels k) i (Fin.last _) j = _
-    rw [even_categoryTable,Tadpole.even_top odd]
+def evenAlcove (odd : k % 2 = 1) : Tadpole.Alcove ℂ (k/2) (EvenPart k) :=
+  Tadpole.Alcove.ofTable odd (evenLabels k) (even_categoryTable k)
 
 end CatLib.Transitive

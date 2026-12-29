@@ -7,6 +7,7 @@ module
 
 public import CatLib.Models.SlTwo.TadpoleDuality
 public import CatLib.FusionCategory.Grothendieck.FusionDuality
+public import CatLib.FusionCategory.Grothendieck.TableLabels
 
 /-! # The two eigenvalues of the self-crossing from the ribbon data -/
 
@@ -22,7 +23,7 @@ open Category Limits MonoidalPreadditive
 set_option synthInstance.maxSize 4096
 set_option backward.defeqAttrib.useBackward true
 variable {k : Type} [Field k] [IsAlgClosed k]
-    {C : Type*} [Category.{0} C] [BraidedFusionCategory k C]
+    {C : Type*} [Category.{0} C]
 open FusionCenter
 set_option backward.isDefEq.respectTransparency false
 
@@ -34,16 +35,31 @@ structure Alcove (k : Type) [Field k] [IsAlgClosed k] (r : ℕ) (C : Type*) [Cat
     (label j).rep = step i j
 
 namespace Alcove
-variable (A : Alcove k r C)
+section
+variable [FusionCategory k C] (A : Alcove k r C)
+
+/-- The tadpole data of any realization of the odd-level even fusion table. -/
+def ofTable {ℓ : ℕ} (odd : ℓ % 2 = 1) (e : Fin (ℓ/2+1) ≃ SimpleClass C)
+    (h : categoryTable k e = evenTable ℓ) : Alcove k (ℓ/2) C where
+  label := e
+  zero := ((evenTable_laws ℓ).simple_labels k e h).1
+  rule i j := by
+    change categoryTable k e i (Fin.last _) j = _
+    rw [h,even_top odd]
 
 abbrev top := A.label (Fin.last r)
 abbrev gen := A.top.rep
 def graph : Graph k r A.gen := ⟨A.label,A.zero,A.rule⟩
 
+def unitLabel : (A.label 0).rep ≅ 𝟙_ C :=
+  eqToIso (congrArg SimpleClass.rep A.zero) ≪≫ fusionUnitClassRepIso k
+
+def labels : ChannelComparison.Labels (fun i => (A.label i).rep) :=
+  ⟨A.label,fun _ => Iso.refl _⟩
+
 def dual : A.gen ≅ (A.genᘁ : C) := by
   let := simple_rightDual k A.gen
-  let e := eqToIso (congrArg SimpleClass.rep A.zero) ≪≫ fusionUnitClassRepIso k
-  let E := (Linear.homCongr k e (Iso.refl (A.gen ⊗ A.gen))).trans
+  let E := (Linear.homCongr k A.unitLabel (Iso.refl (A.gen ⊗ A.gen))).trans
     ((tensorLeftHomLinearEquiv k (𝟙_ C) A.gen (A.genᘁ) A.gen).symm.trans
       (Linear.homCongr k (ρ_ (A.genᘁ : C)) (Iso.refl A.gen)))
   have d : Module.finrank k ((A.genᘁ : C) ⟶ A.gen) = 1 := by
@@ -53,7 +69,26 @@ def dual : A.gen ≅ (A.genᘁ : C) := by
   let := (isIso_iff_nonzero _).mpr p.choose_spec
   exact (asIso p.choose).symm
 
-variable (R : RibbonStructure C)
+
+/-- The unit comparison of a functor equipped with isomorphisms on labels. -/
+def unitIso {D : Type*} [Category.{0} D] [FusionCategory k D] (B : Alcove k r D)
+    (F : C ⥤ D) (e : ∀ i, (B.label i).rep ≅ F.obj (A.label i).rep) :
+    𝟙_ D ≅ F.obj (𝟙_ C) :=
+  B.unitLabel.symm ≪≫ e 0 ≪≫ F.mapIso A.unitLabel
+
+/-- A matched pair of edge systems makes the generator comparison self-dual. -/
+theorem selfDualLink {D : Type*} [Category.{0} D] [FusionCategory k D] (B : Alcove k r D)
+    [ExactPairing A.gen A.gen] [ExactPairing B.gen B.gen]
+    (F : C ⥤ D) [F.Additive] [F.Linear k] (e : ∀ i, (B.label i).rep ≅ F.obj (A.label i).rep)
+    {U : Edges A.graph} {V : Edges B.graph} (w : ∃ s, Matched U V s) :
+    ∃ P : TensorLink F A.gen B.gen, P.Dual := by
+  obtain ⟨s,w⟩ := w
+  obtain ⟨P,l⟩ := U.link V F e s
+  exact ⟨P,U.dual V F e s l w⟩
+
+end
+
+variable [BraidedFusionCategory k C] (A : Alcove k r C) (R : RibbonStructure C)
 
 def eigen (j : J) : k := LinearMap.trace k _ (channelCrossing k R A.top (A.label j))
 
@@ -95,6 +130,23 @@ theorem absent (j : J) (z : step (Fin.last r) j = 0) : A.eigen R j = 0 := by
 
 def second (h : 0 < r) : Fin (r+1) := ⟨1,by omega⟩
 
+theorem top_channels (h : 0 < r) (i : J) :
+    step (Fin.last r) i ≠ 0 ↔ i = 0 ∨ i = second h := by
+  simp only [step, Fin.val_last, Fin.ext_iff, second, Fin.val_zero]
+  split <;> omega
+
+theorem sum_top {M : Type*} [AddCommMonoid M] (h : 0 < r) (f : J → M)
+    (off : ∀ i, step (Fin.last r) i = 0 → f i = 0) :
+    ∑ i, f i = f 0 + f (second h) := by
+  have z : (0 : J) ≠ second h := by simp [second,Fin.ext_iff]
+  rw [← Finset.sum_pair z]
+  symm
+  apply Finset.sum_subset (Finset.subset_univ _)
+  intro i _ n
+  apply off
+  by_contra b
+  exact n (by simpa only [Finset.mem_insert,Finset.mem_singleton] using (top_channels h i).mp b)
+
 theorem sum (h : 0 < r) :
     twistScalar k R A.top ^ 2 * ribbonSimpleDimensionOver k R A.top =
       ribbonSimpleDimensionOver k R (A.label 0) * A.eigen R 0 +
@@ -102,16 +154,8 @@ theorem sum (h : 0 < r) :
   let := Fintype.ofEquiv _ A.label
   rw [twist_sq_dimension,← Equiv.sum_comp A.label]
   let f (i : J) := ribbonSimpleDimensionOver k R (A.label i) * A.eigen R i
-  change ∑ i, f i = f 0 + f (second h)
-  have z : (0 : J) ≠ second h := by simp [second,Fin.ext_iff]
-  rw [← Finset.sum_pair z]
-  symm
-  apply Finset.sum_subset (Finset.subset_univ _)
-  intro i _ n
-  have b : step (Fin.last r) i = 0 := by
-    simp only [Finset.mem_insert,Finset.mem_singleton,second,Fin.ext_iff,Fin.val_zero] at n
-    simp only [step,Fin.val_last]
-    split <;> omega
+  apply sum_top h f
+  intro i b
   unfold f
   rw [A.absent R i b,mul_zero]
 
@@ -152,10 +196,7 @@ theorem eigen_eq [CharZero k] (h : 0 < r)
   have b := signs (q 0 (by simp [step])) (q (second h) (by simp [step,second])) p n
   by_cases z : step (Fin.last r) i = 0
   · rw [A.absent R _ z,B.absent S _ z]
-  have w : i = 0 ∨ i = second h := by
-    simp only [step,Fin.val_last] at z
-    simp only [Fin.ext_iff,second,Fin.val_zero]
-    split at z <;> omega
+  have w := (top_channels h i).mp z
   apply mul_left_cancel₀ (ribbonSimpleDimensionOver_ne_zero k S (B.label i))
   rcases w with rfl | rfl
   · exact b.1

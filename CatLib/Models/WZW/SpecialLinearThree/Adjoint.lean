@@ -8,9 +8,7 @@ module
 public import CatLib.Models.WZW.SpecialLinearThree.Fusion
 public import CatLib.Models.WZW.SpecialLinearThree.Phases
 public import CatLib.Models.WZW.Invariant
-public import CatLib.FusionCategory.MugerTwist
-public import CatLib.Modular.MugerCriterion
-public import CatLib.FusionCategory.MugerRank
+public import CatLib.Classification.RankFive.Modular.AdjointRigidity
 
 @[expose] public section
 
@@ -29,23 +27,15 @@ local instance : Fintype (SimpleClass S) := Fintype.ofEquiv _ labels
 /-- The full subcategory inherits the quantum-group ribbon. -/
 def integralRibbon : RibbonStructure Integral := integral.restrictRibbon (RibbonCategory.ribbon (C := S))
 
-theorem integral_nondegenerate : IsMugerNondegenerate Integral := by
-  apply integral.nondegenerate_of_twist_sq (RibbonCategory.ribbon (C := S))
-  intro i _ h
-  obtain ⟨a,rfl⟩ := (quantumModel typeA 4).labels.surjective i
-  rw [(quantumModel typeA 4).twistScalar_eq, twist_sq_eq_one_iff] at h
-  rw [h]
-  exact quantumModel_labels_vacuum typeA 4
+local instance : BraidedFusionCategory ℂ Integral := BraidedFusionCategory.ofExisting ℂ Integral
+
+theorem integral_nondegenerate : IsMugerNondegenerate Integral :=
+  AdjointThreeFour.nondegenerate integral_table
 
 theorem integral_rank : Nat.card (SimpleClass Integral) = 5 :=
   (Nat.card_congr integralLabels.symm).trans (Nat.card_fin _)
 
-local instance : BraidedFusionCategory ℂ Integral := BraidedFusionCategory.ofExisting ℂ Integral
-
-theorem integral_prime : integralRibbon.IsPrimeModular ℂ := by
-  apply RibbonStructure.isPrimeModular_of_prime_rank
-  · exact integralRibbon.isModular_iff_isMugerNondegenerate.mpr integral_nondegenerate
-  · rw [integral_rank]
-    decide
+theorem integral_prime : integralRibbon.IsPrimeModular ℂ :=
+  AdjointThreeFour.prime integral_table integralRibbon
 
 end CatLib.WZW.SpecialLinearThree

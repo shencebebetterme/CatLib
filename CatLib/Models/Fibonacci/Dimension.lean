@@ -39,15 +39,10 @@ theorem tau_square :
 theorem global_dimension :
     fusionGlobalFPDim (C := Category) ℂ = 2 + fusionFPDim ℂ tauLine := by
   let := SimpleClass.fintype ℂ Category
-  let labels : Fin 2 ≃ Label :=
-    { toFun := ![vacuum,tau]
-      invFun := fun a => match a with | vacuum => 0 | tau => 1
-      left_inv := by intro i; fin_cases i <;> rfl
-      right_inv := by intro i; cases i <;> rfl }
-  let e : Fin 2 ≃ SimpleClass Category := labels.trans (GradedVec.simpleClassEquiv ℂ)
-  let a : (e 0).rep ≅ (𝟙_ Category) := SimpleClass.repOfIso (GradedVec.line ℂ vacuum)
-  let b : (e 1).rep ≅ tauLine := SimpleClass.repOfIso (GradedVec.line ℂ tau)
-  rw [fusionGlobalFPDim_numbering ℂ e, Fin.sum_univ_two, fusionFPDim_iso ℂ a,
+  let e : Label ≃ SimpleClass Category := GradedVec.simpleClassEquiv ℂ
+  let a : (e vacuum).rep ≅ (𝟙_ Category) := SimpleClass.repOfIso (GradedVec.line ℂ vacuum)
+  let b : (e tau).rep ≅ tauLine := SimpleClass.repOfIso (GradedVec.line ℂ tau)
+  rw [fusionGlobalFPDim_numbering ℂ e, sum_labels, fusionFPDim_iso ℂ a,
     fusionFPDim_iso ℂ b, fusionFPDim_unit, tau_square]
   ring
 

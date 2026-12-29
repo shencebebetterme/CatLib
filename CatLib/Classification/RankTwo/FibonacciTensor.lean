@@ -7,7 +7,7 @@ module
 
 public import CatLib.Classification.RankTwo.FibonacciRule
 public import CatLib.FusionCategory.Dimension.GaloisRibbon
-public import CatLib.FusionCategory.Dimension.IntrinsicEquivalence
+public import CatLib.TensorCategory.Equivalence.GlobalDimension
 public import CatLib.FusionCategory.Resize
 public import CatLib.TensorCategory.Functor.Equivalence.Properties
 
@@ -27,24 +27,6 @@ open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1000000
-
-section Transport
-variable {k : Type*} [Field k] [IsAlgClosed k]
-  {C D : Type*} [Category* C] [FusionCategory k C] [Category* D] [FusionCategory k D]
-
-theorem TensorCategory.IsTensorEquivalent.globalDim_eq (e : TensorCategory.IsTensorEquivalent k C D) :
-    TensorCategory.globalDim k C = TensorCategory.globalDim k D := by
-  obtain ⟨E,m,_,l⟩ := (TensorCategory.isTensorEquivalent_iff k C D).mp e
-  exact FusionCategory.intrinsicDim_equivalence E
-
-omit [IsAlgClosed k] in
-theorem PivotallyEquivalent.tensor {p : PivotalStructure C} {q : PivotalStructure D}
-    (e : PivotallyEquivalent k p q) : TensorCategory.IsTensorEquivalent k C D := by
-  obtain ⟨E,l,m,_⟩ := e
-  exact (TensorCategory.isTensorEquivalent_iff k C D).mpr
-    ⟨E,m,Functor.additive_of_preserves_binary_products _,l⟩
-
-end Transport
 
 namespace Fibonacci
 open TensorCategory
@@ -127,14 +109,9 @@ theorem tensor_standard_iff : IsTensorEquivalent ℂ C Category ↔ globalDim �
 
 /-- The FP dimensions cannot distinguish the two forms. -/
 theorem globalFPDim : (fusionGlobalFPDim (C := C) ℂ : ℂ) = d₊ := by
-  let := SimpleClass.fintype ℂ C
-  let := SimpleClass.fintype ℂ Category
-  have h : fusionGlobalFPDim (C := C) ℂ = fusionGlobalFPDim (C := Category) ℂ := by
-    rw [← categoryTable_globalFPDim ℂ N.label, ← categoryTable_globalFPDim ℂ standard.label,
-      N.table,standard.table]
-  obtain ⟨s,eq⟩ := pseudoUnitary
-  rw [h,← eq,← FusionCategory.intrinsicDim_eq ℂ Category s]
-  exact standard_globalDim
+  rw [N.globalFPDim_real, Real.goldenRatio]
+  push_cast
+  ring
 
 theorem pseudoUnitary_iff : IsPseudoUnitary C ↔ IsTensorEquivalent ℂ C Category := by
   rw [N.tensor_standard_iff,← N.globalFPDim]

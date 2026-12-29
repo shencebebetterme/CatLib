@@ -7,10 +7,8 @@ module
 
 public import CatLib.Models.WZW.ExceptionalTwo.Phases
 public import CatLib.Models.WZW.SymplecticFour.Charge
-public import CatLib.FusionCategory.Fibonacci.Twist
 public import CatLib.FusionCategory.Fibonacci.GoldenFactor
-public import CatLib.Models.SlTwo.Fibonacci
-public import CatLib.Modular.Transitive.EvenModel
+public import CatLib.Models.SlTwo.FibonacciEquivalence
 
 /-! # The Fibonacci factor is the adjoint A₁ category at level three -/
 
@@ -69,15 +67,17 @@ theorem locate (i : Fin 6) (d : dims i = φ) (p : twistScalar ℂ (R) (index i)^
 
 open SlTwo SlTwo.SU2
 
-theorem adjoint (S : Sub) (e : Fin 2 ≃ SimpleClass S.Category)
+/-- Its level-three identification preserves the twists as well. -/
+theorem adjoint_ribbon (S : Sub) (e : Fin 2 ≃ SimpleClass S.Category)
     (o : e 0 = fusionUnitClass ℂ) (m : ∀ l, categoryTable ℂ e 1 1 l = 1) :
-    Nonempty (LinearBraidedEquivalence ℂ S.Category (EvenPart 3)) := by
-  obtain ⟨⟨v⟩,d,⟨s⟩⟩ := Fibonacci.Split.from_table e o m
-  have n : ∀ l, categoryTable ℂ (evenLabels 3) 1 1 l = 1 := by rw [even_categoryTable]; decide
-  obtain ⟨⟨w⟩,f,⟨t⟩⟩ := Fibonacci.Split.from_table (evenLabels 3) (evenLabels_zero 3) n
-  have p := (Fibonacci.Split.by_twist (S.restrictRibbon (R)) _ d s).1
-  refine Fibonacci.Split.same_twist (S.restrictRibbon (R)) (Transitive.evenRibbon 3)
-    v w d f s t ?_
+    TensorCategory.IsRibbonEquivalent ℂ (S.restrictRibbon (R)).θ (Transitive.evenRibbon 3).θ := by
+  let N : Fibonacci.Numbering S.Category := ⟨e,o,m⟩
+  have d : fusionFPDim ℂ (e 1).rep = φ := N.generatorFPDim
+  have p : twistScalar ℂ (S.restrictRibbon (R)) (e 1) ^ 5 = 1 :=
+    (N.primitive _).pow_eq_one
+  refine (N.ribbon_iff evenThree (S.restrictRibbon (R)) (Transitive.evenRibbon 3)).mpr ?_
+  change twistScalar ℂ (S.restrictRibbon (R)) (e 1) =
+    twistScalar ℂ (Transitive.evenRibbon 3) (evenLabels 3 1)
   obtain ⟨i,h⟩ := index.surjective (S.simpleEquiv (e 1)).val
   rw [← Transitive.factor_twist,← h] at p ⊢
   rw [sub_fp,← h,fp] at d
@@ -87,5 +87,12 @@ theorem adjoint (S : Sub) (e : Fin 2 ≃ SimpleClass S.Category)
   conv_rhs => rw [← mul_one (Complex.exp _),← Complex.exp_two_pi_mul_I,← Complex.exp_add]
   congr 1
   ring
+
+theorem adjoint (S : Sub) (e : Fin 2 ≃ SimpleClass S.Category)
+    (o : e 0 = fusionUnitClass ℂ) (m : ∀ l, categoryTable ℂ e 1 1 l = 1) :
+    Nonempty (LinearBraidedEquivalence ℂ S.Category (EvenPart 3)) := by
+  let N : Fibonacci.Numbering S.Category := ⟨e,o,m⟩
+  exact (TensorCategory.isBraidedEquivalent_iff_nonempty ℂ _ _).mp
+    ((N.ribbon_iff_braided _ _).mp (adjoint_ribbon S e o m))
 
 end CatLib.WZW.TypeE7.Two

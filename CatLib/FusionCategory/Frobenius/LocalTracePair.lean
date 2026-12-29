@@ -86,3 +86,20 @@ theorem adj_trace (a : ExactPairing X Y) (b : ExactPairing Y X)
   ⟨_, _, adj_scalar h k u a b col, adj_scalar k h v b a col', rfl⟩
 
 end CatLib.Frobenius.LocalTrace
+
+namespace CatLib
+open CategoryTheory MonoidalCategory
+
+/-- Closing a self-adjoint right tensor action produces the loop scalar
+on every object. -/
+theorem tensorRightAdjunction_loop {k M : Type*} [Field k] [Category* M] [MonoidalCategory M]
+    [Preadditive M] [Linear k M] [MonoidalPreadditive M] [MonoidalLinear k M]
+    {X : M} [p : ExactPairing X X] {t : k}
+    (h : η_ X X ≫ ε_ X X = t • 𝟙 (𝟙_ M)) (Z : M) :
+    (tensorRightAdjunction X X).unit.app Z ≫ (tensorRightAdjunction X X).counit.app Z =
+      t • 𝟙 Z := by
+  change p.coevaluation' ≫ p.evaluation' = _ at h
+  rw [Frobenius.LocalTrace.loop p p, h]
+  simp [BlockMorita.rightUnitAction]
+
+end CatLib

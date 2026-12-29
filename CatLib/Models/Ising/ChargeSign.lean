@@ -98,10 +98,13 @@ variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] (Q : Marking C)
 
 /-- The forgetful map from braided to tensor classes on arbitrary Ising
 categorifications. -/
-theorem Marking.sign_of_charge : ((Q.sign : ℤ) : ℂ) = MinimalExtension.isingSign Q.charge := by
-  have h := (Q.based_iff_sign Q.charge.marking).mp ((Q.based_iff Q.charge.marking).mpr
+theorem Marking.sign_eq_charge_sign : Q.sign = Q.charge.marking.sign :=
+  (Q.based_iff_sign Q.charge.marking).mp ((Q.based_iff Q.charge.marking).mpr
     (((isBraidedEquivalent_iff_nonempty _ _ _).mpr ⟨Q.equivalence⟩).isTensorEquivalent))
-  exact (congrArg (fun u : ℤˣ => ((u : ℤ) : ℂ)) h).trans Q.charge.sign
+
+/-- The sign is the normalized sum of the spin twist squared and its inverse. -/
+theorem Marking.sign_of_charge : ((Q.sign : ℤ) : ℂ) = MinimalExtension.isingSign Q.charge := by
+  rw [Q.sign_eq_charge_sign, Charge.sign]
 
 /-- A charge determines precisely which concrete Tambara–Yamagami model
 can receive a linear monoidal equivalence from the category. -/

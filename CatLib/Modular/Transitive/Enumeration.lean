@@ -6,6 +6,7 @@ Created: 2026-12-19 12:13:30 +08:00
 module
 
 public import CatLib.Modular.Transitive.Parameter
+import CatLib.NumberTheory.PrimitiveAutomorphism
 
 /-! # Enumeration of the prime transitive ribbon categories -/
 
@@ -32,24 +33,27 @@ variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
     {s : RibbonStructure D} {z w : ℂ}
     (P : Profile r k z) (Q : Profile s k w)
     (hk : 3 ≤ k) (pr : (k+2).Prime)
-include P Q hk pr
+include P Q
 
+theorem same_labels_of_odd (odd : k % 2 = 1) (E : LinearBraidedEquivalence ℂ C D)
+    (i : Fin (k/2+1)) :
+    SimpleClass.mapEquivalence E.equiv.functor (P.label i) = Q.label i :=
+  SimpleClass.eq_of_iso (SimpleClass.mapRepIso E.equiv.functor (P.label i) ≪≫
+    (even_label_iso odd P.label Q.label P.table Q.table E.equiv i).some)
+
+include hk pr in
 theorem same_labels (E : LinearBraidedEquivalence ℂ C D) (i : Fin (k/2+1)) :
     SimpleClass.mapEquivalence E.equiv.functor (P.label i) = Q.label i := by
-  let b := P.label.trans (SimpleClass.equivOfEquivalence E.equiv)
-  have ind := even_independent hk pr Q.label Q.table
-  apply LinearIndependent.injective ind
-  change (fusionFPDim ℂ (b i).rep : ℂ) = (fusionFPDim ℂ (Q.label i).rep : ℂ)
-  rw [← categoryTable_fpDim ℂ b,← categoryTable_fpDim ℂ Q.label,Q.table]
-  unfold b
-  rw [categoryTable_of_equivalence,P.table]
+  have n := Nat.odd_iff.mp (pr.odd_of_ne_two (by omega))
+  exact P.same_labels_of_odd Q (by omega) E i
 
-theorem unique (E : LinearBraidedEquivalence ℂ C D)
+include hk
+theorem unique_of_odd (odd : k % 2 = 1) (E : LinearBraidedEquivalence ℂ C D)
     (t : ∀ Z, E.equiv.functor.map (r.θ.hom.app Z) = s.θ.hom.app (E.equiv.functor.obj Z)) :
     z = w := by
   let i : Fin (k/2+1) := ⟨1,by omega⟩
   let F := E.equiv.functor
-  let f := eqToIso (congrArg SimpleClass.rep (P.same_labels Q hk pr E i).symm) ≪≫
+  let f := eqToIso (congrArg SimpleClass.rep (P.same_labels_of_odd Q odd E i).symm) ≪≫
     SimpleClass.mapRepIso F (P.label i)
   have a := s.θ.hom.naturality f.hom
   change f.hom ≫ s.θ.hom.app (F.obj (P.label i).rep) = s.θ.hom.app (Q.label i).rep ≫ f.hom at a
@@ -62,8 +66,20 @@ theorem unique (E : LinearBraidedEquivalence ℂ C D)
   rcases sq_eq_sq_iff_eq_or_eq_neg.mp (show z^2 = w^2 from u) with h|h
   · exact h
   have b := P.primitive.pow_eq_one
-  rw [h,(pr.odd_of_ne_two (by omega)).neg_pow,Q.primitive.pow_eq_one] at b
+  rw [h,(Nat.odd_iff.mpr (show (k+2)%2 = 1 by omega)).neg_pow,Q.primitive.pow_eq_one] at b
   norm_num at b
+
+theorem equivalent_iff_of_odd (odd : k % 2 = 1) :
+    (∃ E : LinearBraidedEquivalence ℂ C D,
+      ∀ Z, E.equiv.functor.map (r.θ.hom.app Z) = s.θ.hom.app (E.equiv.functor.obj Z)) ↔ z = w :=
+  ⟨fun ⟨E,t⟩ => P.unique_of_odd Q hk odd E t,P.equivalent_of_odd Q hk odd⟩
+
+include pr
+theorem unique (E : LinearBraidedEquivalence ℂ C D)
+    (t : ∀ Z, E.equiv.functor.map (r.θ.hom.app Z) = s.θ.hom.app (E.equiv.functor.obj Z)) :
+    z = w := by
+  have n := Nat.odd_iff.mp (pr.odd_of_ne_two (by omega))
+  exact P.unique_of_odd Q hk (by omega) E t
 
 theorem equivalent_iff :
     (∃ E : LinearBraidedEquivalence ℂ C D,
@@ -105,11 +121,7 @@ theorem realized_iff (hk : 3 ≤ k) (pr : (k+2).Prime) (z : ℂ) :
   · rintro ⟨D,_,_,s,_,⟨P⟩,_⟩
     exact P.primitive
   intro p
-  have h := phase_primitive k
-  obtain ⟨σ,eq⟩ := exists_complex_lift_of_minpoly_root (h.isIntegral pr.pos)
-    (show aeval z (minpoly ℤ (phase k ^ 2)) = 0 by
-      rw [← cyclotomic_eq_minpoly h pr.pos,cyclotomic_eq_minpoly p pr.pos]
-      exact minpoly.aeval ..)
+  obtain ⟨σ,eq⟩ := (phase_primitive k).exists_aut p
   rw [← eq]
   exact realize (evenRibbon k) (evenLabels k) (evenLabels_zero k) (even_categoryTable k)
     (even_dim k) (even_twist k) hk pr σ

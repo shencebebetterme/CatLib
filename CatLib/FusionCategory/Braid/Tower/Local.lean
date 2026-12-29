@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.Braid.Tower.Skein
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
-/-! # Local relations in a cubic braid tower -/
+/-! # Local relations in a braid tower -/
 
 @[expose] public section
 noncomputable section
@@ -21,7 +21,7 @@ variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
-variable {p : Parameters}
+variable {p : Parameters} {σ : Shape}
 
 
 theorem last_comp (Y : C) (f h : X ⊗ X ⟶ X ⊗ X) :
@@ -59,10 +59,10 @@ private theorem pack_first (Y : C) (f : X ⊗ X ⟶ X ⊗ X) :
   monoidal
 
 namespace Skein
-variable [Simple X] (s : Skein p X)
+variable [Simple X] (s : Skein p X σ)
 
 theorem quad (Y : C) : g X Y ≫ g X Y =
-    𝟙 _ + p.linear • g X Y + p.vacuum • s.e Y := by
+    σ.constant • 𝟙 _ + p.linear • g X Y + p.vacuum • s.e Y := by
   have h := congrArg (fun f => last Y f) s.square
   simp only [last_comp,last_add,last_smul,last_id] at h
   exact h
@@ -72,7 +72,7 @@ theorem unit_cross (Y : C) : p.twist • (s.e Y ≫ g X Y) = s.e Y := by
   simp only [last_comp,last_smul] at h
   exact h
 
-theorem reduce (Y : C) : g X Y ≫ g X Y - 𝟙 _ - p.linear • g X Y = p.vacuum • s.e Y := by
+theorem reduce (Y : C) : g X Y ≫ g X Y - σ.constant • 𝟙 _ - p.linear • g X Y = p.vacuum • s.e Y := by
   rw [s.quad]
   abel
 
@@ -89,16 +89,20 @@ theorem cross_unit (Y : C) : g X Y ≫ s.e Y = s.e Y ≫ g X Y :=
   (s.move (a:=g X Y) rfl).symm
 
 theorem double_unit (Y : C) : s.e Y ≫ s.e Y = s.e Y := by
-  rw [e,← last_comp,projector,assoc,s.unit.retract_assoc]
+  cases σ
+  case hecke => simp [e,last,Shape.cut]
+  rw [e,← last_comp,Shape.cut,projector,assoc,s.unit.retract_assoc]
 
 theorem inverse (Y : C) :
-    (lastCrossing X Y).inv = g X Y - p.linear • 𝟙 _ - (p.vacuum * p.twist) • s.e Y := by
+    (lastCrossing X Y).inv =
+      σ.constant⁻¹ • (g X Y - p.linear • 𝟙 _ - (p.vacuum * p.twist) • s.e Y) := by
   apply (cancel_mono (lastCrossing X Y).hom).mp
   rw [Iso.inv_hom_id]
   change _ = _ ≫ g X Y
-  rw [Preadditive.sub_comp,Preadditive.sub_comp,Linear.smul_comp,id_comp,Linear.smul_comp,
-    mul_smul,s.unit_cross,s.quad]
-  abel
+  rw [Linear.smul_comp,Preadditive.sub_comp,Preadditive.sub_comp,Linear.smul_comp,id_comp,
+    Linear.smul_comp,mul_smul,s.unit_cross,s.quad,show ∀ a b c :
+      ((Y ⊗ X) ⊗ X ⟶ (Y ⊗ X) ⊗ X), a+b+c-b-c=a from fun a b c => by abel,
+    inv_smul_smul₀ σ.constant_ne]
 
 theorem local_sandwich (Y : C) :
     s.e (Y ⊗ X) ≫ (g X Y) ▷ X ≫ s.e (Y ⊗ X) = (p.twist / p.dim) • s.e (Y ⊗ X) := by

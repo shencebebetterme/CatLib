@@ -21,10 +21,10 @@ variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
-variable {p : Parameters}
+variable {p : Parameters} {σ : Shape}
 
 variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
-    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X} {t : Skein p X'}
+    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X σ} {t : Skein p X' σ}
 open Skein
 open TensorLink
 variable {n : ℕ}
@@ -32,14 +32,14 @@ variable {A B H I : C} {A' B' H' I' : D}
 variable {Z' : D}
 open BraidedCategory
 
-structure Strands (s : Skein p X) (t : Skein p X') (A : C) (A' : D) where
+structure Strands (s : Skein p X σ) (t : Skein p X' σ) (A : C) (A' : D) where
   act : ∀ {Y Y'}, Place X X' Y Y' → Place X X' (Y ⊗ A) (Y' ⊗ A')
   right : ∀ {Y Y' Z Z'} {P : Place X X' Y Y'} {Q : Place X X' Z Z'} {f g},
     Matched s t P Q f g → Matched s t (act P) (act Q) (f ▷ A) (g ▷ A')
 
 namespace Strands
 
-def single (s : Skein p X) (t : Skein p X') : Strands s t X X' where
+def single (s : Skein p X σ) (t : Skein p X' σ) : Strands s t X X' where
   act P := ⟨P.length+1,whiskerRightIso P.left X,whiskerRightIso P.right X'⟩
   right u := u.next
 
@@ -68,7 +68,7 @@ def Cross (a : Strands s t A A') (b : Strands s t B B') : Prop :=
   ∀ {Z Z'} (P : Place X X' Z Z'), Matched s t (b.act (a.act P)) (a.act (b.act P))
     (swap Z A B) (swap Z' A' B')
 
-theorem single_cross (s : Skein p X) (t : Skein p X') :
+theorem single_cross (s : Skein p X σ) (t : Skein p X' σ) :
     (single s t).Cross (single s t) := by
   intro Z Z' P
   apply Matched.self_iff.mpr

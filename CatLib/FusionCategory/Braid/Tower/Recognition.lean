@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Braid.Tower.BlockUnit
 
-/-! # Braided recognition from a cubic skein relation -/
+/-! # Braided recognition on a generating block -/
 
 @[expose] public section
 noncomputable section
@@ -20,10 +20,10 @@ variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
-variable {p : Parameters}
+variable {p : Parameters} {σ : Shape}
 
 variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
-    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X} {t : Skein p X'}
+    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X σ} {t : Skein p X' σ}
 open Skein
 open TensorLink
 variable {n : ℕ}
@@ -33,7 +33,7 @@ open BraidedCategory
 namespace Strands
 variable (l : s.Spans) (r : t.Spans)
 
-theorem four_cross (s : Skein p X) (t : Skein p X') : (four s t).Cross (four s t) :=
+theorem four_cross (s : Skein p X σ) (t : Skein p X' σ) : (four s t).Cross (four s t) :=
   Cross.double (Cross.double (single_cross s t))
 
 include l r in
@@ -61,6 +61,19 @@ theorem blocks (a : Strands s t A A') (cross : a.Cross a)
     shift := (H.graph l r).mpr (Cross.shift cross)
   }⟩
 
+include l r in
+/-- Turn a single matched unit projector into an equivalence once both
+blocks contain every simple. -/
+
+theorem recognize (a : Strands s t A A') (cross : a.Cross a)
+    {u : Retract (𝟙_ C) A} {v : Retract (𝟙_ D) A'}
+    (h : Matched s t a.point a.point (u.r ≫ u.i) (v.r ≫ v.i))
+    (ca : Covers (tower X a.point.length)) (cb : Covers (tower X' a.point.length)) :
+    ∃ F : C ≌ D, F.functor.Linear ℂ ∧ Nonempty F.functor.Braided := by
+  obtain ⟨S⟩ := blocks l r a cross h
+  exact S.braided (fun k => ⟨(ca k).some.trans a.point.left.retract⟩)
+    (fun k => ⟨(cb k).some.trans a.point.right.retract⟩)
+
 end Strands
 
 open Strands
@@ -68,15 +81,10 @@ open Strands
 /-- The same cubic relation determines a braided fusion category when
 the crossings and projections span the tower, and the fourth power
 contains every simple. No equivalence of the underlying categories is assumed. -/
-theorem recognition (l : s.Spans) (r : t.Spans)
+theorem recognition {s : Skein p X} {t : Skein p X'} (l : s.Spans) (r : t.Spans)
     (a : Covers (tower X 4)) (b : Covers (tower X' 4)) :
     ∃ F : C ≌ D, F.functor.Linear ℂ ∧ Nonempty F.functor.Braided := by
-  obtain ⟨S⟩ := blocks l r (four s t) (four_cross s t)
-    (u:=unitPair s.unit) (v:=unitPair t.unit) (unit_four s t)
-  apply S.braided
-  · intro i
-    exact ⟨(a i).some.trans (four s t).point.left.retract⟩
-  intro i
-  exact ⟨(b i).some.trans (four s t).point.right.retract⟩
+  exact recognize l r (four s t) (four_cross s t)
+    (u:=unitPair s.unit) (v:=unitPair t.unit) (unit_four s t) a b
 
 end CatLib.BraidTower

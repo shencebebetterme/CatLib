@@ -94,6 +94,19 @@ theorem numbering_unique {e f : Fin 3 ≃ SimpleClass C}
   change p i = i
   fin_cases i <;> assumption
 
+/-- The marked vacuum represents the tensor unit. -/
+theorem Marking.indices_unit (Q : Marking C) : Q.indices 0 = fusionUnitClass ℂ := by
+  let := SimpleClass.fintype ℂ C
+  obtain ⟨e,hu,he⟩ := RankThree.model_numbering Q
+  rwa [numbering_unique he Q.table] at hu
+
+/-- The bijection of simple classes induced by a tensor equivalence
+respects the prescribed labellings. -/
+theorem Marking.map_indices (Q : Marking C) (R : Marking D)
+    (E : C ≌ D) [E.functor.Additive] [E.functor.Linear ℂ] [E.functor.Monoidal] :
+    Q.indices.trans (SimpleClass.equivOfEquivalence E) = R.indices :=
+  numbering_unique ((categoryTable_of_equivalence (k := ℂ) E Q.indices).trans Q.table) R.table
+
 /-- Transport the prescribed basis along a linear tensor equivalence. -/
 def Marking.mapAlong (Q : Marking C) (E : C ≌ D) [E.functor.Additive]
     [E.functor.Linear ℂ] [E.functor.Monoidal] : Marking D :=
@@ -105,7 +118,7 @@ corresponding marked simples. -/
 theorem Marking.map (Q : Marking C) (R : Marking D)
     (E : C ≌ D) [E.functor.Additive] [E.functor.Linear ℂ] [E.functor.Monoidal] (i : Fin 3) :
     Nonempty (E.functor.obj (Q.indices i).rep ≅ (R.indices i).rep) := by
-  have h := numbering_unique ((categoryTable_of_equivalence (k := ℂ) E Q.indices).trans Q.table) R.table
+  have h := Q.map_indices R E
   exact ⟨(SimpleClass.mapRepIso E.functor (Q.indices i)).symm ≪≫
     eqToIso (congrArg (fun f : Fin 3 ≃ SimpleClass D => (f i).rep) h)⟩
 

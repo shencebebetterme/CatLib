@@ -21,10 +21,10 @@ variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
-variable {p : Parameters}
+variable {p : Parameters} {σ : Shape}
 
 variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
-    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X} {t : Skein p X'}
+    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X σ} {t : Skein p X' σ}
 open Skein
 open TensorLink
 variable {n : ℕ}
@@ -35,7 +35,7 @@ structure Place (X : C) (X' : D) (A : C) (A' : D) where
   left : tower X length ≅ A
   right : tower X' length ≅ A'
 
-def Matched (s : Skein p X) (t : Skein p X') (P : Place X X' A A') (Q : Place X X' B B')
+def Matched (s : Skein p X σ) (t : Skein p X' σ) (P : Place X X' A A') (Q : Place X X' B B')
     (f : A ⟶ B) (g : A' ⟶ B') : Prop :=
   ∃ e : Q.length = P.length, Both s t P.length
     (P.left.hom ≫ f ≫ Q.left.inv ≫ eqToHom (congrArg (tower X) e))

@@ -119,6 +119,13 @@ theorem Marking.ribbonParameter_of_numbering {X : Witt.Model ℂ} {r : RibbonStr
   (z.marking.ribbonParameter_of_numbering z.numbering z.positive b).trans
     (congrArg (fun u => (u,b)) z.marking_charge)
 
+/-- Compare the selected ribbon on any marked category with a specified signed model. -/
+theorem Marking.ribbon_equivalent_iff {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
+    (Q : Marking C) (z : Charge) (b c : Bool) :
+    EquivalentOver ℂ (Q.ribbons b) (z.numbering.ribbons c) ↔ Q.charge = z ∧ b = c := by
+  rw [Q.ribbon_iff_parameter z.marking, Charge.ribbonParameter, Marking.ribbonParameter,
+    Equiv.symm_apply_apply, Prod.mk.injEq]
+
 /-- Every ribbon Ising category admits a linear braided equivalence preserving
 its twist to exactly one of the sixteen signed models. -/
 theorem Marking.existsUnique_ribbon {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]

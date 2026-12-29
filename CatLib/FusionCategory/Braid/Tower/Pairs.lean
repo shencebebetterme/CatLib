@@ -20,10 +20,10 @@ variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
-variable {p : Parameters}
+variable {p : Parameters} {σ : Shape}
 
 variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
-    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X} {t : Skein p X'}
+    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X σ} {t : Skein p X' σ}
 open Skein
 local notation "U" => Y ⊗ X
 local notation "V" => Y' ⊗ X'
@@ -40,7 +40,7 @@ structure Joint (P : Reln Y Y') : Prop where
   add : ∀ {a b a' b'}, P a a' → P b b' → P (a + b) (a' + b')
   smul : ∀ (c : ℂ) {a a'}, P a a' → P (c • a) (c • a')
 
-inductive Step (s : Skein p X) (t : Skein p X') (R : Reln (Y ⊗ X) (Y' ⊗ X')) :
+inductive Step (s : Skein p X σ) (t : Skein p X' σ) (R : Reln (Y ⊗ X) (Y' ⊗ X')) :
     Reln ((Y ⊗ X) ⊗ X) ((Y' ⊗ X') ⊗ X') where
   | up {a a'} : R a a' → Step s t R (a ▷ X) (a' ▷ X')
   | over {a a' b b'} : R a a' → R b b' →
@@ -95,7 +95,7 @@ theorem proj (P : Joint R) : Step s t R E E' := by
 
 theorem inv (P : Joint R) : Step s t R (lastCrossing X Y).inv (lastCrossing X' Y').inv := by
   rw [s.inverse,t.inverse]
-  exact ((cross P).sub ((id P).smul _)).sub ((proj P).smul _)
+  exact (((cross P).sub ((id P).smul _)).sub ((proj P).smul _)).smul _
 
 theorem traces (P : Joint R) (same : ∀ a a', R a a' →
     ribbonTrace ℂ s.ribbon (U) a = ribbonTrace ℂ t.ribbon (V) a')

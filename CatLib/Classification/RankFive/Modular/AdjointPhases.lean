@@ -5,8 +5,8 @@ Created: 2026-12-30 00:27:16 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Grothendieck.TableLabels
-public import CatLib.Models.RankFive.Verification
+public import CatLib.Classification.RankFive.Modular.AdjointDimensions
+public import CatLib.TensorCategory.Ribbon.RibbonPivotal
 public import CatLib.Modular.RibbonIndicator
 public import CatLib.TensorCategory.Ribbon.Vafa.Torsion
 
@@ -25,8 +25,6 @@ open CategoryTheory MonoidalCategory FusionCenter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
-
-abbrev rule := RankFive.table .adjointSU3Level4
 
 /-- Exponents relative to the twist of the non-self-dual pair. -/
 def degree : Fin 5 → ℕ := ![0,4,6,1,1]
@@ -71,12 +69,6 @@ variable {C : Type*} [Category* C] [FusionCategory ℂ C]
 
 include h
 
-theorem unit : e 0 = fusionUnitClass ℂ :=
-  ((RankFive.table_laws _).simple_labels ℂ e h).1
-
-theorem dual : e 4 = fusionDualClass ℂ (e 3) :=
-  ((RankFive.table_laws _).simple_labels ℂ e h).2 3
-
 variable [BraidedCategory C] (r : RibbonStructure C)
 
 local notation "t" => twistScalar ℂ r
@@ -85,8 +77,7 @@ local notation "d" => ribbonSimpleDimensionOver ℂ r
 theorem twist_four : t (e 4) = t (e 3) := by
   rw [dual h, ribbonTwist_dual_over]
 
-theorem dim_four : d (e 4) = d (e 3) := by
-  rw [dual h, ribbonSimpleDimension_dual_over]
+theorem dim_four : d (e 4) = d (e 3) := pivotal_four h _ r.isSpherical
 
 /-- The common seventh-power bound and the complete list of twists. -/
 theorem phases : t (e 3) ^ 7 = 1 ∧ ∀ i, t (e i) = t (e 3) ^ degree i := by
@@ -111,22 +102,13 @@ theorem phases : t (e 3) ^ 7 = 1 ∧ ∀ i, t (e i) = t (e 3) ^ degree i := by
   · exact (twist_four h r).trans (pow_one _).symm
 
 theorem dimension_character (i j : Fin 5) :
-    d (e i) * d (e j) = ∑ a, (rule i j a : ℂ) * d (e a) := by
-  let := Fintype.ofEquiv (Fin 5) e
-  rw [← h,ribbonSimpleDimension_mul_over,← e.sum_comp]
-  rfl
+    d (e i) * d (e j) = ∑ a, (rule i j a : ℂ) * d (e a) :=
+  pivotal_character h r.toBraidingTwist.toPivotal i j
 
 /-- The two remaining nontrivial dimensions and the cubic for the dual pair. -/
 theorem dimensions :
     d (e 1) = d (e 3) ^ 2 - 1 ∧ d (e 2) = d (e 3) ^ 2 - d (e 3) ∧
-    d (e 3) ^ 3 - 2 * d (e 3) ^ 2 - d (e 3) + 1 = 0 := by
-  have a := dimension_character h r 3 4
-  have b := dimension_character h r 3 3
-  have c := dimension_character h r 2 3
-  rw [Fin.sum_univ_five] at a b c
-  have z : d (e 0) = 1 := by rw [unit h, ribbonDimension_vacuum_over]
-  norm_num [rule, RankFive.table, RankFive.entries, dim_four h r, z] at a b c
-  refine ⟨by linear_combination -a, by linear_combination -b, ?_⟩
-  linear_combination d (e 3) * b + c - a
+    d (e 3) ^ 3 - 2 * d (e 3) ^ 2 - d (e 3) + 1 = 0 :=
+  pivotal_dimensions h _ r.isSpherical
 
 end CatLib.AdjointThreeFour
