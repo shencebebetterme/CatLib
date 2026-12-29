@@ -49,7 +49,7 @@ theorem outgoing (N : Modules C) [SimpleObject N] (m : N)
   let y : Point N S := point D true
   have h : IsZero (x.i ≫ y.p) := offDiagonal D false true (by decide)
   let := endMultifusion ℂ S
-  obtain ⟨A,c,f,E,lin,⟨mon⟩⟩ := exists_standard_model (S ⟶ S)
+  obtain ⟨A,c,f,E,lin,⟨mon⟩⟩ := MultifusionCategory.exists_standard_model ℂ (S ⟶ S)
   let : E.functor.Additive := Functor.additive_of_preserves_binary_products _
   let : SimpleObject (regular ℂ C) := (simple_regular_iff ℂ C).mpr (FusionCategory.simpleUnit ℂ)
   refine ⟨assemble x y h E,(y.equiv x E).functor.obj F,⟨?_⟩⟩

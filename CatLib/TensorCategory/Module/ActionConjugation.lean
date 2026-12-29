@@ -44,6 +44,18 @@ theorem conjugateTranslation_app (Z : Center C) (n : N) :
   rw [Category.comp_id]
   rfl
 
+/-- Naturality of the conjugation comparison in the central variable. -/
+theorem conjugateTranslation_natural
+    {C₀ A B : Type*} [Category* C₀] [Category* A] [Category* B] [MonoidalCategory C₀]
+    [MonoidalLeftAction C₀ A] [MonoidalLeftAction C₀ B] (P : ModuleEquivalence C₀ A B)
+    {Z W₀ : Center C₀} (f : Z ⟶ W₀) (n : B) :
+    f.f ⊵ₗ n ≫ (ModuleFunctor.conjugateTranslation P W₀).hom.hom.app n =
+      (ModuleFunctor.conjugateTranslation P Z).hom.hom.app n ≫
+        P.toFunctor.map (f.f ⊵ₗ P.toFunctor.asEquivalence.inverse.obj n) := by
+  rw [ModuleFunctor.conjugateTranslation_app, ModuleFunctor.conjugateTranslation_app, Category.assoc,
+    ← μₗ_naturality_left, ← action_exchange_assoc]
+  rfl
+
 private theorem triangle (e : M ≌ N) (t : M) :
     e.counitIso.inv.app (e.functor.obj t) ≫ e.functor.map (e.unitIso.inv.app t) = 𝟙 _ := by
   simp
@@ -78,22 +90,19 @@ local notation "J" => centerAction C M k ⋙ Center.forget (DualModuleCategory C
 local notation "L" => centerAction C N k ⋙ Center.forget (DualModuleCategory C N k)
 local notation "B" => CategoryTheory.Equivalence.functor (ModuleEquivalence.dualEquivalence k T)
 
-/-- Conjugating the central action is monoidally isomorphic to the central
-action on the new module category. -/
-theorem conjugate_action : MonoidallyIsomorphic (L) ((J) ⋙ B) := by
-  let i : (L) ≅ (J) ⋙ B := NatIso.ofComponents
+/-- The comparison on the underlying equivariant endofunctors. -/
+def conjugateActionIso : (L) ≅ (J) ⋙ B :=
+  NatIso.ofComponents
     (fun Z => (ObjectProperty.isoMk _ (conjugateTranslation T Z)).mop) (by
       intro Z Y f
       apply Quiver.Hom.unmop_inj
       apply ObjectProperty.hom_ext
       apply ModuleFunctor.Hom.ext
       ext n
-      change f.f ⊵ₗ n ≫ (conjugateTranslation T Y).hom.hom.app n =
-        (conjugateTranslation T Z).hom.hom.app n ≫ T.toFunctor.map (f.f ⊵ₗ (E).inverse.obj n)
-      rw [conjugateTranslation_app,conjugateTranslation_app,Category.assoc,
-        ← μₗ_naturality_left,← action_exchange_assoc]
-      rfl)
-  refine ⟨i,isMonoidal_of_tensor i.hom ?_⟩
+      exact conjugateTranslation_natural T f n)
+
+instance conjugateActionIso_monoidal : (conjugateActionIso T k).hom.IsMonoidal := by
+  apply isMonoidal_of_tensor
   intro Z Y
   apply Quiver.Hom.unmop_inj
   apply ObjectProperty.hom_ext
@@ -107,5 +116,10 @@ theorem conjugate_action : MonoidallyIsomorphic (L) ((J) ⋙ B) := by
       T.toFunctor.map (𝟙 _ ≫ (αₗ Z.1 Y.1 R).inv)
   rw [Category.id_comp,Category.id_comp,Category.assoc,conjugationTensorIso_app]
   exact conjugateTranslation_tensor T Z Y n
+
+/-- Conjugating the central action is monoidally isomorphic to the central
+action on the new module category. -/
+theorem conjugate_action : MonoidallyIsomorphic (L) ((J) ⋙ B) := by
+  exact ⟨conjugateActionIso T k, inferInstance⟩
 
 end CatLib.ModuleFunctor

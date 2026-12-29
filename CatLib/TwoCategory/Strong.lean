@@ -10,7 +10,7 @@ public import CatLib.FusionCategory.Trivialization
 public import CatLib.TensorCategory.BraidedAutoequivalence
 public import CatLib.CategoryTheory.Abelian.SimpleEquivalence
 public import CatLib.CategoryTheory.Abelian.ProjectiveGeneratorCriterion
-public import CatLib.CategoryTheory.Linear.Transfer
+public import CatLib.CategoryTheory.Linear.MonoidalTransport
 public import CatLib.CategoryTheory.Monoidal.LinearDescent
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Tensor
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Closure
@@ -27,6 +27,7 @@ The converse uses only the underlying equivalence of categories.
 
 @[expose] public section
 noncomputable section
+open scoped CatLib.LinearTransport
 namespace CatLib.UnitHom
 open CategoryTheory Limits MonoidalCategory
 attribute [local instance] Abelian.hasFiniteBiproducts
@@ -46,14 +47,6 @@ def equivalenceSmall (k : Type t) [Field k] [IsAlgClosed k] {C : Type u} [Catego
   let E := ShrinkHoms.equivalence.{t} C
   let e := Monoidal.equivalenceTransported E
   let D := Monoidal.Transported E
-  letI := Preadditive.ofFullyFaithful e.fullyFaithfulInverse
-  letI := e.fullyFaithfulInverse.additive_ofFullyFaithful
-  letI := linearOfFullyFaithful k e.inverse e.fullyFaithfulInverse
-  letI := linearFunctor_ofFullyFaithful k e.inverse e.fullyFaithfulInverse
-  letI : e.symm.functor.Additive := ‹e.inverse.Additive›
-  letI : e.functor.Additive := e.symm.inverse_additive
-  letI : e.symm.functor.Linear k := ‹e.inverse.Linear k›
-  letI : e.functor.Linear k := Equivalence.inverseLinear (R := k) e.symm
   letI := monoidalPreadditiveOfEpiTensorators e.inverse
   letI := monoidalLinearOfEpiTensorators e.inverse k
   letI : HasFiniteProducts D := ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence e.inverse⟩

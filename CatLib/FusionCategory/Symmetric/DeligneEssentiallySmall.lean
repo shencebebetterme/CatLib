@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.Symmetric.DeligneSchur
 public import CatLib.TensorCategory.Tannaka.SuperPullback
 public import CatLib.RepresentationTheory.OrientedBrauer.PermutationObstruction
-public import CatLib.CategoryTheory.Linear.Transfer
+public import CatLib.CategoryTheory.Linear.MonoidalTransport
 public import CatLib.CategoryTheory.Semisimple.SchurGenerators
 public import Mathlib.CategoryTheory.Abelian.Transfer
 public import Mathlib.CategoryTheory.Monoidal.Braided.Transport
@@ -23,6 +23,7 @@ theorem apply without comparing two separate choices of Schur objects.
 
 @[expose] public section
 noncomputable section
+open scoped CatLib.LinearTransport
 namespace CatLib
 open CategoryTheory MonoidalCategory Limits
 set_option backward.isDefEq.respectTransparency false
@@ -40,12 +41,6 @@ theorem isSuperTannakian_of_relations_of_essentiallySmall
   let E := equivSmallModel.{u} C
   let A := Monoidal.Transported E
   let e := Monoidal.equivalenceTransported E
-  let := Preadditive.ofFullyFaithful e.fullyFaithfulInverse
-  let := e.fullyFaithfulInverse.additive_ofFullyFaithful
-  let := linearOfFullyFaithful k e.inverse e.fullyFaithfulInverse
-  let := linearFunctor_ofFullyFaithful k e.inverse e.fullyFaithfulInverse
-  let : e.symm.functor.Linear k := ‹e.inverse.Linear k›
-  let : e.functor.Linear k := Equivalence.inverseLinear (R := k) e.symm
   let : HasFiniteProducts A := ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence e.inverse⟩
   let : Abelian A := abelianOfEquivalence e.inverse
   let : RigidCategory A := rigidCategoryOfEquivalence e.symm.toAdjunction

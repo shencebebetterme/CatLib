@@ -6,10 +6,9 @@ Created: 2026-12-12 02:33:56 +08:00
 module
 
 public import CatLib.CategoryTheory.Linear.MonoidalEnvelope
-public import CatLib.CategoryTheory.Linear.Transfer
+public import CatLib.CategoryTheory.Linear.MonoidalTransport
 public import CatLib.CategoryTheory.Monoidal.LinearDescent
 public import Mathlib.CategoryTheory.EssentiallySmall
-public import Mathlib.CategoryTheory.Monoidal.Transport
 public import Mathlib.CategoryTheory.Adjunction.Limits
 
 /-! # Monoidal extension to matrices with a locally small target
@@ -21,6 +20,7 @@ only these Hom types allows direct use of the additive-envelope equivalence.
 
 @[expose] public section
 noncomputable section
+open scoped CatLib.LinearTransport
 namespace CatLib.AdditiveEnvelope
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 universe u v
@@ -39,14 +39,6 @@ theorem exists_linear_monoidal_extension :
         (i : Mat_.embedding C ⋙ G ≅ F), i.hom.IsMonoidal := by
   let E := ShrinkHoms.equivalence.{u} D
   let e := Monoidal.equivalenceTransported E
-  let := Preadditive.ofFullyFaithful e.fullyFaithfulInverse
-  let := e.fullyFaithfulInverse.additive_ofFullyFaithful
-  let := linearOfFullyFaithful k e.inverse e.fullyFaithfulInverse
-  let := linearFunctor_ofFullyFaithful k e.inverse e.fullyFaithfulInverse
-  let : e.symm.functor.Additive := ‹e.inverse.Additive›
-  let : e.functor.Additive := e.symm.inverse_additive
-  let : e.symm.functor.Linear k := ‹e.inverse.Linear k›
-  let : e.functor.Linear k := Equivalence.inverseLinear (R := k) e.symm
   let := monoidalPreadditiveOfEpiTensorators e.inverse
   let : HasFiniteProducts (Monoidal.Transported E) := ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence e.inverse⟩
   let := HasFiniteBiproducts.of_hasFiniteProducts (C := Monoidal.Transported E)

@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.LinkingAction
 public import CatLib.FusionCategory.Frobenius.LinkingEquivalence
-public import CatLib.FusionCategory.Frobenius.LinkingResize
+public import CatLib.FusionCategory.Frobenius.Transport
 
 /-! # A linking multifusion presentation of every indecomposable finite semisimple module -/
 
@@ -91,7 +91,7 @@ def present : Presentation C N.carrier := by
   have h : IsZero (x.i ≫ y.p) := offDiagonal D false true (by decide)
   let := endMultifusion ℂ S
   apply Classical.choice
-  obtain ⟨A,c,f,E,lin,⟨mon⟩⟩ := exists_standard_model (S ⟶ S)
+  obtain ⟨A,c,f,E,lin,⟨mon⟩⟩ := MultifusionCategory.exists_standard_model ℂ (S ⟶ S)
   let : E.functor.Additive := Functor.additive_of_preserves_binary_products _
   exact ⟨assemble x y h E⟩
 

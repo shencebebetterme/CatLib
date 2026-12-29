@@ -102,7 +102,7 @@ theorem divisibility_of_braided_standard (C : Type 1) [Category.{0} C]
 A pivotal or spherical structure on the base is unnecessary. -/
 theorem divisibility_of_braided (C : Type*) [Category* C] [FusionCategory ℂ C]
     [BraidedCategory C] : Divisibility C := by
-  obtain ⟨E, c, f, e, lin, ⟨mon⟩⟩ := exists_standard_model C
+  obtain ⟨E, c, f, e, lin, ⟨mon⟩⟩ := FusionCategory.exists_standard_model ℂ C
   let : e.inverse.Monoidal := e.inverseMonoidal
   let := BraidedCategory.ofFullyFaithful e.inverse
   exact Divisibility.of_equivalence e (divisibility_of_braided_standard E)

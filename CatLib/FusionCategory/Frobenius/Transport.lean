@@ -40,25 +40,12 @@ theorem Divisibility.of_equivalence (e : C ≌ D) [e.functor.Monoidal] [e.functo
   rw [categoricalDimOfIso_equivalence ℂ s t e, ← squaredNormOfIso_map ℂ e.functor u v]
   exact h t Y v
 
-/-- Finite lists of simple representatives parametrize the objects up to
-isomorphism, and each Hom is equivalent to a finite power of ℂ. -/
-theorem essentiallySmall (C : Type*) [Category* C] [FusionCategory ℂ C] :
-    EssentiallySmall.{0} C :=
-  MultifusionCategory.essentiallySmall ℂ C
-
-/-- Transport the fusion structure to a linear tensor model in the universes
-of CatLib's matrix Deligne product. -/
-theorem exists_standard_model (C : Type*) [Category* C] [FusionCategory ℂ C] :
-    ∃ (D : Type 1) (_ : Category.{0} D) (_ : FusionCategory ℂ D) (e : C ≌ D),
-      e.functor.Linear ℂ ∧ Nonempty e.functor.Monoidal :=
-  FusionCategory.exists_standard_model ℂ C
-
 /-- It suffices to establish intrinsic divisibility in the universes of
 CatLib's matrix Deligne product. -/
 theorem divisibility_of_standard
     (h : ∀ (E : Type 1) [Category.{0} E] [FusionCategory ℂ E], Divisibility E)
     (C : Type*) [Category* C] [FusionCategory ℂ C] : Divisibility C := by
-  obtain ⟨D, c, f, e, lin, ⟨mon⟩⟩ := exists_standard_model C
+  obtain ⟨D, c, f, e, lin, ⟨mon⟩⟩ := FusionCategory.exists_standard_model ℂ C
   exact Divisibility.of_equivalence e (h _)
 
 end CatLib.Frobenius

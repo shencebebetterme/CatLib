@@ -119,7 +119,7 @@ def triple [SimpleObject M] [SimpleObject N] : Triple M N := by
   have k : IsZero (x.i ≫ z.p) := offDiagonal D 0 2 (by decide)
   let := endMultifusion ℂ S
   apply Classical.choice
-  obtain ⟨A,c,f,E,lin,⟨mon⟩⟩ := exists_standard_model (S ⟶ S)
+  obtain ⟨A,c,f,E,lin,⟨mon⟩⟩ := MultifusionCategory.exists_standard_model ℂ (S ⟶ S)
   let : E.functor.Additive := Functor.additive_of_preserves_binary_products _
   exact ⟨assembleThree x y z h k E⟩
 

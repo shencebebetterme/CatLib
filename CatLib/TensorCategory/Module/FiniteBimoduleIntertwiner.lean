@@ -150,16 +150,4 @@ def rightComparisonObj (Z : Center Dᴹᵒᵖ) :
     (N.centerRightMop.obj Z).1 ≅ (K).obj (M.centerRightMop.obj Z).1 :=
   N.liftEndIso (conjugateRight T Z)
 
-/-- Naturality of the conjugation comparison in the central variable. -/
-theorem _root_.CatLib.ModuleFunctor.conjugateTranslation_natural
-    {E A B : Type*} [Category* E] [Category* A] [Category* B] [MonoidalCategory E]
-    [MonoidalLeftAction E A] [MonoidalLeftAction E B] (P : ModuleEquivalence E A B)
-    {Z W : Center E} (f : Z ⟶ W) (n : B) :
-    f.f ⊵ₗ n ≫ (ModuleFunctor.conjugateTranslation P W).hom.hom.app n =
-      (ModuleFunctor.conjugateTranslation P Z).hom.hom.app n ≫
-        P.toFunctor.map (f.f ⊵ₗ P.toFunctor.asEquivalence.inverse.obj n) := by
-  rw [ModuleFunctor.conjugateTranslation_app, ModuleFunctor.conjugateTranslation_app, Category.assoc,
-    ← μₗ_naturality_left, ← action_exchange_assoc]
-  rfl
-
 end CatLib.FiniteBimoduleCategory

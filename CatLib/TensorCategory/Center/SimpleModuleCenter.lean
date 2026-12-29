@@ -28,7 +28,7 @@ open CategoryTheory MonoidalCategory MonoidalLeftAction MonoidalOpposite Limits
 open DualModuleCategory
 set_option backward.isDefEq.respectTransparency false
 
-variable {k : Type*} [Field k] {C : Type*} [Category* C] [FiniteTensorCategory k C]
+variable {k : Type*} [Field k] {C : Type*} [Category* C] [FiniteMultitensorCategory k C]
     {M : Type*} [Category* M] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
     [LinearModuleCategory C M k]
 
@@ -39,7 +39,7 @@ local instance (m : M) : (actionRight C m).Additive :=
 /-- Reverse the tensor order of the dual to compensate for the reversal
 of the braiding by the central action (7.50). -/
 def moduleCenterEquivalence (k : Type*) [Field k] {C M : Type*}
-    [Category* C] [FiniteTensorCategory k C] [Category* M] [Abelian M] [Linear k M]
+    [Category* C] [FiniteMultitensorCategory k C] [Category* M] [Abelian M] [Linear k M]
     [MonoidalLeftAction C M] [LinearModuleCategory C M k] (hf : IsFaithfulModuleCategory C M) :
     LinearBraidedEquivalence k (Center C) (Center (DualModuleCategory C M k)ᴹᵒᵖ) := by
   let F := centerAction C M k

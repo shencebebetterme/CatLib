@@ -48,8 +48,44 @@ end Abelian
 
 variable [Preadditive C] [Linear k C] [MonoidalCategory C]
 variable [Abelian D] [Linear k D] [MonoidalCategory D]
-variable [RigidCategory D] [MonoidalPreadditive D] [IsFusionCategory k D]
+variable [RigidCategory D] [MonoidalPreadditive D]
 variable (e : C ≌ D) [e.functor.Additive] [e.functor.Linear k] [e.functor.Monoidal]
+
+section Multifusion
+variable [IsMultifusionCategory k D]
+
+/-- Pull back the multifusion laws to a category with its given abelian
+and rigid structures. This avoids replacing any of the chosen instances
+when the equivalence comes from an induced or transported category. -/
+theorem IsMultifusionCategory.ofMonoidalEquivalence
+    {A : Type*} [Category* A] [Abelian A] [Linear k A] [MonoidalCategory A]
+    [MonoidalPreadditive A] [RigidCategory A] (f : A ≌ D)
+    [f.functor.Additive] [f.functor.Linear k] [f.functor.Monoidal] :
+    IsMultifusionCategory k A := by
+  have ss := isFiniteSemisimple_of_equivalence f (IsMultifusionCategory.semisimple (k := k) (C := D))
+  let : Finite (SimpleClass D) := FiniteAbelianCategory.finite_simples (k := k)
+  let : Finite (SimpleClass A) := Finite.of_equiv (SimpleClass D) (SimpleClass.equivOfEquivalence f).symm
+  let : LocallyFinite k A :=
+    { hom_finite := fun X Y => FiniteDimensional.of_injective
+        (f.functor.mapLinearMap k) f.functor.map_injective
+      finite_length := fun X => (ss X).hasFiniteLength }
+  let : MonoidalLinear k A := MonoidalLinear.ofFaithful k f.functor
+  let : IsMultitensorCategory k A := {}
+  exact IsMultifusionCategory.ofSemisimple k A ss
+
+/-- Transport all the multifusion structure, keeping the tensor and linear
+structures already chosen on the source. -/
+@[instance_reducible] def MultifusionCategory.ofMonoidalEquivalence : MultifusionCategory k C := by
+  letI : HasFiniteProducts C := ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence e.functor⟩
+  letI := abelianOfEquivalence e.functor
+  letI := rigidCategoryOfEquivalence e.toAdjunction
+  letI := monoidalPreadditive_of_faithful e.functor
+  letI := IsMultifusionCategory.ofMonoidalEquivalence k e
+  exact MultifusionCategory.ofExisting k C
+
+end Multifusion
+
+variable [IsFusionCategory k D]
 
 include e in
 omit [e.functor.Additive] in
@@ -84,16 +120,8 @@ theorem IsFusionCategory.ofMonoidalEquivalence
     [MonoidalPreadditive A] [RigidCategory A] (f : A ≌ D)
     [f.functor.Additive] [f.functor.Linear k] [f.functor.Monoidal] :
     IsFusionCategory k A := by
-  have ss := isFiniteSemisimple_of_equivalence f (IsMultifusionCategory.semisimple (k := k) (C := D))
-  let : Finite (SimpleClass D) := FiniteAbelianCategory.finite_simples (k := k)
-  let : Finite (SimpleClass A) := Finite.of_equiv (SimpleClass D) (SimpleClass.equivOfEquivalence f).symm
-  let : LocallyFinite k A :=
-    { hom_finite := fun X Y => FiniteDimensional.of_injective
-        (f.functor.mapLinearMap k) f.functor.map_injective
-      finite_length := fun X => (ss X).hasFiniteLength }
-  let : MonoidalLinear k A := MonoidalLinear.ofFaithful k f.functor
-  let : IsMultitensorCategory k A := {}
-  exact IsFusionCategory.ofSemisimple k A ss (unit_scalars_of_equivalence k f)
+  exact { IsMultifusionCategory.ofMonoidalEquivalence k f with
+    unit_scalars := unit_scalars_of_equivalence k f }
 
 /-- A complex-linear or field-linear strong monoidal equivalence pulls a fusion
 structure back to the given tensor product on its source. -/

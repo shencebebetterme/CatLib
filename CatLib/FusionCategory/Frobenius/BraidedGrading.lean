@@ -108,7 +108,7 @@ include hf
 category. Both the grading and the braiding pass to the standard model. -/
 theorem graded_divisibility_of_braided (u : X ≅ (doubleDual C).obj X) :
     IsIntegral ℤ (categoricalDimOfIso ℂ t ^ 2 / squaredNormOfIso ℂ u) := by
-  obtain ⟨D, c, f, e, lin, ⟨mon⟩⟩ := exists_standard_model C
+  obtain ⟨D, c, f, e, lin, ⟨mon⟩⟩ := FusionCategory.exists_standard_model ℂ C
   let := SimpleClass.fintype ℂ D
   let : e.inverse.Monoidal := e.inverseMonoidal
   let := BraidedCategory.ofFullyFaithful e.inverse

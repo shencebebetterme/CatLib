@@ -5,6 +5,7 @@ Created: 2026-12-14 01:38:18 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Linear.MonoidalTransport
 public import CatLib.FusionCategory.Frobenius.Transport
 public import CatLib.FusionCategory.Center.IdentityAutTransport
 public import CatLib.TensorCategory.Braided.Twist
@@ -18,6 +19,7 @@ small model of the diagonal category has the required pivotal rotation.
 
 @[expose] public section
 noncomputable section
+open scoped CatLib.LinearTransport
 namespace CatLib.Frobenius
 open CategoryTheory MonoidalCategory Functor.LaxMonoidal
 set_option backward.isDefEq.respectTransparency false
@@ -26,17 +28,9 @@ set_option maxHeartbeats 900000
 theorem exists_small_braided (C : Type*) [Category* C] [FusionCategory ℂ C] [BraidedCategory C] :
     ∃ (D : Type) (_ : SmallCategory D) (_ : FusionCategory ℂ D) (_ : BraidedCategory D)
       (e : C ≌ D), e.functor.Linear ℂ ∧ Nonempty e.functor.Braided ∧ Nonempty e.inverse.Braided := by
-  let := essentiallySmall C
+  let := MultifusionCategory.essentiallySmall ℂ C
   let E := equivSmallModel.{0} C
   let e := Monoidal.equivalenceTransported E
-  let := Preadditive.ofFullyFaithful e.fullyFaithfulInverse
-  let := e.fullyFaithfulInverse.additive_ofFullyFaithful
-  let := linearOfFullyFaithful ℂ e.inverse e.fullyFaithfulInverse
-  let := linearFunctor_ofFullyFaithful ℂ e.inverse e.fullyFaithfulInverse
-  let : e.symm.functor.Additive := ‹e.inverse.Additive›
-  let : e.symm.functor.Linear ℂ := ‹e.inverse.Linear ℂ›
-  let : e.functor.Linear ℂ := Equivalence.inverseLinear (R := ℂ) e.symm
-  let : e.symm.functor.Monoidal := inferInstanceAs e.inverse.Monoidal
   let := FusionCategory.ofMonoidalEquivalence ℂ e.symm
   exact ⟨_, inferInstance, inferInstance, inferInstance, e, inferInstance,
     ⟨inferInstance⟩, ⟨inferInstance⟩⟩

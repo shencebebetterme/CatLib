@@ -115,7 +115,7 @@ include h hf
 regardless of its object and morphism universes. -/
 theorem graded_divisibility (u : X ≅ (doubleDual C).obj X) :
     IsIntegral ℤ (categoricalDimOfIso ℂ t ^ 2 / squaredNormOfIso ℂ u) := by
-  obtain ⟨D, c, f, e, lin, ⟨mon⟩⟩ := exists_standard_model C
+  obtain ⟨D, c, f, e, lin, ⟨mon⟩⟩ := FusionCategory.exists_standard_model ℂ C
   let := SimpleClass.fintype ℂ D
   let : e.inverse.Monoidal := e.inverseMonoidal
   let : e.inverse.Linear ℂ := Equivalence.inverseLinear (R := ℂ) e
