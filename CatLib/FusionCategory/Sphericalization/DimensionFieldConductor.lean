@@ -6,7 +6,8 @@ Created: 2026-12-08 23:05:48 +08:00
 module
 
 public import CatLib.FusionCategory.Sphericalization.IntrinsicConductorBounds
-public import CatLib.FusionCategory.Sphericalization.AbelianDimensionField
+public import CatLib.FusionCategory.Sphericalization.DimensionFieldLift
+public import CatLib.GroupTheory.FiniteFourier
 public import CatLib.NumberTheory.CyclotomicFieldCharacters
 public import CatLib.NumberTheory.QuadraticCyclotomicCharacter
 
@@ -109,19 +110,11 @@ theorem dimensionField_character_conductor_bounds {O I : Type*} [Fintype O] [Fin
       minus ≤ Module.finrank ℚ K * ((c.gcd 4 : ℝ) / c) ∧
       plus ≤ Module.finrank ℚ K * ((c.gcd 4 : ℝ) / c) := by
   let := dimensionField_finite C
-  let := dimensionField_isAbelianGalois C
   let := Fintype.ofFinite G
-  choose σ extension using fun g : G => extend_complex_embedding K ((K).val.comp g.toAlgHom)
-  have ext (g : G) (x : K) : σ g (x : ℂ) = (g x : ℂ) := extension g x
-  have distinct : Function.Injective (fun g : G => (σ g).toRingEquiv.toRatAlgEquiv.toAlgHom.comp (K).val) := by
-    intro g h eq
-    ext x
-    exact (ext g x).symm.trans ((DFunLike.congr_fun eq x).trans (ext h x))
-  have unit (g : G) : ‖(η g : ℂ)‖=1 := by
-    apply Complex.norm_eq_one_of_pow_eq_one (n := orderOf g)
-    · have eq := congrArg (fun a : G => (η a : ℂ)) (pow_orderOf_eq_one g)
-      simpa only [map_pow,map_one,Units.val_pow_eq_pow_val,Units.val_one] using eq
-    · exact (isOfFinOrder_of_finite g).orderOf_pos.ne'
+  let σ := dimensionFieldLift C
+  have ext (g : G) (x : K) : σ g x = (g x : ℂ) := dimensionFieldLift_apply C g x
+  have distinct := dimensionFieldLift_distinct C
+  have unit := FiniteFourier.character_norm_one η
   have orbit (u : (ZMod N)ˣ) (τ : ℂ ≃+* ℂ) (hτ : τ ζ = ζ^(u:ZMod N).val) :
       ∃ π : Equiv.Perm G, (∀ g : G, (η g : ℂ) = dimensionDirichletCharacter C η u * (η (π g) : ℂ)) ∧
         ∀ (g : G) (x : K), τ (σ g x) = σ (π g) x := by
@@ -138,8 +131,7 @@ theorem dimensionField_character_conductor_bounds {O I : Type*} [Fintype O] [Fin
   have wt (x : K) : W x = dimensionFieldFourierWeight C η x := by
     dsimp only [W,dimensionFieldFourierWeight]
     simp_rw [ext]
-  have card : Fintype.card G = Module.finrank ℚ K := by
-    rw [Fintype.card_eq_nat_card,IsGalois.card_aut_eq_finrank]
+  have card := dimensionField_card C
   dsimp only at bound ⊢
   change (∑ i, W (signedQuotientCodegree C (ψ i))) + 2*(∑ o, W (dualCodegree (χ o))) ≤
       4*Fintype.card G / _ ∧ (∑ i, W (signedQuotientCodegree C (ψ i))) ≤ Fintype.card G * _ ∧

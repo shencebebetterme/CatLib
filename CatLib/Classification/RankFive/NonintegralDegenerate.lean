@@ -5,7 +5,10 @@ Created: 2026-12-30 04:22:17 +08:00
 -/
 module
 
-public import CatLib.Classification.RankFive.BraidedExistence
+public import CatLib.Classification.RankFive.DegenerateReduction
+public import CatLib.Classification.RankFive.MixedDimensions
+public import CatLib.FusionCategory.BraidedResize
+public import CatLib.FusionCategory.Dimension.TensorAdjunction
 public import CatLib.Classification.RankFive.GoldenOrbit
 public import CatLib.Classification.RankFive.Modular.Realizability
 public import CatLib.FusionCategory.Grading.FaithfulDeequivariantization

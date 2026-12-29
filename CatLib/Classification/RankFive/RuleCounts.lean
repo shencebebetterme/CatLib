@@ -5,7 +5,7 @@ Created: 2026-12-30 04:41:54 +08:00
 -/
 module
 
-public import CatLib.Classification.FusionRuleQuotient
+public import CatLib.Classification.RankFive.Entry
 public import CatLib.Classification.RankFive.BraidedClassification
 
 /-!
@@ -23,11 +23,6 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
 universe u v
-
-def entry (m : Model) : Entry := .ofLaws (table_laws m)
-
-theorem entries_separated : Entry.Separated entry :=
-  fun _ _ h => eq_of_isomorphic h
 
 theorem entries_restricted (s : Finset Model) :
     Entry.Separated (fun m : s => entry m.val) :=

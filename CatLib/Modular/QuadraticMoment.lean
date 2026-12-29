@@ -21,20 +21,12 @@ local notation "V" => EuclideanSpace ℂ L
 local notation "R" => ZMod N
 variable {θ : L → ℂ} {S : L → L → ℂ} (M : CongruenceMatrices (N := N) θ S)
 
-private theorem fixed_difference (a : R) (i : L) (hi : θ i = 1) :
-    M.action (upper a) (basisVector i) = basisVector i := by
-  ext j
-  rw [← ZMod.natCast_zmod_val a,upper_coord_pow M]
-  by_cases e : i = j
-  · subst j; rw [hi,one_pow,one_mul]
-  simp [basisVector,Ne.symm e]
-
-private theorem norm_difference {i j : L} (ne : i ≠ j) :
+theorem norm_difference {i j : L} (ne : i ≠ j) :
     ‖basisVector i - basisVector j‖^2 = 2 := by
   rw [@InnerProductSpace.norm_sq_eq_re_inner ℂ,inner_sub_left,inner_sub_right,inner_sub_right]
   norm_num [basisVector,EuclideanSpace.inner_single_left,ne,Ne.symm ne]
 
-private theorem moment_coord (y : V) (x : ℂ) (b : L → ℤ)
+theorem moment_coord (y : V) (x : ℂ) (b : L → ℤ)
     (row : ∀ i, y i * x = b i) (k : ℕ) :
     inner ℂ (M.action (upper (k:R)) y) y * ((‖x‖^2 : ℝ) : ℂ) =
       ∑ i, (θ i)⁻¹ ^ k * (b i : ℂ)^2 := by
@@ -90,6 +82,36 @@ private theorem projected_mass (χ : DirichletCharacter ℂ N) (v : V) (x : ℂ)
       rw [mul_assoc,div_mul_eq_mul_div]
       exact mul_le_of_le_one_right (sq_nonneg _) ((div_le_one pos).mpr bound)
 
+omit [NeZero N] in
+/-- An integral row difference divided by an eigenradical belongs to the
+associated diagonal character space when both labels have twist one. -/
+theorem CongruenceMatrices.radical_type (χ : DirichletCharacter ℂ N)
+    {x : ℂ} (nz : x ≠ 0) (γ : Rˣ → ℂ ≃+* ℂ)
+    (act : ∀ u : Rˣ, γ u x = χ u * x)
+    (diag : ∀ (u : Rˣ) (i j : L), M.action (inversion R)
+      (M.action (diagonal u⁻¹) (basisVector i)) j = γ u (S i j))
+    {i j : L} (hi : θ i = 1) (hj : θ j = 1)
+    (b : L → ℤ) (row : ∀ l, (S i l - S j l)*x = b l) :
+    UpperType M.action χ 1 (basisVector i - basisVector j) := by
+  let v := basisVector i - basisVector j
+  have eigen (u : Rˣ) : M.action (diagonal u) v = χ u • v := by
+    apply (M.action (inversion R)).injective
+    ext l
+    unfold v
+    rw [map_sub,map_sub,map_smul,map_sub,PiLp.sub_apply,PiLp.smul_apply,PiLp.sub_apply,
+      M.inversion_coord,M.inversion_coord,smul_eq_mul]
+    have p := diag u⁻¹ i l
+    have q := diag u⁻¹ j l
+    rw [inv_inv] at p q
+    rw [p,q,← map_sub]
+    have t := congrArg (γ u⁻¹) (row l)
+    rw [map_mul,act,map_intCast] at t
+    have one : χ (↑u⁻¹:R) * χ (u:R) = 1 := by rw [← map_mul,Units.inv_mul,map_one]
+    apply mul_right_cancel₀ nz
+    linear_combination χ (u:R)*t - χ (u:R)*row l - γ u⁻¹ (S i l-S j l)*x*one
+  refine ⟨?_,eigen⟩
+  rw [map_sub,M.upper_fixed_basis 1 i (by simpa using hi),M.upper_fixed_basis 1 j (by simpa using hj)]
+
 include M in
 theorem CongruenceMatrices.radical_estimates {d : ℕ} {s : ℤ} {x : ℂ} (sf : Squarefree d)
     (sq : x^2=d*(s:ℂ)^2) (nz : x ≠ 0) (τ : ℂ ≃ₐ[ℚ] ℂ) (flip : τ x = -x)
@@ -109,24 +131,9 @@ theorem CongruenceMatrices.radical_estimates {d : ℕ} {s : ℤ} {x : ℂ} (sf :
   obtain ⟨χ,_,_,dvd,act⟩ := radical_conductor sf sq nz mem τ flip γ power
   let v := basisVector i - basisVector j
   let y := M.action (inversion R) v
-  have fixed (a : R) : M.action (upper a) v = v := by
-    unfold v
-    rw [map_sub,fixed_difference M a i hi,fixed_difference M a j hj]
-  have eigen (u : Rˣ) : M.action (diagonal u) v = χ u • v := by
-    apply (M.action (inversion R)).injective
-    ext l
-    unfold v
-    rw [map_sub,map_sub,map_smul,map_sub,PiLp.sub_apply,PiLp.smul_apply,PiLp.sub_apply,
-      M.inversion_coord,M.inversion_coord,smul_eq_mul]
-    have p := diag u⁻¹ i l
-    have q := diag u⁻¹ j l
-    rw [inv_inv] at p q
-    rw [p,q,← map_sub]
-    have t := congrArg (γ u⁻¹) (row l)
-    rw [map_mul,act,map_intCast] at t
-    have one : χ (↑u⁻¹:R) * χ (u:R) = 1 := by rw [← map_mul,Units.inv_mul,map_one]
-    apply mul_right_cancel₀ nz
-    linear_combination χ (u:R)*t - χ (u:R)*row l - γ u⁻¹ (S i l-S j l)*x*one
+  have hv := M.radical_type χ nz γ act diag hi hj b row
+  have fixed := hv.upper_fixed
+  have eigen := hv.eigen
   have coords (l : L) : y l * x = b l := by
     simp only [y,v,map_sub,PiLp.sub_apply,M.inversion_coord,row]
   have eq (k : ℕ) : F k = ‖inner ℂ (M.action (upper (k:R)) y) y‖^2 * ‖x‖^4 := by

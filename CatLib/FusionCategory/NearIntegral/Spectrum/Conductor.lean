@@ -102,6 +102,37 @@ private theorem radical_field :
   simpa only [mul_div_cancel_left₀ _ nz] using
     K.div_mem hv (K.mul_mem (K.neg_mem (show (2:ℂ) ∈ K by simp)) (K.intCast_mem m))
 
+omit h [Fintype (SimpleClass (Center C))] in
+theorem radical_flip : W.σ R = -R := by
+  have t := congrArg W.σ W.swap
+  simp only [map_add,map_mul,map_intCast] at t
+  rw [map_sub]
+  linear_combination W.swap - t
+
+/-- A single diagonal type controls every integral contrast with the
+same denominator as the exceptional column. -/
+theorem radical_character {d : ℕ} {s : ℤ} (sf : Squarefree d) (sq : Q = d*s^2) :
+    let l := ribbonTwistLevel (r)
+    letI : NeZero l := ⟨(ribbonTwistLevel_pos (r)).ne'⟩
+    let M := centerCongruenceMatrices p W.hs (r) (centerBraidingTwist_induced p)
+    ∃ χ : DirichletCharacter ℂ l, χ.IsQuadratic ∧ χ.Even ∧
+      fundamentalDiscriminant d ∣ χ.conductor ∧
+      ∀ i j : L, T i = 1 → T j = 1 → ∀ f : L → ℤ,
+      (∀ k, (centerNormalizedS p (r) i k - centerNormalizedS p (r) j k) * R = f k) →
+        CongruenceProjection.UpperType M.action χ 1
+          (CongruenceProjection.basisVector i - CongruenceProjection.basisVector j) := by
+  intro l
+  let : NeZero l := ⟨(ribbonTwistLevel_pos (r)).ne'⟩
+  let M := centerCongruenceMatrices p W.hs (r) (centerBraidingTwist_induced p)
+  obtain ⟨γ,power,diag⟩ := centerCyclotomicDiagonals p W.hs (r) (centerBraidingTwist_induced p) M
+  have disc : R^2 = (d:ℂ)*(s:ℂ)^2 := by rw [W.radical_square,sq]; push_cast; rfl
+  have nz : R ≠ 0 := sub_ne_zero.mpr W.ne.symm
+  obtain ⟨χ,quad,even,dvd,act⟩ := radical_conductor sf disc nz (W.radical_field h)
+    W.σ W.radical_flip γ power
+  refine ⟨χ,quad,even,dvd,fun i j hi hj f row => ?_⟩
+  exact M.radical_type χ nz γ act diag (by simpa only [inv_eq_one] using hi)
+    (by simpa only [inv_eq_one] using hj) f row
+
 theorem conductor_estimates {d : ℕ} {s : ℤ} (sf : Squarefree d) (sq : Q = d*s^2) :
     let H := ∑ j ∈ univ.erase ρ, (n j : ℂ) * secondIndicator p j.rep
     (∀ (a k : ℕ), a ∣ fundamentalDiscriminant d → Nat.Coprime a k →
@@ -120,12 +151,7 @@ theorem conductor_estimates {d : ℕ} {s : ℤ} (sf : Squarefree d) (sq : Q = d*
   have ne : (u) ≠ z := fun e => W.nontrivial (e ▸ unit (p:=p) (C:=C))
   have disc : R^2 = (d:ℂ)*(s:ℂ)^2 := by rw [W.radical_square,sq]; push_cast; rfl
   have nz : R ≠ 0 := sub_ne_zero.mpr W.ne.symm
-  have flip : W.σ R = -R := by
-    have t := congrArg W.σ W.swap
-    simp only [map_add,map_mul,map_intCast] at t
-    rw [map_sub]
-    linear_combination W.swap - t
-  have bound := M.radical_estimates sf disc nz W.σ flip (W.radical_field h) γ power diag ne
+  have bound := M.radical_estimates sf disc nz W.σ W.radical_flip (W.radical_field h) γ power diag ne
     (fix _ vacuum_unit) (fix _ W.vacuum_one) (J) (W.radical_row h)
   simp only [inv_inv,pow_one,(W.twist_first h).2,(W.twist_second h).2] at bound
   have np := h.mass_positive

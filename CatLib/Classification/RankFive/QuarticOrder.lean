@@ -54,42 +54,25 @@ variable {γ : G}
 namespace QuarticDeficit
 variable (p : QuarticDeficit C γ)
 
-/-- The pair of evaluations occurs in the signed integral order. -/
-def represents (x : ℝ) (n : ℕ) : Prop :=
-  ∃ z : R, (e) z = (x : ℂ) ∧ p.ψ z = (n : ℂ)
-
-namespace represents
-variable {p} {x y : ℝ} {m n : ℕ}
-
-theorem add (h : p.represents x m) (k : p.represents y n) : p.represents (x + y) (m + n) := by
-  obtain ⟨v,hv,gv⟩ := h
-  obtain ⟨w,hw,gw⟩ := k
-  exact ⟨v+w,by rw [map_add,hv,hw,Complex.ofReal_add],by rw [map_add,gv,gw,Nat.cast_add]⟩
-
-theorem mul (h : p.represents x m) (k : p.represents y n) : p.represents (x * y) (m * n) := by
-  obtain ⟨v,hv,gv⟩ := h
-  obtain ⟨w,hw,gw⟩ := k
-  exact ⟨v*w,by rw [map_mul,hv,hw,Complex.ofReal_mul],by rw [map_mul,gv,gw,Nat.cast_mul]⟩
-
-theorem congruence (h : p.represents x m) (hx : x = (n : ℝ)) :
-    n ≡ m [MOD p.b] := by
+/-- The complementary character pairs with the signed categorical dimension.
+The other four terms of the unit column depend only on the dimension. -/
+def order : CharacterOrder R := by
   let := Fintype.ofFinite Γ
-  obtain ⟨z,hz,gz⟩ := h
-  rw [hx,Complex.ofReal_natCast] at hz
-  let w := z - n
-  have eq (g : Γ) : J (σ g) (e) w / f (J (σ g) (e)) = 0 := by
-    rw [characterPerm_apply,RingHom.comp_apply,show w = z - n from rfl,map_sub,hz,
-      map_natCast,sub_self,map_zero,zero_div]
-  have col := signed_unit_column C p.full w
-  rw [p.split_sum p.degree p.out,Finset.sum_eq_zero (fun g _ => eq g),zero_add,
-    p.signed, show w = z - n from rfl,map_sub,gz,map_natCast] at col
-  have nb : (p.b : ℂ) ≠ 0 := by exact_mod_cast (show p.b ≠ 0 from by have := p.signed_low; omega)
-  rw [div_eq_iff nb,mul_comm] at col
-  apply Nat.modEq_iff_dvd.mpr
-  refine ⟨(B).repr w u,?_⟩
-  exact_mod_cast col
-
-end represents
+  refine {
+    value := e
+    rational := p.ψ
+    modulus := p.b
+    positive := by have := p.signed_low; omega
+    algebraic := signed_character_integral C _
+    integer := fun x => integer_of_fixed_complex (signed_character_integral C _ x)
+      (fun τ => DFunLike.congr_fun (p.fixed τ) x)
+    weight := fun z => ∑ g : Γ, σ g z / f (J (σ g) (e))
+    unit_column := ?_ }
+  intro z
+  refine ⟨(B).repr z u,?_⟩
+  have col := signed_unit_column C p.full z
+  rw [p.split_sum p.degree p.out, p.signed] at col
+  exact col
 
 local notation "d" => Complex.ofRealHom.comp (fusionFPCharacter (C := Cover C) ℂ)
 
@@ -108,11 +91,12 @@ theorem perron_at_fixed (τ : G) :
   have na : (p.a : ℂ) ≠ 0 := by exact_mod_cast (show p.a ≠ 0 from by have := p.low; omega)
   rwa [inv_mul_cancel₀ na,one_mul,eq_comm] at val
 
-theorem represents_ratio (g : Γ) : p.represents (p.ratio g) p.r := by
+theorem represents_ratio (g : Γ) : p.order.Represents p.r (p.ratio g) := by
   obtain ⟨w,hw⟩ := exists_conjugate_unit C (γ.trans (σ g))
   let V := signedInduction C ((σ g).toRingHom.comp (d))
-  refine ⟨V * ↑(w⁻¹),?_,?_⟩
-  · apply mul_right_cancel₀ (w.isUnit.map (e)).ne_zero
+  refine CharacterOrder.Represents.exact_pair (x := V * ↑(w⁻¹)) ?_ ?_
+  · change (e) (V * ↑(w⁻¹)) = _
+    apply mul_right_cancel₀ (w.isUnit.map (e)).ne_zero
     rw [← map_mul,mul_assoc,Units.inv_mul,mul_one,hw,p.ratio_formula,
       show V = signedInduction C ((σ g).toRingHom.comp (d)) from rfl,signedInduction_dimension,dualCodegree_comp,cover_fp_codegree,
       map_mul,map_ofNat,AlgEquiv.trans_apply]
@@ -121,7 +105,9 @@ theorem represents_ratio (g : Γ) : p.represents (p.ratio g) p.r := by
     have nz := (map_ne_zero_iff (σ g) (σ g).injective).mpr
       ((map_ne_zero_iff γ γ.injective).mpr (signedQuotientCodegree_ne C (e)))
     field_simp
-  · apply mul_right_cancel₀ (w.isUnit.map p.ψ).ne_zero
+  · change p.ψ (V * ↑(w⁻¹)) = ((p.r : ℤ) : ℂ)
+    rw [Int.cast_natCast]
+    apply mul_right_cancel₀ (w.isUnit.map p.ψ).ne_zero
     rw [← map_mul,mul_assoc,Units.inv_mul,mul_one,hw,p.signed,map_natCast,
       div_self (by rw [← p.signed]; exact signedQuotientCodegree_ne C p.ψ),mul_one]
     exact p.perron_at_fixed _

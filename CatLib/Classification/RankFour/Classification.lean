@@ -78,15 +78,8 @@ theorem rank_four_sharp_bounds (rank : Nat.card (SimpleClass C) = 4) :
     ⟨fun h => h ▸ rep,fun h => (unique _ h).symm⟩
   refine ⟨fun X Y Z => (rep.multiplicity_le X Y Z).trans m.multiplicity_bound.1,?_,
     rep.globalFPDim_eq.trans_le m.spectral_dimension_bound.1,?_⟩
-  · constructor
-    · rintro ⟨X,Y,Z,h⟩
-      have le := rep.multiplicity_le X Y Z
-      rw [h] at le
-      exact isRow.mp (m.multiplicity_bound.2.mp (le_antisymm m.multiplicity_bound.1 le))
-    · intro h
-      obtain ⟨e,he⟩ := h.numbering
-      refine ⟨e 1,e 1,e 1,?_⟩
-      exact congrFun (congrFun (congrFun he 1) 1) 1
+  · exact (rep.relabels.attains_bound m.multiplicity_bound.1).trans
+      (m.multiplicity_bound.2.trans isRow)
   · rw [rep.globalFPDim_eq]
     exact m.spectral_dimension_bound.2.trans isRow
 

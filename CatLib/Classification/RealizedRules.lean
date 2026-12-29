@@ -7,6 +7,7 @@ module
 
 public import CatLib.Classification.Categorifications
 public import CatLib.Classification.FusionRuleQuotient
+public import CatLib.FusionCategory.Grothendieck.RealizationResize
 
 /-! # Realized fusion rules as a quotient
 
@@ -33,6 +34,11 @@ without a prescribed ordering of the simple objects. -/
 def ruleRelation (W : FusionModel.{u,v,0} ℂ → Prop) : Setoid (Subtype W) :=
   FusionTable.ruleSetoid (fun P => categoryRule ℂ P.val.carrier)
 
+/-- Fusion-rule classes of all complex fusion categories of a fixed rank.
+The two category universes can be chosen independently. -/
+abbrev RuleClasses (n : ℕ) :=
+  Quotient (ruleRelation (fun P : FusionModel.{u,v,0} ℂ => Nat.card (SimpleClass P.carrier) = n))
+
 theorem ruleRelation_iff {W : FusionModel ℂ → Prop} {P Q : Subtype W} :
     (ruleRelation W).r P Q ↔ Nonempty (FusionRulesEquiv ℂ P.val.carrier Q.val.carrier) :=
   FusionRulesEquiv.nonempty_iff_relabels.symm
@@ -57,6 +63,12 @@ def ruleClasses : Quotient (FusionModel.ruleRelation W) ≃ ι := by
   · exact fun P => (supported_iff_relabels rows P.val).mp ((cover _).mp P.property)
   · intro i
     exact ⟨forgetNumbering rows cover i (rep i),(rep i).relabels⟩
+
+/-- An ordinary list of representatives supplies models in any category
+universes, with their original markings. -/
+def ruleClassesOfModels (models : ∀ i, Realization.{1,0} ℂ (rows i).laws) :
+    Quotient (FusionModel.ruleRelation W) ≃ ι :=
+  ruleClasses rows sep cover (fun i => (models i).resize.{u,v})
 
 end FusionTable.Entry
 end CatLib

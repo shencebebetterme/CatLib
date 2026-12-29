@@ -6,6 +6,8 @@ Created: 2026-12-30 04:04:10 +08:00
 module
 
 import CatLib.Classification.RankFive.BraidedExistence
+import CatLib.Classification.RankFive.DegenerateReduction
+import CatLib.Classification.RankFive.MixedDimensions
 
 /-! # Rank five without any nondegeneracy, pivotality or integrality assumptions -/
 

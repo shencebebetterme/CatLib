@@ -75,8 +75,8 @@ theorem Integral.supported (P : FusionModel.{u,v,0} ℂ) :
 the nine rows. The inverse uses the marked tensor models. -/
 def integralRules :
     Quotient (FusionModel.ruleRelation Integral.family.{u,v}) ≃ ↥integralTensorModels :=
-  Entry.ruleClasses _ (entries_restricted _) Integral.supported
-    (fun m => (realization m.val).resize.{u,v})
+  Entry.ruleClassesOfModels _ (entries_restricted _) Integral.supported
+    (fun m => realization m.val)
 
 theorem integral_rule_count :
     Nat.card (Quotient (FusionModel.ruleRelation Integral.family.{u,v})) = 9 := by

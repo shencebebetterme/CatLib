@@ -8,6 +8,7 @@ module
 public import CatLib.Classification.RankFive.PerfectQuintic.Fourier
 public import CatLib.Classification.RankFive.PerfectQuintic.CyclotomicBasis
 public import CatLib.Classification.RankFive.PerfectDimensions
+public import CatLib.Classification.RankFive.PerfectIntegrality
 public import CatLib.FusionCategory.Indicators.PerronFourier
 import CatLib.NumberTheory.IndicatorCyclotomicField
 import CatLib.NumberTheory.QuadraticCyclotomicCharacter
@@ -82,13 +83,13 @@ open PerfectQuintic FusionTable
 the adjoint SU(2) level-nine fusion rule. -/
 theorem perfect_quintic (rank : Fintype.card (SimpleClass C) = 5)
     (pu : IsPseudoUnitary C) (perfect : Subsingleton (Skeleton C)ˣ)
-    (irr : ¬ IsWeaklyIntegralFusion (C := C) ℂ)
     (deg : Module.finrank ℚ (dimensionField C) = 5) :
     Relabels (categoryRule ℂ C) (table .adjointSU2Level9) := by
   suffices ∃ j : I, j ≠ o ∧ fusionFPDim ℂ j.rep ≤ 2 by
     obtain ⟨j, ne, bound⟩ := this
     exact (perfect_small rank perfect (by omega) j ne bound).1
   by_contra! large
+  have irr := perfect_not_weaklyIntegral rank perfect (by omega)
   have small := small_reciprocal rank irr deg large
   obtain ⟨p, hs, hp⟩ := pu.existsUnique_positivePivot.exists
   obtain ⟨m, ζ, h, inc⟩ := moment_and_field rank irr deg p hs hp small

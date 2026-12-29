@@ -126,12 +126,9 @@ theorem positive : 0 < F := by
   rw [← e] at pos
   exact_mod_cast pos_of_mul_pos_right pos (by positivity)
 
-/-- The Gram identity includes contributions 1 and f from the two vacuum
-labels. All remaining terms are nonnegative. -/
-theorem gram_identity :
-    (∑ i : L, vacuum i * fusionMultiplicity ℂ z.rep i.rep z.rep : ℕ) = 1 + coeff z ρ ^ 2 := by
-  rw [← gram_eq_fusion, ← sum_erase_add _ _ (mem_univ ρ),sq]
-  congr 1
+/-- The exceptional column restricts over the ordinary labels to the unit alone. -/
+theorem coeff_nonunit (i : I) (ne : i ≠ ρ) (nu : i ≠ fusionUnitClass ℂ) :
+    coeff z i = 0 := by
   have e := (W.masses h).1
   change (∑ i ∈ univ.erase ρ, (coeff z i : ℤ) * n i) = 1 at e
   have q : (∑ i ∈ univ.erase ρ, coeff z i * fusionMultiplicity ℂ i.rep ρ.rep ρ.rep) = 1 := by
@@ -149,12 +146,27 @@ theorem gram_identity :
   have cv : coeff z v = 1 := W.vacuum_one
   rw [← sum_erase_add _ _ mem,cv,one_mul] at q
   have pv := pos v hv
-  rw [← sum_erase_add _ _ mem,cv,sum_eq_zero,zero_add,one_mul]
-  intro i hi
+  have hi : i ∈ (univ.erase ρ).erase v := mem_erase.mpr ⟨nu,mem_erase.mpr ⟨ne,mem_univ _⟩⟩
   have nz := (pos i (mem_erase.mp (mem_erase.mp hi).2).1).ne'
   have w := (sum_eq_zero_iff_of_nonneg (fun j _ => Nat.zero_le (coeff z j *
     fusionMultiplicity ℂ j.rep ρ.rep ρ.rep)) (s:= (univ.erase ρ).erase v)).mp (by omega) i hi
-  rw [(mul_eq_zero.mp w).resolve_right nz,zero_mul]
+  exact (mul_eq_zero.mp w).resolve_right nz
+
+/-- The Gram identity includes contributions 1 and f from the two vacuum
+labels. All remaining terms are nonnegative. -/
+theorem gram_identity :
+    (∑ i : L, vacuum i * fusionMultiplicity ℂ z.rep i.rep z.rep : ℕ) = 1 + coeff z ρ ^ 2 := by
+  rw [← gram_eq_fusion, ← sum_erase_add _ _ (mem_univ ρ),sq]
+  congr 1
+  let v := fusionUnitClass (C:=C) ℂ
+  have hv : v ≠ ρ := by
+    obtain ⟨S,s⟩ := h
+    exact (s v).mp S.unit
+  have mem := mem_erase.mpr ⟨hv,mem_univ _⟩
+  have cv : coeff z v = 1 := W.vacuum_one
+  rw [← sum_erase_add _ _ mem,cv,sum_eq_zero,zero_add,one_mul]
+  intro i hi
+  rw [W.coeff_nonunit h i (mem_erase.mp (mem_erase.mp hi).2).1 (mem_erase.mp hi).1,zero_mul]
 
 theorem residual :
     (∑ i ∈ (univ.erase (u)).erase z, vacuum i * fusionMultiplicity ℂ z.rep i.rep z.rep : ℕ) + F =

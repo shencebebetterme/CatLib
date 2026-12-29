@@ -6,7 +6,7 @@ Created: 2026-12-30 06:08:49 +08:00
 module
 
 public import CatLib.Classification.RankFive.SignedProfile
-public import CatLib.NumberTheory.FixedIntegers
+public import CatLib.NumberTheory.CharacterOrder
 
 /-! # Signed character values when the joint weights separate rows
 
@@ -55,17 +55,6 @@ local notation "J" => (characterPerm R)
 local notation "E" => f (e)
 
 local notation "L" => dimensionField C
-
-/-- A positive real algebraic integer fixed by the full absolute group
-is a positive rational integer. -/
-theorem nat_of_fixed_real {x : ℝ} (pos : 0 < x) (int : IsIntegral ℤ (x : ℂ))
-    (fixed : ∀ σ : G, σ (x : ℂ) = (x : ℂ)) : ∃ n : ℕ, 0 < n ∧ x = n := by
-  obtain ⟨z,h⟩ := integer_of_fixed_complex int fixed
-  have eq : (z:ℝ) = x := by exact_mod_cast h
-  have hp : 0 < (z:ℝ) := eq.symm ▸ pos
-  have zp : 0 < z := by exact_mod_cast hp
-  refine ⟨z.toNat,by omega,?_⟩
-  rw [← eq,← Int.cast_natCast,Int.toNat_of_nonneg zp.le]
 
 omit [Fintype (signedGrothendieckRing C →+* ℂ)] in
 theorem signed_ratio_integral (χ : K) : IsIntegral ℤ ((E) / f χ) := by

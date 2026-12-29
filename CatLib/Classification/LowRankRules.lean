@@ -7,14 +7,15 @@ module
 
 public import CatLib.Classification.SmallRankRules
 public import CatLib.Classification.RankFive.RuleCounts
+public import CatLib.Classification.RankFive.Classification
+public import CatLib.Classification.RuleRecognition
 
 /-!
 # Fusion rules in ranks two through five
 
 The shared catalogue contains the two, five, fifteen and seventeen rows
-of the four ranks, respectively. All braided categories in these ranks
-are covered. For tensor categories without a braiding the unconditional
-covering assertion here goes through rank four.
+of the four ranks, respectively. It covers all complex fusion categories
+in these ranks. A sublist of twenty-five rows admits braidings.
 -/
 
 @[expose] public section
@@ -96,50 +97,47 @@ theorem ribbon_iff (a : Row) :
   obtain ⟨r⟩ := LowRankModular.ribbon_of_rank_le_five (P.rank.le.trans (bounds a).2)
   exact ⟨P,r⟩
 
-/-- Identify the precise tensor family on which the catalogue is exhaustive. -/
-theorem supported_iff (P : FusionModel ℂ) :
-    Entry.Supported entry P ↔
-      (2 ≤ Nat.card (SimpleClass P.carrier) ∧ Nat.card (SimpleClass P.carrier) ≤ 4) ∨
-      Entry.Supported RankFive.entry P := by
+/-- All complex fusion categories of ranks two to five. -/
+def family (P : FusionModel.{u,v,0} ℂ) : Prop :=
+  2 ≤ Nat.card (SimpleClass P.carrier) ∧ Nat.card (SimpleClass P.carrier) ≤ 5
+
+theorem rank_iff_supported (P : FusionModel ℂ) :
+    family P ↔ Entry.Supported entry P := by
   constructor
+  · rintro ⟨lo,hi⟩
+    interval_cases e : Nat.card (SimpleClass P.carrier)
+    · obtain ⟨m,w⟩ := (RankTwo.rank_iff_supported P).mp e
+      exact ⟨.two m,w⟩
+    · obtain ⟨m,w⟩ := (RankThree.rank_iff_supported P).mp e
+      exact ⟨.three m,w⟩
+    · obtain ⟨m,w⟩ := (RankFour.rank_iff_supported P).mp e
+      exact ⟨.four m,w⟩
+    · obtain ⟨m,w⟩ := (RankFive.rank_iff_supported P).mp e
+      exact ⟨.five m,w⟩
   · rintro ⟨i,h⟩
     have r := (Nat.card_congr h.some.indices.symm).trans (Nat.card_fin _)
-    rw [entry_rank] at r
-    cases i with
-    | five m => exact .inr ⟨m,h⟩
-    | _ =>
-      left
-      rw [r]
-      norm_num [rank]
-  · rintro (⟨lo,hi⟩|⟨m,h⟩)
-    · interval_cases e : Nat.card (SimpleClass P.carrier)
-      · obtain ⟨m,w⟩ := (RankTwo.rank_iff_supported P).mp e
-        exact ⟨.two m,w⟩
-      · obtain ⟨m,w⟩ := (RankThree.rank_iff_supported P).mp e
-        exact ⟨.three m,w⟩
-      · obtain ⟨m,w⟩ := (RankFour.rank_iff_supported P).mp e
-        exact ⟨.four m,w⟩
-    exact ⟨.five m,h⟩
+    unfold family
+    rw [r]
+    exact bounds i
+
+theorem classification {C : Type*} [Category* C] [FusionCategory ℂ C]
+    (lo : 2 ≤ Nat.card (SimpleClass C)) (hi : Nat.card (SimpleClass C) ≤ 5) :
+    ∃! a, Relabels (categoryRule ℂ C) (entry a).table :=
+  Entry.unique_match entry separated
+    ((Entry.supported_iff_relabels entry ⟨C⟩).mp ((rank_iff_supported ⟨C⟩).mp ⟨lo,hi⟩))
 
 /-- No prior choice of pivotal or ribbon structure is needed to identify the row. -/
 theorem braided_classification {C : Type*} [Category* C] [FusionCategory ℂ C]
     [BraidedCategory C] (lo : 2 ≤ Nat.card (SimpleClass C))
     (hi : Nat.card (SimpleClass C) ≤ 5) :
     ∃! a : {i // braidAllowed i}, Relabels (categoryRule ℂ C) (entry a.val).table := by
-  have support : Entry.Supported entry ⟨C⟩ := by
-    rw [supported_iff]
-    by_cases h : Nat.card (SimpleClass C) ≤ 4
-    · exact .inl ⟨lo,h⟩
-    right
-    obtain ⟨m,⟨_,e⟩,_⟩ := RankFive.braided_classification (C := C) (by omega)
-    exact (Entry.supported_iff_relabels _ _).mpr ⟨m,e⟩
-  obtain ⟨a,h⟩ := (Entry.supported_iff_relabels _ _).mp support
+  obtain ⟨a,h,unique⟩ := classification lo hi
   obtain ⟨P,⟨E⟩⟩ := BraidedRankModel.exists_model_in.{1,0} (C := C) rfl
   have e := (BraidedRankModel.relabels E).trans h
   let := SimpleClass.fintype ℂ P.carrier
   obtain ⟨d⟩ := (categorification_iff_relabels ℂ (entry a).laws).mpr e
   have ok := (braided_iff a).mp ⟨{ C := P.carrier, identification := d }⟩
-  exact ⟨⟨a,ok⟩,h,fun _ w => Subtype.ext (separated _ _ (w.symm.trans h))⟩
+  exact ⟨⟨a,ok⟩,h,fun _ w => Subtype.ext (unique _ w)⟩
 
 -- The two independent category universes meet in the sort of the sigma type.
 set_option linter.checkUnivs false in

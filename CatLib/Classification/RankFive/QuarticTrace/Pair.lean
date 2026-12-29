@@ -43,23 +43,23 @@ namespace QuarticDeficit
 variable (p : QuarticDeficit C γ)
 
 private theorem pair_product (w : Fin 4 ≃ Γ) (i : Fin 4) (hi : i ≠ 0) :
-    ∃ y : ℝ, p.represents y (4*p.r^2) ∧ 0 < y ∧
+    ∃ y : ℝ, p.order.Represents (↑(4*p.r^2 : ℕ)) y ∧ 0 < y ∧
       coeff (p.ratio ∘ w) i ^ 2 + 4*y = (∑ j, p.ratio (w j)) ^ 2 := by
   let x := p.ratio (w 0) + p.ratio (w i)
   let z := ∑ j, p.ratio (w j) - x
   have pos (j : Fin 4) := p.ratio_pos (w j)
   have rep (j : Fin 4) := p.represents_ratio (w j)
-  have hz : p.represents z (p.r+p.r) ∧ 0 < z := by
+  have hz : p.order.Represents (↑(p.r+p.r : ℕ)) z ∧ 0 < z := by
     dsimp [z,x]
     rw [Fin.sum_univ_four]
     rcases (show i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 by omega) with rfl|rfl|rfl|rfl
     · exact (hi rfl).elim
-    · convert And.intro ((rep 2).add (rep 3)) (add_pos (pos 2) (pos 3)) using 2 <;> ring
-    · convert And.intro ((rep 1).add (rep 3)) (add_pos (pos 1) (pos 3)) using 2 <;> ring
-    · convert And.intro ((rep 1).add (rep 2)) (add_pos (pos 1) (pos 2)) using 2 <;> ring
+    · convert And.intro ((rep 2).add_real (rep 3)) (add_pos (pos 2) (pos 3)) using 2 <;> push_cast <;> ring
+    · convert And.intro ((rep 1).add_real (rep 3)) (add_pos (pos 1) (pos 3)) using 2 <;> push_cast <;> ring
+    · convert And.intro ((rep 1).add_real (rep 2)) (add_pos (pos 1) (pos 2)) using 2 <;> push_cast <;> ring
   refine ⟨x*z,?_,mul_pos (add_pos (pos 0) (pos i)) hz.2,?_⟩
   · rw [show 4*p.r^2 = (p.r+p.r)*(p.r+p.r) by ring]
-    exact ((rep 0).add (rep i)).mul hz.1
+    exact ((rep 0).add_real (rep i)).mul_real hz.1
   · simp only [coeff,Function.comp_apply,z,x]
     ring
 

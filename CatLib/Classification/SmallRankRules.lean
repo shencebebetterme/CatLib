@@ -26,24 +26,21 @@ set_option synthInstance.maxSize 4096
 attribute [local instance] Abelian.hasFiniteBiproducts
 universe u v
 
-abbrev FusionModel.RuleClasses (n : ℕ) :=
-  Quotient (ruleRelation (fun P : FusionModel.{1,0,0} ℂ => Nat.card (SimpleClass P.carrier) = n))
-
-def RankTwo.ruleClasses : FusionModel.RuleClasses 2 ≃ Fin 2 :=
-  Entry.ruleClasses (rows 2) (separated (by decide) (by decide)) RankTwo.rank_iff_supported
+def RankTwo.ruleClasses : FusionModel.RuleClasses.{u,v} 2 ≃ Fin 2 :=
+  Entry.ruleClassesOfModels (rows 2) (separated (by decide) (by decide)) RankTwo.rank_iff_supported
     fun i => (realized (by decide) (by decide) i).some.val.toRealization
 
-def RankThree.ruleClasses : FusionModel.RuleClasses 3 ≃ RankThree.Model :=
-  Entry.ruleClasses RankThree.entry RankThree.entries_separated RankThree.rank_iff_supported
+def RankThree.ruleClasses : FusionModel.RuleClasses.{u,v} 3 ≃ RankThree.Model :=
+  Entry.ruleClassesOfModels RankThree.entry RankThree.entries_separated RankThree.rank_iff_supported
     RankThree.realization
 
-def RankFour.ruleClasses : FusionModel.RuleClasses 4 ≃ RankFour.Model :=
-  Entry.ruleClasses RankFour.entry RankFour.entries_separated RankFour.rank_iff_supported
+def RankFour.ruleClasses : FusionModel.RuleClasses.{u,v} 4 ≃ RankFour.Model :=
+  Entry.ruleClassesOfModels RankFour.entry RankFour.entries_separated RankFour.rank_iff_supported
     RankFour.Model.realization
 
 theorem FusionModel.small_rule_counts :
-    Nat.card (RuleClasses 2) = 2 ∧ Nat.card (RuleClasses 3) = 5 ∧
-    Nat.card (RuleClasses 4) = 15 := by
+    Nat.card (RuleClasses.{u,v} 2) = 2 ∧ Nat.card (RuleClasses.{u,v} 3) = 5 ∧
+    Nat.card (RuleClasses.{u,v} 4) = 15 := by
   rw [Nat.card_congr RankTwo.ruleClasses,Nat.card_fin,Nat.card_congr RankThree.ruleClasses,
     Nat.card_congr RankFour.ruleClasses,Nat.card_eq_fintype_card,Nat.card_eq_fintype_card]
   decide +kernel

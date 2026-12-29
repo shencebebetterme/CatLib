@@ -45,23 +45,13 @@ open QuarticTrace
 namespace QuarticDeficit
 variable (p : QuarticDeficit C γ)
 
-theorem represents.natural {p : QuarticDeficit C γ} {x : ℝ} {m : ℕ}
-    (h : p.represents x m) (pos : 0 < x) (fixed : ∀ τ : G, τ (x : ℂ) = (x : ℂ)) :
-    ∃ n : ℕ, 0 < n ∧ x = n ∧ n ≡ m [MOD p.b] := by
-  have int : IsIntegral ℤ (x : ℂ) := by
-    obtain ⟨z,hz,_⟩ := h
-    rw [← hz]
-    exact signed_character_integral C _ _
-  obtain ⟨n,hn,eq⟩ := nat_of_fixed_real pos int fixed
-  exact ⟨n,hn,eq,h.congruence eq⟩
-
 theorem ratio_norm (w : Fin 4 ≃ Γ) :
     ∃ t : ℕ, 0 < t ∧ ∏ i, p.ratio (w i) = t ∧ t ≡ p.r^4 [MOD p.b] := by
   let := Fintype.ofFinite Γ
-  have h : p.represents (∏ i, p.ratio (w i)) (p.r^4) := by
+  have h : p.order.Represents (↑(p.r^4 : ℕ)) (↑(∏ i, p.ratio (w i)) : ℂ) := by
     rw [Fin.prod_univ_four,show p.r^4 = p.r*p.r*p.r*p.r by ring]
-    exact (((p.represents_ratio _).mul (p.represents_ratio _)).mul
-      (p.represents_ratio _)).mul (p.represents_ratio _)
+    exact (((p.represents_ratio _).mul_real (p.represents_ratio _)).mul_real
+      (p.represents_ratio _)).mul_real (p.represents_ratio _)
   apply h.natural (Finset.prod_pos fun i _ => p.ratio_pos _)
   intro τ
   rw [Equiv.prod_comp w p.ratio,Complex.ofReal_prod,map_prod]
@@ -71,10 +61,10 @@ theorem ratio_norm (w : Fin 4 ≃ Γ) :
 theorem ratio_trace (w : Fin 4 ≃ Γ) :
     ∃ t : ℕ, 4 < t ∧ ∑ i, p.ratio (w i) = t ∧ t ≡ 4*p.r [MOD p.b] := by
   let := Fintype.ofFinite Γ
-  have h : p.represents (∑ i, p.ratio (w i)) (4*p.r) := by
+  have h : p.order.Represents (↑(4*p.r : ℕ)) (↑(∑ i, p.ratio (w i)) : ℂ) := by
     rw [Fin.sum_univ_four,show 4*p.r = p.r+p.r+p.r+p.r by ring]
-    exact (((p.represents_ratio _).add (p.represents_ratio _)).add
-      (p.represents_ratio _)).add (p.represents_ratio _)
+    exact (((p.represents_ratio _).add_real (p.represents_ratio _)).add_real
+      (p.represents_ratio _)).add_real (p.represents_ratio _)
   have pos := Finset.sum_pos (s := Finset.univ)
     (fun (i : Fin 4) _ => p.ratio_pos (w i)) Finset.univ_nonempty
   have fixed (τ : G) : τ ((∑ i, p.ratio (w i) : ℝ) : ℂ) = (∑ i, p.ratio (w i) : ℝ) := by

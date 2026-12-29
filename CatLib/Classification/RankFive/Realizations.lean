@@ -16,9 +16,9 @@ public import CatLib.Classification.RankFive.CategoricalBounds
 /-! # Complex realizations of the seventeen rank-five rules
 
 Each row has a categorification with the specified multiplication table.
-The embeddings distinguish the rows inside the quotient of all categories,
-including those without a braiding. The count of seventeen is for the
-catalogue, with no covering hypothesis imposed on arbitrary tensor categories.
+Together with the classification this computes the quotient of all
+complex fusion categories by relabeling of simple classes. The same
+test recognizes any numbered table of ranks two through five.
 -/
 
 @[expose] public section
@@ -29,6 +29,8 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1000000
+
+universe u v
 
 namespace RankFive
 
@@ -50,21 +52,25 @@ theorem realized (m : Model) : Nonempty (Realization.{1,0} ℂ (table_laws m)) :
 /-- Preserve a supplied numbering, including a unit at an arbitrary index. -/
 theorem realized_of_isomorphic {t : FusionTable 5} {u d} (ht : t.Laws u d)
     {m : Model} (e : t.Isomorphic (table m)) :
-    Nonempty (Realization.{1,0} ℂ ht) :=
-  ⟨(realization m).relabel ht e.symm⟩
+    Nonempty (Realization.{u,v} ℂ ht) :=
+  ⟨((realization m).relabel ht e.symm).resize.{u,v}⟩
 
 theorem eq_of_equivalent {m n : Model}
     (P : Realization ℂ (table_laws m)) (Q : Realization ℂ (table_laws n))
     (h : TensorCategory.IsTensorEquivalent ℂ P.C Q.C) : m = n :=
   entries_separated m n (Entry.relabels_of_tensor (a := entry m) (b := entry n) P Q h)
 
-def catalogRules :
-    Quotient (FusionModel.ruleRelation (Entry.Supported.{1,0} entry)) ≃ Model :=
-  Entry.ruleClasses entry entries_separated (fun _ => Iff.rfl) realization
+/-- The input numbering, including the position of the unit, is arbitrary. -/
+theorem realization_iff {t : FusionTable 5} {a d} (h : t.Laws a d) :
+    Nonempty (Realization.{u,v} ℂ h) ↔ ∃! m, t.Isomorphic (table m) :=
+  Entry.realization_iff h entry entries_separated realization fun P => (rank_iff_supported P).mp
 
-theorem catalog_count :
-    Nat.card (Quotient (FusionModel.ruleRelation (Entry.Supported.{1,0} entry))) = 17 :=
-  (Nat.card_congr catalogRules).trans (Nat.card_eq_fintype_card.trans model_count)
+/-- All complex fusion categories of rank five up to based-ring isomorphism. -/
+def ruleClasses : FusionModel.RuleClasses.{u,v} 5 ≃ Model :=
+  Entry.ruleClassesOfModels entry entries_separated rank_iff_supported realization
+
+theorem rule_count : Nat.card (FusionModel.RuleClasses.{u,v} 5) = 17 :=
+  (Nat.card_congr ruleClasses).trans (Nat.card_eq_fintype_card.trans model_count)
 
 end RankFive
 
@@ -78,13 +84,29 @@ def realization : ∀ a : Row, Realization.{1,0} ℂ (entry a).laws
   | .four i => i.realization
   | .five i => RankFive.realization i
 
-def catalogRules :
-    Quotient (FusionModel.ruleRelation (Entry.Supported.{1,0} entry)) ≃ Row :=
-  Entry.ruleClasses entry separated (fun _ => Iff.rfl) realization
+/-- All thirty-nine rules, without a prior membership hypothesis. -/
+def ruleClasses : Quotient (FusionModel.ruleRelation family.{u,v}) ≃ Row :=
+  Entry.ruleClassesOfModels entry separated rank_iff_supported realization
 
-theorem catalog_count :
-    Nat.card (Quotient (FusionModel.ruleRelation (Entry.Supported.{1,0} entry))) = 39 :=
-  (Nat.card_congr catalogRules).trans (Nat.card_eq_fintype_card.trans row_counts.1)
+theorem rule_count :
+    Nat.card (Quotient (FusionModel.ruleRelation family.{u,v})) = 39 :=
+  (Nat.card_congr ruleClasses).trans (Nat.card_eq_fintype_card.trans row_counts.1)
+
+variable {n : ℕ} {t : FusionTable n} {a d} (h : t.Laws a d) (lo : 2 ≤ n) (hi : n ≤ 5)
+
+private theorem cover_at (P : FusionModel ℂ) (r : Nat.card (SimpleClass P.carrier) = n)
+    (lo : 2 ≤ n) (hi : n ≤ 5) : Entry.Supported entry P :=
+  (rank_iff_supported P).mp ⟨lo.trans r.ge,r.le.trans hi⟩
+
+include lo hi in
+theorem realization_iff :
+    Nonempty (Realization.{u,v} ℂ h) ↔ ∃! i, Relabels t (entry i).table :=
+  Entry.realization_iff h entry separated realization fun P r => cover_at P r lo hi
+
+include lo hi in
+theorem candidates_iff :
+    (Entry.candidates entry t).Nonempty ↔ Nonempty (Realization.{u,v} ℂ h) :=
+  Entry.candidates_iff h entry separated realization fun P r => cover_at P r lo hi
 
 end LowRankRules
 end CatLib

@@ -14,7 +14,6 @@ public import CatLib.Classification.RankFour.GradedMultiplicity
 public import CatLib.Classification.RankFour.ShortQuadraticChart
 public import CatLib.Classification.RankFour.Invertible
 public import CatLib.Classification.RankFour.SphericalDescent
-public import CatLib.Classification.RankFive.CategoricalBounds
 public import CatLib.Classification.RankFour.Moments
 public import CatLib.Classification.RankFour.NormalForm
 public import CatLib.Classification.RankFour.NormTwentyFive
@@ -104,22 +103,13 @@ public import CatLib.Classification.RankFive.RepAffine20.Classes
 public import CatLib.Classification.RankFive.RepFrobenius21.Classes
 public import CatLib.Classification.RankFive.AdjointThreeWittRule
 public import CatLib.Classification.RankFive.AdjointEightClasses
-public import CatLib.Classification.RankFive.Characters
-public import CatLib.Classification.RankFive.PerfectDimensions
 public import CatLib.Classification.RankFive.RepA5.Classes
 public import CatLib.Classification.RankFive.RepD14.Recognition
 public import CatLib.Classification.RankFive.RepS4.Classes
 public import CatLib.Classification.RankFive.Counts
-public import CatLib.Classification.RankFive.Indicators
-public import CatLib.Classification.RankFive.PerfectRows
-public import CatLib.Classification.RankFive.QuinticNorm
-public import CatLib.Classification.RankFive.SignedRank
-public import CatLib.Classification.RankFive.Cubic
+public import CatLib.Classification.RankFive.Classification
 public import CatLib.Classification.RankFive.Integral.Realized
-public import CatLib.Classification.RankFive.InvolutionClassification
-public import CatLib.Classification.RankFive.PerfectQuadratic
-public import CatLib.Classification.RankFive.PerfectQuintic
-public import CatLib.Classification.RankFive.QuadraticDeficit
-public import CatLib.Classification.RankFive.QuarticDeficit
+
+public import CatLib.Classification.RankFive.BraidedSphericality
 
 /-! # Classification theorems by rank -/

@@ -7,14 +7,13 @@ module
 
 public import CatLib.Classification.Modular.BraidedUniverses
 public import CatLib.Classification.Modular.LowRankCounts
-public import CatLib.Classification.RankFour.Sphericality
-public import CatLib.Classification.RankFive.BraidedSphericality
+public import CatLib.Classification.RankFive.BraidedExistence
 
 /-!
 # Ribbon existence and nondegenerate braided classes in low rank
 
-Up to rank four sphericality is unconditional, even before choosing
-a braiding. In rank five every nondegenerate braiding admits a ribbon.
+Through rank five sphericality is unconditional, even before choosing
+a braiding. Every braiding therefore admits a ribbon.
 The classification and its counts therefore apply to nondegenerate
 braided equivalence classes without any assumption about twists.
 -/
@@ -32,38 +31,13 @@ variable {n : ℕ} {C : Type*} [Category* C] [FusionCategory ℂ C] [BraidedCate
 
 /-- No nondegeneracy is needed for ribbon existence through rank four. -/
 theorem ribbon_through_four (h : Nat.card (SimpleClass C) ≤ 4) :
-    Nonempty (RibbonStructure C) := by
-  by_cases four : Nat.card (SimpleClass C) = 4
-  · obtain ⟨p,hp⟩ := RankFour.spherical_of_rank_four four
-    exact ⟨ribbonOfSphericalPivot ℂ p hp⟩
-  let := BraidedFusionCategory.ofExisting ℂ C
-  by_cases lo : 2 ≤ Nat.card (SimpleClass C)
-  · exact ModularRankModel.exists_ribbon_small lo (by omega) { carrier := C, rank := rfl }
-  let := SimpleClass.fintype ℂ C
-  have one : Fintype.card (SimpleClass C) ≤ 1 := by
-    rw [← Nat.card_eq_fintype_card]
-    omega
-  let := Fintype.card_le_one_iff_subsingleton.mp one
-  let : Unique (SimpleClass C) := ⟨⟨fusionUnitClass ℂ⟩,fun i => Subsingleton.elim _ _⟩
-  have weak : IsWeaklyIntegralFusion (C := C) ℂ := by
-    refine ⟨1,?_⟩
-    rw [fusionGlobalFPDim_eq_sum,Fintype.sum_unique]
-    change fusionFPDim ℂ (fusionUnitClass (C := C) ℂ).rep ^ 2 = _
-    rw [fusionFPDim_iso ℂ (fusionUnitClassRepIso ℂ),fusionFPDim_unit]
-    norm_num
-  obtain ⟨p,hp⟩ := BalancedCover.spherical_of_weaklyIntegral C weak
-  exact ⟨ribbonOfSphericalPivot ℂ p hp⟩
-
+    Nonempty (RibbonStructure C) :=
+  ribbon_of_rank_le_five (h.trans (by decide))
 
 /-- Every nondegenerate braiding in rank at most five carries a ribbon. -/
-theorem ribbon_through_five (nd : IsMugerNondegenerate C)
-    (h : Nat.card (SimpleClass C) ≤ 5) : Nonempty (RibbonStructure C) := by
-  by_cases low : Nat.card (SimpleClass C) ≤ 4
-  · exact ribbon_through_four low
-  let := BraidedFusionCategory.ofExisting ℂ C
-  obtain ⟨p,hp⟩ := (RankFive.spherical_and_pseudoUnitary_of_nondegenerate nd
-    (by omega)).1
-  exact ⟨ribbonOfSphericalPivot ℂ p hp⟩
+theorem ribbon_through_five (_nd : IsMugerNondegenerate C)
+    (h : Nat.card (SimpleClass C) ≤ 5) : Nonempty (RibbonStructure C) :=
+  ribbon_of_rank_le_five h
 
 /-- Equivalently, nondegeneracy is detected by existence of a modular ribbon. -/
 theorem nondegenerate_iff_modular_ribbon (h : Nat.card (SimpleClass C) ≤ 5) :
@@ -71,7 +45,7 @@ theorem nondegenerate_iff_modular_ribbon (h : Nat.card (SimpleClass C) ≤ 5) :
   let := BraidedFusionCategory.ofExisting ℂ C
   constructor
   · intro nd
-    obtain ⟨r⟩ := ribbon_through_five nd h
+    obtain ⟨r⟩ := ribbon_of_rank_le_five h
     exact ⟨r,r.isModular_of_isMugerNondegenerate ℂ nd⟩
   · rintro ⟨r,hr⟩
     exact r.isMugerNondegenerate_of_isModular ℂ hr

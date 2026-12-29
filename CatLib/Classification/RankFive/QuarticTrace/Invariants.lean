@@ -5,6 +5,7 @@ Created: 2026-12-30 06:41:58 +08:00
 -/
 module
 
+public import CatLib.Classification.RankFive.QuarticTrace.Numbering
 public import CatLib.Classification.RankFive.QuarticTrace.Action
 
 /-!
@@ -44,16 +45,11 @@ variable (p : QuarticDeficit C γ)
 
 open QuarticFourier
 
-private theorem integral_value {x : ℝ} (int : IsIntegral ℤ (x : ℂ))
-    (fixed : ∀ τ : G, τ (x : ℂ) = (x : ℂ)) : ∃ z : ℤ, x = z := by
-  obtain ⟨z,hz⟩ := integer_of_fixed_complex int fixed
-  exact ⟨z,by exact_mod_cast hz.symm⟩
-
 theorem klein_product (w : Fin 4 ≃ Γ)
     (law : ∀ i j, w (quarticMul false i j) = w i * w j) :
     ∃ z : ℤ, coeff (p.ratio ∘ w) 1 * coeff (p.ratio ∘ w) 2 *
       coeff (p.ratio ∘ w) 3 = z := by
-  apply integral_value
+  apply integer_of_fixed_real
   · rw [Complex.ofReal_mul,Complex.ofReal_mul]
     exact ((p.coeff_integral w 1).mul (p.coeff_integral w 2)).mul (p.coeff_integral w 3)
   intro τ
@@ -66,8 +62,8 @@ theorem klein_product (w : Fin 4 ≃ Γ)
 theorem cycle_products (w : Fin 4 ≃ Γ) (law : ∀ i j, w (i+j) = w i * w j) :
     ∃ n : ℕ, p.ratio (w 0)*p.ratio (w 2) + p.ratio (w 1)*p.ratio (w 3) = n ∧
       n ≡ 2*p.r^2 [MOD p.b] := by
-  have rep := ((p.represents_ratio (w 0)).mul (p.represents_ratio (w 2))).add
-    ((p.represents_ratio (w 1)).mul (p.represents_ratio (w 3)))
+  have rep := ((p.represents_ratio (w 0)).mul_real (p.represents_ratio (w 2))).add_real
+    ((p.represents_ratio (w 1)).mul_real (p.represents_ratio (w 3)))
   rw [← two_mul,← sq] at rep
   suffices ∃ n : ℕ, 0 < n ∧ p.ratio (w 0)*p.ratio (w 2) + p.ratio (w 1)*p.ratio (w 3) = n ∧
       n ≡ 2*p.r^2 [MOD p.b] by
@@ -75,16 +71,12 @@ theorem cycle_products (w : Fin 4 ≃ Γ) (law : ∀ i j, w (i+j) = w i * w j) :
     exact ⟨n,h⟩
   apply rep.natural (add_pos (mul_pos (p.ratio_pos _) (p.ratio_pos _))
     (mul_pos (p.ratio_pos _) (p.ratio_pos _)))
-  intro τ
-  obtain ⟨j,act⟩ := p.shift w (c := true) law τ
-  simp only [Complex.ofReal_add,Complex.ofReal_mul,map_add,map_mul,act]
-  rcases (show j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 by omega) with rfl|rfl|rfl|rfl <;>
-    norm_num [quarticMul] <;> ring
+  exact (show Numbered true (p.ratio ∘ w) from p.shift w law).fixed.2.2.1
 
 theorem cycle_difference (w : Fin 4 ≃ Γ) (law : ∀ i j, w (i+j) = w i * w j) :
     ∃ z : ℤ, coeff (p.ratio ∘ w) 2 *
       (p.ratio (w 0)*p.ratio (w 2) - p.ratio (w 1)*p.ratio (w 3)) = z := by
-  apply integral_value
+  apply integer_of_fixed_real
   · simp only [Complex.ofReal_mul,Complex.ofReal_sub]
     exact (p.coeff_integral w 2).mul (((p.ratio_int _).mul (p.ratio_int _)).sub
       ((p.ratio_int _).mul (p.ratio_int _)))
@@ -98,7 +90,7 @@ theorem cycle_difference (w : Fin 4 ≃ Γ) (law : ∀ i j, w (i+j) = w i * w j)
 theorem cycle_alternant (w : Fin 4 ≃ Γ) (law : ∀ i j, w (i+j) = w i * w j) :
     ∃ z : ℤ, coeff (p.ratio ∘ w) 2 * (p.ratio (w 0)-p.ratio (w 2)) *
       (p.ratio (w 1)-p.ratio (w 3)) = z := by
-  apply integral_value
+  apply integer_of_fixed_real
   · simp only [Complex.ofReal_mul,Complex.ofReal_sub]
     exact ((p.coeff_integral w 2).mul ((p.ratio_int _).sub (p.ratio_int _))).mul
       ((p.ratio_int _).sub (p.ratio_int _))

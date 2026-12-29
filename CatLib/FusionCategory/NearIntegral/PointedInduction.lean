@@ -83,10 +83,10 @@ theorem ordinary_bound (irr : ¬ IsWeaklyIntegralFusion (C := C) ℂ)
   rfl
 
 
-theorem pointed_lift (irr : ¬ IsWeaklyIntegralFusion (C := C) ℂ)
-    (i : I) (hi : i ≠ ρ) (hu : i ≠ u) :
-    ∃ (Z : Center C) (m : ℤ), of Z.1 = 1 + of i.rep + m • of ρ.rep := by
-  obtain ⟨b,ci,v⟩ := h.pointed_induction pt i hi hu
+theorem pointed_formula (irr : ¬ IsWeaklyIntegralFusion (C := C) ℂ)
+    (i : I) (hi : i ≠ ρ) (hu : i ≠ u)
+    (b : L) (ci : coeff b i = 1) (v : vacuum b = 1) :
+    of b.rep.1 = 1 + of i.rep + (coeff b ρ : ℤ) • of ρ.rep := by
   have ne : (u) ≠ ρ := by
     obtain ⟨S,mem⟩ := h
     exact (mem _).mp S.unit
@@ -97,7 +97,6 @@ theorem pointed_lift (irr : ¬ IsWeaklyIntegralFusion (C := C) ℂ)
   change coeff b (u) = 1 at v
   rw [← sum_erase_add _ _ ii,← sum_erase_add _ _ ui,v,ci] at le
   have z : ∑ j ∈ ((univ.erase ρ).erase i).erase (u), coeff b j = 0 := by omega
-  refine ⟨b.rep,coeff b ρ,?_⟩
   rw [of_eq_sum_simples ℂ]
   change ∑ j : I, (coeff b j : ℤ) • of j.rep = _
   rw [← sum_erase_add _ _ (mem_univ ρ),← sum_erase_add _ _ ii,← sum_erase_add _ _ ui,v,ci,
@@ -106,5 +105,11 @@ theorem pointed_lift (irr : ¬ IsWeaklyIntegralFusion (C := C) ℂ)
   intro j hj
   have w : coeff b j = 0 := (sum_eq_zero_iff_of_nonneg (fun j _ => Nat.zero_le _)).mp z j hj
   simp [w]
+
+theorem pointed_lift (irr : ¬ IsWeaklyIntegralFusion (C := C) ℂ)
+    (i : I) (hi : i ≠ ρ) (hu : i ≠ u) :
+    ∃ (Z : Center C) (m : ℤ), of Z.1 = 1 + of i.rep + m • of ρ.rep := by
+  obtain ⟨b,ci,v⟩ := h.pointed_induction pt i hi hu
+  exact ⟨b.rep,coeff b ρ,h.pointed_formula pt irr i hi hu b ci v⟩
 
 end CatLib.IsNearIntegralAt

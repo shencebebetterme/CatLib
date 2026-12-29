@@ -26,6 +26,7 @@ example (p : PivotalStructure C) :
     ∑ i : SimpleClass C, secondIndicator p i.rep * (fusionFPDim ℂ i.rep : ℂ) ≠ 1 :=
   PerfectQuintic.indicator_not_unit rank irr deg p
 
+omit irr in
 example (pu : IsPseudoUnitary C) (perfect : Subsingleton (Skeleton C)ˣ) :
     ∃ e : Fin 5 ≃ SimpleClass C, categoryTable ℂ e = table .adjointSU2Level9 :=
-  (perfect_quintic rank pu perfect irr deg).exists_categoryTable
+  (perfect_quintic rank pu perfect deg).exists_categoryTable
