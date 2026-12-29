@@ -20,6 +20,7 @@ public import CatLib.Models.RankFour.FibonacciProductUnitary
 public import CatLib.Models.RankFour.Pointed
 public import CatLib.NumberTheory.DNumberQuotientNorm
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.CubicSphericality
+public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.PseudoUnitaryRealization
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.MultiplicityOne
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.QuadraticModularCharacters
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.QuadraticProfileDescent
@@ -29,9 +30,9 @@ public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.
 Jingcheng Dong, Sébastien Palcoux and Arnaud Plessis, version 2 of
 [Grothendieck rings of fusion categories of rank four](https://hexagonmath.org/pdf/2611.00645v2).
 
-This reader covers the arguments and models that can be checked independently
-of the finite census. For the unconditional classification, the dimension
-dichotomy and the sharp bounds, import `papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.Full`.
+This reader includes the unconditional dimension dichotomy, sphericality
+and pseudo-unitary realization. For classification into the fifteen based
+rings and the sharp bounds from the large Table 1 census, import `papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.Full`.
 -/
 
 open CatLib CatLib.RankFour Papers.Rank4
@@ -70,10 +71,17 @@ open CatLib CatLib.RankFour Papers.Rank4
 #check QuadraticConductor.exceptional_of_quadratic_conductors
 #check QuadraticConductor.fibonacci_product_of_conductor_estimates
 
--- §3.5. Injectivity of the quartic ratio.
+-- §3.5. Injectivity, six weighted profiles and the conductor bound.
 #check QuarticPrimitive.ratio_injective
+#check QuarticProfiles.census_six
+#check quartic_conductor_obstruction
+#check conductorBounds
 
 -- Theorem 3.1 and Corollary 3.2. Dimension roots and the exceptional model.
+#check CatLib.RankFour.spherical_of_rank_four
+#check rank_four_dimension_dichotomy
+#check sphericality_and_galois_dichotomy
+#check pseudoUnitary_realization_of_rank_four
 #check category_dimension_roots
 #check FibonacciProduct.pseudoUnitary
 #check FibonacciProduct.represents

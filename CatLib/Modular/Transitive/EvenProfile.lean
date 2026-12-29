@@ -17,7 +17,7 @@ open CategoryTheory MonoidalCategory FusionCenter SlTwo SlTwo.SU2 ClosedSimpleCl
 open scoped Classical
 set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1200000
-variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C] [Fintype (SimpleClass C)]
+variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] [Fintype (SimpleClass C)]
     {r : RibbonStructure C} {k : ℕ} {z : ℂ}
 local notation "Iₖ" => Fin (k / 2 + 1)
 local notation "Sub" => ClosedSimpleClasses ℂ C

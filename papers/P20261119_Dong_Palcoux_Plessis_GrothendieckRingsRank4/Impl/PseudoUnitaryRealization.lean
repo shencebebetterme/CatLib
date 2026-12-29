@@ -6,7 +6,7 @@ Created: 2026-12-16 17:24:03 +08:00
 module
 
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.GaloisDichotomy
-public import CatLib.FusionCategory.Grothendieck.TableRealization
+public import CatLib.FusionCategory.Grothendieck.ConjugateRealization
 public import CatLib.Models.RankFour.FibonacciProduct
 
 /-! # Pseudo-unitary categorification of every realizable rank-four table
@@ -30,15 +30,10 @@ def HasPseudoUnitaryRealization.{u', v'} {t : FusionTable 4} {unit dual}
 /-- Scalar conjugation preserves the distinguished basis. The underlying
 abelian and tensor structures, including the defining relations of K₀,
 are the same in both realizations. -/
-def conjugateRealization {n : ℕ} {t : FusionTable n} {unit dual} {h : t.Laws unit dual}
+abbrev conjugateRealization {n : ℕ} {t : FusionTable n} {unit dual} {h : t.Laws unit dual}
     (Q : FusionTable.Realization.{u,v,0} ℂ h) (σ : ℂ ≃ₐ[ℚ] ℂ) :
     FusionTable.Realization.{u,v,0} ℂ h := by
-  let φ := Q.identification.ringEquiv
-  let e := Q.identification.indices
-  have basis (i) : φ (h.basedRingData.basis i)=GrothendieckRing.of (e i).rep :=
-    Q.identification.on_basis i
-  letI := FusionCategory.conjugate (C:=Q.C) σ.toRingEquiv
-  exact ⟨Q.C,⟨φ,e,basis⟩⟩
+  exact Q.conjugate σ.toRingEquiv
 
 /-- A realization with the Fibonacci-product based ring can be replaced
 by the product of two positive Fibonacci categories. -/
@@ -72,7 +67,7 @@ theorem pseudoUnitary_realization_of_rank_four {t : FusionTable 4} {unit dual} {
   have rank : Fintype.card (SimpleClass Q.C)=4 :=
     (Fintype.card_congr Q.identification.indices).symm.trans (Fintype.card_fin _)
   rcases rank_four_galois_dichotomy rank (FusionCenter.simpleDoubleDualIso ℂ) with ⟨σ,pu⟩|⟨_,rep,_⟩
-  · exact Or.inl ⟨conjugateRealization Q σ,pu⟩
+  · exact Or.inl ⟨Q.conjugate σ.toRingEquiv,pu⟩
   · exact Or.inr (positive_realization_of_fibonacci_product Q rep)
 
 /-- Every categorifiable rank-four complex fusion ring in the standard

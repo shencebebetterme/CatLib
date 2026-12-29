@@ -6,7 +6,8 @@ Created: 2026-12-16 17:24:03 +08:00
 module
 
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.Basic
-public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.PseudoUnitaryRealization
+public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.ModelDimensionBridge
+public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.ModelDimensionOrbits
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.UniformBounds
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.TableOne
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.CyclotomicClassification
@@ -20,15 +21,12 @@ Jingcheng Dong, Sébastien Palcoux and Arnaud Plessis, version 2 of
 Theorem 3.1 has two conclusions. Every rank-four category admits a spherical
 structure. It has a pseudo-unitary Galois conjugate unless
 it has global dimension five and the based ring of the Fibonacci product.
-The unconditional Lean proof of the Galois alternative uses the fifteen
-independently classified tables. Corollary 3.2 constructs an actual pseudo-unitary model
-in both cases. The exceptional model uses a product of two Fibonacci
-recoupling systems.
+The unconditional Lean proof constructs the center action at its ribbon
+twist level. Corollary 3.2 constructs an actual pseudo-unitary model in both
+cases. These results are also available in the default reader.
 
-The direct v2 proof derives the dimension dichotomy from the center congruence
-representation and its cyclotomic Galois symmetry, then applies the census.
-The existence of that representation with its Galois symmetry is an explicit
-hypothesis of the direct theorem.
+The Table 1 census is used for the based-ring classification and its sharp
+bounds. Separate model calculations recover the dimensions of its rows.
 -/
 
 open CatLib CatLib.RankFour Papers.Rank4
@@ -46,9 +44,9 @@ open CatLib CatLib.RankFour Papers.Rank4
 #check spherical_of_quartic_signed_conductors
 
 -- Theorem 3.1 and Corollary 3.2.
-#check spherical_of_quadratic_perron
-#check spherical_of_quartic
-#check spherical_of_rank_four
+#check QuadraticConductor.spherical_of_quadratic_conductors
+#check CatLib.RankFour.galois_dichotomy_of_rank_four
+#check CatLib.RankFour.spherical_of_rank_four
 #check rank_four_dimension_dichotomy
 #check rank_four_galois_dichotomy
 #check sphericality_and_galois_dichotomy

@@ -5,18 +5,13 @@ Created: 2026-12-16 17:24:03 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Dimension.GaloisConjugate
-public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.Classification
-public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.ModelDimensionBridge
-public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.ModelDimensionOrbits
+public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.Sphericality
 
 /-! # The global dimension dichotomy in rank four
 
-The strengthened assertion of Theorem 3.1 of Dong–Palcoux–Plessis follows
-here from the independently proved Table 1 classification. In a spherical
-category both global dimensions annihilate the Casimir polynomial of its
-based ring. The quotient is integral by central induction. On the fifteen
-tables these facts determine the Galois orbit, with a single exception.
+Theorem 3.1 of Dong–Palcoux–Plessis follows from the conductor estimates
+for the actual center. The alternative depends only on the rank and
+precedes the classification of the fifteen based rings.
 -/
 @[expose] public section
 namespace Papers.Rank4
@@ -31,12 +26,7 @@ theorem rank_four_dimension_dichotomy (rank : Fintype.card (SimpleClass C)=4)
     (∃ σ : ℂ ≃ₐ[ℚ] ℂ, σ (categoricalDimOfIso ℂ s)=(fusionGlobalFPDim (C:=C) ℂ:ℂ)) ∨
     (categoricalDimOfIso ℂ s=5 ∧ Model.fibonacciSquared.Represents C ∧
       fusionGlobalFPDim (C:=C) ℂ=(15+5*Real.sqrt 5)/2) := by
-  obtain ⟨p,hs⟩ := spherical_of_rank_four rank
-  obtain ⟨m,rep,_⟩ := classification_of_rank_four rank
-  obtain ⟨hE,hD,sep,quot⟩ := ModelDimension.represented_dimension_data rank m rep p hs s
-  rcases ModelDimension.dichotomy m hE hD sep quot with conj | ⟨rfl,dim,fp⟩
-  · exact Or.inl conj
-  · exact Or.inr ⟨dim,rep,fp⟩
+  exact (dimension_dichotomy_of_rank_four (by simpa only [Nat.card_eq_fintype_card] using rank) s).2
 
 /-- The Galois alternative of Theorem 3.1 constructs the conjugate fusion
 structure on the original underlying monoidal category. The exceptional
@@ -46,9 +36,7 @@ theorem rank_four_galois_dichotomy (rank : Fintype.card (SimpleClass C)=4)
     (∃ σ : ℂ ≃ₐ[ℚ] ℂ, letI := FusionCategory.conjugate (C:=C) σ.toRingEquiv; IsPseudoUnitary C) ∨
     (categoricalDimOfIso ℂ s=5 ∧ Model.fibonacciSquared.Represents C ∧
       fusionGlobalFPDim (C:=C) ℂ=(15+5*Real.sqrt 5)/2) := by
-  rcases rank_four_dimension_dichotomy rank s with ⟨σ,attains⟩ | exceptional
-  · exact Or.inl ⟨σ,pseudoUnitary_conjugate_of_dimension σ s attains⟩
-  · exact Or.inr exceptional
+  exact galois_dichotomy_of_rank_four (by simpa only [Nat.card_eq_fintype_card] using rank) s
 
 /-- Both assertions of Theorem 3.1, assuming only the rank of the category.
 The categorical dimension is evaluated at the canonical simple comparisons. -/

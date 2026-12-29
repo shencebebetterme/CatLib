@@ -46,11 +46,11 @@ variable {k : ℕ} {C D : Type*} [Category* C] [Category* D]
     [FusionCategory ℂ C] [FusionCategory ℂ D]
 
 /-- No compatibility between the two namings needs to be supplied. -/
-theorem even_label_iso (odd : k % 2 = 1)
+theorem even_label_map (odd : k % 2 = 1)
     (e : Fin (k / 2 + 1) ≃ SimpleClass C) (f : Fin (k / 2 + 1) ≃ SimpleClass D)
     (h : categoryTable ℂ e = evenTable k) (g : categoryTable ℂ f = evenTable k)
     (E : C ≌ D) [E.functor.Additive] [E.functor.Linear ℂ] [E.functor.Monoidal]
-    (i : Fin (k / 2 + 1)) : Nonempty (E.functor.obj (e i).rep ≅ (f i).rep) := by
+    (i : Fin (k / 2 + 1)) : SimpleClass.mapEquivalence E.functor (e i) = f i := by
   let a := e.trans (SimpleClass.equivOfEquivalence E)
   let p := a.trans f.symm
   have hp (j) : f (p j) = a j := f.apply_symm_apply _
@@ -64,7 +64,15 @@ theorem even_label_iso (odd : k % 2 = 1)
     conv_rhs => rw [← he]
     simp only [categoryTable, hp]
   have eq : f i = a i := (congrArg f hi.symm).trans (hp i)
-  rw [eq]
+  exact eq.symm
+
+/-- The induced isomorphism with the numbered target representative. -/
+theorem even_label_iso (odd : k % 2 = 1)
+    (e : Fin (k / 2 + 1) ≃ SimpleClass C) (f : Fin (k / 2 + 1) ≃ SimpleClass D)
+    (h : categoryTable ℂ e = evenTable k) (g : categoryTable ℂ f = evenTable k)
+    (E : C ≌ D) [E.functor.Additive] [E.functor.Linear ℂ] [E.functor.Monoidal]
+    (i : Fin (k / 2 + 1)) : Nonempty (E.functor.obj (e i).rep ≅ (f i).rep) := by
+  rw [← even_label_map odd e f h g E i]
   exact ⟨(SimpleClass.mapRepIso E.functor (e i)).symm⟩
 
 end CatLib.SlTwo

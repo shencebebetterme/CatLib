@@ -25,21 +25,6 @@ set_option synthInstance.maxSize 4096
 variable {k : ℕ} {I : Type*} {z : ℂ}
 local notation "J" => Fin (k / 2 + 1)
 
-namespace Transitive.EvenRows
-
-theorem square_root (odd : k % 2 = 1) (h : IsPrimitiveRoot z (k+2)) :
-    (z ^ ((k+3)/2)) ^ 2 = z := by
-  rw [← pow_mul, show (k+3)/2 * 2 = k+2+1 by omega, pow_succ, h.pow_eq_one, one_mul]
-
-theorem bracket_eq_of_sq_eq_sq {q w : ℂ} (e : q ^ 2 = w ^ 2) {n : ℕ} (hn : Odd n) :
-    bracket q n = bracket w n := by
-  rcases sq_eq_sq_iff_eq_or_eq_neg.mp e with a | a
-  · rw [a]
-  rw [a,bracket,bracket,hn.neg_pow,inv_neg,inv_neg,neg_sub_neg,neg_sub_neg]
-  exact (neg_div_neg_eq _ _).symm.trans (by rw [neg_sub,neg_sub])
-
-end Transitive.EvenRows
-
 namespace ModularDatum
 variable {e : Fin (k/2+1) ≃ I} {S : Matrix I I ℂ} {T : I → ℂ}
 
@@ -58,10 +43,10 @@ theorem parameter (h : EvenEntries k e S T z) (odd : k % 2 = 1) (pos : 3 ≤ k) 
     z = T (e ⟨1, by omega⟩) ^ ((k+3)/2) := by
   rw [h.diagonal]
   change z = (z ^ 2) ^ ((k+3)/2)
-  rw [← pow_mul, mul_comm 2, pow_mul, EvenRows.square_root odd h.primitive]
+  exact (EvenRows.square_root_of_square odd h.primitive).symm
 
 section Profile
-variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
+variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
     [Fintype (SimpleClass C)] {r : RibbonStructure C}
 
 theorem profile_link (P : Profile r k z) (odd : k % 2 = 1) (i j : J) :

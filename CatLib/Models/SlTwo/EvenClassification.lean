@@ -11,7 +11,7 @@ public import CatLib.FusionCategory.Grothendieck.ConjugateRealization
 public import CatLib.FusionCategory.BraidedResize
 public import CatLib.TensorCategory.Functor.Equivalence.Properties
 public import CatLib.NumberTheory.PrimitiveAutomorphism
-import CatLib.Modular.PositiveTwist
+public import CatLib.Modular.TwistTransport
 import CatLib.FusionCategory.Frobenius.ModularPullback
 
 /-! # All forms of the odd-level adjoint SU(2) categories
@@ -30,6 +30,19 @@ open CategoryTheory MonoidalCategory Tadpole FusionCenter Transitive SU2
 set_option maxHeartbeats 180000
 set_option synthInstance.maxSize 4096
 set_option backward.isDefEq.respectTransparency false
+
+/-- A twist-preserving linear tensor equivalence identifies all simple
+twist scalars in the intrinsic numbering. -/
+theorem even_label_twist {ℓ : ℕ} {C D : Type*} [Category* C] [Category* D]
+    [FusionCategory ℂ C] [FusionCategory ℂ D] [BraidedCategory C] [BraidedCategory D]
+    (odd : ℓ % 2 = 1) (e : Fin (ℓ/2+1) ≃ SimpleClass C) (f : Fin (ℓ/2+1) ≃ SimpleClass D)
+    (h : categoryTable ℂ e = evenTable ℓ) (g : categoryTable ℂ f = evenTable ℓ)
+    (E : C ≌ D) [E.functor.Monoidal] [E.functor.Additive] [E.functor.Linear ℂ]
+    (r : RibbonStructure C) (s : RibbonStructure D)
+    (w : TensorCategory.PreservesTwist E.functor r.θ s.θ) (i : Fin (ℓ/2+1)) :
+    twistScalar ℂ r (e i) = twistScalar ℂ s (f i) := by
+  rw [← even_label_map odd e f h g E i]
+  exact (twistScalar_map_equivalence r s E w (e i)).symm
 
 abbrev evenBraidParameter {ℓ : ℕ} (odd : ℓ % 2 = 1) (pos : 3 ≤ ℓ)
     (P : FusionTable.BraidedRealization.{1,0,0} ℂ (evenTable_laws ℓ)) : ℂ :=
@@ -159,11 +172,8 @@ theorem even_scalar_data (r : RibbonStructure C) :
     exact Frobenius.dimension_pullback_of_iso ℂ E P.ribbon
       (even_label_iso odd e P.labels h P.table_eq E i).some
   rw [← evenModel_twist σ i]
-  symm
-  apply twistScalar_of_iso P.ribbon _ (even_label_iso odd e P.labels h P.table_eq E i).some.symm
-  rw [← r.map_of_unique_pivot P.ribbon E.functor,← twistScalar_smul_id ℂ r,
-    E.functor.map_smul]
-  exact congrArg (twistScalar ℂ r (e i) • ·) (E.functor.map_id (e i).rep)
+  exact even_label_twist odd e P.labels h P.table_eq E r P.ribbon
+    (r.map_of_unique_pivot P.ribbon E.functor) i
 
 /-- A single Galois automorphism gives every twist, in integral-spin order. -/
 theorem even_twists (r : RibbonStructure C) :

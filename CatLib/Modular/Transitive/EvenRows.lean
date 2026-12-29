@@ -6,7 +6,6 @@ Created: 2026-12-19 12:33:03 +08:00
 module
 
 public import CatLib.Modular.Transitive.EvenPerron
-public import CatLib.NumberTheory.ReciprocalPair
 
 /-! # Normalized even SU(2) rows and the weight-two test -/
 
@@ -21,8 +20,6 @@ local notation "Iₖ" => Fin (k / 2 + 1)
 set_option backward.isDefEq.respectTransparency false
 namespace EvenRows
 
-def bracket (q : ℂ) (n : ℕ) : ℂ := (q^n - (q^n)⁻¹) / (q - q⁻¹)
-
 theorem normalized (prim : IsPrimitiveRoot (q^2) (k+2)) (i j : Iₖ) :
     bracket q ((2*i.val+1)*(2*j.val+1)) / bracket q (2*i.val+1) =
       bracket (q^(2*i.val+1)) (2*j.val+1) := by
@@ -33,25 +30,6 @@ theorem normalized (prim : IsPrimitiveRoot (q^2) (k+2)) (i j : Iₖ) :
     rw [sq]
     exact (congrArg (q * ·) (sub_eq_zero.mp e)).trans (mul_inv_cancel₀ nq)
   rw [bracket,bracket,bracket,pow_mul,div_div_div_cancel_right₀ nz]
-
-theorem row_three (prim : IsPrimitiveRoot (q^2) (k+2)) {n : ℕ} (pos : 0 < n) (lt : n < k+2) :
-    bracket (q^n) 3 = 1 + (q^2)^n + ((q^2)^n)⁻¹ := by
-  have nq : q ≠ 0 := fun z => prim.ne_zero (by omega) (by rw [z];simp)
-  have nz : q^n - (q^n)⁻¹ ≠ 0 := by
-    intro e
-    apply Nat.not_dvd_of_pos_of_lt pos lt
-    apply prim.dvd_of_pow_eq_one
-    rw [← pow_mul,mul_comm,pow_mul,sq]
-    exact (congrArg (q^n * ·) (sub_eq_zero.mp e)).trans (mul_inv_cancel₀ (pow_ne_zero n nq))
-  rw [bracket,div_eq_iff nz,← pow_mul q 2 n,mul_comm 2 n,pow_mul q n 2]
-  generalize hx : q^n = x
-  have a : x ≠ 0 := hx ▸ pow_ne_zero n nq
-  field_simp
-  ring
-
-theorem trace_iff {x y : ℂ} (a : x ≠ 0) (b : y ≠ 0) :
-    1 + x + x⁻¹ = 1 + y + y⁻¹ ↔ x = y ∨ x = y⁻¹ := by
-  rw [add_assoc,add_assoc,add_right_inj,add_inv_eq_add_inv_iff a b]
 
 theorem test (prim : IsPrimitiveRoot (q^2) (k+2)) {n : ℕ} (pos : 0 < n) (lt : n < k+2)
     (σ : ℂ ≃ₐ[ℚ] ℂ) (eq : σ (bracket q 3) = bracket (q^n) 3) : n.Coprime (k+2) := by

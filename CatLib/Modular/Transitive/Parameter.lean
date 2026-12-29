@@ -18,17 +18,14 @@ set_option backward.defeqAttrib.useBackward true
 set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1300000
 open Tadpole ClosedSimpleClasses
-variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
-    {r : RibbonStructure C}
-local notation "Sub" => ClosedSimpleClasses ℂ C
-
 variable {k : ℕ}
 open Polynomial
 set_option backward.isDefEq.respectTransparency false
 
 /-- The parameter uses the inverse of the primitive root exp(2πi/(k+2)).
 Its square determines the twist on weight two. -/
-structure Profile (r : RibbonStructure C) (k : ℕ) (z : ℂ) where
+structure Profile {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
+    (r : RibbonStructure C) (k : ℕ) (z : ℂ) where
   label : Fin (k/2+1) ≃ SimpleClass C
   unit : label 0 = fusionUnitClass ℂ
   table : categoryTable ℂ label = evenTable k
@@ -38,6 +35,24 @@ structure Profile (r : RibbonStructure C) (k : ℕ) (z : ℂ) where
   spin : ∀ i, twistScalar ℂ r (label i) = σ (twist k (evenWeight k i))
 
 variable {z w : ℂ}
+
+namespace Profile
+variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
+    {r : RibbonStructure C} (P : Profile r k z)
+include P
+
+theorem primitive : IsPrimitiveRoot z (k+2) := by
+  rw [← P.phase_eq]
+  exact (phase_primitive k).map_of_injective P.σ.injective
+
+theorem twist_eq (i : Fin (k/2+1)) :
+    twistScalar ℂ r (P.label i) = (z ^ (i.val*(i.val+1)))⁻¹ := by
+  rw [P.spin,twist_evenWeight,map_inv₀,map_pow,P.phase_eq]
+
+end Profile
+
+variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C] {r : RibbonStructure C}
+local notation "Sub" => ClosedSimpleClasses ℂ C
 
 theorem EvenData.profile [Fintype (SimpleClass C)] (M : EvenData r) :
     ∃ z, Nonempty (Profile r (ribbonTwistLevel r - 2) z) := by
@@ -55,24 +70,9 @@ namespace Profile
 variable (P : Profile r k z)
 include P
 
-theorem primitive : IsPrimitiveRoot z (k+2) := by
-  rw [← P.phase_eq]
-  exact (phase_primitive k).map_of_injective P.σ.injective
-
 theorem realizes [Fintype (SimpleClass C)] (hk : 3 ≤ k) (pr : (k+2).Prime) :
     Action r ∧ Prime (⊤ : Sub) ∧ ribbonTwistLevel r = k+2 :=
   even_prime_action r hk pr P.label P.unit P.table
-
-theorem twist_eq (i : Fin (k/2+1)) :
-    twistScalar ℂ r (P.label i) = (z ^ (i.val*(i.val+1)))⁻¹ := by
-  have a : twist k (evenWeight k i) = ((phase k ^ 2) ^ (i.val*(i.val+1)))⁻¹ := by
-    rw [twist,phase,← Complex.exp_nat_mul,← Complex.exp_nat_mul,← Complex.exp_neg]
-    simp only [evenWeight,Function.Embedding.coeFn_mk]
-    push_cast
-    congr 1
-    rw [← div_div]
-    ring
-  rw [P.spin,a,map_inv₀,map_pow,P.phase_eq]
 
 def alcove (odd : k % 2 = 1) : Alcove ℂ (k/2) C :=
   Alcove.ofTable odd P.label P.table
@@ -87,11 +87,7 @@ theorem dim_eq (e : z = w) (i : Fin (k/2+1)) :
   rw [map_pow,map_pow] at q
   rw [P.dim,Q.dim,phase_qdim]
   simp only [map_div₀,map_sub,map_pow,map_inv₀]
-  rcases sq_eq_sq_iff_eq_or_eq_neg.mp q with a|a
-  · rw [a]
-  rw [a,Odd.neg_pow (show Odd (2*i.val+1) from ⟨i.val,rfl⟩),inv_neg,inv_neg,
-    neg_sub_neg,neg_sub_neg]
-  exact (neg_div_neg_eq _ _).symm.trans (by rw [neg_sub,neg_sub])
+  exact EvenRows.bracket_eq_of_sq_eq_sq q (show Odd (2*i.val+1) from ⟨_,rfl⟩)
 
 theorem equivalent_of_odd (hk : 3 ≤ k) (odd : k % 2 = 1) (e : z = w) :
     ∃ E : LinearBraidedEquivalence ℂ C D,

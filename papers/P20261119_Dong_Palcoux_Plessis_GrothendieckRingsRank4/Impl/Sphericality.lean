@@ -5,12 +5,7 @@ Created: 2026-12-16 17:24:03 +08:00
 -/
 module
 
-public import CatLib.TensorCategory.Basic
-
-public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.CubicSphericality
-public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.QuadraticDescent
-public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.QuarticDescent
-public import CatLib.Classification.RankFour.DimensionFieldDegrees
+public import CatLib.Classification.RankFour.Sphericality
 
 /-! # Sphericality of rank-four complex fusion categories -/
 
@@ -20,18 +15,11 @@ open CategoryTheory CatLib CatLib.RankFour CatLib.SelfDualSphericalization
 
 /-- Every complex fusion category of rank four admits a spherical structure
 (the sphericality assertion of Theorem 3.1 in v2, Theorem 12.3 in v1).
-In the self-dual case a counterexample would have a quadratic, cubic, or
-quartic Perron field. -/
+The proof uses the canonical Galois action of the center of the
+spherical cover and has no dependence on the Table 1 census. -/
 theorem spherical_of_rank_four {C : Type*} [Category* C] [FusionCategory ℂ C]
     [Fintype (SimpleClass C)] (rank : Fintype.card (SimpleClass C)=4) :
     AdmitsSphericalStructure C := by
-  classical
-  by_cases sd : SelfDualSimples C
-  · by_contra ns
-    rcases (dimensionField_degrees sd rank ns).1 with two | three | four
-    · exact ns (spherical_of_quadratic_perron rank two)
-    · exact ns (spherical_of_cubic rank three)
-    · exact ns (spherical_of_quartic rank four)
-  · exact spherical_of_not_selfDualSimples rank sd
+  exact CatLib.RankFour.spherical_of_rank_four (by simpa only [Nat.card_eq_fintype_card] using rank)
 
 end Papers.Rank4

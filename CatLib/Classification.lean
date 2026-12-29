@@ -54,5 +54,17 @@ public import CatLib.Classification.RankFour.FibonacciTimesC2Choices
 public import CatLib.Classification.RankFour.FibonacciSquareRepresentatives
 public import CatLib.Classification.RankFour.FibonacciSquareBraidings
 public import CatLib.Classification.RankFive.Modular.AdjointBraidings
+public import CatLib.Classification.Modular.Categorifications
+public import CatLib.Classification.Modular.BraidedCounts
+public import CatLib.Classification.Modular.MatrixBijection
+public import CatLib.Classification.Modular.MatrixRecognition
+public import CatLib.Classification.Modular.PositiveFiber
+public import CatLib.Classification.Modular.UnmarkedData
+public import CatLib.Classification.RankFour.Modular.VacuumShift
+public import CatLib.Classification.RankThree.RepS3
+public import CatLib.Classification.RankThree.EvenE6.Classes
+public import CatLib.Classification.RankThree.EvenE6.NoBraiding
+public import CatLib.Classification.Modular.DataClasses
+public import CatLib.Classification.SmallRankCounts
 
 /-! # Classification theorems by rank -/

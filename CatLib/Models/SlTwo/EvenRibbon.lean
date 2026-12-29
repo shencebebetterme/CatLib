@@ -79,7 +79,7 @@ end Braided
 
 /-- The usual transitive-category formulas apply at every odd level,
 including those for which the conductor is composite. -/
-theorem even_profile {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
+theorem even_profile {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
     (odd : ℓ % 2 = 1) (pos : 3 ≤ ℓ) (e : Fin (ℓ/2+1) ≃ SimpleClass C)
     (h : categoryTable ℂ e = evenTable ℓ) (r : RibbonStructure C) :
     ∃ z : ℂ, ∃ P : Profile r ℓ z, P.label = e := by

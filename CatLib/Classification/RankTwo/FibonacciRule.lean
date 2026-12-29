@@ -134,16 +134,22 @@ end Fibonacci
 namespace RankTwo
 variable {C : Type*} [Category* C] [FusionCategory ℂ C]
 
+/-- The unit and the generator provide the intrinsic rank-two numbering. -/
+def Presentation.numbering [Fintype (SimpleClass C)] (P : Presentation ℂ C) :
+    Fin 2 ≃ SimpleClass C where
+  toFun := ![fusionUnitClass ℂ,P.x]
+  invFun := fun i => if i = P.x then 1 else 0
+  left_inv := by intro i; fin_cases i <;> simp [P.ne_unit.symm]
+  right_inv := by intro i; rcases P.labels i with h|h <;> simp [h,P.ne_unit.symm]
+
+theorem Presentation.numbering_table [Fintype (SimpleClass C)] (P : Presentation ℂ C) :
+    categoryTable ℂ P.numbering = table P.n :=
+  (category_table_normal_form ℂ P.numbering rfl).trans (congrArg table P.nonunit_multiplicity)
+
 /-- Read the Fibonacci fusion table from a based rank-two presentation. -/
 def Presentation.fibonacciNumbering [Fintype (SimpleClass C)]
-    (P : Presentation ℂ C) (o : P.n = 1) : Fibonacci.Numbering C := by
-  let e : Fin 2 ≃ SimpleClass C :=
-    { toFun := ![fusionUnitClass ℂ,P.x]
-      invFun := fun i => if i = P.x then 1 else 0
-      left_inv := by intro i; fin_cases i <;> simp [P.ne_unit.symm]
-      right_inv := by intro i; rcases P.labels i with h|h <;> simp [h,P.ne_unit.symm] }
-  exact .ofTable e ((category_table_normal_form ℂ e rfl).trans
-    (congrArg table (P.nonunit_multiplicity.trans o)))
+    (P : Presentation ℂ C) (o : P.n = 1) : Fibonacci.Numbering C :=
+  .ofTable P.numbering (P.numbering_table.trans (congrArg table o))
 
 theorem nonpointed_iff_fibonacci (hr : Nat.card (SimpleClass C) = 2) :
     ¬ IsPointedTensorCategory (C := C) ↔ Nonempty (Fibonacci.Numbering C) := by

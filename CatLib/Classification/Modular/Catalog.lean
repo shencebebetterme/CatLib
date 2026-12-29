@@ -5,6 +5,7 @@ Created: 2026-12-27 18:52:38 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grothendieck.Entry
 public import CatLib.Classification.Modular.Signatures
 public import CatLib.Models.SlTwo.Catalog
 public import CatLib.Models.RankTwo.Tables
@@ -21,18 +22,6 @@ the numerical calculations and those tables.
 -/
 
 namespace CatLib
-
-/-- A numbered fusion table together with the unit, dual and ring laws. -/
-structure FusionTable.Entry where
-  rank : ℕ
-  table : FusionTable rank
-  unit : Fin rank
-  dual : Fin rank → Fin rank
-  laws : table.Laws unit dual
-
-def FusionTable.Entry.ofLaws {n : ℕ} {t : FusionTable n} {u d} (h : t.Laws u d) :
-    FusionTable.Entry :=
-  ⟨n, t, u, d, h⟩
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Standard fusion rules in rank two through five. The numbers on

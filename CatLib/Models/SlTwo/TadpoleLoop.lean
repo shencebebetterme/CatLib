@@ -100,6 +100,11 @@ private theorem ratios :
   obtain ⟨p,q⟩ := forwardRatio_rec U.a (U.row A.loop_eq)
   exact ⟨_,forwardRatio_ne_zero U.a,p,q,forwardRatio_last U.a⟩
 
+/-- The one-vertex tadpole is the tensor unit, with loop one. -/
+theorem loop_rank_one (B : Alcove k 0 C) : B.loop = 1 := by
+  obtain ⟨_,_,p,_,q⟩ := B.ratios
+  exact p.symm.trans q
+
 theorem loop_sq (h : 0 < r) : A.loop ^ 2 ≠ 1 := by
   obtain ⟨x,nz,p,q,_⟩ := A.ratios
   exact loop_sq_ne_one h x nz p q

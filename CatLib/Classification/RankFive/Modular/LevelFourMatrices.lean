@@ -121,26 +121,32 @@ private theorem signed_bracket_eq {s z : ℂ} (hs : s ^ 2 = 1) (hz : z ≠ 0) :
   rw [hs,one_mul,pow_one,div_eq_iff (pow_ne_zero _ hz),mul_pow,
     show s ^ 3 = s from by rw [pow_succ,hs,one_mul]]
   ring
-theorem LevelFourEntries.of_table {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
-    (r : RibbonStructure C) (f : I ≃ SimpleClass C)
-    (tab : categoryTable ℂ (e.trans f) = table 4)
-    (hs : ∀ i j, r.sMatrix ℂ (f i) (f j) = S i j)
-    (ht : ∀ i, twistScalar ℂ r (f i) = (T i)⁻¹) :
-    LevelFourEntries e S T := by
+
+/-- Three entries determine both coordinates in a fixed numbering.
+The dimension of the first spinor distinguishes the two signs in the
+bracket recovered from the twists. -/
+theorem LevelFourEntries.coordinates {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
+    (r : RibbonStructure C) (p : Weight 4 ≃ SimpleClass C)
+    (tab : categoryTable ℂ p = table 4)
+    (hs : r.sMatrix ℂ (p 0) (p 1) = S (e 0) (e 1))
+    (ht₁ : twistScalar ℂ r (p 1) = (T (e 1))⁻¹)
+    (ht₂ : twistScalar ℂ r (p 2) = (T (e 2))⁻¹) :
+    spinSign e S T = ribbonSign p tab r ∧
+      spinSign e S T * spinParameter e T = bracket p tab := by
   let z := bracket _ tab
   let s := ribbonSign _ tab r
   have sq : s ^ 2 = 1 := ribbonSign_sq _ tab r
   have hz : IsPrimitiveRoot z 24 := bracket_primitive _ tab
-  have t (i : Fin 5) : (T (e i))⁻¹ = twistVector z s i :=
-    (ht _).symm.trans (twistVector_eq _ tab r i)
-  have p : spinParameter e T = s * z := by
-    rw [spinParameter,t,t,signed_bracket_eq sq (hz.ne_zero (by decide))]
+  have a₁ := ht₁.symm.trans (twistVector_eq p tab r 1)
+  have a₂ := ht₂.symm.trans (twistVector_eq p tab r 2)
+  have q : spinParameter e T = s * z := by
+    rw [spinParameter,a₁,a₂,signed_bracket_eq sq (hz.ne_zero (by decide))]
   have l : Bracket.loop (s * z) = loop _ tab := by
     rw [loop_bracket]
     change Bracket.loop (s * z) = Bracket.loop z
     rcases sq_eq_one_iff.mp sq with a|a <;> simp [a,Bracket.loop]
   have a : S (e 0) (e 1) = -(s * loop _ tab) := by
-    have hu : f (e 0) = fusionUnitClass ℂ := ((table_laws 4).simple_labels ℂ _ tab).1
+    have hu : p 0 = fusionUnitClass ℂ := ((table_laws 4).simple_labels ℂ _ tab).1
     rw [← hs,hu,sMatrix_vacuum_over]
     exact ribbon_dimensions _ tab r 1
   have b : spinSign e S T = s := by
@@ -149,12 +155,23 @@ theorem LevelFourEntries.of_table {C : Type*} [Category* C] [BraidedFusionCatego
       have h₃ := loop_sq _ tab
       rw [h] at h₃
       norm_num at h₃
-    rw [spinSign,p,l,a,neg_neg,mul_div_cancel_right₀ _ nz]
+    rw [spinSign,q,l,a,neg_neg,mul_div_cancel_right₀ _ nz]
+  exact ⟨b,by rw [b,q,← mul_assoc,← pow_two,sq,one_mul]⟩
+
+theorem LevelFourEntries.of_table {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
+    (r : RibbonStructure C) (f : I ≃ SimpleClass C)
+    (tab : categoryTable ℂ (e.trans f) = table 4)
+    (hs : ∀ i j, r.sMatrix ℂ (f i) (f j) = S i j)
+    (ht : ∀ i, twistScalar ℂ r (f i) = (T i)⁻¹) :
+    LevelFourEntries e S T := by
+  obtain ⟨a,b⟩ := LevelFourEntries.coordinates (e := e) (S := S) (T := T)
+    r _ tab (hs _ _) (ht _) (ht _)
   unfold LevelFourEntries
   dsimp only
-  rw [b,show s * spinParameter e T = z by rw [p,← mul_assoc,← pow_two,sq,one_mul]]
-  exact ⟨hz,sq,BalancedEntries.of_table r f tab
+  rw [b,a]
+  exact ⟨bracket_primitive _ tab,ribbonSign_sq _ tab r,BalancedEntries.of_table r f tab
     (dimensionVector_eq _ tab r) (twistVector_eq _ tab r) hs ht⟩
+
 variable [Fintype I] [DecidableEq I]
 
 theorem LevelFourEntries.realizes (h : LevelFourEntries e S T) :
@@ -181,4 +198,25 @@ theorem jointRealizable_levelFour_iff :
   exact LevelFourEntries.of_table r f ((matrixMultiplicity_iff_table r hm f hu hs e _).mp hN) hs ht
 
 end ModularDatum
+
+/-- In standard level-four order the entries S₀₁ and the twists at
+weights one and two suffice to lift the prescribed numbering. -/
+theorem SlTwo.LevelFour.ribbon_of_three_entries
+    {C D : Type*} [Category* C] [Category* D] [BraidedFusionCategory ℂ C]
+    [BraidedFusionCategory ℂ D] (p : Weight 4 ≃ SimpleClass C)
+    (hp : categoryTable ℂ p = table 4) (q : Weight 4 ≃ SimpleClass D)
+    (hq : categoryTable ℂ q = table 4) (r : RibbonStructure C) (s : RibbonStructure D)
+    (a : r.sMatrix ℂ (p 0) (p 1) = s.sMatrix ℂ (q 0) (q 1))
+    (t₁ : twistScalar ℂ r (p 1) = twistScalar ℂ s (q 1))
+    (t₂ : twistScalar ℂ r (p 2) = twistScalar ℂ s (q 2)) :
+    ∃ E : LinearBraidedEquivalence ℂ C D,
+      (∀ i, Nonempty (E.equiv.functor.obj (p i).rep ≅ (q i).rep)) ∧
+      TensorCategory.PreservesTwist E.equiv.functor r.θ s.θ := by
+  let T (i : SimpleClass C) := (twistScalar ℂ r i)⁻¹
+  have src := ModularDatum.LevelFourEntries.coordinates (e := p) (S := r.sMatrix ℂ)
+    (T := T) r p hp rfl (inv_inv _).symm (inv_inv _).symm
+  have tgt := ModularDatum.LevelFourEntries.coordinates (e := p) (S := r.sMatrix ℂ)
+    (T := T) s q hq a.symm (t₁.symm.trans (inv_inv _).symm) (t₂.symm.trans (inv_inv _).symm)
+  exact ribbon_of_matched p hp q hq r s (src.2.symm.trans tgt.2) (src.1.symm.trans tgt.1)
+
 end CatLib

@@ -6,6 +6,9 @@ Created: 2026-12-21 13:20:47 +08:00
 module
 
 public import CatLib.CategoryTheory.Monoidal.Bimonad.BraidedComparison
+import Mathlib.CategoryTheory.CommSq
+public import CatLib.CategoryTheory.Monoidal.Braid.PreservesCrossing
+public import CatLib.CategoryTheory.Monoidal.BraidingPullback
 public import CatLib.TensorCategory.BraidedAutoequivalence
 public import CatLib.CategoryTheory.Linear.BraidedGenerators
 
@@ -14,38 +17,67 @@ public import CatLib.CategoryTheory.Linear.BraidedGenerators
 @[expose] public section
 noncomputable section
 namespace CatLib.BraidingTransport
-open CategoryTheory MonoidalCategory MonoidalOpposite
+open CategoryTheory MonoidalCategory MonoidalOpposite Functor.LaxMonoidal
 set_option backward.isDefEq.respectTransparency false
 variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
 
-private theorem pull_eq [b : BraidedCategory C] [BraidedCategory D]
-    (F : C ⥤ D) [F.Full] [F.Faithful] [F.Braided] :
-    BraidedCategory.ofFullyFaithful F = b := by
-  suffices h : (BraidedCategory.ofFullyFaithful F).braiding = b.braiding by
-    generalize BraidedCategory.ofFullyFaithful F = a at *
-    cases a
-    cases b
-    congr
-  funext X Y
-  apply Iso.ext
-  apply F.map_injective
-  simp +instances [BraidedCategory.ofFullyFaithful,BraidedCategory.ofFaithful,Functor.map_braiding]
-
 /-- Restriction along a strong monoidal equivalence, with no quotient by autoequivalences. -/
 def along (e : C ≌ D) [e.functor.Monoidal] : BraidedCategory D ≃ BraidedCategory C where
-  toFun b := letI := b; BraidedCategory.ofFullyFaithful e.functor
+  toFun := pullBraiding e.functor
   invFun b := letI := b; Bimonad.transported e
   left_inv b := by
     let := b
     let := BraidedCategory.ofFullyFaithful e.functor
     let : e.functor.Braided := TensorGenerators.pullBraided e.functor
     let := inverseBraided e
-    exact pull_eq e.inverse
+    exact pullBraiding_of_braided e.inverse
   right_inv b := by
     let := b
     let := Bimonad.transported e
     let := Bimonad.forward_braided e
-    exact pull_eq e.functor
+    exact pullBraiding_of_braided e.functor
+
+/-- Test a specific tensorator, even when the underlying functor admits
+other strong monoidal structures. -/
+theorem along_eq_iff (e : C ≌ D) [m : e.functor.Monoidal] (b : BraidedCategory C)
+    (d : BraidedCategory D) :
+    along e d = b ↔ ∀ X Y, @PreservesCrossing C D _ _ _ _ b d e.functor m X Y := by
+  constructor
+  · rintro rfl
+    let := d
+    let := along e d
+    let : e.functor.Braided := TensorGenerators.pullBraided e.functor
+    exact Functor.LaxBraided.braided (F := e.functor)
+  · intro p
+    let := b
+    let := d
+    let : e.functor.Braided := { m with braided := p }
+    exact pullBraiding_of_braided e.functor
+
+/-- Regard a fixed linear tensor equivalence as braided for the pulled back
+structure, with its original action on objects, morphisms and tensors. -/
+def linear (k : Type*) [CommSemiring k] [Preadditive C] [Linear k C]
+    [Preadditive D] [Linear k D] (e : C ≌ D) [e.functor.Monoidal]
+    [e.functor.Additive] [e.functor.Linear k] (d : BraidedCategory D) :
+    letI := d
+    letI := along e d
+    LinearBraidedEquivalence k C D := by
+  let := d
+  let := along e d
+  exact { equiv := e, braided := TensorGenerators.pullBraided e.functor }
+
+/-- Reversing the braiding commutes with restriction along a tensor equivalence. -/
+theorem along_reverseBraiding (e : C ≌ D) [e.functor.Monoidal] (d : BraidedCategory D) :
+    along e (@reverseBraiding D _ _ d) = @reverseBraiding C _ _ (along e d) := by
+  let := d
+  let := along e d
+  let : e.functor.Braided := TensorGenerators.pullBraided e.functor
+  apply (along_eq_iff _ _ _).mpr
+  intro X Y
+  have sq : CommSq (μ e.functor Y X) (β_ (e.functor.obj Y) (e.functor.obj X)).hom
+      (e.functor.mapIso (β_ Y X)).hom (μ e.functor X Y) :=
+    ⟨Functor.LaxBraided.braided (F := e.functor) Y X⟩
+  exact sq.vert_inv.w
 
 /-- Reversing tensor order reverses the arguments of the crossing. -/
 def reverse (C : Type*) [Category* C] [MonoidalCategory C] :

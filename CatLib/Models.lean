@@ -70,5 +70,7 @@ public import CatLib.Models.Ising.Braidings
 public import CatLib.Models.SlTwo.EvenEtale
 public import CatLib.Models.Fibonacci.MixedProduct
 public import CatLib.Models.RankFour.FibonacciProductEquivalence
+public import CatLib.Models.SlTwo.VacuumShift
+public import CatLib.Models.SlTwo.EvenFibers
 
 /-! # Concrete tensor categories and low-rank fusion rules -/

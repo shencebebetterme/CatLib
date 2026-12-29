@@ -8,7 +8,6 @@ module
 public import CatLib.FusionCategory.Transitive.Perron
 public import CatLib.Modular.Transitive.AlcovePhase
 public import CatLib.FusionCategory.Grothendieck.TableDimension
-public import CatLib.NumberTheory.CyclotomicProjection
 
 /-! # Transitivity from the unlabelled even fusion ring at a prime -/
 
@@ -21,27 +20,12 @@ set_option maxHeartbeats 900000
 variable {k p : ℕ} {C : Type*} [Category* C] [FusionCategory ℂ C]
 set_option backward.isDefEq.respectTransparency false
 
-theorem phase_primitive (k : ℕ) : IsPrimitiveRoot (phase k ^ 2) (k+2) := by
-  have b : phase k ^ 2 = (Complex.exp (2*Real.pi*Complex.I/(k+2:ℕ)))⁻¹ := by
-    rw [phase,← Complex.exp_nat_mul,← Complex.exp_neg]
-    push_cast
-    congr 1
-    ring
-  rw [b]
-  exact (Complex.isPrimitiveRoot_exp _ (by omega)).inv
-
 theorem phase_three (hk : 3 ≤ k) :
     (qdim k (evenWeight k ⟨1,by omega⟩) : ℂ) = 1 + (phase k)^2 + ((phase k)^2)⁻¹ := by
-  have n : phase k ≠ 0 := Complex.exp_ne_zero _
-  have z : phase k - (phase k)⁻¹ ≠ 0 := by
-    intro eq
-    have t : phase k ^ 2 = 1 := by
-      rw [sq]; exact (congrArg (phase k * ·) (sub_eq_zero.mp eq)).trans (mul_inv_cancel₀ n)
-    exact (phase_primitive k).ne_one (by omega) t
-  rw [phase_qdim,div_eq_iff z]
-  change phase k ^ 3 - (phase k ^ 3)⁻¹ = _
-  field_simp
-  ring
+  rw [phase_qdim]
+  have t := EvenRows.row_three (phase_primitive k) (n := 1) (by omega) (by omega)
+  rw [pow_one,pow_one] at t
+  exact t
 
 private theorem inj_cos {x : ℂ} (h : IsPrimitiveRoot x (k+2)) (hk : k % 2 = 1)
     (i j : Fin (k/2+1))
@@ -50,13 +34,9 @@ private theorem inj_cos {x : ℂ} (h : IsPrimitiveRoot x (k+2)) (hk : k % 2 = 1)
   have nx := h.ne_zero (by omega)
   have a := pow_ne_zero (i.val+1) nx
   have b := pow_ne_zero (j.val+1) nx
-  have f : (x^(i.val+1) - x^(j.val+1)) * (x^(i.val+1) * x^(j.val+1) - 1) = 0 := by
-    field_simp at e
-    linear_combination e
-  rcases mul_eq_zero.mp f with q|q
-  · exact Fin.ext (Nat.succ.inj (h.pow_inj (by omega) (by omega) (sub_eq_zero.mp q)))
-  rw [← pow_add] at q
-  have l := h.dvd_of_pow_eq_one _ (sub_eq_zero.mp q)
+  rcases (EvenRows.trace_iff a b).mp e with q|q
+  · exact Fin.ext (Nat.succ.inj (h.pow_inj (by omega) (by omega) q))
+  have l := h.dvd_of_pow_eq_one (i.val+1+(j.val+1)) (by rw [pow_add,q,inv_mul_cancel₀ b])
   exact (Nat.not_dvd_of_pos_of_lt (by omega) (by omega) l).elim
 
 theorem even_independent (hk : 3 ≤ k) (pr : (k+2).Prime)

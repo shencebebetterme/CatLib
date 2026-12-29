@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Fibonacci.PointedFactors
 public import CatLib.FusionCategory.Deligne.FactorRecognition
+import CatLib.Classification.RankTwo.FibonacciBraided
 
 /-! # Rigidity of the two factors of the Fibonacci times order-two rule
 
@@ -63,5 +64,15 @@ theorem ribbon_factor {r : RibbonStructure C} {s : RibbonStructure D}
     (P.factor_iso Q E.equiv a) _ s (fun X => ?_)
   rw [Functor.comp_map,r.map_pullback,w]
   rfl
+
+include P in
+/-- The intrinsic Fibonacci factor rules out a braided equivalence with
+the reverse, independently of the braiding or twist on the pointed factor. -/
+theorem not_braided_reverse :
+    ¬ @TensorCategory.IsBraidedEquivalent ℂ _ C _ _ _ _ C _ _ _ _ _ (reverseBraiding C) := by
+  let := Fintype.ofEquiv _ P.index
+  intro t
+  apply Fibonacci.not_braided_reverse P.fibonacci.rank P.fibonacci.nonpointed
+  exact @PointedFactors.braided_factor C C _ _ _ _ P P _ (reverseBraiding C) t 1
 
 end CatLib.Fibonacci.PointedFactors

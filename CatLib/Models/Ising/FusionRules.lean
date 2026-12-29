@@ -6,11 +6,8 @@ Created: 2026-12-30 00:30:02 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.DimensionFour
-public import CatLib.FusionCategory.Grothendieck.EquivalentTables
-public import CatLib.FusionCategory.Grothendieck.TableRealization
+public import CatLib.FusionCategory.Grothendieck.MarkedTable
 public import CatLib.Models.TambaraYamagami.Catalog
-public import CatLib.TensorCategory.CategorificationClasses
-public import CatLib.TensorCategory.Functor.Equivalence.Laws
 
 /-! # Recognizing the Ising fusion ring
 
@@ -36,10 +33,8 @@ abbrev Marking (C : Type*) [Category* C] [FusionCategory ℂ C] :=
 variable {C D : Type*} [Category* C] [FusionCategory ℂ C] [Category* D] [FusionCategory ℂ D]
 
 /-- Read the multiplication table in the given marking. -/
-theorem Marking.table (Q : Marking C) : categoryTable ℂ Q.indices = RankThree.table .ising := by
-  let := SimpleClass.fintype ℂ C
-  let X : FusionTable.Realization ℂ (RankThree.table_laws .ising) := ⟨C,Q⟩
-  exact X.categoryTable_indices
+theorem Marking.table (Q : Marking C) : categoryTable ℂ Q.indices = RankThree.table .ising :=
+  (RankThree.table_laws .ising).marking_table Q
 
 /-- Recover the order-two Tambara–Yamagami labelling for the same simples. -/
 theorem Marking.tambaraYamagami (Q : Marking C) (a b c : TambaraYamagami.Label (ZMod 2)) :
@@ -68,67 +63,39 @@ theorem marking_iff :
   · rintro ⟨dim,np⟩
     exact FusionGrading.isingBasedRing_of_four_nonpointed dim np
 
-private theorem fixed_labels (a b c : Fin 3)
-    (u : RankThree.table .ising a a a = 1)
-    (s : RankThree.table .ising b b c = 1)
-    (f : RankThree.table .ising c c c = 0) :
-    a = 0 ∧ b = 1 ∧ c = 2 := by
-  revert a b c
+/-- The multiplication table admits no nonidentity relabelling. -/
+theorem trivial_automorphisms : (RankThree.table .ising).HasTrivialAutomorphisms := by
   decide +kernel
 
-/-- The ring has no nontrivial permutation preserving the structure constants. -/
 theorem numbering_unique {e f : Fin 3 ≃ SimpleClass C}
     (he : categoryTable ℂ e = RankThree.table .ising)
-    (hf : categoryTable ℂ f = RankThree.table .ising) : e = f := by
-  let p := e.trans f.symm
-  have mul (i j k : Fin 3) : RankThree.table .ising (p i) (p j) (p k) =
-      RankThree.table .ising i j k := by
-    calc
-      _ = categoryTable ℂ f (p i) (p j) (p k) := by rw [hf]
-      _ = categoryTable ℂ e i j k := by simp [categoryTable,p]
-      _ = _ := by rw [he]
-  obtain ⟨a,b,c⟩ := fixed_labels _ _ _ ((mul 0 0 0).trans rfl)
-    ((mul 1 1 2).trans rfl) ((mul 2 2 2).trans rfl)
-  ext i
-  apply f.symm_apply_eq.mp
-  change p i = i
-  fin_cases i <;> assumption
+    (hf : categoryTable ℂ f = RankThree.table .ising) : e = f :=
+  trivial_automorphisms.numbering_unique he hf
 
 /-- The marked vacuum represents the tensor unit. -/
-theorem Marking.indices_unit (Q : Marking C) : Q.indices 0 = fusionUnitClass ℂ := by
-  let := SimpleClass.fintype ℂ C
-  obtain ⟨e,hu,he⟩ := RankThree.model_numbering Q
-  rwa [numbering_unique he Q.table] at hu
+theorem Marking.indices_unit (Q : Marking C) : Q.indices 0 = fusionUnitClass ℂ :=
+  (RankThree.table_laws .ising).marking_unit Q
 
-/-- The bijection of simple classes induced by a tensor equivalence
-respects the prescribed labellings. -/
+/-- A tensor equivalence respects the prescribed labellings. -/
 theorem Marking.map_indices (Q : Marking C) (R : Marking D)
     (E : C ≌ D) [E.functor.Additive] [E.functor.Linear ℂ] [E.functor.Monoidal] :
     Q.indices.trans (SimpleClass.equivOfEquivalence E) = R.indices :=
-  numbering_unique ((categoryTable_of_equivalence (k := ℂ) E Q.indices).trans Q.table) R.table
+  (RankThree.table_laws .ising).map_indices Q R E trivial_automorphisms
 
 /-- Transport the prescribed basis along a linear tensor equivalence. -/
 def Marking.mapAlong (Q : Marking C) (E : C ≌ D) [E.functor.Additive]
     [E.functor.Linear ℂ] [E.functor.Monoidal] : Marking D :=
-  (FusionTable.Realization.ofTable ℂ (RankThree.table_laws .ising) D _
-    ((categoryTable_of_equivalence (k := ℂ) E Q.indices).trans Q.table)).identification
+  (RankThree.table_laws .ising).mapMarking Q E
 
 /-- Every linear tensor equivalence carries the marked simples to the
 corresponding marked simples. -/
 theorem Marking.map (Q : Marking C) (R : Marking D)
     (E : C ≌ D) [E.functor.Additive] [E.functor.Linear ℂ] [E.functor.Monoidal] (i : Fin 3) :
-    Nonempty (E.functor.obj (Q.indices i).rep ≅ (R.indices i).rep) := by
-  have h := Q.map_indices R E
-  exact ⟨(SimpleClass.mapRepIso E.functor (Q.indices i)).symm ≪≫
-    eqToIso (congrArg (fun f : Fin 3 ≃ SimpleClass D => (f i).rep) h)⟩
+    Nonempty (E.functor.obj (Q.indices i).rep ≅ (R.indices i).rep) :=
+  (RankThree.table_laws .ising).map_simple Q R E trivial_automorphisms i
 
 theorem Marking.based_iff (Q : Marking C) (R : Marking D) :
-    Q.BasedEquivalent R ↔ IsTensorEquivalent ℂ C D := by
-  rw [isTensorEquivalent_iff]
-  constructor
-  · rintro ⟨E,lin,⟨mon⟩,_⟩
-    exact ⟨E,mon,Functor.additive_of_preserves_binary_products E.functor,lin⟩
-  · rintro ⟨E,mon,add,lin⟩
-    exact ⟨E,lin,⟨mon⟩,Q.map R E⟩
+    Q.BasedEquivalent R ↔ IsTensorEquivalent ℂ C D :=
+  (RankThree.table_laws .ising).based_iff Q R trivial_automorphisms
 
 end CatLib.Ising

@@ -14,17 +14,20 @@ public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.
 Jingcheng Dong, Sébastien Palcoux and Arnaud Plessis,
 [Hexagon 2611.00645v2](https://hexagonmath.org/2611.00645v2).
 
-[Basic](Impl/Basic.lean) checks the arguments and models independent of the census.
-[Full](Impl/Full.lean) includes the classification into the fifteen rings of Table 1,
-the dimension dichotomy and the sharp bounds. See the
-[proof guide](../../docs/papers/GrothendieckRings.md#proof-coverage) for the scope
-of the direct v2 argument.
+[Basic](Impl/Basic.lean) checks sphericality, the dimension dichotomy and
+pseudo-unitary realization independently of the large Table 1 census.
+[Full](Impl/Full.lean) includes the classification into fifteen based rings
+and the sharp bounds. See the
+[proof guide](../../docs/papers/GrothendieckRings.md#proof-coverage).
 -/
 
--- With the full import enabled, uncomment these checks for the main results.
+#check CatLib.RankFour.spherical_of_rank_four
+#check Papers.Rank4.rank_four_dimension_dichotomy
+#check Papers.Rank4.sphericality_and_galois_dichotomy
+#check Papers.Rank4.pseudoUnitary_realization_of_rank_four
+
+-- With the full import enabled, uncomment these checks for Table 1.
 -- open CatLib CatLib.RankFour Papers.Rank4
--- #check spherical_of_rank_four
--- #check rank_four_dimension_dichotomy
 -- #check classification_of_rank_four
 -- #check grothendieck_ring_iso_table_one
 -- #check unique_table_one_row

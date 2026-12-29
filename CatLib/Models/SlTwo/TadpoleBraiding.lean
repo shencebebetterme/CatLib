@@ -56,6 +56,11 @@ theorem bracket [p : ExactPairing A.gen A.gen] :
 /-- The oriented root of unity that detects the braiding. -/
 def braidParameter : k := (A.coefficient h) ^ 2
 
+theorem bracket_loop [ExactPairing A.gen A.gen] :
+    η_ A.gen A.gen ≫ ε_ A.gen A.gen =
+      (-(A.coefficient h ^ 2) - (A.coefficient h)⁻¹ ^ 2) • 𝟙 (𝟙_ C) :=
+  A.loop_eq.trans (congrArg (· • 𝟙 (𝟙_ C)) (A.bracket_exists h).choose_spec.2.1)
+
 theorem loop_parameter : A.loop = -A.braidParameter h - (A.braidParameter h)⁻¹ := by
   rw [braidParameter,← inv_pow]
   exact (A.bracket_exists h).choose_spec.2.1
