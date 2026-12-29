@@ -6,9 +6,6 @@ Created: 2026-12-30 03:40:38 +08:00
 module
 
 public import CatLib.Classification.RankFour.RepD10.Table
-public import CatLib.FusionCategory.Grading.PointedRadical
-public import CatLib.FusionCategory.Grading.TannakianClasses
-import CatLib.FusionCategory.Grading.TransparentStabilizer
 import CatLib.FusionCategory.Grothendieck.TableLabels
 
 /-! # The transparent pointed part of the order-ten dihedral rule
@@ -33,16 +30,8 @@ local notation "P" => invertibles k C
 
 include h
 
-theorem transparent : (P) ≤ centralizerClasses k (⊤ : ObjectProperty C) := by
-  let := SimpleClass.fintype k C
-  have ad : (⊤ : ClosedSimpleClasses k C).adjoint = ⊤ := by
-    apply eq_top_iff.mpr
-    rw [← property_le_iff,property_adjoint,property_top,perfect h]
-  have le := adjoint_le_pointed_centralizer (k := k) (C := C)
-  rw [ad] at le
-  have tr := (le_centralizer_iff ..).mp le
-  rw [centralizer,property_top] at tr
-  exact tr
+theorem transparent : (P) ≤ centralizerClasses k (⊤ : ObjectProperty C) :=
+  diagonalSupport.transparent h
 
 theorem not_nondegenerate : ¬ IsMugerNondegenerate C := by
   let := SimpleClass.fintype k C
@@ -63,13 +52,7 @@ theorem pointed_mass : (P).fpDim = 2 := by
   rw [fpDim_eq_sum,z]
   norm_num [fpDim h,dimensions]
 
-theorem pointed_tannakian [CharZero k] : (P).Tannakian := by
-  have tr : (P) ≤ (⊤ : ClosedSimpleClasses k C).centralizer := by
-    rw [centralizer,property_top]
-    exact transparent h
-  have sym : (P) ≤ (P).centralizer := tr.trans (centralizer_antitone le_top)
-  apply ((P).tannakian_iff sym).mpr
-  let := (P).symmetryOfTransparent tr
-  exact ((P).positive_of_stabilizer tr (e 2) (fun i hi => ⟨hi,fixes h i hi⟩)).isTannakian
+theorem pointed_tannakian [CharZero k] : (P).Tannakian :=
+  diagonalSupport.pointed_tannakian h (e 2) (fixes h)
 
 end CatLib.RankFour.RepD10

@@ -5,7 +5,7 @@ Created: 2026-12-30 04:34:45 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Witt.FieldRepresentatives
+public import CatLib.FusionCategory.Witt.FieldRules
 
 /-! # The super-Witt comparison in characteristic zero
 
@@ -28,6 +28,31 @@ def fieldComparison : SuperWittGroup k ≃+ SuperWittGroup ℂ :=
 @[simp] theorem fieldComparison_baseChange (x : WittGroup k) :
     fieldComparison k (baseChange k x) = baseChange ℂ (Witt.fieldComparison k x) :=
   ofWittEquiv_baseChange _ _ _
+
+/-- Restrict the comparison to a set of superized Witt classes. -/
+theorem fieldComparison_image {S : Set (WittGroup k)} {T : Set (WittGroup ℂ)}
+    (h : ∀ x, Witt.fieldComparison k x ∈ T ↔ x ∈ S) (x : SuperWittGroup k) :
+    fieldComparison k x ∈ baseChange ℂ '' T ↔ x ∈ baseChange k '' S := by
+  constructor
+  · rintro ⟨y,b,p⟩
+    obtain ⟨z,rfl⟩ := (Witt.fieldComparison k).surjective y
+    exact ⟨z,(h z).mp b,(fieldComparison k).injective
+      ((fieldComparison_baseChange k z).trans p)⟩
+  rintro ⟨z,a,rfl⟩
+  exact ⟨_,(h z).mpr a,(fieldComparison_baseChange k z).symm⟩
+
+/-- The actual super-Witt classes of a prescribed fusion rule survive the comparison. -/
+theorem fieldComparison_rule {n : ℕ} (x : SuperWittGroup k) (t : FusionTable n) :
+    (∃ Y : Witt.Model ℂ, Witt.RealizesRule t Y ∧ baseChange ℂ (Witt.classOf Y) =
+      fieldComparison k x) ↔
+      ∃ X : Witt.Model k, Witt.RealizesRule t X ∧ baseChange k (Witt.classOf X) = x := by
+  constructor
+  · rintro ⟨Y,h,e⟩
+    exact ⟨_,(Y.overField_realizes k).mpr h,(fieldComparison k).injective (by
+      rw [fieldComparison_baseChange,Witt.Model.overField_class,e])⟩
+  rintro ⟨X,h,rfl⟩
+  exact ⟨_,X.complexRepresentative_realizes.mpr h,by
+    rw [fieldComparison_baseChange,X.complexRepresentative_class]⟩
 
 theorem fieldComparison_map {H : AddSubgroup (WittGroup k)} {J : AddSubgroup (WittGroup ℂ)}
     (e : H.map (Witt.fieldComparison k).toAddMonoidHom = J) :

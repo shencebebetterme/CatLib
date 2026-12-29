@@ -5,8 +5,7 @@ Created: 2026-12-10 20:30:43 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.FusionMultiplicity.SlotBasis
-public import CatLib.FusionCategory.FusionMultiplicity.Category
+public import CatLib.FusionCategory.FusionMultiplicity.SlotVertex
 
 /-! # Trivalent vertices in a multiplicity-free tensor product
 
@@ -37,33 +36,26 @@ def vertex (a b c : I) : GradedVec.line k c ⟶ N.tensor (GradedVec.line k a) (G
 
 /-- Project `L a ⊗ L b` to the summand in degree `c`. -/
 def vertexProj (a b c : I) : N.tensor (GradedVec.line k a) (GradedVec.line k b) ⟶ GradedVec.line k c :=
-  N.slotProj k a b c ()
+  N.slotProjection k a b c ()
 
 @[simp] theorem vertex_proj (a b c : I) (h : N.allows a b c ()) :
-    N.vertex k a b c ≫ N.vertexProj k a b c = 𝟙 _ := by
-  exact (N.slot_proj k a b c ⟨(),h⟩ ⟨(),h⟩).trans (ite_eq_left rfl)
+    N.vertex k a b c ≫ N.vertexProj k a b c = 𝟙 _ :=
+  N.slotVertex_projection k a b c () h
 
 theorem vertex_proj_off (a b c d : I) (h : c ≠ d) :
     N.vertex k a b c ≫ N.vertexProj k a b d = 0 := by
   apply from_line_ext
   exact @Subsingleton.elim _ (GradedVec.line_off k h.symm) _ _
 
-theorem vertex_ne_zero (a b c : I) (h : N.allows a b c ()) : N.vertex k a b c ≠ 0 := by
-  intro hz
-  have he := N.vertex_proj k a b c h
-  rw [hz, Limits.zero_comp] at he
-  exact id_nonzero _ he.symm
+theorem vertex_ne_zero (a b c : I) (h : N.allows a b c ()) : N.vertex k a b c ≠ 0 :=
+  N.slotVertex_ne_zero k a b c () h
 
-theorem vertex_eq_zero (a b c : I) (h : ¬N.allows a b c ()) : N.vertex k a b c = 0 := by
-  apply from_line_ext
-  simp [pure, h]
+theorem vertex_eq_zero (a b c : I) (h : ¬N.allows a b c ()) : N.vertex k a b c = 0 :=
+  N.slotVertex_eq_zero k a b c () h
 
 namespace Recoupling
 
 variable {k N} (A : N.Recoupling k)
-
-/-- The simple object `L a` concentrated in degree `a`. -/
-abbrev simpleLine (a : I) : A.Space := GradedVec.line k a
 
 /-- The trivalent inclusion viewed in the monoidal category `A.Space`. -/
 abbrev vertex (a b c : I) : A.simpleLine c ⟶ A.simpleLine a ⊗ A.simpleLine b :=
@@ -82,14 +74,8 @@ theorem vertex_assoc (a b c d p : I) :
     A.vertex p c d ≫ A.vertex a b p ▷ A.simpleLine c ≫
       (α_ (A.simpleLine a) (A.simpleLine b) (A.simpleLine c)).hom =
       ∑ q, A.coeff a b c d p q • (A.vertex a q d ≫ A.simpleLine a ◁ A.vertex b c q) := by
-  change N.vertex k p c d ≫ N.tensorHom (N.vertex k a b p) (𝟙 _) ≫ assocHom A _ _ _ =
-    ∑ q, A.coeff a b c d p q • (N.vertex k a q d ≫ N.tensorHom (𝟙 _) (N.vertex k b c q))
-  apply (homFromLine d _).injective
-  rw [map_sum]
-  simp only [map_smul]
-  have app {X : GradedVec k I} (f : GradedVec.line k d ⟶ X) :
-      homFromLine d X f = component f d (lineOne d) := rfl
-  simp [app, assocHom_pure, Path, Fintype.sum_prod_type, coeff]
+  simpa only [Path,Fintype.sum_prod_type,Fintype.sum_unique]
+    using! A.slotVertex_assoc a b c d p () ()
 
 /-- Projecting onto an admissible intermediate line recovers its tree
 coefficient. The indexing can use any bijection of labels. -/

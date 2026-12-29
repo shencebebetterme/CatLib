@@ -144,5 +144,6 @@ public import CatLib.FusionCategory.Witt.IsingProducts
 public import CatLib.FusionCategory.Witt.PropertySField
 public import CatLib.FusionCategory.Witt.FieldRules
 public import CatLib.FusionCategory.SuperWitt.FieldComparison
+public import CatLib.FusionCategory.Witt.PrimitiveRelations
 
 /-! # Fusion categories, indicators and intrinsic dimensions -/

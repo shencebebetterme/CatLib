@@ -6,6 +6,7 @@ Created: 2026-12-30 03:28:15 +08:00
 module
 
 public import CatLib.TensorCategory.Equivariantization.Dimension
+public import CatLib.TensorCategory.Equivariantization.InvariantRibbon
 public import CatLib.Modular.PositiveTwist
 public import CatLib.TensorCategory.Equivalence.Ribbon
 public import CatLib.FusionCategory.Witt.CenterPositivity
@@ -51,18 +52,19 @@ variable (G : Type*) [Group G] [Fintype G] {C : Type*} [Category* C]
     [TensorGroupAction ℂ G C] [IsBraidedGroupAction G C]
     {r : RibbonStructure C} (hr : PositiveRibbon r)
 
+omit [Fintype G] in
+include hr in
+theorem positive_invariant (g : G) : TensorCategory.PreservesTwist (act C g) r.θ r.θ := by
+  let := IsBraidedGroupAction.braidedFunctor (C:=C) g
+  exact hr.map_app hr (act C g) (Functor.FullyFaithful.ofFullyFaithful _)
+
 /-- Give the twist components their equivariance by positivity. -/
 def positiveTwist (hr : PositiveRibbon r) : 𝟭 (EquivariantObject G C) ≅ 𝟭 _ :=
-  NatIso.ofComponents (fun X => isoMk (r.θ.app X.obj) (fun g => by
-    let := IsBraidedGroupAction.braidedFunctor (C:=C) g
-    rw [Iso.app_hom,hr.map_app hr (act C g) (Functor.FullyFaithful.ofFullyFaithful _)]
-    exact r.θ.hom.naturality (X.u g).hom)) (fun f => Hom.ext (r.θ.hom.naturality f.hom))
+  invariantTwist G r (positive_invariant G hr)
 
 /-- Lift the positive ribbon along the forgetful functor. -/
 def inducedRibbon (hr : PositiveRibbon r) : RibbonStructure (EquivariantObject G C) :=
-  .ofTwist (positiveTwist G hr)
-    (TensorCategory.IsRibbon.of_preservesTwist (forget G C) (θ:=positiveTwist G hr)
-      (fun _ => rfl) r.isRibbonTwist)
+  ribbonOfInvariant G r (positive_invariant G hr)
 
 omit [Fintype G] in
 @[simp] theorem forget_inducedRibbon (X : EquivariantObject G C) :

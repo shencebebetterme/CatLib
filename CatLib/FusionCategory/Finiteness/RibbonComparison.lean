@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Finiteness.TwistDescent
 public import CatLib.FusionCategory.Finiteness.BraidedComparison
 public import CatLib.TensorCategory.Ribbon.BalancedScalar
 import CatLib.FusionCategory.Witt.ProductRibbonDescent
+import CatLib.NumberTheory.TorsionRoots
 import CatLib.TensorCategory.Ribbon.RibbonStructures
 import CatLib.TensorCategory.Ribbon.Vafa.Torsion
 import CatLib.TensorCategory.TwistScalar
@@ -60,17 +61,6 @@ theorem RibbonStructure.eq_of_twistScalar {r s : RibbonStructure C}
 
 namespace CommonBraidedForm
 
-private theorem lift_torsion {K L : Type*} [Field K] [Field L] [IsAlgClosed K]
-    (f : K →+* L) {x : L} (h : IsOfFinOrder x) :
-    ∃ z : Kˣ, f (z : K) = x := by
-  let := f.toAlgebra
-  obtain ⟨n,p,e⟩ := isOfFinOrder_iff_pow_eq_one.mp h
-  have t : IsIntegral K x := IsIntegral.of_pow p (by rw [e];exact isIntegral_one)
-  obtain ⟨z,hz⟩ := (IsAlgClosed.algebraMap_bijective_of_isIntegral (k:=K)).2
-    (⟨x,t⟩ : integralClosure K L)
-  have a : f z = x := congrArg Subtype.val hz
-  exact ⟨Units.mk0 z (fun u => h.isUnit.ne_zero (a.symm.trans (by rw [u,map_zero]))),a⟩
-
 section
 variable {k l : Type*} [Field k] [Field l] [IsAlgClosed k] [IsAlgClosed l]
     {C D : Type*} [Category* C] [Category* D] [BraidedFusionCategory k C]
@@ -84,7 +74,7 @@ def MatchesRibbon (a : RibbonStructure C) (b : RibbonStructure D) : Prop :=
 theorem exists_left_ribbon (b : RibbonStructure D) :
     ∃ a : RibbonStructure C, r.MatchesRibbon a b := by
   let := SimpleClass.fintype l D
-  choose t p using fun i => lift_torsion r.right.field
+  choose t p using fun i => TorsionRoots.lift r.right.field
     (twistScalar_isOfFinOrder l b (r.labels i) (Vafa.simpleTwist_isOfFinOrder l b _))
   obtain ⟨s,h⟩ := r.descend_twist b t p
   have e (i) : balancedTwistScalar k s i = r.left.field (t i : r.K) :=

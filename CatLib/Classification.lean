@@ -94,5 +94,15 @@ public import CatLib.Classification.RankFour.RepA4.Tensor.Classes
 public import CatLib.Classification.LowRankRules
 public import CatLib.Classification.RankFive.RuleRecognition
 public import CatLib.Classification.RankFive.Realizations
+public import CatLib.Classification.Modular.WittFieldCoordinates
+public import CatLib.Classification.Modular.WittFieldClasses
+public import CatLib.Classification.RankFive.Lpr24.Classification
+public import CatLib.Classification.RankFive.LPR12
+public import CatLib.Classification.RankFour.AdjointE8.ParameterClasses
+public import CatLib.Classification.RankFive.RepD14.Classes
+public import CatLib.Classification.RankFive.RepAffine20.Classes
+public import CatLib.Classification.RankFive.RepFrobenius21.Classes
+public import CatLib.Classification.RankFive.AdjointThreeWittRule
+public import CatLib.Classification.RankFive.AdjointEightClasses
 
 /-! # Classification theorems by rank -/

@@ -5,10 +5,7 @@ Created: 2026-12-30 03:37:13 +08:00
 -/
 module
 
-public import CatLib.Classification.Modular.Pointed.Cocycles
-public import CatLib.FusionCategory.Pointed.Braided.PrimeReduction
-public import CatLib.GroupTheory.GeneralizedDihedral
-import Mathlib.GroupTheory.FixedPointFree
+public import CatLib.Classification.Pointed.DihedralAction
 
 /-! # The three isometric actions giving the dihedral fusion rule of order ten
 
@@ -52,31 +49,17 @@ theorem inversion_free : ∀ (g : Two) (a : Five), a ≠ 1 → inversion Five g 
   decide +kernel
 
 /-- Lift inversion for each form. Cubing inverts squaring on the group of degrees. -/
-def action (t : Fin 3) : IsometricAction Two (cocycle t) where
-  onDegrees := inversion Five
-  isometry g a := by
-    rw [diagonal,diagonal]
-    exact congrArg root ((show ∀ (i : Fin 3) (u : Two) (x : Five),
-      (table i).q (inversion Five u x) = (table i).q x by decide +kernel) t g a)
-  power := ⟨3,by rw [← Nat.card_eq_fintype_card,card_two]; decide +kernel⟩
+def action (t : Fin 3) : IsometricAction Two (cocycle t) :=
+  Cyclic.inversionAction (coherent t) ⟨3,by
+    rw [← Nat.card_eq_fintype_card,card_two]; decide +kernel⟩
 
 variable {H : Type*} [CommGroup H] [Finite H]
 
 /-- Every marking intertwines a free involution with inversion. -/
 theorem intertwines (ρ : Two →* MulAut H) (free : ∀ g a, a ≠ 1 → ρ g a = a → g = 1)
     (e : Five ≃* H) (g : Two) (a : Five) :
-    ρ g (e a) = e (inversion Five g a) := by
-  rcases GeneralizedDihedral.cases g with rfl|rfl
-  · simp
-  have hf : MonoidHom.FixedPointFree (ρ flip) := by
-    intro x hx
-    exact by_contra fun ne => flip_ne (free flip x ne hx)
-  have hi : Function.Involutive (ρ flip) := by
-    intro x
-    rw [← MulAut.mul_apply,← map_mul,flip_sq,map_one]
-    rfl
-  rw [hf.coe_eq_inv_of_involutive hi]
-  simp [inversion]
+    ρ g (e a) = e (inversion Five g a) :=
+  GeneralizedDihedral.free_intertwines ρ free e g a
 
 private theorem complete : ∀ c : Cyclic.Coordinates 5, (Cyclic.table c).Coherent →
     ∃ (t : Fin 3) (i : Fin 4), (table t).Agrees (Cyclic.table c) (Shape.cyclicFive.move i) := by
@@ -92,10 +75,9 @@ theorem marked_form (Q : PreMetricForm ℂ H) (card : Nat.card H = 5) :
   rw [diagonal]
   exact (hc.change (Shape.cyclicFive.aut i) hi).1 a
 
-theorem marks : IsometricAction.MarksFreeActions action := by
-  intro A _ _ ρ Q card free _
-  obtain ⟨t,e,h⟩ := marked_form Q (card.trans card_five)
-  exact ⟨t,e,h,intertwines ρ free e⟩
+theorem marks : IsometricAction.MarksFreeActions action :=
+  IsometricAction.marks_inversion action (fun _ => rfl)
+    (fun Q card => marked_form Q (card.trans card_five))
 
 /-- The set of quadratic values detects the orbit, even without multiplicities. -/
 theorem separated (s t : Fin 3)
@@ -103,14 +85,6 @@ theorem separated (s t : Fin 3)
     (g : ∀ a, ∃ b, (cocycle s).val.2 b b = (cocycle t).val.2 a a) : s = t := by
   have distinct : ∀ i j : Fin 3, (∀ a, ∃ b, (table j).q b = (table i).q a) →
       (∀ a, ∃ b, (table i).q b = (table j).q a) → i = j := by decide +kernel
-  apply distinct
-  · intro a
-    obtain ⟨b,h⟩ := f a
-    rw [diagonal,diagonal] at h
-    exact ⟨b,root_injective h⟩
-  · intro a
-    obtain ⟨b,h⟩ := g a
-    rw [diagonal,diagonal] at h
-    exact ⟨b,root_injective h⟩
+  exact IsometricAction.separated_of_exponents (fun i => (table i).q) diagonal distinct s t f g
 
 end CatLib.RankFour.RepD10

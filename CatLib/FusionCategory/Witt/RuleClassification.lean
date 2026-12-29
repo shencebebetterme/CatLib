@@ -10,7 +10,7 @@ public import CatLib.FusionCategory.Grothendieck.CategoryRelabeling
 public import CatLib.Classification.ModelClasses
 import CatLib.FusionCategory.Grothendieck.EquivalentTables
 import CatLib.FusionCategory.BraidedResize
-import CatLib.FusionCategory.Grading.FaithfulDeequivariantization
+import CatLib.FusionCategory.NondegenerateEquivalence
 
 /-! # Nondegenerate models of an unlabelled fusion rule
 
@@ -51,6 +51,15 @@ structure ClassifiesRule (t : FusionTable n) (m : I → Model k) : Prop where
   anisotropic : ∀ X : Model k, RealizesRule t X → IsCompletelyAnisotropic k X.C
   distinct : Function.Injective (fun i => classOf (m i))
   covers : ∀ X : Model k, RealizesRule t X → ∃ i, classOf X = classOf (m i)
+
+theorem ClassifiesRule.reindex {I J : Type*} {f : I → Model k}
+    (a : ClassifiesRule t f) (e : I ≃ J) : ClassifiesRule t (fun j => f (e.symm j)) where
+  realizes _ := a.realizes _
+  anisotropic := a.anisotropic
+  distinct _ _ q := e.symm.injective (a.distinct q)
+  covers X h := by
+    obtain ⟨i,p⟩ := a.covers X h
+    exact ⟨e i,by rw [e.symm_apply_apply];exact p⟩
 
 namespace ClassifiesRule
 variable (a : ClassifiesRule t m)

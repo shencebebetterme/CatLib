@@ -86,5 +86,9 @@ public import CatLib.Models.RankFive.Lpr24.Unitary
 public import CatLib.Models.NearGroupFour.Realization
 public import CatLib.Models.NearGroupFour.Parameters
 public import CatLib.Models.IzumiXu.Equivariantization
+public import CatLib.Models.IzumiXu.Galois.Four
+public import CatLib.Models.IzumiXu.Galois.Orbit
+public import CatLib.Models.SlTwo.EvenWittRule
+public import CatLib.Models.SlTwo.OddField
 
 /-! # Concrete tensor categories and low-rank fusion rules -/

@@ -6,8 +6,7 @@ Created: 2026-12-10 20:34:05 +08:00
 module
 
 public import CatLib.FusionCategory.FusionMultiplicity.Vertex
-public import CatLib.FusionCategory.FusionMultiplicity.VertexTransport
-public import CatLib.FusionCategory.Grothendieck.EquivalentTables
+public import CatLib.FusionCategory.FusionMultiplicity.LabelTransport
 public import CatLib.TensorCategory.Recoupling.Pentagon
 
 /-! # Recovering a gauge from a linear monoidal equivalence
@@ -28,34 +27,7 @@ variable {I J k : Type z} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J
     {N : Rules I Unit} {P : Rules J Unit} {A : N.Recoupling k} {B : P.Recoupling k}
     (e : A.Space ≌ B.Space)
 
-/-- The simple lines give all isomorphism classes, each exactly once. -/
-def lineClasses (A : N.Recoupling k) : I ≃ SimpleClass A.Space :=
-  GradedVec.simpleClassEquiv k
-
-/-- The bijection on labels induced by an equivalence of the underlying categories. -/
-def labelMap : I ≃ J :=
-  A.lineClasses.trans ((SimpleClass.equivOfEquivalence e).trans B.lineClasses.symm)
-
-/-- A choice of identifications `e(L a) ≅ L (r a)` realizing the induced bijection. -/
-def labelMapIso (a : I) : e.functor.obj (A.simpleLine a) ≅ B.simpleLine (labelMap e a) := by
-  letI : Simple (A.simpleLine a) := GradedVec.simple_line k a
-  letI : Simple (B.simpleLine (labelMap e a)) := GradedVec.simple_line k _
-  let j := SimpleClass.mapEquivalence e.functor (A.lineClasses a)
-  have eq : j = B.lineClasses (labelMap e a) := (B.lineClasses.apply_symm_apply j).symm
-  exact (e.functor.mapIso (SimpleClass.repOfIso (A.simpleLine a))).symm ≪≫
-    (SimpleClass.mapRepIso e.functor (A.lineClasses a)).symm ≪≫
-    eqToIso (congrArg SimpleClass.rep eq) ≪≫ SimpleClass.repOfIso (B.simpleLine (labelMap e a))
-
 variable [e.functor.Monoidal] [e.functor.Linear k]
-
-/-- The induced permutation respects the number of slots in every channel. -/
-theorem slots_labelMap (a b c : I) :
-    Fintype.card {i : Unit // P.allows (labelMap e a) (labelMap e b) (labelMap e c) i} =
-      Fintype.card {i : Unit // N.allows a b c i} := by
-  let := e.functor.additive_of_preserves_binary_products
-  rw [← P.line_multiplicity (k := k), ← N.line_multiplicity (k := k)]
-  exact (fusionMultiplicity_congr k (labelMapIso e a).symm (labelMapIso e b).symm
-    (labelMapIso e c).symm).trans (fusionMultiplicity_map k e.functor _ _ _)
 
 /-- In particular `a ⊗ b` contains `c` iff `r a ⊗ r b` contains `r c`. -/
 theorem allows_labelMap (a b c : I) :
@@ -74,17 +46,8 @@ theorem exists_vertex_scalar (a b c : I) :
   let r := labelMap e
   by_cases h : N.allows a b c ()
   · have h' : P.allows (r a) (r b) (r c) () := (allows_labelMap e a b c).trans h
-    have hr : Module.finrank k (B.simpleLine (r c) ⟶ B.simpleLine (r a) ⊗ B.simpleLine (r b)) = 1 :=
-      (P.line_multiplicity (k := k) (r a) (r b) (r c)).trans (by simp [Fintype.card_subtype, h'])
-    have hne : B.vertex (r a) (r b) (r c) ≠ 0 := P.vertex_ne_zero k _ _ _ h'
-    obtain ⟨u, hu⟩ := (finrank_eq_one_iff_of_nonzero' _ hne).mp hr
-      (mapVertex e.functor (labelMapIso e a) (labelMapIso e b) (labelMapIso e c) (A.vertex a b c))
-    have hn : u ≠ 0 := by
-      intro hz
-      rw [hz, zero_smul] at hu
-      exact mapVertex_ne_zero e.functor (labelMapIso e a) (labelMapIso e b) (labelMapIso e c)
-        (show A.vertex a b c ≠ 0 from N.vertex_ne_zero k a b c h) hu.symm
-    exact ⟨Units.mk0 u hn, hu.symm⟩
+    exact slot_scalar e (labelMapIso e a) (labelMapIso e b) (labelMapIso e c)
+      () () h h' (by rw [Fintype.card_subtype]; simp [show P.allows (labelMap e a) (labelMap e b) (labelMap e c) () from h'])
   · have ha : A.vertex a b c = 0 := N.vertex_eq_zero k a b c h
     have hb : B.vertex (r a) (r b) (r c) = 0 :=
       P.vertex_eq_zero k _ _ _ (by rw [show r = labelMap e from rfl, allows_labelMap]; exact h)

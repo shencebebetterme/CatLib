@@ -7,12 +7,13 @@ module
 
 public import CatLib.FusionCategory.Fermionic.FieldKernel
 public import CatLib.FusionCategory.Witt.MinimalDimension
-public import CatLib.FusionCategory.Finiteness.RibbonComparison
+public import CatLib.FusionCategory.Finiteness.RibbonRules
 public import CatLib.FusionCategory.Witt.TensorList
 
 /-! # Fusion rules of Witt representatives under change of scalars
 
-Simultaneous change of field on representatives keeps the full fusion rule and
+Simultaneous change of field on representatives keeps the full fusion rule,
+all ribbon twists under one identification of the roots of unity, and
 global Frobenius–Perron dimension. In particular minimality of a
 representative can be checked after scalar transport, without assuming
 a descent theorem for arbitrary connected étale algebras.
@@ -97,32 +98,35 @@ theorem nonpointed_rank_iff (x : WittGroup L) (r : ℕ) :
   rintro ⟨d,ne,X,rfl,rfl,rfl⟩
   exact ⟨X,⟨rfl,mt X.pointed_iff_nat_card.mp ne⟩,rfl⟩
 
-/-- A Witt group identification respecting actual realizations and their
-fusion rules and sets of ribbon structures. No identification of the two label types is assumed. -/
-def TransportsModels (e : WittGroup L ≃+ WittGroup M) : Prop :=
+/-- A Witt group identification respecting realization, fusion and ribbon structures.
+The same identification of roots is used for every category. -/
+def TransportsModels (e : WittGroup L ≃+ WittGroup M)
+    (j : CommMonoid.torsion L ≃* CommMonoid.torsion M) : Prop :=
   ∀ X : Model L, ∃ Y : Model M, classOf Y = e (classOf X) ∧
-    FusionTable.Relabels (categoryRule L X.C) (categoryRule M Y.C) ∧
-    Nonempty (RibbonStructure X.C ≃ RibbonStructure Y.C)
+    Nonempty (RibbonRuleComparison j X.C Y.C)
 
 namespace TransportsModels
 
-variable {e : WittGroup L ≃+ WittGroup M} (a : TransportsModels e)
+variable {e : WittGroup L ≃+ WittGroup M} {j : CommMonoid.torsion L ≃* CommMonoid.torsion M}
+    (a : TransportsModels e j)
 include a
 
 theorem trans {N : Type*} [Field N] [IsAlgClosed N] [CharZero N] {f : WittGroup M ≃+ WittGroup N}
-    (b : TransportsModels f) : TransportsModels (e.trans f) := by
+    {i : CommMonoid.torsion M ≃* CommMonoid.torsion N} (b : TransportsModels f i) :
+    TransportsModels (e.trans f) (j.trans i) := by
   intro X
-  obtain ⟨Y,h,g,⟨u⟩⟩ := a X
-  obtain ⟨Z,j,r,⟨v⟩⟩ := b Y
-  exact ⟨Z,j.trans (congrArg f h),g.trans r,⟨u.trans v⟩⟩
+  obtain ⟨Y,h,⟨u⟩⟩ := a X
+  obtain ⟨Z,g,⟨v⟩⟩ := b Y
+  exact ⟨Z,g.trans (congrArg f h),⟨u.trans v⟩⟩
 
 theorem representative {x : WittGroup L} {r : ℕ} {d : ℝ}
     (h : HasRepresentative x r d) : HasRepresentative (e x) r d := by
   obtain ⟨X,rfl,c,t⟩ := h
-  obtain ⟨Y,p,m,_⟩ := a X
-  exact ⟨Y,p,(Nat.card_congr m.choose.symm).trans c,m.globalFPDim.symm.trans t⟩
+  obtain ⟨Y,p,⟨m⟩⟩ := a X
+  exact ⟨Y,p,(Nat.card_congr m.labels.symm).trans c,m.fusion.globalFPDim.symm.trans t⟩
 
-theorem representative_iff (b : TransportsModels e.symm)
+theorem representative_iff {i : CommMonoid.torsion M ≃* CommMonoid.torsion L}
+    (b : TransportsModels e.symm i)
     (x : WittGroup L) (r : ℕ) (d : ℝ) :
     HasRepresentative (e x) r d ↔ HasRepresentative x r d := by
   refine ⟨fun h => ?_,a.representative⟩
@@ -135,18 +139,17 @@ def model : Model M := (a X).choose
 
 theorem model_class : classOf (a.model X) = e (classOf X) := (a X).choose_spec.1
 
+def comparison : RibbonRuleComparison j X.C (a.model X).C := (a X).choose_spec.2.some
+
 theorem model_rule :
     FusionTable.Relabels (categoryRule L X.C) (categoryRule M (a.model X).C) :=
-  (a X).choose_spec.2.1
-
-def ribbons : RibbonStructure X.C ≃ RibbonStructure (a.model X).C :=
-  (a X).choose_spec.2.2.some
+  ⟨_,(a.comparison X).fusion⟩
 
 theorem model_dim : fusionGlobalFPDim (C:=(a.model X).C) M = fusionGlobalFPDim (C:=X.C) L :=
-  (a.model_rule X).globalFPDim.symm
+  (a.comparison X).fusion.globalFPDim.symm
 
 theorem model_rank : Nat.card (SimpleClass (a.model X).C) = Nat.card (SimpleClass X.C) :=
-  Nat.card_congr (a.model_rule X).choose.symm
+  Nat.card_congr (a.comparison X).labels.symm
 
 theorem model_pointed :
     IsPointedTensorCategory (C:=(a.model X).C) ↔ IsPointedTensorCategory (C:=X.C) := by
@@ -157,12 +160,13 @@ end TransportsModels
 section
 variable [Algebra K L] [Algebra K M] (f : Comparison K L M) (g : Comparison K M L)
 
-theorem Comparison.transportsModels : TransportsModels f.equiv := by
+theorem Comparison.transportsModels : TransportsModels f.equiv
+    ((TorsionRoots.equiv (algebraMap K L)).symm.trans (TorsionRoots.equiv (algebraMap K M))) := by
   intro X
   obtain ⟨Y,⟨r⟩,_,t⟩ := f.ordinary X
   let : CharZero K := ⟨fun i j h => Nat.cast_injective (R:=L)
     (by simpa using congrArg (algebraMap K L) h)⟩
-  exact ⟨Y,t.symm,⟨_,r.common.multiplicity⟩,⟨r.common.ribbonEquiv⟩⟩
+  exact ⟨Y,t.symm,⟨r.common.ribbonRules⟩⟩
 
 theorem Comparison.representative {x : WittGroup L} {r : ℕ} {d : ℝ}
     (h : HasRepresentative x r d) : HasRepresentative (f.equiv x) r d :=
@@ -180,7 +184,8 @@ variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
 /-- One scalar comparison preserves all representative fusion rules
 in both directions and identifies the entire Ising subgroup. -/
 theorem exists_field_transport :
-    ∃ t : WittGroup k ≃+ WittGroup ℂ, TransportsModels t ∧ TransportsModels t.symm ∧
+    ∃ (t : WittGroup k ≃+ WittGroup ℂ) (j : CommMonoid.torsion k ≃* CommMonoid.torsion ℂ),
+      TransportsModels t j ∧ TransportsModels t.symm j.symm ∧
       (isingSubgroup k).map t.toAddMonoidHom = isingSubgroup ℂ := by
   obtain ⟨K,b,c,d,⟨e⟩⟩ := BraidedBaseChange.exists_small_field k
   let := (BraidedBaseChange.scalarMap e).toAlgebra
@@ -190,7 +195,7 @@ theorem exists_field_transport :
   let a := SmallForm.down f e rfl
   let t : Comparison K K ℂ := SuperWitt.Realization.ordinaryComparison
   let u : Comparison K ℂ K := SuperWitt.Realization.ordinaryComparison
-  refine ⟨a.equiv.trans t.equiv,a.transportsModels.trans t.transportsModels,
+  refine ⟨a.equiv.trans t.equiv,_,a.transportsModels.trans t.transportsModels,
     u.transportsModels.trans (SmallForm.up f e rfl).transportsModels,?_⟩
   change (isingSubgroup k).map (t.equiv.toAddMonoidHom.comp (SmallForm.hom f)) = _
   rw [← AddSubgroup.map_map,SuperWitt.map_ising_of_descent f e rfl]
@@ -199,11 +204,16 @@ theorem exists_field_transport :
 /-- The comparison depends on a choice of embedding of the algebraic scalars. -/
 def fieldComparison : WittGroup k ≃+ WittGroup ℂ := (exists_field_transport k).choose
 
-theorem fieldComparison_transport : TransportsModels (fieldComparison k) :=
-  (exists_field_transport k).choose_spec.1
+/-- The identification of roots implicit in the scalar comparison. -/
+def fieldRoots : CommMonoid.torsion k ≃* CommMonoid.torsion ℂ :=
+  (exists_field_transport k).choose_spec.choose
 
-theorem fieldComparison_inverse : TransportsModels (fieldComparison k).symm :=
-  (exists_field_transport k).choose_spec.2.1
+theorem fieldComparison_transport : TransportsModels (fieldComparison k) (fieldRoots k) :=
+  (exists_field_transport k).choose_spec.choose_spec.1
+
+theorem fieldComparison_inverse :
+    TransportsModels (fieldComparison k).symm (fieldRoots k).symm :=
+  (exists_field_transport k).choose_spec.choose_spec.2.1
 
 theorem fieldComparison_representative (x : WittGroup k) (r : ℕ) (d : ℝ) :
     HasRepresentative (fieldComparison k x) r d ↔ HasRepresentative x r d :=
@@ -211,7 +221,7 @@ theorem fieldComparison_representative (x : WittGroup k) (r : ℕ) (d : ℝ) :
 
 theorem fieldComparison_ising :
     (isingSubgroup k).map (fieldComparison k).toAddMonoidHom = isingSubgroup ℂ :=
-  (exists_field_transport k).choose_spec.2.2
+  (exists_field_transport k).choose_spec.choose_spec.2.2
 
 theorem exists_field_comparison :
     ∃ t : WittGroup k ≃+ WittGroup ℂ,
@@ -249,9 +259,13 @@ theorem overField_rule (Y : Model ℂ) :
     FusionTable.Relabels (categoryRule ℂ Y.C) (categoryRule k (Y.overField k).C) :=
   (fieldComparison_inverse k).model_rule Y
 
-def overFieldRibbons (Y : Model ℂ) :
+def overComparison (Y : Model ℂ) :
+    RibbonRuleComparison (fieldRoots k).symm Y.C (Y.overField k).C :=
+  (fieldComparison_inverse k).comparison Y
+
+abbrev overFieldRibbons (Y : Model ℂ) :
     RibbonStructure Y.C ≃ RibbonStructure (Y.overField k).C :=
-  (fieldComparison_inverse k).ribbons Y
+  (Y.overComparison k).ribbons
 
 theorem overField_rank (Y : Model ℂ) : Nat.card (SimpleClass (Y.overField k).C) = Nat.card (SimpleClass Y.C) :=
   (fieldComparison_inverse k).model_rank Y
@@ -277,9 +291,13 @@ theorem complexRepresentative_rule :
     FusionTable.Relabels (categoryRule k X.C) (categoryRule ℂ X.complexRepresentative.C) :=
   (fieldComparison_transport k).model_rule X
 
-def complexRepresentativeRibbons :
+def complexComparison :
+    RibbonRuleComparison (fieldRoots k) X.C X.complexRepresentative.C :=
+  (fieldComparison_transport k).comparison X
+
+abbrev complexRepresentativeRibbons :
     RibbonStructure X.C ≃ RibbonStructure X.complexRepresentative.C :=
-  (fieldComparison_transport k).ribbons X
+  X.complexComparison.ribbons
 
 theorem complexRepresentative_rank :
     Nat.card (SimpleClass X.complexRepresentative.C) = Nat.card (SimpleClass X.C) :=

@@ -6,10 +6,8 @@ Created: 2026-12-30 03:41:36 +08:00
 module
 
 public import CatLib.Classification.RankFour.RepD10.Action
-public import CatLib.FusionCategory.Pointed.Braided.EquivariantRibbon
+public import CatLib.Classification.Pointed.DihedralModel
 public import CatLib.Models.RankFour.GroupRepresentations
-import CatLib.FusionCategory.SmallGlobal.Dihedral
-import CatLib.FusionCategory.Grothendieck.EquivalentTables
 
 /-! # Realizing all three braidings of the order-ten dihedral rule
 
@@ -52,25 +50,14 @@ theorem twist_doublet (a : Five) :
     (ribbon t).θ.hom.app (doublet t a) = (root ((table t).q a) : ℂ) • 𝟙 _ :=
   (action t).induced_twist a |>.trans (by rw [diagonal]; rfl)
 
-theorem model_not_pointed : ¬ IsPointedTensorCategory (C := Model t) := by
-  intro pt
-  let a := Cyclic.gen 5
-  let := simple_doublet t a (by decide +kernel)
-  have h := fusionFPDim_rep_of_invertible ℂ (SimpleClass.of (doublet t a))
-    (pt _ inferInstance)
-  rw [fusionFPDim_iso ℂ (SimpleClass.repOfIso _),doublet_dimension] at h
-  norm_num at h
+theorem model_not_pointed : ¬ IsPointedTensorCategory (C := Model t) :=
+  (action t).not_pointed_of_free (Cyclic.gen 5)
+    (fun g => inversion_free g _ (by decide +kernel)) (by decide)
 
 /-- Forgetting the braiding always gives the ordinary dihedral tensor category. -/
 theorem model_tensor : TensorCategory.IsTensorEquivalent ℂ (Model t)
-    (FDRep ℂ (DihedralGroup 5)) := by
-  let := SimpleClass.fintype ℂ (Model t)
-  obtain ⟨E,l,a,⟨m⟩⟩ := SmallGlobal.dihedral (by decide : Nat.Prime 5) (by decide)
-    (by norm_num; exact model_dimension t) (model_not_pointed t)
-  exact (TensorCategory.isTensorEquivalent_iff ..).mpr ⟨E,m,a,l⟩
-
-local instance : NeZero (Nat.card (DihedralGroup 5) : ℂ) :=
-  ⟨by exact_mod_cast Nat.card_pos.ne'⟩
+    (FDRep ℂ (DihedralGroup 5)) :=
+  (action t).dihedral_tensor (by decide) (by decide) card_five (model_not_pointed t)
 
 theorem model_table : ∃ e : Fin 4 ≃ SimpleClass (Model t),
     categoryTable ℂ e = RankFour.Model.repD10.table := by

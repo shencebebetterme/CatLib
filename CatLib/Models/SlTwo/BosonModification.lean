@@ -77,6 +77,45 @@ theorem modifiedDimensionCharacter (k : ℕ) : (modifiedTable k).DimensionCharac
 theorem modifiedGlobalFPDim (k : ℕ) : (modifiedTable k).globalFPDim = (table k).globalFPDim :=
   (modifiedDimensionCharacter k).globalFPDim_eq.trans (dimensionCharacter k).globalFPDim_eq.symm
 
+section
+variable {C : Type 1} [Category.{0} C] [BraidedFusionCategory ℂ C]
+    {N : ℕ} {f : C} (hf : Zest.IsBoson f) (nd : IsMugerNondegenerate C)
+    (e : Weight (4*N) ≃ SimpleClass C) (he : categoryTable ℂ e = table (4*N))
+    (hn : 0 < N)
+
+include he hn nd in
+theorem odd_of_table (i : Weight (4*N)) :
+    (Zest.label hf (e i)).odd = decide (i.val % 2 = 1) := by
+  refine parity_of_grading (by omega : 0 < 4*N)
+    (fun a => (Zest.label hf (e a)).odd) ?_ ?_ i
+  · intro a b c h
+    apply Zest.label_odd_mul hf
+    change categoryTable ℂ e a b c ≠ 0
+    rw [he]
+    exact h
+  · obtain ⟨x,hx⟩ := Zest.exists_odd_label hf nd
+    obtain ⟨i,rfl⟩ := e.surjective x
+    exact ⟨i,hx⟩
+
+include he hn in
+/-- The modification formula also applies to other realizations of the same
+ordinary rule with the boson at the top weight. -/
+theorem modified_of_table (u : f ≅ (e (boson N)).rep) :
+    categoryTable ℂ (e.trans (Zest.labels hf nd)) = modifiedTable (4*N) := by
+  have mult (i j l : Weight (4*N)) :
+      fusionMultiplicity ℂ (e i).rep (e j).rep (e l).rep = fusion (4*N) i j l :=
+    congrFun (congrFun (congrFun he i) j) l
+  funext i j l
+  have h : fusionMultiplicity ℂ f (e i).rep (e i.rev).rep ≠ 0 := by
+    rw [fusionMultiplicity_congr ℂ u (Iso.refl _) (Iso.refl _),mult]
+    simp only [fusion,fusionCoeff,boson_val,Fin.val_rev,Nat.even_iff]
+    split <;> omega
+  have a := Zest.label_fusion_of_line hf nd _ _ (e j) (e l) h
+  rw [odd_of_table hf nd e he hn,odd_of_table hf nd e he hn,mult,mult] at a
+  exact a
+
+end
+
 namespace SU2.Boson
 variable {N : ℕ} (hn : 0 < N)
 
@@ -94,25 +133,12 @@ def modifiedLabels : Weight (4*N) ≃ SimpleClass (Modified hn) :=
   (labels (4*N)).trans (Zest.labels (isBoson hn) (nondegenerate N))
 
 theorem odd_label (i : Weight (4*N)) :
-    (Zest.label (isBoson hn) (labels (4*N) i)).odd = decide (i.val % 2 = 1) := by
-  refine parity_of_grading (by omega : 0 < 4*N)
-    (fun a => (Zest.label (isBoson hn) (labels (4*N) a)).odd) ?_ ?_ i
-  · intro a b c e
-    exact Zest.label_odd_mul (isBoson hn) _ _ _ (by rwa [label_multiplicity])
-  · obtain ⟨x,hx⟩ := Zest.exists_odd_label (isBoson hn) (nondegenerate N)
-    obtain ⟨i,rfl⟩ := (labels (4*N)).surjective x
-    exact ⟨i,hx⟩
+    (Zest.label (isBoson hn) (labels (4*N) i)).odd = decide (i.val % 2 = 1) :=
+  odd_of_table (isBoson hn) (nondegenerate N) (labels (4*N)) (data (4*N)).categoryTable_eq hn i
 
-theorem table_modified : categoryTable ℂ (modifiedLabels hn) = modifiedTable (4*N) := by
-  funext i j l
-  have e : fusionMultiplicity ℂ (J N).rep (labels (4*N) i).rep (labels (4*N) i.rev).rep ≠ 0 := by
-    rw [J,label_multiplicity]
-    simp only [fusion,fusionCoeff,boson_val,Fin.val_rev,Nat.even_iff]
-    split <;> omega
-  have a := Zest.label_fusion_of_line (isBoson hn) (nondegenerate N) _ _ (labels (4*N) j)
-    (labels (4*N) l) e
-  rw [odd_label hn,odd_label hn,label_multiplicity,label_multiplicity] at a
-  exact a
+theorem table_modified : categoryTable ℂ (modifiedLabels hn) = modifiedTable (4*N) :=
+  modified_of_table (isBoson hn) (nondegenerate N) (labels (4*N))
+    (data (4*N)).categoryTable_eq hn (Iso.refl _)
 
 end SU2.Boson
 end CatLib.SlTwo

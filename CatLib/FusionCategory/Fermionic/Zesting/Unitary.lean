@@ -17,7 +17,8 @@ open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
-variable {C : Type 1} [Category.{0} C] [UnitaryBraidedFusionCategory C] {f : C} {hf : IsFermion f}
+variable {C : Type 1} [Category.{0} C] [UnitaryBraidedFusionCategory C] {f : C}
+    {L : C → Prop} [Gluing L] {hf : L f}
 variable (nd : IsMugerNondegenerate C)
 open DeligneTensorProduct
 set_option synthInstance.maxSize 4096
@@ -58,7 +59,7 @@ def frame : DaggerFrame (label hf) := by
   exact { cstar := (frame hf).matrixFrame.cstar
           unitaryMonoidal := AdditiveEnvelope.matrixUnitary }
 
-@[instance_reducible] def unitaryBraided : UnitaryBraidedFusionCategory (Total hf nd) := by
+@[instance_reducible] def unitaryBraided (hf : IsFermion f) (nd : IsMugerNondegenerate C) : UnitaryBraidedFusionCategory (Total hf nd) := by
   let := unitaryFusion hf nd
   exact { toBraidedFusionCategory := BraidedFusionCategory.ofExisting ℂ (Total hf nd)
           cstar := (unitaryFusion hf nd).cstar

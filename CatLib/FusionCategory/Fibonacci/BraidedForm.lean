@@ -106,19 +106,6 @@ theorem crosses [BraidedCategory C] {z : ℂ}
     braiding_tensorUnit_left,braiding_tensorUnit_right,Linear.smul_comp,smul_comm D.c]
   monoidal
 
-theorem primitive {z : ℂ} (q : z ^ 2 + D.a * z + 1 = 0) :
-    IsPrimitiveRoot (-z) 5 := by
-  have cycl : z^4 - z^3 + z^2 - z + 1 = 0 := by
-    linear_combination (z^2 - (1 + D.a)*z + 1)*q + z^2*D.solve.2.2.2.1
-  have pow : (-z)^5 = 1 := by linear_combination -(z+1)*cycl
-  have ord : orderOf (-z) = 5 := by
-    refine ((Nat.dvd_prime (by decide : Nat.Prime 5)).mp (orderOf_dvd_of_pow_eq_one pow)).resolve_left ?_
-    intro e
-    have h : z = -1 := neg_eq_iff_eq_neg.mp (orderOf_eq_one_iff.mp e)
-    rw [h] at cycl
-    norm_num at cycl
-  exact ord ▸ IsPrimitiveRoot.orderOf (-z)
-
 end MatrixData
 
 variable [BraidedCategory C]

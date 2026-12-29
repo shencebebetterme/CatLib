@@ -52,8 +52,7 @@ theorem nondegenerate_iff (M : BraidedModel) :
     IsMugerNondegenerate M.C ↔ IsMugerNondegenerate (braidedFactor M 0).C := by
   obtain ⟨E⟩ := braided_cover M
   have p := product_nondegenerate (braidedFactor M 1,braidedFactor M 0)
-  exact ⟨fun h => p.mp (Frobenius.nondegenerate_pullback ℂ E.equiv h),
-    fun h => Frobenius.nondegenerate_pullback ℂ E.symm.equiv (p.mpr h)⟩
+  exact (IsMugerNondegenerate.iff_of_equivalence E.equiv.functor).symm.trans p
 
 private theorem ribbon_test {n : ℕ} {t : FusionTable n} {u d} {h : t.Laws u d}
     (M : RibbonRealization.{1,0,0} ℂ h) : M.ribbon.IsModular ℂ ↔ IsMugerNondegenerate M.C := by

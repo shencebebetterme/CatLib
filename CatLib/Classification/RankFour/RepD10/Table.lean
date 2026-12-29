@@ -7,9 +7,8 @@ module
 
 public import CatLib.Models.RankFour.Catalog
 public import CatLib.FusionCategory.Grothendieck.TableDimension
-public import CatLib.FusionCategory.Grading.PrimePower
+public import CatLib.FusionCategory.Grading.DiagonalSupport
 public import CatLib.TensorCategory.Ribbon.UniquePivot
-public import CatLib.FusionCategory.Finiteness.Pivotal
 import CatLib.FusionRing.Table.PositiveCharacter
 
 /-! # Dimensions and gradings of the dihedral fusion rule of order ten
@@ -37,6 +36,10 @@ theorem dimension_character : (T).DimensionCharacter (fun i => dimensions i) := 
   · intro i j
     exact_mod_cast (show ∀ a b : Fin 4, dimensions a * dimensions b =
       ∑ c, T a b c * dimensions c by decide +kernel) i j
+
+theorem diagonalSupport : (T).DiagonalSupport := by
+  unfold FusionTable.DiagonalSupport
+  decide +kernel
 
 section Tensor
 variable {k C : Type*} [Field k] [IsAlgClosed k] [Category* C] [FusionCategory k C]
@@ -94,31 +97,17 @@ open scoped Classical
 variable [Fintype (SimpleClass C)]
 
 theorem degree_one {G : Type*} [Group G] (d : FusionGrading k C G) (i : SimpleClass C) :
-    d.degree i = 1 := by
-  obtain ⟨a,rfl⟩ := e.surjective i
-  obtain ⟨b,hb⟩ := (show ∀ j : Fin 4, ∃ l, T j l l ≠ 0 by decide +kernel) a
-  have n : 0 < categoryTable k e a b b := by rw [h]; exact Nat.pos_of_ne_zero hb
-  have eq := d.mul_degree (e a) (e b) (e b) ((fusion_coeff_ne_zero_iff k _ _ _).mpr
-    (Module.finrank_pos_iff_exists_ne_zero.mp n))
-  exact mul_right_cancel (eq.symm.trans (one_mul _).symm)
+    d.degree i = 1 := diagonalSupport.degree_one h d i
 
-theorem universal_trivial : Subsingleton (fusionUniversalGradingGroup k C) := by
-  let d := fusionUniversalGrading k C
-  have z (g : fusionUniversalGradingGroup k C) : g = 1 := by
-    obtain ⟨i,rfl⟩ := fusionUniversalGrading_faithful k C g
-    exact degree_one h d i
-  exact ⟨fun a b => (z a).trans (z b).symm⟩
+theorem universal_trivial : Subsingleton (fusionUniversalGradingGroup k C) :=
+  diagonalSupport.universal_trivial h
 
-theorem perfect : adjointSubcategory (⊤ : ObjectProperty C) = ⊤ := by
-  rw [← fusionUniversalGrading_neutral k C]
-  exact eq_top_iff.mpr fun _ _ i _ => degree_one h (fusionUniversalGrading k C) i
+theorem perfect : adjointSubcategory (⊤ : ObjectProperty C) = ⊤ :=
+  diagonalSupport.perfect h
 
 omit [Fintype (SimpleClass C)] in
-theorem unique_pivot : Subsingleton (PivotalStructure C) := by
-  let := SimpleClass.fintype k C
-  let := universal_trivial h
-  have one := FusionGrading.identityAut_eq_one_of_subsingleton k C
-  exact ⟨fun p q => p.parameterize.symm.injective ((one _).trans (one _).symm)⟩
+theorem unique_pivot : Subsingleton (PivotalStructure C) :=
+  diagonalSupport.unique_pivot h
 
 variable [BraidedCategory C]
 
