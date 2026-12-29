@@ -92,6 +92,46 @@ theorem secondIndicator_of_odd_multiplicity (p : PivotalStructure C) {X Y : C}
 
 attribute [local instance 2000] RightRigidCategory.rightDual
 
+/-- The transpose of the tensor product of two pairings transposes them
+in reverse order. -/
+theorem pivotalTranspose_tensor_pairing (p : PivotalStructure C) {X Y : C}
+    (f : X ⟶ Yᘁ) (g : Y ⟶ Xᘁ) :
+    pivotalTranspose p (X ⊗ Y) ((f ⊗ₘ g) ≫ (rightDualTensorIso X Y).inv) =
+      ((p.iso.hom.app X ≫ gᘁ) ⊗ₘ (p.iso.hom.app Y ≫ fᘁ)) ≫ (rightDualTensorIso X Y).inv := by
+  change p.iso.hom.app (X ⊗ Y) ≫ ((f ⊗ₘ g) ≫ (rightDualTensorIso X Y).inv)ᘁ = _
+  apply (cancel_mono (rightDualTensorIso X Y).hom).mp
+  rw [p.tensor, comp_rightAdjointMate]
+  let d := rightDualTensorIso X Y
+  change (((p.iso.hom.app X ⊗ₘ p.iso.hom.app Y) ≫
+      ((rightDualTensorIso Yᘁ Xᘁ).inv ≫ (dualIso d).hom)) ≫
+      (dualIso d).inv ≫ (f ⊗ₘ g)ᘁ) ≫ d.hom = _
+  simp only [Category.assoc, Iso.hom_inv_id_assoc, Iso.inv_hom_id, Category.comp_id]
+  rw [FusionCenter.rightDualTensor_natural, Iso.inv_hom_id_assoc,tensorHom_comp_tensorHom]
+
+/-- The symmetric duality of a tensor product with its dual. -/
+theorem pivotalTranspose_dual_product (p : PivotalStructure C) (W : C) :
+    let s := (p.iso.app W ⊗ᵢ Iso.refl (Wᘁ : C)) ≪≫ (rightDualTensorIso W Wᘁ).symm
+    pivotalTranspose p (W ⊗ (Wᘁ : C)) s.hom = s.hom := by
+  intro s
+  change pivotalTranspose p (W ⊗ (Wᘁ : C))
+      ((p.iso.hom.app W ⊗ₘ 𝟙 (Wᘁ : C)) ≫ (rightDualTensorIso W Wᘁ).inv) = _
+  rw [pivotalTranspose_tensor_pairing,
+    pivotal_dual_component p (Iso.ext (pivotal_unit_component p)) W]
+  have h : p.iso.hom.app W ≫ (𝟙 (Wᘁ : C))ᘁ = p.iso.hom.app W := by
+    rw [rightAdjointMate_id]
+    exact Category.comp_id _
+  have h' : (p.iso.inv.app W)ᘁ ≫ (p.iso.hom.app W)ᘁ = 𝟙 (Wᘁ : C) := by
+    rw [← comp_rightAdjointMate,Iso.hom_inv_id_app]
+    exact rightAdjointMate_id
+  rw [h,h']
+  rfl
+
+/-- Palcoux, Grothendieck rings of rank 5, §4.1, Lemma 4.1, p. 6. The object W need not be self-dual. -/
+theorem secondIndicator_of_odd_dual_product (p : PivotalStructure C) {W X : C} [Simple X]
+    (d : X ≅ Xᘁ) (odd : Odd (Module.finrank ℂ (X ⟶ W ⊗ (Wᘁ : C)))) :
+    secondIndicator p X = 1 :=
+  secondIndicator_of_odd_multiplicity p _ (pivotalTranspose_dual_product p W) d odd
+
 /-- Squaring a self-dual simple cancels its sign. -/
 theorem pivotalTranspose_square (p : PivotalStructure C) {X : C} [Simple X] (e : X ≅ Xᘁ) :
     let s := (e ⊗ᵢ e) ≪≫ (rightDualTensorIso X X).symm
@@ -100,18 +140,10 @@ theorem pivotalTranspose_square (p : PivotalStructure C) {X : C} [Simple X] (e :
   obtain ⟨c,hc,ht⟩ := selfDualSimple_indicator_sign p X e
   have h := ht e.hom
   change p.iso.hom.app X ≫ e.homᘁ = c • e.hom at h
-  change p.iso.hom.app (X ⊗ X) ≫ ((e.hom ⊗ₘ e.hom) ≫ (rightDualTensorIso X X).inv)ᘁ =
+  change pivotalTranspose p (X ⊗ X)
+      ((e.hom ⊗ₘ e.hom) ≫ (rightDualTensorIso X X).inv) =
     (e.hom ⊗ₘ e.hom) ≫ (rightDualTensorIso X X).inv
-  apply (cancel_mono (rightDualTensorIso X X).hom).mp
-  rw [p.tensor, comp_rightAdjointMate]
-  let d := rightDualTensorIso X X
-  change (((p.iso.hom.app X ⊗ₘ p.iso.hom.app X) ≫
-      ((rightDualTensorIso Xᘁ Xᘁ).inv ≫ (dualIso d).hom)) ≫
-      (dualIso d).inv ≫ (e.hom ⊗ₘ e.hom)ᘁ) ≫ d.hom =
-    ((e.hom ⊗ₘ e.hom) ≫ d.inv) ≫ d.hom
-  simp only [Category.assoc, Iso.hom_inv_id_assoc, Iso.inv_hom_id, Category.comp_id]
-  rw [FusionCenter.rightDualTensor_natural, Iso.inv_hom_id_assoc,
-    tensorHom_comp_tensorHom, h]
+  rw [pivotalTranspose_tensor_pairing,h]
   simp [tensorHom_def, Linear.smul_comp, Linear.comp_smul, smul_smul,
     mul_self_eq_one_iff.mpr hc]
 

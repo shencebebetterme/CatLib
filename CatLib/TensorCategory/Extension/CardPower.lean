@@ -6,13 +6,15 @@ Created: 2026-12-30 03:03:08 +08:00
 module
 
 public import CatLib.TensorCategory.Extension.LiftIsomorphism
+public import CatLib.TensorCategory.Extension.ConjugatePair
 
-/-! # Coherence of braided actions when the group order acts invertibly
+/-! # Coherence of braided actions by averaging
 
 Multiplying over the last argument gives explicit corrections of both
 the associativity defect and the intertwiner defect. This works also
 when the acting group and the tensor automorphisms of the identity
-live in different universes.
+live in different universes. More generally one can contract the same
+cochains with an inverse pair of elements preserved by conjugation.
 -/
 
 @[expose] public section
@@ -55,6 +57,20 @@ theorem IsTwistedThreeCocycle.gauge_of_card_pow {ω : G → G → G → A}
   simp only [← mul_assoc,mul_inv_cancel,one_mul]
   exact mul_comm _ _
 
+theorem IsTwistedTwoCocycle.gauge_of_averaging {j : G → G → A}
+    (hj : IsTwistedTwoCocycle ρ j) (h : TwistedAveraging ρ) :
+    ∃ s : G → A, ∀ a b, j a b * s (a*b) = ρ a (s b) * s a := by
+  cases h with
+  | power p => exact hj.gauge_of_card_pow p
+  | pair t stable sum => exact TwistedAveraging.gauge₂ t stable sum hj
+
+theorem IsTwistedThreeCocycle.gauge_of_averaging {ω : G → G → G → A}
+    (ho : IsTwistedThreeCocycle ρ ω) (h : TwistedAveraging ρ) :
+    ∃ j : G → G → A, ∀ a b c, ω a b c * j (a*b) c * j a b = ρ a (j b c) * j a (b*c) := by
+  cases h with
+  | power p => exact ho.gauge_of_card_pow p
+  | pair t stable sum => exact TwistedAveraging.gauge₃ t stable sum ho
+
 end Averaging
 
 namespace BraidedAutEquivClass
@@ -63,20 +79,22 @@ variable {k : Type*} [Field k] {C : Type*} [Category* C] [MonoidalCategory C]
     (ρ : G →* BraidedAutEquivClass k C)
     (h : ∃ n : ℕ, ∀ s : TensorIdentityAut C, (s ^ Fintype.card G) ^ n = s)
 
-include h in
-theorem lift_of_card_pow : Nonempty (Lift ρ) := by
+theorem lift_of_averaging (av : TwistedAveraging (coefficients ρ)) : Nonempty (Lift ρ) := by
   let m := (representatives ρ).comparisons
-  obtain ⟨j,hj⟩ := m.defect_cocycle.gauge_of_card_pow h
+  obtain ⟨j,hj⟩ := m.defect_cocycle.gauge_of_averaging av
   refine ⟨Representatives.Comparisons.Associative.lift (m := m.twist j)
     ((m.twist j).associative_iff.mpr fun a b c => ?_)⟩
   have e := (m.related_twist j).defect_change a b c
   rw [hj] at e
   exact mul_right_cancel ((mul_right_cancel e.symm).trans (one_mul _).symm)
 
+include h in
+theorem lift_of_card_pow : Nonempty (Lift ρ) := lift_of_averaging _ (.power h)
+
 variable {ρ}
 
-include h in
-theorem Lift.isomorphic_of_card_pow (L M : Lift ρ) : L.Isomorphic M := by
+theorem Lift.isomorphic_of_averaging (av : TwistedAveraging (coefficients ρ))
+    (L M : Lift ρ) : L.Isomorphic M := by
   let m := L.comparisons
   let u := L.representatives.change M.representatives
   let p := u.pull M.comparisons
@@ -85,7 +103,7 @@ theorem Lift.isomorphic_of_card_pow (L M : Lift ρ) : L.Isomorphic M := by
     intro a b c
     rw [show p = u.pull M.comparisons from rfl,u.pull_defect]
     exact M.comparisons.associative_iff.mp M.associative a b c
-  obtain ⟨s,hs⟩ := (L.associative.ratio_cocycle hp).gauge_of_card_pow h
+  obtain ⟨s,hs⟩ := (L.associative.ratio_cocycle hp).gauge_of_averaging av
   have unit : m.ratio m = 1 :=
     (m.related_ratio m).unique (by intro a b X; simp)
   have t := (Representatives.Comparisons.isomorphic_iff m hp L.associative).mpr
@@ -93,6 +111,10 @@ theorem Lift.isomorphic_of_card_pow (L M : Lift ρ) : L.Isomorphic M := by
   obtain ⟨v,sq,_⟩ := t
   have r : v.Square p m := sq
   exact ⟨_,r.symm.trans (u.square_pull _)⟩
+
+include h in
+theorem Lift.isomorphic_of_card_pow (L M : Lift ρ) : L.Isomorphic M :=
+  Lift.isomorphic_of_averaging (.power h) L M
 
 end BraidedAutEquivClass
 end CatLib

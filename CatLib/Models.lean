@@ -90,5 +90,6 @@ public import CatLib.Models.IzumiXu.Galois.Four
 public import CatLib.Models.IzumiXu.Galois.Orbit
 public import CatLib.Models.SlTwo.EvenWittRule
 public import CatLib.Models.SlTwo.OddField
+public import CatLib.Models.RankFive.GroupRecognition
 
 /-! # Concrete tensor categories and low-rank fusion rules -/

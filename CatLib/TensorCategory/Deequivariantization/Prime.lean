@@ -9,9 +9,9 @@ public import CatLib.TensorCategory.Deequivariantization.BraidedRecovery
 public import CatLib.FusionCategory.Grading.TannakianClasses
 public import CatLib.Models.FiniteGroupRepresentations.BraidedRestriction
 
-/-! # De-equivariantization by a transparent Tannakian category of prime order
+/-! # De-equivariantization by a transparent Tannakian category
 
-Prime order permits a prescribed group in the representation functor.
+Recognition of the group, for example by prime order, permits a prescribed group in the representation functor.
 The result retains both the actual braided quotient functor and the
 comparison with the equivariantization of its target.
 -/
@@ -34,11 +34,19 @@ variable {k : Type w} [Field k] [IsAlgClosed k] [CharZero k]
     (S : ClosedSimpleClasses k C) (central : S ≤ centralizerClasses k (⊤ : ObjectProperty C))
     (tan : S.Tannakian) (mass : S.fpDim = Nat.card G)
 
-include prime central tan mass
+omit [Fintype G] in
+/-- The finite group reconstructed from the symmetric subcategory is
+isomorphic to the chosen group. The dimension fixes its order. -/
+def Recognizes : Prop :=
+  ∀ (L : Type w) [Group L] [Finite L], Nat.card L = Nat.card G →
+    LinearBraidedEquivalence k S.Category (FDRep k L) → Nonempty (L ≃* G)
+
+variable (recog : Recognizes G S)
+include central tan mass recog
 
 omit [Fintype G] in
 /-- Realize a transparent Tannakian subcategory as a central representation embedding. -/
-theorem prime_embedding :
+theorem embedding_of_recognition :
     ∃ (F : FDRep k G ⥤ C) (_ : F.Braided) (_ : F.Additive) (_ : F.Linear k)
       (_ : F.Full) (_ : F.Faithful), (∀ V X, Centralizes X (F.obj V)) ∧
         F.essImage = S.property := by
@@ -51,8 +59,8 @@ theorem prime_embedding :
     have eq := (fusionGlobalFPDim_equivalence k E.equiv).trans
       (FiniteGroupRepresentations.globalFPDim k L)
     exact_mod_cast eq.symm.trans mass
-  let : Fact (Nat.card G).Prime := ⟨prime⟩
-  let J := (braidedRestriction k (mulEquivOfPrimeCardEq card rfl : L ≃* G)).trans E.symm
+  obtain ⟨f⟩ := recog L card E
+  let J := (braidedRestriction k f).trans E.symm
   let F := J.equiv.functor ⋙ S.property.ι
   refine ⟨F,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,?_,?_⟩
   · intro V X
@@ -68,13 +76,13 @@ theorem prime_embedding :
 
 /-- Quotient by the regular function algebra. This does not assume that the
 chosen subcategory exhausts the Müger center. -/
-theorem prime_quotient :
+theorem quotient_of_recognition :
     ∃ (D : Type (max u v)) (_ : Category.{v} D) (_ : BraidedFusionCategory k D)
       (J : C ⥤ D) (_ : J.Braided) (_ : J.Additive) (_ : J.Linear k) (_ : J.Faithful),
       IsDominant J ∧ Recovered k G J ∧
       (∀ X, S.property X → IsSumOfTensorUnits (J.obj X)) ∧
       fusionGlobalFPDim (C := D) k = fusionGlobalFPDim (C := C) k / Nat.card G := by
-  obtain ⟨F,b,a,l,f,i,c,t⟩ := prime_embedding G prime S central tan mass
+  obtain ⟨F,b,a,l,f,i,c,t⟩ := embedding_of_recognition G S central tan mass recog
   let := braidedFusion F c
   let J := (rightModuleMonad (algebra F).X).free
   let : J.Braided := quotientBraided F c
@@ -85,5 +93,32 @@ theorem prime_quotient :
   · rw [← t]
     rintro X ⟨V,⟨e⟩⟩
     exact (free_isSumOfTensorUnits F V).iso (J.mapIso e)
+
+omit recog
+include prime
+
+omit [Fintype G] [IsAlgClosed k] [CharZero k] [Fintype (SimpleClass C)] central tan mass in
+theorem recognizes_prime : Recognizes G S := by
+  intro L group finite card E
+  let : Fact (Nat.card G).Prime := ⟨prime⟩
+  exact ⟨mulEquivOfPrimeCardEq card rfl⟩
+
+omit [Fintype G] in
+/-- Realize a transparent Tannakian subcategory as a central representation embedding. -/
+theorem prime_embedding :
+    ∃ (F : FDRep k G ⥤ C) (_ : F.Braided) (_ : F.Additive) (_ : F.Linear k)
+      (_ : F.Full) (_ : F.Faithful), (∀ V X, Centralizes X (F.obj V)) ∧
+        F.essImage = S.property :=
+  embedding_of_recognition G S central tan mass (recognizes_prime G prime S)
+
+/-- Quotient by the regular function algebra. This does not assume that the
+chosen subcategory exhausts the Müger center. -/
+theorem prime_quotient :
+    ∃ (D : Type (max u v)) (_ : Category.{v} D) (_ : BraidedFusionCategory k D)
+      (J : C ⥤ D) (_ : J.Braided) (_ : J.Additive) (_ : J.Linear k) (_ : J.Faithful),
+      IsDominant J ∧ Recovered k G J ∧
+      (∀ X, S.property X → IsSumOfTensorUnits (J.obj X)) ∧
+      fusionGlobalFPDim (C := D) k = fusionGlobalFPDim (C := C) k / Nat.card G :=
+  quotient_of_recognition G S central tan mass (recognizes_prime G prime S)
 
 end CatLib.Deequivariantization

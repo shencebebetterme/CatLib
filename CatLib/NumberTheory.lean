@@ -32,5 +32,6 @@ public import CatLib.NumberTheory.TotalPositivity
 public import CatLib.NumberTheory.TraceLattice
 public import CatLib.NumberTheory.UltrametricDeterminant
 public import CatLib.NumberTheory.WittTrace
+public import CatLib.NumberTheory.CongruenceProjection.Local
 
 /-! # Algebraic integers, cyclotomic fields and moment bounds -/

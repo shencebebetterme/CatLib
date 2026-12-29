@@ -9,6 +9,7 @@ public import CatLib.Classification.RankFour.RepD10.TensorClasses
 public import CatLib.Models.RepD10.Crossings
 public import CatLib.FusionCategory.FSymbol.TwistOfSymbols
 public import CatLib.FusionCategory.FSymbol.BraidingExt
+public import CatLib.FusionCategory.Grothendieck.MarkedRibbonChoices
 
 /-! # Exact choices on a fixed dihedral category
 
@@ -78,13 +79,9 @@ theorem braidingParameter_surjective (u : (Q.parameter : ℂ) = 1) :
   obtain ⟨P,h⟩ := (RankFour.RepD10.realizable_iff _).mpr z.property
   have same : Q.parameter = Marking.parameter P.identification :=
     Subtype.ext (u.trans (Marking.untwisted P.identification).symm)
-  obtain ⟨E,l,⟨m⟩,i⟩ := (Q.based_iff_parameter P.identification).mpr same
-  obtain ⟨⟨b,r⟩,_,tw⟩ := exists_ribbonChoices P.ribbon E.functor
+  obtain ⟨⟨b,r⟩,_,_,tw⟩ := ((Q.based_iff_parameter P.identification).mpr same).ribbonChoices P.ribbon
   refine ⟨b,Subtype.ext ?_⟩
-  have eq : SimpleClass.mapEquivalence E.functor (Q.indices 2) = P.labels 2 :=
-    SimpleClass.eq_of_nonempty_rep_iso ⟨SimpleClass.mapRepIso E.functor _ ≪≫ (i 2).some⟩
-  rw [Q.braidingParameter_twist r,
-    ← twistScalar_map_equivalence r P.ribbon E tw,eq,h]
+  exact (Q.braidingParameter_twist r).trans ((tw 2).trans h)
 
 def braidings (u : (Q.parameter : ℂ) = 1) : BraidedCategory C ≃ Root :=
   Equiv.ofBijective Q.braidingParameter
@@ -99,16 +96,11 @@ theorem card_braidings :
 
 /-- Each actual braiding admits a unique ribbon refinement. -/
 def forgetRibbon : RibbonChoices C ≃ BraidedCategory C := by
-  let f : RibbonChoices C → BraidedCategory C := Sigma.fst
-  have sub (b : BraidedCategory C) : Subsingleton (RibbonStructure C) := by
-    let := RankFour.RepD10.unique_pivot Q.table
-    exact RibbonStructure.subsingleton_of_unique_pivot C
-  refine Equiv.ofBijective f ⟨?_,?_⟩
-  · rintro ⟨b,r⟩ ⟨c,s⟩ (e : b = c)
-    subst c
-    exact congrArg (fun r => (⟨b,r⟩ : RibbonChoices C)) ((sub b).elim r s)
-  · intro b
-    exact ⟨⟨b,(RankFour.RepD10.exists_ribbon Q.table).some⟩,rfl⟩
+  let := RankFour.RepD10.unique_pivot Q.table
+  letI : ∀ b : BraidedCategory C, letI := b; Unique (RibbonStructure C) :=
+    fun b => letI := b; @uniqueOfSubsingleton _ (RibbonStructure.subsingleton_of_unique_pivot C)
+      (RankFour.RepD10.exists_ribbon Q.table).some
+  exact Equiv.sigmaUnique _ _
 
 theorem card_ribbonChoices :
     Nat.card (RibbonChoices C) = if (Q.parameter : ℂ) = 1 then 5 else 0 :=

@@ -104,5 +104,10 @@ public import CatLib.Classification.RankFive.RepAffine20.Classes
 public import CatLib.Classification.RankFive.RepFrobenius21.Classes
 public import CatLib.Classification.RankFive.AdjointThreeWittRule
 public import CatLib.Classification.RankFive.AdjointEightClasses
+public import CatLib.Classification.RankFive.Characters
+public import CatLib.Classification.RankFive.PerfectDimensions
+public import CatLib.Classification.RankFive.RepA5.Classes
+public import CatLib.Classification.RankFive.RepD14.Recognition
+public import CatLib.Classification.RankFive.RepS4.Classes
 
 /-! # Classification theorems by rank -/

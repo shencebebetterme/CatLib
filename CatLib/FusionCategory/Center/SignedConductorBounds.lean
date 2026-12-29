@@ -54,7 +54,8 @@ theorem ordinary_signed_conductor_bounds {N : ℕ} [NeZero N]
     let Fplus := ∑ o : O, wt (.inl o)
     let Fminus := ∑ i : I, wt (.inr i)
     Fminus + 2 * Fplus ≤ 4 * Fintype.card G / ξ.conductor ∧
-      Fminus ≤ Fintype.card G * ((ξ.conductor.gcd 4 : ℝ) / ξ.conductor) := by
+      Fminus ≤ Fintype.card G * ((ξ.conductor.gcd 4 : ℝ) / ξ.conductor) ∧
+      Fplus ≤ Fintype.card G * ((ξ.conductor.gcd 4 : ℝ) / ξ.conductor) := by
   classical
   intro wt plus minus
   let J := tensorSimplePerm Z.obj Z.square
@@ -97,13 +98,18 @@ theorem ordinary_signed_conductor_bounds {N : ℕ} [NeZero N]
     (fun o => by change (twistScalar ℂ r (J (A (.inl o)).1))⁻¹=1; dsimp only [J]; simp [(tA _).2,ordinary])
     (fun i => by change (twistScalar ℂ r (J (A (.inr i)).1))⁻¹^2=1; dsimp only [J]; rw [(tA _).2,signed]; norm_num)
     f (fun g i => ⟨(block g i).1,(block g i).2.1⟩)
+    (fun g o => by
+      obtain ⟨_,_,h10,h11⟩ := block g (.inl o)
+      change S (J (B g).1) (A (.inl o)).1= f g (.inl o) ∧ S (J (B g).1) (J (A (.inl o)).1)= -f g (.inl o)
+      dsimp only [S,J]; rw [h10,h11,ordinary]; simp [f])
     (fun g i => by
       obtain ⟨_,_,h10,h11⟩ := block g (.inr i)
       change S (J (B g).1) (A (.inr i)).1= -f g (.inr i) ∧ S (J (B g).1) (J (A (.inr i)).1)=f g (.inr i)
       dsimp only [S,J]; rw [h10,h11,signed]; simp [f])
     ξ η unit move
-  change (∑ i,wt (.inr i))+2*(∑ o,wt (.inl o))≤_ ∧ (∑ i,wt (.inr i))≤_
-  change (∑ i,‖z (.inr i)‖^2)+2*(∑ o,‖z (.inl o)‖^2)≤_ ∧ 4*(∑ i,‖z (.inr i)‖^2)≤_ at bounds
+  change (∑ i,wt (.inr i))+2*(∑ o,wt (.inl o))≤_ ∧ (∑ i,wt (.inr i))≤_ ∧ (∑ o,wt (.inl o))≤_
+  change (∑ i,‖z (.inr i)‖^2)+2*(∑ o,‖z (.inl o)‖^2)≤_ ∧
+    4*(∑ i,‖z (.inr i)‖^2)≤_ ∧ 4*(∑ o,‖z (.inl o)‖^2)≤_ at bounds
   simp only [weights,←Finset.mul_sum]
   constructor
   · rw [mul_div_assoc]; linarith only [bounds.1]

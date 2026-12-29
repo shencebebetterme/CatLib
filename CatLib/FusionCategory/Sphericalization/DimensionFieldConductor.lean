@@ -106,7 +106,8 @@ theorem dimensionField_character_conductor_bounds {O I : Type*} [Fintype O] [Fin
     let minus := ∑ i, dimensionFieldFourierWeight C η
       ⟨signedQuotientCodegree C (ψ i),signedQuotientCodegree_mem C (ψ i)⟩
     minus + 2*plus ≤ 4*Module.finrank ℚ K / c ∧
-      minus ≤ Module.finrank ℚ K * ((c.gcd 4 : ℝ) / c) := by
+      minus ≤ Module.finrank ℚ K * ((c.gcd 4 : ℝ) / c) ∧
+      plus ≤ Module.finrank ℚ K * ((c.gcd 4 : ℝ) / c) := by
   let := dimensionField_finite C
   let := dimensionField_isAbelianGalois C
   let := Fintype.ofFinite G
@@ -141,7 +142,8 @@ theorem dimensionField_character_conductor_bounds {O I : Type*} [Fintype O] [Fin
     rw [Fintype.card_eq_nat_card,IsGalois.card_aut_eq_finrank]
   dsimp only at bound ⊢
   change (∑ i, W (signedQuotientCodegree C (ψ i))) + 2*(∑ o, W (dualCodegree (χ o))) ≤
-      4*Fintype.card G / _ ∧ (∑ i, W (signedQuotientCodegree C (ψ i))) ≤ Fintype.card G * _ at bound
+      4*Fintype.card G / _ ∧ (∑ i, W (signedQuotientCodegree C (ψ i))) ≤ Fintype.card G * _ ∧
+      (∑ o, W (dualCodegree (χ o))) ≤ Fintype.card G * _ at bound
   have plus (o : O) : W (dualCodegree (χ o)) =
       dimensionFieldFourierWeight C η ⟨dualCodegree (χ o),ordinaryCodegree_conjugate_mem_dimensionField (χ o) 1⟩ :=
     wt ⟨dualCodegree (χ o),ordinaryCodegree_conjugate_mem_dimensionField (χ o) 1⟩

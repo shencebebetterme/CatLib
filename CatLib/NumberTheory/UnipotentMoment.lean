@@ -28,12 +28,6 @@ private theorem change_chart {A : Type*} [CommRing A] (a b c : A) (h : a*b*c=a) 
   · linear_combination -h
   · linear_combination -b*h
 
-private theorem swap {A : Type*} [CommRing A] (a : A) :
-    upper a * inversion A = inversion A * lower (-a) := by
-  apply Subtype.ext
-  change !![1,a;0,1] * !![0,-1;1,0] = !![0,-1;1,0] * !![1,0;-a,1]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply,Fin.sum_univ_two]
-
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
 variable (ρ : SL(2,ZMod N) →* (V ≃ₗᵢ[ℂ] V))
 
@@ -51,12 +45,12 @@ theorem unipotent_moment_bound (χ : DirichletCharacter ℂ N) (k : ℕ) (l q : 
   let w := ρ (inversion R) (ρ g v)
   have fix : ρ (upper (k:R)) w = w := by
     have e : upper (k:R) * (inversion R * g) = (inversion R * g) * upper ((k:R)*q^2) := by
-      rw [← mul_assoc,swap,mul_assoc,show lower (-(k:R))*g=g*upper ((k:R)*q^2)
+      rw [← mul_assoc,swap_unipotents,mul_assoc,show lower (-(k:R))*g=g*upper ((k:R)*q^2)
         from change_chart _ _ _ partialInv,← mul_assoc]
     have p := congrArg (fun t => ρ t v) e
     simpa only [map_mul,LinearIsometryEquiv.coe_mul,Function.comp_apply,fixed] using p
   have eq : inner ℂ (ρ (upper l) y) y = inner ℂ w y := by
-    have s := congrArg (fun t => ρ t v) (swap l)
+    have s := congrArg (fun t => ρ t v) (swap_unipotents l)
     simp only [map_mul,LinearIsometryEquiv.coe_mul,Function.comp_apply] at s
     unfold w g y
     rw [s,(ρ _).inner_map_map,(ρ _).inner_map_map,map_mul,LinearIsometryEquiv.coe_mul,

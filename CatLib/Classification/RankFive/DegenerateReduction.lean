@@ -38,16 +38,6 @@ local notation "Z" => (⊤ : ClosedSimpleClasses ℂ C).centralizer
 
 include rank
 
-private theorem near_of_four (S : ClosedSimpleClasses ℂ C) (four : Fintype.card S.Label = 4) :
-    ∃ x : I, ∀ i, S.mem i ↔ i ≠ x := by
-  have one : Fintype.card {i // ¬ S.mem i} = 1 := by
-    rw [Fintype.card_subtype_compl,four,rank]
-  obtain ⟨⟨x,hx⟩,unique⟩ := Fintype.card_eq_one_iff.mp one
-  refine ⟨x,fun i => ⟨fun h e => hx (e ▸ h),fun ne => ?_⟩⟩
-  by_contra miss
-  exact ne (congrArg Subtype.val (unique ⟨i,miss⟩))
-
-
 theorem integral_of_four_invertibles (four : Fintype.card (P).Label = 4) :
     IsIntegralFusion (C := C) ℂ := by
   obtain ⟨x,mem⟩ := near_of_four rank (P) four
@@ -73,42 +63,6 @@ theorem integral_of_four_invertibles (four : Fintype.card (P).Label = 4) :
   intro V
   exact ⟨∑ i : I, (Module.finrank ℂ (i.rep ⟶ V) : ℤ) * n i,
     by rw [fusionFPDim_sum_simples]; simp [hn]⟩
-
-/-- A rank two or three fusion subcategory has a nonunit invertible
-*inside it*. This also locates a transparent one in the small-center case. -/
-theorem small_subcategory_line (S : ClosedSimpleClasses ℂ C)
-    (small : Nat.card (SimpleClass S.Category) = 2 ∨ Nat.card (SimpleClass S.Category) = 3) :
-    ∃ i : I, i ≠ U ∧ (P).mem i ∧ S.mem i := by
-  let := SimpleClass.fintype ℂ S.Category
-  let Q := invertibles ℂ S.Category
-  have two : 1 < Nat.card Q.Label := by
-    rcases small with h | h
-    · have pt := pointed_subcategory_two rank S h
-      let e : Q.Label ≃ SimpleClass S.Category :=
-        Equiv.subtypeUnivEquiv (fun i => pt i.rep inferInstance)
-      rw [Nat.card_congr e,h]
-      decide
-    have law (a : RankThree.Model) (f : Fin 3 ≃ SimpleClass S.Category)
-        (t : (categoryTable ℂ f).Isomorphic (RankThree.table a))
-        (good : a ≠ .evenSU2Five) : 1 < Nat.card Q.Label := by
-      obtain ⟨M⟩ := (categorification_iff_isomorphic ℂ f (RankThree.table_laws a)).mpr t.symm
-      have eq := RankThree.card_tensorInvertible_simples a M
-      change 1 < Nat.card {X : SimpleClass S.Category // IsTensorInvertible X.rep}
-      rw [eq]
-      split_ifs <;> decide
-    let f := (Fintype.equivFinOfCardEq (Nat.card_eq_fintype_card.symm.trans h)).symm
-    let e := (Equiv.swap 0 (f.symm (fusionUnitClass ℂ))).trans f
-    rcases rules_subcategory_three rank S e (by simp [e]) with t | t
-    · exact law .pointed e t (by decide)
-    · exact law .repS3 e t (by decide)
-  rw [Nat.card_eq_fintype_card] at two
-  let := Fintype.one_lt_card_iff_nontrivial.mp two
-  obtain ⟨j,hj⟩ := exists_ne (⟨fusionUnitClass ℂ,Q.unit⟩ : Q.Label)
-  let i := S.simpleEquiv j.val
-  have v : IsTensorInvertible j.val.rep := j.property
-  refine ⟨i.val,fun he => hj (Subtype.ext (S.simpleEquiv.injective ?_)),
-    (v.map S.property.ι).of_iso (S.underlyingRepIso j.val).symm,i.property⟩
-  exact Subtype.ext (he.trans S.unit_label.symm)
 
 /-- A degenerate, nonintegral rank-five braided category contains a
 nontrivial transparent invertible simple. -/

@@ -40,6 +40,16 @@ private theorem numbering {n : ℕ} [NeZero n] (r : Fintype.card (SimpleClass C)
 
 include rank
 
+/-- The simple labels outside a rank-four fusion subcategory form a singleton. -/
+theorem near_of_four (S : ClosedSimpleClasses ℂ C) (four : Fintype.card S.Label = 4) :
+    ∃ x : SimpleClass C, ∀ i, S.mem i ↔ i ≠ x := by
+  have one : Fintype.card {i // ¬ S.mem i} = 1 := by
+    rw [Fintype.card_subtype_compl,four,rank]
+  obtain ⟨⟨x,hx⟩,unique⟩ := Fintype.card_eq_one_iff.mp one
+  refine ⟨x,fun i => ⟨fun h e => hx (e ▸ h),fun ne => ?_⟩⟩
+  by_contra miss
+  exact ne (congrArg Subtype.val (unique ⟨i,miss⟩))
+
 /-- In rank five a rank-two fusion subcategory must be pointed. -/
 theorem pointed_subcategory_two (h : Nat.card (SimpleClass S.Category) = 2) :
     IsPointedTensorCategory (C := S.Category) := by
@@ -81,9 +91,32 @@ theorem weaklyIntegral_subcategory (h : Nat.card (SimpleClass S.Category) = 2 �
     apply (RankThree.weaklyIntegral_classification_iff f hf).mpr
     exact (rules_subcategory_three rank S f hf).imp_right Or.inr
 
-/-- Every subcategory of rank two or three supplies a nontrivial invertible. -/
-theorem invertible_of_subcategory (h : Nat.card (SimpleClass S.Category) = 2 ∨
-    Nat.card (SimpleClass S.Category) = 3) : Nontrivial (Skeleton C)ˣ := by
+omit rank in
+/-- A nonunit invertible in a fusion subcategory is one in the ambient category. -/
+theorem line_of_subcategory
+    (i : SimpleClass S.Category) (ne : i ≠ fusionUnitClass ℂ) (inv : IsTensorInvertible i.rep) :
+    ∃ j : SimpleClass C, j ≠ fusionUnitClass ℂ ∧ IsTensorInvertible j.rep ∧ S.mem j := by
+  let j := S.simpleEquiv i
+  refine ⟨j.val,fun he => ne (S.simpleEquiv.injective ?_),
+    (inv.map S.property.ι).of_iso (S.underlyingRepIso i).symm,j.property⟩
+  exact Subtype.ext (he.trans S.unit_label.symm)
+
+omit rank [Fintype (SimpleClass C)] in
+/-- A nonunit invertible represents a nonidentity unit in the skeleton. -/
+theorem nontrivial_units_of_label (j : SimpleClass C) (ne : j ≠ fusionUnitClass ℂ)
+    (ji : IsTensorInvertible j.rep) : Nontrivial (Skeleton C)ˣ := by
+  let u := ((isTensorInvertible_iff_isUnit _).mp ji).unit
+  refine ⟨u,1,fun e => ne ?_⟩
+  have eq : toSkeleton j.rep = toSkeleton (𝟙_ C) := congrArg Units.val e
+  obtain ⟨iso⟩ := toSkeleton_eq_toSkeleton_iff.mp eq
+  exact j.of_rep.symm.trans ((SimpleClass.of_eq_iff.mpr
+    ⟨iso ≪≫ (fusionUnitClassRepIso ℂ).symm⟩).trans (fusionUnitClass ℂ).of_rep)
+
+/-- Every subcategory of rank two or three supplies a nonunit invertible
+inside it. This also locates a transparent one in the small-center case. -/
+theorem small_subcategory_line (h : Nat.card (SimpleClass S.Category) = 2 ∨
+    Nat.card (SimpleClass S.Category) = 3) :
+    ∃ j : SimpleClass C, j ≠ fusionUnitClass ℂ ∧ IsTensorInvertible j.rep ∧ S.mem j := by
   let := SimpleClass.fintype ℂ S.Category
   have find : ∃ i : SimpleClass S.Category, i ≠ fusionUnitClass ℂ ∧ IsTensorInvertible i.rep := by
     rcases h with h | h
@@ -106,14 +139,12 @@ theorem invertible_of_subcategory (h : Nat.card (SimpleClass S.Category) = 2 ∨
       exact ⟨e 2, eu ▸ e.injective.ne (by decide : (2 : Fin 3) ≠ 0),
         (RankThree.model_tensorInvertible_iff a e eu eq 2).mpr mem⟩
   obtain ⟨i,ne,inv⟩ := find
-  let j := (S.simpleEquiv i).val
-  have ji : IsTensorInvertible j.rep := (inv.map S.property.ι).of_iso (S.underlyingRepIso i).symm
-  let u := ((isTensorInvertible_iff_isUnit _).mp ji).unit
-  refine ⟨u,1,fun e => ne (S.simpleEquiv.injective (Subtype.ext ?_))⟩
-  have eq : toSkeleton j.rep = toSkeleton (𝟙_ C) := congrArg Units.val e
-  obtain ⟨iso⟩ := toSkeleton_eq_toSkeleton_iff.mp eq
-  rw [S.unit_label]
-  exact j.of_rep.symm.trans ((SimpleClass.of_eq_iff.mpr
-    ⟨iso ≪≫ (fusionUnitClassRepIso ℂ).symm⟩).trans (fusionUnitClass ℂ).of_rep)
+  exact line_of_subcategory S i ne inv
+
+/-- Every subcategory of rank two or three supplies a nontrivial invertible. -/
+theorem invertible_of_subcategory (h : Nat.card (SimpleClass S.Category) = 2 ∨
+    Nat.card (SimpleClass S.Category) = 3) : Nontrivial (Skeleton C)ˣ := by
+  obtain ⟨i,ne,inv,_⟩ := small_subcategory_line rank S h
+  exact nontrivial_units_of_label i ne inv
 
 end CatLib.RankFive

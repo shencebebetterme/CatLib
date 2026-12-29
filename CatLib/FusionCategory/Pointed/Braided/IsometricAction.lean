@@ -14,13 +14,14 @@ import CatLib.Models.GradedVec.Twist.BraidedFunctorIso
 import CatLib.TensorCategory.Semisimple.GradingCharacter
 import CatLib.TensorCategory.SimpleGroup.Laws
 
-/-! # Braided lifts of coprime isometric actions on a pointed model
+/-! # Braided lifts of isometric actions on a pointed model
 
 An isometric permutation of the degrees lifts to a braided equivalence,
 whose class is detected on lines. When raising to the order of the acting
 group has a power inverse on the degree group, the same holds on tensor
 automorphisms of the identity. Averaging gives a coherent action, unique
-up to isomorphism over the prescribed permutations.
+up to isomorphism over the prescribed permutations. The same conclusion
+holds for averaging by a conjugation-stable inverse pair.
 -/
 
 @[expose] public section
@@ -32,12 +33,12 @@ set_option maxHeartbeats 750000
 
 open BraidedAutEquivClass CategoricalGroupAction
 
-/-- An isometric action together with the coprimality condition in power form. -/
+/-- An isometric action together with a contraction on the degree group. -/
 structure IsometricAction (G : Type*) [Group G] [Fintype G] {H : Type}
     [CommGroup H] [Fintype H] (v : cocycles H ℂˣ) where
   onDegrees : G →* MulAut H
   isometry : ∀ g a, v.val.2 (onDegrees g a) (onDegrees g a) = v.val.2 a a
-  power : ∃ n : ℕ, ∀ a : H, (a ^ Fintype.card G) ^ n = a
+  averaging : TwistedAveraging onDegrees
 
 namespace IsometricAction
 variable {G : Type*} [Group G] [Fintype G] {H : Type} [CommGroup H] [Fintype H]
@@ -86,13 +87,8 @@ theorem represents_iff (g : G) (T : LinearBraidedEquivalence ℂ (RibbonModel v)
     exact ⟨i.app _ ≪≫ ((exists_permutation K g).choose_spec a).some⟩
   · exact fun h => same_permutation K g h (exists_permutation K g).choose_spec
 
-include K in
-theorem identity_card_pow :
-    ∃ n : ℕ, ∀ s : TensorIdentityAut (RibbonModel v), (s ^ Fintype.card G) ^ n = s := by
-  obtain ⟨n,hn⟩ := K.power
-  refine ⟨n, fun s => ?_⟩
-  let ss := IsMultifusionCategory.semisimple ℂ (C := RibbonModel v)
-  let χ := TensorIdentityAut.characterEquiv ℂ ss
+/-- The character obtained by evaluating on the homogeneous lines. -/
+private def scalarCharacter (s : TensorIdentityAut (RibbonModel v)) : H →* ℂˣ := by
   let e := RibbonModel.labels v
   have d (a : H) : (e a).rep ≅ RibbonModel.line v a := SimpleClass.repOfIso (RibbonModel.line v a)
   have mul (a c : H) :
@@ -101,7 +97,38 @@ theorem identity_card_pow :
     apply s.simpleScalar_tensor ℂ _ _ _ (f := j.hom)
     intro h
     exact id_nonzero _ (by rw [← j.hom_inv_id,h,Limits.zero_comp])
-  let f := MonoidHom.mk' (fun a => s.simpleScalar ℂ (e a)) mul
+  exact MonoidHom.mk' (fun a => s.simpleScalar ℂ (e a)) mul
+
+private theorem coefficient_scalar (g : G) (s : TensorIdentityAut (RibbonModel v)) (a : H) :
+    scalarCharacter (coefficients (classes K) g s) a =
+      scalarCharacter s (K.onDegrees g⁻¹ a) := by
+  let R := representatives (classes K)
+  let e := RibbonModel.labels v
+  let b := K.onDegrees g⁻¹ a
+  let d (c : H) : (e c).rep ≅ RibbonModel.line v c := SimpleClass.repOfIso (RibbonModel.line v c)
+  have mul : K.onDegrees g b = a := by
+    dsimp [b]
+    rw [← MulAut.mul_apply,← map_mul,mul_inv_cancel,map_one]
+    rfl
+  let i : (R.F g).obj (e b).rep ≅ (e a).rep := (R.F g).mapIso (d b) ≪≫
+    ((represents_iff K g _).mp (R.represents g) b).some ≪≫
+    eqToIso (congrArg (RibbonModel.line v) mul) ≪≫ (d a).symm
+  have nz : i.hom ≠ 0 := fun h => id_nonzero _ (by rw [← i.inv_hom_id,h,Limits.comp_zero])
+  have eq := (coefficients (classes K) g s).naturality i.hom
+  rw [R.coefficients_app, s.simpleScalar_spec ℂ, (R.F g).map_smul, (R.F g).map_id,
+    TensorIdentityAut.simpleScalar_spec ℂ, Linear.comp_smul, Linear.smul_comp,
+    Category.id_comp,Category.comp_id] at eq
+  exact Units.ext (smul_left_injective ℂ nz eq)
+
+omit [Group G] in
+theorem identity_card_pow (p : ∃ n : ℕ, ∀ a : H, (a ^ Fintype.card G) ^ n = a) :
+    ∃ n : ℕ, ∀ s : TensorIdentityAut (RibbonModel v), (s ^ Fintype.card G) ^ n = s := by
+  obtain ⟨n,hn⟩ := p
+  refine ⟨n, fun s => ?_⟩
+  let ss := IsMultifusionCategory.semisimple ℂ (C := RibbonModel v)
+  let χ := TensorIdentityAut.characterEquiv ℂ ss
+  let e := RibbonModel.labels v
+  let f := scalarCharacter s
   apply χ.injective
   rw [map_pow,map_pow]
   apply MonoidHom.ext
@@ -114,8 +141,31 @@ theorem identity_card_pow :
   change (f a ^ Fintype.card G) ^ n = f a
   rw [← map_pow,← map_pow,hn]
 
+theorem identity_averaging : TwistedAveraging (coefficients (classes K)) := by
+  cases K.averaging with
+  | power p => exact .power (identity_card_pow p)
+  | pair t stable sum =>
+    refine .pair t stable fun s => ?_
+    let ss := IsMultifusionCategory.semisimple ℂ (C := RibbonModel v)
+    let χ := TensorIdentityAut.characterEquiv ℂ ss
+    let e := RibbonModel.labels v
+    apply χ.injective
+    rw [map_mul,map_pow]
+    apply MonoidHom.ext
+    intro g
+    obtain ⟨i,rfl⟩ := semisimpleUniversalGrading_faithful ℂ ss g
+    obtain ⟨a,rfl⟩ := e.surjective i
+    rw [MonoidHom.mul_apply,MonoidHom.pow_apply]
+    change (TensorIdentityAut.character ℂ ss _ _ * TensorIdentityAut.character ℂ ss _ _) =
+      s.character ℂ ss _ ^ 3
+    rw [TensorIdentityAut.character_degree,TensorIdentityAut.character_degree,
+      TensorIdentityAut.character_degree]
+    change scalarCharacter (coefficients (classes K) t s) a *
+      scalarCharacter (coefficients (classes K) t⁻¹ s) a = scalarCharacter s a ^ 3
+    rw [coefficient_scalar,coefficient_scalar,inv_inv,mul_comm,← map_mul,sum,map_pow]
+
 /-- A coherent realization of the given permutations in the braided category. -/
-def lift : Lift (classes K) := (lift_of_card_pow _ (identity_card_pow K)).some
+def lift : Lift (classes K) := (lift_of_averaging _ (identity_averaging K)).some
 
 theorem acts (g : G) (a : H) :
     letI := (lift K).action
@@ -156,7 +206,7 @@ theorem comparison (x : H → D) (hx : TensorCategory.IsGroupOfSimples x)
       ⟨E.equiv.inverse.mapIso ((act D g).mapIso (he a).some ≪≫ (permutation g a).some ≪≫
         (he (K.onDegrees g a)).some.symm) ≪≫ (E.equiv.unitIso.app _).symm⟩ }
   obtain ⟨J⟩ := Lift.equivariant_congr
-    (Lift.isomorphic_of_card_pow (identity_card_pow K) L (lift K))
+    (Lift.isomorphic_of_averaging (identity_averaging K) L (lift K))
   let Q : LinearBraidedEquivalence ℂ (Model K) (EquivariantObject G (RibbonModel v)) := J
   exact ⟨Q.trans (braidedComparison G E)⟩
 

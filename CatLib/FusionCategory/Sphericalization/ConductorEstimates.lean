@@ -92,8 +92,9 @@ theorem ordinary_signed_conductor_bounds {N : ℕ} [NeZero N]
     let Fminus := ∑ i : I, wt (.inr i)
     Fminus + 2 * Fplus ≤ 4 * Fintype.card G / ξ.conductor ∧
       Fminus ≤ Fintype.card G * ((ξ.conductor.gcd 4 : ℝ) / ξ.conductor) := by
-  simpa only [dualCodegree_eq_codegree sd] using NegativeCentralInvolution.ordinary_signed_conductor_bounds
+  have bounds := NegativeCentralInvolution.ordinary_signed_conductor_bounds
     (coverPivotal_spherical sd) (negativeCentralInvolution sd) Q.matrices Q.conjugation
     Q.diagonal_action σ distinct χ inj ordinary signed ξ η unit orbit
+  simpa only [dualCodegree_eq_codegree sd] using And.intro bounds.1 bounds.2.1
 
 end CatLib.SelfDualSphericalization

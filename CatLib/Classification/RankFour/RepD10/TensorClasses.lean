@@ -169,13 +169,8 @@ theorem tensor_forget (x : BraidedClass) :
 
 theorem card_nonbraidable :
     Nat.card {x : TensorClass // ¬ ∃ y : BraidedClass,
-      BraidedRealization.forgetBraiding ℂ laws y = x} = 2 := by
-  let e := tensorClasses.subtypeEquiv
-    (p := fun x => ¬ ∃ y : BraidedClass, BraidedRealization.forgetBraiding ℂ laws y = x)
-    (q := fun z => z ≠ 0)
-    (fun x => by rw [braidable_iff,← ordinary_tensor,tensorClasses.injective.ne_iff])
-  rw [Nat.card_congr e,Nat.card_eq_fintype_card]
-  decide
+      BraidedRealization.forgetBraiding ℂ laws y = x} = 2 :=
+  only_ordinary.card_nonbraidable (braidedClasses.symm 0) tensorClasses
 
 theorem representative_braidable_iff (t : Fin 3) :
     Nonempty (BraidedCategory (tensorRepresentative t).C) ↔ t = 0 :=

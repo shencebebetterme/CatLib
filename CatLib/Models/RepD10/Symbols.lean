@@ -6,7 +6,7 @@ Created: 2026-12-30 04:11:50 +08:00
 module
 
 public import CatLib.Models.RepD10.Gauge
-public import CatLib.FusionCategory.FSymbol.RootTerm
+public import CatLib.Models.Dihedral.Symbols
 
 /-! # Recoupling matrices of the dihedral rule
 
@@ -94,32 +94,21 @@ def onPath (a b c t x y : Fin 4) : Term :=
 
 /-- Twice the matrix with zero extension to inadmissible channels. -/
 def numerator (a b c t x y : Fin 4) : Term :=
-  if N a b x ∧ N x c t ∧ N b c y ∧ N a y t then onPath a b c t x y else ⟨0,0⟩
+  Dihedral.Symbols.extend N onPath a b c t x y
 
-/-- Transpose, invert the root, and account for the ratio of dimensions
-of the two intermediate channels in a nontrivial block. -/
+/-- Transpose and correct for the intermediate dimensions. -/
 def invNumerator (a b c t y x : Fin 4) : Term :=
-  let w := (numerator a b c t x y).bar
-  if a.val ≥ 2 ∧ b.val ≥ 2 ∧ c.val ≥ 2 ∧ t.val ≥ 2 then
-    if x.val < 2 ∧ y.val ≥ 2 then ⟨w.n / 2,w.p⟩
-    else if x.val ≥ 2 ∧ y.val < 2 then ⟨w.n * 2,w.p⟩ else w
-  else w
+  Dihedral.Symbols.transpose numerator a b c t y x
 
-noncomputable def symbol (z : ℂ) : Table :=
-  fun a b c t x y => RootTerm.eval z (numerator a b c t x y) / 2
+noncomputable def symbol (z : ℂ) : Table := Dihedral.Symbols.evaluate numerator z
 
-noncomputable def inverse (z : ℂ) : Table :=
-  fun a b c t y x => RootTerm.eval z (invNumerator a b c t y x) / 2
+noncomputable def inverse (z : ℂ) : Table := Dihedral.Symbols.evaluate invNumerator z
 
-theorem supported (z : ℂ) : Supported N (symbol z) := by
-  intro a b c t x y h
-  by_contra hn
-  simp [symbol, numerator, hn] at h
+theorem supported (z : ℂ) : Supported N (symbol z) :=
+  Dihedral.Symbols.supported N onPath z
 
-theorem normalized (z : ℂ) : Normalized N 0 (symbol z) := by
-  have h : ∀ a c t, N a c t → numerator a 0 c t a c = ⟨2,0⟩ := by decide +kernel
-  intro a c t ht
-  norm_num [symbol, h a c t ht]
+theorem normalized (z : ℂ) : Normalized N 0 (symbol z) :=
+  Dihedral.Symbols.normalized (A := numerator) (by decide +kernel) z
 
 theorem phase_symbol (z : ℂ) : phase (symbol z) = z := by
   change -(RootTerm.eval z (⟨-2,1⟩ : Term) / 2 / (RootTerm.eval z (⟨2,0⟩ : Term) / 2)) = z

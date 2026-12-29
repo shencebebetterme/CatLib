@@ -41,16 +41,8 @@ local instance : MonoidalCategory (TensorModel z) :=
   FusionMat.monoidalCategory _ _ _ _ (coherent z.property)
 
 theorem rigid : Nonempty (RigidCategory (TensorModel z)) := by
-  have f : ∀ i, numerator i i i i 0 0 = ⟨if i.val < 2 then 2 else 1,0⟩ := by decide +kernel
-  have g : ∀ i, invNumerator i i i i 0 0 = ⟨if i.val < 2 then 2 else 1,0⟩ := by decide +kernel
-  refine (coherent z.property).rigid id (fun _ => rfl) (by decide)
-    (fun x => if x.val < 2 then 1 else 2) ?_ ?_
-  · intro i
-    simp only [symbol,id_eq,f]
-    split <;> norm_num
-  · intro i
-    simp only [inverse,id_eq,g]
-    split <;> norm_num
+  exact Dihedral.Symbols.rigid (A := numerator) (B := invNumerator)
+    (coherent z.property) (by decide) (by decide +kernel) (by decide +kernel)
 
 instance fusion : FusionCategory ℂ (TensorModel z) :=
   (coherent z.property).fusion (rigid z)

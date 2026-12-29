@@ -25,7 +25,7 @@ variable (b : Bool)
 def triality : IsometricAction Three (cocycle b) where
   onDegrees := rotate
   isometry g a := by simp [diagonal]
-  power := ⟨1,fun a => by rw [card_three,pow_one,pow_succ,Klein.square,one_mul]⟩
+  averaging := .power ⟨1,fun a => by rw [card_three,pow_one,pow_succ,Klein.square,one_mul]⟩
 
 /-- The two braided models are indexed by the common spin on nonunit lines. -/
 abbrev Model := (triality b).Model

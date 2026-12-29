@@ -6,7 +6,7 @@ Created: 2026-12-30 04:07:58 +08:00
 module
 
 public import CatLib.Models.RepD10.Support
-public import CatLib.FusionCategory.Matrix.Coherent
+public import CatLib.FusionCategory.Matrix.TwoRows
 
 /-! # A unital choice of trivalent bases for the dihedral rule
 
@@ -75,22 +75,6 @@ private theorem offDiagonal_ne : F 2 3 2 3 3 2 ≠ 0 := by
   rw [z, mul_zero] at p
   exact mul_ne_zero h88 h33 p
 
-private theorem corner_ne : F 2 2 3 3 0 2 ≠ 0 := by
-  have h19 : F 2 1 3 2 2 3 ≠ 0 := h.2.2.1.ne_zero h.1 (by decide) (by decide) (by decide)
-  have h22 : F 2 2 1 1 0 2 ≠ 0 := h.2.2.1.ne_zero h.1 (by decide) (by decide) (by decide)
-  have l : ∀ {t u y}, N t u y → F 0 t u y t y = 1 :=
-    h.2.2.2.1.left_unit h.2.1 h.1 h.2.2.1 unit_left
-  have p := h.2.1 2 2 1 3 3 0 1 3 2
-  simp (disch := decide +kernel) only [Fin.sum_univ_four, h.1.eq_zero, l,
-    mul_zero, zero_add, add_zero, one_mul] at p
-  intro z
-  rw [z, eq_comm] at p
-  have t := (mul_eq_zero.mp ((mul_eq_zero.mp p).resolve_right h19)).resolve_left h22
-  have v := h.2.2.1.2 2 2 3 3 2 2
-  rw [ite_eq_left (by decide), Fin.sum_univ_four] at v
-  simp (disch := decide +kernel) only [h.1.eq_zero, z, t, mul_zero, zero_add] at v
-  exact zero_ne_one v
-
 set_option maxHeartbeats 2000000 in
 theorem fix : ∃ g : Gauge, UnitalGauge 0 g ∧ Fixed (gauge g F) := by
   have h6 : F 1 2 2 3 2 3 ≠ 0 := h.2.2.1.ne_zero h.1 (by decide) (by decide) (by decide)
@@ -99,7 +83,8 @@ theorem fix : ∃ g : Gauge, UnitalGauge 0 g ∧ Fixed (gauge g F) := by
   have h33 : F 2 2 2 3 3 3 ≠ 0 := h.2.2.1.ne_zero h.1 (by decide) (by decide) (by decide)
   have h34 : F 2 2 3 0 3 2 ≠ 0 := h.2.2.1.ne_zero h.1 (by decide) (by decide) (by decide)
   have h36 : F 2 2 3 2 3 3 ≠ 0 := h.2.2.1.ne_zero h.1 (by decide) (by decide) (by decide)
-  have h37 := corner_ne h
+  have h37 := h.unit_entry_ne_of_two_rows 1 2 3 (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide)
   have h44 : F 2 3 2 1 2 2 ≠ 0 := h.2.2.1.ne_zero h.1 (by decide) (by decide) (by decide)
   have h48 := offDiagonal_ne h
   have h58 : F 3 1 2 2 3 2 ≠ 0 := h.2.2.1.ne_zero h.1 (by decide) (by decide) (by decide)

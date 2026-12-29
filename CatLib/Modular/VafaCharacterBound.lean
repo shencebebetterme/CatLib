@@ -6,6 +6,7 @@ Created: 2026-12-12 15:00:12 +08:00
 module
 
 public import CatLib.Modular.VafaCasimir
+public import CatLib.NumberTheory.IntegralDivLcm
 
 /-! # From all characters to the twist period
 
@@ -24,26 +25,6 @@ set_option backward.isDefEq.respectTransparency false
 
 variable {k : Type*} [Field k] [CharZero k]
 
-/-- Bézout combines two algebraic-integer divisibilities. -/
-theorem integral_div_lcm {x : k} {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0)
-    (ia : IsIntegral ℤ (x / a)) (ib : IsIntegral ℤ (x / b)) :
-    IsIntegral ℤ (x / (Nat.lcm a b : ℕ)) := by
-  have hl : (Nat.lcm a b : k) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.lcm_ne_zero ha hb)
-  have eq : ((a : k) * (a.gcdA b : k) + (b : k) * (a.gcdB b : k)) *
-      (Nat.lcm a b : k) = (a : k) * b := by
-    have w := Nat.gcd_eq_gcd_ab a b
-    have w' : (a.gcd b : k) = (a : k) * (a.gcdA b : k) + (b : k) * (a.gcdB b : k) := by
-      exact_mod_cast w
-    rw [← w', ← Nat.cast_mul, Nat.gcd_mul_lcm, Nat.cast_mul]
-  have h : x / (Nat.lcm a b : ℕ) =
-      (a.gcdA b : k) * (x / b) + (a.gcdB b : k) * (x / a) := by
-    have : (a : k) ≠ 0 := Nat.cast_ne_zero.mpr ha
-    have : (b : k) ≠ 0 := Nat.cast_ne_zero.mpr hb
-    field_simp
-    linear_combination -x * eq
-  rw [h]
-  exact ((isIntegral_intCast (a.gcdA b)).mul ib).add ((isIntegral_intCast (a.gcdB b)).mul ia)
-
 /-- A common multiple of finitely many positive orders is divisible by their lcm. -/
 theorem integral_div_period {I : Type*} [Fintype I] [Nonempty I] (x : k) (N : I → ℕ)
     (hn : ∀ i, N i ≠ 0) (h : ∀ i, IsIntegral ℤ (x / N i)) :
@@ -52,12 +33,7 @@ theorem integral_div_period {I : Type*} [Fintype I] [Nonempty I] (x : k) (N : I 
     let i := Classical.arbitrary I
     have w := (h i).mul (isIntegral_natCast (N i))
     rwa [div_mul_cancel₀ _ (Nat.cast_ne_zero.mpr (hn i))] at w
-  generalize (Finset.univ : Finset I) = s
-  induction s using Finset.induction_on with
-  | empty => simpa using hx
-  | @insert i s _ ih =>
-    rw [Finset.lcm_insert]
-    exact integral_div_lcm (hn i) (Finset.lcm_ne_zero_iff.mpr (fun j _ => hn j)) (h i) ih
+  exact ModularData.isIntegral_div_finset_lcm Finset.univ N hx (fun i _ => hn i) fun i _ => h i
 
 variable {n : ℕ} {t : FusionTable n} {u : Fin n} {d : Fin n → Fin n} (h : t.Laws u d)
     (sym : ∀ i j p, t i j p = t j i p)

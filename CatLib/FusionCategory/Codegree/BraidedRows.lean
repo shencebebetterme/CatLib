@@ -20,6 +20,24 @@ open scoped Classical ComplexConjugate IntermediateField
 open IntermediateField
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
+theorem rows_of_commute {C : Type*} [Category* C] [FusionCategory ℂ C]
+    [Fintype (SimpleClass C)]
+    (comm : ∀ x y : GrothendieckRing C, Commute x y) :
+    ∃ χ : SimpleClass C → GrothendieckRing C →+* ℂ, Function.Bijective χ := by
+  let E := (fusionCategorification (C := C) ℂ).ringEquiv
+  let : CommRing (fusionMatrixAlgebra (C := C) ℂ) := {
+    (inferInstance : Ring (fusionMatrixAlgebra (C := C) ℂ)) with
+    mul_comm := fun a b => E.injective (by rw [map_mul,map_mul];exact (comm _ _).eq) }
+  obtain ⟨χ,h⟩ := (fusionBasedRingData (C := C) ℂ).exists_complex_characters
+  let ρ (i : SimpleClass C) := (χ i).comp E.symm.toRingHom
+  have inj : Function.Injective ρ := by
+    intro i j eq
+    apply h
+    apply RingHom.ext
+    intro x
+    simpa [ρ] using DFunLike.congr_fun eq (E x)
+  exact ⟨ρ,inj,characters_exhaustive (simpleBasis (C := C) ℂ) ρ inj rfl⟩
+
 variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] [Fintype (SimpleClass C)]
 local notation "L" => SimpleClass C
 
@@ -43,18 +61,6 @@ theorem braided_commute (x y : GrothendieckRing C) : Commute x y := by
 characters alone account for the whole rank. -/
 theorem braided_rows :
     ∃ χ : L → GrothendieckRing C →+* ℂ, Function.Bijective χ := by
-  let E := (fusionCategorification (C := C) ℂ).ringEquiv
-  let : CommRing (fusionMatrixAlgebra (C := C) ℂ) := {
-    (inferInstance : Ring (fusionMatrixAlgebra (C := C) ℂ)) with
-    mul_comm := fun a b => E.injective (by rw [map_mul,map_mul];exact (braided_commute _ _).eq) }
-  obtain ⟨χ,h⟩ := (fusionBasedRingData (C := C) ℂ).exists_complex_characters
-  let ρ (i : L) := (χ i).comp E.symm.toRingHom
-  have inj : Function.Injective ρ := by
-    intro i j eq
-    apply h
-    apply RingHom.ext
-    intro x
-    simpa [ρ] using DFunLike.congr_fun eq (E x)
-  exact ⟨ρ,inj,characters_exhaustive (simpleBasis (C := C) ℂ) ρ inj rfl⟩
+  exact rows_of_commute braided_commute
 
 end CatLib.Codegree

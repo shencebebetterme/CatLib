@@ -43,7 +43,7 @@ private theorem ker_parameter (a : R) {u : Rˣ}
   change (u:R)=1+(g:R)*w
   rw [←eq]; ring
 
-private theorem exists_moving_parameter (χ : DirichletCharacter ℂ N) (a : R)
+theorem exists_moving_parameter (χ : DirichletCharacter ℂ N) (a : R)
     (h : ¬χ.conductor ∣ a.val) :
     ∃ (u : Rˣ) (x : R), χ.toUnitHom u ≠ 1 ∧ (u:R)=1+a*x := by
   have hd := Nat.gcd_dvd_right a.val N
@@ -176,7 +176,7 @@ def diagonal (u : Aˣ) : SL(2,A) :=
 def inversion (A : Type*) [CommRing A] : SL(2,A) :=
   ⟨!![0,-1;1,0], by simp [Matrix.det_fin_two_of]⟩
 
-private theorem gauss_decomposition (a b : A) (u : Aˣ) (h : (u:A)=1+a*b) :
+theorem gauss_decomposition (a b : A) (u : Aˣ) (h : (u:A)=1+a*b) :
     upper (a*(↑u⁻¹:A)) * lower (b*(u:A)) =
       lower b * diagonal u * upper (a*(↑u⁻¹:A)^2) := by
   apply Subtype.ext
@@ -187,12 +187,12 @@ private theorem gauss_decomposition (a b : A) (u : Aˣ) (h : (u:A)=1+a*b) :
   · linear_combination -a*(↑u⁻¹:A)*(u.mul_inv)
   · linear_combination (↑u⁻¹:A)*h - (u.inv_mul) - a*b*(↑u⁻¹:A)*(u.mul_inv)
 
-private theorem lower_add (a b : A) : lower (a+b)=lower a * lower b := by
+theorem lower_add (a b : A) : lower (a+b)=lower a * lower b := by
   apply Subtype.ext
   change !![1,0;_,1] = !![1,0;_,1] * !![1,0;_,1]
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply,Fin.sum_univ_two,add_comm]
 
-private theorem swap_unipotents (a : A) : upper a * inversion A = inversion A * lower (-a) := by
+theorem swap_unipotents (a : A) : upper a * inversion A = inversion A * lower (-a) := by
   apply Subtype.ext
   change !![1,_;0,1] * !![0,-1;1,0] = !![0,-1;1,0] * !![1,0;_,1]
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply,Fin.sum_univ_two]
@@ -201,22 +201,23 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
 variable (ρ : SL(2,ZMod N) →* (V ≃ₗᵢ[ℂ] V))
 
 omit [NeZero N] in
-private theorem lower_coefficient (χ : DirichletCharacter ℂ N) (k : ℕ) (v : V)
+theorem lower_coefficient (χ : DirichletCharacter ℂ N) (k : ℕ) (v w : V)
     (fixed : ∀ b : R, ρ (upper ((k:R)*b)) v = v)
+    (left : ∀ b : R, ρ (upper ((k:R)*b)) w = w)
     (eigen : ∀ u : Rˣ, ρ (diagonal u) v = χ u • v)
     (t x : R) (u : Rˣ) (hu : (u:R)=1+(k:R)^2*t*x) :
-    inner ℂ v (ρ (lower ((k:R)*(t*(u:R)))) v) =
-      χ u * inner ℂ v (ρ (lower ((k:R)*t)) v) := by
+    inner ℂ w (ρ (lower ((k:R)*(t*(u:R)))) v) =
+      χ u * inner ℂ w (ρ (lower ((k:R)*t)) v) := by
   let a : R := (k:R)*x
   let b : R := (k:R)*t
   have G := gauss_decomposition a b u (by rw [hu]; dsimp [a,b]; ring)
-  have leftFix : ρ (upper (a*(↑u⁻¹:R))) v = v := by simpa [a,mul_assoc] using fixed (x*(↑u⁻¹:R))
+  have leftFix : ρ (upper (a*(↑u⁻¹:R))) w = w := by simpa [a,mul_assoc] using left (x*(↑u⁻¹:R))
   have rightFix : ρ (upper (a*(↑u⁻¹:R)^2)) v = v := by simpa [a,mul_assoc] using fixed (x*(↑u⁻¹:R)^2)
   have eq := congrArg (fun g : SL(2,R) => ρ g v) G
   simp only [map_mul,LinearIsometryEquiv.coe_mul,Function.comp_apply,rightFix,eigen,map_smul] at eq
   rw [←mul_assoc]
   calc
-    _ = inner ℂ (ρ (upper (a*(↑u⁻¹:R))) v)
+    _ = inner ℂ (ρ (upper (a*(↑u⁻¹:R))) w)
         (ρ (upper (a*(↑u⁻¹:R))) (ρ (lower (b*(u:R))) v)) :=
       ((ρ _).inner_map_map ..).symm
     _ = _ := by rw [leftFix,eq,inner_smul_right]
@@ -226,7 +227,7 @@ orthogonal projection to its fixed vectors in a unitary representation. -/
 def unipotentProjection (k : ℕ) (w : V) : V :=
   (N:ℂ)⁻¹ • ∑ t : R, ρ (upper ((k:R)*t)) w
 
-private theorem upper_mul (a b : A) : upper a * upper b = upper (a+b) := by
+theorem upper_mul (a b : A) : upper a * upper b = upper (a+b) := by
   apply Subtype.ext
   change !![1,_;0,1] * !![1,_;0,1] = !![1,_;0,1]
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply,Fin.sum_univ_two,add_comm]
@@ -241,6 +242,61 @@ theorem upper_pow (a : A) (n : ℕ) : upper a ^ n = upper (a*n) := by
     ext i j; fin_cases i <;> fin_cases j <;> rfl
   | succ n ih => rw [pow_succ,ih,upper_mul,Nat.cast_succ,mul_add,mul_one]
 
+/-- Fixing a generator fixes the entire upper subgroup it generates. -/
+theorem upper_fixed_all (k : ℕ) (v : V) (fixed : ρ (upper (k:R)) v = v) (t : R) :
+    ρ (upper ((k:R)*t)) v = v := by
+  have fixedPow (n : ℕ) : ρ ((upper (k:R))^n) v = v := by
+    induction n with
+    | zero => simp
+    | succ n ih => simp only [pow_succ,map_mul,LinearIsometryEquiv.coe_mul,Function.comp_apply,fixed,ih]
+  simpa only [upper_pow,ZMod.natCast_zmod_val] using fixedPow t.val
+
+/-- Average over the lower unipotents at a given level. -/
+def lowerProjection (k : ℕ) (v : V) : V :=
+  (N:ℂ)⁻¹ • ∑ t : R, ρ (lower ((k:R)*t)) v
+
+theorem lowerProjection_fixed (k : ℕ) (v : V) :
+    ∀ t : R, ρ (lower ((k:R)*t)) (lowerProjection ρ k v) = lowerProjection ρ k v := by
+  let B := fun t : R => ρ (lower ((k:R)*t))
+  have product (s t : R) : B s (B t v) = B (s+t) v := by
+    simp only [B,mul_add,lower_add,map_mul,LinearIsometryEquiv.coe_mul,Function.comp_apply]
+  intro s
+  change B s ((N:ℂ)⁻¹ • ∑ t, B t v) = (N:ℂ)⁻¹ • ∑ t, B t v
+  rw [map_smul,map_sum]
+  simp_rw [product]
+  rw [show (∑ t : R, B (s+t) v)=∑ t : R, B t v from
+      Equiv.sum_comp (Equiv.addLeft s) (fun t => B t v)]
+
+theorem lowerProjection_inner_of_fixed (k : ℕ) (v w : V)
+    (invariant : ∀ s : R, ρ (lower ((k:R)*s)) w = w) :
+    inner ℂ (lowerProjection ρ k v) w = inner ℂ v w := by
+  let B := fun t : R => ρ (lower ((k:R)*t))
+  have adjoint (s : R) : inner ℂ (B s v) w = inner ℂ v w := by
+    calc
+      _ = inner ℂ (B s v) (B s w) := by rw [invariant]
+      _ = _ := (B s).inner_map_map ..
+  have Nnz : (N:ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
+  change inner ℂ ((N:ℂ)⁻¹ • ∑ t, B t v) w = _
+  rw [inner_smul_left,sum_inner]
+  simp_rw [adjoint]
+  simp [ZMod.card,nsmul_eq_mul,Nnz]
+
+theorem unipotentProjection_inversion (k : ℕ) (v : V) :
+    unipotentProjection ρ k (ρ (inversion R) v) = ρ (inversion R) (lowerProjection ρ k v) := by
+  let B := fun t : R => ρ (lower ((k:R)*t))
+  have rotate (t : R) : ρ (upper ((k:R)*t)) (ρ (inversion R) v) =
+      ρ (inversion R) (B (-t) v) := by
+    dsimp [B]
+    rw [mul_neg]
+    have h := congrArg (fun g : SL(2,ZMod N) => ρ g v) (swap_unipotents ((k:R)*t))
+    simpa only [map_mul,LinearIsometryEquiv.coe_mul,Function.comp_apply] using h
+  change (N:ℂ)⁻¹ • ∑ t : R, ρ (upper ((k:R)*t)) (ρ (inversion R) v) =
+    ρ (inversion R) ((N:ℂ)⁻¹ • ∑ t : R, B t v)
+  rw [map_smul,map_sum]
+  simp_rw [rotate]
+  congr 1
+  exact Equiv.sum_comp (Equiv.neg R) (fun t => ρ (inversion R) (B t v))
+
 /-- Equation (3.8). In a unitary representation of `SL₂(ℤ/N)`, assume a
 unit vector is fixed by `U(k)` and the diagonal subgroup acts on it by
 `χ`. Its rotated vector has squared projected norm at most `gcd(c,k²)/c`. -/
@@ -250,58 +306,22 @@ theorem projected_norm_sq_le (χ : DirichletCharacter ℂ N) (k : ℕ) (v : V)
     ‖unipotentProjection ρ k (ρ (inversion R) v)‖^2 ≤
       (χ.conductor.gcd (k^2):ℝ) / χ.conductor := by
   classical
-  have fixedPow (n : ℕ) : ρ ((upper (k:R))^n) v = v := by
-    induction n with
-    | zero => simp
-    | succ n ih => simp only [pow_succ,map_mul,LinearIsometryEquiv.coe_mul,Function.comp_apply,fixed,ih]
-  have fixedAll (t : R) : ρ (upper ((k:R)*t)) v = v := by
-    simpa only [upper_pow,ZMod.natCast_zmod_val] using fixedPow t.val
   let B := fun t : R => ρ (lower ((k:R)*t))
-  let w := (N:ℂ)⁻¹ • ∑ t, B t v
+  let w := lowerProjection ρ k v
   let f := fun t : R => inner ℂ v (B t v)
   have bound := coefficient_bound χ k f
     (fun t => (norm_inner_le_norm v (B t v)).trans_eq (by simp [unit]))
-    (lower_coefficient ρ χ k v fixedAll eigen)
-  have product (s t : R) : B s (B t v) = B (s+t) v := by
-    simp only [B,mul_add,lower_add,map_mul,LinearIsometryEquiv.coe_mul,Function.comp_apply]
-  have invariant (s : R) : B s w = w := by
-    dsimp only [w]
-    rw [map_smul,map_sum]
-    simp_rw [product]
-    rw [show (∑ t : R, B (s+t) v)=∑ t : R, B t v from
-      Equiv.sum_comp (Equiv.addLeft s) (fun t => B t v)]
-  have adjoint (s : R) : inner ℂ (B s v) w = inner ℂ v w := by
-    calc
-      _ = inner ℂ (B s v) (B s w) := by rw [invariant]
-      _ = _ := (B s).inner_map_map ..
-  have Nnz : (N:ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
-  have same : inner ℂ w w = inner ℂ v w := calc
-    _ = inner ℂ ((N:ℂ)⁻¹ • ∑ t, B t v) w := rfl
-    _ = _ := by
-      rw [inner_smul_left,sum_inner]
-      simp_rw [adjoint]
-      simp [ZMod.card,nsmul_eq_mul,Nnz]
+    (lower_coefficient ρ χ k v v (upper_fixed_all ρ k v fixed) (upper_fixed_all ρ k v fixed) eigen)
   have gram : (‖w‖:ℂ)^2 = (N:ℂ)⁻¹ * ∑ t, f t :=
     calc
       _ = inner ℂ w w := (inner_self_eq_norm_sq_to_K w).symm
-      _ = inner ℂ v w := same
-      _ = _ := by dsimp only [w,f]; rw [inner_smul_right,inner_sum]
+      _ = inner ℂ v w := lowerProjection_inner_of_fixed ρ k v w (lowerProjection_fixed ρ k v)
+      _ = _ := by dsimp only [w,f,lowerProjection]; rw [inner_smul_right,inner_sum]
   have normEq : ‖w‖^2 = ‖∑ t, f t‖ / N := by
     have h := congrArg norm gram
     simpa [norm_mul,div_eq_inv_mul] using h
-  have rotate (t : R) : ρ (upper ((k:R)*t)) (ρ (inversion R) v) =
-      ρ (inversion R) (B (-t) v) := by
-    dsimp [B]
-    rw [mul_neg]
-    have h := congrArg (fun g : SL(2,ZMod N) => ρ g v) (swap_unipotents ((k:R)*t))
-    simpa only [map_mul,LinearIsometryEquiv.coe_mul,Function.comp_apply] using h
-  have projected : unipotentProjection ρ k (ρ (inversion R) v) = ρ (inversion R) w := by
-    dsimp only [unipotentProjection,w]
-    rw [map_smul,map_sum]
-    simp_rw [rotate]
-    congr 1
-    exact Equiv.sum_comp (Equiv.neg R) (fun t => ρ (inversion R) (B t v))
-  rw [projected,LinearIsometryEquiv.norm_map,normEq]
+  rw [unipotentProjection_inversion,LinearIsometryEquiv.norm_map]
+  rw [show ‖lowerProjection ρ k v‖^2 = _ from normEq]
   exact bound
 
 /-- The conductor estimate for an eigenvector of arbitrary norm. -/
@@ -327,12 +347,8 @@ theorem projected_norm_sq_le_mul (χ : DirichletCharacter ℂ N) (k : ℕ) (v : 
 /-- Pairing with a fixed vector is unchanged by the unipotent average. -/
 theorem inner_unipotentProjection_of_fixed (k : ℕ) (w z : V) (fixed : ρ (upper (k:R)) w=w) :
     inner ℂ w (unipotentProjection ρ k z)=inner ℂ w z := by
-  have pow_fixed (n : ℕ) : ρ ((upper (k:R))^n) w=w := by
-    induction n with
-    | zero => simp
-    | succ n ih => simp only [pow_succ,map_mul,LinearIsometryEquiv.coe_mul,Function.comp_apply,fixed,ih]
   have term (t : R) : inner ℂ w (ρ (upper ((k:R)*t)) z)=inner ℂ w z := by
-    have left : ρ (upper ((k:R)*t)) w=w := by simpa only [upper_pow,ZMod.natCast_zmod_val] using pow_fixed t.val
+    have left := upper_fixed_all ρ k w fixed t
     calc
       _ = inner ℂ (ρ (upper ((k:R)*t)) w) (ρ (upper ((k:R)*t)) z) := by rw [left]
       _ = _ := (ρ _).inner_map_map ..

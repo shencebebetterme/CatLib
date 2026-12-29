@@ -6,6 +6,7 @@ Created: 2026-12-30 02:42:24 +08:00
 module
 
 public import CatLib.FusionCategory.Sphericalization.BraidedPairs
+public import CatLib.FusionCategory.Sphericalization.SignedSymmetries
 public import CatLib.FusionCategory.Sphericalization.BalancedCentralSign
 public import CatLib.FusionCategory.Sphericalization.SignedGaloisUnits
 public import CatLib.FusionCategory.Sphericalization.LiftFieldMembership
@@ -78,9 +79,6 @@ theorem signedS_symm (i j : I) : signedS nd i j = signedS nd j i := by
   unfold signedS
   rw [← dim,← dim]
   exact (h i j).trans ((sMatrix_swap _ _ _).trans (h j i).symm)
-
-def positiveUnitIso : positive C (fusionUnitClass ℂ) ≅ 𝟙_ (D) :=
-  SphericalCover.isoMk (fusionUnitClassRepIso ℂ) ((comparison (C := C)).hom.naturality _)
 
 theorem pairCharacter_unit (i : I) :
     pairCharacter nd i (of (positive C (fusionUnitClass ℂ))) = 1 := by

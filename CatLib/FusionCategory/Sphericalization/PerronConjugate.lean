@@ -67,12 +67,9 @@ theorem conjugate_intrinsicDimension_bounds
   rw [← real i, Complex.norm_real, Real.norm_eq_abs] at bound
   simpa only [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) bound 2
 
-/-- If the intrinsic and Frobenius–Perron dimensions agree, all positive
-lifts have their Frobenius–Perron dimensions and their tensor products
-have no negative summands. This supplies a spherical structure. -/
-theorem positive_spherical_of_pseudoUnitary (pu : IsPseudoUnitary C) :
-    ∃ p : PivotalStructure C, p.IsSpherical ∧ ∀ i : SimpleClass C,
-      ∃ a : ℝ, 0 < a ∧ pivotalDimension ℂ p i.rep = (a : ℂ) := by
+/-- In a pseudo-unitary category every positive lift attains its Perron bound. -/
+theorem simpleDimension_eq_fpDim_of_pseudoUnitary (pu : IsPseudoUnitary C) (i : SimpleClass C) :
+    simpleDimension C i = (fusionFPDim ℂ i.rep : ℂ) := by
   obtain ⟨e, he⟩ := pu
   let d (i : SimpleClass C) := fusionFPDim ℂ i.rep
   let a (i : SimpleClass C) := (simpleDimension C i).re
@@ -94,9 +91,20 @@ theorem positive_spherical_of_pseudoUnitary (pu : IsPseudoUnitary C) :
     have sat := (Finset.sum_eq_sum_iff_of_le (fun j _ => pow_le_pow_left₀ (pos j).le (le j) 2)).mp
       sum i (Finset.mem_univ _)
     exact (sq_eq_sq₀ (pos i).le (fusionFPDim_simple_character.1 i).le).mp sat
+  exact (real i).symm.trans (congrArg Complex.ofReal (eq i))
+
+/-- If the intrinsic and Frobenius–Perron dimensions agree, all positive
+lifts have their Frobenius–Perron dimensions and their tensor products
+have no negative summands. This supplies a spherical structure. -/
+theorem positive_spherical_of_pseudoUnitary (pu : IsPseudoUnitary C) :
+    ∃ p : PivotalStructure C, p.IsSpherical ∧ ∀ i : SimpleClass C,
+      ∃ a : ℝ, 0 < a ∧ pivotalDimension ℂ p i.rep = (a : ℂ) := by
+  let d (i : SimpleClass C) := fusionFPDim ℂ i.rep
+  have real (i) : (d i : ℂ) = simpleDimension C i :=
+    (simpleDimension_eq_fpDim_of_pseudoUnitary pu i).symm
   have mult (i j) : d i * d j = ∑ k, (signedCoefficient C i j k : ℝ) * d k := by
     apply Complex.ofReal_injective
-    simpa only [← eq, Complex.ofReal_mul, Complex.ofReal_sum, Complex.ofReal_intCast, real]
+    simpa only [Complex.ofReal_mul, Complex.ofReal_sum, Complex.ofReal_intCast, real]
       using simpleDimension_product C i j
   apply BalancedCover.positive_spherical_of_positive_channels
   intro i j l

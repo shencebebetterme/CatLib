@@ -98,13 +98,8 @@ theorem spherical_of_subcategory (S : ClosedSimpleClasses ℂ C)
   have four : Fintype.card {i // S.mem i} = 4 := by
     rw [← Nat.card_eq_fintype_card, ← Nat.card_congr S.simpleEquiv]
     omega
-  have one : Fintype.card {i // ¬ S.mem i} = 1 := by
-    rw [Fintype.card_subtype_compl, four, rank]
-  obtain ⟨⟨x,hx⟩, unique⟩ := Fintype.card_eq_one_iff.mp one
-  have near : IsNearIntegralAt ℂ x := by
-    refine ⟨S,fun i => ⟨fun h e => hx (e ▸ h),fun ne => ?_⟩⟩
-    by_contra missing
-    exact ne (congrArg Subtype.val (unique ⟨i,missing⟩))
+  obtain ⟨x,mem⟩ := near_of_four rank S four
+  have near : IsNearIntegralAt ℂ x := ⟨_,mem⟩
   exact near.spherical_and_pseudoUnitary_conjugate.1
 
 end Braided

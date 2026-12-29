@@ -8,7 +8,7 @@ module
 public import CatLib.Classification.RankFour.RepD10.Symmetry
 public import CatLib.Classification.Invariant
 public import CatLib.Classification.Modular.RankClasses
-public import CatLib.FusionCategory.Grothendieck.RealizationChoices
+public import CatLib.Classification.UniqueBraidable
 
 /-! # Actual equivalence classes and forgetful maps for dihedral categories
 
@@ -100,31 +100,21 @@ theorem braided_forget (x : BraidedClass) : (U) x = ordinary := by
     exact (Realization.tensorSetoid_iff P.toRealization repD10_ribbon.toRealization).mpr
       (tensor P.table_eq)
 
-theorem braidable_iff (x : TensorClass) : (∃ y : BraidedClass, (U) y = x) ↔ x = ordinary :=
-  ⟨fun ⟨y,h⟩ => h.symm.trans (braided_forget y),
-    fun h => ⟨braidedClasses.symm 0,(braided_forget _).trans h.symm⟩⟩
+theorem only_ordinary : OnlyBraidable ordinary := braided_forget
 
-private theorem card_fiber {A : Type*} (f : A → BraidedClass) (n : Nat.card A = 3)
-    (x : TensorClass) :
-    Nat.card {y : A // (U) (f y) = x} = if x = ordinary then 3 else 0 := by
-  split_ifs with e
-  · let g : {y : A // (U) (f y) = x} ≃ A :=
-      Equiv.subtypeUnivEquiv fun y => (braided_forget (f y)).trans e.symm
-    exact (Nat.card_congr g).trans n
-  · let : IsEmpty {y : A // (U) (f y) = x} :=
-      ⟨fun y => e (y.property.symm.trans (braided_forget _))⟩
-    exact Nat.card_of_isEmpty
+theorem braidable_iff (x : TensorClass) : (∃ y : BraidedClass, (U) y = x) ↔ x = ordinary :=
+  only_ordinary.image_iff (braidedClasses.symm 0) x
 
 theorem card_braided_fiber (x : TensorClass) :
     Nat.card {y : BraidedClass // (U) y = x} = if x = ordinary then 3 else 0 :=
-  card_fiber id card_braided x
+  only_ordinary.card_fiber id card_braided x
 
 theorem card_braidings (P : Realization.{1,0} ℂ laws) :
-    Nat.card (Quotient P.braidingSetoid) = if Quotient.mk _ P = ordinary then 3 else 0 := by
-  rw [Nat.card_congr P.braidingClasses,card_braided_fiber]
+    Nat.card (Quotient P.braidingSetoid) = if Quotient.mk _ P = ordinary then 3 else 0 :=
+  only_ordinary.card_braidings card_braided P
 
 theorem card_ribbon_choices (P : Realization.{1,0} ℂ laws) :
     Nat.card (Quotient P.ribbonChoiceSetoid) = if Quotient.mk _ P = ordinary then 3 else 0 :=
-  (Nat.card_congr P.ribbonChoiceClasses).trans (card_fiber (V) card_ribbon _)
+  only_ordinary.card_ribbon_choices card_ribbon P
 
 end CatLib.RankFour.RepD10

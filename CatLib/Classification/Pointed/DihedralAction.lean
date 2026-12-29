@@ -56,7 +56,7 @@ def inversionAction (h : T.Coherent)
     · rw [map_one]; rfl
     · change h.form.q (inversion _ flip a) = h.form.q a
       simpa [inversion] using h.form.inv a
-  power := pow
+  averaging := .power pow
 
 end LowRankPointed.Cyclic
 

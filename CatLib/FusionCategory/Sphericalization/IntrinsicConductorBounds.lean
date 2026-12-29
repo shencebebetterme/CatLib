@@ -48,7 +48,8 @@ theorem quotient_conductor_bounds
     let plus := ∑ o, W (dualCodegree (χ o))
     let minus := ∑ i, W (signedQuotientCodegree C (ψ i))
     minus + 2*plus ≤ 4*Fintype.card G / ξ.conductor ∧
-      minus ≤ Fintype.card G * ((ξ.conductor.gcd 4 : ℝ) / ξ.conductor) := by
+      minus ≤ Fintype.card G * ((ξ.conductor.gcd 4 : ℝ) / ξ.conductor) ∧
+      plus ≤ Fintype.card G * ((ξ.conductor.gcd 4 : ℝ) / ξ.conductor) := by
   let M := centerCongruenceMatrices p (coverPivotal_spherical C) r (centerBraidingTwist_induced p)
   obtain ⟨γ,power,diagonal⟩ := centerCyclotomicDiagonals p (coverPivotal_spherical C) r
     (centerBraidingTwist_induced p) M
