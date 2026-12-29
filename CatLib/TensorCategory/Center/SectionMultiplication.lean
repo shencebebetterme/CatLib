@@ -20,7 +20,7 @@ set_option maxRecDepth 4600
 set_option synthInstance.maxSize 4096
 open MonoidalOpposite Limits MonoidallyIsomorphic DualModuleCategory PositiveAction
 universe u v
-attribute [local instance] ActionEnd.exactLeft ActionEnd.additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits ActionEnd.additiveRight
 set_option backward.isDefEq.respectTransparency false
 variable {k : Type*} [Field k] {C : Type u} [Category.{v} C] [FiniteTensorCategory k C]
     [BraidedCategory C] (M : PicardModule k C)

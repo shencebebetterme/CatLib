@@ -21,7 +21,7 @@ set_option maxRecDepth 4600
 set_option synthInstance.maxSize 4096
 open MonoidalOpposite Limits MonoidallyIsomorphic DualModuleCategory PositiveAction
 universe u v
-attribute [local instance] ActionEnd.exactLeft ActionEnd.additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits ActionEnd.additiveRight
 open SectionTransport
 set_option backward.isDefEq.respectTransparency false
 variable {k : Type*} [Field k] {C D : Type u} [Category.{v} C] [Category.{v} D]

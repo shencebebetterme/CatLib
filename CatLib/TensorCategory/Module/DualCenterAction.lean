@@ -27,12 +27,6 @@ attribute [local instance] endofunctorMonoidalCategory
 set_option backward.isDefEq.respectTransparency false
 variable {C M : Type*} [Category* C] [MonoidalCategory C] [Category* M] [MonoidalLeftAction C M]
 
-/-- In a rigid category each translation preserves finite colimits.
-Use this as a local instance for the central action on module categories. -/
-theorem actionLeft_preservesFiniteColimits [RigidCategory C] (X : C) :
-    PreservesFiniteColimits (actionLeft M X) :=
-  (actionLeft_exact X).2
-
 namespace ModuleFunctor
 
 /-- Translation by `Z ∈ Z(C)` is an equivariant endofunctor of any `C`-module category. -/

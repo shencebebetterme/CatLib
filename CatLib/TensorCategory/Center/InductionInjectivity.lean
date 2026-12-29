@@ -48,7 +48,7 @@ theorem forget_exchanged_square (V : Center B ≌ Center B) [V.functor.Monoidal]
 
 end
 
-attribute [local instance] ActionEnd.exactLeft ActionEnd.additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits ActionEnd.additiveRight
 local notation "D" => DualModuleCategory C M k
 local notation "J" => centerAction C M k
 local notation "K" => (reverseBraided (A := C) ⋙ J) ⋙ Center.forget (D)

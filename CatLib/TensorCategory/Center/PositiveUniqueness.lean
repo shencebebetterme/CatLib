@@ -28,7 +28,7 @@ variable {k : Type*} [Field k] [IsAlgClosed k]
     [MonoidalLeftAction C N] [LinearModuleCategory C N k] [FiniteAbelianCategory k N]
     (e : MoritaDualEquivalence (C := C) (D := C) k M)
     (d : MoritaDualEquivalence (C := C) (D := C) k N)
-attribute [local instance] ActionEnd.exactLeft ActionEnd.additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits ActionEnd.additiveRight
 local notation "R" => e.equiv.functor
 local notation "S" => d.equiv.functor
 local notation "J" => centerAction C M k

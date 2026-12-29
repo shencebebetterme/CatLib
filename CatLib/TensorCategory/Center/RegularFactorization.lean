@@ -55,7 +55,7 @@ local notation "W" => BimoduleFunctor.regularCenter C
 local notation "G" => mapEquivalence (W)
 local notation "U" => CenterOpposite.functor C
 local notation "H" => centerTranslation T r
-local instance (X : E) : PreservesFiniteColimits (actionLeft C X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 local instance (m : C) : (actionRight E m).Additive := Functor.additive_of_preserves_binary_products _
 
 /-- The comparison with the double center, using the regular module dual. -/

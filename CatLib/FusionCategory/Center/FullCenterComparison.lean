@@ -56,7 +56,7 @@ variable (k : Type*) [Field k] {C : Type*} [Category* C] [FiniteTensorCategory k
 local notation "M" => RightModules A
 local notation "D" => DualModuleCategory C M k
 local notation "J" => centerAction C M k
-local instance (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 variable {I : DualModuleCategory C (RightModules A) k ⥤
     Center (DualModuleCategory C (RightModules A) k)}
     (a : Center.forget (DualModuleCategory C (RightModules A) k) ⊣ I)

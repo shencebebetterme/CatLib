@@ -33,7 +33,7 @@ variable (stable : ∀ (X : C) (m : M), P m → P (X ⊙ₗ m))
 local notation "T" => tau k P
 local notation "D" => DualModuleCategory C M k
 
-attribute [local instance] exactLeft additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits additiveRight
 local notation "J" => centerAction (C := C) (M := M) (k := k)
 local notation "E" => subcategoryAlgebra k P stable
 local notation "L" => curriedActionMop C M

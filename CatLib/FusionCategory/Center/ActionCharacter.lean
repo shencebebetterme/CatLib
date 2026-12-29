@@ -91,7 +91,7 @@ theorem lift_compatible (t : 𝟭 M ⟶ actionLeft M P) (m : M) (X : C) :
   rw [← reassoc_of% nat, test_tensor, ← Category.assoc, test_lift]
   exact t.naturality _
 
-local instance actionTracePreserves (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 /-- Lift a natural transformation to a module transformation. -/
 def ofNatural (t : 𝟭 M ⟶ actionLeft M P) : 𝟙_ D ⟶ J :=

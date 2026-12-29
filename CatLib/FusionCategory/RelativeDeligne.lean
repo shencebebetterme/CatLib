@@ -64,7 +64,7 @@ theorem exists_leftAlgebraPresentation (_ss : ∀ m : M, IsFiniteSemisimple m) :
 variable {N : Type*} [Category* N] [Abelian N] [Linear k N] [MonoidalLeftAction C N]
   [LinearModuleCategory C N k]
 
-local instance (X : C) : PreservesFiniteColimits (actionLeft N X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 /-- For a finite semisimple right module category and a linear left module
 category, there is an algebra `A` for which `{}_A N` represents `M ⊠_C N`

@@ -28,7 +28,7 @@ variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
   [LinearModuleCategory C M k] [FiniteAbelianCategory k M] [Nonempty (SimpleClass M)]
   (ss : ∀ m : M, IsFiniteSemisimple m) (irr : IsIndecomposableSemisimpleAction (C := C) (M := M))
 local notation "D" => DualModuleCategory C M k
-local instance (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 include ss irr in
 /-- Every module endofunctor is a direct summand of some `m ↦ Z ⊙ m`, with both

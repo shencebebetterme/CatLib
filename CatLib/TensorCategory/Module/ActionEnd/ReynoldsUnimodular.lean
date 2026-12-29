@@ -35,7 +35,7 @@ local notation "V" => forgetModule k C M
 local notation "A" => action k C M
 local notation "B" => Mon.X (inducedUnitAlgebra H)
 local notation "Z" => Mon.X (inducedUnitAlgebra L)
-attribute [local instance] endofunctorMonoidalCategory exactLeft additiveRight
+attribute [local instance] endofunctorMonoidalCategory actionLeft_preservesFiniteColimits additiveRight
 
 theorem lift_mul : (μ[Z]).f = μ[B] := by
   let e := (L).counit.app (𝟙_ D)

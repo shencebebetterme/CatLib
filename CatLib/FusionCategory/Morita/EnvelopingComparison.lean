@@ -49,7 +49,7 @@ local notation "I₂" => (𝟙_ (Center Dᴹᵒᵖ))
 local notation "L" => Prod.sectL (Center C) I₂
 local notation "R" => Prod.sectR I₁ (Center Dᴹᵒᵖ)
 attribute [local instance] FiniteSemisimpleBimoduleCategory.linearModule
-  FiniteSemisimpleBimoduleCategory.rightAdd exactLeft
+  FiniteSemisimpleBimoduleCategory.rightAdd actionLeft_preservesFiniteColimits
 
 open FiniteSemisimpleBimoduleCategory
 

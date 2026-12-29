@@ -94,7 +94,7 @@ variable {k : Type*} [Field k]
     {C : Type u} [Category.{v} C] [FiniteTensorCategory k C] [BraidedCategory C]
     {M : Type*} [Category* M] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
     [LinearModuleCategory C M k]
-attribute [local instance] ActionEnd.exactLeft ActionEnd.additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits ActionEnd.additiveRight
 local notation "P" => Center.ofBraided C
 local notation "O" => CenterOpposite.functor C
 local notation "U" => Center.forget Cᴹᵒᵖ

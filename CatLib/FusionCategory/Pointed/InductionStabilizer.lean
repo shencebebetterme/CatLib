@@ -31,7 +31,7 @@ local notation "J" => centerAction T Mod k ⋙ Center.forget D
 local notation "L" => GradedVec.line k
 local notation "I" => positiveInduction k T Mod
 local notation "N" => FusionCenter.reverseBraided (A := T) ⋙ (J)
-local instance inductionShiftColimits (X : T) : PreservesFiniteColimits (actionLeft Mod X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 open SemisimpleModuleModel
 open TwistedGradedVec.SubgroupDatum

@@ -21,7 +21,7 @@ representing algebra along any module equivalence.
 public section
 namespace CatLib.ActionEnd
 open CategoryTheory MonoidalCategory MonObj Category TensorFunctor DualModuleCategory
-attribute [local instance] exactLeft additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits additiveRight
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 4096

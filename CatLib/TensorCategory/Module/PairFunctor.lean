@@ -31,8 +31,7 @@ local notation "E" => RightExactLinearFunctor k M M
 set_option quotPrecheck false
 local notation "act" P:max => (P : A).2.unmop.obj.toFunctor
 
-local instance translation_rex (X : C) : PreservesFiniteColimits (actionLeft M X) :=
-  (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 /-- Linear right exact translations followed by evaluation. -/
 def pure : A ⥤ E where

@@ -22,7 +22,8 @@ open CategoryTheory MonoidalCategory MonoidalOpposite MonoidalLeftAction Limits 
 open Functor.LaxLeftLinear Functor.LaxMonoidal CentralTranslationComparison PositiveAction
 open scoped MonoidalLeftAction MonoidalRightAction
 attribute [local instance] Abelian.hasFiniteBiproducts MonoidalLeftAction.monoidalOppositeLeftAction
-  FiniteSemisimpleBimoduleCategory.linearModule ActionEnd.exactLeft ActionEnd.additiveRight
+  FiniteSemisimpleBimoduleCategory.linearModule
+  actionLeft_preservesFiniteColimits ActionEnd.additiveRight
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 4600

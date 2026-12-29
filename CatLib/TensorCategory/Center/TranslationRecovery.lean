@@ -28,7 +28,7 @@ variable {k : Type*} [Field k] {C D M : Type*} [Category* C] [Category* D]
     [Linear k M] [MonoidalLeftAction C M] [LinearModuleCategory C M k]
     (t : MoritaDualEquivalence (C := C) (D := D) k M)
     {F : Center C ⥤ Center Dᴹᵒᵖ} [F.Monoidal]
-attribute [local instance] exactLeft
+attribute [local instance] actionLeft_preservesFiniteColimits
 local notation "J" => DualModuleCategory.centerAction C M k
 local notation "R" => t.equiv.functor
 local notation "K" => FusionCenter.mapEquivalence (R)

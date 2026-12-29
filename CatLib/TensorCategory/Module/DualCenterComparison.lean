@@ -38,7 +38,7 @@ theorem centralTranslation_eval_lineator (P : Center D) (Q : D) (m : M) :
 
 variable [RigidCategory C] [∀ X : C, (actionLeft M X).Linear k]
 local notation "K" => doubleDualAction k C M
-local instance (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 /-- A central endofunctor `P` acts on `M` as a dual-module functor. Its
 crossing with the translation `K(X)` is the original isomorphism

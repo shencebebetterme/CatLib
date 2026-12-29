@@ -24,7 +24,7 @@ noncomputable section
 namespace CatLib.ActionEnd
 open CategoryTheory MonoidalCategory MonoidalLeftAction Limits Category ModuleInternalHom
 open scoped MonoidalLeftAction Classical
-attribute [local instance] Abelian.hasFiniteBiproducts exactLeft additiveRight
+attribute [local instance] Abelian.hasFiniteBiproducts actionLeft_preservesFiniteColimits additiveRight
 set_option maxHeartbeats 1100000
 set_option maxRecDepth 4096
 set_option backward.isDefEq.respectTransparency false

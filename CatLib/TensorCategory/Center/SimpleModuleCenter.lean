@@ -32,7 +32,7 @@ variable {k : Type*} [Field k] {C : Type*} [Category* C] [FiniteMultitensorCateg
     {M : Type*} [Category* M] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
     [LinearModuleCategory C M k]
 
-local instance (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 local instance (m : M) : (actionRight C m).Additive :=
   Functor.additive_of_preserves_binary_products _
 

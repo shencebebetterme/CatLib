@@ -73,7 +73,7 @@ local notation "D" => DualModuleCategory C M k
 local notation "L" => curriedActionMop C M
 local notation "J" => centerAction (C := C) (M := M) (k := k)
 
-attribute [local instance] exactLeft additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits additiveRight
 
 /-- Definition 5.1. -/
 abbrev ClassFunctions := (adjoint k C M).1 ⟶ 𝟙_ C

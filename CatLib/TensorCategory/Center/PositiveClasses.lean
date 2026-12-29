@@ -24,7 +24,7 @@ variable {k : Type*} [Field k] {C : Type u} [Category.{v} C] [FiniteTensorCatego
     [BraidedCategory C]
 local notation "P" => Center.ofBraided C
 open PositiveAction
-attribute [local instance] ActionEnd.exactLeft ActionEnd.additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits ActionEnd.additiveRight
 
 namespace PicardModule
 

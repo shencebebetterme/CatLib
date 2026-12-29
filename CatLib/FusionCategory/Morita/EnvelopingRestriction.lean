@@ -38,8 +38,7 @@ variable {P : Type u} [Category.{v} P] [Abelian P] [Linear k P]
     [MonoidalLeftAction C P] [MonoidalRightAction D P] [BimoduleCategory C D P]
     (q : PairInterchange.Presentation (BimoduleCategory.pairInterchange C D P)
       (T.tensor.obj ⋙ curriedActionMop E P))
-local instance exactLeft (X : E) : PreservesFiniteColimits (actionLeft P X) :=
-  (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 local notation "J" => T.tensor.obj
 local notation "K" => T.dualToBimodule q
 local notation "U" => curriedActionMop E P

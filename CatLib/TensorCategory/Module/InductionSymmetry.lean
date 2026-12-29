@@ -24,7 +24,7 @@ set_option backward.isDefEq.respectTransparency false
 variable (k : Type*) [Field k] {C M : Type*} [Category* C] [FiniteTensorCategory k C]
     [BraidedCategory C] [Category* M] [Abelian M] [Linear k M]
     [MonoidalLeftAction C M] [LinearModuleCategory C M k]
-local instance inductionPreservesColimits (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 local instance inductionActionAdditive (m : M) : (actionRight C m).Additive :=
   Functor.additive_of_preserves_binary_products _
 local notation "D" => DualModuleCategory C M k

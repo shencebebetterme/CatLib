@@ -42,8 +42,7 @@ variable [FiniteTensorCategory k C] (M : Type*) [Category* M] [Abelian M] [Linea
 
 local instance linearRight (m : M) : (actionRight C m).Additive :=
   Functor.additive_of_preserves_binary_products _
-local instance exactLeft (X : C) : PreservesFiniteColimits (actionLeft M X) :=
-  (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 /-- Proposition 6.3(2). The center equivalence reverses braiding for
 the dual's composition convention. Reversal preserves every period. -/

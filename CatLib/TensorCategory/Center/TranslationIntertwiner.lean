@@ -31,7 +31,7 @@ variable {k : Type*} [Field k] [IsAlgClosed k]
     (e : MoritaDualEquivalence (C := C) (D := B) k M)
     (d : MoritaDualEquivalence (C := C) (D := B) k N)
     (H : Center C ⥤ Bᴹᵒᵖ) [H.Monoidal]
-attribute [local instance] ActionEnd.exactLeft ActionEnd.additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits ActionEnd.additiveRight
 local notation "R" => e.equiv.functor
 local notation "S" => d.equiv.functor
 local notation "J" => centerAction C M k

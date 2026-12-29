@@ -51,8 +51,7 @@ theorem mono_app_simple {P Q : D} (f : P ⟶ Q) [Mono f] (s : M) [Simple s] :
   exact mono_app_of_rankOne T ((h s).identityRetract k (Simple.not_isZero s)) f s
 
 variable [IsAlgClosed k]
-local instance semisimpleDualActionPreservesColimits (X : C) : PreservesFiniteColimits (actionLeft M X) :=
-  (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 local notation "J" => LinearAction.toCenter k C M
 
 include ss in

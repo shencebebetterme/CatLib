@@ -21,7 +21,7 @@ set_option maxRecDepth 4600
 set_option synthInstance.maxSize 4096
 open MonoidalOpposite Limits MonoidallyIsomorphic DualModuleCategory PositiveAction
 universe u v
-attribute [local instance] ActionEnd.exactLeft ActionEnd.additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits ActionEnd.additiveRight
 open BraidedAutEquivClass
 set_option backward.isDefEq.respectTransparency false
 

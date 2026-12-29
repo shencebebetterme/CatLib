@@ -67,7 +67,7 @@ local notation "D" => DualModuleCategory C M k
 local notation "L" => curriedActionMop C M
 local notation "J" => centerAction (C := C) (M := M) (k := k)
 
-attribute [local instance] exactLeft additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits additiveRight
 
 /-- Theorem 4.9 for the entire module category. -/
 def algebra : CommMon (Center C) := by

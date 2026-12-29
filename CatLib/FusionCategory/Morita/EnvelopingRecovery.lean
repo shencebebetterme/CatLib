@@ -73,7 +73,7 @@ open DualModuleCategory TensorCategory
 attribute [local instance] endofunctorMonoidalCategory monoidalOppositeLeftAction
   MultifusionCategory.reverseTensor centerRigid Abelian.hasFiniteBiproducts
   FiniteSemisimpleBimoduleCategory.linearModule FiniteSemisimpleBimoduleCategory.rightAdd
-  exactLeft ActionEnd.additiveRight
+  actionLeft_preservesFiniteColimits ActionEnd.additiveRight
 universe v
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] {C D : Type*} {E : Type v}
     [Category.{v} C] [Category.{v} D] [Category.{v} E]

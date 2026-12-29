@@ -50,7 +50,7 @@ theorem normalized_congr [Functor.IsEquivalence (S ⋙ G)]
 
 end
 
-attribute [local instance] ActionEnd.exactLeft ActionEnd.additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits ActionEnd.additiveRight
 local notation "J" => centerAction C M k
 local notation "D" => DualModuleCategory C M k
 local notation "K" => (reverseBraided (A := C) ⋙ J) ⋙ Center.forget (D)

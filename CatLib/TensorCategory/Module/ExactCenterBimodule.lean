@@ -63,7 +63,7 @@ local notation "D" => DualModuleCategory C M k
 local notation "B" => BimoduleFunctor C R M M
 local notation "T" => BimoduleFunctor.reversedTranslations C R M
 
-local instance exactCenterBimodule_left (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 local instance exactCenterBimodule_right (m : M) : (actionRight C m).Additive :=
   Functor.additive_of_preserves_binary_products _
 

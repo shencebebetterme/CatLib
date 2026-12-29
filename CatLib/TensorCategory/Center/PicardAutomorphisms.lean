@@ -24,7 +24,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 set_option synthInstance.maxSize 4096
 universe u v
-attribute [local instance] ActionEnd.exactLeft ActionEnd.additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits ActionEnd.additiveRight
 variable {k : Type*} [Field k] {C : Type u} [Category.{v} C] [FiniteTensorCategory k C]
     [BraidedCategory C] {M : PicardModule k C}
 local notation "D" => DualModuleCategory C M.carrier k

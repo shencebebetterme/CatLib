@@ -32,7 +32,7 @@ local notation "R" => RightExactModuleFunctor C M.carrier P.carrier k
 local notation "A" => (DualModuleCategory C M.carrier k)ᴹᵒᵖ
 local notation "J" => M.dual.reverseEquivalence.functor
 attribute [local instance] RightExactModuleFunctor.abelian
-attribute [local instance] preAction preLinear postAction mixedAction ActionEnd.exactLeft
+attribute [local instance] preAction preLinear postAction mixedAction actionLeft_preservesFiniteColimits
 local notation "H" => RightExactModuleFunctor C M.carrier P.carrier k
 open Functor.LaxLeftLinear Functor.LaxRightLinear
 

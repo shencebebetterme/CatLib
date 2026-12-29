@@ -58,7 +58,7 @@ def MoritaClasses := Quotient (MoritaModule.equivalence k C D)
 
 namespace MoritaModule
 variable {k C D}
-attribute [local instance] ActionEnd.exactLeft ActionEnd.additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits ActionEnd.additiveRight
 
 def transport (M : MoritaModule k C D) := M.dual.selected
 

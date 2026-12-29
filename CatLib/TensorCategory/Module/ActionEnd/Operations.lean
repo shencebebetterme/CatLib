@@ -42,7 +42,7 @@ open MonoidalOpposite DualModuleCategory TensorFunctor
 variable (k : Type*) [Field k] (C M : Type*) [Category* C] [Category* M]
     [FiniteMultitensorCategory k C] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
     [LinearModuleCategory C M k] [FiniteAbelianCategory k M]
-attribute [local instance] exactLeft additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits additiveRight
 local notation "D" => DualModuleCategory C M k
 local notation "J" => centerAction C M k
 attribute [local instance] endofunctorMonoidalCategory

@@ -29,8 +29,7 @@ open scoped Classical
 section
 variable {M : Type*} [Category* M] [Abelian M] [Linear k M]
     [MonoidalLeftAction C M] [LinearModuleCategory C M k]
-local instance exactTranslation (X : C) : PreservesFiniteColimits (actionLeft M X) :=
-  (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 local notation "J" => centerAction C M k
 
 omit [IsAlgClosed k] in

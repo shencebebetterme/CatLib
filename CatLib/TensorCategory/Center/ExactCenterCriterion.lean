@@ -50,7 +50,7 @@ variable {M : Type w} [Category.{v} M] [Abelian M] [Linear k M] [MonoidalLeftAct
     [LinearModuleCategory C M k] [Nonempty (SimpleClass M)]
     (ex : IsExactModuleAction C M) (irr : IsIndecomposableModuleCategory k C M)
 local notation "D" => DualModuleCategory C M k
-local instance canonicalAction_preservesFiniteColimits (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 include ex irr in
 /-- Every equivariant right-exact endofunctor of an indecomposable exact module
@@ -81,7 +81,7 @@ variable {M : Type w} [Category.{v} M] [Abelian M] [Linear k M] [MonoidalLeftAct
     (ex : IsExactModuleAction C M) (irr : IsIndecomposableModuleCategory k C M)
   {B : Type*} [Category* B] [FiniteTensorCategory k B]
 local notation "D" => DualModuleCategory C M k
-local instance moritaWitnessAction_preservesFiniteColimits (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 /-- The numerical step in EGNO 8.12.3. Given the exact indecomposable module
 and the tensor comparison containing all central translations, an equivalence

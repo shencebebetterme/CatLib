@@ -22,7 +22,7 @@ open CategoryTheory MonoidalCategory MonoidalOpposite MonoidalLeftAction Limits
 open Functor.LaxLeftLinear DualModuleCategory PositiveAction
 open scoped MonoidalLeftAction MonoidalRightAction
 attribute [local instance] FiniteSemisimpleBimoduleCategory.linearModule
-  ActionEnd.exactLeft ActionEnd.additiveRight
+  actionLeft_preservesFiniteColimits ActionEnd.additiveRight
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 700000
 set_option synthInstance.maxSize 4096

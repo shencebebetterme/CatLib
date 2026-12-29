@@ -32,7 +32,7 @@ local instance finiteModules (X : Mon C) : FiniteAbelianCategory k (RightModules
   RightModules.finiteAbelian_of_preservesFiniteColimits k X.X
 local instance linearModules (X : Mon C) : LinearModuleCategory C (RightModules X.X) k :=
   Bimodule.linearModuleCategory k X
-attribute [local instance] ActionEnd.exactLeft ActionEnd.additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits ActionEnd.additiveRight
 
 omit [IsAlgClosed k] in
 /-- The universal full center of an algebra represents the natural

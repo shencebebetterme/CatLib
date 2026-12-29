@@ -30,7 +30,7 @@ local notation "J" => centerAction T M k ⋙ Center.forget D
 local notation "L" => GradedVec.line k
 local notation "I" => positiveInduction k T M
 local notation "N" => FusionCenter.reverseBraided (A := T) ⋙ (J)
-local instance (X : T) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 theorem kernel_iff (x : G) (χ : G →* kˣ) :
     Nonempty ((J).obj (centralPair a (x,χ)).obj ≅ 𝟙_ D) ↔

@@ -36,7 +36,7 @@ variable {C D X : Type*} [Category* C] [FusionCategory k C]
     [Category* D] [FusionCategory k D]
     [Category* X] [Abelian X] [Linear k X] [MonoidalLeftAction D X]
     [LinearModuleCategory D X k]
-local instance mixedOverlapX (A : D) : PreservesFiniteColimits (actionLeft X A) := (actionLeft_exact A).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 private theorem regular_reindex [Fintype (SimpleClass (Center C))] [Finite (SimpleClass X)]
     (s : ∀ x : X, IsFiniteSemisimple x) (J : Center C ⥤ Center D) [J.IsEquivalence] :
@@ -66,8 +66,7 @@ variable {C : Type u} [Category.{v} C] [FusionCategory k C]
 
 local notation "R" => (DualModuleCategory C M k)ᴹᵒᵖ
 local notation "K" => RightExactModuleFunctor C M N k
-local instance mixedOverlapM (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
-local instance mixedOverlapN (X : C) : PreservesFiniteColimits (actionLeft N X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 /-- The mixed overlap formula for finite semisimple module categories.
 Only M has to be nonzero and indecomposable. -/

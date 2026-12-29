@@ -21,7 +21,7 @@ set_option synthInstance.maxSize 4096
 universe u v
 set_option backward.isDefEq.respectTransparency false
 
-attribute [local instance] ActionEnd.exactLeft ActionEnd.additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits ActionEnd.additiveRight
 variable (k : Type*) [Field k] (C : Type u) [Category.{v} C] [FiniteTensorCategory k C]
     [BraidedCategory C]
 

@@ -26,7 +26,7 @@ variable {k : Type*} [Field k] [IsAlgClosed k]
     {C : Type u} [Category.{v} C] [FiniteTensorCategory k C]
     {D E : Type*} [Category* D] [Category* E] [FiniteTensorCategory k D]
     [FiniteTensorCategory k E]
-attribute [local instance] ActionEnd.exactLeft
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 omit [IsAlgClosed k] in
 /-- The translations of an actual relative tensor product induce the

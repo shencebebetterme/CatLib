@@ -34,7 +34,7 @@ variable {k : Type*} [Field k]
     (e : MoritaDualEquivalence (C := C) (D := B) k M)
     (ex : IsExactModuleAction C M)
 
-local instance (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 local notation "D" => DualModuleCategory C M k
 local notation "R" => DualModuleCategory B B k
 
@@ -88,7 +88,7 @@ variable {C B M : Type*} [Category* C] [FusionCategory ℂ C] [Category* B] [Fus
     (e : MoritaDualEquivalence (C := C) (D := B) ℂ M)
     (ex : IsExactModuleAction C M)
 
-local instance (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 /-- On a simple label, the vacuum column of the Morita partner is its
 multiplicity as a module transformation from the identity. -/

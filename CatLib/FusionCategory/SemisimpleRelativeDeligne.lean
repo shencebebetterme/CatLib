@@ -48,7 +48,7 @@ theorem exists_separableLeftAlgebraPresentation (ss : ∀ m : M, IsFiniteSemisim
 
 variable {N : Type uN} [Category.{vN} N] [Abelian N] [Linear k N] [FiniteAbelianCategory k N]
   [MonoidalLeftAction C N] [LinearModuleCategory C N k]
-local instance (X : C) : PreservesFiniteColimits (actionLeft N X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 /-- For finite semisimple modules on both sides of `C`, the universal
 balanced product is realized by the finite semisimple category `{}_A N`. -/

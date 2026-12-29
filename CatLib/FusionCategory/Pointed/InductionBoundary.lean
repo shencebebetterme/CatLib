@@ -51,7 +51,7 @@ local notation "J" => centerAction T M k ⋙ Center.forget D
 local notation "L" => GradedVec.line k
 local notation "I" => positiveInduction k T M
 local notation "N" => FusionCenter.reverseBraided (A := T) ⋙ (J)
-local instance (X : T) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 theorem induction_on_lines (b : BothInductions a P) (x y : G)
     (e : (PointedPicard.boundary (form a) (parameter a P b).element).val x = y) :

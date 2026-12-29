@@ -57,7 +57,7 @@ variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
     {C : Type*} [Category* C] [FusionCategory k C] {A : C} [MonObj A] (P : FullCenter A)
 local notation "ModA" => RightModules A
 local notation "D" => DualModuleCategory C ModA k
-local instance (X : C) : PreservesFiniteColimits (actionLeft ModA X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 local notation "J" => centerAction C ModA k
 
 

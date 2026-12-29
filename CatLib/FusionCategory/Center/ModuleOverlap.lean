@@ -93,7 +93,7 @@ theorem lift_compatible (t : 𝟭 M ⟶ 𝟭 M) (m : M) (X : C) :
   rw [← reassoc_of% nat, test_tensor, ← Category.assoc, test_lift]
   exact t.naturality _
 
-local instance (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 /-- Lift an ordinary natural endomorphism to a module transformation. -/
 def ofNatural (t : 𝟭 M ⟶ 𝟭 M) : 𝟙_ D ⟶ J :=

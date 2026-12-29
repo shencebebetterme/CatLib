@@ -30,8 +30,7 @@ variable (k : Type*) [Field k] (C M : Type*) [Category* C] [Category* M]
 variable [FiniteAbelianCategory k M]
 local notation "D" => DualModuleCategory C M k
 
-local instance exactLeft (X : C) : PreservesFiniteColimits (actionLeft M X) :=
-  (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 local instance additiveRight (m : M) : (actionRight C m).Additive :=
   Functor.additive_of_preserves_binary_products _
 
@@ -48,7 +47,7 @@ variable [FiniteAbelianCategory k M]
 local notation "D" => DualModuleCategory C M k
 local notation "J" => centerAction (C := C) (M := M) (k := k)
 
-attribute [local instance] exactLeft additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits additiveRight
 variable [Nonempty (SimpleClass M)]
 
 omit [FiniteAbelianCategory k M] in

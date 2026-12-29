@@ -23,7 +23,8 @@ namespace CatLib.PicardModule
 open CategoryTheory MonoidalCategory MonoidalOpposite MonoidalLeftAction FusionCenter
 open Functor.LaxLeftLinear DualModuleCategory FiniteSemisimpleBimoduleCategory
 open scoped MonoidalLeftAction MonoidalRightAction
-attribute [local instance] monoidalOppositeLeftAction ActionEnd.exactLeft ActionEnd.additiveRight
+attribute [local instance]
+  monoidalOppositeLeftAction actionLeft_preservesFiniteColimits ActionEnd.additiveRight
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 4600

@@ -33,6 +33,13 @@ theorem actionLeft_exact (X : C) :
   let := (actionDualAdjunction M (ᘁX) X).isLeftAdjoint
   exact ⟨inferInstance, inferInstance⟩
 
+omit [Abelian C] [MonoidalPreadditive C] [Abelian M] in
+/-- In a rigid category each translation preserves finite colimits.
+Use this as a local instance when working with right exact module functors. -/
+theorem actionLeft_preservesFiniteColimits (X : C) :
+    PreservesFiniteColimits (actionLeft M X) :=
+  (actionLeft_exact X).2
+
 /-- A projective acting on a monomorphism in an exact module category produces
 a split monomorphism, since the cokernel of its image is projective. -/
 def projectiveActionSplitMono (h : IsExactModuleAction C M) (P : C) [hp : Projective P]

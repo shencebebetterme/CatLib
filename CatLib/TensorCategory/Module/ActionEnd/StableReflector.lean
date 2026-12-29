@@ -126,7 +126,7 @@ theorem whisker_quotient_epi (X : DualModuleCategory C M k) :
   change Epi (X.unmop.obj.toFunctor.map ((q).hom.app m))
   infer_instance
 
-attribute [local instance] exactLeft additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits additiveRight
 local notation "J" => centerAction (C := C) (M := M) (k := k)
 
 /-- Theorem 4.9 for any action-stable topologizing subcategory. -/

@@ -49,7 +49,7 @@ local notation "I₂" => (𝟙_ (Center Dᴹᵒᵖ))
 local notation "L" => Prod.sectL (Center C) I₂
 local notation "R" => Prod.sectR I₁ (Center Dᴹᵒᵖ)
 attribute [local instance] FiniteSemisimpleBimoduleCategory.linearModule
-  FiniteSemisimpleBimoduleCategory.rightAdd exactLeft
+  FiniteSemisimpleBimoduleCategory.rightAdd actionLeft_preservesFiniteColimits
 
 theorem inv_comm {H : Type*} [Category* H] [MonoidalCategory H]
     {X Y S : H} {f : X ⟶ Y} {a : X ⊗ S ≅ S ⊗ X} {b : Y ⊗ S ≅ S ⊗ Y}

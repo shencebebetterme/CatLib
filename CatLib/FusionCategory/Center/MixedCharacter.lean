@@ -50,8 +50,7 @@ variable {C : Type u} [Category.{v} C] [FusionCategory k C]
 local notation "D" => (DualModuleCategory C M k)ᴹᵒᵖ
 local notation "K" => RightExactModuleFunctor C M N k
 local notation "L" => RightExactModuleFunctor C M M k
-local instance tracePreservesM (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
-local instance tracePreservesN (X : C) : PreservesFiniteColimits (actionLeft N X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 omit [IsAlgClosed k] [CharZero k] [FiniteAbelianCategory k M] in
 private theorem regular_comparison [Fintype (SimpleClass L)] [Fintype (SimpleClass D)] (P : D) :

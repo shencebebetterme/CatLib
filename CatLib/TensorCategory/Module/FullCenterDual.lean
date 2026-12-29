@@ -58,7 +58,7 @@ variable (k : Type*) [Field k] {C : Type*} [Category* C] [FiniteTensorCategory k
 local notation "M" => RightModules A
 local notation "D" => DualModuleCategory C M k
 local notation "J" => centerAction C M k
-local instance (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 /-- The full center represents the functor Z ↦ Hom_{C*}(UJ(Z), Id). -/
 def dualHomEquiv (Z : Center C) : (Z ⟶ P.obj) ≃ (((J).obj Z).1 ⟶ 𝟙_ D) :=

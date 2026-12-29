@@ -9,7 +9,7 @@ import CatLib.FusionCategory.Center.ModuleFullCenter
 
 open CategoryTheory MonoidalCategory CatLib CatLib.ActionEnd
 open CatLib.DualModuleCategory
-attribute [local instance] ActionEnd.exactLeft ActionEnd.additiveRight
+attribute [local instance] actionLeft_preservesFiniteColimits ActionEnd.additiveRight
 set_option backward.isDefEq.respectTransparency false
 
 section

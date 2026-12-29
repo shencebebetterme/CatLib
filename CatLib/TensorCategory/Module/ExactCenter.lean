@@ -47,7 +47,7 @@ variable (k : Type*) [Field k] {C M : Type*} [Category* C] [FiniteMultitensorCat
 local notation "D" => DualModuleCategory C M k
 local notation "K" => doubleDualAction k C M
 
-local instance exactCenter_left (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 local instance exactCenter_right (m : M) : (actionRight C m).Additive :=
   Functor.additive_of_preserves_binary_products _
 
