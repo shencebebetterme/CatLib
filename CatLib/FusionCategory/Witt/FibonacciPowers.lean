@@ -123,9 +123,8 @@ theorem step (p : Product X Y Z) (letters : Letters L) (red : Reduced L)
     rintro ⟨w⟩
     exact nv ⟨ff.preimageIso (e ≪≫ g.mapIso w ≪≫ (Functor.Monoidal.εIso g).symm ≪≫
       Functor.Monoidal.εIso f)⟩
-  have d : fusionFPDim ℂ V = φ := by
-    rw [← dim_map f V,fusionFPDim_iso ℂ (show f.obj V ≅ g.obj W from e),
-      dim_map,dim_nonunit (X:=Y) M W nw]
+  have d := (fusionFPDim_eq_of_common_image ℂ f g (X:=V) (Y:=W) e).trans
+    (dim_nonunit (X:=Y) M W nw)
   obtain ⟨U,mu,E,T,s,⟨i⟩⟩ := (sx V sV nv).2 d
   obtain ⟨N⟩ := (Model.isFibonacciType_iff _).mp (letters U mu)
   have nt : ¬ Nonempty (T ≅ 𝟙_ U.C) := by

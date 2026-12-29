@@ -54,11 +54,8 @@ theorem odd_level (h : Odd k) : realField (2*(k+2)) = realField (k+2) := by
     apply le_antisymm <;> apply adjoin_simple_le_iff.mpr <;> push_cast <;> norm_num <;>
       exact IntermediateField.div_mem _ (by norm_num) (by norm_num)
   let a : Weight k := ⟨1,by omega⟩
-  have eq : qdim k a.rev = qdim k a := by
-    rw [← sMatrix_zero_right, sMatrix_reflect]
-    simp
   have t := interior a.rev (by simp [a,Fin.val_rev]; omega) (by simp [a,Fin.val_rev]; omega)
-  rw [ite_eq_left (show Even a.rev.val by rw [Nat.even_iff]; simp [a,Fin.val_rev]; omega),eq] at t
+  rw [ite_eq_left (show Even a.rev.val by rw [Nat.even_iff]; simp [a,Fin.val_rev]; omega),qdim_reflect] at t
   rw [← t,interior a (by simp [a]) (by simp [a]; omega)]
   simp [a]
 

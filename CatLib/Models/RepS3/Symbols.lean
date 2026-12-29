@@ -6,6 +6,7 @@ Created: 2026-12-30 01:44:26 +08:00
 module
 
 public import CatLib.Models.RepS3.Recoupling
+public import CatLib.FusionCategory.FSymbol.RootTerm
 public import CatLib.FusionCategory.FSymbol.Normalized
 public import CatLib.FusionCategory.FSymbol.Hexagon
 
@@ -43,16 +44,13 @@ abbrev Table := Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℂ
 abbrev Cross := Fin 3 → Fin 3 → Fin 3 → ℂ
 
 /-- A single integral monomial, with exponent taken modulo three. -/
-structure Term where
-  n : ℤ
-  p : Fin 3
-deriving DecidableEq
+abbrev Term := RootTerm 3
 
 namespace Term
 
-def mul (a b : Term) : Term := ⟨a.n * b.n, a.p + b.p⟩
-def bar (a : Term) : Term := ⟨a.n, -a.p⟩
-def coeff (a : Term) (i : Fin 3) : ℤ := if a.p = i then a.n else 0
+abbrev mul (a b : Term) := RootTerm.mul a b
+abbrev bar (a : Term) := RootTerm.bar a
+abbrev coeff (a : Term) (i : Fin 3) := RootTerm.coeff a i
 
 /-- An equality in the integral group ring, with at most three summands. -/
 def Check (a : Term) (f : Fin 3 → Term) : Prop :=
@@ -62,18 +60,13 @@ instance (a : Term) (f : Fin 3 → Term) : Decidable (Check a f) := by
   unfold Check
   infer_instance
 
-noncomputable def eval (z : ℂ) (a : Term) : ℂ := a.n * z ^ a.p.val
+noncomputable abbrev eval (z : ℂ) (a : Term) := RootTerm.eval z a
 
 theorem eval_mul {z : ℂ} (hz : z ^ 3 = 1) (a b : Term) :
-    eval z (a.mul b) = eval z a * eval z b := by
-  have h (m : ℕ) : z ^ (m % 3) = z ^ m := by
-    conv_rhs => rw [← Nat.mod_add_div m 3, pow_add, pow_mul, hz, one_pow, mul_one]
-  simp only [eval, mul, Fin.val_add, Int.cast_mul, h, pow_add]
-  ring
+    eval z (a.mul b) = eval z a * eval z b := RootTerm.eval_mul hz a b
 
 theorem eval_sum (z : ℂ) (a : Term) :
-    eval z a = ∑ i : Fin 3, (a.coeff i : ℂ) * z ^ i.val := by
-  simp [coeff, eval, ite_mul]
+    eval z a = ∑ i : Fin 3, (a.coeff i : ℂ) * z ^ i.val := RootTerm.eval_sum z a
 
 theorem Check.eval_eq {a : Term} {f : Fin 3 → Term} (h : Check a f) (z : ℂ) :
     eval z a = ∑ i, eval z (f i) := by

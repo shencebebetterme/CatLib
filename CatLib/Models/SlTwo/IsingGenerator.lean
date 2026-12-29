@@ -5,6 +5,7 @@ Created: 2026-12-23 00:24:20 +08:00
 -/
 module
 
+public import CatLib.Models.SlTwo.ExtremeWeight
 public import CatLib.FusionCategory.Fermionic.LevelTwo
 public import CatLib.Models.SlTwo.LowLevels
 public import CatLib.Models.SlTwo.RibbonWeights
@@ -42,16 +43,8 @@ theorem standard_gauss [Fintype (SimpleClass (SU2 k))] : ribbonGaussSum (R) =
 
 theorem charge_two [Fintype (SimpleClass (SU2 2))] :
     multiplicativeCentralCharge (RibbonCategory.ribbon (C:=SU2 2)) = Ising.ζ^3 := by
-  have t : twist 2 2 = -1 := by
-    refine Eq.trans ?_ exp_pi_mul_I
-    rw [twist]
-    congr 1
-    norm_num
-  have d : qdim 2 2 = 1 := by
-    rw [qdim_eq_div_sin]
-    norm_num
-    rw [show Real.pi * 3 / 4 = Real.pi - Real.pi/4 by ring, Real.sin_pi_sub,
-      Real.sin_pi_div_four,div_self (by positivity)]
+  have t : twist 2 2 = -1 := twist_last_fermion 0
+  have d : qdim 2 2 = 1 := qdim_last 2
   have eq : ribbonGaussSum (RibbonCategory.ribbon (C:=SU2 2)) =
       twist 2 1 * (qdim 2 1 : ℂ)^2 := by
     rw [standard_gauss]

@@ -40,29 +40,9 @@ private theorem cells_complete : ∀ a b c d x y, a ≠ 0 → b ≠ 0 → c ≠ 
 
 private theorem ext_cells {F G F' G' : Table}
     (h : Coherent N F G 0) (h' : Coherent N F' G' 0)
-    (eqn : ∀ p ∈ cells, entry F p = entry F' p) : F = F' := by
-  funext a b c d x y
-  by_cases v : N a b x ∧ N x c d ∧ N b c y ∧ N a y d
-  · obtain ⟨i,j,k,l⟩ := v
-    by_cases ha : a = 0
-    · subst a
-      obtain rfl := (unit_left _ _).mp i
-      obtain rfl := (unit_left _ _).mp l
-      exact (h.2.2.2.1.left_unit h.2.1 h.1 h.2.2.1 unit_left k).trans
-        (h'.2.2.2.1.left_unit h'.2.1 h'.1 h'.2.2.1 unit_left k).symm
-    by_cases hb : b = 0
-    · subst b
-      obtain rfl := (unit_right _ _).mp i
-      obtain rfl := (unit_left _ _).mp k
-      exact (h.2.2.2.1 _ _ _ j).trans (h'.2.2.2.1 _ _ _ j).symm
-    by_cases hc : c = 0
-    · subst c
-      obtain rfl := (unit_right _ _).mp k
-      obtain rfl := (unit_right _ _).mp j
-      exact (h.2.2.2.1.right_unit h.2.1 h.1 h.2.2.1 unit_right i).trans
-        (h'.2.2.2.1.right_unit h'.2.1 h'.1 h'.2.2.1 unit_right i).symm
-    exact eqn _ (cells_complete a b c d x y ha hb hc i j k l)
-  · exact (h.1.eq_zero v).trans (h'.1.eq_zero v).symm
+    (eqn : ∀ p ∈ cells, entry F p = entry F' p) : F = F' :=
+  h.eq_of_nonunit h' (fun a b c d x y ha hb hc i j k l =>
+    eqn _ (cells_complete a b c d x y ha hb hc i j k l))
 
 variable {F G : Table}
 

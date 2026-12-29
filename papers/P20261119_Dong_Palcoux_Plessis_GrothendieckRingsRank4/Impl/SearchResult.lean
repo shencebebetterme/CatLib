@@ -5,10 +5,9 @@ Created: 2026-12-16 17:24:03 +08:00
 -/
 module
 
+public import CatLib.Classification.RankFour.Census.Gram
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.SearchCorrectness
 public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.NormTest
-public meta import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.SearchAlgorithm
-public meta import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.NormTest
 
 /-! # Finite computations for Proposition 12.2 of hexagon:2611.00645v1
 
@@ -93,19 +92,75 @@ def secondSigned : Coefficients := ⟨-96,1920,-9216,9216⟩
 theorem finalOrdinary_coefficients :
     coefficients finalOrdinary.casimir = ⟨-288,2880,-9216,9216⟩ := by decide +kernel
 
+/-- Boolean field comparison for the inner deduplication loop. It avoids
+reducing equality proofs for the entire structure at every comparison. -/
+private def sameCoefficients (r s : Coefficients) : Bool :=
+  r.cubic == s.cubic && r.quadratic == s.quadratic && r.linear == s.linear && r.constant == s.constant
+
+private theorem sameCoefficients_eq : sameCoefficients = (fun a b : Coefficients => a == b) := by
+  funext a b
+  apply Bool.eq_iff_iff.mpr
+  cases a
+  cases b
+  simp [sameCoefficients,and_assoc]
+
+private abbrev Report := ℕ × ℕ × List (Parameters × Coefficients)
+
+/-- Compute all three results together, using the explicit Gram entries. -/
+private def report (n : Parameters) : Report :=
+  let tables := strictSignedTables n
+  let polys := (tables.map (fun p => coefficients (Census.gramEntries p))).eraseDupsBy sameCoefficients
+  let hits := polys.filter (jointNormTest (coefficients (Census.gramEntries n)))
+  (tables.length,polys.length,hits.map fun q => (n,q))
+
+private theorem report_eq (n : Parameters) :
+    report n = ((strictSignedTables n).length,(signedPolynomials n).length,survivingPairs [n]) := by
+  simp [sameCoefficients_eq,List.eraseDups,report,signedPolynomials,survivingPairs,Census.gramEntries_eq]
+
+/-- Kernel-checked row totals in the order of the ordinary field test.
+Each row is checked separately to bound the size of the reduction cache. -/
+private def reports : List Report :=
+  [(4,1,[]),(6,2,[]),(4,1,[]),(20,3,[]),
+   (18,6,[]),(6,3,[]),(37,13,[]),(18,4,[]),
+   (0,0,[]),(4,1,[]),(14,4,[]),(26,7,[]),
+   (50,13,[]),(12,3,[]),(46,12,[]),(66,17,[]),
+   (50,13,[]),(2,1,[]),(2,2,[]),(11,8,[]),
+   (6,3,[]),(10,5,[]),(23,15,[]),(36,24,[]),
+   (29,16,[]),(22,9,[]),(122,18,[]),(59,33,[]),
+   (77,13,[(finalOrdinary,firstSigned),(finalOrdinary,secondSigned)]),(27,12,[]),(21,8,[]),(29,9,[]),
+   (38,19,[]),(128,22,[]),(173,24,[]),(91,36,[]),
+   (88,37,[]),(115,56,[]),(86,48,[]),(117,52,[]),
+   (105,50,[])]
+
+set_option maxHeartbeats 70000000 in
+set_option maxRecDepth 60000 in
+private theorem verified_reports : ordinaryFieldCandidates.map report = reports := by
+  simp only [ordinaryFieldCandidates,reports,List.map_cons,List.map_nil,List.cons.injEq,and_true]
+  repeat' apply And.intro
+  all_goals as_aux_lemma => decide +kernel
+
 /-- The strict signed census, in the three nonnegative sign choices of §12. -/
 theorem strictSigned_count :
     (ordinaryFieldCandidates.map fun n => (strictSignedTables n).length).sum = 1798 := by
-  native_decide
+  calc
+    _ = ((ordinaryFieldCandidates.map report).map Prod.fst).sum := by rw [List.map_map]; rfl
+    _ = 1798 := by rw [verified_reports]; decide +kernel
 
 /-- Polynomials are deduplicated separately for each ordinary tensor. -/
 theorem signedPolynomials_count :
     (ordinaryFieldCandidates.map fun n => (signedPolynomials n).length).sum = 623 := by
-  native_decide
+  calc
+    _ = ((ordinaryFieldCandidates.map report).map (fun r => r.2.1)).sum := by
+      simp only [List.map_map,Function.comp_def,report_eq]
+    _ = 623 := by rw [verified_reports]; decide +kernel
 
 theorem norm_survivors :
     survivingPairs ordinaryFieldCandidates = [(finalOrdinary,firstSigned),(finalOrdinary,secondSigned)] ∨
     survivingPairs ordinaryFieldCandidates = [(finalOrdinary,secondSigned),(finalOrdinary,firstSigned)] := by
-  native_decide
+  left
+  calc
+    _ = (ordinaryFieldCandidates.map report).flatMap (fun r => r.2.2) := by
+      simp [survivingPairs,List.flatMap_map,report_eq]
+    _ = _ := by rw [verified_reports]; decide +kernel
 
 end Papers.Rank4

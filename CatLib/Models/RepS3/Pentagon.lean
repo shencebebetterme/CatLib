@@ -7,6 +7,7 @@ module
 
 public import CatLib.Models.RepS3.Symbols
 public import CatLib.FusionCategory.Matrix.Monoidal
+import CatLib.FusionCategory.FSymbol.AdmissiblePentagon
 
 /-! # Verification of the three associators
 The identities are checked coefficient by coefficient before evaluating the
@@ -35,29 +36,13 @@ private theorem columns : ∀ a b c d x y,
       (fun r => (numerator c b a d x r).bar.mul (numerator a b c d r y)) := by decide +kernel
 
 theorem pentagon {z : ℂ} (hz : z ^ 3 = 1) : Pentagon (symbol z) := by
-  intro a b c d e x p q t
-  by_cases h : N a b x ∧ N x c p ∧ N p d e ∧ N c d q ∧ N b q t ∧ N a t e
-  · obtain ⟨h₁,h₂,h₃,h₄,h₅,h₆⟩ := h
-    have v := (pentagonInt a b c d e x p q t h₁ h₂ h₃ h₄ h₅ h₆).eval_eq z
-    have two : eval z ⟨2,0⟩ = 2 := by norm_num [eval]
-    simp only [eval_mul hz, two, Fin.sum_univ_three] at v
-    simp only [symbol, Fin.sum_univ_three]
-    linear_combination v / 8
-  · have s := supported z
-    trans 0
-    · by_contra e'
-      have l := s _ _ _ _ _ _ (left_ne_zero_of_mul e')
-      have r := s _ _ _ _ _ _ (right_ne_zero_of_mul e')
-      exact h ⟨r.1,l.1,l.2.1,l.2.2.1,r.2.2.1,r.2.2.2⟩
-    · symm
-      apply Finset.sum_eq_zero
-      intro r _
-      by_contra e'
-      have m := left_ne_zero_of_mul e'
-      have u := s _ _ _ _ _ _ (left_ne_zero_of_mul m)
-      have v := s _ _ _ _ _ _ (right_ne_zero_of_mul m)
-      have w := s _ _ _ _ _ _ (right_ne_zero_of_mul e')
-      exact h ⟨u.1,u.2.1,v.2.1,w.2.2.1,w.2.2.2,v.2.2.2⟩
+  apply (supported z).pentagon_of_admissible
+  intro a b c d e x p q t h₁ h₂ h₃ h₄ h₅ h₆
+  have v := (pentagonInt a b c d e x p q t h₁ h₂ h₃ h₄ h₅ h₆).eval_eq z
+  have two : eval z ⟨2,0⟩ = 2 := by norm_num [eval]
+  simp only [eval_mul hz, two, Fin.sum_univ_three] at v
+  simp only [symbol, Fin.sum_univ_three]
+  linear_combination v / 8
 
 private theorem eval_four (z : ℂ) (p : Prop) [Decidable p] :
     eval z (if p then ⟨4,0⟩ else ⟨0,0⟩) = 4 * (if p then 1 else 0) := by

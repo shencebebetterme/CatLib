@@ -44,31 +44,49 @@ def propertySImage (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] :
     AddSubgroup (SuperWittGroup k) :=
   (propertySSubgroup k).map (baseChange k)
 
-theorem propertyS_mem_pointedImage_iff {x : WittGroup k} (h : x ∈ propertySSubgroup k) :
+section Disjoint
+variable {H : AddSubgroup (WittGroup k)} (d : Disjoint H (pointedSubgroup k ⊔ isingSubgroup k))
+include d
+
+theorem mem_pointedImage_iff_of_disjoint {x : WittGroup k} (h : x ∈ H) :
     baseChange k x ∈ (pointedSubgroup k).map (baseChange k) ↔ x = 0 := by
   constructor
   · rintro ⟨y,p,e⟩
-    have d : x - y ∈ isingSubgroup k := by
+    have a : x - y ∈ isingSubgroup k := by
       rw [← kernel_eq_isingSubgroup,AddMonoidHom.mem_ker,map_sub,e,sub_self]
-    exact AddSubgroup.disjoint_def.mp propertyS_disjoint_pointed_ising h
-      (AddSubgroup.mem_sup.mpr ⟨y,p,x-y,d,add_sub_cancel _ _⟩)
+    exact AddSubgroup.disjoint_def.mp d h
+      (AddSubgroup.mem_sup.mpr ⟨y,p,x-y,a,add_sub_cancel _ _⟩)
   rintro rfl
   rw [map_zero]
   exact AddSubgroup.zero_mem _
 
-theorem injective_on_propertyS :
-    Set.InjOn (baseChange k) (propertySSubgroup k : Set (WittGroup k)) := by
+theorem injective_of_disjoint :
+    Set.InjOn (baseChange k) (H : Set (WittGroup k)) := by
   intro x hx y hy e
   apply sub_eq_zero.mp
-  apply (propertyS_mem_pointedImage_iff ((propertySSubgroup k).sub_mem hx hy)).mp
+  apply (mem_pointedImage_iff_of_disjoint d (H.sub_mem hx hy)).mp
   rw [map_sub,e,sub_self]
   exact AddSubgroup.zero_mem _
 
-theorem propertySImage_disjoint :
-    Disjoint (propertySImage k) ((pointedSubgroup k).map (baseChange k)) := by
+theorem disjoint_pointedImage :
+    Disjoint (H.map (baseChange k)) ((pointedSubgroup k).map (baseChange k)) := by
   rw [AddSubgroup.disjoint_def]
   rintro _ ⟨x,h,rfl⟩ p
-  rw [(propertyS_mem_pointedImage_iff h).mp p,map_zero]
+  rw [(mem_pointedImage_iff_of_disjoint d h).mp p,map_zero]
+
+end Disjoint
+
+theorem propertyS_mem_pointedImage_iff {x : WittGroup k} (h : x ∈ propertySSubgroup k) :
+    baseChange k x ∈ (pointedSubgroup k).map (baseChange k) ↔ x = 0 :=
+  mem_pointedImage_iff_of_disjoint propertyS_disjoint_pointed_ising h
+
+theorem injective_on_propertyS :
+    Set.InjOn (baseChange k) (propertySSubgroup k : Set (WittGroup k)) :=
+  injective_of_disjoint propertyS_disjoint_pointed_ising
+
+theorem propertySImage_disjoint :
+    Disjoint (propertySImage k) ((pointedSubgroup k).map (baseChange k)) :=
+  disjoint_pointedImage propertyS_disjoint_pointed_ising
 
 /-- The signed and binary multiplicities are complete even after
 superization, including for words containing self-reverse factors. -/

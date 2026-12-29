@@ -58,8 +58,8 @@ theorem signedFactorCandidates_sound {q : Coefficients} {F : Factor}
     next => simp at lin
   · obtain ⟨pair,hp,rfl⟩ := List.mem_map.mp quad
     obtain ⟨c,hc,rfl⟩ := List.mem_map.mp hp
-    obtain ⟨prod,lin⟩ := List.mem_filter.mp hc
-    exact ⟨_,quadratic_product (mem_quadraticEntries.mp prod) (of_decide_eq_true lin)⟩
+    obtain ⟨prod,lin⟩ := mem_quadraticConstants.mp hc
+    exact ⟨_,quadratic_product prod lin⟩
 
 private theorem linear_mem {q : Coefficients} {f g : ℤ[X]}
     (mon : f.Monic) (deg : f.natDegree=1) (fact : q.polynomial=f*g)
@@ -128,7 +128,7 @@ private theorem quad_mem {q : Coefficients} {f g : ℤ[X]}
   dsimp only [quadraticSplits]
   rw [sum,vval]
   apply List.mem_map.mpr
-  exact ⟨c,List.mem_filter.mpr ⟨mem_quadraticEntries.mpr (by simp [prod]),
+  exact ⟨c,mem_quadraticConstants.mpr ⟨by simp [prod],
     by simp [lin]⟩,by simp⟩
 
 /-- Every monic nonconstant divisor of a quartic with positive real roots

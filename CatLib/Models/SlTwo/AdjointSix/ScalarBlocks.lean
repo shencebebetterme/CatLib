@@ -6,7 +6,6 @@ Created: 2026-12-30 03:14:15 +08:00
 module
 
 public import CatLib.Models.SlTwo.AdjointSix.Gauge
-public import CatLib.Models.SlTwo.AdjointSix.Propagation
 
 /-! # The one-dimensional blocks at level six
 

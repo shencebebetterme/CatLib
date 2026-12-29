@@ -29,17 +29,11 @@ variable {C D : Type*} [Category* C] [FusionCategory ℂ C] [Category* D] [Fusio
 /-- Equality of phases is necessary and sufficient, for any normal bases. -/
 theorem Presentation.tensor_iff (P : Presentation C) (Q : Presentation D) :
     IsTensorEquivalent ℂ C D ↔ P.parameter = Q.parameter := by
-  rw [isTensorEquivalent_iff]
-  constructor
-  · rintro ⟨E,m,ad,lin⟩
-    obtain ⟨g,h⟩ := P.basis.exists_gauge Q.basis E.functor (fun i => (P.map Q E i).some)
-    rw [P.assoc,Q.assoc] at h
-    exact Subtype.ext (gauge_iff.mp ⟨g,h.symm⟩).symm
-  · intro e
-    have hf : P.basis.fSymbol = Q.basis.fSymbol := by rw [P.assoc,Q.assoc,e]
-    obtain ⟨E,l,⟨m⟩,_⟩ := P.basis.tensor_equivalence Q.basis hf P.unital Q.unital
-      P.generates Q.generates
-    exact ⟨E,m,Functor.additive_of_preserves_binary_products E.functor,l⟩
+  refine ⟨fun h => ?_,P.tensor Q⟩
+  obtain ⟨E,m,ad,lin⟩ := (isTensorEquivalent_iff _ _ _).mp h
+  have v := P.map_cube Q E.functor (Equiv.refl _) (fun _ _ _ => Iff.rfl) (P.map Q E) 2 0
+  apply Subtype.ext
+  simpa only [Equiv.refl_apply,symbol_phase] using v
 
 def tensorMarking (z : Phase) : Marking (TensorModel z) :=
   (TensorModel.presentation z).marking

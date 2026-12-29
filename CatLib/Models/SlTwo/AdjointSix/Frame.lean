@@ -5,9 +5,7 @@ Created: 2026-12-30 03:22:34 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.FSymbol.Numbering
-public import CatLib.FusionCategory.Grothendieck.TableLabels
-public import CatLib.FusionCategory.FSymbol.Vacuum
+public import CatLib.Models.RankFour.InvolutionBases
 public import CatLib.Models.SlTwo.AdjointSix.Unique
 public import CatLib.CategoryTheory.Monoidal.Duality.SelfPairing
 
@@ -55,25 +53,12 @@ structure Frame where
 
 include h
 
-private theorem admissible (R : Realization ℂ C allows) {u : 𝟙_ C ≅ R.X 0}
-    (hu : R.IsUnital 0 u) (l : R.X = fun i => (e i).rep) : Admissible R.fSymbol := by
-  refine ⟨R.fSymbol_supported,R.fSymbol_pentagon,R.fSymbol_normalized hu,
-    ⟨_,R.fSymbol_isInverse⟩,?_⟩
-  let : ExactPairing (R.X 2) (R.X 2) := by rw [l]; exact pairing e h 2
-  have m := R.loop_mul_vacuum hu 2 (by decide) (HasScalarEnd.smul_id (k := ℂ) _).symm
-  exact right_ne_zero_of_mul (m.symm ▸ one_ne_zero)
-
 theorem frame : Nonempty (Frame e) := by
-  have table (i j k : Label) :
-      fusionMultiplicity ℂ (e i).rep (e j).rep (e k).rep = if allows i j k then 1 else 0 := by
-    change categoryTable ℂ e i j k = _
-    rw [h]
-    exact (by decide : ∀ i j k, rule i j k = if allows i j k then 1 else 0) i j k
-  obtain ⟨R,u,hu,g,l⟩ := Realization.of_numbering (N := allows) e 0
-    (laws.simple_labels ℂ e h).1 unit_left unit_right table
-  obtain ⟨b,hb,p⟩ := (admissible e h R hu l).normalize
-  exact ⟨R.rescale b,u,hu.rescale R hb,g.rescale b,l,admissible e h _ (hu.rescale R hb) l,
-    by rw [R.rescale_fSymbol]; exact p⟩
+  obtain ⟨R,u,hu,g,l,a⟩ := FreeInvolution.unital_basis false e h
+  obtain ⟨b,hb,p⟩ := Admissible.normalize a
+  refine ⟨R.rescale b,u,hu.rescale R hb,g.rescale b,l,?_,?_⟩
+  · rw [R.rescale_fSymbol]; exact a.rescale hb
+  · rw [R.rescale_fSymbol]; exact p
 
 theorem loop_two [p : ExactPairing (e 2).rep (e 2).rep] :
     η_ (e 2).rep (e 2).rep ≫ ε_ (e 2).rep (e 2).rep =
@@ -95,7 +80,7 @@ theorem Frame.vacuum (P : Frame e) :
   let := pairing e h 2
   have m := P.close 2 (loop_two e h)
   have a := (P.adm.solution P.pivots).quadratic
-  apply mul_right_cancel₀ P.adm.vacuum
+  apply mul_right_cancel₀ (show P.R.fSymbol 2 2 2 2 0 0 ≠ 0 from P.adm.vacuum)
   linear_combination a - m
 
 theorem quadratic : (parameter e h)^2 = 2 := by

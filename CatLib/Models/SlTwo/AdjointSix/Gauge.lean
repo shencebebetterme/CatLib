@@ -41,8 +41,7 @@ structure Pivots (F : Symbol) : Prop where
 /-- Unit-preserving normalization of trivalent bases. -/
 theorem Admissible.normalize {F : Symbol} (h : Admissible F) :
     ∃ g : Label → Label → Label → ℂˣ, UnitalGauge 0 g ∧ Pivots (gauge g F) := by
-  let w (a b c d x y : Label) : ℂˣ :=
-    if t : F a b c d x y ≠ 0 then Units.mk0 _ t else 1
+  let w := FreeInvolution.entryUnit F
   let u323 := (w 1 2 2 3 3 2)⁻¹
   let u233 := w 2 2 1 3 2 3
   let u213 := (u233⁻¹ * u323 * w 2 1 2 3 3 3)⁻¹
@@ -73,18 +72,13 @@ theorem Admissible.normalize {F : Symbol} (h : Admissible F) :
     | 3,3,2 => u332
     | 3,3,3 => u333
     | _,_,_ => 1
-  have pivot {a b c d x y : Label} (nz : F a b c d x y ≠ 0)
-      (eq : g a b x * g x c d * (g b c y)⁻¹ * (g a y d)⁻¹ * w a b c d x y = 1) :
-      gauge g F a b c d x y = 1 := by
-    have e : (w a b c d x y : ℂ) = F a b c d x y := by simp [w,nz]
-    rw [gauge,← e,← Units.val_mul,eq,Units.val_one]
   refine ⟨g,fun s => ?_,⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩⟩
   · fin_cases s <;> exact ⟨rfl,rfl⟩
   all_goals
-    refine pivot ?_ ?_
+    refine FreeInvolution.gauge_pivot F g ?_ ?_
     · first | exact h.first_channel | exact h.second_channel | (refine h.scalar _ _ _ _ _ _ ?_; decide)
     apply Additive.ofMul.injective
-    dsimp only [g]
+    dsimp only [g,w]
     simp only [u110,u132,u213,u220,u231,u232,u233,u312,u321,u322,u323,u330,u332,u333,
       ofMul_mul,ofMul_inv,ofMul_one]
     abel

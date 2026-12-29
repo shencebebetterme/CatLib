@@ -5,6 +5,7 @@ Created: 2026-12-30 01:01:28 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Dimension.TensorFunctor
 public import CatLib.FusionCategory.Witt.AnisotropicProduct
 public import CatLib.FusionCategory.Witt.CentralImages
 public import CatLib.FusionCategory.BraidedEmbedding
@@ -43,13 +44,6 @@ theorem FromFactor.map {V : X.C} {W : Y.C} (h : FromFactor L X V)
   obtain ⟨U,mem,E,T,s,⟨i⟩⟩ := h
   exact ⟨U,mem,E.trans F,T,s,⟨F.F.mapIso i ≪≫ e⟩⟩
 
-theorem dim_map {C D : Type*} [Category* C] [Category* D]
-    [FusionCategory ℂ C] [FusionCategory ℂ D]
-    (F : C ⥤ D) [F.Additive] [F.Monoidal] (V : C) :
-    fusionFPDim ℂ (F.obj V) = fusionFPDim ℂ V :=
-  fusionFPDim_map ℂ F (fun A B => (Functor.Monoidal.μIso F A B).symm)
-    (Functor.Monoidal.εIso F).symm V
-
 theorem Support.transfer (hx : Support L X) {V : X.C} [Simple V] {W : Z.C}
     (n : ¬ Nonempty (W ≅ 𝟙_ Z.C))
     (E : LinearBraidedEmbedding ℂ X.C Z.C) (e : W ≅ E.F.obj V) :
@@ -58,7 +52,7 @@ theorem Support.transfer (hx : Support L X) {V : X.C} [Simple V] {W : Z.C}
     rintro ⟨a⟩
     exact n ⟨e ≪≫ E.F.mapIso a ≪≫ (Functor.Monoidal.εIso E.F).symm⟩
   obtain ⟨le,h⟩ := hx V inferInstance nv
-  rw [fusionFPDim_iso ℂ e,dim_map]
+  rw [fusionFPDim_iso ℂ e,fusionFPDim_monoidal]
   exact ⟨le,fun d => (h d).map E e.symm⟩
 
 /-- Two nontrivial components have product dimension at least φ², strictly
@@ -78,7 +72,7 @@ theorem Support.product (hx : Support L X) (hy : Support L Y) (p : Product X Y Z
     exact hx.transfer (V:=i.rep) nv {F := p.F, ff := p.ff}
       (e ≪≫ tensorIso (Iso.refl _) (p.G.mapIso b ≪≫ (Functor.Monoidal.εIso p.G).symm) ≪≫ ρ_ _)
   have lt : φ < fusionFPDim ℂ V := by
-    rw [fusionFPDim_iso ℂ e,fusionFPDim_tensor,dim_map,dim_map]
+    rw [fusionFPDim_iso ℂ e,fusionFPDim_tensor,fusionFPDim_monoidal,fusionFPDim_monoidal]
     have li := (hx _ inferInstance ni).1
     have lj := (hy _ inferInstance nj).1
     exact (lt_mul_of_one_lt_right Real.goldenRatio_pos Real.one_lt_goldenRatio).trans_le

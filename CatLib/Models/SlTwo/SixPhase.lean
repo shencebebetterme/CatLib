@@ -19,9 +19,7 @@ set_option maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
 
-theorem qdim_rev (k : ℕ) (j : Weight k) : qdim k j.rev = qdim k j := by
-  rw [qdim_def,sMatrix_symm,sMatrix_reflect,sMatrix_symm,qdim_def]
-  simp
+theorem qdim_rev (k : ℕ) (j : Weight k) : qdim k j.rev = qdim k j := qdim_reflect k j
 
 namespace Six
 
@@ -38,11 +36,7 @@ theorem t4 : twist 6 4 = -I := by
   norm_num
   ring
 
-theorem t6 : twist 6 6 = -1 := by
-  rw [show (-1:ℂ) = (-1)^3 by norm_num,← exp_pi_mul_I, twist, ← exp_nat_mul]
-  congr 1
-  norm_num
-  ring
+theorem t6 : twist 6 6 = -1 := twist_last_fermion 1
 
 theorem t5 : twist 6 5 = twist 6 1 := by
   rw [← one_mul (twist 6 1),← exp_two_pi_mul_I, twist, twist, ← exp_add]

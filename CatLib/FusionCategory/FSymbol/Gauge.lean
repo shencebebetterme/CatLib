@@ -17,6 +17,13 @@ the change at the intermediate vertex cancels before summing over it.
 namespace FSymbol
 variable {S k : Type*} [CommMonoid k]
 
+/-- The coefficient of the two trees on three equal inputs, each with
+that same intermediate label, is independent of the vertex bases. -/
+theorem gauge_cube (g : S → S → S → kˣ) (F : S → S → S → S → S → S → k) (i d : S) :
+    gauge g F i i i d i i = F i i i d i i := by
+  rw [gauge,mul_right_comm (g i i i) (g i i d),mul_inv_cancel,one_mul,
+    mul_inv_cancel,Units.val_one,one_mul]
+
 /-- The inverse associator in the basis used by `gauge`. Its arguments
 are the right-hand and then the left-hand intermediate label. -/
 def gaugeInverse (g : S → S → S → kˣ) (G : S → S → S → S → S → S → k) :

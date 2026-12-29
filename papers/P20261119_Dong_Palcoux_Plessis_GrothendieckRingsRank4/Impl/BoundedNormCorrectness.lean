@@ -41,8 +41,8 @@ private theorem strengthenedNormTest_of_factor (R S : Coefficients)
     obtain ⟨f,hf,df,degree,constant⟩ := divisorKeys_sound mk
     rw [← constant,← degree]
     exact norm f hf (df.trans d)
-  apply List.any_eq_true.mpr
-  refine ⟨key,mem,Bool.and_eq_true_iff.mpr ⟨List.all_eq_true.mpr (fun k hk => decide_eq_true ?_),tr⟩⟩
+  apply (normTestWith_iff R S (traceNormTest S)).mpr
+  refine ⟨key,mem,(fun k hk => ?_),tr⟩
   rcases List.mem_append.mp hk with h|h
   · exact tested R (dvd_mul_right _ _) k h
   · exact tested S (dvd_mul_left _ _) k h

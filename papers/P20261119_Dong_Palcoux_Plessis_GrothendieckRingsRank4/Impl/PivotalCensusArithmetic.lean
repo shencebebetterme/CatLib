@@ -24,35 +24,11 @@ open CatLib.RankFour
 def quadraticFactorsAt (q : Coefficients) (u : ℤ) : List Factor :=
   let v := -q.cubic-u
   let b := q.quadratic-u*v
-  if v=u then (quadraticSplits q u).map fun pair => .quad pair.1.1 pair.1.2
-  else
-    let n := -q.linear-u*b
-    let c := n/(v-u)
-    if (v-u)*c=n ∧ c*(b-c)=q.constant then [.quad (-u) c] else []
+  (quadraticConstants u v b q.linear q.constant).map (Factor.quad (-u))
 
 theorem mem_quadraticFactorsAt {q : Coefficients} {u : ℤ} {F : Factor} :
     F ∈ quadraticFactorsAt q u ↔ F ∈ (quadraticSplits q u).map (fun pair => .quad pair.1.1 pair.1.2) := by
-  unfold quadraticFactorsAt
-  dsimp only
-  split
-  · rfl
-  rename_i ne
-  have nz : -q.cubic-u-u ≠ 0 := sub_ne_zero.mpr ne
-  simp only [quadraticSplits,List.mem_map,List.mem_filter,mem_quadraticEntries,decide_eq_true_eq]
-  constructor
-  · intro h
-    split at h
-    next ok =>
-      simp only [List.mem_singleton] at h
-      subst F
-      refine ⟨_,⟨_,⟨ok.2,?_⟩,rfl⟩,rfl⟩
-      linear_combination ok.1
-    next => simp at h
-  · rintro ⟨_,⟨c,⟨prod,lin⟩,rfl⟩,rfl⟩
-    have eqn : (-q.cubic-u-u)*c = -q.linear-u*(q.quadratic-u*(-q.cubic-u)) := by
-      linear_combination lin
-    rw [←eqn,Int.mul_ediv_cancel_left _ nz,ite_eq_left ⟨rfl,prod⟩]
-    exact List.mem_singleton_self _
+  simp [quadraticFactorsAt,quadraticSplits,Function.comp_def]
 
 def censusFactors (q : Coefficients) : List Factor :=
   .quart q :: (traceDomain q).flatMap fun u =>

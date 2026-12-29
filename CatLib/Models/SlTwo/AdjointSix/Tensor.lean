@@ -39,20 +39,14 @@ theorem swapped : categoryTable ℂ (swap.trans e) = rule := by
 non-invertible simples. -/
 theorem generator (f : Label ≃ SimpleClass C) (g : categoryTable ℂ f = rule) :
     e 2 = f 2 ∨ e 2 = f 3 := by
-  obtain ⟨i,hi⟩ := f.surjective (e 2)
-  have ne : i ≠ 0 := by
-    rintro rfl
-    exact (by decide : (2 : Label) ≠ 0)
-      (e.injective (hi.symm.trans ((laws.simple_labels ℂ f g).1.trans
-        (laws.simple_labels ℂ e h).1.symm)))
-  have x : rule i i i = 1 := calc
-    _ = categoryTable ℂ f i i i := by rw [g]
-    _ = categoryTable ℂ e 2 2 2 := by simp only [categoryTable,hi]
-    _ = 1 := by rw [h]; decide
-  have ok : ∀ j, j ≠ 0 → rule j j j = 1 → j = 2 ∨ j = 3 := by decide
-  rcases ok i ne x with rfl|rfl
-  · exact .inl hi.symm
-  · exact .inr hi.symm
+  let σ := e.trans f.symm
+  have t (a b c) : allows a b c ↔ allows (σ a) (σ b) (σ c) := by
+    change rule a b c = 1 ↔ rule (σ a) (σ b) (σ c) = 1
+    conv_lhs => rw [← h]
+    conv_rhs => rw [← g]
+    simp only [σ,categoryTable,Equiv.trans_apply,Equiv.apply_symm_apply]
+  simpa only [σ,Equiv.trans_apply,Equiv.apply_symm_apply] using
+    (FreeInvolution.label_images false σ t).2.imp (congrArg f) (congrArg f)
 
 theorem parameter_independent (f : Label ≃ SimpleClass C) (g : categoryTable ℂ f = rule) :
     parameter e h = parameter f g := by

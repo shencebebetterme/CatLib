@@ -5,6 +5,7 @@ Created: 2026-12-10 20:23:24 +08:00
 -/
 module
 
+public import CatLib.Models.SlTwo.ExtremeWeight
 public import CatLib.Models.SlTwo.Category
 public import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 
@@ -21,16 +22,9 @@ open CategoryTheory MonoidalCategory
 namespace CatLib.SlTwo.LevelOne
 
 /-- The semion has twist `θ(1) = i`. -/
-theorem twist_one : twist 1 1 = Complex.I := by
-  rw [twist_def, ← Complex.exp_pi_div_two_mul_I]
-  congr 1
-  norm_num
-  ring
+theorem twist_one : twist 1 1 = Complex.I := (twist_last 1).trans (pow_one _)
 
-theorem qdim_one : qdim 1 1 = 1 := by
-  rw [qdim_def, sMatrix_symm, show (1 : Weight 1) = (0 : Weight 1).rev by decide,
-    sMatrix_reflect]
-  simp
+theorem qdim_one : qdim 1 1 = 1 := qdim_last 1
 
 /-- The vacuum exchange of two semions is `i`, so their monodromy is `-1`. -/
 theorem crossing_one : crossing 1 1 1 0 = Complex.I := by

@@ -23,7 +23,7 @@ private theorem mem_field {inputs : List Parameters} (n : Parameters) :
     n ∈ (summarize inputs).field ↔ n ∈ inputs ∧ noInvertible n = true ∧
       admissibleSquares n = true ∧ (factorQuartic (coefficients n.casimir)).all Factor.dNumber = true ∧
       admissibleField (factorQuartic (coefficients n.casimir)) = true := by
-  simp [summarize, and_assoc]
+  simp [summarize, gramEntries_eq, and_assoc]
   intro _
   exact ⟨fun ⟨a,b,c,d⟩ => ⟨b,a,d,c⟩,fun ⟨a,b,c,d⟩ => ⟨b,a,d,c⟩⟩
 

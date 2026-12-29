@@ -6,7 +6,7 @@ Created: 2026-12-30 01:48:16 +08:00
 module
 
 public import CatLib.Models.RepS3.Pentagon
-public import CatLib.FusionCategory.FSymbol.Gauge
+public import CatLib.FusionCategory.Matrix.Coherent
 
 /-! # Choosing the trivalent bases for S₃ fusion
 
@@ -27,11 +27,8 @@ abbrev Gauge := Fin 3 → Fin 3 → Fin 3 → ℂˣ
 /-- Scalar comparing the two three-plane trees with trivial output. -/
 def phase (F : Table) := F 2 2 2 0 2 2
 
-theorem phase_gauge (F : Table) (g : Gauge) : phase (gauge g F) = phase F := by
-  simp only [phase,FSymbol.gauge,Units.val_mul,Units.val_inv_eq_inv_val]
-  have := (g 2 2 0).ne_zero
-  have := (g 2 2 2).ne_zero
-  field_simp
+theorem phase_gauge (F : Table) (g : Gauge) : phase (gauge g F) = phase F :=
+  gauge_cube g F 2 0
 
 /-- Four independent gauge conditions. -/
 structure Fixed (F : Table) : Prop where
@@ -92,7 +89,6 @@ theorem fix : ∃ g : Gauge, UnitalGauge 0 g ∧ Fixed (gauge g F) := by
 
 theorem rescale {g : Gauge} (hg : UnitalGauge 0 g) :
     Coherent N (gauge g F) (gaugeInverse g G) 0 :=
-  ⟨h.1.gauge g, h.2.1.gauge g, h.2.2.1.gauge g, h.2.2.2.1.gauge hg,
-    unit_left, unit_right⟩
+  h.rescale hg
 
 end CatLib.RepS3.Symbols

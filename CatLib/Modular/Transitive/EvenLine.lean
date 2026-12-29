@@ -5,6 +5,7 @@ Created: 2026-12-19 12:39:59 +08:00
 -/
 module
 
+public import CatLib.Models.SlTwo.ExtremeWeight
 public import CatLib.Modular.Transitive.EvenProfile
 public import CatLib.Modular.Transitive.FermionCenter
 
@@ -39,22 +40,13 @@ theorem last_row (ev : k % 2 = 0) (j : Iₖ) :
     Even.neg_one_pow (show Even (evenWeight k j).val from ⟨j.val,two_mul _⟩),one_mul]
 
 theorem last_dim (ev : k % 2 = 0) : qdim k (evenWeight k (Fin.last _)) = 1 := by
-  have h := last_row ev 0
-  rw [show evenWeight k 0 = 0 from Fin.ext (by simp [evenWeight]),sMatrix_zero_right,qdim_zero] at h
-  exact h
+  rw [last_weight ev,qdim_reflect,qdim_zero]
 
 theorem last_spin {m : ℕ} (level : k = 4*m+2) : twist k (evenWeight k (Fin.last _)) = -1 := by
-  have e : (evenWeight k (Fin.last _)).val = k := by
-    change 2*(k/2) = k
-    omega
-  rw [twist,e]
-  have n : (k:ℂ)+2 ≠ 0 := by exact_mod_cast (by omega : k+2 ≠ 0)
-  rw [show (Real.pi:ℂ)*Complex.I*((k:ℂ)*(k+2))/(2*(k+2)) =
-      (m:ℂ)* (2*Real.pi*Complex.I) + Real.pi*Complex.I by
-      field_simp
-      rw [level]
-      push_cast
-      ring, Complex.exp_add_pi_mul_I, Complex.exp_nat_mul_two_pi_mul_I]
+  subst k
+  rw [show evenWeight (4*m+2) (Fin.last _) = Fin.last _ from Fin.ext (by
+    change 2 * ((4*m+2)/2) = 4*m+2
+    omega),twist_last_fermion]
 
 end EvenRows
 

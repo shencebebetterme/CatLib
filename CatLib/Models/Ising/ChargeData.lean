@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.ModularExtension.Minimal.ChargeInvariant
 public import CatLib.FusionCategory.ModularExtension.Minimal.Kinds
 public import CatLib.FusionCategory.ModularHeight.IsingNumbering
 public import CatLib.Modular.VerlindeOver
+import CatLib.NumberTheory.RootOfUnity.TwoPower
 
 /-! # Realizing the eight positive Ising modular data
 
@@ -36,14 +37,8 @@ theorem card : Nat.card Charge = 8 := MinimalExtension.card_kinds.1
 
 variable (z : Charge)
 
-theorem primitive : IsPrimitiveRoot (z : ℂ) 16 := by
-  rw [IsPrimitiveRoot.iff_orderOf]
-  refine orderOf_eq_prime_pow (n := 3) (p := 2) ?_ ?_
-  · change (z : ℂ) ^ 8 ≠ 1
-    rw [z.property]
-    norm_num
-  · change (z : ℂ) ^ (8 * 2) = 1
-    rw [pow_mul,z.property,neg_one_sq]
+theorem primitive : IsPrimitiveRoot (z : ℂ) 16 :=
+  (IsPrimitiveRoot.two_pow_iff 3).mpr z.property
 
 /-- The matrix category defined by the Ising F- and R-symbols, with its fermion. -/
 def extension : MinimalExtension (SVec ℂ) :=

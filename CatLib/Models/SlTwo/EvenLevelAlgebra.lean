@@ -5,6 +5,7 @@ Created: 2026-12-27 17:34:40 +08:00
 -/
 module
 
+public import CatLib.Models.SlTwo.ExtremeWeight
 public import CatLib.Models.SlTwo.ExtensionSeries
 public import CatLib.FusionCategory.FusionChannels.LineTrees
 public import CatLib.FusionCategory.TwoSummandAlgebra.Separable
@@ -50,12 +51,8 @@ theorem coefficient (even : Even k) (i : Weight k) :
       if i=0 then 1 else 0 := by
   by_cases e : i=0
   · subst i
-    have d : qdim k (Fin.last k) = 1 := by
-      rw [qdim_def,sMatrix_symm,show Fin.last k = (0 : Weight k).rev by ext; simp,
-        sMatrix_reflect]
-      simp
     have t := (data k).vacuum (Fin.last k)
-    rw [d,Complex.ofReal_one,one_mul,Fin.val_last,even.neg_one_pow] at t
+    rw [qdim_last,Complex.ofReal_one,one_mul,Fin.val_last,even.neg_one_pow] at t
     exact t.trans (ite_eq_left rfl).symm
   · rw [ite_eq_right e]
     by_contra n

@@ -6,7 +6,7 @@ Created: 2026-12-09 09:31:29 +08:00
 
 module
 
-public import CatLib.Models.SlTwo.Orthogonality
+public import CatLib.Models.SlTwo.ExtremeWeight
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-! # The odd-level even sector and the level-4N boson -/
@@ -150,21 +150,11 @@ lemma boson_def (N : ℕ) : boson N = ⟨4 * N, Nat.lt_succ_self (4 * N)⟩ := r
 theorem boson_ne_zero {N : ℕ} (hN : 0 < N) : boson N ≠ 0 := fun h ↦ by
   have hval := congrArg Fin.val h; simp only [boson_val, Fin.val_zero] at hval; omega
 /-- The level `4N` boson has quantum dimension `d(4N) = 1`. -/
-@[simp] theorem qdim_boson (N : ℕ) : qdim (4 * N) (boson N) = 1 := by
-  have hrev : boson N = (0 : Weight (4 * N)).rev := by ext; simp
-  rw [qdim_def, sMatrix_symm, hrev, sMatrix_reflect]; simp
+@[simp] theorem qdim_boson (N : ℕ) : qdim (4 * N) (boson N) = 1 := qdim_last _
 /-- The level `4N` boson has trivial ribbon twist `θ(4N) = 1`. -/
 @[simp] theorem twist_boson (N : ℕ) : twist (4 * N) (boson N) = 1 := by
-  rw [twist_def, boson_val]
-  have hm : (4 * (N : ℂ) + 2) ≠ 0 := by
-    have : (0 : ℝ) < 4 * (N : ℝ) + 2 := by positivity
-    exact_mod_cast this.ne'
-  have harg :
-      Real.pi * Complex.I * (((4 * N : ℕ) : ℂ) * (((4 * N : ℕ) : ℂ) + 2)) /
-          (2 * (((4 * N : ℕ) : ℂ) + 2)) =
-        (N : ℂ) * (2 * Real.pi * Complex.I) := by
-    push_cast; field_simp [hm]; ring
-  rw [harg]; exact Complex.exp_nat_mul_two_pi_mul_I N
+  change twist _ (Fin.last _) = _
+  rw [twist_last,pow_mul,Complex.I_pow_four,one_pow]
 /-- The level `4N` boson has braiding phase `S(4N, ℓ) = (−1)^ℓ · d(ℓ)`. -/
 theorem sMatrix_boson (N : ℕ) (l : Weight (4 * N)) :
     sMatrix (4 * N) (boson N) l = (-1 : ℝ) ^ l.1 * qdim (4 * N) l := by

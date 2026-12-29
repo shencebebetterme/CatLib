@@ -5,9 +5,9 @@ Created: 2026-12-16 17:24:03 +08:00
 -/
 module
 
-public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.OrdinaryCorrectness
+public import papers.P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4.Impl.SearchCorrectness
 
-/-! # Bounded two-variable linear elimination for the pivotal census
+/-! # Bounded two-variable linear elimination for the ordinary and pivotal censuses
 
 For a fixed first row the remaining associativity equations give a line in
 the (a,h) plane. Enumerating its projection onto the shorter coordinate
@@ -135,5 +135,46 @@ theorem lineSolutions_complete {c s r xl xh yl yh x y : ℤ}
   split
   · exact projected_complete xlo xhi ylo yhi eq
   · exact List.mem_map.mpr ⟨(y,x),projected_complete ylo yhi xlo xhi (by omega),rfl⟩
+
+private theorem clip_bounds {lo hi c low high x : ℤ} (mem : x ∈ clipLinear lo hi c low high) :
+    lo ≤ x ∧ x ≤ hi := by
+  unfold clipLinear at mem
+  split at mem
+  · split at mem
+    · exact mem_intRange.mp mem
+    · simp at mem
+  · obtain ⟨l,u⟩ := mem_intRange.mp mem
+    exact ⟨(le_max_left _ _).trans l, u.trans (min_le_left _ _)⟩
+
+private theorem projected_bounds {c s r xl xh yl yh x y : ℤ}
+    (mem : (x,y) ∈ projectedSolutions c s r xl xh yl yh) :
+    (xl ≤ x ∧ x ≤ xh) ∧ (yl ≤ y ∧ y ≤ yh) := by
+  unfold projectedSolutions at mem
+  obtain ⟨u,hu,mem⟩ := List.mem_flatMap.mp mem
+  have xu := clip_bounds hu
+  split at mem
+  · split at mem
+    · simp only [List.bind_eq_flatMap,List.mem_flatMap,List.pure_def,List.mem_singleton,
+        Prod.mk.injEq] at mem
+      obtain ⟨v,hv,rfl,rfl⟩ := mem
+      exact ⟨xu,mem_intRange.mp hv⟩
+    · exact False.elim (List.not_mem_nil mem)
+  · dsimp only at mem
+    split at mem
+    next ok =>
+      obtain ⟨rfl,rfl⟩ := Prod.mk.inj (List.mem_singleton.mp mem)
+      exact ⟨xu,ok.1,ok.2.1⟩
+    next => exact False.elim (List.not_mem_nil mem)
+
+/-- A line search never leaves the prescribed rectangle. -/
+theorem lineSolutions_bounds {c s r xl xh yl yh x y : ℤ}
+    (mem : (x,y) ∈ lineSolutions c s r xl xh yl yh) :
+    (xl ≤ x ∧ x ≤ xh) ∧ (yl ≤ y ∧ y ≤ yh) := by
+  unfold lineSolutions at mem
+  split at mem
+  · exact projected_bounds mem
+  · obtain ⟨⟨u,v⟩,hu,h⟩ := List.mem_map.mp mem
+    obtain ⟨rfl,rfl⟩ := Prod.mk.inj h
+    exact (projected_bounds hu).symm
 
 end Papers.Rank4

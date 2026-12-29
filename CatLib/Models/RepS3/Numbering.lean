@@ -6,7 +6,7 @@ Created: 2026-12-30 01:58:49 +08:00
 module
 
 public import CatLib.Models.RepS3.Models
-public import CatLib.FusionCategory.FSymbol.Transport
+public import CatLib.FusionCategory.FSymbol.NormalForm
 public import CatLib.Models.RankThree.Tables
 public import CatLib.FusionCategory.Grothendieck.MarkedTable
 public import CatLib.FusionCategory.Grothendieck.TableDimension
@@ -32,13 +32,8 @@ abbrev Marking (C : Type*) [Category* C] [FusionCategory ℂ C] :=
   Categorification (RankThree.table_laws .repS3).basedRingData ℂ C
 
 /-- A choice of trivalent bases in the normal form of the pentagon. -/
-structure Presentation (C : Type*) [Category* C] [FusionCategory ℂ C] where
-  basis : Realization ℂ C N
-  unit : 𝟙_ C ≅ basis.X 0
-  unital : basis.IsUnital 0 unit
-  generates : basis.Generates
-  parameter : Phase
-  assoc : basis.fSymbol = symbol parameter
+abbrev Presentation (C : Type*) [Category* C] [FusionCategory ℂ C] :=
+  NormalForm ℂ N 0 (fun z : Phase => symbol z) C
 
 def TensorModel.presentation (z : Phase) : Presentation (TensorModel z) :=
   ⟨basis z, Iso.refl _, unital z, generates z, z, associator z⟩
@@ -130,8 +125,8 @@ theorem Presentation.of_basis (P : Realization ℂ C N) (ε : 𝟙_ C ≅ P.X 0)
     ⟨P.fSymbol_supported, P.fSymbol_pentagon, P.fSymbol_isInverse, P.fSymbol_normalized u,
       unit_left, unit_right⟩
   obtain ⟨hz,g,hg,v⟩ := normalForm coh
-  exact ⟨⟨P.rescale g,ε,u.rescale P hg,p.rescale g,⟨_,hz⟩,
-    (P.rescale_fSymbol g).trans v⟩,rfl,rfl⟩
+  exact ⟨NormalForm.ofGauge (family := fun z : Phase => symbol z)
+    P u p ⟨_,hz⟩ hg v,rfl,rfl⟩
 
 /-- Every categorification of the row admits normal trivalent bases,
 with the objects specified in the original category. -/

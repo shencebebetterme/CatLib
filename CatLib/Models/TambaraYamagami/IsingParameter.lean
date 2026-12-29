@@ -9,7 +9,7 @@ public import CatLib.Models.TambaraYamagami.EquivalenceCriterion
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.IntervalCases
+import CatLib.NumberTheory.RootOfUnity.TwoPower
 
 /-! # The Ising parameter over a field of characteristic zero
 
@@ -74,10 +74,7 @@ def isingTau (q : k) (_ : IsPrimitiveRoot q 8) : k := (q + q⁻¹) / 2
 instance (q : k) (hq : IsPrimitiveRoot q 8) : IsParameterPair (isingPairing k) (isingTau q hq) where
   card_mul_sq := by
     have hn : q ≠ 0 := hq.ne_zero (by decide)
-    have fourth : q ^ 4 = -1 := by
-      apply (sq_eq_one_iff.mp ?_).resolve_left (hq.pow_ne_one_of_pos_of_lt (by decide) (by decide))
-      rw [← pow_mul]
-      exact hq.pow_eq_one
+    have fourth : q ^ 4 = -1 := (IsPrimitiveRoot.two_pow_iff 2).mp hq
     rw [ZMod.card]
     norm_num [isingTau]
     field_simp
@@ -92,17 +89,7 @@ theorem exists_isingTau [IsAlgClosed k] (τ : k) (h : 2 * τ ^ 2 = 1) :
     dsimp [q]
     linear_combination i * h + τ ^ 2 * hi
   have fourth : q ^ 4 = -1 := by rw [show 4 = 2 * 2 by rfl,pow_mul,sq,hi]
-  have eighth : q ^ 8 = 1 := by rw [show 8 = 4 * 2 by rfl,pow_mul,fourth,neg_sq,one_pow]
-  have prim : IsPrimitiveRoot q 8 := by
-    rw [IsPrimitiveRoot.iff_orderOf]
-    have div := orderOf_dvd_of_pow_eq_one eighth
-    have alt : ∀ n : ℕ, n ∣ 8 → n ∣ 4 ∨ n = 8 := by
-      intro n hd
-      have le := Nat.le_of_dvd (by decide) hd
-      interval_cases n <;> norm_num at *
-    refine (alt _ div).resolve_left fun d => ?_
-    have eq := (orderOf_dvd_iff_pow_eq_one.mp d).symm.trans fourth
-    norm_num at eq
+  have prim : IsPrimitiveRoot q 8 := (IsPrimitiveRoot.two_pow_iff 2).mpr fourth
   refine ⟨q,prim,?_⟩
   have inv : q⁻¹ = τ * (1 - i) := by
     apply inv_eq_of_mul_eq_one_right

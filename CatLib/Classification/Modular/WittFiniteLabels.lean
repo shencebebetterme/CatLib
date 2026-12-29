@@ -6,6 +6,7 @@ Created: 2026-12-30 03:15:55 +08:00
 module
 
 public import CatLib.Classification.Modular.WittTorsion
+public import CatLib.Classification.Modular.Pointed.TwoWitt
 public import CatLib.FusionCategory.Witt.PointedLabelClasses
 
 /-! # Finite-order labels in small ranks
@@ -85,10 +86,11 @@ theorem of_two (p : Presents x 2) : ∃ b, oriented b (primeLine p₂).val = x :
   obtain ⟨a,rfl⟩ := wittRow_surjective i
   rw [Label.wittRow_rank] at m
   rw [Label.wittRow_value]
-  obtain rfl|rfl := (by decide : ∀ y : Label, y.rank = 2 →
-      y = ⟨.cyclicTwo,0⟩ ∨ y = ⟨.cyclicTwo,1⟩) a m
-  · exact ⟨false,by rw [Label.semion];rfl⟩
-  exact ⟨true,by rw [Label.reverse_semion];rfl⟩
+  obtain ⟨i,rfl⟩ := Two.exists_label a m
+  refine ⟨decide (i ≠ 0),?_⟩
+  change _ = Two.value i
+  rw [Two.value_eq]
+  fin_cases i <;> rfl
 
 theorem of_label (a : Label) : ∃ i, value i = a.witt.val := by
   rcases a with ⟨s,i⟩

@@ -52,8 +52,8 @@ private theorem cubic_degree (a b c : ℤ) : (cubic a b c).natDegree = 3 := by u
 polynomial divisor of the corresponding degree and absolute constant term. -/
 theorem divisorKeys_sound {q : Coefficients} {key : NormKey} (hk : key ∈ divisorKeys q) :
     ∃ f : ℤ[X], f.Monic ∧ f ∣ q.polynomial ∧ f.natDegree = key.1 ∧ (f.coeff 0).natAbs = key.2 := by
-  simp only [divisorKeys,List.mem_cons,List.mem_flatMap,List.mem_append,List.mem_map,List.mem_filter,
-    decide_eq_true_eq] at hk
+  simp only [divisorKeys,List.mem_cons,List.mem_flatMap,List.mem_append,List.mem_map,
+    mem_quadraticConstants] at hk
   rcases hk with rfl|⟨u,_,hk|⟨c,⟨hc,hl⟩,rfl⟩⟩
   · exact ⟨_,q.monic,dvd_refl _,q.natDegree,by simp⟩
   · split_ifs at hk with h
@@ -73,7 +73,7 @@ theorem divisorKeys_sound {q : Coefficients} {key : NormKey} (hk : key ∈ divis
         rw [prod,Int.mul_ediv_cancel _ h.1.ne']
         simp [cubic]
     · simp at hk
-  · have eq := quadratic_split q u c (mem_quadraticEntries.mp hc) hl
+  · have eq := quadratic_split q u c hc hl
     exact ⟨_,quad_monic u c,⟨_,eq⟩,quad_degree ..,by simp [quad]⟩
 
 theorem traceDomain_contains (q : Coefficients) (u : ℤ) (lo : 0 ≤ u) (hi : u ≤ -q.cubic) :
@@ -216,7 +216,7 @@ private theorem quadratic_key {q : Coefficients} {f g : ℤ[X]} (hf : f.Monic) (
   apply List.mem_flatMap.mpr
   refine ⟨u,traceDomain_contains q u lo (by change 0 ≤ v at hi; omega),List.mem_append_right _ ?_⟩
   apply List.mem_map.mpr
-  refine ⟨c,List.mem_filter.mpr ⟨mem_quadraticEntries.mpr ?_,decide_eq_true ?_⟩,rfl⟩ <;>
+  refine ⟨c,mem_quadraticConstants.mpr ⟨?_,?_⟩,rfl⟩ <;>
     rw [vval,dval] <;> assumption
 
 /-- Conversely all positive-degree monic divisors occur when the quartic

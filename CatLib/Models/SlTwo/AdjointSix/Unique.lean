@@ -5,7 +5,7 @@ Created: 2026-12-30 03:20:07 +08:00
 -/
 module
 
-public import CatLib.Models.SlTwo.AdjointSix.Solution
+public import CatLib.Models.SlTwo.AdjointSix.Propagation
 
 /-! # Rigidity of the normalized level-six symbols
 
@@ -18,19 +18,7 @@ This also compares the two vacuum channels independently of labeling.
 noncomputable section
 namespace CatLib.RankFour.AdjointSix
 
-theorem Admissible.other_vacuum {F : Symbol} (h : Admissible F) (p : Pivots F) :
-    F 3 3 3 3 0 0 = F 2 2 2 2 0 0 := by
-  have s := scalarBlocks h p
-  have a := (h.solution p).a
-  have b : F 3 2 2 3 1 0 = F 2 2 2 2 0 0 := by
-    simpa [h.right 1 2 3,p.p122130,h.mid 1 2 3] using h.path 1 2 2 2 3 3 1 0 2 0
-  have c : F 2 3 2 3 1 1 = F 2 2 2 2 0 0 := by
-    simpa [b,h.right 2 1 3,p.p212133,p.p122130] using (h.path 2 1 2 2 3 3 1 0 1 3).symm
-  have d : F 2 3 3 2 1 0 = F 2 2 2 2 0 0 := by
-    simpa [p.p121233,c,s.c211230,s.c321013] using h.path 2 3 2 1 2 1 3 3 0 1
-  simpa [h.right 1 2 3,p.p123031,s.c113302,a,d] using h.path 1 2 3 3 3 3 0 0 2 1
-
-private abbrev Index := Label × Label × Label × Label × Label × Label
+open FreeInvolution (Index coeff)
 
 private def entries : List Index :=
   [(1,1,1,1,0,0),(1,1,2,2,0,3),(1,1,3,3,0,2),(1,2,1,2,3,3),(1,2,2,1,3,0),
@@ -45,9 +33,6 @@ private def entries : List Index :=
     (3,1,1,3,2,0),(3,1,2,0,2,3),(3,1,2,2,2,3),(3,1,2,3,2,3),(3,1,3,1,2,2),
     (3,1,3,2,2,2),(3,1,3,3,2,2),(3,2,1,0,1,3),(3,2,1,3,2,3),(3,2,1,2,3,3),
     (3,3,1,1,0,2),(3,3,1,3,2,2),(3,3,1,2,3,2)]
-
-private def coeff (F : Symbol) (u : Index) : ℂ :=
-  F u.1 u.2.1 u.2.2.1 u.2.2.2.1 u.2.2.2.2.1 u.2.2.2.2.2
 
 set_option maxHeartbeats 1800000 in
 private theorem covers : ∀ a b c d x y,
@@ -81,12 +66,6 @@ theorem Admissible.unique {F G : Symbol} (h : Admissible F) (p : Pivots F)
     qm.h,qm.z,qs.c231012,qm.b,qs.c231232,qs.c311320,qs.c312023,qs.c312223,
     qs.c312323,qs.c313122,qs.c313222,qs.c313322,qs.c321013,qs.c321323,qs.c321233,qs.c331102,
     qs.c331322,qs.c331232,e]
-  apply h.ext k
-  intro a b c d x y gen
-  by_cases u : a = 0 ∨ b = 0 ∨ c = 0
-  · exact h.unit_eq k _ _ _ _ _ _ u
-  by_cases ok : allows a b x ∧ allows x c d ∧ allows b c y ∧ allows a y d
-  · exact same _ (covers _ _ _ _ _ _ u gen ok)
-  exact (h.support.eq_zero ok).trans (k.support.eq_zero ok).symm
+  exact h.ext_entries k covers same
 
 end CatLib.RankFour.AdjointSix

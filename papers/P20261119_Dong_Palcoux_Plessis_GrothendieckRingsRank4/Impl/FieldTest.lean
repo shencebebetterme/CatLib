@@ -36,8 +36,7 @@ def factorCubic (a b c : ℤ) : List Factor :=
 def quadraticSplits (q : Coefficients) (u : ℤ) : List ((ℤ × ℤ) × (ℤ × ℤ)) :=
   let v := -q.cubic-u
   let b := q.quadratic-u*v
-  ((quadraticEntries b q.constant).filter
-    (fun c => decide (u*(b-c) + v*c = -q.linear))).map
+  (quadraticConstants u v b q.linear q.constant).map
     (fun c => ((-u,c),(-v,b-c)))
 
 /-- Split off a linear factor when available. Otherwise the only proper

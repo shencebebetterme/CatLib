@@ -84,5 +84,8 @@ public import CatLib.Classification.RankFour.RepA4.Quotient
 public import CatLib.Classification.RankFive.RankFourModels
 public import CatLib.Classification.RankFour.RepD10.Realization
 public import CatLib.Classification.RankFour.RepD10.Quotient
+public import CatLib.Classification.SmallRankRules
+public import CatLib.Classification.Modular.ToricData
+public import CatLib.Classification.RankFour.RepD10.Choices
 
 /-! # Classification theorems by rank -/

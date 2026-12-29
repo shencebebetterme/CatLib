@@ -35,7 +35,7 @@ def noInvertible (p : Parameters) : Bool :=
 def summarize (inputs : List Parameters) : CensusSummary :=
   let noInv := inputs.filter noInvertible
   let squares := noInv.filter admissibleSquares
-  let factors := squares.map fun p => (p, factorQuartic (coefficients p.casimir))
+  let factors := squares.map fun p => (p, factorQuartic (coefficients (gramEntries p)))
   let d := factors.filter fun x => x.2.all Factor.dNumber
   ⟨inputs.length,noInv.length,squares.length,d.length,(d.filter (fun x => admissibleField x.2)).map Prod.fst⟩
 

@@ -9,6 +9,7 @@ public import CatLib.Models.RepS3.BraidedForm
 public import CatLib.FusionCategory.FSymbol.Numbering
 public import CatLib.FusionCategory.FSymbol.Braided
 public import CatLib.FusionCategory.Matrix.Braiding
+public import CatLib.FusionCategory.Matrix.Fusion
 public import CatLib.TensorCategory.Braided.Fusion
 
 /-! # Fusion categories for the S₃ pentagon and hexagon solutions
@@ -39,40 +40,20 @@ variable (z : Phase)
 instance category : Category.{0} (TensorModel z) := FusionMat.category
 
 section
-local instance : Preadditive (TensorModel z) := FusionMat.preadditive
-local instance : Linear ℂ (TensorModel z) := FusionMat.linear
 local instance : MonoidalCategory (TensorModel z) :=
   FusionMat.monoidalCategory _ _ _ _ (coherent z.property)
-local instance : MonoidalPreadditive (TensorModel z) :=
-  FusionMat.monoidalPreadditiveB _ _ _ _ (coherent z.property)
-local instance : MonoidalLinear ℂ (TensorModel z) :=
-  FusionMat.monoidalLinear _ _ _ _ (coherent z.property)
-local instance : Limits.HasFiniteBiproducts (TensorModel z) := FusionMat.hasFiniteBiproducts
 
 theorem rigid : Nonempty (RigidCategory (TensorModel z)) := by
-  let P : Realization ℂ (TensorModel z) N := FusionMat.realization (coherent z.property)
-  have eq : P.fSymbol = symbol z := FusionMat.realization_fSymbol (coherent z.property)
-  have inv : IsInverse N P.fSymbol (inverse z) := eq.symm ▸ isInverse z.property
-  have u : P.IsUnital 0 (Iso.refl _) := FusionMat.realization_isUnital (coherent z.property)
-  have g : P.Generates := FusionMat.realization_generates (coherent z.property)
-  refine P.nonempty_rigidCategory u g id Function.surjective_id (fun x => if x = 2 then 2 else 1)
-    ?_ ?_
+  refine (coherent z.property).rigid id (fun _ => rfl) (by decide)
+    (fun x => if x = 2 then 2 else 1) ?_ ?_
   · intro s
-    rw [eq]
     fin_cases s <;> norm_num [symbol,numerator,plane,Orthogonal.paths,Orthogonal.allows,Term.eval]
   · intro s
-    change _ * P.fSymbolInv s s s s 0 0 = _
-    have d : N s s 0 := (show ∀ s, N s s 0 by decide) s
-    rw [P.fSymbol_isInverse.eq_of_isInverse inv d ((unit_left s s).mpr rfl)
-      d ((unit_right s s).mpr rfl)]
     fin_cases s <;>
       norm_num [inverse, numerator, plane, Orthogonal.paths, Orthogonal.allows, Term.bar, Term.eval]
 
-instance fusion : FusionCategory ℂ (TensorModel z) := by
-  let P : Realization ℂ (TensorModel z) N := FusionMat.realization (coherent z.property)
-  letI := P.isFusion (Iso.refl _) (FusionMat.realization_generates (coherent z.property)) (rigid z)
-  letI := AdmitsMultitensor.rigidCategory ℂ (TensorModel z)
-  exact AdmitsFusion.withDuals ℂ (TensorModel z)
+instance fusion : FusionCategory ℂ (TensorModel z) :=
+  (coherent z.property).fusion (rigid z)
 
 end
 
