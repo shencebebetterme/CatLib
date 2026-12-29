@@ -47,7 +47,7 @@ def graded : ObjectProperty (t.Representations k) :=
   fun X => ∃ α : Type, Nonempty (WeightBasis (t.quantumDatum k) X α)
 
 instance gradedMonoidal : (t.graded k).IsMonoidal where
-  prop_unit := ⟨Unit, ⟨WeightBasis.unit _⟩⟩
+  prop_unit := ⟨_, ⟨WeightBasis.unit _⟩⟩
   prop_tensor _ _ h g := by
     obtain ⟨α,⟨p⟩⟩ := h
     obtain ⟨β,⟨q⟩⟩ := g

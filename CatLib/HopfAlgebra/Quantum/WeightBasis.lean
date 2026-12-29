@@ -22,7 +22,8 @@ namespace CatLib.QuantumGroup.Lusztig
 open Module CategoryTheory TensorProduct
 open scoped TensorProduct Classical
 set_option backward.isDefEq.respectTransparency false
-variable {k ι α β : Type*} [Field k] (D : Datum k ι)
+universe u
+variable {k : Type u} {ι α β : Type*} [Field k] (D : Datum k ι)
 local notation "C" => FiniteModuleRep k (Specialized D)
 
 /-- A basis homogeneous for the integral weights. A nonzero entry of
@@ -68,7 +69,7 @@ theorem integrable (p : WeightBasis D X α) (i : ι) :
   let := p.basis.fintypeIndexOfRankLtAleph0 (Module.rank_lt_aleph0 k X.V)
   exact ⟨p.bound i, fun n h s => p.vanishing s i n h⟩
 
-private theorem torus_coord [Fintype α] (i : ι) (v : X.V) (b : α) :
+theorem torus_coord [Fintype α] (i : ι) (v : X.V) (b : α) :
     p.basis.repr (X.ρ (specialize D (torus D i)) v) b =
       weight (D.param i) (p.degree b i) * p.basis.repr v b := by
   nth_rw 1 [← p.basis.sum_repr v]
@@ -103,8 +104,8 @@ private theorem torusInv_coord [Fintype α] (i : ι) (n : ℕ) (v : X.V) (b : α
 variable [CharZero k]
 
 /-- The ground field has degree zero. -/
-def unit (D : Datum k ι) : WeightBasis D (FiniteModuleRep.unit k (Specialized D)) Unit where
-  basis := Basis.singleton Unit k
+def unit (D : Datum k ι) : WeightBasis D (FiniteModuleRep.unit k (Specialized D)) PUnit.{u+1} where
+  basis := Basis.singleton PUnit.{u+1} k
   degree _ := 0
   toral a i := by
     change specializedAugmentation D (specialize D (torus D i)) * _ =
@@ -114,8 +115,8 @@ def unit (D : Datum k ι) : WeightBasis D (FiniteModuleRep.unit k (Specialized D
   shift s i n a b h := by
     by_cases hn : n = 0
     · simp [hn, displacement, funext_iff]
-    · change (Basis.singleton Unit k).repr
-        (specializedAugmentation D (dp D s i n) * (Basis.singleton Unit k) a) b ≠ 0 at h
+    · change (Basis.singleton PUnit.{u+1} k).repr
+        (specializedAugmentation D (dp D s i n) * (Basis.singleton PUnit.{u+1} k) a) b ≠ 0 at h
       simp [counit_dp, hn] at h
 
 omit [CharZero k] in

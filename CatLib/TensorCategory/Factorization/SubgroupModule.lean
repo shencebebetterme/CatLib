@@ -42,7 +42,7 @@ theorem simple_regular :
   let := Standard.tensor k B
   let := t.monoidal
   let := t.tensor
-  let : (restrict k f.toAlgHom).Full := (quotientHom f ω).restrict_full hf
+  let : (restrict k f.toAlgHom).Full := FiniteModuleRep.restrict_full k f.toAlgHom hf
   let := Standard.simple_convolution k B
   exact RightModules.simple_map_regular k (restrict k f.toAlgHom) (Standard.convolution k B).X
 

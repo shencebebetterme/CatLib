@@ -18,13 +18,8 @@ open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency false
 
 theorem vacuum_highest (t : DynkinType) (k : ℕ) :
-    GradedHighest (Weight.vacuum t k).val (WeightModule.unit (t.quantumDatum k)) (1 : ℂ) := by
-  let D := t.quantumDatum k
-  refine ⟨unit_boundedHighest D, one_ne_zero (α := ℂ), ?_⟩
-  have e := (WeightBasis.unit D).proj_basis 0 ()
-  rw [ite_eq_left (show (WeightBasis.unit D).degree () = 0 from rfl),
-    show (WeightBasis.unit D).basis () = (1 : ℂ) from Module.Basis.singleton_apply Unit ℂ ()] at e
-  exact e
+    GradedHighest (Weight.vacuum t k).val (WeightModule.unit (t.quantumDatum k)) (1 : ℂ) :=
+  GradedHighest.unit (t.quantumDatum k)
 
 variable {t : DynkinType} {k : ℕ}
 

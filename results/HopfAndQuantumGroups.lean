@@ -6,7 +6,7 @@ Created: 2026-12-10 18:15:46 +08:00
 module
 
 public import CatLib.HopfAlgebra.Quantum.HighestWeight.VermaRadical
-public import CatLib.HopfAlgebra.Quantum.HighestWeight.SimpleClasses
+public import CatLib.HopfAlgebra.Quantum.HighestWeight.GenericEquivalence
 public import CatLib.HopfAlgebra.Quantum.HighestWeight.SignTwist
 
 public import CatLib.HopfAlgebra.Quantum.CompleteReducibility
@@ -333,6 +333,7 @@ the weight lattice.
 #check CatLib.QuantumGroup.FiniteTypeOne.highestBasis
 #check CatLib.QuantumGroup.CartanDatum.mem_weylInvariants_iff
 #check CatLib.QuantumGroup.FiniteTypeOne.characterRingEquiv
+#check CatLib.QuantumGroup.FiniteTypeOne.characterRingHom_comp_injective
 #check CatLib.QuantumGroup.FiniteTypeOne.formalCharacter_eq_iff
 
 -- The coefficient of [L(z)] in [L(x)] [L(y)] is dim Hom(L(z), L(x) ⊗ L(y)).
@@ -341,3 +342,26 @@ the weight lattice.
 #check CatLib.QuantumGroup.FiniteTypeOne.highestBasis_repr_of
 #check CatLib.QuantumGroup.FiniteTypeOne.tensor_multiplicity
 #check CatLib.QuantumGroup.FiniteTypeOne.finrank_hom_tensor
+
+-- At infinite order, restriction from Lusztig's integral weight modules is
+-- fully faithful. Every ordinary highest-weight simple lifts. For finite type
+-- under the hypotheses above this gives an equivalence of linear categories.
+#check CatLib.QuantumGroup.Lusztig.fromOrdinary_surjective
+#check CatLib.QuantumGroup.Lusztig.exists_highestSimple_action
+#check CatLib.QuantumGroup.Lusztig.exists_weightBasis_of_generic
+#check CatLib.QuantumGroup.Lusztig.WeightModule.restrict_full
+#check CatLib.QuantumGroup.Lusztig.WeightModule.highest_mem_essImage
+#check CatLib.QuantumGroup.Lusztig.WeightModule.restrict_isEquivalence
+#check CatLib.QuantumGroup.Lusztig.WeightModule.simpleClassEquiv
+#check CatLib.QuantumGroup.Lusztig.WeightModule.simpleClassEquiv_symm_eq_iff
+#check CatLib.QuantumGroup.Lusztig.WeightModule.classifiedBy_highestWeight
+#check CatLib.QuantumGroup.Lusztig.WeightModule.existsUnique_highestWeight
+#check CatLib.QuantumGroup.Lusztig.WeightModule.isSemisimpleCategory
+
+-- In characteristic zero the existing divided-power tensor structure
+-- makes restriction strong monoidal. The same character ring and the
+-- same tensor multiplicities work for the integral weight category.
+#check CatLib.QuantumGroup.Lusztig.WeightModule.characterRingEquiv
+#check CatLib.QuantumGroup.Lusztig.WeightModule.characterRingEquiv_of
+#check CatLib.QuantumGroup.Lusztig.WeightModule.class_eq_iff
+#check CatLib.QuantumGroup.Lusztig.WeightModule.tensor_decomposition

@@ -50,6 +50,14 @@ instance : (restrict k f).Faithful where
     have h' := congrArg Hom.hom h
     exact hom_ext h'
 
+/-- Restriction along a surjection is full, since intertwining can be tested on lifts. -/
+theorem restrict_full (hf : Function.Surjective f) : (restrict k f).Full where
+  map_surjective {X Y} a := by
+    refine ⟨⟨a.hom,?_⟩,hom_ext rfl⟩
+    intro b x
+    obtain ⟨z,rfl⟩ := hf b
+    exact a.comm z x
+
 instance : (restrict k f).Additive where
   map_add := by intros; rfl
 

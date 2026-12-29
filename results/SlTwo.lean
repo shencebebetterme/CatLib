@@ -20,9 +20,14 @@ open CatLib.SlTwo
 /-! ## Generic parameters and the tilting quotient -/
 
 -- At infinite order, tensoring with the fundamental module gives a splitting.
--- The recurrence determines all products of string classes in the Grothendieck ring.
+-- The Laurent character identity gives all products of strings and their direct-sum decompositions.
 #check Generic.infiniteOrder
+#check Generic.existsUnique_string
+#check Generic.characterRingEquiv
+#check Generic.characterRingEquiv_cls
+#check Generic.characterEquiv_expansion
 #check Generic.split
+#check Generic.tensorStrings
 #check Generic.clebschGordan
 #check Generic.commute
 

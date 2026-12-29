@@ -85,7 +85,7 @@ def tensorPower : ℕ → WeightModule D
 
 /-- Basis index for a word in the given basis. -/
 def wordIndex : {n : ℕ} → (Fin n → X.Index) → (X.tensorPower n).Index
-  | 0, _ => ()
+  | 0, _ => PUnit.unit
   | _+1, f => (f 0, wordIndex (fun i => f i.succ))
 
 theorem wordIndex_injective {n : ℕ} :

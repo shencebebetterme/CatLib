@@ -213,10 +213,10 @@ end
 #check QuantumGroup.Lusztig.RootFactor.generic_intertwining
 #check QuantumGroup.Lusztig.Highest.tensor
 
--- (1.3.16–18) and Theorem 1.3.2 (Lusztig) · p. 21. Statement only. Specialize the
--- divided-power integral form at q = exp(πi/(mκ)), where m is the ratio of squared root
--- lengths. For κ ∉ ℚ the weight-module category is semisimple, with simples indexed by
--- dominant integral weights and tensor multiplicities as for the classical Lie algebra.
+-- (1.3.16–18) and Theorem 1.3.2 (Lusztig) · p. 21. Statement only for the comparison
+-- with a separate classical representation category. Specialize at q = exp(πi/(mκ)),
+-- where m is the ratio of squared root lengths. For κ ∉ ℚ the weight-module category
+-- is semisimple, with dominant integral labels and tensor multiplicities given by characters.
 -- Scalar extension of the integral form gives the specialized Hopf algebra.
 -- Integral matrices act after specialization. The type-one modules are
 -- closed under tensors and duals and forget fully faithfully.
@@ -230,12 +230,21 @@ end
 -- At precisely BK's parameter, κ outside ℚ forces the square of q to have infinite order.
 #check SlTwo.orderOf_exp_parameter_sq
 #check SlTwo.irrational_weylString_simple
--- At this parameter the specialized rank-one category has simple
--- highest strings for every n. The tensor rule holds on their classes.
+-- At finite type and infinite order the specialized weight category
+-- is semisimple. Restriction to ordinary modules identifies all simple
+-- classes and the tensor coefficients with those of the Weyl characters.
+#check QuantumGroup.Lusztig.WeightModule.isSemisimpleCategory
+#check QuantumGroup.Lusztig.WeightModule.restrict_isEquivalence
+#check QuantumGroup.Lusztig.WeightModule.simpleClassEquiv
+#check QuantumGroup.Lusztig.WeightModule.tensor_decomposition
+#check QuantumGroup.Lusztig.WeightModule.characterRingEquiv
+-- In rank one the strings exhaust the simples at this parameter.
 #check SlTwo.Generic.datum
 #check SlTwo.Generic.infiniteOrder
 #check SlTwo.Generic.realizable
 #check SlTwo.Generic.V
+#check SlTwo.Generic.existsUnique_string
+#check SlTwo.Generic.tensorStrings
 #check SlTwo.Generic.clebschGordan
 #check SlTwo.Generic.commute
 

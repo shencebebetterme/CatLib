@@ -49,7 +49,7 @@ public import CatLib.HopfAlgebra.AntipodeComultiplication
 public import CatLib.HopfAlgebra.Quantum.FiberGauge
 public import CatLib.Models.GradedVec.Twist
 public import CatLib.HopfAlgebra.Quantum.QuantumGroup
-public import CatLib.HopfAlgebra.Quantum.HighestWeight.SimpleClasses
+public import CatLib.HopfAlgebra.Quantum.HighestWeight.GenericEquivalence
 public import CatLib.HopfAlgebra.Quantum.HighestWeight.SignTwist
 public import CatLib.HopfAlgebra.Quantum.UniversalRMatrix
 import Mathlib.Algebra.Lie.UniversalEnveloping
@@ -541,6 +541,11 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 #check QuantumGroup.FiniteTypeOne.characterRingEquiv
 #check QuantumGroup.FiniteTypeOne.tensor_multiplicity
 #check QuantumGroup.FiniteTypeOne.finrank_hom_tensor
+-- At generic q the divided-power category restricts equivalently to the
+-- ordinary one. In characteristic zero the comparison is strong monoidal.
+#check QuantumGroup.Lusztig.WeightModule.restrict_isEquivalence
+#check QuantumGroup.Lusztig.WeightModule.tensor_decomposition
+#check QuantumGroup.Lusztig.WeightModule.characterRingEquiv
 
 -- Remark 5.8.1 · p. 104. For generic q, finite-dimensional irreducibles of Uq(sl₂) are highest-weight
 -- type-I modules tensored by a sign character. In rank r and characteristic different

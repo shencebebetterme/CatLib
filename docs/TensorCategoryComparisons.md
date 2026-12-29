@@ -123,7 +123,32 @@ $\dim\operatorname{Hom}(L(z),L(x)\otimes L(y))$.
 The ring construction uses the same universe for the field and the finite index type.
 Commutativity and existence of objectwise tensor-swap isomorphisms follow.
 These statements make no choice of a natural braiding.
-See the [quantum groups reader](../results/HopfAndQuantumGroups.lean).
+
+The [restriction functor](../CatLib/HopfAlgebra/Quantum/HighestWeight/GenericRestriction.lean)
+for Lusztig’s divided-power weight modules is fully faithful already at infinite
+order. The torus recovers the integral grading and the quantum factorials recover
+the divided powers. To lift a simple, the
+[specialization proof](../CatLib/HopfAlgebra/Quantum/HighestWeight/GenericRealization.lean)
+compares vacuum coefficients of lowering words in the two Verma modules. This
+extends the action to the highest-weight quotient. A
+[torus eigenbasis](../CatLib/HopfAlgebra/Quantum/HighestWeight/GenericBasis.lean)
+then supplies the grading. For finite type under the field hypotheses above,
+[`WeightModule.restrict_isEquivalence`](../CatLib/HopfAlgebra/Quantum/HighestWeight/GenericEquivalence.lean)
+identifies the two linear categories. The comparison uses no separate hypothesis
+that each dominant weight is realizable.
+
+The [divided-power tensor structure](../CatLib/HopfAlgebra/Quantum/WeightMonoidal.lean)
+uses characteristic zero and works in any common universe for the field and
+the index type. In that setting restriction is
+strong monoidal, `WeightModule.tensor_decomposition` gives the simple summands
+and the character product together, and `WeightModule.characterRingEquiv`
+computes the representation ring. In [rank one over ℂ](../CatLib/Models/SlTwo/GenericClebschGordan.lean),
+`Generic.existsUnique_string` proves exhaustion and `Generic.characterRingEquiv`
+identifies the whole ring with the inversion-invariant integral Laurent polynomials.
+The [Laurent identity](../CatLib/LieTheory/HighestWeight/ClebschGordan.lean) gives
+`Generic.tensorStrings`, an isomorphism of the tensor product with the direct sum
+of the indicated strings. See the [quantum groups reader](../results/HopfAndQuantumGroups.lean)
+and [tests on integral weights](../Tests/QuantumGenericWeights.lean).
 
 ## Temperley–Lieb and the tilting quotient
 

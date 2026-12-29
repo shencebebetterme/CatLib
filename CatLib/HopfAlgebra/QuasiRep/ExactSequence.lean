@@ -79,7 +79,7 @@ theorem exact_sequence (hf : Function.Surjective f.toAlgHom) (hg : Function.Inje
   let := g.restrictMonoidal
   let := f.restrict_tensor
   let := g.restrict_tensor
-  let := f.restrict_full hf
+  let := FiniteModuleRep.restrict_full k f.toAlgHom hf
   have dom := (DominantBySubobjects.iff_dominant k).mpr (restrict_dominant k g.toAlgHom hg)
   have t : ∀ X, tensorKernel (F) ((i).obj X) := by
     intro X

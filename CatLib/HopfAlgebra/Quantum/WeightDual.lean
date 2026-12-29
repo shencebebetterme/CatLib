@@ -221,7 +221,7 @@ theorem dualEvaluation_preserves :
     FiniteModuleRep.dualEvaluation_apply, Basis.dualBasis_apply_self] at h
   have e : b = a := by
     by_contra ne
-    erw [Basis.singleton_repr Unit k, ite_eq_right ne] at h
+    erw [Basis.singleton_repr PUnit k, ite_eq_right ne] at h
     exact h rfl
   change 0 = -p.degree a + p.degree b
   rw [e, neg_add_cancel]
@@ -231,7 +231,7 @@ theorem dualCoevaluation_preserves :
     (unit D).Preserves (p.tensor p.dual) (FiniteModuleRep.dualCoevaluation X) := by
   let := p.basis.fintypeIndexOfRankLtAleph0 (Module.rank_lt_aleph0 k X.V)
   rintro ⟨⟩ ⟨a,b⟩ h
-  erw [Basis.singleton_apply Unit k] at h
+  erw [Basis.singleton_apply PUnit k] at h
   change (p.basis.tensorProduct p.basis.dualBasis).repr (coevaluation k X.V 1) (a,b) ≠ 0 at h
   rw [p.coevaluation_eq, map_sum, Finsupp.finsetSum_apply] at h
   obtain ⟨i,_,hi⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
@@ -251,7 +251,7 @@ theorem inverseEvaluation_preserves :
     FiniteModuleRep.inverseEvaluation_apply, Basis.dualBasis_apply_self] at h
   have e : a = b := by
     by_contra ne
-    erw [Basis.singleton_repr Unit k, ite_eq_right ne] at h
+    erw [Basis.singleton_repr PUnit k, ite_eq_right ne] at h
     exact h rfl
   change 0 = p.degree a + -p.degree b
   rw [e, add_neg_cancel]
@@ -263,7 +263,7 @@ theorem inverseCoevaluation_preserves :
       (η_ (FiniteModuleRep.inverseDual (hasBijectiveAntipode D) X) X) := by
   let := p.basis.fintypeIndexOfRankLtAleph0 (Module.rank_lt_aleph0 k X.V)
   rintro ⟨⟩ ⟨a,b⟩ h
-  erw [FiniteModuleRep.inverseCoevaluation_apply, Basis.singleton_apply Unit k] at h
+  erw [FiniteModuleRep.inverseCoevaluation_apply, Basis.singleton_apply PUnit k] at h
   change (p.basis.dualBasis.tensorProduct p.basis).repr
     (TensorProduct.comm k X.V (Module.Dual k X.V) (coevaluation k X.V 1)) (a,b) ≠ 0 at h
   rw [p.coevaluation_eq, map_sum, map_sum, Finsupp.finsetSum_apply] at h

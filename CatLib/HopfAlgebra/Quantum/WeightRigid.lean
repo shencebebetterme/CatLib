@@ -24,7 +24,8 @@ namespace CatLib.QuantumGroup.Lusztig.WeightModule
 
 open CategoryTheory MonoidalCategory
 set_option backward.isDefEq.respectTransparency false
-variable {k ι : Type} [Field k] [CharZero k] {D : Datum k ι}
+universe u
+variable {k ι : Type u} [Field k] [CharZero k] {D : Datum k ι}
 
 /-- The graded contragredient with the antipode action. -/
 def dual (X : WeightModule D) : WeightModule D :=

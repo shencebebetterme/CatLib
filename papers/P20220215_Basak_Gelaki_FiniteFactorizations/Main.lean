@@ -456,7 +456,7 @@ open CatLib
 #check CatLib.FiniteModuleRep.vectorEquiv
 #check CatLib.FiniteModuleRep.projective_of_bijective_eval
 #check CatLib.FiniteModuleRep.productOfGenerators
-#check CatLib.QuasiBialgebra.Hom.restrict_full
+#check CatLib.FiniteModuleRep.restrict_full
 #check CatLib.QuasiBialgebra.Hom.restrict_tensor
 #check CatLib.QuasiBialgebra.pairMap
 #check CatLib.QuasiBialgebra.pair_eval

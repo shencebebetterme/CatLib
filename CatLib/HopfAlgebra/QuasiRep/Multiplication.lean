@@ -30,13 +30,6 @@ variable {k B C A : Type u} [Field k] [Ring B] [Ring C] [Ring A]
 local notation "i" => restrict k f.toAlgHom
 local notation "j" => restrict k g.toAlgHom
 
-theorem Hom.restrict_full (hf : Function.Surjective f.toAlgHom) : (i).Full where
-  map_surjective {X Y} a := by
-    refine ⟨⟨a.hom,?_⟩,hom_ext rfl⟩
-    intro b x
-    obtain ⟨z,rfl⟩ := hf b
-    exact a.comm z x
-
 theorem Hom.restrict_tensor :
     letI := Q.monoidalCategory
     letI := R.monoidalCategory
@@ -114,8 +107,8 @@ theorem exact_of_pair [IsAlgClosed k] (hf : Function.Surjective f.toAlgHom)
   let := g.restrictMonoidal
   let := f.restrict_tensor
   let := g.restrict_tensor
-  let := f.restrict_full hf
-  let := g.restrict_full hg
+  let := FiniteModuleRep.restrict_full k f.toAlgHom hf
+  let := FiniteModuleRep.restrict_full k g.toAlgHom hg
   obtain ⟨D,d⟩ := deligne_of_pair f g a ha b hb c hc bij
   apply exact_of_product D
   intro X Y

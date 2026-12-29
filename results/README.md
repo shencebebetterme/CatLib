@@ -76,7 +76,7 @@ them in a single proof.
 | [Fusion spaces](FusionSpaces.lean) | Associator and braiding matrices, multiplicities and changes of basis |
 | [Concrete fusion categories](ConcreteFusionCategories.lean) | Fibonacci, Ising and even E₆ models with explicit tensor rules |
 | [Tambara–Yamagami categories](TambaraYamagami.lean) | Construction, classification and tensor equivalence |
-| [Quantum sl₂ and SU(2)ₖ](SlTwo.lean) | Generic Clebsch–Gordan rules and the tensor equivalence at the principal root for every positive level |
+| [Quantum sl₂ and SU(2)ₖ](SlTwo.lean) | The generic Laurent character ring, Clebsch–Gordan decompositions and the principal tensor equivalence at every positive level |
 | [Temperley–Lieb](TemperleyLieb.lean) | Jones–Wenzl simples, the comparison with tilting modules and the loop sign obstruction |
 | [ADE module graphs](ADEModuleGraphs.lean) | Existence and uniqueness of SU(2) module categories and connected étale algebras, including the exceptional levels |
 | [WZW categories](WZW.lean) | All simple Lie types, alcove labels, quantum dimensions and fusion multiplicities |
@@ -92,7 +92,7 @@ See the [coverage guide](../docs/papers/GrothendieckRings.md) for the build comm
 | Subject | What to look for |
 | --- | --- |
 | [Braid groups](BraidGroups.lean) | Artin action, word problem, Garside and band normal forms, linearity and the Markov trace |
-| [Hopf algebras and quantum groups](HopfAndQuantumGroups.lean) | Finite duals, twists, universal R-matrices and the generic type-one representation ring |
+| [Hopf algebras and quantum groups](HopfAndQuantumGroups.lean) | Finite duals, twists, universal R-matrices and the generic representation rings of ordinary and divided-power weight modules |
 | [Hopf cohomology](HopfCohomology.lean) | Yoneda products, graded commutativity and finite generation |
 | [Reconstruction](Reconstruction.lean) | Fiber functors, coends, weak and quasi-Hopf reconstruction, Nichols–Zoeller and Larson–Radford |
 | [Lie and representation theory](LieAndRepresentationTheory.lean) | Lie groups, highest weights, Weyl characters and compact group representations |

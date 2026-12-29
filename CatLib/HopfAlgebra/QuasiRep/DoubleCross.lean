@@ -49,8 +49,8 @@ theorem exact_of_projection [IsAlgClosed k] (f : B →ₐc[k] A) (g : B →ₐc[
   let := restrictMonoidal k g
   let : IsTensorFunctor k (restrict k f.toAlgHom) := { exactSeq := fun _ h => h.map_of_exact _ }
   let : IsTensorFunctor k (restrict k g.toAlgHom) := { exactSeq := fun _ h => h.map_of_exact _ }
-  let : (restrict k f.toAlgHom).Full := (strictHom f).restrict_full hf
-  let : (restrict k g.toAlgHom).Full := (strictHom g).restrict_full hg
+  let : (restrict k f.toAlgHom).Full := FiniteModuleRep.restrict_full k f.toAlgHom hf
+  let : (restrict k g.toAlgHom).Full := FiniteModuleRep.restrict_full k g.toAlgHom hg
   obtain ⟨D,d⟩ := deligne_of_pair (strictHom f) (strictHom g)
     (QuasiAntipode.ofHopfAlgebra k B)
     (QuasiAntipode.ofHopfAlgebra_bijective k B (finite_antipode_bijective k B))
@@ -78,8 +78,8 @@ def projectionDiagram (f : B →ₐc[k] A) (g : B →ₐc[k] C)
   let := restrictMonoidal k g
   let : IsTensorFunctor k (restrict k f.toAlgHom) := { exactSeq := fun _ h => h.map_of_exact _ }
   let : IsTensorFunctor k (restrict k g.toAlgHom) := { exactSeq := fun _ h => h.map_of_exact _ }
-  let : (restrict k f.toAlgHom).Full := (strictHom f).restrict_full hf
-  let : (restrict k g.toAlgHom).Full := (strictHom g).restrict_full hg
+  let : (restrict k f.toAlgHom).Full := FiniteModuleRep.restrict_full k f.toAlgHom hf
+  let : (restrict k g.toAlgHom).Full := FiniteModuleRep.restrict_full k g.toAlgHom hg
   exact { middle := FiniteModuleRep k B
           first := restrict k f.toAlgHom
           second := restrict k g.toAlgHom
@@ -162,8 +162,8 @@ theorem reverse_double_cross [IsAlgClosed k] (h : Function.Bijective (L))
   let : IsTensorFunctor k (restrict k i.toAlgHom) := { exactSeq := fun _ h => h.map_of_exact _ }
   let : IsTensorFunctor k (restrict k j.toAlgHom) := { exactSeq := fun _ h => h.map_of_exact _ }
   obtain ⟨x,y⟩ := ordered_injections f g h.1
-  let : (restrict k i.toAlgHom).Full := (strictHom i).restrict_full (transpose_onto f x)
-  let : (restrict k j.toAlgHom).Full := (strictHom j).restrict_full
+  let : (restrict k i.toAlgHom).Full := FiniteModuleRep.restrict_full k i.toAlgHom (transpose_onto f x)
+  let : (restrict k j.toAlgHom).Full := FiniteModuleRep.restrict_full k j.toAlgHom
     (e.surjective.comp (transpose_onto g y))
   exact Exact.reverse (i:=restrict k i.toAlgHom) (j:=restrict k j.toAlgHom)
     (double_cross_equiv f g h e)

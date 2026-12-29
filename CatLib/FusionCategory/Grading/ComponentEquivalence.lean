@@ -6,6 +6,7 @@ Created: 2026-12-11 01:02:07 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.TaggedModels
+public import CatLib.CategoryTheory.Semisimple.EssentialImage
 
 /-! # Recognizing homogeneous components on simple objects
 
@@ -23,20 +24,6 @@ open CategoryTheory Limits
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
-
-/-- In a semisimple abelian target, an additive functor from a category
-with finite sums is essentially surjective once its image contains all
-simple objects. The empty sum accounts for the zero object. -/
-theorem essSurj_of_simple_lifts {A D : Type*} [Category* A] [Category* D]
-    [Preadditive A] [HasFiniteBiproducts A] [Abelian D] (F : A ⥤ D) [F.Additive]
-    (ss : ∀ Y : D, IsFiniteSemisimple Y) (lifts : ∀ Y : D, Simple Y → F.essImage Y) :
-    F.EssSurj := by
-  constructor
-  intro Y
-  obtain ⟨n,V,s,⟨e⟩⟩ := ss Y
-  let U (i : Fin n) := (lifts (V i) (s i)).witness
-  exact ⟨⨁ U,⟨F.mapBiproduct U ≪≫ biproduct.mapIso (fun i => (lifts (V i) (s i)).getIso)
-    ≪≫ e.symm⟩⟩
 
 /-- When finite sums are supplied by a model `A ≌ H`, they can be taken
 in `A`. This avoids a choice of biproducts on `H` itself. -/

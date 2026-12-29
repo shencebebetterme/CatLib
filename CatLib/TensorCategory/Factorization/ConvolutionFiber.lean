@@ -85,8 +85,8 @@ theorem convolution_fiber :
   let := (ω.inclusion g v).inflateMonoidal
   let := (ω.inclusion f t).inflate_tensor
   let := (ω.inclusion g v).inflate_tensor
-  let := (ω.inclusion f t).restrict_full hf
-  let := (ω.inclusion g v).restrict_full hg
+  let := FiniteModuleRep.restrict_full k (ω.inclusion f t).toAlgHom hf
+  let := FiniteModuleRep.restrict_full k (ω.inclusion g v).toAlgHom hg
   have x : Exact (k:=k) (restrict k (ω.inclusion f t).toAlgHom)
       (restrict k (ω.inclusion g v).toAlgHom) := by
     obtain ⟨d,x,y⟩ := ω.exact f g hf hg e t v

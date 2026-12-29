@@ -456,7 +456,7 @@ open CatLib
 #print axioms CatLib.FiniteModuleRep.vectorEquiv
 #print axioms CatLib.FiniteModuleRep.projective_of_bijective_eval
 #print axioms CatLib.FiniteModuleRep.productOfGenerators
-#print axioms CatLib.QuasiBialgebra.Hom.restrict_full
+#print axioms CatLib.FiniteModuleRep.restrict_full
 #print axioms CatLib.QuasiBialgebra.Hom.restrict_tensor
 #print axioms CatLib.QuasiBialgebra.pairMap
 #print axioms CatLib.QuasiBialgebra.pair_eval

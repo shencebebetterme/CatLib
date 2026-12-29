@@ -100,8 +100,8 @@ example (X Y : C) : GrothendieckRing.of X * GrothendieckRing.of Y =
   simpa only [GrothendieckRing.of_tensor] using GrothendieckRing.of_iso (β_ X Y)
 end
 
--- Example 2.1.10 · p. 32. Statement only for the complete identification
--- of both Grothendieck rings with the invariant Laurent ring.
+-- Example 2.1.10 · p. 32. Statement only for the classical Grothendieck
+-- ring identification. The quantum ring identification is proved below.
 -- For sl₂, Vₘ⊗Vₙ contains once each Vₖ with |m−n|≤k≤m+n and m+n+k even.
 -- The resulting character ring is ℤ[x,x⁻¹] invariant under inversion; generic q gives
 -- the same ring. For V₂ ⊗ V₃ the occurring highest weights are 1,3,5.
@@ -113,9 +113,13 @@ example : (Finset.range 6).filter (fun k => 1 ≤ k ∧ Even (2 + 3 + k)) = {1, 
 #check LieTheory.RankOne.clebsch_gordan
 #check LieTheory.RankOne.expansion_coeff
 #check LieTheory.RankOne.character_ring
--- In the actual generic quantum category the two summands in the
--- fundamental rule split. Iterating the recurrence in the Grothendieck
--- ring gives every ordered product, and the classes commute.
+-- The full generic quantum representation ring is the invariant Laurent
+-- ring. A simple of weight n maps to its string. The same strings give
+-- a direct sum decomposition of the actual tensor product.
+#check SlTwo.Generic.characterRingEquiv
+#check SlTwo.Generic.characterRingEquiv_cls
+#check SlTwo.Generic.characterEquiv_expansion
+#check SlTwo.Generic.tensorStrings
 #check SlTwo.Generic.split
 #check SlTwo.Generic.cls_zero
 #check SlTwo.Generic.clebschGordan

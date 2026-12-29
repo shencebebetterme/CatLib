@@ -76,8 +76,8 @@ theorem standard_fiber :
   let := (ω.inclusion g v).restrictMonoidal
   let := (ω.inclusion f t).restrict_tensor
   let := (ω.inclusion g v).restrict_tensor
-  let := (ω.inclusion f t).restrict_full hf
-  let := (ω.inclusion g v).restrict_full hg
+  let := FiniteModuleRep.restrict_full k (ω.inclusion f t).toAlgHom hf
+  let := FiniteModuleRep.restrict_full k (ω.inclusion g v).toAlgHom hg
   exact Exact.fiber_at_line (R) (P) (ω.exact f g hf hg e t v)
 
 include hf hg e in

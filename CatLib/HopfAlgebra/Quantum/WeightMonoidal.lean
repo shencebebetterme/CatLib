@@ -21,7 +21,8 @@ namespace CatLib.QuantumGroup.Lusztig.WeightModule
 open CategoryTheory MonoidalCategory Module TensorProduct
 open scoped Classical TensorProduct
 set_option backward.isDefEq.respectTransparency false
-variable {k ι : Type} [Field k] [CharZero k] {D : Datum k ι}
+universe u
+variable {k ι : Type u} [Field k] [CharZero k] {D : Datum k ι}
 
 /-- Addition of integral degrees on tensor products. -/
 def tensor (X Y : WeightModule D) : WeightModule D :=
@@ -29,7 +30,7 @@ def tensor (X Y : WeightModule D) : WeightModule D :=
 
 /-- The trivial module concentrated in degree zero. -/
 def unit (D : Datum k ι) : WeightModule D :=
-  ⟨𝟙_ _, Unit, WeightBasis.unit D⟩
+  ⟨𝟙_ _, PUnit.{u+1}, WeightBasis.unit D⟩
 
 /-- Tensor products preserve the support condition on maps. -/
 def tensorMap {X X' Y Y' : WeightModule D} (f : X ⟶ X') (g : Y ⟶ Y') :
@@ -45,7 +46,7 @@ def tensorMap {X X' Y Y' : WeightModule D} (f : X ⟶ X') (g : Y ⟶ Y') :
       (preserves g b d (left_ne_zero_of_mul h)))
 
 omit [CharZero k] in
-private theorem support_of_eq {M : Type} [AddCommGroup M] [Module k M] {α : Type}
+private theorem support_of_eq {M : Type u} [AddCommGroup M] [Module k M] {α : Type u}
     (b : Basis α k M) (i j : α) (x : M) (e : x = b i) (h : b.repr x j ≠ 0) : j = i := by
   subst x
   by_contra hn
@@ -68,7 +69,7 @@ def leftUnitorIso (X : WeightModule D) : tensor (unit D) X ≅ X :=
     rintro ⟨⟨⟩,a⟩ j h
     have e := support_of_eq X.p.basis a j _ (by
       change TensorProduct.lid k X.obj.V
-        (((Basis.singleton Unit k).tensorProduct X.p.basis) ((),a)) = _
+        (((Basis.singleton PUnit.{u+1} k).tensorProduct X.p.basis) (PUnit.unit,a)) = _
       simp) h
     subst j
     exact (zero_add (X.p.degree a)).symm))
@@ -78,7 +79,7 @@ def rightUnitorIso (X : WeightModule D) : tensor X (unit D) ≅ X :=
     rintro ⟨a,⟨⟩⟩ j h
     have e := support_of_eq X.p.basis a j _ (by
       change TensorProduct.rid k X.obj.V
-        ((X.p.basis.tensorProduct (Basis.singleton Unit k)) (a,())) = _
+        ((X.p.basis.tensorProduct (Basis.singleton PUnit.{u+1} k)) (a,PUnit.unit)) = _
       simp) h
     subst j
     exact (add_zero (X.p.degree a)).symm))

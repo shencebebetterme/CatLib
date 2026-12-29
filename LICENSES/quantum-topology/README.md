@@ -926,6 +926,11 @@ identify every category and test the classification in independent object and mo
   for finite type over an algebraically closed field of characteristic different from two
   with parameter of infinite order. The coefficients count the
   [simple summands](../../CatLib/HopfAlgebra/Quantum/HighestWeight/SimpleClasses.lean).
+  CatLib also [specializes the highest-weight action](../../CatLib/HopfAlgebra/Quantum/HighestWeight/GenericRealization.lean)
+  to compare the [two weight categories](../../CatLib/HopfAlgebra/Quantum/HighestWeight/GenericEquivalence.lean).
+  In characteristic zero this identifies the divided-power representation ring.
+  In [rank one](../../CatLib/Models/SlTwo/GenericClebschGordan.lean) this is the
+  [invariant Laurent ring](../../CatLib/Models/SlTwo/GenericCharacters.lean).
 * R338 includes the [Temperley–Lieb comparison](../../CatLib/TemperleyLieb/SlTwoRealization.lean)
   and the [level-two quotient](../../CatLib/TemperleyLieb/VerlindeTwo.lean).
   At every positive level, [Weyl modules in the tilting quotient](../../CatLib/Models/SlTwo/QuantumFusion.lean)

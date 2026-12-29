@@ -74,13 +74,7 @@ def vacuumSimpleModuleIso (t : DynkinType) (k : ℕ)
     (vacuum t k).simpleModule h ≅ 𝟙_ (t.WeightModules k) := by
   let : Simple (𝟙_ (t.WeightModules k)) := RingCategory.simpleUnit ℂ
   apply (vacuum t k).simpleIso h (x := (1 : ℂ))
-  refine ⟨unit_boundedHighest (t.quantumDatum k), one_ne_zero (α := ℂ), ?_⟩
-  have e := (WeightBasis.unit (t.quantumDatum k)).proj_basis 0 ()
-  rw [ite_eq_left (show (WeightBasis.unit (t.quantumDatum k)).degree () = 0 from rfl),
-    show (WeightBasis.unit (t.quantumDatum k)).basis () = (1 : ℂ) from
-      Module.Basis.singleton_apply Unit ℂ ()] at e
-  simp only [vacuum, Nat.cast_zero]
-  exact e
+  exact GradedHighest.unit (t.quantumDatum k)
 
 end CatLib.WZW.Weight
 

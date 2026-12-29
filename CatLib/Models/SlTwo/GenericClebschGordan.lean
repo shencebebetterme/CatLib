@@ -8,17 +8,16 @@ module
 public import CatLib.HopfAlgebra.Quantum.RankOneClebschGordan
 public import CatLib.HopfAlgebra.Quantum.MinusculeSpecialization
 public import CatLib.Models.SlTwo.GenericParameter
-public import CatLib.FusionCategory.Grothendieck.Grothendieck
-public import CatLib.HopfAlgebra.Quantum.IntegralDual
-public import CatLib.TensorCategory.Semisimple.SimpleTensorUnit
+public import CatLib.Models.SlTwo.GenericCharacters
+public import CatLib.HopfAlgebra.Quantum.HighestWeight.GenericEquivalence
 
 /-! # The generic rank-one quantum tensor rule
 
 The fundamental module comes from the two-point minuscule orbit.
-All the cyclic highest quotients at infinite order are simple. The
-fundamental tensor splitting implies the general product rule in the
-Grothendieck ring by a two-step recurrence, without semisimplicity
-of the ambient module category.
+At infinite order the strings exhaust the simples. Restricting to
+ordinary modules identifies the entire Grothendieck ring with the
+inversion-invariant Laurent polynomials and the strings with their
+characters. Their product rule follows from the Laurent identity.
 -/
 
 @[expose] public section
@@ -80,15 +79,8 @@ theorem realizable (n : ℕ) : Realizable D (fun _ => n) := by
 
 variable (inf : orderOf ((D.param 0 : ℂ)^2) = 0)
 include inf in
-theorem factorial (n : ℕ) : quantumFactorial (D.param 0) n ≠ 0 := by
-  have hn : (D.param 0 : ℂ) ≠ (D.param 0 : ℂ)⁻¹ := D.admissible 0
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [quantumFactorial_succ]
-    exact mul_ne_zero ih (fun h => by
-      have hd := (quantumInteger_eq_zero_iff _ hn _).mp h
-      simp [inf] at hd)
+theorem factorial (n : ℕ) : quantumFactorial (D.param 0) n ≠ 0 :=
+  D.generic_factorial_ne_zero (not_isOfFinOrder D inf) 0 n
 
 /-- The simple string of highest weight n. -/
 noncomputable abbrev V (n : ℕ) := RankOne.line D n (factorial D inf n) (realizable D n)
@@ -103,70 +95,87 @@ theorem split (n : ℕ) :
 noncomputable def cls (n : ℕ) : GrothendieckRing (WeightModule D) :=
   GrothendieckRing.of (V D inf n)
 
+/-- The ordinary dominant weight represented by the divided-power string. -/
+theorem restrict_V (n : ℕ) :
+    Nonempty ((WeightModule.restrict D).obj (V D inf n) ≅
+      FiniteTypeOne.highestObject (not_isOfFinOrder D inf) (isFiniteType D)
+        ⟨fun _ => (n : ℤ), fun _ => Int.natCast_nonneg n⟩) :=
+  (RankOne.top D n (factorial D inf n) (realizable D n)).restrict_iso_highestObject
+    (not_isOfFinOrder D inf) (isFiniteType D)
+
+/-- Every simple object of the integral weight category is a unique string. -/
+theorem existsUnique_string (X : WeightModule D) [Simple X] :
+    ∃! n, Nonempty (X ≅ V D inf n) := by
+  have hq := not_isOfFinOrder D inf
+  have hD := isFiniteType D
+  let F := WeightModule.restrict D
+  let : F.Full := WeightModule.restrict_full hq
+  obtain ⟨x, ⟨e⟩, hx⟩ := WeightModule.existsUnique_highestWeight hq hD two_ne_zero X
+  let n := (x.val 0).toNat
+  have he : x = ⟨fun _ => (n : ℤ), fun _ => Int.natCast_nonneg n⟩ := by
+    ext i
+    rw [Subsingleton.elim i 0]
+    exact (Int.toNat_of_nonneg (x.property 0)).symm
+  refine ⟨n, ?_, ?_⟩
+  · rw [he] at e
+    exact ⟨F.preimageIso (e ≪≫ (restrict_V D inf n).some.symm)⟩
+  · rintro m ⟨g⟩
+    have a := hx _ ⟨F.mapIso g ≪≫ (restrict_V D inf m).some⟩
+    simpa [n] using congrArg (fun v => (v.val 0).toNat) a
+
+/-- The full Grothendieck ring at an infinite-order parameter. -/
+noncomputable def characterRingEquiv :
+    GrothendieckRing (WeightModule D) ≃+* inversionInvariants :=
+  (WeightModule.characterRingEquiv (not_isOfFinOrder D inf) (isFiniteType D)).trans
+    (characterEquiv D)
+
+@[simp] theorem characterRingEquiv_cls (n : ℕ) :
+    (characterRingEquiv D inf (cls D inf n)).val = LieTheory.RankOne.string n := by
+  have hc := (FiniteTypeOne.formalCharacter_eq_iff (not_isOfFinOrder D inf)
+    (isFiniteType D) two_ne_zero _ _).mpr (restrict_V D inf n)
+  rw [characterRingEquiv, RingEquiv.trans_apply, characterEquiv_apply, cls,
+    WeightModule.characterRingEquiv_of, hc, FiniteTypeOne.formalCharacter_highestObject]
+  exact weightEquiv_weylCharacter D n
+
 theorem cls_zero : cls D inf 0 = 1 := by
-  have z : GradedHighest (fun _ => 0) (WeightModule.unit D) (1 : ℂ) := by
-    refine ⟨unit_boundedHighest D, one_ne_zero (α := ℂ), ?_⟩
-    have e := (WeightBasis.unit D).proj_basis 0 ()
-    rw [ite_eq_left (show (WeightBasis.unit D).degree () = 0 from rfl),
-      show (WeightBasis.unit D).basis () = (1 : ℂ) from Module.Basis.singleton_apply Unit ℂ ()] at e
-    exact e
-  obtain ⟨f,hf⟩ := RankOne.map_of_top D 0 (factorial D inf 0) (realizable D 0)
-    (WeightModule.HasIntegralWeights.unit _) z
-  let : Simple (WeightModule.unit D) := RingCategory.simpleUnit (C := WeightModule D) ℂ
-  have : IsIso f := isIso_of_hom_simple hf
-  exact (GrothendieckRing.of_iso (asIso f)).trans GrothendieckRing.of_unit
+  apply (characterRingEquiv D inf).injective
+  rw [map_one]
+  exact Subtype.ext (by simp [LieTheory.RankOne.string])
 
 theorem cls_step (n : ℕ) :
     cls D inf 1 * cls D inf (n+1) = cls D inf n + cls D inf (n+2) := by
   unfold cls
-  rw [← GrothendieckRing.of_tensor, GrothendieckRing.of_iso (split D inf n).some]
-  exact GrothendieckRing.of_shortExact _
-    (ShortComplex.Splitting.ofHasBinaryBiproduct _ _).shortExact
+  rw [← GrothendieckRing.of_tensor, GrothendieckRing.of_iso (split D inf n).some,
+    GrothendieckRing.of_biprod]
 
-section
 local notation "a" => cls D inf
-
-private theorem comm (m : ℕ) : Commute (a 1) (a m) := by
-  induction m using Nat.twoStepInduction with
-  | zero => rw [cls_zero]; exact Commute.one_right _
-  | one => exact Commute.refl _
-  | more m hm hp =>
-    rw [show a (m+2) = a 1 * a (m+1) - a m by rw [cls_step, add_sub_cancel_left]]
-    exact ((Commute.refl _).mul_right hp).sub_right hm
-
-private theorem recurrence (m d : ℕ) : a (m+1) * a (m+d+1) = a d + a m * a (m+d+2) := by
-  induction m with
-  | zero => simpa [cls_zero] using (cls_step D inf d)
-  | succ m ih =>
-    rw [show (m+1)+d = m+d+1 by omega,
-      show a (m+2) = a 1 * a (m+1) - a m by rw [cls_step, add_sub_cancel_left],
-      sub_mul, (comm D inf (m+1)).eq, mul_assoc, cls_step, mul_add, ih]
-    abel
 
 /-- The complete rank-one tensor rule in the Grothendieck ring of the
 divided-power weight category, for arbitrary ordered weights m ≤ m+d. -/
 theorem clebschGordan (m d : ℕ) :
     a m * a (m+d) = ∑ i ∈ Finset.range (m+1), a (d+2*i) := by
-  induction m generalizing d with
-  | zero => simp [cls_zero]
-  | succ m ih =>
-    rw [Nat.succ_add, recurrence, add_assoc m d 2, ih,
-      Finset.sum_range_succ' (fun i => a (d+2*i)), add_comm (a d)]
-    simp only [mul_zero, add_zero]
-    apply congrArg (· + a d)
-    apply Finset.sum_congr rfl
-    intro i _
-    rw [show d+2+(2*i) = d+2*(i+1) by omega]
+  apply (characterRingEquiv D inf).injective
+  apply inversionInvariants.subtype_injective
+  simp only [map_mul, map_sum, Subring.subtype_apply, characterRingEquiv_cls]
+  simpa using LieTheory.RankOne.clebsch_gordan (Nat.le_add_right m d)
 
-/-- Symmetry of multiplication on the string classes follows from their
-recursion even without a braiding on the whole category. -/
-theorem commute (m n : ℕ) : Commute (a m) (a n) := by
-  induction n using Nat.twoStepInduction with
-  | zero => rw [cls_zero]; exact Commute.one_right _
-  | one => exact (comm D inf m).symm
-  | more n hn hp =>
-    rw [show a (n+2) = a 1 * a (n+1) - a n by rw [cls_step, add_sub_cancel_left]]
-    exact ((comm D inf m).symm.mul_right hp).sub_right hn
+/-- In the divided-power category the rank-one tensor product is
+isomorphic to the direct sum of the same strings. -/
+theorem tensorStrings (m d : ℕ) :
+    Nonempty (V D inf m ⊗ V D inf (m+d) ≅
+      ⨁ fun i : Fin (m+1) => V D inf (d + 2*i.val)) := by
+  apply (WeightModule.class_eq_iff (not_isOfFinOrder D inf) (isFiniteType D) _ _).mp
+  rw [GrothendieckRing.of_tensor, GrothendieckRing.of_biproduct]
+  exact (clebschGordan D inf m d).trans
+    (Fin.sum_univ_eq_sum_range (fun i => a (d+2*i)) (m+1)).symm
 
-end
+include inf in
+/-- Commutativity on all virtual objects follows from the character ring. -/
+theorem mul_comm (x y : GrothendieckRing (WeightModule D)) : x * y = y * x := by
+  apply (characterRingEquiv D inf).injective
+  simp only [map_mul, _root_.mul_comm]
+
+theorem commute (m n : ℕ) : Commute (a m) (a n) :=
+  mul_comm D inf _ _
+
 end CatLib.SlTwo.Generic

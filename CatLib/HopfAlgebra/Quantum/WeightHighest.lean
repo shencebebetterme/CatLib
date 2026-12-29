@@ -22,7 +22,8 @@ namespace CatLib.QuantumGroup.Lusztig
 open CategoryTheory Module
 open scoped TensorProduct Classical
 set_option backward.isDefEq.respectTransparency false
-variable {k ι : Type} [Field k] [CharZero k] {D : Datum k ι} {a b : ι → ℕ}
+universe u
+variable {k ι : Type u} [Field k] [CharZero k] {D : Datum k ι} {a b : ι → ℕ}
 variable {X Y : WeightModule D}
 
 /-- A highest vector with its actual integral degree specified. -/
@@ -33,6 +34,16 @@ structure GradedHighest (a : ι → ℕ) (X : WeightModule D) (x : X.obj.V) : Pr
 
 namespace GradedHighest
 variable {x : X.obj.V} {y : Y.obj.V}
+
+/-- The vector 1 in the tensor unit is a highest vector of weight zero. -/
+theorem unit (D : Datum k ι) : GradedHighest 0 (WeightModule.unit D) (1 : k) := by
+  refine ⟨unit_boundedHighest D, one_ne_zero (α := k), ?_⟩
+  have e := (WeightModule.unit D).p.proj_basis 0 PUnit.unit
+  rw [ite_eq_left (show (WeightModule.unit D).p.degree PUnit.unit = 0 from rfl),
+    show (WeightModule.unit D).p.basis PUnit.unit = (1 : k) from
+      Basis.singleton_apply PUnit k PUnit.unit] at e
+  simp only [Pi.zero_apply, Nat.cast_zero]
+  exact e
 
 omit [CharZero k] in
 theorem support (h : GradedHighest a X x) (i : X.Index) (hi : X.p.basis.repr x i ≠ 0) :
@@ -130,13 +141,8 @@ def Realizable (D : Datum k ι) (a : ι → ℕ) : Prop :=
 
 namespace Realizable
 
-theorem zero (D : Datum k ι) : Realizable D 0 := by
-  refine ⟨WeightModule.unit D, (1 : k), unit_boundedHighest D, (one_ne_zero (α := k)), ?_⟩
-  have e := (WeightBasis.unit D).proj_basis 0 ()
-  rw [ite_eq_left (show (WeightBasis.unit D).degree () = 0 from rfl),
-    show (WeightBasis.unit D).basis () = (1 : k) from Basis.singleton_apply Unit k ()] at e
-  simp only [Pi.zero_apply, Nat.cast_zero]
-  exact e
+theorem zero (D : Datum k ι) : Realizable D 0 :=
+  ⟨_, _, GradedHighest.unit D⟩
 
 theorem add (h : Realizable D a) (g : Realizable D b) : Realizable D (a+b) := by
   obtain ⟨X,x,hx⟩ := h
@@ -148,7 +154,7 @@ theorem nsmul (h : Realizable D a) (n : ℕ) : Realizable D (n • a) := by
   | zero => rw [zero_smul]; exact zero D
   | succ n ih => rw [succ_nsmul]; exact ih.add h
 
-theorem sum {α : Type} (u : Finset α) (b : α → ι → ℕ) (h : ∀ i ∈ u, Realizable D (b i)) :
+theorem sum {α : Type*} (u : Finset α) (b : α → ι → ℕ) (h : ∀ i ∈ u, Realizable D (b i)) :
     Realizable D (∑ i ∈ u, b i) := by
   induction u using Finset.induction_on with
   | empty => simp [zero]

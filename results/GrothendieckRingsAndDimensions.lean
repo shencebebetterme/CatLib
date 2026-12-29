@@ -6,6 +6,7 @@ Created: 2026-12-10 18:17:53 +08:00
 module
 
 public import CatLib.CategoryTheory.Monoidal.GrothendieckBiproduct
+public import CatLib.CategoryTheory.Monoidal.GrothendieckFaithful
 public import CatLib.FusionCategory.Grothendieck.TableRealization
 public import CatLib.FusionCategory.Grothendieck.TableDimension
 public import CatLib.FusionCategory.Grothendieck.MultifusionRing
@@ -39,6 +40,8 @@ starting with a based ring or a multiplication table, see `results.FusionRings`.
 -- For the character of type-one modules, see `results.HopfAndQuantumGroups`.
 #check CatLib.GrothendieckRing.lift
 #check CatLib.GrothendieckRing.lift_of
+#check CatLib.GrothendieckRing.map_injective_of_full
+#check CatLib.GrothendieckRing.mapEquiv
 
 /-! ## Simple classes and numbered tables -/
 
