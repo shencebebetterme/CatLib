@@ -180,6 +180,23 @@ theorem finrank_hom_of_binary {Y W₁ W₂ : C} (i₁ : W₁ ⟶ Y) (p₁ : Y �
           Limits.comp_zero, Limits.comp_zero, add_zero, zero_add] }
   rw [e.finrank_eq, Module.finrank_prod]
 
+/-- An additive functor takes a two-channel splitting to a direct sum. The
+dimension formula remains valid when a channel dies in the target. -/
+theorem finrank_hom_of_binary_map {D : Type*} [Category* D] [Preadditive D]
+    (Q : D ⥤ C) [Q.Additive] {Y W₁ W₂ : D}
+    (i₁ : W₁ ⟶ Y) (p₁ : Y ⟶ W₁) (i₂ : W₂ ⟶ Y)
+    (p₂ : Y ⟶ W₂) (h₁ : i₁ ≫ p₁ = 𝟙 W₁) (h₂ : i₂ ≫ p₂ = 𝟙 W₂) (h₁₂ : i₁ ≫ p₂ = 0)
+    (h₂₁ : i₂ ≫ p₁ = 0) (hsum : p₁ ≫ i₁ + p₂ ≫ i₂ = 𝟙 Y) (V : C)
+    [Module.Finite K (V ⟶ Q.obj W₁)] [Module.Finite K (V ⟶ Q.obj W₂)] :
+    Module.finrank K (V ⟶ Q.obj Y) =
+      Module.finrank K (V ⟶ Q.obj W₁) + Module.finrank K (V ⟶ Q.obj W₂) := by
+  refine finrank_hom_of_binary (Q.map i₁) (Q.map p₁) (Q.map i₂) (Q.map p₂) ?_ ?_ ?_ ?_ ?_ V
+  · rw [← Q.map_comp, h₁, Q.map_id]
+  · rw [← Q.map_comp, h₂, Q.map_id]
+  · rw [← Q.map_comp, h₁₂, Q.map_zero]
+  · rw [← Q.map_comp, h₂₁, Q.map_zero]
+  · rw [← Q.map_comp, ← Q.map_comp, ← Q.map_add, hsum, Q.map_id]
+
 /-- **The fusion rules of SU(2) at level `k` from the rule for one generator.** Let
 `X 0, …, X k` be a Hom-orthogonal family of nonzero objects with scalar endomorphisms such that
 every object is a finite direct sum of members of the family, let `F` and `G` be additive

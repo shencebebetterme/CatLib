@@ -17,13 +17,21 @@ open CategoryTheory groupCohomology
 set_option backward.isDefEq.respectTransparency false
 universe u
 
-variable {G H : Type u} [Group G] [Group H] {A : Type u} [CommGroup A] {ω : G → G → G → G → A}
-
 /-- Restriction of a four-cocycle through a homomorphism. -/
-theorem IsFourCocycle.comap (h : IsFourCocycle ω) (f : H →* G) :
+theorem IsFourCocycle.comap {G H A : Type*} [Group G] [Group H] [CommGroup A]
+    {ω : G → G → G → G → A} (h : IsFourCocycle ω) (f : H →* G) :
     IsFourCocycle (fun a b c d => ω (f a) (f b) (f c) (f d)) := by
   intro a b c d e
   simpa only [map_mul] using h (f a) (f b) (f c) (f d) (f e)
+
+/-- Change the coefficients of a four-cocycle by a homomorphism. -/
+theorem IsFourCocycle.map {G A B : Type*} [Group G] [CommGroup A] [CommGroup B]
+    {ω : G → G → G → G → A} (h : IsFourCocycle ω) (f : A →* B) :
+    IsFourCocycle (fun a b c d => f (ω a b c d)) := by
+  intro a b c d e
+  simpa only [map_mul] using congrArg f (h a b c d e)
+
+variable {G H : Type u} [Group G] [Group H] {A : Type u} [CommGroup A] {ω : G → G → G → G → A}
 
 theorem IsFourCocycle.pullback_class (h : IsFourCocycle ω) (f : H →* G) :
     scalarPullback A f 4 h.cohomologyClass = (h.comap f).cohomologyClass :=

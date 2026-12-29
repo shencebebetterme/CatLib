@@ -49,6 +49,8 @@ public import CatLib.HopfAlgebra.AntipodeComultiplication
 public import CatLib.HopfAlgebra.Quantum.FiberGauge
 public import CatLib.Models.GradedVec.Twist
 public import CatLib.HopfAlgebra.Quantum.QuantumGroup
+public import CatLib.HopfAlgebra.Quantum.HighestWeight.SimpleClasses
+public import CatLib.HopfAlgebra.Quantum.HighestWeight.SignTwist
 public import CatLib.HopfAlgebra.Quantum.UniversalRMatrix
 import Mathlib.Algebra.Lie.UniversalEnveloping
 import Mathlib.RepresentationTheory.Rep.Basic
@@ -530,9 +532,20 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 -- decomposes Vᵢ ⊗ Vⱼ into Vᵢ₊ⱼ₋₂ₜ for 0 ≤ t ≤ min(i,j). In higher rank, Eᵢv = 0 and
 -- Kᵢv = qᵢ^⟨λ,αᵢ∨⟩v with qᵢ = qᵈⁱ. For dominant λ the relations Fᵢ^(⟨λ,αᵢ∨⟩+1)v = 0
 -- yield the simple quotient. Its Weyl character gives the classical tensor product rules.
+-- For a finite-type datum, assume k algebraically closed of characteristic different from
+-- two and q of infinite order. The same list of dominant weights decomposes the tensor
+-- product of type-I simples and the product of their Weyl characters. Each multiplicity
+-- is the dimension of the space of intertwiners from the corresponding simple.
+#check QuantumGroup.FiniteTypeOne.simpleClassEquiv
+#check QuantumGroup.exists_tensorRep_highestSimple_equiv
+#check QuantumGroup.FiniteTypeOne.characterRingEquiv
+#check QuantumGroup.FiniteTypeOne.tensor_multiplicity
+#check QuantumGroup.FiniteTypeOne.finrank_hom_tensor
 
 -- Remark 5.8.1 · p. 104. For generic q, finite-dimensional irreducibles of Uq(sl₂) are highest-weight
--- type-I modules tensored by a sign character; in rank r there are 2ʳ sign choices.
+-- type-I modules tensored by a sign character. In rank r and characteristic different
+-- from two there are 2ʳ choices of signs.
+#check QuantumGroup.exists_equiv_tensor_oneDim
 
 -- Exercise 5.8.2 · p. 104. Establish the Verma basis and the PBW basis FⁱKʲEʳ with
 -- i,r ≥ 0 and j ∈ ℤ. Determine the center and its action on each Vλ for generic q.

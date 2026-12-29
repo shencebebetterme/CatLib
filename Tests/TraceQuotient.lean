@@ -3,14 +3,24 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-12 13:29:20 +08:00
 -/
-import CatLib.CategoryTheory.Abelian.TraceQuotient
+import CatLib.CategoryTheory.Semisimple.TraceQuotient
 
 open CategoryTheory CatLib
+noncomputable section
 
 variable {k : Type*} [Field k] {C : Type*} [Category* C] [Abelian C] [Linear k C]
   {V : Type*} [AddCommGroup V] [Module k V] (t : CyclicTrace k C V)
 
 example : t.project.Linear k := inferInstance
+
+-- No smallness assumption on the surviving indecomposables.
+example [IsAlgClosed k] [LocallyFinite k C] : t.Label ≃ SimpleClass t.Quot := t.simpleEquiv
+
+example [IsAlgClosed k] [LocallyFinite k C] (i : t.Label) :
+    (t.simpleEquiv i).rep ≅ t.project.obj (t.rep i) :=
+  t.simpleRepIso i
+
+#print axioms CyclicTrace.simpleEquiv
 
 example {X Y : C} (f : X ⟶ Y)
     (h : ∀ g : t.project.obj Y ⟶ t.project.obj X, t.descend.tr _ (t.project.map f ≫ g) = 0) :

@@ -10,6 +10,7 @@ public import CatLib.TemperleyLieb.Annular.Classification.RootOfUnity
 public import CatLib.TemperleyLieb.Annular.CellModule.Surjection
 
 public import CatLib.TemperleyLieb.VerlindeTwo
+public import CatLib.TemperleyLieb.TiltingMonoidal
 
 public import CatLib.TemperleyLieb.Hecke
 public import CatLib.TemperleyLieb.Semisimple

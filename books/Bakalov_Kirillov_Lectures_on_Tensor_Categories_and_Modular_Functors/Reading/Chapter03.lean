@@ -41,6 +41,7 @@ import CatLib.ModularFunctor.HandleBlocks
 import CatLib.Models.GradedVec.Twist.DoubleTMatrix
 import CatLib.Models.GradedVec.Twist.DoubleGauss
 import CatLib.Models.VerlindeTwo.QuantumQuotient
+import CatLib.Models.SlTwo.QuantumRibbon
 import CatLib.Models.FiniteGroupRepresentations
 import CatLib.Models.Ising
 import Mathlib.Algebra.Group.AddChar
@@ -408,6 +409,9 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 #check WZW.A1Step.split
 #check WZW.A1Step.wall_dimension
 #check WZW.quantumModel_verlinde_finrank
+-- In the sl₂ quotient each Weyl object has the predicted tensor products.
+#check QuantumSL2.Weyl.multiplicity
+#check QuantumSL2.Weyl.decomposition
 #check VerlindeTwo.Summand.tensorPair
 #check VerlindeTwo.Summand.lineDecomposition
 
@@ -428,9 +432,9 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 #check LocallyFinite.finite_length
 #check HasFiniteLength.exists_indecomposable_decomposition
 -- In rank one irreducibility on the open alcove follows directly from the Weyl
--- generators. The level-two trace quotient has a verified fusion structure.
+-- generators. At every positive sl₂ level the trace quotient is fusion.
 #check SlTwo.weylString_invariantSubspaces
-#check VerlindeTwo.Summand.fusion
+#check QuantumSL2.Weyl.fusionCategory
 
 -- Within the level bound there is complete reducibility, including
 -- splitting of self-extensions of the type-one alcove simples. The
@@ -508,7 +512,11 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 #check RibbonStructure.ribbonQuotient_trace_eq_smul_iff
 #check RibbonStructure.ribbonQuotient_nondegenerate
 #check WZW.DynkinType.LongestAction.projected_semisimple
--- For the level-two sl₂ model the trace quotient is a fusion category of rank three.
+-- Weight k+1 vanishes and weights 0 through k exhaust the simples.
+#check QuantumSL2.Weyl.tensorStable
+#check QuantumSL2.Weyl.wall_isZero
+#check QuantumSL2.Weyl.exhaustive
+-- The three-generator model realizes k = 2.
 #check VerlindeTwo.Summand.fusion
 #check VerlindeTwo.Summand.rank
 
@@ -540,6 +548,11 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 #check WZW.DynkinType.globalDimension_mul
 #check WZW.DynkinType.modularRelation
 #check WZW.DynkinType.anomaly_norm
+-- At the principal root and positive level, transport from SU(2) gives
+-- a positive modular ribbon structure on the sl₂ quotient.
+#check QuantumSL2.Weyl.Principal.isModular
+#check QuantumSL2.Weyl.Principal.positive
+#check QuantumSL2.Weyl.Principal.twist_simpleObject
 -- The SU(2) recoupling realization gives the actual ribbon S and twists at every level.
 #check SlTwo.SU2.modular
 #check SlTwo.SU2.normalizedS_eq
@@ -560,7 +573,10 @@ example (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 #check slTwoS
 #check slTwoS_symm
 -- The recoupling construction gives these modular categories for every k≥0.
--- Its identification with the general tilting quotient is a separate question.
+-- At positive level the comparison with the tensor-generated tilting
+-- quotient preserves spin ½ and the transported ribbon structure.
+#check QuantumSL2.Weyl.principal_tensor_equivalent
+#check QuantumSL2.Weyl.Principal.ribbon_equivalent
 #check SlTwo.SU2.modular
 #check SlTwo.SU2.normalizedS_eq
 #check SlTwo.SU2.twist_line

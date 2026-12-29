@@ -18,7 +18,9 @@ extending the normalized comparisons on the three generators.
 @[expose] public section
 noncomputable section
 namespace CatLib.VerlindeTwo.Summand
-open CategoryTheory MonoidalCategory
+open QuantumSL2.Generators.Summand (tensorObj tensorMap)
+open CategoryTheory
+open MonoidalCategory hiding tensorObj
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000

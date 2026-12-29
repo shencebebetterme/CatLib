@@ -8,8 +8,7 @@ module
 public import CatLib.FusionCategory.Grading.ExtensionClassification
 public import CatLib.FusionCategory.Grading.CrossedExtensionClassification
 public import CatLib.FusionCategory.Morita.PicardComparison
-public import CatLib.FusionCategory.Grading.MarkedObstruction
-public import CatLib.FusionCategory.Grading.LiftedModels
+public import CatLib.FusionCategory.Grading.LiftedClassification
 public import CatLib.FusionCategory.Grading.ExtensionObstructions
 public import CatLib.FusionCategory.Grading.InvertibleComponents
 public import CatLib.FusionCategory.Grading.MarkedClasses
@@ -55,3 +54,20 @@ open CatLib
 #check PicardModule.picard_equivalent_braidedAutGroupoid
 #check BraidedAutEquivClass.LiftClasses.exists_representing_iff
 #check FusionGrading.ChargedExtension.RealizesLift.equivalent_iff
+
+-- Fix a finite group action by braided tensor autoequivalences on a nondegenerate
+-- braided fusion category over an algebraically closed field k of characteristic zero.
+-- The long-over-short obstruction and the transgression convention differ by a sign.
+-- Once an extension exists, twisting the homogeneous associator by a normalized
+-- 3-cocycle realizes the H³(G,kˣ)-action on classes with the prescribed lift.
+#check BraidedAut.sectorObstruction₄_eq_pullback
+#check BraidedAut.short_sectorObstruction₄_eq_pullback
+#check BraidedAut.nonempty_liftedExtension_iff_fourthKInvariant
+#check BraidedAut.fourthObstructionULift_eq_pullback
+#check BraidedAut.fourth_obstruction_classification_ulift
+#check LiftedExtension.exists_torsor
+#check LiftedExtension.isTwist_iff_normalized
+#check LiftedExtension.cocycleTwist_equivalent_iff
+#check LiftedExtension.classification
+#check LiftedExtension.isTwist_reindex_iff
+#check LiftedExtension.isTwistULift_cocycle_iff

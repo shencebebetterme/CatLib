@@ -22,7 +22,7 @@ noncomputable section
 namespace CatLib.VerlindeTwo
 open Weight QuantumSL2Generator Matrix
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 9500000
+set_option maxHeartbeats 2000000
 
 variable {k : Type} [Field k] (q : k)
 abbrev PairEnd (a b : Weight) (k : Type) :=
@@ -37,35 +37,41 @@ def retained (a b : Weight) : PairEnd a b k :=
 /-- A weight-lowering witness for each of the three products crossing
 the wall. All entries outside adjacent weights vanish. -/
 private def lower : Weight → Weight → ℕ → ℕ → ℕ → ℕ → k
-  | spin, vector, 0, 1, 0, 0 => q^2
-  | spin, vector, 0, 2, 0, 1 => q-q^3
-  | spin, vector, 0, 2, 1, 0 => q^2
-  | spin, vector, 1, 0, 0, 0 => q^3
-  | spin, vector, 1, 1, 0, 1 => q^3+q
-  | spin, vector, 1, 1, 1, 0 => -1
-  | spin, vector, 1, 2, 0, 2 => q
-  | spin, vector, 1, 2, 1, 1 => q^3+q
-  | vector, spin, 0, 1, 0, 0 => q
-  | vector, spin, 1, 0, 0, 0 => q^3
-  | vector, spin, 1, 1, 0, 1 => q
-  | vector, spin, 1, 1, 1, 0 => q^3+q
-  | vector, spin, 2, 0, 0, 1 => q^2
-  | vector, spin, 2, 0, 1, 0 => q^2-1
-  | vector, spin, 2, 1, 1, 1 => q^2+1
-  | vector, spin, 2, 1, 2, 0 => q^3
-  | vector, vector, 0, 1, 0, 0 => (q^3+q)/2
-  | vector, vector, 0, 2, 0, 1 => q^2+1
-  | vector, vector, 0, 2, 1, 0 => -1
-  | vector, vector, 1, 0, 0, 0 => q^3
-  | vector, vector, 1, 1, 0, 1 => q^3
-  | vector, vector, 1, 2, 0, 2 => q^3+q
-  | vector, vector, 1, 2, 1, 1 => q^2-1
-  | vector, vector, 1, 2, 2, 0 => -q^3
-  | vector, vector, 2, 0, 1, 0 => q^2
-  | vector, vector, 2, 1, 0, 2 => (q^3-q)/2
-  | vector, vector, 2, 1, 2, 0 => (q^3+q)/2
-  | vector, vector, 2, 2, 1, 2 => q^2
-  | _, _, _, _, _, _ => 0
+  | spin, vector => fun
+    | 0, 1, 0, 0 => q^2
+    | 0, 2, 0, 1 => q-q^3
+    | 0, 2, 1, 0 => q^2
+    | 1, 0, 0, 0 => q^3
+    | 1, 1, 0, 1 => q^3+q
+    | 1, 1, 1, 0 => -1
+    | 1, 2, 0, 2 => q
+    | 1, 2, 1, 1 => q^3+q
+    | _, _, _, _ => 0
+  | vector, spin => fun
+    | 0, 1, 0, 0 => q
+    | 1, 0, 0, 0 => q^3
+    | 1, 1, 0, 1 => q
+    | 1, 1, 1, 0 => q^3+q
+    | 2, 0, 0, 1 => q^2
+    | 2, 0, 1, 0 => q^2-1
+    | 2, 1, 1, 1 => q^2+1
+    | 2, 1, 2, 0 => q^3
+    | _, _, _, _ => 0
+  | vector, vector => fun
+    | 0, 1, 0, 0 => (q^3+q)/2
+    | 0, 2, 0, 1 => q^2+1
+    | 0, 2, 1, 0 => -1
+    | 1, 0, 0, 0 => q^3
+    | 1, 1, 0, 1 => q^3
+    | 1, 2, 0, 2 => q^3+q
+    | 1, 2, 1, 1 => q^2-1
+    | 1, 2, 2, 0 => -q^3
+    | 2, 0, 1, 0 => q^2
+    | 2, 1, 0, 2 => (q^3-q)/2
+    | 2, 1, 2, 0 => (q^3+q)/2
+    | 2, 2, 1, 2 => q^2
+    | _, _, _, _ => 0
+  | _, _ => fun _ _ _ _ => 0
 
 private def witness (a b : Weight) : PairEnd a b k :=
   Matrix.of fun i j => lower q a b i.1.val i.2.val j.1.val j.2.val
@@ -73,29 +79,27 @@ private def witness (a b : Weight) : PairEnd a b k :=
 def quantumTrace (a b : Weight) (f : PairEnd a b k) : k := trace (pairAction q a b K * f)
 
 variable {q} [CharZero k] (hq : IsPrimitiveRoot q 8)
-omit [CharZero k] in
-private theorem pairK (a b : Weight) (m : PairEnd a b k)
-    (i j : BasisIndex a × BasisIndex b) :
-    (pairAction q a b K * m) i j = torus q a i.1.val * torus q b i.2.val * m i j := by
-  have e (c : Weight) : action q c K =
-      Matrix.diagonal (fun t : BasisIndex c => torus q c t.val) := by
-    ext x y
-    by_cases h : x = y <;> simp [action,h]
-  rw [pairAction,e,e,diagonal_kronecker_diagonal,Matrix.diagonal_mul]
-
 include hq
 
 private theorem commutator (a b : Weight) :
     pairAction q a b K * (1 - retained q a b) =
       pairAction q a b E * witness q a b - witness q a b * pairAction q a b E := by
   have hf := fourth hq
-  cases a <;> cases b <;> apply Matrix.ext <;> rintro ⟨i,j⟩ ⟨l,m⟩ <;>
-    simp only [BasisIndex, highest] at i j l m <;>
-    fin_cases i <;> fin_cases j <;> fin_cases l <;> fin_cases m <;>
-    rw [pairK] <;>
-    simp [Matrix.mul_apply, Fintype.sum_prod_type, BasisIndex, highest, Fin.sum_univ_succ,
-      retained, inc, proj, incEntry, projEntry, witness, lower, pairAction, action, torus,
-      Matrix.one_apply] <;> grind
+  apply Matrix.ext
+  rintro ⟨i,j⟩ ⟨l,m⟩
+  rw [pairAction_K_torus, Matrix.diagonal_mul]
+  -- Each term of Δ(E) is diagonal in one of the two factors.
+  -- Contract that index while the other still ranges over an arbitrary basis.
+  simp [pairAction, QuantumSL2.tensor, Matrix.add_mul, Matrix.mul_add, Matrix.mul_apply,
+    Fintype.sum_prod_type, action_K_torus, Matrix.one_apply, Matrix.diagonal_apply]
+  -- Drop absent channels before expanding the sums. Then specialize the
+  -- inclusion one row at a time before computing the projection columns.
+  cases a <;> cases b <;>
+    simp [retained, inc_zero, channel, Fin.ext_iff] <;>
+    simp [Matrix.mul_apply, BasisIndex, highest, Fin.sum_univ_succ,
+      inc, proj, witness, lower, action] at i j l m ⊢ <;>
+    fin_cases i <;> fin_cases j <;> simp [incEntry, torus] <;>
+    fin_cases l <;> fin_cases m <;> simp [projEntry] <;> grind
 
 /-- The resolution of the identity by the selected channels holds
 modulo negligible morphisms, for every pair of alcove modules. -/

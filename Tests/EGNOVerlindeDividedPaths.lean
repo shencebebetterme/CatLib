@@ -5,6 +5,7 @@ Created: 2026-12-12 20:04:38 +08:00
 -/
 import CatLib.Models.VerlindeTwo.DividedPaths
 
+open CatLib.QuantumSL2
 open CatLib VerlindeTwo
 
 variable {k : Type} [Field k] [CharZero k] {q : k} (hq : IsPrimitiveRoot q 8)

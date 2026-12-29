@@ -3,11 +3,12 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-12 20:39:47 +08:00
 -/
-import CatLib.Models.VerlindeTwo.SourceMonoidal
+import CatLib.HopfAlgebra.Quantum.SL2.SourceMonoidal
 import CatLib.Models.VerlindeTwo.FusionTrees
 
 noncomputable section
 open CatLib.VerlindeTwo CatLib.VerlindeTwo.Summand CategoryTheory
+open CatLib.QuantumSL2
 open scoped MonoidalCategory
 
 variable {k : Type} [Field k] [CharZero k] {q : k} (hq : IsPrimitiveRoot q 8)
@@ -28,15 +29,15 @@ example : (leftTree hq a b c).IsBilimit := leftTreeIsBilimit hq a b c
 example : (rightTree hq a b c).IsBilimit := rightTreeIsBilimit hq a b c
 
 #print axioms tensor_relations
-#print axioms Word.relations
-#print axioms Envelope.relations
-#print axioms Summand.representation_gen
+#print axioms Generators.Word.relations
+#print axioms Generators.Envelope.relations
+#print axioms Generators.Summand.representation_gen
 #print axioms ECyclic.spherical
 #print axioms Negligible.annihilate
 #print axioms Negligible.tensorRight
 #print axioms Negligible.tensorLeft
-#print axioms tensorMap_radical_left
-#print axioms tensorMap_radical_right
+#print axioms Generators.Summand.tensorStable
+#print axioms Summand.tensorStable
 #print axioms quotientTensor
 #print axioms quotientTensor_map
 #print axioms tensorAssoc_alcove
@@ -44,9 +45,9 @@ example : (rightTree hq a b c).IsBilimit := rightTreeIsBilimit hq a b c
 #print axioms rawPrependProj_eq
 #print axioms tensorLeftUnit_alcove
 #print axioms tensorRightUnit_alcove
-#print axioms sourceMonoidal
-#print axioms sourcePreadditive
-#print axioms sourceLinear
+#print axioms Generators.Summand.sourceMonoidal
+#print axioms Generators.Summand.sourcePreadditive
+#print axioms Generators.Summand.sourceLinear
 #print axioms leftTreeIsBilimit
 #print axioms rightTreeIsBilimit
 #print axioms left_jointly_epi

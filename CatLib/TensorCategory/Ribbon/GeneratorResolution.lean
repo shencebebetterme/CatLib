@@ -16,7 +16,7 @@ trace radical. In the quotient, appending a letter and substituting these
 local resolutions gives a resolution for an arbitrary tensor word. Passing
 to sums and retracts does not require an abelian source.
 
-This abstracts the tensor-word argument in `CatLib.VerlindeTwo.Resolution`.
+This abstracts the tensor-word argument in `CatLib.QuantumSL2.Resolution`.
 The generator products may have multiplicities and arbitrary negligible
 complements, as in Wenzl's construction of fusion categories.
 -/

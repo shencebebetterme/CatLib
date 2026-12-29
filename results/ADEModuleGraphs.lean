@@ -5,13 +5,14 @@ Created: 2026-12-27 16:49:12 +08:00
 -/
 module
 
-public import CatLib.Models.SlTwo.ExtensionClasses
+public import CatLib.Models.SlTwo.QuantumRibbon
+public import CatLib.Models.SlTwo.QuantumModuleProducts
 
 /-! # The ADE classification for SU(2) module categories
 
 For every indecomposable nonzero finite semisimple module category over
-the complex SU(2) model, the action of spin one half has an ADE fusion
-graph of Coxeter number equal to the level plus two. Every graph
+the complex SU(2) model at positive level, the action of spin one half
+has an ADE graph of Coxeter number equal to the level plus two. Every graph
 isomorphism lifts to a module equivalence, including in types E₇ and E₈.
 Every prescribed ADE graph at positive level occurs, including the
 exceptional diagrams at levels 10, 16 and 28.
@@ -39,6 +40,8 @@ of the ranks for A, even D, E₆ and E₈.
 #check ClassifiedBy.existsUnique_class_iff
 #check ClassifiedBy.classesEquiv_mk
 #check ClassifiedBy.representative
+#check ClassifiedBy.ofEquiv
+#check ClassifiedBy.ofLabels
 #check SlTwo.SU2.module_classifiedBy_rank
 #check SlTwo.SU2.moduleClassesEquiv
 #check SlTwo.SU2.moduleClassesEquiv_mk
@@ -157,9 +160,49 @@ The E₈ algebra at level 28 has one copy of each of the weights
 #check SlTwo.SU2.E6.graph
 #check SlTwo.SU2.E6.unique
 #check SlTwo.SU2.E8.etale
+#check SlTwo.SU2.E8.mult
 #check SlTwo.SU2.E8.rank
 #check SlTwo.SU2.E8.graph
 #check SlTwo.SU2.E8.unique
 #check SlTwo.SU2.extension_classification
 #check SlTwo.SU2.mon_iso_iff_graph_iso
 #check SlTwo.SU2.extension_realization
+#check SlTwo.SU2.extension_realization_iff
+
+-- At positive level the classification holds on the divided-power tilting
+-- quotient at the principal root. For algebras we use the braiding
+-- transported by the spin-half preserving tensor equivalence.
+open CatLib.QuantumSL2.Weyl
+open scoped CatLib.QuantumSL2.Weyl.Principal
+#check Principal.spinHalf_multiplicity
+#check Principal.ade_moduleGraph
+#check Principal.moduleClassesEquiv
+#check Principal.module_classifiedBy_rank
+#check Principal.module_equiv_iff_rank
+#check Principal.module_equiv_iff_graph_iso
+#check Principal.module_representative
+#check Principal.module_realization_iff
+#check Principal.exceptional_module_exists_unique
+#check Principal.braidedEquivalence
+#check Principal.extensionClassesEquiv
+#check Principal.extension_classifiedBy_rank
+#check Principal.mon_iso_iff_module_rank
+#check Principal.E8.algebra
+#check Principal.E8.etale
+#check Principal.E8.mult
+#check Principal.E8.rank
+
+-- The transported ribbon structure has the standard twist on each Weyl
+-- simple. Every connected étale algebra has trivial twist.
+#check Principal.ribbon_equivalent
+#check Principal.isModular
+#check Principal.positive
+#check Principal.twist_simpleObject
+#check Principal.twist_etale
+#check Principal.E8.twist
+
+-- Nonzero and indecomposable can also be tested on product decompositions.
+#check CatLib.nonzero_indecomposable_iff_simpleSupport
+#check Principal.ade_moduleGraph_of_products
+#check Principal.module_equiv_iff_graph_iso_of_products
+#check Principal.module_realization_products

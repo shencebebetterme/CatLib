@@ -30,6 +30,7 @@ import CatLib.LieTheory.CharacterSplitting
 import CatLib.LieTheory.HighestWeight.Casimir
 import CatLib.LieTheory.LocallyNilpotentGenerators
 import CatLib.Models.VerlindeTwo.QuantumQuotient
+import CatLib.Models.SlTwo.QuantumRibbon
 import CatLib.Models.VerlindeTwo.ThreePoint
 import CatLib.Models.SlTwo.SU2
 import CatLib.Models.WZW.AllTypes
@@ -89,9 +90,11 @@ theorem wzw_threePoint_rank (t : WZW.DynkinType) (k : ℕ) (a b c : WZW.Weight t
 -- quantum-group subquotient Cⁱⁿᵗ(𝔤,κ) from §3.3.
 -- Correction to the attribution: Finkelberg's 2013 erratum excludes E₆ and E₇
 -- at level 1 and E₈ at levels 1 and 2 from his proof (doi:10.1007/s00039-013-0230-y).
--- At level two the highest weights identify all the quantum channels
--- with the summands of the recoupling model. Matching associators,
--- braidings and the affine category remains a separate problem.
+-- At positive sl₂ levels the principal comparison is tensor and its
+-- ribbon structure is transported. The R-matrix and affine comparisons remain.
+#check QuantumSL2.Weyl.principal_tensor_equivalent
+#check QuantumSL2.Weyl.Principal.ribbon_equivalent
+-- The level-two calculation identifies the individual channels.
 #check VerlindeTwo.Summand.rank
 #check VerlindeTwo.Summand.tensorPair
 #check VerlindeTwo.Summand.lineDecomposition

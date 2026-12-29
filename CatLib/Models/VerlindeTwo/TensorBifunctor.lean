@@ -7,7 +7,7 @@ module
 
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import CatLib.Models.VerlindeTwo.TensorObject
-public import CatLib.Models.VerlindeTwo.TensorNegligible
+public import CatLib.HopfAlgebra.Quantum.SL2.TiltingQuotient
 
 /-! # The actual tensor bifunctor on the trace quotient
 
@@ -21,6 +21,9 @@ product, with no choice of simple decomposition.
 noncomputable section
 namespace CatLib.VerlindeTwo.Summand
 open CategoryTheory Matrix
+open MonoidalCategory hiding tensorObj
+open QuantumSL2.Generators.Summand (tensorObj tensorMap tensorMap_comp tensorMap_add_left
+  tensorMap_add_right tensorMap_smul_left tensorMap_smul_right)
 open scoped Kronecker
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
@@ -30,107 +33,25 @@ variable {k : Type} [Field k] {q : k} {hq : IsPrimitiveRoot q 8}
 
 local notation "P" => project hq
 
-theorem tensorMap_id (X Y : Summand hq) : tensorMap (𝟙 X) (𝟙 Y) = 𝟙 (tensorObj X Y) :=
-  Subtype.ext Matrix.one_kronecker_one
-
-theorem tensorMap_comp (f : X ⟶ X') (f' : X' ⟶ X'') (g : Y ⟶ Y') (g' : Y' ⟶ Y'') :
-    tensorMap (f ≫ f') (g ≫ g') = tensorMap f g ≫ tensorMap f' g' :=
-  Subtype.ext (Matrix.mul_kronecker_mul f'.val f.val g'.val g.val)
-
-theorem tensorMap_add_left (f f' : X ⟶ X') (g : Y ⟶ Y') :
-    tensorMap (f + f') g = tensorMap f g + tensorMap f' g :=
-  Subtype.ext (Matrix.add_kronecker f.val f'.val g.val)
-
-theorem tensorMap_add_right (f : X ⟶ X') (g g' : Y ⟶ Y') :
-    tensorMap f (g + g') = tensorMap f g + tensorMap f g' :=
-  Subtype.ext (Matrix.kronecker_add f.val g.val g'.val)
-
-theorem tensorMap_smul_left (r : k) (f : X ⟶ X') (g : Y ⟶ Y') :
-    tensorMap (r • f) g = r • tensorMap f g :=
-  Subtype.ext (Matrix.smul_kronecker r f.val g.val)
-
-theorem tensorMap_smul_right (r : k) (f : X ⟶ X') (g : Y ⟶ Y') :
-    tensorMap f (r • g) = r • tensorMap f g :=
-  Subtype.ext (Matrix.kronecker_smul r f.val g.val)
-
-def tensorLeftIso (hq : IsPrimitiveRoot q 8) (a b c : Weight) :
-    tensorObj (pair hq a b) (alcove hq c) ≅ leftTriple hq a b c :=
-  presentationIso _ _ _
-
-def tensorRightIso (hq : IsPrimitiveRoot q 8) (a b c : Weight) :
-    tensorObj (alcove hq a) (pair hq b c) ≅ rightTriple hq a b c :=
-  presentationIso _ _ _
-
 variable [CharZero k]
 
-theorem tensorMap_radical_left (X : Summand hq) (g : Y ⟶ Y')
-    (hg : g ∈ (qtrace hq).radical Y Y') :
-    tensorMap (𝟙 X) g ∈ (qtrace hq).radical (tensorObj X Y) (tensorObj X Y') := by
-  apply (radical_iff _ _ _).mpr
-  exact ((radical_iff _ _ _).mp hg).tensorLeft g.property
-    Y.presentation.resolve Y'.presentation.resolve Y'.presentation.relations X.presentation.relations
+/-- The quantum trace relation is a tensor congruence for the ordinary
+tensor product, independently of the transported recoupling structure. -/
+theorem tensorStable (hq : IsPrimitiveRoot q 8) : TensorStable (qtrace hq).relation := by
+  have h : q ≠ q⁻¹ := by
+    intro e
+    apply hq.pow_ne_one_of_pos_of_lt (show 2 ≠ 0 by decide) (by decide)
+    rw [sq, ← mul_inv_cancel₀ (hq.ne_zero (by decide))]
+    exact congrArg (q * ·) e
+  exact QuantumSL2.Generators.Summand.tensorStable (alcove_isRepresentation hq) h
+    (alcove_isSchur hq) fun X => Envelope.resolve X.presentation
 
-theorem tensorMap_radical_right (Y : Summand hq) (f : X ⟶ X')
-    (hf : f ∈ (qtrace hq).radical X X') :
-    tensorMap f (𝟙 Y) ∈ (qtrace hq).radical (tensorObj X Y) (tensorObj X' Y) := by
-  apply (radical_iff _ _ _).mpr
-  exact ((radical_iff _ _ _).mp hf).tensorRight f.property
-    X.presentation.resolve X'.presentation.resolve Y.act
-
-omit [CharZero k] in
-theorem radical_sub {f g : X ⟶ X'} (h : (qtrace hq).relation f g) :
-    f - g ∈ (qtrace hq).radical X X' := by
-  rw [← (qtrace hq).map_zero_iff,(P).map_sub,sub_eq_zero]
-  exact (CategoryTheory.Quotient.functor_map_eq_iff _ _ _).mpr h
-
-def projectedLeft (X : Summand hq) : Summand hq ⥤ Quotient hq where
-  obj Y := (P).obj (tensorObj X Y)
-  map g := (P).map (tensorMap (𝟙 X) g)
-  map_id Y := by rw [tensorMap_id,(P).map_id]
-  map_comp g g' := by
-    rw [← (P).map_comp,← tensorMap_comp,Category.id_comp]
-
-def quotientLeft (X : Summand hq) : Quotient hq ⥤ Quotient hq :=
-  CategoryTheory.Quotient.lift _ (projectedLeft X) fun Y Y' f g h => by
-    change (P).map (tensorMap (𝟙 X) f) = (P).map (tensorMap (𝟙 X) g)
-    have e : tensorMap (𝟙 X) (f - g) = tensorMap (𝟙 X) f - tensorMap (𝟙 X) g := by
-      rw [eq_sub_iff_add_eq,← tensorMap_add_right,sub_add_cancel]
-    rw [← sub_eq_zero,← (P).map_sub,← e,(qtrace hq).map_zero_iff]
-    exact tensorMap_radical_left X _ (radical_sub h)
-
-def leftTransformation (f : X ⟶ X') : quotientLeft X ⟶ quotientLeft X' where
-  app Y := (P).map (tensorMap f (𝟙 Y.as))
-  naturality := by
-    rintro ⟨Y⟩ ⟨Y'⟩ ⟨g⟩
-    change (P).map (tensorMap (𝟙 X) g) ≫ (P).map (tensorMap f (𝟙 Y')) =
-      (P).map (tensorMap f (𝟙 Y)) ≫ (P).map (tensorMap (𝟙 X') g)
-    rw [← (P).map_comp,← (P).map_comp,← tensorMap_comp,← tensorMap_comp,
-      Category.id_comp,Category.comp_id,Category.comp_id,Category.id_comp]
-
-def projectedTensor (hq : IsPrimitiveRoot q 8) :
-    Summand hq ⥤ Quotient hq ⥤ Quotient hq where
-  obj X := quotientLeft X
-  map f := leftTransformation f
-  map_id X := by
-    ext Y
-    change (project hq).map (tensorMap (𝟙 X) (𝟙 Y.as)) = 𝟙 _
-    rw [tensorMap_id,(project hq).map_id]
-  map_comp f f' := by
-    ext Y
-    change (project hq).map (tensorMap (f ≫ f') (𝟙 Y.as)) =
-      (project hq).map (tensorMap f (𝟙 Y.as)) ≫ (project hq).map (tensorMap f' (𝟙 Y.as))
-    rw [← (project hq).map_comp,← tensorMap_comp,Category.id_comp]
-
-/-- The tensor bifunctor induced on the quantum trace quotient. -/
+/-- Use the descended tensor product as a bifunctor. The monoidal structure
+in fusion coordinates is compared with it by the normalized channels. -/
 def quotientTensor (hq : IsPrimitiveRoot q 8) :
     Quotient hq ⥤ Quotient hq ⥤ Quotient hq :=
-  CategoryTheory.Quotient.lift _ (projectedTensor hq) fun X X' f g h => by
-    ext Y
-    change (project hq).map (tensorMap f (𝟙 Y.as)) = (project hq).map (tensorMap g (𝟙 Y.as))
-    have e : tensorMap (f - g) (𝟙 Y.as) = tensorMap f (𝟙 Y.as) - tensorMap g (𝟙 Y.as) := by
-      rw [eq_sub_iff_add_eq,← tensorMap_add_left,sub_add_cancel]
-    rw [← sub_eq_zero,← (project hq).map_sub,← e,(qtrace hq).map_zero_iff]
-    exact tensorMap_radical_right Y.as _ (radical_sub h)
+  let := tensorStable hq
+  curriedTensor (Quotient hq)
 
 theorem quotientTensor_obj (X Y : Summand hq) :
     ((quotientTensor hq).obj ((P).obj X)).obj ((P).obj Y) = (P).obj (tensorObj X Y) := rfl

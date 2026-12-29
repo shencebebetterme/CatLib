@@ -5,7 +5,8 @@ Created: 2026-12-12 20:04:49 +08:00
 -/
 module
 
-public import CatLib.Models.VerlindeTwo.TraceDetection
+public import CatLib.HopfAlgebra.Quantum.SL2.WordRelations
+public import CatLib.Models.VerlindeTwo.Schur
 public import CatLib.Models.VerlindeTwo.DividedChannels
 public import CatLib.Models.VerlindeTwo.Negligible
 
@@ -19,7 +20,7 @@ of arbitrary length and to retracts of finite direct sums of such products.
 @[expose] public section
 noncomputable section
 namespace CatLib.VerlindeTwo
-open Weight Matrix QuantumSL2Generator
+open Weight Matrix QuantumSL2Generator CatLib.QuantumSL2
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
 
@@ -28,36 +29,58 @@ variable {k : Type} [Field k] {q : k} (hq : IsPrimitiveRoot q 8)
 local notation "V" => dividedAction hq
 local notation "T" => DividedOperators.tensor (parameter hq)
 
-/-- Start with one of the three alcove modules, then tensor on the
-right with further such modules. The empty word is represented by the
-module of weight zero. -/
-inductive Word : {I : Type} → [Fintype I] → [DecidableEq I] → DividedOperators k I → Prop
-  | single (a : Weight) : Word (V a)
-  | append {I : Type} [Fintype I] [DecidableEq I] {A : DividedOperators k I}
-      (w : Word A) (b : Weight) : Word (T A (V b))
+instance vacuumUnique : Unique (BasisIndex vacuum) := inferInstanceAs (Unique (Fin 1))
 
-/-- A retract of a finite direct sum of words. The matrices encode
-the components of the inclusion and retraction. -/
-structure Envelope {I : Type} [Fintype I] [DecidableEq I] (A : DividedOperators k I) where
-  S : Type
-  [finite : Fintype S]
-  J : S → Type
-  [finiteJ : ∀ s, Fintype (J s)]
-  [eqJ : ∀ s, DecidableEq (J s)]
-  moduleAt : ∀ s, DividedOperators k (J s)
-  word : ∀ s, Word hq (moduleAt s)
-  i : ∀ s, Matrix I (J s) k
-  p : ∀ s, Matrix (J s) I k
-  incl : ∀ s, DividedIntertwines A (moduleAt s) (i s)
-  proj : ∀ s, DividedIntertwines (moduleAt s) A (p s)
-  total : ∑ s, i s * p s = 1
+local notation "U" => BasisIndex vacuum
+
+theorem vacuum_action (q : k) :
+    action q vacuum E = 0 ∧ action q vacuum F = 0 ∧
+    action q vacuum K = 1 ∧ action q vacuum Kinv = 1 := by
+  refine ⟨?_,?_,?_,?_⟩ <;> ext i j <;>
+    rw [Subsingleton.elim i 0,Subsingleton.elim j 0] <;> simp [action,torus,highest]
+
+theorem vacuum_power (hq : IsPrimitiveRoot q 8) (d : RootOperator) (n : ℕ) :
+    dividedPower hq vacuum d n = if n = 0 then 1 else 0 := by
+  obtain ⟨he,hf,_⟩ := vacuum_action q
+  cases n with
+  | zero => simp [dividedPower,QuantumGroup.normalizedPower]
+  | succ n =>
+    cases d <;> simp [dividedPower,QuantumGroup.normalizedPower,RootOperator.gen,he,hf,pow_succ]
+
+theorem vacuum_weight (i : U) : basisWeight vacuum i = 0 := by
+  rw [Subsingleton.elim i 0]
+  rfl
+
+/-- The three generating modules, with the vacuum as tensor unit. -/
+def alcoveGenerators : Generators k where
+  Label := Weight
+  J := BasisIndex
+  finite _ := inferInstance
+  decEq _ := inferInstance
+  act := dividedAction hq
+  u := parameter hq
+  one := vacuum
+  unique := vacuumUnique
+  unit_ops := vacuum_action q
+  unit_power := vacuum_power hq
+  unit_weight := vacuum_weight
+
+abbrev alcoveFamily := (alcoveGenerators hq).toFamily
+
+theorem alcove_isSchur : (alcoveFamily hq).IsSchur where
+  schur a m h := ⟨_, schur hq a m h.basic⟩
+  disjoint a b e m h := disjoint hq a b e m h.basic
+  dimension a := quantumDimension_ne_zero hq a
+
+theorem alcove_isRepresentation : (alcoveGenerators hq).IsRepresentation :=
+  fun a => relations hq a
 
 variable [CharZero k]
 
-theorem pair_resolution (a b : Weight) : Resolution hq (T (V a) (V b)) 1 := by
-  have e (c : Weight) : Resolution hq (T (V a) (V b)) (inc q a b c * proj q a b c) :=
-    .factor c (inc_divided hq a b c) (proj_divided hq a b c)
-  have l : Resolution hq (T (V a) (V b)) (retained q a b) :=
+theorem pair_resolution (a b : Weight) : Resolution (alcoveFamily hq) (T (V a) (V b)) 1 := by
+  have e (c : Weight) : Resolution (alcoveFamily hq) (T (V a) (V b)) (inc q a b c * proj q a b c) :=
+    Resolution.factor (L := alcoveFamily hq) c (inc_divided hq a b c) (proj_divided hq a b c)
+  have l : Resolution (alcoveFamily hq) (T (V a) (V b)) (retained q a b) :=
     ((e vacuum).add (e spin)).add (e vector)
   have h : TraceZero (T (V a) (V b)).ops (1 - retained q a b) := by
     change TraceZero (tensor (action q a) (action q b)) _
@@ -70,35 +93,17 @@ theorem pair_resolution (a b : Weight) : Resolution hq (T (V a) (V b)) 1 := by
 variable {hq} {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
     {A : DividedOperators k I} {B : DividedOperators k J}
 
-theorem Word.resolve (w : Word hq A) : Resolution hq A 1 := by
-  induction w with
-  | single a => exact .single hq a
-  | append _ b ih => exact ih.append b (fun a => pair_resolution hq a b)
-
-theorem Envelope.resolve (D : Envelope hq A) : Resolution hq A 1 := by
-  let := D.finite
-  let := D.finiteJ
-  let := D.eqJ
-  rw [← D.total]
-  classical
-  generalize (Finset.univ : Finset D.S) = s
-  induction s using Finset.induction_on with
-  | empty =>
-    rw [Finset.sum_empty]
-    exact .discard (fun _ _ => by simp)
-  | @insert i s hi ih =>
-    rw [Finset.sum_insert hi]
-    have e := (D.word i).resolve.through (D.incl i) (D.proj i)
-    rw [Matrix.mul_one] at e
-    exact e.add ih
+theorem Envelope.resolve (D : Generators.Envelope (alcoveGenerators hq) A) :
+    Resolution (alcoveFamily hq) A 1 :=
+  D.resolve (Resolution.single _) (pair_resolution hq)
 
 /-- A morphism on the tensor envelope is negligible exactly when all
 its matrix blocks between the three alcove modules vanish. -/
-theorem Envelope.negligible_iff (D : Envelope hq A) (D' : Envelope hq B)
+theorem Envelope.negligible_iff (D : Generators.Envelope (alcoveGenerators hq) A) (D' : Generators.Envelope (alcoveGenerators hq) B)
     {f : Matrix J I k} (hf : DividedIntertwines B A f) :
     (∀ g : Matrix I J k, DividedIntertwines A B g → trace (A.ops K * (g * f)) = 0) ↔
     ∀ (a b : Weight) (i : Matrix I (BasisIndex a) k) (p : Matrix (BasisIndex b) J k),
       DividedIntertwines A (V a) i → DividedIntertwines (V b) B p → p * f * i = 0 :=
-  Resolution.radical_iff hq D.resolve D'.resolve hf
+  Resolution.radical_iff _ (alcove_isSchur hq) (Envelope.resolve D) (Envelope.resolve D') hf
 
 end CatLib.VerlindeTwo

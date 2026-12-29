@@ -5,7 +5,7 @@ Created: 2026-12-27 16:03:16 +08:00
 -/
 module
 
-public import CatLib.Models.SlTwo.FundamentalPhase
+public import CatLib.Models.SlTwo.PhaseOrder
 public import CatLib.NumberTheory.Habiro.Injectivity
 
 /-! # Symmetric quantum factorials in cyclotomic series
@@ -16,19 +16,6 @@ noncomputable section
 namespace CatLib.SlTwo
 
 open Finset Polynomial
-
-theorem qPhase_pow (k n m : ℕ) : qPhase k n ^ m = qPhase k (n*m) := by
-  induction m with
-  | zero => simp [qPhase]
-  | succ m ih => rw [pow_succ, ih, Nat.mul_succ, qPhase_add]
-
-/-- The square of the symmetric parameter is primitive of order `k+2`. -/
-theorem isPrimitiveRoot_qPhase_two (k : ℕ) : IsPrimitiveRoot (qPhase k 2) (k+2) := by
-  convert Complex.isPrimitiveRoot_exp (k+2) (by omega) using 1
-  unfold qPhase
-  congr 1
-  push_cast
-  ring
 
 /-- Geometric sum form of a symmetric quantum integer. -/
 theorem qPhase_mul_qNumber_succ (k n : ℕ) :

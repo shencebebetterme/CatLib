@@ -5,127 +5,46 @@ Created: 2026-12-12 20:01:12 +08:00
 -/
 module
 
-public import CatLib.Models.VerlindeTwo.TensorOperators
-public import CatLib.Models.VerlindeTwo.DividedIntertwining
-public import Mathlib.Algebra.BigOperators.NatAntidiagonal
+public import CatLib.Models.VerlindeTwo.QuantumPlane
+public import CatLib.Models.VerlindeTwo.Weights
 
-/-! # Tensoring intertwiners of the integral divided-power action
-
-These are the matrix data used for arbitrary tensor words. No presentation
-of the integral form is needed to check an intertwiner. It must intertwine
-the ordinary generators and all divided powers and preserve integer weights.
--/
+/-! # Divided-power data on the level-two alcove -/
 
 @[expose] public section
 noncomputable section
 namespace CatLib.VerlindeTwo
-open Matrix QuantumSL2Generator
-open scoped Kronecker
-set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 650000
+open CatLib.QuantumSL2 QuantumGroup
 
-/-- Matrices for the four generators, all divided powers and the grading.
-This records operator data, without asserting relations on arbitrary inputs. -/
-structure DividedOperators (k I : Type) where
-  ops : Operators k I
-  t : RootOperator → ℕ → Matrix I I k
-  wt : I → ℤ
+variable {k : Type} [Field k] {q : k} (hq : IsPrimitiveRoot q 8) (a b : Weight)
 
-variable {k : Type} [Field k] {I J M N : Type}
-    [Fintype I] [Fintype J] [Fintype M] [Fintype N]
+/-- Specialization on one Weyl module. Only orders zero, one and two survive. -/
+def dividedPower (d : RootOperator) (n : ℕ) := normalizedPower (parameter hq) (action q a d.gen) n
+
+/-- Specialization on the tensor product using its integral coproduct. -/
+def pairDividedPower (d : RootOperator) (n : ℕ) :=
+  dividedSum (parameter hq) (firstTerm q a b d) (secondTerm q a b d) n
 
 /-- The divided-power data on a single alcove module. -/
-def dividedAction {q : k} (hq : IsPrimitiveRoot q 8) (a : Weight) :
-    DividedOperators k (BasisIndex a) where
+def dividedAction : DividedOperators k (BasisIndex a) where
   ops := action q a
   t := dividedPower hq a
   wt := basisWeight a
 
-/-- A morphism of divided-power modules, written as a matrix. -/
-structure DividedIntertwines (A : DividedOperators k I) (B : DividedOperators k J)
-    (m : Matrix I J k) : Prop where
-  basic : Intertwines A.ops B.ops m
-  powers : ∀ d n, A.t d n * m = m * B.t d n
-  weights : ∀ i j, m i j ≠ 0 → A.wt i = B.wt j
+/-- The agreement with the Weyl module includes every divided power and the grading. -/
+theorem dividedAction_eq_weyl :
+    dividedAction hq a = Weyl.moduleData (parameter hq) (highest a) := by
+  unfold dividedAction dividedPower
+  rw [action_eq_weyl hq]
+  rfl
 
-variable [DecidableEq I] [DecidableEq J] [DecidableEq M] [DecidableEq N]
+theorem dividedAction_normalized : (dividedAction hq a).IsNormalized (parameter hq) :=
+  fun _ _ => rfl
 
-namespace DividedOperators
+/-- The integral coproduct agrees with the ordered quantum-plane expansion. -/
+theorem tensor_dividedAction (d : RootOperator) (n : ℕ) :
+    (DividedOperators.tensor (parameter hq) (dividedAction hq a) (dividedAction hq b)).t d n =
+      pairDividedPower hq a b d n :=
+  DividedOperators.tensor_normalized _ _ _ d (dividedAction_normalized hq a)
+    (dividedAction_normalized hq b) n
 
-/-- Term indexed by orders r on the first factor and s on the second.
-The order of the operators in the lowering formula matters. -/
-def term (u : kˣ) (A : DividedOperators k I) (B : DividedOperators k J)
-    (d : RootOperator) (r s : ℕ) : Matrix (I × J) (I × J) k :=
-  QuantumGroup.weight u (-(r : ℤ) * s) •
-    match d with
-    | .raise => A.t .raise r ⊗ₖ (B.ops K ^ r * B.t .raise s)
-    | .lower => (A.ops Kinv ^ s * A.t .lower r) ⊗ₖ B.t .lower s
-
-/-- Coproduct on the full family of operators. -/
-def tensor (u : kˣ) (A : DividedOperators k I) (B : DividedOperators k J) :
-    DividedOperators k (I × J) where
-  ops := VerlindeTwo.tensor A.ops B.ops
-  t d n := ∑ p ∈ Finset.antidiagonal n, term u A B d p.1 p.2
-  wt i := A.wt i.1 + B.wt i.2
-
-theorem tensor_t (u : kˣ) (A : DividedOperators k I) (B : DividedOperators k J)
-    (d : RootOperator) (n : ℕ) :
-    (tensor u A B).t d n = ∑ p ∈ Finset.antidiagonal n, term u A B d p.1 p.2 := rfl
-
-end DividedOperators
-
-namespace DividedIntertwines
-
-variable {A : DividedOperators k I} {B : DividedOperators k J}
-    {C : DividedOperators k M} {D : DividedOperators k N}
-    {m : Matrix I J k} {n : Matrix M N k}
-
-theorem id (A : DividedOperators k I) : DividedIntertwines A A 1 where
-  basic := Intertwines.id _
-  powers _ _ := by simp
-  weights i j h := by
-    by_cases e : i = j
-    · rw [e]
-    · simp [e] at h
-
-omit [DecidableEq I] [DecidableEq J] [DecidableEq M] in
-theorem comp {p : Matrix J M k} (h : DividedIntertwines A B m) (l : DividedIntertwines B C p) :
-    DividedIntertwines A C (m * p) where
-  basic := h.basic.comp l.basic
-  powers d r := by
-    rw [← Matrix.mul_assoc,h.powers,Matrix.mul_assoc,l.powers,Matrix.mul_assoc]
-  weights i j hij := by
-    by_contra ne
-    apply hij
-    rw [Matrix.mul_apply]
-    apply Finset.sum_eq_zero
-    intro x _
-    by_contra hx
-    obtain ⟨hm,hp⟩ := mul_ne_zero_iff.mp hx
-    exact ne ((h.weights i x hm).trans (l.weights x j hp))
-
-private theorem cartan_pow (h : DividedIntertwines A B m) (g : QuantumSL2Generator) (r : ℕ) :
-    A.ops g ^ r * m = m * B.ops g ^ r := by
-  induction r with
-  | zero => simp
-  | succ r ih =>
-    rw [pow_succ,pow_succ,Matrix.mul_assoc,h.basic,← Matrix.mul_assoc,ih,Matrix.mul_assoc]
-
-theorem product (h : DividedIntertwines A B m) (l : DividedIntertwines C D n) (u : kˣ) :
-    DividedIntertwines (DividedOperators.tensor u A C) (DividedOperators.tensor u B D)
-      (m ⊗ₖ n) where
-  basic := h.basic.product l.basic
-  powers d r := by
-    rw [DividedOperators.tensor_t,DividedOperators.tensor_t,Matrix.sum_mul,Matrix.mul_sum]
-    apply Finset.sum_congr rfl
-    rintro ⟨x,y⟩ _
-    cases d <;> simp only [DividedOperators.term,Matrix.smul_mul,Matrix.mul_smul,
-      ← mul_kronecker_mul,Matrix.mul_assoc,h.powers,l.powers]
-    · rw [← Matrix.mul_assoc _ n,l.cartan_pow,Matrix.mul_assoc]
-    · rw [← Matrix.mul_assoc _ m,h.cartan_pow,Matrix.mul_assoc]
-  weights i j hij := by
-    obtain ⟨hm,hn⟩ := mul_ne_zero_iff.mp hij
-    exact congrArg₂ (· + ·) (h.weights _ _ hm) (l.weights _ _ hn)
-
-end DividedIntertwines
 end CatLib.VerlindeTwo

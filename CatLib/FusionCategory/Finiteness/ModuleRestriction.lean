@@ -9,51 +9,75 @@ public import CatLib.FusionCategory.Finiteness.ModuleCategories
 public import CatLib.FusionCategory.ModuleSupport
 public import CatLib.TensorCategory.Module.RestrictionEquivalence
 
-/-! # Tensor autoequivalences permute semisimple module classes
+/-! # Changing the acting fusion category by a tensor equivalence
 
 The underlying category of a restricted module is unchanged.
 An equivalence between restricted modules extends to the original actions,
-so the resulting map on the finite set of classes is a permutation.
+so restriction gives injections both ways between finite sets of classes.
 -/
 
 @[expose] public section
 noncomputable section
 
-namespace CatLib.SemisimpleModuleModel
+namespace CatLib
 open CategoryTheory MonoidalCategory MonoidalLeftAction
 open scoped MonoidalLeftAction
 set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 4096
 
+namespace RestrictAction
+variable {A B : Type*} [Category* A] [Category* B] [MonoidalCategory A] [MonoidalCategory B]
+    (F : A ⥤ B) [F.Monoidal] {M N : Type*} [Category* M] [Category* N]
+    [MonoidalLeftAction B M] [MonoidalLeftAction B N]
+
+/-- Essential surjectivity preserves the orbit of each simple object. -/
+theorem indecomposable [F.EssSurj] [Abelian M] (ss : ∀ m : M, IsFiniteSemisimple m)
+    (h : IsIndecomposableSemisimpleAction (C := B) (M := M)) :
+    letI := action F M
+    IsIndecomposableSemisimpleAction (C := A) (M := M) := by
+  let := action F M
+  apply indecomposable_of_simple_quotients ss
+  intro s t
+  obtain ⟨Y,f,ef⟩ := h.exists_translate_epi ss s t
+  let i := (actionRight B s.rep).mapIso (F.objObjPreimageIso Y)
+  exact ⟨F.objPreimage Y, i.hom ≫ f, inferInstanceAs (Epi (i.hom ≫ f))⟩
+
+/-- Restriction preserves and reflects module equivalences, even between
+modules with objects and morphisms in different universes. -/
+theorem equivalent_iff [F.IsEquivalence] :
+    letI := action F M
+    letI := action F N
+    Nonempty (ModuleEquivalence A M N) ↔ Nonempty (ModuleEquivalence B M N) := by
+  let := action F M
+  let := action F N
+  constructor
+  · rintro ⟨E⟩
+    exact ⟨{ toModuleFunctor := extend (M := M) (N := N) F E.toModuleFunctor,
+             isEquivalence := E.isEquivalence }⟩
+  · rintro ⟨E⟩
+    exact ⟨{ toModuleFunctor := restrict F E.toModuleFunctor,
+             isEquivalence := E.isEquivalence }⟩
+
+end RestrictAction
+namespace SemisimpleModuleModel
 universe u v
-variable {k : Type u} [Field k] [IsAlgClosed k]
+variable {k : Type u} [Field k]
     {A B : Type*} [Category* A] [Category* B] [FusionCategory k A] [FusionCategory k B]
     (F : A ⥤ B) [F.Monoidal] [F.IsEquivalence] [F.Linear k] [F.Additive]
     (M N : SemisimpleModuleModel.{v} k B)
 
 /-- Pull back the action along a tensor equivalence. -/
 def restrict : SemisimpleModuleModel.{v} k A := by
-  have reach (s t : SimpleClass M.carrier) :
-      ∃ (X : A) (f : F.obj X ⊙ₗ s.rep ⟶ t.rep), Epi f := by
-    obtain ⟨Y,f,ef⟩ := M.indecomposable.exists_translate_epi M.semisimple s t
-    let i := (actionRight B s.rep).mapIso (F.objObjPreimageIso Y)
-    exact ⟨F.objPreimage Y, i.hom ≫ f, inferInstanceAs (Epi (i.hom ≫ f))⟩
   letI := RestrictAction.action F M.carrier
   letI := RestrictAction.linear (M := M.carrier) F k
   exact ⟨M.carrier, M.semisimple, M.nonzero,
-    indecomposable_of_simple_quotients M.semisimple reach⟩
+    RestrictAction.indecomposable F M.semisimple M.indecomposable⟩
 
 /-- The bijection of module structures on a functor preserves equivalences. -/
 theorem restrict_equivalent_iff :
     Nonempty (ModuleEquivalence A (M.restrict F).carrier (N.restrict F).carrier) ↔
-    Nonempty (ModuleEquivalence B M.carrier N.carrier) := by
-  constructor
-  · rintro ⟨E⟩
-    exact ⟨{ toModuleFunctor := RestrictAction.extend (M := M.carrier) (N := N.carrier) F E.toModuleFunctor,
-             isEquivalence := E.isEquivalence }⟩
-  · rintro ⟨E⟩
-    exact ⟨{ toModuleFunctor := RestrictAction.restrict (M := M.carrier) (N := N.carrier) F E.toModuleFunctor,
-             isEquivalence := E.isEquivalence }⟩
+    Nonempty (ModuleEquivalence B M.carrier N.carrier) :=
+  RestrictAction.equivalent_iff (M := M.carrier) (N := N.carrier) F
 
 variable (k) in
 /-- Restriction on equivalence classes. -/
@@ -67,13 +91,32 @@ theorem restrictClasses_injective : Function.Injective (restrictClasses.{_,v} k 
   induction x, y using Quotient.inductionOn₂ with
   | _ M N => exact fun eq => Quotient.sound ((restrict_equivalent_iff F M N).mp (Quotient.exact eq))
 
-variable (k) [CharZero k]
-variable (T : B ⥤ B) [T.Monoidal] [T.IsEquivalence] [T.Linear k] [T.Additive]
+variable (k) [IsAlgClosed k] [CharZero k]
+/-- Restricting the action along a tensor equivalence gives a bijection
+on classes, with no resizing of the underlying module category. -/
+def restrictClassesEquiv :
+    Quotient (moduleSetoid.{v} k B) ≃ Quotient (moduleSetoid.{v} k A) :=
+  Equiv.ofBijective (restrictClasses k F) (by
+    let := finite_classes.{v} k A
+    let : F.asEquivalence.functor.Monoidal := ‹F.Monoidal›
+    let : F.asEquivalence.functor.Linear k := ‹F.Linear k›
+    let := F.asEquivalence.inverseMonoidal
+    let := Functor.additive_of_preserves_binary_products F.asEquivalence.inverse
+    let := Equivalence.inverseLinear k F.asEquivalence
+    have inj := restrictClasses_injective.{_,v} k F
+    have rev := restrictClasses_injective.{_,v} k F.asEquivalence.inverse
+    have surj := (Finite.injective_iff_bijective.mp (inj.comp rev)).2
+    exact ⟨inj, Function.Surjective.of_comp surj⟩)
+
+/-- The restricted model has the same underlying category and hence the
+same rank as the original one. -/
+@[simp] theorem restrictClassesEquiv_mk :
+    restrictClassesEquiv k F (Quotient.mk _ M) = Quotient.mk _ (M.restrict F) := rfl
 
 /-- A tensor autoequivalence permutes the module equivalence classes. -/
-def restrictPerm : Equiv.Perm (Quotient (moduleSetoid.{v} k B)) :=
-  Equiv.ofBijective (restrictClasses k T) (by
-    let := finite_classes.{v} k B
-    exact Finite.injective_iff_bijective.mp (restrictClasses_injective k T))
+def restrictPerm (T : B ⥤ B) [T.Monoidal] [T.IsEquivalence] [T.Linear k] [T.Additive] :
+    Equiv.Perm (Quotient (moduleSetoid.{v} k B)) :=
+  restrictClassesEquiv k T
 
-end CatLib.SemisimpleModuleModel
+end SemisimpleModuleModel
+end CatLib

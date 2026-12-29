@@ -61,14 +61,20 @@ attribute [reassoc] assoc
 
 local notation "F₀" => j.F (p.trans (q.trans (r.trans s)))
 
-theorem pentagon_iff [(F₀).Faithful] (W : x.Obj p) (X : x.Obj q) (Y : x.Obj r) (Z : x.Obj s) :
+/-- The same comparison works for a pentagon with a central factor at the
+target. In a linear category this includes every scalar pentagon. -/
+theorem pentagon_iff_central [(F₀).Faithful] (W : x.Obj p) (X : x.Obj q) (Y : x.Obj r) (Z : x.Obj s)
+    (u : ∀ X : x.Obj (p.trans (q.trans (r.trans s))), X ⟶ X)
+    (v : ∀ X : D.Obj (p.trans (q.trans (r.trans s))), X ⟶ X)
+    (h : ∀ X, (F₀).map (u X) = v ((F₀).obj X))
+    (comm : ∀ {X Y} (f : X ⟶ Y), v X ≫ f = f ≫ v Y) :
     x.right (x.α W X Y) Z ≫ x.α W (x.tensor X Y) Z ≫ x.left W (x.α X Y Z) =
-      x.α (x.tensor W X) Y Z ≫ x.α W X (x.tensor Y Z) ↔
+      x.α (x.tensor W X) Y Z ≫ x.α W X (x.tensor Y Z) ≫ u _ ↔
     D.right (D.α ((j.F p).obj W) ((j.F q).obj X) ((j.F r).obj Y)) ((j.F s).obj Z) ≫
         D.α ((j.F p).obj W) (D.tensor ((j.F q).obj X) ((j.F r).obj Y)) ((j.F s).obj Z) ≫
         D.left ((j.F p).obj W) (D.α ((j.F q).obj X) ((j.F r).obj Y) ((j.F s).obj Z)) =
       D.α (D.tensor ((j.F p).obj W) ((j.F q).obj X)) ((j.F r).obj Y) ((j.F s).obj Z) ≫
-        D.α ((j.F p).obj W) ((j.F q).obj X) (D.tensor ((j.F r).obj Y) ((j.F s).obj Z)) := by
+        D.α ((j.F p).obj W) ((j.F q).obj X) (D.tensor ((j.F r).obj Y) ((j.F s).obj Z)) ≫ v _ := by
   have h₁ : IsIso (D.right (j.μ (x.tensor W X) Y).hom ((j.F s).obj Z)) :=
     (D.tensorRight _ _).map_isIso _
   have h₀ : IsIso (D.right (j.μ W X).hom ((j.F r).obj Y)) :=
@@ -87,11 +93,24 @@ theorem pentagon_iff [(F₀).Faithful] (W : x.Obj p) (X : x.Obj q) (Y : x.Obj r)
   have r₁ := congrArg (fun f => D.right f ((j.F s).obj Z)) (j.assoc W X Y)
   have l₁ := congrArg (D.left ((j.F p).obj W)) (j.assoc X Y Z)
   simp only [D.right_comp, D.left_comp] at r₁ l₁
-  rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, ← j.natural_right_assoc,
+  rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, h,
+    ← j.natural_right_assoc,
     reassoc_of% r₁, j.assoc_assoc, D.naturality_middle_assoc, ← j.natural_left, reassoc_of% l₁,
-    j.assoc_assoc, D.naturality_first_assoc, ← D.exchange_assoc, j.assoc,
+    j.assoc_assoc, D.naturality_first_assoc, ← D.exchange_assoc, j.assoc_assoc,
     D.naturality_last_assoc]
-  simp only [← Category.assoc, cancel_mono]
+  simp only [← comm, ← Category.assoc, cancel_mono]
+
+theorem pentagon_iff [(F₀).Faithful] (W : x.Obj p) (X : x.Obj q) (Y : x.Obj r) (Z : x.Obj s) :
+    x.right (x.α W X Y) Z ≫ x.α W (x.tensor X Y) Z ≫ x.left W (x.α X Y Z) =
+      x.α (x.tensor W X) Y Z ≫ x.α W X (x.tensor Y Z) ↔
+    D.right (D.α ((j.F p).obj W) ((j.F q).obj X) ((j.F r).obj Y)) ((j.F s).obj Z) ≫
+        D.α ((j.F p).obj W) (D.tensor ((j.F q).obj X) ((j.F r).obj Y)) ((j.F s).obj Z) ≫
+        D.left ((j.F p).obj W) (D.α ((j.F q).obj X) ((j.F r).obj Y) ((j.F s).obj Z)) =
+      D.α (D.tensor ((j.F p).obj W) ((j.F q).obj X)) ((j.F r).obj Y) ((j.F s).obj Z) ≫
+        D.α ((j.F p).obj W) ((j.F q).obj X) (D.tensor ((j.F r).obj Y) ((j.F s).obj Z)) := by
+  simpa only [Category.comp_id] using
+    j.pentagon_iff_central W X Y Z (fun X => 𝟙 X) (fun X => 𝟙 X)
+      (fun X => (F₀).map_id X) (by intros; simp only [Category.id_comp, Category.comp_id])
 
 end Comparison
 end CatLib.TensorChain

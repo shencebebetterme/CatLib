@@ -115,6 +115,15 @@ theorem exists_torsor (nd : IsMugerNondegenerate C) (h : Nonempty (LiftedExtensi
   obtain ⟨M,_⟩ := Presentation.exists_of_lift nd h.some
   exact ⟨M.torsor,M.vadd_iff⟩
 
+/-- Twisting by cocycles characterizes the action even as a torsor
+structure on the fixed quotient. -/
+theorem existsUnique_torsor (nd : IsMugerNondegenerate C) (h : Nonempty (LiftedExtension D)) :
+    ∃! T : AddTorsor H³ (LiftedExtension.Classes D), ∀ (ξ : H³) (E F : LiftedExtension D),
+      T.vadd ξ E.classOf = F.classOf ↔ IsTwist ξ E F := by
+  obtain ⟨T,t⟩ := exists_torsor nd h
+  exact ⟨T,t,fun _ s => addTorsor_ext_of_quotient fun ξ E F =>
+    (s ξ E F).trans (t ξ E F).symm⟩
+
 end LiftedExtension
 
 /-- The fixed-action torsor under the fourth obstruction criterion. -/

@@ -64,6 +64,15 @@ include nc nd in
 example : Function.Bijective (centerPairMap (k := k) hc hd) :=
   (centerPairEquiv hc hd nc nd).bijective
 
+include nc nd in
+example (P : ClosedCenterPair k C D) :
+    ∃ M : NonzeroRepresentative k C D, (closedPair hc hd M).classOf = P.classOf ∧
+      ∀ N : NonzeroRepresentative k C D, (closedPair hc hd N).classOf = P.classOf →
+        Nonempty (BimoduleCategoryEquivalence C D N.val.carrier M.val.carrier) :=
+  ((classifiedBy_centerPair hc hd nc nd).exists_unique_iff P.classOf).mp trivial
+
+#print axioms CatLib.FiniteSemisimpleBimoduleCategory.classifiedBy_centerPair
+
 end
 
 #print axioms CatLib.FiniteSemisimpleBimoduleCategory.centerPairEquiv

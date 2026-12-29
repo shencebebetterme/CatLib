@@ -3,7 +3,7 @@ Copyright (c) 2026 Ce Shen.
 Authors: Ce Shen
 Created: 2026-12-11 00:54:13 +08:00
 -/
-import CatLib.CategoryTheory.Semisimple.IdempotentFunctor
+import CatLib.CategoryTheory.Semisimple.SchurComparison
 
 /-! # A client of the semisimple envelope
 
@@ -50,6 +50,13 @@ example [Finite I] : letI := (generators k I).abelian
     IsSplit k (Mat_ (lines k I).FullSubcategory) ∧
     ∀ M : Mat_ (lines k I).FullSubcategory, IsFiniteSemisimple M :=
   ⟨(generators k I).finiteAbelian, (generators k I).split, (generators k I).semisimple⟩
+
+-- The classification also applies before the matrix envelope.
+example (M : (lines k I).FullSubcategory) [Simple M] :
+    ∃! i, Nonempty ((generators k I).obj i ≅ M) :=
+  (generators k I).existsUnique_iso_simple M
+
+#print axioms SchurGenerators.classifiedBy_label
 
 -- Endofunctors of the homogeneous lines are tested before adding sums.
 example (F : (lines k I).FullSubcategory ⥤ (lines k I).FullSubcategory)

@@ -18,23 +18,11 @@ All larger orders vanish.
 @[expose] public section
 noncomputable section
 namespace CatLib.VerlindeTwo
+open CatLib.QuantumSL2
 open Weight QuantumGroup Matrix
 set_option backward.isDefEq.respectTransparency false
 
 variable {k : Type} [Field k]
-
-/-- Intertwining a generator implies intertwining its normalized powers. -/
-theorem normalizedPower_intertwines (u : kˣ)
-    {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
-    {A : Matrix I I k} {B : Matrix J J k} {T : Matrix I J k}
-    (h : A * T = T * B) (n : ℕ) :
-    normalizedPower u A n * T = T * normalizedPower u B n := by
-  have e : A ^ n * T = T * B ^ n := by
-    induction n with
-    | zero => simp
-    | succ n ih =>
-      rw [pow_succ,pow_succ,Matrix.mul_assoc,h,← Matrix.mul_assoc,ih,Matrix.mul_assoc]
-  rw [normalizedPower,normalizedPower,Matrix.smul_mul,Matrix.mul_smul,e]
 
 variable [CharZero k] {q : k} (hq : IsPrimitiveRoot q 8)
 
@@ -78,24 +66,26 @@ theorem proj_mul_fourth : proj q a b c * pairDividedPower hq a b d 4 = 0 := by
   have := basisWeight_bounds c i
   omega
 
+private theorem channel_dividedPower (n : ℕ) :
+    pairDividedPower hq a b d n * inc q a b c = inc q a b c * dividedPower hq c d n ∧
+    proj q a b c * pairDividedPower hq a b d n = dividedPower hq c d n * proj q a b c := by
+  rcases lt_trichotomy n 4 with hn | rfl | hn
+  · rw [pairDividedPower_of_lt hq a b d hn, dividedPower]
+    exact ⟨normalizedPower_intertwines _ (inc_intertwines hq a b c d.gen) _,
+      (normalizedPower_intertwines _ (proj_intertwines hq a b c d.gen).symm _).symm⟩
+  · rw [fourth_mul_inc, proj_mul_fourth, dividedPower_eq_zero hq c d (by decide),
+      Matrix.mul_zero, Matrix.zero_mul]
+    exact ⟨rfl, rfl⟩
+  · simp [pairDividedPower_eq_zero hq a b d hn, dividedPower_eq_zero hq c d (by omega : 3 ≤ n)]
+
 /-- The level-two channel inclusions intertwine every divided power. -/
 theorem inc_dividedPower (n : ℕ) :
-    pairDividedPower hq a b d n * inc q a b c = inc q a b c * dividedPower hq c d n := by
-  rcases lt_trichotomy n 4 with hn | rfl | hn
-  · rw [pairDividedPower_of_lt hq a b d hn,dividedPower]
-    exact normalizedPower_intertwines _ (inc_intertwines hq a b c d.gen) _
-  · rw [fourth_mul_inc,dividedPower_eq_zero hq c d (by decide),Matrix.mul_zero]
-  · rw [pairDividedPower_eq_zero hq a b d hn,dividedPower_eq_zero hq c d (by omega),
-      Matrix.zero_mul,Matrix.mul_zero]
+    pairDividedPower hq a b d n * inc q a b c = inc q a b c * dividedPower hq c d n :=
+  (channel_dividedPower hq a b c d n).1
 
 /-- The level-two channel projections intertwine every divided power. -/
 theorem proj_dividedPower (n : ℕ) :
-    proj q a b c * pairDividedPower hq a b d n = dividedPower hq c d n * proj q a b c := by
-  rcases lt_trichotomy n 4 with hn | rfl | hn
-  · rw [pairDividedPower_of_lt hq a b d hn,dividedPower]
-    exact (normalizedPower_intertwines _ (proj_intertwines hq a b c d.gen).symm _).symm
-  · rw [proj_mul_fourth,dividedPower_eq_zero hq c d (by decide),Matrix.zero_mul]
-  · rw [pairDividedPower_eq_zero hq a b d hn,dividedPower_eq_zero hq c d (by omega),
-      Matrix.zero_mul,Matrix.mul_zero]
+    proj q a b c * pairDividedPower hq a b d n = dividedPower hq c d n * proj q a b c :=
+  (channel_dividedPower hq a b c d n).2
 
 end CatLib.VerlindeTwo

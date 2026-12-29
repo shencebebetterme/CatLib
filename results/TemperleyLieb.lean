@@ -5,10 +5,6 @@ Created: 2026-12-27 15:03:02 +08:00
 -/
 module
 
-public import CatLib.TemperleyLieb.Annular.Classification.TwoLt
-public import CatLib.TemperleyLieb.Annular.Classification.RootOfUnity
-public import CatLib.TemperleyLieb.Annular.CellModule.Surjection
-
 public import CatLib.TemperleyLieb
 
 /-! # Temperley–Lieb algebras and categories
@@ -30,8 +26,51 @@ open CatLib.TemperleyLieb
 
 -- The fusion coefficients at a fixed level
 #check CatLib.TemperleyLieb.su2_level_k_fusion_rules
+#check CatLib.SchurGenerators.simpleClassEquiv
+#check CatLib.SchurGenerators.existsUnique_iso_simple
+#check CatLib.SchurGenerators.classifiedBy_label
 
 -- Irreducible annular representations and cell modules
 #check CatLib.AnnularTL.irreducible_classification_of_two_lt
 #check CatLib.AnnularTL.irreducible_classification_by_positive_forms
 #check CatLib.AnnularTL.exists_cellModule_surjection
+
+-- The Jones–Wenzl label a goes to the Weyl module of highest weight a.
+-- Finite direct sums give an idempotent-complete category. The linear
+-- equivalences have unit and natural binary comparisons at positive level.
+#check exists_tilting_realization
+#check tiltingFullyFaithful
+#check tiltingIso
+#check tiltingUnitIso
+#check tiltingTensorIso
+#check completion_idempotentComplete
+#check tiltingEquivalence
+#check tiltingEquivalenceUnit
+#check tiltingEquivalenceTensor
+#check su2Equivalence
+#check su2EquivalenceUnit
+#check su2EquivalenceTensor
+
+-- With loop value +2 cos(π/(ℓ+2)) no linear strong monoidal functor
+-- can send a strand to the standard module at the principal parameter,
+-- or to the spin-half line. This obstruction applies after completion too.
+#check not_monoidal_of_strand
+#check not_monoidal_of_spinHalf
+#check tiltingEquivalence_not_monoidal
+#check su2Equivalence_not_monoidal
+
+-- The original level-two functor and its comparison with the graded model.
+#check exists_verlindeTwo_realization
+#check reducedTwoComparison
+#check verlindeTwoTensorIso
+
+-- The completion is fusion. The loop criterion is also sufficient.
+-- At the negative of the principal parameter the two tensor functors
+-- have compatible strong monoidal structures.
+#check completionFusionCategory
+#check completion_monoidal_iff
+#check tiltingEquivalence_monoidal_iff
+#check tiltingFunctor_monoidal_iff
+#check tiltingEquivalence_monoidal_iff_parameter
+#check tiltingFunctor_monoidal_iff_parameter
+#check tilting_neg_principal

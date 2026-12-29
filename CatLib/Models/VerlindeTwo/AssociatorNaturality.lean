@@ -6,14 +6,16 @@ Created: 2026-12-12 20:38:33 +08:00
 module
 
 public import CatLib.Models.VerlindeTwo.Bracketings
-public import CatLib.Models.VerlindeTwo.TensorNaturality
+public import CatLib.HopfAlgebra.Quantum.SL2.TensorNaturality
 
 /-! # Testing associator compatibility on the three generators -/
 
 @[expose] public section
 noncomputable section
 namespace CatLib.VerlindeTwo.Summand
-open CategoryTheory Limits MonoidalCategory
+open QuantumSL2.Generators.Summand (tensorObj tensorMap tensorAssoc tensorAssoc_naturality)
+open CategoryTheory Limits
+open MonoidalCategory hiding tensorObj
 set_option maxHeartbeats 1200000
 
 variable {k : Type} [Field k] [CharZero k] {q : k} (hq : IsPrimitiveRoot q 8)
@@ -53,7 +55,7 @@ theorem quantumPath_natural (f : X ⟶ X') (g : Y ⟶ Y') (h : Z ⟶ Z') :
   rw [tensorHom_comp_whiskerRight_assoc, tensorModules_naturality,
     ← whiskerRight_comp_tensorHom_assoc, ← Category.assoc (_ ⊗ₘ _),
     tensorModules_naturality, Category.assoc, ← (P).map_comp, tensorAssoc_naturality]
-  simp [Category.assoc]
+  simp only [Category.assoc, Functor.map_comp]
 
 theorem gradedPath_natural (f : X ⟶ X') (g : Y ⟶ Y') (h : Z ⟶ Z') :
     (((P).map f ⊗ₘ (P).map g) ⊗ₘ (P).map h) ≫ gradedPath hq X' Y' Z' =
@@ -61,7 +63,7 @@ theorem gradedPath_natural (f : X ⟶ X') (g : Y ⟶ Y') (h : Z ⟶ Z') :
   unfold gradedPath
   rw [associator_naturality_assoc, tensorHom_comp_whiskerLeft_assoc, tensorModules_naturality,
     ← whiskerLeft_comp_tensorHom_assoc, tensorModules_naturality]
-  simp [Category.assoc]
+  simp only [Category.assoc]
 
 private theorem third_slot
     (a b : Weight) (Z : Summand hq)

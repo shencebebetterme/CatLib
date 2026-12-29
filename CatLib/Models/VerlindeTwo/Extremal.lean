@@ -18,6 +18,7 @@ matrix entry on the tensor product of two vectors is exactly 1.
 @[expose] public section
 noncomputable section
 namespace CatLib.VerlindeTwo
+open CatLib.QuantumSL2
 open Weight QuantumGroup QuantumSL2Generator Matrix
 open scoped Kronecker
 set_option backward.isDefEq.respectTransparency false
@@ -42,7 +43,7 @@ theorem action_sq :
     simp [sq, mul_apply, BasisIndex, highest, Fin.sum_univ_succ,
       action, RootOperator.gen, squareUnit]
 
-def RootOperator.cartan : RootOperator → QuantumSL2Generator
+def _root_.CatLib.QuantumSL2.RootOperator.cartan : RootOperator → QuantumSL2Generator
   | .raise => K
   | .lower => Kinv
 
@@ -76,7 +77,6 @@ theorem fourth_middle :
         mul_zero,smul_zero]
   · simp
 
-variable [CharZero k]
 
 theorem dividedPower_two : dividedPower hq a d 2 = squareUnit k a d := by
   rw [dividedPower,normalizedPower,action_sq hq,inv_smul_smul₀ (factorial_ne_zero hq (by decide))]

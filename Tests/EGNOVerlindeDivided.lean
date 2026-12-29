@@ -5,6 +5,7 @@ Created: 2026-12-12 19:59:27 +08:00
 -/
 import CatLib.Models.VerlindeTwo.DividedIntertwining
 
+open CatLib.QuantumSL2
 open CatLib QuantumGroup VerlindeTwo VerlindeTwo.Weight
 
 variable {k : Type} [Field k] [CharZero k] {q : k} (hq : IsPrimitiveRoot q 8)

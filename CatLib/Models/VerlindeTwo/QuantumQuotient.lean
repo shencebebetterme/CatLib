@@ -5,7 +5,7 @@ Created: 2026-12-12 20:44:51 +08:00
 -/
 module
 
-public import CatLib.Models.VerlindeTwo.SourceMonoidal
+public import CatLib.HopfAlgebra.Quantum.SL2.SourceMonoidal
 public import CatLib.Models.VerlindeTwo.ProjectionAssociativity
 public import CatLib.Models.VerlindeTwo.ProjectionUnit
 public import CatLib.FusionCategory.Equivalence

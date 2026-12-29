@@ -5,15 +5,16 @@ Created: 2026-12-27 18:23:44 +08:00
 -/
 module
 
-public import CatLib.TemperleyLieb.SlTwoRealization
+public import CatLib.TemperleyLieb.Juxtaposition
 public import CatLib.Models.GradedVec.Reindex
-public import CatLib.Models.VerlindeTwo.QuantumQuotient
-public import CatLib.Models.VerlindeTwo.ThreePoint
+public import CatLib.Models.VerlindeTwo.TiltingMonoidal
 
 /-! # Temperley–Lieb summands in the level-two quantum trace quotient
 
 The three Jones–Wenzl lines correspond to the images of the vacuum, spin
-and vector modules. The tensor comparison is an isomorphism on objects.
+and vector modules. The comparison factors through the fundamental tilting
+quotient at level two. Its composition with the recoupling functor agrees
+naturally with regrading by highest weight.
 -/
 
 @[expose] public section
@@ -63,51 +64,65 @@ def reducedTwo_line (a : SlTwo.Weight 2) :
   intro i
   exact (GradedVec.line_finrank ℂ a (labelTwo.symm i)).trans (by simp only [Equiv.eq_symm_apply])
 
-def reducedTwo_pair (a b : SlTwo.Weight 2) :
-    (reducedTwo hq).obj ((Q).obj (karoubiTensor (P a.val) (P b.val))) ≅
-      (quantumRecoupling hq).simpleLine (labelTwo a) ⊗
-      (quantumRecoupling hq).simpleLine (labelTwo b) := by
-  apply GradedVec.isoOfFiberFinrankEq
-  intro i
-  let T := (quantumRecoupling hq).simpleLine (labelTwo a) ⊗
-    (quantumRecoupling hq).simpleLine (labelTwo b)
-  refine (tensor_finrank 2 (by decide) a b (labelTwo.symm i)).trans ?_
-  rw [fusionTwo, Equiv.apply_symm_apply]
-  exact ((FusionMultiplicity.homFromLine i T).finrank_eq.symm.trans
-    (((TambaraYamagami.rules (ZMod 2)).line_multiplicity (k := ℂ) _ _ _).trans
-      (TambaraYamagami.slots_card _ _ _))).symm
+local notation "h₂" => levelTwoRoot hq
+local notation "E" => tiltingQuotientEquivalence hq
+local notation "R" => Summand.comparison hq
+local instance : TensorStable (QuantumSL2.Tilting.qtrace (parameter hq)).relation :=
+  QuantumSL2.Weyl.tensorStable h₂
 
-theorem reducedTwo_tensor (U V : Idempotents.Karoubi (TLCat ℂ δ)) :
-    let F := reducedTwo hq
-    Nonempty (F.obj ((Q).obj (karoubiTensor U V)) ≅
-      F.obj ((Q).obj U) ⊗ F.obj ((Q).obj V)) := by
-  refine tensorComparison 2 (reducedTwo hq) tensorLeft tensorRight
-    (fun _ _ => rfl) (fun a b => ?_) U V
-  exact ⟨reducedTwo_pair hq a b ≪≫ ((reducedTwo_line hq a).symm ⊗ᵢ (reducedTwo_line hq b).symm)⟩
-
-/-- Realization in the quantum trace quotient at a primitive eighth root. -/
+/-- Specialize the general Jones–Wenzl realization and change the generating
+family from the fundamental module to all three alcove modules. -/
 abbrev verlindeTwoFunctor : C ⥤ Summand.Quotient hq :=
-  reducedTwo hq ⋙ (Summand.comparison hq).inverse
+  tiltingFunctor h₂ ⋙ (E).inverse
 
 def verlindeTwoFullyFaithful : (verlindeTwoFunctor hq).FullyFaithful :=
-  ((slTwoFullyFaithful 2).comp
-    (GradedVec.reindex labelTwo.symm).fullyFaithfulFunctor).comp
-      (Summand.comparison hq).fullyFaithfulInverse
+  (tiltingFullyFaithful h₂).comp (E).fullyFaithfulInverse
 
-/-- Each Jones–Wenzl generator goes to the module of the same highest weight. -/
 def verlindeTwoGenerator (a : Weight) :
-    (verlindeTwoFunctor hq).obj ((Q).obj (P (highest a))) ≅ Summand.V hq a := by
-  let e := reducedTwo_line hq (highestEquiv a)
-  rw [labelTwo, Equiv.trans_apply, Equiv.symm_apply_apply] at e
-  exact (Summand.comparison hq).inverse.mapIso (e ≪≫ (Summand.coordinates hq a).symm) ≪≫
-    (Summand.comparison hq).unitIso.symm.app _
+    (verlindeTwoFunctor hq).obj ((Q).obj (P (highest a))) ≅ Summand.V hq a :=
+  (E).inverse.mapIso (tiltingIso h₂ (highestEquiv a) ≪≫ (tiltingSimpleIso hq a).symm) ≪≫
+    (E).unitIso.symm.app _
+
+def verlindeTwoUnitIso : 𝟙_ (Summand.Quotient hq) ≅ (verlindeTwoFunctor hq).obj (𝟙_ (C)) :=
+  Functor.Monoidal.εIso (E).inverse ≪≫ (E).inverse.mapIso (tiltingUnitIso h₂)
+
+def verlindeTwoTensorIso :
+    curriedTensorPre (verlindeTwoFunctor hq) ≅ curriedTensorPost (verlindeTwoFunctor hq) :=
+  (jwGenerators 2).tensorComparison (verlindeTwoFunctor hq) fun a b =>
+    Functor.Monoidal.μIso (E).inverse _ _ ≪≫
+      (E).inverse.mapIso (((tiltingTensorIso h₂ (by decide)).app _).app _)
 
 theorem verlindeTwoTensor (U V : Idempotents.Karoubi (TLCat ℂ δ)) :
     let F := verlindeTwoFunctor hq
     Nonempty (F.obj ((Q).obj (karoubiTensor U V)) ≅
       F.obj ((Q).obj U) ⊗ F.obj ((Q).obj V)) :=
-  ⟨(Summand.comparison hq).inverse.mapIso (reducedTwo_tensor hq U V).some ≪≫
-    (Functor.Monoidal.μIso (Summand.comparison hq).inverse _ _).symm⟩
+  ⟨(((verlindeTwoTensorIso hq).app ((Q).obj U)).app ((Q).obj V)).symm⟩
+
+/-- The original regrading and realization through the tilting quotient
+coincide on every object and morphism up to natural isomorphism. -/
+def reducedTwoComparison : reducedTwo hq ≅ verlindeTwoFunctor hq ⋙ (R).functor := by
+  refine (jwGenerators 2).extendIso _ _ fun i => ?_
+  let a := highestEquiv.symm i
+  rw [show i = highestEquiv a from (highestEquiv.apply_symm_apply i).symm]
+  have e := reducedTwo_line hq (highestEquiv a)
+  rw [labelTwo, Equiv.trans_apply, Equiv.symm_apply_apply] at e
+  exact e ≪≫ (Summand.coordinates hq a).symm ≪≫
+    (R).functor.mapIso (verlindeTwoGenerator hq a).symm
+
+theorem reducedTwo_tensor (U V : Idempotents.Karoubi (TLCat ℂ δ)) :
+    let F := reducedTwo hq
+    Nonempty (F.obj ((Q).obj (karoubiTensor U V)) ≅
+      F.obj ((Q).obj U) ⊗ F.obj ((Q).obj V)) :=
+  let e := reducedTwoComparison hq
+  ⟨e.app _ ≪≫ (R).functor.mapIso (verlindeTwoTensor hq U V).some ≪≫
+    (Functor.Monoidal.μIso (R).functor _ _).symm ≪≫ (e.symm.app _ ⊗ᵢ e.symm.app _)⟩
+
+def reducedTwo_pair (a b : SlTwo.Weight 2) :
+    (reducedTwo hq).obj ((Q).obj (karoubiTensor (P a.val) (P b.val))) ≅
+      (quantumRecoupling hq).simpleLine (labelTwo a) ⊗
+      (quantumRecoupling hq).simpleLine (labelTwo b) :=
+  (reducedTwo_tensor hq (P a.val) (P b.val)).some ≪≫
+    (reducedTwo_line hq a ⊗ᵢ reducedTwo_line hq b)
 
 /-- The quantum trace quotient comparison in terms of actual modules. -/
 theorem exists_verlindeTwo_realization :

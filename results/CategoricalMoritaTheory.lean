@@ -529,6 +529,7 @@ two computation rules apply directly to representatives. -/
 #check FiniteSemisimpleBimoduleCategory.centerPairMap_injective
 #check FiniteSemisimpleBimoduleCategory.centerPairMap_surjective
 #check FiniteSemisimpleBimoduleCategory.centerPairEquiv
+#check FiniteSemisimpleBimoduleCategory.classifiedBy_centerPair
 #check FiniteSemisimpleBimoduleCategory.centerPairEquiv_nonzeroClass
 #check FiniteSemisimpleBimoduleCategory.centerPairEquiv_symm_classOf_iff
 

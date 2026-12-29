@@ -8,7 +8,6 @@ module
 public import CatLib.FusionCategory.Frobenius.ActionTower
 public import CatLib.TensorCategory.Module.InternalHomModuleFunctor
 public import CatLib.FusionCategory.FusionChannels.GeneratorExtension
-public import CatLib.CategoryTheory.Semisimple.AdjunctionCongruence
 
 /-! # Extending naturality from powers to all acting objects
 
@@ -24,34 +23,6 @@ open CategoryTheory MonoidalCategory MonoidalLeftAction Category
 open scoped MonoidalLeftAction Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1400000
-
-section
-variable {k : Type*} [Field k]
-    {C D : Type*} [Category* C] [Abelian C] [Linear k C]
-    [Category* D] [Abelian D] [Linear k D]
-    {I : Type*} (V : I → C) (cover : ∀ i : SimpleClass C, ∃ n, Nonempty (Retract i.rep (V n)))
-
-include cover in
-theorem Semisimple.extend_family (split : IsSplit k C) (ss : ∀ x : C, IsFiniteSemisimple x)
-    (F G : C ⥤ D) [F.Additive] [G.Additive] [F.Linear k] [G.Linear k]
-    (a : ∀ n, F.obj (V n) ≅ G.obj (V n))
-    (h : ∀ n m (f : V n ⟶ V m), F.map f ≫ (a m).hom = (a n).hom ≫ G.map f) :
-    ∃ t : F ≅ G, ∀ n, t.hom.app (V n) = (a n).hom := by
-  have simple (i : SimpleClass C) : ∃ v : F.obj i.rep ≅ G.obj i.rep,
-      ∀ m (f : i.rep ⟶ V m), F.map f ≫ (a m).hom = v.hom ≫ G.map f := by
-    obtain ⟨n,⟨r⟩⟩ := cover i
-    obtain ⟨v,hv⟩ := TensorLink.restrictIso F G (a n) (h n n) r
-    refine ⟨v,fun m f => ?_⟩
-    have q := F.map r.i ≫= h n m (r.r ≫ f)
-    rwa [← assoc,← F.map_comp,r.retract_assoc,← assoc,hv,assoc,← G.map_comp,r.retract_assoc] at q
-  choose v hv using simple
-  obtain ⟨t,ht⟩ := iso_from_simples split ss F G v
-  refine ⟨t,fun n => ?_⟩
-  apply map_ext_simple F (ss _)
-  intro i f
-  rw [t.hom.naturality,ht,hv]
-
-end
 
 namespace ActionLink
 variable {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
@@ -103,12 +74,8 @@ omit [CharZero k] [IsAlgClosed k] in
 theorem test {D : Type*} [Category* D] [Abelian D]
     (cover : ∀ i : SimpleClass C, ∃ n, Nonempty (Retract i.rep (level X n)))
     (H : C ⥤ D) [H.Additive] {Y : C} {Z : D} {f g : H.obj Y ⟶ Z}
-    (h : ∀ n (a : level X n ⟶ Y), H.map a ≫ f = H.map a ≫ g) : f = g := by
-  apply Semisimple.map_ext_simple H (IsMultifusionCategory.semisimple (k:=k) _)
-  intro i a
-  obtain ⟨n,⟨r⟩⟩ := cover i
-  have eq := H.map r.i ≫= h n (r.r ≫ a)
-  rwa [← assoc,← assoc,← H.map_comp,r.retract_assoc] at eq
+    (h : ∀ n (a : level X n ⟶ Y), H.map a ≫ f = H.map a ≫ g) : f = g :=
+  TensorLink.test_family (level X) cover H h
 
 omit [CharZero k] [IsAlgClosed k] in
 theorem tensor_test {D : Type*} [Category* D] [Abelian D]

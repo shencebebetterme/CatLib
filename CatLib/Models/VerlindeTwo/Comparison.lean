@@ -5,7 +5,7 @@ Created: 2026-12-12 20:22:04 +08:00
 -/
 module
 
-public import CatLib.Models.VerlindeTwo.Sums
+public import CatLib.Models.VerlindeTwo.Blocks
 public import Mathlib.CategoryTheory.Monoidal.Transport
 
 /-! # Tensor coordinates on the level-two trace quotient
@@ -28,27 +28,8 @@ variable {k : Type} [Field k] [CharZero k] {q : k} (hq : IsPrimitiveRoot q 8)
 local notation "D" => generators hq
 local notation "M" => SchurGenerators.multiplicities (generators hq)
 
-/-- The multiplicity functor realizes every finite graded space. -/
-theorem essentiallySurjective : (M).EssSurj where
-  mem_essImage X := by
-    let := Fintype.ofFinite (GradedVec.BasisIndex k X)
-    let e := (Fintype.equivFin (GradedVec.BasisIndex k X)).symm
-    let a := fun i => weight (e i).1
-    let F := project hq ⋙ (M)
-    let b := SumBasis.bicone a hq
-    let t := isBilimitOfPreserves F (SumBasis.isBilimit a hq)
-    let u := IsLimit.conePointUniqueUpToIso t.isLimit
-      (biproduct.isLimit (fun i => F.obj (alcove hq (a i))))
-    exact ⟨(project hq).obj b.pt, ⟨u ≪≫ biproduct.mapIso
-      (fun i => (D).generatorIso (e i).1) ≪≫ (GradedVec.homogeneousBasisIso k X e).symm⟩⟩
-
-/-- The comparison is fully faithful on the quotient itself. -/
-def comparison : Quotient hq ≌ Reduced hq := by
-  letI := (D).fullyFaithful.full
-  letI := (D).fullyFaithful.faithful
-  letI := essentiallySurjective hq
-  letI : (M).IsEquivalence := {}
-  exact (M).asEquivalence
+/-- The multiplicity functor realizes all finite graded spaces. -/
+def comparison : Quotient hq ≌ Reduced hq := (D).comparison
 
 instance : (comparison hq).functor.Additive :=
   inferInstanceAs (M).Additive

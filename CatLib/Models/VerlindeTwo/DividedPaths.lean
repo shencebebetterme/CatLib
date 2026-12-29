@@ -5,7 +5,7 @@ Created: 2026-12-12 20:04:06 +08:00
 -/
 module
 
-public import CatLib.Models.VerlindeTwo.DividedAssociativity
+public import CatLib.HopfAlgebra.Quantum.SL2.DividedAssociativity
 public import CatLib.Models.VerlindeTwo.DividedChannels
 public import CatLib.Models.VerlindeTwo.Paths
 
@@ -14,6 +14,7 @@ public import CatLib.Models.VerlindeTwo.Paths
 @[expose] public section
 noncomputable section
 namespace CatLib.VerlindeTwo
+open CatLib.QuantumSL2
 set_option backward.isDefEq.respectTransparency false
 
 variable {k : Type} [Field k] [CharZero k] {q : k} (hq : IsPrimitiveRoot q 8)

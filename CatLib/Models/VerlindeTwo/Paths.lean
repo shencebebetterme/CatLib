@@ -14,6 +14,7 @@ public import CatLib.Models.VerlindeTwo.Overlap
 @[expose] public section
 noncomputable section
 namespace CatLib.VerlindeTwo
+open CatLib.QuantumSL2
 open Matrix QuantumSL2Generator
 open scoped Kronecker
 set_option backward.isDefEq.respectTransparency false

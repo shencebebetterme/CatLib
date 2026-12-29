@@ -38,6 +38,13 @@ include hq hD
 example : {x : I → ℤ // 0 ≤ x} ≃ SimpleClass (FiniteTypeOne D) :=
   simpleClassEquiv hq hD two_ne_zero
 
+example (x : I → ℤ) :
+    0 ≤ x ↔ ∃ X : ObjectProperty.FullSubcategory (Simple : ObjectProperty (FiniteTypeOne D)),
+      (letI := X.property; highestWeight hq hD two_ne_zero X.obj) = x :=
+  (classifiedBy_highestWeight hq hD two_ne_zero).exists_iff x
+
+#print axioms CatLib.QuantumGroup.FiniteTypeOne.classifiedBy_highestWeight
+
 example (X Y : FiniteTypeOne D) : of X = of Y ↔ Nonempty (X ≅ Y) := by
   rw [← formalCharacter_eq_iff hq hD two_ne_zero, ← characterRingHom_of, ← characterRingHom_of,
     (characterRingHom_injective hq hD two_ne_zero).eq_iff]

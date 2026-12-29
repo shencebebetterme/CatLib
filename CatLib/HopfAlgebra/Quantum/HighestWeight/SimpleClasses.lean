@@ -5,6 +5,8 @@ Created: 2026-12-29 12:07:55 +08:00
 -/
 module
 
+public import CatLib.Classification.InvariantEquivalence
+public import CatLib.CategoryTheory.Semisimple.SimpleClasses
 public import CatLib.HopfAlgebra.Quantum.HighestWeight.RepresentationRing
 public import CatLib.CategoryTheory.Semisimple.HomMultiplicity
 
@@ -117,13 +119,21 @@ theorem exists_highestObject_iso (X : FiniteTypeOne D) [Simple X] :
 
 /-- The categorical simple classes are parametrised by dominant integral weights. -/
 def simpleClassEquiv : {x : I → ℤ // 0 ≤ x} ≃ SimpleClass (FiniteTypeOne D) :=
-  Equiv.ofBijective (fun x => SimpleClass.of (highestObject hq hD x)) (by
-    constructor
-    · intro x y h
-      exact (highestObject_iso_iff hq hD).mp (SimpleClass.of_eq_iff.mp h)
-    · intro i
-      obtain ⟨x, e⟩ := exists_highestObject_iso hq hD h₂ i.rep
-      exact ⟨x, (SimpleClass.of_eq_iff.mpr e).trans (SimpleClass.of_rep i)⟩)
+  SimpleClass.equivOfRepresentatives (highestObject hq hD) (fun _ => inferInstance)
+    (fun _ _ => (highestObject_iso_iff hq hD).mp) fun X _ => by
+      obtain ⟨x,⟨i⟩⟩ := exists_highestObject_iso hq hD h₂ X
+      exact ⟨x,⟨i.symm⟩⟩
+
+/-- Recover the dominant weight of a simple object by the class equivalence. -/
+def highestWeight (S : FiniteTypeOne D) [Simple S] : I → ℤ :=
+  ((simpleClassEquiv hq hD h₂).symm (SimpleClass.of S)).val
+
+/-- On simple objects the highest weight is a complete invariant. Its image
+is the set of dominant integral weights. -/
+theorem classifiedBy_highestWeight :
+    ClassifiedBy (isIsomorphicSetoid (ObjectProperty.FullSubcategory (Simple : ObjectProperty (FiniteTypeOne D))))
+      (fun S => letI := S.property; highestWeight hq hD h₂ S.obj) (fun x => 0 ≤ x) :=
+  ClassifiedBy.ofEquiv (simpleClassEquiv hq hD h₂).symm (fun _ => rfl)
 
 @[simp] theorem simpleClassEquiv_apply (x : {m : I → ℤ // 0 ≤ m}) :
     simpleClassEquiv hq hD h₂ x = SimpleClass.of (highestObject hq hD x) := rfl

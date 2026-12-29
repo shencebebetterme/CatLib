@@ -60,9 +60,6 @@ theorem map_embed :
   rw [FusionMultiplicity.Rules.Recoupling.vertex, FusionMultiplicity.Rules.vertex_eq_zero _ _ _ _ _ z]
   simp [embed, channelInc_zero hq a b c h, mapVertex]
 
-def weights : Weight ≃ TambaraYamagami.Label (ZMod 2) :=
-  ⟨label, weight, weight_label, label_weight⟩
-
 /-- Expansion of the transported associator in the quantum inclusions. -/
 theorem embed_assoc :
     embed hq u c d ≫ embed hq a b u ▷ V hq c ≫ (α_ (V hq a) (V hq b) (V hq c)).hom =

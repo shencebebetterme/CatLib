@@ -63,6 +63,15 @@ theorem bijective_algebraMap_end_map_iff (k : Type*) [Field k]
   rw [e]
   exact b.of_comp_iff' _
 
+/-- Identify the representative of the inverse image of a simple class
+using a specified isomorphism in the target of an equivalence. -/
+def SimpleClass.inverseRepIso {A B : Type*} [Category* A] [Category* B]
+    [HasZeroMorphisms A] [HasZeroMorphisms B] (E : A ≌ B)
+    {X : A} {Y : B} [Simple Y] (e : E.functor.obj X ≅ Y) :
+    ((SimpleClass.equivOfEquivalence E).symm (SimpleClass.of Y)).rep ≅ X :=
+  SimpleClass.mapRepIso E.inverse (SimpleClass.of Y) ≪≫
+    E.inverse.mapIso (SimpleClass.repOfIso Y ≪≫ e.symm) ≪≫ (E.unitIso.app X).symm
+
 namespace SchurGenerators
 section
 variable {k I H : Type*} [Field k] [Category* H] [Preadditive H] [Linear k H]
@@ -234,6 +243,15 @@ def fullyFaithful : d.multiplicities.FullyFaithful := by
     obtain ⟨f,h,_⟩ := d.existsUnique_postcomp a
     exact ⟨f, by ext i x; exact h i.as x⟩
 
+/-- A homogeneous basis expresses a graded space as a sum of multiplicity
+spaces. The sum is taken in the target, so the source need not have sums. -/
+theorem exists_biproduct_multiplicities (X : GradedVec k I) :
+    ∃ (n : ℕ) (a : Fin n → H), Nonempty ((⨁ fun i => d.multiplicities.obj (a i)) ≅ X) := by
+  let := Fintype.ofFinite (GradedVec.BasisIndex k X)
+  let b := (Fintype.equivFin (GradedVec.BasisIndex k X)).symm
+  exact ⟨_, fun i => d.obj (b i).1, ⟨biproduct.mapIso (fun i => d.generatorIso (b i).1) ≪≫
+    (GradedVec.homogeneousBasisIso k X b).symm⟩⟩
+
 end
 
 variable {k I : Type u} [Field k] {H : Type (u+1)} [Category.{u} H] [Preadditive H] [Linear k H]
@@ -241,13 +259,9 @@ variable {k I : Type u} [Field k] {H : Type (u+1)} [Category.{u} H] [Preadditive
 
 /-- The additive envelope is equivalent to graded vector spaces by
 `(Xₜ)ₜ ↦ (⨁ₜ Hom(Sᵢ,Xₜ))ᵢ`. A homogeneous basis gives essential surjectivity. -/
-def gradedEquivalence : Mat_ H ≌ GradedVec k I := by
-  apply AdditiveEnvelope.equivalenceOfGenerators d.multiplicities d.fullyFaithful
-  intro X
-  let := Fintype.ofFinite (GradedVec.BasisIndex k X)
-  let b := (Fintype.equivFin (GradedVec.BasisIndex k X)).symm
-  exact ⟨_,fun i => d.obj (b i).1,⟨biproduct.mapIso (fun i => d.generatorIso (b i).1) ≪≫
-    (GradedVec.homogeneousBasisIso k X b).symm⟩⟩
+def gradedEquivalence : Mat_ H ≌ GradedVec k I :=
+  AdditiveEnvelope.equivalenceOfGenerators d.multiplicities d.fullyFaithful
+    d.exists_biproduct_multiplicities
 
 instance : d.gradedEquivalence.functor.Additive :=
   inferInstanceAs (Mat_.lift d.multiplicities).Additive
@@ -266,10 +280,7 @@ def simpleEquiv : I ≃ SimpleClass (Mat_ H) :=
 
 /-- The representative chosen by `SimpleClass` at `i` is isomorphic to `[Sᵢ]`. -/
 def repIso (i : I) : (d.simpleEquiv i).rep ≅ (Mat_.embedding H).obj (d.obj i) :=
-  let E := d.gradedEquivalence
-  SimpleClass.mapRepIso E.inverse (GradedVec.simpleClassEquiv k i) ≪≫
-    E.inverse.mapIso (SimpleClass.repOfIso (GradedVec.line k i) ≪≫ (d.gradedEmbeddingIso i).symm) ≪≫
-    (E.unitIso.app _).symm
+  SimpleClass.inverseRepIso d.gradedEquivalence (d.gradedEmbeddingIso i)
 
 /-- Singleton matrices `[Sᵢ]` are simple in the additive envelope. -/
 theorem simple_embedding (i : I) : Simple ((Mat_.embedding H).obj (d.obj i)) :=
@@ -288,10 +299,8 @@ theorem exists_iso_embedding (X : Mat_ H) [Simple X] :
   exact ⟨i, ⟨(d.repIso i).symm ≪≫ eqToIso (congrArg SimpleClass.rep e) ≪≫ SimpleClass.repOfIso X⟩⟩
 
 /-- The abelian structure on `Mat_ H` uses its original matrix addition. -/
-@[instance_reducible] def abelian : Abelian (Mat_ H) := by
-  letI : HasFiniteProducts (Mat_ H) :=
-    ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence d.gradedEquivalence.functor⟩
-  exact abelianOfEquivalence d.gradedEquivalence.functor
+@[instance_reducible] def abelian : Abelian (Mat_ H) :=
+  abelianOfEquivalence d.gradedEquivalence.functor
 
 /-- A finite set of labels gives a finite abelian category. -/
 theorem finiteAbelian [Finite I] : letI := d.abelian; FiniteAbelianCategory k (Mat_ H) := by
@@ -303,23 +312,19 @@ theorem semisimple : letI := d.abelian; ∀ X : Mat_ H, IsFiniteSemisimple X := 
   let := d.abelian
   exact isFiniteSemisimple_of_equivalence d.gradedEquivalence (GradedVec.semisimple k)
 
-/-- Even when `I` is infinite, the envelope has finite lengths and finite-dimensional Hom spaces. -/
-theorem locallyFinite : letI := d.abelian; LocallyFinite k (Mat_ H) := by
-  let := d.abelian
-  let F := d.gradedEquivalence.functor
-  exact {
-    hom_finite := fun X Y => FiniteDimensional.of_injective (F.mapLinearMap k) F.map_injective
-    finite_length := fun X => (d.semisimple X).hasFiniteLength }
-
 /-- Every simple matrix has scalar endomorphisms `End(X) ≃ k`, over the original field. -/
 theorem split : letI := d.abelian; IsSplit k (Mat_ H) := by
   let := d.abelian
   intro X hX
-  let F := d.gradedEquivalence.functor
-  let := simple_obj F X
-  obtain ⟨i,⟨e⟩⟩ := GradedVec.line_iso_simple k (F.obj X)
-  exact (bijective_algebraMap_end_map_iff k F d.gradedEquivalence.fullyFaithfulFunctor X).mp
-    (bijective_algebraMap_end_of_iso e (GradedVec.line_scalars k i))
+  obtain ⟨i,⟨e⟩⟩ := d.exists_iso_embedding X
+  exact bijective_algebraMap_end_of_iso e
+    ((bijective_algebraMap_end_map_iff k (Mat_.embedding H)
+      (Functor.FullyFaithful.ofFullyFaithful _) _).mpr (d.scalars i))
+
+/-- Even when `I` is infinite, the envelope has finite lengths and finite-dimensional Hom spaces. -/
+theorem locallyFinite : letI := d.abelian; LocallyFinite k (Mat_ H) := by
+  let := d.abelian
+  exact LocallyFinite.of_split_semisimple k d.split d.semisimple
 
 end SchurGenerators
 end CatLib

@@ -18,6 +18,13 @@ For SU(2)ₖ, use [`import CatLib.Models.SlTwo`](../CatLib/Models/SlTwo.lean) or
 [`import CatLib.Models`](../CatLib/Models.lean). Both expose `CatLib.SlTwo.SU2 k` and
 `CatLib.SlTwo.SU2.Hilbert k`. General modular theory is available separately through `import CatLib.Modular`.
 
+The [comparison guide](TensorCategoryComparisons.md) lists the hypotheses and parameter conventions
+for the [quantum tilting quotient](../results/SlTwo.lean), [Temperley–Lieb](../results/TemperleyLieb.lean)
+and [ADE classification](../results/ADEModuleGraphs.lean). It also covers
+[generic characters](../results/HopfAndQuantumGroups.lean),
+[closed center pairs](../results/CategoricalMoritaTheory.lean) and
+[extensions with prescribed lift](../results/FusionExtensions.lean).
+
 | Topic | Entry points |
 | --- | --- |
 | Category theory | [Abelian categories](../CatLib/CategoryTheory/Abelian.lean) · [Monoidal categories](../CatLib/CategoryTheory/Monoidal.lean) · [Eilenberg–Watts evaluation](../CatLib/CategoryTheory/Linear/EilenbergWatts/Evaluation.lean) · [Full Eilenberg–Watts equivalence and balanced tensors](../CatLib/CategoryTheory/Linear/EilenbergWatts.lean) |

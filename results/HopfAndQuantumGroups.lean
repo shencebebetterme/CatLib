@@ -327,6 +327,8 @@ the weight lattice.
 -- the weight lattice. It also distinguishes actual objects up to isomorphism.
 #check CatLib.QuantumGroup.FiniteTypeOne.exists_decomposition
 #check CatLib.QuantumGroup.FiniteTypeOne.simpleClassEquiv
+#check CatLib.QuantumGroup.FiniteTypeOne.highestWeight
+#check CatLib.QuantumGroup.FiniteTypeOne.classifiedBy_highestWeight
 #check CatLib.QuantumGroup.FiniteTypeOne.formalCharacter_highestObject
 #check CatLib.QuantumGroup.FiniteTypeOne.highestBasis
 #check CatLib.QuantumGroup.CartanDatum.mem_weylInvariants_iff

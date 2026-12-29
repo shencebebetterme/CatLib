@@ -88,7 +88,7 @@ public import CatLib.Models.VerlindeTwo.QuantumRecoupling
 public import CatLib.Models.VerlindeTwo.DividedIntertwining
 public import CatLib.FusionCategory.Sphericalization.AlgebraicDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicBasis
-public import CatLib.Models.VerlindeTwo.QuantumQuotient
+public import CatLib.Models.VerlindeTwo.TiltingMonoidal
 public import CatLib.FusionCategory.Finiteness.HopfNumberField
 public import CatLib.FusionCategory.Finiteness.TensoratorDescent
 public import CatLib.FusionCategory.Sphericalization.CyclotomicDescent
@@ -1680,6 +1680,9 @@ open CategoryTheory MonoidalCategory
 -- the projection is strong monoidal on arbitrary summands.
 -- This construction uses the tensor-generated model of the tilting
 -- category. It needs no classification of indecomposable tiltings.
+-- At level two the three-generator and fundamental-generator models give
+-- monoidally equivalent trace quotients. The comparison identifies each
+-- alcove summand with the Weyl module of the same highest weight.
 #check FusionGrading.pointed_of_odd_prime_square
 #check FusionGrading.pointed_of_integral_prime_square
 #check FusionGrading.isingEquivalence_of_four_nonpointed
@@ -1716,7 +1719,7 @@ open CategoryTheory MonoidalCategory
 #check VerlindeTwo.recoupling_on_modules
 #check VerlindeTwo.Reduced
 #check VerlindeTwo.prime_square
-#check VerlindeTwo.DividedIntertwines
+#check QuantumSL2.DividedIntertwines
 #check VerlindeTwo.inc_divided
 #check VerlindeTwo.proj_divided
 #check VerlindeTwo.path_divided
@@ -1724,8 +1727,8 @@ open CategoryTheory MonoidalCategory
 #check VerlindeTwo.pair_resolution
 #check VerlindeTwo.Envelope.resolve
 #check VerlindeTwo.Envelope.negligible_iff
-#check VerlindeTwo.Summand.representation_gen
-#check VerlindeTwo.Summand.sourceMonoidal
+#check QuantumSL2.Generators.Summand.representation_gen
+#check QuantumSL2.Generators.Summand.sourceMonoidal
 #check VerlindeTwo.Summand.qtrace
 #check VerlindeTwo.Summand.channelIsBilimit
 #check VerlindeTwo.Summand.generators
@@ -1744,6 +1747,9 @@ open CategoryTheory MonoidalCategory
 #check VerlindeTwo.Summand.fusion
 #check VerlindeTwo.Summand.rank
 #check VerlindeTwo.prime_square_quotient
+#check VerlindeTwo.tiltingQuotientEquivalence
+#check VerlindeTwo.tiltingSimpleIso
+#check VerlindeTwo.quotientComparisonIsMonoidal
 
 -- Corollary 9.14.10 · p. 315. Over an algebraically closed field of
 -- characteristic zero a semisimple Hopf algebra of dimension p² is the group

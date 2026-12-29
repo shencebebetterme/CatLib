@@ -5,6 +5,7 @@ Created: 2026-12-27 14:35:35 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Monoidal.Nerve
 public import CatLib.FusionCategory.Grading.PicardSector
 public import CatLib.FusionCategory.Grading.PicardTriple
 public import CatLib.TensorCategory.Module.TriplePullCoherence
@@ -52,24 +53,6 @@ theorem mul_assoc_of_square
 
 end FusionCenter.CoherentTransport
 
-section
-variable {A B : Type*} [Category* A] [Category* B] [MonoidalCategory A] [MonoidalCategory B]
-    (F : A ⥤ B) [F.Monoidal] {M N P L R X : A}
-
-/-- A strong monoidal functor transports the associativity square, even
-when all four multiplication maps use arbitrary target identifications. -/
-theorem map_associative_square
-    (a : M ⊗ N ⟶ L) (b : L ⊗ P ⟶ X) (c : N ⊗ P ⟶ R) (d : M ⊗ R ⟶ X)
-    (e : a ▷ P ≫ b = (α_ M N P).hom ≫ M ◁ c ≫ d) :
-    (μ F M N ≫ F.map a) ▷ F.obj P ≫ μ F L P ≫ F.map b =
-      (α_ (F.obj M) (F.obj N) (F.obj P)).hom ≫
-        F.obj M ◁ (μ F N P ≫ F.map c) ≫ μ F M R ≫ F.map d := by
-  simp only [comp_whiskerRight, whiskerLeft_comp, Category.assoc,
-    μ_natural_left_assoc, μ_natural_right_assoc, ← F.map_comp, e]
-  rw [Functor.map_comp, associativity_assoc]
-
-end
-
 namespace PicardModule
 variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
     {C : Type (max z u)} [Category.{u} C] [BraidedFusionCategory k C]
@@ -77,6 +60,24 @@ variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
     (F : Discrete G ⥤ PicardModule k C) [@Functor.Monoidal _ _ _ _ _ (monoidal k C nd) F]
 
 local notation "S" a => F.obj (Discrete.mk a)
+
+/-- An arbitrary triangle determines the prescribed multiplication
+on central transports. -/
+theorem triangleProduct_realizes (M N X : PicardModule k C) (v : M.product N ⟶ X) :
+    letI := monoidal k C nd
+    (triangleProduct.{u,z} nd M N X v).Realizes M.translation N.translation
+      X.translation ((coherentTransport.{u,z} nd).mul M N ≪≫ (transportFunctor.{u,z} k C).mapIso
+        (asIso v)) := by
+  let := monoidal k C nd
+  let U := M.product N
+  let J := U.bimoduleEquivalence X (triangleEquivalence.{u,z} M N X v)
+  let := U.fusionBimodule.functor_linear X.fusionBimodule J.functor
+  have w : asIso v = asIso (ofEquivalence (triangleEquivalence.{u,z} M N X v)) :=
+    Iso.ext (triangleEquivalence_spec.{u,z} M N X v).symm
+  rw [w]
+  exact (relativeProduct_realizes.{u,z} nd M N).changeTarget
+    (P' := X.fusionBimodule) (f' := X.translation)
+    (U.translation.changeIso X.translation J) J (U.translation.changeIso_preservedBy X.translation J)
 
 /-- The translation induced by a sector pairing is precisely the tensorator
 composed with the coherent comparison of the chosen relative product. -/
@@ -86,17 +87,8 @@ theorem sectorTensor_realizes (a b : G) :
       (S (a*b)).translation ((coherentTransport.{u,z} nd).mul (S a) (S b) ≪≫ (transportFunctor.{u,z} k C).mapIso
         (asIso (μ F (Discrete.mk a) (Discrete.mk b)))) := by
   let := monoidal k C nd
-  let M := (S a).product (S b)
-  let N := S (a*b)
-  let J := M.bimoduleEquivalence N (sectorEquivalence.{u,z} nd F a b)
-  let := M.fusionBimodule.functor_linear N.fusionBimodule J.functor
-  have w : asIso (μ F (Discrete.mk a) (Discrete.mk b)) =
-      asIso (ofEquivalence (sectorEquivalence.{u,z} nd F a b)) :=
-    Iso.ext (sectorEquivalence_spec.{u,z} nd F a b).symm
-  rw [w]
-  exact (relativeProduct_realizes.{u,z} nd (S a) (S b)).changeTarget
-    (P' := N.fusionBimodule) (f' := N.translation)
-    (M.translation.changeIso N.translation J) J (M.translation.changeIso_preservedBy N.translation J)
+  exact triangleProduct_realizes.{u,z} nd (S a) (S b) (S (a*b))
+    (μ F (Discrete.mk a) (Discrete.mk b))
 
 /-- A product with the output labelled by a specified degree. -/
 def sectorTensorTo {a b c : G} (e : c = a*b) :

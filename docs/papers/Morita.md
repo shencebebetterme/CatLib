@@ -45,6 +45,10 @@ flowchart TD
 
 [`reconstructionFromSimple`](../../CatLib/FusionCategory/SimpleModuleGenerator.lean) builds the equivalence. The new [`indecomposable_iff_connected_presentation`](../../CatLib/FusionCategory/IndecomposablePresentation.lean) constructs the internal Homs, proves separability and connectedness, and derives the converse using the simple regular module. The hypothesis `Nonempty (SimpleClass M)` excludes the zero category. Weak Hopf reconstruction is separate.
 
+**Application to complex SU(2).** At positive level `k`, the [spin-½ graphs](../../CatLib/Models/SlTwo/ModuleClassification.lean) of nonzero indecomposable finite semisimple module categories are exactly the ADE diagrams of Coxeter number `k+2`. Two module categories are equivalent precisely when their unrooted graphs are isomorphic. At a fixed level, counting vertices suffices. The [classification by rank](../../CatLib/Models/SlTwo/ModuleClasses.lean) uses a quotient of small models. A right module presentation places any such category in this quotient, independently of the presentation.
+
+The [classification on the principal tilting quotient](../../CatLib/Models/SlTwo/QuantumModuleClasses.lean) uses the standard quantum module as generator. The [product criterion](../../CatLib/Models/SlTwo/QuantumModuleProducts.lean) also expresses indecomposability by excluding nontrivial products of module categories.
+
 <a id="p15"></a>
 ### 15 · Christopher L. Douglas, Christopher Schommer-Pries and Noah Snyder, [The balanced tensor product of module categories](https://arxiv.org/abs/1406.4204v3) (2018)
 
@@ -107,7 +111,11 @@ The [comparison](../../CatLib/TensorCategory/Center/Schauenburg/Equivalence.lean
 
 For `Bᵢⱼ = dim Hom(i,U(j))`, the [trace on nonlocal simples](../../CatLib/FusionCategory/LocalModuleTwistTrace.lean) vanishes. Applying the free–forgetful adjunction gives [the branching identities](../../CatLib/FusionCategory/LocalModuleSMatrix.lean) `T B = B T₀` and `S B = dim(A) B S₀`. The [dimension index](../../CatLib/FusionCategory/Dimension/CondensationIndex.lean) identifies `dim(A)` with the ratio of the ambient global dimension to that of all right modules. Over the complex numbers this proves total positivity even when some simple dimensions are negative.
 
-Over an algebraically closed field of characteristic zero, [both Gauss sums](../../CatLib/FusionCategory/LocalModuleGauss.lean) drop by a factor of `dim(A)` and the global dimension by its square. The [normalized action](../../CatLib/FusionCategory/LocalModuleData.lean) uses positive twists and the dual Hopf link. Every compatible choice of `D, ζ` gives `D₀ = D / dim(A)` and the same `ζ`. Both generators intertwine restriction and projected induction. The ADE classification is outside the structural scope.
+Over an algebraically closed field of characteristic zero, [both Gauss sums](../../CatLib/FusionCategory/LocalModuleGauss.lean) drop by a factor of `dim(A)` and the global dimension by its square. The [normalized action](../../CatLib/FusionCategory/LocalModuleData.lean) uses positive twists and the dual Hopf link. Every compatible choice of `D, ζ` gives `D₀ = D / dim(A)` and the same `ζ`. Both generators intertwine restriction and projected induction.
+
+**ADE classification.** In the complex SU(2) model at positive level `k`, the [graphs of connected étale algebras](../../CatLib/Models/SlTwo/ExtensionRealization.lean) are exactly the diagrams of Coxeter number `k+2` of type A, even D, E₆ or E₈. Here the vertices index all simple right modules, including the nonlocal ones. E₆ occurs at level 10 and E₈ at level 28. The E₇ module category at level 16 cannot arise from a connected étale algebra. At every level, including zero, the [rank of the right module category](../../CatLib/Models/SlTwo/ExtensionClasses.lean) determines the algebra up to isomorphism.
+
+In the principal quantum model the [E₈ algebra](../../CatLib/Models/SlTwo/QuantumExtensions.lean) has one copy of each of the simple objects of weights 0, 10, 18 and 28. Its twist is trivial for the [ribbon structure transported from the recoupling model](../../CatLib/Models/SlTwo/QuantumRibbon.lean).
 
 <a id="p20"></a>
 ### 20 · Alexei Davydov, Michael Müger, Dmitri Nikshych and Victor Ostrik, [The Witt group of non-degenerate braided fusion categories](https://arxiv.org/pdf/1009.2117#page=23) (2010 preprint)

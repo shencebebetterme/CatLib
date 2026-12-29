@@ -13,6 +13,7 @@ public import CatLib.Models.VerlindeTwo.TensorAgreement
 @[expose] public section
 noncomputable section
 namespace CatLib.VerlindeTwo.Summand
+open QuantumSL2.Generators.Summand (tensorMap)
 open CategoryTheory Limits MonoidalCategory
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1600000

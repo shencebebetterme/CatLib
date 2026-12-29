@@ -6,7 +6,6 @@ Created: 2026-12-12 19:53:46 +08:00
 module
 
 public import CatLib.Models.VerlindeTwo.Intertwining
-import Mathlib.Tactic.FinCases
 
 /-! # Integer weights of the level-two Clebsch–Gordan maps
 
@@ -47,20 +46,17 @@ include hq
 
 theorem torus_eq_zpow (a : Weight) (j : BasisIndex a) :
     torus q a j.val = q ^ basisWeight a j := by
-  have hf := fourth hq
-  cases a <;> simp only [BasisIndex, highest] at j <;>
-    fin_cases j <;> norm_num [basisWeight, highest, torus, zpow_neg, inverse hq]
-  grind
+  have e := congrArg (fun A => A K j j) (action_eq_weyl hq a)
+  simpa [action, QuantumSL2.Weyl.act, QuantumSL2.Weyl.wt, QuantumGroup.weight_eq,
+    basisWeight, show (parameter hq : k) = q by rfl] using e
 
 theorem action_K_diagonal (a : Weight) :
     action q a K = diagonal (fun i => q ^ basisWeight a i) := by
-  ext i j
-  simp [action,diagonal_apply,torus_eq_zpow hq]
+  simp [action_K_torus, torus_eq_zpow hq]
 
 theorem pairAction_K_diagonal (a b : Weight) :
     pairAction q a b K = diagonal (fun p => q ^ pairWeight a b p) := by
-  simp [pairAction,action_K_diagonal hq,diagonal_kronecker_diagonal,
-    pairWeight,zpow_add₀ (hq.ne_zero (by decide))]
+  simp [pairAction_K_torus, torus_eq_zpow hq, pairWeight, zpow_add₀ (hq.ne_zero (by decide))]
 
 theorem pairWeight_eq_of_zpow_eq {a b c : Weight} {p : BasisIndex a × BasisIndex b}
     {i : BasisIndex c} (h : q ^ pairWeight a b p = q ^ basisWeight c i) :

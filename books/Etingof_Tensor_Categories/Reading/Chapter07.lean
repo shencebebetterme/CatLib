@@ -53,6 +53,7 @@ public import CatLib.TensorCategory.Module.MoritaTwoEquivalence
 public import CatLib.TensorCategory.Module.MoritaCompositionWitness
 public import CatLib.Models.FiniteGroupRepresentations.ModuleClassification
 public import CatLib.Models.FiniteGroupRepresentations.TwistClassification
+public import CatLib.Models.SlTwo.ExtensionClasses
 public import CatLib.TensorCategory.Module.InternalHomComparison
 public import CatLib.TensorCategory.Center.Dominance
 public import CatLib.TensorCategory.Center.Diagonal
@@ -2076,7 +2077,18 @@ end
 -- on the simple basis by the adjacency matrix AΓ. For a tree Γ, categorification exists
 -- precisely when AΓ has eigenvalue −q−q⁻¹ with an eigenvector whose entries are all
 -- nonzero (corrected p. 192). The ADE diagrams with spectrum in (−2,2) occur at roots
--- of unity, including the Verlinde cases. The graph classification remains external.
+-- of unity, including the Verlinde cases. The general tree criterion remains external.
+
+-- For complex SU(2) at level k ≥ 1, the spin-½ graphs of nonzero indecomposable finite
+-- semisimple module categories are exactly the ADE diagrams of Coxeter number k+2.
+-- At fixed level the number of vertices determines the module equivalence class.
+-- Connected étale algebras give the A, even D, E₆ and E₈ cases.
+#check SlTwo.SU2.module_realization_iff
+#check SlTwo.SU2.module_equiv_iff_graph_iso
+#check SlTwo.SU2.moduleClassesEquiv
+#check SlTwo.SU2.moduleClassOf_eq_iff
+#check SlTwo.SU2.extensionClassesEquiv
+#check SlTwo.SU2.mem_range_extensionToModuleClass
 
 -- §7.25.2 · p. 193. Subfactors. These are external results, statement only. A subfactor
 -- N ⊂ M includes one von Neumann factor in another. Jones’s index theorem [Jon1] gives

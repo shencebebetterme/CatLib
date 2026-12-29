@@ -5,9 +5,8 @@ Created: 2026-12-27 16:47:17 +08:00
 -/
 module
 
-public import CatLib.Models.SlTwo.BracketParameter
+public import CatLib.Models.SlTwo.PieriTower
 public import CatLib.Models.SlTwo.SU2
-public import CatLib.FusionCategory.Frobenius.ModuleDynkin
 
 /-! # ADE graphs of indecomposable SU(2) module categories
 
@@ -30,42 +29,31 @@ variable {k : ℕ} (D : RecouplingData k)
 /-- The line of weight one, i.e. spin one half. -/
 abbrev spinHalf (hk : 1 ≤ k) : D.Category := D.line ⟨1,by omega⟩
 
+/-- The homogeneous lines form the alcove Schur family. -/
+def generators : SchurGenerators ℂ (Weight k) D.Category :=
+  SchurGenerators.ofFullyFaithful ℂ (𝟭 D.Category) (Functor.FullyFaithful.id _)
+    D.line D.labels (fun i => (SimpleClass.repOfIso (D.line i)).symm)
+    (split_of_isAlgClosed D.Category ℂ) (IsMultifusionCategory.semisimple (k := ℂ))
+
 variable (hk : 1 ≤ k)
-theorem spinHalf_generator : IsTensorGenerator (D.spinHalf hk) := by
-  apply top_unique
-  intro X _ P hp _ hx
-  have all (a : Weight k) : P (D.line a) := by
-    obtain ⟨a,ha⟩ := a
-    induction a with
-    | zero => exact hp.unit
-    | succ a ih =>
-      let b : Weight k := ⟨a,by omega⟩
-      let c : Weight k := ⟨a+1,ha⟩
-      have eq : Module.finrank ℂ (D.line c ⟶ D.spinHalf hk ⊗ D.line b) = 1 := by
-        rw [spinHalf,D.line_multiplicity]
-        change table k _ b c = 1
-        rw [fundamental_rule hk]
-        simp [b,c]; omega
-      obtain ⟨f,nf⟩ := Module.finrank_pos_iff_exists_ne_zero.mp (eq.symm ▸ Nat.one_pos)
-      let := mono_of_nonzero_from_simple nf
-      exact hp.of_mono f (hp.tensor (hx _ rfl) (ih b.isLt))
-  apply (hp.iff_support ℂ X).mpr
-  intro i _
-  obtain ⟨a,rfl⟩ := D.labels.surjective i
-  exact hp.of_iso (SimpleClass.repOfIso (D.line a)).symm (all a)
+
+/-- The weight-one tensor graph of every recoupling realization is the alcove path. -/
+theorem pieri : Pieri D.generators (D.spinHalf hk) hk where
+  zero := ⟨Iso.refl _⟩
+  one := ⟨Iso.refl _⟩
+  step c b := by
+    change Module.finrank ℂ (D.line c ⟶ D.line b ⊗ D.line ⟨1,by omega⟩) = _
+    rw [D.line_multiplicity, fusion_comm]
+    change table k _ b c = _
+    rw [fundamental_rule hk]
+    split_ifs <;> omega
+
+theorem spinHalf_generator : IsTensorGenerator (D.spinHalf hk) :=
+  (D.pieri hk).generator
 
 theorem spinHalf_dim :
-    fusionFPDim ℂ (D.spinHalf hk) = 2 * Real.cos (Real.pi / (k+2 : ℕ)) := by
-  rw [spinHalf,D.line_fpDim,qdim_eq_div_sin]
-  have nz : Real.sin (Real.pi / (k+2 : ℝ)) ≠ 0 := by
-    have h := qdim_pos k 0
-    rw [qdim_eq_div_sin] at h
-    intro z
-    simp [z] at h
-  push_cast
-  rw [show Real.pi * (1+1) / (k+2 : ℝ) = 2 * (Real.pi / (k+2 : ℝ)) by ring,
-    Real.sin_two_mul,div_eq_iff nz]
-  ring
+    fusionFPDim ℂ (D.spinHalf hk) = 2 * Real.cos (Real.pi / (k+2 : ℕ)) :=
+  (D.pieri hk).dim
 
 @[instance_reducible] def spinHalfPairing : ExactPairing (D.spinHalf hk) (D.spinHalf hk) :=
   D.recoupling.linePairing _ ((allows_vacuum k _ _).mpr rfl) (D.vacuum_ne_zero _)

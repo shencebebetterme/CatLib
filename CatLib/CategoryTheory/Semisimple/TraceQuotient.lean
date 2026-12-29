@@ -6,7 +6,7 @@ Created: 2026-12-12 13:30:34 +08:00
 module
 
 public import CatLib.CategoryTheory.Abelian.TraceQuotient
-public import CatLib.CategoryTheory.Semisimple.SchurGenerators
+public import CatLib.CategoryTheory.Semisimple.SchurEquivalence
 
 /-! # Semisimplicity of the quotient by a trace radical
 
@@ -115,6 +115,14 @@ def generators : SchurGenerators k t.Label t.Quot where
     simpa only [toSkeleton_fromSkeleton_obj] using eq
   generate X := t.generate X.as
 
+/-- The simple classes in the quotient correspond exactly to surviving
+indecomposables in the source, in any universe. -/
+def simpleEquiv : t.Label ≃ SimpleClass t.Quot := t.generators.simpleClassEquiv
+
+/-- The class of a surviving object has the expected representative. -/
+def simpleRepIso (i : t.Label) : (t.simpleEquiv i).rep ≅ t.project.obj (t.rep i) :=
+  t.generators.simpleClassRepIso i
+
 end Generators
 
 section Small
@@ -124,53 +132,28 @@ variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [Category.{u} C
 
 /-- Index the generators in the universe of the scalar field, retaining
 the original objects `Q (rep i)`. -/
-def smallGenerators : SchurGenerators k (Shrink.{u} t.Label) t.Quot where
-  obj i := t.generators.obj ((equivShrink.{u} t.Label).symm i)
-  scalars _ := t.generators.scalars _
-  orthogonal ne := t.generators.orthogonal ((equivShrink.{u} t.Label).symm.injective.ne ne)
-  generate X := by
-    obtain ⟨n,a,p,q,h⟩ := t.generators.generate X
-    let e := equivShrink.{u} t.Label
-    let b (i : Fin n) := eqToIso (congrArg t.generators.obj (e.symm_apply_apply (a i)))
-    refine ⟨n, e ∘ a, fun i => p i ≫ (b i).inv, fun i => (b i).hom ≫ q i, ?_⟩
-    simpa only [Category.assoc, Iso.inv_hom_id_assoc] using h
+def smallGenerators : SchurGenerators k (Shrink.{u} t.Label) t.Quot :=
+  t.generators.reindex (equivShrink.{u} t.Label)
 
 /-- Multiplicities of the projected indecomposables identify the quotient
 with finite-dimensional vector spaces graded by their surviving classes. -/
 def gradedEquivalence : t.Quot ≌ GradedVec k (Shrink.{u} t.Label) :=
-  (Mat_.equivalenceSelfOfHasFiniteBiproducts t.Quot).symm.trans t.smallGenerators.gradedEquivalence
+  t.smallGenerators.comparison
 
 instance : t.gradedEquivalence.functor.Additive :=
-  inferInstanceAs (Mat_.embedding t.Quot ⋙ t.smallGenerators.gradedEquivalence.functor).Additive
+  inferInstanceAs t.smallGenerators.comparison.functor.Additive
 
 instance : t.gradedEquivalence.functor.Linear k :=
-  inferInstanceAs ((Mat_.embedding t.Quot ⋙ t.smallGenerators.gradedEquivalence.functor).Linear k)
-
-/-- The simple classes in the quotient correspond exactly to surviving
-indecomposables in the source. -/
-def simpleEquiv : t.Label ≃ SimpleClass t.Quot :=
-  (equivShrink.{u} t.Label).trans (t.smallGenerators.simpleEquiv.trans
-    (SimpleClass.equivOfEquivalence (Mat_.equivalenceSelfOfHasFiniteBiproducts t.Quot)))
-
-/-- The class assigned to `i` is represented by the projected object `Q (rep i)`. -/
-def simpleRepIso (i : t.Label) : (t.simpleEquiv i).rep ≅ t.project.obj (t.rep i) :=
-  let e := Mat_.equivalenceSelfOfHasFiniteBiproducts t.Quot
-  let j := equivShrink.{u} t.Label i
-  SimpleClass.mapRepIso e.functor (t.smallGenerators.simpleEquiv j) ≪≫
-    e.functor.mapIso (t.smallGenerators.repIso j) ≪≫ e.counitIso.app _ ≪≫
-    eqToIso (congrArg t.generators.obj ((equivShrink.{u} t.Label).symm_apply_apply i))
+  inferInstanceAs (t.smallGenerators.comparison.functor.Linear k)
 
 /-- The abelian structure transported along `Q ≌ GradedVec k (Shrink t.Label)`
 uses the original quotient addition. -/
-@[instance_reducible] def abelian : Abelian t.Quot := by
-  letI : HasFiniteProducts t.Quot :=
-    ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence t.gradedEquivalence.functor⟩
-  exact abelianOfEquivalence t.gradedEquivalence.functor
+@[instance_reducible] def abelian : Abelian t.Quot :=
+  t.smallGenerators.additiveAbelian
 
 /-- Every object in the quotient is a finite biproduct of simple objects. -/
-theorem semisimple : letI := t.abelian; ∀ X : t.Quot, IsFiniteSemisimple X := by
-  let := t.abelian
-  exact isFiniteSemisimple_of_equivalence t.gradedEquivalence (GradedVec.semisimple k)
+theorem semisimple : letI := t.abelian; ∀ X : t.Quot, IsFiniteSemisimple X :=
+  t.smallGenerators.additiveSemisimple
 
 end Small
 end CatLib.CyclicTrace

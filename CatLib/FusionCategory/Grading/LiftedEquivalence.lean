@@ -119,7 +119,7 @@ open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
 universe u
-variable {k G : Type u} [Field k] [IsAlgClosed k] [Group G] [Finite G]
+variable {k : Type u} {G : Type*} [Field k] [IsAlgClosed k] [Group G] [Finite G]
     {C : Type*} [Category* C] [BraidedFusionCategory k C]
     {L : Discrete G ⥤ BraidedAut k C} [L.Monoidal]
 

@@ -5,6 +5,7 @@ Created: 2026-12-29 12:15:44 +08:00
 -/
 module
 
+public import CatLib.Classification.InvariantEquivalence
 public import CatLib.FusionCategory.Morita.BimoduleRealization
 public import CatLib.FusionCategory.Morita.CenterPairClasses
 
@@ -62,5 +63,12 @@ theorem centerPairEquiv_symm_classOf_iff
     (centerPairEquiv hc hd nc nd).symm P.classOf = nonzeroClass M ↔
       P.IsEquivalent (closedPair hc hd M) := by
   rw [Equiv.symm_apply_eq, centerPairEquiv_nonzeroClass, ClosedCenterPair.classOf_eq_iff]
+
+include nc nd in
+/-- The center pair is a complete invariant with no further restrictions
+on the closed classes. This also gives representatives and their uniqueness. -/
+theorem classifiedBy_centerPair :
+    ClassifiedBy (nonzeroSetoid k C D) (fun M => (closedPair hc hd M).classOf) (fun _ => True) :=
+  ClassifiedBy.ofLabels (centerPairEquiv hc hd nc nd) (fun _ => rfl)
 
 end CatLib.FiniteSemisimpleBimoduleCategory

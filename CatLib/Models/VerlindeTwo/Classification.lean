@@ -7,6 +7,7 @@ module
 
 public import CatLib.Models.VerlindeTwo.TruncatedTensor
 public import CatLib.CategoryTheory.Semisimple.TensorComparison
+public import CatLib.CategoryTheory.Semisimple.SchurEquivalence
 
 /-! # Simple objects and classification at level two -/
 
@@ -25,33 +26,23 @@ namespace Summand
 local notation "Q" => Quotient hq
 local notation "F" => Equivalence.functor (comparison hq)
 
-instance : Abelian Q := by
-  letI : HasFiniteProducts Q :=
-    ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence (F)⟩
-  exact abelianOfEquivalence (F)
+instance : Abelian Q := (generators hq).additiveAbelian
 
 instance : MonoidalPreadditive Q := monoidalPreadditive_of_faithful (F)
 instance : MonoidalLinear k Q := MonoidalLinear.ofFaithful k (F)
 
 theorem semisimple : ∀ X : Q, IsFiniteSemisimple X :=
-  isFiniteSemisimple_of_equivalence (comparison hq) (GradedVec.semisimple k)
+  (generators hq).additiveSemisimple
 
-theorem split : IsSplit k Q := by
-  intro X hX
-  let := simple_obj (F) X
-  obtain ⟨i,⟨e⟩⟩ := GradedVec.line_iso_simple k ((F).obj X)
-  exact (bijective_algebraMap_end_map_iff k (F) (comparison hq).fullyFaithfulFunctor X).mp
-    (bijective_algebraMap_end_of_iso e (GradedVec.line_scalars k i))
+theorem split : IsSplit k Q := (generators hq).additiveSplit
 
 /-- The three surviving simples, labelled by highest weights 0, 1 and 2. -/
 def simpleEquiv : Weight ≃ SimpleClass Q :=
-  (Equiv.mk label weight weight_label label_weight).trans
-    ((GradedVec.simpleClassEquiv k).trans (SimpleClass.equivOfEquivalence (comparison hq)).symm)
+  weights.trans (generators hq).simpleClassEquiv
 
 def repIso (a : Weight) : (simpleEquiv hq a).rep ≅ V hq a :=
-  SimpleClass.mapRepIso (comparison hq).inverse (GradedVec.simpleClassEquiv k (label a)) ≪≫
-    (comparison hq).inverse.mapIso (SimpleClass.repOfIso (GradedVec.line k (label a)) ≪≫
-    (coordinates hq a).symm) ≪≫ (comparison hq).unitIso.symm.app _
+  (generators hq).simpleClassRepIso (label a) ≪≫
+    eqToIso (congrArg (V hq) (weight_label a))
 
 end Summand
 

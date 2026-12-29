@@ -6,7 +6,7 @@ Created: 2026-12-13 00:04:11 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.LiftedModels
-public import CatLib.FusionCategory.Grading.LiftedTwist
+public import CatLib.FusionCategory.Grading.LiftedClassification
 
 public import CatLib.FusionCategory.Grading.CrossedExtensionClassification
 public import CatLib.FusionCategory.Grading.CrossedNeutralObstruction

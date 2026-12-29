@@ -9,12 +9,14 @@ public import CatLib.FusionCategory.Center.BranchNormalization
 public import CatLib.FusionCategory.Dimension.LocalGlobal
 public import CatLib.FusionCategory.LocalModuleData
 public import CatLib.FusionCategory.Witt.ChargeInvariant
+public import CatLib.Models.SlTwo.QuantumRibbon
 
 /-! # On a q-analog of the McKay correspondence and the ADE classification of sl₂ conformal field theories
 
 Alexander Kirillov Jr. and Viktor Ostrik (2001). [Source](https://arxiv.org/abs/math/0101219v3)
 
 Prove modularity, both branching identities and compatible normalizations for twist-free rigid algebras.
+Classify connected étale algebras in the complex SU(2) model.
 
 [Paper 19 · scope and proofs](../../docs/papers/Morita.md#p19)
 -/
@@ -45,3 +47,22 @@ open CatLib
 #check LocalModules.local_roots
 #check LocalModules.normalized_branching
 #check LocalModules.branching_of_rigid
+
+-- For complex SU(2) at positive level k, the spin-½ graph on all simple right modules
+-- of a connected étale algebra has type A, even D, E₆ or E₈ and Coxeter number k+2.
+-- Each such diagram occurs. The rank counts all simple right modules, including
+-- those that are not local. It determines the algebra up to isomorphism.
+#check SlTwo.SU2.extension_realization_iff
+#check SlTwo.SU2.extensionClassesEquiv
+#check SlTwo.SU2.mon_iso_iff_module_rank
+#check SlTwo.SU2.extensionToModuleClass_of
+#check SlTwo.SU2.mem_range_extensionToModuleClass
+
+-- At the principal parameter use the braiding and twist transported
+-- to the tilting quotient by the tensor equivalence with SU(2).
+#check QuantumSL2.Weyl.Principal.extensionClassesEquiv
+#check QuantumSL2.Weyl.Principal.twist_simpleObject
+#check QuantumSL2.Weyl.Principal.twist_etale
+#check QuantumSL2.Weyl.Principal.E8.etale
+#check QuantumSL2.Weyl.Principal.E8.mult
+#check QuantumSL2.Weyl.Principal.E8.twist

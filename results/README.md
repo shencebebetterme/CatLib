@@ -21,6 +21,7 @@ them in a single proof.
 | [Deligne tensor products](DeligneTensorProduct.lean) | Universal properties and constructions of external products |
 | [Pivotal and ribbon structures](PivotalAndRibbon.lean) | Left and right traces, twists and sphericality in categories and bicategories |
 | [Unitary categories](UnitaryCategories.lean) | Dagger structures, standard duality solutions and positivity |
+| [Unitary strictification](UnitaryStrictification.lean) | Positive pivotal traces and strict C*-models |
 
 ## Fusion rules and dimensions
 
@@ -33,6 +34,7 @@ them in a single proof.
 | [Spectral methods](SpectralMethods.lean) | Bounds from eigenvalues, traces and moments |
 | [Arithmetic of dimensions](ArithmeticOfDimensions.lean) | Galois action, formal codegrees, d-numbers and divisibility criteria |
 | [Frobenius divisibility and indices](FrobeniusDivisibility.lean) | Hypotheses of the general reduction, local masses, the seven subcategory indices up to five and the Jones spectrum |
+| [Subfactors](Subfactors.lean) | Finite-index bases, the Jones index and values below four |
 
 ## Centers and modularity
 
@@ -51,9 +53,9 @@ them in a single proof.
 | --- | --- |
 | [Algebra objects and modules](AlgebraObjectsAndModules.lean) | Internal Homs, module actions and reconstruction from a separator |
 | [Anyon condensation](AnyonCondensation.lean) | Local modules, their dimension and the Lagrangian criterion |
-| [Categorical Morita theory](CategoricalMoritaTheory.lean) | Dual categories, invertible bimodules and the bijection between nonzero bimodules and closed center pairs |
+| [Categorical Morita theory](CategoricalMoritaTheory.lean) | Dual categories, invertible bimodules and the bijection between nonzero semisimple bimodule classes and closed center-pair classes |
 | [Categorical symmetry](CategoricalSymmetry.lean) | Group actions, Tannakian reconstruction, de-equivariantization and gauging |
-| [Fusion extensions](FusionExtensions.lean) | Picard groupoids, graded extensions, obstructions and the H³ torsor at a fixed lift |
+| [Fusion extensions](FusionExtensions.lean) | Graded extensions, the universal fourth obstruction and the H³ torsor at a fixed lift |
 | [Witt group](Witt.lean) | Centers, condensation and the unique completely anisotropic representative |
 | [Super-Witt group](SuperWitt.lean) | Base change to super vector spaces and minimal extensions |
 
@@ -74,7 +76,8 @@ them in a single proof.
 | [Fusion spaces](FusionSpaces.lean) | Associator and braiding matrices, multiplicities and changes of basis |
 | [Concrete fusion categories](ConcreteFusionCategories.lean) | Fibonacci, Ising and even E₆ models with explicit tensor rules |
 | [Tambara–Yamagami categories](TambaraYamagami.lean) | Construction, classification and tensor equivalence |
-| [Quantum sl₂ and SU(2)ₖ](SlTwo.lean) | Generic Clebsch–Gordan rules, the level-two quotient and unitary models at every level |
+| [Quantum sl₂ and SU(2)ₖ](SlTwo.lean) | Generic Clebsch–Gordan rules and the tensor equivalence at the principal root for every positive level |
+| [Temperley–Lieb](TemperleyLieb.lean) | Jones–Wenzl simples, the comparison with tilting modules and the loop sign obstruction |
 | [ADE module graphs](ADEModuleGraphs.lean) | Existence and uniqueness of SU(2) module categories and connected étale algebras, including the exceptional levels |
 | [WZW categories](WZW.lean) | All simple Lie types, alcove labels, quantum dimensions and fusion multiplicities |
 | [Pointed and group-theoretical categories](PointedAndGroupTheoretical.lean) | Graded spaces, twisted doubles, module categories and their centers |
@@ -90,9 +93,11 @@ See the [coverage guide](../docs/papers/GrothendieckRings.md) for the build comm
 | --- | --- |
 | [Braid groups](BraidGroups.lean) | Artin action, word problem, Garside and band normal forms, linearity and the Markov trace |
 | [Hopf algebras and quantum groups](HopfAndQuantumGroups.lean) | Finite duals, twists, universal R-matrices and the generic type-one representation ring |
+| [Hopf cohomology](HopfCohomology.lean) | Yoneda products, graded commutativity and finite generation |
 | [Reconstruction](Reconstruction.lean) | Fiber functors, coends, weak and quasi-Hopf reconstruction, Nichols–Zoeller and Larson–Radford |
 | [Lie and representation theory](LieAndRepresentationTheory.lean) | Lie groups, highest weights, Weyl characters and compact group representations |
 | [Conformal blocks and modular functors](ConformalBlocksAndModularFunctors.lean) | Coinvariants, sewing, torus relations and surgery normalizations |
+| [Topological field theory](TopologicalFieldTheory.lean) | Boundary theories, torus invariants and finite gauge theory |
 
 ## Higher categories and topology
 

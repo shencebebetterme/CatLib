@@ -8,48 +8,20 @@ module
 public import CatLib.TemperleyLieb.SlTwo
 public import CatLib.Models.GradedVec.LineDecomposition
 public import CatLib.Models.SlTwo.SU2
-public import CatLib.CategoryTheory.Semisimple.SchurGenerators
+public import CatLib.CategoryTheory.Semisimple.SchurTensor
 
 /-! # Jones–Wenzl objects in the graded model of sl₂
 
 The multiplicity functor identifies Jones–Wenzl objects with homogeneous
-lines. Its tensor-product comparison on objects requires only the fusion
-rules, without a choice of monoidal structure on the functor.
+lines. The fusion rules give a comparison on pairs of generators, which
+extends naturally to all summands. Compatibility with the associators
+is a separate condition.
 -/
 
 @[expose] public section
 noncomputable section
-namespace CatLib
-namespace FusionChannels
-open CategoryTheory
-variable {k I : Type} [Field k] [Fintype I] [DecidableEq I] (N : FusionChannels I)
-
-/-- Tensor on the left before any choice of recoupling. -/
-def leftProduct (V : GradedVec k I) : GradedVec k I ⥤ GradedVec k I where
-  obj := N.tensor V
-  map f := N.tensorHom (𝟙 V) f
-  map_id := N.tensorHom_id V
-  map_comp f g := by rw [N.tensorHom_comp,Category.id_comp]
-
-/-- Tensor on the right before any choice of recoupling. -/
-def rightProduct (V : GradedVec k I) : GradedVec k I ⥤ GradedVec k I where
-  obj X := N.tensor X V
-  map f := N.tensorHom f (𝟙 V)
-  map_id X := N.tensorHom_id X V
-  map_comp f g := by rw [N.tensorHom_comp,Category.id_comp]
-
-instance (V : GradedVec k I) : (N.leftProduct V).Additive where
-  map_add := fun {_ _ f g} => N.tensorHom_id_add f g
-
-instance (V : GradedVec k I) : (N.rightProduct V).Additive where
-  map_add := fun {_ _ f g} => N.tensorHom_add_id f g
-
-end FusionChannels
-
-namespace TemperleyLieb
-open CategoryTheory CategoryTheory.Semisimple Limits
-open SlTwo
-attribute [local instance] Abelian.hasFiniteBiproducts
+namespace CatLib.TemperleyLieb
+open CategoryTheory MonoidalCategory SlTwo
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 700000
 
@@ -107,54 +79,29 @@ theorem tensorLines (hk : 1 ≤ k) (a b : Weight k) :
   simp only [allows_iff] at h
   exact (fusion_eq_ite k a b c).trans h.symm
 
-private theorem compare_additive {A D : Type*} [Category* A] [Preadditive A]
-    [Category* D] [Preadditive D] [HasFiniteBiproducts D]
-    {I : Type*} {X : I → A} {Z : A} (d : Decomposition X Z)
-    (F G : A ⥤ D) [F.Additive] [G.Additive] (e : ∀ i, Nonempty (F.obj (X i) ≅ G.obj (X i))) :
-    Nonempty (F.obj Z ≅ G.obj Z) := by
-  obtain ⟨b,h,⟨hb⟩⟩ := d.exists_bicone
-  rw [← h]
-  exact ⟨biproduct.uniqueUpToIso _ (isBilimitOfPreserves F hb) ≪≫
-    biproduct.mapIso (fun i => (e (d.idx i)).some) ≪≫
-    (biproduct.uniqueUpToIso _ (isBilimitOfPreserves G hb)).symm⟩
+/-- Multiplicities regarded as an object of the recoupled category. -/
+abbrev toSU2 (ℓ : ℕ) :
+    CategoryTheory.Quotient (karoubiNegligibleRel ℂ (loopValue ℓ)) ⥤ SU2 ℓ := slTwoFunctor ℓ
 
-/-- For a biadditive target product it suffices to compare the products
-of two Jones–Wenzl generators. -/
-theorem tensorComparison {A : Type*} [Category* A] [Preadditive A] [HasFiniteBiproducts A]
-    (F : C ⥤ A) [F.Additive] (L R : A → A ⥤ A)
-    [∀ X, (L X).Additive] [∀ X, (R X).Additive]
-    (e : ∀ X Y, (L X).obj Y = (R Y).obj X)
-    (pair : ∀ a b : Weight k,
-      Nonempty (F.obj ((Q).obj (karoubiTensor (P a.val) (P b.val))) ≅
-        (L (F.obj ((Q).obj (P a.val)))).obj (F.obj ((Q).obj (P b.val)))))
-    (U V : Idempotents.Karoubi (TLCat ℂ δ)) :
-    Nonempty (F.obj ((Q).obj (karoubiTensor U V)) ≅
-      (L (F.obj ((Q).obj U))).obj (F.obj ((Q).obj V))) := by
-  have d := (karoubiQuotient_schur ℂ δ (k+1) (loop_values k).1 (loop_values k).2).2.2.2
-  rw [e]
-  apply compare_additive (d ((Q).obj U)).some (fusionRight V ⋙ F) (F ⋙ R (F.obj ((Q).obj V)))
-  intro a
-  simp only [Functor.comp_obj, ← e]
-  exact compare_additive (d ((Q).obj V)).some (fusionLeft (P a.val) ⋙ F)
-    (F ⋙ L (F.obj ((Q).obj (P a.val)))) (pair a)
+/-- Extend the fusion-rule comparison on pairs of Jones–Wenzl objects
+naturally in both arguments. -/
+def su2TensorIso (ℓ : ℕ) (pos : 0 < ℓ) :
+    curriedTensorPre (toSU2 ℓ) ≅ curriedTensorPost (toSU2 ℓ) := by
+  letI : (toSU2 ℓ).Additive := inferInstanceAs (slTwoFunctor ℓ).Additive
+  letI : (toSU2 ℓ).Linear ℂ := inferInstanceAs ((slTwoFunctor ℓ).Linear ℂ)
+  exact (jwGenerators ℓ).tensorComparison (toSU2 ℓ) fun a b =>
+    tensorIso (lineIso ℓ a) (lineIso ℓ b) ≪≫ (tensorLines ℓ pos a b).some.symm
 
-/-- Products of arbitrary summands are carried to the sl₂ channel
-product, without a choice of associator. -/
+/-- Evaluate the natural comparison on arbitrary summands. -/
 theorem slTwoFunctor_channels (hk : 1 ≤ k)
     (U V : Idempotents.Karoubi (TLCat ℂ δ)) :
     let F := slTwoFunctor k
     Nonempty (F.obj ((Q).obj (karoubiTensor U V)) ≅
-      (channels k).tensor (F.obj ((Q).obj U)) (F.obj ((Q).obj V))) := by
-  refine tensorComparison k (slTwoFunctor k) (channels k).leftProduct (channels k).rightProduct
-    (fun _ _ => rfl) (fun a b => ?_) U V
-  exact ⟨(tensorLines k hk a b).some ≪≫
-    ((channels k).rightProduct _).mapIso (lineIso k a).symm ≪≫
-    ((channels k).leftProduct _).mapIso (lineIso k b).symm⟩
-
-open MonoidalCategory
+      (channels k).tensor (F.obj ((Q).obj U)) (F.obj ((Q).obj V))) :=
+  ⟨(((su2TensorIso k hk).app ((Q).obj U)).app ((Q).obj V)).symm⟩
 
 /-- A fully faithful additive linear realization into the modular category SU(2)ₖ.
-The comparisons of tensor products are objectwise. -/
+The tensor isomorphisms come from the natural comparison `su2TensorIso`. -/
 theorem exists_su2_realization (hk : 1 ≤ k) :
     ∃ (F : C ⥤ SU2 k) (_ : F.Additive), F.Linear ℂ ∧ F.Full ∧ F.Faithful ∧
       (∀ a : Weight k, Nonempty (F.obj ((Q).obj (P a.val)) ≅ SU2.line k a)) ∧
@@ -165,5 +112,4 @@ theorem exists_su2_realization (hk : 1 ≤ k) :
     inferInstanceAs ((slTwoFunctor k).Linear ℂ), (slTwoFullyFaithful k).full,
     (slTwoFullyFaithful k).faithful, fun a => ⟨lineIso k a⟩, slTwoFunctor_channels k hk⟩
 
-end TemperleyLieb
-end CatLib
+end CatLib.TemperleyLieb

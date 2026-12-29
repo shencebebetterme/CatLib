@@ -5,6 +5,7 @@ Created: 2026-12-19 11:49:13 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Semisimple.AdjunctionCongruence
 public import CatLib.FusionCategory.FusionChannels.TowerFullness
 public import CatLib.FusionCategory.FusionChannels.SimpleCoherence
 
@@ -30,14 +31,21 @@ def Covers {C : Type*} [Category* C] [Abelian C] (X : C) :=
   ∀ i : SimpleClass C, Nonempty (Retract i.rep X)
 
 omit [IsAlgClosed k] in
-theorem Covers.test (h : Covers X) (G : C ⥤ D) [G.Additive]
-    {T : D} {f g : G.obj Y ⟶ T}
-    (eq : ∀ a : X ⟶ Y, G.map a ≫ f = G.map a ≫ g) : f = g := by
+theorem test_family {I D : Type*} [Category* D] [Abelian D] (V : I → C)
+    (cover : ∀ i : SimpleClass C, ∃ n, Nonempty (Retract i.rep (V n)))
+    (G : C ⥤ D) [G.Additive] {T : D} {f g : G.obj Y ⟶ T}
+    (eq : ∀ n (a : V n ⟶ Y), G.map a ≫ f = G.map a ≫ g) : f = g := by
   apply Semisimple.map_ext_simple G (IsMultifusionCategory.semisimple (k := k) Y)
   intro i a
-  obtain ⟨r⟩ := h i
-  have b := G.map r.i ≫= eq (r.r ≫ a)
+  obtain ⟨n,⟨r⟩⟩ := cover i
+  have b := G.map r.i ≫= eq n (r.r ≫ a)
   rwa [← assoc,← assoc,← G.map_comp,r.retract_assoc] at b
+
+omit [IsAlgClosed k] in
+theorem Covers.test (h : Covers X) (G : C ⥤ D) [G.Additive]
+    {T : D} {f g : G.obj Y ⟶ T}
+    (eq : ∀ a : X ⟶ Y, G.map a ≫ f = G.map a ≫ g) : f = g :=
+  test_family (fun _ : Unit => X) (fun i => ⟨(),h i⟩) G (fun _ => eq)
 
 theorem restrictIso {A B : Type*} [Category* A] [Category* B] (G H : A ⥤ B)
     {W Z : A} (u : G.obj W ≅ H.obj W)
@@ -57,42 +65,70 @@ theorem restrictIso {A B : Type*} [Category* A] [Category* B] (G H : A ⥤ B)
     change _ = (G.map r.i ≫ u.hom ≫ H.map r.r) ≫ H.map a
     rw [assoc,assoc,← H.map_comp,← t,← assoc,← G.map_comp,r.retract_assoc]
 
+section
+variable {k : Type*} [Field k]
+    {C D : Type*} [Category* C] [Abelian C] [Linear k C]
+    [Category* D] [Abelian D] [Linear k D]
+    {I : Type*} (V : I → C) (cover : ∀ i : SimpleClass C, ∃ n, Nonempty (Retract i.rep (V n)))
+
+include cover in
+theorem _root_.CatLib.Semisimple.extend_family (split : IsSplit k C) (ss : ∀ x : C, IsFiniteSemisimple x)
+    (F G : C ⥤ D) [F.Additive] [G.Additive] [F.Linear k] [G.Linear k]
+    (a : ∀ n, F.obj (V n) ≅ G.obj (V n))
+    (h : ∀ n m (f : V n ⟶ V m), F.map f ≫ (a m).hom = (a n).hom ≫ G.map f) :
+    ∃ t : F ≅ G, ∀ n, t.hom.app (V n) = (a n).hom := by
+  have simple (i : SimpleClass C) : ∃ v : F.obj i.rep ≅ G.obj i.rep,
+      ∀ m (f : i.rep ⟶ V m), F.map f ≫ (a m).hom = v.hom ≫ G.map f := by
+    obtain ⟨n,⟨r⟩⟩ := cover i
+    obtain ⟨v,hv⟩ := TensorLink.restrictIso F G (a n) (h n n) r
+    refine ⟨v,fun m f => ?_⟩
+    have q := F.map r.i ≫= h n m (r.r ≫ f)
+    rwa [← assoc,← F.map_comp,r.retract_assoc,← assoc,hv,assoc,← G.map_comp,r.retract_assoc] at q
+  choose v hv using simple
+  obtain ⟨t,ht⟩ := Semisimple.iso_from_simples split ss F G v
+  refine ⟨t,fun n => ?_⟩
+  apply Semisimple.map_ext_simple F (ss _)
+  intro i f
+  rw [t.hom.naturality,ht,hv]
+
+end
+
 variable (e : 𝟙_ D ≅ F.obj (𝟙_ C))
+
+/-- Normalize a family of translation isomorphisms and extend it in the second variable. -/
+theorem extend_family {I : Type*} {V : I → C} {W : I → D}
+    (L : ∀ i, TensorLink F (V i) (W i))
+    (cover : ∀ i : SimpleClass C, ∃ n, Nonempty (Retract i.rep (V n)))
+    (full : ∀ n m, (L n).FullPair (L m)) :
+    ∃ u : curriedTensorPre F ≅ curriedTensorPost F,
+      ∀ A n, (u.hom.app A).app (V n) = ((L n).μ e A).hom := by
+  let T := (curriedTensorPre F).flip
+  let S := (curriedTensorPost F).flip
+  let : T.Additive := ⟨fun {x y} f g => by
+    ext A
+    exact (F ⋙ tensorLeft (F.obj A)).map_add⟩
+  let : T.Linear k := ⟨fun {x y} f c => by
+    ext A
+    exact (F ⋙ tensorLeft (F.obj A)).map_smul c f⟩
+  let : S.Additive := ⟨fun {x y} f g => by
+    ext A
+    exact (tensorLeft A ⋙ F).map_add⟩
+  let : S.Linear k := ⟨fun {x y} f c => by
+    ext A
+    exact (tensorLeft A ⋙ F).map_smul c f⟩
+  let a (n : I) : T.obj (V n) ≅ S.obj (V n) :=
+    NatIso.ofComponents ((L n).μ e) (fun f => (L n).μ_natural e f)
+  obtain ⟨t,ht⟩ := Semisimple.extend_family V cover (split_of_isAlgClosed C k)
+    (IsMultifusionCategory.semisimple (k:=k)) T S a
+    (fun n m f => NatTrans.ext (funext ((full n m f).natural e)))
+  exact ⟨(flipFunctor C C D).mapIso t,fun A n => NatTrans.congr_app (ht n) A⟩
 
 theorem extend (c : Covers X) (h : P.FullPair P) :
     ∃ u : curriedTensorPre F ≅ curriedTensorPost F,
       ∀ A, (u.hom.app A).app X = (P.μ e A).hom := by
-  have p (i j : SimpleClass C) :
-      ∃ v : F.obj i.rep ⊗ F.obj j.rep ≅ F.obj (i.rep ⊗ j.rep),
-        ∀ a : j.rep ⟶ X, F.obj i.rep ◁ F.map a ≫ (P.μ e i.rep).hom =
-          v.hom ≫ F.map (i.rep ◁ a) :=
-    restrictIso (F ⋙ tensorLeft (F.obj i.rep)) (tensorLeft i.rep ⋙ F)
-      (P.μ e i.rep) (fun f => (h f).natural e _) (c j).some
-  choose a ha using p
-  let s := split_of_isAlgClosed C k
-  let ss := IsMultifusionCategory.semisimple (C := C) (k := k)
-  let u := Semisimple.tensorComparison k F s ss a
-  have b (x y : SimpleClass C) : (u.hom.app x.rep).app y.rep = (a x y).hom := by
-    unfold u Semisimple.tensorComparison
-    let (X : C) : ((curriedTensorPre F).obj X).Additive := inferInstanceAs (F ⋙ tensorLeft (F.obj X)).Additive
-    let (X : C) : ((curriedTensorPost F).obj X).Additive := inferInstanceAs ((tensorLeft X) ⋙ F).Additive
-    let (X : C) : ((curriedTensorPre F).obj X).Linear k := inferInstanceAs ((F ⋙ tensorLeft (F.obj X)).Linear k)
-    let (X : C) : ((curriedTensorPost F).obj X).Linear k := inferInstanceAs (((tensorLeft X) ⋙ F).Linear k)
-    apply Semisimple.bilinearIso_hom_app
-  have w (i : SimpleClass C) : (u.hom.app i.rep).app X = (P.μ e i.rep).hom := by
-    apply Semisimple.map_ext_simple (F ⋙ tensorLeft (F.obj i.rep)) (ss X)
-    intro j f
-    refine (natR F u i.rep f).trans ?_
-    change (u.hom.app _).app _ ≫ _ = _
-    rw [b]
-    exact (ha i j f).symm
-  refine ⟨u,fun A => ?_⟩
-  apply Semisimple.map_ext_simple (F ⋙ tensorRight (F.obj X)) (ss A)
-  intro i f
-  refine (natL F u f X).trans ?_
-  change (u.hom.app _).app _ ≫ _ = _
-  rw [w]
-  exact (P.μ_natural e f).symm
+  obtain ⟨u,t⟩ := extend_family e (V := fun _ : Unit => X) (W := fun _ => X')
+    (fun _ => P) (fun i => ⟨(),c i⟩) (fun _ _ => h)
+  exact ⟨u,fun A => t A ()⟩
 
 omit [IsAlgClosed k] [F.Linear k] in
 theorem compatible (c : Covers X) (h : P.FullPair Q)

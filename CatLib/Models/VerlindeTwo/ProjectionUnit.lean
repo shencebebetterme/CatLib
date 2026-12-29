@@ -13,6 +13,7 @@ public import CatLib.Models.VerlindeTwo.AssociatorNaturality
 @[expose] public section
 noncomputable section
 namespace CatLib.VerlindeTwo.Summand
+open QuantumSL2.Generators.Summand (tensorLeftUnit tensorRightUnit tensorLeftUnit_naturality tensorRightUnit_naturality)
 open CategoryTheory MonoidalCategory Weight
 set_option maxHeartbeats 1000000
 
@@ -49,8 +50,13 @@ theorem projection_left_unit (X : Summand hq) :
   intro a f
   change 𝟙_ Q ◁ (P).map f ≫ _ = 𝟙_ Q ◁ (P).map f ≫ _
   rw [leftUnitor_naturality, whisker_exchange_assoc, naturality_left_assoc,
-    ← (P).map_comp, tensorLeftUnit_naturality, (P).map_comp, left_unit_on_alcove]
+    left_unit_on_alcove]
   simp only [Category.assoc]
+  apply congrArg (_ ≫ ·)
+  apply congrArg (_ ≫ ·)
+  have e := congrArg (P).map (tensorLeftUnit_naturality f)
+  rw [(P).map_comp, (P).map_comp] at e
+  exact e.symm
 
 theorem projection_right_unit (X : Summand hq) :
     (ρ_ ((P).obj X)).hom = (P).obj X ◁ (U).hom ≫
@@ -59,7 +65,12 @@ theorem projection_right_unit (X : Summand hq) :
   intro a f
   change (P).map f ▷ 𝟙_ Q ≫ _ = (P).map f ▷ 𝟙_ Q ≫ _
   rw [rightUnitor_naturality, ← whisker_exchange_assoc, naturality_right_assoc,
-    ← (P).map_comp, tensorRightUnit_naturality, (P).map_comp, right_unit_on_alcove]
+    right_unit_on_alcove]
   simp only [Category.assoc]
+  apply congrArg (_ ≫ ·)
+  apply congrArg (_ ≫ ·)
+  have e := congrArg (P).map (tensorRightUnit_naturality f)
+  rw [(P).map_comp, (P).map_comp] at e
+  exact e.symm
 
 end CatLib.VerlindeTwo.Summand

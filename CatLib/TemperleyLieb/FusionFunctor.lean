@@ -5,6 +5,7 @@ Adapted for CatLib from quantum-topology 4934c65, Lemmas/TemperleyLieb/FusionFun
 module
 
 public import CatLib.TemperleyLieb.Fusion
+public import CatLib.CategoryTheory.Monoidal.LinearQuotient
 public import CatLib.TemperleyLieb.MinimalIdeal
 public import CatLib.TemperleyLieb.FusionStep
 public import CatLib.CategoryTheory.Semisimple.PieriRecursion
@@ -90,69 +91,12 @@ theorem tensorHom_comp_tensorHom_of_eq {l m n l' m' n' : ℕ}
     tensorHom x x' ≫ tensorHom y y' = tensorHom z z' :=
   (tensorHom_comp_tensorHom x y x' y').trans (congrArg₂ tensorHom h h')
 
-/-- Juxtaposition with a fixed object on the right, as a functor on the idempotent completion of
-the Temperley–Lieb category. -/
-noncomputable def karoubiTensorRight (R : Idempotents.Karoubi (TLCat k δ)) :
-    Idempotents.Karoubi (TLCat k δ) ⥤ Idempotents.Karoubi (TLCat k δ) where
-  obj P := karoubiTensor P R
-  map {P P'} f :=
-    { f := tensorHom (m := P.X) (n := P'.X) (m' := R.X) (n' := R.X) f.f R.p
-      comm := by
-        have hR : R.p ≫ R.p = R.p := R.idem
-        have hf : f.f ≫ P'.p = f.f := Idempotents.Karoubi.comp_p f
-        have hf' : P.p ≫ f.f = f.f := Idempotents.Karoubi.p_comp f
-        have h1 := tensorHom_comp_tensorHom_of_eq (l := P.X) (m := P'.X) (n := P'.X) (l' := R.X)
-          (m' := R.X) (n' := R.X) hf hR
-        have h2 := tensorHom_comp_tensorHom_of_eq (l := P.X) (m := P.X) (n := P'.X) (l' := R.X)
-          (m' := R.X) (n' := R.X) hf' hR
-        exact (congrArg (fun z => (karoubiTensor P R).p ≫ z) h1).trans h2 }
-  map_id P := by
-    apply Idempotents.Karoubi.hom_ext
-    rfl
-  map_comp {P P' P''} f g := by
-    apply Idempotents.Karoubi.hom_ext
-    have hR : R.p ≫ R.p = R.p := R.idem
-    exact (tensorHom_comp_tensorHom_of_eq (l := P.X) (m := P'.X) (n := P''.X) (l' := R.X)
-      (m' := R.X) (n' := R.X) (x := f.f) (y := g.f) rfl hR).symm
+/-- Juxtaposition is the Karoubi tensor product. -/
+noncomputable abbrev karoubiTensorRight (R : Idempotents.Karoubi (TLCat k δ)) :=
+  MonoidalCategory.tensorRight R
 
-/-- Juxtaposition with a fixed object on the left, as a functor on the idempotent completion of
-the Temperley–Lieb category. -/
-noncomputable def karoubiTensorLeft (R : Idempotents.Karoubi (TLCat k δ)) :
-    Idempotents.Karoubi (TLCat k δ) ⥤ Idempotents.Karoubi (TLCat k δ) where
-  obj P := karoubiTensor R P
-  map {P P'} f :=
-    { f := tensorHom (m := R.X) (n := R.X) (m' := P.X) (n' := P'.X) R.p f.f
-      comm := by
-        have hR : R.p ≫ R.p = R.p := R.idem
-        have hf : f.f ≫ P'.p = f.f := Idempotents.Karoubi.comp_p f
-        have hf' : P.p ≫ f.f = f.f := Idempotents.Karoubi.p_comp f
-        have h1 := tensorHom_comp_tensorHom_of_eq (l := R.X) (m := R.X) (n := R.X) (l' := P.X)
-          (m' := P'.X) (n' := P'.X) hR hf
-        have h2 := tensorHom_comp_tensorHom_of_eq (l := R.X) (m := R.X) (n := R.X) (l' := P.X)
-          (m' := P.X) (n' := P'.X) hR hf'
-        exact (congrArg (fun z => (karoubiTensor R P).p ≫ z) h1).trans h2 }
-  map_id P := by
-    apply Idempotents.Karoubi.hom_ext
-    rfl
-  map_comp {P P' P''} f g := by
-    apply Idempotents.Karoubi.hom_ext
-    have hR : R.p ≫ R.p = R.p := R.idem
-    exact (tensorHom_comp_tensorHom_of_eq (l := R.X) (m := R.X) (n := R.X) (l' := P.X)
-      (m' := P'.X) (n' := P''.X) (x' := f.f) (y' := g.f) hR rfl).symm
-
-/-- Juxtaposition with a fixed object on the right is additive on morphisms. -/
-instance karoubiTensorRight_additive (R : Idempotents.Karoubi (TLCat k δ)) :
-    (karoubiTensorRight R).Additive where
-  map_add {P P'} {f g} := by
-    apply Idempotents.Karoubi.hom_ext
-    exact tensorHom_add_left (m := P.X) (n := P'.X) (m' := R.X) (n' := R.X) f.f g.f R.p
-
-/-- Juxtaposition with a fixed object on the left is additive on morphisms. -/
-instance karoubiTensorLeft_additive (R : Idempotents.Karoubi (TLCat k δ)) :
-    (karoubiTensorLeft R).Additive where
-  map_add {P P'} {f g} := by
-    apply Idempotents.Karoubi.hom_ext
-    exact tensorHom_add_right (m := R.X) (n := R.X) (m' := P.X) (n' := P'.X) R.p f.f g.f
+noncomputable abbrev karoubiTensorLeft (R : Idempotents.Karoubi (TLCat k δ)) :=
+  MonoidalCategory.tensorLeft R
 
 /-- If the difference of two morphisms is negligible, so is the difference of their
 juxtapositions with a morphism on the right. -/
@@ -172,29 +116,35 @@ theorem isNegligible_tensorHom_sub_right {m n m' n' : ℕ}
   rw [← tensorHom_sub_right]
   exact h.tensorHom_left u
 
-/-- Juxtaposition with a fixed object on the right, on the idempotent completion of the
-Temperley–Lieb category divided by its negligible morphisms. -/
-noncomputable def fusionRight (R : Idempotents.Karoubi (TLCat k δ)) :
-    Quotient (karoubiNegligibleRel k δ) ⥤ Quotient (karoubiNegligibleRel k δ) :=
-  CategoryTheory.Quotient.lift _
-    (karoubiTensorRight R ⋙ Quotient.functor (karoubiNegligibleRel k δ))
-    (fun P P' f g h => by
-      apply CategoryTheory.Quotient.sound
-      have h' : IsNegligible k δ (f.f - g.f) := h
-      exact isNegligible_tensorHom_sub_left (m := P.X) (n := P'.X) (m' := R.X) (n' := R.X) h'
-        R.p)
+/-- Negligible morphisms form a tensor ideal on the idempotent completion. -/
+instance karoubiNegligibleRel.tensorStable :
+    TensorStable (karoubiNegligibleRel k δ) where
+  left R {P P' f g} h :=
+    isNegligible_tensorHom_sub_right (m := P.X) (n := P'.X) (m' := R.X) (n' := R.X)
+      (x := f.f) (y := g.f) h R.p
+  right {P P' f g} R h :=
+    isNegligible_tensorHom_sub_left (m := P.X) (n := P'.X) (m' := R.X) (n' := R.X)
+      (x := f.f) (y := g.f) h R.p
 
-/-- Juxtaposition with a fixed object on the left, on the idempotent completion of the
-Temperley–Lieb category divided by its negligible morphisms. -/
-noncomputable def fusionLeft (R : Idempotents.Karoubi (TLCat k δ)) :
-    Quotient (karoubiNegligibleRel k δ) ⥤ Quotient (karoubiNegligibleRel k δ) :=
-  CategoryTheory.Quotient.lift _
-    (karoubiTensorLeft R ⋙ Quotient.functor (karoubiNegligibleRel k δ))
-    (fun P P' f g h => by
-      apply CategoryTheory.Quotient.sound
-      have h' : IsNegligible k δ (f.f - g.f) := h
-      exact isNegligible_tensorHom_sub_right (m := P.X) (n := P'.X) (m' := R.X) (n' := R.X) h'
-        R.p)
+instance karoubiNegligibleRel.monoidalPreadditive :
+    MonoidalPreadditive (Quotient (karoubiNegligibleRel k δ)) :=
+  TensorStable.monoidalPreadditive _ (karoubiNegligibleRel.add k δ)
+
+instance karoubiNegligibleRel.monoidalLinear :
+    MonoidalLinear k (Quotient (karoubiNegligibleRel k δ)) :=
+  TensorStable.monoidalLinear _ k (karoubiNegligibleRel.smul k δ)
+
+instance karoubiNegligibleRel.functor_linear :
+    (Quotient.functor (karoubiNegligibleRel k δ)).Linear k where
+  map_smul := by intros; rfl
+
+/-- The right and left fusion functors are the usual tensor functors in
+the quotient monoidal category. -/
+noncomputable abbrev fusionRight (R : Idempotents.Karoubi (TLCat k δ)) :=
+  MonoidalCategory.tensorRight ((Quotient.functor (karoubiNegligibleRel k δ)).obj R)
+
+noncomputable abbrev fusionLeft (R : Idempotents.Karoubi (TLCat k δ)) :=
+  MonoidalCategory.tensorLeft ((Quotient.functor (karoubiNegligibleRel k δ)).obj R)
 
 /-- The functor `fusionRight R` on the image of a morphism of the idempotent completion. -/
 theorem fusionRight_map (R : Idempotents.Karoubi (TLCat k δ))
@@ -209,26 +159,6 @@ theorem fusionLeft_map (R : Idempotents.Karoubi (TLCat k δ))
     (fusionLeft R).map ((Quotient.functor (karoubiNegligibleRel k δ)).map f) =
       (Quotient.functor (karoubiNegligibleRel k δ)).map ((karoubiTensorLeft R).map f) :=
   rfl
-
-/-- Juxtaposition with a fixed object on the right is additive on the quotient. -/
-instance fusionRight_additive (R : Idempotents.Karoubi (TLCat k δ)) :
-    (fusionRight R).Additive where
-  map_add {X Y} {f g} := by
-    obtain ⟨f, rfl⟩ := (Quotient.functor (karoubiNegligibleRel k δ)).map_surjective f
-    obtain ⟨g, rfl⟩ := (Quotient.functor (karoubiNegligibleRel k δ)).map_surjective g
-    rw [← Functor.map_add, fusionRight_map, fusionRight_map, fusionRight_map, Functor.map_add,
-      Functor.map_add]
-    rfl
-
-/-- Juxtaposition with a fixed object on the left is additive on the quotient. -/
-instance fusionLeft_additive (R : Idempotents.Karoubi (TLCat k δ)) :
-    (fusionLeft R).Additive where
-  map_add {X Y} {f g} := by
-    obtain ⟨f, rfl⟩ := (Quotient.functor (karoubiNegligibleRel k δ)).map_surjective f
-    obtain ⟨g, rfl⟩ := (Quotient.functor (karoubiNegligibleRel k δ)).map_surjective g
-    rw [← Functor.map_add, fusionLeft_map, fusionLeft_map, fusionLeft_map, Functor.map_add,
-      Functor.map_add]
-    rfl
 
 end Functors
 
@@ -351,12 +281,7 @@ theorem finrank_hom_fusionRight_strand (t : ℕ)
     exists_biproduct_karoubiTensor_strand (k := K) (δ := δ) t
       fun j hj => isUnit_iff_ne_zero.mpr (hΔ j hj)
   let Q := Quotient.functor (karoubiNegligibleRel K δ)
-  refine finrank_hom_of_binary (Q.map i₁) (Q.map p₁) (Q.map i₂) (Q.map p₂) ?_ ?_ ?_ ?_ ?_ V
-  · rw [← Q.map_comp, h₁, Q.map_id]
-  · rw [← Q.map_comp, h₂, Q.map_id]
-  · rw [← Q.map_comp, h₁₂, Q.map_zero]
-  · rw [← Q.map_comp, h₂₁, Q.map_zero]
-  · rw [← Q.map_comp, ← Q.map_comp, ← Q.map_add, hsum, Q.map_id]
+  exact finrank_hom_of_binary_map Q i₁ p₁ i₂ p₂ h₁ h₂ h₁₂ h₂₁ hsum V
 
 /-- **The fusion rules of SU(2) at level `k` from a Schur family.** Let the Chebyshev values
 `Δ 0, …, Δ k` at the loop value be nonzero, and in the idempotent completion of the

@@ -6,7 +6,7 @@ Created: 2026-12-11 01:20:23 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.LiftedModels
-public import CatLib.FusionCategory.Grading.LiftedTwist
+public import CatLib.FusionCategory.Grading.LiftedClassification
 
 public import CatLib.FusionCategory.Grading.CrossedExtensionClassification
 public import CatLib.FusionCategory.Grading.CrossedNeutralObstruction
@@ -382,6 +382,25 @@ open CatLib.PicardMultiplication
 #check CatLib.LiftedExtension.cocycleTwist
 #check CatLib.LiftedExtension.cocycleTwist_equivalent_iff
 #check CatLib.LiftedExtension.classification
+#check CatLib.LiftedExtension.classifiedBy_twist
 #check CatLib.LiftedExtension.classification_cocycle
 #check CatLib.LiftedExtension.isTwist_iff_normalized
 #check CatLib.LiftedExtension.existsUnique_twist
+
+-- The fourth k-invariant on the monoidal nerve of braided autoequivalences.
+-- Taking the ratio of the short and long paths in the pentagon changes
+-- the sign of the long-over-short sector obstruction.
+#check CatLib.BraidedAut.isFourthKInvariant_iff
+#check CatLib.BraidedAut.short_sectorObstruction₄_eq_pullback
+#check CatLib.BraidedAut.isFourthObstruction_iff
+#check CatLib.BraidedAut.fourth_obstruction_classification
+#check CatLib.BraidedAut.isFourthObstruction_reindex_iff
+#check CatLib.BraidedAut.nonempty_liftedExtension_iff_fourthPullbackULift
+#check CatLib.BraidedAut.liftedExtension_torsor_reindex
+#check CatLib.MonoidalSimplex.scalarULiftEquiv_fourthPullback
+#check CatLib.BraidedAut.fourthObstructionULift_eq_pullback
+#check CatLib.BraidedAut.fourthObstructionULift_precomp
+#check CatLib.LiftedExtension.existsUnique_torsor
+#check CatLib.LiftedExtension.isTwist_reindex_iff
+#check CatLib.LiftedExtension.isTwistULift_cocycle_iff
+#check CatLib.BraidedAut.fourth_obstruction_classification_ulift

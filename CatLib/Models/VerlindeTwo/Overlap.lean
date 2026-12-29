@@ -6,6 +6,7 @@ Created: 2026-12-12 19:36:47 +08:00
 module
 
 public import CatLib.Models.VerlindeTwo.Channels
+public import CatLib.Models.TambaraYamagami.IsingParameter
 import Mathlib.Tactic.IntervalCases
 
 /-! # Recoupling from the truncated quantum tensor product

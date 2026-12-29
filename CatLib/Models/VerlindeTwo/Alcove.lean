@@ -6,9 +6,10 @@ Created: 2026-12-12 19:31:48 +08:00
 module
 
 public import CatLib.HopfAlgebra.Quantum.SL2.Antipode
-public import CatLib.Models.TambaraYamagami.IsingParameter
-public import Mathlib.LinearAlgebra.Matrix.Kronecker
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import CatLib.HopfAlgebra.Quantum.SL2.WeylRelations
 import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.DeriveFintype
 
 /-! # Alcove modules for quantum sl₂ at level two
 
@@ -22,7 +23,6 @@ the quantum integer [2] is q − q³. The coproduct convention is EGNO
 noncomputable section
 namespace CatLib.VerlindeTwo
 open QuantumSL2Generator Matrix
-open scoped Kronecker
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 
@@ -78,24 +78,52 @@ theorem inverse : q⁻¹ = -q^3 := by
   apply inv_eq_of_mul_eq_one_right
   rw [mul_neg,← pow_succ',fourth hq,neg_neg]
 
-variable [CharZero k]
+open CatLib.QuantumSL2 QuantumGroup
+
+theorem parameter_ne_inv : (parameter hq : k) ≠ (parameter hq : k)⁻¹ := by
+  change q ≠ q⁻¹
+  intro e
+  apply hq.pow_ne_one_of_pos_of_lt (show 2 ≠ 0 by decide) (by decide)
+  rw [sq, ← mul_inv_cancel₀ (hq.ne_zero (by decide))]
+  exact congrArg (q * ·) e
+
+theorem quantumInteger_two : quantumInteger k (parameter hq) 2 = q - q^3 := by
+  change quantumInteger k (parameter hq) (1 + 1) = _
+  rw [quantumInteger_add, Weyl.integer_one _ (parameter_ne_inv hq), weight_eq, weight_eq,
+    show (parameter hq : k) = q by rfl, zpow_one, zpow_neg_one, inverse hq]
+  ring
+
+/-- The three explicit matrices use the divided-power basis of the Weyl modules. -/
+theorem action_eq_weyl (a : Weight) :
+    action q a = Weyl.act (parameter hq) (highest a) := by
+  have hinv : (q ^ 2)⁻¹ = -q ^ 2 := by
+    apply inv_eq_of_mul_eq_one_right
+    have := fourth hq
+    grind
+  have h1 := Weyl.integer_one _ (parameter_ne_inv hq)
+  have h2 := quantumInteger_two hq
+  have hp : (parameter hq : k) = q := rfl
+  funext g
+  cases g <;> cases a <;> ext i j <;>
+    simp only [BasisIndex, highest] at i j <;> fin_cases i <;> fin_cases j <;>
+    norm_num [action, Weyl.act, Weyl.wt, torus, highest, diagonal_apply, weight_eq, hp,
+      h1, h2, zpow_neg, inverse hq, hinv]
 
 include hq in
 theorem denominator : (q - q⁻¹)⁻¹ = -(q+q^3)/2 := by
+  have ht : (2 : k) ≠ 0 := by
+    intro h
+    apply hq.pow_ne_one_of_pos_of_lt (show 4 ≠ 0 by decide) (by decide)
+    rw [fourth hq, neg_eq_iff_add_eq_zero, one_add_one_eq_two, h]
   rw [inverse hq]
   apply inv_eq_of_mul_eq_one_right
   have h := fourth hq
+  field_simp
   grind
 
 theorem relations (a : Weight) : QuantumSL2.Relations (parameter hq) (action q a) := by
-  have h := fourth hq
-  have hp : (parameter hq : k) = q := rfl
-  constructor <;> try simp only [hp, denominator hq]
-  all_goals
-    cases a <;> ext i j <;>
-      simp only [BasisIndex, highest] at i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, BasisIndex, highest, Fin.sum_univ_succ, action, torus,
-        inverse hq] <;> grind
+  rw [action_eq_weyl hq]
+  exact Weyl.relations _ _
 
 /-- The three actual representations of the Drinfeld–Jimbo algebra. -/
 def representation (a : Weight) :
@@ -109,12 +137,16 @@ def representation (a : Weight) :
 variable (q)
 
 /-- The tensor actions obtained by applying the coproduct to the four generators. -/
-def pairAction (a b : Weight) (g : QuantumSL2Generator) :
-    Matrix (BasisIndex a × BasisIndex b) (BasisIndex a × BasisIndex b) k :=
-  match g with
-  | E => action q a E ⊗ₖ action q b K + (1 : Matrix (BasisIndex a) _ k) ⊗ₖ action q b E
-  | F => action q a F ⊗ₖ (1 : Matrix (BasisIndex b) _ k) + action q a Kinv ⊗ₖ action q b F
-  | K => action q a K ⊗ₖ action q b K
-  | Kinv => action q a Kinv ⊗ₖ action q b Kinv
+abbrev pairAction (a b : Weight) : QuantumSL2.Operators k (BasisIndex a × BasisIndex b) :=
+  QuantumSL2.tensor (action q a) (action q b)
+
+theorem action_K_torus (a : Weight) :
+    action q a K = diagonal (fun i => torus q a i.val) := by
+  ext i j
+  simp [action, diagonal_apply]
+
+theorem pairAction_K_torus (a b : Weight) :
+    pairAction q a b K = diagonal (fun p => torus q a p.1.val * torus q b p.2.val) := by
+  rw [pairAction, QuantumSL2.tensor, action_K_torus, action_K_torus, diagonal_kronecker_diagonal]
 
 end CatLib.VerlindeTwo

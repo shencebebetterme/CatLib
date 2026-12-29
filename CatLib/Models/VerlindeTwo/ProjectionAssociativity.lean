@@ -13,6 +13,7 @@ public import CatLib.Models.VerlindeTwo.AssociatorNaturality
 @[expose] public section
 noncomputable section
 namespace CatLib.VerlindeTwo.Summand
+open QuantumSL2.Generators.Summand (tensorMap tensorAssoc)
 open CategoryTheory MonoidalCategory
 set_option maxHeartbeats 1100000
 

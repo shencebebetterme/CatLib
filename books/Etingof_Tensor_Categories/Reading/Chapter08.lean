@@ -20,6 +20,7 @@ public import CatLib.GroupTheory.QuadraticBicharacter
 public import CatLib.TensorCategory.Pivotal.Semisimplification
 public import CatLib.Modular.CentralCharge
 public import CatLib.Models.SlTwo.SU2
+public import CatLib.Models.SlTwo.QuantumMonoidal
 public import CatLib.ModularFunctor.HandleBlocks
 public import CatLib.ModularFunctor.TorusSurgery
 public import CatLib.TensorCategory.Crossed.Gauging.Biequivalence
@@ -148,6 +149,9 @@ public import CatLib.FusionCategory.Grading.PointedCentralizer
 public import CatLib.FusionCategory.Dimension.Commuting
 public import CatLib.FusionCategory.ProjectiveCentralizerClasses
 public import CatLib.FusionCategory.Grading.InvertibleMonodromy
+public import CatLib.FusionCategory.Grading.LiftedClassification
+public import CatLib.FusionCategory.Morita.CenterFullyFaithful
+public import CatLib.TwoCategory.Modules.Relative.EndUniqueness
 public import CatLib.TensorCategory.Deequivariantization.BraidedFusion
 public import CatLib.FusionCategory.Dimension.CategoricalJoin
 public import CatLib.FusionCategory.CentralizerRows
@@ -1092,6 +1096,13 @@ open CategoryTheory MonoidalCategory
 -- fractional powers. The level alcove indexes the simples, and the Weyl sum gives S.
 -- For sl₂ use Lusztig’s quantum group. At level k = ℓ − 2 the twist on V_m is q^{m(m+2)/2}.
 -- The checks realize these sl₂ rules at every level by the complex recoupling model.
+-- For each positive level the quotient by negligible divided-power intertwiners
+-- at the standard parameter is tensor equivalent to that model. Here the twist
+-- formula is for the recoupling category.
+#check QuantumSL2.Weyl.exhaustive
+#check QuantumSL2.Weyl.wall_isZero
+#check QuantumSL2.Weyl.decomposition
+#check QuantumSL2.Weyl.principal_tensor_equivalent
 #check SlTwo.SU2.modular
 #check SlTwo.SU2.rank
 #check SlTwo.SU2.tensorLines
@@ -1647,10 +1658,22 @@ open CategoryTheory MonoidalCategory
 #check Witt.exists_unique_anisotropic
 
 -- §8.27.2 (pp. 263–264) identifies the Brauer–Picard group with braided autoequivalences of the
--- center. The checks give center transport and its product law. Bijectivity on classes and
--- the calculation of the orthogonal group for the pointed examples are separate steps.
+-- center. For finite tensor categories over an algebraically closed field, center transport
+-- gives a group isomorphism on Morita classes. Multiplication uses the relative tensor
+-- product. The orthogonal group calculation for the pointed examples is separate.
 #check InvertibleBimoduleClass.centerTransport
 #check InvertibleBimoduleClass.IsProduct.centerAction_eq
+#check MoritaClasses.brauerPicard
+#check MoritaClasses.mul_of_product
+
+-- Related result of Kong and Zheng. For finite bimodule categories the endomorphism
+-- categories compose over the center of the middle finite multitensor category when
+-- it is indecomposable. In characteristic zero, between nonzero indecomposable
+-- multifusion categories, closed center pairs classify nonzero finite semisimple
+-- bimodule categories. Both statements assume an algebraically closed field.
+#check FiniteBimoduleCategory.endTensorProduct
+#check FiniteBimoduleCategory.endTensorProduct_unique
+#check FiniteSemisimpleBimoduleCategory.centerPairEquiv
 
 -- §8.27.3 (pp. 264–265). For E maximal Tannakian in C, de-equivariantize E′ by E.
 -- The core is independent of E and weakly anisotropic. The ordinary, super and Ising types
@@ -1670,6 +1693,16 @@ open CategoryTheory MonoidalCategory
 #check FusionGrading.extensionClassification
 #check crossedExtensionClassification
 #check PicardModule.picard_equivalent_braidedAutGroupoid
+
+-- Fix an action of a finite group G by braided tensor autoequivalences of a nondegenerate
+-- braided fusion category over an algebraically closed field k of characteristic zero.
+-- A marked crossed extension realizing the action exists precisely when the pullback of
+-- the fourth k-invariant vanishes. Then the classes over this action form an H³(G,kˣ)-torsor.
+#check BraidedAut.nonempty_liftedExtension_iff_fourthKInvariant
+#check BraidedAut.fourthObstructionULift_eq_pullback
+#check BraidedAut.fourth_obstruction_classification_ulift
+#check LiftedExtension.exists_torsor
+#check LiftedExtension.existsUnique_twist
 
 -- §8.27.5 (p. 266). For SLₙ the representation and Verlinde rings are categorified by
 -- quantum groups up to cocycle twisting of the associator. The check gives the sl₂

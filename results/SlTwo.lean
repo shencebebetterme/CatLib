@@ -17,7 +17,7 @@ level `k : ℕ`. We use the convention that the weight `a` has spin `a/2`.
 
 open CatLib.SlTwo
 
-/-! ## Generic parameters and the level-two quotient -/
+/-! ## Generic parameters and the tilting quotient -/
 
 -- At infinite order, tensoring with the fundamental module gives a splitting.
 -- The recurrence determines all products of string classes in the Grothendieck ring.
@@ -26,6 +26,28 @@ open CatLib.SlTwo
 #check Generic.clebschGordan
 #check Generic.commute
 
+-- The order of q² is the level plus two. The affine wall is negligible.
+-- The alcove exhausts the simples of the divided-power trace quotient.
+open CatLib.QuantumSL2
+#check Weyl.tensorStable
+#check Weyl.wall_isZero
+#check Weyl.exhaustive
+#check Weyl.multiplicity
+#check Weyl.decomposition
+#check Weyl.fusionCategory
+
+-- Over ℂ at positive level, any such q gives a linear equivalence with
+-- a natural binary comparison. At q = exp(πi/(ℓ+2)) the equivalence
+-- admits coherent tensor constraints and preserves the fundamental object.
+#check Weyl.su2
+#check Weyl.lineIso
+#check Weyl.tensorComparison
+#check Weyl.su2_monoidal
+#check Weyl.su2_monoidal_iff_parameter
+#check Weyl.spinHalfIso
+#check Weyl.principal_tensor_equivalent
+#check Weyl.principal_inv_tensor_equivalent
+
 -- At a primitive eighth root, Clebsch–Gordan maps make the projection
 -- monoidal. The quantum trace quotient has three simple classes.
 #check CatLib.VerlindeTwo.inc_dividedPower
@@ -33,6 +55,8 @@ open CatLib.SlTwo
 #check CatLib.VerlindeTwo.recoupling_on_modules
 #check CatLib.VerlindeTwo.Summand.projectionCore
 #check CatLib.VerlindeTwo.Summand.rank
+#check CatLib.VerlindeTwo.tiltingQuotientEquivalence
+#check CatLib.VerlindeTwo.quotientComparisonIsMonoidal
 
 /-! ## The categories and the comparison functor -/
 

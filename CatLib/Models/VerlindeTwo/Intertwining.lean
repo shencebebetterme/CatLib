@@ -30,7 +30,7 @@ theorem inc_intertwines (a b c : Weight) (g : QuantumSL2Generator) :
       simp only [BasisIndex, highest] at i j l <;>
       fin_cases i <;> fin_cases j <;> fin_cases l <;>
       simp [Matrix.mul_apply, Fintype.sum_prod_type, BasisIndex, highest, Fin.sum_univ_succ,
-        inc, incEntry, pairAction, action, torus, Matrix.one_apply] <;> grind
+        inc, incEntry, pairAction, QuantumSL2.tensor, action, torus, Matrix.one_apply] <;> grind
   · simp [inc_zero q h]
 
 theorem proj_intertwines (a b c : Weight) (g : QuantumSL2Generator) :
@@ -42,7 +42,7 @@ theorem proj_intertwines (a b c : Weight) (g : QuantumSL2Generator) :
       simp only [BasisIndex, highest] at i j l <;>
       fin_cases i <;> fin_cases j <;> fin_cases l <;>
       simp [Matrix.mul_apply, Fintype.sum_prod_type, BasisIndex, highest, Fin.sum_univ_succ,
-        proj, projEntry, pairAction, action, torus, Matrix.one_apply] <;> grind
+        proj, projEntry, pairAction, QuantumSL2.tensor, action, torus, Matrix.one_apply] <;> grind
   · simp [proj_zero q h]
 
 end CatLib.VerlindeTwo

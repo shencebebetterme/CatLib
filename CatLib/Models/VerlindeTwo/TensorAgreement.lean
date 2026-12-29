@@ -5,7 +5,7 @@ Created: 2026-12-12 20:34:29 +08:00
 -/
 module
 
-public import CatLib.Models.VerlindeTwo.TensorConstraints
+public import CatLib.Models.VerlindeTwo.TensorBifunctor
 public import CatLib.Models.VerlindeTwo.QuotientPaths
 
 /-! # Comparing tensor constraints with the chosen fusion bases
@@ -18,6 +18,7 @@ Thus neither whiskering nor changing presentations adds a gauge scalar.
 @[expose] public section
 noncomputable section
 namespace CatLib.VerlindeTwo.Summand
+open QuantumSL2.Generators.Summand (tensorMap tensorLeftUnit tensorRightUnit tensorAssoc)
 open CategoryTheory Matrix Weight
 open scoped Kronecker
 set_option backward.isDefEq.respectTransparency false

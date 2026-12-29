@@ -893,8 +893,12 @@ identify every category and test the classification in independent object and mo
   acts on equivalence classes preserving the neutral marking and the lift comparison.
   [Normalized cocycle twists](../../CatLib/FusionCategory/Grading/LiftedTwist.lean)
   compute the translation between any two extensions.
+  The [universal class and its pullback](../../CatLib/FusionCategory/Grading/PicardExtensionCriterion.lean)
+  give the obstruction for every monoidal lift. The
+  [classification for larger groups](../../CatLib/FusionCategory/Grading/LiftedClassification.lean)
+  keeps both the cohomology classes and the marked extensions over the original finite group.
 * For R964 the [balanced product of endofunctors](../../CatLib/TwoCategory/Modules/Relative/EndUniversal.lean)
-  has a [unique compatible monoidal comparison](../../CatLib/TwoCategory/Modules/Relative/EndUniqueness.lean).
+  has a [compatible monoidal comparison](../../CatLib/TwoCategory/Modules/Relative/EndUniqueness.lean).
   [Target exactness](../../CatLib/FusionCategory/Morita/RelativeEndExact.lean) follows from the module hypotheses.
   R965 includes [reconstruction of exact modules by their full centers](../../CatLib/TensorCategory/Module/ActionEnd/OrbitReconstruction.lean).
   Recovering the [enveloping action](../../CatLib/FusionCategory/Morita/EnvelopingRecovery.lean)
@@ -918,11 +922,18 @@ identify every category and test the classification in independent object and mo
   and the [Weyl character identity](../../CatLib/HopfAlgebra/Quantum/HighestWeight/WeylFiniteType.lean).
   In R130 the [tensor decomposition and character identity](../../CatLib/HopfAlgebra/Quantum/HighestWeight/SimpleTensor.lean)
   use one list of dominant weights. The [representation ring](../../CatLib/HopfAlgebra/Quantum/HighestWeight/RepresentationRing.lean)
-  is the Weyl-invariant ring. The coefficients count the
+  of finite-dimensional type-one modules is the Weyl-invariant integral group ring
+  for finite type over an algebraically closed field of characteristic different from two
+  with parameter of infinite order. The coefficients count the
   [simple summands](../../CatLib/HopfAlgebra/Quantum/HighestWeight/SimpleClasses.lean).
 * R338 includes the [Temperley–Lieb comparison](../../CatLib/TemperleyLieb/SlTwoRealization.lean)
   and the [level-two quotient](../../CatLib/TemperleyLieb/VerlindeTwo.lean).
-  Identification with the quantum tilting quotient at general level remains open here.
+  At every positive level, [Weyl modules in the tilting quotient](../../CatLib/Models/SlTwo/QuantumFusion.lean)
+  give all the simple objects. The [Jones–Wenzl comparison](../../CatLib/TemperleyLieb/TiltingComparison.lean)
+  extends to [finite sums](../../CatLib/TemperleyLieb/AdditiveCompletion.lean).
+  The precise parameters admitting a strong monoidal comparison differ for
+  [positive-loop Temperley–Lieb](../../CatLib/TemperleyLieb/TiltingMonoidal.lean)
+  and [the recoupling model](../../CatLib/Models/SlTwo/QuantumMonoidal.lean).
   R448 uses the [Hecke action](../../CatLib/Models/SlTwo/Hecke.lean).
   R780 identifies the [second highest-weight representation with cover homology](../../CatLib/BraidGroup/LawrenceKrammer/WeightTwo/Homology.lean).
 * For R533 and R4614 see [encircling on the handle](../../CatLib/ModularFunctor/HandleEncircling.lean),
@@ -937,3 +948,7 @@ identify every category and test the classification in independent object and mo
   [Module equivalence classes](../../CatLib/Models/SlTwo/ModuleClasses.lean)
   and [algebra isomorphism classes](../../CatLib/Models/SlTwo/ExtensionClasses.lean)
   are classified by their allowed ranks in CatLib’s complex SU(2) model.
+  The [module classification](../../CatLib/Models/SlTwo/QuantumModuleClasses.lean)
+  and [algebra classification](../../CatLib/Models/SlTwo/QuantumExtensions.lean)
+  extend to the principal tilting quotient with its
+  [transported ribbon structure](../../CatLib/Models/SlTwo/QuantumRibbon.lean).

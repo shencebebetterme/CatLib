@@ -20,7 +20,7 @@ corresponding F-entry times the identity, in the chosen channel bases.
 @[expose] public section
 noncomputable section
 namespace CatLib.VerlindeTwo.Summand
-open CategoryTheory Matrix
+open CategoryTheory Matrix CatLib.QuantumSL2
 open scoped Kronecker
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000

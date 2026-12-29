@@ -5,7 +5,7 @@ Created: 2026-12-12 13:41:49 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Monoidal.Quotient
+public import CatLib.CategoryTheory.Linear.TraceTensor
 public import CatLib.TensorCategory.Pivotal.TraceIdeal
 public import CatLib.TensorCategory.Pivotal.Hierarchy
 public import CatLib.TensorCategory.QuantumTraceLaws
@@ -48,7 +48,7 @@ instance quotientRigid [RigidCategory C] : RigidCategory Q where
 variable [RightRigidCategory C] (p : PivotalStructure C)
 
 /-- The descended pivot has components `[p_X] : [X] ≅ [Xᘁᘁ]`. -/
-def projectPivot : PivotalStructure Q where
+@[instance_reducible] def projectPivot : PivotalStructure Q where
   iso := NatIso.ofComponents (fun X => (F).mapIso (p.iso.app X.as)) (by
     rintro _ _ ⟨f⟩
     exact congrArg (F).map (p.iso.hom.naturality f))
@@ -65,34 +65,6 @@ theorem projectPivot_spherical (h : p.IsTraceSpherical) :
   exact congrArg (F).map (h f)
 
 end TensorStable
-
-section Linear
-variable {k : Type*} [Field k] {C : Type*} [Category* C] [MonoidalCategory C]
-  [Preadditive C] [Linear k C] [MonoidalPreadditive C] [MonoidalLinear k C]
-  {V : Type*} [AddCommGroup V] [Module k V] (t : CyclicTrace k C V)
-  [TensorStable t.relation]
-
-instance CyclicTrace.monoidalPreadditive : MonoidalPreadditive t.Quot where
-  whiskerLeft_zero {X Y Z} := congrArg t.project.map
-    (MonoidalPreadditive.whiskerLeft_zero (X := X.as) (Y := Y.as) (Z := Z.as))
-  zero_whiskerRight {X Y Z} := congrArg t.project.map
-    (MonoidalPreadditive.zero_whiskerRight (X := X.as) (Y := Y.as) (Z := Z.as))
-  whiskerLeft_add := by
-    rintro X _ _ ⟨f⟩ ⟨g⟩
-    exact congrArg t.project.map (MonoidalPreadditive.whiskerLeft_add (X := X.as) f g)
-  add_whiskerRight := by
-    rintro X _ _ ⟨f⟩ ⟨g⟩
-    exact congrArg t.project.map (MonoidalPreadditive.add_whiskerRight (X := X.as) f g)
-
-instance CyclicTrace.monoidalLinear : MonoidalLinear k t.Quot where
-  whiskerLeft_smul := by
-    rintro X _ _ a ⟨f⟩
-    exact congrArg t.project.map (MonoidalLinear.whiskerLeft_smul X.as a f)
-  smul_whiskerRight := by
-    rintro a _ _ ⟨f⟩ X
-    exact congrArg t.project.map (MonoidalLinear.smul_whiskerRight a f X.as)
-
-end Linear
 
 namespace PivotalStructure
 
@@ -113,29 +85,12 @@ local notation "T" => p.cyclicTrace k
 
 include hs in
 /-- Sphericity makes equality of every closure stable under both whiskerings. -/
-theorem trace_tensorStable : TensorStable (T).relation where
-  left := by
-    intro X Y Z f g h a
-    have fg : f - g ∈ (T).radical Y Z := by
-      intro u
-      rw [Preadditive.sub_comp, map_sub, sub_eq_zero]
-      exact h u
-    have u := p.tensor_radical k hs (𝟙 X) fg a
-    rw [id_tensorHom, show X ◁ (f - g) = X ◁ f - X ◁ g from (tensorLeft X).map_sub,
-      Preadditive.sub_comp,
-      map_sub, sub_eq_zero] at u
-    exact u
-  right := by
-    intro Y Z f g X h a
-    have fg : f - g ∈ (T).radical Y Z := by
-      intro u
-      rw [Preadditive.sub_comp, map_sub, sub_eq_zero]
-      exact h u
-    have u := p.radical_tensor k fg (𝟙 X) a
-    rw [tensorHom_id, show (f - g) ▷ X = f ▷ X - g ▷ X from (tensorRight X).map_sub,
-      Preadditive.sub_comp,
-      map_sub, sub_eq_zero] at u
-    exact u
+theorem trace_tensorStable : TensorStable (T).relation := by
+  apply CyclicTrace.tensorStable_of_radical
+  · intro X Y Z f h
+    simpa only [id_tensorHom] using p.tensor_radical k hs (𝟙 X) h
+  · intro Y Z f X h
+    simpa only [tensorHom_id] using p.radical_tensor k h (𝟙 X)
 
 include hs in
 /-- The quotient carries the projected pivot and both projected duals.

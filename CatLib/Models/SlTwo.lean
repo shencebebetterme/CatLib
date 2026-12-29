@@ -9,7 +9,8 @@ public import CatLib.Models.SlTwo.CombAxis
 public import CatLib.Models.SlTwo.HandleBlocks
 public import CatLib.Models.SlTwo.OddTwistIrreducible
 
-public import CatLib.Models.SlTwo.ExtensionClasses
+public import CatLib.Models.SlTwo.QuantumRibbon
+public import CatLib.Models.SlTwo.QuantumModuleProducts
 
 public import CatLib.Models.SlTwo.SU2
 public import CatLib.Models.SlTwo.CategoricalADE

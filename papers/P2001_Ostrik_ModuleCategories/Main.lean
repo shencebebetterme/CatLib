@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.IndecomposablePresentation
 public import CatLib.FusionCategory.SimpleModuleGenerator
+public import CatLib.Models.SlTwo.QuantumModuleProducts
 
 /-! # Module categories, weak Hopf algebras and modular invariants
 
@@ -23,3 +24,21 @@ open CatLib
 -- `m ↦ [i,m]` to modules for the connected separable algebra `[i,i]`.
 #check ModuleInternalHom.reconstructionFromSimple
 #check ModuleInternalHom.indecomposable_iff_connected_presentation
+
+-- Application to complex SU(2) at positive level k. Every nonzero indecomposable
+-- finite semisimple module category has a right module model. The spin-½ graph,
+-- up to unrooted isomorphism, ranges over ADE diagrams of Coxeter number k+2.
+-- The rank determines the class independently of the choice of model.
+#check SlTwo.SU2.module_model
+#check SlTwo.SU2.module_realization_iff
+#check SlTwo.SU2.module_equiv_iff_graph_iso
+#check SlTwo.SU2.moduleClassesEquiv
+#check SlTwo.SU2.moduleClassOf_eq_iff
+
+-- The principal divided-power quotient uses the projected standard module.
+-- Its indecomposability criterion also accepts arbitrary product factors.
+#check nonzero_indecomposable_iff_simpleSupport
+#check QuantumSL2.Weyl.Principal.ade_moduleGraph_of_products
+#check QuantumSL2.Weyl.Principal.module_equiv_iff_graph_iso_of_products
+#check QuantumSL2.Weyl.Principal.module_realization_products
+#check QuantumSL2.Weyl.Principal.exceptional_module_exists_unique

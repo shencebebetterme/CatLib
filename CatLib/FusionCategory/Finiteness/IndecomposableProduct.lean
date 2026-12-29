@@ -5,6 +5,7 @@ Created: 2026-12-29 12:10:22 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.ProductZero
 public import CatLib.FusionCategory.Finiteness.DisconnectedBlocks
 public import CatLib.TensorCategory.TensorExact
 
@@ -74,18 +75,6 @@ theorem IsIndecomposableMultitensorCategory.exists_middle_factor
   · exact not_forall.mp (fun t => x (w X t))
   · exact (y ((w (𝟙_ C) (𝟙_ C)).of_iso ((λ_ _) ≪≫ (λ_ Y)).symm)).elim
 
-private theorem zero_factors {A B : Type*} [Category* A] [Category* B]
-    {X : A} {Y : B} (h : IsZero (X,Y)) : IsZero X ∧ IsZero Y := by
-  constructor
-  · refine ⟨fun Z => ⟨⟨⟨(h.to_ (Z,Y)).1⟩, fun f => ?_⟩⟩,
-      fun Z => ⟨⟨⟨(h.from_ (Z,Y)).1⟩, fun f => ?_⟩⟩⟩
-    · exact congrArg (fun t => t.1) (h.eq_of_src (f ×ₘ 𝟙 Y) (h.to_ (Z,Y)))
-    · exact congrArg (fun t => t.1) (h.eq_of_tgt (f ×ₘ 𝟙 Y) (h.from_ (Z,Y)))
-  · refine ⟨fun Z => ⟨⟨⟨(h.to_ (X,Z)).2⟩, fun f => ?_⟩⟩,
-      fun Z => ⟨⟨⟨(h.from_ (X,Z)).2⟩, fun f => ?_⟩⟩⟩
-    · exact congrArg (fun t => t.2) (h.eq_of_src (𝟙 X ×ₘ f) (h.to_ (X,Z)))
-    · exact congrArg (fun t => t.2) (h.eq_of_tgt (𝟙 X ×ₘ f) (h.from_ (X,Z)))
-
 open Functor.Monoidal in
 /-- Any monoidal product decomposition of an indecomposable category
 has a zero factor. The targets need no linear or additive structure. -/
@@ -100,9 +89,9 @@ theorem IsIndecomposableMultitensorCategory.products
   let e := F.asEquivalence
   let X := e.inverse.obj (a,O.2)
   let Y := e.inverse.obj (O.1,b)
-  have x : ¬ IsZero X := fun h => ha (zero_factors
+  have x : ¬ IsZero X := fun h => ha (IsZero.factors
     (IsZero.of_full_of_faithful_of_isZero e.inverse (a,O.2) h)).1
-  have y : ¬ IsZero Y := fun h => hb (zero_factors
+  have y : ¬ IsZero Y := fun h => hb (IsZero.factors
     (IsZero.of_full_of_faithful_of_isZero e.inverse (O.1,b) h)).2
   obtain ⟨Z,hz⟩ := hc.exists_middle_factor k x y
   let L := CategoryTheory.Prod.fst A B

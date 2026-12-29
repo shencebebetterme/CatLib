@@ -20,7 +20,7 @@ non-scalar ones on tensor products crossing the affine wall.
 @[expose] public section
 noncomputable section
 namespace CatLib.VerlindeTwo.Summand
-open CategoryTheory Limits Weight QuantumSL2Generator
+open CategoryTheory Limits Weight QuantumSL2Generator CatLib.QuantumSL2
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 
@@ -28,7 +28,7 @@ variable {k : Type} [Field k] {q : k} (hq : IsPrimitiveRoot q 8)
     (a b c d : Weight)
 
 /-- The full tensor product before projection. -/
-def pair : Summand hq := ofWord hq (.append (.single a) b)
+def pair : Summand hq := QuantumSL2.Generators.Summand.ofWord (alcoveGenerators hq) (.append (.single a) b)
 
 variable [CharZero k]
 

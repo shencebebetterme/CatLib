@@ -10,7 +10,7 @@ import CatLib.Models.VerlindeTwo.QuantumQuotient
 noncomputable section
 
 open CatLib CategoryTheory MonoidalCategory
-open CatLib.VerlindeTwo
+open CatLib.VerlindeTwo CatLib.QuantumSL2
 
 variable {k : Type} [Field k] [CharZero k] {q : k} (hq : IsPrimitiveRoot q 8)
 
@@ -36,16 +36,16 @@ example [IsAlgClosed k] {C : Type*} [Category.{0} C] [FusionCategory k C]
 #print axioms Resolution.tensorRight
 #print axioms Resolution.radical_iff
 #print axioms pair_resolution
-#print axioms Word.resolve
+#print axioms Generators.Word.resolve
 #print axioms Envelope.resolve
 #print axioms Envelope.negligible_iff
 #print axioms Summand.qtrace
-#print axioms Summand.id_survives
-#print axioms Summand.scalar_bijective
-#print axioms Summand.generate
+#print axioms Generators.Summand.id_survives
+#print axioms Generators.Summand.scalar_bijective
+#print axioms Generators.Summand.generate
 #print axioms Summand.generators
-#print axioms Summand.SumBasis.isBilimit
-#print axioms Summand.essentiallySurjective
+#print axioms Generators.Summand.SumBasis.isBilimit
+#print axioms SchurGenerators.multiplicities_isEquivalence
 #print axioms Summand.comparison
 #print axioms Summand.tensorStructure
 #print axioms FusionMultiplicity.Rules.vertexIsBilimit
