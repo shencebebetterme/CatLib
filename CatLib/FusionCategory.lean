@@ -141,5 +141,8 @@ public import CatLib.FusionCategory.Pointed.EtaleTower
 public import CatLib.FusionCategory.SuperWitt.FibonacciImage
 public import CatLib.FusionCategory.Pointed.CondensationStages
 public import CatLib.FusionCategory.Witt.IsingProducts
+public import CatLib.FusionCategory.Witt.PropertySField
+public import CatLib.FusionCategory.Witt.FieldRules
+public import CatLib.FusionCategory.SuperWitt.FieldComparison
 
 /-! # Fusion categories, indicators and intrinsic dimensions -/

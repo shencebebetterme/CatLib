@@ -31,13 +31,13 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 
 namespace NondegenerateBraidedFusion
-variable {k : Type} [Field k] (X : NondegenerateBraidedFusion k)
+variable {k : Type*} [Field k] (X : NondegenerateBraidedFusion k)
 
 /-- Choose the ground field's Hom universe and keep the original braiding. -/
 theorem exists_wittModel :
     ∃ M : Witt.Model k, Nonempty (LinearBraidedEquivalence k M.C X.C) := by
   obtain ⟨B,c,f,⟨e⟩⟩ := BraidedFusionCategory.exists_standard_model k X.C
-  let nd := Frobenius.nondegenerate_pullback k e.equiv X.nd
+  let nd := (IsMugerNondegenerate.iff_of_equivalence e.equiv.functor).mpr X.nd
   exact ⟨Witt.ofCategory k B nd, ⟨e⟩⟩
 
 /-- The Witt class of a category of any size. -/

@@ -24,7 +24,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 variable {G C : Type*} [Group G] [Category* C] [CategoricalGroupAction G C]
 local notation "D" => EquivariantObject G C
-local notation "cc" => conjugateCarrier
+local notation "cc" => translate
 variable (k : Type*) [Field k] [FusionCategory k C] [TensorGroupAction k G C]
 local notation "I" => 𝟙_ (EquivariantObject G C)
 variable {P : ObjectProperty (EquivariantObject G C)}
@@ -45,8 +45,8 @@ theorem VanishesOn.mul_coeff (h : VanishesOn k P X w) (hp : IsTensorSubcategory 
   have eq := h (Y ⊗ V) (hp.tensor y v) (j.hom ≫ (f ⊗ₘ p))
   have e := congrArg (fun z => z ≫ (𝟙 Y.obj ⊗ₘ r) ≫ (ρ_ Y.obj).hom) eq
   simp only [Preadditive.sum_comp,zero_comp, Linear.smul_comp,
-    conjugateCarrier_comp _ X (X ⊗ I) (Y ⊗ V),conjugateCarrier_fixed _ j,
-    conjugateCarrier_tensor _ X Y I V,Category.assoc,tensorHom_comp_tensorHom_assoc,
+    translate_comp _ X (X ⊗ I) (Y ⊗ V),translate_hom _ j,
+    translate_tensor _ X Y I V,Category.assoc,tensorHom_comp_tensorHom_assoc,
     Category.comp_id,ha] at e
   have scalar (z : X.obj ⟶ Y.obj) (b : k) :
       j.hom ≫ (z ⊗ₘ (b • 𝟙 (𝟙_ C))) ≫ (ρ_ Y.obj).hom = b • z := by

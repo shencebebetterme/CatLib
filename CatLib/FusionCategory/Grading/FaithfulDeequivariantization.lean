@@ -5,7 +5,7 @@ Created: 2026-12-12 16:10:58 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.NondegenerateImage
+public import CatLib.FusionCategory.NondegenerateEquivalence
 public import CatLib.TensorCategory.Crossed.TannakianRecovery
 public import CatLib.TensorCategory.Crossed.Nondegenerate
 
@@ -25,32 +25,6 @@ open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 universe u
-
-/-- An additive braided equivalence transports triviality of the Müger center. -/
-theorem IsMugerNondegenerate.of_equivalence {C D : Type*} [Category* C] [Category* D]
-    [MonoidalCategory C] [MonoidalCategory D] [BraidedCategory C] [BraidedCategory D]
-    [Preadditive C] [Preadditive D] [HasFiniteBiproducts C] [HasFiniteBiproducts D]
-    (F : C ⥤ D) [F.Braided] [F.Additive] [F.IsEquivalence] (nd : IsMugerNondegenerate C) :
-    IsMugerNondegenerate D := by
-  funext Y
-  let X := F.objPreimage Y
-  let e : F.obj X ≅ Y := F.objObjPreimageIso Y
-  refine propext ⟨fun h => ?_, fun h => ?_⟩
-  · have cx : braidedCentralizer (⊤ : ObjectProperty C) X := fun Z _ =>
-      (centralizes_map_iff F X Z).mp (((h (F.obj Z) trivial).symm.of_mono_right e.hom).symm)
-    rw [nd] at cx
-    obtain ⟨n,⟨a⟩⟩ := cx.map F
-    exact ⟨n,⟨e.symm ≪≫ a⟩⟩
-  · have units : IsSumOfTensorUnits X := by
-      obtain ⟨n,⟨a⟩⟩ := h
-      exact (isSumOfTensorUnits_map_iff F (Functor.FullyFaithful.ofFullyFaithful F) X).mp
-        ⟨n,⟨e ≪≫ a⟩⟩
-    rw [← nd] at units
-    intro W _
-    let Z := F.objPreimage W
-    let i : F.obj Z ≅ W := F.objObjPreimageIso W
-    have c := (centralizes_map_iff F X Z).mpr (units Z trivial)
-    exact ((c.of_mono_right i.inv).symm.of_mono_right e.inv).symm
 
 namespace Deequivariantization
 open RightModules FiniteGroupRepresentations GaloisAlgebra

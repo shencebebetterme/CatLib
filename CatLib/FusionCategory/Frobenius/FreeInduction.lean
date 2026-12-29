@@ -7,6 +7,7 @@ module
 
 public import CatLib.CategoryTheory.Abelian.ProjectiveDecomposition
 public import CatLib.TensorCategory.Equivariantization.CategoricalDimension
+public import CatLib.TensorCategory.Equivariantization.InductionSimple
 public import CatLib.FusionCategory.Frobenius.Statements
 
 /-! # Frobenius quotients on free equivariant orbits
@@ -30,23 +31,6 @@ variable {G C : Type*} [Group G] [Fintype G] [Category* C] [FusionCategory ℂ C
     [CategoricalGroupAction G C] [TensorGroupAction ℂ G C] [NeZero (Fintype.card G : ℂ)]
 local notation "E" => EquivariantObject G C
 local notation "F" => EquivariantObject.induction G C
-
-theorem simple_induction (X : C) [Simple X]
-    (free : ∀ g : G, Nonempty ((act C g).obj X ≅ X) → g = 1) :
-    Simple ((F).obj X) := by
-  apply (IsMultifusionCategory.semisimple (k := ℂ) _).simple_of_end_finrank_one ℂ
-  rw [hom_induction_finrank ℂ]
-  change Module.finrank ℂ ((⨁ orbit G X) ⟶ X) = 1
-  rw [(biproductHomLinearEquiv ℂ (orbit G X) X).finrank_eq,Module.finrank_pi_fintype,
-    Finset.sum_eq_single (1 : G)]
-  · let := simple_obj (act C (1 : G)) X
-    change Module.finrank ℂ ((act C (1 : G)).obj X ⟶ X) = 1
-    rw [finrank_hom_simple_simple ℂ,ite_eq_left ⟨(oneIso G C).app X⟩]
-  · intro g _ h
-    let := simple_obj (act C g) X
-    change Module.finrank ℂ ((act C g).obj X ⟶ X) = 0
-    rw [finrank_hom_simple_simple ℂ,ite_eq_right (fun e => h (free g e))]
-  · simp
 
 theorem selfDual_induction (X : C) [Simple X] (g : G) [Simple ((F).obj X)]
     (e : X ≅ ((act C g).obj X)ᘁ) : Nonempty ((F).obj X ≅ ((F).obj X)ᘁ) := by

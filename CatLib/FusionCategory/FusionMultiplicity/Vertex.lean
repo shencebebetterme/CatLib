@@ -5,7 +5,7 @@ Created: 2026-12-10 20:30:43 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.FusionMultiplicity.Products
+public import CatLib.FusionCategory.FusionMultiplicity.SlotBasis
 public import CatLib.FusionCategory.FusionMultiplicity.Category
 
 /-! # Trivalent vertices in a multiplicity-free tensor product
@@ -28,27 +28,20 @@ variable {I : Type z} [Fintype I] [DecidableEq I] (N : Rules I Unit) (k : Type z
 
 /-- Include the summand `L c` of `L a ⊗ L b`, or use the zero map if absent. -/
 def vertex (a b c : I) : GradedVec.line k c ⟶ N.tensor (GradedVec.line k a) (GradedVec.line k b) :=
-  (homFromLine c _).symm (N.pure _ _ a b c () (lineOne a) (lineOne b))
+  N.slotVertex k a b c ()
 
 @[simp] theorem vertex_generator (a b c : I) :
     component (N.vertex k a b c) c (lineOne c) =
       N.pure _ _ a b c () (lineOne a) (lineOne b) :=
-  (homFromLine c _).apply_symm_apply _
+  N.slotVertex_generator k a b c ()
 
 /-- Project `L a ⊗ L b` to the summand in degree `c`. -/
 def vertexProj (a b c : I) : N.tensor (GradedVec.line k a) (GradedVec.line k b) ⟶ GradedVec.line k c :=
-  hom fun d => N.desc _ _ d fun i j _ =>
-    if hi : a = i then if hj : b = j then
-      (LinearMap.proj ⟨hi⟩).smulRight ((LinearMap.proj ⟨hj⟩).smulRight (fun _ => (1 : k)))
-    else 0 else 0
+  N.slotProj k a b c ()
 
 @[simp] theorem vertex_proj (a b c : I) (h : N.allows a b c ()) :
     N.vertex k a b c ≫ N.vertexProj k a b c = 𝟙 _ := by
-  apply from_line_ext
-  simp [vertexProj, h]
-  funext i
-  change (1 : k) * (1 * 1) = 1
-  simp
+  exact (N.slot_proj k a b c ⟨(),h⟩ ⟨(),h⟩).trans (ite_eq_left rfl)
 
 theorem vertex_proj_off (a b c d : I) (h : c ≠ d) :
     N.vertex k a b c ≫ N.vertexProj k a b d = 0 := by

@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.ClosedSimpleClasses
 public import CatLib.FusionCategory.Grothendieck.TableLabels
+import CatLib.FusionCategory.Grothendieck.CategoryRelabeling
 public import CatLib.FusionRing.Table.Subrings
 
 /-! # The based subring of a full fusion subcategory -/
@@ -47,10 +48,7 @@ include he in
 theorem contains_of_relabels {t : FusionTable m} {d : Fin m → Fin m} (h : t.Laws 0 d)
     (r : FusionTable.Relabels (categoryRule k S.Category) t) :
     (categoryTable k e).Contains t := by
-  obtain ⟨f,hf⟩ := r.symm
-  have eq : categoryTable k f = t := by
-    funext i j l
-    exact (hf i j l).symm
+  obtain ⟨f,eq⟩ := r.exists_categoryTable
   exact eq ▸ S.categoryTable_contains e he f (h.simple_labels k f eq).1
 
 end CatLib.ClosedSimpleClasses

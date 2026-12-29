@@ -35,6 +35,9 @@ structure Rules (I : Type z) (M : Type) [DecidableEq I] [DecidableEq M] where
 namespace Rules
 variable {I : Type z} {M : Type} {k : Type z} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] [Field k] (N : Rules I M)
 
+/-- Basis indices of the fusion space for a single trivalent vertex. -/
+abbrev Slot (a b c : I) := {i : M // N.allows a b c i}
+
 abbrev Inputs (c : I) := {p : I × I × M // N.allows p.1 p.2.1 c p.2.2}
 
 def tensor (X Y : GradedVec k I) : GradedVec k I := by

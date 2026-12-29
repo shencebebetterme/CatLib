@@ -170,6 +170,24 @@ theorem kernel_generated_by_ising {C : Type*} [Category* C] [BraidedFusionCatego
     Witt.SmallForm.hom_form (X:=X) ⟨U,a,h⟩ f]
   exact U.ising_generator db n
 
+section Comparison
+variable {L M : Type*} [Field L] [Field M] [IsAlgClosed L] [IsAlgClosed M]
+    [CharZero L] [CharZero M] (e : WittGroup L ≃+ WittGroup M)
+    (h : (Witt.isingSubgroup L).map e.toAddMonoidHom = Witt.isingSubgroup M)
+
+/-- An ordinary Witt equivalence identifying the Ising subgroups determines
+the induced equivalence of super-Witt groups. -/
+def ofWittEquiv : SuperWittGroup L ≃+ SuperWittGroup M :=
+  (quotientEquivOver L).symm.trans
+    ((QuotientAddGroup.congr _ _ e h).trans (quotientEquivOver M))
+
+@[simp] theorem ofWittEquiv_baseChange (a : WittGroup L) :
+    ofWittEquiv e h (baseChange L a) = baseChange M (e a) := by
+  rw [← quotientEquivOver_mk,ofWittEquiv,AddEquiv.trans_apply,AddEquiv.symm_apply_apply]
+  rfl
+
+end Comparison
+
 namespace ChangeField
 variable (K L M : Type) [Field K] [Field L] [Field M] [IsAlgClosed K] [IsAlgClosed L]
     [IsAlgClosed M] [CharZero K] [CharZero L] [CharZero M] [Algebra K L] [Algebra K M]
@@ -177,15 +195,12 @@ variable (K L M : Type) [Field K] [Field L] [Field M] [IsAlgClosed K] [IsAlgClos
 /-- The Witt equivalence for two fixed embeddings induces an equivalence
 of super-Witt groups, with no choice of models in its definition. -/
 def transport : SuperWittGroup L ≃+ SuperWittGroup M :=
-  (quotientEquivOver L).symm.trans
-    ((QuotientAddGroup.congr _ _ (Witt.ChangeField.transport K L M)
-      (map_isingSubgroup K L M)).trans (quotientEquivOver M))
+  ofWittEquiv (Witt.ChangeField.transport K L M) (map_isingSubgroup K L M)
 
 @[simp] theorem transport_baseChange (a : WittGroup L) :
     transport K L M (baseChange L a) =
-      baseChange M (Witt.ChangeField.transport K L M a) := by
-  rw [← quotientEquivOver_mk,transport,AddEquiv.trans_apply,AddEquiv.symm_apply_apply]
-  rfl
+      baseChange M (Witt.ChangeField.transport K L M a) :=
+  ofWittEquiv_baseChange _ _ _
 
 variable {K L M}
 

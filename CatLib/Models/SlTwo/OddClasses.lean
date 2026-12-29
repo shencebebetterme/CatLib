@@ -7,7 +7,6 @@ module
 
 public import CatLib.Models.SlTwo.OddFactors
 public import CatLib.FusionCategory.Witt.PropertySMixed
-public import CatLib.Classification.ModelClasses
 
 /-! # Witt and braided classes of the odd-level SU(2) rule
 
@@ -52,49 +51,52 @@ theorem value_order (x : Label k) : addOrderOf (value odd pos x) = 0 := by
 
 variable {X Y : Model ℂ}
 
+theorem classification : ClassifiesRule (table k) (model odd pos) where
+  realizes := realizes odd pos
+  anisotropic _ := anisotropic odd pos
+  distinct := by
+    intro x y h
+    apply value_injective odd pos
+    exact (model_class odd pos x).symm.trans (h.trans (model_class odd pos y))
+  covers X h := by
+    obtain ⟨x,e⟩ := exists_value odd pos h
+    exact ⟨x,e.symm.trans (model_class odd pos x).symm⟩
+
 theorem unique_value (h : Realizes k X) : ∃! x, value odd pos x = classOf X := by
-  obtain ⟨x,e⟩ := exists_value odd pos h
-  exact ⟨x,e,fun _ t => value_injective odd pos (t.trans e.symm)⟩
+  simpa only [model_class,eq_comm (a:=classOf X)] using
+    (classification odd pos).unique_class h
 
 /-- The canonical representative is the Deligne product of the chosen
 primitive-root adjoint model and the chosen semion model. -/
 theorem unique_model (h : Realizes k X) :
     ∃! x, Nonempty (LinearBraidedEquivalence ℂ (model odd pos x).C X.C) := by
-  have e (x : Label k) : Nonempty (LinearBraidedEquivalence ℂ (model odd pos x).C X.C) ↔
-      value odd pos x = classOf X := by
-    rw [← class_eq_iff_braided (X:=model odd pos x) (Y:=X)
-      (anisotropic odd pos (realizes odd pos x)) (anisotropic odd pos h),model_class]
-  simpa only [e] using unique_value odd pos h
+  simpa only [← class_eq_iff_braided (X:=model odd pos _) (Y:=X)
+    (anisotropic odd pos (realizes odd pos _)) (anisotropic odd pos h),model_class]
+    using unique_value odd pos h
 
 include odd pos in
 theorem witt_eq_iff (h : Realizes k X) (g : Realizes k Y) :
     classOf X = classOf Y ↔ Nonempty (LinearBraidedEquivalence ℂ X.C Y.C) :=
-  class_eq_iff_braided (anisotropic odd pos h) (anisotropic odd pos g)
+  (classification odd pos).witt_eq_iff h g
 
 include odd pos in
 theorem order (h : Realizes k X) : addOrderOf (classOf X) = 0 := by
   obtain ⟨x,e⟩ := exists_value odd pos h
   rw [← e,value_order]
 
-def index (X : {X // Realizes k X}) : Label k :=
-  (unique_value odd pos X.property).choose
+abbrev index : {X // Realizes k X} → Label k := (classification odd pos).index
 
 theorem index_spec (X : {X // Realizes k X}) :
     value odd pos (index odd pos X) = classOf X.val :=
-  (unique_value odd pos X.property).choose_spec.1
+  (model_class odd pos _).symm.trans ((classification odd pos).index_spec X).symm
 
 theorem classified :
-    ClassifiedBy (modelEquivalence (Realizes k)) (index odd pos) (fun _ => True) := by
-  have c := ClassifiedBy.ofValues (g:=fun X : {X // Realizes k X} => classOf X.val)
-    (value_injective odd pos) (index_spec odd pos)
-    (fun x => ⟨⟨model odd pos x,realizes odd pos x⟩,model_class odd pos x⟩)
-  exact ⟨c.exists_iff,fun X Y =>
-    (witt_eq_iff odd pos X.property Y.property).symm.trans (c.equiv_iff X Y)⟩
+    ClassifiedBy (modelEquivalence (Realizes k)) (index odd pos) (fun _ => True) :=
+  (classification odd pos).classified
 
 def classes :
     Label k ≃ {x : WittGroup ℂ // ∃ X, Realizes k X ∧ classOf X = x} :=
-  representedClasses (model odd pos) (realizes odd pos) (fun X h => by
-    simpa only [model_class,eq_comm (a:=classOf X)] using unique_value odd pos h)
+  (classification odd pos).classes
 
 theorem card_label (k : ℕ) : Nat.card (Label k) = 2 * (k+2).totient := by
   rw [Label,Nat.card_prod,Nat.card_fin,mul_comm,RootLabel,Complex.natCard_isPrimitiveRoot]

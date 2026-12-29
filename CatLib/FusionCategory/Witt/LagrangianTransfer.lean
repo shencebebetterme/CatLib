@@ -25,17 +25,6 @@ variable {k l : Type} [Field k] [Field l] [IsAlgClosed k] [IsAlgClosed l]
     {C D : Type 1} [Category.{0} C] [Category.{0} D]
     [BraidedFusionCategory k C] [BraidedFusionCategory l D] (r : CommonBraidedForm k l C D)
 
-/-- Exchange the two scalar extensions, keeping the same middle category. -/
-def symm : CommonBraidedForm l k D C where
-  K := r.K
-  B := r.B
-  left := r.right
-  right := r.left
-  labels := r.labels.symm
-  lift i := r.lift (r.labels.symm i)
-  leftIso i := by simpa using r.rightIso (r.labels.symm i)
-  rightIso i := r.leftIso _
-
 variable [CharZero k] [CharZero l]
 
 omit [CharZero l] in

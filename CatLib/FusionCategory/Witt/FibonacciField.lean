@@ -39,28 +39,23 @@ theorem fieldComparison_fibonacci :
     exact (fieldComparison_nonpointed k y 2).mpr h
   exact fun h => ⟨y,(fieldComparison_nonpointed k y 2).mp h,rfl⟩
 
-theorem exists_fibonacciModelOver (i : Bool × Bool) :
-    ∃ X : Model k, X.IsFibonacciType ∧ fieldComparison k (classOf X) = fibonacciClass i.1 i.2 := by
-  let x := (fieldComparison k).symm (fibonacciClass i.1 i.2)
-  let N := ofFibonacciNumbering (Fibonacci.orientedModel i.1 i.2)
-  have p : fieldComparison k x = fibonacciClass i.1 i.2 :=
-    (fieldComparison k).apply_symm_apply _
-  obtain ⟨X,h,e⟩ := (fieldComparison_nonpointed k x 2).mp
-    ⟨ofFibonacci (Fibonacci.orientedModel i.1 i.2),⟨N.rank,N.nonpointed⟩,
-      (fibonacciClass_eq i.1 i.2).symm.trans p.symm⟩
-  exact ⟨X,h,by rw [e,p]⟩
-
 /-- A categorical representative with the specified tensor form and orientation. -/
 def fibonacciModelOver (i : Bool × Bool) : Model k :=
-  (exists_fibonacciModelOver k i).choose
+  (ofFibonacci (Fibonacci.orientedModel i.1 i.2)).overField k
 
 theorem fibonacciModelOver_type (i : Bool × Bool) :
-    (fibonacciModelOver k i).IsFibonacciType :=
-  (exists_fibonacciModelOver k i).choose_spec.1
+    (fibonacciModelOver k i).IsFibonacciType := by
+  let X := ofFibonacci (Fibonacci.orientedModel i.1 i.2)
+  let N := ofFibonacciNumbering (Fibonacci.orientedModel i.1 i.2)
+  exact ⟨(X.overField_rank k).trans N.rank,mt (X.overField_pointed k).mp N.nonpointed⟩
 
 theorem fibonacciModelOver_class (i : Bool × Bool) :
     fieldComparison k (classOf (fibonacciModelOver k i)) = fibonacciClass i.1 i.2 :=
-  (exists_fibonacciModelOver k i).choose_spec.2
+  (Model.overField_class k _).trans (fibonacciClass_eq i.1 i.2).symm
+
+theorem exists_fibonacciModelOver (i : Bool × Bool) :
+    ∃ X : Model k, X.IsFibonacciType ∧ fieldComparison k (classOf X) = fibonacciClass i.1 i.2 :=
+  ⟨_,fibonacciModelOver_type k i,fibonacciModelOver_class k i⟩
 
 namespace Model.IsFibonacciType
 variable {k} {X : Model k}

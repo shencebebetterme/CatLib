@@ -54,8 +54,8 @@ theorem balanced_iff (F : C ⥤ D) [F.Braided] [F.Faithful] (a : 𝟭 C ≅ 𝟭
 end TwistComparison
 
 namespace BraidedBaseChange
-variable {K k : Type} [Field K] [Field k] [IsAlgClosed K] [IsAlgClosed k]
-    {B C : Type 1} [Category.{0} B] [Category.{0} C]
+variable {K k : Type*} [Field K] [Field k] [IsAlgClosed K] [IsAlgClosed k]
+    {B C : Type*} [Category* B] [Category* C]
     [BraidedFusionCategory K B] [BraidedFusionCategory k C] (a : BraidedBaseChange K k B C)
 
 /-- Isomorphic images of simples imply isomorphic sources. -/
@@ -74,7 +74,7 @@ theorem iso_of_simple {X Y : B} [Simple X] [Simple Y] (i : a.F.obj X ≅ a.F.obj
 end BraidedBaseChange
 
 namespace TwistComparison
-variable (k : Type) [Field k] [IsAlgClosed k] {C : Type 1} [Category.{0} C]
+variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
     [FusionCategory k C] (u : SimpleClass C → kˣ)
 
 /-- Natural automorphism with prescribed eigenvalues. -/

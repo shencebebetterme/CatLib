@@ -23,8 +23,8 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 650000
 attribute [local instance] Abelian.hasFiniteBiproducts
 
-variable {K k l : Type} [Field K] [Field k] [Field l] [IsAlgClosed K] [IsAlgClosed k]
-    [IsAlgClosed l] {B C D : Type 1} [Category.{0} B] [Category.{0} C] [Category.{0} D]
+variable {K k l : Type*} [Field K] [Field k] [Field l] [IsAlgClosed K] [IsAlgClosed k]
+    [IsAlgClosed l] {B C D : Type*} [Category* B] [Category* C] [Category* D]
     [BraidedFusionCategory K B] [BraidedFusionCategory k C] [BraidedFusionCategory l D]
 
 omit [IsAlgClosed k] in

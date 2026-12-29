@@ -59,6 +59,13 @@ theorem invariant_iff (g : G) (X Y : EquivariantObject G C) (f : X.obj ⟶ Y.obj
     translate g X Y f = f ↔ (X.u g).hom ≫ f = (act C g).map f ≫ (Y.u g).hom := by
   rw [← cancel_epi (X.u g).hom, translate, Iso.hom_inv_id_assoc, eq_comm]
 
+theorem translate_surjective (g : G) (X Y : EquivariantObject G C) :
+    Function.Surjective (translate g X Y) := by
+  intro f
+  refine ⟨(act C g).preimage ((X.u g).hom ≫ f ≫ (Y.u g).inv), ?_⟩
+  rw [translate, Functor.map_preimage]
+  simp
+
 variable [MonoidalCategory C] [MonoidalGroupAction G C]
 
 /-- The diagonal action on tensor products gives `g(f ⊗ p) = g(f) ⊗ g(p)`. -/

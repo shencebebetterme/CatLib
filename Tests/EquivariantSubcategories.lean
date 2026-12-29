@@ -13,8 +13,8 @@ César Galindo and Corey Jones, [arXiv:2111.09116v2](https://arxiv.org/abs/2111.
 open CatLib.EquivariantObject
 
 -- Theorem 4.8, recovery from restricted intertwiners.
-#print axioms conjugateCarrier_mul
-#print axioms conjugateCarrier_one
+#print axioms translate_mul
+#print axioms translate_one
 #print axioms carrierKernel
 #print axioms carrierKernel_normal
 #print axioms carrierKernel_antitone

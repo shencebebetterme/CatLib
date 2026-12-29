@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.Finiteness.CommonBraidedForm
 public import CatLib.FusionCategory.NondegenerateImage
 public import CatLib.FusionCategory.DrinfeldDimension
-public import CatLib.FusionCategory.Grothendieck.TableDimension
+public import CatLib.FusionCategory.Grothendieck.ScalarRules
 
 /-! # Braided invariants over a common field of definition
 
@@ -79,6 +79,17 @@ namespace CommonBraidedForm
 variable (r : CommonBraidedForm k l C D)
 include r
 
+/-- Exchange the two scalar extensions, keeping the same middle category. -/
+def symm : CommonBraidedForm l k D C where
+  K := r.K
+  B := r.B
+  left := r.right
+  right := r.left
+  labels := r.labels.symm
+  lift i := r.lift (r.labels.symm i)
+  leftIso i := by simpa using r.rightIso (r.labels.symm i)
+  rightIso i := r.leftIso _
+
 theorem multiplicity (i j t : SimpleClass C) :
     fusionMultiplicity k i.rep j.rep t.rep =
       fusionMultiplicity l (r.labels i).rep (r.labels j).rep (r.labels t).rep :=
@@ -99,32 +110,20 @@ variable [IsAlgClosed k] [IsAlgClosed l]
 omit [IsAlgClosed k] [IsAlgClosed l] in
 theorem table {n : ℕ} (e : Fin n ≃ SimpleClass C) :
     categoryTable k e = categoryTable l (e.trans r.labels) :=
-  funext fun i => funext fun j => funext fun t => r.multiplicity (e i) (e j) (e t)
+  PreservesFusionRules.table r.multiplicity e
 
-theorem globalFPDim : fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) l := by
-  let := SimpleClass.fintype k C
-  let e := (Fintype.equivFin (SimpleClass C)).symm
-  rw [← categoryTable_globalFPDim k e, r.table, categoryTable_globalFPDim]
+theorem globalFPDim : fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) l :=
+  PreservesFusionRules.globalFPDim r.multiplicity
 
 theorem fpDim (i : SimpleClass C) :
-    fusionFPDim k i.rep = fusionFPDim l (r.labels i).rep := by
-  let := SimpleClass.fintype k C
-  let e := (Fintype.equivFin (SimpleClass C)).symm
-  obtain ⟨j,rfl⟩ := e.surjective i
-  rw [← categoryTable_fpDim k e, r.table, categoryTable_fpDim]
-  rfl
+    fusionFPDim k i.rep = fusionFPDim l (r.labels i).rep :=
+  PreservesFusionRules.fpDim r.multiplicity i
 
-theorem unit : r.labels (fusionUnitClass k) = fusionUnitClass l := by
-  let i := fusionUnitClass (C := C) k
-  let j := fusionUnitClass (C := D) l
-  have eq := (Linear.homCongr k (fusionUnitClassRepIso k) (Iso.refl i.rep)).finrank_eq.trans
-    ((r.left.unit_multiplicity (r.leftIso i)).trans
-      ((r.right.unit_multiplicity (r.rightIso i)).symm.trans
-        (Linear.homCongr l (fusionUnitClassRepIso l) (Iso.refl (r.labels i).rep)).finrank_eq.symm))
-  change Module.finrank k (i.rep ⟶ i.rep) = Module.finrank l (j.rep ⟶ (r.labels i).rep) at eq
-  rw [simpleClass_hom_finrank,simpleClass_hom_finrank,ite_eq_left rfl] at eq
-  by_contra ne
-  exact one_ne_zero (eq.trans (ite_eq_right (Ne.symm ne)))
+theorem unit : r.labels (fusionUnitClass k) = fusionUnitClass l :=
+  PreservesFusionRules.unit r.multiplicity
+
+theorem dual (i : SimpleClass C) : r.labels (fusionDualClass k i) = fusionDualClass l (r.labels i) :=
+  PreservesFusionRules.dual r.multiplicity i
 
 theorem nondegenerate_iff : IsMugerNondegenerate C ↔ IsMugerNondegenerate D := by
   rw [isMugerNondegenerate_iff k,isMugerNondegenerate_iff l]

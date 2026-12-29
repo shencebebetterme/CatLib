@@ -49,7 +49,7 @@ def dualPairIso (i : SimpleClass C) :
 theorem free_pair (i : SimpleClass C) (nd : ¬ Nonempty (i.rep ≅ i.repᘁ)) (g : Two)
     (h : Nonempty ((act Q g).obj ((T).obj (i.rep,(i.repᘁ : C))) ≅ (T).obj (i.rep,(i.repᘁ : C)))) :
     g = 1 := by
-  rcases alternatives g with rfl | rfl
+  rcases CyclicTwo.cases g with rfl | rfl
   · rfl
   let := simple_rightDual ℂ i.rep
   let j := fusionDualClass ℂ i
@@ -62,7 +62,7 @@ theorem free_pair (i : SimpleClass C) (nd : ¬ Nonempty (i.rep ≅ i.repᘁ)) (g
     SimpleClass.repOfIso (i.repᘁ : C)⟩).elim
 
 def flipDual (X : C) (s : X ≅ (doubleDual C).obj X) :
-    (T).obj (X,(Xᘁ : C)) ≅ ((act Q flipBit).obj ((T).obj (X,(Xᘁ : C))))ᘁ :=
+    (T).obj (X,(Xᘁ : C)) ≅ ((act Q CyclicTwo.flip).obj ((T).obj (X,(Xᘁ : C))))ᘁ :=
   (T).mapIso (s.prod (Iso.refl (Xᘁ : C))) ≪≫
     (PivotalTransport.dualComparison (Mat_.embedding L) (⟨Xᘁ,X⟩ : L)).symm
 
@@ -78,7 +78,7 @@ theorem realize_square (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj 
   let : Simple X := Simple.of_iso (dualPairIso C i).symm
   let A := EquivariantObject Two Q
   let Y : A := (EquivariantObject.induction Two Q).obj X
-  let : Simple Y := simple_induction X (free_pair C i nd)
+  let : Simple Y := EquivariantObject.simple_induction_of_moves ℂ _ X (free_pair C i nd)
   let := SimpleClass.fintype ℂ Q
   let := SimpleClass.fintype ℂ A
   let w := simpleDoubleDualIso (C := Q) ℂ
@@ -86,7 +86,7 @@ theorem realize_square (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj 
   let v := BalancedCover.comparison.app Y
   let u := BalancedCover.comparison.app X
   refine ⟨A,inferInstance,inferInstance,t,Y,inferInstance,v,
-    selfDual_induction X flipBit (flipDual C i.rep (s i)),?_⟩
+    selfDual_induction X CyclicTwo.flip (flipDual C i.rep (s i)),?_⟩
   have pair := squaredNorm_pair ℂ i (fusionDualClass ℂ i) (s i) (s _) w
   rw [squaredNormOfIso_congr ℂ (dualPairIso C i) _ u,Tower.norm_eq C s,
     Tower.norm_eq C s,IntrinsicSphericalization.simpleDimension_dual] at pair

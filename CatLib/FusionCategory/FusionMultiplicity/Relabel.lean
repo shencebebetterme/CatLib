@@ -11,7 +11,8 @@ public import CatLib.Models.GradedVec.Reindex
 /-! # Relabeling fusion rules with multiplicities
 
 Pulling graded vector spaces back along a bijection of simple labels identifies
-tensor channels whenever the bijection preserves the rules and the unit slot.
+tensor channels whenever the bijection preserves the fusion channels. Each trivalent
+vertex can use its own permutation of the multiplicity indices.
 If it transports the forward recoupling matrices, this gives a linear monoidal
 equivalence of the associated categories.
 -/
@@ -27,17 +28,16 @@ open scoped TensorProduct
 variable {I J : Type z} {M : Type} {k : Type z} [DecidableEq I] [DecidableEq J] [DecidableEq M] [Field k]
   {N : Rules I M} {P : Rules J M}
 
-/-- Relabel the simple indices by `e : I ≃ J` while keeping each multiplicity
-index `i : M` fixed. -/
-structure Relabel (N : Rules I M) (P : Rules J M) where
+/-- A relabeling of simple objects and a channel permutation at each vertex. -/
+@[ext] structure Relabel (N : Rules I M) (P : Rules J M) where
   /-- The bijection of simple labels. -/
   equiv : I ≃ J
   /-- The vacuum label maps to the vacuum. -/
   unit : equiv N.unit = P.unit
-  /-- The chosen vacuum channel has the same slot on both sides. -/
-  slot : N.unitSlot = P.unitSlot
+  /-- Permutations act before relabeling, using the source indices. -/
+  slots : I → I → I → Equiv.Perm M
   /-- Allowed channels correspond under the bijection. -/
-  allows (a b c : I) (i : M) : P.allows (equiv a) (equiv b) (equiv c) i = N.allows a b c i
+  allows (a b c : I) (i : M) : P.allows (equiv a) (equiv b) (equiv c) (slots a b c i) = N.allows a b c i
 
 namespace Relabel
 variable (e : Relabel N P)
@@ -59,11 +59,20 @@ def lineIso (a : I) (b : J) (hb : r a = b) :
   hom_inv_id := by apply hom_ext; intro i; rfl
   inv_hom_id := by apply hom_ext; intro i; rfl
 
-/-- The input summands for output `c` correspond by `(a,b,i) ↦ (r a,r b,i)`. -/
+theorem slots_left (a : I) :
+    e.slots N.unit a a N.unitSlot = P.unitSlot := by
+  simpa [e.unit,N.unit_left,P.unit_left] using e.allows N.unit a a N.unitSlot
+
+theorem slots_right (a : I) :
+    e.slots a N.unit a N.unitSlot = P.unitSlot := by
+  simpa [e.unit,N.unit_right,P.unit_right] using e.allows a N.unit a N.unitSlot
+
+/-- Match the simultaneous input summands of the two tensor products. -/
 def inputsEquiv (c : I) : N.Inputs c ≃ P.Inputs (r c) :=
-  Equiv.subtypeEquiv (e.equiv.prodCongr (e.equiv.prodCongr (Equiv.refl M))) fun p => by
-    change N.allows p.1 p.2.1 c p.2.2 ↔ P.allows (r p.1) (r p.2.1) (r c) p.2.2
-    rw [e.allows]
+  Equiv.subtypeEquiv
+    ((Equiv.prodCongrRight fun a => Equiv.prodCongrRight fun b => e.slots a b c).trans
+      (e.equiv.prodCongr (e.equiv.prodCongr (Equiv.refl M)))) fun p =>
+    iff_of_eq (congrArg (· = true) (e.allows p.1 p.2.1 c p.2.2).symm)
 
 variable [Fintype I] [Fintype J] [Fintype M]
 
@@ -103,13 +112,13 @@ private theorem piCongrLeft_single {L O : Type z} [DecidableEq L] [DecidableEq O
   · rw [Pi.single_eq_of_ne h, Pi.single_eq_of_ne (f.injective.ne h)]
 
 /-- A pure tensor in channel `(a,b;c,i)` goes to the same vector in
-`(r a,r b;r c,i)`, also when this channel is absent. -/
+`(r a,r b;r c,e.slots a b c i)`, also when this channel is absent. -/
 @[simp] theorem tensorIso_pure (X Y : GradedVec k J) (a b c : I) (i : M)
     (x : Fiber ((R).obj X) a) (y : Fiber ((R).obj Y) b) :
     component (e.tensorIso X Y).hom c (N.pure _ _ a b c i x y) =
-      P.pure X Y (r a) (r b) (r c) i x y := by
+      P.pure X Y (r a) (r b) (r c) (e.slots a b c i) x y := by
   by_cases h : N.allows a b c i
-  · have h' : P.allows (r a) (r b) (r c) i := (e.allows a b c i).trans h
+  · have h' : P.allows (r a) (r b) (r c) (e.slots a b c i) := (e.allows a b c i).trans h
     rw [pure, pure, dite_eq_left h, dite_eq_left h']
     exact piCongrLeft_single (k := k) (fun p : P.Inputs (r c) =>
       Fiber X p.val.1 ⊗[k] Fiber Y p.val.2.1) (e.inputsEquiv c) ⟨(a,b,i), h⟩ (x ⊗ₜ[k] y)
@@ -128,14 +137,31 @@ theorem tensorIso_natural {X Y X' Y' : GradedVec k J} (f : X ⟶ X') (g : Y ⟶ 
   intro a b c i x y
   simp only [component_comp, tensorHom_pure, component_map, tensorIso_pure]
 
-/-- Along a path only the intermediate simple label changes. -/
-def pathEquiv : Path I M ≃ Path J M := e.equiv.prodCongr (Equiv.refl _)
+/-- Carry a left path through both trivalent permutations. -/
+def leftPath (a b c d : I) : Path I M ≃ Path J M :=
+  (Equiv.prodCongrRight fun x => (e.slots a b x).prodCongr (e.slots x c d)).trans
+    (e.equiv.prodCongr (Equiv.refl _))
+
+/-- Carry a right path through both trivalent permutations. -/
+def rightPath (a b c d : I) : Path I M ≃ Path J M :=
+  (Equiv.prodCongrRight fun y => (e.slots b c y).prodCongr (e.slots a y d)).trans
+    (e.equiv.prodCongr (Equiv.refl _))
+
+omit [Fintype I] [Fintype J] [Fintype M] in
+@[simp] theorem leftPath_valid (a b c d : I) (p : Path I M) :
+    P.leftValid (r a) (r b) (r c) (r d) (e.leftPath a b c d p) = N.leftValid a b c d p :=
+  congrArg₂ Bool.and (e.allows a b p.1 p.2.1) (e.allows p.1 c d p.2.2)
+
+omit [Fintype I] [Fintype J] [Fintype M] in
+@[simp] theorem rightPath_valid (a b c d : I) (p : Path I M) :
+    P.rightValid (r a) (r b) (r c) (r d) (e.rightPath a b c d p) = N.rightValid a b c d p :=
+  congrArg₂ Bool.and (e.allows b c p.1 p.2.1) (e.allows a p.1 d p.2.2)
 
 variable {A : N.Recoupling k} {B : P.Recoupling k}
 
 /-- Entrywise transport of the forward recoupling matrices `F`. -/
 def Preserves (A : N.Recoupling k) (B : P.Recoupling k) : Prop :=
-  ∀ a b c d p q, B.F (r a) (r b) (r c) (r d) (e.pathEquiv p) (e.pathEquiv q) =
+  ∀ a b c d p q, B.F (r a) (r b) (r c) (r d) (e.leftPath a b c d p) (e.rightPath a b c d q) =
     A.F a b c d p q
 
 /-- Naturality of recoupling under the relabeling follows by changing the
@@ -150,7 +176,7 @@ theorem tensorIso_assoc (hf : e.Preserves A B) (X Y Z : GradedVec k J) :
   intro a b c d t i j x y z
   simp only [component_comp, tensorHom_pure, component_id, tensorIso_pure,
     component_map, assocHom_pure, map_sum, map_smul]
-  rw [← e.pathEquiv.sum_comp]
+  rw [← (e.rightPath a b c d).sum_comp]
   apply Finset.sum_congr rfl
   intro q _
   rw [← hf]
@@ -184,7 +210,7 @@ theorem tensorIso_left (X : GradedVec k J) :
   intro c
   ext x
   simp only [component_id, component_comp, leftUnitor, component_hom, tensorHom_pure,
-    tensorIso_pure, component_map, e.slot]
+    tensorIso_pure, component_map, e.slots_left]
   exact (left_generator X (r N.unit) (r c) e.unit x).symm
 
 /-- The vacuum line comparison is also compatible with right unitors. -/
@@ -198,7 +224,7 @@ theorem tensorIso_right (X : GradedVec k J) :
   intro c
   ext x
   simp only [component_id, component_comp, rightUnitor, component_hom, LinearMap.flip_apply,
-    tensorHom_pure, tensorIso_pure, component_map, e.slot]
+    tensorHom_pure, tensorIso_pure, component_map, e.slots_right]
   exact (right_generator X (r N.unit) (r c) e.unit x).symm
 
 /-- Pullback along `r : I ≃ J` is an equivalence of the categories

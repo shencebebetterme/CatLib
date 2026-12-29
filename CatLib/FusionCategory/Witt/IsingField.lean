@@ -69,28 +69,20 @@ end Model.IsIsingType
 
 variable (k)
 
-theorem exists_isingModelOver (z : Ising.Charge) :
-    ∃ X : Model k, X.IsIsingType ∧ fieldComparison k (classOf X) = classOf z.model := by
-  let x := (fieldComparison k).symm (classOf z.model)
-  have r : Nat.card (SimpleClass z.model.C) = 3 := by
-    rw [← Nat.card_congr z.marking.indices,Nat.card_fin]
-  have p : fieldComparison k x = classOf z.model := (fieldComparison k).apply_symm_apply _
-  obtain ⟨X,e,c,d⟩ := (fieldComparison_representative k x 3 4).mp
-    ⟨z.model,p.symm,r,z.globalDim⟩
-  exact ⟨X,⟨d,fun t => by
-    have w := X.pointed_iff_nat_card.mp t
-    norm_num [d,c] at w⟩,by rw [e,p]⟩
-
 /-- The chosen model is numbered by the complex charge under the scalar comparison. -/
-def isingModelOver (z : Ising.Charge) : Model k :=
-  (exists_isingModelOver k z).choose
+def isingModelOver (z : Ising.Charge) : Model k := z.model.overField k
 
 theorem isingModelOver_type (z : Ising.Charge) : (isingModelOver k z).IsIsingType :=
-  (exists_isingModelOver k z).choose_spec.1
+  ⟨(z.model.overField_dim k).trans z.globalDim,
+    mt (z.model.overField_pointed k).mp (Ising.marking_iff.mp ⟨z.marking⟩).2⟩
 
 theorem isingModelOver_class (z : Ising.Charge) :
     fieldComparison k (classOf (isingModelOver k z)) = classOf z.model :=
-  (exists_isingModelOver k z).choose_spec.2
+  z.model.overField_class k
+
+theorem exists_isingModelOver (z : Ising.Charge) :
+    ∃ X : Model k, X.IsIsingType ∧ fieldComparison k (classOf X) = classOf z.model :=
+  ⟨_,isingModelOver_type k z,isingModelOver_class k z⟩
 
 theorem isingModelOver_index (z : Ising.Charge) :
     classOf (isingModelOver k z) = (isingCoordinatesOver k z.wittIndex).val := by

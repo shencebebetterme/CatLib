@@ -48,4 +48,12 @@ theorem simple_induction_of_free [NeZero (Fintype.card G : k)]
   rw [end_finrank_induction,h]
   simp
 
+theorem simple_induction_of_moves [NeZero (Fintype.card G : k)]
+    (free : ∀ g : G, Nonempty ((act C g).obj X ≅ X) → g = 1) :
+    Simple ((induction G C).obj X) := by
+  apply simple_induction_of_free k
+  apply eq_bot_iff.mpr
+  intro g hg
+  exact free g ((mem_simpleStabilizer_iff _ _ _).mp hg)
+
 end CatLib.EquivariantObject

@@ -29,7 +29,7 @@ variable {A B k : Type z} [AddCommGroup A] [AddCommGroup B] [DecidableEq A] [Dec
 def relabel (f : A ≃+ B) : (rules A).Relabel (rules B) where
   equiv := labelEquiv f
   unit := by simp [rules]
-  slot := rfl
+  slots _ _ _ := Equiv.refl _
   allows a b c i := by simp [rules]
 
 namespace ParameterIso

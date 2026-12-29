@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.ImageEquivalence
 public import CatLib.CategoryTheory.Abelian.SimpleEquivalence
 public import CatLib.CategoryTheory.Monoidal.LaxTensorLift
-public import CatLib.FusionCategory.Grothendieck.TableDimension
+public import CatLib.FusionCategory.Grothendieck.ScalarRules
 
 /-! # Equivalence of fusion rules and restriction to fusion subcategories -/
 
@@ -43,15 +43,7 @@ theorem nonempty_iff_relabels :
   · rintro ⟨e⟩
     exact ⟨e.labels, e.multiplicity⟩
   · rintro ⟨p,hp⟩
-    refine ⟨⟨p, ?_, hp⟩⟩
-    let := SimpleClass.fintype k C
-    let := SimpleClass.fintype k D
-    classical
-    let y := fusionUnitClass (C := D) k
-    have h := hp (fusionUnitClass k) (p.symm y) (p.symm y)
-    rw [(categoryFusionSystem k).one_left, ite_eq_left rfl,
-      p.apply_symm_apply, (categoryFusionSystem k).one_right] at h
-    exact of_not_not fun hn => one_ne_zero (h.trans (ite_eq_right hn))
+    exact ⟨⟨p,PreservesFusionRules.unit hp,hp⟩⟩
 
 def symm : FusionRulesEquiv k D C where
   labels := r.labels.symm
@@ -64,38 +56,16 @@ def trans (s : FusionRulesEquiv k D E) : FusionRulesEquiv k C E where
   multiplicity i j t := (r.multiplicity i j t).trans (s.multiplicity _ _ _)
 
 def pull (S : ClosedSimpleClasses k D) : ClosedSimpleClasses k C :=
-  .ofTensorClosed k (fun i => S.mem (r.labels i)) (by rw [r.unit]; exact S.unit)
-    (fun i j t hi hj nz => S.mul _ _ _ hi hj (by rwa [← r.multiplicity]))
+  PreservesFusionRules.pull r.multiplicity S
 
 /-- The lattice of fusion subcategories depends only on the fusion rules.
 The order isomorphism sends a closed set to its inverse image on labels. -/
-def subcategories : ClosedSimpleClasses k D ≃o ClosedSimpleClasses k C := by
-  let e := r.labels
-  refine ⟨⟨r.pull, r.symm.pull, ?_, ?_⟩, ?_⟩
-  · intro S
-    apply SetLike.ext
-    intro i
-    change S.mem (e (e.symm i)) ↔ S.mem i
-    rw [e.apply_symm_apply]
-  · intro T
-    apply SetLike.ext
-    intro i
-    change T.mem (e.symm (e i)) ↔ T.mem i
-    rw [e.symm_apply_apply]
-  · intro S T
-    constructor
-    · intro le j hj
-      obtain ⟨i,rfl⟩ := e.surjective j
-      exact @le i hj
-    · exact fun le i hi => @le (e i) hi
+def subcategories : ClosedSimpleClasses k D ≃o ClosedSimpleClasses k C :=
+  PreservesFusionRules.subcategories r.multiplicity
 
 include r in
-theorem globalFPDim : fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) k := by
-  let := SimpleClass.fintype k C
-  let e := (Fintype.equivFin (SimpleClass C)).symm
-  have table : categoryTable k e = categoryTable k (e.trans r.labels) :=
-    funext fun i => funext fun j => funext fun t => r.multiplicity (e i) (e j) (e t)
-  rw [← categoryTable_globalFPDim k e, table, categoryTable_globalFPDim]
+theorem globalFPDim : fusionGlobalFPDim (C := C) k = fusionGlobalFPDim (C := D) k :=
+  PreservesFusionRules.globalFPDim r.multiplicity
 
 /-- Restrict a fusion-rule bijection to corresponding full subcategories. -/
 def restrict [Fintype (SimpleClass C)] [Fintype (SimpleClass D)] (S : ClosedSimpleClasses k C) (T : ClosedSimpleClasses k D)

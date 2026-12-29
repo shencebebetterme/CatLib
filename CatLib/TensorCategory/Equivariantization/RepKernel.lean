@@ -6,6 +6,7 @@ Created: 2026-12-23 15:12:35 +08:00
 module
 
 public import CatLib.TensorCategory.Equivariantization.RepLinear
+public import CatLib.TensorCategory.Equivariantization.HomAction
 public import CatLib.TensorCategory.ExactSequence.Centrality.Trivial
 
 /-! # Recovering representations from equivariant objects over trivial objects -/
@@ -19,16 +20,6 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 universe u
 variable {k G : Type u} [Field k] [Group G] {C : Type*} [Category* C]
     [TensorCategory k C] [CategoricalGroupAction G C] [TensorGroupAction k G C]
-
-variable (k) in
-/-- Translation on the underlying morphisms of two equivariant objects. -/
-def homAction (X Y : EquivariantObject G C) : Representation k G (X.obj ⟶ Y.obj) where
-  toFun g := {
-    toFun := translate g X Y
-    map_add' := by intros; simp only [translate,Functor.map_add,Preadditive.add_comp,Preadditive.comp_add]
-    map_smul' := by intros; simp only [translate,Functor.map_smul,Linear.smul_comp,Linear.comp_smul,RingHom.id_apply] }
-  map_one' := LinearMap.ext (translate_one X Y)
-  map_mul' g h := LinearMap.ext (translate_mul g h X Y)
 
 variable (k) in
 /-- Present the translation representation in the universe of the field,

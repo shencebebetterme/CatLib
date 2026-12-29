@@ -5,6 +5,7 @@ Created: 2026-12-23 01:42:06 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.FusionMultiplicity.IntegerCoordinates
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic
@@ -57,9 +58,7 @@ theorem omega_square : omega^2 = -1-omega := by
   linear_combination (Complex.I^2 * sq + 3 * Complex.I_sq)/4
 
 namespace Coeff
-abbrev K := ℤ × ℤ
-abbrev L := K × K
-abbrev R := L × L
+export FusionMultiplicity.IntegerCoordinates (K L R canonicalNat canonicalInt withK withL withR withR_apply)
 
 variable (s : Branch)
 
@@ -71,26 +70,6 @@ def mul (x y : L) : L :=
 
 def raw (x y : R) : R :=
   (mul s x.1 y.1 - mul s x.2 y.2,mul s x.1 y.2 + mul s x.2 y.1 - mul s x.2 y.2)
-
-/- Evaluating coordinates before distributing a product lets the kernel
-reuse equal scalar products from different paths in the pentagon. -/
-def canonicalNat {α : Type} (n : ℕ) (f : ℕ → α) := match n with
-  | 0 => f 0
-  | i+1 => f (i+1)
-
-def canonicalInt {α : Type} (n : ℤ) (f : ℤ → α) := match n with
-  | .ofNat n => canonicalNat n fun x => f (.ofNat x)
-  | .negSucc n => canonicalNat n fun x => f (.negSucc x)
-
-def withK {α : Type} (x : K) (f : K → α) := canonicalInt x.1 fun a => canonicalInt x.2 fun b => f (a,b)
-def withL {α : Type} (x : L) (f : L → α) := withK x.1 fun a => withK x.2 fun b => f (a,b)
-def withR {α : Type} (x : R) (f : R → α) := withL x.1 fun a => withL x.2 fun b => f (a,b)
-
-theorem withR_apply {α : Type} (x : R) (f : R → α) : withR x f = f x := by
-  have hn (n : ℕ) (g : ℕ → α) : canonicalNat n g = g n := by cases n <;> rfl
-  have hi (n : ℤ) (g : ℤ → α) : canonicalInt n g = g n := by
-    cases n <;> simp [canonicalInt,hn]
-  simp only [withR,withL,withK,hi]
 
 def times (x y : R) : R :=
   if x = 0 ∨ y = 0 then 0 else withR x fun a => withR y fun b => raw s a b

@@ -10,7 +10,7 @@ open CatLib
 #check FusionCenter.exists_normalized_comparison
 #check FusionCenter.quantumDimension_ext
 #check FusionCenter.dualComparisonTrace_sum
-#check EquivariantObject.quantumDimension_conjugateCarrier
+#check EquivariantObject.quantumDimension_translate
 #check EquivariantObject.liftNormalizedComparison
 #check EquivariantObject.globalCategoricalDim
 #print axioms EquivariantObject.liftNormalizedComparison

@@ -24,9 +24,6 @@ namespace CatLib.FusionMultiplicity.Rules
 variable {I M k : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
   [Field k] (N : Rules I M)
 
-/-- Basis indices of the fusion space for a single trivalent vertex. -/
-abbrev Slot (a b c : I) := {i : M // N.allows a b c i}
-
 variable {N}
 /-- An invertible family of R-matrices satisfying both hexagons with a specified recoupling. -/
 structure BraidingSymbols (A : N.Recoupling k) where

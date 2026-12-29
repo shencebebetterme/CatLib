@@ -58,7 +58,7 @@ variable [Fintype I] [Fintype M] [DecidableEq M] (N : Rules I M)
 /-- The line multiplicity is exactly the number of admissible multiplicity slots. -/
 theorem line_multiplicity (a b c : I) :
     Module.finrank k (GradedVec.line k c ⟶ N.tensor (GradedVec.line k a) (GradedVec.line k b)) =
-      Fintype.card {i : M // N.allows a b c i} := by
+      Fintype.card (N.Slot a b c) := by
   rw [(homFromLine c _).finrank_eq]
   change Module.finrank k ((p : N.Inputs c) →
     Fiber (GradedVec.line k a) p.val.1 ⊗[k] Fiber (GradedVec.line k b) p.val.2.1) = _

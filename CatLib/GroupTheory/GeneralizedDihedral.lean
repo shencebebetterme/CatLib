@@ -7,7 +7,7 @@ module
 
 public import Mathlib.GroupTheory.Index
 public import Mathlib.GroupTheory.SemidirectProduct
-public import Mathlib.Data.ZMod.Basic
+public import CatLib.GroupTheory.CyclicTwo
 public import Mathlib.GroupTheory.SpecificGroups.Dihedral
 
 /-! # Groups with an abelian subgroup of index two and involutions outside it -/
@@ -18,13 +18,7 @@ namespace CatLib
 open scoped Classical
 
 namespace GeneralizedDihedral
-abbrev Two := Multiplicative (ZMod 2)
-def flip : Two := Multiplicative.ofAdd 1
-theorem cases (u : Two) : u = 1 ∨ u = flip := by
-  have t : ∀ x : ZMod 2, x = 0 ∨ x = 1 := by decide
-  exact (t u.toAdd).imp (congrArg Multiplicative.ofAdd) (congrArg Multiplicative.ofAdd)
-@[simp] theorem flip_sq : flip * flip = 1 := by decide
-@[simp] theorem flip_ne : flip ≠ 1 := by decide
+export CyclicTwo (Two flip cases flip_sq flip_ne)
 
 variable (H : Type*) [CommGroup H]
 

@@ -19,7 +19,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 variable {G C : Type*} [Group G] [Category* C] [CategoricalGroupAction G C]
 local notation "D" => EquivariantObject G C
-local notation "cc" => conjugateCarrier
+local notation "cc" => translate
 open Functor.OplaxMonoidal
 variable {P : ObjectProperty (EquivariantObject G C)}
 

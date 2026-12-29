@@ -32,8 +32,7 @@ variable {k l : Type*} [Field k] [Field l] [IsAlgClosed k] [IsAlgClosed l]
 
 /-- Pull back a fusion subcategory along the correspondence of simples. -/
 def pull (S : ClosedSimpleClasses l D) : ClosedSimpleClasses k C :=
-  .ofTensorClosed k (fun i => S.mem (r.labels i)) (by rw [r.unit]; exact S.unit)
-    (fun i j t hi hj nz => S.mul _ _ _ hi hj (by rwa [← r.multiplicity]))
+  PreservesFusionRules.pull r.multiplicity S
 
 theorem fpDim_pull [Fintype (SimpleClass C)] [Fintype (SimpleClass D)]
     (S : ClosedSimpleClasses l D) : (r.pull S).fpDim = S.fpDim := by

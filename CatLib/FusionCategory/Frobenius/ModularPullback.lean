@@ -5,7 +5,7 @@ Created: 2026-12-14 06:40:16 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.NondegenerateImage
+public import CatLib.FusionCategory.NondegenerateEquivalence
 public import CatLib.FusionCategory.LocalModuleTrace
 public import CatLib.TensorCategory.Ribbon.BraidedTrace
 public import CatLib.TensorCategory.Ribbon.Pullback
@@ -57,24 +57,18 @@ theorem dimension_pullback (X : D) :
       pivotalDimension k r.toBraidingTwist.toPivotal X :=
   dimension_pullback_of_iso k e r (e.counitIso.app X)
 
-include e in
-omit [e.functor.Linear k] in
-theorem nondegenerate_pullback (h : IsMugerNondegenerate D) : IsMugerNondegenerate C := by
-  funext X
-  apply propext
-  rw [← isSumOfTensorUnits_map_iff e.functor e.fullyFaithfulFunctor X, ← h]
-  constructor
-  · intro a Y _
-    exact ((centralizes_map_iff e.functor X (e.inverse.obj Y)).mpr
-      (a _ trivial)).of_mono_right (e.counitIso.app Y).inv
-  · intro a Y _
-    exact (centralizes_map_iff e.functor X Y).mp (a _ trivial)
+/-- The equivalence criterion specialized to fusion categories. -/
+theorem nondegenerate_pullback (k : Type*) [Field k] {C D : Type*} [Category* C] [Category* D]
+    [FusionCategory k C] [FusionCategory k D] [BraidedCategory C] [BraidedCategory D]
+    (e : C ≌ D) [e.functor.Braided] [e.functor.Additive]
+    (h : IsMugerNondegenerate D) : IsMugerNondegenerate C :=
+  (IsMugerNondegenerate.iff_of_equivalence e.functor).mpr h
 
 omit [e.functor.Linear k] in
 theorem modular_pullback [IsAlgClosed k] [CharZero k] (h : IsMugerNondegenerate D) :
     (r.pullback e.functor).IsModular k := by
   let := BraidedFusionCategory.ofExisting k C
   exact (r.pullback e.functor).isModular_of_isMugerNondegenerate k
-    (nondegenerate_pullback k e h)
+    ((IsMugerNondegenerate.iff_of_equivalence e.functor).mpr h)
 
 end CatLib.Frobenius

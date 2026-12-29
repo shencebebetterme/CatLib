@@ -21,7 +21,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 variable {G C : Type*} [Group G] [Category* C] [CategoricalGroupAction G C]
 local notation "D" => EquivariantObject G C
-local notation "cc" => conjugateCarrier
+local notation "cc" => translate
 variable (k : Type*) [Field k] [FusionCategory k C] [TensorGroupAction k G C]
 local notation "I" => 𝟙_ (EquivariantObject G C)
 variable {P : ObjectProperty (EquivariantObject G C)}
@@ -43,11 +43,11 @@ theorem exists_moved_vector (hp : IsTensorSubcategory P) {g : G} (hg : g ∉ car
   let a := (λ_ X).hom
   let b := a.hom ≫ f
   have eq := all V (hp.tensor y (hp.dual x).2) (j.hom ≫ (b ⊗ₘ 𝟙 A.obj))
-  rw [conjugateCarrier_comp g I (T ⊗ A) V,conjugateCarrier_fixed g j,
-    conjugateCarrier_tensor g T Y A A,
-    show cc g A A (𝟙 A.obj) = 𝟙 A.obj from conjugateCarrier_fixed g (𝟙 A)] at eq
+  rw [translate_comp g I (T ⊗ A) V,translate_hom g j,
+    translate_tensor g T Y A A,
+    show cc g A A (𝟙 A.obj) = 𝟙 A.obj from translate_hom g (𝟙 A)] at eq
   dsimp only [b] at eq
-  rw [conjugateCarrier_comp g T X Y,conjugateCarrier_fixed g a,tensorHom_id,tensorHom_id] at eq
+  rw [translate_comp g T X Y,translate_hom g a,tensorHom_id,tensorHom_id] at eq
   rw [show j.hom = (ρ_ (𝟙_ C)).inv ≫ (𝟙 (𝟙_ C) ⊗ₘ η_ X.obj (X.objᘁ)) ≫
       (α_ (𝟙_ C) X.obj A.obj).inv from rfl] at eq
   simp only [id_tensorHom, Category.assoc] at eq

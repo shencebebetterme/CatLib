@@ -41,12 +41,12 @@ theorem rightAdjointMate_hom {X Y : EquivariantObject G C} (f : X ⟶ Y) :
 
 include norm in
 /-- Normalization on the simple objects implies equivariance on every carrier. -/
-theorem conjugateCarrier_comparison (g : G) (X : EquivariantObject G C) :
-    conjugateCarrier g X ((doubleDual _).obj X) (p.hom.app X.obj) = p.hom.app X.obj := by
+theorem translate_comparison (g : G) (X : EquivariantObject G C) :
+    translate g X ((doubleDual _).obj X) (p.hom.app X.obj) = p.hom.app X.obj := by
   apply quantumDimension_ext k p
   intro a
-  obtain ⟨b, rfl⟩ := conjugateCarrier_surjective g X X a
-  rw [← conjugateCarrier_comp, quantumDimension_conjugateCarrier]
+  obtain ⟨b, rfl⟩ := translate_surjective g X X a
+  rw [← translate_comp, quantumDimension_translate]
   change comparisonTrace k p X.obj b = comparisonTrace k p X.obj
     ((X.u g).inv ≫ (act C g).map b ≫ (X.u g).hom)
   rw [comparisonTrace_cyclic, Category.assoc, Iso.hom_inv_id, Category.comp_id, comparisonTrace_map k p norm]
@@ -56,8 +56,8 @@ underlying components. -/
 def liftNormalizedComparison : 𝟭 (EquivariantObject G C) ≅ doubleDual _ :=
   NatIso.ofComponents (fun X => isoMk (Y := (doubleDual _).obj X) (p.app X.obj) fun g => by
     change (X.u g).hom ≫ p.hom.app X.obj = (act C g).map (p.hom.app X.obj) ≫ _
-    have h := conjugateCarrier_comparison k p norm g X
-    simpa only [conjugateCarrier, Iso.hom_inv_id_assoc] using
+    have h := translate_comparison k p norm g X
+    simpa only [translate, Iso.hom_inv_id_assoc] using
       congrArg (fun f => (X.u g).hom ≫ f) h.symm)
     (fun {X Y} f => by
       apply Hom.ext

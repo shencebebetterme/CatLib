@@ -19,7 +19,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 variable {G C : Type*} [Group G] [Category* C] [CategoricalGroupAction G C]
 local notation "D" => EquivariantObject G C
-local notation "cc" => conjugateCarrier
+local notation "cc" => translate
 variable (k : Type*) [Field k] [FusionCategory k C] [TensorGroupAction k G C]
 local notation "I" => 𝟙_ (EquivariantObject G C)
 variable {P : ObjectProperty (EquivariantObject G C)}
@@ -59,7 +59,7 @@ is recovered solely from carrier maps between objects of the subcategory. -/
 theorem mem_iff_fixed_embedding (hp : IsTensorSubcategory P) (X : D) :
     P X ↔ ∃ (Y : D) (_ : P Y) (f : X.obj ⟶ Y.obj), Mono f ∧
       ∀ g ∈ carrierKernel P, cc g X Y f = f := by
-  refine ⟨fun x => ⟨X,x,𝟙 _,inferInstance,fun g _ => conjugateCarrier_fixed g (𝟙 X)⟩,?_⟩
+  refine ⟨fun x => ⟨X,x,𝟙 _,inferInstance,fun g _ => translate_hom g (𝟙 X)⟩,?_⟩
   rintro ⟨Y,y,f,m,hf⟩
   apply (hp.iff_support k X).mpr
   rintro i ⟨a,na⟩
@@ -67,6 +67,6 @@ theorem mem_iff_fixed_embedding (hp : IsTensorSubcategory P) (X : D) :
   · intro eq
     exact na (Hom.ext (by rw [zero_hom]; exact (cancel_mono f).mp (eq.trans zero_comp.symm)))
   · intro g hg
-    rw [conjugateCarrier_comp g i.rep X Y,conjugateCarrier_fixed g a,hf g hg]
+    rw [translate_comp g i.rep X Y,translate_hom g a,hf g hg]
 
 end CatLib.EquivariantObject

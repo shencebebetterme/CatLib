@@ -90,7 +90,9 @@ public import CatLib.Classification.RankFour.RepD10.Choices
 public import CatLib.Classification.RankFive.BraidedClassification
 public import CatLib.Classification.FusionRuleQuotient
 public import CatLib.Classification.RankFour.AdjointE8.Conjugates
+public import CatLib.Classification.RankFour.RepA4.Tensor.Classes
 public import CatLib.Classification.LowRankRules
 public import CatLib.Classification.RankFive.RuleRecognition
+public import CatLib.Classification.RankFive.Realizations
 
 /-! # Classification theorems by rank -/

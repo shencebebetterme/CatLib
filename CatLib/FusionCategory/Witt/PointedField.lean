@@ -76,18 +76,6 @@ theorem fieldComparison_sup :
       pointedSubgroup ℂ ⊔ isingSubgroup ℂ := by
   rw [AddSubgroup.map_sup,fieldComparison_pointed,fieldComparison_ising]
 
-/-- Restrict the field comparison to one of the identified subgroups. -/
-def comparisonSubgroup {A : AddSubgroup (WittGroup k)} {B : AddSubgroup (WittGroup ℂ)}
-    (e : A.map (fieldComparison k).toAddMonoidHom = B) : B ≃+ A :=
-  (AddEquiv.addSubgroupCongr e.symm).trans
-    (A.equivMapOfInjective _ (fieldComparison k).injective).symm
-
-theorem comparisonSubgroup_val {A : AddSubgroup (WittGroup k)} {B : AddSubgroup (WittGroup ℂ)}
-    (e : A.map (fieldComparison k).toAddMonoidHom = B) (a : B) :
-    fieldComparison k (comparisonSubgroup k e a).val = a.val :=
-  congrArg Subtype.val ((A.equivMapOfInjective _ (fieldComparison k).injective).apply_symm_apply
-    (AddEquiv.addSubgroupCongr e.symm a))
-
 /-- Explicit finite coefficient groups for each primary subgroup. -/
 def pointedBlockEquivOver (p : Nat.Primes) : PointedBlock p ≃+ pointedPrimary k p :=
   (pointedBlockEquiv p).trans (comparisonSubgroup k (fieldComparison_primary k p))

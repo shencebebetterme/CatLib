@@ -10,6 +10,7 @@ public import CatLib.Models.SlTwo.OddRule
 public import CatLib.Classification.Modular.Pointed.TwoWitt
 public import CatLib.FusionCategory.Witt.PointedProduct
 public import CatLib.FusionCategory.Witt.ProductRule
+public import CatLib.FusionCategory.Witt.RuleClassification
 public import CatLib.FusionCategory.Witt.ThreeFactors
 import CatLib.FusionCategory.Grothendieck.TableSubcategory
 import CatLib.FusionCategory.Pointed.GroupRule
@@ -33,7 +34,7 @@ set_option maxHeartbeats 1100000
 set_option synthInstance.maxSize 4096
 
 /-- Realizations of the full rule, forgetting a choice of labels. -/
-abbrev Realizes (k : ℕ) (Z : Model ℂ) : Prop := Relabels (categoryRule ℂ Z.C) (table k)
+abbrev Realizes (k : ℕ) (Z : Model ℂ) : Prop := RealizesRule (table k) Z
 
 variable {k : ℕ} (odd : k % 2 = 1) (pos : 3 ≤ k) {Z : Model ℂ}
 

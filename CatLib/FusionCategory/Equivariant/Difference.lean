@@ -19,7 +19,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 variable {G C : Type*} [Group G] [Category* C] [CategoricalGroupAction G C]
 local notation "D" => EquivariantObject G C
-local notation "cc" => conjugateCarrier
+local notation "cc" => translate
 open Functor.OplaxMonoidal
 variable {P : ObjectProperty (EquivariantObject G C)}
 variable [Abelian C] [MonoidalCategory C] [RigidCategory C] [MonoidalGroupAction G C]
@@ -64,7 +64,7 @@ theorem difference_conj (h t : T.H) (g : G) (e : h.val*g = g*t.val) :
     rw [m, Category.assoc,Category.assoc,T.u_difference,
       ← T.natural h.property (T.stable g x) x,← Category.assoc,T.equivariant h.property t.property e x]
   conv_lhs =>
-    rw [← CategoricalGroupAction.eqToHom_comp e (fun i => (X.u i).hom),m,conjugateCarrier]
+    rw [← CategoricalGroupAction.eqToHom_comp e (fun i => (X.u i).hom),m,translate]
   simp only [Category.assoc,Iso.hom_inv_id_assoc]
   rw [← Functor.map_comp_assoc,T.u_difference]
 
@@ -84,7 +84,7 @@ def traceMap : X ⟶ X where
     have e : cc g X X (∑ t : T.H, T.difference (X := X) x t) =
         ∑ h : T.H, T.difference (X := X) x h := by
       trans ∑ t : T.H, cc g X X (T.difference (X := X) x t)
-      · simp only [conjugateCarrier,Functor.map_sum,Preadditive.sum_comp,Preadditive.comp_sum]
+      · simp only [translate,Functor.map_sum,Preadditive.sum_comp,Preadditive.comp_sum]
       refine Eq.trans ?_ (Equiv.sum_comp (T.conjugate g) (T.difference (X := X) x))
       apply Finset.sum_congr rfl
       intro t _
