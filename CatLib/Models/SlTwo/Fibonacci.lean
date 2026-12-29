@@ -28,7 +28,7 @@ open ChannelComparison
 attribute [local instance] Abelian.hasFiniteBiproducts
 
 namespace Fibonacci.Split
-variable {C : Type*} [Category.{0} C] [FusionCategory ℂ C]
+variable {C : Type*} [Category* C] [FusionCategory ℂ C]
 
 def numbering (a : SimpleClass C) (ne : fusionUnitClass ℂ ≠ a)
     (all : ∀ i : SimpleClass C, i ≠ a → i = fusionUnitClass ℂ) :
@@ -90,8 +90,8 @@ theorem from_table (e : Fin 2 ≃ SimpleClass C) (u : e 0 = fusionUnitClass ℂ)
   exact ⟨ofIso sq⟩
 
 /-- A linear braided equivalence to a specified scalar conjugate. -/
-def ConjugateBy (σ : ℂ ≃ₐ[ℚ] ℂ) (C D : Type*) [Category.{0} C] [FusionCategory ℂ C] [BraidedCategory C]
-    [Category.{0} D] [FusionCategory ℂ D] [BraidedCategory D] : Prop :=
+def ConjugateBy (σ : ℂ ≃ₐ[ℚ] ℂ) (C D : Type*) [Category* C] [FusionCategory ℂ C] [BraidedCategory C]
+    [Category* D] [FusionCategory ℂ D] [BraidedCategory D] : Prop :=
   letI := FusionCategory.conjugate (C := D) σ.toRingEquiv; Nonempty (LinearBraidedEquivalence ℂ C D)
 
 end Fibonacci.Split
@@ -100,7 +100,7 @@ namespace SlTwo.SU2
 
 /-- The adjoint A₁ model at shifted level five, with Galois-conjugate
 complex scalar action. The braiding is restricted from the Racah model. -/
-def EquivalentAtFive (C : Type*) [Category.{0} C] [FusionCategory ℂ C] [BraidedCategory C] : Prop :=
+def EquivalentAtFive (C : Type*) [Category* C] [FusionCategory ℂ C] [BraidedCategory C] : Prop :=
   ∃ σ : ℂ ≃ₐ[ℚ] ℂ, IsPrimitiveRoot (σ (qPhase 3 1) ^ 2) 5 ∧
     Fibonacci.Split.ConjugateBy σ C (EvenPart 3)
 
@@ -113,13 +113,14 @@ theorem parameter_at_five (σ : ℂ ≃ₐ[ℚ] ℂ) : IsPrimitiveRoot (σ (qPha
   rw [← map_pow,eq]
   exact (Complex.isPrimitiveRoot_exp 5 (by decide)).map_of_injective σ.injective
 
+theorem even_three_square : ∀ i, categoryTable ℂ (evenLabels 3) 1 1 i = 1 := by
+  rw [even_categoryTable]
+  decide
+
 theorem equivalentAtFive_of_fibonacci {C : Type*} [Category.{0} C] [FusionCategory ℂ C]
     [BraidedCategory C] {A : C} [Simple A] (v : Labels (Fibonacci.Split.obj A))
     (d : fusionFPDim ℂ A = φ) (S : Fibonacci.Split A) : EquivalentAtFive C := by
-  have m : ∀ i, categoryTable ℂ (evenLabels 3) 1 1 i = 1 := by
-    rw [even_categoryTable]
-    decide
-  obtain ⟨⟨w⟩,d',⟨T⟩⟩ := Fibonacci.Split.from_table (evenLabels 3) (evenLabels_zero 3) m
+  obtain ⟨⟨w⟩,d',⟨T⟩⟩ := Fibonacci.Split.from_table (evenLabels 3) (evenLabels_zero 3) even_three_square
   obtain ⟨σ,t⟩ := Fibonacci.Split.galois_equivalence v w d d' S T
   exact ⟨σ,parameter_at_five σ,t⟩
 

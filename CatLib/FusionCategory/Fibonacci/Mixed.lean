@@ -45,12 +45,8 @@ theorem mass_conjugate {p : PivotalStructure C} {q : PivotalStructure D}
   let := FusionCategory.conjugate (C := D) σ.toRingEquiv
   exact (mass_equiv h).trans w
 
-theorem mass_standard : mass pivot = d₊ := by
-  obtain ⟨s,h⟩ := pseudoUnitary
-  unfold mass
-  rw [categoricalDimOfIso_independent ℂ _ s,h,global_dimension,tau_fp,Real.goldenRatio]
-  push_cast
-  ring
+theorem mass_standard : mass pivot = d₊ :=
+  (FusionCategory.intrinsicDim_eq ℂ Category (fun i => pivot.iso.app i.rep)).symm.trans standard_globalDim
 
 def IsConjugate (p : PivotalStructure C) : Prop :=
   ∃ σ : ℂ ≃ₐ[ℚ] ℂ, σ s₅ = -s₅ ∧ Split.ConjugatePivot p pivot σ

@@ -26,5 +26,7 @@ public import CatLib.FusionCategory.Pointed.Indicators.StabilizerOrbits
 public import CatLib.FusionCategory.Pointed.Indicators.Parity
 public import CatLib.Models.GradedVec.Twist.Classification
 public import CatLib.Models.GradedVec.Twist.SubgroupAlgebraIso
+public import CatLib.FusionCategory.Pointed.EtaleClassification
+public import CatLib.FusionCategory.Pointed.EtaleCondensation
 
 /-! # Pointed categories, subgroup modules and group-theoretical presentations -/

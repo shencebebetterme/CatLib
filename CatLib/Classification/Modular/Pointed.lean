@@ -56,7 +56,7 @@ end IsCongruenceData
 /-- A group with `2`, `3` or `5` elements is cyclic, and one with `4` elements is cyclic or a
 Klein four-group: up to isomorphism it is the group of residues modulo its order, or the product
 of two groups of order two. -/
-private theorem nonempty_mulEquiv_of_card_le_five (G : Type*) [Group G] [Finite G] :
+theorem nonempty_mulEquiv_of_card_le_five (G : Type*) [Group G] [Finite G] :
     (Nat.card G = 2 → Nonempty (G ≃* Multiplicative (ZMod 2))) ∧
     (Nat.card G = 3 → Nonempty (G ≃* Multiplicative (ZMod 3))) ∧
     (Nat.card G = 4 → Nonempty (G ≃* Multiplicative (ZMod 4)) ∨

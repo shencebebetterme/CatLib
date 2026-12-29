@@ -28,7 +28,8 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1100000
 
-variable {C : Type*} [Category.{0} C] [FusionCategory ℂ C] {k : ℕ}
+section
+variable {C : Type*} [Category* C] [FusionCategory ℂ C] {k : ℕ}
     {d : SchurGenerators ℂ (Weight k) C} {V : C} {hk : 0 < k} (r : Pieri d V hk)
 
 include r
@@ -95,17 +96,6 @@ theorem support (n : ℕ) (i : Weight k) :
       (tensorIso r.one.some.symm (d.simpleClassRepIso l))).finrank_eq.trans
         (r.multiplicity b l j)
 
-theorem oneNew (n : ℕ) : TensorLink.OneNew ℂ (level V (n+2)) (level V n) := by
-  let i : Weight k := ⟨min k (n+2),by omega⟩
-  refine ⟨d.simpleClassEquiv i, fun j => ?_⟩
-  obtain ⟨l,rfl⟩ := d.simpleClassEquiv.surjective j
-  rw [(r.support _ _).1,(r.support n _).1]
-  intro h
-  by_cases a : l.val ≤ n
-  · exact Or.inl ⟨a,by omega⟩
-  exact Or.inr ⟨congrArg d.simpleClassEquiv (Fin.ext (by unfold i; dsimp; omega)),
-    (r.support _ _).2 (by omega)⟩
-
 theorem apart (n : ℕ) (f : level V n ⟶ level V (n+1)) : f = 0 := by
   apply Semisimple.map_ext_simple (𝟭 C) (IsMultifusionCategory.semisimple (k:=ℂ) _)
   intro i g
@@ -137,5 +127,23 @@ theorem generator : IsTensorGenerator V := by
   induction n with
   | zero => exact hp.unit
   | succ n ih => exact hp.tensor (hx _ rfl) ih
+
+end
+
+variable {C : Type*} [Category.{0} C] [FusionCategory ℂ C] {k : ℕ}
+    {d : SchurGenerators ℂ (Weight k) C} {V : C} {hk : 0 < k} (r : Pieri d V hk)
+
+include r
+
+theorem oneNew (n : ℕ) : TensorLink.OneNew ℂ (level V (n+2)) (level V n) := by
+  let i : Weight k := ⟨min k (n+2),by omega⟩
+  refine ⟨d.simpleClassEquiv i, fun j => ?_⟩
+  obtain ⟨l,rfl⟩ := d.simpleClassEquiv.surjective j
+  rw [(r.support _ _).1,(r.support n _).1]
+  intro h
+  by_cases a : l.val ≤ n
+  · exact Or.inl ⟨a,by omega⟩
+  exact Or.inr ⟨congrArg d.simpleClassEquiv (Fin.ext (by unfold i; dsimp; omega)),
+    (r.support _ _).2 (by omega)⟩
 
 end CatLib.SlTwo.Pieri

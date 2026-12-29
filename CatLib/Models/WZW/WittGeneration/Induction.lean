@@ -65,30 +65,10 @@ theorem difference {p : ℕ} (hp : p.Prime) (odd : p ≠ 2)
 theorem generate (spin : classOf Ising.model ∈ S) : pointedSubgroup ℂ ≤ S := by
   intro x hx
   obtain ⟨n,h⟩ := presents_iff.mp hx
-  clear hx
-  induction n using Nat.strong_induction_on generalizing x with
-  | h n ih =>
-    have pos := h.pos
-    by_cases unit : n = 1
-    · subst n
-      obtain ⟨X,rfl,_,d⟩ := h
-      rw [Nat.cast_one] at d
-      rw [zero_of_units X ((fusionGlobalFPDim_eq_one_iff_sumOfTensorUnits ℂ).mp d)]
-      exact S.zero_mem
-    obtain ⟨p,hp,dv⟩ := Nat.exists_prime_and_dvd unit
-    let m := ordProj[p] n
-    let k := ordCompl[p] n
-    have nk : m*k = n := Nat.ordProj_mul_ordCompl_eq_self ..
-    have gt : 1 < m := hp.one_lt.trans_le (Nat.le_of_dvd (pow_pos hp.pos _)
-      (Nat.dvd_ordProj_of_dvd pos.ne' hp dv))
-    have small : k < n := by
-      have pk : 0 < k := Nat.pos_of_mul_pos_left (nk.symm ▸ pos : 0 < m*k)
-      exact (lt_mul_of_one_lt_left pk gt).trans_eq nk
-    have cop : Nat.Coprime m k := (Nat.coprime_ordCompl hp pos.ne').pow_left _
-    obtain ⟨y,z,g,f,rfl⟩ := (show Presents x (m*k) by rwa [nk]).split cop
-    refine S.add_mem ?_ (ih k small f)
-    obtain ⟨U,u,w⟩ := cyclic S one _ hp.one_lt
-    apply primary_mem S hp ⟨_,⟨U,rfl,u.1,u.2.1⟩,w⟩ spin _ g
-    exact fun odd => difference S one hp odd fun l lt _ a => ih l (lt.trans_le (Nat.le_of_dvd pos dv)) a
+  apply h.induction_on_primes
+  rintro ⟨p,hp⟩ ih i y g
+  obtain ⟨U,u,w⟩ := cyclic S one _ hp.one_lt
+  apply primary_mem S hp ⟨_,⟨U,rfl,u.1,u.2.1⟩,w⟩ spin _ g
+  exact fun odd => difference S one hp odd ih
 
 end CatLib.WZW.Generation

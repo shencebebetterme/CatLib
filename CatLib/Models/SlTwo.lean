@@ -25,6 +25,7 @@ public import CatLib.Models.SlTwo.LevelTwoCategory
 public import CatLib.Models.SlTwo.EvenFusion
 public import CatLib.Models.SlTwo.EvenTop
 public import CatLib.Models.SlTwo.Fibonacci
+public import CatLib.Models.SlTwo.FibonacciEquivalence
 
 /-! # Affine sl₂ at arbitrary level
 

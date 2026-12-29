@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Dimension.IntrinsicBasic
 public import CatLib.FusionCategory.Grothendieck.NumberedFusionTable
 public import CatLib.Modular.HopfLinkCharacters
 public import CatLib.TensorCategory.Ribbon.BalancedScalar
+public import CatLib.TensorCategory.RibbonEquivalence
 
 /-! # Scalar conjugation of ribbon data
 
@@ -104,5 +105,14 @@ theorem conjugate_isModular_iff :
   exact (S.isModular_iff_det_ne_zero k).trans ((show (S.sMatrix k).det ≠ 0 ↔ M.det ≠ 0 by
     rw [e, ← RingHom.map_det]
     exact map_ne_zero_iff σ.toRingHom σ.injective).trans a.symm)
+
+/-- Ribbon equivalence to the target with scalar action conjugated by `φ`.
+Forming the relation with abstract categories fixes the linear structures
+even for concrete categories with other available scalar instances. -/
+def RibbonStructure.EquivalentAfterConjugation {D : Type*} [Category* D]
+    [FusionCategory k D] [BraidedCategory D] (r : RibbonStructure C)
+    (s : RibbonStructure D) (φ : k ≃+* k) : Prop :=
+  letI := FusionCategory.conjugate (C := D) φ
+  TensorCategory.IsRibbonEquivalent k r.θ s.θ
 
 end CatLib

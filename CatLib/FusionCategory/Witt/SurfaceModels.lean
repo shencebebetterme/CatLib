@@ -6,10 +6,9 @@ Created: 2026-12-27 13:45:55 +08:00
 module
 
 public import CatLib.FusionCategory.Witt.SurfaceDefects
-public import CatLib.FusionCategory.Resize
+public import CatLib.FusionCategory.BraidedResize
 public import CatLib.FusionCategory.Frobenius.ModularPullback
 public import CatLib.FusionCategory.Dimension.IntrinsicEquivalence
-public import CatLib.TensorCategory.RankFiniteness.Transport
 public import CatLib.FusionCategory.ModularExtension.Relative.ThreeFactors
 
 /-! # Witt classes and folded products in independent object universes
@@ -37,15 +36,9 @@ variable {k : Type} [Field k] (X : NondegenerateBraidedFusion k)
 /-- Choose the ground field's Hom universe and keep the original braiding. -/
 theorem exists_wittModel :
     ∃ M : Witt.Model k, Nonempty (LinearBraidedEquivalence k M.C X.C) := by
-  obtain ⟨B,c,f,e,lin,⟨mon⟩⟩ := FusionCategory.exists_standard_model k X.C
-  let := e.inverseMonoidal
-  let := BraidedCategory.ofFullyFaithful e.inverse
-  let : e.symm.functor.Braided := braidedOfFullyFaithful e.inverse
-  let : e.functor.Additive := Functor.additive_of_preserves_binary_products _
-  let : e.symm.functor.Additive := inferInstanceAs e.inverse.Additive
-  let : e.symm.functor.Linear k := inferInstanceAs (e.inverse.Linear k)
-  let nd := Frobenius.nondegenerate_pullback k e.symm X.nd
-  exact ⟨Witt.ofCategory k B nd, ⟨{ equiv := e.symm }⟩⟩
+  obtain ⟨B,c,f,⟨e⟩⟩ := BraidedFusionCategory.exists_standard_model k X.C
+  let nd := Frobenius.nondegenerate_pullback k e.equiv X.nd
+  exact ⟨Witt.ofCategory k B nd, ⟨e⟩⟩
 
 /-- The Witt class of a category of any size. -/
 def wittClass [IsAlgClosed k] [CharZero k] : WittGroup k := Witt.classOf X.exists_wittModel.choose

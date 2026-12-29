@@ -6,8 +6,7 @@ Created: 2026-12-12 16:14:06 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.PrimePowerDescent
-public import CatLib.FusionCategory.Grading.DimensionFour
-public import CatLib.Models.Ising.TambaraYamagami
+public import CatLib.Models.Ising.FusionRules
 public import CatLib.Models.TambaraYamagami.ClassificationTheorem
 public import CatLib.Models.TambaraYamagami.IsingParameter
 
@@ -46,12 +45,6 @@ theorem pointed_of_odd_prime_square_of_charZero {p : ℕ} (hp : p.Prime)
   let := Fintype.ofEquiv _ e
   exact pointed.mpr (pointed_of_odd_prime_square hp (eq.symm.trans dim) odd)
 
-private def spinLabels : Fin 3 ≃ Label (ZMod 2) :=
-  (Equiv.swap 1 2).trans Ising.tambaraYamagamiLabels
-
-private theorem spinTable : ∀ a b c : Fin 3, RankThree.table .ising a b c =
-    fusion (spinLabels a) (spinLabels b) (spinLabels c) := by decide +kernel
-
 /-- A nonpointed category of dimension four has the Ising fusion rules.
 The numbering uses the group of order two and one extra label for spin. -/
 theorem isingTable_of_four_nonpointed (dim : fusionGlobalFPDim (C := C) k = 4)
@@ -62,12 +55,10 @@ theorem isingTable_of_four_nonpointed (dim : fusionGlobalFPDim (C := C) k = 4)
   let := SimpleClass.fintype k C
   let := Fintype.ofEquiv _ t
   obtain ⟨Q⟩ := isingBasedRing_of_four_nonpointed (eq.symm.trans dim) (mt pointed.mpr nonpointed)
-  obtain ⟨n,_,table⟩ := RankThree.model_numbering Q
-  refine ⟨(spinLabels.symm.trans n).trans t.symm,fun a b c => ?_⟩
+  refine ⟨(isingLabels.symm.trans Q.indices).trans t.symm,fun a b c => ?_⟩
   rw [mult]
   simp only [Equiv.trans_apply, Equiv.apply_symm_apply]
-  change categoryTable ℂ n (spinLabels.symm a) (spinLabels.symm b) (spinLabels.symm c) = _
-  rw [table,spinTable,Equiv.apply_symm_apply,Equiv.apply_symm_apply,Equiv.apply_symm_apply]
+  exact Ising.Marking.tambaraYamagami Q a b c
 
 /-- EGNO 9.14.9. The equivalence is k-linear and strong monoidal. -/
 theorem prime_square_classification_of_charZero {p : ℕ} (hp : p.Prime)

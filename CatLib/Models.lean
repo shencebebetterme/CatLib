@@ -60,5 +60,7 @@ public import CatLib.GroupTheory.SymmetricPicard
 public import CatLib.GroupTheory.PicardCokernel
 public import CatLib.Models.GradedVec.Twist.ExtensionSequence
 public import CatLib.GroupTheory.SelfDualCriterion
+public import CatLib.Models.Ising.RibbonClassification
+public import CatLib.Models.Ising.ChargeSign
 
 /-! # Concrete tensor categories and low-rank fusion rules -/

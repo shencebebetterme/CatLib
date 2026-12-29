@@ -34,6 +34,20 @@ def pullForm (f : G →* H) (q : quadraticForms H A) : quadraticForms G A :=
   ⟨fun x => q.val (f x), ⟨fun x => by simpa using q.property.1 (f x), fun x y z => by
     simpa only [polar, map_mul] using q.property.2 (f x) (f y) (f z)⟩⟩
 
+/-- Assemble two prescribed representatives, including the cross term of the
+quadratic function on their images. Neither summand has to be orthogonal to
+the other. -/
+def combine (q : quadraticForms H A) (f g : G →* H) (v w : cocycles G A) : cocycles G A :=
+  let B : G →* G →* A := MonoidHom.mk' (fun x => (bilinear q (f x)).comp g)
+    fun x y => MonoidHom.ext fun z => by simp
+  ofBicharacter B * (v*w)
+
+theorem combine_diagonal (q : quadraticForms H A) (f g : G →* H) {v w : cocycles G A}
+    (hv : ∀ x, v.val.2 x x = q.val (f x)) (hw : ∀ x, w.val.2 x x = q.val (g x))
+    (x : G) : (combine q f g v w).val.2 x x = q.val ((f*g) x) := by
+  change bilinear q (f x) (g x) * (v.val.2 x x * w.val.2 x x) = q.val (f x * g x)
+  rw [hv, hw, quadratic_mul]
+
 /-- A product of two label maps is realizable whenever their respective
 pullbacks of q are realizable. -/
 private theorem realize_mul (q : quadraticForms H A) {f g : G →* H}
@@ -42,11 +56,7 @@ private theorem realize_mul (q : quadraticForms H A) {f g : G →* H}
     ∃ v : cocycles G A, ∀ x, v.val.2 x x = q.val ((f*g) x) := by
   obtain ⟨v, hv⟩ := hf
   obtain ⟨w, hw⟩ := hg
-  let B : G →* G →* A := MonoidHom.mk' (fun x => (bilinear q (f x)).comp g)
-    fun x y => MonoidHom.ext fun z => by simp
-  refine ⟨ofBicharacter B * (v*w), fun x => ?_⟩
-  change bilinear q (f x) (g x) * (v.val.2 x x * w.val.2 x x) = q.val (f x * g x)
-  rw [hv, hw, quadratic_mul]
+  exact ⟨combine q f g v w, combine_diagonal q f g hv hw⟩
 
 /-- EGNO 8.4.9, surjectivity. Every quadratic form on a finite abelian
 group has an abelian cocycle representative, for arbitrary abelian coefficients. -/

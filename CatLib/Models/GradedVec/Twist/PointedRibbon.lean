@@ -55,11 +55,11 @@ variable {C : Type*} [Category* C] [MonoidalCategory C] [RigidCategory C] [Braid
   (k : Type*) [Field k] [IsAlgClosed k] [Abelian C] [Linear k C] [MonoidalPreadditive C]
   [IsFusionCategory k C]
 
-/-- Closing the self-crossing of a simple object of pivotal dimension one
-identifies its scalar with the canonical twist `θ_X`. -/
-theorem pivotalTwist_of_self_braiding (p : PivotalStructure C) (X : C) [Simple X]
-    (hd : pivotalDimension k p X = 1) (b : k) (hc : (β_ X X).hom = b • 𝟙 _) :
-    (pivotalBraidingTwist p).θ.hom.app X = b • 𝟙 X := by
+/-- Closing a scalar self-crossing gives the twist. Its scalar includes
+the pivotal dimension, which can be negative even for an invertible simple. -/
+theorem pivotalTwist_eq_dimension_mul_self (p : PivotalStructure C) (X : C) [Simple X]
+    (b : k) (hc : (β_ X X).hom = b • 𝟙 _) :
+    (pivotalBraidingTwist p).θ.hom.app X = (pivotalDimension k p X * b) • 𝟙 X := by
   obtain ⟨a, ha⟩ := endomorphism_simple_eq_smul_id k
     (show X ⟶ X from (pivotalBraidingTwist p).θ.hom.app X)
   let Y := (Xᘁ : C)
@@ -81,12 +81,19 @@ theorem pivotalTwist_of_self_braiding (p : PivotalStructure C) (X : C) [Simple X
         braiding_naturality_right_assoc, braiding_tensorUnit_right,
         ExactPairing.evaluation_coevaluation_assoc]
       simp
-    _ = b • 𝟙 X := by
+    _ = (pivotalDimension k p X * b) • 𝟙 X := by
       have free := pivotalPartialRight_free k p (𝟙 X) X
-      rw [id_whiskerRight, hd, one_smul] at free
-      rw [hc, ← free]
+      rw [id_whiskerRight] at free
+      rw [mul_comm, mul_smul, hc, ← free]
       simp only [pivotalPartialRight, MonoidalLinear.smul_whiskerRight, Linear.smul_comp,
         Linear.comp_smul]
+
+/-- Closing the self-crossing of a simple object of pivotal dimension one
+identifies its scalar with the canonical twist `θ_X`. -/
+theorem pivotalTwist_of_self_braiding (p : PivotalStructure C) (X : C) [Simple X]
+    (hd : pivotalDimension k p X = 1) (b : k) (hc : (β_ X X).hom = b • 𝟙 _) :
+    (pivotalBraidingTwist p).θ.hom.app X = b • 𝟙 X := by
+  rw [pivotalTwist_eq_dimension_mul_self k p X b hc, hd, one_mul]
 
 end FusionCenter
 

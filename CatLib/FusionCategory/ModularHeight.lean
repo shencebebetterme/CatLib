@@ -5,6 +5,7 @@ Created: 2026-12-16 16:38:19 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.ModularHeight.Branching
 public import CatLib.FusionCategory.ModularHeight.Minimum
 public import CatLib.FusionCategory.ModularHeight.EvenPart
 public import CatLib.FusionCategory.ModularHeight.OddProjection

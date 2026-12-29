@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Signature.Pointed.EighthCharge
 public import CatLib.FusionCategory.Signature.Pointed.Kernel
 public import CatLib.FusionCategory.Signature.PointedIsing
+public import CatLib.FusionCategory.Witt.PointedPrimary
 
 /-! # Sufficient generators for the pointed Witt subgroup -/
 
@@ -26,12 +27,8 @@ set_option backward.isDefEq.respectTransparency false
 variable {x y : unitary} {p m n : ℕ}
 
 theorem Presents.smul (h : Presents x.val m) (a : ℕ) :
-    Presents (a • x).val (m^a) := by
-  induction a with
-  | zero => simpa using presents_zero
-  | succ a ih =>
-    rw [succ_nsmul,pow_succ]
-    exact ih.add h
+    Presents (a • x).val (m^a) :=
+  h.nsmul a
 
 theorem phase_smul (a : ℕ) (x : unitary) : phase (a • x) = phase x ^ a := by
   induction a with
@@ -49,28 +46,52 @@ theorem match_square (hp : p.Prime) (h : Presents x.val ((p^m)^2))
 
 /-- Even powers of the Ising class account for pointed square orders
 supported at two. -/
+theorem two_square_multiple (h : Presents x.val ((2^n)^2)) :
+    ∃ a : ℕ, a < 8 ∧ x = a • isingSquare := by
+  have t : IsPrimitiveRoot (phase isingSquare) 8 := by
+    rw [phase_isingSquare]
+    exact Ising.ζ_primitive.pow_div_gcd 2 (by decide)
+  obtain ⟨a,lt,eq⟩ := t.eq_pow_of_pow_eq_one h.eighth
+  have u : Presents (a • isingSquare).val ((2^a)^2) := by
+    rw [← pow_mul,mul_comm,pow_mul]
+    exact square_presents.nsmul a
+  exact ⟨a,lt,match_square Nat.prime_two h u (eq.symm.trans (phase_smul a isingSquare).symm)⟩
+
 theorem two_square (h : Presents x.val ((2^n)^2)) :
     ∃ a : ℕ, x.val = a • (classOf Ising.model) := by
-  obtain ⟨X,f,e⟩ := representatives 14
-  let := SimpleClass.fintype ℂ X.C
-  obtain ⟨r,p,z⟩ := f.ribbon
-  have v : Ising.ζ ^ 14 = (Ising.ζ ^ 2)⁻¹ :=
-    eq_inv_of_mul_eq_one_left (by rw [← pow_add]; exact Ising.ζ_pow_sixteen)
-  have pt := ModularHeight.pointed_of_negative_eighth (X:=X) p (z.trans v) f.dim
-  have b : Presents (classOf X) 4 := ⟨X,rfl,pt,by simpa using f.dim⟩
-  let y : unitary := ⟨_,b.pseudo⟩
-  have c : phase y = Ising.ζ ^ 14 := (charge_eq (x:=y) p rfl).trans z
-  have t : IsPrimitiveRoot (phase y) 8 := by
-    rw [c]
-    exact Ising.ζ_primitive.pow_div_gcd 14 (by decide)
-  obtain ⟨a,_,eq⟩ := t.eq_pow_of_pow_eq_one h.eighth
-  have u : Presents (a • y).val ((2^a)^2) := by
-    rw [← pow_mul,mul_comm,pow_mul]
-    exact Presents.smul (x:=y) b a
-  have w := match_square Nat.prime_two h u (eq.symm.trans (phase_smul a y).symm)
-  refine ⟨a*14,?_⟩
-  rw [w,mul_smul,← e]
-  rfl
+  obtain ⟨a,_,rfl⟩ := two_square_multiple h
+  exact ⟨a*2,(mul_smul a 2 _).symm⟩
+
+/-- The square-dimension part at two is precisely the even Ising cycle. -/
+theorem pointedSquare_two :
+    pointedSquare ℂ ⟨2,Nat.prime_two⟩ = AddSubgroup.zmultiples (2 • classOf Ising.model) := by
+  apply le_antisymm
+  · rintro b ⟨i,h⟩
+    let v : unitary := ⟨b,h.pseudo⟩
+    obtain ⟨a,_,u⟩ := two_square_multiple (x := v) h
+    rw [show b = _ from congrArg Subtype.val u]
+    exact (AddSubgroup.zmultiples _).nsmul_mem (AddSubgroup.mem_zmultiples _) a
+  exact AddSubgroup.zmultiples_le.mpr ⟨1,square_presents⟩
+
+/-- At an odd prime there is only one nonzero square-dimensional class. -/
+theorem pointedSquare_odd {p : Nat.Primes} (ne : p.val ≠ 2)
+    {a : WittGroup ℂ} (g : Presents a (p.val^2)) (nz : a ≠ 0) :
+    pointedSquare ℂ p = AddSubgroup.zmultiples a := by
+  have o : Odd p.val := Nat.odd_iff.mpr (p.property.eq_two_or_odd.resolve_left ne)
+  let w : unitary := ⟨a,g.pseudo⟩
+  have t : Atom p.val w := by
+    have u : Presents w.val ((p.val^1)^2) := by rw [pow_one]; exact g
+    exact (primary_alternative u p.property (Presents.odd (x:=w) g o)).resolve_left
+      (fun k => nz (congrArg Subtype.val k))
+  apply le_antisymm
+  · rintro b ⟨i,h⟩
+    let v : unitary := ⟨b,h.pseudo⟩
+    rcases primary_alternative (x:=v) h p.property (Presents.odd (x:=v) h o.pow) with z|r
+    · rw [show b = 0 from congrArg Subtype.val z]
+      exact AddSubgroup.zero_mem _
+    rw [show b = a from congrArg Subtype.val (r.unique t)]
+    exact AddSubgroup.mem_zmultiples _
+  exact AddSubgroup.zmultiples_le.mpr ⟨1,by rw [pow_one]; exact g⟩
 
 variable (S : AddSubgroup (WittGroup ℂ))
 
@@ -79,31 +100,16 @@ theorem primary_mem (hp : p.Prime)
     (spin : classOf Ising.model ∈ S)
     (plane : p ≠ 2 → ∃ y, Presents y (p^2) ∧ y ∈ S ∧ y ≠ 0)
     {a : WittGroup ℂ} (h : Presents a (p^n)) : a ∈ S := by
-  have sqr {b : WittGroup ℂ} {i : ℕ} (hb : Presents b ((p^i)^2)) : b ∈ S := by
-    let v : unitary := ⟨b,hb.pseudo⟩
-    by_cases e : p = 2
-    · subst p
-      obtain ⟨k,u⟩ := two_square (x:=v) hb
-      rw [show b = _ from u]
-      exact S.nsmul_mem spin k
-    obtain ⟨c,g,m,ne⟩ := plane e
-    let w : unitary := ⟨c,g.pseudo⟩
-    have o : Odd p := Nat.odd_iff.mpr (hp.eq_two_or_odd.resolve_left e)
-    have t : Atom p w := by
-      have u : Presents w.val ((p^1)^2) := by rw [pow_one]; exact g
-      exact (primary_alternative u hp (Presents.odd (x:=w) g o)).resolve_left
-        (fun k => ne (congrArg Subtype.val k))
-    rcases primary_alternative (x:=v) hb hp (Presents.odd (x:=v) hb o.pow) with z|r
-    · exact (show b = 0 from congrArg Subtype.val z).symm ▸ S.zero_mem
-    exact (show b = c from congrArg Subtype.val (r.unique t)).symm ▸ m
-  rcases Nat.even_or_odd n with ⟨j,rfl⟩|⟨j,rfl⟩
-  · apply sqr (i:=j)
-    rwa [← pow_mul,mul_two]
   obtain ⟨y,u,t⟩ := line
-  have m : a+y ∈ S := by
-    apply sqr (i:=j+1)
-    rw [← pow_mul,show (j+1)*2 = 2*j+1+1 by omega,pow_succ]
-    exact h.add u
-  simpa using S.sub_mem m t
+  suffices pointedPrimary ℂ ⟨p,hp⟩ ≤ S from this ⟨n,h⟩
+  rw [pointedPrimary_eq ℂ (p := ⟨p,hp⟩) u]
+  refine sup_le ?_ (AddSubgroup.zmultiples_le.mpr t)
+  by_cases e : p = 2
+  · subst p
+    rw [pointedSquare_two,AddSubgroup.zmultiples_le]
+    exact S.nsmul_mem spin 2
+  obtain ⟨c,g,m,ne⟩ := plane e
+  rw [pointedSquare_odd (p := ⟨p,hp⟩) e g ne,AddSubgroup.zmultiples_le]
+  exact m
 
 end CatLib.Signature.Pointed

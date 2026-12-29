@@ -6,6 +6,7 @@ Created: 2026-12-23 00:53:52 +08:00
 module
 
 public import CatLib.FusionCategory.Signature.IsingFamily
+public import CatLib.FusionCategory.Signature.Pointed.Primary
 public import CatLib.FusionCategory.ModularHeight.CyclicChargePointed
 public import CatLib.FusionCategory.Witt.FermionAnisotropy
 public import CatLib.FusionCategory.Witt.NilpotentDouble
@@ -15,7 +16,7 @@ public import CatLib.FusionCategory.Witt.NilpotentDouble
 @[expose] public section
 noncomputable section
 namespace CatLib.Signature
-open Fermionic Witt
+open Fermionic Witt Pointed
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
@@ -26,20 +27,8 @@ open CategoryTheory MonoidalCategory FusionCenter
 
 theorem pointed_integral {y : WittGroup ℂ} (h : y ∈ pointedSubgroup ℂ) :
     ∃ X : Model ℂ, classOf X = y ∧ IsIntegralFusion (C:=X.C) ℂ := by
-  induction h using AddSubgroup.closure_induction with
-  | mem y hy =>
-    obtain ⟨X,p,rfl⟩ := hy
-    exact ⟨X,rfl,integral_of_pointed ℂ p⟩
-  | zero =>
-    refine ⟨vec ℂ,vec_zero,fun V => ⟨(Module.finrank ℂ V : ℤ),?_⟩⟩
-    simpa using FiniteVectorSpaces.fusionFPDim_eq_finrank ℂ V
-  | add u v _ _ iu iv =>
-    obtain ⟨X,rfl,p⟩ := iu
-    obtain ⟨Y,rfl,q⟩ := iv
-    exact ⟨_,(X.tensorProduct Y).add.symm,(X.tensorProduct Y).integral p q⟩
-  | neg u _ ih =>
-    obtain ⟨X,rfl,p⟩ := ih
-    exact ⟨X.reverse,reverse_class X,p⟩
+  obtain ⟨_,X,e,p,_⟩ := presents_iff.mp h
+  exact ⟨X,e,integral_of_pointed ℂ p⟩
 
 theorem ising_not_integral : ¬ IsIntegralFusion (C:=Ising.model.C) ℂ := by
   let i := (GradedVec.simpleClassEquiv ℂ : Ising.Label ≃ SimpleClass Ising.Category) 2
@@ -67,7 +56,9 @@ theorem ising_not_pointed : (J) ∉ pointedSubgroup ℂ := by
   exact ⟨m,(fusionFPDim_map ℂ G (fun A B => (Functor.Monoidal.μIso G A B).symm)
     (Functor.Monoidal.εIso G).symm V).symm.trans u⟩
 
-theorem square_pointed : 2 • (J) ∈ pointedSubgroup ℂ := by
+/-- The square of the standard Ising class has a pointed representative
+of dimension four, obtained by reversing the class of charge ζ¹⁴. -/
+theorem square_presents : Presents (2 • (J)) 4 := by
   obtain ⟨X,f,e⟩ := representatives 14
   let := SimpleClass.fintype ℂ X.C
   obtain ⟨r,p,z⟩ := f.ribbon
@@ -77,7 +68,20 @@ theorem square_pointed : 2 • (J) ∈ pointedSubgroup ℂ := by
   have u : classOf X = -(2 • (J)) := by
     rw [e,eq_neg_iff_add_eq_zero,← add_smul]
     exact period
-  exact neg_mem_iff.mp (u ▸ pointed_mem (X:=X) pt)
+  have a : Presents (-(2 • (J))) 4 := ⟨X,u,pt,by simpa using f.dim⟩
+  simpa using a.neg
+
+theorem square_pointed : 2 • (J) ∈ pointedSubgroup ℂ :=
+  presents_iff.mpr ⟨4,square_presents⟩
+
+/-- The even generator, as a pseudounitary class with specified charge. -/
+def isingSquare : unitary := ⟨_,square_presents.pseudo⟩
+
+theorem phase_isingSquare : Pointed.phase isingSquare = Ising.ζ ^ 2 := by
+  obtain ⟨U,g,w⟩ := representatives 2
+  let := SimpleClass.fintype ℂ U.C
+  obtain ⟨s,t,u⟩ := g.ribbon
+  exact (charge_eq (x := isingSquare) t w).trans u
 
 theorem pointed_intersection :
     AddSubgroup.zmultiples (J) ⊓ pointedSubgroup ℂ = AddSubgroup.zmultiples (2 • (J)) := by

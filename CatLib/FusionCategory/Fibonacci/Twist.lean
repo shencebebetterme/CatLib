@@ -24,9 +24,9 @@ variable {C D : Type*} [Category.{0} C] [FusionCategory ℂ C] [BraidedCategory 
     [Category.{0} D] [FusionCategory ℂ D] [BraidedCategory D]
 
 /-- Balancing on the generator channel singles out the crossing eigenvalue. -/
-theorem by_twist (r : RibbonStructure C) (i : SimpleClass C)
+theorem primitive_by_twist (r : RibbonStructure C) (i : SimpleClass C)
     (d : fusionFPDim ℂ i.rep = φ) (S : Split i.rep) :
-    twistScalar ℂ r i ^ 5 = 1 ∧ Admits i.rep (-(twistScalar ℂ r i ^ 2)) := by
+    IsPrimitiveRoot (twistScalar ℂ r i) 5 ∧ Admits i.rep (-(twistScalar ℂ r i ^ 2)) := by
   let t := twistScalar ℂ r i
   obtain ⟨D⟩ := S.data d
   obtain ⟨z,q,a,b⟩ := D.eigenvalues d
@@ -54,7 +54,7 @@ theorem by_twist (r : RibbonStructure C) (i : SimpleClass C)
     apply mul_right_cancel₀ (pow_ne_zero 2 ((D.primitive q).ne_zero (by decide)))
     rw [eq,← pow_add]
     exact p.symm
-  have f : t^5 = 1 := by rw [e,← pow_mul,mul_comm,pow_mul,p,one_pow]
+  have f : IsPrimitiveRoot t 5 := e.symm ▸ (D.primitive q).pow_of_coprime 3 (by decide)
   have g : -(t^2) = z := by
     rw [e,← pow_mul,show 3*2 = 5+1 by decide,pow_succ,p,one_mul,neg_neg]
   refine ⟨f,?_⟩
@@ -64,6 +64,11 @@ theorem by_twist (r : RibbonStructure C) (i : SimpleClass C)
   have hz : z ≠ 0 := by intro h; simp [h] at q
   rw [show -(z^2+1)/z = D.a from (div_eq_iff hz).mpr (by linear_combination -q)]
   exact D.recouples
+
+theorem by_twist (r : RibbonStructure C) (i : SimpleClass C)
+    (d : fusionFPDim ℂ i.rep = φ) (S : Split i.rep) :
+    twistScalar ℂ r i ^ 5 = 1 ∧ Admits i.rep (-(twistScalar ℂ r i ^ 2)) :=
+  (primitive_by_twist r i d S).imp_left IsPrimitiveRoot.pow_eq_one
 
 theorem same_twist (r : RibbonStructure C) (s : RibbonStructure D)
     {i : SimpleClass C} {j : SimpleClass D}

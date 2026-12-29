@@ -7,8 +7,7 @@ module
 
 public import CatLib.Models.TambaraYamagami.Cyclic
 public import CatLib.Models.TambaraYamagami.ClassificationTheorem
-public import CatLib.Models.TambaraYamagami.EquivalenceCriterion
-import Mathlib.Tactic.FinCases
+public import CatLib.Models.TambaraYamagami.IsingParameter
 
 /-! # The two order-two Tambara–Yamagami categories
 
@@ -22,31 +21,10 @@ noncomputable section
 namespace CatLib.TambaraYamagami
 open CategoryTheory
 
-private theorem bicharacter_one_one (χ : ZMod 2 → ZMod 2 → ℂˣ) [IsNondegenerateBicharacter χ] :
-    (χ 1 1 : ℂ) = -1 := by
-  have add := IsSymmetricBicharacter.map_add_left (χ := χ) 1 1 1
-  rw [show (1 + 1 : ZMod 2) = 0 by decide,IsSymmetricBicharacter.map_zero_left (χ := χ)] at add
-  have sq : (χ 1 1 : ℂ)^2 = 1 := by
-    simpa only [pow_two,Units.val_mul,Units.val_one] using congrArg Units.val add.symm
-  apply (sq_eq_one_iff.mp sq).resolve_left
-  intro h
-  apply (one_ne_zero : (1 : ZMod 2) ≠ 0)
-  apply IsNondegenerateBicharacter.eq_zero_of_forall_eq_one (χ := χ)
-  intro a
-  rcases (by decide : ∀ a : ZMod 2, a = 0 ∨ a = 1) a with rfl | rfl
-  · exact IsSymmetricBicharacter.map_zero_right (χ := χ) _
-  · exact Units.ext h
-
 /-- There is only one nondegenerate bicharacter on the cyclic group of order two. -/
 theorem eq_cyclicBicharacter_two (χ : ZMod 2 → ZMod 2 → ℂˣ) [IsNondegenerateBicharacter χ] :
-    χ = cyclicBicharacter 2 := by
-  funext a b
-  have two : ∀ a : ZMod 2, a = 0 ∨ a = 1 := by decide
-  rcases two a with rfl | rfl <;> rcases two b with rfl | rfl
-  · exact (IsSymmetricBicharacter.map_zero_left (χ := χ) _).trans (IsSymmetricBicharacter.map_zero_left (χ := cyclicBicharacter 2) _).symm
-  · exact (IsSymmetricBicharacter.map_zero_left (χ := χ) _).trans (IsSymmetricBicharacter.map_zero_left (χ := cyclicBicharacter 2) _).symm
-  · exact (IsSymmetricBicharacter.map_zero_right (χ := χ) _).trans (IsSymmetricBicharacter.map_zero_right (χ := cyclicBicharacter 2) _).symm
-  · exact Units.ext ((bicharacter_one_one χ).trans (bicharacter_one_one (cyclicBicharacter 2)).symm)
+    χ = cyclicBicharacter 2 :=
+  (eq_isingPairing χ).trans (eq_isingPairing (cyclicBicharacter 2)).symm
 
 theorem eq_cyclicTau_two (χ : ZMod 2 → ZMod 2 → ℂˣ) (τ : ℂ) [IsParameterPair χ τ] :
     ∃ ε : ℤˣ, τ = cyclicTau 2 ε := by
@@ -75,4 +53,3 @@ theorem cyclic_two_equivalent_iff (ε δ : ℤˣ) :
     exact ⟨rfl,AddEquiv.refl _,fun _ _ => rfl⟩
 
 end CatLib.TambaraYamagami
-

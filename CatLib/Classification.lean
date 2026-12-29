@@ -26,5 +26,11 @@ public import CatLib.Classification.RankTwo.MainTheorem
 public import CatLib.Classification.RankTwo.ModularMatrix
 public import CatLib.Classification.RankTwo.Pivotal.BraidedPivotBraid
 public import CatLib.Classification.RankTwo.SphericalCover.SphericalCoverSection
+public import CatLib.Classification.Modular.Pointed.Catalog
+public import CatLib.Classification.RankTwo.FibonacciClasses
+public import CatLib.Classification.RankTwo.Modular.Realization
+public import CatLib.Classification.RankThree.Modular.IsingRealization
+public import CatLib.Classification.RankFive.LevelFour
+public import CatLib.Classification.RankFive.Modular.AdjointSpherical
 
 /-! # Classification theorems by rank -/

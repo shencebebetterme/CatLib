@@ -90,6 +90,22 @@ theorem rescaling_iff_commutator [RootableBy A ℕ] (q : IsSubgroupAlgebraCochai
 
 end IsSubgroupAlgebraCochain
 
+/-- A braiding with trivial diagonal on a subgroup gives a multiplication
+cochain with that braiding as its commutator. -/
+theorem exists_cochain_of_trivial_diagonal (B : H → H → A)
+    (laws : Laws (fun a b c : H => ω a b c) B) (diag : ∀ a, B a a = 1) :
+    ∃ ψ : H → H → A, IsSubgroupAlgebraCochain ω H ψ ∧ ∀ a b, ψ a b / ψ b a = B a b := by
+  obtain ⟨j,hj⟩ := exists_boundary (G := H) (A := A) ⟨(_,B),laws⟩ diag
+  refine ⟨j⁻¹,fun a b c => ?_,fun a b => ?_⟩
+  · have e := congrArg (fun v : cocycles H A => v.val.1 a b c) hj
+    change j b c * j a (b*c) / (j (a*b) c * j a b) = ω a b c at e
+    simp only [Pi.inv_apply,← e]
+    apply Additive.ofMul.injective
+    simp only [ofMul_inv,ofMul_mul,ofMul_div]
+    abel
+  · have e := congrArg (fun v : cocycles H A => v.val.2 a b) hj
+    exact (inv_div_inv _ _).trans e
+
 /-- For an alternating ω-bicharacter the cohomological triviality of ω
 on H follows from the two hexagons. -/
 theorem exists_cochain_of_alternating [Finite H] (h : IsAssociatorCocycle ω)
@@ -111,16 +127,7 @@ theorem exists_cochain_of_alternating [Finite H] (h : IsAssociatorCocycle ω)
       replace e := congrArg Additive.ofMul e
       simp only [ofMul_div,ofMul_mul,ofMul_inv] at e ⊢
       linear_combination (norm := abel) e
-  obtain ⟨j,hj⟩ := exists_boundary (G := H) (A := A) ⟨(_,B),laws⟩ diag
-  refine ⟨j⁻¹,fun a b c => ?_,fun a b => ?_⟩
-  · have e := congrArg (fun v : cocycles H A => v.val.1 a b c) hj
-    change j b c * j a (b*c) / (j (a*b) c * j a b) = ω a b c at e
-    simp only [Pi.inv_apply,← e]
-    apply Additive.ofMul.injective
-    simp only [ofMul_inv,ofMul_mul,ofMul_div]
-    abel
-  · have e := congrArg (fun v : cocycles H A => v.val.2 a b) hj
-    exact (inv_div_inv _ _).trans e
+  exact exists_cochain_of_trivial_diagonal B laws diag
 
 /-- A normal abelian subgroup with a G-invariant alternating ω-bicharacter,
 encoded as a self-dual triple with trivial diagonal. -/

@@ -16,5 +16,6 @@ public import CatLib.FusionCategory.Witt.IntegralLagrangian
 public import CatLib.FusionCategory.Witt.OddLagrangian
 public import CatLib.FusionCategory.Witt.PointedCenterCriterion
 public import CatLib.Witt
+public import CatLib.FusionCategory.Witt.PointedField
 
 /-! # Witt groups, Lagrangian criteria and slightly degenerate categories -/

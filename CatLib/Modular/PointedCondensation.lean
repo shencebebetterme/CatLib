@@ -6,6 +6,7 @@ Created: 2026-12-24 12:04:35 +08:00
 module
 
 public import CatLib.Modular.LocalHigherCharge
+public import CatLib.FusionCategory.CentralizesSupport
 public import CatLib.FusionCategory.InvertibleSummand
 public import CatLib.FusionCategory.ModularHeight.Row
 
@@ -159,15 +160,9 @@ theorem phase_translate (g l : Support A) (i : I) :
 
 omit h ht [MonObj A] in
 theorem central_of_phase (i : I) (e : ∀ g : Support A, χ g i = 1) : Centralizes i.rep A := by
-  obtain ⟨n,v,⟨m⟩⟩ := exists_rep_decomposition ℂ A
-  refine (Centralizes.biproduct_right (fun j => (v j).rep) ?_).of_mono_right m.hom
-  intro j
-  let f := biproduct.ι (fun j => (v j).rep) j ≫ m.inv
-  have nz : f ≠ 0 := by
-    intro z
-    apply id_nonzero (v j).rep
-    simpa [f] using (show f ≫ m.hom ≫ biproduct.π (fun j => (v j).rep) j = 0 by rw [z,zero_comp])
-  let g : Support A := ⟨v j,(Module.finrank_pos_iff_exists_ne_zero.mpr ⟨f,nz⟩).ne'⟩
+  apply (centralizes_iff_forall_occurring ℂ).mpr
+  intro j f nz
+  let g : Support A := ⟨j,(Module.finrank_pos_iff_exists_ne_zero.mpr ⟨f,nz⟩).ne'⟩
   exact ((phase_one_iff pt g i).mp (e g)).symm
 
 end CatLib.LocalModules.Pointed
