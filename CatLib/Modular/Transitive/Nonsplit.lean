@@ -5,6 +5,7 @@ Created: 2026-12-19 12:40:43 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grothendieck.GaloisTables
 public import CatLib.Modular.Transitive.EvenLine
 
 /-! # The nonsplit family at levels 4m+2 -/
@@ -73,15 +74,12 @@ def even_conjugate {D : Type 1} [Category.{0} D] [FusionCategory ℂ D] [Braided
     letI := FusionCategory.conjugate (C := D) σ.toRingEquiv
     letI := BraidedFusionCategory.ofExisting ℂ D
     Profile s k (σ (phase k ^ 2)) := by
-  have f (i j l : Iₖ) := conjugate_fusionMultiplicity σ.toRingEquiv (e i).rep (e j).rep (e l).rep
+  have table_conj := conjugate_categoryTable σ.toRingEquiv e
   have a (i) := (Tadpole.conjugate_dim s σ.toRingEquiv (e i)).trans (congrArg σ (dim i))
   have c (i) := (Tadpole.conjugate_twist s σ.toRingEquiv (e i)).trans (congrArg σ (b i))
   let := FusionCategory.conjugate (C := D) σ.toRingEquiv
   let := BraidedFusionCategory.ofExisting ℂ D
-  have table : categoryTable ℂ e = evenTable k := by
-    rw [← t]
-    funext i j l
-    exact f i j l
+  have table : categoryTable ℂ e = evenTable k := table_conj.trans t
   exact ⟨e,unit,table,σ,rfl,a,c⟩
 
 /-- The three structural assertions and the exact transitivity criterion. -/

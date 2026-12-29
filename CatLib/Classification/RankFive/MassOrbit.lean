@@ -5,6 +5,7 @@ Created: 2026-12-30 03:04:56 +08:00
 -/
 module
 
+public import CatLib.Analysis.UnitMean
 public import CatLib.NumberTheory.TraceGap
 public import CatLib.NumberTheory.ComplexStabilizer
 public import Mathlib.GroupTheory.Perm.Basic
@@ -133,13 +134,8 @@ theorem ratio_product {s : Finset ι}
 theorem ratio_sum {s : Finset ι}
     (stable : ∀ (σ : G) i, i ∈ s ↔ m.π σ i ∈ s) :
     ∑ _ ∈ s, (1 : ℝ) ≤ ∑ i ∈ s, m.a i := by
-  have a := Real.log_nonneg (m.ratio_product stable)
-  rw [Real.log_prod (fun i _ => (m.apos i).ne')] at a
-  have b := Finset.sum_le_sum (s := s)
-    (fun i _ => Real.log_le_sub_one_of_pos (m.apos i))
-  rw [Finset.sum_sub_distrib] at b
-  exact sub_nonneg.mp (a.trans b)
-
+  simpa using (card_le_sum_of_one_le_prod s m.a (fun i _ => m.apos i)
+    (m.ratio_product stable)).1
 
 /-- On a stable subset where the signed weights are rational,
 the ordinary total dominates the signed total. -/

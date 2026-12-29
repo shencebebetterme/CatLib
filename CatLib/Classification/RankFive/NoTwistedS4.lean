@@ -5,6 +5,8 @@ Created: 2026-12-30 04:10:36 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grothendieck.IntegralCharacter
+public import CatLib.Models.RankFive.Lpr24.Dimension
 public import CatLib.FusionCategory.Braid.DualCrossing
 public import CatLib.FusionCategory.Braid.CommonBoson
 public import CatLib.FusionCategory.Symmetric.SkewLine
@@ -70,13 +72,6 @@ private theorem trace_equality {a b c t x : ℂ} (a2 : a ^ 2 = 1) (b2 : b ^ 2 = 
   rw [c1] at ea eb
   exact ⟨t1,by rw [← b2,neg_eq_iff_eq_neg.mp eb,neg_sq,one_pow],neg_eq_iff_eq_neg.mp ea⟩
 
-private def row : Fin 5 → ℕ := ![1,1,2,3,3]
-
-private theorem character : (table .lpr24).DimensionCharacter (fun i => (row i : ℝ)) := by
-  have eq : (∀ i, 0 < row i) ∧ ∀ i j, row i * row j =
-      ∑ k, table .lpr24 i j k * row k := by decide +kernel
-  exact ⟨fun i => by exact_mod_cast eq.1 i, fun i j => by exact_mod_cast eq.2 i j⟩
-
 variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
     (e : Fin 5 ≃ SimpleClass C) (h : categoryTable ℂ e = table .lpr24)
 set_option quotPrecheck false
@@ -86,9 +81,8 @@ local notation "Y" => (e 3).rep
 local notation "W" => (e 4).rep
 
 include h in
-private theorem dim (i : Fin 5) : fusionFPDim ℂ (e i).rep = row i := by
-  let := Fintype.ofEquiv (Fin 5) e
-  rw [← categoryTable_fpDim ℂ e,h,character.fpDim_eq]
+private theorem dim (i : Fin 5) : fusionFPDim ℂ (e i).rep = Lpr24.dimension i :=
+  Lpr24.table_character.simple_dimension ℂ h i
 
 include h in
 private theorem positive : ∃ r : RibbonStructure C, PositiveRibbon r := by
@@ -96,43 +90,35 @@ private theorem positive : ∃ r : RibbonStructure C, PositiveRibbon r := by
   apply pseudoUnitary_iff_positiveRibbon.mp
   apply IntrinsicSphericalization.pseudoUnitary_of_weaklyIntegral
   refine ⟨24,?_⟩
-  rw [fusionGlobalFPDim_numbering ℂ e]
-  norm_num [Fin.sum_univ_five,dim e h,row]
+  rw [← categoryTable_globalFPDim ℂ e,h,Lpr24.table_global]
+  norm_num
 
 include h in
 private theorem dual_eq : e 4 = fusionDualClass ℂ (e 3) :=
   ((table_laws .lpr24).simple_labels ℂ e h).2 3
 
 include h in
-private theorem occurrence (a b c : Fin 5) (p : 0 < table .lpr24 a b c) :
-    ∃ f : (e c).rep ⟶ (e a).rep ⊗ (e b).rep, f ≠ 0 := by
-  have q : 0 < categoryTable ℂ e a b c := by rw [h]; exact p
-  exact Module.finrank_pos_iff_exists_ne_zero.mp q
+private theorem line : IsTensorInvertible g :=
+  (tensorInvertible_iff_of_fpDim_nat ℂ _ (dim e h 1)).mpr rfl
 
 include h in
 private theorem tensor_line (i j : Fin 5) (p : 0 < table .lpr24 1 i j) :
-    Nonempty (g ⊗ (e i).rep ≅ (e j).rep) := by
-  have inv := tensorInvertible_of_fusionFPDim_sq ℂ (e 1) (by norm_num [dim e h,row])
-  let := inv.isEquivalence_tensorLeft
-  let : Simple (g ⊗ (e i).rep) := simple_obj (tensorLeft g) _
-  obtain ⟨f,nz⟩ := occurrence e h 1 i j p
-  let := isIso_of_hom_simple nz
-  exact ⟨(asIso f).symm⟩
+    Nonempty (g ⊗ (e i).rep ≅ (e j).rep) :=
+  Lpr24.table_character.tensor_line ℂ h 1 i j rfl p.ne'
 
 include h in
 private theorem cen (i : Fin 5) (p : 0 < table .lpr24 3 4 i) :
     Centralizes g (e i).rep := by
   let := Fintype.ofEquiv (Fin 5) e
-  have inv := tensorInvertible_of_fusionFPDim_sq ℂ (e 1) (by norm_num [dim e h,row])
-  apply DegreeTwo.centralizes_entry (k := ℂ) (i := e 3) inv
+  apply DegreeTwo.centralizes_entry (k := ℂ) (i := e 3) (line e h)
   unfold DegreeTwo.contains
   rw [← dual_eq e h,PositiveBasis.Occurs,fusion_coeff_ne_zero_iff]
-  exact occurrence e h _ _ _ p
+  exact FusionTable.entry_hom ℂ h _ _ _ p.ne'
 
 include h in
 private theorem tg (r : RibbonStructure C) : twistScalar ℂ r (e 1) = 1 :=
   DegreeTwo.twist_one r
-    (tensorInvertible_of_fusionFPDim_sq ℂ (e 1) (by norm_num [dim e h,row]))
+    (line e h)
     (cen e h 2 (by decide)) (tensor_line e h 2 2 (by decide)).some
 
 include h in
@@ -157,21 +143,21 @@ private theorem scalar (r : RibbonStructure C) (pos : PositiveRibbon r) :
       eqToIso (congrArg SimpleClass.rep ((table_laws .lpr24).simple_labels ℂ e h).1) ≪≫
       fusionUnitClassRepIso ℂ
     have boson : (β_ g g).hom = 𝟙 _ := by
-      rw [pos.self_braiding_eq_twist (e 1) (by norm_num [dim e h,row]),tg e h,one_smul]
-    obtain ⟨i,ne⟩ := occurrence e h 3 3 3 (by decide)
+      rw [pos.self_braiding_eq_twist (e 1) (by norm_num [dim e h,Lpr24.dimension]),tg e h,one_smul]
+    obtain ⟨i,ne⟩ := FusionTable.entry_hom ℂ h 3 3 3 (by decide)
     obtain ⟨p,sp⟩ := HasSchurDecomposition.exists_retraction_of_simple ne
     exact dual_crossing_eq (tensor_line e h 3 4 (by decide)).some uu (cen e h 3 (by decide))
       boson (twistScalar ℂ r (e 3)) i p sp (act (e 3) i) (act (e 4))
   have tr : twistScalar ℂ r (e 3) ^ 2 * 3 =
       z (e 1) + 2 * z (e 2) + 6 * z (e 3) := by
     rw [← Equiv.sum_comp e,Fin.sum_univ_five] at trace
-    have d (j : Fin 5) : ribbonSimpleDimensionOver ℂ r (e j) = row j := by
+    have d (j : Fin 5) : ribbonSimpleDimensionOver ℂ r (e j) = Lpr24.dimension j := by
       rw [show ribbonSimpleDimensionOver ℂ r (e j) = _ from pos (e j),dim e h]
       simp
     have weights (j : Fin 5) : fusionMultiplicity ℂ Y Y (e j).rep =
         ![0,1,1,1,1] j := (count j).trans ((by decide : ∀ k,
           table .lpr24 3 3 k = ![0,1,1,1,1] k) j)
-    norm_num [weights,d,← pair,row] at trace
+    norm_num [weights,d,← pair,Lpr24.dimension] at trace
     linear_combination trace
   have q (j : Fin 5) (p : 0 < table .lpr24 3 3 j) :
       z (e j) ^ 2 = twistScalar ℂ r (e j) := sq (e j) (by rw [count]; exact p)
@@ -211,14 +197,14 @@ theorem impossible : False := by
   have pos' : IsPositiveSymmetricOver ℂ C := by
     intro i
     obtain ⟨j,rfl⟩ := e.surjective i
-    refine ⟨row j,?_⟩
+    refine ⟨Lpr24.dimension j,?_⟩
     have q := pos (e j)
     change quantumDimension ℂ (r.θ.hom.app (e j).rep ≫ (drinfeldIso (e j).rep).hom) = _ at q
     rw [trivial,Category.id_comp,dim e h] at q
     rw [symmetricDimension_eq_drinfeldDimension]
     exact q.trans (by simp)
   let : HasSchurDecomposition C := IsMultifusionCategory.schur ℂ
-  obtain ⟨i,nz⟩ := occurrence e h 3 3 1 (by decide)
+  obtain ⟨i,nz⟩ := FusionTable.entry_hom ℂ h 3 3 1 (by decide)
   obtain ⟨p,sp⟩ := HasSchurDecomposition.exists_retraction_of_simple nz
   have skew : (β_ Y Y).hom ≫ p = -p := by
     apply hom_ext_from_simple ℂ
@@ -231,7 +217,7 @@ theorem impossible : False := by
         let := isIso_of_hom_simple n
         exact same (SimpleClass.eq_of_iso (asIso q))
       exact (z _).trans (z _).symm
-  have q := pos'.isTannakian.skew_line_eq_zero (by norm_num [dim e h,row])
+  have q := pos'.isTannakian.skew_line_eq_zero (by norm_num [dim e h,Lpr24.dimension])
     (n := 3) (dim e h 3) (by decide) p skew
   rw [q,Limits.comp_zero] at sp
   exact id_nonzero g sp.symm

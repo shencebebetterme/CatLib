@@ -6,6 +6,7 @@ Created: 2026-12-30 03:56:42 +08:00
 module
 
 public import CatLib.Classification.RankFive.MixedInvolution
+public import CatLib.Classification.RankFive.PrimeUnits
 public import CatLib.Classification.RankFive.GradedSpherical
 public import CatLib.FusionCategory.NearIntegral.Fibonacci
 public import CatLib.FusionCategory.Dimension.MoritaIntegrality
@@ -42,27 +43,9 @@ theorem integral_of_four_invertibles (four : Fintype.card (P).Label = 4) :
     IsIntegralFusion (C := C) ℂ := by
   obtain ⟨x,mem⟩ := near_of_four rank (P) four
   have near : IsNearIntegralAt ℂ x := ⟨_,mem⟩
-  by_cases central : ∀ i : I, i ≠ x → (centralizerClasses ℂ (⊤ : ObjectProperty C)).mem i
-  · exact near.integral_of_central central
-      (by by_contra irr; exact (by decide : (5:ℕ) ≠ 2) (rank.symm.trans (near.irrational_rank irr)))
-  push Not at central
-  obtain ⟨i,ni,out⟩ := central
-  have dim : fusionFPDim ℂ x.rep ^ 2 = 4 := by
-    rw [near.quadratic,near.kappa_eq_zero ni out,Nat.cast_zero,zero_mul,zero_add]
-    have one : ∀ i ∈ Finset.univ.erase x, fusionFPDim ℂ i.rep ^ 2 = 1 :=
-      fun i hi => by rw [fusionFPDim_rep_of_invertible ℂ i
-        ((mem i).mpr (Finset.mem_erase.mp hi).1),one_pow]
-    rw [Finset.sum_congr rfl one]
-    simp [Finset.card_erase_of_mem,rank]
-  have eq : fusionFPDim ℂ x.rep = 2 := by nlinarith [fusionFPDim_rep_pos ℂ x]
-  have all (i : I) : ∃ n : ℤ, fusionFPDim ℂ i.rep = n := by
-    by_cases ix : i = x
-    · exact ⟨2, by simp [ix,eq]⟩
-    exact ⟨1,by rw [fusionFPDim_rep_of_invertible ℂ i ((mem i).mpr ix),Int.cast_one]⟩
-  choose n hn using all
-  intro V
-  exact ⟨∑ i : I, (Module.finrank ℂ (i.rep ⟶ V) : ℤ) * n i,
-    by rw [fusionFPDim_sum_simples]; simp [hn]⟩
+  apply integral_of_weak_four rank (pointed_order.symm.trans four)
+  by_contra irr
+  exact (by decide : (5 : ℕ) ≠ 2) (rank.symm.trans (near.irrational_rank irr))
 
 /-- A degenerate, nonintegral rank-five braided category contains a
 nontrivial transparent invertible simple. -/

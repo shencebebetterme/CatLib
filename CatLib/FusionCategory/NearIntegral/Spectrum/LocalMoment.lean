@@ -133,19 +133,17 @@ private theorem local_term (i : L) :
     G * (A i : ℂ) * ((K i : ℂ) - F) := by
   have nd := W.nz i
   have ne : E i ≠ 0 := mul_ne_zero (W.nz z) ((map_ne_zero W.σ).mpr nd)
-  rw [← W.dimension_sum h i]
-  rcases (ordinary_nonneg (ρ:=ρ) i).eq_or_lt with a|a
-  · have e : E i = -D i := by
-      rw [W.decomp_move h i,show D i = _ from decomp h p i,← a]
-      simp
-    rw [e]
+  have factor (d e f : ℂ) (hd : d ≠ 0) (he : e ≠ 0) :
+      e^2/d - d - f*e + (d^2/e - e - f*d) = (d+e)*(e/d + d/e - 2 - f) := by
     field_simp
     ring
-  rw [← (W.trace_eq h i a).1]
-  have nz := W.nz z
-  have ns := (map_ne_zero W.σ).mpr nd
-  field_simp
-  ring
+  rw [factor _ _ _ nd ne,← mul_assoc,← W.dimension_sum h i]
+  rcases (ordinary_nonneg (ρ:=ρ) i).eq_or_lt with a|a
+  · have e : D i + E i = 0 := by
+      rw [W.decomp_move h i,show D i = _ from decomp h p i,← a]
+      simp
+    rw [e,mul_zero,zero_mul,zero_mul]
+  rw [(W.trace_eq h i a).1]
 
 /-- When the cubic coefficient attains its upper bound, every restriction
 column separately has the same mean trace, with ordinary dimension weights. -/

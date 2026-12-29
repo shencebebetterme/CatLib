@@ -5,6 +5,7 @@ Created: 2026-12-30 04:35:46 +08:00
 -/
 module
 
+public import CatLib.Classification.RankFive.Integral.DegreeVectors
 public import CatLib.Models.RankFive.GroupRepresentations
 
 /-! # The seven integral braided fusion rules of rank five
@@ -20,18 +21,6 @@ namespace CatLib.RankFive.IntegralRule
 open CategoryTheory FusionTable
 attribute [local instance] BraidedFusionCategory.ofExisting
 set_option backward.isDefEq.respectTransparency false
-
-/-- The global dimension of each table is the order of its group. -/
-theorem global_dimension (r : IntegralRule) : r.table.globalFPDim = r.order := by
-  obtain ⟨e,h⟩ := r.group_table
-  rw [← h,← (categoryTable_relabels ℂ e).symm.category_globalFPDim,
-    FiniteGroupRepresentations.globalFPDim,card_group]
-
-theorem integral_dimensions (r : IntegralRule) :
-    ∀ i, ∃ z : ℤ, r.table.fpDim i = z := by
-  obtain ⟨e,h⟩ := r.group_table
-  rw [← h]
-  exact (categoryTable_relabels ℂ e).symm.integral_iff.mp (integral_of_symmetric_over ℂ)
 
 /-- Recognition by the based fusion ring needs neither braiding nor
 a rank assumption on the category with the indicated table. -/

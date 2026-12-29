@@ -31,7 +31,8 @@ theorem quartic_parseval (cyclic : Bool) (q : Fin 4 → ℝ) :
     4*∑ i,(q i)^2=(∑ i,q i)^2+∑ j,fourierSquares cyclic q j := by
   cases cyclic <;> simp [fourierSquares,Fin.sum_univ_four,Fin.sum_univ_three] <;> ring
 
-private def quarticMul (cyclic : Bool) (i j : Fin 4) : Fin 4 :=
+/-- The multiplication table on four labels, cyclic when the flag is true and Klein otherwise. -/
+def quarticMul (cyclic : Bool) (i j : Fin 4) : Fin 4 :=
   if cyclic then i+j else
     ![![0,1,2,3],![1,0,3,2],![2,3,0,1],![3,2,1,0]] i j
 
@@ -44,7 +45,9 @@ private def kleinLabel : Fin 4 ≃ Multiplicative (ZMod 2 × ZMod 2) where
   left_inv := by decide
   right_inv := by decide
 
-private theorem numbered_group {H : Type*} [Group H] (size : Nat.card H=4) :
+/-- Every group of order four admits a numbering by one of the two quartic tables,
+with the identity at label zero. -/
+theorem numbered_group {H : Type*} [Group H] (size : Nat.card H=4) :
     ∃ (cyclic : Bool) (e : Fin 4 ≃ H), e 0=1 ∧ ∀ i j,e (quarticMul cyclic i j)=e i*e j := by
   classical
   by_cases cyclic : IsCyclic H

@@ -29,14 +29,6 @@ structure QuadraticConductorEstimates (S : QuadraticSpectrumData sd e) (c : ℕ)
   combined : 2*(1/S.f 1-1/S.f 0)^2+(1/S.g 1-1/S.g 0)^2+(1/S.g 3-1/S.g 2)^2≤4/(c:ℝ)
   signed : (1/S.g 1-1/S.g 0)^2+(1/S.g 3-1/S.g 2)^2≤(c.gcd 4:ℕ)/(c:ℝ)
 
-private theorem pair_sum {c : ℕ} (P : ConjugatePair c) : (P.trace:ℝ)=P.hi+P.lo := by
-  unfold ConjugatePair.hi ConjugatePair.lo upperRoot lowerRoot;ring
-
-private theorem coeff_pos {c : ℕ} (P : ConjugatePair c) (ord : P.lo<P.hi) : 0<P.coeff := by
-  by_contra! zero
-  have z : P.coeff=0 := by omega
-  simp [ConjugatePair.hi,ConjugatePair.lo,upperRoot,lowerRoot,z] at ord
-
 /-- From the signed and ordinary conductor estimates on the actual quadratic
 spectrum, all arithmetic inputs to §3.4 follow from the category. -/
 theorem fibonacci_product_of_quadratic_conductors (hu : e 0=fusionUnitClass ℂ)
@@ -58,8 +50,8 @@ theorem fibonacci_product_of_quadratic_conductors (hu : e 0=fusionUnitClass ℂ)
   obtain ⟨em,ed⟩ := spectrum_root_arithmetic S hu 0 true
   obtain ⟨E,eh,el,par⟩ := positive_pair S.pair sf large radical anti em ed.1 ec (S.g_pos 1) S.larger
   obtain ⟨F,fh,fl,_⟩ := positive_pair S.pair sf large radical anti fm fd.1 fc (S.f_pos 1) fo.le
-  have Etr := (pair_sum E).trans (congrArg₂ (·+·) eh el)
-  have Ftr := (pair_sum F).trans (congrArg₂ (·+·) fh fl)
+  have Etr := E.sum.trans (congrArg₂ (·+·) eh el)
+  have Ftr := F.sum.trans (congrArg₂ (·+·) fh fl)
   obtain ⟨de,df⟩ := dimension_trace_divisibility S hu field deg sf large radical anti Etr Ftr
   have En : (E.norm:ℝ)=S.g 0*S.g 1 := E.product.symm.trans (congrArg₂ (·*·) eh el)
   have Fn : (F.norm:ℝ)=S.f 0*S.f 1 := F.product.symm.trans (congrArg₂ (·*·) fh fl)
@@ -123,7 +115,7 @@ theorem fibonacci_product_of_quadratic_conductors (hu : e 0=fusionUnitClass ℂ)
   obtain ⟨gm,gd⟩ := spectrum_root_arithmetic S hu i true
   obtain ⟨G,gh,gl,_⟩ := positive_pair S.pair sf large radical anti gm gd.1 conj (S.g_pos j) ord.le
   have Gtr : (G.trace:ℝ)=S.g 2+S.g 3 := by
-    rw [pair_sum,gh,gl];rcases ij with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> ring
+    rw [G.sum,gh,gl];rcases ij with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> ring
   have Gn : (G.norm:ℝ)=S.g 2*S.g 3 := by
     rw [←G.product,gh,gl];rcases ij with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> ring
   have dgn := (S.signed_complement_arithmetic_of_spectrum sd e hu irr Gtr Gn).2.2.2.2.2.2 E.norm En
@@ -142,8 +134,8 @@ theorem fibonacci_product_of_quadratic_conductors (hu : e 0=fusionUnitClass ℂ)
     · unfold ConjugatePair.mass;rw [fh,fl];linarith only [fs,one_div_pos.mpr (S.f_pos 2),one_div_pos.mpr (S.f_pos 3)]
     · rwa [eh,fh]
     · rwa [el]
-    · apply coeff_pos; rwa [gh,gl]
-    · apply coeff_pos; rwa [fh,fl]
+    · apply G.coeff_pos; rwa [gh,gl]
+    · apply F.coeff_pos; rwa [fh,fl]
     · exact ⟨t,by rwa [eh,el,fh,fl]⟩
     · rwa [gh,gl]
     · rw [Gg];simpa only [ConjugatePair.gap,el,eh,fl,fh] using bounds.combined

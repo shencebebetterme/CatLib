@@ -74,18 +74,19 @@ private theorem trace_intertwine {n : ℕ} (A H : Matrix (Fin n) (Fin n) ℂ)
         diagonal_pow]
       simp
 
-variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] {n : ℕ}
+section
+variable {C : Type*} [Category* C] [FusionCategory ℂ C] {n : ℕ}
 
-/-- The power traces of the integral Casimir are simultaneous power sums
-of natural numbers, also for degenerate braided categories. -/
-theorem Codegree.trace_powers (weak : IsWeaklyIntegralFusion (C := C) ℂ)
+/-- Character columns diagonalize the Casimir in the specified numbering. -/
+theorem Codegree.table_basis [Fintype (SimpleClass C)]
+    (comm : ∀ x y : GrothendieckRing C, Commute x y)
     (e : Fin n ≃ SimpleClass C) :
-    ∃ d : Fin n → ℕ, ∀ m : ℕ,
-      ((categoryTable ℂ e).codegreeMatrix ^ m).trace = ∑ i, (d i : ℤ) ^ m := by
-  let := SimpleClass.fintype ℂ C
-  obtain ⟨χ,bij⟩ := braided_rows (C:=C)
+    ∃ ψ : Fin n → GrothendieckRing C →+* ℂ,
+      let U : Matrix (Fin n) (Fin n) ℂ := fun i j => ψ j (GrothendieckRing.of (e i).rep)
+      let A := (categoryTable ℂ e).codegreeMatrix.map (Int.castRingHom ℂ)
+      IsUnit U ∧ A * U = U * diagonal (fun i => dualCodegree (ψ i)) := by
+  obtain ⟨χ,bij⟩ := rows_of_commute comm
   let ψ (i : Fin n) := χ (e i)
-  choose d hd using fun i => exists_nat_of_weaklyIntegral weak (ψ i)
   let H : Matrix (Fin n) (Fin n) ℂ := fun i j => ψ i (GrothendieckRing.of (e j).rep)
   have iso : IsUnit H := by
     apply Matrix.linearIndependent_row_iff_isUnit.mp
@@ -97,7 +98,7 @@ theorem Codegree.trace_powers (weak : IsWeaklyIntegralFusion (C := C) ℂ)
     (by rw [det_transpose]; exact (Matrix.isUnit_iff_isUnit_det _).mp iso)
   let M := (categoryTable ℂ e).codegreeMatrix
   let A := M.map (Int.castRingHom ℂ)
-  have eq : A * H.transpose = H.transpose * diagonal (fun i => (d i : ℂ)) := by
+  have eq : A * H.transpose = H.transpose * diagonal (fun i => dualCodegree (ψ i)) := by
     ext i j
     rw [Matrix.mul_diagonal]
     have mult (a b : Fin n) : H j a * H j b = ∑ l, (categoryTable ℂ e a b l : ℂ) * H j l := by
@@ -105,26 +106,45 @@ theorem Codegree.trace_powers (weak : IsWeaklyIntegralFusion (C := C) ℂ)
       rw [← map_mul,categoryTable_grothendieck_mul ℂ e,map_sum]
       simp [zsmul_eq_mul]
     have row := congrFun ((categoryTable_laws ℂ e).character_eigen_dual (H j) mult) i
-    have f : ∑ a, H j (e.symm (fusionDualClass ℂ (e a))) * H j a = (d j : ℂ) := by
-      rw [← (hd j).1,dualCodegree,← e.sum_comp]
+    have f : ∑ a, H j (e.symm (fusionDualClass ℂ (e a))) * H j a = dualCodegree (ψ j) := by
+      rw [dualCodegree,← e.sum_comp]
       apply Finset.sum_congr rfl
       intro a _
       unfold H
       rw [e.apply_symm_apply, GrothendieckRing.of_iso (fusionDualClassRepIso ℂ (e a)), mul_comm]
-    change (∑ k, A i k * H j k) = H j i * (d j : ℂ)
+    change (∑ k, A i k * H j k) = H j i * dualCodegree (ψ j)
     exact row.trans (by rw [f,Pi.smul_apply,smul_eq_mul,mul_comm])
+  exact ⟨ψ,hu,eq⟩
+
+/-- The power traces of the integral Casimir are simultaneous power sums
+of natural numbers whenever the Grothendieck ring is commutative. -/
+theorem Codegree.trace_powers_of_commute
+    (comm : ∀ x y : GrothendieckRing C, Commute x y)
+    (weak : IsWeaklyIntegralFusion (C := C) ℂ)
+    (e : Fin n ≃ SimpleClass C) :
+    ∃ d : Fin n → ℕ, ∀ m : ℕ,
+      ((categoryTable ℂ e).codegreeMatrix ^ m).trace = ∑ i, (d i : ℤ) ^ m := by
+  let := SimpleClass.fintype ℂ C
+  obtain ⟨ψ,hu,eq⟩ := table_basis comm e
+  choose d hd using fun i => exists_nat_of_weaklyIntegral weak (ψ i)
+  let M := (categoryTable ℂ e).codegreeMatrix
+  let A := M.map (Int.castRingHom ℂ)
+  have value : (fun i => dualCodegree (ψ i)) = fun i => (d i : ℂ) := funext fun i => (hd i).1
+  rw [value] at eq
   refine ⟨d,fun m => ?_⟩
-  have r := trace_intertwine A H.transpose _ hu eq m
+  have r := trace_intertwine A _ _ hu eq m
   unfold A at r
   rw [← RingHom.mapMatrix_apply,← map_pow] at r
   apply Int.cast_injective (α:=ℂ)
   simpa [M,Matrix.trace,Int.cast_sum] using r
 
-theorem Codegree.trace_four_mod_three (weak : IsWeaklyIntegralFusion (C := C) ℂ)
+theorem Codegree.trace_four_mod_three_of_commute
+    (comm : ∀ x y : GrothendieckRing C, Commute x y)
+    (weak : IsWeaklyIntegralFusion (C := C) ℂ)
     (e : Fin n ≃ SimpleClass C) :
     ((categoryTable ℂ e).codegreeMatrix ^ 4).trace % 3 =
       ((categoryTable ℂ e).codegreeMatrix ^ 2).trace % 3 := by
-  obtain ⟨d,h⟩ := trace_powers weak e
+  obtain ⟨d,h⟩ := trace_powers_of_commute comm weak e
   rw [h,h]
   change Int.ModEq 3 _ _
   apply Int.ModEq.sum
@@ -136,5 +156,21 @@ theorem Codegree.trace_four_mod_three (weak : IsWeaklyIntegralFusion (C := C) �
   have lo := Int.emod_nonneg (d i : ℤ) (by decide : (3 : ℤ) ≠ 0)
   have hi := Int.emod_lt_of_pos (d i : ℤ) (by decide : (0 : ℤ) < 3)
   interval_cases (d i : ℤ) % 3 <;> decide
+
+end
+
+variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] {n : ℕ}
+
+theorem Codegree.trace_powers (weak : IsWeaklyIntegralFusion (C := C) ℂ)
+    (e : Fin n ≃ SimpleClass C) :
+    ∃ d : Fin n → ℕ, ∀ m : ℕ,
+      ((categoryTable ℂ e).codegreeMatrix ^ m).trace = ∑ i, (d i : ℤ) ^ m :=
+  trace_powers_of_commute braided_commute weak e
+
+theorem Codegree.trace_four_mod_three (weak : IsWeaklyIntegralFusion (C := C) ℂ)
+    (e : Fin n ≃ SimpleClass C) :
+    ((categoryTable ℂ e).codegreeMatrix ^ 4).trace % 3 =
+      ((categoryTable ℂ e).codegreeMatrix ^ 2).trace % 3 :=
+  trace_four_mod_three_of_commute braided_commute weak e
 
 end CatLib

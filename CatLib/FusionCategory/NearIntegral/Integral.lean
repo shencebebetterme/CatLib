@@ -50,43 +50,20 @@ theorem ribbon_square_of_weak (weak : IsWeaklyIntegralFusion (C := C) ℂ) :
 
 theorem integral_of_central (central : ∀ i, i ≠ ρ → (Z).mem i)
     (weak : IsWeaklyIntegralFusion (C := C) ℂ) : IsIntegralFusion (C := C) ℂ := by
-  have int : ∃ m : ℤ, D = m := by
-    by_cases zero : κ = 0
-    · obtain ⟨p,hs⟩ := h.spherical_and_pseudoUnitary_conjugate.1
-      let s := ribbonOfSphericalPivot ℂ p hs
-      have mem := h.twist_sq_dimension_mem s zero (Int.castRingHom ℂ).range (fun j hj =>
-        ⟨1, one_mem _, by rw [one_pow, (h.transparent_iff_twist s hj).mp (central j hj)]⟩)
-      obtain ⟨m,e⟩ := mem
-      change (m : ℂ) = _ at e
-      have eq := congrArg norm e
-      rw [norm_mul, norm_pow, ribbonTwist_norm_one, one_pow, one_mul, Complex.norm_intCast] at eq
-      have norm : ‖ribbonSimpleDimensionOver ℂ s ρ‖ = D :=
-        norm_pivotalDimension_eq_of_weaklyIntegral _ s.isSpherical weak ρ
-      rw [norm] at eq
-      exact ⟨|m|, by simpa using eq.symm⟩
-    obtain ⟨m,hm⟩ := weak
-    have fixed : ∀ σ : ℂ ≃ₐ[ℚ] ℂ, σ (D : ℂ) = (D : ℂ) := by
-      intro σ
-      have q : (m : ℂ) = N + ((N : ℂ) + κ * (D : ℂ)) := by
-        rw [h.global_real, h.fp_square] at hm
-        exact_mod_cast hm.symm
-      have move := congrArg σ q
-      simp only [map_intCast, map_add, map_mul, map_natCast] at move
-      exact mul_left_cancel₀ (Nat.cast_ne_zero (R := ℂ) |>.mpr zero)
-        (add_left_cancel (add_left_cancel (move.symm.trans q)))
-    obtain ⟨z,hz⟩ := integer_of_fixed_complex
-      ((isIntegral_algebraMap_iff (R := ℤ) (A := ℝ)).mpr (fusionFPDim_isIntegral ℂ _)) fixed
-    change (z : ℂ) = (D : ℂ) at hz
-    exact ⟨z, by exact_mod_cast hz.symm⟩
-  have all (j : L) : ∃ m : ℤ, fusionFPDim ℂ j.rep = m := by
-    by_cases e : j = ρ
-    · exact e.symm ▸ int
-    exact ⟨_, (h.fusion_natural e).trans (Int.cast_natCast _).symm⟩
-  choose m hm using all
-  intro X
-  refine ⟨∑ i : L, (Module.finrank ℂ (i.rep ⟶ X) : ℤ) * m i, ?_⟩
-  rw [fusionFPDim_sum_simples]
-  simp only [hm, Int.cast_sum, Int.cast_mul, Int.cast_natCast]
+  apply h.integral_of_weak weak
+  intro zero
+  obtain ⟨p,hs⟩ := h.spherical_and_pseudoUnitary_conjugate.1
+  let s := ribbonOfSphericalPivot ℂ p hs
+  have mem := h.twist_sq_dimension_mem s zero (Int.castRingHom ℂ).range (fun j hj =>
+    ⟨1, one_mem _, by rw [one_pow, (h.transparent_iff_twist s hj).mp (central j hj)]⟩)
+  obtain ⟨m,e⟩ := mem
+  change (m : ℂ) = _ at e
+  have eq := congrArg norm e
+  rw [norm_mul, norm_pow, ribbonTwist_norm_one, one_pow, one_mul, Complex.norm_intCast] at eq
+  have norm : ‖ribbonSimpleDimensionOver ℂ s ρ‖ = D :=
+    norm_pivotalDimension_eq_of_weaklyIntegral _ s.isSpherical weak ρ
+  rw [norm] at eq
+  exact ⟨|m|, by simpa using eq.symm⟩
 
 omit h in
 theorem twist_trace_integral : IsIntegral ℤ (-(t ρ + (t ρ)⁻¹)) := by

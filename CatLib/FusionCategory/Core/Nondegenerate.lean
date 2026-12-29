@@ -52,7 +52,9 @@ theorem symmetric_le_integral (S : Sub) (sym : S ≤ S.centralizer) :
 
 /-- A symmetric subcategory whose simples fix the same centralizing
 simple has positive Drinfeld traces and hence a fiber functor. -/
-theorem tannakian_of_stabilizer (S : Sub) (sym : S ≤ S.centralizer) (i : SimpleClass C)
+theorem tannakian_of_stabilizer {k C : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+    [Category* C] [BraidedFusionCategory k C] [Fintype (SimpleClass C)]
+    (S : ClosedSimpleClasses k C) (sym : S ≤ S.centralizer) (i : SimpleClass C)
     (central : ∀ g, S.mem g → Centralizes g.rep i.rep)
     (fix : ∀ g, S.mem g → Nonempty (g.rep ⊗ i.rep ≅ i.rep)) : S.Tannakian := by
   let := S.inheritedSymmetry sym

@@ -17,10 +17,10 @@ namespace CatLib.ClosedSimpleClasses
 open CategoryTheory MonoidalCategory Limits
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
+section
 variable {k C : Type*} [Field k] [IsAlgClosed k] [Category* C]
-  [BraidedFusionCategory k C] [Fintype (SimpleClass C)]
+  [FusionCategory k C] [Fintype (SimpleClass C)]
 local notation "Sub" => ClosedSimpleClasses k C
-variable (nil : IsNilpotentFusion C)
 local notation "I" => SimpleClass C
 local notation "B" => fusionBasedRingData (C := C) k
 attribute [local instance] fusionCategory
@@ -44,6 +44,17 @@ theorem translate_eq {g : I} (hg : IsTensorInvertible g.rep) {i j : I}
     let := isIso_of_hom_simple hp
     simpa only [SimpleClass.of_rep] using SimpleClass.of_eq_iff.mpr ⟨asIso p⟩
   exact (eq (translate_occurs k g i)).trans (eq h).symm
+
+end
+
+variable {k C : Type*} [Field k] [IsAlgClosed k] [Category* C]
+  [BraidedFusionCategory k C] [Fintype (SimpleClass C)]
+local notation "Sub" => ClosedSimpleClasses k C
+variable (nil : IsNilpotentFusion C)
+local notation "I" => SimpleClass C
+local notation "B" => fusionBasedRingData (C := C) k
+attribute [local instance] fusionCategory
+local notation "oneLabel" => fusionUnitClass (C := C) k
 
 variable (k) in
 theorem occurs_swap {a b i : I} (h : (B).Occurs a b i) : (B).Occurs b a i := by

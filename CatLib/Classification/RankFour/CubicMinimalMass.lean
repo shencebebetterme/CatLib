@@ -7,7 +7,7 @@ module
 
 public import CatLib.Classification.RankFour.CubicDiscriminant
 public import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import CatLib.Analysis.UnitMean
 
 /-! # Minimal rational codegree for a rank-four self-dual character -/
 @[expose] public section
@@ -32,22 +32,6 @@ theorem IsCharacter.real (h : P.IsCharacter d) (j : Fin 4) : ((d j).re:ℂ)=d j 
     ⟨0, Finset.mem_univ _,by simp [h.1]⟩
   simp only [dotProduct,Complex.mul_conj] at z
   exact pos.ne' (by exact_mod_cast z)
-
-private theorem product_unit_average {ι : Type*} [Fintype ι] (v : ι → ℝ)
-    (pos : ∀ i,0<v i) (sum : ∑ i,v i=Fintype.card ι) :
-    (∏ i,v i) ≤ 1 ∧ ((∏ i,v i)=1 → ∀ i,v i=1) := by
-  have le i := Real.log_le_sub_one_of_pos (pos i)
-  have logs := Real.log_prod (s:=Finset.univ) (fun i _ => (pos i).ne')
-  have eq : ∑ i,(v i-1)=0 := by simp [Finset.sum_sub_distrib,sum]
-  have bound : Real.log (∏ i,v i) ≤ 0 := by
-    rw [logs,←eq]
-    exact Finset.sum_le_sum (fun i _ => le i)
-  refine ⟨by simpa using (Real.log_le_iff_le_exp (Finset.prod_pos fun i _ => pos i)).mp bound,?_⟩
-  intro equal i
-  have same : (∑ i,Real.log (v i))=∑ i,(v i-1) := by rw [←logs,equal,Real.log_one,eq]
-  have hi := (Finset.sum_eq_sum_iff_of_le (fun j _ => le j)).mp same i (Finset.mem_univ _)
-  by_contra hn
-  exact (Real.log_lt_sub_one_of_pos (pos i) hn).ne hi
 
 /-- A character with no zero coordinate and squared dimension equal to the
 rank has all coordinates equal to plus or minus one. This excludes a cubic
@@ -92,7 +76,7 @@ theorem IsCharacter.sq_eq_one_of_mass_four (h : P.IsCharacter d)
       intro i _
       rw [←hy.real i,Complex.norm_real,Real.norm_eq_abs,sq_abs]
     rw [norm]
-    have am := product_unit_average v pos sum
+    have am := prod_le_one_of_sum_eq_card v pos sum
     exact ⟨am.1,fun eq i => by
       have one := congrArg ((↑):ℝ→ℂ) (am.2 eq i)
       simpa only [v,Complex.ofReal_pow,Complex.ofReal_one,hy.real,y] using one⟩

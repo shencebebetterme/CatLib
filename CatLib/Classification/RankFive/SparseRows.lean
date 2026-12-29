@@ -125,10 +125,7 @@ theorem integral_of_sparse
       (Ne.symm nχ) (Ne.symm ne) (sep χ h) (Ne.symm (not_perron rank _ val small))
       (sep _ val) j hj move
     omega
-  intro i
-  obtain ⟨a,ha⟩ := integer_of_fixed_complex (grothendieck_character_isIntegral χ
-    (GrothendieckRing.of i.rep)) (fun σ => DFunLike.congr_fun (fixed σ) _)
-  exact ⟨a,ha.symm⟩
+  exact isIntegralRow_of_fixed χ fixed
 
 end SmallRow
 end CatLib.RankFive

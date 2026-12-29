@@ -7,6 +7,7 @@ module
 
 public import CatLib.Classification.Modular.BraidedAdmission
 public import CatLib.FusionCategory.BraidedResize
+public import CatLib.FusionCategory.ResizeUniverses
 
 /-! # Arbitrary object and morphism universes for braided classes
 
@@ -18,8 +19,7 @@ and lifting its objects and morphisms preserves the linear braiding.
 noncomputable section
 namespace CatLib.BraidedRankModel
 open CategoryTheory TensorCategory
-open scoped CatLib.LinearTransport
-attribute [local instance] Abelian.hasFiniteBiproducts uliftCategory
+attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 650000
 universe u v u' v'
@@ -33,19 +33,14 @@ include rc in
 /-- Choose the two universes independently while preserving the braiding. -/
 theorem exists_model_in :
     ∃ P : BraidedRankModel.{u,v} n, Nonempty (LinearBraidedEquivalence ℂ P.carrier C) := by
-  let := MultifusionCategory.essentiallySmall ℂ C
-  let E := (equivSmallModel.{0} C).trans (ULiftHomULiftCategory.equiv.{v,u} _)
-  let e := Monoidal.equivalenceTransported E
-  let := FusionCategory.ofMonoidalEquivalence ℂ e.symm
-  let := BraidedCategory.ofFullyFaithful e.symm.functor
-  let : e.symm.functor.Braided := braidedOfFullyFaithful e.symm.functor
-
-  let B := Monoidal.Transported E
-  let b := BraidedFusionCategory.ofExisting ℂ B
+  obtain ⟨B,c,b,e,l,⟨m⟩⟩ := FusionCategory.exists_model_in_universes.{u,v} ℂ C
+  let : e.functor.Additive := Functor.additive_of_preserves_binary_products _
+  let := BraidedCategory.ofFullyFaithful e.functor
+  let : e.functor.Braided := braidedOfFullyFaithful e.functor
+  let := BraidedFusionCategory.ofExisting ℂ B
   let := BraidedFusionCategory.ofExisting ℂ C
-  have r : Nat.card (SimpleClass B) = n :=
-    (Nat.card_congr (SimpleClass.equivOfEquivalence e.symm)).trans rc
-  exact ⟨{ carrier := B, rank := r },⟨{ equiv := e.symm }⟩⟩
+  have r : Nat.card (SimpleClass B) = n := (Nat.card_congr (SimpleClass.equivOfEquivalence e)).trans rc
+  exact ⟨{ carrier := B, rank := r },⟨{ equiv := e }⟩⟩
 
 namespace Nondegenerate
 

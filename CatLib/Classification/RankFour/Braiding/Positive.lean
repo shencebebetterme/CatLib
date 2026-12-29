@@ -5,6 +5,7 @@ Created: 2026-12-30 03:03:52 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grothendieck.GaloisTables
 public import CatLib.Classification.RankFour.Braiding.Center
 public import CatLib.FusionCategory.Witt.Positive
 public import CatLib.FusionCategory.Grothendieck.RealizationClasses
@@ -38,14 +39,10 @@ theorem positive_realization_of_braiding {C : Type u} [Category.{v} C]
       have f := (fibonacciSquared.represents_iff e).mp t.2.1
       rw [h] at f
       exact f.symm))
-  have mult (i j k : Fin 4) := conjugate_fusionMultiplicity σ.toRingEquiv
-    (e i).rep (e j).rep (e k).rep
+  have table_conj := conjugate_categoryTable σ.toRingEquiv e
   let := FusionCategory.conjugate (C := C) σ.toRingEquiv
   let := BraidedFusionCategory.ofExisting ℂ C
-  have eq : categoryTable ℂ e = m.table := by
-    rw [← h]
-    funext i j k
-    exact mult i j k
+  have eq : categoryTable ℂ e = m.table := table_conj.trans h
   obtain ⟨r,pos⟩ := pseudoUnitary_iff_positiveRibbon.mp pu
   exact ⟨RibbonRealization.ofTable ℂ m.table_laws C e eq r,pos⟩
 

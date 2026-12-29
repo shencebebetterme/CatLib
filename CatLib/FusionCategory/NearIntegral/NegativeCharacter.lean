@@ -73,20 +73,7 @@ theorem weak_kappa_lt (weak : IsWeaklyIntegralFusion (C:=C) ℂ) :
     (κ:ℤ) < N := by
   by_cases zero : κ = 0
   · rw [zero,Nat.cast_zero]; exact h.mass_positive
-  obtain ⟨m,hm⟩ := weak
-  have fixed : ∀ σ : ℂ ≃ₐ[ℚ] ℂ, σ (D : ℂ) = (D : ℂ) := by
-    intro σ
-    have q : (m : ℂ) = N + ((N : ℂ) + κ * (D : ℂ)) := by
-      rw [h.global_real, h.fp_square] at hm
-      exact_mod_cast hm.symm
-    have move := congrArg σ q
-    simp only [map_intCast, map_add, map_mul, map_natCast] at move
-    exact mul_left_cancel₀ (Nat.cast_ne_zero (R := ℂ) |>.mpr zero)
-      (add_left_cancel (add_left_cancel (move.symm.trans q)))
-  obtain ⟨z,hz⟩ := integer_of_fixed_complex
-    ((isIntegral_algebraMap_iff (R := ℤ) (A := ℝ)).mpr (fusionFPDim_isIntegral ℂ _)) fixed
-  change (z : ℂ) = (D : ℂ) at hz
-  have val : D = (z:ℝ) := by exact_mod_cast hz.symm
+  obtain ⟨z,val⟩ := h.integer_of_weak_ne weak zero
   have e := h.fp_square
   have pos := fusionFPDim_rep_pos ℂ ρ
   rw [val] at e pos

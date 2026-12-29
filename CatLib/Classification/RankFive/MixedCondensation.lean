@@ -41,15 +41,6 @@ local notation "Y" => ((L) 3).rep
 local notation "W" => ((L) 4).rep
 local notation "g" => ((L) 1).rep
 
-include m in
-theorem pointed_dimension : (P).fpDim = 2 := by
-  rw [fpDim_eq_sum,Finset.sum_filter,← Equiv.sum_comp (L)]
-  have h (i : Fin 5) : (P).mem ((L) i) ↔ i = 0 ∨ i = 1 := m.inv i
-  simp_rw [h]
-  norm_num [Fin.sum_univ_five,
-    fusionFPDim_rep_of_invertible ℂ ((L) 0) ((m.inv 0).mpr (by decide)),
-    fusionFPDim_rep_of_invertible ℂ ((L) 1) m.point]
-
 /-- The algebra obtained from the transparent subgroup has underlying
 object equal to the sum of the unit and the nonidentity invertible. -/
 theorem algebra_iso {A : C} [MonObj A] (et : IsConnectedEtaleAlgebraObject ℂ A)
@@ -82,20 +73,6 @@ theorem algebra_iso {A : C} [MonObj A] (et : IsConnectedEtaleAlgebraObject ℂ A
     simpleClass_hom_finrank,simpleClass_hom_finrank]
   change t j = _
   fin_cases j <;> simp [u,one,z]
-
-omit [Fintype (SimpleClass C)] in
-theorem swap_dimension : fusionFPDim ℂ W = fusionFPDim ℂ Y := by
-  rw [← fusionFPDim_iso ℂ m.swap.some,fusionFPDim_tensor,
-    fusionFPDim_rep_of_invertible ℂ ((L) 1) m.point,one_mul]
-
-omit [Fintype (SimpleClass C)] in
-theorem total :
-    fusionGlobalFPDim (C := C) ℂ =
-      2 + fusionFPDim ℂ X ^ 2 + 2 * fusionFPDim ℂ Y ^ 2 := by
-  rw [fusionGlobalFPDim_numbering ℂ (L), Fin.sum_univ_five,
-    fusionFPDim_rep_of_invertible ℂ ((L) 0) ((m.inv 0).mpr (by decide)),
-    fusionFPDim_rep_of_invertible ℂ ((L) 1) m.point,m.swap_dimension]
-  ring
 
 variable {A : C} [MonObj A] (et : IsConnectedEtaleAlgebraObject ℂ A)
     (iso : A ≅ (𝟙_ C) ⊞ (m.label 1).rep)
@@ -133,15 +110,6 @@ theorem fixed_split :
   let := RightModules.fusion ℂ A et
   refine ModularHeight.split_two (R) X ((F).obj X) (m.tensorIso iso 2 2 m.fixed.some) ?_
   exact fun N => (LinearAdjunction.homEquiv ℂ (rightModuleMonad A).adj X N).finrank_eq.symm
-
-omit [Fintype (SimpleClass C)] in
-theorem moving_large : 1 < fusionFPDim ℂ Y := by
-  have h := one_le_fusionFPDim_sq ℂ ((L) 3)
-  have ne : fusionFPDim ℂ Y ^ 2 ≠ 1 := by
-    intro e
-    exact (show ¬ ((3 : Fin 5) = 0 ∨ (3 : Fin 5) = 1) by decide)
-      ((m.inv 3).mp (tensorInvertible_of_fusionFPDim_sq ℂ _ e))
-  nlinarith [lt_of_le_of_ne h ne.symm,fusionFPDim_rep_pos ℂ ((L) 3)]
 
 include et in
 omit [Fintype (SimpleClass C)] in

@@ -8,7 +8,7 @@ module
 public import CatLib.Classification.RankFour.QuadraticConductor
 public import CatLib.Classification.RankFour.SpectrumCharacters
 public import CatLib.FusionCategory.Sphericalization.ConductorEstimates
-public import Mathlib.Logic.Equiv.Bool
+public import CatLib.NumberTheory.QuadraticFourier
 
 /-! # The two quadratic Fourier estimates on the actual center
 
@@ -43,8 +43,8 @@ theorem quadratic_estimates_of_center_congruence (hu : e 0=fusionUnitClass ℂ)
     QuadraticConductorEstimates S ξ.conductor := by
   let : FiniteDimensional ℚ (signedDimensionField sd) := (signedDimensionField_finite sd).1
   let K := signedDimensionField sd
-  let σ (b : Bool) : ℂ ≃+* ℂ := if b then S.τ else RingEquiv.refl ℂ
-  let η (b : Bool) : ℂ := if b then -1 else 1
+  let σ := QuadraticCharacter.embeddings S.τ
+  let η := QuadraticCharacter.weight
   obtain ⟨fc,gc,lt,_⟩ := spectrum_conjugates S hu deg
   obtain ⟨_,hc,hd,_⟩ := signed_complement_orbit S hu gap deg
   have fm := (spectrum_root_arithmetic S hu 0 false).1
@@ -52,15 +52,10 @@ theorem quadratic_estimates_of_center_congruence (hu : e 0=fusionUnitClass ℂ)
   have fb : S.τ (S.f 1:ℂ)=(S.f 0:ℂ) := fc ▸ (trace_conjugate S.pair fm).2
   have gb : S.τ (S.g 1:ℂ)=(S.g 0:ℂ) := gc ▸ (trace_conjugate S.pair gm).2
   have diff : Function.Injective fun b => ((σ b).toRatAlgEquiv.toAlgHom.comp K.val) := by
-    intro i j h
-    have value := DFunLike.congr_fun h ⟨_,fm⟩
-    have ne : (S.f 0:ℂ)≠(S.f 1:ℂ) := by exact_mod_cast lt.ne'
-    change σ i (S.f 0:ℂ) = σ j (S.f 0:ℂ) at value
-    cases i <;> cases j
-    · rfl
-    · exact (ne (value.trans fc)).elim
-    · exact (ne (value.symm.trans fc)).elim
-    · rfl
+    refine QuadraticCharacter.embeddings_injective fm ?_
+    change S.τ (S.f 0:ℂ) ≠ (S.f 0:ℂ)
+    rw [fc,Ne,Complex.ofReal_inj]
+    exact lt.ne
   obtain ⟨O,o⟩ := cover_characters_of_spectrum sd e hu false S.f S.ordinary
   obtain ⟨I,s⟩ := cover_characters_of_spectrum sd e hu true S.g S.signed
   let cols : Fin 4 ⊕ Fin 4 → GrothendieckRing (Cover sd) →+* ℂ := Sum.elim O I
@@ -84,25 +79,16 @@ theorem quadratic_estimates_of_center_congruence (hu : e 0=fusionUnitClass ℂ)
         ∑ i : SimpleClass (Cover sd), pivotalDimension ℂ (coverPivotal sd) i.rep^2)) =
         σ (π b) (pivotalDimension ℂ (coverPivotal sd) W.rep.1 /
         ∑ i : SimpleClass (Cover sd), pivotalDimension ℂ (coverPivotal sd) i.rep^2) := by
-    rcases action u with ⟨v,h⟩|⟨v,h⟩
-    · refine ⟨Equiv.refl _,fun b => by simp [v],fun b W => ?_⟩
-      have mem := normalized_vacuum_mem sd W
-      cases b
-      · exact h _ mem
-      · exact h _ (trace_conjugate S.pair mem).1
-    · refine ⟨Equiv.boolNot,fun b => by cases b <;> simp [η,v,Equiv.boolNot],fun b W => ?_⟩
-      have mem := normalized_vacuum_mem sd W
-      cases b
-      · exact h _ mem
-      · exact (h _ (trace_conjugate S.pair mem).1).trans (trace_conjugate S.pair mem).2
+    obtain ⟨π,w,a⟩ := QuadraticCharacter.orbit_of_sign S.pair (action u)
+    exact ⟨π,w,fun b W => a b _ (normalized_vacuum_mem sd W)⟩
   obtain ⟨one,two⟩ := ordinary_signed_conductor_bounds sd Q σ
     (conjugate_pivotal_character_injective sd σ diff) cols inj os isg ξ η
-    (fun b => by cases b <;> simp [η]) orbit
+    QuadraticCharacter.weight_norm orbit
   let wt (x : ℝ) := ‖(x:ℂ)⁻¹-(S.τ (x:ℂ))⁻¹‖^2
   have calcWt (h : GrothendieckRing (Cover sd) →+* ℂ) (x : ℝ) (hx : codegree h/2=(x:ℂ)) :
       ‖∑ b,η b*(σ b (codegree h/2))⁻¹‖^2=wt x := by
-    rw [Fintype.sum_bool,hx]
-    simp [σ,η,wt,sub_eq_neg_add]
+    rw [hx]
+    exact QuadraticCharacter.norm_inv_sum _ _
   have wo (i) := calcWt (O i) _ (o i).1
   have wi (i) := calcWt (I i) _ (s i).1
   change (∑ i, ‖∑ b, η b*(σ b (codegree (I i)/2))⁻¹‖^2)+

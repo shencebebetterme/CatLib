@@ -27,12 +27,19 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 600000
 
 variable {k C : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Category* C]
-    [BraidedFusionCategory k C] [Fintype (SimpleClass C)]
+    [FusionCategory k C] [Fintype (SimpleClass C)]
 local notation "I" => SimpleClass C
 local notation "P" => invertibles k C
 local notation "B" => fusionBasedRingData (C := C) k
 local notation "U" => fusionUnitClass (C := C) k
 
+omit [CharZero k] in
+/-- The translation of a noninvertible simple is again noninvertible. -/
+theorem translate_nonunit {g i : I} (hg : (P).mem g) (hi : ¬ (P).mem i) :
+    ¬ (P).mem (translate k g i) := by
+  intro t
+  exact hi ((P).mul _ _ _ ((P).dual _ hg) t ((fusion_occurs_iff k _ _ _).mp
+    (((B).occurs_left_dual ..).mp (translate_occurs k g i))))
 /-- A proper subcategory of a pointed prime-order category is trivial. -/
 theorem trivial_or_top_of_prime {p : ℕ} (prime : p.Prime) {S T : ClosedSimpleClasses k C}
     (pt : T ≤ P) (size : T.fpDim = p) (le : S ≤ T) :
@@ -51,14 +58,6 @@ theorem trivial_or_top_of_prime {p : ℕ} (prime : p.Prime) {S T : ClosedSimpleC
     exact (trivial_le S).eq_or_lt.resolve_right (fun lt =>
       (strictMono_fpDim lt).ne (by rw [dim,h,Nat.cast_one,fpDim_trivial])) |>.symm
   · exact .inr (le.eq_or_lt.resolve_right fun lt => (strictMono_fpDim lt).ne (by rw [dim,h,size]))
-
-omit [CharZero k] in
-/-- The translation of a noninvertible simple is again noninvertible. -/
-theorem translate_nonunit {g i : I} (hg : (P).mem g) (hi : ¬ (P).mem i) :
-    ¬ (P).mem (translate k g i) := by
-  intro t
-  exact hi ((P).mul _ _ _ ((P).dual _ hg) t ((fusion_occurs_iff k _ _ _).mp
-    (((B).occurs_left_dual ..).mp (translate_occurs k g i))))
 
 omit [CharZero k] in
 /-- Trivial stabilizer makes translation by invertibles injective. -/

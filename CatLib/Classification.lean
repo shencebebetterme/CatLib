@@ -114,5 +114,12 @@ public import CatLib.Classification.RankFive.Indicators
 public import CatLib.Classification.RankFive.PerfectRows
 public import CatLib.Classification.RankFive.QuinticNorm
 public import CatLib.Classification.RankFive.SignedRank
+public import CatLib.Classification.RankFive.Cubic
+public import CatLib.Classification.RankFive.Integral.Realized
+public import CatLib.Classification.RankFive.InvolutionClassification
+public import CatLib.Classification.RankFive.PerfectQuadratic
+public import CatLib.Classification.RankFive.PerfectQuintic
+public import CatLib.Classification.RankFive.QuadraticDeficit
+public import CatLib.Classification.RankFive.QuarticDeficit
 
 /-! # Classification theorems by rank -/

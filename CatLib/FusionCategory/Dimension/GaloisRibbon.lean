@@ -5,9 +5,8 @@ Created: 2026-12-30 00:20:57 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Dimension.GaloisConjugate
+public import CatLib.FusionCategory.Grothendieck.GaloisTables
 public import CatLib.FusionCategory.Dimension.IntrinsicBasic
-public import CatLib.FusionCategory.Grothendieck.NumberedFusionTable
 public import CatLib.Modular.HopfLinkCharacters
 public import CatLib.TensorCategory.Ribbon.BalancedScalar
 public import CatLib.TensorCategory.RibbonEquivalence
@@ -34,14 +33,6 @@ theorem conjugate_smul (σ : k ≃+* k) (a : k) {X Y : C} (f : X ⟶ Y) :
     σ a • f = b := by
   change σ.symm (σ a) • f = a • f
   rw [σ.symm_apply_apply]
-
-/-- The numbered fusion table is unchanged. -/
-theorem conjugate_categoryTable (σ : k ≃+* k) {n : ℕ} (e : Fin n ≃ SimpleClass C) :
-    let t := categoryTable k e
-    letI := FusionCategory.conjugate (C := C) σ
-    categoryTable k e = t :=
-  funext fun i => funext fun j => funext fun l =>
-    conjugate_fusionMultiplicity σ (e i).rep (e j).rep (e l).rep
 
 /-- The intrinsic dimension changes by the field automorphism, without
 any choice of pivotal structure. -/

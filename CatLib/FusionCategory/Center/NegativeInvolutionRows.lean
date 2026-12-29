@@ -98,7 +98,7 @@ theorem sMatrix_sign_column {a : SimpleClass (Center C)}
 
 omit [Fintype (SimpleClass C)] [Fintype (SimpleClass (Center C))]
     [IsFusionCategory ℂ (Center C)] in
-private theorem signValue_sq (χ : GrothendieckRing C →+* ℂ) :
+theorem signValue_sq (χ : GrothendieckRing C →+* ℂ) :
     χ (GrothendieckRing.of Z.obj.1) ^ 2 = 1 := by
   let e : Z.obj.1 ⊗ Z.obj.1 ≅ 𝟙_ C := (Center.forget C).mapIso Z.square
   rw [sq,← map_mul,← GrothendieckRing.of_tensor,GrothendieckRing.of_iso e,
@@ -159,7 +159,7 @@ def signLabel {I : Type*} (X : I → SimpleClass (Center C)) (b : Bool × I) :
 
 include hs in
 omit [IsFusionCategory ℂ (Center C)] in
-private theorem signLabel_injective {I : Type*} (X : I ↪ ↥(inducedUnitSupport (C := C)))
+theorem signLabel_injective {I : Type*} (X : I ↪ ↥(inducedUnitSupport (C := C)))
     (χ : I → GrothendieckRing C →+* ℂ)
     (dim : ∀ i, pivotalDimension ℂ p (X i).1.rep.1 =
       (∑ t : SimpleClass C, pivotalDimension ℂ p t.rep^2) / dualCodegree (χ i)) :
@@ -185,6 +185,18 @@ private theorem signLabel_injective {I : Type*} (X : I ↪ ↥(inducedUnitSuppor
   · exact False.elim (apart i j eq)
   · exact False.elim (apart j i eq.symm)
   · exact Prod.ext rfl (X.injective (Subtype.ext (J.injective eq)))
+
+/-- The two twists on a character line and its translate are the trivial
+twist and the value of the central involution. -/
+theorem transfer_twists {X : ↥(inducedUnitSupport (C := C))} {f : GrothendieckRing C →+* ℂ}
+    (hf : HasTransferCharacter p X.1.rep f) :
+    let r := ribbonCenterOfSpherical ℂ p hs
+    let J := tensorSimplePerm Z.obj Z.square
+    twistScalar ℂ r X.1 = 1 ∧ twistScalar ℂ r (J X.1) = f (GrothendieckRing.of Z.obj.1) := by
+  intro r J
+  obtain ⟨v,nv,eval⟩ := hf
+  exact ⟨inducedUnitSupport_twist p r (centerBraidingTwist_induced p) _ X.2,
+    twist_translate_of_negative_involution p hs Z.obj Z.square Z.dimension Z.twist X.1 X.2 nv (eval _)⟩
 
 /-- The four entries indexed by a character, a conjugate of the vacuum,
 and the central-sign translates of both. The normalization is the global
@@ -218,14 +230,8 @@ theorem exists_galois_sign_blocks {G I : Type*} (σ : G → ℂ ≃+* ℂ)
   obtain ⟨A,hA⟩ := character_constituent_lines p h χ inj
   have signB g : ψ g (GrothendieckRing.of Z.obj.1) = -1 := by
     simp [ψ,pivotalCharacter_of,Z.dimension]
-  have twisted {X : ↥(inducedUnitSupport (C := C))} {f : GrothendieckRing C →+* ℂ}
-      (hf : HasTransferCharacter p X.1.rep f) :
-      twistScalar ℂ r X.1 = 1 ∧ twistScalar ℂ r (J X.1) = f (GrothendieckRing.of Z.obj.1) := by
-    obtain ⟨v,nv,eval⟩ := hf
-    exact ⟨inducedUnitSupport_twist p r (centerBraidingTwist_induced p) _ X.2,
-      twist_translate_of_negative_involution p hs Z.obj Z.square Z.dimension Z.twist X.1 X.2 nv (eval _)⟩
-  have tb g := (twisted (X := B g) (hB g).2.1)
-  have ta i := (twisted (X := A i) (hA i).2.1)
+  have tb g := (transfer_twists hs Z (X := B g) (hB g).2.1)
+  have ta i := (transfer_twists hs Z (X := A i) (hA i).2.1)
   refine ⟨B,A,signLabel_injective hs Z B ψ (fun g => (hB g).1),
     signLabel_injective hs Z A χ (fun i => (hA i).1),fun g W =>
       ⟨galois_vacuum_entry_dual p h (σ g) (hB g).2.1 (hB g).1 W,

@@ -5,6 +5,7 @@ Created: 2026-12-19 12:13:30 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grothendieck.GaloisTables
 public import CatLib.Modular.Transitive.Parameter
 import CatLib.NumberTheory.PrimitiveAutomorphism
 
@@ -100,16 +101,13 @@ private theorem realize {D : Type 1} [Category.{0} D] [FusionCategory ℂ D] [Br
     (b : ∀ i, twistScalar ℂ s (e i) = twist k (evenWeight k i))
     (hk : 3 ≤ k) (pr : (k+2).Prime) (σ : ℂ ≃ₐ[ℚ] ℂ) :
     Realized k (σ (phase k ^ 2)) := by
-  have m (i j l : Fin (k/2+1)) := conjugate_fusionMultiplicity σ.toRingEquiv (e i).rep (e j).rep (e l).rep
+  have table_conj := conjugate_categoryTable σ.toRingEquiv e
   have a (i) := (Tadpole.conjugate_dim s σ.toRingEquiv (e i)).trans (congrArg σ (d i))
   have c (i) := (Tadpole.conjugate_twist s σ.toRingEquiv (e i)).trans (congrArg σ (b i))
   let := FusionCategory.conjugate (C := D) σ.toRingEquiv
   let := BraidedFusionCategory.ofExisting ℂ D
   let := Fintype.ofEquiv _ e
-  have table : categoryTable ℂ e = evenTable k := by
-    rw [← t]
-    funext i j l
-    exact m i j l
+  have table : categoryTable ℂ e = evenTable k := table_conj.trans t
   let P : Profile s k (σ (phase k ^ 2)) := ⟨e,u,table,σ,rfl,a,c⟩
   exact ⟨D,inferInstance,inferInstance,s,inferInstance,⟨P⟩,P.realizes hk pr⟩
 

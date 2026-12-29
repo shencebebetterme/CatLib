@@ -5,9 +5,8 @@ Created: 2026-12-30 04:12:16 +08:00
 -/
 module
 
-public import CatLib.Classification.RankFive.Integral.Sieve
+public import CatLib.Classification.RankFive.Integral.CentralRows
 public import CatLib.Classification.RankFive.Integral.TwistBound
-public import CatLib.FusionCategory.Center.IntegralRows
 
 /-! # Excluding the dimension-48 rule
 
@@ -38,46 +37,27 @@ private theorem a_mul : ∀ i j, a i * a j =
 private theorem b_mul : ∀ i j, b i * b j =
     ∑ k, (Residual.dim48.record.rule i j k : ℤ) * b k := by decide +kernel
 
-variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
+variable {C : Type*} [Category* C] [FusionCategory ℂ C]
 local notation "L" => SimpleClass (Center C)
 
 theorem Witness.not_dim48 (w : Witness C .dim48) : False := by
   let := SimpleClass.fintype ℂ C
   let := SimpleClass.fintype ℂ (Center C)
-  have total : fusionGlobalFPDim (C := C) ℂ = 48 := by
-    have h : fusionGlobalFPDim (C := C) ℂ = ((48 : ℕ) : ℝ) := w.total
-    simpa using h
-  have weak : IsWeaklyIntegralFusion (C := C) ℂ := ⟨48,by simpa using total⟩
-  obtain ⟨p,hs⟩ := BalancedCover.spherical_of_weaklyIntegral C weak
+  obtain ⟨p,hs⟩ := BalancedCover.spherical_of_weaklyIntegral C w.weakly_integral
   let r := ribbonCenterOfSpherical ℂ p hs
   let S := centerNormalizedS p r
   let u : L := fusionUnitClass ℂ
   let n (x : L) (i) := coeff x (w.e i)
-  have unit : w.e.symm (fusionUnitClass ℂ) = 0 := by rw [← w.unit,w.e.symm_apply_apply]
-  obtain ⟨A,_,_,a0,dA,sa⟩ := exists_integral_row p hs weak w.e a
-    (by rw [unit]; decide) (by rw [w.rule]; exact a_mul)
+  obtain ⟨A,_,_,a0,dA,sa⟩ := w.integral_row p hs a (by decide) a_mul
     (f := 4) (by decide +kernel) (by decide)
-  obtain ⟨B,vB,tB,_,dB,sb⟩ := exists_integral_row p hs weak w.e b
-    (by rw [unit]; decide) (by rw [w.rule]; exact b_mul)
+  obtain ⟨B,vB,tB,_,dB,sb⟩ := w.integral_row p hs b (by decide) b_mul
     (f := 16) (by decide +kernel) (by decide)
   change S u A = 1 / (↑(4:ℕ) : ℂ) at a0
   change ∀ j, S A j = ↑(∑ i, (n j i : ℤ) * a i) / (↑(4:ℕ) : ℂ) at sa
   change ∀ j, S B j = ↑(∑ i, (n j i : ℤ) * b i) / (↑(16:ℕ) : ℂ) at sb
-  have mass (j : L) : fusionFPDim ℂ j.rep.1 =
-      ((n j 0 + n j 1 + n j 2 + 3*n j 3 + 6*n j 4 : ℕ) : ℝ) := by
-    rw [fusionFPDim_sum_simples ℂ,← w.e.sum_comp]
-    have dim (i : Fin 5) : fusionFPDim ℂ (w.e i).rep =
-        ((![1,1,1,3,6] i : ℕ) : ℝ) := w.dims i
-    simp [dim,Fin.sum_univ_succ,n,coeff]
-    ring
-  have hA : n A 0 + n A 1 + n A 2 + 3*n A 3 + 6*n A 4 = 12 := by
-    rw [mass,total] at dA
-    norm_num at dA
-    exact_mod_cast dA
-  have hB : n B 0 + n B 1 + n B 2 + 3*n B 3 + 6*n B 4 = 3 := by
-    rw [mass,total] at dB
-    norm_num at dB
-    exact_mod_cast dB
+  change (∑ i, n A i * ![1,1,1,3,6] i) * 4 = 48 at dA
+  change (∑ i, n B i * ![1,1,1,3,6] i) * 16 = 48 at dB
+  simp [Fin.sum_univ_succ] at dA dB
   have one : n B 0 = 1 := by unfold n; rw [w.unit]; exact vB
   have sym (i j) : S i j = S j i := by
     unfold S centerNormalizedS

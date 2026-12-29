@@ -5,19 +5,19 @@ Created: 2026-12-30 04:32:52 +08:00
 -/
 module
 
-public import CatLib.Classification.RankFive.Integral.FortyEight
+public import CatLib.Classification.RankFive.Integral.General
 public import CatLib.Classification.RankFive.Integral.KleinTwenty
 public import CatLib.Classification.RankFive.Integral.SeventyEight
 public import CatLib.Classification.RankFive.NoTwistedS4
 public import CatLib.GroupTheory.CyclicClassBound
+public import CatLib.Models.FiniteGroupRepresentations.ClassNumber
 
 /-! # Exhaustion of integral braided rank-five fusion rings
 
-The four remaining large-order candidates have symmetric braiding.
-Deligne reconstruction gives a finite group, possibly with a central
-involution specifying the super symmetry. Its class number contradicts
-the size of the normal Sylow subgroup. This argument does not assume
-positivity of the given symmetry.
+The ordinary integral classification leaves nine rules. The cyclic
+Tambara–Yamagami rule and the non-self-dual table of dimension twenty-four
+cannot carry a braiding. The global dimension distinguishes the remaining
+seven. We also record a prime-factor bound for symmetric categories.
 -/
 
 @[expose] public section
@@ -47,42 +47,17 @@ theorem prime_le_of_symmetric {C : Type*} [Category* C] [FusionCategory ℂ C]
 namespace RankFive
 variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
 
-namespace Integral
-
-private theorem Witness.no_symmetric {q : Residual} (w : Witness C q)
-    (sym : ∀ X Y : C, Centralizes X Y) (p : ℕ) (hp : p.Prime) (dvd : p ∣ q.record.profile.total)
-    (small : q.record.profile.total < p ^ 2) (large : 9 < p) : False := by
-  let : SymmetricCategory C := { toBraidedCategory := inferInstance, symmetry := sym }
-  have h := prime_le_of_symmetric w.total hp dvd small
-  rw [← Nat.card_congr w.e,Nat.card_fin] at h
-  omega
-
-theorem Witness.impossible {q : Residual} (w : Witness C q) : False := by
-  cases q with
-  | klein20 => exact w.not_klein20
-  | dim48 => exact w.not_dim48
-  | dim78 =>
-    apply w.no_symmetric w.symmetric_dim78 13 <;> decide +kernel
-  | dim110 =>
-    apply w.no_symmetric (w.symmetric_of_large (by decide) (by decide)) 11 <;> decide +kernel
-  | dim156 =>
-    apply w.no_symmetric (w.symmetric_of_large (by decide) (by decide)) 13 <;> decide +kernel
-  | dim240 => exact w.not_dim240
-  | dim1806 =>
-    apply w.no_symmetric (w.symmetric_of_large (by decide) (by decide)) 43 <;> decide +kernel
-
-end Integral
-
 namespace IntegralRule
 
 theorem coverage_order (rank : Nat.card (SimpleClass C) = 5)
     (int : IsIntegralFusion (C := C) ℂ) :
     ∃ r : IntegralRule, Relabels (categoryRule ℂ C) r.table ∧
       fusionGlobalFPDim (C := C) ℂ = r.order := by
-  rcases Integral.sieve rank int with h | h | ⟨_,⟨w⟩⟩
-  · exact h
-  · exact (no_lpr24 h).elim
-  · exact w.impossible.elim
+  obtain ⟨r,⟨dim,h⟩,_⟩ := Integral.classification_order rank int
+  rcases h with rel|⟨_,rel⟩|⟨_,rel⟩
+  · exact ⟨r,rel,dim⟩
+  · exact (Integral.no_cyclic_four rel).elim
+  · exact (no_lpr24 rel).elim
 
 /-- There are precisely seven possible fusion tables, up to relabeling,
 for integral braided fusion categories of rank five. -/

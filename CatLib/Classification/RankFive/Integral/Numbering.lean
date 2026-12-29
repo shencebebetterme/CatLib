@@ -13,7 +13,7 @@ public import CatLib.FusionCategory.Grothendieck.TableDimension
 public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.GroupTheory.Perm.Fin
 
-/-! # An ordered numbering of an integral braided fusion category -/
+/-! # An ordered numbering of an integral fusion category with commutative fusion ring -/
 
 @[expose] public section
 noncomputable section
@@ -25,14 +25,20 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 700000
 
 /-- Data retained by the arithmetic search. -/
-structure Labelled (p : Profile) (u : Flip) (x : Cube) : Prop where
-  profile : p ∈ candidates
+structure Labelled (p : Profile) (u : Flip) (x : Cube)
+    (condition : Prop := p ∈ candidates) : Prop where
+  profile : condition
   flip : u ∈ flips
   dual : ∀ i, p.dims (u.atLabel i) = p.dims i
   entries : x ∈ solve p u
   laws : (x.rule u).Laws 0 u.atLabel
 
-variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
+theorem Labelled.withProfile {p : Profile} {u : Flip} {x : Cube} {A B : Prop}
+    (h : Labelled p u x A) (b : B) : Labelled p u x B :=
+  ⟨b,h.flip,h.dual,h.entries,h.laws⟩
+
+section
+variable {C : Type*} [Category* C] [FusionCategory ℂ C]
 
 private theorem ordered (rank : Nat.card (SimpleClass C) = 5) (d : SimpleClass C → ℕ) :
     ∃ e : Fin 5 ≃ SimpleClass C, e 0 = fusionUnitClass ℂ ∧
@@ -51,10 +57,13 @@ private theorem ordered (rank : Nat.card (SimpleClass C) = 5) (d : SimpleClass C
     mon (show (2 : Fin 4) ≤ 3 by decide)⟩
 
 /-- Order the nonunit labels by FP dimension. No pivotal assumptions are made. -/
-theorem exists_labelled (rank : Nat.card (SimpleClass C) = 5)
+theorem exists_ordered (rank : Nat.card (SimpleClass C) = 5)
+    (comm : ∀ i j k : SimpleClass C,
+      fusionMultiplicity ℂ i.rep j.rep k.rep = fusionMultiplicity ℂ j.rep i.rep k.rep)
     (int : IsIntegralFusion (C := C) ℂ) :
     ∃ (p : Profile) (u : Flip) (x : Cube) (e : Fin 5 ≃ SimpleClass C),
-      Labelled p u x ∧ e 0 = fusionUnitClass ℂ ∧ categoryTable ℂ e = x.rule u ∧
+      Labelled p u x (0 < p.a ∧ p.a ≤ p.b ∧ p.b ≤ p.c ∧ p.c ≤ p.d ∧ p.total ∈ candidateTotals) ∧
+      e 0 = fusionUnitClass ℂ ∧ categoryTable ℂ e = x.rule u ∧
       (∀ i, fusionFPDim ℂ (e i).rep = p.dims i) ∧ fusionGlobalFPDim (C := C) ℂ = p.total := by
   let := SimpleClass.fintype ℂ C
   choose d pos df using int.exists_pos_nat
@@ -68,12 +77,9 @@ theorem exists_labelled (rank : Nat.card (SimpleClass C) = 5)
   have total : fusionGlobalFPDim (C := C) ℂ = p.total := by
     rw [fusionGlobalFPDim_numbering ℂ e]
     simp [dim,Profile.total,Profile.dims,Fin.sum_univ_succ,← add_assoc]
-  have prof : p ∈ candidates := by
+  have possible : p.total ∈ candidateTotals := by
     obtain ⟨n,f,hn,sm,hu,good⟩ := FusionCenter.Restriction.exists_class_equation total
-    exact possible_profile (pos _) ab bc cd
-      (possible_total f (hn.trans_eq rank) sm hu good)
-      (int.simple_dimension_dvd total _ (df _)) (int.simple_dimension_dvd total _ (df _))
-      (int.simple_dimension_dvd total _ (df _)) (int.simple_dimension_dvd total _ (df _))
+    exact possible_total f (hn.trans_eq rank) sm hu good
   let v := fun i => e.symm (fusionDualClass ℂ (e i))
   let u : Flip := ⟨v 1,v 2,v 3,v 4⟩
   have back : v = u.atLabel := by
@@ -98,11 +104,28 @@ theorem exists_labelled (rank : Nat.card (SimpleClass C) = 5)
     simp only [dim] at h
     exact_mod_cast h.symm
   have comm (i j k : Fin 5) : categoryTable ℂ e i j k = categoryTable ℂ e j i k :=
-    (Linear.homCongr ℂ (Iso.refl (e k).rep) (β_ (e i).rep (e j).rep)).finrank_eq
+    comm (e i) (e j) (e k)
   have eq := rule_read laws comm
   exact ⟨p,u,Cube.read u (categoryTable ℂ e),e,
-    ⟨prof,mem_flips u laws.dual_involutive,dual,
+    ⟨⟨pos _,ab,bc,cd,possible⟩,mem_flips u laws.dual_involutive,dual,
       mem_solve (pos _) (pos _) (pos _) (pos _) (fits_read laws comm p dual mul),eq.symm ▸ laws⟩,
     unit,eq.symm,dim,total⟩
+
+end
+
+/-- A braiding supplies the additional divisibility hypotheses for the shorter sieve. -/
+theorem exists_labelled {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
+    (rank : Nat.card (SimpleClass C) = 5) (int : IsIntegralFusion (C := C) ℂ) :
+    ∃ (p : Profile) (u : Flip) (x : Cube) (e : Fin 5 ≃ SimpleClass C),
+      Labelled p u x ∧ e 0 = fusionUnitClass ℂ ∧ categoryTable ℂ e = x.rule u ∧
+      (∀ i, fusionFPDim ℂ (e i).rep = p.dims i) ∧ fusionGlobalFPDim (C := C) ℂ = p.total := by
+  have comm (i j k : SimpleClass C) :
+      fusionMultiplicity ℂ i.rep j.rep k.rep = fusionMultiplicity ℂ j.rep i.rep k.rep :=
+    (Linear.homCongr ℂ (Iso.refl k.rep) (β_ i.rep j.rep)).finrank_eq
+  obtain ⟨p,u,x,e,h,unit,tab,dim,total⟩ := exists_ordered rank comm int
+  obtain ⟨ha,ab,bc,cd,mem⟩ := h.profile
+  have dvd (i : Fin 5) : p.dims i ∣ p.total := int.simple_dimension_dvd total _ (dim i)
+  exact ⟨p,u,x,e,h.withProfile (possible_profile ha ab bc cd mem
+    (dvd 1) (dvd 2) (dvd 3) (dvd 4)),unit,tab,dim,total⟩
 
 end CatLib.RankFive.Integral

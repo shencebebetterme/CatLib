@@ -50,7 +50,7 @@ namespace RankFive.Integral
 variable {q : Residual}
 
 theorem Witness.weak (w : Witness C q) : IsWeaklyIntegralFusion (C := C) ℂ :=
-  ⟨q.record.profile.total,by rw [Int.cast_natCast,w.total]⟩
+  w.weakly_integral
 
 theorem Witness.near (w : Witness C q) (ne : q ≠ .dim78) :
     IsNearIntegralAt ℂ (w.e 4) := by

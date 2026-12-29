@@ -5,6 +5,7 @@ Created: 2026-12-19 12:10:23 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grothendieck.GaloisTables
 public import CatLib.Modular.Transitive.Recognition
 public import CatLib.Modular.Transitive.EvenPerron
 
@@ -30,8 +31,7 @@ theorem RibbonForm.table {D : Type*} [Category.{0} D] [FusionCategory ℂ D] [Br
     {s : RibbonStructure D} {σ : ℂ ≃ₐ[ℚ] ℂ} (h : RibbonForm r s σ)
     {n : ℕ} (b : Fin n ≃ SimpleClass D) :
     ∃ a : Fin n ≃ SimpleClass C, categoryTable ℂ a = categoryTable ℂ b := by
-  have t (i j l : Fin n) := conjugate_fusionMultiplicity σ.toRingEquiv
-    (b i).rep (b j).rep (b l).rep
+  have table_conj := conjugate_categoryTable σ.toRingEquiv b
   let := FusionCategory.conjugate (C := D) σ.toRingEquiv
   obtain ⟨E,_⟩ := h
   let v := SimpleClass.equivOfEquivalence E.equiv
@@ -40,7 +40,7 @@ theorem RibbonForm.table {D : Type*} [Category.{0} D] [FusionCategory ℂ D] [Br
   have w : categoryTable ℂ (a.trans v) = categoryTable ℂ a :=
     categoryTable_of_equivalence E.equiv a
   rw [m] at w
-  exact ⟨a,w.symm.trans (by funext i j l; exact t i j l)⟩
+  exact ⟨a,w.symm.trans table_conj⟩
 
 theorem EvenModel.action {k : ℕ} (h : EvenModel r k) (big : 3 ≤ k) (pr : (k+2).Prime) :
     Action r := by

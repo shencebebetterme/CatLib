@@ -85,7 +85,7 @@ variable [Fintype (SimpleClass C)]
 theorem mass : (triangle h).fpDim = Nat.card Triangle := by
   rw [fpDim_eq_sum, Finset.sum_filter, ← e.sum_comp,order]
   simp only [mem_triangle h, (R).dimension h]
-  norm_num [Fin.sum_univ_five,IntegralRule.degrees]
+  norm_cast
 
 omit [Fintype (SimpleClass C)] in
 theorem diagonal_triangle {n : ℕ} (f : Fin n ≃ SimpleClass (triangle h).Category) :

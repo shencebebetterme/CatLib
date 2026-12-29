@@ -36,6 +36,23 @@ open Finset
 def isIntegralRow (χ : R) : Prop :=
   ∀ i : I, ∃ a : ℤ, χ (GrothendieckRing.of i.rep) = a
 
+theorem isIntegralRow_of_fixed (χ : R) (fixed : ∀ σ : G, σ.toRingHom.comp χ = χ) :
+    isIntegralRow χ := by
+  intro i
+  obtain ⟨a, ha⟩ := integer_of_fixed_complex (grothendieck_character_isIntegral χ
+    (GrothendieckRing.of i.rep)) (fun σ => DFunLike.congr_fun (fixed σ) _)
+  exact ⟨a, ha.symm⟩
+
+theorem codegree_nat_of_integral (χ : R) (h : isIntegralRow χ) :
+    ∃ f : ℕ, dualCodegree χ = f := by
+  choose a ha using h
+  refine ⟨∑ i, (a i).natAbs ^ 2, ?_⟩
+  have eq := cross_character χ χ
+  simp only [ha, map_intCast, ite_true, ← sq] at eq
+  rw [← eq, Nat.cast_sum]
+  refine sum_congr rfl fun i _ => ?_
+  rw [← Int.cast_pow, ← Int.natAbs_sq, Int.cast_pow, Int.cast_natCast, Nat.cast_pow]
+
 namespace SmallRow
 
 theorem support_pairing (χ φ : R) :

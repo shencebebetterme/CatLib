@@ -6,6 +6,7 @@ Created: 2026-12-18 22:48:54 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.LiftCore
+public import CatLib.TensorCategory.Equivariantization.Dominance
 public import CatLib.FusionCategory.Grading.MaximalTannakian
 public import CatLib.FusionCategory.Braid.Gauging
 public import CatLib.FusionCategory.Grading.FusionQuotients
@@ -49,14 +50,8 @@ variable {M : Type (u+1)} [CategoryTheory.Category.{u} M] [BraidedFusionCategory
 
 theorem dominant_forget {G M C : Type*} [Group G] [Fintype G] [Category* M] [Category* C]
     [Abelian C] [CategoricalGroupAction G C] (e : M ≌ EquivariantObject G C) :
-    IsDominant (e.functor ⋙ EquivariantObject.forget G C) := by
-  intro X
-  let Y := (induction G C).obj X
-  let u := (EquivariantObject.forget G C).mapIso (e.counitIso.app Y)
-  refine ⟨e.inverse.obj Y,X,inductionι G X ≫ u.inv,𝟙 X,?_,inferInstance⟩
-  have r : (inductionι G X ≫ u.inv) ≫ u.hom ≫ inductionπ G X = 𝟙 X := by
-    rw [Category.assoc,Iso.inv_hom_id_assoc,inductionι_π]
-  exact mono_of_mono_fac r
+    IsDominant (e.functor ⋙ EquivariantObject.forget G C) :=
+  EquivariantObject.dominant_forget e
 
 omit [CharZero k] [Fintype (SimpleClass M)] in
 theorem quotient_integral (int : IsIntegralFusion (C := M) k) (F : M ⥤ C)

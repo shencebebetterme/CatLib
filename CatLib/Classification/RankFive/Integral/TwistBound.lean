@@ -28,6 +28,33 @@ private theorem pair_le {I : Type*} [Fintype I] (f : I → ℝ)
   exact add_le_add_left (single_le_sum (fun i _ => pos i)
     (mem_erase.mpr ⟨ne,mem_univ _⟩)) _
 
+theorem square_mass {I : Type*} [Fintype I] [DecidableEq I] (S : Matrix I I ℂ)
+    (symm : ∀ i j, S i j = S j i) (unitary : Sᴴ * S = 1) (i : I) :
+    ∑ j, ‖S i j‖ ^ 2 = 1 := by
+  have h := congrArg (fun M : Matrix I I ℂ => M i i) unitary
+  simp only [Matrix.mul_apply,Matrix.conjTranspose_apply,Complex.star_def,
+    Matrix.one_apply_eq] at h
+  apply Complex.ofReal_injective
+  simp only [Complex.ofReal_sum,Complex.ofReal_pow,Complex.ofReal_one]
+  rw [← h]
+  refine sum_congr rfl fun j _ => ?_
+  rw [symm i j, ← Complex.normSq_eq_conj_mul_self, ← Complex.sq_norm,Complex.ofReal_pow]
+
+/-- An integral entry vanishes if a different entry on its unit row is nonzero. -/
+theorem integral_entry_eq_zero {I : Type*} [Fintype I] (f : I → ℂ)
+    (mass : ∑ j, ‖f j‖ ^ 2 = 1) {i u : I} (iu : i ≠ u)
+    (value : ∃ m : ℤ, f i = m) (nz : f u ≠ 0) : f i = 0 := by
+  have h := pair_le (fun j => ‖f j‖ ^ 2) (fun _ => sq_nonneg _) iu
+  rw [mass] at h
+  obtain ⟨m,hm⟩ := value
+  rw [hm,Complex.norm_intCast] at h
+  have sm : (m : ℝ)^2 < 1 := by
+    rw [sq_abs] at h
+    linarith [sq_pos_of_ne_zero (norm_ne_zero_iff.mpr nz)]
+  have small : m^2 < 1 := by exact_mod_cast sm
+  have m0 : m = 0 := by nlinarith
+  rw [hm,m0,Int.cast_zero]
+
 theorem twist_one_pair_bound {I : Type*} [Fintype I] [DecidableEq I] (S : Matrix I I ℂ)
     (t : I → ℂ) (symm : ∀ i j, S i j = S j i) (unitary : Sᴴ * S = 1)
     (norm : ∀ j, ‖t j‖ = 1)
@@ -36,26 +63,8 @@ theorem twist_one_pair_bound {I : Type*} [Fintype I] [DecidableEq I] (S : Matrix
     (nz : S i u ≠ 0) (tu : t u = 1) (tv : t v = 1)
     (ru : conj (S i u) = S i u) (rv : conj (S i v) = S i v) :
     2 * (‖S i u‖ ^ 2 + ‖S i v‖ ^ 2) ≤ 1 := by
-  have mass : ∑ j, ‖S i j‖ ^ 2 = 1 := by
-    have h := congrArg (fun M : Matrix I I ℂ => M i i) unitary
-    simp only [Matrix.mul_apply,Matrix.conjTranspose_apply,Complex.star_def,
-      Matrix.one_apply_eq] at h
-    apply Complex.ofReal_injective
-    simp only [Complex.ofReal_sum,Complex.ofReal_pow,Complex.ofReal_one]
-    rw [← h]
-    refine sum_congr rfl fun j _ => ?_
-    rw [symm i j, ← Complex.normSq_eq_conj_mul_self, ← Complex.sq_norm,Complex.ofReal_pow]
-  have zero : S i i = 0 := by
-    have h := pair_le (fun j => ‖S i j‖ ^ 2) (fun _ => sq_nonneg _) iu
-    rw [mass] at h
-    obtain ⟨m,hm⟩ := diag
-    rw [hm,Complex.norm_intCast] at h
-    have sm : (m : ℝ)^2 < 1 := by
-      rw [sq_abs] at h
-      linarith [sq_pos_of_ne_zero (norm_ne_zero_iff.mpr nz)]
-    have small : m^2 < 1 := by exact_mod_cast sm
-    have m0 : m = 0 := by nlinarith
-    rw [hm,m0,Int.cast_zero]
+  have mass := square_mass S symm unitary i
+  have zero : S i i = 0 := integral_entry_eq_zero (S i) mass iu diag nz
   let z (j : I) := S i j * (t j)⁻¹ * S j i
   have moment : ∑ j, z j = 0 := by
     have h := congrArg (fun M : Matrix I I ℂ => M i i) modular

@@ -170,10 +170,13 @@ theorem mass_of_fixed {k : ι} (fix : ∀ σ, m.π σ k = k) : m.q k ≤ m.x k :
 
 
 /-- The two-pair numbering forced by a quadratic deficit. -/
-theorem quadratic_rows (rank : Fintype.card ι = 5) (deg : Module.finrank ℚ m.K = 2)
+theorem ordered_quadratic_rows (rank : Fintype.card ι = 5) (deg : Module.finrank ℚ m.K = 2)
     (lt : m.a m.unit < 1) :
     m.Separated ∧ ∃ (e : Fin 5 ≃ ι) (σ : G), e 0 = m.unit ∧
       (∀ j, m.π σ (e j) = e ((Equiv.swap 0 1 * Equiv.swap 2 3 : Equiv.Perm (Fin 5)) j)) ∧
+      m.q (e 2) < m.q (e 3) ∧
+      e 2 ∈ m.orbitᶜ ∧
+      (∀ τ : G, m.π τ (e 4) = e 4) ∧
       m.x (e 0) + m.x (e 1) ≤ 1 - m.q (e 4) := by
   have move : ∃ (σ : G) (i : ι), i ∈ m.orbitᶜ ∧ m.q (m.π σ i) ≠ m.q i := by
     by_contra! inv
@@ -181,6 +184,12 @@ theorem quadratic_rows (rank : Fintype.card ι = 5) (deg : Module.finrank ℚ m.
   obtain ⟨σ,i,hi,h⟩ := move
   have hj := (m.complement_stable σ i).mp hi
   obtain ⟨nu,two⟩ := m.double_transposition rank deg σ hi h
+  obtain ⟨i,hi,lt⟩ : ∃ i ∈ m.orbitᶜ, m.q i < m.q (m.π σ i) := by
+    rcases h.lt_or_gt with g|g
+    · exact ⟨_,hj,by rw [two]; exact g⟩
+    · exact ⟨i,hi,g⟩
+  have hj := (m.complement_stable σ i).mp hi
+  have h := lt.ne'
   obtain ⟨k,hk,ki,kj,all⟩ := m.third_row rank deg hi hj (fun ne => h (congrArg _ ne))
   obtain ⟨sep,fix⟩ := m.fixed_third σ hk ki kj all two h
 
@@ -205,7 +214,7 @@ theorem quadratic_rows (rank : Fintype.card ι = 5) (deg : Module.finrank ℚ m.
     · exact ⟨4,rfl⟩
   let e := Equiv.ofBijective r ((Fintype.bijective_iff_surjective_and_card r).mpr
     ⟨onto,by rw [Fintype.card_fin,rank]⟩)
-  refine ⟨sep,e,σ,rfl,?_,?_⟩
+  refine ⟨sep,e,σ,rfl,?_,lt,hi,fix,?_⟩
   · intro j
     fin_cases j
     · rfl
@@ -218,6 +227,14 @@ theorem quadratic_rows (rank : Fintype.card ι = 5) (deg : Module.finrank ℚ m.
     have b : m.q (e 4) ≤ m.x (e 4) := m.mass_of_fixed fix
     linarith [m.xpos (e 2),m.xpos (e 3)]
 
+
+theorem quadratic_rows (rank : Fintype.card ι = 5) (deg : Module.finrank ℚ m.K = 2)
+    (lt : m.a m.unit < 1) :
+    m.Separated ∧ ∃ (e : Fin 5 ≃ ι) (σ : G), e 0 = m.unit ∧
+      (∀ j, m.π σ (e j) = e ((Equiv.swap 0 1 * Equiv.swap 2 3 : Equiv.Perm (Fin 5)) j)) ∧
+      m.x (e 0) + m.x (e 1) ≤ 1 - m.q (e 4) := by
+  obtain ⟨s,e,σ,h,r,_,_,_,v⟩ := m.ordered_quadratic_rows rank deg lt
+  exact ⟨s,e,σ,h,r,v⟩
 
 theorem numbering (rank : Fintype.card ι = 5) :
     ∃ e : Fin 5 ≃ ι, e 0 = m.unit := by

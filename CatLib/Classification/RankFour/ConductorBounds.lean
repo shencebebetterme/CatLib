@@ -48,23 +48,10 @@ theorem QuadraticConductor.QuadraticConductorEstimates.of_dvd {sd : SelfDualSimp
     {e : Fin 4 ≃ SimpleClass C} {S : QuadraticSpectrumData sd e} {a b : ℕ}
     (bounds : QuadraticConductorEstimates S b) (pos : 0<b) (dvd : a∣b) :
     QuadraticConductorEstimates S a := by
-  obtain ⟨k,rfl⟩ := dvd
-  have ap := Nat.pos_of_mul_pos_right pos
-  have kp := Nat.pos_of_mul_pos_left pos
-  have gd : (a*k).gcd 4 ∣ a.gcd 4 * k := by
-    rw [←Nat.gcd_mul_right]
-    exact Nat.dvd_gcd (Nat.gcd_dvd_left ..) ((Nat.gcd_dvd_right ..).trans (dvd_mul_right 4 k))
-  have gp : 0<a.gcd 4 * k := Nat.mul_pos (Nat.gcd_pos_of_pos_left _ ap) kp
-  have le : (((a*k).gcd 4:ℕ):ℝ)≤(a.gcd 4:ℝ)*k := by exact_mod_cast Nat.le_of_dvd gp gd
-  have bp : (0:ℝ)<(a:ℝ)*k := by exact_mod_cast pos
-  have ar : (0:ℝ)<a := by exact_mod_cast ap
+  have ar : (0:ℝ)<a := by exact_mod_cast Nat.pos_of_dvd_of_pos dvd pos
   refine ⟨bounds.combined.trans ?_, bounds.signed.trans ?_⟩
-  · exact div_le_div_of_nonneg_left (by norm_num) ar (by exact_mod_cast Nat.le_of_dvd pos (dvd_mul_right a k))
-  · rw [Nat.cast_mul]
-    apply (div_le_div_iff₀ bp ar).mpr
-    calc
-      _ ≤ ((a.gcd 4:ℝ)*k)*a := mul_le_mul_of_nonneg_right le ar.le
-      _ = _ := by ring
+  · exact div_le_div_of_nonneg_left (by norm_num) ar (by exact_mod_cast Nat.le_of_dvd pos dvd)
+  · exact QuadraticCharacter.gcd_div_le_of_dvd 4 pos dvd
 
 /-- The quadratic and quartic conductor bounds for a rank-four category,
 derived from the center representation and its cyclotomic Galois symmetry. -/

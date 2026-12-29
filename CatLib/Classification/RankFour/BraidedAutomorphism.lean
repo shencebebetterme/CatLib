@@ -5,6 +5,7 @@ Created: 2026-12-30 03:53:52 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grothendieck.GaloisTables
 public import CatLib.Classification.RankFour.Automorphism
 public import CatLib.Classification.RankFour.Braiding.Obstructions
 public import CatLib.FusionCategory.Witt.Galois
@@ -57,15 +58,11 @@ theorem levelSix_fixes (h : adjointSU2Level6.Represents C) (x : SimpleClass C) :
   obtain ⟨σ,hσ⟩ := conjugate_dimension_of_moved F rank moved s
   have pu := pseudoUnitary_conjugate_of_dimension σ s hσ
   have lin := Witt.conjugate_linear σ.toRingEquiv F
-  have mult (i j k : Fin 4) := conjugate_fusionMultiplicity σ.toRingEquiv
-    (e i).rep (e j).rep (e k).rep
+  have table_conj := conjugate_categoryTable σ.toRingEquiv e
   let := FusionCategory.conjugate (C := C) σ.toRingEquiv
   let := BraidedFusionCategory.ofExisting ℂ C
   let : F.Linear ℂ := lin
-  have eq : categoryTable ℂ e = adjointSU2Level6.table := by
-    rw [← he]
-    funext i j k
-    exact mult i j k
+  have eq : categoryTable ℂ e = adjointSU2Level6.table := table_conj.trans he
   exact moved (level_six_positive F eq pu x)
 
 /-- Necessary list of fusion rings when a braided autoequivalence acts

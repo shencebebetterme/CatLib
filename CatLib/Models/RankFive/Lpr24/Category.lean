@@ -5,6 +5,7 @@ Created: 2026-12-30 04:38:08 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grothendieck.IntegralCharacter
 public import CatLib.Models.RankFive.Lpr24.Channels
 public import CatLib.Models.RankFive.Lpr24.Inverses
 public import CatLib.Models.RankFive.Lpr24.Pentagon
@@ -61,19 +62,13 @@ theorem nonselfdual : fusionDualClass ℂ (labels 3) ≠ labels 3 := by
 
 theorem character : (categoryTable ℂ labels).DimensionCharacter (fun i => (dimension i : ℝ)) := by
   rw [table]
-  constructor
-  · have h : ∀ i, 0 < dimension i := by decide +kernel
-    exact fun i => Nat.cast_pos.mpr (h i)
-  · have h : ∀ i j, dimension i * dimension j =
-        ∑ k, multiplicity i j k * dimension k := by decide +kernel
-    intro i j
-    exact_mod_cast h i j
+  exact table_character
 
 theorem fpDim (i : Label) : fusionFPDim ℂ (labels i).rep = dimension i :=
-  (categoryTable_fpDim ℂ labels i).symm.trans (character.fpDim_eq i)
+  table_character.simple_dimension ℂ table i
 
 theorem globalFPDim : fusionGlobalFPDim (C := Category) ℂ = 24 := by
-  rw [← categoryTable_globalFPDim ℂ labels, character.globalFPDim_eq]
-  norm_num [Fin.sum_univ_succ, dimension]
+  rw [← categoryTable_globalFPDim ℂ labels,table]
+  exact table_global
 
 end CatLib.RankFive.Lpr24

@@ -6,7 +6,7 @@ Created: 2026-12-30 05:39:41 +08:00
 module
 
 public import CatLib.FusionCategory.Codegree.RowOrbit
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import CatLib.Analysis.UnitMean
 
 /-! # The codegree bounds the support of an integral-codegree row
 
@@ -31,29 +31,12 @@ local notation "R" => (GrothendieckRing C →+* ℂ)
 local notation "G" => (ℂ ≃ₐ[ℚ] ℂ)
 open Finset
 
-private theorem amgm {J : Type*} (s : Finset J) (f : J → ℝ)
-    (pos : ∀ j ∈ s, 0 < f j) (one : 1 ≤ ∏ j ∈ s, f j) :
-    (s.card : ℝ) ≤ ∑ j ∈ s, f j ∧
-    ((s.card : ℝ) = ∑ j ∈ s, f j → ∀ j ∈ s, f j = 1) := by
-  have lo := Real.log_nonneg one
-  rw [Real.log_prod (fun j hj => (pos j hj).ne')] at lo
-  have le (j) (hj : j ∈ s) : Real.log (f j) ≤ f j - 1 :=
-    Real.log_le_sub_one_of_pos (pos j hj)
-  have hi := sum_le_sum le
-  have diff : ∑ j ∈ s, (f j - 1) = ∑ j ∈ s, f j - s.card := by
-    simp [sum_sub_distrib]
-  refine ⟨by linarith,?_⟩
-  intro h j hj
-  by_contra ne
-  have eq := (sum_eq_sum_iff_of_le le).mp (by linarith) j hj
-  exact (Real.log_lt_sub_one_of_pos (pos j hj) ne).ne eq
-
 private theorem column_estimate {χ : R} {i : I} (hi : i ∈ rowSupport χ) :
     let f := fun ψ : R => Complex.normSq (ψ (GrothendieckRing.of i.rep))
     ((rowOrbit χ).card : ℝ) ≤ ∑ ψ ∈ rowOrbit χ, f ψ ∧
     (((rowOrbit χ).card : ℝ) = ∑ ψ ∈ rowOrbit χ, f ψ → ∀ ψ ∈ rowOrbit χ, f ψ = 1) := by
   obtain ⟨a,na,e⟩ := orbit_product hi
-  apply amgm
+  apply card_le_sum_of_one_le_prod
   · intro ψ hψ
     exact Complex.normSq_pos.mpr ((mem_rowSupport _ _).mp ((rowSupport_eq hψ).symm ▸ hi))
   · rw [← map_prod,← e,Complex.normSq_intCast]

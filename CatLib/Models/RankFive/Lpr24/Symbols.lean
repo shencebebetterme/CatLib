@@ -5,6 +5,7 @@ Created: 2026-12-30 04:35:49 +08:00
 -/
 module
 
+public import CatLib.Models.RankFive.Lpr24.Dimension
 public import CatLib.Models.RankFive.Lpr24.Coefficients
 public import CatLib.FusionCategory.FusionMultiplicity.IntegerSymbols
 
@@ -18,8 +19,6 @@ with the tensor unit instead uses its canonical normalization.
 @[expose] public section
 namespace CatLib.RankFive.Lpr24
 open FusionMultiplicity Cyclotomic24
-
-def dimension (a : Label) : ℕ := ![1, 1, 2, 3, 3] a
 
 def sqrtDim (a : Label) : Sparse :=
   match dimension a with

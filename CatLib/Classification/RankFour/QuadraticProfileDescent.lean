@@ -5,7 +5,7 @@ Created: 2026-12-16 17:24:03 +08:00
 -/
 module
 
-public import CatLib.NumberTheory.QuadraticIntegerCoordinates
+public import CatLib.NumberTheory.QuadraticConjugatePair
 
 public import CatLib.Classification.RankFour.QuadraticConductorUnits
 public import CatLib.Classification.RankFour.QuadraticOrbitArithmetic
@@ -24,22 +24,16 @@ Adapted from the CatLib formalization of Dong–Palcoux–Plessis,
 namespace CatLib.RankFour.QuadraticConductor
 open CategoryTheory CatLib CatLib.RankFour CatLib.SelfDualSphericalization
 
-/-- Coordinates for a conjugate pair with nonnegative half-difference.
-The trace is a and the difference between the conjugates is b√c. -/
-noncomputable def upperRoot (c a b : ℕ) : ℝ := ((a:ℝ)+b*Real.sqrt c)/2
-noncomputable def lowerRoot (c a b : ℕ) : ℝ := ((a:ℝ)-b*Real.sqrt c)/2
+export CatLib.QuadraticCharacter
+  (discriminant_dvd_character_trace upperRoot lowerRoot ConjugatePair)
 
-export CatLib.QuadraticCharacter (discriminant_dvd_character_trace)
+namespace ConjugatePair
 
-private theorem root_product {c a b n : ℕ} (disc : a^2=4*n+c*b^2) :
-    upperRoot c a b * lowerRoot c a b=n := by
-  have h : (a:ℝ)^2=4*n+c*b^2 := by exact_mod_cast disc
-  unfold upperRoot lowerRoot
-  nlinarith only [h,congrArg (fun y : ℝ => (b:ℝ)^2*y) (Real.sq_sqrt (Nat.cast_nonneg c))]
+export CatLib.QuadraticCharacter.ConjugatePair
+  (mk trace coeff norm discriminant lower_pos hi lo mass gap hi_pos product norm_pos mass_norm
+    gap_nonneg gap_sq gap_sq_weight)
 
-private theorem root_order (c a b : ℕ) : lowerRoot c a b ≤ upperRoot c a b := by
-  unfold lowerRoot upperRoot
-  linarith only [show 0≤(b:ℝ)*Real.sqrt c by positivity]
+end ConjugatePair
 
 /-- The signed profile corresponding to concrete conjugate roots in (1,9)
 enters the first arithmetic enumeration. -/
@@ -100,53 +94,6 @@ theorem unique_quadratic_profile {c a b n h j m A B l : ℕ}
     norm_num [Prod.mk.injEq] at ordinary ⊢
     omega
   all_goals norm_num at gap
-
-/-- Doubled integral coordinates and norm of a totally positive conjugate
-pair in the field of discriminant c. Both coordinates may coincide. -/
-structure ConjugatePair (c : ℕ) where
-  trace : ℕ
-  coeff : ℕ
-  norm : ℕ
-  discriminant : trace^2=4*norm+c*coeff^2
-  lower_pos : 0<lowerRoot c trace coeff
-
-namespace ConjugatePair
-variable {c : ℕ} (P : ConjugatePair c)
-
-noncomputable abbrev hi := upperRoot c P.trace P.coeff
-noncomputable abbrev lo := lowerRoot c P.trace P.coeff
-noncomputable abbrev mass := 1/P.lo+1/P.hi
-noncomputable abbrev gap := 1/P.lo-1/P.hi
-
-theorem hi_pos : 0<P.hi := P.lower_pos.trans_le (root_order ..)
-theorem product : P.hi*P.lo=P.norm := root_product P.discriminant
-theorem norm_pos : 0<P.norm := by exact_mod_cast P.product ▸ mul_pos P.hi_pos P.lower_pos
-
-theorem mass_norm : P.mass*P.norm=P.trace := by
-  rw [←P.product]
-  unfold mass
-  field_simp [P.lower_pos.ne',P.hi_pos.ne']
-  have sum : P.hi+P.lo=P.trace := by unfold hi lo upperRoot lowerRoot; ring
-  linear_combination sum
-
-theorem gap_nonneg : 0≤P.gap := sub_nonneg.mpr (one_div_le_one_div_of_le P.lower_pos (root_order ..))
-
-theorem gap_sq : P.gap^2=(c:ℝ)*P.coeff^2/P.norm^2 := by
-  have diff : P.hi-P.lo=(P.coeff:ℝ)*Real.sqrt c := by unfold hi lo upperRoot lowerRoot; ring
-  have gap : P.gap=(P.hi-P.lo)/(P.norm:ℝ) := by
-    rw [←P.product]; unfold gap; field_simp [P.lower_pos.ne',P.hi_pos.ne']
-  rw [gap,diff,div_pow,mul_pow,Real.sq_sqrt (Nat.cast_nonneg c),mul_comm ((P.coeff:ℝ)^2)]
-
-/-- The unit trace U converts the reciprocal gap squared to λ times the
-squared mass of the complementary pair. -/
-theorem gap_sq_weight {U : ℕ} (unit : (U:ℝ)=P.hi/P.lo+P.lo/P.hi) :
-    P.gap^2=(((U:ℝ)-2)/(U+2))*P.mass^2 := by
-  rw [div_mul_eq_mul_div,eq_div_iff (by positivity : (U:ℝ)+2≠0),unit]
-  unfold gap mass
-  field_simp [P.lower_pos.ne',P.hi_pos.ne']
-  ring
-
-end ConjugatePair
 
 /-- The two conductor estimates force the traces and coefficients of both
 global dimensions. This arithmetic calculation uses only the input pairs. -/

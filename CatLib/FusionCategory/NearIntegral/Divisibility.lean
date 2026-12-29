@@ -71,6 +71,43 @@ theorem global_real : F = (N : ℝ) + D ^ 2 := by
   change (∑ i : L, fusionFPDim ℂ i.rep ^ 2) = _
   rw [← sum_erase_add _ _ (mem_univ ρ), h.mass]
 
+/-- A nonzero exceptional multiplicity makes weak integrality force
+integrality of the exceptional dimension. -/
+theorem integer_of_weak_ne (weak : IsWeaklyIntegralFusion (C:=C) ℂ) (zero : κ ≠ 0) :
+    ∃ z : ℤ, D = z := by
+  obtain ⟨m,hm⟩ := weak
+  have fixed : ∀ σ : ℂ ≃ₐ[ℚ] ℂ, σ (D : ℂ) = (D : ℂ) := by
+    intro σ
+    have q : (m : ℂ) = N + ((N : ℂ) + κ * (D : ℂ)) := by
+      rw [h.global_real, h.fp_square] at hm
+      exact_mod_cast hm.symm
+    have move := congrArg σ q
+    simp only [map_intCast, map_add, map_mul, map_natCast] at move
+    exact mul_left_cancel₀ (Nat.cast_ne_zero (R := ℂ) |>.mpr zero)
+      (add_left_cancel (add_left_cancel (move.symm.trans q)))
+  obtain ⟨z,hz⟩ := integer_of_fixed_complex
+    ((isIntegral_algebraMap_iff (R := ℤ) (A := ℝ)).mpr (fusionFPDim_isIntegral ℂ _)) fixed
+  change (z : ℂ) = (D : ℂ) at hz
+  exact ⟨z, by exact_mod_cast hz.symm⟩
+
+/-- It suffices to check the exceptional dimension in the case where
+its tensor square contains no copy of it. -/
+theorem integral_of_weak (weak : IsWeaklyIntegralFusion (C:=C) ℂ)
+    (test : κ = 0 → ∃ m : ℤ, D = m) : IsIntegralFusion (C:=C) ℂ := by
+  have int : ∃ m : ℤ, D = m := by
+    by_cases zero : κ = 0
+    · exact test zero
+    exact h.integer_of_weak_ne weak zero
+  have all (j : L) : ∃ m : ℤ, fusionFPDim ℂ j.rep = m := by
+    by_cases e : j = ρ
+    · exact e.symm ▸ int
+    exact ⟨_, (h.fusion_natural e).trans (Int.cast_natCast _).symm⟩
+  choose m hm using all
+  intro X
+  refine ⟨∑ i : L, (Module.finrank ℂ (i.rep ⟶ X) : ℤ) * m i, ?_⟩
+  rw [fusionFPDim_sum_simples]
+  simp only [hm, Int.cast_sum, Int.cast_mul, Int.cast_natCast]
+
 theorem pivotal_quadratic : x ^ 2 = N + (κ : ℂ) * x := by
   rw [sq, ← pivotalDimension_tensor, pivotalDimension_sum_simples]
   exact h.square_sum _ (fun _ hi => h.pivotal_dimension _ hi)

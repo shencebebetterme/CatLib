@@ -37,6 +37,17 @@ theorem joint_real (a b : ℝ) :
   · rw [mul_comm]; exact joint _ _
 
 include joint in
+theorem joint_norm_sq : ‖X‖^2 ≤ 1 / (χ.conductor:ℝ) := by
+  have h := joint 1 0
+  have h1 : jointNumerator χ.conductor (χ.primitiveCharacter 2) 1 0 = 1 := by
+    unfold jointNumerator
+    split <;> norm_num [norm_div, max_def]
+  rw [h1, one_mul, zero_mul, add_zero] at h
+  have hs := pow_le_pow_left₀ (by positivity) h 2
+  rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg _), one_pow, mul_comm] at hs
+  exact (le_div_iff₀ (Nat.cast_pos.mpr (Nat.pos_of_ne_zero χ.conductor_ne_zero))).mpr hs
+
+include joint in
 theorem joint_quadratic (even : χ.Even) (quad : ∀ u, (χ.toUnitHom u)^2 = 1)
     (moves : ∃ u, χ.toUnitHom u ≠ 1) :
     let c := χ.conductor
@@ -46,13 +57,8 @@ theorem joint_quadratic (even : χ.Even) (quad : ∀ u, (χ.toUnitHom u)^2 = 1)
     (Even c → 2*|X.re| + |Y.re| ≤ 2 / Real.sqrt c) ∧
     (c = 5 → |4*X.re + Y.re| ≤ 3 / Real.sqrt 5) := by
   refine ⟨five_or_eight_le_even_quadratic_conductor χ even quad moves, ?_, ?_, ?_, ?_⟩
-  · have h := joint_real χ joint 1 0
-    have h1 : jointNumerator χ.conductor (χ.primitiveCharacter 2) 1 0 = 1 := by
-      unfold jointNumerator
-      split <;> norm_num [norm_div, max_def]
-    rw [Complex.ofReal_one, Complex.ofReal_zero, h1, one_mul, zero_mul, add_zero] at h
-    have hs := pow_le_pow_left₀ (abs_nonneg _) h 2
-    rwa [sq_abs, div_pow, Real.sq_sqrt (Nat.cast_nonneg _), one_pow] at hs
+  · rw [← sq_abs]
+    exact (pow_le_pow_left₀ (abs_nonneg _) (Complex.abs_re_le_norm X) 2).trans (joint_norm_sq χ joint)
   · intro odd
     have hn : ‖χ.primitiveCharacter 2‖ = 1 := by
       simpa only [ZMod.coe_unitOfCoprime, Nat.cast_ofNat] using

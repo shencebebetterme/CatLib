@@ -22,6 +22,38 @@ set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1100000
 set_option maxRecDepth 4000
 open ClosedSimpleClasses
+section
+variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
+local notation "U" => (Skeleton C)ˣ
+set_option backward.isDefEq.respectTransparency false
+include k
+
+/-- Invertible simple labels are exactly the units of the skeleton. -/
+def _root_.CatLib.ClosedSimpleClasses.invertibleLabelsEquiv [Fintype (SimpleClass C)] :
+    (invertibles k C).Label ≃ (U) := by
+  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
+  let f (i : (invertibles k C).Label) :=
+    ((isTensorInvertible_iff_isUnit i.val.rep).mp i.property).unit
+  refine Equiv.ofBijective f ⟨?_,?_⟩
+  · intro i j e
+    have w : toSkeleton i.val.rep = toSkeleton j.val.rep := congrArg Units.val e
+    exact Subtype.ext (SimpleClass.eq_of_nonempty_rep_iso (toSkeleton_eq_toSkeleton_iff.mp w))
+  intro u
+  let X := (fromSkeleton C).obj u.val
+  have hx : toSkeleton X = u := toSkeleton_fromSkeleton_obj _
+  have inv := (isTensorInvertible_iff_isUnit X).mpr (hx ▸ u.isUnit)
+  let := inv.simple
+  refine ⟨⟨.of X,inv.of_iso (SimpleClass.repOfIso X).symm⟩,?_⟩
+  exact Units.ext ((toSkeleton_eq_toSkeleton_iff.mpr ⟨SimpleClass.repOfIso X⟩).trans hx)
+
+theorem pointed_dimension [Fintype (SimpleClass C)] :
+    (invertibles k C).fpDim = (Nat.card (U) : ℝ) := by
+  rw [fpDim_eq_card_of_invertible k _ (fun _ a => a),
+    ← Nat.card_congr (invertibleLabelsEquiv k (C := C)),
+    Nat.card_eq_fintype_card,Fintype.card_subtype]
+
+end
+
 variable (k : Type*) [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Category* D]
   [BraidedFusionCategory k C] [BraidedFusionCategory k D]
 local notation "U" => (Skeleton C)ˣ
@@ -29,30 +61,6 @@ local notation "V" => (Skeleton D)ˣ
 set_option backward.isDefEq.respectTransparency false
 
 include k
-
-theorem pointed_dimension [Fintype (SimpleClass C)] :
-    (invertibles k C).fpDim = (Nat.card (U) : ℝ) := by
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
-  let S := Finset.univ.filter (invertibles k C).mem
-  let f (i : S) := ((isTensorInvertible_iff_isUnit i.val.rep).mp
-    (Finset.mem_filter.mp i.property).2).unit
-  have eq : Function.Bijective f := by
-    constructor
-    · intro i j e
-      have w : toSkeleton i.val.rep = toSkeleton j.val.rep := congrArg Units.val e
-      apply Subtype.ext
-      simpa only [SimpleClass.of_rep] using SimpleClass.of_eq_iff.mpr
-        (toSkeleton_eq_toSkeleton_iff.mp w)
-    intro u
-    let X := (fromSkeleton C).obj u.val
-    have hx : toSkeleton X = u := toSkeleton_fromSkeleton_obj _
-    have inv := (isTensorInvertible_iff_isUnit X).mpr (hx ▸ u.isUnit)
-    let := inv.simple
-    refine ⟨⟨.of X,Finset.mem_filter.mpr ⟨Finset.mem_univ _,inv.of_iso
-      (SimpleClass.repOfIso X).symm⟩⟩,?_⟩
-    exact Units.ext ((toSkeleton_eq_toSkeleton_iff.mpr ⟨SimpleClass.repOfIso X⟩).trans hx)
-  rw [fpDim_eq_card_of_invertible k _ (fun _ a => a),← Nat.card_congr (Equiv.ofBijective f eq),
-    Nat.card_eq_fintype_card,Fintype.card_coe]
 
 variable (J : C ⥤ D) [J.Braided] [J.Additive] (dom : IsDominant J)
   (np : ¬ IsPointedTensorCategory (C := D))
