@@ -38,7 +38,7 @@ private theorem action_mono : Mono (A ◁ (v ≫ i) ≫ μ[A]) := by
     have eq : v = 0 := (cancel_mono i).mp (z.trans (zero_comp ..).symm)
     exact id_nonzero J.rep (by rw [← biprod.inr_snd (X := 𝟙_ S), eq, zero_comp])
   let := ha.1.1
-  let := isIso_mul_of_invertible ha J_invertible (v ≫ i) nz
+  let := ha.isIso_mul_invertible_summand J_invertible nz
   have eq : A ◁ (v ≫ i) ≫ μ[A] = (β_ A J.rep).hom ≫ (v ≫ i) ▷ A ≫ μ[A] := by
     rw [← BraidedCategory.braiding_naturality_right_assoc, IsCommMonObj.mul_comm]
   rw [eq]

@@ -91,29 +91,36 @@ theorem prime_row (a : PrimeModularRule) : ∃ i, rows a.entry.rank i = a.entry 
   · exact ⟨(3 : Fin 4),rfl⟩
 
 /-- All products of the two rank-two tables in the rank-four catalog. -/
-theorem product_row (i j : Fin 2) : ∃ l, Relabels
+theorem product_row (i j : Fin 2) :
+    ∃ l : Fin 5, (l = 1 ∨ l = 3 ∨ l = 4) ∧ Relabels
     (product (rows 2 i).table (rows 2 j).table) (rows 4 l).table := by
   let e : (Fin 2 × Fin 2) ≃ Fin 4 := finProdFinEquiv
   let f := e.trans (Equiv.swap 2 3)
   fin_cases i <;> fin_cases j
-  · exact ⟨(1 : Fin 5),e,by decide +kernel⟩
-  · exact ⟨(3 : Fin 5),(Equiv.prodComm _ _).trans f,by decide +kernel⟩
-  · exact ⟨(3 : Fin 5),f,by decide +kernel⟩
-  · exact ⟨(4 : Fin 5),e,by decide +kernel⟩
+  · exact ⟨1,by decide,e,by decide +kernel⟩
+  · exact ⟨3,by decide,(Equiv.prodComm _ _).trans f,by decide +kernel⟩
+  · exact ⟨3,by decide,f,by decide +kernel⟩
+  · exact ⟨4,by decide,e,by decide +kernel⟩
 
 variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
     {r : RibbonStructure C}
 
+abbrev PrimeEntry (n : ℕ) := {a : PrimeModularRule // a.entry.rank = n}
+
 include lo hi in
-theorem prime_cover (p : r.IsPrimeModular ℂ) (h : Nat.card (SimpleClass C) = n) :
-    ∃ i, Relabels (categoryRule ℂ C) (rows n i).table := by
+theorem prime_entry (p : r.IsPrimeModular ℂ) (h : Nat.card (SimpleClass C) = n) :
+    ∃ a : PrimeEntry n, Relabels (categoryRule ℂ C) a.val.entry.table := by
   let := SimpleClass.fintype ℂ C
   obtain ⟨a,t⟩ := p.isStandardRule
     (by rw [← Nat.card_eq_fintype_card,h]; exact lo)
     (by rw [← Nat.card_eq_fintype_card,h]; exact hi)
-  have e : n = a.entry.rank :=
-    h.symm.trans ((Nat.card_congr t.choose).trans (Nat.card_fin _))
-  rw [e]
+  exact ⟨⟨a,((Nat.card_congr t.choose).trans (Nat.card_fin _)).symm.trans h⟩,t⟩
+
+include lo hi in
+theorem prime_cover (p : r.IsPrimeModular ℂ) (h : Nat.card (SimpleClass C) = n) :
+    ∃ i, Relabels (categoryRule ℂ C) (rows n i).table := by
+  obtain ⟨⟨a,e⟩,t⟩ := prime_entry lo hi p h
+  rw [← e]
   obtain ⟨i,hi⟩ := prime_row a
   exact ⟨i,by rw [hi]; exact t⟩
 
@@ -126,7 +133,7 @@ theorem two_cover (m : r.IsModular ℂ) (h : Nat.card (SimpleClass C) = 2) :
 theorem factor_cover (m : r.IsModular ℂ) (h : Nat.card (SimpleClass C) = 4)
     (S : ClosedSimpleClasses ℂ C) (hs : (r.pullback S.property.ι).IsModular ℂ)
     (a : S ≠ ClosedSimpleClasses.trivial ℂ) (b : S ≠ ⊤) :
-    ∃ i, Relabels (categoryRule ℂ C) (rows 4 i).table := by
+    ∃ i : Fin 5, (i = 1 ∨ i = 3 ∨ i = 4) ∧ Relabels (categoryRule ℂ C) (rows 4 i).table := by
   let := SimpleClass.fintype ℂ C
   let := BraidedFusionCategory.ofExisting ℂ S.Category
   let := BraidedFusionCategory.ofExisting ℂ S.centralizer.Category
@@ -138,9 +145,19 @@ theorem factor_cover (m : r.IsModular ℂ) (h : Nat.card (SimpleClass C) = 4)
   have two' : Nat.card (SimpleClass S.centralizer.Category) = 2 := by omega
   obtain ⟨i,hi⟩ := two_cover hs two
   obtain ⟨j,hj⟩ := two_cover (S.modular_centralizer r m hs) two'
-  obtain ⟨l,w⟩ := product_row i j
+  obtain ⟨l,hl,w⟩ := product_row i j
   have nd := (r.pullback S.property.ι).isMugerNondegenerate_of_isModular ℂ hs
-  exact ⟨l,(S.relabels_product nd).trans ((hi.product hj).trans w)⟩
+  exact ⟨l,hl,(S.relabels_product nd).trans ((hi.product hj).trans w)⟩
+
+theorem nonprime_cover (m : r.IsModular ℂ) (h : Nat.card (SimpleClass C) = 4)
+    (p : ¬ r.IsPrimeModular ℂ) :
+    ∃ i : Fin 5, (i = 1 ∨ i = 3 ∨ i = 4) ∧ Relabels (categoryRule ℂ C) (rows 4 i).table := by
+  let := SimpleClass.fintype ℂ C
+  by_contra hn
+  apply p
+  refine ⟨m,fun S hs => ?_⟩
+  by_contra! bad
+  exact hn (factor_cover m h S hs bad.1 bad.2)
 
 include lo hi in
 /-- Every modular category in the range has one of the listed fusion rules. -/
@@ -153,12 +170,8 @@ theorem cover (m : r.IsModular ℂ) (h : Nat.card (SimpleClass C) = n) :
     have hp : Nat.Prime n := by interval_cases n <;> first | decide | contradiction
     exact p (RibbonStructure.isPrimeModular_of_prime_rank m (by rwa [h]))
   rw [eq] at h ⊢
-  let := SimpleClass.fintype ℂ C
-  by_contra hn
-  apply p
-  refine ⟨m,fun S hs => ?_⟩
-  by_contra! bad
-  exact hn (factor_cover m h S hs bad.1 bad.2)
+  obtain ⟨i,_,w⟩ := nonprime_cover m h p
+  exact ⟨i,w⟩
 
 include lo hi in
 theorem unique (m : r.IsModular ℂ) (h : Nat.card (SimpleClass C) = n) :

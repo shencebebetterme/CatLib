@@ -6,6 +6,7 @@ Created: 2026-12-24 09:05:05 +08:00
 module
 
 public import CatLib.Modular.SecondGaussNorm
+public import CatLib.Modular.FactorTwists
 public import CatLib.Modular.Transitive.Row
 public import CatLib.Modular.CategoricalVerlinde
 public import CatLib.Modular.MugerCriterion
@@ -52,25 +53,6 @@ theorem secondGauss_subcategory :
   simp only [← Equiv.sum_comp S.simpleEquiv]
   exact h
 
-omit nd [Fintype (SimpleClass C)] in
-theorem central_pair_twist (i j k : L) (c : Centralizes i.rep j.rep)
-    (e : k.rep ≅ i.rep ⊗ j.rep) : t k = t i * t j := by
-  have q : e.hom ≫ r.θ.hom.app (i.rep ⊗ j.rep) = r.θ.hom.app k.rep ≫ e.hom :=
-    r.θ.hom.naturality e.hom
-  change (doubleBraiding i.rep j.rep).hom = 𝟙 _ at c
-  rw [r.tensor,c,Category.id_comp,← twistScalar_smul_id ℂ r i,
-    ← twistScalar_smul_id ℂ r j,← twistScalar_smul_id ℂ r k] at q
-  simp only [MonoidalCategory.tensorHom_def, MonoidalLinear.smul_whiskerRight, MonoidalLinear.whiskerLeft_smul,
-    id_whiskerRight, whiskerLeft_id, Linear.comp_smul, Linear.smul_comp,
-    Category.comp_id, smul_smul] at q
-  change (t j * t i) • e.hom = t k • (𝟙 k.rep ≫ e.hom) at q
-  rw [Category.id_comp,mul_comm (t j)] at q
-  have ne : e.hom ≠ 0 := fun z => id_nonzero k.rep (by
-    have h := e.hom_inv_id
-    rw [z,zero_comp] at h
-    exact h.symm)
-  exact smul_left_injective ℂ ne q.symm
-
 theorem muger_weighted_sum (f : L → ℂ) (n : ℕ)
     (prod : ∀ i j k : L, S.mem i → S.centralizer.mem j →
       (k.rep ≅ i.rep ⊗ j.rep) → f k = d i ^ 2 * f j) :
@@ -92,7 +74,7 @@ theorem muger_weighted_sum (f : L → ℂ) (n : ℕ)
     (show Centralizes j.val.rep i.val.rep from j.property i.val.rep
       ((S.simple_rep _).mpr i.property)).symm
   change f k * t k ^ n = d i.val ^ 2 * t i.val ^ n * (f j.val * t j.val ^ n)
-  rw [prod _ _ _ i.property j.property e,central_pair_twist r _ _ _ c e,mul_pow]
+  rw [prod _ _ _ i.property j.property e,central_pair_twist (k := ℂ) r _ _ _ c e,mul_pow]
   ring
 
 theorem muger_square_sum (f : L → ℂ)

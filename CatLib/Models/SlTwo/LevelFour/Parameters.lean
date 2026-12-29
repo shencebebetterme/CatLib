@@ -169,6 +169,12 @@ theorem loop_bracket : loop e he = Bracket.loop (bracket e he) :=
   (pairingTrace_eq_iff ℂ (pairing e he) (pairing e he) _).mpr
     (bracket_data e he).choose_spec.2.1
 
+/-- The bracket square, which forgets the generator marking, still gives the loop. -/
+theorem loop_bracket_sq :
+    loop e he = -(bracket e he ^ 2 + (bracket e he ^ 2)⁻¹) := by
+  rw [loop_bracket,Bracket.loop,inv_pow]
+  ring
+
 theorem bracket_crossing :
     letI := pairing e he
     (β_ (e 1).rep (e 1).rep).hom = bracket e he • 𝟙 _ +

@@ -6,7 +6,7 @@ Created: 2026-12-30 00:44:56 +08:00
 module
 
 public import CatLib.Classification.Modular.Pointed.Classes
-public import CatLib.Classification.Modular.PrimeModel
+public import CatLib.Classification.Modular.PrimeModelClasses
 import CatLib.TensorCategory.SimpleGroup.Properties
 
 /-! # The pointed entries of the prime modular catalog
@@ -99,13 +99,11 @@ theorem fromCatalog_shape (P : s.rule.Model) : (s.fromCatalog P).row.1 = s := by
   obtain ⟨f,_⟩ := hx.exists_mulEquiv (units_groupOfSimples ℂ A.carrier)
   exact eq_of_equiv (s := A.row.1) (t := s) (e.trans f.symm)
 
-def braidedSetoid : Setoid s.rule.Model :=
-  (FusionTable.BraidedRealization.braidedSetoid ℂ s.rule.entry.laws).comap
-    (fun P : s.rule.Model => P.toBraidedRealization)
+abbrev braidedSetoid : Setoid s.rule.Model :=
+  PrimeModularRule.Model.braidedSetoid s.rule
 
-def ribbonSetoid : Setoid s.rule.Model :=
-  (FusionTable.RibbonRealization.ribbonSetoid ℂ s.rule.entry.laws).comap
-    PrimeModularRule.Model.toRibbonRealization
+abbrev ribbonSetoid : Setoid s.rule.Model :=
+  PrimeModularRule.Model.ribbonSetoid s.rule
 
 theorem ribbon_classified :
     ClassifiedBy s.ribbonSetoid (fun P => (s.fromCatalog P).row)

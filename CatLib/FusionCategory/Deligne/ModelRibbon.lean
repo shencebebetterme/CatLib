@@ -41,7 +41,7 @@ theorem isDeligneProduct_purePairs [FusionCategory k A] [FusionCategory k B] :
     obtain ⟨n,a,b,hb,hM⟩ := TensorCategory.exists_bicone_embedding M
     exact ⟨n,fun i => (a i).left,fun i => (a i).right,b,hb,hM⟩
 
-variable [BraidedFusionCategory k A] [BraidedFusionCategory k B]
+variable [FusionCategory k A] [FusionCategory k B] [BraidedCategory A] [BraidedCategory B]
 
 omit [IsAlgClosed k] in
 theorem isProdBraided_purePairs :

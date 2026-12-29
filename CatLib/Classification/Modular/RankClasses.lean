@@ -130,12 +130,14 @@ def underlyingBraidedSetoid (n : ℕ) : Setoid (ModularRankModel.{u} n) :=
 abbrev BraidedClasses (n : ℕ) := Quotient (underlyingBraidedSetoid.{u} n)
 
 /-- The underlying nondegenerate braiding, retaining the rank. -/
+def toNondegenerate {n : ℕ} (P : ModularRankModel.{u} n) :
+    BraidedRankModel.Nondegenerate.{u,0} n :=
+  ⟨{ carrier := P.carrier
+     rank := (Nat.card_congr P.numbering.symm).trans (Nat.card_fin _) },
+    P.twist.isMugerNondegenerate_of_isModular ℂ P.modular.modular⟩
+
 def forgetRibbon {n : ℕ} : Classes.{u} n → BraidedRankModel.Nondegenerate.Classes.{u,0} n :=
-  Quotient.map (fun P =>
-    ⟨{ carrier := P.carrier
-       rank := (Nat.card_congr P.numbering.symm).trans (Nat.card_fin _) },
-     P.twist.isMugerNondegenerate_of_isModular ℂ P.modular.modular⟩)
-    (fun _ _ ⟨E,_⟩ => ⟨E⟩)
+  Quotient.map toNondegenerate (fun _ _ ⟨E,_⟩ => ⟨E⟩)
 
 end ModularRankModel
 end CatLib

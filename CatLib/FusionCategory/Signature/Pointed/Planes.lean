@@ -44,32 +44,47 @@ theorem twist (i : G) : twistScalar ℂ (R) (RibbonModel.labels v i) = (v.val.2 
   erw [Category.id_comp,Category.comp_id] at a
   exact smul_left_injective ℂ ((isIso_iff_nonzero e.hom).mp (by infer_instance)) a.symm
 
-theorem realize (hm : (Laws.preMetricForm v.property).IsMetric)
-    {p : ℕ} (card : Fintype.card G = p^2)
-    (s : ∑ i, (v.val.2 i i : ℂ) = -(p:ℂ)) :
-    ∃ x : unitary, Presents x.val (p^2) ∧ phase x = -1 := by
-  let := Fintype.ofEquiv G (RibbonModel.labels v)
+variable (hm : (Laws.preMetricForm v.property).IsMetric)
+
+/-- The Witt model of a finite metric group given by an abelian cocycle. -/
+abbrev metricModel : Witt.Model ℂ := by
+  let := BraidedFusionCategory.ofExisting ℂ (C)
   have nd := (R).isModular_iff_isMugerNondegenerate.mp (RibbonModel.isModular v hm)
-  let X := ofCategory ℂ (C) nd
+  exact ofCategory ℂ (C) nd
+
+theorem metric_presents : Presents (classOf (metricModel v hm)) (Fintype.card G) := by
+  let := Fintype.ofEquiv G (RibbonModel.labels v)
   have pt : IsPointedTensorCategory («C»:=C) := PointedTensorCategory.pointed (k:=ℂ) inferInstance
-  have d : fusionGlobalFPDim («C»:=C) ℂ = ((p^2 : ℕ) : ℝ) := by
-    rw [(pointed_iff_globalFPDim_eq_rank ℂ).mp pt,← Fintype.card_congr (RibbonModel.labels v),card]
-  have h : Presents (classOf X) (p^2) := ⟨X,rfl,pt,d⟩
-  let x : unitary := ⟨classOf X,h.pseudo⟩
+  refine ⟨metricModel v hm,rfl,pt,?_⟩
+  rw [(pointed_iff_globalFPDim_eq_rank ℂ).mp pt,← Fintype.card_congr (RibbonModel.labels v)]
+
+/-- The pseudounitary class represented by the graded category. -/
+abbrev metricClass : unitary := ⟨_,(metric_presents v hm).pseudo⟩
+
+/-- Compute the positive charge from the diagonal of the braiding. -/
+theorem metric_phase : phase (metricClass v hm) =
+    Signature.phase (∑ i, (v.val.2 i i : ℂ)) := by
+  let := Fintype.ofEquiv G (RibbonModel.labels v)
   have hr : PositiveRibbon (R) := by
     apply (positiveRibbon_iff _).mpr
     intro i
     refine ⟨1,one_pos,?_⟩
     rw [Complex.ofReal_one,← ribbonTrace_id_eq_ribbonSimpleDimension]
     exact RibbonModel.dimension v i.rep
-  have t : ∑ i : SimpleClass (C), twistScalar ℂ (R) i = p * phase x := by
-    rw [phase,charge_eq (X:=X) hr rfl]
-    exact gauss (X:=X) pt hr (d.trans (Nat.cast_pow ..))
-  rw [← Equiv.sum_comp (RibbonModel.labels v),show
-    (∑ i, twistScalar ℂ (R) (RibbonModel.labels v i)) = -(p:ℂ) by simp_rw [twist,s]] at t
+  rw [phase,charge_eq (X:=metricModel v hm) hr rfl]
+  apply congrArg Signature.phase
+  rw [ribbonGaussSum,← Equiv.sum_comp (RibbonModel.labels v)]
+  simp [twist,← ribbonTrace_id_eq_ribbonSimpleDimension,RibbonModel.dimension]
+
+include hm in
+theorem realize {p : ℕ} (card : Fintype.card G = p^2)
+    (s : ∑ i, (v.val.2 i i : ℂ) = -(p:ℂ)) :
+    ∃ x : unitary, Presents x.val (p^2) ∧ phase x = -1 := by
+  have h : Presents (metricClass v hm).val (p^2) := by rw [← card]; exact metric_presents v hm
   have nz : p ≠ 0 := fun e => by have w := h.pos; simp [e] at w
-  refine ⟨x,h,mul_left_cancel₀ (Nat.cast_ne_zero.mpr nz : (p:ℂ) ≠ 0) ?_⟩
-  rw [← t,mul_neg_one]
+  refine ⟨metricClass v hm,h,?_⟩
+  rw [metric_phase,s,Signature.phase,norm_neg,Complex.norm_natCast,Complex.ofReal_natCast,
+    neg_div,div_self (Nat.cast_ne_zero.mpr nz)]
 
 /-- The plane with form exp(2πi Norm(x)/p) gives the required
 representative in dimension p², including in characteristic two. -/

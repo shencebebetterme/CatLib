@@ -44,5 +44,14 @@ public import CatLib.Classification.RankFive.LevelFourFibers
 public import CatLib.Classification.RankFive.LevelFourComparisons
 public import CatLib.Classification.RankFive.Modular.AdjointClasses
 public import CatLib.Classification.RankTwo.FibonacciEtale
+public import CatLib.Classification.Modular.Etale
+public import CatLib.Classification.Modular.LowRankCounts
+public import CatLib.Classification.Modular.MatrixRealization
+public import CatLib.Classification.Modular.PrimeRankCounts
+public import CatLib.Classification.RankFive.LevelFourBraidings
+public import CatLib.Classification.RankFour.FibonacciSquareForget
+public import CatLib.Classification.RankFour.FibonacciTimesC2Choices
+public import CatLib.Classification.RankFour.FibonacciSquareRepresentatives
+public import CatLib.Classification.RankFour.FibonacciSquareBraidings
 
 /-! # Classification theorems by rank -/

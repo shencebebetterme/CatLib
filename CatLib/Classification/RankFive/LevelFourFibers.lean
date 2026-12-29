@@ -117,11 +117,7 @@ theorem tensor_forget (x : Quotient braidedRel) :
       -((braided_classification.classesEquiv x).val +
         (braided_classification.classesEquiv x).val⁻¹) := by
   induction x using Quotient.inductionOn with
-  | _ P =>
-    change loop P.labels (rule P.toRealization) = -((bracket P.labels (rule P.toRealization)) ^ 2 +
-      ((bracket P.labels (rule P.toRealization)) ^ 2)⁻¹)
-    rw [loop_bracket,Bracket.loop,inv_pow]
-    ring
+  | _ P => exact loop_bracket_sq P.labels (rule P.toRealization)
 
 theorem ribbon_forget (x : Quotient ribbonRel) :
     (G) x = (ribbonClassesEquiv x).1 := by

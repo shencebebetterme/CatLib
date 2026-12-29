@@ -6,6 +6,7 @@ Created: 2026-12-19 03:36:37 +08:00
 module
 
 public import CatLib.Modular.Transitive.EvenData
+public import CatLib.Modular.FactorTwists
 
 /-! # Identification of the prime factors in the ambient category -/
 
@@ -48,22 +49,6 @@ def Modeled (r : RibbonStructure C) (A : Sub) : Prop :=
   (A.restrictRibbon r).IsModular ℂ ∧ Nonempty (EvenData (A.restrictRibbon r))
 
 variable (r)
-theorem factor_twist (A : Sub) (i : SimpleClass A.Category) :
-    t (A.simpleEquiv i).1 = twistScalar ℂ (A.restrictRibbon r) i := by
-  let F := A.property.ι
-  let f := (A.underlyingRepIso i).hom
-  have ne : f ≠ 0 := fun z => id_nonzero _ (by
-    have e := (A.underlyingRepIso i).hom_inv_id
-    change f ≫ _ = _ at e
-    rw [z,Limits.zero_comp] at e
-    exact e.symm)
-  have e := r.θ.hom.naturality f
-  change f ≫ r.θ.hom.app (F.obj i.rep) = r.θ.hom.app (A.simpleEquiv i).1.rep ≫ f at e
-  have eq : F.map ((A.restrictRibbon r).θ.hom.app i.rep) = r.θ.hom.app (F.obj i.rep) := rfl
-  erw [← eq,← twistScalar_smul_id ℂ r,← twistScalar_smul_id ℂ (A.restrictRibbon r),F.map_smul,
-    F.map_id,Linear.smul_comp,Linear.comp_smul,Category.comp_id,Category.id_comp] at e
-  exact smul_left_injective ℂ ne e.symm
-
 theorem factor_dvd (A : Sub) : factorLevel r A ∣ N := by
   apply (ribbonTwistLevel_dvd_iff (A.restrictRibbon r) N).mpr
   intro i

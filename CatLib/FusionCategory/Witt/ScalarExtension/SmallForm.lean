@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Witt.ScalarExtension.Algebraic
 public import CatLib.FusionCategory.Finiteness.BaseChangeModels
+public import CatLib.FusionCategory.BraidedResize
 
 /-!
 # Descent to a small algebraically closed field
@@ -70,7 +71,7 @@ theorem exists_descent (e : K ≃+* algebraicClosure ℚ L) (C : Type (u+1)) [Ca
   let br : BraidedCategory D := inferInstance
   let := FusionCategory.reindexField (A) D e
   let := BraidedFusionCategory.ofExisting K D
-  obtain ⟨B,c,b,⟨i⟩⟩ := exists_model K D
+  obtain ⟨B,c,b,⟨i⟩⟩ := BraidedFusionCategory.exists_standard_model K D
   refine ⟨B,c,b,((ofEquiv i).trans a).trans j,?_⟩
   change (algebraMap (A) L).comp (a.field.comp (RingHom.id K)) = _
   rw [eq]
@@ -84,7 +85,7 @@ theorem exists_extension (e : K ≃+* algebraicClosure ℚ L) (B : Type 1) [Cate
   obtain ⟨_,⟨a,eq⟩⟩ := reindex e.symm B
   let := FusionCategory.reindexField K B e.symm
   let := BraidedFusionCategory.ofExisting (A) B
-  obtain ⟨D,c,b,⟨i⟩⟩ := exists_model (A) B
+  obtain ⟨D,c,b,⟨i⟩⟩ := BraidedFusionCategory.exists_standard_model (A) B
   let d := SchurGenerators.ofFullyFaithful (A) (𝟭 D) (Functor.FullyFaithful.id _)
     (fun j => (labelEquiv (A) D j).rep) (labelEquiv (A) D) (fun _ => Iso.refl _)
     (split_of_isAlgClosed D (A)) (IsMultifusionCategory.semisimple (k:=(A)))

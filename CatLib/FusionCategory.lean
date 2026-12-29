@@ -139,5 +139,6 @@ public import CatLib.Modular.Transitive.Classification
 public import CatLib.FusionCategory.Pointed.EtaleExtremes
 public import CatLib.FusionCategory.Pointed.EtaleTower
 public import CatLib.FusionCategory.SuperWitt.FibonacciImage
+public import CatLib.FusionCategory.Pointed.CondensationStages
 
 /-! # Fusion categories, indicators and intrinsic dimensions -/

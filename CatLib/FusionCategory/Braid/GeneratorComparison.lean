@@ -66,3 +66,27 @@ theorem of_levels {X : C}
     | succ m hm => exact h.tensor_right hm
 
 end CatLib.PreservesCrossing
+
+namespace CatLib
+open CategoryTheory MonoidalCategory
+set_option backward.isDefEq.respectTransparency false
+
+/-- A simple-object cover by tensor powers makes the crossing of one
+generator determine a braiding on the given tensor category. -/
+theorem braiding_ext_of_levels {k : Type*} [Field k] {C : Type*}
+    [Category* C] [FusionCategory k C] {X : C}
+    (cover : ∀ i : SimpleClass C, ∃ n, Nonempty (Retract i.rep (ActionLink.level X n)))
+    (b c : BraidedCategory C)
+    (h : (@BraidedCategory.braiding C _ _ b X X).hom =
+      (@BraidedCategory.braiding C _ _ c X X).hom) : b = c := by
+  have eq : @BraidedCategory.braiding C _ _ b = @BraidedCategory.braiding C _ _ c := by
+    funext Y Z
+    apply Iso.ext
+    have p := @PreservesCrossing.of_levels k _ C C _ _ b _ _ c (𝟭 C) _ _ X cover
+      (by simpa [PreservesCrossing] using h) Y Z
+    simpa [PreservesCrossing] using p
+  cases b
+  cases c
+  congr
+
+end CatLib

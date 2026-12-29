@@ -6,6 +6,8 @@ Created: 2026-12-30 00:49:29 +08:00
 module
 
 public import CatLib.FusionCategory.CondensableVacuum
+public import CatLib.FusionCategory.Dimension.LagrangianCriterion
+public import CatLib.FusionCategory.MaximalCondensation
 public import CatLib.FusionCategory.Pointed.EtaleClassification
 public import CatLib.FusionCategory.Pointed.EtaleCondensation
 public import CatLib.FusionCategory.Pointed.UnitCount
@@ -84,15 +86,7 @@ theorem lagrangian_iff_support_eq_perp (nd : IsMugerNondegenerate C) :
     letI := finiteUnits k C
     IsLagrangianAlgebra k A ↔ ha.invertibleSupport = (Q).perp ha.invertibleSupport := by
   let := finiteUnits k C
-  have h := ha.invertibleSupport_isIsotropic
-  have sz := ((metric_iff_muger k C).mpr nd).card_perp_mul ha.invertibleSupport
-  rw [ha.lagrangian_iff_card, pow_two, ← sz]
-  constructor
-  · intro e
-    exact Subgroup.eq_of_le_of_card_ge h.le_perp (Nat.eq_of_mul_eq_mul_right Nat.card_pos e).ge
-  · intro e
-    exact congrArg (fun H : Subgroup (Skeleton C)ˣ => Nat.card ha.invertibleSupport * Nat.card H)
-      e |>.trans (Nat.mul_comm _ _)
+  exact (isLagrangianAlgebra_iff_local_rank_one k A ha nd).trans ha.rank_one_iff_support_eq_perp
 
 end IsConnectedEtaleAlgebraObject
 
@@ -107,23 +101,20 @@ theorem PointedBraiding.completelyAnisotropic_iff :
   rw [completelyAnisotropic_iff_subsingleton, PreMetricForm.anisotropic_iff_subsingleton]
   exact supportOrderIso.toEquiv.subsingleton_congr
 
-/-- Inclusion-maximal connected étale algebras are exactly those whose
-local module category is completely anisotropic. -/
-theorem IsConnectedEtaleAlgebraObject.isMax_iff_local_anisotropic {A : C} [MonObj A]
+/-- The reduced quadratic form detects complete anisotropy of the local
+category, even for a degenerate ambient braiding. -/
+theorem IsConnectedEtaleAlgebraObject.local_anisotropic_iff_reduction {A : C} [MonObj A]
     (ha : IsConnectedEtaleAlgebraObject k A) :
+    letI := finiteUnits k C
     letI := ha.1.1
     letI := ha.localPointedFusion
-    IsMax (of ha) ↔ IsCompletelyAnisotropic k (LocalModules A) := by
+    IsCompletelyAnisotropic k (LocalModules A) ↔
+      ha.invertibleSupport_isIsotropic.reduction.asQuadraticMap.Anisotropic := by
   let := ha.1.1
   let := ha.localPointedFusion
   let := ha.localPointedFusion.rigid
   let := finiteUnits k C
-  let := finiteUnits k (LocalModules A)
-  have h := ha.invertibleSupport_isIsotropic
-  rw [← supportOrderIso.isMax_apply, completelyAnisotropic_iff]
-  refine h.isMax_iff_anisotropic.trans ?_
-  rw [PreMetricForm.anisotropic_iff_subsingleton, PreMetricForm.anisotropic_iff_subsingleton]
-  exact (h.reduction.isotropicCongr (fusionForm k (LocalModules A))
-    ha.localReductionEquiv ha.localReductionEquiv_q).toEquiv.subsingleton_congr
+  rw [LocalModules.anisotropic_iff_maximal k A ha, ← supportOrderIso.isMax_apply]
+  exact ha.invertibleSupport_isIsotropic.isMax_iff_anisotropic
 
 end CatLib

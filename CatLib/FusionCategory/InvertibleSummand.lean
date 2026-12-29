@@ -69,6 +69,17 @@ theorem mul_ne_zero_of_invertible_summand {X : C} {i : X ⟶ A} (hi : i ≠ 0) :
   rw [Functor.map_zero]
   exact (cancel_mono (j ▷ A ≫ μ[A])).mp (h.trans Limits.zero_comp.symm)
 
+/-- The self-braiding on every invertible summand is the identity, without
+a choice of ribbon structure or a positivity hypothesis. -/
+theorem self_of_invertible_summand : (β_ J J).hom = 𝟙 _ := by
+  let := ha.1.1
+  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
+  let : Simple (J ⊗ J) := (inv.tensor inv).simple
+  let := mono_of_nonzero_from_simple (ha.mul_ne_zero_of_invertible_summand inv hj hj)
+  apply (cancel_mono ((j ⊗ₘ j) ≫ μ[A])).mp
+  rw [Category.id_comp, ← Category.assoc, ← BraidedCategory.braiding_naturality, Category.assoc,
+    IsCommMonObj.mul_comm]
+
 /-- Tensoring the carrier by an invertible summand preserves it. -/
 theorem tensor_invertible_summand : Nonempty (J ⊗ A ≅ A) := by
   let := ha.isIso_mul_invertible_summand inv hj

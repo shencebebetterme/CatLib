@@ -64,10 +64,11 @@ theorem ribbon_dimension :
   rw [← smul_left_injective ℂ (id_nonzero (𝟙_ C)) t,ribbonSign,div_eq_mul_inv]
   ring
 
-include he in
-private theorem ribbon_dimension_swap :
-    pivotalDimension ℂ r.toBraidingTwist.toPivotal (e 3).rep =
-      pivotalDimension ℂ r.toBraidingTwist.toPivotal (e 1).rep := by
+/-- The entire ribbon dimension vector follows from the spinor and
+the fundamental fusion graph. -/
+theorem ribbon_dimensions (i : Weight 4) :
+    ribbonSimpleDimension r (e i) = ![1, -(ribbonSign e he r * loop e he), 2,
+      -(ribbonSign e he r * loop e he), 1] i := by
   let := SimpleClass.fintype ℂ C
   let p := r.toBraidingTwist.toPivotal
   let d := fun i => pivotalDimension ℂ p (e i).rep
@@ -90,8 +91,23 @@ private theorem ribbon_dimension_swap :
   rw [← sq,h₁,h₀] at m
   have h₂ : d 2 = 2 := by linear_combination -m
   rw [h₂] at n
-  change d 3 = d 1
-  linear_combination -n
+  have h₃ : d 3 = d 1 := by linear_combination -n
+  have t : d 1 * d 3 = d 2 + d 4 :=
+    (mul 3).trans (fundamental_sum d (by decide) 2 (by decide))
+  rw [h₃,← sq,h₁,h₂] at t
+  have h₄ : d 4 = 1 := by linear_combination -t
+  fin_cases i
+  · exact h₀
+  · exact ribbon_dimension e he r
+  · exact h₂
+  · exact h₃.trans (ribbon_dimension e he r)
+  · exact h₄
+
+include he in
+theorem ribbon_dimension_swap :
+    pivotalDimension ℂ r.toBraidingTwist.toPivotal (e 3).rep =
+      pivotalDimension ℂ r.toBraidingTwist.toPivotal (e 1).rep :=
+  (ribbon_dimensions e he r 3).trans (ribbon_dimensions e he r 1).symm
 
 theorem ribbonSign_swap :
     ribbonSign (swap.trans e) (swap_rule e he) r = ribbonSign e he r := by

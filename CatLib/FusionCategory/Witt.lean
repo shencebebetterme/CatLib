@@ -18,5 +18,7 @@ public import CatLib.FusionCategory.Witt.PointedCenterCriterion
 public import CatLib.Witt
 public import CatLib.FusionCategory.Witt.PointedField
 public import CatLib.FusionCategory.Witt.PointedIsingFibonacci
+public import CatLib.FusionCategory.Witt.IsingCoordinates
+public import CatLib.FusionCategory.Witt.PointedLabelClasses
 
 /-! # Witt groups, Lagrangian criteria and slightly degenerate categories -/

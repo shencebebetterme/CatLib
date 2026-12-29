@@ -114,14 +114,7 @@ theorem globalFPDim : (fusionGlobalFPDim (C := C) ℂ : ℂ) = d₊ := by
   ring
 
 theorem pseudoUnitary_iff : IsPseudoUnitary C ↔ IsTensorEquivalent ℂ C Category := by
-  rw [N.tensor_standard_iff,← N.globalFPDim]
-  constructor
-  · rintro ⟨s,h⟩
-    exact (FusionCategory.intrinsicDim_eq ℂ C s).trans h
-  · intro h
-    obtain ⟨p,_⟩ := N.spherical
-    let s := fun i : SimpleClass C => p.iso.app i.rep
-    exact ⟨s,(FusionCategory.intrinsicDim_eq ℂ C s).symm.trans h⟩
+  rw [N.tensor_standard_iff,← N.globalFPDim,isPseudoUnitary_iff_globalDim]
 
 end Numbering
 end Fibonacci

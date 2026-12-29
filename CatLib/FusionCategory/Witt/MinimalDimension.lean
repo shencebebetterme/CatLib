@@ -17,15 +17,28 @@ set_option backward.isDefEq.respectTransparency false
 
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] {X Y : Model k}
 
+theorem Step.four_mul_globalFPDim_le (s : Step X Y) :
+    4 * fusionGlobalFPDim (C:=Y.C) k ≤ fusionGlobalFPDim (C:=X.C) k := by
+  cases s with
+  | condense A h proper => exact LocalModules.four_mul_globalFPDim_le k A h X.nd proper
+
 /-- There is no room for a nontrivial connected étale algebra below dimension four. -/
 theorem anisotropic_of_lt_four (d : fusionGlobalFPDim (C:=X.C) k < 4) :
     IsCompletelyAnisotropic k X.C := by
-  intro A m h
-  by_contra n
-  let _ := LocalModules.braidedFusion k A h
-  let _ := (LocalModules.braidedFusion k A h).rigid
-  have q := LocalModules.four_mul_globalFPDim_le k A h X.nd n
-  linarith [one_le_fusionGlobalFPDim k (LocalModules A)]
+  rw [anisotropic_iff_terminal]
+  intro Y s
+  linarith [s.four_mul_globalFPDim_le,one_le_fusionGlobalFPDim k Y.C]
+
+/-- At the boundary, a proper condensation would force the Witt class to vanish. -/
+theorem anisotropic_of_le_four_of_ne_zero
+    (d : fusionGlobalFPDim (C:=X.C) k ≤ 4) (z : classOf X ≠ 0) :
+    IsCompletelyAnisotropic k X.C := by
+  rw [anisotropic_iff_terminal]
+  intro Y s
+  have y : fusionGlobalFPDim (C:=Y.C) k = 1 := by
+    linarith [s.four_mul_globalFPDim_le,one_le_fusionGlobalFPDim k Y.C]
+  exact z (s.class_eq.trans (zero_of_units Y
+    ((fusionGlobalFPDim_eq_one_iff_sumOfTensorUnits k).mp y)))
 
 theorem Step.globalFPDim_lt (s : Step X Y) :
     fusionGlobalFPDim (C:=Y.C) k < fusionGlobalFPDim (C:=X.C) k :=

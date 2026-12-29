@@ -5,7 +5,7 @@ Created: 2026-12-30 01:24:34 +08:00
 -/
 module
 
-public import CatLib.Modular.PointedMatrices
+public import CatLib.Modular.PointedRows
 public import CatLib.Modular.Transitive.EvenMatrices
 public import CatLib.Classification.Modular.Categorical
 
@@ -35,6 +35,16 @@ namespace CatLib.ModularDatum
 open CategoryTheory FusionCenter
 variable {I : Type*} {u : I} {S : Matrix I I ℂ} {T : I → ℂ}
 
+/-- Number a finite set with any distinguished label in the first position. -/
+theorem vacuum_numbering {n : ℕ} [NeZero n] (a : I) (h : Nat.card I = n) :
+    ∃ e : Fin n ≃ I, e 0 = a := by
+  classical
+  let : Finite I := Nat.finite_of_card_ne_zero (h.trans_ne (NeZero.ne n))
+  let := Fintype.ofFinite I
+  rw [Nat.card_eq_fintype_card] at h
+  let p := (Fintype.equivFinOfCardEq h).symm
+  exact ⟨p.trans (Equiv.swap (p 0) a), Equiv.swap_apply_left _ _⟩
+
 theorem number_table {k : Type*} [Field k] [IsAlgClosed k]
     {C : Type*} [Category* C] [FusionCategory k C] (f : I ≃ SimpleClass C)
     (hu : f u = fusionUnitClass k) {n : ℕ} {N : FusionTable n} {a : Fin n} {d : Fin n → Fin n}
@@ -53,9 +63,9 @@ variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
 
 omit [Fintype (SimpleClass C)] in
 include hu hs in
-theorem pointed_entries_of_dimensions [Fintype I] (m : JointRealizable u S T)
-    (hd : ∀ i, ribbonSimpleDimension r i ^ 2 = 1) : PointedEntries u S T := by
-  apply jointRealizable_pointed_iff.mp
+theorem pointed_rows_of_dimensions [Fintype I] (m : JointRealizable u S T)
+    (hd : ∀ i, ribbonSimpleDimension r i ^ 2 = 1) : PointedRows u S T := by
+  apply jointRealizable_pointed_iff_rows.mp
   refine ⟨m,fun i => ?_⟩
   rw [← hs,hu,sMatrix_vacuum_over]
   exact hd _

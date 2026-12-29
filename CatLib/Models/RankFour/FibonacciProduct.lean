@@ -11,6 +11,7 @@ public import CatLib.TensorCategory.Unitary.PseudoUnitary
 public import CatLib.FusionCategory.FusionChannels.Product
 public import CatLib.FusionCategory.FusionChannels.RecouplingTable
 public import CatLib.Models.RankFour.Membership
+public import CatLib.Models.RankTwo.Realizations
 
 /-! # A pseudo-unitary realization of the Fibonacci-product row of Table 1
 
@@ -96,22 +97,21 @@ theorem pseudoUnitary : IsPseudoUnitary Category := by
   apply congrArg (TensorCategory.unitEndEquiv (k:=ℂ) (C:=Category)).symm
   exact End.ext ((ribbon.toBraidingTwist.toPivotal.leftTrace_id i.rep).symm.trans (ribbon.leftTrace_eq_trace (𝟙 i.rep)))
 
-def labels : Fin 4 ≃ Label × Label where
-  toFun := ![(vacuum,vacuum),(tau,vacuum),(vacuum,tau),(tau,tau)]
-  invFun
-    | (vacuum,vacuum) => 0
-    | (tau,vacuum) => 1
-    | (vacuum,tau) => 2
-    | (tau,tau) => 3
-  left_inv i := by fin_cases i <;> rfl
-  right_inv := by rintro ⟨a,b⟩; cases a <;> cases b <;> rfl
+def labels : Fin 4 ≃ Label × Label :=
+  ((finProdFinEquiv : Fin 2 × Fin 2 ≃ Fin 4).symm.trans (Equiv.prodComm _ _)).trans
+    (RankTwo.fibonacciLabels.prodCongr RankTwo.fibonacciLabels)
+
+def indices : Fin 4 ≃ SimpleClass Category := labels.trans (GradedVec.simpleClassEquiv ℂ)
 
 /-- The identity, the two Fibonacci generators and their product give the
 numbering of the Fibonacci-square based ring in Table 1. -/
+theorem table : categoryTable ℂ indices = Model.fibonacciSquared.table := by
+  rw [indices,recoupling_categoryTable recoupling labels]
+  exact funext₃ (by decide +kernel)
+
 theorem represents [Fintype (SimpleClass Category)] : Model.fibonacciSquared.Represents Category := by
-  let e : Fin 4 ≃ SimpleClass Category := labels.trans (GradedVec.simpleClassEquiv ℂ)
-  apply (Model.fibonacciSquared.represents_iff (C:=Category) e).mpr
-  rw [show categoryTable ℂ e=_ from recoupling_categoryTable recoupling labels]
-  exact ⟨Equiv.refl _,by decide +kernel⟩
+  apply (Model.fibonacciSquared.represents_iff (C:=Category) indices).mpr
+  rw [table]
+  exact ⟨Equiv.refl _,fun _ _ _ => rfl⟩
 
 end CatLib.RankFour.FibonacciProduct

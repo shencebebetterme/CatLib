@@ -25,7 +25,7 @@ example {x : WittGroup k} (h : x ∈ pointedSubgroup k) : 8 • x = 0 :=
   pointed_exponent h
 
 example (a : ZMod 16) (b : ZMod 2) (u : OddPointedCoordinates) :
-    pointedComparison k (pointedIsingCoordinatesOver k ((a,b),u)).val =
+    fieldComparison k (pointedIsingCoordinatesOver k ((a,b),u)).val =
       a.val • classOf Ising.model + b.val • semionDifference + (pointedOddCoordinates u).val := by
   simp
 

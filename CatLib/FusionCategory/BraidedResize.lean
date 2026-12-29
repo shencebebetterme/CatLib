@@ -17,15 +17,15 @@ noncomputable section
 namespace CatLib
 open CategoryTheory MonoidalCategory
 set_option backward.isDefEq.respectTransparency false
-universe u
+universe v u
 
-/-- Pull back the braiding to a standard tensor model. The functor out of
-the model retains the tensor structure used to transport the braiding. -/
-theorem BraidedFusionCategory.exists_standard_model (k : Type u) [Field k]
+/-- Choose the object universe of a braided fusion model independently of the
+universes of the original category. Its morphisms live in the ground field universe. -/
+theorem BraidedFusionCategory.exists_model_in (k : Type u) [Field k]
     (C : Type*) [Category* C] [FusionCategory k C] [BraidedCategory C] :
-    ∃ (B : Type (u+1)) (_ : Category.{u} B) (_ : BraidedFusionCategory k B),
+    ∃ (B : Type (max v u)) (_ : Category.{u} B) (_ : BraidedFusionCategory k B),
       Nonempty (LinearBraidedEquivalence k B C) := by
-  obtain ⟨B,c,f,e,lin,⟨mon⟩⟩ := FusionCategory.exists_standard_model k C
+  obtain ⟨B,c,f,e,lin,⟨mon⟩⟩ := FusionCategory.exists_model_in.{v} k C
   let := e.inverseMonoidal
   let := BraidedCategory.ofFullyFaithful e.inverse
   let : e.symm.functor.Braided := TensorCategory.braidedOfFullyFaithful e.inverse
@@ -33,5 +33,13 @@ theorem BraidedFusionCategory.exists_standard_model (k : Type u) [Field k]
   let : e.symm.functor.Additive := inferInstanceAs e.inverse.Additive
   let : e.symm.functor.Linear k := inferInstanceAs (e.inverse.Linear k)
   exact ⟨B,c,BraidedFusionCategory.ofExisting k B,⟨{ equiv := e.symm }⟩⟩
+
+/-- Pull back the braiding to a standard tensor model. The functor out of
+the model retains the tensor structure used to transport the braiding. -/
+theorem BraidedFusionCategory.exists_standard_model (k : Type u) [Field k]
+    (C : Type*) [Category* C] [FusionCategory k C] [BraidedCategory C] :
+    ∃ (B : Type (u+1)) (_ : Category.{u} B) (_ : BraidedFusionCategory k B),
+      Nonempty (LinearBraidedEquivalence k B C) :=
+  BraidedFusionCategory.exists_model_in.{u+1} k C
 
 end CatLib

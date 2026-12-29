@@ -133,14 +133,10 @@ theorem card_braidings : Nat.card (BraidedCategory C) = 2 := by
   exact Set.eq_univ_of_forall fun c => by simpa using N.braiding_cases b c
 
 /-- Forgetting the ribbon leaves exactly the underlying braiding. -/
-def ribbonChoicesEquiv (N : Numbering C) : RibbonChoices C ≃ BraidedCategory C where
-  toFun := Sigma.fst
-  invFun b := letI := b; ⟨b,N.ribbon.some⟩
-  left_inv := by
-    rintro ⟨b,r⟩
-    let := b
-    exact congrArg (Sigma.mk b) (N.uniqueRibbon.elim _ r)
-  right_inv _ := rfl
+def ribbonChoicesEquiv (N : Numbering C) : RibbonChoices C ≃ BraidedCategory C :=
+  letI : ∀ b : BraidedCategory C, letI := b; Unique (RibbonStructure C) :=
+    fun b => letI := b; @uniqueOfSubsingleton _ N.uniqueRibbon N.ribbon.some
+  Equiv.sigmaUnique _ _
 
 theorem card_ribbonChoices : Nat.card (RibbonChoices C) = 2 :=
   (Nat.card_congr N.ribbonChoicesEquiv).trans N.card_braidings

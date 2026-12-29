@@ -95,6 +95,37 @@ theorem Presents.primary (h : Presents x.val ((p^n)^2)) (hp : p.Prime)
   exact class_zero_of_prime_power_charge_one (X:=X) (n:=n) hp (by rwa [pow_mul])
     (integral_of_pointed ℂ pt) hr c
 
+/-- At a fixed prime the signatures detect exactly the parity of
+the exponent of the dimension. -/
+theorem Presents.even_iff (hp : p.Prime) (h : Presents x.val (p^n)) :
+    Even n ↔ ∀ σ, fp σ x.val = 0 := by
+  rw [h.signature]
+  constructor
+  · rintro ⟨j,rfl⟩
+    exact ⟨p^j,by rw [pow_add,sq]⟩
+  rintro ⟨d,e⟩
+  obtain ⟨j,_,rfl⟩ := (Nat.dvd_prime_pow hp).mp
+    (show d ∣ p^n by rw [e,sq]; exact dvd_mul_right _ _)
+  exact ⟨j,Nat.pow_right_injective hp.one_lt (by simpa only [pow_add,sq] using e)⟩
+
+/-- The exponent parity and positive central charge are joint complete
+invariants on pointed categories of prime-power dimension. -/
+theorem Presents.pow_eq_iff (hp : p.Prime) (h : Presents x.val (p^m))
+    (g : Presents y.val (p^n)) : x = y ↔ Even (m+n) ∧ phase x = phase y := by
+  have a : Presents (x + -y).val (p^(m+n)) := by rw [pow_add]; exact h.add g.neg
+  constructor
+  · rintro rfl
+    refine ⟨(a.even_iff hp).mpr ?_,rfl⟩
+    intro σ
+    rw [add_neg_cancel,AddSubgroup.coe_zero,map_zero]
+  rintro ⟨⟨j,e⟩,c⟩
+  have b : Presents (x + -y).val ((p^j)^2) := by rw [sq,← pow_add,← e]; exact a
+  apply sub_eq_zero.mp
+  rw [sub_eq_add_neg]
+  apply b.primary hp
+  rw [phase_add,c,← phase_add,add_neg_cancel,phase,map_zero]
+  rfl
+
 /-- The nonzero primary class of order two and trivial signature is
 distinguished by charge −1. -/
 def Atom (p : ℕ) (x : unitary) : Prop :=

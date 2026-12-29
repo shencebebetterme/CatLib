@@ -66,14 +66,41 @@ theorem eq_productEnd_iff (t : 𝟭 P ⟶ 𝟭 P) :
   rintro ⟨X,Y⟩
   exact (h X Y).trans (T.productEnd_app a b X Y).symm
 
+/-- A comparison on exterior pairs determines the action on the product
+of natural endomorphisms throughout the Deligne category. -/
+theorem map_productEnd {D : Type u} [Category.{v} D] [Abelian D] [Linear k D]
+    (F : P ⥤ D) (rex : rightExactLinear k _ _ F) (t : 𝟭 D ⟶ 𝟭 D)
+    {H : A × B ⥤ D} (i : T.tensor.obj ⋙ F ≅ H)
+    (h : ∀ U V, H.map (a.app U ×ₘ b.app V) = t.app (H.obj (U,V))) (X : P) :
+    F.map ((T.productEnd a b).app X) = t.app (F.obj X) := by
+  have eq : Functor.whiskerRight (T.productEnd a b) F = Functor.whiskerLeft F t := by
+    apply T.hom_ext rex rex
+    rintro ⟨U,V⟩
+    change F.map ((T.productEnd a b).app (T.tensor.obj.obj (U,V))) = _
+    rw [productEnd_app]
+    apply (cancel_mono (i.hom.app (U,V))).mp
+    exact (i.hom.naturality (a.app U ×ₘ b.app V)).trans
+      ((congrArg (i.hom.app (U,V) ≫ ·) (h U V)).trans (t.naturality (i.hom.app (U,V))))
+  exact NatTrans.congr_app eq X
+
 end DeligneTensorProduct
 
 namespace ClosedSimpleClasses
 attribute [local instance] Abelian.hasFiniteBiproducts fusionCategory fusionProductCategory productBraiding
 section
 variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
-    [BraidedFusionCategory k C] [Fintype (SimpleClass C)]
+    [BraidedFusionCategory k C]
     (S : ClosedSimpleClasses k C) (r : RibbonStructure C)
+
+/-- Balancing restricted to a centralizing pair of factors. -/
+theorem pair_twist (T : ClosedSimpleClasses k C) (X : S.Category) (Y : T.Category)
+    (h : Centralizes X.obj Y.obj) :
+    S.property.ι.map ((r.pullback S.property.ι).θ.hom.app X) ⊗ₘ
+      T.property.ι.map ((r.pullback T.property.ι).θ.hom.app Y) =
+      r.θ.hom.app (X.obj ⊗ Y.obj) := by
+  rw [RibbonStructure.map_pullback,RibbonStructure.map_pullback,r.tensor,
+    show (doubleBraiding X.obj Y.obj).hom = 𝟙 _ from h,Category.id_comp]
+  rfl
 
 /-- On a pair of objects in the complementary subcategories, balancing
 reduces the ambient twist to the tensor product of the restricted twists. -/
@@ -83,10 +110,7 @@ theorem multiplication_twist (X : S.Category) (Y : S.centralizer.Category) :
       r.θ.hom.app (X.obj ⊗ Y.obj) := by
   have h := (congrFun (centralizerClasses_property k S.property) Y.obj).mp
     Y.property X.obj X.property
-  change S.property.ι.map ((r.pullback S.property.ι).θ.hom.app X) ⊗ₘ
-    S.centralizer.property.ι.map ((r.pullback S.centralizer.property.ι).θ.hom.app Y) = _
-  rw [RibbonStructure.map_pullback, RibbonStructure.map_pullback, r.tensor, h.symm, Category.id_comp]
-  rfl
+  exact S.pair_twist r S.centralizer X Y h.symm
 end
 
 variable {k : Type u} [Field k] [IsAlgClosed k]
@@ -104,18 +128,8 @@ twists on every object of the Deligne product. -/
 theorem muger_map_productEnd (X : FusionProduct k S.Category S.centralizer.Category) :
     (F).map (((T).productEnd (a) (b)).app X) = r.θ.hom.app ((F).obj X) := by
   have rex : rightExactLinear k _ C (F) := ((T).lift S.multiplicationBilinear).property
-  have eq : Functor.whiskerRight ((T).productEnd (a) (b)) (F) =
-      Functor.whiskerLeft (F) r.θ.hom := by
-    apply (T).hom_ext rex rex
-    rintro ⟨U,V⟩
-    change (F).map (((T).productEnd (a) (b)).app ((T).tensor.obj.obj (U,V))) = _
-    rw [productEnd_app]
-    let i := S.mugerBraidedEquivalenceExterior nd
-    apply (cancel_mono (i.hom.app (U,V))).mp
-    exact (i.hom.naturality ((a).app U ×ₘ (b).app V)).trans
-      ((congrArg (i.hom.app (U,V) ≫ ·) (S.multiplication_twist r U V)).trans
-        (r.θ.hom.naturality (i.hom.app (U,V))))
-  exact NatTrans.congr_app eq X
+  exact (T).map_productEnd (a) (b) (F) rex r.θ.hom
+    (S.mugerBraidedEquivalenceExterior nd) (S.multiplication_twist r) X
 
 include nd
 

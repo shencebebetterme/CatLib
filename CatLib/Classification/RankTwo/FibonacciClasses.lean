@@ -8,7 +8,7 @@ module
 public import CatLib.Classification.Invariant
 public import CatLib.NumberTheory.PrimitiveRootCount
 public import CatLib.Classification.RankTwo.FibonacciModels
-public import CatLib.FusionCategory.Grothendieck.RealizationClasses
+public import CatLib.FusionCategory.Grothendieck.ForgetRealization
 
 /-! # The two tensor classes and four braided classes of the Fibonacci ring
 
@@ -153,9 +153,8 @@ def forgetRibbon : Quotient ribbonRel ≃ Quotient braidedRel :=
   exact Subtype.ext (braidedInvariant_forget M).symm
 
 /-- The map from braided to tensor classes forgets the actual braiding. -/
-def forgetBraiding : Quotient braidedRel → Quotient tensorRel :=
-  Quotient.map BraidedRealization.toRealization fun M N h =>
-    (Realization.tensorSetoid_iff _ _).mpr ((BraidedRealization.braidedSetoid_iff M N).mp h).isTensorEquivalent
+abbrev forgetBraiding : Quotient braidedRel → Quotient tensorRel :=
+  BraidedRealization.forgetBraiding ℂ (RankTwo.table_laws 1)
 
 theorem forgetBraiding_surjective : Function.Surjective forgetBraiding := by
   intro q

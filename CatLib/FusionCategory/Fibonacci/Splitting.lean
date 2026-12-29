@@ -127,10 +127,10 @@ theorem tr_span (f : A ⟶ A ⊗ A) : ∃ z : ℂ, f = z • S.tr := by
   exact h.symm
 
 omit [Simple A] dim in
-theorem resolve {Y : C} (f : Y ⟶ (A ⊗ A) ⊗ A) :
-    f = ((f ≫ S.cap ▷ A ≫ (λ_ A).hom) ≫ (λ_ A).inv ≫ S.cup ▷ A) +
-      ((f ≫ S.mul ▷ A) ≫ S.tr ▷ A) := by
-  have h := f ≫= congrArg (fun g => g ▷ A) S.total
+theorem resolve {X Y : C} (f : Y ⟶ (A ⊗ A) ⊗ X) :
+    f = ((f ≫ S.cap ▷ X ≫ (λ_ X).hom) ≫ (λ_ X).inv ≫ S.cup ▷ X) +
+      ((f ≫ S.mul ▷ X) ≫ S.tr ▷ X) := by
+  have h := f ≫= congrArg (fun g => g ▷ X) S.total
   simpa only [add_whiskerRight,comp_whiskerRight,id_whiskerRight,Preadditive.comp_add,
     Category.comp_id,Category.assoc,Iso.hom_inv_id_assoc] using h.symm
 

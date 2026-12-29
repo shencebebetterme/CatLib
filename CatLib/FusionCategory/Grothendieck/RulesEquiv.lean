@@ -5,7 +5,7 @@ Created: 2026-12-23 11:47:30 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.EssentialImage
+public import CatLib.FusionCategory.ImageEquivalence
 public import CatLib.CategoryTheory.Abelian.SimpleEquivalence
 public import CatLib.CategoryTheory.Monoidal.LaxTensorLift
 public import CatLib.FusionCategory.Grothendieck.TableDimension
@@ -140,21 +140,8 @@ def ofEquivalence (L : C ≌ D) [L.functor.Additive] [L.functor.Linear k] [L.fun
 /-- Identify the rules of the source of an embedding with those of its full image. -/
 def ofImage [Fintype (SimpleClass D)] : FusionRulesEquiv k C (FusionImage.classes k F ff).Category := by
   let S := FusionImage.classes k F ff
-  have h (X : C) : S.property (F.obj X) := (FusionImage.property k F ff _).mpr (F.obj_mem_essImage X)
-  let L := S.property.lift F h
-  let : L.Monoidal := monoidalLift S.property F h
-  let : L.Additive := ⟨fun {_ _ _ _} => S.property.hom_ext F.map_add⟩
-  let : L.Linear k := ⟨fun f c => S.property.hom_ext (F.map_smul c f)⟩
-  let ll : L.FullyFaithful :=
-    { preimage := fun f => ff.preimage f.hom
-      map_preimage := fun f => S.property.hom_ext (ff.map_preimage f.hom)
-      preimage_map := fun f => ff.preimage_map f }
-  let := ll.full
-  let := ll.faithful
-  let : L.EssSurj := ⟨fun Y => by
-    obtain ⟨X,⟨e⟩⟩ := (FusionImage.property k F ff _).mp Y.property
-    exact ⟨X,⟨S.property.isoMk e⟩⟩⟩
-  let : L.IsEquivalence := {}
+  let L := FusionImage.through k F S (FusionImage.property k F ff)
+  let : L.IsEquivalence := FusionImage.throughEquivalence k F ff S (FusionImage.property k F ff)
   let : L.asEquivalence.functor.Additive := (inferInstance : L.Additive)
   let : L.asEquivalence.functor.Linear k := (inferInstance : L.Linear k)
   let : L.asEquivalence.functor.Monoidal := (inferInstance : L.Monoidal)

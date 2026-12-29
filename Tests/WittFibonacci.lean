@@ -19,7 +19,7 @@ example : addOrderOf (classOf (Yℓ)) = 0 := yangLeeModel_order
 example (m n : ℤ) :
     m • classOf (F) + n • classOf (Yℓ) = 0 ↔ m = 0 ∧ n = 0 := by
   rw [← fibonacciCoordinates_val]
-  change (fibonacciCoordinates (m,n)).val = (0 : fibonacciSubgroup).val ↔ _
+  change (fibonacciCoordinates (m,n)).val = (0 : fibonacciSubgroup ℂ).val ↔ _
   rw [← Subtype.ext_iff,EmbeddingLike.map_eq_zero_iff]
   exact (Prod.mk.injEq _ _ _ _).to_iff
 
@@ -37,7 +37,7 @@ example {X : Model ℂ} (N : Fibonacci.Numbering X.C) :
   have l : Letters [X,X.reverse] := by
     intro U u
     simp at u
-    rcases u with rfl|rfl <;> exact ⟨N⟩
+    rcases u with rfl|rfl <;> exact ⟨N.rank,N.nonpointed⟩
   rw [anisotropic_iff l]
   exact fun r => r X.reverse (by simp) X (by simp) (reverse_class X)
 

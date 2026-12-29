@@ -64,6 +64,44 @@ theorem vafa {G : Type*} [CommGroup G] {w : Fin 5 → G}
   rw [← d, ← mul_pow, a, one_pow, ← pow_add]
   exact f.symm
 
+section
+
+variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+    [FusionCategory k C] [BraidedCategory C] {e : Fin 5 ≃ SimpleClass C}
+    (h : categoryTable k e = rule) (r : RibbonStructure C)
+local notation "w" => Vafa.twistUnit k r
+include h
+
+/-- The complete twist spectrum over an arbitrary algebraically closed field. -/
+theorem unit_phases :
+    w (e 3) ^ 7 = 1 ∧ ∀ i, w (e i) = w (e 3) ^ degree i := by
+  let := Fintype.ofEquiv (Fin 5) e
+  have v := Vafa.category_equations k r e
+  rw [h] at v
+  obtain ⟨u,g⟩ := (RankFive.table_laws _).simple_labels k e h
+  have y : w (e 4) = w (e 3) := by
+    rw [show e 4 = fusionDualClass k (e 3) from g 3,Vafa.twistUnit_dual]
+  obtain ⟨p,a,b⟩ := vafa v y
+  refine ⟨p, fun i => ?_⟩
+  fin_cases i
+  · change w (e 0) = _ ^ 0
+    rw [pow_zero,show e 0 = fusionUnitClass k from u]
+    exact Units.ext (twistScalar_vacuum_over k r)
+  · exact b
+  · change w (e 2) = _ ^ 6
+    apply mul_right_cancel (b := w (e 3))
+    rw [← pow_succ]
+    exact a.trans p.symm
+  · exact (pow_one _).symm
+  · exact y.trans (pow_one _).symm
+
+theorem phases_over : twistScalar k r (e 3) ^ 7 = 1 ∧
+    ∀ i, twistScalar k r (e i) = twistScalar k r (e 3) ^ degree i := by
+  obtain ⟨p,q⟩ := unit_phases k h r
+  exact ⟨congrArg (fun z : kˣ => (z : k)) p, fun i => congrArg (fun z : kˣ => (z : k)) (q i)⟩
+
+end
+
 variable {C : Type*} [Category* C] [FusionCategory ℂ C]
     {e : Fin 5 ≃ SimpleClass C} (h : categoryTable ℂ e = rule)
 
@@ -80,26 +118,8 @@ theorem twist_four : t (e 4) = t (e 3) := by
 theorem dim_four : d (e 4) = d (e 3) := pivotal_four h _ r.isSpherical
 
 /-- The common seventh-power bound and the complete list of twists. -/
-theorem phases : t (e 3) ^ 7 = 1 ∧ ∀ i, t (e i) = t (e 3) ^ degree i := by
-  let := Fintype.ofEquiv (Fin 5) e
-  have v := Vafa.category_equations ℂ r e
-  rw [h] at v
-  obtain ⟨p,a,b⟩ := vafa v (by
-    rw [dual h, Vafa.twistUnit_dual])
-  let w := fun i => Vafa.twistUnit ℂ r (e i)
-  have x : w 2 = w 3 ^ 6 := by
-    apply mul_right_cancel (b := w 3)
-    rw [← pow_succ]
-    exact a.trans p.symm
-  have cast {a b : ℂˣ} (eq : a = b) := congrArg (fun z : ℂˣ => (z : ℂ)) eq
-  refine ⟨cast p, fun i => ?_⟩
-  fin_cases i
-  · change t (e 0) = _ ^ 0
-    rw [pow_zero, unit h, twistScalar_vacuum_over]
-  · exact cast b
-  · exact cast x
-  · exact (pow_one _).symm
-  · exact (twist_four h r).trans (pow_one _).symm
+theorem phases : t (e 3) ^ 7 = 1 ∧ ∀ i, t (e i) = t (e 3) ^ degree i :=
+  phases_over ℂ h r
 
 theorem dimension_character (i j : Fin 5) :
     d (e i) * d (e j) = ∑ a, (rule i j a : ℂ) * d (e a) :=

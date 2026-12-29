@@ -117,4 +117,15 @@ theorem fusionProduct_nondegenerate (nd : IsMugerNondegenerate C) (nd' : IsMuger
     exact ((Centralizes.biproduct_right (fun _ : Fin n => 𝟙_ Q)
       (fun _ => (Centralizes.unit_left Y).symm)).of_mono_right e.hom).symm
 
+/-- If the first factor is nondegenerate, the second is nondegenerate
+exactly when the product is. The reverse implication uses the known
+description of the right factor as the centralizer of the left. -/
+theorem fusionProduct_nondegenerate_iff [CharZero k] (nd : IsMugerNondegenerate C) :
+    IsMugerNondegenerate Q ↔ IsMugerNondegenerate D := by
+  let := BraidedFusionCategory.ofExisting k Q
+  let := SimpleClass.fintype k Q
+  exact ⟨fun h => FusionImage.nondegenerate_complement k (F) (leftFullyFaithful k C D)
+    (J) (rightFullyFaithful k C D) nd h (right_essImage_iff k C D nd),
+      fusionProduct_nondegenerate k C D nd⟩
+
 end CatLib.DeligneTensorProduct

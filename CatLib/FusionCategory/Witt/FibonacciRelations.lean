@@ -18,31 +18,32 @@ detect equality in the Witt group.
 noncomputable section
 namespace CatLib.Witt.FibonacciProduct
 open scoped Classical
-variable {X Y : Model ℂ} {L M : List (Model ℂ)}
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+variable {X Y : Model k} {L M : List (Model k)}
 
 /-- Multiplicity of a braided class minus that of its reverse. -/
-def signedMultiplicity (L : List (Model ℂ)) (x : WittGroup ℂ) : ℤ :=
+def signedMultiplicity (L : List (Model k)) (x : WittGroup k) : ℤ :=
   ((L.map classOf).count x : ℤ) - (L.map classOf).count (-x)
 
-theorem signedMultiplicity_append (L M : List (Model ℂ)) (x : WittGroup ℂ) :
+theorem signedMultiplicity_append (L M : List (Model k)) (x : WittGroup k) :
     signedMultiplicity (L ++ M) x = signedMultiplicity L x + signedMultiplicity M x := by
   simp only [signedMultiplicity,List.map_append,List.count_append,Nat.cast_add]
   abel
 
-theorem signedMultiplicity_reverse (L : List (Model ℂ)) (x : WittGroup ℂ) :
+theorem signedMultiplicity_reverse (L : List (Model k)) (x : WittGroup k) :
     signedMultiplicity (L.map Model.reverse) x = -signedMultiplicity L x := by
   have e : (L.map Model.reverse).map classOf = (L.map classOf).map Neg.neg := by
     simp [List.map_map,Function.comp_def]
-  have h (y : WittGroup ℂ) : ((L.map classOf).map Neg.neg).count y =
+  have h (y : WittGroup k) : ((L.map classOf).map Neg.neg).count y =
       (L.map classOf).count (-y) := by
     simpa using List.count_map_of_injective (L.map classOf) Neg.neg neg_injective (-y)
   rw [signedMultiplicity,e,h,h,neg_neg,signedMultiplicity,neg_sub]
 
-theorem signedMultiplicity_perm {T : List (Model ℂ)} (p : L.Perm T) (x : WittGroup ℂ) :
+theorem signedMultiplicity_perm {T : List (Model k)} (p : L.Perm T) (x : WittGroup k) :
     signedMultiplicity L x = signedMultiplicity T x := by
   simp only [signedMultiplicity,(p.map classOf).count_eq]
 
-theorem signedMultiplicity_cancel (q : classOf X = -classOf Y) (x : WittGroup ℂ) :
+theorem signedMultiplicity_cancel (q : classOf X = -classOf Y) (x : WittGroup k) :
     signedMultiplicity (X :: Y :: L) x = signedMultiplicity L x := by
   simp only [signedMultiplicity,List.map_cons,List.count_cons,beq_iff_eq,q,neg_neg,
     neg_eq_iff_eq_neg]
@@ -60,7 +61,7 @@ private theorem empty_of_reduced (red : Reduced L)
   exact red Y n X m q
 
 /-- Exact vanishing test, with no hypothesis on the relative orientations. -/
-theorem zero_iff {L : List (Model ℂ)} (letters : Letters L) :
+theorem zero_iff {L : List (Model k)} (letters : Letters L) :
     classOf (Model.tensorList L) = 0 ↔ ∀ x, signedMultiplicity L x = 0 := by
   by_cases red : Reduced L
   · rw [Model.tensorList_class,sum_eq_zero_iff letters red]
@@ -75,10 +76,12 @@ theorem zero_iff {L : List (Model ℂ)} (letters : Letters L) :
 termination_by L.length
 decreasing_by rw [t.length_eq]; simp
 
+omit [IsAlgClosed k] [CharZero k] in
 theorem Letters.append (l : Letters L) (m : Letters M) : Letters (L ++ M) := by
   intro X h
   exact (List.mem_append.mp h).elim (l X) (m X)
 
+omit [IsAlgClosed k] [CharZero k] in
 theorem Letters.reverse (l : Letters L) : Letters (L.map Model.reverse) := by
   intro X h
   obtain ⟨Y,m,rfl⟩ := List.mem_map.mp h
@@ -98,7 +101,7 @@ theorem equal_iff (l : Letters L) (m : Letters M) :
     rw [signedMultiplicity_append,signedMultiplicity_reverse,add_neg_eq_zero]
 
 /-- An integer power represented by a word with the given signed multiplicities. -/
-theorem integer_power (N : Fibonacci.Numbering X.C) (m : ℤ) :
+theorem integer_power (N : X.IsFibonacciType) (m : ℤ) :
     ∃ L, Letters L ∧ classOf (Model.tensorList L) = m • classOf X ∧
       signedMultiplicity L (classOf X) = m ∧
       ∀ x, classOf X ≠ x → classOf X ≠ -x → signedMultiplicity L x = 0 := by
@@ -113,7 +116,7 @@ theorem integer_power (N : Fibonacci.Numbering X.C) (m : ℤ) :
       reverse_class,smul_neg,← sub_eq_add_neg]
     rw [← natCast_zsmul,← natCast_zsmul,← sub_smul,e]
   · rw [signedMultiplicity_append,signedMultiplicity_reverse]
-    simpa [signedMultiplicity,List.count_replicate,fibonacci_ne_neg (X:=X) N,
+    simpa [signedMultiplicity,List.count_replicate,N.ne_neg,
       sub_eq_add_neg] using e
   intro x u v
   rw [signedMultiplicity_append,signedMultiplicity_reverse]
@@ -121,7 +124,7 @@ theorem integer_power (N : Fibonacci.Numbering X.C) (m : ℤ) :
 
 /-- Two rank-two braided classes with distinct underlying tensor forms
 generate independent infinite cyclic subgroups. -/
-theorem independent (N : Fibonacci.Numbering X.C) (M : Fibonacci.Numbering Y.C)
+theorem independent (N : X.IsFibonacciType) (M : Y.IsFibonacciType)
     (ne : classOf X ≠ classOf Y) (op : classOf X ≠ -classOf Y) :
     Disjoint (AddSubgroup.zmultiples (classOf X)) (AddSubgroup.zmultiples (classOf Y)) := by
   rw [AddSubgroup.disjoint_def]

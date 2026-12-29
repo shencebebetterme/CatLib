@@ -54,40 +54,56 @@ open Witt
 local notation "two" => (Subtype.mk 2 Nat.prime_two : Nat.Primes)
 local notation "J" => Witt.classOf Ising.model
 
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+
 theorem pointed_ising_image :
-    (pointedSubgroup ℂ ⊔ isingSubgroup ℂ).map (baseChange ℂ) = pointedImage := by
-  rw [AddSubgroup.map_sup,pointedImage,sup_eq_left]
+    (pointedSubgroup k ⊔ isingSubgroup k).map (baseChange k) =
+      (pointedSubgroup k).map (baseChange k) := by
+  rw [AddSubgroup.map_sup,sup_eq_left]
   rintro _ ⟨x,h,rfl⟩
-  change x ∈ isingSubgroup ℂ at h
+  change x ∈ isingSubgroup k at h
   rw [← kernel_eq_isingSubgroup,AddMonoidHom.mem_ker] at h
   rw [h]
   exact AddSubgroup.zero_mem _
 
-/-- Group the independent factors in the tail, leaving Ising in front. -/
-def splitIsing : (ZMod 16 × ZMod 2 × OddPointedCoordinates) ≃+
-    ↥(pointedSubgroup ℂ ⊔ isingSubgroup ℂ) :=
-  AddEquiv.prodAssoc.symm.trans pointedIsingCoordinates
-
-theorem splitIsing_ker (x : WittGroup ℂ) :
-    baseChange ℂ x = 0 ↔ ∃ a, (splitIsing (a,0)).val = x := by
-  have e (a : ZMod 16) : (splitIsing (a,0)).val = a.val • (J) := by
-    change (pointedIsingCoordinates ((a,0),0)).val = _
-    simp
-  rw [← AddMonoidHom.mem_ker,baseChange_ker]
+/-- Apply superization to a compatible choice of Ising generator and pointed coordinates. -/
+def pointedImageFrom (I : ZMod 16 ≃+ isingSubgroup k)
+    (E : ((ZMod 16 × ZMod 2) × OddPointedCoordinates) ≃+
+      ↥(pointedSubgroup k ⊔ isingSubgroup k))
+    (e : ∀ a, (E ((a,0),0)).val = (I a).val) :
+    (ZMod 2 × OddPointedCoordinates) ≃+ (pointedSubgroup k).map (baseChange k) := by
+  refine (Coordinates.imageRight (AddEquiv.prodAssoc.symm.trans E) (baseChange k)
+    ?_).trans (AddEquiv.addSubgroupCongr pointed_ising_image)
+  intro x
+  change baseChange k x = 0 ↔ ∃ a, (E ((a,0),0)).val = x
+  rw [← AddMonoidHom.mem_ker,kernel_eq_isingSubgroup]
   constructor
   · intro h
-    obtain ⟨a,s⟩ := (Coordinates.cycle Fermionic.ising_order).surjective ⟨x,h⟩
-    exact ⟨a,(e a).trans ((Coordinates.cycle_val Fermionic.ising_order a).symm.trans
-      (congrArg Subtype.val s))⟩
+    obtain ⟨a,s⟩ := I.surjective ⟨x,h⟩
+    exact ⟨a,(e a).trans (congrArg Subtype.val s)⟩
   rintro ⟨a,rfl⟩
   rw [e]
-  exact AddSubgroup.nsmul_mem _ (AddSubgroup.mem_zmultiples _) _
+  exact (I a).property
 
 /-- Complete coordinates for the pointed image. -/
 def pointedImageCoordinates :
     (ZMod 2 × OddPointedCoordinates) ≃+ pointedImage :=
-  (Coordinates.imageRight splitIsing (baseChange ℂ) splitIsing_ker).trans
-    (AddEquiv.addSubgroupCongr pointed_ising_image)
+  pointedImageFrom (isingEquiv.trans (AddEquiv.addSubgroupCongr (kernel_eq_isingSubgroup ℂ)))
+    pointedIsingCoordinates (fun a => by
+      change (pointedIsingCoordinates ((a,0),0)).val = (isingEquiv a).val
+      simp [isingEquiv_val])
+
+/-- The same description over any algebraically closed field of characteristic zero. -/
+def pointedImageCoordinatesOver (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] :
+    (ZMod 2 × OddPointedCoordinates) ≃+ (pointedSubgroup k).map (baseChange k) :=
+  pointedImageFrom (isingCoordinatesOver k) (pointedIsingCoordinatesOver k) (fun a => by
+    apply (fieldComparison k).injective
+    simp [isingEquiv_val])
+
+@[simp] theorem pointedImageCoordinatesOver_val (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
+    (b : ZMod 2) (u : OddPointedCoordinates) :
+    (pointedImageCoordinatesOver k (b,u)).val =
+      baseChange k (pointedIsingCoordinatesOver k ((0,b),u)).val := rfl
 
 theorem semionDifference_image :
     baseChange ℂ semionDifference = baseChange ℂ (WZW.Generation.primeLine two).val := by

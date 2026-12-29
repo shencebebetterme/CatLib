@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Dimension.IntrinsicCondensation
 public import CatLib.FusionCategory.LagrangianModules
+public import CatLib.FusionCategory.Pointed.RankOne
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
 public import CatLib.TensorCategory.GlobalDim.Choice
 
@@ -35,24 +36,30 @@ theorem isSumOfTensorUnits_iff_bicone {D : Type*} [Category* D] [MonoidalCategor
   · rintro ⟨n, b, ⟨hb⟩, ⟨e⟩⟩
     exact ⟨n, ⟨e ≪≫ biproduct.uniqueUpToIso _ hb⟩⟩
 
-variable (k : Type v) [Field k] [IsAlgClosed k] [CharZero k] {C : Type u} [Category.{v} C]
+variable (k : Type v) [Field k] [IsAlgClosed k] [CharZero k] {C : Type u} [Category* C]
     [FusionCategory k C] [BraidedCategory C] (A : C) [MonObj A]
     (h : IsConnectedEtaleAlgebraObject k A) (nd : IsMugerNondegenerate C)
 
 include nd
 
-/-- The equivalence to vector spaces is a faithful exact linear braided functor. -/
+include h in
+/-- Numerical rank of the local category detects a Lagrangian algebra. -/
+theorem isLagrangianAlgebra_iff_local_rank_one :
+    IsLagrangianAlgebra k A ↔ Nat.card (SimpleClass (LocalModules A)) = 1 := by
+  let := LocalModules.braidedFusion k A h
+  let := (LocalModules.braidedFusion k A h).rigid
+  exact (isLagrangianAlgebra_iff_local_dimension_one k A h nd).trans
+    (fusionGlobalFPDim_eq_one_iff_rank_one k)
+
+/-- The equivalence to vector spaces is a faithful exact linear braided
+functor, with no equality of hom and field universes required. -/
 theorem isLagrangianAlgebra_iff_local_isBraidedEquivalent :
     letI := LocalModules.braidedFusion k A h
     IsLagrangianAlgebra k A ↔ IsBraidedEquivalent k (LocalModules A) (FGModuleCat.{v} k) := by
   let := LocalModules.braidedFusion k A h
-  refine (isLagrangianAlgebra_iff_local_vec k A h nd).trans ?_
-  rw [isBraidedEquivalent_iff]
-  constructor
-  · rintro ⟨e, lin, ⟨br⟩⟩
-    exact ⟨e, br, Functor.additive_of_preserves_binary_products _, lin⟩
-  · rintro ⟨e, br, _, lin⟩
-    exact ⟨e, lin, ⟨br⟩⟩
+  let := (LocalModules.braidedFusion k A h).rigid
+  exact (isLagrangianAlgebra_iff_local_rank_one k A h nd).trans
+    (braided_equivalent_vec_iff_rank_one k).symm
 
 namespace LocalModules
 

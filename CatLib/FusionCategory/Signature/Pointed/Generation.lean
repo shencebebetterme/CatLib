@@ -37,12 +37,8 @@ theorem phase_smul (a : ℕ) (x : unitary) : phase (a • x) = phase x ^ a := by
 
 theorem match_square (hp : p.Prime) (h : Presents x.val ((p^m)^2))
     (g : Presents y.val ((p^n)^2)) (e : phase x = phase y) : x = y := by
-  have a : Presents (x + -y).val ((p^(m+n))^2) := by rw [pow_add,mul_pow]; exact h.add g.neg
-  apply sub_eq_zero.mp
-  rw [sub_eq_add_neg]
-  apply a.primary hp
-  rw [phase_add,e,← phase_add,add_neg_cancel,phase,map_zero]
-  rfl
+  rw [← pow_mul] at h g
+  exact (h.pow_eq_iff hp g).mpr ⟨⟨m+n,by omega⟩,e⟩
 
 /-- Even powers of the Ising class account for pointed square orders
 supported at two. -/

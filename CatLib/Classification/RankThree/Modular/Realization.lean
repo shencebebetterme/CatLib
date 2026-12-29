@@ -79,7 +79,7 @@ In the even case the seventh root is recovered by taking the fourth
 power of the spin-one diagonal. -/
 theorem jointRealizable_rankThree_iff [Fintype I] (hc : Fintype.card I = 3) :
     JointRealizable u S T ↔
-      PointedEntries u S T ∨ (∃ e : Fin 3 ≃ I, e 0 = u ∧ IsingEntries e S T) ∨
+      PointedRows u S T ∨ (∃ e : Fin 3 ≃ I, e 0 = u ∧ IsingEntries e S T) ∨
       ∃ e : Fin 3 ≃ I, e 0 = u ∧ EvenEntries 5 e S T (T (e 1) ^ 4) := by
   classical
   constructor
@@ -94,7 +94,7 @@ theorem jointRealizable_rankThree_iff [Fintype I] (hc : Fintype.card I = 3) :
       rw [← hs, hu, sMatrix_vacuum_over]
     have actual : JointRealizable u S T := ⟨C,c,b,r,f,hm,hu,hs,ht⟩
     rcases h.rankThree_vacuum card with hp | ⟨p,hp,ha,hx⟩ | hN
-    · exact .inl (pointed_entries_of_dimensions r f hu hs actual hp)
+    · exact .inl (pointed_rows_of_dimensions r f hu hs actual hp)
     · let e := p.trans f.symm
       have eu : e 0 = u := f.symm_apply_eq.mpr (hp.trans hu.symm)
       have h₁ : S (e 0) (e 1) = 1 := by
@@ -105,7 +105,7 @@ theorem jointRealizable_rankThree_iff [Fintype I] (hc : Fintype.card I = 3) :
     · exact .inr (.inr (even_entries_of_relabels (k := 5) r f hu hs ht
         (by decide) (by decide) hN))
   · rintro (p | ⟨e,rfl,h⟩ | ⟨e,rfl,h⟩)
-    · exact (jointRealizable_pointed_iff.mpr p).1
+    · exact (jointRealizable_pointed_iff_rows.mpr p).1
     · exact h.realizes
     · exact (h.realizes (by decide)).1
 

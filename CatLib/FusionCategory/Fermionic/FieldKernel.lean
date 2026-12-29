@@ -149,7 +149,7 @@ theorem kernel_generated_by_ising {C : Type*} [Category* C] [BraidedFusionCatego
   obtain ⟨K,b,c,d,⟨e⟩⟩ := BraidedBaseChange.exists_small_field k
   let := (BraidedBaseChange.scalarMap e).toAlgebra
   let f (U : Witt.Model k) : Witt.SmallForm K U := (Witt.SmallForm.exists_form e rfl U).some
-  obtain ⟨D,cat,fus,⟨i⟩⟩ := BraidedBaseChange.exists_model k C
+  obtain ⟨D,cat,fus,⟨i⟩⟩ := BraidedFusionCategory.exists_standard_model k C
   obtain ⟨B,cat',fus',a,h⟩ := BraidedBaseChange.exists_descent e D
   have p := a.common
   have db := p.globalFPDim.trans ((fusionGlobalFPDim_equivalence k i.equiv).trans dim)

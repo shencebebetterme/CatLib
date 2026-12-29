@@ -7,8 +7,6 @@ module
 
 public import CatLib.FusionCategory.Finiteness.BraidedComparison
 public import CatLib.FusionCategory.Finiteness.CountableForm
-public import CatLib.FusionCategory.Finiteness.PointedRank
-public import CatLib.FusionCategory.Resize
 
 /-!
 # Models of braided change of scalars
@@ -28,7 +26,6 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxHeartbeats 1200000
-universe u
 variable {K L M B C D : Type*} [Field K] [Field L] [Field M]
     [Category* B] [Category* C] [Category* D]
     [BraidedFusionCategory K B] [BraidedFusionCategory L C] [BraidedFusionCategory M D]
@@ -75,19 +72,6 @@ theorem reindex (e : K ≃+* L) (C : Type*) [Category* C] [BraidedFusionCategory
     intro X Y r f
     change r • f = e (e.symm r) • f
     rw [e.apply_symm_apply]
-
-/-- Resize a braided fusion category to the universes of the field. -/
-theorem exists_model (k : Type u) [Field k] (C : Type*) [Category* C] [BraidedFusionCategory k C] :
-    ∃ (D : Type (u+1)) (_ : Category.{u} D) (_ : BraidedFusionCategory k D),
-      Nonempty (LinearBraidedEquivalence k D C) := by
-  obtain ⟨D,cat,fus,e,lin,⟨mon⟩⟩ := FusionCategory.exists_standard_model k C
-  let := e.inverseMonoidal
-  obtain ⟨b,⟨br⟩⟩ := exists_braidingChoice e.inverse
-  let := BraidedFusionCategory.ofExisting k D
-  let := Functor.additive_of_preserves_binary_products e.inverse
-  exact ⟨D,cat,inferInstance,⟨{
-    equiv := e.symm, braided := br, additive := inferInstanceAs e.inverse.Additive,
-    linear := Equivalence.inverseLinear (R := k) e }⟩⟩
 
 variable [IsAlgClosed K] [IsAlgClosed L] (a : BraidedBaseChange K L B C)
 

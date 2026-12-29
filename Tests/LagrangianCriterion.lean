@@ -19,7 +19,7 @@ open CatLib CategoryTheory MonoidalCategory Limits CatLib.TensorCategory
 attribute [local instance] Abelian.hasFiniteBiproducts
 
 universe v u
-variable (k : Type v) [Field k] [IsAlgClosed k] [CharZero k] {C : Type u} [Category.{v} C]
+variable (k : Type v) [Field k] [IsAlgClosed k] [CharZero k] {C : Type u} [Category* C]
     [FusionCategory k C] [BraidedCategory C] (A : C) [MonObj A]
     (h : IsConnectedEtaleAlgebraObject k A) (nd : IsMugerNondegenerate C)
 
@@ -62,6 +62,7 @@ example (i : SimpleClass (LocalModules A)) :
 
 #print axioms TensorCategory.globalDim_eq_of_rightRigid
 #print axioms isSumOfTensorUnits_iff_bicone
+#print axioms isLagrangianAlgebra_iff_local_rank_one
 #print axioms isLagrangianAlgebra_iff_local_isBraidedEquivalent
 #print axioms LocalModules.intrinsicIndex_iff_vec
 #print axioms LocalModules.vec_iff_unit_bicones

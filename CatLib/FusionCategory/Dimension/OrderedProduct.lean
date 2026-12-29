@@ -141,14 +141,24 @@ theorem productFPDim_mul_inf (S T : Sub) :
 /-- Gelaki, Definition 3.1. Every simple occurs in the ordered product. -/
 def Factors (S T : Sub) : Prop := ∀ i : I, S.productSupport T i
 
+omit [IsAlgClosed k] [Fintype I] in
+/-- A covering ordered product generates the ambient category. -/
+theorem Factors.sup_eq_top {S T : Sub} (h : S.Factors T) : S ⊔ T = ⊤ := by
+  refine top_unique (fun i _ => ?_)
+  obtain ⟨a,b,ha,hb,v⟩ := h i
+  exact (S ⊔ T).mul a b i ((show S ≤ S ⊔ T from le_sup_left) ha)
+    ((show T ≤ S ⊔ T from le_sup_right) hb) v.ne'
+
 /-- Gelaki, Definition 3.4. The common simple labels consist of the unit. -/
 def ExactFactorization (S T : Sub) : Prop :=
   S.Factors T ∧ ∀ i : I, S.mem i → T.mem i → i = u₀
 
+omit [IsAlgClosed k] in
 theorem productFPDim_le (S T : Sub) : S.productFPDim T ≤ fusionGlobalFPDim (C := C) k := by
   rw [fusionGlobalFPDim_numbering k (Equiv.refl I)]
   exact sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun _ _ _ => sq_nonneg _)
 
+omit [IsAlgClosed k] in
 theorem factors_iff_productFPDim (S T : Sub) :
     S.Factors T ↔ S.productFPDim T = fusionGlobalFPDim (C := C) k := by
   rw [fusionGlobalFPDim_numbering k (Equiv.refl I)]

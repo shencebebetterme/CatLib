@@ -8,7 +8,7 @@ module
 public import CatLib.Classification.RankTwo.FibonacciRule
 public import CatLib.FusionCategory.Fibonacci.Twist
 public import CatLib.FusionCategory.BraidedResize
-public import CatLib.Modular.PositiveTwist
+public import CatLib.Modular.TwistTransport
 public import CatLib.Modular.ReverseRibbonData
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
 
@@ -53,12 +53,8 @@ theorem ribbon_iff_braided :
 theorem twist_eq (h : TensorCategory.IsBraidedEquivalent ℂ C D) :
     twistScalar ℂ r (N.label 1) = twistScalar ℂ s (M.label 1) := by
   obtain ⟨E,b,a,l⟩ := (TensorCategory.isBraidedEquivalent_iff ℂ C D).mp h
-  let := BraidedFusionCategory.ofExisting ℂ D
   rw [N.generator_map M E]
-  symm
-  apply twistScalar_of_iso s _ (SimpleClass.mapRepIso E.functor _)
-  rw [← N.preserves r s E.functor, ← twistScalar_smul_id ℂ r, Functor.map_smul]
-  exact congrArg (twistScalar ℂ r (N.label 1) • ·) (E.functor.map_id (N.label 1).rep)
+  exact (twistScalar_map_equivalence r s E (N.preserves r s E.functor) (N.label 1)).symm
 
 end Transport
 end Numbering

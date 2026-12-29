@@ -6,6 +6,7 @@ Created: 2026-12-30 00:29:52 +08:00
 module
 
 public import CatLib.FusionRing.FusionSupport
+public import CatLib.GroupTheory.LabeledUnits
 public import CatLib.FusionRing.BasedRingPowers
 
 /-! # Invertible labels of a based ring
@@ -101,30 +102,13 @@ theorem basis_product (i j : I) :
 
 /-- The group structure on the original set of simple labels, with
 inverse given by the existing based-ring duality. -/
-@[instance_reducible] def labelGroup : Group I where
-  one := u
-  mul := hp.product
-  inv := B.dual
-  one_mul i := B.basis.injective <| by
-    change B.basis (hp.product u i) = _
-    rw [hp.basis_product, hu, one_mul]
-  mul_one i := B.basis.injective <| by
-    change B.basis (hp.product i u) = _
-    rw [hp.basis_product, hu, mul_one]
-  mul_assoc i j k := B.basis.injective <| by
-    change B.basis (hp.product (hp.product i j) k) = B.basis (hp.product i (hp.product j k))
-    simp only [hp.basis_product, mul_assoc]
-  inv_mul_cancel i := B.basis.injective <| by
-    change B.basis (hp.product (B.dual i) i) = B.basis u
-    rw [hp.basis_product, hp i, hu]
+@[instance_reducible] def labelGroup : Group I :=
+  groupOfLabeledUnits B.basis B.basis.injective u hp.product B.dual hu hp.basis_product hp
 
 /-- For a commutative fusion ring the recovered group is abelian. -/
 @[instance_reducible] def labelCommGroup {R : Type*} [CommRing R]
-    {B : BasedRingData I R} (hp : B.IsPointed) (hu : B.basis u = 1) : CommGroup I where
-  toGroup := hp.labelGroup hu
-  mul_comm i j := B.basis.injective <| by
-    change B.basis (hp.product i j) = B.basis (hp.product j i)
-    rw [hp.basis_product, hp.basis_product, mul_comm]
+    {B : BasedRingData I R} (hp : B.IsPointed) (hu : B.basis u = 1) : CommGroup I :=
+  commGroupOfLabeledUnits B.basis B.basis.injective u hp.product B.dual hu hp.basis_product hp
 
 end IsPointed
 

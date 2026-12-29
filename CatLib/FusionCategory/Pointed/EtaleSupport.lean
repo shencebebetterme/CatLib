@@ -98,20 +98,6 @@ theorem invertibleSupport_mono (hb : IsConnectedEtaleAlgebraObject k B)
   exact (hb.mem_invertibleSupport x).mpr
     ⟨j ≫ f, fun z => hj ((cancel_mono f).mp (z.trans Limits.zero_comp.symm))⟩
 
-include ha in
-/-- The self-braiding on every invertible summand is the identity, without
-a choice of ribbon structure or a positivity hypothesis. -/
-theorem self_of_invertible_summand {X : C} (inv : IsTensorInvertible X)
-    {j : X ⟶ A} (hj : j ≠ 0) :
-    (β_ X X).hom = 𝟙 _ := by
-  let := ha.1.1
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
-  let : Simple (X ⊗ X) := (inv.tensor inv).simple
-  let := mono_of_nonzero_from_simple (ha.mul_ne_zero_of_invertible_summand inv hj hj)
-  apply (cancel_mono ((j ⊗ₘ j) ≫ μ[A])).mp
-  rw [Category.id_comp, ← Category.assoc, ← braiding_naturality, Category.assoc,
-    IsCommMonObj.mul_comm]
-
 end Fusion
 
 section Pointed

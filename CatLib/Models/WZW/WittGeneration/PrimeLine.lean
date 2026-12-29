@@ -68,7 +68,7 @@ private theorem levelOne_phase (n : ℕ) [NeZero n] {x : Signature.unitary}
   let := SimpleClass.fintype ℂ (W t 1)
   exact (quantum_phase t 1 h).trans (congrArg Signature.phase (levelOne_gauss n))
 
-private theorem line_phase (p : Nat.Primes) [NeZero p.val] :
+theorem line_phase (p : Nat.Primes) [NeZero p.val] :
     phase (primeLine p) = Signature.phase (∑ i : ZMod p.val, scalarA p.val i.val) := by
   let : NeZero (p.val-1) := ⟨Nat.sub_ne_zero_of_lt p.property.one_lt⟩
   have e := levelOne_phase (p.val-1) (x := primeLine p) rfl
@@ -95,20 +95,28 @@ private theorem phase_sq (p : Nat.Primes) [NeZero p.val] {a : ℂ}
     ← Complex.ofReal_pow,Complex.sq_norm,← Complex.mul_conj]
   linear_combination z * e
 
+/-- Express the level-one twist by the quadratic form on its generating line. -/
+theorem scalarA_quadratic {n : ℕ} [NeZero n] (j : ℕ) :
+    scalarA n j = Complex.exp (Real.pi * Complex.I * (n-1) * (j:ℂ)^2 / n) := by
+  rw [scalarA,Complex.exp_eq_exp_iff_exists_int]
+  obtain ⟨k,hk⟩ := Int.even_mul_pred_self j
+  refine ⟨-k,?_⟩
+  have hp : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne n)
+  have hi : (j : ℂ) * (j-1) = k + k := by exact_mod_cast hk
+  rw [Int.cast_neg]
+  field_simp
+  linear_combination (-n : ℂ)*hi
+
 private theorem scalarA_odd {p : ℕ} [NeZero p] (h : Odd p) (i : ZMod p) :
     scalarA p i.val = ZMod.stdAddChar ((↑(p/2 : ℕ) : ZMod p) * i^2) := by
   have e : (↑(p/2 : ℕ) : ZMod p) * i^2 = ((↑(p/2 : ℕ) * (i.val : ℤ)^2 : ℤ) : ZMod p) := by
     simp only [Int.cast_mul,Int.cast_natCast,Int.cast_pow,ZMod.natCast_zmod_val]
-  rw [scalarA,e,ZMod.stdAddChar_coe,Complex.exp_eq_exp_iff_exists_int]
-  obtain ⟨k,hk⟩ := Int.even_mul_pred_self i.val
-  refine ⟨-k,?_⟩
-  have hp : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne p)
   have ht : (↑(p/2 : ℕ) : ℂ) * 2 + 1 = p := by
     exact_mod_cast (show p/2*2+1 = p by have := Nat.odd_iff.mp h; omega)
-  have hi : (i.val : ℂ) * (i.val-1) = k + k := by exact_mod_cast hk
-  simp only [Int.cast_mul,Int.cast_pow,Int.cast_natCast,Int.cast_neg]
-  field_simp
-  linear_combination (-p : ℂ)*hi - (i.val:ℂ)^2*ht
+  rw [scalarA_quadratic,e,ZMod.stdAddChar_coe]
+  simp only [Int.cast_mul,Int.cast_pow,Int.cast_natCast,← ht]
+  congr 1
+  ring
 
 /-- The squared phase is determined by the parity of the half-prime. -/
 theorem primeLine_phase_sq (p : Nat.Primes) (ne : p.val ≠ 2) :

@@ -56,10 +56,8 @@ theorem primary_characterization (p : Nat.Primes) (h : Presents x.val (p.val^n))
   · rintro rfl
     exact ⟨(atom p).order,(atom p).trivial_signature⟩
   rintro ⟨o,s⟩
-  obtain ⟨d,e⟩ := h.signature.mp s
-  obtain ⟨j,_,rfl⟩ := (Nat.dvd_prime_pow p.property).mp
-    (show d ∣ p.val^n by rw [e,sq]; exact dvd_mul_right _ _)
-  rw [e] at h
+  obtain ⟨j,e⟩ := (h.even_iff p.property).mpr s
+  rw [e,pow_add,← sq] at h
   have c : phase x ^ 2 = 1 := by
     have a := addOrderOf_nsmul_eq_zero x
     rw [o,two_smul] at a
