@@ -6,6 +6,8 @@ Created: 2026-12-30 00:58:48 +08:00
 module
 
 public import CatLib.Classification.RankFive.Modular.AdjointGraph
+public import CatLib.Classification.RankFive.Modular.AdjointMultiplicity
+public import CatLib.Classification.RankFive.Modular.AdjointOperator
 public import CatLib.Classification.RankFive.Modular.AdjointRigidity
 public import CatLib.FusionCategory.Braid.Tower.ThirdPower
 public import CatLib.TensorCategory.BraidedAutoequivalence
@@ -68,15 +70,9 @@ theorem spans : (skein h r).Spans := by
   exact fun n i _ _ _ => .inr (paths h r n i)
 
 theorem cube_unit : UnitLine r ((X ⊗ X) ⊗ X) := by
-  let := Fintype.ofEquiv (Fin 5) e
   refine ⟨?_,isolated h r⟩
-  rw [← unit h]
-  change Module.finrank ℂ ((e 0).rep ⟶ (tensorRight X).obj (X ⊗ X)) = 1
-  rw [hom_finrank_map_eq_sum_simples,← e.sum_comp]
-  change ∑ i : Fin 5, fusionMultiplicity ℂ X X (e i).rep *
-    fusionMultiplicity ℂ (e i).rep X (e 0).rep = 1
-  simp_rw [multiplicity h]
-  decide
+  exact (Linear.homCongr ℂ (fusionUnitClassRepIso ℂ) (Iso.refl _)).finrank_eq.trans
+    (cube_unit_rank h)
 
 private theorem exists_skein {w : ℂ} (nw : w ≠ 0) (eq : q = w) :
     ∃ a : Skein (parameters w) X (shapeOf w nw), a.Spans ∧ UnitLine a.ribbon ((X ⊗ X) ⊗ X) := by
@@ -87,10 +83,11 @@ private theorem exists_skein {w : ℂ} (nw : w ≠ 0) (eq : q = w) :
 theorem compare_small {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
     {f : Fin 5 ≃ SimpleClass D} (k : categoryTable ℂ f = rule) (s : RibbonStructure D)
     (same : q = twistScalar ℂ s (f 3)) :
-    Nonempty (LinearBraidedEquivalence ℂ C D) := by
+    ∃ F : LinearBraidedEquivalence ℂ C D, ∀ i,
+      SimpleClass.equivOfEquivalence F.equiv (e i) = f i := by
   obtain ⟨b,hb,line⟩ := exists_skein k s ((primitive h r).ne_zero (by decide)) same.symm
-  obtain ⟨F,lin,⟨br⟩⟩ := recognition_cube (spans h r) hb (cube_unit h r) line (covers h) (covers k)
+  obtain ⟨F,lin,⟨br⟩,⟨six⟩⟩ := recognition_cube (spans h r) hb (cube_unit h r) line (covers h) (covers k)
   let : F.functor.Additive := Functor.additive_of_preserves_binary_products _
-  exact ⟨{ equiv := F }⟩
+  exact ⟨{ equiv := F },labels_of_sixth h k F lin ⟨br.toMonoidal⟩ six⟩
 
 end CatLib.AdjointThreeFour

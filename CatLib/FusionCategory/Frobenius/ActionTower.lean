@@ -34,6 +34,16 @@ def level (X : C) : ℕ → C
   | 0 => 𝟙_ C
   | n+1 => X ⊗ level X n
 
+/-- A factor may be adjoined at either end of a tensor power. -/
+def level_snoc (X : C) : ∀ n, level X n ⊗ X ≅ level X (n + 1)
+  | 0 => (λ_ X) ≪≫ (ρ_ X).symm
+  | n+1 => (α_ X (level X n) X) ≪≫ whiskerLeftIso X (level_snoc X n)
+
+/-- Compare right translations and left actions in every monoidal category. -/
+def towerLevel (X : C) : ∀ n, tower X n ≅ level X n
+  | 0 => Iso.refl _
+  | n+1 => whiskerRightIso (towerLevel X n) X ≪≫ level_snoc X n
+
 def power (P : ActionLink E X) : ∀ n, ActionLink E (level X n)
   | 0 => unit E
   | n+1 => P.mul (power P n)

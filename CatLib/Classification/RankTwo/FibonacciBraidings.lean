@@ -7,7 +7,7 @@ module
 
 public import CatLib.Classification.RankTwo.FibonacciModels
 public import CatLib.FusionCategory.Finiteness.PointedRank
-import CatLib.TensorCategory.Center.Averaging.InductionCoend.Properties
+import CatLib.FusionCategory.Braid.GeneratorComparison
 
 /-! # The two actual braidings on a fixed Fibonacci tensor category
 
@@ -42,39 +42,17 @@ theorem Split.hom_ext {A X : C} (S : Split A) {f g : A ⊗ A ⟶ X}
 namespace Numbering
 variable (N : Numbering C)
 
-private theorem on_simples (b c : BraidedCategory C)
-    (h : (@BraidedCategory.braiding C _ _ b (N.label 1).rep (N.label 1).rep).hom =
-      (@BraidedCategory.braiding C _ _ c (N.label 1).rep (N.label 1).rep).hom)
-    (i j : SimpleClass C) :
-    (@BraidedCategory.braiding C _ _ b i.rep j.rep).hom = (@BraidedCategory.braiding C _ _ c i.rep j.rep).hom := by
-  by_cases hi : i = fusionUnitClass ℂ
-  · subst i
-    let u := (fusionUnitClassRepIso (C := C) ℂ).symm.hom
-    apply (cancel_epi (u ▷ j.rep)).mp
-    rw [@braiding_naturality_left C _ _ b, @braiding_naturality_left C _ _ c,
-      @braiding_tensorUnit_left C _ _ b, @braiding_tensorUnit_left C _ _ c]
-  by_cases hj : j = fusionUnitClass ℂ
-  · subst j
-    let u := (fusionUnitClassRepIso (C := C) ℂ).symm.hom
-    apply (cancel_epi (i.rep ◁ u)).mp
-    rw [@braiding_naturality_right C _ _ b, @braiding_naturality_right C _ _ c,
-      @braiding_tensorUnit_right C _ _ b, @braiding_tensorUnit_right C _ _ c]
-  rw [← N.generator_eq hi, ← N.generator_eq hj]
-  exact h
-
 /-- The self-crossing of the generator determines the entire braiding. -/
 theorem braiding_ext (b c : BraidedCategory C)
     (h : (@BraidedCategory.braiding C _ _ b (N.label 1).rep (N.label 1).rep).hom =
       (@BraidedCategory.braiding C _ _ c (N.label 1).rep (N.label 1).rep).hom) : b = c := by
-  apply braiding_ext_simples ℂ b c
+  refine braiding_ext_of_levels (k := ℂ) (X := (N.label 1).rep) ?_ b c h
   intro i
-  apply CenterInduction.halfBraiding_ext
-  intro Y
-  change (@BraidedCategory.braiding C _ _ b i.rep Y).hom = (@BraidedCategory.braiding C _ _ c i.rep Y).hom
-  apply Semisimple.map_ext_simple (tensorLeft i.rep) (IsMultifusionCategory.semisimple (k := ℂ) Y)
-  intro j f
-  exact (@braiding_naturality_right C _ _ b _ _ _ f).trans
-    (by rw [N.on_simples b c h]; exact (@braiding_naturality_right C _ _ c _ _ _ f).symm)
+  by_cases u : i = fusionUnitClass ℂ
+  · subst i
+    exact ⟨0,⟨(fusionUnitClassRepIso (C := C) ℂ).retract⟩⟩
+  rw [← N.generator_eq u]
+  exact ⟨1,⟨(ρ_ (N.label 1).rep).symm.retract⟩⟩
 
 include N
 

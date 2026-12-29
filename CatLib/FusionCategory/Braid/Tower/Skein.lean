@@ -6,7 +6,7 @@ Created: 2026-12-22 21:40:10 +08:00
 module
 
 public import CatLib.FusionCategory.Braid.Tower.Fullness
-public import CatLib.FusionCategory.Symmetric.PowerTrace
+public import CatLib.FusionCategory.Braid.Tower.Markov
 public import CatLib.Modular.SelfCrossing
 
 /-! # Quadratic crossings and cubic crossings with a tensor unit channel -/
@@ -18,7 +18,7 @@ open CategoryTheory Category MonoidalCategory Limits FusionCenter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 950000
-variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
+variable {C : Type*} [Category.{0} C] [FusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
@@ -28,10 +28,6 @@ structure Parameters where
   twist : ℂ
   linear : ℂ
   vacuum : ℂ
-
-/-- The last two adjacent strands, with an arbitrary spectator on the left. -/
-def last (Y : C) (f : X ⊗ X ⟶ X ⊗ X) : (Y ⊗ X) ⊗ X ⟶ (Y ⊗ X) ⊗ X :=
-  (α_ Y X X).hom ≫ Y ◁ f ≫ (α_ Y X X).inv
 
 def projector (u : Retract (𝟙_ C) (X ⊗ X)) := u.r ≫ u.i
 
@@ -64,6 +60,25 @@ def Shape.cut (X : C) : (σ : Shape) → σ.Channel X → (X ⊗ X ⟶ X ⊗ X)
 
 /-- The skein parameters use the idempotent projection on the unit,
 so that the choice of cup and cap normalization drops out. -/
+structure LocalRule (p : Parameters) (X : C) [Simple X] (σ : Shape := .cubic) where
+  pivot : PivotalStructure C
+  operator : X ⊗ X ⟶ X ⊗ X
+  unit : σ.Channel X
+  dim : pivotalScalarTrace ℂ pivot X (𝟙 X) = p.dim
+  nonzero : p.dim ≠ 0
+  twist : pivotalScalarTrace ℂ pivot (X ⊗ X) operator = p.twist * p.dim
+  square : operator ≫ operator =
+    σ.constant • 𝟙 (X ⊗ X) + p.linear • operator + p.vacuum • σ.cut X unit
+  eigen : p.twist • (σ.cut X unit ≫ operator) = σ.cut X unit
+  active : p.vacuum ≠ 0
+  yangBaxter : last X operator ≫ operator ▷ X ≫ last X operator =
+    operator ▷ X ≫ last X operator ≫ operator ▷ X
+
+section Braided
+variable [BraidedCategory C]
+
+/-- A generator with specified ribbon trace and local polynomial.
+Its self-braiding realizes a local rule on the underlying fusion category. -/
 structure Skein (p : Parameters) (X : C) [Simple X] (σ : Shape := .cubic) where
   ribbon : RibbonStructure C
   unit : σ.Channel X
@@ -75,45 +90,60 @@ structure Skein (p : Parameters) (X : C) [Simple X] (σ : Shape := .cubic) where
   eigen : p.twist • (σ.cut X unit ≫ (β_ X X).hom) = σ.cut X unit
   active : p.vacuum ≠ 0
 
-namespace Skein
-variable {p : Parameters} {σ : Shape} [Simple X] (s : Skein p X σ)
-local notation "tr" => ribbonTrace ℂ s.ribbon
+variable {p : Parameters} {σ : Shape} [Simple X]
+
+def Skein.system (s : Skein p X σ) : LocalRule p X σ where
+  pivot := s.ribbon.toBraidingTwist.toPivotal
+  operator := (β_ X X).hom
+  unit := s.unit
+  dim := s.dim
+  nonzero := s.nonzero
+  twist := s.twist
+  square := s.square
+  eigen := s.eigen
+  active := s.active
+  yangBaxter := by
+    have h := congrArg (fun f => (α_ X X X).hom ≫ f ≫ (α_ X X X).inv)
+      (yang_baxter X X X).symm
+    simpa only [last,assoc,Iso.hom_inv_id_assoc,Iso.hom_inv_id,comp_id] using h
+
+abbrev Skein.g (X Y : C) := (lastCrossing X Y).hom
+end Braided
+
+theorem trace_unit (p : PivotalStructure C) : pivotalScalarTrace ℂ p (𝟙_ C) (𝟙 _) = 1 :=
+  (pivotalScalarTrace_id ℂ p _).trans (pivotalDimension_unit p)
+
+namespace LocalRule
+variable {p : Parameters} {σ : Shape} [Simple X] (s : LocalRule p X σ)
+local notation "tr" => pivotalScalarTrace ℂ s.pivot
 local notation "E" => σ.cut X s.unit
 
-abbrev g (X Y : C) := (lastCrossing X Y).hom
+def g (Y : C) := last Y s.operator
 def e (Y : C) := last Y (σ.cut X s.unit)
 
 theorem cyclic (f : Y ⟶ Z) (h : Z ⟶ Y) : tr Y (f ≫ h) = tr Z (h ≫ f) :=
-  congrArg (TensorCategory.unitEndEquiv C ℂ).symm (s.ribbon.trace_cyclic f h)
+  pivotalScalarTrace_cyclic ℂ s.pivot f h
 
 theorem free (f : Y ⟶ Y) : tr (Y ⊗ X) (f ▷ X) = p.dim * tr Y f := by
-  rw [ribbonTrace_partialRight_over,pivotalPartialRight_free ℂ,map_smul,smul_eq_mul,
-    ← ribbonTrace_id_eq_pivotalDimension,s.dim]
+  rw [trace_partial,pivotalPartialRight_free ℂ,map_smul,smul_eq_mul,
+    ← pivotalScalarTrace_id,s.dim]
 
 theorem trace_projector : tr (X ⊗ X) E = σ.weight := by
   cases σ with
   | hecke => exact map_zero _
-  | cubic => rw [Shape.cut,projector,s.cyclic,s.unit.retract,ribbonTrace_tensorUnit]; rfl
+  | cubic => rw [Shape.cut,projector,s.cyclic,s.unit.retract,trace_unit]; rfl
 
-private theorem markov {f : X ⊗ X ⟶ X ⊗ X} {c : ℂ} (v : tr (X ⊗ X) f = c * p.dim)
-    (a : Y ⊗ X ⟶ Y ⊗ X) :
-    tr ((Y ⊗ X) ⊗ X) (last Y f ≫ a ▷ X) = c * tr (Y ⊗ X) a := by
-  let P := s.ribbon.toBraidingTwist.toPivotal
-  obtain ⟨b,h⟩ := (split_of_isAlgClosed C ℂ X).surjective (End.of (pivotalPartialRight P f))
-  have eq : pivotalPartialRight P f = b • 𝟙 X := by
-    simpa [Algebra.algebraMap_eq_smul_one] using (congrArg End.asHom h).symm
-  rw [ribbonTrace_partialRight_over,eq,map_smul,smul_eq_mul,s.dim] at v
-  obtain rfl := mul_right_cancel₀ s.nonzero v
-  rw [ribbonTrace_partialRight_over,pivotalPartialRight_post,last,pivotalPartialRight_whiskerLeft,
-    eq,whiskerLeft_smul,whiskerLeft_id,Linear.smul_comp,id_comp,map_smul,smul_eq_mul]
+theorem strand_dimension : pivotalDimension ℂ s.pivot X = p.dim :=
+  (pivotalScalarTrace_id ℂ s.pivot X).symm.trans s.dim
 
 theorem crossing (a : Y ⊗ X ⟶ Y ⊗ X) :
-    tr ((Y ⊗ X) ⊗ X) (g X Y ≫ a ▷ X) = p.twist * tr (Y ⊗ X) a :=
-  s.markov s.twist a
+    tr ((Y ⊗ X) ⊗ X) (s.g Y ≫ a ▷ X) = p.twist * tr (Y ⊗ X) a :=
+  markov ℂ s.pivot (f:=s.operator) (by rw [s.strand_dimension,s.twist]) a
 
 theorem vacuum (a : Y ⊗ X ⟶ Y ⊗ X) :
     tr ((Y ⊗ X) ⊗ X) (s.e Y ≫ a ▷ X) = σ.weight * p.dim⁻¹ * tr (Y ⊗ X) a :=
-  s.markov (f:=E) (by rw [s.trace_projector,mul_assoc,inv_mul_cancel₀ s.nonzero,mul_one]) a
+  markov ℂ s.pivot (f:=E) (by
+    rw [s.strand_dimension,s.trace_projector,mul_assoc,inv_mul_cancel₀ s.nonzero,mul_one]) a
 
 theorem trace_e (Y : C) : tr ((Y ⊗ X) ⊗ X) (s.e Y) = σ.weight * tr Y (𝟙 Y) := by
   have h := s.vacuum (𝟙 (Y ⊗ X))
@@ -122,7 +152,7 @@ theorem trace_e (Y : C) : tr ((Y ⊗ X) ⊗ X) (s.e Y) = σ.weight * tr Y (𝟙 
 
 /-- Sandwiching an endomorphism between the two projections in degree three
 leaves only a scalar, computed by closing the last strand. -/
-theorem sandwich : s.e X ≫ (β_ X X).hom ▷ X ≫ s.e X = (p.twist / p.dim) • s.e X := by
+theorem sandwich : s.e X ≫ s.operator ▷ X ≫ s.e X = (p.twist / p.dim) • s.e X := by
   cases σ
   case hecke => simp [e,last,Shape.cut]
   let U := (X ⊗ X) ⊗ X
@@ -134,14 +164,14 @@ theorem sandwich : s.e X ≫ (β_ X X).hom ▷ X ≫ s.e X = (p.twist / p.dim) �
   have eq : s.e X = d.r ≫ d.i := by
     simp only [e,last,Shape.cut,projector,whiskerLeft_comp,d,assoc,Iso.hom_inv_id_assoc]
   obtain ⟨b,h⟩ := (split_of_isAlgClosed C ℂ X).surjective
-    (End.of (d.i ≫ (β_ X X).hom ▷ X ≫ d.r))
-  have scalar : d.i ≫ (β_ X X).hom ▷ X ≫ d.r = b • 𝟙 X := by
+    (End.of (d.i ≫ s.operator ▷ X ≫ d.r))
+  have scalar : d.i ≫ s.operator ▷ X ≫ d.r = b • 𝟙 X := by
     simpa [Algebra.algebraMap_eq_smul_one] using (congrArg End.asHom h).symm
-  have t := s.vacuum (β_ X X).hom
+  have t := s.vacuum s.operator
   rw [Shape.weight,one_mul,s.twist,eq,assoc,s.cyclic,assoc,scalar,map_smul,smul_eq_mul,s.dim,mul_left_comm,
     inv_mul_cancel₀ s.nonzero,mul_one] at t
   rw [eq,assoc,reassoc_of% scalar,Linear.smul_comp,id_comp,Linear.comp_smul,← t,
     mul_div_cancel_right₀ _ s.nonzero]
 
-end Skein
+end LocalRule
 end CatLib.BraidTower

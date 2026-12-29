@@ -51,11 +51,11 @@ theorem size_ne : size k p r ≠ 0 := by
 
 def retraction : (U) ⟶ r.val.rep := by
   let := fusion_of_dimension_ne_zero k _ n
-  exact ((IsMultifusionCategory.semisimple (k := k) (U)).simple_retraction (inclusion_ne k r)).choose
+  exact ((IsMultifusionCategory.semisimple (k := k) (U)).simple_map_retract (inclusion_ne k r)).choose
 
 theorem split : inclusion k r ≫ retraction k p n r = 𝟙 _ := by
   let := fusion_of_dimension_ne_zero k _ n
-  exact ((IsMultifusionCategory.semisimple (k := k) (U)).simple_retraction (inclusion_ne k r)).choose_spec
+  exact ((IsMultifusionCategory.semisimple (k := k) (U)).simple_map_retract (inclusion_ne k r)).choose_spec
 
 def block : End (U) := End.of (retraction k p n r ≫ inclusion k r)
 

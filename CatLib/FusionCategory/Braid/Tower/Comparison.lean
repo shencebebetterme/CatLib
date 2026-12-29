@@ -17,29 +17,34 @@ open CategoryTheory Category MonoidalCategory Limits FusionCenter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 950000
-variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
+variable {C : Type*} [Category.{0} C] [FusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
 variable {p : Parameters} {σ : Shape}
 
-variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
-    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X σ} {t : Skein p X' σ}
-open Skein
+variable {D : Type*} [Category.{0} D] [FusionCategory ℂ D]
+    {X' Y' Z' : D} [Simple X] [Simple X'] {s : LocalRule p X σ} {t : LocalRule p X' σ}
+open LocalRule
 open TensorLink
 variable {n : ℕ}
 
-def Skein.Spans (s : Skein p X σ) : Prop :=
+def LocalRule.Spans (s : LocalRule p X σ) : Prop :=
   ∀ R : ∀ n, (tower X n ⟶ tower X n) → Prop,
     (∀ n, Closed (R n)) →
     (∀ n f, R n f → R (n+1) (f ▷ X)) →
-    (∀ n, R (n+2) (g X (tower X n))) →
+    (∀ n, R (n+2) (s.g (tower X n))) →
     (∀ n, R (n+2) (s.e (tower X n))) →
     ∀ n f, R n f
 
+section Braided
+variable [BraidedCategory C]
+
+abbrev Skein.Spans (s : Skein p X σ) := s.system.Spans
+
 theorem Skein.contract_eq [ExactPairing X X] (s : Skein p X)
     (m : Module.finrank ℂ (𝟙_ C ⟶ X ⊗ X) = 1) (Y : C) :
-    ∃ c : ℂ, contract X Y = c • s.e Y := by
+    ∃ c : ℂ, contract X Y = c • s.system.e Y := by
   let : Simple (𝟙_ C) := FusionCategory.simpleUnit ℂ
   have ni : s.unit.i ≠ 0 := fun z => id_nonzero _ (by rw [← s.unit.retract,z,zero_comp])
   have nr : s.unit.r ≠ 0 := fun z => id_nonzero _ (by rw [← s.unit.retract,z,comp_zero])
@@ -51,25 +56,44 @@ theorem Skein.contract_eq [ExactPairing X X] (s : Skein p X)
   rw [← u,← v,Linear.smul_comp,Linear.comp_smul,smul_smul,last_smul]
   rfl
 
+end Braided
+
 namespace Both
 variable {f h : tower X n ⟶ tower X n} {f' h' : tower X' n ⟶ tower X' n}
 
-theorem symm (v : Both s t n f f') : Both t s n f' f := by
+/-- The simultaneous tower is the least family of linear relations
+closed under composition, strand addition, and the two local operators. -/
+theorem induction {R : ∀ n, Reln (tower X n) (tower X' n)}
+    (c : ∀ n, Joint (R n)) (u : ∀ n a a', R n a a' → R (n+1) (a ▷ X) (a' ▷ X'))
+    (g : ∀ n, R (n+2) (s.g (tower X n)) (t.g (tower X' n)))
+    (e : ∀ n, R (n+2) (s.e (tower X n)) (t.e (tower X' n)))
+    (v : Both s t n f f') : R n f f' := by
   induction n with
-  | zero => obtain ⟨c,e,d⟩ := v; exact ⟨c,d,e⟩
+  | zero =>
+    obtain ⟨z,rfl,rfl⟩ := v
+    exact (c _).smul z (c _).id
   | succ n ih =>
     cases n with
-    | zero => obtain ⟨c,e,d⟩ := v; exact ⟨c,d,e⟩
+    | zero =>
+      obtain ⟨z,rfl,rfl⟩ := v
+      exact (c _).smul z (c _).id
     | succ n =>
-      rw [Both] at v ⊢
+      rw [Both] at v
       induction v with
-      | up u => exact .up (ih u)
-      | over u w => exact .over (ih u) (ih w)
-      | cut u w => exact .cut (ih u) (ih w)
-      | add _ _ a b => exact .add a b
-      | smul c _ a => exact .smul c a
+      | up a => exact u _ _ _ (ih a)
+      | over a b => exact (c _).comp (u _ _ _ (ih a)) ((c _).comp (g n) (u _ _ _ (ih b)))
+      | cut a b => exact (c _).comp (u _ _ _ (ih a)) ((c _).comp (e n) (u _ _ _ (ih b)))
+      | add _ _ a b => exact (c _).add a b
+      | smul z _ a => exact (c _).smul z a
 
-theorem total (a : s.Spans) (t : Skein p X' σ) (n : ℕ) (f : tower X n ⟶ tower X n) :
+theorem symm (v : Both s t n f f') : Both t s n f' f := by
+  refine v.induction (R:=fun i a b => Both t s i b a) ?_
+    (fun _ _ _ a => Both.up a) (cross t s) (proj t s)
+  intro i
+  have q := joint t s i
+  exact ⟨q.id,fun a b => q.comp a b,fun a b => q.add a b,fun c _ _ a => q.smul c a⟩
+
+theorem total (a : s.Spans) (t : LocalRule p X' σ) (n : ℕ) (f : tower X n ⟶ tower X n) :
     ∃ f', Both s t n f f' := by
   refine a (fun i g => ∃ g', Both s t i g g') ?_ ?_ ?_ ?_ n f
   · intro i
@@ -81,7 +105,7 @@ theorem total (a : s.Spans) (t : Skein p X' σ) (n : ℕ) (f : tower X n ⟶ tow
   exact fun i => ⟨_,proj s t i⟩
 
 theorem unique (a : t.Spans) (v : Both s t n f f') (w : Both s t n f h') : f' = h' := by
-  apply (Frobenius.tracePairingEquiv ℂ t.ribbon.toBraidingTwist.toPivotal (tower X' n)).injective
+  apply (Frobenius.tracePairingEquiv ℂ t.pivot (tower X' n)).injective
   ext z
   obtain ⟨y,e⟩ := total a s n z
   exact (traces ((joint s t n).comp e.symm v)).symm.trans (traces ((joint s t n).comp e.symm w))

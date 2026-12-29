@@ -30,14 +30,15 @@ variable {C : Type*} [Category* C] [FusionCategory ℂ C]
 include h
 
 /-- The square of the object numbered one contains every simple. -/
-theorem unique_pivot : Subsingleton (PivotalStructure C) := by
-  apply subsingleton_pivotal_of_full_square ℂ (e 1)
-  intro i
+theorem full_square (i : SimpleClass C) : ∃ f : i.rep ⟶ (e 1).rep ⊗ (e 1).rep, f ≠ 0 := by
   obtain ⟨j,rfl⟩ := e.surjective i
   have pos : 0 < categoryTable ℂ e 1 1 j := by
     rw [h]
     exact (by decide : ∀ j, 0 < rule 1 1 j) j
   exact Module.finrank_pos_iff_exists_ne_zero.mp pos
+
+theorem unique_pivot : Subsingleton (PivotalStructure C) :=
+  subsingleton_pivotal_of_full_square ℂ (e 1) (full_square h)
 
 theorem unique_ribbon [BraidedCategory C] : Nonempty (Unique (RibbonStructure C)) := by
   let := unique_pivot h

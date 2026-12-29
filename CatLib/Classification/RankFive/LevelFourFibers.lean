@@ -10,6 +10,7 @@ public import CatLib.Classification.Modular.RuleClasses
 public import CatLib.FusionCategory.Grothendieck.ForgetRealization
 public import CatLib.FusionCategory.Dimension.PositiveRibbon
 public import CatLib.NumberTheory.ReciprocalPair
+public import CatLib.NumberTheory.PrimitiveRootPairs
 
 /-!
 # Forgetful fibers in the level-four classification
@@ -158,21 +159,8 @@ theorem forget_surjective : Function.Surjective ((F) : Quotient braidedRel → Q
       ((tensorInvariant_conjugate standard.toRealization σ).trans h)⟩
 
 theorem card_braided_fiber (x : Quotient tensorRel) :
-    Nat.card {y : Quotient braidedRel // (F) y = x} = 2 := by
-  classical
-  obtain ⟨y,rfl⟩ := forget_surjective x
-  let a := braided_classification.classesEquiv y
-  let b : {z : ℂ // IsPrimitiveRoot z 12} := ⟨a.val⁻¹,a.property.inv⟩
-  have ne : a ≠ b := by
-    intro h
-    have e : a.val = a.val⁻¹ := congrArg Subtype.val h
-    exact a.property.pow_ne_one_of_pos_of_lt (show (2 : ℕ) ≠ 0 by decide) (by decide)
-      (by rw [sq]; exact (congrArg (a.val * ·) e).trans (mul_inv_cancel₀
-        (a.property.ne_zero (by decide))))
-  let pair : Finset {z : ℂ // IsPrimitiveRoot z 12} := {a,b}
-  let e : {u : Quotient braidedRel // (F) u = (F) y} ≃ pair :=
-    braided_classification.classesEquiv.subtypeEquiv (fun u => by
-      rw [same_tensor,Finset.mem_insert,Finset.mem_singleton,Subtype.ext_iff,Subtype.ext_iff])
-  rw [Nat.card_congr e,Nat.card_eq_fintype_card,Fintype.card_coe,Finset.card_pair ne]
+    Nat.card {y : Quotient braidedRel // (F) y = x} = 2 :=
+  Complex.natCard_primitivePair_fiber (by decide : 2 < 12)
+    braided_classification.classesEquiv (F) forget_surjective same_tensor x
 
 end CatLib.SlTwo.LevelFour

@@ -8,10 +8,10 @@ module
 public import CatLib.Classification.InvariantEquivalence
 public import CatLib.Classification.Modular.PrimeModelClasses
 public import CatLib.Classification.Modular.RankClasses
-public import CatLib.Classification.RankFive.Modular.AdjointModels
+public import CatLib.Classification.RankFive.Modular.AdjointTensor
 public import CatLib.NumberTheory.PrimitiveRootPairs
 
-/-! # The six braided and ribbon classes of the adjoint A₂ rule
+/-! # The three tensor and six braided classes of the adjoint A₂ rule
 
 Taking quotients by equivalences of actual categories forgets the chosen
 numbering. The two orientations of each tensor form have reciprocal twists.
@@ -52,6 +52,50 @@ theorem braided_classification :
         (RibbonRealization.ribbonSetoid_iff P Q).symm)
   intro B
   exact ⟨⟨B,canonicalRibbon B⟩,rfl⟩
+
+abbrev TensorModel := Realization.{1,0,0} ℂ laws
+abbrev tensorRel : Setoid TensorModel := Realization.tensorSetoid ℂ _
+
+/-- The intrinsic dimension associated to an unordered pair of orientations. -/
+def pairDimension (z : ℂ) : ℂ := 7 * (1 + z + z⁻¹)^2
+
+theorem model_global (M : RibbonModel) :
+    globalDim ℂ M.C = pairDimension (ribbonInvariant M) := by
+  let := BraidedFusionCategory.ofExisting ℂ M.C
+  rw [global_dimension M.table_eq M.ribbon, dim M.table_eq M.ribbon]
+  rfl
+
+theorem pairDimension_eq_iff (x y : ℂ) (hx : IsPrimitiveRoot x 7)
+    (hy : IsPrimitiveRoot y 7) :
+    pairDimension x = pairDimension y ↔ x = y ∨ x = y⁻¹ := by
+  obtain ⟨P,rfl⟩ := (ribbon_classification.exists_iff _).mp hx
+  obtain ⟨Q,rfl⟩ := (ribbon_classification.exists_iff _).mp hy
+  let := BraidedFusionCategory.ofExisting ℂ P.C
+  let := BraidedFusionCategory.ofExisting ℂ Q.C
+  rw [← model_global P, ← model_global Q]
+  exact global_dimension_eq_iff P.table_eq Q.table_eq P.ribbon Q.ribbon
+
+theorem tensor_classification :
+    ClassifiedBy tensorRel (fun M => globalDim ℂ M.C)
+      (fun t => ∃ z : ℂ, IsPrimitiveRoot z 7 ∧ t = pairDimension z) where
+  exists_iff t := by
+    constructor
+    · rintro ⟨z,hz,rfl⟩
+      obtain ⟨M,rfl⟩ := (ribbon_classification.exists_iff _).mp hz
+      exact ⟨M.toBraidedRealization.toRealization,model_global M⟩
+    rintro ⟨M,rfl⟩
+    obtain ⟨p,hp⟩ := spherical M.table_eq
+    obtain ⟨q,nq,d⟩ := pivotal_parameter M.table_eq p hp
+    refine ⟨q,nq,?_⟩
+    rw [pivotal_global M.table_eq p hp,d]
+    rfl
+  equiv_iff P Q :=
+    (Realization.tensorSetoid_iff P Q).trans (tensor_iff P.table_eq Q.table_eq)
+
+theorem card_tensor : Nat.card (Quotient tensorRel) = 3 :=
+  (Nat.card_congr tensor_classification.classesEquiv).trans
+    ((Complex.natCard_primitivePairs (n := 7) (by decide) pairDimension
+      pairDimension_eq_iff).trans (by decide))
 
 theorem card_braided : Nat.card (Quotient braidedRel) = 6 :=
   (Nat.card_congr braided_classification.classesEquiv).trans

@@ -51,10 +51,10 @@ private theorem mix : ∀ (n : Fin 7) (i j k : Fin 5), j ∈ reach (bump n) →
   decide +kernel
 
 open scoped Classical
-variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
-    {e : Fin 5 ≃ SimpleClass C} (h : categoryTable ℂ e = rule) (r : RibbonStructure C)
+section
+variable {C : Type*} [Category.{0} C] [FusionCategory ℂ C]
+    {e : Fin 5 ≃ SimpleClass C} (h : categoryTable ℂ e = rule)
 local notation "X" => SimpleClass.rep (e 3)
-local notation "q" => twistScalar ℂ r (e 3)
 include h
 
 theorem edge (i j : Fin 5) : Edge X (e i) (e j) ↔ 0 < rule i 3 j := by
@@ -75,6 +75,14 @@ theorem covers : Covers (tower X 6) := by
   intro j
   obtain ⟨i,rfl⟩ := e.surjective j
   exact (occurs h _ _).mpr (Finset.mem_univ _)
+
+end
+
+variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
+    {e : Fin 5 ≃ SimpleClass C} (h : categoryTable ℂ e = rule) (r : RibbonStructure C)
+local notation "X" => SimpleClass.rep (e 3)
+local notation "q" => twistScalar ℂ r (e 3)
+include h
 
 private theorem excluded {z i j : Fin 5} (g : gap z i j) :
     Excluded r (e 3) (e z) (e i) (e j) := by

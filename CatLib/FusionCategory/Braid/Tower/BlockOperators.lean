@@ -21,10 +21,10 @@ open CategoryTheory Category MonoidalCategory FusionCenter BraidedCategory
 open MonoidalLinear MonoidalPreadditive
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 950000
-variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
-    {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
+variable {C : Type*} [Category.{0} C] [FusionCategory ℂ C]
+    {D : Type*} [Category.{0} D] [FusionCategory ℂ D]
     {X Z A B : C} {X' Z' A' B' : D} [Simple X] [Simple X']
-    {p : Parameters} {σ : Shape} {s : Skein p X σ} {t : Skein p X' σ}
+    {p : Parameters} {σ : Shape} {s : LocalRule p X σ} {t : LocalRule p X' σ}
 
 namespace Matched
 variable {P : Place X X' A A'} {f g : A ⟶ A} {f' g' : A' ⟶ A'}
@@ -99,17 +99,20 @@ theorem Matches.tensor {j : B ⟶ B} {j' : B' ⟶ B'}
   rw [← tensor_on,← tensor_on]
   exact (a.assoc_inv b P).comp ((b.right (h P)).comp ((l (a.act P)).comp (a.assoc_hom b P)))
 
+variable [BraidedCategory C] [BraidedCategory D]
+
 theorem Cross.on_block (h : a.Cross b) (P : Place X X' Z Z') :
     Matched s t ((a.join b).act P) ((b.join a).act P)
       (Z ◁ (β_ A B).hom) (Z' ◁ (β_ A' B').hom) := by
   have z := (a.assoc_inv b P).comp ((h P).comp (b.assoc_hom a P))
   simpa only [swap,assoc,Iso.inv_hom_id_assoc,Iso.inv_hom_id,comp_id] using z
 
-theorem Matches.twist (h : a.Matches (s.ribbon.θ.hom.app A) (t.ribbon.θ.hom.app A'))
-    (l : b.Matches (s.ribbon.θ.hom.app B) (t.ribbon.θ.hom.app B'))
+theorem Matches.twist {r : RibbonStructure C} {r' : RibbonStructure D}
+    (h : a.Matches (r.θ.hom.app A) (r'.θ.hom.app A'))
+    (l : b.Matches (r.θ.hom.app B) (r'.θ.hom.app B'))
     (u : a.Cross b) (v : b.Cross a) :
-    (a.join b).Matches (s.ribbon.θ.hom.app (A ⊗ B)) (t.ribbon.θ.hom.app (A' ⊗ B')) := by
-  rw [s.ribbon.tensor,t.ribbon.tensor]
+    (a.join b).Matches (r.θ.hom.app (A ⊗ B)) (r'.θ.hom.app (A' ⊗ B')) := by
+  rw [r.tensor,r'.tensor]
   refine Matches.comp ?_ (h.tensor l)
   intro Z Z' P
   simp only [doubleBraiding,Iso.trans_hom,whiskerLeft_comp]

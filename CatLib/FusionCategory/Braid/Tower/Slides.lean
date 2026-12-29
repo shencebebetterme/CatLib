@@ -16,27 +16,22 @@ open CategoryTheory Category MonoidalCategory Limits FusionCenter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 950000
-variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
+variable {C : Type*} [Category.{0} C] [FusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
 variable {p : Parameters} {σ : Shape}
 
-namespace Skein
-variable [Simple X] (s : Skein p X σ)
-local notation "G" => g X (Y ⊗ X)
-local notation "H" => (g X Y) ▷ X
+namespace LocalRule
+variable [Simple X] (s : LocalRule p X σ)
+local notation "G" => s.g (Y ⊗ X)
+local notation "H" => (s.g Y) ▷ X
 local notation "E" => s.e (Y ⊗ X)
 local notation "D" => (s.e Y) ▷ X
-local notation "J" => Iso.inv (lastCrossing X Y) ▷ X
+local notation "J" => s.inverse Y ▷ X
 
-omit [Simple X] in
-theorem braid : G ≫ H ≫ G = H ≫ G ≫ H := lastCrossing_braid X Y
-
-omit [Simple X] in
 theorem inverse_first : J ≫ H = 𝟙 _ := by
-  change (lastCrossing X Y).inv ▷ X ≫ (lastCrossing X Y).hom ▷ X = _
-  rw [← comp_whiskerRight,Iso.inv_hom_id,id_whiskerRight]
+  rw [← comp_whiskerRight,s.inverse_g,id_whiskerRight]
 
 theorem right_slide : E ≫ H ≫ G = H ≫ G ≫ D := by
   apply smul_right_injective _ s.active
@@ -46,8 +41,8 @@ theorem right_slide : E ≫ H ≫ G = H ≫ G ≫ D := by
   have sub' (a b : (Y ⊗ X) ⊗ X ⟶ (Y ⊗ X) ⊗ X) :
       (a - b) ▷ X = a ▷ X - b ▷ X := (tensorRight X).map_sub
   simp only [sub',comp_whiskerRight,id_whiskerRight,smul_whiskerRight,Preadditive.sub_comp,
-    Preadditive.comp_sub,Linear.smul_comp,Linear.comp_smul,id_comp,comp_id,assoc,braid]
-  rw [reassoc_of% braid]
+    Preadditive.comp_sub,Linear.smul_comp,Linear.comp_smul,id_comp,comp_id,assoc,s.braid]
+  rw [reassoc_of% s.braid]
 
 theorem left_slide : G ≫ H ≫ E = D ≫ G ≫ H := by
   apply smul_right_injective _ s.active
@@ -57,11 +52,11 @@ theorem left_slide : G ≫ H ≫ E = D ≫ G ≫ H := by
   have sub (a b : (Y ⊗ X) ⊗ X ⟶ (Y ⊗ X) ⊗ X) :
       (a - b) ▷ X = a ▷ X - b ▷ X := (tensorRight X).map_sub
   simp only [sub,comp_whiskerRight,id_whiskerRight,smul_whiskerRight,Preadditive.sub_comp,
-    Preadditive.comp_sub,Linear.smul_comp,Linear.comp_smul,id_comp,comp_id,assoc,← braid]
-  rw [reassoc_of% (braid (X:=X) (Y:=Y)).symm]
+    Preadditive.comp_sub,Linear.smul_comp,Linear.comp_smul,id_comp,comp_id,assoc,← s.braid]
+  rw [reassoc_of% (s.braid (Y:=Y)).symm]
 
 theorem slide : G ≫ D = J ≫ E ≫ H ≫ G := by
-  rw [s.right_slide,← assoc,inverse_first,id_comp]
+  rw [s.right_slide,← assoc,s.inverse_first,id_comp]
 
 theorem slide_e : G ≫ D ≫ E = p.dim⁻¹ • (J ≫ E) := by
   rw [← assoc,s.slide,assoc,assoc,assoc,s.cross_unit,← assoc H,← assoc E,
@@ -74,5 +69,5 @@ theorem slide_g : G ≫ D ≫ G =
   rw [← assoc,s.slide,assoc,assoc,assoc,q]
   simp only [Preadditive.comp_add,Linear.comp_smul,comp_id,s.local_sandwich,smul_smul]
 
-end Skein
+end LocalRule
 end CatLib.BraidTower

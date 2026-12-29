@@ -6,6 +6,7 @@ Created: 2026-12-23 10:22:57 +08:00
 module
 
 public import CatLib.CategoryTheory.Semisimple.EndRing
+public import CatLib.CategoryTheory.Semisimple.SimpleSubobjects
 public import CatLib.CategoryTheory.Semisimple.SimpleTransformations
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
@@ -18,21 +19,6 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 variable {C : Type*} [Category* C] [Abelian C] {X : C}
 
-theorem IsFiniteSemisimple.simple_retraction (ss : IsFiniteSemisimple X)
-    {S : C} [Simple S] {i : S ⟶ X} (n : i ≠ 0) : ∃ p : X ⟶ S, i ≫ p = 𝟙 S := by
-  obtain ⟨r,V,s,⟨e⟩⟩ := ss
-  obtain ⟨j,h⟩ : ∃ j, i ≫ e.hom ≫ biproduct.π V j ≠ 0 := by
-    by_contra! h
-    apply n
-    apply (cancel_mono e.hom).mp
-    apply biproduct.hom_ext
-    intro j
-    rw [assoc,h,zero_comp,zero_comp]
-  let := s j
-  let := (isIso_iff_nonzero _).mpr h
-  exact ⟨_,(show i ≫ (e.hom ≫ biproduct.π V j) ≫ inv (i ≫ e.hom ≫ biproduct.π V j) = 𝟙 S by
-    rw [← assoc,IsIso.hom_inv_id])⟩
-
 /-- In a split category commutativity of the endomorphism ring detects
 multiplicity one on the simple summands. -/
 theorem IsFiniteSemisimple.commutative_iff (k : Type*) [Field k] [IsAlgClosed k]
@@ -43,7 +29,7 @@ theorem IsFiniteSemisimple.commutative_iff (k : Type*) [Field k] [IsAlgClosed k]
     apply finrank_le_one_iff.mpr
     by_cases e : ∃ f : i.rep ⟶ X, f ≠ 0
     · obtain ⟨f,n⟩ := e
-      obtain ⟨p,t⟩ := ss.simple_retraction n
+      obtain ⟨p,t⟩ := ss.simple_map_retract n
       refine ⟨f,fun g => ?_⟩
       obtain ⟨r,w⟩ := endomorphism_simple_eq_smul_id k (g ≫ p)
       have eq : (p ≫ g) ≫ p ≫ f = (p ≫ f) ≫ p ≫ g :=

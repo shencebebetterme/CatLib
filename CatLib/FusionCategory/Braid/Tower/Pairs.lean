@@ -16,19 +16,19 @@ open CategoryTheory Category MonoidalCategory Limits FusionCenter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 950000
-variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
+variable {C : Type*} [Category.{0} C] [FusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
 variable {p : Parameters} {σ : Shape}
 
-variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
-    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X σ} {t : Skein p X' σ}
-open Skein
+variable {D : Type*} [Category.{0} D] [FusionCategory ℂ D]
+    {X' Y' Z' : D} [Simple X] [Simple X'] {s : LocalRule p X σ} {t : LocalRule p X' σ}
+open LocalRule
 local notation "U" => Y ⊗ X
 local notation "V" => Y' ⊗ X'
-local notation "G" => g X Y
-local notation "G'" => g X' Y'
+local notation "G" => s.g Y
+local notation "G'" => t.g Y'
 local notation "E" => s.e Y
 local notation "E'" => t.e Y'
 
@@ -40,11 +40,11 @@ structure Joint (P : Reln Y Y') : Prop where
   add : ∀ {a b a' b'}, P a a' → P b b' → P (a + b) (a' + b')
   smul : ∀ (c : ℂ) {a a'}, P a a' → P (c • a) (c • a')
 
-inductive Step (s : Skein p X σ) (t : Skein p X' σ) (R : Reln (Y ⊗ X) (Y' ⊗ X')) :
+inductive Step (s : LocalRule p X σ) (t : LocalRule p X' σ) (R : Reln (Y ⊗ X) (Y' ⊗ X')) :
     Reln ((Y ⊗ X) ⊗ X) ((Y' ⊗ X') ⊗ X') where
   | up {a a'} : R a a' → Step s t R (a ▷ X) (a' ▷ X')
   | over {a a' b b'} : R a a' → R b b' →
-      Step s t R (a ▷ X ≫ g X Y ≫ b ▷ X) (a' ▷ X' ≫ g X' Y' ≫ b' ▷ X')
+      Step s t R (a ▷ X ≫ s.g Y ≫ b ▷ X) (a' ▷ X' ≫ t.g Y' ≫ b' ▷ X')
   | cut {a a' b b'} : R a a' → R b b' →
       Step s t R (a ▷ X ≫ s.e Y ≫ b ▷ X) (a' ▷ X' ≫ t.e Y' ≫ b' ▷ X')
   | add {f f' h h'} : Step s t R f f' → Step s t R h h' → Step s t R (f+h) (f'+h')
@@ -93,14 +93,14 @@ theorem cross (P : Joint R) : Step s t R G G' := by
 theorem proj (P : Joint R) : Step s t R E E' := by
   simpa only [id_whiskerRight,id_comp,comp_id] using (cut (s:=s) (t:=t) P.id P.id)
 
-theorem inv (P : Joint R) : Step s t R (lastCrossing X Y).inv (lastCrossing X' Y').inv := by
-  rw [s.inverse,t.inverse]
+theorem inv (P : Joint R) : Step s t R (s.inverse Y) (t.inverse Y') := by
+  unfold LocalRule.inverse
   exact (((cross P).sub ((id P).smul _)).sub ((proj P).smul _)).smul _
 
 theorem traces (P : Joint R) (same : ∀ a a', R a a' →
-    ribbonTrace ℂ s.ribbon (U) a = ribbonTrace ℂ t.ribbon (V) a')
+    pivotalScalarTrace ℂ s.pivot (U) a = pivotalScalarTrace ℂ t.pivot (V) a')
     (v : Step s t R f f') :
-    ribbonTrace ℂ s.ribbon ((U) ⊗ X) f = ribbonTrace ℂ t.ribbon ((V) ⊗ X') f' := by
+    pivotalScalarTrace ℂ s.pivot ((U) ⊗ X) f = pivotalScalarTrace ℂ t.pivot ((V) ⊗ X') f' := by
   induction v with
   | up u => rw [s.free,t.free,same _ _ u]
   | over u v =>

@@ -27,7 +27,7 @@ theorem trace_witness (X : C) (nz : ¬ IsZero X) :
   have n : i ≠ 0 := by
     intro z
     exact id_nonzero V ((cancel_mono i).mp (by rw [Category.id_comp,zero_comp]; exact z))
-  obtain ⟨q,w⟩ := (IsMultifusionCategory.semisimple (k := k) X).simple_retraction n
+  obtain ⟨q,w⟩ := (IsMultifusionCategory.semisimple (k := k) X).simple_map_retract n
   refine ⟨q ≫ i,?_⟩
   rw [show p.leftTrace (q ≫ i) = p.leftTrace (i ≫ q) from pivotalEndTrace_cyclic p q i,
     w,PivotalStructure.leftTrace_id]

@@ -35,7 +35,7 @@ theorem drinfeldDimension_reverse_algebra :
     apply Monad.Algebra.Hom.ext
     change 𝟙 A = 0
     simpa using congrArg (fun x => (λ_ A).inv ≫ x) w.symm
-  obtain ⟨t,e⟩ := (IsMultifusionCategory.semisimple (k := k) A).simple_retraction n
+  obtain ⟨t,e⟩ := (IsMultifusionCategory.semisimple (k := k) A).simple_map_retract n
   let : IsIso (toDual t) := isIso_of_simple_regular k
     (fun z => id_nonzero (𝟙_ C) (by rw [← e,z,comp_zero]))
   apply congrArg (quantumDimension k)

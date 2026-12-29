@@ -170,8 +170,8 @@ example (F : C ⥤ D) [F.Additive] [F.Linear ℂ] [F.Monoidal] (dom : IsDominant
 #print axioms SmallGlobal.Cubic.Table.full
 
 -- Theorem 4.8. Cubic relation and comparison of the towers.
-#print axioms BraidTower.Skein.sandwich
-#print axioms BraidTower.Skein.slide_g
+#print axioms BraidTower.LocalRule.sandwich
+#print axioms BraidTower.LocalRule.slide_g
 #print axioms BraidTower.Step.again
 #print axioms BraidTower.Both.joint
 #print axioms BraidTower.Both.traces

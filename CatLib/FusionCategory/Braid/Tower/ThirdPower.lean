@@ -41,8 +41,9 @@ test coverage in degree six and the tensor unit in degree three. -/
 theorem recognition_cube (l : s.Spans) (r : t.Spans)
     (u : UnitLine s.ribbon ((X ⊗ X) ⊗ X)) (v : UnitLine t.ribbon ((Y ⊗ Y) ⊗ Y))
     (ca : Covers (tower X 6)) (cb : Covers (tower Y 6)) :
-    ∃ F : C ≌ D, F.functor.Linear ℂ ∧ Nonempty F.functor.Braided := by
-  let a := single s t
+    ∃ F : C ≌ D, F.functor.Linear ℂ ∧ Nonempty F.functor.Braided ∧
+      Nonempty (F.functor.obj (tower X 6) ≅ tower Y 6) := by
+  let a := single s.system t.system
   let b := (a.join a).join a
   have h : a.Matches (s.ribbon.θ.hom.app X) (t.ribbon.θ.hom.app Y) := by
     rw [s.scalar,t.scalar]
@@ -53,7 +54,7 @@ theorem recognition_cube (l : s.Spans) (r : t.Spans)
   have m : b.Matches (s.ribbon.θ.hom.app _) (t.ribbon.θ.hom.app _) :=
     Matches.twist (Matches.twist h h c c) h (c.left c) (c.right c)
   obtain ⟨i,j,z⟩ := Matches.anchored m u v
-  exact recognize l r (b.join b) e.double (u:=unitPair i) (v:=unitPair j)
+  exact recognize_on l r (b.join b) e.double (u:=unitPair i) (v:=unitPair j)
     (Anchored.projection (Anchored.double z)) ca cb
 
 end CatLib.BraidTower

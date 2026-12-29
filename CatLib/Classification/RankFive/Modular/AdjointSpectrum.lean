@@ -95,10 +95,6 @@ local notation "X" => SimpleClass.rep (e 3)
 
 include h
 
-theorem multiplicity (i j : Fin 5) :
-    fusionMultiplicity ℂ (e i).rep X (e j).rep = rule i 3 j :=
-  congrFun (congrFun (congrFun h i) 3) j
-
 /-- There is no positivity or modularity hypothesis. -/
 theorem spectrum : CrossingEigenvalue ℂ r (e 3) (e 2) (q ^ 3) ∧
     CrossingEigenvalue ℂ r (e 3) (e 4) (-(q ^ 4)) ∧
@@ -128,36 +124,5 @@ theorem spectrum : CrossingEigenvalue ℂ r (e 3) (e 2) (q ^ 3) ∧
 theorem primitive : IsPrimitiveRoot q 7 := (spectrum h r).2.2.2
 
 theorem dim : d (e 3) = 1 + q + q⁻¹ := (spectrum h r).2.2.1
-
-/-- The unnormalized crossing satisfies the Hecke relation with roots
-`q²` and `-q³`. -/
-theorem quadratic :
-    (β_ X X).hom ≫ (β_ X X).hom =
-      (q ^ 5) • 𝟙 (X ⊗ X) + (q ^ 2 - q ^ 3) • (β_ X X).hom := by
-  apply Semisimple.map_ext_simple (𝟭 C) (IsMultifusionCategory.semisimple (k := ℂ) _)
-  intro j f
-  change f ≫ _ = f ≫ _
-  by_cases n : f = 0
-  · rw [n,Limits.zero_comp,Limits.zero_comp]
-  have nz := (primitive h r).ne_zero (by decide)
-  have eig : ∃ v : ℂ, CrossingEigenvalue ℂ r (e 3) j (q * v) ∧
-      v ^ 2 = q ^ 5 + (q ^ 2 - q ^ 3) * v := by
-    obtain ⟨i,rfl⟩ := e.surjective j
-    have m : 0 < fusionMultiplicity ℂ X X (e i).rep :=
-      Module.finrank_pos_iff_exists_ne_zero.mpr ⟨f,n⟩
-    rw [multiplicity h] at m
-    rcases (by decide : ∀ i, 0 < rule 3 3 i → i = 2 ∨ i = 4) i m with rfl|rfl
-    · refine ⟨q ^ 2,?_,by ring⟩
-      rw [← pow_succ']
-      exact (spectrum h r).1
-    · refine ⟨-(q ^ 3),?_,by ring⟩
-      rw [mul_neg,← pow_succ']
-      exact (spectrum h r).2.1
-  obtain ⟨v,a,b⟩ := eig
-  have y := a f
-  rw [Linear.comp_smul,mul_smul] at y
-  have z := smul_right_injective _ nz y
-  rw [← Category.assoc,z,Linear.smul_comp,z,smul_smul,← pow_two,b,
-    Preadditive.comp_add,Linear.comp_smul,Linear.comp_smul,Category.comp_id,z,smul_smul,add_smul]
 
 end CatLib.AdjointThreeFour

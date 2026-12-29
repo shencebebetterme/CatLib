@@ -16,19 +16,19 @@ open CategoryTheory Category MonoidalCategory Limits FusionCenter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 950000
-variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
+variable {C : Type*} [Category.{0} C] [FusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
 variable {p : Parameters} {σ : Shape}
 
-variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
-    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X σ} {t : Skein p X' σ}
-open Skein
+variable {D : Type*} [Category.{0} D] [FusionCategory ℂ D]
+    {X' Y' Z' : D} [Simple X] [Simple X'] {s : LocalRule p X σ} {t : LocalRule p X' σ}
+open LocalRule
 local notation "U" => Y ⊗ X
 local notation "V" => Y' ⊗ X'
-local notation "G" => g X Y
-local notation "G'" => g X' Y'
+local notation "G" => s.g Y
+local notation "G'" => t.g Y'
 local notation "E" => s.e Y
 local notation "E'" => t.e Y'
 
@@ -37,10 +37,10 @@ variable {R : Reln (Y ⊗ X) (Y' ⊗ X')}
     {a b : (Y ⊗ X) ⟶ (Y ⊗ X)} {a' b' : (Y' ⊗ X') ⟶ (Y' ⊗ X')}
     {f h : ((Y ⊗ X)) ⊗ X ⟶ ((Y ⊗ X)) ⊗ X} {f' h' : ((Y' ⊗ X')) ⊗ X' ⟶ ((Y' ⊗ X')) ⊗ X'}
 
-def Test (s : Skein p X σ) (t : Skein p X' σ) (R : Reln (Y ⊗ X) (Y' ⊗ X'))
+def Test (s : LocalRule p X σ) (t : LocalRule p X' σ) (R : Reln (Y ⊗ X) (Y' ⊗ X'))
     (a : Y ⊗ X ⟶ Y ⊗ X) (a' : Y' ⊗ X' ⟶ Y' ⊗ X') : Prop :=
-  Step s t R (G ≫ a ▷ X ≫ G) (G' ≫ a' ▷ X' ≫ G') ∧
-  Step s t R (G ≫ a ▷ X ≫ s.e Y) (G' ≫ a' ▷ X' ≫ t.e Y')
+  Step s t R (s.g Y ≫ a ▷ X ≫ s.g Y) (t.g Y' ≫ a' ▷ X' ≫ t.g Y') ∧
+  Step s t R (s.g Y ≫ a ▷ X ≫ s.e Y) (t.g Y' ≫ a' ▷ X' ≫ t.e Y')
 
 theorem Test.add (u : Test s t R a a') (v : Test s t R b b') :
     Test s t R (a+b) (a'+b') := by
@@ -74,8 +74,8 @@ theorem Test.one (P : Joint R) : Test s t R (𝟙 _) (𝟙 _) := by
 theorem Test.pre (v : Test s t R a a') (P : Joint R)
     {b : Y ⟶ Y} {b' : Y' ⟶ Y'} (w : R (b ▷ X) (b' ▷ X')) :
     Test s t R (b ▷ X ≫ a) (b' ▷ X' ≫ a') := by
-  have nat : (b ▷ X) ▷ X ≫ G = G ≫ (b ▷ X) ▷ X := lastCrossing_natural X b
-  have nat' : (b' ▷ X') ▷ X' ≫ G' = G' ≫ (b' ▷ X') ▷ X' := lastCrossing_natural X' b'
+  have nat : (b ▷ X) ▷ X ≫ G = G ≫ (b ▷ X) ▷ X := last_natural b s.operator
+  have nat' : (b' ▷ X') ▷ X' ≫ G' = G' ≫ (b' ▷ X') ▷ X' := last_natural b' t.operator
   unfold Test
   simp only [comp_whiskerRight,assoc,← reassoc_of% nat,← reassoc_of% nat']
   exact ⟨v.1.pre P w,v.2.pre P w⟩
@@ -83,8 +83,8 @@ theorem Test.pre (v : Test s t R a a') (P : Joint R)
 theorem Test.post (v : Test s t R a a') (P : Joint R)
     {b : Y ⟶ Y} {b' : Y' ⟶ Y'} (w : R (b ▷ X) (b' ▷ X')) :
     Test s t R (a ≫ b ▷ X) (a' ≫ b' ▷ X') := by
-  have nat : (b ▷ X) ▷ X ≫ G = G ≫ (b ▷ X) ▷ X := lastCrossing_natural X b
-  have nat' : (b' ▷ X') ▷ X' ≫ G' = G' ≫ (b' ▷ X') ▷ X' := lastCrossing_natural X' b'
+  have nat : (b ▷ X) ▷ X ≫ G = G ≫ (b ▷ X) ▷ X := last_natural b s.operator
+  have nat' : (b' ▷ X') ▷ X' ≫ G' = G' ≫ (b' ▷ X') ▷ X' := last_natural b' t.operator
   have ne : (b ▷ X) ▷ X ≫ E = E ≫ (b ▷ X) ▷ X := last_natural b _
   have ne' : (b' ▷ X') ▷ X' ≫ E' = E' ≫ (b' ▷ X') ▷ X' := last_natural b' _
   unfold Test

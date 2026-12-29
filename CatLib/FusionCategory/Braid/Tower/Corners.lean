@@ -30,13 +30,7 @@ def Occurs (Y : C) (i : SimpleClass C) : Prop := Nonempty (Retract i.rep Y)
 def Edge (X : C) (j i : SimpleClass C) : Prop := Occurs (j.rep ⊗ X) i
 
 theorem occurs_iff : Occurs Y i ↔ 0 < Module.finrank ℂ (i.rep ⟶ Y) := by
-  rw [Module.finrank_pos_iff_exists_ne_zero]
-  constructor
-  · rintro ⟨r⟩
-    exact ⟨r.i,fun z => id_nonzero _ (by rw [← r.retract,z,zero_comp])⟩
-  rintro ⟨f,h⟩
-  obtain ⟨g,e⟩ := (IsMultifusionCategory.semisimple (k:=ℂ) Y).simple_map_retract h
-  exact ⟨⟨f,g,e⟩⟩
+  exact (IsMultifusionCategory.semisimple (k := ℂ) Y).retract_iff_finrank_pos ℂ
 
 theorem occurs_of_in {f : i.rep ⟶ Y} (n : f ≠ 0) : Occurs Y i :=
   occurs_iff.mpr (Module.finrank_pos_iff_exists_ne_zero.mpr ⟨f,n⟩)

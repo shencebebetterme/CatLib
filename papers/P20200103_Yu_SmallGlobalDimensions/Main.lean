@@ -164,8 +164,8 @@ open CatLib
 #check SmallGlobal.Cubic.Table.full
 
 -- Theorem 4.8. Cubic relation and comparison of the towers.
-#check BraidTower.Skein.sandwich
-#check BraidTower.Skein.slide_g
+#check BraidTower.LocalRule.sandwich
+#check BraidTower.LocalRule.slide_g
 #check BraidTower.Step.again
 #check BraidTower.Both.joint
 #check BraidTower.Both.traces

@@ -67,7 +67,7 @@ theorem UnitLine.projector (h : UnitLine r A) (bs : List ℂ)
 namespace Strands
 variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
     {X : C} {X' A' : D} [Simple X] [Simple X'] {p : Parameters} {σ : Shape}
-    {s : Skein p X σ} {t : Skein p X' σ} {a : Strands s t A A'}
+    {s : Skein p X σ} {t : Skein p X' σ} {a : Strands s.system t.system A A'}
 
 theorem Matches.anchored (tw : a.Matches (s.ribbon.θ.hom.app A) (t.ribbon.θ.hom.app A'))
     (l : UnitLine s.ribbon A) (r : UnitLine t.ribbon A') :

@@ -105,4 +105,20 @@ theorem sum_projectionOfBasis (Z : C) (b : Basis ι k (i.rep ⟶ Z)) :
   simpa only [SimpleClass.of_rep] using
     isotypicProjector_of_dualBasis k b (projectionOfBasis k i b) (comp_projectionOfBasis k i b)
 
+/-- A single splitting resolves the canonical isotypic projector when
+the simple occurs with multiplicity one. -/
+theorem isotypicProjector_of_retract {S W : C} [Simple S]
+    (v : Retract S W) (m : Module.finrank k (S ⟶ W) = 1) :
+    v.r ≫ v.i = (simpleSupportProjector k (· = SimpleClass.of S)).app W := by
+  have hi : v.i ≠ 0 := fun h => id_nonzero _ (by rw [← v.retract,h,Limits.zero_comp])
+  have ind : LinearIndependent k (fun _ : Unit => v.i) := linearIndependent_unique_iff.mpr hi
+  let b := basisOfLinearIndependentOfCardEqFinrank ind (by rw [Fintype.card_unit,m])
+  have hb : (b : Unit → (S ⟶ W)) = fun _ => v.i :=
+    coe_basisOfLinearIndependentOfCardEqFinrank _ _
+  have dual (f : S ⟶ W) (j : Unit) : f ≫ v.r = b.repr f j • 𝟙 S := by
+    have d := congrArg (· ≫ v.r) (b.sum_repr f)
+    simpa only [Fintype.sum_unique,hb,Linear.smul_comp,v.retract] using d.symm
+  simpa only [Fintype.sum_unique,hb] using
+    isotypicProjector_of_dualBasis k b (fun _ => v.r) dual
+
 end CatLib.Semisimple

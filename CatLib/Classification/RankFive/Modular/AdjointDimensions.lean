@@ -32,6 +32,10 @@ variable {C : Type*} [Category* C] [FusionCategory ℂ C]
 
 include h
 
+theorem multiplicity (i j : Fin 5) :
+    fusionMultiplicity ℂ (e i).rep (e 3).rep (e j).rep = rule i 3 j :=
+  congrFun (congrFun (congrFun h i) 3) j
+
 theorem unit : e 0 = fusionUnitClass ℂ :=
   ((RankFive.table_laws _).simple_labels ℂ e h).1
 

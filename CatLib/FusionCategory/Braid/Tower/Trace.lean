@@ -16,15 +16,15 @@ open CategoryTheory Category MonoidalCategory Limits FusionCenter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 950000
-variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
+variable {C : Type*} [Category.{0} C] [FusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
 variable {p : Parameters} {σ : Shape}
 
-variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
-    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X σ} {t : Skein p X' σ}
-open Skein
+variable {D : Type*} [Category.{0} D] [FusionCategory ℂ D]
+    {X' Y' Z' : D} [Simple X] [Simple X'] {s : LocalRule p X σ} {t : LocalRule p X' σ}
+open LocalRule
 open TensorLink
 variable {n : ℕ}
 
@@ -44,14 +44,14 @@ theorem Scalars.joint : Joint (Scalars Y Y') where
     rintro c _ _ ⟨d,rfl,rfl⟩
     exact ⟨c*d,smul_smul ..,smul_smul ..⟩
 
-def Both (s : Skein p X σ) (t : Skein p X' σ) : ∀ n, Reln (tower X n) (tower X' n)
+def Both (s : LocalRule p X σ) (t : LocalRule p X' σ) : ∀ n, Reln (tower X n) (tower X' n)
   | 0 => Scalars _ _
   | 1 => Scalars _ _
   | n+2 => Step s t (Y:=tower X n) (Y':=tower X' n) (Both s t (n+1))
 
 namespace Both
 
-theorem joint (s : Skein p X σ) (t : Skein p X' σ) (n : ℕ) : Joint (Both s t n) := by
+theorem joint (s : LocalRule p X σ) (t : LocalRule p X' σ) (n : ℕ) : Joint (Both s t n) := by
   induction n using Nat.strong_induction_on with
   | h n ih =>
     match n with
@@ -73,26 +73,26 @@ theorem up {f f'} (h : Both s t n f f') : Both s t (n+1) (f ▷ X) (f' ▷ X') :
       by rw [smul_whiskerRight,id_whiskerRight]; rfl⟩
   | succ n => exact Step.up (Y:=tower X n) (Y':=tower X' n) h
 
-theorem cross (s : Skein p X σ) (t : Skein p X' σ) (n : ℕ) :
-    Both s t (n+2) (g X (tower X n)) (g X' (tower X' n)) :=
+theorem cross (s : LocalRule p X σ) (t : LocalRule p X' σ) (n : ℕ) :
+    Both s t (n+2) (s.g (tower X n)) (t.g (tower X' n)) :=
   Step.cross (Y:=tower X n) (Y':=tower X' n) (joint s t (n+1))
 
-theorem proj (s : Skein p X σ) (t : Skein p X' σ) (n : ℕ) :
+theorem proj (s : LocalRule p X σ) (t : LocalRule p X' σ) (n : ℕ) :
     Both s t (n+2) (s.e (tower X n)) (t.e (tower X' n)) :=
   Step.proj (Y:=tower X n) (Y':=tower X' n) (joint s t (n+1))
 
 theorem traces {f f'} (h : Both s t n f f') :
-    ribbonTrace ℂ s.ribbon (tower X n) f = ribbonTrace ℂ t.ribbon (tower X' n) f' := by
+    pivotalScalarTrace ℂ s.pivot (tower X n) f = pivotalScalarTrace ℂ t.pivot (tower X' n) f' := by
   induction n with
   | zero =>
     obtain ⟨c,rfl,rfl⟩ := h
-    rw [map_smul,map_smul,tower,tower,ribbonTrace_tensorUnit,ribbonTrace_tensorUnit]
+    rw [map_smul,map_smul,tower,tower,trace_unit,trace_unit]
   | succ n ih =>
     cases n with
     | zero =>
       obtain ⟨c,rfl,rfl⟩ := h
       rw [map_smul,map_smul,tower,tower,tower,tower,← id_whiskerRight,← id_whiskerRight,
-        s.free,t.free,ribbonTrace_tensorUnit,ribbonTrace_tensorUnit]
+        s.free,t.free,trace_unit,trace_unit]
     | succ n =>
       exact Step.traces (Y:=tower X n) (Y':=tower X' n) (joint s t (n+1))
         (fun _ _ v => ih v) h

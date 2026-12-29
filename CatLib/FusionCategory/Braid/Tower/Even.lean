@@ -33,13 +33,13 @@ open BraidedCategory
 namespace Strands
 
 theorem large (s : Skein p X) (t : Skein p X') (m : ℕ) :
-    ∃ (A : C) (A' : D) (a : Strands s t A A') (u : Retract (𝟙_ C) A) (v : Retract (𝟙_ D) A')
+    ∃ (A : C) (A' : D) (a : Strands s.system t.system A A') (u : Retract (𝟙_ C) A) (v : Retract (𝟙_ D) A')
       (d : ℕ), m < d ∧ (∀ {Z Z'} (P : Place X X' Z Z'), (a.act P).length = P.length + 2*d) ∧
       a.Cross a ∧ a.Anchored u v := by
   induction m with
   | zero =>
-    exact ⟨_,_,pair s t,s.unit,t.unit,1,by decide,fun _ => rfl,
-      Cross.double (single_cross s t),unit_on_pair s t⟩
+    exact ⟨_,_,pair s.system t.system,s.unit,t.unit,1,by decide,fun _ => rfl,
+      Cross.double (single_cross s t),unit_on_pair s.system t.system⟩
   | succ m ih =>
     obtain ⟨A,A',a,u,v,d,b,h,c,e⟩ := ih
     refine ⟨_,_,a.join a,unitPair u,unitPair v,d+d,by omega,?_,c.double,e.double⟩

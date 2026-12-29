@@ -16,19 +16,19 @@ open CategoryTheory Category MonoidalCategory Limits FusionCenter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 950000
-variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
+variable {C : Type*} [Category.{0} C] [FusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
 variable {p : Parameters} {σ : Shape}
 
-variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
-    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X σ} {t : Skein p X' σ}
-open Skein
+variable {D : Type*} [Category.{0} D] [FusionCategory ℂ D]
+    {X' Y' Z' : D} [Simple X] [Simple X'] {s : LocalRule p X σ} {t : LocalRule p X' σ}
+open LocalRule
 local notation "U" => Y ⊗ X
 local notation "V" => Y' ⊗ X'
-local notation "G" => g X Y
-local notation "G'" => g X' Y'
+local notation "G" => s.g Y
+local notation "G'" => t.g Y'
 local notation "E" => s.e Y
 local notation "E'" => t.e Y'
 
@@ -39,14 +39,14 @@ variable {R : Reln (Y ⊗ X) (Y' ⊗ X')}
 
 local notation "M" => Step s t R
 local notation "N" => Step s t (M)
-local notation "J" => Iso.inv (lastCrossing X Y)
-local notation "J'" => Iso.inv (lastCrossing X' Y')
+local notation "J" => s.inverse Y
+local notation "J'" => t.inverse Y'
 
 theorem Test.cross (P : Joint R) : Test s t M G G' := by
   have c : M G G' := Step.cross P
   have d : M E E' := Step.proj P
   constructor
-  · rw [braid,braid]
+  · rw [s.braid,t.braid]
     exact Step.over c c
   rw [s.left_slide,t.left_slide]
   exact Step.over d c

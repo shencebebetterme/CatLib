@@ -76,17 +76,6 @@ theorem Dual.monoidal_of_powers [CharZero k] [Simple X] [ExactPairing X X] [Exac
   exact ⟨(coreMonoidalOfAssociativity F e (fun A B => (u.app A).app B)
     (ChannelComparison.Labels.natural F u) a).toMonoidal⟩
 
-omit [IsAlgClosed k] [F.Additive] [F.Linear k] in
-/-- Compare the two parenthesizations used for right translations and left actions. -/
-theorem tower_level (P : TensorLink F X Y) (n : ℕ) :
-    Nonempty (tower X n ≅ ActionLink.level X n) := by
-  induction n with
-  | zero => exact ⟨Iso.refl _⟩
-  | succ n ih =>
-    obtain ⟨v,_⟩ := P.concat 1 n
-    rw [Nat.one_add] at v
-    exact ⟨v.symm ≪≫ tensorIso (λ_ X) ih.some⟩
-
 /-- The equivalent criterion for the right-parenthesized fusion graph. -/
 theorem Dual.monoidal_of_levels [CharZero k] [Simple X] [ExactPairing X X] [ExactPairing Y Y]
     (d : P.Dual) (e : 𝟙_ D ≅ F.obj (𝟙_ C))
@@ -94,7 +83,7 @@ theorem Dual.monoidal_of_levels [CharZero k] [Simple X] [ExactPairing X X] [Exac
     (apart : ∀ n, ∀ f : ActionLink.level X n ⟶ ActionLink.level X (n+1), f = 0)
     (cover : ∀ i : SimpleClass C, ∃ n, Nonempty (Retract i.rep (ActionLink.level X n))) :
     Nonempty F.Monoidal := by
-  let u (n : ℕ) := (P.tower_level n).some
+  let u (n : ℕ) := ActionLink.towerLevel X n
   refine d.monoidal_of_powers e ?_ ?_ ?_
   · intro n
     obtain ⟨i,hi⟩ := step n

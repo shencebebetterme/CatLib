@@ -17,30 +17,30 @@ open CategoryTheory Category MonoidalCategory Limits FusionCenter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 950000
-variable {C : Type*} [Category.{0} C] [BraidedFusionCategory ℂ C]
+variable {C : Type*} [Category.{0} C] [FusionCategory ℂ C]
 local notation "L" => SimpleClass C
 variable {X Y Z : C}
 open MonoidalLinear MonoidalPreadditive ArtinBraid BraidedCategory
 variable {p : Parameters} {σ : Shape}
 
-variable {D : Type*} [Category.{0} D] [BraidedFusionCategory ℂ D]
-    {X' Y' Z' : D} [Simple X] [Simple X'] {s : Skein p X σ} {t : Skein p X' σ}
-open Skein
+variable {D : Type*} [Category.{0} D] [FusionCategory ℂ D]
+    {X' Y' Z' : D} [Simple X] [Simple X'] {s : LocalRule p X σ} {t : LocalRule p X' σ}
+open LocalRule
 open TensorLink
 variable {n : ℕ}
 variable {A B H I : C} {A' B' H' I' : D}
 variable {Z' : D}
 open BraidedCategory
 
-structure Strands (s : Skein p X σ) (t : Skein p X' σ) (A : C) (A' : D) where
+structure Strands (s : LocalRule p X σ) (t : LocalRule p X' σ) (A : C) (A' : D) where
   act : ∀ {Y Y'}, Place X X' Y Y' → Place X X' (Y ⊗ A) (Y' ⊗ A')
   right : ∀ {Y Y' Z Z'} {P : Place X X' Y Y'} {Q : Place X X' Z Z'} {f g},
     Matched s t P Q f g → Matched s t (act P) (act Q) (f ▷ A) (g ▷ A')
 
 namespace Strands
 
-def single (s : Skein p X σ) (t : Skein p X' σ) : Strands s t X X' where
-  act P := ⟨P.length+1,whiskerRightIso P.left X,whiskerRightIso P.right X'⟩
+def single (s : LocalRule p X σ) (t : LocalRule p X' σ) : Strands s t X X' where
+  act P := P.next
   right u := u.next
 
 def join (a : Strands s t A A') (b : Strands s t B B') : Strands s t (A ⊗ B) (A' ⊗ B') where
@@ -62,6 +62,8 @@ theorem assoc_inv :
     Matched s t ((a.join b).act P) (b.act (a.act P)) (α_ _ _ _).inv (α_ _ _ _).inv :=
   Place.backward _ _ _
 
+variable [BraidedCategory C] [BraidedCategory D]
+
 def swap (Z A B : C) := (α_ Z A B).hom ≫ Z ◁ (β_ A B).hom ≫ (α_ Z B A).inv
 
 def Cross (a : Strands s t A A') (b : Strands s t B B') : Prop :=
@@ -69,16 +71,9 @@ def Cross (a : Strands s t A A') (b : Strands s t B B') : Prop :=
     (swap Z A B) (swap Z' A' B')
 
 theorem single_cross (s : Skein p X σ) (t : Skein p X' σ) :
-    (single s t).Cross (single s t) := by
+    (single s.system t.system).Cross (single s.system t.system) := by
   intro Z Z' P
-  apply Matched.self_iff.mpr
-  have nat : (P.left.hom ▷ X) ▷ X ≫ swap Z X X = g X (tower X P.length) ≫
-      (P.left.hom ▷ X) ▷ X := lastCrossing_natural X P.left.hom
-  have nat' : (P.right.hom ▷ X') ▷ X' ≫ swap Z' X' X' = g X' (tower X' P.length) ≫
-      (P.right.hom ▷ X') ▷ X' := lastCrossing_natural X' P.right.hom
-  simp only [single,whiskerRightIso_hom,whiskerRightIso_inv,reassoc_of% nat,
-    reassoc_of% nat',← comp_whiskerRight,Iso.hom_inv_id,id_whiskerRight,comp_id]
-  exact Both.cross s t _
+  exact P.last_of (a:=(β_ X X).hom) (a':=(β_ X' X').hom) (Both.cross s.system t.system)
 
 private theorem swap_left (Z A B H : C) :
     (α_ Z A B).inv ▷ H ≫ swap (Z ⊗ A) B H ≫ swap Z A H ▷ B ≫ (α_ (Z ⊗ H) A B).hom =

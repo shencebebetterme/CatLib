@@ -5,6 +5,8 @@ Created: 2026-12-12 01:03:12 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.Pivotal.ComparisonTrace
+
 public import CatLib.TensorCategory.Module.CanonicalAlgebraCoordinates
 public import CatLib.CategoryTheory.Semisimple.CyclicTrace
 public import CatLib.CategoryTheory.Abelian.SimpleComponents
@@ -42,18 +44,6 @@ theorem exists_normalized_comparison :
   change quantumDimensionLinear k i.rep ((d i)⁻¹ • (s i).hom) = 1
   rw [map_smul]
   exact inv_mul_cancel₀ (hn i)
-
-/-- The cyclic trace on endomorphisms associated to a natural comparison. -/
-def comparisonTrace (p : 𝟭 C ≅ doubleDual C) (X : C) : (X ⟶ X) →ₗ[k] k :=
-  (quantumDimensionLinear k X).comp (Linear.rightComp k X (p.hom.app X))
-
-omit [IsAlgClosed k] in
-theorem comparisonTrace_cyclic (p : 𝟭 C ≅ doubleDual C) {X Y : C} (f : X ⟶ Y) (g : Y ⟶ X) :
-    comparisonTrace k p X (f ≫ g) = comparisonTrace k p Y (g ≫ f) := by
-  change (TensorCategory.unitEndEquiv (C := C) (k := k)).symm (leftQuantumTrace ((f ≫ g) ≫ _)) =
-    (TensorCategory.unitEndEquiv (C := C) (k := k)).symm (leftQuantumTrace ((g ≫ f) ≫ _))
-  rw [Category.assoc, leftQuantumTrace_cyclic f, Category.assoc, ← p.hom.naturality f, Category.assoc]
-  rfl
 
 /-- A normalized cyclic trace is preserved by every linear autoequivalence. -/
 theorem comparisonTrace_map (p : 𝟭 C ≅ doubleDual C)

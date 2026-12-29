@@ -78,7 +78,7 @@ open CatLib FusionCenter
 -- Theorems 6.5 and 6.6 in arbitrary characteristic.
 #print axioms IsFiniteSemisimple.end_jacobson
 #print axioms IsFiniteSemisimple.end_semisimple
-#print axioms IsFiniteSemisimple.simple_retraction
+#print axioms IsFiniteSemisimple.simple_map_retract
 #print axioms IsFiniteSemisimple.commutative_iff
 #print axioms CatLib.FusionCenter.CharacterTable.basis_mul
 #print axioms CatLib.FusionCenter.CharacterTable.regular

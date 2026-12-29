@@ -5,6 +5,8 @@ Created: 2026-12-07 16:55:11 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.Pivotal.ComparisonTrace
+
 public import CatLib.FusionCategory.Center.InductionMarkovTrace
 
 /-! # The Markov trace for the induction of an arbitrary object
@@ -26,18 +28,6 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 variable (k : Type*) [Field k] [IsAlgClosed k]
   {C : Type*} [Category* C] [Abelian C] [Linear k C] [MonoidalCategory C]
   [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C]
-
-def pivotalScalarTrace (p : PivotalStructure C) (X : C) : (X ⟶ X) →ₗ[k] k :=
-  (quantumDimensionLinear k X).comp (Linear.rightComp k X (p.iso.hom.app X))
-
-omit [IsAlgClosed k] in
-theorem pivotalScalarTrace_cyclic (p : PivotalStructure C) {X Y : C} (f : X ⟶ Y) (g : Y ⟶ X) :
-    pivotalScalarTrace k p X (f ≫ g) = pivotalScalarTrace k p Y (g ≫ f) := by
-  apply congrArg (TensorCategory.unitEndEquiv (k := k) (C := C)).symm
-  change leftQuantumTrace ((f ≫ g) ≫ p.iso.hom.app X) =
-    leftQuantumTrace ((g ≫ f) ≫ p.iso.hom.app Y)
-  rw [Category.assoc, leftQuantumTrace_cyclic, Category.assoc, ← p.iso.hom.naturality f, Category.assoc]
-  rfl
 
 omit [IsAlgClosed k] in
 /-- A resolution of the identity computes a trace from its diagonal components. -/

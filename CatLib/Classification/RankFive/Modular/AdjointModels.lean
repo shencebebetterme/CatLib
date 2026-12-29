@@ -5,7 +5,7 @@ Created: 2026-12-30 01:15:16 +08:00
 -/
 module
 
-public import CatLib.Classification.RankFive.Modular.AdjointTensor
+public import CatLib.Classification.RankFive.Modular.AdjointRecognition
 public import CatLib.FusionCategory.Grothendieck.ConjugateRealization
 public import CatLib.Models.WZW.SpecialLinearThree.Adjoint
 public import CatLib.NumberTheory.PrimitiveAutomorphism

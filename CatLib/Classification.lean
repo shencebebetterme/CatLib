@@ -53,5 +53,6 @@ public import CatLib.Classification.RankFour.FibonacciSquareForget
 public import CatLib.Classification.RankFour.FibonacciTimesC2Choices
 public import CatLib.Classification.RankFour.FibonacciSquareRepresentatives
 public import CatLib.Classification.RankFour.FibonacciSquareBraidings
+public import CatLib.Classification.RankFive.Modular.AdjointBraidings
 
 /-! # Classification theorems by rank -/
