@@ -5,7 +5,7 @@ Created: 2026-12-30 02:47:41 +08:00
 -/
 module
 
-public import CatLib.Classification.Modular.WittRanks
+public import CatLib.Classification.Modular.WittModelRanks
 public import CatLib.Classification.Modular.WittComparison
 
 /-! # The four Witt classes fixed by orientation reversal
@@ -61,12 +61,8 @@ theorem order (x : LowRankPointed.Involution) : addOrderOf x.value = 2 :=
   addOrderOf_eq_prime_iff.mpr ⟨by rw [two_smul ℕ,add_eq_zero_iff_eq_neg]; exact x.self_inverse,
     x.value_ne_zero⟩
 
-theorem represented (x : LowRankPointed.Involution) : x.value ∈ wittAt x.val.rank := by
-  let m := x.val.positive.modular
-  have e : m.wittClass = x.value :=
-    m.nondegenerateModel.wittClass_eq (M := x.val.wittModel) LinearBraidedEquivalence.refl
-  rw [← e]
-  exact mem_wittAt m x.val.rank_model
+theorem represented (x : LowRankPointed.Involution) : x.value ∈ wittAt x.val.rank :=
+  x.val.mem_wittAt
 
 end LowRankPointed.Involution
 

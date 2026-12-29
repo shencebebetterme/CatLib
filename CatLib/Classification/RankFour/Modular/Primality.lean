@@ -56,10 +56,7 @@ theorem RibbonStructure.isPrimeModular_of_rank_four (hm : r.IsModular ℂ)
   let := SimpleClass.fintype ℂ C
   refine ⟨hm, fun S hs => ?_⟩
   by_contra! h
-  obtain ⟨e,lt,lt'⟩ := S.rank_factors hs h.1 h.2
-  rw [hr] at e lt lt'
-  have two : Nat.card (SimpleClass S.Category) = 2 := by
-    interval_cases Nat.card (SimpleClass S.Category) <;> omega
+  have two := (S.rank_factors_small hs h.1 h.2 (by rw [hr];decide)).1
   let K := Finset.univ.filter S.mem
   have mem (a) : a ∈ K ↔ S.mem a := by simp [K]
   have card : K.card = 2 := by

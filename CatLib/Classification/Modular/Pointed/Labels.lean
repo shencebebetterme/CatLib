@@ -28,6 +28,9 @@ variable {H : Type*} [CommGroup H] [Finite H] (Q : PreMetricForm ℂ H)
 
 namespace Label
 
+/-- The metric Klein group on which each nonunit has spin minus one. -/
+def threeFermion : Label := ⟨.kleinFour,1⟩
+
 def rank (a : Label) := a.1.rank
 
 /-- The Klein group has exactly two forms without a nondegenerate order-two factor. -/

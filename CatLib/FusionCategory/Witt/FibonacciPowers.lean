@@ -5,6 +5,7 @@ Created: 2026-12-30 01:05:41 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Witt.PropertySRelations
 public import CatLib.FusionCategory.Witt.FibonacciFactor
 public import CatLib.FusionCategory.Witt.FieldRepresentatives
 
@@ -50,11 +51,13 @@ theorem globalFPDim (h : X.IsFibonacciType) :
 theorem anisotropic (h : X.IsFibonacciType) : IsCompletelyAnisotropic k X.C :=
   anisotropic_of_lt_four (X:=X) (by rw [h.globalFPDim]; linarith [Real.goldenRatio_lt_two])
 
+theorem propertyS (h : X.IsFibonacciType) : X.PropertyS :=
+  ⟨ClosedSimpleClasses.rank_two_cases h.1,h.2,h.anisotropic⟩
+
 theorem eq_iff (h : X.IsFibonacciType) (g : Y.IsFibonacciType) :
     classOf X = classOf Y ↔ TensorCategory.IsBraidedEquivalent k X.C Y.C := by
   rw [TensorCategory.isBraidedEquivalent_iff_nonempty]
-  exact ⟨fun e => anisotropic_unique e h.anisotropic g.anisotropic,
-    fun ⟨e⟩ => of_equivalence e⟩
+  exact h.propertyS.eq_iff g.propertyS
 
 end Model.IsFibonacciType
 
@@ -132,20 +135,17 @@ theorem step (p : Product X Y Z) (letters : Letters L) (red : Reduced L)
     (E.ff.comp ff) gg (fun A => comm (E.F.obj A)) N.rank M.rank T W nt (f.mapIso i ≪≫ e)
   exact red U mu Y my ((of_equivalence (X:=U) (Y:=Y.reverse) a).trans (reverse_class Y))
 
-private theorem induction_aux (letters : Letters L) (red : Reduced L)
-    (T : List (Model ℂ)) (sub : T ⊆ L) :
-    Support L (Model.tensorList T) ∧ IsCompletelyAnisotropic ℂ (Model.tensorList T).C := by
+/-- The nonunit simples of smallest dimension in any product are supported
+on individual factors. This holds even before cancelling inverse pairs. -/
+theorem support (letters : Letters L) (T : List (Model ℂ)) (sub : T ⊆ L) :
+    Support L (Model.tensorList T) := by
   induction T with
-  | nil =>
-    have d : fusionGlobalFPDim (C:=(Model.tensorList ([] : List (Model ℂ))).C) ℂ = 1 :=
-      Model.tensorList_dim []
-    exact ⟨support_unit d,anisotropic_of_lt_four (X:=Model.tensorList []) (d.trans_lt (by norm_num))⟩
+  | nil => exact support_unit (Model.tensorList_dim [])
   | cons Y T ih =>
     have my := sub List.mem_cons_self
     obtain ⟨M⟩ := (Model.isFibonacciType_iff _).mp (letters Y my)
-    obtain ⟨s,a⟩ := ih fun _ h => sub (List.mem_cons_of_mem _ h)
-    let p := (Model.tensorList T).tensorProduct Y
-    exact ⟨s.product (support_single my M) p,step p letters red s a my⟩
+    exact (ih fun _ h => sub (List.mem_cons_of_mem _ h)).product
+      (support_single my M) ((Model.tensorList T).tensorProduct Y)
 
 end Complex
 variable {X Y : Model k} {L : List (Model k)}
@@ -162,12 +162,25 @@ theorem Reduced.complex (r : Reduced L) : Reduced (L.map Model.complexRepresenta
   rw [Model.complexRepresentative_class,Model.complexRepresentative_class,← map_neg] at e
   exact r A a B b ((fieldComparison k).injective e)
 
-/-- Transport the complex product test back through the dimension-minimality criterion. -/
+theorem Letters.propertyS (l : Letters L) : PropertySProduct.Letters L :=
+  fun X m => (l X m).propertyS
+
+theorem Letters.oriented (l : Letters L) : PropertySProduct.Oriented L :=
+  fun X m => (l X m).ne_neg
+
+theorem Reduced.propertyS (r : Reduced L) : PropertySProduct.Reduced L :=
+  List.pairwise_iff_forall_sublist.mpr fun h =>
+    r _ (h.subset List.mem_cons_self) _ (h.subset (List.mem_cons_of_mem _ List.mem_cons_self))
+
+theorem Letters.reduced_iff (l : Letters L) : Reduced L ↔ PropertySProduct.Reduced L := by
+  refine ⟨Reduced.propertyS,fun h _ x _ y => ?_⟩
+  apply List.Pairwise.forall_of_forall_of_flip (l:=L)
+    (R:=fun X Y : Model k => classOf X ≠ -classOf Y) l.oriented h _ x y
+  exact List.Pairwise.imp (fun {X Y} n e => n (by rw [e,neg_neg])) h
+
 theorem anisotropic (letters : Letters L) (red : Reduced L) :
-    IsCompletelyAnisotropic k (Model.tensorList L).C := by
-  apply (fieldComparison_anisotropic (Model.tensorList_complex_class L).symm
-    (Model.tensorList_complex_dim L)).mpr
-  exact (induction_aux letters.complex red.complex _ (List.Subset.refl _)).2
+    IsCompletelyAnisotropic k (Model.tensorList L).C :=
+  PropertySProduct.anisotropic letters.propertyS red.propertyS
 
 theorem dimension (letters : Letters L) :
     fusionGlobalFPDim (C:=(Model.tensorList L).C) k = (2 + φ) ^ L.length := by
@@ -179,16 +192,8 @@ theorem dimension (letters : Letters L) :
       ih (fun _ h => letters _ (List.mem_cons_of_mem _ h)),List.length_cons,pow_succ']
 
 theorem sum_eq_zero_iff (letters : Letters L) (red : Reduced L) :
-    (L.map classOf).sum = 0 ↔ L = [] := by
-  rw [← Model.tensorList_class,class_eq_zero_of_anisotropic_iff (anisotropic letters red),
-    dimension letters]
-  have h : 1 < 2 + φ := by linarith [Real.goldenRatio_pos]
-  constructor
-  · intro e
-    by_contra ne
-    exact (one_lt_pow₀ h (List.length_pos_iff.mpr ne).ne').ne' e
-  rintro rfl
-  simp
+    (L.map classOf).sum = 0 ↔ L = [] :=
+  PropertySProduct.sum_eq_zero_iff letters.propertyS red.propertyS
 
 omit [IsAlgClosed k] [CharZero k] in
 private theorem perm_pair (mx : X ∈ L) (my : Y ∈ L) (ne : X ≠ Y) :
@@ -212,22 +217,12 @@ theorem remove_pair (letters : Letters L) (mx : X ∈ L) (my : Y ∈ L)
   obtain ⟨T,t⟩ := perm_pair mx my ne
   have h : Letters T := fun U m => letters U
     (t.mem_iff.mpr (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ m)))
-  have z : classOf (Model.tensorList L) = classOf (Model.tensorList T) := by
-    rw [Model.tensorList_class,Model.tensorList_class,(t.map classOf).sum_eq,
-      List.map_cons,List.map_cons,List.sum_cons,List.sum_cons,e,neg_add_cancel_left]
-  exact ⟨T,h,t,z⟩
+  exact ⟨T,h,t,PropertySProduct.cancel t e⟩
 
-/-- Conversely, a pair of opposite letters can be removed without
-changing the Witt class. This contradicts minimality of dimension. -/
+/-- Anisotropy is equivalent to absence of mutually reverse letters. -/
 theorem anisotropic_iff (letters : Letters L) :
-    IsCompletelyAnisotropic k (Model.tensorList L).C ↔ Reduced L := by
-  refine ⟨?_,anisotropic letters⟩
-  intro a X mx Y my e
-  obtain ⟨T,h,t,z⟩ := remove_pair letters mx my e
-  have d := (anisotropic_iff_minimal_dimension _).mp a _ z
-  rw [dimension letters,dimension h,t.length_eq] at d
-  exact (pow_lt_pow_right₀ (show 1 < 2 + φ by linarith [Real.goldenRatio_pos])
-    (show T.length < (X :: Y :: T).length by simp)).not_ge d
+    IsCompletelyAnisotropic k (Model.tensorList L).C ↔ Reduced L :=
+  (PropertySProduct.anisotropic_iff letters.propertyS).trans letters.reduced_iff.symm
 
 theorem replicate (N : X.IsFibonacciType) (n : ℕ) :
     Letters (List.replicate n X) ∧ Reduced (List.replicate n X) := by
@@ -248,25 +243,17 @@ variable {X Y : Model k}
 
 theorem power_anisotropic (N : X.IsFibonacciType) (n : ℕ) :
     IsCompletelyAnisotropic k (X.tensorPower n).C :=
-  FibonacciProduct.anisotropic (replicate (X:=X) N n).1 (replicate (X:=X) N n).2
+  (N.propertyS.power_anisotropic_iff n).mpr (.inr N.ne_neg)
 
 theorem power_minimal (N : X.IsFibonacciType) (n : ℕ)
     (h : n • classOf X = classOf Y) :
     (2 + φ) ^ n ≤ fusionGlobalFPDim (C:=Y.C) k := by
-  have q := (anisotropic_iff_minimal_dimension _).mp (N.power_anisotropic n)
-    Y ((Model.tensorPower_class X n).trans h)
-  rwa [Model.tensorPower_dim,N.globalFPDim] at q
+  simpa only [N.globalFPDim] using N.propertyS.power_minimal N.ne_neg n h
 
 /-- Infinite order in the categorical Witt group, for either orientation
 of the Fibonacci or Yang–Lee fusion category. -/
-theorem order (N : X.IsFibonacciType) : addOrderOf (classOf X) = 0 := by
-  rw [addOrderOf_eq_zero_iff']
-  intro n pos e
-  have q := N.power_minimal (Y:=vec k) n (e.trans vec_zero.symm)
-  have d : fusionGlobalFPDim (C:=(vec k).C) k = 1 :=
-    FiniteVectorSpaces.fusionGlobalFPDim_eq_one k
-  exact (one_lt_pow₀ (show 1 < 2 + φ by linarith [Real.goldenRatio_pos]) pos.ne').not_ge
-    (q.trans d.le)
+theorem order (N : X.IsFibonacciType) : addOrderOf (classOf X) = 0 :=
+  N.propertyS.order_zero N.ne_neg
 
 theorem zsmul_injective (N : X.IsFibonacciType) :
     Function.Injective fun n : ℤ => n • classOf X := by

@@ -5,85 +5,85 @@ Created: 2026-12-23 01:43:44 +08:00
 -/
 module
 
-public import CatLib.Models.IzumiXu.Symbols
+public import CatLib.Models.IzumiXu.Faces
+public import CatLib.Models.IzumiXu.Representatives
+public import CatLib.Models.IzumiXu.UnitPentagon
 
-/-! # The Izumi–Xu pentagon in all multiplicity spaces
+/-! # The two C₃ near-group pentagons
 
-The two sides are computed over the eight integer coefficients of a
-common numerator. Summation runs over the actual fusion multiplicities.
+Translation of a vertex preserves the pentagon, since the phases on
+internal triangles cancel. First reduce the inputs to the unit and X.
+On four X inputs we can translate the three successive vertices of
+the source tree in order. At each step we normalize a group label
+or a character, without disturbing the previous choices.
 -/
 
 @[expose] public section
 namespace CatLib.IzumiXu
-open Coeff
+open FusionMultiplicity.IntegerSymbols
 
-def leftNumerator (a b c d e x p z t : Label) (i j k l m n : ℕ) : R :=
-  sumLabels fun y => sum (multiplicity b c y) fun h =>
-    sum (multiplicity a y p) fun u => sum (multiplicity y d t) fun v =>
-      times (times (numerator a b c p x i j y h u) (numerator a y d e p u k t v n))
-        (numerator b c d t y h v z l m)
+namespace Translation
+variable (s : Branch)
 
-def rightNumerator (a b c d e x p z t : Label) (i j k l m n : ℕ) : R :=
-  sum (multiplicity x z e) fun g =>
-    times (numerator x c d e p j k z l g) (numerator a b z e x i g t m n)
+def pick (x : Label) (i : ℕ) : Mark :=
+  if x.val < 3 then Fin.ofNat 3 x.val else -(Fin.ofNat 3 i)
 
-private theorem by_label {P : Label → Prop} (h₀ : P 0) (h₁ : P 1) (h₂ : P 2) (h₃ : P 3) :
-    ∀ a, P a := by
-  intro a
-  fin_cases a <;> assumption
+theorem normalize : ∀ (a x : Label) (i : Fin (rule s a 3 x)),
+    Normal ((action s).edge 0 (pick x i) x)
+      ((action s).slot 0 0 (pick x i) a 3 x i) := by
+  cases s <;> decide +kernel
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 28000000 in
-private theorem pentagon_integer : ∀ (a b c d e x : Label) (i : Fin (multiplicity a b x))
-    (p : Label) (j : Fin (multiplicity x c p)) (k : Fin (multiplicity p d e))
-    (z : Label) (l : Fin (multiplicity c d z)) (t : Label)
-    (m : Fin (multiplicity b z t)) (n : Fin (multiplicity a t e)),
-    leftNumerator a b c d e x p z t i j k l m n =
-      times scale (rightNumerator a b c d e x p z t i j k l m n) := by
-  -- Subdivide the integer checks to bound kernel memory on the 45-dimensional block.
-  refine by_label ?_ ?_ ?_ ?_
-  · as_aux_lemma => decide +kernel
-  · as_aux_lemma => decide +kernel
-  · as_aux_lemma => decide +kernel
-  refine by_label ?_ ?_ ?_ ?_
-  · as_aux_lemma => decide +kernel
-  · as_aux_lemma => decide +kernel
-  · as_aux_lemma => decide +kernel
-  refine by_label ?_ ?_ ?_ ?_
-  · as_aux_lemma => decide +kernel
-  · as_aux_lemma => decide +kernel
-  · as_aux_lemma => decide +kernel
-  refine by_label ?_ ?_ ?_ ?_
-  · as_aux_lemma => decide +kernel
-  · as_aux_lemma => decide +kernel
-  · as_aux_lemma => decide +kernel
-  refine by_label ?_ ?_ ?_ ?_
-  · as_aux_lemma => decide +kernel
-  · as_aux_lemma => decide +kernel
-  · as_aux_lemma => decide +kernel
-  refine by_label ?_ ?_ ?_ ?_
-  · as_aux_lemma => decide +kernel
-  · as_aux_lemma => decide +kernel
-  · as_aux_lemma => decide +kernel
-  intro i
-  fin_cases i
-  all_goals as_aux_lemma => decide +kernel
+theorem preserve : ∀ (a x : Label) (i : Fin (rule s a 3 x)), Normal x i →
+    Normal ((action s).edge 0 0 x) ((action s).slot 0 0 0 a 3 x i) := by
+  cases s <;> decide +kernel
 
-/-- The two maps around the pentagon agree on every input and output
-multiplicity index, including the 45-dimensional blocks. -/
-theorem pentagon (a b c d e x : Label) (i : Fin (multiplicity a b x))
-    (p : Label) (j : Fin (multiplicity x c p)) (k : Fin (multiplicity p d e))
-    (z : Label) (l : Fin (multiplicity c d z)) (t : Label)
-    (m : Fin (multiplicity b z t)) (n : Fin (multiplicity a t e)) :
-    (∑ y : Label, ∑ h : Fin (multiplicity b c y), ∑ u : Fin (multiplicity a y p),
-      ∑ v : Fin (multiplicity y d t), F a b c p x i j y h u * F a y d e p u k t v n *
-        F b c d t y h v z l m) =
-    ∑ g : Fin (multiplicity x z e), F x c d e p j k z l g * F a b z e x i g t m n := by
-  have h := congrArg value (pentagon_integer a b c d e x i p j k z l t m n)
-  simp only [leftNumerator, rightNumerator, value_times, value_sumLabels, value_sum] at h
-  simp_rw [F, div_mul_div_comm, ← Finset.sum_div]
-  rw [div_eq_div_iff (by norm_num) (by norm_num)]
-  rw [value_scale] at h
-  linear_combination 324 * h
+set_option maxHeartbeats 1200000
+
+private theorem two_normal (x : Label) (i : Fin (rule s 3 3 x)) (p : Label)
+    (j : Fin (rule s x 3 p)) (e : Label) (k : Fin (rule s p 3 e))
+    (hi : Normal x i) (hj : Normal p j) :
+    ∀ (z : Label) (l : Fin (rule s 3 3 z)) (t : Label)
+      (m : Fin (rule s 3 z t)) (n : Fin (rule s 3 t e)),
+      (symbols s).PentagonEntry 3 3 3 3 e x i p j k z l t m n := by
+  intro z l t m n
+  apply (action s).transportEntry (rotate s) (identity s) (last s (pick e k))
+    (last s _) (last s _) (last s _)
+  exact representatives s _ _ (preserve s 3 x i hi) _ _ (preserve s x p j hj)
+    _ _ (normalize s p e k) _ _ _ _ _
+
+private theorem one_normal (x : Label) (i : Fin (rule s 3 3 x)) (p : Label)
+    (j : Fin (rule s x 3 p)) (e : Label) (k : Fin (rule s p 3 e))
+    (hi : Normal x i) :
+    ∀ (z : Label) (l : Fin (rule s 3 3 z)) (t : Label)
+      (m : Fin (rule s 3 z t)) (n : Fin (rule s 3 t e)),
+      (symbols s).PentagonEntry 3 3 3 3 e x i p j k z l t m n := by
+  intro z l t m n
+  apply (action s).transportEntry (rotate s) (last s (pick p j)) (third s _)
+    (third s _) (third s _) (identity s)
+  exact two_normal s _ _ _ _ _ _ (preserve s 3 x i hi) (normalize s x p j) _ _ _ _ _
+
+theorem all_X : (symbols s).PentagonAt 3 3 3 3 := by
+  intro e x i p j k z l t m n
+  apply (action s).transportEntry (rotate s) (third s (pick x i)) (identity s)
+    (second s _) (second s _) (third s _)
+  exact one_normal s _ _ _ _ _ _ (normalize s 3 x i) _ _ _ _ _
+
+theorem standard_inputs (a b c d : Fin 2) :
+    (symbols s).PentagonAt (standard a) (standard b) (standard c) (standard d) := by
+  by_cases h : a = 0 ∨ b = 0 ∨ c = 0 ∨ d = 0
+  · exact mixed s _ _ _ _ h
+  push Not at h
+  simp only [standard, ite_eq_right h.1, ite_eq_right h.2.1, ite_eq_right h.2.2.1, ite_eq_right h.2.2.2]
+  exact all_X s
+
+end Translation
+
+open Translation
+
+/-- The five associativity maps agree on every multiplicity path. -/
+theorem pentagon (s : Branch) : (symbols s).Pentagon :=
+  (action s).of_orbits (rotate s) 0 standard (by cases s <;> decide +kernel)
+    (by cases s <;> decide +kernel) (Translation.first s) (second s) (third s)
+    (last s) (standard_inputs s)
 
 end CatLib.IzumiXu

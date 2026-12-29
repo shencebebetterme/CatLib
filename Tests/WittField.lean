@@ -71,3 +71,8 @@ example (x : WittGroup k)
 #print axioms CatLib.Witt.Model.IsFibonacciType.power_not_weak
 #print axioms CatLib.Witt.FibonacciProduct.coordinatesOver
 #print axioms CatLib.Witt.pointedIsingFibonacciCoordinatesOver
+
+example : Nat.card (Quotient (modelEquivalence (fun X : Model k => X.IsFibonacciType))) = 4 :=
+  card_fibonacci_braided k
+
+#print axioms CatLib.Witt.card_fibonacci_braided

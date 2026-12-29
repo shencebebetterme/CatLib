@@ -45,10 +45,10 @@ theorem exists_fibonacciModelOver (i : Bool × Bool) :
   let N := ofFibonacciNumbering (Fibonacci.orientedModel i.1 i.2)
   have p : fieldComparison k x = fibonacciClass i.1 i.2 :=
     (fieldComparison k).apply_symm_apply _
-  obtain ⟨X,r,np,e⟩ := (fieldComparison_nonpointed k x 2).mp
-    ⟨ofFibonacci (Fibonacci.orientedModel i.1 i.2),N.rank,N.nonpointed,
+  obtain ⟨X,h,e⟩ := (fieldComparison_nonpointed k x 2).mp
+    ⟨ofFibonacci (Fibonacci.orientedModel i.1 i.2),⟨N.rank,N.nonpointed⟩,
       (fibonacciClass_eq i.1 i.2).symm.trans p.symm⟩
-  exact ⟨X,⟨r,np⟩,by rw [e,p]⟩
+  exact ⟨X,h,by rw [e,p]⟩
 
 /-- A categorical representative with the specified tensor form and orientation. -/
 def fibonacciModelOver (i : Bool × Bool) : Model k :=
@@ -71,37 +71,40 @@ theorem unique_class (h : X.IsFibonacciType) :
   rw [← X.complexRepresentative_class]
   exact fibonacci_unique_class (X:=X.complexRepresentative) N
 
+theorem unique_representative (h : X.IsFibonacciType) :
+    ∃! i, classOf X = classOf (fibonacciModelOver k i) := by
+  have u (i : Bool × Bool) : classOf X = classOf (fibonacciModelOver k i) ↔
+      fieldComparison k (classOf X) = fibonacciClass i.1 i.2 := by
+    rw [← (fieldComparison k).injective.eq_iff,fibonacciModelOver_class]
+  simpa only [u] using h.unique_class
+
 theorem unique_model (h : X.IsFibonacciType) :
     ∃! i : Bool × Bool, Nonempty (LinearBraidedEquivalence k X.C (fibonacciModelOver k i).C) := by
-  have e (i : Bool × Bool) :
-      Nonempty (LinearBraidedEquivalence k X.C (fibonacciModelOver k i).C) ↔
-        fieldComparison k (classOf X) = fibonacciClass i.1 i.2 := by
-    rw [← TensorCategory.isBraidedEquivalent_iff_nonempty,← h.eq_iff (fibonacciModelOver_type k i),
-      ← (fieldComparison k).injective.eq_iff,fibonacciModelOver_class]
-  simpa only [e] using h.unique_class
+  simpa only [fun i => class_eq_iff_braided (X:=X) (Y:=fibonacciModelOver k i) h.anisotropic
+    (fibonacciModelOver_type k i).anisotropic] using h.unique_representative
 
 end Model.IsFibonacciType
 
+/-- Witt classes are a complete invariant on this family. -/
+theorem fibonacci_classified :
+    ClassifiedBy (modelEquivalence (fun X : Model k => X.IsFibonacciType))
+      (fun X => classOf X.val) (fun x => ∃ X : Model k, X.IsFibonacciType ∧ classOf X = x) :=
+  anisotropic_classified _ (fun _ h => h.anisotropic)
+
 /-- Exactly the four oriented models, as elements of the Witt group. -/
 def fibonacciClasses : Bool × Bool ≃
-    {x : WittGroup k // ∃ X : Model k, X.IsFibonacciType ∧ classOf X = x} := by
-  let f := fun i : Bool × Bool =>
-    (⟨classOf (fibonacciModelOver k i),_,fibonacciModelOver_type k i,rfl⟩ :
-      {x : WittGroup k // ∃ X : Model k, X.IsFibonacciType ∧ classOf X = x})
-  refine Equiv.ofBijective f ⟨?_,?_⟩
-  · intro i j e
-    have t : classOf (fibonacciModelOver k i) = classOf (fibonacciModelOver k j) :=
-      congrArg Subtype.val e
-    exact (fibonacciModelOver_type k i).unique_class.unique (fibonacciModelOver_class k i)
-      ((congrArg (fieldComparison k) t).trans (fibonacciModelOver_class k j))
-  rintro ⟨_,X,h,rfl⟩
-  obtain ⟨i,t,_⟩ := h.unique_class
-  exact ⟨i,Subtype.ext ((fieldComparison k).injective ((fibonacciModelOver_class k i).trans t.symm))⟩
+    {x : WittGroup k // ∃ X : Model k, X.IsFibonacciType ∧ classOf X = x} :=
+  representedClasses (fibonacciModelOver k) (fibonacciModelOver_type k)
+    (fun _ h => h.unique_representative)
 
 theorem card_fibonacciClasses :
     Nat.card {x : WittGroup k // ∃ X : Model k, X.IsFibonacciType ∧ classOf X = x} = 4 := by
   rw [← Nat.card_congr (fibonacciClasses k)]
   simp
+
+theorem card_fibonacci_braided :
+    Nat.card (Quotient (modelEquivalence (fun X : Model k => X.IsFibonacciType))) = 4 := by
+  rw [Nat.card_congr (fibonacci_classified k).classesEquiv,card_fibonacciClasses]
 
 /-- The two independent infinite cycles over an arbitrary ground field. -/
 def fibonacciCoordinatesOver : ℤ × ℤ ≃+ fibonacciSubgroup k :=
@@ -187,11 +190,7 @@ characteristic-zero field, with no pivotal or ribbon hypothesis. -/
 theorem unique_fibonacci_form :
     ∃! i : Bool × Bool, Nonempty (LinearBraidedEquivalence k C (fibonacciModelOver k i).C) := by
   obtain ⟨X,h,⟨e⟩⟩ := exists_fibonacci_model k r np
-  have t (i : Bool × Bool) :
-      Nonempty (LinearBraidedEquivalence k C (fibonacciModelOver k i).C) ↔
-        Nonempty (LinearBraidedEquivalence k X.C (fibonacciModelOver k i).C) :=
-    ⟨fun ⟨v⟩ => ⟨e.symm.trans v⟩,fun ⟨v⟩ => ⟨e.trans v⟩⟩
-  simpa only [t] using h.unique_model
+  exact unique_model_of_equivalence (X:=X) (fibonacciModelOver k) e h.unique_model
 
 end Unbundled
 end CatLib.Witt

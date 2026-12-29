@@ -288,8 +288,8 @@ open CatLib CatLib.CyclotomicMean
 #print axioms IzumiXu.t_square
 #print axioms IzumiXu.omega_square
 #print axioms IzumiXu.Coeff.value_times
-#print axioms IzumiXu.left_inverse
-#print axioms IzumiXu.right_inverse
+#print axioms IzumiXu.rows
+#print axioms IzumiXu.columns
 #print axioms IzumiXu.pentagon
 #print axioms IzumiXu.recoupling
 #print axioms IzumiXu.vacuum

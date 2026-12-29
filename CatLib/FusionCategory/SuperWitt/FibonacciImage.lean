@@ -5,7 +5,7 @@ Created: 2026-12-30 01:22:09 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.SuperWitt.PointedCoordinates
+public import CatLib.FusionCategory.SuperWitt.PropertySImage
 public import CatLib.FusionCategory.Witt.PointedIsingFibonacci
 
 /-! # The Fibonacci generators after superization
@@ -26,42 +26,21 @@ def fibonacciImage (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] :
   (fibonacciSubgroup k).map (baseChange k)
 
 theorem fibonacci_mem_pointedImage_iff {x : WittGroup k} (h : x ∈ fibonacciSubgroup k) :
-    baseChange k x ∈ (pointedSubgroup k).map (baseChange k) ↔ x = 0 := by
-  constructor
-  · rintro ⟨y,p,e⟩
-    have d : x - y ∈ isingSubgroup k := by
-      rw [← kernel_eq_isingSubgroup,AddMonoidHom.mem_ker,map_sub,e,sub_self]
-    exact AddSubgroup.disjoint_def.mp fibonacci_disjoint_pointed_ising h
-      (AddSubgroup.mem_sup.mpr ⟨y,p,x-y,d,add_sub_cancel _ _⟩)
-  rintro rfl
-  rw [map_zero]
-  exact AddSubgroup.zero_mem _
+    baseChange k x ∈ (pointedSubgroup k).map (baseChange k) ↔ x = 0 :=
+  propertyS_mem_pointedImage_iff (fibonacciSubgroup_le_propertyS h)
 
 theorem injective_on_fibonacci :
-    Set.InjOn (baseChange k) (fibonacciSubgroup k : Set (WittGroup k)) := by
-  intro x hx y hy e
-  apply sub_eq_zero.mp
-  apply (fibonacci_mem_pointedImage_iff ((fibonacciSubgroup k).sub_mem hx hy)).mp
-  rw [map_sub,e,sub_self]
-  exact AddSubgroup.zero_mem _
+    Set.InjOn (baseChange k) (fibonacciSubgroup k : Set (WittGroup k)) :=
+  injective_on_propertyS.mono fibonacciSubgroup_le_propertyS
 
 theorem fibonacciImage_disjoint :
-    Disjoint (fibonacciImage k) ((pointedSubgroup k).map (baseChange k)) := by
-  rw [AddSubgroup.disjoint_def]
-  rintro _ ⟨x,h,rfl⟩ p
-  rw [(fibonacci_mem_pointedImage_iff h).mp p,map_zero]
+    Disjoint (fibonacciImage k) ((pointedSubgroup k).map (baseChange k)) :=
+  propertySImage_disjoint.mono_left (AddSubgroup.map_mono fibonacciSubgroup_le_propertyS)
 
 /-- Superization retains the full rank-two free abelian subgroup. -/
 def fibonacciImageEquiv (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] :
-    fibonacciSubgroup k ≃+ fibonacciImage k := by
-  let f := ((baseChange k).comp (fibonacciSubgroup k).subtype).codRestrict (fibonacciImage k)
-    (fun x => ⟨x.val,x.property,rfl⟩)
-  refine AddEquiv.ofBijective f ⟨?_,?_⟩
-  · intro x y e
-    exact Subtype.ext (injective_on_fibonacci x.property y.property (congrArg Subtype.val e))
-  intro z
-  obtain ⟨x,h,e⟩ := z.property
-  exact ⟨⟨x,h⟩,Subtype.ext e⟩
+    fibonacciSubgroup k ≃+ fibonacciImage k :=
+  Coordinates.imageOfInjOn (baseChange k) _ injective_on_fibonacci
 
 def fibonacciImageCoordinates : ℤ × ℤ ≃+ fibonacciImage ℂ :=
   fibonacciCoordinates.trans (fibonacciImageEquiv ℂ)

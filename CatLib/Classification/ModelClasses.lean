@@ -31,6 +31,18 @@ theorem ofModels (m : I → X) (h : ∀ x, ∃! i, s.r (m i) x) :
     exact ⟨fun e => (h y).choose_spec.2 _ (s.trans hx e), fun e =>
       s.trans (s.symm hx) (by rw [e]; exact hy)⟩
 
+/-- When each label has a distinct value in a common codomain and every
+value is realized, the labels classify equality of those values. -/
+theorem ofValues {Y : Type*} {g : X → Y} {v : I → Y}
+    (hv : Function.Injective v) (e : ∀ x, v (f x) = g x)
+    (r : ∀ i, ∃ x, g x = v i) :
+    ClassifiedBy (Setoid.ker g) f (fun _ => True) where
+  exists_iff i := by
+    obtain ⟨x,h⟩ := r i
+    exact iff_of_true trivial ⟨x,hv ((e x).trans h)⟩
+  equiv_iff x y := by
+    rw [Setoid.ker_def,← hv.eq_iff,e,e]
+
 /-- Equivalence to the entire set of labels when every label occurs. -/
 def labelsEquiv (h : ClassifiedBy s f (fun _ => True)) : Quotient s ≃ I :=
   h.classesEquiv.trans (Equiv.subtypeUnivEquiv fun _ => trivial)

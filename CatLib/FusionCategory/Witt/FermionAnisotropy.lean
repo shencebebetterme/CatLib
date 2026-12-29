@@ -24,12 +24,8 @@ contradicts preservation of a nontrivial positive central charge. -/
 theorem anisotropic : IsCompletelyAnisotropic ℂ X.C := by
   let := SimpleClass.fintype ℂ X.C
   obtain ⟨r,hr,e⟩ := x.ribbon
-  intro A a ha
-  by_contra proper
-  have lo := two_le_fusionFPDim_of_nontrivial_algebra ℂ A ha.not_isZero proper
-  have hi := two_le_local_globalFPDim_of_charge_ne_one (X := X) hr (e.trans_ne nz) A ha
-  rw [x.dim] at hi
-  nlinarith
+  exact anisotropic_of_lt_eight_of_ne_zero (X:=X) (by rw [x.dim]; norm_num)
+    (fun h => (e.trans_ne nz) (charge_eq_one_of_class_zero h hr))
 
 /-- In the same Witt class, any representative with trivial group of
 invertibles must admit a proper condensation. Otherwise uniqueness of

@@ -288,8 +288,8 @@ open CatLib CatLib.CyclotomicMean
 #check IzumiXu.t_square
 #check IzumiXu.omega_square
 #check IzumiXu.Coeff.value_times
-#check IzumiXu.left_inverse
-#check IzumiXu.right_inverse
+#check IzumiXu.rows
+#check IzumiXu.columns
 #check IzumiXu.pentagon
 #check IzumiXu.recoupling
 #check IzumiXu.vacuum

@@ -54,12 +54,12 @@ theorem slots_card (a b c : Label) :
   exact (Fintype.card_congr e).trans (Fintype.card_fin _)
 
 /-- Extend a table by zero on every forbidden path. -/
-def supported (K : Table Label 𝕜) (a b c e : Label) (x y : ChannelPath) : 𝕜 :=
+def supported {𝕜 : Type} [Zero 𝕜] (K : Table Label 𝕜) (a b c e : Label) (x y : ChannelPath) : 𝕜 :=
   if D.rules.leftValid a b c e x ∧ D.rules.rightValid a b c e y then
     K a b c e x.1 x.2.1.val x.2.2.val y.1 y.2.1.val y.2.2.val
   else 0
 
-theorem supported_legal (K : Table Label 𝕜) (a b c e : Label) (x y : ChannelPath) :
+theorem supported_legal {𝕜 : Type} [Zero 𝕜] (K : Table Label 𝕜) (a b c e : Label) (x y : ChannelPath) :
     D.supported K a b c e x y ≠ 0 → D.rules.leftValid a b c e x ∧ D.rules.rightValid a b c e y := by
   intro h
   by_contra hn

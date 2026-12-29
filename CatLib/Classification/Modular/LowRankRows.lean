@@ -137,12 +137,7 @@ theorem factor_cover (m : r.IsModular ℂ) (h : Nat.card (SimpleClass C) = 4)
   let := SimpleClass.fintype ℂ C
   let := BraidedFusionCategory.ofExisting ℂ S.Category
   let := BraidedFusionCategory.ofExisting ℂ S.centralizer.Category
-  obtain ⟨e,lt,lt'⟩ := S.rank_factors hs a b
-  rw [h] at e lt lt'
-  have two : Nat.card (SimpleClass S.Category) = 2 := by
-    interval_cases Nat.card (SimpleClass S.Category) <;> omega
-  rw [two] at e
-  have two' : Nat.card (SimpleClass S.centralizer.Category) = 2 := by omega
+  obtain ⟨two,two',_⟩ := S.rank_factors_small hs a b (by rw [h];decide)
   obtain ⟨i,hi⟩ := two_cover hs two
   obtain ⟨j,hj⟩ := two_cover (S.modular_centralizer r m hs) two'
   obtain ⟨l,hl,w⟩ := product_row i j
@@ -165,10 +160,7 @@ theorem cover (m : r.IsModular ℂ) (h : Nat.card (SimpleClass C) = n) :
     ∃ i, Relabels (categoryRule ℂ C) (rows n i).table := by
   by_cases p : r.IsPrimeModular ℂ
   · exact prime_cover lo hi p h
-  have eq : n = 4 := by
-    by_contra ne
-    have hp : Nat.Prime n := by interval_cases n <;> first | decide | contradiction
-    exact p (RibbonStructure.isPrimeModular_of_prime_rank m (by rwa [h]))
+  have eq : n = 4 := h.symm.trans (m.rank_four_of_nonprime p (h.le.trans hi))
   rw [eq] at h ⊢
   obtain ⟨i,_,w⟩ := nonprime_cover m h p
   exact ⟨i,w⟩

@@ -6,70 +6,76 @@ Created: 2026-12-23 01:47:54 +08:00
 module
 
 public import CatLib.Models.IzumiXu.Channels
+public import CatLib.Models.IzumiXu.Inverses
 public import CatLib.Models.IzumiXu.Pentagon
 public import CatLib.FusionCategory.FusionMultiplicity.LineDuality
 public import CatLib.FusionCategory.FusionMultiplicity.Numbering
 public import CatLib.FusionCategory.Grothendieck.TableDimension
 
-/-! # The near-group fusion category of type ℤ/3 + 3 -/
+/-! # Two near-group fusion categories on C₃ -/
 
 @[expose] public section
 noncomputable section
 namespace CatLib.IzumiXu
 open CategoryTheory FusionMultiplicity
 
-def recoupling : rules.Recoupling ℂ :=
-  channels.recoupling F G left_inverse right_inverse pentagon triangle
+variable (s : Branch)
+
+def recoupling : (rules s).Recoupling ℂ :=
+  (evaluation s).recoupling (channels s) rfl (rows s) (columns s) (pentagon s) (triangle s)
 
 theorem vacuum (a : Label) :
-    recoupling.F a (dual a) a a rules.vacuum rules.vacuum = if a = 3 then (t:ℂ)/3 else 1 := by
-  change channels.supported F a (dual a) a a (0,0,0) (0,0,0) = _
-  rw [eval_forward,(vacuum_num a).1]
+    (recoupling s).F a (dual a) a a (rules s).vacuum (rules s).vacuum =
+      if a = 3 then (t s:ℂ)/3 else 1 := by
+  change (channels s).supported (F s) a (dual a) a a (0,0,0) (0,0,0) = _
+  unfold F
+  rw [(evaluation s).forward,(vacuum_num s a).1]
   split
   · norm_num [Coeff.value,Coeff.realPart,Coeff.ground]; ring
   · norm_num
 
 theorem vacuum_ne (a : Label) :
-    recoupling.F a (dual a) a a rules.vacuum rules.vacuum ≠ 0 := by
+    (recoupling s).F a (dual a) a a (rules s).vacuum (rules s).vacuum ≠ 0 := by
   rw [vacuum]
   split
-  · exact div_ne_zero (by exact_mod_cast t_pos.ne') (by norm_num)
+  · exact div_ne_zero (by exact_mod_cast (t_pos s).ne') (by norm_num)
   · exact one_ne_zero
 
-theorem vacuum_eq (a : Label) : recoupling.G (dual a) a (dual a) (dual a)
-    rules.vacuum rules.vacuum = recoupling.F a (dual a) a a rules.vacuum rules.vacuum := by
-  change channels.supported G (dual a) a (dual a) (dual a) (0,0,0) (0,0,0) =
-    channels.supported F a (dual a) a a (0,0,0) (0,0,0)
-  rw [eval_forward,eval_inverse,(vacuum_num a).2]
+theorem vacuum_eq (a : Label) : (recoupling s).G (dual a) a (dual a) (dual a)
+    (rules s).vacuum (rules s).vacuum =
+      (recoupling s).F a (dual a) a a (rules s).vacuum (rules s).vacuum := by
+  change (channels s).supported (G s) (dual a) a (dual a) (dual a) (0,0,0) (0,0,0) =
+    (channels s).supported (F s) a (dual a) a a (0,0,0) (0,0,0)
+  unfold F G
+  rw [(evaluation s).forward,(evaluation s).inverse,(vacuum_num s a).2]
 
-theorem vacuum_unique : ∀ a i, rules.allows (dual a) a rules.unit i =
-    decide (i = rules.unitSlot) := by decide +kernel
+abbrev Category := (recoupling s).Space
 
-abbrev Category := recoupling.Space
+instance : RigidCategory (Category s) :=
+  (recoupling s).rigidOfDualLabels dual involutive fun a =>
+    (recoupling s).exactPairingOfVacuum a (dual a) (vacuum_unique s a)
+      (vacuum_ne s a) (vacuum_eq s a)
 
-instance : RigidCategory Category :=
-  recoupling.rigidOfDualLabels dual involutive fun a =>
-    recoupling.exactPairingOfVacuum a (dual a) (vacuum_unique a) (vacuum_ne a) (vacuum_eq a)
+instance fusionStructure : FusionCategory ℂ (Category s) :=
+  FusionCategory.ofExisting ℂ (Category s)
 
-instance fusionStructure : FusionCategory ℂ Category := FusionCategory.ofExisting ℂ Category
+def labels := (recoupling s).numbering (Equiv.refl Label)
 
-def labels := recoupling.numbering (Equiv.refl Label)
+theorem table (a b c : Label) : categoryTable ℂ (labels s) a b c = rule s a b c := by
+  rw [labels,(recoupling s).categoryTable_numbering]
+  exact (channels s).slots_card a b c
 
-theorem table (a b c : Label) : categoryTable ℂ labels a b c = multiplicity a b c := by
-  rw [labels,recoupling.categoryTable_numbering]
-  exact channels.slots_card a b c
+def dimension (i : Label) : ℝ := if i = 3 then s.mult + t s else 1
 
-def dimension (i : Label) : ℝ := if i = 3 then (3 + Real.sqrt 21)/2 else 1
-
-theorem character : (categoryTable ℂ labels).DimensionCharacter dimension := by
+theorem character : (categoryTable ℂ (labels s)).DimensionCharacter (dimension s) := by
   constructor
-  · intro i; unfold dimension; split <;> positivity
+  · intro i; have := t_pos s; unfold dimension; split <;> positivity
   · intro i j
     simp_rw [table]
-    fin_cases i <;> fin_cases j <;> norm_num [dimension,Fin.sum_univ_four,multiplicity]
-    nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 21)]
+    fin_cases i <;> fin_cases j <;> norm_num [dimension,Fin.sum_univ_four,rule]
+    nlinarith [t_square s]
 
-theorem fp (i : Label) : fusionFPDim ℂ (labels i).rep = dimension i :=
-  (categoryTable_fpDim ℂ labels i).symm.trans (character.fpDim_eq i)
+theorem fp (i : Label) : fusionFPDim ℂ (labels s i).rep = dimension s i :=
+  (categoryTable_fpDim ℂ (labels s) i).symm.trans ((character s).fpDim_eq i)
 
 end CatLib.IzumiXu

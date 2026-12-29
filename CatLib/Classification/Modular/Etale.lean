@@ -18,6 +18,7 @@ public import CatLib.FusionCategory.Fibonacci.PointedTwists
 public import CatLib.Models.Ising.FusionRules
 public import CatLib.Models.SlTwo.EvenEtale
 public import CatLib.Models.SlTwo.LevelFour.Etale
+public import CatLib.FusionCategory.Grothendieck.CategoryRelabeling
 
 /-! # Connected étale algebras in modular categories of ranks two through five
 
@@ -48,17 +49,11 @@ private theorem prime_counts : ∀ a : LowRankPointed.Label, a.Prime →
 
 variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
 
-private theorem labelled {n : ℕ} {t : FusionTable n}
-    (h : FusionTable.Relabels (categoryRule ℂ C) t) :
-    ∃ e : Fin n ≃ SimpleClass C, categoryTable ℂ e = t := by
-  obtain ⟨e,w⟩ := h.symm
-  exact ⟨e,funext fun i => funext fun j => funext fun l => (w i j l).symm⟩
-
 private theorem even_of_relabels {m : ℕ} (pos : 0 < m)
     (h : FusionTable.Relabels (categoryRule ℂ C) (psu2Rule m)) :
     IsCompletelyAnisotropic ℂ C := by
-  obtain ⟨e,w⟩ := labelled (h.trans (FusionTable.relabels_reindex
-    (SlTwo.evenTable (2 * m + 1)) (evenLabels m)))
+  obtain ⟨e,w⟩ := (h.trans (FusionTable.relabels_reindex
+    (SlTwo.evenTable (2 * m + 1)) (evenLabels m))).exists_categoryTable
   exact SlTwo.even_anisotropic (ℓ := 2 * m + 1) (by omega) (by omega) e w
 
 /-- Among the nonpointed standard rules, only SU(2) at level four
@@ -89,9 +84,9 @@ theorem nonpointed_standard_etale (s : ModularData.IsStandardRule (categoryRule 
     exact Or.inl (even_of_relabels (m := 3) (by decide) (h.trans adjointSeven_labels))
   | adjointNine =>
     exact Or.inl (even_of_relabels (m := 4) (by decide) (h.trans adjointNine_labels))
-  | suTwoFour => exact Or.inr (labelled (h.trans suTwoFour_labels))
+  | suTwoFour => exact Or.inr (h.trans suTwoFour_labels).exists_categoryTable
   | adjointThreeFour =>
-    obtain ⟨e,w⟩ := labelled h
+    obtain ⟨e,w⟩ := h.exists_categoryTable
     exact Or.inl (RankFive.adjoint_anisotropic ℂ e w nd r)
 
 namespace RibbonStructure
@@ -197,22 +192,19 @@ variable {r : RibbonStructure C} (m : r.IsModular ℂ)
     (lo : 2 ≤ Nat.card (SimpleClass C)) (hi : Nat.card (SimpleClass C) ≤ 5)
 include m lo hi
 
+omit lo in
 private theorem nonprime_cases (p : ¬ r.IsPrimeModular ℂ) :
     IsCompletelyAnisotropic ℂ C ∨ IsPointedTensorCategory (C := C) ∨
       ∃ e : Fin 4 ≃ SimpleClass C, categoryTable ℂ e = RankFour.Model.fibonacciSquared.table ∧
         twistScalar ℂ r (e 3) = 1 := by
   let := SimpleClass.fintype ℂ C
-  have four : Nat.card (SimpleClass C) = 4 := by
-    by_contra n
-    apply p
-    apply isPrimeModular_of_prime_rank m
-    interval_cases Nat.card (SimpleClass C) <;> first | decide | contradiction
+  have four := m.rank_four_of_nonprime p hi
   obtain ⟨i,hi,h⟩ := LowRankModular.nonprime_cover m four p
   rcases hi with rfl|rfl|rfl
   · exact .inr (.inl (Shape.kleinFour.groupOfSimples h).choose_spec.isPointed)
-  · obtain ⟨e,t⟩ := labelled h
+  · obtain ⟨e,t⟩ := h.exists_categoryTable
     exact .inl ((⟨e,t⟩ : Fibonacci.PointedFactors C).completelyAnisotropic m)
-  · obtain ⟨e,t⟩ := labelled h
+  · obtain ⟨e,t⟩ := h.exists_categoryTable
     let P : Fibonacci.SquareFactors C := ⟨e,t⟩
     by_cases u : twistScalar ℂ r (P.index 3) = 1
     · exact .inr (.inr ⟨e,t,u⟩)
@@ -235,7 +227,7 @@ theorem etale_classification :
     · exact .inl ⟨h,a⟩
     · exact .inr (.inl ⟨h,e⟩)
     exact .inr (.inr ⟨h,.inr (.inl e)⟩)
-  rcases m.nonprime_cases lo hi p with a|pt|⟨e,t,u⟩
+  rcases m.nonprime_cases hi p with a|pt|⟨e,t,u⟩
   · exact .inl ⟨completelyAnisotropic_iff_card.mp a,a⟩
   · let := PointedFusionCategory.ofExisting ℂ C pt
     have nd := r.isMugerNondegenerate_of_isModular ℂ m
@@ -307,7 +299,7 @@ theorem proper_condensation {A : C} [MonObj A] (ha : IsConnectedEtaleAlgebraObje
     rcases h with ⟨four,t⟩|⟨five,t⟩
     · exact .inl ⟨four,.inl d,t⟩
     exact .inr ⟨five,d,t⟩
-  rcases m.nonprime_cases lo hi p with a|pt|⟨e,t,_⟩
+  rcases m.nonprime_cases hi p with a|pt|⟨e,t,_⟩
   · exact (ne (a A ha)).elim
   · let := PointedFusionCategory.ofExisting ℂ C pt
     have nd := r.isMugerNondegenerate_of_isModular ℂ m

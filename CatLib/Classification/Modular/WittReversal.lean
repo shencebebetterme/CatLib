@@ -11,6 +11,7 @@ public import CatLib.Classification.RankFive.Modular.AdjointTensor
 public import CatLib.FusionCategory.Fermionic.IsingGenerator
 public import CatLib.FusionCategory.Fibonacci.PointedComparison
 public import CatLib.Models.SlTwo.EvenChoices
+public import CatLib.FusionCategory.Grothendieck.CategoryRelabeling
 
 /-! # Reversal of a minimal modular representative
 
@@ -52,21 +53,13 @@ theorem reverse_wittClass (m : r.IsModular ℂ) :
     mr.wittClass = -w :=
   m.nondegenerateModel.wittClass_reverse
 
-private theorem table {n : ℕ} {t : FusionTable n} {u d} (p : t.Laws u d)
-    (h : FusionTable.Relabels (categoryRule ℂ C) t) :
-    ∃ e : Fin n ≃ SimpleClass C, categoryTable ℂ e = t := by
-  let := SimpleClass.fintype ℂ C
-  obtain ⟨q⟩ := (categorification_iff_relabels ℂ p).mpr h
-  let X : FusionTable.Realization ℂ p := { C := C, identification := q }
-  exact ⟨q.indices,X.categoryTable_indices⟩
-
 local notation "Reversible" => @IsBraidedEquivalent ℂ _ C _ _ _ _ C _ _ _ _ _ (reverseBraiding C)
 
 private theorem even {d : ℕ} (pos : 0 < d)
     (h : FusionTable.Relabels (categoryRule ℂ C) (psu2Rule d)) :
     ¬ Reversible := by
-  obtain ⟨e,w⟩ := table (SlTwo.evenTable_laws (2 * d + 1))
-    (h.trans (FusionTable.relabels_reindex _ (evenLabels d)))
+  obtain ⟨e,w⟩ := (h.trans (FusionTable.relabels_reindex
+    (SlTwo.evenTable (2 * d + 1)) (evenLabels d))).exists_categoryTable
   exact SlTwo.even_not_braided_reverse (ℓ := 2 * d + 1) (by omega) (by omega) e w
 
 private theorem square [Fintype (SimpleClass C)] (P : Fibonacci.SquareFactors C)
@@ -116,16 +109,16 @@ theorem pointed_of_self_inverse (m : r.IsModular ℂ)
   · exact np (Shape.cyclicFour.groupOfSimples h).choose_spec.isPointed
   · exact np (Shape.kleinFour.groupOfSimples h).choose_spec.isPointed
   · exact even (d := 3) (by decide) (h.trans adjointSeven_labels) v
-  · obtain ⟨e,w⟩ := table (RankFour.Model.table_laws .fibonacciTimesC2) h
+  · obtain ⟨e,w⟩ := h.exists_categoryTable
     exact Fibonacci.PointedFactors.not_braided_reverse ⟨e,w⟩ v
-  · obtain ⟨e,w⟩ := table (RankFour.Model.table_laws .fibonacciSquared) h
+  · obtain ⟨e,w⟩ := h.exists_categoryTable
     exact square ⟨e,w⟩ r a v
   · exact np (Shape.cyclicFive.groupOfSimples h).choose_spec.isPointed
-  · obtain ⟨e,w⟩ := table (SlTwo.table_laws 4) (h.trans suTwoFour_labels)
+  · obtain ⟨e,w⟩ := (h.trans suTwoFour_labels).exists_categoryTable
     exact (by decide : (1:ℕ) ≠ 2)
       ((completelyAnisotropic_iff_card.mp a).symm.trans (SlTwo.LevelFour.card_etale e w))
   · exact even (d := 4) (by decide) (h.trans adjointNine_labels) v
-  · obtain ⟨e,w⟩ := table (RankFive.table_laws .adjointSU3Level4) h
+  · obtain ⟨e,w⟩ := h.exists_categoryTable
     exact Complex.primitive_ne_inv (by decide) (AdjointThreeFour.primitive w r)
       ((AdjointThreeFour.reversed_iff w w r r).mp v)
 

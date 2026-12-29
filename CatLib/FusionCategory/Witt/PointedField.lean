@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Witt.PointedIsingCoordinates
 public import CatLib.FusionCategory.Witt.FieldRepresentatives
+public import CatLib.FusionCategory.Witt.WeakField
 
 /-! # Pointed and Ising coordinates in characteristic zero
 
@@ -37,23 +38,38 @@ theorem fieldComparison_presents (x : WittGroup k) (n : ℕ) :
     Presents (fieldComparison k x) n ↔ Presents x n := by
   rw [presents_iff_representative,presents_iff_representative,fieldComparison_representative]
 
-theorem fieldComparison_pointed :
-    (pointedSubgroup k).map (fieldComparison k).toAddMonoidHom = pointedSubgroup ℂ := by
+/-- Transfer a subgroup specified by the possible sizes of pointed representatives. -/
+theorem fieldComparison_sizes {S : AddSubgroup (WittGroup k)} {T : AddSubgroup (WittGroup ℂ)}
+    (sizes : ℕ → ℕ) (s : ∀ x, x ∈ S ↔ ∃ i, Presents x (sizes i))
+    (t : ∀ x, x ∈ T ↔ ∃ i, Presents x (sizes i)) :
+    S.map (fieldComparison k).toAddMonoidHom = T := by
   refine (AddSubgroup.map_equiv_eq_comap_symm (fieldComparison k) _).trans ?_
   ext x
-  change (fieldComparison k).symm x ∈ pointedSubgroup k ↔ _
-  rw [presents_iff,presents_iff]
-  exact exists_congr fun n => by
-    rw [← fieldComparison_presents,(fieldComparison k).apply_symm_apply]
-
-theorem fieldComparison_primary (p : Nat.Primes) :
-    (pointedPrimary k p).map (fieldComparison k).toAddMonoidHom = pointedPrimary ℂ p := by
-  refine (AddSubgroup.map_equiv_eq_comap_symm (fieldComparison k) _).trans ?_
-  ext x
-  change (∃ i : ℕ, Presents ((fieldComparison k).symm x) (p.val^i)) ↔
-    ∃ i : ℕ, Presents x (p.val^i)
+  change (fieldComparison k).symm x ∈ S ↔ _
+  rw [s,t]
   exact exists_congr fun i => by
     rw [← fieldComparison_presents,(fieldComparison k).apply_symm_apply]
+
+theorem fieldComparison_pointed :
+    (pointedSubgroup k).map (fieldComparison k).toAddMonoidHom = pointedSubgroup ℂ :=
+  fieldComparison_sizes k id (fun _ => presents_iff) (fun _ => presents_iff)
+
+theorem fieldComparison_primary (p : Nat.Primes) :
+    (pointedPrimary k p).map (fieldComparison k).toAddMonoidHom = pointedPrimary ℂ p :=
+  fieldComparison_sizes k (fun i => p.val ^ i) (fun _ => Iff.rfl) (fun _ => Iff.rfl)
+
+theorem fieldComparison_square (p : Nat.Primes) :
+    (pointedSquare k p).map (fieldComparison k).toAddMonoidHom = pointedSquare ℂ p :=
+  fieldComparison_sizes k (fun i => (p.val ^ i)^2) (fun _ => Iff.rfl) (fun _ => Iff.rfl)
+
+/-- The overlap consists exactly of the square-dimensional two-primary classes. -/
+theorem pointed_ising_intersection :
+    isingSubgroup k ⊓ pointedSubgroup k = pointedSquare k ⟨2,Nat.prime_two⟩ := by
+  apply AddSubgroup.map_injective (f:=(fieldComparison k).toAddMonoidHom)
+    (fieldComparison k).injective
+  rw [AddSubgroup.map_inf _ _ _ (fieldComparison k).injective,fieldComparison_ising,
+    fieldComparison_pointed,fieldComparison_square,pointedSquare_two,Fermionic.isingSubgroup_eq,
+    Signature.pointed_intersection]
 
 theorem fieldComparison_sup :
     (pointedSubgroup k ⊔ isingSubgroup k).map (fieldComparison k).toAddMonoidHom =
@@ -126,16 +142,13 @@ theorem pointed_ising_exponent {x : WittGroup k}
 
 /-- Natale's decomposition now gives unique coordinates on the Witt
 classes of weakly group-theoretical categories. -/
-theorem weak_coordinates {K : Type} [Field K] [IsAlgClosed K] [CharZero K] {X : Model K}
+theorem weak_coordinates {K : Type*} [Field K] [IsAlgClosed K] [CharZero K] {X : Model K}
     (w : IsWeaklyGroupTheoreticalFusion K X.C) :
-    ∃! a, (pointedIsingCoordinatesOver K a).val = classOf X := by
-  let t := pointedIsingCoordinatesOver K
-  obtain ⟨a,e⟩ := t.surjective ⟨classOf X,weak_mem_pointed_ising (Z:=X) w⟩
-  exact ⟨a,congrArg Subtype.val e,fun b h => t.injective
-    ((Subtype.ext h).trans e.symm)⟩
+    ∃! a, (pointedIsingCoordinatesOver K a).val = classOf X :=
+  Coordinates.unique _ (weak_mem_pointed_ising_over (X:=X) w)
 
-theorem weak_exponent {K : Type} [Field K] [IsAlgClosed K] [CharZero K] {X : Model K}
+theorem weak_exponent {K : Type*} [Field K] [IsAlgClosed K] [CharZero K] {X : Model K}
     (w : IsWeaklyGroupTheoreticalFusion K X.C) : 16 • classOf X = 0 :=
-  pointed_ising_exponent (weak_mem_pointed_ising (Z:=X) w)
+  pointed_ising_exponent (weak_mem_pointed_ising_over (X:=X) w)
 
 end CatLib.Witt

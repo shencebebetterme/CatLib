@@ -98,8 +98,8 @@ theorem ix_table : categoryTable ℂ ixLabels = IzumiXu.multiplicity := by
   · rw [l,g]
   · rw [mul,m]
 
-theorem comparison : categoryTable ℂ ixLabels = categoryTable ℂ IzumiXu.labels := by
+theorem comparison : categoryTable ℂ ixLabels = categoryTable ℂ (IzumiXu.labels .three) := by
   rw [ix_table]
-  exact funext fun i => funext fun j => funext fun k => (IzumiXu.table i j k).symm
+  exact funext fun i => funext fun j => funext fun k => (IzumiXu.table .three i j k).symm
 
 end CatLib.WZW.ExceptionalThree

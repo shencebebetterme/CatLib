@@ -56,6 +56,31 @@ local notation "J" => Witt.classOf Ising.model
 
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
 
+/-- Superization loses at most a factor of sixteen in the order. -/
+theorem baseChange_order_dvd (x : WittGroup k) :
+    addOrderOf (baseChange k x) ∣ addOrderOf x ∧
+    addOrderOf x ∣ 16 * addOrderOf (baseChange k x) := by
+  constructor
+  · apply addOrderOf_dvd_of_nsmul_eq_zero
+    rw [← map_nsmul,addOrderOf_nsmul_eq_zero,map_zero]
+  apply addOrderOf_dvd_of_nsmul_eq_zero
+  rw [mul_smul]
+  apply pointed_ising_exponent
+  apply AddSubgroup.mem_sup_right
+  rw [← kernel_eq_isingSubgroup,AddMonoidHom.mem_ker,map_nsmul,addOrderOf_nsmul_eq_zero]
+
+@[simp] theorem baseChange_torsion_iff (x : WittGroup k) :
+    IsOfFinAddOrder (baseChange k x) ↔ IsOfFinAddOrder x := by
+  obtain ⟨a,b⟩ := baseChange_order_dvd x
+  rw [← not_iff_not,← addOrderOf_eq_zero_iff,← addOrderOf_eq_zero_iff]
+  constructor
+  · intro h
+    rw [h,zero_dvd_iff] at a
+    exact a
+  intro h
+  rw [h,zero_dvd_iff,mul_eq_zero] at b
+  exact b.resolve_left (by decide)
+
 theorem pointed_ising_image :
     (pointedSubgroup k ⊔ isingSubgroup k).map (baseChange k) =
       (pointedSubgroup k).map (baseChange k) := by
@@ -66,16 +91,13 @@ theorem pointed_ising_image :
   rw [h]
   exact AddSubgroup.zero_mem _
 
-/-- Apply superization to a compatible choice of Ising generator and pointed coordinates. -/
-def pointedImageFrom (I : ZMod 16 ≃+ isingSubgroup k)
-    (E : ((ZMod 16 × ZMod 2) × OddPointedCoordinates) ≃+
-      ↥(pointedSubgroup k ⊔ isingSubgroup k))
-    (e : ∀ a, (E ((a,0),0)).val = (I a).val) :
-    (ZMod 2 × OddPointedCoordinates) ≃+ (pointedSubgroup k).map (baseChange k) := by
-  refine (Coordinates.imageRight (AddEquiv.prodAssoc.symm.trans E) (baseChange k)
-    ?_).trans (AddEquiv.addSubgroupCongr pointed_ising_image)
+/-- Superization in any coordinates splitting off the Ising kernel. -/
+def quotientIsing {A B : Type*} [AddCommGroup A] [AddCommGroup B]
+    {H : AddSubgroup (WittGroup k)} (I : A ≃+ isingSubgroup k)
+    (E : A × B ≃+ H) (e : ∀ a, (E (a,0)).val = (I a).val) :
+    B ≃+ H.map (baseChange k) := by
+  apply Coordinates.imageRight E (baseChange k)
   intro x
-  change baseChange k x = 0 ↔ ∃ a, (E ((a,0),0)).val = x
   rw [← AddMonoidHom.mem_ker,kernel_eq_isingSubgroup]
   constructor
   · intro h
@@ -84,6 +106,15 @@ def pointedImageFrom (I : ZMod 16 ≃+ isingSubgroup k)
   rintro ⟨a,rfl⟩
   rw [e]
   exact (I a).property
+
+/-- Apply superization to a compatible choice of Ising generator and pointed coordinates. -/
+def pointedImageFrom (I : ZMod 16 ≃+ isingSubgroup k)
+    (E : ((ZMod 16 × ZMod 2) × OddPointedCoordinates) ≃+
+      ↥(pointedSubgroup k ⊔ isingSubgroup k))
+    (e : ∀ a, (E ((a,0),0)).val = (I a).val) :
+    (ZMod 2 × OddPointedCoordinates) ≃+ (pointedSubgroup k).map (baseChange k) :=
+  (quotientIsing I (AddEquiv.prodAssoc.symm.trans E) e).trans
+    (AddEquiv.addSubgroupCongr pointed_ising_image)
 
 /-- Complete coordinates for the pointed image. -/
 def pointedImageCoordinates :

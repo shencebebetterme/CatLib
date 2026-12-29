@@ -6,6 +6,7 @@ Created: 2026-12-30 03:06:10 +08:00
 module
 
 public import CatLib.Models.TambaraYamagami.Klein.Forms
+public import CatLib.Classification.Modular.Pointed.Labels
 
 /-! # The five quadratic forms on the Klein four-group
 
@@ -24,15 +25,20 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 8000
 
-def quarter (a : ZMod 4) := cyclicBicharacter 4 a 1
+def quarter (a : ZMod 4) := LowRankPointed.root a
 
 theorem quarter_add (a b : ZMod 4) : quarter (a+b) = quarter a * quarter b :=
-  map_add_left (χ:=cyclicBicharacter 4) _ _ _
+  LowRankPointed.root_add a b
 
-theorem quarter_zero : quarter 0 = 1 := map_zero_left (χ:=cyclicBicharacter 4) _
+theorem quarter_zero : quarter 0 = 1 := LowRankPointed.root_zero
+
+theorem quarter_eq_cyclic (a : ZMod 4) : quarter a = cyclicBicharacter 4 a 1 := by
+  apply Units.ext
+  rw [coe_cyclicBicharacter_eq_stdAddChar,mul_one]
+  rfl
 
 theorem quarter_one : (quarter 1 : ℂ) = Complex.I := by
-  rw [quarter,coe_cyclicBicharacter,show (1 : ZMod 4).val = 1 by decide]
+  rw [quarter_eq_cyclic,coe_cyclicBicharacter,show (1 : ZMod 4).val = 1 by decide]
   convert Complex.exp_pi_div_two_mul_I using 2
   push_cast
   ring
@@ -59,17 +65,23 @@ def Shape.form : Shape → Form
   | Hplus | Hminus => .hyperbolic
   | _ => .diagonal
 
+/-- Index of the same underlying quadratic form in the low-rank
+pointed tables. No spherical sign is needed for the refinement. -/
+def Shape.index : Shape → ℕ
+  | Hplus => 0
+  | Hminus => 1
+  | Iplus => 2
+  | Imixed => 3
+  | Iminus => 4
+
+def Shape.coordinates (s : Shape) := LowRankPointed.Shape.kleinRow s.index 0
+
 /-- Exponents on the three nonzero vectors in the order e₁, e₂, e₁+e₂. -/
-def Shape.values : Shape → ZMod 4 × ZMod 4 × ZMod 4
-  | Hplus => (0,0,2)
-  | Hminus => (2,2,2)
-  | Iplus => (1,1,2)
-  | Imixed => (1,3,0)
-  | Iminus => (3,3,2)
+def Shape.values (s : Shape) : ZMod 4 × ZMod 4 × ZMod 4 :=
+  (s.coordinates.1,s.coordinates.2.1,s.coordinates.2.2.1)
 
 def Shape.table (s : Shape) (x : K) : ZMod 4 :=
-  if x = 0 then 0 else if x = e₁ then s.values.1
-  else if x = e₂ then s.values.2.1 else s.values.2.2
+  (LowRankPointed.Klein.table s.coordinates).q (Multiplicative.ofAdd x)
 
 theorem Shape.polarization :
     ∀ s : Shape, ∀ x y, s.table (x+y) =
@@ -125,18 +137,29 @@ theorem Shape.sum (s : Shape) : ∑ x, (s.refinement.val x : ℂ) = s.gauss := b
       Finset.sum_insert (by decide),Finset.sum_singleton]
     rfl
   rw [w]
-  cases s <;> simp only [gauss,values,quarter_zero,Units.val_one,quarter_one,quarter_two,
+  cases s <;> simp only [gauss,values,coordinates,index,LowRankPointed.Shape.kleinRow,quarter_zero,Units.val_one,quarter_one,quarter_two,
     quarter_three] <;> ring
 
+/-- The underlying pointed label uses the identical quadratic form. -/
+def Shape.label (s : Shape) : LowRankPointed.Label :=
+  ⟨.kleinFour,⟨s.index,by cases s <;> decide +kernel⟩⟩
+
+theorem Shape.refinement_label (s : Shape) (x : K) :
+    s.refinement.val x = s.label.form.q (Multiplicative.ofAdd x) := rfl
+
+theorem Shape.label_injective : Function.Injective Shape.label := by
+  intro s t h
+  have hi : s.index = t.index :=
+    congrArg (fun a : LowRankPointed.Label => a.2.val) h
+  cases s <;> cases t <;> first | rfl | contradiction
+
 theorem Shape.eq_of_isometry {s t : Shape} (u : K ≃+ K)
-    (h : ∀ x y, t.form.pairing (u x) (u y) = s.form.pairing x y)
+    (_h : ∀ x y, t.form.pairing (u x) (u y) = s.form.pairing x y)
     (w : ∀ x, t.refinement.val (u x) = s.refinement.val x) : s = t := by
-  have e := Form.eq_of_isometry u h
-  have g : s.gauss = t.gauss := by
-    rw [← s.sum,← t.sum,← u.toEquiv.sum_comp (fun x => (t.refinement.val x : ℂ))]
-    exact Finset.sum_congr rfl (fun x _ => congrArg Units.val (w x).symm)
-  have r := congrArg Complex.re g
-  have i := congrArg Complex.im g
-  cases s <;> cases t <;> first | rfl | solve | norm_num [form] at e | norm_num [gauss] at r | norm_num [gauss] at i
+  let v : LowRankPointed.Klein ≃* LowRankPointed.Klein := AddEquiv.toMultiplicative u
+  have a : s.label.Describes t.label.form :=
+    ⟨v,fun x => w (show LowRankPointed.Klein from x).toAdd⟩
+  have b : t.label.Describes t.label.form := ⟨MulEquiv.refl _,fun _ => rfl⟩
+  exact label_injective (a.unique b)
 
 end CatLib.TambaraYamagami.Klein

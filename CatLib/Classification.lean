@@ -78,5 +78,11 @@ public import CatLib.Classification.Modular.GaloisCounts
 public import CatLib.Classification.Modular.GaloisPositive
 public import CatLib.Classification.Modular.GaloisRecognition
 public import CatLib.Classification.RankFour.AdjointSixClasses
+public import CatLib.Classification.Modular.SuperWittOverlap
+public import CatLib.Classification.RankFour.RepA4.Ordinary
+public import CatLib.Classification.RankFour.RepA4.Quotient
+public import CatLib.Classification.RankFive.RankFourModels
+public import CatLib.Classification.RankFour.RepD10.Realization
+public import CatLib.Classification.RankFour.RepD10.Quotient
 
 /-! # Classification theorems by rank -/

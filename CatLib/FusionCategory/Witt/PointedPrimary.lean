@@ -6,7 +6,7 @@ Created: 2026-12-30 00:21:55 +08:00
 module
 
 public import CatLib.FusionCategory.Signature.Pointed.Splitting
-public import Mathlib.Algebra.DirectSum.Module
+public import CatLib.FusionCategory.Witt.Coordinates
 
 /-! # Primary decomposition of the pointed Witt subgroup
 
@@ -138,30 +138,6 @@ theorem iSup_primeTo (p : Nat.Primes) :
   rw [add_sub_cancel_right] at t
   rw [AddSubgroup.disjoint_def.mp (pointedPrimary_disjoint k p) a t,zero_add]
   exact b
-
-section Sum
-variable {A ι : Type*} [AddCommGroup A] [DecidableEq ι]
-    {P : ι → AddSubgroup A} {T : AddSubgroup A}
-
-theorem sum_range_of_iSup (e : iSup P = T) :
-    (DirectSum.coeAddMonoidHom P).range = T := by
-  subst T
-  apply le_antisymm
-  · rintro _ ⟨s,rfl⟩
-    induction s using DirectSum.induction_on with
-    | zero => rw [map_zero]; exact AddSubgroup.zero_mem _
-    | of p a => rw [DirectSum.coeAddMonoidHom_of]; exact le_iSup P p a.property
-    | add x y hx hy => rw [map_add]; exact AddSubgroup.add_mem _ hx hy
-  refine iSup_le fun p x hx => ⟨DirectSum.of _ p ⟨x,hx⟩,?_⟩
-  exact DirectSum.coeAddMonoidHom_of P p ⟨x,hx⟩
-
-/-- Addition identifies an independent direct sum with its generated subgroup. -/
-def sumEquiv (h : iSupIndep P) (e : iSup P = T) :
-    (⨁ i, ↥(P i)) ≃+ T :=
-  (AddMonoidHom.ofInjective (f := DirectSum.coeAddMonoidHom P)
-    h.dfinsuppSumAddHom_injective).trans (AddEquiv.addSubgroupCongr (sum_range_of_iSup e))
-
-end Sum
 
 /-- The addition map realizes the pointed Witt group as the direct sum of
 its prime-power factors. -/

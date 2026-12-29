@@ -39,6 +39,27 @@ theorem ClosedSimpleClasses.rank_factors (S : ClosedSimpleClasses k C)
   rw [← Nat.card_prod]
   exact Nat.card_congr (S.multiplicationEquiv nd)
 
+/-- In ranks at most five every nontrivial modular factorization has
+two factors of rank two, and hence occurs in rank four. -/
+theorem ClosedSimpleClasses.rank_factors_small (S : ClosedSimpleClasses k C)
+    (hs : (r.pullback S.property.ι).IsModular k) (h₁ : S ≠ ClosedSimpleClasses.trivial k)
+    (h₂ : S ≠ ⊤) (hi : Nat.card (SimpleClass C) ≤ 5) :
+    Nat.card (SimpleClass S.Category) = 2 ∧
+    Nat.card (SimpleClass S.centralizer.Category) = 2 ∧
+    Nat.card (SimpleClass C) = 4 := by
+  obtain ⟨e,lt,lt'⟩ := S.rank_factors hs h₁ h₂
+  have up := lt.trans_le hi
+  interval_cases Nat.card (SimpleClass S.Category) <;> omega
+
+theorem RibbonStructure.IsModular.rank_four_of_nonprime (hm : r.IsModular k)
+    (p : ¬ r.IsPrimeModular k) (hi : Nat.card (SimpleClass C) ≤ 5) :
+    Nat.card (SimpleClass C) = 4 := by
+  by_contra n
+  apply p
+  refine ⟨hm,fun S hs => ?_⟩
+  by_contra! h
+  exact n (S.rank_factors_small hs h.1 h.2 hi).2.2
+
 /-- A modular category of prime rank has no nontrivial proper modular
 subcategory. The universes of objects, morphisms and scalars are independent. -/
 theorem RibbonStructure.isPrimeModular_of_prime_rank (hm : r.IsModular k)

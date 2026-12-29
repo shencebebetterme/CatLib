@@ -75,14 +75,14 @@ theorem Model.pointed_iff_nat_card (X : Model L) :
   rw [Nat.card_eq_fintype_card,pointed_iff_globalFPDim_eq_rank L]
 
 theorem nonpointed_rank_iff (x : WittGroup L) (r : ℕ) :
-    (∃ X : Model L, Nat.card (SimpleClass X.C) = r ∧
-      ¬ IsPointedTensorCategory (C:=X.C) ∧ classOf X = x) ↔
+    (∃ X : Model L, (Nat.card (SimpleClass X.C) = r ∧
+      ¬ IsPointedTensorCategory (C:=X.C)) ∧ classOf X = x) ↔
       ∃ d : ℝ, d ≠ r ∧ HasRepresentative x r d := by
   constructor
-  · rintro ⟨X,rfl,p,rfl⟩
+  · rintro ⟨X,⟨rfl,p⟩,rfl⟩
     exact ⟨_,mt X.pointed_iff_nat_card.mpr p,X.representative⟩
   rintro ⟨d,ne,X,rfl,rfl,rfl⟩
-  exact ⟨X,rfl,mt X.pointed_iff_nat_card.mp ne,rfl⟩
+  exact ⟨X,⟨rfl,mt X.pointed_iff_nat_card.mp ne⟩,rfl⟩
 
 section
 variable [Algebra K L] [Algebra K M] (f : Comparison K L M) (g : Comparison K M L)
@@ -137,10 +137,10 @@ theorem fieldComparison_ising :
   (exists_field_comparison k).choose_spec.2
 
 theorem fieldComparison_nonpointed (x : WittGroup k) (r : ℕ) :
-    (∃ Y : Model ℂ, Nat.card (SimpleClass Y.C) = r ∧
-      ¬ IsPointedTensorCategory (C:=Y.C) ∧ classOf Y = fieldComparison k x) ↔
-    (∃ X : Model k, Nat.card (SimpleClass X.C) = r ∧
-      ¬ IsPointedTensorCategory (C:=X.C) ∧ classOf X = x) := by
+    (∃ Y : Model ℂ, (Nat.card (SimpleClass Y.C) = r ∧
+      ¬ IsPointedTensorCategory (C:=Y.C)) ∧ classOf Y = fieldComparison k x) ↔
+    (∃ X : Model k, (Nat.card (SimpleClass X.C) = r ∧
+      ¬ IsPointedTensorCategory (C:=X.C)) ∧ classOf X = x) := by
   rw [nonpointed_rank_iff,nonpointed_rank_iff]
   simp_rw [fieldComparison_representative]
 

@@ -53,10 +53,11 @@ theorem single {a b c e m n : I}
   rfl
 
 theorem scale_one {a b c d e f : Label}
-    (h : supportedNum false a b c d (e,0,0) (f,0,0) = scale) :
-    recoupling.F a b c d (e,0,0) (f,0,0) = 1 := by
-  change channels.supported F _ _ _ _ _ _ = _
-  rw [eval_forward,h]
+    (h : (channels .three).supported (symbols .three).numerator a b c d (e,0,0) (f,0,0) = scale) :
+    (recoupling .three).F a b c d (e,0,0) (f,0,0) = 1 := by
+  change (channels .three).supported (F .three) _ _ _ _ _ _ = _
+  unfold F
+  rw [(evaluation .three).forward,h]
   norm_num [scale,value,Coeff.realPart,ground]
 
 theorem groupData : SubgroupData joint S where
@@ -70,7 +71,7 @@ theorem groupData : SubgroupData joint S where
   trivial := by
     rintro _ ⟨a,rfl⟩ _ ⟨b,rfl⟩ _ ⟨c,rfl⟩
     refine single (gg a b) (gg b c) (gg (a+b) c) (by rw [add_assoc];exact gg _ _) ?_
-    change recoupling.F (g a) (g b) (g c) (g (a+b+c)) (g (a+b),0,0) (g (b+c),0,0) *
+    change (recoupling .three).F (g a) (g b) (g c) (g (a+b+c)) (g (a+b),0,0) (g (b+c),0,0) *
       TambaraYamagami.fSymbol chi tau (.grp a) (.grp b) (.grp c) (.grp (a+b+c)) (.grp (a+b)) (.grp (b+c)) = 1
     simp [TambaraYamagami.fSymbol,add_assoc]
     apply scale_one
@@ -85,7 +86,7 @@ def fixed : Bimod groupData.algebra groupData.algebra := by
     exact ((yg a d i).mp h).1.symm
   · rintro _ ⟨a,rfl⟩ _ ⟨b,rfl⟩ _ (rfl : Y = _)
     refine single (gg a b) (gy b) (gy _) (gy _) ?_
-    change recoupling.F (g a) (g b) 3 3 (g (a+b),0,0) (3,0,0) *
+    change (recoupling .three).F (g a) (g b) 3 3 (g (a+b),0,0) (3,0,0) *
       TambaraYamagami.fSymbol chi tau (.grp a) (.grp b) .duality .duality (.grp (a+b)) .duality = 1
     simp [TambaraYamagami.fSymbol]
     apply scale_one
@@ -93,7 +94,7 @@ def fixed : Bimod groupData.algebra groupData.algebra := by
     decide +kernel
   · rintro _ (rfl : Y = _) _ ⟨a,rfl⟩ _ ⟨b,rfl⟩
     refine single (yg a) (gg a b) (yg _) (yg _) ?_
-    change recoupling.F 3 (g a) (g b) 3 (3,0,0) (g (a+b),0,0) *
+    change (recoupling .three).F 3 (g a) (g b) 3 (3,0,0) (g (a+b),0,0) *
       TambaraYamagami.fSymbol chi tau .duality (.grp a) (.grp b) .duality .duality (.grp (a+b)) = 1
     simp [TambaraYamagami.fSymbol]
     apply scale_one
@@ -101,7 +102,7 @@ def fixed : Bimod groupData.algebra groupData.algebra := by
     decide +kernel
   · rintro _ ⟨a,rfl⟩ _ (rfl : Y = _) _ ⟨b,rfl⟩
     refine single (gy a) (yg b) (yg _) (gy _) ?_
-    change recoupling.F (g a) 3 (g b) 3 (3,0,0) (3,0,0) *
+    change (recoupling .three).F (g a) 3 (g b) 3 (3,0,0) (3,0,0) *
       TambaraYamagami.fSymbol chi tau (.grp a) .duality (.grp b) .duality .duality .duality = 1
     simpa [TambaraYamagami.fSymbol] using cancel a b
 

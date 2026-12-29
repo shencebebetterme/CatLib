@@ -10,6 +10,7 @@ public import CatLib.Classification.Modular.WZW
 public import CatLib.Classification.RankTwo.MainTheorem
 public import CatLib.Classification.RankThree.MainTheorem
 public import CatLib.Classification.RankThree.Consequences
+public import CatLib.Classification.RankFour.Braiding
 public import CatLib.Classification.RankFour.DualPairSpherical
 public import CatLib.Classification.RankFour.Invertible
 public import CatLib.Classification.RankFour.NearGroupBound
@@ -22,8 +23,9 @@ public import CatLib.Models.RankSix.Subrings
 
 /-! # Low-rank Grothendieck rings and obstructions to categorification
 
-Ranks two and three have classification theorems over `ℂ`. The unrestricted
-rank-four theorem `classification_of_rank_four` requires the [separate census](../papers/P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4/Impl/Full.lean).
+Ranks two, three and four have classification theorems over `ℂ`.
+The [rank-four proof](../CatLib/Classification/RankFour/Classification.lean)
+also identifies the distinguished basis of the Grothendieck ring.
 For ranks five and six, distinguish restrictions on arbitrary fusion categories
 from bounds that require membership in a particular list of tables.
 -/
@@ -76,12 +78,23 @@ from bounds that require membership in a particular list of tables.
 #check CatLib.RankFour.category_pointed_iff
 #check CatLib.RankFour.nearGroup_parameter
 
--- Among the `15` listed models, a match is unique. Their global dimension
+-- Every complex rank-four fusion category admits a spherical structure
+-- and realizes exactly one of the fifteen tables. Its global FP dimension
 -- is at most `24 + 12 * Real.sqrt 3`, with equality only for `.nearGroupC3Six`.
+#check CatLib.RankFour.spherical_of_rank_four
+#check CatLib.RankFour.classification_of_rank_four
+#check CatLib.RankFour.grothendieck_ring_iso_table_one
+#check CatLib.RankFour.rank_four_sharp_bounds
 #check CatLib.RankFour.Model.card
 #check CatLib.RankFour.Model.represents_iff
 #check CatLib.RankFour.Model.unique_of_represents
 #check CatLib.RankFour.Model.spectral_dimension_bound
+
+-- Exactly eight tables admit braided realizations. Each also admits a
+-- ribbon realization. These statements classify the underlying rings.
+#check CatLib.RankFour.Model.braided_realization_iff
+#check CatLib.RankFour.Model.ribbon_realization_iff
+#check CatLib.RankFour.braided_classification_of_rank_four
 
 /-! ## Rank five -/
 

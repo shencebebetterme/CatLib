@@ -24,9 +24,6 @@ set_option maxHeartbeats 700000
 
 namespace Label
 
-/-- The metric Klein group on which each nonunit has spin minus one. -/
-def threeFermion : Label := ⟨.kleinFour,1⟩
-
 private theorem four_fixed (a : Label) (h : a.rank = 4) :
     a.witt.val = -a.witt.val ↔ a.etaleCount ≠ 1 ∨ a.rank = 5 ∨ a = threeFermion := by
   rw [four_class h,← add_eq_zero_iff_eq_neg,← two_smul ℕ,← mul_smul,

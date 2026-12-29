@@ -92,13 +92,10 @@ def pointedBlockEquiv (p : Nat.Primes) : PointedBlock p ≃+ pointedPrimary ℂ 
 
 /-- Complete coordinates on the pointed subgroup over the complex numbers. -/
 def pointedCoordinates : (⨁ p, PointedBlock p) ≃+ pointedSubgroup ℂ :=
-  (DFinsupp.mapRange.addEquiv pointedBlockEquiv).trans (pointedDecomposition ℂ)
+  sumCoordinates pointedBlockEquiv (pointedPrimary_independent ℂ) (iSup_pointedPrimary ℂ)
 
 @[simp] theorem pointedCoordinates_of (p : Nat.Primes) (a : PointedBlock p) :
-    (pointedCoordinates (DirectSum.of PointedBlock p a)).val = (pointedBlockEquiv p a).val := by
-  have e : DFinsupp.mapRange.addEquiv pointedBlockEquiv (DirectSum.of PointedBlock p a) =
-      DirectSum.of _ p (pointedBlockEquiv p a) := by
-    exact DirectSum.map_of (fun i => (pointedBlockEquiv i).toAddMonoidHom) p a
-  rw [pointedCoordinates,AddEquiv.trans_apply,e,pointedDecomposition_of]
+    (pointedCoordinates (DirectSum.of PointedBlock p a)).val = (pointedBlockEquiv p a).val :=
+  sumCoordinates_of pointedBlockEquiv (pointedPrimary_independent ℂ) (iSup_pointedPrimary ℂ) p a
 
 end CatLib.Witt

@@ -66,10 +66,11 @@ open Coeff
 def g (a : Group) : Label := ⟨a.val,lt_trans a.val_lt (by decide)⟩
 
 theorem phase (a b : Group) :
-    recoupling.F (g a) 3 (g b) 3 (3,0,0) (3,0,0) = (phaseChar (a*b) : ℂ) := by
-  change channels.supported F _ _ _ _ _ _ = _
-  rw [eval_forward]
-  have e : ∀ a b : Group, supportedNum false (g a) 3 (g b) 3 (3,0,0) (3,0,0) =
+    (recoupling .three).F (g a) 3 (g b) 3 (3,0,0) (3,0,0) = (phaseChar (a*b) : ℂ) := by
+  change (channels .three).supported (F .three) _ _ _ _ _ _ = _
+  unfold F
+  rw [(evaluation .three).forward]
+  have e : ∀ a b : Group, (channels .three).supported (symbols .three).numerator (g a) 3 (g b) 3 (3,0,0) (3,0,0) =
       rot (a*b).val scale := by decide +kernel
   rw [e,phaseChar,Units.val_pow_eq_pow_val]
   generalize a*b = x
@@ -78,7 +79,7 @@ theorem phase (a b : Group) :
   linear_combination -omega_square
 
 theorem cancel (a b : Group) :
-    recoupling.F (g a) 3 (g b) 3 (3,0,0) (3,0,0) * (chi a b : ℂ) = 1 := by
+    (recoupling .three).F (g a) 3 (g b) 3 (3,0,0) (3,0,0) * (chi a b : ℂ) = 1 := by
   rw [phase]
   exact Units.mul_inv (phaseChar (a*b))
 

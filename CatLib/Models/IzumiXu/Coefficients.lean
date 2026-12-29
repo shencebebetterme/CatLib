@@ -9,12 +9,13 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic
 
-/-! # Exact coefficients of the Izumi–Xu recoupling
+/-! # Exact coefficients of the two nonintegral near-group models on C₃
 
-For δ = (3 + √21)/2, put t = 3/δ and u = 3/√δ. The eight integer
-coordinates are the square-free monomials in t, u and a cube root
-of unity. This suffices even for the phases from Evans–Gannon,
-since i√(1 + 1/δ) = u(3 + t)(1 + 2ω)/9.
+For multiplicity m = 3 or 6 and positive dimension δ, put t = 3/δ
+and u = 3/√δ. Then t² = 3 − mt and u² = 3t. Eight integral coordinates
+in the square-free monomials in t, u and a cube root of unity suffice
+with a common denominator of 72. In the multiplicity-six solution,
+√3 = (t+3)/2 and i/√(8√3) = (1+2ω)u(t+9)/72.
 -/
 
 @[expose] public section
@@ -22,14 +23,31 @@ namespace CatLib.IzumiXu
 
 abbrev Label := Fin 4
 
-noncomputable def t : ℝ := (Real.sqrt 21 - 3)/2
-theorem t_pos : 0 < t := by
-  unfold t
-  linarith [Real.lt_sqrt_of_sq_lt (by norm_num : (3:ℝ)^2 < 21)]
+/-- Cases with one or two copies of each C₃ character in the triple channel. -/
+inductive Branch where
+  | three
+  | six
+  deriving DecidableEq
 
-theorem t_square : t^2 = 3-3*t := by
-  unfold t
-  nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 21)]
+def Branch.mult : Branch → ℕ
+  | .three => 3
+  | .six => 6
+
+instance (s : Branch) : NeZero s.mult := by cases s <;> constructor <;> decide
+
+noncomputable def t : Branch → ℝ
+  | .three => (Real.sqrt 21 - 3)/2
+  | .six => 2*Real.sqrt 3-3
+
+theorem t_pos (s : Branch) : 0 < t s := by
+  cases s <;> norm_num [t]
+  · linarith [Real.lt_sqrt_of_sq_lt (by norm_num : (3:ℝ)^2 < 21)]
+  · linarith [Real.lt_sqrt_of_sq_lt (by norm_num : (3/2:ℝ)^2 < 3)]
+
+theorem t_square (s : Branch) : (t s)^2 = 3-s.mult*t s := by
+  cases s <;> norm_num [t,Branch.mult]
+  · nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 21)]
+  · nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3)]
 
 noncomputable def omega : ℂ := (-1 + (Real.sqrt 3:ℂ) * Complex.I)/2
 
@@ -43,74 +61,83 @@ abbrev K := ℤ × ℤ
 abbrev L := K × K
 abbrev R := L × L
 
+variable (s : Branch)
+
 def prod (x y : K) : K :=
-  (x.1*y.1+3*x.2*y.2,x.1*y.2+x.2*y.1-3*x.2*y.2)
+  (x.1*y.1+3*x.2*y.2,x.1*y.2+x.2*y.1-s.mult*x.2*y.2)
 
 def mul (x y : L) : L :=
-  (prod x.1 y.1 + prod (0,3) (prod x.2 y.2),prod x.1 y.2 + prod x.2 y.1)
+  (prod s x.1 y.1 + prod s (0,3) (prod s x.2 y.2),prod s x.1 y.2 + prod s x.2 y.1)
 
 def raw (x y : R) : R :=
-  (mul x.1 y.1 - mul x.2 y.2,mul x.1 y.2 + mul x.2 y.1 - mul x.2 y.2)
+  (mul s x.1 y.1 - mul s x.2 y.2,mul s x.1 y.2 + mul s x.2 y.1 - mul s x.2 y.2)
 
-def times (x y : R) : R := if x = 0 ∨ y = 0 then 0 else raw x y
+/- Evaluating coordinates before distributing a product lets the kernel
+reuse equal scalar products from different paths in the pentagon. -/
+def canonicalNat {α : Type} (n : ℕ) (f : ℕ → α) := match n with
+  | 0 => f 0
+  | i+1 => f (i+1)
+
+def canonicalInt {α : Type} (n : ℤ) (f : ℤ → α) := match n with
+  | .ofNat n => canonicalNat n fun x => f (.ofNat x)
+  | .negSucc n => canonicalNat n fun x => f (.negSucc x)
+
+def withK {α : Type} (x : K) (f : K → α) := canonicalInt x.1 fun a => canonicalInt x.2 fun b => f (a,b)
+def withL {α : Type} (x : L) (f : L → α) := withK x.1 fun a => withK x.2 fun b => f (a,b)
+def withR {α : Type} (x : R) (f : R → α) := withL x.1 fun a => withL x.2 fun b => f (a,b)
+
+theorem withR_apply {α : Type} (x : R) (f : R → α) : withR x f = f x := by
+  have hn (n : ℕ) (g : ℕ → α) : canonicalNat n g = g n := by cases n <;> rfl
+  have hi (n : ℤ) (g : ℤ → α) : canonicalInt n g = g n := by
+    cases n <;> simp [canonicalInt,hn]
+  simp only [withR,withL,withK,hi]
+
+def times (x y : R) : R :=
+  if x = 0 ∨ y = 0 then 0 else withR x fun a => withR y fun b => raw s a b
 
 def conj (x : R) : R := (x.1 - x.2, -x.2)
 
 def phase (x : R) : R := (-x.2,x.1-x.2)
 
-def scale : R := (((18,0),0),0)
+def scale : R := (((72,0),0),0)
 
-noncomputable def ground (x : K) : ℂ := x.1 + x.2 * (t:ℂ)
-noncomputable def realPart (x : L) : ℂ := ground x.1 + ground x.2 * (Real.sqrt (3*t):ℂ)
-noncomputable def value (x : R) : ℂ := realPart x.1 + realPart x.2 * omega
+noncomputable def ground (x : K) : ℂ := x.1 + x.2 * (t s:ℂ)
+noncomputable def realPart (x : L) : ℂ := ground s x.1 + ground s x.2 * (Real.sqrt (3*t s):ℂ)
+noncomputable def value (x : R) : ℂ := realPart s x.1 + realPart s x.2 * omega
 
-theorem ground_add (x y : K) : ground (x+y) = ground x + ground y := by
+theorem ground_add (x y : K) : ground s (x+y) = ground s x + ground s y := by
   simp [ground]; ring
-theorem ground_sub (x y : K) : ground (x-y) = ground x - ground y := by
+theorem ground_sub (x y : K) : ground s (x-y) = ground s x - ground s y := by
   simp [ground]; ring
-theorem ground_prod (x y : K) : ground (prod x y) = ground x * ground y := by
-  have eq : (t:ℂ)^2 = 3-3*(t:ℂ) := by exact_mod_cast t_square
+theorem ground_prod (x y : K) : ground s (prod s x y) = ground s x * ground s y := by
+  have eq : (t s:ℂ)^2 = 3-(s.mult:ℂ)*(t s:ℂ) := by exact_mod_cast t_square s
   simp [ground,prod]
   linear_combination -(x.2:ℂ)*y.2 * eq
 
-theorem realPart_add (x y : L) : realPart (x+y) = realPart x + realPart y := by
+theorem realPart_add (x y : L) : realPart s (x+y) = realPart s x + realPart s y := by
   simp [realPart,ground_add]; ring
-theorem realPart_sub (x y : L) : realPart (x-y) = realPart x - realPart y := by
+theorem realPart_sub (x y : L) : realPart s (x-y) = realPart s x - realPart s y := by
   simp [realPart,ground_sub]; ring
 
-theorem realPart_mul (x y : L) : realPart (mul x y) = realPart x * realPart y := by
-  have eq : (Real.sqrt (3*t):ℂ)^2 = 3*(t:ℂ) := by
-    have := t_pos
-    exact_mod_cast Real.sq_sqrt (by positivity : (0:ℝ) ≤ 3*t)
-  simp only [realPart,mul,ground_add,ground_prod,show ground (0,3) = 3*(t:ℂ) by norm_num [ground]]
-  linear_combination -ground x.2 * ground y.2 * eq
+theorem realPart_mul (x y : L) : realPart s (mul s x y) = realPart s x * realPart s y := by
+  have eq : (Real.sqrt (3*t s):ℂ)^2 = 3*(t s:ℂ) := by
+    have := t_pos s
+    exact_mod_cast Real.sq_sqrt (by positivity : (0:ℝ) ≤ 3*t s)
+  simp only [realPart,mul,ground_add,ground_prod,show ground s (0,3) = 3*(t s:ℂ) by norm_num [ground]]
+  linear_combination -ground s x.2 * ground s y.2 * eq
 
-theorem value_add (x y : R) : value (x+y) = value x + value y := by
+theorem value_add (x y : R) : value s (x+y) = value s x + value s y := by
   simp [value,realPart_add]; ring
 
-@[simp] theorem value_zero : value 0 = 0 := by simp [value,realPart,ground]
-@[simp] theorem value_scale : value scale = 18 := by norm_num [scale,value,realPart,ground]
+@[simp] theorem value_zero : value s 0 = 0 := by simp [value,realPart,ground]
+@[simp] theorem value_scale : value s scale = 72 := by norm_num [scale,value,realPart,ground]
 
-theorem value_times (x y : R) : value (times x y) = value x * value y := by
+theorem value_times (x y : R) : value s (times s x y) = value s x * value s y := by
   unfold times
   split
   · next h => rcases h with rfl|rfl <;> simp
-  simp only [value,raw,realPart_add,realPart_sub,realPart_mul]
-  linear_combination -realPart x.2 * realPart y.2 * omega_square
-
-def sum : ℕ → (ℕ → R) → R
-  | 0, _ => 0
-  | n+1, f => sum n f + f n
-
-theorem value_sum (n : ℕ) (f : ℕ → R) : value (sum n f) = ∑ j : Fin n, value (f j) := by
-  induction n with
-  | zero => simp [sum]
-  | succ n ih => rw [sum,value_add,ih,Fin.sum_univ_castSucc]; rfl
-
-def sumLabels (f : Label → R) : R := f 0 + f 1 + f 2 + f 3
-
-theorem value_sumLabels (f : Label → R) : value (sumLabels f) = ∑ i, value (f i) := by
-  simp [sumLabels,value_add,Fin.sum_univ_four,add_assoc]
+  simp only [withR_apply,value,raw,realPart_add,realPart_sub,realPart_mul]
+  linear_combination -realPart s x.2 * realPart s y.2 * omega_square
 
 end Coeff
 end CatLib.IzumiXu

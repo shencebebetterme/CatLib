@@ -78,5 +78,7 @@ public import CatLib.Models.TambaraYamagami.Klein.Center
 public import CatLib.Models.Haagerup.FusionRules
 public import CatLib.Models.RankFour.DimensionOrbits
 public import CatLib.Models.RankFour.AdjointE8
+public import CatLib.Models.TwoDTwo.Unitary
+public import CatLib.Models.IzumiXu.Catalog
 
 /-! # Concrete tensor categories and low-rank fusion rules -/

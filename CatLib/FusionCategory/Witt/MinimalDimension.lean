@@ -29,16 +29,39 @@ theorem anisotropic_of_lt_four (d : fusionGlobalFPDim (C:=X.C) k < 4) :
   intro Y s
   linarith [s.four_mul_globalFPDim_le,one_le_fusionGlobalFPDim k Y.C]
 
-/-- At the boundary, a proper condensation would force the Witt class to vanish. -/
-theorem anisotropic_of_le_four_of_ne_zero
-    (d : fusionGlobalFPDim (C:=X.C) k ≤ 4) (z : classOf X ≠ 0) :
+/-- A nonzero Witt class excludes the tensor unit as the only simple class. -/
+theorem two_le_globalFPDim_of_class_ne_zero (h : classOf X ≠ 0) :
+    2 ≤ fusionGlobalFPDim (C:=X.C) k := by
+  let := SimpleClass.fintype k X.C
+  have nt : Nontrivial (SimpleClass X.C) := by
+    by_contra! ht
+    have d := (fusionGlobalFPDim_eq_one_iff_unitClass (C:=X.C) k).mpr
+      (fun i => Subsingleton.elim i _)
+    exact h (zero_of_units X ((fusionGlobalFPDim_eq_one_iff_sumOfTensorUnits k).mp d))
+  apply le_trans _ (rank_le_globalFPDim (C:=X.C) k)
+  exact_mod_cast Fintype.one_lt_card_iff_nontrivial.mpr nt
+
+/-- The same bound after any connected étale condensation. -/
+theorem two_le_local_globalFPDim_of_class_ne_zero (h : classOf X ≠ 0) (A : X.C) [MonObj A]
+    (ha : IsConnectedEtaleAlgebraObject k A) :
+    2 * fusionFPDim k A ^ 2 ≤ fusionGlobalFPDim (C:=X.C) k := by
+  let := ha.1.1
+  let := LocalModules.braidedFusion k A ha
+  let := (LocalModules.braidedFusion k A ha).rigid
+  have e : 2 ≤ fusionGlobalFPDim (C:=LocalModules A) k :=
+    two_le_globalFPDim_of_class_ne_zero (X:=X.condense A ha)
+      (fun z => h ((condensation X A ha).trans z))
+  rw [LocalModules.globalFPDim k A ha X.nd] at e
+  exact (le_div_iff₀ (pow_pos (LocalModules.fpDim_pos_of_connectedEtale k ha) 2)).mp e
+
+/-- Below dimension eight, any proper condensation forces the Witt class to vanish. -/
+theorem anisotropic_of_lt_eight_of_ne_zero
+    (d : fusionGlobalFPDim (C:=X.C) k < 8) (z : classOf X ≠ 0) :
     IsCompletelyAnisotropic k X.C := by
   rw [anisotropic_iff_terminal]
   intro Y s
-  have y : fusionGlobalFPDim (C:=Y.C) k = 1 := by
-    linarith [s.four_mul_globalFPDim_le,one_le_fusionGlobalFPDim k Y.C]
-  exact z (s.class_eq.trans (zero_of_units Y
-    ((fusionGlobalFPDim_eq_one_iff_sumOfTensorUnits k).mp y)))
+  have y := two_le_globalFPDim_of_class_ne_zero (X:=Y) (fun h => z (s.class_eq.trans h))
+  linarith [s.four_mul_globalFPDim_le]
 
 theorem Step.globalFPDim_lt (s : Step X Y) :
     fusionGlobalFPDim (C:=Y.C) k < fusionGlobalFPDim (C:=X.C) k :=

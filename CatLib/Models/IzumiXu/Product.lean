@@ -19,12 +19,12 @@ set_option synthInstance.maxSize 4096
 
 open FusionMultiplicity
 abbrev I := Label × TYLabel
-abbrev M := Slot × Unit
+abbrev M := Fin 3 × Unit
 
-abbrev jointRules := rules.prod (TambaraYamagami.rules Group)
+abbrev jointRules := (rules .three).prod (TambaraYamagami.rules Group)
 
 def joint : jointRules.Recoupling ℂ :=
-  recoupling.prod (TambaraYamagami.recoupling chi tau)
+  (recoupling .three).prod (TambaraYamagami.recoupling chi tau)
 
 def dualPair (i : I) : I := (dual i.1,TambaraYamagami.dual i.2)
 
@@ -33,14 +33,14 @@ theorem dualPair_dualPair : Function.Involutive dualPair :=
 
 theorem vac_unique (i : I) (j : M) :
     jointRules.allows (dualPair i) i jointRules.unit j = decide (j = jointRules.unitSlot) := by
-  change (rules.allows (dual i.1) i.1 rules.unit j.1 &&
+  change ((rules .three).allows (dual i.1) i.1 (rules .three).unit j.1 &&
     (TambaraYamagami.rules Group).allows (TambaraYamagami.dual i.2) i.2 (TambaraYamagami.rules Group).unit j.2) = _
   rw [vacuum_unique,TambaraYamagami.vacuum_unique]
   simp [Prod.ext_iff,jointRules,Rules.prod]
 
 theorem vac_ne (i : I) :
     joint.F i (dualPair i) i i jointRules.vacuum jointRules.vacuum ≠ 0 := by
-  apply mul_ne_zero (vacuum_ne i.1)
+  apply mul_ne_zero (vacuum_ne .three i.1)
   change (TambaraYamagami.recoupling chi tau).F i.2 (TambaraYamagami.dual i.2) i.2 i.2
     (TambaraYamagami.rules Group).vacuum (TambaraYamagami.rules Group).vacuum ≠ 0
   rw [TambaraYamagami.vacuum_forward]
@@ -51,7 +51,7 @@ theorem vac_ne (i : I) :
 theorem vac_eq (i : I) :
     joint.G (dualPair i) i (dualPair i) (dualPair i) jointRules.vacuum jointRules.vacuum =
       joint.F i (dualPair i) i i jointRules.vacuum jointRules.vacuum :=
-  congrArg₂ (· * ·) (vacuum_eq i.1) (TambaraYamagami.vacuum_inverse chi tau i.2)
+  congrArg₂ (· * ·) (vacuum_eq .three i.1) (TambaraYamagami.vacuum_inverse chi tau i.2)
 
 abbrev Space := joint.Space
 
@@ -64,27 +64,27 @@ instance fusionStructure : FusionCategory ℂ Space := FusionCategory.ofExisting
 theorem count (a b c : I) : Fintype.card {s // jointRules.allows a b c s} =
     multiplicity a.1 b.1 c.1 * TambaraYamagami.fusion a.2 b.2 c.2 := by
   let e : {s // jointRules.allows a b c s} ≃
-      {i // rules.allows a.1 b.1 c.1 i} × {j // (TambaraYamagami.rules Group).allows a.2 b.2 c.2 j} :=
+      {i // (rules .three).allows a.1 b.1 c.1 i} × {j // (TambaraYamagami.rules Group).allows a.2 b.2 c.2 j} :=
     { toFun := fun s => (⟨s.val.1,(Bool.and_eq_true_iff.mp s.property).1⟩,
         ⟨s.val.2,(Bool.and_eq_true_iff.mp s.property).2⟩)
       invFun := fun p => ⟨(p.1.val,p.2.val),Bool.and_eq_true_iff.mpr ⟨p.1.property,p.2.property⟩⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
-  rw [Fintype.card_congr e,Fintype.card_prod,TambaraYamagami.slots_card,channels.slots_card]
+  rw [Fintype.card_congr e,Fintype.card_prod,TambaraYamagami.slots_card,(channels .three).slots_card]
   rfl
 
-def dim (i : I) := dimension i.1 * TambaraYamagami.dimension Group i.2
+def dim (i : I) := dimension .three i.1 * TambaraYamagami.dimension Group i.2
 
 theorem joint_character {n : ℕ} (e : Fin n ≃ I) :
     (categoryTable ℂ (joint.numbering e)).DimensionCharacter (fun i => dim (e i)) := by
   constructor
   · intro i
-    apply mul_pos (character.positive _)
+    apply mul_pos ((character .three).positive _)
     cases (e i).2 with
     | grp => simp
     | duality => exact Real.sqrt_pos.mpr (Nat.cast_pos.mpr Fintype.card_pos)
   · intro i j
-    have hi := character.map_mul (e i).1 (e j).1
+    have hi := (character .three).map_mul (e i).1 (e j).1
     simp_rw [table] at hi
     have ht (x y : TYLabel) :
         TambaraYamagami.dimension Group x * TambaraYamagami.dimension Group y =

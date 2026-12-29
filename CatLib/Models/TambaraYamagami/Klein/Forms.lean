@@ -7,6 +7,7 @@ module
 
 public import CatLib.Models.TambaraYamagami.Bicharacter
 public import CatLib.Models.TambaraYamagami.CyclicParameters
+public import CatLib.Classification.Modular.Pointed.Tables
 
 /-! # The two nondegenerate symmetric forms on the Klein four-group
 
@@ -29,20 +30,22 @@ abbrev K := ZMod 2 × ZMod 2
 def e₁ : K := (1,0)
 def e₂ : K := (0,1)
 
-theorem exponent (a : K) : a+a=0 := by revert a; decide
+theorem exponent (a : K) : a+a=0 := by
+  exact (sq (Multiplicative.ofAdd a)).symm.trans
+    (LowRankPointed.Klein.square (Multiplicative.ofAdd a))
 
-/-- The six possible ordered bases, given by swaps and shears. -/
-def changeBasis (j : Fin 6) (x : K) : K :=
-  ![x,(x.2,x.1),(x.1+x.2,x.2),(x.1,x.1+x.2),(x.2,x.1+x.2),(x.1+x.2,x.1)] j
+/-- Use the same six automorphisms as the pointed metric tables, in
+the order identity, swap, two shears, and the two rotations. -/
+def change (j : Fin 6) : K ≃+ K :=
+  AddEquiv.toMultiplicative.symm
+    (LowRankPointed.Shape.kleinFour.aut (show Fin 6 from ![0,2,1,5,3,4] j))
+
+def changeBasis (j : Fin 6) (x : K) : K := change j x
 
 theorem change_laws :
     ∀ j, (∀ a b, changeBasis j (a+b) = changeBasis j a + changeBasis j b) ∧
-      ∀ a b, changeBasis j a = changeBasis j b → a=b := by decide +kernel
-
-def change (j : Fin 6) : K ≃+ K where
-  toEquiv := Equiv.ofBijective (changeBasis j)
-    ⟨fun a b => (change_laws j).2 a b,Finite.injective_iff_surjective.mp (fun a b => (change_laws j).2 a b)⟩
-  map_add' := (change_laws j).1
+      ∀ a b, changeBasis j a = changeBasis j b → a=b :=
+  fun j => ⟨map_add (change j),fun _ _ h => (change j).injective h⟩
 
 /-- The alternating form and the nonalternating form. -/
 inductive Form | hyperbolic | diagonal

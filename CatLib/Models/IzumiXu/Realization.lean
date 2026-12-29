@@ -60,7 +60,7 @@ theorem alg_dim : fusionFPDim ℂ A.X = 3 := by
 theorem fixed_dim : fusionFPDim ℂ fixed.X = ((Real.sqrt 7+Real.sqrt 3)/2)*3 := by
   change fusionFPDim ℂ (line Y) = _
   rw [line_dim]
-  norm_num [dim,Y,dimension,Group,ZMod.card]
+  norm_num [dim,Y,dimension,t,Branch.mult,Group,ZMod.card]
   rw [show (21:ℝ) = 7*3 by norm_num,Real.sqrt_mul (by norm_num)]
   nlinarith [congrArg (Real.sqrt 7 * ·) (Real.sq_sqrt (show (0:ℝ) ≤ 3 by norm_num))]
 

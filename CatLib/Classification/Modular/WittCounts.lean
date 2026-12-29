@@ -83,13 +83,8 @@ theorem realize (lo : l ≤ 2) (i : WittLabel) : ∃ X : WittModels l, X.witt = 
 def wittSetoid (l : ℕ) : Setoid (WittModels l) := Setoid.ker witt
 
 theorem classification (lo : l ≤ 2) :
-    ClassifiedBy (wittSetoid l) index (fun _ => True) where
-  exists_iff i := by
-    obtain ⟨X,h⟩ := realize lo i
-    exact iff_of_true trivial ⟨X,WittLabel.value_injective (X.value_index.trans h)⟩
-  equiv_iff X Y := by
-    change X.witt = Y.witt ↔ _
-    rw [← WittLabel.value_injective.eq_iff,value_index,value_index]
+    ClassifiedBy (wittSetoid l) index (fun _ => True) :=
+  ClassifiedBy.ofValues WittLabel.value_injective value_index (realize lo)
 
 def classesEquiv (lo : l ≤ 2) : Quotient (wittSetoid l) ≃ WittLabel :=
   (classification lo).labelsEquiv

@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Witt.PointedLabels
 public import CatLib.FusionCategory.Witt.PointedField
 public import CatLib.Classification.Modular.Pointed.Classes
+public import CatLib.Classification.ModelClasses
 
 /-! # The small pointed Witt classes
 
@@ -112,13 +113,11 @@ theorem witt_class (P : Modular) :
 
 /-- Classification of the actual modular categories up to Witt equivalence. -/
 theorem witt_classified : ClassifiedBy (Setoid.ker fun P : Modular => classOf P.wittModel)
-    (fun P => P.row.label.wittRow) (fun _ => True) where
-  equiv_iff P Q := by
-    change classOf P.wittModel = classOf Q.wittModel ↔ _
-    rw [witt_class,witt_class,WittRow.value_injective.eq_iff]
-  exists_iff i := by
-    obtain ⟨a,rfl⟩ := wittRow_surjective i
-    exact ⟨fun _ => ⟨model a.positive,by simp⟩,fun _ => trivial⟩
+    (fun P => P.row.label.wittRow) (fun _ => True) := by
+  refine ClassifiedBy.ofValues WittRow.value_injective (fun P => P.witt_class.symm) ?_
+  intro i
+  obtain ⟨a,rfl⟩ := wittRow_surjective i
+  exact ⟨model a.positive,by rw [witt_class];simp⟩
 
 end Modular
 
