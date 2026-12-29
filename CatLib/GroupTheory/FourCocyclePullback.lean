@@ -17,13 +17,6 @@ open CategoryTheory groupCohomology
 set_option backward.isDefEq.respectTransparency false
 universe u
 
-/-- Restriction of a four-cocycle through a homomorphism. -/
-theorem IsFourCocycle.comap {G H A : Type*} [Group G] [Group H] [CommGroup A]
-    {ω : G → G → G → G → A} (h : IsFourCocycle ω) (f : H →* G) :
-    IsFourCocycle (fun a b c d => ω (f a) (f b) (f c) (f d)) := by
-  intro a b c d e
-  simpa only [map_mul] using h (f a) (f b) (f c) (f d) (f e)
-
 /-- Change the coefficients of a four-cocycle by a homomorphism. -/
 theorem IsFourCocycle.map {G A B : Type*} [Group G] [CommGroup A] [CommGroup B]
     {ω : G → G → G → G → A} (h : IsFourCocycle ω) (f : A →* B) :

@@ -12,6 +12,10 @@ noncomputable section
 variable {k ι : Type*} [Field k] (D : Datum k ι)
 variable {X : FiniteModuleRep k (Specialized D)} {μ : ι → ℤ} {x : X.V}
 
+example (hx : HasWeight D X μ x) (i : ι) :
+    X.ρ (specialize D (torusInv D i)) x = weight (D.param i) (-μ i) • x :=
+  hx.inv D i
+
 example (hx : Highest D X μ x) (i : ι) (n : ℕ) :
     X.ρ (dp D .pos i 1) (X.ρ (dp D .neg i (n+1)) x) =
       quantumInteger k (D.param i) (μ i - n) • X.ρ (dp D .neg i n) x :=

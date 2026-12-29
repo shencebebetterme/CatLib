@@ -25,6 +25,13 @@ def IsFourCocycle {G A : Type*} [Group G] [CommGroup A] (ω : G → G → G → 
   ∀ a b c d e, ω b c d e * ω a (b*c) d e * ω a b c (d*e) =
     ω (a*b) c d e * ω a b (c*d) e * ω a b c d
 
+/-- Restriction of a four-cocycle through a homomorphism. -/
+theorem IsFourCocycle.comap {G H A : Type*} [Group G] [Group H] [CommGroup A]
+    {ω : G → G → G → G → A} (h : IsFourCocycle ω) (f : H →* G) :
+    IsFourCocycle (fun a b c d => ω (f a) (f b) (f c) (f d)) := by
+  intro a b c d e
+  simpa only [map_mul] using h (f a) (f b) (f c) (f d) (f e)
+
 /-- The pentagon ratio of a scalar three-cochain `j`. -/
 def fourCoboundary {G A : Type*} [Group G] [CommGroup A] (j : G → G → G → A) (a b c d : G) : A :=
   (j b c d * j a (b*c) d * j a b c) / (j (a*b) c d * j a b (c*d))

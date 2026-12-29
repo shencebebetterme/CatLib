@@ -126,7 +126,7 @@ theorem IntegralWeight.binomial_scalar {a : ι → ℤ} {x : X.obj.V}
       obtain ⟨w,hw⟩ := ih d
       rw [toralBinomial_step, map_add, LinearMap.add_apply, map_smul, map_smul,
         LinearMap.smul_apply, LinearMap.smul_apply, map_mul, Module.End.mul_apply, hw,
-        map_smul, (X.hasWeight_of_proj hx.proj).inv D, smul_smul, smul_smul,
+        map_smul, (X.hasWeight_of_proj hx.proj).torusInv_apply, smul_smul, smul_smul,
         ← eq_sub_iff_add_eq, ← sub_smul] at hz
       exact ⟨_, ((inv_smul_eq_iff₀ (show weight (D.param i) (t+1) ≠ 0 from
         Units.ne_zero _)).mpr hz.symm).symm.trans (smul_smul _ _ _)⟩

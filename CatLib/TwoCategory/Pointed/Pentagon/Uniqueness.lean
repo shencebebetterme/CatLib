@@ -99,7 +99,7 @@ class vanishes. Changing degree labels cannot remove a nonzero class. -/
 theorem equivalent_trivial_iff {G A : Type u} [Group G] [CommGroup A] (M : Model G A) :
     Nonempty (MonoidalBiequivalence M (Model.trivial G A)) ↔ M.cocycle.cohomologyClass = 0 := by
   have zero (e : G ≃* G) :
-      (pullback_cocycle (Model.trivial G A).cocycle e.toMonoidHom).cohomologyClass = 0 := by
+      ((Model.trivial G A).cocycle.comap e.toMonoidHom).cohomologyClass = 0 := by
     apply IsFourCocycle.cohomologyClass_eq_zero_iff _ |>.mpr
     exact ⟨fun _ _ _ => 1, fun _ _ _ _ => by change (1 : A) = _; simp [fourCoboundary]⟩
   rw [classification]

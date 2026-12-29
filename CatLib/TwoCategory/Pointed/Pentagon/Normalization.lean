@@ -25,9 +25,7 @@ variable {G H A : Type*} [Group G] [Group H] [CommGroup A]
 
 /-- Pull back a four-cocycle along `f : H →* G` by precomposition. -/
 theorem pullback_cocycle (h : IsFourCocycle π) (f : H →* G) :
-    IsFourCocycle (fun a b c d => π (f a) (f b) (f c) (f d)) := by
-  intro a b c d e
-  simpa only [map_mul] using h (f a) (f b) (f c) (f d) (f e)
+    IsFourCocycle (fun a b c d => π (f a) (f b) (f c) (f d)) := h.comap f
 
 /-- The six faces of the differential cancel on a coboundary. -/
 theorem cocycle_fourCoboundary (j : G → G → G → A) : IsFourCocycle (fourCoboundary j) := by

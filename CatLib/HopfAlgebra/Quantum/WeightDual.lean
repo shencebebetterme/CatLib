@@ -112,18 +112,6 @@ theorem inverseAntipode_dp_neg (i : ι) (n : ℕ) :
 end Antipode
 
 omit [CharZero k] in
-theorem HasWeight.torusInv_apply {a : ι → ℤ} {v : X.V} (h : HasWeight D X a v) (i : ι) :
-    X.ρ (specialize D (torusInv D i)) v = weight (D.param i) (-a i) • v := by
-  have e : specialize D (torusInv D i) * specialize D (torus D i) = 1 :=
-    (generator_relations D).inv_left i
-  calc
-    _ = X.ρ (specialize D (torusInv D i))
-        (weight (D.param i) (-a i) • weight (D.param i) (a i) • v) := by
-      rw [smul_smul, ← weight_add, neg_add_cancel, weight_zero, one_smul]
-    _ = _ := by
-      rw [← h i, map_smul, ← Module.End.mul_apply, ← map_mul, e, map_one, Module.End.one_apply]
-
-omit [CharZero k] in
 theorem eigen_pow (x : S) {v : X.V} {u : k} (h : X.ρ x v = u • v) (n : ℕ) :
     X.ρ (x ^ n) v = u ^ n • v := by
   induction n with

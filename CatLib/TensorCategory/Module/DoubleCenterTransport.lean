@@ -35,7 +35,7 @@ local notation "D" => DualModuleCategory C M k
 local notation "J" => centerAction C M k
 local notation "L" => centerAction (D) M k
 local notation "K" => doubleDualAction k C M
-local instance doubleTranslationRex (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 /-- The tensor equivalence with the double dual induces the iterated
 central action. -/

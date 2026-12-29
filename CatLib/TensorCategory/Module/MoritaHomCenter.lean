@@ -45,8 +45,7 @@ local notation "L" => centerAction C N k
 local notation "K" => reversedFunctor (moritaHom k M hN hN)
 local notation "W" => (A) ⋙ centerAction (D) (R) k
 attribute [local instance] RightExactModuleFunctor.abelian
-local instance moritaSourceTranslationRex (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
-local instance moritaTargetTranslationRex (X : C) : PreservesFiniteColimits (actionLeft N X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 variable [∀ F : (DualModuleCategory C M k)ᴹᵒᵖ, PreservesFiniteColimits (actionLeft (RightExactModuleFunctor C M N k) F)]
 
 /-- The component on an equivariant functor is its inverse lineator. -/

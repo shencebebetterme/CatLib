@@ -85,7 +85,7 @@ theorem IntegralWeight.binomial_neg_one (hx : X.IntegralWeight a x) (i : ι) (t 
     have h := hx.normalized i t
     rw [e, map_add, LinearMap.add_apply, map_smul, LinearMap.smul_apply, map_smul,
       LinearMap.smul_apply, map_mul, Module.End.mul_apply, ih, map_smul,
-      (X.hasWeight_of_proj hx.proj).inv D, smul_comm ((-1 : k)^t), smul_smul,
+      (X.hasWeight_of_proj hx.proj).torusInv_apply, smul_comm ((-1 : k)^t), smul_smul,
       ← weight_add, show (t : ℤ)-(-a i-1) + -a i = t+1 by omega,
       ← smul_add] at h
     rw [pow_succ, mul_neg_one, neg_smul, eq_neg_iff_add_eq_zero]

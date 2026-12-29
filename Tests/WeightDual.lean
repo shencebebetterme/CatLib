@@ -12,6 +12,12 @@ noncomputable section
 variable {k ι α : Type*} [Field k] [CharZero k] {D : Datum k ι}
   {X : FiniteModuleRep k (Specialized D)} (p : WeightBasis D X α)
 
+omit [CharZero k] in
+example (b : α) (i : ι) :
+    X.ρ (specialize D (torusInv D i)) (p.basis b) =
+      weight (D.param i) (-(p.degree b i)) • p.basis b :=
+  (p.toral b).torusInv_apply i
+
 example : WeightBasis D (FiniteModuleRep.dual X) α := p.dual
 example : WeightBasis D (FiniteModuleRep.inverseDual (Lusztig.hasBijectiveAntipode D) X) α :=
   p.inverseDual

@@ -76,7 +76,7 @@ private theorem binomial_step (hx : X.p.proj a x = x) (i : ι) (c : ℤ)
       X.obj.ρ (toralBinomial D i c (t+1)) x = quantumChoose (D.param i) n (t+1) • x := by
   rw [toralBinomial_step, map_add, LinearMap.add_apply, map_smul, map_smul,
     LinearMap.smul_apply, LinearMap.smul_apply, map_mul, Module.End.mul_apply, ht, map_smul,
-    (X.hasWeight_of_proj hx).inv D, smul_comm (quantumChoose _ _ _), smul_smul,
+    (X.hasWeight_of_proj hx).torusInv_apply, smul_comm (quantumChoose _ _ _), smul_smul,
     smul_smul, ← weight_add, show (t : ℤ)-c + -a i = t-n by omega, choose_step,
     add_smul, add_left_inj, mul_smul]
   exact (smul_right_injective _ (show weight (D.param i) (t+1) ≠ 0 from Units.ne_zero _)).eq_iff
@@ -175,7 +175,7 @@ theorem orbit (hx : X.IntegralWeight a x) (r : Specialized D) (b : ι → ℤ) :
     exact (hr b).smul _
   | inv i r hr =>
     rw [map_mul, Module.End.mul_apply, project_diagonal (X := X) _
-      (fun c => weight (D.param i) (-c i)) (fun j => (X.p.toral j).inv D i)]
+      (fun c => weight (D.param i) (-c i)) (fun j => (X.p.toral j).torusInv_apply i)]
     exact (hr b).smul _
 
 end IntegralWeight

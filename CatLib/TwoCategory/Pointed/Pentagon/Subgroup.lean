@@ -45,8 +45,8 @@ def Trivialization.pullback {S : Subgroup G} (t : Trivialization π S) (f : H �
 including strict normalization on subgroup triples. -/
 theorem trivialization_iff {G A : Type u} [Group G] [CommGroup A]
     {π : G → G → G → G → A} (h : IsFourCocycle π) (n : Normalized π) (S : Subgroup G) :
-    Nonempty (Trivialization π S) ↔ (pullback_cocycle h S.subtype).cohomologyClass = 0 := by
-  rw [(pullback_cocycle h S.subtype).cohomologyClass_eq_zero_iff]
+    Nonempty (Trivialization π S) ↔ (h.comap S.subtype).cohomologyClass = 0 := by
+  rw [(h.comap S.subtype).cohomologyClass_eq_zero_iff]
   constructor
   · rintro ⟨t⟩
     exact ⟨t.j,t.boundary⟩

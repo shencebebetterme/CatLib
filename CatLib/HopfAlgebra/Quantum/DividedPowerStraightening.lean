@@ -141,20 +141,10 @@ theorem dp_pos_one_mul_neg (i : ι) (n : ℕ) :
 
 variable {X : FiniteModuleRep k (Specialized D)} {μ : ι → ℤ} {x : X.V}
 
-theorem HasWeight.inv (hx : HasWeight D X μ x) (i : ι) :
-    X.ρ (specialize D (torusInv D i)) x = weight (D.param i) (-(μ i)) • x := by
-  have he : specialize D (torusInv D i) * specialize D (torus D i) = 1 :=
-    (generator_relations D).inv_left i
-  calc
-    _ = X.ρ (specialize D (torusInv D i))
-          (weight (D.param i) (-(μ i)) • X.ρ (specialize D (torus D i)) x) := by
-      rw [hx i, smul_smul, ← weight_add, neg_add_cancel, weight_zero, one_smul]
-    _ = _ := by rw [map_smul, ← Module.End.mul_apply, ← map_mul, he, map_one]; rfl
-
 theorem HasWeight.factor (hx : HasWeight D X μ x) (i : ι) (c : ℤ) :
     X.ρ (factor D i c) x = quantumInteger k (D.param i) (μ i+c) • x := by
   simp only [Lusztig.factor, map_smul, map_sub, LinearMap.smul_apply, LinearMap.sub_apply,
-    hx i, hx.inv D i, smul_smul, ← weight_add, ← sub_smul, quantumInteger, ← weight_eq]
+    hx i, hx.torusInv_apply i, smul_smul, ← weight_add, ← sub_smul, quantumInteger, ← weight_eq]
   rw [add_comm c, add_comm (-c), ← neg_add, Datum.coeff, div_eq_mul_inv, mul_comm]
 
 /-- On a highest vector the coefficient is a single quantum integer, for *all* orders. -/

@@ -73,6 +73,24 @@ Weights differing by periods can have the same eigenvalues. -/
 def HasWeight (X : C) (a : ι → ℤ) (x : X.V) : Prop :=
   ∀ i, X.ρ (specialize D (torus D i)) x = weight (D.param i) (a i) • x
 
+/-- On a weight vector the inverse torus acts by the opposite exponent. -/
+theorem HasWeight.torusInv_apply {D : Datum k ι} {X : FiniteModuleRep k (Specialized D)}
+    {a : ι → ℤ} {v : X.V} (h : HasWeight D X a v) (i : ι) :
+    X.ρ (specialize D (torusInv D i)) v = weight (D.param i) (-a i) • v := by
+  have e : specialize D (torusInv D i) * specialize D (torus D i) = 1 :=
+    (generator_relations D).inv_left i
+  calc
+    _ = X.ρ (specialize D (torusInv D i))
+        (weight (D.param i) (-a i) • weight (D.param i) (a i) • v) := by
+      rw [smul_smul, ← weight_add, neg_add_cancel, weight_zero, one_smul]
+    _ = _ := by
+      rw [← h i, map_smul, ← Module.End.mul_apply, ← map_mul, e, map_one, Module.End.one_apply]
+
+/-- The explicit-datum form of `HasWeight.torusInv_apply`. -/
+theorem HasWeight.inv {X : C} {μ : ι → ℤ} {x : X.V} (hx : HasWeight D X μ x) (i : ι) :
+    X.ρ (specialize D (torusInv D i)) x = weight (D.param i) (-(μ i)) • x :=
+  hx.torusInv_apply i
+
 /-- All divided powers shift the torus eigenvalues by their root degrees. -/
 theorem hasWeight_dp {X : C} {a : ι → ℤ} {x : X.V} (hx : HasWeight D X a x)
     (s : Half) (j : ι) (n : ℕ) :

@@ -101,7 +101,7 @@ end Trivialization
 /-- A subgroup inclusion lifts coherently precisely when its obstruction vanishes. -/
 theorem inclusion_iff {G A : Type u} [Group G] [CommGroup A] (M : Model G A) (S : Subgroup G) :
     Nonempty (Gauge (Model.trivial S A) M S.subtype) ↔
-      (pullback_cocycle M.cocycle S.subtype).cohomologyClass = 0 :=
+      (M.cocycle.comap S.subtype).cohomologyClass = 0 :=
   (Trivialization.inclusionEquiv M S).symm.nonempty_congr.trans
     (trivialization_iff M.cocycle M.normalized S)
 

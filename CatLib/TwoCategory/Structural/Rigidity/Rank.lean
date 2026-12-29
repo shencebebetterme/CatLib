@@ -98,7 +98,7 @@ theorem exists_code (X : Presentation.{v} k) :
     Equiv.ulift.trans (Fintype.equivFinOfCardEq (by rw [X.rank_eq,Nat.card_eq_fintype_card])).symm
   let g := e.group
   let i := e.mulEquiv
-  let L := Model.twist (pullback_cocycle X.model.cocycle i.toMonoidHom)
+  let L := Model.twist (X.model.cocycle.comap i.toMonoidHom)
     (X.model.normalized.pullback i.toMonoidHom)
   let E : MonoidalBiequivalence L X.model :=
     MonoidalBiequivalence.ofRelabelling i (fun _ _ _ => 1) fun a b c d => by

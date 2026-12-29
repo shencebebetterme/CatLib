@@ -6,7 +6,6 @@ Created: 2026-12-14 18:34:28 +08:00
 module
 
 public import CatLib.HopfAlgebra.Quantum.WeightHighest
-import CatLib.HopfAlgebra.Quantum.DividedPowerStraightening
 
 /-! # Simple root operators on tensor words
 
@@ -67,7 +66,7 @@ theorem step_tensor (s : Half) (i : ι) {X Y : FiniteModuleRep k (Specialized D)
   · rw [coproduct_pos, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
     simp [Finset.sum_range_succ, weight_zero, leftExp, rightExp, hy i, tmul_smul, add_comm]
   · rw [coproduct_neg, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
-    simp [Finset.sum_range_succ, weight_zero, leftExp, rightExp, hx.inv D i, smul_tmul',
+    simp [Finset.sum_range_succ, weight_zero, leftExp, rightExp, hx.torusInv_apply i, smul_tmul',
       add_comm]
 
 end CatLib.QuantumGroup.MinusculeOrbit

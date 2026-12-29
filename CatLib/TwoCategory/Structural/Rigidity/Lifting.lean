@@ -114,7 +114,7 @@ theorem lift_gauge (E : Gauge (mapModel f M) (mapModel f N) l) :
     ∃ F : Gauge M N l, mapGauge f F = E := by
   obtain ⟨v,n,hv⟩ := lift_unital surj E.normalized
   let X := Model.twist (cocycle_shift M.cocycle v) (normalized_shift M.normalized n)
-  let Y := Model.twist (pullback_cocycle N.cocycle l) (N.normalized.pullback l)
+  let Y := Model.twist (N.cocycle.comap l) (N.normalized.pullback l)
   have red (a b c d : G) : f (X.scalar a b c d) = f (Y.scalar a b c d) := by
     change f (shift M.scalar v a b c d) = f (N.scalar (l a) (l b) (l c) (l d))
     have e := E.boundary a b c d

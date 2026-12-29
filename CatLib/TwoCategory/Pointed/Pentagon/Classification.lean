@@ -58,7 +58,7 @@ variable {G H A : Type u} [Group G] [Group H] [CommGroup A]
 /-- For a specified degree map, the obstruction to a coherent monoidal lift
 is exactly the difference of cohomology classes after pullback. -/
 theorem gauge_iff (f : G →* H) : Nonempty (Gauge M N f) ↔
-    M.cocycle.cohomologyClass = (pullback_cocycle N.cocycle f).cohomologyClass := by
+    M.cocycle.cohomologyClass = (N.cocycle.comap f).cohomologyClass := by
   rw [class_eq_iff M.cocycle M.normalized _ (N.normalized.pullback f)]
   exact ⟨fun ⟨F⟩ => ⟨F.iso.scalar, F.normalized, F.boundary⟩,
     fun ⟨_,n,h⟩ => ⟨Gauge.ofCochain n h⟩⟩
@@ -66,7 +66,7 @@ theorem gauge_iff (f : G →* H) : Nonempty (Gauge M N f) ↔
 /-- Relabelling classification with the coefficient group fixed. -/
 theorem classification : Nonempty (MonoidalBiequivalence M N) ↔
     ∃ e : G ≃* H, M.cocycle.cohomologyClass =
-      (pullback_cocycle N.cocycle e.toMonoidHom).cohomologyClass := by
+      (N.cocycle.comap e.toMonoidHom).cohomologyClass := by
   constructor
   · rintro ⟨E⟩
     exact ⟨E.iso,(gauge_iff M N E.degree).mp ⟨E.gauge⟩⟩

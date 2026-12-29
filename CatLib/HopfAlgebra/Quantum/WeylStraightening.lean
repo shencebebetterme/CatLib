@@ -45,7 +45,7 @@ theorem IntegralWeight.binomial_reflected (hx : X.IntegralWeight a x) (i : ι) (
       rw [show c+1 = ((t+1 : ℕ) : ℤ)-1-n-a i by unfold c; omega, ih, map_add,
         LinearMap.add_apply, map_smul X.obj.ρ, map_smul X.obj.ρ, LinearMap.smul_apply,
         LinearMap.smul_apply, map_mul, Module.End.mul_apply, ih, map_smul,
-        (X.hasWeight_of_proj hx.proj).inv D, smul_comm ((_ : k) * _),
+        (X.hasWeight_of_proj hx.proj).torusInv_apply, smul_comm ((_ : k) * _),
         smul_smul, ← weight_add, show (t : ℤ)-c + -a i = n+1 by unfold c; omega,
         smul_smul] at e
       rw [show ((t+1 : ℕ) : ℤ)-1-((n+1 : ℕ) : ℤ)-a i = c by unfold c; omega]

@@ -27,7 +27,7 @@ universe u
 /-- Restrict a scalar pointed model along a grading homomorphism. -/
 def restrict {G H A : Type*} [Group G] [Group H] [CommGroup A]
     (i : G →* H) (N : Model H A) : Model G A :=
-  Model.twist (pullback_cocycle N.cocycle i) (N.normalized.pullback i)
+  Model.twist (N.cocycle.comap i) (N.normalized.pullback i)
 
 @[simp] theorem restrict_scalar {G H A : Type*} [Group G] [Group H] [CommGroup A]
     (i : G →* H) (N : Model H A) (a b c d : G) :
@@ -60,14 +60,14 @@ theorem class_mul (h : IsFourCocycle π) (r : IsFourCocycle ρ) :
 
 /-- Pull back a representative of an arbitrary fourth cohomology class. -/
 def pullClass (i : G →* H) (x : Fourth H A) : Fourth G A :=
-  (pullback_cocycle (exists_fourCocycle_of_class x).choose_spec.choose i).cohomologyClass
+  ((exists_fourCocycle_of_class x).choose_spec.choose.comap i).cohomologyClass
 
 theorem pullClass_eq (i : G →* H) (h : IsFourCocycle π) :
-    pullClass i h.cohomologyClass = (pullback_cocycle h i).cohomologyClass := by
+    pullClass i h.cohomologyClass = (h.comap i).cohomologyClass := by
   let s := exists_fourCocycle_of_class h.cohomologyClass
   let r := s.choose_spec.choose
   obtain ⟨j,e⟩ := (r.cohomologyClass_eq_iff h).mp s.choose_spec.choose_spec
-  apply ((pullback_cocycle r i).cohomologyClass_eq_iff (pullback_cocycle h i)).mpr
+  apply ((r.comap i).cohomologyClass_eq_iff (h.comap i)).mpr
   exact ⟨fun a b c => j (i a) (i b) (i c),fun a b c d => by
     simpa only [fourCoboundary,map_mul] using e (i a) (i b) (i c) (i d)⟩
 
@@ -78,10 +78,10 @@ def restriction (A : Type u) [CommGroup A] (i : G →* H) : Fourth H A →+ Four
     obtain ⟨_,h,rfl⟩ := exists_fourCocycle_of_class x
     obtain ⟨_,r,rfl⟩ := exists_fourCocycle_of_class y
     rw [← class_mul h r,pullClass_eq,pullClass_eq,pullClass_eq]
-    exact class_mul (pullback_cocycle h i) (pullback_cocycle r i))
+    exact class_mul (h.comap i) (r.comap i))
 
 theorem restriction_apply (i : G →* H) (h : IsFourCocycle π) :
-    restriction A i h.cohomologyClass = (pullback_cocycle h i).cohomologyClass :=
+    restriction A i h.cohomologyClass = (h.comap i).cohomologyClass :=
   pullClass_eq i h
 
 theorem restriction_comp (i : G →* H) (j : H →* K) (x : Fourth K A) :

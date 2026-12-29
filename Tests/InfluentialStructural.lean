@@ -37,12 +37,17 @@ theorem diagonal_count :
   rw [BinaryCover.dimension_block, BinaryCover.diagonal_rank]
   norm_num
 
+example {G H A : Type*} [Group G] [Group H] [CommGroup A] {π : G → G → G → G → A}
+    (h : IsFourCocycle π) (f : H →* G) :
+    IsFourCocycle (fun a b c d => π (f a) (f b) (f c) (f d)) :=
+  Pentagon.pullback_cocycle (π := π) h f
+
 /-- The nonzero fourth class dies on a finite group with no section. -/
 theorem killed_on_cover :
     Rigidity.restriction ℂˣ BinaryCover.cover.p (Binary.cocycle ℂ).cohomologyClass = 0 ∧
       ¬ ∃ s : Klein →* BinaryCover.cover.E, Function.RightInverse s BinaryCover.cover.p := by
   rw [Rigidity.restriction_apply]
-  exact ⟨(Pentagon.pullback_cocycle (Binary.cocycle ℂ) BinaryCover.cover.p).cohomologyClass_eq_zero_iff.mpr
+  exact ⟨((Binary.cocycle ℂ).comap BinaryCover.cover.p).cohomologyClass_eq_zero_iff.mpr
     ⟨BinaryCover.cover.j, BinaryCover.cover.boundary⟩,
     fun ⟨s,h⟩ => BinaryCover.nonsplit s h⟩
 

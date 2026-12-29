@@ -31,22 +31,9 @@ variable {C M N : Type*} [Category* C] [MonoidalCategory C]
     [Category* M] [MonoidalLeftAction C M] [Category* N] [MonoidalLeftAction C N]
 
 /-- A central translation crosses a module functor between distinct categories. -/
-def ModuleFunctor.translationCrossing (Z : Center C) (P : ModuleFunctor C M N) :
-    P.comp (ModuleFunctor.centralTranslation Z) ≅ (ModuleFunctor.centralTranslation Z).comp P := by
-  let e : (P.comp (ModuleFunctor.centralTranslation Z)).toFunctor ≅
-      ((ModuleFunctor.centralTranslation Z).comp P).toFunctor :=
-    NatIso.ofComponents (fun m => μₗIso P.toFunctor Z.1 m)
-      (fun f => μₗ_naturality_right P.toFunctor Z.1 f)
-  have h : IsModuleNatTrans C e.hom := by
-    intro X m
-    change ((centralActionIso Z X (P.toFunctor.obj m)).inv ≫ Z.1 ⊴ₗ μₗ P.toFunctor X m) ≫
-        μₗ P.toFunctor Z.1 (X ⊙ₗ m) =
-      X ⊴ₗ μₗ P.toFunctor Z.1 m ≫ μₗ P.toFunctor X (Z.1 ⊙ₗ m) ≫ P.toFunctor.map (centralActionIso Z X m).inv
-    apply (cancel_epi (centralActionIso Z X (P.toFunctor.obj m)).hom).mp
-    apply (cancel_mono (P.toFunctor.map (centralActionIso Z X m).hom)).mp
-    simpa only [Category.assoc, Iso.hom_inv_id_assoc, Iso.inv_hom_id_map, Category.comp_id] using
-      (centralActionIso_lineator Z X P.toFunctor m).symm
-  exact ModuleFunctor.isoMk e h (IsModuleNatTrans.inv (C := C) e h)
+abbrev ModuleFunctor.translationCrossing (Z : Center C) (P : ModuleFunctor C M N) :
+    P.comp (ModuleFunctor.centralTranslation Z) ≅ (ModuleFunctor.centralTranslation Z).comp P :=
+  ModuleFunctor.centralTranslationCrossing Z P
 
 end Crossing
 
@@ -69,7 +56,7 @@ def postTranslationIso (Z : Center C) :
       ModuleFunctor.centralTranslation (M := K) ((J).obj Z) := by
   let e : (equivariantPostcompose M (centralActionObj (M := N) k Z).unmop).toFunctor ≅
       (ModuleFunctor.centralTranslation (M := K) ((J).obj Z)).toFunctor :=
-    NatIso.ofComponents (fun F => ObjectProperty.isoMk _ (ModuleFunctor.translationCrossing Z F.obj)) (by
+    NatIso.ofComponents (fun F => ObjectProperty.isoMk _ (ModuleFunctor.centralTranslationCrossing Z F.obj)) (by
       intro F G f
       apply ObjectProperty.hom_ext
       apply ModuleFunctor.Hom.ext
@@ -97,8 +84,7 @@ variable (k : Type*) [Field k] {C : Type u} [Category.{v} C] [FiniteMultitensorC
 local notation "D" => (DualModuleCategory C M k)ᴹᵒᵖ
 local notation "K" => RightExactModuleFunctor C M N k
 local notation "J" => centerAction C M k ⋙ CenterOpposite.functor (DualModuleCategory C M k)
-local instance mixedTranslateM (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
-local instance mixedTranslateN (X : C) : PreservesFiniteColimits (actionLeft N X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 /-- The vacuum multiplicity space for N is identified linearly with
 that for the module functor category over the reverse dual. -/

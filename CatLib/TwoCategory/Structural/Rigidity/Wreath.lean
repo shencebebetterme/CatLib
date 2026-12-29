@@ -81,7 +81,7 @@ theorem obstructed (M : Model G A) (h : M.cocycle.cohomologyClass ≠ 0) :
     rfl
   apply obstructed_by_conjugacy _ _ x y t e
   rw [restriction_apply,restriction_apply]
-  have z : (pullback_cocycle (restrict (MonoidHom.fst G G) M).cocycle x).cohomologyClass = 0 := by
+  have z : ((restrict (MonoidHom.fst G G) M).cocycle.comap x).cohomologyClass = 0 := by
     apply (IsFourCocycle.cohomologyClass_eq_zero_iff _).mpr
     refine ⟨fun _ _ _ => 1,fun a b c d => ?_⟩
     change M.scalar 1 1 1 1 = _

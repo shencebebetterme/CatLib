@@ -33,7 +33,7 @@ variable (C M : Type*) [Category* C] [MonoidalCategory C] [RigidCategory C] [Pre
   [∀ X : C, (actionLeft M X).Additive] [∀ X : C, (actionLeft M X).Linear k]
   [∀ m : M, (actionRight C m).Additive] [∀ m : M, (actionRight C m).Linear k]
 local notation "D" => DualModuleCategory C M k
-local instance (X : C) : PreservesFiniteColimits (actionLeft M X) := (actionLeft_exact X).2
+attribute [local instance] actionLeft_preservesFiniteColimits
 
 /-- When double duality holds, `Z(C) ≃ᵇʳ Z(C*_M)^rev` via central translations. -/
 def centerEquivalence [(doubleDualAction k C M).IsEquivalence] :
