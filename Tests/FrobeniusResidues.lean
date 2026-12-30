@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-31 02:32:31 +08:00
 -/
 import CatLib.FusionCategory.Frobenius.CoverDuality
+import CatLib.FusionCategory.Frobenius.FiniteDetection
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for the one-puncture criterion. -/
@@ -33,7 +34,9 @@ run_cmd do
       ``NormalInclusion.residue_lower, ``NormalInclusion.unramified_quotient,
       ``WeightSource.bound, ``FrobeniusMap.weightSource, ``KernelInclusion.shapiro_classes,
       ``KernelInclusion.weights, ``KernelInclusion.restrict_eigen,
-      ``NormalInclusion.tame_eval, ``NormalInclusion.small_extension, ``KernelInclusion.lower] do
+      ``NormalInclusion.tame_eval, ``NormalInclusion.small_extension, ``KernelInclusion.lower,
+      ``independent_mod, ``span_mod, ``adicCocycles.nonzero_mod, ``degree_mod,
+      ``ArithmeticAction.geometric_test, ``NormalInclusion.detect, ``FrobeniusMap.finite_target] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
