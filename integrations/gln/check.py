@@ -67,6 +67,7 @@ STAGES = {
         "DivisorialKummer", "PointKummer", "GeometricPoint", "GeometricPolynomial",
         "IndicatorDerivative", "PointNeighborhood", "PointVanishing", "PointWeights",
         "GenericPoint", "GenericMap", "GenericBounds", "CurveBounds", "GenericQuotients",
+        "RationalValuation", "FieldProjection", "RationalSection", "PolynomialProjection",
     ]),
 }
 FLAGS = [
