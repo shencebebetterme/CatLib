@@ -196,6 +196,12 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   `theorem11_of_colored_tests` still requires the geometric realization
   of these maps and branches, the two towers and the three categorical
   inputs. It requires no additional detection hypothesis.
+* [TangentialTower](TangentialTower.lean) permits the section of a
+  forgetful projection to meet the boundary. A [finite cover](FrobeniusCover.lean)
+  kills bounded inertia while keeping a chosen Frobenius. The
+  [comparison at a ramified point](RamifiedFrobenius.lean) and
+  [descent](PunctureLifts.lean) then give the trace congruences.
+  Only the source representation needs the inertia bound.
 * [GeometricTests](GeometricTests.lean) gives
   `theorem11_of_geometric_tests`. It derives the [chart tests](GeometricCharts.lean)
   from a geometric comparison compatible with Frobenius up to

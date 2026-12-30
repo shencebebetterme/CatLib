@@ -35,7 +35,7 @@ structure ChartTests (M : MarkedFrobenius S r t) (A : M.OpenAction e)
   curves : Line.PolynomialMaps C (M.push A U)
   branches : ∀ x ∈ mark G t '' S, Line.Branch C U x
   tower : ∀ p ℓ : ℕ, p.Prime → ℓ.Prime → p ≠ t → ℓ ≠ t →
-    CurveTower (A := ProfiniteGrp.of A.Total) p ℓ (C.tests b).forward
+    TangentialTower (P := ProfiniteGrp.of A.Total) p ℓ (M.push A U) (C.tests b).forward
   vertical : ∃ E : Set (A.Total × ℕ), CohomologyTower (B := primeCompletion G t)
     (A := ProfiniteGrp.of A.Total) t (t^e) A.embed E A.lift ∧
     ∀ x d, (x,d) ∈ E → x⁻¹ ∈ (C.tests b).forward

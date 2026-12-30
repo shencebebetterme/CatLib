@@ -396,6 +396,26 @@ The resulting bound on the index and finite generation of the geometric
 fiber yield one neighborhood valid on all fibers. Induction along the
 sections gives the required congruence.
 
+### Sections at punctures
+
+The [tangential version](../../integrations/gln/TangentialTower.lean)
+allows the comparison point of each fiber to lie over a puncture.
+First [pass to a cover](../../integrations/gln/FrobeniusCover.lean)
+which kills the bounded inertia of the source representation and
+retains the specified lift of Frobenius. On the cover the source is
+unramified everywhere. Transfer there and compare on a dense set of
+good Frobenius elements. This gives [agreement on the entire fiber](../../integrations/gln/RamifiedFrobenius.lean)
+at the original lift, including purity. The argument does not
+replace the fiber by its inertia invariants.
+
+The [lift to the fiber group](../../integrations/gln/PunctureLifts.lean)
+therefore compares the two traces even when the section misses the
+open curve. At the start the common number field places all forward
+traces at the new prime in a compact set. By density and continuity
+the traces on each fiber group stay in this set. We can now carry
+[the same bound](../../CatLib/FusionCategory/Frobenius/TangentCongruence.lean)
+through the induction along with purity and the unit condition.
+
 ### One number field for the traces
 
 [Absolute purity](../../CatLib/FusionCategory/Frobenius/CurvePlaces.lean)
@@ -756,7 +776,7 @@ CatLib build takes as inputs. It also supplies the Rankin–Selberg
 estimates above from curves with finite tame inertia and a linear
 bound on genus and the total degree of the punctures. For the
 congruences it suffices to exhibit a
-[tower of curves](../../integrations/gln/CurveTower.lean) with the specified
+[tower of curves](../../integrations/gln/TangentialTower.lean) with the specified
 inertia and maps between point tests.
 
 For t greater than the number of strands we can build this tower on

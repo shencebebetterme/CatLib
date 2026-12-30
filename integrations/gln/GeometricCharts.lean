@@ -53,8 +53,9 @@ def OrderedTower (Y : RootFrame P)
     (H : Affine.NormalExtension.Comparison C (divisor w k) (frobeniusPower M.openAction e))
     (A : M.OpenAction e) (hn : n ≤ Nat.card k) : Prop :=
   letI := Y.compact_subgroup (H.continuous_arithmetic A)
-  ∀ p ℓ : ℕ, p.Prime → ℓ.Prime → p ≠ t → ℓ ≠ t →
-    CurveTower (A := ProfiniteGrp.of (Y.subgroup (H.arithmetic A))) p ℓ
+  ∀ (U : M.QuotientAction e) (p ℓ : ℕ), p.Prime → ℓ.Prime → p ≠ t → ℓ ≠ t →
+    TangentialTower (P := ProfiniteGrp.of (Y.subgroup (H.arithmetic A))) p ℓ
+      ((M.push A U).comp (Y.subgroup (H.arithmetic A)).subtype)
       ((((Y.restricted_unramified (H.unramified A)).classes t).tests
         (RootFrame.has_ordered w hn)).forward)
 
@@ -76,18 +77,18 @@ namespace GeometricChart
 variable {hn : n ≤ Nat.card k} (T : GeometricChart Y H A hn)
 
 include T in
-theorem congruences (large : n < t) (p ℓ : ℕ) (hp : p.Prime) (hl : ℓ.Prime)
+theorem congruences (U : M.QuotientAction e) (large : n < t) (p ℓ : ℕ) (hp : p.Prime) (hl : ℓ.Prime)
     (a : p ≠ t) (b : ℓ ≠ t) :
-    CurveTower (A := ProfiniteGrp.of A.Total) p ℓ
+    TangentialTower (P := ProfiniteGrp.of A.Total) p ℓ (M.push A U)
       (((H.unramified A).classes t).tests (has_point w hn)).forward := by
   have := Y.compact_subgroup (H.continuous_arithmetic A)
   have h := T.kernel.arithmetic_labels Y Fact.out large A
   have onto := H.onto A T.onto
   have op := Y.isOpen_subgroup (H.continuous_arithmetic A) onto h
-  apply CurveTower.cover (B := ProfiniteGrp.of (Y.subgroup (H.arithmetic A)))
+  apply TangentialTower.cover (Q := ProfiniteGrp.of (Y.subgroup (H.arithmetic A)))
     (Y.subgroup (H.arithmetic A)).subtype continuous_subtype_val op.isOpenMap_subtype_val
   rw [Y.restricted_forward (H.unramified A) onto h _ (RootFrame.has_ordered w hn)]
-  exact T.ordered p ℓ hp hl a b
+  exact T.ordered U p ℓ hp hl a b
 
 include T in
 theorem tests (large : n < t) (hr : 0 < r) (small : r < t) (size : n < Nat.card k)
@@ -95,7 +96,7 @@ theorem tests (large : n < t) (hr : 0 < r) (small : r < t) (size : n < Nat.card 
     ChartTests M A U ((H.unramified A).classes t) (has_point w hn) := by
   refine ⟨C.classes _ (H.degree A),Line.polynomial_maps t (H.continuous_arithmetic A)
       (H.unramified A) (T.inertia.orders A U) (Nat.mul_pos (Nat.factorial_pos n) hr)
-      (Line.prime_to_factorial large hr small),?_,T.congruences large,T.vertical⟩
+      (Line.prime_to_factorial large hr small),?_,T.congruences U large,T.vertical⟩
   rintro _ ⟨b,hb,rfl⟩
   obtain ⟨d,hd,conj⟩ := represented (t := t) b hb
   obtain ⟨f,nz,L,v,W,g,deg,hw,hg,c⟩ :=

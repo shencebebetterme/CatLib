@@ -7,6 +7,7 @@ import CatLib.FusionCategory.Frobenius.FiniteFieldReduction
 import CatLib.FusionCategory.Frobenius.SimpleWeights
 import CatLib.FusionCategory.Frobenius.FiniteConjugacy
 import CatLib.FusionCategory.Frobenius.FiniteCurveGluing
+import CatLib.FusionCategory.Frobenius.TangentCongruence
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for descent and gluing of curve companions. -/
@@ -107,7 +108,8 @@ run_cmd do
       ``EnoughCurves.companion, ``EnoughCurves.pure,
       ``trace_samples, ``trace_quotients, ``uniform_fiber_traces,
       ``NearIdentity.of_trace_field, ``UnitsAt.inv, ``UnitsAt.pow, ``UnitsAt.procyclic,
-      ``NearIdentity.of_open, ``FiberTower.of_procyclic, ``FiberTower.near, ``FiberTests.of_towers,
+      ``Controlled.exists_of_field, ``Controlled.of_lift, ``NearIdentity.of_tangent,
+      ``FiberTower.near_of_bounded, ``NearIdentity.of_open, ``FiberTower.of_procyclic, ``FiberTower.near, ``FiberTests.of_towers,
       ``EnoughCurves.absolute, ``AbsolutelyPureAt.algebraic, ``FrobeniusPoints.trace_field,
       ``PolarSum.detects, ``RankinComparison.fixed, ``FrobeniusPoints.RankinTests.determined,
       ``FiberTests.of_estimates,

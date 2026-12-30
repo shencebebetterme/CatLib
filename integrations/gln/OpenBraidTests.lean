@@ -31,7 +31,7 @@ structure OpenBraidTests (M : MarkedFrobenius S r t) (A : M.OpenAction e)
     (U : M.QuotientAction e) (Z : FrobeniusPoints A.Total) (p ℓ : ℕ) [Fact p.Prime] : Prop where
   listed : Listed Z
   through : Interpolation Z p ℓ (M.push A U)
-  tower : CurveTower (A := ProfiniteGrp.of A.Total) p ℓ Z.forward
+  tower : TangentialTower (P := ProfiniteGrp.of A.Total) p ℓ (M.push A U) Z.forward
   vertical : ∃ E : Set (A.Total × ℕ), CohomologyTower (B := primeCompletion G t)
     (A := ProfiniteGrp.of A.Total) t (t^e) A.embed E A.lift ∧
     ∀ x d, (x,d) ∈ E → x⁻¹ ∈ Z.forward

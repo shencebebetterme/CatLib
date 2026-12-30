@@ -41,7 +41,7 @@ theorem marked_inertia (Z : FrobeniusPoints A.Total)
 /-- Carry out the construction on the open braid group. -/
 theorem OpenConstruction.marked {Z : FrobeniusPoints A.Total}
     (l : Listed Z) (h : FiniteSlicing Z p ℓ (M.push A U))
-    (tower : CurveTower (A := ProfiniteGrp.of A.Total) p ℓ Z.forward)
+    (tower : TangentialTower (P := ProfiniteGrp.of A.Total) p ℓ (M.push A U) Z.forward)
     (disks : ∀ x ∈ mark G t '' S, SeenInertia (M.push A U) Z.forward p ℓ (A.embed x)) :
     OpenConstruction (projectPoints Z (M.push A U)).forward p ℓ :=
   ⟨ProfiniteGrp.of A.Total,M.push A U,Z,A.induced_continuous U _ _,M.push_onto A U,

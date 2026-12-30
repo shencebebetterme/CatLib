@@ -5,6 +5,7 @@ Created: 2026-12-31 01:34:39 +08:00
 -/
 import integrations.gln.InertiaDescent
 import integrations.gln.Geometry
+import integrations.gln.TangentialTower
 
 /-! # Constructing the companion before imposing meridian powers
 
@@ -47,7 +48,7 @@ a group mapping onto the one used for rigidity. -/
 def OpenConstruction (D : Set U) (p ℓ : ℕ) [Fact p.Prime] : Prop :=
   ∃ (P : ProfiniteGrp) (j : P →* U) (Z : FrobeniusPoints P),
     Continuous j ∧ Function.Surjective j ∧ j '' Z.forward = D ∧
-    Listed Z ∧ FiniteSlicing Z p ℓ j ∧ CurveTower (A := P) p ℓ Z.forward ∧
+    Listed Z ∧ FiniteSlicing Z p ℓ j ∧ TangentialTower (P := P) p ℓ j Z.forward ∧
     GeneratedByInertia j Z.forward p ℓ
 
 omit [Fact ℓ.Prime] in
@@ -57,7 +58,7 @@ theorem OpenConstruction.direct [CompactSpace U] [IsTopologicalGroup U]
     (t : CurveTower (A := ProfiniteGrp.of U) p ℓ X.forward) :
     OpenConstruction X.forward p ℓ :=
   ⟨ProfiniteGrp.of U,MonoidHom.id U,X,continuous_id,Function.surjective_id,
-    Set.image_id _,l,h,t,GeneratedByInertia.id _ _ _⟩
+    Set.image_id _,l,h,.ordinary t,GeneratedByInertia.id _ _ _⟩
 
 variable [Group.FG G] {s : G →* B} {A : ArithmeticAction φ} {X : FrobeniusPoints A.Total}
   [IsTopologicalGroup B] [CompactSpace B] [TotallyDisconnectedSpace B]
@@ -73,9 +74,9 @@ theorem OpenConstruction.realized (h : OpenConstruction X.forward p ℓ) (d : De
   have b := det.pull j
   have v := test.values l ι u a b
   have pur : ∀ x ∈ Z.forward, PureAt (pull π j) x := fun x hx => (v x hx).1.pureAt
-  have lifts := tower.lifts curveTheorems d c j cj (fun x hx => (v x hx).2) pur
   obtain ⟨E,_,tr⟩ := test.trace_field l ι u a b
-  obtain ⟨τ,ct,it,_,poly⟩ := test.glue l u a b (lifts.near E tr)
+  obtain ⟨τ,ct,it,_,poly⟩ := test.glue l u a b (tower.near curveTheorems d c cj
+    (ι := ι) (fun x hx => (v x hx).2) pur E tr)
   obtain ⟨σ,cs,eq⟩ := k.factor cj sj u ct pur poly
   subst τ
   have agree : ∀ x ∈ X.forward, (π x).charpoly = (σ x).charpoly := by
