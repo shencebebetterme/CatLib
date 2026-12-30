@@ -7,6 +7,7 @@ module
 
 public import CatLib.HopfAlgebra.Cohomology.Taft
 public import CatLib.HopfAlgebra.Cohomology.Cocommutative
+public import CatLib.HopfAlgebra.Cohomology.QuantumLinear
 public import CatLib.HopfAlgebra.Cohomology.TensorProduct
 public import CatLib.HopfAlgebra.Cohomology.AbelianGroup
 
@@ -78,3 +79,23 @@ and roots of unity, and combine these with monogenic factors.
 #check HopfCohomology.HasTensorPeriods.of_abelian_quotient
 #check HopfCohomology.HasTensorPeriods.tensor
 #check HopfCohomology.HasTensorPeriods.finiteGeneration
+
+/-! ## Pointed Hopf algebras
+
+Over algebraically closed fields of characteristic zero and finite abelian
+groups of order prime to every prime below eleven, the first layer has a
+Cartan basis. For quantum linear spaces this gives finite generation in all
+ranks with arbitrary linking parameters. In the presence of an edge the
+reduction still requires the leading Serre bases and power identities
+specified by `PositivePBW`.
+-/
+#check HopfCohomology.Pointed.exists_cartan_firstLayer
+#check HopfCohomology.Pointed.CartanTypeDatum.finrank_nullQuotient
+#check HopfCohomology.Pointed.finrank_nullQuotient_of_constant
+#check HopfCohomology.Pointed.SkewFamily.IsMaximal.exists_gradedDual
+#check HopfCohomology.Pointed.CartanTypeDatum.PositivePBW
+#check HopfCohomology.Pointed.CartanTypeDatum.positivePBW_of_isQuantumLinear
+#check HopfCohomology.of_pointed_of_rootPresentations
+#check HopfCohomology.of_pointed_of_positivePBW
+#check HopfCohomology.of_quantumLinear
+#check HopfCohomology.of_pointed_quantumLinear

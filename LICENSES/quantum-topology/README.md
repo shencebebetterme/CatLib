@@ -33,6 +33,14 @@ and [enveloping algebra powers](../../CatLib/LieTheory/EnvelopingPowerSpan.lean)
 The result uses the original [finite generation predicate](../../CatLib/HopfAlgebra/Cohomology/Algebra.lean)
 and its action on self-extensions.
 
+For R1537, the [pointed reduction](../../CatLib/HopfAlgebra/Cohomology/Pointed.lean)
+and the [quantum linear case](../../CatLib/HopfAlgebra/Cohomology/QuantumLinear.lean)
+use the first layer, diagonal Nichols algebras, Cartan words, graded duality,
+linking and normal quotient arguments. CatLib uses the same Yoneda action
+and finite generation predicate as in the cocommutative case. For diagrams
+with edges the [positive part](../../CatLib/HopfAlgebra/Cohomology/SkewFamily/PositivePart.lean)
+still requires root vector bases and power identities.
+
 ## CatLib adaptations
 
 The 41 CatLib files consolidated into the subject modules below carried

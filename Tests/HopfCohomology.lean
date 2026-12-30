@@ -7,6 +7,7 @@ module
 
 import CatLib.HopfAlgebra.Cohomology.Taft
 import CatLib.HopfAlgebra.Cohomology.Cocommutative
+import CatLib.HopfAlgebra.Cohomology.QuantumLinear
 import CatLib.HopfAlgebra.Cohomology.TensorProduct
 import CatLib.HopfAlgebra.Cohomology.AbelianGroup
 import Mathlib.GroupTheory.SpecificGroups.Alternating
@@ -94,3 +95,25 @@ example [HopfAlgebra k H] [FiniteDimensional k H] (x : H) (hx : Algebra.adjoin k
 #print axioms CatLib.HopfCohomology.of_commGroup
 #print axioms CatLib.HopfCohomology.of_commutator
 #print axioms CatLib.HopfCohomology.HasTensorPeriods.tensor
+
+/-- Linking scalars and the dimension of the Hopf algebra are unrestricted. -/
+example [HopfAlgebra k H] [FiniteDimensional k H] [IsAlgClosed k] [CharZero k]
+    {Γ : Type u} [CommGroup Γ] [Fintype Γ] {m : ℕ}
+    {F : HopfCohomology.Pointed.SkewFamily k H Γ (Fin m)}
+    (hp : IsPointedCoalgebra k H) (hF : F.IsMaximal)
+    (hG : ∀ g, IsGroupLikeElem k g → g ∈ Set.range F.group)
+    (horder : ∀ p : ℕ, p.Prime → p < 11 → ¬p ∣ Nat.card Γ)
+    (h : ∀ i j, i ≠ j → F.braiding i j * F.braiding j i = 1)
+    (M : ModuleCat.{u} H) [FiniteDimensional k M] :
+    Algebra.FiniteType k (CohomologyAlgebra k H) ∧
+    ∃ (n : ℕ) (g : Fin n → YonedaAlgebra M), ∀ x : YonedaAlgebra M,
+      ∃ a : Fin n → CohomologyAlgebra k H, x = ∑ i, extAction k M (a i) * g i := by
+  have fg := of_quantumLinear hp hF hG horder h
+  exact ⟨fg.finiteType, fg.exists_generators M⟩
+
+#print axioms CatLib.HopfCohomology.Pointed.exists_cartan_firstLayer
+#print axioms CatLib.HopfCohomology.Pointed.CartanTypeDatum.finrank_nullQuotient
+#print axioms CatLib.HopfCohomology.Pointed.finrank_nullQuotient_of_constant
+#print axioms CatLib.HopfCohomology.Pointed.SkewFamily.IsMaximal.exists_gradedDual
+#print axioms CatLib.HopfCohomology.of_pointed_of_positivePBW
+#print axioms CatLib.HopfCohomology.of_pointed_quantumLinear
