@@ -139,6 +139,16 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   [PowerRigidity](../../CatLib/FusionCategory/Frobenius/PowerRigidity.lean)
   combines this bound with the parabolic cup product and the exclusion of
   middle-weight roots.
+* [CurveResidues](CurveResidues.lean) proves `curve_residues` for
+  every open subgroup of a function-field Galois group. Fix one
+  geometric point and kill inertia everywhere else. The resulting
+  pro-ℓ group is free, with the scalar residue relation and prescribed
+  residues on cyclic covers. [TowerResidues](TowerResidues.lean) obtains
+  the generators from gln's pro-ℓ tower. [SectionResidues](SectionResidues.lean)
+  evaluates the characters on the individual sheets.
+  [ResidueDuality](../../CatLib/FusionCategory/Frobenius/ResidueDuality.lean)
+  derives a lower weight bound from these data, small monodromy and
+  an upper bound for ordinary cohomology.
 * In [OpenBraidTests](OpenBraidTests.lean) the same curves give
   [density](TowerDensity.lean) for the companion and comparison of
   cohomology for rigidity. [Interpolation](Interpolation.lean) only
@@ -201,6 +211,7 @@ lake build papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main \
   CatLib.FusionCategory.Frobenius.CompactCoefficients \
   CatLib.FusionCategory.Frobenius.FrobeniusLifts \
   CatLib.FusionCategory.Frobenius.PowerRigidity \
+  CatLib.FusionCategory.Frobenius.ResidueDuality \
   CatLib.FusionCategory.Frobenius.BraidQuotient \
   Mathlib.Topology.Algebra.Group.OpenMapping \
   CatLib.FusionCategory.Frobenius.CompletedPlace \

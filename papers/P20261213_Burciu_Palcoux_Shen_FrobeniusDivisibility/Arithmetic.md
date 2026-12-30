@@ -537,6 +537,37 @@ is perfect and invariant, and eigenvalues are pairwise ratios.
 [Combining the two tests](../../CatLib/FusionCategory/Frobenius/PowerRigidity.lean)
 proves rigidity on Q. The two Frobenius lifts need only agree modulo Q.
 
+### Detection using one geometric point
+
+There is also a calculation on arbitrary finite covers of a curve.
+[CurveResidues](../../integrations/gln/CurveResidues.lean) works with any
+open subgroup of the arithmetic Galois group. On its geometric subgroup
+kill every inertia group except at one geometric point. The result
+uses gln's [free pro-ℓ tower](../../integrations/gln/TowerResidues.lean)
+and its [character relations](../../integrations/gln/SectionResidues.lean)
+both on the base and after a cyclic cover. The other points above the
+same base place still count as separate points.
+
+Suppose the coefficient action reduces to the identity. If a linear
+form annihilating the residues were not invariant, normalize its
+[differences](../../CatLib/FusionCategory/Frobenius/DualReduction.lean)
+to get a nonzero character modulo ℓ. In its cyclic cover prescribe
+opposite residues on sheets zero and one. [Summing over the sheets](../../CatLib/FusionCategory/Frobenius/CyclicCup.lean)
+gives a character whose cup product with the original one has a
+primitive with nonzero residue. [Lift that character](../../CatLib/FusionCategory/Frobenius/EllCocycles.lean)
+to a vector cocycle on free generators. Apply the linear form and
+subtract an additive character matching it on the generators.
+The [resulting primitive](../../CatLib/FusionCategory/Frobenius/ResidueSpanning.lean)
+would have zero residue, a contradiction.
+
+For a nonzero eigenclass of eigenvalue λ, apply this to its
+[extension of coefficients](../../CatLib/FusionCategory/Frobenius/OneResidue.lean).
+The residue map supplies an eigenclass for inverse Frobenius of
+eigenvalue qλ. An ordinary upper bound on the cover then gives the
+[lower bound](../../CatLib/FusionCategory/Frobenius/ResidueDuality.lean)
+q |λ|² ≥ 1. [Tests/FrobeniusResidues.lean](../../Tests/FrobeniusResidues.lean)
+checks the declarations and their axioms.
+
 ## Remaining arithmetic input
 
 The [optional gln build](../../integrations/gln/README.md) proves the

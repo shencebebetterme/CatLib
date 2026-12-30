@@ -88,3 +88,13 @@ and [cover arguments](https://github.com/constantterm/gln/blob/9924a353b78b2920c
 to the full braid group. [LocalFrobenius](../../integrations/gln/LocalFrobenius.lean)
 adapts the [residue calculation](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/LocalFields/FrobeniusLift/Reduction.lean)
 to a lift of the first power of Frobenius.
+
+## Geometric residues
+
+[SectionResidues](../../integrations/gln/SectionResidues.lean) uses
+representatives as in [FrobeniusFixedCharacters.chr](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/FundamentalGroups/InvariantCharacters/FrobeniusFixedCharacters.lean).
+[TowerResidues](../../integrations/gln/TowerResidues.lean) adapts the basis
+selection from `FrobeniusFixedCharacters.bas` and keeps the residue
+condition at every finite level. [CurveResidues](../../integrations/gln/CurveResidues.lean)
+adapts [Vanishing₂.core](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/FundamentalGroups/InvariantCharacters/Vanishing.lean) to one distinguished
+geometric orbit, retaining the cyclic-cover residue relation.
