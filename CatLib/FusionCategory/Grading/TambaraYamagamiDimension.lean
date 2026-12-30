@@ -5,6 +5,7 @@ Created: 2026-12-17 20:22:29 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.PointedNeutral
 public import CatLib.FusionCategory.Grading.SimpleStabilizer
 public import CatLib.FusionCategory.Pointed.InvertibleLabels
 public import CatLib.FusionCategory.Dimension.NondegenerateCentralizer
@@ -129,19 +130,12 @@ theorem universalCard_mul_stabilizer_card {i : SimpleClass C} (hi : ¬ IsTensorI
   exact_mod_cast e.symm
 
 attribute [local instance] Abelian.hasFiniteBiproducts
-variable [CharZero k] [BraidedCategory C]
+variable [BraidedCategory C]
 
 /-- In the nondegenerate case `C_ad = (C_pt)′` has dimension two. -/
 theorem neutral_fpDim_two (nd : IsMugerNondegenerate C) : (γ).neutralClasses.fpDim = 2 := by
   let := BraidedFusionCategory.ofExisting k C
-  have e : (P).centralizer.property = (γ).neutralClasses.property := by
-    rw [ClosedSimpleClasses.centralizer, centralizerClasses_property,
-      ClosedSimpleClasses.invertibles_property, (adjoint_pointed_centralizers (k := k) nd).2,
-      ← fusionUniversalGrading_neutral k C]
-    rfl
-  have eq : (P).centralizer = (γ).neutralClasses :=
-    le_antisymm ((ClosedSimpleClasses.property_le_iff ..).mp e.le)
-      ((ClosedSimpleClasses.property_le_iff ..).mp e.ge)
+  have eq := ClosedSimpleClasses.centralizer_invertibles k nd
   have dim := (P).fpDim_mul_centralizer_of_ambient_nondegenerate nd
   rw [eq, h.global_eq_twice_pointed k, mul_comm (2 : ℝ)] at dim
   exact mul_left_cancel₀ (P).fpDim_pos.ne' dim

@@ -29,8 +29,6 @@ variable {D : Type u₁} [Category.{v₁} D] [Abelian D] [Linear ℂ D] [Monoida
   [MonoidalPreadditive D] [MonoidalLinear ℂ D] [RigidCategory D] [BraidedCategory D]
   [RibbonStructure D] [IsFusionCategory ℂ D]
 
-attribute [local instance] Mat_.linear
-
 omit [Linear ℂ D] [MonoidalCategory D] [MonoidalPreadditive D] [MonoidalLinear ℂ D]
   [RigidCategory D] [BraidedCategory D] [RibbonStructure D] [IsFusionCategory ℂ D] in
 /-- Formal direct sums in a category with finite biproducts are the category itself. -/

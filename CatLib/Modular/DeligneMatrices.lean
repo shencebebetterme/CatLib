@@ -65,7 +65,7 @@ theorem sMatrix_simpleEquiv (i a : SimpleClass C) (j b : SimpleClass D) :
   conv_lhs => rw [sPairing_congr t.θ (hF.simpleEquivRepIso (i,j)) (hF.simpleEquivRepIso (a,b)),
     m, ← endScalar_smul_id_eq (AdmitsTensor.unit_scalars (k := k)) (sPairing r.θ i.rep a.rep),
     ← endScalar_smul_id_eq (AdmitsTensor.unit_scalars (k := k)) (sPairing s.θ j.rep b.rep),
-    hF.map_smul_id_smul_id, Linear.smul_comp, Linear.comp_smul]
+    hF.isBilinear.map_smul_id_smul_id, Linear.smul_comp, Linear.comp_smul]
   have h : ε F ≫ 𝟙 (F.obj (𝟙_ C, 𝟙_ D)) ≫ η F = 𝟙 (𝟙_ E) :=
     (congrArg (ε F ≫ ·) (Category.id_comp (η F))).trans (Functor.Monoidal.ε_η F)
   rw [h]

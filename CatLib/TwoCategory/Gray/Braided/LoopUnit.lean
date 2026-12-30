@@ -5,6 +5,7 @@ Created: 2026-12-12 18:28:36 +08:00
 -/
 module
 
+public import CatLib.TwoCategory.Diagram.Operations
 public import CatLib.TwoCategory.Gray.Braided.Loops
 
 /-! # Symmetry on loops without unit normalization
@@ -35,38 +36,6 @@ def idempotentEquivalence {X : B} (e : Bicategory.Equivalence X X)
 
 variable {D : Type*} [Bicategory D] {F H : D ⥤ᵖ B}
     (t : Pseudofunctor.StrongTrans F H)
-    (u : ∀ X : D, F.obj X ⟶ H.obj X) (i : ∀ X : D, t.app X ≅ u X)
-
-set_option maxHeartbeats 1000000 in
-/-- Replace the components of a strong transformation along isomorphisms.
-The square at `f` is conjugated by `F(f) ◁ i(Y)⁻¹` and `i(X) ▷ H(f)`. -/
-def replace : Pseudofunctor.StrongTrans F H where
-  app := u
-  naturality {X Y} f := whiskerLeftIso (F.map f) (i Y).symm ≪≫ t.naturality f ≪≫
-    whiskerRightIso (i X) (H.map f)
-  naturality_naturality {X Y f g} η := by
-    simp only [Iso.trans_hom, Iso.symm_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
-      Category.assoc]
-    rw [← whisker_exchange_assoc, t.naturality_naturality_assoc, whisker_exchange]
-  naturality_id X := by
-    simp only [Iso.trans_hom, Iso.symm_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
-      Category.assoc]
-    rw [← whisker_exchange (i X).hom, t.naturality_id_assoc,
-      whisker_exchange_assoc (F.mapId X).hom]
-    simp
-  naturality_comp {X Y Z} f g := by
-    simp only [Iso.trans_hom, Iso.symm_hom, whiskerLeftIso_hom, whiskerRightIso_hom,
-      Category.assoc]
-    rw [← whisker_exchange (i X).hom, t.naturality_comp_assoc,
-      whisker_exchange_assoc (F.mapComp f g).hom]
-    calc
-      _ = (F.mapComp f g).hom ▷ u Z ⊗≫ F.map f ◁ F.map g ◁ (i Z).inv ⊗≫
-          F.map f ◁ (t.naturality g).hom ⊗≫ F.map f ◁ ((i Y).hom ≫ (i Y).inv) ▷ H.map g ⊗≫
-          (t.naturality f).hom ▷ H.map g ⊗≫ (i X).hom ▷ H.map f ▷ H.map g ⊗≫ 𝟙 _ := by
-        rw [Iso.hom_inv_id]
-        bicategory
-      _ = _ := by bicategory
-
 variable (P : D) (v : F.obj P ⟶ H.obj P) (j : t.app P ≅ v)
 
 /-- Change a single component and keep its comparison at every object. -/
@@ -84,14 +53,6 @@ def replaceAt : Pseudofunctor.StrongTrans F H :=
   simp [changeAt]
 
 open scoped Pseudofunctor.StrongTrans
-
-/-- The replacement is isomorphic to the initial transformation by
-a modification with components `i(X)`. -/
-def replaceIso : Iso (C := F ⟶ H) t (replace t u i) :=
-  Pseudofunctor.StrongTrans.isoMk (η := t) (θ := replace t u i) i fun {X Y} f => by
-    change F.map f ◁ (i Y).hom ≫ F.map f ◁ (i Y).inv ≫ (t.naturality f).hom ≫
-      (i X).hom ▷ H.map f = _
-    rw [whiskerLeft_hom_inv_assoc]
 
 /-- The modification for a single changed component is invertible. -/
 def replaceAtIso : Iso (C := F ⟶ H) t (replaceAt t P v j) :=

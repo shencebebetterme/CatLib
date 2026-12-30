@@ -5,6 +5,7 @@ Created: 2026-12-22 03:42:30 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Dagger.Iso
 public import CatLib.CategoryTheory.Dagger.Polar.Intertwining
 
 /-! # The unitary and positive factors of an invertible arrow -/
@@ -18,17 +19,6 @@ variable {X Y Z W : C}
 
 section
 variable {A : Type*} [Category* A] [DaggerCategory A] {U V : A}
-
-def adjointIso (e : U ≅ V) : V ≅ U where
-  hom := dagger e.hom
-  inv := dagger e.inv
-  hom_inv_id := by rw [← DaggerCategory.dagger_comp,e.inv_hom_id,DaggerCategory.dagger_id]
-  inv_hom_id := by rw [← DaggerCategory.dagger_comp,e.hom_inv_id,DaggerCategory.dagger_id]
-
-theorem unitary_comp {T : A} {e : U ≅ V} {d : V ≅ T} (h : IsUnitaryIso e)
-    (k : IsUnitaryIso d) : IsUnitaryIso (e ≪≫ d) := by
-  unfold IsUnitaryIso at *
-  simp [h,k]
 
 theorem self_adjoint_inv {e : U ≅ U} (h : dagger e.hom = e.hom) :
     dagger e.inv = e.inv := by
@@ -48,7 +38,7 @@ theorem root_iso {p : X ⟶ X} (h : Positive p) [IsIso p] : IsIso (root h) := by
   exact ⟨t ≫ inv p,a,by rw [← c,b]⟩
 
 def modulus (e : X ≅ Y) : X ≅ X := by
-  letI : IsIso (e.hom ≫ dagger e.hom) := (e ≪≫ adjointIso e).isIso_hom
+  letI : IsIso (e.hom ≫ dagger e.hom) := (e ≪≫ DaggerCategory.daggerIso e).isIso_hom
   letI := root_iso (positive_square e.hom)
   exact asIso (root (positive_square e.hom))
 

@@ -8,7 +8,6 @@ module
 public import CatLib.Modular.DatumReindex
 public import CatLib.Modular.PointedCriterion
 public import CatLib.Models.GradedVec.Twist.SignedMetric
-import CatLib.Modular.CategoricalDimensionQuotient
 import CatLib.Modular.CharacterTranslation
 import CatLib.TensorCategory.GroupRingCategorification
 
@@ -37,10 +36,9 @@ include Q in
 /-- In every categorification the same numerical test detects pointedness. -/
 theorem Categorification.pointed_iff_dim_sq :
     IsPointedTensorCategory (C := C) ↔ ∀ i, D.S D.vacuum i ^ 2 = 1 := by
-  let := Fintype.ofEquiv I Q.indices
   constructor
   · intro pt i
-    rw [← Q.sMatrix_eq, ModularDimension.vacuum_label Q, sMatrix_vacuum_over]
+    rw [← Q.dimension_eq]
     exact ribbonDimension_sq_of_invertible Q.ribbon (pt _ inferInstance)
   · intro hd X hX
     have hp := D.pointed_iff_dim_sq.mpr hd

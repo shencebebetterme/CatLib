@@ -123,7 +123,7 @@ theorem exists_localMod (hR : HasTrivialMugerCenter R) {η : E ⥤ C} [η.Braide
     ((h6.map hA.1.2 Φ).of_iso_left f').of_iso_right (Functor.associator j H K),
     ((h7.map hA.1.2 Φ).of_iso_left g').of_iso_right (Functor.associator l H K),
     (isGlue_of_isGluingAlgebra (η ⋙ ι) (θ ⋙ κ) T hT hg).map Φ e₂
-      (CanonicalAlgebra.isBilinear_pairFunctor (η ⋙ ι) (θ ⋙ κ) hT) (isBilinear_prod_tensor _ _)⟩
+      (CanonicalAlgebra.isBilinear_pairFunctor (η ⋙ ι) (θ ⋙ κ) hT) (LinearTensorProduct.IsBilinear.tensor.precomp _ _)⟩
   rw [FPdimCat_eq_of_isTensorEquivalent ℂ hZ.isTensorEquivalent]
   exact FPdimCat_localMod_obj hPm hR Φ hA (by rw [hd, hT.FPdimCat_eq_mul])
 

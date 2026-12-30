@@ -80,8 +80,8 @@ theorem exists_isCondensation_of_isFreeOn {η : E ⥤ C} [η.Braided] {θ : E �
   have hu : IsMonHom u := (extensionMap A (CommMon.mk B)).hom.isMonHom_hom
   have ha : (forget A).obj B ◁ u ≫ MonObj.mul (X := (forget A).obj B) = B.obj.a :=
     action_eq_extension A (CommMon.mk B)
-  obtain ⟨f, hf, hf'⟩ := hA'.exists_generator h1 (isBilinear_prod_tensor p q)
-    (isBilinear_prod_tensor (η ⋙ ι ⋙ a) (θ ⋙ κ ⋙ b)) (hp.tensor hq)
+  obtain ⟨f, hf, hf'⟩ := hA'.exists_generator h1 (LinearTensorProduct.IsBilinear.tensor.precomp p q)
+    (LinearTensorProduct.IsBilinear.tensor.precomp (η ⋙ ι ⋙ a) (θ ⋙ κ ⋙ b)) (hp.tensor hq)
   refine ⟨(forget A).obj B, _, inferInstance, u, f, hu, hf, ?_, h2.stage ht⟩
   rwa [← ha, ← tensorHom_def_assoc] at hf'
 

@@ -8,6 +8,7 @@ module
 public import CatLib.FusionRing.NearIntegral.Rules
 public import CatLib.FusionRing.Analysis.Spectrum
 public import CatLib.FusionRing.CharacterOrthogonality
+public import CatLib.FusionRing.CoordinateEquivalence
 
 /-! # Characters of a near-integral fusion ring
 
@@ -23,13 +24,6 @@ namespace CatLib.BasedRingData
 open scoped Classical
 open Finset
 variable {I A : Type*} [Ring A] [Fintype I] (B : BasedRingData I A)
-
-/-- Multiplicativity on basis pairs suffices even for a noncommutative target. -/
-theorem map_mul_of_basis {R : Type*} [Ring R] (f : A →+ R)
-    (mul : ∀ i j, f (B.basis i * B.basis j) = f (B.basis i) * f (B.basis j)) (x y : A) :
-    f (x * y) = f x * f y := by
-  rw [← B.basis.sum_repr x, ← B.basis.sum_repr y]
-  simp only [sum_mul, mul_sum, smul_mul_assoc, mul_smul_comm, map_sum, map_zsmul, mul]
 
 variable (hu : B.IsUnital)
 local notation "b" => B.basis

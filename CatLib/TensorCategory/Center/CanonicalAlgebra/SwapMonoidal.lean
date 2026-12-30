@@ -48,7 +48,7 @@ variable {k : Type w} [Semiring k]
   {E : B × B ⥤ P} [E.Monoidal]
   {ι : Type w'} [Fintype ι] {X : ι → B} (X' : ι → B) [∀ i, ExactPairing (X i) (X' i)]
   [HasBiproduct (summand E X X')]
-  (hE : IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
+  (hE : LinearTensorProduct.IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
 
 omit [BraidedCategory B] [MonoidalPreadditive P] [Fintype ι] in
 include hE in

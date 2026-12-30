@@ -8,7 +8,7 @@ module
 public import CatLib.Modular.CentralCharge
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Basic
 public import CatLib.Modular.ReverseRibbonData
-public import CatLib.CategoryTheory.Monoidal.Duality.MapPairing
+public import CatLib.TensorCategory.Ribbon.ClosedCrossing
 public import CatLib.FusionCategory.EssentialImage
 public import CatLib.FusionCategory.Dimension.ModuleCategory
 public import CatLib.FusionCategory.Dimension.FPCharacter
@@ -29,26 +29,6 @@ noncomputable section
 namespace CatLib
 open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal FusionCenter
 set_option backward.isDefEq.respectTransparency false
-
-section
-variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
-    [BraidedCategory C] [BraidedCategory D]
-
-/-- The closed crossing for a chosen right dual pair. -/
-def crossingClosure (X Y : C) [ExactPairing X Y] : 𝟙_ C ⟶ 𝟙_ C :=
-  η_ X Y ≫ (β_ X Y).hom ≫ ε_ X Y
-
-/-- A strong braided tensor functor sends a closed crossing to the corresponding
-closed crossing for the transported pairing. -/
-theorem crossingClosure_map (F : C ⥤ D) [F.Braided] (X Y : C) [ExactPairing X Y] :
-    letI := mapExactPairing F X Y
-    crossingClosure (F.obj X) (F.obj Y) = ε F ≫ F.map (crossingClosure X Y) ≫ η F := by
-  change (ε F ≫ F.map (η_ X Y) ≫ δ F X Y) ≫
-    (β_ (F.obj X) (F.obj Y)).hom ≫ μ F Y X ≫ F.map (ε_ X Y) ≫ η F = _
-  rw [← Functor.LaxBraided.braided_assoc]
-  simp only [crossingClosure, Category.assoc, Functor.Monoidal.δ_μ_assoc, Functor.map_comp]
-
-end
 
 namespace FusionCenter
 
@@ -99,19 +79,6 @@ theorem isPositiveTwist_iff_positiveRibbon :
     TensorCategory.IsPositiveTwist (RingHom.id ℂ) r.θ ↔ PositiveRibbon r := by
   rw [TensorCategory.IsPositiveTwist, and_iff_right (r.premodular ℂ), positiveRibbon_iff]
   simp only [RingHom.id_apply, ribbonScalarDim_rep, ribbonSimpleDimension]
-
-/-- The ribbon dimension at a simple scalar twist is `θ_X` times the closed crossing.
-This also holds for a pairing different from the chosen rigid structure. -/
-theorem scalar_twist_closure (X Y : C) [p : ExactPairing X Y] {a : ℂ}
-    (e : r.θ.hom.app X = a • 𝟙 X) :
-    a • crossingClosure X Y = ribbonTrace ℂ r X (𝟙 X) • 𝟙 (𝟙_ C) := by
-  have eq := (TensorCategory.unitEndEquiv C ℂ).apply_symm_apply (r.trace (𝟙 X))
-  change algebraMap ℂ (End (𝟙_ C)) (ribbonTrace ℂ r X (𝟙 X)) = r.trace (𝟙 X) at eq
-  rw [Algebra.algebraMap_eq_smul_one] at eq
-  have h := (congrArg End.asHom eq).trans (r.trace_eq_closure_of_pairing p (𝟙 X))
-  rw [e, Category.id_comp, MonoidalLinear.smul_whiskerRight, id_whiskerRight, Linear.smul_comp,
-    Category.id_comp, Linear.comp_smul] at h
-  exact h.symm
 
 theorem PositiveRibbon.dimension {r : RibbonStructure C} (h : PositiveRibbon r)
     (X : C) [Simple X] : ribbonTrace ℂ r X (𝟙 X) = (fusionFPDim ℂ X : ℂ) := by

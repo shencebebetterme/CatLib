@@ -50,6 +50,20 @@ theorem isIndecomposableModuleCategory_iff_reachable :
   ⟨fun h => h.reachable k ex, fun r =>
     indecomposable_of_translate_hom k (translate_hom_of_reachable k ex r)⟩
 
+/-- The action has at most one orbit exactly when no two nonzero
+submodules split off as an internal direct sum. The zero module is allowed. -/
+theorem isIndecomposableModuleCategory_iff_subsingleton_orbits :
+    IsIndecomposableModuleCategory k C M ↔ Subsingleton (ActionOrbit k ex) := by
+  rw [isIndecomposableModuleCategory_iff_reachable k ex]
+  constructor
+  · intro reach
+    constructor
+    intro o p
+    induction o, p using Quotient.inductionOn₂ with
+    | _ i j => exact Quotient.sound (reach i j)
+  · intro s i j
+    exact Quotient.exact (s.elim (Quotient.mk _ i) (Quotient.mk _ j))
+
 /-- Arbitrary product decompositions of a linear indecomposable module
 category. The factors inherit zero objects from the source. -/
 theorem IsIndecomposableModuleCategory.products

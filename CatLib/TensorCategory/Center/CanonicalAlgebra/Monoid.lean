@@ -87,7 +87,7 @@ theorem associator_hom_comp_braiding (Z W U : B) :
   simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id, Iso.inv_hom_id_assoc]
   exact yb.symm
 
-variable (hE : IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
+variable (hE : LinearTensorProduct.IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
 include hE
 
 /-- The product of a product of canonical morphisms with a canonical morphism. -/
@@ -154,7 +154,7 @@ variable (E) in
 noncomputable def one (h : CenterInduction.IsSplitSemisimple k X) : 𝟙_ P ⟶ coendObj E X X' :=
   ε E ≫ iota E X' h (𝟙_ B) (𝟙_ B)
 
-variable (hE : IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
+variable (hE : LinearTensorProduct.IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
 include hE
 
 omit [MonoidalPreadditive P] [Fintype ι] in
@@ -205,7 +205,7 @@ end Unit
 
 section MonObj
 
-variable (hE : IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
+variable (hE : LinearTensorProduct.IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
 
 variable (E) in
 /-- **The algebra structure of the coend** `⨁ᵢ E (X' i, X i)`: the multiplication restricts to

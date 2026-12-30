@@ -25,10 +25,6 @@ example (B : CommMon D) :
     (Under.post (X := B) R.mapCommMon).IsEquivalence :=
   dom.commMon_extensions (k := k) a B
 
-example (base : IsSeparableAlgebraObject (A₀).X) (B : Mon D) :
-    IsSeparableAlgebraObject (R.mapMon.obj B).X ↔ IsSeparableAlgebraObject B.X :=
-  dom.rightAdjoint_separable_iff (k := k) a base B
-
 variable [F.Linear k]
 
 example (base : IsSeparableAlgebraObject (A₀).X) (B : CommMon D)

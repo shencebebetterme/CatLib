@@ -9,8 +9,6 @@ public import CatLib.Modular.Realization
 public import CatLib.Modular.DatumArithmetic
 public import CatLib.FusionCategory.Indicators.ModularFormula
 public import CatLib.FusionCategory.Indicators.WindingArithmetic
-import CatLib.Modular.CategoricalDimensionQuotient
-import CatLib.FusionCategory.Finiteness.ModuleTables
 
 /-! # Indicator obstructions for joint modular data
 
@@ -38,11 +36,6 @@ variable {D : ModularDatum ℂ I}
 
 namespace Categorification
 variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] (Q : D.Categorification C)
-
-theorem dimension_eq (i : I) :
-    ribbonSimpleDimensionOver ℂ Q.ribbon (Q.indices i) = D.S D.vacuum i := by
-  let := Fintype.ofEquiv I Q.indices
-  rw [← Q.sMatrix_eq, ModularDimension.vacuum_label Q, sMatrix_vacuum_over]
 
 theorem indicator_eq [Fintype (SimpleClass C)] (n : ℕ) (a : I) :
     D.indicator n a = ribbonIndicatorNumerator ℂ Q.ribbon n (Q.indices a) /

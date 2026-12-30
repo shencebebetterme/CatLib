@@ -6,13 +6,14 @@ Created: 2026-12-10 07:37:18 +08:00
 module
 
 public import CatLib.FusionCategory.Center.CanonicalAlgebra
+public import CatLib.FusionCategory.Center.MaschkeConverse
 public import CatLib.FusionCategory.FrobeniusSeparability
 public import CatLib.FusionCategory.Dimension.Condensation
 
 /-! # The canonical Lagrangian algebra of a Drinfeld center
 
-For a fusion category `B` over an algebraically closed field of characteristic
-zero, the algebra `L = I_B(𝟙)` in `Z(B)` is connected étale and satisfies
+For a fusion category `B` over an algebraically closed field with fusion
+center, the algebra `L = I_B(𝟙)` in `Z(B)` is connected étale and satisfies
 `FPdim(L)² = FPdim(Z(B))`. The regular `L`-module corresponds to the simple
 unit of `B`, and the Drinfeld trace of `L` is the nonzero global dimension of
 `B`. See Davydov–Müger–Nikshych–Ostrik, *The Witt group of non-degenerate
@@ -37,11 +38,12 @@ theorem canonicalAlgebra_simple_regular : Simple (RightModules.regular (L).X) :=
   let e : E.toFunctor.obj (𝟙_ B) ≅ RightModules.regular (L).X := ModuleInternalHom.comparisonGeneratorIso h
   exact Simple.of_iso e.symm
 
-variable [CharZero k]
+section
+variable [IsFusionCategory k (Center B)]
 
 /-- Multiplication `L ⊗ L → L` has a section as an `L`-bimodule map in `Z(B)`. -/
-theorem canonicalAlgebra_separable : IsSeparableAlgebraObject (L).X := by
-  let := FusionCategory.center k B
+theorem canonicalAlgebra_separable_of_isFusion : IsSeparableAlgebraObject (L).X := by
+  let := FusionCategory.ofExisting k (Center B)
   let : IsCommMonObj (L).X := inferInstanceAs
     (IsCommMonObj (TensorFunctor.inducedUnitAlgebra (FusionCategory.centralInductionAdjunction k B)).X)
   let := canonicalAlgebra_simple_regular k B
@@ -49,13 +51,29 @@ theorem canonicalAlgebra_separable : IsSeparableAlgebraObject (L).X := by
   let := FiniteAbelianCategory.finite_simples (k := k) (C := B)
   let := Fintype.ofFinite (SimpleClass B)
   let s := simpleDoubleDualIso (C := B) k
-  exact inductionUnit_trace_ne_zero k s (categoricalDimOfIso_ne_zero k s)
+  exact inductionUnit_trace_ne_zero k s (categoricalDimOfIso_ne_zero_of_center k s)
 
 /-- The canonical algebra of the center is Lagrangian:
 it is connected étale and `FPdim(I(𝟙))² = FPdim(Z(B))`. -/
-theorem canonicalAlgebra_lagrangian : letI := FusionCategory.center k B; IsLagrangianAlgebra k (L).X := by
-  let := FusionCategory.center k B
+theorem canonicalAlgebra_lagrangian_of_isFusion :
+    letI := FusionCategory.ofExisting k (Center B)
+    IsLagrangianAlgebra k (L).X := by
+  let := FusionCategory.ofExisting k (Center B)
   exact ⟨⟨⟨inferInstanceAs (IsCommMonObj (TensorFunctor.inducedUnitAlgebra
-    (FusionCategory.centralInductionAdjunction k B)).X), canonicalAlgebra_separable k B⟩,
-    canonicalAlgebra_connected k B⟩, canonicalAlgebra_dimension k B⟩
+    (FusionCategory.centralInductionAdjunction k B)).X), canonicalAlgebra_separable_of_isFusion k B⟩,
+    canonicalAlgebra_connected k B⟩, canonicalAlgebra_dimension_of_isFusion k B⟩
+end
+
+variable [CharZero k]
+
+theorem canonicalAlgebra_separable : IsSeparableAlgebraObject (L).X := by
+  let := FusionCategory.center k B
+  exact canonicalAlgebra_separable_of_isFusion k B
+
+theorem canonicalAlgebra_lagrangian :
+    letI := FusionCategory.center k B
+    IsLagrangianAlgebra k (L).X := by
+  let := FusionCategory.center k B
+  exact canonicalAlgebra_lagrangian_of_isFusion k B
+
 end CatLib.FusionCenter

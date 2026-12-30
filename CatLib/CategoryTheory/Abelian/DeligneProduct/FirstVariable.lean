@@ -4,7 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 public import CatLib.TensorCategory.HomTensor
-public import CatLib.TensorCategory.Deligne
+public import CatLib.CategoryTheory.Abelian.DeligneProduct.LinearLift
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 
 @[expose] public section
@@ -110,22 +110,15 @@ functor `c ↦ T (ι c, Y₀)` is additive. -/
 theorem IsDeligneProduct.additive_prod'_const_comp [Preadditive B] (hT : IsDeligneProduct k T)
     (ι : B ⥤ C) [ι.Additive] (Y₀ : D) :
     (Functor.prod' ι ((Functor.const B).obj Y₀) ⋙ T).Additive := by
-  refine ⟨fun {c c'} {f g} => ?_⟩
-  obtain ⟨e, he⟩ := hT.exists_homEquiv (ι.obj c) (ι.obj c') Y₀ Y₀
-  change T.map (Prod.mkHom (ι.map (f + g)) (𝟙 Y₀)) =
-    T.map (Prod.mkHom (ι.map f) (𝟙 Y₀)) + T.map (Prod.mkHom (ι.map g) (𝟙 Y₀))
-  rw [ι.map_add]
-  exact map_add_left_of_tmul e.toLinearMap he _ _ _
+  have := hT.isBilinear.additive_left Y₀
+  exact inferInstanceAs (ι ⋙ Prod.sectL C Y₀ ⋙ T).Additive
 
 /-- In a Deligne product, for a linear functor `ι : B ⥤ C` and an object `Y₀` of `D`, the
 functor `c ↦ T (ι c, Y₀)` is linear. -/
 theorem IsDeligneProduct.linear_prod'_const_comp [Preadditive B] [Linear k B]
     (hT : IsDeligneProduct k T) (ι : B ⥤ C) [ι.Linear k] (Y₀ : D) :
     (Functor.prod' ι ((Functor.const B).obj Y₀) ⋙ T).Linear k := by
-  refine ⟨fun {c c'} f a => ?_⟩
-  obtain ⟨e, he⟩ := hT.exists_homEquiv (ι.obj c) (ι.obj c') Y₀ Y₀
-  change T.map (Prod.mkHom (ι.map (a • f)) (𝟙 Y₀)) = a • T.map (Prod.mkHom (ι.map f) (𝟙 Y₀))
-  rw [ι.map_smul]
-  exact map_smul_left_of_tmul e.toLinearMap he _ _ _
+  have := hT.isBilinear.linear_left Y₀
+  exact inferInstanceAs ((ι ⋙ Prod.sectL C Y₀ ⋙ T).Linear k)
 
 end CatLib.TensorCategory

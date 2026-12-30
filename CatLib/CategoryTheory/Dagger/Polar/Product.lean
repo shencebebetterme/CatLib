@@ -31,12 +31,25 @@ theorem polar_unique (f u : X ≅ Y) (U : IsUnitaryIso u) (P : Positive (f.hom �
   rw [polar,w]
   simp
 
+/-- The unitary part of a positive automorphism is the identity. -/
+theorem phase_of_positive {e : X ≅ X} (h : Positive e.hom) :
+    (phase e).hom = 𝟙 X :=
+  polar_unique e (Iso.refl X) (DaggerCategory.dagger_id _) (by simpa using h)
+
+/-- A unitary right factor between two positive automorphisms is trivial. -/
+theorem Positive.eq_of_unitary_quotient {e f : X ≅ X} (he : Positive e.hom)
+    (hf : Positive f.hom) (u : IsUnitaryIso (e.symm ≪≫ f)) : e = f := by
+  have p := polar_unique f _ u (by simpa using he)
+  rw [phase_of_positive hf] at p
+  apply Iso.ext
+  simpa using congrArg (fun g => e.hom ≫ g) p
+
 theorem phase_product (f u : X ≅ Y) (g v : Y ≅ Z)
     (U : IsUnitaryIso u) (V : IsUnitaryIso v) (P : Positive (f.hom ≫ u.inv))
     (Q : Positive (g.hom ≫ v.inv))
     (h : (u.inv ≫ f.hom) ≫ (g.hom ≫ v.inv) = (g.hom ≫ v.inv) ≫ (u.inv ≫ f.hom)) :
     (phase (f ≪≫ g)).hom = u.hom ≫ v.hom := by
-  apply polar_unique (f ≪≫ g) (u ≪≫ v) (unitary_comp U V)
+  apply polar_unique (f ≪≫ g) (u ≪≫ v) (IsUnitaryIso.trans U V)
   have R : Positive (u.inv ≫ f.hom) := by
     have k := P.sandwich u.inv
     rw [show dagger u.inv = u.hom from U.symm] at k

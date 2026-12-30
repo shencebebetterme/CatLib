@@ -5,7 +5,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 module
 public import CatLib.TensorCategory.Presentable.CentralFunctor
 public import CatLib.TensorCategory.CentralizerFunctor
-public import CatLib.TensorCategory.DeligneProductBox
+public import CatLib.TensorCategory.Deligne.BraidedPairs
 public import CatLib.TensorCategory.ModularDeligneProduct
 public import CatLib.FusionCategory.Witt.DeligneFPdim
 public import CatLib.TensorCategory.Center.Fusion
@@ -50,12 +50,11 @@ theorem exists_isDeligneProduct (hM : HasTrivialMugerCenter M) (hN : HasTrivialM
   let _ : RigidCategory N := AdmitsMultitensor.rigidCategory ℂ N
   have := AdmitsLocallyFinite.hasFiniteBiproducts ℂ M
   have := AdmitsLocallyFinite.hasFiniteBiproducts ℂ N
-  let _ := matCompletionLinear ℂ (LinearProduct ℂ M N)
-  have hT := DeligneProduct.isDeligneProduct_box ℂ M N
-  have hb := DeligneProduct.isProdBraided_box ℂ M N
-  let _ : RigidCategory (DeligneProduct ℂ M N) := hT.nonempty_rigidCategory.some
-  exact ⟨DeligneProduct ℂ M N, inferInstance, inferInstance, inferInstance, inferInstance,
-    inferInstance, hT.isFusion, DeligneProduct.box ℂ M N, DeligneProduct.boxMonoidal ℂ M N, hT, hb,
+  have hT := DeligneTensorProduct.isDeligneProduct_purePairs ℂ M N
+  have hb := DeligneTensorProduct.isProdBraided_purePairs ℂ M N
+  let _ : RigidCategory (DeligneTensorProduct.FusionProduct ℂ M N) := hT.nonempty_rigidCategory.some
+  exact ⟨DeligneTensorProduct.FusionProduct ℂ M N, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, hT.isFusion, DeligneTensorProduct.purePairs ℂ M N, inferInstance, hT, hb,
     hasTrivialMugerCenter_of_isDeligneProduct hT hb hM hN⟩
 
 variable {Q : Type u₃} [Category.{v} Q] [Preadditive Q] [Linear ℂ Q] [MonoidalCategory Q]

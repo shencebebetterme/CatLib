@@ -8,6 +8,7 @@ Bilinear monoidal functors of pairs extend to a Deligne product.
 -/
 public import CatLib.TwoCategory.RTDefect.GeneratingFunctor
 public import CatLib.TensorCategory.Deligne
+public import CatLib.CategoryTheory.Linear.BilinearLift
 
 @[expose] public section
 /-! # Monoidal functors out of a Deligne product -/
@@ -18,15 +19,6 @@ universe w v u₁ u₂ u₃ u₄
 
 namespace CatLib.TwoCategory.RTDefect
 
-/-- A functor of pairs is bilinear: on the morphisms between two pairs it is a linear map of their
-tensors. -/
-def IsBilinear (k : Type w) [Field k]
-    {C : Type u₁} [Category.{v} C] [Preadditive C] [Linear k C]
-    {D : Type u₂} [Category.{v} D] [Preadditive D] [Linear k D]
-    {E : Type u₃} [Category* E] [Preadditive E] [Linear k E] (G : C × D ⥤ E) : Prop :=
-  ∀ (X X' : C) (Y Y' : D), ∃ e : ((X ⟶ X') ⊗[k] (Y ⟶ Y')) →ₗ[k]
-    (G.obj (X, Y) ⟶ G.obj (X', Y')), ∀ f g, e (f ⊗ₜ[k] g) = G.map (Prod.mkHom f g)
-
 variable {k : Type w} [Field k]
   {C : Type u₁} [Category.{v} C] [Preadditive C] [Linear k C]
   {D : Type u₂} [Category.{v} D] [Preadditive D] [Linear k D]
@@ -36,7 +28,7 @@ variable {k : Type w} [Field k]
 /-- A property of morphisms between pairs that is stable under sums holds if it holds for those
 that come from morphisms of the two factors. -/
 theorem pair_hom_induction (h : IsDeligneProduct k T) {x y : C × D}
-    {motive : (T.obj x ⟶ T.obj y) → Prop} (zero : motive 0) (map : ∀ f, motive (T.map f))
+    {motive : (T.obj x ⟶ T.obj y) → Prop} (map : ∀ f, motive (T.map f))
     (add : ∀ φ ψ, motive φ → motive ψ → motive (φ + ψ)) (φ : T.obj x ⟶ T.obj y) : motive φ := by
   obtain ⟨e, he⟩ := h.exists_homEquiv x.1 y.1 x.2 y.2
   obtain ⟨t, rfl⟩ := e.surjective φ
@@ -49,14 +41,14 @@ theorem _root_.CatLib.TensorCategory.IsDeligneProduct.generates (h : IsDelignePr
   exists_biproduct Z := by
     obtain ⟨n, X, Y, b, hb⟩ := h.exists_biproduct Z
     exact ⟨n, fun i => (X i, Y i), b, hb⟩
-  span_map _ _ := Submodule.eq_top_iff'.2 <| pair_hom_induction h (Submodule.zero_mem _)
+  span_map _ _ := Submodule.eq_top_iff'.2 <| pair_hom_induction h
     (fun f => Submodule.subset_span ⟨f, rfl⟩) fun _ _ => Submodule.add_mem _
 
 /-- A bilinear functor of pairs is linear over that of a Deligne product. -/
-theorem IsBilinear.isLinearOver [Linear k E] {G : C × D ⥤ E} (hG : IsBilinear k G)
+theorem _root_.CatLib.LinearTensorProduct.IsBilinear.isLinearOver [Linear k E] {G : C × D ⥤ E} (hG : LinearTensorProduct.IsBilinear G k)
     (h : IsDeligneProduct k T) : IsLinearOver k T G := fun x y => by
   obtain ⟨e, he⟩ := h.exists_homEquiv x.1 y.1 x.2 y.2
-  obtain ⟨g, hg⟩ := hG x.1 y.1 x.2 y.2
+  obtain ⟨g, hg⟩ := LinearTensorProduct.IsBilinear.iff_tmul.mp hG x.1 y.1 x.2 y.2
   refine ⟨g ∘ₗ e.symm.toLinearMap, fun f => Eq.trans (congrArg g ?_) (hg f.1 f.2)⟩
   exact e.symm_apply_eq.2 (he f.1 f.2).symm
 
@@ -68,7 +60,7 @@ variable [Linear k E] [MonoidalCategory C] [MonoidalCategory D] [MonoidalCategor
 /-- **The universal property of the Deligne product for monoidal functors**: a bilinear monoidal
 functor of pairs extends to a linear monoidal functor. -/
 theorem exists_monoidal_extension [MonoidalPreadditive P] [MonoidalLinear k P] [MonoidalLinear k E]
-    [HasFiniteBiproducts E] (h : IsDeligneProduct k T) (hG : IsBilinear k G) :
+    [HasFiniteBiproducts E] (h : IsDeligneProduct k T) (hG : LinearTensorProduct.IsBilinear G k) :
     ∃ (F : P ⥤ E) (_ : F.Monoidal) (_ : F.Additive) (_ : F.Linear k) (e : T ⋙ F ≅ G),
       NatTrans.IsMonoidal e.hom :=
   have := h.hasFiniteBiproducts

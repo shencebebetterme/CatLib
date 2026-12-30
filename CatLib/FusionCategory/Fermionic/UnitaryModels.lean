@@ -41,18 +41,12 @@ theorem unitary_inclusion [CStarCategory X.C] [UnitaryMonoidalCategory X.C]
       ∃ t : i.F ≅ j.F, t.hom.IsMonoidal := by
   let := UnitaryFusionCategory.ofExisting B.C
   let := UnitaryFusionCategory.ofExisting X.C
+  obtain ⟨G,_,t,_,_,h,u⟩ := Unitary.replace_braided_tensor i.F
   let := i.ff.full
   let := i.ff.faithful
-  obtain ⟨G,t,u⟩ := Unitary.unitary_model i.F
   let := Functor.Full.of_iso t
   let := Functor.Faithful.of_iso t
-  let := Functor.additive_of_iso t
-  let := Functor.linear_of_iso ℂ t
-  let := Functor.Monoidal.transport t
-  let := natTransIsMonoidal_of_transport t
-  let : G.Braided := { Functor.Monoidal.transport t,Functor.LaxBraided.ofNatIso t with }
-  exact ⟨{ F := G, ff := Functor.FullyFaithful.ofFullyFaithful G },u,⟨t,
-    natTransIsMonoidal_of_transport t⟩⟩
+  exact ⟨{ F := G, ff := Functor.FullyFaithful.ofFullyFaithful G },u,⟨t,h⟩⟩
 
 theorem unitary_iff : UnitaryExtends B X ↔ Extends B X ∧ HasUnitary X := by
   constructor

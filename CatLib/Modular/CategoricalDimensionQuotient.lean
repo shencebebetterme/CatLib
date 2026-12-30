@@ -6,7 +6,7 @@ Created: 2026-12-07 16:55:53 +08:00
 module
 public import CatLib.TensorCategory.Premodular
 
-public import CatLib.Modular.Categorification
+public import CatLib.Modular.CategorificationLabels
 public import CatLib.Modular.DimensionQuotient
 public import CatLib.FusionCategory.Grothendieck.TableDimension
 public import CatLib.FusionCategory.Grothendieck.TableRingEquiv
@@ -31,30 +31,6 @@ variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory 
     [Fintype (SimpleClass C)] {I : Type*} [Fintype I] [DecidableEq I]
     {D : ModularDatum ℂ I} (Q : D.Categorification C)
 
-theorem vacuum_label : Q.indices D.vacuum = fusionUnitClass ℂ := by
-  let := FusionCategory.ofExisting ℂ C
-  apply (simpleBasis (C := C) ℂ).injective
-  rw [simpleBasis_apply, ← Q.on_basis, D.vacuum_basis, map_one, simpleBasis_apply,
-    GrothendieckRing.of_iso (fusionUnitClassRepIso (C := C) ℂ), GrothendieckRing.of_unit]
-
-/-- The based ring of the modular datum gives the tensor multiplicities of the category. -/
-theorem coeff_eq_multiplicity (i j t : I) :
-    D.based.coeff i j t =
-      (fusionMultiplicity ℂ (Q.indices i).rep (Q.indices j).rep (Q.indices t).rep : ℤ) := by
-  have pre (i : I) : Q.ringEquiv.symm (GrothendieckRing.of (Q.indices i).rep) = D.based.basis i := by
-    rw [← Q.on_basis, RingEquiv.symm_apply_apply]
-  have mul : GrothendieckRing.of (Q.indices i).rep * GrothendieckRing.of (Q.indices j).rep =
-      ∑ k, (fusionMultiplicity ℂ (Q.indices i).rep (Q.indices j).rep (Q.indices k).rep : ℤ)
-        • GrothendieckRing.of (Q.indices k).rep := by
-    rw [← GrothendieckRing.of_tensor, GrothendieckRing.of_eq_sum_simples ℂ]
-    exact (Equiv.sum_comp Q.indices _).symm
-  have eq := congrArg Q.ringEquiv.symm mul
-  simp only [map_mul, map_sum, map_zsmul, pre] at eq
-  let c (a : I) : ℤ := fusionMultiplicity ℂ (Q.indices i).rep (Q.indices j).rep (Q.indices a).rep
-  change D.based.basis i * D.based.basis j = ∑ a, (c a) • D.based.basis a at eq
-  rw [← D.based.basis.equivFun_symm_apply] at eq
-  exact congrFun (D.based.basis.equivFun.eq_symm_apply.mp eq) t
-
 omit [Fintype (SimpleClass C)] in
 /-- The actual categorical S-matrix has simple ribbon dimensions in its vacuum row. -/
 theorem sMatrix_vacuum (r : RibbonStructure C) (i : SimpleClass C) :
@@ -63,6 +39,7 @@ theorem sMatrix_vacuum (r : RibbonStructure C) (i : SimpleClass C) :
   exact (TensorCategory.sMatrix_unit_left ℂ r.θ i).trans
     (TensorCategory.endScalar_eq_unitEndEquiv ℂ _)
 
+omit [Fintype (SimpleClass C)] in
 private theorem vacuum_entry (i : I) :
     D.S D.vacuum i = ribbonTrace ℂ Q.ribbon (Q.indices i).rep (𝟙 _) := by
   rw [← Q.sMatrix_eq,vacuum_label Q,sMatrix_vacuum]

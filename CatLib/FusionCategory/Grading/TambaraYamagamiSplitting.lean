@@ -5,6 +5,7 @@ Created: 2026-12-17 20:30:37 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.PointedNeutral
 public import CatLib.FusionCategory.Grading.TambaraYamagamiFermion
 public import CatLib.FusionCategory.Pointed.FermionComplement
 public import CatLib.FusionCategory.MugerIntersection
@@ -75,14 +76,7 @@ theorem complement_of_neutral_fermion (nd : IsMugerNondegenerate C)
         S ⊔ (P).centralizer = (P) ∧
         ∀ i, (P).centralizer.mem i ↔ i = fusionUnitClass k ∨ i = f := by
   obtain ⟨f, hf, pair⟩ := pairing
-  have eq : (P).centralizer = (γ).neutralClasses := by
-    have e : (P).centralizer.property = (γ).neutralClasses.property := by
-      rw [ClosedSimpleClasses.centralizer, centralizerClasses_property,
-        ClosedSimpleClasses.invertibles_property, (adjoint_pointed_centralizers (k := k) nd).2,
-        ← fusionUniversalGrading_neutral k C]
-      rfl
-    exact le_antisymm ((ClosedSimpleClasses.property_le_iff ..).mp e.le)
-      ((ClosedSimpleClasses.property_le_iff ..).mp e.ge)
+  have eq := ClosedSimpleClasses.centralizer_invertibles k nd
   have tr : (P).centralizer.mem f := by rw [eq]; exact (pair f).mpr (Or.inr rfl)
   have sub : (P).centralizer ≤ (P) := by
     rw [eq]

@@ -5,103 +5,20 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 module
 public import Mathlib.CategoryTheory.Adjunction.Limits
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
-public import Mathlib.CategoryTheory.Preadditive.Mat
-public import Mathlib.CategoryTheory.Products.Basic
-public import Mathlib.LinearAlgebra.TensorProduct.Map
+public import CatLib.TensorCategory.Mat.Linear
 
 @[expose] public section
-/-! # Tensors of morphisms and the completion under finite direct sums -/
+/-! # Completion under finite direct sums -/
 
 namespace CatLib.TensorCategory
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open CategoryTheory CategoryTheory.Limits
 
 universe w v u₁ u₂ u₃ u₄
-
-section TensorComp
-
-variable {k : Type w} [CommRing k]
-  {C : Type u₁} [Category.{v} C] [Preadditive C] [Linear k C]
-  {D : Type u₂} [Category.{v} D] [Preadditive D] [Linear k D]
-  {E : Type u₃} [Category.{v} E] [Preadditive E] [Linear k E]
-
-/-- The tensor of two identities is a left unit for the composition of tensors of
-morphisms. -/
-theorem map₂_comp_id_left {X X' : C} {Y Y' : D} (t : (X ⟶ X') ⊗[k] (Y ⟶ Y')) :
-    TensorProduct.map₂ (Linear.comp X X X') (Linear.comp Y Y Y') (𝟙 X ⊗ₜ[k] 𝟙 Y) t = t := by
-  induction t using TensorProduct.inductionOn with
-  | tmul f g => simp
-  | add s t hs ht => rw [map_add, hs, ht]
-
-/-- The tensor of two identities is a right unit for the composition of tensors of
-morphisms. -/
-theorem map₂_comp_id_right {X X' : C} {Y Y' : D} (t : (X ⟶ X') ⊗[k] (Y ⟶ Y')) :
-    TensorProduct.map₂ (Linear.comp X X' X') (Linear.comp Y Y' Y') t (𝟙 X' ⊗ₜ[k] 𝟙 Y') = t := by
-  induction t using TensorProduct.inductionOn with
-  | tmul f g => simp
-  | add s t hs ht => rw [map_add, LinearMap.add_apply, hs, ht]
-
-/-- The composition of tensors of morphisms is associative. -/
-theorem map₂_comp_assoc {X₀ X₁ X₂ X₃ : C} {Y₀ Y₁ Y₂ Y₃ : D}
-    (s : (X₀ ⟶ X₁) ⊗[k] (Y₀ ⟶ Y₁)) (t : (X₁ ⟶ X₂) ⊗[k] (Y₁ ⟶ Y₂))
-    (u : (X₂ ⟶ X₃) ⊗[k] (Y₂ ⟶ Y₃)) :
-    TensorProduct.map₂ (Linear.comp X₀ X₂ X₃) (Linear.comp Y₀ Y₂ Y₃)
-        (TensorProduct.map₂ (Linear.comp X₀ X₁ X₂) (Linear.comp Y₀ Y₁ Y₂) s t) u =
-      TensorProduct.map₂ (Linear.comp X₀ X₁ X₃) (Linear.comp Y₀ Y₁ Y₃) s
-        (TensorProduct.map₂ (Linear.comp X₁ X₂ X₃) (Linear.comp Y₁ Y₂ Y₃) t u) := by
-  induction s using TensorProduct.inductionOn with
-  | add s s' hs hs' => simp only [map_add, LinearMap.add_apply, hs, hs']
-  | tmul f g =>
-    induction t using TensorProduct.inductionOn with
-    | add t t' ht ht' => simp only [map_add, LinearMap.add_apply, ht, ht']
-    | tmul f' g' =>
-      induction u using TensorProduct.inductionOn with
-      | add u u' hu hu' => simp only [map_add, hu, hu']
-      | tmul f'' g'' => simp
-
-/-- A functor of two variables that is linear on the tensor products of morphism spaces
-sends the composition of tensors of morphisms to the composition of the target. -/
-theorem map_map₂_comp_of_tmul {T : C × D ⥤ E} {X₀ X₁ X₂ : C} {Y₀ Y₁ Y₂ : D}
-    (e₀₁ : ((X₀ ⟶ X₁) ⊗[k] (Y₀ ⟶ Y₁)) →ₗ[k] (T.obj (X₀, Y₀) ⟶ T.obj (X₁, Y₁)))
-    (h₀₁ : ∀ (f : X₀ ⟶ X₁) (g : Y₀ ⟶ Y₁), e₀₁ (f ⊗ₜ[k] g) = T.map (Prod.mkHom f g))
-    (e₁₂ : ((X₁ ⟶ X₂) ⊗[k] (Y₁ ⟶ Y₂)) →ₗ[k] (T.obj (X₁, Y₁) ⟶ T.obj (X₂, Y₂)))
-    (h₁₂ : ∀ (f : X₁ ⟶ X₂) (g : Y₁ ⟶ Y₂), e₁₂ (f ⊗ₜ[k] g) = T.map (Prod.mkHom f g))
-    (e₀₂ : ((X₀ ⟶ X₂) ⊗[k] (Y₀ ⟶ Y₂)) →ₗ[k] (T.obj (X₀, Y₀) ⟶ T.obj (X₂, Y₂)))
-    (h₀₂ : ∀ (f : X₀ ⟶ X₂) (g : Y₀ ⟶ Y₂), e₀₂ (f ⊗ₜ[k] g) = T.map (Prod.mkHom f g))
-    (s : (X₀ ⟶ X₁) ⊗[k] (Y₀ ⟶ Y₁)) (t : (X₁ ⟶ X₂) ⊗[k] (Y₁ ⟶ Y₂)) :
-    e₀₂ (TensorProduct.map₂ (Linear.comp X₀ X₁ X₂) (Linear.comp Y₀ Y₁ Y₂) s t) =
-      e₀₁ s ≫ e₁₂ t := by
-  induction s using TensorProduct.inductionOn with
-  | add s s' hs hs' =>
-    simp only [map_add, LinearMap.add_apply, hs, hs', Preadditive.add_comp]
-  | tmul f g =>
-    induction t using TensorProduct.inductionOn with
-    | add t t' ht ht' => simp only [map_add, ht, ht', Preadditive.comp_add]
-    | tmul f' g' =>
-      rw [TensorProduct.map₂_apply_tmul, TensorProduct.map_tmul, h₀₁, h₁₂, h₀₂, ← T.map_comp]
-      rfl
-
-end TensorComp
 
 section MatLinear
 
 variable (k : Type w) [CommRing k] (A : Type u₁) [Category.{v} A] [Preadditive A] [Linear k A]
-
-/-- The completion under finite direct sums of a `k`-linear category is `k`-linear: the
-scalars act on each entry of a matrix of morphisms. -/
-@[instance_reducible]
-def matCompletionLinear : Linear k (Mat_ A) where
-  homModule M N := inferInstanceAs (Module k (∀ (i : M.ι) (j : N.ι), M.X i ⟶ N.X j))
-  smul_comp M N K r f g := by
-    ext i j
-    change ∑ l : N.ι, (r • f i l) ≫ g l j = r • ∑ l : N.ι, f i l ≫ g l j
-    simp [Finset.smul_sum]
-  comp_smul M N K f r g := by
-    ext i j
-    change ∑ l : N.ι, f i l ≫ (r • g l j) = r • ∑ l : N.ι, f i l ≫ g l j
-    simp [Finset.smul_sum]
-
-attribute [local instance] matCompletionLinear
 
 /-- The morphisms between two objects of a linear category are the one-by-one matrices
 between their images in the completion under finite direct sums. -/
@@ -211,8 +128,6 @@ noncomputable def embeddingMatLiftIso (F : A ⥤ E) [F.Additive] :
         (biproduct.desc fun _ : PUnit => 𝟙 (F.obj X)) ≫ F.map f
       ext ⟨⟩
       simp [biproduct.lift_desc])
-
-attribute [local instance] matCompletionLinear
 
 /-- The extension of a linear functor to the completion under finite direct sums is
 linear. -/

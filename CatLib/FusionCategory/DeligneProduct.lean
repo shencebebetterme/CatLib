@@ -7,6 +7,7 @@ module
 
 public import CatLib.CategoryTheory.Linear.MatrixTensor
 public import CatLib.CategoryTheory.Linear.MonoidalTensorProduct
+public import CatLib.TensorCategory.Deligne.PurePairs
 public import CatLib.FusionCategory.Dimension.Deligne
 public import CatLib.FusionCategory.Equivalence
 public import CatLib.TensorCategory.Exactness.ProjectiveTensorPairing
@@ -32,9 +33,6 @@ section Multifusion
 
 variable (k : Type u) [Field k] [IsAlgClosed k] (C D : Type (u+1)) [Category.{u} C] [Category.{u} D]
   [MultifusionCategory k C] [MultifusionCategory k D]
-
-/-- The matrix Deligne model, with finite families of pure pairs as objects. -/
-abbrev FusionProduct := Mat_ (LinearTensorProduct k C D)
 
 local notation "Q" => FusionProduct k C D
 local notation "L" => LinearTensorProduct k C D

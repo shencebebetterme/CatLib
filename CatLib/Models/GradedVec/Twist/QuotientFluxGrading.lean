@@ -5,6 +5,7 @@ Created: 2026-12-19 14:04:09 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.Coarsening
 public import CatLib.Models.GradedVec.Twist.FluxSubcategory
 public import CatLib.Models.GradedVec.Twist.Solvable
 public import CatLib.FusionCategory.Grading.RepresentationCentralizer
@@ -27,9 +28,8 @@ set_option backward.isDefEq.respectTransparency false
 variable [Fintype (SimpleClass (TwistedGradedVec ω h))] (H : Subgroup G) [H.Normal]
 
 /-- Coarsen the line grading of the twisted pointed category by a normal subgroup. -/
-def quotientLines : FusionGrading k T (G ⧸ H) where
-  degree i := QuotientGroup.mk' H ((lineGrading h).degree i)
-  mul_degree i j l nz := by rw [(lineGrading h).mul_degree i j l nz,map_mul]
+def quotientLines : FusionGrading k T (G ⧸ H) :=
+  (lineGrading h).coarsen (QuotientGroup.mk' H)
 
 theorem quotientLines_faithful : (quotientLines h H).IsFaithful :=
   (QuotientGroup.mk'_surjective H).comp (degreeClasses h).symm.surjective

@@ -9,7 +9,6 @@ public import CatLib.Modular.JointRealization
 public import CatLib.Modular.RealizationObstruction
 public import CatLib.Modular.Verlinde
 public import CatLib.FusionCategory.Grothendieck.NumberedFusionTable
-import CatLib.Modular.CategoricalDimensionQuotient
 import CatLib.TensorCategory.Ribbon.Vafa.Torsion
 
 /-! # Obstructions on matrices without a proposed integral row ring

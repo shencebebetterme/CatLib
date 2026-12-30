@@ -5,6 +5,7 @@ Created: 2026-12-12 16:56:22 +08:00
 -/
 module
 
+public import CatLib.TwoCategory.Diagram.Operations
 public import CatLib.TwoCategory.Morita.Density
 
 /-! # Restriction of pseudofunctors and descent on modifications -/
@@ -18,25 +19,6 @@ variable {B : Type u} [Bicategory.{w,v} B] {D : Type u'} [Bicategory.{w',v'} D]
     {F H : B ⥤ᵖ D} {η θ : F ⟶ H} {G X Y Z : B}
 variable {A : Type*} [Bicategory A] (T : A ⥤ᵖ B)
 set_option backward.isDefEq.respectTransparency false
-
-/-- Precompose a strong transformation with a pseudofunctor. -/
-def restrictTrans (η : F ⟶ H) : T.comp F ⟶ T.comp H where
-  app a := η.app (T.obj a)
-  naturality f := η.naturality (T.map f)
-  naturality_naturality w := η.naturality_naturality (T.map₂ w)
-  naturality_id a := by
-    change (η.naturality (T.map (𝟙 a))).hom ≫ η.app _ ◁
-      (H.map₂ (T.mapId a).hom ≫ (H.mapId _).hom) =
-      (F.map₂ (T.mapId a).hom ≫ (F.mapId _).hom) ▷ η.app _ ≫ _ ≫ _
-    rw [whiskerLeft_comp, ← η.naturality_naturality_assoc, η.naturality_id,
-      comp_whiskerRight, Category.assoc]
-  naturality_comp f g := by
-    change (η.naturality (T.map (f ≫ g))).hom ≫ η.app _ ◁
-      (H.map₂ (T.mapComp f g).hom ≫ (H.mapComp _ _).hom) =
-      (F.map₂ (T.mapComp f g).hom ≫ (F.mapComp _ _).hom) ▷ η.app _ ≫ _ ≫ _
-    rw [whiskerLeft_comp, ← η.naturality_naturality_assoc, η.naturality_comp,
-      comp_whiskerRight, Category.assoc]
-    rfl
 
 /-- Precompose a modification. -/
 def restrictCell (m : η ⟶ θ) : restrictTrans T η ⟶ restrictTrans T θ where

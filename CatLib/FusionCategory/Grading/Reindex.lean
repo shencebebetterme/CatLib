@@ -5,6 +5,7 @@ Created: 2026-12-27 17:42:19 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.Coarsening
 public import CatLib.FusionCategory.GradedComponents
 
 @[expose] public section
@@ -21,9 +22,8 @@ variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
   [FusionCategory k C] [Fintype (SimpleClass C)]
 
 /-- Relabel the homogeneous components along a group isomorphism. -/
-def FusionGrading.reindex (γ : FusionGrading k C G) (e : H ≃* G) : FusionGrading k C H where
-  degree i := e.symm (γ.degree i)
-  mul_degree i j l m := by rw [γ.mul_degree i j l m, map_mul]
+def FusionGrading.reindex (γ : FusionGrading k C G) (e : H ≃* G) : FusionGrading k C H :=
+  γ.coarsen e.symm.toMonoidHom
 
 @[simp] theorem FusionGrading.reindex_component (γ : FusionGrading k C G) (e : H ≃* G)
     (h : H) (X : C) :
@@ -46,7 +46,7 @@ theorem reindex_faithful_iff (γ : FusionGrading k C G) (e : H ≃* G) :
 @[simp] theorem reindex_symm (γ : FusionGrading k C G) (e : H ≃* G) :
     (γ.reindex e).reindex e.symm = γ := by
   cases γ
-  simp [reindex]
+  simp [reindex, coarsen, PositiveBasis.Grading.coarsen]
 
 end FusionGrading
 end CatLib

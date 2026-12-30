@@ -72,6 +72,21 @@ theorem reduction_via :
   refine ⟨e,fun z => ?_,fun x => ⟨g x,rfl,rfl⟩⟩
   exact QuotientGroup.induction_on z fun x => q (i x)
 
+/-- A surjection preserving the form induces an isometry after reduction by
+an isotropic subgroup and its full inverse image. In particular this applies
+to change of coordinates on the ambient group. -/
+theorem reduction_of_surjective (g : G →* D) (onto : Function.Surjective g)
+    (form : ∀ x, W.q (g x) = Q.q x) (support : ∀ x, g x ∈ U ↔ x ∈ K) :
+    ∃ e : Q.Reduction K ≃* W.Reduction U, (∀ z, u.reduction.q (e z) = b.reduction.q z) ∧
+      ∀ x : Q.perp K, ∃ y : W.perp U, y.val = g x.val ∧
+        e (QuotientGroup.mk x) = QuotientGroup.mk y := by
+  let p := g.comp (Q.perp ⊥).subtype
+  have full : Function.Surjective p := by
+    intro y
+    obtain ⟨x,rfl⟩ := onto y
+    exact ⟨⟨x,Q.perp_antitone bot_le (Q.le_perp_perp ⊤ (Subgroup.mem_top x))⟩,rfl⟩
+  exact b.reduction_via (bot_le : ⊥ ≤ K) u p full (fun x => form x.val) (fun x => support x.val)
+
 /-- Specialization to the canonical orthogonal quotient. -/
 theorem reduction_trans (a : Q.IsIsotropic H) (J : Set.Ici (⟨H,a⟩ : Q.IsotropicSubgroups)) :
     Nonempty (J.val.property.reduction.asQuadraticMap.IsometryEquiv

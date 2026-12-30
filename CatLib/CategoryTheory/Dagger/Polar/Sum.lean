@@ -42,7 +42,7 @@ theorem gram_factor [Nonempty I] {Y : I → C} (b : ∀ i, X ≅ Y i) :
     ∃ a : X ≅ X, (∑ i, (b i).hom ≫ dagger (b i).hom) = a.hom ≫ dagger a.hom := by
   have pos (i : I) := positive_square (b i).hom
   let j := Classical.arbitrary I
-  let : IsIso ((b j).hom ≫ dagger (b j).hom) := (b j ≪≫ adjointIso (b j)).isIso_hom
+  let : IsIso ((b j).hom ≫ dagger (b j).hom) := (b j ≪≫ DaggerCategory.daggerIso (b j)).isIso_hom
   let := Positive.sum_isIso pos j
   have h := Positive.sum Finset.univ _ pos
   let := root_iso h

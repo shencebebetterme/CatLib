@@ -6,7 +6,7 @@ Created: 2026-12-30 09:47:49 +08:00
 module
 
 public import CatLib.FusionCategory.TransparentDescent
-public import CatLib.TensorCategory.Condensation.AugmentedQuotient
+public import CatLib.TensorCategory.Condensation.AugmentedFree
 
 /-! # Character of the monoidal projection onto transparent descent -/
 
@@ -18,15 +18,6 @@ open scoped CategoryTheory.Obj
 set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
 set_option maxHeartbeats 750000
-
-private theorem balance_at_unit {D : Type*} [Category* D] [MonoidalCategory D]
-    {X Y : D} [MonObj X] (q : X ⟶ Y) (χ : X ⟶ 𝟙_ D)
-    (b : MonObj.mul ≫ q = (X ◁ χ ≫ (ρ_ X).hom) ≫ q) :
-    q = χ ≫ MonObj.one ≫ q := by
-  have h := congrArg (fun v => MonObj.one (X := X) ▷ X ≫ v) b
-  rw [MonObj.one_mul_assoc,Category.assoc,← whisker_exchange_assoc,
-    rightUnitor_naturality_assoc,← unitors_equal,leftUnitor_naturality_assoc] at h
-  exact (cancel_epi (λ_ X).hom).mp h
 
 variable {k : Type*} [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Category* D]
     [FusionCategory k C] [BraidedCategory C] [FusionCategory k D] [BraidedCategory D]
@@ -76,11 +67,13 @@ instance augmentedProjection_monoidal : NatTrans.IsMonoidal (q) := by
 character, with the unit comparison of the descended functor. -/
 theorem augmentedProjection_unit :
     (q).app (𝟙_ (LocalModules A)) = χ.hom ≫ ε (E).equiv.functor := by
-  have b := (RightModules.image_balance_iff F (Mon.mk A) χ
-    (𝟙_ (RightModules A)) _).mp ((t).balance _)
-  rw [RightModules.scalarAction_app] at b
-  rw [← NatTrans.IsMonoidal.unit (τ := q),comp_ε,forget_ε]
-  exact balance_at_unit (X := (F.mapMon.obj (Mon.mk A)).X)
-    ((t).quotient (𝟙_ (RightModules A))) χ.hom b
+  let := (Semisimple.exact_of_semisimple (IsMultifusionCategory.semisimple k) F).2
+  let := RightModules.braidedOfTransparent A tr
+  let G := RightModules.augmentedExtension F (Mon.mk A) χ
+  let : G.Braided := RightModules.augmentedExtensionBraided F (CommMon.mk A) tr
+    (dom.transparent_image F tr) χ ha.1.2
+  change (t).quotient (𝟙_ (RightModules A)) = χ.hom ≫ ε ((IsLocalModule A).ι ⋙ G)
+  rw [comp_ε, show ε (IsLocalModule A).ι = 𝟙 _ from rfl, G.map_id, Category.comp_id]
+  exact RightModules.augmentedQuotient_unit F (CommMon.mk A) χ tr (dom.transparent_image F tr) ha.1.2
 
 end CatLib.LocalModules

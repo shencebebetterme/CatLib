@@ -74,13 +74,6 @@ variable {k : Type w} [Field k]
   {E : Type u₃} [Category.{v} E] [Preadditive E] [Linear k E]
   {T : C × D ⥤ E}
 
-/-- A functor exhibiting a Deligne product carries a pair of morphisms whose first member is
-zero to zero. -/
-theorem map_zero_left (h : IsDeligneProduct k T) {X X' : C} {Y Y' : D} (g : Y ⟶ Y') :
-    T.map (Prod.mkHom (0 : X ⟶ X') g) = 0 := by
-  obtain ⟨B, hB⟩ := h.exists_bilinear X X' Y Y'
-  rw [← hB, map_zero, LinearMap.zero_apply]
-
 /-- Every object of a Deligne product of two categories with finite direct sums is a retract
 of an object `T (X, Y)`. -/
 theorem exists_retract [HasFiniteBiproducts C] [HasFiniteBiproducts D]
@@ -102,7 +95,7 @@ theorem exists_retract [HasFiniteBiproducts C] [HasFiniteBiproducts D]
         Prod.mkHom (biproduct.π X j) (biproduct.π Y j) =
         Prod.mkHom (0 : X i ⟶ X j) (biproduct.ι Y i ≫ biproduct.π Y j) :=
       Prod.ext (biproduct.ι_π_ne X (Ne.symm hj)) rfl
-    rw [Category.assoc, ← T.map_comp_assoc, h1, h.map_zero_left, zero_comp, comp_zero]
+    rw [Category.assoc, ← T.map_comp_assoc, h1, h.isBilinear.toIsBiadditive.map_zero_left, zero_comp, comp_zero]
   · intro hi
     exact absurd (Finset.mem_univ i) hi
 

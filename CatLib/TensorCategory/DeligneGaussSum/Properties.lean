@@ -94,7 +94,7 @@ theorem twistScalar_map_prod (hT : IsDeligneProduct k T)
     twistScalar k θE (T.obj (X, Y)) = twistScalar k θ X * twistScalar k θ' Y := by
   have h1 : θE.hom.app (T.obj (X, Y)) =
       (twistScalar k θ X * twistScalar k θ' Y) • 𝟙 (T.obj (X, Y)) := by
-    rw [hθ, ← hT.map_smul_id_smul_id, twistScalar_smul_id k θ hX, twistScalar_smul_id k θ' hY]
+    rw [hθ, ← hT.isBilinear.map_smul_id_smul_id, twistScalar_smul_id k θ hX, twistScalar_smul_id k θ' hY]
   change endScalar k (θE.hom.app (T.obj (X, Y))) = _
   rw [h1]
   exact endScalar_smul_id k (hT.id_ne_zero (id_ne_zero_of_bijective_algebraMap hX)
@@ -123,7 +123,7 @@ theorem ribbonScalarDim_map_prod [T.Monoidal] (hT : IsDeligneProduct k T)
     have hy : ribbonTrace θ' (𝟙 Y) = ribbonScalarDim k θ' Y • 𝟙 (𝟙_ D) :=
       (endScalar_smul_id_eq hD _).symm
     unfold ribbonDim
-    rw [h2, hx, hy, hT.map_smul_id_smul_id, Linear.smul_comp, Linear.comp_smul]
+    rw [h2, hx, hy, hT.isBilinear.map_smul_id_smul_id, Linear.smul_comp, Linear.comp_smul]
     exact congrArg _ ((congrArg (ε T ≫ ·) (Category.id_comp (η T))).trans
       (Functor.Monoidal.ε_η T))
   unfold ribbonScalarDim

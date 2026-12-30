@@ -39,16 +39,12 @@ variable {k : Type*} [Field k] {C D E : Type*}
     [MultifusionCategory k C] [MultifusionCategory k D] [MultifusionCategory k E]
     {J : C × Dᴹᵒᵖ ⥤ E} [J.Monoidal]
 
-/-- Recover both actions while keeping the joint action and its comparison. -/
-theorem exists_of_enveloping (p : IsDeligneProduct k J)
+/-- The two section actions, with the original module as their underlying category. -/
+abbrev sections (p : IsDeligneProduct k J)
     (N : Type u) [Category.{w} N] [Abelian N] [Linear k N]
-    [FiniteAbelianCategory k N] [MonoidalLeftAction E N] [LinearModuleCategory E N k]
+    [FiniteAbelianCategory k N] [act : MonoidalLeftAction E N] [lin : LinearModuleCategory E N k]
     (s : ∀ n : N, IsFiniteSemisimple n) :
-    ∃ (M : FiniteSemisimpleBimoduleCategory.{u,w} k C D)
-      (_ : MonoidalLeftAction E M.carrier) (_ : LinearModuleCategory E M.carrier k),
-      Nonempty (ModuleEquivalence E N M.carrier) ∧
-      Nonempty (PairInterchange.Presentation (BimoduleCategory.pairInterchange C D M.carrier)
-        (J ⋙ curriedActionMop E M.carrier)) := by
+    FiniteSemisimpleBimoduleCategory.{u,w} k C D := by
   let := MultifusionCategory.reverseTensor k D
   let (X : C) : Projective X := projective_of_semisimple (IsMultifusionCategory.semisimple k) _
   let (Y : Dᴹᵒᵖ) : Projective Y := projective_of_semisimple (IsMultifusionCategory.semisimple k) _
@@ -60,7 +56,7 @@ theorem exists_of_enveloping (p : IsDeligneProduct k J)
     ⟨(actionLeft_exact X).2,inferInstance⟩
   have atN (m : N) : CatLib.rightExactLinear k E N (actionRight E m) :=
     ⟨LinearModuleCategory.rightExact_right (k:=k) m,inferInstance⟩
-  let M : FiniteSemisimpleBimoduleCategory.{u,w} k C D := {
+  exact {
     carrier := N
     semisimple := s
     leftAt m := rightExactLinear_comp k N (p.rightExactBilinear.1 (𝟙_ Dᴹᵒᵖ)) (atN m)
@@ -69,7 +65,19 @@ theorem exists_of_enveloping (p : IsDeligneProduct k J)
       ⟨inferInstanceAs (PreservesFiniteColimits _),inferInstanceAs ((mopFunctor D).Linear k)⟩
       (rightExactLinear_comp k N (p.rightExactBilinear.2 (𝟙_ C)) (atN m))
     rightBy Y := byE (J.obj (𝟙_ C,mop Y)) }
-  exact ⟨M,inferInstanceAs (MonoidalLeftAction E N),inferInstanceAs (LinearModuleCategory E N k),
+
+/-- Recover both actions while keeping the joint action and its comparison. -/
+theorem exists_of_enveloping (p : IsDeligneProduct k J)
+    (N : Type u) [Category.{w} N] [Abelian N] [Linear k N]
+    [FiniteAbelianCategory k N] [act : MonoidalLeftAction E N] [lin : LinearModuleCategory E N k]
+    (s : ∀ n : N, IsFiniteSemisimple n) :
+    ∃ (M : FiniteSemisimpleBimoduleCategory.{u,w} k C D)
+      (_ : MonoidalLeftAction E M.carrier) (_ : LinearModuleCategory E M.carrier k),
+      Nonempty (ModuleEquivalence E N M.carrier) ∧
+      Nonempty (PairInterchange.Presentation (BimoduleCategory.pairInterchange C D M.carrier)
+        (J ⋙ curriedActionMop E M.carrier)) := by
+  let F := J ⋙ curriedActionMop E N
+  exact ⟨sections p N s, act, lin,
     ⟨ModuleEquivalence.refl E N⟩,⟨presentation F⟩⟩
 
 end CatLib.FiniteSemisimpleBimoduleCategory

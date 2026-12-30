@@ -8,7 +8,7 @@ module
 public import CatLib.TensorCategory.Semisimple.Grading
 public import CatLib.CategoryTheory.Linear.SchurIso
 public import CatLib.CategoryTheory.Monoidal.TensorDefect
-public import CatLib.CategoryTheory.Semisimple.SimpleComponentIso
+public import CatLib.CategoryTheory.Semisimple.ScalarIso
 public import CatLib.FusionCategory.Center.IdentityScalars
 
 /-! # Tensor automorphisms and the universal grading group (EGNO 4.14.3)
@@ -62,22 +62,14 @@ def character (s : TensorIdentityAut C) : U →* kˣ :=
     s.character k ss ((d).degree i) = s.simpleScalar k i :=
   (s.scalarGrading k ss).lift_degree _ i
 
-/-- A unit scalar acts by an invertible endomorphism on any object. -/
-def scalarIso (a : kˣ) (X : C) : X ≅ X where
-  hom := (a : k) • 𝟙 X
-  inv := ((a⁻¹ : kˣ) : k) • 𝟙 X
-  hom_inv_id := by simp [Linear.comp_smul, smul_smul]
-  inv_hom_id := by simp [Linear.comp_smul, smul_smul]
-
 /-- The natural automorphism whose restriction to the degree g summand is χ(g). -/
 def isoOfCharacter (χ : U →* kˣ) : 𝟭 C ≅ 𝟭 C :=
-  Semisimple.isoOfSimpleComponents k (split_of_isAlgClosed C k) ss (𝟭 C) (𝟭 C)
-    (fun i => scalarIso k (χ ((d).degree i)) i.rep)
+  isoOfScalars k ss (fun i => χ ((d).degree i))
 
+omit [IsAlgClosed k] in
 theorem isoOfCharacter_app (χ : U →* kˣ) (i : SimpleClass C) :
     (isoOfCharacter k ss χ).hom.app i.rep = (χ ((d).degree i) : k) • 𝟙 i.rep :=
-  Semisimple.isoOfSimpleComponents_hom_app k (split_of_isAlgClosed C k) ss (𝟭 C) (𝟭 C)
-    (fun j => scalarIso k (χ ((d).degree j)) j.rep) i
+  isoOfScalars_app k ss (fun j => χ ((d).degree j)) i
 
 /-- The tensor square commutes on simples, so it commutes on every object. -/
 instance isoOfCharacter_isMonoidal (χ : U →* kˣ) :

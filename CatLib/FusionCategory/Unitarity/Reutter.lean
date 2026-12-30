@@ -7,6 +7,8 @@ module
 
 public import CatLib.FusionCategory.Unitarity.Braiding.Inverse
 public import CatLib.TensorCategory.UnitaryEquivalence
+public import CatLib.FusionCategory.Unitarity.TensorFunctors
+public import CatLib.FusionCategory.Unitarity.Polar.Semisimple
 public import CatLib.TensorCategory.BraidedAutoequivalence
 import CatLib.FusionCategory.Unitarity.Linear.Uniqueness.Theorems
 import CatLib.TensorCategory.Functor.Equivalence.Laws
@@ -33,9 +35,9 @@ variable [UnitaryFusionCategory C] [UnitaryFusionCategory D]
 theorem replace_equivalence (F : C ⥤ D) [F.Monoidal] [F.IsEquivalence] [F.Additive] [F.Linear ℂ] :
     ∃ (G : C ⥤ D) (_ : G.Monoidal) (i : F ≅ G), G.IsEquivalence ∧ G.Additive ∧
       G.Linear ℂ ∧ i.hom.IsMonoidal ∧ IsUnitary G ∧ UnitaryEssSurj G := by
-  obtain ⟨G,m,i,h,c⟩ := CatLib.TensorCategory.exists_monoidalIso_isUnitaryMonoidalEquivalence_proved F
-  obtain ⟨a,l,e,u,s⟩ := h
-  exact ⟨G,m,i,e,a,l,c,u,s⟩
+  obtain ⟨G,m,i,a,l,c,u⟩ := replace_tensor F
+  let := Functor.isEquivalence_of_iso i
+  exact ⟨G,m,i,inferInstance,a,l,c,u,unitaryEssSurj G⟩
 
 /-- R732. The common underlying fusion category requires no dagger. -/
 theorem unique_over {A : Type*} [Category* A] [FusionCategory ℂ A]
@@ -58,9 +60,9 @@ dagger of the braiding. -/
 theorem replace_braided (F : C ⥤ D) [F.Braided] [F.IsEquivalence] [F.Additive] [F.Linear ℂ] :
     ∃ (G : C ⥤ D) (_ : G.Braided) (i : F ≅ G), G.IsEquivalence ∧ G.Additive ∧
       G.Linear ℂ ∧ i.hom.IsMonoidal ∧ IsUnitary G ∧ UnitaryEssSurj G := by
-  obtain ⟨G,b,i,h,c⟩ := CatLib.TensorCategory.exists_monoidalIso_isUnitaryBraidedEquivalence_proved F
-  obtain ⟨a,l,e,u,s⟩ := h
-  exact ⟨G,b,i,e,a,l,c,u,s⟩
+  obtain ⟨G,m,i,a,l,c,u⟩ := replace_braided_tensor F
+  let := Functor.isEquivalence_of_iso i
+  exact ⟨G,m,i,inferInstance,a,l,c,u,unitaryEssSurj G⟩
 
 /-- A lift on the bundled braided equivalence, ready to compose with
 embeddings of the base category. -/

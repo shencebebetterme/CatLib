@@ -8,7 +8,7 @@ module
 public import CatLib.FusionRing.Grading.PrimePower
 public import CatLib.FusionCategory.FusionCategoryIntegrality
 public import CatLib.FusionCategory.Grading.Adjoint
-public import CatLib.TensorCategory.Semisimple.Grading
+public import CatLib.FusionCategory.Grading.CompositionBasis
 
 /-! # Divisibility of an integral multiple of the global FP dimension
 
@@ -53,15 +53,6 @@ theorem card_pow_dvd_of_integral_multiple (unit : B.IsUnital) (hf : γ.IsFaithfu
 end BasedRingData
 
 variable (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* C] [FusionCategory k C]
-
-/-- Use the universal degrees for the composition basis as a faithful grading
-of the finite fusion basis. Both relations express containment of a simple. -/
-def compositionGrading [Fintype (SimpleClass C)] :
-    FusionGrading k C (semisimpleUniversalGradingGroup k C) where
-  degree := (semisimpleUniversalGrading k C).degree
-  mul_degree i j l h := (semisimpleUniversalGrading k C).mul_degree i j l
-    ((composition_coeff_ne_zero_iff k (IsMultifusionCategory.semisimple k) i j l).mpr
-      ((fusion_coeff_ne_zero_iff k i j l).mp h))
 
 /-- The prime divisors of the universal grading group are controlled by
 integral multiples of powers of the global FP dimension. -/

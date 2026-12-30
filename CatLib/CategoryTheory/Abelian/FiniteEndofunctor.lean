@@ -6,6 +6,7 @@ Created: 2026-12-21 17:05:57 +08:00
 module
 
 public import CatLib.CategoryTheory.Abelian.CoverPermutation
+public import CatLib.CategoryTheory.Abelian.MappedSeries
 public import CatLib.CategoryTheory.Abelian.EssentialImageCovers
 
 /-! # Detecting essential surjectivity by a positive weight
@@ -125,21 +126,6 @@ namespace CatLib
 open CategoryTheory Limits
 set_option backward.isDefEq.respectTransparency false
 variable {C D : Type*} [Category* C] [Abelian C] [Category* D] [Abelian D]
-
-theorem ObjectCompositionSeries.map_equivalence (E : C ⥤ D) [E.IsEquivalence]
-    {X : C} (s : ObjectCompositionSeries X) :
-    ∃ t : ObjectCompositionSeries (E.obj X), t.length = s.length := by
-  induction s with
-  | zero z => exact ⟨.zero (E.map_isZero z),rfl⟩
-  | snoc S h a _ ih =>
-    obtain ⟨t,ht⟩ := ih
-    let := h.mono_f
-    let := h.epi_g
-    let : Mono (E.map S.f) := E.map_mono _
-    let : Epi (E.map S.g) := E.map_epi _
-    refine ⟨.snoc (S.map E) (h.map E) (simple_obj E _) t,?_⟩
-    simp [ObjectCompositionSeries.length,ObjectCompositionSeries.factors] at ht ⊢
-    exact ht
 
 /-- The conservative functor need only preserve epis. The comparison with
 an autoequivalence in the target can be pointwise. -/

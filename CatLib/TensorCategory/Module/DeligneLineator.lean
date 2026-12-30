@@ -6,6 +6,7 @@ Created: 2026-12-12 14:00:03 +08:00
 module
 
 public import CatLib.TensorCategory.Module.ActionRelativeCenter
+public import CatLib.TensorCategory.Module.LineatorHom
 public import CatLib.CategoryTheory.Abelian.DeligneMultilinear
 
 /-! # Extending lineators from exterior products
@@ -40,24 +41,7 @@ def ModuleFunctor.ofLineator (a : ∀ X : E, ∀ m : M, X ⊙ₗ F.obj m ≅ F.o
       (a (X ⊗ Y) m).hom ≫ F.map (αₗ X Y m).hom =
         (αₗ X Y (F.obj m)).hom ≫ X ⊴ₗ (a Y m).hom ≫ (a X (Y ⊙ₗ m)).hom) :
     ModuleFunctor E M M :=
-  let b : RelativeHalfBraiding (curriedActionMop E M) (mop F) := {
-    β X := (NatIso.ofComponents (a X) (fun f => right X f)).symm.mop
-    naturality := fun {X Y} f => by
-      apply Quiver.Hom.unmop_inj
-      ext m
-      change F.map (f ⊵ₗ m) ≫ (a Y m).inv = (a X m).inv ≫ f ⊵ₗ F.obj m
-      simpa using (a X m).inv ≫= (left f m).symm =≫ (a Y m).inv
-    monoidal X Y := by
-      apply Quiver.Hom.unmop_inj
-      ext m
-      change F.map (αₗ X Y m).inv ≫ (a (X ⊗ Y) m).inv =
-        𝟙 _ ≫ (a X _).inv ≫ 𝟙 _ ≫ X ⊴ₗ (a Y m).inv ≫ 𝟙 _ ≫ (αₗ X Y _).inv
-      apply (cancel_mono (a (X ⊗ Y) m).hom).mp
-      apply (cancel_mono (F.map (αₗ X Y m).hom)).mp
-      simp only [Category.id_comp, Category.assoc, assoc, Iso.inv_hom_id_assoc,
-        ← actionHomRight_comp_assoc, Iso.inv_hom_id, actionHomRight_id, Category.comp_id,
-        ← F.map_comp, F.map_id] }
-  b.moduleFunctor
+  { toFunctor := F, linear := ModuleLineator.ofTensorHom F a left right assoc }
 
 variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
     [Abelian C] [Linear k C] [Abelian D] [Linear k D] [Abelian E] [Linear k E]

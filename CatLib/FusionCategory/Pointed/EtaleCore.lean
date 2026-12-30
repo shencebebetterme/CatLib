@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.CondensableAdjunction
 public import CatLib.FusionCategory.Pointed.InvertibleEtale
+public import CatLib.FusionCategory.Pointed.InducedSupport
 
 /-! # The largest pointed subalgebra of a connected étale algebra
 
@@ -45,11 +46,9 @@ theorem IsConnectedEtaleAlgebraObject.invertibleSupport_rightAdjoint
   ext x
   let e : F.obj (rep x) ≅ rep (Units.map (Skeleton.monoidHom F) x) :=
     (fromSkeletonToSkeletonIso _).symm
-  let i := LinearAdjunction.homEquiv k a (rep x) A
-  rw [(h.rightAdjoint a).mem_invertibleSupport, Subgroup.mem_comap,
-    h.mem_invertibleSupport_of_iso e]
-  exact ⟨fun ⟨f,n⟩ => ⟨i f,i.map_ne_zero_iff.mpr n⟩,
-    fun ⟨f,n⟩ => ⟨i.symm f,i.symm.map_ne_zero_iff.mpr n⟩⟩
+  rw [(h.rightAdjoint a).mem_invertibleSupport_rightAdjoint_iff a (Y := A) (Iso.refl _),
+    Subgroup.mem_comap,h.mem_invertibleSupport_of_iso e]
+  exact nontrivial_iff_exists_ne 0
 
 namespace CondensableAlgebraClass
 

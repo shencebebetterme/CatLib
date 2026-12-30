@@ -70,24 +70,30 @@ theorem fusionFPDim_dual_rep (i : SimpleClass C) :
   let := AdmitsFusion.ofExisting k C
   exact GrothendieckRing.perronEigenvalue_mk_eq_of_exactPairing_of_isFusion k i.rep (i.repᘁ)
 
+section
+variable (l : Type*) [Field l] [Category* D] [FusionCategory l D]
+
+/-- A comparison of tensor products and units suffices for any additive
+functor between fusion categories, even over unrelated ground fields. -/
+theorem fusionFPDim_map_between (F : C ⥤ D) [F.Additive]
+    (tensor : ∀ X Y, F.obj (X ⊗ Y) ≅ F.obj X ⊗ F.obj Y) (unit : F.obj (𝟙_ C) ≅ 𝟙_ D) (X : C) :
+    fusionFPDim l (F.obj X) = fusionFPDim k X := by
+  let := AdmitsFusion.ofExisting k C
+  let := AdmitsFusion.ofExisting l D
+  let (X : C) : Projective X := projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) X
+  obtain ⟨_, _⟩ := exact_of_all_projective F
+  exact FPdim_map_of_iso k l F (fun _ h => h.map_of_exact F)
+    (fun X Y => (tensor X Y).symm) unit.symm X
+
+end
+
 variable [Category* D] [FusionCategory k D]
 
 /-- An additive functor preserving tensor products and the unit up to isomorphism
 preserves the Frobenius–Perron dimension of every object. -/
 theorem fusionFPDim_map (F : C ⥤ D) [F.Additive]
     (tensor : ∀ X Y, F.obj (X ⊗ Y) ≅ F.obj X ⊗ F.obj Y) (unit : F.obj (𝟙_ C) ≅ 𝟙_ D) (X : C) :
-    fusionFPDim k (F.obj X) = fusionFPDim k X := by
-  let (X : C) : Projective X := projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) X
-  obtain ⟨_, _⟩ := exact_of_all_projective F
-  let χ := fusionFPCharacter (C := D) k
-  let ρ := GrothendieckRing.lift (fun X => χ (GrothendieckRing.of (F.obj X)))
-    (fun e => congrArg χ (GrothendieckRing.of_iso (F.mapIso e)))
-    (fun S h => (congrArg χ (GrothendieckRing.of_shortExact (S.map F) (h.map_of_exact F))).trans (map_add ..))
-    (fun X Y => by rw [GrothendieckRing.of_iso (tensor X Y), GrothendieckRing.of_tensor, map_mul])
-    (by rw [GrothendieckRing.of_iso unit, GrothendieckRing.of_unit, map_one])
-  have eval (Y : C) : ρ (GrothendieckRing.of Y) = fusionFPDim k (F.obj Y) := by
-    simp [ρ, χ]
-  rw [← eval]
-  exact fusionFPDim_unique k ρ (fun i => by rw [eval]; exact FPdim_nonneg _) X
+    fusionFPDim k (F.obj X) = fusionFPDim k X :=
+  fusionFPDim_map_between k k F tensor unit X
 
 end CatLib

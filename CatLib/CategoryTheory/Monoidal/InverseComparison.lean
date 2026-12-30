@@ -27,4 +27,27 @@ theorem compInverseIso_monoidal (i : F ≅ G ⋙ H.functor) [i.hom.IsMonoidal] :
     Functor.isoWhiskerLeft_hom]
   infer_instance
 
+open MonoidalCategory Functor.LaxMonoidal
+set_option backward.isDefEq.respectTransparency false
+
+omit [MonoidalCategory C] [F.LaxMonoidal] [G.LaxMonoidal] in
+/-- Compatibility of a comparison with a prescribed evaluation at the
+unit survives passage across an inverse tensor equivalence. -/
+theorem compInverseIso_evaluation (i : F ≅ G ⋙ H.functor) {X : C}
+    (m : G.obj X ⟶ 𝟙_ D) (p : F.obj X ⟶ 𝟙_ E)
+    (h : i.hom.app X ≫ H.functor.map m = p ≫ ε H.functor) :
+    (Iso.compInverseIso (H := H) i).inv.app X ≫ H.inverse.map p =
+      m ≫ ε H.inverse := by
+  have e : H.unit.app (𝟙_ D) = ε H.inverse ≫ H.inverse.map (ε H.functor) := by
+    have h₀ := NatTrans.IsMonoidal.unit (τ := H.unit)
+    rwa [Functor.LaxMonoidal.comp_ε,Functor.LaxMonoidal.id_ε,Category.id_comp] at h₀
+  have l : i.inv.app X ≫ p ≫ ε H.functor = H.functor.map m := by
+    rw [← h, i.inv_hom_id_app_assoc]
+  apply (cancel_mono (H.inverse.map (ε H.functor))).mp
+  simp only [Iso.compInverseIso_inv_app,Category.assoc,← H.inverse.map_comp,l]
+  change H.unit.app (G.obj X) ≫ (H.functor ⋙ H.inverse).map m =
+    m ≫ ε H.inverse ≫ H.inverse.map (ε H.functor)
+  rw [← H.unit.naturality,e]
+  rfl
+
 end CatLib

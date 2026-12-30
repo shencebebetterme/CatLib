@@ -92,16 +92,12 @@ namespace Laws
 variable (l : t.Laws u d) [IsAlgClosed k]
     (P : Categorification l.basedRingData k C) (Q : Categorification l.basedRingData k D)
 
-theorem marking_table : categoryTable k P.indices = t := by
-  let := SimpleClass.fintype k C
-  exact Realization.categoryTable_indices (⟨C,P⟩ : Realization k l)
+theorem marking_table : categoryTable k P.indices = t :=
+  Realization.categoryTable_indices (⟨C,P⟩ : Realization k l)
 
-theorem marking_unit : P.indices u = fusionUnitClass k := by
-  let := SimpleClass.fintype k C
-  have h := (categoryTable_laws k P.indices).1 u u
-  rw [l.marking_table P,l.2.1] at h
-  have e : P.indices.symm (fusionUnitClass k) = u := by simpa using h
-  exact (P.indices.symm_apply_eq.mp e).symm
+omit [IsAlgClosed k] in
+theorem marking_unit : P.indices u = fusionUnitClass k :=
+  P.indices_unitClass l.basis_unit
 
 variable (E : C ≌ D) [E.functor.Additive] [E.functor.Linear k] [E.functor.Monoidal]
 

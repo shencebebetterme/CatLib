@@ -41,7 +41,7 @@ variable {k : Type w} [Semiring k]
   {E : B × B ⥤ P} [E.Monoidal] {E' : B × B ⥤ P'} [E'.Monoidal]
   {ι : Type w'} [Fintype ι] {X : ι → B} (X' : ι → B) [∀ i, ExactPairing (X i) (X' i)]
   [HasBiproduct (summand E X X')] [HasBiproduct (summand E' X X')]
-  (hE : IsBilinear E k) (hE' : IsBilinear E' k) (h : CenterInduction.IsSplitSemisimple k X)
+  (hE : LinearTensorProduct.IsBilinear E k) (hE' : LinearTensorProduct.IsBilinear E' k) (h : CenterInduction.IsSplitSemisimple k X)
   (G : P' ⥤ P) [G.LaxMonoidal]
 
 include hE hE'
@@ -150,7 +150,7 @@ variable {F : E × E ⥤ P} [F.Monoidal] {A : P} [MonObj A]
 theorem exists_isMonHom {P' : Type u₃} [Category.{v₃} P'] [MonoidalCategory P'] [Preadditive P']
     [MonoidalPreadditive P'] [Linear ℂ P'] [HasFiniteBiproducts P'] {F' : E × E ⥤ P'} [F'.Monoidal]
     {B : P'} [MonObj B] (h : IsGlue F A) (h' : IsGlue F' B) (G : P' ⥤ P) [G.LaxMonoidal]
-    (u : F ⟶ F' ⋙ G) [NatTrans.IsMonoidal u] (hF : IsBilinear F ℂ) (hF' : IsBilinear F' ℂ) :
+    (u : F ⟶ F' ⋙ G) [NatTrans.IsMonoidal u] (hF : LinearTensorProduct.IsBilinear F ℂ) (hF' : LinearTensorProduct.IsBilinear F' ℂ) :
     ∃ (i : coendObj F (fun c : SimpleClass E => c.rep) (fun c => (c.rep)ᘁ) ⟶ A)
       (i' : coendObj F' (fun c : SimpleClass E => c.rep) (fun c => (c.rep)ᘁ) ⟶ B)
       (q : coendObj F (fun c : SimpleClass E => c.rep) (fun c => (c.rep)ᘁ) ⟶
@@ -178,7 +178,7 @@ theorem exists_isMonHom {P' : Type u₃} [Category.{v₃} P'] [MonoidalCategory 
 theorem map {P' : Type u₃} [Category.{v₃} P'] [MonoidalCategory P'] [Preadditive P']
     [MonoidalPreadditive P'] [Linear ℂ P'] [HasFiniteBiproducts P'] (h : IsGlue F A) (G : P ⥤ P')
     [G.Monoidal] [G.Additive] {F' : E × E ⥤ P'} [F'.Monoidal] (e : F' ≅ F ⋙ G)
-    [NatTrans.IsMonoidal e.hom] (hF : IsBilinear F ℂ) (hF' : IsBilinear F' ℂ) :
+    [NatTrans.IsMonoidal e.hom] (hF : LinearTensorProduct.IsBilinear F ℂ) (hF' : LinearTensorProduct.IsBilinear F' ℂ) :
     IsGlue F' (G.obj A) := by
   obtain ⟨f, _, h1, h2⟩ := h
   obtain ⟨g, h3, h4, h5⟩ := exists_coendObj_hom (fun c : SimpleClass E => (c.rep)ᘁ) hF' hF
@@ -203,7 +203,7 @@ open scoped Obj
 /-- A gluing algebra of free modules is generated freely by the gluing algebra of the generators. -/
 theorem exists_generator {A₁ : P} [MonObj A₁] [IsCommMonObj A₁] (h : IsGlue F A)
     {F' : E × E ⥤ LocalModules A₁} [F'.Monoidal] [HasFiniteBiproducts (LocalModules A₁)] {B : LocalModules A₁}
-    [MonObj B] (h' : IsGlue F' B) (hF : IsBilinear F ℂ) (hF' : IsBilinear F' ℂ)
+    [MonObj B] (h' : IsGlue F' B) (hF : LinearTensorProduct.IsBilinear F ℂ) (hF' : LinearTensorProduct.IsBilinear F' ℂ)
     (hFF' : IsFreeOn F A₁ F') :
     ∃ f : A ⟶ (LocalModules.forget A₁).obj B, IsMonHom f ∧ IsIso (f ▷ A₁ ≫ B.obj.a) := by
   obtain ⟨u, _, hu⟩ := hFF'
@@ -234,15 +234,5 @@ theorem isGlue_of_isGluingAlgebra {E : Type u₁} [Category.{v} E] [Preadditive 
   have : Fact (IsDeligneProduct ℂ T) := ⟨hT⟩
   obtain ⟨i, hi⟩ := exists_glue_iso ι κ T hA
   exact ⟨i.hom, i.isIso_hom, hi.one_hom, hi.mul_hom⟩
-
-/-- A tensor product of two linear functors is linear in each variable. -/
-theorem isBilinear_prod_tensor {k : Type w} [Ring k] {B : Type u₁} [Category.{v₁} B]
-    [Preadditive B] [Linear k B] {P : Type u₂} [Category.{v₂} P] [Preadditive P] [Linear k P]
-    [MonoidalCategory P] [MonoidalPreadditive P] [MonoidalLinear k P] (F : B ⥤ P) [F.Additive]
-    [F.Linear k] (G : B ⥤ P) [G.Additive] [G.Linear k] : IsBilinear (F.prod G ⋙ tensor P) k where
-  map_add_left a a' b := by simp [MonoidalCategory.tensorHom_def]
-  map_add_right a b b' := by simp [MonoidalCategory.tensorHom_def]
-  map_smul_left c a b := by simp [MonoidalCategory.tensorHom_def]
-  map_smul_right c a b := by simp [MonoidalCategory.tensorHom_def]
 
 end CatLib.FusionCategory.RelativeProduct

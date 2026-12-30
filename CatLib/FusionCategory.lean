@@ -175,5 +175,11 @@ public import CatLib.FusionCategory.Grading.EtaleNeutralFunctor
 public import CatLib.FusionCategory.Grading.EtaleParts
 public import CatLib.FusionCategory.Morita.RestrictLeft
 public import CatLib.FusionCategory.Unitarity.TensorReduction
+public import CatLib.FusionCategory.BraidedQuotientFibers
+public import CatLib.FusionCategory.Center.PointedCondensation
+public import CatLib.FusionCategory.Center.PointedFactors
+public import CatLib.FusionCategory.Grothendieck.RuleGradings
+public import CatLib.FusionCategory.Unitarity.EquivalenceGroupoid.Diagrams
+public import CatLib.FusionCategory.Unitarity.PositiveNormalization
 
 /-! # Fusion categories, indicators and intrinsic dimensions -/

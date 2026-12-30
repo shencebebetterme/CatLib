@@ -55,7 +55,7 @@ theorem IsDeligneProduct.doubleBraiding_eq_smul {T : C × D ⥤ E} [T.Monoidal]
     (β_ (T.obj (X, Y)) (T.obj (X', Y'))).hom ≫ (β_ (T.obj (X', Y')) (T.obj (X, Y))).hom =
       (a * b) • 𝟙 (T.obj (X, Y) ⊗ T.obj (X', Y')) := by
   have h := hT'.doubleBraiding X X' Y Y'
-  rw [hX, hY, hT.map_smul_id_smul_id a b (X ⊗ X') (Y ⊗ Y'), Linear.comp_smul] at h
+  rw [hX, hY, hT.isBilinear.map_smul_id_smul_id a b (X ⊗ X') (Y ⊗ Y'), Linear.comp_smul] at h
   rw [← cancel_mono (Functor.LaxMonoidal.μ T (X, Y) (X', Y')), h, Linear.smul_comp,
     Category.id_comp]
   exact congrArg _ (Category.comp_id _)

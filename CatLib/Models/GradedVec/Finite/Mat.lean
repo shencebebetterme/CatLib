@@ -27,8 +27,6 @@ universe w v u
 variable {k : Type w} [Field k] {L : Type} {A : Type u} [Category.{v} A] [Preadditive A]
   [Linear k A] (s : L → A)
 
-attribute [local instance] Mat_.linear
-
 open scoped Classical in
 /-- The entry of the matrix of summands that a scalar between two degrees stands for. -/
 def lineEntry (x y : L) (c : k) : s x ⟶ s y :=

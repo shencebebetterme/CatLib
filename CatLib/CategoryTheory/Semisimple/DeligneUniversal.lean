@@ -7,7 +7,7 @@ module
 
 public import CatLib.CategoryTheory.Abelian.DeligneSemisimple
 public import CatLib.CategoryTheory.Semisimple.AdditiveExtension
-public import CatLib.TensorCategory.HomTensor
+public import CatLib.CategoryTheory.Abelian.DeligneProduct.LinearLift
 public import CatLib.TwoCategory.RTDefect.MonoidalExtension
 
 /-! # The abelian universal property of a semisimple Deligne product
@@ -26,16 +26,6 @@ namespace CatLib
 universe v z
 variable {k : Type*} [Field k]
   {C D P : Type*} [Category.{v} C] [Category.{v} D] [Category.{v} P]
-
-/-- Separate additivity and linearity identify the map on pure tensors. -/
-theorem TwoCategory.RTDefect.IsBilinear.of_separate {P : Type*} [Category* P]
-    [Preadditive C] [Preadditive D] [Preadditive P] [Linear k C] [Linear k D] [Linear k P] (J : C × D ⥤ P)
-    [∀ Y, (Prod.sectL C Y ⋙ J).Additive] [∀ Y, (Prod.sectL C Y ⋙ J).Linear k]
-    [∀ X, (Prod.sectR X D ⋙ J).Additive] [∀ X, (Prod.sectR X D ⋙ J).Linear k] :
-    IsBilinear k J :=
-  fun X X' Y Y' => ⟨LinearTensorProduct.liftHom k J ⟨X,Y⟩ ⟨X',Y'⟩,
-    fun f g => LinearTensorProduct.liftHom_tmul k J
-      (X := ⟨X,Y⟩) (Y := ⟨X',Y'⟩) f g⟩
 
 namespace TensorCategory.IsDeligneProduct
 
@@ -60,21 +50,12 @@ variable [∀ X : C, Projective X] [∀ Y : D, Projective Y]
 include h in
 /-- The exterior functor is right exact and linear in each variable. -/
 theorem rightExactBilinear : CatLib.rightExactBilinear k C D P J := by
-  constructor
-  · intro Y
-    let : (Prod.sectL C Y ⋙ J).Additive := ⟨fun {X X' f g} => by
-      obtain ⟨e, he⟩ := h.exists_homEquiv X X' Y Y
-      exact map_add_left_of_tmul e.toLinearMap he f g (𝟙 Y)⟩
-    refine ⟨(exact_of_all_projective (Prod.sectL C Y ⋙ J)).2, ⟨fun {X X'} f c => ?_⟩⟩
-    obtain ⟨e, he⟩ := h.exists_homEquiv X X' Y Y
-    exact map_smul_left_of_tmul e.toLinearMap he c f (𝟙 Y)
-  · intro X
-    let : (Prod.sectR X D ⋙ J).Additive := ⟨fun {Y Y' f g} => by
-      obtain ⟨e, he⟩ := h.exists_homEquiv X X Y Y'
-      exact map_add_right_of_tmul e.toLinearMap he (𝟙 X) f g⟩
-    refine ⟨(exact_of_all_projective (Prod.sectR X D ⋙ J)).2, ⟨fun {Y Y'} f c => ?_⟩⟩
-    obtain ⟨e, he⟩ := h.exists_homEquiv X X Y Y'
-    exact map_smul_right_of_tmul e.toLinearMap he c (𝟙 X) f
+  have := h.isBilinear.additive_left
+  have := h.isBilinear.additive_right
+  exact ⟨fun Y => ⟨(exact_of_all_projective (Prod.sectL C Y ⋙ J)).2,
+      h.isBilinear.linear_left Y⟩,
+    fun X => ⟨(exact_of_all_projective (Prod.sectR X D ⋙ J)).2,
+      h.isBilinear.linear_right X⟩⟩
 
 /-- In semisimple abelian categories the Hom formula and generation by finite
 sums give the Deligne universal property with exactly the original functor. -/
@@ -95,7 +76,6 @@ def universal [∀ Z : P, Projective Z] : DeligneTensorProduct.{v,z} k C D P whe
         have nat {i j} (u : J.obj i ⟶ J.obj j) :
             F.obj.map u ≫ t.app j = t.app i ≫ G.obj.map u := by
           induction u using pair_hom_induction h with
-          | zero => simp only [Functor.comp_obj, Functor.map_zero, zero_comp, comp_zero]
           | map f => exact t.naturality f
           | add f g hf hg => simp only [Functor.comp_obj, Functor.map_add, Preadditive.add_comp,
               Preadditive.comp_add, hf, hg]
@@ -109,7 +89,7 @@ def universal [∀ Z : P, Projective Z] : DeligneTensorProduct.{v,z} k C D P whe
       rightExactFunctor_le_additiveFunctor _ _ _ (H.property.2 X).1
     let (X : C) : (Prod.sectR X D ⋙ H.obj).Linear k := (H.property.2 X).2
     obtain ⟨F, _, _, ⟨e⟩⟩ := h.generates.exists_linear_extension
-      ((IsBilinear.of_separate (k := k) H.obj).isLinearOver h)
+      ((LinearTensorProduct.IsBilinear.of_separate (k := k) H.obj).isLinearOver h)
     exact ⟨⟨F, (exact_of_all_projective F).2, inferInstanceAs (F.Linear k)⟩,
       ⟨ObjectProperty.isoMk _ e⟩⟩
 

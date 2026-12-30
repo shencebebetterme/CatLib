@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Center.IdentityAutBasic
 public import CatLib.CategoryTheory.Linear.SchurIso
 public import CatLib.CategoryTheory.Monoidal.LineScalars
+public import CatLib.CategoryTheory.Monoidal.ScalarTensor
 
 /-! # Restricting tensor automorphisms of the identity to invertible objects
 
@@ -48,10 +49,6 @@ theorem scalar_naturality (s : TensorIdentityAut C) (hx : HasScalarEnd k X)
   exact Units.ext (smul_left_injective k hf e.symm)
 
 variable [MonoidalPreadditive C] [MonoidalLinear k C]
-
-theorem tensor_scalars (X Y : C) (a b : k) :
-    (a • 𝟙 X) ⊗ₘ (b • 𝟙 Y) = (a * b) • 𝟙 (X ⊗ Y) := by
-  simp [tensorHom_def, Linear.comp_smul, smul_smul, mul_comm]
 
 theorem scalar_tensor (s : TensorIdentityAut C) (hx : HasScalarEnd k X)
     (hy : HasScalarEnd k Y) (hz : HasScalarEnd k Z) {f : Z ⟶ X ⊗ Y} (hf : f ≠ 0) :

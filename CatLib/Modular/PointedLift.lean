@@ -57,16 +57,14 @@ theorem self_braiding :
     ∀ i, (β_ (Q.indices i).rep (Q.indices i).rep).hom =
       (D.pointedQuadratic hp.basis_product i : ℂ) • 𝟙 _ := by
   let := hp.labelCommGroup D.vacuum_basis
-  let := Fintype.ofEquiv I Q.indices
   have hg := Q.pointedGroup hp
   let := AdmitsFusion.ofExisting ℂ C
   obtain ⟨q,hq⟩ := hg.exists_units_braiding_self (k := ℂ)
   intro i
   have h := PointedBraiding.twist_of_self ℂ hg Q.ribbon
     (q := q) (fun g => hq g _ ⟨Iso.refl _⟩) i
-  have hd : (PointedBraiding.dimensionSign ℂ hg Q.ribbon i : ℂ) = D.S D.vacuum i := by
-    rw [← Q.sMatrix_eq,ModularDimension.vacuum_label Q,sMatrix_vacuum_over]
-    rfl
+  have hd : (PointedBraiding.dimensionSign ℂ hg Q.ribbon i : ℂ) = D.S D.vacuum i :=
+    Q.dimension_eq i
   rw [hd] at h
   have eq : D.dimensionSign hp.basis_product i * q i = (D.T i)⁻¹ :=
     Units.ext (smul_left_injective ℂ (id_nonzero (Q.indices i).rep)

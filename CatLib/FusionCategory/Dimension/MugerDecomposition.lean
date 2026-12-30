@@ -45,31 +45,6 @@ variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 local notation "Sub" => ClosedSimpleClasses k C
 attribute [local instance] Abelian.hasFiniteBiproducts
 
-/-- EGNO 8.20.10. The transparent simples of a fusion subcategory are exactly
-its simple classes lying in the ambient centralizer. -/
-theorem nondegenerate_iff_inf_centralizer :
-    IsMugerNondegenerate S.Category ↔ S ⊓ S.centralizer = trivial k := by
-  constructor
-  · intro nd
-    exact le_antisymm (fun i hi => eq_unit_of_mem_centralizer nd i hi.1 hi.2) (trivial_le _)
-  intro h
-  let := S.fusionCategory
-  let := BraidedFusionCategory.ofExisting k S.Category
-  apply (isMugerNondegenerate_iff k).mpr
-  intro i hi
-  apply S.simpleEquiv.injective
-  apply Subtype.ext
-  rw [S.unit_label]
-  have trans := (transparent_iff_simple k i.rep).mpr hi
-  have mem : S.centralizer.mem (S.simpleEquiv i).val := by
-    rw [S.simpleEquiv_val]
-    let := S.simple_underlying i.rep
-    intro Y hy
-    let Z : S.Category := ⟨Y, hy⟩
-    have hc : Centralizes i.rep.obj Y := congrArg S.property.ι.map (trans Z (by trivial))
-    exact (hc.symm.of_mono_right (SimpleClass.repOfIso i.rep.obj).hom).symm
-  exact (show S ⊓ S.centralizer ≤ trivial k from le_of_eq h) ⟨(S.simpleEquiv i).property, mem⟩
-
 include nd
 
 omit [Fintype (SimpleClass C)] in

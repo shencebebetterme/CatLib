@@ -6,7 +6,7 @@ Created: 2026-12-30 01:27:49 +08:00
 module
 
 public import CatLib.Modular.JointObstruction
-public import CatLib.Modular.HopfLinkCharacters
+public import CatLib.Modular.BalancingRecognition
 public import CatLib.FusionCategory.Grothendieck.TableLabels
 
 /-! # Testing S by balancing on numbered fusion tables
@@ -42,9 +42,8 @@ include table
 theorem numbered_balance (i j : Fin n) :
     twistScalar ℂ r (p i) * twistScalar ℂ r (p j) * r.sMatrix ℂ (p i) (p j) =
       ∑ m, (N i j m : ℂ) * twistScalar ℂ r (p m) * ribbonSimpleDimension r (p m) := by
-  let := Fintype.ofEquiv (Fin n) p
-  rw [sMatrix_balancing_sum,← Equiv.sum_comp p,← table]
-  simp only [categoryTable,ribbonTrace_id_eq_ribbonSimpleDimension]
+  rw [← table]
+  exact balancing_on_labels p r i j
 
 end Numbered
 
@@ -86,10 +85,9 @@ theorem realizes [Fintype I] [DecidableEq I]
     obtain ⟨i,rfl⟩ := e.surjective i
     obtain ⟨j,rfl⟩ := e.surjective j
     simp only [f,Equiv.trans_apply,Equiv.symm_apply_apply]
-    have nz (m) : twistScalar ℂ r (p m) ≠ 0 := (Vafa.twistUnit ℂ r (p m)).ne_zero
-    apply mul_left_cancel₀ (mul_ne_zero (nz i) (nz j))
-    rw [numbered_balance r p table]
-    simp only [hd,hθ,h.link]
+    apply (entries_iff_balancing p (S.submatrix e e) r hd hθ).mpr _ i j
+    intro i j
+    simpa only [← table, categoryTable, Matrix.submatrix_apply] using h.link i j
   refine ⟨⟨C,inferInstance,inferInstance,r,f,hm,hu,hs,?_⟩,
     (matrixMultiplicity_iff_table r hm f hu hs e N).mpr ?_⟩
   · intro i

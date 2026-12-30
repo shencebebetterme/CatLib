@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.ModuleProduct
 public import CatLib.TwoCategory.Modules.Sums
 public import CatLib.TwoCategory.Modules.Presentation
-public import CatLib.TensorCategory.Module.DualProjectors
+public import CatLib.TwoCategory.Modules.Simple
 public import CatLib.TensorCategory.Module.SummandComparison
 
 /-! # Decomposition of a finite semisimple module category
@@ -19,7 +19,7 @@ a direct sum in the bicategory of module categories. The internal
 sum equivalence supplies assembly. Uniqueness of right adjoints
 identifies its inverse with the tuple of right adjoints of the
 component inclusions. Only simplicity requires a finite multitensor
-base over an algebraically closed field.
+base. The field need not be algebraically closed.
 -/
 
 @[expose] public section
@@ -170,17 +170,7 @@ end OrbitSum
 
 end Components
 
-variable [FiniteMultitensorCategory k C] [IsAlgClosed k] (M : ModCat.{u,u+1} k C)
-
-/-- An indecomposable nonzero module category has simple identity. -/
-theorem simple_of_indecomposable [Nonempty (SimpleClass M)]
-    (h : IsIndecomposableModuleCategory k C M) : SimpleObject M := by
-  let := DualModuleCategory.finiteTensorOfExact k M.exactAction h
-  have unitSimple (E : Type (max (u+1) t)) [Category.{u+1} E] [FiniteTensorCategory k E] :
-      Simple (𝟙_ E) := RingCategory.simpleUnit k
-  let := unitSimple (DualModuleCategory C M k)
-  exact simple_obj (mopEquiv (RightExactModuleFunctor C M M k)).inverse
-    (𝟙_ (DualModuleCategory C M k))
+variable [FiniteMultitensorCategory k C] (M : ModCat.{u,u+1} k C)
 
 /-- Every orbit gives a simple object of the bicategory. -/
 theorem simple_component (o : ActionOrbit k M.exactAction) : SimpleObject (component M o) := by

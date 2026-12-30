@@ -32,9 +32,6 @@ variable (k : Type u) [Field k] [IsAlgClosed k] (C D : Type (u+1)) [Category.{u}
 local notation "L" => LinearTensorProduct k C D
 local notation "Q" => FusionProduct k C D
 
-/-- The singleton-family exterior product `C × D ⥤ C ⊠ D`. -/
-abbrev purePairs := LinearTensorProduct.exterior k C D ⋙ Mat_.embedding L
-
 /-- Tensor with the unit of `D`. -/
 abbrev leftFactor : C ⥤ Q :=
   (Prod.sectL C (𝟙_ D) ⋙ LinearTensorProduct.exterior k C D) ⋙ Mat_.embedding L

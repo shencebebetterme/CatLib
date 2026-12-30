@@ -6,6 +6,7 @@ Created: 2026-12-30 01:53:07 +08:00
 module
 
 public import CatLib.Modular.DataEquiv
+public import CatLib.TensorCategory.BraidedComposition
 public import CatLib.Modular.TwistComparison
 public import CatLib.FusionCategory.Braid.RibbonComparison
 public import CatLib.TensorCategory.Ribbon.EquivalenceTransport
@@ -45,11 +46,28 @@ theorem Lifts.equivalent {e : ModularDataEquiv k r s} (h : e.Lifts) :
   obtain ⟨E,w,_⟩ := h
   exact ⟨E,w⟩
 
-theorem lifts_of_braided (E : LinearBraidedEquivalence k C D)
-    (a : SimpleClass.equivOfEquivalence E.equiv = e.labels) : e.Lifts := by
-  refine ⟨E,(E.preservesTwist_iff_scalars r s).mpr ?_,a⟩
+theorem preservesTwist_of_labels (E : LinearBraidedEquivalence k C D)
+    (a : SimpleClass.equivOfEquivalence E.equiv = e.labels) :
+    TensorCategory.PreservesTwist E.equiv.functor r.θ s.θ := by
+  apply (E.preservesTwist_iff_scalars r s).mpr
   rw [a]
   exact e.twist
+
+theorem lifts_of_braided (E : LinearBraidedEquivalence k C D)
+    (a : SimpleClass.equivOfEquivalence E.equiv = e.labels) : e.Lifts :=
+  ⟨E,e.preservesTwist_of_labels E a,a⟩
+
+/-- Braided equivalence classes inducing the prescribed labels.
+Every representative of every such class respects the given twists. -/
+abbrev LiftClass := LinearBraidedEquivalence.LabelFiber k e.labels
+
+theorem nonempty_liftClass : Nonempty e.LiftClass ↔ e.Lifts := by
+  constructor
+  · rintro ⟨x,a⟩
+    revert a
+    exact Quotient.inductionOn x fun F => e.lifts_of_braided F
+  · rintro ⟨F,_,a⟩
+    exact ⟨⟦F⟧,a⟩
 
 theorem lifts_of_iso (E : LinearBraidedEquivalence k C D)
     (a : ∀ i, Nonempty (E.equiv.functor.obj i.rep ≅ (e.labels i).rep)) : e.Lifts := by

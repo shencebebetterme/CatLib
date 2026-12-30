@@ -101,7 +101,7 @@ variable {k : Type w} [Semiring k]
   [MonoidalPreadditive B] [Linear k B] [MonoidalLinear k B] [RightRigidCategory B]
   {P : Type u₂} [Category.{v₂} P] [Preadditive P] [Linear k P]
   {E : B × B ⥤ P} {ι : Type w'} {X : ι → B} (X' : ι → B) [∀ i, ExactPairing (X i) (X' i)]
-  [HasBiproduct (summand E X X')] (hE : IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
+  [HasBiproduct (summand E X X')] (hE : LinearTensorProduct.IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
 
 variable (E) in
 /-- The morphism from `E (x, y)` to the canonical algebra that is given by a morphism from `x ⊗ y`
@@ -205,7 +205,7 @@ variable {k : Type w} [Semiring k]
   {P : Type u₂} [Category.{v₂} P] [MonoidalCategory P] [Preadditive P] [MonoidalPreadditive P]
   [Linear k P] {E : B × B ⥤ P} [E.Monoidal]
   {ι : Type w'} [Fintype ι] {X : ι → B} (X' : ι → B) [∀ i, ExactPairing (X i) (X' i)]
-  [HasBiproduct (summand E X X')] (hE : IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
+  [HasBiproduct (summand E X X')] (hE : LinearTensorProduct.IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
 
 include hE
 

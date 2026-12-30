@@ -117,29 +117,61 @@ theorem mem_ker_autoToData (a : r.autoSubgroup k) :
   · intro h
     exact ModularDataEquiv.ext (Equiv.ext fun i => (r.autoToData_labels a i).trans (h i))
 
-theorem autoToData_injective [FaithfulSMul (BraidedAutEquivClass k C) (SimpleClass C)] :
-    Function.Injective (r.autoToData k) := by
-  intro a b h
-  apply Subtype.ext
-  apply FaithfulSMul.eq_of_smul_eq_smul (α := SimpleClass C)
-  intro i
-  exact (r.autoToData_labels a i).symm.trans
-    ((congrArg (fun e => e.labels i) h).trans (r.autoToData_labels b i))
+theorem mem_autoSubgroup_of_data (e : ModularDataEquiv k r r)
+    (a : BraidedAutEquivClass k C) (h : a.simplePerm = e.labels) :
+    a ∈ r.autoSubgroup k := by
+  revert h
+  exact Quotient.inductionOn a fun F h =>
+    (r.of_mem_autoSubgroup F).mpr (e.preservesTwist_of_labels F h)
+
+/-- The fiber consists exactly of monoidal isomorphism classes of lifts. -/
+def fiberEquivLiftClass (e : ModularDataEquiv k r r) :
+    {a : r.autoSubgroup k // r.autoToData k a = e} ≃ e.LiftClass where
+  toFun a := ⟨a.val.val,Equiv.ext fun i => (r.autoToData_labels a.val i).symm.trans
+    (congrArg (fun f => f.labels i) a.property)⟩
+  invFun b :=
+    let a : r.autoSubgroup k := ⟨b.val, r.mem_autoSubgroup_of_data e b.val b.property⟩
+    ⟨a,ModularDataEquiv.ext (Equiv.ext fun i =>
+      (r.autoToData_labels a i).trans (congrArg (fun f => f i) b.property))⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
 
 theorem mem_range_autoToData (e : ModularDataEquiv k r r) :
     e ∈ (r.autoToData k).range ↔ e.Lifts := by
+  rw [← e.nonempty_liftClass, ← (r.fiberEquivLiftClass e).nonempty_congr]
+  exact nonempty_subtype.symm
+
+theorem simpleKernel_le_autoSubgroup :
+    BraidedAutEquivClass.simpleKernel k C ≤ r.autoSubgroup k :=
+  fun a h => r.mem_autoSubgroup_of_data 1 a
+    (Equiv.ext ((BraidedAutEquivClass.mem_simpleKernel a).mp h))
+
+/-- The kernel is independent of the choice of ribbon. -/
+def kerEquivSimpleKernel :
+    (r.autoToData k).ker ≃* BraidedAutEquivClass.simpleKernel k C where
+  toFun a := ⟨a.val.val,(BraidedAutEquivClass.mem_simpleKernel _).mpr
+    ((r.mem_ker_autoToData a.val).mp a.property)⟩
+  invFun b :=
+    let a : r.autoSubgroup k := ⟨b.val, r.simpleKernel_le_autoSubgroup b.property⟩
+    ⟨a,(r.mem_ker_autoToData a).mpr ((BraidedAutEquivClass.mem_simpleKernel b.val).mp b.property)⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_mul' _ _ := rfl
+
+theorem autoToData_injective_iff :
+    Function.Injective (r.autoToData k) ↔
+      FaithfulSMul (BraidedAutEquivClass k C) (SimpleClass C) := by
+  rw [injective_iff_map_eq_one,faithfulSMul_iff]
   constructor
-  · rintro ⟨a, rfl⟩
-    obtain ⟨a, t⟩ := a
-    revert t
-    refine Quotient.inductionOn a ?_
-    intro F h
-    exact ⟨F, (r.of_mem_autoSubgroup F).mp h,
-      Equiv.ext fun i => (r.autoToData_labels (k := k) ⟨BraidedAutEquivClass.of F, h⟩ i).symm⟩
-  · rintro ⟨F, t, h⟩
-    let a : r.autoSubgroup k := ⟨BraidedAutEquivClass.of F, (r.of_mem_autoSubgroup F).mpr t⟩
-    exact ⟨a, ModularDataEquiv.ext (Equiv.ext fun i =>
-      (r.autoToData_labels a i).trans (congrArg (fun p => p i) h))⟩
+  · intro h b fix
+    let a : r.autoSubgroup k := ⟨b,r.simpleKernel_le_autoSubgroup
+      ((BraidedAutEquivClass.mem_simpleKernel b).mpr fix)⟩
+    exact congrArg Subtype.val (h a ((r.mem_ker_autoToData a).mpr fix))
+  · exact fun h a m => Subtype.ext (h a.val ((r.mem_ker_autoToData a).mp m))
+
+theorem autoToData_injective [FaithfulSMul (BraidedAutEquivClass k C) (SimpleClass C)] :
+    Function.Injective (r.autoToData k) :=
+  r.autoToData_injective_iff.mpr inferInstance
 
 end RibbonStructure
 end CatLib

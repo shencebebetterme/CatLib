@@ -5,7 +5,7 @@ Created: 2026-12-09 17:42:02 +08:00
 -/
 module
 
-public import Mathlib.CategoryTheory.Preadditive.Mat
+public import CatLib.TensorCategory.Mat.Linear
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 
 /-! # Linear functors on the additive envelope
@@ -21,17 +21,6 @@ namespace CatLib.AdditiveEnvelope
 
 universe v u
 variable {C : Type u} [Category.{v} C] [Preadditive C]
-
-instance (R : Type*) [Semiring R] [Linear R C] : Linear R (Mat_ C) where
-  homModule M N := inferInstanceAs (Module R (∀ i j, M.X i ⟶ N.X j))
-  smul_comp M N K r f g := by
-    ext i j
-    change (∑ t, (r • f i t) ≫ g t j) = r • ∑ t, f i t ≫ g t j
-    simp [Finset.smul_sum]
-  comp_smul M N K f r g := by
-    ext i j
-    change (∑ t, f i t ≫ (r • g t j)) = r • ∑ t, f i t ≫ g t j
-    simp [Finset.smul_sum]
 
 instance (R : Type*) [Semiring R] [Linear R C] : (Mat_.embedding C).Linear R where
   map_smul _ _ := rfl

@@ -7,7 +7,6 @@ public import CatLib.TensorCategory.Presentable.CentralFunctor
 public import CatLib.TensorCategory.ProdBraided.Laws
 public import CatLib.TensorCategory.Presentable.Central
 public import CatLib.TwoCategory.RTDefect.MonoidalExtension
-public import CatLib.TensorCategory.DeligneProduct
 
 @[expose] public section
 /-!
@@ -46,9 +45,7 @@ theorem IsDeligneProduct.exists_braided_extension_iso {T : C × D ⥤ R} [T.Mono
     ∃ (Φ : R ⥤ M) (_ : Φ.Braided) (_ : Φ.Additive) (_ : Φ.Linear k)
       (e : T ⋙ Φ ≅ F.prod G ⋙ tensor M), NatTrans.IsMonoidal e.hom := by
   have := hT.hasFiniteBiproducts
-  have hS : IsBilinear k (F.prod G ⋙ tensor M) := fun X X' Y Y' =>
-    ⟨TensorProduct.lift ((tensorHomₗ k (F.obj X) (F.obj X') (G.obj Y) (G.obj Y')).compl₁₂
-      (F.mapLinearMap k) (G.mapLinearMap k)), fun f g => TensorProduct.lift.tmul f g⟩
+  have hS := (LinearTensorProduct.IsBilinear.tensor (k := k)).precomp F G
   let _ : T.Braided := hb.braided
   let _ : (F.prod G ⋙ tensor M).Braided := (isProdBraided_prod_comp_tensor F G h).braided
   exact hT.generates.exists_braided_extension (hS.isLinearOver hT)

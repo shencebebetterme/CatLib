@@ -4,7 +4,6 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 public import CatLib.TensorCategory.Bimodule.Ambient
-public import CatLib.CategoryTheory.Abelian.DeligneProduct.LinearLift
 public import CatLib.TensorCategory.Center.PointedBoson
 public import CatLib.TensorCategory.Center.Transport
 public import CatLib.FusionCategory.ModularExtension.Mext.CanonicalAlgebraHom
@@ -14,7 +13,6 @@ public import CatLib.FusionCategory.ModularExtension.Sixteen.CenterInvariant
 public import CatLib.FusionCategory.ModularExtension.Sixteen.InvariantTransport
 public import CatLib.FusionCategory.ModularExtension.Sixteen.ProductInvariant
 public import CatLib.FusionCategory.Deformation.Weights
-public import CatLib.TensorCategory.DeligneProductBox
 public import CatLib.TensorCategory.LocalModule.BosonFusion
 public import CatLib.TensorCategory.RankFiniteness.Transport
 public import CatLib.TensorCategory.SmallModel.Laws

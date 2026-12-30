@@ -6,6 +6,7 @@ Created: 2026-12-09 19:18:48 +08:00
 module
 
 public import CatLib.FusionCategory.MugerGeneration
+public import CatLib.TensorCategory.Crossed.Support
 public import CatLib.FusionCategory.Dimension.IntrinsicNonzero
 public import CatLib.FusionCategory.ClosedSimpleRibbon
 public import CatLib.CategoryTheory.Abelian.DeligneProduct.ProductFunctor
@@ -58,8 +59,67 @@ namespace CatLib.ClosedSimpleClasses
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
 section
+attribute [local instance] fusionCategory
+variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+    [FusionCategory k C] (S T : ClosedSimpleClasses k C)
+
+/-- A simple common to both factors would have two distinct presentations
+as an exterior product, unless it were the unit. -/
+theorem inf_eq_trivial_of_isDeligneProduct
+    (h : TensorCategory.IsDeligneProduct k (S.property.ι.prod T.property.ι ⋙ tensor C)) :
+    S ⊓ T = trivial k := by
+  refine le_antisymm ?_ (trivial_le _)
+  intro i hi
+  let X : S.Category := ⟨i.rep,(S.simple_rep i).mpr hi.1⟩
+  let Y : T.Category := ⟨i.rep,(T.simple_rep i).mpr hi.2⟩
+  let := FusionCategory.simpleUnit (C := C) k
+  change i = fusionUnitClass k
+  by_contra ne
+  have vanish (f : X ⟶ 𝟙_ S.Category) : f = 0 := by
+    apply S.property.ι.map_injective
+    rw [Functor.map_zero]
+    change f.hom = 0
+    by_contra nz
+    let : IsIso (f.hom : i.rep ⟶ 𝟙_ C) := isIso_of_hom_simple nz
+    exact ne ((SimpleClass.of_rep i).symm.trans
+      (SimpleClass.of_eq_iff.mpr ⟨asIso (f.hom : i.rep ⟶ 𝟙_ C)⟩))
+  let e := (ρ_ i.rep) ≪≫ (λ_ i.rep).symm
+  have hz : e.hom = 0 := h.eq_zero_of_left (Y := 𝟙_ T.Category) (Y' := Y) vanish e.hom
+  apply id_nonzero i.rep
+  calc
+    𝟙 i.rep = (ρ_ i.rep).inv ≫ e.hom ≫ (λ_ i.rep).hom := by simp [e]
+    _ = 0 := by rw [hz,zero_comp,comp_zero]
+
+end
+
+section
 variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [BraidedFusionCategory k C]
   [Fintype (SimpleClass C)] (S : ClosedSimpleClasses k C) (nd : IsMugerNondegenerate S.Category)
+
+/-- EGNO 8.20.10. The transparent simples of a fusion subcategory are exactly
+its simple classes lying in the ambient centralizer. -/
+theorem nondegenerate_iff_inf_centralizer :
+    IsMugerNondegenerate S.Category ↔ S ⊓ S.centralizer = trivial k := by
+  constructor
+  · intro nd
+    exact le_antisymm (fun i hi => eq_unit_of_mem_centralizer nd i hi.1 hi.2) (trivial_le _)
+  intro h
+  let := S.fusionCategory
+  let := BraidedFusionCategory.ofExisting k S.Category
+  apply (isMugerNondegenerate_iff k).mpr
+  intro i hi
+  apply S.simpleEquiv.injective
+  apply Subtype.ext
+  rw [S.unit_label]
+  have trans := (transparent_iff_simple k i.rep).mpr hi
+  have mem : S.centralizer.mem (S.simpleEquiv i).val := by
+    rw [S.simpleEquiv_val]
+    let := S.simple_underlying i.rep
+    intro Y hy
+    let Z : S.Category := ⟨Y, hy⟩
+    have hc : Centralizes i.rep.obj Y := congrArg S.property.ι.map (trans Z (by trivial))
+    exact (hc.symm.of_mono_right (SimpleClass.repOfIso i.rep.obj).hom).symm
+  exact (show S ⊓ S.centralizer ≤ trivial k from le_of_eq h) ⟨(S.simpleEquiv i).property, mem⟩
 
 /-- Multiplication on the subcategory and its centralizer. -/
 abbrev multiplication : S.Category × S.centralizer.Category ⥤ C :=
@@ -134,6 +194,14 @@ theorem multiplication_factorization :
   rintro _ _ rfl
   exact ⟨h, h'⟩
 
+/-- Multiplication with the centralizer presents the ambient category
+as a Deligne product precisely for a nondegenerate factor. -/
+theorem isDeligneProduct_multiplication_iff :
+    TensorCategory.IsDeligneProduct k S.multiplication ↔ IsMugerNondegenerate S.Category :=
+  ⟨fun h => S.nondegenerate_iff_inf_centralizer.mpr
+    (S.inf_eq_trivial_of_isDeligneProduct S.centralizer h),
+   fun nd => (S.multiplication_factorization nd).1⟩
+
 include nd in
 /-- R160 on all Hom spaces, also in positive characteristic. -/
 theorem multiplication_homEquiv
@@ -195,6 +263,13 @@ variable (nd : IsMugerNondegenerate S.Category)
   {Q : Type (u+1)} [CategoryTheory.Category.{u} Q] [Abelian Q] [Linear k Q]
   (T : DeligneTensorProduct.{u,u+1} k S.Category S.centralizer.Category Q)
 
+/-- Equivalence of the specified multiplication lift is also necessary
+and sufficient. This works for any chosen Deligne product. -/
+theorem isEquivalence_multiplicationLift_iff :
+    (T.lift S.multiplicationBilinear).obj.IsEquivalence ↔ IsMugerNondegenerate S.Category :=
+  (T.isDeligneProduct_iff_isEquivalence_lift_of_multifusion S.multiplicationBilinear).symm.trans
+    S.isDeligneProduct_multiplication_iff
+
 /-- R508 applies already to a premodular ambient category if the given
 subcategory is modular. The functor is the specified Deligne lift. -/
 theorem isEquivalence_multiplicationLift_of_modular (r : RibbonStructure C)
@@ -204,14 +279,8 @@ theorem isEquivalence_multiplicationLift_of_modular (r : RibbonStructure C)
 
 include nd in
 /-- The functor on the Deligne product induced by tensor multiplication is an equivalence. -/
-theorem isEquivalence_multiplicationLift : (T.lift S.multiplicationBilinear).obj.IsEquivalence := by
-  let a := DeligneTensorProduct.labelEquiv k S.Category
-  let b := DeligneTensorProduct.labelEquiv k S.centralizer.Category
-  exact T.isEquivalence_lift_of_simplePairs S.multiplicationBilinear a b
-    (split_of_isAlgClosed _ k) (split_of_isAlgClosed _ k) (split_of_isAlgClosed C k)
-    (IsMultifusionCategory.semisimple (k := k)) (IsMultifusionCategory.semisimple (k := k))
-    (IsMultifusionCategory.semisimple (k := k)) ((a.prodCongr b).trans (S.multiplicationEquiv nd))
-    (fun i j => (S.multiplicationRepIso nd (a i) (b j)).symm)
+theorem isEquivalence_multiplicationLift : (T.lift S.multiplicationBilinear).obj.IsEquivalence :=
+  (S.isEquivalence_multiplicationLift_iff T).mpr nd
 
 /-- The categorical equivalence induced by multiplication. -/
 def decomposition : Q ≌ C :=

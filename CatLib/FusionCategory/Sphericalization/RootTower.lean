@@ -5,6 +5,7 @@ Created: 2026-12-16 16:29:39 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.Coarsening
 public import CatLib.FusionCategory.Sphericalization.RootTowerGenerator
 
 /-! # The tower of cyclic extensions
@@ -66,9 +67,8 @@ theorem rootCoordinate_pow (n : ℕ) :
   rw [map_pow, e, ← ofAdd_nsmul, nsmul_eq_mul, mul_one]
 
 /-- The cyclic extension, with degrees given by powers of the root object. -/
-def cyclicGrading : FusionGrading ℂ (Cover C M) (Multiplicative (ZMod k)) where
-  degree i := rootCoordinate hk ((grading C hk).degree i)
-  mul_degree i j l hn := by rw [(grading C hk).mul_degree i j l hn, map_mul]
+def cyclicGrading : FusionGrading ℂ (Cover C M) (Multiplicative (ZMod k)) :=
+  (grading C hk).coarsen (rootCoordinate hk).toMonoidHom
 
 theorem cyclicGrading_faithful : (cyclicGrading C hk).IsFaithful :=
   (rootCoordinate hk).surjective.comp (grading_faithful C hk)

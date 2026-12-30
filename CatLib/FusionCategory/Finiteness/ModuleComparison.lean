@@ -5,6 +5,7 @@ Created: 2026-12-11 12:09:10 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.MonoidalDual
 public import CatLib.FusionCategory.Finiteness.ModuleConjugation
 
 /-! # Recovering a module equivalence from conjugate actions
@@ -24,21 +25,6 @@ attribute [local instance] endofunctorMonoidalCategory
 set_option backward.isDefEq.respectTransparency false
 
 variable {C M N : Type*} [Category* C] [MonoidalCategory C] [Category* M] [Category* N]
-
-section
-variable [MonoidalCategory N] {F G : C ⥤ N} [F.Monoidal] [G.Monoidal]
-    (a : F ⟶ G) [a.IsMonoidal]
-
-private theorem tensor_oplax (X Y : C) :
-    a.app (X ⊗ Y) ≫ δ G X Y = δ F X Y ≫ (a.app X ⊗ₘ a.app Y) := by
-  apply (cancel_epi (μ F X Y)).mp
-  rw [← Category.assoc, NatTrans.IsMonoidal.tensor, Category.assoc, μ_δ, Category.comp_id, μ_δ_assoc]
-
-private theorem unit_oplax : a.app (𝟙_ C) ≫ η G = η F := by
-  apply (cancel_epi (ε F)).mp
-  rw [← Category.assoc, NatTrans.IsMonoidal.unit, ε_η, ε_η]
-
-end
 
 variable [MonoidalLeftAction C M] [MonoidalLeftAction C N] (E : M ≌ N)
   (e : curriedActionMop C M ⋙ conjugate E ≅ curriedActionMop C N) [e.hom.IsMonoidal]
@@ -67,7 +53,7 @@ instance (X : C) (n : N) : IsIso (comparisonMap E e X n) := by
     rw [← Category.assoc]
     symm
     apply E.toAdjunction.homEquiv_naturality_left_square
-    have h := tensor_oplax e.hom X Y
+    have h := NatTrans.IsMonoidal.app_tensor_comp_δ e.hom X Y
     rw [tensorHom_def'] at h
     have w := congrArg (fun t => t.unmop.app n) h
     change (e.hom.app (X ⊗ Y)).unmop.app n ≫ (αₗ X Y n).hom =
@@ -82,7 +68,7 @@ instance (X : C) (n : N) : IsIso (comparisonMap E e X n) := by
     simp only [actionHomRight_comp, Functor.map_comp, Category.assoc] at w ⊢
     exact w.symm
   μₗ_unitality n := by
-    have w := congrArg (fun t => t.unmop.app n) (unit_oplax e.hom)
+    have w := congrArg (fun t => t.unmop.app n) (NatTrans.IsMonoidal.app_unit_comp_η e.hom)
     change (e.hom.app (𝟙_ C)).unmop.app n ≫ (λₗ[C] n).hom =
       E.functor.map (λₗ[C] (E.inverse.obj n)).hom ≫ E.counitIso.hom.app n at w
     unfold comparisonMap

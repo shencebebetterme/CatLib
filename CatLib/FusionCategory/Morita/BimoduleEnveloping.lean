@@ -8,7 +8,7 @@ module
 public import CatLib.CategoryTheory.Abelian.DeligneProduct.Solvable.Fusion
 public import CatLib.FusionCategory.Morita.BimoduleClosure
 public import CatLib.TensorCategory.Module.EnvelopingPresentation
-public import CatLib.TensorCategory.DeligneProductBox
+public import CatLib.TensorCategory.Deligne.BraidedPairs
 
 /-! # Closedness of the central actions on bimodule endofunctors
 
@@ -99,11 +99,10 @@ theorem centerPair_closed
   let := MultifusionCategory.reverseTensor k D
   let := AdmitsMultifusion.ofExisting k C
   let := AdmitsMultifusion.ofExisting k Dᴹᵒᵖ
-  let := matCompletionLinear k (LinearProduct k C Dᴹᵒᵖ)
-  have p := DeligneProduct.isDeligneProduct_box k C Dᴹᵒᵖ
+  have p := DeligneTensorProduct.isDeligneProduct_purePairs k C Dᴹᵒᵖ
   let d := p.isMultifusion
   let := d.rigid.some
-  let := AdmitsMultifusion.withDuals k (DeligneProduct k C Dᴹᵒᵖ)
+  let := AdmitsMultifusion.withDuals k (DeligneTensorProduct.FusionProduct k C Dᴹᵒᵖ)
   obtain ⟨_, _, F, _, _, _, _⟩ := M.exists_envelopingDual p
   obtain ⟨nc, nd⟩ := M.units_nonzero s nz
   exact M.centerPair_closed_of_moduleDual hc hd nc nd p M.semisimple s nz F

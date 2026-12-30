@@ -6,12 +6,11 @@ Created: 2026-12-30 12:00:45 +08:00
 module
 
 public import CatLib.TensorCategory.Dominance.Vacuum
-public import CatLib.TensorCategory.Condensation.EtaleTower
-public import CatLib.TensorCategory.Module.SeparableReflection
+public import CatLib.TensorCategory.Condensation.AdjointSeparability
 
 /-! # Testing separability under the right adjoint on the tensor unit
 
-Over any field, the right adjoint of a dominant braided tensor functor
+Over any field, the right adjoint of a dominant tensor functor
 with finite multitensor target reflects separability of associative algebras.
 It preserves separability of all of them exactly when its value on
 the unit is a separable algebra.
@@ -27,51 +26,45 @@ set_option maxHeartbeats 1000000
 set_option synthInstance.maxSize 4096
 
 variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
-    [MultitensorCategory k C] [FiniteMultitensorCategory k D] [BraidedCategory C] [BraidedCategory D]
-    {F : C ⥤ D} [F.Braided] {R : D ⥤ C} [R.LaxMonoidal]
-    (a : F ⊣ R) [a.IsMonoidal] (dom : IsDominant F)
+    [MultitensorCategory k C] [FiniteMultitensorCategory k D]
+    {F : C ⥤ D} {R : D ⥤ C} [R.LaxMonoidal]
 
 local notation "A₀" => R.mapMon.obj (Mon.trivial D)
+
+section
+variable [F.Monoidal] (a : F ⊣ R) [a.IsMonoidal] (dom : IsDominant F)
 include a dom
 
 /-- Reflection does not require the base algebra to be separable. -/
 theorem separable_of_rightAdjoint (B : Mon D)
     (h : IsSeparableAlgebraObject (R.mapMon.obj B).X) :
     IsSeparableAlgebraObject B.X := by
-  let : IsCommMonObj (A₀).X := rightAdjoint_comm a (CommMon.trivial D).X
-  let E := dom.vacuumEquivalence (k := k) a
-  let T := E.equiv.functor.mapMon.obj B
-  let := dom.vacuumForgetIso_monoidal (k := k) a
-  let g := (Functor.mapMonNatIso (dom.vacuumForgetIso (k := k) a) ≪≫
-    Functor.mapMonCompIso).app B
-  have s := LocalModules.separable_of_ambientAlgebra (A₀).X T
-    (IsSeparableAlgebraObject.of_monIso g h)
-  exact IsSeparableAlgebraObject.of_map E.equiv.functor E.equiv.fullyFaithfulFunctor (A := B.X) s
+  let := dom.rightAdjoint_preservesFiniteColimits k a
+  let := dom.rightAdjoint_reflectsCoequalizers k a
+  exact TensorFunctor.separable_of_rightAdjoint a B h
 
 theorem rightAdjoint_separable_iff (base : IsSeparableAlgebraObject (A₀).X)
     (B : Mon D) :
     IsSeparableAlgebraObject (R.mapMon.obj B).X ↔ IsSeparableAlgebraObject B.X := by
-  refine ⟨dom.separable_of_rightAdjoint (k := k) a B, fun h => ?_⟩
-  let : IsCommMonObj (A₀).X := rightAdjoint_comm a (CommMon.trivial D).X
-  let E := dom.vacuumEquivalence (k := k) a
-  let T := E.equiv.functor.mapMon.obj B
-  let := dom.vacuumForgetIso_monoidal (k := k) a
-  let g := (Functor.mapMonNatIso (dom.vacuumForgetIso (k := k) a) ≪≫
-    Functor.mapMonCompIso).app B
-  have s := (LocalModules.ambientAlgebra_separable_iff (A₀).X base T).mpr
-    (IsSeparableAlgebraObject.map E.equiv.functor B.X h)
-  exact IsSeparableAlgebraObject.of_monIso g.symm s
+  let := dom.rightAdjoint_preservesFiniteColimits k a
+  let := dom.rightAdjoint_reflectsCoequalizers k a
+  exact TensorFunctor.rightAdjoint_separable_iff a base B
 
-/-- To test preservation for all associative algebras, it suffices
-to test the tensor unit. -/
+/-- Preservation for all associative algebras can be tested on the tensor unit. -/
 theorem rightAdjoint_preserves_separability_iff :
     (∀ B : Mon D, IsSeparableAlgebraObject B.X →
       IsSeparableAlgebraObject (R.mapMon.obj B).X) ↔
-    IsSeparableAlgebraObject (A₀).X :=
-  ⟨fun h => h (Mon.trivial D) isSeparable_tensorUnit,
-    fun h B => (dom.rightAdjoint_separable_iff (k := k) a h B).mpr⟩
+    IsSeparableAlgebraObject (A₀).X := by
+  let := dom.rightAdjoint_preservesFiniteColimits k a
+  let := dom.rightAdjoint_reflectsCoequalizers k a
+  exact TensorFunctor.rightAdjoint_preserves_separability_iff a
 
-variable [F.Linear k]
+end
+
+variable [BraidedCategory C] [BraidedCategory D] [F.Braided] (a : F ⊣ R)
+    [a.IsMonoidal] (dom : IsDominant F) [F.Linear k]
+
+include a dom
 
 /-- Connectedness is also reflected when the dominant functor is linear. -/
 theorem connectedEtale_of_rightAdjoint (B : CommMon D)

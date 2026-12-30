@@ -82,14 +82,5 @@ theorem tensor [FiniteDimensional ℂ B] : IsPositiveTrace (tensorTrace t u) := 
     traceSlice_tmul,hb,ite_smul,one_smul,zero_smul,sum_ite_eq',mem_univ,ite_true]
   exact ⟨_,(Complex.pos_iff.mp a).1,Complex.ext rfl (Complex.pos_iff.mp a).2.symm⟩
 
-theorem tmul_ne_zero {x : A} {y : B} (nx : x ≠ 0) (ny : y ≠ 0) : x ⊗ₜ[ℂ] y ≠ 0 := by
-  obtain ⟨r,p,h⟩ := ht.2.2 x nx
-  obtain ⟨s,q,k⟩ := hu.2.2 y ny
-  have e : tensorTrace t u ((x ⊗ₜ[ℂ] y) * star (x ⊗ₜ[ℂ] y)) = (r*s : ℝ) := by
-    rw [star_tmul,Algebra.TensorProduct.tmul_mul_tmul,tensorTrace_tmul,h,k,Complex.ofReal_mul]
-  intro z
-  rw [z,zero_mul,map_zero] at e
-  exact (Complex.ofReal_ne_zero.mpr (mul_pos p q).ne') e.symm
-
 end IsPositiveTrace
 end CatLib

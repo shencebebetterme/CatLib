@@ -3,8 +3,6 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.CategoryTheory.Abelian.DeligneProduct.LinearLift
-public import CatLib.TensorCategory.DeligneProductBox
 public import CatLib.TensorCategory.ModularDeligneProduct
 public import CatLib.FusionCategory.LagrangianTransport
 public import CatLib.FusionCategory.Witt.LagrangianCenter

@@ -67,3 +67,32 @@ theorem mapAugmentation_fiber (α : F ⋙ U ⟶ V ⋙ G) [α.IsMonoidal] {M N : 
   simp only [Category.assoc, IsIso.inv_hom_id_assoc]
 
 end CatLib
+
+namespace CatLib.TensorFunctor
+open CategoryTheory MonoidalCategory Functor.LaxMonoidal
+
+variable {C D B : Type*} [Category* C] [Category* D] [Category* B]
+    [MonoidalCategory C] [MonoidalCategory D] [MonoidalCategory B]
+    {F : C ⥤ D} [F.Monoidal] {R : D ⥤ C} [R.LaxMonoidal] (a : F ⊣ R) [a.IsMonoidal]
+    {T : C ⥤ B} [T.LaxMonoidal] {U : D ⥤ B} [U.Monoidal]
+    (i : F ⋙ U ≅ T) [i.hom.IsMonoidal]
+
+/-- The character on the image of the induced unit picked out by a
+monoidal factorization. It evaluates the adjunction counit at the unit
+and transports the result through the comparison. -/
+def factorCharacter :
+    T.mapMon.obj (R.mapMon.obj (Mon.trivial D)) ⟶ Mon.trivial B :=
+  let A := R.mapMon.obj (Mon.trivial D)
+  (Functor.mapMonNatTrans i.inv).app A ≫
+    (Functor.mapMonCompIso (F := F) (G := U)).hom.app A ≫
+    mapAugmentation (F := F) (U := U) (V := F) (G := U) (𝟙 (F ⋙ U)) A
+      (a.mapMon.counit.app (Mon.trivial D))
+
+@[simp] theorem factorCharacter_hom :
+    (factorCharacter a i).hom =
+      i.inv.app (R.obj (𝟙_ D)) ≫ U.map (a.counit.app (𝟙_ D)) ≫ inv (ε U) := by
+  simp [factorCharacter,mapAugmentation_hom]
+  erw [Category.id_comp,Category.id_comp,Category.comp_id,Functor.Monoidal.inv_ε]
+  rfl
+
+end CatLib.TensorFunctor

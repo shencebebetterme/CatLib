@@ -8,7 +8,7 @@ The finitely generated modules over a finite-dimensional algebra as a bimodule c
 finite-dimensional vector spaces.
 -/
 public import CatLib.CategoryTheory.Abelian.FiniteModules.VectActionBasic
-public import CatLib.TensorCategory.Bimodule
+public import CatLib.TensorCategory.Module.MiddleAssociator
 
 @[expose] public section
 /-!
@@ -31,10 +31,6 @@ universe w
 
 namespace CatLib.FiniteModules
 
-open CatLib.TensorCategory
-
-section Bimodule
-
 open ModuleCat
 
 variable (k : Type w) [Field k] (A : Type w) [Ring A] [Algebra k A] [Module.Finite k A]
@@ -46,14 +42,10 @@ over a finite-dimensional algebra form a bimodule category: the middle associato
 `(M ⊗ V) ⊗ W ≅ (M ⊗ W) ⊗ V` exchanges the two vector spaces. -/
 @[reducible]
 noncomputable def vectBimoduleCategory :
-    BimoduleCategory (FGModuleCat.{w} k) (FGModuleCat.{w} k) (FGModuleCat.{w} A) where
-  middleAssocIso V M W := actSwapIso k M V W
-  middleAssocIso_hom_naturality _ _ _ := actObj_hom_ext₂ k fun _ _ _ => rfl
-  pentagon_left _ _ _ _ := actObj_hom_ext₂_tensor k fun _ _ _ _ => rfl
-  pentagon_right _ _ _ _ := actObj_hom_ext_tensor₂ k fun _ _ _ _ => rfl
-  triangle_left _ _ := actObj_hom_ext₂ k fun x c w => TensorProduct.smul_tmul' c x w
-  triangle_right _ _ := actObj_hom_ext₂ k fun x v c => (TensorProduct.smul_tmul' c x v).symm
-
-end Bimodule
+    BimoduleCategory (FGModuleCat.{w} k) (FGModuleCat.{w} k) (FGModuleCat.{w} A) :=
+  BimoduleCategory.ofMiddleAssoc (fun V M W => actSwapIso k M V W)
+    (fun _ _ _ => actObj_hom_ext₂ k fun _ _ _ => rfl)
+    (fun _ _ _ _ => actObj_hom_ext₂_tensor k fun _ _ _ _ => rfl)
+    (fun _ _ _ _ => actObj_hom_ext_tensor₂ k fun _ _ _ _ => rfl)
 
 end CatLib.FiniteModules

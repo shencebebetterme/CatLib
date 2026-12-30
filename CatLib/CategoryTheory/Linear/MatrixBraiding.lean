@@ -5,6 +5,11 @@ Created: 2026-12-10 23:31:01 +08:00
 -/
 module
 
+/-
+Copyright 2026 Anthropic PBC. Apache-2.0.
+Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
+-/
+
 public import CatLib.CategoryTheory.Linear.MatrixTensor
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
@@ -41,27 +46,10 @@ private theorem crossing_hom (M N : Mat_ C) : (crossing M N).hom =
     reindexMap (M := tensorFamily M N) (N := tensorFamily N M) (Equiv.prodComm M.ι N.ι)
       (fun t => (β_ (M.X t.1) (N.X t.2)).hom) := rfl
 
-omit [BraidedCategory C] in
-private theorem assoc_hom (M N P : Mat_ C) : (α_ M N P).hom =
-    reindexMap (M := tensorFamily (tensorFamily M N) P) (N := tensorFamily M (tensorFamily N P))
-      (Equiv.prodAssoc M.ι N.ι P.ι) (fun i => (α_ (M.X i.1.1) (N.X i.1.2) (P.X i.2)).hom) := rfl
-
-omit [BraidedCategory C] in
-private theorem assoc_inv (M N P : Mat_ C) : (α_ M N P).inv =
-    reindexMap (M := tensorFamily M (tensorFamily N P)) (N := tensorFamily (tensorFamily M N) P)
-      (Equiv.prodAssoc M.ι N.ι P.ι).symm (fun i => (α_ (M.X i.1) (N.X i.2.1) (P.X i.2.2)).inv) := by
-  change reindexMap _ _ = _
-  congr 1
-  funext i
-  exact Category.id_comp _
-
-omit [BraidedCategory C] in
-private theorem whisker_left (M : Mat_ C) {P Q : Mat_ C} (g : P ⟶ Q) :
-    M ◁ g = kronecker (𝟙 M) g := rfl
-
-omit [BraidedCategory C] in
-private theorem whisker_right {M N : Mat_ C} (f : M ⟶ N) (P : Mat_ C) :
-    f ▷ P = kronecker f (𝟙 P) := rfl
+theorem braiding_hom_apply_self (M N : Mat_ C) (p : M.ι × N.ι) :
+    (crossing M N).hom p (p.2, p.1) = (β_ (M.X p.1) (N.X p.2)).hom :=
+  reindexMap_apply (M := tensorFamily M N) (N := tensorFamily N M)
+    (Equiv.prodComm M.ι N.ι) (fun t => (β_ (M.X t.1) (N.X t.2)).hom) p
 
 variable [MonoidalPreadditive C]
 
@@ -70,7 +58,7 @@ instance : BraidedCategory (Mat_ C) where
   braiding_naturality_right X _ _ f := crossing_natural (𝟙 X) f
   braiding_naturality_left f Z := crossing_natural f (𝟙 Z)
   hexagon_forward X Y Z := by
-    simp only [whisker_left, whisker_right, assoc_hom, crossing_hom, id_eq_reindex,
+    simp only [whisker_left, whisker_right, associator_hom, crossing_hom, id_eq_reindex,
       kronecker_reindex, reindexMap_comp]
     refine reindexMap_congr (fun i => rfl) (fun i => ?_)
     rcases i with ⟨⟨x,y⟩,z⟩
@@ -78,13 +66,17 @@ instance : BraidedCategory (Mat_ C) where
     simp only [Category.comp_id, hexagon_forward, ← tensorHom_id, ← id_tensorHom]
     rfl
   hexagon_reverse X Y Z := by
-    simp only [whisker_left, whisker_right, assoc_inv, crossing_hom, id_eq_reindex,
+    simp only [whisker_left, whisker_right, associator_inv, crossing_hom, id_eq_reindex,
       kronecker_reindex, reindexMap_comp]
     refine reindexMap_congr (fun i => rfl) (fun i => ?_)
     rcases i with ⟨x,y,z⟩
     change ((α_ (X.X x) (Y.X y) (Z.X z)).inv ≫ (β_ _ _).hom ≫ (α_ _ _ _).inv) ≫ 𝟙 _ = _
     simp only [Category.comp_id, hexagon_reverse, ← tensorHom_id, ← id_tensorHom]
     rfl
+
+theorem braiding_matrix (X Y : Mat_ C) : (β_ X Y).hom =
+    reindexMap (M := X ⊗ Y) (N := Y ⊗ X) (Equiv.prodComm X.ι Y.ι)
+      (fun i => (β_ (X.X i.1) (Y.X i.2)).hom) := crossing_hom X Y
 
 instance : (Mat_.embedding C).Braided where
   braided X Y := by

@@ -10,12 +10,14 @@ import CatLib.FusionCategory.Unitarity.Lifting.LatticeExample
 import CatLib.FusionCategory.Unitarity.ModuleEquivalences
 import CatLib.FusionCategory.Unitarity.Polar.Semisimple
 import CatLib.FusionCategory.Unitarity.Braiding.Inverse
-import CatLib.FusionCategory.Unitarity.EquivalenceGroupoid.Inverse
+import CatLib.FusionCategory.Unitarity.EquivalenceGroupoid.Diagrams
+import CatLib.FusionCategory.Unitarity.PositiveNormalization
 
 /-! # Uniqueness of unitary structure for unitarizable fusion categories
 
-David Reutter, arXiv:1906.09710v2. The tensor argument uses powers
-of positive squares. The module argument averages lineator squares.
+David Reutter, arXiv:1906.09710v2. The paper's equivalences and the
+extension to arbitrary tensor functors share the bimodule construction.
+The finite tensorator argument and the module averaging proof are also checked.
 -/
 
 open CatLib CatLib.Unitary
@@ -50,6 +52,13 @@ open CatLib CatLib.Unitary
 #print axioms Unitary.normalize
 #print axioms of_tensor
 #print axioms unitary_model
+#print axioms replace_tensor
+#print axioms replace_braided_tensor
+#print axioms isUnitarizable_iff_conjugate
+#print axioms isUnitarizable_iff_positive
+#print axioms unitary_comparison_transport
+#print axioms unique_positive_conjugation
+#print axioms unique_positive_normalization
 #print axioms Unitary.equivalence
 
 -- Section 2.3. Theorem 2.
@@ -129,6 +138,10 @@ open CatLib CatLib.Unitary
 #print axioms EquivalenceGroupoid.biequivalence
 #print axioms EquivalenceGroupoid.quasiInverse
 #print axioms EquivalenceGroupoid.all_equivalences
+#print axioms EquivalenceGroupoid.exists_equivalence_iff
+#print axioms EquivalenceGroupoid.diagram_biequivalence
+#print axioms EquivalenceGroupoid.unitaryDiagram
+#print axioms EquivalenceGroupoid.simultaneous_comparison
 
 -- R731–735. The acting, source and target hom universes may differ.
 #print axioms Unitary.replace_equivalence
@@ -193,5 +206,28 @@ example {C D : Type*} [Category.{w} C] [Category.{v} D]
   obtain ⟨G,i,h,u,s⟩ := replace_braided_equivalence E
   obtain ⟨X,e,t⟩ := s Y
   exact ⟨G,i,X,e,h,u,t⟩
+
+end
+
+
+section
+open CategoryTheory
+
+-- No fullness, faithfulness or common universe is supplied.
+example {C D : Type*} [Category* C] [Category* D]
+    [UnitaryFusionCategory C] [UnitaryFusionCategory D] (F : C ⥤ D)
+    [F.Monoidal] [F.Additive] [F.Linear ℂ] :
+    ∃! w : ∀ X, F.obj X ≅ F.obj X,
+      (∀ X, CStarCategory.Positive (w X).hom) ∧ IsUnitary (TensorCategory.conjFunctor F w) :=
+  unique_positive_conjugation F
+
+open EquivalenceGroupoid
+
+-- The original groupoid and all tensor functors are both available.
+example (b : Bool) : TwoCategory.IsBiequivalence (EquivalenceGroupoid.forget b .all).toPseudofunctor :=
+  biequivalence b .all
+
+example (b : Bool) : TwoCategory.IsBiequivalence (EquivalenceGroupoid.forget b).toPseudofunctor :=
+  biequivalence b
 
 end

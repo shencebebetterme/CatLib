@@ -6,7 +6,7 @@ Created: 2026-12-10 14:34:59 +08:00
 module
 
 public import CatLib.Models.GradedVec.Twist.DoubleSMatrix
-public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import CatLib.LinearAlgebra.PureTensor
 
 /-! # Centralizing objects of the twisted double
 
@@ -25,14 +25,6 @@ open scoped TensorProduct
 universe u
 section Linear
 variable {k V W : Type*} [Field k] [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]
-
-/-- Over a field v ⊗ w is nonzero whenever both v and w are nonzero. -/
-theorem tmul_ne_zero_of_ne_zero (k : Type*) [Field k] [Module k V] [Module k W]
-    {v : V} {w : W} (hv : v ≠ 0) (hw : w ≠ 0) : v ⊗ₜ[k] w ≠ 0 := by
-  obtain ⟨φ,e⟩ := Module.Projective.exists_dual_eq_one k hw
-  let T := (TensorProduct.rid k V).toLinearMap.comp (φ.lTensor V)
-  intro h
-  exact hv (by simpa [T,e] using congrArg T h)
 
 /-- For nonzero vector spaces, f ⊗ g = id forces f = t id and g = t⁻¹ id. -/
 theorem reciprocal_scalars_of_tensor_id [Nontrivial V] [Nontrivial W]

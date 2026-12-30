@@ -5,6 +5,7 @@ Created: 2026-12-10 07:16:44 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Linear.SimpleAdjunction
 public import CatLib.TensorCategory.Module.TensorFunctorReconstruction
 public import CatLib.TensorCategory.Module.FullCenterAlgebra
 public import CatLib.FusionCategory.Center.CounitSection
@@ -116,11 +117,13 @@ def canonicalAlgebraModules :
 /-- Connectedness of the canonical algebra follows from
 `Hom_{Z(B)}(𝟙,I𝟙) ≅ Hom_B(𝟙,𝟙) ≅ k`. -/
 theorem canonicalAlgebra_connected : Module.finrank k (𝟙_ (Center B) ⟶ (canonicalAlgebra k B).X) = 1 := by
-  let e := adjointHomLinearEquiv k (FusionCategory.centralInductionAdjunction k B) (𝟙_ (Center B)) (𝟙_ B)
-  rw [show Module.finrank k (𝟙_ (Center B) ⟶ (canonicalAlgebra k B).X) =
-      Module.finrank k (𝟙_ B ⟶ 𝟙_ B) from e.finrank_eq]
-  let s := AlgEquiv.ofBijective (Algebra.ofId k (End (𝟙_ B))) (IsTensorCategory.unit_scalars (k := k))
-  rw [← (End.linearEquiv (X := 𝟙_ B) (R := k)).finrank_eq, ← s.toLinearEquiv.finrank_eq, Module.finrank_self]
+  classical
+  let := FusionCategory.simpleUnit (C := B) k
+  let a := FusionCategory.centralInductionAdjunction k B
+  let X := 𝟙_ (Center B)
+  let : Simple ((Center.forget B).obj X) := inferInstanceAs (Simple (𝟙_ B))
+  exact (LinearAdjunction.finrank_hom_simple k (X := X) (Y := 𝟙_ B) a).trans
+    (ite_eq_left ⟨Iso.refl _⟩)
 
 /-- The underlying canonical algebra has `FPdim(U I(𝟙)) = FPdim(B)`,
 including in positive characteristic. -/
@@ -134,11 +137,18 @@ theorem canonicalAlgebra_underlyingFPDim :
 
 attribute [local instance] centerRigid
 
-/-- In characteristic zero the canonical algebra has dimension
-`FPdim(L)² = FPdim(Z(B))` in the center itself. -/
+/-- Whenever the center is fusion the dimension identity holds
+inside the center itself. -/
+theorem canonicalAlgebra_dimension_of_isFusion [IsFusionCategory k (Center B)] :
+    letI := FusionCategory.ofExisting k (Center B)
+    fusionFPDim k (canonicalAlgebra k B).X ^ 2 = fusionGlobalFPDim (C := Center B) k := by
+  let := FusionCategory.ofExisting k (Center B)
+  rw [← fpDim_center_underlying, canonicalAlgebra_underlyingFPDim, globalFPDim_center_of_fusion]
+
+/-- In characteristic zero the center is automatically fusion. -/
 theorem canonicalAlgebra_dimension [CharZero k] : letI := FusionCategory.center k B;
     fusionFPDim k (canonicalAlgebra k B).X ^ 2 = fusionGlobalFPDim (C := Center B) k := by
   let := FusionCategory.center k B
-  rw [← fpDim_center_underlying, canonicalAlgebra_underlyingFPDim, globalFPDim_center_of_fusion]
+  exact canonicalAlgebra_dimension_of_isFusion k B
 end Fusion
 end CatLib.FusionCenter

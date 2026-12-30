@@ -5,6 +5,7 @@ Created: 2026-12-19 00:10:49 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.PointedNeutral
 public import CatLib.FusionCategory.PrimeDegrees.ExceptionalCenter
 
 /-! # Solvability below 1800 and in odd dimension below 33075 -/
@@ -75,8 +76,7 @@ theorem exceptional_pointed [Fintype (SimpleClass C)] (nd : IsMugerNondegenerate
   have h : IsWeaklyIntegralFusion (C := C) k := ⟨n,by rw [total,Int.cast_natCast]⟩
   have eq : T.property = adjointSubcategory (⊤ : ObjectProperty C) := by
     unfold T P
-    rw [centralizer,centralizerClasses_property,invertibles_property,
-      (adjoint_pointed_centralizers (k := k) nd).2]
+    exact centralizer_invertibles_property k nd
   have a : IsIntegralFusion (C := T.Category) k := by
     intro Y
     rw [T.fpDim_obj]
@@ -143,8 +143,7 @@ theorem small_solvable (X : Witt.Model k) (n : ℕ) (small : SmallOrder n)
       · have pt := exceptional_pointed ex X.nd total tan
         have nil := (invertibles k X.C).centralizer.nilpotent_of_adjoint_le
           (nilpotent_of_pointed (k := k) pt) (by
-            rw [centralizer,centralizerClasses_property,invertibles_property,
-              (adjoint_pointed_centralizers (k := k) X.nd).2])
+            rw [centralizer_invertibles_property k X.nd])
         have tower := ClosedSimpleClasses.cyclic_tower nil (⊤ : ClosedSimpleClasses k X.C)
         rw [property_top] at tower
         exact solvable_of_cyclicallyNilpotent tower

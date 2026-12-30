@@ -122,7 +122,7 @@ theorem actionMetric_isIso (hd : d.IsPositive) (m : M)
     [FiniteDimensional ℂ (G.obj m ⟶ G.obj m)] : IsIso (actionMetric G d m) := by
   obtain ⟨i⟩ := hd.inhabited
   have : IsIso (dagger (μₗ G (d.S i) m)) :=
-    (adjointIso (Functor.LeftLinear.μₗIso G (d.S i) m)).isIso_hom
+    (DaggerCategory.daggerIso (Functor.LeftLinear.μₗIso G (d.S i) m)).isIso_hom
   have : Mono (actionMetric G d m) := hd.mono_actionAvg
     (fun U => lineatorSquare G U m) (fun _ => positive_square _) i (by
       dsimp [lineatorSquare]

@@ -38,12 +38,24 @@ example (i j : ι) (h : i ≠ j) :
 
 end Components
 
-variable [IsAlgClosed k] [FiniteMultitensorCategory k C] (M : ModCat.{u,u+1} k C)
+section Simplicity
+universe x y z
+variable {K : Type z} [Field K] {D : Type t} [Category.{x} D]
+  [FiniteMultitensorCategory K D] (A : ModCat.{x,y} K D)
+
+example : SimpleObject A ↔ Nonempty (SimpleClass A) ∧
+    IsIndecomposableSemisimpleAction (C := D) (M := A.carrier) :=
+  A.simple_iff_indecomposable
+
+end Simplicity
+
+variable [FiniteMultitensorCategory k C] (M : ModCat.{u,u+1} k C)
   {ι : Type} [Finite ι] (e : ι ≃ ActionOrbit k M.exactAction)
 
 example : HasSimpleDecompositions (ModCat.{u,u+1} k C) := ModCat.hasSimpleDecompositions
 example (i : ι) : SimpleObject (OrbitSum.family M e i) := simple_component M (e i)
 #print axioms ModCat.component
+#print axioms ModCat.simple_iff_nonzero_indecomposable
 #print axioms ModCat.simple_of_indecomposable
 #print axioms ModCat.simple_component
 #print axioms OrbitSum.diagonal

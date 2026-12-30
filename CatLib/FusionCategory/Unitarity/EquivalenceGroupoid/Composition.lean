@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.Unitarity.EquivalenceGroupoid.Cells
 public import Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor
 
-/-! # Composition of monoidal equivalences and their comparisons -/
+/-! # Composition of linear tensor functors and their comparisons -/
 @[expose] public section
 noncomputable section
 namespace CatLib.Unitary.EquivalenceGroupoid
@@ -16,13 +16,13 @@ open CategoryTheory
 universe v u
 set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
-variable {b d : Bool}
+variable {b d : Bool} {k : Arrows}
 
 
-instance : Quiver (Obj.{v,u} b d) where
+instance : Quiver (Obj.{v,u} b d k) where
   Hom := Arrow
 
-instance bicategory : Bicategory.{max v u,max v u} (Obj.{v,u} b d) where
+instance bicategory : Bicategory.{max v u,max v u} (Obj.{v,u} b d k) where
   id := Arrow.id
   comp := Arrow.comp
   homCategory X Y := inferInstanceAs (Category (Arrow X Y))

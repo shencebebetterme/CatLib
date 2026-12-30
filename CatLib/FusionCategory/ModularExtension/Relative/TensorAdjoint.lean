@@ -12,7 +12,7 @@ public import CatLib.CategoryTheory.Abelian.DeligneProduct.Solvable.Fusion
 public import CatLib.TensorCategory.Center.Regular
 public import CatLib.FusionCategory.ModularExtension.Relative.GluingAlgebra
 public import CatLib.TwoCategory.RTDefect.MonoidalExtension
-public import CatLib.TensorCategory.DeligneProductBox
+public import CatLib.TensorCategory.Deligne.BraidedPairs
 public import CatLib.CategoryTheory.Abelian.AdjointFunctor
 public import CatLib.FusionCategory.ModularExtension.GluingAlgebra
 
@@ -170,7 +170,7 @@ theorem exists_tensor_adjunction {Q : Type u'} [Category.{v} Q] [Preadditive Q] 
   have := AdmitsMultitensor.monoidalLinear (k := ℂ) (C := Q)
   have := AdmitsLocallyFinite.hasFiniteBiproducts ℂ B
   obtain ⟨t, _, _, _, e, _⟩ := CatLib.TwoCategory.RTDefect.exists_monoidal_extension hD
-    (G := tensor B) fun X X' Y Y' => ⟨TensorProduct.lift (tensorHomₗ ℂ X X' Y Y'), fun f g => rfl⟩
+    (G := tensor B) LinearTensorProduct.IsBilinear.tensor
   have := (AdmitsLocallyFinite.exact_of_semisimple ℂ t).2
   let _ := AdmitsLocallyFinite.toAbelian ℂ B
   have := AdmitsFiniteAbelian.isLeftAdjoint_of_preservesFiniteColimits t
@@ -203,18 +203,7 @@ theorem exists_iso {P : Type u'} [Category.{v} P] [Preadditive P] [Linear ℂ P]
     induction t using TensorProduct.inductionOn with
     | tmul a b => exact AddSubgroup.subset_closure ⟨a, b, (he _ _).symm⟩
     | add s t hs ht => exact (map_add e s t).symm ▸ add_mem hs ht
-  have h2 : CanonicalAlgebra.IsBilinear F ℂ := by
-    constructor
-    all_goals intro X X' Y Y'
-    all_goals obtain ⟨e, he⟩ := hF X X' Y Y'
-    · intro a a' b
-      rw [← he, ← he, ← he, add_tmul, e.map_add]
-    · intro a b b'
-      rw [← he, ← he, ← he, tmul_add, e.map_add]
-    · intro c a b
-      rw [← he, ← he, ← smul_tmul', e.map_smul]
-    · intro c a b
-      rw [← he, ← he, tmul_smul, e.map_smul]
+  have h2 := LinearTensorProduct.IsBilinear.of_homEquiv (k := ℂ) (E := F) hF
   have h3 {A : P} [MonObj A]
       (hA : @IsPairingAlgebra B _ _ (reverseBraiding B) P _ _ F _ A _) :=
     exists_iso_coendObj (E := F) (fun c : SimpleClass B => (c.rep)ᘁ) h2
@@ -266,14 +255,13 @@ theorem isGluingAlgebra_iff {B : Type u} [Category.{v} B] [Preadditive B] [Linea
     have := AdmitsMultitensor.monoidalPreadditive (k := ℂ) (C := P)
     have := AdmitsMultitensor.monoidalLinear (k := ℂ) (C := P)
     have := AdmitsLocallyFinite.hasFiniteBiproducts ℂ P
-    let _ : Linear ℂ (DeligneProduct ℂ B B) := matCompletionLinear ℂ _
-    have hD : IsDeligneProduct ℂ (DeligneProduct.box ℂ B B) :=
-      DeligneProduct.isDeligneProduct_box ℂ B B
+    have hD : IsDeligneProduct ℂ (DeligneTensorProduct.purePairs ℂ B B) :=
+      DeligneTensorProduct.isDeligneProduct_purePairs ℂ B B
     have := hD.isFusion
-    have := AdmitsMultitensor.monoidalLinear (k := ℂ) (C := DeligneProduct ℂ B B)
+    have := AdmitsMultitensor.monoidalLinear (k := ℂ) (C := DeligneTensorProduct.FusionProduct ℂ B B)
     obtain ⟨t, _, e, R, _, adj, _, _, _⟩ := exists_tensor_adjunction hD
     obtain ⟨G, _, _, _, e', _⟩ := CatLib.TwoCategory.RTDefect.exists_monoidal_extension hD (G := F)
-      fun X X' Y Y' => (hF X X' Y Y').imp' LinearEquiv.toLinearMap fun _ he => he
+      (LinearTensorProduct.IsBilinear.of_homEquiv hF)
     obtain ⟨i, _⟩ := exists_iso hF (key hD e adj e') h
     exact ⟨inferInstance, _, _, _, _, _, _, _, t, _, e, R, _, adj, G, _, e', i, hD, inferInstance,
       inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance⟩

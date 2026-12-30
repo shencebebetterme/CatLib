@@ -8,7 +8,7 @@ module
 public import CatLib.CategoryTheory.Monoidal.TensoratorRetracts
 public import CatLib.TensorCategory.Condensation.BraidedBaseChange
 public import CatLib.TensorCategory.Condensation.FreeTensor
-public import CatLib.TensorCategory.Module.AdjointImage
+public import CatLib.TensorCategory.Module.AdjointRelativeTensor
 public import CatLib.TensorCategory.Condensation.TensorRightExact
 
 /-! # The right-adjoint image respects tensor products of modules
@@ -23,7 +23,7 @@ the right adjoint.
 noncomputable section
 namespace CatLib.RightModules
 
-open AdjunctionRetracts CategoryTheory MonoidalCategory Functor.LaxMonoidal TensorFunctor Limits
+open CategoryTheory MonoidalCategory Functor.LaxMonoidal TensorFunctor Limits
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
 
@@ -40,30 +40,46 @@ local instance adjointTensorComm : IsCommMonObj B.toMon.X := B.comm
 local instance adjointTensorImageComm : IsCommMonObj (R.mapMon.obj B.toMon).X := (R.mapCommMon.obj B).comm
 
 local notation "A" => Mon.X (R.mapMon.obj B.toMon)
-local notation "S" => rightModuleMonad (A)
 local notation "T" => rightModuleMonad B.toMon.X
 local notation "H" => laxImage R B.toMon
-local notation "U" => Monad.forget (S)
+
+/-- The extra left action on a braided right module is precisely the
+left action obtained by base change. -/
+private def imageBimoduleIso (N : RightModules B.X) :
+    braidedBimodule (R.mapMon.obj B.toMon) ((H).obj N) ≅
+      Bimodule.mapObj R (braidedBimodule B.toMon N) :=
+  Bimod.isoOfIso (Iso.refl _) (by
+    change ((H).obj N).action.braidedLeftAction ≫ 𝟙 _ =
+      _ ◁ 𝟙 _ ≫ μ R B.X N.A ≫ R.map N.action.braidedLeftAction
+    rw [Category.comp_id, whiskerLeft_id, Category.id_comp, laxImage_leftAction])
+    (by simp; rfl)
+
+/-- It suffices to check the general bimodule comparison. -/
+theorem laxImageTensorator_isIso_of_bimodule (M N : RightModules B.X)
+    (h : IsIso (tensorByBimodule.imageHom R (braidedBimodule B.toMon N) M)) :
+    IsIso (μ (H) M N) := by
+  let i := imageBimoduleIso (R := R) B N
+  let e := (ModuleFunctor.forget.mapIso
+    ((tensorByBimodule.representation _ _).mapIso i)).app ((H).obj M)
+  let t := tensorByBimodule.imageHom R (braidedBimodule B.toMon N) M
+  have eq : μ (H) M N = e.hom ≫ t := by
+    apply Monad.Algebra.Hom.ext
+    apply (cancel_epi (tensorQuotient ((H).obj M) ((H).obj N))).mp
+    change tensorQuotient _ _ ≫ (laxImageTensorator R B M N).f =
+      tensorByBimodule.π _ ((H).obj M) ≫ (tensorByBimodule.mapApp i.hom ((H).obj M)).f ≫ t.f
+    rw [quotient_laxImageTensorator]
+    erw [tensorByBimodule.π_mapApp_assoc, tensorByBimodule.π_imageHom R (braidedBimodule B.toMon N) M]
+    change _ = _ ◁ 𝟙 _ ≫ _
+    rw [whiskerLeft_id, Category.id_comp]
+    rfl
+  rw [eq]
+  let : IsIso t := h
+  infer_instance
 
 include a in
 theorem laxImageTensorator_free_isIso (X : C) (N : RightModules B.toMon.X) :
-    IsIso (μ (H) ((T).free.obj (F.obj X)) N) := by
-  let := freeComparison_isIso a B.toMon X
-  let g := asIso (freeComparison (H) (S).adj (a.comp (T).adj) X)
-  refine isIso_of_tensor_generators (U) _ g ((S).adj.unit.app X) ?_ ?_
-  · have p := ((U).mapIso (freeTensorIso (A) X ((H).obj N))).isIso_hom
-    change IsIso (freeTensorIso (A) X ((H).obj N)).hom.f at p
-    rw [freeTensorIso_hom] at p
-    rw [forget_tensorator, Monad.adj_unit]
-    exact p
-  · dsimp only [g, asIso_hom]
-    erw [freeComparison_unit, Adjunction.comp_unit_app, Monad.adj_unit, forget_tensorator]
-    erw [quotient_laxImageTensorator R B, comp_whiskerRight, Category.assoc,
-      μ_natural_left_assoc, ← R.map_comp, ← Category.assoc, ← MonoidalEM.left_eq]
-    have e := ((T).forget.mapIso (freeTensorIso B.toMon.X (F.obj X) N)).isIso_hom
-    change IsIso (freeTensorIso B.toMon.X (F.obj X) N).hom.f at e
-    rw [freeTensorIso_hom] at e
-    infer_instance
+    IsIso (μ (H) ((T).free.obj (F.obj X)) N) :=
+  laxImageTensorator_isIso_of_bimodule B _ _ (tensorByBimodule.imageHom_free_isIso a (braidedBimodule B.toMon N) X)
 
 /-- The canonical tensor constraints on the right-adjoint images of
 modules are invertible if image objects generate up to retracts. -/
@@ -90,15 +106,8 @@ if the right adjoint preserves and reflects coequalizers. -/
     [PreservesColimitsOfShape WalkingParallelPair R]
     [ReflectsColimitsOfShape WalkingParallelPair R] : (H).Monoidal := by
   letI : IsIso (ε (H)) := (imageUnitIso R B).isIso_hom
-  letI := preservesColimitsOfShape_laxImage (R := R) B.toMon WalkingParallelPair
-  let : PreservesColimitsOfShape WalkingParallelPair ((T) : D ⥤ D) :=
-    inferInstanceAs (PreservesColimitsOfShape WalkingParallelPair (tensorRight B.toMon.X))
-  let : ReflectsColimitsOfShape WalkingParallelPair ((T).forget ⋙ R) := inferInstance
-  letI (M N : RightModules B.toMon.X) : IsIso (μ (H) M N) := by
-    let := tensorRight_preservesCoequalizers N
-    let := tensorRight_preservesCoequalizers ((H).obj N)
-    exact MonadAlgebras.isIso_app_of_free (a.comp (T).adj) (tensoratorRight (H) N)
-      (fun X => laxImageTensorator_free_isIso a B X N) M
+  let (M N : RightModules B.toMon.X) : IsIso (μ (H) M N) :=
+    laxImageTensorator_isIso_of_bimodule B M N (tensorByBimodule.imageHom_isIso a (braidedBimodule B.toMon N) M)
   exact Functor.Monoidal.ofLaxMonoidal _
 
 end CatLib.RightModules

@@ -46,7 +46,7 @@ followed by the image of `e` and of the mate of its inverse. -/
 noncomputable def unitRetraction (u : ι) (e : X u ≅ 𝟙_ B) : coendObj E X X' ⟶ 𝟙_ P :=
   prj E X X' u ≫ emap E (rightMate (𝟙_ B) (𝟙_ B) (X u) (X' u) e.inv) e.hom ≫ η E
 
-variable (hE : IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
+variable (hE : LinearTensorProduct.IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
 
 omit [MonoidalPreadditive P] [Fintype ι] in
 include hE in

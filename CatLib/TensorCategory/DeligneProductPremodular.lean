@@ -121,7 +121,7 @@ theorem whiskerLeft_smul_id_map [T.Monoidal] (hT : IsDeligneProduct k T) (A A' :
     (r : k) :
     T.obj (A, B) ◁ (r • 𝟙 (T.obj (A', B'))) = r • 𝟙 (T.obj (A, B) ⊗ T.obj (A', B')) := by
   have h1 : r • 𝟙 (T.obj (A', B')) = T.map (Prod.mkHom (r • 𝟙 A') (𝟙 B')) := by
-    have := hT.map_smul_id_smul_id r 1 A' B'
+    have := hT.isBilinear.map_smul_id_smul_id r 1 A' B'
     rw [one_smul, mul_one] at this
     exact this.symm
   have h2 : T.obj (A, B) ◁ T.map (Prod.mkHom (r • 𝟙 A') (𝟙 B')) =
@@ -134,7 +134,7 @@ theorem whiskerLeft_smul_id_map [T.Monoidal] (hT : IsDeligneProduct k T) (A A' :
     rw [MonoidalLinear.whiskerLeft_smul, whiskerLeft_id, whiskerLeft_id]
   have h4 : T.map (Prod.mkHom (r • 𝟙 (A ⊗ A')) (𝟙 (B ⊗ B'))) =
       r • 𝟙 (T.obj ((A, B) ⊗ (A', B'))) := by
-    have := hT.map_smul_id_smul_id r 1 (A ⊗ A') (B ⊗ B')
+    have := hT.isBilinear.map_smul_id_smul_id r 1 (A ⊗ A') (B ⊗ B')
     rw [one_smul, mul_one] at this
     exact this
   rw [h1, h2, h3, h4, Linear.smul_comp, Linear.comp_smul, Category.id_comp,
@@ -146,7 +146,7 @@ theorem smul_id_map_whiskerRight [T.Monoidal] (hT : IsDeligneProduct k T) (A A' 
     (r : k) :
     (r • 𝟙 (T.obj (A, B))) ▷ T.obj (A', B') = r • 𝟙 (T.obj (A, B) ⊗ T.obj (A', B')) := by
   have h1 : r • 𝟙 (T.obj (A, B)) = T.map (Prod.mkHom (r • 𝟙 A) (𝟙 B)) := by
-    have := hT.map_smul_id_smul_id r 1 A B
+    have := hT.isBilinear.map_smul_id_smul_id r 1 A B
     rw [one_smul, mul_one] at this
     exact this.symm
   have h2 : T.map (Prod.mkHom (r • 𝟙 A) (𝟙 B)) ▷ T.obj (A', B') =
@@ -159,7 +159,7 @@ theorem smul_id_map_whiskerRight [T.Monoidal] (hT : IsDeligneProduct k T) (A A' 
     rw [MonoidalLinear.smul_whiskerRight, id_whiskerRight, id_whiskerRight]
   have h4 : T.map (Prod.mkHom (r • 𝟙 (A ⊗ A')) (𝟙 (B ⊗ B'))) =
       r • 𝟙 (T.obj ((A, B) ⊗ (A', B'))) := by
-    have := hT.map_smul_id_smul_id r 1 (A ⊗ A') (B ⊗ B')
+    have := hT.isBilinear.map_smul_id_smul_id r 1 (A ⊗ A') (B ⊗ B')
     rw [one_smul, mul_one] at this
     exact this
   rw [h1, h2, h3, h4, Linear.smul_comp, Linear.comp_smul, Category.id_comp,

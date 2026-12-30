@@ -85,7 +85,7 @@ variable {k : Type w} [Semiring k]
   {E : B × B ⥤ P} [E.Monoidal]
   {ι : Type w'} [Fintype ι] {X : ι → B} (X' : ι → B) [∀ i, ExactPairing (X i) (X' i)]
   [HasBiproduct (summand E X X')]
-  (hE : IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
+  (hE : LinearTensorProduct.IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
   (hβ : ∀ a a' b b' : B, μ E (a, b) (a', b') ≫ emap E (β_ a' a).inv (β_ b b').hom =
     (β_ (E.obj (a, b)) (E.obj (a', b'))).hom ≫ μ E (a', b') (a, b))
 

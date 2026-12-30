@@ -31,7 +31,7 @@ variable {K L C D : Type*} [Field K] [IsAlgClosed K] [Field L] [Algebra K L]
     [Category.{v} C] [Preadditive C] [Linear K C] [h : Linear.IsFiniteSemisimple K C]
     [Category.{v} D] [Preadditive D] [Linear K D] [HasFiniteBiproducts D]
 
-attribute [local instance] matCompletionLinear ScalarExtension.linear
+attribute [local instance] ScalarExtension.linear
 local notation "I" => of K L C
 local notation "J" => of K L D
 

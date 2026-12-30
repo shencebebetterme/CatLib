@@ -30,7 +30,7 @@ theorem inverse_tensor (X Y : C) :
   simp only [Iso.trans_inv,whiskerLeftIso_inv,whiskerRightIso_inv,Iso.symm_inv,Category.assoc]
 
 def dual : HalfBraiding V where
-  β X := adjointIso (c.β X).symm
+  β X := DaggerCategory.daggerIso (c.β X).symm
   monoidal X Y := by
     change dagger (c.β (X ⊗ Y)).inv = _
     rw [inverse_tensor]
@@ -44,7 +44,7 @@ def dual : HalfBraiding V where
       apply (cancel_epi (c.β Y).hom).mp
       rw [Iso.hom_inv_id_assoc,← Category.assoc,← c.naturality,Category.assoc,
         Iso.hom_inv_id,comp_id]
-    simpa [adjointIso] using congrArg dagger t
+    simpa [DaggerCategory.daggerIso] using congrArg dagger t
 
 theorem agree [Simple V] {Z : C} {f g : V ⟶ Z} {a b d : ℝ}
     (p : a ≤ d) (q : b ≤ d) (F : f ≫ dagger f = (a : ℂ) • 𝟙 _)

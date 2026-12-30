@@ -6,9 +6,9 @@ Created: 2026-12-30 01:04:16 +08:00
 module
 
 public import CatLib.TensorCategory.Ribbon.Deligne
+public import CatLib.TensorCategory.Deligne.BraidedPairs
 public import CatLib.FusionCategory.Deligne.Goursat
 public import CatLib.Modular.PositiveTwist
-import CatLib.TensorCategory.MatCompletion
 
 /-! # Ribbon calculations on the matrix Deligne product
 
@@ -30,23 +30,7 @@ attribute [local instance] Abelian.hasFiniteBiproducts fusionProductCategory pro
 variable (k : Type u) [Field k] [IsAlgClosed k] (A B : Type (u+1))
     [Category.{u} A] [Category.{u} B]
 
-omit [IsAlgClosed k] in
-theorem isDeligneProduct_purePairs [FusionCategory k A] [FusionCategory k B] :
-    TensorCategory.IsDeligneProduct k (purePairs k A B) where
-  hasFiniteBiproducts := inferInstance
-  exists_homEquiv X X' Y Y' :=
-    ⟨TensorCategory.embeddingHomLinearEquiv k (LinearTensorProduct k A B) ⟨X,Y⟩ ⟨X',Y'⟩,
-      fun _ _ => rfl⟩
-  exists_biproduct M := by
-    obtain ⟨n,a,b,hb,hM⟩ := TensorCategory.exists_bicone_embedding M
-    exact ⟨n,fun i => (a i).left,fun i => (a i).right,b,hb,hM⟩
-
 variable [FusionCategory k A] [FusionCategory k B] [BraidedCategory A] [BraidedCategory B]
-
-omit [IsAlgClosed k] in
-theorem isProdBraided_purePairs :
-    TensorCategory.IsProdBraided (purePairs k A B) :=
-  fun X X' Y Y' => Functor.LaxBraided.braided (F := purePairs k A B) (X,Y) (X',Y')
 
 variable {A B} (r : RibbonStructure A) (s : RibbonStructure B)
 
@@ -67,6 +51,6 @@ theorem productRibbon_twist (i : SimpleClass A) (j : SimpleClass B) :
   apply twistScalar_of_iso _ _ (pairRep k A B (i,j))
   change (productRibbon k r s).θ.hom.app ((purePairs k A B).obj (i.rep,j.rep)) = _
   rw [productRibbon_pair,← twistScalar_smul_id k r,← twistScalar_smul_id k s]
-  exact (isDeligneProduct_purePairs k A B).map_smul_id_smul_id _ _ _ _
+  exact (isDeligneProduct_purePairs k A B).isBilinear.map_smul_id_smul_id _ _ _ _
 
 end CatLib.DeligneTensorProduct

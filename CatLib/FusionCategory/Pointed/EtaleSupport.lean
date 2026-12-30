@@ -5,6 +5,7 @@ Created: 2026-12-30 00:24:43 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Linear.SimpleAdjunction
 public import CatLib.FusionCategory.InvertibleSummand
 public import CatLib.FusionCategory.CondensableOrder
 public import CatLib.FusionCategory.Pointed.Braided.IntrinsicForm
@@ -58,25 +59,14 @@ theorem mem_invertibleSupport (x : (Skeleton C)ˣ) :
   let T := rightModuleMonad A
   let N := 𝟙_ (RightModules A)
   let : Simple N := FusionCategory.simpleUnit k
-  let e := FusionCenter.adjointHomLinearEquiv k T.adj (rep x) N
-  rw [ha.mem_invertibleSupport_iff_free]
-  constructor
-  · rintro ⟨f⟩
-    refine ⟨e.symm f.hom, e.symm.map_ne_zero_iff.mpr ?_⟩
-    intro hz
-    exact id_nonzero N (by rw [← f.inv_hom_id, hz, Limits.comp_zero])
-  · rintro ⟨j,hj⟩
-    let : IsIso (e j) := ha.isIso_free_invertible_summand (invertible x) hj
-    exact ⟨asIso (e j)⟩
+  let := ((invertible x).map T.free).simple
+  rw [ha.mem_invertibleSupport_iff_free, ← nontrivial_iff_exists_ne]
+  exact (nontrivial_hom_rightAdjoint_iff (X := rep x) (Y := N) T.adj).symm
 
 theorem mem_invertibleSupport_of_iso {x : (Skeleton C)ˣ} {X : C} (e : X ≅ rep x) :
     x ∈ ha.invertibleSupport ↔ ∃ j : X ⟶ A, j ≠ 0 := by
-  rw [ha.mem_invertibleSupport]
-  constructor
-  · rintro ⟨j,hj⟩
-    exact ⟨e.hom ≫ j, fun z => hj ((cancel_epi e.hom).mp (z.trans Limits.comp_zero.symm))⟩
-  · rintro ⟨j,hj⟩
-    exact ⟨e.inv ≫ j, fun z => hj ((cancel_epi e.inv).mp (z.trans Limits.comp_zero.symm))⟩
+  rw [ha.mem_invertibleSupport, ← nontrivial_iff_exists_ne, ← nontrivial_iff_exists_ne]
+  exact (e.homCongr (Iso.refl A)).nontrivial_congr.symm
 
 theorem finrank_invertibleSupport (x : (Skeleton C)ˣ) :
     Module.finrank k (rep x ⟶ A) = if x ∈ ha.invertibleSupport then 1 else 0 := by
@@ -106,6 +96,7 @@ variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
     [FusionCategory k C] [BraidedCategory C] {A : C} [MonObj A]
     (ha : IsConnectedEtaleAlgebraObject k A)
 
+omit [IsAlgClosed k] in
 theorem invertibleSupport_isIsotropic :
     letI := finiteUnits k C
     (fusionForm k C).IsIsotropic ha.invertibleSupport := by

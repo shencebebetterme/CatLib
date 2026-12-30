@@ -6,6 +6,7 @@ Created: 2026-12-11 11:54:37 +08:00
 module
 
 public import CatLib.FusionCategory.Deformation.AssociatorReconstruction
+public import CatLib.FusionCategory.Grothendieck.MarkedCoefficients
 public import Mathlib.CategoryTheory.Monoidal.Rigid.OfEquivalence
 
 /-! # Associator schemes of finite based rings
@@ -67,39 +68,7 @@ variable {I : Type} [Fintype I] [DecidableEq I] {A : Type*} [Ring A] {B : BasedR
     {k : Type} [Field k] {C : Type*} [Category.{0} C] [FusionCategory k C]
     (Q : Categorification B k C)
 
-omit [Fintype I] [DecidableEq I] in
-/-- The labelled tensor unit is the basis vector representing `1`. -/
-theorem basis_unitClass : B.basis (Q.indices.symm (fusionUnitClass k)) = 1 := by
-  apply Q.ringEquiv.injective
-  rw [Q.on_basis,Equiv.apply_symm_apply,GrothendieckRing.of_iso (fusionUnitClassRepIso k),
-    GrothendieckRing.of_unit,map_one]
-
 variable [IsAlgClosed k]
-
-omit [DecidableEq I] in
-/-- The based-ring equivalence identifies the integral coefficient of `c`
-in `a b` with the dimension of `Hom(c, a ⊗ b)` in the given category. -/
-theorem coeff_eq_multiplicity (a b c : I) :
-    B.coeff a b c =
-      (fusionMultiplicity k (Q.indices a).rep (Q.indices b).rep (Q.indices c).rep : ℤ) := by
-  classical
-  let := Fintype.ofEquiv I Q.indices
-  let f := Q.ringEquiv.trans (grothendieckFusionEquiv k)
-  have hf (i : I) : f (B.basis i) = fusionClassBasis k (Q.indices i) := by
-    simp [f,Q.on_basis,grothendieckFusionEquiv_of,fusionObjectClass_rep]
-  have he : B.basis.coord c = ((fusionClassBasis k).coord (Q.indices c)).comp
-      f.toAddEquiv.toIntLinearEquiv.toLinearMap := by
-    apply B.basis.ext
-    intro i
-    change B.basis.repr (B.basis i) c =
-      (fusionClassBasis k).repr (f (B.basis i)) (Q.indices c)
-    rw [hf]
-    simp [Finsupp.single_apply]
-  have eq := DFunLike.congr_fun he (B.basis a * B.basis b)
-  change B.coeff a b c = (fusionClassBasis k).repr (f (B.basis a * B.basis b)) (Q.indices c) at eq
-  rw [map_mul,hf,hf,fusionClassBasis_mul_coeff] at eq
-  exact eq
-
 
 /-- The canonical rules for the fixed based ring. The proof that the unit
 is a basis vector comes from `Q`. Proof irrelevance makes the result

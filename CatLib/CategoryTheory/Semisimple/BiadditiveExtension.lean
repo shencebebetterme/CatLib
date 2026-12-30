@@ -4,7 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 public import CatLib.CategoryTheory.Semisimple.Completeness
-public import Mathlib.CategoryTheory.Products.Basic
+public import CatLib.CategoryTheory.Semisimple.Biadditive
 
 @[expose] public section
 /-! # Natural transformations between biadditive functors on decomposed objects -/
@@ -19,33 +19,9 @@ variable {C₁ : Type u₁} [Category.{v₁} C₁] [Preadditive C₁]
   {C₂ : Type u₂} [Category.{v₂} C₂] [Preadditive C₂]
   {E : Type u₃} [Category.{v₃} E] [Preadditive E]
 
-/-- A functor of two variables is biadditive when it is additive on morphisms in each variable
-separately. -/
-structure IsBiadditive (P : C₁ × C₂ ⥤ E) : Prop where
-  /-- Additivity in the first variable. -/
-  map_add_left {Z₁ Z₁' : C₁} {Z₂ Z₂' : C₂} (f f' : Z₁ ⟶ Z₁') (g : Z₂ ⟶ Z₂') :
-    P.map ((f + f') ×ₘ g) = P.map (f ×ₘ g) + P.map (f' ×ₘ g)
-  /-- Additivity in the second variable. -/
-  map_add_right {Z₁ Z₁' : C₁} {Z₂ Z₂' : C₂} (f : Z₁ ⟶ Z₁') (g g' : Z₂ ⟶ Z₂') :
-    P.map (f ×ₘ (g + g')) = P.map (f ×ₘ g) + P.map (f ×ₘ g')
-
 namespace IsBiadditive
 
 variable {P : C₁ × C₂ ⥤ E}
-
-/-- A biadditive functor sends sums in the two variables to the double sum. -/
-theorem map_sum_sum (hP : IsBiadditive P) {Z₁ Z₁' : C₁} {Z₂ Z₂' : C₂} {α β : Type*}
-    (s : Finset α) (s' : Finset β) (f : α → (Z₁ ⟶ Z₁')) (g : β → (Z₂ ⟶ Z₂')) :
-    P.map ((∑ a ∈ s, f a) ×ₘ (∑ b ∈ s', g b)) = ∑ a ∈ s, ∑ b ∈ s', P.map (f a ×ₘ g b) := by
-  have h1 : ∀ g' : Z₂ ⟶ Z₂', P.map ((∑ a ∈ s, f a) ×ₘ g') = ∑ a ∈ s, P.map (f a ×ₘ g') :=
-    fun g' => map_sum (AddMonoidHom.mk' (fun f' : Z₁ ⟶ Z₁' => P.map (f' ×ₘ g'))
-      fun f' f'' => hP.map_add_left f' f'' g') f s
-  have h2 : ∀ f' : Z₁ ⟶ Z₁', P.map (f' ×ₘ (∑ b ∈ s', g b)) = ∑ b ∈ s', P.map (f' ×ₘ g b) :=
-    fun f' => map_sum (AddMonoidHom.mk' (fun g' : Z₂ ⟶ Z₂' => P.map (f' ×ₘ g'))
-      fun g' g'' => hP.map_add_right f' g' g'') g s'
-  rw [h1]
-  exact Finset.sum_congr rfl fun a _ => h2 (f a)
-
 variable {I₁ : Type w₁} {I₂ : Type w₂} {X₁ : I₁ → C₁} {X₂ : I₂ → C₂}
 
 /-- The identity of the value of a biadditive functor at a pair of decomposed objects is the

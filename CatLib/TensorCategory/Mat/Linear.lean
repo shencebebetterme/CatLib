@@ -29,12 +29,10 @@ theorem comp_scale {M N P : Mat_ C} (f : M ⟶ N) (r : R) (g : N ⟶ P) :
   rw [comp_apply, Finset.smul_sum]
   exact Finset.sum_congr rfl fun j _ => Linear.comp_smul _ _ _ (f i j) r (g j k)
 
-/-- The linear structure given entry by entry; use it as a local instance. -/
-@[instance_reducible] def linear : Linear R (Mat_ C) where
+/-- The linear structure given entry by entry. -/
+instance linear : Linear R (Mat_ C) where
   homModule M N := inferInstanceAs (Module R (∀ (i : M.ι) (j : N.ι), M.X i ⟶ N.X j))
   smul_comp _ _ _ := scale_comp
   comp_smul _ _ _ := comp_scale
-
-attribute [local instance] linear
 
 end CategoryTheory.Mat_

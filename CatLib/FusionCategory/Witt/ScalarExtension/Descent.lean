@@ -6,6 +6,7 @@ Created: 2026-12-27 15:42:48 +08:00
 module
 
 public import CatLib.FusionCategory.SuperWitt.EmbeddingTransfer
+public import CatLib.FusionCategory.Dimension.TensorFunctor
 
 /-!
 # Descent of Witt classes to a small field of definition
@@ -33,19 +34,11 @@ variable {K : Type} {L : Type*} [Field K] [Field L] [IsAlgClosed K] [IsAlgClosed
 
 namespace BraidedBaseChange
 
-omit [CharZero L] in
-theorem dimension {B : Type 1} [Category.{0} B] [BraidedFusionCategory K B]
-    {C : Type*} [Category* C] [BraidedFusionCategory L C]
+theorem dimension {K L : Type*} [Field K] [Field L] {B C : Type*}
+    [Category* B] [BraidedFusionCategory K B] [Category* C] [BraidedFusionCategory L C]
     (a : BraidedBaseChange K L B C) (V : B) :
-    fusionFPDim L (a.F.obj V) = fusionFPDim K V := by
-  let := SimpleClass.fintype K B
-  let := SimpleClass.fintype L C
-  rw [fusionFPDim_sum_simples,fusionFPDim_sum_simples K,← a.common.labels.sum_comp]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [← a.common.fpDim]
-  have e := (Linear.homCongr L (a.repIso i) (Iso.refl (a.F.obj V))).finrank_eq
-  exact congrArg (fun n : ℕ => (n:ℝ) * fusionFPDim K i.rep)
-    (e.trans (a.finrank _ V).symm)
+    fusionFPDim L (a.F.obj V) = fusionFPDim K V :=
+  fusionFPDim_monoidal_between K L a.F V
 
 variable {X : Witt.Model K} {Y : Witt.Model L} (a : BraidedBaseChange K L X.C Y.C)
 

@@ -85,7 +85,7 @@ noncomputable def copairingTerm (h : CenterInduction.IsSplitSemisimple k X) (Z Z
     [ExactPairing Z Z'] [ExactPairing Z' Z] : 𝟙_ P ⟶ coendObj E X X' ⊗ coendObj E X X' :=
   ε E ≫ kl₂ E X' h Z Z' Z' Z (η_ Z' Z) (η_ Z Z')
 
-variable (hE : IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
+variable (hE : LinearTensorProduct.IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
 
 include hE in
 /-- A canonical morphism multiplied on the left of the first factor of `copairingTerm`. -/

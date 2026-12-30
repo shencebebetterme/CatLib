@@ -8,7 +8,7 @@ module
 public import CatLib.TensorCategory.Semisimple.GrothendieckRing
 public import CatLib.FusionCategory.Grothendieck.GrothendieckEquiv
 public import CatLib.FusionCategory.ModuleSupport
-public import CatLib.TensorCategory.Semisimple.MarkedGrothendieckRing
+public import CatLib.FusionCategory.Grothendieck.MarkedCoefficients
 public import CatLib.FusionRing.Dimension.PositiveModulePerron
 public import CatLib.FusionRing.PositiveBasisModules
 public import CatLib.FusionRing.BasisEmbedding
@@ -184,12 +184,6 @@ namespace Categorification
 
 variable {ι A : Type*} [Ring A] {B : BasedRingData ι A}
 variable (Q : Categorification B k C)
-
-omit [Fintype (SimpleClass C)] in
-/-- A categorification identifies the specified duality with right duality in `C`. -/
-theorem indices_dual (i : ι) : Q.indices (B.dual i) = fusionDualClass k (Q.indices i) := by
-  let := AdmitsMultitensor.ofExisting k C
-  exact (Q.indices_dualClass k i).trans (SimpleClass.dual_eq_fusionDualClass k _)
 
 /-- The action of a prescribed based ring `A ≃ K₀(C)` on the free abelian
 group with basis `Irr(M)`. This structure is local to the choice of action. -/

@@ -15,7 +15,7 @@ noncomputable section
 
 namespace ModularRealizationTest
 
-example : JointRealizable (0 : Fin 1) !![1] ![1] := by
+example : JointRealizable (k := ℂ) (0 : Fin 1) !![1] ![1] := by
   exact (jointRealizable_rankOne_iff (by decide)).mpr ⟨rfl,rfl⟩
 
 private def signed : Matrix (Fin 2) (Fin 2) ℂ := !![1,-1;-1,-1]

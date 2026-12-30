@@ -47,26 +47,12 @@ any standard model of a chosen Deligne product. -/
 theorem matrix_equivalence :
     ∃ e : FusionProduct k A B ≌ P, e.functor.Linear k ∧ Nonempty e.functor.Monoidal := by
   let F := a.functor.prod b.functor ⋙ T ⋙ p.functor
-  let (Y : B) : (Prod.sectL A Y ⋙ F).Additive := by
-    refine ⟨fun {X X'} {f g} => ?_⟩
-    obtain ⟨e,h⟩ := hT.exists_homEquiv (a.functor.obj X) (a.functor.obj X') (b.functor.obj Y) (b.functor.obj Y)
-    simp only [F,Functor.comp_map, Prod.sectL_map, Functor.prod_map, Functor.map_add]
-    rw [map_add_left_of_tmul e.toLinearMap h, Functor.map_add]
-  let (Y : B) : (Prod.sectL A Y ⋙ F).Linear k := by
-    refine ⟨fun {X X'} f r => ?_⟩
-    obtain ⟨e,h⟩ := hT.exists_homEquiv (a.functor.obj X) (a.functor.obj X') (b.functor.obj Y) (b.functor.obj Y)
-    simp only [F,Functor.comp_map, Prod.sectL_map, Functor.prod_map, Functor.map_smul]
-    rw [map_smul_left_of_tmul e.toLinearMap h, Functor.map_smul]
-  let (X : A) : (Prod.sectR X B ⋙ F).Additive := by
-    refine ⟨fun {Y Y'} {f g} => ?_⟩
-    obtain ⟨e,h⟩ := hT.exists_homEquiv (a.functor.obj X) (a.functor.obj X) (b.functor.obj Y) (b.functor.obj Y')
-    simp only [F,Functor.comp_map, Prod.sectR_map, Functor.prod_map, Functor.map_add]
-    rw [map_add_right_of_tmul e.toLinearMap h, Functor.map_add]
-  let (X : A) : (Prod.sectR X B ⋙ F).Linear k := by
-    refine ⟨fun {Y Y'} f r => ?_⟩
-    obtain ⟨e,h⟩ := hT.exists_homEquiv (a.functor.obj X) (a.functor.obj X) (b.functor.obj Y) (b.functor.obj Y')
-    simp only [F,Functor.comp_map, Prod.sectR_map, Functor.prod_map, Functor.map_smul]
-    rw [map_smul_right_of_tmul e.toLinearMap h, Functor.map_smul]
+  have hF : LinearTensorProduct.IsBilinear F k :=
+    (hT.isBilinear.postcomp p.functor).precomp a.functor b.functor
+  have := hF.additive_left
+  have := hF.additive_right
+  have := hF.linear_left
+  have := hF.linear_right
   obtain ⟨G,_,_,_,i,_⟩ := exists_monoidal_of_pairs k F
   let := AdmitsFusion.ofExisting k C
   let := AdmitsFusion.ofExisting k D

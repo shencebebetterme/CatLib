@@ -250,20 +250,15 @@ theorem IsDeligneProduct.linear_fstFunctor (hT : IsDeligneProduct k T) :
 omit [MonoidalCategory M'] in
 /-- The second variable of a functor exhibiting a Deligne product is additive. -/
 theorem IsDeligneProduct.additive_sndFunctor (hT : IsDeligneProduct k T) :
-    (sndFunctor T).Additive := by
-  refine ⟨fun {y y'} {g g'} => ?_⟩
-  obtain ⟨e, he⟩ := hT.exists_homEquiv (𝟙_ M) (𝟙_ M) y y'
-  exact map_add_right_of_tmul e.toLinearMap he _ _ _
+    (sndFunctor T).Additive :=
+  hT.isBilinear.additive_right (𝟙_ M)
 
 omit [MonoidalCategory M'] in
 /-- The second variable of a functor exhibiting a Deligne product is linear. -/
 theorem IsDeligneProduct.linear_sndFunctor (hT : IsDeligneProduct k T) :
     haveI := hT.additive_sndFunctor
-    (sndFunctor T).Linear k := by
-  have := hT.additive_sndFunctor
-  refine ⟨fun {y y'} g a => ?_⟩
-  obtain ⟨e, he⟩ := hT.exists_homEquiv (𝟙_ M) (𝟙_ M) y y'
-  exact map_smul_right_of_tmul e.toLinearMap he _ _ _
+    (sndFunctor T).Linear k :=
+  hT.isBilinear.linear_right (𝟙_ M)
 
 end Linear
 

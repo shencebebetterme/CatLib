@@ -59,6 +59,10 @@ instance [F.Full] : (toRev F).Full :=
 instance [Preadditive B] [Preadditive N] [F.Additive] : (toRev F).Additive :=
   inferInstanceAs F.Additive
 
+instance (k : Type*) [Semiring k] [Preadditive B] [Preadditive N]
+    [Linear k B] [Linear k N] [F.Linear k] : (toRev F).Linear k :=
+  inferInstanceAs (F.Linear k)
+
 variable [MonoidalCategory B] [MonoidalCategory N]
 
 instance [F.Monoidal] : (toRev F).Monoidal :=
@@ -148,31 +152,8 @@ variable {k : Type*} [Field k] {B : Type u₁} [Category.{v₁} B] [Preadditive 
 /-- The functor `(a, b) ↦ T (ι a, ι' b)` is linear in each variable when `ι` and `ι'` are
 linear and `T` exhibits a Deligne product. -/
 theorem isBilinear_pairFunctor (hT : IsDeligneProduct k T) :
-    IsBilinear (pairFunctor ι ι' T) k where
-  map_add_left {A' B' Z W} a a' b := by
-    obtain ⟨e, he⟩ := hT.exists_homEquiv ((RevBraided.toRev ι).obj A')
-      ((RevBraided.toRev ι).obj B') (ι'.obj Z) (ι'.obj W)
-    change T.map (Prod.mkHom (ι.map (a + a')) (ι'.map b)) = _
-    rw [ι.map_add]
-    exact map_add_left_of_tmul e.toLinearMap he _ _ _
-  map_add_right {A' B' Z W} a b b' := by
-    obtain ⟨e, he⟩ := hT.exists_homEquiv ((RevBraided.toRev ι).obj A')
-      ((RevBraided.toRev ι).obj B') (ι'.obj Z) (ι'.obj W)
-    change T.map (Prod.mkHom (ι.map a) (ι'.map (b + b'))) = _
-    rw [ι'.map_add]
-    exact map_add_right_of_tmul e.toLinearMap he _ _ _
-  map_smul_left {A' B' Z W} c a b := by
-    obtain ⟨e, he⟩ := hT.exists_homEquiv ((RevBraided.toRev ι).obj A')
-      ((RevBraided.toRev ι).obj B') (ι'.obj Z) (ι'.obj W)
-    change T.map (Prod.mkHom (ι.map (c • a)) (ι'.map b)) = _
-    rw [ι.map_smul]
-    exact map_smul_left_of_tmul e.toLinearMap he _ _ _
-  map_smul_right {A' B' Z W} c a b := by
-    obtain ⟨e, he⟩ := hT.exists_homEquiv ((RevBraided.toRev ι).obj A')
-      ((RevBraided.toRev ι).obj B') (ι'.obj Z) (ι'.obj W)
-    change T.map (Prod.mkHom (ι.map a) (ι'.map (c • b))) = _
-    rw [ι'.map_smul]
-    exact map_smul_right_of_tmul e.toLinearMap he _ _ _
+    LinearTensorProduct.IsBilinear (pairFunctor ι ι' T) k :=
+  hT.isBilinear.precomp (RevBraided.toRev ι) ι'
 
 end Linear
 

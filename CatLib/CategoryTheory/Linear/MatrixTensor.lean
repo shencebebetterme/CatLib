@@ -5,7 +5,13 @@ Created: 2026-12-09 19:32:54 +08:00
 -/
 module
 
+/-
+Copyright 2026 Anthropic PBC. Apache-2.0.
+Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
+-/
+
 public import CatLib.CategoryTheory.Linear.AdditiveEnvelope
+public import CatLib.CategoryTheory.Linear.MatrixReindex
 public import Mathlib.CategoryTheory.Monoidal.Linear
 public import CatLib.CategoryTheory.Monoidal.Duality.BiproductDuality
 
@@ -25,69 +31,6 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
 variable {C : Type*} [Category* C] [Preadditive C]
 
-/-- A matrix supported on the graph of a reindexing, with one specified entry in each row. -/
-def reindexMap {M N : Mat_ C} (e : M.ι ≃ N.ι) (f : ∀ i, M.X i ⟶ N.X (e i)) : M ⟶ N :=
-  fun i j => if h : e i = j then f i ≫ eqToHom (congrArg N.X h) else 0
-
-@[simp] theorem reindexMap_apply {M N : Mat_ C} (e : M.ι ≃ N.ι) (f : ∀ i, M.X i ⟶ N.X (e i)) (i : M.ι) :
-    reindexMap e f i (e i) = f i := by simp [reindexMap]
-
-theorem reindexMap_ne {M N : Mat_ C} (e : M.ι ≃ N.ι) (f : ∀ i, M.X i ⟶ N.X (e i)) {i j} (h : e i ≠ j) :
-    reindexMap e f i j = 0 := dite_eq_right h
-
-@[simp] theorem reindexMap_comp_apply {M N K : Mat_ C} (e : M.ι ≃ N.ι) (f : ∀ i, M.X i ⟶ N.X (e i))
-    (g : N ⟶ K) (i : M.ι) (j : K.ι) : (reindexMap e f ≫ g) i j = f i ≫ g (e i) j := by
-  rw [Mat_.comp_apply, Finset.sum_eq_single (e i), reindexMap_apply]
-  · intro l _ hl
-    rw [reindexMap_ne _ _ hl.symm, zero_comp]
-  · simp
-
-@[simp] theorem comp_reindexMap_apply {M N K : Mat_ C} (f : M ⟶ N) (e : N.ι ≃ K.ι) (g : ∀ i, N.X i ⟶ K.X (e i))
-    (i : M.ι) (j : N.ι) : (f ≫ reindexMap e g) i (e j) = f i j ≫ g j := by
-  rw [Mat_.comp_apply, Finset.sum_eq_single j, reindexMap_apply]
-  · intro l _ hl
-    rw [reindexMap_ne _ _ (fun h => hl (e.injective h)), comp_zero]
-  · simp
-
-theorem reindexMap_comp {M N K : Mat_ C} (e : M.ι ≃ N.ι) (d : N.ι ≃ K.ι)
-    (f : ∀ i, M.X i ⟶ N.X (e i)) (g : ∀ i, N.X i ⟶ K.X (d i)) :
-    reindexMap e f ≫ reindexMap d g = reindexMap (e.trans d) (fun i => f i ≫ g (e i)) := by
-  funext i j
-  rw [reindexMap_comp_apply]
-  by_cases h : d (e i) = j
-  · subst j
-    simp [reindexMap]
-  · simp [reindexMap, h]
-
-theorem id_eq_reindex (M : Mat_ C) : 𝟙 M = reindexMap (Equiv.refl M.ι) (fun _ => 𝟙 _) := by
-  funext i j
-  simp [Mat_.id_apply, reindexMap]
-
-theorem reindexMap_congr {M N : Mat_ C} {e d : M.ι ≃ N.ι} {f : ∀ i, M.X i ⟶ N.X (e i)}
-    {g : ∀ i, M.X i ⟶ N.X (d i)} (h : ∀ i, e i = d i)
-    (w : ∀ i, f i ≫ eqToHom (congrArg N.X (h i)) = g i) : reindexMap e f = reindexMap d g := by
-  obtain rfl : e = d := Equiv.ext h
-  exact congrArg (reindexMap e) (funext (fun i => by simpa using w i))
-
-/-- An isomorphism of families consisting of a reindexing and componentwise isomorphisms. -/
-def reindexIso {M N : Mat_ C} (e : M.ι ≃ N.ι) (f : ∀ i, M.X i ≅ N.X (e i)) : M ≅ N where
-  hom := reindexMap e (fun i => (f i).hom)
-  inv := reindexMap e.symm (fun j => eqToHom (congrArg N.X (e.apply_symm_apply j)).symm ≫ (f (e.symm j)).inv)
-  hom_inv_id := by
-    funext i j
-    rw [reindexMap_comp_apply]
-    by_cases h : i = j
-    · subst j
-      simp [reindexMap]
-    · rw [reindexMap_ne _ _ (by simpa using h), comp_zero, Mat_.id_apply_of_ne _ _ _ h]
-  inv_hom_id := by
-    funext i j
-    rw [reindexMap_comp_apply]
-    by_cases h : i = j
-    · subst j
-      simp [reindexMap, Category.assoc]
-    · rw [reindexMap_ne _ _ (by simpa using h), comp_zero, Mat_.id_apply_of_ne _ _ _ h]
-
 variable [MonoidalCategory C] [MonoidalPreadditive C]
 
 /-- The family of all pairwise tensor products. -/
@@ -97,14 +40,14 @@ def tensorFamily (M N : Mat_ C) : Mat_ C := ⟨M.ι × N.ι, fun ij => M.X ij.1 
 def kronecker {M N P Q : Mat_ C} (f : M ⟶ N) (g : P ⟶ Q) : tensorFamily M P ⟶ tensorFamily N Q :=
   fun i j => f i.1 j.1 ⊗ₘ g i.2 j.2
 
-theorem kronecker_reindex {M N P Q : Mat_ C} (e : M.ι ≃ N.ι) (d : P.ι ≃ Q.ι)
+theorem kronecker_reindex {M N P Q : Mat_ C} (e : M.ι → N.ι) (d : P.ι → Q.ι)
     (f : ∀ i, M.X i ⟶ N.X (e i)) (g : ∀ i, P.X i ⟶ Q.X (d i)) :
     kronecker (reindexMap e f) (reindexMap d g) =
-      reindexMap (M := tensorFamily M P) (N := tensorFamily N Q) (e.prodCongr d) (fun i => f i.1 ⊗ₘ g i.2) := by
+      reindexMap (M := tensorFamily M P) (N := tensorFamily N Q) (Prod.map e d) (fun i => f i.1 ⊗ₘ g i.2) := by
   funext ⟨i,j⟩ ⟨a,b⟩
   change reindexMap e f i a ⊗ₘ reindexMap d g j b = _
   let u (z : (tensorFamily M P).ι) := f z.1 ⊗ₘ g z.2
-  let ed : (tensorFamily M P).ι ≃ (tensorFamily N Q).ι := e.prodCongr d
+  let ed : (tensorFamily M P).ι → (tensorFamily N Q).ι := Prod.map e d
   by_cases h : e i = a
   · subst a
     by_cases h' : d j = b
@@ -152,6 +95,59 @@ theorem leftUnitor_hom (M : Mat_ C) : (λ_ M).hom =
 omit [MonoidalPreadditive C] in
 theorem rightUnitor_hom (M : Mat_ C) : (ρ_ M).hom =
     reindexMap (M := tensorFamily M unitFamily) (N := M) (Equiv.prodPUnit M.ι) (fun i => (ρ_ (M.X i.1)).hom) := rfl
+
+omit [MonoidalPreadditive C] in
+theorem associator_inv (M N P : Mat_ C) : (α_ M N P).inv =
+    reindexMap (M := tensorFamily M (tensorFamily N P)) (N := tensorFamily (tensorFamily M N) P)
+      (Equiv.prodAssoc M.ι N.ι P.ι).symm (fun i => (α_ (M.X i.1) (N.X i.2.1) (P.X i.2.2)).inv) := by
+  change reindexMap _ _ = _
+  congr 1
+  funext i
+  exact Category.id_comp _
+
+omit [MonoidalPreadditive C] in
+theorem whisker_left (M : Mat_ C) {P Q : Mat_ C} (g : P ⟶ Q) :
+    M ◁ g = kronecker (𝟙 M) g := rfl
+
+omit [MonoidalPreadditive C] in
+theorem whisker_right {M N : Mat_ C} (f : M ⟶ N) (P : Mat_ C) :
+    f ▷ P = kronecker f (𝟙 P) := rfl
+
+section
+omit [MonoidalPreadditive C]
+
+theorem associator_hom_apply_self (M N K : Mat_ C) (p : (M.ι × N.ι) × K.ι) :
+    (α_ M N K).hom p (p.1.1, p.1.2, p.2) =
+      (α_ (M.X p.1.1) (N.X p.1.2) (K.X p.2)).hom :=
+  reindexMap_apply (M := tensorFamily (tensorFamily M N) K)
+    (N := tensorFamily M (tensorFamily N K)) (Equiv.prodAssoc M.ι N.ι K.ι)
+    (fun i => (α_ (M.X i.1.1) (N.X i.1.2) (K.X i.2)).hom) p
+
+theorem leftUnitor_hom_apply_self (M : Mat_ C) (p : PUnit × M.ι) :
+    (λ_ M).hom p p.2 = (λ_ (M.X p.2)).hom :=
+  reindexMap_apply (M := tensorFamily unitFamily M) (N := M)
+    (Equiv.punitProd M.ι) (fun i => (λ_ (M.X i.2)).hom) p
+
+theorem rightUnitor_hom_apply_self (M : Mat_ C) (p : M.ι × PUnit) :
+    (ρ_ M).hom p p.1 = (ρ_ (M.X p.1)).hom :=
+  reindexMap_apply (M := tensorFamily M unitFamily) (N := M)
+    (Equiv.prodPUnit M.ι) (fun i => (ρ_ (M.X i.1)).hom) p
+
+theorem id_tensorUnit_apply (a b : PUnit) :
+    (𝟙 (𝟙_ (Mat_ C)) : 𝟙_ (Mat_ C) ⟶ 𝟙_ (Mat_ C)) a b = 𝟙 (𝟙_ C) :=
+  Mat_.id_apply_self (unitFamily : Mat_ C) PUnit.unit
+
+theorem whiskerLeft_apply_self (M : Mat_ C) {N N' : Mat_ C} (g : N ⟶ N')
+    (i : M.ι) (j : N.ι) (j' : N'.ι) : (M ◁ g) (i, j) (i, j') = M.X i ◁ g j j' := by
+  change (𝟙 M) i i ⊗ₘ g j j' = _
+  rw [Mat_.id_apply_self, id_tensorHom]
+
+theorem whiskerRight_apply_self {M M' : Mat_ C} (f : M ⟶ M') (N : Mat_ C) (i : M.ι)
+    (i' : M'.ι) (j : N.ι) : (f ▷ N) (i, j) (i', j) = f i i' ▷ N.X j := by
+  change f i i' ⊗ₘ (𝟙 N) j j = _
+  rw [Mat_.id_apply_self, tensorHom_id]
+
+end
 
 instance : MonoidalCategory (Mat_ C) := MonoidalCategory.ofTensorHom
   (id_tensorHom_id := fun M N => by
@@ -241,15 +237,17 @@ def singletonTensorIso (X Y : C) :
   hom_inv_id := by funext i j; have : i = j := Subsingleton.elim _ _; subst j; simp [Mat_.comp_apply]
   inv_hom_id := by funext i j; have : i = j := Subsingleton.elim _ _; subst j; simp [Mat_.comp_apply]
 
-omit [MonoidalCategory C] [MonoidalPreadditive C] in
-private theorem entry_comp_unique {M N K : Mat_ C} [Unique N.ι] (f : M ⟶ N) (g : N ⟶ K) (i : M.ι) (j : K.ι) :
-    (f ≫ g) i j = f i default ≫ g default j := by rw [Mat_.comp_apply, Fintype.sum_unique]
+omit [MonoidalPreadditive C] in
+theorem singletonTensorIso_hom_apply (X Y : C) (p : PUnit × PUnit) (q : PUnit) :
+    (singletonTensorIso X Y).hom p q = 𝟙 (X ⊗ Y) := rfl
 
-omit [MonoidalCategory C] [MonoidalPreadditive C] in
-private theorem entry_reindex_unique {M N : Mat_ C} [Subsingleton N.ι] (e : M.ι ≃ N.ι)
-    (f : ∀ i, M.X i ⟶ N.X (e i)) (i : M.ι) (j : N.ι) :
-    reindexMap e f i j = f i ≫ eqToHom (congrArg N.X (Subsingleton.elim (e i) j)) := by
-  simp [reindexMap, Subsingleton.elim (e i) j]
+omit [MonoidalPreadditive C] in
+theorem singletonTensor_hom (X Y : C) : (singletonTensorIso X Y).hom =
+    reindexMap (M := tensorFamily ((Mat_.embedding C).obj X) ((Mat_.embedding C).obj Y)) (N := (Mat_.embedding C).obj (X ⊗ Y))
+      (Equiv.punitProd PUnit) (fun _ => 𝟙 _) := by
+  funext ⟨⟨⟩,⟨⟩⟩ ⟨⟩
+  exact (reindexMap_apply (M := tensorFamily ((Mat_.embedding C).obj X) ((Mat_.embedding C).obj Y)) (N := (Mat_.embedding C).obj (X ⊗ Y))
+    (Equiv.punitProd PUnit) (fun _ => 𝟙 _) (PUnit.unit, PUnit.unit)).symm
 
 omit [MonoidalCategory C] [MonoidalPreadditive C] in
 private theorem id_entry_unique (M : Mat_ C) [Subsingleton M.ι] (i j : M.ι) :
@@ -293,14 +291,14 @@ instance : (Mat_.embedding C).Monoidal := Functor.CoreMonoidal.toMonoidal {
   coevaluation_evaluation' := by
     funext i j
     change (_ ≫ (reindexIso _ _).inv ≫ _) i j = ((reindexIso _ _).hom ≫ (reindexIso _ _).inv) i j
-    simp only [entry_comp_unique, reindexIso, entry_reindex_unique, whiskerL_entry, whiskerR_entry,
+    simp only [entry_comp_unique, reindexIso, reindexIsoOfInverse, entry_reindex_unique, whiskerL_entry, whiskerR_entry,
       id_entry_unique, eqToHom_refl, Category.comp_id, Category.id_comp]
     change (𝟙 Y ⊗ₘ η_ X Y) ≫ (α_ _ _ _).inv ≫ (ε_ X Y ⊗ₘ 𝟙 Y) = (ρ_ Y).hom ≫ (λ_ Y).inv
     simp
   evaluation_coevaluation' := by
     funext i j
     change (_ ≫ (reindexIso _ _).hom ≫ _) i j = ((reindexIso _ _).hom ≫ (reindexIso _ _).inv) i j
-    simp only [entry_comp_unique, reindexIso, entry_reindex_unique, whiskerL_entry, whiskerR_entry,
+    simp only [entry_comp_unique, reindexIso, reindexIsoOfInverse, entry_reindex_unique, whiskerL_entry, whiskerR_entry,
       id_entry_unique, eqToHom_refl, Category.comp_id, Category.id_comp]
     change (η_ X Y ⊗ₘ 𝟙 X) ≫ (α_ _ _ _).hom ≫ (𝟙 X ⊗ₘ ε_ X Y) = (λ_ X).hom ≫ (ρ_ X).inv
     simp

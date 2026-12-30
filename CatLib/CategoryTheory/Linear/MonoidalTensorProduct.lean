@@ -6,7 +6,7 @@ Created: 2026-12-09 19:27:12 +08:00
 module
 
 public import CatLib.CategoryTheory.Linear.TensorProduct
-public import Mathlib.CategoryTheory.Monoidal.Linear
+public import CatLib.CategoryTheory.Linear.Bilinear
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
 /-! # Componentwise tensor product of linear monoidal categories
@@ -22,15 +22,6 @@ open CategoryTheory MonoidalCategory
 open scoped TensorProduct
 namespace CatLib
 variable (R : Type*) [CommRing R]
-
-/-- The tensor product on morphisms as a bilinear map of Hom modules. -/
-def tensorHomLinear₂ {C : Type*} [Category* C] [MonoidalCategory C] [Preadditive C]
-    [Linear R C] [MonoidalPreadditive C] [MonoidalLinear R C] (A B X Y : C) :
-    (A ⟶ B) →ₗ[R] (X ⟶ Y) →ₗ[R] (A ⊗ X ⟶ B ⊗ Y) :=
-  LinearMap.mk₂ R (fun f g => f ⊗ₘ g) (by intros; simp [tensorHom_def, Preadditive.add_comp])
-    (by intros; simp [tensorHom_def, Linear.smul_comp])
-    (by intros; simp [tensorHom_def, Preadditive.comp_add])
-    (by intros; simp [tensorHom_def, Linear.comp_smul])
 
 namespace LinearTensorProduct
 variable {R} {C D : Type*} [Category* C] [Category* D] [Preadditive C] [Preadditive D]

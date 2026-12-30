@@ -140,7 +140,7 @@ theorem id_tensor_ne_zero_of_forall_eq_one
   have h : tensorHomLinear k (X y) (X y) (X w) (X w) (𝟙 (X y) ⊗ₜ[k] 𝟙 (X w)) =
       tensorHomLinear k (X y) (X y) (X w) (X w) 0 := by
     rw [tensorHomLinear_tmul, id_tensorHom_id, h0, map_zero]
-  exact CatLib.TensorCategory.tmul_ne_zero_of_ne_zero (hX y) (hX w) (hinj h)
+  exact CatLib.tmul_ne_zero_of_ne_zero k (hX y) (hX w) (hinj h)
 
 omit [∀ i, ExactPairing (X' i) (X i)] in
 /-- **The tensor product of a simple object of a subcategory with trivial centre and a simple

@@ -10,7 +10,7 @@ public import CatLib.TensorCategory.Module.MoritaLinearEquivalence
 public import CatLib.TensorCategory.Module.ExactModuleConverse
 public import CatLib.TensorCategory.Module.GeneratorCriteria
 public import CatLib.TensorCategory.Module.GrothendieckAction
-public import CatLib.TensorCategory.Module.Indecomposable
+public import CatLib.TensorCategory.Module.ProductCriterion
 public import CatLib.TensorCategory.Module.OrbitEnd
 
 /-! # Finiteness and faithfulness of Morita witnesses (EGNO 7.12.18)
@@ -90,19 +90,13 @@ theorem subsingleton_orbit : Subsingleton (ActionOrbit k h) := by
 
 include h
 
+/-- A Morita witness is indecomposable in the sense of EGNO 7.3.6. -/
+theorem indecomposable_of_finiteTensor : IsIndecomposableModuleCategory k C M :=
+  (isIndecomposableModuleCategory_iff_subsingleton_orbits k h).mpr (e.subsingleton_orbit h)
+
 /-- Every pair of simple objects lies in the same action orbit. -/
 theorem reachable (i j : SimpleClass M) : ActionReachable C i j :=
-  Quotient.exact (show Quotient.mk (actionOrbitSetoid k h) i = Quotient.mk _ j from
-    (e.subsingleton_orbit h).elim _ _)
-
-/-- A Morita witness is indecomposable in the sense of EGNO 7.3.6. -/
-theorem indecomposable_of_finiteTensor : IsIndecomposableModuleCategory k C M := by
-  apply indecomposable_of_translate_hom
-  intro X Y hx hy
-  obtain ⟨i, _, _⟩ := (LocallyFinite.finite_length (k := k) X).exists_epi_simple hx
-  let o := Quotient.mk (actionOrbitSetoid k h) i
-  have all (Z : M) : actionComponent k h o Z := fun _ _ => (e.subsingleton_orbit h).elim _ _
-  exact actionComponent.translate_hom k h o (all X) (all Y) hx hy
+  (e.indecomposable_of_finiteTensor h).reachable k h i j
 
 /-- A single orbit has finitely many simple classes when the acting category is finite.
 Exactness supplies the projective presentations. -/

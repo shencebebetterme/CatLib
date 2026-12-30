@@ -17,9 +17,9 @@ open CategoryTheory
 universe v u
 set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
-variable {b d : Bool}
+variable {b d : Bool} {k : Arrows}
 
-variable {X Y Z W : Obj.{v,u} b d}
+variable {X Y Z W : Obj.{v,u} b d k}
 
 structure Cell (F G : Arrow X Y) where
   iso : F.obj ≅ G.obj

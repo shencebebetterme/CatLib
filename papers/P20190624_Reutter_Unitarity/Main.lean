@@ -10,12 +10,14 @@ public import CatLib.FusionCategory.Unitarity.Equivalences
 public import CatLib.FusionCategory.Unitarity.ModuleEquivalences
 public import CatLib.FusionCategory.Unitarity.Polar.Semisimple
 public import CatLib.FusionCategory.Unitarity.Braiding.Inverse
-public import CatLib.FusionCategory.Unitarity.EquivalenceGroupoid.Inverse
+public import CatLib.FusionCategory.Unitarity.EquivalenceGroupoid.Diagrams
+public import CatLib.FusionCategory.Unitarity.PositiveNormalization
 
 /-! # Uniqueness of unitary structure for unitarizable fusion categories
 
-David Reutter, arXiv:1906.09710v2. The tensor argument uses powers
-of positive squares. The module argument averages lineator squares.
+David Reutter, arXiv:1906.09710v2. The paper's equivalences and the
+extension to arbitrary tensor functors share the bimodule construction.
+The finite tensorator argument and the module averaging proof are also checked.
 -/
 
 open CatLib CatLib.Unitary
@@ -50,6 +52,13 @@ open CatLib CatLib.Unitary
 #check Unitary.normalize
 #check of_tensor
 #check unitary_model
+#check replace_tensor
+#check replace_braided_tensor
+#check isUnitarizable_iff_conjugate
+#check isUnitarizable_iff_positive
+#check unitary_comparison_transport
+#check unique_positive_conjugation
+#check unique_positive_normalization
 #check Unitary.equivalence
 #check Unitary.replace_equivalence
 #check Unitary.unique_over
@@ -141,3 +150,7 @@ open CatLib CatLib.Unitary
 #check EquivalenceGroupoid.biequivalence
 #check EquivalenceGroupoid.quasiInverse
 #check EquivalenceGroupoid.all_equivalences
+#check EquivalenceGroupoid.exists_equivalence_iff
+#check EquivalenceGroupoid.diagram_biequivalence
+#check EquivalenceGroupoid.unitaryDiagram
+#check EquivalenceGroupoid.simultaneous_comparison

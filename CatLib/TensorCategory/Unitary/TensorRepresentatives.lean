@@ -5,6 +5,7 @@ Created: 2026-12-30 07:35:12 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Dagger.UnitaryMap
 public import CatLib.CategoryTheory.Monoidal.TensorRepresentatives
 public import CatLib.TensorCategory.Unitary.Functor
 public import CatLib.TensorCategory.Unitary.Coherence
@@ -30,12 +31,6 @@ theorem IsUnitaryIso.tensor {C : Type*} [Category* C] [MonoidalCategory C] [Dagg
 
 variable {C D : Type*} [Category* C] [Category* D] [DaggerCategory C] [DaggerCategory D]
     {F : D ⥤ C} [F.Full] [F.Faithful]
-
-theorem IsUnitaryIso.preimage (d : PreservesDagger F) {X Y : D} {e : F.obj X ≅ F.obj Y}
-    (h : IsUnitaryIso e) : IsUnitaryIso (F.preimageIso e) := by
-  apply F.map_injective
-  change F.map (dagger (F.preimage e.hom)) = F.map (F.preimage e.inv)
-  rw [d,F.map_preimage,F.map_preimage,h]
 
 variable [MonoidalCategory C] [UnitaryMonoidalCategory C]
 

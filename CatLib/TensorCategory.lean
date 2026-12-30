@@ -71,5 +71,9 @@ public import CatLib.TensorCategory.Condensation.QSystemUniqueness
 public import CatLib.TensorCategory.Equivariantization.MaximalCoset
 public import CatLib.TensorCategory.Unitary.BimoduleSections
 public import CatLib.TensorCategory.Unitary.RegularAction
+public import CatLib.TensorCategory.Grothendieck.GradedImage
+public import CatLib.TensorCategory.Module.BimoduleRightLinear
+public import CatLib.TensorCategory.Module.OrbitScalarNaturality
+public import CatLib.TensorCategory.Module.OrbitTransformations
 
 /-! # Tensor categories, module categories and ribbon structures -/

@@ -90,7 +90,7 @@ include hβ in
 `L`: the first one whiskered on the right, the second one whiskered on the left, composed by
 the multiplication of `L`.  Between the tensorators of `E` it is the morphism `kl` of the
 tensor products in `B`, with the braidings of `B` that move the dual objects to the right. -/
-theorem kl_tensor (hE : IsBilinear E k) {v₁ v₂ w₁ w₂ v₁' v₂' w₁' w₂' : B} (Z Z' W W' : B)
+theorem kl_tensor (hE : LinearTensorProduct.IsBilinear E k) {v₁ v₂ w₁ w₂ v₁' v₂' w₁' w₂' : B} (Z Z' W W' : B)
     [ExactPairing Z Z'] [ExactPairing W W'] (a : v₁ ⟶ w₁ ⊗ Z') (g : v₂ ⟶ w₂ ⊗ Z)
     (a' : v₁' ⟶ w₁' ⊗ W') (g' : v₂' ⟶ w₂' ⊗ W) :
     kl E X' h Z Z' a g ▷ E.obj (v₁', v₂') ≫
@@ -129,7 +129,7 @@ include hβ in
 morphisms of free modules over the coend `L`, followed by the tensorator of the functor
 `b ↦ E (b, 𝟙)`, is the tensorator of the functor `b ↦ E (𝟙, b)` followed by the morphism
 `toFst` of `b ⊗ c`, for the tensor pairing of `b ⊗ c` with `c' ⊗ b'`. -/
-theorem toFst_tensor (hE : IsBilinear E k) (b b' c c' : B) [ExactPairing b b']
+theorem toFst_tensor (hE : LinearTensorProduct.IsBilinear E k) (b b' c c' : B) [ExactPairing b b']
     [ExactPairing c c'] :
     toFst E X' h b b' ▷ E.obj (𝟙_ B, c) ≫
         FreeMod.slide (coendObj E X X') (E.obj (b, 𝟙_ B)) (E.obj (𝟙_ B, c)) ≫

@@ -6,6 +6,7 @@ Created: 2026-12-07 16:48:57 +08:00
 module
 
 public import CatLib.FusionRing.Dimension.FusionFPDimension
+public import CatLib.FusionRing.CharacterOrthogonality
 
 /-! # Dimensions of the components of a faithfully graded fusion ring -/
 
@@ -20,53 +21,22 @@ variable {ι A G : Type*} [Ring A] [Fintype ι] [Group G] (B : BasedRingData ι 
 /-- The sum of squared simple dimensions in one homogeneous component. -/
 def componentFPDim (g : G) : ℝ := ∑ i, if γ.degree i = g then B.fpDim (B.basis i) ^ 2 else 0
 
+/-- The FP character agrees with its dual, so its component pairing
+specializes to the sum of squared FP dimensions. -/
+theorem componentFPDim_eq_characterWeight (g : G) :
+    B.componentFPDim γ g =
+      B.componentCharacterWeight γ (fun i => B.fpDim (B.basis i)) g := by
+  simp [componentFPDim,componentCharacterWeight,componentPairing,B.fpDim_dual,pow_two]
+
 /-- EGNO 3.5.2. Translation by the degree of any basis vector preserves the sum
 of squared dimensions in a component. -/
 theorem componentFPDim_translate (hu : B.IsUnital) (a : ι) (g : G) :
     B.componentFPDim γ g = B.componentFPDim γ (γ.degree a * g) := by
-  classical
-  let d (i : ι) := B.fpDim (B.basis i)
-  let f := B.fpDimRingHom hu (B.isTransitive_of_unital hu)
-  have prod (b : ι) : ∑ j, (B.coeff a b j : ℝ) * d j = d a * d b := by
-    have eq : f (B.basis a * B.basis b) = f (B.basis a) * f (B.basis b) := f.map_mul _ _
-    conv at eq => lhs; rw [← B.sum_coeff_smul a b, map_sum]
-    change (∑ j, (B.coeff a b j : ℝ) * f (B.basis j)) = f (B.basis a) * f (B.basis b)
-    simpa [map_zsmul, zsmul_eq_mul] using eq
-  have reg (j : ι) : ∑ b, (B.coeff a b j : ℝ) * d b = d a * d j :=
-    ((B.fpDim_isRegularElement hu).2 (B.basis a) j).1
-  have term (b j : ι) :
-      (if γ.degree b = g then (B.coeff a b j : ℝ) * d b * d j else 0) =
-      (if γ.degree j = γ.degree a * g then (B.coeff a b j : ℝ) * d b * d j else 0) := by
-    by_cases h : B.coeff a b j = 0
-    · simp [h]
-    · simp [γ.mul_degree a b j h]
-  have sumG : d a * B.componentFPDim γ g =
-      ∑ b, ∑ j, if γ.degree b = g then (B.coeff a b j : ℝ) * d b * d j else 0 := by
-    rw [componentFPDim, Finset.mul_sum]
-    apply sum_congr rfl
-    intro b _
-    by_cases h : γ.degree b = g
-    · simp only [h, ite_true]
-      change d a * d b ^ 2 = _
-      calc
-        _ = (∑ j, (B.coeff a b j : ℝ) * d j) * d b := by rw [prod]; ring
-        _ = _ := by rw [sum_mul]; apply sum_congr rfl; intros; ring
-    · simp [h]
-  have sumH : d a * B.componentFPDim γ (γ.degree a * g) =
-      ∑ j, ∑ b, if γ.degree j = γ.degree a * g then (B.coeff a b j : ℝ) * d b * d j else 0 := by
-    rw [componentFPDim, Finset.mul_sum]
-    apply sum_congr rfl
-    intro j _
-    by_cases h : γ.degree j = γ.degree a * g
-    · simp only [h, ite_true]
-      change d a * d j ^ 2 = _
-      rw [← sum_mul, reg]
-      ring
-    · simp [h]
-  apply mul_left_cancel₀ (B.fpDim_basis_pos hu (B.isTransitive_of_unital hu) a).ne'
-  rw [sumG, sumH]
-  simp_rw [term]
-  exact sum_comm
+  let tr := B.isTransitive_of_unital hu
+  rw [B.componentFPDim_eq_characterWeight, B.componentFPDim_eq_characterWeight]
+  exact B.componentCharacterWeight_translate γ _
+    (fun i j => (B.character_mul_basis (B.fpDimRingHom hu tr) i j).symm)
+    a (B.fpDim_basis_pos hu tr a).ne' g
 
 /-- In a faithful grading all components have the dimension of the neutral component. -/
 theorem componentFPDim_eq_neutral (hu : B.IsUnital) (hf : γ.IsFaithful) (g : G) :

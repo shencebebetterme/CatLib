@@ -82,10 +82,11 @@ def restriction :
 
 section
 variable (k : Type*) [Field k] [Abelian A] [Abelian B] [Linear k A] [Linear k B]
-    [Abelian M] [Linear k M] [LinearModuleCategory B M k] [e.IsEquivalence]
+    [Abelian M] [Linear k M] [LinearModuleCategory B M k]
 
-/-- A linear monoidal equivalence preserves the linear module axioms under restriction. -/
-theorem linear [e.Linear k] [e.Additive] :
+/-- Exactness in the acting argument is preserved under restriction along
+any exact linear monoidal functor. No faithfulness is needed. -/
+theorem linearOfExact [e.Linear k] [PreservesFiniteLimits e] [PreservesFiniteColimits e] :
     letI := action e M
     LinearModuleCategory A M k := by
   let := action e M
@@ -95,6 +96,12 @@ theorem linear [e.Linear k] [e.Additive] :
     linear_right m := inferInstanceAs ((e ⋙ actionRight B m).Linear k)
     leftExact_right m := inferInstanceAs (PreservesFiniteLimits (e ⋙ actionRight B m))
     rightExact_right m := inferInstanceAs (PreservesFiniteColimits (e ⋙ actionRight B m)) }
+
+/-- A linear monoidal equivalence preserves the linear module axioms under restriction. -/
+theorem linear [e.IsEquivalence] [e.Linear k] [e.Additive] :
+    letI := action e M
+    LinearModuleCategory A M k :=
+  linearOfExact e k
 
 end
 

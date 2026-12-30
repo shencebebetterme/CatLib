@@ -5,7 +5,7 @@ Created: 2026-12-11 12:07:44 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Semisimple.Multiplicity
+public import CatLib.CategoryTheory.Semisimple.SimpleTransformations
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
@@ -30,21 +30,9 @@ include ss in
 /-- Natural maps out of an additive functor are determined by their values on
 simple representatives. No biproducts in the target are required. -/
 theorem additive_natTrans_ext {f g : F ⟶ G}
-    (h : ∀ i : SimpleClass C, f.app i.rep = g.app i.rep) : f = g := by
-  ext X
-  obtain ⟨n, v, ⟨e⟩⟩ := (ss X).exists_rep_decomposition
-  let V (j : Fin n) := (v j).rep
-  have sum : ∑ j, (e.hom ≫ biproduct.π V j) ≫ (biproduct.ι V j ≫ e.inv) = 𝟙 X := by
-    simp only [Category.assoc, ← Preadditive.comp_sum]
-    simp_rw [← Category.assoc (biproduct.π V _) (biproduct.ι V _) e.inv]
-    rw [← Preadditive.sum_comp, biproduct.total, Category.id_comp, Iso.hom_inv_id]
-  have sf := congrArg F.map sum
-  rw [F.map_sum, F.map_id] at sf
-  rw [← Category.id_comp (f.app X), ← Category.id_comp (g.app X), ← sf]
-  rw [Preadditive.sum_comp, Preadditive.sum_comp]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [F.map_comp, Category.assoc, Category.assoc, f.naturality, g.naturality]
-  erw [h (v j)]
+    (h : ∀ i : SimpleClass C, f.app i.rep = g.app i.rep) : f = g :=
+  CategoryTheory.Semisimple.IsRetractOfFiniteSum.natTrans_ext
+    (fun X => (ss X).isRetractOfFiniteSum) h
 
 variable (k : Type*) [Field k] [Linear k D]
 

@@ -96,9 +96,6 @@ variable {E : Type u₁} [Category.{v₁} E] [Preadditive E] [Linear ℂ E] [Mon
   (κ : E ⥤ N) [κ.Braided] [κ.Additive] [κ.Linear ℂ]
   (T : M × N ⥤ P) [T.Monoidal]
 
-instance : (RevBraided.toRev ι).Linear ℂ :=
-  inferInstanceAs (ι.Linear ℂ)
-
 /-- The functor `T`, with the braiding of `M` reversed twice. -/
 def revRev : RevBraided (RevBraided M) × N ⥤ P :=
   T

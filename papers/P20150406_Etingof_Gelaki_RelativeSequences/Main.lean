@@ -587,8 +587,8 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.RelativeDeligneTensorProduct.sliceMap
 #check CatLib.RelativeDeligneTensorProduct.mixedSlice
 #check CatLib.RelativeDeligneTensorProduct.mixedLinear
-#check CatLib.RestrictAction.square_unit
-#check CatLib.RestrictAction.square_tensor
+#check CategoryTheory.NatTrans.IsMonoidal.app_unit_comp_η
+#check CategoryTheory.NatTrans.IsMonoidal.app_tensor_comp_δ
 #check CatLib.RestrictAction.nested_assoc
 #check CatLib.RestrictAction.nested_unit
 #check CatLib.RestrictAction.tensor_act
@@ -637,8 +637,8 @@ open CatLib CatLib.RelativeSequence
 #check CatLib.IdentityLineator.cancel
 #check CatLib.IdentityLineator.comparisonEquivalence
 #check CatLib.IdentityLineator.mapExact_equivalence
-#check CatLib.RestrictAction.triangle_unit
-#check CatLib.RestrictAction.triangle_tensor
+#check CatLib.IdentityLineator.ofMonoidalLax
+#check CatLib.IdentityLineator.ofMonoidal
 #check CatLib.RestrictAction.triangle
 #check CatLib.RestrictAction.triangleDual
 #check CatLib.RestrictAction.triangleDual_monoidal

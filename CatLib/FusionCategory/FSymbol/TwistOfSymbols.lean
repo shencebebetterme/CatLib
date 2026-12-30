@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.FSymbol.Balancing
 public import CatLib.FusionCategory.FSymbol.Numbering
-public import CatLib.TensorCategory.Semisimple.GradingCharacter
+public import CatLib.CategoryTheory.Semisimple.ScalarIso
 public import CatLib.TensorCategory.TwistScalar.Properties
 
 /-! # Realizing balanced twists from trivalent coefficients
@@ -114,13 +114,11 @@ theorem existsUnique_twist {d : S → k} (nz : ∀ a, d a ≠ 0) (h : P.Balanced
     ∃! t : BraidingTwist C, P.twist t = d := by
   let j := P.classes p
   let z (i : SimpleClass C) := Units.mk0 (d (j.symm i)) (nz _)
-  let θ := CatLib.Semisimple.isoOfSimpleComponents k (split_of_isAlgClosed C k)
-    (IsMultifusionCategory.semisimple (k:=k)) (𝟭 C) (𝟭 C)
-    (fun i => TensorIdentityAut.scalarIso k (z i) i.rep)
+  let θ := TensorIdentityAut.isoOfScalars k (IsMultifusionCategory.semisimple (k := k)) z
   have scalar (a : S) : twistScalar k θ (P.X a) = d a := by
     rw [← twistScalar_eq_of_iso k θ (P.repIso p a),twistScalar]
     unfold θ
-    rw [CatLib.Semisimple.isoOfSimpleComponents_hom_app]
+    rw [TensorIdentityAut.isoOfScalars_app]
     change endScalar k (d (j.symm (j a)) • 𝟙 (j a).rep) = _
     rw [endScalar_smul_id k (id_nonzero _),Equiv.symm_apply_apply]
   have app (a : S) : θ.hom.app (P.X a) = d a • 𝟙 (P.X a) := by

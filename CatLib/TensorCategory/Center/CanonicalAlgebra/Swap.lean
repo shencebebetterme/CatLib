@@ -97,7 +97,7 @@ noncomputable def toSnd (h : CenterInduction.IsSplitSemisimple k X) (Z b : B)
     [ExactPairing Z b] : E.obj (b, 𝟙_ B) ⟶ E.obj (𝟙_ B, b) ⊗ coendObj E X X' :=
   kl E X' h Z b (λ_ b).inv (η_ Z b ≫ (β_ b Z).inv)
 
-variable (hE : IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
+variable (hE : LinearTensorProduct.IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
 include hE
 
 /-- `toSnd` followed by `toFst`, as morphisms of free modules over the coend, is the unit of

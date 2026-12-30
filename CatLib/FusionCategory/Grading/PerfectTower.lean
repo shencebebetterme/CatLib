@@ -5,6 +5,7 @@ Created: 2026-12-18 22:34:30 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.Reindex
 public import CatLib.FusionCategory.Grading.PerfectIntersection
 public import CatLib.FusionCategory.Grading.NilpotentSubcategory
 public import Mathlib.Algebra.Group.Shrink
@@ -56,9 +57,8 @@ theorem grading_or_trivial (k : Type u) [Field k] [IsAlgClosed k]
     let : Finite G := Finite.of_equiv _ t.symm.toEquiv
     let γ := fusionUniversalGrading k C
     refine ⟨G,inferInstance,Fintype.ofFinite G,t.symm.injective.nontrivial,
-      { degree := fun i => t.symm (γ.degree i)
-        mul_degree := fun i j l h => by rw [γ.mul_degree _ _ _ h,map_mul] },?_⟩
-    exact t.symm.surjective.comp (fusionUniversalGrading_faithful k C)
+      γ.reindex t, ?_⟩
+    exact (γ.reindex_faithful_iff t).mpr (fusionUniversalGrading_faithful k C)
 
 theorem obstruction (perfect : ∀ X : D, adjointSubcategory (⊤ : ObjectProperty D) X)
     (big : 1 < fusionGlobalFPDim (C := D) k) (nil : IsNilpotentFusion C)

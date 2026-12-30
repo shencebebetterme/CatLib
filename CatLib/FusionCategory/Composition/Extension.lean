@@ -5,6 +5,7 @@ Created: 2026-12-18 23:14:42 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.Coarsening
 public import CatLib.FusionCategory.Composition.Centralizer
 public import CatLib.FusionCategory.Composition.GroupSeries
 public import CatLib.FusionCategory.Grading.PerfectTower
@@ -44,9 +45,8 @@ theorem extension [Fintype (SimpleClass C)] [IsSimpleGroup G]
 
 variable {Q : Type u} [Group Q]
 
-def coarsen [Fintype (SimpleClass C)] (γ : FusionGrading k C G) (f : G →* Q) : FusionGrading k C Q where
-  degree i := f (γ.degree i)
-  mul_degree i j l h := by rw [γ.mul_degree _ _ _ h,map_mul]
+def coarsen [Fintype (SimpleClass C)] (γ : FusionGrading k C G) (f : G →* Q) : FusionGrading k C Q :=
+  γ.coarsen f
 
 omit [CharZero k] in
 theorem simple_grading [Fintype (SimpleClass C)] [Nontrivial G]

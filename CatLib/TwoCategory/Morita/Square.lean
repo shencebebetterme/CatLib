@@ -5,6 +5,7 @@ Created: 2026-12-12 16:53:52 +08:00
 -/
 module
 
+public import CatLib.TwoCategory.Diagram.Operations
 public import CatLib.TwoCategory.Modules.Embedding
 public import CatLib.TwoCategory.Condensation.Splitting
 public import Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Pseudo
@@ -23,10 +24,6 @@ open CategoryTheory Bicategory Pseudofunctor StrongTrans
 universe w v u w' v' u'
 variable {B : Type u} [Bicategory.{w,v} B] {D : Type u'} [Bicategory.{w',v'} D]
     {F H : B ⥤ᵖ D} {η θ : F ⟶ H} {G X Y Z : B}
-
-/-- The modification square at `f` for given endpoint 2-cells. -/
-def Square (f : X ⟶ Y) (x : η.app X ⟶ θ.app X) (y : η.app Y ⟶ θ.app Y) : Prop :=
-  F.map f ◁ y ≫ (θ.naturality f).hom = (η.naturality f).hom ≫ x ▷ H.map f
 
 /-- Transport a component past the comparison of a pseudonatural transformation. -/
 def forward (f : X ⟶ Y) (x : η.app X ⟶ θ.app X) :

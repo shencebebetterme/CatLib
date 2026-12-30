@@ -5,7 +5,7 @@ Created: 2026-12-10 07:53:41 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Semisimple.SimpleTransformations
+public import CatLib.CategoryTheory.Semisimple.FiniteNaturalMaps
 public import Mathlib.CategoryTheory.Linear.FunctorCategory
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 
@@ -20,7 +20,7 @@ of sections or retractions at the simples extends to a natural splitting.
 noncomputable section
 namespace CatLib.Semisimple
 open CategoryTheory Limits
-variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
+variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Preadditive D]
   (k : Type*) [Field k] [Linear k C] [Linear k D] (split : IsSplit k C)
   (ss : ∀ X : C, IsFiniteSemisimple X)
   (F G : C ⥤ D) [F.Additive] [G.Additive] [F.Linear k] [G.Linear k]
@@ -30,11 +30,9 @@ include split in
 between simple representatives, since `End(Sᵢ) = k`. -/
 theorem natural_on_split_simples (u : ∀ i : SimpleClass C, F.obj i.rep ⟶ G.obj i.rep)
     (i j : SimpleClass C) (f : i.rep ⟶ j.rep) : F.map f ≫ u j = u i ≫ G.map f := by
-  by_cases z : f = 0
-  · simp [z]
-  let := isIso_of_hom_simple z
-  have h : i = j := by simpa using SimpleClass.of_eq_iff.mpr ⟨asIso f⟩
-  subst j
+  revert i j f
+  apply natural_on_simples_of_endomorphisms
+  intro i f
   obtain ⟨r, hr⟩ := (split i.rep).2 (End.of f)
   have w : r • 𝟙 i.rep = f := by simpa [Algebra.algebraMap_eq_smul_one] using congrArg End.asHom hr
   simp [← w]
@@ -45,10 +43,8 @@ def componentsLinearEquiv : (F ⟶ G) ≃ₗ[k] (∀ i : SimpleClass C, F.obj i.
   toFun a i := a.app i.rep
   invFun u := extend F G ss u (natural_on_split_simples k split F G u)
   left_inv a := by
-    ext X
-    apply map_ext_simple F (ss X)
-    intro i b
-    rw [NatTrans.naturality, extend_rep, NatTrans.naturality]
+    apply additive_natTrans_ext ss F G
+    exact extend_rep F G ss _ _
   right_inv u := funext (extend_rep F G ss u _)
   map_add' _ _ := rfl
   map_smul' _ _ := rfl

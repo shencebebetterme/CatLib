@@ -31,6 +31,9 @@ public import CatLib.TwoCategory.Strong
 public import CatLib.TwoCategory.Structural
 public import CatLib.TwoCategory.TwoVect
 public import CatLib.TwoCategory.Universal
+public import CatLib.TwoCategory.Modules.OrbitNaturality
+public import CatLib.TwoCategory.Modules.Unitary.Diagrams
+public import CatLib.TwoCategory.Modules.Unitary.Recognition
 
 /-! # Bicategories, semisimplicity and fusion 2-categories
 

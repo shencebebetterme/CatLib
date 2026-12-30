@@ -5,16 +5,16 @@ Created: 2026-12-14 18:11:43 +08:00
 -/
 module
 
-public import CatLib.TwoCategory.Modules.Semisimple
-public import CatLib.FusionCategory.DualUnit
-public import CatLib.FusionCategory.ModuleSupport
-public import CatLib.FusionCategory.Grothendieck.FusionRules
+public import CatLib.TwoCategory.Modules.Adjoints
+public import CatLib.TwoCategory.SimpleObject
+public import CatLib.TensorCategory.Module.DualProjectors
+public import CatLib.FusionCategory.ModuleProductCriterion
 
 /-! # Simple objects in the bicategory of modules
 
-A nontrivial stable simple support gives a nonscalar endomorphism of the
-identity module functor. Conversely, indecomposability and Schur's lemma
-force each endomorphism to be scalar.
+The identity 1-cell is the unit of the dual category, up to reversing
+the tensor product. Its simple summands are indexed by the action orbits,
+even when the base field does not split the simple objects.
 -/
 
 @[expose] public section
@@ -22,46 +22,31 @@ noncomputable section
 namespace CatLib.TwoCategory
 open CategoryTheory MonoidalCategory MonoidalOpposite
 set_option backward.isDefEq.respectTransparency false
-universe u t
+universe u v w t
 
-section Simple
-variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] {C : Type t}
-    [Category.{u} C] [MultifusionCategory k C]
-    (M : ModCat.{u,u+1} k C)
+variable {k : Type w} [Field k] {C : Type t} [Category.{v} C]
+    [FiniteMultitensorCategory k C] (M : ModCat.{v,u} k C)
 
-/-- The identity module functor is simple exactly when the category is
-nonzero and the action admits no nontrivial stable simple support. -/
+/-- The identity 1-cell is simple if and only if the module category is
+nonzero and indecomposable under internal direct sums. -/
+theorem ModCat.simple_iff_nonzero_indecomposable :
+    SimpleObject M ↔ Nonempty (SimpleClass M) ∧ IsIndecomposableModuleCategory k C M := by
+  rw [← DualModuleCategory.simple_unit_iff_indecomposable k M.exactAction]
+  let e := mopEquiv (RightExactModuleFunctor C M M k)
+  exact ⟨fun _ => simple_obj e.functor (𝟙 M), fun _ => simple_obj e.inverse
+    (𝟙_ (DualModuleCategory C M k))⟩
+
+/-- An indecomposable nonzero module category has simple identity. -/
+theorem ModCat.simple_of_indecomposable [Nonempty (SimpleClass M)]
+    (h : IsIndecomposableModuleCategory k C M) : SimpleObject M :=
+  (M.simple_iff_nonzero_indecomposable).mpr ⟨inferInstance, h⟩
+
+/-- A simple object has nonempty simple support with no proper nonempty
+subset closed under all translates. These two conditions suffice. -/
 theorem ModCat.simple_iff_indecomposable :
     SimpleObject M ↔ Nonempty (SimpleClass M) ∧
       IsIndecomposableSemisimpleAction (C := C) (M := M.carrier) := by
-  constructor
-  · intro s
-    let := LocallyFiniteSemisimple.finite (k := k) M M
-    constructor
-    · by_contra empty
-      apply id_nonzero (𝟙 M)
-      exact ModCat.cell_ext fun i => (empty ⟨i⟩).elim
-    · apply indecomposable_of_dualUnitScalars M.semisimple k
-      intro f
-      let t : End (𝟙 M) := .of f.asHom.unmop
-      obtain ⟨r, hr⟩ := (split_of_isAlgClosed (M ⟶ M) k (𝟙 M)).2 t
-      refine ⟨r, End.ext ?_⟩
-      apply Quiver.Hom.unmop_inj
-      exact congrArg End.asHom hr
-  · rintro ⟨ne, irr⟩
-    apply (LocallyFiniteSemisimple.semisimple (k := k) (𝟙 M)).simple_of_scalar_end k
-    constructor
-    · intro a b h
-      let i := Classical.choice ne
-      exact smul_left_injective k (id_nonzero i.rep)
-        (congrArg (fun f : End (𝟙 M) => f.asHom.hom.hom.app i.rep) h)
-    · intro f
-      obtain ⟨r, hr, _⟩ := ModuleFunctor.id_end_scalar k irr M.semisimple f.asHom.hom
-      refine ⟨r, End.ext ?_⟩
-      apply ModCat.cell_ext
-      intro i
-      exact (hr i.rep).symm
-
-end Simple
+  rw [M.simple_iff_nonzero_indecomposable,
+    isIndecomposableModuleCategory_iff_simpleSupport k M.semisimple]
 
 end CatLib.TwoCategory

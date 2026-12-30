@@ -5,6 +5,7 @@ Created: 2026-12-12 06:04:30 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.Reindex
 public import CatLib.FusionCategory.Grading.CentralUnitExtension
 public import CatLib.FusionCategory.Pointed.Rank
 public import CatLib.CategoryTheory.Monoidal.InvertibleEquivalence
@@ -109,10 +110,7 @@ theorem exists_grading_of_prime_central_rep {C : Type*} [Category* C] [FusionCat
     exact_mod_cast ((pointed_iff_globalFPDim_eq_rank K).mp pt).symm.trans (globalFPDim K G)
   obtain ⟨γ, faithful⟩ := exists_prime_grading_of_central_embedding K F ff sums prime card
   let e := zmodCyclicMulEquiv cyc
-  let δ : FusionGrading K C G := {
-    degree := fun i => e (γ.degree i)
-    mul_degree := fun i j l h => by rw [γ.mul_degree i j l h, map_mul] }
-  exact ⟨δ, e.surjective.comp faithful⟩
+  exact ⟨γ.reindex e.symm, (γ.reindex_faithful_iff e.symm).mpr faithful⟩
 
 end FiniteGroupRepresentations
 end CatLib

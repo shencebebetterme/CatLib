@@ -6,7 +6,7 @@ Created: 2026-12-30 04:11:00 +08:00
 module
 
 public import CatLib.FusionCategory.CondensableTwist
-public import CatLib.CategoryTheory.Abelian.SimpleTransport
+public import CatLib.TensorCategory.BraidedLabels
 public import CatLib.TensorCategory.Ribbon.Autoequivalence
 public import CatLib.TensorCategory.AlgebraAction
 
@@ -60,25 +60,6 @@ theorem Isomorphic.condensableClasses {F G : LinearBraidedEquivalence k C D}
 end LinearBraidedEquivalence
 
 namespace BraidedAutEquivClass
-
-def simplePerm (a : BraidedAutEquivClass k C) : Equiv.Perm (SimpleClass C) :=
-  Quotient.lift (fun F : LinearBraidedEquivalence k C C =>
-    SimpleClass.equivOfEquivalence F.equiv) (by
-      rintro F G ⟨e, _⟩
-      exact Equiv.ext fun i => SimpleClass.eq_of_iso
-        (SimpleClass.mapRepIso F.equiv.functor i ≪≫ e.app i.rep ≪≫
-          (SimpleClass.mapRepIso G.equiv.functor i).symm)) a
-
-instance : MulAction (BraidedAutEquivClass k C) (SimpleClass C) where
-  smul a i := a.simplePerm i
-  one_smul i := SimpleClass.of_rep i
-  mul_smul a b i := by
-    refine Quotient.inductionOn₂ a b ?_
-    intro F G
-    exact SimpleClass.equivOfEquivalence_trans G.equiv F.equiv i
-
-@[simp] theorem of_smul_simple (F : LinearBraidedEquivalence k C C) (i : SimpleClass C) :
-    of F • i = SimpleClass.equivOfEquivalence F.equiv i := rfl
 
 def condensable (a : BraidedAutEquivClass k C) :
     CondensableAlgebraClass k C ≃o CondensableAlgebraClass k C :=

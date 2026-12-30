@@ -8,6 +8,12 @@ module
 public import CatLib.FusionCategory.Center.Verlinde
 public import CatLib.Models.GradedVec.Twist.DoubleGauss
 public import CatLib.Modular.Categorification
+public import CatLib.Modular.JointChannels
+public import CatLib.Modular.DatumLifts
+public import CatLib.Modular.ActionCoprime
+public import CatLib.Modular.ActionEquations
+public import CatLib.Modular.LiftCoordinates
+public import CatLib.FusionCategory.Grothendieck.MarkingEquations
 public import CatLib.Modular.MignardSchauenburg
 public import CatLib.Modular.ComplexHopfLink
 public import CatLib.Modular.EncirclingProjector
@@ -115,6 +121,96 @@ assuming modularity.
 #check CatLib.ModularDatum.normalizedEntry_isIntegral
 #check CatLib.ModularDatum.verlinde
 #check CatLib.ModularDatum.verlinde_normalized
+
+/-! ## Recognizing and comparing realizations
+
+Work over an algebraically closed field. In a fixed braided fusion category,
+a numbering realizes the given datum exactly when the integer coefficients
+agree and the monodromy and closed crossings give the prescribed scalars.
+The criterion for raw matrices also checks invertibility and balancing.
+Its existential form still asks for a braided category and a numbering.
+-/
+
+#check CatLib.ModularDatum.categorification_iff_channels
+#check CatLib.ModularDatum.markingEquiv
+#check CatLib.ModularDatum.matrices_iff_channels
+#check CatLib.ModularDatum.jointRealizable_iff_channels
+
+-- The integral symmetries act freely and transitively on the markings
+-- with a fixed ribbon. In positive characteristic a mismatch of the
+-- integral coefficients forces the unit ideal even for a matrix symmetry.
+#check CatLib.ModularDatum.Categorification.ribbonFiberEquiv
+#check CatLib.ModularDatum.Categorification.liftIdeal_eq_top_of_not_integral
+#check CatLib.ModularDatum.Categorification.comparison_iff_proper
+#check CatLib.ModularDatum.Categorification.equivalent_iff_proper
+#check CatLib.ModularDatum.Categorification.proper_iff_coset
+
+/-! ## Lifting a label permutation
+
+The comparison fixes the tensor unit and preserves the Hopf links and
+twists. No positivity or nondegeneracy is required. Choose a linear
+equivalence inducing the permutation. Its tensorator and inverse vary
+in a finite-dimensional vector space. Their two inverse identities,
+associativity and preservation of crossings give polynomial equations.
+A lift exists exactly when the ideal of scalar components is proper.
+-/
+
+#check CatLib.ModularDataEquiv.lifts_iff_zero
+#check CatLib.ModularDataEquiv.lifts_iff_proper
+#check CatLib.ModularDataEquiv.lifts_iff_liftIdeal
+
+-- Simple pairs and triples give the same ideal. The coordinate version
+-- takes a finite basis of the test space and uses its dual basis.
+#check CatLib.ModularDataEquiv.lifts_iff_on_simples
+#check CatLib.ModularDataEquiv.lifts_iff_coordinates
+#check CatLib.DavydovYetter.braidedIdeal_eq_tests
+#check CatLib.DavydovYetter.braidedTensoratorIdeal_eq
+#check CatLib.FusionTable.Realization.tensor_iff_proper
+#check CatLib.FusionTable.BraidedRealization.braided_iff_proper
+#check CatLib.FusionTable.RibbonRealization.ribbon_iff_proper
+
+-- Gauge classes of solutions give isomorphism classes of lifts.
+-- A nonempty fibre is a torsor for the label-fixing braided
+-- autoequivalences of the target. Finiteness here uses characteristic zero.
+#check CatLib.ModularDataEquiv.solutionEquiv
+#check CatLib.ModularDataEquiv.classOfSolution_eq_iff_proper
+#check CatLib.ModularDataEquiv.kernelEquiv
+#check CatLib.ModularDataEquiv.unique_lift_iff
+#check CatLib.ModularDataEquiv.finite_liftClass
+#check CatLib.RibbonStructure.autoToData_injective_iff_gauge
+#check CatLib.RibbonStructure.autoToData_surjective_iff
+
+/-! ## Lifting a group of permutations
+
+After pointwise lifting, multiplicativity on classes asks for a splitting.
+Equivalently, choose one solution for each group element. For each pair
+the composite and the solution chosen for the product must pass the gauge
+ideal test. Testing left multiplication by generators and the identity
+suffices. The same solutions must be used in every test.
+
+For abelian kernel the splitting problem has a degree-two obstruction.
+Each splitting has a degree-three obstruction to coherence, with
+coefficients in tensor automorphisms of the identity. Its value
+survives kernel conjugacy.
+For a fixed unobstructed splitting the isomorphism classes of coherent
+actions form a torsor for degree-two cohomology with those coefficients.
+The cohomology statements place the group in the maximum of the object
+and morphism universes.
+-/
+
+#check CatLib.ModularDataEquiv.pointwise_iff_generators
+#check CatLib.ModularDataEquiv.productIdeals_iff_generators
+#check CatLib.ModularDataEquiv.classLift_iff_equations
+#check CatLib.ModularDataEquiv.classLiftOfSolutions_eq_iff
+#check CatLib.ModularDataEquiv.actionLifts_iff_equations
+#check CatLib.ModularDataEquiv.classLift_iff_splitting
+#check CatLib.ModularDataEquiv.actionObstruction₂_eq_zero_iff
+#check CatLib.ModularDataEquiv.actionObstruction₃_conjugate
+#check CatLib.ModularDataEquiv.actionLifts_iff_zero_mem
+#check CatLib.ModularDataEquiv.actionLifts_iff_h1
+#check CatLib.ModularDataEquiv.coherentClassesEquiv
+#check CatLib.ModularDataEquiv.actionCoordinates_add
+#check CatLib.ModularDataEquiv.actionLifts_iff_pointwise_of_coprime
 
 /-! ## Lattice characters and Weyl strings -/
 

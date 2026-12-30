@@ -76,7 +76,7 @@ structure MultiFus.Bimodule {k : Type w} [Field k] (A B : MultiFus.{w, v, u} k) 
   [linear : Linear k carrier]
   [left : MonoidalLeftAction A.carrier carrier]
   [right : MonoidalRightAction B.carrier carrier]
-  [bimodule : BimoduleAction A.carrier B.carrier carrier]
+  [bimodule : CatLib.BimoduleCategory A.carrier B.carrier carrier]
   isFiniteSemisimple : MonoidalLeftAction.IsFiniteSemisimple k A.carrier carrier
   linear_right : (∀ b : B.carrier, ∃ _ : (MonoidalRightAction.actionRight carrier b).Additive,
       (MonoidalRightAction.actionRight carrier b).Linear k) ∧ ∀ m : carrier,

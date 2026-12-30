@@ -5,6 +5,7 @@ Created: 2026-12-12 05:49:04 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.CompositionBasis
 public import CatLib.FusionCategory.Grading.Adjoint
 public import CatLib.FusionCategory.Center.UnitLiftTensor
 public import CatLib.TensorCategory.Distinguished.RadfordPowerFinite
@@ -36,16 +37,7 @@ theorem exists_cyclic_grading (t : TensorIdentityAut C) (nontrivial : t ≠ 1) :
   let ss := IsMultifusionCategory.semisimple (k := k) (C := C)
   let E := characterEquiv k ss
   let χ := E t
-  let U := semisimpleUniversalGrading k C
-  let γ : FusionGrading k C χ.range := {
-    degree := fun i => χ.rangeRestrict (U.degree i)
-    mul_degree := fun i j l nonzero => by
-      apply Subtype.ext
-      change t.character k ss (U.degree l) = t.character k ss (U.degree i) * t.character k ss (U.degree j)
-      dsimp only [U]
-      rw [t.character_degree k ss l, t.character_degree k ss i, t.character_degree k ss j]
-      obtain ⟨f, nz⟩ := (fusion_coeff_ne_zero_iff k i j l).mp nonzero
-      exact t.simpleScalar_tensor k i j l nz }
+  let γ := (compositionGrading k C).coarsen χ.rangeRestrict
   have surj : γ.IsFaithful := χ.rangeRestrict_surjective.comp (semisimpleUniversalGrading_faithful k ss)
   let : Finite χ.range := Finite.of_surjective γ.degree surj
   have nt : Nontrivial χ.range := by
@@ -85,10 +77,7 @@ theorem exists_prime_grading_of_pow_eq_one (t : TensorIdentityAut C) (nt : t ≠
   have card : Nat.card H = p := ((Nat.dvd_prime hp).mp divides).resolve_left
     (ne_of_gt (Finite.one_lt_card (α := H)))
   let e : H ≃* Multiplicative (ZMod p) := (card ▸ zmodCyclicMulEquiv cyclic).symm
-  let δ : FusionGrading k C (Multiplicative (ZMod p)) := {
-    degree := fun i => e (γ.degree i)
-    mul_degree := fun i j l c => by rw [γ.mul_degree i j l c, map_mul] }
-  exact ⟨δ, e.surjective.comp surj⟩
+  exact ⟨γ.coarsen e.toMonoidHom, e.surjective.comp surj⟩
 
 /-- A nontrivial central object which becomes the unit after forgetting
 its half-braiding gives an actual faithful nontrivial cyclic grading. -/

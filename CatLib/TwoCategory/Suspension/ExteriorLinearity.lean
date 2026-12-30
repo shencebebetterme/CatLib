@@ -6,7 +6,7 @@ Created: 2026-12-27 15:38:14 +08:00
 module
 
 public import CatLib.TwoCategory.Suspension.RelativeTensor
-public import CatLib.CategoryTheory.Abelian.FiniteModules.VectFunctor
+public import CatLib.TensorCategory.Module.LineatorHom
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 /-! # Right linearity of the exterior pairing
@@ -59,9 +59,9 @@ def exteriorLineator (X : Mod C A) (Y : Mod C B) (Z : C) :
 /-- Right tensoring commutes with the exterior pairing. -/
 instance exteriorRightLinear (B : C) [MonObj B] (X : Mod C A) :
     (exteriorRight B X).RightLinear C := by
-  refine FiniteModules.rightLinearOfLineator (exteriorRight B X) (exteriorLineator X)
+  refine ModuleLineator.ofRightTensorHom (exteriorRight B X) (exteriorLineator X)
     (fun Y {Z W} f => Mod.hom_ext _ _ ?_) (fun {Y Y'} f Z => Mod.hom_ext _ _ ?_)
-    (fun Y Z W => Mod.hom_ext _ _ ?_) (fun Y => Mod.hom_ext _ _ ?_)
+    (fun Y Z W => Mod.hom_ext _ _ ?_)
   · simp only [Mod.comp_hom', exteriorRight_map]
     exact associator_naturality_right X.X Y.X f
   · change ((exteriorRight B X).map f).hom ▷ Z ≫ (α_ X.X Y'.X Z).hom =
@@ -72,8 +72,6 @@ instance exteriorRightLinear (B : C) [MonObj B] (X : Mod C A) :
     change (α_ X.X Y.X (Z ⊗ W)).hom ≫ X.X ◁ (α_ Y.X Z W).inv =
       (α_ (X.X ⊗ Y.X) Z W).inv ≫ (α_ X.X Y.X Z).hom ▷ W ≫ (α_ X.X (Y.X ⊗ Z) W).hom
     monoidal
-  · simp only [Mod.comp_hom', exteriorRight_map]
-    exact (rightUnitor_tensor_hom X.X Y.X)
 
 /-- Naturality of the right lineator in the first argument. -/
 theorem exteriorLineator_naturality {X X' : Mod C A} (f : X ⟶ X') (Y : Mod C B) (Z : C) :

@@ -46,10 +46,7 @@ theorem grading_of_index_two (S : Finset ι) {u : ι} (hu : B.basis u = 1) (unit
       mul_nonneg (mul_nonneg (by exact_mod_cast B.mul_nonneg a i k) (dp i).le) (dp k).le
     let f := B.fpDimRingHom ⟨u, hu⟩ h
     have row (i : ι) : ∑ k, p i k = d a * d i ^ 2 := by
-      have eq := f.map_mul (B.basis a) (B.basis i)
-      conv at eq => lhs; rw [← B.sum_coeff_smul a i, map_sum]
-      have prod : ∑ k, (B.coeff a i k : ℝ) * f (B.basis k) = f (B.basis a) * f (B.basis i) := by
-        simpa [map_zsmul, zsmul_eq_mul] using eq
+      have prod := (B.character_mul_basis f a i).symm
       calc
         _ = (∑ k, (B.coeff a i k : ℝ) * f (B.basis k)) * d i := by
           rw [sum_mul]; apply sum_congr rfl; intro k _

@@ -54,7 +54,7 @@ variable {E}
 
 omit [MonoidalPreadditive P] [Fintype ι] in
 /-- The product of canonical morphisms is dinatural in its second object. -/
-theorem mulIota_dinatural_right (hE : IsBilinear E k)
+theorem mulIota_dinatural_right (hE : LinearTensorProduct.IsBilinear E k)
     (h : CenterInduction.IsSplitSemisimple k X) (Z Z' W W' U U' : B) [ExactPairing Z Z']
     [ExactPairing W W'] [ExactPairing U U'] (f : W ⟶ U) :
     E.obj (Z', Z) ◁ emap E (rightMate W W' U U' f) (𝟙 W) ≫ mulIota E X' h Z Z' W W' =
@@ -81,7 +81,7 @@ theorem mulIota_dinatural_right (hE : IsBilinear E k)
 
 omit [MonoidalPreadditive P] [Fintype ι] in
 /-- The product of canonical morphisms is dinatural in its first object. -/
-theorem mulIota_dinatural_left (hE : IsBilinear E k)
+theorem mulIota_dinatural_left (hE : LinearTensorProduct.IsBilinear E k)
     (h : CenterInduction.IsSplitSemisimple k X) (Z Z' U U' W W' : B) [ExactPairing Z Z']
     [ExactPairing U U'] [ExactPairing W W'] (f : Z ⟶ U) :
     emap E (rightMate Z Z' U U' f) (𝟙 Z) ▷ E.obj (W', W) ≫ mulIota E X' h Z Z' W W' =
@@ -113,7 +113,7 @@ noncomputable def mulLeft (h : CenterInduction.IsSplitSemisimple k X) (Z Z' : B)
   ∑ b, E.obj (Z', Z) ◁ prj E X X' b ≫ mulIota E X' h Z Z' (X b) (X' b)
 
 /-- The restricted multiplication on a canonical morphism of the second factor. -/
-theorem whiskerLeft_iota_mulLeft (hE : IsBilinear E k)
+theorem whiskerLeft_iota_mulLeft (hE : LinearTensorProduct.IsBilinear E k)
     (h : CenterInduction.IsSplitSemisimple k X) (Z Z' W W' : B) [ExactPairing Z Z']
     [ExactPairing W W'] :
     E.obj (Z', Z) ◁ iota E X' h W W' ≫ mulLeft E X' h Z Z' = mulIota E X' h Z Z' W W' :=
@@ -123,7 +123,7 @@ theorem whiskerLeft_iota_mulLeft (hE : IsBilinear E k)
 
 omit [MonoidalPreadditive P] in
 /-- The restricted multiplication is dinatural. -/
-theorem mulLeft_dinatural (hE : IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
+theorem mulLeft_dinatural (hE : LinearTensorProduct.IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
     (Z Z' U U' : B) [ExactPairing Z Z'] [ExactPairing U U'] (f : Z ⟶ U) :
     emap E (rightMate Z Z' U U' f) (𝟙 Z) ▷ coendObj E X X' ≫ mulLeft E X' h Z Z' =
       emap E (𝟙 U') f ▷ coendObj E X X' ≫ mulLeft E X' h U U' := by
@@ -139,7 +139,7 @@ noncomputable def mul (h : CenterInduction.IsSplitSemisimple k X) :
   ∑ a, prj E X X' a ▷ coendObj E X X' ≫ mulLeft E X' h (X a) (X' a)
 
 /-- The multiplication on a canonical morphism of the first factor. -/
-theorem whiskerRight_iota_mul (hE : IsBilinear E k)
+theorem whiskerRight_iota_mul (hE : LinearTensorProduct.IsBilinear E k)
     (h : CenterInduction.IsSplitSemisimple k X) (Z Z' : B) [ExactPairing Z Z'] :
     iota E X' h Z Z' ▷ coendObj E X X' ≫ mul E X' h = mulLeft E X' h Z Z' :=
   map_iota_desc X' (tensorRight (coendObj E X X')) hE h
@@ -147,7 +147,7 @@ theorem whiskerRight_iota_mul (hE : IsBilinear E k)
     (fun Z Z' U U' _ _ f => mulLeft_dinatural X' hE h Z Z' U U' f) Z Z'
 
 /-- **The multiplication on a pair of canonical morphisms.** -/
-theorem iota_tensorHom_iota_mul (hE : IsBilinear E k)
+theorem iota_tensorHom_iota_mul (hE : LinearTensorProduct.IsBilinear E k)
     (h : CenterInduction.IsSplitSemisimple k X) (Z Z' W W' : B) [ExactPairing Z Z']
     [ExactPairing W W'] :
     (iota E X' h Z Z' ⊗ₘ iota E X' h W W') ≫ mul E X' h = mulIota E X' h Z Z' W W' := by

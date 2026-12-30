@@ -7,6 +7,7 @@ module
 
 public import CatLib.TensorCategory.Deequivariantization.CentralBaseChange
 public import CatLib.TensorCategory.Condensation.BraidedBaseChange
+public import CatLib.TensorCategory.Condensation.FreeTensor
 
 /-! # Tensor equivalence of module categories along an isomorphism of commutative algebras -/
 
@@ -19,18 +20,6 @@ open Functor.LaxMonoidal
 set_option backward.isDefEq.respectTransparency false
 
 variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
-
-/-- The ambient braiding supplies the central structure of every commutative algebra. -/
-@[instance_reducible] def braidedCentralMonObj (A : Mon C) [IsCommMonObj A.X] : CentralMonObj A.X where
-  half := ((Center.ofBraided C).obj A.X).2
-  one X := by
-    change η[A.X] ▷ X ≫ (β_ A.X X).hom = _
-    rw [braiding_naturality_left, braiding_tensorUnit_left]
-  mul X := by
-    change μ[A.X] ▷ X ≫ (β_ A.X X).hom = _
-    rw [braiding_naturality_left, braiding_tensor_left_hom]
-    rfl
-  comm := IsCommMonObj.mul_comm A.X
 
 variable {A B : Mon C} [IsCommMonObj A.X] [IsCommMonObj B.X] (e : A ≅ B)
 local instance : CentralMonObj A.X := braidedCentralMonObj A

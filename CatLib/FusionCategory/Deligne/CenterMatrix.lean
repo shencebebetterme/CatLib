@@ -38,28 +38,6 @@ private theorem crossing_hom (Z : Center C) (M : Mat_ C) :
       reindexMap (M := tensorFamily ((J).obj Z.1) M) (N := tensorFamily M ((J).obj Z.1))
         (Equiv.prodComm _ _) (fun t => (Z.2.β (M.X t.2)).hom) := rfl
 
-omit [MonoidalPreadditive C] in
-private theorem assoc_hom (M N P : Mat_ C) : (α_ M N P).hom =
-    reindexMap (M := tensorFamily (tensorFamily M N) P) (N := tensorFamily M (tensorFamily N P))
-      (Equiv.prodAssoc M.ι N.ι P.ι) (fun i => (α_ (M.X i.1.1) (N.X i.1.2) (P.X i.2)).hom) := rfl
-
-omit [MonoidalPreadditive C] in
-private theorem assoc_inv (M N P : Mat_ C) : (α_ M N P).inv =
-    reindexMap (M := tensorFamily M (tensorFamily N P)) (N := tensorFamily (tensorFamily M N) P)
-      (Equiv.prodAssoc M.ι N.ι P.ι).symm (fun i => (α_ (M.X i.1) (N.X i.2.1) (P.X i.2.2)).inv) := by
-  change reindexMap _ _ = _
-  congr 1
-  funext i
-  exact Category.id_comp _
-
-omit [MonoidalPreadditive C] in
-private theorem whisker_left (M : Mat_ C) {P Q : Mat_ C} (g : P ⟶ Q) :
-    M ◁ g = kronecker (𝟙 M) g := rfl
-
-omit [MonoidalPreadditive C] in
-private theorem whisker_right {M N : Mat_ C} (f : M ⟶ N) (P : Mat_ C) :
-    f ▷ P = kronecker f (𝟙 P) := rfl
-
 /-- The half-braiding of the singleton in the additive envelope. -/
 def singletonHalf (Z : Center C) : HalfBraiding ((J).obj Z.1) where
   β := singletonCrossing Z
@@ -76,7 +54,7 @@ def singletonHalf (Z : Center C) : HalfBraiding ((J).obj Z.1) where
       (Z.2.β _).hom ≫ (f i j ⊗ₘ (𝟙 X) PUnit.unit PUnit.unit)
     erw [Mat_.id_apply_self, id_tensorHom, tensorHom_id, Z.2.naturality]
   monoidal M N := by
-    simp only [whisker_left, whisker_right, assoc_hom, assoc_inv, crossing_hom,
+    simp only [whisker_left, whisker_right, associator_hom, associator_inv, crossing_hom,
       id_eq_reindex, kronecker_reindex, reindexMap_comp]
     refine reindexMap_congr (fun i => rfl) (fun i => ?_)
     rcases i with ⟨⟨⟩,a,b⟩
@@ -140,14 +118,6 @@ instance (k : Type*) [Field k] [Linear k C] [MonoidalLinear k C] :
   map_smul f c := Center.ext _ _ ((J).map_smul c f.f)
 
 omit [MonoidalPreadditive C] in
-private theorem singletonTensor_hom (X Y : C) : (singletonTensorIso X Y).hom =
-    reindexMap (M := tensorFamily ((J).obj X) ((J).obj Y)) (N := (J).obj (X ⊗ Y))
-      (Equiv.punitProd PUnit) (fun _ => 𝟙 _) := by
-  funext ⟨⟨⟩,⟨⟩⟩ ⟨⟩
-  exact (reindexMap_apply (M := tensorFamily ((J).obj X) ((J).obj Y)) (N := (J).obj (X ⊗ Y))
-    (Equiv.punitProd PUnit) (fun _ => 𝟙 _) (PUnit.unit, PUnit.unit)).symm
-
-omit [MonoidalPreadditive C] in
 private theorem unit_crossing (M : Mat_ C) :
     (singletonCrossing (𝟙_ (Center C)) M).hom = (λ_ M).hom ≫ (ρ_ M).inv := by
   have a : (λ_ M).hom = reindexMap (M := tensorFamily unitFamily M) (N := M)
@@ -169,7 +139,7 @@ theorem tensor_crossing (X Y : Center C) (M : Mat_ C) :
       (J).obj X.1 ◁ (singletonCrossing Y M).hom ≫ (α_ _ _ _).inv ≫
       (singletonCrossing X M).hom ▷ (J).obj Y.1 ≫ (α_ _ _ _).hom) ≫
       M ◁ (singletonTensorIso X.1 Y.1).hom := by
-  simp only [whisker_left, whisker_right, assoc_hom, assoc_inv, crossing_hom,
+  simp only [whisker_left, whisker_right, associator_hom, associator_inv, crossing_hom,
     singletonTensor_hom, id_eq_reindex, kronecker_reindex, reindexMap_comp]
   refine reindexMap_congr (fun i => rfl) (fun i => ?_)
   rcases i with ⟨⟨⟨⟩,⟨⟩⟩,i⟩

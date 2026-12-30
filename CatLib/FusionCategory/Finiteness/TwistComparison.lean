@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Finiteness.BaseChangeModels
 public import CatLib.FusionCategory.Center.IdentityAutTransport
-public import CatLib.TensorCategory.Semisimple.GradingCharacter
+public import CatLib.CategoryTheory.Semisimple.ScalarIso
 public import CatLib.CategoryTheory.Semisimple.FiniteNaturalMaps
 
 /-! # Comparing twists along braided extensions
@@ -74,19 +74,15 @@ theorem iso_of_simple {X Y : B} [Simple X] [Simple Y] (i : a.F.obj X ≅ a.F.obj
 end BraidedBaseChange
 
 namespace TwistComparison
-variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+variable (k : Type*) [Field k] {C : Type*} [Category* C]
     [FusionCategory k C] (u : SimpleClass C → kˣ)
 
 /-- Natural automorphism with prescribed eigenvalues. -/
 def eigen : 𝟭 C ≅ 𝟭 C :=
-  Semisimple.isoOfSimpleComponents k (split_of_isAlgClosed C k)
-    (IsMultifusionCategory.semisimple (k := k)) (𝟭 C) (𝟭 C)
-    (fun i => TensorIdentityAut.scalarIso k (u i) i.rep)
+  TensorIdentityAut.isoOfScalars k (IsMultifusionCategory.semisimple (k := k)) u
 
 theorem eigen_app (i : SimpleClass C) : (eigen k u).hom.app i.rep = (u i : k) • 𝟙 i.rep :=
-  Semisimple.isoOfSimpleComponents_hom_app k (split_of_isAlgClosed C k)
-    (IsMultifusionCategory.semisimple (k := k)) (𝟭 C) (𝟭 C)
-    (fun j => TensorIdentityAut.scalarIso k (u j) j.rep) i
+  TensorIdentityAut.isoOfScalars_app k (IsMultifusionCategory.semisimple (k := k)) u i
 
 end TwistComparison
 end CatLib

@@ -5,6 +5,7 @@ Created: 2026-12-18 21:06:48 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.PointedNeutral
 public import CatLib.FusionCategory.Braid.Stabilizer
 
 /-! # Fourth powers in dimensions of nondegenerate braided categories -/
@@ -23,27 +24,14 @@ local notation "P" => ClosedSimpleClasses.invertibles k C
 local notation "B" => fusionBasedRingData (C := C) k
 
 attribute [local instance] Abelian.hasFiniteBiproducts
-variable [CharZero k] [BraidedFusionCategory k C] [Fintype (SimpleClass C)]
+variable [BraidedFusionCategory k C] [Fintype (SimpleClass C)]
 
 /-- The number of universal degrees equals the number of invertible simples. -/
 theorem universal_card (nd : IsMugerNondegenerate C) :
     Nat.card (fusionUniversalGradingGroup k C) = (Finset.univ.filter (P).mem).card := by
-  let := fusionUniversalGradingGroup_finite k C
-  let := Fintype.ofFinite (U)
-  have e : (P).centralizer.property = (γ).neutralClasses.property := by
-    rw [ClosedSimpleClasses.centralizer,centralizerClasses_property,
-      ClosedSimpleClasses.invertibles_property,(adjoint_pointed_centralizers (k := k) nd).2,
-      ← fusionUniversalGrading_neutral k C]
-    rfl
-  have eq : (P).centralizer = (γ).neutralClasses :=
-    le_antisymm ((ClosedSimpleClasses.property_le_iff ..).mp e.le)
-      ((ClosedSimpleClasses.property_le_iff ..).mp e.ge)
-  have dim := (P).fpDim_mul_centralizer_of_ambient_nondegenerate nd
-  rw [eq,(γ).faithful_iff_fpDim.mp (fusionUniversalGrading_faithful k C),
-    ClosedSimpleClasses.fpDim_eq_card_of_invertible k (P) (fun _ hg => hg)] at dim
-  have c := mul_right_cancel₀ (γ).neutralClasses.fpDim_pos.ne' dim
-  rw [Nat.card_eq_fintype_card]
-  exact_mod_cast c.symm
+  rw [card_universalGradingGroup_eq_card_units k nd,
+    ← Nat.card_congr (ClosedSimpleClasses.invertibleLabelsEquiv k (C := C)),
+    Nat.card_eq_fintype_card,Fintype.card_subtype]
 
 /-- Counting invertibles by degree leaves an empty fiber if two invertibles
 belong to the neutral component. -/

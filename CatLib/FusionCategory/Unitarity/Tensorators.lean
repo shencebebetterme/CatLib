@@ -5,6 +5,7 @@ Created: 2026-12-19 03:51:18 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Dagger.UnitaryMap
 public import CatLib.FusionCategory.Unitarity.Functors
 public import CatLib.TensorCategory.Unitary.StandardDuality
 
@@ -70,11 +71,6 @@ theorem step_pre (k f : B ⟶ E) (e : A ≅ B) (h : IsUnitaryIso e) :
 theorem step_unit (e : A ≅ B) (h : IsUnitaryIso e) :
     step e.hom e.hom = e.hom := by unfold IsUnitaryIso at h; simp [step,h]
 end
-
-theorem map_unitary [DaggerCategory C] [DaggerCategory D] {F : C ⥤ D} (h : PreservesDagger F)
-    {X Y : C} {e : X ≅ Y} (u : IsUnitaryIso e) : IsUnitaryIso (F.mapIso e) := by
-  change dagger (F.map e.hom) = F.map e.inv
-  rw [← h,u]
 
 variable [UnitaryFusionCategory C] [UnitaryFusionCategory D]
 variable {F : C ⥤ D} (h : PreservesDagger F) (K M : F.CoreMonoidal)

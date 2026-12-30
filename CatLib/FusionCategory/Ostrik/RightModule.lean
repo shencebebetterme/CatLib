@@ -10,7 +10,7 @@ public import CatLib.TensorCategory.Bimodule.ExactModule
 public import CatLib.FusionCategory.Ostrik.Equivalence
 public import CatLib.FusionCategory.Ostrik.Representable
 public import CatLib.FusionCategory.Ostrik.Separable
-public import CatLib.CategoryTheory.Abelian.FiniteModules.VectFunctor
+public import CatLib.TensorCategory.Module.LineatorHom
 public import CatLib.TensorCategory.ModuleEquivalenceInverse
 public import CatLib.TensorCategory.Module.FiniteModules
 public import CatLib.TensorCategory.Module.MoritaBimodules
@@ -60,7 +60,7 @@ noncomputable def rightModuleLineator (hiso : ∀ (X : C) (n : M), IsIso (tau ih
 @[instance_reducible]
 noncomputable def toRightModuleLeftLinear (hiso : ∀ (X : C) (n : M), IsIso (tau ih X n)) :
     (toRightModule ih).LeftLinear C :=
-  FiniteModules.leftLinearOfLineator (toRightModule ih) (rightModuleLineator ih hiso)
+  ModuleLineator.ofTensorHom (toRightModule ih) (rightModuleLineator ih hiso)
     (fun f n => by
       apply Monad.Algebra.Hom.ext
       simp only [Monad.Algebra.comp_f, RightModules.actionHomLeft_f]
@@ -73,7 +73,6 @@ noncomputable def toRightModuleLeftLinear (hiso : ∀ (X : C) (n : M), IsIso (ta
       apply Monad.Algebra.Hom.ext
       simp only [Monad.Algebra.comp_f, RightModules.actionHomRight_f]
       exact tau_associativity ih X Y n)
-    (fun n => Monad.Algebra.Hom.ext (tau_unitality ih n))
 
 /-- The functor to right modules is an equivalence when `m` generates, the lineators at `m` are
 isomorphisms, the algebra of internal endomorphisms is separable and idempotents split in `M`. -/

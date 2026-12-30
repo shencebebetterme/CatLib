@@ -52,7 +52,7 @@ noncomputable def kl (h : CenterInduction.IsSplitSemisimple k X) {v₁ v₂ w₁
     E.obj (v₁, v₂) ⟶ E.obj (w₁, w₂) ⊗ coendObj E X X' :=
   emap E a g ≫ δ E (w₁, w₂) (Z', Z) ≫ E.obj (w₁, w₂) ◁ iota E X' h Z Z'
 
-variable (hE : IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
+variable (hE : LinearTensorProduct.IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
 
 omit [BraidedCategory B] [MonoidalPreadditive P] [Fintype ι] [MonoidalPreadditive B]
   [MonoidalLinear k B] [Linear k P] in

@@ -55,6 +55,6 @@ theorem ribbon_pair_scalar {V : X.C} {W : Y.C} {a b : k}
     (hV : r.θ.hom.app V = a • 𝟙 V) (hW : s.θ.hom.app W = b • 𝟙 W) :
     (p.ribbon r s).θ.hom.app (p.F.obj V ⊗ p.G.obj W) = (a * b) • 𝟙 (p.F.obj V ⊗ p.G.obj W) := by
   rw [p.ribbon_pair, hV, hW]
-  exact p.isDeligneProduct.map_smul_id_smul_id a b V W
+  exact p.isDeligneProduct.isBilinear.map_smul_id_smul_id a b V W
 
 end CatLib.Witt.Product

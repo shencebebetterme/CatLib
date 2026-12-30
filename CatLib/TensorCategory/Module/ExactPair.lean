@@ -102,20 +102,9 @@ linearity conditions and exactness in the acting argument. -/
 theorem RestrictAction.linearOfTensorFunctor :
     letI := RestrictAction.action F M
     LinearModuleCategory C M k := by
-  let := RestrictAction.action F M
-  let : PreservesFiniteLimits F :=
-    (Functor.preservesFiniteLimits_iff_forall_exact_map_and_mono F).mpr
-      fun S h => ⟨(IsTensorFunctor.exactSeq (k := k) S h).exact,
-        (IsTensorFunctor.exactSeq (k := k) S h).mono_f⟩
-  let : PreservesFiniteColimits F :=
-    (Functor.preservesFiniteColimits_iff_forall_exact_map_and_epi F).mpr
-      fun S h => ⟨(IsTensorFunctor.exactSeq (k := k) S h).exact,
-        (IsTensorFunctor.exactSeq (k := k) S h).epi_g⟩
-  exact {
-    additive_left X := inferInstanceAs (actionLeft M (F.obj X)).Additive
-    linear_left X := inferInstanceAs ((actionLeft M (F.obj X)).Linear k)
-    linear_right m := inferInstanceAs ((F ⋙ actionRight D m).Linear k)
-    leftExact_right m := inferInstanceAs (PreservesFiniteLimits (F ⋙ actionRight D m))
-    rightExact_right m := inferInstanceAs (PreservesFiniteColimits (F ⋙ actionRight D m)) }
+  have h := (isTensorFunctor_iff_faithfulExactLinear k F).mp inferInstance
+  let := h.preservesFiniteLimits
+  let := h.preservesFiniteColimits
+  exact RestrictAction.linearOfExact F k
 
 end CatLib

@@ -89,28 +89,6 @@ structure RightModuleFunctor [MonoidalRightAction C M] [MonoidalRightAction C N]
 
 attribute [instance] LeftModuleFunctor.leftLinear RightModuleFunctor.rightLinear
 
-/-- A *`C`-`D`-bimodule functor*: a left `C`-module functor that is a right `D`-module functor,
-the two lineators compatible with the middle associativity isomorphisms of `M` and `N`.
-Definition 2.2.7 only says that bimodule functors are defined similarly; this compatibility is the
-usual one.
-Dictionary: `f = δₗ = μₗ⁻¹` on the left, `f = δᵣ = μᵣ⁻¹` on the right.
-Width: `M`, `N` are only preadditive and `k`-linear; the actions are asked neither `k`-linear nor
-right exact, beyond `BimoduleAction`.
-See more: Douglas–Schommer-Pries–Snyder, Dualizable tensor categories, Definition 2.2.7.
-Catalogue: qt-def-module-functor-2. -/
-structure BimoduleFunctor (D : Type u₄) [Category.{v₄} D] [MonoidalCategory D]
-    [MonoidalLeftAction C M] [MonoidalRightAction D M] [BimoduleAction C D M]
-    [MonoidalLeftAction C N] [MonoidalRightAction D N] [BimoduleAction C D N]
-    extends LeftModuleFunctor k C M N where
-  [rightLinear : functor.RightLinear D]
-  μ_middleAssoc (c : C) (m : M) (d : D) :
-    μₗ functor c m ⊵ᵣ d ≫
-        μᵣ functor (c ⊙ₗ m) d ≫ functor.map (BimoduleAction.middleAssoc c m d).hom =
-      (BimoduleAction.middleAssoc (B := D) c (functor.obj m) d).hom ≫ c ⊴ₗ μᵣ functor m d ≫
-        μₗ functor c (m ⊙ᵣ d)
-
-attribute [instance] BimoduleFunctor.rightLinear
-
 variable {k M N}
 
 /-- A *left `C`-module transformation* `η : F ⟶ G` of left `C`-module functors: a natural
@@ -232,7 +210,7 @@ namespace LeftExactModuleFunctor
 
 section RightAction
 
-variable [MonoidalLeftAction C M] [MonoidalRightAction D M] [BimoduleAction C D M]
+variable [MonoidalLeftAction C M] [MonoidalRightAction D M] [CatLib.BimoduleCategory C D M]
   [MonoidalLeftAction C N]
   [∀ d : D, (MonoidalRightAction.actionRight M d).Additive]
   [∀ d : D, (MonoidalRightAction.actionRight M d).Linear k]
@@ -269,7 +247,7 @@ instance rightAction : MonoidalRightAction D (LeftExactModuleFunctor k C N M) wh
       ((MonoidalRightAction.curriedAction D M).map g),
     fun c n => by
       have hg : NatTrans.IsLeftLinear C ((MonoidalRightAction.curriedAction D M).map g) :=
-        ((BimoduleAction.rightMul C D M).map g).2
+        fun c m => (CatLib.BimoduleCategory.naturality g c m).symm
       simp only [Functor.whiskerLeft_app, Functor.LeftLinear.comp_μₗ, Functor.comp_obj,
         reassoc_of% (hg c (F.functor.obj n)), Category.assoc, NatTrans.naturality]⟩
   actionAssocIso F d d' := isoMk
@@ -278,19 +256,19 @@ instance rightAction : MonoidalRightAction D (LeftExactModuleFunctor k C N M) wh
       simp only [MonoidalRightAction.actionHomLeft_tensor, actionRightObj_functor,
         Functor.comp_obj, Category.assoc, Iso.inv_hom_id, Category.comp_id])) (fun c n => by
       show c ⊴ₗ (αᵣ (F.functor.obj n) d d').hom ≫
-          (BimoduleAction.middleAssoc c (F.functor.obj n ⊙ᵣ d) d').inv ≫
-            ((BimoduleAction.middleAssoc c (F.functor.obj n) d).inv ≫ μₗ F.functor c n ⊵ᵣ d) ⊵ᵣ d' =
-        ((BimoduleAction.middleAssoc c (F.functor.obj n) (d ⊗ d')).inv ≫
+          (CatLib.BimoduleCategory.middleAssocIso c (F.functor.obj n ⊙ᵣ d) d').inv ≫
+            ((CatLib.BimoduleCategory.middleAssocIso c (F.functor.obj n) d).inv ≫ μₗ F.functor c n ⊵ᵣ d) ⊵ᵣ d' =
+        ((CatLib.BimoduleCategory.middleAssocIso c (F.functor.obj n) (d ⊗ d')).inv ≫
           μₗ F.functor c n ⊵ᵣ (d ⊗ d')) ≫ (αᵣ (F.functor.obj (c ⊙ₗ n)) d d').hom
       simp only [MonoidalRightAction.comp_actionHomLeft, MonoidalRightAction.actionHomLeft_tensor,
         Category.assoc, Iso.inv_hom_id, Category.comp_id]
       have hp : c ⊴ₗ (αᵣ (F.functor.obj n) d d').hom ≫
-          (BimoduleAction.middleAssoc c (F.functor.obj n ⊙ᵣ d) d').inv ≫
-            (BimoduleAction.middleAssoc c (F.functor.obj n) d).inv ⊵ᵣ d' =
-          (BimoduleAction.middleAssoc c (F.functor.obj n) (d ⊗ d')).inv ≫
+          (CatLib.BimoduleCategory.middleAssocIso c (F.functor.obj n ⊙ᵣ d) d').inv ≫
+            (CatLib.BimoduleCategory.middleAssocIso c (F.functor.obj n) d).inv ⊵ᵣ d' =
+          (CatLib.BimoduleCategory.middleAssocIso c (F.functor.obj n) (d ⊗ d')).inv ≫
             (αᵣ (c ⊙ₗ F.functor.obj n) d d').hom := by
-        rw [← cancel_epi (BimoduleAction.middleAssoc c (F.functor.obj n) (d ⊗ d')).hom,
-          reassoc_of% (BimoduleAction.pentagon_right c (F.functor.obj n) d d'),
+        rw [← cancel_epi (CatLib.BimoduleCategory.middleAssocIso c (F.functor.obj n) (d ⊗ d')).hom,
+          reassoc_of% (CatLib.BimoduleCategory.pentagon_right c (F.functor.obj n) d d'),
           Iso.hom_inv_id_assoc, Iso.hom_inv_id_assoc, MonoidalRightAction.hom_inv_actionHomLeft,
           Category.comp_id]
       rw [reassoc_of% hp])
@@ -300,11 +278,11 @@ instance rightAction : MonoidalRightAction D (LeftExactModuleFunctor k C N M) wh
       simp only [MonoidalRightAction.unit_actionHomRight, actionRightObj_functor,
         Functor.comp_obj, Category.assoc, Iso.inv_hom_id, Category.comp_id])) (fun c n => by
       show c ⊴ₗ (ρᵣ (F.functor.obj n)).hom ≫ μₗ F.functor c n =
-        ((BimoduleAction.middleAssoc c (F.functor.obj n) (𝟙_ D)).inv ≫
+        ((CatLib.BimoduleCategory.middleAssocIso c (F.functor.obj n) (𝟙_ D)).inv ≫
           μₗ F.functor c n ⊵ᵣ 𝟙_ D) ≫ (ρᵣ (F.functor.obj (c ⊙ₗ n))).hom
       simp only [MonoidalRightAction.unit_actionHomRight, Category.assoc, Iso.inv_hom_id,
         Category.comp_id]
-      rw [← BimoduleAction.triangle_right (B := D)]
+      rw [← CatLib.BimoduleCategory.triangle_right (D := D)]
       simp only [Category.assoc, Iso.inv_hom_id_assoc])
   actionHom_def _ _ := rfl
   actionHomRight_id c F := by
@@ -348,7 +326,7 @@ section LeftAction
 
 variable (E : Type u₅) [Category.{v₅} E] [MonoidalCategory E]
   [MonoidalLeftAction C M] [MonoidalLeftAction C N] [MonoidalRightAction E N]
-  [BimoduleAction C E N]
+  [CatLib.BimoduleCategory C E N]
   [∀ e : E, (MonoidalRightAction.actionRight N e).Additive]
   [∀ e : E, (MonoidalRightAction.actionRight N e).Linear k]
   [∀ e : E, PreservesFiniteLimits (MonoidalRightAction.actionRight N e)]
@@ -379,7 +357,7 @@ instance leftAction : MonoidalLeftAction E (LeftExactModuleFunctor k C N M) wher
       F.functor,
     fun c n => by
       have hg : NatTrans.IsLeftLinear C ((MonoidalRightAction.curriedAction E N).map g) :=
-        ((BimoduleAction.rightMul C E N).map g).2
+        fun c m => (CatLib.BimoduleCategory.naturality g c m).symm
       simp only [Functor.whiskerRight_app, Functor.LeftLinear.comp_μₗ, Functor.comp_obj,
         μₗ_naturality_right_assoc, ← Functor.map_comp, hg c n, Category.assoc]⟩
   actionHomRight e _ _ η := ⟨Functor.whiskerLeft (MonoidalRightAction.actionRight N e)
@@ -398,17 +376,17 @@ instance leftAction : MonoidalLeftAction E (LeftExactModuleFunctor k C N M) wher
         Category.comp_id])) (fun c n => by
       show c ⊴ₗ F.functor.map (αᵣ n e e').hom ≫
           (μₗ F.functor c ((n ⊙ᵣ e) ⊙ᵣ e') ≫
-            F.functor.map (BimoduleAction.middleAssoc c (n ⊙ᵣ e) e').inv) ≫
-              F.functor.map ((BimoduleAction.middleAssoc c n e).inv ⊵ᵣ e') =
+            F.functor.map (CatLib.BimoduleCategory.middleAssocIso c (n ⊙ᵣ e) e').inv) ≫
+              F.functor.map ((CatLib.BimoduleCategory.middleAssocIso c n e).inv ⊵ᵣ e') =
         (μₗ F.functor c (n ⊙ᵣ (e ⊗ e')) ≫
-          F.functor.map (BimoduleAction.middleAssoc c n (e ⊗ e')).inv) ≫
+          F.functor.map (CatLib.BimoduleCategory.middleAssocIso c n (e ⊗ e')).inv) ≫
             F.functor.map (αᵣ (c ⊙ₗ n) e e').hom
       simp only [Category.assoc, μₗ_naturality_right_assoc, ← F.functor.map_comp]
-      have hp : c ⊴ₗ (αᵣ n e e').hom ≫ (BimoduleAction.middleAssoc c (n ⊙ᵣ e) e').inv ≫
-            (BimoduleAction.middleAssoc c n e).inv ⊵ᵣ e' =
-          (BimoduleAction.middleAssoc c n (e ⊗ e')).inv ≫ (αᵣ (c ⊙ₗ n) e e').hom := by
-        rw [← cancel_epi (BimoduleAction.middleAssoc c n (e ⊗ e')).hom,
-          reassoc_of% (BimoduleAction.pentagon_right c n e e'), Iso.hom_inv_id_assoc,
+      have hp : c ⊴ₗ (αᵣ n e e').hom ≫ (CatLib.BimoduleCategory.middleAssocIso c (n ⊙ᵣ e) e').inv ≫
+            (CatLib.BimoduleCategory.middleAssocIso c n e).inv ⊵ᵣ e' =
+          (CatLib.BimoduleCategory.middleAssocIso c n (e ⊗ e')).inv ≫ (αᵣ (c ⊙ₗ n) e e').hom := by
+        rw [← cancel_epi (CatLib.BimoduleCategory.middleAssocIso c n (e ⊗ e')).hom,
+          reassoc_of% (CatLib.BimoduleCategory.pentagon_right c n e e'), Iso.hom_inv_id_assoc,
           Iso.hom_inv_id_assoc, MonoidalRightAction.hom_inv_actionHomLeft, Category.comp_id]
       rw [hp])
   actionUnitIso F := isoMk
@@ -421,10 +399,10 @@ instance leftAction : MonoidalLeftAction E (LeftExactModuleFunctor k C N M) wher
         Category.comp_id])) (fun c n => by
       show c ⊴ₗ F.functor.map (ρᵣ n).hom ≫ μₗ F.functor c n =
         (μₗ F.functor c (n ⊙ᵣ 𝟙_ E) ≫
-          F.functor.map (BimoduleAction.middleAssoc c n (𝟙_ E)).inv) ≫
+          F.functor.map (CatLib.BimoduleCategory.middleAssocIso c n (𝟙_ E)).inv) ≫
             F.functor.map (ρᵣ (c ⊙ₗ n)).hom
       simp only [Category.assoc, μₗ_naturality_right, ← F.functor.map_comp]
-      rw [← BimoduleAction.triangle_right (B := E), Iso.inv_hom_id_assoc])
+      rw [← CatLib.BimoduleCategory.triangle_right (D := E), Iso.inv_hom_id_assoc])
   actionHom_def _ _ := rfl
   actionHomRight_id _ _ := by
     ext n
@@ -486,11 +464,11 @@ end LeftAction
 section Bimodule
 
 variable (E : Type u₅) [Category.{v₅} E] [MonoidalCategory E]
-  [MonoidalLeftAction C M] [MonoidalRightAction D M] [BimoduleAction C D M]
+  [MonoidalLeftAction C M] [MonoidalRightAction D M] [CatLib.BimoduleCategory C D M]
   [∀ d : D, (MonoidalRightAction.actionRight M d).Additive]
   [∀ d : D, (MonoidalRightAction.actionRight M d).Linear k]
   [∀ d : D, PreservesFiniteLimits (MonoidalRightAction.actionRight M d)]
-  [MonoidalLeftAction C N] [MonoidalRightAction E N] [BimoduleAction C E N]
+  [MonoidalLeftAction C N] [MonoidalRightAction E N] [CatLib.BimoduleCategory C E N]
   [∀ e : E, (MonoidalRightAction.actionRight N e).Additive]
   [∀ e : E, (MonoidalRightAction.actionRight N e).Linear k]
   [∀ e : E, PreservesFiniteLimits (MonoidalRightAction.actionRight N e)]
@@ -502,8 +480,8 @@ common underlying functor `(e ⊙ₗ F) ⊙ᵣ d = (− ⊙ᵣ e) ⋙ F ⋙ (−
 `_D Fun^L_C(N, M)_E`, with `D` on the left and `E` on the right.
 See more: Douglas–Schommer-Pries–Snyder, Dualizable tensor categories, before Lemma 2.4.8.
 Catalogue: qt-not-bimodule-category-of-left-exact-module-functors. -/
-instance bimoduleAction : BimoduleAction E D (LeftExactModuleFunctor k C N M) where
-  middleAssoc e F d := isoMk (Iso.refl _) (fun c n => by
+noncomputable instance bimoduleAction : CatLib.BimoduleCategory E D (LeftExactModuleFunctor k C N M) :=
+  CatLib.BimoduleCategory.ofMiddleAssoc (fun e F d => isoMk (Iso.refl _) (fun c n => by
     show c ⊴ₗ 𝟙 _ ≫ μₗ (MonoidalRightAction.actionRight N e ⋙ F.functor ⋙
         MonoidalRightAction.actionRight M d) c n =
       μₗ ((MonoidalRightAction.actionRight N e ⋙ F.functor) ⋙
@@ -511,32 +489,24 @@ instance bimoduleAction : BimoduleAction E D (LeftExactModuleFunctor k C N M) wh
     simp only [Functor.comp_obj, MonoidalLeftAction.actionHomRight_id,
       Functor.LeftLinear.comp_μₗ, MonoidalRightAction.curriedAction_obj_map, Functor.comp_map,
       Category.id_comp, MonoidalRightAction.comp_actionHomLeft, Category.comp_id]
-    exact Category.assoc _ _ _)
-  middleAssoc_naturality_left f F d := by
-    ext n
-    exact (Category.comp_id _).trans (Category.id_comp _).symm
-  middleAssoc_naturality_mid e _ _ η d := by
-    ext n
-    exact (Category.comp_id _).trans (Category.id_comp _).symm
-  middleAssoc_naturality_right e F _ _ h := by
-    ext n
-    exact (Category.comp_id _).trans (Category.id_comp _).symm
-  pentagon_left e e' F d := by
-    ext n
-    show 𝟙 _ ≫ _ = _ ≫ 𝟙 _ ≫ 𝟙 _
-    simp only [Category.id_comp, Category.comp_id]
-    rfl
-  pentagon_right e F d d' := by
-    ext n
-    show 𝟙 _ ≫ _ = _ ≫ 𝟙 _ ⊵ᵣ d' ≫ 𝟙 _
-    simp only [MonoidalRightAction.id_actionHomLeft, Category.comp_id]
-    exact (Category.id_comp (obj := M) _).trans (Category.comp_id (obj := M) _).symm
-  triangle_left F d := by
-    ext n
-    exact Category.id_comp _
-  triangle_right e F := by
-    ext n
-    exact Category.id_comp _
+    exact Category.assoc _ _ _))
+    (by
+      apply CatLib.BimoduleCategory.middle_naturality_of_separate
+      all_goals
+        intros
+        ext n
+        exact (Category.comp_id _).trans (Category.id_comp _).symm)
+    (fun e e' F d => by
+      symm
+      ext n
+      show 𝟙 _ ≫ _ = _ ≫ 𝟙 _ ≫ 𝟙 _
+      simp only [Category.id_comp, Category.comp_id]
+      rfl)
+    (fun e F d d' => by
+      ext n
+      show 𝟙 _ ≫ _ = _ ≫ 𝟙 _ ⊵ᵣ d' ≫ 𝟙 _
+      simp only [MonoidalRightAction.id_actionHomLeft, Category.comp_id]
+      exact (Category.id_comp (obj := M) _).trans (Category.comp_id (obj := M) _).symm)
 
 end Bimodule
 
@@ -544,7 +514,7 @@ end LeftExactModuleFunctor
 
 end Actions
 
-/-- A `C`-`D`-bimodule category `M` (`BimoduleAction C D M`: a left `C`-action and a right
+/-- A `C`-`D`-bimodule category `M` (`CatLib.BimoduleCategory C D M`: a left `C`-action and a right
 `D`-action with a middle associator `(c ⊙ₗ m) ⊙ᵣ d ≅ c ⊙ₗ (m ⊙ᵣ d)`) is *exact* if it is exact
 as a left `C ⊠ Dᵐᵖ`-module. In DSPS's regime, the base field perfect (so that `C ⊠ Dᵐᵖ` is a finite
 tensor category, DSPS p. 34), `C` and `D` finite tensor categories and `M` a finite bimodule
@@ -558,7 +528,7 @@ See more: Douglas–Schommer-Pries–Snyder, Dualizable tensor categories, Defin
 Catalogue: qt-def-exact-bimodule-category. -/
 def IsExactBimoduleCategory (D : Type u₄) [Category.{v₄} D] [MonoidalCategory D]
     (M : Type u₂) [Category.{v₂} M] [MonoidalLeftAction C M] [MonoidalRightAction D M]
-    [BimoduleAction C D M] : Prop :=
+    [CatLib.BimoduleCategory C D M] : Prop :=
   ∀ (P : C) (Q : D) (m : M), Projective P → Projective Q → Projective ((P ⊙ₗ m) ⊙ᵣ Q)
 
 end CategoryTheory

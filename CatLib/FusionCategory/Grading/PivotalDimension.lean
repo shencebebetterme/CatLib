@@ -64,7 +64,7 @@ theorem categoricalDim_of_pivotal (faith : γ.IsFaithful) (p : PivotalStructure 
       _ = squaredNormOfIso k (p.iso.app (F.obj i.rep)) := (squaredNormOfIso_map k F (t i) (p.iso.app (F.obj i.rep))).symm
       _ = squaredNormOfIso k (p.iso.app u.rep) := (squaredNormOfIso_congr k e _ _).symm
       _ = _ := squaredNorm_pivotal k p u.rep
-  unfold BasedRingData.componentCharacterWeight categoricalDimOfIso
+  unfold BasedRingData.componentCharacterWeight BasedRingData.componentPairing categoricalDimOfIso
   rw [← Finset.sum_filter]
   symm
   calc
@@ -137,4 +137,3 @@ theorem centerCategoricalDim_of_pivotal [CharZero k] (faith : γ.IsFaithful) (p 
     γ.categoricalDim_of_pivotal faith p a b, mul_pow]
 
 end CatLib.FusionGrading
-

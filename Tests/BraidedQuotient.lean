@@ -1,0 +1,111 @@
+/-
+Copyright (c) 2026 shence.
+Authors: shence
+Created: 2026-12-30 13:03:34 +08:00
+-/
+import CatLib.FusionCategory.BraidedQuotientFibers
+
+/-! # Applications of comparison and weak terminality for braided quotients -/
+
+open CategoryTheory CategoryTheory.Limits CatLib CatLib.TensorFunctor
+noncomputable section
+
+universe s u v w y z
+
+variable {k : Type w} [Field k] [IsAlgClosed k]
+  {C : Type u} [Category.{v} C] [FusionCategory k C] [BraidedCategory C]
+
+/- The equivalence of towers does not require characteristic zero. -/
+example (T : BraidedQuotient.{s} k C) :
+    Nonempty (BraidedQuotient.{s} k T.D ≌ Under T) :=
+  ⟨T.underEquivalence⟩
+
+/- The induced character formula needs neither dominance nor linearity,
+even for a disconnected algebra and an unrelated target universe. -/
+example {D : Type y} [Category.{z} D] [FusionCategory k D] [BraidedCategory D]
+    {F : C ⥤ D} [F.Braided] {R : D ⥤ C} [R.LaxMonoidal] (a : F ⊣ R)
+    [a.IsMonoidal] {A : Mon C} (et : IsEtaleAlgebraObject A.X) (tr : tensorKernel F A.X) :
+    (Nat.card (A ⟶ R.mapMon.obj (Mon.trivial D)) : ℝ) = fusionFPDim k A.X :=
+  (card_hom_induced_eq_iff a et).mpr tr
+
+variable [CharZero k]
+
+section Unbundled
+attribute [local instance] ClosedSimpleClasses.fusionCategory
+variable {D : Type y} [Category.{z} D] [FusionCategory k D] [BraidedCategory D]
+  {B : Type*} [Category* B] [FusionCategory k B] [BraidedCategory B]
+  {Q : C ⥤ D} [Q.Braided] [Q.Additive] [Q.Linear k]
+  {F : C ⥤ B} [F.Braided] [F.Additive] [F.Linear k]
+
+/- The two targets may have different object and Hom universes. -/
+example (h : IsWeaklyTerminalBraidedQuotient k Q) (d : IsDominant F)
+    (tr : ∀ (A : C) [MonObj A], IsEtaleAlgebraObject A →
+      (∀ X, Centralizes X A) → tensorKernel F A) :
+    ∃ E : LinearBraidedEquivalence k D B, MonoidallyIsomorphic (Q ⋙ E.equiv.functor) F :=
+  h.comparison (d.weaklyTerminal_iff_etale.mpr tr)
+
+/- No anisotropy hypothesis on the target outside its Müger center. -/
+example [Fintype (SimpleClass D)] (d : IsDominant Q)
+    (an : letI := BraidedFusionCategory.ofExisting k D
+          IsCompletelyAnisotropic k (⊤ : ClosedSimpleClasses k D).centralizer.Category)
+    {U : D ⥤ B} [U.Braided] [U.Additive] [U.Linear k] (e : Q ⋙ U ≅ F) (d' : IsDominant F) :
+    U.IsEquivalence :=
+  (d.weaklyTerminal_iff_mugerCenter.mpr an).isEquivalence (d'.of_comp_iso e)
+end Unbundled
+
+section Prescribed
+variable (P Q R : BraidedQuotient.{s} k C)
+
+/- Any prescribed algebra isomorphism lifts to an equivalence carrying
+that same map, even when distinct algebra isomorphisms are available. -/
+example (f : P.algebra ≅ Q.algebra) :
+    ∃ (E : LinearBraidedEquivalence k P.D Q.D) (i : P.F ⋙ E.equiv.functor ≅ Q.F)
+      (_ : i.hom.IsMonoidal), factorAlgebraMap P.adj Q.adj i = f.hom :=
+  P.dominant.equivalence_of_induced_iso P.adj Q.dominant Q.adj f
+
+/- Realizing a composite algebra map directly or by two successive
+triangles gives a unique isomorphism preserving the comparison. -/
+example (t : P.Triangle Q) (p : Q.Triangle R) (r : P.Triangle R)
+    (h : r.algebraMap = t.algebraMap ≫ p.algebraMap) :
+    ∃! l : r.U ≅ t.U ⋙ p.U, l.hom.IsMonoidal ∧
+      Functor.whiskerLeft P.F l.hom ≫ (factorComposite t.i p.i).hom = r.i.hom :=
+  (r.algebraMap_eq_iff (t.comp p)).mp (h.trans (t.algebraMap_comp p).symm)
+
+example (h : IsWeaklyTerminalBraidedQuotient k R.F) (f : P ⟶ Q) (g : P ⟶ R) :
+    (Nat.card {u : Q ⟶ R // f ≫ u = g} : ℝ) =
+      fusionGlobalFPDim (C := P.D) k / fusionGlobalFPDim (C := Q.D) k :=
+  BraidedQuotient.card_fiber h f g
+
+/- Weak terminality does not impose uniqueness of endomorphisms. -/
+example (h : IsWeaklyTerminalBraidedQuotient k Q.F)
+    (lt : fusionGlobalFPDim (C := Q.D) k < fusionGlobalFPDim (C := C) k) :
+    ¬ Subsingleton (Q ⟶ Q) := by
+  intro sub
+  have eq := Q.card_hom h
+  have one : Nat.card (Q ⟶ Q) = 1 := Nat.card_eq_one_iff_unique.mpr ⟨sub,⟨𝟙 Q⟩⟩
+  rw [one,Nat.cast_one] at eq
+  exact lt.ne ((div_eq_one_iff_eq (zero_lt_one.trans_le
+    (one_le_fusionGlobalFPDim k Q.D)).ne').mp eq.symm).symm
+
+end Prescribed
+
+section StandardSize
+variable (Q P : BraidedQuotient.{max u v} k C)
+
+example [Injective Q] (f g : P ⟶ Q) :
+    ∃ e : Aut Q, f ≫ e.asIso.hom = g :=
+  BraidedQuotient.exists_post_automorphism (Q.injective_iff.mp inferInstance) f g
+
+example [Injective P] (f g : P ⟶ Q) :
+    ∃! e : Aut Q, f ≫ e.asIso.hom = g :=
+  P.unique_post_automorphism (P.injective_iff.mp inferInstance) f g
+
+example (h : Maximal CondensableAlgebraClass.Transparent
+    (CondensableAlgebraClass.of (induced_condensable (k := k) Q.adj))) :
+    IsCoseparator Q :=
+  Q.coseparator_iff.mpr ((Q.dominant.weaklyTerminal_iff_maximal_induced Q.adj).mpr h)
+
+example : EnoughInjectives (BraidedQuotient.{max u v} k C) := inferInstance
+example : Balanced (BraidedQuotient.{max u v} k C) := inferInstance
+
+end StandardSize

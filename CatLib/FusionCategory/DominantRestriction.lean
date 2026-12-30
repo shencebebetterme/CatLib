@@ -132,6 +132,33 @@ theorem IsDominant.restriction_le_in_stages
     ((r.whiskerRight e.equiv.functor).trans
       (MonoidallyIsomorphic.assoc E.equiv.functor (restrict (K.subgroupOf H) B) _))
 
+/-- For a fixed action trivializing the transparent étale algebras, the
+forgetful quotient factors through every dominant braided functor. This
+version keeps the quotient fixed across arbitrary target universes. -/
+theorem IsDominant.factor_forget (dom : IsDominant F)
+    (E : LinearBraidedEquivalence k C (EquivariantObject G B))
+    (kernel : ∀ (A : C) [MonObj A], IsEtaleAlgebraObject A → (∀ X, Centralizes X A) →
+      IsSumOfTensorUnits (E.equiv.functor.obj A).obj) :
+    ∃ (T : D ⥤ B) (_ : T.Braided) (_ : T.Additive) (_ : T.Linear k),
+      IsDominant T ∧ MonoidallyIsomorphic (F ⋙ T) (E.equiv.functor ⋙ forget G B) ∧
+      ∃ d t : ℕ, d * t = Nat.card G ∧
+        fusionGlobalFPDim (C := C) k / fusionGlobalFPDim (C := D) k = d ∧
+        fusionGlobalFPDim (C := D) k / fusionGlobalFPDim (C := B) k = t := by
+  have pb := lt_of_lt_of_le zero_lt_one (one_le_fusionGlobalFPDim k B)
+  obtain ⟨H,J,i,mi,ratio,_⟩ := dom.restriction_in_stages E kernel
+  refine ⟨J.equiv.functor ⋙ forget H B,inferInstance,inferInstance,inferInstance,
+    dominant_forget J.equiv,?_,H.index,Nat.card H,H.index_mul_card,ratio,?_⟩
+  · have h : MonoidallyIsomorphic (F ⋙ J.equiv.functor)
+        (E.equiv.functor ⋙ restrict H B) := ⟨i,mi⟩
+    have r : MonoidallyIsomorphic (restrict H B ⋙ forget H B) (forget G B) :=
+      ⟨restrictForget H B,restrictForget_monoidal H B⟩
+    exact (MonoidallyIsomorphic.assoc F J.equiv.functor (forget H B)).symm.trans
+      ((h.whiskerRight (forget H B)).trans
+        ((MonoidallyIsomorphic.assoc E.equiv.functor (restrict H B) (forget H B)).trans
+          (r.whiskerLeft E.equiv.functor)))
+  · rw [fusionGlobalFPDim_equivalence k J.equiv,EquivariantObject.globalFPDim,
+      mul_div_cancel_right₀ _ pb.ne',Nat.card_eq_fintype_card]
+
 end Stages
 
 /-- A single presentation of the source works for every dominant linear
@@ -197,8 +224,9 @@ theorem exists_weakly_terminal_braided_quotient (k : Type w) [Field k] [IsAlgClo
           ∃ d t : ℕ, d * t = n ∧
             fusionGlobalFPDim (C := C) k / fusionGlobalFPDim (C := D) k = d ∧
             fusionGlobalFPDim (C := D) k / fusionGlobalFPDim (C := B) k = t := by
-  obtain ⟨G,g,fin,B,cat,fus,act,ten,br,E,size,all⟩ :=
-    exists_restriction_model.{u,v,w,z,y} k C
+  let := BraidedFusionCategory.ofExisting k C
+  obtain ⟨G,g,fin,B,cat,fus,act,ten,br,E,size,kernel⟩ :=
+    Deequivariantization.etale_quotient k C
   have pos : 0 < (Nat.card G : ℝ) := by exact_mod_cast Nat.card_pos (α := G)
   have pb := lt_of_lt_of_le zero_lt_one (one_le_fusionGlobalFPDim k B)
   have bnd := one_le_fusionGlobalFPDim k B
@@ -207,19 +235,7 @@ theorem exists_weakly_terminal_braided_quotient (k : Type w) [Field k] [IsAlgClo
     dominant_forget E.equiv,Nat.card G,Nat.card_pos,bnd,?_,?_⟩
   · exact (div_eq_iff pb.ne').mpr (by rw [mul_comm,size,div_mul_cancel₀ _ pos.ne'])
   intro D dst f b F braided add lin dom
-  obtain ⟨H,J,i,mi,ratio⟩ := all F dom
-  refine ⟨J.equiv.functor ⋙ forget H B,inferInstance,inferInstance,inferInstance,
-    dominant_forget J.equiv,?_,H.index,Nat.card H,H.index_mul_card,ratio,?_⟩
-  · have h : MonoidallyIsomorphic (F ⋙ J.equiv.functor)
-        (E.equiv.functor ⋙ restrict H B) := ⟨i,mi⟩
-    have r : MonoidallyIsomorphic (restrict H B ⋙ forget H B) (forget G B) :=
-      ⟨restrictForget H B,restrictForget_monoidal H B⟩
-    exact (MonoidallyIsomorphic.assoc F J.equiv.functor (forget H B)).symm.trans
-      ((h.whiskerRight (forget H B)).trans
-        ((MonoidallyIsomorphic.assoc E.equiv.functor (restrict H B) (forget H B)).trans
-          (r.whiskerLeft E.equiv.functor)))
-  · rw [fusionGlobalFPDim_equivalence k J.equiv,EquivariantObject.globalFPDim,
-      mul_div_cancel_right₀ _ pb.ne',Nat.card_eq_fintype_card]
+  exact dom.factor_forget E kernel
 
 /-- A uniform arithmetic consequence. For a fixed source the indices of
 all dominant braided tensor functors divide a single positive integer

@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.CategoryTheory.Linear.Bilinear
 public import CatLib.CategoryTheory.Abelian.DeligneProduct.UnitFactorization
 public import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
@@ -110,12 +111,7 @@ variable (k : Type*) [CommRing k] {C : Type u} [Category.{v} C] [Preadditive C] 
 /-- The tensor product of morphisms, as a linear map on the tensor product of the two spaces of
 morphisms. -/
 def tensorHomLinear (X X' Y Y' : C) : (X ⟶ X') ⊗[k] (Y ⟶ Y') →ₗ[k] (X ⊗ Y ⟶ X' ⊗ Y') :=
-  TensorProduct.lift
-    (LinearMap.mk₂ k (fun (f : X ⟶ X') (g : Y ⟶ Y') => f ⊗ₘ g)
-      (fun f f' g => by simp [tensorHom_def])
-      (fun c f g => by simp [tensorHom_def])
-      (fun f g g' => by simp [tensorHom_def])
-      (fun c f g => by simp [tensorHom_def]))
+  TensorProduct.lift (CatLib.tensorHomLinear₂ k X X' Y Y')
 
 variable {k}
 

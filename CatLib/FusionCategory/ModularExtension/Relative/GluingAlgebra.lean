@@ -81,7 +81,7 @@ variable {k : Type w} [Semiring k]
   {P : Type u₂} [Category.{v₂} P] [MonoidalCategory P] [Preadditive P] [MonoidalPreadditive P]
   [Linear k P] {E : B × B ⥤ P} [E.Monoidal]
   {ι : Type w'} [Fintype ι] {X : ι → B} (X' : ι → B) [∀ i, ExactPairing (X i) (X' i)]
-  [HasBiproduct (summand E X X')] (hE : IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
+  [HasBiproduct (summand E X X')] (hE : LinearTensorProduct.IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
 
 variable (hf : ∀ {x x' y y' : B} (g : E.obj (x, y) ⟶ E.obj (x', y')),
     g ∈ AddSubgroup.closure {g | ∃ a b, emap E a b = g})

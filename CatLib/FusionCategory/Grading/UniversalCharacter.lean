@@ -29,27 +29,6 @@ universe u
 variable (k : Type*) [Field k] [IsAlgClosed k] (C : Type u) [Category* C]
     [FusionCategory k C] [Fintype (SimpleClass C)]
 local notation "U" => fusionUniversalGradingGroup k C
-local notation "V" => semisimpleUniversalGradingGroup k C
-
-/-- The two presentations of the universal group impose the same relations. -/
-def fusionSemisimpleGradingEquiv : U ≃* V := by
-  let d : SemisimpleGrading k C U := {
-    degree := (fusionUniversalGrading k C).degree
-    mul_degree i j l h := (fusionUniversalGrading k C).mul_degree i j l
-      ((fusion_coeff_ne_zero_iff k i j l).mpr
-        ((GrothendieckRing.composition_coeff_ne_zero_iff k (IsMultifusionCategory.semisimple k)
-          i j l).mp h)) }
-  let f := compositionGrading k C
-  refine { (f.lift _) with
-    invFun := d.lift _
-    left_inv := ?_
-    right_inv := ?_ }
-  · intro x
-    obtain ⟨i,rfl⟩ := fusionUniversalGrading_faithful k C x
-    exact (congrArg (d.lift _) (f.lift_degree _ i)).trans (d.lift_degree _ i)
-  · intro x
-    obtain ⟨i,rfl⟩ := semisimpleUniversalGrading_faithful k (IsMultifusionCategory.semisimple k) x
-    exact (congrArg (f.lift _) (d.lift_degree _ i)).trans (f.lift_degree _ i)
 
 variable {k C} {G H : Type*} [Group G] [Group H]
 
@@ -158,7 +137,7 @@ theorem characterEquiv_spec (s : TensorIdentityAut C) {g : G} {X : C}
       (semisimpleUniversalGrading k C).degree i := by
     rw [← hx i ⟨f,hf⟩]
     exact (congrArg (fusionSemisimpleGradingEquiv k C) (h.equiv_symm_degree i)).trans
-      ((compositionGrading k C).lift_degree _ i)
+      (fusionSemisimpleGradingEquiv_degree k C i)
   rw [TensorIdentityAut.naturality, TensorIdentityAut.characterEquiv_spec k
     (IsMultifusionCategory.semisimple k), ← deg, Linear.smul_comp, Category.id_comp,
     Linear.comp_smul, Category.comp_id]

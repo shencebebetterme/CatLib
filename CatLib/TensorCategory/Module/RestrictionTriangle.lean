@@ -35,47 +35,18 @@ set_option quotPrecheck false
 local notation "S" => action F N
 local notation "T" => (letI := action G N; action H N)
 
-theorem triangle_unit :
-    z.hom.app (𝟙_ B) ≫ η F = η (H ⋙ G) := by
-  apply (cancel_epi (ε (H ⋙ G))).mp
-  rw [← Category.assoc,NatTrans.IsMonoidal.unit,Functor.Monoidal.ε_η,Functor.Monoidal.ε_η]
-
-theorem triangle_tensor (X Y : B) :
-    z.hom.app (X ⊗ Y) ≫ δ F X Y =
-      δ (H ⋙ G) X Y ≫ (z.hom.app X ⊗ₘ z.hom.app Y) := by
-  apply (cancel_epi (μ (H ⋙ G) X Y)).mp
-  rw [← Category.assoc,NatTrans.IsMonoidal.tensor,Category.assoc,Functor.Monoidal.μ_δ,
-    Category.comp_id,Functor.Monoidal.μ_δ_assoc]
-
 /-- A triangle of tensor functors gives an equivariant identity between
 the one-step and two-step restricted actions. -/
 def triangle : Comparison (S) := by
-  letI u : @Functor.LaxLeftLinear N N _ _ (𝟭 N) B _ _ (S) (T) :=
-    @Functor.LaxLeftLinear.mk N N _ _ (𝟭 N) B _ _ (S) (T)
-      (fun X n => z.hom.app X ⊵ₗ n)
-      (by
-        intro X Y f n
-        change G.map (H.map f) ⊵ₗ n ≫ z.hom.app Y ⊵ₗ n =
-          z.hom.app X ⊵ₗ n ≫ F.map f ⊵ₗ n
-        rw [← comp_actionHomLeft,← comp_actionHomLeft]
-        exact congrArg (fun g => g ⊵ₗ n) (z.hom.naturality f))
-      (by intro X n m g; exact action_exchange (z.hom.app X) g)
-      (by
-        intro X Y n
-        change z.hom.app (X ⊗ Y) ⊵ₗ n ≫ δ F X Y ⊵ₗ n ≫
-            (αₗ (F.obj X) (F.obj Y) n).hom =
-          (letI := action G N; letI := action H N; (αₗ X Y n).hom) ≫
-            G.obj (H.obj X) ⊴ₗ z.hom.app Y ⊵ₗ n ≫
-            z.hom.app X ⊵ₗ (F.obj Y ⊙ₗ n)
-        rw [nested_assoc H G,← comp_actionHomLeft_assoc,triangle_tensor,comp_actionHomLeft,
-          Category.assoc,Category.assoc]
-        exact congrArg (_ ≫ ·) (tensor_act (z.hom.app X) (z.hom.app Y) n))
-      (by
-        intro n
-        change (letI := action G N; letI := action H N; (λₗ[B] n).hom) =
-          z.hom.app (𝟙_ B) ⊵ₗ n ≫ η F ⊵ₗ n ≫ (λₗ[E] n).hom
-        rw [nested_unit H G,← comp_actionHomLeft_assoc,triangle_unit])
-  exact ⟨T,@ModuleInternalHom.leftLinearOfIsIso B N _ _ _ (S) N _ (T) (𝟭 N) u
-    (fun X n => inferInstanceAs (IsIso (z.hom.app X ⊵ₗ n)))⟩
+  let U := curriedActionMop E N
+  let e := Functor.isoWhiskerRight z U
+  have t : NatTrans.IsMonoidal (show H ⋙ G ⋙ U ⟶ F ⋙ U from e.hom) := by
+    have eq : (show H ⋙ G ⋙ U ⟶ F ⋙ U from e.hom) =
+        (Functor.associator H G U).inv ≫ Functor.whiskerRight z.hom U := by
+      ext X
+      simp [e]
+    rw [eq]
+    infer_instance
+  exact ⟨T, @ofMonoidal B N _ _ _ (S) (T) e t⟩
 
 end CatLib.RestrictAction

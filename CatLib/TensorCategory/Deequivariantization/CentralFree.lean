@@ -6,7 +6,7 @@ Created: 2026-12-10 23:45:06 +08:00
 module
 
 public import CatLib.TensorCategory.Deequivariantization.CentralTensor
-public import CatLib.TensorCategory.Module.TensorByBimodule
+public import CatLib.TensorCategory.Module.FreeRelativeTensor
 import Mathlib.Tactic.CategoryTheory.Monoidal.Basic
 
 /-! # The free-module functor is strong monoidal
@@ -31,36 +31,12 @@ local notation "T" => rightModuleMonad A
 
 /-- The canonical base-change isomorphism `X ⊙ M ≅ F(X) ⊗_A M` of right modules. -/
 def freeTensorIso (X : C) (M : RightModules A) : X ⊙ₗ M ≅ (T).free.obj X ⊗ M :=
-  (actionLeft (RightModules A) X).mapIso (λ_ M).symm ≪≫
-    tensorByBimodule.lineator (bimodule (Mon.mk A) M) (𝟙_ (RightModules A)) X
-
-private theorem leftUnitor_inv_carrier (M : RightModules A) :
-    (λ_ M).inv.f = (λ_ M.A).inv ≫ η[A] ▷ M.A ≫ tensorQuotient (𝟙_ (RightModules A)) M := by
-  have u := Functor.LaxMonoidal.left_unitality (T).forget M
-  rw [forget_tensorator] at u
-  have eta : Functor.LaxMonoidal.ε (T).forget = η[A] := by
-    change η[A] ≫ (𝟙 _ ≫ 𝟙 _) = _; simp
-  rw [eta] at u
-  have cancel := ((T).forget.mapIso (λ_ M)).isIso_hom
-  apply (cancel_mono ((T).forget.map (λ_ M).hom)).mp
-  change ((T).forget.map (λ_ M).inv) ≫ _ = _
-  rw [← (T).forget.map_comp, Iso.inv_hom_id, (T).forget.map_id]
-  simp only [Category.assoc]
-  erw [← u, Iso.inv_hom_id]
-  rfl
+  tensorByBimodule.freeTensorIso (bimodule (Mon.mk A) M) X
 
 /-- The forward map on carriers inserts `η : 𝟙 ⟶ A` and projects to the balanced quotient. -/
 theorem freeTensorIso_hom (X : C) (M : RightModules A) :
-    (freeTensorIso A X M).hom.f = ((T).η.app X) ▷ M.A ≫ tensorQuotient ((T).free.obj X) M := by
-  let P := bimodule (Mon.mk A) M
-  let I := 𝟙_ (RightModules A)
-  change (𝟙 X ⊗ₘ (λ_ M).inv.f) ≫ (tensorByBimodule.underlyingLineator P I X).hom = _
-  rw [id_tensorHom, leftUnitor_inv_carrier, whiskerLeft_comp, whiskerLeft_comp, Category.assoc,
-    Category.assoc]
-  change _ ≫ _ ≫ X ◁ tensorByBimodule.π P I ≫ _ = _
-  rw [tensorByBimodule.π_lineator]
-  change _ = ((ρ_ X).inv ≫ X ◁ η[A]) ▷ M.A ≫ tensorByBimodule.π P (X ⊙ₗ I)
-  monoidal
+    (freeTensorIso A X M).hom.f = ((T).η.app X) ▷ M.A ≫ tensorQuotient ((T).free.obj X) M :=
+  tensorByBimodule.freeTensorIso_hom (bimodule (Mon.mk A) M) X
 
 /-- The free module on the unit is the regular module by `𝟙 ⊗ A ≅ A`. -/
 def freeTensorUnitIso : (T).free.obj (𝟙_ C) ≅ 𝟙_ (RightModules A) :=

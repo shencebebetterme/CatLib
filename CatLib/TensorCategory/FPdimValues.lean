@@ -19,7 +19,7 @@ namespace FrobeniusPerron
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Module
 
-universe w v u v' u'
+universe w v u v' u' w'
 
 section ZeroMorphisms
 
@@ -114,10 +114,27 @@ end Fusion
 section Functor
 
 variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
-  [MonoidalCategory C] [AdmitsFusion k C] (k' : Type w) [Field k'] {D : Type u'} [Category.{v'} D]
+  [MonoidalCategory C] [AdmitsFusion k C] (k' : Type w') [Field k'] {D : Type u'} [Category.{v'} D]
   [Preadditive D] [Linear k' D] [MonoidalCategory D] [AdmitsFusion k' D]
 
 include k k'
+
+/-- A functor exact on short exact sequences which preserves tensor
+products and the unit up to objectwise isomorphism preserves Perron
+dimensions. This does not require coherence, linearity, or any relation
+between the ground fields. -/
+theorem FPdim_map_of_iso (F : C ⥤ D) [F.PreservesZeroMorphisms]
+    (ex : ∀ S : ShortComplex C, S.ShortExact → (S.map F).ShortExact)
+    (tensor : ∀ X Y, F.obj X ⊗ F.obj Y ≅ F.obj (X ⊗ Y))
+    (unit : 𝟙_ D ≅ F.obj (𝟙_ C)) (X : C) :
+    FPdim (F.obj X) = FPdim X := by
+  obtain ⟨χ, hχ⟩ := exists_ringHom_eq_FPdim k' (C := D)
+  let f := GrothendieckRing.mapOfIso F ex tensor unit
+  have h := FPdim_eq_of_ringHom_nonneg k (χ.comp f) (fun Y _ => by
+    rw [RingHom.comp_apply, show f (GrothendieckRing.of Y) = _ from
+      GrothendieckRing.mapOfIso_of F ex tensor unit Y, hχ]
+    exact FPdim_nonneg _) X
+  simpa only [RingHom.comp_apply, f, GrothendieckRing.mapOfIso_of, hχ] using h.symm
 
 /-- **Exact monoidal functors preserve Frobenius–Perron dimensions.** For a monoidal functor
 `F` between fusion categories that preserves zero morphisms, finite limits and finite colimits,
@@ -125,12 +142,9 @@ include k k'
 the Grothendieck ring of the source that is non-negative on simple objects. -/
 theorem FPdim_map_obj (F : C ⥤ D) [F.Monoidal] [F.PreservesZeroMorphisms]
     [PreservesFiniteLimits F] [PreservesFiniteColimits F] (X : C) :
-    FPdim (F.obj X) = FPdim X := by
-  obtain ⟨χ, hχ⟩ := exists_ringHom_eq_FPdim k' (C := D)
-  have h := FPdim_eq_of_ringHom_nonneg k (χ.comp (GrothendieckRing.map F)) (fun Y _ => by
-    rw [RingHom.comp_apply, GrothendieckRing.map_of, hχ]
-    exact FPdim_nonneg _) X
-  rw [h, RingHom.comp_apply, GrothendieckRing.map_of, hχ]
+    FPdim (F.obj X) = FPdim X :=
+  FPdim_map_of_iso k k' F (fun _ h => h.map_of_exact F)
+    (Functor.Monoidal.μIso F) (Functor.Monoidal.εIso F) X
 
 end Functor
 

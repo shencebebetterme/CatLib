@@ -20,5 +20,6 @@ public import CatLib.CategoryTheory.Monoidal.BraidImage
 public import CatLib.CategoryTheory.Monoidal.Duality.WeakContraction
 public import CatLib.CategoryTheory.Monoidal.Duality.UnitChannel
 public import CatLib.CategoryTheory.Semisimple.CompositionSewing
+public import CatLib.CategoryTheory.Abelian.FiniteModules.TensorBalanced
 
 /-! # Abelian, linear and monoidal categories -/

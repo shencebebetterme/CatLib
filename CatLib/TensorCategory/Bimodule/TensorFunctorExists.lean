@@ -7,7 +7,7 @@ module
 The tensor functor of a bimodule exists.
 -/
 public import CatLib.TensorCategory.Module.RelativeTensor
-public import CatLib.CategoryTheory.Abelian.FiniteModules.VectFunctor
+public import CatLib.TensorCategory.Module.LineatorHom
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Equalizers
 
 @[expose] public section
@@ -234,7 +234,7 @@ noncomputable def leftModTensorLineator (X : Mod A R.X) (a : A) :
 /-- `N ⊗_R -` commutes with the right actions. -/
 @[instance_reducible]
 noncomputable def leftModTensorRightLinear : (leftModTensor N).RightLinear A :=
-  CatLib.FiniteModules.rightLinearOfLineator (leftModTensor N) (leftModTensorLineator N)
+  CatLib.ModuleLineator.ofRightTensorHom (leftModTensor N) (leftModTensorLineator N)
     (fun X {a b} f => Mod.hom_ext _ _ (by
       change leftModTensorX N X ◁ f ≫ leftModTensorLineatorHom N X b =
         leftModTensorLineatorHom N X a ≫ leftModTensorMap N (X ⊴ᵣ f)
@@ -260,14 +260,6 @@ noncomputable def leftModTensorRightLinear : (leftModTensor N).RightLinear A :=
           leftModTensorπ N ((X ⊙ᵣ a) ⊙ᵣ b) =
         (α_ (N.X ⊗ X.X) a b).inv ≫ (α_ N.X X.X a).hom ▷ b ≫
           (α_ N.X (X.X ⊗ a) b).hom ≫ leftModTensorπ N ((X ⊙ᵣ a) ⊙ᵣ b)
-      monoidal))
-    (fun X => Mod.hom_ext _ _ (by
-      change (ρ_ (leftModTensorX N X)).hom =
-        leftModTensorLineatorHom N X (𝟙_ A) ≫ leftModTensorMap N (ρᵣ X).hom
-      rw [← cancel_epi (leftModTensorπ N X ▷ 𝟙_ A), π_leftModTensorLineatorHom_assoc,
-        π_leftModTensorMap, rightUnitor_naturality]
-      change (ρ_ (N.X ⊗ X.X)).hom ≫ _ =
-        (α_ N.X X.X (𝟙_ A)).hom ≫ N.X ◁ (ρ_ X.X).hom ≫ _
       monoidal))
 
 /-- The functor is exhibited as `N ⊗_R -` by the projections. -/

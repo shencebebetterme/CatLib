@@ -44,7 +44,7 @@ theorem exists_envelopingAction :
     ∃ (G : E ⥤ RightExactLinearFunctor k M.carrier M.carrier) (_ : G.Monoidal) (_ : G.Additive) (_ : G.Linear k)
       (e : J ⋙ G ≅ M.pureAction), e.hom.IsMonoidal :=
   TwoCategory.RTDefect.exists_monoidal_extension p
-    (TwoCategory.RTDefect.IsBilinear.of_separate M.pureAction)
+    (LinearTensorProduct.IsBilinear.of_separate M.pureAction)
 
 include p in
 /-- A simultaneous presentation of the two actions over any enveloping

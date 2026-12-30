@@ -126,12 +126,7 @@ theorem isInvertible_of_symmetric_of_anisotropic (hsym : ∀ X Y : S, Centralize
   let _ : Fintype (SimpleClass S) := Fintype.ofFinite _
   let X : SimpleClass S → S := fun c => c.rep
   let X' : SimpleClass S → S := fun c => (c.rep)ᘁ
-  have hE : CanonicalAlgebra.IsBilinear (tensor S) k :=
-    { map_add_left := fun a a' b => by simp [tensor, MonoidalPreadditive.add_tensor]
-      map_add_right := fun a b b' => by simp [tensor, MonoidalPreadditive.tensor_add]
-      map_smul_left := fun c a b => by simp [tensor, MonoidalLinear.smul_whiskerRight, MonoidalCategory.tensorHom_def]
-      map_smul_right := fun c a b => by
-        simp [tensor, MonoidalLinear.whiskerLeft_smul, MonoidalCategory.tensorHom_def] }
+  have hE := LinearTensorProduct.IsBilinear.tensor (C := S) (k := k)
   have hss := isSplitSemisimple_out k (C := S) inferInstance
   let L : S := CanonicalAlgebra.coendObj (tensor S) X X'
   let _ : MonObj L := CanonicalAlgebra.monObj (tensor S) X' hE hss

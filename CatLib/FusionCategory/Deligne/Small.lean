@@ -8,7 +8,7 @@ module
 public import CatLib.CategoryTheory.Abelian.DeligneProduct.Postcomposition
 public import CatLib.CategoryTheory.Abelian.DeligneProduct.Solvable.Fusion
 public import CatLib.CategoryTheory.Linear.MonoidalTransport
-public import CatLib.TensorCategory.DeligneProductBox
+public import CatLib.TensorCategory.Deligne.BraidedPairs
 public import Mathlib.CategoryTheory.EssentiallySmall
 
 /-! # A Deligne product in the common universe of its factors
@@ -49,14 +49,13 @@ theorem exists_multifusionDeligne (k : Type*) [Field k] [IsAlgClosed k]
       (J : C × D ⥤ E) (_ : J.Monoidal), IsDeligneProduct k J := by
   let := AdmitsMultifusion.ofExisting k C
   let := AdmitsMultifusion.ofExisting k D
-  let := matCompletionLinear k (LinearProduct k C D)
-  have h := DeligneProduct.isDeligneProduct_box k C D
+  have h := DeligneTensorProduct.isDeligneProduct_purePairs k C D
   let := h.essentiallySmall
-  let e := Monoidal.equivalenceTransported (equivSmallModel.{v} (DeligneProduct k C D))
+  let e := Monoidal.equivalenceTransported (equivSmallModel.{v} (DeligneTensorProduct.FusionProduct k C D))
   have p := h.postcomp e.functor
   let m := p.isMultifusion
   let := m.rigid.some
-  let := AdmitsMultifusion.withDuals k (Monoidal.Transported (equivSmallModel.{v} (DeligneProduct k C D)))
-  exact ⟨_, inferInstance, inferInstance, DeligneProduct.box k C D ⋙ e.functor, inferInstance, p⟩
+  let := AdmitsMultifusion.withDuals k (Monoidal.Transported (equivSmallModel.{v} (DeligneTensorProduct.FusionProduct k C D)))
+  exact ⟨_, inferInstance, inferInstance, DeligneTensorProduct.purePairs k C D ⋙ e.functor, inferInstance, p⟩
 
 end CatLib

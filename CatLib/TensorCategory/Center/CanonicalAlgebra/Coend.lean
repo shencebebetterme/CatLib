@@ -4,7 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 public import CatLib.TensorCategory.Center.Averaging.Coend
-public import Mathlib.CategoryTheory.Products.Basic
+public import CatLib.CategoryTheory.Linear.Bilinear
 
 @[expose] public section
 /-!
@@ -13,7 +13,7 @@ public import Mathlib.CategoryTheory.Products.Basic
 Let `B` be a linear monoidal category, `X : ι → B` a finite split semisimple family of objects
 (`CenterInduction.IsSplitSemisimple`) with right duals `X' i`, and let `E : B × B ⥤ P` be a
 functor of two variables into a linear category that is linear in each variable
-(`CatLib.TensorCategory.CanonicalAlgebra.IsBilinear`).
+(`CatLib.LinearTensorProduct.IsBilinear`).
 
 We consider the object `coendObj E X X' = ⨁ᵢ E (X' i, X i)` of `P`. For every object `Z` of `B`
 with a right dual `Z'` there is a canonical morphism `iota : E (Z', Z) ⟶ coendObj E X X'`; these
@@ -59,23 +59,7 @@ theorem emap_comp {A' B' D' Z W T : B} (a : A' ⟶ B') (a' : B' ⟶ D') (b : Z �
 
 variable [Preadditive B] [Preadditive P] (k : Type w) [Semiring k] [Linear k B] [Linear k P]
 
-/-- A functor of two variables `E : B × B ⥤ P` between linear categories is linear in each
-variable. -/
-structure IsBilinear : Prop where
-  /-- `E` is additive in the first variable. -/
-  map_add_left : ∀ {A' B' Z W : B} (a a' : A' ⟶ B') (b : Z ⟶ W),
-    E.map (Prod.mkHom (a + a') b) = E.map (Prod.mkHom a b) + E.map (Prod.mkHom a' b)
-  /-- `E` is additive in the second variable. -/
-  map_add_right : ∀ {A' B' Z W : B} (a : A' ⟶ B') (b b' : Z ⟶ W),
-    E.map (Prod.mkHom a (b + b')) = E.map (Prod.mkHom a b) + E.map (Prod.mkHom a b')
-  /-- `E` is homogeneous in the first variable. -/
-  map_smul_left : ∀ {A' B' Z W : B} (c : k) (a : A' ⟶ B') (b : Z ⟶ W),
-    E.map (Prod.mkHom (c • a) b) = c • E.map (Prod.mkHom a b)
-  /-- `E` is homogeneous in the second variable. -/
-  map_smul_right : ∀ {A' B' Z W : B} (c : k) (a : A' ⟶ B') (b : Z ⟶ W),
-    E.map (Prod.mkHom a (c • b)) = c • E.map (Prod.mkHom a b)
-
-variable {E k} (hE : IsBilinear E k)
+variable {E k} (hE : LinearTensorProduct.IsBilinear E k)
 include hE
 
 /-- The induced morphism is additive in its first morphism. -/
@@ -99,32 +83,22 @@ theorem emap_smul_right {A' B' Z W : B} (c : k) (a : A' ⟶ B') (b : Z ⟶ W) :
   hE.map_smul_right c a b
 
 /-- The morphism induced by a zero morphism in the first place is zero. -/
-theorem emap_zero_left {A' B' Z W : B} (b : Z ⟶ W) : emap E (0 : A' ⟶ B') b = 0 := by
-  have h := emap_add_left hE (0 : A' ⟶ B') 0 b
-  rw [add_zero] at h
-  exact left_eq_add.mp h
+theorem emap_zero_left {A' B' Z W : B} (b : Z ⟶ W) : emap E (0 : A' ⟶ B') b = 0 :=
+  hE.toIsBiadditive.map_zero_left b
 
 /-- The morphism induced by a zero morphism in the second place is zero. -/
-theorem emap_zero_right {A' B' Z W : B} (a : A' ⟶ B') : emap E a (0 : Z ⟶ W) = 0 := by
-  have h := emap_add_right hE a (0 : Z ⟶ W) 0
-  rw [add_zero] at h
-  exact left_eq_add.mp h
+theorem emap_zero_right {A' B' Z W : B} (a : A' ⟶ B') : emap E a (0 : Z ⟶ W) = 0 :=
+  hE.toIsBiadditive.map_zero_right a
 
 /-- The induced morphism of a finite sum in the first place is the sum of the induced morphisms. -/
 theorem emap_sum_left {A' B' Z W : B} {J : Type*} (s : Finset J) (a : J → (A' ⟶ B'))
-    (b : Z ⟶ W) : emap E (∑ j ∈ s, a j) b = ∑ j ∈ s, emap E (a j) b := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [emap_zero_left hE]
-  | insert x s hx ih => rw [Finset.sum_insert hx, Finset.sum_insert hx, emap_add_left hE, ih]
+    (b : Z ⟶ W) : emap E (∑ j ∈ s, a j) b = ∑ j ∈ s, emap E (a j) b :=
+  hE.toIsBiadditive.map_sum_left s a b
 
 /-- The induced morphism of a finite sum in the second place is the sum of the induced morphisms. -/
 theorem emap_sum_right {A' B' Z W : B} {J : Type*} (s : Finset J) (a : A' ⟶ B')
-    (b : J → (Z ⟶ W)) : emap E a (∑ j ∈ s, b j) = ∑ j ∈ s, emap E a (b j) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [emap_zero_right hE]
-  | insert x s hx ih => rw [Finset.sum_insert hx, Finset.sum_insert hx, emap_add_right hE, ih]
+    (b : J → (Z ⟶ W)) : emap E a (∑ j ∈ s, b j) = ∑ j ∈ s, emap E a (b j) :=
+  hE.toIsBiadditive.map_sum_right s a b
 
 end Emap
 
@@ -154,7 +128,7 @@ variable {E X}
 
 /-- The inclusions of the summands are dinatural with respect to morphisms between members of
 the family. -/
-theorem inj_dinatural (hE : IsBilinear E k) (o : HomOrthogonal X)
+theorem inj_dinatural (hE : LinearTensorProduct.IsBilinear E k) (o : HomOrthogonal X)
     (hs : ∀ i (f : X i ⟶ X i), ∃ c : k, f = c • 𝟙 (X i)) {i i' : ι} (g : X i ⟶ X i') :
     emap E (rightMate (X i) (X' i) (X i') (X' i') g) (𝟙 (X i)) ≫ inj E X X' i =
       emap E (𝟙 (X' i')) g ≫ inj E X X' i' := by
@@ -177,7 +151,7 @@ noncomputable def iotaOf {Z : B} (D : Decomposition X Z) (Z' : B) [ExactPairing 
 
 /-- The morphisms `iotaOf` are dinatural; in particular they do not depend on the
 decomposition. -/
-theorem iotaOf_dinatural (hE : IsBilinear E k) (o : HomOrthogonal X)
+theorem iotaOf_dinatural (hE : LinearTensorProduct.IsBilinear E k) (o : HomOrthogonal X)
     (hs : ∀ i (f : X i ⟶ X i), ∃ c : k, f = c • 𝟙 (X i)) {Z W : B}
     (D : Decomposition X Z) (F : Decomposition X W) (Z' W' : B) [ExactPairing Z Z']
     [ExactPairing W W'] (f : Z ⟶ W) :
@@ -238,21 +212,21 @@ noncomputable def iota (h : CenterInduction.IsSplitSemisimple k X) (Z Z' : B)
   iotaOf X' (h.decomp Z).some Z'
 
 /-- The canonical morphism can be computed from any decomposition. -/
-theorem iota_eq_iotaOf (hE : IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
+theorem iota_eq_iotaOf (hE : LinearTensorProduct.IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
     {Z : B} (D : Decomposition X Z) (Z' : B) [ExactPairing Z Z'] :
     iota E X' h Z Z' = iotaOf X' D Z' := by
   have := iotaOf_dinatural (E := E) X' hE h.orth h.scalar (h.decomp Z).some D Z' Z' (𝟙 Z)
   rwa [CenterInduction.rightMate_id, emap_id, Category.id_comp, Category.id_comp] at this
 
 /-- The canonical morphisms `iota` are dinatural in the object `Z`. -/
-theorem iota_dinatural (hE : IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
+theorem iota_dinatural (hE : LinearTensorProduct.IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
     (Z Z' W W' : B) [ExactPairing Z Z'] [ExactPairing W W'] (f : Z ⟶ W) :
     emap E (rightMate Z Z' W W' f) (𝟙 Z) ≫ iota E X' h Z Z' =
       emap E (𝟙 W') f ≫ iota E X' h W W' :=
   iotaOf_dinatural X' hE h.orth h.scalar _ _ Z' W' f
 
 /-- On a member of the family, the canonical morphism is the inclusion of its summand. -/
-theorem iota_family (hE : IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X) (i : ι) :
+theorem iota_family (hE : LinearTensorProduct.IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X) (i : ι) :
     iota E X' h (X i) (X' i) = inj E X X' i := by
   rw [iota_eq_iotaOf X' hE h (CenterInduction.Decomposition.ofMember X i), iotaOf]
   change ∑ _j : Fin 1, emap E (rightMate (X i) (X' i) (X i) (X' i) (𝟙 (X i))) (𝟙 (X i)) ≫
@@ -302,7 +276,7 @@ theorem map_inj_desc (ψ : ∀ i, G.obj (E.obj (X' i, X i)) ⟶ T) (a : ι) :
 object `Z` with a right dual `Z'`, that is dinatural in `Z`. Then the morphism
 `G (⨁ᵢ E (X' i, X i)) ⟶ T` assembled from its members on the family `X` restricts to `φ` along
 every canonical morphism `iota`. -/
-theorem map_iota_desc (hE : IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
+theorem map_iota_desc (hE : LinearTensorProduct.IsBilinear E k) (h : CenterInduction.IsSplitSemisimple k X)
     (φ : ∀ (Z Z' : B) [ExactPairing Z Z'], G.obj (E.obj (Z', Z)) ⟶ T)
     (hφ : ∀ (Z Z' W W' : B) [ExactPairing Z Z'] [ExactPairing W W'] (f : Z ⟶ W),
       G.map (emap E (rightMate Z Z' W W' f) (𝟙 Z)) ≫ φ Z Z' =

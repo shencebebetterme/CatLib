@@ -8,7 +8,7 @@ A linear functor between semisimple C*-categories is isomorphic to a functor tha
 the daggers.
 -/
 public import CatLib.FusionCategory.Unitarity.CStar.Polar.Properties
-public import CatLib.FusionCategory.Unitarity.Lifting.Conjugate
+public import CatLib.TensorCategory.Unitary.Conjugate
 
 @[expose] public section
 open CatLib

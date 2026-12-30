@@ -4,9 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 /-
-The Deligne tensor product of finite tensor categories and of finite bimodule categories,
-as relations: the monoidal product of objects and of 1-morphisms of the 3-category of
-finite tensor categories.
+The Deligne tensor product of finite tensor categories.
 -/
 public import CatLib.TensorCategory.Vec
 public import CatLib.TensorCategory.DeligneTensor
@@ -15,13 +13,11 @@ public import Mathlib.CategoryTheory.Functor.Currying
 public import Mathlib.CategoryTheory.Monoidal.Functor
 
 @[expose] public section
-/-! # The monoidal product of finite tensor categories and of finite bimodule categories -/
+/-! # The monoidal product of finite tensor categories -/
 
 namespace CatLib.TensorCategory
 
 open CategoryTheory MonoidalCategory
-
-open scoped MonoidalLeftAction MonoidalRightAction
 
 universe w v u
 

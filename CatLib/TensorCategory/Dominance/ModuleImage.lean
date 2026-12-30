@@ -11,12 +11,14 @@ public import CatLib.TensorCategory.Dominance.RightExact
 public import CatLib.TensorCategory.Condensation.AdjointAlgebra
 public import CatLib.TensorCategory.Condensation.AdjointTensor
 public import CatLib.TensorCategory.Module.FreeTransport
+public import CatLib.TensorCategory.Module.AdjointBimodule
 
-/-! # Right modules over a dominant image
+/-! # Modules and bimodules over a dominant image
 
 The right adjoint to a dominant monoidal functor with finite multitensor target induces
 an equivalence on modules over every algebra. Neither semisimplicity nor
-a braiding is needed for the equivalence itself.
+a braiding is needed for the equivalence itself. For bimodules the
+comparison is fully faithful and commutes with all relative tensor products.
 -/
 
 @[expose] public section
@@ -38,6 +40,31 @@ theorem laxImage_rightAdjoint [F.Monoidal] (a : F ⊣ R) [a.IsMonoidal]
   let := dom.rightAdjoint_preservesFiniteColimits k a
   let := dom.rightAdjoint_reflectsCoequalizers k a
   exact RightModules.laxImage_isEquivalence_of_preservesCoequalizers a (Mon.mk B)
+
+section
+variable [F.Monoidal] (a : F ⊣ R) [a.IsMonoidal] (dom : IsDominant F)
+
+/-- The two transported actions remember every bimodule morphism. -/
+def bimoduleFullyFaithful (A B : Mon D) : (Bimodule.map R A B).FullyFaithful := by
+  let := dom.rightAdjoint_preservesFiniteColimits k a
+  let := dom.rightAdjoint_reflectsCoequalizers k a
+  exact Bimodule.mapFullyFaithfulOfAdjoint a A B
+
+include a dom in
+theorem bimodule_tensorator {A B E : Mon D} (P : Bimod A B) (Q : Bimod B E) :
+    IsIso (Bimodule.imageTensorHom R P Q) := by
+  let := dom.rightAdjoint_preservesFiniteColimits k a
+  let := dom.rightAdjoint_reflectsCoequalizers k a
+  exact Bimodule.imageTensorHom_isIso a P Q
+
+/-- For each base the functor on endobimodules is tensor. -/
+@[instance_reducible] def bimoduleImageMonoidal (A : Mon D) :
+    (Bimodule.map R A A).Monoidal := by
+  let := dom.rightAdjoint_preservesFiniteColimits k a
+  let := dom.rightAdjoint_reflectsCoequalizers k a
+  exact Bimodule.mapMonoidalOfAdjoint a A
+
+end
 
 variable [BraidedCategory C] [BraidedCategory D] [F.Braided]
     (a : F ⊣ R) [a.IsMonoidal] (dom : IsDominant F) (B : D) [MonObj B] [IsCommMonObj B]

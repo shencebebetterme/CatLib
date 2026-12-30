@@ -5,6 +5,7 @@ Created: 2026-12-24 21:08:11 +08:00
 -/
 module
 
+public import CatLib.LinearAlgebra.PureTensor
 public import CatLib.LinearAlgebra.TensorTrace
 
 /-! # Multiplicativity of Schatten norms on pure tensors -/
@@ -67,10 +68,9 @@ variable {A B : Type*} [Ring A] [StarRing A] [Algebra ℂ A] [StarModule ℂ A]
 
 namespace PartialFrame
 
-def tensor (F : PartialFrame I A) (G : PartialFrame J B) (ht : IsPositiveTrace t)
-    (hu : IsPositiveTrace u) : PartialFrame (I × J) (A ⊗[ℂ] B) where
+def tensor (F : PartialFrame I A) (G : PartialFrame J B) : PartialFrame (I × J) (A ⊗[ℂ] B) where
   vec ij := F.vec ij.1 ⊗ₜ[ℂ] G.vec ij.2
-  nonzero ij := ht.tmul_ne_zero hu (F.nonzero _) (G.nonzero _)
+  nonzero ij := tmul_ne_zero_of_ne_zero ℂ (F.nonzero _) (G.nonzero _)
   partial_iso ij := by
     rw [star_tmul,Algebra.TensorProduct.tmul_mul_tmul,Algebra.TensorProduct.tmul_mul_tmul,
       F.partial_iso,G.partial_iso]
@@ -89,7 +89,8 @@ def tensor (F : PartialFrame I A) (G : PartialFrame J B) (ht : IsPositiveTrace t
 
 variable (F : PartialFrame I A) (G : PartialFrame J B)
 
-theorem tensor_mass : (F.tensor G ht hu).mass (tensorTrace t u) =
+include ht hu in
+theorem tensor_mass : (F.tensor G).mass (tensorTrace t u) =
     fun ij => F.mass t ij.1 * G.mass u ij.2 := by
   ext ij
   change (tensorTrace t u (star (F.vec ij.1 ⊗ₜ[ℂ] G.vec ij.2) *
@@ -100,7 +101,7 @@ theorem tensor_mass : (F.tensor G ht hu).mass (tensorTrace t u) =
 
 theorem tensor_combine [Fintype I] [Fintype J] (f : I → ℂ) (g : J → ℂ) :
     F.combine f ⊗ₜ[ℂ] G.combine g =
-      (F.tensor G ht hu).combine (fun ij => f ij.1 * g ij.2) := by
+      (F.tensor G).combine (fun ij => f ij.1 * g ij.2) := by
   rw [combine_eq,combine_eq,combine_eq,sum_tmul,Fintype.sum_prod_type]
   refine sum_congr rfl fun i _ => ?_
   rw [tmul_sum]
@@ -114,7 +115,7 @@ theorem IsPositiveTrace.schatten_tmul [FiniteDimensional ℂ A] [FiniteDimension
   let D := ht.expansion x
   let E := hu.expansion y
   conv_lhs =>
-    rw [← D.combine,← E.combine,D.frame.tensor_combine ht hu E.frame,
+    rw [← D.combine,← E.combine,D.frame.tensor_combine E.frame,
       (ht.tensor hu).schatten_combine ha,D.frame.tensor_mass ht hu E.frame]
   exact WeightedLp.lp_product (D.frame.mass_pos ht) (E.frame.mass_pos hu) _ _ _
 

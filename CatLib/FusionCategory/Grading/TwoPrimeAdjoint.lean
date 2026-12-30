@@ -5,6 +5,7 @@ Created: 2026-12-12 16:53:44 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grading.PointedNeutral
 public import CatLib.FusionCategory.Grading.TwoPrimeTransparent
 
 /-! # Tannakian reduction in a nondegenerate category of two-prime dimension
@@ -73,7 +74,6 @@ theorem nilpotent_or_tannakian_of_two_prime_dimension
     have small : T.fpDim < 4 := lt_of_le_of_lt (not_lt.mp large) (by norm_num)
     apply T.nilpotent_of_adjoint_le (nilpotent_of_pointed (k := k) (sub.pointed_of_small small))
     unfold T B
-    rw [ClosedSimpleClasses.centralizer,centralizerClasses_property,
-      ClosedSimpleClasses.invertibles_property,(adjoint_pointed_centralizers (k := k) nd).2]
+    rw [ClosedSimpleClasses.centralizer_invertibles_property k nd]
 
 end CatLib

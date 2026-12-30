@@ -587,8 +587,8 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.RelativeDeligneTensorProduct.sliceMap
 #print axioms CatLib.RelativeDeligneTensorProduct.mixedSlice
 #print axioms CatLib.RelativeDeligneTensorProduct.mixedLinear
-#print axioms CatLib.RestrictAction.square_unit
-#print axioms CatLib.RestrictAction.square_tensor
+#print axioms CategoryTheory.NatTrans.IsMonoidal.app_unit_comp_η
+#print axioms CategoryTheory.NatTrans.IsMonoidal.app_tensor_comp_δ
 #print axioms CatLib.RestrictAction.nested_assoc
 #print axioms CatLib.RestrictAction.nested_unit
 #print axioms CatLib.RestrictAction.tensor_act
@@ -637,8 +637,8 @@ open CatLib CatLib.RelativeSequence
 #print axioms CatLib.IdentityLineator.cancel
 #print axioms CatLib.IdentityLineator.comparisonEquivalence
 #print axioms CatLib.IdentityLineator.mapExact_equivalence
-#print axioms CatLib.RestrictAction.triangle_unit
-#print axioms CatLib.RestrictAction.triangle_tensor
+#print axioms CatLib.IdentityLineator.ofMonoidalLax
+#print axioms CatLib.IdentityLineator.ofMonoidal
 #print axioms CatLib.RestrictAction.triangle
 #print axioms CatLib.RestrictAction.triangleDual
 #print axioms CatLib.RestrictAction.triangleDual_monoidal

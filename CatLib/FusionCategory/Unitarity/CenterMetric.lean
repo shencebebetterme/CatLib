@@ -109,15 +109,15 @@ theorem unitarise_center (Z : Center C) :
   simp
 
 theorem unitary_unit : IsUnitaryCenter (𝟙_ (Center C)) := fun X =>
-  unitary_comp (leftUnitor_unitary X) (rightUnitor_unitary X).symm
+  IsUnitaryIso.trans (leftUnitor_unitary X) (rightUnitor_unitary X).symm
 
 theorem IsUnitaryCenter.tensor {Z W : Center C} (h : IsUnitaryCenter Z)
     (k : IsUnitaryCenter W) : IsUnitaryCenter (Z ⊗ W) := by
   intro X
   rw [Center.tensor_β]
-  refine unitary_comp (associator_unitary _ _ _)
-    (unitary_comp ?_ (unitary_comp (associator_unitary _ _ _).symm
-      (unitary_comp ?_ (associator_unitary _ _ _))))
+  refine IsUnitaryIso.trans (associator_unitary _ _ _)
+    (IsUnitaryIso.trans ?_ (IsUnitaryIso.trans (associator_unitary _ _ _).symm
+      (IsUnitaryIso.trans ?_ (associator_unitary _ _ _))))
   · change dagger (Z.1 ◁ (W.2.β X).hom) = Z.1 ◁ (W.2.β X).inv
     rw [dagger_whiskerLeft,k X]
   · change dagger ((Z.2.β X).hom ▷ W.1) = (Z.2.β X).inv ▷ W.1

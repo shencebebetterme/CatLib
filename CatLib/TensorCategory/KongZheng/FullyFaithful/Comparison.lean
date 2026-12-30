@@ -7,6 +7,7 @@ module
 Comparison of two Deligne products of the same pair of categories.
 -/
 public import CatLib.CategoryTheory.Abelian.DeligneProduct.LinearLift
+public import CatLib.TensorCategory.MatCompletion.Properties
 public import CatLib.CategoryTheory.Abelian.DeligneProduct.ProductFunctor
 public import CatLib.TensorCategory.KongZheng.RelativeUnique.Descent
 public import CatLib.TensorCategory.WittRelation.ProductExtension
@@ -18,8 +19,6 @@ universe w v v' u₁ u₂ u₃ u₄
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 open Functor.LaxMonoidal Functor.OplaxMonoidal
-
-attribute [local instance] CatLib.TensorCategory.matCompletionLinear
 
 noncomputable section
 
@@ -40,48 +39,17 @@ theorem exists_functor_isEquivalence (h : IsDeligneProduct k T) (h' : IsDeligneP
     ∃ G : E ⥤ E', G.IsEquivalence ∧ G.Additive ∧ G.Linear k ∧ Nonempty (T ⋙ G ≅ T') := by
   have := h.hasFiniteBiproducts
   have := h'.hasFiniteBiproducts
-  let J := h.linearLift
-  let J' := h'.linearLift
-  have := isEquivalence_embedding E
-  have := isEquivalence_embedding E'
-  have := isEquivalence_mapMat J h.exists_bicone_linearLift
-  have := isEquivalence_mapMat J' h'.exists_bicone_linearLift
-  have := Mat_.embedding_linear (C := E) k
-  have := Mat_.embedding_linear (C := E') k
-  let eJ := J.mapMat_.asEquivalence
-  let eM := (Mat_.embedding E').asEquivalence
-  have : eJ.functor.Additive := inferInstanceAs J.mapMat_.Additive
-  have : eM.functor.Additive := inferInstanceAs (Mat_.embedding E').Additive
-  have : eJ.functor.Linear k := inferInstanceAs (J.mapMat_.Linear k)
-  have : eM.functor.Linear k := inferInstanceAs ((Mat_.embedding E').Linear k)
-  refine ⟨Mat_.embedding E ⋙ eJ.inverse ⋙ J'.mapMat_ ⋙ eM.inverse, inferInstance,
-    inferInstance, inferInstance, ?_⟩
-  let i₁ : Mat_.embedding (LinearProduct k C D) ⋙ J.mapMat_ ≅ J ⋙ Mat_.embedding E :=
-    NatIso.ofComponents (fun _ => Iso.refl _)
-      (fun {_ _} f => (Category.comp_id _).trans (Category.id_comp _).symm)
-  let i₂ : Mat_.embedding (LinearProduct k C D) ⋙ J'.mapMat_ ≅ J' ⋙ Mat_.embedding E' :=
-    NatIso.ofComponents (fun _ => Iso.refl _)
-      (fun {_ _} f => (Category.comp_id _).trans (Category.id_comp _).symm)
-  let ψ : J ⋙ (Mat_.embedding E ⋙ eJ.inverse ⋙ J'.mapMat_ ⋙ eM.inverse) ≅ J' :=
-    (Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight i₁.symm _ ≪≫
+  have := h.linearLift_full
+  have := h.linearLift_faithful
+  have := h'.linearLift_full
+  have := h'.linearLift_faithful
+  obtain ⟨e, _, _, ⟨i⟩⟩ := exists_equivalence_of_fullyFaithful (k := k)
+    h.isBilinear.lift h'.isBilinear.lift h.exists_bicone_linearLift h'.exists_bicone_linearLift
+  exact ⟨e.functor, inferInstance, inferInstance, inferInstance,
+    ⟨Functor.isoWhiskerRight h.isBilinear.exteriorIso.symm _ ≪≫
       Functor.associator _ _ _ ≪≫
-      Functor.isoWhiskerLeft (Mat_.embedding (LinearProduct k C D))
-        ((Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight eJ.unitIso.symm _ ≪≫
-          Functor.leftUnitor _) ≪≫
-      (Functor.associator _ _ _).symm ≪≫ Functor.isoWhiskerRight i₂ _ ≪≫
-      Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft J' eM.unitIso.symm ≪≫
-      Functor.rightUnitor _
-  refine ⟨NatIso.ofComponents
-    (fun p => ψ.app (show LinearProduct k C D from (p.1, p.2))) fun {p q} f => ?_⟩
-  let p' : LinearProduct k C D := (p.1, p.2)
-  let q' : LinearProduct k C D := (q.1, q.2)
-  have hn := ψ.hom.naturality (X := p') (Y := q') (LinearProduct.homMk f.1 f.2)
-  have hJ : J.map (LinearProduct.homMk (p := p') (q := q') f.1 f.2) = T.map f :=
-    bilinearLift_map_homMk _ _ _
-  have hJ' : J'.map (LinearProduct.homMk (p := p') (q := q') f.1 f.2) = T'.map f :=
-    bilinearLift_map_homMk _ _ _
-  rw [Functor.comp_map, hJ, hJ'] at hn
-  exact hn
+      Functor.isoWhiskerLeft (LinearTensorProduct.exterior k C D) i ≪≫
+      h'.isBilinear.exteriorIso⟩⟩
 
 end Equivalence
 

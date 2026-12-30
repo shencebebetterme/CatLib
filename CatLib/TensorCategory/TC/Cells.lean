@@ -4,16 +4,14 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 /-
-Finite tensor categories and finite bimodule categories between them, as bundled objects:
-the objects and the 1-morphisms of the 3-category of finite tensor categories.
+Bundled finite tensor categories, the objects of the 3-category of finite tensor categories.
 -/
 public import CatLib.TensorCategory.RigidBilinear
 public import CatLib.TensorCategory.Existence
-public import CatLib.TensorCategory.Bimodule
 
 @[expose] public section
 open CatLib
-/-! # Finite tensor categories and finite bimodule categories -/
+/-! # Bundled finite tensor categories -/
 
 namespace CatLib.TensorCategory
 
@@ -66,11 +64,5 @@ instance instIsFiniteAbelian (C : FinTensorCat.{w, v, u} k) : AdmitsFiniteAbelia
   C.isFiniteAbelian
 
 end FinTensorCat
-
-namespace FinBimodCat
-
-variable {k : Type w} [Field k] {C D : FinTensorCat.{w, v, u} k}
-
-end FinBimodCat
 
 end CatLib.TensorCategory
