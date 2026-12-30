@@ -8,6 +8,15 @@ also describe the reduction available with CatLib's ordinary imports.
 
 ## What this proves
 
+The [reduction using curve quotients](CurveQuotients.lean) gives
+`CatLib.Frobenius.Gln.theorem11_of_curve_quotients`. It **remains
+conditional** on comparison on finite covers, a congruence tower
+on the ordered chart, a cohomology tower on the colored chart, and
+three categorical inputs. The proof constructs the arithmetic group
+and the [Frobenius action](../../CatLib/FusionCategory/Frobenius/ConfigurationAction.lean)
+directly from the finite-field chart. The comparison with the braid
+group requires no Frobenius equivariance or additional inertia tests.
+
 In `CatLib.Frobenius.Gln` the following results have been checked.
 
 * [TeichmullerPairs](TeichmullerPairs.lean) retains the relation between

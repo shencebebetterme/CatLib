@@ -3,7 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-31 05:48:06 +08:00
 -/
-import CatLib.FusionCategory.Frobenius.OrderedCurves
+import CatLib.FusionCategory.Frobenius.ConfigurationAction
 import CatLib.FusionCategory.Frobenius.ResidueDegrees
 import Lean.Util.CollectAxioms
 
@@ -33,7 +33,10 @@ run_cmd do
       ``occurs_of_residue, ``curve_conj, ``curve_pow,
       ``CurveOrders.descend, ``OpenChart.full, ``OpenChart.inclusion,
       ``OpenChart.Action.extend, ``OpenChart.Action.square, ``OpenChart.Action.onto,
-      ``OpenChart.Action.orders, ``RootFrame.forget_curve, ``RootFrame.ordered_factor] do
+      ``OpenChart.Action.orders, ``RootFrame.forget_curve, ``RootFrame.ordered_factor,
+      ``extend_normalization, ``lift_with_constants, ``PrimeAction.deck,
+      ``PrimeAction.on_fundamental, ``OpenChart.action_of_iterate,
+      ``RootFrame.shift_ordered, ``configuration_action] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

@@ -62,7 +62,7 @@ STAGES = {
         "Transverse", "CollisionBranches", "LineDetection", "ColoredTests", "GeometricCharts",
         "GeometricTests", "AffineChebotarev", "AffineSystems",
         "InertiaRelations", "CurveKernels", "CurveSpecialization", "CurvePunctures",
-        "ChartCurves", "ChartSystems", "OrderedSystems",
+        "ChartCurves", "ChartSystems", "OrderedSystems", "CurveQuotients",
     ]),
 }
 FLAGS = [

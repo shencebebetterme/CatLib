@@ -8,9 +8,10 @@ It proves the same universally quantified divisibility statement as
 [`Sphere.PeriodicFiniteFields`](../../CatLib/FusionCategory/Frobenius/FiniteFieldReduction.lean).
 The three other hypotheses on center braid blocks, the pentagon and
 higher boundary restrictions are unchanged. The general theorem remains conditional. The optional
-[`Gln.theorem11_of_geometric_tests`](../../integrations/gln/GeometricTests.lean)
-reduces the arithmetic input to comparison on the geometric Galois group
-of an affine chart, two local conditions and two towers. No representations occur in those tests.
+[`Gln.theorem11_of_curve_quotients`](../../integrations/gln/CurveQuotients.lean)
+reduces the arithmetic input to comparison on finite covers of the power
+quotient of an affine chart and two towers. The group, action of Frobenius
+and inertia tests are constructed in Lean.
 
 ## From configurations to disk words
 
@@ -832,7 +833,43 @@ colored chart suffice for [the two tests](../../integrations/gln/OrderedSystems.
 The cohomology tower may use any lift of arithmetic Frobenius.
 The comparison on finite covers of this quotient remains to be proved.
 
+### Prime Frobenius on the chart
+
+A common period for the characters requires an e-th power of a single
+automorphism over the field of size t^e. Start with the t-th power map
+on the coefficients and keep the variables fixed. It
+[lifts to the normalization](../../CatLib/FusionCategory/Frobenius/SemilinearLift.lean).
+An adjustment by a deck transformation prescribes its action on
+algebraic constants. Its [e-th iterate](../../CatLib/FusionCategory/Frobenius/PrimeCoefficientAction.lean)
+is a deck transformation of degree one.
+
+Pullback [transports inertia](../../CatLib/FusionCategory/Frobenius/DeckTransport.lean)
+by precomposing the map into the function field. It keeps the local
+valuation and inertia element. As pullback reverses the direction of
+conjugation, use the [inverse action](../../CatLib/FusionCategory/Frobenius/ChartAutomorphism.lean)
+on the [geometric quotient](../../CatLib/FusionCategory/Frobenius/ChartFrobenius.lean).
+The coefficient map fixes the discriminant and permutes the roots
+within each color, so it [preserves the ordering subgroup](../../CatLib/FusionCategory/Frobenius/ConfigurationAction.lean).
+
 ## Remaining arithmetic input
+
+For [`Gln.theorem11_of_curve_quotients`](../../integrations/gln/CurveQuotients.lean)
+choose arbitrarily large residue primes t. For each coloring, power r
+and extension degree e the required data are as follows.
+
+* A continuous surjection from the completed braid power quotient onto
+  the geometric power quotient of the colored chart that preserves
+  [prime-to-t quotients on covers](../../CatLib/FusionCategory/Frobenius/CoverComparison.lean).
+* A [congruence tower](../../integrations/gln/OrderedSystems.lean) on
+  the ordered chart for the r-th power projection.
+* A [cohomology tower](../../integrations/gln/ChartSystems.lean) on
+  the colored chart, with tests among its ordinary points.
+
+The comparison need not intertwine Frobenius or identify individual
+meridians. The theorem also assumes the categorical inputs
+`RemainingCenterBraids`, `PentagonTests` and `RemainingBoundary`.
+
+### Alternative reductions
 
 The [optional gln build](../../integrations/gln/README.md) proves the
 function-field root theorem and density on curves that the ordinary
@@ -843,7 +880,7 @@ congruences it suffices to exhibit a
 [tower of curves](../../integrations/gln/TangentialTower.lean) with the specified
 inertia and maps between point tests.
 
-For t greater than the number of strands we can build this tower on
+For t greater than the number of strands it suffices to build this tower on
 the fully [ordered cover](../../integrations/gln/Ordering.lean). The
 [action on labels](../../integrations/gln/BraidLabels.lean) commutes with
 Frobenius. The group of label permutations has order prime to t.
