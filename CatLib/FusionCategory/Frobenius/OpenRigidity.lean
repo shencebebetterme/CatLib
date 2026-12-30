@@ -59,9 +59,9 @@ theorem pure (pts : ∀ x d, (x,d) ∈ E → (t x)⁻¹ ∈ X) (h : PureSimple k
   exact e.adjoint
 
 /-- No middle-weight eigenvalue on the power quotient of the target. -/
-theorem exclude_middle (a : A) (h : PowerKernel s D r) (hq : 1 < q)
+theorem exclude_middle_of_pure (a : A) (h : PowerKernel s D r) (hq : 1 < q)
     (pts : ∀ x d, (x,d) ∈ E → (t x)⁻¹ ∈ X)
-    (per : ∀ x ∈ D, ∃ b, F.source.action a x = b*x^q*b⁻¹ ∧ (t ((j b)⁻¹*a))⁻¹ ∈ X)
+    (per : ∀ x ∈ D, ∃ b, F.source.action a x = b*x^q*b⁻¹ ∧ PureAt ρ (t ((j b)⁻¹*a))⁻¹)
     (independence : F.source.ComparesFirst ι.toRingHom μ.toRingHom E a (middleRadius q))
     (c : PureSimple k X ι ρ) (d : PureSimple k X μ τ)
     (eq : ∀ x ∈ X, (ρ x).charpoly = (τ x).charpoly)
@@ -79,11 +79,25 @@ theorem exclude_middle (a : A) (h : PowerKernel s D r) (hq : 1 < q)
   apply F.below_of_rigid h c.cont.linHom hq a
   · intro x m
     obtain ⟨b,hb,u⟩ := per x m
-    have e := (c.pure _ u).inv
+    have e := u.inv
     rw [inv_inv] at e
     exact ⟨b,hb,e.adjoint⟩
   rw [RigidOn,pull_linHom] at rigid
   exact rigid
+
+/-- In particular the boundary tests can be ordinary point tests. -/
+theorem exclude_middle (a : A) (h : PowerKernel s D r) (hq : 1 < q)
+    (pts : ∀ x d, (x,d) ∈ E → (t x)⁻¹ ∈ X)
+    (per : ∀ x ∈ D, ∃ b, F.source.action a x = b*x^q*b⁻¹ ∧ (t ((j b)⁻¹*a))⁻¹ ∈ X)
+    (independence : F.source.ComparesFirst ι.toRingHom μ.toRingHom E a (middleRadius q))
+    (c : PureSimple k X ι ρ) (d : PureSimple k X μ τ)
+    (eq : ∀ x ∈ X, (ρ x).charpoly = (τ x).charpoly)
+    (rigid : RigidOn k ι ρ) :
+    F.target.Below d.cont.linHom (t a) (middleRadius q) := by
+  refine F.exclude_middle_of_pure a h hq pts ?_ independence c d eq rigid
+  intro x hx
+  obtain ⟨b,e,m⟩ := per x hx
+  exact ⟨b,e,c.pure _ m⟩
 
 end FrobeniusMap
 

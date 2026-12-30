@@ -38,6 +38,30 @@ variable [T2Space A] [IsTopologicalGroup A] [CompactSpace B]
 
 namespace FrobeniusMap
 
+theorem rigidity_of_pure (F : FrobeniusMap j k s t) (G : FrobeniusMap l k u v)
+    (S : SpherePresentation I M p) (hp : m.Coprime p)
+    (a : A) (h : PowerKernel s D r) (hq : 1 < q)
+    (pts : ∀ x d, (x,d) ∈ E → (t x)⁻¹ ∈ X)
+    (per : ∀ x ∈ D, ∃ b, F.source.action a x = b*x^q*b⁻¹ ∧ PureAt ρ (t ((j b)⁻¹*a))⁻¹)
+    (independence : F.source.ComparesFirst ι.toRingHom μ.toRingHom E a (middleRadius q))
+    (z : H) (same : ∃ b, v z = k b * t a) (hn : 0 < n)
+    (f : G.source.Peripheral z S.punctures q) (kill : ∀ x ∈ S.punctures, u (x^n) = 1)
+    (c : PureSimple k X ι ρ) (d : PureSimple k X μ τ)
+    (eq : ∀ x ∈ X, (ρ x).charpoly = (τ x).charpoly)
+    (rigid : RigidOn k ι ρ)
+    [FiniteDimensional ℂ (adicH1 μ.toRingHom (pull (pull (τ.linHom τ) v) l))]
+    (bound : ∀ w ∈ G.source.firstRoots (G.cont d.cont.linHom) z, (q : ℝ) * ‖w‖^2 ≤ 1) :
+    RigidOn k μ τ := by
+  have b : F.target.Below d.cont.linHom (t a) (middleRadius q) :=
+    F.exclude_middle_of_pure a h hq pts per independence c d eq rigid
+  rw [RigidOn,pull_linHom]
+  apply G.rigid_of_below S (traceForm τ) hp hn (Nat.zero_lt_of_lt hq) d.cont.linHom z f kill bound
+  obtain ⟨g,hg⟩ := same
+  rw [hg]
+  exact NormalInclusion.Below.lift F.target (c := d.cont.linHom) b g
+
+/-- The special case where boundary elements already occur in the
+original point set. -/
 theorem rigidity (F : FrobeniusMap j k s t) (G : FrobeniusMap l k u v)
     (S : SpherePresentation I M p) (hp : m.Coprime p)
     (a : A) (h : PowerKernel s D r) (hq : 1 < q)
@@ -52,13 +76,10 @@ theorem rigidity (F : FrobeniusMap j k s t) (G : FrobeniusMap l k u v)
     [FiniteDimensional ℂ (adicH1 μ.toRingHom (pull (pull (τ.linHom τ) v) l))]
     (bound : ∀ w ∈ G.source.firstRoots (G.cont d.cont.linHom) z, (q : ℝ) * ‖w‖^2 ≤ 1) :
     RigidOn k μ τ := by
-  have b : F.target.Below d.cont.linHom (t a) (middleRadius q) :=
-    F.exclude_middle a h hq pts per independence c d eq rigid
-  rw [RigidOn,pull_linHom]
-  apply G.rigid_of_below S (traceForm τ) hp hn (Nat.zero_lt_of_lt hq) d.cont.linHom z f kill bound
-  obtain ⟨g,hg⟩ := same
-  rw [hg]
-  exact NormalInclusion.Below.lift F.target (c := d.cont.linHom) b g
+  refine F.rigidity_of_pure G S hp a h hq pts ?_ independence z same hn f kill c d eq rigid bound
+  intro x hx
+  obtain ⟨b,e,m⟩ := per x hx
+  exact ⟨b,e,c.pure _ m⟩
 
 end FrobeniusMap
 

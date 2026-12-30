@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-30 23:18:40 +08:00
 -/
 import CatLib.FusionCategory.Frobenius.PowerRigidity
+import CatLib.FusionCategory.Frobenius.InertiaWeights
 import Lean.Util.CollectAxioms
 
 /-! Regression tests for the punctured-sphere criterion for transfer of rigidity. -/
@@ -29,6 +30,10 @@ example (N : NormalInclusion i) (c : PlaceContinuous κ ρ) (a : A)
   rw [h] at hl
   exact Multiset.notMem_zero l hl
 
+example {g h : A} (d : determinantFinite ρ) (e : IsConj g h)
+    (bd : ∀ z ∈ (ρ g).charpoly.roots, ‖z‖ ≤ 1) : PureAt ρ h :=
+  (PureAt.of_bound d bd).conj e
+
 open Lean in
 run_cmd do
   for name in [``free_cocycle, ``SpherePresentation.assign, ``SpherePresentation.ext,
@@ -38,6 +43,8 @@ run_cmd do
       ``NormalInclusion.kills_of_weight, ``PowerKernel.vanish,
       ``FrobeniusMap.transfer, ``FrobeniusMap.below_of_rigid, ``FrobeniusMap.rigid_of_below,
       ``traceForm, ``adjoint_roots, ``PureAt.adjoint, ``FrobeniusMap.bound_descends,
+      ``matrixPlace.inertia_power, ``regularTwist.weight_bound, ``PureAt.of_bound,
+      ``FrobeniusMap.exclude_middle_of_pure, ``FrobeniusMap.rigidity_of_pure,
       ``FrobeniusMap.exclude_middle, ``FrobeniusMap.rigidity] do
     for ax in ← collectAxioms name do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
