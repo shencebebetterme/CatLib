@@ -64,11 +64,10 @@ private theorem powers (T : End K V) {s : Finset K}
   rw [h]
   simp
 
-/-- The power traces determine the characteristic polynomial, including
-the multiplicity at zero. -/
-theorem charpoly_of_powers {T U : End K V}
-    (h : ∀ n : ℕ, LinearMap.trace K V (T ^ n) = LinearMap.trace K V (U ^ n)) :
-    T.charpoly = U.charpoly := by
+omit [CharZero K] [IsAlgClosed K] in
+private theorem common_support (T U : End K V) :
+    ∃ s : Finset K, (∀ x, T.maxGenEigenspace x ≠ ⊥ → x ∈ s) ∧
+      ∀ x, U.maxGenEigenspace x ≠ ⊥ → x ∈ s := by
   have ht : {x | T.maxGenEigenspace x ≠ ⊥}.Finite :=
     WellFoundedGT.finite_ne_bot_of_iSupIndep T.independent_maxGenEigenspace
   have hu : {x | U.maxGenEigenspace x ≠ ⊥}.Finite :=
@@ -78,6 +77,14 @@ theorem charpoly_of_powers {T U : End K V}
     fun x hx => Finset.mem_union_left _ (ht.mem_toFinset.mpr hx)
   have u : ∀ x, U.maxGenEigenspace x ≠ ⊥ → x ∈ s :=
     fun x hx => Finset.mem_union_right _ (hu.mem_toFinset.mpr hx)
+  exact ⟨s,t,u⟩
+
+/-- The power traces determine the characteristic polynomial, including
+the multiplicity at zero. -/
+theorem charpoly_of_powers {T U : End K V}
+    (h : ∀ n : ℕ, LinearMap.trace K V (T ^ n) = LinearMap.trace K V (U ^ n)) :
+    T.charpoly = U.charpoly := by
+  obtain ⟨s,t,u⟩ := common_support T U
   have e : T.charpoly.roots = U.charpoly.roots := by
     apply Multiset.ext.mpr
     intro x
@@ -91,6 +98,15 @@ theorem charpoly_of_powers {T U : End K V}
     rw [not_ne_iff.mp (mt (t x) hx),not_ne_iff.mp (mt (u x) hx)]
   rw [(IsAlgClosed.splits T.charpoly).eq_prod_roots_of_monic T.charpoly_monic,
     (IsAlgClosed.splits U.charpoly).eq_prod_roots_of_monic U.charpoly_monic,e]
+
+omit [CharZero K] in
+theorem powers_of_charpoly {T U : End K V} (h : T.charpoly = U.charpoly) (n : ℕ) :
+    LinearMap.trace K V (T ^ n) = LinearMap.trace K V (U ^ n) := by
+  obtain ⟨s,t,u⟩ := common_support T U
+  rw [powers T t,powers U u]
+  apply Finset.sum_congr rfl
+  intro x _
+  rw [LinearMap.finrank_maxGenEigenspace_eq,LinearMap.finrank_maxGenEigenspace_eq,h]
 
 end Powers
 

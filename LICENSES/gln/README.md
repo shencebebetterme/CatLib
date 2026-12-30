@@ -28,3 +28,11 @@ to lift a nontrivial prime-order class in a finite quotient of an
 arbitrary profinite group and deduces a kernel criterion for specialization.
 
 The adapted proofs use CatLib's pinned dependencies. No gln build or additional Lake package is required.
+
+## Function fields
+
+[GaloisSide.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/Statements/PurityGLn/GaloisSide.lean)
+specifies matrix representations, ramification and roots of geometric Frobenius.
+[AdicMatrices](../../CatLib/FusionCategory/Frobenius/AdicMatrices.lean)
+and [CurvePlaces](../../CatLib/FusionCategory/Frobenius/CurvePlaces.lean)
+translate between these conventions and CatLib's geometric tests on a group.

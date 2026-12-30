@@ -3,8 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 19:31:15 +08:00
 -/
-import CatLib.FusionCategory.Frobenius.CurveCompanions
-import CatLib.FusionCategory.Frobenius.PowerCharacters
+import CatLib.FusionCategory.Frobenius.CurvePlaces
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for descent and gluing of curve companions. -/
@@ -34,7 +33,9 @@ example (h : CurveData ι D ρ) (pow : ∀ a ∈ D, ∀ n : ℕ, 0 < n → a^n �
 open Lean in
 run_cmd do
   for name in [``invariant_basis, ``linear_semisimplification, ``trace_on_coset,
-      ``boundedSequences.residue, ``uniform_coset_trace, ``Curve.descend, ``CurveData.glue] do
+      ``boundedSequences.residue, ``uniform_coset_trace, ``Curve.descend, ``CurveData.glue,
+      ``ArithmeticAction.curve_coefficients, ``adicMatrices.span, ``Curve.FunctionField.lift,
+      ``EnoughCurves.companion, ``EnoughCurves.pure] do
     for ax in ← collectAxioms name do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name} depends on {ax}"
