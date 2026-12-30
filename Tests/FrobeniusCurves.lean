@@ -1,0 +1,40 @@
+/-
+Copyright (c) 2026 shence.
+Authors: shence
+Created: 2026-12-30 19:31:15 +08:00
+-/
+import CatLib.FusionCategory.Frobenius.CurveCompanions
+import CatLib.FusionCategory.Frobenius.PowerCharacters
+import Lean.Util.CollectAxioms
+
+/-! Regression checks for descent and gluing of curve companions. -/
+
+open CatLib.Frobenius.External.Companion Module
+
+variable {A V : Type} [Group A] [TopologicalSpace A] [T2Space A] [IsTopologicalGroup A]
+  [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+  {K : Type} [NormedField K] {ι : ℂ →+* K} {D : Set A} {ρ : Representation ℂ A V}
+
+example (h : CurveData ι D ρ) (pow : ∀ a ∈ D, ∀ n : ℕ, 0 < n → a^n ∈ D)
+    (det : determinantFinite ρ) :
+    ∃ τ : Representation ℂ A V, PlaceContinuous ι τ ∧ determinantFinite τ ∧
+      ∀ a ∈ D, (ρ a).charpoly = (τ a).charpoly := by
+  obtain ⟨τ,c,e⟩ := h.glue
+  have m : ∀ a ∈ D, (ρ a).charpoly = (τ a).charpoly := by
+    intro a ha
+    apply charpoly_of_powers
+    intro n
+    cases n with
+    | zero => rw [pow_zero,pow_zero]
+    | succ k =>
+      rw [← map_pow,← map_pow]
+      exact (e _ (pow a ha _ (Nat.succ_pos k))).symm
+  exact ⟨τ,c,finite_det_of_charpoly h.dense c det m,m⟩
+
+open Lean in
+run_cmd do
+  for name in [``invariant_basis, ``linear_semisimplification, ``trace_on_coset,
+      ``boundedSequences.residue, ``uniform_coset_trace, ``Curve.descend, ``CurveData.glue] do
+    for ax in ← collectAxioms name do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{name} depends on {ax}"
