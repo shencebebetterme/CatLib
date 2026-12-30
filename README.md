@@ -141,7 +141,7 @@ individual lifts, then multiplicativity, then compares the [coherence obstructio
 of all splittings in one group
 
 ```math
-H^3\!\left(G,\operatorname{Aut}_{\otimes}(\mathrm{Id}_{\mathcal C})\right).
+H^3\!\left(G,\mathrm{Aut}_{\otimes}(\mathrm{Id}_{\mathcal C})\right).
 ```
 
 ### 07 · Braids, subfactors and surfaces

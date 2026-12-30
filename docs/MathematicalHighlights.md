@@ -76,8 +76,8 @@ Assume $\mathcal A\cap\mathcal B=\mathrm{Vec}$. For simple $X\in\mathcal A$ and
 $Y\in\mathcal B$, the product $X\otimes Y$ is simple. Moreover,
 
 $$
-\operatorname{FPdim}(\mathcal A)\operatorname{FPdim}(\mathcal B)
-\leq\operatorname{FPdim}(\mathcal C),
+\mathrm{FPdim}(\mathcal A)\mathrm{FPdim}(\mathcal B)
+\leq\mathrm{FPdim}(\mathcal C),
 $$
 
 with equality exactly for an exact factorization. These are CatLib's affirmative
@@ -105,7 +105,7 @@ The [Lean calculation](../Tests/WZWAllTypes.lean) evaluates a Verlinde coefficie
 the result into a statement about the constructed category.
 
 $$
-\dim_{\mathbb C}\operatorname{Hom}(X,X\otimes X)=2.
+\dim_{\mathbb C}\mathrm{Hom}(X,X\otimes X)=2.
 $$
 
 **The entire $\mathrm{SU}(2)_k$ family.** Label the simples by $0,\ldots,k$.
@@ -162,16 +162,16 @@ The same development gives finiteness results for [tensor functors](../CatLib/Fu
 
 ### Dimension and solvability
 
-Write $d_i=\operatorname{FPdim}(X_i)$ for the positive dimension character and
-$\operatorname{FPdim}(\mathcal C)=\sum_i d_i^2$. A single number can determine a grading,
+Write $d_i=\mathrm{FPdim}(X_i)$ for the positive dimension character and
+$\mathrm{FPdim}(\mathcal C)=\sum_i d_i^2$. A single number can determine a grading,
 force every simple to be invertible, or restrict the entire category to a short list.
 
 | Hypothesis | Conclusion |
 | --- | --- |
-| $\operatorname{FPdim}(\mathcal C)=p$ for a prime $p$ | Every simple is invertible. The category is [pointed](../results/DimensionAndSolvability.lean). |
-| $\operatorname{FPdim}(\mathcal C)=p^2$ | For odd $p$ the category is pointed. At $p=2$ the [nonpointed case](../CatLib/FusionCategory/Grading/DimensionFourIsing.lean) is tensor equivalent to an Ising-type Tambara–Yamagami category. |
-| $\operatorname{FPdim}(\mathcal C)=p^n$ | The category is [nilpotent](../CatLib/FusionCategory/Grading/PrimePowerNilpotence.lean). A nontrivial prime power gives a faithful prime-order grading. |
-| $\operatorname{FPdim}(\mathcal C)=p^a q^b$ for primes $p,q$ | The [categorical Burnside theorem](../CatLib/FusionCategory/Grading/CategoricalBurnside.lean) gives solvability. |
+| $\mathrm{FPdim}(\mathcal C)=p$ for a prime $p$ | Every simple is invertible. The category is [pointed](../results/DimensionAndSolvability.lean). |
+| $\mathrm{FPdim}(\mathcal C)=p^2$ | For odd $p$ the category is pointed. At $p=2$ the [nonpointed case](../CatLib/FusionCategory/Grading/DimensionFourIsing.lean) is tensor equivalent to an Ising-type Tambara–Yamagami category. |
+| $\mathrm{FPdim}(\mathcal C)=p^n$ | The category is [nilpotent](../CatLib/FusionCategory/Grading/PrimePowerNilpotence.lean). A nontrivial prime power gives a faithful prime-order grading. |
+| $\mathrm{FPdim}(\mathcal C)=p^a q^b$ for primes $p,q$ | The [categorical Burnside theorem](../CatLib/FusionCategory/Grading/CategoricalBurnside.lean) gives solvability. |
 | Rank below 60 and no nontrivial invertible objects in the Drinfeld center | The [universal grading group is trivial](../CatLib/FusionCategory/Grading/SmallRank.lean). |
 
 The last result uses a different argument. An invertible object of the center can encode
@@ -185,7 +185,7 @@ Choose representatives $X_i$ for the simple objects of a fusion category $\mathc
 The **rank** is the number of simple classes. The **fusion rules** are the integers
 
 $$
-N_{ij}^{k} = \dim_{\mathbb C}\operatorname{Hom}(X_k,X_i\otimes X_j),
+N_{ij}^{k} = \dim_{\mathbb C}\mathrm{Hom}(X_k,X_i\otimes X_j),
 \qquad
 [X_i][X_j] = \sum_k N_{ij}^{k}[X_k].
 $$
@@ -268,7 +268,7 @@ $\tau$ recovers the [Ising associator](../CatLib/Models/Ising/TambaraYamagami.le
 ### The seven small indices
 
 For a fusion subcategory $\mathcal D\subseteq\mathcal C$, consider the index
-$[\mathcal C:\mathcal D]=\operatorname{FPdim}(\mathcal C)/\operatorname{FPdim}(\mathcal D)$.
+$[\mathcal C:\mathcal D]=\mathrm{FPdim}(\mathcal C)/\mathrm{FPdim}(\mathcal D)$.
 The [categorical Lagrange theorem](../results/RigidityAndFiniteness.lean) makes it an algebraic integer.
 A proper subcategory has index at least two.
 
@@ -296,8 +296,8 @@ traces. For invertible complex endomorphisms of finite-dimensional spaces, suppo
 that for every $n>0$,
 
 $$
-\operatorname{tr}(S^n)-\operatorname{tr}(T^n)
-=\operatorname{tr}(U^n)-\operatorname{tr}(V^n).
+\mathrm{tr}(S^n)-\mathrm{tr}(T^n)
+=\mathrm{tr}(U^n)-\mathrm{tr}(V^n).
 $$
 
 Then the eigenvalue multisets of $S$ and $V$ together equal those of $U$ and $T$
@@ -391,7 +391,7 @@ to move past every other object. Forgetting this half-braiding gives a functor $
 CatLib constructs its [right adjoint $I$](../CatLib/FusionCategory/Center/Induction.lean) and computes
 
 $$
-U I(V)\simeq\bigoplus_{i\in\operatorname{Irr}(\mathcal C)} X_i\otimes V\otimes X_i^*.
+U I(V)\simeq\bigoplus_{i\in\mathrm{Irr}(\mathcal C)} X_i\otimes V\otimes X_i^*.
 $$
 
 For example, the endomorphism space of $I(\mathbf 1)$ has dimension equal to the rank
@@ -400,7 +400,7 @@ of this object has twist one. These [induction formulas](../results/CenterInduct
 constrain the possible decomposition of the induced unit before one knows the whole center.
 
 The center is [nondegenerate and braided](../results/ModularCategories.lean), with
-$\operatorname{FPdim} Z(\mathcal C)=\operatorname{FPdim}(\mathcal C)^2$.
+$\mathrm{FPdim}\,Z(\mathcal C)=\mathrm{FPdim}(\mathcal C)^2$.
 A spherical structure on $\mathcal C$ makes the center modular. Moreover, the
 [Morita criterion](../CatLib/FusionCategory/Center/MoritaCriterion.lean) identifies precisely
 what the braided center remembers.
@@ -431,7 +431,7 @@ Taking $\mathcal D=\mathcal C$ gives the Müger center $\mathcal C'$.
 
 | Theorem | Conclusion |
 | --- | --- |
-| [Centralizer dimension formula](../CatLib/FusionCategory/Dimension/CentralizerFormula.lean) | $\operatorname{FPdim}(\mathcal D)\operatorname{FPdim}(\mathcal D')=\operatorname{FPdim}(\mathcal C)\operatorname{FPdim}(\mathcal D\cap\mathcal C')$ |
+| [Centralizer dimension formula](../CatLib/FusionCategory/Dimension/CentralizerFormula.lean) | $\mathrm{FPdim}(\mathcal D)\mathrm{FPdim}(\mathcal D')=\mathrm{FPdim}(\mathcal C)\mathrm{FPdim}(\mathcal D\cap\mathcal C')$ |
 | [Double centralizer](../results/ModularCategories.lean) | $\mathcal D''$ is generated by $\mathcal D$ and $\mathcal C'$. For nondegenerate $\mathcal C$, this gives $\mathcal D''=\mathcal D$. |
 | [Müger decomposition](../CatLib/FusionCategory/MugerDecomposition.lean) | If $\mathcal D$ is nondegenerate, tensor multiplication gives a braided equivalence $\mathcal D\boxtimes\mathcal D'\simeq\mathcal C$. |
 | [Modularity criterion](../CatLib/Modular/MugerCriterion.lean) | For a ribbon fusion category, $S$ is invertible exactly when every transparent object is a sum of units. |
@@ -449,11 +449,11 @@ whose action is unchanged by double braiding with $A$. CatLib constructs both te
 products and proves the [dimension formulas](../results/AnyonCondensation.lean)
 
 $$
-\operatorname{FPdim}(\mathcal C_A)=
-\frac{\operatorname{FPdim}(\mathcal C)}{\operatorname{FPdim}(A)},
+\mathrm{FPdim}(\mathcal C_A)=
+\frac{\mathrm{FPdim}(\mathcal C)}{\mathrm{FPdim}(A)},
 \qquad
-\operatorname{FPdim}(\mathcal C_A^0)=
-\frac{\operatorname{FPdim}(\mathcal C)}{\operatorname{FPdim}(A)^2}.
+\mathrm{FPdim}(\mathcal C_A^0)=
+\frac{\mathrm{FPdim}(\mathcal C)}{\mathrm{FPdim}(A)^2}.
 $$
 
 Local modules inherit a nondegenerate braiding. If $A$ is Lagrangian, the local category
@@ -509,22 +509,22 @@ closed field of characteristic zero, this gives an [equivalence of categories](.
 with the transparent connected étale algebras.
 
 **Exact fiber sizes.** In characteristic zero over an algebraically closed field,
-choose a weakly terminal quotient $Q$. Write $d(\mathcal D)=\operatorname{FPdim}(\mathcal D)$.
+choose a weakly terminal quotient $Q$. Write $d(\mathcal D)=\mathrm{FPdim}(\mathcal D)$.
 For $G:\mathcal C\to\mathcal E$, fix arrows $a:F\to G$ and $b:F\to Q$. Then
 
 $$
-\#\operatorname{Hom}(F,Q)=\frac{d(\mathcal C)}{d(\mathcal D)},\qquad
+\#\mathrm{Hom}(F,Q)=\frac{d(\mathcal C)}{d(\mathcal D)},\qquad
 \#\{c:G\to Q\mid c\circ a=b\}=\frac{d(\mathcal D)}{d(\mathcal E)}.
 $$
 
 The [first formula](../CatLib/FusionCategory/BraidedQuotientIndex.lean) counts
 algebra maps into the induced unit of $Q$. The [second](../CatLib/FusionCategory/BraidedQuotientFibers.lean)
 shows that every comparison extends, with a fiber size independent of the chosen
-arrow. In particular, $\operatorname{Aut}(Q)$ acts transitively on maps $F\to Q$.
+arrow. In particular, $\mathrm{Aut}(Q)$ acts transitively on maps $F\to Q$.
 
 **Length of a condensation chain.** A strict step between connected étale algebra
 classes has index at least two. If the longest chain above $A$ has length $h$, then
-$2^h\operatorname{FPdim}(A)\leq\operatorname{FPdim}(\mathcal C)$.
+$2^h\mathrm{FPdim}(A)\leq\mathrm{FPdim}(\mathcal C)$.
 An [index below four](../CatLib/FusionCategory/CondensationChains.lean) rules out
 a proper intermediate class. When the upper algebra is pointed, every ordered
 factorization of the index into integers greater than one occurs, and saturated
@@ -636,7 +636,7 @@ simple and $+1$ or $-1$ for a self-dual simple. In a spherical fusion category o
 read it from the twist of central induction.
 
 $$
-\operatorname{tr}\!\left(\theta_{I(V)}^2\right)
+\mathrm{tr}\left(\theta_{I(V)}^2\right)
 =\dim(\mathcal C)\,\nu_2(V).
 $$
 
@@ -741,7 +741,7 @@ send a ribbon autoequivalence class to its permutation of simple labels. Set
 $K=\ker p$ and write $A$ for the tensor automorphism group of the identity functor.
 
 ```math
-A=\operatorname{Aut}_{\otimes}(\mathrm{Id}_{\mathcal C}).
+A=\mathrm{Aut}_{\otimes}(\mathrm{Id}_{\mathcal C}).
 ```
 
 Given a group action $\rho$ on the numerical data, CatLib separates three tests.
@@ -768,8 +768,8 @@ classes of splittings, and
 
 $$
 \rho\text{ lifts coherently}\quad\Longleftrightarrow\quad
-0\in\operatorname{im}\bigl(\operatorname{ob}_3:
-\operatorname{Spl}(\rho^*p)/K\longrightarrow H^3(G,A)\bigr).
+0\in\mathrm{im}\bigl(\mathrm{ob}_3:
+\mathrm{Spl}(\rho^*p)/K\longrightarrow H^3(G,A)\bigr).
 $$
 
 Choosing a base splitting identifies the domain with a nonabelian $H^1(G,K)$.
@@ -815,7 +815,7 @@ $X\mapsto\bigoplus_{g\in G}T_g X$ is both left and right adjoint to the forgetfu
 In particular,
 
 $$
-\operatorname{FPdim}(\mathcal C^G)=|G|\operatorname{FPdim}(\mathcal C).
+\mathrm{FPdim}(\mathcal C^G)=|G|\mathrm{FPdim}(\mathcal C).
 $$
 
 CatLib recovers $\mathcal C$ by taking modules over the induced unit. For a
@@ -824,7 +824,7 @@ The gauged category is nondegenerate if and only if the grading is faithful and
 the neutral component is nondegenerate.
 
 For a fixed group the [biequivalence theorem](../CatLib/TensorCategory/Crossed/Gauging/Biequivalence.lean)
-also tracks the marked copy of $\operatorname{Rep}(G)$, the functors preserving the
+also tracks the marked copy of $\mathrm{Rep}(G)$, the functors preserving the
 marking and the transformations between them. Both composites are equivalent to
 the identity by pseudonatural transformations with invertible modifications.
 
@@ -872,12 +872,12 @@ At genus two the same formula sums the inverse squares of the vacuum row entries
 ## Fusion 2-categories
 
 In a 2-category $\mathcal B$, the arrows from $X$ to $Y$ form a category.
-Composition makes $\operatorname{End}_{\mathcal B}(X)$ monoidal. At the tensor unit of
+Composition makes $\mathrm{End}_{\mathcal B}(X)$ monoidal. At the tensor unit of
 a fusion 2-category, interchange supplies something extra, a **braiding** on the
 category of loops
 
 $$
-\Omega\mathcal B=\operatorname{End}_{\mathcal B}(\mathbf 1).
+\Omega\mathcal B=\mathrm{End}_{\mathcal B}(\mathbf 1).
 $$
 
 The [higher category library](../CatLib/TwoCategory/README.md) develops these constructions
@@ -887,13 +887,13 @@ compares the formal definitions with their sources.
 ### Reconstruction from a generator
 
 A finite semisimple 2-category admits a generator $G$. Its endomorphisms form a
-multifusion category, and precomposition makes $\operatorname{Hom}(G,X)$ a module
+multifusion category, and precomposition makes $\mathrm{Hom}(G,X)$ a module
 category. The [reconstruction theorem](../CatLib/TwoCategory/Reconstruction.lean) shows
 that this assignment gives a biequivalence
 
 $$
-\mathcal B\simeq\operatorname{Mod}\!\left(\operatorname{End}_{\mathcal B}(G)\right),
-\qquad X\longmapsto\operatorname{Hom}_{\mathcal B}(G,X).
+\mathcal B\simeq\mathrm{Mod}\left(\mathrm{End}_{\mathcal B}(G)\right),
+\qquad X\longmapsto\mathrm{Hom}_{\mathcal B}(G,X).
 $$
 
 For a connected finite semisimple 2-category, **any simple object works**.
@@ -915,7 +915,7 @@ of the underlying finite semisimple 2-category is
 $$
 \dim(\mathcal B)=
 \sum_{c\in\pi_0(\mathcal B)}
-\frac{1}{\dim\!\left(\operatorname{End}_{\mathcal B}(X_c)\right)}.
+\frac{1}{\dim\!\left(\mathrm{End}_{\mathcal B}(X_c)\right)}.
 $$
 
 Here the denominator is the **intrinsic categorical dimension** of a fusion category.
@@ -965,7 +965,7 @@ be **symmetric**. For any ribbon structure on the loops, double braiding is then
 identity, so the ordinary S-matrix factors as
 
 $$
-S_{ij}=d_i d_j,\qquad \operatorname{rank}(S)=1.
+S_{ij}=d_i d_j,\qquad \mathrm{rank}(S)=1.
 $$
 
 The unit entry is one, which rules out rank zero. This gives an
