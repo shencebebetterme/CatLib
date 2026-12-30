@@ -5,6 +5,11 @@ Created: 2026-12-31 04:29:52 +08:00
 -/
 import CatLib.FusionCategory.Frobenius.OrderedPoints
 import CatLib.FusionCategory.Frobenius.AffineComparison
+import CatLib.FusionCategory.Frobenius.CollisionLine
+import CatLib.FusionCategory.Frobenius.CollisionInertia
+import CatLib.FusionCategory.Frobenius.KummerDescent
+import CatLib.FusionCategory.Frobenius.GeometricInertia
+import CatLib.FusionCategory.Frobenius.ProcyclicTest
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for the ordered and colored arithmetic groups. -/
@@ -38,6 +43,14 @@ example {t : ℕ} [Fact t.Prime] [CharP k t] (hn : n ≤ Nat.card k)
         (((Y.extension.unramified _).classes t).tests (RootFrame.has_ordered w hn)).forward :=
   Y.canonical_preimage _ _
 
+example (h : n < Nat.card k) (s : Set (Fin n)) :
+    ∃ u : Slopes n k, MvPolynomial.aeval (u.curve s w) (divisor w k) ≠ 0 ∧
+      ∀ i j, i ∈ s → j ∈ s → i ≠ j → ∃ c : k, c ≠ 0 ∧
+        u.line s i - u.line s j = Polynomial.C c * Polynomial.X := by
+  obtain ⟨u⟩ := slopes h
+  exact ⟨u,u.good _ _,fun i j hi hj ne =>
+    ⟨_,sub_ne_zero.mpr (u.injective.ne ne),u.difference s hi hj⟩⟩
+
 open Lean in
 run_cmd do
   for name in [``frame_exists, ``RootFrame.perm_surjective, ``RootFrame.independent,
@@ -46,7 +59,10 @@ run_cmd do
       ``RootFrame.ordered_power, ``RootFrame.preimage_degree, ``RootFrame.canonical_preimage,
       ``Affine.NormalExtension.Comparison.arithmetic, ``Affine.NormalExtension.Comparison.unramified,
       ``Affine.NormalExtension.Comparison.onto,
-      ``Specialization.conjugate] do
+      ``Specialization.conjugate, ``RootFrame.isOpen_subgroup, ``RootFrame.restricted_forward,
+      ``OrderedInertia.orders, ``OrderedInertia.factor, ``generic_root, ``Constants.fixed_at,
+      ``Affine.hasRoots, ``Affine.GeometricKernel.kummer, ``Affine.GeometricKernel.arithmetic_labels,
+      ``compact_lifts, ``lift_inertia, ``procyclic_test, ``Slopes.good, ``Slopes.lift] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

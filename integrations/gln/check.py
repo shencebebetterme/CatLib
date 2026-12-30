@@ -56,7 +56,8 @@ STAGES = {
         "SphereWeights", "BoundaryWeights", "RigidityGeometry", "Fibrations", *BRAID_CLIENTS,
         "LocalFrobenius", "LocalModels", "BraidLabels", "PrimeSubgroup", "Ordering",
         "MarkedTests", "DiskCurves", "Interpolation", "TowerDensity", "OpenBraidTests",
-        "PolynomialCuts", "PolynomialLines", "BranchTests", "FinitePlaces", "LineDetection", "ColoredTests",
+        "PolynomialCuts", "PolynomialLines", "BranchTests", "FinitePlaces", "LocalKummer",
+        "Transverse", "LineDetection", "ColoredTests",
     ]),
 }
 FLAGS = [
