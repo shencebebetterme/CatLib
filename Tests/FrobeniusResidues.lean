@@ -3,7 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-31 02:32:31 +08:00
 -/
-import CatLib.FusionCategory.Frobenius.ResidueDuality
+import CatLib.FusionCategory.Frobenius.ShapiroWeights
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for the one-puncture criterion. -/
@@ -30,7 +30,9 @@ run_cmd do
       ``FreeAt.presentation, ``FreeAt.induction_on, ``FreeAt.assign, ``FreeAt.finite_classes,
       ``CyclicRelation.scalar, ``CoverResidues.detects, ``exists_reduction, ``normalize_defect,
       ``FreeAt.congruent, ``FreeAt.primitive, ``FreeAt.residue_span, ``ResidueQuotient.pull,
-      ``NormalInclusion.residue_lower] do
+      ``NormalInclusion.residue_lower, ``NormalInclusion.unramified_quotient,
+      ``WeightSource.bound, ``FrobeniusMap.weightSource, ``KernelInclusion.shapiro_classes,
+      ``KernelInclusion.weights, ``KernelInclusion.restrict_eigen] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
