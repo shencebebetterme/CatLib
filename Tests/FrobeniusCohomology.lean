@@ -6,6 +6,8 @@ Created: 2026-12-30 21:51:13 +08:00
 import CatLib.FusionCategory.Frobenius.SimpleAdjoint
 import CatLib.FusionCategory.Frobenius.CocycleDescent
 import CatLib.FusionCategory.Frobenius.VectorPlace
+import CatLib.FusionCategory.Frobenius.CurveExpansion
+import CatLib.FusionCategory.Frobenius.GeometricQuotient
 import Lean.Util.CollectAxioms
 
 /-! Continuous H¹ on a normal subgroup and semilinear transport of traces. -/
@@ -37,6 +39,9 @@ run_cmd do
       ``CoefficientAction.continuous_h1, ``NormalInclusion.coefficients,
       ``power_trace_roots, ``multiset_of_powers, ``alternating_roots, ``separate_roots,
       ``adjoint_character, ``NormalInclusion.adjoint_polynomial, ``rigidOn_iff_dimension,
+      ``CurveExpansion.cohomology_bound, ``NormalInclusion.character,
+      ``NormalInclusion.quotient_continuous, ``PureAt.of_pow, ``NormalInclusion.h0_trivial,
+      ``roots_of_character_sum, ``PureAt.split,
       ``ArithmeticAction.inclusion, ``vectorPlace_apply, ``continuous_vectorPlace, ``trace_semilinear] do
     for ax in ← collectAxioms name do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
