@@ -3,7 +3,8 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 23:40:06 +08:00
 -/
-import CatLib.FusionCategory.Frobenius.ArithmeticSquare
+import CatLib.FusionCategory.Frobenius.MarkedFrobenius
+import CatLib.FusionCategory.Frobenius.CompletedPlace
 import CatLib.FusionCategory.Frobenius.CyclotomicFrobenius
 import Lean.Util.CollectAxioms
 
@@ -27,13 +28,25 @@ example (hp : p.Prime) (r : ℕ) (φ : primeCompletion G p ≃ₜ* primeCompleti
   obtain ⟨ψ,h⟩ := k.descend c u (primeToGroup_away hp) f
   exact ⟨ψ,s,t,commute_power (fun x => (h x).symm)⟩
 
+example [Fact p.Prime] : Nonempty (ℂ ≃+* ℂ_[p]) := completed_place p
+
+example [Group.FG G] (M : MarkedFrobenius S n p) (e : ℕ) :
+    ∃ (A : M.OpenAction e) (U : M.QuotientAction e),
+      FrobeniusMap A.embed U.embed M.projection (M.push A U) ∧
+        A.inclusion.Peripheral A.lift (mark G p '' S) (p^e) ∧ M.push A U A.lift = U.lift := by
+  obtain ⟨⟨A⟩,⟨U⟩⟩ := M.actions e
+  exact ⟨A,U,M.square A U,M.boundary A,M.push_lift A U⟩
+
 open Lean in
 run_cmd do
   for name in [``TameKernel.vanish, ``onCovers_iff, ``Primary.lift, ``TameKernel.postcompose,
       ``quotient_disconnected, ``primeToMap_covers, ``primeToGroup_away, ``Away.of_order,
       ``Away.order, ``Away.factor, ``primeSphere, ``primePowerQuotient, ``PowerKernel.descend,
       ``MeridianAction.iterate, ``ArithmeticAction.square, ``ArithmeticAction.induced_lift,
-      ``ArithmeticAction.peripheral, ``cyclotomic_frobenius] do
+      ``ArithmeticAction.peripheral, ``cyclotomic_frobenius, ``completed_place,
+      ``MarkedFrobenius.exists_of_action, ``MarkedFrobenius.actions, ``MarkedFrobenius.quotient_disks,
+      ``MarkedFrobenius.square, ``MarkedFrobenius.boundary, ``MarkedFrobenius.boundary_action,
+      ``ArithmeticAction.unique] do
     for ax in ← collectAxioms name do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name} depends on {ax}"
