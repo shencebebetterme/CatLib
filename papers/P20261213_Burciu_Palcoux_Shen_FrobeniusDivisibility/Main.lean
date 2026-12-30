@@ -113,6 +113,19 @@ theorem theorem11_standard_of_companions
 
 #print axioms theorem11_standard_of_companions
 
+open External in
+/-- The arithmetic input is reduced to prime-to-characteristic
+comparison on finite covers, curve tests, congruences near the
+identity and the two highest weights on the special fiber. -/
+theorem theorem11_standard_of_finite_fields
+    (arithmetic : Sphere.PeriodicFiniteFields)
+    (three : RemainingCenterBraids) (sec : ∀ r, 3 ≤ r → PentagonTests r)
+    (inj : ∀ n r, 6 ≤ n → 3 ≤ r → RemainingBoundary n r) : Theorem11 :=
+  theorem11_standard_of_companions (Sphere.companions_of_finite_fields arithmetic)
+    three sec inj
+
+#print axioms theorem11_standard_of_finite_fields
+
 /-- Theorem 1.1 is equivalent to the central power estimates.
 The reverse implication uses central induction and tensor powers.
 The forward implication uses joint faithfulness and a monic annihilator. -/
@@ -1674,6 +1687,13 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Companion.Specialization
 #check External.Companion.local_bound
 #check Sphere.configuration_of_companions
+#check External.Companion.Comparison.arithmetic
+#check External.Companion.OnCovers.h1Equiv
+#check External.Companion.CurveData.glue
+#check External.Companion.EnoughCurves.companion
+#check External.Companion.FiniteFieldInput.specialization
+#check External.Companion.integral_of_finite_fields
+#check Sphere.configuration_of_finite_fields
 #check External.esnaultGroechenig_small
 #check External.esnaultGroechenig_iff
 #check Disk.interval_pair

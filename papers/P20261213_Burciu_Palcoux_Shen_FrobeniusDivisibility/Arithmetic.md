@@ -2,10 +2,10 @@
 
 [Lean reader](Main.lean) · [Main proof guide](README.md) · [Esnault–Groechenig, §§2–3](https://arxiv.org/pdf/1711.06436)
 
-The entry point is `Palcoux.theorem11_standard_of_companions`.
+The entry point is `Palcoux.theorem11_standard_of_finite_fields`.
 It proves the same universally quantified divisibility statement as
 `theorem11_standard_of_remaining`. Its arithmetic hypothesis is
-[`Sphere.PeriodicCompanions`](../../CatLib/FusionCategory/Frobenius/CompanionReduction.lean).
+[`Sphere.PeriodicFiniteFields`](../../CatLib/FusionCategory/Frobenius/FiniteFieldReduction.lean).
 The three other hypotheses on center braid blocks, the pentagon and
 higher boundary restrictions are unchanged. The general theorem remains conditional.
 
@@ -76,17 +76,61 @@ bound on a character works for all its traces, and there are only finitely
 many characters. At the target, `integral_of_padic` needs specialization
 only at rational primes dividing the chosen denominator.
 
-## What the finite-field step uses
+## From the discrete group to arithmetic monodromy
 
-The [specialization input](../../CatLib/FusionCategory/Frobenius/CompanionReduction.lean)
-is simultaneous for a fixed rank, coloring and common period. The arithmetic
-group is compact. The geometric group maps into it with normal image closure
-and the indicated local powers die. At the source place one asks for an
-arithmetic extension of each admissible representation. At the requested
-place one asks for a continuous companion with finite determinant and
-semisimple geometric restriction. The two sets of arithmetic traces agree
-on dense tests including the Frobenius elements used for point counts and
-their inverses.
+Impose the common power relation on the peripheral elements and take the
+[profinite completion](../../CatLib/FusionCategory/Frobenius/PowerCompletion.lean).
+An admissible representation at a good auxiliary prime extends continuously
+to that group. The proof uses the trace pairing to bound its coefficients
+and encloses the image in a [compact matrix group](../../CatLib/FusionCategory/Frobenius/CompactMatrices.lean)
+over a finite extension of the coefficient field.
+
+Choose an arbitrarily large reduction characteristic q. The input includes
+a continuous quotient onto a profinite group B with an automorphism
+representing Frobenius. On an open subgroup containing the kernel, every
+continuous map to a finite group of order prime to q must factor through
+the quotient. This is the [comparison on covers](../../CatLib/FusionCategory/Frobenius/CoverComparison.lean).
+Two consequences enter the proof.
+
+* All finitely many source characters [descend](../../CatLib/FusionCategory/Frobenius/ReductionDescent.lean)
+  once q avoids their residual primes. Frobenius permutes a finite family
+  of geometric characters. The [factorial of the family size](../../CatLib/FusionCategory/Frobenius/FrobeniusPeriod.lean)
+  gives a common iterate fixing each one. An intertwiner of determinant one
+  has [bounded powers](../../CatLib/FusionCategory/Frobenius/BoundedNormalizer.lean)
+  and extends to the profinite completion of ℤ. This constructs the
+  [arithmetic representations](../../CatLib/FusionCategory/Frobenius/ArithmeticDescent.lean).
+* For either coefficient prime different from q, pullback gives an
+  [isomorphism](../../CatLib/FusionCategory/Frobenius/AdicCohomology.lean)
+  between continuous first cohomology of B and the parabolic kernel on
+  the original group. The commutant is preserved by density.
+
+## From curves to a companion
+
+Suppose curves through each pair of forward Frobenius tests surject on
+the arithmetic group, and traces at the target place are uniformly close
+to the rank on tests sufficiently near the identity. On each curve use
+the [function-field statement](../../CatLib/FusionCategory/Frobenius/CurvePlaces.lean)
+for Frobenius roots and purity. The [matrix conversion](../../CatLib/FusionCategory/Frobenius/AdicMatrices.lean)
+and [common coefficient field](../../CatLib/FusionCategory/Frobenius/ArithmeticCoefficients.lean)
+verify the hypotheses on the source. The conversion uses the inverse of
+the arithmetic Frobenius element and covers every positive power.
+
+[Drinfeld's gluing argument, §§3–4](https://arxiv.org/pdf/1007.4004)
+uses two kinds of control. The congruences force the semisimplification
+on one curve to kill the kernel. A [uniform trace estimate](../../CatLib/FusionCategory/Frobenius/UniformCosetTrace.lean)
+then compares different lifts of two nearby tests. CatLib proves
+[descent and agreement](../../CatLib/FusionCategory/Frobenius/CurveCompanions.lean)
+on the entire set of tests. Agreement of all positive power traces gives
+[equal characteristic polynomials](../../CatLib/FusionCategory/Frobenius/PowerCharacters.lean)
+and hence inverse traces and finite determinant. The restriction to the
+geometric group is [semisimple](../../CatLib/FusionCategory/Frobenius/GeometricRestriction.lean).
+
+## From weights to integrality
+
+The [weight input](../../CatLib/FusionCategory/Frobenius/ArithmeticWeights.lean)
+is required only for semisimple, pure systems of weight zero with finite
+determinant on the arithmetic group. It concerns continuous cohomology of B.
+The previous comparison turns it into a statement about the discrete group.
 
 The [trace formula input](../../CatLib/FusionCategory/Frobenius/CompanionWeights.lean)
 for each place describes the point sums for the endomorphism system. The
@@ -114,14 +158,22 @@ integer of norm less than one supplies the required multiplier in the
 trace field. This yields `Sphere.PeriodicLocalBounds` and hence
 `Sphere.ConfigurationIntegrality`.
 
-The construction of a suitable specialization, the existence of the
-finite-field companions and the comparison with the two Betti spaces in the
-trace formula still require proofs. The counting argument does not provide
-these geometric data.
+## Remaining arithmetic input
+
+A proof for the actual configurations must still produce the comparison
+on covers, the Frobenius automorphism, the curves through pairs, the
+congruences near the identity and the weighted point sums. The ordinary
+CatLib build also takes the function-field root theorem on those curves
+as a hypothesis. `theorem11_standard_of_companions` remains available
+for a proof that supplies the [arithmetic companions](../../CatLib/FusionCategory/Frobenius/CompanionReduction.lean)
+and the discrete trace formula directly.
 
 ## Checks
 
 The [configuration client](../../Tests/FrobeniusConfiguration.lean) checks
 the orientation and singleton cases. The [arithmetic client](../../Tests/FrobeniusArithmetic.lean)
 checks finiteness and the implication to the configuration input.
-Both reject axioms outside the usual Lean foundations.
+The [descent client](../../Tests/FrobeniusDescent.lean) checks the common
+Frobenius power and cohomology comparison. The [curve client](../../Tests/FrobeniusCurves.lean)
+checks gluing and the full implication from special fibers to integrality.
+All four reject axioms outside the usual Lean foundations.

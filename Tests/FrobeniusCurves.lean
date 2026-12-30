@@ -3,7 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 19:31:15 +08:00
 -/
-import CatLib.FusionCategory.Frobenius.CurvePlaces
+import CatLib.FusionCategory.Frobenius.FiniteFieldReduction
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for descent and gluing of curve companions. -/
@@ -30,12 +30,27 @@ example (h : CurveData ι D ρ) (pow : ∀ a ∈ D, ∀ n : ℕ, 0 < n → a^n �
       exact (e _ (pow a ha _ (Nat.succ_pos k))).symm
   exact ⟨τ,c,finite_det_of_charpoly h.dense c det m,m⟩
 
+example {G : Type} [Group G] [Group.FG G] {S : Set G} {r : ℕ} (hr : 0 < r)
+    {π : Representation ℂ G V} (h : Admissible S r π)
+    (F : CatLib.Frobenius.External.TraceField π)
+    (fields : ∀ (ℓ : ℕ) [Fact ℓ.Prime], ℓ ∣ F.d →
+      ∀ e : ℂ ≃+* PadicAlgCl ℓ, FiniteFieldInput V e S r) :
+    ∀ g, IsIntegral ℤ (character π g) :=
+  integral_of_finite_fields h hr F fields
+
+open CatLib.Frobenius.Sphere in
+example : PeriodicFiniteFields → ConfigurationIntegrality :=
+  configuration_of_finite_fields
+
 open Lean in
 run_cmd do
   for name in [``invariant_basis, ``linear_semisimplification, ``trace_on_coset,
       ``boundedSequences.residue, ``uniform_coset_trace, ``Curve.descend, ``CurveData.glue,
       ``ArithmeticAction.curve_coefficients, ``adicMatrices.span, ``Curve.FunctionField.lift,
-      ``EnoughCurves.companion, ``EnoughCurves.pure] do
+      ``EnoughCurves.companion, ``EnoughCurves.pure,
+      ``FrobeniusPoints.Weights.formula, ``FiberTests.transfer,
+      ``FiniteFieldInput.specialization, ``integral_of_finite_fields,
+      ``CatLib.Frobenius.Sphere.configuration_of_finite_fields] do
     for ax in ← collectAxioms name do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name} depends on {ax}"

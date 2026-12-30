@@ -88,6 +88,8 @@ objects in complex fusion categories. Here `σ` denotes a field automorphism.
 #check CatLib.Frobenius.External.Companion.integral_of_padic
 #check CatLib.Frobenius.External.Companion.local_bound
 #check CatLib.Frobenius.Sphere.configuration_of_companions
+#check CatLib.Frobenius.External.Companion.integral_of_finite_fields
+#check CatLib.Frobenius.Sphere.configuration_of_finite_fields
 
 -- For a general category the power estimate is an explicit hypothesis.
 #check CatLib.Frobenius.diagonal_action
