@@ -565,8 +565,23 @@ For a nonzero eigenclass of eigenvalue λ, apply this to its
 The residue map supplies an eigenclass for inverse Frobenius of
 eigenvalue qλ. An ordinary upper bound on the cover then gives the
 [lower bound](../../CatLib/FusionCategory/Frobenius/ResidueDuality.lean)
-q |λ|² ≥ 1. [Tests/FrobeniusResidues.lean](../../Tests/FrobeniusResidues.lean)
-checks the declarations and their axioms.
+q |λ|² ≥ 1.
+
+[CurveDuality](../../integrations/gln/CurveDuality.lean) proves both
+bounds for a self-dual pure system on a function field with a rational
+puncture. Require bounded inertia on the extension defined by the
+class. [Pass to a finite cover](../../CatLib/FusionCategory/Frobenius/SmallExtension.lean)
+that kills this inertia and makes both actions small. The
+[wild error](../../integrations/gln/InertiaPowers.lean) in the
+Frobenius action is primary of residue characteristic and disappears
+in the [cocycle calculation](../../CatLib/FusionCategory/Frobenius/ResiduePowers.lean).
+For the upper bound [twist by the regular representation](../../integrations/gln/CoverWeights.lean)
+of the arithmetic quotient. A power of Frobenius then acts on the
+chosen component, even when the cover acquires more constants.
+[Restriction and descent](../../CatLib/FusionCategory/Frobenius/CoverDuality.lean)
+give q |λ|² = 1 on the original curve.
+[Tests/FrobeniusResidues.lean](../../Tests/FrobeniusResidues.lean)
+checks the ordinary declarations and their axioms.
 
 ## Remaining arithmetic input
 

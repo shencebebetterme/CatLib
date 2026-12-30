@@ -55,6 +55,7 @@ STAGES = {
         "MarkedTests", "DiskCurves", "Interpolation", "TowerDensity", "OpenBraidTests",
         "PolynomialCuts", "PolynomialLines", "GaloisDegree", "BranchTests", "ColoredTests",
         "SectionResidues", "TowerResidues", "CurveResidues",
+        "GaloisWeights", "CoverWeights", "InertiaPowers", "CurveDuality",
     ]),
 }
 FLAGS = [

@@ -149,6 +149,12 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   [ResidueDuality](../../CatLib/FusionCategory/Frobenius/ResidueDuality.lean)
   derives a lower weight bound from these data, small monodromy and
   an upper bound for ordinary cohomology.
+* [CurveDuality](CurveDuality.lean) proves `galois_parabolic_weight`
+  for a self-dual pure coefficient system with a rational puncture
+  and an eigenclass of bounded inertia. It uses [GaloisWeights](GaloisWeights.lean)
+  for the upper bound, [CoverWeights](CoverWeights.lean) for a power
+  of Frobenius on the small cover, and [InertiaPowers](InertiaPowers.lean)
+  for the error in its action on inertia.
 * In [OpenBraidTests](OpenBraidTests.lean) the same curves give
   [density](TowerDensity.lean) for the companion and comparison of
   cohomology for rigidity. [Interpolation](Interpolation.lean) only
@@ -211,7 +217,7 @@ lake build papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main \
   CatLib.FusionCategory.Frobenius.CompactCoefficients \
   CatLib.FusionCategory.Frobenius.FrobeniusLifts \
   CatLib.FusionCategory.Frobenius.PowerRigidity \
-  CatLib.FusionCategory.Frobenius.ResidueDuality \
+  CatLib.FusionCategory.Frobenius.CoverDuality \
   CatLib.FusionCategory.Frobenius.BraidQuotient \
   Mathlib.Topology.Algebra.Group.OpenMapping \
   CatLib.FusionCategory.Frobenius.CompletedPlace \
