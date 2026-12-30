@@ -3,7 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 23:40:06 +08:00
 -/
-import CatLib.FusionCategory.Frobenius.MarkedFrobenius
+import CatLib.FusionCategory.Frobenius.ArithmeticKernel
 import CatLib.FusionCategory.Frobenius.ArithmeticCover
 import CatLib.FusionCategory.Frobenius.PrimeToInclusion
 import CatLib.FusionCategory.Frobenius.CompletedPlace
@@ -35,9 +35,11 @@ example [Fact p.Prime] : Nonempty (ℂ ≃+* ℂ_[p]) := completed_place p
 example [Group.FG G] (M : MarkedFrobenius S n p) (e : ℕ) :
     ∃ (A : M.OpenAction e) (U : M.QuotientAction e),
       FrobeniusMap A.embed U.embed M.projection (M.push A U) ∧
-        A.inclusion.Peripheral A.lift (mark G p '' S) (p^e) ∧ M.push A U A.lift = U.lift := by
+        A.inclusion.Peripheral A.lift (mark G p '' S) (p^e) ∧ M.push A U A.lift = U.lift ∧
+        Function.Surjective (M.push A U) ∧
+        PowerKernel (M.push A U) (A.embed '' (mark G p '' S)) n := by
   obtain ⟨⟨A⟩,⟨U⟩⟩ := M.actions e
-  exact ⟨A,U,M.square A U,M.boundary A,M.push_lift A U⟩
+  exact ⟨A,U,M.square A U,M.boundary A,M.push_lift A U,M.push_onto A U,M.push_kernel A U⟩
 
 example {F : Type} [Group F] {e : ℕ} {f : G →* F}
     {M : MarkedFrobenius S n p} {U : M.QuotientAction e} (R : MarkedFrobenius.Labels U f) :
@@ -52,6 +54,7 @@ run_cmd do
       ``MeridianAction.iterate, ``ArithmeticAction.square, ``ArithmeticAction.induced_lift,
       ``ArithmeticAction.peripheral, ``cyclotomic_frobenius, ``completed_place,
       ``MarkedFrobenius.exists_of_action, ``MarkedFrobenius.actions, ``MarkedFrobenius.quotient_disks,
+      ``MarkedFrobenius.push_onto, ``MarkedFrobenius.push_kernel,
       ``MarkedFrobenius.square, ``MarkedFrobenius.boundary, ``MarkedFrobenius.boundary_action,
       ``ArithmeticAction.unique, ``ArithmeticAction.fixed, ``MarkedFrobenius.labels,
       ``MarkedFrobenius.Labels.dense, ``MarkedFrobenius.Labels.contains,
