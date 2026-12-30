@@ -103,7 +103,7 @@ public import CatLib.Classification.RankFive.RepAffine20.Classes
 public import CatLib.Classification.RankFive.RepFrobenius21.Classes
 public import CatLib.Classification.RankFive.AdjointThreeWittRule
 public import CatLib.Classification.RankFive.AdjointEightClasses
-public import CatLib.Classification.RankFive.RepA5.Classes
+public import CatLib.Classification.RankFive.RepA5.TensorClasses
 public import CatLib.Classification.RankFive.RepD14.Recognition
 public import CatLib.Classification.RankFive.RepS4.Classes
 public import CatLib.Classification.RankFive.Counts
@@ -118,6 +118,9 @@ public import CatLib.Classification.RankFive.RepFrobenius21.Rigidity
 public import CatLib.Classification.RankFive.RepAffine20.TensorClasses
 
 public import CatLib.Classification.GroupUnitary
+public import CatLib.Classification.RankFour.IzumiXu.MultiplicityThree
+public import CatLib.Classification.RankFive.NearGroupFour.Classes
+public import CatLib.Models.IzumiXu.UnitaryEquivariantization
 public import CatLib.Models.RankFour.SPrime.Unitary
 public import CatLib.Models.SlTwo.UnitaryCatalog
 public import CatLib.Models.TambaraYamagami.Unitary

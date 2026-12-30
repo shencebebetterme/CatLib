@@ -79,7 +79,7 @@ theorem row_integral (b : L) {f : ℕ} (h : D.mass = D.center.d b * f) (i : I) :
       rw [vacuum_entry,hopfLinkCharacter_simple]; dsimp only; simp only [ribbonTrace_id_eq_ribbonSimpleDimension]
       change (R).sMatrix ℂ j b / _ = _ * (_ / ribbonSimpleDimension (R) b)
       rw [sMatrix_swap]
-      field_simp [ribbonSimpleDimension_ne_zero (R) b]
+      rw [div_mul_eq_mul_div, mul_div_cancel₀ _ (ribbonSimpleDimension_ne_zero (R) b)]
     rw [l,← mul_assoc,one,one_mul]
   rw [← mul_assoc,q]
   exact (grothendieck_character_isIntegral _ _).mul (isIntegral_natCast _)
@@ -91,8 +91,7 @@ theorem row_norm (b : L) {f : ℕ} (h : D.mass = D.center.d b * f) :
   have nz : (D.center.d b : ℂ) ≠ 0 := by
     obtain ⟨j,q⟩ := D.center.odd_simple b
     exact_mod_cast (show D.center.d b ≠ 0 by omega)
-  rw [div_div_eq_mul_div]
-  field_simp
+  rw [div_div_eq_mul_div, ← mul_assoc, mul_right_comm, mul_div_cancel_right₀ _ nz]
 
 end Data
 end CatLib.OddDimension

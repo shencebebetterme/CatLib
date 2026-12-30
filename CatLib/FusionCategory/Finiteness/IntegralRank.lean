@@ -109,25 +109,33 @@ theorem nat_fpDim_constituent [Fintype (SimpleClass C)] {D : ℕ} {X : C}
   nat_value_of_positive (fusionFPDim_rep_pos ℂ i)
     (integral_fpDim_constituent ℂ (X := X) ⟨D, by rw [Int.cast_natCast, h]⟩ i hi)
 
+/-- A natural simple dimension in the center divides the natural global
+dimension of the base, regardless of its vacuum multiplicity. -/
+theorem FusionCenter.Restriction.simple_fpDim_dvd [Fintype (SimpleClass C)]
+    {D m : ℕ} (hD : fusionGlobalFPDim (C := C) ℂ = D) (b : L)
+    (hm : fusionFPDim ℂ b.rep = m) : m ∣ D := by
+  let := SimpleClass.fintype ℂ (Center C)
+  have hw : IsWeaklyIntegralFusion (C := C) ℂ := ⟨D, by rw [Int.cast_natCast, hD]⟩
+  obtain ⟨p,hs⟩ := BalancedCover.spherical_of_weaklyIntegral C hw
+  have hz : fusionGlobalFPDim (C := Center C) ℂ = ((D ^ 2 : ℕ) : ℝ) := by
+    rw [globalFPDim_center_of_fusion, hD, Nat.cast_pow]
+  have hwz : IsWeaklyIntegralFusion (C := Center C) ℂ := ⟨(D ^ 2 : ℕ), by rw [Int.cast_natCast, hz]⟩
+  apply (Nat.pow_dvd_pow_iff (by decide : 2 ≠ 0)).mp
+  exact modular_square_dvd_global (C := Center C) _ (centerRibbon_isModular p hs) hwz b hz
+    (by rw [hm,Nat.cast_pow])
+
 /-- Every simple central object above the unit has positive integral FP dimension
 dividing the FP dimension of the base. -/
 theorem FusionCenter.Restriction.vacuum_fpDim_dvd [Fintype (SimpleClass C)]
     {D : ℕ} (hD : fusionGlobalFPDim (C := C) ℂ = D) (b : L) (hb : vacuum b ≠ 0) :
     ∃ m : ℕ, fusionFPDim ℂ b.rep = m ∧ m ∣ D := by
   let := SimpleClass.fintype ℂ (Center C)
-  have hw : IsWeaklyIntegralFusion (C := C) ℂ := ⟨D, by rw [Int.cast_natCast, hD]⟩
   have hu : fusionFPDim ℂ (centralInductionObj ℂ (𝟙_ C)) = D := by
     rw [← fpDim_center_underlying, fpDim_centralInductionObj, fusionFPDim_unit, mul_one, hD]
   have hb' : Module.finrank ℂ (b.rep ⟶ centralInductionObj ℂ (𝟙_ C)) ≠ 0 :=
     (vacuum_induction b).trans_ne hb
   obtain ⟨m,hm⟩ := nat_fpDim_constituent (C := Center C) hu b hb'
-  obtain ⟨p,hs⟩ := BalancedCover.spherical_of_weaklyIntegral C hw
-  have hz : fusionGlobalFPDim (C := Center C) ℂ = ((D ^ 2 : ℕ) : ℝ) := by
-    rw [globalFPDim_center_of_fusion, hD, Nat.cast_pow]
-  have hwz : IsWeaklyIntegralFusion (C := Center C) ℂ := ⟨(D ^ 2 : ℕ), by rw [Int.cast_natCast, hz]⟩
-  refine ⟨m,hm,(Nat.pow_dvd_pow_iff (by decide : 2 ≠ 0)).mp ?_⟩
-  exact modular_square_dvd_global (C := Center C) _ (centerRibbon_isModular p hs) hwz b hz
-    (by rw [hm,Nat.cast_pow])
+  exact ⟨m,hm,simple_fpDim_dvd hD b hm⟩
 
 /-- The list of dimensions above the vacuum, repeated with multiplicity,
 has length at most the rank, contains one and consists of divisors of the

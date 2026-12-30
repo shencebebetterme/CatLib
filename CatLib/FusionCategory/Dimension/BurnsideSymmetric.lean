@@ -72,6 +72,7 @@ private theorem lift_self_centralizing (S : Sub) (j : SimpleClass S.Category)
   have amb : Centralizes j.rep.obj j.rep.obj := congrArg S.property.ι.map h
   exact ((amb.of_mono_right e.hom).symm.of_mono_right e.hom)
 
+omit [IsAlgClosed k] in
 /-- A proper fusion subcategory has fewer simple isomorphism classes than
 the ambient category. This gives a natural measure for categorical induction. -/
 theorem ClosedSimpleClasses.rank_lt_of_lt_top (S : Sub) (lt : S < ⊤) [Fintype (SimpleClass S.Category)] :
@@ -148,6 +149,16 @@ private theorem primePower_self_centralizing (n : ℕ) (p : ℕ) (hp : p.Prime) 
       · exact descend S proper ns a (Nat.pos_of_ne_zero z) (hm.trans (by exact_mod_cast em))
     · exact exists_simple_of_degenerate_subcategory S ns
 
+/-- A nontrivial simple with trivial self-monodromy in the prime-power
+case. Such a simple generates the symmetric subcategory of EGNO 9.15.2. -/
+theorem exists_self_centralizing_of_prime_power_simple
+    {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
+    (nd : IsMugerNondegenerate C) (integral : IsIntegralFusion (C := C) ℂ)
+    {p e : ℕ} (hp : p.Prime) (he : 0 < e) (i : SimpleClass C) (hi : fusionFPDim ℂ i.rep = (p^e : ℕ)) :
+    ∃ j : SimpleClass C, j ≠ fusionUnitClass ℂ ∧ Centralizes j.rep j.rep := by
+  let := SimpleClass.fintype ℂ C
+  exact primePower_self_centralizing _ p hp rfl nd integral i he hi
+
 /-- EGNO 9.15.2. A noninvertible simple of prime-power FP dimension
 in an integral nondegenerate braided fusion category forces a nontrivial
 symmetric fusion subcategory. -/
@@ -156,7 +167,7 @@ theorem exists_symmetric_of_prime_power_simple {C : Type*} [Category* C] [Braide
     {p e : ℕ} (hp : p.Prime) (he : 0 < e) (i : SimpleClass C) (hi : fusionFPDim ℂ i.rep = (p^e : ℕ)) :
     ∃ S : ClosedSimpleClasses ℂ C, ClosedSimpleClasses.trivial ℂ < S ∧ S ≤ S.centralizer := by
   let := SimpleClass.fintype ℂ C
-  obtain ⟨j,nu,central⟩ := primePower_self_centralizing _ p hp rfl nd integral i he hi
+  obtain ⟨j,nu,central⟩ := exists_self_centralizing_of_prime_power_simple nd integral hp he i hi
   exact exists_symmetric_of_centralizes_self j nu central
 
 end CatLib

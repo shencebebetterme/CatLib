@@ -5,6 +5,7 @@ Created: 2026-12-19 18:52:31 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Semisimple.MultiplicityFree
 public import CatLib.FusionCategory.Center.TransferRepresentation
 
 /-! # Commutativity detected by the induced unit -/
@@ -72,16 +73,7 @@ theorem commutative_iff_multiplicity_free [IsFusionCategory ℂ (Center C)] :
       ∀ b : SimpleClass (Center C), Module.finrank ℂ (b.rep ⟶ U) ≤ 1 := by
   rw [commutative_iff_end p]
   refine ⟨fun e b => multiplicity_le_one_of_commuting_endomorphisms U b.rep e, ?_⟩
-  intro bound f g
-  apply Semisimple.map_ext_simple (𝟭 (Center C)) (IsMultifusionCategory.semisimple (k := ℂ) _)
-  intro i s
-  change s ≫ f ≫ g = s ≫ g ≫ f
-  by_cases ns : s = 0
-  · simp [ns]
-  have one := (bound i).antisymm (Module.finrank_pos_iff_exists_ne_zero.mpr ⟨s,ns⟩)
-  have line := (finrank_eq_one_iff_of_nonzero' s ns).mp one
-  obtain ⟨a,ea⟩ := line (s ≫ f)
-  obtain ⟨b,eb⟩ := line (s ≫ g)
-  rw [← Category.assoc,← Category.assoc s g,← ea,← eb,Linear.smul_comp,Linear.smul_comp,
-    ← ea,← eb,smul_comm]
+  exact Semisimple.commuting_endomorphisms_of_finrank_le_one ℂ U
+    (IsMultifusionCategory.semisimple (k := ℂ) _)
+
 end CatLib.InducedUnit

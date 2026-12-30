@@ -6,6 +6,7 @@ Created: 2026-12-27 18:10:56 +08:00
 module
 
 public import CatLib.TensorCategory.Module.ActionLink
+public import CatLib.TensorCategory.TensorPower
 public import CatLib.FusionCategory.FusionChannels.TowerFullness
 public import CatLib.FusionCategory.Frobenius.ModuleDynkin
 
@@ -29,15 +30,12 @@ variable {C M N : Type*} [Category* C] [MonoidalCategory C]
     [Category* M] [Category* N] [MonoidalLeftAction C M] [MonoidalLeftAction C N]
     {E : M ⥤ N} {X : C}
 
-/-- The left-associated action is iterated by adjoining a factor on the left. -/
-def level (X : C) : ℕ → C
-  | 0 => 𝟙_ C
-  | n+1 => X ⊗ level X n
+/-- Levels use the standard power with the new factor on the left. -/
+abbrev level (X : C) := tensorPowerObject X
 
 /-- A factor may be adjoined at either end of a tensor power. -/
-def level_snoc (X : C) : ∀ n, level X n ⊗ X ≅ level X (n + 1)
-  | 0 => (λ_ X) ≪≫ (ρ_ X).symm
-  | n+1 => (α_ X (level X n) X) ≪≫ whiskerLeftIso X (level_snoc X n)
+abbrev level_snoc (X : C) (n : ℕ) : level X n ⊗ X ≅ level X (n + 1) :=
+  tensorPowerShift X n
 
 /-- Compare right translations and left actions in every monoidal category. -/
 def towerLevel (X : C) : ∀ n, tower X n ≅ level X n

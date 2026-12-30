@@ -9,6 +9,7 @@ public import CatLib.Models.IzumiXu.Galois.Gauge
 public import CatLib.Models.IzumiXu.Galois.Four
 public import CatLib.Classification.Invariant
 import CatLib.TensorCategory.Functor.Equivalence.Properties
+import CatLib.FusionCategory.FusionMultiplicity.Equivalences
 
 /-! # The tensor classes in each Izumi–Xu Galois orbit
 
@@ -27,17 +28,6 @@ set_option maxHeartbeats 800000
 open FusionMultiplicity.Rules
 variable {s : Branch} {σ τ : ℂ ≃+* ℂ}
 
-private theorem change_basis (A : (rules s).Recoupling ℂ) (u : (rules s).VertexGauge ℂ) :
-    IsTensorEquivalent ℂ A.Space (u • A).Space :=
-  (isTensorEquivalent_iff ℂ _ _).mpr
-    ⟨VertexGauge.equivalence u A,inferInstance,Functor.additive_of_preserves_binary_products _,
-      inferInstance⟩
-
-private theorem equal_systems (A B : (rules s).Recoupling ℂ) (h : A = B) :
-    IsTensorEquivalent ℂ A.Space B.Space := by
-  subst B
-  exact ⟨𝟭 _,inferInstance,IsFaithfulExactLinear.of_isEquivalence _,inferInstance⟩
-
 theorem tensor_iff :
     IsTensorEquivalent ℂ (Space s σ) (Space s τ) ↔ parameter s σ = parameter s τ := by
   constructor
@@ -45,15 +35,15 @@ theorem tensor_iff :
     exact Prod.ext (necessary h).1 (necessary h).2
   intro h
   rcases radical_choice h with a|a
-  · exact equal_systems _ _ (coefficients_eq h a)
+  · exact Recoupling.equal_systems _ _ (coefficients_eq h a)
   have swap : IsTensorEquivalent ℂ
       ((permutation s).gauge ℂ • coefficients s σ).Space
       ((rules s).scalarGauge sign • coefficients s τ).Space :=
     (isTensorEquivalent_iff ℂ _ _).mpr
       ⟨(invert s).equivalence (preserves h a),inferInstance,
         Functor.additive_of_preserves_binary_products _,inferInstance⟩
-  exact (change_basis (coefficients s σ) ((permutation s).gauge ℂ)).trans
-    (swap.trans (change_basis (coefficients s τ) ((rules s).scalarGauge sign)).symm)
+  exact (Recoupling.change_basis (coefficients s σ) ((permutation s).gauge ℂ)).trans
+    (swap.trans (Recoupling.change_basis (coefficients s τ) ((rules s).scalarGauge sign)).symm)
 
 variable (s)
 

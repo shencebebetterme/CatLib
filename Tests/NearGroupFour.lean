@@ -3,9 +3,9 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 04:51:02 +08:00
 -/
-import CatLib.Models.NearGroupFour.Realization
+import CatLib.Classification.RankFive.NearGroupFour.Classes
 
-/-! # Both rank-five near-group realizations of multiplicity four -/
+/-! # The two near-group rows of multiplicity four and their six tensor classes -/
 
 open CategoryTheory CatLib CatLib.NearGroupFour
 
@@ -41,3 +41,17 @@ example (P : FusionTable.Realization ℂ (RankFive.table_laws .nearGroupKlein))
 #print axioms CatLib.NearGroupFour.unitaryRealization
 #print axioms CatLib.NearGroupFour.maximal_multiplicity
 #print axioms CatLib.NearGroupFour.shape_of_equivalent
+
+example (s : Shape) {C : Type*} [Category* C] [FusionCategory ℂ C]
+    (e : Fin 5 ≃ SimpleClass C) (h : categoryTable ℂ e = RankFive.table (row s)) :
+    ∃! b : Marks s, TensorCategory.IsTensorEquivalent ℂ (Galois.representative s b).C C :=
+  exists_unique s e h
+
+example : Nat.card (Quotient (tensorRel .klein)) = 2 := tensor_card .klein
+example : Nat.card (Quotient (tensorRel .cyclic)) = 4 := tensor_card .cyclic
+example : Nat.card (Quotient familyRel) = 6 := family_card
+
+#print axioms CatLib.NearGroupFour.equivalent_iff
+#print axioms CatLib.NearGroupFour.exists_unique
+#print axioms CatLib.NearGroupFour.tensor_card
+#print axioms CatLib.NearGroupFour.family_card

@@ -12,6 +12,8 @@ public import CatLib.FusionCategory.Dimension.LocalGlobal
 public import CatLib.FusionCategory.Dimension.LagrangianCriterion
 public import CatLib.FusionCategory.Center.NegativeCondensation
 public import CatLib.TensorCategory.Condensation.CoisometricAction
+public import CatLib.TensorCategory.Condensation.SchurNormalization
+public import CatLib.TensorCategory.Condensation.SchurMultiplicity
 public import CatLib.TensorCategory.Condensation.OrthogonalTensor
 public import CatLib.FusionCategory.UnitaryCondensation
 public import CatLib.FusionCategory.LocalModuleData

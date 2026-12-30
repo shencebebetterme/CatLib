@@ -8,6 +8,7 @@ module
 public import CatLib.Classification.RankThree.EvenE6.Rescale
 public import CatLib.Classification.RankThree.EvenE6.Anticommuting
 public import CatLib.Classification.RankThree.EvenE6.Sign
+public import CatLib.FusionCategory.FusionMultiplicity.SingleVertex
 
 /-! # Changing the basis of the repeated output of the square
 
@@ -26,50 +27,29 @@ set_option maxHeartbeats 1300000
 
 def repeated : rules.GaugeVertex := ⟨(2,2,2),by decide⟩
 
-def repeatedSlots : Slot ≃ rules.VertexSlots repeated where
-  toFun i := ⟨i,(by decide : ∀ i : Slot, rules.allows 2 2 2 i) i⟩
-  invFun i := i.1
-  left_inv _ := rfl
-  right_inv _ := rfl
+theorem full : ∀ i, rules.allows 2 2 2 i := by decide
+
+def repeatedSlots : Slot ≃ rules.VertexSlots repeated :=
+  rules.fullVertexSlots repeated full
 
 /-- The identity at every vertex except `x ⊗ x → x`. -/
 def basisChange (U : Twoˣ) : Gauge :=
-  Pi.mulSingle repeated (Units.map (Matrix.reindexRingEquiv ℂ repeatedSlots).toMonoidHom U)
+  rules.singleVertexGauge repeated full U
 
 variable (U : Twoˣ)
 
 theorem basis_action (a b c : Label) :
     (rules.vertexAction ℂ a b c (basisChange U)).val =
-      if (a,b,c) = (2,2,2) then U.val else 1 := by
-  split
-  · rename_i h
-    simp only [Prod.mk.injEq] at h
-    obtain ⟨rfl,rfl,rfl⟩ := h
-    rw [Rules.vertexAction,dite_eq_left (by decide)]
-    change Rules.Slots.extend _ (basisChange U repeated).val = _
-    rw [basisChange,Pi.mulSingle_eq_same]
-    ext i j
-    fin_cases i <;> fin_cases j <;> rfl
-  · rename_i h
-    rw [Rules.vertexAction]
-    split
-    · rename_i v
-      let t : rules.GaugeVertex := ⟨(a,b,c),v⟩
-      have ne : t ≠ repeated := fun z => h (congrArg Subtype.val z)
-      change Rules.Slots.extend _ (basisChange U t).val = _
-      rw [basisChange,Pi.mulSingle_eq_of_ne ne]
-      exact Rules.Slots.extend_one _
-    · rfl
+      if (a,b,c) = (2,2,2) then U.val else 1 :=
+  rules.singleVertex_action repeated full U a b c
 
 variable (R : Solution)
 
 private theorem fixed (a b c d x y : Label)
     (l : (a,b,x) ≠ (2,2,2)) (m : (x,c,d) ≠ (2,2,2))
     (r : (b,c,y) ≠ (2,2,2)) (t : (a,y,d) ≠ (2,2,2)) :
-    (basisChange U • R).forward a b c d x y = R.forward a b c d x y := by
-  have e := R.vertex_intertwines (basisChange U) a b c d x y
-  simpa only [basis_action,ite_eq_right l,ite_eq_right m,ite_eq_right r,ite_eq_right t,
-    one_kronecker_one,Matrix.one_mul,Matrix.mul_one] using e
+    (basisChange U • R).forward a b c d x y = R.forward a b c d x y :=
+  R.singleVertex_fixed repeated full U a b c d x y l m r t
 
 theorem basis_base (h : (coordinates R).Base) :
     (coordinates (basisChange U • R)).Base := by
@@ -85,21 +65,13 @@ theorem basis_A :
     (coordinates (basisChange U • R)).A * U.val = U.val * (coordinates R).A := by
   have e := R.vertex_intertwines (basisChange U) 2 1 2 2 2 2
   simp [basis_action] at e
-  ext i j
-  have w := congrFun (congrFun e (0,i)) (0,j)
-  simp [Matrix.mul_apply,Fintype.sum_prod_type,Matrix.one_apply,
-    Fin.sum_univ_two] at w ⊢
-  exact w
+  exact Rules.Slots.intertwine false false 0 0 U.val e
 
 theorem basis_F :
     (coordinates (basisChange U • R)).F * U.val = U.val * (coordinates R).F := by
   have e := R.vertex_intertwines (basisChange U) 1 2 2 2 2 2
   simp [basis_action] at e
-  ext i j
-  have w := congrFun (congrFun e (0,i)) (j,0)
-  simp [Matrix.mul_apply,Fintype.sum_prod_type,Matrix.one_apply,
-    Fin.sum_univ_two] at w ⊢
-  exact w
+  exact Rules.Slots.intertwine false true 0 0 U.val e
 
 theorem exists_standard (h : (coordinates R).Base) (m : (coordinates R).M 0 0 ≠ 0) :
     ∃ u : Gauge, (coordinates (u • R)).Base ∧

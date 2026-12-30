@@ -66,15 +66,9 @@ theorem exists_symmetric_of_prime_power_simple_of_charZero
     {p e : ℕ} (hp : p.Prime) (he : 0 < e) (i : SimpleClass C) (hi : fusionFPDim k i.rep = (p^e : ℕ)) :
     ∃ S : ClosedSimpleClasses k C, ClosedSimpleClasses.trivial k < S ∧ S ≤ S.centralizer := by
   obtain ⟨D,c,f,⟨r⟩⟩ := BraidedFusionCategory.exists_complex_form k C
-  obtain ⟨S,large,sym⟩ := exists_symmetric_of_prime_power_simple
+  obtain ⟨j,nu,self⟩ := exists_self_centralizing_of_prime_power_simple
     (r.nondegenerate_iff.mp nd) (r.integral integral) hp he (r.labels i) ((r.fpDim i).symm.trans hi)
-  have ne : ∃ j : SimpleClass D, S.mem j ∧ j ≠ fusionUnitClass ℂ := by
-    by_contra! h
-    exact large.not_ge (fun j hj => h j hj)
-  obtain ⟨j,hj,nu⟩ := ne
   obtain ⟨v,rfl⟩ := r.labels.surjective j
-  have self : Centralizes (r.labels v).rep (r.labels v).rep :=
-    sym hj _ ((S.simple_rep _).mpr hj)
   let := SimpleClass.fintype k C
   exact exists_symmetric_of_centralizes_self v
     (fun e => nu ((congrArg r.labels e).trans r.unit)) ((r.centralizes v v).mpr self)

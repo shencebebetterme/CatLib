@@ -91,15 +91,20 @@ end Coordinates
 variable [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear ℂ C]
     [UnitaryMonoidalCategory C] {A : C} [MonObj A]
 
-theorem exists_coordinates [FiniteDimensional ℂ (A ⟶ A)] (s : ScalarUnit C)
-    (frob : IsBimoduleComultiplication (dagger μ[A])) (h : Commuting A) (n : η[A] ≠ 0) :
+theorem exists_coordinates_of_positive [FiniteDimensional ℂ (A ⟶ A)] (s : ScalarUnit C)
+    (h : Commuting A) (pos : ∀ x : A ⟶ A, x ≠ 0 → 0 < haar s A (x ≫ dagger x)) :
     ∃ r : ℕ, Nonempty (Coordinates (Fin r) A) := by
   let := endAlgebra A
   let : FiniteDimensional ℂ (End A) := Module.Finite.of_surjective
     (End.linearEquiv (R := ℂ) (X := A)).symm.toLinearMap (LinearEquiv.surjective _)
-  obtain ⟨r,⟨F⟩⟩ := (haar_trace s frob h n).exists_starAlgEquiv_fun
+  obtain ⟨r,⟨F⟩⟩ := (haar_trace_of_positive s h pos).exists_starAlgEquiv_fun
     (fun x y => End.ext (h y.asHom x.asHom))
   exact ⟨r,⟨⟨F.toAlgEquiv.toLinearEquiv.trans End.linearEquiv,
     fun x y => congrArg End.asHom (map_mul F x y),fun x => congrArg End.asHom (map_star F x)⟩⟩⟩
+
+theorem exists_coordinates [FiniteDimensional ℂ (A ⟶ A)] (s : ScalarUnit C)
+    (frob : IsBimoduleComultiplication (dagger μ[A])) (h : Commuting A) (n : η[A] ≠ 0) :
+    ∃ r : ℕ, Nonempty (Coordinates (Fin r) A) :=
+  exists_coordinates_of_positive s h (fun _ hx => haar_positive s frob h n hx)
 
 end CatLib.QuantumSchur

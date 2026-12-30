@@ -9,9 +9,8 @@ public import CatLib.Classification.RankThree.EvenE6.Galois
 public import CatLib.Models.EvenE6.Category
 public import CatLib.Models.RankThree.Tables
 public import CatLib.FusionCategory.GoodReduction.VacuumNorm
-public import CatLib.FusionCategory.Deformation.AssociatorReconstruction
-public import CatLib.FusionCategory.Grothendieck.EquivalentTables
-public import CatLib.FusionCategory.Resize
+public import CatLib.FusionCategory.FusionMultiplicity.Recognition
+public import CatLib.FusionCategory.FusionMultiplicity.Equivalences
 public import CatLib.TensorCategory.Functor.Equivalence.Properties
 
 /-! # Numbered recognition of the even E₆ categories
@@ -77,8 +76,7 @@ theorem lines (c : Parameter) (E : a.Space ≌ c.Space)
 
 end Parameter
 
-section
-variable {C : Type*} [CategoryTheory.Category.{0} C] [FusionCategory ℂ C]
+variable {C : Type*} [Category* C] [FusionCategory ℂ C]
     (e : Fin 3 ≃ SimpleClass C) (h : categoryTable ℂ e = table .evenE6)
 include h
 
@@ -91,34 +89,11 @@ private theorem multiplicities (a b c : Label) :
   rw [← categoryTable_eq,numbering,Rules.Recoupling.categoryTable_numbering,
     Equiv.swap_apply_self,Equiv.swap_apply_self,Equiv.swap_apply_self]
 
-private theorem classified_standard :
-    ∃ a : Parameter, TensorCategory.IsTensorEquivalent ℂ a.Space C := by
-  obtain ⟨R,E,l,⟨m⟩,_⟩ := rules.exists_recoupling_of_multiplicities ℂ
-    ((Equiv.swap 1 2).trans e) (split_of_isAlgClosed C ℂ) (multiplicities e h)
-  let : RigidCategory R.Space := rigidCategoryOfEquivalence E.toAdjunction
-  obtain ⟨u,a,t⟩ := orbit R
-  have q : ∃ F : (u • R).Space ≌ C, F.functor.Linear ℂ ∧ Nonempty F.functor.Monoidal := by
-    let J := Rules.VertexGauge.equivalence u R
-    let := J.inverseMonoidal
-    exact ⟨J.symm.trans E,l,⟨inferInstance⟩⟩
-  rw [t] at q
-  obtain ⟨F,fl,⟨fm⟩⟩ := q
-  exact ⟨a,(TensorCategory.isTensorEquivalent_iff ..).mpr
-    ⟨F,fm,F.functor.additive_of_preserves_binary_products,fl⟩⟩
-
-end
-
-variable {C : Type*} [Category* C] [FusionCategory ℂ C]
-    (e : Fin 3 ≃ SimpleClass C) (h : categoryTable ℂ e = table .evenE6)
-include h
-
 theorem classified : ∃ a : Parameter, TensorCategory.IsTensorEquivalent ℂ a.Space C := by
-  obtain ⟨D,cat,fus,E,l,⟨m⟩⟩ := FusionCategory.exists_standard_model ℂ C
-  let := E.functor.additive_of_preserves_binary_products
-  obtain ⟨a,ha⟩ := classified_standard _ ((categoryTable_of_equivalence E e).trans h)
-  have g : TensorCategory.IsTensorEquivalent ℂ C D :=
-    (TensorCategory.isTensorEquivalent_iff ..).mpr ⟨E,m,inferInstance,l⟩
-  exact ⟨a,ha.trans g.symm⟩
+  obtain ⟨R,⟨rig⟩,E⟩ := rules.exists_equivalent_of_multiplicities ℂ
+    ((Equiv.swap 1 2).trans e) (multiplicities e h)
+  obtain ⟨u,a,t⟩ := orbit R
+  exact ⟨a,((R.change_basis u).trans (Rules.Recoupling.equal_systems _ _ t)).symm.trans E⟩
 
 /-- Every categorification, with any prescribed even E₆ numbering,
 admits a linear tensor equivalence from a Galois model. -/

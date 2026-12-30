@@ -45,7 +45,9 @@ theorem ext_of_levels (t : RibbonStructure C) {X : C}
   have eq (n : ℕ) : r.θ.hom.app (ActionLink.level X n) = t.θ.hom.app (ActionLink.level X n) := by
     induction n with
     | zero => exact r.tensor.app_unit.trans t.tensor.app_unit.symm
-    | succ n ih => rw [ActionLink.level,r.tensor,t.tensor,h,ih]
+    | succ n ih =>
+      rw [show ActionLink.level X (n + 1) = X ⊗ ActionLink.level X n from rfl,
+        r.tensor,t.tensor,h,ih]
   apply ext_twist
   apply Iso.ext
   apply NatTrans.ext

@@ -152,6 +152,16 @@ the whole matrix since the distinguished row is compulsory. -/
 def unitResidualGram {n : ℕ} (t : FusionTable n) (u : Fin n) : Matrix (Fin n) (Fin n) ℕ :=
   Matrix.of fun i j => t.restrictionGram i j - (if i = u ∧ j = u then 1 else 0)
 
+/-- Remove a specified unit row while retaining all other row labels. -/
+theorem unitResidualGram_eq_erase {I : Type*} [Fintype I] [DecidableEq I]
+    {M : Matrix I (Fin n) ℕ} {b : I} (gram : t.restrictionGram = M.transpose * M)
+    (row : ∀ i, M b i = if i = u then 1 else 0) (i j : Fin n) :
+    t.unitResidualGram u i j = ∑ a ∈ Finset.univ.erase b, M a i * M a j := by
+  change t.restrictionGram i j - _ = _
+  rw [gram, Matrix.mul_apply, ← Finset.sum_erase_add _ _ (Finset.mem_univ b)]
+  simp only [Matrix.transpose_apply, row]
+  by_cases hi : i = u <;> by_cases hj : j = u <;> simp [hi,hj]
+
 /-- Failure of the finite residual Gram test rules out every realization
 over an algebraically closed field of characteristic zero. -/
 theorem Realization.unitResidualGram_test {K : Type*} [Field K] [IsAlgClosed K] [CharZero K]
@@ -160,14 +170,12 @@ theorem Realization.unitResidualGram_test {K : Type*} [Field K] [IsAlgClosed K] 
   let A : Matrix (Fin m) (Fin n) ℕ := fun a i => if a = b then 0 else M a i
   apply (natGramFactorTest_iff _).mpr
   refine ⟨m,A,Matrix.ext fun i j => ?_⟩
-  have split (B : Matrix (Fin m) (Fin n) ℕ) :
-      (B.transpose * B) i j = (∑ a ∈ (Finset.univ.erase b), B a i * B a j) + B b i * B b j :=
-    (Finset.sum_erase_add _ _ (Finset.mem_univ b)).symm
   have rest : ∑ a ∈ (Finset.univ.erase b), A a i * A a j =
       ∑ a ∈ (Finset.univ.erase b), M a i * M a j :=
     Finset.sum_congr rfl fun a ha => by simp [A,(Finset.mem_erase.mp ha).1]
-  change t.restrictionGram i j - _ = _
-  rw [gram,split M,split A,rest,row,row]
-  by_cases hi : i = u <;> by_cases hj : j = u <;> simp [hi,hj,A]
+  rw [unitResidualGram_eq_erase gram row, Matrix.mul_apply,
+    ← Finset.sum_erase_add _ _ (Finset.mem_univ b)]
+  simp only [Matrix.transpose_apply, rest]
+  simp [A]
 
 end CatLib.FusionTable

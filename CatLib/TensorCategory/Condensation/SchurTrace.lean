@@ -56,7 +56,8 @@ theorem dualTrace_positive : IsPositiveTrace (dualTrace s frob) := by
   obtain ⟨p,q⟩ := Complex.pos_iff.mp (haar_positive s frob h n ny)
   exact ⟨_,p,Complex.ext rfl q.symm⟩
 
-theorem haar_trace : letI := endAlgebra A
+omit frob n in
+theorem haar_trace_of_positive (pos : ∀ x : A ⟶ A, x ≠ 0 → 0 < haar s A (x ≫ dagger x)) : letI := endAlgebra A
     IsPositiveTrace ((haar s A).comp (End.linearEquiv (R := ℂ)).toLinearMap) := by
   let := endAlgebra A
   refine ⟨?_,?_,?_⟩
@@ -66,10 +67,14 @@ theorem haar_trace : letI := endAlgebra A
     exact haar_dagger s x.asHom
   intro x nx
   have e : x.asHom ≠ 0 := fun z => nx (End.ext z)
-  obtain ⟨p,q⟩ := Complex.pos_iff.mp (haar_positive s frob h n e)
+  obtain ⟨p,q⟩ := Complex.pos_iff.mp (pos x.asHom e)
   refine ⟨_,p,?_⟩
   change haar s A (dagger x.asHom ≫ x.asHom) = _
   rw [h]
   exact Complex.ext rfl q.symm
+
+theorem haar_trace : letI := endAlgebra A
+    IsPositiveTrace ((haar s A).comp (End.linearEquiv (R := ℂ)).toLinearMap) :=
+  haar_trace_of_positive s h (fun _ hx => haar_positive s frob h n hx)
 
 end CatLib.QuantumSchur

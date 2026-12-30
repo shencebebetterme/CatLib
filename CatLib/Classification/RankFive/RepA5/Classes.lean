@@ -32,6 +32,31 @@ theorem recognized : (R).Recognized := by
 
 section
 
+variable {C : Type*} [Category* C] [FusionCategory ℂ C]
+    {e : Fin 5 ≃ SimpleClass C} (h : categoryTable ℂ e = (R).table)
+include h
+
+/-- The square of every nonunit simple meets the degree-five label,
+whose own square contains every simple. -/
+theorem full_of_nonunit (S : ClosedSimpleClasses ℂ C) {i : Fin 5}
+    (ne : i ≠ 0) (hi : S.mem (e i)) : S = ⊤ := by
+  have big : S.mem (e 4) := by
+    apply S.mul _ _ _ hi hi
+    change categoryTable ℂ e i i 4 ≠ 0
+    rw [h]
+    exact (by decide : ∀ j, j ≠ 0 → (R).table j j 4 ≠ 0) i ne
+  apply top_unique
+  intro z _
+  obtain ⟨j,rfl⟩ := e.surjective z
+  apply S.mul _ _ _ big big
+  change categoryTable ℂ e 4 4 j ≠ 0
+  rw [h]
+  exact (by decide : ∀ j, (R).table 4 4 j ≠ 0) j
+
+end
+
+section
+
 variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
     {e : Fin 5 ≃ SimpleClass C} (h : categoryTable ℂ e = (R).table)
 include h
@@ -57,20 +82,13 @@ theorem symmetric : ∀ X Y : C, Centralizes X Y := by
   have notzero : i ≠ 0 := fun t => ne ((congrArg e t).trans ((R).laws.simple_labels ℂ e h).1)
   let Z := centralizerClasses ℂ (⊤ : ObjectProperty C)
   have tr : Z.mem (e i) := (transparent_iff_simple ℂ _).mpr hi
-  have big : Z.mem (e 4) := by
-    apply Z.mul _ _ _ tr tr
-    change categoryTable ℂ e i i 4 ≠ 0
-    rw [h]
-    exact (by decide : ∀ j, j ≠ 0 → (R).table j j 4 ≠ 0) i notzero
-  apply symmetric_of_transparent_full_adjoint (k := ℂ) (x := e 4)
-    ((transparent_iff_simple ℂ _).mp big)
-  intro z
-  obtain ⟨j,rfl⟩ := e.surjective z
-  have dual : e 4 = fusionDualClass ℂ (e 4) := ((R).laws.simple_labels ℂ e h).2 4
-  rw [← dual]
-  change categoryTable ℂ e 4 4 j ≠ 0
-  rw [h]
-  exact (by decide : ∀ j, (R).table 4 4 j ≠ 0) j
+  have full : braidedCentralizer (⊤ : ObjectProperty C) = ⊤ := by
+    rw [← centralizerClasses_property ℂ]
+    change Z.property = ⊤
+    rw [full_of_nonunit h Z notzero tr,
+      ClosedSimpleClasses.property_top]
+  intro X Y
+  exact (show braidedCentralizer (⊤ : ObjectProperty C) X from by rw [full]; trivial) Y trivial
 
 theorem braided_normal_form :
     Nonempty (LinearBraidedEquivalence ℂ C (FDRep ℂ (R).group)) :=

@@ -81,7 +81,7 @@ theorem support (n : ℕ) (i : Weight k) :
     split_ifs at r <;> omega
   · intro j
     let : Simple (𝟙_ C) := FusionCategory.simpleUnit ℂ
-    rw [level,finrank_hom_simple_simple ℂ,← SimpleClass.of_eq_iff,SimpleClass.of_rep]
+    rw [show level V 0 = 𝟙_ C from rfl,finrank_hom_simple_simple ℂ,← SimpleClass.of_eq_iff,SimpleClass.of_rep]
     have eq : SimpleClass.of (𝟙_ C) = d.simpleClassEquiv 0 := by
       exact (SimpleClass.of_eq_iff.mpr ⟨r.zero.some.symm ≪≫ (d.simpleClassRepIso 0).symm⟩).trans
         (SimpleClass.of_rep _)
