@@ -6,6 +6,7 @@ Created: 2026-12-30 08:26:41 +08:00
 module
 
 public import CatLib.FusionCategory.Unitarity.Forms.Resolution
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.CategoryTheory.DualityFunctor.Properties
 
 /-! # Forms from a conjugate-linear tensor functor realizing duality
@@ -34,7 +35,6 @@ theorem of_dual_conjugation (E : C ⥤ C) [E.Monoidal] [E.Additive]
     (dual : ∀ i : SimpleClass C, Nonempty (E.obj i.rep ≅ (i.repᘁ : C))) :
     ∃ D : ContravariantTensor C, Nonempty D.SimpleForms := by
   let T := rightDualOpFunctor C ⋙ unmopFunctor C
-  let : (unmopFunctor C).IsEquivalence := {}
   let G := T.asEquivalence
   let : G.functor.Monoidal := by change T.Monoidal; infer_instance
   let : G.functor.Additive := by change T.Additive; infer_instance

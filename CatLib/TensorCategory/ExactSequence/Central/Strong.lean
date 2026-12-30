@@ -5,6 +5,7 @@ Created: 2026-12-18 09:49:31 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.ExactSequence.Central.TensorComparison
 public import CatLib.TensorCategory.ExactSequence.Central.Tensor
 public import CatLib.CategoryTheory.Abelian.PresentationIso
 
@@ -29,47 +30,20 @@ local notation "H" => unitInternalHom a
 open scoped CentralMonObj
 local notation "K" => modules a
 open Limits
-theorem freeIso_unit (X : C) :
-    (rightModuleMonad (A)).η.app X ≫ (freeIso a X).hom.f = a.unit.app X := by
-  rw [freeIso_hom]
-  apply (a.homEquiv _ _).symm.injective
-  change F.map (((ρ_ X).inv ≫ X ◁ MonObj.one (X := A)) ≫ (project a X).hom) ≫ a.counit.app _ =
-    F.map (a.unit.app X) ≫ a.counit.app _
-  rw [F.map_comp,F.map_comp,assoc,assoc,project_counit]
-  erw [← δ_natural_right_assoc,
-    ← whiskerLeft_comp_assoc,one_counit]
-  erw [a.left_triangle_components]
-  simp
-
-theorem productMap_unit (X : C) (Y : D) :
-    a.unit.app X ▷ R.obj Y ≫ productMap a (F.obj X) Y = (leftFormula a X Y).hom := by
-  apply (a.homEquiv _ _).symm.injective
-  rw [Adjunction.homEquiv_counit,Adjunction.homEquiv_counit,F.map_comp,assoc,
-    productMap_counit,leftFormula_counit]
-  erw [← δ_natural_left_assoc,MonoidalCategory.tensorHom_def,
-    ← comp_whiskerRight_assoc,a.left_triangle_components,id_whiskerRight,id_comp]
-  rfl
-
 variable [HasCoequalizers C]
     [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorLeft X)]
     [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorRight X)]
 local notation "U" => Monad.forget (rightModuleMonad (A))
 
 theorem tensorator_free (X : C) (Y : D) : IsIso (tensorator a (F.obj X) Y) := by
-  suffices hi : IsIso ((U).map (tensorator a (F.obj X) Y)) from isIso_of_reflects_iso _ (U)
-  let g := freeIso a X
-  let T := (K).obj Y
-  let j := (U).mapIso (CentralMonObj.freeTensorIso (A) X T ≪≫ whiskerRightIso g T)
-  have fac : j.hom ≫ (U).map (tensorator a (F.obj X) Y) = (leftFormula a X Y).hom := by
-    change ((CentralMonObj.freeTensorIso (A) X T).hom.f ≫ (U).map (g.hom ▷ T)) ≫ _ = _
-    rw [CentralMonObj.freeTensorIso_hom]
-    simp only [Category.assoc]
-    have w := μ_natural_left_assoc (U) g.hom T (tensorator a (F.obj X) Y).f
-    simp only [CentralMonObj.forget_tensorator] at w
-    erw [← w, quotient_tensorator, ← comp_whiskerRight_assoc, freeIso_unit, productMap_unit]
-  rw [← Iso.eq_inv_comp] at fac
-  rw [fac]
-  infer_instance
+  refine isIso_tensorator_of_quotient a X Y _ ?_ ?_
+  · rw [CentralMonObj.forget_tensorator]
+    have h := ((U).mapIso (CentralMonObj.freeTensorIso (A) X ((K).obj Y))).isIso_hom
+    change IsIso (CentralMonObj.freeTensorIso (A) X ((K).obj Y)).hom.f at h
+    rw [CentralMonObj.freeTensorIso_hom] at h
+    exact h
+  · rw [CentralMonObj.forget_tensorator]
+    exact quotient_tensorator a _ Y
 
 variable [Abelian C] [Abelian D] [RigidCategory D] [MonoidalPreadditive D]
     [R.Faithful] [PreservesFiniteColimits R]

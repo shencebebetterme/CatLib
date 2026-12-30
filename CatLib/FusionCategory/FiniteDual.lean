@@ -48,7 +48,6 @@ local notation "D" => DualModuleCategory C M k
   classical
   obtain ⟨A,T⟩ := Classical.indefiniteDescription _ (ModuleInternalHom.exists_moduleEquivalence (C := C) k ss)
   let E := T.some
-  let : E.toFunctor.Linear k := ModuleFunctor.linearOfAction k E.toModuleFunctor
   let R := RightModules A.X
   let : PreservesFiniteColimits (actionLeft R A.X) := (actionLeft_exact A.X).2
   let := LeftActionModules.finiteAbelianBimodules k A A

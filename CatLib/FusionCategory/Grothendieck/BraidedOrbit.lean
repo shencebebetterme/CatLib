@@ -6,6 +6,8 @@ Created: 2026-12-30 08:49:43 +08:00
 module
 
 public import CatLib.FusionCategory.Grothendieck.BraidedDimension
+public import CatLib.FusionCategory.Grothendieck.BraidedMarking
+public import CatLib.FusionCategory.Dimension.GaloisEquivalence
 
 /-! # Global dimensions of Galois-stable classes over a fusion table
 
@@ -70,29 +72,45 @@ theorem conjugate_braided (P Q : BraidedRealization k h) (σ : k ≃+* k)
     (e : (braidedSetoid k h).r P Q) :
     (braidedSetoid k h).r (P.conjugate σ) (Q.conjugate σ) := by
   obtain ⟨E⟩ := e
-  exact ⟨{ equiv := E.equiv
-           linear := conjugate_linear σ E.equiv.functor
-           additive := E.additive
-           braided := E.braided }⟩
+  exact ⟨E.conjugateScalars σ⟩
 
-theorem conjugate_symm_braided (P : BraidedRealization k h) (σ : k ≃+* k) :
-    (braidedSetoid k h).r ((P.conjugate σ).conjugate σ.symm) P := by
+theorem conjugate_marked (P Q : BraidedRealization k h) (σ : k ≃+* k)
+    (e : (markedSetoid k h).r P Q) :
+    (markedSetoid k h).r (P.conjugate σ) (Q.conjugate σ) := by
+  obtain ⟨E,m⟩ := e
+  exact ⟨E.conjugateScalars σ,m⟩
+
+theorem conjugate_symm_marked (P : BraidedRealization k h) (σ : k ≃+* k) :
+    (markedSetoid k h).r ((P.conjugate σ).conjugate σ.symm) P := by
   refine ⟨{ equiv := CategoryTheory.Equivalence.refl
             linear := ⟨?_⟩
             additive := inferInstanceAs (𝟭 P.C).Additive
-            braided := inferInstanceAs (𝟭 P.C).Braided }⟩
+            braided := inferInstanceAs (𝟭 P.C).Braided },fun _ => ⟨Iso.refl _⟩⟩
   intro X Y f b
   exact congrArg (fun c : k => c • ((𝟭 P.C).map f)) (σ.symm_apply_apply b)
 
-def onBraided (σ : k ≃+* k) : Equiv.Perm (Quotient (braidedSetoid.{u,v,w} k h)) where
-  toFun := Quotient.map (fun P => P.conjugate σ) (fun P Q => conjugate_braided P Q σ)
-  invFun := Quotient.map (fun P => P.conjugate σ.symm) (fun P Q => conjugate_braided P Q σ.symm)
-  left_inv := by
-    rintro ⟨P⟩
-    exact Quotient.sound (conjugate_symm_braided P σ)
-  right_inv := by
-    rintro ⟨P⟩
-    exact Quotient.sound (conjugate_symm_braided P σ.symm)
+theorem conjugate_symm_braided (P : BraidedRealization k h) (σ : k ≃+* k) :
+    (braidedSetoid k h).r ((P.conjugate σ).conjugate σ.symm) P := by
+  obtain ⟨E,_⟩ := P.conjugate_symm_marked σ
+  exact ⟨E⟩
+
+def onBraided (σ : k ≃+* k) : Equiv.Perm (Quotient (braidedSetoid.{u,v,w} k h)) :=
+  conjugateClasses (braidedSetoid k h) conjugate conjugate_braided conjugate_symm_braided σ
+
+/-- Scalar conjugation retains the numbering and commutes with relabeling. -/
+def onMarkedBraided (σ : k ≃+* k) : Equiv.Perm (Quotient (markedSetoid.{u,v,w} k h)) :=
+  conjugateClasses (markedSetoid k h) conjugate conjugate_marked conjugate_symm_marked σ
+
+theorem onMarkedBraided_smul (σ : k ≃+* k) (g : t.automorphisms)
+    (x : Quotient (markedSetoid k h)) :
+    onMarkedBraided σ (g • x) = g • onMarkedBraided σ x := by
+  obtain ⟨P⟩ := x
+  rfl
+
+theorem forgetMarking_onMarkedBraided (σ : k ≃+* k) (x : Quotient (markedSetoid k h)) :
+    forgetMarking k h (onMarkedBraided σ x) = onBraided σ (forgetMarking k h x) := by
+  obtain ⟨P⟩ := x
+  rfl
 
 theorem forgetBraiding_onBraided (σ : k ≃+* k) (x : Quotient (braidedSetoid k h)) :
     forgetBraiding k h (onBraided σ x) = Realization.onTensor σ (forgetBraiding k h x) := by

@@ -21,20 +21,21 @@ noncomputable section
 open CategoryTheory CategoryTheory.MonoidalCategory
 namespace CatLib.Radford
 
-variable {C : Type*} [Category* C] [MonoidalCategory C]
+variable {A B C : Type*} [Category* A] [Category* B] [Category* C]
+  [MonoidalCategory A] [MonoidalCategory B] [MonoidalCategory C]
 set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
 
-/-- The tensor comparison isomorphisms of an endofunctor. -/
-abbrev Tensorator (F : C ⥤ C) := ∀ X Y, F.obj X ⊗ F.obj Y ≅ F.obj (X ⊗ Y)
+/-- The tensor comparison isomorphisms of a functor. -/
+abbrev Tensorator (F : B ⥤ C) := ∀ X Y, F.obj X ⊗ F.obj Y ≅ F.obj (X ⊗ Y)
 
 /-- The tensor comparison for the composite, in the order of functor composition. -/
-def composite {F G : C ⥤ C} (a : Tensorator F) (b : Tensorator G) : Tensorator (F ⋙ G) :=
+def composite {F : A ⥤ B} {G : B ⥤ C} (a : Tensorator F) (b : Tensorator G) : Tensorator (F ⋙ G) :=
   fun X Y => b (F.obj X) (F.obj Y) ≪≫ G.mapIso (a X Y)
 
 /-- A tensor-compatible twisted crossing, written before tensoring by the
 inverse of D. Neither invertibility of D nor rigidity is needed here. -/
-structure Crossing {F G : C ⥤ C} (a : Tensorator F) (b : Tensorator G) (D : C) where
+structure Crossing {F G : B ⥤ C} (a : Tensorator F) (b : Tensorator G) (D : C) where
   iso : ∀ X, F.obj X ⊗ D ≅ D ⊗ G.obj X
   natural : ∀ {X Y} (f : X ⟶ Y), F.map f ▷ D ≫ (iso Y).hom = (iso X).hom ≫ D ◁ G.map f
   tensor : ∀ X Y, (a X Y).hom ▷ D ≫ (iso (X ⊗ Y)).hom =
@@ -43,14 +44,14 @@ structure Crossing {F G : C ⥤ C} (a : Tensorator F) (b : Tensorator G) (D : C)
 
 namespace Crossing
 
-variable {F G H : C ⥤ C} {a : Tensorator F} {b : Tensorator G} {c : Tensorator H}
+variable {F G H : B ⥤ C} {a : Tensorator F} {b : Tensorator G} {c : Tensorator H}
   {D E : C}
 
 /-- Substitution of a functor in a crossing. -/
-def precompose (s : Crossing a b D) (m : Tensorator H) :
+def precompose {K : A ⥤ B} (s : Crossing a b D) (m : Tensorator K) :
     Crossing (composite m a) (composite m b) D where
-  iso X := s.iso (H.obj X)
-  natural f := s.natural (H.map f)
+  iso X := s.iso (K.obj X)
+  natural f := s.natural (K.map f)
   tensor X Y := by
     dsimp only [composite, Iso.trans_hom, Functor.mapIso_hom, Functor.comp_obj]
     rw [comp_whiskerRight, Category.assoc, s.natural, ← Category.assoc, s.tensor,
@@ -116,7 +117,7 @@ def toIso (s : Crossing a b (𝟙_ C)) : F ≅ G :=
     simp only [Category.assoc]
 
 /-- The resulting natural isomorphism preserves the tensorators. -/
-theorem toIso_tensor (s : Crossing a b (𝟙_ C)) (X Y : C) :
+theorem toIso_tensor (s : Crossing a b (𝟙_ C)) (X Y : B) :
     (a X Y).hom ≫ s.toIso.hom.app (X ⊗ Y) =
       (s.toIso.hom.app X ⊗ₘ s.toIso.hom.app Y) ≫ (b X Y).hom := by
   dsimp only [toIso, NatIso.ofComponents_hom_app, Iso.trans_hom, Iso.symm_hom]

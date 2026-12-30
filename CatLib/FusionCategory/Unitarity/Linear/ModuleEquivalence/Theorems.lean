@@ -12,11 +12,10 @@ open CatLib
 /-!
 # Proof of the uniqueness of unitary module structures
 
-A linear module equivalence is conjugate to a module dagger functor. The endomorphisms that
-measure the failure of its lineators to be unitary form a positive cocycle of the action; its
-logarithm is an additive cocycle, hence a coboundary by averaging over the acting fusion
-category, and conjugating by the exponential of a primitive makes the equivalence unitary. The
-proofs are in the action modules of `CatLib.FusionCategory.Unitarity.Lifting`.
+Strong lineators force additivity and complex linearity. A unitary model
+of a module functor is obtained by averaging the positive squares of the
+lineators after making the underlying functor a dagger functor. Equivalences
+are preserved along the resulting natural isomorphism.
 -/
 
 universe v₀ u₀ v₁ u₁ v₂ u₂
@@ -25,22 +24,15 @@ namespace CatLib.TensorCategory
 
 open CategoryTheory MonoidalCategory MonoidalLeftAction
 
-/-- A linear equivalence of unitary module categories over a unitary fusion category is
+/-- A module equivalence of unitary module categories over a unitary fusion category is
 isomorphic, by a module natural isomorphism, to a unitary one; so module equivalent unitary
 module categories are unitarily module equivalent.
 
-Route: Proposition prop:replacefunctor (a linear functor is isomorphic to a *-functor) is
-`exists_isDaggerFunctor_conjFunctor`, carried to module functors by `conjFunctorLeftLinear`.
-Proposition prop:naturaltrafopolar (square roots of positive morphisms) is
-`exists_isIso_eq_comp_dagger_of_forall_simple` with the spectral calculus of
-`Unitarise/EndCalculus`. Departure from Propositions prop:modfunctorstep1 and
-prop:modfunctorstep2: instead of polar decomposing the lineators, using Proposition prop:trick
-and citing the finiteness of the group of module auto-equivalences (the invertible objects of
-the multifusion category of module endofunctors), the positive
-cocycle of the lineators is shown to be a coboundary by taking its logarithm and averaging with
-the weights of `Ocneanu.exists_averagingData` (`exists_positive_primitive_of_actionCocycle`,
-over the sliding lemma `Ocneanu.AveragingData.actionAvg_slide`); conjugation by the square roots
-of the primitive gives `exists_unitary_leftLinear_conjFunctor`.
+The underlying conjugation uses `exists_isDaggerFunctor_conjFunctor`.
+`actionMetric_covariant` follows from the sliding lemma and
+`unitary_lineators_of_dagger` supplies the positive automorphism that
+corrects the module structure. The independent logarithmic coboundary
+theorem for action cocycles remains available in `Lifting.ActionCocycle`.
 -/
 theorem exists_moduleIso_isUnitaryModuleEquivalence_proved {C : Type u₀} [Category.{v₀} C]
     [Preadditive C] [Linear ℂ C] [MonoidalCategory C] [AdmitsFusion ℂ C] [DaggerCategory C] [DaggerLinear C]
@@ -48,13 +40,13 @@ theorem exists_moduleIso_isUnitaryModuleEquivalence_proved {C : Type u₀} [Cate
     [DaggerCategory M] [DaggerLinear M] [MonoidalLeftAction C M] [IsUnitaryModuleCategory C M] {N : Type u₂}
     [Category.{v₂} N] [Preadditive N] [Linear ℂ N] [DaggerCategory N] [DaggerLinear N] [MonoidalLeftAction C N]
     [IsUnitaryModuleCategory C N] :
-    (∀ (F : M ⥤ N) [F.LeftLinear C] [F.Additive] [F.Linear ℂ] [F.IsEquivalence],
+    (∀ (F : M ⥤ N) [F.LeftLinear C] [F.IsEquivalence],
       ∃ (G : M ⥤ N) (_ : G.LeftLinear C) (η : F ≅ G),
         IsUnitaryModuleEquivalence C G ∧ IsModuleNatTrans C η.hom) ∧
-    ((∃ (F : M ⥤ N) (_ : F.LeftLinear C), F.Additive ∧ F.Linear ℂ ∧ F.IsEquivalence) →
+    ((∃ (F : M ⥤ N) (_ : F.LeftLinear C), F.IsEquivalence) →
       ∃ (G : M ⥤ N) (_ : G.LeftLinear C), IsUnitaryModuleEquivalence C G) := by
-  refine ⟨fun F _ _ _ _ => exists_iso_unitary_leftLinear_of_isEquivalence (C := C) F, ?_⟩
-  rintro ⟨F, _, _, _, _⟩
+  refine ⟨fun F _ _ => exists_iso_unitary_leftLinear_of_isEquivalence (C := C) F, ?_⟩
+  rintro ⟨F, _, _⟩
   obtain ⟨G, hGl, _, hG, _⟩ := exists_iso_unitary_leftLinear_of_isEquivalence (C := C) F
   exact ⟨G, hGl, hG⟩
 

@@ -6,6 +6,7 @@ Created: 2026-12-11 21:47:30 +08:00
 module
 
 public import CatLib.TensorCategory.Module.CompositionExact
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctorLinear
 public import CatLib.TensorCategory.Module.FiniteFunctorCategory
 
 /-! # The dual of a finite exact module category (EGNO §7.12)
@@ -38,7 +39,6 @@ the original field. The tensor unit need not be simple. -/
   let e := unmopEquiv (RightExactModuleFunctor C M M k)
   let : HasFiniteProducts D := ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence e.functor⟩
   let := abelianOfEquivalence e.functor
-  let : e.functor.Linear k := inferInstanceAs ((unmopFunctor _).Linear k)
   let := FiniteAbelianCategory.ofLinearEquivalence k e
   let := RightExactModuleFunctor.dualRigid k exactM
   let : IsMultitensorCategory k D := {}

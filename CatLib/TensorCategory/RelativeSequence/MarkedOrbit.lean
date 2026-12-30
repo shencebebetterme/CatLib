@@ -6,6 +6,7 @@ Created: 2026-12-19 22:09:50 +08:00
 module
 
 public import CatLib.TensorCategory.RelativeSequence.SliceTranslations
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.TensorCategory.RelativeSequence.Induction
 public import CatLib.TensorCategory.Module.InducedRestriction
 
@@ -64,8 +65,6 @@ theorem marked_orbit :
     (ExtensionLift.orbit i (markedSlice (i := i) (T := T) lin)).IsEquivalence := by
   let := RestrictAction.action i N
   let := marked_restriction h tb nz lin N
-  let : (unmopFunctor (RightExactModuleFunctor B N N k)).IsEquivalence :=
-    (unmopEquiv _).isEquivalence_functor
   exact (inferInstance : (unmopFunctor _ ⋙
     InducedModule.restriction i (markedSlice (i := i) (T := T) lin) (P := N)).IsEquivalence)
 

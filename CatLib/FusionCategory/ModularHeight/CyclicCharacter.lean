@@ -20,24 +20,24 @@ set_option maxHeartbeats 1800000
 
 section
 open PointedBraiding
-variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C] [Simple (𝟙_ C)]
+variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
 
 theorem simpleScalar_eq_monodromy (j : SimpleClass C) (g h : (Skeleton C)ˣ)
     (he : h.val = toSkeleton j.rep) :
     ((monodromyHom C g).simpleScalar ℂ j : ℂ) =
-      monodromy (split_of_isAlgClosed C ℂ) g h := by
+      monodromy (hasScalarEnd_unit ℂ (C := C)) g h := by
   let s := monodromyHom C g
   let e : PointedBraiding.rep h ≅ j.rep :=
     (fromSkeleton C).mapIso (eqToIso he) ≪≫ fromSkeletonToSkeletonIso _
   have p := (character_scalar g (PointedBraiding.rep h) _).mpr
-    (monodromy_spec (split_of_isAlgClosed C ℂ) g h)
+    (monodromy_spec (hasScalarEnd_unit ℂ (C := C)) g h)
   have t := s.naturality e.hom
   rw [s.simpleScalar_spec ℂ, show s.app (PointedBraiding.rep h) = _ from p,
     Linear.smul_comp, Linear.comp_smul, Category.comp_id, Category.id_comp] at t
   exact smul_left_injective ℂ (fun h : e.hom = 0 => id_nonzero j.rep (by
     simpa [h] using e.inv_hom_id.symm)) t
 
-theorem power_monodromy (g : (Skeleton C)ˣ) (i : ℕ) (s : IsSplit ℂ C) :
+theorem power_monodromy (g : (Skeleton C)ˣ) (i : ℕ) (s : HasScalarEnd ℂ (𝟙_ C)) :
     monodromy s (g ^ 2) (g ^ i) = (self s g ^ 4) ^ i := by
   let m : (Skeleton C)ˣ →* ℂˣ := MonoidHom.mk' (fun x => monodromy s x (g^2))
     (fun x y => monodromy_mul s x y _)
@@ -61,7 +61,7 @@ theorem character (i : Fin 4) :
   let := (localFusion N).rigid
   let := FusionCategory.simpleUnit (C := D) ℂ
   let := PointedBraiding.finiteUnits ℂ D
-  have q : (PointedBraiding.self (split_of_isAlgClosed D ℂ) (generator N) : ℂ) =
+  have q : (PointedBraiding.self (hasScalarEnd_unit ℂ (C := D)) (generator N) : ℂ) =
       (Ising.ζ ^ 2)⁻¹ := by
     have e := local_form N 1
     rw [pow_one] at e

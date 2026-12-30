@@ -86,7 +86,6 @@ theorem mixed_realization :
   let := RightExactModuleFunctor.locallySmall_of_separator (C := C) (M := M.carrier) (P := P.carrier) (k := k)
   obtain ⟨U,c,a,l,act,lin,fin,ex,T,hT⟩ := LinearAction.resize.{v} (k := k) (M.preExact P)
   let J' := T.inverse
-  let : J'.toFunctor.Linear k := ModuleFunctor.linearOfAction k J'.toModuleFunctor
   let N : MoritaModule k D E := { carrier := U, exactAction := ex, dual := (M.mixedDual P).transport J' }
   let : MonoidalRightAction E U := N.right
   let : BimoduleCategory D E U := N.bimodule

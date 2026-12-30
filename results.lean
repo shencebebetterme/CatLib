@@ -31,6 +31,7 @@ public import results.PivotalHeight
 -- Algebras and modules
 public import results.AlgebraObjectsAndModules
 public import results.AnyonCondensation
+public import results.CondensationChains
 public import results.CategoricalMoritaTheory
 
 -- Symmetry and Witt theory

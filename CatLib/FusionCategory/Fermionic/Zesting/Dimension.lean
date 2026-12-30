@@ -6,7 +6,7 @@ Created: 2026-12-22 05:45:21 +08:00
 module
 
 public import CatLib.FusionCategory.Fermionic.Zesting.Minimal
-public import CatLib.FusionCategory.Dimension.CentralizingImages
+public import CatLib.FusionCategory.Fermionic.PseudoUnitary
 public import CatLib.FusionCategory.Fermionic.Four
 
 /-! # Equality of intrinsic dimensions for the two modular closures -/
@@ -32,18 +32,21 @@ theorem global :
   ((SuperWitt.isMinimalExtension_iff _).mp (minimal i h)).symm.trans
     ((SuperWitt.isMinimalExtension_iff _).mp h)
 
-theorem pseudoUnitary (pu : IsPseudoUnitary X.C) : IsPseudoUnitary (model i).C := by
-  obtain ⟨e,t⟩ := pu
-  let j := B.base.toLinearBraidedEmbedding.trans i
-  let g := B.base.toLinearBraidedEmbedding.trans (marking i)
-  let a (l : SimpleClass (SVec ℂ)) := drinfeldIso l.rep
-  let b (l : SimpleClass B.C) := drinfeldIso l.rep
-  let c (l : SimpleClass (model i).C) := drinfeldIso l.rep
-  refine ⟨c,?_⟩
-  rw [global i h,← t,FusionImage.categoricalDim_mul_of_centralizer ℂ j.F j.ff i.F i.ff
-    X.nd ((B.base.minimal_iff i).mp h) a b e]
-  exact FusionImage.categoricalDim_mul_of_centralizer ℂ g.F g.ff (marking i).F
-    (marking i).ff (model i).nd ((B.base.minimal_iff (marking i)).mp (minimal i h)) a b c
+/-- The common even sector also identifies the two intrinsic dimensions,
+independently of pseudo-unitarity. -/
+theorem globalDim_eq :
+    TensorCategory.globalDim ℂ (model i).C = TensorCategory.globalDim ℂ X.C :=
+  (minimal i h).globalDim_eq.trans h.globalDim_eq.symm
+
+/-- Zesting preserves and reflects pseudo-unitarity since both extensions
+have the same neutral component. -/
+theorem pseudoUnitary_iff : IsPseudoUnitary (model i).C ↔ IsPseudoUnitary X.C := by
+  have a : Extends B X := ⟨i,h⟩
+  have b : Extends B (model i) := ⟨marking i,minimal i h⟩
+  exact b.pseudoUnitary_iff.trans a.pseudoUnitary_iff.symm
+
+theorem pseudoUnitary (pu : IsPseudoUnitary X.C) : IsPseudoUnitary (model i).C :=
+  (pseudoUnitary_iff i h).mpr pu
 
 theorem fpEven (Y : Piece (isFermion i)) (t : Centralizes (fermion i) Y.obj) :
     fusionFPDim ℂ ((F).obj Y) = fusionFPDim ℂ Y.obj := by

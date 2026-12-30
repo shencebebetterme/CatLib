@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Finiteness.TwistDescent
 public import CatLib.FusionCategory.Finiteness.BraidedComparison
 public import CatLib.TensorCategory.Ribbon.BalancedScalar
+public import CatLib.Modular.TwistComparison
 import CatLib.FusionCategory.Witt.ProductRibbonDescent
 import CatLib.NumberTheory.TorsionRoots
 import CatLib.TensorCategory.Ribbon.RibbonStructures
@@ -50,14 +51,6 @@ theorem BraidingTwist.isRibbon_iff_dual_scalar (k : Type*) [Field k] [IsAlgClose
   change rightAdjointMate _ = balancedTwistScalar k b (fusionDualClass k i) • 𝟙 _
   rw [h]
   exact TensorCategory.rightAdjointMate_smul_id k _ _
-
-theorem RibbonStructure.eq_of_twistScalar {r s : RibbonStructure C}
-    (h : ∀ i, twistScalar k r i = twistScalar k s i) : r = s := by
-  apply RibbonStructure.ext_twist
-  apply Iso.ext
-  apply Semisimple.additive_natTrans_ext (IsMultifusionCategory.semisimple (k:=k)) (𝟭 C) (𝟭 C)
-  intro i
-  rw [← twistScalar_smul_id k r,← twistScalar_smul_id k s,h]
 
 namespace CommonBraidedForm
 

@@ -23,14 +23,15 @@ variable {C D : Type*} [Category* C] [Category* D]
   dagger_comp _ _ := h.map_injective (by simp)
   dagger_dagger _ := h.map_injective (by simp)
 
-/-- For finite-dimensional Hom spaces the same construction pulls back a
-complete C*-norm. It keeps the given linear structure on the source. -/
+/-- A full embedding identifies the Hom spaces isometrically, so completeness
+pulls back even in infinite dimension. The given linear structure is retained. -/
 @[instance_reducible] def CStarCategory.ofFullyFaithful [Preadditive C] [Linear ℂ C]
-    [∀ X Y : C, FiniteDimensional ℂ (X ⟶ Y)]
     [Preadditive D] [Linear ℂ D] [CStarCategory D]
     {F : C ⥤ D} [F.Additive] [F.Linear ℂ] (h : F.FullyFaithful) : CStarCategory C := by
   let := h.faithful
   let := DaggerCategory.ofFullyFaithful h
-  exact CStarCategory.ofFaithful F (fun _ => h.map_preimage _)
+  let := h.full
+  exact CStarCategory.ofClosedHomImages F (fun _ => h.map_preimage _)
+    (CStarCategory.closedHomImages_of_full F)
 
 end CatLib

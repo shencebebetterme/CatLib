@@ -23,29 +23,11 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
 
+omit [IsAlgClosed k] in
 /-- A nonzero object, simple or otherwise, has `FPdim(X) ≥ 1`. -/
 theorem one_le_fusionFPDim_of_nonzero (X : C) (nz : ¬ IsZero X) : 1 ≤ fusionFPDim k X := by
-  obtain ⟨n, v, ⟨e⟩⟩ := FusionCenter.exists_rep_decomposition k X
-  have hn : n ≠ 0 := by
-    rintro rfl
-    apply nz
-    apply IsZero.of_iso _ e
-    rw [IsZero.iff_id_eq_zero]
-    exact biproduct.hom_ext _ _ (fun j => j.elim0)
-  let := NeZero.mk hn
-  rw [fusionFPDim_of_decomposition k e]
-  refine le_trans ?_ (Finset.single_le_sum (f := fun j => fusionFPDim k (v j).rep)
-    (fun j _ => (fusionFPDim_rep_pos k (v j)).le) (Finset.mem_univ (0 : Fin n)))
-  nlinarith [one_le_fusionFPDim_sq k (v 0), fusionFPDim_rep_pos k (v 0)]
-
-/-- A fusion category has `FPdim(C) ≥ 1` since its tensor unit is simple. -/
-theorem one_le_fusionGlobalFPDim (C : Type*) [Category* C] [FusionCategory k C] :
-    1 ≤ fusionGlobalFPDim (C := C) k := by
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
-  let := Fintype.ofFinite (SimpleClass C)
-  let : Nonempty (SimpleClass C) := ⟨fusionUnitClass k⟩
-  exact le_trans (by exact_mod_cast Fintype.card_pos_iff.mpr (inferInstance : Nonempty (SimpleClass C)))
-    (rank_le_globalFPDim k)
+  let := AdmitsFusion.ofExisting k C
+  exact TensorCategory.FrobeniusPerron.one_le_FPdim k X nz
 
 /-- A proper epimorphism `X ⟶ Y` has `FPdim(Y) + 1 ≤ FPdim(X)`. -/
 theorem fusionFPDim_gap_of_epi {X Y : C} (f : X ⟶ Y) [Epi f] (hf : ¬ IsIso f) :

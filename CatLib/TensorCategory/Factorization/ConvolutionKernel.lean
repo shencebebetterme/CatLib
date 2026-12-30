@@ -56,7 +56,6 @@ def fiberMorita : MoritaDualEquivalence (C:=(R)) (D:=(K)) k (M) := by
 /-- Use right modules over H* instead of vector spaces in this witness. -/
 def convolutionMorita : MoritaDualEquivalence (C:=(R)) (D:=(K)) k (N) := by
   let e := convolutionPresentation k H
-  let : e.toFunctor.Linear k := ModuleFunctor.linearOfAction k e.toModuleFunctor
   exact (fiberMorita k H).transport e
 
 local instance : RigidCategory (R) := (tensor k H).rigid

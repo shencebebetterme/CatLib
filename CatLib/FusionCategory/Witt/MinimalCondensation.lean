@@ -70,11 +70,7 @@ theorem isMax_iff_largest_dimension :
     rw [LocalModules.globalFPDim k A h X.nd, LocalModules.globalFPDim k B g X.nd,
       div_le_div_iff₀ (sq_pos_of_pos pa) (sq_pos_of_pos pb)] at le
     exact (sq_le_sq₀ pb.le pa.le).mp (le_of_mul_le_mul_left le pos)
-  · intro bound b
-    refine Quotient.inductionOn b ?_
-    intro W le
-    by_contra not_le
-    exact (strictMono_fpDim (lt_of_le_not_ge le not_le)).not_ge (bound W.obj.X W.property)
+  · exact isMax_of_largest_dimension h
 
 theorem wittClass_eq_zero_iff_lagrangian (m : IsMax (of h)) :
     X.wittClass = 0 ↔ IsLagrangianAlgebra k A := by

@@ -6,6 +6,7 @@ Created: 2026-12-19 07:14:59 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.CentralSeries
+public import CatLib.FusionCategory.Grading.Pullback
 public import CatLib.FusionCategory.ClosedSimpleClasses
 
 /-! # Universal grading groups under inclusion of fusion subcategories -/
@@ -31,15 +32,8 @@ local notation "e" => fusionUniversalGrading k S.Category
 
 /-- Restrict a grading along the inclusion of a full fusion subcategory. -/
 def restrictGrading {G : Type*} [Group G] (γ : FusionGrading k C G) :
-    FusionGrading k S.Category G where
-  degree i := γ.degree (S.simpleEquiv i).1
-  mul_degree i j l h := by
-    apply γ.mul_degree
-    change (fusionClassBasis k).repr (fusionClassBasis k _ * fusionClassBasis k _) _ ≠ 0
-    change (fusionClassBasis k).repr (fusionClassBasis k i * fusionClassBasis k j) l ≠ 0 at h
-    rw [fusionClassBasis_mul_coeff,S.multiplicity] at h
-    rw [fusionClassBasis_mul_coeff]
-    exact h
+    FusionGrading k S.Category G :=
+  γ.pullback S.property.ι (fun i => (S.simpleEquiv i).1) (fun i => (S.underlyingRepIso i).symm)
 
 def universalInclusion : V →* U := (S.restrictGrading (d)).lift _
 

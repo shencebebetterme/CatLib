@@ -5,6 +5,7 @@ Created: 2026-12-30 00:34:00 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.ThinSkeletonOrder
 public import CatLib.Classification.InvariantEquivalence
 public import CatLib.FusionCategory.Pointed.EtalePresentation
 public import CatLib.FusionCategory.Pointed.EtaleSupport
@@ -134,22 +135,26 @@ section Support
 variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
     [FusionCategory k C] [BraidedCategory C]
 
-/-- The support of an algebra class, with its proof of isotropy. -/
-def support :
+/-- The isotropic support increases along algebra embeddings. -/
+def supportOrderHom :
     letI := finiteUnits k C
-    CondensableAlgebraClass k C → (fusionForm k C).IsotropicSubgroups := by
+    CondensableAlgebraClass k C →o (fusionForm k C).IsotropicSubgroups := by
   let := finiteUnits k C
-  refine Quotient.lift (fun A : (condensableAlgebras k C).FullSubcategory =>
+  refine ThinSkeleton.orderHom (fun A : (condensableAlgebras k C).FullSubcategory =>
     let h : IsConnectedEtaleAlgebraObject k A.obj.X := A.property
     (⟨h.invertibleSupport,h.invertibleSupport_isIsotropic⟩ :
       (fusionForm k C).IsotropicSubgroups)) ?_
-  rintro A B ⟨e⟩
+  intro A B f
   have ha : IsConnectedEtaleAlgebraObject k A.obj.X := A.property
   have hb : IsConnectedEtaleAlgebraObject k B.obj.X := B.property
-  have eq : of ha = of hb := (of_eq_of_iff ha hb).mpr
-    ⟨(condensableAlgebras k C).ι.mapIso e⟩
-  exact Subtype.ext (le_antisymm
-    (ha.invertibleSupport_mono hb eq.le) (hb.invertibleSupport_mono ha eq.ge))
+  exact ha.invertibleSupport_mono hb ⟨f⟩
+
+/-- The support of an algebra class, with its proof of isotropy. -/
+def support :
+    letI := finiteUnits k C
+    CondensableAlgebraClass k C → (fusionForm k C).IsotropicSubgroups :=
+  letI := finiteUnits k C
+  ⇑(supportOrderHom (k := k) (C := C))
 
 @[simp] theorem support_of {A : C} [MonObj A] (ha : IsConnectedEtaleAlgebraObject k A) :
     letI := finiteUnits k C
@@ -159,12 +164,7 @@ theorem support_mono :
     letI := finiteUnits k C
     Monotone (support (k := k) (C := C)) := by
   let := finiteUnits k C
-  intro x y
-  refine Quotient.inductionOn₂ x y ?_
-  intro A B
-  have ha : IsConnectedEtaleAlgebraObject k A.obj.X := A.property
-  have hb : IsConnectedEtaleAlgebraObject k B.obj.X := B.property
-  exact ha.invertibleSupport_mono hb
+  exact (supportOrderHom (k := k) (C := C)).monotone
 
 end Support
 

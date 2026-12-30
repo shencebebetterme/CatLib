@@ -6,7 +6,7 @@ Created: 2026-12-10 08:34:53 +08:00
 module
 
 public import CatLib.FusionCategory.Dimension.Epimorphism
-public import CatLib.FusionCategory.Dimension.TensorAdjunction
+public import CatLib.FusionCategory.Dimension.RightAdjoint
 public import CatLib.CategoryTheory.Abelian.Subquotients
 public import CatLib.CategoryTheory.Semisimple.RightAdjoint
 public import CatLib.TensorCategory.Module.ExactModuleConverse
@@ -71,16 +71,11 @@ theorem fusionFPDim_le_adjoint_of_dominant {U : D ⥤ C} (dom : IsDominant F)
 
 /-- EGNO 6.3.4 for fusion categories. Dominance bounds the dimension of the
 target by the dimension of the source. -/
-theorem globalFPDim_le_of_dominant [F.Linear k] (dom : IsDominant F) :
+theorem globalFPDim_le_of_dominant (dom : IsDominant F) :
     fusionGlobalFPDim (C := D) k ≤ fusionGlobalFPDim (C := C) k := by
   let := SimpleClass.fintype k C
-  let := SimpleClass.fintype k D
-  obtain ⟨U, ⟨a⟩⟩ := SemisimpleAdjoint.exists_rightAdjoint k F
-  rw [fusionGlobalFPDim_adjoint_sum k a, fusionGlobalFPDim_numbering k (Equiv.refl (SimpleClass D))]
-  refine Finset.sum_le_sum fun j _ => ?_
-  rw [sq]
-  exact mul_le_mul_of_nonneg_left (fusionFPDim_le_adjoint_of_dominant k F dom a j.rep)
-    (fusionFPDim_rep_pos k j).le
+  rw [← globalFPDim_mul_regularWeight k F dom]
+  exact le_mul_of_one_le_right (fusionGlobalFPDim_nonneg k) (one_le_regularHomWeight_unit k F)
 
 /-- A dominant linear tensor functor `C → D` between fusion categories over an algebraically closed field is an
 equivalence precisely when `FPdim(C) = FPdim(D)`. -/
@@ -93,37 +88,18 @@ theorem isEquivalence_iff_globalFPDim_of_dominant [F.Linear k] (dom : IsDominant
     let : F.asEquivalence.functor.Linear k := inferInstanceAs (F.Linear k)
     exact fusionGlobalFPDim_equivalence k F.asEquivalence
   intro dim
-  let := FiniteAbelianCategory.finite_simples (C := C) (k := k)
-  let := Fintype.ofFinite (SimpleClass C)
-  let := FiniteAbelianCategory.finite_simples (C := D) (k := k)
-  let := Fintype.ofFinite (SimpleClass D)
+  let := SimpleClass.fintype k C
   obtain ⟨U, ⟨a⟩⟩ := SemisimpleAdjoint.exists_rightAdjoint k F
-  let := a.isRightAdjoint
-  let := Functor.additive_of_preserves_binary_products U
   let (Y : D) : Projective Y := projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) Y
   let (Y : D) : Injective Y := injective_of_projective Y
   let (Y : D) : Epi (a.counit.app Y) := dom.epi_counit a Y
-  have fmap (X : C) := fusionFPDim_map k F (fun A B => (Functor.Monoidal.μIso F A B).symm)
-    (Functor.Monoidal.εIso F).symm X
-  let d (j : SimpleClass D) := fusionFPDim k j.rep
-  let err (j : SimpleClass D) := fusionFPDim k (U.obj j.rep) - d j
-  have nonneg (j : SimpleClass D) : 0 ≤ err j :=
-    sub_nonneg.mpr (fusionFPDim_le_adjoint_of_dominant k F dom a j.rep)
-  have zero : ∑ j, d j * err j = 0 := by
-    rw [fusionGlobalFPDim_adjoint_sum k a,
-      fusionGlobalFPDim_numbering k (Equiv.refl (SimpleClass D))] at dim
-    simpa only [err, mul_sub, Finset.sum_sub_distrib, d, ← sq, sub_eq_zero, Equiv.refl_apply] using dim
-  have onSimple (j : SimpleClass D) : fusionFPDim k (U.obj j.rep) = d j := by
-    have z := (Finset.sum_eq_zero_iff_of_nonneg (fun i _ => mul_nonneg
-      (fusionFPDim_rep_pos k i).le (nonneg i))).mp zero j (Finset.mem_univ _)
-    exact sub_eq_zero.mp ((mul_eq_zero.mp z).resolve_left (fusionFPDim_rep_pos k j).ne')
   let (Y : D) : IsIso (a.counit.app Y) := by
     apply isIso_of_epi_of_fusionFPDim k
-    obtain ⟨n,v,⟨e⟩⟩ := FusionCenter.exists_rep_decomposition k Y
     change fusionFPDim k (F.obj (U.obj Y)) = fusionFPDim k Y
-    rw [fmap, fusionFPDim_of_decomposition k (U.mapIso e ≪≫ U.mapBiproduct _),
-      fusionFPDim_of_decomposition k e]
-    exact Finset.sum_congr rfl fun j _ => onSimple (v j)
+    have pos := lt_of_lt_of_le zero_lt_one (one_le_fusionGlobalFPDim k D)
+    rw [fusionFPDim_map k F (fun A B => (Functor.Monoidal.μIso F A B).symm)
+      (Functor.Monoidal.εIso F).symm, dom.fusionFPDim_rightAdjoint k a,
+      dim, div_self pos.ne', one_mul]
   let := faithful_of_fusionTensorFunctor k F
   let (X : C) : IsIso (a.unit.app X) := by
     let : IsIso (F.map (a.unit.app X)) := isIso_of_comp_hom_eq_id _ (a.left_triangle_components X)

@@ -53,7 +53,7 @@ theorem cyclic_of_charge (hr : PositiveRibbon r)
   have q : ((fusionForm ℂ X.C).q u : ℂ) = (Ising.ζ ^ 2)⁻¹ := by
     rw [← hi]
     exact smul_left_injective ℂ (id_nonzero (x ⊗ x))
-      ((self_spec_of_iso (split_of_isAlgClosed X.C ℂ) e).symm.trans
+      ((self_spec_of_iso (hasScalarEnd_unit ℂ (C := X.C)) e).symm.trans
         (hr.self_braiding_eq_twist i (fusionFPDim_rep_of_invertible ℂ i inv)))
   obtain ⟨f,hf⟩ := isometry_four (fusionForm ℂ X.C) u q card
   exact CyclicMetric.equivalent_of_form (CyclicMetric.cocycle 1) f hf

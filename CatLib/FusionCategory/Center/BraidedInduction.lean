@@ -53,41 +53,14 @@ theorem map_positive : MonoidallyIsomorphic
 
 end Transport
 
-section Congruence
-variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
-  [MonoidalCategory C] [MonoidalCategory D] [MonoidalCategory E]
-  {F G : C ⥤ D} [F.Monoidal] [G.Monoidal] [F.IsEquivalence] [G.IsEquivalence]
-
-instance (e : F ≅ G) [t : e.hom.IsMonoidal] : (mapEquivalenceIso e).hom.IsMonoidal := by
-  refine ⟨Center.ext _ _ ?_,fun X Y => Center.ext _ _ ?_⟩
-  · change (𝟙 _ ≫ ε F) ≫ e.hom.app (𝟙_ C) = 𝟙 _ ≫ ε G
-    rw [Category.id_comp,Category.id_comp,t.unit]
-  · change (𝟙 _ ≫ μ F X.1 Y.1) ≫ e.hom.app (X.1 ⊗ Y.1) =
-      (e.hom.app X.1 ⊗ₘ e.hom.app Y.1) ≫ 𝟙 _ ≫ μ G X.1 Y.1
-    rw [Category.id_comp,Category.id_comp,t.tensor]
-
-instance (F : C ⥤ D) (H : D ⥤ E) [F.Monoidal] [H.Monoidal] [F.IsEquivalence]
-    [H.IsEquivalence] : (mapEquivalenceComp F H).hom.IsMonoidal := by
-  refine ⟨Center.ext _ _ ?_,fun X Y => Center.ext _ _ ?_⟩
-  · change ((𝟙 _ ≫ ε H) ≫ H.map (𝟙 _ ≫ ε F)) ≫ 𝟙 _ = 𝟙 _ ≫ ε H ≫ H.map (ε F)
-    simp
-  · change ((𝟙 _ ≫ μ H _ _) ≫ H.map (𝟙 _ ≫ μ F X.1 Y.1)) ≫ 𝟙 _ =
-      (𝟙 _ ⊗ₘ 𝟙 _) ≫ 𝟙 _ ≫ μ H _ _ ≫ H.map (μ F X.1 Y.1)
-    simp
-
-end Congruence
-
 variable (k : Type*) [Field k] (C : Type*) [Category* C] [MonoidalCategory C]
   [BraidedCategory C] [Preadditive C] [Linear k C] [MonoidalPreadditive C] [MonoidalLinear k C]
 
 /-- The induction homomorphism on braided autoequivalence classes. -/
 def braidedInductionHom : BraidedAutEquivClass k C →* BraidedAutEquivClass k (Center C) :=
-  MonoidHom.mk' (Quotient.lift (fun F : LinearBraidedEquivalence k C C =>
-    of (linearMapEquivalence (k := k) F.equiv.functor)) (by
-      rintro F G ⟨e,t⟩
-      exact of_eq_iff.mpr ⟨mapEquivalenceIso e,inferInstance⟩)) (by
-        rintro ⟨F⟩ ⟨T⟩
-        symm
-        exact of_eq_iff.mpr ⟨mapEquivalenceComp T.equiv.functor F.equiv.functor,inferInstance⟩)
+  (inductionHom k C).comp (BraidedAutEquivClass.toTensor k C)
+
+theorem braidedInductionHom_injective : Function.Injective (braidedInductionHom k C) :=
+  (inductionHom_injective k).comp (BraidedAutEquivClass.toTensor_injective k)
 
 end CatLib.FusionCenter

@@ -45,12 +45,12 @@ def crossing : (rules A).MonomialCrossing ℂ where
   σ _ a := a
   mem _ _ h := h
   invol _ _ := rfl
-  mul _ _ _ _ _ := rfl
+  mul := by intros; rfl
   channel := by
-    intro a ha b c
+    intro a ha b c _
     cases a <;> cases b <;> cases c <;> simp [rules,add_comm]
   R := P.scalar
-  nz := by intro a _ b c _; cases b <;> cases c <;> simp [scalar,P.nz]
+  nz := by intro a _ b c _ _; cases b <;> cases c <;> simp [scalar,P.nz]
 
 omit [DecidableEq A] in
 private theorem mixed (b x : A) :

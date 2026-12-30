@@ -6,6 +6,7 @@ Created: 2026-12-12 15:34:59 +08:00
 module
 
 public import CatLib.FusionCategory.Pointed.GroupSubcategory
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.FusionCategory.Finiteness.ColumnDual
 public import CatLib.TensorCategory.Module.ExactPairFull
 public import CatLib.CategoryTheory.Semisimple.SchurGenerators
@@ -76,10 +77,6 @@ theorem IsDominant.exists_column_embedding (dom : IsDominant F) :
   let : J.Additive := inferInstanceAs (unmopFunctor _ ⋙ H ⋙ mopFunctor _).Additive
   let : J.Linear k := inferInstanceAs ((unmopFunctor _ ⋙ H ⋙ mopFunctor _).Linear k)
   let : J.Monoidal := inferInstanceAs (reversedFunctor H).Monoidal
-  let : (unmopFunctor (DualModuleCategory C (Column p) k)).IsEquivalence :=
-    (unmopEquiv _).isEquivalence_functor
-  let : (mopFunctor (DualModuleCategory D (Column p) k)).IsEquivalence :=
-    (unmopEquiv _).isEquivalence_inverse
   let : J.Full := inferInstanceAs (unmopFunctor _ ⋙ H ⋙ mopFunctor _).Full
   let : J.Faithful := inferInstanceAs (unmopFunctor _ ⋙ H ⋙ mopFunctor _).Faithful
   let : FusionCategory k B := fusionOfFullyFaithful k J

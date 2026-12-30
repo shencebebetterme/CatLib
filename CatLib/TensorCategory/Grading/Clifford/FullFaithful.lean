@@ -108,8 +108,6 @@ theorem full : (W.restriction x V).Full where
     intro H K f
     have : PreservesFiniteColimits H.obj.toFunctor := H.property.1.2
     have : PreservesFiniteColimits K.obj.toFunctor := K.property.1.2
-    have : H.obj.toFunctor.Linear k := ModuleFunctor.linearOfAction k H.obj
-    have : K.obj.toFunctor.Linear k := ModuleFunctor.linearOfAction k K.obj
     obtain ⟨a,p⟩ := (s.induction W x k).exists_natTrans_of_restriction
       («F» := H.obj.toFunctor) (G := K.obj.toFunctor) (spreadBalanced W x V f)
     have w (X : C) (n : P₁) : μₗ H.obj.toFunctor X n.obj ≫ a.app (X ⊙ₗ n.obj) =

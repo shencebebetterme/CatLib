@@ -67,14 +67,11 @@ theorem unitarizable :
 theorem exchange :
     ∃ E : X ≌ X, E.functor.Linear ℂ ∧ Nonempty E.functor.Monoidal ∧
       ∀ i, Nonempty (E.functor.obj (e i).rep ≅ (e (Equiv.swap 3 4 i)).rep) := by
-  let p := Equiv.swap (3 : Label) 4
-  have ht : categoryTable ℂ (p.trans e) = RankFive.table .lpr24 := by
-    funext a b c
-    change categoryTable ℂ e (p a) (p b) (p c) = _
-    rw [he]
-    exact (by decide +kernel : ∀ a b c, RankFive.table .lpr24
-      (Equiv.swap 3 4 a) (Equiv.swap 3 4 b) (Equiv.swap 3 4 c) = RankFive.table .lpr24 a b c) a b c
-  exact (invariant.tensor_marked_iff e he _ ht).mpr (invariant.parameter_independent e he _ ht)
+  let P := FusionTable.Realization.ofTable ℂ (table_laws .lpr24) X e he
+  exact P.labelHom_surjective_iff.mp (invariant.labelHom_surjective P)
+    ⟨Equiv.swap 3 4,show ∀ a b c, RankFive.table .lpr24
+      (Equiv.swap 3 4 a) (Equiv.swap 3 4 b) (Equiv.swap 3 4 c) = RankFive.table .lpr24 a b c
+      from by decide +kernel⟩
 
 /-- Despite identical dimensions, no realization is tensor equivalent to a
 realization of the ordinary representation ring of the symmetric group. -/

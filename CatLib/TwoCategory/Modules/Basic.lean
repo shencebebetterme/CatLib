@@ -5,6 +5,7 @@ Created: 2026-12-12 16:11:16 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.ModuleCategory.AutomaticLinearity
 public import CatLib.TwoCategory.TwoVect.Basic
 public import CatLib.TensorCategory.Module.MoritaCoherence
 
@@ -12,8 +13,8 @@ public import CatLib.TensorCategory.Module.MoritaCoherence
 
 For a linear monoidal category `C`, the objects of `ModCat k C` are
 finite semisimple categories with a linear left action of `C`. The hom
-category is CatLib's `RightExactModuleFunctor C M N k`. Every additive
-linear module functor between these categories is right exact, and the
+category is CatLib's `RightExactModuleFunctor C M N k`. Every strong
+module functor between these categories is linear and exact, and the
 2-cells are precisely the module natural transformations.
 
 We use the associators and unitors for module composition. Coherence
@@ -56,12 +57,10 @@ instance : Quiver (ModCat.{v,u} k C) where
 
 variable {M N P : ModCat.{v,u} k C}
 
-/-- An additive linear module functor gives a 1-cell `M ⟶ N` because
-all objects of `M` are projective. -/
-def homOf (F : ModuleFunctor C M N) [F.toFunctor.Additive] [F.toFunctor.Linear k] :
-    M ⟶ N := by
-  let (x : M) := projective_of_semisimple M.semisimple x
-  exact ⟨F, (exact_of_all_projective F.toFunctor).2, inferInstance⟩
+/-- A strong module functor between finite semisimple module categories
+defines a 1-cell. Its linearity and exactness follow from the action. -/
+def homOf (F : ModuleFunctor C M N) : M ⟶ N :=
+  ⟨F, F.rightExact_of_semisimple k M.semisimple⟩
 
 /-- The bicategory of modules with composition `F ≫ G` given by
 `F.obj.comp G.obj` and whiskering by precomposition and postcomposition. -/

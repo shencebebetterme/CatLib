@@ -53,7 +53,6 @@ theorem moritaPreimage [MonoidalLeftAction D R]
     moritaEssentiallySurjective k em faithful R lin ex
   let := RightExactModuleFunctor.abelian k C M N
   let := precompositionLinearModuleCategory k em en
-  let : T.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.toModuleFunctor
   let et := t.transport T
   let E := moritaHomEquivalence k M em en en faithful
   let : E.functor.Monoidal := moritaHom_monoidal k M en

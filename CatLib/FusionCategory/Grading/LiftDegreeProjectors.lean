@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Grading.Adjoint
 public import CatLib.FusionCategory.Grading.BimoduleProjector
-public import CatLib.FusionCategory.Pointed.DiagonalQuotient
+public import CatLib.FusionCategory.Grading.AmbientConstituents
 public import CatLib.TensorCategory.Extension.Homogeneous
 
 /-!
@@ -119,19 +119,11 @@ theorem support (dom : IsDominant F) : Set.range l.grading.degree = Set.range γ
   ext g
   constructor
   · rintro ⟨i,rfl⟩
-    by_contra missing
-    apply id_nonzero i.rep
-    apply F.map_injective
-    apply hom_ext_from_simple k
-    intro j f
-    have z : f = 0 := by
-      by_contra nf
-      exact missing ⟨j,l.rep i j ⟨f,nf⟩⟩
-    simp [z]
+    obtain ⟨j,h⟩ := TensorConstituents.exists_target k F i
+    exact ⟨j,l.rep i j h⟩
   · rintro ⟨j,rfl⟩
-    obtain ⟨i,⟨r⟩⟩ := IsDominant.exists_simple_retract_of_semisimple
-      (IsMultifusionCategory.semisimple (k := k)) (IsMultifusionCategory.semisimple (k := k)) F dom j.rep
-    exact ⟨i,(l.rep i j ⟨r.i, fun z => id_nonzero _ (by rw [← r.retract,z,zero_comp])⟩).symm⟩
+    obtain ⟨i,h⟩ := TensorConstituents.surjective_of_dominant k F dom j
+    exact ⟨i,(l.rep i j h).symm⟩
 
 theorem faithful (dom : IsDominant F) (hf : γ.IsFaithful) : l.grading.IsFaithful :=
   fun g => show g ∈ Set.range l.grading.degree by rw [l.support dom]; exact hf g

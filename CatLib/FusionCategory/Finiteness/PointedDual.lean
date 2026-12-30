@@ -29,7 +29,6 @@ def HasPointedDual : Classes k C → Prop :=
   Quotient.lift (fun M : SemisimpleModuleModel.{u+1} k C =>
     IsPointedTensorCategory (C := M.partner.carrier)) (by
       rintro M N ⟨E⟩
-      let : E.toFunctor.Linear k := ModuleFunctor.linearOfAction k E.toModuleFunctor
       obtain ⟨F,_,⟨mon⟩⟩ := (M.comparison.transport E).equivalentPartner N.comparison
       exact propext (pointed_iff_of_monoidal_equivalence F))
 

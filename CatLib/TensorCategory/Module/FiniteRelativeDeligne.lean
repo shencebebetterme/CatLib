@@ -63,7 +63,6 @@ theorem exists_finite_bimoduleModel :
         (P := LeftActionModules (RightModules B.X) A.X) k) := by
   obtain ⟨A,F,lin⟩ := exists_finite_leftAlgebraPresentation (C := C) (M := M) k
   obtain ⟨B,⟨G⟩⟩ := ModuleInternalHom.exists_moduleEquivalence_of_finite (C := C) (M := N) k
-  let : G.toFunctor.Linear k := ModuleFunctor.linearOfAction k G.toModuleFunctor
   exact ⟨A, B, RightExactModuleFunctor.finiteBimodules k A B,
     ⟨(LeftActionModules.relativeDeligneBimodules k A B).ofSourceEquivalence F G⟩⟩
 

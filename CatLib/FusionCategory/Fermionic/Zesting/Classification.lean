@@ -28,9 +28,9 @@ theorem forget_surjective (M : Marked B) :
     Function.Surjective (forget (B := B)) := by
   intro x
   let n : ZMod 16 := x -ᵥ forget M.cls
-  obtain ⟨U,⟨i,h⟩,u,p,e⟩ :=
-    M.toExtension.extendsBase.rotate_positive M.unitary M.positive n.val
-  refine ⟨cls ⟨U,i,h,u,p⟩, Extension.witt_injective ?_⟩
+  obtain ⟨U,⟨i,h⟩,u,e⟩ :=
+    M.toExtension.extendsBase.rotate_positive M.unitary.unitaryModel n.val
+  refine ⟨cls ⟨U,i,h,u⟩, Extension.witt_injective ?_⟩
   calc
     Witt.classOf U = _ := e
     _ = Extension.witt (n +ᵥ forget M.cls) := (Extension.witt_vadd n (forget M.cls)).symm

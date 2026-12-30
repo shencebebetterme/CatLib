@@ -18,7 +18,7 @@ open CategoryTheory MonoidalCategory FusionChannels FusionCenter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1300000
-variable {I k : Type} [Fintype I] [DecidableEq I] [Field k] {N : Rules I Unit}
+variable {I k : Type} [Fintype I] [DecidableEq I] [Field k] {M : Type} [Fintype M] [DecidableEq M] {N : Rules I M}
     {P Q : MonomialCrossing N k} {D : N.Recoupling k} {p : P.Hexagon D} {q : Q.Hexagon D}
 
 def underlying (f : P.central D p ⟶ Q.central D q) : P.carrier ⟶ Q.carrier := f.f
@@ -49,11 +49,11 @@ theorem support_eq (e : P.central D p ≅ Q.central D q) : P.support = Q.support
 
 theorem intertwine (f : P.central D p ⟶ Q.central D q)
     {a b c : I} (ha : a ∈ P.support) (ha' : a ∈ Q.support)
-    (ad : N.allows a b c ()) (same : Q.σ b a = P.σ b a) :
+    {u : M} (ad : N.allows a b c u) (same : Q.σ b a = P.σ b a) :
     entry f a * Q.R a b c = P.R a b c * entry f (P.σ b a) := by
   let Y := GradedVec.line k b
   have eq : N.tensorHom (underlying f) (𝟙 Y) ≫ Q.cross Y = P.cross Y ≫ N.tensorHom (𝟙 Y) (underlying f) := f.comm Y
-  let t := N.pure P.carrier Y a b c () (P.v a) (lineOne b)
+  let t := N.pure P.carrier Y a b c u (P.v a) (lineOne b)
   have w := congrArg (fun g => component g c t) eq
   dsimp only [t] at w
   simp only [component_comp,tensorHom_pure,component_id,entry_apply f a,map_smul,
@@ -63,17 +63,17 @@ theorem intertwine (f : P.central D p ⟶ Q.central D q)
   rw [same] at h1
   have h2 := ad
   rw [P.channel _ ha] at h2
-  have swap : N.pure Y Q.carrier b (Q.σ b a) c () (lineOne b) (Q.v _) =
-      N.pure Y Q.carrier b (P.σ b a) c () (lineOne b) (Q.v _) :=
-    congrArg (fun i => N.pure Y Q.carrier b i c () (lineOne b) (Q.v i)) same
+  have swap : N.pure Y Q.carrier b (Q.σ b a) c u (lineOne b) (Q.v _) =
+      N.pure Y Q.carrier b (P.σ b a) c u (lineOne b) (Q.v _) :=
+    congrArg (fun i => N.pure Y Q.carrier b i c u (lineOne b) (Q.v i)) same
   have norm : N.contract b (P.σ b a) c (lineCoord b) (Q.coeff _) (N.pure Y Q.carrier b
-      (P.σ b a) c () (lineOne b) (Q.v _)) = 1 := by
+      (P.σ b a) c u (lineOne b) (Q.v _)) = 1 := by
     unfold Y
     rw [contract_pure _ h2,Q.coeff_v h1,lineCoord_one,one_mul]
   simpa only [swap,map_smul,norm,smul_eq_mul,mul_one] using r
 
 theorem fixed_scalar (e : P.central D p ≅ Q.central D q) {a b c : I} (ha : a ∈ P.support)
-    (ad : N.allows a b c ()) (l : P.σ b a = a) (r : Q.σ b a = a) :
+    {u : M} (ad : N.allows a b c u) (l : P.σ b a = a) (r : Q.σ b a = a) :
     P.R a b c = Q.R a b c := by
   have t := intertwine e.hom ha ((support_eq e) ▸ ha) ad (r.trans l.symm)
   rw [l,mul_comm (P.R a b c)] at t
@@ -83,7 +83,7 @@ attribute [local instance] centerRigid FusionCategory.center
 
 theorem simple [IsAlgClosed k] [CharZero k] [RigidCategory D.Space] (p : P.Hexagon D)
     {a : I} (ha : a ∈ P.support)
-    (trans : ∀ i ∈ P.support, ∃ b c, N.allows a b c () ∧ P.σ b a = i) :
+    (trans : ∀ i ∈ P.support, ∃ b c u, N.allows a b c u ∧ P.σ b a = i) :
     Simple (P.central D p) := by
   let := FusionCategory.ofExisting k D.Space
   let Z := P.central D p
@@ -107,7 +107,7 @@ theorem simple [IsAlgClosed k] [CharZero k] [RigidCategory D.Space] (p : P.Hexag
   apply LinearMap.ext
   intro x
   by_cases hi : i ∈ P.support
-  · obtain ⟨b,c,ad,rfl⟩ := trans i hi
+  · obtain ⟨b,c,u,ad,rfl⟩ := trans i hi
     have eq := intertwine f.asHom ha ha ad rfl
     rw [mul_comm (entry f.asHom a)] at eq
     have t := mul_left_cancel₀ (P.nz a ha b c ad) eq

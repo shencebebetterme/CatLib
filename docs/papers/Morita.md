@@ -122,6 +122,8 @@ In the principal quantum model the [E₈ algebra](../../CatLib/Models/SlTwo/Quan
 
 [Lean reader](../../papers/P2010_DavydovEtAl_WittGroup/Main.lean)
 
+**§§3.6 and 3.8.** The [condensation guide](../CondensationChains.md) distinguishes étale extension over a chosen algebra (Proposition 3.16), transparency of the induced algebra (Proposition 3.22) and the restriction calculations (Remark 3.23 and the proof of Corollary 3.24). The last calculation takes a braided action and subgroup as input. The criterion for maximality used in the proof of Theorem 5.13 also applies to degenerate braidings.
+
 **Proposition 4.8.** The [full center of a module category](../../CatLib/FusionCategory/Center/ModuleFullCenter.lean) represents module natural transformations from central actions to the identity. The [classification bijection](../../CatLib/FusionCategory/Center/FullCenterClassification.lean) identifies nonzero indecomposable semisimple module categories over a fusion category `C`, up to module equivalence, with Lagrangian algebras in `Z(C)`, up to algebra isomorphism. Reconstruction uses the underlying algebra. For surjectivity, restrict the central action to one simple orbit of its right modules.
 
 **Theorem 5.13.** Every Witt class has a completely anisotropic representative, unique up to linear braided equivalence. Its only connected étale algebra is the unit up to isomorphism. This gives a canonical stopping point for successive condensations.

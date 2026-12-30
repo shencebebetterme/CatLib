@@ -6,6 +6,7 @@ Created: 2026-12-12 02:05:04 +08:00
 module
 
 public import CatLib.TensorCategory.Module.BraidedInduction
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.TensorCategory.Module.ExactPairTensor
 public import CatLib.TensorCategory.Module.FaithfulAction
 
@@ -97,7 +98,6 @@ theorem negative_isTensorFunctor (ex : IsExactModuleAction C M) (hf : IsFaithful
   obtain ⟨_,_⟩ := actionRight_exact k ex X
   refine { exactSeq := fun S hS => ?_ }
   apply ShortExact.reflects_shortExact_of_faithful (actionRight 𝒟 X)
-  let : (unmopFunctor C).IsEquivalence := inferInstanceAs (unmopEquiv C).functor.IsEquivalence
   exact hS.map_of_exact (unmopFunctor C ⋙ actionRight C X)
 
 end CatLib.DualModuleCategory

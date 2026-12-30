@@ -26,29 +26,6 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
 set_option maxHeartbeats 600000
 
-section
-variable {C : Type*} [Category* C] [MonoidalCategory C]
-variable {F G H : C ⥤ C} {a : Tensorator F} {b : Tensorator G} {c : Tensorator H} {D : C}
-
-/-- Change the incoming functor by a tensor comparison. -/
-def Crossing.changeSource (s : Crossing b c D) (t : TensorComparison a b) :
-    Crossing a c D where
-  iso X := whiskerRightIso (t.iso.app X) D ≪≫ s.iso X
-  natural {X Y} f := by
-    change F.map f ▷ D ≫ t.iso.hom.app Y ▷ D ≫ _ = (t.iso.hom.app X ▷ D ≫ _) ≫ _
-    rw [← assoc, ← comp_whiskerRight, t.iso.hom.naturality, comp_whiskerRight, assoc, s.natural]
-    simp only [assoc]
-  tensor X Y := by
-    change (a X Y).hom ▷ D ≫ t.iso.hom.app (X ⊗ Y) ▷ D ≫ _ =
-      (α_ _ _ _).hom ≫ F.obj X ◁ (t.iso.hom.app Y ▷ D ≫ (s.iso Y).hom) ≫
-        (α_ _ _ _).inv ≫ (t.iso.hom.app X ▷ D ≫ (s.iso X).hom) ▷ H.obj Y ≫ _
-    rw [← assoc, ← comp_whiskerRight, t.tensor, comp_whiskerRight, assoc, s.tensor]
-    simp only [tensorHom_def', comp_whiskerRight, whiskerLeft_comp, assoc]
-    rw [associator_naturality_left_assoc, ← whisker_exchange_assoc]
-    monoidal
-
-end
-
 variable (k : Type*) [Field k] {C : Type*} [Category* C] [FiniteTensorCategory k C]
   {D : C} (hD : IsUnitCoverSocle D)
 

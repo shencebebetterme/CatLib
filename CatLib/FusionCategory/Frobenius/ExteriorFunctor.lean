@@ -32,8 +32,6 @@ variable {k : Type} [Field k] {C D E R : Type 1}
 def right (k : Type) [Field k] {C D : Type 1} [Category.{0} C] [Category.{0} D]
     [FusionCategory k C] [FusionCategory k D] (F : D ⥤ C) [F.Linear k]
     [PreservesFiniteColimits F] : RightExactLinearFunctor k Dᴹᵒᵖ Cᴹᵒᵖ := by
-  let : (unmopFunctor D).IsEquivalence := inferInstanceAs (unmopEquiv D).functor.IsEquivalence
-  let : (mopFunctor C).IsEquivalence := inferInstanceAs (mopEquiv C).functor.IsEquivalence
   exact ⟨reversedFunctor F, show PreservesFiniteColimits (reversedFunctor F) by
       unfold reversedFunctor
       infer_instance,

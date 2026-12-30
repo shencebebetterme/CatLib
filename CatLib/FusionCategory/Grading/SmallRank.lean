@@ -35,17 +35,27 @@ theorem solvable_of_card_lt_sixty (G : Type*) [Group G] [Finite G]
     infer_instance
   · exact FiniteGroupCharacter.solvable_of_card_dvd_two_prime_powers hp hq G div
 
+/-- In rank below sixty the universal grading is trivial exactly when
+forgetting a half-braiding distinguishes invertible isomorphism classes. -/
+theorem forgetUnits_injective_iff_of_rank_lt_sixty (k : Type*) [Field k] [IsAlgClosed k]
+    [CharZero k] (C : Type*) [Category* C] [FusionCategory k C]
+    (lt : Nat.card (SimpleClass C) < 60) :
+    Function.Injective (FusionCenter.forgetUnits C) ↔
+      Subsingleton (semisimpleUniversalGradingGroup k C) := by
+  let : Finite (SimpleClass C) := FiniteAbelianCategory.finite_simples (k := k)
+  have surj := semisimpleUniversalGrading_faithful k (IsMultifusionCategory.semisimple (C := C) k)
+  let := Finite.of_surjective _ surj
+  let := solvable_of_card_lt_sixty _ ((Nat.card_le_card_of_surjective _ surj).trans_lt lt)
+  exact forgetUnits_injective_iff_trivial_grading k C
+
 /-- In rank below sixty, trivial invertibles in the center force the
 universal grading group itself to be trivial. -/
 theorem trivial_grading_of_rank_lt_sixty (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
     (C : Type*) [Category* C] [FusionCategory k C]
     (lt : Nat.card (SimpleClass C) < 60)
     (inv : ∀ Z : Center C, IsTensorInvertible Z → Nonempty (Z ≅ 𝟙_ (Center C))) :
-    Subsingleton (semisimpleUniversalGradingGroup k C) := by
-  let : Finite (SimpleClass C) := FiniteAbelianCategory.finite_simples (k := k)
-  have surj := semisimpleUniversalGrading_faithful k (IsMultifusionCategory.semisimple (C := C) k)
-  let := Finite.of_surjective _ surj
-  let := solvable_of_card_lt_sixty _ ((Nat.card_le_card_of_surjective _ surj).trans_lt lt)
-  exact trivial_grading_of_solvable_of_center k C inv
+    Subsingleton (semisimpleUniversalGradingGroup k C) :=
+  (forgetUnits_injective_iff_of_rank_lt_sixty k C lt).mp
+    (forgetUnits_injective_of_trivial_center k C inv)
 
 end CatLib

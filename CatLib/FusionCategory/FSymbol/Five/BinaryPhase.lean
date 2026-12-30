@@ -7,8 +7,7 @@ module
 
 public import CatLib.FusionCategory.FSymbol.Five.Vertices
 public import CatLib.FusionCategory.Grothendieck.ConjugateRealization
-public import CatLib.Classification.Invariant
-public import CatLib.TensorCategory.CategorificationClasses
+public import CatLib.FusionCategory.Grothendieck.MarkingInvariant
 public import CatLib.NumberTheory.PrimitiveRootCount
 import Mathlib.Tactic.LinearCombination
 
@@ -150,6 +149,10 @@ theorem tensor_iff_based : (FusionTable.Realization.tensorSetoid ℂ law).r P Q 
     P.identification.BasedEquivalent Q.identification :=
   (B.tensor_rel_iff P Q).trans (B.tensor_marked_iff P.labels P.table_eq Q.labels Q.table_eq).symm
 
+/-- Relabeling invariance lifts every symmetry to an actual tensor autoequivalence. -/
+theorem labelHom_surjective : Function.Surjective P.labelHom :=
+  FusionTable.Realization.labelHom_surjective_of_based B.tensor_iff_based P
+
 /-- Opposite phases exhaust the two roots with the prescribed square. -/
 theorem classification_of_opposite (hQ : B.tensorInvariant Q = - B.tensorInvariant P) :
     ClassifiedBy (FusionTable.Realization.tensorSetoid.{u,v,0} ℂ law) B.tensorInvariant
@@ -163,6 +166,12 @@ theorem classification_of_opposite (hQ : B.tensorInvariant Q = - B.tensorInvaria
     · rintro ⟨Q,rfl⟩
       exact B.tensorInvariant_sq Q
   equiv_iff := B.tensor_rel_iff
+
+/-- The same phase classifies realizations with prescribed simple labels. -/
+theorem marked_classification_of_opposite (hQ : B.tensorInvariant Q = - B.tensorInvariant P) :
+    ClassifiedBy (FusionTable.Realization.markedSetoid.{u,v,0} ℂ law) B.tensorInvariant
+      (fun a => a ^ 2 = δ) :=
+  (B.classification_of_opposite P Q hQ).withMarkings_iff.mpr B.labelHom_surjective
 
 end
 

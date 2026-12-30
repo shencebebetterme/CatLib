@@ -6,7 +6,7 @@ Created: 2026-12-10 06:15:42 +08:00
 module
 
 public import CatLib.TensorCategory.Module.Conjugation
-public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctorLinear
 
 /-! # Transport of categorical Morita comparisons
 
@@ -33,10 +33,14 @@ instance : (T.dualEquivalence k).functor.Monoidal :=
   inferInstanceAs (reversedEquivalence (ModuleFunctor.congrExact T T k)).functor.Monoidal
 
 variable [∀ X : C, (actionLeft M X).Additive] [∀ X : C, (actionLeft N X).Additive]
-  [∀ X : C, (actionLeft M X).Linear k] [∀ X : C, (actionLeft N X).Linear k]
 
-instance : (T.dualEquivalence k).functor.Linear k where
-  map_smul f r := Quiver.Hom.unmop_inj ((ModuleFunctor.congrExact T T k).functor.map_smul r f.unmop)
+instance : (T.dualEquivalence k).functor.Additive :=
+  inferInstanceAs (reversedEquivalence (ModuleFunctor.congrExact T T k)).functor.Additive
+
+variable [∀ X : C, (actionLeft M X).Linear k] [∀ X : C, (actionLeft N X).Linear k]
+
+instance : (T.dualEquivalence k).functor.Linear k :=
+  inferInstanceAs ((reversedEquivalence (ModuleFunctor.congrExact T T k)).functor.Linear k)
 
 variable {k} {D : Type*} [Category* D] [MonoidalCategory D] [Abelian D] [Linear k D]
   [Abelian C] [Linear k C]

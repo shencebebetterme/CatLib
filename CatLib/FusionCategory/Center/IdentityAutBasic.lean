@@ -6,7 +6,7 @@ Created: 2026-12-11 01:04:34 +08:00
 module
 
 public import CatLib.TensorCategory.Extension.TensorAut
-public import CatLib.CategoryTheory.Monoidal.InvertibleClasses
+public import CatLib.CategoryTheory.Monoidal.SkeletonUnits
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Tensor
 public import Mathlib.CategoryTheory.Monoidal.Center
 
@@ -207,31 +207,15 @@ theorem ofInvertible_eq_one_iff (hx : IsTensorInvertible X) :
     apply (tensorLeft X).map_injective
     exact (ofInvertible_spec hx U).trans ((h U trivial).trans (whiskerLeft_id _ _).symm)
 
-omit [BraidedCategory C] in
-/-- A representative of a unit of the skeleton is tensor-invertible. -/
-theorem invertibleRepresentative (u : (Skeleton C)ˣ) :
-    IsTensorInvertible ((fromSkeleton C).obj u.val) := by
-  rw [isTensorInvertible_iff_isUnit, toSkeleton_fromSkeleton_obj]
-  exact u.isUnit
-
 /-- The canonical monodromy homomorphism `Inv(C) → Aut⊗(𝟭 C)`. -/
 def monodromyHom (C : Type*) [Category* C] [MonoidalCategory C] [BraidedCategory C] :
     (Skeleton C)ˣ →* TensorIdentityAut C :=
-  MonoidHom.mk' (fun u => ofInvertible (invertibleRepresentative u)) fun u v => by
-    rw [← ofInvertible_tensor]
-    apply ofInvertible_congr
-    apply Classical.choice
-    apply toSkeleton_eq_toSkeleton_iff.mp
-    rw [Skeleton.toSkeleton_tensorObj, toSkeleton_fromSkeleton_obj,
-      toSkeleton_fromSkeleton_obj, toSkeleton_fromSkeleton_obj, Units.val_mul]
+  IsTensorInvertible.descend ofInvertible ofInvertible_congr ofInvertible_tensor
 
 /-- The monodromy homomorphism computes on any representative of the class. -/
 theorem monodromyHom_apply (hx : IsTensorInvertible X) :
-    monodromyHom C ((isTensorInvertible_iff_isUnit X).mp hx).unit = ofInvertible hx := by
-  apply ofInvertible_congr
-  apply Classical.choice
-  apply toSkeleton_eq_toSkeleton_iff.mp
-  exact toSkeleton_fromSkeleton_obj _
+    monodromyHom C ((isTensorInvertible_iff_isUnit X).mp hx).unit = ofInvertible hx :=
+  IsTensorInvertible.descend_apply ofInvertible ofInvertible_congr ofInvertible_tensor hx
 
 /-- Its kernel is exactly the group of invertible transparent objects. -/
 theorem monodromyHom_eq_one_iff (u : (Skeleton C)ˣ) :

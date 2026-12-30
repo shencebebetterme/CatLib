@@ -5,6 +5,7 @@ Created: 2026-12-12 18:23:09 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Linear.ScalarEndomorphisms
 public import CatLib.CategoryTheory.Monoidal.Duality.Invertible
 public import CatLib.CategoryTheory.Monoidal.Unit
 public import Mathlib.Algebra.Module.Submodule.Equiv
@@ -109,4 +110,21 @@ theorem coord_tensor (hx : IsTensorInvertible X) (hy : IsTensorInvertible Y)
   rw [tensor, naturality, Iso.inv_hom_id_assoc, coord_scalar, coord_scalar, coord_scalar]
 
 end LineScalars
+
+/-- Scalar endomorphisms of the unit imply scalar endomorphisms of every
+invertible object, even over a non-algebraically closed field. -/
+theorem IsTensorInvertible.hasScalarEnd {k : Type*} [Field k] {C : Type*}
+    [Category* C] [MonoidalCategory C] [Preadditive C] [MonoidalPreadditive C]
+    [Linear k C] [MonoidalLinear k C] {X : C} (hx : IsTensorInvertible X)
+    (unit : HasScalarEnd k (𝟙_ C)) : HasScalarEnd k X := by
+  apply HasScalarEnd.of_exists_smul
+  · intro e
+    apply unit.id_ne_zero
+    apply (LineScalars.scalar_bijective k hx).injective
+    simpa only [LineScalars.scalar_id, map_zero] using e
+  · intro f
+    obtain ⟨r, rfl⟩ := (LineScalars.scalar_bijective k hx).surjective f
+    obtain ⟨a, rfl⟩ := unit.exists_smul r
+    exact ⟨a, by simp⟩
+
 end CatLib

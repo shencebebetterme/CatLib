@@ -37,12 +37,9 @@ variable {C : Type u₁} [Category.{v₁} C] [Preadditive C] [Linear ℂ C] [Mon
 
 /-- **A linear module equivalence of C*-module categories is isomorphic, as a module functor, to
 a unitary module equivalence.** -/
-theorem exists_iso_unitary_leftLinear_of_isEquivalence (F : M ⥤ N) [F.LeftLinear C] [F.Additive]
-    [F.Linear ℂ] [F.IsEquivalence] :
+theorem exists_iso_unitary_leftLinear_of_isEquivalence (F : M ⥤ N) [F.LeftLinear C] [F.IsEquivalence] :
     ∃ (G : M ⥤ N) (_ : G.LeftLinear C) (i : F ≅ G), IsUnitaryModuleEquivalence C G ∧
       IsModuleNatTrans C i.hom := by
-  have := IsUnitaryModuleCategory.positive (C := C) (M := M)
-  have := IsUnitaryModuleCategory.positive (C := C) (M := N)
   obtain ⟨G, hGl, i, hadd, hlin, hdag, hμ, hnat⟩ := exists_iso_unitary_leftLinear (C := C) F
   exact ⟨G, hGl, i, ⟨hadd, hlin, Functor.isEquivalence_of_iso i, hdag, hμ⟩, hnat⟩
 

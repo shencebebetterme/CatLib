@@ -63,7 +63,7 @@ theorem exists_braided_fiber_of_trivial_fusionForm
   obtain ⟨G, group, finite, v, ⟨E⟩⟩ := PointedFusionCategory.exists_braidedGradedEquivalence k C
   let := twistedBraiding v.property
   obtain ⟨e, he⟩ := PointedBraiding.fusionForm_of_presentation v E
-  let M : FusionModel k := ⟨G,v⟩
+  let M : AbelianThreeCocycle.FusionModel k := ⟨G,v⟩
   let D : PointedBraidedFusion k := { carrier := FGModuleCat.{u} k, fusion := FiniteVectorSpaces.pointedFusion k }
   let iso := (classificationOnModels (k := k)).app M
   have h (a : ((classification k).functor.obj M.category).G) : ((classification k).functor.obj M.category).form.q a = 1 :=

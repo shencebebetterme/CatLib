@@ -6,6 +6,7 @@ Created: 2026-12-23 22:56:30 +08:00
 module
 
 public import CatLib.TensorCategory.Module.InductionAction
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.TensorCategory.Module.ExactInduction
 
 /-! # Induced module categories in the image algebra model -/
@@ -61,7 +62,6 @@ def reverseProduct :
     inferInstanceAs (PreservesFiniteColimits (tensorRight (F.obj X.unmop)))
   let (b : B) : (actionRight Cᴹᵒᵖ b).Linear k :=
     inferInstanceAs ((unmopFunctor C ⋙ F ⋙ tensorLeft b).Linear k)
-  let : (unmopFunctor C).IsEquivalence := (unmopEquiv C).isEquivalence_functor
   let (b : B) : PreservesFiniteColimits (actionRight Cᴹᵒᵖ b) :=
     inferInstanceAs (PreservesFiniteColimits (unmopFunctor C ⋙ F ⋙ tensorLeft b))
   let P := LeftActionModules.relativeDeligne (N := B) (A := mop R.X) k

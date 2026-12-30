@@ -133,6 +133,28 @@ variable (S : ModuleEquivalence C M N) (T : ModuleEquivalence C P Q)
 def congr : ModuleFunctor C M P ≌ ModuleFunctor C N Q :=
   (congrSource S).trans (congrTarget T)
 
+section Linear
+variable [Preadditive P] [Preadditive Q]
+  [∀ X : C, (actionLeft P X).Additive] [∀ X : C, (actionLeft Q X).Additive]
+
+instance congrAdditive [T.toFunctor.Additive] : (congr S T).functor.Additive where
+  map_add {_ _} {f g} := by
+    apply Hom.ext
+    ext n
+    exact T.toFunctor.map_add (f := f.hom.app (S.inverse.toFunctor.obj n))
+      (g := g.hom.app (S.inverse.toFunctor.obj n))
+
+variable {k : Type*} [Semiring k] [Linear k P] [Linear k Q]
+  [∀ X : C, (actionLeft P X).Linear k] [∀ X : C, (actionLeft Q X).Linear k]
+
+instance congrLinear [T.toFunctor.Linear k] : (congr S T).functor.Linear k where
+  map_smul f r := by
+    apply Hom.ext
+    ext n
+    exact T.toFunctor.map_smul r (f.hom.app (S.inverse.toFunctor.obj n))
+
+end Linear
+
 section End
 variable (T : ModuleEquivalence C M N)
 local notation "W" => CategoryTheory.Equivalence.functor (congr T T)
@@ -268,16 +290,19 @@ def congrExact : RightExactModuleFunctor C M P k ≌ RightExactModuleFunctor C N
       (fun a => ObjectProperty.hom_ext _ (e.unitIso.hom.naturality a.hom)))
     (NatIso.ofComponents (fun H => ObjectProperty.isoMk _ (e.counitIso.app H.obj))
       (fun a => ObjectProperty.hom_ext _ (e.counitIso.hom.naturality a.hom)))
+
+instance congrExactAdditive [∀ X : C, (actionLeft P X).Additive] [∀ X : C, (actionLeft Q X).Additive] :
+    (congrExact S T k).functor.Additive where
+  map_add {_ _} {f g} := by
+    let : T.toFunctor.Additive := Functor.additive_of_preserves_binary_products _
+    exact ObjectProperty.hom_ext _ ((congr S T).functor.map_add (f := f.hom) (g := g.hom))
+
 /-- A linear change of presentations preserves scalar multiples of
 equivariant transformations, componentwise. -/
 instance congrExactLinear [∀ X : C, (actionLeft P X).Additive] [∀ X : C, (actionLeft Q X).Additive]
     [∀ X : C, (actionLeft P X).Linear k] [∀ X : C, (actionLeft Q X).Linear k] :
     (congrExact S T k).functor.Linear k where
-  map_smul f r := by
-    apply ObjectProperty.hom_ext
-    apply Hom.ext
-    ext n
-    exact T.toFunctor.map_smul r (f.hom.hom.app (S.inverse.toFunctor.obj n))
+  map_smul f r := ObjectProperty.hom_ext _ ((congr S T).functor.map_smul r f.hom)
 
 /-- Conjugation of right-exact linear endofunctors preserves the tensor
 product `F ⊗ G = G ∘ F`. -/

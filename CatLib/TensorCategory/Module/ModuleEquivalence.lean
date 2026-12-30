@@ -31,7 +31,7 @@ private theorem scalar_action (m : M) (r : k) (I : C) :
 
 /-- The scalar `r · id_m` acts through the tensor unit. A strong module functor
 between actions linear in the acting variable therefore preserves scalars. -/
-theorem linearOfAction (F : ModuleFunctor C M N) : F.toFunctor.Linear k := by
+@[instance 100] theorem linearOfAction (F : ModuleFunctor C M N) : F.toFunctor.Linear k := by
   rw [Functor.linear_iff]
   intro m r
   let I := 𝟙_ C

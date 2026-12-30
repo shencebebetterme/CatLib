@@ -50,7 +50,7 @@ theorem exists_sign (tr : (P).centralizer.mem f) :
     let := (PointedBraiding.invertible b).simple
     have e := toSkeleton_eq_toSkeleton_iff.mpr (SimpleClass.of_eq_iff.mp eq)
     simpa only [rep, toSkeleton_fromSkeleton_obj] using e)
-  let s := split_of_isAlgClosed C k
+  let s := hasScalarEnd_unit k (C := C)
   let Q := preMetricForm s
   let u := ((isTensorInvertible_iff_isUnit f.rep).mp hf.invertible).unit
   let e : f.rep ≅ rep u :=

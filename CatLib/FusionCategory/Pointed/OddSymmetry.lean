@@ -33,7 +33,7 @@ theorem of_pointed (h : IsPointedTensorCategory (C := C)) {N : ℕ} (odd : Odd N
   obtain ⟨n,rfl⟩ := odd
   apply of_simples (k := k) (IsMultifusionCategory.semisimple (k := k)) n
   intro i j
-  let split := split_of_isAlgClosed C k
+  let split := hasScalarEnd_unit k (C := C)
   let u := ((isTensorInvertible_iff_isUnit i.rep).mp (h _ inferInstance)).unit
   let v := ((isTensorInvertible_iff_isUnit j.rep).mp (h _ inferInstance)).unit
   let χ : (Skeleton C)ˣ →* kˣ := MonoidHom.mk' (fun a => monodromy split a v)

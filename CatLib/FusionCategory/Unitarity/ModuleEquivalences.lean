@@ -71,27 +71,26 @@ theorem boundary_commute [F.IsEquivalence] (L : F.LeftLinear C) (a : Aut (𝟭 M
     Category.assoc (dagger _),reassoc_of% n]
   erw [reassoc_of% (line_nat L X (a.asIso.hom.app m))]
 
-variable [FiniteAbelianCategory ℂ M] [FiniteAbelianCategory ℂ N]
-  [LinearModuleCategory C M ℂ] [LinearModuleCategory C N ℂ]
-  (sM : ∀ m : M, IsFiniteSemisimple m) (sN : ∀ n : N, IsFiniteSemisimple n)
-include sM sN
+end Normalization
 
-theorem normalize [F.IsEquivalence] [F.Additive] [F.Linear ℂ] (L : F.LeftLinear C) :
+/-- The normalization applies to arbitrary strong lineators on a dagger
+functor. The target action must be bilinear and the endomorphism spaces of
+the values finite dimensional. The source needs only a dagger action. -/
+theorem normalize {C M N : Type*} [Category* C] [Category* M] [Category* N]
+    [UnitaryFusionCategory C] [DaggerCategory M] [Preadditive N] [Linear ℂ N] [CStarCategory N]
+    [MonoidalLeftAction C M] [MonoidalLeftAction C N] [DaggerAction C M] [DaggerAction C N]
+    [TensorCategory.ActionLinear ℂ C N] {F : M ⥤ N}
+    [∀ m, FiniteDimensional ℂ (F.obj m ⟶ F.obj m)]
+    (h : PreservesDagger F) (L : F.LeftLinear C) :
     ∃ b : F ≅ F, ∀ (X : C) (m : M), IsCoisometry
       (X ⊴ₗ b.inv.app m ≫ line L X m ≫ b.hom.app (X ⊙ₗ m)) := by
-  obtain ⟨d,hd,a,ha⟩ := defect_power h L sM sN
-  obtain ⟨r,hr⟩ := natural_root sM a⁻¹ (show 0 < 2*d by omega)
-  let b : F ≅ F := F.leftUnitor.symm ≪≫ Functor.isoWhiskerRight r.asIso.symm F ≪≫ F.leftUnitor
-  have bin (m : M) : b.inv.app m = F.map (r.asIso.hom.app m) := by simp [b]
-  have bh (m : M) : b.hom.app m = F.map (r.asIso.inv.app m) := by simp [b]
-  refine ⟨b,fun X m => ?_⟩
-  rw [bin,bh]
-  erw [reassoc_of% (line_nat L X (r.asIso.hom.app m)),← F.map_comp]
-  apply coisometry_of_root (line L X m) _ hd (boundary_normal h r X m) (boundary_commute h L r X m)
-  change boundary F X m r ^ (2*d) * defect L X m ^ d = 1
-  rw [← map_pow,hr,ha,← map_mul,inv_mul_cancel,map_one]
-
-end Normalization
+  let := L
+  obtain ⟨b, _, hb⟩ := TensorCategory.unitary_lineators_of_dagger (C := C) F h
+  refine ⟨b, fun X m => ?_⟩
+  let e := (actionLeft N X).mapIso (b.app m).symm ≪≫
+    Functor.LeftLinear.μₗIso F X m ≪≫ b.app (X ⊙ₗ m)
+  change dagger e.hom ≫ e.hom = 𝟙 _
+  rw [show dagger e.hom = e.inv from hb X m, e.inv_hom_id]
 
 variable {C M N : Type*} [Category* C] [Category* M] [Category* N]
   [UnitaryFusionCategory C]
@@ -114,8 +113,6 @@ theorem replace_equivalence (E : ModuleEquivalence C M N) :
   let := TensorCategory.IsUnitaryFusion.ofExisting C
   let := TensorCategory.IsUnitaryModuleCategory.ofExisting C M sM
   let := TensorCategory.IsUnitaryModuleCategory.ofExisting C N sN
-  let := Functor.additive_of_preserves_binary_products E.toFunctor
-  let := ModuleFunctor.linearOfAction ℂ E.toModuleFunctor
   obtain ⟨G,L,i,⟨a,l,e,p,u⟩,h⟩ :=
     TensorCategory.exists_iso_unitary_leftLinear_of_isEquivalence (C := C) E.toFunctor
   let H : ModuleEquivalence C M N := { toFunctor := G, linear := L }

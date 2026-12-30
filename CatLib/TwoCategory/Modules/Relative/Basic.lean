@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Morita.RightTranslations
 public import CatLib.TensorCategory.Module.RightExactBimodule
+public import CatLib.TensorCategory.ModuleCategory.AutomaticLinearity
 public import CatLib.TwoCategory.Modules.Strict
 
 /-! # The bicategory of finite bimodule categories
@@ -145,12 +146,12 @@ instance : Quiver (FiniteSemisimpleBimoduleCategory.{u,v} k C D) where
 
 variable {M N P : FiniteSemisimpleBimoduleCategory.{u,v} k C D}
 
-/-- An additive bimodule functor is automatically linear by equivariance
-and exact by semisimplicity. -/
-def homOf (F : BimoduleFunctor C D M.carrier N.carrier) [F.toFunctor.Additive] :
-    M ⟶ N := by
-  let (x : M.carrier) := projective_of_semisimple M.semisimple x
-  exact ⟨F, (exact_of_all_projective F.toFunctor).2, M.functor_linear N F⟩
+/-- The left lineator already forces a bimodule functor to be additive
+and linear. Semisimplicity then gives exactness. -/
+def homOf (F : BimoduleFunctor C D M.carrier N.carrier) : M ⟶ N := by
+  let := M.linearModule
+  let := N.linearModule
+  exact ⟨F, F.toModuleFunctor.rightExact_of_semisimple k M.semisimple⟩
 
 instance bicategory : Bicategory.{max v u,max v u s t}
     (FiniteSemisimpleBimoduleCategory.{u,v} k C D) :=

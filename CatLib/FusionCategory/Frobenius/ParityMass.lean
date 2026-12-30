@@ -104,7 +104,7 @@ theorem fp_of_pseudo (global : ∀ (T : Type 1) [Category.{0} T] [FusionCategory
   have hf := faithful_of_odd G Y (d).odd_degree
   have f : fusionGlobalFPDim (C := (G).Component 1) ℂ = fusionGlobalFPDim (C := LeftBlock) ℂ ^ 2 :=
     (G).globalFPDim_neutral_eq.trans (neutral_fp hj)
-  have pb := pseudoUnitary_of_corner G hf pu (simpleDoubleDualIso ℂ) (simpleDoubleDualIso ℂ)
+  have pb := pseudoUnitary_of_corner G pu (simpleDoubleDualIso ℂ) (simpleDoubleDualIso ℂ)
     (neutral_cat hj _ _) f
   have h := graded_divisibility_fpDim global G hf Y pb
   rw [f,odd_fp hj] at h

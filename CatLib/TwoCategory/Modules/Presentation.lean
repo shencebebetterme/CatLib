@@ -32,7 +32,6 @@ variable {k : Type w} [Field k] {C : Type t} [Category.{v} C]
 /-- The underlying module equivalence `E` and its mate inverse lift to
 an equivalence `M ≌ N` in the bicategory of modules. -/
 def ofModuleEquivalence (E : ModuleEquivalence C M N) : Bicategory.Equivalence M N := by
-  letI : E.toFunctor.Linear k := ModuleFunctor.linearOfAction k E.toModuleFunctor
   let F : M ⟶ N := ⟨E.toModuleFunctor, ModuleFunctor.equiv_rightExactLinear k E⟩
   let G : N ⟶ M := ⟨E.inverse.toModuleFunctor, ModuleFunctor.inverse_rightExactLinear k E⟩
   exact Bicategory.Equivalence.mkOfAdjointifyCounit (f := F) (g := G)

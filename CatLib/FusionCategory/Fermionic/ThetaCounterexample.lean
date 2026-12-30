@@ -37,7 +37,7 @@ theorem theta_counterexample :
   obtain ⟨A,c,u,⟨e⟩,_,U,t,_⟩ := sVec_sixteen
   let X := U 0
   have x : FermionicFour X 1 := by simpa [X] using (t 0).2
-  obtain ⟨⟨j,_⟩,a,p⟩ := unitary_iff.mp (t 0).1
+  obtain ⟨⟨j,_⟩,a⟩ := unitary_iff.mp (t 0).1
   let b : LinearBraidedEmbedding ℂ (SVec ℂ) A.C :=
     { F := e.equiv.functor, ff := e.equiv.fullyFaithfulFunctor }
   let := X.tensorSVec.fusion
@@ -46,7 +46,7 @@ theorem theta_counterexample :
   let q := X.tensorProduct X
   have y : Extends X.tensorSVec Z :=
     product_closure (B := X.tensorSVec) (D := X) (E := X) .refl (b.trans j) x.dim
-  obtain ⟨B,ca,ua,⟨E⟩,v⟩ := y.unitary_base (a.tensor a) (q.pseudoUnitary p p)
+  obtain ⟨B,ca,ua,⟨E⟩,v⟩ := y.unitary_base (a.tensor a)
   have d : fusionGlobalFPDim (C := B.C) ℂ = 8 := by
     rw [← fusionGlobalFPDim_equivalence ℂ E.equiv,X.tensorSVec_fpDim,x.dim]
     norm_num

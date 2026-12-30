@@ -5,8 +5,7 @@ Created: 2026-12-10 05:36:05 +08:00
 -/
 module
 
-public import CatLib.TensorCategory.Module.FiniteModules
-public import CatLib.TensorCategory.Module.RightModuleTransport
+public import CatLib.TensorCategory.Module.FreeTransport
 public import CatLib.TensorCategory.Module.ExactActionProjectives
 public import CatLib.CategoryTheory.Monoidal.Duality.TensorAdjoints
 
@@ -50,18 +49,6 @@ instance (P : RMod) : (actionRight C P).Linear k where
     apply Monad.Algebra.Hom.ext
     change (r • f) ⊗ₘ 𝟙 P.A = r • (f ⊗ₘ 𝟙 P.A)
     simp
-
-section Transport
-open scoped CategoryTheory.Obj
-variable {D : Type*} [Category* D] [Abelian D] [MonoidalCategory D] [MonoidalPreadditive D]
-  [Linear k D] [MonoidalLinear k D] (F : C ⥤ D) [F.LaxMonoidal]
-
-instance [F.Additive] : (mapAlgebra F A).Additive where
-  map_add {_ _} f g := Monad.Algebra.Hom.ext (F.map_add (f := f.f) (g := g.f))
-
-instance [F.Linear k] : (mapAlgebra F A).Linear k where
-  map_smul f r := Monad.Algebra.Hom.ext (F.map_smul r f.f)
-end Transport
 
 variable [RigidCategory C]
 

@@ -91,7 +91,7 @@ theorem local_form (i : ℕ) :
   let h := branch_invertible N i
   let := (h.tensor h).simple
   exact Units.ext (smul_left_injective ℂ (id_nonzero _)
-    ((PointedBraiding.self_spec_of_iso (split_of_isAlgClosed D ℂ) e).symm.trans
+    ((PointedBraiding.self_spec_of_iso (hasScalarEnd_unit ℂ (C := D)) e).symm.trans
       (self_branch N i)))
 
 end CatLib.CyclicMetric

@@ -8,7 +8,7 @@ public import CatLib.FusionCategory.SphericalCover.Simples
 public import CatLib.FusionCategory.Dimension.SquaredNorm.DoubleCentralizer
 public import CatLib.TensorCategory.CentralizerModular
 public import CatLib.TensorCategory.FusionSubcategory
-public import CatLib.TensorCategory.GlobalDimSpherical
+public import CatLib.FusionCategory.Dimension.SquaredNorm.Invertible
 public import CatLib.CategoryTheory.Monoidal.InvertibleEquivalence
 
 @[expose] public section
@@ -31,15 +31,6 @@ open CategoryTheory MonoidalCategory CategoryTheory.Semisimple
 
 variable (k : Type w) [Field k] [IsAlgClosed k] {M : Type u} [Category.{v} M] [Preadditive M]
   [Linear k M] [MonoidalCategory M] [RightRigidCategory M] [AdmitsFusion k M]
-
-/-- An invertible simple object has squared norm `1`. -/
-theorem squaredNorm_out_eq_one_of_isInvertible {a : SimpleClass M} (ha : CatLib.IsTensorInvertible a.rep) :
-    squaredNorm k a.rep = 1 := by
-  have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := M)
-  have := AdmitsMultitensor.monoidalLinear (k := k) (C := M)
-  obtain ⟨ψ⟩ := nonempty_iso_rightDual_rightDual k a.rep
-  rw [squaredNorm_eq_squaredNormOf k a.rep ψ, squaredNormOfIso_eq_traces k ψ]
-  exact endScalar_quantumTrace_mul_eq_one_of_isInvertible k ha ψ
 
 variable [CharZero k]
 

@@ -6,6 +6,7 @@ Created: 2026-12-12 04:28:37 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.PivotalDimension
+public import CatLib.FusionCategory.Grading.Pullback
 
 /-! # Descent of intrinsic graded dimensions through finite covers of simple classes -/
 
@@ -44,27 +45,6 @@ theorem componentNorm_one (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).o
 variable {D : Type*} [Category* D] [FusionCategory k D] [Fintype (SimpleClass D)]
     (F : D ⥤ C) [F.Monoidal] [F.Additive] [F.Linear k] [F.Faithful]
     (label : SimpleClass D → SimpleClass C) (liftIso : ∀ i : SimpleClass D, F.obj i.rep ≅ (label i).rep)
-
-/-- A tensor functor taking simple objects to labelled simples pulls back any
-grading, even when its map on simple classes is many-to-one. -/
-def pullback : FusionGrading k D G where
-  degree a := γ.degree (label a)
-  mul_degree a b c hc := by
-    change (fusionClassBasis k).repr ((fusionClassBasis k) a * (fusionClassBasis k) b) c ≠ 0 at hc
-    rw [fusionClassBasis_mul_coeff] at hc
-    have nz : 0 < Module.finrank k (c.rep ⟶ a.rep ⊗ b.rep) := Nat.pos_of_ne_zero (by exact_mod_cast hc)
-    obtain ⟨f,hf⟩ := Module.finrank_pos_iff_exists_ne_zero.mp nz
-    let e := Functor.Monoidal.μIso F a.rep b.rep
-    let u := (liftIso c).inv ≫ F.map f ≫ e.inv ≫ ((liftIso a).hom ⊗ₘ (liftIso b).hom)
-    have nu : u ≠ 0 := by
-      intro z
-      have q : F.map f = 0 := by
-        apply (cancel_epi (liftIso c).inv).mp
-        apply (cancel_mono (e.inv ≫ ((liftIso a).hom ⊗ₘ (liftIso b).hom))).mp
-        simpa [u, Category.assoc] using z
-      exact hf (F.map_injective (q.trans (F.map_zero _ _).symm))
-    exact γ.tensor_support ((γ.component_simple_rep _ _).mpr rfl)
-      ((γ.component_simple_rep _ _).mpr rfl) (label c) ⟨u,nu⟩
 
 omit [Fintype (SimpleClass C)] [Fintype (SimpleClass D)] [F.Faithful] in
 include liftIso in
@@ -128,4 +108,3 @@ theorem categoricalDim_of_pivotalCover [Fintype G] {I : Type*} [Fintype I]
   ring
 
 end CatLib.FusionGrading
-

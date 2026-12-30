@@ -62,8 +62,7 @@ theorem scalarQuotient_monoidal (sep : IsSeparableAlgebraObject B.X) :
 end Scalar
 
 variable (F : C ⥤ D) [F.Braided] (A : CommMon C)
-local instance : IsCommMonObj A.toMon.X := A.comm
-local instance : IsCommMonObj (F.mapMon.obj A.toMon).X := (F.mapCommMon.obj A).comm
+attribute [local instance] strongSourceComm strongImageComm
 local notation "G" => laxImage F A.toMon
 local notation "V" => Monad.forget (rightModuleMonad A.toMon.X)
 local notation "U" => Monad.forget (rightModuleMonad (Mon.X (F.mapMon.obj A.toMon)))

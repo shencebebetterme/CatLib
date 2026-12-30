@@ -18,14 +18,6 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 attribute [local instance] centerRigid
 
-def inductionHom (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* C]
-    [FusionCategory k C] : TensorAutEquivClass k C →* BraidedAutEquivClass k (Center C) :=
-  MonoidHom.mk' (Quotient.lift (fun F : LinearTensorAutoequivalence k C => induce k F.functor)
-    (fun F H (h : MonoidallyIsomorphic F.functor H.functor) =>
-      (induce_eq_iff k _ _).mpr (h.whiskerLeft _))) (by
-        intro a b
-        exact Quotient.inductionOn₂ a b fun F H => induce_comp k H.functor F.functor)
-
 namespace TwistedGradedVec
 attribute [local instance] fusionCategory_center FusionCategory.center braidedFusionCenter
 open ScalarCocycle
@@ -59,12 +51,7 @@ theorem inductionHom_ker :
 theorem inductionHom_range :
     (D).range = MulAction.stabilizer (BraidedAutEquivClass 𝕜 (Center (V))) (canonicalCopy (𝕜 := 𝕜) G).val := by
   ext a
-  rw [mem_stabilizer_iff_induced]
-  constructor
-  · rintro ⟨b,rfl⟩
-    exact Quotient.inductionOn b fun F => ⟨F.functor,F.monoidal,F.equivalence,F.additive,F.linear,rfl⟩
-  · rintro ⟨P,m,e,d,l,rfl⟩
-    exact ⟨TensorAutEquivClass.of ⟨P⟩,rfl⟩
+  rw [mem_stabilizer_iff_induced, mem_inductionHom_range_iff]
 
 end TwistedGradedVec
 end CatLib

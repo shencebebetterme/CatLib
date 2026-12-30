@@ -6,6 +6,8 @@ Created: 2026-12-12 15:42:11 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.AmbientConstituents
+public import CatLib.FusionCategory.Grading.TensorConstituents
+public import CatLib.FusionCategory.Pointed.DiagonalQuotient
 public import CatLib.FusionCategory.EssentialImage
 
 /-! # Simple supports of tensor images and diagonal quotient blocks -/
@@ -24,9 +26,19 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Fusion
 section Functor
 variable {D : Type*} [Category* D] [FusionCategory k D] (F : C ⥤ D) [F.Additive] [F.Monoidal]
 
-/-- Constituents of a tensor functor between fusion categories. -/
-def ofFunctor : TensorConstituents k C D :=
-  ambient k F (𝟭 D) (fun _ h => h) (Retract.refl _) (fun _ _ => Iso.refl _)
+theorem iso_of_invertible {i : SimpleClass C} {x : SimpleClass D}
+    (r : (ofFunctor k F).occurs i x) (hi : IsTensorInvertible i.rep) :
+    Nonempty (x.rep ≅ F.obj i.rep) := by
+  let : Simple (𝟙_ D) := FusionCategory.simpleUnit k
+  let := (hi.map F).simple
+  change ∃ f : x.rep ⟶ F.obj i.rep, f ≠ 0 at r
+  obtain ⟨f, hf⟩ := r
+  let := isIso_of_hom_simple hf
+  exact ⟨asIso f⟩
+
+theorem invertible_of_occurs {i : SimpleClass C} {x : SimpleClass D}
+    (r : (ofFunctor k F).occurs i x) (hi : IsTensorInvertible i.rep) : IsTensorInvertible x.rep :=
+  (hi.map F).of_iso (iso_of_invertible k F r hi).some.symm
 
 /-- For a fully faithful functor the resulting support is exactly the
 essential image, on arbitrary objects. -/
@@ -69,10 +81,8 @@ theorem diagonal_surjective (dom : IsDominant F) :
     ∀ j, ∃ i, (diagonal k p F).occurs i j := by
   intro j
   let := simple_diagonal_obj k p j.rep
-  obtain ⟨i,⟨r⟩⟩ := IsDominant.exists_simple_retract_of_semisimple
-    (IsMultifusionCategory.semisimple (k := k))
+  exact IsDominant.exists_simple_map_of_semisimple (IsMultifusionCategory.semisimple (k := k))
     (IsMultifusionCategory.semisimple (k := k)) F dom j.rep.obj
-  exact ⟨i,r.i, fun z => Simple.not_isZero _ (IsZero.of_mono_eq_zero _ z)⟩
 
 /-- The diagonal components of a quotient of a nilpotent fusion category
 are nilpotent. -/

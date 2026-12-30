@@ -7,8 +7,7 @@ module
 
 public import CatLib.FusionCategory.Pointed.RestrictedDual
 public import CatLib.FusionCategory.Pointed.SizedWitness
-public import CatLib.TensorCategory.RightExactTensorFunctor
-public import CatLib.TensorCategory.Exactness.ProjectiveTensorPairing
+public import CatLib.FusionCategory.TensorFunctor
 
 /-! # Fusion subcategories of group-theoretical categories (EGNO 9.7.9(i))
 
@@ -53,18 +52,6 @@ universe u v w
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
     {C : Type u} [Category.{v} C] [FusionCategory k C]
     {D : Type w} [Category.{v} D] [FusionCategory k D]
-
-omit [IsAlgClosed k] [CharZero k] in
-/-- Between fusion categories, an additive linear strong monoidal functor
-automatically satisfies the exactness and faithfulness conditions. -/
-theorem isTensorFunctor_of_fusion (k : Type*) [Field k] {A B : Type*} [Category* A]
-    [Category* B] [FusionCategory k A] [FusionCategory k B] (F : A ⥤ B)
-    [F.Additive] [F.Monoidal] [F.Linear k] : IsTensorFunctor k F := by
-  let : Simple (𝟙_ A) := FusionCategory.simpleUnit k
-  let : Simple (𝟙_ B) := FusionCategory.simpleUnit k
-  let (X : A) : Projective X := projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) X
-  let : PreservesFiniteColimits F := (exact_of_all_projective F).2
-  exact isTensorFunctor_of_rightExactMonoidal k F (Simple.not_isZero _)
 
 /-- EGNO 9.7.9(i) for an arbitrary full linear tensor functor. -/
 theorem IsGroupTheoreticalFusion.of_full (h : IsGroupTheoreticalFusion k D)

@@ -16,7 +16,7 @@ noncomputable section
 namespace CatLib
 open CategoryTheory MonoidalCategory GradedVec AbelianThreeCocycle TwistedGradedVec
 universe u v
-variable {k : Type u} [Field k] [IsAlgClosed k]
+variable {k : Type u} [Field k]
 
 namespace PointedBraiding
 
@@ -53,6 +53,7 @@ theorem fusionForm_of_presentation {C : Type v} [Category* C] [PointedFusionCate
 
 end PointedBraiding
 namespace PointedBraidedFusion
+variable [IsAlgClosed k]
 
 /-- The group and form assigned to any category by EGNO 8.4.12 are
 isometric to its group of invertible classes equipped with the scalar
@@ -65,7 +66,7 @@ theorem classification_fusionForm (C : PointedBraidedFusion k) :
   let := PointedBraiding.finiteUnits k C.carrier
   obtain ⟨G,gp,fin,v,⟨E⟩⟩ := PointedFusionCategory.exists_braidedGradedEquivalence k C.carrier
   obtain ⟨e, t⟩ := PointedBraiding.fusionForm_of_presentation v E
-  let M : FusionModel k := ⟨G, v⟩
+  let M : AbelianThreeCocycle.FusionModel k := ⟨G, v⟩
   let i := (classification k).functor.mapIso (isoOfEquivalence (C := M.category) (D := C) E).symm ≪≫
     (classificationOnModels (k := k)).app M
   let u : ((classification k).functor.obj C).G ≃* M.G :=

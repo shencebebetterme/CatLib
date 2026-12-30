@@ -7,7 +7,7 @@ module
 
 public import CatLib.CategoryTheory.Monoidal.InvertibleEquivalence
 public import CatLib.FusionCategory.Center.IdentityAut
-public import CatLib.FusionCategory.Center.UnitLiftTensor
+public import CatLib.FusionCategory.Center.UnitLiftExact
 public import CatLib.FusionCategory.Dimension.PivotalSlope
 public import CatLib.FusionCategory.Finiteness.Pivotal
 public import CatLib.FusionCategory.Pointed.Rank
@@ -26,15 +26,6 @@ namespace CatLib
 open CategoryTheory MonoidalCategory FusionCenter TensorIdentityAut
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
-
-/-- Inverting a tensor automorphism also inverts its central lift of the unit. -/
-theorem TensorIdentityAut.isTensorInvertible_centralUnit {C : Type*} [Category* C]
-    [MonoidalCategory C] (s : TensorIdentityAut C) : IsTensorInvertible s.centralUnit := by
-  refine ⟨(s⁻¹).centralUnit, ⟨centralUnitMulIso _ _ ≪≫ ?_⟩, ⟨centralUnitMulIso _ _ ≪≫ ?_⟩⟩
-  · rw [mul_inv_cancel]
-    exact centralUnitOneIso
-  · rw [inv_mul_cancel]
-    exact centralUnitOneIso
 
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 

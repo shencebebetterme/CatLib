@@ -6,6 +6,7 @@ Created: 2026-12-27 16:25:41 +08:00
 module
 
 public import CatLib.TwoCategory.Modules.Relative.EndProduct
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.TensorCategory.Module.FiniteBimoduleIntertwiner
 
 /-! # Exterior action in functional composition order
@@ -94,8 +95,6 @@ def functional (M : FiniteBimoduleCategory.{u,v} k C D) :
 instance : M.functional.Monoidal := by unfold functional; infer_instance
 
 instance : M.functional.IsEquivalence := by
-  let : (reversedFunctor M.toRightExact).IsEquivalence :=
-    inferInstanceAs (reversedEquivalence M.toRightExact.asEquivalence).functor.IsEquivalence
   unfold functional
   infer_instance
 

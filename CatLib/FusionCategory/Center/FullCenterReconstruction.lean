@@ -26,7 +26,6 @@ variable [Nonempty (SimpleClass (RightModules A))]
     (ss : ∀ m : RightModules A, IsFiniteSemisimple m)
     (irr : IsIndecomposableSemisimpleAction (C := C) (M := RightModules A))
 
-
 include ss irr in
 /-- Any connected algebra factor of the underlying full center is an
 internal end at a simple module. -/
@@ -37,17 +36,8 @@ theorem exists_component {D : Mon C} (g : P.underlyingAlgebra ⟶ D) (t : Algebr
     (r : ∀ i : SimpleClass (RightModules A), ModuleInternalHom C i.rep i.rep (H i)) :
     ∃ i, Nonempty (endAlgebra (r i) ≅ D) := by
   let := RightModules.linearModuleCategory ℂ A
-  have nz : g.hom ≠ 0 := by
-    obtain ⟨f,hf⟩ := Module.finrank_pos_iff_exists_ne_zero.mp
-      (show 0 < Module.finrank ℂ (𝟙_ C ⟶ D.X) by rw [d]; exact one_pos)
-    intro z
-    exact hf (by rw [← Category.comp_id f,← t.section_π,z,comp_zero,comp_zero])
-  have ex : ∃ i, P.inclusion r ss irr i ≫ g.hom ≠ 0 := by
-    by_contra! q
-    apply nz
-    erw [← Category.id_comp g.hom,← P.sum_projections r ss irr,Preadditive.sum_comp]
-    exact Finset.sum_eq_zero fun i _ => by rw [Category.assoc,q i,comp_zero]
-  obtain ⟨i,w⟩ := ex
+  obtain ⟨i,w⟩ := AlgebraBlock.exists_overlap ℂ (P.block r ss irr)
+    (P.sum_projections r ss irr) g d
   exact ⟨i,AlgebraBlock.iso_of_overlap ℂ (P.block r ss irr i) t
     (CanonicalAlgebra.connected_internalEnd ℂ (r i)) d w⟩
 

@@ -6,6 +6,7 @@ Created: 2026-12-19 21:12:02 +08:00
 module
 
 public import CatLib.TensorCategory.Module.RelativeSecondFull
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.TensorCategory.RelativeSequence.GeneralBaseChange
 public import CatLib.TensorCategory.RelativeSequence.DualEvaluation
 
@@ -154,10 +155,6 @@ theorem dual_embedding (tc : TransitiveAction C L)
     intro X Y f
     exact (P).second_map (c.equiv.functor.map f).unmop r l
   obtain ⟨ja,jt⟩ := DualModel.tensor_of_intertwiner c b tc tw I l h j u
-  let : (reversedFunctor ((P).secondLift F)).Full :=
-    ⟨fun {X Y} f => by
-      obtain ⟨g,e⟩ := ((P).secondLift F).map_surjective (X := X.unmop) (Y := Y.unmop) f.unmop
-      exact ⟨g.mop,Quiver.Hom.unmop_inj e⟩⟩
   refine ⟨j,inferInstance,ja,jt,inferInstance,z,?_⟩
   let : b.equiv.counitIso.hom.IsMonoidal := inferInstanceAs b.equiv.counit.IsMonoidal
   exact inferInstanceAs (((Functor.associator H b.equiv.inverse b.equiv.functor).hom ≫

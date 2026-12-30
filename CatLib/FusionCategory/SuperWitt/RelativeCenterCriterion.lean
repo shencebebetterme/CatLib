@@ -53,11 +53,13 @@ def IsRelativeCenter (X : Model k) : Prop :=
   ∃ (B : Type (u+1)) (_ : Category.{u} B) (_ : FusionCategory k B) (T : Over k B),
     Nonempty (LinearBraidedEquivalence k X.C T.center.C)
 
-/-- The relative center is recovered from a minimal extension which
-is a Drinfeld center. -/
-theorem isRelativeCenter_of_minimal {U : Witt.Model k} (j : LinearBraidedEmbedding k X.C U.C)
-    (h : IsMinimalExtension X U j) (z : Witt.IsCenter U) : IsRelativeCenter X := by
-  obtain ⟨B,c,f,⟨e⟩⟩ := z
+/-- Realize the original super-Witt model as a relative center on the
+specified base of a minimal central extension. -/
+theorem relativeCenter_of_minimal {U : Witt.Model k} (j : LinearBraidedEmbedding k X.C U.C)
+    (h : IsMinimalExtension X U j)
+    {B : Type (u+1)} [Category.{u} B] [FusionCategory k B]
+    (e : LinearBraidedEquivalence k U.C (Center B)) :
+    ∃ T : Over k B, Nonempty (LinearBraidedEquivalence k X.C T.center.C) := by
   let := FusionCategory.center k B
   let := BraidedFusionCategory.ofExisting k (Center B)
   let J := j.trans { F := e.equiv.functor, ff := e.equiv.fullyFaithfulFunctor }
@@ -71,9 +73,16 @@ theorem isRelativeCenter_of_minimal {U : Witt.Model k} (j : LinearBraidedEmbeddi
       ((fusionGlobalFPDim_equivalence k e.equiv).trans
         ((globalFPDim_center_of_fusion k (C:=B)).trans T.center_fpDim.symm))
   let := FusionImage.isEquivalence_of_globalFPDim k a.j.F a.j.ff dim
-  exact ⟨B,c,f,T,⟨{
+  exact ⟨T,⟨{
     equiv := a.j.F.asEquivalence, braided := a.j.braided
     additive := a.j.additive, linear := a.j.linear }⟩⟩
+
+/-- The relative center is recovered from a minimal extension which
+is a Drinfeld center. -/
+theorem isRelativeCenter_of_minimal {U : Witt.Model k} (j : LinearBraidedEmbedding k X.C U.C)
+    (h : IsMinimalExtension X U j) (z : Witt.IsCenter U) : IsRelativeCenter X := by
+  obtain ⟨B,c,f,⟨e⟩⟩ := z
+  exact ⟨B,c,f,relativeCenter_of_minimal j h e⟩
 
 theorem IsRelativeCenter.zero (z : IsRelativeCenter X) : classOf X = 0 := by
   obtain ⟨B,c,f,T,⟨e⟩⟩ := z
@@ -83,9 +92,17 @@ end
 
 variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] (X : Model k)
 
+/-- A slightly degenerate category is super-Witt trivial precisely when
+one of its minimal extensions is a Drinfeld center. -/
+theorem class_eq_zero_iff_centerExtension :
+    classOf X = 0 ↔ ∃ (U : Witt.Model k) (j : LinearBraidedEmbedding k X.C U.C),
+      IsMinimalExtension X U j ∧ Witt.IsCenter U := by
+  simp only [← Witt.class_eq_zero_iff_isCenter, ← baseChange_eq_classOf_iff_over,
+    map_zero, eq_comm (a := classOf X)]
+
 theorem class_eq_zero_iff_isRelativeCenter : classOf X = 0 ↔ IsRelativeCenter X := by
   refine ⟨fun h => ?_, IsRelativeCenter.zero⟩
-  obtain ⟨U,j,hj,z⟩ := (baseChange_eq_classOf_iff_over X 0).mp ((map_zero _).trans h.symm)
-  exact isRelativeCenter_of_minimal j hj ((Witt.class_eq_zero_iff_isCenter U).mp z)
+  obtain ⟨U,j,hj,z⟩ := (class_eq_zero_iff_centerExtension X).mp h
+  exact isRelativeCenter_of_minimal j hj z
 
 end CatLib.SuperWitt

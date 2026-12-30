@@ -35,27 +35,6 @@ variable (k : Type*) [Field k] [IsAlgClosed k]
     (F : C ⥤ D) [F.Additive] [F.Monoidal]
 local notation "R" => TensorConstituents.ofFunctor k F
 
-theorem TensorConstituents.surjective_of_dominant (dom : IsDominant F)
-    (j : SimpleClass D) : ∃ i, (R).occurs i j := by
-  obtain ⟨i, ⟨r⟩⟩ := IsDominant.exists_simple_retract_of_semisimple
-    (IsMultifusionCategory.semisimple (k := k))
-    (IsMultifusionCategory.semisimple (k := k)) F dom j.rep
-  exact ⟨i, r.i, fun z => Simple.not_isZero _ (IsZero.of_mono_eq_zero _ z)⟩
-
-theorem TensorConstituents.iso_of_invertible {i : SimpleClass C} {x : SimpleClass D}
-    (r : (R).occurs i x) (hi : IsTensorInvertible i.rep) :
-    Nonempty (x.rep ≅ F.obj i.rep) := by
-  let : Simple (𝟙_ D) := FusionCategory.simpleUnit k
-  let := (hi.map F).simple
-  change ∃ f : x.rep ⟶ F.obj i.rep, f ≠ 0 at r
-  obtain ⟨f, hf⟩ := r
-  let := isIso_of_hom_simple hf
-  exact ⟨asIso f⟩
-
-theorem TensorConstituents.invertible_of_occurs {i : SimpleClass C} {x : SimpleClass D}
-    (r : (R).occurs i x) (hi : IsTensorInvertible i.rep) : IsTensorInvertible x.rep :=
-  (hi.map F).of_iso (TensorConstituents.iso_of_invertible k F r hi).some.symm
-
 namespace HasGeneralizedTambaraYamagamiRules
 variable (h : HasGeneralizedTambaraYamagamiRules C)
 include h

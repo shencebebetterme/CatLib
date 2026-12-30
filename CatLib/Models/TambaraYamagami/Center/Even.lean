@@ -51,13 +51,14 @@ def crossing : (rules A).MonomialCrossing k where
     · exact ⟨a,ha,rfl⟩
     · exact ⟨_,P.closed a ha,rfl⟩
   invol b a := by cases b <;> cases a <;> simp [move,P.invol]
-  mul b c t h a := by
+  mul := by
+    intro b c t _ h a
     cases b <;> cases c <;> cases t <;> cases a <;> simp_all [move,P.invol]
   channel := by
-    rintro _ ⟨a,ha,rfl⟩ b c
+    rintro _ ⟨a,ha,rfl⟩ b c _
     cases b <;> cases c <;> simp [rules,move,add_comm]
   R := P.scalar
-  nz := by rintro _ ⟨a,_,rfl⟩ b c _; cases b <;> simp [scalar]
+  nz := by rintro _ ⟨a,_,rfl⟩ b c _ _; cases b <;> simp [scalar]
 
 theorem hexagon : P.crossing.Hexagon (recoupling χ τ) := by
   apply P.crossing.of_admissible

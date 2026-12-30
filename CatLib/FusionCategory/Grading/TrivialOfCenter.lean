@@ -5,13 +5,9 @@ Created: 2026-12-16 16:34:23 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Center.PivotalChargeUniqueness
-public import CatLib.TensorCategory.Semisimple.GradingCharacter
-public import Mathlib.GroupTheory.Abelianization.Defs
+public import CatLib.FusionCategory.Grading.CentralCharacters
 public import Mathlib.GroupTheory.Nilpotent
 public import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.GroupTheory.FiniteAbelian.Duality
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 
 /-! # Universal grading groups and trivial central invertibles
 
@@ -24,47 +20,49 @@ it must be trivial if solvable, for instance when its order divides a prime powe
 @[expose] public section
 noncomputable section
 namespace CatLib
-open CategoryTheory MonoidalCategory TensorIdentityAut
+open CategoryTheory MonoidalCategory
 set_option backward.isDefEq.respectTransparency false
 
 section
 variable (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* C] [FusionCategory k C]
   (inv : ∀ Z : Center C, IsTensorInvertible Z → Nonempty (Z ≅ 𝟙_ (Center C)))
 local notation "U" => semisimpleUniversalGradingGroup k C
+open FusionCenter
+
+/-- With a solvable universal group, uniqueness of invertible lifts
+already forces the entire universal grading to be trivial. -/
+theorem forgetUnits_injective_iff_trivial_grading [CharZero k] [Group.IsSolvable U] :
+    Function.Injective (forgetUnits C) ↔ Subsingleton U := by
+  rw [forgetUnits_injective_iff_perfect k C]
+  constructor
+  · intro h
+    by_contra! n
+    exact (Group.IsSolvable.commutator_lt_top_of_nontrivial U).ne h
+  · intro sub
+    exact top_unique fun g _ => by rw [sub.elim g 1]; exact Subgroup.one_mem _
+
 include inv
 
+omit [IsAlgClosed k] in
+theorem forgetUnits_injective_of_trivial_center :
+    Function.Injective (forgetUnits C) :=
+  fun _ _ _ => (IsTensorInvertible.subsingleton_iff.mpr inv).elim _ _
+
 /-- A character whose central lift is the unit must be trivial. -/
-theorem grading_character_eq_one_of_center (χ : U →* kˣ) : χ = 1 := by
-  let E := characterEquiv k (IsMultifusionCategory.semisimple (C := C) k)
-  let s := E.symm χ
-  obtain ⟨e⟩ := inv s.centralUnit s.isTensorInvertible_centralUnit
-  have h : E.symm χ = 1 :=
-    eq_of_centralUnit_iso (k := k) s 1 (e ≪≫ centralUnitOneIso.symm)
-  exact E.symm.injective (h.trans (map_one E.symm).symm)
+theorem grading_character_eq_one_of_center (χ : U →* kˣ) : χ = 1 :=
+  ((forgetUnits_injective_iff_characters k C).mp
+    (forgetUnits_injective_of_trivial_center k C inv)).elim _ _
 
 variable [CharZero k]
 
 /-- If the center has no nontrivial invertibles, the universal group is perfect. -/
-theorem grading_commutator_eq_top_of_center : commutator U = ⊤ := by
-  let : Finite (SimpleClass C) := FiniteAbelianCategory.finite_simples (k := k)
-  let : Finite U := Finite.of_surjective _
-    (semisimpleUniversalGrading_faithful k (IsMultifusionCategory.semisimple k))
-  let : Finite (Abelianization U) := inferInstanceAs (Finite (U ⧸ commutator U))
-  apply top_unique
-  intro g _
-  rw [← Abelianization.ker_of]
-  change Abelianization.of g = 1
-  by_contra hg
-  obtain ⟨χ,hχ⟩ := CommGroup.exists_apply_ne_one_of_hasEnoughRootsOfUnity _ k hg
-  apply hχ
-  exact DFunLike.congr_fun (grading_character_eq_one_of_center k C inv
-    (χ.comp Abelianization.of)) g
+theorem grading_commutator_eq_top_of_center : commutator U = ⊤ :=
+  (forgetUnits_injective_iff_perfect k C).mp (forgetUnits_injective_of_trivial_center k C inv)
 
 /-- A solvable universal group is trivial when the center has no nontrivial invertibles. -/
-theorem trivial_grading_of_solvable_of_center [Group.IsSolvable U] : Subsingleton U := by
-  by_contra! h
-  exact (Group.IsSolvable.commutator_lt_top_of_nontrivial U).ne
-    (grading_commutator_eq_top_of_center k C inv)
+theorem trivial_grading_of_solvable_of_center [Group.IsSolvable U] : Subsingleton U :=
+  (forgetUnits_injective_iff_trivial_grading k C).mp
+    (forgetUnits_injective_of_trivial_center k C inv)
 
 end
 

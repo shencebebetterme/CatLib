@@ -6,6 +6,7 @@ Created: 2026-12-12 16:01:03 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.CentralUnitExtension
+public import CatLib.FusionCategory.Center.UnitLiftExact
 public import CatLib.FusionCategory.Grading.SolvableSubquotients
 public import CatLib.FusionCategory.Dimension.DimensionOne
 public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
@@ -81,14 +82,8 @@ theorem CyclicallyNilpotentSubcategory.exists_central_invertible
     (nt : fusionGlobalFPDim (C := C) k ≠ 1) :
     ∃ Z : Center C, IsTensorInvertible Z ∧ ¬ Nonempty (Z ≅ 𝟙_ (Center C)) := by
   obtain ⟨s,ne⟩ := h.exists_automorphism k nt
-  refine ⟨s.centralUnit,⟨(s⁻¹).centralUnit,⟨?_⟩,⟨?_⟩⟩,?_⟩
-  · refine centralUnitMulIso _ _ ≪≫ ?_
-    rw [mul_inv_cancel]
-    exact centralUnitOneIso
-  · refine centralUnitMulIso _ _ ≪≫ ?_
-    rw [inv_mul_cancel]
-    exact centralUnitOneIso
-  · rintro ⟨e⟩
-    exact ne (eq_of_centralUnit_iso (k := k) s 1 (e ≪≫ centralUnitOneIso.symm))
+  refine ⟨s.centralUnit,s.isTensorInvertible_centralUnit,?_⟩
+  rintro ⟨e⟩
+  exact ne (eq_of_centralUnit_iso (k := k) s 1 (e ≪≫ centralUnitOneIso.symm))
 
 end CatLib

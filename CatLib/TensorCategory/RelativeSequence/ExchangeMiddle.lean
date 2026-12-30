@@ -67,7 +67,6 @@ theorem postcomposition_dual (en : IsExactModuleAction B N)
   let := RestrictAction.action (F) (H)
   intro T
   obtain ⟨lin,_⟩ := b.precomposition_transitive en nn tw nw
-  let : T.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.toModuleFunctor
   let := d.monoidal
   let := d.additive
   let := d.linear

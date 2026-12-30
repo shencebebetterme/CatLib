@@ -42,7 +42,6 @@ def Translates.compare [FiniteAbelianCategory k M] (hf : γ.IsFaithful)
     ModuleEquivalence (γ.Component 1) (K p) (K q) := by
   let (t : SimpleClass M) : Projective t.rep := projective_of_semisimple ss _
   let (t : SimpleClass M) := γ.neutralBlockLinear ss t
-  let : F.toFunctor.Linear k := ModuleFunctor.linearOfAction k F.toModuleFunctor
   have rex (t : SimpleClass M) (X : γ.Component 1) :
       rightExactLinear k (K t) (K t) (actionLeft (K t) X) := by
     let (m : K t) : Projective m := projective_of_semisimple (simpleSupport.semisimple _ ss) m

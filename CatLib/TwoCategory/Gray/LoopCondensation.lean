@@ -58,12 +58,7 @@ theorem IsFusion.exists_maximal_condensation (h : IsFusion k G) :
   obtain ⟨s⟩ := (IsCondensationComplete.separable_iff_splits (FiniteSemisimple.complete (k := k)).2 A).mp et.1.2
   obtain ⟨g, simple⟩ := s.simple_of_connected k et.2
   refine ⟨A, m, et, s, g, simple, bound, (LocalModules.anisotropic_iff_maximal k A et).mpr ?_⟩
-  intro D
-  refine Quotient.inductionOn D ?_
-  intro E le
-  by_contra bad
-  have lt := CondensableAlgebraClass.strictMono_fpDim (lt_of_le_not_ge le bad)
-  exact lt.not_ge (bound E.obj.X E.property)
+  exact CondensableAlgebraClass.isMax_of_largest_dimension et bound
 
 /-- Detect full-dimensional condensation from the arrow category of a splitting. -/
 theorem IsFusion.full_iff_unique_arrow (h : IsFusion k G) :

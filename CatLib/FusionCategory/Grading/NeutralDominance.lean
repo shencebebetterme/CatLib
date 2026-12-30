@@ -6,6 +6,7 @@ Created: 2026-12-12 04:33:08 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.NeutralRestriction
+public import CatLib.TensorCategory.Crossed.Support
 public import CatLib.FusionCategory.Center.RelativeAdjunction
 public import CatLib.CategoryTheory.Monoidal.RelativeCenterTransport
 public import CatLib.CategoryTheory.Abelian.Subquotients
@@ -31,20 +32,7 @@ local notation "B" => γ.Component 1
 local notation "P" => γ.component k C 1
 
 /-- The degree-one simple labels form a tensor subcategory. -/
-def neutralSimpleClasses : ClosedSimpleClasses k C where
-  mem i := γ.degree i = 1
-  unit := γ.degree_unit
-  dual i hi := by
-    let := simple_rightDual k i.rep
-    apply (γ.component_simple_rep 1 _).mp
-    exact (P).prop_of_iso (SimpleClass.repOfIso (i.repᘁ : C)).symm
-      (γ.neutral_rightDual ((γ.component_simple_rep _ _).mpr hi))
-  mul i j l hi hj nz := by
-    have h : (fusionPositiveBasis (C := C) k).coeff i j l ≠ 0 := by
-      change (fusionClassBasis k).repr ((fusionClassBasis k) i * (fusionClassBasis k) j) l ≠ 0
-      rw [fusionClassBasis_mul_coeff]
-      exact_mod_cast nz
-    simpa [hi,hj] using γ.mul_degree i j l h
+abbrev neutralSimpleClasses : ClosedSimpleClasses k C := γ.neutralClasses
 
 /-- The full induction of a neutral carrier still belongs to the centralizer. -/
 theorem neutral_induction {V : C} (v : (P) V) : γ.neutralCarriers (centralInductionObj k V) := by
@@ -58,7 +46,7 @@ theorem neutral_induction {V : C} (v : (P) V) : γ.neutralCarriers (centralInduc
 category is dominant, already by subobjects of absolute induction. -/
 theorem neutralRestriction_dominant : IsDominant γ.neutralRestriction := by
   intro Z
-  let S := γ.neutralSimpleClasses
+  let S := γ.neutralClasses
   let R : RelativeCenter S.property.ι := (RelativeCenter.push S.property.ι).obj Z
   let I := centralInductionObj k Z.1.obj
   let N : γ.neutralCarriers.FullSubcategory := ⟨I, γ.neutral_induction Z.1.property⟩
@@ -82,4 +70,3 @@ theorem neutralRestriction_dominant : IsDominant γ.neutralRestriction := by
   exact ⟨N,Z,h,𝟙 _,inferInstance,inferInstance⟩
 
 end CatLib.FusionGrading
-

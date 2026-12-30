@@ -6,6 +6,7 @@ Created: 2026-12-30 09:45:12 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.AdjointConstituents
+public import CatLib.FusionCategory.Grading.EtaleNeutralSupport
 public import CatLib.FusionCategory.Grading.TambaraYamagamiLines
 public import CatLib.FusionCategory.Grading.TambaraYamagamiModularization
 public import CatLib.FusionCategory.Pointed.LocalInduction
@@ -80,24 +81,15 @@ omit [IsCommMonObj A] in
 /-- Even and odd parts have equal FP dimension when both are present. -/
 theorem fpDim_of_odd_support (odd : ¬ pointedSubcategory A) :
     fusionFPDim k A = 2 * Nat.card ha.invertibleSupport := by
-  let := ha.1.1
   let := SimpleClass.fintype k C
-  let := RightModules.rigid k A ha.1.2
-  let := RightModules.fusion k A ha
-  let := finiteUnits k C
-  obtain ⟨pt,surj⟩ := h.pointed_modules_of_odd_support ha odd
-  let := Finite.of_surjective _ surj
-  have c : Nat.card (U) = Nat.card (V) * Nat.card ha.invertibleSupport := by
-    rw [ha.invertibleSupport.card_eq_card_quotient_mul_card_subgroup,
-      Nat.card_congr (ha.rightUnitsEquiv surj).toEquiv]
-  have e := RightModules.globalFPDim k A ha
-  rw [← (pointed_iff_card_units k).mp pt,h.global_eq_twice_pointed k,
-    ClosedSimpleClasses.fpDim_invertibles,c,Nat.cast_mul] at e
-  have p : 0 < fusionFPDim k A := fusionFPDim_pos_of_nonzero k A ha.not_isZero
-  apply mul_left_cancel₀ (show (Nat.card (V) : ℝ) ≠ 0 from
-    Nat.cast_ne_zero.mpr Nat.card_pos.ne')
-  rw [(eq_div_iff p.ne').mp e]
-  ring
+  obtain ⟨γ,_,e⟩ := h.parity_grading k
+  have card : Nat.card (Multiplicative (ZMod 2)) = 2 := by
+    rw [Nat.card_eq_fintype_card]
+    rfl
+  have p : (Nat.card (Multiplicative (ZMod 2))).Prime := by
+    rw [card]
+    exact Nat.prime_two
+  simpa only [card,Nat.cast_ofNat] using ha.fpDim_of_prime_neutral_invertibles γ e p odd
 
 omit [IsCommMonObj A] in
 theorem odd_support_iff :

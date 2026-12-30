@@ -6,6 +6,7 @@ Created: 2026-12-23 10:04:45 +08:00
 module
 
 public import CatLib.TensorCategory.Factorization.LineOrbit
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.TensorCategory.RelativeSequence.Ordinary.Factorization
 public import CatLib.TensorCategory.RelativeSequence.MoritaDual
 public import CatLib.TensorCategory.Module.ExactPairTensor
@@ -79,8 +80,6 @@ theorem regular_restriction (i : A ⥤ B) [i.Monoidal] [i.Additive] [IsTensorFun
   let G := b.equiv.functor ⋙ dualTensorFunctor k i W ⋙ d.equiv.inverse
   let : (mopMopEquivalence A).functor.Linear k := { map_smul _ _ := rfl }
   let := Functor.additive_of_preserves_binary_products (mopMopEquivalence A).functor
-  let : (unmopFunctor E).IsEquivalence := inferInstanceAs (unmopEquiv E).functor.IsEquivalence
-  let : (mopFunctor Aᴹᵒᵖ).IsEquivalence := inferInstanceAs (mopEquiv Aᴹᵒᵖ).functor.IsEquivalence
   let F := reversedFunctor G ⋙ (mopMopEquivalence A).functor
   let : F.Additive := by unfold F reversedFunctor G; infer_instance
   let : F.Linear k := by unfold F reversedFunctor G; infer_instance

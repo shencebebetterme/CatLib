@@ -67,7 +67,6 @@ theorem equivalent_of_realizes {R S : SemisimpleModuleModel.{u+1} k B}
   let r := e.reverseEquivalence.inverse
   let := RestrictAction.action r R.carrier
   let := RestrictAction.action r S.carrier
-  let : E.toFunctor.Linear k := ModuleFunctor.linearOfAction k E.toModuleFunctor
   let F : RightExactModuleFunctor C N.carrier P.carrier k :=
     ⟨E.toModuleFunctor,ModuleFunctor.equiv_rightExactLinear k E⟩
   let : F.obj.toFunctor.IsEquivalence := E.isEquivalence

@@ -42,7 +42,7 @@ theorem label_injective : Function.Injective (label χ τ) := by
     rcases v with ⟨x,y⟩|⟨⟨x,y⟩,xy⟩|⟨r,y⟩ <;>
     simp [support_single,support_pair,support_defect] at mem odd
   · subst x
-    have t := MonomialCrossing.fixed_scalar e (a := grp a) (b := duality) (c := duality)
+    have t := MonomialCrossing.fixed_scalar e (u := ()) (a := grp a) (b := duality) (c := duality)
       ⟨_,rfl,rfl⟩ (by simp) rfl rfl
     have hb : b = y := signed_injective (inv_ne_zero (χ a a).ne_zero) t
     rw [hb]
@@ -59,10 +59,10 @@ theorem label_injective : Function.Injective (label χ τ) := by
     · exact (ab.ne h.symm).elim
   · have qr : q = r := by
       refine Subtype.ext (funext fun a => Units.ext ?_)
-      exact MonomialCrossing.fixed_scalar e (a := duality) (b := grp a) (c := duality)
+      exact MonomialCrossing.fixed_scalar e (u := ()) (a := duality) (b := grp a) (c := duality)
         rfl (by simp) rfl rfl
     subst r
-    have t := MonomialCrossing.fixed_scalar e (a := duality) (b := duality) (c := grp 0)
+    have t := MonomialCrossing.fixed_scalar e (u := ()) (a := duality) (b := duality) (c := grp 0)
       rfl (by simp) rfl rfl
     change signed (square χ τ q) b / (q.val (-0) : ℂ) =
       signed (square χ τ q) y / (q.val (-0) : ℂ) at t

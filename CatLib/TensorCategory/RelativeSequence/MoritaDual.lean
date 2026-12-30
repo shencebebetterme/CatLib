@@ -97,7 +97,6 @@ def common_witness (h : Sends (M := M) (L := L) e)
   let T := Classical.choice h
   let := RightExactModuleFunctor.abelian k A R M
   let := precompositionLinearModuleCategory k ex em
-  let : T.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.toModuleFunctor
   let t'' := t'.transport T
   let G := moritaHomEquivalence k R ex em em (faithful_of_nonzero (C := A) k nr)
   let : G.functor.Monoidal := moritaHom_monoidal k R em

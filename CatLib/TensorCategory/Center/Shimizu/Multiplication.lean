@@ -4,6 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 public import CatLib.CategoryTheory.Monoidal.Duality.MapPairing
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.CategoryTheory.Abelian.ProjectiveDecomposition
 /-
 The multiplication functor on the Deligne square of a finite tensor category.
@@ -101,10 +102,9 @@ theorem exists_multiplication [IsAlgClosed k] (hrig : Nonempty (RigidCategory C)
   let C₀ : FinTensorCat.{v, v, v + 1} k :=
     { carrier := C, isFiniteAbelian := inferInstance, tensor_bilinear := hbil, rigid := hrig }
   obtain ⟨E, ⟨Q⟩⟩ := FinTensorCat.exists_product C₀ C₀.mop
-  have : (mopFunctor C).IsEquivalence := (mopEquiv C).isEquivalence_functor
   have hQ := @IsDeligneTensorProduct.precomp_of_isEquivalence k _ C _ _ _ C _ _ _
     C₀.carrier _ _ _ C₀.mop.carrier _ _ _ E.carrier _ _ _ _ Q.isDeligneTensorProduct (𝟭 C) _
-    ⟨inferInstance, inferInstance, inferInstance⟩ (mopFunctor C) this
+    ⟨inferInstance, inferInstance, inferInstance⟩ (mopFunctor C) (inferInstanceAs (mopFunctor C).IsEquivalence)
     (isRightExactLinear_mopFunctor C)
   obtain ⟨e, he, ⟨φ⟩⟩ := hT.exists_equivalence hQ
   -- the action of `E` on the unit object

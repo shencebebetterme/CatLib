@@ -41,21 +41,26 @@ theorem lineCoord_smul (a : I) (u : Fiber (L a) a) : lineCoord a u • lineOne a
 def atDegree {X : GradedVec k I} {a : I} (u : Fiber X a →ₗ[k] k)
     (i : I) : Fiber X i →ₗ[k] k := if h : i = a then h.symm ▸ u else 0
 
-/-- Evaluate `f ⊗ g` on the summand of `X ⊗ Y` indexed by `(a,b;c)`, and
-return zero on the other summands. -/
+section Contract
+variable {M : Type} [Fintype M] [DecidableEq M] (N : Rules I M)
+
+/-- Evaluate `f ⊗ g` on the summand of `X ⊗ Y` indexed by `(a,b;c)`, for every
+multiplicity index, and return zero on the other summands. -/
 def contract {X Y : GradedVec k I} (a b c : I) (f : Fiber X a →ₗ[k] k)
     (g : Fiber Y b →ₗ[k] k) : Fiber (N.tensor X Y) c →ₗ[k] k :=
   N.desc X Y c fun i j _ => (atDegree f i).smulRight (atDegree g j)
 
-theorem contract_pure {X Y : GradedVec k I} {a b c : I} (h : N.allows a b c ())
+theorem contract_pure {X Y : GradedVec k I} {a b c : I} {u : M} (h : N.allows a b c u)
     (f : Fiber X a →ₗ[k] k) (g : Fiber Y b →ₗ[k] k) (x : Fiber X a) (y : Fiber Y b) :
-    N.contract a b c f g (N.pure X Y a b c () x y) = f x * g y := by
+    N.contract a b c f g (N.pure X Y a b c u x y) = f x * g y := by
   simp [contract, atDegree, h]
 
-theorem contract_off {X Y : GradedVec k I} {a b b' c : I} (h : b' ≠ b)
+theorem contract_off {X Y : GradedVec k I} {a b b' c : I} {u : M} (h : b' ≠ b)
     (f : Fiber X a →ₗ[k] k) (g : Fiber Y b →ₗ[k] k) (x : Fiber X a) (y : Fiber Y b') :
-    N.contract a b c f g (N.pure X Y a b' c () x y) = 0 := by
-  by_cases hv : N.allows a b' c () <;> simp [contract, atDegree, h, hv]
+    N.contract a b c f g (N.pure X Y a b' c u x y) = 0 := by
+  by_cases hv : N.allows a b' c u <;> simp [contract, atDegree, h, hv]
+
+end Contract
 
 /-- The right path through `y` applied to the three canonical generators. -/
 def rightVector (a b c d y : I) : Fiber (N.tensor (L a) (N.tensor (L b) (L c))) d :=

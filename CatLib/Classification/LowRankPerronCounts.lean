@@ -29,15 +29,13 @@ universe u v
 
 namespace RankFour
 
-theorem perron_count : FusionModel.pseudoUnitaryRankCount.{u,v} 4 =
-    31 + perronCount .evenPart2D2 := by
+theorem perron_count : FusionModel.pseudoUnitaryRankCount.{u,v} 4 = 32 := by
   rw [FusionModel.pseudoUnitaryRankCount,
     Entry.pseudoUnitaryCount_eq_sum entry entries_separated rank_iff_supported]
   change (∑ m, perronCount m) = _
   conv_lhs => simp only [perronCount_eq]
   rw [← tableOneIndex.sum_comp]
   norm_num [Fin.sum_univ_succ,tableOneIndex,tensorCounts,ModelDimension.principalDegree]
-  ring
 
 end RankFour
 
@@ -71,32 +69,23 @@ theorem perron_counts_by_rank : FusionModel.pseudoUnitaryCount.{u,v} family =
       Entry.pseudoUnitaryCount_eq_sum RankFive.entry RankFive.entries_separated
         RankFive.rank_iff_supported]
 
-/-- Pseudo-unitary classes in the 39 rows, including the 2D2 fiber. -/
-theorem perron_total : FusionModel.pseudoUnitaryCount.{u,v} family =
-    78 + RankFour.perronCount .evenPart2D2 := by
+/-- Pseudo-unitary classes of ranks two through five. -/
+theorem perron_total : FusionModel.pseudoUnitaryCount.{u,v} family = 79 := by
   rw [perron_counts_by_rank,RankTwo.perron_count,RankThree.perron_count,
     RankFour.perron_count,RankFive.perron_count]
-  ring
 
-/-- Accounting for each Galois orbit compares the pseudo-unitary and
-unrestricted counts independently of the size of the 2D2 fiber. -/
+/-- Comparison of the pseudo-unitary and unrestricted tensor counts. -/
 theorem perron_count :
     2 * FusionModel.pseudoUnitaryCount.{u,v} family =
       41 + (FusionModel.counts.{u,v} family).1 := by
   rw [perron_total,counts]
-  ring
-
-theorem perron_count_lower : 79 ≤ FusionModel.pseudoUnitaryCount.{u,v} family := by
-  have t := tensor_count_lower.{u,v}
-  have e := perron_count.{u,v}
-  omega
+  rfl
 
 theorem perron_count_through_five :
-    FusionModel.pseudoUnitaryCount.{u,v} (fun P => Nat.card (SimpleClass P.carrier) ≤ 5) =
-      1 + FusionModel.pseudoUnitaryCount.{u,v} family := by
+    FusionModel.pseudoUnitaryCount.{u,v} (fun P => Nat.card (SimpleClass P.carrier) ≤ 5) = 80 := by
   rw [Entry.pseudoUnitaryCount_eq_sum allEntries allEntries_separated through_five_supported,
     sum_allEntries (fun a => Realization.pseudoUnitaryCount a.laws),RankOne.perronCount_unit,
-    Entry.pseudoUnitaryCount_eq_sum entry separated rank_iff_supported]
+    ← Entry.pseudoUnitaryCount_eq_sum entry separated (rank_iff_supported.{u,v}),perron_total]
 
 end LowRankRules
 end CatLib

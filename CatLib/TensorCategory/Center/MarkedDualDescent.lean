@@ -88,7 +88,6 @@ theorem descend (Q : Center (D) ⥤ Center X) [Q.Monoidal]
     apply ModuleFunctor.Hom.ext
     ext m
     exact (h _).eq_of_src _ _
-  let : T.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.toModuleFunctor
   let U := (T.dualEquivalence k).functor
   let := moritaHom_isEquivalence k M ex exN exN hf
   let K := reversedFunctor (moritaHom k M exN exN)

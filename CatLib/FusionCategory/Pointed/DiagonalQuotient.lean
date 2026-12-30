@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Pointed.Quotient
 public import CatLib.FusionCategory.Dimension.MultifusionBlock
-public import CatLib.CategoryTheory.Semisimple.SimpleSubobjects
+public import CatLib.CategoryTheory.Semisimple.DominantConstituents
 
 /-! # Diagonal blocks in quotients of pointed fusion categories
 
@@ -24,36 +24,6 @@ open CategoryTheory MonoidalCategory Limits
 open scoped Classical CatLib.SerreSubcategory
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
-section Semisimple
-variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
-
-/-- Dominance and semisimplicity place each simple in the image of a
-single simple summand of a source object. -/
-theorem IsDominant.exists_simple_retract_of_semisimple
-    (src : ∀ X : C, IsFiniteSemisimple X) (tgt : ∀ X : D, IsFiniteSemisimple X)
-    (F : C ⥤ D) [F.Additive] (dom : IsDominant F)
-    (Y : D) [Simple Y] : ∃ i : SimpleClass C, Nonempty (Retract Y (F.obj i.rep)) := by
-  obtain ⟨X,W,f,g,hf,hg⟩ := dom Y
-  let := (tgt W).isSplitEpi g
-  let m := section_ g ≫ f
-  have nm : m ≠ 0 := by
-    intro zero
-    have z : section_ g = 0 := (cancel_mono f).mp (by simpa using zero)
-    exact id_nonzero Y (by simpa [z] using (IsSplitEpi.id g).symm)
-  obtain ⟨n,v,⟨e⟩⟩ := (src X).exists_rep_decomposition
-  let q := F.mapIso e ≪≫ F.mapBiproduct (fun j => (v j).rep)
-  have existsComponent : ∃ j, m ≫ q.hom ≫ biproduct.π _ j ≠ 0 := by
-    by_contra! h
-    apply nm
-    apply (cancel_mono q.hom).mp
-    apply biproduct.hom_ext
-    intro j
-    simpa using h j
-  obtain ⟨j,nz⟩ := existsComponent
-  obtain ⟨r,hr⟩ := (tgt _).simple_map_retract nz
-  exact ⟨v j, ⟨⟨_,r,hr⟩⟩⟩
-
-end Semisimple
 
 variable (k : Type*) [Field k] {C D : Type*} [Category* C] [Category* D]
     [FusionCategory k C] [MultifusionCategory k D]

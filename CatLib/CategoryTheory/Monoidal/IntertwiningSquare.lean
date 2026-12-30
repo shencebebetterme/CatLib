@@ -61,6 +61,12 @@ theorem whiskerR (h : Intertwines s t f g) (v : D ⊗ X ≅ X ⊗ W) :
     _ = 𝟙 _ ⊗≫ A ◁ v.hom ⊗≫ (f ▷ X ≫ t.hom) ▷ W ⊗≫ 𝟙 _ := by rw [← whisker_exchange]; monoidal
     _ = _ := by rw [h]; monoidal
 
+theorem tensor {w : E ⊗ X ≅ X ⊗ R} {p : D ⟶ E} {q : W ⟶ R}
+    (h : Intertwines s t f g) (k : Intertwines v w p q) :
+    Intertwines (stack s v) (stack t w) (f ⊗ₘ p) (g ⊗ₘ q) := by
+  rw [tensorHom_def,tensorHom_def g q]
+  exact (h.whiskerR v).comp (k.whiskerL t)
+
 theorem associator (s : A ⊗ X ≅ X ⊗ U) (t : B ⊗ X ≅ X ⊗ V) (v : D ⊗ X ≅ X ⊗ W) :
     Intertwines (stack (stack s t) v) (stack s (stack t v)) (α_ A B D).hom (α_ U V W).hom := by
   dsimp only [Intertwines,stack,FactorTrees.insert,Iso.trans_hom,Iso.symm_hom,whiskerLeftIso_hom,

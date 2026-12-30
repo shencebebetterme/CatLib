@@ -78,7 +78,7 @@ theorem twist_eighth_of_fourth (hr : PositiveRibbon r) (i : SimpleClass C)
     apply Units.ext
     rw [Units.val_pow_eq_pow_val, Units.val_one]
     exact four
-  let S := split_of_isAlgClosed C ℂ
+  let S := hasScalarEnd_unit ℂ (C := C)
   let m : (Skeleton C)ˣ →* ℂˣ := MonoidHom.mk' (fun v => monodromy S v u)
     (fun v w => monodromy_mul S v w u)
   have e := congrArg m h

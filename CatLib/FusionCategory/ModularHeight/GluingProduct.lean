@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Center.IdentityAutTransport
 public import CatLib.FusionCategory.Finiteness.Transformations
 public import CatLib.FusionCategory.Pointed.Rank
 public import CatLib.CategoryTheory.Monoidal.InvertibleEquivalence
+public import CatLib.CategoryTheory.Monoidal.SkeletonUnits
 
 /-! # Monodromy in a product with trivial first group of invertibles -/
 
@@ -29,15 +30,9 @@ def rightUnits : (Skeleton M.C)ˣ →* (Skeleton D.C)ˣ :=
   Units.map (Skeleton.monoidHom p.G)
 
 theorem rightUnits_injective : Function.Injective p.rightUnits := by
-  intro a b e
   let := p.gg.full
   let := p.gg.faithful
-  have h : toSkeleton (p.G.obj ((fromSkeleton M.C).obj a.val)) =
-      toSkeleton (p.G.obj ((fromSkeleton M.C).obj b.val)) := congrArg Units.val e
-  obtain ⟨i⟩ := toSkeleton_eq_toSkeleton_iff.mp h
-  have v := toSkeleton_eq_toSkeleton_iff.mpr ⟨p.G.preimageIso i⟩
-  rw [toSkeleton_fromSkeleton_obj, toSkeleton_fromSkeleton_obj] at v
-  exact Units.ext v
+  exact IsTensorInvertible.map_injective p.G
 
 include hx in
 /-- If the first factor has no nonidentity invertible class, all invertibles

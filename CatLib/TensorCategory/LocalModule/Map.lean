@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Condensation.ModuleTensorator
 public import CatLib.TensorCategory.Module.RightModuleTransport
 /-
 The braided functor on local modules induced by a braided functor.
@@ -61,19 +62,21 @@ universe w
 
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C] [BraidedCategory C]
   {D : Type u₂} [Category.{v₂} D] [MonoidalCategory D] [BraidedCategory D]
-  (F : C ⥤ D) [F.Braided] (A : C) [MonObj A]
+  (F : C ⥤ D) [F.LaxBraided] (A : C) [MonObj A]
 
 instance map_faithful [F.Faithful] : (map F A).Faithful where
   map_injective h := hom_ext (F.map_injective (congrArg (fun f => f.hom.f) h))
 
-instance map_full [F.Full] [F.Faithful] : (map F A).Full where
+theorem map_full_of_moduleMap (ff : (RightModules.mapAlgebra F A).FullyFaithful) :
+    (map F A).Full where
   map_surjective {M N} g := by
-    let ff := RightModules.mapAlgebraFullyFaithful F A (FullyFaithful.ofFullyFaithful F)
     exact ⟨(IsLocalModule A).homMk (ff.preimage g.hom),
       (IsLocalModule _).hom_ext (ff.map_preimage g.hom)⟩
 
-/-- A faithful braided tensor functor also detects locality of an action. -/
+/-- For a faithful lax braided functor, an epimorphic tensorator suffices
+for detection of locality on a given action. -/
 theorem isLocalModule_of_map [F.Faithful] (M : RightModules A)
+    [Epi (LaxMonoidal.μ F M.A A)]
     (h : IsLocalModule (F.obj A) ((RightModules.mapAlgebra F A).obj M)) :
     IsLocalModule A M := by
   change ((β_ M.A A).hom ≫ (β_ A M.A).hom) ≫ M.a = M.a
@@ -83,9 +86,9 @@ theorem isLocalModule_of_map [F.Faithful] (M : RightModules A)
     ← Category.assoc]
   exact h
 
-instance map_essSurj [F.Full] [F.Faithful] [F.EssSurj] : (map F A).EssSurj where
+theorem map_essSurj_of_moduleMap [F.Faithful] [∀ X, Epi (LaxMonoidal.μ F X A)]
+    [(RightModules.mapAlgebra F A).IsEquivalence] : (map F A).EssSurj where
   mem_essImage N := by
-    let : F.IsEquivalence := {}
     let G := RightModules.mapAlgebra F A
     let M := G.objPreimage N.obj
     let e : G.obj M ≅ N.obj := G.objObjPreimageIso N.obj
@@ -94,7 +97,12 @@ instance map_essSurj [F.Full] [F.Faithful] [F.EssSurj] : (map F A).EssSurj where
       isLocalModule_of_map F A M (isLocalModule_of_mono e.hom N.property)
     exact ⟨⟨M, h⟩, ⟨(IsLocalModule (F.obj A)).isoMk e⟩⟩
 
-instance map_isEquivalence [F.IsEquivalence] : (map F A).IsEquivalence where
+/-- An equivalence on all modules restricts to local modules if the
+faithful lax braided functor has epimorphic tensorators against the algebra. -/
+theorem map_isEquivalence_of_moduleMap [F.Faithful] [∀ X, Epi (LaxMonoidal.μ F X A)]
+    [(RightModules.mapAlgebra F A).IsEquivalence] : (map F A).IsEquivalence where
+  full := map_full_of_moduleMap F A (FullyFaithful.ofFullyFaithful _)
+  essSurj := map_essSurj_of_moduleMap F A
 
 section Linear
 
@@ -111,11 +119,27 @@ end Linear
 
 end Equivalence
 
+section Strong
+variable (F : C ⥤ D) [F.Braided] (A : C) [MonObj A]
+
+instance map_full [F.Full] [F.Faithful] : (map F A).Full :=
+  map_full_of_moduleMap F A
+    (RightModules.mapAlgebraFullyFaithful F A (Functor.FullyFaithful.ofFullyFaithful F))
+
+instance map_essSurj [F.Full] [F.Faithful] [F.EssSurj] : (map F A).EssSurj := by
+  let : F.IsEquivalence := {}
+  exact map_essSurj_of_moduleMap F A
+
+instance map_isEquivalence [F.IsEquivalence] : (map F A).IsEquivalence where
+
+end Strong
+
 variable {A : C} [MonObj A]
 variable [HasCoequalizers C]
 variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
 variable [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
-variable (F : C ⥤ D) [F.Braided] [IsCommMonObj A]
+section Lax
+variable (F : C ⥤ D) [F.LaxBraided] [IsCommMonObj A]
 
 /-- The underlying object of the image of a local module is lax monoidal. -/
 noncomputable instance mapForgetLaxMonoidal :
@@ -132,6 +156,61 @@ theorem compOne_map : compOne (map F A) = MonObj.one (X := F.obj A) := by
   change Functor.LaxMonoidal.ε F ≫ F.map (Functor.LaxMonoidal.ε (forget A)) = _
   rw [forget_ε]
   rfl
+
+/-- The comparison on carriers is balanced for a lax braided functor. -/
+theorem map_balanced (M N : LocalModules A) :
+    ((map F A).obj M).obj.a ▷ ((map F A).obj N).obj.A ≫ compTensor (map F A) M N =
+      (α_ _ _ _).hom ≫ ((map F A).obj M).obj.A ◁ ((β_ (F.obj A) ((map F A).obj N).obj.A).hom ≫
+        ((map F A).obj N).obj.a) ≫ compTensor (map F A) M N := by
+  rw [compTensor_map]
+  exact RightModules.laxImage_balanced F (CommMon.mk A) M.obj N.obj
+
+variable [HasCoequalizers D]
+variable [∀ X : D, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
+variable [∀ X : D, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
+
+/-- It suffices to test invertibility of the comparison on pairs of local modules. -/
+theorem isLaxLift_map_of_tensorator
+    (e : ∀ M N : LocalModules A,
+      IsIso (RightModules.laxImageTensorator F (CommMon.mk A) M.obj N.obj).f) :
+    IsLaxLift (map F A) := by
+  refine .mk (map_balanced F) (fun M N => ?_) (fun M N => ?_) ?_
+  · rw [compTensor_map]
+    change (Functor.LaxMonoidal.μ F M.obj.A N.obj.A ≫ F.map (LocalModules.tensorπ M N)) ▷ F.obj A ≫
+        Functor.LaxMonoidal.μ F (M ⊗ N).obj.A A ≫ F.map (M ⊗ N).obj.a =
+      (α_ (F.obj M.obj.A) (F.obj N.obj.A) (F.obj A)).hom ≫ F.obj M.obj.A ◁ (Functor.LaxMonoidal.μ F N.obj.A A ≫
+        F.map N.obj.a) ≫ Functor.LaxMonoidal.μ F M.obj.A N.obj.A ≫ F.map (LocalModules.tensorπ M N)
+    rw [comp_whiskerRight, Category.assoc, Functor.LaxMonoidal.μ_natural_left_assoc, ← F.map_comp,
+      LocalModules.tensorπ_act, F.map_comp, Functor.LaxMonoidal.associativity_assoc,
+      MonoidalCategory.whiskerLeft_comp, Category.assoc,
+      Functor.LaxMonoidal.μ_natural_right_assoc, ← F.map_comp]
+  · have eq : tensorDesc (compTensor (map F A) M N) (map_balanced F M N) =
+        (RightModules.laxImageTensorator F (CommMon.mk A) M.obj N.obj).f := by
+      apply (cancel_epi (tensorπ ((map F A).obj M) ((map F A).obj N))).mp
+      rw [tensorπ_desc, compTensor_map]
+      exact (RightModules.quotient_laxImageTensorator F (CommMon.mk A) M.obj N.obj).symm
+    rw [eq]
+    exact e M N
+  · rw [unitHom, compOne_map]
+    change IsIso ((λ_ (F.obj A)).inv ≫ MonObj.one ▷ F.obj A ≫ MonObj.mul)
+    rw [MonObj.one_mul, Iso.inv_hom_id]
+    infer_instance
+
+/-- The lift of a lax braided functor to local modules respects the braiding. -/
+@[instance_reducible] noncomputable def mapBraidedOfLaxLift (lift : IsLaxLift (map F A)) :
+    (map F A).Braided :=
+  lift.braided fun M N => by
+    rw [compTensor_map, compTensor_map]
+    change (Functor.LaxMonoidal.μ F M.obj.A N.obj.A ≫ F.map (LocalModules.tensorπ M N)) ≫
+        F.map (β_ M N).hom.hom.f = (β_ (F.obj M.obj.A) (F.obj N.obj.A)).hom ≫
+        Functor.LaxMonoidal.μ F N.obj.A M.obj.A ≫ F.map (LocalModules.tensorπ N M)
+    have h : LocalModules.tensorπ M N ≫ (β_ M N).hom.hom.f = (β_ M.obj.A N.obj.A).hom ≫ LocalModules.tensorπ N M :=
+      LocalModules.tensorπ_braiding M N
+    rw [Category.assoc, ← F.map_comp, h, F.map_comp, Functor.LaxBraided.braided_assoc]
+
+end Lax
+
+variable (F : C ⥤ D) [F.Braided] [IsCommMonObj A]
 
 omit [HasCoequalizers C]
   [∀ X : C, PreservesColimitsOfSize.{0, 0} (tensorLeft X)]
@@ -159,47 +238,25 @@ variable [∀ X : D, PreservesColimitsOfSize.{0, 0} (tensorRight X)]
 
 /-- For a separable algebra `A` the functor preserves the tensor products over `A`. -/
 theorem isLaxLift_map (hA : IsSeparableAlgebraObject A) : IsLaxLift (map F A) := by
-  refine .mk (fun M N => ?_) (fun M N => ?_) (fun M N => ?_) ?_
-  · rw [compTensor_map]
-    change (Functor.LaxMonoidal.μ F M.obj.A A ≫ F.map M.obj.a) ▷ F.obj N.obj.A ≫
-        Functor.LaxMonoidal.μ F M.obj.A N.obj.A ≫ F.map (LocalModules.tensorπ M N) =
-      (α_ (F.obj M.obj.A) (F.obj A) (F.obj N.obj.A)).hom ≫ F.obj M.obj.A ◁ ((β_ (F.obj A) (F.obj N.obj.A)).hom ≫
-        Functor.LaxMonoidal.μ F N.obj.A A ≫ F.map N.obj.a) ≫
-        Functor.LaxMonoidal.μ F M.obj.A N.obj.A ≫ F.map (LocalModules.tensorπ M N)
-    rw [← Functor.LaxBraided.braided_assoc, ← F.map_comp, MonoidalCategory.whiskerLeft_comp,
-      Category.assoc, Functor.LaxMonoidal.μ_natural_right_assoc, ← F.map_comp, comp_whiskerRight,
-      Category.assoc, Functor.LaxMonoidal.μ_natural_left_assoc, ← F.map_comp,
-      LocalModules.tensorπ_condition, F.map_comp, Functor.LaxMonoidal.associativity_assoc]
-  · rw [compTensor_map]
-    change (Functor.LaxMonoidal.μ F M.obj.A N.obj.A ≫ F.map (LocalModules.tensorπ M N)) ▷ F.obj A ≫
-        Functor.LaxMonoidal.μ F (M ⊗ N).obj.A A ≫ F.map (M ⊗ N).obj.a =
-      (α_ (F.obj M.obj.A) (F.obj N.obj.A) (F.obj A)).hom ≫ F.obj M.obj.A ◁ (Functor.LaxMonoidal.μ F N.obj.A A ≫
-        F.map N.obj.a) ≫ Functor.LaxMonoidal.μ F M.obj.A N.obj.A ≫ F.map (LocalModules.tensorπ M N)
-    rw [comp_whiskerRight, Category.assoc, Functor.LaxMonoidal.μ_natural_left_assoc, ← F.map_comp,
-      LocalModules.tensorπ_act, F.map_comp, Functor.LaxMonoidal.associativity_assoc,
-      MonoidalCategory.whiskerLeft_comp, Category.assoc,
-      Functor.LaxMonoidal.μ_natural_right_assoc, ← F.map_comp]
-  · have : IsIdempotentComplete C := by
-      rw [← Idempotents.isIdempotentComplete_iff_opposite,
-        Idempotents.isIdempotentComplete_iff_hasEqualizer_of_id_and_idempotent]
-      infer_instance
-    have := hasSplitCoequalizer_tensor hA M N
-    have hc : IsColimit (Cofork.ofπ (F.map (LocalModules.tensorπ M N)) _) :=
-      isColimitOfHasCoequalizerOfPreservesColimit F (M.obj.a ▷ N.obj.A)
-        ((α_ M.obj.A A N.obj.A).hom ≫ M.obj.A ◁ ((β_ A N.obj.A).hom ≫ N.obj.a))
-    have : Epi (F.map (LocalModules.tensorπ M N)) := epi_of_isColimit_cofork hc
-    obtain ⟨g, hg⟩ := Cofork.IsColimit.desc' hc _
-      (map_act_δ F M N _ (LocalModules.tensorπ_condition ((map F A).obj M) ((map F A).obj N)))
-    have : Epi (compTensor (map F A) M N) := by rw [compTensor_map]; infer_instance
-    refine isIso_of_epi (tensorπ ((map F A).obj M) ((map F A).obj N)) (compTensor (map F A) M N)
-      (g := g) ?_ ?_
-    · rw [tensorπ_desc]
-    · rw [compTensor_map, Category.assoc]
-      exact (congrArg (_ ≫ ·) hg).trans (Functor.Monoidal.μ_δ_assoc F _ _ _)
-  · rw [unitHom, compOne_map]
-    change IsIso ((λ_ (F.obj A)).inv ≫ MonObj.one ▷ F.obj A ≫ MonObj.mul)
-    rw [MonObj.one_mul, Iso.inv_hom_id]
+  refine isLaxLift_map_of_tensorator F fun M N => ?_
+  have : IsIdempotentComplete C := by
+    rw [← Idempotents.isIdempotentComplete_iff_opposite,
+      Idempotents.isIdempotentComplete_iff_hasEqualizer_of_id_and_idempotent]
     infer_instance
+  have := hasSplitCoequalizer_tensor hA M N
+  have hc : IsColimit (Cofork.ofπ (F.map (LocalModules.tensorπ M N)) _) :=
+    isColimitOfHasCoequalizerOfPreservesColimit F (M.obj.a ▷ N.obj.A)
+      ((α_ M.obj.A A N.obj.A).hom ≫ M.obj.A ◁ ((β_ A N.obj.A).hom ≫ N.obj.a))
+  have : Epi (F.map (LocalModules.tensorπ M N)) := epi_of_isColimit_cofork hc
+  obtain ⟨g, hg⟩ := Cofork.IsColimit.desc' hc _
+    (map_act_δ F M N _ (LocalModules.tensorπ_condition ((map F A).obj M) ((map F A).obj N)))
+  have : Epi (compTensor (map F A) M N) := by rw [compTensor_map]; infer_instance
+  refine isIso_of_epi (tensorπ ((map F A).obj M) ((map F A).obj N)) (compTensor (map F A) M N)
+    (g := g) ?_ ?_
+  · rw [compTensor_map]
+    exact RightModules.quotient_laxImageTensorator F (CommMon.mk A) M.obj N.obj
+  · rw [compTensor_map, Category.assoc]
+    exact (congrArg (_ ≫ ·) hg).trans (Functor.Monoidal.μ_δ_assoc F _ _ _)
 
 /-- The *braided structure* on the functor `M ↦ F M` from local modules over a separable commutative
 algebra `A` to local modules over `F A`: the isomorphism `F M ⊗_{F A} F N ≅ F (M ⊗_A N)` is induced by
@@ -208,13 +265,6 @@ the comparison `F M ⊗ F N ≅ F (M ⊗ N)`.
 For fusion categories the requisite coequalizers and preservation hold automatically. -/
 @[instance_reducible]
 noncomputable def mapBraided (hA : IsSeparableAlgebraObject A) : (map F A).Braided :=
-  (isLaxLift_map F hA).braided fun M N => by
-    rw [compTensor_map, compTensor_map]
-    change (Functor.LaxMonoidal.μ F M.obj.A N.obj.A ≫ F.map (LocalModules.tensorπ M N)) ≫
-        F.map (β_ M N).hom.hom.f = (β_ (F.obj M.obj.A) (F.obj N.obj.A)).hom ≫
-        Functor.LaxMonoidal.μ F N.obj.A M.obj.A ≫ F.map (LocalModules.tensorπ N M)
-    have h : LocalModules.tensorπ M N ≫ (β_ M N).hom.hom.f = (β_ M.obj.A N.obj.A).hom ≫ LocalModules.tensorπ N M :=
-      LocalModules.tensorπ_braiding M N
-    rw [Category.assoc, ← F.map_comp, h, F.map_comp, Functor.LaxBraided.braided_assoc]
+  mapBraidedOfLaxLift F (isLaxLift_map F hA)
 
 end CatLib.LocalModules

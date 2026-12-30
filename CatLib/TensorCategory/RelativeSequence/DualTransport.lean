@@ -51,7 +51,6 @@ def move : DualModel k C N D := by
   let := d.linear
   let := d.monoidal
   let := d.additive
-  let := ModuleFunctor.linearOfAction k S.toModuleFunctor
   let (X : C) : (actionLeft M X).Additive := Functor.additive_of_preserves_binary_products _
   let (X : C) : (actionLeft N X).Additive := Functor.additive_of_preserves_binary_products _
   let e := d.equiv.trans (S.dualEquivalence k)

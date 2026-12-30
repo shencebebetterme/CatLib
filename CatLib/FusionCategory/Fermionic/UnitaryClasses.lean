@@ -120,7 +120,7 @@ theorem card : Nat.card (Classes B) = 16 :=
 
 /-- Forget the actual dagger and positive ribbon, retaining their existence. -/
 def toMarked (M : UnitaryClosure B) : Zest.Marked B :=
-  ⟨M.X,M.i,M.minimal,⟨M.cstar,M.monoidal⟩,(unitary_iff.mp M.extendsBase).2.2⟩
+  ⟨M.X,M.i,M.minimal,⟨M.cstar,M.monoidal⟩⟩
 
 theorem nonempty_marked : Nonempty (Zest.Marked B) := by
   obtain ⟨X,x⟩ := exists_unitary_extension B

@@ -6,6 +6,7 @@ Created: 2026-12-23 01:50:22 +08:00
 module
 
 public import CatLib.Models.IzumiXu.Category
+public import CatLib.Models.IzumiXu.Rotation
 public import CatLib.Models.TambaraYamagami.CategoricalDimension
 public import CatLib.FusionCategory.FusionMultiplicity.Product
 
@@ -22,12 +23,6 @@ set_option synthInstance.maxSize 4096
 abbrev Group := ZMod 3
 abbrev TYLabel := TambaraYamagami.Label Group
 
-theorem cube : omega ^ 3 = 1 := by
-  linear_combination (omega-1) * omega_square
-
-theorem pow_mod (n : ℕ) : omega ^ (n%3) = omega ^ n := by
-  conv_rhs => rw [← Nat.mod_add_div n 3,pow_add,pow_mul,cube,one_pow,mul_one]
-
 def root : ℂˣ := Units.mk0 omega fun h => by simpa [h] using cube
 
 def phaseChar (g : Group) := root ^ g.val
@@ -41,9 +36,7 @@ theorem char_ne : phaseChar 1 ≠ 1 := by
   intro h
   have e : omega = 1 := by
     simpa [phaseChar,root,show (1:Group).val = 1 by decide] using congrArg Units.val h
-  have w := omega_square
-  rw [e] at w
-  norm_num at w
+  exact omega_ne_one e
 
 def chi (g h : Group) := (phaseChar (g*h))⁻¹
 
@@ -72,11 +65,9 @@ theorem phase (a b : Group) :
   rw [(evaluation .three).forward]
   have e : ∀ a b : Group, (channels .three).supported (symbols .three).numerator (g a) 3 (g b) 3 (3,0,0) (3,0,0) =
       rot (a*b).val scale := by decide +kernel
-  rw [e,phaseChar,Units.val_pow_eq_pow_val]
-  generalize a*b = x
-  have h : x.val < 3 := x.val_lt
-  interval_cases w : x.val <;> norm_num [rot,scale,Coeff.phase,value,Coeff.realPart,ground,root]
-  linear_combination -omega_square
+  rw [e,phaseChar,Units.val_pow_eq_pow_val,value_rot,value_scale]
+  change 72 * omega ^ (a*b).val / 72 = omega ^ (a*b).val
+  ring
 
 theorem cancel (a b : Group) :
     (recoupling .three).F (g a) 3 (g b) 3 (3,0,0) (3,0,0) * (chi a b : ℂ) = 1 := by

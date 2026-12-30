@@ -4,9 +4,12 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 /-
-A full and faithful module functor between C*-module categories is isomorphic to a unitary one.
+A module functor between C*-module categories is isomorphic to a unitary one.
 -/
 public import CatLib.TensorCategory.Module.Basic
+public import CatLib.TensorCategory.ModuleCategory.AutomaticLinearity
+public import CatLib.FusionCategory.Unitarity.ActionMetric
+public import CatLib.FusionCategory.Unitarity.Lifting.SemisimpleCStarBridge
 public import CatLib.FusionCategory.Unitarity.Lifting.ActionCocycle
 public import CatLib.FusionCategory.Unitarity.Lifting.Daggerise
 public import CatLib.TensorCategory.UnitaryModule
@@ -17,17 +20,17 @@ open CatLib
 /-!
 # Unitarising a module functor between C*-module categories
 
-Let `C` be a unitary fusion category and `F : M ⥤ N` a full and faithful `ℂ`-linear module
+Let `C` be a unitary fusion category and `F : M ⥤ N` a module
 functor between unitary `C`-module categories whose daggers are C*-positive. Then `F` is
 isomorphic, as a module functor, to one that commutes with the daggers and has unitary lineators.
-As for monoidal functors, `F` is first conjugated to a dagger functor `G`; the endomorphisms
-`t c m` of `c ⊙ m` with `G (t c m) = μₗ† ≫ μₗ` are then a positive cocycle of the action, hence
-the coboundary of positive automorphisms, along whose square roots `G` is conjugated again.
+First conjugate the underlying functor to a dagger functor. Average the lineator squares
+on the action in the target using the positive frame of the acting fusion category. Sliding
+gives a covariant metric and its square root conjugates the lineators to unitary ones.
 
 ## Main definitions
 
 * `CatLib.TensorCategory.conjFunctorLeftLinear`: the module structure of a conjugated functor.
-* `CatLib.TensorCategory.actionGram`: the endomorphism `t c m`.
+* `CatLib.TensorCategory.actionGram`: the preimage of the other square for a full functor.
 
 ## Main results
 
@@ -140,18 +143,7 @@ variable {C : Type u₁} [Category.{v₁} C] [Preadditive C] [Linear ℂ C] [Mon
   [DaggerCategory N] [DaggerLinear N] [IsUnitaryModuleCategory C N]
   (G : M ⥤ N) [G.LeftLinear C]
 
-/-- The adjoints of the lineators of a module dagger functor are natural. -/
-theorem map_actionHom_comp_dagger_μₗ (hG : CatLib.Unitary.PreservesDagger G) {c c' : C} {m m' : M} (f : c ⟶ c')
-    (g : m ⟶ m') :
-    G.map (f ⊙ₗₘ g) ≫ dagger (μₗ G c' m') = dagger (μₗ G c m) ≫ (f ⊙ₗₘ G.map g) := by
-  have h : (dagger f ⊙ₗₘ G.map (dagger g)) ≫ μₗ G c m =
-      μₗ G c' m' ≫ G.map (dagger f ⊙ₗₘ dagger g) := by
-    simp [actionHom_def]
-  have h' := congrArg dagger h
-  rw [dagger_comp, dagger_comp, Unitary.Modules.DaggerAction.dagger_actionHom, ← hG, ← hG,
-    Unitary.Modules.DaggerAction.dagger_actionHom, dagger_dagger, dagger_dagger] at h'
-  exact h'.symm
-
+section Full
 variable (C) [G.Full]
 
 /-- The endomorphism `t` of `c ⊙ m` with `G t = μₗ† ≫ μₗ`, for a full module functor `G`. -/
@@ -160,133 +152,64 @@ noncomputable def actionGram (c : C) (m : M) : c ⊙ₗ m ⟶ c ⊙ₗ m :=
 
 omit [Preadditive C] [Linear ℂ C] [AdmitsFusion ℂ C] [DaggerCategory C] [DaggerLinear C] [IsUnitaryFusion C]
   [Preadditive M] [Linear ℂ M] [DaggerCategory M] [DaggerLinear M] [IsUnitaryModuleCategory C M]
-  [IsUnitaryModuleCategory C N] in
+  [IsUnitaryModuleCategory C N] [Preadditive N] [Linear ℂ N] [DaggerLinear N] in
 /-- The image of `actionGram` is `μₗ† ≫ μₗ`. -/
 theorem map_actionGram (c : C) (m : M) :
     G.map (actionGram C G c m) = dagger (μₗ G c m) ≫ μₗ G c m :=
   G.map_preimage _
 
-variable {C} [G.Faithful] [PositiveDagger M] [PositiveDagger N]
+end Full
 
-/-- A full and faithful module dagger functor between C*-module categories becomes a unitary
-module functor after conjugation by a family of automorphisms of its values. -/
+/-- A module dagger functor becomes a unitary module functor by conjugating
+with a positive natural family. The functor need not be full or faithful. -/
 theorem exists_unitary_leftLinear_conjFunctor (hG : CatLib.Unitary.PreservesDagger G) :
     ∃ w : ∀ m, G.obj m ≅ G.obj m, CatLib.Unitary.PreservesDagger (conjFunctor G w) ∧
       ∀ (c : C) (m : M), dagger (μₗ (conjFunctor G w) c m) = δₗ (conjFunctor G w) c m := by
-  have : AdmitsLocallyFinite ℂ M := IsModuleCategory.toAdmitsLocallyFinite (C := C)
-  have : HasSimpleBiproducts M := (IsUnitaryModuleCategory.finite_semisimple (C := C)).2
-  have hsa : ∀ (c : C) (m : M), dagger (actionGram C G c m) = actionGram C G c m := fun c m =>
-    G.map_injective (by rw [hG, map_actionGram, dagger_comp, dagger_dagger])
-  have hiso : ∀ (c : C) (m : M), IsIso (actionGram C G c m) := by
-    intro c m
-    have h1 : IsIso (dagger (μₗ G c m)) :=
-      (daggerIso (Functor.LeftLinear.μₗIso G c m)).isIso_hom
-    have : IsIso (G.map (actionGram C G c m)) := by
-      rw [map_actionGram]
-      infer_instance
-    exact isIso_of_fully_faithful G _
-  have hnat : ∀ {c c' : C} {m m' : M} (f : c ⟶ c') (g : m ⟶ m'),
-      (f ⊙ₗₘ g) ≫ actionGram C G c' m' = actionGram C G c m ≫ (f ⊙ₗₘ g) := by
-    intro c c' m m' f g
-    apply G.map_injective
-    rw [G.map_comp, G.map_comp, map_actionGram, map_actionGram,
-      reassoc_of% (map_actionHom_comp_dagger_μₗ G hG f g), Category.assoc]
-    simp [actionHom_def]
-  have hpos : ∀ (c : C) (m S : M) [Simple S] (g : S ⟶ c ⊙ₗ m),
-      ∃ r : ℝ, 0 ≤ r ∧ g ≫ actionGram C G c m ≫ dagger g = (r : ℂ) • 𝟙 S := by
-    intro c m S _ g
-    obtain ⟨k, hk⟩ := PositiveDagger.cstarPositive (D := N) (G.map g ≫ dagger (μₗ G c m))
-    obtain ⟨k₀, rfl⟩ := G.map_surjective k
-    obtain ⟨y, rfl⟩ := exists_smul_id_eq (bijective_algebraMap_end_of_simple' S) k₀
-    refine ⟨Complex.normSq y, Complex.normSq_nonneg y, G.map_injective ?_⟩
-    rw [← Complex.mul_conj]
-    have h1 : G.map ((y * starRingEnd ℂ y) • 𝟙 S) =
-        G.map (y • 𝟙 S) ≫ dagger (G.map (y • 𝟙 S)) := by
-      rw [← hG, ← G.map_comp, DaggerLinear.smul, Complex.star_def, dagger_id, Linear.smul_comp, Linear.comp_smul,
-        Category.id_comp, smul_smul]
-    rw [h1, ← hk, G.map_comp, G.map_comp, map_actionGram, hG, dagger_comp, dagger_dagger]
-    simp only [Category.assoc]
-  have hcoc : ∀ (c d : C) (m : M), actionGram C G (c ⊗ d) m ≫ (αₗ c d m).hom =
-      (αₗ c d m).hom ≫ c ⊴ₗ actionGram C G d m ≫ actionGram C G c (d ⊙ₗ m) := by
-    intro c d m
-    have h1 : G.map (c ⊴ₗ actionGram C G d m) ≫ dagger (μₗ G c (d ⊙ₗ m)) =
-        dagger (μₗ G c (d ⊙ₗ m)) ≫ c ⊴ₗ (dagger (μₗ G d m) ≫ μₗ G d m) := by
-      have h := map_actionHom_comp_dagger_μₗ G hG (𝟙 c) (actionGram C G d m)
-      rwa [id_actionHom, id_actionHom, map_actionGram] at h
-    have h2 : dagger (μₗ G (c ⊗ d) m) ≫ (αₗ c d (G.obj m)).hom =
-        G.map (αₗ c d m).hom ≫ dagger (μₗ G c (d ⊙ₗ m)) ≫ c ⊴ₗ dagger (μₗ G d m) := by
-      have h := congrArg dagger (μₗ_associativity G c d m)
-      simp only [dagger_comp, Unitary.Modules.DaggerAction.acted,
-        Unitary.Modules.DaggerAction.dagger_assoc, Category.assoc] at h
-      rw [← hG, Unitary.Modules.DaggerAction.dagger_assoc] at h
-      rw [← cancel_epi (G.map (αₗ c d m).inv), reassoc_of% h, Iso.inv_hom_id, Category.comp_id,
-        ← G.map_comp_assoc, Iso.inv_hom_id, G.map_id, Category.id_comp]
-    apply G.map_injective
-    calc G.map (actionGram C G (c ⊗ d) m ≫ (αₗ c d m).hom)
-        = dagger (μₗ G (c ⊗ d) m) ≫ μₗ G (c ⊗ d) m ≫ G.map (αₗ c d m).hom := by
-          rw [G.map_comp, map_actionGram, Category.assoc]
-      _ = (dagger (μₗ G (c ⊗ d) m) ≫ (αₗ c d (G.obj m)).hom) ≫ c ⊴ₗ μₗ G d m ≫
-            μₗ G c (d ⊙ₗ m) := by
-          rw [μₗ_associativity, Category.assoc]
-      _ = G.map (αₗ c d m).hom ≫ (dagger (μₗ G c (d ⊙ₗ m)) ≫
-            c ⊴ₗ (dagger (μₗ G d m) ≫ μₗ G d m)) ≫ μₗ G c (d ⊙ₗ m) := by
-          rw [h2, actionHomRight_comp]
-          simp only [Category.assoc]
-      _ = G.map ((αₗ c d m).hom ≫ c ⊴ₗ actionGram C G d m ≫ actionGram C G c (d ⊙ₗ m)) := by
-          rw [← h1, G.map_comp, G.map_comp, map_actionGram]
-          simp only [Category.assoc]
-  have : ActionLinear ℂ C M := IsModuleCategory.toActionLinear
-  obtain ⟨u, hun, huiso, husa, hupos, hmul⟩ := exists_positive_primitive_of_actionCocycle
-    (fun c _ _ g => Unitary.Modules.DaggerAction.acted c g) (actionGram C G) hnat
-    hsa hiso hpos hcoc
-  -- square roots of the `u m`
-  have hs : ∀ m : M, ∃ s : m ⟶ m, IsIso s ∧ u m = s ≫ dagger s := fun m =>
-    have := huiso m
-    exists_isIso_eq_comp_dagger_of_forall_simple (u m) (husa m) fun S _ g => hupos m S g
-  choose s hs₁ hs₂ using hs
-  let w : ∀ m, G.obj m ≅ G.obj m := fun m => G.mapIso (@asIso _ _ _ _ (s m) (hs₁ m))
-  have hw : ∀ m, (w m).hom ≫ dagger (w m).hom = G.map (u m) := fun m => by
-    change G.map (s m) ≫ dagger (G.map (s m)) = G.map (u m)
-    rw [← hG, ← G.map_comp, ← hs₂]
-  refine ⟨w, isDaggerFunctor_conjFunctor G w fun {X Y} f => ?_, fun c m => ?_⟩
-  · rw [hw, ← Category.assoc (w Y).hom, hw, ← hG, ← G.map_comp, ← G.map_comp, hun (dagger f)]
-  have h3 : u (c ⊙ₗ m) ≫ actionGram C G c m = c ⊴ₗ u m := by
-    have h := congrArg dagger (hmul c m)
-    rwa [dagger_comp, husa, hsa, Unitary.Modules.DaggerAction.acted, husa] at h
-  have h4 : G.map (u (c ⊙ₗ m)) ≫ dagger (μₗ G c m) = δₗ G c m ≫ c ⊴ₗ G.map (u m) := by
-    rw [← δₗ_naturality_right, ← h3, G.map_comp, map_actionGram, Category.assoc,
-      Category.assoc, Functor.LeftLinear.μₗ_comp_δₗ, Category.comp_id]
-  have h5 : c ⊴ₗ dagger (w m).inv = dagger (c ⊴ₗ (w m).inv) :=
-    (Unitary.Modules.DaggerAction.acted c _).symm
-  have key : μₗ (conjFunctor G w) c m ≫ dagger (μₗ (conjFunctor G w) c m) = 𝟙 _ := by
-    change (c ⊴ₗ (w m).inv ≫ μₗ G c m ≫ (w (c ⊙ₗ m)).hom) ≫
-      dagger (c ⊴ₗ (w m).inv ≫ μₗ G c m ≫ (w (c ⊙ₗ m)).hom) = 𝟙 (c ⊙ₗ G.obj m)
-    rw [dagger_comp, dagger_comp, ← h5]
-    simp only [Category.assoc]
-    rw [reassoc_of% (hw (c ⊙ₗ m)), reassoc_of% h4, Functor.LeftLinear.μₗ_comp_δₗ_assoc,
-      ← actionHomRight_comp, ← actionHomRight_comp, ← hw, Category.assoc,
-      dagger_hom_comp_dagger_inv, Category.comp_id, Iso.inv_hom_id, actionHomRight_id]
-  calc dagger (μₗ (conjFunctor G w) c m)
-      = δₗ (conjFunctor G w) c m ≫ μₗ (conjFunctor G w) c m ≫
-          dagger (μₗ (conjFunctor G w) c m) := by
-        rw [Functor.LeftLinear.δₗ_comp_μₗ_assoc]
-    _ = δₗ (conjFunctor G w) c m := by rw [key, Category.comp_id]
+  let := IsUnitaryFusion.admitsCStarNorm C
+  let := AdmitsCStarNorm.toCStarCategory C
+  let := AdmitsMultitensor.rigidCategory ℂ C
+  let := AdmitsFusion.withDuals ℂ C
+  let := UnitaryFusionCategory.ofExisting C
+  have : AdmitsLocallyFinite ℂ N := IsModuleCategory.toAdmitsLocallyFinite (C := C)
+  have : HasSimpleBiproducts N := (IsUnitaryModuleCategory.finite_semisimple (C := C)).2
+  have := IsUnitaryModuleCategory.positive (C := C) (M := N)
+  let := IsSemisimpleCStarCategory.of_isCStarCat N
+  let := AdmitsCStarNorm.toCStarCategory N
+  have : ∀ m, FiniteDimensional ℂ (G.obj m ⟶ G.obj m) :=
+    fun m => AdmitsLocallyFinite.finite_hom (k := ℂ) _ _
+  obtain ⟨b, _, hb⟩ := unitary_lineators_of_dagger (C := C) G hG
+  let w (m : M) := b.app m
+  have conj : ∀ {m n : M} (f : m ⟶ n), (conjFunctor G w).map f = G.map f := by
+    intro m n f
+    change b.inv.app m ≫ G.map f ≫ b.hom.app n = _
+    rw [b.hom.naturality, Iso.inv_hom_id_app_assoc]
+  refine ⟨w, ?_, ?_⟩
+  · intro X Y f
+    exact (conj (dagger f)).trans ((hG f).trans (congrArg dagger (conj f)).symm)
+  intro c m
+  have e := hb c m
+  change dagger (c ⊴ₗ (w m).inv ≫ μₗ G c m ≫ (w (c ⊙ₗ m)).hom) =
+    ((w (c ⊙ₗ m)).inv ≫ δₗ G c m) ≫ c ⊴ₗ (w m).hom at e
+  rw [Category.assoc] at e
+  exact e
 
-/-- **A full and faithful linear module functor between C*-module categories is isomorphic, as
+/-- **A module functor between C*-module categories is isomorphic, as
 a module functor, to a unitary one.** -/
-theorem exists_iso_unitary_leftLinear (F : M ⥤ N) [F.LeftLinear C] [F.Additive] [F.Linear ℂ]
-    [F.Full] [F.Faithful] :
+theorem exists_iso_unitary_leftLinear (F : M ⥤ N) [F.LeftLinear C] :
     ∃ (G : M ⥤ N) (_ : G.LeftLinear C) (i : F ≅ G), G.Additive ∧ G.Linear ℂ ∧
       CatLib.Unitary.PreservesDagger G ∧
       (∀ (c : C) (m : M), dagger (μₗ G c m) = δₗ G c m) ∧
       IsModuleNatTrans C i.hom := by
+  have := AdmitsLocallyFinite.hasFiniteBiproducts ℂ C
+  have := Limits.hasBinaryBiproducts_of_finite_biproducts C
+  obtain ⟨ha, hl⟩ := ActionLinear.automatic ℂ C F
   have : AdmitsLocallyFinite ℂ M := IsModuleCategory.toAdmitsLocallyFinite (C := C)
   have : HasSimpleBiproducts M := (IsUnitaryModuleCategory.finite_semisimple (C := C)).2
   have : AdmitsLocallyFinite ℂ N := IsModuleCategory.toAdmitsLocallyFinite (C := C)
   have : HasSimpleBiproducts N := (IsUnitaryModuleCategory.finite_semisimple (C := C)).2
+  have := IsUnitaryModuleCategory.positive (C := C) (M := M)
+  have := IsUnitaryModuleCategory.positive (C := C) (M := N)
   obtain ⟨w₁, h₁⟩ := exists_isDaggerFunctor_conjFunctor F
-  have : (conjFunctor F w₁).Full := Functor.Full.of_iso (conjFunctorIso F w₁)
-  have : (conjFunctor F w₁).Faithful := Functor.Faithful.of_iso (conjFunctorIso F w₁)
   have : (conjFunctor F w₁).Additive := Functor.additive_of_iso (conjFunctorIso F w₁)
   have : (conjFunctor F w₁).Linear ℂ := Functor.linear_of_iso ℂ (conjFunctorIso F w₁)
   obtain ⟨w₂, h₂, h₃⟩ := exists_unitary_leftLinear_conjFunctor (C := C) (conjFunctor F w₁) h₁

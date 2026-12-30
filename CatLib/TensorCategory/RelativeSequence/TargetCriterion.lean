@@ -7,7 +7,7 @@ module
 
 public import CatLib.TensorCategory.RelativeSequence.FreeTarget
 public import CatLib.TensorCategory.RelativeSequence.IndexRealization
-public import CatLib.TensorCategory.ImageDimension
+public import CatLib.CategoryTheory.Abelian.DominantComposite
 
 /-! # Exactness from dominance of the original functor -/
 
@@ -29,12 +29,8 @@ open MonoidalOpposite FiniteTensorCategory
 
 theorem dominant_iff {A B E : Type*} [Category* A] [Category* B] [Category* E]
     (F : A ⥤ B) (G : B ⥤ E) [G.IsEquivalence] :
-    IsDominant (F ⋙ G) ↔ IsDominant F := by
-  constructor
-  · intro h
-    exact h.comp_equivalence_iso ((Functor.associator F G G.asEquivalence.inverse) ≪≫
-      Functor.isoWhiskerLeft F G.asEquivalence.unitIso.symm ≪≫ F.rightUnitor)
-  · exact fun h => h.comp_equivalence_iso (G := G) (Iso.refl _)
+    IsDominant (F ⋙ G) ↔ IsDominant F :=
+  IsDominant.postcomp_iff_iso (G := G) (Iso.refl _)
 
 variable {k : Type v} [Field k] {C M : Type*} {N : Type (v+1)}
     [Category.{v} C] [Category.{v} M] [Category.{v} N]

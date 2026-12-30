@@ -50,13 +50,15 @@ theorem unit_inductionTensorator (X Y : Center C) :
 variable [HasCoequalizers (Center C)]
   [∀ X : Center C, PreservesColimitsOfSize.{0,0} (tensorLeft X)]
   [∀ X : Center C, PreservesColimitsOfSize.{0,0} (tensorRight X)]
-  [∀ X, IsSplitEpi (a.counit.app X)]
 local instance : BraidedCategory (Center C) := reverseBraiding (Center C)
 local instance : IsCommMonObj (L).X := inducedUnit_commutative_reverse a
 local instance : CentralMonObj (L).X := RightModules.braidedCentralMonObj (L)
-local instance : (K).Monoidal := inducedModulesMonoidal a
 
-instance freeInduction_monoidal : (freeInduction a).hom.IsMonoidal := by
+/-- The tensorator of induction suffices for the free-module comparison.
+Both split and nonsplit counits give this same comparison. -/
+theorem freeInduction_monoidal_of_tensor [(K).Monoidal]
+    (h : ∀ X Y, μ (K) X Y = inducedModulesTensorator a X Y) :
+    (freeInduction a).hom.IsMonoidal := by
   apply isMonoidal_of_tensor
   intro X Y
   apply (cancel_epi (δ (T).free X Y)).mp
@@ -64,12 +66,18 @@ instance freeInduction_monoidal : (freeInduction a).hom.IsMonoidal := by
   change (freeInducedModuleIso a (X ⊗ Y)).hom = _ ≫
     ((freeInducedModuleIso a X).hom ⊗ₘ (freeInducedModuleIso a Y).hom) ≫
       μ (K) X.1 Y.1 ≫ (K).map (𝟙 _)
-  rw [(K).map_id,Category.comp_id]
+  rw [(K).map_id,Category.comp_id,h]
   apply ((T).adj.homEquiv _ _).injective
   simp only [Monad.adj, Adjunction.mkOfHomEquiv_homEquiv, Equiv.coe_fn_mk, Monad.Algebra.comp_f]
   rw [freeInducedModuleIso_unit,CentralMonObj.generator_free_δ_assoc,
     CentralMonObj.tensorQuotient_natural_assoc,← Category.assoc,tensorHom_comp_tensorHom,
     freeInducedModuleIso_unit,freeInducedModuleIso_unit]
   erw [quotient_inducedModulesTensorator,unit_inductionTensorator]
+
+variable [∀ X, IsSplitEpi (a.counit.app X)]
+local instance : (K).Monoidal := inducedModulesMonoidal a
+
+instance freeInduction_monoidal : (freeInduction a).hom.IsMonoidal :=
+  freeInduction_monoidal_of_tensor a (fun _ _ => rfl)
 
 end CatLib.FusionCenter

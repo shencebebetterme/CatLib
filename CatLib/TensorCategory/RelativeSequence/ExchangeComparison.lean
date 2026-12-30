@@ -85,7 +85,6 @@ theorem marked_postcomposition (en : IsExactModuleAction B N)
   let := RestrictAction.action (F) (H)
   intro _ T J h v
   obtain ⟨lin,_⟩ := b.precomposition_transitive en nn tw nw
-  let : T.inverse.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.inverse.toModuleFunctor
   let := d.monoidal
   let := d.additive
   let := d.linear

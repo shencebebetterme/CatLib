@@ -45,12 +45,9 @@ theorem ambient_extends (level : k = 4*m+2) :
   have ext : Extends B (ambient k) := by
     refine ⟨j.trans a,(SuperWitt.isMinimalExtension_iff _).mpr ?_⟩
     exact (even_half (k := k) (by omega)).trans (fusionGlobalFPDim_equivalence ℂ e.symm.equiv)
-  have u : HasUnitary (ambient k) :=
+  have u : Witt.HasUnitary (ambient k) :=
     ⟨(unitaryModular k).cstar,(unitaryModular k).unitaryMonoidal⟩
-  have p : IsPseudoUnitary (ambient k).C :=
-    pseudoUnitary_iff_positiveRibbon.mpr ⟨(unitaryModular k).ribbon,
-      (unitaryModular k).unitaryRibbon.positive⟩
-  obtain ⟨D,c,t,i,d⟩ := ext.unitary_base u p
+  obtain ⟨D,c,t,i,d⟩ := ext.unitary_base u
   exact ⟨D,i,c,t,d⟩
 
 /-- Bruillard et al., Theorem 3.16. Use the same unitary even sector

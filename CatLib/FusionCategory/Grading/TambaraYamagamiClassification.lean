@@ -32,16 +32,6 @@ set_option backward.isDefEq.respectTransparency false
 section Dimension
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
 
-/-- For a simple object, being invertible is equivalent to `FPdim(X)² = 1`. -/
-theorem simple_invertible_iff_fpDim_sq_one (X : C) [Simple X] :
-    IsTensorInvertible X ↔ fusionFPDim k X ^ 2 = 1 := by
-  rw [← fusionFPDim_iso k (SimpleClass.repOfIso X)]
-  constructor
-  · intro inv
-    rw [fusionFPDim_rep_of_invertible k (SimpleClass.of X)
-      (inv.of_iso (SimpleClass.repOfIso X).symm), one_pow]
-  · exact fun e => (tensorInvertible_of_fusionFPDim_sq k _ e).of_iso (SimpleClass.repOfIso X)
-
 include k in
 /-- If every noninvertible simple has squared dimension two, the
 product of any two such simples has only invertible constituents. -/

@@ -87,7 +87,6 @@ theorem conjugate_of_translation_iso
   let := abelian hχ h1'
   let := linearModuleCategory hψ h1
   let := linearModuleCategory hχ h1'
-  let : E.toFunctor.Linear k := ModuleFunctor.linearOfAction k E.toModuleFunctor
   let : E.toFunctor.Additive := Functor.additive_of_preserves_binary_products _
   let u : E.toFunctor.obj (R).A ≅ (S).A :=
     (leftActionMonad (ProjectiveRep χ) (A)).forget.mapIso i

@@ -71,6 +71,17 @@ def braidingClasses :
   obtain ⟨b,⟨br⟩⟩ := exists_braidingChoice E.functor
   exact ⟨b,⟨{ equiv := E, braided := br, additive := a, linear := l }⟩⟩
 
+/-- A tensor category admits a braiding exactly when its equivalence
+class lies in the image of the braided forgetful map. -/
+theorem braidable_iff :
+    Nonempty (BraidedCategory P.C) ↔ ∃ q, BraidedRealization.forgetBraiding k h q =
+      Quotient.mk (tensorSetoid k h) P := by
+  constructor
+  · rintro ⟨b⟩
+    exact ⟨Quotient.mk _ (P.withBraiding b),rfl⟩
+  · rintro ⟨q,e⟩
+    exact ⟨(P.braidingClasses.symm ⟨q,e⟩).out⟩
+
 def ribbonChoiceClasses :
     Quotient P.ribbonChoiceSetoid ≃ {q // BraidedRealization.forgetBraiding k h
       (RibbonRealization.forgetRibbon k h q) = Quotient.mk (tensorSetoid k h) P} := by

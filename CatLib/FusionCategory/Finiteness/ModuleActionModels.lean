@@ -6,6 +6,7 @@ Created: 2026-12-11 12:11:01 +08:00
 module
 
 public import CatLib.FusionCategory.Finiteness.ModuleComparison
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.FusionCategory.Finiteness.Functors
 public import CatLib.TensorCategory.Module.ExactActionProjectives
 public import CatLib.CategoryTheory.Semisimple.GradedEquivalence
@@ -89,8 +90,6 @@ def table (T : C ⥤ (endofunctors k P).FullSubcategory)
 variables. No coherence of this isomorphism with tensorators is asserted. -/
 def isoOfTable (T U : C ⥤ (endofunctors k P).FullSubcategory) [T.Linear k] [U.Linear k]
     [T.Additive] [U.Additive] (h : ∀ i s t, table k P T i s t = table k P U i s t) : T ≅ U := by
-  let : (unmopFunctor (P ⥤ P)).IsEquivalence :=
-    inferInstanceAs (mopEquiv (P ⥤ P)).inverse.IsEquivalence
   let H := (endofunctors k P).ι ⋙ unmopFunctor _
   apply Functor.fullyFaithfulCancelRight H
   apply Semisimple.isoOfSimpleComponents k (split_of_isAlgClosed C k)

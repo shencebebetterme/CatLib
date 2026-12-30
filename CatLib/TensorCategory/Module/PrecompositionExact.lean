@@ -6,6 +6,7 @@ Created: 2026-12-11 21:54:41 +08:00
 module
 
 public import CatLib.TensorCategory.Module.PrecompositionAction
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctorLinear
 
 /-! # Exactness on objects of the Morita 2-functor (EGNO (7.36))
 
@@ -27,7 +28,6 @@ set_option backward.isDefEq.respectTransparency false
     (C : Type*) [Category* C] [FiniteMultitensorCategory k C] :
     FiniteMultitensorCategory k Cᴹᵒᵖ := by
   let e := unmopEquiv C
-  let : e.functor.Linear k := inferInstanceAs ((unmopFunctor C).Linear k)
   let : HasFiniteProducts Cᴹᵒᵖ := ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence e.functor⟩
   let := abelianOfEquivalence e.functor
   let := FiniteAbelianCategory.ofLinearEquivalence k e

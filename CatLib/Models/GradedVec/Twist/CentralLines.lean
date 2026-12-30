@@ -7,9 +7,7 @@ module
 
 public import CatLib.Models.GradedVec.Twist.DoubleSupport
 public import CatLib.Models.GradedVec.Twist.GradingGroup
-public import CatLib.CategoryTheory.Monoidal.Duality.Invertible
-public import CatLib.CategoryTheory.Monoidal.InvertibleMap
-public import CatLib.FusionCategory.Center.Rigid
+public import CatLib.FusionCategory.Center.Invertible
 
 /-! # Central projective lines in a twisted graded category -/
 
@@ -24,18 +22,6 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 950000
 universe u
 variable {G k : Type u} [Group G] [Field k] {ω : G → G → G → kˣ}
-
-/-- Tensor invertibility of a central object can be checked in the base. -/
-theorem FusionCenter.invertible_iff {C : Type*} [Category* C] [MonoidalCategory C] [RigidCategory C]
-    (X : Center C) : IsTensorInvertible X ↔ IsTensorInvertible X.1 := by
-  refine ⟨fun t => t.map (Center.forget C),fun t => ?_⟩
-  obtain ⟨e,d⟩ := t.pairing_isIso (X.1ᘁ)
-  apply (isTensorInvertible_iff_pairing_isIso X (Xᘁ)).mpr
-  constructor
-  · let : IsIso ((Center.forget C).map (ε_ X (Xᘁ))) := e
-    exact isIso_of_reflects_iso _ (Center.forget C)
-  · let : IsIso ((Center.forget C).map (η_ X (Xᘁ))) := d
-    exact isIso_of_reflects_iso _ (Center.forget C)
 
 /-- A one-dimensional projective character of the centralizer at a central degree. -/
 @[ext] structure CentralLine {ω : G → G → G → kˣ} (h : IsAssociatorCocycle ω) where

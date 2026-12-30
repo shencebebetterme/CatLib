@@ -31,7 +31,6 @@ local notation "D" => DualModuleCategory C M.carrier k
 
 /-- The module autoequivalence, regarded as an object of the dual category. -/
 def dualObject (T : ModuleEquivalence C M.carrier M.carrier) : D := by
-  let : T.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.toModuleFunctor
   exact mop ⟨T.toModuleFunctor,ModuleFunctor.equiv_rightExactLinear k T⟩
 
 /-- The class of a module autoequivalence in the dual category. -/

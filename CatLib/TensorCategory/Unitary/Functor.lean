@@ -5,6 +5,7 @@ Created: 2026-12-19 03:46:20 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Dagger.NaturalTransformation
 public import CatLib.TensorCategory.Unitary.Basic
 public import Mathlib.CategoryTheory.Monoidal.NaturalTransformation
 
@@ -48,12 +49,8 @@ variable [MonoidalCategory C] [MonoidalCategory D] [DaggerCategory C] [DaggerCat
 variable {F G : C ⥤ D} [F.Monoidal] [G.Monoidal] (u : IsUnitary F) (v : IsUnitary G)
 
 /-- The pointwise adjoint is natural for dagger functors. -/
-def adjoint (u : IsUnitary F) (v : IsUnitary G) (a : F ⟶ G) : G ⟶ F where
-  app X := dagger (a.app X)
-  naturality X Y f := by
-    have e := congrArg dagger (a.naturality (dagger f))
-    rw [u.map, v.map] at e
-    simpa using e.symm
+def adjoint (u : IsUnitary F) (v : IsUnitary G) (a : F ⟶ G) : G ⟶ F :=
+  PreservesDagger.adjoint u.map v.map a
 
 instance adjoint_monoidal [UnitaryMonoidalCategory D] (a : F ⟶ G) [a.IsMonoidal] :
     (adjoint u v a).IsMonoidal where
@@ -68,7 +65,7 @@ instance adjoint_monoidal [UnitaryMonoidalCategory D] (a : F ⟶ G) [a.IsMonoida
     rw [DaggerCategory.dagger_comp, DaggerCategory.dagger_comp, u.tensor, v.tensor,
       UnitaryMonoidalCategory.tensor_dagger] at e
     apply (cancel_mono (δ F X Y)).mp
-    dsimp [adjoint]
+    dsimp [adjoint, PreservesDagger.adjoint]
     simp only [Category.assoc, e, Functor.Monoidal.μ_δ, Functor.Monoidal.μ_δ_assoc,
       Category.comp_id]
 

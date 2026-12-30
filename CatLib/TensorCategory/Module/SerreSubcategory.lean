@@ -6,7 +6,7 @@ Created: 2026-12-11 21:25:43 +08:00
 module
 
 public import CatLib.CategoryTheory.Abelian.SerreSubcategory
-public import CatLib.TensorCategory.Module.FullSubcategoryAction
+public import CatLib.TensorCategory.Module.FullSubcategoryLinear
 
 /-! # Module structures on Serre subcategories (EGNO 7.6.7)
 
@@ -38,22 +38,8 @@ theorem linearModuleCategory (k : Type*) [Field k] [Abelian C] [Linear k C] [Lin
     [LinearModuleCategory C M k] (closed : IsModuleSubcategory C S) :
     letI := fullSubcategoryAction S closed
     LinearModuleCategory C S.FullSubcategory k := by
-  let := fullSubcategoryAction S closed
-  exact {
-    toLocallyFinite := SerreSubcategory.locallyFinite S k
-    additive_left := fun X => {
-      map_add := fun {_ _ _ _} => S.hom_ext (actionLeft M X).map_add }
-    linear_left := fun X => {
-      map_smul := fun f r => S.hom_ext ((actionLeft M X).map_smul r f.hom) }
-    linear_right := fun m => {
-      map_smul := fun f r => S.hom_ext ((actionRight C m.obj).map_smul r f) }
-    leftExact_right := fun m => by
-      have : PreservesFiniteLimits (actionRight C m ⋙ S.ι) :=
-        LinearModuleCategory.leftExact_right (k := k) m.obj
-      exact preservesFiniteLimits_of_reflects_of_preserves _ S.ι
-    rightExact_right := fun m => by
-      have : PreservesFiniteColimits (actionRight C m ⋙ S.ι) :=
-        LinearModuleCategory.rightExact_right (k := k) m.obj
-      exact preservesFiniteColimits_of_reflects_of_preserves _ S.ι }
+  let := SerreSubcategory.locallyFinite S k
+  let := AdmitsLocallyFinite.ofExisting (C := S.FullSubcategory) k
+  exact fullSubcategoryLinearModule S k closed
 
 end CatLib.IsModuleSubcategory

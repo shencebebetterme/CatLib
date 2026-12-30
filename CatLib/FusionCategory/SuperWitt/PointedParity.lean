@@ -46,7 +46,7 @@ theorem exists_sign : ∃ χ : G →* T, χ B.oddClass = Multiplicative.ofAdd 1 
   let := PointedFusionCategory.ofExisting k C pt
   let := PointedBraiding.finiteUnits k C
   let Q := PointedBraiding.fusionForm k C
-  let s := split_of_isAlgClosed C k
+  let s := hasScalarEnd_unit k (C := C)
   let u := B.oddClass
   let e : U ≅ rep u := (toSkeleton_eq_toSkeleton_iff.mp (B.oddClass_spec.trans (toSkeleton_fromSkeleton_obj _).symm)).some
   have non : Q.q u ≠ 1 := by

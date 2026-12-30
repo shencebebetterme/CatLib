@@ -6,7 +6,7 @@ Created: 2026-12-12 04:49:47 +08:00
 module
 
 public import CatLib.FusionCategory.Finiteness.FixedRankModules
-public import CatLib.TensorCategory.Module.Conjugation
+public import CatLib.TensorCategory.Module.MoritaTransport
 public import CatLib.TensorCategory.Module.DoubleDualExact
 
 /-! # Finiteness of dual categories for module categories of bounded rank -/
@@ -30,10 +30,7 @@ theorem exists_equivalence_of_moduleEquivalence {M N : Type*} [Category* M] [Cat
     [LinearModuleCategory C M k] [LinearModuleCategory C N k] (e : ModuleEquivalence C M N) :
     ∃ t : DualModuleCategory C M k ≌ DualModuleCategory C N k,
       t.functor.Linear k ∧ Nonempty t.functor.Monoidal := by
-  let : e.toFunctor.Linear k := ModuleFunctor.linearOfAction k e.toModuleFunctor
-  let a := ModuleFunctor.congrExact e e k
-  exact ⟨reversedEquivalence a, ⟨fun f r => congrArg Quiver.Hom.mop (a.functor.map_smul r f.unmop)⟩,
-    ⟨inferInstanceAs (reversedEquivalence a).functor.Monoidal⟩⟩
+  exact ⟨e.dualEquivalence k, inferInstance, ⟨inferInstance⟩⟩
 
 end Congruence
 

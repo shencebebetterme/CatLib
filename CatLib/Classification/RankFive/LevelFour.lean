@@ -9,8 +9,8 @@ public import CatLib.Models.SlTwo.LevelFour.Recognition
 public import CatLib.Models.SlTwo.Catalog
 public import CatLib.Models.RankFive.Verification
 public import CatLib.FusionCategory.Grothendieck.ConjugateRealization
-public import CatLib.Classification.Invariant
-public import CatLib.TensorCategory.CategorificationClasses
+public import CatLib.FusionCategory.Grothendieck.BraidedMarking
+public import CatLib.FusionCategory.Grothendieck.MarkingInvariant
 public import CatLib.NumberTheory.PrimitiveRootCount
 
 /-!
@@ -49,18 +49,7 @@ def markedInvariant (P : BraidedModel) := bracket P.labels (rule P.toRealization
 def braidedInvariant (P : BraidedModel) := markedInvariant P ^ 2
 
 /-- Linear braided equivalence respecting the specified matching of simple classes. -/
-def markedBraidedRel : Setoid BraidedModel where
-  r P Q := ∃ E : LinearBraidedEquivalence ℂ P.C Q.C,
-    ∀ i, Nonempty (E.equiv.functor.obj (P.labels i).rep ≅ (Q.labels i).rep)
-  iseqv := by
-    constructor
-    · intro P
-      exact ⟨LinearBraidedEquivalence.refl,fun _ => ⟨Iso.refl _⟩⟩
-    · rintro P Q ⟨E,e⟩
-      exact ⟨E.symm,fun i => ⟨E.equiv.inverse.mapIso (e i).some.symm ≪≫
-        (E.equiv.unitIso.app _).symm⟩⟩
-    · rintro P Q R ⟨E,e⟩ ⟨F,f⟩
-      exact ⟨E.trans F,fun i => ⟨F.equiv.functor.mapIso (e i).some ≪≫ (f i).some⟩⟩
+abbrev markedBraidedRel : Setoid BraidedModel := BraidedRealization.markedSetoid ℂ _
 
 /-- The ordinary Racah category, with the catalog numbering. -/
 def standard : RibbonModel :=
@@ -101,6 +90,10 @@ theorem tensor_iff_based (P Q : TensorModel) :
   · rintro ⟨E,l,⟨m⟩,w⟩
     exact ⟨E,m,l,w⟩
 
+/-- Every symmetry of the fusion table lifts to a tensor autoequivalence. -/
+theorem labelHom_surjective (P : TensorModel) : Function.Surjective P.labelHom :=
+  Realization.labelHom_surjective_of_based tensor_iff_based P
+
 theorem tensor_classification : ClassifiedBy tensorRel tensorInvariant (fun a => a ^ 2 = 3) where
   exists_iff a := by
     constructor
@@ -111,6 +104,12 @@ theorem tensor_classification : ClassifiedBy tensorRel tensorInvariant (fun a =>
       exact loop_sq P.labels (rule P)
   equiv_iff P Q := (Realization.tensorSetoid_iff P Q).trans
     (tensor_iff P.labels (rule P) Q.labels (rule Q))
+
+/-- Prescribing the simple labels does not refine the tensor invariant. -/
+theorem marked_tensor_classification :
+    ClassifiedBy (Realization.markedSetoid.{1,0} ℂ (RankFive.table_laws .su2Level4))
+      tensorInvariant (fun a => a ^ 2 = 3) :=
+  tensor_classification.withMarkings_iff.mpr labelHom_surjective
 
 theorem marked_classification :
     ClassifiedBy markedBraidedRel markedInvariant (fun a => IsPrimitiveRoot a 24) where

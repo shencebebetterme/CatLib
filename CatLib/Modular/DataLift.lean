@@ -6,6 +6,7 @@ Created: 2026-12-30 01:53:07 +08:00
 module
 
 public import CatLib.Modular.DataEquiv
+public import CatLib.Modular.TwistComparison
 public import CatLib.FusionCategory.Braid.RibbonComparison
 public import CatLib.TensorCategory.Ribbon.EquivalenceTransport
 public import CatLib.FusionCategory.BraidedResize
@@ -46,17 +47,9 @@ theorem Lifts.equivalent {e : ModularDataEquiv k r s} (h : e.Lifts) :
 
 theorem lifts_of_braided (E : LinearBraidedEquivalence k C D)
     (a : SimpleClass.equivOfEquivalence E.equiv = e.labels) : e.Lifts := by
-  refine ⟨E,?_,a⟩
-  intro X
-  let F := E.equiv.functor
-  apply Semisimple.map_ext_simple F (IsMultifusionCategory.semisimple k X)
-  intro i f
-  have h := e.twist i
-  rw [← a] at h
-  have hi := (r.map_at_simple_iff s E (SimpleClass.mapRepIso F i).symm).mpr h
-  change F.map f ≫ F.map (r.θ.hom.app X) = F.map f ≫ s.θ.hom.app (F.obj X)
-  erw [← F.map_comp, r.θ.hom.naturality f, F.map_comp]
-  exact (congrArg (· ≫ F.map f) hi).trans (s.θ.hom.naturality (F.map f)).symm
+  refine ⟨E,(E.preservesTwist_iff_scalars r s).mpr ?_,a⟩
+  rw [a]
+  exact e.twist
 
 theorem lifts_of_iso (E : LinearBraidedEquivalence k C D)
     (a : ∀ i, Nonempty (E.equiv.functor.obj i.rep ≅ (e.labels i).rep)) : e.Lifts := by

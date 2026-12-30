@@ -5,8 +5,10 @@ Created: 2026-12-12 15:40:56 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Grading.TensorConstituents
-public import CatLib.FusionCategory.Pointed.DiagonalQuotient
+public import CatLib.FusionCategory.Grading.TensorRelation
+public import CatLib.CategoryTheory.Semisimple.DominantConstituents
+public import CatLib.CategoryTheory.Monoidal.Duality.MapPairing
+public import CatLib.FusionCategory.Dimension.RegularHom
 public import CatLib.CategoryTheory.Monoidal.Duality.RigidLinear
 
 /-! # Constituents in the image of a tensor functor
@@ -19,12 +21,12 @@ not preserve the unit. The unit need only be a summand.
 @[expose] public section
 noncomputable section
 namespace CatLib.TensorConstituents
-open CategoryTheory MonoidalCategory Limits Functor.Monoidal Functor.LaxMonoidal BlockMorita
-open scoped CatLib.SerreSubcategory
+open CategoryTheory MonoidalCategory Limits Functor.Monoidal Functor.LaxMonoidal
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 600000
 
+section Ambient
 variable (k : Type*) [Field k] {C D T : Type*} [Category* C] [Category* D]
     [Category* T] [FusionCategory k C] [FusionCategory k D] [MultifusionCategory k T]
     (F : C ⥤ T) [F.Additive] [F.Monoidal]
@@ -33,21 +35,8 @@ omit [F.Monoidal] in
 /-- A nonzero map into a tensor image has nonzero projection to the
 image of at least one simple constituent. -/
 theorem exists_simple_source {X : C} {Y : T} {f : Y ⟶ F.obj X} (hf : f ≠ 0) :
-    ∃ l : SimpleClass C, (∃ g : Y ⟶ F.obj l.rep, g ≠ 0) ∧ ∃ p : l.rep ⟶ X, p ≠ 0 := by
-  obtain ⟨n,v,⟨e⟩⟩ := (IsMultifusionCategory.semisimple (k := k) X).exists_rep_decomposition
-  let q := F.mapIso e ≪≫ F.mapBiproduct (fun j => (v j).rep)
-  have ex : ∃ j, f ≫ q.hom ≫ biproduct.π _ j ≠ 0 := by
-    by_contra! h
-    apply hf
-    apply (cancel_mono q.hom).mp
-    apply biproduct.hom_ext
-    intro j
-    simpa using h j
-  obtain ⟨j,nz⟩ := ex
-  refine ⟨v j, ⟨_,nz⟩, biproduct.ι (fun i => (v i).rep) j ≫ e.inv, ?_⟩
-  intro z
-  have h := congrArg (· ≫ e.hom ≫ biproduct.π (fun i => (v i).rep) j) z
-  exact id_nonzero _ (by simpa using h)
+    ∃ l : SimpleClass C, (∃ g : Y ⟶ F.obj l.rep, g ≠ 0) ∧ ∃ p : l.rep ⟶ X, p ≠ 0 :=
+  (IsMultifusionCategory.semisimple (k := k) X).exists_simple_source F hf
 
 variable [IsAlgClosed k] (L : D ⥤ T) [L.Additive] [L.Full] [L.Faithful]
     (simple : ∀ X : D, Simple X → Simple (L.obj X))
@@ -75,7 +64,7 @@ theorem label_of_unit {x : SimpleClass D} {f : L.obj x.rep ⟶ 𝟙_ T} (hf : f 
   let := isIso_of_hom_simple hp
   exact (SimpleClass.eq_fusionUnitClass_iff k).mpr ⟨asIso (L.preimage p)⟩
 
-omit [F.Additive] [L.Full] in
+omit [IsAlgClosed k] [F.Additive] [L.Full] in
 include tensor simple unit in
 /-- The right dual of a constituent remains a constituent. Transpose
 the evaluation into the ambient unit using the image pairing. -/
@@ -84,7 +73,7 @@ theorem dual_occurs {i : SimpleClass C} {x : SimpleClass D}
     ∃ g : L.obj (fusionDualClass k x).rep ⟶ F.obj (fusionDualClass k i).rep, g ≠ 0 := by
   let : Simple (L.obj x.rep) := simple x.rep inferInstance
   obtain ⟨r,hr⟩ := (IsMultifusionCategory.semisimple (k := k) _).simple_map_retract hf
-  let : Epi r := epi_of_epi_fac hr
+  let : IsSplitEpi r := IsSplitEpi.mk' ⟨f,hr⟩
   let X := x.repᘁ
   let : Epi (L.obj X ◁ r) := inferInstanceAs (Epi ((tensorLeft _).map r))
   let p := L.obj X ◁ r ≫ (tensor X x.rep).inv ≫ L.map (ε_ x.rep X) ≫ unit.i
@@ -142,5 +131,33 @@ def ambient : TensorConstituents k C D where
     intro eq
     exact ha (L.map_eq_zero_iff.mp ((cancel_mono ((tensor _ _).hom ≫
       (f ⊗ₘ g) ≫ μ F i.rep j.rep)).mp (by simpa using eq)))
+
+end Ambient
+
+variable (k : Type*) [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Category* D]
+    [FusionCategory k C] [FusionCategory k D] (F : C ⥤ D) [F.Additive] [F.Monoidal]
+
+/-- Constituents of a tensor functor between fusion categories. -/
+def ofFunctor : TensorConstituents k C D :=
+  ambient k F (𝟭 D) (fun _ h => h) (Retract.refl _) (fun _ _ => Iso.refl _)
+
+/-- A tensor functor has a nonzero row at every source simple. -/
+theorem exists_target (i : SimpleClass C) :
+    ∃ x, (ofFunctor k F).occurs i x := by
+  let := SimpleClass.fintype k D
+  by_contra! z
+  apply (fusionFPDim_rep_pos k i).ne'
+  rw [← fusionFPDim_map k F (fun X Y => (Functor.Monoidal.μIso F X Y).symm)
+    (Functor.Monoidal.εIso F).symm, fusionFPDim_sum_simples]
+  exact Finset.sum_eq_zero fun x _ => by
+    have m : Module.finrank k (x.rep ⟶ F.obj i.rep) = 0 :=
+      Nat.eq_zero_of_not_pos fun t => z x (show ∃ f : x.rep ⟶ F.obj i.rep, f ≠ 0 from
+        Module.finrank_pos_iff_exists_ne_zero.mp t)
+    rw [m,Nat.cast_zero,zero_mul]
+
+theorem surjective_of_dominant (dom : IsDominant F)
+    (j : SimpleClass D) : ∃ i, (ofFunctor k F).occurs i j :=
+  IsDominant.exists_simple_map_of_semisimple (IsMultifusionCategory.semisimple (k := k))
+    (IsMultifusionCategory.semisimple (k := k)) F dom j.rep
 
 end CatLib.TensorConstituents

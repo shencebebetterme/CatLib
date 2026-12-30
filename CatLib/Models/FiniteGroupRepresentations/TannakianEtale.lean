@@ -5,6 +5,7 @@ Created: 2026-12-30 09:06:05 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.FreeTransport
 public import CatLib.Models.FiniteGroupRepresentations.CosetCondensation
 public import CatLib.TensorCategory.Tannaka.Reconstruction
 
@@ -21,7 +22,8 @@ namespace CatLib
 open CategoryTheory CondensableAlgebraClass FiniteGroupRepresentations
 open scoped CategoryTheory.Obj
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 700000
+set_option maxHeartbeats 950000
+set_option synthInstance.maxSize 4096
 
 universe u
 variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
@@ -57,19 +59,49 @@ theorem subgroup_index
     (h : E.subgroupClasses (of ha) = OrderDual.toDual (SubgroupOrbit.mk (ConjAct G) H)) :
     fusionFPDim k A = H.index := by
   have e := congrArg fpDim ((E.subgroupClasses_eq_iff _ _).mp h)
-  rw [condensableClasses_of, fpDim_of, fpDim_cosetClass] at e
-  exact (fusionFPDim_map k E.equiv.functor
-    (fun _ _ => (Functor.Monoidal.μIso _ _ _).symm)
-    (Functor.Monoidal.εIso _).symm A).symm.trans e
+  rw [fpDim_cosetClass] at e
+  exact (fpDim_mapEmbedding E.equiv.functor E.equiv.fullyFaithfulFunctor (of ha)).symm.trans e
+
+attribute [local instance] precomposeBraided subgroup_nonzero
+
+include E in
+omit [Finite G] [NeZero (Nat.card G : k)] [IsAlgClosed k] in
+theorem model_transparent (Y X : C) : Centralizes X Y :=
+  (centralizes_map_iff E.equiv.functor X Y).mp (centralizes_of_symmetric _ _)
+
+/-- In a chosen ordinary group model the free functor for any connected
+étale algebra is subgroup restriction, with its tensor structure. -/
+theorem subgroup_restriction
+    (h : E.subgroupClasses (of ha) = OrderDual.toDual (SubgroupOrbit.mk (ConjAct G) H)) :
+    letI := ha.1.1
+    ∃ (R : LinearBraidedEquivalence k (LocalModules A) (FDRep k H))
+      (e : LocalModules.freeOn (𝟭 C) A (E.model_transparent A) ⋙ R.equiv.functor ≅
+        E.equiv.functor ⋙ restrict k H), e.hom.IsMonoidal := by
+  let := ha.1.1
+  obtain ⟨i⟩ := (of_eq_of_iff (ha.map E.equiv.functor E.equiv.fullyFaithfulFunctor)
+    (cosetAlgebra_etale k G H)).mp ((E.subgroupClasses_eq_iff _ _).mp h)
+  let R := E.condensationEquivalence (B := (cosetAlgebra k G H).X) ha.1.2 i
+  let L := LocalModules.freeOn (𝟭 C) A (E.model_transparent A)
+  let T := cosetCondensation k H
+  obtain ⟨a,ma⟩ := E.condensationFree ha.1.2 i (E.model_transparent A) (coset_transparent k H)
+  let b : L ⋙ (R.equiv.functor ⋙ T.equiv.functor) ≅ E.equiv.functor ⋙ restrict k H :=
+    (Functor.associator L R.equiv.functor T.equiv.functor).symm ≪≫
+      Functor.isoWhiskerRight a T.equiv.functor ≪≫
+      Functor.associator E.equiv.functor (freeCoset k H) T.equiv.functor ≪≫
+      Functor.isoWhiskerLeft E.equiv.functor (freeCosetLocal k H)
+  have mb : b.hom.IsMonoidal := by
+    simp only [b,Iso.trans_hom,Iso.symm_hom,Functor.isoWhiskerRight_hom,
+      Functor.isoWhiskerLeft_hom]
+    infer_instance
+  exact ⟨R.trans T,b,mb⟩
 
 theorem subgroup_condensation
     (h : E.subgroupClasses (of ha) = OrderDual.toDual (SubgroupOrbit.mk (ConjAct G) H)) :
     letI := ha.1.1
     Nonempty (LinearBraidedEquivalence k (LocalModules A) (FDRep k H)) := by
   let := ha.1.1
-  obtain ⟨i⟩ := E.localModules_of_class_eq ha (cosetAlgebra_etale k G H)
-    ((E.subgroupClasses_eq_iff _ _).mp h)
-  exact ⟨i.trans (cosetCondensation k H)⟩
+  obtain ⟨R,_⟩ := E.subgroup_restriction ha H h
+  exact ⟨R⟩
 
 include E ha in
 theorem exists_subgroup_condensation :

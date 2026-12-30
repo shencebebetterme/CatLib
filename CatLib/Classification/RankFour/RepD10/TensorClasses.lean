@@ -7,8 +7,6 @@ module
 
 public import CatLib.Classification.RankFour.RepD10.Realization
 public import CatLib.Models.RepD10.TensorClassification
-public import CatLib.FusionCategory.Grothendieck.MarkedClasses
-public import CatLib.FusionCategory.Finiteness.PointedRank
 public import CatLib.NumberTheory.PrimitiveRootCount
 
 /-! # Five marked and three unmarked tensor classes for the dihedral rule
@@ -38,8 +36,7 @@ theorem Marking.ordinary_iff (Q : Marking C) :
 theorem Marking.braidable_iff (Q : Marking C) :
     Nonempty (BraidedCategory C) ↔ (Q.parameter : ℂ) = 1 := by
   refine ⟨fun ⟨_⟩ => Q.untwisted,fun h => ?_⟩
-  obtain ⟨E,m,_,_⟩ := (isTensorEquivalent_iff _ _ _).mp (Q.ordinary_iff.mpr h)
-  exact ⟨(exists_braidingChoice E.functor).choose⟩
+  exact (Q.ordinary_iff.mpr h).braidable_iff.mpr ⟨inferInstance⟩
 
 theorem tensorModel_braidable_iff (z : Root) :
     Nonempty (BraidedCategory (TensorModel z)) ↔ (z : ℂ) = 1 := by
@@ -94,10 +91,10 @@ theorem tensor_classification :
       ((has_tensor_phase P).eq_iff (has_tensor_phase Q)).symm)
 
 def markedClasses : MarkedClass ≃ Root :=
-  marked_classification.classesEquiv.trans (Equiv.subtypeUnivEquiv fun _ => True.intro)
+  marked_classification.labelsEquiv
 
 def tensorClasses : TensorClass ≃ Fin 3 :=
-  tensor_classification.classesEquiv.trans (Equiv.subtypeUnivEquiv fun _ => True.intro)
+  tensor_classification.labelsEquiv
 
 theorem card_marked : Nat.card MarkedClass = 5 :=
   (Nat.card_congr markedClasses).trans (Complex.natCard_pow_eq 5 one_ne_zero)
@@ -119,6 +116,12 @@ theorem marked_forget_iff (x y : MarkedClass) :
       (markedClasses x : ℂ) = markedClasses y ∨ (markedClasses x : ℂ) = (markedClasses y : ℂ)⁻¹ :=
   tensorClasses.injective.eq_iff.symm.trans ((forget_marking x).eq_iff (forget_marking y))
 
+/-- The relation on associator phases is the actual table group orbit. -/
+theorem marked_orbit_iff (x y : MarkedClass) :
+    (∃ σ : Model.repD10.table.automorphisms, σ • x = y) ↔
+      (markedClasses x : ℂ) = markedClasses y ∨ (markedClasses x : ℂ) = (markedClasses y : ℂ)⁻¹ :=
+  (Realization.forgetMarking_eq_iff ℂ laws x y).symm.trans (marked_forget_iff x y)
+
 private theorem card_phases (t : Fin 3) :
     Nat.card {z : Root // HasPhase t z} = if t = 0 then 1 else 2 := by
   split_ifs with h
@@ -128,44 +131,36 @@ private theorem card_phases (t : Fin 3) :
       Subtype.ext (Subtype.ext (x.property.one_iff.mpr rfl))
     exact Nat.card_eq_one_iff_unique.mpr ⟨⟨fun x y => (e x).trans (e y).symm⟩,⟨z⟩⟩
   · have n : phase t ≠ (phase t)⁻¹ := fun eq => h ((phase_eq_inv _ _).mp eq).1
-    let f : Bool → {z : Root // HasPhase t z} := fun b =>
-      if b then ⟨⟨phase t,phase_fifth t⟩,.inl rfl⟩
-      else ⟨⟨(phase t)⁻¹,by rw [inv_pow,phase_fifth,inv_one]⟩,.inr rfl⟩
-    have inj : Function.Injective f := by
-      intro b c e
-      have d := congrArg (fun i => (i.val : ℂ)) e
-      cases b <;> cases c
-      · rfl
-      · exact (n d.symm).elim
-      · exact (n d).elim
-      · rfl
-    have sur : Function.Surjective f := by
-      intro x
-      rcases x.property with e|e
-      · exact ⟨true,Subtype.ext (Subtype.ext e.symm)⟩
-      · exact ⟨false,Subtype.ext (Subtype.ext e.symm)⟩
-    rw [← Nat.card_congr (Equiv.ofBijective f ⟨inj,sur⟩),Nat.card_eq_fintype_card]
-    decide
+    let z : {z : Root // HasPhase t z} := ⟨⟨phase t,phase_fifth t⟩,.inl rfl⟩
+    let w : {z : Root // HasPhase t z} :=
+      ⟨⟨(phase t)⁻¹,by rw [inv_pow,phase_fifth,inv_one]⟩,.inr rfl⟩
+    refine (Nat.card_eq_two_iff' z).mpr ⟨w,fun e =>
+      n (congrArg (fun x => (x.val : ℂ)) e.symm),?_⟩
+    intro x ne
+    rcases x.property with e | e
+    · exact (ne (Subtype.ext (Subtype.ext e))).elim
+    · exact Subtype.ext (Subtype.ext e)
 
 /-- Only the ordinary tensor class identifies the two possible markings. -/
 theorem card_marked_fiber (x : TensorClass) :
     Nat.card {y : MarkedClass // Realization.forgetMarking ℂ laws y = x} =
       if x = ordinary then 1 else 2 := by
-  let e := markedClasses.subtypeEquiv
-    (p := fun y => Realization.forgetMarking ℂ laws y = x)
-    (q := fun z : Root => HasPhase (tensorClasses x) z)
-    (fun y => by
-      constructor
-      · rintro rfl
-        exact forget_marking y
-      · intro h
-        exact tensorClasses.injective ((forget_marking y).unique h))
+  let e := marked_classification.markingFiberEquiv tensor_classification x (Equiv.refl Root)
+    (fun z => HasPhase (tensorClasses x) z) (fun P =>
+      ⟨fun w => (has_tensor_phase P).unique w,fun eq => eq ▸ has_tensor_phase P⟩)
   rw [Nat.card_congr e,card_phases,← ordinary_tensor]
   simp only [tensorClasses.injective.eq_iff]
 
 theorem tensor_forget (x : BraidedClass) :
     tensorClasses (BraidedRealization.forgetBraiding ℂ laws x) = 0 := by
   rw [braided_forget,ordinary_tensor]
+
+/-- Every table automorphism lifts precisely on the braidable realizations. -/
+theorem labelHom_surjective_iff (P : Realization ℂ laws) :
+    Function.Surjective P.labelHom ↔ Nonempty (BraidedCategory P.C) :=
+  only_ordinary.labelHom_surjective_iff (braidedClasses.symm 0)
+    (fun z => by rw [card_marked_fiber]; split_ifs <;> simp_all)
+    P (markedRepresentative (markedParameter P)) (Marking.tensor P.identification)
 
 theorem card_nonbraidable :
     Nat.card {x : TensorClass // ¬ ∃ y : BraidedClass,

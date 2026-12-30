@@ -157,5 +157,7 @@ public import CatLib.Classification.RankFour.FibonacciSquareUnitary
 public import CatLib.Classification.RankFour.IzumiXu.JointAction
 public import CatLib.Classification.Modular.UnitaryCounts
 public import CatLib.Classification.UnitaryBraidedCounts
+public import CatLib.Classification.LowRankUnitaryCriteria
+public import CatLib.Classification.Modular.MarkedOrbit
 
 /-! # Classification theorems by rank -/

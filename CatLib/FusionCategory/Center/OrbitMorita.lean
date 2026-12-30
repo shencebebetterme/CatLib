@@ -6,9 +6,9 @@ Created: 2026-12-10 09:25:14 +08:00
 module
 
 public import CatLib.FusionCategory.ModuleComponent
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctorLinear
 public import CatLib.FusionCategory.Center.CentralTranslationDominance
 public import CatLib.TensorCategory.Module.RestrictEndofunctors
-public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 
 /-! # Morita duals on an orbit component
 
@@ -74,8 +74,6 @@ theorem morita_of_orbit_action (hf : ∀ b (m : (P).FullSubcategory), (P) ((F.ob
     intro b d f r
     apply ObjectProperty.hom_ext; apply ModuleFunctor.Hom.ext; ext n
     exact congrArg (fun t => t.hom.hom.app n.obj) (F.map_smul r f)
-  let : (reversedFunctor K).Additive := inferInstanceAs (unmopFunctor B ⋙ K ⋙ mopFunctor _).Additive
-  let : (reversedFunctor K).Linear k := inferInstanceAs ((unmopFunctor B ⋙ K ⋙ mopFunctor _).Linear k)
   apply morita_of_dominant_dualFunctor k sem irr (reversedFunctor K) _ dim
   apply DualModuleCategory.dominant_of_centralTranslations k sem irr
   intro Z

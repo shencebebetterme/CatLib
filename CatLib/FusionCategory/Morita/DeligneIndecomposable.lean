@@ -6,6 +6,7 @@ Created: 2026-12-27 15:05:29 +08:00
 module
 
 public import CatLib.CategoryTheory.Abelian.DeligneProduct.Solvable.Fusion
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.CategoryTheory.Semisimple.DeligneUniversal
 public import CatLib.TensorCategory.Module.BlockMoritaIdeals
 public import CatLib.TensorCategory.Module.MultifusionSandwichFunctor
@@ -38,7 +39,6 @@ theorem IsIndecomposableMultitensorCategory.reverse (hc : IsIndecomposableMultit
     letI := MultifusionCategory.reverseTensor k C
     IsIndecomposableMultitensorCategory Cᴹᵒᵖ := by
   let := MultifusionCategory.reverseTensor k C
-  let : (mopFunctor C).IsEquivalence := inferInstanceAs (mopEquiv C).functor.IsEquivalence
   intro S T hs ht disj _
   let := hs.toIsSerreClass
   have h : IsSerreTensorIdeal (S.inverseImage (mopFunctor C)) := {

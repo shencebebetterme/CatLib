@@ -13,6 +13,9 @@ import CatLib.FusionCategory.Fermionic.Fiber
 import CatLib.FusionCategory.Fermionic.Torsor
 import CatLib.FusionCategory.Fermionic.Four
 import CatLib.FusionCategory.Unitarity.Deligne
+import CatLib.FusionCategory.Unitarity.Boson
+import CatLib.FusionCategory.Fermionic.HilbertExtension
+import CatLib.FusionCategory.Fermionic.PseudoUnitary
 import CatLib.FusionCategory.Fermionic.UnitaryGluing
 import CatLib.FusionCategory.Fermionic.EvenClosures
 import CatLib.FusionCategory.Fermionic.LevelTwo
@@ -140,15 +143,36 @@ open CatLib
 #print axioms BosonAlgebra.normalized
 #print axioms BosonAlgebra.normalized_etale
 #print axioms Fermionic.diagonal_with
-#print axioms Fermionic.HasUnitary
-#print axioms Fermionic.HasUnitary.tensor
-#print axioms Fermionic.unitary_model
+#print axioms Witt.HasUnitary
+#print axioms Witt.HasUnitary.tensor
+#print axioms Witt.unitary_model
+#print axioms GradedHilbert.UnitaryModel.deligneProduct
+#print axioms LocalModules.unitaryModel
+#print axioms Fermionic.Extends.unitary_target
 #print axioms Fermionic.unitary_condensation
+#print axioms FusionImage.globalDim_of_index_two
+#print axioms SuperWitt.IsMinimalExtension.globalDim_eq
+#print axioms Fermionic.Extends.globalDim_eq
+#print axioms Fermionic.Extends.pseudoUnitary_iff
+#print axioms Fermionic.Extends.unitaryModel_iff
+#print axioms SuperWitt.baseChange_eq_classOf_iff_unitarizable
 #print axioms Fermionic.Extends.unitary_shift
 #print axioms Fermionic.UnitaryExtends
 #print axioms Fermionic.unitary_inclusion
 #print axioms Fermionic.unitary_iff
 #print axioms Fermionic.UnitaryExtends.shift
+
+-- The input categories require Hilbert presentations only on the base
+-- and the translating factor. The output includes an actual dagger.
+example {B : SuperWitt.Model ℂ} {X Y : Witt.Model ℂ}
+    (h : Fermionic.Extends B X)
+    (b : Nonempty (GradedHilbert.UnitaryModel B.C))
+    (y : Nonempty (GradedHilbert.UnitaryModel Y.C))
+    (f : Y.HasFermion) (d : fusionGlobalFPDim (C := Y.C) ℂ = 4) :
+    ∃ U : Witt.Model ℂ, Witt.HasUnitary U ∧ Fermionic.Extends B U ∧
+      Witt.classOf U = Witt.classOf X + Witt.classOf Y :=
+  h.unitary_shift (h.unitaryModel_iff.mpr b) y f d
+
 #print axioms Fermionic.ising_comparison
 #print axioms Fermionic.unitary_generator
 #print axioms Fermionic.UnitaryExtends.rotate
@@ -158,7 +182,7 @@ open CatLib
 #print axioms Fermionic.UnitaryExtends.card
 
 -- Theorem 3.16.
-#print axioms Fermionic.unitary_subcategory
+#print axioms ClosedSimpleClasses.unitaryFusionCategory
 #print axioms Fermionic.Extends.unitary_base
 #print axioms SlTwo.SU2.even_half
 #print axioms SlTwo.SU2.slight_even
@@ -249,6 +273,8 @@ open CatLib
 #print axioms Fermionic.Zest.embedding
 #print axioms Fermionic.Zest.minimal
 #print axioms Fermionic.Zest.global
+#print axioms Fermionic.Zest.globalDim_eq
+#print axioms Fermionic.Zest.pseudoUnitary_iff
 #print axioms Fermionic.Zest.pseudoUnitary
 #print axioms Fermionic.Zest.fp
 #print axioms Fermionic.Zest.trace
@@ -343,9 +369,9 @@ example {B : SuperWitt.Model ℂ} {X Y : Witt.Model ℂ}
 #print axioms Fermionic.unitary_iff_baseChange
 #print axioms Fermionic.card_unitary
 #print axioms Fermionic.unitary_representative
+#print axioms Fermionic.Extends.unitaryModel
 #print axioms Fermionic.Extends.pseudoUnitary
 #print axioms Fermionic.unitary_two
-#print axioms Fermionic.split_products
 
 section
 open Fermionic.Zest.Marked
@@ -362,18 +388,6 @@ example (x y : Classes B) :
     (∃ n : ZMod 8, n +ᵥ x = y) ↔ (forget y -ᵥ forget x : ZMod 16).val % 2 = 0 :=
   orbit_iff x y
 
-#print axioms Fermionic.Zest.Marked.zest
-#print axioms Fermionic.Zest.Marked.zest_cls
-#print axioms Fermionic.Zest.Marked.invariant_iterate
-#print axioms Fermionic.Zest.Marked.eight_distinct
-#print axioms Fermionic.Zest.Marked.Shift.comp
-#print axioms Fermionic.Zest.Marked.Shift.trivial
-#print axioms Fermionic.Zest.Marked.two_shift
-#print axioms Fermionic.Zest.Marked.four_iterates
-#print axioms Fermionic.Zest.Marked.periodic
-#print axioms Fermionic.Zest.Marked.action
-#print axioms Fermionic.Zest.Marked.generator
-#print axioms Fermionic.Zest.Marked.free
 #print axioms Fermionic.Zest.Marked.classesEquiv
 #print axioms Fermionic.Zest.Marked.card
 #print axioms Fermionic.Zest.Marked.charge_shift_iff

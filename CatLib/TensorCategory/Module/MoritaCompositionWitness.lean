@@ -55,7 +55,6 @@ theorem transOfFaithful {R : Type v} [Category.{u} R] [Abelian R] [Linear k R]
     moritaEssentiallySurjective k exactM faithful R lin (RestrictAction.exact r exactR)
   let := RightExactModuleFunctor.abelian k C M N
   let := precompositionLinearModuleCategory k exactM exactN
-  let : T.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.toModuleFunctor
   let t'' := t'.transport T
   let H := moritaHomEquivalence k M exactM exactN exactN faithful
   let : H.functor.Monoidal := moritaHom_monoidal k M exactN

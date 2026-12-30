@@ -20,13 +20,17 @@ namespace CatLib
 open CategoryTheory MonoidalCategory MonoidalOpposite Functor.LaxMonoidal
 variable {C D : Type*} [Category* C] [Category* D]
 
+instance (B : Type*) [Category* B] : (mopFunctor B).IsEquivalence :=
+  inferInstanceAs (mopEquiv B).functor.IsEquivalence
+
+instance (B : Type*) [Category* B] : (unmopFunctor B).IsEquivalence :=
+  inferInstanceAs (unmopEquiv B).functor.IsEquivalence
+
 /-- Underlying functor after undoing the reversal of both tensor products. -/
 def unreversedFunctor (F : Cᴹᵒᵖ ⥤ Dᴹᵒᵖ) : C ⥤ D := mopFunctor C ⋙ F ⋙ unmopFunctor D
 
 instance (F : Cᴹᵒᵖ ⥤ Dᴹᵒᵖ) [F.IsEquivalence] : (unreversedFunctor F).IsEquivalence := by
   unfold unreversedFunctor
-  let : (mopFunctor C).IsEquivalence := inferInstanceAs (mopEquiv C).functor.IsEquivalence
-  let : (unmopFunctor D).IsEquivalence := inferInstanceAs (unmopEquiv D).functor.IsEquivalence
   infer_instance
 
 variable [MonoidalCategory C] [MonoidalCategory D] (F : Cᴹᵒᵖ ⥤ Dᴹᵒᵖ) [F.Monoidal]
@@ -49,6 +53,17 @@ def reversedFunctor (F : C ⥤ D) : Cᴹᵒᵖ ⥤ Dᴹᵒᵖ := unmopFunctor C 
 /-- Simultaneous reversal of a categorical equivalence. -/
 def reversedEquivalence (e : C ≌ D) : Cᴹᵒᵖ ≌ Dᴹᵒᵖ :=
   (unmopEquiv C).trans (e.trans (mopEquiv D))
+
+instance (F : C ⥤ D) [F.Full] : (reversedFunctor F).Full := by
+  unfold reversedFunctor
+  infer_instance
+
+instance (F : C ⥤ D) [F.Faithful] : (reversedFunctor F).Faithful := by
+  unfold reversedFunctor
+  infer_instance
+
+instance (F : C ⥤ D) [F.IsEquivalence] : (reversedFunctor F).IsEquivalence :=
+  inferInstanceAs (reversedEquivalence F.asEquivalence).functor.IsEquivalence
 
 variable [MonoidalCategory C] [MonoidalCategory D] (G : C ⥤ D) [G.Monoidal]
 

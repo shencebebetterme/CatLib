@@ -39,7 +39,7 @@ def pointedLabels (h : IsPointedTensorCategory (C := C)) (nd : IsMugerNondegener
   have val (i : A) : toSkeleton (e i).rep = (u i).val := by
     rw [← simpleClassEquivTensorUnits_val h]
     simp [e]
-  let s := split_of_isAlgClosed C k
+  let s := hasScalarEnd_unit k (C := C)
   let b : A →* A →* kˣ := MonoidHom.mk' (fun i =>
     MonoidHom.mk' (fun j => monodromy s (u i) (u j)) (fun j l => by
       rw [map_mul,monodromy_comm,monodromy_mul,monodromy_comm s (u j),

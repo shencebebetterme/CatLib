@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Dimension.LocalGlobal
 public import CatLib.FusionCategory.Center.IdentityAut
-public import CatLib.CategoryTheory.Monoidal.InvertibleMap
+public import CatLib.CategoryTheory.Monoidal.SkeletonUnits
 
 /-! # Invertible constituents of a branch
 
@@ -38,10 +38,8 @@ theorem skeleton_map (g : (Skeleton C)ˣ) :
 /-- The map on invertible classes sends objects to their functorial images. -/
 theorem image_unit {X : C} (hx : IsTensorInvertible X) :
     (Units.map (Skeleton.monoidHom F)) ((isTensorInvertible_iff_isUnit X).mp hx).unit =
-      ((isTensorInvertible_iff_isUnit _).mp (hx.map F)).unit := by
-  apply Units.ext
-  change toSkeleton (F.obj ((fromSkeleton C).obj (toSkeleton X))) = toSkeleton (F.obj X)
-  exact toSkeleton_eq_toSkeleton_iff.mpr ⟨F.mapIso ((skeletonEquivalence C).counitIso.app X)⟩
+      ((isTensorInvertible_iff_isUnit _).mp (hx.map F)).unit :=
+  hx.map_classOf F
 
 end
 

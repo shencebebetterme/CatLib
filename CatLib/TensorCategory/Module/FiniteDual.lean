@@ -6,6 +6,7 @@ Created: 2026-12-27 15:53:27 +08:00
 module
 
 public import CatLib.TensorCategory.Module.FiniteFunctorCategory
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctorLinear
 public import CatLib.TensorCategory.Module.DoubleDualExact
 public import CatLib.TensorCategory.Module.FunctorColimit
 public import CatLib.TensorCategory.Module.DualLinear
@@ -43,7 +44,6 @@ theorem finiteAbelian : FiniteAbelianCategory k D := by
   let := RightExactModuleFunctor.abelian k C M M
   let := RightExactModuleFunctor.finiteAbelian k C M M
   let e := unmopEquiv (RightExactModuleFunctor C M M k)
-  let : e.functor.Linear k := inferInstanceAs ((unmopFunctor _).Linear k)
   exact FiniteAbelianCategory.ofLinearEquivalence k e
 
 omit [FiniteAbelianCategory k M] [LinearModuleCategory C M k] in

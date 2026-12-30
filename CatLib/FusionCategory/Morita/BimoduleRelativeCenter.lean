@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Morita.RightTranslations
 public import CatLib.TensorCategory.Module.RightExactBimodule
-public import CatLib.TensorCategory.Module.AutomaticAdditivity
+public import CatLib.TensorCategory.ModuleCategory.AutomaticLinearity
 
 /-!
 # Bimodule endofunctors as a relative Drinfeld center
@@ -40,12 +40,8 @@ local notation "B" => BimoduleFunctor C D P P
 
 /-- All bimodule endofunctors in this setting are right exact, since the action
 is additive in the tensor variable and every object of `M` is projective. -/
-theorem endofunctor_rightExact (T : B) : rightExactLinear k P P T.toFunctor := by
-  let := Abelian.hasFiniteBiproducts (C := C)
-  let (m : P) : (actionRight C m).Additive := Functor.additive_of_preserves_binary_products _
-  let := T.toModuleFunctor.additiveOfAction
-  let (m : P) : Projective m := projective_of_semisimple M.semisimple _
-  exact ⟨(exact_of_all_projective T.toFunctor).2, M.functor_linear M T⟩
+theorem endofunctor_rightExact (T : B) : rightExactLinear k P P T.toFunctor :=
+  T.toModuleFunctor.rightExact_of_semisimple k M.semisimple
 
 /-- The object of `C*_M` underlying a bimodule endofunctor. -/
 def underlyingDual (T : B) : A := mop ⟨T.toModuleFunctor, M.endofunctor_rightExact T⟩

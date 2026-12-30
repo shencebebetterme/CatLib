@@ -7,6 +7,7 @@ module
 The algebra of internal endomorphisms of a generator is separable when the dual category is
 semisimple, and connected when the generator is simple.
 -/
+public import CatLib.TensorCategory.ModuleCategory.ActionFunctors
 public import CatLib.FusionCategory.Ostrik.Lineator
 public import CatLib.TensorCategory.Module.AlgebraObjects
 public import Mathlib.Algebra.Module.Submodule.Defs
@@ -132,14 +133,5 @@ theorem homActIso_associativity (hiso : ∀ (X : C) (n : M), IsIso (tau ih X n))
     whiskerLeft_actionHomLeft, Category.assoc, Category.assoc]
 
 end Section
-
-variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
-  [MonoidalCategory C] {M : Type u₂} [Category.{v₂} M] [Preadditive M] [Linear k M]
-  [MonoidalLeftAction C M] [ActionLinear k C M] {m : M} (ih : ∀ n : M, InternalHom C m n)
-
-include k in
-/-- The functor `X ↦ X ⊙ₗ m` is additive when the action is bilinear. -/
-theorem actionRight_additive (m : M) : (actionRight C m).Additive :=
-  ⟨fun {_ _} {f g} => ActionLinear.add_actionHomLeft (k := k) f g m⟩
 
 end CatLib.TensorCategory.Ostrik

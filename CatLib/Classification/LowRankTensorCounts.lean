@@ -60,16 +60,9 @@ theorem counts_by_rank : FusionModel.counts.{u,v} family =
   rw [two, three, RankFour.counts_eq_sum, RankFive.counts_eq_sum]
 
 /-- Ranks two to five, including categories that admit no braiding. -/
-theorem counts : FusionModel.counts.{u,v} family =
-    (115 + 2 * RankFour.perronCount .evenPart2D2, 140, 220) := by
+theorem counts : FusionModel.counts.{u,v} family = (117,140,220) := by
   rw [counts_by_rank, RankTwo.counts, RankThree.counts, RankFour.counts, RankFive.counts]
-  refine Prod.ext ?_ rfl
-  simp only [Prod.fst_add]
-  ring
-
-theorem tensor_count_lower : 117 ≤ (FusionModel.counts.{u,v} family).1 := by
-  rw [counts_by_rank, RankTwo.counts, RankThree.counts, RankFive.counts]
-  exact Nat.add_le_add_right (Nat.add_le_add_left RankFour.tensor_count_lower.{u,v} 19) 45
+  rfl
 
 /-- Add the unit rule to the catalogue of ranks two through five. -/
 def allEntries : Unit ⊕ Row → Entry := Sum.elim RankOne.entry entry
@@ -95,11 +88,10 @@ theorem sum_allEntries {M : Type*} [AddCommMonoid M] (f : Entry → M) :
 /-- Including the tensor unit category adds one class of each kind. -/
 theorem counts_through_five :
     FusionModel.counts.{u,v} (fun P => Nat.card (SimpleClass P.carrier) ≤ 5) =
-      (116 + 2 * RankFour.perronCount .evenPart2D2, 141, 221) := by
+      (118,141,221) := by
   rw [Entry.counts_eq_sum allEntries allEntries_separated through_five_supported,
     sum_allEntries Entry.counts, RankOne.entry_counts,
     ← Entry.counts_eq_sum entry separated (rank_iff_supported.{u,v}), counts]
-  refine Prod.ext ?_ rfl
-  simp only [Prod.fst_add,← add_assoc]
+  rfl
 
 end CatLib.LowRankRules

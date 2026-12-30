@@ -30,9 +30,6 @@ namespace Diagram
 theorem Equivalent.swapTensor {X Y : Diagram k Cᴹᵒᵖ A} (h : X.Equivalent Y) :
     X.swapTensor.Equivalent Y.swapTensor := by
   obtain ⟨H,hm,hl,he,a,b,ha,hb⟩ := h
-  let : (reversedFunctor H).IsEquivalence :=
-    inferInstanceAs (reversedEquivalence H.asEquivalence).functor.IsEquivalence
-  let : (reversedFunctor H).Linear k := by unfold reversedFunctor; infer_instance
   let u : X.swapTensor.first ⋙ reversedFunctor H ≅ Y.swapTensor.first :=
     NatIso.ofComponents (fun c => (b.app (mop c)).mop)
       (fun f => congrArg Quiver.Hom.mop (b.hom.naturality f.mop))

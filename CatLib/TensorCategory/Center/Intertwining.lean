@@ -6,6 +6,7 @@ Created: 2026-12-19 17:11:00 +08:00
 module
 
 public import CatLib.TensorCategory.Center.InnerDescent
+public import CatLib.TensorCategory.Distinguished.CrossingComparison
 public import CatLib.CategoryTheory.Monoidal.Isomorphic
 
 /-! # Intertwiners of two realizations of a central functor -/
@@ -24,37 +25,13 @@ variable {B D : Type*} [Category* B] [Category* D] [MonoidalCategory B] [Monoida
     (S R : B ⥤ D) [S.Monoidal] [R.Monoidal]
 
 /-- A tensor-compatible family comparing the actions through a fixed object. -/
-structure Intertwiner (m : D) where
-  iso : ∀ X, S.obj X ⊗ m ≅ m ⊗ R.obj X
-  natural : ∀ {X Y} (f : X ⟶ Y), S.map f ▷ m ≫ (iso Y).hom = (iso X).hom ≫ m ◁ R.map f
-  tensor : ∀ X Y, μ S X Y ▷ m ≫ (iso (X ⊗ Y)).hom =
-    (α_ _ _ _).hom ≫ S.obj X ◁ (iso Y).hom ≫ (α_ _ _ _).inv ≫
-      (iso X).hom ▷ R.obj Y ≫ (α_ _ _ _).hom ≫ m ◁ μ R X Y
+abbrev Intertwiner (m : D) :=
+  Radford.Crossing (F := S) (G := R) (μIso S) (μIso R) m
 
 def intertwine (K : D ⥤ D) [K.Monoidal] {m : D} (i : S ≅ R ⋙ K) [i.hom.IsMonoidal]
     (s : Radford.Crossing (F := K) (G := 𝟭 D) (μIso K) (μIso (𝟭 D)) m) :
-    Intertwiner S R m where
-  iso X := whiskerRightIso (i.app X) m ≪≫ s.iso (R.obj X)
-  natural {X Y} f := by
-    change _ ≫ i.hom.app Y ▷ m ≫ _ = (i.hom.app X ▷ m ≫ _) ≫ _
-    erw [← comp_whiskerRight_assoc,i.hom.naturality,comp_whiskerRight,Category.assoc,
-      s.natural (R.map f),Category.assoc]
-    rfl
-  tensor X Y := by
-    have h := NatTrans.IsMonoidal.tensor (τ := i.hom) X Y
-    change _ = _ ≫ μ K (R.obj X) (R.obj Y) ≫ K.map (μ R X Y) at h
-    change _ ≫ i.hom.app (X ⊗ Y) ▷ m ≫ _ = _
-    erw [← comp_whiskerRight_assoc,h,comp_whiskerRight,comp_whiskerRight,
-      Category.assoc,Category.assoc,s.natural (μ R X Y),← Category.assoc (μ K _ _ ▷ m),
-      s.tensor]
-    dsimp only [Iso.trans_hom,whiskerRightIso_hom,Iso.app_hom,Functor.id_map,Functor.id_obj]
-    change _ ≫ (_ ≫ _ ≫ _ ≫ _ ≫ _ ≫ m ◁ 𝟙 _) ≫ _ = _
-    rw [whiskerLeft_id,Category.comp_id,tensorHom_def',comp_whiskerRight]
-    simp only [Category.assoc]
-    erw [associator_naturality_left_assoc,← whisker_exchange_assoc,
-      associator_inv_naturality_left_assoc,associator_naturality_middle_assoc,whiskerLeft_comp,
-      comp_whiskerRight]
-    simp only [Category.assoc]
+    Intertwiner S R m :=
+  (s.whisker R).changeSource ⟨i, NatTrans.IsMonoidal.tensor (τ := i.hom)⟩
 
 section
 variable {V : Type*} [Category* V] [MonoidalCategory V]
@@ -96,8 +73,7 @@ theorem of_square (J : V ⥤ Center N) [J.Monoidal] [J.IsEquivalence]
     cancel_left _ _ J (d.trans <| (t.whiskerLeft H).trans <| (assoc _ _ _).symm.trans <|
       (c.symm.whiskerRight K).trans (assoc _ _ _))
   obtain ⟨w,hw⟩ := a
-  choose U ev bij using fun X : N => exists_end k X
-  obtain ⟨m,hm,⟨s⟩⟩ := exists_crossing (k := k) K w (adjunction U ev bij).2
+  obtain ⟨m,hm,⟨s⟩⟩ := crossing_of_trivial_lift (k := k) K w
   obtain ⟨i,hi⟩ := t
   exact ⟨m,hm,⟨intertwine Q P K i s⟩⟩
 

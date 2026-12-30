@@ -37,7 +37,7 @@ theorem split_products (e : LinearBraidedEquivalence ℂ D.tensorSVec.C B.C) :
       ∀ Y, Extends B Y → ∃! i, RibbonEquivalent Y (D.tensor (U i)) := by
   obtain ⟨A,c,u,⟨f⟩,_,U,p,_⟩ := sVec_sixteen
   have ext (i : Fin 16) : Extends B (D.tensor (U i)) := by
-    obtain ⟨⟨j,_⟩,_,_⟩ := unitary_iff.mp (p i).1
+    obtain ⟨⟨j,_⟩,_⟩ := unitary_iff.mp (p i).1
     let a : LinearBraidedEmbedding ℂ (SVec ℂ) A.C :=
       { F := f.equiv.functor, ff := f.equiv.fullyFaithfulFunctor }
     exact product_closure (E := U i) e (a.trans j) (p i).2.dim
@@ -45,7 +45,7 @@ theorem split_products (e : LinearBraidedEquivalence ℂ D.tensorSVec.C B.C) :
       classOf D + i.val • classOf Ising.model := by
     obtain ⟨V,v,t⟩ := representatives i.val
     rw [tensor_class, ((p i).2.class_eq v).trans t]
-  exact ⟨U, fun i => ⟨(p i).2,(unitary_iff.mp (p i).1).2.1,ext i⟩, exhausts_of_cycle ext cl⟩
+  exact ⟨U, fun i => ⟨(p i).2,(unitary_iff.mp (p i).1).2,ext i⟩, exhausts_of_cycle ext cl⟩
 
 set_option linter.unusedVariables false in
 /-- Corollary 3.12, as a specialization of the general unitary theorem.

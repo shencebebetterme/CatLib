@@ -62,7 +62,6 @@ def productSlices : (s.relativeProduct.{v,u} g i k).tensor.obj.LeftSlices (D).Fu
 def compare (j : submodules γ M)
     (F : ModuleEquivalence (D).FullSubcategory (N).FullSubcategory j.val.obj.FullSubcategory) :
     ModuleEquivalence (D).FullSubcategory (Q).FullSubcategory (s.shift g j).val.obj.FullSubcategory := by
-  let : F.toFunctor.Linear k := ModuleFunctor.linearOfAction k F.toModuleFunctor
   exact (s.productSlices g i k).compare (s.productSlices g j k) F
     (restricted_rex D (s.shift g i).val k) (restricted_rex D (s.shift g j).val k)
 

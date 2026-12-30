@@ -32,6 +32,7 @@ local notation "P" => PreMetricForm.perp Q (invertibleSupport ha)
 local notation "T" => rightModuleMonad A
 local notation "L" => LocalModules A
 
+omit [IsAlgClosed k] in
 theorem centralizingUnits_le_perp :
     letI := finiteUnits k C
     centralizingUnits A ≤ (P) := by
@@ -100,7 +101,7 @@ theorem centralInduction_q (x : centralizingUnits A) :
   let : Simple (Y ⊗ Y) := (inv.tensor inv).simple
   let e : Y ≅ rep (ha.centralInduction x) := (fromSkeletonToSkeletonIso Y).symm
   exact Units.ext (smul_left_injective k (id_nonzero (Y ⊗ Y))
-    ((self_spec_of_iso (split_of_isAlgClosed L k) e).symm.trans (centralLine_braiding k A x)))
+    ((self_spec_of_iso (hasScalarEnd_unit k (C := L)) e).symm.trans (centralLine_braiding k A x)))
 
 variable (p : pointedSubcategory A)
 local notation "φ" => Units.map (Skeleton.monoidHom (Monad.free (rightModuleMonad A)))

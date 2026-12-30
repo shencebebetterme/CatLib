@@ -7,7 +7,7 @@ module
 
 public import CatLib.Models.FiniteGroupRepresentations.Etale
 public import CatLib.Models.FiniteGroupRepresentations.BraidedRestriction
-public import CatLib.FusionCategory.TransparentDescent
+public import CatLib.FusionCategory.TransparentComparison
 public import CatLib.FusionCategory.CondensationTransport
 
 /-! # Condensation of functions on a coset space
@@ -26,11 +26,13 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 700000
 
 universe u
-variable (k : Type u) [Field k] {G : Type u} [Group G] [Finite G] (H : Subgroup G)
+variable (k : Type u) [Field k] {G : Type u} [Group G] (H : Subgroup G)
 
-local instance : (restrict k H).Braided := precomposeBraided k H.subtype
-local instance : (restrict k H).Additive := ⟨by intros; rfl⟩
-local instance : (restrict k H).Linear k := ⟨by intros; rfl⟩
+theorem restrict_additive : (restrict k H).Additive := ⟨by intros; rfl⟩
+theorem restrict_linear : (restrict k H).Linear k := ⟨by intros; rfl⟩
+
+attribute [local instance] precomposeBraided restrict_additive restrict_linear
+variable [Finite G]
 
 local notation "Alg" => cosetAlgebra k G H
 local notation "R" => restrict k H
@@ -61,6 +63,9 @@ def cosetCharacter : (R).mapMon.obj Alg ⟶ Mon.trivial (FDRep k H) := by
     intro f g
     rfl
 
+theorem coset_transparent (V : FDRep k G) : Centralizes V (Alg).X :=
+  centralizes_of_symmetric V _
+
 variable [IsAlgClosed k] [NeZero (Nat.card G : k)]
 
 omit [IsAlgClosed k] [Finite G] in
@@ -82,23 +87,47 @@ theorem coset_dimension :
 
 /-- Restriction descends to the category of all modules over the coset algebra. -/
 def cosetModuleEquivalence :
-    letI := RightModules.braidedOfTransparent (Alg).X (fun V => SymmetricCategory.symmetry V _)
+    letI := RightModules.braidedOfTransparent (Alg).X (coset_transparent k H)
     LinearBraidedEquivalence k (RightModules (Alg).X) (FDRep k H) :=
-  RightModules.augmentedEquivalence (k := k) (A := (Alg).X) (R) (fun V => centralizes_of_symmetric V (Alg).X)
+  RightModules.augmentedEquivalence (k := k) (A := (Alg).X) (R) (coset_transparent k H)
     (cosetAlgebra_etale k G H) (restrict_dominant k H) (cosetCharacter k H)
     (coset_dimension k H)
 
 /-- Condensation of the function algebra of `G/H` yields `Rep(H)`. -/
 def cosetCondensation : LinearBraidedEquivalence k (LocalModules (Alg).X) (FDRep k H) :=
-  LocalModules.augmentedEquivalence (k := k) (A := (Alg).X) (R) (fun V => centralizes_of_symmetric V (Alg).X)
+  LocalModules.augmentedEquivalence (k := k) (A := (Alg).X) (R) (coset_transparent k H)
     (cosetAlgebra_etale k G H) (restrict_dominant k H) (cosetCharacter k H)
     (coset_dimension k H)
 
 /-- Free induction followed by descent is naturally isomorphic to subgroup
 restriction. -/
 def freeCosetCondensation :
-    letI := RightModules.braidedOfTransparent (Alg).X (fun V => SymmetricCategory.symmetry V _)
+    letI := RightModules.braidedOfTransparent (Alg).X (coset_transparent k H)
     (rightModuleMonad (Alg).X).free ⋙ (cosetModuleEquivalence k H).equiv.functor ≅ R :=
   RightModules.augmentedFreeIso (R) (Alg) (cosetCharacter k H)
+
+theorem freeCosetCondensation_monoidal :
+    letI := RightModules.braidedOfTransparent (Alg).X (coset_transparent k H)
+    (freeCosetCondensation k H).hom.IsMonoidal :=
+  RightModules.augmentedEquivalence_free_monoidal (R) (coset_transparent k H)
+    (cosetAlgebra_etale k G H) (restrict_dominant k H) (cosetCharacter k H)
+    (coset_dimension k H)
+
+/-- The canonical local free functor for the algebra of the coset space. -/
+abbrev freeCoset := LocalModules.freeOn (𝟭 (FDRep k G)) (Alg).X (coset_transparent k H)
+
+/-- The local free functor followed by descent recovers restriction as a
+tensor functor. -/
+def freeCosetLocal :
+    freeCoset k H ⋙ (cosetCondensation k H).equiv.functor ≅ R :=
+  LocalModules.augmentedEquivalenceFreeIso (R) (coset_transparent k H)
+    (cosetAlgebra_etale k G H) (restrict_dominant k H) (cosetCharacter k H)
+    (coset_dimension k H)
+
+instance freeCosetLocal_monoidal :
+    (freeCosetLocal k H).hom.IsMonoidal :=
+  LocalModules.augmentedEquivalence_free_monoidal (R) (coset_transparent k H)
+    (cosetAlgebra_etale k G H) (restrict_dominant k H) (cosetCharacter k H)
+    (coset_dimension k H)
 
 end CatLib.FiniteGroupRepresentations

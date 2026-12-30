@@ -67,7 +67,6 @@ def reflectModuleEquivalence (E : ModuleEquivalence D K L) : ModuleEquivalence C
   let d := reverseFiniteMultitensorOfExact k exactM
   let := precompositionLinearModuleCategory k exactM exactN
   let := precompositionLinearModuleCategory k exactM exactP
-  let : E.toFunctor.Linear k := ModuleFunctor.linearOfAction k E.toModuleFunctor
   let x : RightExactModuleFunctor D K L k :=
     ⟨E.toModuleFunctor, ModuleFunctor.equiv_rightExactLinear k E⟩
   let y : RightExactModuleFunctor D L K k :=

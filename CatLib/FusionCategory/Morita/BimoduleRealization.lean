@@ -68,7 +68,6 @@ private theorem realize_with_presentation
     ∃ (F : X ⥤ (BimoduleFunctor C D M.carrier M.carrier)ᴹᵒᵖ)
       (_ : F.Monoidal) (_ : F.Additive) (_ : F.Linear k) (_ : F.IsEquivalence),
       MonoidallyIsomorphic M.centerPair (P ⋙ mapEquivalence F) := by
-  let : R.toFunctor.Linear k := ModuleFunctor.linearOfAction k R.toModuleFunctor
   let L := (R.dualEquivalence k).functor
   let : R.toFunctor.Additive := Functor.additive_of_preserves_binary_products _
   let : L.Additive := ⟨by

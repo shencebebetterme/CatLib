@@ -6,7 +6,7 @@ Created: 2026-12-12 05:54:44 +08:00
 module
 
 public import CatLib.FusionCategory.Center.UnitHalfBraiding
-public import CatLib.CategoryTheory.Linear.SchurIso
+public import CatLib.TensorCategory.UnitScalar
 public import CatLib.TensorCategory.Classification
 
 /-! # Products and orders of central lifts of the unit -/
@@ -43,26 +43,25 @@ def centralUnitPowIso (t : TensorIdentityAut C) (n : ℕ) :
     simpa only [tensorPowerObject, pow_succ'] using
       (whiskerLeftIso t.centralUnit ih ≪≫ centralUnitMulIso t (t ^ n))
 
-/-- In a split fusion category an isomorphism between central unit lifts
-has scalar underlying map. Cancelling it identifies the tensor automorphisms.
-The source category does not need a braiding. -/
-theorem eq_of_centralUnit_iso {k C : Type*} [Field k] [IsAlgClosed k] [Category* C]
-    [FusionCategory k C] (s t : TensorIdentityAut C) (e : s.centralUnit ≅ t.centralUnit) : s = t := by
-  let := FusionCategory.simpleUnit (C := C) k
+/-- An isomorphism between central lifts of the tensor unit has scalar
+underlying map. Cancelling it identifies the tensor automorphisms. -/
+theorem eq_of_centralUnit_iso {k C : Type*} [Field k] [Category* C] [MonoidalCategory C]
+    [Preadditive C] [Linear k C] [MonoidalPreadditive C] [MonoidalLinear k C]
+    [scalar : HasScalarEnd k (𝟙_ C)]
+    (s t : TensorIdentityAut C) (e : s.centralUnit ≅ t.centralUnit) : s = t := by
   let u := (Center.forget C).mapIso e
-  obtain ⟨c, eq⟩ := exists_unit_smul_id (split_of_isAlgClosed C k (𝟙_ C)) u
-  change e.hom.f = (c : k) • 𝟙 (𝟙_ C) at eq
+  let v : 𝟙_ C ⟶ 𝟙_ C := e.hom.f
+  let : IsIso v := u.isIso_hom
+  have nz := endScalar_ne_zero_of_isIso scalar.bijective_algebraMap v
   apply TensorIdentityAut.ext
   intro X
   let cross (r : TensorIdentityAut C) := ((𝟙_ C) ◁ r.app X) ≫ (λ_ X).hom ≫ (ρ_ X).inv
-  let v : 𝟙_ C ⟶ 𝟙_ C := e.hom.f
-  have hv : v = (c : k) • 𝟙 (𝟙_ C) := eq
   have h : v ▷ X ≫ cross t = cross s ≫ X ◁ v := e.hom.comm X
-  rw [hv] at h
+  rw [scalar.eq_smul v] at h
   simp only [MonoidalLinear.smul_whiskerRight, MonoidalLinear.whiskerLeft_smul,
     id_whiskerRight, whiskerLeft_id, Linear.smul_comp, Linear.comp_smul,
     Category.id_comp, Category.comp_id] at h
-  have equal := (smul_right_injective _ c.ne_zero h).symm
+  have equal := (smul_right_injective _ nz h).symm
   change (𝟙_ C) ◁ s.app X ≫ (λ_ X).hom ≫ (ρ_ X).inv =
     (𝟙_ C) ◁ t.app X ≫ (λ_ X).hom ≫ (ρ_ X).inv at equal
   let := (isTensorInvertible_unit (C := C)).isEquivalence_tensorLeft

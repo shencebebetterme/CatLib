@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import CatLib.TensorCategory.Module.ModuleFunctors
+public import CatLib.TensorCategory.ModuleCategory.AutomaticLinearity
 public import CatLib.CategoryTheory.Semisimple.Schur
 public import CatLib.TensorCategory.UnitaryModule
 public import Mathlib.CategoryTheory.Monoidal.Action.LinearFunctor
@@ -29,25 +29,6 @@ universe v₀ u₀ v₁ u₁ v₂ u₂
 namespace CatLib.TensorCategory
 
 open CategoryTheory MonoidalCategory MonoidalLeftAction DaggerCategory
-
-section Linear
-variable (k C M : Type*) [Field k] [Category* C] [Category* M]
-  [MonoidalCategory C] [Abelian C] [Linear k C] [Abelian M] [Linear k M]
-  [MonoidalLeftAction C M] [LinearModuleCategory C M k]
-
-/-- The exact, linear action also gives the unbundled module-category laws. -/
-theorem IsModuleCategory.ofExisting : CatLib.TensorCategory.IsModuleCategory k C M where
-  toAdmitsLocallyFinite := AdmitsLocallyFinite.ofExisting (C := M) k
-  add_actionHomLeft {_ _} f g m := by
-    let := Functor.additive_of_preserves_binary_products (actionRight C m)
-    exact (actionRight C m).map_add
-  actionHomRight_add X {_ _} f g := (actionLeft M X).map_add
-  smul_actionHomLeft r {_ _} f m := (actionRight C m).map_smul r f
-  actionHomRight_smul r X {_ _} f := (actionLeft M X).map_smul r f
-  preservesFiniteLimits_actionRight := LinearModuleCategory.leftExact_right (k := k)
-  preservesFiniteColimits_actionRight := LinearModuleCategory.rightExact_right (k := k)
-
-end Linear
 
 /-- Upgrade an exact linear dagger action using a finite semisimple
 decomposition of each module object. -/

@@ -9,8 +9,6 @@ public import CatLib.Classification.RankFive.RepD14.Classes
 public import CatLib.Classification.RankFive.RepD14.Phase
 public import CatLib.Classification.UniqueBraidable
 public import CatLib.Models.RepD14.TensorClassification
-public import CatLib.FusionCategory.Grothendieck.MarkedClasses
-public import CatLib.FusionCategory.Finiteness.PointedRank
 public import CatLib.NumberTheory.PrimitiveRootCount
 
 /-! # Seven marked and three unmarked tensor classes for the dihedral rule
@@ -40,8 +38,7 @@ theorem Marking.ordinary_iff (Q : Marking C) :
 theorem Marking.braidable_iff (Q : Marking C) :
     Nonempty (BraidedCategory C) ↔ (Q.parameter : ℂ) = 1 := by
   refine ⟨fun ⟨_⟩ => Q.untwisted,fun h => ?_⟩
-  obtain ⟨E,m,_,_⟩ := (isTensorEquivalent_iff _ _ _).mp (Q.ordinary_iff.mpr h)
-  exact ⟨(exists_braidingChoice E.functor).choose⟩
+  exact (Q.ordinary_iff.mpr h).braidable_iff.mpr ⟨inferInstance⟩
 
 theorem tensorModel_braidable_iff (z : Root) :
     Nonempty (BraidedCategory (TensorModel z)) ↔ (z : ℂ) = 1 := by
@@ -96,10 +93,10 @@ theorem tensor_classification :
       (index_iff _ _).symm)
 
 def markedClasses : MarkedClass ≃ Root :=
-  marked_classification.classesEquiv.trans (Equiv.subtypeUnivEquiv fun _ => True.intro)
+  marked_classification.labelsEquiv
 
 def tensorClasses : TensorClass ≃ Fin 3 :=
-  tensor_classification.classesEquiv.trans (Equiv.subtypeUnivEquiv fun _ => True.intro)
+  tensor_classification.labelsEquiv
 
 theorem card_marked : Nat.card MarkedClass = 7 :=
   (Nat.card_congr markedClasses).trans (Complex.natCard_pow_eq 7 one_ne_zero)
@@ -118,6 +115,13 @@ theorem marked_forget_iff (x y : MarkedClass) :
       (markedClasses x : ℂ) = (markedClasses y : ℂ) ^ 4 := by
   rw [← tensorClasses.injective.eq_iff,forget_marking,forget_marking,index_iff]
 
+/-- The relation on associator phases is the actual table group orbit. -/
+theorem marked_orbit_iff (x y : MarkedClass) :
+    (∃ σ : (RankFive.table .repD14).automorphisms, σ • x = y) ↔
+      (markedClasses x : ℂ) = markedClasses y ∨ (markedClasses x : ℂ) = (markedClasses y : ℂ) ^ 2 ∨
+      (markedClasses x : ℂ) = (markedClasses y : ℂ) ^ 4 :=
+  (Realization.forgetMarking_eq_iff ℂ laws x y).symm.trans (marked_forget_iff x y)
+
 def ordinary : TensorClass := Quotient.mk _ IntegralRule.repD14.realization
 
 theorem ordinary_tensor : tensorClasses ordinary = 0 :=
@@ -126,10 +130,8 @@ theorem ordinary_tensor : tensorClasses ordinary = 0 :=
 theorem card_marked_fiber (x : TensorClass) :
     Nat.card {y : MarkedClass // Realization.forgetMarking ℂ laws y = x} =
       if x = ordinary then 1 else 3 := by
-  let e := (markedClasses.trans roots.symm).subtypeEquiv
-    (p := fun y => Realization.forgetMarking ℂ laws y = x)
-    (q := fun i => orbit i = tensorClasses x)
-    (fun y => by rw [← tensorClasses.injective.eq_iff,forget_marking]; rfl)
+  let e := marked_classification.markingFiberEquiv tensor_classification x roots.symm
+    (fun i => orbit i = tensorClasses x) (fun _ => Iff.rfl)
   rw [Nat.card_congr e,card_orbit,← ordinary_tensor]
   simp only [tensorClasses.injective.eq_iff]
 
@@ -158,6 +160,13 @@ theorem card_braidings (P : Realization.{1,0} ℂ laws) :
 theorem card_ribbon_choices (P : Realization.{1,0} ℂ laws) :
     Nat.card (Quotient P.ribbonChoiceSetoid) = if Quotient.mk _ P = ordinary then 3 else 0 :=
   only_ordinary.card_ribbon_choices card_ribbon P
+
+/-- Every table automorphism lifts precisely on the braidable realizations. -/
+theorem labelHom_surjective_iff (P : Realization ℂ laws) :
+    Function.Surjective P.labelHom ↔ Nonempty (BraidedCategory P.C) :=
+  only_ordinary.labelHom_surjective_iff (braidedClasses.symm 0)
+    (fun z => by rw [card_marked_fiber]; split_ifs <;> simp_all)
+    P (markedRepresentative (markedParameter P)) (Marking.tensor P.identification)
 
 theorem card_nonbraidable :
     Nat.card {x : TensorClass // ¬ ∃ y : BraidedClass, (U) y = x} = 2 :=

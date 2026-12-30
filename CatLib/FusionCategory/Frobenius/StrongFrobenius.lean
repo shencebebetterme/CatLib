@@ -51,9 +51,6 @@ private theorem neutral :
   rw [← γ.globalFPDim_neutral_eq, fusionGlobalFPDim_equivalence ℂ e,
     fusionProduct_globalFPDim, ← morita.globalFPDim, pow_two]
 
-include P
-
-omit [Fintype (SimpleClass M)] in
 /-- Pseudo-unitarity of the base passes to its parity-graded extension. -/
 theorem pseudoUnitary (pu : IsPseudoUnitary C) : IsPseudoUnitary B := by
   let := SimpleClass.fintype ℂ C
@@ -64,12 +61,12 @@ theorem pseudoUnitary (pu : IsPseudoUnitary C) : IsPseudoUnitary B := by
   let r := simpleDoubleDualIso (C := D) ℂ
   let t := simpleDoubleDualIso (C := γ.Component 1) ℂ
   let z := simpleDoubleDualIso (C := FusionProduct ℂ C D) ℂ
-  apply pseudoUnitary_of_corner γ P.faithful pu s t
+  apply pseudoUnitary_of_corner γ pu s t
   · rw [categoricalDimOfIso_equivalence ℂ t z e, categoricalDim_deligne ℂ s r z,
       ← morita.categoricalDim s r, pow_two]
   · rw [γ.globalFPDim_neutral_eq, neutral morita e]
 
-include irr ss hd hN
+include P irr ss hd hN
 
 /-- Under the structural odd-product hypotheses, strong FP divisibility follows
 from graded FP divisibility for the ambient category. -/
@@ -91,7 +88,7 @@ theorem strong_of_pseudoUnitary
   apply P.strong_of_graded morita e irr ss hd hN _ J
   intro Y _
   rw [← γ.globalFPDim_neutral_eq]
-  exact graded_divisibility_fpDim h γ P.faithful Y (P.pseudoUnitary morita e pu)
+  exact graded_divisibility_fpDim h γ P.faithful Y (pseudoUnitary morita e pu)
 
 end OddProduct
 

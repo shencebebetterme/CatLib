@@ -5,6 +5,7 @@ Created: 2026-12-11 16:12:12 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Abelian.DominantComposite
 public import CatLib.TensorCategory.FullSubquotients
 
 /-! # Dimension and factorizations of tensor functors (EGNO 6.3.5–6)
@@ -21,21 +22,6 @@ namespace CatLib
 open CategoryTheory FiniteTensorCategory
 
 variable {C E D : Type*} [Category* C] [Category* E] [Category* D]
-
-/-- If the composite is dominant, so is the outer functor. -/
-theorem IsDominant.of_comp_iso {F : C ⥤ E} {G : E ⥤ D} {H : C ⥤ D}
-    (h : IsDominant H) (e : F ⋙ G ≅ H) : IsDominant G := by
-  intro Y
-  obtain ⟨X, S, i, p, hi, hp⟩ := h Y
-  exact ⟨F.obj X, S, i ≫ e.inv.app X, p, inferInstance, hp⟩
-
-/-- Postcomposition by an equivalence preserves dominance. -/
-theorem IsDominant.comp_equivalence_iso {F : C ⥤ E} {G : E ⥤ D} {H : C ⥤ D}
-    (h : IsDominant F) [G.IsEquivalence] (e : F ⋙ G ≅ H) : IsDominant H := by
-  intro Y
-  obtain ⟨X, S, i, p, hi, hp⟩ := h (G.objPreimage Y)
-  exact ⟨X, G.obj S, G.map i ≫ e.hom.app X, G.map p ≫ (G.objObjPreimageIso Y).hom,
-    inferInstance, inferInstance⟩
 
 namespace IsTensorFunctor
 

@@ -92,9 +92,8 @@ theorem exists_action_section_ev (ih : ∀ n : N, InternalHom E m n)
         U ⊴ₗ (d ⊴ₗ q n ≫ (homActIso ih hiso d n).hom) ≫ (homActIso ih hiso U (d ⊙ₗ n)).hom
       rw [Category.assoc, homActIso_associativity, tensor_actionHomRight]
       simp only [Category.assoc, actionHomRight_comp, Iso.inv_hom_id_assoc]
-    have a₁ : ∀ p : N, (actionRight E p).Additive := actionRight_additive k
-    have a₂ : (actionLeft N U).Additive :=
-      ⟨fun {_ _ f g} => ActionLinear.actionHomRight_add (k := k) U f g⟩
+    have a₁ : ∀ p : N, (actionRight E p).Additive := ActionLinear.additive_actionRight k
+    have a₂ : (actionLeft N U).Additive := ActionLinear.additive_actionLeft k U
     rw [← t.avg_shift D U U' n (hD.isUniversalFor (actionRight E (U ⊙ₗ n) ⋙ 𝟭 N))
       (hD.isUniversalFor (actionRight E n ⋙ actionLeft N U ⋙ 𝟭 N)), hs]
     exact ((t.mapFamily (actionLeft N U)).avg_postcomp D b n).trans

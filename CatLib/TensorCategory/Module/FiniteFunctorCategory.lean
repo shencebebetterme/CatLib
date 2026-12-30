@@ -62,8 +62,6 @@ theorem exists_presentation :
     ∃ A B : Mon C, ∃ e : F ≌ LeftActionModules (RightModules B.X) A.X, e.functor.Linear k := by
   obtain ⟨A, ⟨S⟩⟩ := ModuleInternalHom.exists_moduleEquivalence_of_finite (C := C) (M := M) k
   obtain ⟨B, ⟨T⟩⟩ := ModuleInternalHom.exists_moduleEquivalence_of_finite (C := C) (M := N) k
-  let : S.toFunctor.Linear k := ModuleFunctor.linearOfAction k S.toModuleFunctor
-  let : T.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.toModuleFunctor
   let e := ModuleFunctor.congrExact S T k
   exact ⟨A, B, e.trans (evaluate k A B),
     inferInstanceAs ((e.functor ⋙ (evaluate k A B).functor).Linear k)⟩

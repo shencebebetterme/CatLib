@@ -66,22 +66,14 @@ example : Nat.card (Quotient (Realization.tensorSetoid.{u,v} ℂ
 example : RankFive.perronCount .izumiEquivariantization = 2 :=
   RankFive.perronCount_eq .izumiEquivariantization
 
-example : FusionModel.counts.{u,v} LowRankRules.family =
-    (115 + 2 * RankFour.perronCount .evenPart2D2,140,220) :=
+example : FusionModel.counts.{u,v} LowRankRules.family = (117,140,220) :=
   LowRankRules.counts
 
-example : FusionModel.pseudoUnitaryCount.{u,v} LowRankRules.family =
-    78 + RankFour.perronCount .evenPart2D2 :=
+example : FusionModel.pseudoUnitaryCount.{u,v} LowRankRules.family = 79 :=
   LowRankRules.perron_total
 
-example : 117 ≤ (FusionModel.counts.{u,v} LowRankRules.family).1 :=
-  LowRankRules.tensor_count_lower
-
-example : (FusionModel.counts.{u,v} LowRankRules.family).2 = (140,220) :=
-  congrArg Prod.snd LowRankRules.counts
-
-example : (FusionModel.counts.{u,v} (fun P => Nat.card (SimpleClass P.carrier) ≤ 5)).2 = (141,221) :=
-  congrArg Prod.snd LowRankRules.counts_through_five
+example : FusionModel.counts.{u,v} (fun P => Nat.card (SimpleClass P.carrier) ≤ 5) =
+    (118,141,221) := LowRankRules.counts_through_five
 
 example : (RankFour.entry .adjointE8).counts.1 = 8 :=
   RankFour.tensorCounts_of_rule .adjointE8
@@ -113,10 +105,9 @@ example : RankFour.perronCount .adjointE8 = 2 :=
 example : RankFive.perronCount .adjointSU2Level8 = 1 :=
   RankFive.perronCount_eq .adjointSU2Level8
 
-example : 80 ≤ FusionModel.pseudoUnitaryCount.{u,v}
-    (fun P => Nat.card (SimpleClass P.carrier) ≤ 5) := by
-  rw [LowRankRules.perron_count_through_five]
-  exact Nat.add_le_add_left LowRankRules.perron_count_lower 1
+example : FusionModel.pseudoUnitaryCount.{u,v}
+    (fun P => Nat.card (SimpleClass P.carrier) ≤ 5) = 80 :=
+  LowRankRules.perron_count_through_five
 
 #print axioms fusion_bounds_of_rank_le_five
 #print axioms FusionModel.finite_tensor_of_fixed_rank
@@ -125,7 +116,7 @@ example : 80 ≤ FusionModel.pseudoUnitaryCount.{u,v}
 #print axioms RankFive.counts
 #print axioms RankFive.perron_count
 #print axioms LowRankRules.counts_through_five
-#print axioms LowRankRules.tensor_count_lower
+#print axioms LowRankRules.counts
 #print axioms Realization.pseudoUnitaryCount_eq_one
 #print axioms RankFour.tensorCounts_factor
 #print axioms RankFour.perron_degree

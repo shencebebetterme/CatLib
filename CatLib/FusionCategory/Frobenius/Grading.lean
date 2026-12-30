@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Frobenius.GradedProduct
 public import CatLib.FusionCategory.Frobenius.Transport
 public import CatLib.FusionCategory.GoodReduction.Dimension
 public import CatLib.FusionCategory.Grading.IntrinsicDimension
+public import CatLib.FusionCategory.Grading.Support
 public import CatLib.NumberTheory.PowerBounded
 
 /-! # Divisibility by the dimension of the neutral component
@@ -164,19 +165,10 @@ theorem graded_divisibility_fpDim_of_squared (pu : IsPseudoUnitary C)
       IsIntegral ℤ (categoricalDimOfIso ℂ t ^ 2 /
         squaredNormOfIso ℂ (BalancedCover.comparison.app X))) :
     IsIntegral ℤ (fusionGlobalFPDim (C := γ.Component 1) ℂ / fusionFPDim ℂ X) := by
-  let := SimpleClass.fintype ℂ (γ.Component 1)
   let b := simpleDoubleDualIso (C := γ.Component 1) ℂ
-  let F := (γ.component ℂ C 1).ι
   have dim : categoricalDimOfIso ℂ b = (fusionGlobalFPDim (C := γ.Component 1) ℂ : ℂ) := by
-    unfold categoricalDimOfIso
-    rw [fusionGlobalFPDim_eq_sum]
-    rw [Complex.ofReal_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    let : Simple (F.obj i.rep) := γ.simple_underlying i.rep
-    let v := BalancedCover.comparison.app (F.obj i.rep)
-    rw [← squaredNormOfIso_map ℂ F (b i) v, squaredNorm_eq_fpDim_sq pu,
-      fusionFPDim_map ℂ F (fun A B => (Functor.Monoidal.μIso F A B).symm)
-        (Functor.Monoidal.εIso F).symm, Complex.ofReal_pow]
+    rw [← FusionCategory.intrinsicDim_eq ℂ (γ.Component 1) b]
+    exact (isPseudoUnitary_iff_globalDim _).mp (γ.pseudoUnitary_iff_neutral.mp pu)
   have sq := hsq b
   rw [dim, squaredNorm_eq_fpDim_sq pu (X := X), ← div_pow, ← Complex.ofReal_div,
     ← Complex.ofReal_pow] at sq

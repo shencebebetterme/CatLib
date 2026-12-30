@@ -5,8 +5,9 @@ Created: 2026-12-12 15:56:21 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Grading.TensorConstituents
+public import CatLib.FusionCategory.Grading.DegreeRelation
 public import CatLib.FusionCategory.Dimension.Epimorphism
+public import CatLib.TensorCategory.Classification
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 /-! # Cyclic degrees under passage to constituents
@@ -26,54 +27,16 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 650000
 
 /-- Possible degrees for the simple objects of a fusion subcategory. -/
-structure CyclicDegrees (k : Type*) [Field k] [IsAlgClosed k] (D : Type*)
-    [Category* D] [FusionCategory k D] (n : ℕ) where
-  grade : SimpleClass D → ZMod n → Prop
-  unit : grade (fusionUnitClass k) 0
-  dual {x a} : grade x a → grade (fusionDualClass k x) (-a)
-  mul {x y z a b} : grade x a → grade y b → (∃ f : z.rep ⟶ x.rep ⊗ y.rep, f ≠ 0) →
-    grade z (a+b)
+abbrev CyclicDegrees (k : Type*) [Field k] [IsAlgClosed k] (D : Type*)
+    [Category* D] [FusionCategory k D] (n : ℕ) := DegreeRelation k D (ZMod n)
 
 namespace CyclicDegrees
+export DegreeRelation (unit_in_product)
 variable {k D : Type*} [Field k] [IsAlgClosed k] [Category* D] [FusionCategory k D]
     {n : ℕ} (d : CyclicDegrees k D n)
 
-/-- The unit occurs in every product of a simple with its right dual. -/
-theorem unit_in_product (k : Type*) [Field k] [IsAlgClosed k] {D : Type*}
-    [Category* D] [FusionCategory k D] (x : SimpleClass D) :
-    ∃ f : (fusionUnitClass k).rep ⟶ x.rep ⊗ (fusionDualClass k x).rep, f ≠ 0 := by
-  let := simple_rightDual k x.rep
-  let t : x.rep ⊗ (fusionDualClass k x).rep ≅ x.rep ⊗ (x.repᘁ : D) :=
-    whiskerLeftIso _ (SimpleClass.repOfIso _)
-  refine ⟨(fusionUnitClassRepIso k).hom ≫ η_ x.rep (x.repᘁ : D) ≫ t.inv, ?_⟩
-  intro h
-  apply (exactPairing_maps_ne_zero x.rep (x.repᘁ : D) (id_nonzero _)).1
-  simpa using congrArg (fun g => (fusionUnitClassRepIso k).inv ≫ g ≫ t.hom) h
-
-theorem sub {x a b} (ha : d.grade x a) (hb : d.grade x b) :
-    d.grade (fusionUnitClass k) (a-b) := by
-  rw [sub_eq_add_neg]
-  exact d.mul ha (d.dual hb) (unit_in_product k x)
-
-/-- Degrees that become trivial after taking constituents. -/
-def kernel : AddSubgroup (ZMod n) where
-  carrier := {a | d.grade (fusionUnitClass k) a}
-  zero_mem' := d.unit
-  neg_mem' := by
-    intro a h
-    simpa only [Set.mem_ofPred_eq,zero_sub] using d.sub d.unit h
-  add_mem' := by
-    intro a b h t
-    have hb : d.grade (fusionUnitClass k) (-b) := by
-      simpa only [zero_sub] using d.sub d.unit t
-    simpa only [Set.mem_ofPred_eq,sub_neg_eq_add] using d.sub h hb
-
-theorem neutral {x a} (h : d.grade x a) (ha : a ∈ d.kernel) : d.grade x 0 := by
-  have t : d.grade (fusionUnitClass k) (-a) := d.kernel.neg_mem ha
-  let e : x.rep ≅ x.rep ⊗ (fusionUnitClass k).rep :=
-    (ρ_ _).symm ≪≫ whiskerLeftIso _ (fusionUnitClassRepIso k).symm
-  simpa only [add_neg_cancel] using d.mul h t (z := x)
-    ⟨e.hom, fun h => id_nonzero x.rep (by simpa [h] using e.hom_inv_id.symm)⟩
+/-- The subgroup of trivial degrees for the cyclic specialization. -/
+abbrev kernel : AddSubgroup (ZMod n) := DegreeRelation.kernel d
 
 /-- All the degrees that occur, as a subgroup of the cyclic quotient. -/
 def support : AddSubgroup (ZMod n ⧸ d.kernel) where

@@ -6,6 +6,7 @@ Created: 2026-12-07 21:20:10 +08:00
 module
 
 public import CatLib.FusionCategory.Center.TransferMonodromy
+public import CatLib.FusionCategory.Center.UnitHalfBraiding
 
 /-! # The character of a central structure on the tensor unit -/
 
@@ -26,26 +27,23 @@ def unitAction (e : Z.1 ≅ 𝟙_ C) (X : C) : X ≅ X :=
 theorem unitAction_hom (e : Z.1 ≅ 𝟙_ C) (X : C) :
     (unitAction e X).hom = (λ_ X).inv ≫ e.inv ▷ X ≫ (Z.2.β X).hom ≫ X ◁ e.hom ≫ (ρ_ X).hom := rfl
 
+/-- Removing the unitors from the transported half-braiding packages
+all the unit actions into a single tensor automorphism. -/
+def unitAutomorphism (e : Z.1 ≅ 𝟙_ C) : TensorIdentityAut C :=
+  TensorIdentityAut.ofUnitHalfBraiding (TensorIdentityAut.transportHalfBraiding Z.2 e)
+
+theorem unitAutomorphism_app (e : Z.1 ≅ 𝟙_ C) (X : C) :
+    (unitAutomorphism e).app X = (unitAction e X).hom := by
+  change (λ_ X).inv ≫ (e.inv ▷ X ≫ (Z.2.β X).hom ≫ X ◁ e.hom) ≫ (ρ_ X).hom = _
+  simp only [unitAction_hom, Category.assoc]
+
 theorem unitAction_naturality (e : Z.1 ≅ 𝟙_ C) {X Y : C} (f : X ⟶ Y) :
     f ≫ (unitAction e Y).hom = (unitAction e X).hom ≫ f := by
-  rw [unitAction_hom, unitAction_hom]
-  calc
-    _ = (λ_ X).inv ≫ ((𝟙_ C) ◁ f ≫ e.inv ▷ Y) ≫ (Z.2.β Y).hom ≫ Y ◁ e.hom ≫ (ρ_ Y).hom := by monoidal
-    _ = (λ_ X).inv ≫ e.inv ▷ X ≫ (Z.2.β X).hom ≫ (f ▷ Z.1 ≫ Y ◁ e.hom) ≫ (ρ_ Y).hom := by
-      rw [whisker_exchange, Category.assoc, Category.assoc, Z.2.naturality_assoc]
-    _ = _ := by rw [← whisker_exchange]; monoidal
+  rw [← unitAutomorphism_app, ← unitAutomorphism_app, TensorIdentityAut.naturality]
 
-/-- The half-braiding hexagon makes the action on a tensor product the
-tensor of the two actions. -/
 theorem unitAction_tensor (e : Z.1 ≅ 𝟙_ C) (X Y : C) :
     (unitAction e (X ⊗ Y)).hom = (unitAction e X).hom ⊗ₘ (unitAction e Y).hom := by
-  symm
-  rw [unitAction_hom, unitAction_hom, unitAction_hom]
-  calc
-    _ = (λ_ (X⊗Y)).inv ⊗≫ (e.inv ▷ X) ▷ Y ⊗≫ (Z.2.β X).hom ▷ Y ⊗≫
-        (X ◁ (e.hom ≫ e.inv)) ▷ Y ⊗≫ X ◁ (Z.2.β Y).hom ⊗≫
-        (X ⊗ Y) ◁ e.hom ⊗≫ (ρ_ (X⊗Y)).hom := by rw [tensorHom_def]; monoidal
-    _ = _ := by rw [Iso.hom_inv_id, whiskerLeft_id, id_whiskerRight, Z.2.monoidal]; monoidal
+  simp only [← unitAutomorphism_app, TensorIdentityAut.app_tensor]
 
 /-- Closing the unit action computes the transfer eigenfunctional evaluated
 on the chosen generator of its line. -/

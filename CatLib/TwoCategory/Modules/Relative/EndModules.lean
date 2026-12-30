@@ -6,6 +6,7 @@ Created: 2026-12-27 18:33:15 +08:00
 module
 
 public import CatLib.TwoCategory.Modules.Relative.EndActions
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.TensorCategory.Module.FiniteBimoduleCentralExact
 public import CatLib.TensorCategory.Module.BalancedRightExact
 public import CatLib.TensorCategory.Center.Finite
@@ -54,7 +55,6 @@ theorem endRightLinear : LinearModuleCategory (Center D)ᴹᵒᵖ M.endCat k := 
     apply M.rightExactLinear_of_evaluation
     intro m
     let A := MonoidalRightAction.actionLeft D m
-    let : (unmopFunctor (Center D)).IsEquivalence := inferInstanceAs (unmopEquiv (Center D)).functor.IsEquivalence
     let L := unmopFunctor (Center D) ⋙ Center.forget D ⋙ A ⋙ M.underlying.obj F
     let : A.Additive := rightExactFunctor_le_additiveFunctor _ _ _ (M.rightAt m).1
     let : (M.underlying.obj F).Additive :=

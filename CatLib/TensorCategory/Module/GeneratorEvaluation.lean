@@ -47,8 +47,6 @@ theorem evaluation_leftExact_of_separator (m : M) [Projective m] (sep : IsSepara
     (S.toFunctor.asEquivalence.unitIso.app m) ≪≫
       S.inverse.toFunctor.mapIso (comparisonGeneratorIso t)
   obtain ⟨B, ⟨T⟩⟩ := exists_moduleEquivalence_of_finite (C := C) (M := N) k
-  let : S.toFunctor.Linear k := ModuleFunctor.linearOfAction k S.toModuleFunctor
-  let : T.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.toModuleFunctor
   let G := (ModuleFunctor.congrExact S T k).functor ⋙ (evaluate k A B).functor ⋙
     Monad.forget (leftActionMonad (RightModules B.X) A.X)
   let i : evaluation k C N m ⋙ T.toFunctor ≅ G :=

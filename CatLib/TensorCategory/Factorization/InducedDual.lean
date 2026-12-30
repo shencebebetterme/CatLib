@@ -6,6 +6,7 @@ Created: 2026-12-19 18:23:06 +08:00
 module
 
 public import CatLib.TensorCategory.RelativeSequence.DualEvaluation
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.TensorCategory.Factorization.InducedModule
 public import CatLib.TensorCategory.Module.ImageRelativeTensor
 public import CatLib.TensorCategory.Module.BimoduleSubcategory
@@ -84,11 +85,6 @@ theorem induced_embedding (tc : TransitiveAction C (RM)) (tb : TransitiveAction 
   let := (Bimodule.mapFullyFaithful (Functor.FullyFaithful.ofFullyFaithful j) R R).full
   let G := r.inverse ⋙ Bimodule.map j R R ⋙ s.functor
   let : G.Full := by unfold G; infer_instance
-  let : (reversedFunctor G).Full := by
-    constructor
-    intro X Y f
-    obtain ⟨g,hg⟩ := G.map_surjective f.unmop
-    exact ⟨g.mop,Quiver.Hom.unmop_inj hg⟩
   let H := d.equiv.functor ⋙ reversedFunctor G
   let t := H ⋙ b.equiv.inverse
   let U := (rightExactModuleFunctor C (RM) (RM) k).ι ⋙ ModuleFunctor.forget

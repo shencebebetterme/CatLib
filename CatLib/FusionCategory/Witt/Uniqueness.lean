@@ -60,6 +60,35 @@ theorem FusionImage.globalFPDim_le (F : C ⥤ D) [F.Monoidal] [F.Additive] [F.Li
   exact ClosedSimpleClasses.strictMono_fpDim.monotone le_top
 end
 
+universe v
+
+/-- For anisotropic sources of two central functors, full faithfulness
+and the equality of dimensions already force both forgetful composites
+to be equivalences. This applies to ordinary and relative centers. -/
+theorem FusionCenter.anisotropicFactorEquivalences
+    {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+    {X Y B : Type*} [Category.{v} X] [Category.{v} Y] [Category.{v} B]
+    [FusionCategory k X] [FusionCategory k Y] [FusionCategory k B]
+    [BraidedCategory X] [BraidedCategory Y]
+    (F : X ⥤ Center B) (G : Y ⥤ Center B) [F.Braided] [G.Braided]
+    [F.Additive] [G.Additive] [F.Linear k] [G.Linear k]
+    (hx : IsCompletelyAnisotropic k X) (hy : IsCompletelyAnisotropic k Y)
+    (eq : fusionGlobalFPDim (C := X) k * fusionGlobalFPDim (C := Y) k =
+      fusionGlobalFPDim (C := B) k ^ 2) :
+    (F ⋙ Center.forget B).IsEquivalence ∧ (G ⋙ Center.forget B).IsEquivalence := by
+  let ff := TensorFunctor.fullyFaithfulOfAnisotropic k F hx
+  let gg := TensorFunctor.fullyFaithfulOfAnisotropic k G hy
+  have h₁ := FusionImage.globalFPDim_le (k := k) _ ff
+  have h₂ := FusionImage.globalFPDim_le (k := k) _ gg
+  have pos : 0 < fusionGlobalFPDim (C := B) k := lt_of_lt_of_le zero_lt_one (one_le_fusionGlobalFPDim k B)
+  have ex : fusionGlobalFPDim (C := X) k = fusionGlobalFPDim (C := B) k := by
+    refine le_antisymm h₁ (le_of_mul_le_mul_right ?_ pos)
+    rw [← sq, ← eq]
+    exact mul_le_mul_of_nonneg_left h₂ (zero_le_one.trans (one_le_fusionGlobalFPDim k X))
+  rw [ex, sq] at eq
+  exact ⟨FusionImage.isEquivalence_of_globalFPDim k _ ff ex,
+    FusionImage.isEquivalence_of_globalFPDim k _ gg (mul_left_cancel₀ pos.ne' eq)⟩
+
 namespace Witt.Product
 universe u
 variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
@@ -95,19 +124,8 @@ theorem anisotropicFactorEquivalences (p : Product X Y (center k B))
   let : G.Additive := p.addG
   let : F.Linear k := p.linF
   let : G.Linear k := p.linG
-  let ff := TensorFunctor.fullyFaithfulOfAnisotropic k F hx
-  let gg := TensorFunctor.fullyFaithfulOfAnisotropic k G hy
-  have h₁ := FusionImage.globalFPDim_le (k := k) _ ff
-  have h₂ := FusionImage.globalFPDim_le (k := k) _ gg
-  have eq := p.globalFPDim.trans (globalFPDim_center (C := B) k)
-  have pos : 0 < fusionGlobalFPDim (C := B) k := lt_of_lt_of_le zero_lt_one (one_le_fusionGlobalFPDim k B)
-  have ex : fusionGlobalFPDim (C := X.C) k = fusionGlobalFPDim (C := B) k := by
-    refine le_antisymm h₁ (le_of_mul_le_mul_right ?_ pos)
-    rw [← sq, ← eq]
-    exact mul_le_mul_of_nonneg_left h₂ (zero_le_one.trans (one_le_fusionGlobalFPDim k X.C))
-  rw [ex, sq] at eq
-  exact ⟨FusionImage.isEquivalence_of_globalFPDim k _ ff ex,
-    FusionImage.isEquivalence_of_globalFPDim k _ gg (mul_left_cancel₀ pos.ne' eq)⟩
+  exact FusionCenter.anisotropicFactorEquivalences F G hx hy
+    (p.globalFPDim.trans (globalFPDim_center (C := B) k))
 
 /-- Uniqueness for a categorical center witness. If `C ⊠ Dʳᵉᵛ ≃ Z(B)` and
 both `C,D` are completely anisotropic, then `C ≃ᵇʳ D` by comparing their

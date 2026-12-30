@@ -6,6 +6,7 @@ Created: 2026-12-18 12:24:00 +08:00
 module
 
 public import CatLib.TensorCategory.RelativeSequence.DualRestriction
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 
 /-! # Fullness of the embedding of the dual of C -/
 
@@ -110,8 +111,6 @@ theorem EmbeddingModel.full {d : D ≌ DualModuleCategory C L k} (h : EmbeddingM
   let := Functor.Full.of_iso u.symm
   let := Functor.Faithful.of_iso u.symm
   let := ModuleFunctor.postcompose_full J
-  let : (unmopFunctor (RightExactModuleFunctor C L L k)).IsEquivalence :=
-    inferInstanceAs (unmopEquiv (RightExactModuleFunctor C L L k)).functor.IsEquivalence
   exact Functor.Full.of_comp_faithful_iso e
 
 end RelativeSequence

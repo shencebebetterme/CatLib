@@ -97,12 +97,8 @@ theorem exists_natural_section_ev (ih : ∀ n : N, InternalHom E m n)
         ∀ n, q n ≫ (ih n).ev = 𝟙 n := by
   have := ihom_additive (k := k) ih
   have := ihom_linear (k := k) ih
-  have : (actionRight E m).Additive := ⟨fun {_ _ f g} => by
-    change (f + g) ⊵ₗ m = f ⊵ₗ m + g ⊵ₗ m
-    exact ActionLinear.add_actionHomLeft (k := k) f g m⟩
-  have : (actionRight E m).Linear k := ⟨fun {_ _} f r => by
-    change (r • f) ⊵ₗ m = r • f ⊵ₗ m
-    exact ActionLinear.smul_actionHomLeft r f m⟩
+  have := ActionLinear.additive_actionRight k (C := E) m
+  have := ActionLinear.linear_actionRight k (C := E) m
   obtain ⟨q, hq⟩ := exists_natural_section k (ihom ih ⋙ actionRight E m)
     { app := fun n => (ih n).ev, naturality := fun _ _ f => ihomMap_ev ih f }
     fun n => by

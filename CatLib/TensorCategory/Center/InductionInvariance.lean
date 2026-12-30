@@ -76,7 +76,6 @@ omit [FiniteAbelianCategory k M] [FiniteAbelianCategory k N] in
 module presentation, even without a balancing twist. -/
 theorem stabilizer_of_moduleEquivalence (T : ModuleEquivalence C M N) :
     inductionStabilizer k a = inductionStabilizer k b := by
-  let : T.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.toModuleFunctor
   let H := Quotient.out (inductionStabilizer k a).val
   let Q := Quotient.out (inductionStabilizer k b).val
   have x : of H = (inductionStabilizer k a).val := Quotient.out_eq _

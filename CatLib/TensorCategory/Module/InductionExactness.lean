@@ -41,7 +41,6 @@ def inducedSlice :
     RightExactModuleFunctor C M (W) k := by
   letI := RestrictAction.action F (W)
   let J := imageSlice (k := k) F R
-  let : G.toFunctor.Linear k := ModuleFunctor.linearOfAction k G.toModuleFunctor
   exact ⟨G.toModuleFunctor.comp J.obj,
     rightExactLinear_comp k (W) (F := G.toFunctor)
       ⟨inferInstanceAs (PreservesFiniteColimits G.toFunctor),inferInstance⟩ J.property⟩
@@ -56,7 +55,6 @@ theorem universal :
     ∀ (D : Type (max v u)) [Category.{v} D] [Abelian D] [Linear k D],
       (relativeDeligneRestriction D k (U)).IsEquivalence := by
   let := RestrictAction.right F B
-  let : G.toFunctor.Linear k := ModuleFunctor.linearOfAction k G.toModuleFunctor
   let K : ModuleEquivalence Cᴹᵒᵖ B B := {
     toModuleFunctor := ModuleFunctor.id _ _
     isEquivalence := inferInstanceAs (𝟭 B).IsEquivalence }

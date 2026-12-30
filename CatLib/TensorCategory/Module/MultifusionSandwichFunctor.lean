@@ -6,6 +6,7 @@ Created: 2026-12-12 02:42:28 +08:00
 module
 
 public import CatLib.FusionCategory.DeligneMatrixFunctor
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctorLinear
 public import CatLib.CategoryTheory.Abelian.RightExactFunctorSums
 public import CatLib.CategoryTheory.Abelian.BasicFiber
 public import CatLib.TensorCategory.Module.SandwichPair
@@ -25,7 +26,6 @@ multitensor structure, with the original category and morphisms. -/
     [Category* C] [MultifusionCategory k C] : MultifusionCategory k Cᴹᵒᵖ := by
   letI := FiniteMultitensorCategory.reverseTensor k C
   let e := unmopEquiv C
-  let : e.functor.Additive := inferInstanceAs (unmopFunctor C).Additive
   have ss := isFiniteSemisimple_of_equivalence e (IsMultifusionCategory.semisimple k)
   exact { (inferInstance : FiniteMultitensorCategory k Cᴹᵒᵖ) with
     toIsMultifusionCategory := { semisimple := ss } }

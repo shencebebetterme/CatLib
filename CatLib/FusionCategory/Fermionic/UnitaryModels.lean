@@ -54,43 +54,29 @@ theorem unitary_inclusion [CStarCategory X.C] [UnitaryMonoidalCategory X.C]
   exact ⟨{ F := G, ff := Functor.FullyFaithful.ofFullyFaithful G },u,⟨t,
     natTransIsMonoidal_of_transport t⟩⟩
 
-theorem unitary_iff : UnitaryExtends B X ↔ Extends B X ∧ HasUnitary X ∧ IsPseudoUnitary X.C := by
+theorem unitary_iff : UnitaryExtends B X ↔ Extends B X ∧ HasUnitary X := by
   constructor
   · rintro ⟨c,u,s,i,hs,_,h,_,_⟩
-    exact ⟨⟨i,h⟩,⟨c,u⟩,pseudoUnitary_iff_positiveRibbon.mpr ⟨s,hs.positive⟩⟩
-  rintro ⟨⟨i,h⟩,⟨c,u⟩,pu⟩
+    exact ⟨⟨i,h⟩,⟨c,u⟩⟩
+  rintro ⟨⟨i,h⟩,⟨c,u⟩⟩
   let := UnitaryFusionCategory.ofExisting X.C
   let : UnitaryBraidedFusionCategory X.C := {
     toBraidedFusionCategory := X.fusion
     cstar := c
     unitaryMonoidal := u
     braiding_unitary := Unitary.automatic_braiding }
-  obtain ⟨s,hs⟩ := pseudoUnitary_iff_positiveRibbon.mp pu
+  obtain ⟨s,hs,_⟩ := Unitary.existsUnique_unitaryRibbon (C := X.C)
   obtain ⟨j,hj,_⟩ := unitary_inclusion i
-  exact ⟨c,u,s,j,(isUnitaryRibbon_iff_positive s).mpr hs,
+  exact ⟨c,u,s,j,hs,
     s.isModular_iff_isMugerNondegenerate.mpr X.nd,
     (SuperWitt.isMinimalExtension_iff j).mpr ((SuperWitt.isMinimalExtension_iff i).mp h),
-    hj,fun r hr => hr.map_app hs j.F j.ff⟩
+    hj,fun r hr => hr.map_app hs.positive j.F j.ff⟩
 
-omit [CStarCategory B.C] [UnitaryMonoidalCategory B.C] in
-/-- Positivity and unitarizability of the ambient category suffice for the
-shift, independently of the choice of a dagger on the base. -/
-theorem Extends.shift_positive (t : Extends B X) (x : HasUnitary X)
-    (p : IsPseudoUnitary X.C) (y : HasUnitary Y) (f : Y.HasFermion)
-    (dy : fusionGlobalFPDim (C := Y.C) ℂ = 4) :
-    ∃ U : Witt.Model ℂ, Extends B U ∧ HasUnitary U ∧ IsPseudoUnitary U.C ∧
-      classOf U = classOf X + classOf Y := by
-  obtain ⟨U,u,r,d,w⟩ := t.unitary_shift x y f dy
-  let := SimpleClass.fintype ℂ Y.C
-  have q : IsPseudoUnitary Y.C := IntrinsicSphericalization.pseudoUnitary_of_weaklyIntegral
-    ⟨4,by norm_num; exact dy⟩
-  exact ⟨U,r,u,w p q,d⟩
-
-theorem UnitaryExtends.shift (h : UnitaryExtends B X) (y : HasUnitary Y)
+theorem UnitaryExtends.shift (h : UnitaryExtends B X) (y : Nonempty (GradedHilbert.UnitaryModel Y.C))
     (f : Y.HasFermion) (dy : fusionGlobalFPDim (C := Y.C) ℂ = 4) :
     ∃ U : Witt.Model ℂ, UnitaryExtends B U ∧ classOf U = classOf X + classOf Y := by
-  obtain ⟨t,x,p⟩ := unitary_iff.mp h
-  obtain ⟨U,r,u,q,d⟩ := t.shift_positive x p y f dy
-  exact ⟨U,unitary_iff.mpr ⟨r,u,q⟩,d⟩
+  obtain ⟨t,x⟩ := unitary_iff.mp h
+  obtain ⟨U,u,r,d⟩ := t.unitary_shift x.unitaryModel y f dy
+  exact ⟨U,unitary_iff.mpr ⟨r,u⟩,d⟩
 
 end CatLib.Fermionic

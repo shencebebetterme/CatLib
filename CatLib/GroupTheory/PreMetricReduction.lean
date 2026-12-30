@@ -7,14 +7,16 @@ module
 
 public import CatLib.GroupTheory.AbelianTraceCyclic
 public import CatLib.GroupTheory.CharacterCount
+public import CatLib.GroupTheory.CharacterIndex
+public import CatLib.GroupTheory.PreMetricRadical
 public import CatLib.GroupTheory.PreMetricComplement
 public import CatLib.GroupTheory.PreMetricGroup
 
 /-! # Isotropic reduction of a finite pre-metric group
 
 For an isotropic subgroup `H`, the quadratic function descends from the
-orthogonal complement to `Hᗮ / H`. Over an algebraically closed field of
-characteristic zero the reduction of a metric group is again metric.
+orthogonal complement to `Hᗮ / H`. Over every field the reduction is
+metric exactly when the original radical is contained in `H`.
 -/
 
 @[expose] public section
@@ -101,39 +103,74 @@ theorem IsIsotropic.card_reduction_mul (h : Q.IsIsotropic H) :
   rw [← Nat.card_congr (Subgroup.subgroupOfEquivOfLe h.le_perp).toEquiv]
   exact (H.subgroupOf (Q.perp H)).card_eq_card_quotient_mul_card_subgroup.symm
 
-variable [IsAlgClosed k] [CharZero k]
+/-- Orthogonality is controlled by the restriction of the polarization
+to the subgroup, including any intersection with the radical. -/
+theorem index_perp (Q : PreMetricForm k G) (H : Subgroup G) :
+    (Q.perp H).index = Q.radical.relIndex H := by
+  let b := (MonoidHom.domRestrictHom H kˣ).comp (bilinear Q.toQuadraticForm)
+  have e : b.flip.ker = Q.radical.subgroupOf H := by
+    ext x
+    change b.flip x = 1 ↔ x.val ∈ Q.radical
+    rw [Q.mem_radical]
+    exact ⟨fun h y => (Units.ext (Q.pointedS_comm x y)).trans (DFunLike.congr_fun h y),
+      fun h => MonoidHom.ext fun y => (Units.ext (Q.pointedS_comm y x)).trans (h y)⟩
+  exact (bicharacter_kernel_index b).trans (congrArg Subgroup.index e)
+
+theorem radical_le_perp (Q : PreMetricForm k G) (H : Subgroup G) :
+    Q.radical ≤ Q.perp H :=
+  fun x h => Q.mem_perp.mpr fun y _ => (Q.mem_radical x).mp h y
+
+theorem index_perp_mul_index_sup (Q : PreMetricForm k G) (H : Subgroup G) :
+    (Q.perp H).index * (H ⊔ Q.radical).index = Q.radical.index := by
+  rw [Q.index_perp,← Subgroup.relIndex_sup_right (K := Q.radical) (H := H),
+    Subgroup.relIndex_mul_index le_sup_right]
+
+/-- Double orthogonality recovers the subgroup together with the radical. -/
+theorem perp_perp_eq_sup (Q : PreMetricForm k G) (H : Subgroup G) :
+    Q.perp (Q.perp H) = H ⊔ Q.radical := by
+  have e := Q.index_perp_mul_index_sup (Q.perp H)
+  rw [sup_eq_left.mpr (Q.radical_le_perp H), mul_comm] at e
+  have d := Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero
+    (Subgroup.index_ne_zero_of_finite (H := Q.perp H))) ((Q.index_perp_mul_index_sup H).trans e.symm)
+  exact (Subgroup.eq_of_index_dvd_index
+    (sup_le (Q.le_perp_perp H) (Q.radical_le_perp _)) (dvd_of_eq d)).symm
 
 theorem IsMetric.card_perp_mul (nd : Q.IsMetric) (H : Subgroup G) :
     Nat.card (Q.perp H) * Nat.card H = Nat.card G := by
-  let b := bilinear Q.toQuadraticForm
-  have inj : Function.Injective b :=
-    (injective_iff_map_eq_one b).mpr fun x e => nd x fun y => DFunLike.congr_fun e y
-  have : Finite (G →* kˣ) :=
-    Finite.of_equiv G (CommGroup.monoidHom_mulEquiv_of_hasEnoughRootsOfUnity G k).some.symm.toEquiv
-  have sur := ((Nat.bijective_iff_injective_and_card b).mpr
-    ⟨inj, (CommGroup.card_monoidHom_of_hasEnoughRootsOfUnity G k).symm⟩).2
-  let e : G ⧸ Q.perp H ≃* (H →* kˣ) := QuotientGroup.quotientKerEquivOfSurjective
-    ((MonoidHom.domRestrictHom H kˣ).comp b) ((MonoidHom.domRestrict_surjective k H).comp sur)
-  rw [mul_comm, ← CommGroup.card_monoidHom_of_hasEnoughRootsOfUnity H k,
-    ← Nat.card_congr e.toEquiv]
-  exact (Q.perp H).card_eq_card_quotient_mul_card_subgroup.symm
+  have e := Q.index_perp H
+  rw [Q.isMetric_iff_radical_eq_bot.mp nd,Subgroup.relIndex_bot_left] at e
+  rw [← e,Subgroup.card_mul_index]
 
 theorem IsMetric.perp_perp (nd : Q.IsMetric) (H : Subgroup G) :
     Q.perp (Q.perp H) = H := by
-  have eq := (nd.card_perp_mul (Q.perp H)).trans (nd.card_perp_mul H).symm
-  rw [mul_comm (Nat.card (Q.perp H)) (Nat.card H)] at eq
-  exact (Subgroup.eq_of_le_of_card_ge (Q.le_perp_perp H)
-    (Nat.eq_of_mul_eq_mul_right Nat.card_pos eq).le).symm
+  rw [Q.perp_perp_eq_sup,Q.isMetric_iff_radical_eq_bot.mp nd,sup_bot_eq]
+
+theorem IsIsotropic.reduction_isMetric_iff (h : Q.IsIsotropic H) :
+    h.reduction.IsMetric ↔ Q.radical ≤ H := by
+  constructor
+  · intro nd x hx
+    let a : Q.perp H := ⟨x,Q.radical_le_perp H hx⟩
+    change a ∈ H.subgroupOf (Q.perp H)
+    apply (QuotientGroup.eq_one_iff a).mp
+    apply nd
+    intro y
+    exact QuotientGroup.induction_on y fun b => (Q.mem_radical x).mp hx b.val
+  · intro incl x
+    refine QuotientGroup.induction_on x ?_
+    intro a ha
+    apply (QuotientGroup.eq_one_iff a).mpr
+    change a.val ∈ H
+    apply (Q.perp_perp_eq_sup H).le.trans (sup_le le_rfl incl)
+    exact Q.mem_perp.mpr fun y hy => ha (QuotientGroup.mk (⟨y,hy⟩ : Q.perp H))
 
 theorem IsIsotropic.reduction_isMetric (h : Q.IsIsotropic H) (nd : Q.IsMetric) :
-    h.reduction.IsMetric := by
-  intro x
-  refine QuotientGroup.induction_on x ?_
-  intro a ha
-  apply (QuotientGroup.eq_one_iff a).mpr
-  change a.val ∈ H
-  apply (nd.perp_perp H).le
-  exact Q.mem_perp.mpr fun y hy => ha (QuotientGroup.mk (⟨y,hy⟩ : Q.perp H))
+    h.reduction.IsMetric :=
+  h.reduction_isMetric_iff.mpr ((Q.isMetric_iff_radical_eq_bot.mp nd).le.trans bot_le)
+
+theorem IsIsotropic.isMetric_iff (h : Q.IsIsotropic H) :
+    Q.IsMetric ↔ h.reduction.IsMetric ∧ Disjoint Q.radical H := by
+  rw [h.reduction_isMetric_iff,disjoint_iff,Q.isMetric_iff_radical_eq_bot]
+  exact ⟨fun e => by simp [e],fun ⟨le,t⟩ => (inf_eq_left.mpr le).symm.trans t⟩
 
 theorem IsIsotropic.card_reduction_mul_sq (h : Q.IsIsotropic H) (nd : Q.IsMetric) :
     Nat.card (Q.Reduction H) * (Nat.card H)^2 = Nat.card G := by

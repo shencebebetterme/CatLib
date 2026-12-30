@@ -11,6 +11,7 @@ public import CatLib.Classification.RankFour.FibonacciSquarePerron
 public import CatLib.Classification.RankFour.PseudoUnitary
 public import CatLib.Classification.RankFive.Sphericality
 public import CatLib.FusionCategory.Dimension.DimensionOne
+public import CatLib.FusionCategory.Unitarity.Galois
 
 /-!
 # The unique tensor class through rank five without a pseudo-unitary conjugate
@@ -32,34 +33,11 @@ set_option synthInstance.maxSize 4096
 universe u v
 variable {C : Type*} [Category* C] [FusionCategory ℂ C]
 
-/-- A complex-linear structure in the Galois orbit has intrinsic
-dimension equal to its global Frobenius–Perron dimension. -/
-def HasPseudoUnitaryConjugate (D : Type*) [Category* D] [FusionCategory ℂ D] : Prop :=
-  ∃ σ : ℂ ≃ₐ[ℚ] ℂ,
-    letI := FusionCategory.conjugate (C := D) σ.toRingEquiv
-    IsPseudoUnitary D
-
-theorem hasPseudoUnitaryConjugate_iff :
-    HasPseudoUnitaryConjugate C ↔ ∃ σ : ℂ ≃ₐ[ℚ] ℂ,
-      σ (globalDim ℂ C) = (fusionGlobalFPDim (C := C) ℂ : ℂ) := by
-  apply exists_congr
-  intro σ
-  have e := conjugate_globalDim (C := C) σ.toRingEquiv
-  let := FusionCategory.conjugate (C := C) σ.toRingEquiv
-  rw [isPseudoUnitary_iff_globalDim,e]
-  rfl
-
 private theorem sqrt_five_sq : (Real.sqrt 5 : ℂ)^2 = 5 := by
   rw [← Complex.ofReal_pow,Real.sq_sqrt (by norm_num)]
   norm_num
 
 namespace HasPseudoUnitaryConjugate
-
-theorem of_weak (h : IsWeaklyIntegralFusion (C := C) ℂ) :
-    HasPseudoUnitaryConjugate C := by
-  let := SimpleClass.fintype ℂ C
-  exact hasPseudoUnitaryConjugate_iff.mpr
-    ⟨1,(isPseudoUnitary_iff_globalDim C).mp (IntrinsicSphericalization.pseudoUnitary_of_weaklyIntegral h)⟩
 
 theorem of_rank_two (rank : Nat.card (SimpleClass C) = 2) :
     HasPseudoUnitaryConjugate C := by

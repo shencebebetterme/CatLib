@@ -84,9 +84,25 @@ abbrev CondensableAlgebraClass := ThinSkeleton (condensableAlgebras k C).FullSub
 
 namespace CondensableAlgebraClass
 
+/-- Forget the connected étale condition, retaining the algebra object. -/
+def toAlgebra : CondensableAlgebraClass k C ↪ Skeleton (Mon C) where
+  toFun := Quotient.lift (fun X : (condensableAlgebras k C).FullSubcategory => toSkeleton X.obj)
+    (by
+      rintro _ _ ⟨i⟩
+      exact congr_toSkeleton_of_iso ((condensableAlgebras k C).ι.mapIso i))
+  inj' := by
+    intro x y
+    refine Quotient.inductionOn₂ x y ?_
+    intro A B h
+    obtain ⟨e⟩ := (toSkeleton_eq_toSkeleton_iff (X := A.obj) (Y := B.obj)).mp h
+    exact Quotient.sound ⟨ObjectProperty.isoMk _ e⟩
+
 /-- The class [A] of a connected étale algebra. -/
 def of (ha : IsConnectedEtaleAlgebraObject k A) : CondensableAlgebraClass k C :=
   ThinSkeleton.mk ⟨Mon.mk A, ha⟩
+
+@[simp] theorem toAlgebra_of (ha : IsConnectedEtaleAlgebraObject k A) :
+    toAlgebra (of ha) = toSkeleton (Mon.mk A) := rfl
 
 /-- [A] ≤ [B] iff there is a unital algebra map A → B. -/
 theorem of_le_of_iff (ha : IsConnectedEtaleAlgebraObject k A)
@@ -115,12 +131,7 @@ theorem of_le_of_iff_embedding (ha : IsConnectedEtaleAlgebraObject k A)
 theorem of_eq_of_iff (ha : IsConnectedEtaleAlgebraObject k A)
     (hb : IsConnectedEtaleAlgebraObject k B) :
     of ha = of hb ↔ Nonempty (Mon.mk A ≅ Mon.mk B) := by
-  constructor
-  · intro h
-    obtain ⟨e⟩ := Quotient.exact h
-    exact ⟨(condensableAlgebras k C).ι.mapIso e⟩
-  · rintro ⟨e⟩
-    exact Quotient.sound ⟨ObjectProperty.isoMk _ e⟩
+  rw [← toAlgebra.injective.eq_iff, toAlgebra_of, toAlgebra_of, toSkeleton_eq_toSkeleton_iff]
 
 variable [IsAlgClosed k]
 
@@ -141,6 +152,7 @@ def fpDim : CondensableAlgebraClass k C → ℝ :=
       rintro _ _ ⟨e⟩
       exact fusionFPDim_iso k (((condensableAlgebras k C).ι ⋙ Mon.forget C).mapIso e))
 
+omit [IsAlgClosed k] in
 @[simp] theorem fpDim_of (ha : IsConnectedEtaleAlgebraObject k A) :
     fpDim (of ha) = fusionFPDim k A := rfl
 

@@ -34,9 +34,9 @@ theorem squaredNorm_of_corner {d : M → ℝ} (corner : L.HasGradedCorner d)
     (pu : IsPseudoUnitary C) (J : M) [Simple J] :
     L.squaredNorm J = ((d J ^ 2 : ℝ) : ℂ) := by
   obtain ⟨B, c, f, a, γ, s, t, dim, fp, odd⟩ := corner
-  obtain ⟨Y, y, b, deg, norm, eq⟩ := odd J
+  obtain ⟨Y, y, b, _, norm, eq⟩ := odd J
   obtain ⟨r, hr, er⟩ := (L.squaredNorm_positive_integral J).1
-  have pb := pseudoUnitary_of_corner γ (faithful_of_odd γ Y deg) pu s t dim fp
+  have pb := pseudoUnitary_of_corner γ pu s t dim fp
   rw [squaredNorm_eq_fpDim_sq pb b, eq, er, ← Complex.ofReal_pow, ← Complex.ofReal_pow] at norm
   have e := Complex.ofReal_injective norm
   rw [er, show r = d J ^ 2 by nlinarith [sq_nonneg (d J)]]

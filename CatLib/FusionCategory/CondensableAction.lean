@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.CondensableTwist
 public import CatLib.CategoryTheory.Abelian.SimpleTransport
 public import CatLib.TensorCategory.Ribbon.Autoequivalence
+public import CatLib.TensorCategory.AlgebraAction
 
 /-! # Braided autoequivalences act on simples and on étale algebras
 
@@ -29,28 +30,32 @@ variable {k : Type*} [Field k] {C D A : Type*} [Category* C] [Category* D] [Cate
 
 namespace LinearBraidedEquivalence
 
-@[simp] theorem refl_condensableClasses (x : CondensableAlgebraClass k C) :
-    (refl (k := k) (C := C)).condensableClasses x = x := by
+open CondensableAlgebraClass
+
+@[simp] theorem toAlgebra_condensableClasses (F : LinearBraidedEquivalence k C D)
+    (x : CondensableAlgebraClass k C) :
+    toAlgebra (F.condensableClasses x) = F.algebraClasses (toAlgebra x) := by
   refine Quotient.inductionOn x ?_
   intro X
-  exact Quotient.sound ⟨ObjectProperty.isoMk _ (Functor.mapMonIdIso.app X.obj)⟩
+  exact (F.algebraClasses_of X.obj).symm
+
+@[simp] theorem refl_condensableClasses (x : CondensableAlgebraClass k C) :
+    (refl (k := k) (C := C)).condensableClasses x = x := by
+  apply toAlgebra.injective
+  rw [toAlgebra_condensableClasses, refl_algebraClasses]
 
 @[simp] theorem trans_condensableClasses (F : LinearBraidedEquivalence k C D)
     (G : LinearBraidedEquivalence k D A) (x : CondensableAlgebraClass k C) :
     (F.trans G).condensableClasses x = G.condensableClasses (F.condensableClasses x) := by
-  refine Quotient.inductionOn x ?_
-  intro X
-  exact Quotient.sound ⟨ObjectProperty.isoMk _
-    ((Functor.mapMonCompIso (F := F.equiv.functor) (G := G.equiv.functor)).app X.obj)⟩
+  apply toAlgebra.injective
+  simp only [toAlgebra_condensableClasses, trans_algebraClasses]
 
 theorem Isomorphic.condensableClasses {F G : LinearBraidedEquivalence k C D}
     (h : F.Isomorphic G) : F.condensableClasses = G.condensableClasses := by
-  obtain ⟨e, _⟩ := h
   apply OrderIso.ext
   funext x
-  refine Quotient.inductionOn x ?_
-  intro X
-  exact Quotient.sound ⟨ObjectProperty.isoMk _ ((Functor.mapMonNatIso e).app X.obj)⟩
+  apply toAlgebra.injective
+  simp only [toAlgebra_condensableClasses, h.algebraClasses]
 
 end LinearBraidedEquivalence
 
@@ -101,15 +106,30 @@ theorem multiplicity_smul (a : BraidedAutEquivClass k C)
   refine Quotient.inductionOn a ?_
   exact fun E => CondensableAlgebraClass.multiplicity_map E x i
 
+open CondensableAlgebraClass
+
+@[simp] theorem toAlgebra_smul (g : BraidedAutEquivClass k C)
+    (x : CondensableAlgebraClass k C) : toAlgebra (g • x) = g • toAlgebra x := by
+  refine Quotient.inductionOn g ?_
+  exact fun F => F.toAlgebra_condensableClasses x
+
+theorem stabilizer_toAlgebra (x : CondensableAlgebraClass k C) :
+    MulAction.stabilizer (BraidedAutEquivClass k C) (toAlgebra x) =
+      MulAction.stabilizer (BraidedAutEquivClass k C) x := by
+  ext g
+  rw [MulAction.mem_stabilizer_iff, MulAction.mem_stabilizer_iff, ← toAlgebra_smul,
+    toAlgebra.injective.eq_iff]
+
+@[simp] theorem mem_orbit_toAlgebra (x y : CondensableAlgebraClass k C) :
+    toAlgebra y ∈ MulAction.orbit (BraidedAutEquivClass k C) (toAlgebra x) ↔
+      y ∈ MulAction.orbit (BraidedAutEquivClass k C) x := by
+  simp only [MulAction.mem_orbit_iff, ← toAlgebra_smul, toAlgebra.injective.eq_iff]
+
 theorem mem_condensable_orbit (x y : CondensableAlgebraClass k C) :
     y ∈ MulAction.orbit (BraidedAutEquivClass k C) x ↔
       ∃ F : LinearBraidedEquivalence k C C, F.condensableClasses x = y := by
-  rw [MulAction.mem_orbit_iff]
-  refine ⟨?_, fun ⟨F, h⟩ => ⟨of F, h⟩⟩
-  rintro ⟨a, h⟩
-  revert h
-  refine Quotient.inductionOn a ?_
-  exact fun F h => ⟨F, h⟩
+  rw [← mem_orbit_toAlgebra, mem_algebra_orbit]
+  simp only [← LinearBraidedEquivalence.toAlgebra_condensableClasses, toAlgebra.injective.eq_iff]
 
 theorem trivialTwist_smul (a : BraidedAutEquivClass k C) (x : CondensableAlgebraClass k C)
     (r : RibbonStructure C) : (a • x).TrivialTwist (a • r) ↔ x.TrivialTwist r := by
@@ -129,17 +149,10 @@ theorem condensable_orbit_iff (x y : CondensableAlgebraClass k C) :
     y ∈ MulAction.orbit (BraidedAutEquivClass k C) x ↔
       E.condensableClasses y ∈ MulAction.orbit (BraidedAutEquivClass k D)
         (E.condensableClasses x) := by
-  rw [BraidedAutEquivClass.mem_condensable_orbit, BraidedAutEquivClass.mem_condensable_orbit]
-  have cancel (a : CondensableAlgebraClass k C) :
-      E.symm.condensableClasses (E.condensableClasses a) = a :=
-    E.condensableClasses.symm_apply_apply a
-  constructor
-  · rintro ⟨F,h⟩
-    refine ⟨(E.symm.trans F).trans E,?_⟩
-    rw [trans_condensableClasses, trans_condensableClasses, cancel, h]
-  · rintro ⟨F,h⟩
-    refine ⟨(E.trans F).trans E.symm,?_⟩
-    rw [trans_condensableClasses, trans_condensableClasses, h, cancel]
+  rw [← BraidedAutEquivClass.mem_orbit_toAlgebra x y,
+    ← BraidedAutEquivClass.mem_orbit_toAlgebra (E.condensableClasses x) (E.condensableClasses y),
+    toAlgebra_condensableClasses, toAlgebra_condensableClasses,
+    BraidedAutEquivClass.common_algebra_orbit, BraidedAutEquivClass.mem_algebra_orbit]
 
 /-- The induced equivalence on braided autoequivalence orbits. -/
 def condensableOrbits :

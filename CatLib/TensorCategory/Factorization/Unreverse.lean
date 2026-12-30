@@ -6,6 +6,7 @@ Created: 2026-12-23 21:13:39 +08:00
 module
 
 public import CatLib.TensorCategory.Factorization.ReverseTensor
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 
 /-! # Reversing the middle tensor product with both endpoints prescribed -/
 
@@ -21,9 +22,6 @@ universe v
 variable {k : Type v} [Field k] [IsAlgClosed k] {C A : Type*} [Category.{v} A] [Category.{v} C]
     [FiniteTensorCategory k A] [FiniteTensorCategory k C]
     (X : Diagram k Cᴹᵒᵖ Aᴹᵒᵖ)
-
-private instance mopEqv (B : Type*) [Category* B] : (mopFunctor B).IsEquivalence :=
-  inferInstanceAs (mopEquiv B).functor.IsEquivalence
 
 /-- Unreverse both endpoints while retaining the given order. -/
 theorem unreversed_exact : Exact (k:=k) X.reverse.swappedFirst X.swappedFirst := by

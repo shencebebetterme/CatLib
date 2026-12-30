@@ -71,7 +71,7 @@ theorem klein_presentation (x : FermionicFour X 1) :
     let := (inv.tensor inv).simple
     let e : i.rep ≅ PointedBraiding.rep (l i) := (fromSkeletonToSkeletonIso _).symm
     exact smul_left_injective ℂ (id_nonzero (i.rep ⊗ i.rep))
-      ((self_spec_of_iso (split_of_isAlgClosed X.C ℂ) e).symm.trans
+      ((self_spec_of_iso (hasScalarEnd_unit ℂ (C := X.C)) e).symm.trans
         (hr.self_braiding_eq_twist i (fusionFPDim_rep_of_invertible ℂ i inv)))
   obtain ⟨e,he⟩ := klein_form (fusionForm ℂ X.C) card (l f) (l a) ff
     (unit ▸ l.injective.ne nf) (unit ▸ l.injective.ne au) (l.injective.ne af) form

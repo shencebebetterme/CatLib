@@ -61,19 +61,6 @@ theorem freeInduction_finite :
     letI := CentralEnd.inducedModulesMonoidal k a
     (freeInduction a).hom.IsMonoidal := by
   let := CentralEnd.inducedModulesMonoidal k a
-  apply isMonoidal_of_tensor
-  intro X Y
-  apply (cancel_epi (δ (T).free X Y)).mp
-  rw [δ_μ_assoc]
-  change (freeInducedModuleIso a (X ⊗ Y)).hom = _ ≫
-    ((freeInducedModuleIso a X).hom ⊗ₘ (freeInducedModuleIso a Y).hom) ≫
-      μ (K) X.1 Y.1 ≫ (K).map (𝟙 _)
-  rw [(K).map_id,Category.comp_id]
-  apply ((T).adj.homEquiv _ _).injective
-  simp only [Monad.adj, Adjunction.mkOfHomEquiv_homEquiv, Equiv.coe_fn_mk, Monad.Algebra.comp_f]
-  rw [freeInducedModuleIso_unit,CentralMonObj.generator_free_δ_assoc,
-    CentralMonObj.tensorQuotient_natural_assoc,← Category.assoc,tensorHom_comp_tensorHom,
-    freeInducedModuleIso_unit,freeInducedModuleIso_unit]
-  erw [quotient_inducedModulesTensorator,unit_inductionTensorator]
+  exact freeInduction_monoidal_of_tensor a (fun _ _ => rfl)
 
 end CatLib.FusionCenter

@@ -6,6 +6,7 @@ Created: 2026-12-30 05:24:14 +08:00
 module
 
 public import CatLib.FusionCategory.Grothendieck.RealizationChoices
+public import CatLib.FusionCategory.Grothendieck.MarkingTransport
 
 /-! # Counting lifts when all braidings have one underlying tensor class
 
@@ -38,6 +39,18 @@ theorem image_iff (b : Quotient (BraidedRealization.braidedSetoid.{u,v} k h))
     (z : Quotient (Realization.tensorSetoid.{u,v} k h)) :
     (∃ y : (BC), (U) y = z) ↔ z = x :=
   ⟨fun ⟨y,e⟩ => e.symm.trans (a y),fun e => ⟨b,(a b).trans e.symm⟩⟩
+
+/-- Suppose the unique braidable tensor class is also the only one with
+a single marking. Then braidability detects the lifting of every table
+symmetry. The fiber calculation can use a model in different universes. -/
+theorem labelHom_surjective_iff [IsAlgClosed k]
+    (b : Quotient (BraidedRealization.braidedSetoid.{u,v} k h))
+    (single : ∀ z, Nat.card {y // Realization.forgetMarking.{u,v} k h y = z} = 1 ↔ z = x)
+    (P : Realization k h) (Q : Realization.{u,v} k h)
+    (e : TensorCategory.IsTensorEquivalent k P.C Q.C) :
+    Function.Surjective P.labelHom ↔ Nonempty (BraidedCategory P.C) := by
+  rw [P.labelHom_surjective_iff_of_tensor Q e,e.braidable_iff,Q.labelHom_surjective_iff_card_fiber,
+    single,Q.braidable_iff,a.image_iff b]
 
 theorem card_fiber {A : Type*} (f : A → Quotient (BraidedRealization.braidedSetoid.{u,v} k h))
     {d : ℕ} (size : Nat.card A = d)

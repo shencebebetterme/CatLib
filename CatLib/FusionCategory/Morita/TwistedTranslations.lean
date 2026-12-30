@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Rigidity.TwistedAverage
 public import CatLib.FusionCategory.Finiteness.ModuleRestriction
+public import CatLib.TensorCategory.ModuleCategory.AutomaticLinearity
 public import CatLib.TensorCategory.Module.ExactCenterBimodule
 public import CatLib.TensorCategory.Module.RestrictedBimodule
 public import CatLib.TwoCategory.Modules.Relative.FlipFunctor
@@ -103,12 +104,8 @@ def fromRight (T : RightFunctor F M) : ModuleFunctor D M.carrier M.carrier where
 
 abbrev asEvaluation (T : B) := fromRight (F := F) (M := M) ⟨T.toFunctor,T.rightLinear⟩
 
-def obj (T : B) : K := by
-  let (m : M.carrier) : (actionRight C m).Additive := Functor.additive_of_preserves_binary_products _
-  let (m : N) : (actionRight C m).Additive := Functor.additive_of_preserves_binary_products _
-  let := ModuleFunctor.additiveOfAction T.toModuleFunctor
-  exact mop ⟨asEvaluation T, (Semisimple.exact_of_semisimple M.semisimple T.toFunctor).2,
-    ModuleFunctor.linearOfAction ℂ T.toModuleFunctor⟩
+def obj (T : B) : K :=
+  mop ⟨asEvaluation T, T.toModuleFunctor.rightExact_of_semisimple ℂ M.semisimple⟩
 
 def map {T U : B} (f : T ⟶ U) : obj T ⟶ obj U :=
   (ObjectProperty.homMk (show asEvaluation T ⟶ asEvaluation U from ⟨f.hom, fun Y m => f.right Y m⟩)).mop

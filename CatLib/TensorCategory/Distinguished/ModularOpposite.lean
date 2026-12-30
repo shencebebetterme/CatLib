@@ -6,6 +6,7 @@ Created: 2026-12-21 16:51:23 +08:00
 module
 
 public import CatLib.TensorCategory.Distinguished.ModularRadford
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctorLinear
 public import CatLib.TensorCategory.Center.Finite
 public import CatLib.TensorCategory.Module.PrecompositionExact
 
@@ -57,8 +58,6 @@ theorem modular_reverse :
     Nonempty (unmop (modular k Cᴹᵒᵖ) ≅ modular k C) := by
   let := FiniteMultitensorCategory.reverseTensor k C
   let e := unmopEquiv C
-  let : e.functor.Additive := inferInstanceAs (unmopFunctor C).Additive
-  let : e.functor.Linear k := inferInstanceAs ((unmopFunctor C).Linear k)
   exact modular_equivalence k e (Iso.refl _)
 
 /-- The coend defining the modular object on the opposite abelian category

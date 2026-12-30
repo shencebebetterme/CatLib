@@ -82,17 +82,17 @@ instance simple (l : Labels χ) : Simple (obj χ τ l) := by
       exact ⟨a,rfl,rfl⟩)
     rintro _ ⟨x,hx,rfl⟩
     obtain rfl : x = a := hx
-    exact ⟨grp 0,grp (x+0),by simp,rfl⟩
+    exact ⟨grp 0,grp (x+0),(),by simp,rfl⟩
   · apply MonomialCrossing.simple (hexagon χ τ _) (a := grp a) (by
       exact ⟨a,Or.inl rfl,rfl⟩)
     rintro _ ⟨x,hx,rfl⟩
     rcases (show x = a ∨ x = b from hx) with rfl|rfl
-    · exact ⟨grp 0,grp (x+0),by simp,rfl⟩
-    · exact ⟨duality,duality,by simp,congrArg grp (Equiv.swap_apply_left a x)⟩
+    · exact ⟨grp 0,grp (x+0),(),by simp,rfl⟩
+    · exact ⟨duality,duality,(),by simp,congrArg grp (Equiv.swap_apply_left a x)⟩
   · apply MonomialCrossing.simple (hexagon χ τ _) (a := duality) (by exact rfl)
     intro i hi
     obtain rfl : i = duality := hi
-    exact ⟨grp 0,duality,by simp,rfl⟩
+    exact ⟨grp 0,duality,(),by simp,rfl⟩
 
 def label (l : Labels χ) : SimpleClass (Center (Category χ τ)) := SimpleClass.of (obj χ τ l)
 

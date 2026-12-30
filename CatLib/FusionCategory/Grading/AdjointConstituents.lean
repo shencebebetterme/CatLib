@@ -5,7 +5,7 @@ Created: 2026-12-30 09:43:42 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Grading.ImageConstituents
+public import CatLib.FusionCategory.Grading.AmbientConstituents
 public import CatLib.FusionCategory.Center.AdjunctionMultiplicities
 
 /-! # Constituents under a tensor adjunction

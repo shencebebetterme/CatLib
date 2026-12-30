@@ -6,6 +6,7 @@ Created: 2026-12-27 14:52:38 +08:00
 module
 
 public import CatLib.FusionCategory.CondensableOrder
+public import CatLib.TwoCategory.MaximalAlgebra
 public import CatLib.FusionCategory.EtaleExtensions
 public import CatLib.FusionCategory.Witt.Anisotropic
 
@@ -18,6 +19,34 @@ local condensation at least doubles the original algebra dimension.
 
 @[expose] public section
 noncomputable section
+namespace CatLib.CondensableAlgebraClass
+open CategoryTheory MonoidalCategory
+set_option backward.isDefEq.respectTransparency false
+variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
+  [BraidedCategory C] {A : C} [MonObj A]
+
+/-- A connected étale algebra of largest dimension is maximal for embeddings.
+No nondegeneracy condition on the braiding is needed. -/
+theorem isMax_of_largest_dimension (h : IsConnectedEtaleAlgebraObject k A)
+    (bound : ∀ (B : C) [MonObj B], IsConnectedEtaleAlgebraObject k B →
+      fusionFPDim k B ≤ fusionFPDim k A) :
+    IsMax (of h) := by
+  intro b
+  refine Quotient.inductionOn b ?_
+  intro W le
+  by_contra not_le
+  exact (strictMono_fpDim (lt_of_le_not_ge le not_le)).not_ge (bound W.obj.X W.property)
+
+/-- Every braided fusion category admits a maximal connected étale algebra. -/
+theorem exists_maximal (k : Type*) [Field k] [IsAlgClosed k]
+    (C : Type*) [Category* C] [FusionCategory k C] [BraidedCategory C] :
+    ∃ (A : C) (_ : MonObj A) (h : IsConnectedEtaleAlgebraObject k A), IsMax (of h) := by
+  let := AdmitsFusion.ofExisting k C
+  obtain ⟨A,m,h,bound⟩ := TwoCategory.exists_isCondensable_maximal k (C := C)
+  exact ⟨A,m,h,isMax_of_largest_dimension h bound⟩
+
+end CatLib.CondensableAlgebraClass
+
 namespace CatLib.LocalModules
 open CategoryTheory MonoidalCategory CondensableAlgebraClass
 

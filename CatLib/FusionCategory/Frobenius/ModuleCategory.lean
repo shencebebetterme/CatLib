@@ -158,17 +158,17 @@ theorem faithful_of_odd (Y : B) [Simple Y] (odd : γ.degree (SimpleClass.of Y) =
 
 /-- The two dimension formulas for the neutral component suffice to
 transfer pseudo-unitarity from the base to the entire graded corner. -/
-theorem pseudoUnitary_of_corner (hf : γ.IsFaithful) (pu : IsPseudoUnitary C)
+theorem pseudoUnitary_of_corner {G : Type*} [Group G] (γ : FusionGrading ℂ B G)
+    (pu : IsPseudoUnitary C)
     (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
     (t : ∀ i : SimpleClass (γ.Component 1), i.rep ≅ (doubleDual _).obj i.rep)
     (dim : categoricalDimOfIso ℂ t = categoricalDimOfIso ℂ s ^ 2)
     (fp : fusionGlobalFPDim (C := γ.Component 1) ℂ = fusionGlobalFPDim (C := C) ℂ ^ 2) :
     IsPseudoUnitary B := by
   obtain ⟨a,ha⟩ := pu
-  refine ⟨simpleDoubleDualIso ℂ, ?_⟩
-  rw [γ.categoricalDim_complex hf _ t, dim, categoricalDimOfIso_independent ℂ s a, ha,
-    γ.faithful_iff_fpDim.mp hf, ← γ.globalFPDim_neutral_eq, fp, Complex.ofReal_mul,
-    Complex.ofReal_natCast, Complex.ofReal_pow]
+  apply γ.pseudoUnitary_iff_neutral.mpr
+  refine ⟨t, ?_⟩
+  rw [dim, categoricalDimOfIso_independent ℂ s a, ha, fp, Complex.ofReal_pow]
 
 end Corner
 
@@ -244,7 +244,7 @@ theorem fpDim_of_corner {d : M → ℝ} (corner : L.HasGradedCorner d) (pu : IsP
   obtain ⟨B, c, f, a, γ, s, t, dim, fp, odd⟩ := corner
   obtain ⟨Y, y, b, deg, -, eq⟩ := odd J
   have hf := faithful_of_odd γ Y deg
-  have hi := graded_divisibility_fpDim h γ hf Y (pseudoUnitary_of_corner γ hf pu s t dim fp)
+  have hi := graded_divisibility_fpDim h γ hf Y (pseudoUnitary_of_corner γ pu s t dim fp)
   rw [fp, eq, ← div_pow] at hi
   exact IsIntegral.of_pow (by decide : 0 < 2) hi
 

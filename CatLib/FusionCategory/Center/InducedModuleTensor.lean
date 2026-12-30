@@ -5,6 +5,7 @@ Created: 2026-12-10 08:40:10 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.ExactSequence.Central.UnitComparison
 public import CatLib.FusionCategory.Center.CanonicalAlgebra
 public import CatLib.TensorCategory.Condensation.FreeTensor
 public import CatLib.TensorCategory.Condensation.ReverseTensor
@@ -32,19 +33,8 @@ local notation "L" => TensorFunctor.inducedUnitAlgebra a
 /-- The right action on `I(V)` transposes `(ε_V ⊗ ε_𝟙)` followed by the right unitor. -/
 @[reassoc] theorem inducedAction_counit (V : C) :
     (ModuleInternalHom.composition ((H) V) ((H) (𝟙_ C)) ((H) V)).f ≫ a.counit.app V =
-      (a.counit.app V ⊗ₘ a.counit.app (𝟙_ C)) ≫ (ρ_ V).hom := by
-  let Z := I.obj V
-  let A := I.obj (𝟙_ C)
-  apply (cancel_epi (ρ_ (Z.1 ⊗ A.1)).hom).mp
-  have t := ModuleInternalHom.composition_eval ((H) V) ((H) (𝟙_ C)) ((H) V)
-  simp only [TensorFunctor.unitInternalHom_eval] at t
-  change (ModuleInternalHom.composition ((H) V) ((H) (𝟙_ C)) ((H) V)).f ▷ (𝟙_ C) ≫ (ρ_ Z.1).hom ≫ a.counit.app V =
-    _ ≫ Z.1 ◁ ((ρ_ A.1).hom ≫ a.counit.app (𝟙_ C)) ≫ (ρ_ Z.1).hom ≫ a.counit.app V at t
-  rw [rightUnitor_naturality_assoc] at t
-  erw [t]
-  change (𝟙 (Z.1 ⊗ A.1) ▷ (𝟙_ C) ≫ (α_ _ _ _).hom) ≫ _ = _
-  simp only [id_whiskerRight, Category.id_comp, whiskerLeft_comp, tensorHom_def', Category.assoc]
-  monoidal
+      (a.counit.app V ⊗ₘ a.counit.app (𝟙_ C)) ≫ (ρ_ V).hom :=
+  (TensorFunctor.act_counit a V).trans (Category.id_comp _)
 
 /-- Evaluation after the negative left action is `λ_V ∘ (ε_𝟙 ⊗ ε_V)`. -/
 @[reassoc] theorem inducedLeftAction_counit (V : C) :
@@ -71,91 +61,47 @@ variable [RightRigidCategory (Center C)]
 local notation "J" => ModuleInternalHom.comparison (TensorFunctor.unitInternalHom a)
 
 /-- The comparison on morphisms is exactly the induced central morphism `I(f)`. -/
-theorem inducedModule_map {V W : C} (f : V ⟶ W) : ((J).map f).f = I.map f := by
-  let h := TensorFunctor.unitInternalHom a
-  change (ModuleInternalHom.functor h).map f = I.map f
-  have w := ModuleInternalHom.functor_map_eval h f
-  simp only [h, TensorFunctor.unitInternalHom_eval] at w
-  apply (a.homEquiv _ _).symm.injective
-  change ((ModuleInternalHom.functor h).map f).f ≫ a.counit.app W = (I.map f).f ≫ a.counit.app W
-  erw [a.counit.naturality f]
-  apply (cancel_epi (ρ_ (I.obj V).1).hom).mp
-  change ((ModuleInternalHom.functor h).map f).f ▷ (𝟙_ C) ≫ (ρ_ (I.obj W).1).hom ≫ _ = _ at w
-  erw [rightUnitor_naturality_assoc] at w
-  exact w.trans (Category.assoc ..)
+theorem inducedModule_map {V W : C} (f : V ⟶ W) : ((J).map f).f = I.map f :=
+  TensorFunctor.comparison_map a f
 
 /-- Central induction as a functor into modules, with underlying maps `I(f)`. -/
-def inducedModules : C ⥤ RightModules (L).X where
-  obj V := (J).obj V
-  map {V W} f := ⟨I.map f, by rw [← inducedModule_map a f]; exact ((J).map f).h⟩
-  map_id V := Monad.Algebra.Hom.ext (I.map_id V)
-  map_comp f g := Monad.Algebra.Hom.ext (I.map_comp f g)
+def inducedModules : C ⥤ RightModules (L).X :=
+  TensorFunctor.modules a
 
 /-- The adjunction and internal-Hom comparisons agree on the canonical right modules. -/
 def inducedModulesIso : inducedModules a ≅ (J) :=
-  NatIso.ofComponents (fun _ => Iso.refl _) (fun f => by
-    apply Monad.Algebra.Hom.ext
-    change I.map f ≫ 𝟙 _ = 𝟙 _ ≫ ((J).map f).f
-    rw [Category.comp_id, Category.id_comp, inducedModule_map])
+  TensorFunctor.modulesIso a
 
 local notation "K" => inducedModules a
 /-- The adjoint comparison `I(X) ⊗ I(Y) → I(X ⊗ Y)` before descent. -/
 abbrev inductionTensorator (X Y : C) : I.obj X ⊗ I.obj Y ⟶ I.obj (X ⊗ Y) :=
-  letI := a.rightAdjointLaxMonoidal
-  Functor.LaxMonoidal.μ I X Y
+  TensorFunctor.productMap a X Y
 
 omit [RightRigidCategory (Center C)] in
 /-- The carrier of the induction tensorator transposes `ε_X ⊗ ε_Y`. -/
 @[reassoc] theorem inductionTensorator_counit (X Y : C) :
-    (inductionTensorator a X Y).f ≫ a.counit.app (X ⊗ Y) = a.counit.app X ⊗ₘ a.counit.app Y := by
-  change ((a.homEquiv _ _) (_ ≫ _)).f ≫ _ = _
-  have w := (a.homEquiv (I.obj X ⊗ I.obj Y) (X ⊗ Y)).symm_apply_apply
-    (Functor.OplaxMonoidal.δ (Center.forget C) _ _ ≫ (a.counit.app X ⊗ₘ a.counit.app Y))
-  exact w.trans (Category.id_comp _)
+    (inductionTensorator a X Y).f ≫ a.counit.app (X ⊗ Y) = a.counit.app X ⊗ₘ a.counit.app Y :=
+  (TensorFunctor.productMap_counit a X Y).trans (Category.id_comp _)
 
 /-- The dual action on the canonical right modules is provided by the negative crossing. -/
 theorem inductionTensorator_balanced (X Y : C) :
     ((K).obj X).a ▷ I.obj Y ≫ inductionTensorator a X Y = (α_ _ _ _).hom ≫ I.obj X ◁
       ((β_ (I.obj Y) (L).X).inv ≫ ((K).obj Y).a) ≫ inductionTensorator a X Y := by
-  apply (a.homEquiv _ _).symm.injective
-  change (((K).obj X).a.f ▷ (I.obj Y).1 ≫ (inductionTensorator a X Y).f) ≫ a.counit.app _ =
-    ((α_ _ _ _).hom ≫ (I.obj X).1 ◁ ((β_ (I.obj Y) (L).X).inv ≫ ((K).obj Y).a).f ≫
-      (inductionTensorator a X Y).f) ≫ a.counit.app _
-  simp only [Category.assoc, inductionTensorator_counit]
-  rw [show ((K).obj X).a = _ from ModuleInternalHom.comparison_action (H) X,
-    show ((K).obj Y).a = _ from ModuleInternalHom.comparison_action (H) Y]
-  erw [MonoidalCategory.tensorHom_def, ← comp_whiskerRight_assoc, inducedAction_counit,
-    whisker_exchange_assoc, ← whiskerLeft_comp, inducedLeftAction_counit]
-  simp only [MonoidalCategory.tensorHom_def, comp_whiskerRight, whiskerLeft_comp, Category.assoc]
-  monoidal
+  refine TensorFunctor.balanced_of_left_action a X Y _ ?_
+  apply TensorFunctor.left_action_of_counit
+  rw [show ((K).obj Y).a = _ from ModuleInternalHom.comparison_action (H) Y]
+  exact (inducedLeftAction_counit a Y).trans (Category.id_comp _).symm
 
 /-- The adjoint tensorator commutes with the right action on the second input. -/
 theorem inductionTensorator_action (X Y : C) :
     inductionTensorator a X Y ▷ (L).X ≫ ((K).obj (X ⊗ Y)).a =
-      (α_ _ _ _).hom ≫ I.obj X ◁ ((K).obj Y).a ≫ inductionTensorator a X Y := by
-  apply (a.homEquiv _ _).symm.injective
-  change ((inductionTensorator a X Y).f ▷ (I.obj (𝟙_ C)).1 ≫ ((K).obj (X ⊗ Y)).a.f) ≫ a.counit.app _ =
-    ((α_ _ _ _).hom ≫ (I.obj X).1 ◁ ((K).obj Y).a.f ≫ (inductionTensorator a X Y).f) ≫ a.counit.app _
-  rw [show ((K).obj (X ⊗ Y)).a = _ from ModuleInternalHom.comparison_action (H) (X ⊗ Y),
-    show ((K).obj Y).a = _ from ModuleInternalHom.comparison_action (H) Y]
-  simp only [Category.assoc, inducedAction_counit, inductionTensorator_counit]
-  erw [MonoidalCategory.tensorHom_def (a.counit.app (X ⊗ Y)), Category.assoc,
-    ← comp_whiskerRight_assoc, inductionTensorator_counit, MonoidalCategory.tensorHom_def (a.counit.app X),
-    whisker_exchange_assoc, ← whiskerLeft_comp, inducedAction_counit]
-  simp only [MonoidalCategory.tensorHom_def, comp_whiskerRight, whiskerLeft_comp, Category.assoc]
-  monoidal
+      (α_ _ _ _).hom ≫ I.obj X ◁ ((K).obj Y).a ≫ inductionTensorator a X Y :=
+  TensorFunctor.productMap_action a X Y
 
 omit [RightRigidCategory (Center C)] in
 /-- The unit `𝟙 → I(𝟙)` of the internal End algebra transposes the identity. -/
-theorem inducedUnit_one_counit : (MonObj.one (X := (L).X)).f ≫ a.counit.app (𝟙_ C) = 𝟙 _ := by
-  apply (cancel_epi (ρ_ (𝟙_ C)).hom).mp
-  have t := ModuleInternalHom.identity_eval ((H) (𝟙_ C))
-  rw [TensorFunctor.unitInternalHom_eval] at t
-  change (ModuleInternalHom.identity ((H) (𝟙_ C))).f ▷ (𝟙_ C) ≫ (ρ_ _).hom ≫ a.counit.app _ = _ at t
-  erw [rightUnitor_naturality_assoc] at t
-  refine t.trans ?_
-  change (𝟙 _ ▷ (𝟙_ C) ≫ (λ_ (𝟙_ C)).hom) = _
-  monoidal
+theorem inducedUnit_one_counit : (MonObj.one (X := (L).X)).f ≫ a.counit.app (𝟙_ C) = 𝟙 _ :=
+  TensorFunctor.one_counit a
 
 section Negative
 variable [HasCoequalizers (Center C)]

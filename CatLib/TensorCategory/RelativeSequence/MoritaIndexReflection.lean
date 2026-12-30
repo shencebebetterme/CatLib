@@ -73,7 +73,6 @@ theorem class_iff (h : Sends (M := P.carrier) (L := L.carrier) e)
   rw [class_eq,class_eq]
   constructor
   · rintro ⟨G⟩
-    let : G.toFunctor.Linear k := ModuleFunctor.linearOfAction k G.toModuleFunctor
     let F : RightExactModuleFunctor A P.carrier P'.carrier k :=
       ⟨G.toModuleFunctor,ModuleFunctor.equiv_rightExactLinear k G⟩
     let : F.obj.toFunctor.IsEquivalence := G.isEquivalence

@@ -41,7 +41,6 @@ theorem regular_square (A : Mon C) (T : ModuleEquivalence C (RightModules A.X) M
   let := SimpleClass.fintype ℂ C
   let : (actionRight C n).Additive := Functor.additive_of_preserves_binary_products _
   let : T.toFunctor.Additive := Functor.additive_of_preserves_binary_products _
-  let : T.toFunctor.Linear ℂ := ModuleFunctor.linearOfAction ℂ T.toModuleFunctor
   rw [← internalEnd_fpDim hd irr ss norm q, fusionFPDim_sum_simples, fusionFPDim_sum_simples]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [(actingHomLinearEquiv ℂ q i.rep).finrank_eq]

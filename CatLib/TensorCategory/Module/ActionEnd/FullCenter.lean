@@ -72,7 +72,6 @@ variable (N : Type*) [Category* N] [Abelian N] [Linear k N] [MonoidalLeftAction 
 /-- Module equivalences preserve the full center as an algebra in the Drinfeld center. -/
 theorem algebra_iso_of_equivalence (T : ModuleEquivalence C M N) :
     Nonempty ((algebra k C M).toMon ≅ (algebra k C N).toMon) := by
-  let : T.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.toModuleFunctor
   exact induced_of_square (liftAdj k C N) (a) (T.dualEquivalence k).functor
     (ModuleFunctor.conjugate_action T k)
 

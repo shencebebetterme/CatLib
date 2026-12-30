@@ -6,6 +6,7 @@ Created: 2026-12-19 23:05:48 +08:00
 module
 
 public import CatLib.TensorCategory.Factorization.ReverseDiagram
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.TensorCategory.Module.MarkSquare
 public import CatLib.TensorCategory.Module.LiftedLineator
 public import CatLib.TensorCategory.RelativeSequence.DualEmbedding
@@ -78,8 +79,6 @@ theorem Induced.lift_full :
   let : (I).obj.toFunctor.Full := slice_full S
   let : (I).obj.toFunctor.Faithful := slice_faithful S
   let := ModuleFunctor.postcompose_full (I).obj
-  let : (unmopFunctor (RightExactModuleFunctor A M M k)).IsEquivalence :=
-    (unmopEquiv _).isEquivalence_functor
   let : (postcompose M (I)).Full := by
     constructor
     intro P P' f

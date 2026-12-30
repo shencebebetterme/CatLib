@@ -100,7 +100,7 @@ variable (B : SuperWitt.Model ℂ) [CStarCategory B.C] [UnitaryMonoidalCategory 
 theorem exists_unitary_extension : ∃ X, UnitaryExtends B X := by
   obtain ⟨D,cat,fus,c,u,i,nd,t⟩ := B.base.exists_unitaryMinimalExtension
   let := UnitaryFusionCategory.ofExisting D
-  exact ⟨⟨D,nd⟩,unitary_iff.mpr ⟨⟨i,(B.base.minimal_iff i).mpr t⟩,⟨c,u⟩,Unitary.pseudoUnitary D⟩⟩
+  exact ⟨⟨D,nd⟩,unitary_iff.mpr ⟨⟨i,(B.base.minimal_iff i).mpr t⟩,⟨c,u⟩⟩⟩
 
 /-- The sixteen unitary modular closures exhaust *all* algebraic minimal
 extensions up to braided equivalence preserving the positive twists. -/
@@ -135,11 +135,16 @@ theorem unitary_representative {i : LinearBraidedEmbedding ℂ B.C X.C}
   obtain ⟨j,hj⟩ := (unitary_iff.mp y).1
   exact ⟨Y,j,y,hj,(Extension.over_iff hi hj).mpr e.symm⟩
 
-/-- Positivity holds even for the original algebraic realization. -/
-theorem Extends.pseudoUnitary (x : Extends B X) : IsPseudoUnitary X.C := by
+/-- Every algebraic extension of a unitary base admits a Hilbert space model. -/
+theorem Extends.unitaryModel (x : Extends B X) :
+    Nonempty (GradedHilbert.UnitaryModel X.C) := by
   obtain ⟨i,hi⟩ := x
   obtain ⟨Y,_,y,_,e,_⟩ := unitary_representative hi
-  exact positive_equivalence (X := Y) (Y := X) e.symm (unitary_iff.mp y).2.2
+  exact X.unitaryModel_iff_exists_wittModel.mpr ⟨Y,(unitary_iff.mp y).2,⟨e⟩⟩
+
+/-- Positivity holds even for the original algebraic realization. -/
+theorem Extends.pseudoUnitary (x : Extends B X) : IsPseudoUnitary X.C :=
+  x.unitaryModel.some.pseudoUnitary
 
 /-- Specialize the general existence theorem to a base of dimension two. -/
 theorem unitary_two (d : fusionGlobalFPDim (C := B.C) ℂ = 2) :

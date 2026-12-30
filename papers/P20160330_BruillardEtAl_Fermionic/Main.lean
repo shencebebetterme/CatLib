@@ -13,6 +13,9 @@ public import CatLib.FusionCategory.Fermionic.Duality
 public import CatLib.FusionCategory.Fermionic.Fiber
 public import CatLib.FusionCategory.Fermionic.Four
 public import CatLib.FusionCategory.Unitarity.Deligne
+public import CatLib.FusionCategory.Unitarity.Boson
+public import CatLib.FusionCategory.Fermionic.HilbertExtension
+public import CatLib.FusionCategory.Fermionic.PseudoUnitary
 public import CatLib.FusionCategory.Fermionic.UnitaryGluing
 public import CatLib.FusionCategory.Fermionic.EvenClosures
 public import CatLib.FusionCategory.Fermionic.LevelTwo
@@ -140,10 +143,19 @@ open CatLib
 #check BosonAlgebra.normalized
 #check BosonAlgebra.normalized_etale
 #check Fermionic.diagonal_with
-#check Fermionic.HasUnitary
-#check Fermionic.HasUnitary.tensor
-#check Fermionic.unitary_model
+#check Witt.HasUnitary
+#check Witt.HasUnitary.tensor
+#check Witt.unitary_model
+#check GradedHilbert.UnitaryModel.deligneProduct
+#check LocalModules.unitaryModel
+#check Fermionic.Extends.unitary_target
 #check Fermionic.unitary_condensation
+#check FusionImage.globalDim_of_index_two
+#check SuperWitt.IsMinimalExtension.globalDim_eq
+#check Fermionic.Extends.globalDim_eq
+#check Fermionic.Extends.pseudoUnitary_iff
+#check Fermionic.Extends.unitaryModel_iff
+#check SuperWitt.baseChange_eq_classOf_iff_unitarizable
 #check Fermionic.Extends.unitary_shift
 #check Fermionic.UnitaryExtends
 #check Fermionic.unitary_inclusion
@@ -158,7 +170,7 @@ open CatLib
 #check Fermionic.UnitaryExtends.card
 
 -- Theorem 3.16.
-#check Fermionic.unitary_subcategory
+#check ClosedSimpleClasses.unitaryFusionCategory
 #check Fermionic.Extends.unitary_base
 #check SlTwo.SU2.even_half
 #check SlTwo.SU2.slight_even
@@ -188,6 +200,7 @@ open CatLib
 #check Fermionic.unitary_iff_baseChange
 #check Fermionic.card_unitary
 #check Fermionic.unitary_representative
+#check Fermionic.Extends.unitaryModel
 #check Fermionic.Extends.pseudoUnitary
 #check Fermionic.unitary_two
 #check Fermionic.UnitaryExtends.two
@@ -262,6 +275,8 @@ open CatLib
 #check Fermionic.Zest.embedding
 #check Fermionic.Zest.minimal
 #check Fermionic.Zest.global
+#check Fermionic.Zest.globalDim_eq
+#check Fermionic.Zest.pseudoUnitary_iff
 #check Fermionic.Zest.pseudoUnitary
 #check Fermionic.Zest.fp
 #check Fermionic.Zest.trace

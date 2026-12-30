@@ -24,13 +24,8 @@ variable {C D : Type*} [Category* C] [Category* D] [FusionCategory k C] [FusionC
   (F : C ⥤ D) [F.Additive] [F.Monoidal]
 
 theorem IsNilpotentFusion.of_dominant (nil : IsNilpotentFusion C) (dom : IsDominant F) :
-    IsNilpotentFusion D := by
-  apply (TensorConstituents.ofFunctor k F).nilpotent _ nil
-  intro j
-  obtain ⟨i,⟨r⟩⟩ := IsDominant.exists_simple_retract_of_semisimple
-    (IsMultifusionCategory.semisimple (k := k))
-    (IsMultifusionCategory.semisimple (k := k)) F dom j.rep
-  exact ⟨i,r.i,fun z => Simple.not_isZero _ (IsZero.of_mono_eq_zero _ z)⟩
+    IsNilpotentFusion D :=
+  (TensorConstituents.ofFunctor k F).nilpotent (TensorConstituents.surjective_of_dominant k F dom) nil
 
 variable [F.Linear k] [F.Full] [F.Faithful] [Fintype (SimpleClass C)] [Fintype (SimpleClass D)]
 attribute [local instance] ClosedSimpleClasses.fusionCategory

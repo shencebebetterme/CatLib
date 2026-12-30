@@ -23,13 +23,6 @@ set_option backward.isDefEq.respectTransparency false
 variable {k : Type*} [Field k] {C : Type*} [Category* C] [FusionCategory k C]
     [BraidedCategory C] {A B : C} [MonObj A] [MonObj B]
 
-/-- Connectedness gives a nonzero carrier since dim Hom(𝟙,A) = 1. -/
-theorem IsConnectedEtaleAlgebraObject.not_isZero (h : IsConnectedEtaleAlgebraObject k A) :
-    ¬ IsZero A := by
-  intro z
-  let : Subsingleton (𝟙_ C ⟶ A) := ⟨fun f g => z.eq_of_tgt f g⟩
-  exact Nat.zero_ne_one ((Module.finrank_zero_of_subsingleton (R := k)).symm.trans h.2)
-
 /-- Any algebra map A → B from a connected étale algebra to a nonzero
 algebra splits as a morphism in C, by simplicity of A_A. -/
 theorem IsConnectedEtaleAlgebraObject.splitMono (h : IsConnectedEtaleAlgebraObject k A)

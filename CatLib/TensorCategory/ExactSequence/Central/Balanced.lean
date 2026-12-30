@@ -30,44 +30,17 @@ local notation "H" => unitInternalHom a
 open scoped CentralMonObj
 local notation "K" => modules a
 
-theorem right_action (X : D) :
-    ((K).obj X).a = productMap a X (𝟙_ D) ≫ R.map (ρ_ X).hom := by
-  rw [modules_act]
-  apply (a.homEquiv _ _).symm.injective
-  rw [Adjunction.homEquiv_counit,Adjunction.homEquiv_counit,act_counit,F.map_comp,assoc]
-  erw [a.counit.naturality,productMap_counit_assoc]
-  rfl
-
 theorem left_action (X : D) :
     ((CentralMonObj.crossing (A)).β (R.obj X)).hom ≫ ((K).obj X).a =
       productMap a (𝟙_ D) X ≫ R.map (λ_ X).hom := by
   rw [modules_act]
-  apply (a.homEquiv _ _).symm.injective
-  rw [Adjunction.homEquiv_counit,Adjunction.homEquiv_counit]
-  refine (leftAct_counit a X).trans ?_
-  rw [F.map_comp,assoc]
-  erw [a.counit.naturality,productMap_counit_assoc]
-  rfl
+  exact left_action_of_counit a X _ (leftAct_counit a X)
 
 theorem balanced (X Y : D) :
     ((K).obj X).a ▷ R.obj Y ≫ productMap a X Y =
       (α_ _ _ _).hom ≫ R.obj X ◁ (((CentralMonObj.crossing (A)).β (R.obj Y)).hom ≫
         ((K).obj Y).a) ≫ productMap a X Y := by
-  rw [right_action,left_action,comp_whiskerRight,whiskerLeft_comp,assoc,assoc (R.obj X ◁ _)]
-  let := a.rightAdjointLaxMonoidal
-  unfold productMap
-  erw [μ_natural_left,μ_natural_right,← Functor.LaxMonoidal.associativity_assoc,
-    ← R.map_comp,triangle]
-
-theorem productMap_action (X Y : D) :
-    productMap a X Y ▷ A ≫ ((K).obj (X ⊗ Y)).a =
-      (α_ _ _ _).hom ≫ R.obj X ◁ ((K).obj Y).a ≫ productMap a X Y := by
-  rw [right_action,right_action,whiskerLeft_comp,assoc (R.obj X ◁ _)]
-  let := a.rightAdjointLaxMonoidal
-  unfold productMap
-  erw [μ_natural_right,← Functor.LaxMonoidal.associativity_assoc,← R.map_comp,
-    ← rightUnitor_tensor_hom]
-  rfl
+  exact balanced_of_left_action a X Y _ (left_action a Y)
 
 end TensorFunctor
 end CatLib

@@ -93,5 +93,8 @@ public import CatLib.Models.SlTwo.OddField
 public import CatLib.Models.RankFive.GroupRecognition
 public import CatLib.Models.FiniteGroupRepresentations.EtaleOrbits
 public import CatLib.Models.TambaraYamagami.EtaleSupport
+public import CatLib.Models.FiniteGroupRepresentations.CosetTransitivity
+public import CatLib.Models.FiniteGroupRepresentations.TannakianTower
+public import CatLib.Models.IzumiXu.Center.Splitting
 
 /-! # Concrete tensor categories and low-rank fusion rules -/

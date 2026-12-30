@@ -17,7 +17,10 @@ open CategoryTheory Category MonoidalCategory Functor.LaxMonoidal Functor.Monoid
 open scoped CategoryTheory.Obj
 set_option backward.isDefEq.respectTransparency false
 variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
-    (F : C ⥤ D) [F.Monoidal] (A : C) [MonObj A]
+    (F : C ⥤ D)
+
+section
+variable [F.Monoidal] (A : C) [MonObj A]
 
 def mapFreeIso (X : C) :
     (rightModuleMonad (F.obj A)).free.obj (F.obj X) ≅
@@ -30,12 +33,15 @@ def mapFreeIso (X : C) :
     rw [F.map_comp,Functor.LaxMonoidal.associativity_assoc,whiskerLeft_comp,
       assoc,assoc,μ_natural_right])
 
+end
+
+variable [F.LaxMonoidal] (A : C) [MonObj A]
 variable [Preadditive C] [Preadditive D] [MonoidalPreadditive C] [MonoidalPreadditive D]
 
-theorem map_additive [F.Additive] : (mapAlgebra F A).Additive where
+@[instance] theorem map_additive [F.Additive] : (mapAlgebra F A).Additive where
   map_add {_ _} f g := Monad.Algebra.Hom.ext (F.map_add (f := f.f) (g := g.f))
 
-theorem map_linear (k : Type*) [Field k] [Linear k C] [Linear k D]
+@[instance] theorem map_linear (k : Type*) [Field k] [Linear k C] [Linear k D]
     [MonoidalLinear k C] [MonoidalLinear k D] [F.Linear k] : (mapAlgebra F A).Linear k where
   map_smul f r := Monad.Algebra.Hom.ext (F.map_smul r f.f)
 

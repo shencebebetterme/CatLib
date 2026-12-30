@@ -8,6 +8,7 @@ Weighted partial traces over the acting category of a module category.
 -/
 public import CatLib.FusionCategory.Deformation.Averaging.Properties
 public import CatLib.TensorCategory.ModuleCategory.Laws
+public import CatLib.TensorCategory.ModuleCategory.ActionFunctors
 
 @[expose] public section
 /-!
@@ -175,16 +176,14 @@ include k in
 /-- A bilinear action commutes with finite sums of morphisms of the acting category. -/
 theorem sum_actionHomLeft {J : Type*} (s : Finset J) {c c' : C} (f : J → (c ⟶ c')) (m : M) :
     (∑ j ∈ s, f j) ⊵ₗ m = ∑ j ∈ s, f j ⊵ₗ m := by
-  have : (actionRight C m).Additive :=
-    ⟨fun {_ _ f g} => ActionLinear.add_actionHomLeft (k := k) f g m⟩
+  have : (actionRight C m).Additive := ActionLinear.additive_actionRight k m
   exact (actionRight C m).map_sum f s
 
 include k in
 /-- A bilinear action commutes with finite sums of morphisms of the module category. -/
 theorem actionHomRight_sum {J : Type*} (s : Finset J) (c : C) {m n : M} (f : J → (m ⟶ n)) :
     c ⊴ₗ (∑ j ∈ s, f j) = ∑ j ∈ s, c ⊴ₗ f j := by
-  have : (actionLeft M c).Additive :=
-    ⟨fun {_ _ f g} => ActionLinear.actionHomRight_add (k := k) c f g⟩
+  have : (actionLeft M c).Additive := ActionLinear.additive_actionLeft k c
   exact (actionLeft M c).map_sum f s
 
 /-- `slide` is linear in the endomorphism. -/

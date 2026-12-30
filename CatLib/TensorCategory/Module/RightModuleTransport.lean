@@ -5,7 +5,7 @@ Created: 2026-12-10 07:42:08 +08:00
 -/
 module
 
-public import CatLib.TensorCategory.Module.InternalRightModules
+public import CatLib.TensorCategory.Module.ModuleBaseChange
 
 /-! # Transport of internal modules along tensor functors
 
@@ -27,26 +27,12 @@ section Lax
 variable [F.LaxMonoidal]
 
 /-- Apply `F` to a right action `r`, using its tensorator to supply the domain of `F(r)`. -/
-def mapAction (r : RightModuleObject A X) : RightModuleObject (F.obj A) (F.obj X) where
-  act := Functor.LaxMonoidal.μ F X A ≫ F.map r.act
-  unit := by
-    change F.obj X ◁ (ε F ≫ F.map η[A]) ≫ Functor.LaxMonoidal.μ F X A ≫ F.map r.act = _
-    simp [← F.map_comp, r.unit]
-  assoc := by
-    change F.obj X ◁ (Functor.LaxMonoidal.μ F A A ≫ F.map μ[A]) ≫ Functor.LaxMonoidal.μ F X A ≫ F.map r.act =
-      (α_ _ _ _).inv ≫ (Functor.LaxMonoidal.μ F X A ≫ F.map r.act) ▷ F.obj A ≫ Functor.LaxMonoidal.μ F X A ≫ F.map r.act
-    simp only [whiskerLeft_comp, comp_whiskerRight, Category.assoc, μ_natural_left_assoc,
-      μ_natural_right_assoc, ← F.map_comp, r.assoc]
-    simp [Functor.map_comp, ← Functor.LaxMonoidal.associativity_inv_assoc]
+def mapAction (r : RightModuleObject A X) : RightModuleObject (F.obj A) (F.obj X) :=
+  ((laxImage F (Mon.mk A)).obj (ofAction r)).action
 
 /-- The functor `C_A → D_{F(A)}` acts by `F` on underlying module morphisms. -/
-def mapAlgebra (A : C) [MonObj A] : RightModules A ⥤ RightModules (F.obj A) where
-  obj M := ofAction (mapAction F M.action)
-  map {M N} f := ⟨F.map f.f, by
-    change F.map f.f ▷ F.obj A ≫ Functor.LaxMonoidal.μ F N.A A ≫ F.map N.a = (Functor.LaxMonoidal.μ F M.A A ≫ F.map M.a) ≫ F.map f.f
-    rw [μ_natural_left_assoc, Category.assoc, ← F.map_comp, ← F.map_comp, hom_comm A f]⟩
-  map_id M := Monad.Algebra.Hom.ext (F.map_id M.A)
-  map_comp f g := Monad.Algebra.Hom.ext (F.map_comp f.f g.f)
+def mapAlgebra (A : C) [MonObj A] : RightModules A ⥤ RightModules (F.obj A) :=
+  laxImage F (Mon.mk A)
 
 end Lax
 

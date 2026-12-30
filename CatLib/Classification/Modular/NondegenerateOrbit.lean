@@ -6,6 +6,7 @@ Created: 2026-12-30 08:51:43 +08:00
 module
 
 public import CatLib.FusionCategory.Grothendieck.BraidedOrbit
+public import CatLib.FusionCategory.Grothendieck.ModularMarking
 public import CatLib.Classification.Modular.RankClasses
 
 /-! # Pseudo-unitary classes with nondegenerate braiding -/
@@ -47,17 +48,32 @@ theorem nondegeneratePseudoCount_eq
     nondegeneratePseudoCount h = pseudoUnitaryCount h :=
   Nat.card_congr (nondegenerateFiberEquiv w _)
 
-def onNondegenerate (σ : ℂ ≃+* ℂ) : Equiv.Perm (Quotient (nondegenerateSetoid.{u,v} h)) where
-  toFun := Quotient.map (fun P => ⟨P.val.conjugate σ,P.property⟩)
-    (fun P Q => conjugate_braided P.val Q.val σ)
-  invFun := Quotient.map (fun P => ⟨P.val.conjugate σ.symm,P.property⟩)
-    (fun P Q => conjugate_braided P.val Q.val σ.symm)
-  left_inv := by
-    rintro ⟨P⟩
-    exact Quotient.sound (conjugate_symm_braided P.val σ)
-  right_inv := by
-    rintro ⟨P⟩
-    exact Quotient.sound (conjugate_symm_braided P.val σ.symm)
+/-- Conjugation preserves the Müger center without any additional
+ribbon or positivity hypothesis. -/
+def Nondegenerate.conjugate (P : Nondegenerate.{u,v} h) (σ : ℂ ≃+* ℂ) :
+    Nondegenerate.{u,v} h := ⟨P.val.conjugate σ,P.property⟩
+
+def onNondegenerate (σ : ℂ ≃+* ℂ) : Equiv.Perm (Quotient (nondegenerateSetoid.{u,v} h)) :=
+  conjugateClasses (nondegenerateSetoid h) Nondegenerate.conjugate
+    (fun P Q => conjugate_braided P.val Q.val) (fun P => conjugate_symm_braided P.val) σ
+
+def onMarkedNondegenerate (σ : ℂ ≃+* ℂ) :
+    Equiv.Perm (Quotient (nondegenerateMarkings.{u,v} ℂ h).marked) :=
+  conjugateClasses (nondegenerateMarkings ℂ h).marked Nondegenerate.conjugate
+    (fun P Q => conjugate_marked P.val Q.val) (fun P => conjugate_symm_marked P.val) σ
+
+theorem onMarkedNondegenerate_smul (σ : ℂ ≃+* ℂ) (g : t.automorphisms)
+    (x : Quotient (nondegenerateMarkings ℂ h).marked) :
+    onMarkedNondegenerate σ (g • x) = g • onMarkedNondegenerate σ x := by
+  obtain ⟨P⟩ := x
+  rfl
+
+theorem forget_onMarkedNondegenerate (σ : ℂ ≃+* ℂ)
+    (x : Quotient (nondegenerateMarkings ℂ h).marked) :
+    (nondegenerateMarkings ℂ h).forget (onMarkedNondegenerate σ x) =
+      onNondegenerate σ ((nondegenerateMarkings ℂ h).forget x) := by
+  obtain ⟨P⟩ := x
+  rfl
 
 theorem underlying_onNondegenerate (σ : ℂ ≃+* ℂ) (x : Quotient (nondegenerateSetoid h)) :
     underlying (onNondegenerate σ x) = onBraided σ (underlying x) := by

@@ -42,8 +42,8 @@ theorem Realization.finite_marked : Finite (Quotient (markedSetoid.{u,v} k h)) :
 
 /-- Ocneanu finiteness allowing any permutation of the simple labels. -/
 theorem Realization.finite_tensor : Finite (Quotient (tensorSetoid.{u,v} k h)) :=
-  Categorification.finite_multifusion_classes
-    (C := fun P : Realization k h => P.C) Realization.identification
+  letI := finite_marked.{u,v} k h
+  Finite.of_surjective _ (forgetMarking_surjective k h)
 
 /-- Retaining the braiding, including a possibly nontrivial symmetric center. -/
 theorem BraidedRealization.finite_braided :

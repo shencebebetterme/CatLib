@@ -8,6 +8,7 @@ public import CatLib.Algebra.QuadraticForm.MetricGroup
 
 public import CatLib.FusionCategory.Pointed.Braided.PrescribedDegrees
 public import CatLib.TensorCategory.PreMetricGroupOf
+public import CatLib.FusionCategory.Pointed.UnitForm
 import CatLib.FusionCategory.Pointed.Braided.PreMetricGroup
 import CatLib.FusionCategory.Pointed.Braided.NonDegeneracy
 
@@ -26,42 +27,7 @@ set_option maxHeartbeats 400000
 
 namespace PointedBraiding
 attribute [local instance] Abelian.hasFiniteBiproducts
-section Fusion
-variable (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* C]
-  [FusionCategory k C] [BraidedCategory C]
-
-/-- Self-braiding on the actual representatives, in intrinsic coordinates. -/
-theorem self_fusionForm (x : (Skeleton C)ˣ) :
-    letI := finiteUnits k C
-    (β_ (rep x) (rep x)).hom = ((fusionForm k C).q x : k) • 𝟙 _ := by
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
-  exact self_spec (split_of_isAlgClosed C k) x
-
-theorem centralizes_rep_iff (x y : (Skeleton C)ˣ) :
-    letI := finiteUnits k C
-    Centralizes (rep x) (rep y) ↔ polarization (fusionForm k C).q x y = 1 := by
-  let := finiteUnits k C
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
-  let : Simple (rep x ⊗ rep y) := ((invertible x).tensor (invertible y)).simple
-  let s := split_of_isAlgClosed C k
-  have p : polarization (fusionForm k C).q x y = monodromy s x y := by
-    change polarization (self s) x y = _
-    rw [polarization, self_mul, mul_div_cancel_left, monodromy_comm]
-  rw [p]
-  change (β_ (rep x) (rep y)).hom ≫ (β_ _ _).hom = 𝟙 _ ↔ _
-  rw [monodromy_spec s]
-  constructor
-  · intro e
-    apply Units.ext
-    apply smul_left_injective k (id_nonzero (rep x ⊗ rep y))
-    dsimp only
-    rw [e, Units.val_one, one_smul]
-  · intro h
-    rw [h, Units.val_one, one_smul]
-
-end Fusion
-
-variable (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* C]
+variable (k : Type*) [Field k] (C : Type*) [Category* C]
   [PointedFusionCategory k C] [BraidedCategory C]
 
 /-- The relation in R607 holds for the particular form constructed by CatLib. -/
@@ -70,7 +36,9 @@ theorem preMetricGroupOf :
     CatLib.TensorCategory.IsPreMetricGroupOf k C (fusionForm k C).asPreMetricGroup := by
   let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
   exact ⟨rep, units_groupOfSimples k C, fun _ _ i =>
-    self_spec_of_iso (split_of_isAlgClosed C k) i.some⟩
+    self_spec_of_iso (hasScalarEnd_unit k (C := C)) i.some⟩
+
+variable [IsAlgClosed k]
 
 theorem transparent_rep_iff (x : (Skeleton C)ˣ) :
     letI := finiteUnits k C

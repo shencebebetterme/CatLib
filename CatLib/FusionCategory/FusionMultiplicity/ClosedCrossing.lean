@@ -35,7 +35,7 @@ theorem closure_summand {X L Y : C} [HasRightDual X] (b : HalfBraiding X)
 end FusionCenter
 
 namespace FusionMultiplicity.Rules.MonomialCrossing
-variable {I k : Type} [Fintype I] [DecidableEq I] [Field k] {N : Rules I Unit}
+variable {I k : Type} [Fintype I] [DecidableEq I] [Field k] {M : Type} [Fintype M] [DecidableEq M] {N : Rules I M}
     (P : MonomialCrossing N k)
 local notation "L" => GradedVec.line k
 local notation "X" => P.carrier
@@ -48,9 +48,11 @@ def proj (a : I) : X ⟶ L a :=
     exact (P.coeff a).smulRight (lineOne a)
     else 0
 
+omit [Fintype M] in
 theorem inc_v (a : I) : component (P.inc a) a (lineOne a) = P.v a :=
   (homFromLine a _).apply_symm_apply _
 
+omit [Fintype M] in
 theorem proj_v {a : I} (ha : a ∈ P.support) :
     component (P.proj a) a (P.v a) = lineOne a := by
   simp [proj,P.coeff_v ha]
@@ -83,9 +85,9 @@ theorem slice (a b : I) (s : k) (ha : a ∈ P.support) (fix : P.σ b a = a)
       N.tensorHom (𝟙 (L b)) (P.proj a) ≫ N.pairCap b a =
       (s * P.R a b N.unit) • 𝟙 (N.tensorUnit k) := by
   apply from_line_ext
-  have eq : N.pure (L b) X b (P.σ b a) N.unit () (lineOne b) (P.v _) =
-      N.pure (L b) X b a N.unit () (lineOne b) (P.v _) :=
-    congrArg (fun t => N.pure (L b) X b t N.unit () (lineOne b) (P.v t)) fix
+  have eq : N.pure (L b) X b (P.σ b a) N.unit N.unitSlot (lineOne b) (P.v _) =
+      N.pure (L b) X b a N.unit N.unitSlot (lineOne b) (P.v _) :=
+    congrArg (fun t => N.pure (L b) X b t N.unit N.unitSlot (lineOne b) (P.v t)) fix
   change component _ N.unit N.unitGenerator = component _ N.unit N.unitGenerator
   simp only [component_comp,pairCup_generator,map_smul,tensorHom_pure,component_id,P.inc_v,
     P.cross_v _ _ _ _ ha,eq,P.proj_v ha,pairCap_generator _ _ _ ad,component_smul_apply,smul_smul]

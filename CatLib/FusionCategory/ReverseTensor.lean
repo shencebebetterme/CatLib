@@ -6,6 +6,7 @@ Created: 2026-12-10 02:32:27 +08:00
 module
 
 public import CatLib.CategoryTheory.Monoidal.OppositeLinear
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctorLinear
 public import CatLib.FusionCategory.Equivalence
 
 /-! # Fusion categories with reversed tensor product
@@ -42,8 +43,6 @@ variable (k : Type*) [Field k] (C) [FusionCategory k C]
 /-- The reversed tensor product `X ⋆ Y = Y ⊗ X` on a fusion category is fusion over the same field. -/
 @[instance_reducible] def FusionCategory.reverseTensor : FusionCategory k Cᴹᵒᵖ := by
   let e := unmopEquiv C
-  let : e.functor.Additive := inferInstanceAs (unmopFunctor C).Additive
-  let : e.functor.Linear k := inferInstanceAs ((unmopFunctor C).Linear k)
   letI : HasFiniteProducts Cᴹᵒᵖ := ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence e.functor⟩
   letI := abelianOfEquivalence e.functor
   have ss := isFiniteSemisimple_of_equivalence e (IsMultifusionCategory.semisimple (k := k) (C := C))

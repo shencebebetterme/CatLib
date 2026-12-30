@@ -6,6 +6,7 @@ Created: 2026-12-21 09:33:56 +08:00
 module
 
 public import CatLib.TensorCategory.Factorization.OppositeEndpoint
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctorLinear
 
 /-! # Reversing the tensor product and exchanging the two factors -/
 
@@ -26,12 +27,6 @@ variable {k : Type v} [Field k] [IsAlgClosed k] {C A : Type*} [Category.{v} A] [
 
 namespace Diagram
 variable (X : Diagram k Cᴹᵒᵖ A)
-
-private instance mopEqv (B : Type*) [Category* B] : (mopFunctor B).IsEquivalence :=
-  inferInstanceAs (mopEquiv B).functor.IsEquivalence
-
-private instance unmopEqv (B : Type*) [Category* B] : (unmopFunctor B).IsEquivalence :=
-  inferInstanceAs (unmopEquiv B).functor.IsEquivalence
 
 /-- The old second factor, with both tensor orders reversed. -/
 def swappedFirst : C ⥤ X.middleᴹᵒᵖ :=
@@ -60,16 +55,9 @@ instance : IsTensorFunctor k X.swappedFirst := by
   let : PreservesFiniteColimits X.swappedFirst := by unfold swappedFirst; infer_instance
   exact { exactSeq := fun _ h => h.map_of_exact _ }
 
-instance : (reversedFunctor X.first).Additive := by unfold reversedFunctor; infer_instance
-instance : (reversedFunctor X.first).Full := by unfold reversedFunctor; infer_instance
-
 instance : IsTensorFunctor k (reversedFunctor X.first) := by
   let := TensorFunctor.limits k (F := X.first)
   let := TensorFunctor.colimits k (F := X.first)
-  let : (reversedFunctor X.first).Faithful := by unfold reversedFunctor; infer_instance
-  let : (reversedFunctor X.first).Linear k := by unfold reversedFunctor; infer_instance
-  let : PreservesFiniteLimits (reversedFunctor X.first) := by unfold reversedFunctor; infer_instance
-  let : PreservesFiniteColimits (reversedFunctor X.first) := by unfold reversedFunctor; infer_instance
   exact { exactSeq := fun _ h => h.map_of_exact _ }
 
 /-- Reversal preserves the two-sided projectivity test, the entire

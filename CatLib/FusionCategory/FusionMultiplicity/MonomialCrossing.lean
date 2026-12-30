@@ -16,19 +16,20 @@ namespace CatLib.FusionMultiplicity.Rules
 open CategoryTheory FusionChannels
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
-variable {I k : Type} [Fintype I] [DecidableEq I] [Field k] {N : Rules I Unit}
+variable {I k : Type} [Fintype I] [DecidableEq I] [Field k] {M : Type} [DecidableEq M] {N : Rules I M}
 
 /-- Crossing a degree b moves the summand a to σ b a. The permutations
-here are involutions, and composition respects the allowed fusion channels. -/
-structure MonomialCrossing (N : Rules I Unit) (k : Type) [Field k] where
+here are involutions, and composition respects the allowed fusion channels.
+Each crossing preserves the multiplicity index of the trivalent vertex. -/
+structure MonomialCrossing (N : Rules I M) (k : Type) [Field k] where
   support : Set I
   σ : I → I → I
   mem : ∀ b a, a ∈ support → σ b a ∈ support
   invol : ∀ b a, σ b (σ b a) = a
-  mul : ∀ b c t, N.allows b c t () → ∀ a, σ t a = σ c (σ b a)
-  channel : ∀ a, a ∈ support → ∀ b c, N.allows a b c () = N.allows b (σ b a) c ()
+  mul : ∀ b c t, ∀ {u : M}, N.allows b c t u → ∀ a, σ t a = σ c (σ b a)
+  channel : ∀ a, a ∈ support → ∀ b c u, N.allows a b c u = N.allows b (σ b a) c u
   R : I → I → I → k
-  nz : ∀ a, a ∈ support → ∀ b c, N.allows a b c () → R a b c ≠ 0
+  nz : ∀ a, a ∈ support → ∀ b c, ∀ {u : M}, N.allows a b c u → R a b c ≠ 0
 
 namespace MonomialCrossing
 variable (P : MonomialCrossing N k)
@@ -54,29 +55,31 @@ theorem span (a : I) (x : Fiber X a) : P.coeff a x • P.v a = x := by
     rw [mul_one,Subsingleton.elim (⟨h⟩ : PLift (a ∈ P.support)) t]
   · rw [P.off h x]; simp
 
+variable [Fintype M]
+
 def cross (Y : GradedVec k I) : N.tensor X Y ⟶ N.tensor Y X :=
-  hom fun c => N.desc X Y c fun a b _ =>
-    (P.coeff a).smulRight (P.R a b c • (N.pure Y X b (P.σ b a) c ()).flip (P.v _))
+  hom fun c => N.desc X Y c fun a b u =>
+    (P.coeff a).smulRight (P.R a b c • (N.pure Y X b (P.σ b a) c u).flip (P.v _))
 
 def back (Y : GradedVec k I) : N.tensor Y X ⟶ N.tensor X Y :=
-  hom fun c => N.desc Y X c fun b a _ =>
-    ((P.coeff a).smulRight ((P.R (P.σ b a) b c)⁻¹ • N.pure X Y (P.σ b a) b c () (P.v _))).flip
+  hom fun c => N.desc Y X c fun b a u =>
+    ((P.coeff a).smulRight ((P.R (P.σ b a) b c)⁻¹ • N.pure X Y (P.σ b a) b c u (P.v _))).flip
 
-theorem cross_v (Y : GradedVec k I) (a b c : I) (ha : a ∈ P.support) (y : Fiber Y b) :
-    component (P.cross Y) c (N.pure X Y a b c () (P.v a) y) =
-      P.R a b c • N.pure Y X b (P.σ b a) c () y (P.v _) := by
-  by_cases h : N.allows a b c () = true
+theorem cross_v (Y : GradedVec k I) (a b c : I) (ha : a ∈ P.support) (y : Fiber Y b) {u : M} :
+    component (P.cross Y) c (N.pure X Y a b c u (P.v a) y) =
+      P.R a b c • N.pure Y X b (P.σ b a) c u y (P.v _) := by
+  by_cases h : N.allows a b c u = true
   · simp [cross,h,P.coeff_v ha]
   · have h' := h
-    rw [P.channel a ha b c] at h'
+    rw [P.channel a ha b c u] at h'
     simp [pure,h,h']
 
-theorem back_v (Y : GradedVec k I) (b a c : I) (ha : a ∈ P.support) (y : Fiber Y b) :
-    component (P.back Y) c (N.pure Y X b a c () y (P.v a)) =
-      (P.R (P.σ b a) b c)⁻¹ • N.pure X Y (P.σ b a) b c () (P.v _) y := by
-  by_cases h : N.allows b a c () = true
+theorem back_v (Y : GradedVec k I) (b a c : I) (ha : a ∈ P.support) (y : Fiber Y b) {u : M} :
+    component (P.back Y) c (N.pure Y X b a c u y (P.v a)) =
+      (P.R (P.σ b a) b c)⁻¹ • N.pure X Y (P.σ b a) b c u (P.v _) y := by
+  by_cases h : N.allows b a c u = true
   · simp [back,h,P.coeff_v ha]
-  · have h' : ¬ N.allows (P.σ b a) b c () = true := by
+  · have h' : ¬ N.allows (P.σ b a) b c u = true := by
       rwa [P.channel _ (P.mem b a ha),P.invol]
     simp [pure,h,h']
 
@@ -85,24 +88,24 @@ def iso (Y : GradedVec k I) : N.tensor X Y ≅ N.tensor Y X where
   inv := P.back Y
   hom_inv_id := by
     apply hom_ext; intro c
-    apply N.tensor_ext; intro a b _ h x y
+    apply N.tensor_ext; intro a b u h x y
     by_cases ha : a ∈ P.support
     · rw [← P.span a x]
       simp only [component_comp,component_id,map_smul,LinearMap.smul_apply,
         P.cross_v Y a b c ha,P.back_v Y b _ c (P.mem b a ha),P.invol,smul_smul]
       rw [mul_inv_cancel₀ (P.nz a ha b c h),mul_one]
-      exact congrArg (fun i => P.coeff a x • N.pure X Y i b c () (P.v i) y) (P.invol b a)
+      exact congrArg (fun i => P.coeff a x • N.pure X Y i b c u (P.v i) y) (P.invol b a)
     · simp [P.off ha x]
   inv_hom_id := by
     apply hom_ext; intro c
-    apply N.tensor_ext; intro b a _ h y x
+    apply N.tensor_ext; intro b a u h y x
     by_cases ha : a ∈ P.support
-    · have h' : N.allows (P.σ b a) b c () := by rwa [P.channel _ (P.mem b a ha),P.invol]
+    · have h' : N.allows (P.σ b a) b c u := by rwa [P.channel _ (P.mem b a ha),P.invol]
       rw [← P.span a x]
       simp only [component_comp,component_id,map_smul,
         P.back_v Y b a c ha,P.cross_v Y _ b c (P.mem b a ha),smul_smul]
       rw [inv_mul_cancel₀ (P.nz _ (P.mem b a ha) b c h'),mul_one]
-      exact congrArg (fun i => P.coeff a x • N.pure Y X b i c () y (P.v i)) (P.invol b a)
+      exact congrArg (fun i => P.coeff a x • N.pure Y X b i c u y (P.v i)) (P.invol b a)
     · simp [P.off ha x]
 
 theorem naturality {Y Z : GradedVec k I} (f : Y ⟶ Z) :

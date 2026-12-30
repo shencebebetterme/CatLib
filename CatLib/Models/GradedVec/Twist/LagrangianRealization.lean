@@ -69,7 +69,7 @@ theorem braided_center (v : cocycles X.E kˣ) (diag : ∀ x, v.val.2 x x = X.for
     have e : Nonempty (P.obj ≅ rep (f x)) :=
       toSkeleton_eq_toSkeleton_iff.mp (toSkeleton_fromSkeleton_obj _).symm
     let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
-    have eq := self_spec_of_iso (split_of_isAlgClosed C k) e.some
+    have eq := self_spec_of_iso (hasScalarEnd_unit k (C := C)) e.some
     exact (P.self_scalar eq).trans ((q x).trans (diag x).symm)
   obtain ⟨G,gp,fin,w,⟨E⟩⟩ := PointedFusionCategory.exists_braidedGradedEquivalence k C
   let := twistedBraiding w.property

@@ -9,7 +9,7 @@ public import CatLib.FusionCategory.FSymbol.NormalForm
 public import CatLib.TensorCategory.Recoupling.Pentagon
 public import CatLib.FusionCategory.FSymbol.Numbering
 public import CatLib.FusionCategory.Matrix.Coherent
-public import CatLib.FusionCategory.Grothendieck.MarkedTable
+public import CatLib.FusionCategory.Grothendieck.MarkingAction
 
 /-! # From a numerical normal form to categorical classification
 
@@ -21,8 +21,24 @@ amounts precisely to allowing a simultaneous relabelling.
 
 @[expose] public section
 noncomputable section
+/-- On a multiplication table with entries zero or one, preservation of
+the trivalent support and preservation of the full rule coincide. -/
+theorem CatLib.FusionTable.mem_automorphisms_iff_support
+    {n : ℕ} {t : CatLib.FusionTable n} {N : Fin n → Fin n → Fin n → Prop}
+    [∀ a b c, Decidable (N a b c)] (table : ∀ a b c, t a b c = if N a b c then 1 else 0)
+    (f : Equiv.Perm (Fin n)) :
+    f ∈ t.automorphisms ↔ ∀ a b c, N (f a) (f b) (f c) ↔ N a b c := by
+  constructor
+  · intro p a b c
+    have v := p a b c
+    rw [table,table] at v
+    simpa using (congrArg (fun m : ℕ => m = 1) v).to_iff
+  · intro p a b c
+    simp only [table,p]
+
 namespace FSymbol
 open CategoryTheory MonoidalCategory CatLib TensorCategory
+open CatLib.FusionTable (mem_automorphisms_iff_support)
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 4096
@@ -129,10 +145,9 @@ theorem based_iff (Q : Categorification l.basedRingData k C) (R : Categorificati
 def reindex (Q : Categorification l.basedRingData k C) (f : Equiv.Perm (Fin n))
     (rel : ∀ a b c, N (f a) (f b) (f c) ↔ N a b c) :
     Categorification l.basedRingData k C :=
-  (FusionTable.Realization.ofTable k l C (f.trans Q.indices) (by
-    funext a b c
-    change categoryTable k Q.indices (f a) (f b) (f c) = _
-    simp only [l.marking_table Q,h.table,rel])).identification
+  let P : FusionTable.Realization k l := ⟨C,Q⟩
+  let g := (mem_automorphisms_iff_support h.table f).mpr rel
+  (P.relabelBy l f (fun i j a => (g i j a).symm)).identification
 
 theorem parameter_reindex (Q : Categorification l.basedRingData k C) (f : Equiv.Perm (Fin n))
     (rel : ∀ a b c, N (f a) (f b) (f c) ↔ N a b c) :
@@ -150,27 +165,14 @@ theorem tensor_iff_reindex (Q : Categorification l.basedRingData k C)
     IsTensorEquivalent k C D ↔
       ∃ (f : Equiv.Perm (Fin n)) (rel : ∀ a b c, N (f a) (f b) (f c) ↔ N a b c),
         Q.BasedEquivalent (h.reindex R f rel) := by
+  let P : FusionTable.Realization k l := ⟨C,Q⟩
+  let S : FusionTable.Realization k l := ⟨D,R⟩
+  refine (P.tensor_iff_exists_carries S).trans ?_
   constructor
-  · intro w
-    obtain ⟨E,m,a,lin⟩ := (isTensorEquivalent_iff _ _ _).mp w
-    let j := Q.indices.trans (SimpleClass.equivOfEquivalence E)
-    let f := j.trans R.indices.symm
-    have eq (i) : R.indices (f i) = j i := R.indices.apply_symm_apply _
-    have tab : categoryTable k j = t :=
-      (categoryTable_of_equivalence (k := k) E Q.indices).trans (l.marking_table Q)
-    have rel (i j' u) : N (f i) (f j') (f u) ↔ N i j' u := by
-      have c : t (f i) (f j') (f u) = t i j' u := by
-        conv_lhs => rw [← l.marking_table R]
-        conv_rhs => rw [← tab]
-        simp only [categoryTable,eq]
-      rw [h.table,h.table] at c
-      simpa using (congrArg (fun n : ℕ => n = 1) c).to_iff
-    exact ⟨f,rel,E,lin,⟨m⟩,fun i =>
-      ⟨(SimpleClass.mapRepIso E.functor (Q.indices i)).symm ≪≫
-        eqToIso (congrArg SimpleClass.rep (eq i).symm)⟩⟩
-  · rintro ⟨_,_,E,lin,⟨m⟩,_⟩
-    exact (isTensorEquivalent_iff _ _ _).mpr
-      ⟨E,m,Functor.additive_of_preserves_binary_products E.functor,lin⟩
+  · rintro ⟨σ,a⟩
+    exact ⟨σ.val,(mem_automorphisms_iff_support h.table _).mp σ.property,a⟩
+  · rintro ⟨f,rel,a⟩
+    exact ⟨⟨f,(mem_automorphisms_iff_support h.table f).mpr rel⟩,a⟩
 
 end MarkedClassification
 end FSymbol

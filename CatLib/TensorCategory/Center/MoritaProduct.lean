@@ -56,8 +56,6 @@ theorem product_of_transport (M : MoritaModule k C D) (N : MoritaModule k D E)
     MonoidallyIsomorphic.trans (G := P.transport.equiv.functor) (MonoidallyIsomorphic.symm h) b
   obtain ⟨K⟩ := N.transport_injective L (cancelEquivalence M.transport.equiv j)
   let I := BimoduleCategoryEquivalence.refl C D M.carrier
-  let : I.functor.toFunctor.Linear k := ModuleFunctor.linearOfAction k I.functor.toModuleFunctor
-  let : K.functor.toFunctor.Linear k := ModuleFunctor.linearOfAction k K.functor.toModuleFunctor
   exact ⟨T.ofSourceEquivalence I K⟩
 
 /-- Existence of the relative tensor product within the class of exact

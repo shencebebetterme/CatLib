@@ -60,7 +60,6 @@ theorem exists_subgroupPresentation_of_morita {G : Type u} [Group G] [Finite G]
   let H := MulAction.stabilizer G i
   obtain ⟨ψ, hψ, ⟨K⟩⟩ := TwistedGradedVec.exists_twistedSubgroupModuleEquivalence ω hω i ss (p.indecomposable ss)
   let A := GradedVec.SubgroupAlgebra.algebra H (Set.toFinite _) ψ hψ hω
-  let : K.toFunctor.Linear k := ModuleFunctor.linearOfAction k K.toModuleFunctor
   let : Simple (RightModules.regular A.X) := GradedVec.SubgroupAlgebra.simple_regular H (Set.toFinite _) ψ hω hψ
   let : Nonempty (SimpleClass (RightModules A.X)) := ⟨SimpleClass.of (RightModules.regular A.X)⟩
   let q := bimoduleMoritaDual k A (GroupTheoreticalCategory.separable hω H ψ hψ)

@@ -6,6 +6,7 @@ Created: 2026-12-12 14:17:20 +08:00
 module
 
 public import CatLib.TensorCategory.Module.DeligneEndFamily
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.TensorCategory.Module.SandwichPair
 public import CatLib.CategoryTheory.Abelian.DeligneBiexact
 
@@ -50,7 +51,6 @@ def orbitRight (m X : C) :
 
 theorem orbitBilinear (m : C) :
     rightExactBilinear k C Cᴹᵒᵖ C ((orbitSandwich k C).obj m) := by
-  let : (unmopFunctor C).IsEquivalence := inferInstanceAs (unmopEquiv C).functor.IsEquivalence
   exact ⟨fun Y => ⟨preservesFiniteColimits_of_natIso (orbitLeft (k := k) m Y).symm,
       Functor.linear_of_iso k (orbitLeft (k := k) m Y).symm⟩,
     fun X => ⟨preservesFiniteColimits_of_natIso (orbitRight (k := k) m X).symm,
@@ -95,7 +95,6 @@ theorem sandwichExtension_exact (s : IsSplit k C) (m : C) :
     let := (tensorRightAdjunction (ᘁY.unmop) Y.unmop).isRightAdjoint
     exact preservesFiniteLimits_of_natIso (orbitLeft (k := k) m Y).symm
   · intro X
-    let : (unmopFunctor C).IsEquivalence := inferInstanceAs (unmopEquiv C).functor.IsEquivalence
     let := (tensorLeftAdjunction (X ⊗ m) ((X ⊗ m)ᘁ)).isRightAdjoint
     exact preservesFiniteLimits_of_natIso (orbitRight (k := k) m X).symm
 

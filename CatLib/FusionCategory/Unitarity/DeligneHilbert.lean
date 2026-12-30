@@ -7,6 +7,8 @@ module
 
 public import CatLib.FusionCategory.Deligne.ModelEquivalence
 public import CatLib.FusionCategory.Unitarity.Deligne
+public import CatLib.FusionCategory.Unitarity.Embedding
+public import CatLib.FusionCategory.Deligne.Factors
 public import CatLib.FusionCategory.Unitarity.HilbertEquivalence
 
 /-! # Hilbert models of Deligne products -/
@@ -30,5 +32,14 @@ theorem deligneProduct {C D : Type 1} [CategoryTheory.Category.{0} C] [CategoryT
   let := unitaryProduct U.Category V.Category
   exact of_tensor_equivalence (E := FusionProduct ℂ U.Category V.Category)
     (tensorCongr U.tensorEquivalent V.tensorEquivalent)
+
+/-- Both factors inherit unitarizability along their canonical embeddings. -/
+theorem deligneProduct_iff {C D : Type 1} [CategoryTheory.Category.{0} C] [CategoryTheory.Category.{0} D]
+    [FusionCategory ℂ C] [FusionCategory ℂ D] :
+    Nonempty (UnitaryModel (FusionProduct ℂ C D)) ↔
+      Nonempty (UnitaryModel C) ∧ Nonempty (UnitaryModel D) :=
+  ⟨fun p => ⟨of_embedding (leftFactor ℂ C D) (leftFullyFaithful ℂ C D) p,
+    of_embedding (rightFactor ℂ C D) (rightFullyFaithful ℂ C D) p⟩,
+    fun h => deligneProduct h.1 h.2⟩
 
 end CatLib.GradedHilbert.UnitaryModel

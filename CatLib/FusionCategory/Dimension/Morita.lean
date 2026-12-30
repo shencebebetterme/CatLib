@@ -68,7 +68,6 @@ theorem globalFPDim (ex : IsExactModuleAction C M) :
   let ss := ex.semisimple k
   let := e.finiteAbelian ex
   obtain ⟨A, ⟨T⟩⟩ := ModuleInternalHom.exists_moduleEquivalence (C := C) k ss
-  let : T.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.toModuleFunctor
   let e' := e.transport T
   let E := T.toFunctor.asEquivalence.symm
   let : E.functor.Additive := Functor.additive_of_preserves_binary_products _

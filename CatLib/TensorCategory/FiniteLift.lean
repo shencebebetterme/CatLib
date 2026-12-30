@@ -6,8 +6,8 @@ Created: 2026-12-21 17:09:46 +08:00
 module
 
 public import CatLib.TensorCategory.RigidDetection
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctorLinear
 public import CatLib.TensorCategory.Module.PrecompositionExact
-public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 
 /-! # Lifting rigidity through an exact faithful monoidal functor -/
 
@@ -61,19 +61,10 @@ end
 
 @[instance_reducible] def right [LeftRigidCategory C] : RightRigidCategory C := by
   let e := unmopEquiv C
-  let : e.functor.Additive := inferInstanceAs (unmopFunctor C).Additive
-  let : e.functor.Linear k := inferInstanceAs ((unmopFunctor C).Linear k)
   let : HasFiniteProducts Cᴹᵒᵖ := ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence e.functor⟩
   let := abelianOfEquivalence e.functor
   let := FiniteAbelianCategory.ofLinearEquivalence k e
   let := FiniteMultitensorCategory.reverseTensor k D
-  let : (unmopFunctor C).IsEquivalence := inferInstanceAs e.functor.IsEquivalence
-  let : (mopFunctor D).IsEquivalence := inferInstanceAs (mopEquiv D).functor.IsEquivalence
-  let : (reversedFunctor U).Faithful := by unfold reversedFunctor; infer_instance
-  let : (reversedFunctor U).Additive := by unfold reversedFunctor; infer_instance
-  let : (reversedFunctor U).Linear k := by unfold reversedFunctor; infer_instance
-  let : PreservesFiniteLimits (reversedFunctor U) := by unfold reversedFunctor; infer_instance
-  let : PreservesFiniteColimits (reversedFunctor U) := by unfold reversedFunctor; infer_instance
   let := left k (reversedFunctor U)
   refine { rightDual := fun X => ?_ }
   let Y := (ᘁ(mop X) : Cᴹᵒᵖ)

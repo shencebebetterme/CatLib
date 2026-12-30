@@ -79,7 +79,6 @@ theorem precomposition_transport (r : Z ⥤ (D₀)) [r.Monoidal] [r.IsEquivalenc
   let := LinearAction.linearAlong Z e.symm k
   let T : ModuleEquivalence Z U (H) :=
     { toFunctor := e.inverse, linear := LinearAction.alongLinear Z e.symm }
-  let : T.inverse.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.inverse.toModuleFunctor
   let v := (t.restrictAlong r).transport T.inverse
   have ev := RestrictAction.exact r et
   have tv := transitive_of_reachable k ev ((t.restrictAlong r).reachable ev)

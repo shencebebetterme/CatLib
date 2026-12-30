@@ -6,6 +6,7 @@ Created: 2026-12-27 17:17:51 +08:00
 module
 
 public import CatLib.TensorCategory.Module.RelativeDeligneProjective
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.TensorCategory.Module.RelativeDeligneExact
 public import CatLib.CategoryTheory.Abelian.ProjectiveRightExact
 
@@ -40,7 +41,6 @@ local notation "R" m:max => mopFunctor C ⋙ actionRight Cᴹᵒᵖ m
 
 /-- Insert one object of the acting category between a pair. -/
 def middle (m : M) (n : N) : RightExactLinearFunctor k C P := by
-  let : (mopFunctor C).IsEquivalence := inferInstanceAs (unmopEquiv C).inverse.IsEquivalence
   let := LinearModuleCategory.linear_right (k := k) (C := Cᴹᵒᵖ) m
   let := LinearModuleCategory.rightExact_right (k := k) (C := Cᴹᵒᵖ) m
   exact ⟨(R m) ⋙ T.tensor.obj.first n, rightExactLinear_comp k P
@@ -49,7 +49,6 @@ def middle (m : M) (n : N) : RightExactLinearFunctor k C P := by
 
 theorem middle_leftExact (m : M) (n : N) :
     PreservesFiniteLimits (T.middle m n).obj := by
-  let : (mopFunctor C).IsEquivalence := inferInstanceAs (unmopEquiv C).inverse.IsEquivalence
   let := LinearModuleCategory.leftExact_right (k := k) (C := Cᴹᵒᵖ) m
   let := T.exterior_biexact.1 n
   exact inferInstanceAs (PreservesFiniteLimits ((R m) ⋙ T.tensor.obj.first n))

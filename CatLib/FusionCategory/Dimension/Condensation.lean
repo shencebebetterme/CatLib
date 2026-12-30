@@ -8,14 +8,14 @@ module
 public import CatLib.TensorCategory.Condensation.Fusion
 public import CatLib.FusionCategory.Dimension.AlgebraModules
 public import CatLib.FusionCategory.ModuleIndecomposable
-public import CatLib.FusionCategory.Dimension.TensorAdjunction
+public import CatLib.FusionCategory.Dimension.RightAdjoint
+public import CatLib.TensorCategory.Module.FreeDominant
 
 /-! # FP dimension under condensation
 
-For a connected étale algebra in a split braided fusion category, the carrier
-and module FP dimensions are positive eigenfunctions for the same indecomposable
-action. Evaluating at the regular module fixes their ratio. The free-forgetful
-adjunction then gives the quotient formula for global dimensions (DMNO, §3.3).
+The free module functor is dominant for a connected étale algebra.
+The right adjoint scales FP dimensions by the dimension of the
+algebra, giving the quotient formula for global dimensions (DMNO, §3.3).
 -/
 
 @[expose] public section
@@ -26,11 +26,23 @@ open scoped MonoidalLeftAction Classical
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
 
+section Connected
+variable {k : Type*} [Field k] {C : Type*} [Category* C] [FusionCategory k C]
+    [BraidedCategory C] {A : C} [MonObj A]
+
+/-- Connectedness gives a nonzero carrier since dim Hom(𝟙,A) = 1. -/
+theorem IsConnectedEtaleAlgebraObject.not_isZero (h : IsConnectedEtaleAlgebraObject k A) :
+    ¬ IsZero A := by
+  intro z
+  let : Subsingleton (𝟙_ C ⟶ A) := ⟨fun f g => z.eq_of_tgt f g⟩
+  exact Nat.zero_ne_one ((Module.finrank_zero_of_subsingleton (R := k)).symm.trans h.2)
+
+end Connected
+
 namespace RightModules
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
   [BraidedCategory C] (A : C) [MonObj A] (h : IsConnectedEtaleAlgebraObject k A)
 local notation "F" => Monad.free (rightModuleMonad A)
-local notation "U" => Monad.forget (rightModuleMonad A)
 include h
 
 omit [IsAlgClosed k] in
@@ -47,21 +59,8 @@ theorem fpDim_carrier (M : RightModules A) :
   let := h.1.1
   let := rigid k A h.1.2
   let := fusion k A h
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := RightModules A)
-  let := Fintype.ofFinite (SimpleClass (RightModules A))
-  let := Nonempty.intro (fusionUnitClass (C := RightModules A) k)
-  have ambient := carrier_isModuleFPDimension k A
-  have intrinsic : IsModuleFPDimension (C := C) k (fun N : RightModules A => fusionFPDim k N) := {
-    simple_pos := fusionFPDim_rep_pos k
-    sum := fusionFPDim_of_decomposition k
-    action X N := by
-      rw [fusionFPDim_iso k (freeTensorIso A X N), fusionFPDim_tensor,
-        fusionFPDim_map k (F) (freeTensoratorIso A) (freeTensorUnitIso A)] }
-  obtain ⟨c, _, eq⟩ := intrinsic.proportional ambient (indecomposable k A h) (semisimple_of_fusion k h.1.2)
-  have unit := eq (𝟙_ (RightModules A))
-  change fusionFPDim k A = c * fusionFPDim k (𝟙_ (RightModules A)) at unit
-  rw [fusionFPDim_unit, mul_one] at unit
-  exact unit.symm ▸ eq M
+  exact (free_dominant h.1.2).fusionFPDim_rightAdjoint_unit k
+    (rightModuleMonad A).adj M
 
 /-- The category of right modules has `FPdim(C_A) = FPdim(C) / FPdim(A)`. -/
 theorem globalFPDim :
@@ -70,24 +69,7 @@ theorem globalFPDim :
   let := h.1.1
   let := rigid k A h.1.2
   let := fusion k A h
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := RightModules A)
-  let := Fintype.ofFinite (SimpleClass (RightModules A))
-  have nz : fusionFPDim k A ≠ 0 := by
-    by_contra z
-    have : IsZero A := by
-      by_contra n; exact (fusionFPDim_pos_of_nonzero k A n).ne' z
-    have end0 : Module.finrank k (𝟙_ C ⟶ A) = 0 := by
-      let : Subsingleton (𝟙_ C ⟶ A) := ⟨fun f g => this.eq_of_tgt f g⟩
-      exact Module.finrank_zero_of_subsingleton
-    exact Nat.zero_ne_one (end0.symm.trans h.2)
-  apply (eq_div_iff nz).mpr
-  rw [fusionGlobalFPDim_numbering k (Equiv.refl (SimpleClass (RightModules A))),
-    fusionGlobalFPDim_adjoint_sum k (rightModuleMonad A).adj, Finset.sum_mul]
-  apply Finset.sum_congr rfl
-  intro j _
-  change fusionFPDim k j.rep ^ 2 * fusionFPDim k A = fusionFPDim k j.rep * fusionFPDim k j.rep.A
-  rw [fpDim_carrier k A h]
-  ring
+  exact ((free_dominant h.1.2).fusionGlobalFPDim_div_induced k (rightModuleMonad A).adj).symm
 
 end RightModules
 
@@ -106,10 +88,6 @@ theorem isLagrangianAlgebra_iff_module_dimension (k : Type*) [Field k] [IsAlgClo
     IsLagrangianAlgebra k A ↔ fusionGlobalFPDim (C := RightModules A) k = fusionFPDim k A := by
   let := RightModules.fusion k A h
   rw [RightModules.globalFPDim k A h]
-  have pos : 0 < fusionFPDim k A := fusionFPDim_pos_of_nonzero k A (by
-    intro z
-    let : Subsingleton (𝟙_ C ⟶ A) := ⟨fun f g => z.eq_of_tgt f g⟩
-    exact Nat.zero_ne_one ((Module.finrank_zero_of_subsingleton (R := k)).symm.trans h.2))
-  rw [div_eq_iff pos.ne']
+  rw [div_eq_iff (fusionFPDim_pos_of_nonzero k A h.not_isZero).ne']
   simp only [IsLagrangianAlgebra, h, true_and, sq, eq_comm]
 end CatLib

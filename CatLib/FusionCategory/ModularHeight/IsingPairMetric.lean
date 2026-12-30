@@ -109,7 +109,7 @@ theorem reverse_cyclic (r : RibbonStructure X.C) (hr : PositiveRibbon r)
     let := (inv.tensor inv).simple
     exact id_nonzero _
   have q : ((fusionForm ℂ X.C).q u : ℂ) = (Ising.ζ ^ 2)⁻¹ :=
-    smul_left_injective ℂ ne ((self_spec_of_iso (split_of_isAlgClosed X.C ℂ) xiso).symm.trans t)
+    smul_left_injective ℂ ne ((self_spec_of_iso (hasScalarEnd_unit ℂ (C := X.C)) xiso).symm.trans t)
   obtain ⟨f,hf⟩ := isometry_four (fusionForm ℂ X.C) u q card
   exact CyclicMetric.equivalent_of_form (CyclicMetric.cocycle 1) f hf
 

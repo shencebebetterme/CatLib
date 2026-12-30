@@ -156,5 +156,20 @@ public import CatLib.FusionCategory.EtaleSubcategory
 public import CatLib.FusionCategory.AnisotropicQuotient
 public import CatLib.FusionCategory.DominantCondensation
 public import CatLib.FusionCategory.Pointed.EtaleCore
+public import CatLib.FusionCategory.CondensableIndex
+public import CatLib.FusionCategory.DominantLifting
+public import CatLib.FusionCategory.DominantSequential
+public import CatLib.FusionCategory.EtaleComponents
+public import CatLib.FusionCategory.Grothendieck.MarkingData
+public import CatLib.FusionCategory.RelativeFree
+public import CatLib.FusionCategory.SuperWitt.UnitaryProduct
+public import CatLib.FusionCategory.SuperWitt.UnitaryReduction
+public import CatLib.FusionCategory.Unitarity.GaloisMorita
+public import CatLib.FusionCategory.Center.CanonicalOrbit
+public import CatLib.FusionCategory.Grading.CentralUnitDegrees
+public import CatLib.FusionCategory.Grading.ComposedWeights
+public import CatLib.FusionCategory.Grading.CondensableTower
+public import CatLib.FusionCategory.Pointed.CenterForm
+public import CatLib.FusionCategory.Unitarity.DualModel
 
 /-! # Fusion categories, indicators and intrinsic dimensions -/

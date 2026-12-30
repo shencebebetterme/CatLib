@@ -6,6 +6,7 @@ Created: 2026-12-19 22:48:14 +08:00
 module
 
 public import CatLib.TensorCategory.Factorization.InducedRestriction
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctorLinear
 public import CatLib.TensorCategory.Module.InducedExtension
 public import CatLib.TensorCategory.RelativeSequence.RightComparison
 
@@ -56,7 +57,6 @@ theorem Exact.free_regular :
     letI := RestrictAction.right i B
     FreeBalanced.Free.{v,v+1} k A (K) := by
   let := RestrictAction.right i B
-  let : (unmopEquiv Q).functor.Linear k := inferInstanceAs ((unmopFunctor Q).Linear k)
   let e : A ≌ A := CategoryTheory.Equivalence.refl
   let : e.functor.Linear k := inferInstanceAs ((𝟭 A).Linear k)
   exact ⟨(h.free_right c).prod.ofEquivalences e (unmopEquiv Q),⟨Iso.refl _⟩⟩
@@ -85,7 +85,6 @@ theorem Exact.compare_actions
       ∀ a m, (μₗ H (i.obj a) ((J).obj m) ≫ H.map (InducedModule.constraint i I a m).hom) ≫
           w.hom.app (a ⊙ₗ m) = i.obj a ⊴ₗ w.hom.app m ≫ (InducedModule.constraint i I' a m).hom := by
   let := RestrictAction.action (K) W
-  let : (unmopEquiv Q).functor.Linear k := inferInstanceAs ((unmopFunctor Q).Linear k)
   let e : M ≌ M := CategoryTheory.Equivalence.refl
   let : e.functor.Linear k := inferInstanceAs ((𝟭 M).Linear k)
   exact InducedModule.extend_lineator i I I' H (K) d w (h.free_regular c) r

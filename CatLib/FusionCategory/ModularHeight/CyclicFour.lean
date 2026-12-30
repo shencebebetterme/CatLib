@@ -77,7 +77,7 @@ theorem four_negative_labels (E : LinearBraidedEquivalence ℂ C (Ambient 1))
     change _ = Units.val (u (u.symm (f (label 1 i.val))))
     rw [Equiv.apply_symm_apply]
   have sc (i : Fin 4) :
-      (PointedBraiding.self (split_of_isAlgClosed C ℂ) (g ^ i.val) : ℂ) = (fourTwist i)⁻¹ := by
+      (PointedBraiding.self (hasScalarEnd_unit ℂ (C := C)) (g ^ i.val) : ℂ) = (fourTwist i)⁻¹ := by
     rw [eq]
     exact (congrArg Units.val (q _).symm).trans (four_phase i)
   refine ⟨e, g^2, ?_, v 2, ?_, ?_, ?_⟩
@@ -89,7 +89,7 @@ theorem four_negative_labels (E : LinearBraidedEquivalence ℂ C (Ambient 1))
   · exact (show orderOf (g^2) = orderOf (label 1 1 ^ 2) by
       dsimp [g]; rw [← map_pow, MulEquiv.orderOf_eq]).trans four_degree_order
   · intro i
-    have t : (PointedBraiding.self (split_of_isAlgClosed C ℂ) g : ℂ) = (Ising.ζ ^ 2)⁻¹ := by
+    have t : (PointedBraiding.self (hasScalarEnd_unit ℂ (C := C)) g : ℂ) = (Ising.ζ ^ 2)⁻¹ := by
       have h := sc 1
       rw [show (1 : Fin 4).val = 1 from rfl, pow_one] at h
       exact h
@@ -102,7 +102,7 @@ theorem four_negative_labels (E : LinearBraidedEquivalence ℂ C (Ambient 1))
       (fromSkeletonToSkeletonIso _).symm ≪≫ (fromSkeleton C).mapIso (eqToIso (v i).symm)
     let h := pt j.rep inferInstance
     let := (h.tensor h).simple
-    have t := PointedBraiding.self_spec_of_iso (split_of_isAlgClosed C ℂ) a
+    have t := PointedBraiding.self_spec_of_iso (hasScalarEnd_unit ℂ (C := C)) a
     rw [sc, hr.self_braiding_eq_twist j (fusionFPDim_rep_of_invertible ℂ j h)] at t
     have d := smul_left_injective ℂ (id_nonzero (j.rep ⊗ j.rep)) t
     exact (twistScalar_smul_id ℂ r j).symm.trans (by rw [d])

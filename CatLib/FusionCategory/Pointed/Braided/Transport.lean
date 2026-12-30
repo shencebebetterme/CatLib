@@ -50,22 +50,4 @@ theorem exists_isBraidedEquivalence_comap (e : H ≃* G) (ζ : AbelianThreeCocyc
 
 end VecG
 
-section Scalar
-
-variable {k : Type w} [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
-  [MonoidalCategory C] [BraidedCategory C]
-
-variable {D : Type u₁} [Category.{v₁} D] [Preadditive D] [Linear k D]
-  [MonoidalCategory D] [BraidedCategory D]
-
-/-- A braided linear functor preserves a scalar self-braiding. -/
-theorem map_braiding_self_eq_smul (F : C ⥤ D) [F.Braided] [F.Additive] [F.Linear k] {X : C}
-    {s : k} (h : (β_ X X).hom = s • 𝟙 (X ⊗ X)) :
-    (β_ (F.obj X) (F.obj X)).hom = s • 𝟙 (F.obj X ⊗ F.obj X) := by
-  have hb := Functor.LaxBraided.braided (F := F) X X
-  rw [h, F.map_smul, F.map_id, Linear.comp_smul, Category.comp_id] at hb
-  rw [← cancel_mono (Functor.LaxMonoidal.μ F X X), ← hb, Linear.smul_comp, Category.id_comp]
-
-end Scalar
-
 end CatLib.TensorCategory

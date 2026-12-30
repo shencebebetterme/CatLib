@@ -9,7 +9,6 @@ public import CatLib.FusionCategory.CondensationTransport
 public import CatLib.FusionCategory.EtaleTransport
 public import CatLib.FusionCategory.MaximalCondensation
 public import CatLib.FusionCategory.Witt.SurfaceModels
-public import CatLib.TwoCategory.MaximalAlgebra
 
 /-! # Comparing Witt classes by a single condensation
 
@@ -83,14 +82,8 @@ theorem localModel_anisotropic (h : IsMax (of ha)) : IsCompletelyAnisotropic k (
 omit [CharZero k] in
 /-- Existence follows from the largest-dimension étale algebra. -/
 theorem exists_maximal :
-    ∃ (A : X.C) (_ : MonObj A) (h : IsConnectedEtaleAlgebraObject k A), IsMax (of h) := by
-  let := AdmitsFusion.ofExisting k X.C
-  obtain ⟨V,m,h,bound⟩ := TwoCategory.exists_isCondensable_maximal k (C := X.C)
-  refine ⟨V,m,h,fun b => ?_⟩
-  refine Quotient.inductionOn b ?_
-  intro W le
-  by_contra not_le
-  exact (strictMono_fpDim (lt_of_le_not_ge le not_le)).not_ge (bound W.obj.X W.property)
+    ∃ (A : X.C) (_ : MonObj A) (h : IsConnectedEtaleAlgebraObject k A), IsMax (of h) :=
+  CondensableAlgebraClass.exists_maximal k X.C
 
 include ma mb
 

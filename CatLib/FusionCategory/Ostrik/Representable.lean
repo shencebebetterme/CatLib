@@ -7,7 +7,7 @@ public import CatLib.CategoryTheory.Semisimple.Representable
 public import CatLib.TensorCategory.Existence
 public import CatLib.TensorCategory.SimpleClassDuality
 public import CatLib.TensorCategory.InternalHom
-public import CatLib.TensorCategory.ModuleCategory
+public import CatLib.TensorCategory.ModuleCategory.ActionFunctors
 
 @[expose] public section
 open CatLib
@@ -69,12 +69,8 @@ closed field `k` acts bilinearly has an internal Hom from `m` to `n` for all obj
 `n`. Of local finiteness only the finite dimension of the spaces of morphisms is used. -/
 theorem nonempty_internalHom (m n : M) : Nonempty (InternalHom C m n) := by
   have : ∀ x y : M, Module.Finite k (x ⟶ y) := AdmitsLocallyFinite.finite_hom
-  have : (actionRight C m).Additive := ⟨fun {_ _ f g} => by
-    change (f + g) ⊵ₗ m = f ⊵ₗ m + g ⊵ₗ m
-    exact ActionLinear.add_actionHomLeft (k := k) f g m⟩
-  have : (actionRight C m).Linear k := ⟨fun {_ _} f r => by
-    change (r • f) ⊵ₗ m = r • f ⊵ₗ m
-    exact ActionLinear.smul_actionHomLeft r f m⟩
+  have := ActionLinear.additive_actionRight k (C := C) m
+  have := ActionLinear.linear_actionRight k (C := C) m
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   obtain ⟨R, ψ, hψ, hnat⟩ := exists_bijective_of_isSemisimple k (actionRight C m) n
   let ψ' : ∀ Z : C, (Z ⟶ R) → (Z ⊙ₗ m ⟶ n) := ψ

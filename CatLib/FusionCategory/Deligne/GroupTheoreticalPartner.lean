@@ -6,6 +6,7 @@ Created: 2026-12-23 10:11:20 +08:00
 module
 
 public import CatLib.TensorCategory.Factorization.ExtensionPartner
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctorLinear
 public import CatLib.FusionCategory.Deligne.ForwardClasses
 public import CatLib.FusionCategory.ReverseTensor
 public import CatLib.FusionCategory.Dimension.MoritaConsequences
@@ -46,8 +47,6 @@ omit [IsAlgClosed k] [CharZero k] in
 private theorem reverse_fusion (k : Type v) [Field k] (D : Type (v+1)) [Category.{v} D]
     [FiniteTensorCategory k D] [f : IsFusionCategory k D] : IsFusionCategory k Dᴹᵒᵖ := by
   let e := unmopEquiv D
-  let : e.functor.Additive := inferInstanceAs (unmopFunctor D).Additive
-  let : e.functor.Linear k := inferInstanceAs ((unmopFunctor D).Linear k)
   exact { semisimple := isFiniteSemisimple_of_equivalence e f.semisimple }
 
 /-- Gelaki 4.2. The quotient need not itself be group-theoretical for

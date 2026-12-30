@@ -6,6 +6,7 @@ Created: 2026-12-12 15:30:50 +08:00
 module
 
 public import CatLib.TensorCategory.Center.Indecomposable
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.TensorCategory.Module.ExactPairDominant
 public import CatLib.TensorCategory.Module.MultifusionSandwichFunctor
 public import CatLib.FusionCategory.SemisimpleDual
@@ -35,7 +36,6 @@ by an equivalence preserve dominance. -/
 theorem IsDominant.reversed_comp {C D P : Type*} [Category* C] [Category* D] [Category* P]
     {F : C ⥤ D} (h : IsDominant F) (E : P ⥤ Cᴹᵒᵖ) [E.IsEquivalence] :
     IsDominant (E ⋙ reversedFunctor F) := by
-  let : (mopFunctor D).IsEquivalence := (unmopEquiv D).isEquivalence_inverse
   intro Y
   obtain ⟨X,W,i,p,hi,hp⟩ := h Y.unmop
   let e := (reversedFunctor F).mapIso (E.objObjPreimageIso (mop X))

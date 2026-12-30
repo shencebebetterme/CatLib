@@ -46,8 +46,6 @@ theorem RightExactModuleFunctor.semisimple_of_multifusion
   let := RightExactModuleFunctor.abelian k C M N
   obtain ⟨A, ⟨S⟩⟩ := ModuleInternalHom.exists_moduleEquivalence_of_finite (C := C) (M := M) k
   obtain ⟨B, ⟨T⟩⟩ := ModuleInternalHom.exists_moduleEquivalence_of_finite (C := C) (M := N) k
-  let : S.toFunctor.Linear k := ModuleFunctor.linearOfAction k S.toModuleFunctor
-  let : T.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.toModuleFunctor
   let : S.toFunctor.asEquivalence.symm.functor.Additive :=
     Functor.additive_of_preserves_binary_products _
   let : T.toFunctor.asEquivalence.symm.functor.Additive :=

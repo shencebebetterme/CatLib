@@ -5,7 +5,7 @@ Created: 2026-12-19 10:00:38 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Monoidal.IntertwiningSquare
+public import CatLib.CategoryTheory.Monoidal.CrossingCore
 public import CatLib.FusionCategory.Grading.OuterTransport
 
 /-! # The monoidal autoequivalences determined by passage through a line -/
@@ -57,34 +57,16 @@ theorem move_square {V W : D} (f : V ⟶ W) :
 /-- This monoidal structure has tensorator ψ⁻¹ by construction. -/
 def outerCore : (P.twist g).CoreMonoidal := by
   let := (P.inv g).isEquivalence_tensorRight
-  refine Functor.CoreMonoidal.mk' (P.psiUnit g).symm (fun V W => (P.psi g V W).symm) ?_ ?_ ?_ ?_ ?_
-  · intro V W f T
-    apply (γ.component 1).hom_ext
-    exact Intertwines.determined
-      ((P.psi_square g V T).comp ((P.move_square g f).whiskerR (P.move g T)))
-      ((P.move_square g (f ▷ T)).comp (P.psi_square g W T)) (by rw [id_comp,comp_id]; rfl)
-  · intro V W T f
-    apply (γ.component 1).hom_ext
-    exact Intertwines.determined
-      ((P.psi_square g T V).comp ((P.move_square g f).whiskerL (P.move g T)))
-      ((P.move_square g (T ◁ f)).comp (P.psi_square g T W)) (by rw [id_comp,comp_id]; rfl)
-  · intro A B V
-    apply (γ.component 1).hom_ext
-    exact Intertwines.determined
-      ((P.psi_square g (A ⊗ B) V).comp (((P.psi_square g A B).whiskerR (P.move g V)).comp
-        (Intertwines.associator _ _ _)))
-      ((P.move_square g (α_ A B V).hom).comp ((P.psi_square g A (B ⊗ V)).comp
-        ((P.psi_square g B V).whiskerL (P.move g A)))) (by simp only [id_comp,comp_id,whiskerLeft_id,id_whiskerRight]; rfl)
-  · intro A
-    apply (γ.component 1).hom_ext
-    exact Intertwines.determined (Intertwines.left_unit (P.move g A))
-      ((P.move_square g (λ_ A).inv).comp ((P.psi_square g (𝟙_ D) A).comp
-        ((P.psiUnit_square g).whiskerR (P.move g A)))) (by simp only [comp_id,id_whiskerRight]; rfl)
-  · intro A
-    apply (γ.component 1).hom_ext
-    exact Intertwines.determined (Intertwines.right_unit (P.move g A))
-      ((P.move_square g (ρ_ A).inv).comp ((P.psi_square g A (𝟙_ D)).comp
-        ((P.psiUnit_square g).whiskerL (P.move g A)))) (by simp only [comp_id,whiskerLeft_id]; rfl)
+  let c := Intertwines.crossingCore (P.twist g ⋙ I) I (P.X g)
+    (P.move g) (fun {_ _} f => P.move_square g f)
+    ((I).mapIso (P.psiUnit g)) (fun X Y => (I).mapIso (P.psi g X Y))
+    (P.psiUnit_square g) (P.psi_square g)
+  exact ⟨(P.psiUnit g).symm, fun V W => (P.psi g V W).symm,
+    fun f Z => (γ.component 1).hom_ext (c.μIso_hom_natural_left f Z),
+    fun Z f => (γ.component 1).hom_ext (c.μIso_hom_natural_right Z f),
+    fun X Y Z => (γ.component 1).hom_ext (c.associativity X Y Z),
+    fun X => (γ.component 1).hom_ext (c.left_unitality X),
+    fun X => (γ.component 1).hom_ext (c.right_unitality X)⟩
 
 end Frame
 

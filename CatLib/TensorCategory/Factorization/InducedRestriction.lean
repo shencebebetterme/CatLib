@@ -6,6 +6,7 @@ Created: 2026-12-19 22:39:19 +08:00
 module
 
 public import CatLib.TensorCategory.Module.InducedRestriction
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctor
 public import CatLib.TensorCategory.Factorization.RegularQuotient
 public import CatLib.TensorCategory.Module.FreeRelativeProduct
 
@@ -100,8 +101,6 @@ theorem Exact.induced_orbit
     (ExtensionLift.orbit i I).IsEquivalence := by
   let := RestrictAction.action i W
   let := InducedModule.equivalence (P := W) i I (h.induced_universal c S I p)
-  let : (unmopFunctor (RightExactModuleFunctor B W W k)).IsEquivalence :=
-    (unmopEquiv _).isEquivalence_functor
   exact (inferInstance : (unmopFunctor _ ⋙ InducedModule.restriction i I (P := W)).IsEquivalence)
 
 end CatLib.FiniteFactorization

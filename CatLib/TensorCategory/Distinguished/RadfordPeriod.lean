@@ -5,6 +5,7 @@ Created: 2026-12-19 08:37:03 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.Distinguished.CrossingComparison
 public import CatLib.TensorCategory.Distinguished.DualCancellation
 public import CatLib.TensorCategory.Distinguished.RadfordUnitComparison
 
@@ -20,12 +21,6 @@ variable {C : Type*} [Category* C] [MonoidalCategory C]
 set_option backward.isDefEq.respectTransparency false
 
 variable {F G H : C ⥤ C} {a : Tensorator F} {b : Tensorator G} {c : Tensorator H}
-
-/-- A comparison of tensor functors before specifying their unit maps. -/
-structure TensorComparison {F G : C ⥤ C} (a : Tensorator F) (b : Tensorator G) where
-  iso : F ≅ G
-  tensor (X Y : C) : (a X Y).hom ≫ iso.hom.app (X ⊗ Y) =
-    (iso.hom.app X ⊗ₘ iso.hom.app Y) ≫ (b X Y).hom
 
 namespace TensorComparison
 

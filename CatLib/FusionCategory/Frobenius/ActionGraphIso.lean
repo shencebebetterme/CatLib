@@ -56,7 +56,6 @@ theorem unrootedIso_of_moduleEquivalence [Preadditive C] [Linear k C]
     [∀ n : N, (MonoidalLeftAction.actionRight C n).Linear k]
     (F : ModuleEquivalence C M N) : G.UnrootedIso H := by
   let : F.toFunctor.Additive := Functor.additive_of_preserves_binary_products _
-  let : F.toFunctor.Linear k := ModuleFunctor.linearOfAction k F.toModuleFunctor
   exact (unrootedIso_iff_action k a b X ga gb).mpr
     ⟨SimpleClass.equivOfEquivalence F.toFunctor.asEquivalence,F.moduleActionMatrix_map k X⟩
 

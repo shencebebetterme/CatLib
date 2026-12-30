@@ -1,0 +1,75 @@
+/-
+Copyright (c) 2026 shence.
+Authors: shence
+Created: 2026-12-30 10:08:40 +08:00
+-/
+module
+
+public import CatLib.CategoryTheory.Monoidal.AdjunctionMates
+public import CatLib.FusionCategory.DominantCondensation
+public import CatLib.FusionCategory.TransparentComparison
+
+/-! # Monoidal comparison for dominant braided tensor functors
+
+The equivalence realizing a dominant functor as condensation respects
+the functor on free modules as a tensor functor. Its right mate
+identifies the original right adjoint, with its lax monoidal structure,
+with the forgetful functor under an inverse equivalence.
+-/
+
+@[expose] public section
+noncomputable section
+namespace CatLib
+open CategoryTheory MonoidalCategory TensorFunctor
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 900000
+set_option synthInstance.maxSize 4096
+
+universe v
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+    {C D : Type*} [Category.{v} C] [Category.{v} D]
+    [FusionCategory k C] [FusionCategory k D] [BraidedCategory C] [BraidedCategory D]
+    {F : C ⥤ D} [F.Braided] [F.Additive] [F.Linear k]
+    {R : D ⥤ C} [R.LaxMonoidal] (a : F ⊣ R) [a.IsMonoidal]
+
+local notation "A₀" => R.mapMon.obj (Mon.trivial D)
+
+namespace IsDominant
+
+variable (dom : IsDominant F)
+local notation "tr" => induced_transparent a
+local notation "ha" => induced_condensable (k := k) a
+local notation "χ" => a.mapMon.counit.app (Mon.trivial D)
+
+/-- The canonical comparison on free modules is monoidal. -/
+theorem freeIso_monoidal :
+    letI := (ha).1.1
+    letI := RightModules.braidedOfTransparent (A₀).X (tr)
+    NatTrans.IsMonoidal (dom.freeIso (k := k) a).hom := by
+  let := (ha).1.1
+  exact RightModules.augmentedEquivalence_free_monoidal F (A := (A₀).X) (tr) (ha) dom (χ)
+    (dom.fusionGlobalFPDim_div_induced k a)
+
+include dom in
+/-- The right adjoint is the forgetful functor from local modules after
+a linear braided equivalence. The monoidal comparison also identifies
+their effects on algebra objects. -/
+theorem exists_forgetIso :
+    letI := (ha).1.1
+    ∃ (E : LinearBraidedEquivalence k D (LocalModules (A₀).X))
+      (e : R ≅ E.equiv.functor ⋙ LocalModules.forget (A₀).X), e.hom.IsMonoidal := by
+  let := (ha).1.1
+  let := RightModules.braidedOfTransparent (A₀).X (tr)
+  let H := dom.rightModuleEquivalence (k := k) a
+  let I := LocalModules.transparentEquivalence (k := k) (A := (A₀).X) (tr)
+  let u := dom.freeIso (k := k) a
+  have : u.hom.IsMonoidal := dom.freeIso_monoidal (k := k) a
+  have := RightModules.freeAdjunction_monoidal (A₀).X
+  let := H.equiv.inverseMonoidal
+  let := I.equiv.inverseMonoidal
+  let d := (rightModuleMonad (A₀).X).adj
+  exact ⟨H.symm.trans I.symm, rightMateFactor a d H.equiv I.equiv u,
+    rightMateFactor_monoidal a d H.equiv I.equiv u⟩
+
+end IsDominant
+end CatLib

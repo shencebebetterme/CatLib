@@ -56,6 +56,7 @@ them in a single proof.
 | --- | --- |
 | [Algebra objects and modules](AlgebraObjectsAndModules.lean) | Internal Homs, module actions and reconstruction from a separator |
 | [Anyon condensation](AnyonCondensation.lean) | Local modules, their dimension and the Lagrangian criterion |
+| [Condensation in stages](CondensationChains.lean) | [Indices, chain lifting, dominant functors and subgroup restriction](../docs/CondensationChains.md) |
 | [Categorical Morita theory](CategoricalMoritaTheory.lean) | Dual categories, invertible bimodules and the bijection between nonzero semisimple bimodule classes and closed center-pair classes |
 | [Categorical symmetry](CategoricalSymmetry.lean) | Group actions, Tannakian reconstruction, de-equivariantization and gauging |
 | [Fusion extensions](FusionExtensions.lean) | Graded extensions, the universal fourth obstruction and the H³ torsor at a fixed lift |

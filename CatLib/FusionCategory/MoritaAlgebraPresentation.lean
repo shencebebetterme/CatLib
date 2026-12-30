@@ -46,7 +46,6 @@ theorem AreCategoricallyMoritaEquivalent.exists_connected_presentation
   let h (n : M) := (rep n).some
   let A := endAlgebra (h i.rep)
   let K := reconstructionFromSimple ss (p.indecomposable ss) i h
-  let : K.toFunctor.Linear k := ModuleFunctor.linearOfAction k K.toModuleFunctor
   exact ⟨A, separable_endAlgebra k h ss, CanonicalAlgebra.connected_internalEnd k (h i.rep),
     ⟨p.transport K⟩⟩
 

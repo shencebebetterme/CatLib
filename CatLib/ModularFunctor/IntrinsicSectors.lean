@@ -64,7 +64,7 @@ theorem match_of_pointed_isometry {X Y : Type*} [AddCommGroup X] [AddCommGroup Y
   let := FusionCategory.simpleUnit (C := C) k
   let e := (simpleClassEquivTensorUnits pt).symm
   let := Fintype.ofEquiv _ e.symm
-  let split := split_of_isAlgClosed C k
+  let split := hasScalarEnd_unit k (C := C)
   let q := PointedBraiding.preMetricForm split
   have rep (x : (Skeleton C)ˣ) : toSkeleton (e x).rep = x.val :=
     congrArg Units.val (e.symm_apply_apply x)

@@ -33,9 +33,9 @@ local notation "B" => BimoduleFunctor C C C C
 instance regularInclusionIsEquivalence :
     (rightExactBimoduleFunctor k C C C C).ι.IsEquivalence where
   essSurj := ⟨fun F => by
-    let (X : C) := projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) X
-    exact ⟨⟨F, (exact_of_all_projective F.toFunctor).2,
-      BimoduleFunctor.regularFunctor_linear C k F⟩, ⟨Iso.refl F⟩⟩⟩
+    let : LinearModuleCategory C C k := (regular k C).linearModule
+    exact ⟨⟨F, F.toModuleFunctor.rightExact_of_semisimple k
+      (IsMultifusionCategory.semisimple k)⟩, ⟨Iso.refl F⟩⟩⟩
 
 /-- The center describes all right exact linear endomorphisms of the
 regular bimodule. -/

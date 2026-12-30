@@ -47,7 +47,7 @@ def unitEquiv (e : C ≅ D) : U C ≃* U D :=
     (MonoidHom.ext fun x => by rw [MonoidHom.comp_apply,← units_comp,e.hom_inv_id,units_id]; rfl)
     (MonoidHom.ext fun x => by rw [MonoidHom.comp_apply,← units_comp,e.inv_hom_id,units_id]; rfl)
 
-theorem units_model {M N : FusionModel k} (f : M ⟶ N) (a : M.G) :
+theorem units_model {M N : AbelianThreeCocycle.FusionModel k} (f : M ⟶ N) (a : M.G) :
     units (FusionModel.inclusion.map f)
       (TwistedGradedVec.gradingGroupEquiv M.cocycle.val.1 (Laws.pentagon M.cocycle.property) a) =
     TwistedGradedVec.gradingGroupEquiv N.cocycle.val.1 (Laws.pentagon N.cocycle.property)

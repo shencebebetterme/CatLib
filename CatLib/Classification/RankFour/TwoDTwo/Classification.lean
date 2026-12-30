@@ -10,7 +10,7 @@ public import CatLib.Classification.RankFour.TwoDTwo.Recognition
 public import CatLib.Classification.RankFour.TwoDTwo.Forms
 public import CatLib.Classification.DimensionInvariant
 public import CatLib.FusionCategory.FusionChannels.TensorRecognition
-public import CatLib.FusionCategory.Grothendieck.MarkedClasses
+public import CatLib.FusionCategory.Grothendieck.MarkingInvariant
 public import CatLib.FusionCategory.Grothendieck.RealizationUniverses
 
 /-! # Rigidity of the unmarked and marked 2D2 realizations
@@ -72,12 +72,16 @@ theorem dimension_classification :
   Model.classifiedByDimension (by decide : Model.evenPart2D2 ≠ .fibonacciSquared) R
     (fun A B => (same_dimension_iff A B).mp)
 
+/-- The comparison with a common transition system realizes every
+permutation preserving the fusion table. -/
+theorem labelHom_surjective (P : Realization ℂ L) : Function.Surjective P.labelHom :=
+  Realization.labelHom_surjective_of_based
+    (fun A B => (Realization.tensorSetoid_iff A B).trans (based_iff A B).symm) P
+
 theorem marked_classification :
     ClassifiedBy (Realization.markedSetoid.{u,v} ℂ L)
-      (fun P => globalDim ℂ P.C) (fun z => aeval z (principal .evenPart2D2) = 0) where
-  exists_iff := (dimension_classification).exists_iff
-  equiv_iff P Q := (Realization.markedSetoid_iff ℂ L P Q).trans
-    ((based_iff P Q).trans (same_dimension_iff P Q).symm)
+      (fun P => globalDim ℂ P.C) (fun z => aeval z (principal .evenPart2D2) = 0) :=
+  dimension_classification.withMarkings_iff.mpr labelHom_surjective
 
 theorem tensorCount : Nat.card (Quotient (Realization.tensorSetoid.{u,v} ℂ L)) = 2 := by
   rw [Nat.card_congr dimension_classification.classesEquiv,card_principal_roots,principal_degree]

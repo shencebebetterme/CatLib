@@ -82,7 +82,6 @@ theorem exists_partner :
   let E := reconstructionFromSimple M.semisimple M.indecomposable m h
   have : Nonempty (SimpleClass (RightModules A.X)) :=
     ⟨SimpleClass.mapEquivalence E.toFunctor m⟩
-  let : E.inverse.toFunctor.Linear K := ModuleFunctor.linearOfAction K E.inverse.toModuleFunctor
   let := bimoduleFusion K A sep irr
   exact ⟨⟨Bimod A A⟩, ⟨(bimoduleMoritaDual K A sep irr).transport E.inverse⟩⟩
 
@@ -105,7 +104,6 @@ variable (k C) in
 def dualClass : Quotient (moduleSetoid.{u} k C) → TensorClass.{u} k :=
   Quotient.lift (fun M => M.partner.tensorClass) (by
     rintro M N ⟨E⟩
-    let : E.toFunctor.Linear k := ModuleFunctor.linearOfAction k E.toModuleFunctor
     exact FusionModel.tensorClass_eq.mpr ((M.comparison.transport E).equivalentPartner N.comparison))
 
 theorem dualClass_eq {D : FusionModel.{u,0,0} k}

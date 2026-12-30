@@ -5,13 +5,13 @@ Created: 2026-12-30 09:00:05 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Abelian.DominantComposite
 public import CatLib.CategoryTheory.Monad.LinearExtension
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Image
 public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.FusionCategory.Dimension.Dominant
 public import CatLib.TensorCategory.BraidedAutoequivalence
 public import CatLib.TensorCategory.Condensation.AugmentedBraiding
-public import CatLib.TensorCategory.ImageDimension
 
 /-! # Descent along a transparent algebra
 

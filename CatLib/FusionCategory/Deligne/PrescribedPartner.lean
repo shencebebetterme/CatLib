@@ -6,6 +6,7 @@ Created: 2026-12-23 21:14:07 +08:00
 module
 
 public import CatLib.FusionCategory.Deligne.GroupTheoreticalPartner
+public import CatLib.CategoryTheory.Monoidal.ReverseFunctorLinear
 public import CatLib.TensorCategory.Factorization.Unreverse
 public import CatLib.TensorCategory.RelativeSequence.MixedModel
 
@@ -63,8 +64,6 @@ theorem prescribed_partner (v₀ : MoritaDualEquivalence (C:=A) (D:=Q) k M)
   obtain ⟨Y,h⟩ := exists_forward d c X ta nz
   obtain ⟨_,_,yf,_⟩ := IsForward.fusion d c X ta Y h
   let e := unmopEquiv Y.middle
-  let : e.functor.Additive := inferInstanceAs (unmopFunctor Y.middle).Additive
-  let : e.functor.Linear k := inferInstanceAs ((unmopFunctor Y.middle).Linear k)
   let : IsFusionCategory k Y.middleᴹᵒᵖ :=
     { semisimple := isFiniteSemisimple_of_equivalence e yf.semisimple }
   let : IsFusionCategory k Y.unreverse.middle := inferInstanceAs (IsFusionCategory k Y.middleᴹᵒᵖ)

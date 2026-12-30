@@ -62,7 +62,6 @@ theorem bimodule_of_left (ex : IsExactModuleAction C M) (ey : IsExactModuleActio
     letI := d.rightAction
     letI := d.bimoduleCategory
     Nonempty (BimoduleCategoryEquivalence C C M N) := by
-  let : T.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.toModuleFunctor
   have t := compare_right e d p q T
   have h : MonoidallyIsomorphic ((J) ⋙ U) ((H) ⋙ R) :=
     (e.selected_comparison.whiskerRight _).trans <| (assoc _ _ _).trans <|

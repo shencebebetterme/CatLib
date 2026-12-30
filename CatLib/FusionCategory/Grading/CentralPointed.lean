@@ -6,9 +6,7 @@ Created: 2026-12-30 05:59:13 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.DiagonalSupport
-public import CatLib.FusionCategory.Grading.CentralUnitExtension
-public import CatLib.FusionCategory.Center.CharacterVacuum
-public import CatLib.TensorCategory.CentralAlgebra.Dimension
+public import CatLib.FusionCategory.Center.PointedForget
 
 /-! # Faithful recovery of central lines under diagonal support
 
@@ -35,37 +33,25 @@ variable {k C : Type*} [Field k] [IsAlgClosed k] [Category* C]
 
 include a h
 
-theorem unit_lift (Y : Center C) (f : Y.1 ≅ 𝟙_ C) : Nonempty (Y ≅ 𝟙_ (Center C)) := by
-  by_contra ne
-  obtain ⟨H,fin,many,_,γ,sur⟩ := TensorIdentityAut.exists_cyclic_grading_of_unit_lift k Y f ne
-  obtain ⟨x,hx⟩ := exists_ne (1 : H)
-  obtain ⟨i,rfl⟩ := sur x
-  exact hx (a.degree_one h γ i)
+theorem forgetUnits_injective : Function.Injective (forgetUnits C) := by
+  let := a.universal_trivial h
+  have eq := FusionGrading.identityAut_eq_one_of_subsingleton k C
+  exact (forgetUnits_injective_iff k).mpr ⟨fun s t => (eq s).trans (eq t).symm⟩
+
+theorem unit_lift (Y : Center C) (f : Y.1 ≅ 𝟙_ C) : Nonempty (Y ≅ 𝟙_ (Center C)) :=
+  (unique_unit_lift_iff k).mpr ((forgetUnits_injective_iff k).mp
+    (a.forgetUnits_injective h)) Y ⟨f⟩
+
+theorem lift_injective {i j : SimpleClass (Center C)}
+    (hi : IsTensorInvertible i.rep) (hj : IsTensorInvertible j.rep)
+    (f : i.rep.1 ≅ j.rep.1) : i = j :=
+  SimpleClass.eq_of_nonempty_rep_iso
+    (reflect_invertible_iso (a.forgetUnits_injective h) hi hj f)
 
 variable [CharZero k] [Fintype (SimpleClass (Center C))]
 local notation "S" => invertibles k (Center C)
 
-theorem pointed_forget_full :
-    ((S).property.ι ⋙ Center.forget C).Full := by
-  let J := (S).property.ι
-  let F := J ⋙ Center.forget C
-  let := AdmitsFusion.ofExisting k (S).Category
-  let := AdmitsFusion.ofExisting k C
-  refine TensorCategory.full_of_forall_hom_unit_eq_zero k F fun X hx f hf => ?_
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
-  let : Simple (F.obj X) := ((invertibles_pointed k (Center C) X hx).map F).simple
-  let := isIso_of_hom_simple hf
-  obtain ⟨i⟩ := a.unit_lift h (J.obj X) (asIso f)
-  exact ⟨J.preimageIso (i ≪≫ Functor.Monoidal.εIso J)⟩
-
-theorem lift_injective {i j : SimpleClass (Center C)}
-    (hi : IsTensorInvertible i.rep) (hj : IsTensorInvertible j.rep)
-    (f : i.rep.1 ≅ j.rep.1) : i = j := by
-  let := a.pointed_forget_full h
-  let X : (S).Category := ⟨i.rep,((S).simple_rep _).mpr hi⟩
-  let Y : (S).Category := ⟨j.rep,((S).simple_rep _).mpr hj⟩
-  let F := (S).property.ι ⋙ Center.forget C
-  let g := F.preimageIso (X := X) (Y := Y) f
-  exact SimpleClass.eq_of_nonempty_rep_iso ⟨(S).property.ι.mapIso g⟩
+theorem pointed_forget_full : ((S).property.ι ⋙ Center.forget C).Full :=
+  (pointed_forget_full_iff_injective k C).mpr (a.forgetUnits_injective h)
 
 end CatLib.FusionTable.DiagonalSupport

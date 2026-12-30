@@ -5,10 +5,7 @@ Created: 2026-12-30 09:58:56 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Dimension.Gap
-public import CatLib.FusionCategory.FusionCategoryIntegrality
-public import CatLib.FusionCategory.Pointed.GroupSubcategory
-public import CatLib.TensorCategory.RegularImageConsequences
+public import CatLib.FusionCategory.Dimension.DominantWeight
 
 /-! # Right adjoints of dominant tensor functors on fusion categories
 
@@ -29,15 +26,19 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Cate
 
 include dom a
 
+/-- The right adjoint scales by the FP dimension of the induced unit. -/
+theorem fusionFPDim_rightAdjoint_unit (Y : D) :
+    fusionFPDim k (R.obj Y) = fusionFPDim k (R.obj (𝟙_ D)) * fusionFPDim k Y := by
+  let := SimpleClass.fintype k C
+  simpa only [regularHomWeight_adjoint k a] using regularHomWeight_of_dominant k F dom Y
+
 /-- The right adjoint scales every FP dimension by the same index. -/
 theorem fusionFPDim_rightAdjoint (Y : D) :
     fusionFPDim k (R.obj Y) = fusionGlobalFPDim (C := C) k / fusionGlobalFPDim (C := D) k *
       fusionFPDim k Y := by
-  let := isTensorFunctor_of_fusion k F
-  have e := (IsTensorFunctor.toQuasiTensorStructure k F).rightAdjointDimension k dom a Y
-  rw [finiteTensorFPDim_eq_fusionFPDim k, finiteTensorFPDim_eq_fusionFPDim k,
-    finiteTensorGlobalFPDim_eq_fusionGlobalFPDim k, finiteTensorGlobalFPDim_eq_fusionGlobalFPDim k] at e
-  exact e
+  let := SimpleClass.fintype k C
+  rw [dom.fusionFPDim_rightAdjoint_unit k a, ← regularHomWeight_adjoint k a,
+    regularHomWeight_unit_eq_index k F dom]
 
 /-- Dividing by the dimension of the induced unit recovers the target dimension. -/
 theorem fusionGlobalFPDim_div_induced :

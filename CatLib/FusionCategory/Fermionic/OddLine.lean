@@ -98,7 +98,7 @@ theorem parityFormOnOdd :
   have e : f ≅ rep d := (fromSkeletonToSkeletonIso _).symm
   apply Units.ext
   exact smul_left_injective ℂ (id_nonzero (f ⊗ f))
-    ((self_spec_of_iso (split_of_isAlgClosed C ℂ) e).symm.trans
+    ((self_spec_of_iso (hasScalarEnd_unit ℂ (C := C)) e).symm.trans
       (by simpa using h.crossing))
 
 /-- The parity form after forgetting the chosen odd object. -/

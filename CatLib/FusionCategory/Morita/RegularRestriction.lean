@@ -47,7 +47,6 @@ theorem of_regular_restriction :
   let (Y : E) : (actionRight E Y).Linear k := inferInstanceAs ((tensorRight Y).Linear k)
   let (Y : E) : (actionLeft E Y).Additive := inferInstanceAs (tensorLeft Y).Additive
   let (Y : E) : (actionLeft E Y).Linear k := inferInstanceAs ((tensorLeft Y).Linear k)
-  let : T.inverse.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.inverse.toModuleFunctor
   let B := MoritaDualEquivalence.transport T.inverse (regularMoritaDualEquivalence k E)
   let := B.equiv.inverseMonoidal
   let : B.equiv.inverse.Linear k := inferInstance

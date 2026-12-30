@@ -63,7 +63,6 @@ theorem AreCategoricallyMoritaEquivalent.integral (h : AreCategoricallyMoritaEqu
   let ss := ex.semisimple k
   let := e.finiteAbelian ex
   obtain ⟨A,⟨T⟩⟩ := ModuleInternalHom.exists_moduleEquivalence (C := C) k ss
-  let : T.toFunctor.Linear k := ModuleFunctor.linearOfAction k T.toModuleFunctor
   let E := T.toFunctor.asEquivalence.symm
   let : E.functor.Additive := Functor.additive_of_preserves_binary_products _
   have ss' := isFiniteSemisimple_of_equivalence E ss

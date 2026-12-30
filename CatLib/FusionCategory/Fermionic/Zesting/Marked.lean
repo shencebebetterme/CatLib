@@ -23,18 +23,17 @@ set_option synthInstance.maxSize 4096
 variable {B : SuperWitt.Model ℂ}
 
 /-- The marking is remembered up to monoidal natural isomorphism.
-The unitary structure and positive ribbon need only exist. -/
+A compatible dagger suffices. Its canonical positive ribbon is uniquely determined. -/
 structure Marked (B : SuperWitt.Model ℂ) where
   X : Witt.Model ℂ
   i : LinearBraidedEmbedding ℂ B.C X.C
   minimal : SuperWitt.IsMinimalExtension B X i
-  unitary : HasUnitary X
-  positive : IsPseudoUnitary X.C
+  unitary : Witt.HasUnitary X
 
 namespace Marked
 variable (M : Marked B)
 
-/-- Retain the embedding and forget the unitarity and positivity witnesses. -/
+/-- Retain the embedding and forget the unitary structure. -/
 def toExtension : Extension B := ⟨M.X, M.i, M.minimal⟩
 
 def setoid (B : SuperWitt.Model ℂ) : Setoid (Marked B) :=
@@ -61,15 +60,14 @@ def step : Marked B where
   unitary := by
     obtain ⟨c,u⟩ := M.unitary
     exact ⟨(Zest.unitary M.i).cstar,(Zest.unitary M.i).unitaryMonoidal⟩
-  positive := pseudoUnitary M.i M.minimal M.positive
 
 def zest : Classes B → Classes B := Quotient.map step
   (fun M N h => respects_marking M.i N.i h)
 
 theorem zest_cls : zest M.cls = M.step.cls := rfl
 
-def ribbon : RibbonStructure M.X.C := (pseudoUnitary_iff_positiveRibbon.mp M.positive).choose
-theorem pos : PositiveRibbon M.ribbon := (pseudoUnitary_iff_positiveRibbon.mp M.positive).choose_spec
+def ribbon : RibbonStructure M.X.C := (pseudoUnitary_iff_positiveRibbon.mp M.unitary.pseudoUnitary).choose
+theorem pos : PositiveRibbon M.ribbon := (pseudoUnitary_iff_positiveRibbon.mp M.unitary.pseudoUnitary).choose_spec
 
 def scalar : ℂ :=
   letI := SimpleClass.fintype ℂ M.X.C
