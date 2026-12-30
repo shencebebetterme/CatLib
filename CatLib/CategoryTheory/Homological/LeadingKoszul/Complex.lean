@@ -147,34 +147,34 @@ theorem levelLT_le_levelLE (j : ℕ) (o : O) : P.levelLT j o ≤ P.levelLE j o :
   span_mono (Set.image_mono fun _ hp => le_of_lt hp)
 
 omit [IsOrderedCancelAddMonoid O] in
-/-- An element is of the order of one of the exponents of its monomials. -/
-theorem exists_mem_levelLE {j : ℕ} {o : O} {y : P.Chain j} (hy : y ∈ P.levelLE j o) (hy0 : y ≠ 0) :
-    ∃ δ, y ∈ P.levelLE j (P.ord δ) ∧ P.ord δ ≤ o := by
+private theorem leading_index {j : ℕ} {y : P.Chain j} (hy0 : y ≠ 0) :
+    ∃ p ∈ ((P.chainBasis j).repr y).support, y ∈ P.levelLE j (P.ord (degree p)) := by
   obtain ⟨p, hp, hmax⟩ := ((P.chainBasis j).repr y).support.exists_max_image
     (fun p => P.ord (degree p))
     (Finsupp.support_nonempty_iff.2 fun h => hy0 ((P.chainBasis j).repr.map_eq_zero_iff.1 h))
-  exact ⟨degree p, (P.chainBasis j).mem_span_image.2 fun q hq => hmax q hq,
-    (P.chainBasis j).mem_span_image.1 hy hp⟩
+  exact ⟨p, hp, (P.chainBasis j).mem_span_image.2 fun q hq => hmax q hq⟩
+
+omit [IsOrderedCancelAddMonoid O] in
+/-- An element is of the order of one of the exponents of its monomials. -/
+theorem exists_mem_levelLE {j : ℕ} {o : O} {y : P.Chain j} (hy : y ∈ P.levelLE j o) (hy0 : y ≠ 0) :
+    ∃ δ, y ∈ P.levelLE j (P.ord δ) ∧ P.ord δ ≤ o := by
+  obtain ⟨p, hp, he⟩ := P.leading_index hy0
+  exact ⟨degree p, he, (P.chainBasis j).mem_span_image.1 hy hp⟩
 
 omit [IsOrderedCancelAddMonoid O] in
 /-- An element below a bound is of an order below it. -/
 theorem exists_mem_levelLE_of_lt {j : ℕ} {o : O} {y : P.Chain j} (hy : y ∈ P.levelLT j o)
     (hy0 : y ≠ 0) : ∃ δ, y ∈ P.levelLE j (P.ord δ) ∧ P.ord δ < o := by
-  obtain ⟨p, hp, hmax⟩ := ((P.chainBasis j).repr y).support.exists_max_image
-    (fun p => P.ord (degree p))
-    (Finsupp.support_nonempty_iff.2 fun h => hy0 ((P.chainBasis j).repr.map_eq_zero_iff.1 h))
-  exact ⟨degree p, (P.chainBasis j).mem_span_image.2 fun q hq => hmax q hq,
-    (P.chainBasis j).mem_span_image.1 hy hp⟩
+  obtain ⟨p, hp, he⟩ := P.leading_index hy0
+  exact ⟨degree p, he, (P.chainBasis j).mem_span_image.1 hy hp⟩
 
 omit [IsOrderedCancelAddMonoid O] in
 /-- Every element is of some order. -/
 theorem exists_mem_levelLE' {j : ℕ} (y : P.Chain j) : ∃ δ, y ∈ P.levelLE j (P.ord δ) := by
   by_cases hy : y = 0
   · exact ⟨0, hy ▸ zero_mem _⟩
-  obtain ⟨p, hp, hmax⟩ := ((P.chainBasis j).repr y).support.exists_max_image
-    (fun p => P.ord (degree p))
-    (Finsupp.support_nonempty_iff.2 fun h => hy ((P.chainBasis j).repr.map_eq_zero_iff.1 h))
-  exact ⟨degree p, (P.chainBasis j).mem_span_image.2 fun q hq => hmax q hq⟩
+  obtain ⟨p, _, he⟩ := P.leading_index hy
+  exact ⟨degree p, he⟩
 
 /-- **The leading term of a monomial times a monomial of the complex.** -/
 theorem exists_x_smul_chainBasis {j : ℕ} (α : σ → ℕ) (p : Index σ j) : ∃ c : k, c ≠ 0 ∧

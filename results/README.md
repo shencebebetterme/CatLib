@@ -1,6 +1,6 @@
 # CatLib results
 
-[Project overview](../README.md) · [Papers by author and date](../papers/README.md) · [Import guide](../docs/UsingCatLib.md) · [All subject imports](../results.lean)
+[Project overview](../README.md) · [Papers by author and date](../papers/README.md) · [Import guide](../docs/UsingCatLib.md) · [All subject imports](../results.lean) · [Quantum topology theorem comparison](QuantumTopologyScope.md)
 
 ## Start with a question
 
@@ -69,7 +69,7 @@ records exactly which structures each equivalence preserves.
 | [Anyon condensation](AnyonCondensation.lean) | Local modules, their dimension and the Lagrangian criterion |
 | [Condensation in stages](CondensationChains.lean) | [Indices, chain lifting, dominant functors and subgroup restriction](../docs/CondensationChains.md) |
 | [Categorical Morita theory](CategoricalMoritaTheory.lean) | Dual categories, invertible bimodules and the bijection between nonzero semisimple bimodule classes and closed center-pair classes |
-| [Categorical symmetry](CategoricalSymmetry.lean) | Group actions, Tannakian reconstruction, de-equivariantization and gauging |
+| [Categorical symmetry](CategoricalSymmetry.lean) | Group actions, graded centers with finite components, Tannakian reconstruction, de-equivariantization and gauging |
 | [Fusion extensions](FusionExtensions.lean) | Graded extensions, the universal fourth obstruction and the H³ torsor at a fixed lift |
 | [Witt group](Witt.lean) | Centers, condensation and the unique completely anisotropic representative |
 | [Super-Witt group](SuperWitt.lean) | Base change to super vector spaces and minimal extensions |
@@ -94,7 +94,7 @@ records exactly which structures each equivalence preserves.
 | [Quantum sl₂ and SU(2)ₖ](SlTwo.lean) | The generic Laurent character ring, Clebsch–Gordan decompositions and the principal tensor equivalence at every positive level |
 | [Temperley–Lieb](TemperleyLieb.lean) | Jones–Wenzl simples, the comparison with tilting modules and the loop sign obstruction |
 | [ADE module graphs](ADEModuleGraphs.lean) | Existence and uniqueness of SU(2) module categories and connected étale algebras, including the exceptional levels |
-| [WZW categories](WZW.lean) | All simple Lie types, alcove labels, quantum dimensions and fusion multiplicities |
+| [WZW categories](WZW.lean) | All simple Lie types, Weyl modules, trace quotients, Kac–Walton fusion and positive pairings |
 | [Pointed and group-theoretical categories](PointedAndGroupTheoretical.lean) | Graded spaces, twisted doubles, module categories and their centers |
 | [Low-rank fusion rings](LowRankFusionRings.lean) | [All 39 tables in ranks two through five](../CatLib/Classification/RankFive/Realizations.lean), prime modular models and restrictions in rank six |
 
@@ -107,11 +107,11 @@ See the [coverage guide](../docs/papers/GrothendieckRings.md) for the build comm
 | Subject | What to look for |
 | --- | --- |
 | [Braid groups](BraidGroups.lean) | Artin action, word problem, Garside and band normal forms, linearity and the Markov trace |
-| [Hopf algebras and quantum groups](HopfAndQuantumGroups.lean) | Finite duals, twists, universal R-matrices and the generic representation rings of ordinary and divided-power weight modules |
-| [Hopf cohomology](HopfCohomology.lean) | Yoneda products, graded commutativity and finite generation |
+| [Hopf algebras and quantum groups](HopfAndQuantumGroups.lean) | Finite duals, twists, universal R-matrices, generic representation rings, quantum Frobenius and Steinberg decomposition |
+| [Hopf cohomology](HopfCohomology.lean) | Yoneda products, graded centrality, finite generation for cocommutative Hopf algebras and quantum linear spaces |
 | [Reconstruction](Reconstruction.lean) | Fiber functors, coends, weak and quasi-Hopf reconstruction, Nichols–Zoeller and Larson–Radford |
 | [Lie and representation theory](LieAndRepresentationTheory.lean) | Lie groups, highest weights, Weyl characters and compact group representations |
-| [Conformal blocks and modular functors](ConformalBlocksAndModularFunctors.lean) | Coinvariants, sewing, torus relations and surgery normalizations |
+| [Conformal blocks and modular functors](ConformalBlocksAndModularFunctors.lean) | Coinvariants, sewing, framed spheres, weighted torus actions and surgery normalizations |
 | [Topological field theory](TopologicalFieldTheory.lean) | Boundary theories, torus invariants and finite gauge theory |
 
 ## Higher categories and topology

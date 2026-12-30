@@ -163,6 +163,11 @@ the fundamental weights occurring in the given weight.
 #check DynkinType.LongestAction.alcoveTensor_dim_ne_zero_iff
 #check DynkinType.LongestAction.alcoveTensor_negligible_iff
 #check DynkinType.LongestAction.exists_indecomposable_at_order
+#check DynkinType.exists_weyl
+#check DynkinType.weylModule_universal
+#check DynkinType.IsWeylModule.indecomposable
+#check DynkinType.weylModule_levelBound_iff
+#check DynkinType.weylModule_iso_integrable
 #check DynkinType.LevelBound.bothFiltrations
 #check DynkinType.LongestAction.survivor_bothFiltrations
 #check exists_weyl_retract
