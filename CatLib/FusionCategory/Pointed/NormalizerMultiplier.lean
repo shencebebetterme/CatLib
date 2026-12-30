@@ -96,8 +96,7 @@ theorem exists_translated_multiplier (x : N) :
   · rintro ⟨a⟩
     let := ModObj.ofIso (Iso.refl (Alg).X) f.symm
     have conn : Module.finrank k (𝟙_ T ⟶ (Alg).X) = 1 :=
-      (RightModules.regularEndLinearEquiv k (Alg).X).finrank_eq.symm.trans
-        (finrank_endomorphism_simple_eq_one k R)
+      RightModules.connected_of_simple_regular k (Alg).X
     exact MixedGram.internal_end_iso_of_action k (Alg) (separable hω H ψ hψ) conn e (Iso.refl _)
   · rintro ⟨a⟩
     let := MixedGram.homActionEquiv (Alg) e a.hom

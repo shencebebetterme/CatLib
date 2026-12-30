@@ -11,14 +11,12 @@ public import CatLib.FusionCategory.UnitaryBimodules
 public import CatLib.FusionCategory.Grothendieck.UnitaryRealization
 public import CatLib.FusionCategory.Grothendieck.MarkedTable
 public import CatLib.TensorCategory.Condensation.SchurNormalization
-public import CatLib.TensorCategory.Condensation.SchurMultiplicity
 public import CatLib.TensorCategory.Module.SeparableFunctor
-public import CatLib.TensorCategory.FreeModule.CentralFull
 
 /-! # A marked unitary realization of H₁
 
 In the six-object Hilbert model, the transported algebra has carrier
-`1 ⊕ ρ`. Its multiplicity-free decomposition permits normalization as
+`1 ⊕ ρ`. Its connectedness and separability allow normalization as
 a Q-system. The Gram calculation survives that normalization and hence
 labels all four simple dagger bimodules with the original H₁ table.
 -/
@@ -68,9 +66,7 @@ def h1OfEquivalence : FusionTable.UnitaryRealization.{1,0} haagerupH1.table_laws
   let a : E.functor.obj A ≅ algebra.X := E.counitIso.app _
   letI : MonObj A := E.inverse.monObjObj algebra.X
   have s : IsSeparableAlgebraObject A := separable.map E.inverse algebra.X
-  have n := TensorCategory.one_ne_zero_of_finrank_eq_one ℂ (connected_of_equivalence E a)
-  have m := QuantumSchur.commuting_of_finrank_le_one A (multiplicity_free_of_equivalence E a)
-  have p := QuantumSchur.exists_normalized A s n m
+  have p := QuantumSchur.exists_normalized_of_connected A s (connected_of_equivalence E a)
   letI := MonObj.ofIso p.choose
   exact h1OfNormalized E a p.choose_spec
 

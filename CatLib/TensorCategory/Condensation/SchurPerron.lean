@@ -5,10 +5,11 @@ Created: 2026-12-30 07:56:34 +08:00
 -/
 module
 
-public import CatLib.LinearAlgebra.PositiveEigenline
+public import CatLib.CategoryTheory.Dagger.Perron
+public import CatLib.CategoryTheory.Dagger.Polar.PositiveSum
 public import CatLib.TensorCategory.Condensation.SchurIrreducible
 
-/-! # Normalizing a multiplicity-free algebra by a positive convolution idempotent
+/-! # Normalizing an algebra with simple regular module by a positive convolution idempotent
 
 The positive Perron eigenvector of right convolution by the identity
 spans a left ideal for convolution. Its square is therefore a positive
@@ -80,37 +81,62 @@ theorem transfer_positive (j i : I) : 0 < E.transfer (Pi.single j 1) i := by
   rw [transfer_eq]
   exact positive p ⟨𝟙 A,by simp⟩
 
-variable [Fintype I] [Nonempty I]
-include E
+end Coordinates
 
+private theorem regular_id_ne_zero : 𝟙 A ≠ 0 := by
+  intro e
+  apply id_nonzero (RightModules.regular A)
+  apply (rightModuleMonad A).forget.map_injective
+  exact e
+
+/-- A positive invertible weight defines a right convolution operator
+with a unique positive eigenline, independent of the chosen eigenvalue. -/
+theorem perron_ray_of_iso {y : A ⟶ A} (hy : Positive y) [IsIso y] :
+    ∃ (r : ℝ) (x : A ⟶ A), 0 < r ∧ Positive x ∧ IsIso x ∧
+      convolution x y = (r : ℂ) • x ∧
+      ∀ z, Positive z → z ≠ 0 → ∀ s : ℝ, convolution z y = (s : ℂ) • z →
+        s = r ∧ ∃ c : ℝ, 0 < c ∧ z = (c : ℂ) • x := by
+  let : Nontrivial (A ⟶ A) := nontrivial_of_ne _ _ (regular_id_ne_zero (A := A))
+  exact CStarCategory.perron ((product A).flip y) (fun _ hx nx =>
+    ⟨positive hx hy,convolution_strict_of_iso hx nx hy⟩)
+
+theorem regular_end_ne_zero (x : A ⟶ A) [IsIso x] : x ≠ 0 := by
+  intro z
+  apply regular_id_ne_zero (A := A)
+  simpa only [z,zero_comp] using (IsIso.hom_inv_id x).symm
+
+/-- The positive fixed points for convolution by an invertible positive
+idempotent form exactly one ray. -/
+theorem fixed_ray {y z : A ⟶ A} (hy : Positive y) [IsIso y] (ey : convolution y y = y)
+    (hz : Positive z) (nz : z ≠ 0) (ez : convolution z y = z) :
+    ∃ c : ℝ, 0 < c ∧ z = (c : ℂ) • y := by
+  obtain ⟨_,_,_,_,_,_,u⟩ := perron_ray_of_iso hy
+  obtain ⟨_,a,ha,e⟩ := u y hy (regular_end_ne_zero _) 1 (by simpa using ey)
+  obtain ⟨_,b,hb,d⟩ := u z hz nz 1 (by simpa using ez)
+  refine ⟨b / a,div_pos hb ha,?_⟩
+  rw [d,e,← mul_smul,← Complex.ofReal_mul,div_mul_cancel₀ _ ha.ne']
+
+variable (A) in
+/-- An invertible positive convolution idempotent exists without
+assuming that the underlying object is multiplicity-free. -/
 theorem exists_idempotent :
     ∃ x : A ⟶ A, Positive x ∧ IsIso x ∧ convolution x x = x := by
-  obtain ⟨r,v,_,pv,ev,unique⟩ := PositiveMatrix.positive_eigenline E.transfer E.transfer_positive
-  let x := E.eval v
-  have px : Positive x := (E.positive_iff _).mpr (fun i => (pv i).le)
-  let ix : IsIso x := E.iso_of_positive pv
-  let y := E.eval.symm (convolution x x)
-  have xy : E.eval y = convolution x x := E.eval.apply_symm_apply _
-  have iy : IsIso (E.eval y) := xy.symm ▸ convolution_iso px px
-  have py : Positive (E.eval y) := xy.symm ▸ positive px px
-  have ny : y ≠ 0 := fun e => (E.positive_of_mono py (Classical.arbitrary I)).ne'
-    (by rw [e]; rfl)
-  have e : convolution x (𝟙 A) = (r : ℂ) • x := by rw [← E.transfer_eq,ev,map_smul]
-  have ey : E.transfer y = (r : ℂ) • y := by
-    apply E.eval.injective
-    rw [transfer_eq,map_smul,xy,convolution_assoc,e,convolution_smul]
-  obtain ⟨c,hc,cv⟩ := unique y ((E.positive_iff _).mp py) ny ey
-  have sq : convolution x x = (c : ℂ) • x := by rw [← xy,cv,map_smul]
-  let z := (c : ℂ)⁻¹ • v
-  have pz (i) : 0 < z i := by
-    have c' : 0 < (c : ℂ)⁻¹ := by
-      rw [← Complex.ofReal_inv]
-      exact Complex.pos_iff.mpr ⟨inv_pos.mpr hc,rfl⟩
-    exact mul_pos c' (pv i)
-  refine ⟨E.eval z,(E.positive_iff _).mpr (fun i => (pz i).le),E.iso_of_positive pz,?_⟩
+  obtain ⟨r,x,hr,px,ix,e,u⟩ := perron_ray_of_iso (y := 𝟙 A) ⟨𝟙 A,by simp⟩
+  let y := convolution x x
+  have py : Positive y := positive px px
+  let iy : IsIso y := convolution_iso px px
+  have ny : y ≠ 0 := regular_end_ne_zero _
+  have ey : convolution y (𝟙 A) = (r : ℂ) • y := by
+    rw [show y = convolution x x from rfl,convolution_assoc,e,convolution_smul]
+  obtain ⟨_,c,hc,sq⟩ := u y py ny r ey
+  change convolution x x = (c : ℂ) • x at sq
   have nc : (c : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hc.ne'
-  rw [show E.eval z = (c : ℂ)⁻¹ • x from map_smul E.eval _ _,smul_convolution,
-    convolution_smul,sq,inv_smul_smul₀ nc]
+  refine ⟨(c : ℂ)⁻¹ • x,?_,?_,?_⟩
+  · rw [← Complex.ofReal_inv]
+    exact px.real_smul (inv_pos.mpr hc).le
+  · refine ⟨(c : ℂ) • inv x,?_,?_⟩
+    · rw [Linear.smul_comp,Linear.comp_smul,inv_smul_smul₀ nc,IsIso.hom_inv_id]
+    · rw [Linear.smul_comp,Linear.comp_smul,smul_inv_smul₀ nc,IsIso.inv_hom_id]
+  · rw [smul_convolution,convolution_smul,sq,inv_smul_smul₀ nc]
 
-end Coordinates
 end CatLib.QuantumSchur

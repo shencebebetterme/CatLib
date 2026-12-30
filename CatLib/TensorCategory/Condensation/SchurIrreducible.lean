@@ -6,6 +6,7 @@ Created: 2026-12-30 07:54:13 +08:00
 module
 
 public import CatLib.TensorCategory.Condensation.SchurCoordinates
+public import CatLib.CategoryTheory.Dagger.OrthogonalSplitting
 public import CatLib.TensorCategory.Condensation.UnitaryMultiplication
 public import CatLib.TensorCategory.Condensation.FiniteModules
 
@@ -50,28 +51,35 @@ namespace QuantumSchur
 open UnitaryMultiplication
 
 omit [Simple (RightModules.regular A)] in
+theorem convolution_left_weighted (b y : A ⟶ A) :
+    convolution (b ≫ dagger b) y =
+      dagger (left (dagger b)) ≫ A ◁ y ≫ left (dagger b) := by
+  simp only [convolution,MonoidalCategory.tensorHom_def,comp_whiskerRight,left,
+    DaggerCategory.dagger_comp,dagger_whiskerRight,DaggerCategory.dagger_dagger,
+    assoc,whisker_exchange_assoc]
+
+omit [Simple (RightModules.regular A)] in
 theorem convolution_left_square (b : A ⟶ A) :
     convolution (b ≫ dagger b) (𝟙 A) = dagger (left (dagger b)) ≫ left (dagger b) := by
-  simp only [convolution,tensorHom_id,comp_whiskerRight,left,DaggerCategory.dagger_comp,
-    dagger_whiskerRight,DaggerCategory.dagger_dagger,assoc]
+  simp [convolution_left_weighted]
 
-theorem convolution_strict {x : A ⟶ A} (hx : Positive x) (nx : x ≠ 0) :
-    Mono (convolution x (𝟙 A)) := by
+/-- The transfer is positivity improving for every strictly positive weight. -/
+theorem convolution_strict_of_iso {x y : A ⟶ A} (hx : Positive x) (nx : x ≠ 0)
+    (hy : Positive y) [IsIso y] : Mono (convolution x y) := by
   obtain ⟨b,rfl⟩ := hx
   let f := left (dagger b)
   have h : dagger b ≠ 0 := fun e => nx (by rw [e,comp_zero])
   let : Epi f := left_epi h
-  rw [convolution_left_square]
-  apply Preadditive.mono_of_cancel_zero
-  intro X g hg
-  have z : g ≫ dagger f = 0 := by
-    apply (comp_dagger_eq_zero_iff _).mp
-    rw [DaggerCategory.dagger_comp,DaggerCategory.dagger_dagger,assoc,← assoc (dagger f),
-      ← assoc]
-    exact (congrArg (· ≫ dagger g) hg).trans zero_comp
-  have e := congrArg dagger z
-  rw [DaggerCategory.dagger_comp,DaggerCategory.dagger_dagger,dagger_zero] at e
-  exact (dagger_eq_zero_iff _).mp ((cancel_epi f).mp (e.trans comp_zero.symm))
+  let := mono_dagger_of_epi f
+  have m : Positive (A ◁ y) := by
+    rw [← id_tensorHom]
+    exact Positive.tensor ⟨𝟙 A,by simp⟩ hy
+  rw [convolution_left_weighted]
+  simpa only [DaggerCategory.dagger_dagger] using m.mono_sandwich (dagger f)
+
+theorem convolution_strict {x : A ⟶ A} (hx : Positive x) (nx : x ≠ 0) :
+    Mono (convolution x (𝟙 A)) :=
+  convolution_strict_of_iso hx nx ⟨𝟙 A,by simp⟩
 
 theorem haar_positive_of_simple (s : ScalarUnit C) (n : η[A] ≠ 0) (b : A ⟶ A) (nb : b ≠ 0) :
     0 < haar s A (b ≫ dagger b) := by

@@ -92,5 +92,6 @@ public import CatLib.Models.SlTwo.EvenWittRule
 public import CatLib.Models.SlTwo.OddField
 public import CatLib.Models.RankFive.GroupRecognition
 public import CatLib.Models.FiniteGroupRepresentations.EtaleOrbits
+public import CatLib.Models.TambaraYamagami.EtaleSupport
 
 /-! # Concrete tensor categories and low-rank fusion rules -/

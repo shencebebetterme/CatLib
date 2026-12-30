@@ -54,7 +54,8 @@ theorem total_haar : haar (scalarUnit C) A (𝟙 A) = (D : ℂ) := by
 
 /-- With isometric unit the specialness scalar is the global dimension. -/
 theorem special : dagger μ[A] ≫ μ[A] = (D : ℂ) • 𝟙 A := by
-  have h := convolution_id (scalarUnit C) (frobenius R) (coordinates R).commuting (unit_ne R) (𝟙 A)
+  have h := convolution_id (scalarUnit C) (frobenius R)
+    (connected_of_commuting (scalarUnit C) (coordinates R).commuting (unit_ne R)) (unit_ne R) (𝟙 A)
   have m : mass (scalarUnit C) A = 1 := by
     rw [mass,isometric,← scalar_id (scalarUnit C) 1,one_smul]
   rwa [total_haar,m,div_one,convolution,id_tensorHom_id,id_comp] at h

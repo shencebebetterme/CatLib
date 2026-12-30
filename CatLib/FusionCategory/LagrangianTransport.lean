@@ -34,13 +34,20 @@ def tensorUnitHomEquiv (F : C ⥤ D) [F.Monoidal] [F.Additive] [F.Linear k]
   (LinearEquiv.ofBijective (F.mapLinearMap k) (ff.map_bijective _ _)).trans
     (Linear.homCongr k (Functor.Monoidal.εIso F).symm (Iso.refl _))
 
+omit [Preadditive C] [Preadditive D] in
+/-- A braided tensor functor preserves commutativity and carries a separability
+section through its tensor comparison. It need not preserve connectedness. -/
+theorem IsEtaleAlgebraObject.map (F : C ⥤ D) [F.Braided] {A : C} [MonObj A]
+    (h : IsEtaleAlgebraObject A) : IsEtaleAlgebraObject (F.obj A) := by
+  let := h.1
+  exact ⟨inferInstance, h.2.map F A⟩
+
 /-- A fully faithful linear braided tensor functor takes connected étale
 algebras to connected étale algebras, carrying the section of `μ` by its tensorator. -/
 theorem IsConnectedEtaleAlgebraObject.map (F : C ⥤ D) [F.Braided] [F.Additive] [F.Linear k]
     (ff : F.FullyFaithful) {A : C} [MonObj A] (h : IsConnectedEtaleAlgebraObject k A) :
     IsConnectedEtaleAlgebraObject k (F.obj A) := by
-  let := h.1.1
-  exact ⟨⟨inferInstance, h.1.2.map F A⟩, (tensorUnitHomEquiv (k := k) F ff A).finrank_eq.symm.trans h.2⟩
+  exact ⟨h.1.map F, (tensorUnitHomEquiv (k := k) F ff A).finrank_eq.symm.trans h.2⟩
 
 /-- Algebra isomorphisms transport étaleness and preserve dim Hom(𝟙,A). -/
 theorem IsConnectedEtaleAlgebraObject.of_iso {A B : C} [MonObj A] [MonObj B]

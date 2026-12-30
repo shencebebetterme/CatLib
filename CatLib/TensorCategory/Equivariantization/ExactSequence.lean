@@ -40,7 +40,7 @@ theorem TensorExactSequence.tensor_embedding (k : Type*) [Field k]
 
 namespace EquivariantObject
 open CategoricalGroupAction
-variable (k G : Type u) [Field k] [Group G] [Finite G] (C : Type*) [Category.{u} C]
+variable (k G : Type u) [Field k] [Group G] [Finite G] (C : Type*) [Category* C]
     [TensorCategory k C] [CategoricalGroupAction G C] [TensorGroupAction k G C]
 local notation "E" => EquivariantObject G C
 local notation "U" => EquivariantObject.forget G C
@@ -74,7 +74,7 @@ theorem exact_sequence :
 
 section Fusion
 open scoped FiniteGroupRepresentations
-variable (R : Type*) [Category.{u} R] [FusionCategory k R] [CategoricalGroupAction G R]
+variable (R : Type*) [Category* R] [FusionCategory k R] [CategoricalGroupAction G R]
     [TensorGroupAction k G R]
 
 /-- The fusion conclusion of Corollary 4.22 holds without algebraic closure. -/

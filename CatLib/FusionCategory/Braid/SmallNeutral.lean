@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Braid.WeaklyGroupTheoretical
 public import CatLib.FusionCategory.Grading.GaloisPointed
 public import CatLib.FusionCategory.Grading.TransparentStabilizer
 public import CatLib.FusionCategory.Witt.IntegralBraided
+public import CatLib.TensorCategory.Module.FreeDominant
 
 /-! # Degree-two neutral components
 
@@ -108,9 +109,7 @@ theorem Small.pointed_deequivariantization (s : Small ℂ D) (nil : ¬ IsNilpote
   let := RightModules.rigid ℂ A et.1.2
   let := RightModules.fusion ℂ A et
   apply pointed_target s (rightModuleMonad A).free
-  · intro M
-    obtain ⟨r⟩ := RightModules.nonempty_freeRetract et.1.2 M
-    exact ⟨M.A,M,r.i,𝟙 _,inferInstance,inferInstance⟩
+  · exact RightModules.free_dominant et.1.2
   intro j hj
   exact not_simple_free et (size.symm ▸ big) j ((property_le_iff ..).mpr (stab j hj) A supp)
 

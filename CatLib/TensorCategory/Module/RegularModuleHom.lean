@@ -73,6 +73,18 @@ def regularEndLinearEquiv : (regular A ⟶ regular A) ≃ₗ[k] (𝟙_ C ⟶ A) 
   regularHomLinearEquiv k A (regular A)
 end
 
+/-- The endomorphisms of a simple regular module are scalars. Via
+evaluation on the unit this gives connectedness, without requiring a
+semisimple category of modules. -/
+theorem connected_of_simple_regular (k : Type*) [Field k] [IsAlgClosed k]
+    {C : Type*} [Category* C] [Preadditive C] [Linear k C] [MonoidalCategory C]
+    [MonoidalPreadditive C] [MonoidalLinear k C] (A : C) [MonObj A]
+    [HasKernels (RightModules A)] [FiniteDimensional k (𝟙_ C ⟶ A)] [Simple (regular A)] :
+    Module.finrank k (𝟙_ C ⟶ A) = 1 := by
+  let := (regularEndLinearEquiv k A).symm.finiteDimensional
+  exact (regularEndLinearEquiv k A).finrank_eq.symm.trans
+    (finrank_endomorphism_simple_eq_one k (regular A))
+
 /-- A semisimple regular module is simple if `Module.finrank k (𝟙_ C ⟶ A) = 1`. -/
 theorem simple_regular_of_finrank_one (k : Type*) [Field k] {C : Type*} [Category* C]
     [Abelian C] [Linear k C] [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]

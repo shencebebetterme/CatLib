@@ -20,20 +20,6 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 700000
 universe u
 variable {k : Type u} [Field k] [IsAlgClosed k]
-  {C D : Type (u+1)} [Category.{u} C] [Category.{u} D]
-  [BraidedFusionCategory k C] [BraidedFusionCategory k D]
-
-theorem raw_product (x y : (Skeleton C)ˣ) (h : Centralizes (rep x) (rep y)) :
-    raw k C (x*y) = raw k C x * raw k C y := by
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
-  let t := split_of_isAlgClosed C k
-  have eq : monodromy t y x = 1 := by
-    let := ((invertible y).tensor (invertible x)).simple
-    have ne : 𝟙 (rep y ⊗ rep x) ≠ 0 :=
-      fun z => Simple.not_isZero _ ((Limits.IsZero.iff_id_eq_zero _).mpr z)
-    exact Units.ext (smul_left_injective k ne
-      ((monodromy_spec t y x).symm.trans (h.symm.trans (one_smul k _).symm)))
-  exact (self_mul t x y).trans (by rw [eq,mul_one]; rfl)
 
 variable {G H : Type u} [CommGroup G] [CommGroup H] [Finite G] [Finite H]
     (q : PreMetricForm k G) (r : PreMetricForm k H)

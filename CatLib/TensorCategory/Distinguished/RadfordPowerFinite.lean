@@ -5,7 +5,7 @@ Created: 2026-12-12 00:34:22 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Monoidal.InvertibleClasses
+public import CatLib.CategoryTheory.Monoidal.FiniteInvertibleClasses
 public import CatLib.TensorCategory.Classification
 public import Mathlib.GroupTheory.OrderOfElement
 
@@ -31,20 +31,6 @@ theorem toSkeleton_tensorPowerObject (X : C) (n : ℕ) :
   | succ n ih => rw [tensorPowerObject, Skeleton.toSkeleton_tensorObj, ih, pow_succ']
 
 variable [HasZeroMorphisms C] [Simple (𝟙_ C)] [Finite (SimpleClass C)]
-
-/-- There are finitely many tensor-invertible classes when there are
-finitely many simple classes and the unit is simple. -/
-theorem finite_tensorUnits : Finite (Skeleton C)ˣ := by
-  let obj (u : (Skeleton C)ˣ) := (fromSkeleton C).obj ↑u
-  have val (u : (Skeleton C)ˣ) : toSkeleton (obj u) = u := toSkeleton_fromSkeleton_obj _
-  have sim (u : (Skeleton C)ˣ) : Simple (obj u) :=
-    ((isTensorInvertible_iff_isUnit (obj u)).mpr (by rw [val]; exact u.isUnit)).simple
-  let f (u : (Skeleton C)ˣ) : SimpleClass C := .of (obj u)
-  apply Finite.of_injective f
-  intro u v h
-  apply Units.ext
-  rw [← val u, ← val v]
-  exact toSkeleton_eq_toSkeleton_iff.mpr (SimpleClass.of_eq_iff.mp h)
 
 /-- An invertible object has a positive tensor power isomorphic to the unit. -/
 theorem IsTensorInvertible.exists_tensorPower_iso_unit {D : C} (h : IsTensorInvertible D) :

@@ -53,23 +53,23 @@ include a in
 omit [CharZero L] in
 theorem lagrangian : Witt.HasLagrangian Y ↔ Witt.HasLagrangian X := by
   constructor
-  · rintro ⟨A,⟨⟨c,sep⟩,d⟩,q⟩
+  · rintro ⟨A,⟨h,d⟩,q⟩
     let := a.field.toAlgebra
     let E := a.comparison rfl
     let G := E.symm.equiv.functor
     let U := G.obj A.X
     let : MonObj ((of K L X.C).obj U.right) := G.monObjObj A.X
     have et : IsEtaleAlgebraObject ((of K L X.C).obj U.right) :=
-      show IsEtaleAlgebraObject (G.obj A.X) from ⟨inferInstance,sep.map G A.X⟩
+      h.map G
     obtain ⟨m,hm⟩ := etale_descent (K:=K) (L:=L) U.right et
     let := m
     let i : a.F.obj U.right ≅ A.X := E.equiv.counitIso.app A.X
     refine ⟨Mon.mk U.right,⟨hm,(a.unit_multiplicity i.symm).symm.trans d⟩,?_⟩
     change fusionFPDim K U.right ^ 2 = _
     rw [← a.dimension,fusionFPDim_iso L i,q,a.common.globalFPDim]
-  · rintro ⟨A,⟨⟨c,sep⟩,d⟩,q⟩
+  · rintro ⟨A,⟨h,d⟩,q⟩
     let := a.F.monObjObj A.X
-    have et : IsEtaleAlgebraObject (a.F.obj A.X) := ⟨inferInstance,sep.map a.F A.X⟩
+    have et : IsEtaleAlgebraObject (a.F.obj A.X) := h.map a.F
     refine ⟨Mon.mk (a.F.obj A.X),⟨et,(a.unit_multiplicity (Iso.refl _)).trans d⟩,?_⟩
     change fusionFPDim L (a.F.obj A.X) ^ 2 = _
     rw [a.dimension,q,a.common.globalFPDim]

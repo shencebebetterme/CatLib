@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.ModularHeight.ExtensionLax
 public import CatLib.FusionCategory.ModularHeight.ExtensionOplax
 public import CatLib.CategoryTheory.Abelian.FiniteLeftAdjoint
+public import CatLib.TensorCategory.Condensation.AdjointAlgebra
 public import CatLib.TensorCategory.Condensation.ReverseTensor
 public import CatLib.TensorCategory.Module.DualRigidity
 public import CatLib.TensorCategory.Module.TensorFunctorReconstruction
@@ -50,11 +51,6 @@ variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]
   {A B : C} [MonObj A] [MonObj B] [IsCommMonObj A] [IsCommMonObj B]
   (i : B ⟶ A) [IsMonHom i]
 
-private theorem monoidal_free_adj (D : C) [MonObj D] [IsCommMonObj D] :
-    (rightModuleMonad D).adj.IsMonoidal := by
-  let := (rightModuleMonad D).adj.leftAdjointOplaxMonoidal
-  exact inferInstanceAs (rightModuleMonad D).adj.IsMonoidal
-
 /-- Extension of scalars is strong monoidal whenever the smaller algebra is
 separable and restriction admits a left adjoint. -/
 theorem extension_monoidal {L : RightModules B ⥤ RightModules A}
@@ -62,12 +58,12 @@ theorem extension_monoidal {L : RightModules B ⥤ RightModules A}
   let a := (rightModuleMonad B).adj
   let d : (rightModuleMonad A).free ⊣ restrictScalars i ⋙ (rightModuleMonad B).forget :=
     (rightModuleMonad A).adj
-  have : a.IsMonoidal := monoidal_free_adj B
+  have : a.IsMonoidal := freeAdjunction_monoidal B
   have : d.IsMonoidal := by
     constructor
-    · exact (restrict_comp_unit i).trans (monoidal_free_adj A).leftAdjoint_ε
+    · exact (restrict_comp_unit i).trans (freeAdjunction_monoidal A).leftAdjoint_ε
     · intro X Y
-      exact (restrict_comp_tensor i X Y).trans ((monoidal_free_adj A).leftAdjoint_μ X Y)
+      exact (restrict_comp_tensor i X Y).trans ((freeAdjunction_monoidal A).leftAdjoint_μ X Y)
   exact monoidalOfAdjointComposite a b d (fun X => ⟨X.A, nonempty_freeRetract sep X⟩)
 
 end

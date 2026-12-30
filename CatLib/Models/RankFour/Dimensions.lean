@@ -73,6 +73,12 @@ private theorem twoDtwo_character : evenPart2D2.table.DimensionCharacter twoDtwo
       norm_num [table, selfDualTable, twoDtwoDims, Fin.sum_univ_four, Matrix.cons_val] <;>
       nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 5)]
 
+/-- Global Frobenius–Perron dimension of the 2D2 even part. -/
+theorem twoDTwo_globalFPDim : evenPart2D2.table.globalFPDim = 20 + 8 * Real.sqrt 5 := by
+  rw [twoDtwo_character.globalFPDim_eq]
+  norm_num [twoDtwoDims,Fin.sum_univ_four,Matrix.cons_val]
+  nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
+
 /-- Positive character on the Haagerup even part. -/
 noncomputable def haagerupDims : Fin 4 → ℝ :=
   ![1, (1+Real.sqrt 13)/2, (3+Real.sqrt 13)/2, (5+Real.sqrt 13)/2]

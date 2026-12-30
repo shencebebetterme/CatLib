@@ -8,17 +8,19 @@ module
 public import CatLib.TensorCategory.Condensation.SchurNormalization
 public import CatLib.TensorCategory.Condensation.SchurMultiplicity
 public import CatLib.FusionCategory.UnitaryCondensation
+public import CatLib.FusionCategory.Unitarity.Braiding.Inverse
+public import CatLib.FusionCategory.LagrangianTransport
 public import CatLib.TensorCategory.FreeModule.CentralFull
 public import CatLib.TensorCategory.Condensation.AlgebraIso
 public import CatLib.TensorCategory.Module.RightModuleActionLinear
 public import CatLib.TensorCategory.Module.SeparableFunctor
 public import CatLib.TensorCategory.Functor.Equivalence.Properties
 
-/-! # Unitarity of multiplicity-free condensation
+/-! # Unitarity of condensation
 
-For a connected étale algebra with commutative endomorphism ring we
-first change the algebra by an isomorphism, then use dagger modules.
-The resulting category is tensor equivalent to all old modules.
+A connected étale algebra can first be transported to a normalized
+Q-system. Its dagger modules then give a unitary category equivalent
+to the full category of modules.
 -/
 
 @[expose] public section
@@ -65,20 +67,18 @@ theorem equivalent_modules (ub : ∀ X Y : D, IsUnitaryIso (β_ X Y))
   exact ⟨restrictIsoEquivalence i, inferInstance,
     { map_add := Monad.Algebra.Hom.ext rfl }, inferInstance⟩
 
-/-- Inside a braided unitary fusion category the multiplicity-free
-hypothesis suffices to unitarize the whole category of modules. -/
-theorem unitary_modules (ub : ∀ X Y : D, IsUnitaryIso (β_ X Y))
-    (A : D) [MonObj A] [IsCommMonObj A] (sep : IsSeparableAlgebraObject A)
-    (n : η[A] ≠ 0) (h : Commuting A) :
+/-- The full module category of a connected étale algebra admits a
+unitary tensor model. Both the metric on the algebra and the unitarity
+of the ambient braiding are obtained from the hypotheses. -/
+theorem unitary_modules (A : D) [MonObj A] [IsCommMonObj A]
+    (a : IsConnectedEtaleAlgebraObject ℂ A) :
     ∃ (E : Type (max u v)) (_ : Category.{v} E) (_ : UFC E),
       IsTensorEquivalent ℂ E (RightModules A) := by
-  obtain ⟨e,q⟩ := exists_normalized A sep n h
+  obtain ⟨e,q⟩ := exists_normalized_of_connected A a.1.2 a.2
   let B : Mon D := { X := A, mon := MonObj.ofIso e }
   let i : Mon.mk A ≅ B := @Mon.mkIso' D _ _ A A _ (MonObj.ofIso e) e (isMonHom_ofIso e)
-  let : Simple (𝟙_ D) := FusionCategory.simpleUnit ℂ
-  have s : ScalarUnit D := TensorCategory.bijective_algebraMap_end_of_simple ℂ _
-  exact @equivalent_modules D _ _ _ ub (Mon.mk A) B _ (commMonObj_of_iso e) i q
-    (connected_of_commuting s h n)
+  exact @equivalent_modules D _ _ _ Unitary.automatic_braiding
+    (Mon.mk A) B _ (commMonObj_of_iso e) i q a.2
 
 /-- Full functors preserve the commutation of endomorphisms. -/
 theorem Commuting.map {C D : Type*} [Category* C] [Category* D] {A : C}
@@ -91,20 +91,12 @@ theorem Commuting.map {C D : Type*} [Category* C] [Category* D] {A : C}
 The tensor equivalence compares the *full* condensation categories. -/
 theorem unitary_modules_of_equivalence {C : Type*} [Category* C] [FusionCategory ℂ C]
     [BraidedCategory C] (F : C ⥤ D) [F.Braided] [F.IsEquivalence] [F.Additive]
-    [F.Linear ℂ] (ub : ∀ X Y : D, IsUnitaryIso (β_ X Y)) (A : C) [MonObj A]
-    [IsCommMonObj A] (a : IsConnectedEtaleAlgebraObject ℂ A) (h : Commuting A) :
+    [F.Linear ℂ] (A : C) [MonObj A]
+    [IsCommMonObj A] (a : IsConnectedEtaleAlgebraObject ℂ A) :
     ∃ (E : Type (max u v)) (_ : Category.{v} E) (_ : UFC E),
       IsTensorEquivalent ℂ E (RightModules A) := by
   let : IsCommMonObj (F.obj A) := (F.mapCommMon.obj (CommMon.mk A)).comm
-  have n : η[F.obj A] ≠ 0 := by
-    intro z
-    apply one_ne_zero_of_finrank_eq_one ℂ a.2
-    apply F.map_injective
-    rw [F.map_zero]
-    apply (cancel_epi (Functor.Monoidal.εIso F).hom).mp
-    rw [comp_zero]
-    exact z
-  obtain ⟨E,c,u,r⟩ := unitary_modules ub (F.obj A) (a.1.2.map F A) n (h.map F)
+  obtain ⟨E,c,u,r⟩ := unitary_modules (F.obj A) (a.map F (Functor.FullyFaithful.ofFullyFaithful F))
   refine ⟨E,c,u,r.trans (IsTensorEquivalent.symm ?_)⟩
   exact (isTensorEquivalent_iff ℂ _ _).mpr ⟨(mapAlgebra F A).asEquivalence,
     mapAlgebraMonoidal F A,inferInstanceAs (mapAlgebra F A).Additive,

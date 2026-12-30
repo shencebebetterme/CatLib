@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Dimension.IntrinsicBasic
 public import CatLib.FusionCategory.Fibonacci.TensorForm
+public import CatLib.FusionCategory.Grothendieck.FullSquare
 public import CatLib.Models.Fibonacci.Dimension
 public import CatLib.Models.SlTwo.Fibonacci
 
@@ -59,14 +60,8 @@ def IsForm (p : PivotalStructure C) : Prop :=
 
 theorem unique_pivot {C : Type*} [CategoryTheory.Category.{_} C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
     {n : ℕ} (e : Fin n ≃ SimpleClass C)
-    (sq : ∀ i, categoryTable ℂ e i i i ≠ 0) : Subsingleton (PivotalStructure C) := by
-  apply subsingleton_pivotal_of_squares ℂ
-  intro i
-  obtain ⟨j,rfl⟩ := e.surjective i
-  have h : 0 < Module.finrank ℂ ((e j).rep ⟶ (e j).rep ⊗ (e j).rep) :=
-    Nat.pos_of_ne_zero (sq j)
-  let := Module.finrank_pos_iff.mp h
-  exact exists_ne 0
+    (sq : ∀ i, categoryTable ℂ e i i i ≠ 0) : Subsingleton (PivotalStructure C) :=
+  categoryTable_unique_pivot_of_products ℂ e rfl (fun i => ⟨i,i,sq i,sq i,sq i⟩)
 
 /-- Both simple objects occur in their own tensor squares. -/
 theorem unique_pivot_of_fibonacci {C : Type*} [CategoryTheory.Category.{_} C] [FusionCategory ℂ C]

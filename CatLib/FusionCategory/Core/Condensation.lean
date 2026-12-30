@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Core.Solvability
 public import CatLib.FusionCategory.Composition.Reduction
+public import CatLib.TensorCategory.Module.FreeDominant
 
 /-! # Weak group-theoreticality and integrality survive condensation -/
 
@@ -35,10 +36,7 @@ theorem Model.condense_weak (w : IsWeaklyGroupTheoreticalFusion k X.C) :
   let := (braidedFusion k A h).rigid
   let F := (rightModuleMonad A).free
   let := isTensorFunctor_of_fusion k F
-  have dom : IsDominant F := by
-    intro M
-    obtain ⟨r⟩ := RightModules.nonempty_freeRetract h.1.2 M
-    exact ⟨M.A,M,r.i,𝟙 _,inferInstance,inferInstance⟩
+  have dom : IsDominant F := RightModules.free_dominant h.1.2
   exact (w.quotient F dom).of_full (IsLocalModule A).ι
 
 omit [CharZero k] in
@@ -52,10 +50,7 @@ theorem Model.condense_integral (int : IsIntegralFusion (C := X.C) k) :
   let := (braidedFusion k A h).rigid
   let := SimpleClass.fintype k (RightModules A)
   let F := (rightModuleMonad A).free
-  have dom : IsDominant F := by
-    intro M
-    obtain ⟨r⟩ := RightModules.nonempty_freeRetract h.1.2 M
-    exact ⟨M.A,M,r.i,𝟙 _,inferInstance,inferInstance⟩
+  have dom : IsDominant F := RightModules.free_dominant h.1.2
   intro M
   rw [← LocalModules.fpDim_inclusion k A h M]
   exact CrossedBraiding.quotient_integral int F dom _

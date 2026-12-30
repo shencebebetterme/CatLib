@@ -123,8 +123,7 @@ theorem translated_cochain (x : G) (hx : P.H = Q.H.map (MulAut.conj x).toMonoidH
   · rintro ⟨_,⟨a⟩⟩
     let := ModObj.ofIso (Iso.refl (A).X) f.symm
     have conn : Module.finrank k (𝟙_ T ⟶ (A).X) = 1 :=
-      (RightModules.regularEndLinearEquiv k (A).X).finrank_eq.symm.trans
-        (finrank_endomorphism_simple_eq_one k R)
+      RightModules.connected_of_simple_regular k (A).X
     exact MixedGram.internal_end_iso_of_action k (A)
       (GroupTheoreticalCategory.separable hω P.H P.ψ P.law) conn e (Iso.refl _)
   · rintro ⟨a⟩

@@ -67,5 +67,7 @@ public import CatLib.TensorCategory.Ribbon.BraidClosure
 public import CatLib.TensorCategory.Ribbon.DiagramEvaluation
 public import CatLib.TensorCategory.Ribbon.SkeinCoefficients
 public import CatLib.TensorCategory.Equivariantization.InvolutionEquivalence
+public import CatLib.TensorCategory.Condensation.QSystemUniqueness
+public import CatLib.TensorCategory.Equivariantization.MaximalCoset
 
 /-! # Tensor categories, module categories and ribbon structures -/

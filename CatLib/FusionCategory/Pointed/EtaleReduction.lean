@@ -6,7 +6,6 @@ Created: 2026-12-30 00:40:13 +08:00
 module
 
 public import CatLib.FusionCategory.Pointed.EtaleModules
-public import CatLib.TensorCategory.Condensation.FreeBraiding
 
 /-! # Local induction realizes the isotropic reduction
 
@@ -37,23 +36,15 @@ def localLineMul :
     ∀ x y : P, ha.localLine (x*y) ≅ ha.localLine x ⊗ ha.localLine y := by
   let := finiteUnits k C
   intro x y
-  exact (IsLocalModule A).isoMk ((T).free.mapIso (pair x.val y.val).symm ≪≫
-    RightModules.freeTensoratorIso A _ _)
+  exact centralLineMul A ⟨x.val,(ha.centralizingUnits_eq_perp (PointedFusionCategory.mem_pointedSubcategory k A)).ge x.property⟩
+    ⟨y.val,(ha.centralizingUnits_eq_perp (PointedFusionCategory.mem_pointedSubcategory k A)).ge y.property⟩
 
 /-- Group homomorphism to the actual invertible classes of local modules. -/
 def localInduction :
     letI := finiteUnits k C
     P →* (Skeleton L)ˣ := by
   let := finiteUnits k C
-  let f : P →* Skeleton L := {
-    toFun := fun x => toSkeleton (ha.localLine x)
-    map_one' := by
-      rw [Skeleton.one_eq]
-      obtain ⟨e⟩ := (ha.mem_invertibleSupport_iff_free 1).mp ha.invertibleSupport.one_mem
-      exact toSkeleton_eq_toSkeleton_iff.mpr ⟨(IsLocalModule A).isoMk e⟩
-    map_mul' := fun x y => (toSkeleton_eq_toSkeleton_iff.mpr
-      ⟨ha.localLineMul x y⟩).trans (Skeleton.toSkeleton_tensorObj _ _) }
-  exact f.toHomUnits
+  exact ha.perpInduction (PointedFusionCategory.mem_pointedSubcategory k A)
 
 @[simp] theorem localInduction_val :
     letI := finiteUnits k C
@@ -67,36 +58,19 @@ theorem localInduction_ker :
     letI := finiteUnits k C
     ha.localInduction.ker = ha.invertibleSupport.subgroupOf P := by
   let := finiteUnits k C
-  ext x
-  change ha.localInduction x = 1 ↔ x.val ∈ ha.invertibleSupport
-  rw [Units.ext_iff, ha.localInduction_val, Units.val_one, Skeleton.one_eq,
-    toSkeleton_eq_toSkeleton_iff, ha.mem_invertibleSupport_iff_free]
-  exact ⟨fun ⟨e⟩ => ⟨(IsLocalModule A).ι.mapIso e⟩,
-    fun ⟨e⟩ => ⟨(IsLocalModule A).isoMk e⟩⟩
+  exact ha.perpInduction_ker (PointedFusionCategory.mem_pointedSubcategory k A)
 
 /-- Surjectivity holds already for an arbitrary pre-metric form. -/
 theorem localInduction_surjective :
     letI := finiteUnits k C
     Function.Surjective ha.localInduction := by
   let := finiteUnits k C
-  let := LocalModules.braidedFusion k A ha
-  let := (LocalModules.braidedFusion k A ha).rigid
-  let : Simple (𝟙_ L) := FusionCategory.simpleUnit k
-  intro y
-  let : Simple (rep y) := (invertible y).simple
-  obtain ⟨x,⟨e⟩⟩ := ha.exists_localLine_iso (rep y)
-  exact ⟨x, Units.ext ((toSkeleton_eq_toSkeleton_iff.mpr ⟨e⟩).trans
-    (toSkeleton_fromSkeleton_obj y.val))⟩
+  exact ha.perpInduction_surjective (PointedFusionCategory.mem_pointedSubcategory k A) ha.rightUnits_surjective
 
 include ha in
 /-- The local fusion category is pointed. -/
 theorem pointed_localModules : IsPointedTensorCategory (C := L) := by
-  let := finiteUnits k C
-  intro Y sy
-  obtain ⟨x,⟨e⟩⟩ := ha.exists_localLine_iso Y
-  have inv : IsTensorInvertible (ha.localLine x) :=
-    (isTensorInvertible_iff_isUnit _).mpr (ha.localInduction x).isUnit
-  exact inv.of_iso e
+  exact ha.pointed_local_of_pointed_right ha.pointed_rightModules
 
 /-- The pointed fusion structure on the original local category. -/
 @[instance_reducible] def localPointedFusion : PointedFusionCategory k L := by
@@ -109,8 +83,7 @@ def localReductionEquiv :
     letI := finiteUnits k C
     (Q).Reduction ha.invertibleSupport ≃* (Skeleton L)ˣ := by
   let := finiteUnits k C
-  exact (QuotientGroup.quotientMulEquivOfEq ha.localInduction_ker.symm).trans
-    (QuotientGroup.quotientKerEquivOfSurjective ha.localInduction ha.localInduction_surjective)
+  exact ha.localUnitsReduction (PointedFusionCategory.mem_pointedSubcategory k A) ha.rightUnits_surjective
 
 @[simp] theorem localReductionEquiv_mk :
     letI := finiteUnits k C
@@ -126,16 +99,7 @@ theorem localLine_braiding :
     ∀ x : P, (β_ (ha.localLine x) (ha.localLine x)).hom = ((Q).q x.val : k) • 𝟙 _ := by
   let := finiteUnits k C
   intro x
-  let X := rep x.val
-  let M := ha.localLine x
-  apply (IsLocalModule A).ι.map_injective
-  rw [Functor.map_smul, CategoryTheory.Functor.map_id]
-  change RightModules.localCrossing ((T).free.obj X) ((T).free.obj X) M.property =
-    ((Q).q x.val : k) • 𝟙 ((T).free.obj X ⊗ (T).free.obj X)
-  apply (cancel_epi (Functor.OplaxMonoidal.δ (T).free X X)).mp
-  rw [RightModules.freeCotensorator_crossing, self_fusionForm k C x.val,
-    Functor.map_smul, CategoryTheory.Functor.map_id, Linear.smul_comp, Category.id_comp,
-    Linear.comp_smul, Category.comp_id]
+  exact centralLine_braiding k A ⟨x.val,(ha.centralizingUnits_eq_perp (PointedFusionCategory.mem_pointedSubcategory k A)).ge x.property⟩
 
 /-- The group isomorphism given by free induction is an isometry. -/
 theorem localReductionEquiv_q :
@@ -144,20 +108,6 @@ theorem localReductionEquiv_q :
     letI := finiteUnits k L
     ∀ x, (fusionForm k L).q (ha.localReductionEquiv x) = ha.invertibleSupport_isIsotropic.reduction.q x := by
   let := finiteUnits k C
-  let := ha.localPointedFusion
-  let := ha.localPointedFusion.rigid
-  let := finiteUnits k L
-  let : Simple (𝟙_ L) := FusionCategory.simpleUnit k
-  intro x
-  refine QuotientGroup.induction_on x ?_
-  intro y
-  rw [ha.localReductionEquiv_mk, PreMetricForm.IsIsotropic.reduction_mk]
-  let Y := ha.localLine y
-  have inv : IsTensorInvertible Y :=
-    (isTensorInvertible_iff_isUnit _).mpr (ha.localInduction y).isUnit
-  let : Simple (Y ⊗ Y) := (inv.tensor inv).simple
-  let e : Y ≅ rep (ha.localInduction y) := (fromSkeletonToSkeletonIso Y).symm
-  exact Units.ext (smul_left_injective k (id_nonzero (Y ⊗ Y))
-    ((self_spec_of_iso (split_of_isAlgClosed L k) e).symm.trans (ha.localLine_braiding y)))
+  exact ha.localUnitsReduction_q (PointedFusionCategory.mem_pointedSubcategory k A) ha.rightUnits_surjective
 
 end CatLib.IsConnectedEtaleAlgebraObject

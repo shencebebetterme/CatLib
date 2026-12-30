@@ -42,12 +42,11 @@ omit [UnitaryMonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear ℂ C] 
 theorem mass_pos (n : η[A] ≠ 0) : 0 < mass s A := scalar_square s n
 
 omit [UnitaryMonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear ℂ C] in
-theorem vector_action (h : Commuting A) (n : η[A] ≠ 0) (x : A ⟶ A) :
+theorem vector_action (h : Module.finrank ℂ (𝟙_ C ⟶ A) = 1) (n : η[A] ≠ 0) (x : A ⟶ A) :
     η[A] ≫ x = (dirac s A x / mass s A) • η[A] := by
-  have e := vector_scalar s h n (η[A] ≫ x)
-  rw [assoc] at e
-  exact (eq_inv_smul_iff₀ (scalar_square s n).ne').mpr e |>.trans
-    (by rw [← mul_smul,div_eq_inv_mul]; rfl)
+  obtain ⟨c,e⟩ := (finrank_eq_one_iff_of_nonzero' _ n).mp h (η[A] ≫ x)
+  change η[A] ≫ x = (scalar s (η[A] ≫ x ≫ dagger η[A]) / scalar s (η[A] ≫ dagger η[A])) • η[A]
+  rw [← assoc,← e,Linear.smul_comp,map_smul,smul_eq_mul,mul_div_cancel_right₀ _ (scalar_square s n).ne']
 
 omit [UnitaryMonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear ℂ C] in
 theorem dirac_convolutionUnit (A : C) [MonObj A] :

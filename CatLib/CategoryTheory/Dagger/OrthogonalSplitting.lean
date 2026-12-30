@@ -7,7 +7,7 @@ module
 
 public import CatLib.CategoryTheory.Dagger.Norm
 public import CatLib.CategoryTheory.OrthogonalIdempotent
-public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import CatLib.CategoryTheory.Linear.FiniteEnd
 
 /-! # Orthogonal splittings in Hom-finite C*-categories
 
@@ -34,11 +34,10 @@ theorem exists_isometric_mono {X Y : C} [FiniteDimensional ℂ (X ⟶ X)] (i : X
       (z ≫ i) ≫ dagger (z ≫ i) = z ≫ (i ≫ dagger i) ≫ dagger z := by simp [Category.assoc]
       _ = (z ≫ g) ≫ dagger g ≫ dagger z := by rw [hg]; simp only [Category.assoc]
       _ = 0 := by rw [hz, zero_comp])
-  let L := Linear.rightComp ℂ X g
-  have inj : Function.Injective L := fun _ _ eq => (cancel_mono g).mp eq
-  obtain ⟨r, hr⟩ := LinearMap.injective_iff_surjective.mp inj (𝟙 X)
-  change r ≫ g = 𝟙 X at hr
-  let e : X ≅ X := ⟨r, g, hr, (cancel_mono g).mp (by simp [Category.assoc, hr])⟩
+  let := isIso_of_mono_end ℂ g
+  let r := inv g
+  have hr : r ≫ g = 𝟙 X := IsIso.inv_hom_id g
+  let e := (asIso g).symm
   refine ⟨e, ?_⟩
   change (r ≫ i) ≫ dagger (r ≫ i) = _
   calc
@@ -46,14 +45,17 @@ theorem exists_isometric_mono {X Y : C} [FiniteDimensional ℂ (X ⟶ X)] (i : X
     _ = (r ≫ g) ≫ dagger (r ≫ g) := by rw [hg]; simp [Category.assoc]
     _ = _ := by simp [hr]
 
+theorem mono_dagger_of_epi {X Y : C} (f : X ⟶ Y) [Epi f] : Mono (dagger f) :=
+  ⟨fun a b eq => by
+    have w := congrArg dagger eq
+    simp only [DaggerCategory.dagger_comp, DaggerCategory.dagger_dagger, cancel_epi] at w
+    simpa using congrArg dagger w⟩
+
 /-- An epimorphism onto a Hom-finite object admits a coisometric quotient
 map with the same kernel, obtained by a target automorphism. -/
 theorem exists_coisometric_epi {X Y : C} [FiniteDimensional ℂ (Y ⟶ Y)] (f : X ⟶ Y) [Epi f] :
     ∃ e : Y ≅ Y, dagger (f ≫ e.hom) ≫ (f ≫ e.hom) = 𝟙 Y := by
-  have : Mono (dagger f) := ⟨fun a b eq => by
-    have w := congrArg dagger eq
-    simp only [DaggerCategory.dagger_comp, DaggerCategory.dagger_dagger, cancel_epi] at w
-    simpa using congrArg dagger w⟩
+  let := mono_dagger_of_epi f
   obtain ⟨i, h⟩ := exists_isometric_mono (dagger f)
   let e : Y ≅ Y := ⟨dagger i.hom, dagger i.inv,
     by rw [← DaggerCategory.dagger_comp, i.inv_hom_id, DaggerCategory.dagger_id],

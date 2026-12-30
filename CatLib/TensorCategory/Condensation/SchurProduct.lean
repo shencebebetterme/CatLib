@@ -6,7 +6,8 @@ Created: 2026-12-24 19:53:16 +08:00
 module
 
 public import CatLib.TensorCategory.Condensation.QSystem
-public import CatLib.CategoryTheory.Dagger.Polar.Root
+public import CatLib.CategoryTheory.Dagger.Polar.Compression
+public import CatLib.CategoryTheory.Linear.FiniteEnd
 
 /-! # Schur products for dagger algebra objects
 
@@ -44,6 +45,17 @@ theorem convolution_square (a b : A ⟶ A) :
   rw [convolution,DaggerCategory.dagger_comp,tensor_dagger,DaggerCategory.dagger_dagger,
     assoc,← assoc (a ⊗ₘ b),tensorHom_comp_tensorHom]
 
+/-- Conjugation by an algebra map is multiplicative for convolution.
+No compatibility between the dagger and multiplication is assumed. -/
+theorem convolution_push {B : C} [MonObj B] (f : A ⟶ B) [IsMonHom f]
+    (x y : A ⟶ A) :
+    convolution (dagger f ≫ x ≫ f) (dagger f ≫ y ≫ f) =
+      dagger f ≫ convolution x y ≫ f := by
+  rw [convolution,convolution,← tensorHom_comp_tensorHom,← tensorHom_comp_tensorHom,
+    assoc,assoc,← IsMonHom.mul_hom,← tensor_dagger,← assoc,← DaggerCategory.dagger_comp,
+    ← IsMonHom.mul_hom,DaggerCategory.dagger_comp]
+  simp only [assoc]
+
 theorem positive {x y : A ⟶ A} (hx : Positive x) (hy : Positive y) :
     Positive (convolution x y) := by
   simpa only [convolution,DaggerCategory.dagger_dagger] using (hx.tensor hy).sandwich (dagger μ[A])
@@ -56,28 +68,15 @@ theorem dagger_mul_mono (A : C) [MonObj A] : Mono (dagger μ[A]) := by
 
 theorem convolution_mono {x y : A ⟶ A} (hx : Positive x) (hy : Positive y)
     [IsIso x] [IsIso y] : Mono (convolution x y) := by
-  obtain ⟨a,ha⟩ := hx.tensor hy
   let := dagger_mul_mono A
-  apply Preadditive.mono_of_cancel_zero
-  intro X f hf
-  have z : (f ≫ dagger μ[A] ≫ a) ≫ dagger (f ≫ dagger μ[A] ≫ a) = 0 := by
-    have h := congrArg (· ≫ dagger f) hf
-    simp only [convolution,ha,assoc,Limits.zero_comp] at h
-    simpa only [assoc,DaggerCategory.dagger_comp,DaggerCategory.dagger_dagger] using h
-  have e := (comp_dagger_eq_zero_iff _).mp z
-  apply (cancel_mono (dagger μ[A] ≫ (x ⊗ₘ y))).mp
-  rw [Limits.zero_comp,ha,← assoc (dagger μ[A]),← assoc,e,Limits.zero_comp]
+  simpa only [convolution,DaggerCategory.dagger_dagger] using
+    (hx.tensor hy).mono_sandwich (dagger μ[A])
 
 theorem convolution_iso [FiniteDimensional ℂ (A ⟶ A)]
     {x y : A ⟶ A} (hx : Positive x) (hy : Positive y) [IsIso x] [IsIso y] :
     IsIso (convolution x y) := by
   let := convolution_mono hx hy
-  let a := convolution x y
-  let T := Linear.rightComp ℂ A a
-  have inj : Function.Injective T := fun _ _ h => (cancel_mono a).mp h
-  obtain ⟨b,h⟩ := (LinearMap.injective_iff_surjective.mp inj) (𝟙 A)
-  change b ≫ a = 𝟙 A at h
-  exact ⟨b,(cancel_mono a).mp (by rw [assoc,h,comp_id,id_comp]),h⟩
+  exact isIso_of_mono_end ℂ _
 
 end QuantumSchur
 end CatLib

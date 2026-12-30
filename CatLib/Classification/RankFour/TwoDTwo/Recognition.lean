@@ -9,6 +9,7 @@ public import CatLib.Classification.RankFour.TwoDTwo.Products
 public import CatLib.Classification.RankFour.TwoDTwo.Numbering
 public import CatLib.FusionCategory.FusionChannels.FamilyRecognition
 public import CatLib.FusionCategory.Grothendieck.MarkedClasses
+public import CatLib.FusionCategory.Grothendieck.MarkedTable
 
 /-! # Recognition of the 2D2 tensor product from a common transition system -/
 
@@ -70,9 +71,7 @@ theorem based_equivalence (x : X.diagram.Realizes M) (y : Y.diagram.Realizes M) 
   exact ⟨E.functor.mapIso ((inputs P).iso j).symm ≪≫ (w j).symm ≪≫ (inputs Q).iso j⟩
 
 theorem equivalence (x : X.diagram.Realizes M) (y : Y.diagram.Realizes M) :
-    IsTensorEquivalent ℂ P.C Q.C := by
-  obtain ⟨E,l,⟨r⟩,_⟩ := based_equivalence (P := P) (Q := Q) x y
-  exact (isTensorEquivalent_iff ℂ P.C Q.C).mpr
-    ⟨E,r,Functor.additive_of_preserves_binary_products E.functor,l⟩
+    IsTensorEquivalent ℂ P.C Q.C :=
+  (based_equivalence (P := P) (Q := Q) x y).tensor
 
 end CatLib.RankFour.TwoDTwo

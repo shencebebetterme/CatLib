@@ -6,7 +6,7 @@ Created: 2026-12-30 09:15:48 +08:00
 module
 
 public import CatLib.FusionCategory.ClosedSimpleClasses
-public import CatLib.FusionCategory.CondensableTransport
+public import CatLib.FusionCategory.EtaleImage
 public import CatLib.TensorCategory.Module.SeparableSubcategory
 
 /-! # Connected étale algebras supported on a full fusion subcategory
@@ -48,14 +48,8 @@ variable (h : ∀ (A : C) [MonObj A], IsConnectedEtaleAlgebraObject k A → S.pr
 every class whose carrier lies in the subcategory. -/
 def condensableOrderIso :
     CondensableAlgebraClass k S.Category ≃o CondensableAlgebraClass k C :=
-  OrderIso.ofSurjective (mapEmbedding S.property.ι S.property.fullyFaithfulι) (by
-    intro x
-    induction x using Quotient.inductionOn with
-    | h A =>
-      have p := h A.obj.X A.property
-      let := restrictMonObj S.property p
-      exact ⟨of (S.restrictEtale A.property p),
-        (of_eq_of_iff _ A.property).mpr ⟨restrictMonObjIso S.property p⟩⟩)
+  orderIsoOfEssImage S.property.ι S.property.fullyFaithfulι
+    (fun A _ a => ⟨⟨A, h A a⟩, ⟨Iso.refl A⟩⟩)
 
 @[simp] theorem condensableOrderIso_of {A : S.Category} [MonObj A]
     (a : IsConnectedEtaleAlgebraObject k A) :

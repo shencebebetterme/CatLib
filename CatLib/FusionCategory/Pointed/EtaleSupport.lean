@@ -9,14 +9,15 @@ public import CatLib.FusionCategory.InvertibleSummand
 public import CatLib.FusionCategory.CondensableOrder
 public import CatLib.FusionCategory.Pointed.Braided.IntrinsicForm
 public import CatLib.FusionCategory.Pointed.Rank
+public import CatLib.FusionCategory.Pointed.InvertibleLabels
 public import CatLib.GroupTheory.PreMetricReduction
 
 /-! # Invertible support of a connected étale algebra
 
 In any braided fusion category the invertible summands form the kernel
 of free induction. They have multiplicity one and trivial self-braiding.
-In a pointed category this gives an isotropic subgroup, whose order is the
-Frobenius–Perron dimension of the algebra.
+Its order is at most the dimension of the algebra, with equality exactly
+when the algebra belongs to the pointed subcategory.
 -/
 
 @[expose] public section
@@ -100,9 +101,9 @@ theorem invertibleSupport_mono (hb : IsConnectedEtaleAlgebraObject k B)
 
 end Fusion
 
-section Pointed
+section FusionForm
 variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
-    [PointedFusionCategory k C] [BraidedCategory C] {A : C} [MonObj A]
+    [FusionCategory k C] [BraidedCategory C] {A : C} [MonObj A]
     (ha : IsConnectedEtaleAlgebraObject k A)
 
 theorem invertibleSupport_isIsotropic :
@@ -118,26 +119,72 @@ theorem invertibleSupport_isIsotropic :
   dsimp only
   rw [← self_fusionForm k C x, ha.self_of_invertible_summand (invertible x) hj, Units.val_one, one_smul]
 
-theorem fpDim_invertibleSupport :
-    fusionFPDim k A = Nat.card ha.invertibleSupport := by
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
+open ClosedSimpleClasses
+
+/-- The dimension of the noninvertible part is exactly the excess over
+the order of the invertible support. -/
+theorem fpDim_eq_card_add [Fintype (SimpleClass C)] :
+    fusionFPDim k A = Nat.card ha.invertibleSupport +
+      ∑ i : {i : SimpleClass C // ¬ IsTensorInvertible i.rep},
+        (Module.finrank k (i.val.rep ⟶ A) : ℝ) * fusionFPDim k i.val.rep := by
   let := finiteUnits k C
-  let : Finite (SimpleClass C) := FiniteAbelianCategory.finite_simples (k := k)
-  let := Fintype.ofFinite (SimpleClass C)
   let := Fintype.ofFinite (Skeleton C)ˣ
-  let p := (inferInstance : PointedTensorCategory k C).pointed
-  let e := simpleClassEquivTensorUnits p
-  rw [fusionFPDim_sum_simples]
+  let e := invertibleLabelsEquiv k (C := C)
+  rw [fusionFPDim_sum_simples, ← Fintype.sum_subtype_add_sum_subtype
+    (fun i : SimpleClass C => IsTensorInvertible i.rep)]
+  congr 1
   calc
     _ = ∑ x : (Skeleton C)ˣ, if x ∈ ha.invertibleSupport then (1 : ℝ) else 0 := by
       refine Fintype.sum_equiv e _ _ (fun i => ?_)
-      let a : rep (e i) ≅ i.rep := fromSkeletonToSkeletonIso _
-      rw [fusionFPDim_rep_of_invertible k i (p _ inferInstance), _root_.mul_one,
+      let a : rep (e i) ≅ i.val.rep := fromSkeletonToSkeletonIso _
+      rw [fusionFPDim_rep_of_invertible k i.val i.property, _root_.mul_one,
         ← (Linear.homCongr k a (Iso.refl A)).finrank_eq, ha.finrank_invertibleSupport]
       simp
     _ = _ := by
       rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, _root_.mul_one, Nat.card_eq_fintype_card]
       simp [Fintype.card_subtype]
+
+theorem card_invertibleSupport_le :
+    (Nat.card ha.invertibleSupport : ℝ) ≤ fusionFPDim k A := by
+  let := SimpleClass.fintype k C
+  rw [ha.fpDim_eq_card_add]
+  exact le_add_of_nonneg_right (Finset.sum_nonneg fun i _ =>
+    mul_nonneg (Nat.cast_nonneg _) (fusionFPDim_rep_pos k i.val).le)
+
+/-- Equality in the support bound characterizes the étale algebras
+which belong to the pointed subcategory. -/
+theorem card_invertibleSupport_eq_iff :
+    (Nat.card ha.invertibleSupport : ℝ) = fusionFPDim k A ↔ pointedSubcategory A := by
+  let := SimpleClass.fintype k C
+  rw [ha.fpDim_eq_card_add, eq_comm, add_eq_left, Finset.sum_eq_zero_iff_of_nonneg
+    (fun i _ => mul_nonneg (Nat.cast_nonneg _) (fusionFPDim_rep_pos k i.val).le),
+    ← ClosedSimpleClasses.invertibles_property k C]
+  constructor
+  · intro h i hi
+    by_contra inv
+    have d : 0 < Module.finrank k (i.rep ⟶ A) := Module.finrank_pos_iff_exists_ne_zero.mpr hi
+    exact (mul_pos (Nat.cast_pos.mpr d) (fusionFPDim_rep_pos k i)).ne'
+      (h ⟨i,inv⟩ (Finset.mem_univ _))
+  · intro h i _
+    have z : Module.finrank k (i.val.rep ⟶ A) = 0 :=
+      Nat.eq_zero_of_not_pos fun n => i.property (h i.val
+        (Module.finrank_pos_iff_exists_ne_zero.mp n))
+    rw [z, Nat.cast_zero, zero_mul]
+
+theorem fpDim_of_pointed (h : pointedSubcategory A) :
+    fusionFPDim k A = Nat.card ha.invertibleSupport :=
+  (ha.card_invertibleSupport_eq_iff.mpr h).symm
+
+end FusionForm
+
+section Pointed
+variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+    [PointedFusionCategory k C] [BraidedCategory C] {A : C} [MonObj A]
+    (ha : IsConnectedEtaleAlgebraObject k A)
+
+theorem fpDim_invertibleSupport :
+    fusionFPDim k A = Nat.card ha.invertibleSupport :=
+  ha.fpDim_of_pointed (PointedFusionCategory.mem_pointedSubcategory k A)
 
 end Pointed
 

@@ -76,7 +76,7 @@ theorem exists_jones (n : η[A] ≠ 0) :
   obtain ⟨i,hi⟩ := Function.ne_iff.mp nv
   have e (f : I → ℂ) : f * v = (dirac s A (E.eval f) / mass s A) • v := by
     apply E.eval.injective
-    rw [E.mul,map_smul,b,convolutionUnit,assoc,vector_action s E.commuting n,Linear.comp_smul]
+    rw [E.mul,map_smul,b,convolutionUnit,assoc,vector_action s (connected_of_commuting s E.commuting n) n,Linear.comp_smul]
   have p (f : I → ℂ) : f i = dirac s A (E.eval f) / mass s A :=
     mul_right_cancel₀ hi (congrFun (e f) i)
   have r := p v
@@ -105,6 +105,6 @@ theorem exists_coordinates_of_positive [FiniteDimensional ℂ (A ⟶ A)] (s : Sc
 theorem exists_coordinates [FiniteDimensional ℂ (A ⟶ A)] (s : ScalarUnit C)
     (frob : IsBimoduleComultiplication (dagger μ[A])) (h : Commuting A) (n : η[A] ≠ 0) :
     ∃ r : ℕ, Nonempty (Coordinates (Fin r) A) :=
-  exists_coordinates_of_positive s h (fun _ hx => haar_positive s frob h n hx)
+  exists_coordinates_of_positive s h (fun _ hx => haar_positive s frob (connected_of_commuting s h n) n hx)
 
 end CatLib.QuantumSchur

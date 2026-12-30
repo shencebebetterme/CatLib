@@ -8,8 +8,9 @@ module
 public import CatLib.TensorCategory.Condensation.SchurPerron
 public import CatLib.TensorCategory.Condensation.CoisometricAction
 public import CatLib.CategoryTheory.Dagger.Polar.Iso
+public import CatLib.TensorCategory.Module.SeparableAlgebra
 
-/-! # Normalizing a multiplicity-free separable algebra
+/-! # Normalizing connected separable algebras
 
 An invertible positive convolution idempotent changes the metric on the
 algebra object. After transporting multiplication along its inverse square
@@ -41,6 +42,44 @@ theorem normalized_of_idempotent {A : C} [MonObj A] (e : A ≅ A)
   simp only [assoc,Iso.hom_inv_id,comp_id] at q
   rw [q,← dagger_comp,e.hom_inv_id,dagger_id]
 
+/-- A simple regular module suffices for Q-system normalization. -/
+theorem exists_normalized_of_simple (A : C) [MonObj A] [Simple (RightModules.regular A)] :
+    ∃ e : A ≅ A, letI := MonObj.ofIso e
+                 IsNormalizedQSystem A := by
+  obtain ⟨x,hx,ix,prod⟩ := exists_idempotent A
+  let := root_iso hx
+  refine ⟨(asIso (root hx)).symm, normalized_of_idempotent _ ?_⟩
+  simp only [asIso_hom,(root_positive hx).adjoint,root_square]
+  exact prod
+
+/-- A connected separable algebra in a unitary fusion category is
+isomorphic to a normalized Q-system. The underlying object may have
+arbitrary multiplicities and no braiding is required. -/
+theorem exists_normalized_of_connected (A : C) [MonObj A] (sep : IsSeparableAlgebraObject A)
+    (h : Module.finrank ℂ (𝟙_ C ⟶ A) = 1) :
+    ∃ e : A ≅ A, letI := MonObj.ofIso e
+                 IsNormalizedQSystem A := by
+  let : Simple (RightModules.regular A) :=
+    RightModules.simple_regular_of_finrank_one ℂ A (RightModules.semisimple_of_fusion ℂ sep _) h
+  exact exists_normalized_of_simple A
+
+theorem separable_of_normalization {A B : C} [MonObj A] (e : A ≅ B)
+    (q : letI := MonObj.ofIso e; IsNormalizedQSystem B) : IsSeparableAlgebraObject A := by
+  let := MonObj.ofIso e
+  let : IsMonHom e.hom := isMonHom_ofIso e
+  let : IsMonHom e.symm.hom := inferInstanceAs (IsMonHom e.inv)
+  exact IsSeparableAlgebraObject.of_iso e.symm (IsNormalizedQSystem.separable q)
+
+/-- For a connected algebra, existence of a Q-system presentation is
+equivalent to separability. The comparison preserves the original
+object and transports its entire algebra structure. -/
+theorem normalizable_iff {A : C} [MonObj A] (d : Module.finrank ℂ (𝟙_ C ⟶ A) = 1) :
+    (∃ e : A ≅ A, letI := MonObj.ofIso e; IsNormalizedQSystem A) ↔
+        IsSeparableAlgebraObject A := by
+  refine ⟨?_,fun s => exists_normalized_of_connected A s d⟩
+  rintro ⟨e,q⟩
+  exact separable_of_normalization e q
+
 /-- A nonzero multiplicity-free separable algebra in a unitary fusion
 category is isomorphic to a normalized Q-system. -/
 theorem exists_normalized (A : C) [MonObj A] (sep : IsSeparableAlgebraObject A)
@@ -49,16 +88,6 @@ theorem exists_normalized (A : C) [MonObj A] (sep : IsSeparableAlgebraObject A)
                  IsNormalizedQSystem A := by
   let : Simple (𝟙_ C) := FusionCategory.simpleUnit ℂ
   have s : ScalarUnit C := TensorCategory.bijective_algebraMap_end_of_simple ℂ (𝟙_ C)
-  let : Simple (RightModules.regular A) :=
-    RightModules.simple_regular_of_finrank_one ℂ A (RightModules.semisimple_of_fusion ℂ sep _)
-      (connected_of_commuting s h n)
-  obtain ⟨r,⟨E⟩⟩ := exists_coordinates_of_positive s h (haar_positive_of_simple s n)
-  obtain ⟨i,_⟩ := E.exists_jones s n
-  let : Nonempty (Fin r) := ⟨i⟩
-  obtain ⟨x,hx,ix,prod⟩ := E.exists_idempotent
-  let := root_iso hx
-  refine ⟨(asIso (root hx)).symm, normalized_of_idempotent _ ?_⟩
-  simp only [asIso_hom,(root_positive hx).adjoint,root_square]
-  exact prod
+  exact exists_normalized_of_connected A sep (connected_of_commuting s h n)
 
 end CatLib.QuantumSchur

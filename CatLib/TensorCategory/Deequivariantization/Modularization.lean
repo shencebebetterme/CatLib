@@ -7,6 +7,7 @@ module
 
 public import CatLib.TensorCategory.Deequivariantization.FreeMonodromy
 public import CatLib.FusionCategory.Dimension.Dominant
+public import CatLib.TensorCategory.Module.FreeDominant
 
 /-! # Modularization by the full Tannakian center -/
 
@@ -56,10 +57,7 @@ local notation "A" => (algebra F).X
 local notation "J" => (rightModuleMonad (A)).free
 
 omit [IsAlgClosed k] in
-theorem dominant_free : IsDominant (J) := by
-  intro M
-  obtain ⟨r⟩ := RightModules.nonempty_freeRetract (functionAlgebra_connectedEtale F).1.2 M
-  exact ⟨M.A,M,r.i,𝟙 _,inferInstance,inferInstance⟩
+theorem dominant_free : IsDominant (J) := RightModules.free_dominant (functionAlgebra_connectedEtale F).1.2
 
 include fullCenter in
 /-- A transparent module has transparent carrier. Its free cover is

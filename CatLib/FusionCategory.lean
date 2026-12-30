@@ -153,5 +153,8 @@ public import CatLib.FusionCategory.FusionMultiplicity.LineScalar
 public import CatLib.FusionCategory.FusionMultiplicity.RelabelVertices
 public import CatLib.FusionCategory.EtaleDecomposition
 public import CatLib.FusionCategory.EtaleSubcategory
+public import CatLib.FusionCategory.AnisotropicQuotient
+public import CatLib.FusionCategory.DominantCondensation
+public import CatLib.FusionCategory.Pointed.EtaleCore
 
 /-! # Fusion categories, indicators and intrinsic dimensions -/

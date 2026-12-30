@@ -28,6 +28,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 600000
 universe u
 
+section Pointed
 variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
     [PointedFusionCategory k C] [BraidedCategory C]
 
@@ -125,7 +126,13 @@ theorem PointedBraiding.exists_etale_iff (k : Type u) [Field k] [IsAlgClosed k] 
   · rintro ⟨A,m,ha,rfl⟩
     exact ha.invertibleSupport_isIsotropic
 
+end Pointed
+
 namespace CondensableAlgebraClass
+
+section Support
+variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+    [FusionCategory k C] [BraidedCategory C]
 
 /-- The support of an algebra class, with its proof of isotropy. -/
 def support :
@@ -139,12 +146,30 @@ def support :
   rintro A B ⟨e⟩
   have ha : IsConnectedEtaleAlgebraObject k A.obj.X := A.property
   have hb : IsConnectedEtaleAlgebraObject k B.obj.X := B.property
-  exact Subtype.ext ((ha.iso_iff_invertibleSupport_eq hb).mp
-    ⟨(condensableAlgebras k C).ι.mapIso e⟩)
+  have eq : of ha = of hb := (of_eq_of_iff ha hb).mpr
+    ⟨(condensableAlgebras k C).ι.mapIso e⟩
+  exact Subtype.ext (le_antisymm
+    (ha.invertibleSupport_mono hb eq.le) (hb.invertibleSupport_mono ha eq.ge))
 
 @[simp] theorem support_of {A : C} [MonObj A] (ha : IsConnectedEtaleAlgebraObject k A) :
     letI := finiteUnits k C
     (support (of ha)).val = ha.invertibleSupport := rfl
+
+theorem support_mono :
+    letI := finiteUnits k C
+    Monotone (support (k := k) (C := C)) := by
+  let := finiteUnits k C
+  intro x y
+  refine Quotient.inductionOn₂ x y ?_
+  intro A B
+  have ha : IsConnectedEtaleAlgebraObject k A.obj.X := A.property
+  have hb : IsConnectedEtaleAlgebraObject k B.obj.X := B.property
+  exact ha.invertibleSupport_mono hb
+
+end Support
+
+variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+    [PointedFusionCategory k C] [BraidedCategory C]
 
 theorem le_iff_support_le (x y : CondensableAlgebraClass k C) :
     letI := finiteUnits k C

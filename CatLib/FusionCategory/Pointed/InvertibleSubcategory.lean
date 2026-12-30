@@ -63,3 +63,16 @@ theorem invertibles_pointed : IsPointedTensorCategory (C := (invertibles k C).Ca
   exact (tensorInvertible_of_fusionFPDim_sq k a (by rw [dim,one_pow])).of_iso (SimpleClass.repOfIso X)
 
 end CatLib.ClosedSimpleClasses
+
+namespace CatLib.PointedFusionCategory
+open CategoryTheory
+
+/-- In a pointed fusion category the pointed part is the entire category. -/
+theorem mem_pointedSubcategory (k : Type*) [Field k] [IsAlgClosed k]
+    {C : Type*} [Category* C] [PointedFusionCategory k C] (A : C) :
+    pointedSubcategory A := by
+  let := SimpleClass.fintype k C
+  rw [← ClosedSimpleClasses.invertibles_property k C]
+  exact fun i _ => (inferInstance : PointedTensorCategory k C).pointed i.rep inferInstance
+
+end CatLib.PointedFusionCategory

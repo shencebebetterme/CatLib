@@ -6,6 +6,7 @@ Created: 2026-12-12 01:43:24 +08:00
 module
 
 public import CatLib.FusionCategory.Pointed.SelfBraiding
+public import CatLib.CategoryTheory.Monoidal.FiniteInvertibleClasses
 
 /-! # Self-braiding on the group of invertible classes (EGNO 8.4.2)
 
@@ -135,18 +136,18 @@ def preMetricForm [Finite (Skeleton C)ˣ] : PreMetricForm k (Skeleton C)ˣ where
       rw [polarization, self_mul, mul_div_cancel_left, monodromy_comm]
     rw [b, b, b, monodromy_mul]
 
-section Pointed
+section Fusion
 
-variable (k : Type*) [Field k] (C : Type*) [Category* C] [PointedFusionCategory k C]
+variable (k : Type*) [Field k] (C : Type*) [Category* C] [FusionCategory k C]
 
-/-- Finiteness of the grading group is inherited from the finiteness of simples. -/
+/-- Finiteness of the invertible classes is inherited from the finiteness of simples. -/
 theorem finiteUnits : Finite (Skeleton C)ˣ := by
   let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
   let : Finite (SimpleClass C) := FiniteAbelianCategory.finite_simples (k := k)
-  exact Finite.of_equiv _ (simpleClassEquivTensorUnits ((inferInstance : PointedTensorCategory k C).pointed))
+  exact finite_tensorUnits
 
-/-- The pre-metric group of an arbitrary pointed braided fusion category over
-an algebraically closed field. Characteristic zero is unnecessary. -/
+/-- The pre-metric group of the invertible classes of a braided fusion category
+over an algebraically closed field. Characteristic zero is unnecessary. -/
 def fusionForm [BraidedCategory C] [IsAlgClosed k] :
     letI := finiteUnits k C
     PreMetricForm k (Skeleton C)ˣ := by
@@ -154,5 +155,5 @@ def fusionForm [BraidedCategory C] [IsAlgClosed k] :
   let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
   exact preMetricForm (split_of_isAlgClosed C k)
 
-end Pointed
+end Fusion
 end CatLib.PointedBraiding

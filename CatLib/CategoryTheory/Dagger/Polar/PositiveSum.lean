@@ -6,6 +6,7 @@ Created: 2026-12-24 18:21:10 +08:00
 module
 
 public import CatLib.CategoryTheory.Dagger.Polar.DirectSum
+public import CatLib.CategoryTheory.Linear.FiniteEnd
 
 /-! # Sums of squares with a strictly positive summand -/
 
@@ -36,12 +37,7 @@ theorem Positive.id_add_mono (h : Positive p) : Mono (𝟙 X + p) := by
 theorem Positive.id_add_iso [FiniteDimensional ℂ (X ⟶ X)] (h : Positive p) :
     IsIso (𝟙 X + p) := by
   let := h.id_add_mono
-  let a := 𝟙 X + p
-  let F := Linear.rightComp ℂ X a
-  have inj : Function.Injective F := fun x y hxy => (cancel_mono a).mp hxy
-  obtain ⟨b, hb⟩ := (LinearMap.injective_iff_surjective.mp inj) (𝟙 X)
-  change b ≫ a = 𝟙 X at hb
-  exact ⟨b, (cancel_mono a).mp (by rw [assoc,hb,comp_id,id_comp]), hb⟩
+  exact isIso_of_mono_end ℂ _
 
 theorem Positive.sum_iso [FiniteDimensional ℂ (X ⟶ X)] {ι : Type*} [Fintype ι]
     (f : ι → (X ⟶ X)) (h : ∀ i, Positive (f i)) (i : ι) (hi : f i = 𝟙 X) :

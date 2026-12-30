@@ -35,17 +35,10 @@ theorem IsCompletelyAnisotropic.of_braided_equivalence (h : IsCompletelyAnisotro
   obtain ⟨E⟩ := (TensorCategory.isBraidedEquivalent_iff_nonempty k C D).mp e
   exact E.completelyAnisotropic_iff.mpr h
 
-theorem IsCompletelyAnisotropic.of_embedding [IsAlgClosed k] (h : IsCompletelyAnisotropic k D)
+theorem IsCompletelyAnisotropic.of_embedding (h : IsCompletelyAnisotropic k D)
     (F : C ⥤ D) [F.Braided] [F.Additive] [F.Linear k] (ff : F.FullyFaithful) :
     IsCompletelyAnisotropic k C := by
-  intro A m ha
-  by_contra ne
-  have d := two_le_fusionFPDim_of_nontrivial_algebra k A ha.not_isZero ne
-  obtain ⟨e⟩ := h _ (ha.map F ff)
-  have eq : fusionFPDim k (𝟙_ D) = fusionFPDim k (F.obj A) :=
-    fusionFPDim_iso k ((Mon.forget D).mapIso e)
-  rw [fusionFPDim_unit, fusionFPDim_map k F (fun V W => (Functor.Monoidal.μIso F V W).symm)
-    (Functor.Monoidal.εIso F).symm] at eq
-  linarith
+  rw [completelyAnisotropic_iff_subsingleton] at h ⊢
+  exact (CondensableAlgebraClass.mapEmbedding (k := k) F ff).injective.subsingleton
 
 end CatLib

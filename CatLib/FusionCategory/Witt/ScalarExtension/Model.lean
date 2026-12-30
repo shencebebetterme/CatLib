@@ -84,10 +84,9 @@ theorem lagrangian : HasLagrangian (model L X) ↔ HasLagrangian X := by
     refine ⟨Mon.mk A.right,⟨t,?_⟩,?_⟩
     · exact (ScalarExtension.finrank (K:=K) L (𝟙_ X.C) A.right).symm.trans c
     · exact (congrArg (· ^ 2) (dimension L X A.right)).symm.trans (d.trans g.symm)
-  rintro ⟨A,⟨⟨⟨comm,sep⟩,c⟩,d⟩⟩
+  rintro ⟨A,⟨⟨h,c⟩,d⟩⟩
   let := (J).monObjObj A.X
-  let := comm
-  have et : IsEtaleAlgebraObject ((J).obj A.X) := ⟨inferInstance,sep.map (J) _⟩
+  have et : IsEtaleAlgebraObject ((J).obj A.X) := h.map (J)
   refine ⟨Mon.mk ((J).obj A.X),⟨et,?_⟩,?_⟩
   · exact (ScalarExtension.finrank (K:=K) L (𝟙_ X.C) A.X).trans c
   · exact (congrArg (· ^ 2) (dimension L X A.X)).trans (d.trans g)

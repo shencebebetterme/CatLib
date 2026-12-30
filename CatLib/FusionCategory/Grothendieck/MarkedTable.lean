@@ -20,6 +20,21 @@ marked and unmarked equivalence relations then agree.
 
 @[expose] public section
 noncomputable section
+namespace CatLib
+open CategoryTheory TensorCategory
+
+/-- Forget the prescribed action of a tensor equivalence on simple labels. -/
+theorem Categorification.BasedEquivalent.tensor {I R : Type*} [Ring R] {B : BasedRingData I R}
+    {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
+    [FusionCategory k C] [FusionCategory k D]
+    {P : Categorification B k C} {Q : Categorification B k D}
+    (e : P.BasedEquivalent Q) : IsTensorEquivalent k C D := by
+  obtain ⟨E,l,⟨mon⟩,_⟩ := e
+  exact (isTensorEquivalent_iff k C D).mpr
+    ⟨E,mon,Functor.additive_of_preserves_binary_products E.functor,l⟩
+
+end CatLib
+
 namespace CatLib.FusionTable
 open CategoryTheory TensorCategory
 set_option backward.isDefEq.respectTransparency false
@@ -27,6 +42,25 @@ set_option maxHeartbeats 850000
 
 variable {n : ℕ} {t : FusionTable n} {u d} {k : Type*} [Field k]
     {C D : Type*} [Category* C] [FusionCategory k C] [Category* D] [FusionCategory k D]
+
+/-- Simultaneous permutations of all three indices preserving the
+multiplication coefficients. The group law is function composition. -/
+def automorphisms (t : FusionTable n) : Subgroup (Equiv.Perm (Fin n)) where
+  carrier := {p | ∀ i j a, t (p i) (p j) (p a) = t i j a}
+  one_mem' := fun _ _ _ => rfl
+  mul_mem' {p q} hp hq i j a := (hp (q i) (q j) (q a)).trans (hq i j a)
+  inv_mem' {p} hp i j a := by
+    simpa using (hp (p.symm i) (p.symm j) (p.symm a)).symm
+
+/-- Two numberings of one category by the same table differ by a
+permutation preserving its coefficients. -/
+theorem change_labels_mem {e f : Fin n ≃ SimpleClass C}
+    (he : categoryTable k e = t) (hf : categoryTable k f = t) :
+    e.trans f.symm ∈ t.automorphisms := by
+  intro i j a
+  conv_lhs => rw [← hf]
+  rw [← he]
+  simp [categoryTable]
 
 /-- Every simultaneous permutation preserving all structure constants
 fixes each label. -/
@@ -38,16 +72,21 @@ instance (t : FusionTable n) : Decidable t.HasTrivialAutomorphisms := by
   unfold HasTrivialAutomorphisms
   infer_instance
 
+theorem hasTrivialAutomorphisms_iff :
+    t.HasTrivialAutomorphisms ↔ Subsingleton t.automorphisms := by
+  constructor
+  · intro h
+    have one (p : t.automorphisms) : p = 1 :=
+      Subtype.ext (Equiv.ext (h p.val p.property))
+    exact ⟨fun p q => (one p).trans (one q).symm⟩
+  · intro h p hp i
+    exact congrArg (fun x : t.automorphisms => x.val i) (h.elim ⟨p,hp⟩ 1)
+
 theorem HasTrivialAutomorphisms.numbering_unique (h : t.HasTrivialAutomorphisms)
     {e f : Fin n ≃ SimpleClass C} (he : categoryTable k e = t) (hf : categoryTable k f = t) :
     e = f := by
-  let p := e.trans f.symm
-  have mul (i j a : Fin n) : t (p i) (p j) (p a) = t i j a := by
-    conv_lhs => rw [← hf]
-    rw [← he]
-    simp [categoryTable,p]
   ext i
-  exact f.symm_apply_eq.mp (h p mul i)
+  exact f.symm_apply_eq.mp (h _ (change_labels_mem he hf) i)
 
 namespace Laws
 variable (l : t.Laws u d) [IsAlgClosed k]
@@ -84,12 +123,9 @@ theorem map_simple (h : t.HasTrivialAutomorphisms) (i : Fin n) :
 
 theorem based_iff (h : t.HasTrivialAutomorphisms) :
     P.BasedEquivalent Q ↔ IsTensorEquivalent k C D := by
-  rw [isTensorEquivalent_iff]
-  constructor
-  · rintro ⟨F,lin,⟨mon⟩,_⟩
-    exact ⟨F,mon,Functor.additive_of_preserves_binary_products F.functor,lin⟩
-  · rintro ⟨F,mon,add,lin⟩
-    exact ⟨F,lin,⟨mon⟩,l.map_simple P Q F h⟩
+  refine ⟨fun e => e.tensor,fun e => ?_⟩
+  obtain ⟨F,mon,add,lin⟩ := (isTensorEquivalent_iff _ _ _).mp e
+  exact ⟨F,lin,⟨mon⟩,l.map_simple P Q F h⟩
 
 end Laws
 end CatLib.FusionTable

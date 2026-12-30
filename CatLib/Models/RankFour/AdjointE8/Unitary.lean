@@ -42,8 +42,7 @@ theorem unitary_modules :
   let := CatLib.inverseBraided (forgetBases 28)
   let := Equivalence.inverseLinear (R := ℂ) (forgetBases 28)
   let : (forgetBases 28).inverse.Additive := Functor.additive_of_preserves_binary_products _
-  exact QuantumSchur.unitary_modules_of_equivalence (forgetBases 28).inverse
-    (UnitaryBraidedFusionCategory.braiding_unitary) algebra.X etale commutative_endomorphisms
+  exact QuantumSchur.unitary_modules_of_equivalence (forgetBases 28).inverse algebra.X etale
 
 local instance : Fintype (SimpleClass Modules) := Fintype.ofEquiv _ numbering
 

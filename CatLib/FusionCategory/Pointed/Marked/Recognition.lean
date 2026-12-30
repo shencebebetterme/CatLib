@@ -6,6 +6,7 @@ Created: 2026-12-22 07:16:36 +08:00
 module
 
 public import CatLib.FusionCategory.Pointed.Marked.Metric
+public import CatLib.FusionCategory.Pointed.InvertibleForm
 public import CatLib.FusionCategory.Pointed.TrivialFormFiber
 
 /-! # Recognizing a metric quotient by its dimension and its self-crossing scalars -/
@@ -19,49 +20,8 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 700000
 universe u
 variable {k : Type u} [Field k] [IsAlgClosed k]
-  {C D : Type (u+1)} [Category.{u} C] [Category.{u} D]
-  [BraidedFusionCategory k C] [BraidedFusionCategory k D]
-
-def raw (k : Type u) [Field k] [IsAlgClosed k] (C : Type (u+1)) [Category.{u} C]
-    [BraidedFusionCategory k C] (x : (Skeleton C)ˣ) : kˣ := by
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
-  exact PointedBraiding.self (split_of_isAlgClosed C k) x
-
-theorem raw_map (F : C ⥤ D) [F.Additive] [F.Linear k] [F.Braided] (x : (Skeleton C)ˣ) :
-    raw k D (Units.map (Skeleton.monoidHom F) x) = raw k C x := by
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
-  let : Simple (𝟙_ D) := FusionCategory.simpleUnit k
-  let y := Units.map (Skeleton.monoidHom F) x
-  let e : F.obj (rep x) ≅ rep y := (fromSkeletonToSkeletonIso _).symm
-  have b := self_spec_of_iso (split_of_isAlgClosed D k) e
-  have t := ((invertible x).map F)
-  let := (t.tensor t).simple
-  have ne : 𝟙 (F.obj (rep x) ⊗ F.obj (rep x)) ≠ 0 :=
-    fun z => Simple.not_isZero _ ((Limits.IsZero.iff_id_eq_zero _).mpr z)
-  apply Units.ext
-  apply smul_left_injective k ne
-  refine b.symm.trans ?_
-  apply (cancel_mono (Functor.LaxMonoidal.μ F (rep x) (rep x))).mp
-  rw [← Functor.LaxBraided.braided,self_spec (split_of_isAlgClosed C k),F.map_smul,F.map_id,
-    Linear.comp_smul,Category.comp_id,Linear.smul_comp,Category.id_comp]
-  rfl
-
-variable (k C) in
-theorem raw_bound :
-    Finite (Skeleton C)ˣ ∧
-      (Nat.card (Skeleton C)ˣ : ℝ) ≤ fusionGlobalFPDim (C := C) k := by
-  let := SimpleClass.fintype k C
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
-  let (u : (Skeleton C)ˣ) : Simple (rep u) := (invertible u).simple
-  let f (u : (Skeleton C)ˣ) : SimpleClass C := .of (rep u)
-  have inj : Function.Injective f := by
-    intro x y h
-    apply Units.ext
-    simpa only [rep,toSkeleton_fromSkeleton_obj] using
-      toSkeleton_eq_toSkeleton_iff.mpr (SimpleClass.of_eq_iff.mp h)
-  have le := Nat.card_le_card_of_injective f inj
-  rw [Nat.card_eq_fintype_card (α := SimpleClass C)] at le
-  exact ⟨Finite.of_injective f inj,le_trans (by exact_mod_cast le) (rank_le_globalFPDim k)⟩
+  {C : Type (u+1)} [Category.{u} C]
+  [BraidedFusionCategory k C]
 
 variable {G H : Type u} [CommGroup G] [CommGroup H] [Finite G]
 

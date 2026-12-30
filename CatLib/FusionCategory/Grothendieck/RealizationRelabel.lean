@@ -27,14 +27,21 @@ variable {n m : ℕ} {t : FusionTable n} {s : FusionTable m} {a b c d}
 section
 variable {k : Type w} [Field k] [IsAlgClosed k] {h : t.Laws a b}
 
-/-- Reindex the simple objects while keeping the entire underlying category. -/
-def Realization.relabel (P : Realization.{u,v,w} k h) (g : s.Laws c d)
-    (e : Relabels t s) : Realization.{u,v,w} k g :=
-  .ofTable k g P.C (e.symm.choose.trans P.labels) (by
+/-- Pull an actual numbering back along a specified table isomorphism,
+keeping the entire underlying category. -/
+def Realization.relabelBy (P : Realization.{u,v,w} k h) (g : s.Laws c d)
+    (e : Fin m ≃ Fin n) (he : ∀ i j l, s i j l = t (e i) (e j) (e l)) :
+    Realization.{u,v,w} k g :=
+  .ofTable k g P.C (e.trans P.labels) (by
     funext i j l
     change categoryTable k P.labels _ _ _ = _
     rw [P.table_eq]
-    exact (e.symm.choose_spec i j l).symm)
+    exact (he i j l).symm)
+
+/-- Reindex the simple objects along a chosen witness of relabelability. -/
+def Realization.relabel (P : Realization.{u,v,w} k h) (g : s.Laws c d)
+    (e : Relabels t s) : Realization.{u,v,w} k g :=
+  P.relabelBy g e.symm.choose e.symm.choose_spec
 
 def BraidedRealization.relabel (P : BraidedRealization.{u,v,w} k h) (g : s.Laws c d)
     (e : Relabels t s) : BraidedRealization.{u,v,w} k g :=

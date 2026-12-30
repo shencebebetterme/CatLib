@@ -42,13 +42,13 @@ theorem isometry : η[A] ≫ dagger η[A] = 𝟙 (𝟙_ C) := by
 theorem nonzero : η[A] ≠ 0 := fun z => id_unit s (by rw [← M.isometry,z,zero_comp])
 
 theorem special : dagger μ[A] ≫ μ[A] = P.integral 1 • 𝟙 A := by
-  have h := convolution_id s frob E.commuting M.nonzero (𝟙 A)
+  have h := convolution_id s frob (connected_of_commuting s E.commuting M.nonzero) M.nonzero (𝟙 A)
   rw [M.integral,E.one]
   rwa [M.mass_eq,div_one,convolution,id_tensorHom_id,id_comp] at h
 
 theorem constant_pos : 0 < P.integral 1 := by
   have n : 𝟙 A ≠ 0 := fun z => M.nonzero (by rw [← comp_id η[A],z,comp_zero])
-  have h := haar_positive s frob E.commuting M.nonzero n
+  have h := haar_positive s frob (connected_of_commuting s E.commuting M.nonzero) M.nonzero n
   rw [M.integral,E.one]
   rwa [DaggerCategory.dagger_id,id_comp] at h
 

@@ -6,7 +6,7 @@ Created: 2026-12-30 08:22:19 +08:00
 module
 
 public import CatLib.Classification.RankFour.HaagerupH1.Dimension
-public import CatLib.Classification.RankFour.PseudoUnitary
+public import CatLib.Classification.RankFour.DimensionOrbit
 public import CatLib.Models.Haagerup.FusionRules
 
 /-! # The two Haagerup forms as actual scalar conjugates of the bimodule model -/
@@ -87,13 +87,10 @@ theorem dimension_parameter :
 
 theorem conjugate_form (p : Parameter) :
     ∃ σ : ℂ ≃ₐ[ℚ] ℂ, parameter (P.conjugate σ.toRingEquiv) = p := by
-  obtain ⟨σ,t⟩ := principal_conjugate .haagerupH1 (parameter P).toDimension.property
-    p.toDimension.property
+  obtain ⟨σ,t⟩ := (Model.dimension_iff_conjugate
+    (by decide : Model.haagerupH1 ≠ .fibonacciSquared) P _).mp p.toDimension.property
   refine ⟨σ,Parameter.dimensions.injective (Subtype.ext ?_)⟩
-  change (parameter (P.conjugate σ.toRingEquiv)).toDimension.val = p.toDimension.val
-  rw [← dimension_parameter]
-  exact (conjugate_globalDim (C := P.C) σ.toRingEquiv).trans
-    ((congrArg σ (dimension_parameter P)).trans t)
+  exact (dimension_parameter _).symm.trans t
 
 /-- Realize a quadratic parameter on the actual bimodule category of
 the Haagerup algebra, by twisting its scalar action. -/

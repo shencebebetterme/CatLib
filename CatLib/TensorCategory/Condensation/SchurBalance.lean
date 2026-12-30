@@ -41,7 +41,8 @@ theorem left_linear (x : A ⟶ A) :
     whiskerLeft_comp,whiskerLeft_comp,assoc,assoc,MonObj.mul_assoc,
     Iso.inv_hom_id_assoc,assoc]
 
-variable [MonoidalPreadditive C] [MonoidalLinear ℂ C] (h : Commuting A) (n : η[A] ≠ 0)
+variable [MonoidalPreadditive C] [MonoidalLinear ℂ C] (h : Module.finrank ℂ (𝟙_ C ⟶ A) = 1)
+  (n : η[A] ≠ 0)
 include h n
 theorem convolution_id (x : A ⟶ A) :
     convolution x (𝟙 A) = (haar s A x / mass s A) • 𝟙 A := by
@@ -87,11 +88,12 @@ theorem plancherel (x y : A ⟶ A) :
     dirac s A (convolution (reflect frob x) y) = haar s A (y ≫ dagger x) := by
   rw [plancherel_right,balance s frob h n]
 
-theorem dirac_cyclic (x y : A ⟶ A) :
+omit h in
+theorem dirac_cyclic (hc : Commuting A) (x y : A ⟶ A) :
     dirac s A (convolution x y) = dirac s A (convolution y x) := by
   conv => lhs; arg 2; arg 1; rw [← reflect_reflect frob x]
-  rw [plancherel s frob h n]
+  rw [plancherel s frob (connected_of_commuting s hc n) n]
   conv_rhs => arg 2; arg 2; rw [← reflect_reflect frob x]
-  rw [plancherel_left,h]
+  rw [plancherel_left,hc]
 
 end CatLib.QuantumSchur

@@ -113,12 +113,7 @@ theorem connected_of_epi {B : C} [MonObj B] (q : A ⟶ B) [Epi q] (hn : 𝟙 B �
 
 variable [IsAlgClosed k]
 
-/-- Connectedness of a simple regular algebra requires no condition on
-the dimension of the original algebra's space of invariants. -/
-theorem connected_of_simple_regular [Simple (regular A)] :
-    Module.finrank k (𝟙_ C ⟶ A) = 1 :=
-  (regularEndLinearEquiv k A).finrank_eq.symm.trans
-    (finrank_endomorphism_simple_eq_one k (regular A))
+export RightModules (connected_of_simple_regular)
 
 theorem exists_connected_quotient [BraidedCategory C] [IsCommMonObj A]
     (hn : 𝟙 A ≠ 0) :
@@ -143,6 +138,13 @@ variable [CharZero k]
 
 theorem separable_of_simple_regular [Simple (regular A)] : IsSeparableAlgebraObject A :=
   (RightModules.separable_iff_semisimple k ⟨A⟩).mpr (semisimple_of_simple_regular k A)
+
+/-- A fusion-category algebra in characteristic zero has simple regular
+module precisely when it is separable and connected. -/
+theorem simple_regular_iff_separable_connected :
+    Simple (regular A) ↔ IsSeparableAlgebraObject A ∧ Module.finrank k (𝟙_ C ⟶ A) = 1 := by
+  refine ⟨fun _ => ⟨separable_of_simple_regular k A,connected_of_simple_regular k A⟩,?_⟩
+  exact fun ⟨s,h⟩ => simple_regular_of_finrank_one k A (semisimple_of_fusion k s _) h
 
 /-- The connected étale quotient used in the finite algebra step of Lemma 2.4. -/
 theorem exists_etale_quotient [BraidedCategory C] [IsCommMonObj A]

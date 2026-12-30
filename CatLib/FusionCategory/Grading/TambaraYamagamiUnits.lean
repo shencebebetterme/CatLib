@@ -7,6 +7,7 @@ module
 
 public import CatLib.TensorCategory.Deequivariantization.Modularization
 public import CatLib.FusionCategory.Grading.TambaraYamagamiModularization
+public import CatLib.FusionCategory.Grading.TambaraYamagamiLines
 public import CatLib.FusionCategory.Pointed.InvertibleLabels
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
@@ -61,20 +62,8 @@ theorem unit_kernel (nd : IsMugerNondegenerate D) (g : U) :
 include np
 
 theorem unit_surjective (h : HasGeneralizedTambaraYamagamiRules C) :
-    Function.Surjective (φ) := by
-  intro u
-  let X := (fromSkeleton D).obj u.val
-  have hx : toSkeleton X = u := toSkeleton_fromSkeleton_obj _
-  have inv := (isTensorInvertible_iff_isUnit X).mpr (hx ▸ u.isUnit)
-  let : Simple (𝟙_ D) := FusionCategory.simpleUnit k
-  let := inv.simple
-  obtain ⟨i,r⟩ := TensorConstituents.surjective_of_dominant k J dom (SimpleClass.of X)
-  have hi := (h.invertible_iff_of_occurs k J dom np r).mp (inv.of_iso (SimpleClass.repOfIso X).symm)
-  obtain ⟨e⟩ := TensorConstituents.iso_of_invertible k J r hi
-  refine ⟨((isTensorInvertible_iff_isUnit i.rep).mp hi).unit,Units.ext ?_⟩
-  exact (toSkeleton_eq_toSkeleton_iff.mpr ⟨J.mapIso ((skeletonEquivalence C).counitIso.app i.rep) ≪≫
-    e.symm ≪≫ SimpleClass.repOfIso X⟩).trans hx
-
+    Function.Surjective (φ) :=
+  h.units_surjective_of_nonpointed k J dom np
 
 variable [J.Faithful] [CharZero k] (nd : IsMugerNondegenerate D) (h : HasTambaraYamagamiRules C)
 include h nd

@@ -155,5 +155,7 @@ public import CatLib.Classification.RankFive.Izumi.ComplexConjugate
 public import CatLib.Classification.RankFive.Modular.AdjointUnitaryClasses
 public import CatLib.Classification.RankFour.FibonacciSquareUnitary
 public import CatLib.Classification.RankFour.IzumiXu.JointAction
+public import CatLib.Classification.Modular.UnitaryCounts
+public import CatLib.Classification.UnitaryBraidedCounts
 
 /-! # Classification theorems by rank -/

@@ -6,7 +6,7 @@ Created: 2026-12-30 08:23:46 +08:00
 module
 
 public import CatLib.Classification.RankFour.HaagerupH1.Forms
-public import CatLib.Classification.Invariant
+public import CatLib.Classification.DimensionInvariant
 
 /-! # Tensor equivalence classes of the rank-four Haagerup rule -/
 
@@ -46,19 +46,9 @@ theorem loop_classification :
 classification as the loop. The complementary codegree three is unattainable. -/
 theorem dimension_classification :
     ClassifiedBy (Realization.tensorSetoid.{u,v} ℂ L)
-      (fun P => TensorCategory.globalDim ℂ P.C) (fun z => aeval z R = 0) where
-  exists_iff z := by
-    constructor
-    · intro h
-      let p := Parameter.ofDimension ⟨z,h⟩
-      obtain ⟨P,t⟩ := (loop_classification.{u,v}.exists_iff p.a).mp p.sq
-      refine ⟨P,?_⟩
-      rw [global_dimension,t]
-      exact congrArg Subtype.val (Parameter.dimensions.apply_symm_apply ⟨z,h⟩)
-    · rintro ⟨P,rfl⟩
-      rw [dimension_parameter]
-      exact (parameter P).toDimension.property
-  equiv_iff P Q := (Realization.tensorSetoid_iff P Q).trans (same_dimension_iff P Q).symm
+      (fun P => TensorCategory.globalDim ℂ P.C) (fun z => aeval z R = 0) :=
+  Model.classifiedByDimension (by decide : Model.haagerupH1 ≠ .fibonacciSquared)
+    Haagerup.h1Realization (fun P Q => (same_dimension_iff P Q).mp)
 
 def tensorClassesEquiv : Quotient (Realization.tensorSetoid.{u,v} ℂ L) ≃ Parameter :=
   dimension_classification.classesEquiv.trans Parameter.dimensions.symm
@@ -67,11 +57,8 @@ theorem tensorCount : Nat.card (Quotient (Realization.tensorSetoid.{u,v} ℂ L))
   (Nat.card_congr tensorClassesEquiv).trans Parameter.card
 
 theorem dimensionFiberCount (z : ℂ) (h : aeval z R = 0) :
-    Nat.card (Realization.DimensionFiber.{u,v} L z) = 1 := by
-  obtain ⟨P,t⟩ := (dimension_classification.{u,v}.exists_iff z).mp h
-  refine Nat.card_eq_one_iff_unique.mpr ⟨⟨?_⟩,⟨⟨Quotient.mk _ P,t⟩⟩⟩
-  rintro ⟨⟨A⟩,a⟩ ⟨⟨B⟩,b⟩
-  exact Subtype.ext ((dimension_classification.classOf_eq_iff A B).mpr (a.trans b.symm))
+    Nat.card (Realization.DimensionFiber.{u,v} L z) = 1 :=
+  dimension_classification.dimension_fiber_one h
 
 theorem pseudoUnitary_count :
     Nat.card (Realization.DimensionFiber.{u,v} L D) = 1 :=
@@ -79,12 +66,6 @@ theorem pseudoUnitary_count :
 
 theorem pseudoUnitary_unique :
     ∃! q : Quotient (Realization.tensorSetoid.{u,v} ℂ L), Realization.classDimension q = D :=
-  by
-    have e (q : Quotient (Realization.tensorSetoid.{u,v} ℂ L)) :
-        (dimension_classification.classesEquiv q).val = Realization.classDimension q := by
-      obtain ⟨P⟩ := q
-      rfl
-    simpa only [e] using (dimension_classification.{u,v}.existsUnique_class_iff _).mp
-      (principal_perron .haagerupH1)
+  (dimension_classification.unique_dimension_iff _).mp (principal_perron .haagerupH1)
 
 end CatLib.RankFour.HaagerupH1

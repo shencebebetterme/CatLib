@@ -37,7 +37,7 @@ theorem integral_positive : IsPositiveTrace ((haar s A).comp E.eval.toLinearMap)
     change haar s A (E.eval (star f)) = star (haar s A (E.eval f))
     rw [E.map_star,haar_dagger]
   intro f nf
-  have p := haar_positive s frob E.commuting n ((map_ne_zero_iff _ E.eval.injective).mpr nf)
+  have p := haar_positive s frob (connected_of_commuting s E.commuting n) n ((map_ne_zero_iff _ E.eval.injective).mpr nf)
   obtain ⟨r,q⟩ := Complex.pos_iff.mp p
   refine ⟨_,r,?_⟩
   change haar s A (E.eval (f * star f)) = _
@@ -77,7 +77,7 @@ def pair (n : η[A] ≠ 0) : FourierPair I (Dual frob) where
   trace_positive := dualTrace_positive s frob E.commuting n
   plancherel f g := by
     change dirac s A (convolution (reflect frob (E.eval f)) (E.eval g)) = haar s A (E.eval _)
-    rw [plancherel s frob E.commuting n,E.mul,E.map_star]
+    rw [plancherel s frob (connected_of_commuting s E.commuting n) n,E.mul,E.map_star]
   schur := E.schur frob
   modular := E.modular frob
   unit := (E.exists_jones s n).choose
@@ -116,7 +116,7 @@ theorem canonical_multiplicative : (E.pair s frob n).canonical.weights.Multiplic
   apply (E.pair s frob n).canonical.multiplicative_iff_square.mpr
   refine ⟨haar s A (𝟙 A),?_⟩
   rw [E.canonical_fourier,E.one,smul_mul_assoc,mul_smul_comm,← fourier_mul,
-    convolution_id s frob E.commuting n,map_smul,← mul_smul,← mul_smul,← mul_smul]
+    convolution_id s frob (connected_of_commuting s E.commuting n) n,map_smul,← mul_smul,← mul_smul,← mul_smul]
   congr 1
   have := (mass_pos s n).ne'
   field_simp

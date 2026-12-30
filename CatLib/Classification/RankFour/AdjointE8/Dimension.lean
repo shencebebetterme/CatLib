@@ -5,7 +5,7 @@ Created: 2026-12-30 04:28:06 +08:00
 -/
 module
 
-public import CatLib.Classification.RankFour.PseudoUnitary
+public import CatLib.Classification.RankFour.DimensionOrbit
 public import CatLib.Models.RankFour.AdjointE8
 public import CatLib.FusionCategory.Grothendieck.MarkedTable
 public import CatLib.Models.Fibonacci.Recognition
@@ -71,32 +71,20 @@ theorem pseudoUnitary_iff (h : Model.adjointE8.Represents C) :
   obtain ⟨lab⟩ := h
   exact (⟨C,lab⟩ : Realization ℂ L).pseudoUnitary_iff
 
-/-- The characteristic polynomial has neither repeated nor complementary
-factors in this row. -/
+/-- Both intrinsic and Perron dimensions are roots of the principal quartic. -/
 theorem dimensions (h : Model.adjointE8.Represents C) :
     aeval (TensorCategory.globalDim ℂ C) (principal .adjointE8) = 0 ∧
     aeval perron (principal .adjointE8) = 0 := by
-  obtain ⟨p,hp,_⟩ := spherical h
-  let s := simpleDoubleDualIso (C := C) ℂ
-  have d := represented_dimension_data .adjointE8 h p hp s
-  rw [FusionCategory.intrinsicDim_eq ℂ C s, perron,← h.globalFPDim_eq]
-  have eq : polynomial .adjointE8 = principal .adjointE8 := by
-    simp [polynomial,ModelDimension.multiplicity,complements]
-  rw [← eq]
-  exact ⟨d.1,d.2.1⟩
+  obtain ⟨p⟩ := h
+  exact ⟨Model.dimension_root (by decide : Model.adjointE8 ≠ .fibonacciSquared) ⟨C,p⟩,
+    principal_perron _⟩
 
 /-- Each admissible dimension is attained on a concrete scalar conjugate
 of the even part of the right module category of the E₈ algebra. -/
 theorem dimension_iff_conjugate (z : ℂ) :
     aeval z (principal .adjointE8) = 0 ↔
-      ∃ σ : ℂ ≃ₐ[ℚ] ℂ, TensorCategory.globalDim ℂ (realization.conjugate σ.toRingEquiv).C = z := by
-  constructor
-  · intro root
-    obtain ⟨σ,hσ⟩ := principal_conjugate _ (dimensions represents).1 root
-    exact ⟨σ,(conjugate_globalDim (C := Category) σ.toRingEquiv).trans hσ⟩
-  · rintro ⟨σ,rfl⟩
-    exact (dimensions (C := (realization.conjugate σ.toRingEquiv).C)
-      ⟨(realization.conjugate σ.toRingEquiv).identification⟩).1
+      ∃ σ : ℂ ≃ₐ[ℚ] ℂ, TensorCategory.globalDim ℂ (realization.conjugate σ.toRingEquiv).C = z :=
+  Model.dimension_iff_conjugate (by decide : Model.adjointE8 ≠ .fibonacciSquared) realization z
 
 theorem exists_pseudoUnitary_conjugate (P : Realization ℂ L) :
     ∃ σ : ℂ ≃ₐ[ℚ] ℂ, IsPseudoUnitary (P.conjugate σ.toRingEquiv).C := by

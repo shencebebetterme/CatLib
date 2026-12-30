@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.SuperWitt.PrimePowerDescent
 public import CatLib.FusionCategory.Center.IdentityAutTransport
 public import CatLib.FusionCategory.Witt.CentralFunctor
-public import CatLib.TensorCategory.ExactSequence.Central.Projection
+public import CatLib.TensorCategory.BraidedAdjunction
 
 /-! # Braided tensor functors out of slightly degenerate fusion categories
 
@@ -25,24 +25,6 @@ open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 700000
-
-section
-variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
-  [BraidedCategory C] [BraidedCategory D] {F : C ⥤ D} [F.Braided] {R : D ⥤ C} (a : F ⊣ R)
-
-include a in
-theorem centralizes_rightAdjoint [RightRigidCategory C] (X : C) (V : D)
-    (h : Centralizes (F.obj X) V) : Centralizes X (R.obj V) := by
-  apply (cancel_mono (leftFormula a X V).hom).mp
-  rw [Category.id_comp]
-  apply (a.homEquiv _ _).symm.injective
-  rw [Adjunction.homEquiv_counit,Adjunction.homEquiv_counit,F.map_comp,Category.assoc,
-    leftFormula_counit]
-  apply (cancel_epi (μ F X (R.obj V))).mp
-  rw [μ_map_doubleBraiding_assoc,μ_δ_assoc,doubleBraiding_naturality_right]
-  exact (congrArg (F.obj X ◁ a.counit.app V ≫ ·) h).trans (Category.comp_id _)
-
-end
 
 universe u
 variable {k C D : Type*} [Field k] [IsAlgClosed k] [CharZero k]

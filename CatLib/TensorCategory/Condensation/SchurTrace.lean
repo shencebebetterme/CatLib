@@ -46,14 +46,14 @@ include frob h n
 theorem dualTrace_positive : IsPositiveTrace (dualTrace s frob) := by
   refine ⟨?_,?_,?_⟩
   · intro x y
-    exact dirac_cyclic s frob h n ((fourier frob).symm x) ((fourier frob).symm y)
+    exact dirac_cyclic s frob n h ((fourier frob).symm x) ((fourier frob).symm y)
   · intro x
     exact dirac_reflect s frob ((fourier frob).symm x)
   intro x nx
   obtain ⟨y,rfl⟩ := (fourier frob).surjective x
   have ny : y ≠ 0 := fun e => nx (by rw [e,map_zero])
   rw [fourier_star,← fourier_mul,dualTrace_fourier,plancherel_left,h]
-  obtain ⟨p,q⟩ := Complex.pos_iff.mp (haar_positive s frob h n ny)
+  obtain ⟨p,q⟩ := Complex.pos_iff.mp (haar_positive s frob (connected_of_commuting s h n) n ny)
   exact ⟨_,p,Complex.ext rfl q.symm⟩
 
 omit frob n in
@@ -75,6 +75,6 @@ theorem haar_trace_of_positive (pos : ∀ x : A ⟶ A, x ≠ 0 → 0 < haar s A 
 
 theorem haar_trace : letI := endAlgebra A
     IsPositiveTrace ((haar s A).comp (End.linearEquiv (R := ℂ)).toLinearMap) :=
-  haar_trace_of_positive s h (fun _ hx => haar_positive s frob h n hx)
+  haar_trace_of_positive s h (fun _ hx => haar_positive s frob (connected_of_commuting s h n) n hx)
 
 end CatLib.QuantumSchur

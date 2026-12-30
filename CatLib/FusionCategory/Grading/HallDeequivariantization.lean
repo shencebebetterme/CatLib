@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Grading.HallTransport
 public import CatLib.TensorCategory.Deequivariantization.IntrinsicDimension
 public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.Models.FiniteGroupRepresentations.Dimension
+public import CatLib.TensorCategory.Module.FreeDominant
 
 /-! # Lifting a Hall subcategory of a de-equivariantization -/
 
@@ -34,9 +35,7 @@ theorem nilpotent_modules (nil : IsNilpotentFusion C) :
   let et := functionAlgebra_connectedEtale F
   let := et.1.1
   apply IsNilpotentFusion.of_dominant k (rightModuleMonad (algebra F).X).free nil
-  intro M
-  obtain ⟨r⟩ := RightModules.nonempty_freeRetract et.1.2 M
-  exact ⟨M.A,M,r.i,𝟙 _,inferInstance,inferInstance⟩
+  exact RightModules.free_dominant et.1.2
 
 theorem dim_modules :
     letI := braidedFusion F central
