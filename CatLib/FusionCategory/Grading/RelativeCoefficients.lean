@@ -8,6 +8,8 @@ module
 public import CatLib.FusionCategory.Grading.HalfBraidingConjugation
 public import CatLib.FusionCategory.Grading.HomogeneousCancellation
 public import CatLib.FusionCategory.Center.RelativeFusion
+public import CatLib.FusionCategory.Grading.RelativeSemisimple
+public import CatLib.FusionCategory.Dimension.IntrinsicNonzero
 public import CatLib.TensorCategory.Crossed.Support
 public import CatLib.FusionCategory.Grading.TensorSupport
 
@@ -40,14 +42,32 @@ open CentralTransport
 theorem neutral_isTensor : IsTensorSubcategory (P) :=
   γ.neutralClasses.isTensor
 
-/-- The fusion structure on the actual category of relative half-braidings. -/
-@[instance_reducible] def relativeFusion [CharZero k] : FusionCategory k R :=
-  RelativeCenter.fusion k γ.neutral_isTensor
+/-- The only dimension condition needed for semisimplicity of the
+relative center is on its test subcategory. -/
+def NeutralNonzero : Prop :=
+  letI := γ.neutral_isTensor.rigidCategory
+  TensorCategory.globalDim k (γ.Component 1) ≠ 0
 
-/-- Ordinary half-braidings generate the relative center under retracts. -/
-theorem relativeRetracts [CharZero k] (X : R) :
-    ∃ Z : Center C, Nonempty (Retract X ((J).obj Z)) :=
-  RelativeCenter.exists_restrict_retract k γ.neutral_isTensor X
+instance [CharZero k] : Fact γ.NeutralNonzero := by
+  let := γ.neutralFusionCategory
+  exact ⟨FusionCategory.intrinsicDim_ne_zero k (γ.Component 1)⟩
+
+/-- The fusion structure on the actual category of relative half-braidings. -/
+@[instance_reducible] def relativeFusion [n : Fact γ.NeutralNonzero] : FusionCategory k R := by
+  let := γ.neutral_isTensor.rigidCategory
+  let := RelativeCenter.finiteTensorOfAdjunction k (P).ι
+    (RelativeEnd.finiteAdjunction k γ.neutral_isTensor).2
+  let : IsFusionCategory k R := {
+    semisimple := γ.neutral_isTensor.relativeCenter_semisimple
+      (IsMultifusionCategory.semisimple k) k (Set.toFinite _) n.out }
+  exact FusionCategory.ofExisting k R
+
+/-- Ordinary half-braidings generate the relative center under retracts.
+Only the target of restriction has to be semisimple. -/
+theorem relativeRetracts [Fact γ.NeutralNonzero] (X : R) :
+    ∃ Z : Center C, Nonempty (Retract X ((J).obj Z)) := by
+  let := γ.relativeFusion
+  exact IsDominant.exists_retract k (RelativeEnd.dominant_restrict k γ.neutral_isTensor) X
 
 variable (hf : γ.IsFaithful) {Z W U V : Center C}
 

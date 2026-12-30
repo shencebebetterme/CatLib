@@ -26,7 +26,7 @@ set_option backward.defeqAttrib.useBackward true
 
 variable {k G C : Type*} [Field k] [IsAlgClosed k] [Group G] [Category* C]
     [FusionCategory k C] [Fintype (SimpleClass C)] {γ : FusionGrading k C G}
-    {hf : γ.IsFaithful} [CharZero k] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)]
+    {hf : γ.IsFaithful} [Fact γ.NeutralNonzero] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)]
 local notation "P" => γ.component k C 1
 local notation "R" => RelativeCenter (ObjectProperty.ι (γ.component k C 1))
 local notation "J" => RelativeCenter.restrict (ObjectProperty.ι (γ.component k C 1))
@@ -43,7 +43,7 @@ def testOnImage (g : G) (X : C) (Z : Center C) :
     ((T g).obj ((J).obj Z)).1 ⊗ X ≅ X ⊗ Z.1 :=
   whiskerRightIso ((U).mapIso (s.u g Z)) X ≪≫ Z.2.β X
 
-omit [CharZero k] in
+omit [Fact γ.NeutralNonzero] in
 theorem testOnImage_natural (hx : γ.component k C g X) (p : (J).obj Z ⟶ (J).obj W) :
     ((T g).map p).f ▷ X ≫ (s.testOnImage g X W).hom =
       (s.testOnImage g X Z).hom ≫ X ◁ p.f := by

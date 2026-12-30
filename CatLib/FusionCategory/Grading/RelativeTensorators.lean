@@ -19,7 +19,7 @@ set_option backward.defeqAttrib.useBackward true
 
 variable {k G C : Type*} [Field k] [IsAlgClosed k] [Group G] [Category* C]
     [FusionCategory k C] [Fintype (SimpleClass C)] {γ : FusionGrading k C G}
-    {hf : γ.IsFaithful} [CharZero k] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)]
+    {hf : γ.IsFaithful} [Fact γ.NeutralNonzero] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)]
 local notation "P" => γ.component k C 1
 local notation "R" => RelativeCenter (ObjectProperty.ι (γ.component k C 1))
 local notation "J" => RelativeCenter.restrict (ObjectProperty.ι (γ.component k C 1))

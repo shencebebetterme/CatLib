@@ -6,6 +6,7 @@ Created: 2026-12-10 23:48:38 +08:00
 module
 
 public import CatLib.Symmetry
+public import CatLib.FusionCategory.Grading.RelativeModularity
 public import CatLib.TensorCategory.Crossed.Gauging.Biequivalence
 
 /-! # Symmetry, reconstruction and gauging -/
@@ -163,9 +164,33 @@ public import CatLib.TensorCategory.Crossed.Gauging.Biequivalence
 #check CatLib.CrossedBraiding.IsModular
 #check CatLib.CrossedBraiding.IsModular.gauging
 
--- For a faithful grading of a spherical fusion category in characteristic
--- zero, the relative center inherits the pivot, the crossed twist is
--- self-dual and the induced neutral ribbon has invertible S-matrix.
+-- Over an algebraically closed field, componentwise finiteness and
+-- nonzero neutral dimension suffice for modularity of the neutral ribbon.
+-- The group may be infinite.
+#check CatLib.IsTensorSubcategory.relativePivotal_forget
+#check CatLib.IsTensorSubcategory.relativePivotal_spherical
+#check CatLib.IsTensorSubcategory.relativeCenter_semisimple
+#check CatLib.IsTensorSubcategory.relativeCenter_induction
+#check CatLib.SemisimpleGrading.relativeGrading_faithful
+#check CatLib.SemisimpleGrading.relativeGrading_finite
+#check CatLib.SemisimpleGrading.relativeNeutral_isModular
+#check CatLib.SemisimpleGrading.Crossing.tensorAction
+#check CatLib.SemisimpleGrading.Crossing.cross
+#check CatLib.SemisimpleGrading.Crossing.hexagon_forward
+#check CatLib.SemisimpleGrading.Crossing.hexagon_reverse
+#check CatLib.SemisimpleGrading.Crossing.equivariance
+#check CatLib.SemisimpleGrading.relativeNeutral_cross
+#check CatLib.SemisimpleGrading.relativeNeutral_twist
+#check CatLib.SemisimpleGrading.relativeCenter_isModular
+#check CatLib.SemisimpleGrading.Crossing.comparison_unique
+#check CatLib.SemisimpleGrading.Crossing.comparison_monoidal
+#check CatLib.SemisimpleGrading.Crossing.comparison_mul
+#check CatLib.SemisimpleGrading.Crossing.comparison_cross
+
+-- A faithful fusion grading also gives a crossed braiding with self-dual
+-- twist, even when the characteristic divides the order of the group.
+#check CatLib.FusionGrading.RelativeTranslation.reverseTwist_dual
+#check CatLib.FusionGrading.relativeNeutral_criterion
 #check CatLib.RelativeCenter.pivotal_forget
 #check CatLib.FusionGrading.relativePivotal_spherical
 #check CatLib.FusionGrading.RelativeTranslation.twistDual

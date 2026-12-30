@@ -61,9 +61,9 @@ theorem project_right {W : C} (f : X ⊗ V ⟶ V ⊗ Y) :
 end
 end RelativeTranslation
 
-variable {k G C : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Category* C]
+variable {k G C : Type*} [Field k] [IsAlgClosed k] [Group G] [Category* C]
     [FusionCategory k C] [Fintype (SimpleClass C)] {γ : FusionGrading k C G}
-    {hf : γ.IsFaithful} [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)]
+    {hf : γ.IsFaithful} [Fact γ.NeutralNonzero] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)]
 local notation "R" => RelativeCenter (ObjectProperty.ι (γ.component k C 1))
 local notation "T" g:max => act R g
 
@@ -193,7 +193,7 @@ theorem enhanced_cross (B : R) (hB : γ.relativeGrading.component k R g B) (A : 
   rw [Category.assoc, Iso.hom_inv_id_assoc, ← comp_whiskerRight, h, id_whiskerRight]
   rfl
 
-omit [CharZero k] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)] in
+omit [Fact γ.NeutralNonzero] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)] in
 /-- Each degree has a simple representative with invertible dimension. -/
 theorem exists_anchor (h : γ.IsFaithful) (g : G) :
     ∃ V, γ.component k C g V ∧ p.scalarDim k V ≠ 0 := by

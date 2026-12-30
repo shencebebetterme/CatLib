@@ -14,7 +14,7 @@ public import CatLib.TensorCategory.UnitScalar
 /-!
 # Detecting pivotal functors by dimensions
 
-For a fully faithful linear tensor functor out of a fusion category,
+For a fully faithful linear tensor functor out of a semisimple tensor category,
 the double-dual comparison preserves the pivot if and only if simple
 dimensions are preserved.
 -/
@@ -53,7 +53,7 @@ theorem FusionCenter.PivotalPair.Preserves.scalarDim
 end
 
 variable [IsAlgClosed k] {C D : Type*} [Category* C] [Category* D]
-    [FusionCategory k C] [TensorCategory k D] (p : PivotalStructure C) (q : PivotalStructure D)
+    [TensorCategory k C] [SemisimpleMultitensorCategory k C] [TensorCategory k D] (p : PivotalStructure C) (q : PivotalStructure D)
 
 /-- Two pivot components on a simple object are equal if their traces agree. -/
 theorem PivotalStructure.simple_component_eq (r : PivotalStructure C) (X : C) [Simple X]
@@ -64,18 +64,24 @@ theorem PivotalStructure.simple_component_eq (r : PivotalStructure C) (X : C) [S
   have f : a • r.iso.hom.app X = p.iso.hom.app X := by
     simpa only [Linear.smul_comp, Category.id_comp, Category.assoc, Iso.inv_hom_id_app,
       Category.comp_id] using congrArg (· ≫ r.iso.hom.app X) e
-  change quantumDimensionLinear k X (p.iso.hom.app X) = quantumDimensionLinear k X
-    (r.iso.hom.app X) at h
-  rw [← f, map_smul, smul_eq_mul] at h
-  have ha : a = 1 := mul_right_cancel₀ (simple_quantumDimension_ne_zero k (X := X) (r.iso.app X))
-    (h.trans (one_mul _).symm)
+  have t := (TensorCategory.unitEndEquiv (k := k) (C := C)).symm.injective h
+  have eq := congrArg End.asHom t
+  change (leftQuantumTrace (p.iso.hom.app X)).asHom =
+    (leftQuantumTrace (r.iso.hom.app X)).asHom at eq
+  have nz : (leftQuantumTrace (r.iso.hom.app X)).asHom ≠ 0 := fun hz =>
+    leftQuantumTrace_ne_zero_of_semisimple k (X := X)
+      (SemisimpleMultitensorCategory.semisimple (k := k)) (r.iso.app X) (End.ext hz)
+  rw [← f] at eq
+  have ha : a = 1 := by
+    apply smul_left_injective k nz
+    simpa [leftQuantumTrace, Linear.smul_comp, Linear.comp_smul] using eq
   simpa only [ha, one_smul] using f.symm
 
 /-- Dimensions of simples determine the pivot throughout the category. -/
 theorem PivotalStructure.component_eq_of_scalarDim (r : PivotalStructure C)
     (h : ∀ X : C, Simple X → p.scalarDim k X = r.scalarDim k X) (X : C) :
     p.iso.hom.app X = r.iso.hom.app X := by
-  apply Semisimple.map_ext_simple (𝟭 C) (IsMultifusionCategory.semisimple (k := k) X)
+  apply Semisimple.map_ext_simple (𝟭 C) (SemisimpleMultitensorCategory.semisimple (k := k) X)
   intro i a
   rw [p.iso.hom.naturality, r.iso.hom.naturality,
     p.simple_component_eq k r i.rep (h i.rep inferInstance)]

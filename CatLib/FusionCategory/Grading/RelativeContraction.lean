@@ -89,16 +89,16 @@ private theorem bend_tensor (f : X ⊗ L ⟶ L ⊗ A) (g : Y ⊗ L ⟶ L ⊗ B) 
 end
 
 attribute [local instance] relativeFusion relativeFintype
-variable {k G C : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Category* C]
+variable {k G C : Type*} [Field k] [IsAlgClosed k] [Group G] [Category* C]
     [FusionCategory k C] [Fintype (SimpleClass C)] {γ : FusionGrading k C G}
-    {hf : γ.IsFaithful} [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)]
+    {hf : γ.IsFaithful} [Fact γ.NeutralNonzero] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)]
 local notation "R" => RelativeCenter (ObjectProperty.ι (γ.component k C 1))
 local notation "J" => RelativeCenter.restrict (ObjectProperty.ι (γ.component k C 1))
 local notation "U" => RelativeCenter.forget (ObjectProperty.ι (γ.component k C 1))
 local notation "T" g:max => act R g
 variable (s : RelativeTranslation γ hf) (p : PivotalStructure C) {g : G} {V X : C}
 
-omit [CharZero k] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)] in
+omit [Fact γ.NeutralNonzero] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)] in
 private theorem tensor_f {A B A' B' : R} (i : A ⟶ A') (j : B ⟶ B') :
     (i ⊗ₘ j).f = i.f ⊗ₘ j.f := by
   rw [MonoidalCategory.tensorHom_def, MonoidalCategory.tensorHom_def]

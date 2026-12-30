@@ -26,7 +26,7 @@ set_option backward.defeqAttrib.useBackward true
 
 variable {k G C : Type*} [Field k] [IsAlgClosed k] [Group G] [Category* C]
     [FusionCategory k C] [Fintype (SimpleClass C)] {γ : FusionGrading k C G}
-    {hf : γ.IsFaithful} [CharZero k] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)]
+    {hf : γ.IsFaithful} [Fact γ.NeutralNonzero] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)]
 local notation "P" => γ.component k C 1
 local notation "R" => RelativeCenter (ObjectProperty.ι (γ.component k C 1))
 local notation "J" => RelativeCenter.restrict (ObjectProperty.ι (γ.component k C 1))
@@ -42,13 +42,13 @@ def comparison : Center C ⥤ E where
   obj Z := ⟨(J).obj Z, fun g => s.u g Z, fun g h => (s.mul g h Z).symm⟩
   map f := ⟨(J).map f, fun g => (s.map_u g f).symm⟩
 
-omit [CharZero k] in
+omit [Fact γ.NeutralNonzero] in
 theorem fixed {Z W : Center C} (f : s.comparison.obj Z ⟶ s.comparison.obj W) (g : G) :
     γ.translatedCoefficient hf g f.hom = f.hom := by
   apply (cancel_epi (s.u g Z).hom).mp
   exact (s.move g (Z := Z) (W := W) f.hom).symm.trans (f.comm g).symm
 
-omit [CharZero k] in
+omit [Fact γ.NeutralNonzero] in
 theorem central {Z W : Center C} (f : s.comparison.obj Z ⟶ s.comparison.obj W) (X : C) :
     f.hom.f ▷ X ≫ (W.2.β X).hom = (Z.2.β X).hom ≫ X ◁ f.hom.f := by
   apply Semisimple.map_ext_simple (tensorLeft Z.1) (IsMultifusionCategory.semisimple (k := k) X)

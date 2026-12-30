@@ -98,9 +98,15 @@ theorem pivotal_comm (X : R) (U : D) :
   rw [← e]
   exact b.comm U
 
+omit gen
+section
+variable (comm : ∀ (X : RelativeCenter F) (U : D),
+    p.iso.hom.app X.1 ▷ F.obj U ≫ (((doubleDual (RelativeCenter F)).obj X).2.β U).hom =
+      (X.2.β U).hom ≫ F.obj U ◁ p.iso.hom.app X.1)
+
 /-- The ambient component defines the pivotal isomorphism upstairs. -/
-@[instance_reducible] def pivotal : PivotalStructure R where
-  iso := NatIso.ofComponents (fun X => isoMk (p.iso.app X.1) (pivotal_comm gen p X))
+@[instance_reducible] def pivotalOfComm : PivotalStructure R where
+  iso := NatIso.ofComponents (fun X => isoMk (p.iso.app X.1) (comm X))
     (fun f => Hom.ext (p.iso.hom.naturality f.f))
   tensor X Y := by
     apply Hom.ext
@@ -110,7 +116,7 @@ theorem pivotal_comm (X : R) (U : D) :
     exact h
 
 /-- The lifted pivot makes the forgetful functor pivotal. -/
-theorem pivotal_forget : PivotalPair.Preserves (forget F) (pivotal gen p) p := by
+theorem pivotalOfComm_forget : PivotalPair.Preserves (forget F) (pivotalOfComm p comm) p := by
   intro X
   rw [doubleComparison, forget_dual_comparison, forget_dual_comparison]
   erw [show dualIso (Iso.refl (((forget F).obj X)ᘁ : C)) = Iso.refl _ from Iso.ext rightAdjointMate_id]
@@ -118,23 +124,43 @@ theorem pivotal_forget : PivotalPair.Preserves (forget F) (pivotal gen p) p := b
   rw [Category.id_comp, Category.comp_id]
   rfl
 
-theorem pivotal_spherical (s : p.IsSpherical) : (pivotal gen p).IsSpherical := by
+theorem pivotalOfComm_spherical (s : p.IsSpherical) : (pivotalOfComm p comm).IsSpherical := by
   intro X
   exact End.ext (Hom.ext (congrArg End.asHom (s X.1)))
 
 /-- Restriction preserves the right partial trace on all morphisms. -/
-theorem restrict_rightPartialTrace {V W X : Center C} (a : V ⊗ X ⟶ W ⊗ X) :
+theorem restrict_rightPartialTrace_of_comm {V W X : Center C} (a : V ⊗ X ⟶ W ⊗ X) :
     letI := centerPivotal p
-    letI := pivotal gen p
+    letI := pivotalOfComm p comm
     (J).map (FusionCategory.rightPartialTrace X a) =
       FusionCategory.rightPartialTrace ((J).obj X) ((J).map a) := by
   let := centerPivotal p
-  let := pivotal gen p
+  let := pivotalOfComm p comm
   apply RelativeCenter.Hom.ext
   change (FusionCategory.rightPartialTrace X a).f = _
   simp only [FusionCategory.rightPartialTrace, FusionCategory.pivotalEvaluation, Center.comp_f,
     Center.whiskerLeft_f, Center.whiskerRight_f, Center.rightUnitor_inv_f, Center.associator_inv_f,
     Center.associator_hom_f, Center.rightUnitor_hom_f]
   rfl
+
+end
+include gen
+
+/-- A pivotal lift obtained by restriction from central generators. -/
+@[instance_reducible] def pivotal : PivotalStructure R :=
+  pivotalOfComm p (pivotal_comm gen p)
+
+theorem pivotal_forget : PivotalPair.Preserves (forget F) (pivotal gen p) p :=
+  pivotalOfComm_forget p (pivotal_comm gen p)
+
+theorem pivotal_spherical (s : p.IsSpherical) : (pivotal gen p).IsSpherical :=
+  pivotalOfComm_spherical p (pivotal_comm gen p) s
+
+theorem restrict_rightPartialTrace {V W X : Center C} (a : V ⊗ X ⟶ W ⊗ X) :
+    letI := centerPivotal p
+    letI := pivotal gen p
+    (J).map (FusionCategory.rightPartialTrace X a) =
+      FusionCategory.rightPartialTrace ((J).obj X) ((J).map a) :=
+  restrict_rightPartialTrace_of_comm p (pivotal_comm gen p) a
 
 end CatLib.RelativeCenter

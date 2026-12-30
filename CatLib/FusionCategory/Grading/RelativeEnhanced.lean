@@ -28,9 +28,9 @@ attribute [local instance] relativeFusion relativeFintype
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 750000
 
-variable {k G C : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Category* C]
+variable {k G C : Type*} [Field k] [IsAlgClosed k] [Group G] [Category* C]
     [FusionCategory k C] [Fintype (SimpleClass C)] {γ : FusionGrading k C G}
-    {hf : γ.IsFaithful} [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)]
+    {hf : γ.IsFaithful} [Fact γ.NeutralNonzero] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)]
 local notation "R" => RelativeCenter (ObjectProperty.ι (γ.component k C 1))
 local notation "J" => RelativeCenter.restrict (ObjectProperty.ι (γ.component k C 1))
 local notation "U" => RelativeCenter.forget (ObjectProperty.ι (γ.component k C 1))
@@ -73,7 +73,7 @@ def enhanced (hx : γ.component k C g X) (A : R) :
   change ((canc g).inv.app ((J).obj Z)).f ≫ ((T g).map (s.u g⁻¹ Z).hom ≫ (s.u g Z).hom).f = 𝟙 _ at e
   erw [e, id_whiskerRight, Category.id_comp]
 
-omit [CharZero k] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)] in
+omit [Fact γ.NeutralNonzero] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)] in
 theorem pair_map {D : R} {Z : Center C} (i : A ⟶ (J).obj Z) (j : B ⟶ (J).obj Z)
     (k' : D ⟶ (J).obj Z) (x : A.1 ⊗ X ≅ X ⊗ B.1) (y : B.1 ⊗ Y ≅ Y ⊗ D.1)
     (u : x.hom ≫ X ◁ j.f = i.f ▷ X ≫ (Z.2.β X).hom)
@@ -89,7 +89,7 @@ theorem pair_map {D : R} {Z : Center C} (i : A ⟶ (J).obj Z) (j : B ⟶ (J).obj
     Category.assoc, ← associator_inv_naturality_left_assoc]
   rfl
 
-omit [CharZero k] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)] in
+omit [Fact γ.NeutralNonzero] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)] in
 private theorem factor_pair (h : γ.component k C 1 (X ⊗ Y)) {Z : Center C}
     (r : Retract A ((J).obj Z)) (i : B ⟶ (J).obj Z)
     (x : A.1 ⊗ X ≅ X ⊗ B.1) (y : B.1 ⊗ Y ≅ Y ⊗ A.1)
@@ -155,7 +155,7 @@ def inverseMul {g h : G} (C : Type*) [Category* C] [CategoricalGroupAction G C] 
     act C g⁻¹ ⋙ act C h⁻¹ ≅ act C (g*h)⁻¹ :=
   mulIso C h⁻¹ g⁻¹ ≪≫ eqToIso (congrArg (act C) (mul_inv_rev g h).symm)
 
-omit [CharZero k] in
+omit [Fact γ.NeutralNonzero] in
 theorem probe_inverseMul {h : G} {Z : Center C} (i : A ⟶ (J).obj Z) :
     (inverseMul (g := g) (h := h) R).hom.app A ≫ s.probe (g*h)⁻¹ i =
       s.probe h⁻¹ (s.probe g⁻¹ i) := by

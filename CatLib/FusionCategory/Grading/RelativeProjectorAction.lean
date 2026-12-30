@@ -27,9 +27,9 @@ attribute [local instance] relativeFusion relativeFintype
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 750000
 
-variable {k G C : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Category* C]
+variable {k G C : Type*} [Field k] [IsAlgClosed k] [Group G] [Category* C]
     [FusionCategory k C] [Fintype (SimpleClass C)] {γ : FusionGrading k C G}
-    {hf : γ.IsFaithful} [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)]
+    {hf : γ.IsFaithful} [Fact γ.NeutralNonzero] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)]
 local notation "R" => RelativeCenter (ObjectProperty.ι (γ.component k C 1))
 local notation "T" g:max => act R g
 

@@ -43,7 +43,7 @@ def relativeProjector (g : G) (Y : R) : Y ⟶ Y where
       inv_one, one_mul, mul_one] at e
     exact e.symm
 
-variable [CharZero k]
+variable [Fact γ.NeutralNonzero]
 attribute [local instance] relativeFusion
 
 /-- The simple class index is finite by relative semisimplicity. -/
@@ -52,7 +52,7 @@ attribute [local instance] relativeFusion
 
 attribute [local instance] relativeFintype
 
-omit [CharZero k] in
+omit [Fact γ.NeutralNonzero] in
 theorem relativeLiftsDegrees : γ.LiftsDegrees (U) :=
   fun g Y => ⟨γ.relativeProjector g Y,rfl⟩
 

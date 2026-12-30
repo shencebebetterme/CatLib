@@ -33,7 +33,7 @@ local notation "R" => RelativeCenter (ObjectProperty.ι (γ.component k C 1))
 local notation "J" => RelativeCenter.restrict (ObjectProperty.ι (γ.component k C 1))
 open CategoricalGroupAction
 
-variable [CharZero k] (hf : γ.IsFaithful)
+variable [Fact γ.NeutralNonzero] (hf : γ.IsFaithful)
 
 /-- The action on the full subcategory of restrictions. -/
 def restrictionAction : GeneratorAction G (J).obj where
@@ -83,7 +83,7 @@ local notation "T" g:max => act R g
 
 attribute [reassoc] move mul
 
-omit [CharZero k] in
+omit [Fact γ.NeutralNonzero] in
 @[reassoc] theorem map_u (g : G) {Z W : Center C} (f : Z ⟶ W) :
     (T g).map ((J).map f) ≫ (s.u g W).hom = (s.u g Z).hom ≫ (J).map f := by
   rw [s.move, γ.translatedCoefficient_map]
@@ -93,7 +93,7 @@ def tensorOnImage (g : G) (p : Center C × Center C) :
       (T g).obj ((J).obj p.1 ⊗ (J).obj p.2) :=
   tensorIso (s.u g _) (s.u g _) ≪≫ (s.u g (p.1 ⊗ p.2)).symm
 
-omit [CharZero k] in
+omit [Fact γ.NeutralNonzero] in
 theorem tensorOnImage_natural (g : G) {p q : Center C × Center C}
     (f : ((J).obj p.1,(J).obj p.2) ⟶ ((J).obj q.1,(J).obj q.2)) :
     ((T g).map f.1 ⊗ₘ (T g).map f.2) ≫ (s.tensorOnImage g q).hom =

@@ -5,8 +5,8 @@ Created: 2026-12-27 14:20:53 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Center.RelativePivotal
-public import CatLib.FusionCategory.Center.SphericalModularity
+public import CatLib.FusionCategory.Grading.RelativePivot
+public import CatLib.FusionCategory.Grading.RelativeTwistDual
 public import CatLib.FusionCategory.Grading.RelativeBraiding
 public import CatLib.FusionCategory.Grading.RelativeComparison
 public import CatLib.FusionCategory.NondegenerateImage
@@ -33,9 +33,9 @@ attribute [local instance] relativeFusion relativeFintype centerRigid
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 750000
 
-variable {k G C : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Category* C]
+variable {k G C : Type*} [Field k] [IsAlgClosed k] [Group G] [Category* C]
     [FusionCategory k C] [Fintype (SimpleClass C)] {γ : FusionGrading k C G}
-    {hf : γ.IsFaithful} [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)]
+    {hf : γ.IsFaithful} [Fact γ.NeutralNonzero] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)]
 local notation "R" => RelativeCenter (ObjectProperty.ι (γ.component k C 1))
 local notation "J" => RelativeCenter.restrict (ObjectProperty.ι (γ.component k C 1))
 local notation "b" => RelativeCenter.exchange (ObjectProperty.ι (γ.component k C 1))
@@ -43,14 +43,9 @@ local notation "T" g:max => act R g
 
 namespace RelativeTranslation
 variable (s : RelativeTranslation γ hf) (p : PivotalStructure C)
-local notation "q" => RelativeCenter.pivotal γ.relativeRetracts p
+local notation "q" => γ.neutral_isTensor.relativePivotal p
 
-/-- The twist for the center with its reversed braiding. -/
-def reverseTwist (p : PivotalStructure C) : 𝟭 (Center C) ≅ 𝟭 (Center C) :=
-  letI := reverseBraiding (Center C)
-  (pivotalBraidingTwist (centerPivotal p)).θ
-
-omit [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)] in
+omit [Fact γ.NeutralNonzero] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)] in
 theorem reverseTwist_map (V : Center C) :
     letI := q
     (J).map ((reverseTwist p).hom.app V) =
@@ -62,7 +57,8 @@ theorem reverseTwist_map (V : Center C) :
   have e : (reverseTwist p).hom.app V = FusionCategory.rightPartialTrace V (β_ V V).hom :=
     TensorCategory.pivotalTwist_hom_app_eq_rightPartialTrace V
   rw [e]
-  exact RelativeCenter.restrict_rightPartialTrace γ.relativeRetracts p (β_ V V).hom
+  exact RelativeCenter.restrict_rightPartialTrace_of_comm p
+    (γ.neutral_isTensor.relativePivotal_comm p) (β_ V V).hom
 
 /-- Calculate the twist against an arbitrary arrow to a generator. -/
 theorem twist_map {g : G} {X : R} (hx : γ.relativeGrading.component k R g X)
@@ -88,16 +84,13 @@ theorem eval_map (g : G) (V : Center C) :
   rw [← s.tensorator_u, Category.assoc, ← s.map_u]
   rfl
 
-omit [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)] in
+omit [Fact γ.NeutralNonzero] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)] in
 theorem reverseTwist_eval (hp : p.IsSpherical) (V : Center C) :
     (J).map ((reverseTwist p).hom.app (Vᘁ : Center C)) ▷ (J).obj V ≫
       (J).map (ε_ V (Vᘁ : Center C)) =
       (J).obj (Vᘁ : Center C) ◁ (J).map ((reverseTwist p).hom.app V) ≫
         (J).map (ε_ V (Vᘁ : Center C)) := by
-  let := FusionCategory.center k C
-  let := reverseBraiding (Center C)
-  have e : ((reverseTwist p).hom.app V)ᘁ = (reverseTwist p).hom.app (Vᘁ : Center C) :=
-    (ribbonOfSphericalPivot k (centerPivotal p) (centerPivotal_spherical hp)).ribbon V
+  have e := reverseTwist_dual k p hp V
   rw [← e]
   exact congrArg (J).map (rightAdjointMate_comp_evaluation ((reverseTwist p).hom.app V))
 

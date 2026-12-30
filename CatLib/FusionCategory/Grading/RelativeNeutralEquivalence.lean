@@ -52,13 +52,91 @@ instance ofSubcategoryMonoidal {C : Type*} [Category* C] [MonoidalCategory C]
     simp only [Iso.refl_hom,whiskerLeft_id,Category.id_comp]
     rfl
 
+variable {C : Type*} [Category* C] [MonoidalCategory C] (P : ObjectProperty C)
+    [P.IsMonoidal] (Q : ObjectProperty (RelativeCenter P.ι)) [Q.IsMonoidal]
+    (e : ∀ X, Q X ↔ P X.1)
+
+/-- Identify the center of a tensor subcategory with the relative central
+objects carried by that subcategory. -/
+def supportedInclusion : Center P.FullSubcategory ⥤ Q.FullSubcategory :=
+  Q.lift (ofSubcategory P) (fun X => (e _).mpr X.1.property)
+
+instance : (supportedInclusion P Q e).Monoidal :=
+  monoidalLift Q (ofSubcategory P) (fun X => (e _).mpr X.1.property)
+
+instance : (supportedInclusion P Q e).IsEquivalence := by
+  let v := ofSubcategoryFullyFaithful P
+  let a : (supportedInclusion P Q e).FullyFaithful := {
+    preimage f := v.preimage f.hom
+    preimage_map f := v.preimage_map f
+    map_preimage f := Q.hom_ext (v.map_preimage _) }
+  let := a.full
+  let := a.faithful
+  let : (supportedInclusion P Q e).EssSurj := ⟨fun Y =>
+    ⟨inSubcategory Y.obj ((e _).mp Y.property), ⟨Q.isoMk (Iso.refl _)⟩⟩⟩
+  exact {}
+
+/-- Restricting relative crossings to supported objects gives a braiding. -/
+@[instance_reducible] def supportedBraiding : BraidedCategory Q.FullSubcategory := by
+  let obj (X : Q.FullSubcategory) := inSubcategory X.obj ((e _).mp X.property)
+  let m {X Y : Q.FullSubcategory} (f : X ⟶ Y) : obj X ⟶ obj Y :=
+    (ofSubcategoryFullyFaithful P).preimage f.hom
+  refine {
+    braiding := fun X Y => Q.isoMk (crossingSupported X.obj Y.obj ((e _).mp Y.property))
+    braiding_naturality_right := fun X {Y Z} f => ?_
+    braiding_naturality_left := fun {X Y} f Z => ?_
+    hexagon_forward := fun X Y Z => ?_
+    hexagon_reverse := fun X Y Z => ?_ }
+  · apply Q.hom_ext
+    exact congrArg (ofSubcategory P).map (BraidedCategory.braiding_naturality_right (obj X) (m f))
+  · apply Q.hom_ext
+    exact congrArg (ofSubcategory P).map (BraidedCategory.braiding_naturality_left (m f) (obj Z))
+  · apply Q.hom_ext
+    exact congrArg (ofSubcategory P).map (BraidedCategory.hexagon_forward (obj X) (obj Y) (obj Z))
+  · apply Q.hom_ext
+    apply Hom.ext
+    let U : P.FullSubcategory := ⟨Z.obj.1, (e _).mp Z.property⟩
+    let a := X.obj.1
+    let b := Y.obj.1
+    let c := P.ι.obj U
+    let x := X.obj.2.β U
+    let y := Y.obj.2.β U
+    change (α_ a b c).inv ≫ (RelativeHalfBraiding.crossProduct x y).hom ≫
+        (α_ c a b).inv = a ◁ y.hom ≫ (α_ a c b).inv ≫ x.hom ▷ b
+    simp only [a, b, c, RelativeHalfBraiding.crossProduct, Iso.trans_hom, whiskerLeftIso_hom,
+      Iso.symm_hom, whiskerRightIso_hom, Category.assoc, Iso.inv_hom_id_assoc,
+      Iso.hom_inv_id, Category.comp_id]
+
+/-- The crossed convention reverses the center braiding. -/
+@[instance_reducible] def supportedBraided : BraidedCategory Q.FullSubcategory :=
+  letI := supportedBraiding P Q e
+  reverseBraiding Q.FullSubcategory
+
+/-- The inclusion carries the reversed center braiding to the neutral one. -/
+@[instance_reducible] def supportedInclusion_braided :
+    letI := supportedBraided P Q e
+    letI := reverseBraiding (Center P.FullSubcategory)
+    (supportedInclusion P Q e).Braided := by
+  have h (X Y : Center P.FullSubcategory) : (ofSubcategory P).mapIso (β_ Y X) =
+      crossingSupported ((ofSubcategory P).obj Y) ((ofSubcategory P).obj X) X.1.property :=
+    Iso.ext rfl
+  letI := supportedBraided P Q e
+  letI := reverseBraiding (Center P.FullSubcategory)
+  exact {
+    toMonoidal := inferInstance
+    braided X Y := by
+      apply Q.hom_ext
+      change 𝟙 _ ≫ _ = _ ≫ 𝟙 _
+      erw [Category.id_comp, Category.comp_id]
+      exact congrArg Iso.inv (h X Y) }
+
 end CatLib.RelativeCenter
 
 namespace CatLib.FusionGrading
 attribute [local instance] relativeFusion relativeFintype
 
-variable {k G C : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Category* C]
-    [FusionCategory k C] [Fintype (SimpleClass C)] (γ : FusionGrading k C G)
+variable {k G C : Type*} [Field k] [IsAlgClosed k] [Group G] [Category* C]
+    [FusionCategory k C] [Fintype (SimpleClass C)] (γ : FusionGrading k C G) [Fact γ.NeutralNonzero]
 local notation "R" => RelativeCenter (ObjectProperty.ι (γ.component k C 1))
 local notation "I" => RelativeCenter.ofSubcategory (γ.component k C 1)
 local notation "D" => Center (γ.Component 1)
@@ -71,23 +149,10 @@ theorem relativeSupport_eq (g : G) :
 
 /-- Inclusion of the center of the neutral subcategory in the neutral piece. -/
 def relativeNeutral : D ⥤ N :=
-  (P).lift (I) (fun X => (γ.relativeGrading_component _ _).mpr X.1.property)
+  RelativeCenter.supportedInclusion (γ.component k C 1) P (γ.relativeGrading_component 1)
 
-instance : γ.relativeNeutral.Monoidal :=
-  monoidalLift (P) (I) (fun X => (γ.relativeGrading_component _ _).mpr X.1.property)
-
-instance : γ.relativeNeutral.IsEquivalence := by
-  let v := RelativeCenter.ofSubcategoryFullyFaithful (γ.component k C 1)
-  let a : γ.relativeNeutral.FullyFaithful := {
-    preimage f := v.preimage f.hom
-    preimage_map f := v.preimage_map f
-    map_preimage f := (P).hom_ext (v.map_preimage _) }
-  let := a.full
-  let := a.faithful
-  let : γ.relativeNeutral.EssSurj := ⟨fun Y =>
-    ⟨RelativeCenter.inSubcategory Y.obj ((γ.relativeGrading_component _ _).mp Y.property),
-      ⟨(P).isoMk (Iso.refl _)⟩⟩⟩
-  exact {}
+instance : γ.relativeNeutral.Monoidal := by unfold relativeNeutral; infer_instance
+instance : γ.relativeNeutral.IsEquivalence := by unfold relativeNeutral; infer_instance
 
 variable (hf : γ.IsFaithful)
 

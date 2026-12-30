@@ -26,7 +26,7 @@ set_option backward.defeqAttrib.useBackward true
 
 variable {k G C : Type*} [Field k] [IsAlgClosed k] [Group G] [Category* C]
     [FusionCategory k C] [Fintype (SimpleClass C)] {γ : FusionGrading k C G}
-    {hf : γ.IsFaithful} [CharZero k] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)]
+    {hf : γ.IsFaithful} [Fact γ.NeutralNonzero] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)]
 local notation "P" => γ.component k C 1
 local notation "R" => RelativeCenter (ObjectProperty.ι (γ.component k C 1))
 local notation "J" => RelativeCenter.restrict (ObjectProperty.ι (γ.component k C 1))
@@ -40,7 +40,7 @@ local notation "b" => RelativeCenter.exchange (ObjectProperty.ι (γ.component k
 variable {g h : G} {X Y Z X' Y' : RelativeCenter (γ.component k C 1).ι}
     {V W : Center C}
 
-omit [CharZero k] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)] in
+omit [Fact γ.NeutralNonzero] [CategoricalGroupAction G (RelativeCenter (γ.component k C 1).ι)] in
 theorem exchange_restrict (W V : Center C) : (b ((J).obj W) V).hom = (J).map (β_ V W).inv := by
   have e : (b ((J).obj W) V).symm = (J).mapIso (β_ V W) := Iso.ext rfl
   exact congrArg Iso.inv e
@@ -81,7 +81,7 @@ theorem exchange_translate (h : G) (X : R) (V : Center C) :
     ← Category.assoc, s.exchange_generator h W V, Category.assoc,
     ← RelativeCenter.exchange_natural, ← whisker_exchange_assoc]
 
-omit [CharZero k] in
+omit [Fact γ.NeutralNonzero] in
 theorem probe_conjugate (g h : G) (p : Y ⟶ (J).obj V) :
     (conjugationIso R h g).hom.app Y ≫ s.probe (h*g*h⁻¹) (s.probe h p) =
       s.probe h (s.probe g p) := by
