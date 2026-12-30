@@ -32,9 +32,11 @@ variable {k J A Q : Type} [Field k] [Finite k] [Finite J] [Group A] [Topological
   {t : ℕ} [Fact t.Prime] [CharP k t] {D : MvPolynomial J k} {C : Classes D t A}
   {f : J → k[X]} {nz : MvPolynomial.aeval f D ≠ 0} (b : ∃ n : ℕ+, Nonempty (Point D t n))
 
-theorem Pullback.points (L : Pullback C j f nz) {w : ClosureValuationSubring (RatFunc k)}
+omit [Finite J] in
+theorem Pullback.frobenius_point {T : Type} [Group T] {j : A →* T}
+    (L : Pullback C j f nz) {w : ClosureValuationSubring (RatFunc k)}
     (hw : IsPlaceOff (B2.sS (cut nz)) w) {g : GK (RatFunc k)} (fr : FrobAt g w) :
-    ∃ x ∈ (projectPoints (C.tests b) j).forward, IsConj (j (L.map g))⁻¹ x := by
+    ∃ n : ℕ+, ∃ x : Point D t n, IsConj (L.map g)⁻¹ (C.frob n x) := by
   obtain ⟨v,hv⟩ := FinitelyManyRamifiedPlaces.exists_place_eq_below (ka := k) hw.1
   have o : v ∉ cut nz := fun m => hw.2 (hv ▸ mS.mpr m)
   obtain ⟨u,rfl,good⟩ := good_place nz o
@@ -44,9 +46,15 @@ theorem Pullback.points (L : Pullback C j f nz) {w : ClosureValuationSubring (Ra
     exact mt (mem_node P).mpr good⟩
   obtain ⟨a,ha,e⟩ := L.value n P x (fun _ => rfl)
   have c := frobenius_class (L.outside _ o) (g := g⁻¹) ⟨w,hv.symm,g,fr,rfl⟩ ha
+  exact ⟨n,x,by rw [← map_inv]; exact c.trans e⟩
+
+theorem Pullback.points (L : Pullback C j f nz) {w : ClosureValuationSubring (RatFunc k)}
+    (hw : IsPlaceOff (B2.sS (cut nz)) w) {g : GK (RatFunc k)} (fr : FrobAt g w) :
+    ∃ x ∈ (projectPoints (C.tests b) j).forward, IsConj (j (L.map g))⁻¹ x := by
+  obtain ⟨n,x,h⟩ := L.frobenius_point hw fr
   refine ⟨_,⟨_,(C.tests b).mem n.val n.pos _ (C.represents b x),rfl⟩,?_⟩
-  rw [← map_inv,← map_inv]
-  exact j.map_isConj (c.trans e)
+  rw [← map_inv]
+  exact j.map_isConj h
 
 omit [Finite J] in
 theorem Pullback.orders (L : Pullback C j f nz) :
@@ -63,7 +71,8 @@ theorem Pullback.orders (L : Pullback C j f nz) :
 
 variable [IsTopologicalGroup A] [CompactSpace A]
 
-theorem PolynomialMaps.onto (h : PolynomialMaps C j) (d : Dense (C.tests b).forward)
+theorem PolynomialMaps.onto {T : Type} [Group T] {j : A →* T}
+    (h : PolynomialMaps C j) (d : Dense (C.tests b).forward)
     (N : OpenNormalSubgroup A) :
     ∃ (f : J → k[X]) (nz : MvPolynomial.aeval f D ≠ 0)
       (L : Pullback C j f nz), FullMod N L.map := by

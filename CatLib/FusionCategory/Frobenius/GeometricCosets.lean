@@ -52,6 +52,36 @@ theorem degree_mod (F : Type) [Group F] [Finite F] :
   rw [map_pow,k] at m
   exact congrFun m a
 
+theorem NormalInclusion.degree_test {B : Type} [Group B] [TopologicalSpace B]
+    [CompactSpace B] {j : B →* A} [CompactSpace A] [TotallyDisconnectedSpace A] [T2Space A]
+    [IsTopologicalGroup A] (N : NormalInclusion j)
+    (d : A →* ProInt) (c : Continuous d) (deg : ∀ b, d (j b) = 1)
+    (M : OpenNormalSubgroup B) :
+    ∃ L : OpenNormalSubgroup A, ∀ (x : B) (b a : A) (n : ℕ),
+      (j x)⁻¹ * b ∈ L → d b = frobenius ^ n →
+      ∀ y : B, j y = b * (a^n)⁻¹ → x⁻¹ * y ∈ M := by
+  obtain ⟨W,o,e⟩ := (N.continuous.isClosedEmbedding
+    N.injective).isInducing.isOpen_iff.mp M.isOpen
+  have one : 1 ∈ W := by
+    rw [← map_one j]
+    exact (show 1 ∈ j ⁻¹' W from e.symm ▸ M.one_mem)
+  obtain ⟨H,sub⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one o one
+  obtain ⟨D,kill⟩ := degree_mod (A ⧸ H.toSubgroup)
+  let L : OpenNormalSubgroup A :=
+    ⟨⟨D.toSubgroup.comap d,D.isOpen.preimage c⟩,inferInstance⟩
+  refine ⟨H ⊓ L,?_⟩
+  intro x b a n m degree y hy
+  have deg' : d ((j x)⁻¹ * b) ∈ D := m.2
+  rw [map_mul,map_inv,deg x,inv_one,one_mul,degree] at deg'
+  have u : a^n ∈ H.toSubgroup := by
+    rw [← QuotientGroup.eq_one_iff]
+    change QuotientGroup.mk' H.toSubgroup (a^n) = 1
+    rw [map_pow]
+    exact kill n deg' _
+  change x⁻¹ * y ∈ (M.toOpenSubgroup : Set B)
+  rw [← e,mem_preimage,map_mul,map_inv,hy,← mul_assoc]
+  exact sub (H.toSubgroup.mul_mem m.1 (H.toSubgroup.inv_mem u))
+
 namespace ArithmeticAction
 variable {φ : Q ≃ₜ* Q} (U : ArithmeticAction φ)
 
@@ -74,28 +104,8 @@ variable [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q] [IsTopologica
 theorem geometric_test (N : OpenNormalSubgroup Q) :
     ∃ M : OpenNormalSubgroup U.Total, ∀ (x : Q) (b a : U.Total) (n : ℕ),
       (U.embed x)⁻¹ * b ∈ M → U.right b = frobenius ^ n →
-      ∀ y : Q, U.embed y = b * (a^n)⁻¹ → x⁻¹ * y ∈ N := by
-  obtain ⟨W,o,e⟩ := (U.continuous_embed.isClosedEmbedding
-    U.inclusion.injective).isInducing.isOpen_iff.mp N.isOpen
-  have one : 1 ∈ W := by
-    rw [← map_one U.embed]
-    exact (show 1 ∈ U.embed ⁻¹' W from e.symm ▸ N.one_mem)
-  obtain ⟨H,sub⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one o one
-  obtain ⟨D,kill⟩ := degree_mod (U.Total ⧸ H.toSubgroup)
-  let L : OpenNormalSubgroup U.Total :=
-    ⟨⟨D.toSubgroup.comap U.right,D.isOpen.preimage U.continuous_right⟩,inferInstance⟩
-  refine ⟨H ⊓ L,?_⟩
-  intro x b a n m deg y hy
-  have deg' : U.right ((U.embed x)⁻¹ * b) ∈ D := m.2
-  rw [map_mul,map_inv,show U.right (U.embed x) = 1 from rfl,inv_one,one_mul,deg] at deg'
-  have u : a^n ∈ H.toSubgroup := by
-    rw [← QuotientGroup.eq_one_iff]
-    change QuotientGroup.mk' H.toSubgroup (a^n) = 1
-    rw [map_pow]
-    exact kill n deg' _
-  change x⁻¹ * y ∈ (N.toOpenSubgroup : Set Q)
-  rw [← e,mem_preimage,map_mul,map_inv,hy,← mul_assoc]
-  exact sub (H.toSubgroup.mul_mem m.1 (H.toSubgroup.inv_mem u))
+      ∀ y : Q, U.embed y = b * (a^n)⁻¹ → x⁻¹ * y ∈ N :=
+  U.inclusion.degree_test U.right U.continuous_right (fun _ => rfl) N
 
 end ArithmeticAction
 

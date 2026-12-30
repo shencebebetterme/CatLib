@@ -880,6 +880,21 @@ absolute Galois group of its function field. The
 uses the vanishing on point inertia and needs no finiteness hypothesis
 on the cohomology of that field.
 
+The proof by [induction on coordinates](../../integrations/gln/FieldInduction.lean)
+uses [a stable section](../../integrations/gln/PolynomialProjection.lean)
+of the generic punctured line. Its decomposition group supplies a
+Frobenius lift preserving the section. The resulting
+[split bound](../../CatLib/FusionCategory/Frobenius/FiberBounds.lean)
+has two parts. For the degree-zero direct image one applies induction.
+For the degree-one direct image one compares the leading eigenvalues
+on geometric invariants. The [invariant comparison](../../integrations/gln/FieldInvariants.lean)
+uses a single polynomial curve. Its geometric image meets enough cosets
+to preserve both spaces of invariants, and the mixed curve estimate
+separates the middle radius using just a strict weight gap on coefficients.
+The [direct image statement](../../integrations/gln/DirectImages.lean)
+specifies the compatibility and weight estimates required on a smaller
+open of the base.
+
 ### Alternative reductions
 
 The [optional gln build](../../integrations/gln/README.md) proves the

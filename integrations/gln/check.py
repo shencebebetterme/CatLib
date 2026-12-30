@@ -68,6 +68,8 @@ STAGES = {
         "IndicatorDerivative", "PointNeighborhood", "PointVanishing", "PointWeights",
         "GenericPoint", "GenericMap", "GenericBounds", "CurveBounds", "GenericQuotients",
         "RationalValuation", "FieldProjection", "RationalSection", "PolynomialProjection",
+        "DirectImages", "RelativeBounds", "FieldInduction", "StrictCurve",
+        "InvariantCurve", "InvariantLines", "FieldInvariants",
     ]),
 }
 FLAGS = [

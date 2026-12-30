@@ -21,6 +21,13 @@ The [reduction over function fields](GenericQuotients.lean) gives
 `theorem11_of_tame_charts`. It replaces the cohomology tower with a
 comparison of strict weight bounds for pure systems on polynomial
 function fields. The comparison is a hypothesis in that theorem.
+[FieldInduction](FieldInduction.lean) and [FieldInvariants](FieldInvariants.lean)
+reduce it to the [direct images](DirectImages.lean) in relative dimension
+one. A [rational section](PolynomialProjection.lean) splits the geometric
+sequence compatibly with a suitable Frobenius lift. For mixed systems
+the [curve estimate](StrictCurve.lean) starts with a strict inequality
+at one point. [InvariantLines](InvariantLines.lean) chooses a single
+polynomial curve which preserves both spaces of invariants.
 
 In `CatLib.Frobenius.Gln` the following results have been checked.
 
