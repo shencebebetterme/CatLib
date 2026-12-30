@@ -337,9 +337,9 @@ which compares left and right dimensions, is exactly $2^r$.
 
 For a positive integer $N$, the [root-cover formula](../CatLib/FusionCategory/Sphericalization/RootFormula.lean) is
 
-$$
-h(\mathcal C_N)=\min\{h(\mathcal C),v_2(N)\}.
-$$
+```math
+h(\mathcal C_N)=\min\lbrace h(\mathcal C),v_2(N) \rbrace.
+```
 
 Start with a nonpivotal category and take $N=1,2,4,8,\ldots$. The resulting categories
 have heights $0,1,2,3,\ldots$. Even fixing the rank and universal grading group together
@@ -512,10 +512,10 @@ with the transparent connected étale algebras.
 choose a weakly terminal quotient $Q$. Write $d(\mathcal D)=\mathrm{FPdim}(\mathcal D)$.
 For $G:\mathcal C\to\mathcal E$, fix arrows $a:F\to G$ and $b:F\to Q$. Then
 
-$$
+```math
 \#\mathrm{Hom}(F,Q)=\frac{d(\mathcal C)}{d(\mathcal D)},\qquad
-\#\{c:G\to Q\mid c\circ a=b\}=\frac{d(\mathcal D)}{d(\mathcal E)}.
-$$
+\#\lbrace c:G\to Q\mid c\circ a=b \rbrace=\frac{d(\mathcal D)}{d(\mathcal E)}.
+```
 
 The [first formula](../CatLib/FusionCategory/BraidedQuotientIndex.lean) counts
 algebra maps into the induced unit of $Q$. The [second](../CatLib/FusionCategory/BraidedQuotientFibers.lean)
@@ -843,10 +843,10 @@ forms and a primitive recursive decision procedure for conjugacy of braid words.
 For inclusions of type $\mathrm{II}_1$ factors on Hilbert spaces, CatLib
 determines the [entire index spectrum](../CatLib/OperatorAlgebra/Subfactor/IndexValues.lean).
 
-$$
-\left\{[M:N]\right\}
-=\left\{4\cos^2(\pi/n)\mid n=3,4,\ldots\right\}\cup[4,\infty].
-$$
+```math
+\lbrace [M:N] \rbrace
+=\lbrace 4\cos^2(\pi/n)\mid n=3,4,\ldots \rbrace\cup[4,\infty].
+```
 
 The [restriction below four](../CatLib/OperatorAlgebra/VonNeumann/IndexBelowFour.lean)
 gives the same discrete series that appears for [connected Frobenius algebras](#the-seven-small-indices).

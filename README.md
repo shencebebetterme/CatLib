@@ -151,9 +151,9 @@ of braids by finite-type invariants. For inclusions of type $\mathrm{II}_1$ fact
 it proves the **[Jones index theorem](CatLib/OperatorAlgebra/Subfactor/IndexValues.lean)**,
 including realizations of every value in the spectrum
 
-$$
-\left\{4\cos^2(\pi/n)\mid n=3,4,\ldots\right\}\cup[4,\infty].
-$$
+```math
+\lbrace 4\cos^2(\pi/n)\mid n=3,4,\ldots \rbrace\cup[4,\infty].
+```
 
 For modular categories the [surface Verlinde formula](docs/MathematicalHighlights.md#conformal-blocks-in-every-genus)
 computes dimensions of conformal blocks in every genus.
