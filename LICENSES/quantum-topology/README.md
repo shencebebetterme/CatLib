@@ -49,6 +49,13 @@ statements. The [generated category](../../CatLib/Modular/WZW/TiltingClosure.lea
 CatLib WZW model at the standard parameter. The [WZW guide](../../CatLib/Modular/WZW/README.md)
 records the scope of the filtration, root-order and unitarity results.
 
+For R1292 the [boundary blocks](../../CatLib/ModularFunctor/BoundaryBlocks.lean),
+[framed spheres](../../CatLib/ModularFunctor/SphereBraids.lean) and
+[weighted torus](../../CatLib/ModularFunctor/TorusProbes.lean) use CatLib's
+finite coend, free braided category and torus normalization conventions.
+The comparison concerns algebraic sewing, local moves and torus criteria.
+Descent to all parameterized surfaces remains open.
+
 ## CatLib adaptations
 
 The 41 CatLib files consolidated into the subject modules below carried

@@ -34,6 +34,9 @@ public import CatLib.ConformalBlocks.Monodromy
 public import CatLib.ConformalBlocks.TangentMarkings
 public import CatLib.LieTheory.AffineCurrents
 public import CatLib.ModularFunctor.HandleBlocks
+public import CatLib.ModularFunctor.SphereBraids
+public import CatLib.ModularFunctor.TorusProbes
+public import CatLib.ModularFunctor.HandleExchange
 public import CatLib.ModularFunctor.LevelThreeLinking
 public import CatLib.ModularFunctor.GradedBlowup
 public import CatLib.ModularFunctor.SpinIsometry
@@ -123,8 +126,38 @@ or lift data as explicit inputs.
 #check CatLib.ModularFunctor.surfaceBlock_verlinde
 #check CatLib.ModularFunctor.closedSurface_verlinde
 
--- For finite labels and finite-dimensional pieces, a supplied sewing isomorphism
--- `(⨁ i, A i ⊗[k] B i) ≃ₗ[k] W` gives `dim W = ∑ i, dim (A i) * dim (B i)`.
+-- Cutting two handles commutes. Separating sewing intertwines the
+-- associativity, braiding and twist moves on the channel spaces.
+#check CatLib.ModularFunctor.cutHandle
+#check CatLib.ModularFunctor.cutHandle_commute
+#check CatLib.ModularFunctor.sewSeparating
+#check CatLib.ModularFunctor.sewSeparating_natural
+#check CatLib.ModularFunctor.channelMove_pentagon
+#check CatLib.ModularFunctor.channelMove_hexagon
+#check CatLib.ModularFunctor.channelMove_hexagon_reverse
+#check CatLib.ModularFunctor.channelMove_twist
+#check CatLib.ModularFunctor.boundaryBlock_multilinear
+#check CatLib.ModularFunctor.boundaryCut
+#check CatLib.ModularFunctor.boundarySew
+#check CatLib.ModularFunctor.boundaryOpen_exchange
+#check CatLib.ModularFunctor.framedSphere
+#check CatLib.ModularFunctor.framedSphere_path
+#check CatLib.ModularFunctor.framedSphere_braid
+#check CatLib.ModularFunctor.framedSphere_turn
+#check CatLib.ModularFunctor.framedSphere_outerTwist
+#check CatLib.ModularFunctor.framedSphere_sew
+#check CatLib.ModularFunctor.sphereNormalization
+
+-- The vacuum matrix of the coend exchange and the closed torus relations.
+-- Modular nondegeneracy is equivalent to existence of a handle exchange.
+#check CatLib.ModularFunctor.isModular_iff_handleExchange
+#check CatLib.ModularFunctor.puncturedExchange_vacuum
+#check CatLib.ModularFunctor.closedExchange_representation
+#check CatLib.ModularFunctor.closedExchange_relations
+#check CatLib.ModularFunctor.closedExchange_weighted
+#check CatLib.ModularFunctor.isModular_iff_torusProbes
+
+-- Dimension of a finite sewing decomposition.
 #check CatLib.ModularFunctor.sewing_finrank
 
 -- A boundary reparameterization extending over one piece yields homeomorphic pushouts.

@@ -22,6 +22,9 @@ public import CatLib.ModularFunctor.TorusSurgery
 public import CatLib.ModularFunctor.CollarGluing
 public import CatLib.ModularFunctor.FrobeniusCorrelators
 public import CatLib.ModularFunctor.HandleMeridian
+public import CatLib.ModularFunctor.HandleExchange
+public import CatLib.ModularFunctor.SphereBraids
+public import CatLib.ModularFunctor.TorusProbes
 public import CatLib.ModularFunctor.PuncturedTorus
 public import CatLib.ModularFunctor.SewingCoherence
 public import CatLib.ModularFunctor.SewingMatrices
