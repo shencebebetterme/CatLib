@@ -2,17 +2,19 @@
 
 [Project overview](../README.md) · [Papers by author and date](../papers/README.md) · [Import guide](../docs/UsingCatLib.md) · [All subject imports](../results.lean)
 
-## Start with a question
+## Selected general theorems
 
-| Question | Lean entry point | What to inspect |
+| Result | Lean declaration | Scope |
 | --- | --- | --- |
-| Can these matrices come from a modular category? | [Modular data](ModularData.lean) | `realizable_iff_proper` turns a datum with integral fusion rules into one ideal. [Compare the raw-matrix test](../docs/ModularLifts.md#recognition-by-matrix-equations). |
-| Can a group of label permutations act on the category? | [Coherent actions](../CatLib/Modular/ActionObstruction.lean) | `actionLifts_iff_zero_mem` tests all splittings, including when distinct autoequivalences induce the same permutation. |
-| Can a given tensor functor be made unitary? | [Unitary categories](UnitaryCategories.lean) | `unique_positive_conjugation` gives the unique positive correction between unitary fusion categories. |
-| How many ways can one condensation factor through another? | [Condensation in stages](CondensationChains.lean) | [Comparison maps and their fibers](../docs/CondensationChains.md#comparing-quotients-over-a-fixed-source) turn factorization of braided quotients into algebra maps and give exact counts for weakly terminal targets. |
-| What survives categorical Morita equivalence? | [Witt theory](Witt.lean) | `UnitaryModel.center_iff` detects unitarizability on the center. [Compare this with unitarizability of a Witt class](../docs/UnitaryWitt.md). |
-| How many multiplication tables occur in ranks two through five? | [Realizations](../CatLib/Classification/RankFive/Realizations.lean) | `ruleClasses` matches the quotient by relabeling with a catalog. `rule_count` counts it. `unitaryRealization` constructs every entry. |
-| Can a single object encode a whole 2-category? | [Reconstruction](../CatLib/TwoCategory/Reconstruction.lean) | `reconstructionAtSimple` constructs the biequivalence from any simple object in the connected case. |
+| [Modular reconstruction](../CatLib/Modular/DatumIdeal.lean) | `realizable_iff_proper` | A finite modular datum with integral row basis gives one ideal. [Raw matrices](../docs/ModularLifts.md#recognition-by-matrix-equations) also require a choice of multiplicities and duality. |
+| [Coherent symmetry lifts](../CatLib/Modular/ActionObstruction.lean) | `actionLifts_iff_zero_mem` | Tests all splittings in a common cohomology group, allowing distinct autoequivalences to induce the same permutation. |
+| [Unitary tensor functors](../CatLib/FusionCategory/Unitarity/PositiveNormalization.lean) | `unique_positive_conjugation` | Unique positive correction for a complex-linear tensor functor between unitary fusion categories. |
+| [Braided quotients](../CatLib/FusionCategory/BraidedQuotientFibers.lean) | `card_fiber` | Counts extensions of a comparison to a weakly terminal quotient. |
+| [Drinfeld centers](../CatLib/FusionCategory/Unitarity/Morita.lean) | `UnitaryModel.center_iff` | A complex fusion category admits a unitary model exactly when its center does. |
+| [Witt groups](../CatLib/FusionCategory/Witt/FieldRepresentatives.lean) | `fieldComparison` | Compares arbitrary algebraically closed fields of characteristic zero with the complex numbers. |
+| [Semisimple 2-categories](../CatLib/TwoCategory/Reconstruction.lean) | `reconstructionAtSimple` | In the connected case, any simple object supplies the generator for reconstruction. |
+
+[Mathematical highlights](../docs/MathematicalHighlights.md) develops the proofs and their applications.
 
 ## Use the index
 

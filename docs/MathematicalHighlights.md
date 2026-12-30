@@ -2,23 +2,329 @@
 
 [Project overview](../README.md) · [Theorems by topic](../results/README.md) · [Paper catalog](../papers/README.md) · [Using CatLib](UsingCatLib.md)
 
-The five possible fusion rings of rank three, the kernel of a modular representation
-and the value of a four-sphere state sum all have proofs you can inspect in Lean.
-Choose a subject below or [run a proof](#try-catlib).
+**CatLib proves reconstruction, obstruction and uniqueness theorems for tensor categories.**
+Its modular reconstruction theorem takes numerical data as input and produces a
+category from any solution of a finite polynomial system. Its symmetry theorem
+compares all multiplicative lifts of a label action in one cohomology group. Its
+normalization theorem determines a unique positive correction for each linear tensor
+functor between unitary fusion categories.
 
-| Start here | Selected theorems and constructions |
+Two research results show the range of the library. CatLib answers
+[Basak and Gelaki’s two questions on exact factorization](#exact-factorization)
+without assuming semisimplicity. In [Shen’s pivotal height theorem](#pivotal-height),
+fusion categories with a common rank and isomorphic universal grading groups
+realize any prescribed finite set of heights, including infinity.
+
+The statements below use complex coefficients unless a field is specified.
+The linked Lean declarations give the precise hypotheses.
+
+| Research results | Foundations and applications |
 | --- | --- |
-| [Fusion categories](#fusion-categories) | [Low-rank classification](#which-fusion-rules-can-actually-occur) · [Dimension and solvability](#what-does-dimension-force) · [Small indices](#the-seven-small-indices) · [Ocneanu rigidity](#why-are-there-only-finitely-many-categorifications) · [Pivotal height](#pivotal-height) |
-| [Modular tensor categories](#modular-tensor-categories) | [Müger decomposition](#centralizers-and-the-müger-decomposition) · [Verlinde formula](#recovering-fusion-from-the-s-matrix) · [Rank-finiteness](#why-a-rank-bound-suffices) · [WZW models](#from-lie-theory-to-fusion-multiplicities) · [Witt theory](#condensation-and-the-witt-group) |
-| [Fusion 2-categories](#fusion-2-categories) | [Reconstruction](#reconstruction-from-a-generator) · [Loop obstructions](#when-is-a-braiding-impossible) · [Higher condensation](#higher-morita-theory-and-anyon-condensation) · [Four-dimensional state sums](#four-dimensional-state-sums) |
+| [Modular reconstruction](#modular-reconstruction) · [Coherent lifts](#coherent-lifts-of-modular-symmetries) | [Verlinde formula](#recovering-fusion-from-the-s-matrix) · [Rank-finiteness](#modular-rank-finiteness) · [WZW categories](#from-lie-theory-to-fusion-multiplicities) |
+| [Positive normalization](#positive-normalization-of-tensor-functors) · [Unitary centers](#unitarizability-and-morita-equivalence) | [Morita theory](#the-drinfeld-center-and-morita-equivalence) · [Müger decomposition](#centralizers-and-the-müger-decomposition) |
+| [Braided quotients](#braided-quotients-and-their-maps) · [Witt groups over different fields](#witt-groups-over-different-fields) | [Condensation](#condensation-and-the-witt-group) · [Gauging](#gauging-a-finite-symmetry) |
+| [Pivotal height](#pivotal-height) · [Exact factorization](#exact-factorization) · [Frobenius spectra](#frobenius-spectra-from-asymptotic-traces) | [Fusion rules](#fusion-rules-in-ranks-two-through-five) · [Small indices](#the-seven-small-indices) · [Rigidity](#ocneanu-rigidity-and-finiteness) |
+| [Reconstruction of 2-categories](#reconstruction-from-a-generator) · [Braiding obstruction](#the-loop-obstruction-to-braiding) | [Higher Morita theory](#higher-morita-theory-and-anyon-condensation) · [Four-dimensional state sums](#four-dimensional-state-sums) · [Lean examples](#try-catlib) |
 
-The statements below use complex coefficients unless specified otherwise. Many proofs work
-over any algebraically closed field of characteristic zero. Each linked Lean reader gives the
-precise hypotheses.
+## Reconstruction and symmetry
+
+### Modular reconstruction
+
+**An ideal determined by the input detects realizability in every rank.** Let $D$
+be a finite [modular datum](../CatLib/Modular/DatumIdeal.lean) over an algebraically
+closed field. Its normalized rows form an integral basis, so their products determine
+the nonnegative integers $N_{ij}^l$. These integers specify a space of dimension
+$N_{ij}^l$ for each fusion channel. The datum already determines which matrices must
+be found, down to their sizes.
+
+$$
+D\text{ is realizable}\quad\Longleftrightarrow\quad
+1\notin I_D,\qquad I_D\subseteq k[F,G,R,R^{-1}].
+$$
+
+Here $F$ and $R$ describe recoupling and braiding. Both $G$ and $R^{-1}$ are
+independent families of variables for the inverse matrices. The
+[generators](../CatLib/FusionCategory/Deformation/ModularAlgebra.lean) enforce the
+inverse identities for $F,G$ and for the crossings, the triangle, the pentagon and
+both hexagons. Two more equations connect these unknowns to the prescribed matrices.
+Write $u$ for the vacuum and $\theta_i=T_i^{-1}$ in CatLib's convention.
+
+$$
+\theta_i\theta_j R_{ij}^l R_{ji}^l=\theta_l I_{N_{ij}^l},
+\qquad
+\theta_i R_{i i^*}^{u}=S_{ui} F^i_{i,i^*,i}[u,u].
+$$
+
+The first equation specifies the **entire double braiding** on each multiplicity
+space. A trace would lose that information. In the second equation the vacuum
+channel has dimension one. Its crossing is invertible, forcing the vacuum entry
+of the associator to be nonzero. That entry normalizes a duality map. A
+[vacuum contraction](../CatLib/FusionCategory/FusionMultiplicity/VacuumContraction.lean)
+supplies the other snake identity.
+
+The proof now [builds the category on graded vector spaces](../CatLib/FusionCategory/FusionMultiplicity/BraidingReconstruction.lean).
+The twist and dimension tests determine a [unique ribbon on that fixed model](../CatLib/FusionCategory/FusionMultiplicity/RibbonLabels.lean).
+Balancing recovers every Hopf link. In the reverse direction, [extraction of symbols](../CatLib/FusionCategory/FusionMultiplicity/BraidedRecognition.lean)
+retains the original labeling. Algebraic closedness converts existence of a solution
+into properness of the ideal.
+
+**Scope.** The integral basis in `ModularDatum` forces characteristic zero.
+With [multiplicities and duality fixed separately](../CatLib/Modular/FixedMultiplicity.lean),
+the test also works in positive characteristic and allows singular $S$ for ribbon
+realizations. For [raw $S,T$](../CatLib/Modular/JointIdeal.lean), the theorem
+quantifies over possible integer multiplicities. It supplies no uniform bound on that
+search. Over a general field, [properness gives symbols over a finite extension](../CatLib/FusionCategory/Deformation/FiniteSymbols.lean).
+
+### Coherent lifts of modular symmetries
+
+CatLib formalizes the Mignard–Schauenburg examples of [arbitrarily large families](../CatLib/Modular/MignardSchauenburg.lean)
+of braided-inequivalent twisted doubles sharing modular data. Even on a single
+category, an autoequivalence can fix every simple class. Both phenomena matter when
+lifting a symmetry of $S,T$.
+
+Fix a ribbon fusion category $\mathcal C$ over an algebraically closed field. Let $p$
+send a ribbon autoequivalence class to its permutation of simple labels. Set
+$K=\ker p$ and $A=\operatorname{Aut}_\otimes(\operatorname{Id}_{\mathcal C})$.
+Given a group action $\rho$ on the numerical data, CatLib separates three tests.
+
+1. **Individual lifts.** A label permutation determines a linear equivalence up to
+   natural isomorphism. Its tensorator and inverse are unknown. Their inverse
+   identities, associativity and preservation of the braiding give a
+   [polynomial lifting ideal](../CatLib/Modular/LiftEquations.lean). It suffices
+   to test simple pairs and triples. If a lift exists, its possible classes form
+   a torsor under $K$.
+2. **Multiplication.** Given individual lifts, pull back $p$ along $\rho$. A
+   [splitting of the resulting extension](../CatLib/Modular/ActionClasses.lean)
+   chooses lifts that multiply correctly up to isomorphism. For abelian $K$ the
+   obstruction lies in $H^2(G,K)$. The splitting test also works for nonabelian $K$.
+3. **Coherence.** For a fixed splitting the classical [categorical action obstruction](../papers/P2009_Etingof_Nikshych_Ostrik_FusionCategoriesAndHomotopy/Main.lean)
+   lies in $H^3(G,A)$. CatLib compares these classes **across all splittings**.
+   Each element of $A$ acts by scalars on simples, so the label permutation alone
+   determines the coefficient action. Conjugating a splitting by $K$ preserves the
+   obstruction.
+
+In particular, all splittings give values in the same cohomology group. The
+[obstruction map](../CatLib/Modular/ActionObstruction.lean) descends to conjugacy
+classes of splittings, and
+
+$$
+\rho\text{ lifts coherently}\quad\Longleftrightarrow\quad
+0\in\operatorname{im}\bigl(\operatorname{ob}_3:
+\operatorname{Spl}(\rho^*p)/K\longrightarrow H^3(G,A)\bigr).
+$$
+
+Choosing a base splitting identifies the domain with a nonabelian $H^1(G,K)$.
+For **each individual splitting** with vanishing obstruction, the isomorphism
+classes of coherent actions form a [torsor for $H^2(G,A)$](../CatLib/Modular/CoherentFibers.lean).
+The quotient by conjugation suffices for existence. Classifying the actions on the
+fixed category retains the individual splittings.
+
+**Coprime lifting theorem.** If $G$ is finite and its order is coprime to both
+$|K|$ and $|A|$, [pointwise liftability suffices](../CatLib/Modular/ActionCoprime.lean).
+Schur–Zassenhaus supplies a splitting even for nonabelian $K$. Coprimality with
+$|A|$ kills the coherence obstruction and gives a unique action class over each
+splitting. In the nondegenerate characteristic-zero case the second order is the
+number of invertible simple classes.
+
+For a nondegenerate base in characteristic zero, the next problem is to realize a
+prescribed action by a braided crossed extension. CatLib identifies the
+[fourth obstruction with the pullback of a universal class](../CatLib/FusionCategory/Grading/PicardExtensionCriterion.lean).
+When it vanishes, twisting the associator makes the marked extension classes a
+torsor for $H^3(G,k^\times)$. This is a different degree-three group from the one
+that controls coherence above.
+
+## Tensor functors and braided quotients
+
+### Positive normalization of tensor functors
+
+Let $F:\mathcal C\to\mathcal D$ be any complex-linear tensor functor between
+unitary fusion categories. There is a **unique** family of positive invertible
+endomorphisms $P_X$ of $F(X)$ such that the conjugated functor
+
+$$
+F_P(X)=F(X),\qquad F_P(f:X\to Y)=P_Y F(f) P_X^{-1}
+$$
+
+is unitary with the transported tensor structure. If $F$ already preserves adjoints,
+the $P_X$ form a natural automorphism, so only the tensor constraints change.
+
+[Reutter’s theorem](../papers/P20190624_Reutter_Unitarity/Main.lean) handles tensor
+equivalences. The [general functor proof](../CatLib/FusionCategory/Unitarity/TensorFunctors.lean)
+lets $\mathcal C$ act on $\mathcal D$ by $X\triangleright Y=F(X)\otimes Y$ and
+retains the regular right action of $\mathcal D$. A unitary presentation of these
+two commuting actions recovers a unitary replacement of $F$ by evaluation at the
+unit. Polar decomposition supplies the positive correction.
+
+For uniqueness, two corrections $P,Q$ give a monoidal comparison with component
+$Q_X P_X^{-1}$. That comparison is unitary, so $Q_X^2=P_X^2$. Uniqueness of the
+positive square root gives [equality object by object](../CatLib/FusionCategory/Unitarity/PositiveNormalization.lean).
+For a [diagram indexed by a bicategory](../CatLib/FusionCategory/Unitarity/EquivalenceGroupoid/Diagrams.lean),
+CatLib keeps the prescribed unitary structures at the vertices and compares the
+entire lifted diagram with the original one.
+
+### Unitarizability and Morita equivalence
+
+A complex fusion category admits a unitary model exactly when its Drinfeld center
+does. The [descent proof](../CatLib/FusionCategory/Unitarity/Morita.lean) uses the
+canonical Lagrangian algebra $B$ in the center. Its multiplication initially comes
+with no compatibility condition with the chosen dagger. The
+[Q-system normalization theorem](../CatLib/TensorCategory/Condensation/SchurNormalization.lean)
+transports a connected separable algebra to a normalized Q-system without a bound
+on the multiplicities of its simple constituents. Its right modules carry a unitary
+model. The canonical tensor equivalence then recovers $\mathcal C$.
+
+Braided-equivalent centers therefore detect the same answer to unitarizability.
+This proves Morita invariance. For a **Witt class**, the relevant statement is
+existence of *some* unitary representative. CatLib [tests membership by maximal
+condensation](UnitaryWitt.md) on the completely anisotropic representative.
+
+### Braided quotients and their maps
+
+Fix a braided fusion category $\mathcal C$. Write $F:\mathcal C\to\mathcal D$
+for a dominant linear braided tensor functor with right adjoint $R_F$. Its induced
+algebra is $B_F=R_F(\mathbf1)$. A map from $F$ to $G$ consists of a functor $U$
+and a specified monoidal isomorphism $UF\simeq G$, up to compatible isomorphism.
+
+The [DMNO construction](CondensationChains.md#reading-davydovmügernikshychostrik)
+identifies a quotient through an algebra in the Müger center. CatLib recovers
+**every comparison arrow** from the map of induced algebras. Over any field
+[each algebra map lifts](../CatLib/FusionCategory/BraidedFactors.lean), and two lifts
+of the same map admit a unique compatible monoidal isomorphism. Over an algebraically
+closed field of characteristic zero, this gives an [equivalence of categories](../CatLib/FusionCategory/TransparentAlgebras.lean)
+with the transparent connected étale algebras.
+
+**Exact fiber sizes.** In characteristic zero over an algebraically closed field,
+choose a weakly terminal quotient $Q$. Write $d(\mathcal D)=\operatorname{FPdim}(\mathcal D)$.
+For $G:\mathcal C\to\mathcal E$, fix arrows $a:F\to G$ and $b:F\to Q$. Then
+
+$$
+\#\operatorname{Hom}(F,Q)=\frac{d(\mathcal C)}{d(\mathcal D)},\qquad
+\#\{c:G\to Q\mid c\circ a=b\}=\frac{d(\mathcal D)}{d(\mathcal E)}.
+$$
+
+The [first formula](../CatLib/FusionCategory/BraidedQuotientIndex.lean) counts
+algebra maps into the induced unit of $Q$. The [second](../CatLib/FusionCategory/BraidedQuotientFibers.lean)
+shows that every comparison extends, with a fiber size independent of the chosen
+arrow. In particular, $\operatorname{Aut}(Q)$ acts transitively on maps $F\to Q$.
+
+**Length of a condensation chain.** A strict step between connected étale algebra
+classes has index at least two. If the longest chain above $A$ has length $h$, then
+$2^h\operatorname{FPdim}(A)\leq\operatorname{FPdim}(\mathcal C)$.
+An [index below four](../CatLib/FusionCategory/CondensationChains.lean) rules out
+a proper intermediate class. When the upper algebra is pointed, every ordered
+factorization of the index into integers greater than one occurs, and saturated
+chains give exactly the prime factors [in any order](../CatLib/FusionCategory/Pointed/AlgebraChains.lean).
+
+### Witt groups over different fields
+
+For algebraically closed $k$ of characteristic zero, CatLib constructs compatible
+group isomorphisms
+
+$$
+W(k)\simeq W(\mathbb C),\qquad sW(k)\simeq sW(\mathbb C).
+$$
+
+The [comparison on representatives](../CatLib/FusionCategory/Witt/FieldRepresentatives.lean)
+uses a single identification of roots of unity for all ribbon twists. It preserves
+fusion tables, rank, Frobenius–Perron dimension and complete anisotropy.
+The [super-Witt comparison](../CatLib/FusionCategory/SuperWitt/FieldComparison.lean)
+commutes with passage to super vector spaces. These comparisons involve choices.
+
+The [property S theorem](../CatLib/FusionCategory/Witt/PropertySGenerators.lean)
+turns separation up to reversal of braiding into independence of cyclic subgroups.
+One application joins the adjoint $SU(2)$ models at every odd level from three
+onward with the adjoint $SU(3)$ model at level four. Rank separates the $SU(2)$
+levels. At the one possible collision, rank five, the $SU(3)$ table has a nontrivial
+dual pair. This separates it even after reversing the braiding and yields
+[explicit direct-sum coordinates](../CatLib/FusionCategory/Witt/AdjointGenerators.lean).
+
+## Pivotal structures and tensor factorization
+
+### Pivotal height
+
+A pivotal structure identifies the identity functor with the double dual, compatibly
+with tensor products. It is spherical when the left and right traces agree.
+The [Lin–Wang–Zheng formalization](../papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/README.md)
+constructs a fusion category with no pivotal structure and a pivotal fusion category
+with no spherical structure.
+
+[Shen’s pivotal height](https://hexagonmath.org/2612.02792v2) distinguishes the intermediate
+possibilities. Height zero means sphericality is possible. Infinite height means no pivot
+exists. At a finite height $r$, the [least possible order of the slope](../results/PivotalHeight.lean),
+which compares left and right dimensions, is exactly $2^r$.
+
+For a positive integer $N$, the [root-cover formula](../CatLib/FusionCategory/Sphericalization/RootFormula.lean) is
+
+$$
+h(\mathcal C_N)=\min\{h(\mathcal C),v_2(N)\}.
+$$
+
+Start with a nonpivotal category and take $N=1,2,4,8,\ldots$. The resulting categories
+have heights $0,1,2,3,\ldots$. Even fixing the rank and universal grading group together
+cannot recover this invariant. The [simultaneous realization theorem](../papers/P20261216_Shen_PivotalHeight/Impl/Simultaneous.lean)
+realizes any finite list of heights, including infinity, at a common rank with isomorphic
+universal grading groups.
+
+**Rank bounds.** At positive finite height $r$, each component of a
+faithful grading has [at least two simple classes](../CatLib/FusionCategory/Grading/SlopeRank.lean).
+This gives a lower bound of $2^{r+1}$. Direct Ising gluing reaches
+[rank 24 at height one](../papers/P20261216_Shen_PivotalHeight/Impl/Existence.lean),
+the minimum within that construction. With the two symplectic factors fixed and a
+pointed third factor, [rank $24\cdot 2^r$](../papers/P20261216_Shen_PivotalHeight/Impl/SmallRanks.lean)
+is attained for every $r\geq 0$. All $2^r$ pivots have slope order $2^r$.
+
+### The nonpivotal construction
+
+The [Lin–Wang–Zheng example](../papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/README.md) combines [WZW realization](#from-lie-theory-to-fusion-multiplicities), [condensation](#condensation-and-the-witt-group) and Galois conjugation.
+Start with $\mathcal S=W(\mathfrak{sp}_6,4)$, a WZW category with 35 simple classes.
+Its nontrivial invertible simple $J$ satisfies $J^2=1$ and has trivial self-braiding.
+Condense the [algebra $\mathbf 1\oplus J$](../CatLib/Models/WZW/SymplecticFour/Local.lean)
+and call the local category $\mathcal E$.
+
+For a suitable Galois automorphism $\gamma$, the construction forms
+
+$$
+\mathcal D=(\mathcal E^\gamma)^{\boxtimes 3}\boxtimes\mathcal E^{\mathrm{rev}}.
+$$
+
+Two calculations give different pieces of information about $\mathcal D$.
+
+1. The [Ising Witt identities](../papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/Impl/Witt.lean)
+   give $[\mathcal D]=0$. Thus $\mathcal D$ is the braided center of some fusion category $\mathcal C$.
+2. The [Gauss sum calculation](../papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/README.md#the-symplectic-example)
+   gives charge $-1$ for the unique pivotal structure on $\mathcal D$.
+   A pivot on $\mathcal C$ would induce a structure of charge $+1$ on the center.
+
+Consequently $\mathcal C$ has **no pivotal structure**. The [center obstruction](../papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/Impl/Obstruction.lean)
+uses the charge of an induced pivotal structure, including the nonspherical case.
+Applying the [fourfold cover](../papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/Impl/Quarter.lean)
+then gives a pivotal category of four times the rank that admits no spherical structure.
+
+### Exact factorization
+
+Let $\mathcal A,\mathcal B$ be tensor subcategories of a finite tensor category
+$\mathcal C$ over an algebraically closed field of arbitrary characteristic.
+Assume $\mathcal A\cap\mathcal B=\mathrm{Vec}$. For simple $X\in\mathcal A$ and
+$Y\in\mathcal B$, the product $X\otimes Y$ is simple. Moreover,
+
+$$
+\operatorname{FPdim}(\mathcal A)\operatorname{FPdim}(\mathcal B)
+\leq\operatorname{FPdim}(\mathcal C),
+$$
+
+with equality exactly for an exact factorization. These are CatLib's affirmative
+answers to [Basak and Gelaki’s Questions 3.4 and 3.12](../papers/P20220215_Basak_Gelaki_FiniteFactorizations/README.md).
+
+The nonsemisimple case requires control of subquotients. For a fixed object $Z$
+the proof [minimizes a ratio of dimensions](../CatLib/TensorCategory/Factorization/PairMinimum.lean)
+over nonzero projectives $P$ and $Q$ on the two sides. Additivity reduces the
+minimum to finitely many indecomposable pairs. The resulting
+[quotient argument](../CatLib/TensorCategory/Factorization/OrbitQuotient.lean)
+is available even before imposing trivial intersection.
 
 ## Fusion categories
 
-### Which fusion rules can actually occur?
+### Fusion rules in ranks two through five
 
 Choose representatives $X_i$ for the simple objects of a fusion category $\mathcal C$.
 The **rank** is the number of simple classes. The **fusion rules** are the integers
@@ -38,6 +344,11 @@ isomorphism preserving that basis.
 | [2](../CatLib/Classification/RankTwo/MainTheorem.lean) | **2** | $1$ | $(5+\sqrt{5})/2$ |
 | [3](../CatLib/Classification/RankThree/Consequences.lean) | **5** | $2$ | $6+2\sqrt{3}$ |
 | [4](../papers/P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4/Impl/Classification.lean) | **15** | $6$ | $24+12\sqrt{3}$ |
+| [5](../CatLib/Classification/RankFive/Classification.lean) | **17** | $4$ | $48+24\sqrt{3}$ |
+
+The [combined theorem](../CatLib/Classification/RankFive/Realizations.lean)
+identifies the quotient by relabeling with a set of **39 tables**. Each entry has a
+unitary realization. The count identifies categories with the same fusion rules even when their associators differ.
 
 **Rank two.** Every rule $X^2=1+nX$ with $n$ a nonnegative integer defines an associative based ring.
 Only $n=0$ and $n=1$ occur in a complex fusion category. The [pointed and Fibonacci models](../CatLib/Models/RankTwo/Realizations.lean)
@@ -54,6 +365,13 @@ simples form a cyclic group generated by $g$, and the remaining simple $X$ satis
 $X^2=1+g+g^2+6X$. Every categorifiable rank-four table has a pseudo-unitary realization.
 The [exhaustive census](../docs/papers/GrothendieckRings.md) has a separate build target.
 
+**Rank five.** The largest fusion multiplicity drops from six to four.
+The two near-group tables with four invertible classes attain four, one for the
+cyclic group and one for the Klein group. A different table, the Izumi
+equivariantization, [uniquely attains the dimension bound](../CatLib/Classification/RankFive/Classification.lean).
+The proof separates the weakly integral case and uses the degree of the
+Frobenius–Perron dimension field to treat the remaining cases.
+
 **Prime modular categories of ranks two through five.** Over ℂ the rank, the number
 of invertible simples and the number of self-dual simples together determine
 the [based Grothendieck ring](../CatLib/Classification/Modular/Grothendieck.lean).
@@ -64,12 +382,11 @@ Its [multiplication table](../CatLib/Models/WZW/SpecialLinearThree/IntegralRows.
 is computed by following the vector representation and its dual through the full
 fifteen-weight alcove.
 
-In higher ranks, some conclusions hold without an exhaustive classification. For example,
-[no rank-five fusion table](../results/LowRankFusionRings.lean) contains the Ising or even E₆ ring
-as a based subring. The same reader distinguishes these general obstructions from bounds
-proved for the catalogs of 17 rank-five and 61 rank-six tables.
+The [rank-six reader](../results/LowRankFusionRings.lean) distinguishes restrictions
+on fusion subrings from counts in the 61-entry catalog. The catalog counts alone
+do not establish exhaustiveness.
 
-### What does dimension force?
+### Dimension and solvability
 
 Write $d_i=\operatorname{FPdim}(X_i)$ for the positive dimension character and
 $\operatorname{FPdim}(\mathcal C)=\sum_i d_i^2$. A single number can determine a grading,
@@ -111,7 +428,39 @@ The [Frobenius divisibility reader](../results/FrobeniusDivisibility.lean) also 
 masses and the well-ordering of index values. The [proof guide](../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/README.md)
 lists the four geometric inputs used in the general divisibility reduction.
 
-### Why are there only finitely many categorifications?
+### Frobenius spectra from asymptotic traces
+
+In the arithmetic part of the divisibility project, two coefficient realizations can
+live on spaces of different dimensions. CatLib compares their spectra using only
+traces. For invertible complex endomorphisms of finite-dimensional spaces, suppose
+that for every $n>0$,
+
+$$
+\operatorname{tr}(S^n)-\operatorname{tr}(T^n)
+=\operatorname{tr}(U^n)-\operatorname{tr}(V^n).
+$$
+
+Then the eigenvalue multisets of $S$ and $V$ together equal those of $U$ and $T$
+together. [Separate the two terms by weights](../CatLib/FusionCategory/Frobenius/AlternatingRoots.lean)
+and one recovers the individual characteristic polynomials. Invertibility matters
+because all positive moments miss the eigenvalue zero.
+
+The [asymptotic theorem](../CatLib/FusionCategory/Frobenius/MomentError.lean)
+allows errors. For a finite set of distinct complex numbers and $R>0$,
+
+$$
+\sum_z a_z z^n=o(R^n)\quad\Longrightarrow\quad
+a_z=0\quad\text{whenever }|z|\ge R.
+$$
+
+Shift the moments by finitely many integers. Linear combinations of those shifts
+insert any polynomial in $z$ into the sum. Lagrange interpolation isolates a single
+eigenvalue, even on the boundary $|z|=R$. This lets the [rigidity argument](../CatLib/FusionCategory/Frobenius/SimpleWeights.lean)
+compare leading weights without knowing the entire error term. The
+[arithmetic guide](../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/Arithmetic.md)
+records which geometric inputs the general divisibility theorem still requires.
+
+### Ocneanu rigidity and finiteness
 
 Fix a finite based ring. **Ocneanu finiteness** says that only finitely many complex
 fusion categories realize it, up to linear tensor equivalence. The proof passes through
@@ -154,39 +503,6 @@ $|A|\tau^2=1$ determine the associator. Its largest block is the Fourier matrix
 $(\tau\chi(a,b)^{-1})_{a,b\in A}$. Tensor equivalence amounts to an isometry of
 bicharacters and equality of the scalars. At $A=\mathbb Z/2$, the positive choice of
 $\tau$ recovers the [Ising associator](../CatLib/Models/Ising/TambaraYamagami.lean).
-
-### Pivotal height
-
-A pivotal structure identifies the identity functor with the double dual, compatibly
-with tensor products. It is spherical when the left and right traces agree.
-The [Lin–Wang–Zheng formalization](../papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/README.md)
-constructs a fusion category with no pivotal structure and a pivotal fusion category
-with no spherical structure.
-
-[Shen’s pivotal height](https://hexagonmath.org/2612.02792v2) distinguishes the intermediate
-possibilities. Height zero means sphericality is possible. Infinite height means no pivot
-exists. At a finite height $r$, the [least possible order of the slope](../results/PivotalHeight.lean),
-which compares left and right dimensions, is exactly $2^r$.
-
-For a positive integer $N$, the [root-cover formula](../CatLib/FusionCategory/Sphericalization/RootFormula.lean) is
-
-$$
-h(\mathcal C_N)=\min\{h(\mathcal C),v_2(N)\}.
-$$
-
-Start with a nonpivotal category and take $N=1,2,4,8,\ldots$. The resulting categories
-have heights $0,1,2,3,\ldots$. Even fixing the rank and universal grading group together
-cannot recover this invariant. The [simultaneous realization theorem](../papers/P20261216_Shen_PivotalHeight/Impl/Simultaneous.lean)
-realizes any finite list of heights, including infinity, at a common rank with isomorphic
-universal grading groups.
-
-How small can the rank be? At positive finite height $r$, each component of a
-faithful grading has [at least two simple classes](../CatLib/FusionCategory/Grading/SlopeRank.lean).
-This gives a lower bound of $2^{r+1}$. Direct Ising gluing reaches
-[rank 24 at height one](../papers/P20261216_Shen_PivotalHeight/Impl/Existence.lean),
-the minimum within that construction. With the two symplectic factors fixed and a
-pointed third factor, [rank $24\cdot 2^r$](../papers/P20261216_Shen_PivotalHeight/Impl/SmallRanks.lean)
-is attained for every $r\geq 0$. All $2^r$ pivots have slope order $2^r$.
 
 ## Modular tensor categories
 
@@ -267,23 +583,9 @@ The left side counts copies of a simple in an actual tensor product. CatLib also
 to realize a datum by a category. The [Hopf-link conventions](../CatLib/Modular/HopfLink.lean)
 explain where a dual label or an inverse twist enters the formulas.
 
-**When does a modular datum come from a category?** Let $D$ be a finite
-`ModularDatum` over an algebraically closed field. The integral row basis
-determines the fusion multiplicities, so it also determines the sizes of the
-recoupling and crossing matrices. CatLib proves the [realization criterion](../CatLib/Modular/DatumIdeal.lean)
-
-$$
-D \text{ admits a categorification} \quad\Longleftrightarrow\quad
-1 \notin D.\mathrm{realizationIdeal}.
-$$
-
-The ideal includes the pentagon and both hexagons. Two additional equations
-control the double braiding on each channel and the crossing at the vacuum.
-Together they recover the prescribed twists and dimensions, and balancing
-recovers the entire Hopf-link matrix. For [raw matrices](../CatLib/Modular/JointIdeal.lean)
-one also has to find compatible multiplicities and duality. The
-[proof guide](ModularLifts.md#recognition-by-matrix-equations) explains why
-the test is finite for each choice of those data.
+The [reconstruction theorem](#modular-reconstruction) runs in the opposite direction.
+It starts with numerical data, determines the fusion spaces and recovers the category
+from a solution of the associator and crossing equations.
 
 ### Indicators and the congruence subgroup theorem
 
@@ -300,7 +602,7 @@ The [higher indicators](../results/IndicatorsAndCongruence.lean) use rotation on
 tensor spaces. Rotation through $m$ steps on an $m$-fold tensor power is the identity,
 so its trace lies in $\mathbb Q(\zeta_m)$.
 
-**How large a congruence quotient does the modular action need?**
+**Exact congruence level.**
 Vafa’s theorem gives finite order for each simple twist. Let $N$ be the least common
 multiple of these orders. For the projective modular representation $\bar\rho$, CatLib
 proves the [exact-level criterion](../CatLib/FusionCategory/Center/ProjectiveCongruence.lean)
@@ -312,7 +614,7 @@ $$
 The projective image is finite. For the center of a spherical category, the normalized
 linear action itself descends to $\mathrm{SL}_2(\mathbb Z/N\mathbb Z)$.
 
-### Why a rank bound suffices
+### Modular rank-finiteness
 
 **Modular rank-finiteness.** For every $r$, there are only finitely many complex modular
 tensor categories of rank at most $r$, up to linear ribbon equivalence. Neither weak
@@ -425,34 +727,6 @@ theorem no_lagrangian_of_nontrivial_charge
 
 </details>
 
-### How a WZW category leads to a nonpivotal example
-
-The [pivotal height](#pivotal-height) examples use the preceding results together.
-Start with $\mathcal S=W(\mathfrak{sp}_6,4)$, a WZW category with 35 simple classes.
-Its nontrivial invertible simple $J$ satisfies $J^2=1$ and has trivial self-braiding.
-Condense the [algebra $\mathbf 1\oplus J$](../CatLib/Models/WZW/SymplecticFour/Local.lean)
-and call the local category $\mathcal E$.
-
-For a suitable Galois automorphism $\gamma$, the construction forms
-
-$$
-\mathcal D=(\mathcal E^\gamma)^{\boxtimes 3}\boxtimes\mathcal E^{\mathrm{rev}}.
-$$
-
-Two calculations give different pieces of information about $\mathcal D$.
-
-1. The [Ising Witt identities](../papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/Impl/Witt.lean)
-   give $[\mathcal D]=0$. Thus $\mathcal D$ is the braided center of some fusion category $\mathcal C$.
-2. The [Gauss sum calculation](../papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/README.md#the-symplectic-example)
-   gives charge $-1$ for the unique pivotal structure on $\mathcal D$.
-   A pivot on $\mathcal C$ would induce a structure of charge $+1$ on the center.
-
-Consequently $\mathcal C$ has **no pivotal structure**. The positivity hypothesis in the
-Lean example above matters here. The [center obstruction](../papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/Impl/Obstruction.lean)
-uses the charge of an induced pivotal structure, including the nonspherical case.
-Applying the [fourfold cover](../papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/Impl/Quarter.lean)
-then gives a pivotal category of four times the rank that admits no spherical structure.
-
 ### Gauging a finite symmetry
 
 Let a finite group $G$ act by tensor autoequivalences $T_g$ of $\mathcal C$.
@@ -469,6 +743,11 @@ CatLib recovers $\mathcal C$ by taking modules over the induced unit. For a
 $G$-crossed braided fusion category it also proves an exact criterion for **gauging**.
 The gauged category is nondegenerate if and only if the grading is faithful and
 the neutral component is nondegenerate.
+
+For a fixed group the [biequivalence theorem](../CatLib/TensorCategory/Crossed/Gauging/Biequivalence.lean)
+also tracks the marked copy of $\operatorname{Rep}(G)$, the functors preserving the
+marking and the transformations between them. Both composites are equivalent to
+the identity by pseudonatural transformations with invertible modifications.
 
 ## Fusion 2-categories
 
@@ -497,7 +776,6 @@ $$
 \qquad X\longmapsto\operatorname{Hom}_{\mathcal B}(G,X).
 $$
 
-Can one choose $G$ without searching through the objects of $\mathcal B$?
 For a connected finite semisimple 2-category, **any simple object works**.
 For a fusion 2-category, the tensor unit gives a canonical candidate.
 
@@ -559,7 +837,7 @@ theorem dimension_one_iff_one_simple_loop
 
 </details>
 
-### When is a braiding impossible?
+### The loop obstruction to braiding
 
 The loop category of a fusion 2-category is braided even before a braiding on the
 2-category has been chosen. A braiding one level higher forces the loop braiding to
@@ -664,7 +942,7 @@ for spherical prefusion 2-categories and singular combinatorial four-manifolds.
 
 ## Try CatLib
 
-**When must a fusion category be multiplicity-free?**
+**A multiplicity bound from rationality.**
 
 In a complex fusion category of rank three with rational global Frobenius–Perron dimension,
 no simple object can appear twice in a tensor product of simples.

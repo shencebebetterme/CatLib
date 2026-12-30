@@ -7,16 +7,16 @@ or a reduction with explicit hypotheses.
 
 [Project overview](../README.md) · [Theorems by subject](../results/README.md) · [Thematic guide](../docs/papers/README.md) · [52-paper audit](../docs/papers/Expansion.md#running-the-checks)
 
-## Follow a proof across papers
+## Research contributions and their sources
 
-| Start here | Continue to |
+| Source theorem | Further results in CatLib |
 | --- | --- |
 | [Lin, Wang and Zheng](P20261213_Lin_Wang_Zheng_PivotalAndSpherical/README.md) construct a fusion category with no pivotal structure using a WZW model, Witt identities and a Gauss sum. | [Shen’s pivotal height hierarchy](P20261216_Shen_PivotalHeight/README.md) realizes every finite height and infinity. [Theorem B](P20261216_Shen_PivotalHeight/Impl/Simultaneous.lean) holds the rank and universal grading group fixed across any finite selection. |
 | [Davydov, Müger, Nikshych and Ostrik](P2010_DavydovEtAl_WittGroup/Main.lean) relate local modules, centers and Witt classes. | [Condensation in stages](../docs/CondensationChains.md#reading-davydovmügernikshychostrik) compares the source statements with the Lean results on quotient functors and maps between them. |
 | [Reutter](P20190624_Reutter_Unitarity/Main.lean) proves uniqueness of unitary structures and unitarizes tensor equivalences. | [Tensor functors and diagrams](../results/UnitaryCategories.lean) include noninvertible functors. [Unitarizability and Witt classes](../docs/UnitaryWitt.md) explains the role of the Drinfeld center. |
 | [Grothendieck rings in ranks two through four](../docs/papers/GrothendieckRings.md) combine realizations and obstructions. | The [rank-five proof](../CatLib/Classification/RankFive/Classification.lean) adds seventeen tables. The [combined catalog](../CatLib/Classification/RankFive/Realizations.lean) supplies a unitary model for every table. |
 
-## Check the scope of a result
+## Proof scope and source comparisons
 
 * **A question answered.** [Basak and Gelaki, Questions 3.4 and 3.12](P20220215_Basak_Gelaki_FiniteFactorizations/README.md)
   give two examples where the Lean development proves statements posed as questions.
@@ -27,7 +27,7 @@ or a reduction with explicit hypotheses.
 * **A source comparison.** The [expansion tracker](../docs/papers/Expansion.md) records
   source corrections, hypotheses, remaining gaps and commands for auditing individual readers.
 
-## Browse by date
+## Chronological catalog
 
 Each title opens a paper folder. **Lean** opens its entry point and **Guide** describes the proof coverage.
 
