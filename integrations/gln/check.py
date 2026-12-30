@@ -50,12 +50,13 @@ STAGES = {
         "FiberTrace", "FiberWeights", "MixedBounds", "MixedFiber", "CurveWeights",
         "PointCurves", "VerticalFamily", "CohomologyTower",
         "SliceCompanions", "FiniteSlicing", "InertiaDescent", "OpenCompanions",
+        "SectionResidues", "TowerResidues", "CurveResidues",
+        "GaloisWeights", "CoverWeights", "InertiaPowers", "CurveDuality",
+        "GaloisDegree", "GaloisCosets", "DetectingCurves",
         "SphereWeights", "BoundaryWeights", "RigidityGeometry", "Fibrations", *BRAID_CLIENTS,
         "LocalFrobenius", "LocalModels", "BraidLabels", "PrimeSubgroup", "Ordering",
         "MarkedTests", "DiskCurves", "Interpolation", "TowerDensity", "OpenBraidTests",
-        "PolynomialCuts", "PolynomialLines", "GaloisDegree", "BranchTests", "ColoredTests",
-        "SectionResidues", "TowerResidues", "CurveResidues",
-        "GaloisWeights", "CoverWeights", "InertiaPowers", "CurveDuality",
+        "PolynomialCuts", "PolynomialLines", "BranchTests", "LineDetection", "ColoredTests",
     ]),
 }
 FLAGS = [

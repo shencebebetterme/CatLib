@@ -58,7 +58,7 @@ structure MarkedTests (M : MarkedFrobenius S r t) (A : M.OpenAction e)
   boundary : ∀ x ∈ mark G t '' S, ∃ b,
     frobeniusPower M.openAction e x = b*x^(t^e)*b⁻¹ ∧
     BoundaryPoint t X.forward ((U.embed (M.projection b))⁻¹ * U.lift)⁻¹
-  sphere : DetectingSphere U.embed X.forward t (t^e) U.lift
+  detection : Detection U.embed X.forward t (t^e) U.lift
 
 /-- The tower in the direct construction can also be supplied by
 `LocalPair.ordered_tower`. -/
@@ -75,7 +75,7 @@ theorem MarkedTests.fibrations [Fact ℓ.Prime] (h : MarkedTests M A U X p ℓ) 
     rw [map_mul,map_inv,M.push_lift]
     exact point
   rw [M.push_lift]
-  exact h.sphere
+  exact h.detection
 
 def Tested (S : Set G) (r e ℓ : ℕ) : Prop :=
   ∃ᶠ p : ℕ in atTop, ∃ (_ : Fact p.Prime),

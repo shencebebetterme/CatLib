@@ -26,7 +26,7 @@ variable {G : Type} [Group G] {S : Set G} {r e t p ℓ : ℕ} [Fact p.Prime]
   {M : MarkedFrobenius S r t} {A : M.OpenAction e} {U : M.QuotientAction e}
   {Z : FrobeniusPoints A.Total}
 
-/-- All tests except the detecting sphere are taken on the open space. -/
+/-- Test the open group and detect deformations on the power quotient. -/
 structure OpenBraidTests (M : MarkedFrobenius S r t) (A : M.OpenAction e)
     (U : M.QuotientAction e) (Z : FrobeniusPoints A.Total) (p ℓ : ℕ) [Fact p.Prime] : Prop where
   listed : Listed Z
@@ -36,7 +36,7 @@ structure OpenBraidTests (M : MarkedFrobenius S r t) (A : M.OpenAction e)
     (A := ProfiniteGrp.of A.Total) t (t^e) A.embed E A.lift ∧
     ∀ x d, (x,d) ∈ E → x⁻¹ ∈ Z.forward
   disks : ∀ x ∈ mark G t '' S, DiskCurve M A U Z p ℓ x
-  sphere : DetectingSphere U.embed (projectPoints Z (M.push A U)).forward t (t^e) U.lift
+  detection : Dense Z.forward → Detection U.embed (projectPoints Z (M.push A U)).forward t (t^e) U.lift
 
 theorem OpenBraidTests.dense (h : OpenBraidTests M A U Z p ℓ)
     (nt : Nontrivial (primeCompletion G t)) : Dense Z.forward := by
@@ -53,12 +53,12 @@ theorem OpenBraidTests.marked [Fact t.Prime] (h : OpenBraidTests M A U Z p ℓ)
   obtain ⟨E,T,mem⟩ := h.vertical
   refine ⟨OpenConstruction.marked h.listed (h.through.finite h.listed (h.dense nt)) h.tower
     (fun x hx => (h.disks x hx).inertia),⟨E,T,?_⟩,
-    fun x hx => (h.disks x hx).boundary,h.sphere⟩
+    fun x hx => (h.disks x hx).boundary,h.detection (h.dense nt)⟩
   intro x d m
   exact ⟨_,mem x d m,map_inv _ _⟩
 
-/-- A formulation using only interpolation, towers, branches and the
-detecting sphere on the marked models. -/
+/-- A formulation using only interpolation, towers, branches and a
+detection test on the marked models. -/
 def OpenConfigurationTests : Prop :=
   ∀ {I : Type 1} {n : ℕ}, 4 ≤ n → ∀ (w : Fin n → I) (r e ℓ : ℕ),
     0 < r → 0 < e → ℓ.Prime →

@@ -133,8 +133,9 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   This result concerns the open groups before imposing inertia powers.
 * [RigidityGeometry](RigidityGeometry.lean) proves preservation of
   rigidity for pure, geometrically irreducible systems with matching
-  point tests. It uses the open tower, inertia powers and a surjective
-  punctured-sphere test. [SphereWeights](SphereWeights.lean) bounds H¹
+  point tests. It uses the open tower, inertia powers and either
+  finite-quotient detection or a surjective punctured-sphere test.
+  For the latter, [SphereWeights](SphereWeights.lean) bounds H¹
   of the test group using a geometric surjection from an affine curve.
   [PowerRigidity](../../CatLib/FusionCategory/Frobenius/PowerRigidity.lean)
   combines this bound with the parabolic cup product and the exclusion of
@@ -155,6 +156,13 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   for the upper bound, [CoverWeights](CoverWeights.lean) for a power
   of Frobenius on the small cover, and [InertiaPowers](InertiaPowers.lean)
   for the error in its action on inertia.
+* [DetectingCurves](DetectingCurves.lean) now gives an alternative to
+  the sphere. A nonzero eigenclass remains nonzero on any subgroup
+  hitting [one finite quotient](../../CatLib/FusionCategory/Frobenius/FiniteSpan.lean).
+  [GaloisCosets](GaloisCosets.lean) gets the required geometric cosets
+  from an arithmetic quotient. [LineDetection](LineDetection.lean)
+  uses the original polynomial maps. Their point at infinity provides
+  the rational puncture for the weight argument.
 * In [OpenBraidTests](OpenBraidTests.lean) the same curves give
   [density](TowerDensity.lean) for the companion and comparison of
   cohomology for rigidity. [Interpolation](Interpolation.lean) only
@@ -174,14 +182,14 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   points. For [a rational branch](BranchTests.lean) it suffices to find
   a conjugate of the mark in the inertia image. The theorem
   `theorem11_of_colored_tests` still requires the geometric realization
-  of these maps, the two towers, the detecting sphere and the three
-  categorical inputs.
+  of these maps and branches, the two towers and the three categorical
+  inputs. It requires no additional detection hypothesis.
 * [`theorem11_of_marked`](MarkedTests.lean) **remains conditional**.
   The arithmetic input `ConfigurationTests` asks for compatible point
   lists, curves of bounded complexity mapping onto prescribed finite
   quotients through each fixed point and every sufficiently high degree
   point, a tower for congruences, descent by inertia, and the open
-  and sphere tests for rigidity on the constructed groups. Realizing
+  and detection tests for rigidity on the constructed groups. Realizing
   these tests for colored configurations remains open. The other inputs
   are `RemainingCenterBraids`, `PentagonTests` and `RemainingBoundary`.
   [Fibrations](Fibrations.lean) allows other geometric groups satisfying
@@ -218,6 +226,7 @@ lake build papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main \
   CatLib.FusionCategory.Frobenius.FrobeniusLifts \
   CatLib.FusionCategory.Frobenius.PowerRigidity \
   CatLib.FusionCategory.Frobenius.CoverDuality \
+  CatLib.FusionCategory.Frobenius.FiniteDetection \
   CatLib.FusionCategory.Frobenius.BraidQuotient \
   Mathlib.Topology.Algebra.Group.OpenMapping \
   CatLib.FusionCategory.Frobenius.CompletedPlace \

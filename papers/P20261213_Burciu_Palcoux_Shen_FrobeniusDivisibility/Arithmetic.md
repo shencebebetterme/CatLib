@@ -583,6 +583,28 @@ give q |λ|² = 1 on the original curve.
 [Tests/FrobeniusResidues.lean](../../Tests/FrobeniusResidues.lean)
 checks the ordinary declarations and their axioms.
 
+### Choosing the curve after the eigenclass
+
+The colored chart does not need the additional sphere test. Suppose
+a continuous cocycle z for an action ρ has nonzero class. Take a
+[basis of the span](../../CatLib/FusionCategory/Frobenius/FiniteSpan.lean)
+of the pairs (ρ(g) − 1, z(g)) consisting of actual samples. Perturb
+the chosen elements in small cosets. The determinant in dual coordinates
+remains nonzero. If one vector solved the coboundary equations for all
+the perturbed samples it would solve them for the entire span. Thus one
+finite quotient [detects the eigenclass](../../CatLib/FusionCategory/Frobenius/FiniteDetection.lean).
+
+[Enlarge the arithmetic quotient](../../CatLib/FusionCategory/Frobenius/GeometricCosets.lean)
+so the degrees that map to zero kill every element of the original
+finite quotient by exponentiation. Use [polynomial interpolation](../../integrations/gln/LineDetection.lean)
+to hit this larger quotient. For each desired geometric coset,
+[Chebotarev on the curve](../../integrations/gln/GaloisCosets.lean)
+supplies a Frobenius there. Divide by the corresponding power of
+Frobenius at infinity to get a geometric element in the desired coset.
+The pulled back class now contradicts the strict upper bound by
+[the middle weight theorem](../../integrations/gln/DetectingCurves.lean).
+This works one class at a time.
+
 ## Remaining arithmetic input
 
 The [optional gln build](../../integrations/gln/README.md) proves the
@@ -623,9 +645,8 @@ The [integrated statement](../../integrations/gln/ColoredTests.lean)
 `Gln.theorem11_of_colored_tests` checks the axioms of the result.
 The missing step is to realize the Frobenius classes and pullbacks
 on the colored chart in the constructed Galois action. This includes
-identifying the meridians in inertia at rational branches, constructing
-the towers for congruences and cohomological comparison, and providing
-a [detecting sphere](../../integrations/gln/RigidityGeometry.lean).
+identifying the meridians in inertia at rational branches and constructing
+the towers for congruences and cohomological comparison.
 The classes and pullbacks can be chosen before both coefficient primes.
 The more general [marked tests](../../integrations/gln/MarkedTests.lean)
 also allow other choices of point classes and curves.

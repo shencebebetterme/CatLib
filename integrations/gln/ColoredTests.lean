@@ -4,7 +4,7 @@ Authors: shence
 Created: 2026-12-31 02:15:11 +08:00
 -/
 import integrations.gln.OpenBraidTests
-import integrations.gln.BranchTests
+import integrations.gln.LineDetection
 import CatLib.FusionCategory.Frobenius.ColoredCoordinates
 
 /-! # Specialization on the colored configuration chart
@@ -12,7 +12,7 @@ import CatLib.FusionCategory.Frobenius.ColoredCoordinates
 The geometric data on the principal open can be chosen before either
 coefficient prime. The chart supplies the finite point lists in every
 degree. Its polynomial maps suffice for interpolation and the boundary
-tests. The three categorical inputs are kept explicit.
+tests. They also detect rigidity on the geometric power quotient. The three categorical inputs are kept explicit.
 -/
 
 noncomputable section
@@ -39,13 +39,15 @@ structure ChartTests (M : MarkedFrobenius S r t) (A : M.OpenAction e)
   vertical : ∃ E : Set (A.Total × ℕ), CohomologyTower (B := primeCompletion G t)
     (A := ProfiniteGrp.of A.Total) t (t^e) A.embed E A.lift ∧
     ∀ x d, (x,d) ∈ E → x⁻¹ ∈ (C.tests b).forward
-  sphere : DetectingSphere U.embed (projectPoints (C.tests b) (M.push A U)).forward t (t^e) U.lift
 
 theorem ChartTests.openTests [Fact p.Prime] [Fact ℓ.Prime] (h : ChartTests M A U C b)
     (card : Nat.card k = t^e) (hp : p ≠ t) (hl : ℓ ≠ t) :
     OpenBraidTests M A U (C.tests b) p ℓ :=
   ⟨⟨C.lists b,rfl⟩,h.curves.interpolation b hp hl,h.tower p ℓ Fact.out Fact.out hp hl,
-    h.vertical,fun x hx => (h.branches x hx).disk hp hl card h.degree b,h.sphere⟩
+    h.vertical,fun x hx => (h.branches x hx).disk hp hl card h.degree b,fun d => by
+      apply Or.inl
+      rw [← card]
+      exact h.curves.detect b d (A.induced_continuous U _ _) (M.push_onto A U) h.degree⟩
 
 /-- The finite-field tests for monic factors of the indicated degrees
 with separable product. The coefficient index type has n elements even
