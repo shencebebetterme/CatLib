@@ -5,8 +5,7 @@ Created: 2026-12-30 18:08:14 +08:00
 -/
 module
 
-public import Mathlib.LinearAlgebra.Lagrange
-public import Mathlib.Analysis.Complex.Basic
+public import CatLib.FusionCategory.Frobenius.MomentError
 
 /-! # Recovering the top two weights from point counts
 
@@ -103,6 +102,29 @@ theorem dimensions (hm : 0 < M) (hh : M < H)
     (h : ∀ m : ℕ, 0 < m → P.moment m = Q.moment m) : a = c ∧ b = d := by
   have u := P.test_eq_of_moments Q h (circle H) (by simp [circle,(hm.trans hh).ne])
   have v := P.test_eq_of_moments Q h (circle M) (by simp [circle,hm.ne])
+  rw [P.high hh,Q.high hh] at u
+  rw [P.middle hh,Q.middle hh,neg_inj] at v
+  exact ⟨Nat.cast_injective (R := ℂ) u,Nat.cast_injective (R := ℂ) v⟩
+
+open Filter Topology in
+/-- Two asymptotic moment formulas give the same multiplicities as
+soon as the error is little-o of the smaller of the two main radii. -/
+theorem dimensions_of_limit (hm : 0 < M) (hh : M < H)
+    (h : Tendsto (fun m : ℕ => (P.moment m - Q.moment m) / (M : ℂ) ^ m) atTop (𝓝 0)) :
+    a = c ∧ b = d := by
+  let s := (P.finite.union Q.finite).toFinset
+  have support : ∀ {f g : ℂ → ℂ}, Set.EqOn f g (s : Set ℂ) →
+      (P.test - Q.test) f = (P.test - Q.test) g := by
+    intro f g eq
+    have e : Set.EqOn f g (P.nodes ∪ Q.nodes) := fun z hz =>
+      eq ((P.finite.union Q.finite).mem_toFinset.mpr hz)
+    rw [LinearMap.sub_apply,LinearMap.sub_apply,P.test_eq (fun _ hx => e (.inl hx)),
+      Q.test_eq (fun _ hx => e (.inr hx))]
+  have eq (r : ℝ) (hr : M ≤ r) : P.test (circle r) = Q.test (circle r) :=
+    sub_eq_zero.mp (SpectralTest.cancel support hm h (circle r)
+      (fun z hz => by simp [circle,(hz.trans_le hr).ne]))
+  have u := eq H hh.le
+  have v := eq M le_rfl
   rw [P.high hh,Q.high hh] at u
   rw [P.middle hh,Q.middle hh,neg_inj] at v
   exact ⟨Nat.cast_injective (R := ℂ) u,Nat.cast_injective (R := ℂ) v⟩
