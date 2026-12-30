@@ -1,34 +1,40 @@
 # CatLib
 
-**A Lean 4 Library for Tensor Categories, Higher Categories and Topological Quantum Theory**
+**Tensor categories, quantum groups, higher categories and topological quantum theory in Lean 4**
 
 [![Lean 4.35.0](https://img.shields.io/badge/Lean-4.35.0-315B7D)](lean-toolchain)
 [![Mathlib 4.35.0](https://img.shields.io/badge/Mathlib-4.35.0-366B60)](lakefile.toml)
 [![EGNO direct result checks](https://img.shields.io/badge/EGNO%20direct%20checks-400%2F401-366B60)](books/Etingof_Tensor_Categories/Coverage.md)
 
-*From categorical foundations to formally verified mathematical research.*
+Can two complex fusion categories have the same rank and isomorphic universal grading groups
+while one admits a spherical structure and the other admits **no pivotal structure at all**?
 
-CatLib is, to our knowledge, the largest formal library dedicated to tensor category theory.
-Built on Mathlib, it lets you use the same definitions of fusion, braiding and duality to
-construct WZW categories, classify fusion rings and prove new theorems about topological order.
+**Yes.** Pick any finite list of pivotal heights, including infinity. CatLib constructs
+categories realizing all of them at a common rank with the same universal grading group
+up to isomorphism. [Read the theorem](papers/P20261216_Shen_PivotalHeight/Impl/Simultaneous.lean)
+or [follow the construction](#from-a-quantum-group-to-a-nonpivotal-fusion-category).
 
-| [Browse theorems](results/README.md) | [Explore research papers](papers/README.md) | [Read EGNO](books/Etingof_Tensor_Categories/Coverage.md#coverage-by-chapter) |
+Built on Mathlib, CatLib connects quantum groups, fusion categories and higher Morita
+theory through shared definitions. The same WZW models used to compute fusion rules
+also supply the examples behind this theorem.
+
+| [Theorem index](results/README.md) | [Paper catalog](papers/README.md) | [EGNO, chapter by chapter](books/Etingof_Tensor_Categories/Coverage.md#coverage-by-chapter) |
 | --- | --- | --- |
-| **56 subjects** organized by mathematical question | **175 indexed papers** with Lean readers | **99.75%** of numbered results have direct Lean checks |
+| **56 subjects** with Lean declarations | **175 indexed papers** with Lean readers | **398 fully proved** of 401 numbered results, two partial and one withdrawn |
 
-[Mathematical highlights](docs/MathematicalHighlights.md) · [Try CatLib](#try-catlib) · [Proof coverage](#proof-coverage-and-verification) · [Install](#build-catlib) · [Choose an import](docs/UsingCatLib.md)
+[Try CatLib](#try-catlib) · [Mathematical highlights](docs/MathematicalHighlights.md) · [Choose an import](docs/UsingCatLib.md) · [Verify the proofs](#proof-coverage-and-verification) · [Build](#build-catlib)
 
 <!-- core-stats -->
 | Core modules | Definitions | Theorems and lemmas | Lines of Lean code |
 | ---: | ---: | ---: | ---: |
-| **21,268** | **42,079** | **111,719** | **1,887,331** |
+| **21,308** | **42,138** | **111,942** | **1,891,129** |
 
 <details>
-<summary>Inside the core library and the 23,907 Lean files in the repository</summary>
+<summary>Inside the core library and the 23,949 Lean files in the repository</summary>
 
 | Core directory | Modules | Core directory | Modules |
 | --- | ---: | --- | ---: |
-| [FusionCategory](CatLib/FusionCategory/) | 5,966 | [Models](CatLib/Models/) | 1,354 |
+| [FusionCategory](CatLib/FusionCategory/) | 6,006 | [Models](CatLib/Models/) | 1,354 |
 | [TensorCategory](CatLib/TensorCategory/) | 3,401 | [Modular](CatLib/Modular/) | 861 |
 | [CategoryTheory](CatLib/CategoryTheory/) | 2,205 | [GroupTheory](CatLib/GroupTheory/) | 405 |
 | [TwoCategory](CatLib/TwoCategory/) | 1,514 | [RepresentationTheory](CatLib/RepresentationTheory/) | 393 |
@@ -42,21 +48,10 @@ The repository total also includes readers, tests, scripts and vendored librarie
 </details>
 <!-- /core-stats -->
 
-## Flagship achievements
+## From a quantum group to a nonpivotal fusion category
 
-### 01 · **Complete formalization of EGNO**
-
-Follow Etingof, Gelaki, Nikshych and Ostrik’s *Tensor Categories* through
-[all nine chapters](books/Etingof_Tensor_Categories/Etingof_Tensor_Categories.lean) in printed order.
-Lean directly checks **207/207 definitions** and **400/401 numbered results**.
-The [coverage register](books/Etingof_Tensor_Categories/Coverage.md#coverage-by-chapter)
-records **398 fully proved, two partially proved and one withdrawn**.
-The formalization also uncovered [two corrections to Chapter 8](#research-highlights).
-
-### 02 · WZW modular tensor categories for all simple Lie types
-
-Choose any of the four classical series or five exceptional types and any nonnegative
-integer level. Lean can already supply the modular tensor category.
+Start with **any simple Lie type and any nonnegative integral level**. These two
+declarations work for the four classical series and all five exceptional types, including $E_8$.
 
 ```lean
 import CatLib.Models.WZW
@@ -65,170 +60,180 @@ open CatLib CatLib.WZW CategoryTheory
 
 noncomputable section
 
-example (g : DynkinType) (k : ℕ) :
-    ModularTensorCategory ℂ (W g k) :=
-  inferInstance
+example (g : DynkinType) (k : ℕ) : ModularTensorCategory ℂ (W g k) := inferInstance
+example (g : DynkinType) (k : ℕ) : Weight g k ≃ SimpleClass (W g k) := (quantumModel g k).labels
 ```
 
-The [quantum-group construction](CatLib/Models/WZW/AllTypes.lean) identifies the simple objects
-with alcove weights and computes their dimensions, duals, twists, normalized S-matrix and
-Verlinde multiplicities. For example, in type $A_2$ at level 3, the adjoint simple occurs
-[exactly twice in its own tensor square](Tests/WZWAllTypes.lean).
+The [quantum group construction of Wess–Zumino–Witten (WZW) categories](CatLib/Models/WZW/AllTypes.lean) identifies the simples with alcove
+weights and computes duals, dimensions, twists, the normalized $S$-matrix and fusion
+multiplicities. In type $A_2$ at level three, for example, the adjoint simple occurs
+[exactly twice in its tensor square](Tests/WZWAllTypes.lean).
 
-For SU(2) at positive level the [ADE classification](results/ADEModuleGraphs.lean)
-includes E₇ at level 16 and E₈ at level 28. The
-[tensor category comparison guide](docs/TensorCategoryComparisons.md) explains
-which Temperley–Lieb and quantum group comparisons preserve the tensor structure.
-It also records the hypotheses behind the center, extension and character ring results.
+Now specialize to type $C_3$ at level four. In the [proof of Lin, Wang and Zheng’s construction](papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/README.md), two computations on the same category force opposite signs.
 
-### 03 · Classification of low-rank fusion rings
+1. **Start with 35 simple objects.** In $W(\mathfrak{sp}_6,4)$, the nontrivial invertible
+   simple $J$ has order two and trivial self-braiding. [Condense $\mathbf{1}\oplus J$](CatLib/Models/WZW/SymplecticFour/Local.lean)
+   and call the category of local modules $\mathcal E$.
+2. **Build a center.** For a suitable Galois automorphism $\gamma$, form
+   $\mathcal D=(\mathcal E^\gamma)^{\boxtimes 3}\boxtimes\mathcal E^{\mathrm{rev}}$.
+   The [Witt calculation](papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/Impl/Witt.lean)
+   gives $[\mathcal D]=0$, so $\mathcal D$ is braided equivalent to $Z(\mathcal C)$
+   for some fusion category $\mathcal C$.
+3. **Force a contradiction.** The unique pivotal structure on $\mathcal D$ has
+   [central charge $-1$](papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/README.md#the-symplectic-example).
+   A pivot on $\mathcal C$ would induce [charge $+1$ on its center](papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/Impl/Obstruction.lean).
+   Hence $\mathcal C$ has no pivot.
 
-Which multiplication tables can arise from complex fusion categories?
-Up to based-ring isomorphism, the answer is **two in rank 2, five in rank 3 and fifteen in rank 4**.
-The [classification proofs](docs/papers/GrothendieckRings.md) combine explicit realizations
-with obstructions to categorification. Already in rank two, $X^2=1+2X$ defines an associative
-based ring that no complex fusion category can realize.
+A [fourfold cover](papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/Impl/Quarter.lean)
+then gives a pivotal category with no spherical structure. Shen's
+[pivotal height hierarchy](papers/P20261216_Shen_PivotalHeight/README.md) extends this
+distinction to every finite height and infinity. Height zero means a spherical
+structure exists. Infinite height means no pivotal structure exists.
 
-### 04 · Rigidity and finiteness theorems
+## When do matrices come from a category?
 
-[Ocneanu rigidity](results/DavydovYetter.lean) follows from the vanishing of positive-degree
-Davydov–Yetter cohomology. Fixing the fusion rules leaves only
-[finitely many categorifications](results/OcneanuFiniteness.lean) up to linear tensor equivalence.
-For complex modular tensor categories, **a rank bound alone suffices**.
-The [proof of modular rank-finiteness](CatLib/FusionCategory/Finiteness/RankFiniteness.lean)
-uses a unit equation to bound the possible fusion tables.
+A modular category gives two matrices $S,T$. CatLib also proves a converse test in
+**arbitrary rank**, with no multiplicity-free assumption. For a modular datum $D$
+with an integral row basis over an algebraically closed field,
 
-### 05 · Fusion 2-categories and higher Morita theory
+$$
+D\text{ admits a categorification}\quad\Longleftrightarrow\quad I_D\ne (1).
+$$
 
-The [reconstruction theorem](CatLib/TwoCategory/Reconstruction.lean) recovers a finite semisimple
-2-category over an algebraically closed field of characteristic zero as the 2-category of
-modules over the endomorphism category of a generator. In the connected case **any simple
-object** can serve as that generator.
+The [finitely generated ideal](CatLib/Modular/DatumIdeal.lean) uses associator and
+braiding matrices and their inverses. A solution [reconstructs a category](docs/ModularLifts.md#recognition-by-matrix-equations)
+with the prescribed twists and dimensions. The integral row basis fixes the fusion
+multiplicities. For [raw matrices](CatLib/Modular/JointIdeal.lean), the criterion still
+quantifies over multiplicities and duality and gives no uniform search bound.
 
-The [higher category library](CatLib/TwoCategory/README.md) develops Gray monoids, higher
-centers and [higher anyon condensation](docs/MathematicalHighlights.md#higher-morita-theory-and-anyon-condensation).
-In the Deligne model of 2Vect, loops on the regular local module of a braided fusion category
-recover its Müger center.
+How much information survives in the matrices? CatLib constructs [arbitrarily large finite families](CatLib/Modular/MignardSchauenburg.lean)
+of pairwise braided-inequivalent twisted doubles with the same modular data. Even a
+symmetry of a single pair of matrices presents two separate lifting problems.
 
-### 06 · Topological order and anyon condensation
+| Question | What the proof checks |
+| --- | --- |
+| [Does a permutation of labels lift to a ribbon equivalence?](docs/ModularLifts.md#comparing-two-realizations) | A second polynomial ideal tests the tensor structure on the underlying linear equivalence. A nonempty fiber of lifts is a torsor for the label-fixing autoequivalences up to isomorphism. |
+| [Do individual lifts form a coherent group action?](docs/ModularLifts.md#coherent-actions-on-a-fixed-category) | A group extension must split. Each splitting has a third-cohomology obstruction. For a fixed unobstructed splitting, second cohomology acts freely and transitively on the action classes. |
 
-Two complex fusion categories are [categorically Morita equivalent](CatLib/FusionCategory/Center/MoritaCriterion.lean)
-exactly when their Drinfeld centers are braided equivalent. CatLib develops
-[Müger’s theorems](results/ModularCategories.lean), [condensable algebras and local modules](results/AnyonCondensation.lean),
-[Witt groups](results/Witt.lean) and [gauging of categorical symmetries](results/CategoricalSymmetry.lean).
-The [congruence subgroup theorem](results/IndicatorsAndCongruence.lean) identifies the exact
-level of the projective modular representation from the orders of the simple twists.
-
-For a finite modular datum with an integral row basis over an algebraically closed field,
-[realizability at any rank](docs/ModularLifts.md#recognition-by-matrix-equations)
-is equivalent to a single finitely generated polynomial ideal being proper.
-The equations use the same associator and braiding for all fusion channels.
-
-### 07 · Four-dimensional topological state sums
-
-CatLib constructs [categorical 10j forms and state-sum contractions](CatLib/TwoCategory/StateSum.md).
-For pointed models it proves invariance under the **1–5, 2–4 and 3–3 Pachner moves**
-and independence of the cocycle representative. For every finite group $G$ and normalized
-4-cocycle, the [four-sphere calculation](CatLib/TwoCategory/StateSum/Pointed/Sphere.lean)
-gives $Z_{G,\pi}(S^4)=1/|G|$.
-
-### 08 · Formalization of contemporary mathematical research
-
-Can the rank and universal grading group of a fusion category tell you whether it admits
-a pivotal structure? **Even together they cannot.** The [simultaneous realization theorem](papers/P20261216_Shen_PivotalHeight/Impl/Simultaneous.lean)
-realizes any finite list of pivotal heights, including infinity, at a common rank
-with isomorphic universal grading groups. Height zero allows a spherical structure.
-Infinite height rules out every pivotal structure.
-
-## Mathematical coverage map
-
-The arrows show how mathematical ideas connect across the library.
-
-```mermaid
-flowchart TD
-    A["Category theory and linear algebra"] --> B["Tensor categories"]
-    H["Hopf algebras and representation theory"] --> B
-    B --> F["Fusion categories"]
-    B --> M["Module categories and Morita theory"]
-    F --> R["Fusion rings and classification"]
-    F --> Z["Braided and modular tensor categories"]
-    H --> W["Quantum groups and WZW models"]
-    W --> Z
-    N["Number theory"] --> R
-    N --> Z
-    M --> Z
-    M --> T["Fusion 2-categories and higher Morita theory"]
-    Z --> C["Anyon condensation and topological order"]
-    T --> C
-    T --> S["Four-dimensional state sums"]
-```
-
-Explore [fusion categories](docs/MathematicalHighlights.md#fusion-categories),
-[modular tensor categories](docs/MathematicalHighlights.md#modular-tensor-categories) or
-[fusion 2-categories](docs/MathematicalHighlights.md#fusion-2-categories) in depth.
-The [model library](CatLib/Models/) includes pointed categories, twisted quantum doubles,
-Tambara–Yamagami categories and WZW families.
+There is a [simpler test](CatLib/Modular/ActionCoprime.lean) for finite groups.
+If the group order is coprime to both the order of the label-fixing kernel and the order
+of the tensor automorphism group of the identity, **individual lifts suffice**.
 
 ## Research highlights
 
-The [paper catalog](papers/README.md) lists all papers by date. Two collections
-have their own guides, the [113 thematic papers](docs/papers/README.md) and the
-[52-paper expansion on fusion and modular categories](docs/papers/Expansion.md).
+### What can you recover from a center?
 
-The expansion covers exact sequences and factorizations, Hopf monads, character theory
-and modular invariants. Its [progress notes](docs/papers/Expansion.md#progress) identify
-the results proved in Lean, any extra hypotheses, corrections and open questions.
+Two complex fusion categories are [Morita equivalent](CatLib/FusionCategory/Center/MoritaCriterion.lean)
+exactly when their Drinfeld centers are braided equivalent. A complex fusion category
+[admits a unitary model exactly when its center does](CatLib/FusionCategory/Unitarity/Morita.lean).
+To descend a unitary structure from the center, the proof realizes the original
+category as modules over the canonical Lagrangian algebra.
 
-| Research project | What Lean verifies |
+* **Functors.** Every complex-linear tensor functor between unitary fusion categories
+  [admits a unitary replacement](CatLib/FusionCategory/Unitarity/TensorFunctors.lean),
+  with no equivalence hypothesis. The family of positive changes of basis
+  that unitarizes it is [unique](CatLib/FusionCategory/Unitarity/PositiveNormalization.lean).
+* **Condensation.** For a fixed braided fusion category over an algebraically closed
+  field of characteristic zero, [dominant braided quotients correspond to transparent
+  connected étale algebras](docs/CondensationChains.md#comparing-quotients-over-a-fixed-source).
+  The correspondence includes the comparison maps. From a quotient $F:\mathcal C\to\mathcal D$
+  to a weakly terminal quotient, there are exactly
+  $\operatorname{FPdim}(\mathcal C)/\operatorname{FPdim}(\mathcal D)$ such maps.
+* **Witt theory.** For every algebraically closed field $k$ of characteristic zero, the
+  [field comparison](CatLib/FusionCategory/Witt/FieldRepresentatives.lean) identifies
+  the Witt groups over $k$ and $\mathbb C$ while preserving fusion rules and matching twists under one identification
+  of roots of unity. The comparison [extends to super-Witt groups](CatLib/FusionCategory/SuperWitt/FieldComparison.lean).
+
+### How much can rank tell you?
+
+Up to relabeling, complex fusion categories of ranks two through five realize
+**exactly 39 multiplication tables**. Every table has a unitary realization.
+
+| Rank | 2 | 3 | 4 | 5 |
+| --- | ---: | ---: | ---: | ---: |
+| Distinct multiplication tables | 2 | 5 | 15 | 17 |
+
+The proof [excludes all other tables](CatLib/Classification/RankFive/Classification.lean)
+in rank five and [constructs witnesses for all 39](CatLib/Classification/RankFive/Realizations.lean).
+Different tensor categories can share one table. For prime modular categories in these
+ranks, the [rank and the numbers of invertible and self-dual simples](results/LowRankFusionRings.lean)
+determine the table.
+
+In arbitrary rank, [Ocneanu rigidity](results/OcneanuFiniteness.lean) gives finiteness
+for fixed fusion rules. For complex modular tensor categories,
+[a rank bound alone suffices](CatLib/FusionCategory/Finiteness/RankFiniteness.lean).
+The proof uses a unit equation from Diophantine approximation.
+
+### Where else do these methods apply?
+
+| Start with | Follow the proof to |
 | --- | --- |
-| [*Exact factorizations and extensions of finite tensor categories*](papers/P20220215_Basak_Gelaki_FiniteFactorizations/README.md) | Basak and Gelaki’s Questions 3.4 and 3.12. If two tensor subcategories intersect trivially, the tensor product of a simple object from each is simple. Equality in the Frobenius–Perron dimension bound then characterizes exact factorization. |
-| [*A Jordan–Hölder theorem for weakly group-theoretical fusion categories*](papers/P20150531_Natale_JordanHolder/README.md) | Natale’s Theorem 4.4. Any two composition series yield the same finite simple group factors up to isomorphism and permutation. |
-| [*A Hierarchy of Fusion Categories by Pivotal Height*](https://hexagonmath.org/2612.02792v2) | [Theorems A–D and Section 10](papers/P20261216_Shen_PivotalHeight/README.md), including the rank-24 example and the sharp ranks for pointed gluing. |
-| [*Grothendieck Rings of Fusion Categories of Rank Four*](papers/P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4/Impl/Classification.lean) | Exhaustive classification of the fifteen possible based rings. |
-| [*Pivotal and Spherical Structures on Fusion Categories*](papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/README.md) | Explicit examples of a nonpivotal fusion category and a pivotal one admitting no spherical structure. |
-| [*The Morita Class of the Fibonacci Hecke Category of Type A₃*](papers/P20261212_He_Liu_Palcoux_FibonacciHeckeA3/README.md) | Main classification and equivalence results under the stated realization hypotheses. |
-| [*Frobenius Divisibility for Fusion Categories and Their Module Categories*](papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/README.md) | Unconditional braided and pointed cases. The general reduction uses four geometric inputs. |
-| [EGNO mathematical audit](books/Etingof_Tensor_Categories/Coverage.md) | Two further corrections. The finite-dimensional classification in [Proposition 8.11.2](books/Etingof_Tensor_Categories/Reading/Chapter08.lean#L778) needs fiber compatibility. [Lemma 8.22.1](books/Etingof_Tensor_Categories/Reading/Chapter08.lean#L1328) requires a nonzero object. |
+| [A finite braided tensor category](results/TensorCategories.lean) | [Shimizu’s four equivalent criteria](CatLib/TensorCategory/Center/CoendPairing.lean) relate the coend pairing, factorizability, weak factorizability and the Müger center, without assuming semisimplicity. |
+| [Quantum groups](results/HopfAndQuantumGroups.lean) | [Highest weights and characters](CatLib/HopfAlgebra/Quantum/HighestWeight/RepresentationRing.lean) at generic parameters, then [tilting quotients and the full ADE list](docs/TensorCategoryComparisons.md) for positive-level $SU(2)$, including $E_7$ at 16 and $E_8$ at 28. |
+| [A faithfully graded extension](results/FusionExtensions.lean) | [Pointed homotopy classes of maps into the Brauer–Picard space](CatLib/FusionCategory/Grading/ExtensionClassification.lean) classify extensions with a specified identification of the neutral component. |
+| [A braided $G$-crossed fusion category](results/CategoricalSymmetry.lean) | [Gauging and de-equivariantization](CatLib/TensorCategory/Crossed/Gauging/Biequivalence.lean) as inverse operations up to coherent equivalence on objects, functors and transformations. |
+| [A finite semisimple 2-category](CatLib/TwoCategory/Reconstruction.lean) | Reconstruction from the endomorphisms of a generator over an algebraically closed field of characteristic zero. In the connected case any simple object suffices. |
+| [Four-dimensional state sums](CatLib/TwoCategory/StateSum.md) | All three Pachner moves for pointed models and the [four-sphere calculation](CatLib/TwoCategory/StateSum/Pointed/Sphere.lean) $Z_{G,\pi}(S^4)=1/\lvert G\rvert$ for every finite group and normalized 4-cocycle. |
+
+### When a printed statement needs another hypothesis
+
+The [EGNO audit](books/Etingof_Tensor_Categories/Coverage.md) tracks all 207 definitions
+and 401 numbered results against the text and errata. Two examples show what a formal
+comparison can uncover. The classification in [Proposition 8.11.2](books/Etingof_Tensor_Categories/Reading/Chapter08.lean#L778)
+needs compatibility with the fiber functor. [Lemma 8.22.1](books/Etingof_Tensor_Categories/Reading/Chapter08.lean#L1328)
+needs a nonzero object.
+
+The same method can answer questions left in a paper. For two tensor subcategories of
+a finite tensor category with trivial intersection, CatLib proves that the product of
+a simple from each is simple and characterizes exact factorization by equality in the
+dimension bound. See [Basak and Gelaki’s Questions 3.4 and 3.12](papers/P20220215_Basak_Gelaki_FiniteFactorizations/README.md).
 
 ## Try CatLib
 
-After [installation](#build-catlib), save any one of the three Lean examples on this page
-as `Example.lean`. From the repository root, build the imports and check the file.
+After [installation](#build-catlib), save any one Lean block on this page as `Example.lean`.
+From the repository root, build its imports and check the file.
 
 ```sh
-lake build CatLib.Models.WZW CatLib.FusionCategory.Finiteness.RankFiniteness CatLib.TwoCategory
+lake build CatLib.Models.WZW CatLib.Modular.DatumIdeal CatLib.TwoCategory.Reconstruction
 lake env lean Example.lean
 ```
 
-### Inspect modular rank-finiteness
+### Inspect the realizability criterion
 
-Inspect the hypotheses of the finiteness theorem and ask Lean which axioms its proof uses.
+Ask Lean for the exact hypotheses and the axioms used by the proof.
 
 ```lean
-import CatLib.FusionCategory.Finiteness.RankFiniteness
+import CatLib.Modular.DatumIdeal
 
 open CatLib
 
-#check ModularRankModel.finite
-#print axioms ModularRankModel.finite
+#check ModularDatum.realizationIdeal_fg
+#check ModularDatum.realizable_iff_proper
+#print axioms ModularDatum.realizable_iff_proper
+```
+
+The last command reports the complete axiom dependencies of this theorem.
+
+```text
+'CatLib.ModularDatum.realizable_iff_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 ### Reconstruct a finite semisimple 2-category
 
-Compare the general existence theorem with the connected case. The last command
-recovers a braided fusion category by taking endomorphisms of the tensor unit.
+Compare the existential statement with the connected case, where you can supply any
+simple object yourself.
 
 ```lean
-import CatLib.TwoCategory
+module
+import CatLib.TwoCategory.Reconstruction
 
 open CategoryTheory CatLib CatLib.TwoCategory
 
 #check Comparison.exists_reconstruction
 #check Comparison.reconstructionAtSimple
-#check Gray.IsFusion.omega
 ```
 
-### Prove a new corollary
+### Prove a corollary
 
 **Every complex fusion category of rank three with rational global Frobenius–Perron
 dimension is multiplicity-free.** A repeated summand would force the even $E_6$ fusion
@@ -250,7 +255,8 @@ lake env lean scripts/audit_catlib.lean
 Axiom checks report proof dependencies. The following reviews compare theorem statements,
 hypotheses and constructions with their mathematical sources.
 
-- **EGNO.** The [remaining obligations](books/Etingof_Tensor_Categories/Coverage.md#remaining-proof-obligations)
+- **EGNO.** 400 of 401 numbered results have direct Lean checks. Of those, 398 are fully
+  proved and two are partial. The [remaining obligations](books/Etingof_Tensor_Categories/Coverage.md#remaining-proof-obligations)
   concern Theorem 7.12.23 and Proposition 8.11.2. The authors withdrew Lemma 8.10.5.
   See the [axiom ledger](books/Etingof_Tensor_Categories/Axioms.tsv) and [verification instructions](books/Etingof_Tensor_Categories/Coverage.md#verification).
 - **WZW.** The [construction](CatLib/Modular/WZW/README.md) uses quantum groups.
@@ -261,6 +267,9 @@ hypotheses and constructions with their mathematical sources.
   explains how to inspect individual results, including hypotheses supplied as inputs.
   The [52-paper audit](docs/papers/Expansion.md#running-the-checks) checks the axiom dependencies
   of the declarations in each reader. A reader may cover only part of a paper.
+- **Provenance.** The [quantum-topology source register](LICENSES/quantum-topology/README.md)
+  links adapted proofs to the original results and licenses. The [function-field integration](integrations/gln/README.md)
+  documents the optional arithmetic build for Frobenius divisibility.
 
 To reproduce the source counts from the current Git commit, run
 `python scripts/project_stats.py`. Use `--check` to verify the table and the

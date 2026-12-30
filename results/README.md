@@ -2,16 +2,27 @@
 
 [Project overview](../README.md) · [Papers by author and date](../papers/README.md) · [Import guide](../docs/UsingCatLib.md) · [All subject imports](../results.lean)
 
-Each link below opens a Lean file organized by mathematical question. Hover over a name
-after `#check` to see the statement with all its hypotheses. Use **Go to Definition** to
-read the proof. To use it in your own file, import the module containing the declaration.
+## Start with a question
 
-The [tensor category comparison guide](../docs/TensorCategoryComparisons.md) records
-the hypotheses behind the ADE, center, extension, character ring and tilting results.
+| Question | Lean entry point | What to inspect |
+| --- | --- | --- |
+| Can these matrices come from a modular category? | [Modular data](ModularData.lean) | `realizable_iff_proper` turns a datum with integral fusion rules into one ideal. [Compare the raw-matrix test](../docs/ModularLifts.md#recognition-by-matrix-equations). |
+| Can a group of label permutations act on the category? | [Coherent actions](../CatLib/Modular/ActionObstruction.lean) | `actionLifts_iff_zero_mem` tests all splittings, including when distinct autoequivalences induce the same permutation. |
+| Can a given tensor functor be made unitary? | [Unitary categories](UnitaryCategories.lean) | `unique_positive_conjugation` gives the unique positive correction between unitary fusion categories. |
+| How many ways can one condensation factor through another? | [Condensation in stages](CondensationChains.lean) | [Comparison maps and their fibers](../docs/CondensationChains.md#comparing-quotients-over-a-fixed-source) turn factorization of braided quotients into algebra maps and give exact counts for weakly terminal targets. |
+| What survives categorical Morita equivalence? | [Witt theory](Witt.lean) | `UnitaryModel.center_iff` detects unitarizability on the center. [Compare this with unitarizability of a Witt class](../docs/UnitaryWitt.md). |
+| How many multiplication tables occur in ranks two through five? | [Realizations](../CatLib/Classification/RankFive/Realizations.lean) | `ruleClasses` matches the quotient by relabeling with a catalog. `rule_count` counts it. `unitaryRealization` constructs every entry. |
+| Can a single object encode a whole 2-category? | [Reconstruction](../CatLib/TwoCategory/Reconstruction.lean) | `reconstructionAtSimple` constructs the biequivalence from any simple object in the connected case. |
 
-For example, [low-rank fusion rings](LowRankFusionRings.lean) lists both the sharp dimension
-bound and the multiplicity criterion. The [rank-three example](../Tests/Readme.lean) combines
-them in a single proof.
+## Use the index
+
+The subject files below are Lean readers. Hover over a name after `#check` to see
+all hypotheses. Use **Go to Definition** to open the proof, then import its module
+in your own file. The [rank-three example](../Tests/Readme.lean) combines a sharp
+dimension bound with a multiplicity criterion in a short proof.
+
+For comparisons between models, the [tensor category guide](../docs/TensorCategoryComparisons.md)
+records exactly which structures each equivalence preserves.
 
 [Foundations](#foundations) · [Fusion rules](#fusion-rules-and-dimensions) · [Modularity](#centers-and-modularity) · [Morita theory](#modules-symmetry-and-witt-theory) · [Finiteness](#rigidity-and-finiteness) · [Models](#models-and-classification) · [Representations](#representations-and-surfaces) · [Higher categories](#higher-categories-and-topology)
 
@@ -85,7 +96,7 @@ them in a single proof.
 | [ADE module graphs](ADEModuleGraphs.lean) | Existence and uniqueness of SU(2) module categories and connected étale algebras, including the exceptional levels |
 | [WZW categories](WZW.lean) | All simple Lie types, alcove labels, quantum dimensions and fusion multiplicities |
 | [Pointed and group-theoretical categories](PointedAndGroupTheoretical.lean) | Graded spaces, twisted doubles, module categories and their centers |
-| [Low-rank fusion rings](LowRankFusionRings.lean) | Rank-two and rank-three classifications, rank-four criteria and restrictions in ranks five and six |
+| [Low-rank fusion rings](LowRankFusionRings.lean) | [All 39 tables in ranks two through five](../CatLib/Classification/RankFive/Realizations.lean), prime modular models and restrictions in rank six |
 
 The [exhaustive rank-four census](../papers/P20261119_Dong_Palcoux_Plessis_GrothendieckRingsRank4/Impl/Full.lean)
 is a separate build. It supplies `classification_of_rank_four` and `rank_four_sharp_bounds`.
