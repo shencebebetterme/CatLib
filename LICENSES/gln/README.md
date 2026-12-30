@@ -117,3 +117,12 @@ and [RootLocalization](../../CatLib/FusionCategory/Frobenius/RootLocalization.le
 adapt the local factorization and the standard étale presentation from
 [KummerCover.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/FundamentalGroups/BranchLocusPurity/KummerCover.lean)
 to the chosen point and the minimal polynomial of a separating element.
+
+## Relative cohomology
+
+[RelativeTrace](../../integrations/gln/RelativeTrace.lean) adapts
+the row-cocycle argument of [Cocycles.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/EtaleCohomology/Pushforward/Cocycles.lean)
+to the action on the quotient by coboundaries.
+[RelativeSpreading](../../integrations/gln/RelativeSpreading.lean) adapts
+[RelativeCurve.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/EtaleCohomology/Pushforward/RelativeCurve.lean)
+to retain lifts of inertia and Frobenius on the total space.

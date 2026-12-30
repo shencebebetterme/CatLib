@@ -8,10 +8,11 @@ It proves the same universally quantified divisibility statement as
 [`Sphere.PeriodicFiniteFields`](../../CatLib/FusionCategory/Frobenius/FiniteFieldReduction.lean).
 The three other hypotheses on center braid blocks, the pentagon and
 higher boundary restrictions are unchanged. The general theorem remains conditional. The optional
-[`Gln.theorem11_of_curve_quotients`](../../integrations/gln/CurveQuotients.lean)
+[`Gln.theorem11_of_tame_configurations`](../../integrations/gln/FieldComparison.lean)
 reduces the arithmetic input to comparison on finite covers of the power
-quotient of an affine chart and two towers. The group, action of Frobenius
-and inertia tests are constructed in Lean.
+quotient of an affine chart and a congruence tower on the ordered chart.
+The group, action of Frobenius, inertia tests and cohomological
+comparison are constructed in Lean.
 
 ## From configurations to disk words
 
@@ -853,7 +854,7 @@ within each color, so it [preserves the ordering subgroup](../../CatLib/FusionCa
 
 ## Remaining arithmetic input
 
-For [`Gln.theorem11_of_curve_quotients`](../../integrations/gln/CurveQuotients.lean)
+For [`Gln.theorem11_of_tame_configurations`](../../integrations/gln/FieldComparison.lean)
 choose arbitrarily large residue primes t. For each coloring, power r
 and extension degree e the required data are as follows.
 
@@ -862,18 +863,20 @@ and extension degree e the required data are as follows.
   [prime-to-t quotients on covers](../../CatLib/FusionCategory/Frobenius/CoverComparison.lean).
 * A [congruence tower](../../integrations/gln/OrderedSystems.lean) on
   the ordered chart for the r-th power projection.
-* A [cohomology tower](../../integrations/gln/ChartSystems.lean) on
-  the colored chart, with tests among its ordinary points.
 
 The comparison need not intertwine Frobenius or identify individual
 meridians. The theorem also assumes the categorical inputs
 `RemainingCenterBraids`, `PentagonTests` and `RemainingBoundary`.
 
-The [field version](../../integrations/gln/GenericQuotients.lean)
-`Gln.theorem11_of_tame_charts` retains the first two inputs and replaces
-the last by `FieldComparison`. This asks that absence of eigenvalues
-of modulus at least 1 / √q on geometric H¹ pass to a matching pure
-system over a different coefficient field. Both systems are unramified
+### Comparing cohomology over a polynomial field
+
+The alternative [`Gln.theorem11_of_curve_quotients`](../../integrations/gln/CurveQuotients.lean)
+also assumes a cohomology tower on the colored chart. The
+[field argument](../../integrations/gln/GenericQuotients.lean)
+uses [`Gln.fieldComparison`](../../integrations/gln/FieldComparison.lean)
+to remove that assumption. Absence of eigenvalues of modulus at least
+1 / √q on geometric H¹ passes to a matching pure system over a
+different coefficient field. Both systems are unramified
 on the given principal open of affine space. One may work on the
 absolute Galois group of its function field. The
 [descent of the bound](../../integrations/gln/GenericBounds.lean)
@@ -892,8 +895,24 @@ uses a single polynomial curve. Its geometric image meets enough cosets
 to preserve both spaces of invariants, and the mixed curve estimate
 separates the middle radius using just a strict weight gap on coefficients.
 The [direct image statement](../../integrations/gln/DirectImages.lean)
-specifies the compatibility and weight estimates required on a smaller
-open of the base.
+is proved [in relative dimension one](../../integrations/gln/RelativeComparison.lean).
+Represent a left coefficient system by inverse transposes to use the
+right [row action](../../integrations/gln/RelativeSystems.lean) of gln.
+The resulting [map on cocycles](../../integrations/gln/RelativeCocycles.lean)
+identifies the alternating trace computed with a finite set of generators
+with the trace on the actual cohomology of the generic fiber. The
+[degree-zero trace](../../integrations/gln/ProjectionModel.lean) is
+computed separately on the fixed space.
+
+[Good reduction](../../integrations/gln/RelativeSpreading.lean) gives a
+common base open on which both direct images are unramified. At a
+degree-n point the [sum of the fiber traces](../../integrations/gln/RelativeFormula.lean)
+is q^n times the difference of the traces on H⁰ and H¹. Apply this at
+all positive multiples of n. The [two spectra](../../integrations/gln/RelativeEigenvalues.lean)
+are those of gln's degree-zero system and its degree-one system divided
+by q^n, respectively. Hence the first has [modulus one](../../integrations/gln/RelativeWeights.lean)
+and the second has modulus strictly below one. This separates the terms
+in the alternating trace and gives [matching polynomials in both degrees](../../integrations/gln/RelativeMatching.lean).
 
 ### Alternative reductions
 

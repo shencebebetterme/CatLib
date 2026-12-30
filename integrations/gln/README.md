@@ -8,22 +8,24 @@ also describe the reduction available with CatLib's ordinary imports.
 
 ## What this proves
 
-The [reduction using curve quotients](CurveQuotients.lean) gives
-`CatLib.Frobenius.Gln.theorem11_of_curve_quotients`. It **remains
-conditional** on comparison on finite covers, a congruence tower
-on the ordered chart, a cohomology tower on the colored chart, and
-three categorical inputs. The proof constructs the arithmetic group
+The [reduction using polynomial function fields](FieldComparison.lean)
+gives `CatLib.Frobenius.Gln.theorem11_of_tame_configurations`. It
+**remains conditional** on comparison on finite covers, a congruence
+tower on the ordered chart and three categorical inputs. The proof constructs the arithmetic group
 and the [Frobenius action](../../CatLib/FusionCategory/Frobenius/ConfigurationAction.lean)
 directly from the finite-field chart. The comparison with the braid
 group requires no Frobenius equivariance or additional inertia tests.
 
-The [reduction over function fields](GenericQuotients.lean) gives
-`theorem11_of_tame_charts`. It replaces the cohomology tower with a
-comparison of strict weight bounds for pure systems on polynomial
-function fields. The comparison is a hypothesis in that theorem.
+The [earlier reduction](CurveQuotients.lean) also requires a cohomology
+tower on the colored chart. [Field comparison](FieldComparison.lean)
+removes that input by comparing strict weight bounds on geometric H¹
+for pure systems on polynomial function fields.
 [FieldInduction](FieldInduction.lean) and [FieldInvariants](FieldInvariants.lean)
-reduce it to the [direct images](DirectImages.lean) in relative dimension
-one. A [rational section](PolynomialProjection.lean) splits the geometric
+reduce it to the [direct images](RelativeComparison.lean) in relative
+dimension one. [ProjectionModel](ProjectionModel.lean) identifies the
+cocycles and fixed spaces, [RelativeFormula](RelativeFormula.lean)
+computes the alternating trace, and the [strict gap](RelativeWeights.lean)
+gives [compatibility in both degrees](RelativeMatching.lean). A [rational section](PolynomialProjection.lean) splits the geometric
 sequence compatibly with a suitable Frobenius lift. For mixed systems
 the [curve estimate](StrictCurve.lean) starts with a strict inequality
 at one point. [InvariantLines](InvariantLines.lean) chooses a single

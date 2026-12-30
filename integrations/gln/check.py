@@ -70,6 +70,9 @@ STAGES = {
         "RationalValuation", "FieldProjection", "RationalSection", "PolynomialProjection",
         "DirectImages", "RelativeBounds", "FieldInduction", "StrictCurve",
         "InvariantCurve", "InvariantLines", "FieldInvariants",
+        "RelativeSystems", "RelativeCocycles", "RelativeTrace", "RelativeFixed",
+        "ProjectionModel", "RelativeSpreading", "RelativeFormula", "RelativeEigenvalues",
+        "RelativeWeights", "RelativeMatching", "RelativeComparison", "FieldComparison",
     ]),
 }
 FLAGS = [
