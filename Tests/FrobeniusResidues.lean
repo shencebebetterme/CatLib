@@ -4,8 +4,7 @@ Authors: shence
 Created: 2026-12-31 02:32:31 +08:00
 -/
 import CatLib.FusionCategory.Frobenius.ResidueSpectrum
-import CatLib.FusionCategory.Frobenius.EllCocycles
-import CatLib.FusionCategory.Frobenius.CyclicCup
+import CatLib.FusionCategory.Frobenius.ResidueSpanning
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for the one-puncture criterion. -/
@@ -30,7 +29,8 @@ run_cmd do
   for name in [``InvariantForm.unit_residue, ``InvariantForm.residue_zero, ``residue_eigenvector,
       ``NormalInclusion.stable_residue, ``NormalInclusion.reciprocal_of_residue,
       ``FreeAt.presentation, ``FreeAt.induction_on, ``FreeAt.assign, ``FreeAt.finite_classes,
-      ``CyclicRelation.scalar, ``CoverResidues.detects] do
+      ``CyclicRelation.scalar, ``CoverResidues.detects, ``exists_reduction, ``normalize_defect,
+      ``FreeAt.congruent, ``FreeAt.primitive, ``FreeAt.residue_span] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
