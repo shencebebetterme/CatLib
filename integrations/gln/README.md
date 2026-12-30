@@ -1,4 +1,4 @@
-# Function-field results for Frobenius divisibility
+# Galois actions and function fields for Frobenius divisibility
 
 [Main.lean](Main.lean) uses the proofs in
 [constantterm/gln at 9924a35](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451).
@@ -10,6 +10,23 @@ also describe the reduction available with CatLib's ordinary imports.
 
 In `CatLib.Frobenius.Gln` the following results have been checked.
 
+* [TeichmullerPairs](TeichmullerPairs.lean) retains the relation between
+  the cyclotomic exponent, the action on the tripod, and the action of a
+  field automorphism on the moduli tower. [LocalFrobenius](LocalFrobenius.lean)
+  uses an isometric lift at a place over the residue prime, obtained from
+  gln's local-field proofs. The lift induces Frobenius on the residue field.
+* [BraidAction](BraidAction.lean) applies the generator formulas to
+  [our convention](BraidWords.lean) for the Artin group. It keeps the
+  full twist. [BraidPermutation](BraidPermutation.lean) proves that
+  conjugators for marked disks can be chosen pure.
+  [ColoredAction](ColoredAction.lean) then restricts the action to every
+  subgroup containing the pure braid group.
+* [CyclotomicAction](CyclotomicAction.lean) identifies the profinite
+  exponent with the residue prime on prime-to-characteristic groups.
+  [BraidFrobenius](BraidFrobenius.lean) gives the resulting power law.
+  [LocalModels](LocalModels.lean) proves `Braids.marked_models` for
+  all colors, ranks and positive residue characteristics, simultaneously
+  for all meridian orders and extension degrees.
 * `function_field_roots` proves the change of coefficients and weight-zero
   assertion for an irreducible function-field representation with finite
   determinant. [CurveTransfer](CurveTransfer.lean) extends the two embeddings
@@ -83,18 +100,17 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   [PowerRigidity](../../CatLib/FusionCategory/Frobenius/PowerRigidity.lean)
   combines this bound with the parabolic cup product and the exclusion of
   middle-weight roots.
-* [`theorem11_of_fibrations`](Fibrations.lean) applies these results to the
-  paper. It **remains conditional**. Its arithmetic input
-  `ConfigurationModels` asks for special-fiber groups and comparison on
-  covers, Frobenius actions and point sets, curves through pairs,
-  bounded-degree tests, a tower for congruences, and the two geometric
-  tests for rigidity. Constructing these data for the colored configuration
-  spaces remains open. The other inputs are `RemainingCenterBraids`,
-  `PentagonTests` and `RemainingBoundary`. The alternatives in
-  [Geometry](Geometry.lean) and [Main](Main.lean) allow other proofs of
-  rigidity or the congruence condition.
+* [`theorem11_of_marked`](MarkedTests.lean) **remains conditional**.
+  The arithmetic input `ConfigurationTests` asks for point sets, curves
+  through pairs, degree bounds, a tower for congruences, and the open
+  and sphere tests for rigidity on the constructed groups. Realizing
+  these tests for colored configurations remains open. The other inputs
+  are `RemainingCenterBraids`, `PentagonTests` and `RemainingBoundary`.
+  [Fibrations](Fibrations.lean) allows other geometric groups satisfying
+  comparison on covers. [Geometry](Geometry.lean) and [Main](Main.lean)
+  allow other proofs of rigidity or the congruence condition.
 
-[Main](Main.lean), [Fibrations](Fibrations.lean) and the curve proofs check the transitive
+[MarkedTests](MarkedTests.lean), [Main](Main.lean) and the intermediate proofs check the transitive
 axioms of the imported Langlands theorem, the curve results and their
 applications to the paper.
 Only `propext`, `Classical.choice` and `Quot.sound` are accepted. Hypotheses
@@ -115,19 +131,26 @@ lake build papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main \
   CatLib.FusionCategory.Frobenius.GeometricQuotient \
   CatLib.FusionCategory.Frobenius.CompactCoefficients \
   CatLib.FusionCategory.Frobenius.FrobeniusLifts \
-  CatLib.FusionCategory.Frobenius.PowerRigidity
+  CatLib.FusionCategory.Frobenius.PowerRigidity \
+  CatLib.FusionCategory.Frobenius.MarkedFrobenius \
+  CatLib.FusionCategory.Frobenius.CompletedPlace \
+  CatLib.FusionCategory.Frobenius.CyclotomicFrobenius
 work=$(mktemp -d)
 git clone --no-checkout https://github.com/constantterm/gln.git "$work/gln"
 python integrations/gln/check.py --checkout "$work/gln" --work "$work/build" -j 4
 ```
 
-The default stage `full` builds 18,599 upstream modules and the local
+The default stage `full` builds 19,373 upstream modules and the local
 proofs. It is a large build. Allow several hours and ample space for
 the private artifacts. Use `-j` to limit simultaneous Lean processes.
 The same command reuses completed modules, with per-module logs under
 `$work/build/gln-*/logs`. Use a fresh work directory for a clean build.
 The directory must be outside both checkouts.
 
+* `--stage braids` checks the 762-module Teichmüller dependency graph and
+  the colored action up to [BraidFrobenius](BraidFrobenius.lean). This uses
+  an automorphism with the required action on roots of unity. The full
+  stage also checks the local isometric lift.
 * `--stage curves` checks the small Galois-side interface and the conversion
   **assuming** `LC`.
 * `--stage density` also checks the Chebotarev proof.

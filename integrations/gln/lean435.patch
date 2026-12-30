@@ -728,3 +728,19 @@
 @@ -210 +210 @@
 -  apply _root_.MeasureTheory.eLpNorm_indicator_le <;> assumption
 +  exact _root_.MeasureTheory.eLpNorm_indicator_le f hnew0.nullMeasurableSet
+--- a/AnabelianGeometry/GrothendieckTeichmuller/ProfiniteGroups/ProfiniteCompletion/Part05.lean
++++ b/AnabelianGeometry/GrothendieckTeichmuller/ProfiniteGroups/ProfiniteCompletion/Part05.lean
+@@ -87 +87 @@
+-    (fun _ _ a b r => A a.somePath ≫ A r ≫ Groupoid.inv (A b.somePath))
++    (fun _ _ a b r => End.of (A a.somePath ≫ A r ≫ Groupoid.inv (A b.somePath)))
+@@ -89 +89 @@
+-      rw [hA, End.mul_def]; simp only [Category.assoc, Groupoid.inv_eq_inv, IsIso.inv_hom_id_assoc])
++      apply End.ext; rw [hA, End.mul_asHom]; dsimp only; simp only [Category.assoc, Groupoid.inv_eq_inv, IsIso.inv_hom_id_assoc])
+@@ -93 +93 @@
+-  exact Path.Homotopic.Quotient.eq.1 ((cancel_mono _).1 ((cancel_epi _).1 this))
++  exact Path.Homotopic.Quotient.eq.1 ((cancel_mono _).1 ((cancel_epi _).1 (congrArg End.asHom this)))
+--- a/AnabelianGeometry/GrothendieckTeichmuller/FieldTheory/GaloisDescent/Part01.lean
++++ b/AnabelianGeometry/GrothendieckTeichmuller/FieldTheory/GaloisDescent/Part01.lean
+@@ -179 +179 @@
+-  refine induction_on_adjoin_finset S (fun K => ∃ ψ : K →+* ultrapowerField,
++  refine induction_on_adjoin_finset S (F := kk) (motive := fun K => ∃ ψ : K →+* ultrapowerField,

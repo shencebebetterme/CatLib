@@ -26,10 +26,21 @@ INTERFACES = [
 ]
 DENSITY = PREFIX + "GaloisRepresentations.TraceUniqueness.Chebotarev"
 LANGLANDS = PREFIX + "GaloisRepresentations.Purity.MainTheorems"
+BRAIDS = "AnabelianGeometry.GrothendieckTeichmuller.Assembly.GrothendieckTeichmuller.Main"
+LOCAL = [
+    PREFIX + "LocalFields.PadicComplex.Main",
+    PREFIX + "LocalFields.FrobeniusLift.OnRootsOfUnity",
+    PREFIX + "LocalFields.FrobeniusLift.ResidueTorsion",
+]
+BRAID_CLIENTS = [
+    "BraidWords", "TeichmullerPairs", "CyclotomicAction", "BraidAction",
+    "BraidPermutation", "ColoredAction", "BraidFrobenius",
+]
 STAGES = {
+    "braids": ([BRAIDS], BRAID_CLIENTS),
     "curves": (INTERFACES, ["CurveTransfer", "FunctionFields"]),
     "density": ([DENSITY, *INTERFACES], ["CurveTransfer", "FunctionFields", "Density"]),
-    "full": ([LANGLANDS], [
+    "full": ([LANGLANDS, BRAIDS, *LOCAL], [
         "CurveTransfer", "FunctionFields", "Density", "Rankin", "CurvePoints",
         "Euler", "RankinBounds", "DegreeCurves", "Main",
         "Blocks", "Twist", "Reducible", "Vertical", "CurveTower", "Irreducible", "Geometry",
@@ -37,7 +48,8 @@ STAGES = {
         "ConstantField", "CurveSeries", "OpenWeights", "CurveZeta", "BlockFields",
         "FiberTrace", "FiberWeights", "MixedBounds", "MixedFiber", "CurveWeights",
         "PointCurves", "VerticalFamily", "CohomologyTower",
-        "SphereWeights", "RigidityGeometry", "Fibrations",
+        "SphereWeights", "RigidityGeometry", "Fibrations", *BRAID_CLIENTS,
+        "LocalFrobenius", "LocalModels", "MarkedTests",
     ]),
 }
 FLAGS = [

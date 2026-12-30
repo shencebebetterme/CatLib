@@ -72,3 +72,13 @@ finiteness argument in [FiniteImageExtension.lean](https://github.com/constantte
 [MixedBounds](../../integrations/gln/MixedBounds.lean) adapts
 the argument bounding constant twists in [Part05.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/GaloisRepresentations/Weights/Part05.lean)
 to deduce bounds on the zeros from one place.
+
+[TeichmullerPairs](../../integrations/gln/TeichmullerPairs.lean) retains the
+cyclotomic character and the action of a field automorphism in the
+[assembly](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/GrothendieckTeichmuller/Assembly/GrothendieckTeichmuller/Main.lean)
+and [cover arguments](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/GrothendieckTeichmuller/Statements/GaloisAction/Part03.lean).
+[BraidAction](../../integrations/gln/BraidAction.lean) adapts the
+[closed subgroup argument](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/GrothendieckTeichmuller/GroupTheory/BraidRelations/Action.lean)
+to the full braid group. [LocalFrobenius](../../integrations/gln/LocalFrobenius.lean)
+adapts the [residue calculation](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/LocalFields/FrobeniusLift/Reduction.lean)
+to a lift of the first power of Frobenius.
