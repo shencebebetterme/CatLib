@@ -9,7 +9,7 @@ public import CatLib.FusionCategory.Frobenius.AdicMatrices
 
 /-! # Transporting vectors and traces through a coefficient place
 
-The semilinear coordinates here use the basis chosen in `matrixPlace».
+The semilinear coordinates here use the basis chosen in `matrixPlace`.
 In particular an intertwining map need only be semilinear over the
 specified isomorphism to compare the two traces.
 -/
@@ -74,5 +74,34 @@ theorem trace_semilinear {W : Type} [AddCommGroup W] [Module L W]
     rfl
   rw [← LinearMap.trace_conj' T b,c,LinearMap.trace_eq_matrix_trace L (Pi.basisFun L I),
     LinearMap.toMatrix_eq_toMatrix',LinearMap.toMatrix'_toLin',matrixPlace.trace]
+
+/-- A matrix basis for inertia invariants computes the same dimension
+as the invariant space before changing the coefficient place. -/
+theorem matrixPlace.inertia_rank {G : Type} [Group G] (ρ : Representation ℂ G V)
+    (H : Subgroup G) {n : ℕ} (b : Matrix I (Fin n) L) (inj : Function.Injective b.mulVec)
+    (range : ∀ y, y ∈ Set.range b.mulVec ↔ ∀ g ∈ H, (matrixPlace V κ (ρ g)).mulVec y = y) :
+    finrank ℂ (pull ρ H.subtype).invariants = n := by
+  let U := (pull ρ H.subtype).invariants
+  have e : U.map (vectorPlace V κ).toLinearMap = LinearMap.range b.mulVecLin := by
+    ext y
+    obtain ⟨x,rfl⟩ := (vectorPlace V κ).surjective y
+    change vectorPlace V κ x ∈ U.map _ ↔ vectorPlace V κ x ∈ Set.range b.mulVec
+    rw [range]
+    constructor
+    · rintro ⟨a,ha,eq⟩ g hg
+      have ax : a = x := (vectorPlace V κ).injective eq
+      rw [← vectorPlace_apply,← ax]
+      exact congrArg _ (((pull ρ H.subtype).mem_invariants a).mp ha ⟨g,hg⟩)
+    intro h
+    refine ⟨x,((pull ρ H.subtype).mem_invariants x).mpr (fun g => ?_),rfl⟩
+    apply (vectorPlace V κ).injective
+    exact (vectorPlace_apply κ (ρ g.val) x).trans (h _ g.property)
+  let t := (vectorPlace V κ).ofSubmodules U _ e
+  let a : (LinearMap.range b.mulVecLin) ≃ₗ[L] (Fin (finrank ℂ U) → L) :=
+    t.symm.trans (vectorPlace U κ)
+  have eq := a.finrank_eq
+  rw [LinearMap.finrank_range_of_inj (f := b.mulVecLin) inj,
+    finrank_pi,finrank_pi,Fintype.card_fin,Fintype.card_fin] at eq
+  exact eq.symm
 
 end CatLib.Frobenius.External.Companion
