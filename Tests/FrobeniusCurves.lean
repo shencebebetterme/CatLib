@@ -14,6 +14,8 @@ variable {A V : Type} [Group A] [TopologicalSpace A] [T2Space A] [IsTopologicalG
   [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
   {K : Type} [NormedField K] {ι : ℂ →+* K} {D : Set A} {ρ : Representation ℂ A V}
 
+example [CompactSpace A] (h : PlaceContinuous ι ρ) (g : A) : UnitsAt ι ρ g := h.unitsAt g
+
 example (h : CurveData ι D ρ) (pow : ∀ a ∈ D, ∀ n : ℕ, 0 < n → a^n ∈ D)
     (det : determinantFinite ρ) :
     ∃ τ : Representation ℂ A V, PlaceContinuous ι τ ∧ determinantFinite τ ∧
@@ -60,6 +62,8 @@ run_cmd do
   for name in [``invariant_basis, ``linear_semisimplification, ``trace_on_coset,
       ``boundedSequences.residue, ``uniform_coset_trace, ``Curve.descend, ``CurveData.glue,
       ``ArithmeticAction.curve_coefficients, ``adicMatrices.span, ``Curve.FunctionField.lift,
+      ``PlaceBounded.unitsAt, ``PlaceContinuous.unitsAt, ``Curve.FunctionField.polynomials,
+      ``EnoughCurves.unitsAt,
       ``EnoughCurves.companion, ``EnoughCurves.pure,
       ``trace_samples, ``trace_quotients, ``uniform_fiber_traces,
       ``NearIdentity.of_trace_field, ``FiberTower.near, ``FiberTests.of_towers,

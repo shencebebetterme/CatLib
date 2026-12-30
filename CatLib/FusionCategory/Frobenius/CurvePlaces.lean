@@ -5,7 +5,7 @@ Created: 2026-12-30 19:35:41 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Frobenius.ArithmeticCoefficients
+public import CatLib.FusionCategory.Frobenius.AdicUnitRoots
 import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 public import CatLib.FusionCategory.Frobenius.CurveCompanions
@@ -113,12 +113,14 @@ structure Curve.FunctionField (C : Curve D) (p ℓ : ℕ) [Fact p.Prime] [Fact �
     ∃ g ∈ places.frobenius v, ∃ m : ℕ, 0 < m ∧ g^m = a
   transfer : places.RootTransfer p ℓ
 
-theorem Curve.FunctionField.absolute [Group.FG G] {s : G →* B} (d : DenseRange s)
+theorem Curve.FunctionField.polynomials [Group.FG G] {s : G →* B} (d : DenseRange s)
     {C : Curve D'} (F : C.FunctionField p ℓ) (surj : Function.Surjective C.map)
     {κ : ℂ ≃+* PadicAlgCl p} (ι : ℂ ≃+* PadicAlgCl ℓ)
     {ρ : Representation ℂ A'.Total V} (c : PlaceContinuous κ.toRingHom ρ)
     (ir : ρ.IsIrreducible) (det : determinantFinite ρ) :
-    C.Lift ι.toRingHom ρ ∧ ∀ a ∈ C.points, AbsolutelyPureAt ρ (C.map a) := by
+    (∃ τ : Representation ℂ C.group V, PlaceContinuous ι.toRingHom τ ∧
+      ∀ a ∈ C.points, (ρ (C.map a)).charpoly = (τ a).charpoly) ∧
+    ∀ a ∈ C.points, AbsolutelyPureAt ρ (C.map a) := by
   have : Nontrivial V := IsSimpleModule.nontrivial (MonoidAlgebra ℂ A'.Total) ρ.asModule
   let M := adicMatrices κ (pull ρ C.map)
   have ram : (F.places.ramified M).Finite := F.finite.subset fun v hv e =>
@@ -135,9 +137,11 @@ theorem Curve.FunctionField.absolute [Group.FG G] {s : G →* B} (d : DenseRange
     have eq := (h v (F.places.unramified_matrices u κ ρ) g hg).1
     rw [← l g] at eq
     have poly := matrixPlace.compare_roots κ ι (ρ (C.map g)) (τ g) eq
-    unfold character
     rw [map_pow C.map,map_pow ρ,map_pow τ]
-    exact (powers_of_charpoly poly m).symm
+    apply charpoly_of_powers
+    intro n
+    rw [← pow_mul,← pow_mul]
+    exact powers_of_charpoly poly (m*n)
   obtain ⟨v,u,g,hg,m,hm,rfl⟩ := F.points a ha
   rw [map_pow C.map]
   apply AbsolutelyPureAt.pow _ hm
@@ -150,6 +154,16 @@ theorem Curve.FunctionField.absolute [Group.FG G] {s : G →* B} (d : DenseRange
   change κ z ∈ (matrixPlace V κ (ρ (C.map g))).charpoly.roots
   rw [matrixPlace.charpoly,(IsAlgClosed.splits _).roots_map]
   exact Multiset.mem_map.mpr ⟨z,hz,rfl⟩
+
+theorem Curve.FunctionField.absolute [Group.FG G] {s : G →* B} (d : DenseRange s)
+    {C : Curve D'} (F : C.FunctionField p ℓ) (surj : Function.Surjective C.map)
+    {κ : ℂ ≃+* PadicAlgCl p} (ι : ℂ ≃+* PadicAlgCl ℓ)
+    {ρ : Representation ℂ A'.Total V} (c : PlaceContinuous κ.toRingHom ρ)
+    (ir : ρ.IsIrreducible) (det : determinantFinite ρ) :
+    C.Lift ι.toRingHom ρ ∧ ∀ a ∈ C.points, AbsolutelyPureAt ρ (C.map a) := by
+  obtain ⟨⟨τ,t,l⟩,u⟩ := F.polynomials d surj ι c ir det
+  refine ⟨⟨τ,t,fun a ha => ?_⟩,u⟩
+  simpa only [character,pow_one] using (powers_of_charpoly (l a ha) 1).symm
 
 theorem Curve.FunctionField.lift [Group.FG G] {s : G →* B} (d : DenseRange s)
     {C : Curve D'} (F : C.FunctionField p ℓ) (surj : Function.Surjective C.map)
@@ -186,6 +200,18 @@ theorem EnoughCurves.data (h : EnoughCurves D' p ℓ) (d : DenseRange s)
   intro x hx y hy
   obtain ⟨C,u,a,b,⟨F⟩⟩ := h.through x hx y hy
   exact ⟨C,a,b,(F.lift d u ι c ir det).1⟩
+
+/-- A companion on each surjective test curve controls the sizes at the
+target place before we glue the companions. -/
+theorem EnoughCurves.unitsAt (h : EnoughCurves D' p ℓ) (d : DenseRange s)
+    (c : PlaceContinuous κ.toRingHom ρ) (ir : ρ.IsIrreducible) (det : determinantFinite ρ)
+    (ι : ℂ ≃+* PadicAlgCl ℓ) : ∀ x ∈ D', UnitsAt ι.toRingHom ρ x := by
+  intro x hx
+  obtain ⟨C,u,⟨a,ha,rfl⟩,_,⟨F⟩⟩ := h.through x hx x hx
+  obtain ⟨τ,t,l⟩ := (F.polynomials d u ι c ir det).1
+  intro z hz
+  rw [l a ha] at hz
+  exact t.unitsAt a z hz
 
 theorem EnoughCurves.absolute (h : EnoughCurves D' p ℓ) (d : DenseRange s)
     (c : PlaceContinuous κ.toRingHom ρ) (ir : ρ.IsIrreducible) (det : determinantFinite ρ)
