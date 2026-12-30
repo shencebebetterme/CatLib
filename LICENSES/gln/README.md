@@ -108,3 +108,12 @@ combines the arguments of [WildIsProP.lean](https://github.com/constantterm/gln/
 [InertiaLemmas.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/FundamentalGroups/Cusps/InertiaLemmas.lean)
 and [Centre.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/Valuations/Specialization/Centre.lean)
 to treat Frobenius at a point of a divisor in arbitrary dimension.
+
+[DivisorialKummer](../../integrations/gln/DivisorialKummer.lean)
+adapts the valuation argument in
+[DivisorialInertia.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/FundamentalGroups/BranchLocusPurity/DivisorialInertia.lean)
+to retain the principal center. [PointKummer](../../integrations/gln/PointKummer.lean)
+and [RootLocalization](../../CatLib/FusionCategory/Frobenius/RootLocalization.lean)
+adapt the local factorization and the standard étale presentation from
+[KummerCover.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/FundamentalGroups/BranchLocusPurity/KummerCover.lean)
+to the chosen point and the minimal polynomial of a separating element.

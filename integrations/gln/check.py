@@ -64,6 +64,8 @@ STAGES = {
         "InertiaRelations", "CurveKernels", "CurveSpecialization", "CurvePunctures",
         "ChartCurves", "ChartSystems", "OrderedSystems", "CurveQuotients",
         "ResidueArcs", "RefinedValuations", "DivisorCenters", "DivisorFrobenius",
+        "DivisorialKummer", "PointKummer", "GeometricPoint", "GeometricPolynomial",
+        "IndicatorDerivative", "PointNeighborhood", "PointVanishing", "PointWeights",
     ]),
 }
 FLAGS = [

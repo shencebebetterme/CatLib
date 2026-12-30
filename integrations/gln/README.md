@@ -25,6 +25,17 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   and [DivisorCenters](DivisorCenters.lean) allow the divisor to have
   positive dimension. The Frobenius element is tested at a closed point
   of the same open.
+* [PointWeights](PointWeights.lean) proves `Geometric.leading_vanishes`.
+  A continuous system on the generic Galois group is assumed unramified
+  on a polynomial open and pure of weight zero there. A geometric
+  first-cohomology eigenclass of absolute value at least `1 / √q` has
+  zero value on **all** point inertia of the open. This implication
+  needs no finite-dimensionality assumption on generic cohomology.
+  [PointNeighborhood](PointNeighborhood.lean) builds an étale
+  neighborhood with exactly the required inertia image in each finite
+  quotient. [PointVanishing](PointVanishing.lean) applies the Kummer
+  argument to this image, using [PointKummer](PointKummer.lean) to
+  detect a nontrivial quotient at a divisor.
 
 * [TeichmullerPairs](TeichmullerPairs.lean) retains the relation between
   the cyclotomic exponent, the action on the tripod, and the action of a
