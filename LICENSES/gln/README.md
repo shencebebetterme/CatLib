@@ -12,4 +12,13 @@ CatLib adapts arguments from [constantterm/gln](https://github.com/constantterm/
 * [PadicComplexIsomorphism.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/RegularWeight/FieldTheory/AuxiliaryFields/PadicComplexIsomorphism.lean) computes the cardinality of the algebraic closure of the p-adic numbers. [Steinitz.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Field/Automorphism/Steinitz.lean) extends embeddings by choosing transcendence bases. [PadicCoefficients](../../CatLib/FusionCategory/Frobenius/PadicCoefficients.lean) combines these arguments for a common countable base field.
 * [CompatiblePrimes.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/SteinbergRankThree/Shimura/DecompositionGroups/CompatiblePrimes.lean) realizes primes by embeddings into the algebraic closure of the p-adic numbers. [AdicEmbeddings](../../CatLib/FusionCategory/Frobenius/AdicEmbeddings.lean) adapts the norm and conjugacy arguments to a finite normal closure and proves the unit-ball criterion in the trace field.
 
+## Profinite groups
+
+[FinitelyGenerated.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/CoveringTowers/Profinite/FinitelyGenerated.lean)
+and [Profinite.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/TeichmullerForms/LGroup/Profinite.lean)
+use finitely many generators to control continuous maps to finite groups.
+[ProfiniteAction](../../CatLib/FusionCategory/Frobenius/ProfiniteAction.lean) adapts this argument to
+extend a discrete action through profinite completion, using the induced
+permutations of the finite sets of homomorphisms.
+
 The adapted proofs use CatLib's pinned dependencies. No gln build or additional Lake package is required.
