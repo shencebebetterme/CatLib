@@ -75,19 +75,26 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   are profinite. [Krasner's lemma and Baire category](../../CatLib/FusionCategory/Frobenius/CompactCoefficients.lean)
   supply finite coefficient fields without a generation hypothesis.
   This result concerns the open groups before imposing inertia powers.
-* [`theorem11_of_geometry`](Geometry.lean) applies this to the paper.
-  It **remains conditional**. Its arithmetic input `PeriodicGeometry`
-  asks for comparison on covers, a Frobenius action, curves through
-  pairs, the bounded curves and tower above, and preservation of rigidity
-  for pure, geometrically irreducible systems with matching point tests.
-  The asymptotic expansion in [SimpleWeights](../../CatLib/FusionCategory/Frobenius/SimpleWeights.lean)
-  suffices for the last step. Instantiating these hypotheses for the
-  colored configuration spaces remains open. The other inputs are
-  `RemainingCenterBraids`, `PentagonTests` and `RemainingBoundary`.
-  The alternative `theorem11` in [Main](Main.lean) uses the congruence
-  directly.
+* [RigidityGeometry](RigidityGeometry.lean) proves preservation of
+  rigidity for pure, geometrically irreducible systems with matching
+  point tests. It uses the open tower, inertia powers and a surjective
+  punctured-sphere test. [SphereWeights](SphereWeights.lean) bounds H¹
+  of the test group using a geometric surjection from an affine curve.
+  [PowerRigidity](../../CatLib/FusionCategory/Frobenius/PowerRigidity.lean)
+  combines this bound with the parabolic cup product and the exclusion of
+  middle-weight roots.
+* [`theorem11_of_fibrations`](Fibrations.lean) applies these results to the
+  paper. It **remains conditional**. Its arithmetic input
+  `ConfigurationModels` asks for special-fiber groups and comparison on
+  covers, Frobenius actions and point sets, curves through pairs,
+  bounded-degree tests, a tower for congruences, and the two geometric
+  tests for rigidity. Constructing these data for the colored configuration
+  spaces remains open. The other inputs are `RemainingCenterBraids`,
+  `PentagonTests` and `RemainingBoundary`. The alternatives in
+  [Geometry](Geometry.lean) and [Main](Main.lean) allow other proofs of
+  rigidity or the congruence condition.
 
-[Main](Main.lean), [Geometry](Geometry.lean) and the curve proofs check the transitive
+[Main](Main.lean), [Fibrations](Fibrations.lean) and the curve proofs check the transitive
 axioms of the imported Langlands theorem, the curve results and their
 applications to the paper.
 Only `propext`, `Classical.choice` and `Quot.sound` are accepted. Hypotheses
@@ -107,7 +114,8 @@ lake build papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main \
   CatLib.FusionCategory.Frobenius.CurveExpansion \
   CatLib.FusionCategory.Frobenius.GeometricQuotient \
   CatLib.FusionCategory.Frobenius.CompactCoefficients \
-  CatLib.FusionCategory.Frobenius.FrobeniusLifts
+  CatLib.FusionCategory.Frobenius.FrobeniusLifts \
+  CatLib.FusionCategory.Frobenius.PowerRigidity
 work=$(mktemp -d)
 git clone --no-checkout https://github.com/constantterm/gln.git "$work/gln"
 python integrations/gln/check.py --checkout "$work/gln" --work "$work/build" -j 4

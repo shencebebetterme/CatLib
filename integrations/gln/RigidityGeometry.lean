@@ -1,0 +1,72 @@
+/-
+Copyright (c) 2026 shence.
+Authors: shence
+Created: 2026-12-30 23:20:28 +08:00
+-/
+import integrations.gln.SphereWeights
+
+/-! # Transfer of rigidity from geometric presentations
+
+No representations occur in the two test conditions. The first test
+provides a sphere surjecting onto the geometric power quotient. The
+second gives an open presentation before imposing powers of meridians,
+together with its tower of fibers and the boundary Frobenius elements.
+-/
+
+noncomputable section
+namespace CatLib.Frobenius.Gln
+open External.Companion Module
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1200000
+
+variable {Q U V : Type} [Group Q] [Group U] [TopologicalSpace Q] [TopologicalSpace U]
+  {k : Q →* U} {X : Set U} {p q ℓ m : ℕ}
+
+/-- The test sphere can be different from the curves in the tower. -/
+def DetectingSphere (k : Q →* U) (X : Set U) (p q : ℕ) (a : U) : Prop :=
+  ∃ (I : Type) (_ : Finite I) (M H : ProfiniteGrp.{0}) (l : M →* H)
+    (u : M →* Q) (v : H →* U) (G : FrobeniusMap l k u v) (S : SpherePresentation I M p)
+    (z : H) (n : ℕ), (∃ b, v z = k b * a) ∧ 0 < n ∧
+      G.source.Peripheral z S.punctures q ∧ (∀ x ∈ S.punctures, u (x^n) = 1) ∧
+      CurveCover l (v ⁻¹' X) p q z
+
+/-- Geometric tests for transfer of rigidity, with residue characteristic
+`p` and field size `q`. The open tests use arithmetic Frobenius. The
+companion construction uses its inverse. -/
+def RigidityGeometry (k : Q →* U) (X : Set U) (p q : ℕ) : Prop :=
+  ∃ (B A : ProfiniteGrp.{0}) (j : B →* A) (s : B →* Q) (t : A →* U)
+    (F : FrobeniusMap j k s t) (D : Set B) (r : ℕ) (E : Set (A × ℕ)) (a : A),
+    PowerKernel s D r ∧ (∀ x d, (x,d) ∈ E → (t x)⁻¹ ∈ X) ∧
+    (∀ x ∈ D, ∃ b, F.source.action a x = b*x^q*b⁻¹ ∧ (t ((j b)⁻¹*a))⁻¹ ∈ X) ∧
+    CohomologyTower p q j E a ∧ DetectingSphere k X p q (t a)
+
+variable [T2Space Q] [CompactSpace Q] [T2Space U] [IsTopologicalGroup U]
+  [Fact p.Prime] [Fact ℓ.Prime] [Fact m.Prime]
+  [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+  {ι : ℂ ≃+* PadicAlgCl ℓ} {μ : ℂ ≃+* PadicAlgCl m}
+
+theorem RigidityGeometry.carries (hp : ℓ ≠ p) (ht : m ≠ p) (hq : 1 < q)
+    (h : RigidityGeometry k X p q) : CarriesRigidity V k X ι μ := by
+  obtain ⟨B,A,j,s,t,F,D,r,E,a,kernel,pts,per,tower,test⟩ := h
+  obtain ⟨I,fin,M,H,l,u,v,G,S,z,n,same,hn,f,kill,cover⟩ := test
+  have cop : m.Coprime p :=
+    (Nat.coprime_primes (Fact.out : m.Prime) (Fact.out : p.Prime)).mpr ht
+  intro ρ τ c d eq rigid
+  have := finite_adicH1 (φ := μ.toRingHom) (α := pull (pull (τ.linHom τ) v) l)
+    S.dense ((G.cont d.cont.linHom).comp G.source.continuous)
+  apply F.rigidity G S cop a kernel hq pts per
+    (tower.compares (κ := ι) (ι := μ) hp ht (Nat.zero_lt_of_lt hq) F.source)
+    z same hn f kill c d eq rigid
+  apply cover.bound G.source ht (G.cont d.cont.linHom)
+  exact fun x hx => (d.pure (v x) hx).adjoint
+
+open Lean in
+run_cmd do
+  for name in [``CurveCover.bound, ``FrobeniusMap.rigidity, ``RigidityGeometry.carries] do
+    let axioms ← collectAxioms name
+    for ax in axioms do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{name} depends on {ax}"
+    logInfo m!"{name} uses only {axioms}"
+
+end CatLib.Frobenius.Gln
