@@ -36,6 +36,7 @@ STAGES = {
         "CurveCocycles", "CurveTrace", "TraceFormula", "CurveComparison", "CurveRigidity",
         "ConstantField", "CurveSeries", "OpenWeights", "CurveZeta", "BlockFields",
         "FiberTrace", "FiberWeights", "MixedBounds", "MixedFiber", "CurveWeights",
+        "PointCurves", "VerticalFamily", "CohomologyTower",
     ]),
 }
 FLAGS = [

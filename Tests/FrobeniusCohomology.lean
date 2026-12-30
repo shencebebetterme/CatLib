@@ -10,6 +10,7 @@ import CatLib.FusionCategory.Frobenius.CurveExpansion
 import CatLib.FusionCategory.Frobenius.GeometricQuotient
 import CatLib.FusionCategory.Frobenius.FiberSpectra
 import CatLib.FusionCategory.Frobenius.CompactCoefficients
+import CatLib.FusionCategory.Frobenius.FrobeniusLifts
 import Lean.Util.CollectAxioms
 
 /-! Continuous H¹ on a normal subgroup and semilinear transport of traces. -/
@@ -49,6 +50,8 @@ run_cmd do
       ``FiberGroup.base_projections, ``FiberGroup.inflate_injective, ``FiberGroup.restriction_onto,
       ``FiberGroup.exact_first, ``FiberSequence.continuous_zero, ``FiberSequence.continuous_one,
       ``FiberSequence.finite_total, ``FiberSequence.split_character, ``FiberSequence.split_roots,
+      ``middleRadius_pow, ``NormalInclusion.compares_of_cover, ``FiberSequence.step,
+      ``NormalInclusion.ComparesFirst.lift, ``NormalInclusion.ComparesInvariants.lift,
       ``ArithmeticAction.inclusion, ``vectorPlace_apply, ``continuous_vectorPlace, ``trace_semilinear] do
     for ax in ← collectAxioms name do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

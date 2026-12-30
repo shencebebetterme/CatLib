@@ -1,0 +1,83 @@
+/-
+Copyright (c) 2026 shence.
+Authors: shence
+Created: 2026-12-30 22:52:13 +08:00
+-/
+import integrations.gln.VerticalFamily
+import CatLib.FusionCategory.Frobenius.FrobeniusLifts
+
+/-! # Leading cohomology spectra in a tower of curves
+
+The tower is specified entirely by groups, maps, point tests and curves.
+For each step, a geometrically surjective test curve in the base detects
+the invariant contribution from degree one of the fibers.
+-/
+
+noncomputable section
+namespace CatLib.Frobenius.Gln
+open External.Companion Module
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1200000
+
+variable {M B Q A U : ProfiniteGrp.{0}} {V W : Type}
+  {p ℓ t q : ℕ} [Fact p.Prime] [Fact ℓ.Prime] [Fact t.Prime]
+  [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+  [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
+  {κ : ℂ ≃+* PadicAlgCl ℓ} {ι : ℂ ≃+* PadicAlgCl t}
+  {ρ : Representation ℂ A V} {τ : Representation ℂ A W}
+  {i : M →* B} {π : B →* Q} {j : B →* A} {k : Q →* U} {f : A →* U}
+  {D : Set (A × ℕ)} {E : Set (U × ℕ)} {S : FiberSequence j k i π f}
+
+/-- A horizontal test curve with the same field of constants. Its
+Frobenius lift may differ from the given one by a geometric element. -/
+def Horizontal (k : Q →* U) (E : Set (U × ℕ)) (p : ℕ) (a : U) : Prop :=
+  ∃ (Y H : ProfiniteGrp.{0}) (r : Y →* H) (g : H →* U) (C : AffineCurve r p)
+    (F : C.Constants) (b : Q), NormalInclusion r ∧ Continuous g ∧
+      (g.comp r).range = k.range ∧ a = k b * g (C.map F.lift) ∧
+      C.Points {x | (g x.1,x.2) ∈ E}
+
+theorem Horizontal.compares (N : NormalInclusion k) (hp : ℓ ≠ p) (ht : t ≠ p)
+    {a : U} (h : Horizontal k E p a) {R : ℝ} (hr : 0 < R) :
+    N.ComparesInvariants κ.toRingHom ι.toRingHom E a R := by
+  obtain ⟨Y,H,r,g,C,F,b,n,c,cover,rfl,h⟩ := h
+  exact NormalInclusion.ComparesInvariants.lift (N.compares_of_cover n g c cover
+    (AffineCurve.compares_invariants (κ := κ) (ι := ι) n F hp ht h hr)) b
+
+/-- A presentation for the weight argument. Each step only asks for a
+section of the exact sequence on the geometric groups. -/
+inductive CohomologyTower (p q : ℕ) : {B A : ProfiniteGrp.{0}} → (B →* A) →
+    Set (A × ℕ) → A → Prop where
+  | point {B A : ProfiniteGrp.{0}} [Subsingleton B] {j : B →* A}
+      {D : Set (A × ℕ)} {a : A} : CohomologyTower p q j D a
+  | curve {B A : ProfiniteGrp.{0}} {j : B →* A} {D : Set (A × ℕ)}
+      (C : AffineCurve j p) (F : C.Constants) (b : B) (tests : C.Points D) :
+      CohomologyTower p q j D (j b * C.map F.lift)
+  | step {M B Q A U : ProfiniteGrp.{0}} {i : M →* B} {π : B →* Q}
+      {j : B →* A} {k : Q →* U} {f : A →* U} {D : Set (A × ℕ)}
+      {E : Set (U × ℕ)} {a : A} (S : FiberSequence j k i π f)
+      (vertical : VerticalFamily S D E p q) (horizontal : Horizontal k E p (f a))
+      (base : CohomologyTower p q k E (f a)) : CohomologyTower p q j D a
+
+theorem CohomologyTower.compares (hp : ℓ ≠ p) (ht : t ≠ p) (hq : 0 < q)
+    {a : A} (H : CohomologyTower p q j D a) (N : NormalInclusion j) :
+    N.ComparesFirst κ.toRingHom ι.toRingHom D a (middleRadius q) := by
+  induction H with
+  | point => exact N.trivial_first _ _ _ _ _
+  | curve C F b tests =>
+    exact NormalInclusion.ComparesFirst.lift
+      (AffineCurve.compares_first (κ := κ) (ι := ι) N F hp ht tests _) b
+  | step T vertical horizontal _ ih =>
+    exact vertical.induction_step hp ht hq (ih T.base)
+      (horizontal.compares T.base hp ht (middleRadius_pos hq))
+
+open Lean in
+run_cmd do
+  for name in [``compact_coefficients, ``AffineCurve.finite_cycles,
+    ``VerticalFamily.induction_step, ``Horizontal.compares, ``CohomologyTower.compares] do
+    let axioms ← collectAxioms name
+    for ax in axioms do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{name} depends on {ax}"
+    logInfo m!"{name} uses only {axioms}"
+
+end CatLib.Frobenius.Gln

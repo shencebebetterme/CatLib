@@ -67,6 +67,14 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   reducible systems. They use [bounds on zeros](MixedBounds.lean),
   [the leading zeta pole](CurveZeta.lean) and the
   [geometric invariant subspace](FiberTrace.lean).
+* [CohomologyTower](CohomologyTower.lean) proves the leading H¹ comparison
+  up a tower of split geometric extensions. It requires arithmetic
+  actions on the same fibers, [vertical curves](VerticalFamily.lean)
+  over the tested points, and a geometrically surjective test curve in
+  each base. The section need not commute with Frobenius. The groups
+  are profinite. [Krasner's lemma and Baire category](../../CatLib/FusionCategory/Frobenius/CompactCoefficients.lean)
+  supply finite coefficient fields without a generation hypothesis.
+  This result concerns the open groups before imposing inertia powers.
 * [`theorem11_of_geometry`](Geometry.lean) applies this to the paper.
   It **remains conditional**. Its arithmetic input `PeriodicGeometry`
   asks for comparison on covers, a Frobenius action, curves through
@@ -97,7 +105,9 @@ lake build papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main \
   CatLib.FusionCategory.Frobenius.CocycleDescent \
   CatLib.FusionCategory.Frobenius.VectorPlace \
   CatLib.FusionCategory.Frobenius.CurveExpansion \
-  CatLib.FusionCategory.Frobenius.GeometricQuotient
+  CatLib.FusionCategory.Frobenius.GeometricQuotient \
+  CatLib.FusionCategory.Frobenius.CompactCoefficients \
+  CatLib.FusionCategory.Frobenius.FrobeniusLifts
 work=$(mktemp -d)
 git clone --no-checkout https://github.com/constantterm/gln.git "$work/gln"
 python integrations/gln/check.py --checkout "$work/gln" --work "$work/build" -j 4
