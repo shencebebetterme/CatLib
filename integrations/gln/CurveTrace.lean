@@ -71,10 +71,11 @@ theorem trace_of_TM (tm : TM) (hp : ℓ ≠ p) (N : NormalInclusion i)
   obtain ⟨T,ht,eq⟩ := h F (Subgroup.mem_top F) n r hn frob card
   have : FiniteDimensional ℂ (adicCocycles κ.toRingHom (pull ρ i)) :=
     Module.Finite.of_injective (C.liftMap κ ρ N) (C.lift_injective κ ρ N)
+  have cop := (Nat.coprime_primes (Fact.out : ℓ.Prime) (Fact.out : p.Prime)).mpr hp
   rw [eq,du_matrix,matrixPlace.trace,trace_semilinear
     (V := adicCocycles κ.toRingHom (pull ρ i)) (W := C.Cycles κ ρ)
-    κ (C.equiv κ ρ N) ((N.coefficients ρ).z1 κ.toRingHom (C.map F)) T
-    (C.intertwine κ ρ N F T ht),← map_sub,
+    κ (C.equiv κ ρ N cop) ((N.coefficients ρ).z1 κ.toRingHom (C.map F)) T
+    (C.intertwine κ ρ N cop F T ht),← map_sub,
     (N.coefficients ρ).alternating_trace (κ := κ.toRingHom) (c.comp N.continuous)]
 
 /-- An arithmetic Frobenius for the full field of constants. -/

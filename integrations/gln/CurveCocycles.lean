@@ -5,15 +5,15 @@ Created: 2026-12-30 21:48:04 +08:00
 -/
 import AnabelianGeometry.Foundations.TraceFormula.CocycleTrace.Part01
 import CatLib.FusionCategory.Frobenius.CohomologyAction
-import CatLib.FusionCategory.Frobenius.CocycleDescent
+import CatLib.FusionCategory.Frobenius.TameKernel
 import CatLib.FusionCategory.Frobenius.VectorPlace
 
 /-! # Comparing the geometric cocycle space in the curve trace formula
 
 An affine curve is described by an arithmetic map and a presentation
-of the geometric image by the quotient unramified outside the punctures.
-The inertia condition is needed for surjectivity onto the cocycles of
-the trace formula. The coefficient place acts semilinearly on both
+of the geometric image. Besides inertia outside the punctures, the
+kernel may have generators of pro-p order, such as wild inertia. At a
+coefficient prime away from p these elements contribute no cocycles. The coefficient place acts semilinearly on both
 vectors and cocycles.
 -/
 
@@ -48,9 +48,7 @@ structure AffineCurve (i : M →* A) (p : ℕ) where
   continuous : Continuous geom
   onto : Function.Surjective geom
   lift : ∀ g, i (geom g) = map g.val
-  generators : (geom.ker : Set (GeometricGaloisSubgroup₇ p (⊤ : Subgroup (GK K)))) ⊆ closure (Subgroup.normalClosure
-    {g : GeometricGaloisSubgroup₇ p (⊤ : Subgroup (GK K)) | g.val ∈ InertiaOff₂ Z} :
-      Set (GeometricGaloisSubgroup₇ p (⊤ : Subgroup (GK K))))
+  generators : TameKernel p geom {g | g.val ∈ InertiaOff₂ Z}
 
 attribute [instance] AffineCurve.baseField AffineCurve.finite AffineCurve.char
   AffineCurve.field AffineCurve.alg
@@ -126,7 +124,7 @@ theorem lift_injective : Function.Injective (C.liftMap κ ρ N) := by
 
 variable [T2Space M]
 
-theorem lift_surjective : Function.Surjective (C.liftMap κ ρ N) := by
+theorem lift_surjective (hp : ℓ.Coprime p) : Function.Surjective (C.liftMap κ ρ N) := by
   intro z
   obtain ⟨c,_,u,h⟩ := mem_geometricCocycles.mp z.property
   let v := fun g : Γ => (vectorPlace V κ).symm (z.val g.val)
@@ -143,13 +141,10 @@ theorem lift_surjective : Function.Surjective (C.liftMap κ ρ N) := by
   let y : adicCocycles κ.toRingHom (pull (pull ρ i) C.geom) :=
     ⟨⟨v,(groupCohomology.mem_cocycles₁_iff _).mpr law⟩,t⟩
   have k : ∀ g ∈ C.geom.ker, adicCocycles.eval g y = 0 := by
-    refine adicCocycles.vanish_of_generators C.geom ?_ C.generators y ?_
-    · intro g hg
-      apply N.injective
-      rw [C.lift,C.unr _ hg,map_one]
-    · intro g hg
-      change (vectorPlace V κ).symm (z.val g.val) = 0
-      rw [u _ hg,map_zero]
+    refine C.generators.vanish hp y ?_
+    intro g hg
+    change (vectorPlace V κ).symm (z.val g.val) = 0
+    rw [u _ hg,map_zero]
   have : CompactSpace (Γ) := CocycleTracePart01.cpt (show IsOpenGaloisSubgroup₂
     (⊤ : Subgroup (GK C.K)) from isOpen_univ)
   obtain ⟨w,e⟩ := adicCocycles.descend C.geom C.continuous C.onto y k
@@ -158,21 +153,21 @@ theorem lift_surjective : Function.Surjective (C.liftMap κ ρ N) := by
   rw [lift_eval,e]
   exact b g
 
-def equiv : adicCocycles κ.toRingHom (pull ρ i) ≃ₛₗ[(κ : ℂ →+* L)] C.Cycles κ ρ :=
-  LinearEquiv.ofBijective (C.liftMap κ ρ N) ⟨C.lift_injective κ ρ N,C.lift_surjective κ ρ N⟩
+def equiv (hp : ℓ.Coprime p) : adicCocycles κ.toRingHom (pull ρ i) ≃ₛₗ[(κ : ℂ →+* L)] C.Cycles κ ρ :=
+  LinearEquiv.ofBijective (C.liftMap κ ρ N) ⟨C.lift_injective κ ρ N,C.lift_surjective κ ρ N hp⟩
 
-theorem equiv_eval (z : adicCocycles κ.toRingHom (pull ρ i)) (g : Γ) :
-    (C.equiv κ ρ N z).val g.val =
+theorem equiv_eval (hp : ℓ.Coprime p) (z : adicCocycles κ.toRingHom (pull ρ i)) (g : Γ) :
+    (C.equiv κ ρ N hp z).val g.val =
       vectorPlace V κ (adicCocycles.eval (C.geom g) z) := C.lift_eval κ ρ N z g
 
 variable [CompactSpace M] [T2Space A] [IsTopologicalGroup A]
 
 /-- Arithmetic conjugation on the geometric cocycles agrees with the
 coefficient action used to define continuous cohomology. -/
-theorem intertwine (F : GK C.K) (T : End L (C.Cycles κ ρ))
+theorem intertwine (hp : ℓ.Coprime p) (F : GK C.K) (T : End L (C.Cycles κ ρ))
     (hT : ∀ z g, (T z).val g = du (C.dualMatrix κ ρ) F *ᵥ z.val (F⁻¹ * g * F))
     (z : adicCocycles κ.toRingHom (pull ρ i)) :
-    C.equiv κ ρ N ((N.coefficients ρ).z1 κ.toRingHom (C.map F) z) = T (C.equiv κ ρ N z) := by
+    C.equiv κ ρ N hp ((N.coefficients ρ).z1 κ.toRingHom (C.map F) z) = T (C.equiv κ ρ N hp z) := by
   apply geometricCocycle_ext
   intro g
   have h : F⁻¹ * g.val * F ∈ GeometricGaloisSubgroup₇ p (⊤ : Subgroup (GK C.K)) := by
@@ -184,9 +179,9 @@ theorem intertwine (F : GK C.K) (T : End L (C.Cycles κ ρ))
     rw [N.conjugate,C.lift,C.lift,inv_inv]
     change C.map (F⁻¹ * g.val * F) = _
     rw [map_mul,map_mul,map_inv]
-  rw [C.equiv_eval,hT,C.du_matrix,CoefficientAction.z1_apply,
+  rw [C.equiv_eval κ ρ N hp,hT,C.du_matrix,CoefficientAction.z1_apply,
     NormalInclusion.coefficients_act,← eq,vectorPlace_apply]
-  exact congrArg (matrixPlace V κ (ρ (C.map F))).mulVec (C.equiv_eval κ ρ N z u).symm
+  exact congrArg (matrixPlace V κ (ρ (C.map F))).mulVec (C.equiv_eval κ ρ N hp z u).symm
 
 end AffineCurve
 end CatLib.Frobenius.Gln
