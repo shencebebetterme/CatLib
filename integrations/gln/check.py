@@ -57,7 +57,8 @@ STAGES = {
         "LocalFrobenius", "LocalModels", "BraidLabels", "PrimeSubgroup", "Ordering",
         "MarkedTests", "DiskCurves", "Interpolation", "TowerDensity", "OpenBraidTests",
         "PolynomialCuts", "PolynomialLines", "BranchTests", "FinitePlaces", "LocalKummer",
-        "Transverse", "LineDetection", "ColoredTests",
+        "Transverse", "CollisionBranches", "LineDetection", "ColoredTests", "GeometricCharts",
+        "GeometricTests",
     ]),
 }
 FLAGS = [

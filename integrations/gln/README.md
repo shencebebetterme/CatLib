@@ -196,6 +196,18 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   `theorem11_of_colored_tests` still requires the geometric realization
   of these maps and branches, the two towers and the three categorical
   inputs. It requires no additional detection hypothesis.
+* [GeometricTests](GeometricTests.lean) gives
+  `theorem11_of_geometric_tests`. It derives the [chart tests](GeometricCharts.lean)
+  from a geometric comparison compatible with Frobenius up to
+  conjugation, local conditions on ordered inertia and two towers.
+  It uses [the ordered subgroup](../../CatLib/FusionCategory/Frobenius/OrderedQuotient.lean)
+  for congruences. On a [collision line](../../CatLib/FusionCategory/Frobenius/CollisionLine.lean)
+  two roots differ by cX. The [fixed-root valuation theorem](LocalKummer.lean)
+  of gln detects inertia on roots of cX. The resulting
+  [test at every prime away from the characteristic](Transverse.lean)
+  gives [the full meridian](CollisionBranches.lean) from containment
+  in its closed procyclic group. The comparison, local conditions,
+  towers and three categorical inputs remain assumptions.
 * [`theorem11_of_marked`](MarkedTests.lean) **remains conditional**.
   The arithmetic input `ConfigurationTests` asks for compatible point
   lists, curves of bounded complexity mapping onto prescribed finite
