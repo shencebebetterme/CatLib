@@ -3,7 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 23:21:57 +08:00
 -/
-import integrations.gln.Geometry
+import integrations.gln.OpenCompanions
 import integrations.gln.RigidityGeometry
 
 /-! # Frobenius divisibility from special-fiber geometry
@@ -30,16 +30,14 @@ variable [IsTopologicalGroup B] [CompactSpace B] [TotallyDisconnectedSpace B]
 can be chosen independently. -/
 structure Fibrations (A : ArithmeticAction φ) (X : FrobeniusPoints A.Total)
     (p ℓ t : ℕ) [Fact p.Prime] : Prop where
-  curves : ThroughCurves X.forward p ℓ
-  cover : X.Exhaustive
-  bounded : DegreeCurves X p
-  tower : CurveTower (A := ProfiniteGrp.of A.Total) p ℓ X.forward
+  construction : OpenConstruction X.forward p ℓ
   openGroup : ∃ q : ℕ, 1 < q ∧ RigidityGeometry A.embed X.forward t q
 
-theorem Fibrations.geometry (h : Fibrations A X p ℓ t) (hp : p ≠ t) (hl : ℓ ≠ t) :
-    Geometry V κ ι A X := by
+theorem Fibrations.realized [Group.FG G] {s : G →* B}
+    (h : Fibrations A X p ℓ t) (d : DenseRange s) (hp : p ≠ t) (hl : ℓ ≠ t) :
+    RealizedTests V κ ι A X := by
   obtain ⟨q,hq,g⟩ := h.openGroup
-  exact ⟨h.curves,h.cover,h.bounded,h.tower,g.carries hp hl hq⟩
+  exact h.construction.realized d (g.carries hp hl hq)
 
 /-- For each prescribed extension degree and coefficient prime, seek
 models at unboundedly many auxiliary and reduction primes. -/
@@ -50,7 +48,7 @@ def Models (S : Set G) (r e ℓ : ℕ) : Prop :=
       ∀ A : ArithmeticAction (frobeniusPower φ e),
         ∃ X : FrobeniusPoints A.Total, Fibrations A X p ℓ t
 
-theorem Models.input (h : Models S r (period V S r) ℓ) : GeometricInput V ι S r := by
+theorem Models.input [Group.FG G] (h : Models S r (period V S r) ℓ) : RigidInput V ι S r := by
   refine h.mono fun p ⟨hp,u⟩ => ?_
   obtain ⟨κ⟩ := padic_iso p
   refine ⟨hp,κ,(u.and_eventually ((eventually_gt_atTop p).and
@@ -59,7 +57,8 @@ theorem Models.input (h : Models S r (period V S r) ℓ) : GeometricInput V ι S
   have : Fact t.Prime := ⟨ht⟩
   refine ⟨P,s,φ,ht,c,surj,covers,fun A => ?_⟩
   obtain ⟨X,hX⟩ := tests A
-  exact ⟨X,hX.geometry a.ne b.ne⟩
+  have g : Comparison t s := ⟨ht,c,surj,covers.retains⟩
+  exact ⟨X,hX.realized g.dense a.ne b.ne⟩
 
 open ColoredBraid Sphere in
 /-- Special-fiber models for the colored braid groups in the paper. -/
@@ -67,18 +66,20 @@ def ConfigurationModels : Prop :=
   ∀ {I : Type 1} {n : ℕ}, 4 ≤ n → ∀ (w : Fin n → I) (r e ℓ : ℕ),
     0 < r → 0 < e → ℓ.Prime → Models (twists (stabilizer w)) r e ℓ
 
-theorem ConfigurationModels.periodic (h : ConfigurationModels) : PeriodicGeometry := by
+theorem ConfigurationModels.periodic (h : ConfigurationModels) : Sphere.PeriodicRigid := by
   intro I n hn w V _ _ _ ρ d test r hr adm words F v hv ℓ prime m ι a
+  have := stabilizer_fg w
   exact (h hn w r _ ℓ hr (period_pos V _ r) prime.out).input
 
 theorem theorem11_of_fibrations (arithmetic : ConfigurationModels) (three : RemainingCenterBraids)
     (sec : ∀ r, 3 ≤ r → PentagonTests r)
     (inj : ∀ n r, 6 ≤ n → 3 ≤ r → RemainingBoundary n r) : Palcoux.Theorem11 :=
-  theorem11_of_geometry arithmetic.periodic three sec inj
+  Palcoux.theorem11_standard_of_remaining (Sphere.PeriodicRigid.localBounds arithmetic.periodic)
+    three sec inj
 
 open Lean in
 run_cmd do
-  for name in [``Fibrations.geometry, ``Models.input, ``ConfigurationModels.periodic,
+  for name in [``Fibrations.realized, ``Models.input, ``ConfigurationModels.periodic,
       ``theorem11_of_fibrations] do
     let axioms ← collectAxioms name
     for ax in axioms do

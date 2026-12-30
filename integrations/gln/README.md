@@ -68,6 +68,13 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   this quotient. [SliceCompanions](SliceCompanions.lean) transfers the
   restrictions which stay irreducible. This suffices for the trace field,
   purity, units and [gluing](../../CatLib/FusionCategory/Frobenius/FiniteCurveGluing.lean).
+* [OpenCompanions](OpenCompanions.lean) first constructs the companion
+  on a group mapping onto the one used for rigidity. The projected
+  inertia must be bounded on each [test curve](InertiaDescent.lean).
+  In the marked model, it suffices to see the meridians in inertia up
+  to conjugacy. Their powers generate the
+  [arithmetic kernel](../../CatLib/FusionCategory/Frobenius/ArithmeticKernel.lean).
+  Alternatively use `OpenConstruction.direct` on the quotient itself.
 * `tests_of_curves` combines the surjective case with a tower of curve lifts. It supplies
   the congruence condition in `Tests`. A direct proof of that condition
   can also be used.
@@ -134,8 +141,9 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   middle-weight roots.
 * [`theorem11_of_marked`](MarkedTests.lean) **remains conditional**.
   The arithmetic input `ConfigurationTests` asks for compatible point
-  lists, curves of bounded complexity through each fixed point and every
-  sufficiently high degree point, a tower for congruences, and the open
+  lists, curves of bounded complexity mapping onto prescribed finite
+  quotients through each fixed point and every sufficiently high degree
+  point, a tower for congruences, descent by inertia, and the open
   and sphere tests for rigidity on the constructed groups. Realizing
   these tests for colored configurations remains open. The other inputs
   are `RemainingCenterBraids`, `PentagonTests` and `RemainingBoundary`.
@@ -171,7 +179,7 @@ lake build papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main \
   CatLib.FusionCategory.Frobenius.CompactCoefficients \
   CatLib.FusionCategory.Frobenius.FrobeniusLifts \
   CatLib.FusionCategory.Frobenius.PowerRigidity \
-  CatLib.FusionCategory.Frobenius.MarkedFrobenius \
+  CatLib.FusionCategory.Frobenius.ArithmeticKernel \
   CatLib.FusionCategory.Frobenius.CompletedPlace \
   CatLib.FusionCategory.Frobenius.CyclotomicFrobenius
 work=$(mktemp -d)
