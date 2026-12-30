@@ -4,7 +4,7 @@ Authors: shence
 Created: 2026-12-30 22:52:13 +08:00
 -/
 import integrations.gln.VerticalMoments
-import CatLib.FusionCategory.Frobenius.FrobeniusLifts
+import CatLib.FusionCategory.Frobenius.ShrinkComparison
 
 /-! # Leading cohomology spectra in a tower of curves
 
@@ -59,6 +59,12 @@ inductive CohomologyTower (p q : ℕ) : {B A : ProfiniteGrp.{0}} → (B →* A) 
       (vertical : VerticalFamily S D E p q)
       (base : CohomologyTower p q k E (f a)) : CohomologyTower p q j D a
 
+  | shrink {B Q A U : ProfiniteGrp.{0}} {j : B →* A} {k : Q →* U}
+      {s : B →* Q} {t : A →* U} {L : Set (A × ℕ)} {E : Set (U × ℕ)}
+      {D : Set B} {a : A} (F : FrobeniusMap j k s t) (gen : TameKernel p s D)
+      (tests : F.DivisorTests D E q a) (pts : ∀ x n, (x,n) ∈ L → (t x,n) ∈ E)
+      (openPart : CohomologyTower p q j L a) : CohomologyTower p q k E (t a)
+
 /-- A single additive map works for every coefficient prime different
 from the residue characteristic. -/
 theorem CohomologyTower.moments (hp : ℓ ≠ p) (hq : 1 < q)
@@ -75,6 +81,9 @@ theorem CohomologyTower.moments (hp : ℓ ≠ p) (hq : 1 < q)
     obtain ⟨P,u⟩ := ih
     obtain ⟨g,v⟩ := vertical.sum_exists hp hq P a
     exact ⟨g,fun {_} _ {_} ht _ => v ht (u ht T.base)⟩
+  | shrink F _ _ pts _ ih =>
+    obtain ⟨P,u⟩ := ih
+    exact ⟨_,fun {_} _ {_} ht _ => F.recover_of_open pts (u ht F.source)⟩
 
 theorem CohomologyTower.compares (hp : ℓ ≠ p) (ht : t ≠ p) (hq : 1 < q)
     {a : A} (H : CohomologyTower p q j D a) (N : NormalInclusion j) :
@@ -89,11 +98,15 @@ theorem CohomologyTower.compares (hp : ℓ ≠ p) (ht : t ≠ p) (hq : 1 < q)
     exact vertical.induction_step hp ht (Nat.zero_lt_of_lt hq) (ih T.base)
       (NormalInclusion.Recovers.compares T.base (w hp T.base) (w ht T.base)
         (middleRadius_pos (Nat.zero_lt_of_lt hq)))
+  | shrink F gen tests pts _ ih =>
+    exact F.compare_of_open gen ((Nat.coprime_primes Fact.out Fact.out).mpr hp)
+      ((Nat.coprime_primes Fact.out Fact.out).mpr ht) hq tests pts (ih F.source)
 
 open Lean in
 run_cmd do
   for name in [``compact_coefficients, ``AffineCurve.finite_cycles,
     ``AffineCurve.moment_trace, ``AffineCurve.recovers, ``VerticalFamily.sum_exists,
+    ``FrobeniusMap.shrink_roots, ``FrobeniusMap.compare_of_open,
     ``CohomologyTower.moments, ``VerticalFamily.induction_step, ``Horizontal.compares, ``CohomologyTower.compares] do
     let axioms ← collectAxioms name
     for ax in axioms do

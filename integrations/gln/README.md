@@ -136,6 +136,10 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   are profinite. [Krasner's lemma and Baire category](../../CatLib/FusionCategory/Frobenius/CompactCoefficients.lean)
   supply finite coefficient fields without a generation hypothesis.
   This result concerns the open groups before imposing inertia powers.
+  The `shrink` constructor also allows projection after removing extra
+  divisors. [The residue argument](../../CatLib/FusionCategory/Frobenius/ShrinkWeights.lean)
+  preserves all leading generalized eigenspaces. It requires a
+  Frobenius test at each extra loop, with arbitrary positive degree.
 * [RigidityGeometry](RigidityGeometry.lean) proves preservation of
   rigidity for pure, geometrically irreducible systems with matching
   point tests. It uses the open tower, inertia powers and either
@@ -229,7 +233,7 @@ lake build papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main \
   CatLib.FusionCategory.Frobenius.GeometricQuotient \
   CatLib.FusionCategory.Frobenius.CompactCoefficients \
   CatLib.FusionCategory.Frobenius.FrobeniusLifts \
-  CatLib.FusionCategory.Frobenius.MomentFormula \
+  CatLib.FusionCategory.Frobenius.ShrinkComparison \
   CatLib.FusionCategory.Frobenius.PowerRigidity \
   CatLib.FusionCategory.Frobenius.CoverDuality \
   CatLib.FusionCategory.Frobenius.FiniteDetection \

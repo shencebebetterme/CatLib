@@ -498,6 +498,32 @@ comparison by induction on Vᴹ. Together these
 of the ordinary H¹ spectra of norm at least 1/√q for matching pure
 systems in such a tower. No horizontal test curves are required.
 
+### Shrinking the chart
+
+Forgetting a single root need not be well-defined on the colored
+configuration space. One can instead shrink the affine chart in the
+coefficient coordinates and project there. The
+[`shrink` step](../../integrations/gln/CohomologyTower.lean)
+permits this at any stage of a tower.
+
+Suppose the geometric group on a smaller open surjects onto the original
+one, with kernel generated as a closed normal subgroup by extra loops
+and elements of pro-p order. For each extra loop x use a Frobenius
+over a degree-n point of the original open acting by x ↦ x^(q^n).
+Inflation embeds H¹. If a class is a Frobenius eigenvector of eigenvalue
+λ **modulo the image**, its [value on x](../../CatLib/FusionCategory/Frobenius/RelativeInertia.lean)
+is either zero or a local eigenvector of eigenvalue (qλ)^n. The reason
+is that both inflated classes and coboundaries vanish on x. Purity
+forces ‖λ‖ = 1/q in the second case. For ‖λ‖ ≥ 1/√q the class
+therefore vanishes on all the generators, so it already came from
+the original group. Inducting on the length of a Jordan chain
+[identifies the generalized eigenspaces](../../CatLib/FusionCategory/Frobenius/LeadingRestriction.lean).
+This gives [descent of the comparison](../../CatLib/FusionCategory/Frobenius/ShrinkComparison.lean)
+with multiplicities. In degree zero the invariant spaces are unchanged.
+For density the induction shows that the closure of the tests contains
+every geometric coset over a positive power of Frobenius, a property
+preserved by the surjection.
+
 ## From the open group to the quotient
 
 Write B for the open geometric group and Q for its quotient by the closed
@@ -671,9 +697,10 @@ The more general [marked tests](../../integrations/gln/MarkedTests.lean)
 also allow other choices of point classes and curves.
 [OpenConfigurationTests](../../integrations/gln/OpenBraidTests.lean)
 is a sufficient condition using interpolation and rational branches.
-The ordered cover handles the descent of the congruences. For H¹
-comparison on the colored group we still need to control which classes
-on the ordered group descend.
+The ordered cover handles the descent of the congruences. For H¹ the
+smaller open in coefficient coordinates gives a different route that
+avoids computing permutation invariants on an ordered cover. It still
+requires the geometric maps and the extra divisor tests.
 [`Gln.theorem11_of_fibrations`](../../integrations/gln/Fibrations.lean)
 also permits other geometric models satisfying comparison on covers.
 The [alternative reduction](../../integrations/gln/Geometry.lean)
