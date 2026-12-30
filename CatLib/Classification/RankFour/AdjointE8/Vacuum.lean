@@ -6,8 +6,7 @@ Created: 2026-12-30 06:54:43 +08:00
 module
 
 public import CatLib.Classification.RankFour.AdjointE8.Triple
-public import CatLib.TensorCategory.Pivotal.VacuumCoefficient
-public import CatLib.FusionCategory.Center.PivotalDimensionSquare
+public import CatLib.FusionCategory.Center.RightVacuum
 
 /-! # The numerical vacuum constraint for YYY -/
 
@@ -47,26 +46,13 @@ variable (S : Splitting A Y) {M : Coefficients}
 
 theorem vacuum_entry (H : S.diagram.Triple M) :
     (ρ_ Y).inv ≫ Y ◁ S.vacuum.i ≫ (α_ Y Y Y).inv ≫ S.vacuum.r ▷ Y ≫ (λ_ Y).hom =
-    M.b00 • 𝟙 Y := by
-  let u := atom Y
-  let v := prod u u
-  apply TensorRightComparison.injective u u
-  rw [← compose _ (prod u (unit C)), ← compose _ (prod u v), ← compose _ (prod v u),
-    ← compose _ (prod (unit C) u), right_unit_inv,← left,association_inv,← right,
-    left_unit,smul,identity]
-  simp only [Category.id_comp,Category.comp_id]
-  exact H.vacuum
+    M.b00 • 𝟙 Y :=
+  TensorRightComparison.vacuum_entry S.vacuum H.vacuum
 
 theorem square_loop [Simple Y] (q : ExactPairing Y Y)
     (H : S.diagram.Triple M) (p : PivotalStructure C) :
-    (M.b00 * pivotalDimension ℂ p Y)^2 = 1 := by
-  have eq := pairingTrace_mul_vacuum q S.vacuum (S.vacuum_entry H)
-  have norm := pairingNorm_eq ℂ q q (p.iso.app Y)
-  have dim : pivotalDimension ℂ p Y = pivotalDimension ℂ p (Yᘁ : C) :=
-    congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := C)).symm
-      (pivotalDimension_iso p (rightDualIso q (HasRightDual.exact (X := Y))))
-  rw [pairingNorm,squaredNorm_pivotal,← dim] at norm
-  rw [mul_comm,mul_pow,sq (pivotalDimension ℂ p Y),← norm,← sq,← mul_pow,eq,one_pow]
+    (M.b00 * pivotalDimension ℂ p Y)^2 = 1 :=
+  TensorRightComparison.square_loop S.vacuum q H.vacuum p
 
 end Splitting
 

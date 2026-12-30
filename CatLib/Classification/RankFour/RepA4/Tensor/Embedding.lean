@@ -6,7 +6,7 @@ Created: 2026-12-30 04:05:12 +08:00
 module
 
 public import CatLib.Classification.RankFour.RepA4.Tensor.Stabilizer
-public import CatLib.TensorCategory.Deequivariantization.Fusion
+public import CatLib.TensorCategory.Deequivariantization.PointedDescent
 
 /-! # Central representation embedding of a cyclic group of order three
 
@@ -33,8 +33,6 @@ local notation "L" => SimpleClass (Center C)
 open ClosedSimpleClasses FiniteGroupRepresentations
 attribute [local instance] ClosedSimpleClasses.fusionCategory
 set_option maxRecDepth 4000
-set_option quotPrecheck false
-local notation "P" => invertibles ℂ (Center C)
 include h
 
 theorem central_representation :
@@ -43,33 +41,8 @@ theorem central_representation :
       (J ⋙ Center.forget C).essImage = pointedSubcategory := by
   let := SimpleClass.fintype ℂ C
   let := SimpleClass.fintype ℂ (Center C)
-  let := (P).inheritedSymmetry (central_pointed_symmetric h)
-  have tan := ((P).tannakian_iff (central_pointed_symmetric h)).mp (central_pointed_tannakian h)
-  obtain ⟨H,gr,fin,⟨E⟩⟩ := (isTannakian_iff_exists_fdRep ℂ (P).Category).mp tan
-  let : NeZero (Nat.card H : ℂ) := ⟨Nat.cast_ne_zero.mpr Nat.card_pos.ne'⟩
-  let := symmetricFusionStructure ℂ H
-  have card : Nat.card H = Nat.card Three := by
-    have d := (fusionGlobalFPDim_equivalence ℂ E.equiv).trans
-      (FiniteGroupRepresentations.globalFPDim ℂ H)
-    rw [natCard_three]
-    have m : (Nat.card H : ℝ) = 3 := d.symm.trans (central_pointed_mass h)
-    exact_mod_cast m
-  let : Fact (Nat.card Three).Prime := ⟨prime⟩
-  let W := (braidedRestriction ℂ (mulEquivOfPrimeCardEq card rfl : H ≃* Three)).trans E.symm
-  let J := W.equiv.functor ⋙ (P).property.ι
-  let F := (P).property.ι ⋙ Center.forget C
-  let : F.Full := pointed_forget_full h
-  let ff := Functor.FullyFaithful.ofFullyFaithful F
-  refine ⟨J,inferInstance,inferInstance,inferInstance,
-    inferInstanceAs (W.equiv.functor ⋙ F).Full,inferInstance,?_⟩
-  rw [← invertibles_property ℂ C,← pointed_forget_image h ff]
-  funext X
-  apply propext
-  rw [FusionImage.property]
-  constructor
-  · rintro ⟨V,⟨i⟩⟩
-    exact ⟨W.equiv.functor.obj V,⟨i⟩⟩
-  rintro ⟨Y,⟨i⟩⟩
-  exact ⟨W.equiv.inverse.obj Y,⟨F.mapIso (W.equiv.counitIso.app Y) ≪≫ i⟩⟩
+  exact Deequivariantization.pointed_representation Three prime (central_pointed_tannakian h)
+    (by rw [natCard_three,central_pointed_mass h]; norm_num) (pointed_forget_full h)
+    (pointed_forget_image h)
 
 end CatLib.RankFour.RepA4

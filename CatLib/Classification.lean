@@ -118,7 +118,13 @@ public import CatLib.Classification.RankFive.RepFrobenius21.Rigidity
 public import CatLib.Classification.RankFive.RepAffine20.TensorClasses
 
 public import CatLib.Classification.GroupUnitary
-public import CatLib.Classification.RankFour.IzumiXu.MultiplicityThree
+public import CatLib.Classification.LowRankGalois
+public import CatLib.Classification.LowRankPerronCounts
+public import CatLib.Classification.RankFive.Izumi.Reduction
+public import CatLib.FusionCategory.Grothendieck.UnitaryRecognition
+public import CatLib.Models.Haagerup.Unitary
+public import CatLib.Models.RankFour.AdjointE8.Unitary
+public import CatLib.Classification.RankFour.IzumiXu.Recognition
 public import CatLib.Classification.RankFive.NearGroupFour.Classes
 public import CatLib.Models.IzumiXu.UnitaryEquivariantization
 public import CatLib.Models.RankFour.SPrime.Unitary

@@ -6,7 +6,7 @@ Created: 2026-12-16 17:24:03 +08:00
 module
 
 public import CatLib.Models.RankFour.CasimirFactors
-public import CatLib.NumberTheory.CodegreeNorm
+public import CatLib.NumberTheory.MonicOrbit
 public import CatLib.NumberTheory.QuarticIrreducibility
 import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.LinearCombination
@@ -28,34 +28,28 @@ noncomputable section
 namespace CatLib.RankFour.ModelDimension
 open CatLib CatLib.RankFour Polynomial
 
-private theorem principal_monic (m : Model) : (principal m).Monic := by
+theorem principal_monic (m : Model) : (principal m).Monic := by
   cases m <;> simp only [principal,linear,quadratic] <;>
     first | exact monic_X_sub_C _ | apply monic_X_pow_add; compute_degree!
 
-private def degree : Model → ℕ
+/-- Degree of the principal factor in the dimension polynomial. -/
+def principalDegree : Model → ℕ
   | .kleinFour | .cyclicFour | .repA4 | .repD10 | .tambaraYamagamiC3 => 1
   | .adjointSU2Level7 => 3
   | .adjointE8 => 4
   | _ => 2
 
-private theorem degree_eq (m : Model) : (principal m).natDegree=degree m := by
-  cases m <;> simp only [principal,degree,quadratic,linear] <;> compute_degree!
+theorem principal_degree (m : Model) : (principal m).natDegree=principalDegree m := by
+  cases m <;> simp only [principal,principalDegree,quadratic,linear] <;> compute_degree!
 
 theorem principal_irreducible (m : Model) : Irreducible (principal m) := by
   let : Fact (Nat.Prime 3) := ⟨by decide⟩
   let : Fact (Nat.Prime 5) := ⟨by decide⟩
-  have check (m : Model) (p : ℕ) [Fact p.Prime] (deg : (principal m).natDegree ∈ Finset.Icc 1 3)
-      (test : ∀ x : ZMod p, eval₂ (Int.castRingHom (ZMod p)) x (principal m) ≠ 0) :
-      Irreducible (principal m) := by
-    apply (principal_monic m).irreducible_of_irreducible_map (Int.castRingHom (ZMod p)) _
-    apply irreducible_of_degree_le_three_of_not_isRoot
-    · rwa [((principal_monic m).natDegree_map _)]
-    · intro x; simpa only [IsRoot,eval_map] using test x
-  by_cases one : degree m=1
-  · exact Monic.irreducible_of_degree_eq_one (by rw [degree_eq_natDegree (principal_monic m).ne_zero,degree_eq,one]; rfl) (principal_monic _)
+  by_cases one : principalDegree m=1
+  · exact Monic.irreducible_of_degree_eq_one (by rw [degree_eq_natDegree (principal_monic m).ne_zero,principal_degree,one]; rfl) (principal_monic _)
   by_cases four : m=.adjointE8
   · subst m
-    apply irreducible_mod_prime (principal_monic _) (by rw [degree_eq];decide) 2
+    apply irreducible_mod_prime (principal_monic _) (by rw [principal_degree];decide) 2
     · simp only [principal,eval₂_add,eval₂_neg,eval₂_sub,eval₂_C,eval₂_X,eval₂_pow,eval₂_mul]
       decide +kernel
     · intro _
@@ -64,17 +58,17 @@ theorem principal_irreducible (m : Model) : Irreducible (principal m) := by
       decide +kernel
   cases m
   all_goals try contradiction
-  case' fibonacciTimesC2 => apply check .fibonacciTimesC2 3
-  case' adjointSU2Level6 => apply check .adjointSU2Level6 3
-  case' fibonacciSquared => apply check .fibonacciSquared 2
-  case' adjointSU2Level7 => apply check .adjointSU2Level7 2
-  case' evenPartSPrime => apply check .evenPartSPrime 3
-  case' evenPart2D2 => apply check .evenPart2D2 3
-  case' haagerupH1 => apply check .haagerupH1 2
-  case' nearGroupC3Three => apply check .nearGroupC3Three 2
-  case' nearGroupC3Six => apply check .nearGroupC3Six 5
+  case' fibonacciTimesC2 => apply irreducible_small_mod_prime (principal_monic .fibonacciTimesC2) 3
+  case' adjointSU2Level6 => apply irreducible_small_mod_prime (principal_monic .adjointSU2Level6) 3
+  case' fibonacciSquared => apply irreducible_small_mod_prime (principal_monic .fibonacciSquared) 2
+  case' adjointSU2Level7 => apply irreducible_small_mod_prime (principal_monic .adjointSU2Level7) 2
+  case' evenPartSPrime => apply irreducible_small_mod_prime (principal_monic .evenPartSPrime) 3
+  case' evenPart2D2 => apply irreducible_small_mod_prime (principal_monic .evenPart2D2) 3
+  case' haagerupH1 => apply irreducible_small_mod_prime (principal_monic .haagerupH1) 2
+  case' nearGroupC3Three => apply irreducible_small_mod_prime (principal_monic .nearGroupC3Three) 2
+  case' nearGroupC3Six => apply irreducible_small_mod_prime (principal_monic .nearGroupC3Six) 5
   all_goals first
-    | rw [degree_eq]; decide +kernel
+    | rw [principal_degree]; decide +kernel
     | simp only [principal,quadratic,eval₂_add,eval₂_neg,eval₂_sub,eval₂_C,eval₂_X,eval₂_pow,eval₂_mul]
       decide +kernel
 
@@ -99,36 +93,17 @@ of the complex field. -/
 theorem principal_conjugate (m : Model) {z w : ℂ}
     (hz : aeval z (principal m)=0) (hw : aeval w (principal m)=0) :
     ∃ σ : ℂ ≃ₐ[ℚ] ℂ, σ z=w := by
-  have mon := principal_monic m
-  have int : IsIntegral ℤ z := ⟨_,mon,hz⟩
-  have minq : (principal m).map (algebraMap ℤ ℚ)=minpoly ℚ z :=
-    minpoly.eq_of_irreducible_of_monic
-      (mon.irreducible_iff_irreducible_map_fraction_map.mp (principal_irreducible m))
-      (by rwa [aeval_map_algebraMap]) (mon.map _)
-  rw [minpoly.isIntegrallyClosed_eq_field_fractions' ℚ int] at minq
-  have min : principal m=minpoly ℤ z :=
-    Polynomial.map_injective (algebraMap ℤ ℚ) (Int.cast_injective (α:=ℚ)) minq
-  exact exists_complex_lift_of_minpoly_root int (min ▸ hw)
+  exact complex_conjugate_of_irreducible (principal_monic m) (principal_irreducible m) hz hw
 
 /-- The principal orbit has the full degree of the corresponding
 irreducible factor. -/
 theorem card_principal_roots (m : Model) :
     Nat.card {z : ℂ // aeval z (principal m) = 0} = (principal m).natDegree := by
-  let p := (principal m).map (algebraMap ℤ ℚ)
-  have irr : Irreducible p :=
-    (principal_monic m).irreducible_iff_irreducible_map_fraction_map.mp
-      (principal_irreducible m)
-  let e : {z : ℂ // aeval z (principal m) = 0} ≃ p.rootSet ℂ :=
-    Equiv.subtypeEquivRight fun z => by
-      rw [mem_rootSet_of_ne irr.ne_zero]
-      exact (congrArg (· = 0) (aeval_map_algebraMap ℚ z (principal m))).symm.to_iff
-  rw [Nat.card_congr e,Nat.card_eq_fintype_card,
-    card_rootSet_eq_natDegree irr.separable (IsAlgClosed.splits _)]
-  exact (principal_monic m).natDegree_map _
+  exact card_complex_roots_of_irreducible (principal_monic m) (principal_irreducible m)
 
 theorem card_adjointE8_roots :
     Nat.card {z : ℂ // aeval z (principal .adjointE8) = 0} = 4 :=
-  (card_principal_roots _).trans (degree_eq _)
+  (card_principal_roots _).trans (principal_degree _)
 
 /-- The absolute norm of a root in the principal orbit. -/
 private def norm : Model → ℕ
@@ -150,7 +125,7 @@ private theorem principal_norm (m : Model) : ((principal m).coeff 0).natAbs=norm
   cases m <;> norm_num [coeff_zero_eq_eval_zero,principal,linear,quadratic,norm]
 
 private theorem integral_complement (m : Model) {D : ℂ} (hD : aeval D (principal m)=0)
-    (n : ℕ) (h : IsIntegral ℤ ((n:ℂ)/D)) : norm m∣n^(degree m) := by
+    (n : ℕ) (h : IsIntegral ℤ ((n:ℂ)/D)) : norm m∣n^(principalDegree m) := by
   have positive : 0<norm m := by cases m <;> decide
   have nz : (principal m).coeff 0≠0 := by intro e; rw [←principal_norm,e] at positive; exact (by decide : ¬0<(0:ℕ)) positive
   have dvd := codegree_norm_dvd_of_integral_ratios (monic_X_sub_C (n:ℤ)) (principal_monic m) nz
@@ -158,11 +133,23 @@ private theorem integral_complement (m : Model) {D : ℂ} (hD : aeval D (princip
       obtain ⟨σ,eq⟩ := principal_conjugate m hD hy
       have xn : x=(n:ℂ) := sub_eq_zero.mp (by simpa using hx)
       simpa [xn,eq] using h.map (σ.toAlgHom.restrictScalars ℤ))
-  rw [principal_norm,degree_eq,natDegree_X_sub_C,pow_one] at dvd
+  rw [principal_norm,principal_degree,natDegree_X_sub_C,pow_one] at dvd
   simpa [coeff_zero_eq_eval_zero] using dvd
 
 private theorem norm_check : ∀ m : Model, (complements m).all (fun n =>
-    decide (norm m∣n^(degree m) → m=.fibonacciSquared ∧ n=5))=true := by decide +kernel
+    decide (norm m∣n^(principalDegree m) → m=.fibonacciSquared ∧ n=5))=true := by decide +kernel
+
+/-- A Perron root separated from all complementary integers belongs to
+the principal factor. -/
+theorem principal_of_separated (m : Model) {D : ℝ}
+    (hD : aeval (D:ℂ) (polynomial m)=0) (sep : (complementMax m:ℝ)<D) :
+    aeval (D:ℂ) (principal m)=0 := by
+  rcases root_cases m _ hD with h|⟨n,mem,e⟩
+  · exact h
+  have bound : ∀ m : Model,(complements m).all (fun n => decide (n ≤ complementMax m))=true := by decide +kernel
+  have le : n≤complementMax m := of_decide_eq_true (List.all_eq_true.mp (bound m) n mem)
+  have de : D=(n:ℝ) := by exact_mod_cast e
+  exact (sep.not_ge (de ▸ (by exact_mod_cast le))).elim
 
 /-- Every possible categorical global dimension belongs to the Perron
 Galois orbit, except for dimension five on the Fibonacci product. The
@@ -173,13 +160,7 @@ theorem dichotomy (m : Model) {E : ℂ} {D : ℝ}
     (sep : (complementMax m:ℝ)<D) (quot : IsIntegral ℤ (E/(D:ℂ))) :
     (∃ σ : ℂ ≃ₐ[ℚ] ℂ, σ E=(D:ℂ)) ∨
       (m=.fibonacciSquared ∧ E=5 ∧ D=(15+5*Real.sqrt 5)/2) := by
-  have principalD : aeval (D:ℂ) (principal m)=0 := by
-    rcases root_cases m _ hD with h|⟨n,mem,e⟩
-    · exact h
-    have bound : ∀ m : Model,(complements m).all (fun n => decide (n ≤ complementMax m))=true := by decide +kernel
-    have le : n≤complementMax m := of_decide_eq_true (List.all_eq_true.mp (bound m) n mem)
-    have de : D=(n:ℝ) := by exact_mod_cast e
-    exact (sep.not_ge (de ▸ (by exact_mod_cast le))).elim
+  have principalD := principal_of_separated m hD sep
   rcases root_cases m _ hE with h|⟨n,mem,e⟩
   · exact Or.inl (principal_conjugate m h principalD)
   have ok := of_decide_eq_true (List.all_eq_true.mp (norm_check m) n mem)

@@ -17,12 +17,13 @@ open CategoryTheory
 
 namespace CatLib
 
-variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
+variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
 
 /-- Every categorification of a table has the global dimension computed from its coefficients. -/
 theorem globalFPDim_of_categorification {n : ℕ} {t : FusionTable n} {u d} (h : t.Laws u d)
-    (Q : Categorification h.basedRingData ℂ C) : FusionCategory.globalFPDim ℂ C = t.globalFPDim := by
-  have iso := (categorification_iff_isomorphic ℂ Q.indices h).mp ⟨Q⟩
-  exact (categoryTable_globalFPDim ℂ Q.indices).symm.trans iso.globalFPDim_eq.symm
+    (Q : Categorification h.basedRingData k C) : FusionCategory.globalFPDim k C = t.globalFPDim := by
+  let := Fintype.ofEquiv _ Q.indices
+  have iso := (categorification_iff_isomorphic k Q.indices h).mp ⟨Q⟩
+  exact (categoryTable_globalFPDim k Q.indices).symm.trans iso.globalFPDim_eq.symm
 
 end CatLib

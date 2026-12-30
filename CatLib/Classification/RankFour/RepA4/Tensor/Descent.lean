@@ -89,26 +89,7 @@ theorem tensor_descent :
       (E : C ≌ EquivariantObject Three D) (_ : E.functor.Monoidal) (_ : E.functor.Additive)
       (_ : E.functor.Linear ℂ), ∀ i : SimpleClass C, IsTensorInvertible i.rep →
         IsSumOfTensorUnits (E.functor.obj i.rep).obj := by
-  let := SimpleClass.fintype ℂ C
   obtain ⟨J,br,add,lin,full,faithful,image⟩ := central_representation h
-  let F := J ⋙ Center.forget C
-  let := moduleFusion J
-  let := Deequivariantization.action F
-  let := Deequivariantization.tensorAction J
-  let E := centralRecovery J
-  let : E.functor.Monoidal := centralRecoveryMonoidal J
-  let : E.functor.Additive := Functor.additive_of_preserves_binary_products _
-  let : E.functor.Linear ℂ := ⟨fun f r => EquivariantObject.Hom.ext (Monad.Algebra.Hom.ext
-    (MonoidalLinear.smul_whiskerRight r f (algebra F).X))⟩
-  refine ⟨Modules F,inferInstance,inferInstance,inferInstance,inferInstance,
-    E,inferInstance,inferInstance,inferInstance,?_⟩
-  intro i inv
-  have mem : F.essImage i.rep := by
-    rw [show F.essImage = _ from image,← ClosedSimpleClasses.invertibles_property ℂ C,
-      ClosedSimpleClasses.simple_rep]
-    exact inv
-  obtain ⟨V,⟨iso⟩⟩ := mem
-  exact ((recoveryRepFrame J).isSumOfTensorUnits V).iso
-    ((E.functor ⋙ EquivariantObject.forget Three _).mapIso iso)
+  exact pointed_descent Three J image
 
 end CatLib.RankFour.RepA4

@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.Witt.SurfaceDefects
 public import CatLib.FusionCategory.BraidedResize
 public import CatLib.FusionCategory.Frobenius.ModularPullback
-public import CatLib.FusionCategory.Dimension.IntrinsicEquivalence
+public import CatLib.TensorCategory.Equivalence.PseudoUnitary
 public import CatLib.FusionCategory.ModularExtension.Relative.ThreeFactors
 
 /-! # Witt classes and folded products in independent object universes
@@ -60,16 +60,6 @@ theorem wittClass_congr [IsAlgClosed k] [CharZero k] {Y : NondegenerateBraidedFu
   wittClass_eq X (M := Y.exists_wittModel.choose) (Y.exists_wittModel.choose_spec.some.trans e.symm)
 
 end NondegenerateBraidedFusion
-
-/-- Pseudo-unitarity is intrinsic under linear monoidal equivalence. -/
-theorem IsPseudoUnitary.of_equivalence {C D : Type*} [Category* C] [Category* D]
-    [FusionCategory ℂ C] [FusionCategory ℂ D] (e : C ≌ D) [e.functor.Monoidal]
-    [e.functor.Additive] [e.functor.Linear ℂ] (h : IsPseudoUnitary D) : IsPseudoUnitary C := by
-  obtain ⟨t,ht⟩ := h
-  let := SimpleClass.fintype ℂ C
-  let s := simpleDoubleDualIso (C := C) ℂ
-  exact ⟨s,(categoricalDimOfIso_equivalence ℂ s t e).trans
-    (ht.trans (congrArg Complex.ofReal (fusionGlobalFPDim_equivalence ℂ e).symm))⟩
 
 namespace Witt
 universe a b c v

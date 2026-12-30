@@ -24,37 +24,6 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Fusion
     (sep : IsSeparableAlgebraObject A.X)
     (irr : IsIndecomposableSemisimpleAction (C := C) (M := RightModules A.X))
 
-local notation "Dual" => DualModuleCategory C (RightModules A.X) k
-
-/-- Addition in the transported bimodule category is computed on carriers. -/
-theorem bimoduleForgetAdditive :
-    letI := bimoduleFusion k A sep irr
-    (Bimod.forget A (B := A)).Additive := by
-  let := DualModuleCategory.algebraModuleFusion k A sep irr
-  let := FusionCategory.reverseTensor (C := Dual) (k := k)
-  let e := bimoduleDualReverseEquivalence k A
-  let := Preadditive.ofFullyFaithful e.fullyFaithfulFunctor
-  let := e.fullyFaithfulFunctor.additive_ofFullyFaithful
-  let := linearOfFullyFaithful k e.functor e.fullyFaithfulFunctor
-  let := linearFunctor_ofFullyFaithful k e.functor e.fullyFaithfulFunctor
-  let := bimoduleFusion k A sep irr
-  constructor
-  intro P Q f g
-  let R := RightModules.regular A.X
-  have h : (mapApp (f + g) R).f = (mapApp f R).f + (mapApp g R).f :=
-    congrArg (fun t : e.functor.obj P ⟶ e.functor.obj Q => (t.unmop.unmop.hom.hom.app R).f)
-      (e.functor.map_add (f := f) (g := g))
-  have natural (b : P ⟶ Q) : (mapApp b R).f ≫ (evaluateTensorIso Q).hom.hom =
-      (evaluateTensorIso P).hom.hom ≫ b.hom := by
-    apply (cancel_epi (π P R)).mp
-    rw [π_mapApp_assoc, π_evaluateTensorIso, π_evaluateTensorIso_assoc]
-    exact b.left_act_hom.symm
-  change (f + g).hom = f.hom + g.hom
-  have : Epi (evaluateTensorIso P).hom.hom :=
-    inferInstanceAs (Epi ((Bimod.forget A (B := A)).mapIso (evaluateTensorIso P)).hom)
-  apply (cancel_epi (evaluateTensorIso P).hom.hom).mp
-  rw [← natural, h, Preadditive.add_comp, natural, natural, Preadditive.comp_add]
-
 namespace GaloisAlgebra
 open Limits CentralMonObj FusionGrading Bimodule
 open scoped Classical

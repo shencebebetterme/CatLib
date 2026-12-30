@@ -6,9 +6,7 @@ Created: 2026-12-30 07:10:25 +08:00
 module
 
 public import CatLib.Classification.BraidedModels
-public import CatLib.FusionCategory.Grothendieck.RealizationResize
-public import CatLib.TensorCategory.Ribbon.Pullback
-import CatLib.CategoryTheory.Linear.BraidedGenerators
+public import CatLib.FusionCategory.Grothendieck.RealizationUniverses
 
 /-! # Changing universes in a family of braided models
 
@@ -29,47 +27,6 @@ set_option maxHeartbeats 780000
 universe u v w u' v'
 variable {k : Type w} [Field k] [IsAlgClosed k] {n : ℕ} {t : FusionTable n}
     {unit dual} {h : t.Laws unit dual}
-
-namespace BraidedRealization
-variable (P : BraidedRealization k h)
-
-theorem exists_resize :
-    ∃ (Q : BraidedRealization.{max u w,max v w,w} k h) (E : LinearBraidedEquivalence k Q.C P.C),
-      ∀ i, SimpleClass.equivOfEquivalence E.equiv (Q.labels i) = P.labels i := by
-  obtain ⟨Q,e,l,⟨m⟩,labels⟩ := Realization.exists_resize.{u,v} P.toRealization
-  let : e.functor.Additive := Functor.additive_of_preserves_binary_products _
-  let b := BraidedCategory.ofFullyFaithful e.functor
-  let : e.functor.Braided := TensorGenerators.pullBraided e.functor
-  exact ⟨BraidedRealization.mk Q (braiding := b),⟨e⟩,labels⟩
-
-/-- The transported braiding, with all simple labels retained. -/
-def resize : BraidedRealization.{max u w,max v w,w} k h := (exists_resize.{u,v} P).choose
-
-def resizeEquivalence : LinearBraidedEquivalence k (resize.{u,v} P).C P.C :=
-  (exists_resize.{u,v} P).choose_spec.choose
-
-theorem resize_labels (i : Fin n) :
-    SimpleClass.equivOfEquivalence (resizeEquivalence.{u,v} P).equiv
-      ((resize.{u,v} P).labels i) = P.labels i :=
-  (exists_resize.{u,v} P).choose_spec.choose_spec i
-
-end BraidedRealization
-
-namespace RibbonRealization
-variable (P : RibbonRealization k h)
-
-/-- Pull the ribbon structure back by the very same labelled equivalence. -/
-def resize : RibbonRealization.{max u w,max v w,w} k h :=
-  ⟨BraidedRealization.resize.{u,v} P.toBraidedRealization,
-    P.ribbon.pullback (BraidedRealization.resizeEquivalence.{u,v} P.toBraidedRealization).equiv.functor⟩
-
-theorem resize_twist (X : (resize.{u,v} P).C) :
-    let E := BraidedRealization.resizeEquivalence.{u,v} P.toBraidedRealization
-    E.equiv.functor.map ((resize.{u,v} P).ribbon.θ.hom.app X) =
-      P.ribbon.θ.hom.app (E.equiv.functor.obj X) :=
-  P.ribbon.map_pullback _ X
-
-end RibbonRealization
 
 /-- Reuse a family of representatives in the new universes. -/
 theorem BraidedModels.resize {I : Type*}

@@ -110,22 +110,16 @@ the associator and both unit constraints of dagger modules are unitary. -/
 theorem unitaryMonoidal (ub : ∀ X Y : C, IsUnitaryIso (β_ X Y)) : UnitaryMonoidalCategory DM := by
   let J := h.daggerModule.ι
   let U := (rightModuleMonad A).forget
-  apply UnitaryMonoidalCategory.ofCoisometricTensorator h.daggerForget (fun _ => rfl) h.tensorator_coisometry
+  apply UnitaryMonoidalCategory.ofCoisometricComposite J U
+    (fun _ => rfl) h.tensorator_coisometry
+  · exact IsCoisometry.id _
   · intro M
-    have w := Functor.LaxMonoidal.left_unitality J M
-    change (λ_ M.obj).hom = (𝟙 _ ▷ M.obj) ≫ Functor.LaxMonoidal.μ J _ _ ≫ J.map (λ_ M).hom at w
-    rw [id_whiskerRight, Category.id_comp] at w
-    change IsCoisometry ((Functor.LaxMonoidal.μ U _ _ ≫ U.map (Functor.LaxMonoidal.μ J _ _)) ≫ U.map _)
-    rw [Category.assoc, ← U.map_comp, ← w, forget_tensorator]
+    rw [forget_tensorator]
     change IsCoisometry (tensorQuotient (𝟙_ (RightModules A)) M.obj ≫ (λ_ M.obj).hom.f)
     rw [LocalModules.quotient_leftUnitor]
     exact (ub A M.obj.A).coisometry.comp (h.action_coisometry M.property)
   · intro M
-    have w := Functor.LaxMonoidal.right_unitality J M
-    change (ρ_ M.obj).hom = (M.obj ◁ 𝟙 _) ≫ Functor.LaxMonoidal.μ J _ _ ≫ J.map (ρ_ M).hom at w
-    rw [whiskerLeft_id, Category.id_comp] at w
-    change IsCoisometry ((Functor.LaxMonoidal.μ U _ _ ≫ U.map (Functor.LaxMonoidal.μ J _ _)) ≫ U.map _)
-    rw [Category.assoc, ← U.map_comp, ← w, forget_tensorator]
+    rw [forget_tensorator]
     change IsCoisometry (tensorQuotient M.obj (𝟙_ (RightModules A)) ≫ (ρ_ M.obj).hom.f)
     rw [LocalModules.quotient_rightUnitor]
     exact h.action_coisometry M.property

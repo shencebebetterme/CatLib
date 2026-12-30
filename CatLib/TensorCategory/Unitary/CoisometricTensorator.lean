@@ -49,6 +49,13 @@ theorem IsCoisometry.tensor {X Y Z W : D} {f : X ⟶ Y} {g : Z ⟶ W}
   unfold IsCoisometry at *
   rw [UnitaryMonoidalCategory.tensor_dagger, tensorHom_comp_tensorHom, hf, hg, id_tensorHom_id]
 
+theorem IsCoisometry.whiskerLeft {X Y : D} {f : X ⟶ Y} (h : IsCoisometry f) (Z : D) : IsCoisometry (Z ◁ f) := by
+  simpa only [id_tensorHom] using (IsCoisometry.id Z).tensor h
+
+theorem IsCoisometry.whiskerRight {X Y : D} {f : X ⟶ Y} (h : IsCoisometry f) (Z : D) : IsCoisometry (f ▷ Z) := by
+  simpa only [tensorHom_id] using h.tensor (IsCoisometry.id Z)
+
+section Tensorator
 variable (F : C ⥤ D) [F.Faithful] [F.LaxMonoidal]
   (adj : ∀ {X Y : C} (f : X ⟶ Y), F.map (dagger f) = dagger (F.map f))
   (q : ∀ X Y : C, IsCoisometry (μ F X Y))
@@ -74,14 +81,38 @@ theorem UnitaryMonoidalCategory.ofCoisometricTensorator
       Category.assoc]
   · intro X Y Z
     apply lift
-    have a := (q X Y).tensor (IsCoisometry.id (F.obj Z))
-    rw [tensorHom_id] at a
-    have b := (IsCoisometry.id (F.obj X)).tensor (q Y Z)
-    rw [id_tensorHom] at b
+    have a := (q X Y).whiskerRight (F.obj Z)
+    have b := (q Y Z).whiskerLeft (F.obj X)
     apply (a.comp (q (X ⊗ Y) Z)).of_comp
     rw [Category.assoc, associativity]
     exact (UnitaryMonoidalCategory.associator_unitary _ _ _).coisometry.comp (b.comp (q X (Y ⊗ Z)))
   · exact fun X => lift _ ((q _ _).of_comp (l X))
   · exact fun X => lift _ ((q _ _).of_comp (r X))
+
+end Tensorator
+
+/-- A composite lax monoidal functor can check the two unitors on the
+outer functor. It suffices that the image of the inner unit map is a
+coisometry, as happens for inclusions with the same tensor unit. -/
+theorem UnitaryMonoidalCategory.ofCoisometricComposite
+    {B : Type*} [Category* B] [MonoidalCategory B]
+    (J : C ⥤ B) [J.LaxMonoidal] (U : B ⥤ D) [U.LaxMonoidal] [(J ⋙ U).Faithful]
+    (adj : ∀ {X Y : C} (f : X ⟶ Y), (J ⋙ U).map (dagger f) = dagger ((J ⋙ U).map f))
+    (q : ∀ X Y : C, IsCoisometry (μ (J ⋙ U) X Y))
+    (unit : IsCoisometry (U.map (ε J)))
+    (l : ∀ X : C, IsCoisometry (μ U (𝟙_ B) (J.obj X) ≫ U.map (λ_ (J.obj X)).hom))
+    (r : ∀ X : C, IsCoisometry (μ U (J.obj X) (𝟙_ B) ≫ U.map (ρ_ (J.obj X)).hom)) :
+    UnitaryMonoidalCategory C := by
+  apply ofCoisometricTensorator (J ⋙ U) adj q
+  · intro X
+    apply (unit.whiskerRight (U.obj (J.obj X))).of_comp
+    rw [comp_μ, Functor.comp_map, Category.assoc, μ_natural_left_assoc,
+      ← U.map_comp, ← U.map_comp, ← left_unitality]
+    exact l X
+  · intro X
+    apply (unit.whiskerLeft (U.obj (J.obj X))).of_comp
+    rw [comp_μ, Functor.comp_map, Category.assoc, μ_natural_right_assoc,
+      ← U.map_comp, ← U.map_comp, ← right_unitality]
+    exact r X
 
 end CatLib

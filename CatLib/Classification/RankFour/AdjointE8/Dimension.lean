@@ -5,11 +5,8 @@ Created: 2026-12-30 04:28:06 +08:00
 -/
 module
 
-public import CatLib.Classification.RankFour.Sphericality
-public import CatLib.Classification.RankFour.ModelDimension
-public import CatLib.Models.RankFour.DimensionOrbits
+public import CatLib.Classification.RankFour.PseudoUnitary
 public import CatLib.Models.RankFour.AdjointE8
-public import CatLib.FusionCategory.Grothendieck.DimensionClasses
 public import CatLib.FusionCategory.Grothendieck.MarkedTable
 public import CatLib.Models.Fibonacci.Recognition
 
@@ -71,8 +68,8 @@ def perron : ℂ := Model.adjointE8.table.globalFPDim
 
 theorem pseudoUnitary_iff (h : Model.adjointE8.Represents C) :
     IsPseudoUnitary C ↔ TensorCategory.globalDim ℂ C = perron := by
-  rw [isPseudoUnitary_iff_globalDim,h.globalFPDim_eq]
-  rfl
+  obtain ⟨lab⟩ := h
+  exact (⟨C,lab⟩ : Realization ℂ L).pseudoUnitary_iff
 
 /-- The characteristic polynomial has neither repeated nor complementary
 factors in this row. -/
@@ -103,25 +100,18 @@ theorem dimension_iff_conjugate (z : ℂ) :
 
 theorem exists_pseudoUnitary_conjugate (P : Realization ℂ L) :
     ∃ σ : ℂ ≃ₐ[ℚ] ℂ, IsPseudoUnitary (P.conjugate σ.toRingEquiv).C := by
-  obtain ⟨a,b⟩ := dimensions (C := P.C) ⟨P.identification⟩
-  obtain ⟨σ,hσ⟩ := principal_conjugate _ a b
-  exact ⟨σ,(pseudoUnitary_iff (C := (P.conjugate σ.toRingEquiv).C)
-    ⟨(P.conjugate σ.toRingEquiv).identification⟩).mpr
-    ((conjugate_globalDim (C := P.C) σ.toRingEquiv).trans hσ)⟩
+  exact Model.pseudoUnitary_conjugate (by decide : Model.adjointE8 ≠ .fibonacciSquared) P
 
 /-- All unmarked tensor classes are parametrized by a quartic root and
 a class of the Perron dimension. No uniqueness at a fixed root is presumed. -/
 def dimensionEquiv :
     Quotient (Realization.tensorSetoid.{u,v} ℂ L) ≃
       {z : ℂ // aeval z (principal .adjointE8) = 0} × Realization.DimensionFiber L perron :=
-  Realization.classesEquivFiber (fun P => (dimensions (C := P.C) ⟨P.identification⟩).1)
-    perron fun _ root => by
-      obtain ⟨σ,hσ⟩ := principal_conjugate _ root (dimensions represents).2
-      exact ⟨σ.toRingEquiv,hσ⟩
+  Model.perronEquiv (by decide : Model.adjointE8 ≠ .fibonacciSquared)
 
 theorem tensor_count :
     Nat.card (Quotient (Realization.tensorSetoid.{u,v} ℂ L)) =
       4 * Nat.card (Realization.DimensionFiber.{u,v} L perron) := by
-  rw [Nat.card_congr dimensionEquiv,Nat.card_prod,card_adjointE8_roots]
+  exact Model.tensor_count_perron (by decide : Model.adjointE8 ≠ .fibonacciSquared)
 
 end CatLib.RankFour.AdjointE8

@@ -11,6 +11,9 @@ public import CatLib.FusionCategory.Dimension.SmallModels
 public import CatLib.FusionCategory.Dimension.Numbering
 public import CatLib.FusionCategory.Dimension.Morita
 public import CatLib.FusionCategory.BimoduleMorita
+public import CatLib.FusionCategory.BimoduleLinear
+import CatLib.FusionCategory.Dimension.TensorAdjunction
+import CatLib.FusionCategory.Dimension.TensorFunctor
 public import CatLib.Models.RankFour.Dimensions
 
 /-! # Four simple bimodules over the Haagerup algebra
@@ -77,22 +80,87 @@ abbrev H1 := Bimod algebra algebra
 instance h1Fusion : FusionCategory ℂ H1 :=
   bimoduleFusion ℂ algebra separable indecomposable
 
-theorem h1_dimension :
-    ∑ i, haagerupDims i ^ 2 = fusionGlobalFPDim (C:=H1) ℂ := by
-  have h := (bimoduleMoritaDual ℂ algebra separable indecomposable).globalFPDim
-    (RightModules.exactAction_of_separable ℂ algebra.X separable)
-  rw [← h,fusionGlobalFPDim_numbering ℂ labels]
+private theorem dimension_sum :
+    ∑ i, haagerupDims i ^ 2 = fusionGlobalFPDim (C := Category) ℂ := by
+  rw [fusionGlobalFPDim_numbering ℂ labels]
   change _ = ∑ i, fusionFPDim ℂ (line i) ^ 2
   simp_rw [fp]
   norm_num [haagerupDims,dimension,Fin.sum_univ_succ,Matrix.cons_val]
   nlinarith [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 13)]
 
-theorem h1_numbering :
-    ∃ e : Fin 4 ≃ SimpleClass H1, ∀ i, fusionFPDim ℂ (e i).rep = haagerupDims i := by
-  apply FusionCategory.exists_numbering_of_dimensions ℂ haagerupDims dimensions_injective _ h1_dimension
+theorem h1_dimension :
+    ∑ i, haagerupDims i ^ 2 = fusionGlobalFPDim (C := H1) ℂ :=
+  dimension_sum.trans ((bimoduleMoritaDual ℂ algebra separable indecomposable).globalFPDim
+    (RightModules.exactAction_of_separable ℂ algebra.X separable))
+
+section Transport
+
+variable {D : Type*} [Category* D] [FusionCategory ℂ D]
+  (E : D ≌ Category) [E.functor.Additive] [E.functor.Linear ℂ]
+
+private theorem transport_hom {X Y : D} {U V : Category}
+    (x : E.functor.obj X ≅ U) (y : E.functor.obj Y ≅ V) :
+    Module.finrank ℂ (X ⟶ Y) = Module.finrank ℂ (U ⟶ V) :=
+  ((LinearEquiv.ofBijective (E.functor.mapLinearMap ℂ)
+    (E.fullyFaithfulFunctor.map_bijective X Y)).trans (Linear.homCongr ℂ x y)).finrank_eq
+
+/-- The multiplicities in the transported object agree with those of `1 ⊕ ρ`. -/
+theorem component_of_equivalence {A X : D} (a : E.functor.obj A ≅ algebra.X) (i : Label)
+    (x : E.functor.obj X ≅ line i) :
+    Module.finrank ℂ (X ⟶ A) = weight i :=
+  (transport_hom E x a).trans (component i)
+
+variable [E.functor.Monoidal]
+theorem connected_of_equivalence {A : D} (a : E.functor.obj A ≅ algebra.X) :
+    Module.finrank ℂ (𝟙_ D ⟶ A) = 1 := by
+  let u : E.functor.obj (𝟙_ D) ≅ line 0 :=
+    (Functor.Monoidal.εIso E.functor).symm ≪≫ (line_iso 0).symm
+  exact (component_of_equivalence E a 0 u).trans (by decide)
+
+/-- The free bimodule Gram matrix only depends on the object underlying
+the separable algebra. Thus it also supplies the labeling after changing
+the multiplication and after passing to an equivalent tensor category. -/
+theorem h1_numbering_of_equivalence (A : Mon D) (sep : IsSeparableAlgebraObject A.X)
+    (a : E.functor.obj A.X ≅ algebra.X) :
+    letI := connectedBimoduleFusion ℂ A sep (connected_of_equivalence E a)
+    ∃ e : Fin 4 ≃ SimpleClass (Bimod A A), ∀ i, fusionFPDim ℂ (e i).rep = haagerupDims i := by
+  have c := connected_of_equivalence E a
+  have := RightModules.simple_regular_of_finrank_one ℂ A.X
+    (RightModules.semisimple_of_fusion ℂ sep _) c
+  have : Nonempty (SimpleClass (RightModules A.X)) := ⟨SimpleClass.of (RightModules.regular A.X)⟩
+  have irr := RightModules.indecomposable_of_separable_of_finrank_one ℂ A.X sep c
+  let := connectedBimoduleFusion ℂ A sep c
+  have total : ∑ i, haagerupDims i ^ 2 = fusionGlobalFPDim (C := Bimod A A) ℂ :=
+    (dimension_sum.trans (fusionGlobalFPDim_equivalence ℂ E).symm).trans
+      ((bimoduleMoritaDual ℂ A sep irr).globalFPDim (RightModules.exactAction_of_separable ℂ A.X sep))
+  apply FusionCategory.exists_numbering_of_dimensions ℂ haagerupDims dimensions_injective _ total
+  let X (i : Fin 3) := E.inverse.obj (line (index i))
+  let x (i : Fin 3) : E.functor.obj (X i) ≅ line (index i) := E.counitIso.app _
+  let t (i : Fin 3) : E.functor.obj (A.X ⊗ (X i ⊗ A.X)) ≅
+      algebra.X ⊗ (line (index i) ⊗ algebra.X) :=
+    (Functor.Monoidal.μIso E.functor _ _).symm ≪≫ tensorIso a
+      ((Functor.Monoidal.μIso E.functor _ _).symm ≪≫ tensorIso (x i) a)
   intro i
-  exact DualModuleCategory.simple_bimodule_of_free_gram ℂ algebra separable
-    (fun j => line (index j)) (coeff i) (unitCoeff i) (gram_one i) (dim i) (haagerup_character.positive i)
+  refine DualModuleCategory.simple_bimodule_of_free_gram ℂ A sep X (coeff i) (unitCoeff i)
+    ?_ ?_ (haagerup_character.positive i)
+  · simp_rw [fun j l => transport_hom E (x j) (t l), fun j => transport_hom E (x j) a]
+    exact gram_one i
+  · have d (j : Fin 3) : fusionFPDim ℂ (X j) = fusionFPDim ℂ (line (index j)) :=
+      (fusionFPDim_monoidal ℂ E.functor _).symm.trans (fusionFPDim_iso ℂ (x j))
+    have dA : fusionFPDim ℂ A.X = fusionFPDim ℂ algebra.X :=
+      (fusionFPDim_monoidal ℂ E.functor _).symm.trans (fusionFPDim_iso ℂ a)
+    simp_rw [d, dA]
+    exact dim i
+
+end Transport
+
+theorem h1_numbering :
+    ∃ e : Fin 4 ≃ SimpleClass H1, ∀ i, fusionFPDim ℂ (e i).rep = haagerupDims i :=
+  let E : Category ≌ Category := CategoryTheory.Equivalence.refl
+  letI : E.functor.Additive := inferInstanceAs (𝟭 Category).Additive
+  letI : E.functor.Linear ℂ := inferInstanceAs ((𝟭 Category).Linear ℂ)
+  letI : E.functor.Monoidal := inferInstanceAs (𝟭 Category).Monoidal
+  h1_numbering_of_equivalence E algebra separable (Iso.refl _)
 
 theorem realized : FusionCategory.Realizes ((1+Real.sqrt 13)/2) := by
   obtain ⟨e,he⟩ := h1_numbering

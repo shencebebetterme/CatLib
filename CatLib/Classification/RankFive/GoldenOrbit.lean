@@ -112,12 +112,24 @@ theorem classification (swap : 0 < t 1 3 4) :
       simp [l,r,h.leftUnit,h.rightUnit,h.coeff_unit,c111,c112,c113,c114,c122,c123,c124,c133,c134,c144,
         c222,c223,c224,c233,c234,c244,c333,c334,c344,c444] <;> decide +kernel
 
+/-- After relabeling, these are the Perron dimensions of the actual
+level-eight adjoint rule. -/
+theorem character :
+    (table .adjointSU2Level8).DimensionCharacter (dims ∘ Equiv.swap 1 4) := by
+  let p := Equiv.swap (1 : Fin 5) 4
+  exact FusionTable.dimensionCharacter_golden (t := table .adjointSU2Level8)
+    (constantPart ∘ p) (goldenPart ∘ p) (by decide +kernel) (by decide +kernel)
+
 /-- Perron dimension of the fixed simple in the catalog numbering. -/
 theorem fixed_dimension : (table .adjointSU2Level8).fpDim 2 = 2 * φ := by
-  let p := Equiv.swap (1 : Fin 5) 4
-  have ch := FusionTable.dimensionCharacter_golden (t := table .adjointSU2Level8)
-    (constantPart ∘ p) (goldenPart ∘ p) (by decide +kernel) (by decide +kernel)
-  rw [ch.fpDim_eq]
-  norm_num [p,Equiv.swap_apply_def,constantPart,goldenPart]
+  rw [character.fpDim_eq,dims_eq]
+  norm_num [Equiv.swap_apply_def]
+
+theorem global_dimension : (table .adjointSU2Level8).globalFPDim = 15 + 5 * Real.sqrt 5 := by
+  rw [character.globalFPDim_eq,dims_eq,Fin.sum_univ_five]
+  norm_num [Equiv.swap_apply_def,Real.goldenRatio_sq]
+  ring_nf
+  norm_num [Real.goldenRatio]
+  ring
 
 end CatLib.RankFive.GoldenOrbit

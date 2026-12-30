@@ -3,6 +3,9 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 08:03:33 +08:00
 -/
+import CatLib.FusionCategory.Grothendieck.UnitaryRecognition
+import CatLib.Models.Haagerup.Unitary
+import CatLib.Models.RankFour.AdjointE8.Unitary
 import CatLib.Models.IzumiXu.Unitary
 import CatLib.Models.RankFive.LPR12Unitary
 import CatLib.Models.RankFour.SPrime.Unitary
@@ -41,3 +44,15 @@ example {C : Type*} [Category* C] [UFC C] (A : C) [MonObj A] :
 #print axioms CatLib.normalizedQSystem_iff
 #print axioms CatLib.RankFour.SPrime.unitaryRealization
 #print axioms CatLib.SlTwo.levelEightEvenUnitary
+
+example (P : UnitaryRealization RankFour.Model.adjointE8.table_laws) :
+    TensorCategory.IsTensorEquivalent ℂ (UnitaryRealization.resize.{0,0} P).C P.C :=
+  P.resize_equivalent
+
+example : UFC RankFour.AdjointE8.unitaryRealization.C := inferInstance
+example : UFC Haagerup.h1Unitary.C := inferInstance
+
+#print axioms CatLib.QuantumSchur.exists_normalized
+#print axioms CatLib.RankFour.AdjointE8.unitary_labels
+#print axioms CatLib.FusionTable.UnitaryRealization.perronEquiv
+#print axioms CatLib.FusionTable.UnitaryRealization.forget_injective

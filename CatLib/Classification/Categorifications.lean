@@ -5,9 +5,8 @@ Created: 2026-12-30 02:18:34 +08:00
 -/
 module
 
-public import CatLib.Classification.RuleClasses
-public import CatLib.FusionCategory.Finiteness.BasedClasses
-public import CatLib.FusionCategory.Finiteness.BraidedRank
+public import CatLib.FusionCategory.Grothendieck.RealizationUniverses
+public import CatLib.FusionCategory.Finiteness.Realizations
 public import CatLib.FusionCategory.Finiteness.PointedRank
 
 /-! # Counting categorifications of a catalog of fusion rules
@@ -29,6 +28,11 @@ set_option maxHeartbeats 900000
 universe u v
 
 namespace FusionModel
+
+/-- Linear tensor equivalence on a specified family over the same field. -/
+def tensorRelation {k : Type*} [Field k] (W : FusionModel.{u,v} k → Prop) :
+    Setoid (Subtype W) := (tensorSetoid k).comap Subtype.val
+
 variable (W : FusionModel.{u,v,0} ℂ → Prop)
 
 /-- Braiding choices on the given family of tensor categories. -/
@@ -36,8 +40,6 @@ abbrev Braidings := Σ P : Subtype W, BraidedCategory P.val.carrier
 
 /-- Compatible pairs of braidings and ribbons on the same family. -/
 abbrev Ribbons := Σ P : Subtype W, RibbonChoices P.val.carrier
-
-def tensorRelation : Setoid (Subtype W) := (tensorSetoid ℂ).comap Subtype.val
 
 def braidedRelation : Setoid (Braidings W) :=
   @LinearBraidedEquivalence.familySetoid ℂ _ _ (fun P : Braidings W => P.1.val.carrier)
@@ -119,21 +121,17 @@ def counts (a : Entry) : ℕ × ℕ × ℕ :=
 
 theorem finite_tensor (a : Entry) :
     Finite (Quotient (Realization.tensorSetoid.{u,v,0} ℂ a.laws)) :=
-  Categorification.finite_multifusion_classes
-    (C := fun P : Realization ℂ a.laws => P.C) Realization.identification
+  Realization.finite_tensor ℂ a.laws
 
 theorem finite_braided (a : Entry) :
     Finite (Quotient (BraidedRealization.braidedSetoid.{u,v,0} ℂ a.laws)) :=
-  finite_braided_quotient_of_rank_le (n := a.rank)
-    (fun P : BraidedRealization ℂ a.laws => P.C)
-    (fun P => le_of_eq ((Nat.card_congr P.labels.symm).trans (Nat.card_fin _)))
+  BraidedRealization.finite_braided ℂ a.laws
 
 theorem finite_ribbon (a : Entry) :
     Finite (Quotient (RibbonRealization.ribbonSetoid.{u,v,0} ℂ a.laws)) :=
-  finite_ribbon_quotient_of_rank_le (n := a.rank) (fun P : RibbonRealization ℂ a.laws => P.ribbon)
-    (fun P => le_of_eq ((Nat.card_congr P.labels.symm).trans (Nat.card_fin _)))
+  RibbonRealization.finite_ribbon ℂ a.laws
 
-theorem counts_eq_sum [Fintype ι] (s : Separated rows) {V : FusionModel.{1,0,0} ℂ → Prop}
+theorem counts_eq_sum [Fintype ι] (s : Separated rows) {V : FusionModel.{u,v,0} ℂ → Prop}
     (h : ∀ P, V P ↔ Supported rows P) :
     FusionModel.counts V = ∑ i, (rows i).counts := by
   let : ∀ i, Finite (Quotient (Realization.tensorSetoid.{1,0,0} ℂ (rows i).laws)) :=
@@ -142,10 +140,34 @@ theorem counts_eq_sum [Fintype ι] (s : Separated rows) {V : FusionModel.{1,0,0}
     fun i => (rows i).finite_braided
   let : ∀ i, Finite (Quotient (RibbonRealization.ribbonSetoid.{1,0,0} ℂ (rows i).laws)) :=
     fun i => (rows i).finite_ribbon
+  let T := (tensorClasses rows s h).trans (Equiv.sigmaCongrRight
+    (fun i => Realization.tensorClassesResize.{u,v,1,0} ℂ (rows i).laws))
+  let B := (braidedClasses rows s h).trans (Equiv.sigmaCongrRight
+    (fun i => BraidedRealization.braidedClassesResize.{u,v,1,0} ℂ (rows i).laws))
+  let R := (ribbonClasses rows s h).trans (Equiv.sigmaCongrRight
+    (fun i => RibbonRealization.ribbonClassesResize.{u,v,1,0} ℂ (rows i).laws))
   unfold FusionModel.counts counts
-  rw [Nat.card_congr (tensorClasses rows s h),Nat.card_congr (braidedClasses rows s h),
-    Nat.card_congr (ribbonClasses rows s h), Nat.card_sigma,Nat.card_sigma,Nat.card_sigma]
+  rw [Nat.card_congr T,Nat.card_congr B,Nat.card_congr R,
+    Nat.card_sigma,Nat.card_sigma,Nat.card_sigma]
   refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp only [Prod.fst_sum,Prod.snd_sum]
+
+/-- Combine separated catalogues whose rank ranges are disjoint. -/
+theorem separated_sum {κ : Type*} (other : κ → Entry)
+    (s : Separated rows) (t : Separated other)
+    (disjoint : ∀ i j, (rows i).rank ≠ (other j).rank) :
+    Separated (Sum.elim rows other) := by
+  intro i j h
+  have eq := Nat.card_congr h.choose
+  rw [Nat.card_fin,Nat.card_fin] at eq
+  cases i <;> cases j
+  · exact congrArg Sum.inl (s _ _ h)
+  · exact (disjoint _ _ eq).elim
+  · exact (disjoint _ _ eq.symm).elim
+  · exact congrArg Sum.inr (t _ _ h)
+
+theorem supported_sum {κ : Type*} (other : κ → Entry) (P : FusionModel ℂ) :
+    Supported (Sum.elim rows other) P ↔ Supported rows P ∨ Supported other P := by
+  simp [Supported]
 
 end FusionTable.Entry
 end CatLib

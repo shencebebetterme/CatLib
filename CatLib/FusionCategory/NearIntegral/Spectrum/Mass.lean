@@ -116,6 +116,12 @@ theorem pair_term (i j : L) (s : E i = D j ∨ E i = -D j)
   field_simp
   ring
 
+omit W h [Fintype (SimpleClass (Center C))] in
+private theorem fraction (y : ℂ) (ne : y ≠ 0) :
+    (y ^ 3 - y) + (y⁻¹ - y) = (y + 1)^2 * (y + y⁻¹ - 2) := by
+  field_simp
+  ring
+
 omit [Fintype (SimpleClass (Center C))] in
 theorem factor :
     (N : ℂ)*((D z ^ 3 - D z) + ((D z)⁻¹ - D z)) = (m : ℂ)^2 * G^2 := by
@@ -126,11 +132,8 @@ theorem factor :
     have w : (κ : ℂ) = m * (N : ℂ) := by exact_mod_cast W.k
     rw [h.pivotal_global,h.pivotal_quadratic,w,W.dim]
     ring
-  have nz := W.nz z
-  rw [f]
-  calc
-    _ = (N : ℂ) * (D z + 1)^2 * (D z + (D z)⁻¹ - 2) := by field_simp; ring
-    _ = _ := by rw [e]; ring
+  rw [f,fraction _ (W.nz z),e]
+  ring
 
 /-- A single fusion coefficient determines the sum of squared dimensions
 of the ordinary central lifts. -/

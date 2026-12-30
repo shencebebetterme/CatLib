@@ -28,11 +28,11 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Fusion
 
 local notation "Dual" => DualModuleCategory C (RightModules A.X) k
 
-/-- The ordinary forgetful functor on bimodules respects the scalar
-multiplication transported along the Eilenberg–Watts equivalence. -/
-theorem bimoduleForgetLinear :
+/-- Evaluation at the regular module computes both of the transported
+linear operations on carrier morphisms. -/
+theorem bimoduleForgetAdditiveLinear :
     letI := bimoduleFusion k A sep irr
-    (Bimod.forget A (B := A)).Linear k := by
+    (Bimod.forget A (B := A)).Additive ∧ (Bimod.forget A (B := A)).Linear k := by
   let := DualModuleCategory.algebraModuleFusion k A sep irr
   let := FusionCategory.reverseTensor (C := Dual) (k := k)
   let e := bimoduleDualReverseEquivalence k A
@@ -41,22 +41,41 @@ theorem bimoduleForgetLinear :
   let := linearOfFullyFaithful k e.functor e.fullyFaithfulFunctor
   let := linearFunctor_ofFullyFaithful k e.functor e.fullyFaithfulFunctor
   let := bimoduleFusion k A sep irr
-  constructor
-  intro P Q f r
   let R := RightModules.regular A.X
-  have h : (mapApp (r • f) R).f = r • (mapApp f R).f :=
-    congrArg (fun t : e.functor.obj P ⟶ e.functor.obj Q => (t.unmop.unmop.hom.hom.app R).f)
-      (e.functor.map_smul r f)
-  have natural (b : P ⟶ Q) : (mapApp b R).f ≫ (evaluateTensorIso Q).hom.hom =
-      (evaluateTensorIso P).hom.hom ≫ b.hom := by
-    apply (cancel_epi (π P R)).mp
-    rw [π_mapApp_assoc, π_evaluateTensorIso, π_evaluateTensorIso_assoc]
-    exact b.left_act_hom.symm
-  change (r • f).hom = r • f.hom
-  have : Epi (evaluateTensorIso P).hom.hom :=
-    inferInstanceAs (Epi ((Bimod.forget A (B := A)).mapIso (evaluateTensorIso P)).hom)
-  apply (cancel_epi (evaluateTensorIso P).hom.hom).mp
-  rw [← natural, h, Linear.smul_comp, natural, Linear.comp_smul]
+  let u := (bimoduleEquivalence k A A).unitIso.symm
+  have natural {P Q : Bimod A A} (b : P ⟶ Q) :
+      (mapApp b R).f ≫ (u.app Q).hom.hom = (u.app P).hom.hom ≫ b.hom :=
+    congrArg (fun z => z.hom) (u.hom.naturality b)
+  have epi (P : Bimod A A) : Epi (u.app P).hom.hom :=
+    inferInstanceAs (Epi ((Bimod.forget A (B := A)).mapIso (u.app P)).hom)
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩
+  · intro P Q f g
+    have h : (mapApp (f + g) R).f = (mapApp f R).f + (mapApp g R).f :=
+      congrArg (fun t : e.functor.obj P ⟶ e.functor.obj Q => (t.unmop.unmop.hom.hom.app R).f)
+        (e.functor.map_add (f := f) (g := g))
+    change (f + g).hom = f.hom + g.hom
+    apply (cancel_epi (u.app P).hom.hom).mp
+    rw [← natural, h, Preadditive.add_comp, natural, natural, Preadditive.comp_add]
+  · intro P Q f r
+    have h : (mapApp (r • f) R).f = r • (mapApp f R).f :=
+      congrArg (fun t : e.functor.obj P ⟶ e.functor.obj Q => (t.unmop.unmop.hom.hom.app R).f)
+        (e.functor.map_smul r f)
+    change (r • f).hom = r • f.hom
+    apply (cancel_epi (u.app P).hom.hom).mp
+    rw [← natural, h, Linear.smul_comp, natural, Linear.comp_smul]
+
+/-- Addition in the transported bimodule category is computed on carriers. -/
+theorem bimoduleForgetAdditive :
+    letI := bimoduleFusion k A sep irr
+    (Bimod.forget A (B := A)).Additive :=
+  (bimoduleForgetAdditiveLinear k A sep irr).1
+
+/-- The ordinary forgetful functor on bimodules respects the scalar
+multiplication transported along the Eilenberg–Watts equivalence. -/
+theorem bimoduleForgetLinear :
+    letI := bimoduleFusion k A sep irr
+    (Bimod.forget A (B := A)).Linear k :=
+  (bimoduleForgetAdditiveLinear k A sep irr).2
 
 /-- The category of endobimodules for a connected separable algebra is
 fusion. No braiding or commutativity is required. -/

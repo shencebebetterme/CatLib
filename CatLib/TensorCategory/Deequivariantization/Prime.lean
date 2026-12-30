@@ -6,8 +6,7 @@ Created: 2026-12-30 03:25:47 +08:00
 module
 
 public import CatLib.TensorCategory.Deequivariantization.BraidedRecovery
-public import CatLib.FusionCategory.Grading.TannakianClasses
-public import CatLib.Models.FiniteGroupRepresentations.BraidedRestriction
+public import CatLib.TensorCategory.Deequivariantization.Recognition
 
 /-! # De-equivariantization by a transparent Tannakian category
 
@@ -34,13 +33,6 @@ variable {k : Type w} [Field k] [IsAlgClosed k] [CharZero k]
     (S : ClosedSimpleClasses k C) (central : S ≤ centralizerClasses k (⊤ : ObjectProperty C))
     (tan : S.Tannakian) (mass : S.fpDim = Nat.card G)
 
-omit [Fintype G] in
-/-- The finite group reconstructed from the symmetric subcategory is
-isomorphic to the chosen group. The dimension fixes its order. -/
-def Recognizes : Prop :=
-  ∀ (L : Type w) [Group L] [Finite L], Nat.card L = Nat.card G →
-    LinearBraidedEquivalence k S.Category (FDRep k L) → Nonempty (L ≃* G)
-
 variable (recog : Recognizes G S)
 include central tan mass recog
 
@@ -50,17 +42,7 @@ theorem embedding_of_recognition :
     ∃ (F : FDRep k G ⥤ C) (_ : F.Braided) (_ : F.Additive) (_ : F.Linear k)
       (_ : F.Full) (_ : F.Faithful), (∀ V X, Centralizes X (F.obj V)) ∧
         F.essImage = S.property := by
-  let := S.inheritedSymmetry tan.1
-  obtain ⟨L,group,finite,⟨E⟩⟩ := (isTannakian_iff_exists_fdRep k S.Category).mp
-    ((S.tannakian_iff tan.1).mp tan)
-  let : NeZero (Nat.card L : k) := ⟨Nat.cast_ne_zero.mpr Nat.card_pos.ne'⟩
-  let := symmetricFusionStructure k L
-  have card : Nat.card L = Nat.card G := by
-    have eq := (fusionGlobalFPDim_equivalence k E.equiv).trans
-      (FiniteGroupRepresentations.globalFPDim k L)
-    exact_mod_cast eq.symm.trans mass
-  obtain ⟨f⟩ := recog L card E
-  let J := (braidedRestriction k f).trans E.symm
+  obtain ⟨J⟩ := representation_of_recognition G S tan mass recog
   let F := J.equiv.functor ⋙ S.property.ι
   refine ⟨F,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,?_,?_⟩
   · intro V X
@@ -96,12 +78,6 @@ theorem quotient_of_recognition :
 
 omit recog
 include prime
-
-omit [Fintype G] [IsAlgClosed k] [CharZero k] [Fintype (SimpleClass C)] central tan mass in
-theorem recognizes_prime : Recognizes G S := by
-  intro L group finite card E
-  let : Fact (Nat.card G).Prime := ⟨prime⟩
-  exact ⟨mulEquivOfPrimeCardEq card rfl⟩
 
 omit [Fintype G] in
 /-- Realize a transparent Tannakian subcategory as a central representation embedding. -/
