@@ -33,7 +33,7 @@ def KillsPowers (D : Set B) (r : ℕ) (z : adicCocycles κ α) : Prop :=
 
 namespace InvariantForm
 
-private theorem principal_at (P : InvariantForm α) (z : adicCocycles κ α)
+theorem principal_at (P : InvariantForm α) (z : adicCocycles κ α)
     (f : Module.Dual ℂ (V × ℂ)) (h : f (0,1) = 1) {g : B}
     (e : ∀ x, f (P.extension z g x) = f x) :
     eval g z = α g (P.form.symm (f.comp (inl ℂ V ℂ))) - P.form.symm (f.comp (inl ℂ V ℂ)) := by

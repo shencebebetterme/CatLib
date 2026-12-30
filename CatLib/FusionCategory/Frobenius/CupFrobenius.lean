@@ -39,7 +39,7 @@ def pullForm (P : InvariantForm ρ) (j : B →* A) : InvariantForm (pull ρ j) w
 
 local notation "Q" => P.pullForm j
 
-private theorem transport {z y : adicCocycles κ α} {b : B → ℂ}
+theorem transport_primitive {z y : adicCocycles κ α} {b : B → ℂ}
     (h : (Q).Primitive (T a z) y b) :
     (Q).Primitive z (T a⁻¹ y) (fun g => b (N.action a g)) := by
   intro g t
@@ -58,7 +58,7 @@ private theorem corrected {z w y : adicCocycles κ α} {b : B → ℂ}
     (d : ∀ g, eval g (T a⁻¹ y) = eval g w + ((q : ℂ) * l) • eval g y + (α g u - u)) :
     (Q).Primitive z w (fun g => b (N.action a g) -
       q * (b g + P.form v (eval g y)) - P.form (eval g z) (α g u)) := by
-  have r := P.transport N h
+  have r := P.transport_primitive N h
   intro g t
   have x := r g t
   dsimp only at x ⊢

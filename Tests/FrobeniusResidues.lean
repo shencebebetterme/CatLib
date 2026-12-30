@@ -1,0 +1,33 @@
+/-
+Copyright (c) 2026 shence.
+Authors: shence
+Created: 2026-12-31 02:32:31 +08:00
+-/
+import CatLib.FusionCategory.Frobenius.ResidueSpectrum
+import Lean.Util.CollectAxioms
+
+/-! Regression checks for the one-puncture criterion. -/
+
+open CatLib.Frobenius.External.Companion
+
+example {B V K : Type} [Group B] [TopologicalSpace B]
+    [AddCommGroup V] [Module ℂ V] [NormedField K] {κ : ℂ →+* K}
+    {α : Representation ℂ B V} {t : B} {D : Set B} (m : t ∈ D) :
+    residuesAt κ α D t = ⊥ := by
+  apply bot_unique
+  rintro _ ⟨z,h,rfl⟩
+  exact h _ m
+
+example {B K : Type} [Group B] [TopologicalSpace B] [NormedField K]
+    (κ : ℂ →+* K) (D : Set B) : ScalarRelation κ D 1 := by
+  intro f _ h _
+  exact add_left_cancel ((h 1 1).symm.trans (by rw [one_mul,add_zero]))
+
+open Lean in
+run_cmd do
+  for name in [``InvariantForm.unit_residue, ``InvariantForm.residue_zero, ``residue_eigenvector,
+      ``NormalInclusion.stable_residue, ``NormalInclusion.reciprocal_of_residue] do
+    let axioms ← collectAxioms name
+    for ax in axioms do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{name} depends on {ax}"
