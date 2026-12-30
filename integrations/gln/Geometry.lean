@@ -38,6 +38,7 @@ theorem Geometry.tests [Group.FG G] [IsTopologicalGroup B] [CompactSpace B]
   · intro π c ir det
     have u := en.unitsAt d c ir det ι
     have lifts := h.tower.lifts curveTheorems d c (MonoidHom.id _) continuous_id u
+      (en.pure d c ir det ι)
     obtain ⟨E,fin,tr⟩ := trace_field d h.curves h.cover h.bounded c ir det ι
     exact lifts.near E tr
   obtain ⟨x,hx⟩ := h.curves.nonempty
@@ -87,7 +88,7 @@ theorem theorem11_of_geometry (arithmetic : PeriodicGeometry) (three : Remaining
 
 open Lean in
 run_cmd do
-  for name in [``transfer_reducible, ``Presentation.lift, ``CurveTower.lifts,
+  for name in [``transfer_reducible, ``InertiaPresentation.factor, ``Presentation.lift, ``CurveTower.lifts,
       ``TestCurve.geometric, ``CurveTheorems.geometric_tests, ``theorem11_of_geometry] do
     let axioms ← collectAxioms name
     for ax in axioms do

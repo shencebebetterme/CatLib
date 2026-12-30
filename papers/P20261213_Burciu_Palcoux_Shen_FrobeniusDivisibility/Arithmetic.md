@@ -195,6 +195,40 @@ also have a pole. Its twist is trivial both in degree b and in degree m,
 so the two traces agree in degree m+b. `FiberTests.of_estimates` combines
 these estimates with the tower of curve lifts.
 
+### Ramification at the punctures
+
+On the curves for the degree estimate, allow a common bound r on the
+orders of inertia at the missing places, prime to the characteristic.
+The [functional equation](../../integrations/gln/InertiaSums.lean)
+recovers the total degree of the missing factors. Indeed, for a pure
+system the roots of these factors have norm at most one. Comparing
+signed multiplicities at z and q / conjugate(z) therefore determines
+the local contribution from the open L-function. For two systems
+agreeing there this gives [equality of sums](../../integrations/gln/InertiaRanks.lean)
+of dimensions of inertia invariants, weighted by residue degrees.
+
+To get the relations at each place, twist both systems by the
+[regular representation](../../CatLib/FusionCategory/Frobenius/RegularTwist.lean)
+of a finite quotient. Choose the quotient so that its kernel contains
+the kernel of the source representation and has no
+[nonidentity image of order dividing r](../../CatLib/FusionCategory/Frobenius/TorsionCover.lean).
+Evaluation on orbit representatives gives an
+[upper bound](../../CatLib/FusionCategory/Frobenius/InertiaDetector.lean)
+on the twisted invariant dimension. Equality means that inertia in
+the kernel of the quotient acts trivially. The source attains every
+bound, so the target does too. Thus the target kills
+[all the same inertia relations](../../integrations/gln/InertiaTransfer.lean).
+The comparison works for reducible systems and does not require r to
+be coprime to either coefficient prime.
+
+This proves [tameness](../../integrations/gln/FiniteTame.lean) for the
+conjugate used in the moment calculation. The [tame Euler formula](../../integrations/gln/Euler.lean)
+reduces its degree estimate to the constant system. Applying the Hecke
+calculation to the trivial character gives
+[2g − 2 + ∑ deg(v)](../../integrations/gln/ZetaGenus.lean)
+for the excess of reciprocal zeros over poles, with v ranging over
+the punctures. Only this geometric quantity needs a linear bound.
+
 ## From weights to integrality
 
 The [weight input](../../CatLib/FusionCategory/Frobenius/ArithmeticWeights.lean)
@@ -370,8 +404,9 @@ proves rigidity on Q. The two Frobenius lifts need only agree modulo Q.
 The [optional gln build](../../integrations/gln/README.md) proves the
 function-field root theorem and density on curves that the ordinary
 CatLib build takes as inputs. It also supplies the Rankin–Selberg
-estimates above from curves with an everywhere unramified group map
-and a linear bound for the zeta function of the open curve. For the congruences it suffices to exhibit a
+estimates above from curves with finite tame inertia and a linear
+bound on genus and the total degree of the punctures. For the
+congruences it suffices to exhibit a
 [tower of curves](../../integrations/gln/CurveTower.lean) with the specified
 inertia and maps between point tests.
 
@@ -383,6 +418,9 @@ from gln and take determinants of the twisted summands at one point.
 Each scalar twist is [a unit at the new prime](../../integrations/gln/Twist.lean).
 Thus we can [transfer the summands](../../integrations/gln/Reducible.lean)
 and [descend through inertia](../../integrations/gln/Vertical.lean).
+One can use the full open curve group or impose additional relations
+within inertia groups leaving bounded inertia at the punctures. In
+this step the bound may also involve the residue characteristic.
 This constructs the lifts used in the induction.
 
 The [integrated statement](../../integrations/gln/MarkedTests.lean)

@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-30 20:49:05 +08:00
 -/
 import integrations.gln.RankinBounds
+import integrations.gln.ZetaGenus
 import integrations.gln.Density
 
 /-! # Trace fields and congruences on the special fiber -/
@@ -11,7 +12,7 @@ import integrations.gln.Density
 noncomputable section
 namespace CatLib.Frobenius.Gln
 open External.Companion Module Filter Rankin
-open PadicSections.G PadicSections.G.FunctionFieldLanglands
+open PadicSections.G PadicSections.G.FunctionFieldLanglands PadicSections.G.PurityGeneralLinear
 
 variable {G B V : Type} [Group G] [Group.FG G] [Group B] [TopologicalSpace B]
   {φ : B ≃ₜ* B} {A : ArithmeticAction φ} {s : G →* B}
@@ -36,17 +37,18 @@ theorem DegreeCurves.estimates (th : CurveTheorems) (curves : DegreeCurves X p)
     (show 0 < 2 by decide)
   obtain ⟨F,T,f,t,r,equiv⟩ := th.conjugate L.global L.hp e κ g L.nonempty σ hσ u
   let io := κ.symm.toRingHom
-  have wy : value io F y = character π w := Rankin.Point.trace hy hb mat (r y.v)
-  have ax : value io F x = character π a := Rankin.Point.trace hx (by omega) mat (r x.v)
+  have wy : value io F y = character π w := Rankin.Point.trace hy hb mat (r y.v (mt LocalFactorRoots.mS.2 y.mem))
+  have ax : value io F x = character π a := Rankin.Point.trace hx (by omega) mat (r x.v (mt LocalFactorRoots.mS.2 x.mem))
   have ny : value io F y ≠ 0 := wy.symm ▸ hw
   have ey : value io T y = value io F y := by
     rw [equiv y,wy,small b hb (by omega) w hW]
   have eq : ∀ z : Point L.k L.K (B2.sS L.omitPlaces) m, value io T z = value io F z := by
     intro z
     obtain ⟨i,hi,rep⟩ := L.images m hm z
-    rw [equiv z,Rankin.Point.trace rep hm mat (r z.v),small m hm (by omega) i hi]
-  obtain ⟨diag⟩ := th.estimate L.global L.hp e L.complexity f f hb hm y ny rfl
-  obtain ⟨mixed⟩ := th.estimate L.global L.hp e L.complexity f t hb hm y ny ey
+    rw [equiv z,Rankin.Point.trace rep hm mat (r z.v (mt LocalFactorRoots.mS.2 z.mem)),small m hm (by omega) i hi]
+  have zeta := ZetaBound.of_genus th.differentials L.global L.hp L.complexity
+  obtain ⟨diag⟩ := th.estimate L.global L.hp e zeta f f hb hm y ny rfl
+  obtain ⟨mixed⟩ := th.estimate L.global L.hp e zeta f t hb hm y ny ey
   have sqn : sq^2 ≠ 0 := e ▸ Nat.cast_ne_zero.mpr Nat.card_pos.ne'
   have esq : io (sq^2) = ((Nat.card L.k : ℝ) : ℂ) := by simp [e]
   have cmp := Rankin.comparison diag mixed hm esq sqn y ny ey x

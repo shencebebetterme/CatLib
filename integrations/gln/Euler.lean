@@ -53,19 +53,17 @@ private theorem degree (tf : LFunctionRationality)
 theorem ZetaBound.degree_le (tf : LFunctionRationality) (ec : TameEulerCharacteristicDegree)
     (field : IsFunctionFieldCharPrimeToEll l p ka K) (card : Nat.card ka = p ^ f)
     (hS : S.Nonempty) (bound : ZetaBound ka K l (B2.sS S) t)
-    (σ : Gal K l d) (un : ∀ v : P ka K, σ.Unr v)
+    (σ : Gal K l d) (tame : WildFree S σ)
     (root : ∀ v ∉ S, σ.HasFrobeniusRootsAt v (D v))
     (z : 0 ∉ P') (id : D.IsPartialLFunction₄ (B2.sS S) Z P') :
     Z.card ≤ d*t + P'.card := by
   have fin : (B2.sS S).Finite := S.finite_toSet.image _
   have some : ∃ V ∈ B2.sS S, V ≠ ⊤ := hS.elim fun v hv => ⟨_,mS.2 hv,v.2.2⟩
   obtain ⟨e,h⟩ := ec l p ka K field ⊤ _ isOpen_univ fin some
-  have rep := rc_top_of_unr_outside (S := S) fun v _ => un v
+  have rep := rc_top_of_unr_outside (S := S) fun v hv => (root v hv).1
   obtain ⟨U,V,a,b⟩ := degree tf field card hS _ rep (fun v hv =>
     (iv_and_eq_charpoly_roots_of_rt field (root v (mt mS.2 hv))).2) z id
-  have eq := h d _ U V rep (by
-    rintro g _ ⟨⟨w,_,⟨v,_,hv⟩,i⟩,_⟩
-    exact congrArg Units.val (un v w hv.symm g i)) a
+  have eq := h d _ U V rep (fun g _ hg => congrArg Units.val (tame p field g hg)) a
   let R := fun _ : GK K => (1 : Matrix (Fin 1) (Fin 1) (PadicAlgCl l))
   have one : IsEllAdicRepUnramifiedOff ⊤ (B2.sS S) R := by
     refine ⟨⟨rfl,fun _ _ _ _ => (one_mul _).symm⟩,continuous_const.continuousOn,

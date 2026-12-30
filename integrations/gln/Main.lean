@@ -24,7 +24,7 @@ open PadicSections.G.PurityGeneralLinear
 /-- Curve estimates from the proof of the function-field correspondence. -/
 theorem curveTheorems : CurveTheorems :=
   ⟨purityMain_wd,purityMain_kf,purityMain_LC,purityMain_k0,purityMain_W2,
-    tf_holds₃,ec_holds₂⟩
+    tf_holds₃,ec_holds₂,⟨wy_holds₂,ws_holds₂⟩⟩
 
 /-- Apply the full function-field theorem, including purity and companions. -/
 theorem function_field_roots {k K : Type} [Field k] [Finite k] [Field K] [Algebra k K]
@@ -53,7 +53,7 @@ theorem trace_field (d : DenseRange s) (curves : ThroughCurves X.forward p ℓ)
     (bounded.estimates curveTheorems d cc.dense cover c ir det).determined
 
 /-- In the tests for a special fiber, replace the congruence condition
-by a tower of curve lifts and curves with a linear zeta bound. -/
+by a tower of curve lifts and a linear bound on genus and punctures. -/
 theorem tests_of_curves [IsTopologicalGroup B] [CompactSpace B] [TotallyDisconnectedSpace B]
     (d : DenseRange s) (curves : ThroughCurves X.forward p ℓ) (cover : X.Exhaustive)
     (bounded : DegreeCurves X p)
@@ -78,7 +78,9 @@ theorem theorem11 (arithmetic : PeriodicInput) (three : RemainingCenterBraids)
 open Lean in
 run_cmd do
   for name in [``purityMain_LC, ``TestCurve.dense, ``function_field_roots, ``configuration,
-      ``curveTheorems, ``trace_field, ``tests_of_curves,
+      ``LocalFactors.rank, ``LocalFactors.dimensions, ``LocalFactors.preserve,
+      ``LocalFactors.inertia, ``LocalFactors.transfer_rank, ``FiniteTame.wild,
+      ``ZetaBound.of_genus, ``curveTheorems, ``trace_field, ``tests_of_curves,
       ``theorem11] do
     let axioms ← collectAxioms name
     for ax in axioms do

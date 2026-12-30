@@ -48,21 +48,21 @@ theorem CurveTower.lifts (th : CurveTheorems) (d : DenseRange s)
     (c : PlaceContinuous κ.toRingHom ρ)
     {H : ProfiniteGrp} {D : Set H} (tower : CurveTower (A := H) p ℓ D)
     (f : H →* A.Total) (cf : Continuous f)
-    (u : ∀ x ∈ D, UnitsAt ι.toRingHom ρ (f x)) :
+    (u : ∀ x ∈ D, UnitsAt ι.toRingHom ρ (f x)) (pur : ∀ x ∈ D, PureAt ρ (f x)) :
     FiberTower (A := H) ι.toRingHom D (pull ρ f) := by
   induction tower with
   | point gen powers =>
     exact FiberTower.of_procyclic powers (u _ gen)
   | curve pres =>
-    obtain ⟨τ,t,e⟩ := pres.lift th.langlands th.tensor d c cf u
+    obtain ⟨τ,t,e⟩ := pres.lift th.langlands th.tensor th.factors d c cf u pur
     exact .start τ t e
   | step b db π cp tests σ cs st coord one fibers _ ih =>
     refine .step b db π cp tests σ st coord one ?_
-      (ih (f.comp σ) (cf.comp cs) (fun x hx => u _ (st hx)))
+      (ih (f.comp σ) (cf.comp cs) (fun x hx => u _ (st hx)) (fun x hx => pur _ (st hx)))
     intro x hx
     obtain ⟨P,U,m,j,t,cm,mt,a,b,h,k,⟨pres⟩⟩ := fibers x hx
-    obtain ⟨τ,ct,e⟩ := pres.lift th.langlands th.tensor d c (f := f.comp m)
-      (cf.comp cm) (fun z hz => u _ (mt hz))
+    obtain ⟨τ,ct,e⟩ := pres.lift th.langlands th.tensor th.factors d c (f := f.comp m)
+      (cf.comp cm) (fun z hz => u _ (mt hz)) (fun z hz => pur _ (mt hz))
     exact ⟨⟨P,m,cm,U,pres.dense,mt⟩,j,t,a,b,h,k,τ,ct,e⟩
 
 variable [IsTopologicalGroup B] [CompactSpace B] [TotallyDisconnectedSpace B]
@@ -77,7 +77,8 @@ theorem CurveTheorems.geometric_tests (th : CurveTheorems) (d : DenseRange s)
     Tests V κ ι A X := by
   refine th.tests d curves cover bounded ?_ source target
   intro π c ir det
-  have u := (curves.enough th.langlands X.powers).unitsAt d c ir det ι
-  exact tower.lifts th d c (MonoidHom.id _) continuous_id u
+  have tests := curves.enough th.langlands X.powers
+  exact tower.lifts th d c (MonoidHom.id _) continuous_id
+    (tests.unitsAt d c ir det ι) (tests.pure d c ir det ι)
 
 end CatLib.Frobenius.Gln

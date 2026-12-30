@@ -3,16 +3,16 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 20:40:26 +08:00
 -/
-import integrations.gln.CurveTransfer
+import integrations.gln.FiniteTame
 import integrations.gln.Rankin
 import AnabelianGeometry.Foundations.GaloisRepresentations.TameInertia.TopologicallyUnipotent
 
 /-! # Trace values pulled back to a test curve
 
-We allow a finite set of omitted places while asking that the group map
-extend unramified over them. One can then use the Euler characteristic
-of a tame system on this curve. The complexity bound concerns only the
-constant rank-one system.
+The map can have finite tame inertia at the omitted places. The same
+condition will hold for the companion, allowing the Euler characteristic
+formula on the open curve. The complexity is bounded in terms of
+the genus and the degrees of the omitted places.
 -/
 
 noncomputable section
@@ -54,10 +54,11 @@ structure ClosedCurve (X : FrobeniusPoints H) (p q t : ℕ) [Fact p.Prime] where
   map : GK K →* H
   cont : Continuous map
   onto : Function.Surjective map
-  unramified : ∀ v, (places k K).Unramified map v
   omitPlaces : Finset (P k K)
+  tame : FiniteTame omitPlaces map
   nonempty : omitPlaces.Nonempty
-  complexity : ZetaBound k K p (B2.sS omitPlaces) t
+  complexity : ∀ g : ℤ, PadicSections.B.IsGenus k K g →
+    2*g - 2 + (∑ v ∈ omitPlaces, (v.deg : ℤ)) ≤ t
   images : ∀ i, 0 < i → ∀ y : Point k K (B2.sS omitPlaces) i,
     ∃ a ∈ X.points i, y.Represents map a
 
@@ -94,25 +95,28 @@ variable {G B : Type} [Group G] [Group.FG G] [Group B] [TopologicalSpace B]
   {φ : B ≃ₜ* B} {A : ArithmeticAction φ} {s : G →* B}
   {Y : FrobeniusPoints A.Total} {π : Representation ℂ A.Total V}
 
-/-- A surjective curve gives an irreducible unramified Galois system.
-In particular its companion over the same coefficient field is again
-unramified everywhere. -/
+/-- A surjective curve gives an irreducible Galois system with finite
+tame inertia at the omitted places. -/
 theorem ClosedCurve.system (L : ClosedCurve Y p q C) (d : DenseRange s)
     (c : PlaceContinuous κ.toRingHom π) (ir : π.IsIrreducible) (det : determinantFinite π) :
     ∃ σ : Gal L.K p (finrank ℂ V), σ.IsIrreducibleFiniteOrderDet L.k ∧
-      (∀ v : P L.k L.K, σ.Unr v) ∧ σ.ρ = adicMatrices κ (pull π L.map) := by
+      FiniteTame L.omitPlaces σ.ρ ∧ σ.ρ = adicMatrices κ (pull π L.map) := by
   have : Nontrivial V := IsSimpleModule.nontrivial (MonoidAlgebra ℂ A.Total) π.asModule
   let M := adicMatrices κ (pull π L.map)
   let σ : Gal L.K p (finrank ℂ V) := ⟨M,
     adicMatrices.cont (κ := κ) (ρ := pull π L.map) (c.comp L.cont),
     A.curve_coefficients d c L.map⟩
-  have un : ∀ v : P L.k L.K, σ.Unr v := fun v w hw g hg =>
-    (places L.k L.K).unramified_matrices (L.unramified v) κ π g ⟨w,hw,hg⟩
+  have un : FiniteTame L.omitPlaces σ.ρ := by
+    apply L.tame.of_inertia
+    intro v g _ hg
+    apply Units.ext
+    change matrixPlace V κ (π (L.map g)) = 1
+    rw [hg,map_one π,map_one]
   refine ⟨σ,⟨finrank_pos,?_,adicMatrices.span κ (irreducible_pull_dense c L.onto.denseRange ir),
     adicMatrices.det_order κ (det.pull L.map)⟩,un,rfl⟩
-  apply Set.finite_empty.subset
+  apply (L.omitPlaces.finite_toSet.image (fun v => v.1)).subset
   rintro _ ⟨v,rfl,hv⟩
-  exact (hv (un v)).elim
+  exact ⟨v,Classical.byContradiction fun e => hv (un.unr v e),rfl⟩
 
 theorem nonzero_point (dense : Dense X.forward) (cover : X.Exhaustive)
     (c : PlaceContinuous κ.toRingHom ρ) (ir : ρ.IsIrreducible) :

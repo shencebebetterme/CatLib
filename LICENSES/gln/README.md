@@ -63,6 +63,12 @@ and eigenvalue arguments of [CommonElement.lean](https://github.com/constantterm
 and [AutomorphismDegree.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/FundamentalGroups/TowerInstance/AutomorphismDegree.lean).
 Here the determinant controls the new adic norm of a scalar twist.
 
+[InertiaSums](../../integrations/gln/InertiaSums.lean) uses the comparison
+of local factors in [Part01.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/GaloisRepresentations/Weights/Part01.lean).
+[ZetaGenus](../../integrations/gln/ZetaGenus.lean) adapts the decomposition
+of a sum over places from [LocalFactorRoots.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/GaloisRepresentations/Weights/LocalFactorRoots.lean)
+to remove the punctures from the complete curve formula.
+
 [CurveCocycles](../../integrations/gln/CurveCocycles.lean) uses the
 cohomology conventions of [Corestriction.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/TraceFormula/CocycleTrace/Corestriction.lean).
 [CurveSeries](../../integrations/gln/CurveSeries.lean) uses the local
