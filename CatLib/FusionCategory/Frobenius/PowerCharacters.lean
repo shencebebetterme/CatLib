@@ -108,6 +108,49 @@ theorem powers_of_charpoly {T U : End K V} (h : T.charpoly = U.charpoly) (n : �
   intro x _
   rw [LinearMap.finrank_maxGenEigenspace_eq,LinearMap.finrank_maxGenEigenspace_eq,h]
 
+omit [CharZero K] in
+theorem power_trace_roots (T : End K V) (n : ℕ) :
+    LinearMap.trace K V (T ^ n) = (T.charpoly.roots.map (· ^ n)).sum := by
+  have h (x : K) (hx : T.maxGenEigenspace x ≠ ⊥) : x ∈ T.charpoly.roots.toFinset := by
+    rw [Multiset.mem_toFinset,← Multiset.count_pos,count_roots,
+      ← LinearMap.finrank_maxGenEigenspace_eq]
+    have := Submodule.nontrivial_iff_ne_bot.mpr hx
+    exact Module.finrank_pos
+  rw [powers T h,Finset.sum_multiset_map_count]
+  simp only [nsmul_eq_mul,count_roots,LinearMap.finrank_maxGenEigenspace_eq]
+
+omit [CharZero K] [IsAlgClosed K] in
+private theorem sum_on {s : Finset K} (u : Multiset K) (sub : u.toFinset ⊆ s) (n : ℕ) :
+    (u.map (· ^ (n+1))).sum =
+      ∑ x ∈ s, ((u.count x : K) * x) * x ^ n := by
+  rw [Finset.sum_multiset_map_count]
+  simp only [nsmul_eq_mul,pow_succ',mul_assoc]
+  apply Finset.sum_subset sub
+  intro x _ h
+  rw [Multiset.mem_toFinset] at h
+  rw [Multiset.count_eq_zero_of_notMem h,Nat.cast_zero,zero_mul]
+
+omit [IsAlgClosed K] in
+/-- Multisets without zero are determined by their strictly positive
+power sums. In particular their cardinalities need not be known. -/
+theorem multiset_of_powers {u v : Multiset K} (hu : 0 ∉ u) (hv : 0 ∉ v)
+    (h : ∀ n : ℕ, 0 < n → (u.map (· ^ n)).sum = (v.map (· ^ n)).sum) : u = v := by
+  let s := u.toFinset ∪ v.toFinset
+  have l : u.toFinset ⊆ s := Finset.subset_union_left
+  have r : v.toFinset ⊆ s := Finset.subset_union_right
+  have e := coefficients (s := s) (a := fun x => (u.count x : K) * x)
+    (b := fun x => (v.count x : K) * x)
+    (fun n => (sum_on u l n).symm.trans ((h _ (Nat.succ_pos n)).trans (sum_on v r n)))
+  apply Multiset.ext.mpr
+  intro x
+  by_cases hx : x ∈ s
+  · have nz : x ≠ 0 := by
+      rintro rfl
+      simp [s,hu,hv] at hx
+    exact Nat.cast_injective (R := K) (mul_right_cancel₀ nz (e x hx))
+  rw [Multiset.count_eq_zero_of_notMem (fun a => hx (l (Multiset.mem_toFinset.mpr a))),
+    Multiset.count_eq_zero_of_notMem (fun a => hx (r (Multiset.mem_toFinset.mpr a)))]
+
 end Powers
 
 variable {A V : Type} [Group A] [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]

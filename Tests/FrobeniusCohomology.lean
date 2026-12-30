@@ -3,7 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 21:51:13 +08:00
 -/
-import CatLib.FusionCategory.Frobenius.CohomologyAction
+import CatLib.FusionCategory.Frobenius.SimpleAdjoint
 import CatLib.FusionCategory.Frobenius.CocycleDescent
 import CatLib.FusionCategory.Frobenius.VectorPlace
 import Lean.Util.CollectAxioms
@@ -25,13 +25,19 @@ example (N : NormalInclusion i) (d : DenseRange s) (c : PlaceContinuous κ ρ) (
   have := adicCocycles.finite_of_dense (κ := κ) (α := pull ρ i) d
   exact (N.coefficients ρ).alternating_trace _ a
 
+example (N : NormalInclusion i) (r : (pull ρ i).IsIrreducible) (a : A) :
+    ((N.coefficients (ρ.linHom ρ)).h0 a).charpoly = Polynomial.X - 1 :=
+  N.adjoint_polynomial r a
+
 open Lean in
 run_cmd do
   for name in [``adicCocycles.exact_class, ``adicCocycles.finite_of_dense,
       ``adicCocycles.vanish_of_generators, ``adicCocycles.descend, ``trace_exact_four,
       ``CoefficientAction.alternating_trace, ``CoefficientAction.continuous_h0,
       ``CoefficientAction.continuous_h1, ``NormalInclusion.coefficients,
-      ``vectorPlace_apply, ``continuous_vectorPlace, ``trace_semilinear] do
+      ``power_trace_roots, ``multiset_of_powers, ``alternating_roots, ``separate_roots,
+      ``adjoint_character, ``NormalInclusion.adjoint_polynomial, ``rigidOn_iff_dimension,
+      ``ArithmeticAction.inclusion, ``vectorPlace_apply, ``continuous_vectorPlace, ``trace_semilinear] do
     for ax in ← collectAxioms name do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name} depends on {ax}"
