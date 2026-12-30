@@ -7,7 +7,7 @@ module
 
 public import CatLib.Classification.RankFive.Modular.AdjointSpherical
 public import CatLib.Classification.RankFive.Modular.AdjointSpectrum
-public import CatLib.FusionCategory.FusionChannels.TensorRecognition
+public import CatLib.FusionCategory.Grothendieck.FullSquare
 public import CatLib.FusionCategory.MugerTwist
 public import CatLib.FusionCategory.MugerRank
 public import CatLib.Modular.MugerCriterion
@@ -30,12 +30,8 @@ variable {C : Type*} [Category* C] [FusionCategory ℂ C]
 include h
 
 /-- The square of the object numbered one contains every simple. -/
-theorem full_square (i : SimpleClass C) : ∃ f : i.rep ⟶ (e 1).rep ⊗ (e 1).rep, f ≠ 0 := by
-  obtain ⟨j,rfl⟩ := e.surjective i
-  have pos : 0 < categoryTable ℂ e 1 1 j := by
-    rw [h]
-    exact (by decide : ∀ j, 0 < rule 1 1 j) j
-  exact Module.finrank_pos_iff_exists_ne_zero.mp pos
+theorem full_square (i : SimpleClass C) : ∃ f : i.rep ⟶ (e 1).rep ⊗ (e 1).rep, f ≠ 0 :=
+  categoryTable_full_square ℂ e h 1 (by decide +kernel) i
 
 theorem unique_pivot : Subsingleton (PivotalStructure C) :=
   subsingleton_pivotal_of_full_square ℂ (e 1) (full_square h)

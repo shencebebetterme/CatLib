@@ -8,7 +8,8 @@ module
 public import CatLib.Algebra.Bicharacter.Values
 public import CatLib.FusionCategory.FusionMultiplicity.Unitary
 public import CatLib.Models.GradedHilbert.MarkedTable
-public import CatLib.Models.TambaraYamagami.CatalogRow
+public import CatLib.Models.TambaraYamagami.CatalogClasses
+public import CatLib.FusionCategory.Unitarity.HilbertEquivalence
 
 /-! # Unitary realizations of all complex Tambara–Yamagami data
 
@@ -56,5 +57,13 @@ variable {n : ℕ} {t : FusionTable n} {u d} {h : t.Laws u d}
 /-- Keep the original group labels, independently of their order in the catalog. -/
 def CatalogRow.unitary (R : CatalogRow A h) (x : TensorData A) : UnitaryRealization.{1,0} h :=
   h.unitaryRealization (R.tensorModel x).identification (unitaryModel x.χ x.τ)
+
+/-- The row hypothesis alone suffices for unitarizability. The
+bicharacter and normalization are extracted from this realization. -/
+theorem CatalogRow.unitary_of_table (R : CatalogRow A h) (P : Realization ℂ h) :
+    Nonempty (GradedHilbert.UnitaryModel P.C) := by
+  let x := (R.basis P).tensorData
+  have e := (R.tensor_iff P (R.tensorModel x)).mpr (R.tensorInvariant_model x).symm
+  exact e.symm.unitaryModel ⟨unitaryModel x.χ x.τ⟩
 
 end CatLib.TambaraYamagami

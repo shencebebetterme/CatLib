@@ -7,7 +7,7 @@ module
 
 public import CatLib.Models.SlTwo.EvenTop
 public import CatLib.FusionCategory.Grothendieck.TableLabels
-public import CatLib.FusionCategory.FusionChannels.TensorRecognition
+public import CatLib.FusionCategory.Grothendieck.FullSquare
 public import CatLib.FusionCategory.MugerPrime
 public import CatLib.CategoryTheory.Monoidal.InversePairing
 
@@ -49,12 +49,13 @@ variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
     (h : categoryTable k e = evenTable ℓ)
 include odd h
 
-theorem even_unique_pivot : Subsingleton (PivotalStructure C) := by
-  apply subsingleton_pivotal_of_full_square k (e (middleSpin ℓ))
-  intro i
-  obtain ⟨j,rfl⟩ := e.surjective i
-  exact (Module.finrank_pos_iff_exists_ne_zero (R := k)).mp
-    (show 0 < categoryTable k e (middleSpin ℓ) (middleSpin ℓ) j by rw [h,even_full_square odd]; decide)
+omit [IsAlgClosed k] in
+theorem even_full_channels (i : SimpleClass C) :
+    ∃ f : i.rep ⟶ (e (middleSpin ℓ)).rep ⊗ (e (middleSpin ℓ)).rep, f ≠ 0 :=
+  categoryTable_full_square k e h (middleSpin ℓ) (fun j => by rw [even_full_square odd]; decide) i
+
+theorem even_unique_pivot : Subsingleton (PivotalStructure C) :=
+  subsingleton_pivotal_of_full_square k _ (even_full_channels odd e h)
 
 omit [IsAlgClosed k] in
 theorem even_not_pointed (pos : 3 ≤ ℓ) : ¬ IsPointedTensorCategory (C := C) := by
@@ -62,9 +63,7 @@ theorem even_not_pointed (pos : 3 ≤ ℓ) : ¬ IsPointedTensorCategory (C := C)
   let X := (e (middleSpin ℓ)).rep
   let : Simple (X ⊗ X) := (p X inferInstance).simple_tensor X
   have eq (i : Fin (ℓ/2+1)) : e i = SimpleClass.of (X ⊗ X) := by
-    have a : 0 < Module.finrank k ((e i).rep ⟶ X ⊗ X) :=
-      show 0 < categoryTable k e (middleSpin ℓ) (middleSpin ℓ) i by rw [h,even_full_square odd]; decide
-    obtain ⟨f,hf⟩ := Module.finrank_pos_iff_exists_ne_zero.mp a
+    obtain ⟨f,hf⟩ := even_full_channels odd e h (e i)
     exact SimpleClass.eq_of_nonzero_to_iso_rep (SimpleClass.repOfIso _).symm f hf
   have ne := e.injective ((eq 0).trans (eq ⟨1,by omega⟩).symm)
   simp [Fin.ext_iff] at ne

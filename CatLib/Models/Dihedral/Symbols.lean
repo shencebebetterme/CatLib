@@ -71,6 +71,13 @@ theorem isInverse {z : ℂ} (rows : RootTerm.Rows N A B 2) (cols : RootTerm.Colu
     (hz : z ^ m = 1) : IsInverse N (evaluate A z) (evaluate B z) := by
   simpa only [scaled] using RootTerm.isInverse rows cols (by decide) hz
 
+theorem vacuum (z : ℂ)
+    (f : ∀ i, A i i i i 0 0 = ⟨if i.val < 2 then 2 else 1,0⟩)
+    (i : Fin r) :
+    (if i.val < 2 then (1 : ℂ) else 2) * evaluate A z i i i i 0 0 = 1 := by
+  simp only [evaluate_apply,f]
+  split <;> norm_num
+
 /-- The two linear characters have vacuum coefficient one. The
 other labels have vacuum coefficient one half in both directions. -/
 theorem rigid {z : ℂ} (h : FusionMat.Coherent N (evaluate A z) (evaluate B z) 0)
@@ -79,12 +86,7 @@ theorem rigid {z : ℂ} (h : FusionMat.Coherent N (evaluate A z) (evaluate B z) 
     (g : ∀ i, B i i i i 0 0 = ⟨if i.val < 2 then 2 else 1,0⟩) :
     letI := FusionMat.monoidalCategory _ _ _ _ h
     Nonempty (RigidCategory (FusionMat.Obj ℂ (Fin r))) := by
-  refine h.rigid id (fun _ => rfl) self (fun x => if x.val < 2 then 1 else 2) ?_ ?_
-  · intro i
-    simp only [evaluate_apply,id_eq,f]
-    split <;> norm_num
-  · intro i
-    simp only [evaluate_apply,id_eq,g]
-    split <;> norm_num
+  exact h.rigid id (fun _ => rfl) self (fun x => if x.val < 2 then 1 else 2)
+    (vacuum z f) (vacuum z g)
 
 end CatLib.Dihedral.Symbols

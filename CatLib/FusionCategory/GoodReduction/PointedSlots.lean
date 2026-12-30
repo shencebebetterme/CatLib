@@ -6,7 +6,7 @@ Created: 2026-12-12 18:13:26 +08:00
 module
 
 public import CatLib.FusionCategory.FusionMultiplicity.Specialization
-public import CatLib.GroupTheory.AssociatorCocycle
+public import CatLib.GroupTheory.AssociatorNormalization
 
 /-! # Pointed fusion rules over a commutative ring
 
@@ -38,6 +38,15 @@ theorem left_valid (a b c : G) :
     N.leftValid (s.label a) (s.label b) (s.label c) (s.label (a*b*c)) (s.left a b c) := by
   simp [leftValid, left, s.sole]
 
+theorem left_unique (a b c : G) {d : I} {p : Path I M}
+    (h : N.leftValid (s.label a) (s.label b) (s.label c) d p) :
+    d = s.label (a*b*c) ∧ p = s.left a b c := by
+  rcases p with ⟨p,i,j⟩
+  obtain ⟨h₁,h₂⟩ := Bool.and_eq_true _ _ |>.mp h
+  obtain ⟨rfl,rfl⟩ := (s.sole a b p i).mp h₁
+  obtain ⟨rfl,rfl⟩ := (s.sole (a*b) c d j).mp h₂
+  exact ⟨rfl,rfl⟩
+
 theorem right_unique (a b c : G) {d : I} {q : Path I M}
     (h : N.rightValid (s.label a) (s.label b) (s.label c) d q) :
     q = s.right a b c := by
@@ -46,21 +55,39 @@ theorem right_unique (a b c : G) {d : I} {q : Path I M}
   obtain ⟨rfl,rfl⟩ := (s.sole b c q i).mp h₁
   exact Prod.ext rfl (Prod.ext rfl ((s.sole a (b*c) d j).mp h₂).2)
 
+@[simp] theorem label_one : s.label 1 = N.unit := by
+  have h := (s.sole (s.label.symm N.unit) 1 (s.label 1) N.unitSlot).mp
+    (by simp [N.unit_left])
+  simpa using h.1
+
+@[simp] theorem slot_one_mul (a : G) : s.slot 1 a = N.unitSlot :=
+  ((s.sole 1 a (s.label a) N.unitSlot).mp (by simp [N.unit_left])).2.symm
+
+@[simp] theorem slot_mul_one (a : G) : s.slot a 1 = N.unitSlot :=
+  ((s.sole a 1 (s.label a) N.unitSlot).mp (by simp [N.unit_right])).2.symm
+
 variable [Fintype I] [Fintype M] [CommRing R] (A : N.Recoupling R)
 
 def coeff (a b c : G) : R :=
   A.F (s.label a) (s.label b) (s.label c) (s.label (a*b*c)) (s.left a b c) (s.right a b c)
 
-theorem invertible (a b c : G) : IsUnit (s.coeff A a b c) := by
+theorem coeff_mul_inverse (a b c : G) :
+    s.coeff A a b c *
+      A.G (s.label a) (s.label b) (s.label c) (s.label (a*b*c)) (s.left a b c) (s.right a b c) =
+    1 := by
   have h := A.rows (s.label a) (s.label b) (s.label c) (s.label (a*b*c))
     (s.left a b c) (s.left a b c)
   rw [ite_eq_left ⟨rfl,s.left_valid a b c⟩, Finset.sum_eq_single (s.right a b c)] at h
-  · exact ⟨⟨_, _, h, (mul_comm _ _).trans h⟩,rfl⟩
+  · exact h
   · intro q _ hq
     apply mul_eq_zero_of_left
     by_contra hn
     exact hq (s.right_unique a b c (A.supportF _ _ _ _ _ _ hn).2)
   · simp
+
+theorem invertible (a b c : G) : IsUnit (s.coeff A a b c) :=
+  let h := s.coeff_mul_inverse A a b c
+  ⟨⟨_, _, h, (mul_comm _ _).trans h⟩,rfl⟩
 
 def associator (a b c : G) : Rˣ := (s.invertible A a b c).unit
 
@@ -95,6 +122,16 @@ theorem cocycle : IsAssociatorCocycle (s.associator A) := by
     by_contra hn
     exact hq (s.right_unique a b c (A.supportF _ _ _ _ _ _ hn).2)
   · simp
+
+/-- In the unique channels through the tensor unit the recoupling
+triangle gives the normalized group cocycle. -/
+theorem normalized : IsNormalizedAssociator (s.associator A) := by
+  apply (s.cocycle A).normalized_of_middle
+  intro a b
+  apply Units.ext
+  have h := A.triangle (s.label a) (s.label b) (s.label (a*b)) (s.slot a b)
+    ((s.sole a b _ _).mpr ⟨rfl,rfl⟩) (s.right a 1 b)
+  simpa [coeff,left,right] using h
 
 theorem associator_map {S : Type} [CommRing S] (f : R →+* S) (a b c : G) :
     s.associator (A.map f) a b c = Units.map f.toMonoidHom (s.associator A a b c) :=

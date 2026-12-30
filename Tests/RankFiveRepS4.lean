@@ -5,7 +5,7 @@ Created: 2026-12-30 07:18:01 +08:00
 -/
 module
 
-import CatLib.Classification.RankFive.RepS4.TensorClasses
+import CatLib.Classification.RankFive.RepS4.Unitary
 
 /-! # The two S₄ tensor classes and the forgetful map -/
 
@@ -40,3 +40,18 @@ example (P : RibbonRealization ℂ (table_laws .repS4)) :
       FusionCenter.twistScalar ℂ P.ribbon (P.labels 3) := by
   let := BraidedFusionCategory.ofExisting ℂ P.C
   exact RepS4.parameter_twist P.table_eq P.ribbon
+
+example : UnitaryRealization.unitaryTensorCount (table_laws .repS4) = 2 :=
+  RepS4.card_unitary
+
+example (P : Realization ℂ (table_laws .repS4)) :
+    Nonempty (GradedHilbert.UnitaryModel P.C) := RepS4.unitaryModel P
+
+example (Q : UnitaryRealization (table_laws .repS4)) :
+    ∃! b, ∃ (F : Q.C ⥤ (RepS4.unitaryRealization b).C) (_ : F.Monoidal),
+      IsUnitaryMonoidalEquivalence F := RepS4.unitary_normal_form Q
+
+#print axioms CatLib.RankFive.RepS4.unitary_labels
+#print axioms CatLib.RankFive.RepS4.unitaryModel
+#print axioms CatLib.RankFive.RepS4.unitary_normal_form
+#print axioms CatLib.RankFive.RepS4.card_unitary

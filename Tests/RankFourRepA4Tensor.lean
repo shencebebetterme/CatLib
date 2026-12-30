@@ -3,7 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 04:46:21 +08:00
 -/
-import CatLib.Classification.RankFour.RepA4.Tensor.Classes
+import CatLib.Classification.RankFour.RepA4.Unitary
 
 /-! # Tensor classes, separation and the image of the braiding forgetful map -/
 
@@ -25,6 +25,24 @@ example : ¬ Nonempty (BraidedCategory (Triality.Model 1)) := by
   decide +kernel
 
 example (P : BraidedModel) : tensorInvariant P.toRealization = 1 := tensorInvariant_forget P
+
+example : FusionTable.UnitaryRealization.unitaryTensorCount RankFour.Model.repA4.table_laws = 2 :=
+  card_unitary
+
+example (P : FusionTable.Realization ℂ RankFour.Model.repA4.table_laws) :
+    Nonempty (GradedHilbert.UnitaryModel P.C) := unitaryModel P
+
+example (Q : FusionTable.UnitaryRealization RankFour.Model.repA4.table_laws) :
+    ∃! i, ∃ (F : Q.C ⥤ (Triality.unitaryRealization i).C) (_ : F.Monoidal),
+      IsUnitaryMonoidalEquivalence F := unitary_normal_form Q
+
+example : ¬ Nonempty (BraidedCategory (Triality.unitaryRealization 1).C) :=
+  mt (Triality.unitary_braidable_iff 1).mp (by decide +kernel)
+
+#print axioms CatLib.RankFour.RepA4.Triality.unitary_labels
+#print axioms CatLib.RankFour.RepA4.unitaryModel
+#print axioms CatLib.RankFour.RepA4.unitary_normal_form
+#print axioms CatLib.RankFour.RepA4.card_unitary
 
 variable {C D : Type*} [Category* C] [Category* D]
     [FusionCategory ℂ C] [FusionCategory ℂ D]

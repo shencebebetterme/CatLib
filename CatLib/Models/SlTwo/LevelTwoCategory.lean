@@ -6,7 +6,7 @@ Created: 2026-12-10 20:30:50 +08:00
 module
 
 public import CatLib.Models.SlTwo.Category
-public import CatLib.FusionCategory.FusionChannels.ParityRecoupling
+public import CatLib.FusionCategory.FusionChannels.ParityUnitary
 public import CatLib.Models.SlTwo.LowLevels
 public import CatLib.Models.Ising.Unitary
 public import CatLib.Models.Ising.UnitaryCoefficients
@@ -56,10 +56,9 @@ theorem signed_reflection (a b c d x y : Ising.Label) :
   simp only [signed, parityTwist, Ising.recoupling, Ising.associator, hs, h]
 
 theorem signed_real (a b c d x y : Ising.Label) :
-    star (signed.F a b c d x y) = signed.F a b c d x y := by
-  simp only [signed, parityTwist, star_mul', RankThree.ising_associator_real]
-  unfold paritySign parityAssociator
-  split <;> simp
+    star (signed.F a b c d x y) = signed.F a b c d x y :=
+  Ising.recoupling.parityTwist_real parity rfl parity_mul
+    RankThree.ising_associator_real a b c d x y
 
 private theorem conjugate_hexagon (a b c d i j : Ising.Label) :
     ∑ l, Ising.recoupling.F a b c d i l * star (Ising.braiding a l d) *

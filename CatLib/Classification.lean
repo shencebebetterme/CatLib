@@ -130,5 +130,17 @@ public import CatLib.Models.IzumiXu.UnitaryEquivariantization
 public import CatLib.Models.RankFour.SPrime.Unitary
 public import CatLib.Models.SlTwo.UnitaryCatalog
 public import CatLib.Models.TambaraYamagami.Unitary
+public import CatLib.Classification.DihedralUnitary
+public import CatLib.Classification.RankFive.Izumi.Harmonic
+public import CatLib.Classification.RankFive.Izumi.Unitary
+public import CatLib.Classification.RankFive.LevelFourUnitary
+public import CatLib.Classification.RankFive.Modular.AdjointUnitarity
+public import CatLib.Classification.RankFive.NearGroupFour.UnitaryClasses
+public import CatLib.Classification.RankFive.RepS4.Unitary
+public import CatLib.Classification.RankFour.HaagerupH1.Unitary
+public import CatLib.Classification.RankFour.IzumiXu.BothRows
+public import CatLib.Classification.RankFour.IzumiXu.Invariants
+public import CatLib.Classification.RankFour.RepA4.Unitary
+public import CatLib.Classification.RankFour.SPrimeConjugate
 
 /-! # Classification theorems by rank -/

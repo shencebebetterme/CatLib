@@ -8,6 +8,7 @@ module
 public import CatLib.Models.NearGroupFour.Channels
 public import CatLib.FusionCategory.Grothendieck.TableDimension
 public import CatLib.FusionCategory.Grothendieck.MarkedTable
+public import CatLib.FusionCategory.Grothendieck.TensorTable
 public import Mathlib.NumberTheory.Zsqrtd.ToReal
 
 /-! # Positive dimensions of the two order-four near-group categories
@@ -70,14 +71,8 @@ objects. An equivalence forces the underlying registry entries to agree. -/
 theorem shape_of_equivalent {t : Shape}
     (Q : FusionTable.Realization ℂ (RankFive.table_laws (row t)))
     (h : TensorCategory.IsTensorEquivalent ℂ P.C Q.C) : s = t := by
-  obtain ⟨E,mon,add,lin⟩ := (TensorCategory.isTensorEquivalent_iff ℂ P.C Q.C).mp h
-  let := Fintype.ofEquiv _ Q.identification.indices
-  have iso := (categorification_iff_isomorphic ℂ Q.identification.indices
-    (RankFive.table_laws (row s))).mp
-      ⟨(RankFive.table_laws (row s)).mapMarking P.identification E⟩
-  rw [Q.categoryTable_indices] at iso
   have inj : Function.Injective row := by
     rintro (_|_) (_|_) h <;> cases h <;> rfl
-  exact inj (RankFive.eq_of_isomorphic iso)
+  exact inj (RankFive.eq_of_isomorphic (P.isomorphic_of_tensor Q h))
 
 end CatLib.NearGroupFour

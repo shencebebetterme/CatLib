@@ -8,7 +8,7 @@ module
 public import CatLib.Classification.RankFive.AdjointEight.TensorForm
 public import CatLib.Classification.RankFive.AdjointEightClasses
 public import CatLib.Classification.RankFour.FibonacciSquareModels
-public import CatLib.TensorCategory.Equivariantization.CategoricalDimension
+public import CatLib.TensorCategory.Equivariantization.PseudoUnitary
 import Mathlib.Tactic.LinearCombination
 
 /-! # Tensor comparison for the level-eight adjoint rule
@@ -78,11 +78,8 @@ theorem global_dimension : globalDim ℂ A = 10 * (1 - (t + t⁻¹)) := by
   simp only [Fibonacci.SquareFactors.dimensions,Fibonacci.SquareFactors.twists,Sym2.map_mk,
     Sym2.eq_iff,Fibonacci.Square.dimensionOfTwist,Subtype.mk.injEq,p₁,p₂,or_self] at eq
   have dim : globalDim ℂ A = (Fintype.card G : ℂ) * globalDim ℂ D := by
-    let v := simpleDoubleDualIso (C := EquivariantObject G D) ℂ
-    rw [FusionCategory.intrinsicDim_eq ℂ A (simpleDoubleDualIso ℂ),
-      FusionCategory.intrinsicDim_eq ℂ D (simpleDoubleDualIso ℂ),
-      categoricalDimOfIso_equivalence ℂ _ v F.equiv,
-      EquivariantObject.globalCategoricalDim ℂ G D (simpleDoubleDualIso ℂ) v]
+    exact (FusionCategory.intrinsicDim_equivalence F.equiv).trans
+      (EquivariantObject.globalDim ℂ G D)
   have sq := Fibonacci.Square.dimension_quad
     (Fibonacci.Square.dimensionOfTwist ⟨t,primitive h r⟩)
   change (2 - (t + t⁻¹)) ^ 2 = 5 * (2 - (t + t⁻¹)) - 5 at sq

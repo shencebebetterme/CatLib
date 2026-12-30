@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Grothendieck.Entry
 public import CatLib.FusionCategory.Grothendieck.RulesEquiv
 public import CatLib.FusionCategory.Grothendieck.RealizationClasses
+public import CatLib.FusionCategory.Grothendieck.TensorTable
 
 /-! # Quotients of disjoint families of realizations
 
@@ -73,14 +74,8 @@ variable {a b : Entry}
 /-- Tensor equivalence already implies that the tables are relabelings. -/
 theorem relabels_of_tensor
     (P : Realization ℂ a.laws) (Q : Realization ℂ b.laws)
-    (w : TensorCategory.IsTensorEquivalent ℂ P.C Q.C) : Relabels a.table b.table := by
-  let := SimpleClass.fintype ℂ P.C
-  let := SimpleClass.fintype ℂ Q.C
-  have p := (categorification_iff_relabels ℂ a.laws).mp ⟨P.identification⟩
-  have q := (categorification_iff_relabels ℂ b.laws).mp ⟨Q.identification⟩
-  obtain ⟨E,m,h,l⟩ := (TensorCategory.isTensorEquivalent_iff ℂ P.C Q.C).mp w
-  exact p.symm.trans ((FusionRulesEquiv.nonempty_iff_relabels.mp
-    ⟨FusionRulesEquiv.ofEquivalence ℂ E⟩).trans q)
+    (w : TensorCategory.IsTensorEquivalent ℂ P.C Q.C) : Relabels a.table b.table :=
+  P.relabels_of_tensor Q w
 
 /-- A braided equivalence induces the same relabeling after forgetting structure. -/
 theorem relabels_of_braided

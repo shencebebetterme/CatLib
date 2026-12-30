@@ -9,7 +9,7 @@ public import CatLib.Modular.TrivialTwist
 public import CatLib.Classification.RankFour.RepA4.Central
 public import CatLib.Modular.TwistTransport
 public import CatLib.TensorCategory.Ribbon.UniquePivot
-import CatLib.FusionCategory.FusionChannels.TensorRecognition
+import CatLib.FusionCategory.Grothendieck.FullSquare
 import CatLib.FusionCategory.NearIntegral.Balancing
 import CatLib.FusionCategory.Witt.Positive
 
@@ -35,12 +35,8 @@ variable {C D : Type*} [Category* C] [Category* D] [FusionCategory ℂ C] [Fusio
 
 include h
 
-theorem full_square (i : SimpleClass C) : ∃ u : i.rep ⟶ (e 1).rep ⊗ (e 1).rep, u ≠ 0 := by
-  obtain ⟨j,rfl⟩ := e.surjective i
-  apply (Module.finrank_pos_iff_exists_ne_zero (R := ℂ)).mp
-  change 0 < categoryTable ℂ e 1 1 j
-  rw [h]
-  exact (show ∀ a : Fin 4, 0 < T 1 1 a by decide +kernel) j
+theorem full_square (i : SimpleClass C) : ∃ u : i.rep ⟶ (e 1).rep ⊗ (e 1).rep, u ≠ 0 :=
+  categoryTable_full_square ℂ e h 1 (by decide +kernel) i
 
 theorem unique_pivot : Subsingleton (PivotalStructure C) :=
   subsingleton_pivotal_of_full_square ℂ _ (full_square h)
