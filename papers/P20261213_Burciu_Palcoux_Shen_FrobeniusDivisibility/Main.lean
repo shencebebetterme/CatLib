@@ -11,6 +11,7 @@ public import CatLib.FusionCategory.Frobenius.Divisibility
 
 [Burciu, Palcoux and Shen, v4](https://hexagonmath.org/2612.01644v4) · [Proof guide](README.md)
 · [Earlier reductions](V2.md) · [Companion paper](../P20261216_Burciu_Palcoux_SmallIndices/README.md)
+· [Configuration spaces and the companion argument](Arithmetic.md)
 
 Theorem 1.1 uses the four explicit geometric hypotheses in
 `theorem11_full_of_references`, including the comparisons with group coordinates.
@@ -97,6 +98,20 @@ theorem theorem11_standard_of_remaining
       five boundary) C
 
 #print axioms theorem11_standard_of_remaining
+
+open External in
+/-- A finite-field route to Theorem 1.1. In the arithmetic step the
+specialization and weighted trace formulas are explicit hypotheses.
+Finiteness of the rigid character set and the comparison of the
+geometric characters are proved in CatLib. -/
+theorem theorem11_standard_of_companions
+    (arithmetic : Sphere.PeriodicCompanions)
+    (three : RemainingCenterBraids) (sec : ∀ r, 3 ≤ r → PentagonTests r)
+    (inj : ∀ n r, 6 ≤ n → 3 ≤ r → RemainingBoundary n r) : Theorem11 :=
+  theorem11_standard_of_remaining (Sphere.periodicLocalBounds_of_companions arithmetic)
+    three sec inj
+
+#print axioms theorem11_standard_of_companions
 
 /-- Theorem 1.1 is equivalent to the central power estimates.
 The reverse implication uses central induction and tensor powers.
@@ -1644,6 +1659,21 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.rigidIntegrality_commutative
 #check External.cyclicTwists_peripheral
 #check External.twistData_iff
+#check ColoredBraid.configuration_classifies
+#check ColoredBraid.monodromyBraids
+#check CatLib.PlaneConfiguration.block_turn
+#check CatLib.Frobenius.Motion.disk_iff_round
+#check External.finite_twist_classes
+#check External.uniform_twist_period
+#check External.rigidCharacters_finite
+#check External.Companion.above_prime
+#check External.Companion.eventually_good
+#check External.Companion.integral_of_padic
+#check External.Companion.separate
+#check External.Companion.PointTests.transport
+#check External.Companion.Specialization
+#check External.Companion.local_bound
+#check Sphere.configuration_of_companions
 #check External.esnaultGroechenig_small
 #check External.esnaultGroechenig_iff
 #check Disk.interval_pair

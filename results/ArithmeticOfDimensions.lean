@@ -82,6 +82,13 @@ objects in complex fusion categories. Here `σ` denotes a field automorphism.
 #check CatLib.Frobenius.Divisibility.fpDim
 #check CatLib.Frobenius.graded_divisibility_sqrt_of_braided
 
+-- Finiteness for periodic rigid characters and the conditional
+-- comparison at the exceptional primes of the trace field.
+#check CatLib.Frobenius.External.rigidCharacters_finite
+#check CatLib.Frobenius.External.Companion.integral_of_padic
+#check CatLib.Frobenius.External.Companion.local_bound
+#check CatLib.Frobenius.Sphere.configuration_of_companions
+
 -- For a general category the power estimate is an explicit hypothesis.
 #check CatLib.Frobenius.diagonal_action
 #check CatLib.Frobenius.isIntegral_of_bounded_diagonal

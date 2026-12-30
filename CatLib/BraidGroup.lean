@@ -14,6 +14,9 @@ public import CatLib.BraidGroup.LawrenceKrammer.Homology.Leray.FreeRank
 
 public import CatLib.BraidGroup.Configuration.StrandHomotopy
 public import CatLib.BraidGroup.Configuration.ClassifyingSpace
+public import CatLib.BraidGroup.Configuration.IntermediateGroup
+public import CatLib.BraidGroup.Configuration.BlockRotation
+public import CatLib.BraidGroup.Configuration.ClusterTransport
 
 public import CatLib.BraidGroup.BurauImage
 
