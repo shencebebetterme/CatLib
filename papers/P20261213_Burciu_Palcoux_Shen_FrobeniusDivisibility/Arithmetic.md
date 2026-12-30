@@ -283,6 +283,36 @@ A continuous map on the geometric kernel
 once conjugation by a single lift of Frobenius agrees with the target
 action up to an inner automorphism.
 
+#### Ordering the roots
+
+Choose an [ordering over the generic point](../../CatLib/FusionCategory/Frobenius/GenericRoots.lean)
+in the normalization. [The action on the roots](../../CatLib/FusionCategory/Frobenius/RootAction.lean)
+kills the inertia at all points where D is nonzero. Its image is the
+whole group of color-preserving permutations. Indeed, the generic
+tuple of indeterminates proves that the roots are algebraically
+independent. [Every labeled tuple lifts](../../CatLib/FusionCategory/Frobenius/OrderedCoordinates.lean),
+so transitivity on lifts of the coefficients realizes all permutations.
+A split point supplies a Frobenius lift fixing the labels, hence the
+geometric subgroup has the same image if the field has at least n elements.
+
+The [fixed ring of the kernel](../../CatLib/FusionCategory/Frobenius/OrderedExtension.lean)
+is precisely the polynomial ring in the roots. For a kernel invariant,
+sum its translates over the finite quotient. For each nonidentity
+permutation choose a polynomial it moves. A product of differences
+[isolates the identity term](../../CatLib/FusionCategory/Frobenius/SubgroupInvariants.lean)
+in a linear combination of these sums. This puts the invariant in the
+fraction field, and integral closedness finishes the argument.
+
+[The ordering subgroup](../../CatLib/FusionCategory/Frobenius/OrderedSubgroup.lean)
+is open and its inertia relations agree with those downstairs. The
+preimage of the colored Frobenius classes is [exactly the ordered
+classes in each degree](../../CatLib/FusionCategory/Frobenius/OrderedPoints.lean).
+This remains true on quotients retaining the permutation action. The
+proof uses a [residue equation](../../CatLib/FusionCategory/Frobenius/AffineOccurrences.lean)
+that is stable under conjugation.
+
+#### Rational branches
+
 At a rational branch, it suffices that inertia contain a conjugate of
 the prescribed meridian. [Chebotarev and finite constant extensions](../../integrations/gln/GaloisDegree.lean)
 determine the projection to the profinite integers at *every* place
