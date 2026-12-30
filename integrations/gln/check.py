@@ -61,6 +61,7 @@ STAGES = {
         "PolynomialCuts", "PolynomialLines", "BranchTests", "FinitePlaces", "LocalKummer",
         "Transverse", "CollisionBranches", "LineDetection", "ColoredTests", "GeometricCharts",
         "GeometricTests", "AffineChebotarev", "AffineSystems",
+        "InertiaRelations", "CurveKernels",
     ]),
 }
 FLAGS = [

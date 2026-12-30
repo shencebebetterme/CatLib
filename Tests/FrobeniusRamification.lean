@@ -6,6 +6,7 @@ Created: 2026-12-31 00:19:58 +08:00
 import CatLib.FusionCategory.Frobenius.RegularTwist
 import CatLib.FusionCategory.Frobenius.TorsionCover
 import CatLib.FusionCategory.Frobenius.VectorPlace
+import CatLib.FusionCategory.Frobenius.WildResidues
 import Lean.Util.CollectAxioms
 
 /-! Regression tests for the finite-cover argument at omitted places. -/
@@ -31,7 +32,9 @@ open Lean in
 run_cmd do
   for name in [``regularTwist.rank_eq, ``regularTwist.trace, ``regularTwist.compare,
       ``regularTwist.pure, ``regularTwist.cont, ``matrixPlace.inertia_rank,
-      ``PlaceContinuous.torsion_cover, ``prime_power_trivial] do
+      ``PlaceContinuous.torsion_cover, ``prime_power_trivial,
+      ``NormalInclusion.wild_eigenvector, ``NormalInclusion.wild_vanish,
+      ``FrobeniusMap.exclude_wild] do
     for ax in ← collectAxioms name do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name} depends on {ax}"

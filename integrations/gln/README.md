@@ -208,6 +208,11 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   [comparison at a ramified point](RamifiedFrobenius.lean) and
   [descent](PunctureLifts.lean) then give the trace congruences.
   Only the source representation needs the inertia bound.
+* [CurveKernels](CurveKernels.lean) uses a single set of inertia
+  relations on curves for descent and rigidity. The
+  [degree calculation and local Frobenius relation](InertiaRelations.lean)
+  allow [a wild error](../../CatLib/FusionCategory/Frobenius/WildResidues.lean)
+  in the action on inertia.
 * [GeometricTests](GeometricTests.lean) gives
   `theorem11_of_geometric_tests`. It derives the [chart tests](GeometricCharts.lean)
   from a geometric comparison compatible with Frobenius up to
