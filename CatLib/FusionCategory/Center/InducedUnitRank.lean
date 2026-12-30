@@ -30,13 +30,7 @@ theorem inducedUnit_end_finrank_over :
   let : Simple A := FusionCategory.simpleUnit k
   let W (i : SimpleClass C) := (i.rep ⊗ A) ⊗ (i.repᘁ : C)
   let a := (inductionAdjunction (C := C) k).2
-  let e : (A ⟶ ⨁ W) ≃ₗ[k] ((i : SimpleClass C) → A ⟶ W i) := {
-    toFun := fun f i => f ≫ biproduct.π W i
-    invFun := biproduct.lift
-    left_inv := fun f => by ext; simp
-    right_inv := fun f => by funext; simp
-    map_add' := fun f g => by funext; simp
-    map_smul' := fun r f => by funext; simp }
+  let e := homBiproductLinearEquiv k A W
   have d (i : SimpleClass C) : Module.finrank k (A ⟶ W i) = 1 := by
     let l := (tensorRightHomLinearEquiv k A i.rep (i.repᘁ) (i.rep ⊗ A)).symm ≪≫ₗ
       Linear.homCongr k (λ_ i.rep) (ρ_ i.rep)

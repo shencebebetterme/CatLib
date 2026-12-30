@@ -6,6 +6,7 @@ Created: 2026-12-11 14:48:28 +08:00
 module
 
 public import CatLib.CategoryTheory.Abelian.CompositionFactors
+public import CatLib.CategoryTheory.Linear.Biproduct
 
 /-! # Projectives as biproducts of simple covers
 
@@ -46,18 +47,6 @@ theorem epi_of_injective_precomp_simple {X Y : C} (f : X ⟶ Y)
   obtain ⟨i, p, hp⟩ := finite.exists_epi_simple z
   have zero : cokernel.π f ≫ p = 0 := h i (by simp)
   exact (Simple.not_isZero _ (IsZero.of_epi_eq_zero _ zero)).elim
-
-/-- Restriction along the inclusions identifies maps from a biproduct
-with families of maps from its summands. -/
-def biproductHomLinearEquiv (k : Type*) [Field k] [Linear k C] {ι : Type*}
-    [Finite ι] (V : ι → C) (Z : C) :
-    (⨁ V ⟶ Z) ≃ₗ[k] ((i : ι) → V i ⟶ Z) where
-  toFun f i := biproduct.ι V i ≫ f
-  invFun f := biproduct.desc f
-  left_inv f := by apply biproduct.hom_ext'; intro i; simp
-  right_inv f := by funext i; simp
-  map_add' f g := by funext i; simp
-  map_smul' r f := by funext i; simp
 
 /-- A finite biproduct of projective objects is projective. -/
 theorem projective_biproduct {ι : Type*} [Finite ι] (V : ι → C)

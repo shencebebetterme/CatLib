@@ -7,6 +7,7 @@ module
 Lifting a tensor functor through a full monoidal subcategory.
 -/
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
+public import CatLib.CategoryTheory.FullImageLift
 public import Mathlib.CategoryTheory.Monoidal.Linear
 public import Mathlib.CategoryTheory.Monoidal.Subcategory
 
@@ -45,24 +46,7 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]
 the unit and tensor isomorphisms of the functor. -/
 @[instance_reducible]
 def monoidal : (Q.lift G hG).Monoidal :=
-  Functor.CoreMonoidal.toMonoidal
-    { εIso := Q.isoMk (Functor.Monoidal.εIso G)
-      μIso := fun X Y => Q.isoMk (Functor.Monoidal.μIso G X Y)
-      μIso_hom_natural_left := fun f X' => by
-        ext
-        simp
-      μIso_hom_natural_right := fun X' f => by
-        ext
-        simp
-      associativity := fun X Y Z => by
-        ext
-        simp
-      left_unitality := fun X => by
-        ext
-        simp
-      right_unitality := fun X => by
-        ext
-        simp }
+  CatLib.monoidalLift Q G hG
 
 end Monoidal
 
@@ -73,24 +57,15 @@ variable {C : Type u₁} [Category.{v₁} C] [Preadditive C]
   (Q : ObjectProperty C) (G : D ⥤ C)
 
 /-- The lift of an additive functor through a full subcategory is additive. -/
-theorem additive [G.Additive] (hG : ∀ X, Q (G.obj X)) : (Q.lift G hG).Additive where
-  map_add := by
-    intro X Y f g
-    ext
-    simp only [lift_map, homMk_hom, Functor.map_add]
-    rfl
+theorem additive [G.Additive] (hG : ∀ X, Q (G.obj X)) : (Q.lift G hG).Additive :=
+  inferInstance
 
 /-- The lift of a linear functor through a full subcategory is linear. -/
 theorem linear {k : Type w} [Field k] [Linear k C] [Linear k D] [G.Additive] [G.Linear k]
     (hG : ∀ X, Q (G.obj X)) :
     haveI := additive Q G hG
     (Q.lift G hG).Linear k :=
-  haveI := additive Q G hG
-  { map_smul := by
-      intro X Y f a
-      ext
-      simp only [lift_map, homMk_hom, Functor.map_smul]
-      rfl }
+  Q.lift_linear G hG k
 
 end Additive
 
@@ -110,11 +85,8 @@ theorem isTensorEquivalent [G.Additive] [G.Linear k] [G.Full] [G.Faithful]
   let _ := monoidal Q G hG
   have := additive Q G hG
   have := linear (k := k) Q G hG
-  have : (Q.lift G hG).EssSurj :=
-    ⟨fun Y => by
-      obtain ⟨X, ⟨e⟩⟩ := hQ Y.obj Y.property
-      exact ⟨X, ⟨Q.isoMk e⟩⟩⟩
-  have : (Q.lift G hG).IsEquivalence := { }
+  have : (Q.lift G hG).IsEquivalence :=
+    (Q.lift_isEquivalence_iff G hG (Functor.FullyFaithful.ofFullyFaithful G)).mpr hQ
   exact ⟨Q.lift G hG, inferInstance, IsFaithfulExactLinear.of_isEquivalence _, inferInstance⟩
 
 end Equivalence

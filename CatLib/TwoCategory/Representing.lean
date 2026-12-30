@@ -52,13 +52,8 @@ theorem exists_representing_at (a : B)
     (hB.homSemisimple a) (hB.separableMonadsSplit a)
     (restrictModule T a I k (hB.homSemisimple _ _))
   let F := e.hom.functor
-  let G := e.inv.functor
-  let η : 𝟭 _ ≅ F ⋙ G :=
-    ⟨e.unit.hom.1, e.unit.inv.1, congrArg Subtype.val e.unit.hom_inv_id,
-      congrArg Subtype.val e.unit.inv_hom_id⟩
-  let ε : G ⋙ F ≅ 𝟭 _ :=
-    ⟨e.counit.hom.1, e.counit.inv.1, congrArg Subtype.val e.counit.hom_inv_id,
-      congrArg Subtype.val e.counit.inv_hom_id⟩
+  let eqv := SemisimpleModuleCat.underlyingEquivalence e
+  let G := eqv.inverse
   have := (hB.homSemisimple a R).1
   have := (hB.homSemisimple R R).1
   have := (hB.homSemisimple (T.obj R) I).1
@@ -88,10 +83,10 @@ theorem exists_representing_at (a : B)
         whiskerLeftIso (g ≫ D.ρ i) (whiskerRightIso (huv i).some (D.ι i)) ≪⊗≫
         Iso.refl (g ≫ D.ρ i ≫ D.ι i))
   refine ⟨R, ev, fun h => ⟨(G.obj (HomCat.of h)).hom, ?_⟩, fun g g' ⟨i⟩ => ?_⟩
-  · exact ⟨(key _).some ≪≫ HomCat.forget.mapIso (ε.app (HomCat.of h))⟩
-  · exact ⟨HomCat.forget.mapIso (η.app (HomCat.of g) ≪≫
+  · exact ⟨(key _).some ≪≫ HomCat.forget.mapIso (eqv.counitIso.app (HomCat.of h))⟩
+  · exact ⟨HomCat.forget.mapIso (eqv.unitIso.app (HomCat.of g) ≪≫
       G.mapIso (HomCat.isoMk ((key g).some.symm ≪≫ i ≪≫ (key g').some)) ≪≫
-      (η.app (HomCat.of g')).symm)⟩
+      (eqv.unitIso.app (HomCat.of g')).symm)⟩
 
 /-- **The 1-morphisms out of the values of a linear pseudofunctor are represented.** -/
 theorem exists_representing : ∃ (R : B) (ev : T.obj R ⟶ I),

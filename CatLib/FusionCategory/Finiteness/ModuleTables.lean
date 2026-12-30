@@ -69,7 +69,7 @@ theorem IsFiniteSemisimple.finrank_simple_swap {X : A} (h : IsFiniteSemisimple X
     Module.finrank k (i.rep ⟶ X) = Module.finrank k (X ⟶ i.rep) := by
   obtain ⟨n,v,⟨e⟩⟩ := h.exists_rep_decomposition
   rw [((Linear.homCongr k (Iso.refl i.rep) e).trans (homBiproductLinearEquiv k _ _)).finrank_eq,
-    ((Linear.homCongr k e (Iso.refl i.rep)).trans (homFromBiproductLinearEquiv k _ _)).finrank_eq,
+    ((Linear.homCongr k e (Iso.refl i.rep)).trans (biproductHomLinearEquiv k _ _)).finrank_eq,
     Module.finrank_pi_fintype,Module.finrank_pi_fintype]
   simp only [simpleClass_hom_finrank,eq_comm]
 

@@ -59,8 +59,34 @@ theorem localForm_of_support (H : letI := finiteUnits k C; (Q).IsotropicSubgroup
   exact (a.localReductionEquiv_q (f.symm x)).trans
     ((hf (f.symm x)).symm.trans (congrArg H.property.reduction.q (f.apply_symm_apply x)))
 
-/-- Realize every such reduction by an actual connected étale algebra
-inside the pointed subcategory and its local modules. -/
+/-- The isotropic reduction is realized by local modules of a
+connected étale algebra of the prescribed support exactly when its
+subgroup order is nonzero in the ground field. -/
+theorem exists_pointed_reduction_iff
+    (H : letI := finiteUnits k C; (Q).IsotropicSubgroups) :
+    (∃ A : P, ∃ _ : MonObj A, ∃ a : IsConnectedEtaleAlgebraObject k A,
+      a.invertibleSupport = H.val.comap (invertibleUnitsEquiv k C).toMonoidHom ∧
+      (letI := finiteUnits k C
+       letI := PointedFusionCategory.ofExisting k P (invertibles_pointed k C)
+       letI := a.1.1
+       letI := a.localPointedFusion
+       letI := finiteUnits k (LocalModules A)
+       Nonempty (H.property.reduction.asQuadraticMap.IsometryEquiv
+         (fusionForm k (LocalModules A)).asQuadraticMap))) ↔
+      (Nat.card H.val : k) ≠ 0 := by
+  let := finiteUnits k C
+  rw [← mem_range_pointedSupport_iff]
+  constructor
+  · rintro ⟨A,m,a,h,_⟩
+    exact ⟨of a, (pointedSupport_eq_iff _ H).mpr h⟩
+  rintro ⟨x,hx⟩
+  obtain ⟨A,rfl⟩ := Quotient.exists_rep x
+  have a : IsConnectedEtaleAlgebraObject k A.obj.X := A.property
+  have h := (pointedSupport_eq_iff (of a) H).mp hx
+  exact ⟨_,_,a,h,localForm_of_support H a h⟩
+
+/-- In characteristic zero the equivalence of isotropic subgroups
+with algebra classes specifies the realized class. -/
 theorem exists_pointed_reduction [CharZero k]
     (H : letI := finiteUnits k C; (Q).IsotropicSubgroups) :
     ∃ A : P, ∃ _ : MonObj A, ∃ a : IsConnectedEtaleAlgebraObject k A,
@@ -73,15 +99,9 @@ theorem exists_pointed_reduction [CharZero k]
        Nonempty (H.property.reduction.asQuadraticMap.IsometryEquiv
          (fusionForm k (LocalModules A)).asQuadraticMap)) := by
   let := finiteUnits k C
-  let := PointedFusionCategory.ofExisting k P (invertibles_pointed k C)
-  let := finiteUnits k P
-  obtain ⟨A,hA⟩ := Quotient.exists_rep (pointedIsotropicEquiv k C H)
-  let a : IsConnectedEtaleAlgebraObject k A.obj.X := A.property
-  have eq : of a = pointedIsotropicEquiv k C H := hA
-  refine ⟨A.obj.X,inferInstance,a,eq,localForm_of_support H a ?_⟩
-  rw [← support_of,eq]
-  let j := (fusionForm k P).isotropicCongr (Q) (invertibleUnitsEquiv k C)
-    (raw_map (k := k) (invertibles k C).property.ι)
-  exact congrArg Subtype.val (supportOrderIso.apply_symm_apply (j.symm H))
+  obtain ⟨A,m,a,h,t⟩ := (exists_pointed_reduction_iff H).mpr (Nat.cast_ne_zero.mpr Nat.card_pos.ne')
+  refine ⟨A,m,a,(pointedSupport k C).injective ?_,t⟩
+  exact ((pointedSupport_eq_iff (of a) H).mpr h).trans
+    ((pointedIsotropicEquiv k C).symm_apply_apply H).symm
 
 end CatLib.CondensableAlgebraClass

@@ -6,6 +6,7 @@ Created: 2026-12-30 10:24:50 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.InducedWeights
+public import CatLib.FusionCategory.Grading.ObjectDegrees
 public import CatLib.FusionCategory.Dimension.Condensation
 
 /-! # Degrees of a connected étale algebra
@@ -48,11 +49,33 @@ theorem mem_degreeSupport (g : G) :
   let := RightModules.fusion k A ha
   exact γ.mem_degreeKernel_iff (F) (rightModuleMonad A).adj g
 
+theorem coe_degreeSupport : (ha.degreeSupport γ : Set G) = γ.objectDegrees A :=
+  Set.ext (ha.mem_degreeSupport γ)
+
 theorem degreeSupport_finite : Finite (ha.degreeSupport γ) := by
-  let := ha.1.1
-  let := RightModules.rigid k A ha.1.2
-  let := RightModules.fusion k A ha
-  exact γ.degreeKernel_finite (T)
+  change (ha.degreeSupport γ : Set G).Finite
+  rw [ha.coe_degreeSupport]
+  exact γ.objectDegrees_finite A
+
+theorem degreeSupport_coarsen {H : Type*} [Group H] (p : G →* H) :
+    ha.degreeSupport (γ.coarsen p) = (ha.degreeSupport γ).map p := by
+  apply SetLike.coe_injective
+  change (ha.degreeSupport (γ.coarsen p) : Set H) = p '' (ha.degreeSupport γ : Set G)
+  rw [ha.coe_degreeSupport,ha.coe_degreeSupport,γ.objectDegrees_coarsen]
+
+/-- A graded comparison of the underlying objects suffices to identify
+the support subgroups. It need not identify the algebra structures. -/
+theorem degreeSupport_map {H : Type*} [Group H] (p : G →* H)
+    {l : Type*} [Field l] [IsAlgClosed l]
+    {D : Type*} [Category* D] [FusionCategory l D] [BraidedCategory D] [Fintype (SimpleClass D)]
+    (δ : FusionGrading l D H) (J : C ⥤ D) [J.Additive] [J.Monoidal]
+    (graded : ∀ i, δ.component l D (p (γ.degree i)) (J.obj i.rep))
+    {B : D} [MonObj B] (hb : IsConnectedEtaleAlgebraObject l B) (e : J.obj A ≅ B) :
+    hb.degreeSupport δ = (ha.degreeSupport γ).map p := by
+  apply SetLike.coe_injective
+  change (hb.degreeSupport δ : Set H) = p '' (ha.degreeSupport γ : Set G)
+  rw [hb.coe_degreeSupport,ha.coe_degreeSupport,← δ.objectDegrees_iso e,
+    γ.objectDegrees_map p δ J graded]
 
 theorem degreeSupport_normal (hf : γ.IsFaithful) : (ha.degreeSupport γ).Normal := by
   let := ha.1.1
@@ -62,10 +85,9 @@ theorem degreeSupport_normal (hf : γ.IsFaithful) : (ha.degreeSupport γ).Normal
 
 theorem degreeSupport_mono {B : C} [MonObj B] (hb : IsConnectedEtaleAlgebraObject k B)
     (f : A ⟶ B) [Mono f] : ha.degreeSupport γ ≤ hb.degreeSupport γ := by
-  intro g hg
-  obtain ⟨i,⟨e,ne⟩,rfl⟩ := (ha.mem_degreeSupport γ g).mp hg
-  exact (hb.mem_degreeSupport γ _).mpr ⟨i,⟨e ≫ f,
-    fun z => ne ((cancel_mono f).mp (z.trans zero_comp.symm))⟩,rfl⟩
+  change (ha.degreeSupport γ : Set G) ⊆ (hb.degreeSupport γ : Set G)
+  rw [ha.coe_degreeSupport,hb.coe_degreeSupport]
+  exact γ.objectDegrees_mono f
 
 /-- The order of the degree support measures the contribution of the
 neutral homogeneous subobject to the total dimension. -/

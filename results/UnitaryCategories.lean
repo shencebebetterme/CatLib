@@ -13,11 +13,15 @@ public import CatLib.TensorCategory.Unitary.PseudoUnitary
 public import CatLib.FusionCategory.Dimension.PseudoUnitary
 public import CatLib.FusionCategory.Unitarity.Equivalences
 public import CatLib.FusionCategory.Unitarity.ModuleEquivalences
+public import CatLib.FusionCategory.Unitarity.EquivalenceGroupoid.Diagrams
+public import CatLib.FusionCategory.Unitarity.PositiveNormalization
 public import CatLib.FusionCategory.Unitarity.ModuleCriterion
 public import CatLib.FusionCategory.Unitarity.DualModel
 public import CatLib.FusionCategory.Unitarity.ModuleNorm
 public import CatLib.FusionCategory.Unitarity.Polar.Semisimple
 public import CatLib.FusionCategory.Unitarity.Lifting.LatticeExample
+public import CatLib.TwoCategory.Modules.Unitary.Diagrams
+public import CatLib.TwoCategory.Modules.Unitary.Recognition
 
 /-! # Dagger categories, unitary fusion categories and positive dimensions
 
@@ -126,9 +130,61 @@ pseudo-unitarity condition compares two dimensions of a complex fusion category.
 #check CatLib.Unitary.Modules.dualModel
 #check CatLib.GradedHilbert.UnitaryModel.nonempty_multifusion_iff
 
-/-! ## Unitary replacements and their limits -/
+/-! ## Coherent choices of unitary module structures -/
 
--- Finite rank gives a comparison respecting the tensor or module structure.
+-- Over a unitary fusion category every finite semisimple module admits a
+-- presentation on its original carrier. The forgetful biequivalence keeps
+-- all module natural transformations as 2-cells.
+#check CatLib.TwoCategory.UnitaryModCat.presentation_carrier
+#check CatLib.TwoCategory.UnitaryModCat.cStarBicategory
+#check CatLib.TwoCategory.UnitaryModCat.forget_isBiequivalence
+#check CatLib.TwoCategory.UnitaryModCat.inverse_equivalences
+#check CatLib.TwoCategory.UnitaryModCat.unitary_equivalence_iff
+
+-- In a C*-bicategory, taking the phases of the unit and counit preserves
+-- both adjoints. For a transformation with unitary naturality squares,
+-- equivalence at each vertex yields a unitary inverse comparison.
+#check CatLib.TwoCategory.CStarBicategory.normalize
+#check CatLib.TwoCategory.CStarBicategory.normalize_unit
+#check CatLib.TwoCategory.CStarBicategory.normalize_counit
+#check CatLib.TwoCategory.UnitaryTransformation.polarIso_unitary
+#check CatLib.TwoCategory.UnitaryTransformation.pointwise_iff
+#check CatLib.TwoCategory.UnitaryModCat.pointwise_iff
+
+-- A module diagram lifts with independently prescribed presentations.
+-- The comparison is unique up to a unique compatible invertible modification.
+#check CatLib.TwoCategory.UnitaryModCat.diagram_biequivalence
+#check CatLib.TwoCategory.UnitaryModCat.diagramEvaluation_isEquivalence
+#check CatLib.TwoCategory.UnitaryModCat.exists_equivalence_over
+#check CatLib.TwoCategory.UnitaryModCat.existsUnique_comparison
+
+/-! ## Tensor functors, positive normalization and diagrams -/
+
+-- Every complex linear tensor functor between unitary fusion categories
+-- is monoidally isomorphic to a unitary one. This includes braided functors.
+#check CatLib.Unitary.unitary_model
+#check CatLib.Unitary.replace_tensor
+#check CatLib.Unitary.automatic_braiding
+#check CatLib.Unitary.replace_braided_tensor
+#check CatLib.Unitary.unitary_comparison
+#check CatLib.Unitary.unitary_comparison_transport
+
+-- A unique family of positive object automorphisms makes the conjugated
+-- functor unitary. If the original functor preserves adjoints, the
+-- family is a natural automorphism.
+#check CatLib.Unitary.unique_positive_conjugation
+#check CatLib.Unitary.unique_positive_normalization
+
+-- For diagrams indexed by any bicategory, choose a unitary structure at
+-- each vertex. The lifted tensor functors and monoidal isomorphisms are
+-- unitary. The comparison acts by the identity functor on each vertex.
+#check CatLib.Unitary.EquivalenceGroupoid.biequivalence
+#check CatLib.Unitary.EquivalenceGroupoid.diagram_biequivalence
+#check CatLib.Unitary.EquivalenceGroupoid.unitaryDiagram
+#check CatLib.Unitary.EquivalenceGroupoid.simultaneous_comparison
+
+/-! ## Equivalences and the infinite-rank obstruction -/
+
 #check CatLib.Unitary.replace_equivalence
 #check CatLib.Unitary.unique_over
 #check CatLib.Unitary.replace_braided_equivalence

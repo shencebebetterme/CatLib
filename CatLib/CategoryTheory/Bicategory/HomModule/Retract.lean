@@ -10,6 +10,7 @@ Module functors out of the 1-morphisms into a retract of a fixed object.
 public import CatLib.CategoryTheory.Bicategory.HomModule.Functor
 
 @[expose] public section
+attribute [local instance] CategoryTheory.MonoidalCategory.MonoidalLeftAction.monoidalOppositeLeftAction
 /-!
 # Module functors on the 1-morphisms into a retract
 
@@ -117,17 +118,19 @@ theorem exists_whiskerLeft_eq_app {f f' : b ⟶ c} (app : ∀ g : a ⟶ b, g ≫
 theorem homModulePseudofunctor_mapFunctor_full :
     ((homModulePseudofunctor k h).mapFunctor b c).Full where
   map_surjective {f f'} α := by
-    obtain ⟨θ, hθ⟩ := exists_whiskerLeft_eq_app η ε hηε (fun g => α.1.app (HomCat.of g))
-      (fun {g g'} t => α.1.naturality (X := HomCat.of g) (Y := HomCat.of g') t)
-      (fun g x => α.2 (HomCat.of g) (EndCat.of x))
-    exact ⟨θ, Subtype.ext <| NatTrans.ext <| funext fun g => hθ g.hom⟩
+    obtain ⟨θ, hθ⟩ := exists_whiskerLeft_eq_app η ε hηε (fun g => α.hom.hom.app (HomCat.of g))
+      (fun {g g'} t => α.hom.hom.naturality (X := HomCat.of g) (Y := HomCat.of g') t)
+      (fun g x => RightModuleFunctor.isRightLinear α (HomCat.of g) (EndCat.of x))
+    exact ⟨θ, CatLib.ModuleFunctor.subcategory_hom_ext fun g => hθ g.hom⟩
 
 /-- Composition with 1-morphisms is faithful on 2-morphisms. -/
 theorem homModulePseudofunctor_mapFunctor_faithful :
     ((homModulePseudofunctor k h).mapFunctor b c).Faithful where
   map_injective he :=
     (CatLib.TwoCategory.Condensation.mk l r ⟨η, ε, hηε⟩).whiskerLeft_injective
-      (congrArg (fun t => (Subtype.val t).app (HomCat.of l)) he)
+      (by
+        have eq := congrArg RightModuleFunctor.natTrans he
+        exact congr_app eq (HomCat.of l))
 
 /-- A module functor out of `HomCat a b` is a retract of a composition with a 1-morphism. -/
 theorem exists_retract_homModuleMap (G : RightModuleFunctor k (EndCat a) (HomCat a b) (HomCat a c)) :
@@ -178,15 +181,15 @@ theorem exists_retract_homModuleMap (G : RightModuleFunctor k (EndCat a) (HomCat
         HomCat.of l ⊴ᵣ (t g x).inv :=
     HomCat.inclusion_action_aux η g.hom x.hom
   let out : homModuleMap k h X ⟶ G :=
-    ⟨{ app := fun g => (asc g).hom ≫ μᵣ G.functor (HomCat.of l) _ ≫ G.functor.map (ψ g)
-       naturality := fun g g' θ => by
-        change (HomCat.postcomp X).map θ ≫ (asc g').hom ≫ μᵣ G.functor (HomCat.of l) _ ≫
-            G.functor.map (ψ g') =
-          ((asc g).hom ≫ μᵣ G.functor (HomCat.of l) _ ≫ G.functor.map (ψ g)) ≫
-            G.functor.map θ
-        rw [reassoc_of% hasc θ, μᵣ_naturality_right_assoc, ← Functor.map_comp, hψ θ]
-        simp },
-      fun g x => by
+    RightModuleFunctor.homMk
+      { app := fun g => (asc g).hom ≫ μᵣ G.functor (HomCat.of l) _ ≫ G.functor.map (ψ g)
+        naturality := fun g g' θ => by
+          change (HomCat.postcomp X).map θ ≫ (asc g').hom ≫ μᵣ G.functor (HomCat.of l) _ ≫
+              G.functor.map (ψ g') =
+            ((asc g).hom ≫ μᵣ G.functor (HomCat.of l) _ ≫ G.functor.map (ψ g)) ≫
+              G.functor.map θ
+          rw [reassoc_of% hasc θ, μᵣ_naturality_right_assoc, ← Functor.map_comp, hψ θ]
+          simp } fun g x => by
         change ((asc g).hom ≫ μᵣ G.functor (HomCat.of l) _ ≫ G.functor.map (ψ g)) ⊵ᵣ x ≫
             μᵣ G.functor g x =
           μᵣ (HomCat.postcomp X) g x ≫ (asc (g ⊙ᵣ x)).hom ≫
@@ -194,18 +197,18 @@ theorem exists_retract_homModuleMap (G : RightModuleFunctor k (EndCat a) (HomCat
         simp only [comp_actionHomLeft, Category.assoc]
         rw [μᵣ_naturality_left, hψc g x, Functor.map_comp, Functor.map_comp,
           ← μᵣ_naturality_right_assoc, μᵣ_associativity_assoc]
-        rw [← reassoc_of% hascc g x, Iso.inv_hom_id_assoc]⟩
+        rw [← reassoc_of% hascc g x, Iso.inv_hom_id_assoc]
   let inn : G ⟶ homModuleMap k h X :=
-    ⟨{ app := fun g => G.functor.map (φ g) ≫ δᵣ G.functor (HomCat.of l) _ ≫ (asc g).inv
-       naturality := fun g g' θ => by
-        change G.functor.map θ ≫ G.functor.map (φ g') ≫ δᵣ G.functor (HomCat.of l) _ ≫
-            (asc g').inv =
-          (G.functor.map (φ g) ≫ δᵣ G.functor (HomCat.of l) _ ≫ (asc g).inv) ≫
-            (HomCat.postcomp X).map θ
-        rw [← Functor.map_comp_assoc, hφ θ, Functor.map_comp_assoc,
-          δᵣ_naturality_right_assoc, hasc' θ]
-        simp },
-      fun g x => by
+    RightModuleFunctor.homMk
+      { app := fun g => G.functor.map (φ g) ≫ δᵣ G.functor (HomCat.of l) _ ≫ (asc g).inv
+        naturality := fun g g' θ => by
+          change G.functor.map θ ≫ G.functor.map (φ g') ≫ δᵣ G.functor (HomCat.of l) _ ≫
+              (asc g').inv =
+            (G.functor.map (φ g) ≫ δᵣ G.functor (HomCat.of l) _ ≫ (asc g).inv) ≫
+              (HomCat.postcomp X).map θ
+          rw [← Functor.map_comp_assoc, hφ θ, Functor.map_comp_assoc,
+            δᵣ_naturality_right_assoc, hasc' θ]
+          simp } fun g x => by
         change (G.functor.map (φ g) ≫ δᵣ G.functor (HomCat.of l) _ ≫ (asc g).inv) ⊵ᵣ x ≫
             μᵣ (HomCat.postcomp X) g x =
           μᵣ G.functor g x ≫ G.functor.map (φ (g ⊙ᵣ x)) ≫
@@ -216,8 +219,8 @@ theorem exists_retract_homModuleMap (G : RightModuleFunctor k (EndCat a) (HomCat
         congr 1
         rw [← cancel_epi (μᵣ G.functor (HomCat.of l) (HomCat.coord r g) ⊵ᵣ x),
           ← comp_actionHomLeft_assoc, μᵣ_comp_δᵣ, id_actionHomLeft, Category.id_comp,
-          μᵣ_associativity_inv_assoc, μᵣ_comp_δᵣ_assoc]⟩
-  have hio : inn ≫ out = 𝟙 G := Subtype.ext <| NatTrans.ext <| funext fun g => by
+          μᵣ_associativity_inv_assoc, μᵣ_comp_δᵣ_assoc]
+  have hio : inn ≫ out = 𝟙 G := CatLib.ModuleFunctor.subcategory_hom_ext fun g => by
     change (G.functor.map (φ g) ≫ δᵣ G.functor (HomCat.of l) _ ≫ (asc g).inv) ≫
       (asc g).hom ≫ μᵣ G.functor (HomCat.of l) _ ≫ G.functor.map (ψ g) = 𝟙 _
     simp only [Category.assoc, Iso.inv_hom_id_assoc, δᵣ_comp_μᵣ_assoc, ← Functor.map_comp,

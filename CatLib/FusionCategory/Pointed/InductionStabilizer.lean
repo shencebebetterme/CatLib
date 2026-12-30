@@ -77,9 +77,7 @@ theorem induction_character (b : BothInductions a P) (χ : G →* kˣ) :
 
 open FusionCenter BraidedAutEquivClass
 attribute [local instance] centerRigid pointedDouble
-local instance parameterLinear (Q : SubgroupDatum (assoc a)) :
-    LinearModuleCategory (Vec a) (RightModules Q.alg.X) k :=
-  RightModules.linearModuleCategory k Q.alg.X
+attribute [local instance] SubgroupDatum.linearModule
 local notation "K" => (reverseBraided (A := T) ⋙ centerAction T Mod k) ⋙ Center.forget (D)
 local notation "Z" => Center (Vec a)
 local instance inductionShiftAdditive (m : Mod) : (actionRight (T) m).Additive := Functor.additive_of_preserves_binary_products _

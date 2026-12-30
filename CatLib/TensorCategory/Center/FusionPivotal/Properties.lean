@@ -276,7 +276,7 @@ theorem finrank_unit_hom_eq_finrank_hom_unit [Preadditive C] [Linear k C]
     [MonoidalPreadditive C] [MonoidalLinear k C] (V V' : C) [ExactPairing V V'] :
     Module.finrank k (𝟙_ C ⟶ V') = Module.finrank k (V ⟶ 𝟙_ C) := by
   rw [← (Linear.homCongr k (Iso.refl (𝟙_ C)) (λ_ V')).finrank_eq,
-    ← (tensorRightHomLinearEquiv (k := k) (𝟙_ C) V V' (𝟙_ C)).finrank_eq]
+    ← (CatLib.tensorRightHomLinearEquiv k (𝟙_ C) V V' (𝟙_ C)).finrank_eq]
   exact (Linear.homCongr k (λ_ V) (Iso.refl _)).finrank_eq
 
 variable [RigidCategory C] [PivotalStructure C] {ι : Type*} [Fintype ι] (X : ι → C)

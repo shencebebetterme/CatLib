@@ -6,11 +6,12 @@ Created: 2026-12-30 10:26:07 +08:00
 module
 
 public import CatLib.FusionCategory.Center.CanonicalStabilizer
+public import CatLib.FusionCategory.Center.Subcategory
 public import CatLib.FusionCategory.CondensableAction
 
 /-! # The canonical Lagrangian algebra in the poset of connected étale algebras
 
-For fusion categories in characteristic zero the canonical algebra is
+For a fusion category with semisimple center the canonical algebra is
 Lagrangian. Its orbit and stabilizer in the poset of connected étale
 algebra classes are computed by the general results on finite tensor
 categories.
@@ -22,21 +23,23 @@ namespace CatLib.FusionCenter
 open CategoryTheory MonoidalCategory CondensableAlgebraClass BraidedAutEquivClass
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1100000
-attribute [local instance] centerRigid FusionCategory.center
+attribute [local instance] centerRigid fusionOfCenter
 
-variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
-  (C : Type*) [Category* C] [FusionCategory k C]
+variable (k : Type*) [Field k] [IsAlgClosed k]
+  (C : Type*) [Category* C] [FusionCategory k C] [IsFusionCategory k (Center C)]
 
 -- The center already carries its own preadditive and linear instances.
 -- Use those instances when specializing the action on the poset.
-local instance : MulAction (BraidedAutEquivClass k (Center C))
+@[instance_reducible] def centerCondensableAction : MulAction (BraidedAutEquivClass k (Center C))
     (CondensableAlgebraClass k (Center C)) :=
   instMulActionCondensableAlgebraClass (k := k) (C := Center C)
+
+attribute [local instance] centerCondensableAction
 
 /-- The canonical Lagrangian algebra as a point of the poset of
 connected étale algebras in the center. -/
 def canonicalCondensable : CondensableAlgebraClass k (Center C) :=
-  CondensableAlgebraClass.of (canonicalAlgebra_lagrangian k C).1
+  CondensableAlgebraClass.of (canonicalAlgebra_lagrangian_of_isFusion k C).1
 
 @[simp] theorem canonicalCondensable_toAlgebra :
     toAlgebra (canonicalCondensable k C) = CentralEnd.canonicalAlgebraClass k C :=
@@ -51,7 +54,7 @@ theorem canonicalCondensable_stabilizer :
   rw [canonicalCondensable_toAlgebra]
   exact CentralEnd.canonical_stabilizer k C
 
-variable {k C} {B : Type*} [Category* B] [FusionCategory k B]
+variable {k C} {B : Type*} [Category* B] [FusionCategory k B] [IsFusionCategory k (Center B)]
   (E : LinearBraidedEquivalence k (Center B) (Center C))
 
 /-- An equivalence of centers descends to the base precisely when it

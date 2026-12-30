@@ -6,6 +6,7 @@ module
 
 public import CatLib.TensorCategory.Bimodule.InductionLoop
 public import CatLib.HopfAlgebra.FrobeniusSchur.AxisTurn
+import CatLib.CategoryTheory.Monoidal.Duality.RigidLinear
 
 @[expose] public section
 /-!
@@ -89,10 +90,7 @@ theorem inductionMultiplicity_dual_right (hfin : ∀ X Y : C, Module.Finite k (X
   let _ := twistedPairing θ A
   let _ := twistedPairing θ W
   let e : (U ⟶ A ⊗ W) ≃ₗ[k] (U ⊗ (Wᘁ : C) ⟶ A) :=
-    { (tensorRightHomEquiv U (Wᘁ : C) W A).symm with
-      map_add' := fun f g => by
-        simp [tensorRightHomEquiv, MonoidalPreadditive.add_whiskerRight]
-      map_smul' := fun r f => by simp [tensorRightHomEquiv] }
+    (tensorRightHomLinearEquiv k U (Wᘁ : C) W A).symm
   have he : ∀ g, e g = g ▷ (Wᘁ : C) ≫
       ((α_ A W (Wᘁ : C)).hom ≫ A ◁ ε_ (Wᘁ : C) W ≫ (ρ_ A).hom) := fun g => rfl
   have hcurl : Pivotal.rightPartialTrace A Aᘁ (β_ A A).hom = θ.hom.app A :=
@@ -119,10 +117,7 @@ theorem inductionMultiplicity_dual_left (hθ : IsRibbon θ)
           (μ[A] ≫ copairingComul S.copairing))) := by
   let _ := twistedPairing θ A
   let e : (V ⟶ W ⊗ A) ≃ₗ[k] ((Wᘁ : C) ⊗ V ⟶ A) :=
-    { (tensorLeftHomEquiv V W (Wᘁ : C) A).symm with
-      map_add' := fun f g => by
-        simp [tensorLeftHomEquiv, MonoidalPreadditive.whiskerLeft_add]
-      map_smul' := fun r f => by simp [tensorLeftHomEquiv] }
+    (tensorLeftHomLinearEquiv k V W (Wᘁ : C) A).symm
   have he : ∀ g, e g = (Wᘁ : C) ◁ g ≫
       ((α_ (Wᘁ : C) W A).inv ≫ ε_ W (Wᘁ : C) ▷ A ≫ (λ_ A).hom) := fun g => rfl
   have hcurl : Pivotal.leftPartialTrace A Aᘁ (β_ A A).hom = θ.hom.app A :=

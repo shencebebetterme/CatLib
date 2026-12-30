@@ -35,4 +35,13 @@ structure IsRibbonFunctor {C : Type u₁} [Category.{v₁} C] [MonoidalCategory 
   /-- The twist goes to the twist. -/
   map_twist : TensorCategory.PreservesTwist F r.θ s.θ
 
+variable {C D : Type*} [Category* C] [Category* D]
+  [MonoidalCategory C] [MonoidalCategory D] [BraidedCategory C] [BraidedCategory D]
+  [RightRigidCategory C] [RightRigidCategory D] [RibbonStructure C] [RibbonStructure D]
+
+/-- The braided structure of a ribbon functor. -/
+@[instance_reducible]
+def IsRibbonFunctor.braided {F : C ⥤ D} [F.Monoidal] (hF : IsRibbonFunctor F) : F.Braided where
+  braided := hF.map_braiding
+
 end CatLib.FusionCategory

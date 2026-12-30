@@ -91,7 +91,7 @@ theorem transpose [Fintype (SimpleClass (RightModules A))] [Simple (regular A)]
       m X = ∑ j, m (V j) := by
     let a := (F).mapIso e ≪≫ (F).mapBiproduct V
     dsimp only [m]
-    rw [((Linear.homCongr ℂ a (Iso.refl _)).trans (homFromBiproductLinearEquiv ℂ _ _)).finrank_eq,
+    rw [((Linear.homCongr ℂ a (Iso.refl _)).trans (biproductHomLinearEquiv ℂ _ _)).finrank_eq,
       Module.finrank_pi_fintype, Nat.cast_sum]
     rfl
   conv_lhs =>

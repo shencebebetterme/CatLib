@@ -34,9 +34,6 @@ def inflateFullyFaithful : (inflate k N).FullyFaithful where
     exact f.comm g⟩
 
 variable [IsAlgClosed k] [CharZero k] [Finite G]
-local instance {A : Type u} [Group A] [Finite A] : NeZero (Nat.card A : k) :=
-  ⟨Nat.cast_ne_zero.mpr Nat.card_pos.ne'⟩
-
 def inflated : ClosedSimpleClasses k (FDRep k G) :=
   FusionImage.classes k (inflate k N) (inflateFullyFaithful k N)
 

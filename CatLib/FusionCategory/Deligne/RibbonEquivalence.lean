@@ -49,42 +49,6 @@ theorem productRibbon_hom :
     (productRibbon k r s).θ.hom = (ofFusion k A B).productEnd r.θ.hom s.θ.hom :=
   ((ofFusion k A B).eq_productEnd_iff _ _ _).mpr (productRibbon_exterior k r s)
 
-omit [IsAlgClosed k] in
-theorem productRibbon_left (X : A) :
-    (leftFactor k A B).map (r.θ.hom.app X) =
-      (productRibbon k r s).θ.hom.app ((leftFactor k A B).obj X) := by
-  have q := productRibbon_pair k r s X (𝟙_ B)
-  rw [twist_tensorUnit s.toBraidingTwist] at q
-  exact q.symm
-
-omit [IsAlgClosed k] in
-theorem productRibbon_right (Y : B) :
-    (rightFactor k A B).map (s.θ.hom.app Y) =
-      (productRibbon k r s).θ.hom.app ((rightFactor k A B).obj Y) := by
-  have q := productRibbon_pair k r s (𝟙_ A) Y
-  rw [twist_tensorUnit r.toBraidingTwist] at q
-  exact q.symm
-
-variable {k r s} {C D : Type (u+1)} [Category.{u} C] [Category.{u} D]
-    [FusionCategory k C] [FusionCategory k D] [BraidedCategory C] [BraidedCategory D]
-    {t : RibbonStructure C} {w : RibbonStructure D}
-
-/-- Ribbon equivalences in both slots induce one on their Deligne products. -/
-theorem ribbonCongr (h : RibbonStructure.EquivalentOver k r t)
-    (g : RibbonStructure.EquivalentOver k s w) :
-    RibbonStructure.EquivalentOver k (productRibbon k r s) (productRibbon k t w) := by
-  obtain ⟨e,he⟩ := h
-  obtain ⟨f,hf⟩ := g
-  obtain ⟨E,⟨i⟩⟩ := braidedCongr_exterior (k := k) e.equiv f.equiv
-  refine ⟨E, fun X => ?_⟩
-  rw [productRibbon_hom]
-  refine (ofFusion k A B).map_productEnd r.θ.hom s.θ.hom E.equiv.functor
-    ⟨inferInstanceAs (PreservesFiniteColimits E.equiv.functor), E.linear⟩ _ i (fun U V => ?_) X
-  change (ofFusion k C D).tensor.obj.map (e.equiv.functor.map (r.θ.hom.app U) ×ₘ
-    f.equiv.functor.map (s.θ.hom.app V)) = _
-  rw [he,hf]
-  exact (productRibbon_exterior k t w _ _).symm
-
 end DeligneTensorProduct
 
 namespace ClosedSimpleClasses.ExactFactorization

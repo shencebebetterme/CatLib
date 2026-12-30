@@ -8,7 +8,7 @@ module
 public import CatLib.CategoryTheory.Dagger.Deligne.MatrixFrame
 public import CatLib.CategoryTheory.Dagger.Deligne.PairFrame
 public import CatLib.CategoryTheory.Dagger.Deligne.Completion
-public import CatLib.FusionCategory.DeligneProduct
+public import CatLib.FusionCategory.Deligne.Matrix
 public import CatLib.FusionCategory.IsotypicBasis
 
 /-! # The unitary Deligne product of unitary fusion categories -/
@@ -53,7 +53,8 @@ def DaggerFrame.ofFusion (C : Type*) [Category* C] [FusionCategory ℂ C] [CStar
 
 namespace DeligneTensorProduct
 
-variable (C D : Type 1) [Category.{0} C] [Category.{0} D]
+universe v
+variable (C D : Type*) [Category.{v} C] [Category.{v} D]
   [UnitaryFusionCategory C] [UnitaryFusionCategory D]
 
 attribute [local instance] fusionProductCategory

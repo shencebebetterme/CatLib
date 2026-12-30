@@ -157,7 +157,8 @@ instance centerFunctor_full : (centerFunctor (h := h) (n := n)).Full where
 
 /-- As categories, right D^ω(G)-modules and central objects of Vec_G^ω are equivalent. -/
 def centerEquivalence : RightModules h n ≌ Center (TwistedGradedVec ω h) :=
-  (centerFunctor (h := h) (n := n)).equivalenceWithPreimages (recoveredModule n) (recoveryIso n)
+  equivalenceOfLifts (centerFunctor (h := h) (n := n)) (.ofFullyFaithful _)
+    (recoveredModule n) (recoveryIso n)
 
 end Fullness
 

@@ -5,6 +5,7 @@ Created: 2026-12-12 20:18:54 +08:00
 -/
 module
 
+public import CatLib.TwoCategory.BiequivalenceCancellation
 public import CatLib.TwoCategory.Fusion
 public import CatLib.TwoCategory.TwoVect.Sums
 
@@ -22,31 +23,6 @@ namespace CatLib.TwoCategory
 open CategoryTheory Bicategory Functor
 open scoped CategoryTheory.Prod
 set_option backward.isDefEq.respectTransparency false
-
-section Composition
-variable {B D : Type*} [Bicategory B] [Bicategory D] (F : B ⥤ᵖ D) {X Y Z : B}
-
-/-- Mapping a left whisker and left whiskering the image are naturally isomorphic. -/
-def mapPrecomp (a : X ⟶ Y) (Z : B) :
-    precomp Z a ⋙ F.mapFunctor X Z ≅ F.mapFunctor Y Z ⋙ precomp (F.obj Z) (F.map a) :=
-  NatIso.ofComponents (fun f => F.mapComp a f) <| by
-    intro f g η
-    change F.map₂ (a ◁ η) ≫ (F.mapComp a g).hom =
-      (F.mapComp a f).hom ≫ F.map a ◁ F.map₂ η
-    rw [F.map₂_whisker_left]
-    simp
-
-/-- Mapping a right whisker and right whiskering the image are naturally isomorphic. -/
-def mapPostcomp (X : B) (b : Y ⟶ Z) :
-    postcomp X b ⋙ F.mapFunctor X Z ≅ F.mapFunctor X Y ⋙ postcomp (F.obj X) (F.map b) :=
-  NatIso.ofComponents (fun f => F.mapComp f b) <| by
-    intro f g η
-    change F.map₂ (η ▷ b) ≫ (F.mapComp g b).hom =
-      (F.mapComp f b).hom ≫ F.map₂ η ▷ F.map b
-    rw [F.map₂_whisker_right]
-    simp
-
-end Composition
 
 namespace Gray
 open Bicategory.Prod
@@ -79,20 +55,24 @@ def translationIso :
     isoWhiskerLeft ((sectR A B).mapFunctor X Y)
       (mapPostcomp G.tensor (A,X) (show (A,Y) ⟶ (A',Y) from (f,𝟙 Y)))
 
+/-- Whether translation is a biequivalence depends only on the equivalence class of the object. -/
+theorem leftTensor_isBiequivalence_iff (e : Bicategory.Equivalence A A') :
+    IsBiequivalence (leftTensor G A) ↔ IsBiequivalence (leftTensor G A') :=
+  IsBiequivalence.iff_of_comparisons
+    (fun x => G.map e.hom (𝟙 x))
+    (fun x => (mapEquivalence (rightTensor G x) e).isEquivalence)
+    (fun x y => (translationIso G e.hom x y).symm)
+
+/-- Translation by an object equivalent to the unit is a biequivalence. -/
+theorem leftTensor_biequivalence_of_unit (e : Bicategory.Equivalence A G.unit) :
+    IsBiequivalence (leftTensor G A) := by
+  rw [leftTensor_isBiequivalence_iff G e, show leftTensor G G.unit = Pseudofunctor.id B from G.left]
+  exact identity_isBiequivalence B
+
 /-- Translation by an object equivalent to the unit induces local equivalences. -/
 theorem leftTensor_of_equivalent_unit (e : Bicategory.Equivalence A G.unit) :
-    ((leftTensor G A).mapFunctor X Y).IsEquivalence := by
-  let a := mapEquivalence (rightTensor G X) e
-  let b := mapEquivalence (rightTensor G Y) e
-  let : (precomp (G.tensor.obj (G.unit,Y)) (G.map e.hom (𝟙 X))).IsEquivalence :=
-    (precompInvEquivalence (reverse a) _).isEquivalence_functor
-  let : (postcomp (G.tensor.obj (A,X)) (G.map e.hom (𝟙 Y))).IsEquivalence :=
-    (postcompEquivalence b _).isEquivalence_functor
-  let : ((leftTensor G G.unit).mapFunctor X Y).IsEquivalence := by
-    rw [show leftTensor G G.unit = Pseudofunctor.id B from G.left]
-    exact inferInstanceAs (𝟭 (X ⟶ Y)).IsEquivalence
-  let := Functor.isEquivalence_of_iso (translationIso G e.hom X Y)
-  exact Functor.isEquivalence_of_comp_right _ (postcomp (G.tensor.obj (A,X)) (G.map e.hom (𝟙 Y)))
+    ((leftTensor G A).mapFunctor X Y).IsEquivalence :=
+  (leftTensor_biequivalence_of_unit G e).onHom X Y
 
 section Invertibility
 
@@ -124,46 +104,35 @@ theorem leftTensor_comp (A A' : B) :
   rw [n] at h
   exact h
 
-/-- If successive pairs act by equivalences, then the first functor
-is an equivalence. The middle functor is essentially surjective by
-the first pair, and fully faithful by the next two. -/
+/-- Translation by a tensor product is a biequivalence exactly when the
+composite of the two translations is a biequivalence. -/
+theorem leftTensor_comp_iff (A A' : B) :
+    IsBiequivalence (leftTensor G (G.tensor.obj (A',A))) ↔
+      IsBiequivalence ((leftTensor G A).comp (leftTensor G A')) := by
+  rw [IsBiequivalence.criterion, IsBiequivalence.criterion]
+  refine and_congr (forall₂_congr fun X Y => leftTensor_comp G X Y A A')
+    (forall_congr' fun Y => exists_congr fun X => ?_)
+  change (∃ e : G.tensor.obj (G.tensor.obj (A',A),X) ⟶ Y, Bicategory.IsEquivalence e) ↔
+    (∃ e : G.tensor.obj (A',G.tensor.obj (A,X)) ⟶ Y, Bicategory.IsEquivalence e)
+  rw [G.assoc_obj]
+
+/-- Of three adjacent pairs of equivalences only the first two are needed. -/
 theorem equivalence_of_three_pairs {C D E L R : Type*}
     [Category* C] [Category* D] [Category* E] [Category* L] [Category* R]
     (F : C ⥤ D) (H : D ⥤ E) (K : E ⥤ L) (J : L ⥤ R)
     [(F ⋙ H).IsEquivalence] [(H ⋙ K).IsEquivalence] [(K ⋙ J).IsEquivalence] :
-    F.IsEquivalence := by
-  let := Functor.Faithful.of_comp K J
-  let : H.IsEquivalence := {
-    faithful := Functor.Faithful.of_comp H K
-    full := Functor.Full.of_comp_faithful H K
-    essSurj := ⟨fun Z => ⟨F.obj ((F ⋙ H).objPreimage Z), ⟨(F ⋙ H).objObjPreimageIso Z⟩⟩⟩ }
-  exact Functor.isEquivalence_of_comp_right F H
+    F.IsEquivalence :=
+  Functor.isEquivalence_first F H K
 
 /-- If `A' ⊗ A ≃ I` and `A ⊗ A' ≃ I`, left translation by `A`
 is a biequivalence. No adjunction or finiteness hypotheses are needed. -/
 theorem leftTensor_isBiequivalence
     (e : Bicategory.Equivalence (G.tensor.obj (A',A)) G.unit)
     (d : Bicategory.Equivalence (G.tensor.obj (A,A')) G.unit) :
-    IsBiequivalence (leftTensor G A) where
-  onHom X Y := by
-    let F := leftTensor G A
-    let H := leftTensor G A'
-    have h (Z W : B) := (leftTensor_comp G Z W A A').mp (leftTensor_of_equivalent_unit G Z W e)
-    have t (Z W : B) := (leftTensor_comp G Z W A' A).mp (leftTensor_of_equivalent_unit G Z W d)
-    let := h X Y
-    let := t (F.obj X) (F.obj Y)
-    let := h (H.obj (F.obj X)) (H.obj (F.obj Y))
-    exact equivalence_of_three_pairs (F.mapFunctor X Y) (H.mapFunctor (F.obj X) (F.obj Y))
-      (F.mapFunctor _ _) (H.mapFunctor _ _)
-  onObjects Z := by
-    refine ⟨(leftTensor G A').obj Z, ?_⟩
-    change Nonempty (Bicategory.Equivalence (G.tensor.obj (A,G.tensor.obj (A',Z))) Z)
-    rw [← G.assoc_obj]
-    have t := mapEquivalence (rightTensor G Z) d
-    change Bicategory.Equivalence (G.tensor.obj (G.tensor.obj (A,A'),Z))
-      (G.tensor.obj (G.unit,Z)) at t
-    rw [G.left_obj] at t
-    exact ⟨t⟩
+    IsBiequivalence (leftTensor G A) := by
+  have h := (leftTensor_comp_iff G A A').mp (leftTensor_biequivalence_of_unit G e)
+  have k := (leftTensor_comp_iff G A' A).mp (leftTensor_biequivalence_of_unit G d)
+  exact h.first k
 
 end Invertibility
 end Gray

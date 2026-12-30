@@ -29,7 +29,9 @@ set_option maxRecDepth 4800
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 250000
 
-private theorem unitary_model_small {C D : Type 1} [Category.{0} C] [Category.{0} D]
+universe v
+
+private theorem unitary_model_common_hom {C D : Type*} [Category.{v} C] [Category.{v} D]
     [UFC C] [UFC D] (F : C ⥤ D) [F.Monoidal] [F.Additive] [F.Linear ℂ] :
     IsUnitarizable F := by
   let M := FiniteSemisimpleBimoduleCategory.ofFunctor ℂ F
@@ -54,7 +56,7 @@ variable {C D : Type*} [Category* C] [Category* D] [UFC C] [UFC D]
 is monoidally isomorphic to a unitary tensor functor. -/
 theorem unitary_model (F : C ⥤ D) [F.Monoidal] [F.Additive] [F.Linear ℂ] :
     IsUnitarizable F :=
-  tensor_reduction (fun G => unitary_model_small G) F
+  tensor_reduction (fun G => unitary_model_common_hom G) F
 
 /-- Retain the linear structure and the monoidal comparison on the chosen replacement. -/
 theorem replace_tensor (F : C ⥤ D) [F.Monoidal] [F.Additive] [F.Linear ℂ] :

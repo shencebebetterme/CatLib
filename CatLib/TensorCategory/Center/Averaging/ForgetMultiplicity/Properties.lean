@@ -54,10 +54,10 @@ omit [Fintype ι] in
 theorem finrank_hom_dual (x x' W W' : C) [ExactPairing x x'] [ExactPairing W W'] :
     Module.finrank k (x' ⟶ W') = Module.finrank k (W ⟶ x) := by
   have e1 : Module.finrank k (x' ⊗ W ⟶ 𝟙_ C) = Module.finrank k (x' ⟶ W') :=
-    (CategoryTheory.Semisimple.tensorRightHomLinearEquiv (k := k) x' W W' (𝟙_ C)).finrank_eq.trans
+    (CatLib.tensorRightHomLinearEquiv k x' W W' (𝟙_ C)).finrank_eq.trans
       (Linear.homCongr k (Iso.refl x') (λ_ W')).finrank_eq
   have e2 : Module.finrank k (x' ⊗ W ⟶ 𝟙_ C) = Module.finrank k (W ⟶ x) :=
-    (CategoryTheory.Semisimple.tensorLeftHomLinearEquiv (k := k) W x x' (𝟙_ C)).finrank_eq.trans
+    (CatLib.tensorLeftHomLinearEquiv k W x x' (𝟙_ C)).finrank_eq.trans
       (Linear.homCongr k (Iso.refl W) (ρ_ x)).finrank_eq
   rw [← e1, e2]
 

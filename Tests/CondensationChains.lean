@@ -94,9 +94,9 @@ example (l : List ℝ) (h : Nonempty (terminalSeries (of ha) l)) :
 end Relative
 
 section Dominant
-variable [CharZero k] {D : Type*} [Category.{v} D]
+variable [CharZero k] {D : Type*} [Category.{w} D]
     [FusionCategory k D] [BraidedCategory D]
-    {F : C ⥤ D} [F.Braided] [F.Additive] [F.Linear k]
+    {F : C ⥤ D} [F.Braided] [F.Linear k]
     {R : D ⥤ C} [R.LaxMonoidal] (a : F ⊣ R) [a.IsMonoidal] (dom : IsDominant F)
 include dom a
 

@@ -63,7 +63,11 @@ the braiding. The grading construction works without one.
 #check CatLib.ClosedSimpleClasses.centralizer_sup
 #check CatLib.ClosedSimpleClasses.centralizer_triple
 
-/-! ## Homogeneous components -/
+/-! ## Homogeneous components
+
+See [Computing with graded components](../docs/GradedComponents.md) for
+tensor products, duals and change of grading.
+-/
 
 -- A grading assigns degrees with `deg Z = deg X * deg Y` whenever the
 -- simple `Z` occurs in `X ⊗ Y`. Every universal degree occurs.

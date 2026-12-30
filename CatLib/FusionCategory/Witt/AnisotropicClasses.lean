@@ -6,7 +6,7 @@ Created: 2026-12-30 02:10:22 +08:00
 module
 
 public import CatLib.FusionCategory.Witt.MinimalDimension
-public import CatLib.FusionCategory.Finiteness.BraidedClasses
+public import CatLib.TensorCategory.Ribbon.LinearEquivalence
 public import CatLib.Classification.Invariant
 
 /-! # Braided classification of anisotropic families by their Witt classes -/

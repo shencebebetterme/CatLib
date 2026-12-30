@@ -5,8 +5,7 @@ Created: 2026-12-30 01:04:16 +08:00
 -/
 module
 
-public import CatLib.TensorCategory.Ribbon.Deligne
-public import CatLib.TensorCategory.Deligne.BraidedPairs
+public import CatLib.TensorCategory.Deligne.Ribbon
 public import CatLib.FusionCategory.Deligne.Goursat
 public import CatLib.Modular.PositiveTwist
 
@@ -33,16 +32,6 @@ variable (k : Type u) [Field k] [IsAlgClosed k] (A B : Type (u+1))
 variable [FusionCategory k A] [FusionCategory k B] [BraidedCategory A] [BraidedCategory B]
 
 variable {A B} (r : RibbonStructure A) (s : RibbonStructure B)
-
-/-- The ordinary product ribbon with no positivity or modularity assumption. -/
-def productRibbon : RibbonStructure (FusionProduct k A B) :=
-  (isDeligneProduct_purePairs k A B).ribbon (isProdBraided_purePairs k A B) r s
-
-omit [IsAlgClosed k] in
-theorem productRibbon_pair (X : A) (Y : B) :
-    (productRibbon k r s).θ.hom.app ((purePairs k A B).obj (X,Y)) =
-      (purePairs k A B).map (Prod.mkHom (r.θ.hom.app X) (s.θ.hom.app Y)) :=
-  (isDeligneProduct_purePairs k A B).ribbon_twist (isProdBraided_purePairs k A B) r s X Y
 
 theorem productRibbon_twist (i : SimpleClass A) (j : SimpleClass B) :
     twistScalar k (productRibbon k r s) ((ofFusion k A B).exteriorSimpleEquiv (i,j)) =

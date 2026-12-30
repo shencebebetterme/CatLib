@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.TensorCategory.Braided.Equivalence
 public import CatLib.TensorCategory.Center.Semisimple.Induction.Modular
 public import CatLib.TensorCategory.Center.Semisimple.SquaredDimension
 public import CatLib.TensorCategory.Center.Semisimple.UnitaryHalfBraiding
@@ -25,14 +26,14 @@ namespace CatLib.FusionCategory
 universe v u
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [Linear ℂ C] [MonoidalCategory C]
-  [MonoidalPreadditive C] [MonoidalLinear ℂ C] [RigidCategory C] [IsFusionCategory ℂ C]
+  [MonoidalPreadditive C] [RigidCategory C] [IsFusionCategory ℂ C]
 
 namespace Center
 open CategoryTheory.Center
 
 variable {U : MonoidalUnitaryStructure C}
 
-omit [MonoidalPreadditive C] [MonoidalLinear ℂ C] [RigidCategory C]
+omit [MonoidalPreadditive C] [RigidCategory C]
   [IsFusionCategory ℂ C] in
 theorem isUnitaryBraided_tensorUnit : IsUnitaryBraided U (𝟙_ (Center C)) := fun W => by
   let := U.toDaggerCategory
@@ -40,7 +41,7 @@ theorem isUnitaryBraided_tensorUnit : IsUnitaryBraided U (𝟙_ (Center C)) := f
   show U.dagger ((λ_ W).hom ≫ (ρ_ W).inv) = (ρ_ W).hom ≫ (λ_ W).inv
   rw [U.dagger_comp, UnitaryMonoidalCategory.dagger_leftUnitor, ← UnitaryMonoidalCategory.dagger_rightUnitor, U.dagger_dagger]
 
-omit [MonoidalPreadditive C] [MonoidalLinear ℂ C] [RigidCategory C]
+omit [MonoidalPreadditive C] [RigidCategory C]
   [IsFusionCategory ℂ C] in
 theorem IsUnitaryBraided.tensor {X Y : Center C} (hX : IsUnitaryBraided U X)
     (hY : IsUnitaryBraided U Y) : IsUnitaryBraided U (X ⊗ Y) := fun W => by
@@ -67,7 +68,7 @@ def adjointHom {X Y : Center C} (hX : IsUnitaryBraided U X) (hY : IsUnitaryBraid
     rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv] at h
     exact h
 
-omit [MonoidalPreadditive C] [MonoidalLinear ℂ C] [RigidCategory C]
+omit [MonoidalPreadditive C] [RigidCategory C]
   [IsFusionCategory ℂ C] in
 @[simp]
 theorem adjointHom_f {X Y : Center C} (hX : IsUnitaryBraided U X)

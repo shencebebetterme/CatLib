@@ -44,15 +44,15 @@ theorem _root_.CatLib.AdmitsMultitensor.nonempty_iso_of_exactPairing [AdmitsMult
   have hη : η_ X Y ≠ 0 := Semisimple.coevaluation_ne_zero X Y (id_nonzero X)
   obtain ⟨g, hg⟩ := HasSimpleBiproduct.exists_ne_zero_symm (CatLib.HasSimpleBiproducts.decompose (𝟙_ C))
     (CatLib.HasSimpleBiproducts.decompose (X ⊗ Y)) hη
-  have hφ : Semisimple.tensorLeftHomLinearEquiv (k := k) Y Z X (𝟙_ C) g ≫ (ρ_ Z).hom ≠ 0 := by
+  have hφ : CatLib.tensorLeftHomLinearEquiv k Y Z X (𝟙_ C) g ≫ (ρ_ Z).hom ≠ 0 := by
     intro h0
     apply hg
-    apply (Semisimple.tensorLeftHomLinearEquiv (k := k) Y Z X (𝟙_ C)).injective
+    apply (CatLib.tensorLeftHomLinearEquiv k Y Z X (𝟙_ C)).injective
     rw [map_zero, ← cancel_mono (ρ_ Z).hom, h0, zero_comp]
   have := AdmitsMultitensor.simple_of_exactPairing k X Y
   have := AdmitsMultitensor.simple_of_exactPairing_right k Z X
   have := isIso_of_hom_simple hφ
-  exact ⟨asIso (Semisimple.tensorLeftHomLinearEquiv (k := k) Y Z X (𝟙_ C) g ≫ (ρ_ Z).hom)⟩
+  exact ⟨asIso (CatLib.tensorLeftHomLinearEquiv k Y Z X (𝟙_ C) g ≫ (ρ_ Z).hom)⟩
 
 /-- In a multifusion category, a right dual `Y` and a left dual `Z` of a simple object `X`
 are isomorphic. -/

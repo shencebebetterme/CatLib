@@ -82,14 +82,7 @@ def universal [∀ Z : P, Projective Z] : DeligneTensorProduct.{v,z} k C D P whe
         obtain ⟨b, hb⟩ := exists_natTrans_of_additive h.decomposition F.obj G.obj t.app nat
         exact ⟨ObjectProperty.homMk b, ObjectProperty.hom_ext _ (NatTrans.ext (funext hb))⟩
     refine { faithful := ⟨fun h => (bij _ _).1 h⟩, full := ⟨(bij _ _).2⟩, essSurj := ⟨fun H => ?_⟩ }
-    let (Y : D) : (Prod.sectL C Y ⋙ H.obj).Additive :=
-      rightExactFunctor_le_additiveFunctor _ _ _ (H.property.1 Y).1
-    let (Y : D) : (Prod.sectL C Y ⋙ H.obj).Linear k := (H.property.1 Y).2
-    let (X : C) : (Prod.sectR X D ⋙ H.obj).Additive :=
-      rightExactFunctor_le_additiveFunctor _ _ _ (H.property.2 X).1
-    let (X : C) : (Prod.sectR X D ⋙ H.obj).Linear k := (H.property.2 X).2
-    obtain ⟨F, _, _, ⟨e⟩⟩ := h.generates.exists_linear_extension
-      ((LinearTensorProduct.IsBilinear.of_separate (k := k) H.obj).isLinearOver h)
+    obtain ⟨F, _, _, ⟨e⟩⟩ := h.generates.exists_linear_extension (H.isBilinear.isLinearOver h)
     exact ⟨⟨F, (exact_of_all_projective F).2, inferInstanceAs (F.Linear k)⟩,
       ⟨ObjectProperty.isoMk _ e⟩⟩
 

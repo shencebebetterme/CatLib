@@ -27,10 +27,10 @@ set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1500000
 
-universe u v
+universe u
 variable {k G : Type u} [Field k] [IsAlgClosed k] [Group G] [Fintype G]
     [NeZero (Fintype.card G : k)]
-    {C : Type*} [Category.{v} C] [FusionCategory k C] [BraidedCategory C]
+    {C : Type*} [Category* C] [FusionCategory k C] [BraidedCategory C]
     {B : Type*} [Category* B] [FusionCategory k B] [BraidedCategory B]
     [CategoricalGroupAction G B] [TensorGroupAction k G B] [IsBraidedGroupAction G B]
     (E : LinearBraidedEquivalence k C (EquivariantObject G B))
@@ -57,8 +57,8 @@ theorem LinearBraidedEquivalence.coset_augmentation {A : C} [MonObj A]
   refine ⟨H,χ,⟨i⟩,fp.trans (fpDim_cosetAlgebra k H B),?_⟩
   rw [fp,fusionGlobalFPDim_equivalence k E.equiv,coset_dimension]
 
-variable [CharZero k] {D : Type*} [Category.{v} D] [FusionCategory k D] [BraidedCategory D]
-    {F : C ⥤ D} [F.Braided] [F.Additive] [F.Linear k] {R : D ⥤ C} [R.LaxMonoidal]
+variable [CharZero k] {D : Type*} [Category* D] [FusionCategory k D] [BraidedCategory D]
+    {F : C ⥤ D} [F.Braided] [F.Linear k] {R : D ⥤ C} [R.LaxMonoidal]
 
 /-- A sufficient criterion using a given presentation of the source.
 The triviality hypothesis involves only the carrier of R(𝟙). -/
@@ -69,6 +69,7 @@ theorem IsDominant.restriction_of_isSum (dom : IsDominant F) (a : F ⊣ R) [a.Is
       i.hom.IsMonoidal ∧
       Nonempty (E.equiv.functor.mapMon.obj (R.mapMon.obj (Mon.trivial D)) ≅ cosetAlgebra k H B) ∧
       fusionFPDim k (R.obj (𝟙_ D)) = H.index := by
+  let := (adjunction_additive a).1
   obtain ⟨H,χ,m,d,g⟩ := E.coset_augmentation (induced_condensable (k := k) a) t
   have q : IsDominant (E.equiv.functor ⋙ restrict H B) :=
     (dominant_restrict H B).of_comp_iso (Iso.inverseCompIso (G := E.equiv)

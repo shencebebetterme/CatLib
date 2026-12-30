@@ -6,9 +6,11 @@ Created: 2026-12-30 09:47:13 +08:00
 module
 
 public import CatLib.CategoryTheory.AdditiveAdjunction
+public import CatLib.FusionCategory.BraidedHomResize
 public import CatLib.FusionCategory.Witt.InternalEndSeparability
 public import CatLib.TensorCategory.Condensation.AdjointAlgebra
 public import CatLib.TensorCategory.Module.ModuleSemisimplicity
+public import CatLib.TensorCategory.Module.SeparableReflection
 public import CatLib.FusionCategory.EtaleSubcategory
 
 /-! # Étale algebras under a right adjoint
@@ -30,8 +32,30 @@ set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096
 
 universe v
+section InternalEnd
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
     {C D : Type*} [Category.{v} C] [Category.{v} D]
+    [FusionCategory k C] [FusionCategory k D] [BraidedCategory D]
+    {A : D} [MonObj A] {R : D ⥤ C} [R.LaxMonoidal]
+
+variable {F : C ⥤ D} [F.Monoidal] (a : F ⊣ R) [a.IsMonoidal]
+
+include a in
+private theorem rightAdjoint_separable_sameHom (h : IsEtaleAlgebraObject A) :
+    IsSeparableAlgebraObject (R.mapMon.obj (Mon.mk A)).X := by
+  let := h.1
+  let T := rightModuleMonad A
+  let := leftAction (F ⋙ T.free)
+  let j := a.comp T.adj
+  have s : IsSeparableAlgebraObject (inducedUnitAlgebra j).X :=
+    ModuleInternalHom.separable_endAlgebra k (unitInternalHom j)
+      (RightModules.semisimple_of_fusion k h.2)
+  exact s.of_monIso (inducedUnitFreeIso a A)
+
+end InternalEnd
+
+variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+    {C D : Type*} [Category.{v} C] [Category* D]
     [FusionCategory k C] [FusionCategory k D] [BraidedCategory D]
     {A : D} [MonObj A] {R : D ⥤ C} [R.LaxMonoidal]
 
@@ -43,17 +67,16 @@ include a in
 to a separable algebra, including disconnected ones. -/
 theorem IsEtaleAlgebraObject.rightAdjoint_separable (h : IsEtaleAlgebraObject A) :
     IsSeparableAlgebraObject (R.mapMon.obj (Mon.mk A)).X := by
-  let := h.1
-  let T := rightModuleMonad A
-  let := leftAction (F ⋙ T.free)
-  let j := a.comp T.adj
-  have s : IsSeparableAlgebraObject (inducedUnitAlgebra j).X :=
-    ModuleInternalHom.separable_endAlgebra k (unitInternalHom j)
-      (RightModules.semisimple_of_fusion k h.2)
-  let e := inducedUnitFreeIso a A
-  let i : (inducedUnitAlgebra j).X ≅ (R.mapMon.obj (Mon.mk A)).X := (Mon.forget C).mapIso e
-  have : IsMonHom i.hom := e.hom.isMonHom_hom
-  exact s.of_iso i
+  let := TensorCategory.small_field k C
+  obtain ⟨B,cat,fus,⟨E⟩⟩ := BraidedFusionCategory.exists_model_with_homs.{v} k D
+  let := E.equiv.inverseMonoidal
+  let := E.equiv.functor.monObjObj A
+  have s := rightAdjoint_separable_sameHom (k := k) (a.comp E.equiv.toAdjunction)
+    (h.map E.equiv.functor)
+  let e : (E.equiv.inverse ⋙ R).mapMon.obj (E.equiv.functor.mapMon.obj (Mon.mk A)) ≅
+      R.mapMon.obj (Mon.mk A) :=
+    Functor.mapMonCompIso.app _ ≪≫ R.mapMon.mapIso (E.equiv.mapMon.unitIso.app _).symm
+  exact s.of_monIso e
 
 end Monoidal
 

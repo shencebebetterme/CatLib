@@ -58,7 +58,6 @@ theorem graph_admissible [Finite G] [CharZero k] (sur : Function.Surjective p)
       μ ⟨left G x,(left_graph p q x).mpr hx⟩ ⟨right G y,(right_graph p q y).mpr hy⟩ =
       μ ⟨right G y,(right_graph p q y).mpr hy⟩ ⟨left G x,(left_graph p q x).mpr hx⟩) → y = 1) :
     Bitransitive.Admissible (graph p q) μ (left G).range (right G).range := by
-  let : Finite Gᵐᵒᵖ := Finite.of_injective MulOpposite.unop MulOpposite.unop_injective
   have c : ∀ {x y}, x ∈ (right G).range → y ∈ (left G).range → x*y=y*x := by
     rintro _ _ ⟨x,rfl⟩ ⟨y,rfl⟩
     exact (commute y x).symm

@@ -78,7 +78,7 @@ theorem gauging_modular_iff :
   let := B.gauging
   let := B.neutralBraided
   intro r s
-  rw [r.isModular_iff_isMugerNondegenerate_over k, s.isModular_iff_isMugerNondegenerate_over k]
+  rw [r.isModular_iff_trivialMuger k, s.isModular_iff_trivialMuger k]
   exact B.gauging_nondegenerate_iff
 
 end CrossedBraiding

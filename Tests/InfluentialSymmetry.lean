@@ -68,7 +68,7 @@ example :
   let := B.gauging
   let := B.neutralBraided
   intro r hr
-  have nd := (r.isModular_iff_isMugerNondegenerate_over k).mp hr
+  have nd := (r.isModular_iff_trivialMuger k).mp hr
   exact γ.equivariant_weaklyIntegral_iff (B.gauging_nondegenerate_iff.mp nd).1
 
 end Gauging

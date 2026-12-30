@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Center.UnitLiftExact
 public import CatLib.TensorCategory.Semisimple.GradingCharacter
-public import CatLib.GroupTheory.CharacterCount
+public import CatLib.GroupTheory.CharacterOrder
 
 /-! # Universal grading characters and invertible central lifts
 
@@ -49,6 +49,26 @@ private theorem finite_universal : Finite U := by
   exact Finite.of_surjective _
     (semisimpleUniversalGrading_faithful k (IsMultifusionCategory.semisimple k))
 
+/-- The kernel has order invertible in the field, whether or not
+the center is semisimple. -/
+theorem card_forgetUnits_ker_ne_zero :
+    (Nat.card (forgetUnits C).ker : k) ≠ 0 := by
+  let := finite_universal k C
+  rw [Nat.card_congr (characterKernel k C).toEquiv]
+  exact card_characters_ne_zero k _
+
+theorem card_forgetUnits_ker_eq_ordCompl (p : ℕ) [CharP k p] :
+    Nat.card (forgetUnits C).ker = ordCompl[p] (Nat.card (Abelianization U)) := by
+  let := finite_universal k C
+  rw [Nat.card_congr (characterKernel k C).toEquiv, card_characters_eq_ordCompl k _ p]
+
+/-- In positive characteristic, a nontrivial abelianization can be
+invisible to all central unit lifts precisely when it is a p-group. -/
+theorem forgetUnits_injective_iff_isPGroup (p : ℕ) [Fact p.Prime] [CharP k p] :
+    Function.Injective (forgetUnits C) ↔ IsPGroup p (Abelianization U) := by
+  let := finite_universal k C
+  rw [forgetUnits_injective_iff_characters k, subsingleton_characters_iff_abelianization_isPGroup]
+
 variable [CharZero k]
 
 theorem forgetUnits_injective_iff_perfect :
@@ -58,8 +78,7 @@ theorem forgetUnits_injective_iff_perfect :
 
 theorem card_forgetUnits_ker :
     Nat.card (forgetUnits C).ker = Nat.card (Abelianization U) := by
-  let := finite_universal k C
-  rw [Nat.card_congr (characterKernel k C).toEquiv,card_characters_eq_abelianization]
+  rw [card_forgetUnits_ker_eq_ordCompl k C 0, Nat.ordCompl_of_not_prime _ _ (by decide)]
 
 theorem card_central_units :
     Nat.card (Skeleton (Center C))ˣ =

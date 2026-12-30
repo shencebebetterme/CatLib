@@ -9,6 +9,7 @@ public import CatLib.TensorCategory.Deligne
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.Monoidal.Linear
 public import Mathlib.LinearAlgebra.Trace
+import CatLib.CategoryTheory.Monoidal.Duality.RigidLinear
 
 @[expose] public section
 /-! # Traces of post-composition on spaces of morphisms -/
@@ -117,20 +118,7 @@ theorem trace_rightComp_whiskerRight_of_exactPairing (Y Y' : C) [ExactPairing Y 
     {W : C} (b : W ⟶ W) :
     LinearMap.trace k (s ⟶ W ⊗ Y') (rightComp k s (b ▷ Y')) =
       LinearMap.trace k (s ⊗ Y ⟶ W) (rightComp k (s ⊗ Y) b) := by
-  let Ψ : (s ⊗ Y ⟶ W) ≃ₗ[k] (s ⟶ W ⊗ Y') :=
-    { tensorRightHomEquiv s Y Y' W with
-      map_add' := fun f g => by
-        change (ρ_ s).inv ≫ s ◁ η_ Y Y' ≫ (α_ s Y Y').inv ≫ (f + g) ▷ Y' =
-          (ρ_ s).inv ≫ s ◁ η_ Y Y' ≫ (α_ s Y Y').inv ≫ f ▷ Y' +
-            (ρ_ s).inv ≫ s ◁ η_ Y Y' ≫ (α_ s Y Y').inv ≫ g ▷ Y'
-        rw [MonoidalPreadditive.add_whiskerRight, Preadditive.comp_add, Preadditive.comp_add,
-          Preadditive.comp_add]
-      map_smul' := fun r f => by
-        change (ρ_ s).inv ≫ s ◁ η_ Y Y' ≫ (α_ s Y Y').inv ≫ (r • f) ▷ Y' =
-          r • ((ρ_ s).inv ≫ s ◁ η_ Y Y' ≫ (α_ s Y Y').inv ≫ f ▷ Y')
-        rw [MonoidalLinear.smul_whiskerRight, Linear.comp_smul, Linear.comp_smul,
-          Linear.comp_smul] }
-  exact (trace_rightComp_eq_of_linearEquiv b (b ▷ Y') Ψ fun x =>
+  exact (trace_rightComp_eq_of_linearEquiv b (b ▷ Y') (CatLib.tensorRightHomLinearEquiv k s Y Y' W) fun x =>
     tensorRightHomEquiv_naturality x b).symm
 
 /-- For an object `L` with `L ⊗ L ≅ 𝟙`, the trace of post-composition with `b ▷ L` on

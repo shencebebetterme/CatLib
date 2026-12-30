@@ -56,7 +56,9 @@ scoped instance right_normal : (right G).range.Normal := by
 
 variable [Finite G] [IsAlgClosed k]
 
-local instance : Finite Gᵐᵒᵖ := Finite.of_injective MulOpposite.unop MulOpposite.unop_injective
+/-- The opposite group remains finite in the standard two-factor construction. -/
+scoped instance finite_mulOpposite {A : Type*} [Finite A] : Finite Aᵐᵒᵖ :=
+  Finite.of_equiv A MulOpposite.opEquiv
 
 variable (k G) in
 def standard : Axes k (left G) (right G) := axes k _ _ commute
@@ -85,8 +87,7 @@ theorem invertible_iff [CharZero k] :
   let := A.rightAction (ModP)
   let := A.bimodule (ModP)
   let : FiniteAbelianCategory k (ModP) := RightModules.finiteAbelian k P.alg
-  let : LinearModuleCategory (Untwisted k (G × Gᵐᵒᵖ)) (ModP) k :=
-    RightModules.linearModuleCategory k P.alg.X
+  let := P.linearModule
   let := A.leftLinear (ModP)
   let := A.rightLinear (ModP)
   refine (BimoduleCategory.dualTranslations_iff.{u+1,u} k (b := A.bimodule (ModP))).symm.trans ?_

@@ -72,25 +72,15 @@ theorem weaklyTerminal_iff_connectedEtale (d : IsDominant Q) :
         (∀ X, Centralizes X A) → tensorKernel Q A := by
   refine ⟨fun h _ _ et tr => h.etale_kernel et.1 tr,?_⟩
   intro h
-  let := TensorCategory.small_field k C
-  obtain ⟨P,cat,fus,⟨N⟩⟩ := BraidedFusionCategory.exists_model_with_homs.{v} k D
-  let F := Q ⋙ N.equiv.functor
-  have df : IsDominant F := d.comp_equivalence_iso (G := N.equiv.functor) (Iso.refl _)
-  refine IsWeaklyTerminalBraidedQuotient.of_comparison (F := F) ?_ N
-    (MonoidallyIsomorphic.refl F)
-  apply df.weaklyTerminal_iff_identity.mpr
+  apply d.weaklyTerminal_iff_identity.mpr
   apply IsWeaklyTerminalBraidedQuotient.of_trivial_transparent
   intro A m et tr
   let := SimpleClass.fintype k C
-  obtain ⟨R,⟨a⟩⟩ := SemisimpleAdjoint.exists_rightAdjoint k F
+  obtain ⟨R,⟨a⟩⟩ := SemisimpleAdjoint.exists_rightAdjoint k Q
   let := a.rightAdjointLaxMonoidal
-  have u : IsSumOfTensorUnits (Q.obj (R.obj A)) :=
-    h (R.mapMon.obj (Mon.mk A)).X (et.rightAdjoint a)
-      (fun X => centralizes_rightAdjoint a X A (tr _))
-  let := FusionCategory.projective k A
-  let := injective_of_projective A
-  have := df.epi_counit a A
-  exact et.trivial_of_isSumOfTensorUnits ((u.map N.equiv.functor).quotient k (a.counit.app A))
+  have u := h (R.mapMon.obj (Mon.mk A)).X (et.rightAdjoint a)
+    (fun X => centralizes_rightAdjoint a X A (tr _))
+  exact et.trivial_of_isSumOfTensorUnits (d.isSumOfTensorUnits_of_counit k a (𝟭 D) A u)
 
 /-- The same criterion with arbitrary transparent étale algebras. -/
 theorem weaklyTerminal_iff_etale (d : IsDominant Q) :
@@ -102,11 +92,13 @@ theorem weaklyTerminal_iff_etale (d : IsDominant Q) :
 
 /-- A dominant braided functor is weakly terminal exactly when the Müger
 center of its target is completely anisotropic. -/
-theorem weaklyTerminal_iff_mugerCenter [Fintype (SimpleClass D)] (d : IsDominant Q) :
+theorem weaklyTerminal_iff_mugerCenter (d : IsDominant Q) :
     IsWeaklyTerminalBraidedQuotient k Q ↔
       letI := BraidedFusionCategory.ofExisting k D
+      letI := SimpleClass.fintype k D
       IsCompletelyAnisotropic k (⊤ : ClosedSimpleClasses k D).centralizer.Category := by
   let := BraidedFusionCategory.ofExisting k D
+  let := SimpleClass.fintype k D
   let Z := (⊤ : ClosedSimpleClasses k D).centralizer
   have mem (A : D) : Z.property A ↔ ∀ X, Centralizes X A := by
     unfold Z

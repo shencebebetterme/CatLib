@@ -9,33 +9,55 @@ public import Mathlib.CategoryTheory.Equivalence
 
 /-! # Equivalences with prescribed object preimages
 
-Keeping the chosen representative G(Y) and comparison F(G(Y)) ≅ Y
-definitionally visible makes it possible to compute with a transported tensor product.
+Given a fully faithful functor and chosen object lifts, the inverse sends
+each object to its lift by definition. The counit is the prescribed
+comparison. These formulas also apply when isomorphic objects carry
+different labels.
+
+The fully faithful construction and its computation rules were introduced
+by Ce Shen in `CatLib.CategoryTheory.Linear.ChosenInverse`.
 -/
 
 @[expose] public section
-noncomputable section
-namespace CategoryTheory.Functor
-universe v w u t
-variable {C : Type u} {D : Type t} [Category.{v} C] [Category.{w} D]
-  (F : C ⥤ D) [F.Full] [F.Faithful] (G : D → C) (ε : ∀ Y, F.obj (G Y) ≅ Y)
+namespace CatLib
+open CategoryTheory
+variable {H K : Type*} [Category* H] [Category* K]
+  (J : H ⥤ K) (ff : J.FullyFaithful) (X : K → H) (iso : ∀ Y, J.obj (X Y) ≅ Y)
 
-/-- Extend a choice of preimages to morphisms by lifting ε_X ≫ f ≫ ε_Y⁻¹. -/
-def inverseWithPreimages : D ⥤ C where
-  obj := G
-  map {X Y} f := F.preimage ((ε X).hom ≫ f ≫ (ε Y).inv)
-  map_id X := by apply F.map_injective; simp
-  map_comp f g := by apply F.map_injective; simp
+/-- Lift `f : Y ⟶ Z` to the unique morphism whose image is
+`e_Y ≫ f ≫ e_Z⁻¹`. In particular the lifted object is definitionally `X Y`. -/
+def chosenInverse : K ⥤ H where
+  obj := X
+  map {Y Z} f := ff.preimage ((iso Y).hom ≫ f ≫ (iso Z).inv)
+  map_id Y := ff.map_injective (by simp)
+  map_comp f g := ff.map_injective (by simp)
 
-/-- A fully faithful functor with chosen preimages is an equivalence with counit ε. -/
-def equivalenceWithPreimages : C ≌ D where
-  functor := F
-  inverse := F.inverseWithPreimages G ε
-  unitIso := NatIso.ofComponents (fun X => (F.preimageIso (ε (F.obj X))).symm)
-    (fun f => F.map_injective (by simp [inverseWithPreimages]))
-  counitIso := NatIso.ofComponents ε (by simp [inverseWithPreimages])
-  functor_unitIso_comp X := by
-    change F.map (F.preimage (ε (F.obj X)).inv) ≫ (ε (F.obj X)).hom = _
-    simp
+/-- The given fully faithful functor and the prescribed object lifts form
+an equivalence with counit `e_Y : J(X_Y) ≅ Y`. -/
+def equivalenceOfLifts : H ≌ K where
+  functor := J
+  inverse := chosenInverse J ff X iso
+  unitIso := NatIso.ofComponents (fun V => (ff.preimageIso (iso (J.obj V))).symm)
+    (fun f => ff.map_injective (by simp [chosenInverse]))
+  counitIso := NatIso.ofComponents iso (by simp [chosenInverse])
+  functor_unitIso_comp V := by
+    change J.map (ff.preimage (iso (J.obj V)).inv) ≫ (iso (J.obj V)).hom = _
+    rw [ff.map_preimage, Iso.inv_hom_id]
 
-end CategoryTheory.Functor
+@[simp] theorem equivalenceOfLifts_functor : (equivalenceOfLifts J ff X iso).functor = J := rfl
+
+@[simp] theorem equivalenceOfLifts_inverse_obj (Y : K) :
+    (equivalenceOfLifts J ff X iso).inverse.obj Y = X Y := rfl
+
+theorem equivalenceOfLifts_inverse_map {Y Z : K} (f : Y ⟶ Z) :
+    (equivalenceOfLifts J ff X iso).inverse.map f =
+      ff.preimage ((iso Y).hom ≫ f ≫ (iso Z).inv) := rfl
+
+@[simp] theorem equivalenceOfLifts_map_inverse_map {Y Z : K} (f : Y ⟶ Z) :
+    J.map ((equivalenceOfLifts J ff X iso).inverse.map f) =
+      (iso Y).hom ≫ f ≫ (iso Z).inv := ff.map_preimage _
+
+@[simp] theorem equivalenceOfLifts_counitIso_app (Y : K) :
+    (equivalenceOfLifts J ff X iso).counitIso.app Y = iso Y := rfl
+
+end CatLib

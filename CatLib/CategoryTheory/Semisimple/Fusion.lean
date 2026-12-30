@@ -4,8 +4,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 public import CatLib.CategoryTheory.Semisimple.SimpleFamilies
-public import Mathlib.CategoryTheory.Monoidal.Linear
-public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
+public import CatLib.CategoryTheory.Monoidal.Duality.RigidLinear
 
 @[expose] public section
 /-! # Multiplicities in tensor products of a linear monoidal category with duals -/
@@ -19,41 +18,25 @@ namespace CategoryTheory.Semisimple
 variable {k : Type*} [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
 variable [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
 
-/-- The bijection `(X ⊗ Y ⟶ Z) ≃ (X ⟶ Z ⊗ Y')` of an exact pairing `(Y, Y')`, as a linear
-equivalence. -/
-noncomputable def tensorRightHomLinearEquiv (X Y Y' Z : C) [ExactPairing Y Y'] :
-    (X ⊗ Y ⟶ Z) ≃ₗ[k] (X ⟶ Z ⊗ Y') :=
-  { tensorRightHomEquiv X Y Y' Z with
-    map_add' := fun f g => by simp [tensorRightHomEquiv]
-    map_smul' := fun r f => by simp [tensorRightHomEquiv] }
-
-/-- The bijection `(Y' ⊗ X ⟶ Z) ≃ (X ⟶ Y ⊗ Z)` of an exact pairing `(Y, Y')`, as a linear
-equivalence. -/
-noncomputable def tensorLeftHomLinearEquiv (X Y Y' Z : C) [ExactPairing Y Y'] :
-    (Y' ⊗ X ⟶ Z) ≃ₗ[k] (X ⟶ Y ⊗ Z) :=
-  { tensorLeftHomEquiv X Y Y' Z with
-    map_add' := fun f g => by simp [tensorLeftHomEquiv]
-    map_smul' := fun r f => by simp [tensorLeftHomEquiv] }
-
 /-- For an exact pairing `(Y, Y')`, morphisms `𝟙 ⟶ Y ⊗ Y'` correspond to endomorphisms of
 `Y`. -/
 theorem finrank_unit_hom_tensor (Y Y' : C) [ExactPairing Y Y'] :
     finrank k (𝟙_ C ⟶ Y ⊗ Y') = finrank k (Y ⟶ Y) := by
-  rw [← (tensorRightHomLinearEquiv (k := k) (𝟙_ C) Y Y' Y).finrank_eq]
+  rw [← (CatLib.tensorRightHomLinearEquiv k (𝟙_ C) Y Y' Y).finrank_eq]
   exact (Linear.homCongr k (λ_ Y) (Iso.refl Y)).finrank_eq
 
 /-- For an exact pairing `(Y, Y')`, morphisms `Y' ⊗ Y ⟶ 𝟙` correspond to endomorphisms of
 `Y`. -/
 theorem finrank_tensor_hom_unit (Y Y' : C) [ExactPairing Y Y'] :
     finrank k (Y' ⊗ Y ⟶ 𝟙_ C) = finrank k (Y ⟶ Y) := by
-  rw [(tensorLeftHomLinearEquiv (k := k) Y Y Y' (𝟙_ C)).finrank_eq]
+  rw [(CatLib.tensorLeftHomLinearEquiv k Y Y Y' (𝟙_ C)).finrank_eq]
   exact (Linear.homCongr k (Iso.refl Y) (ρ_ Y)).finrank_eq
 
 /-- The two objects of an exact pairing have endomorphism spaces of the same dimension. -/
 theorem finrank_end_eq_of_exactPairing (Y Y' : C) [ExactPairing Y Y'] :
     finrank k (Y' ⟶ Y') = finrank k (Y ⟶ Y) := by
   rw [← finrank_tensor_hom_unit (k := k) Y Y',
-    (tensorRightHomLinearEquiv (k := k) Y' Y Y' (𝟙_ C)).finrank_eq]
+    (CatLib.tensorRightHomLinearEquiv k Y' Y Y' (𝟙_ C)).finrank_eq]
   exact (Linear.homCongr k (Iso.refl Y') (λ_ Y')).finrank_eq.symm
 
 omit [Linear k C] [MonoidalLinear k C] in
@@ -97,7 +80,7 @@ object `X` and `Z ⊗ Y'` a finite biproduct of simple objects, the multiplicity
 theorem finrank_hom_tensor_eq_finrank_hom_tensor_dual (X Y Y' Z : C) [Simple X]
     [ExactPairing Y' Y] (e : Z ⊗ Y' ≅ ⨁ S) :
     finrank k (Z ⟶ X ⊗ Y) = finrank k (X ⟶ Z ⊗ Y') := by
-  rw [← (tensorRightHomLinearEquiv (k := k) Z Y' Y X).finrank_eq,
+  rw [← (CatLib.tensorRightHomLinearEquiv k Z Y' Y X).finrank_eq,
     finrank_hom_comm_of_iso_biproduct e X]
 
 end

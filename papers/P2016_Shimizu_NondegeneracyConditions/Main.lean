@@ -54,7 +54,7 @@ open CatLib CatLib.FusionCenter
 -- Theorem 4.2, (2) ↔ (4) in the fusion case. The canonical functor
 -- `C ⊠ Cʳᵉᵛ ⥤ Z(C)` is an equivalence exactly for trivial Müger center.
 #check isFactorizable_iff_muger
-#check RibbonStructure.isModular_iff_isMugerNondegenerate_over
+#check RibbonStructure.isModular_iff_trivialMuger
 
 -- Theorem 4.2 in the finite tensor case, arbitrary characteristic.
 #check section_tensor

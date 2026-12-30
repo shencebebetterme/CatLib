@@ -7,7 +7,7 @@ module
 
 public import CatLib.TensorCategory.Module.FiniteBimoduleCategory
 public import CatLib.FusionCategory.Morita.RightTranslations
-public import Mathlib.CategoryTheory.Monoidal.Action.Opposites
+public import CatLib.TensorCategory.Module.BimoduleReverse
 
 /-! # Left translations as right module endofunctors
 
@@ -43,48 +43,17 @@ theorem interchange_assoc_hom (X : C) (m : M) (Y Z : D) :
 
 theorem interchange_assoc_inv (X : C) (m : M) (Y Z : D) :
     δₗ (R (Y ⊗ Z)) X m ≫ X ⊴ₗ (αᵣ m Y Z).hom =
-      (αᵣ (X ⊙ₗ m) Y Z).hom ≫ δₗ (R Y) X m ⊵ᵣ Z ≫ δₗ (R Z) X (m ⊙ᵣ Y) := by
-  apply (cancel_epi (μₗ (R (Y ⊗ Z)) X m)).mp
-  rw [μₗ_comp_δₗ_assoc, ← Category.assoc, b.interchange_assoc_hom]
-  simp only [Category.assoc, ← MonoidalRightAction.comp_actionHomLeft_assoc,
-    μₗ_comp_δₗ, MonoidalRightAction.id_actionHomLeft, Category.id_comp]
-  exact (Category.comp_id _).symm
+      (αᵣ (X ⊙ₗ m) Y Z).hom ≫ δₗ (R Y) X m ⊵ᵣ Z ≫ δₗ (R Z) X (m ⊙ᵣ Y) :=
+  pentagon_right X m Y Z
 
 /-- A left translation preserves the right action via the inverse
 interchange isomorphism. -/
 @[instance_reducible] def flipTranslation (X : C) :
-    (MonoidalLeftAction.actionLeft M X).LeftLinear Dᴹᵒᵖ where
-  μₗ Y m := δₗ (R Y.unmop) X m
-  δₗ Y m := μₗ (R Y.unmop) X m
-  μₗ_comp_δₗ Y m := δₗ_comp_μₗ (R Y.unmop) X m
-  δₗ_comp_μₗ Y m := μₗ_comp_δₗ (R Y.unmop) X m
-  μₗ_naturality_left {Y Z} g m := by
-    change (X ⊙ₗ m) ⊴ᵣ g.unmop ≫ δₗ (R Z.unmop) X m =
-      δₗ (R Y.unmop) X m ≫ X ⊴ₗ (m ⊴ᵣ g.unmop)
-    apply (cancel_epi (μₗ (R Y.unmop) X m)).mp
-    have e : μₗ (R Y.unmop) X m ≫ (X ⊙ₗ m) ⊴ᵣ g.unmop =
-        X ⊴ₗ (m ⊴ᵣ g.unmop) ≫ μₗ (R Z.unmop) X m := b.naturality g.unmop X m
-    erw [← Category.assoc, e, Category.assoc, μₗ_comp_δₗ, Category.comp_id, μₗ_comp_δₗ_assoc]
-  δₗ_naturality_left g m := (b.naturality g.unmop X m).symm
-  μₗ_naturality_right Y {_ _} f := δₗ_naturality_right (R Y.unmop) X f
-  δₗ_naturality_right Y {_ _} f := μₗ_naturality_right (R Y.unmop) X f
-  μₗ_associativity Y Z m := b.interchange_assoc_inv X m Z.unmop Y.unmop
-  δₗ_associativity Y Z m := b.interchange_assoc_hom X m Z.unmop Y.unmop
-  μₗ_unitality m := by
-    change (ρᵣ[D] (X ⊙ₗ m)).hom = δₗ (R (𝟙_ D)) X m ≫ X ⊴ₗ (ρᵣ[D] m).hom
-    rw [← b.unit, δₗ_comp_μₗ_assoc]
-  δₗ_unitality_inv m := by
-    change (ρᵣ[D] (X ⊙ₗ m)).inv = X ⊴ₗ (ρᵣ[D] m).inv ≫ μₗ (R (𝟙_ D)) X m
-    apply (cancel_mono (ρᵣ[D] (X ⊙ₗ m)).hom).mp
-    rw [Category.assoc, b.unit, Iso.inv_hom_id, ← MonoidalLeftAction.actionHomRight_comp,
-      Iso.inv_hom_id, MonoidalLeftAction.actionHomRight_id]
+    (MonoidalLeftAction.actionLeft M X).LeftLinear Dᴹᵒᵖ :=
+  b.reverse.translation (mop X)
 
-/-- Turn a `(C,D)`-bimodule into a `(Dᴹᵒᵖ,Cᴹᵒᵖ)`-bimodule. -/
-@[instance_reducible] def flip : BimoduleCategory Dᴹᵒᵖ Cᴹᵒᵖ M where
-  translation X := b.flipTranslation X.unmop
-  naturality f Y m := (δₗ_naturality_left (R Y.unmop) f.unmop m).symm
-  tensor Y m X Z := δₗ_associativity_inv (R Y.unmop) Z.unmop X.unmop m
-  unit Y m := δₗ_unitality_hom (R Y.unmop) m
+/-- View both actions with the tensor order reversed. -/
+abbrev flip : BimoduleCategory Dᴹᵒᵖ Cᴹᵒᵖ M := b.reverse
 
 end BimoduleCategory
 

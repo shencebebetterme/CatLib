@@ -6,7 +6,7 @@ Created: 2026-12-30 01:27:16 +08:00
 module
 
 public import CatLib.FusionCategory.ImageEquivalence
-public import CatLib.FusionCategory.Finiteness.BraidedClasses
+public import CatLib.TensorCategory.Ribbon.LinearEquivalence
 public import CatLib.TensorCategory.Ribbon.Pullback
 
 /-! # Structural recognition of a labeled fusion factor -/

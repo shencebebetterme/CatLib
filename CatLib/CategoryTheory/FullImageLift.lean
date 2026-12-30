@@ -61,7 +61,7 @@ noncomputable def liftEquivalence (ff : F.FullyFaithful) (cover : P ≤ F.essIma
   letI := (P.lift_isEquivalence_iff F m ff).mpr cover
   (P.lift F m).asEquivalence
 
-theorem lift_linear (k : Type*) [CommSemiring k] [Preadditive C] [Preadditive D]
+theorem lift_linear (k : Type*) [Semiring k] [Preadditive C] [Preadditive D]
     [Linear k C] [Linear k D] [F.Linear k] : (P.lift F m).Linear k :=
   ⟨fun f c => P.hom_ext (F.map_smul c f)⟩
 

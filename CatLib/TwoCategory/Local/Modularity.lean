@@ -39,12 +39,12 @@ theorem modular_iff_loopsVec :
     letI := regularSymmetric k C
     r.IsModular k ↔
       Nonempty (LinearBraidedEquivalence k (EndMonoidal (regular k C)) (FGModuleCat.{w} k)) :=
-  (r.isModular_iff_isMugerNondegenerate_over k).trans (loopsVec_iff k C).symm
+  (r.isModular_iff_trivialMuger k).trans (loopsVec_iff k C).symm
 
 /-- In particular any equivalence of the whole local bicategory with
 2Vect forces modularity of every compatible ribbon structure. -/
 theorem modular_of_biequivalence
     (e : Biequivalence (BraidedModCat.{v,u} k C) (TwoVect.{w,w+1} k)) : r.IsModular k :=
-  (r.isModular_iff_isMugerNondegenerate_over k).mpr (nondegenerate_of_biequivalence e)
+  (r.isModular_iff_trivialMuger k).mpr (nondegenerate_of_biequivalence e)
 
 end CatLib.TwoCategory.TwoVect.BraidedModCat

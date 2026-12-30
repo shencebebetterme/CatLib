@@ -75,5 +75,7 @@ public import CatLib.TensorCategory.Grothendieck.GradedImage
 public import CatLib.TensorCategory.Module.BimoduleRightLinear
 public import CatLib.TensorCategory.Module.OrbitScalarNaturality
 public import CatLib.TensorCategory.Module.OrbitTransformations
+public import CatLib.TensorCategory.Ribbon.Balanced.Equivalence
+public import CatLib.TensorCategory.Deligne.Detection
 
 /-! # Tensor categories, module categories and ribbon structures -/

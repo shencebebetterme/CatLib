@@ -7,7 +7,7 @@ module
 
 public import CatLib.TwoCategory.Modules.Relative.Translations
 public import CatLib.TensorCategory.Module.RelativeDeligneFlip
-public import CatLib.TensorCategory.Module.RightLinearOpposite
+public import CatLib.TensorCategory.Module.DoubleReversal
 public import CatLib.TensorCategory.Module.InvertibleBimoduleCategory
 
 /-! # Reversing the order of bimodule tensor products
@@ -28,23 +28,6 @@ attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 universe u v
-
-/-- View a left linear functor as right linear over the reversed tensor category. -/
-@[instance_reducible] def ModuleFunctor.flipLeftLinear (C : Type*) [Category* C] [MonoidalCategory C]
-    {M P : Type*} [Category* M] [Category* P] [MonoidalLeftAction C M] [MonoidalLeftAction C P]
-    (F : M ⥤ P) [F.LeftLinear C] : F.RightLinear Cᴹᵒᵖ where
-  μᵣ m x := μₗ F x.unmop m
-  δᵣ m x := δₗ F x.unmop m
-  μᵣ_naturality_left f x := μₗ_naturality_right F x.unmop f
-  μᵣ_naturality_right m {_ _} f := μₗ_naturality_left F f.unmop m
-  μᵣ_associativity m x y := μₗ_associativity F y.unmop x.unmop m
-  μᵣ_unitality m := μₗ_unitality (C := C) F m
-  δᵣ_naturality_left f x := δₗ_naturality_right F x.unmop f
-  δᵣ_naturality_right m {_ _} f := δₗ_naturality_left F f.unmop m
-  δᵣ_associativity m x y := δₗ_associativity F y.unmop x.unmop m
-  δᵣ_unitality_inv m := δₗ_unitality_inv (C := C) F m
-  μᵣ_comp_δᵣ m x := μₗ_comp_δₗ F x.unmop m
-  δᵣ_comp_μᵣ m x := δₗ_comp_μₗ F x.unmop m
 
 namespace BimoduleFlip
 

@@ -6,7 +6,7 @@ Created: 2026-12-30 02:49:20 +08:00
 module
 
 public import CatLib.Models.TambaraYamagami.Twists
-public import CatLib.FusionCategory.Finiteness.BraidedClasses
+public import CatLib.TensorCategory.Ribbon.LinearEquivalence
 public import CatLib.FusionCategory.Finiteness.PointedRank
 
 /-! # Ribbon equivalences of Tambara–Yamagami categories

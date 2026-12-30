@@ -29,6 +29,21 @@ set_option backward.isDefEq.respectTransparency false
 
 variable {C M N : Type*} [Category* C] [MonoidalCategory C] [Category* M] [Category* N]
 
+open Functor.LaxLeftLinear Functor.OplaxLeftLinear Functor.LeftLinear
+
+/-- Keep an explicitly supplied inverse lineator. This makes passage to
+the opposite action twice compute on both structure maps. -/
+@[instance_reducible] def withInverse [MonoidalLeftAction C M] [MonoidalLeftAction C N]
+    (F : M ⥤ N) [F.LeftLinear C] (g : ∀ (X : C) (m : M), F.obj (X ⊙ₗ m) ⟶ X ⊙ₗ F.obj m)
+    (h : ∀ X m, g X m = δₗ F X m) : F.LeftLinear C where
+  δₗ := g
+  δₗ_naturality_left f m := by rw [h,h]; exact δₗ_naturality_left F f m
+  δₗ_naturality_right X _ _ f := by rw [h,h]; exact δₗ_naturality_right F X f
+  δₗ_associativity X Y m := by rw [h,h,h]; exact δₗ_associativity F X Y m
+  δₗ_unitality_inv m := by rw [h]; exact δₗ_unitality_inv F m
+  μₗ_comp_δₗ X m := by rw [h]; exact μₗ_comp_δₗ F X m
+  δₗ_comp_μₗ X m := by rw [h]; exact δₗ_comp_μₗ F X m
+
 /-- A natural invertible lineator compatible with the forward left
 associator gives a module functor. The unit square is automatic. -/
 @[instance_reducible] def ofTensorHom [MonoidalLeftAction C M] [MonoidalLeftAction C N]
@@ -40,11 +55,15 @@ associator gives a module functor. The unit square is automatic. -/
     (assoc : ∀ (X Y : C) (m : M),
       (e (X ⊗ Y) m).hom ≫ F.map (αₗ X Y m).hom =
         (αₗ X Y (F.obj m)).hom ≫ X ⊴ₗ (e Y m).hom ≫ (e X (Y ⊙ₗ m)).hom) :
-    F.LeftLinear C :=
-  ofTensor F e left right fun X Y m => by
+    F.LeftLinear C := by
+  letI := ofTensor F e left right fun X Y m => by
     apply (cancel_mono (F.map (αₗ X Y m).hom)).mp
     rw [Category.assoc,assoc,Iso.inv_hom_id_assoc,Category.assoc,Category.assoc,
       ← F.map_comp,Iso.inv_hom_id,F.map_id,Category.comp_id]
+  exact withInverse F (fun X m => (e X m).inv)
+    (fun X m => by
+      apply (cancel_epi (e X m).hom).mp
+      exact (e X m).hom_inv_id.trans (μₗ_comp_δₗ F X m).symm)
 
 attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
 

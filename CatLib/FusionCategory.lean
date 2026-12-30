@@ -181,5 +181,6 @@ public import CatLib.FusionCategory.Center.PointedFactors
 public import CatLib.FusionCategory.Grothendieck.RuleGradings
 public import CatLib.FusionCategory.Unitarity.EquivalenceGroupoid.Diagrams
 public import CatLib.FusionCategory.Unitarity.PositiveNormalization
+public import CatLib.FusionCategory.Grading.ComponentTransport
 
 /-! # Fusion categories, indicators and intrinsic dimensions -/

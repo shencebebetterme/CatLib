@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Dimension.FPCharacter
 public import CatLib.CategoryTheory.Abelian.SimpleComponents
 public import CatLib.CategoryTheory.Monoidal.Duality.RigidLinear
+public import CatLib.CategoryTheory.Linear.ImageBiproduct
 
 /-! # FP-weighted Hom multiplicities along tensor functors
 
@@ -35,26 +36,6 @@ theorem fusionFPDim_sum_simples (X : C) : fusionFPDim k X =
   rw [← fusionFPCharacter_of]
   conv_lhs => rw [GrothendieckRing.of_eq_sum_simples k X]
   simp [zsmul_eq_mul]
-
-/-- Maps out of the image of a finite biproduct are determined linearly by
-their components, even when the target only has the mapped biproduct. -/
-def homFromImageBiproduct {I : Type*} [Fintype I] (v : I → C) (Y : B) :
-    (F.obj (⨁ v) ⟶ Y) ≃ₗ[k] ((j : I) → F.obj (v j) ⟶ Y) where
-  toFun f j := F.map (biproduct.ι v j) ≫ f
-  invFun a := ∑ j, F.map (biproduct.π v j) ≫ a j
-  left_inv f := by
-    simp_rw [← Category.assoc, ← F.map_comp]
-    rw [← Preadditive.sum_comp, ← F.map_sum, biproduct.total, F.map_id, Category.id_comp]
-  right_inv a := by
-    funext j
-    change F.map (biproduct.ι v j) ≫ (∑ l, F.map (biproduct.π v l) ≫ a l) = a j
-    rw [Preadditive.comp_sum, Finset.sum_eq_single j]
-    · simp [← F.map_comp_assoc]
-    · intro l _ hj
-      simp [← F.map_comp_assoc, Ne.symm hj]
-    · simp
-  map_add' f g := by funext j; simp
-  map_smul' r f := by funext j; simp
 
 variable [hfinite : ∀ A B' : B, Module.Finite k (A ⟶ B')]
 

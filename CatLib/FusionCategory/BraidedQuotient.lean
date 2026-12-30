@@ -102,12 +102,14 @@ theorem isEquivalence (h : IsWeaklyTerminalBraidedQuotient k Q)
   exact (isEquivalence_iff_globalFPDim_of_dominant k T d).mpr
     ((h.dimension_le (h.dominant.comp d)).antisymm (globalFPDim_le_of_dominant k T d))
 
-/-- In a triangle over the source between two weakly terminal quotients,
-every comparison functor is an equivalence. -/
+/-- In a triangle over the source between weakly terminal quotients,
+any tensor comparison functor is an equivalence. The natural isomorphism
+need not respect tensor products. -/
 theorem isEquivalence_of_triangle (h : IsWeaklyTerminalBraidedQuotient k Q)
     (h' : IsWeaklyTerminalBraidedQuotient k F) {T : D ⥤ B}
-    [T.Braided] [T.Additive] [T.Linear k] (i : Q ⋙ T ≅ F) : T.IsEquivalence :=
-  h.isEquivalence (h'.dominant.of_comp_iso i)
+    [T.Monoidal] (i : Q ⋙ T ≅ F) : T.IsEquivalence := by
+  exact (h.dominant.isEquivalence_factor_iff_globalFPDim k h'.dominant i).mpr
+    ((h.dimension_le h'.dominant).antisymm (h'.dimension_le h.dominant))
 
 /-- A linear braided equivalence comparing the two targets over the
 source. Automorphisms of either triangle are allowed. -/

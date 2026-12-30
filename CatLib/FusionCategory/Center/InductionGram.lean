@@ -31,13 +31,7 @@ theorem restriction_gram_tensor (i j : SimpleClass C) :
     ∑ l : SimpleClass C, Module.finrank k (i.rep ⊗ l.rep ⟶ l.rep ⊗ j.rep) := by
   rw [adjoint_gram k (inductionAdjunction (C := C) k).2]
   let W (l : SimpleClass C) := (l.rep ⊗ j.rep) ⊗ (l.repᘁ : C)
-  let f : (i.rep ⟶ ⨁ W) ≃ₗ[k] ((l : SimpleClass C) → i.rep ⟶ W l) := {
-    toFun := fun m l => m ≫ biproduct.π W l
-    invFun := biproduct.lift
-    left_inv := by intro m; ext; simp
-    right_inv := by intro m; funext; simp
-    map_add' := by intro a b; funext; simp
-    map_smul' := by intro r a; funext; simp }
+  let f := homBiproductLinearEquiv k i.rep W
   change Module.finrank k (i.rep ⟶ ⨁ W) = _
   rw [f.finrank_eq,Module.finrank_pi_fintype]
   exact Finset.sum_congr rfl fun l _ =>

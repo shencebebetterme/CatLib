@@ -6,7 +6,7 @@ Created: 2026-12-30 00:31:34 +08:00
 module
 
 public import CatLib.FusionCategory.Pointed.Isometry
-public import CatLib.FusionCategory.Finiteness.BraidedClasses
+public import CatLib.TensorCategory.Ribbon.LinearEquivalence
 public import CatLib.Models.GradedVec.Twist.PointedRibbon
 import CatLib.Modular.CharacterTranslation
 import CatLib.CategoryTheory.Semisimple.SimpleTransformations

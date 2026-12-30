@@ -5,6 +5,7 @@ Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 module
 public import CatLib.FusionCategory.Dualizable
 public import CatLib.TensorCategory.Existence
+public import CatLib.CategoryTheory.Semisimple.Exact
 
 @[expose] public section
 open CatLib
@@ -58,6 +59,8 @@ structure SemisimpleModuleCat where
   /-- The action is bilinear. -/
   [isLinearRightAction : IsLinearRightAction k A carrier]
 
+attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
+
 namespace SemisimpleModuleCat
 
 variable (M : SemisimpleModuleCat.{v, u} k A)
@@ -85,68 +88,62 @@ instance : IsLinearRightAction k A M.carrier := M.isLinearRightAction
 
 variable {k A} {L M N P : SemisimpleModuleCat.{v, u} k A}
 
+open MonoidalOpposite
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 900000
+
 /-- The identity module functor. -/
 abbrev idHom (M : SemisimpleModuleCat.{v, u} k A) :
-    RightModuleFunctor k A M.carrier M.carrier where
-  functor := 𝟭 M.carrier
-  isRightExactLinear := ⟨inferInstance, inferInstance, inferInstance⟩
+    RightModuleFunctor k A M.carrier M.carrier :=
+  ⟨ModuleFunctor.id Aᴹᵒᵖ M.carrier, isRightExactLinear_id⟩
 
 /-- The composite of two module functors, in diagram order. -/
 abbrev compHom (F : RightModuleFunctor k A L.carrier M.carrier)
     (G : RightModuleFunctor k A M.carrier N.carrier) :
-    RightModuleFunctor k A L.carrier N.carrier where
-  functor := F.functor ⋙ G.functor
-  isRightExactLinear := by
-    obtain ⟨_, _, _⟩ := F.isRightExactLinear
-    obtain ⟨_, _, _⟩ := G.isRightExactLinear
-    exact ⟨inferInstance, inferInstance, inferInstance⟩
+    RightModuleFunctor k A L.carrier N.carrier :=
+  ⟨F.obj.comp G.obj, F.isRightExactLinear.comp G.isRightExactLinear⟩
 
 /-- Whiskering a module transformation by a module functor applied first. -/
-@[simps]
 def whiskerLeftHom (F : RightModuleFunctor k A L.carrier M.carrier)
     {G H : RightModuleFunctor k A M.carrier N.carrier} (t : G ⟶ H) :
     compHom F G ⟶ compHom F H :=
-  ⟨Functor.whiskerLeft F.functor t.1, fun m a => by
-    simp only [Functor.whiskerLeft_app, Functor.RightLinear.comp_μᵣ,
-      Functor.comp_obj, Category.assoc, reassoc_of% (t.2 (F.functor.obj m) a),
-      NatTrans.naturality]⟩
+  ObjectProperty.homMk (ModuleFunctor.whiskerLeft F.obj t.hom)
 
 /-- Whiskering a module transformation by a module functor applied afterwards. -/
-@[simps]
 def whiskerRightHom {F G : RightModuleFunctor k A L.carrier M.carrier} (t : F ⟶ G)
     (H : RightModuleFunctor k A M.carrier N.carrier) : compHom F H ⟶ compHom G H :=
-  ⟨Functor.whiskerRight t.1 H.functor, fun m a => by
-    simp only [Functor.whiskerRight_app, Functor.RightLinear.comp_μᵣ,
-      Functor.comp_obj, μᵣ_naturality_left_assoc, ← Functor.map_comp, t.2 m a, Category.assoc]⟩
+  ObjectProperty.homMk (ModuleFunctor.whiskerRight t.hom H.obj)
 
 /-- The associativity of composition of module functors. -/
 def assocIso (F : RightModuleFunctor k A L.carrier M.carrier)
     (G : RightModuleFunctor k A M.carrier N.carrier)
     (H : RightModuleFunctor k A N.carrier P.carrier) :
     compHom (compHom F G) H ≅ compHom F (compHom G H) :=
-  RightModuleFunctor.isoMk (Functor.associator _ _ _) fun m a => by simp
+  ObjectProperty.isoMk _ (ModuleFunctor.compAssoc F.obj G.obj H.obj)
 
 /-- The left unit law of composition of module functors. -/
 def leftUnitorIso (F : RightModuleFunctor k A L.carrier M.carrier) :
     compHom (idHom L) F ≅ F :=
-  RightModuleFunctor.isoMk (Functor.leftUnitor _) fun m a => by simp
+  ObjectProperty.isoMk _ (ModuleFunctor.idComp F.obj)
 
 /-- The right unit law of composition of module functors. -/
 def rightUnitorIso (F : RightModuleFunctor k A L.carrier M.carrier) :
     compHom F (idHom M) ≅ F :=
-  RightModuleFunctor.isoMk (Functor.rightUnitor _) fun m a => by simp
+  ObjectProperty.isoMk _ (ModuleFunctor.compId F.obj)
 
 /-- The underlying transformation of a composite of module transformations. -/
 @[simp]
 theorem comp_val {F G H : RightModuleFunctor k A L.carrier M.carrier} (s : F ⟶ G) (t : G ⟶ H) :
-    (s ≫ t).1 = s.1 ≫ t.1 := rfl
+    (s ≫ t).hom.hom = s.hom.hom ≫ t.hom.hom := rfl
 
 /-- The underlying transformation of an identity module transformation. -/
 @[simp]
 theorem id_val (F : RightModuleFunctor k A L.carrier M.carrier) :
-    Subtype.val (𝟙 F : F ⟶ F) = 𝟙 F.functor := rfl
+    (𝟙 F : F ⟶ F).hom.hom = 𝟙 F.functor := rfl
 
-attribute [local simp] assocIso leftUnitorIso rightUnitorIso RightModuleFunctor.isoMk
+/-- Both unitor maps in the underlying functor category have identity components. -/
+theorem unitor_component {D : Type*} [Category* D] {x y : D}
+    (f : x ⟶ y) : f = 𝟙 x ≫ f ≫ 𝟙 y := by simp
 
 variable (k A) in
 /-- The bicategory `Mod(A)`: objects are the finite semisimple right `A`-module categories,
@@ -160,12 +157,53 @@ instance bicategory : Bicategory (SemisimpleModuleCat.{v, u} k A) where
   Hom M N := RightModuleFunctor k A M.carrier N.carrier
   id M := idHom M
   comp F G := compHom F G
-  homCategory M N := RightModuleFunctor.category
+  homCategory M N := inferInstanceAs (Category (RightModuleFunctor k A M.carrier N.carrier))
   whiskerLeft F _ _ t := whiskerLeftHom F t
   whiskerRight t H := whiskerRightHom t H
   associator F G H := assocIso F G H
   leftUnitor F := leftUnitorIso F
   rightUnitor F := rightUnitorIso F
+
+  whiskerLeft_id _ _ := rfl
+  whiskerLeft_comp _ _ _ _ _ _ := rfl
+  id_whiskerLeft η :=
+    ModuleFunctor.subcategory_hom_ext fun m => unitor_component (η.hom.hom.app m)
+  comp_whiskerLeft f g _ _ η :=
+    ModuleFunctor.subcategory_hom_ext fun m =>
+      unitor_component (η.hom.hom.app (g.functor.obj (f.functor.obj m)))
+  id_whiskerRight f g :=
+    ModuleFunctor.subcategory_hom_ext fun m => g.functor.map_id (f.functor.obj m)
+  comp_whiskerRight η θ i :=
+    ModuleFunctor.subcategory_hom_ext fun m =>
+      i.functor.map_comp (η.hom.hom.app m) (θ.hom.hom.app m)
+  whiskerRight_id η :=
+    ModuleFunctor.subcategory_hom_ext fun m => unitor_component (η.hom.hom.app m)
+  whiskerRight_comp η g h :=
+    ModuleFunctor.subcategory_hom_ext fun m =>
+      unitor_component (h.functor.map (g.functor.map (η.hom.hom.app m)))
+  whisker_assoc f _ _ η h :=
+    ModuleFunctor.subcategory_hom_ext fun m =>
+      unitor_component (h.functor.map (η.hom.hom.app (f.functor.obj m)))
+  whisker_exchange η θ :=
+    ModuleFunctor.subcategory_hom_ext fun m => (θ.hom.hom.naturality (η.hom.hom.app m)).symm
+  pentagon f g h i := by
+    apply ModuleFunctor.subcategory_hom_ext
+    intro m
+    show i.functor.map (𝟙 (h.functor.obj (g.functor.obj (f.functor.obj m)))) ≫ 𝟙 _ ≫ 𝟙 _ =
+      𝟙 _ ≫ 𝟙 _
+    simp only [Functor.map_id, Category.comp_id]
+  triangle f g := by
+    apply ModuleFunctor.subcategory_hom_ext
+    intro m
+    show 𝟙 _ ≫ 𝟙 _ = g.functor.map (𝟙 (f.functor.obj m))
+    simp only [Functor.map_id, Category.comp_id]
+
+/-- A linear right module functor is right exact between finite semisimple
+modules, so it defines a 1-morphism without extra exactness data. -/
+abbrev ofLinear (F : M.carrier ⥤ N.carrier)
+    [F.RightLinear A] [F.Additive] [F.Linear k] : M ⟶ N :=
+  RightModuleFunctor.ofFunctor F
+    ⟨inferInstance, inferInstance, (AdmitsLocallyFinite.exact_of_semisimple k F).2⟩
 
 end SemisimpleModuleCat
 

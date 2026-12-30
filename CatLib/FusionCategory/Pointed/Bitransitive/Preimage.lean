@@ -24,7 +24,6 @@ set_option maxHeartbeats 1700000
 set_option maxRecDepth 5200
 set_option synthInstance.maxSize 4096
 variable {k G : Type} [Field k] [Group G] [Fintype G] [IsAlgClosed k] [CharZero k]
-local instance : Finite Gᵐᵒᵖ := Finite.of_injective MulOpposite.unop MulOpposite.unop_injective
 variable (P : SubgroupDatum (trivialTwist k (G × Gᵐᵒᵖ)))
   (h : Bitransitive.Admissible P.H P.ψ (left G).range (right G).range)
 local notation "V" => Untwisted k G
@@ -35,11 +34,8 @@ local notation "m" => RightModules.regular P.alg.X
 local notation "h₀" => trivialTwist k G
 local notation "S₀" => Subtype.val (canonicalCopy (𝕜 := k) G)
 local notation "Triples" => DoubleTriple (fun _ _ _ : G => (1 : kˣ))
-local instance : LinearModuleCategory (Untwisted k (G × Gᵐᵒᵖ)) (RightModules P.alg.X) k :=
-  RightModules.linearModuleCategory k P.alg.X
-local instance : Simple (RightModules.regular P.alg.X) := P.regular_simple
-local instance : FiniteAbelianCategory k (RightModules P.alg.X) :=
-  RightModules.finiteAbelian k P.alg
+attribute [local instance] SubgroupDatum.linearModule SubgroupDatum.regular_simple
+attribute [local instance] RightModules.finiteAbelian
 
 include h in
 theorem equivalence :

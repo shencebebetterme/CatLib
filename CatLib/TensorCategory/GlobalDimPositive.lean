@@ -9,6 +9,7 @@ public import CatLib.LinearAlgebra.IntegralGramSpectrum
 public import CatLib.Modular.SplitFamily
 public import CatLib.TensorCategory.SquaredNorm
 public import CatLib.TensorCategory.TwoSidedDual.Turn
+import CatLib.CategoryTheory.Monoidal.Duality.RigidLinear
 
 @[expose] public section
 open CatLib.TensorCategory (globalDim)
@@ -127,9 +128,7 @@ theorem exists_integer_fusion_eigenvector [CharZero k] [Fintype (SimpleClass C)]
     rw [← hn i j l]
     congr 1
     let Φ : (l.rep ⟶ i.rep ⊗ j.rep) ≃ₗ[k] ((i.repᘁ : C) ⊗ l.rep ⟶ j.rep) :=
-      { (tensorLeftHomEquiv l.rep i.rep (i.repᘁ : C) j.rep).symm with
-        map_add' := fun f g => by simp [tensorLeftHomEquiv]
-        map_smul' := fun c f => by simp [tensorLeftHomEquiv] }
+      (tensorLeftHomLinearEquiv k l.rep i.rep (i.repᘁ : C) j.rep).symm
     have hconj : TwoSidedDual.turnHom k ((l.repᘁ : C) ⊗ i.rep) (j.repᘁ : C) =
         Φ.conj (T i j l) := by
       refine LinearMap.ext fun f => ?_

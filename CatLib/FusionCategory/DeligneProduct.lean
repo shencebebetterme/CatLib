@@ -5,9 +5,7 @@ Created: 2026-12-09 19:42:18 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Linear.MatrixTensor
-public import CatLib.CategoryTheory.Linear.MonoidalTensorProduct
-public import CatLib.TensorCategory.Deligne.PurePairs
+public import CatLib.FusionCategory.Deligne.Matrix
 public import CatLib.FusionCategory.Dimension.Deligne
 public import CatLib.FusionCategory.Equivalence
 public import CatLib.TensorCategory.Exactness.ProjectiveTensorPairing
@@ -15,10 +13,10 @@ public import CatLib.TensorCategory.Exactness.ProjectiveTensorPairing
 /-! # The Deligne tensor product of multifusion categories
 
 Finite formal sums of pure pairs carry componentwise tensor product and
-duals. The multiplicity-space equivalence with vector spaces graded by pairs
-of simple labels supplies the abelian and semisimple structures. The
-resulting multifusion category realizes the Deligne universal property.
-Only the last step, proving simplicity of the unit, uses fusion inputs.
+duals. Recognition on pure pairs supplies the multifusion structure.
+The multiplicity-space equivalence identifies this model with graded
+vector spaces indexed by pairs of simples. The exterior bifunctor also
+realizes the abelian Deligne universal property.
 See EGNO, *Tensor Categories*, §§1.11 and 4.6.
 -/
 
@@ -53,21 +51,6 @@ instance : (gradedProductEquivalence k C D).functor.Additive :=
   inferInstanceAs (Mat_.lift (multiplicityTensor (k := k) c d)).Additive
 instance : (gradedProductEquivalence k C D).functor.Linear k :=
   inferInstanceAs ((Mat_.lift (multiplicityTensor (k := k) c d)).Linear k)
-
-/-- EGNO 4.6.2. The product of multifusion categories is multifusion.
-The tensor product and chosen duals are componentwise on pure pairs. -/
-@[instance_reducible] def multifusionProductCategory : MultifusionCategory k Q := by
-  let e := gradedProductEquivalence k C D
-  letI := abelianOfEquivalence e.functor
-  have ss := isFiniteSemisimple_of_equivalence e (GradedVec.semisimple k)
-  letI : Finite (SimpleClass G) := Finite.of_equiv _ (GradedVec.simpleClassEquiv k)
-  letI : Finite (SimpleClass Q) := Finite.of_equiv (SimpleClass G) (SimpleClass.equivOfEquivalence e).symm
-  letI : LocallyFinite k Q := {
-    hom_finite X Y := FiniteDimensional.of_injective (e.functor.mapLinearMap k) e.functor.map_injective
-    finite_length X := (ss X).hasFiniteLength }
-  letI : IsMultitensorCategory k Q := {}
-  letI := IsMultifusionCategory.ofSemisimple k Q ss
-  exact MultifusionCategory.ofExisting k Q
 
 attribute [local instance] multifusionProductCategory
 
@@ -129,18 +112,6 @@ def gradedUnitIso : (gradedProductEquivalence k C D).functor.obj (𝟙_ Q) ≅
     (multiplicityTensor (k := k) c d).mapIso w ≪≫
     multiplicityTensorRepIso c d (split_of_isAlgClosed C k) (split_of_isAlgClosed D k) i j
 
-/-- The inherited matrix category is a fusion category for every pair of fusion categories
-over an algebraically closed field. Its tensor product and rigid structure are componentwise on pairs. -/
-@[instance_reducible] def fusionProductCategory : FusionCategory k Q := by
-  letI := multifusionProductCategory k C D
-  let e := gradedProductEquivalence k C D
-  letI : Simple (e.functor.obj (𝟙_ Q)) := Simple.of_iso (gradedUnitIso k C D)
-  letI : Simple (𝟙_ Q) := e.functor.simple_of_simple_obj _
-  letI : IsFusionCategory k Q :=
-    { (inferInstance : IsMultifusionCategory k Q) with
-      unit_scalars := split_of_isAlgClosed Q k (𝟙_ Q) }
-  exact FusionCategory.ofExisting k Q
-
 attribute [local instance] fusionProductCategory
 
 /-- The abelian universal property of the fusion product. -/
@@ -152,10 +123,32 @@ abbrev ofFusionExteriorIso :
     (ofFusion k C D).tensor.obj ≅ LinearTensorProduct.exterior k C D ⋙ Mat_.embedding L :=
   ofMultifusionExteriorIso k C D
 
-/-- Unconditional multiplicativity of the global FP dimension of the constructed fusion product. -/
+instance ofFusionExteriorIso_inv_isMonoidal : (ofFusionExteriorIso k C D).inv.IsMonoidal :=
+  ofMultifusionExteriorIso_isMonoidal k C D
+
+instance ofFusionExteriorIso_hom_isMonoidal : (ofFusionExteriorIso k C D).hom.IsMonoidal :=
+  inferInstanceAs (NatTrans.IsMonoidal (ofFusionExteriorIso k C D).symm.inv)
+
+end Fusion
+
+section General
+universe v
+variable (k : Type*) [Field k] [IsAlgClosed k] (C D : Type*)
+    [Category.{v} C] [Category.{v} D] [FusionCategory k C] [FusionCategory k D]
+attribute [local instance] fusionProductCategory AdmitsFusion.ofExisting
+
+/-- Independent object and field universes are allowed. -/
 theorem fusionProduct_globalFPDim :
-    fusionGlobalFPDim (C := Q) k = fusionGlobalFPDim (C := C) k * fusionGlobalFPDim (C := D) k :=
-  (ofFusion k C D).globalFPDim
+    fusionGlobalFPDim (C := FusionProduct k C D) k =
+      fusionGlobalFPDim (C := C) k * fusionGlobalFPDim (C := D) k :=
+  (isDeligneProduct_purePairs k C D).FPdimCat_eq_mul
+
+end General
+
+section Fusion
+variable (k : Type u) [Field k] [IsAlgClosed k] (C D : Type (u+1)) [Category.{u} C] [Category.{u} D]
+  [FusionCategory k C] [FusionCategory k D]
+attribute [local instance] fusionProductCategory
 
 /-- FP dimensions multiply on exterior products of arbitrary objects. -/
 theorem fusionProduct_objFPDim (X : C) (Y : D) :

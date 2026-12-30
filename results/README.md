@@ -23,7 +23,7 @@ them in a single proof.
 | [Tensor and fusion categories](TensorCategories.lean) | Fusion axioms, rigidity, finite tensor structure and transport along equivalences |
 | [Deligne tensor products](DeligneTensorProduct.lean) | Universal properties and constructions of external products |
 | [Pivotal and ribbon structures](PivotalAndRibbon.lean) | Left and right traces, twists and sphericality in categories and bicategories |
-| [Unitary categories](UnitaryCategories.lean) | Dagger structures, standard duality solutions and positivity |
+| [Unitary categories](UnitaryCategories.lean) | Positive normalization of tensor functors, unitary module categories and simultaneous unitarization of diagrams |
 | [Unitary strictification](UnitaryStrictification.lean) | Positive pivotal traces and strict C*-models |
 
 ## Fusion rules and dimensions
@@ -108,7 +108,7 @@ See the [coverage guide](../docs/papers/GrothendieckRings.md) for the build comm
 | Subject | What to look for |
 | --- | --- |
 | [Fusion 2-categories](FusionTwoCategories.lean) | Strictification, 2Vect, reconstruction from a generator and loops at the unit |
-| [Components and dimensions](FusionTwoStructure.lean) | Connectedness, dimension under biequivalence and rigidity of scalar pointed models |
+| [Components and dimensions](FusionTwoStructure.lean) | Biequivalence cancellation, tensor translation, connectedness, dimensions and pointed rigidity |
 | [Higher Morita theory](HigherMoritaTheory.lean) | Algebras in 2Vect, evaluation on regular modules and ordered Morita equivalences |
 | [Higher centers](HigherCenters.lean) | Braided Gray monoids, loop obstructions, transparency and framed pairings |
 | [Higher anyon condensation](HigherCondensation.lean) | Local modules, braided module categories and the criterion for equivalence with 2Vect |

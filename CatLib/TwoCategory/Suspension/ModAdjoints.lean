@@ -69,6 +69,7 @@ theorem isRightAdjoint_of_isSemisimple {M N : Type u} [Category.{v} M] [Preaddit
 end CatLib.TensorCategory
 
 namespace CategoryTheory.SemisimpleModuleCat
+set_option backward.isDefEq.respectTransparency false
 
 open MonoidalCategory MonoidalRightAction CategoryTheory.Bicategory
 open Functor.LaxRightLinear Functor.OplaxRightLinear Functor.RightLinear
@@ -84,18 +85,18 @@ def adjunctionMk {F : M ⟶ N} {G : N ⟶ M} (adj : F.functor ⊣ G.functor)
       G.functor.map (μᵣ F.functor m a) = adj.unit.app (m ⊙ᵣ a))
     (hε : ∀ n (a : A), μᵣ F.functor (G.functor.obj n) a ≫ F.functor.map (μᵣ G.functor n a) ≫
       adj.counit.app (n ⊙ᵣ a) = adj.counit.app n ⊵ᵣ a) : Bicategory.Adjunction F G where
-  unit := (⟨adj.unit, fun m a => by
-    simpa [Functor.RightLinear.comp_μᵣ] using hη m a⟩ : idHom M ⟶ compHom F G)
-  counit := (⟨adj.counit, fun n a => by
-    simpa [Functor.RightLinear.comp_μᵣ] using (hε n a).symm⟩ : compHom G F ⟶ idHom N)
+  unit := (RightModuleFunctor.homMk adj.unit (fun m a => by
+    exact (hη m a).trans (Category.id_comp _).symm) : idHom M ⟶ compHom F G)
+  counit := (RightModuleFunctor.homMk adj.counit (fun n a => by
+    exact (Category.comp_id _).trans ((hε n a).symm.trans (Category.assoc _ _ _).symm)) : compHom G F ⟶ idHom N)
   left_triangle := by
     rw [Bicategory.leftZigzag_eq]
-    refine Subtype.ext (NatTrans.ext (funext fun X => ?_))
+    refine RightModuleFunctor.hom_ext (NatTrans.ext (funext fun X => ?_))
     change F.functor.map (adj.unit.app X) ≫ 𝟙 _ ≫ adj.counit.app (F.functor.obj X) = 𝟙 _ ≫ 𝟙 _
     simp
   right_triangle := by
     rw [Bicategory.rightZigzag_eq]
-    refine Subtype.ext (NatTrans.ext (funext fun X => ?_))
+    refine RightModuleFunctor.hom_ext (NatTrans.ext (funext fun X => ?_))
     change adj.unit.app (G.functor.obj X) ≫ 𝟙 _ ≫ G.functor.map (adj.counit.app X) = 𝟙 _ ≫ 𝟙 _
     simp
 
@@ -115,25 +116,25 @@ theorem hasAdjoints (F : M ⟶ N) : HasBothAdjoints F := by
   have hLlin : L.Linear k := CatLib.linear_of_right_adjoint k adj'
   let _ : G.RightLinear A := CatLib.TensorCategory.rightAdjointRightLinear adj
   let _ : L.RightLinear A := CatLib.TensorCategory.leftAdjointRightLinear adj'
-  let G' : N ⟶ M := { functor := G, isRightExactLinear := ⟨hG.1, hG.2.1, hG.2.2⟩ }
-  let L' : N ⟶ M :=
-    { functor := L
-      isRightExactLinear := ⟨hLadd, hLlin,
-        (AdmitsLocallyFinite.exact_of_semisimple k L).2⟩ }
+  let G' : N ⟶ M := RightModuleFunctor.ofFunctor G hG
+  let L' : N ⟶ M := ofLinear L
   refine .ofAdjunctions (adjunctionMk (G := G') adj (fun m a => ?_) (fun n a => ?_))
     (adjunctionMk (F := L') adj' (fun n a => ?_) (fun m a => ?_))
-  · change adj.unit.app m ⊵ᵣ a ≫ CatLib.TensorCategory.rightAdjointμᵣ adj (F.functor.obj m) a ≫ _ = _
+  · change adj.unit.app m ⊵ᵣ a ≫ CatLib.TensorCategory.rightAdjointμᵣ adj (F.functor.obj m) a ≫
+      G.map (μᵣ F.functor m a) = adj.unit.app (m ⊙ᵣ a)
     rw [← Category.assoc, ← CatLib.TensorCategory.unit_comp_map_δᵣ, Category.assoc, ← G.map_comp,
       δᵣ_comp_μᵣ, G.map_id]
     exact Category.comp_id _
-  · change μᵣ F.functor (G.obj n) a ≫ F.functor.map (CatLib.TensorCategory.rightAdjointμᵣ adj n a) ≫ _ = _
+  · change μᵣ F.functor (G.obj n) a ≫ F.functor.map (CatLib.TensorCategory.rightAdjointμᵣ adj n a) ≫
+      adj.counit.app (n ⊙ᵣ a) = adj.counit.app n ⊵ᵣ a
     rw [CatLib.TensorCategory.map_rightAdjointμᵣ_comp_counit, μᵣ_comp_δᵣ_assoc]
   · change adj'.unit.app n ⊵ᵣ a ≫ μᵣ F.functor (L.obj n) a ≫ F.functor.map (μᵣ L n a) = _
     rw [← Category.assoc, ← CatLib.TensorCategory.unit_comp_map_leftAdjointδᵣ, Category.assoc,
       ← F.functor.map_comp, ← CatLib.TensorCategory.δᵣ_leftAdjointRightLinear, δᵣ_comp_μᵣ,
       F.functor.map_id]
     exact Category.comp_id _
-  · change μᵣ L (F.functor.obj m) a ≫ L.map (μᵣ F.functor m a) ≫ _ = _
+  · change μᵣ L (F.functor.obj m) a ≫ L.map (μᵣ F.functor m a) ≫
+      adj'.counit.app (m ⊙ᵣ a) = adj'.counit.app m ⊵ᵣ a
     rw [CatLib.TensorCategory.map_μᵣ_comp_counit, ← CatLib.TensorCategory.δᵣ_leftAdjointRightLinear,
       μᵣ_comp_δᵣ_assoc]
 

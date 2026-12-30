@@ -57,8 +57,29 @@ example [IsFusionCategory k (Center C)] :
     letI := FusionCategory.ofExisting k (Center C)
     (canonicalAlgebra_lagrangian_of_isFusion k C).1.invertibleSupport =
       (forgetUnits C).ker := canonicalAlgebra_support k C
+
+variable [IsFusionCategory k (Center C)]
+attribute [local instance] fusionOfCenter centerCondensableAction
+
+example :
+    (canonicalCondensable k C).pointedPart = ⊥ ↔ Function.Injective (forgetUnits C) :=
+  pointedPart_canonical_eq_bot_iff k C
+
+example : (canonicalCondensable k C).pointedPart.fpDim = Nat.card (forgetUnits C).ker :=
+  fpDim_pointedPart_canonical k C
+
+example (g : BraidedAutEquivClass k (Center C)) :
+    g ∈ MulAction.stabilizer (BraidedAutEquivClass k (Center C))
+        (canonicalCondensable k C).pointedPart ↔
+      (forgetUnits C).ker.map (BraidedAutEquivClass.invertibleAction k (Center C) g).toMonoidHom =
+        (forgetUnits C).ker :=
+  stabilizes_pointedPart_canonical_iff k C g
+
 end
 
+#print axioms CatLib.FusionCenter.pointed_condensation_of_fusion_center
+#print axioms CatLib.FusionCenter.map_pointedPart_canonical_iff
+#print axioms CatLib.FusionCenter.induction_preserves_forgetUnits_ker
 #print axioms CatLib.FusionCenter.canonicalAlgebra_lagrangian_of_isFusion
 #print axioms CatLib.FusionCenter.canonicalAlgebra_support
 #print axioms CatLib.FusionCenter.pointed_condensation

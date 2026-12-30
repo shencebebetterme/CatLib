@@ -4,6 +4,7 @@ Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
 public import CatLib.TwoCategory.Classification.Sections.Ext
+public import CatLib.TwoCategory.EquivalenceReflection
 
 @[expose] public section
 /-!
@@ -58,11 +59,8 @@ variable {k : Type w} [Field k] {P Q : Type u} [SmallCategory P] [SmallCategory 
 /-- The image of an equivalence under a strict 2-functor. -/
 theorem isEquivalence_map {B C : LinearTwoCat.{w, u} k} {F : B → C} (Φ : LinearTwoFun B C F)
     {a b : B} {f : a ⟶ b} (h : Bicategory.IsEquivalence f) :
-    Bicategory.IsEquivalence ((Φ.map a b).obj f) := by
-  obtain ⟨g, ⟨η⟩, ⟨ε⟩⟩ := h
-  exact ⟨(Φ.map b a).obj g,
-    ⟨eqToIso (Φ.map_id a).symm ≪≫ (Φ.map a a).mapIso η ≪≫ eqToIso (Φ.map_comp f g)⟩,
-    ⟨eqToIso (Φ.map_comp g f).symm ≪≫ (Φ.map b b).mapIso ε ≪≫ eqToIso (Φ.map_id b)⟩⟩
+    Bicategory.IsEquivalence ((Φ.map a b).obj f) :=
+  maps_equivalence Φ.toPseudofunctor h
 
 namespace TwoDiagram
 

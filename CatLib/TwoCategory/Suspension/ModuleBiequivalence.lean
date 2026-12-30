@@ -51,7 +51,8 @@ theorem delooping_module_equivalence :
       Nonempty (Bicategory.Equivalence (Pseudofunctor.id _) (G.comp F)) ∧
       Nonempty (Bicategory.Equivalence (Pseudofunctor.id _) (F.comp G))) ∧
     ∀ {P Q : SeparableMonad (MonoidalDelooping A)} {M N : P ⟶ Q} (η : M ⟶ N)
-      (X : Mod A P.algebra.X), (tensorData M).π X ≫ ((F.map₂ η).1.app X).hom =
+      (X : Mod A P.algebra.X),
+      (tensorData M).π X ≫ ((RightModuleFunctor.natTrans (F.map₂ η)).app X).hom =
         (bimodHom η).hom ▷ X.X ≫ (tensorData N).π X := by
   have := AdmitsLocallyFinite.isIdempotentComplete k A
   have := AdmitsMultitensor.hasCoequalizers k A

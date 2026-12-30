@@ -13,6 +13,7 @@ The pseudofunctor sending an object to the module category of 1-morphisms into i
 public import CatLib.CategoryTheory.Bicategory.HomModule.Action
 
 @[expose] public section
+attribute [local instance] CategoryTheory.MonoidalCategory.MonoidalLeftAction.monoidalOppositeLeftAction
 /-!
 # The pseudofunctor of 1-morphisms out of a fixed object
 
@@ -80,25 +81,22 @@ variable [∀ a b : B, Preadditive (a ⟶ b)] (k : Type w) [Field k]
 
 /-- Composing afterwards as a module functor. -/
 @[reducible]
-def homModuleMap (f : b ⟶ c) : homModule a b k (h b) ⟶ homModule a c k (h c) where
-  functor := HomCat.postcomp f
-  isRightExactLinear := by
-    have ha : (HomCat.postcomp (a := a) f).Additive :=
-      ⟨fun {X Y θ θ'} => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight θ θ' f⟩
-    have := HomCat.isFiniteAbelian (h b)
-    have := HomCat.isFiniteAbelian (h c)
-    have := HomCat.isSemisimple (h b)
-    exact ⟨ha, ⟨fun θ r => CatLib.TwoCategory.LocallyLinear.smul_whiskerRight r θ f⟩,
-      (CatLib.AdmitsLocallyFinite.exact_of_semisimple k _).2⟩
+def homModuleMap (f : b ⟶ c) : homModule a b k (h b) ⟶ homModule a c k (h c) :=
+  have : (HomCat.postcomp (a := a) f).Additive :=
+    ⟨fun {_ _ θ θ'} => CatLib.TwoCategory.LocallyAdditive.add_whiskerRight θ θ' f⟩
+  have : (HomCat.postcomp (a := a) f).Linear k :=
+    ⟨fun θ r => CatLib.TwoCategory.LocallyLinear.smul_whiskerRight r θ f⟩
+  SemisimpleModuleCat.ofLinear (M := homModule a b k (h b)) (N := homModule a c k (h c))
+    (HomCat.postcomp f)
 
 /-- A 2-morphism as a module transformation. -/
 def homModuleMap₂ {f g : b ⟶ c} (θ : f ⟶ g) : homModuleMap k h f ⟶ homModuleMap k h g :=
-  ⟨{ app := fun X => X.hom ◁ θ
-     naturality := fun _ _ η => (whisker_exchange η θ).symm },
-    fun X c => by
+  RightModuleFunctor.homMk
+    { app := fun X => X.hom ◁ θ
+      naturality := fun _ _ η => (whisker_exchange η θ).symm } fun X c => by
       change c.hom ◁ (X.hom ◁ θ) ≫ (α_ c.hom X.hom g).inv =
         (α_ c.hom X.hom f).inv ≫ (c.hom ≫ X.hom) ◁ θ
-      simp⟩
+      simp
 
 /-- The constraint at an identity 1-morphism. -/
 def homModuleMapId (b : B) : homModuleMap k h (𝟙 b) ≅ 𝟙 (homModule a b k (h b)) :=
@@ -122,24 +120,24 @@ def homModulePseudofunctor : B ⥤ᵖ SemisimpleModuleCat.{w', max v w'} k (EndC
   obj b := homModule a b k (h b)
   map f := homModuleMap k h f
   map₂ θ := homModuleMap₂ k h θ
-  map₂_id f := Subtype.ext <| NatTrans.ext <| funext fun X => whiskerLeft_id X.hom f
-  map₂_comp θ θ' := Subtype.ext <| NatTrans.ext <| funext fun X => whiskerLeft_comp X.hom θ θ'
+  map₂_id f := CatLib.ModuleFunctor.subcategory_hom_ext fun X => whiskerLeft_id X.hom f
+  map₂_comp θ θ' := CatLib.ModuleFunctor.subcategory_hom_ext fun X => whiskerLeft_comp X.hom θ θ'
   mapId b := homModuleMapId k h b
   mapComp f g := homModuleMapComp k h f g
-  map₂_whisker_left f g g' θ := Subtype.ext <| NatTrans.ext <| funext fun X => by
+  map₂_whisker_left f g g' θ := CatLib.ModuleFunctor.subcategory_hom_ext fun X => by
     change X.hom ◁ (f ◁ θ) = (α_ X.hom f g).inv ≫ (X.hom ≫ f) ◁ θ ≫ (α_ X.hom f g').hom
     simp
-  map₂_whisker_right {_ _ _ f g} θ h' := Subtype.ext <| NatTrans.ext <| funext fun X => by
+  map₂_whisker_right {_ _ _ f g} θ h' := CatLib.ModuleFunctor.subcategory_hom_ext fun X => by
     change X.hom ◁ (θ ▷ h') = (α_ X.hom f h').inv ≫ (X.hom ◁ θ) ▷ h' ≫ (α_ X.hom g h').hom
     simp
-  map₂_associator f g h' := Subtype.ext <| NatTrans.ext <| funext fun X => by
+  map₂_associator f g h' := CatLib.ModuleFunctor.subcategory_hom_ext fun X => by
     change X.hom ◁ (α_ f g h').hom = (α_ X.hom (f ≫ g) h').inv ≫ (α_ X.hom f g).inv ▷ h' ≫
       𝟙 _ ≫ (α_ (X.hom ≫ f) g h').hom ≫ (α_ X.hom f (g ≫ h')).hom
     simp
-  map₂_left_unitor f := Subtype.ext <| NatTrans.ext <| funext fun X => by
+  map₂_left_unitor f := CatLib.ModuleFunctor.subcategory_hom_ext fun X => by
     change X.hom ◁ (λ_ f).hom = (α_ X.hom (𝟙 _) f).inv ≫ (ρ_ X.hom).hom ▷ f ≫ 𝟙 _
     simp
-  map₂_right_unitor f := Subtype.ext <| NatTrans.ext <| funext fun X => by
+  map₂_right_unitor f := CatLib.ModuleFunctor.subcategory_hom_ext fun X => by
     change X.hom ◁ (ρ_ f).hom = (α_ X.hom f (𝟙 _)).inv ≫ (ρ_ (X.hom ≫ f)).hom ≫ 𝟙 _
     simp
 

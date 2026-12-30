@@ -3,6 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 13:22:12 +08:00
 -/
+import CatLib.TensorCategory.Module.OrbitRestriction
 import CatLib.TensorCategory.Module.OrbitTransformations
 import CatLib.TensorCategory.Module.OrbitScalarNaturality
 import CatLib.TwoCategory.Modules.OrbitNaturality
@@ -69,6 +70,11 @@ example [Finite (ActionOrbit k hM)] :
   infer_instance
 
 example [Finite (ActionOrbit k hM)] (A : ComponentFamily k hM hN e) :
+    letI := fun i => fullSubcategoryAction _ (actionComponent.stable k hM i)
+    letI := fun i => fullSubcategoryAction _ (actionComponent.stable k hN (e i))
+    ((restrictionEquivalence k hM hN e).inverse.obj A).val = glueComponents k hM hN e A := rfl
+
+example [Finite (ActionOrbit k hM)] (A : ComponentFamily k hM hN e) :
     (glueComponents k hM hN e A).orbitEquiv k hM hN = e := by simp
 
 example [Finite (ActionOrbit k hM)] :
@@ -100,6 +106,23 @@ example (i : ActionOrbit k M.exactAction) :
       E.hom ≫ OrbitSum.projection N (componentMap E i) :=
   projectionSquare E rfl
 
+open CategoryTheory.Bicategory
+variable (F : Bicategory.Equivalence M N) (u : componentMap E = componentMap F)
+    (a : E.hom ⟶ F.hom)
+
+example : OrbitSum.split M e ◁ OrbitSum.onFamilyCell E e F u a ≫
+      (OrbitSum.splitSquare F e).hom =
+    (OrbitSum.splitSquareOver E e u).hom ≫
+      a ▷ OrbitSum.split N (e.trans (componentMap F)) :=
+  OrbitSum.splitSquare_naturality E e F u a
+
+example (i : ActionOrbit k M.exactAction) :
+    OrbitSum.projection M i ◁ componentCellEquiv E F u a i ≫
+      (projectionSquare F (i := i) rfl).hom =
+    (projectionSquare E (Equiv.congr_fun u i)).hom ≫
+      a ▷ OrbitSum.projection N (componentMap F i) :=
+  projectionSquare_naturality E F u a i
+
 end Bundled
 
 #print axioms CategoryTheory.Semisimple.IsRetractOfFiniteSum.extend
@@ -114,9 +137,18 @@ end Bundled
 #print axioms ModuleEquivalence.orbitEquiv
 #print axioms ModuleEquivalence.componentEquivalence_trans
 #print axioms ModuleEquivalence.restrictionFullyFaithful
+#print axioms ModuleEquivalence.restrictionEquivalence
+#print axioms ModuleEquivalence.restrictionEquivalence_counit
 #print axioms ModuleEquivalence.restriction_isEquivalence
 #print axioms ModuleEquivalence.iso_iff_components
 #print axioms ModuleEquivalence.dual_summand
+#print axioms CategoryTheory.Bicategory.mateEquiv_naturality
+#print axioms IsInternalModuleDirectSum.assemblyIso_naturality
+#print axioms CatLib.TwoCategory.ModCat.componentMap_of_compIso
+#print axioms CatLib.TwoCategory.ModCat.componentMap_of_inverse
+#print axioms CatLib.TwoCategory.ModCat.projectionSquare_naturality
+#print axioms CatLib.TwoCategory.ModCat.OrbitSum.assembleSquare_naturality
+#print axioms CatLib.TwoCategory.ModCat.OrbitSum.splitSquare_naturality
 #print axioms CatLib.TwoCategory.ModCat.OrbitSum.splitSquare
 #print axioms CatLib.TwoCategory.ModCat.inclusionSquare_naturality
 #print axioms CatLib.TwoCategory.ModCat.iso_iff_components

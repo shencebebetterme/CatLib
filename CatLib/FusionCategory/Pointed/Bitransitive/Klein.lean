@@ -20,7 +20,6 @@ abbrev Bit := Multiplicative (ZMod 2)
 abbrev K := Bit × Bit
 abbrev u : Bit := Multiplicative.ofAdd 1
 abbrev Γ := K × Kᵐᵒᵖ
-local instance : Finite Kᵐᵒᵖ := Finite.of_injective MulOpposite.unop MulOpposite.unop_injective
 
 def subgroup : Subgroup Γ where
   carrier := {x | x.1.2 = x.2.unop.1}

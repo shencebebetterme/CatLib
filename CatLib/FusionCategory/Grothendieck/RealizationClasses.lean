@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Grothendieck.TableRealization
 public import CatLib.FusionCategory.Finiteness.TensorClasses
-public import CatLib.FusionCategory.Finiteness.BraidedClasses
+public import CatLib.TensorCategory.Ribbon.LinearEquivalence
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
 
 /-!

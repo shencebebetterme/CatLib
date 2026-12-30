@@ -7,6 +7,7 @@ module
 Every finite semisimple module category is a category of 1-morphisms.
 -/
 public import CatLib.CategoryTheory.Bicategory.HomModule.Retract
+public import CatLib.TensorCategory.Module.SemisimpleCat.Equivalence
 public import CatLib.FusionCategory.Ostrik.MultifusionRight
 
 @[expose] public section
@@ -350,32 +351,6 @@ theorem homToMod_isEquivalence (hR : CatLib.IsSeparableAlgebraObject R.X)
 end SplitAlgebra
 
 end Bicategory
-
-/-- An equivalence of finite semisimple module categories by a linear module functor is an
-equivalence in the bicategory of module categories. -/
-theorem SemisimpleModuleCat.nonempty_equivalence {k : Type w} [Field k] {A : Type u₁}
-    [Category.{v₁} A] [Preadditive A] [Linear k A] [MonoidalCategory A] [MonoidalPreadditive A]
-    [MonoidalLinear k A] {N M : SemisimpleModuleCat.{v, u} k A} (e : N.carrier ≌ M.carrier)
-    [e.functor.RightLinear A] [e.functor.Additive] [e.functor.Linear k] :
-    Nonempty (Bicategory.Equivalence N M) := by
-  let _ := CatLib.TensorCategory.inverseRightLinear (A := A) e
-  have : e.inverse.Additive := inferInstance
-  have : e.inverse.Linear k := inferInstance
-  let G₁ : RightModuleFunctor k A N.carrier M.carrier :=
-    { functor := e.functor
-      isRightExactLinear := ⟨inferInstance, inferInstance, inferInstance⟩ }
-  let G₂ : RightModuleFunctor k A M.carrier N.carrier :=
-    { functor := e.inverse
-      isRightExactLinear := ⟨inferInstance, inferInstance, inferInstance⟩ }
-  let i : SemisimpleModuleCat.compHom G₂ G₁ ≅ SemisimpleModuleCat.idHom M :=
-    RightModuleFunctor.isoMk e.counitIso fun m x => by
-      simp only [Functor.RightLinear.comp_μᵣ, Functor.comp_obj, Category.assoc]
-      exact (Category.comp_id _).trans (CatLib.TensorCategory.counit_isRightLinear e m x)
-  let j : SemisimpleModuleCat.idHom N ≅ SemisimpleModuleCat.compHom G₁ G₂ :=
-    RightModuleFunctor.isoMk e.unitIso fun y x => by
-      simp only [Functor.RightLinear.comp_μᵣ, Functor.comp_obj]
-      exact (CatLib.TensorCategory.unit_isRightLinear e y x).trans (Category.id_comp _).symm
-  exact ⟨Bicategory.Equivalence.mkOfAdjointifyCounit (a := N) (b := M) (f := G₁) (g := G₂) j i⟩
 
 namespace Bicategory.IsFiniteSemisimpleTwoCategory
 

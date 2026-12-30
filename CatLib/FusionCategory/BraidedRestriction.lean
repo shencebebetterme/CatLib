@@ -6,6 +6,7 @@ Created: 2026-12-30 11:28:25 +08:00
 module
 
 public import CatLib.FusionCategory.BraidedEmbedding
+public import CatLib.CategoryTheory.Monoidal.FullSubcategoryEquivalence
 
 /-! # Restricting a linear braided equivalence
 
@@ -41,12 +42,8 @@ def restrictIso (j : LinearBraidedEmbedding k C D) (P : ObjectProperty D) [P.IsM
 
 instance restrictIso_monoidal (j : LinearBraidedEmbedding k C D) (P : ObjectProperty D)
     [P.IsMonoidal] (h : ∀ X, P (j.F.obj X)) :
-    (j.restrictIso P h).hom.IsMonoidal := by
-  refine ⟨?_,fun X Y => ?_⟩
-  · change (𝟙 _ ≫ ε j.F) ≫ 𝟙 _ = ε j.F
-    simp
-  · change (𝟙 _ ≫ μ j.F X Y) ≫ 𝟙 _ = (𝟙 _ ⊗ₘ 𝟙 _) ≫ μ j.F X Y
-    simp
+    (j.restrictIso P h).hom.IsMonoidal :=
+  P.liftCompιIso_monoidal j.F h
 
 /-- The monoidal lift along the full image. -/
 def imageIso (j : LinearBraidedEmbedding k C D) (P : ObjectProperty D) [P.IsMonoidal]
@@ -116,31 +113,19 @@ variable (e : LinearBraidedEquivalence k C D)
 
 /-- Restrict along arbitrary corresponding full monoidal subcategories.
 Only the target property needs to be closed under isomorphism. -/
-def restrictTo : LinearBraidedEquivalence k S.FullSubcategory T.FullSubcategory := by
-  let j : LinearBraidedEmbedding k S.FullSubcategory D := {
-    F := S.ι ⋙ e.equiv.functor
-    ff := S.fullyFaithfulι.comp e.equiv.fullyFaithfulFunctor }
-  apply j.equivToImage T
-  intro Y
-  constructor
-  · intro hy
-    let c := e.equiv.counitIso.app Y
-    exact ⟨⟨e.equiv.inverse.obj Y,(h _).mp (T.prop_of_iso c.symm hy)⟩,⟨c⟩⟩
-  · rintro ⟨X,⟨i⟩⟩
-    exact T.prop_of_iso i ((h X.obj).mpr X.property)
+def restrictTo : LinearBraidedEquivalence k S.FullSubcategory T.FullSubcategory :=
+  { equiv := e.equiv.congrFullSubcategory (P := S) (Q := T) (funext fun X => propext (h X)) }
 
 @[simp] theorem restrictTo_obj (X : S.FullSubcategory) :
     ((e.restrictTo S T h).equiv.functor.obj X).obj = e.equiv.functor.obj X.obj := rfl
 
 /-- Compatibility with both full inclusions. -/
 def restrictToIso :
-    (e.restrictTo S T h).equiv.functor ⋙ T.ι ≅ S.ι ⋙ e.equiv.functor := Iso.refl _
+    (e.restrictTo S T h).equiv.functor ⋙ T.ι ≅ S.ι ⋙ e.equiv.functor :=
+  e.equiv.congrFullSubcategoryIso (P := S) (Q := T) (funext fun X => propext (h X))
 
-instance restrictToIso_monoidal : (e.restrictToIso S T h).hom.IsMonoidal := by
-  let j : LinearBraidedEmbedding k S.FullSubcategory D := {
-    F := S.ι ⋙ e.equiv.functor
-    ff := S.fullyFaithfulι.comp e.equiv.fullyFaithfulFunctor }
-  exact j.restrictIso_monoidal T (fun X => (h _).mpr X.property)
+instance restrictToIso_monoidal : (e.restrictToIso S T h).hom.IsMonoidal :=
+  e.equiv.congrFullSubcategoryIso_monoidal (P := S) (Q := T) (funext fun X => propext (h X))
 
 end LinearBraidedEquivalence
 end CatLib

@@ -29,9 +29,8 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
-universe v
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
-    {C D : Type*} [Category.{v} C] [Category.{v} D] [FusionCategory k C] [FusionCategory k D]
+    {C D : Type*} [Category* C] [Category* D] [FusionCategory k C] [FusionCategory k D]
     [BraidedCategory C] [BraidedCategory D] {F : C ⥤ D} [F.Braided] [F.Linear k]
     {R : D ⥤ C} [R.LaxMonoidal] (a : F ⊣ R) [a.IsMonoidal]
 

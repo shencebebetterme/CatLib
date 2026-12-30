@@ -11,7 +11,7 @@ public import CatLib.Modular.TwistComparison
 public import CatLib.FusionCategory.Braid.RibbonComparison
 public import CatLib.TensorCategory.Ribbon.EquivalenceTransport
 public import CatLib.FusionCategory.BraidedResize
-public import CatLib.FusionCategory.Finiteness.BraidedClasses
+public import CatLib.TensorCategory.Ribbon.LinearEquivalence
 
 /-! # Lifting a marked modular-data equivalence
 

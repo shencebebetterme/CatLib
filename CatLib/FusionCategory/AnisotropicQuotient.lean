@@ -28,8 +28,22 @@ set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 900000
 
-universe v
-variable {k : Type*} [Field k] {C D : Type*} [Category.{v} C] [Category.{v} D]
+/-- The counit in a semisimple target splits, so any functor can test
+triviality on the counit cover. The testing functor need not be additive. -/
+theorem IsDominant.isSumOfTensorUnits_of_counit (k : Type*) [Field k]
+    {C D B : Type*} [Category* C] [Category* D] [Category* B]
+    [FusionCategory k D] [TensorCategory k B]
+    {F : C ⥤ D} {R : D ⥤ C} (dom : IsDominant F) (a : F ⊣ R)
+    (T : D ⥤ B) (A : D) (u : IsSumOfTensorUnits (T.obj (F.obj (R.obj A)))) :
+    IsSumOfTensorUnits (T.obj A) := by
+  let := FusionCategory.projective k A
+  let := injective_of_projective A
+  have := dom.epi_counit a A
+  have : IsSplitEpi (a.counit.app A) := IsSplitEpi.mk'
+    ⟨Projective.factorThru (𝟙 A) _, Projective.factorThru_comp _ _⟩
+  exact u.quotient k (T.map (a.counit.app A))
+
+variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
     [FusionCategory k C] [BraidedCategory C] [FusionCategory k D] [BraidedCategory D]
 
 /-- Connectedness makes the unit invertible when the carrier is a sum of units. -/
@@ -65,10 +79,7 @@ theorem IsDominant.completelyAnisotropic_iff (dom : IsDominant F) :
   let := adj.rightAdjointLaxMonoidal
   have t : IsSumOfTensorUnits (F.obj (R.obj A)) :=
     h (R.mapMon.obj (Mon.mk A)).X (a.rightAdjoint adj)
-  let := FusionCategory.projective k A
-  let := injective_of_projective A
-  have := dom.epi_counit adj A
-  exact a.trivial_of_isSumOfTensorUnits (t.quotient k (adj.counit.app A))
+  exact a.trivial_of_isSumOfTensorUnits (dom.isSumOfTensorUnits_of_counit k adj (𝟭 D) A t)
 
 /-- For an exact sequence it suffices to test membership in the first
 functor's essential image. -/

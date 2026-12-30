@@ -32,12 +32,12 @@ variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
 
 example [BraidedFusionCategory k C] (r : RibbonStructure C) :
     r.IsModular k ↔ braidedCentralizer (⊤ : ObjectProperty C) = IsSumOfTensorUnits :=
-  r.isModular_iff_isMugerNondegenerate_over k
+  r.isModular_iff_trivialMuger k
 
 example [SphericalFusionCategory k C] : ModularFusionCategory k (Center C) :=
   SphericalFusionCategory.modularCenterOver k C
 
 #print axioms CatLib.RibbonStructure.isModular_iff_isMugerNondegenerate
 #print axioms CatLib.SphericalFusionCategory.modularCenter
-#print axioms CatLib.RibbonStructure.isModular_iff_isMugerNondegenerate_over
+#print axioms CatLib.RibbonStructure.isModular_iff_trivialMuger
 #print axioms CatLib.SphericalFusionCategory.modularCenterOver

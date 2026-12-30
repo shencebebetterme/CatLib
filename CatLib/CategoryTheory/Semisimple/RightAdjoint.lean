@@ -69,13 +69,8 @@ private theorem eval_surjective_rep (Y : C) (b : SimpleClass D) :
 omit [LocallyFinite k C] [F.Additive] [F.Linear k] in
 private theorem dim_rep (Y : C) (b : SimpleClass D) :
     Module.finrank k (b.rep ⟶ obj k F Y) = Module.finrank k (F.obj b.rep ⟶ Y) := by
-  let e : (b.rep ⟶ obj k F Y) ≃ₗ[k] (∀ i : Index k F Y, b.rep ⟶ i.1.rep) := {
-    toFun := fun f i => f ≫ biproduct.π (family k F Y) i
-    invFun := fun f => biproduct.lift (f := family k F Y) f
-    left_inv := fun _ => by ext; simp
-    right_inv := fun _ => by funext; simp
-    map_add' := fun _ _ => by funext; simp
-    map_smul' := fun _ _ => by funext; simp }
+  let e : (b.rep ⟶ obj k F Y) ≃ₗ[k] (∀ i : Index k F Y, b.rep ⟶ i.1.rep) :=
+    homBiproductLinearEquiv k b.rep (family k F Y)
   rw [e.finrank_eq, Module.finrank_pi_fintype, Fintype.sum_sigma]
   simp [simpleClass_hom_finrank k]
 
@@ -103,8 +98,8 @@ private theorem eval_bijective (X : D) (Y : C) : Function.Bijective (evaluate k 
   let (j : Fin n) : Simple (V j) := hV j
   let e' := F.mapIso e ≪≫ F.mapBiproduct V
   have dim : Module.finrank k (X ⟶ obj k F Y) = Module.finrank k (F.obj X ⟶ Y) := by
-    rw [((Linear.homCongr k e (Iso.refl _)).trans (homFromBiproductLinearEquiv k V _)).finrank_eq,
-      ((Linear.homCongr k e' (Iso.refl _)).trans (homFromBiproductLinearEquiv k _ _)).finrank_eq,
+    rw [((Linear.homCongr k e (Iso.refl _)).trans (biproductHomLinearEquiv k V _)).finrank_eq,
+      ((Linear.homCongr k e' (Iso.refl _)).trans (biproductHomLinearEquiv k _ _)).finrank_eq,
       Module.finrank_pi_fintype, Module.finrank_pi_fintype]
     exact Finset.sum_congr rfl fun j _ => dim_simple k F Y (V j)
   suffices surj : Function.Surjective (evaluate k F X Y) from

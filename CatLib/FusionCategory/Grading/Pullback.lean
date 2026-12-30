@@ -30,6 +30,14 @@ theorem hom_eq_zero_of_ne {g h : G} {X Y : C} (hx : γ.component k C g X)
   have ha : a ≠ 0 := fun q => hn (by rw [q,zero_comp])
   exact ne ((hx i ⟨a,ha⟩).symm.trans (hy i ⟨_,hn⟩))
 
+/-- A simple image with a specified label lies in the corresponding
+component. The source needs only zero morphisms. -/
+theorem component_obj_of_label {D : Type*} [Category* D] [HasZeroMorphisms D]
+    (F : D ⥤ C) (label : SimpleClass D → SimpleClass C)
+    (liftIso : ∀ i : SimpleClass D, F.obj i.rep ≅ (label i).rep) (i : SimpleClass D) :
+    γ.component k C (γ.degree (label i)) (F.obj i.rep) :=
+  (γ.component k C _).prop_of_iso (liftIso i).symm ((γ.component_simple_rep _ _).mpr rfl)
+
 variable {D : Type*} [Category* D] [FusionCategory k D] [Fintype (SimpleClass D)]
     (F : D ⥤ C) [F.Additive] [F.Faithful]
 
@@ -59,12 +67,6 @@ def pullbackOfDegrees (d : SimpleClass D → G)
 
 variable (label : SimpleClass D → SimpleClass C)
     (liftIso : ∀ i : SimpleClass D, F.obj i.rep ≅ (label i).rep)
-
-include liftIso in
-omit [Fintype (SimpleClass D)] [F.Monoidal] [F.Additive] [F.Faithful] in
-theorem component_obj_of_label (i : SimpleClass D) :
-    γ.component k C (γ.degree (label i)) (F.obj i.rep) :=
-  (γ.component k C _).prop_of_iso (liftIso i).symm ((γ.component_simple_rep _ _).mpr rfl)
 
 /-- A tensor functor taking simple objects to labelled simples pulls back any
 grading, even when its map on simple classes is many-to-one. -/

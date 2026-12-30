@@ -6,7 +6,7 @@ Created: 2026-12-30 04:16:58 +08:00
 module
 
 public import CatLib.Classification.Modular.ToricAction
-public import CatLib.FusionCategory.Finiteness.BraidedClasses
+public import CatLib.TensorCategory.Ribbon.LinearEquivalence
 
 /-! # Marked and unmarked toric ribbons
 

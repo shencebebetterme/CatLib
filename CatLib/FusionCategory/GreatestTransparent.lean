@@ -28,7 +28,7 @@ set_option maxHeartbeats 950000
 universe u v w
 variable {k : Type w} [Field k]
     {C : Type u} [Category.{v} C] [FusionCategory k C] [BraidedCategory C]
-    {D : Type*} [Category.{v} D] [FusionCategory k D] [BraidedCategory D]
+    {D : Type*} [Category* D] [FusionCategory k D] [BraidedCategory D]
 
 namespace CondensableAlgebraClass
 

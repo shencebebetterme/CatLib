@@ -6,7 +6,7 @@ Created: 2026-12-26 11:39:15 +08:00
 module
 
 public import CatLib.FusionCategory.Finiteness.BraidedBound
-public import CatLib.FusionCategory.Finiteness.BraidedClasses
+public import CatLib.TensorCategory.Ribbon.LinearEquivalence
 
 /-! # Rank finiteness for complex braided fusion categories
 

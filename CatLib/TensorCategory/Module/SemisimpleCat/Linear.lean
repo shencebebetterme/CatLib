@@ -4,7 +4,7 @@ Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
 public import CatLib.TensorCategory.Module.SemisimpleCat
-public import Mathlib.Algebra.Module.Submodule.Basic
+public import CatLib.TensorCategory.Module.ModuleFunctorLinear
 public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
 
 @[expose] public section
@@ -20,47 +20,41 @@ variable {k : Type w} [Field k] {A : Type u₁} [Category.{v₁} A] [Preadditive
   [MonoidalCategory A] [MonoidalPreadditive A] [MonoidalLinear k A]
   {M N : SemisimpleModuleCat.{v, u} k A}
 
+open MonoidalOpposite
+attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
+set_option backward.isDefEq.respectTransparency false
+
+local instance actionAdditive (N : SemisimpleModuleCat.{v, u} k A) (c : Aᴹᵒᵖ) :
+    (MonoidalLeftAction.actionLeft N.carrier c).Additive where
+  map_add {_ _ f g} := IsLinearRightAction.add_actionHomLeft (A := A) (k := k) f g c.unmop
+
+local instance actionLinear (N : SemisimpleModuleCat.{v, u} k A) (c : Aᴹᵒᵖ) :
+    (MonoidalLeftAction.actionLeft N.carrier c).Linear k where
+  map_smul f r := IsLinearRightAction.smul_actionHomLeft (A := A) r f c.unmop
+
+/-- Take the additive structure of the full subcategory of module functors. -/
+instance homPreadditive (M N : SemisimpleModuleCat.{v, u} k A) : Preadditive (M ⟶ N) :=
+  inferInstanceAs (Preadditive (RightModuleFunctor k A M.carrier N.carrier))
+
+/-- Scalars on the same full subcategory act pointwise. -/
+instance homLinear (M N : SemisimpleModuleCat.{v, u} k A) : Linear k (M ⟶ N) :=
+  inferInstanceAs (Linear k (RightModuleFunctor k A M.carrier N.carrier))
+
 /-- The zero transformation is a module transformation. -/
 theorem isRightLinear_zero (F G : M ⟶ N) :
-    NatTrans.IsRightLinear A (0 : F.functor ⟶ G.functor) := fun m c => by
-  have h : (0 : F.functor.obj m ⟶ G.functor.obj m) ⊵ᵣ c = 0 := by
-    simpa using IsLinearRightAction.smul_actionHomLeft (k := k) (A := A) (0 : k)
-      (0 : F.functor.obj m ⟶ G.functor.obj m) c
-  change (0 : F.functor.obj m ⟶ G.functor.obj m) ⊵ᵣ c ≫ _ =
-    _ ≫ (0 : F.functor.obj (m ⊙ᵣ c) ⟶ G.functor.obj (m ⊙ᵣ c))
-  rw [h, Limits.zero_comp, Limits.comp_zero]
+    NatTrans.IsRightLinear A (0 : F.functor ⟶ G.functor) :=
+  RightModuleFunctor.isRightLinear (0 : F ⟶ G)
 
 /-- A sum of module transformations is a module transformation. -/
 theorem isRightLinear_add {F G : M ⟶ N} {η θ : F.functor ⟶ G.functor}
     (hη : NatTrans.IsRightLinear A η) (hθ : NatTrans.IsRightLinear A θ) :
-    NatTrans.IsRightLinear A (η + θ) := fun m c => by
-  rw [NatTrans.app_add, NatTrans.app_add, IsLinearRightAction.add_actionHomLeft (k := k),
-    Preadditive.add_comp, Preadditive.comp_add, hη m c, hθ m c]
+    NatTrans.IsRightLinear A (η + θ) :=
+  RightModuleFunctor.isRightLinear
+    (RightModuleFunctor.homMk η hη + RightModuleFunctor.homMk θ hθ : F ⟶ G)
 
 /-- A scalar multiple of a module transformation is a module transformation. -/
 theorem isRightLinear_smul {F G : M ⟶ N} (r : k) {η : F.functor ⟶ G.functor}
-    (hη : NatTrans.IsRightLinear A η) : NatTrans.IsRightLinear A (r • η) := fun m c => by
-  rw [NatTrans.app_smul, NatTrans.app_smul, IsLinearRightAction.smul_actionHomLeft,
-    Linear.smul_comp, Linear.comp_smul, hη m c]
-
-/-- Module transformations are added pointwise. -/
-instance homPreadditive (M N : SemisimpleModuleCat.{v, u} k A) : Preadditive (M ⟶ N) where
-  homGroup F G :=
-    ({ carrier := {η | NatTrans.IsRightLinear A η}
-       zero_mem' := isRightLinear_zero F G
-       add_mem' := isRightLinear_add
-       smul_mem' := isRightLinear_smul } : Submodule k (F.functor ⟶ G.functor)).addCommGroup
-  add_comp _ _ _ f f' g := Subtype.ext (Preadditive.add_comp _ _ _ f.1 f'.1 g.1)
-  comp_add _ _ _ f g g' := Subtype.ext (Preadditive.comp_add _ _ _ f.1 g.1 g'.1)
-
-/-- Module transformations are multiplied by scalars pointwise. -/
-instance homLinear (M N : SemisimpleModuleCat.{v, u} k A) : Linear k (M ⟶ N) where
-  homModule F G :=
-    ({ carrier := {η | NatTrans.IsRightLinear A η}
-       zero_mem' := isRightLinear_zero F G
-       add_mem' := isRightLinear_add
-       smul_mem' := isRightLinear_smul } : Submodule k (F.functor ⟶ G.functor)).module
-  smul_comp _ _ _ r f g := Subtype.ext (Linear.smul_comp _ _ _ r f.1 g.1)
-  comp_smul _ _ _ f r g := Subtype.ext (Linear.comp_smul _ _ _ f.1 r g.1)
+    (hη : NatTrans.IsRightLinear A η) : NatTrans.IsRightLinear A (r • η) :=
+  RightModuleFunctor.isRightLinear (r • RightModuleFunctor.homMk η hη : F ⟶ G)
 
 end CategoryTheory.SemisimpleModuleCat

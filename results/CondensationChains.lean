@@ -6,8 +6,8 @@ Created: 2026-12-30 11:01:54 +08:00
 module
 
 public import CatLib.FusionCategory.AnisotropicQuotient
+public import CatLib.FusionCategory.BraidedQuotientFibers
 public import CatLib.FusionCategory.DominantLifting
-public import CatLib.FusionCategory.DominantRestriction
 public import CatLib.FusionCategory.DominantSequential
 public import CatLib.FusionCategory.EtaleChainTransport
 public import CatLib.FusionCategory.EtaleComponents
@@ -62,6 +62,14 @@ length. A longest chain ends at a maximal algebra. -/
 #check CondensableAlgebraClass.isMax_bot_iff_anisotropic
 #check CondensableAlgebraClass.exists_anisotropic_extension
 
+/-! An étale algebra has at most FPdim(A) augmentations. More generally,
+the number of algebra maps A → R(𝟙) for a monoidal adjunction F ⊣ R
+with F braided attains this bound exactly when F(A) is a sum of units.
+These tests allow disconnected A and arbitrary characteristic. -/
+
+#check IsEtaleAlgebraObject.card_augmentations_eq_iff
+#check TensorFunctor.card_hom_induced_eq_iff
+
 /-! ## Changing the base
 
 The local algebra remembers the map from the base. Forgetting that map
@@ -76,20 +84,42 @@ attainable on the way to a maximal endpoint agree. -/
 #check LocalModules.terminalSeries_iff
 #check LinearBraidedEquivalence.terminalSeriesEquiv
 
+/-! ## Dominant tensor functors over arbitrary fields
+
+Here C is a multitensor category, D is a finite multitensor category,
+and F ⊣ R is a monoidal adjunction with F dominant. Preservation of
+separability for all algebras reduces to the induced unit R(𝟙).
+
+If F is braided, R compares commutative extensions over any fixed base.
+For linear braided F, right modules and local modules over every
+commutative B in D correspond to those over R(B). When R(𝟙) is separable,
+the comparison of extensions restricts to connected étale targets.
+
+[Examples over arbitrary fields](../Tests/DominantVacuum.lean) -/
+
+#check IsDominant.rightAdjoint_preserves_separability_iff
+#check IsDominant.commMon_extensions
+#check IsDominant.exists_forgetIso
+#check IsDominant.rightModules_rightAdjoint
+#check IsDominant.localModules_rightAdjoint
+#check IsDominant.connectedEtale_extensions
+#check IsDominant.lift_algebraMap
+
 /-! ## Braided tensor functors in characteristic zero
 
-For a linear braided tensor functor F, a monoidal adjunction F ⊣ R
-makes R preserve connected étale algebras. If F is fully faithful,
+Return to braided fusion categories over an algebraically closed field
+of characteristic zero. For a braided tensor functor F, a monoidal
+adjunction F ⊣ R makes R preserve étale algebras. Assume now that F
+is linear. Then R also preserves connectedness. If F is fully faithful,
 F(R(B)) gives the greatest class in the image below [B]. If F is dominant,
 R identifies connected étale algebras in the target with connected étale
 extensions of R(𝟙) in the source, including the structure map.
 Complete anisotropy of the target can be tested on carriers in the source. -/
 
+#check IsEtaleAlgebraObject.rightAdjoint
 #check IsConnectedEtaleAlgebraObject.rightAdjoint
 #check CondensableAlgebraClass.exists_greatest
-#check IsDominant.exists_forgetIso
 #check IsDominant.connectedEtale_under
-#check IsDominant.localModules_rightAdjoint
 #check IsDominant.terminalSeries_rightAdjoint_iff
 #check IsDominant.isMax_induced_iff
 #check IsDominant.completelyAnisotropic_iff
@@ -141,3 +171,62 @@ greatest index, with a factorization through every such functor.
 #check IsDominant.restriction_le_in_stages
 #check exists_weakly_terminal_braided_quotient
 #check exists_common_multiple_braided_indices
+
+/-! ## Comparing quotients over the source
+
+Over any field, a comparison between two braided quotients consists
+of a tensor functor and a monoidal natural isomorphism over the source.
+The comparison inherits additivity, linearity and compatibility with
+the braiding. Every endomorphism is invertible, and quotients of a
+target correspond to quotients under the original arrow.
+
+[Examples](../Tests/BraidedQuotient.lean) -/
+
+#check IsDominant.additive_of_comp
+#check IsDominant.linear_of_comp
+#check IsDominant.braided_of_triangle
+#check IsDominant.isEquivalence_of_fixed_images
+#check BraidedQuotient.Triangle.isIso_iff
+#check BraidedQuotient.isIso_iff_nonempty_reverse
+#check BraidedQuotient.nonempty_iso_iff
+#check BraidedQuotient.underEquivalence
+#check BraidedQuotient.Triangle.fiberEquiv
+
+/-! Over an algebraically closed field of characteristic zero,
+the induced algebra represents a dominant
+linear braided tensor functor up to equivalence over the source.
+A specified algebra map lifts to a comparison triangle. Two lifts of
+the same map admit a unique compatible monoidal isomorphism.
+Different algebra maps distinguish different arrows. -/
+
+#check IsDominant.isEquivalence_factor_iff_globalFPDim
+#check IsDominant.factor_iff_induced_le
+#check IsDominant.factor_of_algebraMap
+#check IsDominant.factorAlgebraMap_eq_iff_unique
+#check TensorFunctor.factorAlgebraMap_comp
+#check IsDominant.isEquivalence_iff_isIso_factorAlgebraMap
+#check IsDominant.equivalence_of_induced_iso
+#check BraidedQuotient.transparentEquivalence
+
+/-! ## Weak terminality and the index
+
+Weak terminality of Q means every quotient admits a comparison to Q.
+Equivalently, Q trivializes all transparent étale algebras. The
+automorphism group of Q has order equal to its index. Comparisons to Q
+extend along arbitrary arrows, with the number of extensions given by
+the relative index. These consequences are developed in CatLib. -/
+
+#check IsWeaklyTerminalBraidedQuotient.comparison
+#check IsWeaklyTerminalBraidedQuotient.isEquivalence_of_triangle
+#check IsDominant.weaklyTerminal_iff_isEquivalence
+#check IsDominant.weaklyTerminal_iff_etale
+#check IsDominant.weaklyTerminal_iff_mugerCenter
+#check IsDominant.weaklyTerminal_iff_maximal_induced
+#check IsDominant.weaklyTerminal_iff_greatest_index
+#check BraidedQuotient.card_hom_eq_iff
+#check BraidedQuotient.card_fiber
+#check BraidedQuotient.card_aut
+#check BraidedQuotient.exists_post_automorphism
+#check BraidedQuotient.injective_iff
+#check BraidedQuotient.coseparator_iff
+#check BraidedQuotient.terminal_iff

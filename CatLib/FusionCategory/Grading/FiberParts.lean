@@ -65,9 +65,10 @@ theorem fiberPart_map {X Y : C} (f : X ⟶ Y) :
   SupportedPart.partition_map (ss) _ (T := {i | p (γ.degree i) = h}) (γ.blocks_disjoint d)
     cover (fun x => γ.homogeneousPart (d x)) f
 
-variable {D : Type*} [Category* D] [FusionCategory k D] [Fintype (SimpleClass D)]
-    (δ : FusionGrading k D H) (F : C ⥤ D) [F.Additive]
-    (graded : ∀ i, δ.component k D (p (γ.degree i)) (F.obj i.rep))
+variable {l : Type*} [Field l] [IsAlgClosed l]
+    {D : Type*} [Category* D] [FusionCategory l D] [Fintype (SimpleClass D)]
+    (δ : FusionGrading l D H) (F : C ⥤ D) [F.Additive]
+    (graded : ∀ i, δ.component l D (p (γ.degree i)) (F.obj i.rep))
 
 include cover graded in
 theorem degreeProjector_image (X : C) :
@@ -80,7 +81,7 @@ fiber to the indicated part of the target, naturally in the object. -/
 def fiberPartIso :
     SupportedPart.projection (γ.fiberPart p h d cover) ⋙ F ≅
       F ⋙ SupportedPart.projection (δ.homogeneousPart h) :=
-  SupportedPart.projectionIso (ss) (IsMultifusionCategory.semisimple (C := D) k)
+  SupportedPart.projectionIso (ss) (IsMultifusionCategory.semisimple (C := D) l)
     (S := {i | p (γ.degree i) = h}) (T := {j | δ.degree j = h})
     F ((δ.degreeProjector_map_iff (γ.coarsen p) F).mpr graded h)
     (γ.fiberPart p h d cover) (δ.homogeneousPart h)
@@ -95,10 +96,10 @@ theorem fiberPartIso_hom_ι (X : C) :
 
 include cover graded in
 theorem homogeneousPart_fpDim_image [F.Monoidal] (X : C) :
-    fusionFPDim k (δ.homogeneousPart h (F.obj X)).obj =
+    fusionFPDim l (δ.homogeneousPart h (F.obj X)).obj =
       ∑ x, fusionFPDim k (γ.homogeneousPart (d x) X).obj :=
-  (fusionFPDim_iso k ((γ.fiberPartIso p h d cover δ F graded).app X).symm).trans
-    ((fusionFPDim_monoidal k F _).trans (fusionFPDim_biproduct k (fun x =>
+  (fusionFPDim_iso l ((γ.fiberPartIso p h d cover δ F graded).app X).symm).trans
+    ((fusionFPDim_monoidal_between k l F _).trans (fusionFPDim_biproduct k (fun x =>
       (γ.homogeneousPart (d x) X).obj)))
 
 variable {V : D ⥤ C} (a : F ⊣ V)
@@ -122,7 +123,7 @@ theorem degreeProjector_adjoint (Y : D) :
 def adjointFiberPartIso :
     SupportedPart.projection (δ.homogeneousPart h) ⋙ V ≅
       V ⋙ SupportedPart.projection (γ.fiberPart p h d cover) :=
-  SupportedPart.projectionIso (IsMultifusionCategory.semisimple (C := D) k) (ss)
+  SupportedPart.projectionIso (IsMultifusionCategory.semisimple (C := D) l) (ss)
     (T := {i | p (γ.degree i) = h}) (S := {j | δ.degree j = h})
     V (γ.degreeProjector_adjoint_coarsen p h δ F graded a)
     (δ.homogeneousPart h) (γ.fiberPart p h d cover)

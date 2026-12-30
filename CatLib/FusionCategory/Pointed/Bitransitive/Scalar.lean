@@ -39,10 +39,7 @@ local notation "ModP" => RightModules P.alg.X
 local notation "m" => RightModules.regular P.alg.X
 
 attribute [local instance] Abelian.hasFiniteBiproducts monoidalOppositeLeftAction
-local instance : LinearModuleCategory (Untwisted k Γ) (RightModules P.alg.X) k :=
-  RightModules.linearModuleCategory k P.alg.X
-local instance : Simple (RightModules.regular P.alg.X) := P.regular_simple
-
+attribute [local instance] SubgroupDatum.linearModule SubgroupDatum.regular_simple
 
 theorem square_scalar {X Y : T} {a b : Γ} (ha : a ∈ P.H) (hb : b ∈ P.H) (ab : a*b=b*a)
     (e : X ≅ D a) (d : Y ≅ D b) (f : X ⊙ₗ m ⟶ m) (g : Y ⊙ₗ m ≅ m) :

@@ -9,7 +9,7 @@ public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.FusionCategory.Dimension.TensorAdjunction
 public import CatLib.TensorCategory.Module.SeparableFunctor
 public import CatLib.TensorCategory.BraidedAutoequivalence
-public import Mathlib.CategoryTheory.Monoidal.CommMon_
+public import CatLib.CategoryTheory.Monoidal.CommMonTransport
 
 /-! # Transport of étale and Lagrangian algebras
 
@@ -53,10 +53,9 @@ theorem IsConnectedEtaleAlgebraObject.map (F : C ⥤ D) [F.Braided] [F.Additive]
 theorem IsConnectedEtaleAlgebraObject.of_iso {A B : C} [MonObj A] [MonObj B]
     (e : A ≅ B) [IsMonHom e.hom] (h : IsConnectedEtaleAlgebraObject k A) :
     IsConnectedEtaleAlgebraObject k B := by
-  refine ⟨⟨⟨?_⟩, h.1.2.of_iso e⟩, (Linear.homCongr k (Iso.refl (𝟙_ C)) e).finrank_eq.symm.trans h.2⟩
-  apply (cancel_epi (e.hom ⊗ₘ e.hom)).mp
-  rw [BraidedCategory.braiding_naturality_assoc, ← IsMonHom.mul_hom,
-    ← Category.assoc, h.1.1.mul_comm]
+  let := h.1.1
+  exact ⟨⟨IsCommMonObj.of_epi_tensor e.hom, h.1.2.of_iso e⟩,
+    (Linear.homCongr k (Iso.refl (𝟙_ C)) e).finrank_eq.symm.trans h.2⟩
 
 section Fusion
 variable {V W : Type*} [Category* V] [Category* W] [FusionCategory k V] [FusionCategory k W]

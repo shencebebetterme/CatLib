@@ -7,6 +7,7 @@ module
 
 public import CatLib.CategoryTheory.Linear.TensorGenerators
 public import CatLib.FusionCategory.Grading.ComponentFactorSystem
+import CatLib.FusionCategory.Grading.DegreeProjector
 public import CatLib.FusionCategory.Equivalence
 
 /-! # Reconstruction from homogeneous objects
@@ -106,14 +107,9 @@ variable {γ δ}
 /-- A graded tensor equivalence reflects degrees as well as preserving them.
 A nonzero simple summand of `X` remains nonzero in its image. -/
 theorem GradedEquivalence.component_iff (e : γ.GradedEquivalence δ) (g : G) (X : C) :
-    δ.component k D g (e.equiv.functor.obj X) ↔ γ.component k C g X := by
-  refine ⟨fun h i hi => ?_,e.preserves g X⟩
-  obtain ⟨f,hf⟩ := hi
-  have hj := e.preserves _ _ ((γ.component_simple_rep (γ.degree i) i).mpr rfl)
-  by_contra ne
-  exact hf (e.equiv.functor.map_injective
-    ((δ.hom_eq_zero_of_ne hj h ne (e.equiv.functor.map f)).trans
-      (e.equiv.functor.map_zero _ _).symm))
+    δ.component k D g (e.equiv.functor.obj X) ↔ γ.component k C g X :=
+  (δ.component_iff_map γ e.equiv.functor (fun i =>
+    e.preserves _ _ ((γ.component_simple_rep _ i).mpr rfl)) g X).symm
 
 variable {E : Type*} [Category* E] [FusionCategory k E] [Fintype (SimpleClass E)]
     {J : Type*} [Category* J] [FusionCategory k J] [Fintype (SimpleClass J)]
@@ -132,9 +128,7 @@ def refl (γ : FusionGrading k C G) : γ.GradedEquivalence γ where
 /-- The inverse is again graded since a graded equivalence reflects support. -/
 def symm (e : γ.GradedEquivalence δ) : δ.GradedEquivalence γ where
   equiv := e.equiv.symm
-  additive := by
-    let := preservesBinaryBiproducts_of_preservesBinaryCoproducts e.equiv.inverse
-    exact e.equiv.inverse.additive_of_preservesBinaryBiproducts
+  additive := e.equiv.inverse.additive_of_preserves_binary_products
   linear := inferInstanceAs (e.equiv.inverse.Linear k)
   monoidal := e.equiv.inverseMonoidal
   preserves g Y h := (e.component_iff g _).mp

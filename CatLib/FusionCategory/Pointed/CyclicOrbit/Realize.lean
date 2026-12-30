@@ -39,7 +39,6 @@ local notation "S₀" => Subtype.val (canonicalCopy (𝕜 := k) G)
 namespace TwoFactors
 
 variable (k)
-local instance : Finite Gᵐᵒᵖ := Finite.of_injective MulOpposite.unop MulOpposite.unop_injective
 
 theorem realize (P : SubgroupDatum (trivialTwist k (G × Gᵐᵒᵖ)))
     (adm : Bitransitive.Admissible P.H P.ψ (left G).range (right G).range)

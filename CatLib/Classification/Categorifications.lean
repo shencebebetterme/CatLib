@@ -42,12 +42,12 @@ abbrev Braidings := Σ P : Subtype W, BraidedCategory P.val.carrier
 abbrev Ribbons := Σ P : Subtype W, RibbonChoices P.val.carrier
 
 def braidedRelation : Setoid (Braidings W) :=
-  @LinearBraidedEquivalence.familySetoid ℂ _ _ (fun P : Braidings W => P.1.val.carrier)
-    _ _ (fun P => P.2)
+  letI : ∀ P : Braidings W, BraidedCategory P.1.val.carrier := fun P => P.2
+  LinearBraidedEquivalence.familySetoid ℂ (fun P : Braidings W => P.1.val.carrier)
 
 def ribbonRelation : Setoid (Ribbons W) :=
-  @RibbonStructure.familySetoid ℂ _ _ (fun P : Ribbons W => P.1.val.carrier)
-    _ _ (fun P => P.2.1) (fun P => P.2.2)
+  letI : ∀ P : Ribbons W, BraidedCategory P.1.val.carrier := fun P => P.2.1
+  RibbonStructure.familySetoid ℂ (C := fun P : Ribbons W => P.1.val.carrier) (fun P => P.2.2)
 
 /-- Tensor, braided and ribbon equivalence classes, in that order. -/
 def counts : ℕ × ℕ × ℕ :=

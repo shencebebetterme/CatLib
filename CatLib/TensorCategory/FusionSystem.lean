@@ -129,7 +129,7 @@ theorem dual_dual_of_split
   have h1 := fusionCoeff_unit_of_split k hsplit a (dual k a)
   rw [ite_eq_left rfl, fusionMultiplicity, finrank_hom_symm_of_split k hsplit,
     (Linear.homCongr k (Iso.refl (a.rep ⊗ (dual k a).rep)) e).finrank_eq,
-    (tensorRightHomLinearEquiv (k := k) a.rep (dual k a).rep ((dual k a).rep)ᘁ (𝟙_ C)).finrank_eq,
+    (CatLib.tensorRightHomLinearEquiv k a.rep (dual k a).rep ((dual k a).rep)ᘁ (𝟙_ C)).finrank_eq,
     (Linear.homCongr k (Iso.refl a.rep) (λ_ (((dual k a).rep)ᘁ : C) ≪≫ e'.symm)).finrank_eq,
     finrank_hom_out k hsplit] at h1
   by_contra hne
@@ -147,7 +147,7 @@ theorem fusionCoeff_frobenius_of_split
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := C)
   obtain ⟨e⟩ := nonempty_dual_out_iso k a (a.rep)ᘁ
   rw [fusionMultiplicity, fusionMultiplicity,
-    ← (tensorLeftHomLinearEquiv (k := k) c.rep a.rep (a.rep)ᘁ b.rep).finrank_eq,
+    ← (CatLib.tensorLeftHomLinearEquiv k c.rep a.rep (a.rep)ᘁ b.rep).finrank_eq,
     finrank_hom_symm_of_split k hsplit ((a.rep)ᘁ ⊗ c.rep) b.rep]
   exact (Linear.homCongr k (Iso.refl b.rep) (whiskerRightIso e c.rep)).finrank_eq
 

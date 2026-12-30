@@ -46,7 +46,7 @@ theorem sum_of_additive [LocallyFinite ℂ M]
   rw [add e]
   have h (i : SimpleClass M) : Module.finrank ℂ (Y ⟶ i.rep) =
       ∑ j, if v j = i then 1 else 0 := by
-    rw [((Linear.homCongr ℂ e (Iso.refl _)).trans (homFromBiproductLinearEquiv ℂ _ _)).finrank_eq,
+    rw [((Linear.homCongr ℂ e (Iso.refl _)).trans (biproductHomLinearEquiv ℂ _ _)).finrank_eq,
       Module.finrank_pi_fintype]
     apply Finset.sum_congr rfl
     intro j _

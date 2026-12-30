@@ -40,7 +40,7 @@ example (h : IsMugerNondegenerate C) : TensorCategory.globalDim k C ≠ 0 :=
   FusionCategory.intrinsicDim_ne_zero_of_nondegenerate k h
 
 example (r : RibbonStructure C) : r.IsModular k ↔ IsMugerNondegenerate C :=
-  r.isModular_iff_isMugerNondegenerate_over k
+  r.isModular_iff_trivialMuger k
 
 example : S.centralizer.centralizer = S ⊔ (⊤ : ClosedSimpleClasses k C).centralizer :=
   S.doubleCentralizer
@@ -76,7 +76,7 @@ end
 
 #print axioms fusionCategory_center_iff
 #print axioms FusionCategory.intrinsicDim_ne_zero_of_nondegenerate
-#print axioms RibbonStructure.isModular_iff_isMugerNondegenerate_over
+#print axioms RibbonStructure.isModular_iff_trivialMuger
 #print axioms ClosedSimpleClasses.doubleCentralizer
 #print axioms ClosedSimpleClasses.fpDim_mul_centralizer
 #print axioms ClosedSimpleClasses.pointed_factor_dimensions

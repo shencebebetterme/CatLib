@@ -5,6 +5,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 module
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Image
+public import CatLib.CategoryTheory.Monoidal.LaxTensorLift
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
 public import Mathlib.CategoryTheory.EssentialImage
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero
@@ -134,14 +135,7 @@ monoidal. -/
 @[reducible]
 noncomputable def liftMonoidal (P : ObjectProperty M) [P.IsMonoidal] (F : A ⥤ M) [F.Monoidal]
     (hF : ∀ X, P (F.obj X)) : (P.lift F hF).Monoidal :=
-  Functor.CoreMonoidal.toMonoidal
-    { εIso := P.isoMk (Functor.Monoidal.εIso F)
-      μIso := fun X Y => P.isoMk (Functor.Monoidal.μIso F X Y)
-      μIso_hom_natural_left := fun f X => P.ι.map_injective (by simp)
-      μIso_hom_natural_right := fun X f => P.ι.map_injective (by simp)
-      associativity := fun X Y Z => P.ι.map_injective (by simp)
-      left_unitality := fun X => P.ι.map_injective (by simp)
-      right_unitality := fun X => P.ι.map_injective (by simp) }
+  CatLib.monoidalLift P F hF
 
 end Lift
 

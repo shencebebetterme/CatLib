@@ -8,6 +8,7 @@ public import CatLib.CategoryTheory.Semisimple.SeparableMonad
 public import CatLib.TwoCategory.Suspension.ModDirectSums
 
 @[expose] public section
+attribute [local instance] CategoryTheory.MonoidalCategory.MonoidalLeftAction.monoidalOppositeLeftAction
 open CatLib
 /-!
 # Separable monads on finite semisimple module categories split
@@ -27,6 +28,7 @@ open CategoryTheory.Semisimple
 open scoped MonoidalRightAction
 
 namespace CategoryTheory.SemisimpleModuleCat
+set_option backward.isDefEq.respectTransparency false
 
 variable {k : Type w} [Field k] {A : Type u₁} [Category.{v₁} A] [Preadditive A] [Linear k A]
   [MonoidalCategory A] [MonoidalPreadditive A] [MonoidalLinear k A]
@@ -36,31 +38,31 @@ variable {M : SemisimpleModuleCat.{v, u} k A} (p : M ⟶ M) [MonObj p]
 /-- Forgetting the action sends a module monad to the monad of its underlying functor. -/
 abbrev underlyingMonad : Monad M.carrier where
   toFunctor := p.functor
-  η := (monadUnit p).1
-  μ := (monadMul p).1
-  assoc X := (congr_app (congrArg Subtype.val (MonObj.mul_assoc p)) X).trans (Category.id_comp _)
-  left_unit X := congr_app (congrArg Subtype.val (MonObj.mul_one p)) X
-  right_unit X := congr_app (congrArg Subtype.val (MonObj.one_mul p)) X
+  η := (monadUnit p).hom.hom
+  μ := (monadMul p).hom.hom
+  assoc X := (congr_app (congrArg RightModuleFunctor.natTrans (MonObj.mul_assoc p)) X).trans (Category.id_comp _)
+  left_unit X := congr_app (congrArg RightModuleFunctor.natTrans (MonObj.mul_one p)) X
+  right_unit X := congr_app (congrArg RightModuleFunctor.natTrans (MonObj.one_mul p)) X
 
 open Functor.LaxRightLinear Functor.OplaxRightLinear Functor.RightLinear
 
 /-- The unit commutes with the lineators. -/
 theorem unit_app_act (m : M.carrier) (c : A) :
-    (monadUnit p).1.app (m ⊙ᵣ c) ≫ δᵣ p.functor m c = (monadUnit p).1.app m ⊵ᵣ c := by
-  have h : (monadUnit p).1.app m ⊵ᵣ c ≫ μᵣ p.functor m c =
-      μᵣ (𝟭 M.carrier) m c ≫ (monadUnit p).1.app (m ⊙ᵣ c) := (monadUnit p).2 m c
-  have h' : (monadUnit p).1.app m ⊵ᵣ c ≫ μᵣ p.functor m c =
-      (monadUnit p).1.app (m ⊙ᵣ c) := h.trans (Category.id_comp _)
+    (monadUnit p).hom.hom.app (m ⊙ᵣ c) ≫ δᵣ p.functor m c = (monadUnit p).hom.hom.app m ⊵ᵣ c := by
+  have h : (monadUnit p).hom.hom.app m ⊵ᵣ c ≫ μᵣ p.functor m c =
+      μᵣ (𝟭 M.carrier) m c ≫ (monadUnit p).hom.hom.app (m ⊙ᵣ c) := RightModuleFunctor.isRightLinear (monadUnit p) m c
+  have h' : (monadUnit p).hom.hom.app m ⊵ᵣ c ≫ μᵣ p.functor m c =
+      (monadUnit p).hom.hom.app (m ⊙ᵣ c) := h.trans (Category.id_comp _)
   rw [← h', Category.assoc, μᵣ_comp_δᵣ, Category.comp_id]
 
 /-- The multiplication commutes with the lineators. -/
 theorem mul_app_act (m : M.carrier) (c : A) :
-    (monadMul p).1.app (m ⊙ᵣ c) ≫ δᵣ p.functor m c =
+    (monadMul p).hom.hom.app (m ⊙ᵣ c) ≫ δᵣ p.functor m c =
       p.functor.map (δᵣ p.functor m c) ≫ δᵣ p.functor (p.functor.obj m) c ≫
-        (monadMul p).1.app m ⊵ᵣ c := by
-  have h : (monadMul p).1.app m ⊵ᵣ c ≫ μᵣ p.functor m c =
+        (monadMul p).hom.hom.app m ⊵ᵣ c := by
+  have h : (monadMul p).hom.hom.app m ⊵ᵣ c ≫ μᵣ p.functor m c =
       (μᵣ p.functor (p.functor.obj m) c ≫ p.functor.map (μᵣ p.functor m c)) ≫
-        (monadMul p).1.app (m ⊙ᵣ c) := (monadMul p).2 m c
+        (monadMul p).hom.hom.app (m ⊙ᵣ c) := RightModuleFunctor.isRightLinear (monadMul p) m c
   rw [← cancel_mono (μᵣ p.functor m c)]
   simp only [Category.assoc, δᵣ_comp_μᵣ, Category.comp_id, h]
   rw [δᵣ_comp_μᵣ_assoc, ← p.functor.map_comp_assoc, δᵣ_comp_μᵣ, p.functor.map_id,
@@ -70,12 +72,12 @@ theorem mul_app_act (m : M.carrier) (c : A) :
 abbrev algMap (X : (underlyingMonad p).Algebra) : p.functor.obj X.A ⟶ X.A := X.a
 
 /-- The unit law of an algebra. -/
-theorem unit_algMap (X : (underlyingMonad p).Algebra) : (monadUnit p).1.app X.A ≫ algMap p X = 𝟙
+theorem unit_algMap (X : (underlyingMonad p).Algebra) : (monadUnit p).hom.hom.app X.A ≫ algMap p X = 𝟙
     X.A := X.unit
 
 /-- The associativity law of an algebra. -/
 theorem mul_algMap (X : (underlyingMonad p).Algebra) :
-    (monadMul p).1.app X.A ≫ algMap p X = p.functor.map (algMap p X) ≫ algMap p X := X.assoc
+    (monadMul p).hom.hom.app X.A ≫ algMap p X = p.functor.map (algMap p X) ≫ algMap p X := X.assoc
 
 /-- A morphism of algebras commutes with the structure morphisms. -/
 theorem map_algMap {X Y : (underlyingMonad p).Algebra} (f : X ⟶ Y) :
@@ -87,11 +89,11 @@ def algAct (X : (underlyingMonad p).Algebra) (c : A) : (underlyingMonad p).Algeb
   A := X.A ⊙ᵣ c
   a := δᵣ p.functor X.A c ≫ algMap p X ⊵ᵣ c
   unit := by
-    change (monadUnit p).1.app (X.A ⊙ᵣ c) ≫ δᵣ p.functor X.A c ≫ algMap p X ⊵ᵣ c = 𝟙 _
+    change (monadUnit p).hom.hom.app (X.A ⊙ᵣ c) ≫ δᵣ p.functor X.A c ≫ algMap p X ⊵ᵣ c = 𝟙 _
     rw [reassoc_of% unit_app_act p X.A c, ← comp_actionHomLeft, unit_algMap]
     exact id_actionHomLeft _ _
   assoc := by
-    change (monadMul p).1.app (X.A ⊙ᵣ c) ≫ δᵣ p.functor X.A c ≫ algMap p X ⊵ᵣ c =
+    change (monadMul p).hom.hom.app (X.A ⊙ᵣ c) ≫ δᵣ p.functor X.A c ≫ algMap p X ⊵ᵣ c =
       p.functor.map (δᵣ p.functor X.A c ≫ algMap p X ⊵ᵣ c) ≫ δᵣ p.functor X.A c ≫
         algMap p X ⊵ᵣ c
     rw [reassoc_of% mul_app_act p X.A c, ← comp_actionHomLeft, p.functor.map_comp,
@@ -173,8 +175,8 @@ def freeRightLinear : (underlyingMonad p).free.RightLinear A :=
   let e : ∀ (m : M.carrier) (c : A), algAct p ((underlyingMonad p).free.obj m) c ≅ (underlyingMonad
       p).free.obj (m ⊙ᵣ c) :=
     fun m c => Monad.Algebra.isoMk (μᵣIso p.functor m c) (by
-      change p.functor.map (μᵣ p.functor m c) ≫ (monadMul p).1.app (m ⊙ᵣ c) =
-        (δᵣ p.functor (p.functor.obj m) c ≫ (monadMul p).1.app m ⊵ᵣ c) ≫ μᵣ p.functor m c
+      change p.functor.map (μᵣ p.functor m c) ≫ (monadMul p).hom.hom.app (m ⊙ᵣ c) =
+        (δᵣ p.functor (p.functor.obj m) c ≫ (monadMul p).hom.hom.app m ⊵ᵣ c) ≫ μᵣ p.functor m c
       rw [← cancel_mono (δᵣ p.functor m c)]
       simp only [Category.assoc, μᵣ_comp_δᵣ, Category.comp_id, mul_app_act p m c]
       rw [← p.functor.map_comp_assoc, μᵣ_comp_δᵣ, p.functor.map_id, Category.id_comp])
@@ -234,11 +236,11 @@ variable {p} (Δ : SeparabilitySection p)
 
 /-- Forgetting the action preserves both linearity laws of a separability section. -/
 def underlyingSeparation : MonadSeparation (underlyingMonad p) where
-  sectionMap := (show p ⟶ p ≫ p from Δ.sec).1
-  section_mul X := congr_app (congrArg Subtype.val Δ.sec_mul) X
-  left_linear X := (congr_app (congrArg Subtype.val Δ.bimodule.2) X).trans
+  sectionMap := (show p ⟶ p ≫ p from Δ.sec).hom.hom
+  section_mul X := congr_app (congrArg RightModuleFunctor.natTrans Δ.sec_mul) X
+  left_linear X := (congr_app (congrArg RightModuleFunctor.natTrans Δ.bimodule.2) X).trans
     (congrArg (_ ≫ ·) (Category.id_comp _))
-  right_linear X := (congr_app (congrArg Subtype.val Δ.bimodule.1) X).trans
+  right_linear X := (congr_app (congrArg RightModuleFunctor.natTrans Δ.bimodule.1) X).trans
     (congrArg (_ ≫ ·) (Category.id_comp _))
 
 /-- The section of the action commutes with the lineators. -/
@@ -246,13 +248,13 @@ theorem liftMap_act (X : (underlyingMonad p).Algebra) (a : A) :
     (underlyingSeparation Δ).liftMap X ⊵ᵣ a ≫ μᵣ p.functor X.A a =
       (underlyingSeparation Δ).liftMap (algAct p X a) := by
   let c : p ⟶ p ≫ p := Δ.sec
-  change ((monadUnit p).1.app X.A ≫ c.1.app X.A ≫ p.functor.map (algMap p X)) ⊵ᵣ a ≫
-    μᵣ p.functor X.A a = (monadUnit p).1.app (X.A ⊙ᵣ a) ≫ c.1.app (X.A ⊙ᵣ a) ≫
+  change ((monadUnit p).hom.hom.app X.A ≫ c.hom.hom.app X.A ≫ p.functor.map (algMap p X)) ⊵ᵣ a ≫
+    μᵣ p.functor X.A a = (monadUnit p).hom.hom.app (X.A ⊙ᵣ a) ≫ c.hom.hom.app (X.A ⊙ᵣ a) ≫
       p.functor.map (algMap p (algAct p X a))
-  have hc : c.1.app X.A ⊵ᵣ a ≫ μᵣ p.functor (p.functor.obj X.A) a ≫
-      p.functor.map (μᵣ p.functor X.A a) = μᵣ p.functor X.A a ≫ c.1.app (X.A ⊙ᵣ a) := c.2 X.A a
-  have hc' : c.1.app X.A ⊵ᵣ a ≫ μᵣ p.functor (p.functor.obj X.A) a =
-      μᵣ p.functor X.A a ≫ c.1.app (X.A ⊙ᵣ a) ≫ p.functor.map (δᵣ p.functor X.A a) := by
+  have hc : c.hom.hom.app X.A ⊵ᵣ a ≫ μᵣ p.functor (p.functor.obj X.A) a ≫
+      p.functor.map (μᵣ p.functor X.A a) = μᵣ p.functor X.A a ≫ c.hom.hom.app (X.A ⊙ᵣ a) := RightModuleFunctor.isRightLinear c X.A a
+  have hc' : c.hom.hom.app X.A ⊵ᵣ a ≫ μᵣ p.functor (p.functor.obj X.A) a =
+      μᵣ p.functor X.A a ≫ c.hom.hom.app (X.A ⊙ᵣ a) ≫ p.functor.map (δᵣ p.functor X.A a) := by
     rw [← Category.assoc (μᵣ p.functor X.A a), ← hc, Category.assoc, Category.assoc,
       ← p.functor.map_comp, μᵣ_comp_δᵣ, p.functor.map_id, Category.comp_id]
   simp only [comp_actionHomLeft, Category.assoc]
@@ -288,43 +290,41 @@ theorem separableMonadsSplit :
       isSemisimple := hsemi.toHasSimpleBiproducts
       isLinearRightAction := isLinearRightAction_algebra }
   let l : M ⟶ E :=
-    { functor := (underlyingMonad p).free
-      rightLinear := freeRightLinear p
-      isRightExactLinear := ⟨inferInstance, inferInstance,
-        preservesFiniteColimits_of_additive M E _⟩ }
+    letI := freeRightLinear p
+    ofLinear (underlyingMonad p).free
   let r : E ⟶ M :=
-    { functor := (underlyingMonad p).forget
-      rightLinear := forgetRightLinear p
-      isRightExactLinear := ⟨inferInstance, inferInstance,
-        preservesFiniteColimits_of_additive E M _⟩ }
+    letI := forgetRightLinear p
+    ofLinear (underlyingMonad p).forget
   let unit : 𝟙 M ⟶ l ≫ r :=
-    ⟨{ app := fun X => (monadUnit p).1.app X
-       naturality := fun _ _ f => (monadUnit p).1.naturality f }, fun m a => by
-      change (monadUnit p).1.app m ⊵ᵣ a ≫ 𝟙 _ ≫ μᵣ p.functor m a =
-        𝟙 _ ≫ (monadUnit p).1.app (m ⊙ᵣ a)
+    RightModuleFunctor.homMk
+      { app := fun X => (monadUnit p).hom.hom.app X
+        naturality := fun _ _ f => (monadUnit p).hom.hom.naturality f } fun m a => by
+      change (monadUnit p).hom.hom.app m ⊵ᵣ a ≫ 𝟙 _ ≫ μᵣ p.functor m a =
+        𝟙 _ ≫ (monadUnit p).hom.hom.app (m ⊙ᵣ a)
       rw [Category.id_comp, ← unit_app_act p m a, Category.assoc, δᵣ_comp_μᵣ]
-      exact (Category.comp_id _).trans (Category.id_comp _).symm⟩
+      exact (Category.comp_id _).trans (Category.id_comp _).symm
   let counit : r ≫ l ⟶ 𝟙 E :=
-    ⟨{ app := fun X => ⟨X.a, X.assoc.symm⟩
-       naturality := fun _ _ f => Monad.Algebra.Hom.ext f.h }, fun X a => Monad.Algebra.Hom.ext (by
+    RightModuleFunctor.homMk
+      { app := fun X => ⟨X.a, X.assoc.symm⟩
+        naturality := fun _ _ f => Monad.Algebra.Hom.ext f.h } fun X a => Monad.Algebra.Hom.ext (by
       change algMap p X ⊵ᵣ a ≫ 𝟙 _ =
         (μᵣ p.functor X.A a ≫ p.functor.map (𝟙 _)) ≫ δᵣ p.functor X.A a ≫ algMap p X ⊵ᵣ a
-      simp)⟩
+      simp)
   let adj : Bicategory.Adjunction l r :=
     { unit := unit
       counit := counit
       left_triangle := by
         rw [Bicategory.leftZigzag_eq]
         refine hom₂_ext fun X => Monad.Algebra.Hom.ext ?_
-        change p.functor.map ((monadUnit p).1.app X) ≫ 𝟙 _ ≫ (monadMul p).1.app X = 𝟙 _ ≫ 𝟙 _
-        exact ((congrArg (p.functor.map ((monadUnit p).1.app X) ≫ ·) (Category.id_comp _)).trans
+        change p.functor.map ((monadUnit p).hom.hom.app X) ≫ 𝟙 _ ≫ (monadMul p).hom.hom.app X = 𝟙 _ ≫ 𝟙 _
+        exact ((congrArg (p.functor.map ((monadUnit p).hom.hom.app X) ≫ ·) (Category.id_comp _)).trans
           ((underlyingMonad p).right_unit X)).trans
             (Category.id_comp _).symm
       right_triangle := by
         rw [Bicategory.rightZigzag_eq]
         refine hom₂_ext fun X => ?_
-        change (monadUnit p).1.app X.A ≫ 𝟙 _ ≫ algMap p X = 𝟙 _ ≫ 𝟙 _
-        exact (congrArg ((monadUnit p).1.app X.A ≫ ·) (Category.id_comp _)).trans
+        change (monadUnit p).hom.hom.app X.A ≫ 𝟙 _ ≫ algMap p X = 𝟙 _ ≫ 𝟙 _
+        exact (congrArg ((monadUnit p).hom.hom.app X.A ≫ ·) (Category.id_comp _)).trans
           ((unit_algMap p X).trans (Category.id_comp _).symm) }
   let S : MonadSplitting p l r :=
     { adj := adj
@@ -335,17 +335,17 @@ theorem separableMonadsSplit :
       mul := by
         simp only [Bicategory.Adjunction.monadMulHom, Category.assoc]
         refine hom₂_ext fun X => ?_
-        change 𝟙 _ ≫ 𝟙 _ ≫ (monadMul p).1.app X ≫ 𝟙 _ ≫ 𝟙 _ =
-          p.functor.map (𝟙 _) ≫ 𝟙 _ ≫ (monadMul p).1.app X
+        change 𝟙 _ ≫ 𝟙 _ ≫ (monadMul p).hom.hom.app X ≫ 𝟙 _ ≫ 𝟙 _ =
+          p.functor.map (𝟙 _) ≫ 𝟙 _ ≫ (monadMul p).hom.hom.app X
         rw [p.functor.map_id]
         exact congrArg (fun t => 𝟙 _ ≫ 𝟙 _ ≫ t)
-          ((congrArg ((monadMul p).1.app X ≫ ·) (Category.id_comp _)).trans (Category.comp_id _)) }
+          ((congrArg ((monadMul p).hom.hom.app X ≫ ·) (Category.id_comp _)).trans (Category.comp_id _)) }
   let s : 𝟙 E ⟶ r ≫ l :=
-    ⟨d.counitSection, fun X a => Monad.Algebra.Hom.ext (by
+    RightModuleFunctor.homMk d.counitSection fun X a => Monad.Algebra.Hom.ext (by
         change d.liftMap X ⊵ᵣ a ≫ μᵣ p.functor X.A a ≫ p.functor.map (𝟙 _) =
           𝟙 _ ≫ d.liftMap (algAct p X a)
         rw [p.functor.map_id, Category.comp_id, Category.id_comp]
-        exact liftMap_act Δ X a)⟩
+        exact liftMap_act Δ X a)
   exact ⟨⟨E, l, r, S, ⟨s, hom₂_ext fun X => (d.freeRetract X).retract⟩⟩⟩
 
 end CategoryTheory.SemisimpleModuleCat

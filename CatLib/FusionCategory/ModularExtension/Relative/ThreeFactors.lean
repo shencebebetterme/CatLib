@@ -7,7 +7,7 @@ public import CatLib.TensorCategory.Presentable.CentralFunctor
 public import CatLib.TensorCategory.CentralizerFunctor
 public import CatLib.TensorCategory.Deligne.BraidedPairs
 public import CatLib.TensorCategory.ModularDeligneProduct
-public import CatLib.FusionCategory.Witt.DeligneFPdim
+public import CatLib.TensorCategory.Deligne.FPDimension
 public import CatLib.TensorCategory.Center.Fusion
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 

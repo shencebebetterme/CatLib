@@ -7,11 +7,17 @@ public import CatLib.CategoryTheory.Monoidal.Centralizer.Image
 public import CatLib.TensorCategory.Semisimple.Criteria
 public import CatLib.FusionCategory.Equivalence
 public import CatLib.TensorCategory.PositiveDimensions
-public import CatLib.TensorCategory.DeligneProduct.Existence
+public import CatLib.CategoryTheory.Linear.AdditiveEnvelope
+public import CatLib.Models.GradedVec.Finite.Mat
+public import CatLib.Models.GradedVec.Finite.SmallModel
+public import CatLib.Modular.MuegerCriterion
+public import CatLib.Modular.SplitFamily
+public import CatLib.TensorCategory.MatCompletion.Properties
 public import CatLib.Modular.Integrality
 public import CatLib.TensorCategory.Ribbon.Balanced.FunctorDim
 public import CatLib.TensorCategory.Ribbon.Balanced.Pullback
 public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.CategoryTheory.Monoidal.Braided.Transport
 
 @[expose] public section
 open CatLib
@@ -23,28 +29,17 @@ noncomputable section
 
 namespace CatLib.FusionCategory
 
-universe u v v₁ u₁
+universe u v w v₁ u₁
 
 variable {D : Type u₁} [Category.{v₁} D] [Abelian D] [Linear ℂ D] [MonoidalCategory D]
-  [MonoidalPreadditive D] [MonoidalLinear ℂ D] [RigidCategory D] [BraidedCategory D]
+  [MonoidalPreadditive D] [RigidCategory D] [BraidedCategory D]
   [RibbonStructure D] [IsFusionCategory ℂ D]
 
-omit [Linear ℂ D] [MonoidalCategory D] [MonoidalPreadditive D] [MonoidalLinear ℂ D]
-  [RigidCategory D] [BraidedCategory D] [RibbonStructure D] [IsFusionCategory ℂ D] in
-/-- Formal direct sums in a category with finite biproducts are the category itself. -/
-theorem Mat_.embedding_isEquivalence : (Mat_.embedding D).IsEquivalence := by
-  have := Abelian.hasFiniteBiproducts (C := D)
-  have : (Mat_.embedding D).EssSurj := ⟨fun M => ⟨⨁ M.X,
-    ⟨(Mat_.embedding D).mapBiproduct M.X ≪≫ (Mat_.isoBiproductEmbedding M).symm⟩⟩⟩
-  exact { }
-
-/-- An equivalence with the small model of graded spaces moves a ribbon fusion category there,
-with modularity and positive dimensions. The model comes back by a braided functor whose
-comparisons have every property of the unit of the equivalence. -/
-theorem exists_smallModel_of_equivalence {m n : ℕ} {s : Fin m → D} {i₀ : Fin m}
-    (hs : IsSplittingFamily ℂ s) (ei : s i₀ ≅ 𝟙_ D)
-    (e : @CategoryTheory.Equivalence D (GradedVect.SmallModel.{u} ℂ (Fin n)) _
-      GradedVect.SmallModel.category.{u, v, 0})
+/-- Transport a ribbon fusion category along a linear equivalence. Modularity and
+positive dimensions pass to the model. Any property of the components of the unit
+also holds for the unit and tensor comparisons of the inverse functor. -/
+theorem exists_smallModel_of_equivalence {A : Type u} [Category.{v} A] [Abelian A]
+    [Linear ℂ A] (e : D ≌ A)
     [e.inverse.Additive] [e.inverse.Linear ℂ] :
     ∃ (P : Type u) (_ : Category.{v} P) (_ : Abelian P) (_ : Linear ℂ P) (_ : MonoidalCategory P)
       (_ : MonoidalPreadditive P) (_ : MonoidalLinear ℂ P) (_ : RigidCategory P)
@@ -57,15 +52,15 @@ theorem exists_smallModel_of_equivalence {m n : ℕ} {s : Fin m → D} {i₀ : F
             (∀ X Y, Pr (Functor.Monoidal.μIso G X Y)) ∧ Pr (Functor.Monoidal.εIso G) := by
   classical
   let P := Monoidal.Transported e
-  let _ : Preadditive P := GradedVect.SmallModel.preadditive.{u, v, 0}
-  let _ : Abelian P := GradedVect.SmallModel.abelian.{u, v, 0}
-  let _ : Linear ℂ P := GradedVect.SmallModel.linear.{u, v, 0}
+  let _ : Preadditive P := (inferInstance : Preadditive A)
+  let _ : Abelian P := (inferInstance : Abelian A)
+  let _ : Linear ℂ P := (inferInstance : Linear ℂ A)
   let G : P ⥤ D := (Monoidal.equivalenceTransported e).inverse
   let _ : G.Braided := (inferInstance : (Monoidal.equivalenceTransported e).inverse.Braided)
   have : G.IsEquivalence :=
     (inferInstance : (Monoidal.equivalenceTransported e).inverse.IsEquivalence)
-  have : G.Additive := inferInstanceAs e.inverse.Additive
-  have : G.Linear ℂ := inferInstanceAs (e.inverse.Linear ℂ)
+  have : G.Additive := ‹e.inverse.Additive›
+  have : G.Linear ℂ := ‹e.inverse.Linear ℂ›
   let _ : MonoidalPreadditive P := monoidalPreadditive_of_faithful G
   have : MonoidalLinear ℂ P := MonoidalLinear.ofFaithful ℂ G
   let E : D ⥤ P := (Monoidal.equivalenceTransported e).functor
@@ -110,29 +105,23 @@ theorem exists_smallModel_of_equivalence {m n : ℕ} {s : Fin m → D} {i₀ : F
     erw [G.map_smul, G.map_id, Linear.comp_smul, Linear.smul_comp, Category.comp_id,
       Functor.Monoidal.ε_η]
 
-omit [BraidedCategory D] [RibbonStructure D] in
-/-- A fusion category is linearly equivalent to a small model of graded spaces. -/
-theorem exists_smallModel_functor :
-    ∃ (n : ℕ) (T : @Functor (GradedVect.SmallModel.{u} ℂ (Fin n))
-        GradedVect.SmallModel.category.{u, v, 0} D _),
-      T.IsEquivalence ∧ ∃ (_ : T.Additive), T.Linear ℂ := by
-  obtain ⟨n, s, i₀, hs, -⟩ := IsFusionCategory.exists_fin_splittingFamily ℂ D
+/-- A fusion category over an algebraically closed field is linearly equivalent
+to the small model of finite graded spaces. -/
+theorem exists_smallModel_functor {k : Type w} [Field k] [IsAlgClosed k]
+    {D : Type*} [Category* D] [Abelian D] [Linear k D] [MonoidalCategory D]
+    [MonoidalPreadditive D] [RigidCategory D] [IsFusionCategory k D] :
+    ∃ (n : ℕ) (T : @Functor (GradedVect.SmallModel.{u} k (Fin n))
+        GradedVect.SmallModel.category.{u, v, w} D _),
+      T.IsEquivalence ∧ ∃ (_ : T.Additive), T.Linear k := by
+  obtain ⟨n, s, _, hs, -⟩ := IsFusionCategory.exists_fin_splittingFamily k D
   have := Abelian.hasFiniteBiproducts (C := D)
-  let Φ : GradedVect ℂ (Fin n) ⥤ Mat_ D := gradedLines s
-  have : Φ.IsEquivalence := gradedLines_isEquivalence hs
-  have : (Mat_.embedding D).IsEquivalence := Mat_.embedding_isEquivalence
-  have : (Mat_.embedding D).Linear ℂ := ⟨fun f r => rfl⟩
-  let M : Mat_ D ⥤ D := (Mat_.embedding D).inv
-  have : M.Additive := @Equivalence.inverse_additive _ _ _ _ _ _ (Mat_.embedding D).asEquivalence
-    (inferInstanceAs (Mat_.embedding D).Additive)
-  have : M.Linear ℂ := @Equivalence.inverseLinear _ _ _ _ _ _ _ _ _ _
-    (Mat_.embedding D).asEquivalence (inferInstanceAs ((Mat_.embedding D).Linear ℂ))
-  let T : GradedVect.SmallModel.{u} ℂ (Fin n) ⥤ D :=
-    GradedVect.SmallModel.toGradedVect.{u, 0, v} ℂ (Fin n) ⋙ Φ ⋙ M
-  have : T.IsEquivalence := inferInstanceAs
-    (GradedVect.SmallModel.toGradedVect.{u, 0, v} ℂ (Fin n) ⋙ Φ ⋙ M).IsEquivalence
-  exact ⟨n, T, inferInstance, inferInstanceAs
-    (GradedVect.SmallModel.toGradedVect.{u, 0, v} ℂ (Fin n) ⋙ Φ ⋙ M).Additive, inferInstanceAs
-    ((GradedVect.SmallModel.toGradedVect.{u, 0, v} ℂ (Fin n) ⋙ Φ ⋙ M).Linear ℂ)⟩
+  have := gradedLines_isEquivalence hs
+  have := TensorCategory.isEquivalence_embedding D
+  let e := (Mat_.embedding D).asEquivalence
+  have : e.functor.Additive := inferInstanceAs (Mat_.embedding D).Additive
+  have : e.functor.Linear k := inferInstanceAs ((Mat_.embedding D).Linear k)
+  let T := GradedVect.SmallModel.toGradedVect.{u, w, v} k (Fin n) ⋙
+    gradedLines s ⋙ e.inverse
+  exact ⟨n, T, inferInstance, inferInstanceAs T.Additive, inferInstanceAs (T.Linear k)⟩
 
 end CatLib.FusionCategory

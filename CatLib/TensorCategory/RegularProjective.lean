@@ -91,13 +91,7 @@ theorem cartanMap_projectiveClass (Q : C) [Projective Q] :
   let μ (i : I) := Module.finrank k (Q ⟶ i.rep)
   let V := fun a : (i : I) × Fin (μ i) => P.obj a.1
   have dim (j : I) : P.multiplicity k j Q = ∑ i, μ i * P.multiplicity k j (P.obj i) := by
-    let e : (P.obj j ⟶ ⨁ V) ≃ₗ[k] ((i : (i : I) × Fin (μ i)) → P.obj j ⟶ V i) :=
-      { toFun f i := f ≫ biproduct.π V i
-        invFun f := biproduct.lift f
-        left_inv f := by apply biproduct.hom_ext; intro i; simp
-        right_inv f := by funext i; simp
-        map_add' f g := by funext i; simp
-        map_smul' r f := by funext i; simp }
+    let e := homBiproductLinearEquiv k (P.obj j) V
     unfold multiplicity
     rw [((Linear.homCongr k (Iso.refl (P.obj j)) (P.decomposition k hs Q)).trans e).finrank_eq,
       Module.finrank_pi_fintype, Fintype.sum_sigma]

@@ -7,7 +7,7 @@ module
 
 public import CatLib.TwoCategory.Suspension.AlgebraProduct
 public import CatLib.TwoCategory.Suspension.ExteriorLinearity
-public import CatLib.TensorCategory.Module.RightLinearOpposite
+public import CatLib.TensorCategory.Module.SemisimpleCat.Equivalence
 
 /-! # Objectwise relative Deligne tensor products in the suspension
 
@@ -30,20 +30,6 @@ universe v u w vD uD
 variable {k : Type w} [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C]
   [MonoidalCategory C] [MonoidalPreadditive C] [MonoidalLinear k C]
   {X Y : SemisimpleModuleCat.{v, max u v} k C}
-
-/-- Forget a bicategorical equivalence down to its functors on carriers. -/
-def underlyingEquivalence (e : Bicategory.Equivalence X Y) : X.carrier ≌ Y.carrier :=
-  CategoryTheory.Equivalence.mk e.hom.functor e.inv.functor
-    ⟨e.unit.hom.1, e.unit.inv.1, congrArg Subtype.val e.unit.hom_inv_id,
-      congrArg Subtype.val e.unit.inv_hom_id⟩
-    ⟨e.counit.hom.1, e.counit.inv.1, congrArg Subtype.val e.counit.hom_inv_id,
-      congrArg Subtype.val e.counit.inv_hom_id⟩
-
-/-- The same equivalence regarded as one of left modules over the reverse base. -/
-def asRightEquivalence (e : Bicategory.Equivalence X Y) :
-    ModuleEquivalence Cᴹᵒᵖ X.carrier Y.carrier where
-  toModuleFunctor := ModuleFunctor.ofRightLinear C e.hom.functor
-  isEquivalence := (underlyingEquivalence e).isEquivalence_functor
 
 variable [BraidedCategory C]
 

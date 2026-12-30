@@ -46,9 +46,10 @@ theorem simpleSupportProjector_eq_id_iff (P : SimpleClass C → Prop) (X : C) :
     (simpleSupportProjector k P).app X = 𝟙 X ↔ simpleSupport P X :=
   Semisimple.supportProjector_eq_id_iff _ _ _
 
-theorem simpleSupportProjector_map_iff {D : Type*} [Category* D] [FusionCategory k D]
+theorem simpleSupportProjector_map_iff {l : Type*} [Field l] [IsAlgClosed l]
+    {D : Type*} [Category* D] [FusionCategory l D]
     (P : SimpleClass C → Prop) (Q : SimpleClass D → Prop) (F : C ⥤ D) [F.Additive] :
-    (∀ X, (simpleSupportProjector k Q).app (F.obj X) = F.map ((simpleSupportProjector k P).app X)) ↔
+    (∀ X, (simpleSupportProjector l Q).app (F.obj X) = F.map ((simpleSupportProjector k P).app X)) ↔
       ∀ (i : SimpleClass C) (j : SimpleClass D), (∃ f : j.rep ⟶ F.obj i.rep, f ≠ 0) →
         (P i ↔ Q j) :=
   Semisimple.map_supportProjector_iff _ _ _ _ F

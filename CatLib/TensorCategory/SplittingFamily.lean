@@ -34,4 +34,17 @@ structure IsSplittingFamily (k : Type*) [Field k] {C : Type u} [Category.{v} C] 
   id_mem_span : ∀ X : C,
     𝟙 X ∈ Submodule.span k {f | ∃ i, ∃ u : X ⟶ s i, ∃ v : s i ⟶ X, u ≫ v = f}
 
+/-- Relabelling a splitting family along an equivalence preserves all four axioms. -/
+theorem IsSplittingFamily.reindex {k : Type*} [Field k] {C : Type*} [Category* C]
+    [Preadditive C] [Linear k C] {ι κ : Type*} {s : ι → C}
+    (h : IsSplittingFamily k s) (e : κ ≃ ι) : IsSplittingFamily k (s ∘ e) where
+  eq_zero i j hij := h.eq_zero _ _ (e.injective.ne hij)
+  exists_smul i := h.exists_smul _
+  id_ne_zero i := h.id_ne_zero _
+  id_mem_span X := by
+    refine Submodule.span_mono ?_ (h.id_mem_span X)
+    rintro f ⟨i, p, q, rfl⟩
+    obtain ⟨j, rfl⟩ := e.surjective i
+    exact ⟨j, p, q, rfl⟩
+
 end CatLib.FusionCategory

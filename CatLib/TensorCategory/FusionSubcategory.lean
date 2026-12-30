@@ -157,12 +157,12 @@ theorem prop_rightDual_of_split
   refine prop_of_forall_out k K fun c hc => ?_
   obtain ⟨e⟩ := SimpleClass.nonempty_dual_out_iso k c (c.rep)ᘁ
   have h1 : finrank k (c.rep ⊗ X ⟶ 𝟙_ C) = finrank k (c.rep ⟶ Y) :=
-    (tensorRightHomLinearEquiv (k := k) c.rep X Y (𝟙_ C)).finrank_eq.trans
+    (CatLib.tensorRightHomLinearEquiv k c.rep X Y (𝟙_ C)).finrank_eq.trans
       (Linear.homCongr k (Iso.refl c.rep) (λ_ Y)).finrank_eq
   have h2 : finrank k (𝟙_ C ⟶ c.rep ⊗ X) = finrank k (c.rep ⊗ X ⟶ 𝟙_ C) :=
     finrank_hom_symm_of_split k hsplit _ _
   have h3 : finrank k ((c.rep)ᘁ ⊗ 𝟙_ C ⟶ X) = finrank k (𝟙_ C ⟶ c.rep ⊗ X) :=
-    (tensorLeftHomLinearEquiv (k := k) (𝟙_ C) c.rep (c.rep)ᘁ X).finrank_eq
+    (CatLib.tensorLeftHomLinearEquiv k (𝟙_ C) c.rep (c.rep)ᘁ X).finrank_eq
   have h4 : finrank k ((SimpleClass.dual k c).rep ⟶ X) = finrank k ((c.rep)ᘁ ⊗ 𝟙_ C ⟶ X) :=
     (Linear.homCongr k (e ≪≫ (ρ_ _).symm) (Iso.refl X)).finrank_eq
   have h5 : K (SimpleClass.dual k c).rep :=
@@ -182,12 +182,12 @@ theorem prop_leftDual_of_split
   have := AdmitsMultitensor.monoidalLinear (k := k) (C := C)
   refine prop_of_forall_out k K fun c hc => ?_
   have h1 : finrank k (X ⊗ c.rep ⟶ 𝟙_ C) = finrank k (c.rep ⟶ Y) :=
-    (tensorLeftHomLinearEquiv (k := k) c.rep Y X (𝟙_ C)).finrank_eq.trans
+    (CatLib.tensorLeftHomLinearEquiv k c.rep Y X (𝟙_ C)).finrank_eq.trans
       (Linear.homCongr k (Iso.refl c.rep) (ρ_ Y)).finrank_eq
   have h2 : finrank k (𝟙_ C ⟶ X ⊗ c.rep) = finrank k (X ⊗ c.rep ⟶ 𝟙_ C) :=
     finrank_hom_symm_of_split k hsplit _ _
   have h3 : finrank k (Xᘁ ⊗ 𝟙_ C ⟶ c.rep) = finrank k (𝟙_ C ⟶ X ⊗ c.rep) :=
-    (tensorLeftHomLinearEquiv (k := k) (𝟙_ C) X Xᘁ c.rep).finrank_eq
+    (CatLib.tensorLeftHomLinearEquiv k (𝟙_ C) X Xᘁ c.rep).finrank_eq
   have h4 : finrank k (c.rep ⟶ Xᘁ) = finrank k (Xᘁ ⊗ 𝟙_ C ⟶ c.rep) :=
     (finrank_hom_symm_of_split k hsplit _ _).trans
       (Linear.homCongr k (ρ_ (Xᘁ : C)).symm (Iso.refl c.rep)).finrank_eq

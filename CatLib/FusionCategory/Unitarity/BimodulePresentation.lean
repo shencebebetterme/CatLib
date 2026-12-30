@@ -9,7 +9,7 @@ public import CatLib.FusionCategory.Morita.BimoduleEnveloping
 public import CatLib.FusionCategory.Morita.EnvelopingModule
 public import CatLib.FusionCategory.Unitarity.Deligne
 public import CatLib.FusionCategory.Unitarity.ReverseTensor
-public import CatLib.FusionCategory.Unitarity.SemisimplePresentation
+public import CatLib.FusionCategory.Unitarity.ModuleCarrier
 public import CatLib.TensorCategory.Module.BimoduleSectionRestriction
 public import CatLib.TensorCategory.Unitary.BimoduleSections
 public import CatLib.TensorCategory.Unitary.Deligne
@@ -55,9 +55,9 @@ attribute [instance] cstar leftAction rightAction
 theorem of_enveloping {E : Type t} [Category.{v} E] [UFC E]
     {J : C × Dᴹᵒᵖ ⥤ E} [J.Monoidal] (p : IsDeligneProduct ℂ J) (uJ : IsUnitary J)
     (M : FiniteSemisimpleBimoduleCategory.{w,v} ℂ C D) :
-    Nonempty (BimodulePresentation.{max t v} M) := by
+    ∃ P : BimodulePresentation.{w} M, P.model.carrier = M.carrier := by
   obtain ⟨_,_,⟨q⟩⟩ := M.exists_envelopingPresentation p
-  obtain ⟨P⟩ := Presentation.nonempty E M.semisimple
+  obtain ⟨P,hP⟩ := Presentation.exists_same_carrier E M.semisimple
   let N := FiniteSemisimpleBimoduleCategory.sections p P.model P.model.semisimple
   let F := J ⋙ curriedActionMop E P.model
   let := left F
@@ -66,16 +66,21 @@ theorem of_enveloping {E : Type t} [Category.{v} E] [UFC E]
   have h := daggerSections P.model uJ
   let e := LineatorRestriction.bimoduleEquivalence J q (presentation F) P.comparison.inverse
   exact ⟨{ model := N, cstar := P.cstar, leftAction := h.1, rightAction := h.2.1,
-           interchange := h.2.2, comparison := e }⟩
+           interchange := h.2.2, comparison := e },hP⟩
 
 open DeligneTensorProduct in
-/-- Simultaneous unitarization over two unitary fusion categories. -/
-theorem nonempty {A B : Type 1} [Category.{0} A] [Category.{0} B] [UFC A] [UFC B]
-    (M : FiniteSemisimpleBimoduleCategory.{w,0} ℂ A B) :
-    Nonempty (BimodulePresentation.{1} M) := by
-  let := UnitaryFusionCategory.reverseTensor B
-  let := unitaryProduct A Bᴹᵒᵖ
-  exact of_enveloping (isDeligneProduct_purePairs ℂ A Bᴹᵒᵖ) (Unitary.purePairs A Bᴹᵒᵖ) M
+/-- Simultaneous unitarization on the original carrier, with both
+object universes and the common hom universe arbitrary. -/
+theorem exists_same_carrier (M : FiniteSemisimpleBimoduleCategory.{w,v} ℂ C D) :
+    ∃ P : BimodulePresentation.{w} M, P.model.carrier = M.carrier := by
+  let := UnitaryFusionCategory.reverseTensor D
+  let := unitaryProduct C Dᴹᵒᵖ
+  exact of_enveloping (isDeligneProduct_purePairs ℂ C Dᴹᵒᵖ) (Unitary.purePairs C Dᴹᵒᵖ) M
+
+/-- A simultaneous unitary model in the object universe of the given bimodule. -/
+theorem nonempty (M : FiniteSemisimpleBimoduleCategory.{w,v} ℂ C D) :
+    Nonempty (BimodulePresentation.{w} M) :=
+  ⟨(exists_same_carrier M).choose⟩
 
 end BimodulePresentation
 end CatLib.Unitary.Modules

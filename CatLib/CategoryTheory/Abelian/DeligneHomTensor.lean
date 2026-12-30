@@ -34,32 +34,14 @@ variable {k : Type*} [Field k]
 namespace RightExactBilinearFunctor
 variable (J : RightExactBilinearFunctor k C D E)
 
-attribute [local instance] Abelian.hasFiniteBiproducts preservesBinaryBiproducts_of_preservesBinaryCoproducts
-
-/-- Right exactness makes each first-variable slice additive. -/
-theorem additiveLeft (X : D) : (Prod.sectL C X ⋙ J.obj).Additive := by
-  let : PreservesFiniteColimits (Prod.sectL C X ⋙ J.obj) := (J.property.1 X).1
-  exact Functor.additive_of_preservesBinaryBiproducts _
-
-/-- Right exactness makes each second-variable slice additive. -/
-theorem additiveRight (P : C) : (Prod.sectR P D ⋙ J.obj).Additive := by
-  let : PreservesFiniteColimits (Prod.sectR P D ⋙ J.obj) := (J.property.2 P).1
-  exact Functor.additive_of_preservesBinaryBiproducts _
-
 /-- The canonical linear action of the bifunctor on pairs of arrows. -/
 def mapTensor (P Q : C) (X Y : D) :
-    ((P ⟶ Q) ⊗[k] (X ⟶ Y)) →ₗ[k] (J.obj.obj (P, X) ⟶ J.obj.obj (Q, Y)) := by
-  let (X : D) : (Prod.sectL C X ⋙ J.obj).Linear k := (J.property.1 X).2
-  let (P : C) : (Prod.sectR P D ⋙ J.obj).Linear k := (J.property.2 P).2
-  let := J.additiveLeft
-  let := J.additiveRight
-  exact LinearTensorProduct.liftHom k J.obj ⟨P, X⟩ ⟨Q, Y⟩
+    ((P ⟶ Q) ⊗[k] (X ⟶ Y)) →ₗ[k] (J.obj.obj (P, X) ⟶ J.obj.obj (Q, Y)) :=
+  J.isBilinear.lift.mapLinearMap k (X := ⟨P, X⟩) (Y := ⟨Q, Y⟩)
 
 @[simp] theorem mapTensor_tmul {P Q : C} {X Y : D} (f : P ⟶ Q) (g : X ⟶ Y) :
-    J.mapTensor P Q X Y (f ⊗ₜ[k] g) = J.obj.map (f ×ₘ g) := by
-  change J.obj.map (f ×ₘ 𝟙 _) ≫ J.obj.map (𝟙 _ ×ₘ g) = _
-  rw [← J.obj.map_comp]
-  simp
+    J.mapTensor P Q X Y (f ⊗ₜ[k] g) = J.obj.map (f ×ₘ g) :=
+  J.isBilinear.lift_tmul (X := ⟨P, X⟩) (Y := ⟨Q, Y⟩) f g
 
 end RightExactBilinearFunctor
 

@@ -6,7 +6,8 @@ Created: 2026-12-30 09:37:03 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.CentralCharacters
-public import CatLib.FusionCategory.Center.CharacterVacuum
+public import CatLib.FusionCategory.Center.Invertible
+public import CatLib.FusionCategory.Grading.CenterOrder
 public import CatLib.FusionCategory.Pointed.InvertibleSubcategory
 public import CatLib.TensorCategory.CentralAlgebra.Dimension
 
@@ -18,13 +19,32 @@ namespace CatLib.FusionCenter
 open CategoryTheory MonoidalCategory ClosedSimpleClasses
 open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts ClosedSimpleClasses.fusionCategory
-  centerRigid fusionCategory_center FusionCategory.center
+  centerRigid fusionOfCenter
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1150000
 set_option synthInstance.maxSize 4096
 
-variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k] (C : Type*) [Category* C]
-    [FusionCategory k C] [Fintype (SimpleClass (Center C))]
+variable (k : Type*) [Field k] [IsAlgClosed k] (C : Type*) [Category* C]
+    [FusionCategory k C] [IsFusionCategory k (Center C)]
+local notation "U" => semisimpleUniversalGradingGroup k C
+
+/-- A fusion center forces the grading order to be invertible. Hence no
+prime factor of the abelianization is lost on passing to characters. -/
+theorem card_forgetUnits_ker_of_fusion_center :
+    Nat.card (forgetUnits C).ker = Nat.card (Abelianization U) := by
+  have d : ¬ ringChar k ∣ Nat.card (Abelianization U) := fun h =>
+    semisimpleUniversalGradingGroup_card_ne_zero k C
+      ((CharP.cast_eq_zero_iff k (ringChar k) _).mpr (h.trans (commutator U).index_dvd_card))
+  rw [card_forgetUnits_ker_eq_ordCompl k C (ringChar k),
+    Nat.factorization_eq_zero_of_not_dvd d, pow_zero, Nat.div_one]
+
+theorem forgetUnits_injective_iff_perfect_of_fusion_center :
+    Function.Injective (forgetUnits C) ↔ commutator U = ⊤ := by
+  rw [← MonoidHom.ker_eq_bot_iff, ← Subgroup.card_eq_one, card_forgetUnits_ker_of_fusion_center k C,
+    ← Subgroup.index_eq_one, Subgroup.index_eq_card]
+  rfl
+
+variable [Fintype (SimpleClass (Center C))]
 local notation "S" => invertibles k (Center C)
 
 /-- On the pointed sector, detecting the tensor unit is sufficient for
@@ -60,6 +80,7 @@ necessary, that its abelianization be trivial. -/
 theorem pointed_forget_full_iff_perfect :
     ((S).property.ι ⋙ Center.forget C).Full ↔
       commutator (semisimpleUniversalGradingGroup k C) = ⊤ :=
-  (pointed_forget_full_iff_injective k C).trans (forgetUnits_injective_iff_perfect k C)
+  (pointed_forget_full_iff_injective k C).trans
+    (forgetUnits_injective_iff_perfect_of_fusion_center k C)
 
 end CatLib.FusionCenter

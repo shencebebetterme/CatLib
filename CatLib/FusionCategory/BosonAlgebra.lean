@@ -6,7 +6,8 @@ Created: 2026-12-14 23:18:10 +08:00
 module
 
 public import CatLib.FusionCategory.TwoSummandAlgebra.Product
-public import CatLib.TensorCategory.QuantumTraceLaws
+public import CatLib.TensorCategory.QuantumTrace.Drinfeld
+public import CatLib.CategoryTheory.Monoidal.Duality.Invertible
 public import CatLib.TensorCategory.Pivotal.Trace
 
 /-! # Condensation of an order-two boson
@@ -102,15 +103,9 @@ include e
 
 /-- The trace of the Drinfeld map is one for an order-two boson. -/
 theorem drinfeld_trace : leftQuantumTrace (drinfeldIso J).hom = 1 := by
-  let p := selfPairing e boson
-  let q := (inferInstance : ExactPairing J (Jᘁ))
-  apply End.ext
-  change η_ J (Jᘁ) ≫ (drinfeldIso J).hom ▷ _ ≫ ε_ _ _ = 𝟙 _
-  rw [drinfeldIso_evaluation]
-  change q.coevaluation' ≫ (β_ J (Jᘁ)).hom ≫ q.evaluation' = _
-  rw [← rightDualIso_coevaluation p q, Category.assoc, braiding_naturality_right_assoc,
-    rightDualIso_evaluation, boson, Category.id_comp]
-  exact e.inv_hom_id
+  have h : IsTensorInvertible J := ⟨J,⟨e⟩,⟨e⟩⟩
+  let := h.isEquivalence_tensorLeft
+  exact drinfeld_trace_of_self J boson
 
 attribute [local instance 2000] RightRigidCategory.rightDual in
 theorem nonzero_trace : (leftQuantumTrace (drinfeldIso (A)).hom).asHom ≠ 0 := by

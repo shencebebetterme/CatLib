@@ -7,7 +7,9 @@ module
 The idempotent completion of a delooped multifusion category is equivalent to `Mod(A)`.
 -/
 public import CatLib.CategoryTheory.Bicategory.Whitehead
+public import CatLib.TwoCategory.Biequivalence
 public import CatLib.TensorCategory.Bimodule.TensorPseudofunctor
+public import CatLib.TensorCategory.Module.SemisimpleCat.Equivalence
 public import CatLib.FusionCategory.Ostrik.MultifusionRight
 
 @[expose] public section
@@ -38,29 +40,9 @@ theorem exists_leftModObj_equivalence (M : SemisimpleModuleCat.{v, max u v} k A)
   obtain ⟨P, rfl⟩ := exists_algebra_eq R hR
   let e := F.asEquivalence
   let _ : e.functor.RightLinear A := hF
-  let _ := CatLib.TensorCategory.inverseRightLinear (A := A) e
   have hF' : e.functor.Linear k := ⟨fun f r => hlin f r⟩
   have : e.functor.Additive := hadd
-  have : e.inverse.Additive := inferInstance
-  have : e.inverse.Linear k := inferInstance
-  let G₁ : RightModuleFunctor k A (Mod A P.algebra.X) M.carrier :=
-    { functor := e.inverse
-      isRightExactLinear := ⟨inferInstance, inferInstance, inferInstance⟩ }
-  let G₂ : RightModuleFunctor k A M.carrier (Mod A P.algebra.X) :=
-    { functor := e.functor
-      isRightExactLinear := ⟨inferInstance, inferInstance, inferInstance⟩ }
-  let i : SemisimpleModuleCat.compHom (L := leftModObj k P) (M := M)
-      (N := leftModObj k P) G₁ G₂ ≅
-      SemisimpleModuleCat.idHom (leftModObj k P) :=
-    RightModuleFunctor.isoMk e.counitIso fun m a => by
-      simp only [Functor.RightLinear.comp_μᵣ, Functor.comp_obj, Category.assoc]
-      exact (Category.comp_id _).trans (CatLib.TensorCategory.counit_isRightLinear e m a)
-  let j : SemisimpleModuleCat.idHom M ≅
-      SemisimpleModuleCat.compHom (L := M) (M := leftModObj k P) (N := M) G₂ G₁ :=
-    RightModuleFunctor.isoMk e.unitIso fun x a => by
-      simp only [Functor.RightLinear.comp_μᵣ, Functor.comp_obj]
-      exact (CatLib.TensorCategory.unit_isRightLinear e x a).trans (Category.id_comp _).symm
-  exact ⟨P, ⟨Equivalence.mkOfAdjointifyCounit (a := leftModObj k P) (b := M)
-    (f := G₁) (g := G₂) i.symm j.symm⟩⟩
+  exact ⟨P, ⟨CatLib.TwoCategory.reverse
+    (SemisimpleModuleCat.ofEquivalence (N := M) (M := leftModObj k P) e)⟩⟩
 
 end CategoryTheory.Bicategory.SeparableMonad

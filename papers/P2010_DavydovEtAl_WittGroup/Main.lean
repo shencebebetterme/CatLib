@@ -71,6 +71,10 @@ open CatLib
 #check IsDominant.restriction_of_isSum
 #check IsDominant.exists_equivariant_restriction
 
+/-! For the uniform choice of group and action, comparison arrows and
+the index of a weakly terminal quotient, see the further results in
+[Condensation in stages](../../results/CondensationChains.lean). -/
+
 -- Proposition 4.8. Lagrangian algebras in Z(C) classify nonzero
 -- indecomposable semisimple C-module categories.
 #check FusionCenter.isMugerNondegenerate_center

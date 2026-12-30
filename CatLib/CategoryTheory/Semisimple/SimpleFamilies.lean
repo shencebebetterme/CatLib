@@ -3,7 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
-public import Mathlib.CategoryTheory.Preadditive.Biproducts
+public import CatLib.CategoryTheory.Linear.Biproduct
 public import Mathlib.CategoryTheory.Preadditive.Schur
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
@@ -23,36 +23,6 @@ section Biproduct
 
 variable {ι : Type*} [Fintype ι] (S : ι → C) [HasBiproduct S]
 
-/-- Morphisms into a finite biproduct are families of morphisms into the summands,
-as a linear equivalence. -/
-noncomputable def homBiproductEquiv (W : C) : (W ⟶ ⨁ S) ≃ₗ[k] (∀ i, W ⟶ S i) where
-  toFun f i := f ≫ biproduct.π S i
-  map_add' f g := by ext i; simp
-  map_smul' r f := by ext i; simp
-  invFun g := ∑ i, g i ≫ biproduct.ι S i
-  left_inv f := by
-    simp only [Category.assoc]
-    rw [← Preadditive.comp_sum, biproduct.total, Category.comp_id]
-  right_inv g := by
-    classical
-    ext i
-    simp [Preadditive.sum_comp, biproduct.ι_π, comp_dite]
-
-/-- Morphisms out of a finite biproduct are families of morphisms out of the summands,
-as a linear equivalence. -/
-noncomputable def biproductHomEquiv (W : C) : (⨁ S ⟶ W) ≃ₗ[k] (∀ i, S i ⟶ W) where
-  toFun f i := biproduct.ι S i ≫ f
-  map_add' f g := by ext i; simp
-  map_smul' r f := by ext i; simp
-  invFun g := ∑ i, biproduct.π S i ≫ g i
-  left_inv f := by
-    simp only [← Category.assoc]
-    rw [← Preadditive.sum_comp, biproduct.total, Category.id_comp]
-  right_inv g := by
-    classical
-    ext i
-    simp [Preadditive.comp_sum, biproduct.ι_π_assoc, dite_comp]
-
 variable [IsAlgClosed k] [HasKernels C] [∀ X Y : C, FiniteDimensional k (X ⟶ Y)]
 
 open scoped Classical in
@@ -61,7 +31,7 @@ object `W` to a finite biproduct of simple objects is the number of summands iso
 to `W`. -/
 theorem finrank_hom_biproduct (W : C) [Simple W] [∀ i, Simple (S i)] :
     finrank k (W ⟶ ⨁ S) = (Finset.univ.filter fun i => Nonempty (W ≅ S i)).card := by
-  rw [(homBiproductEquiv (k := k) S W).finrank_eq, finrank_pi_fintype, Finset.card_filter]
+  rw [(CatLib.homBiproductLinearEquiv k W S).finrank_eq, finrank_pi_fintype, Finset.card_filter]
   exact Finset.sum_congr rfl fun i _ => finrank_hom_simple_simple k W (S i)
 
 open scoped Classical in
@@ -70,7 +40,7 @@ biproduct of simple objects to a simple object `W` is the number of summands iso
 to `W`. -/
 theorem finrank_biproduct_hom (W : C) [Simple W] [∀ i, Simple (S i)] :
     finrank k (⨁ S ⟶ W) = (Finset.univ.filter fun i => Nonempty (W ≅ S i)).card := by
-  rw [(biproductHomEquiv (k := k) S W).finrank_eq, finrank_pi_fintype, Finset.card_filter]
+  rw [(CatLib.biproductHomLinearEquiv k S W).finrank_eq, finrank_pi_fintype, Finset.card_filter]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [finrank_hom_simple_simple k (S i) W]
   exact if_congr ⟨fun ⟨e⟩ => ⟨e.symm⟩, fun ⟨e⟩ => ⟨e.symm⟩⟩ rfl rfl
@@ -110,7 +80,7 @@ theorem simple_of_finrank_end_eq_one (e : A ≅ ⨁ S) (h : finrank k (A ⟶ A) 
   have h₁ : finrank k (⨁ S ⟶ ⨁ S) = 1 := by
     rw [← h]; exact (Linear.homCongr k e e).finrank_eq.symm
   have h₂ : finrank k (⨁ S ⟶ ⨁ S) = ∑ i, finrank k (⨁ S ⟶ S i) := by
-    rw [(homBiproductEquiv (k := k) S (⨁ S)).finrank_eq, finrank_pi_fintype]
+    rw [(CatLib.homBiproductLinearEquiv k (⨁ S) S).finrank_eq, finrank_pi_fintype]
   have h₃ : ∀ i, 1 ≤ finrank k (⨁ S ⟶ S i) := by
     intro i
     rw [← finrank_hom_comm_of_iso_biproduct (Iso.refl _) (S i),

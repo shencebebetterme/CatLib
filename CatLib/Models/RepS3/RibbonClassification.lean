@@ -7,7 +7,7 @@ module
 
 public import CatLib.Models.RepS3.Centralizer
 public import CatLib.FusionCategory.Witt.Positive
-public import CatLib.FusionCategory.Finiteness.BraidedClasses
+public import CatLib.TensorCategory.Ribbon.LinearEquivalence
 public import CatLib.TensorCategory.Ribbon.EquivalenceTransport
 public import CatLib.TensorCategory.TwistScalar.Properties
 

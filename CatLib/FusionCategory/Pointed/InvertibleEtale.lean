@@ -5,6 +5,8 @@ Created: 2026-12-30 09:36:24 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Monoidal.ReflectInvertible
+public import CatLib.FusionCategory.EssentialImage
 public import CatLib.FusionCategory.EtaleSubcategory
 public import CatLib.FusionCategory.Pointed.EtaleClassification
 public import CatLib.FusionCategory.Pointed.InvertibleForm
@@ -72,6 +74,136 @@ theorem IsConnectedEtaleAlgebraObject.invertibleSupport_map_comap
 
 namespace CondensableAlgebraClass
 
+variable (k C)
+
+variable {k C}
+
+omit [IsAlgClosed k] in
+theorem support_mapEmbedding_comap (F : C ⥤ D) [F.Braided] [F.Additive] [F.Linear k]
+    (ff : F.FullyFaithful) (x : CondensableAlgebraClass k C) :
+    (support (mapEmbedding F ff x)).val.comap (Units.map (Skeleton.monoidHom F)) =
+      (support x).val := by
+  refine Quotient.inductionOn x ?_
+  intro A
+  exact IsConnectedEtaleAlgebraObject.invertibleSupport_map_comap F ff
+    (show IsConnectedEtaleAlgebraObject k A.obj.X from A.property)
+
+omit [IsAlgClosed k] in
+/-- Every invertible summand of the image comes from an invertible
+summand of the source. No surjectivity on ambient invertible groups
+is required. -/
+theorem support_mapEmbedding (F : C ⥤ D) [F.Braided] [F.Additive] [F.Linear k]
+    (ff : F.FullyFaithful) (x : CondensableAlgebraClass k C) :
+    (support (mapEmbedding F ff x)).val =
+      (support x).val.map (Units.map (Skeleton.monoidHom F)) := by
+  let := ff.full
+  let := ff.faithful
+  rw [← support_mapEmbedding_comap F ff x]
+  symm
+  apply Subgroup.map_comap_eq_self
+  refine Quotient.inductionOn x ?_
+  intro A y hy
+  let : Simple (𝟙_ D) := FusionCategory.simpleUnit k
+  let := (invertible y).simple
+  have a : IsConnectedEtaleAlgebraObject k A.obj.X := A.property
+  obtain ⟨i,hi⟩ := ((a.map F ff).mem_invertibleSupport y).mp hy
+  exact (mem_map_units_range_iff F y).mpr (FusionImage.constituent k F ff i hi)
+
+omit [IsAlgClosed k] in
+@[simp] theorem card_support_mapEmbedding (F : C ⥤ D) [F.Braided] [F.Additive] [F.Linear k]
+    (ff : F.FullyFaithful) (x : CondensableAlgebraClass k C) :
+    Nat.card (support (mapEmbedding F ff x)).val = Nat.card (support x).val := by
+  rw [support_mapEmbedding, Subgroup.card_map_of_injective (injective_map_units F ff)]
+
+section PointedPart
+variable [Fintype (SimpleClass C)]
+local notation "S" => invertibles k C
+local notation "P" => ClosedSimpleClasses.Category (S)
+variable (k C)
+
+/-- The support of a pointed algebra, viewed in the ambient group of invertibles. -/
+def pointedSupport :
+    letI := finiteUnits k C
+    CondensableAlgebraClass k P ↪o (fusionForm k C).IsotropicSubgroups := by
+  let := PointedFusionCategory.ofExisting k P (invertibles_pointed k C)
+  let := finiteUnits k P
+  let := finiteUnits k C
+  let E := mapEmbedding (k := k) (S).property.ι (S).property.fullyFaithfulι
+  have le (x y : CondensableAlgebraClass k P) : support (E x) ≤ support (E y) ↔ x ≤ y := by
+    refine ⟨fun h => (le_iff_support_le x y).mpr ?_, fun h => support_mono (E.monotone h)⟩
+    change (support x).val ≤ (support y).val
+    rw [← support_mapEmbedding_comap (S).property.ι (S).property.fullyFaithfulι x,
+      ← support_mapEmbedding_comap (S).property.ι (S).property.fullyFaithfulι y]
+    exact Subgroup.comap_mono h
+  exact ⟨⟨fun x => support (E x), fun _ _ e =>
+    le_antisymm ((le _ _).mp e.le) ((le _ _).mp e.ge)⟩, le _ _⟩
+
+variable {k C}
+
+theorem pointedSupport_eq_iff (x : CondensableAlgebraClass k P)
+    (H : letI := finiteUnits k C; (fusionForm k C).IsotropicSubgroups) :
+    pointedSupport k C x = H ↔
+      (support x).val = H.val.comap (invertibleUnitsEquiv k C).toMonoidHom := by
+  let := finiteUnits k C
+  have eq : (pointedSupport k C x).val.comap (invertibleUnitsEquiv k C).toMonoidHom =
+      (support x).val := support_mapEmbedding_comap (S).property.ι (S).property.fullyFaithfulι x
+  rw [← eq, (Subgroup.comap_injective (f := (invertibleUnitsEquiv k C).toMonoidHom)
+    (invertibleUnitsEquiv k C).surjective).eq_iff, Subtype.ext_iff]
+
+theorem mem_range_pointedSupport_iff
+    (H : letI := finiteUnits k C; (fusionForm k C).IsotropicSubgroups) :
+    H ∈ Set.range (pointedSupport k C) ↔ (Nat.card H.val : k) ≠ 0 := by
+  let := PointedFusionCategory.ofExisting k P (invertibles_pointed k C)
+  let := finiteUnits k P
+  let := finiteUnits k C
+  let e := invertibleUnitsEquiv k C
+  let j := (fusionForm k P).isotropicCongr (fusionForm k C) e (raw_map (k := k) (S).property.ι)
+  have card : Nat.card (j.symm H).val = Nat.card H.val :=
+    Nat.card_congr (Equiv.subtypeEquiv e.toEquiv (fun _ => Iff.rfl))
+  rw [← card, ← mem_range_support_iff (j.symm H)]
+  exact exists_congr fun x => (pointedSupport_eq_iff x H).trans
+    (show (support x).val = (j.symm H).val ↔ support x = j.symm H from Subtype.ext_iff.symm)
+
+/-- Realizability of every isotropic subgroup is equivalent to
+invertibility of the order of the ambient group of invertibles. -/
+theorem pointedSupport_surjective_iff :
+    Function.Surjective (pointedSupport k C) ↔ (Nat.card (Skeleton C)ˣ : k) ≠ 0 := by
+  let := finiteUnits k C
+  rw [(fusionForm k C).card_ne_zero_iff_isotropic]
+  exact forall_congr' fun H => mem_range_pointedSupport_iff H
+
+/-- A class lies in the image of pointed inclusion if and only if
+its carrier is supported on the invertible simples. -/
+theorem pointed_range_iff {A : C} [MonObj A] (a : IsConnectedEtaleAlgebraObject k A) :
+    of a ∈ Set.range (mapEmbedding (S).property.ι (S).property.fullyFaithfulι) ↔
+      pointedSubcategory A := by
+  rw [mapEmbedding_range_iff, ← invertibles_property k C]
+  exact ⟨fun h => (S).property.prop_of_iso h.getIso h.witness.property,
+    fun h => ⟨⟨A,h⟩,⟨Iso.refl _⟩⟩⟩
+
+theorem pointed_class_eq_iff (x : CondensableAlgebraClass k P)
+    {A : C} [MonObj A] (a : IsConnectedEtaleAlgebraObject k A) :
+    mapEmbedding (S).property.ι (S).property.fullyFaithfulι x = of a ↔
+      pointedSubcategory A ∧ support (of a) = pointedSupport k C x := by
+  let := finiteUnits k C
+  refine ⟨fun h => ⟨(pointed_range_iff a).mp ⟨x,h⟩,congrArg support h.symm⟩,?_⟩
+  rintro ⟨p,e⟩
+  obtain ⟨y,hy⟩ := (pointed_range_iff a).mpr p
+  rw [← hy] at e ⊢
+  exact congrArg _ ((pointedSupport k C).injective e.symm)
+
+/-- The ambient support computes the dimension in the pointed part. -/
+theorem fpDim_pointedSupport (x : CondensableAlgebraClass k P) :
+    fpDim x = Nat.card (pointedSupport k C x).val := by
+  refine Quotient.inductionOn x ?_
+  intro A
+  have a : IsConnectedEtaleAlgebraObject k A.obj.X := A.property
+  let b := a.map (S).property.ι (S).property.fullyFaithfulι
+  exact (fpDim_mapEmbedding (S).property.ι (S).property.fullyFaithfulι (of a)).symm.trans
+    (b.fpDim_of_pointed ((pointed_range_iff b).mp ⟨of a,rfl⟩))
+
+end PointedPart
+
 variable (k C) [CharZero k]
 
 /-- The isotropic subgroup correspondence on the intrinsic pointed part,
@@ -80,14 +212,9 @@ def pointedIsotropicEquiv [Fintype (SimpleClass C)] :
     letI := finiteUnits k C
     (fusionForm k C).IsotropicSubgroups ≃o
       CondensableAlgebraClass k (invertibles k C).Category := by
-  let S := invertibles k C
-  let := PointedFusionCategory.ofExisting k S.Category (invertibles_pointed k C)
   let := finiteUnits k C
-  let := finiteUnits k S.Category
-  let e := invertibleUnitsEquiv k C
-  let j := (fusionForm k S.Category).isotropicCongr (fusionForm k C) e
-    (raw_map (k := k) S.property.ι)
-  exact j.symm.trans supportOrderIso.symm
+  exact (OrderIso.ofSurjective (pointedSupport k C)
+    (pointedSupport_surjective_iff.mpr (Nat.cast_ne_zero.mpr Nat.card_pos.ne'))).symm
 
 /-- Realize an isotropic subgroup by a connected étale algebra supported
 on invertible objects in the ambient category. -/
@@ -102,75 +229,34 @@ def ofIsotropic :
 
 variable {k C}
 
-omit [CharZero k] in
-theorem support_mapEmbedding_comap (F : C ⥤ D) [F.Braided] [F.Additive] [F.Linear k]
-    (ff : F.FullyFaithful) (x : CondensableAlgebraClass k C) :
-    (support (mapEmbedding F ff x)).val.comap (Units.map (Skeleton.monoidHom F)) =
-      (support x).val := by
-  refine Quotient.inductionOn x ?_
-  intro A
-  exact IsConnectedEtaleAlgebraObject.invertibleSupport_map_comap F ff
-    (show IsConnectedEtaleAlgebraObject k A.obj.X from A.property)
-
 @[simp] theorem support_ofIsotropic
     (H : letI := finiteUnits k C; (fusionForm k C).IsotropicSubgroups) :
     support (ofIsotropic k C H) = H := by
   let := SimpleClass.fintype k C
-  let S := invertibles k C
-  let := PointedFusionCategory.ofExisting k S.Category (invertibles_pointed k C)
-  let := finiteUnits k S.Category
   let := finiteUnits k C
-  let e := invertibleUnitsEquiv k C
-  let j := (fusionForm k S.Category).isotropicCongr (fusionForm k C) e
-    (raw_map (k := k) S.property.ι)
-  apply Subtype.ext
-  apply Subgroup.comap_injective (f := e.toMonoidHom) e.surjective
-  exact (support_mapEmbedding_comap S.property.ι S.property.fullyFaithfulι
-    (pointedIsotropicEquiv k C H)).trans (congrArg Subtype.val
-      (supportOrderIso.apply_symm_apply (j.symm H)))
+  exact (pointedIsotropicEquiv k C).symm_apply_apply H
 
 theorem ofIsotropic_eq_of_iff
     (H : letI := finiteUnits k C; (fusionForm k C).IsotropicSubgroups)
     {A : C} [MonObj A] (a : IsConnectedEtaleAlgebraObject k A) :
     ofIsotropic k C H = of a ↔ pointedSubcategory A ∧ a.invertibleSupport = H.val := by
   let := SimpleClass.fintype k C
-  let S := invertibles k C
-  let e := pointedIsotropicEquiv k C
-  rw [← invertibles_property k C]
-  constructor
-  · intro h
-    refine ⟨?_,congrArg Subtype.val ((congrArg support h.symm).trans (support_ofIsotropic H))⟩
-    have claim (x : CondensableAlgebraClass k S.Category) :
-        mapEmbedding S.property.ι S.property.fullyFaithfulι x = of a → S.property A := by
-      refine Quotient.inductionOn x ?_
-      intro B eq
-      have b : IsConnectedEtaleAlgebraObject k B.obj.X := B.property
-      obtain ⟨i⟩ := (of_eq_of_iff (b.map S.property.ι S.property.fullyFaithfulι) a).mp eq
-      exact S.property.prop_of_iso ((Mon.forget C).mapIso i) B.obj.X.property
-    exact claim (e H) h
-  · rintro ⟨p,h⟩
-    let := restrictMonObj S.property p
-    let b := S.restrictEtale a p
-    let K := e.symm (of b)
-    have eq : ofIsotropic k C K = of a := by
-      change mapEmbedding S.property.ι S.property.fullyFaithfulι (e (e.symm (of b))) = _
-      rw [e.apply_symm_apply]
-      exact (of_eq_of_iff _ a).mpr ⟨restrictMonObjIso S.property p⟩
-    have kh : K = H := (support_ofIsotropic K).symm.trans
-      ((congrArg support eq).trans (Subtype.ext h))
-    exact kh ▸ eq
+  let := finiteUnits k C
+  have eq : pointedSupport k C (pointedIsotropicEquiv k C H) = H :=
+    (pointedIsotropicEquiv k C).symm_apply_apply H
+  exact (pointed_class_eq_iff (pointedIsotropicEquiv k C H) a).trans (by
+    rw [eq, Subtype.ext_iff, support_of])
 
 @[simp] theorem fpDim_ofIsotropic
     (H : letI := finiteUnits k C; (fusionForm k C).IsotropicSubgroups) :
     fpDim (ofIsotropic k C H) = Nat.card H.val := by
-  have claim (x : CondensableAlgebraClass k C) :
-      ofIsotropic k C H = x → fpDim x = Nat.card H.val := by
-    refine Quotient.inductionOn x ?_
-    intro A eq
-    have a : IsConnectedEtaleAlgebraObject k A.obj.X := A.property
-    obtain ⟨p,h⟩ := (ofIsotropic_eq_of_iff H a).mp eq
-    exact (a.fpDim_of_pointed p).trans (by rw [h])
-  exact claim _ rfl
+  let := SimpleClass.fintype k C
+  let := finiteUnits k C
+  let S := invertibles k C
+  let x := pointedIsotropicEquiv k C H
+  have eq : pointedSupport k C x = H := (pointedIsotropicEquiv k C).symm_apply_apply H
+  exact (fpDim_mapEmbedding S.property.ι S.property.fullyFaithfulι x).trans
+    ((fpDim_pointedSupport x).trans (by rw [eq]))
 
 /-- If all connected étale algebras are supported on invertible simples,
 the realization of isotropic subgroups is an order isomorphism. -/

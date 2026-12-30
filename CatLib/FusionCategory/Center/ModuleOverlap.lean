@@ -11,6 +11,7 @@ public import CatLib.FusionCategory.Center.Fusion
 public import CatLib.FusionCategory.Center.InducedUnit
 public import CatLib.TensorCategory.Module.DualCenterTensor
 public import CatLib.TensorCategory.Module.GrothendieckAction
+import CatLib.CategoryTheory.Linear.ImageBiproduct
 
 /-! # The regular-module overlap formula
 
@@ -180,22 +181,7 @@ private theorem map_finrank {A B : Type*} [Category* A] [Abelian A] [Linear k A]
       ∑ j, if b = v j then 1 else 0 := by
     simpa only [Functor.id_obj,simpleClass_hom_finrank] using
       hom_finrank_map_of_decomposition k e (𝟭 A) b.rep
-  let q : (Z ⟶ F.obj (⨁ V)) ≃ₗ[k] (∀ i, Z ⟶ F.obj (V i)) := {
-    toFun f i := f ≫ F.map (biproduct.π V i)
-    invFun f := ∑ i, f i ≫ F.map (biproduct.ι V i)
-    left_inv f := by
-      simp only [Category.assoc, ← F.map_comp, ← Preadditive.comp_sum, ← F.map_sum,
-        biproduct.total, F.map_id, Category.comp_id]
-    right_inv f := by
-      funext i
-      dsimp only
-      rw [Preadditive.sum_comp, Finset.sum_eq_single i]
-      · rw [Category.assoc, ← F.map_comp, biproduct.ι_π_self, F.map_id, Category.comp_id]
-      · intro j _ h
-        rw [Category.assoc, ← F.map_comp, biproduct.ι_π_ne _ h, F.map_zero, comp_zero]
-      · simp
-    map_add' _ _ := by ext; simp
-    map_smul' _ _ := by ext; simp }
+  let q := homToImageBiproduct k F V Z
   let (j : Fin n) : FiniteDimensional k (Z ⟶ F.obj (V j)) := finite (v j)
   rw [((Linear.homCongr k (Iso.refl Z) (F.mapIso e)).trans q).finrank_eq,
     Module.finrank_pi_fintype]

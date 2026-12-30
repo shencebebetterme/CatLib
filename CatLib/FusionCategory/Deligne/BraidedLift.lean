@@ -5,11 +5,9 @@ Created: 2026-12-11 00:18:03 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Linear.MatrixFunctor
-public import CatLib.CategoryTheory.Linear.TensorLift
-public import CatLib.FusionCategory.Deligne.Factors
+public import CatLib.CategoryTheory.Linear.CompletedBraided
+public import CatLib.FusionCategory.Deligne.TensorExtension
 public import CatLib.FusionCategory.ImageDecomposition
-public import CatLib.TensorCategory.BraidedAutoequivalence
 
 /-! # Braided extension to the fusion Deligne product
 
@@ -35,33 +33,11 @@ variable {k : Type u} [Field k] [IsAlgClosed k] {C D E : Type (u+1)}
 products and braidings on all three categories. -/
 @[instance_reducible] def braidedLift (H : RightExactBilinearFunctor k C D E)
     [H.obj.Braided] : ((ofFusion k C D).lift H).obj.Braided := by
-  let (Y : D) : (Prod.sectL C Y ⋙ H.obj).Additive :=
-    rightExactFunctor_le_additiveFunctor _ _ _ (H.property.1 Y).1
-  let (Y : D) : (Prod.sectL C Y ⋙ H.obj).Linear k := (H.property.1 Y).2
-  let (X : C) : (Prod.sectR X D ⋙ H.obj).Additive :=
-    rightExactFunctor_le_additiveFunctor _ _ _ (H.property.2 X).1
-  let (X : C) : (Prod.sectR X D ⋙ H.obj).Linear k := (H.property.2 X).2
-  let (X : FusionProduct k C D) : Projective X := FusionCategory.projective k X
-  let T := ofFusion k C D
-  let U := LinearTensorProduct.lift k H.obj
-  let e : LinearBraidedEquivalence k E (Mat_ E) :=
-    { equiv := (Mat_.equivalenceSelfOfHasFiniteBiproducts E).symm
-      braided := inferInstanceAs (Mat_.embedding E).Braided
-      additive := inferInstanceAs (Mat_.embedding E).Additive
-      linear := inferInstanceAs ((Mat_.embedding E).Linear k) }
-  let V := U.mapMat_ ⋙ e.symm.equiv.functor
-  let V' : RightExactLinearFunctor k (FusionProduct k C D) E :=
-    ⟨V, (exact_of_all_projective V).2, inferInstanceAs (V.Linear k)⟩
-  have h : T.tensor.obj ⋙ V ≅ H.obj :=
-    isoWhiskerRight (ofFusionExteriorIso k C D) V ≪≫
-      isoWhiskerLeft (LinearTensorProduct.exterior k C D ⋙ U) (Mat_.embeddingLiftIso (𝟭 E)) ≪≫
-      LinearTensorProduct.exteriorLiftIso k H.obj
-  let i : V'.obj ≅ (T.lift H).obj := (rightExactLinear k (FusionProduct k C D) E).ι.mapIso
-    (T.isoLift H V' (ObjectProperty.isoMk _ h))
-  letI : V'.obj.Braided := inferInstanceAs V.Braided
-  letI : (T.lift H).obj.Monoidal := Functor.Monoidal.transport i
+  let := AdditiveEnvelope.liftBraided H.isBilinear.lift
+  let i := matrixLiftIso H
+  letI : ((ofFusion k C D).lift H).obj.Monoidal := Functor.Monoidal.transport i
   letI : i.hom.IsMonoidal := Functor.Monoidal.natTransIsMonoidal_of_transport i
-  exact { (inferInstance : (T.lift H).obj.Monoidal) with
+  exact { (inferInstance : ((ofFusion k C D).lift H).obj.Monoidal) with
     braided := (Functor.LaxBraided.ofNatIso i).braided }
 
 end CatLib.DeligneTensorProduct

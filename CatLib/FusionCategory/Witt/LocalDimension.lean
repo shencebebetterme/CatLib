@@ -9,7 +9,7 @@ public import CatLib.FusionCategory.Dimension.LocalGlobal
 The dimension of the category of local modules.
 -/
 public import CatLib.TensorCategory.FPdimCatLowerBound
-public import CatLib.FusionCategory.Witt.DeligneFPdim
+public import CatLib.TensorCategory.Deligne.FPDimension
 public import CatLib.FusionCategory.Witt.LagrangianCenter
 
 @[expose] public section

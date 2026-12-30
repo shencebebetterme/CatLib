@@ -12,13 +12,30 @@ noncomputable section
 
 universe s u v w y z
 
-variable {k : Type w} [Field k] [IsAlgClosed k]
+variable {k : Type w} [Field k]
   {C : Type u} [Category.{v} C] [FusionCategory k C] [BraidedCategory C]
 
-/- The equivalence of towers does not require characteristic zero. -/
+/- Over an arbitrary field, a comparison in each direction already
+forces a linear braided equivalence over the source. -/
+example (P Q : BraidedQuotient.{s} k C) (f : P ⟶ Q) (g : Q ⟶ P) :
+    ∃ E : LinearBraidedEquivalence k P.D Q.D,
+      MonoidallyIsomorphic (P.F ⋙ E.equiv.functor) Q.F := by
+  let := (BraidedQuotient.isIso_iff_nonempty_reverse f).mpr ⟨g⟩
+  exact BraidedQuotient.nonempty_iso_iff.mp ⟨asIso f⟩
+
+example (P : BraidedQuotient.{s} k C) : Nonempty ((P ⟶ P) ≃ Aut P) :=
+  ⟨P.endEquivAut⟩
+
+/- Towers and the extension fibers also work over arbitrary fields. -/
 example (T : BraidedQuotient.{s} k C) :
     Nonempty (BraidedQuotient.{s} k T.D ≌ Under T) :=
   ⟨T.underEquivalence⟩
+
+example (P Q T : BraidedQuotient.{s} k C) (t : P.Triangle Q) (r : P.Triangle T) :
+    Nonempty ({u : Q ⟶ T // t.hom ≫ u = r.hom} ≃ (t.tail ⟶ r.tail)) :=
+  ⟨t.fiberEquiv r⟩
+
+variable [IsAlgClosed k]
 
 /- The induced character formula needs neither dominance nor linearity,
 even for a disconnected algebra and an unrelated target universe. -/
@@ -45,16 +62,29 @@ example (h : IsWeaklyTerminalBraidedQuotient k Q) (d : IsDominant F)
   h.comparison (d.weaklyTerminal_iff_etale.mpr tr)
 
 /- No anisotropy hypothesis on the target outside its Müger center. -/
-example [Fintype (SimpleClass D)] (d : IsDominant Q)
+example (d : IsDominant Q)
     (an : letI := BraidedFusionCategory.ofExisting k D
+          letI := SimpleClass.fintype k D
           IsCompletelyAnisotropic k (⊤ : ClosedSimpleClasses k D).centralizer.Category)
     {U : D ⥤ B} [U.Braided] [U.Additive] [U.Linear k] (e : Q ⋙ U ≅ F) (d' : IsDominant F) :
     U.IsEquivalence :=
   (d.weaklyTerminal_iff_mugerCenter.mpr an).isEquivalence (d'.of_comp_iso e)
+/- An ordinary natural comparison between weakly terminal quotients
+suffices. The tensor factor has no specified linearity or braiding. -/
+example (h : IsWeaklyTerminalBraidedQuotient k Q) (h' : IsWeaklyTerminalBraidedQuotient k F)
+    {U : D ⥤ B} [U.Monoidal] (i : Q ⋙ U ≅ F) : U.IsEquivalence :=
+  h.isEquivalence_of_triangle h' i
+
 end Unbundled
 
 section Prescribed
 variable (P Q R : BraidedQuotient.{s} k C)
+
+/- A monoidal triangle recovers the enriched and braided structures. -/
+example (U : P.D ⥤ Q.D) [U.Monoidal] (i : P.F ⋙ U ≅ Q.F) [i.hom.IsMonoidal] :
+    U.Additive ∧ U.Linear k ∧ Nonempty U.Braided := by
+  let t : P.Triangle Q := ⟨U,i⟩
+  exact ⟨t.additive, t.linear, ⟨t.braided⟩⟩
 
 /- Any prescribed algebra isomorphism lifts to an equivalence carrying
 that same map, even when distinct algebra isomorphisms are available. -/

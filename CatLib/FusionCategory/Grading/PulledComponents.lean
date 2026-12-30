@@ -71,6 +71,21 @@ theorem homogeneousPart_fpDim_iso (g : G) {X Y : C} (e : X ≅ Y) :
     fusionFPDim k (γ.homogeneousPart g X).obj = fusionFPDim k (γ.homogeneousPart g Y).obj :=
   fusionFPDim_iso k ((γ.homogeneousPart g X).congr (γ.homogeneousPart g Y) e)
 
+/-- A tensor functor respects the gradings if and only if it preserves
+the dimensions in all degrees. Neither faithfulness nor a comparison
+of the ground fields is required. -/
+theorem graded_iff_homogeneousPart_fpDim {l : Type*} [Field l] [IsAlgClosed l]
+    {D : Type*} [Category* D] [FusionCategory l D] [Fintype (SimpleClass D)]
+    (δ : FusionGrading l D G) (F : D ⥤ C) [F.Monoidal] [F.Additive] :
+    (∀ i, γ.component k C (δ.degree i) (F.obj i.rep)) ↔
+      ∀ g X, fusionFPDim k (γ.homogeneousPart g (F.obj X)).obj =
+        fusionFPDim l (δ.homogeneousPart g X).obj := by
+  refine ⟨fun h g X => γ.homogeneousPart_fpDim_map δ F h g X,fun h i => ?_⟩
+  apply (γ.component_iff_homogeneousPart_fpDim _ _).mpr
+  intro g hg
+  rw [h, δ.homogeneousPart_rep_pos_iff] at hg
+  exact hg.symm
+
 variable {D : Type*} [Category* D] [FusionCategory k D] [Fintype (SimpleClass D)]
     (F : D ⥤ C) [F.Monoidal] [F.Additive] [F.Faithful]
     (label : SimpleClass D → SimpleClass C) (liftIso : ∀ i : SimpleClass D, F.obj i.rep ≅ (label i).rep)

@@ -26,7 +26,7 @@ namespace CatLib.FusionCategory
 universe u v v₁ u₁
 
 variable {D : Type u₁} [Category.{v₁} D] [Abelian D] [Linear ℂ D] [MonoidalCategory D]
-  [MonoidalPreadditive D] [MonoidalLinear ℂ D] [RigidCategory D] [BraidedCategory D]
+  [MonoidalPreadditive D] [RigidCategory D] [BraidedCategory D]
   [RibbonStructure D] [IsFusionCategory ℂ D]
 
 /-- A unitary ribbon fusion category has a unitary braided equivalent model in any universes, with
@@ -39,8 +39,7 @@ theorem exists_smallModel_isUnitary (hD : IsUnitary D) :
       E.IsEquivalence ∧ (IsModularCategory ℂ D → IsModularCategory ℂ P) ∧
         (HasPositiveDimensions D → HasPositiveDimensions P) ∧ IsUnitary P := by
   obtain ⟨U, hU, -⟩ := hD.exists_isPositiveDefinite
-  obtain ⟨m, s, i₀, hs, ⟨ei⟩⟩ := IsFusionCategory.exists_fin_splittingFamily ℂ D
-  obtain ⟨n, T, _, _, _⟩ := exists_smallModel_functor.{u, v} (D := D)
+  obtain ⟨n, T, _, _, _⟩ := exists_smallModel_functor.{u, v} (k := ℂ) (D := D)
   have hw : ∀ Z : D, ∃ w : T.obj (T.objPreimage Z) ≅ Z, U.dagger w.hom = w.inv := fun Z => by
     obtain ⟨w, p, ⟨h₁, h₂⟩, -, -⟩ :=
       U.toMonoidalUnitaryStructure.exists_polar hU (T.objObjPreimageIso Z).hom
@@ -62,7 +61,7 @@ theorem exists_smallModel_isUnitary (hD : IsUnitary D) :
   have : e.inverse.Additive := inferInstanceAs T.Additive
   have : e.inverse.Linear ℂ := inferInstanceAs (T.Linear ℂ)
   obtain ⟨P, i₁, i₂, i₃, i₄, i₅, i₆, i₇, i₈, i₉, i, E, j₁, j₂, j₃, hE, hm, hp, G, _, _, _, _, _,
-    hG⟩ := exists_smallModel_of_equivalence.{u, v} hs ei e
+    hG⟩ := exists_smallModel_of_equivalence.{u, v} e
   refine ⟨P, i₁, i₂, i₃, i₄, i₅, i₆, i₇, i₈, i₉, i, E, j₁, j₂, j₃, hE, hm, hp, ?_⟩
   obtain ⟨hμ, hε⟩ := hG (fun k => U.dagger k.hom = k.inv) fun Z =>
     U.toMonoidalUnitaryStructure.dagger_eq_symm (hw Z)

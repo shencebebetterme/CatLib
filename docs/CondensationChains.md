@@ -57,11 +57,31 @@ starting at that image with b fixed as its first term.
 
 ## Dominant functors
 
-Assume now that k has characteristic zero and that C and D have their
-morphism spaces in the same universe. Let F from C to D be an additive
-k-linear braided tensor functor with a monoidal adjunction F ⊣ R.
+### Over arbitrary fields
+
+Let F be a dominant tensor functor from a multitensor category C to a
+finite multitensor category D, with a monoidal adjunction F ⊣ R.
+[Preservation of separability](../CatLib/TensorCategory/Dominance/Separability.lean)
+for all associative algebras reduces to separability of R(𝟙).
+
+For F braided, applying R identifies [commutative extensions](../CatLib/TensorCategory/Dominance/Vacuum.lean)
+of B in D with those of R(B) in C. Suppose also that F is linear.
+If R(𝟙) is separable, the comparison restricts to extensions with
+[connected étale targets](../CatLib/FusionCategory/DominantExtensions.lean).
+The base B can be any commutative algebra. The comparison of
+[local modules](../CatLib/TensorCategory/Dominance/LocalImage.lean)
+over B and R(B) works even without separability of R(𝟙).
+
+### Braided fusion categories
+
+Return to an algebraically closed field k of characteristic zero. Let F from C to D be a
+braided tensor functor with a monoidal adjunction F ⊣ R. The two
+categories may have different object and morphism universes.
 The [lax monoidal right adjoint](../CatLib/FusionCategory/EtaleAdjoint.lean)
-preserves connected étale algebras. If F is fully faithful,
+preserves étale algebras. If F is k-linear, R also preserves connectedness.
+Additivity follows from the adjunction.
+
+For the rest of this section assume F is k-linear. If F is fully faithful,
 [F(R(B))](../CatLib/FusionCategory/CondensableAdjunction.lean) represents the
 greatest class below [B] in the image of F.
 
@@ -71,8 +91,8 @@ linear braided equivalence from D to C⁰_A identifying R monoidally with
 the forgetful functor. This has three consequences.
 
 * [Condensing B in D](../CatLib/FusionCategory/DominantSequential.lean)
-  gives a category braided equivalent to condensing R(B) in C, for
-  **any** étale B, including a disconnected one.
+  gives a category braided equivalent to condensing R(B) in C, including
+  when the étale algebra B is disconnected.
 * [Lifting along R](../CatLib/FusionCategory/DominantLifting.lean)
   preserves the attainable lists of indices above a connected étale B.
 * [Complete anisotropy of D](../CatLib/FusionCategory/AnisotropicQuotient.lean)
@@ -134,14 +154,14 @@ The proof has three steps.
    after applying E and forgetting equivariance. With equivariance it
    identifies with functions on G/H.
 3. Evaluation at the identity coset gives a character after restriction.
-   Present D in the Hom universe of C. The
-   [comparison criterion](../CatLib/FusionCategory/DominantAugmentation.lean)
+   The [comparison criterion](../CatLib/FusionCategory/DominantAugmentation.lean)
    for dominant functors F and T out of C asks for a character of T(R(𝟙))
    and equality of the global dimensions of the targets. These conditions
    are necessary and sufficient for a linear braided equivalence over C.
    [Taking T to be restriction after E](../CatLib/TensorCategory/Equivariantization/RestrictionCriterion.lean)
-   yields J and the comparison. The [change of Hom universe](../CatLib/FusionCategory/BraidedHomResize.lean)
-   lets the final theorem use independent object and morphism universes.
+   yields J and the comparison. Only the internal endomorphism argument
+   for preservation of separability uses a
+   [change of Hom universe](../CatLib/FusionCategory/BraidedHomResize.lean).
 
 The ratio FPdim(C)/FPdim(D) is [G : H]. The same construction can be
 iterated along a chain of dominant braided functors. The key step is that
@@ -163,6 +183,65 @@ of every object under R, compare quotients of minimal global dimension,
 detect equivalence when FPdim(C) < 2 FPdim(D) and verify the comparison
 for two consecutive restrictions.
 
+## Comparing quotients over a fixed source
+
+Over any algebraically closed field, let F ⊣ R be a monoidal adjunction
+of braided fusion categories with F braided. For every étale algebra A,
+the [number of algebra maps](../CatLib/FusionCategory/EtaleCharacters.lean)
+from A to R(𝟙) is bounded by FPdim(A). Equality holds exactly when F(A)
+is a sum of tensor units. This also applies to disconnected A.
+
+The following description of comparison arrows works over any field.
+A [braided quotient](../CatLib/FusionCategory/BraidedQuotientCategory.lean)
+of C is a dominant linear braided tensor functor F from C to D with
+a chosen monoidal adjunction F ⊣ R. An arrow from F to G is represented
+by a comparison functor U and a specified monoidal isomorphism U ∘ F ≅ G.
+The triangle already forces U to be additive, k-linear and braided.
+[Descent to retracts](../CatLib/FusionCategory/DominantTriangle.lean)
+proves the first two properties from an ordinary natural isomorphism.
+Preservation of braidings uses the monoidality of the isomorphism.
+Two representatives define the same arrow when a monoidal natural
+isomorphism intertwines their comparisons.
+
+A comparison is invertible exactly when its tensor functor is an
+equivalence. The existence of *any* arrow back suffices. In fact every
+endomorphism is invertible, since its faithful comparison functor fixes
+the image objects of F. These objects generate D up to retracts, and
+their Hom spaces are finite dimensional. For fixed F,
+[quotients of D](../CatLib/FusionCategory/BraidedQuotientTowers.lean)
+form the category of quotients under F, retaining the arrow out of F.
+
+Now take k algebraically closed of characteristic zero.
+Sending F to R(𝟙) gives an
+[equivalence](../CatLib/FusionCategory/TransparentAlgebras.lean) with
+the full subcategory of transparent connected étale algebras. Every
+algebra map [lifts to a comparison](../CatLib/FusionCategory/BraidedFactors.lean).
+Two lifts of the same map admit a unique compatible isomorphism.
+This uses the projection formula to reduce
+[descent](../CatLib/TensorCategory/Module/TransformationDescent.lean)
+to the counit at the tensor unit. The bundled equivalence uses the same
+Hom universe for C and D, and chooses the object universe of D to
+match that of the module category. Individual comparison results allow
+unrelated universes.
+
+For a [weakly terminal](../CatLib/FusionCategory/BraidedQuotient.lean)
+quotient Q, every further dominant linear braided tensor functor is
+an equivalence. Equivalently, Q sends every transparent étale algebra
+to a sum of units, or the Müger center of the target is completely
+anisotropic. The induced algebra has greatest transparent connected
+étale class. These characterizations apply to degenerate sources.
+
+The [finite set of arrows](../CatLib/FusionCategory/BraidedQuotientIndex.lean)
+from F to Q has size FPdim(C)/FPdim(D). For any chosen arrow F → G with
+G landing in E, every comparison F → Q extends along this arrow in
+[precisely FPdim(D)/FPdim(E) ways](../CatLib/FusionCategory/BraidedQuotientFibers.lean).
+In particular Aut(Q) has order equal to the index of Q and acts transitively
+on all comparisons F → Q. In the module-category universe, Q is injective and
+a coseparator. It is terminal exactly when its index is one.
+The [examples](../Tests/BraidedQuotient.lean) also test the difference
+between uniqueness for a fixed algebra map and the possible presence
+of nontrivial automorphisms.
+
 ## Reading Davydov–Müger–Nikshych–Ostrik
 
 The [paper reader](../papers/P2010_DavydovEtAl_WittGroup/Main.lean) uses
@@ -178,8 +257,9 @@ the numbering of arXiv:1009.2117v2. The authors work in characteristic zero.
 | [Proof of Theorem 5.13](https://arxiv.org/pdf/1009.2117v2#page=24) | The initial maximality criterion extends to arbitrary braidings. The Witt statement concerns nondegenerate categories. |
 
 CatLib additionally proves the uniform choice for every functor out of C,
-the subgroup tower, the existence of the quotient of greatest index,
-the chain bounds, the results on ordered lists and the uniqueness of the
-comparison for condensation in stages. For the regular algebra and its
+the subgroup tower, the quotient of greatest index and the results
+about comparison arrows. The chain bounds, the results on ordered lists
+and the uniqueness of the comparison for condensation in stages are
+also CatLib results. For the regular algebra and its
 role in de-equivariantization, see
 [Tensor Categories, Chapter 8, §8.23](../books/Etingof_Tensor_Categories/Reading/Chapter08.lean).

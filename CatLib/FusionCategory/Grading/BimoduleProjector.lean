@@ -5,7 +5,7 @@ Created: 2026-12-12 06:30:55 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Grading.DegreeProjector
+public import CatLib.FusionCategory.Grading.TensorProjector
 public import Mathlib.CategoryTheory.Monoidal.Bimod
 
 /-! # Homogeneous projections of bimodule objects
@@ -39,15 +39,13 @@ def bimodDegreeProjector (g : G) : 𝟭 (Bimod A B) ⟶ 𝟭 (Bimod A B) where
   app M := {
     hom := (γ.degreeProjector g).app M.X
     left_act_hom := by
-      have pres (i : SimpleClass C) : γ.component k C (γ.degree i) (A.X ⊗ i.rep) := by
-        simpa using γ.tensor_support hA ((γ.component_simple_rep _ i).mpr rfl)
-      exact ((γ.degreeProjector g).naturality M.actLeft).trans
-        (congrArg (· ≫ M.actLeft) (γ.degreeProjector_map (tensorLeft A.X) pres g M.X))
+      refine ((γ.degreeProjector g).naturality M.actLeft).trans ?_
+      rw [γ.degreeProjector_tensor_left hA, inv_one, one_mul]
+      rfl
     right_act_hom := by
-      have pres (i : SimpleClass C) : γ.component k C (γ.degree i) (i.rep ⊗ B.X) := by
-        simpa using γ.tensor_support ((γ.component_simple_rep _ i).mpr rfl) hB
-      exact ((γ.degreeProjector g).naturality M.actRight).trans
-        (congrArg (· ≫ M.actRight) (γ.degreeProjector_map (tensorRight B.X) pres g M.X)) }
+      refine ((γ.degreeProjector g).naturality M.actRight).trans ?_
+      rw [γ.degreeProjector_tensor_right hB, inv_one, mul_one]
+      rfl }
   naturality _ _ f := Bimod.hom_ext _ _ ((γ.degreeProjector g).naturality f.hom)
 
 @[simp] theorem bimodDegreeProjector_hom (g : G) (M : Bimod A B) :

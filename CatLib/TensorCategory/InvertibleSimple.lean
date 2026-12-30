@@ -28,7 +28,7 @@ variable (k : Type w) [Field k] {C : Type u} [Category.{v} C] [Preadditive C] [L
 with `X` preserves the dimensions of the spaces of morphisms. -/
 theorem finrank_tensorLeft_hom (X Y : C) [ExactPairing X Y] [IsIso (ε_ X Y)] (Z W : C) :
     finrank k (X ⊗ Z ⟶ X ⊗ W) = finrank k (Z ⟶ W) := by
-  rw [← (Semisimple.tensorLeftHomLinearEquiv (k := k) (X ⊗ Z) X Y W).finrank_eq]
+  rw [← (CatLib.tensorLeftHomLinearEquiv k (X ⊗ Z) X Y W).finrank_eq]
   exact (Linear.homCongr k ((α_ Y X Z).symm ≪≫ whiskerRightIso (asIso (ε_ X Y)) Z ≪≫ λ_ Z)
     (Iso.refl W)).finrank_eq
 
@@ -36,7 +36,7 @@ theorem finrank_tensorLeft_hom (X Y : C) [ExactPairing X Y] [IsIso (ε_ X Y)] (Z
 with `X` preserves the dimensions of the spaces of morphisms. -/
 theorem finrank_tensorRight_hom (X Y : C) [ExactPairing X Y] [IsIso (η_ X Y)] (Z W : C) :
     finrank k (Z ⊗ X ⟶ W ⊗ X) = finrank k (Z ⟶ W) := by
-  rw [(Semisimple.tensorRightHomLinearEquiv (k := k) Z X Y (W ⊗ X)).finrank_eq]
+  rw [(CatLib.tensorRightHomLinearEquiv k Z X Y (W ⊗ X)).finrank_eq]
   exact (Linear.homCongr k (Iso.refl Z)
     (α_ W X Y ≪≫ whiskerLeftIso W (asIso (η_ X Y)).symm ≪≫ ρ_ W)).finrank_eq
 

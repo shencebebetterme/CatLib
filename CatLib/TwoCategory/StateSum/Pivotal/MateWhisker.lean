@@ -5,6 +5,7 @@ Created: 2026-12-14 20:48:24 +08:00
 -/
 module
 
+public import CatLib.TwoCategory.CompositionComparison
 public import CatLib.TwoCategory.StateSum.Pivotal.ObjectMateBasic
 
 /-! # Sliding a precomposition past an object bend
@@ -39,11 +40,7 @@ def uncapLeg_slide (d : G.DualPair X A) (g : D ⟶ C) :
 /-- Comparison of a pseudofunctor with precomposition by `j`. -/
 def Uncap.mapPrecomp {U V W : B} (T : B ⥤ᵖ B) (j : U ⟶ V) :
     precomp W j ⋙ T.mapFunctor U W ≅ T.mapFunctor V W ⋙ precomp (T.obj W) (T.map j) :=
-  NatIso.ofComponents (fun t => T.mapComp j t) (by
-    intro t u v
-    change T.map₂ (j ◁ v) ≫ _ = _ ≫ T.map j ◁ T.map₂ v
-    rw [Pseudofunctor.map₂_whisker_left]
-    simp)
+  CatLib.TwoCategory.mapPrecomp T j W
 
 /-- Paste a square and transport its right boundary by `t ≫ r`. -/
 def Uncap.pasteSquare {U V W : B} (l : D ⟶ U) (j : U ⟶ V) (g : D ⟶ C)

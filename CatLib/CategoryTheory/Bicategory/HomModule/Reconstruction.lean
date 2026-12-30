@@ -19,6 +19,7 @@ gives essential surjectivity on module categories.
 -/
 
 @[expose] public section
+attribute [local instance] CategoryTheory.MonoidalCategory.MonoidalLeftAction.monoidalOppositeLeftAction
 universe w w' v u
 
 namespace CategoryTheory.Bicategory
@@ -56,7 +57,7 @@ theorem exists_multifusion_equivalence_semisimpleModuleCat (k : Type w) [Field k
       (_ : MonoidalCategory A) (_ : MonoidalPreadditive A) (_ : MonoidalLinear k A)
       (_ : AdmitsMultifusion k A) (F : B ⥤ᵖ SemisimpleModuleCat.{w', max v w'} k A),
       (∀ {a b : B} {f g : a ⟶ b} (η θ : f ⟶ g) (c : k),
-        (F.map₂ (η + c • θ)).1 = (F.map₂ η).1 + c • (F.map₂ θ).1) ∧
+        (F.map₂ (η + c • θ)).hom.hom = (F.map₂ η).hom.hom + c • (F.map₂ θ).hom.hom) ∧
       F.IsLinear k ∧ IsBiequivalence F := by
   let := hB.toLocallyFiniteSemisimple
   let := LocallyFiniteSemisimple.bicategoryLocallyLinear (B := B) k
@@ -75,6 +76,6 @@ theorem exists_multifusion_equivalence_semisimpleModuleCat (k : Type w) [Field k
     have e : (F.mapFunctor b c).map (η + r • θ) =
         (F.mapFunctor b c).map η + r • (F.mapFunctor b c).map θ := by
       rw [Functor.map_add, Functor.map_smul]
-    exact congrArg Subtype.val e
+    exact congrArg RightModuleFunctor.natTrans e
 
 end CategoryTheory.Bicategory

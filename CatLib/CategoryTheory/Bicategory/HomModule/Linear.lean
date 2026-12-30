@@ -29,10 +29,10 @@ variable {B : Type u} [Bicategory.{w', v} B] {a : B} [∀ a b : B, Preadditive (
 /-- `b ↦ Hom(a, b)` is linear on every category of 1-morphisms, since whiskering is. -/
 theorem homModulePseudofunctor_isLinear : (homModulePseudofunctor k h).IsLinear k where
   additive _ _ :=
-    ⟨fun {_ _ θ θ'} => Subtype.ext <| NatTrans.ext <| funext fun X =>
+    ⟨fun {_ _ θ θ'} => RightModuleFunctor.hom_ext <| NatTrans.ext <| funext fun X =>
       CatLib.TwoCategory.LocallyAdditive.whiskerLeft_add X.hom θ θ'⟩
   linear _ _ :=
-    { map_smul := fun θ r => Subtype.ext <| NatTrans.ext <| funext fun X =>
+    { map_smul := fun θ r => RightModuleFunctor.hom_ext <| NatTrans.ext <| funext fun X =>
         CatLib.TwoCategory.LocallyLinear.whiskerLeft_smul X.hom r θ }
 
 end CategoryTheory.Bicategory

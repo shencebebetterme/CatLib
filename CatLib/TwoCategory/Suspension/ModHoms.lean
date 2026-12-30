@@ -8,6 +8,7 @@ public import CatLib.TensorCategory.Bimodule.TensorPseudofunctorEquivalence
 public import CatLib.TwoCategory.Suspension.ModLinear
 
 @[expose] public section
+attribute [local instance] CategoryTheory.MonoidalCategory.MonoidalLeftAction.monoidalOppositeLeftAction
 open CatLib
 /-!
 # The categories of module functors between finite semisimple module categories are semisimple
@@ -43,10 +44,11 @@ theorem leftModMap₂_add_smul {M N : P ⟶ Q} (φ ψ χ : M ⟶ N) (r : k)
     leftModMap₂ k χ = leftModMap₂ k φ + r • leftModMap₂ k ψ := by
   refine leftModMap_hom_ext k fun X => ?_
   change (tensorData M).π X ≫ _ = (tensorData M).π X ≫
-    (((leftModMap₂ k φ).1.app X).hom + r • ((leftModMap₂ k ψ).1.app X).hom)
-  rw [Preadditive.comp_add, Linear.comp_smul, π_leftModMap₂, π_leftModMap₂, π_leftModMap₂, h,
+    (((leftModMap₂ k φ).hom.hom.app X).hom + r • ((leftModMap₂ k ψ).hom.hom.app X).hom)
+  erw [Preadditive.comp_add, Linear.comp_smul, π_leftModMap₂, π_leftModMap₂, π_leftModMap₂, h,
     MonoidalPreadditive.add_whiskerRight, Preadditive.add_comp,
     MonoidalLinear.smul_whiskerRight, Linear.smul_comp]
+  rfl
 
 variable (P Q) in
 /-- Bimodules as module functors between categories of left modules. -/

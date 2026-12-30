@@ -8,6 +8,7 @@ public import Mathlib.CategoryTheory.Idempotents.Karoubi
 public import Mathlib.CategoryTheory.Linear.LinearFunctor
 public import Mathlib.CategoryTheory.Preadditive.Biproducts
 public import Mathlib.CategoryTheory.Simple
+public import Mathlib.CategoryTheory.Retract
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.RingTheory.SimpleModule.Basic
 
@@ -160,7 +161,7 @@ theorem exists_bicone (h : IsSplittingFamily k s) (X : C) (T : Finset ι)
     by_cases hbc : b = c
     · subst hbc
       simp
-    · rw [dite_eq_right (by simpa using hbc), if_neg hbc, zero_smul]
+    · rw [dite_eq_right (by simpa using hbc), ite_eq_right hbc, zero_smul]
   · rw [dite_eq_right (by simp [hij]),
       h.eq_zero _ _ (fun e => hij (Subtype.ext e)) (ι' ⟨i, b⟩ ≫ π ⟨j, c⟩)]
 
@@ -264,5 +265,38 @@ theorem id_mem_span_of_retract {X P : C} (i : P ⟶ X) (r : X ⟶ P) (hir : i �
   exact ⟨a, i ≫ u, v ≫ r, by simp [L]⟩
 
 end Retract
+
+section Transfer
+
+variable {k} {s : ι → C} {D : Type*} [Category* D] [Preadditive D] [Linear k D]
+    (hs : IsSplittingFamily k s) (F : C ⥤ D) [F.Additive] [F.Linear k]
+include hs
+
+/-- A fully faithful linear functor sends a splitting family to one whenever
+every target object is a retract of an object in its image. -/
+theorem IsSplittingFamily.map_of_retracts [F.Full] [F.Faithful]
+    (dense : ∀ Y : D, ∃ X, Nonempty (Retract Y (F.obj X))) :
+    IsSplittingFamily k (fun x => F.obj (s x)) where
+  eq_zero i j hij f := by
+    obtain ⟨g, rfl⟩ := F.map_surjective f
+    simp [hs.eq_zero i j hij g]
+  exists_smul i f := by
+    obtain ⟨g, rfl⟩ := F.map_surjective f
+    obtain ⟨c, rfl⟩ := hs.exists_smul i g
+    exact ⟨c, by simp⟩
+  id_ne_zero i h := hs.id_ne_zero i (F.map_injective (by simp [h]))
+  id_mem_span Y := by
+    obtain ⟨X, ⟨u⟩⟩ := dense Y
+    refine id_mem_span_of_retract u.i u.r u.retract ?_
+    exact id_mem_span_map F s (X := X) ⊥ (by simp) (by simpa using hs.id_mem_span X)
+
+/-- A linear equivalence carries a splitting family to a splitting family. -/
+theorem IsSplittingFamily.map_of_isEquivalence [F.IsEquivalence] :
+    IsSplittingFamily k (fun x => F.obj (s x)) :=
+  hs.map_of_retracts F fun Y =>
+    ⟨F.objPreimage Y, ⟨⟨(F.objObjPreimageIso Y).inv, (F.objObjPreimageIso Y).hom,
+      Iso.inv_hom_id _⟩⟩⟩
+
+end Transfer
 
 end CatLib.FusionCategory

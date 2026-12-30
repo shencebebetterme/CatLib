@@ -60,9 +60,6 @@ theorem line_of_perfect (perfect : commutator G = ⊤) (V : FDRep k G)
   rfl
 
 variable [Finite G] [IsAlgClosed k] [CharZero k]
-local instance {A : Type u} [Group A] [Finite A] : NeZero (Nat.card A : k) :=
-  ⟨Nat.cast_ne_zero.mpr Nat.card_pos.ne'⟩
-
 /-- Every subgroup inherits solvability of its representation category. -/
 theorem solvable_subgroup (h : IsSolvableFusion k (FDRep k G)) (H : Subgroup G) :
     IsSolvableFusion k (FDRep k H) := by
@@ -101,8 +98,6 @@ theorem solvable_of_solvable_category (h : IsSolvableFusion k (FDRep k G)) :
 end FiniteGroupRepresentations
 
 variable [Finite G] [IsAlgClosed k] [CharZero k]
-local instance : NeZero (Nat.card G : k) := ⟨Nat.cast_ne_zero.mpr Nat.card_pos.ne'⟩
-
 /-- The faithful grading of Vec_G^ω embeds Rep(G) into its center. -/
 theorem TwistedGradedVec.solvable_rep {ω : G → G → G → kˣ} (h : IsAssociatorCocycle ω)
     (s : IsSolvableFusion k (TwistedGradedVec ω h)) : IsSolvableFusion k (FDRep k G) := by

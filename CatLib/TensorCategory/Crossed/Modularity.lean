@@ -88,7 +88,7 @@ theorem isModular_iff (hf : γ.IsFaithful) (hp : p.IsSpherical) (hd : b.TwistDua
     b.IsModular p ↔ (letI := b.neutralBraided; IsMugerNondegenerate (γ.Component 1)) := by
   let := b.neutralBraided
   let := b.neutralBraidedFusion
-  rw [← (b.neutralRibbon p hp).isModular_iff_isMugerNondegenerate_over k]
+  rw [← (b.neutralRibbon p hp).isModular_iff_trivialMuger k]
   exact ⟨fun h => h.neutral, fun h => ⟨hf, hp, ⟨b.preservesPivot p hf, hd⟩, h⟩⟩
 
 /-- Modularity survives gauging with any choice of ribbon. -/

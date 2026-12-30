@@ -60,8 +60,8 @@ theorem tau_dual_tensor_eq (i j l : I) (DV : Decomp X (X i ⊗ X j))
   have hX := h.frame
   have hl := hX.split l
   have hj := hX.split j
-  let E₁ := CategoryTheory.Semisimple.tensorLeftHomLinearEquiv (k := k) (X l) (X i) (Y i) (X j)
-  let E₂ := CategoryTheory.Semisimple.tensorLeftHomLinearEquiv (k := k) (X j) (Y i) (X i) (X l)
+  let E₁ := CatLib.tensorLeftHomLinearEquiv k (X l) (X i) (Y i) (X j)
+  let E₂ := CatLib.tensorLeftHomLinearEquiv k (X j) (Y i) (X i) (X l)
   let p : Fin (DW.m j) → (X l ⟶ X i ⊗ X j) := fun a => E₁ (DW.π j a)
   let q : Fin (DW.m j) → (X i ⊗ X j ⟶ X l) := fun a => E₂.symm (DW.ι j a)
   let P : Matrix (Fin (DW.m j)) (Fin (DV.m l)) k :=

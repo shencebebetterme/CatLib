@@ -5,7 +5,7 @@ Created: 2026-12-30 09:17:50 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Finiteness.BraidedClasses
+public import CatLib.TensorCategory.Ribbon.LinearEquivalence
 public import CatLib.FusionCategory.Unitarity.Reutter
 public import CatLib.FusionCategory.Dimension.PositiveRibbon
 public import CatLib.TensorCategory.Functor.Equivalence.Laws

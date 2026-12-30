@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Dimension.ExteriorProduct
 public import CatLib.FusionCategory.Sphericalization.PerronConjugate
-public import CatLib.FusionCategory.Witt.DeligneFPdim
+public import CatLib.TensorCategory.Deligne.FPDimension
 public import CatLib.TensorCategory.Equivalence.GlobalDimension
 
 /-! # Detecting pseudo-unitarity by multiplicativity of dimensions

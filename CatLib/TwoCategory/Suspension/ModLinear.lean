@@ -8,6 +8,7 @@ public import CatLib.TensorCategory.Module.SemisimpleCat.Linear
 public import CatLib.TensorCategory.Equivalence.Basic
 
 @[expose] public section
+attribute [local instance] CategoryTheory.MonoidalCategory.MonoidalLeftAction.monoidalOppositeLeftAction
 open CatLib
 /-!
 # The bicategory of finite semisimple module categories is locally linear
@@ -36,13 +37,13 @@ theorem additive_functor (F : M ⟶ N) : F.functor.Additive := F.isRightExactLin
 theorem linear_functor (F : M ⟶ N) : F.functor.Linear k := F.isRightExactLinear.2.1
 
 /-- Module transformations are equal when their components are. -/
-theorem hom₂_ext {F G : M ⟶ N} {s t : F ⟶ G} (h : ∀ m, s.1.app m = t.1.app m) : s = t :=
-  Subtype.ext (NatTrans.ext (funext h))
+theorem hom₂_ext {F G : M ⟶ N} {s t : F ⟶ G} (h : ∀ m, s.hom.hom.app m = t.hom.hom.app m) : s = t :=
+  CatLib.ModuleFunctor.subcategory_hom_ext h
 
 /-- The component at an object, as a linear map on module transformations. -/
 noncomputable def appLinearMap (F G : M ⟶ N) (m : M.carrier) :
     (F ⟶ G) →ₗ[k] (F.functor.obj m ⟶ G.functor.obj m) where
-  toFun t := t.1.app m
+  toFun t := t.hom.hom.app m
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
@@ -55,19 +56,19 @@ theorem finite_hom₂ (F G : M ⟶ N) : Module.Finite k (F ⟶ G) := by
     fun s t h => hom₂_ext fun m => ?_
   obtain ⟨l, T, b, hT, ⟨hb⟩, ⟨e⟩⟩ := CatLib.HasSimpleBiproducts.decompose m
   have := additive_functor F
-  have key : ∀ j, F.functor.map (b.ι j ≫ e.inv) ≫ s.1.app m =
-      F.functor.map (b.ι j ≫ e.inv) ≫ t.1.app m := fun j => by
+  have key : ∀ j, F.functor.map (b.ι j ≫ e.inv) ≫ s.hom.hom.app m =
+      F.functor.map (b.ι j ≫ e.inv) ≫ t.hom.hom.app m := fun j => by
     obtain ⟨i, ⟨f⟩⟩ := hall (T j) (hT j)
-    have h' : s.1.app (S i) = t.1.app (S i) := congrFun h i
-    have hm : F.functor.map (f.inv ≫ b.ι j ≫ e.inv) ≫ s.1.app m =
-        F.functor.map (f.inv ≫ b.ι j ≫ e.inv) ≫ t.1.app m := by
-      rw [s.1.naturality, t.1.naturality, h']
+    have h' : s.hom.hom.app (S i) = t.hom.hom.app (S i) := congrFun h i
+    have hm : F.functor.map (f.inv ≫ b.ι j ≫ e.inv) ≫ s.hom.hom.app m =
+        F.functor.map (f.inv ≫ b.ι j ≫ e.inv) ≫ t.hom.hom.app m := by
+      rw [s.hom.hom.naturality, t.hom.hom.naturality, h']
     rw [F.functor.map_comp, Category.assoc, Category.assoc] at hm
     exact (cancel_epi (F.functor.map f.inv)).1 hm
   have htot : ∑ j, (e.hom ≫ b.π j) ≫ b.ι j ≫ e.inv = 𝟙 m := by
     have h1 := congrArg (fun z => e.hom ≫ z ≫ e.inv) (IsBilimit.total hb)
     simpa [Preadditive.sum_comp, Preadditive.comp_sum] using h1
-  rw [← Category.id_comp (s.1.app m), ← Category.id_comp (t.1.app m), ← F.functor.map_id, ← htot,
+  rw [← Category.id_comp (s.hom.hom.app m), ← Category.id_comp (t.hom.hom.app m), ← F.functor.map_id, ← htot,
     Functor.map_sum, Preadditive.sum_comp, Preadditive.sum_comp]
   exact Finset.sum_congr rfl fun j _ => by
     rw [F.functor.map_comp, Category.assoc, Category.assoc, key j]

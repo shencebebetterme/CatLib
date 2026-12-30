@@ -12,6 +12,7 @@ public import CatLib.CategoryTheory.Semisimple.Exact
 public import CatLib.CategoryTheory.Bicategory.Linear.Additive
 public import CatLib.TwoCategory.Suspension.ModLinear
 public import CatLib.TensorCategory.TrivialAction
+public import CatLib.TensorCategory.Module.ProductFunctors
 public import CatLib.TensorCategory.ZeroCat
 
 @[expose] public section
@@ -33,6 +34,8 @@ universe v u w v₁ u₁
 
 open CategoryTheory Limits MonoidalCategory MonoidalRightAction Bicategory
 open scoped MonoidalRightAction
+open MonoidalOpposite
+attribute [local instance] MonoidalLeftAction.monoidalOppositeLeftAction
 
 namespace CategoryTheory.SemisimpleModuleCat
 
@@ -44,32 +47,8 @@ open scoped CatLib.AbelianProduct
 
 /-- The coordinatewise action on the product of two module categories. -/
 @[reducible]
-def prodAction : MonoidalRightAction A (M.carrier × N.carrier) where
-  actionObj X a := (X.1 ⊙ᵣ a, X.2 ⊙ᵣ a)
-  actionHomLeft f a := (f.1 ⊵ᵣ a, f.2 ⊵ᵣ a)
-  actionHomRight X _ _ g := (X.1 ⊴ᵣ g, X.2 ⊴ᵣ g)
-  actionHom f g := (f.1 ⊙ᵣₘ g, f.2 ⊙ᵣₘ g)
-  actionAssocIso X a b := Iso.prod (αᵣ X.1 a b) (αᵣ X.2 a b)
-  actionUnitIso X := Iso.prod (ρᵣ X.1) (ρᵣ X.2)
-  actionHom_def f g := Prod.ext (MonoidalRightAction.actionHom_def f.1 g)
-    (MonoidalRightAction.actionHom_def f.2 g)
-  actionHomRight_id _ _ := Prod.ext (MonoidalRightAction.actionHomRight_id _ _)
-    (MonoidalRightAction.actionHomRight_id _ _)
-  id_actionHomLeft _ _ := Prod.ext (MonoidalRightAction.id_actionHomLeft _ _)
-    (MonoidalRightAction.id_actionHomLeft _ _)
-  actionHom_comp _ _ _ _ := Prod.ext (MonoidalRightAction.actionHom_comp ..)
-    (MonoidalRightAction.actionHom_comp ..)
-  actionAssocIso_hom_naturality f g h :=
-    Prod.ext (MonoidalRightAction.actionAssocIso_hom_naturality f.1 g h)
-      (MonoidalRightAction.actionAssocIso_hom_naturality f.2 g h)
-  actionUnitIso_hom_naturality f := Prod.ext (MonoidalRightAction.actionUnitIso_hom_naturality f.1)
-    (MonoidalRightAction.actionUnitIso_hom_naturality f.2)
-  actionHom_associator _ _ _ _ := Prod.ext (MonoidalRightAction.actionHom_associator ..)
-    (MonoidalRightAction.actionHom_associator ..)
-  actionHom_leftUnitor _ _ := Prod.ext (MonoidalRightAction.actionHom_leftUnitor ..)
-    (MonoidalRightAction.actionHom_leftUnitor ..)
-  actionHom_rightUnitor _ _ := Prod.ext (MonoidalRightAction.actionHom_rightUnitor ..)
-    (MonoidalRightAction.actionHom_rightUnitor ..)
+def prodAction : MonoidalRightAction A (M.carrier × N.carrier) :=
+  ModuleDirectSum.rightAction
 
 attribute [local instance] prodAction
 
@@ -109,75 +88,33 @@ theorem isZero_actionObj {M : SemisimpleModuleCat.{v, u} k A} {X : M.carrier} (h
 
 attribute [local instance] HasZeroObject.zero'
 
+/-- The zero module functor between two finite semisimple module categories. -/
+noncomputable def zeroModuleFunctor : ModuleFunctor Aᴹᵒᵖ M.carrier N.carrier :=
+  haveI := hasZeroObject_carrier N
+  ModuleDirectSum.ofZero
+    { obj := fun _ => (0 : N.carrier)
+      map := fun _ => 0
+      map_id := fun _ => (isZero_zero N.carrier).eq_of_src _ _
+      map_comp := fun _ _ => (isZero_zero N.carrier).eq_of_src _ _ }
+    (fun _ => isZero_zero _) (fun c _ => isZero_actionObj (M := N) (isZero_zero _) c.unmop)
+
 /-- The inclusion of the first factor, as a functor. -/
 noncomputable def inlFunctor : M.carrier ⥤ (prodObj M N).carrier :=
-  haveI := hasZeroObject_carrier N
-  { obj := fun X => (X, (0 : N.carrier))
-    map := fun f => (f, 0)
-    map_id := fun _ => Prod.ext rfl ((isZero_zero N.carrier).eq_of_src _ _)
-    map_comp := fun _ _ => Prod.ext rfl ((isZero_zero N.carrier).eq_of_src _ _) }
+  (𝟭 M.carrier).prod' (zeroModuleFunctor M N).toFunctor
 
 /-- The inclusion of the first factor commutes with the actions. -/
 noncomputable instance inlRightLinear : (inlFunctor M N).RightLinear A :=
-  haveI := hasZeroObject_carrier N
-  have hz : IsZero (0 : N.carrier) := isZero_zero _
-  { μᵣ := fun X a => (𝟙 (X ⊙ᵣ a), 0)
-    μᵣ_naturality_right := fun _ _ _ _ => Prod.ext
-      ((Category.comp_id _).trans (Category.id_comp _).symm) (hz.eq_of_tgt _ _)
-    μᵣ_naturality_left := fun _ _ => Prod.ext
-      ((Category.comp_id _).trans (Category.id_comp _).symm) (hz.eq_of_tgt _ _)
-    μᵣ_associativity := fun X a b => Prod.ext (by
-      change 𝟙 _ ≫ (αᵣ X a b).hom = (αᵣ X a b).hom ≫ (𝟙 (X ⊙ᵣ a)) ⊵ᵣ b ≫ 𝟙 _
-      simp) (hz.eq_of_tgt _ _)
-    μᵣ_unitality := fun X => Prod.ext (Category.id_comp _).symm (hz.eq_of_tgt _ _)
-    δᵣ := fun X a => (𝟙 (X ⊙ᵣ a), 0)
-    δᵣ_naturality_right := fun _ _ _ _ => Prod.ext
-      ((Category.comp_id _).trans (Category.id_comp _).symm) (hz.eq_of_src _ _)
-    δᵣ_naturality_left := fun _ _ => Prod.ext
-      ((Category.comp_id _).trans (Category.id_comp _).symm) (hz.eq_of_src _ _)
-    δᵣ_associativity := fun X a b => Prod.ext (by
-      change 𝟙 _ ≫ (αᵣ X a b).hom = (αᵣ X a b).hom ≫ 𝟙 _ ≫ (𝟙 (X ⊙ᵣ a)) ⊵ᵣ b
-      simp) (hz.eq_of_src _ _)
-    δᵣ_unitality_inv := fun X => Prod.ext (Category.comp_id _).symm
-      ((isZero_zero N.carrier).eq_of_src _ _)
-    μᵣ_comp_δᵣ := fun _ _ => Prod.ext (Category.comp_id _)
-      ((isZero_actionObj hz _).eq_of_src _ _)
-    δᵣ_comp_μᵣ := fun _ _ => Prod.ext (Category.comp_id _) (hz.eq_of_src _ _) }
+  (ModuleDirectSum.pair (ModuleFunctor.id Aᴹᵒᵖ M.carrier)
+    (zeroModuleFunctor M N)).toRightLinear
 
 /-- The inclusion of the second factor, as a functor. -/
 noncomputable def inrFunctor : N.carrier ⥤ (prodObj M N).carrier :=
-  haveI := hasZeroObject_carrier M
-  { obj := fun X => ((0 : M.carrier), X)
-    map := fun f => (0, f)
-    map_id := fun _ => Prod.ext ((isZero_zero M.carrier).eq_of_src _ _) rfl
-    map_comp := fun _ _ => Prod.ext ((isZero_zero M.carrier).eq_of_src _ _) rfl }
+  (zeroModuleFunctor N M).toFunctor.prod' (𝟭 N.carrier)
 
 /-- The inclusion of the second factor commutes with the actions. -/
 noncomputable instance inrRightLinear : (inrFunctor M N).RightLinear A :=
-  haveI := hasZeroObject_carrier M
-  have hz : IsZero (0 : M.carrier) := isZero_zero _
-  { μᵣ := fun X a => (0, 𝟙 (X ⊙ᵣ a))
-    μᵣ_naturality_right := fun _ _ _ _ => Prod.ext (hz.eq_of_tgt _ _)
-      ((Category.comp_id _).trans (Category.id_comp _).symm)
-    μᵣ_naturality_left := fun _ _ => Prod.ext (hz.eq_of_tgt _ _)
-      ((Category.comp_id _).trans (Category.id_comp _).symm)
-    μᵣ_associativity := fun X a b => Prod.ext (hz.eq_of_tgt _ _) (by
-      change 𝟙 _ ≫ (αᵣ X a b).hom = (αᵣ X a b).hom ≫ (𝟙 (X ⊙ᵣ a)) ⊵ᵣ b ≫ 𝟙 _
-      simp)
-    μᵣ_unitality := fun X => Prod.ext (hz.eq_of_tgt _ _) (Category.id_comp _).symm
-    δᵣ := fun X a => (0, 𝟙 (X ⊙ᵣ a))
-    δᵣ_naturality_right := fun _ _ _ _ => Prod.ext (hz.eq_of_src _ _)
-      ((Category.comp_id _).trans (Category.id_comp _).symm)
-    δᵣ_naturality_left := fun _ _ => Prod.ext (hz.eq_of_src _ _)
-      ((Category.comp_id _).trans (Category.id_comp _).symm)
-    δᵣ_associativity := fun X a b => Prod.ext (hz.eq_of_src _ _) (by
-      change 𝟙 _ ≫ (αᵣ X a b).hom = (αᵣ X a b).hom ≫ 𝟙 _ ≫ (𝟙 (X ⊙ᵣ a)) ⊵ᵣ b
-      simp)
-    δᵣ_unitality_inv := fun X => Prod.ext ((isZero_zero M.carrier).eq_of_src _ _)
-      (Category.comp_id _).symm
-    μᵣ_comp_δᵣ := fun _ _ => Prod.ext ((isZero_actionObj hz _).eq_of_src _ _)
-      (Category.comp_id _)
-    δᵣ_comp_μᵣ := fun _ _ => Prod.ext (hz.eq_of_src _ _) (Category.comp_id _) }
+  (ModuleDirectSum.pair (zeroModuleFunctor N M)
+    (ModuleFunctor.id Aᴹᵒᵖ N.carrier)).toRightLinear
 
 /-- A module functor between finite semisimple module categories is right exact as soon as it is
 additive. -/
@@ -188,74 +125,40 @@ theorem preservesFiniteColimits_of_additive (F : M.carrier ⥤ N.carrier) [F.Add
 /-- The inclusion of the first factor. -/
 noncomputable def inl : M ⟶ prodObj M N :=
   haveI := hasZeroObject_carrier N
-  { functor := inlFunctor M N
-    isRightExactLinear :=
-      haveI hadd : (inlFunctor M N).Additive :=
-        ⟨Prod.ext rfl ((isZero_zero N.carrier).eq_of_src _ _)⟩
-      ⟨hadd, ⟨fun _ _ => Prod.ext rfl ((isZero_zero N.carrier).eq_of_src _ _)⟩,
-        preservesFiniteColimits_of_additive M (prodObj M N) _⟩ }
+  haveI : (inlFunctor M N).Additive :=
+    ⟨Prod.ext rfl ((isZero_zero N.carrier).eq_of_src _ _)⟩
+  haveI : (inlFunctor M N).Linear k :=
+    ⟨fun _ _ => Prod.ext rfl ((isZero_zero N.carrier).eq_of_src _ _)⟩
+  ofLinear (inlFunctor M N)
 
 /-- The inclusion of the second factor. -/
 noncomputable def inr : N ⟶ prodObj M N :=
   haveI := hasZeroObject_carrier M
-  { functor := inrFunctor M N
-    isRightExactLinear :=
-      haveI hadd : (inrFunctor M N).Additive :=
-        ⟨Prod.ext ((isZero_zero M.carrier).eq_of_src _ _) rfl⟩
-      ⟨hadd, ⟨fun _ _ => Prod.ext ((isZero_zero M.carrier).eq_of_src _ _) rfl⟩,
-        preservesFiniteColimits_of_additive N (prodObj M N) _⟩ }
+  haveI : (inrFunctor M N).Additive :=
+    ⟨Prod.ext ((isZero_zero M.carrier).eq_of_src _ _) rfl⟩
+  haveI : (inrFunctor M N).Linear k :=
+    ⟨fun _ _ => Prod.ext ((isZero_zero M.carrier).eq_of_src _ _) rfl⟩
+  ofLinear (inrFunctor M N)
 
 /-- The projection to the first factor commutes with the actions. -/
-instance fstRightLinear : (CategoryTheory.Prod.fst M.carrier N.carrier).RightLinear A where
-  μᵣ X a := 𝟙 (X.1 ⊙ᵣ a)
-  μᵣ_naturality_right _ _ _ _ := (Category.comp_id _).trans (Category.id_comp _).symm
-  μᵣ_naturality_left _ _ := (Category.comp_id _).trans (Category.id_comp _).symm
-  μᵣ_associativity X a b := by
-    change 𝟙 _ ≫ (αᵣ X.1 a b).hom = (αᵣ X.1 a b).hom ≫ (𝟙 (X.1 ⊙ᵣ a)) ⊵ᵣ b ≫ 𝟙 _
-    simp
-  μᵣ_unitality _ := (Category.id_comp _).symm
-  δᵣ X a := 𝟙 (X.1 ⊙ᵣ a)
-  δᵣ_naturality_right _ _ _ _ := (Category.comp_id _).trans (Category.id_comp _).symm
-  δᵣ_naturality_left _ _ := (Category.comp_id _).trans (Category.id_comp _).symm
-  δᵣ_associativity X a b := by
-    change 𝟙 _ ≫ (αᵣ X.1 a b).hom = (αᵣ X.1 a b).hom ≫ 𝟙 _ ≫ (𝟙 (X.1 ⊙ᵣ a)) ⊵ᵣ b
-    simp
-  δᵣ_unitality_inv _ := (Category.comp_id _).symm
-  μᵣ_comp_δᵣ _ _ := Category.comp_id _
-  δᵣ_comp_μᵣ _ _ := Category.comp_id _
+noncomputable instance fstRightLinear : (CategoryTheory.Prod.fst M.carrier N.carrier).RightLinear A :=
+  (ModuleDirectSum.fst Aᴹᵒᵖ M.carrier N.carrier).toRightLinear
 
 /-- The projection to the second factor commutes with the actions. -/
-instance sndRightLinear : (CategoryTheory.Prod.snd M.carrier N.carrier).RightLinear A where
-  μᵣ X a := 𝟙 (X.2 ⊙ᵣ a)
-  μᵣ_naturality_right _ _ _ _ := (Category.comp_id _).trans (Category.id_comp _).symm
-  μᵣ_naturality_left _ _ := (Category.comp_id _).trans (Category.id_comp _).symm
-  μᵣ_associativity X a b := by
-    change 𝟙 _ ≫ (αᵣ X.2 a b).hom = (αᵣ X.2 a b).hom ≫ (𝟙 (X.2 ⊙ᵣ a)) ⊵ᵣ b ≫ 𝟙 _
-    simp
-  μᵣ_unitality _ := (Category.id_comp _).symm
-  δᵣ X a := 𝟙 (X.2 ⊙ᵣ a)
-  δᵣ_naturality_right _ _ _ _ := (Category.comp_id _).trans (Category.id_comp _).symm
-  δᵣ_naturality_left _ _ := (Category.comp_id _).trans (Category.id_comp _).symm
-  δᵣ_associativity X a b := by
-    change 𝟙 _ ≫ (αᵣ X.2 a b).hom = (αᵣ X.2 a b).hom ≫ 𝟙 _ ≫ (𝟙 (X.2 ⊙ᵣ a)) ⊵ᵣ b
-    simp
-  δᵣ_unitality_inv _ := (Category.comp_id _).symm
-  μᵣ_comp_δᵣ _ _ := Category.comp_id _
-  δᵣ_comp_μᵣ _ _ := Category.comp_id _
+noncomputable instance sndRightLinear : (CategoryTheory.Prod.snd M.carrier N.carrier).RightLinear A :=
+  (ModuleDirectSum.snd Aᴹᵒᵖ M.carrier N.carrier).toRightLinear
 
 /-- The projection to the first factor. -/
-def fst : prodObj M N ⟶ M where
-  functor := CategoryTheory.Prod.fst M.carrier N.carrier
-  isRightExactLinear :=
-    haveI hadd : (CategoryTheory.Prod.fst M.carrier N.carrier).Additive := ⟨rfl⟩
-    ⟨hadd, ⟨fun _ _ => rfl⟩, preservesFiniteColimits_of_additive (prodObj M N) M _⟩
+noncomputable def fst : prodObj M N ⟶ M :=
+  haveI : (CategoryTheory.Prod.fst M.carrier N.carrier).Additive := ⟨rfl⟩
+  haveI : (CategoryTheory.Prod.fst M.carrier N.carrier).Linear k := ⟨fun _ _ => rfl⟩
+  ofLinear (CategoryTheory.Prod.fst M.carrier N.carrier)
 
 /-- The projection to the second factor. -/
-def snd : prodObj M N ⟶ N where
-  functor := CategoryTheory.Prod.snd M.carrier N.carrier
-  isRightExactLinear :=
-    haveI hadd : (CategoryTheory.Prod.snd M.carrier N.carrier).Additive := ⟨rfl⟩
-    ⟨hadd, ⟨fun _ _ => rfl⟩, preservesFiniteColimits_of_additive (prodObj M N) N _⟩
+noncomputable def snd : prodObj M N ⟶ N :=
+  haveI : (CategoryTheory.Prod.snd M.carrier N.carrier).Additive := ⟨rfl⟩
+  haveI : (CategoryTheory.Prod.snd M.carrier N.carrier).Linear k := ⟨fun _ _ => rfl⟩
+  ofLinear (CategoryTheory.Prod.snd M.carrier N.carrier)
 
 /-- A module functor all whose values are zero objects is a zero 1-morphism. -/
 theorem isZero_of_forall_isZero {M N : SemisimpleModuleCat.{v, u} k A} (F : M ⟶ N)
@@ -268,38 +171,38 @@ noncomputable def idBicone : BinaryBicone (fst M N ≫ inl M N) (snd M N ≫ inr
   haveI := hasZeroObject_carrier M
   haveI := hasZeroObject_carrier N
   { pt := 𝟙 (prodObj M N)
-    fst := ⟨
+    fst := RightModuleFunctor.homMk
       { app := fun X => ((𝟙 X.1, 0) : X ⟶ (X.1, (0 : N.carrier)))
         naturality := fun _ _ _ => Prod.ext ((Category.comp_id _).trans (Category.id_comp _).symm)
-          (comp_zero.trans zero_comp.symm) }, fun _ _ => Prod.ext
+          (comp_zero.trans zero_comp.symm) } (fun _ _ => Prod.ext
         (by
           change 𝟙 _ ⊵ᵣ _ ≫ 𝟙 _ ≫ 𝟙 _ = 𝟙 _ ≫ 𝟙 _
           simp)
-        ((isZero_zero N.carrier).eq_of_tgt _ _)⟩
-    snd := ⟨
+        ((isZero_zero N.carrier).eq_of_tgt _ _))
+    snd := RightModuleFunctor.homMk
       { app := fun X => ((0, 𝟙 X.2) : X ⟶ ((0 : M.carrier), X.2))
         naturality := fun _ _ _ => Prod.ext (comp_zero.trans zero_comp.symm)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) }, fun _ _ => Prod.ext
+          ((Category.comp_id _).trans (Category.id_comp _).symm) } (fun _ _ => Prod.ext
         ((isZero_zero M.carrier).eq_of_tgt _ _)
         (by
           change 𝟙 _ ⊵ᵣ _ ≫ 𝟙 _ ≫ 𝟙 _ = 𝟙 _ ≫ 𝟙 _
-          simp)⟩
-    inl := ⟨
+          simp))
+    inl := RightModuleFunctor.homMk
       { app := fun X => ((𝟙 X.1, 0) : (X.1, (0 : N.carrier)) ⟶ X)
         naturality := fun _ _ _ => Prod.ext ((Category.comp_id _).trans (Category.id_comp _).symm)
-          (zero_comp.trans zero_comp.symm) }, fun _ _ => Prod.ext
+          (zero_comp.trans zero_comp.symm) } (fun _ _ => Prod.ext
         (by
           change 𝟙 _ ⊵ᵣ _ ≫ 𝟙 _ = (𝟙 _ ≫ 𝟙 _) ≫ 𝟙 _
           simp)
-        ((isZero_actionObj (isZero_zero N.carrier) _).eq_of_src _ _)⟩
-    inr := ⟨
+        ((isZero_actionObj (isZero_zero N.carrier) _).eq_of_src _ _))
+    inr := RightModuleFunctor.homMk (F := snd M N ≫ inr M N) (G := 𝟙 (prodObj M N))
       { app := fun X => ((0, 𝟙 X.2) : ((0 : M.carrier), X.2) ⟶ X)
         naturality := fun _ _ _ => Prod.ext (zero_comp.trans zero_comp.symm)
-          ((Category.comp_id _).trans (Category.id_comp _).symm) }, fun _ _ => Prod.ext
-        ((isZero_actionObj (isZero_zero M.carrier) _).eq_of_src _ _)
+          ((Category.comp_id _).trans (Category.id_comp _).symm) } (fun X a => Prod.ext
+        ((isZero_actionObj (M := M) (isZero_zero M.carrier) a).eq_of_src _ _)
         (by
-          change 𝟙 _ ⊵ᵣ _ ≫ 𝟙 _ = (𝟙 _ ≫ 𝟙 _) ≫ 𝟙 _
-          simp)⟩
+          change 𝟙 X.2 ⊵ᵣ a ≫ 𝟙 _ = (𝟙 _ ≫ 𝟙 _) ≫ 𝟙 _
+          simp))
     inl_fst := hom₂_ext fun _ => Prod.ext (Category.comp_id _) ((isZero_zero _).eq_of_src _ _)
     inl_snd := hom₂_ext fun _ => Prod.ext comp_zero zero_comp
     inr_fst := hom₂_ext fun _ => Prod.ext zero_comp comp_zero

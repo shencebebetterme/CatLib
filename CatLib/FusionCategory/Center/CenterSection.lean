@@ -86,7 +86,7 @@ variable {D : Type*} [Category* D] [Abelian D] [Linear ℂ D] [LocallyFinite ℂ
 private theorem hom_dimension_sum {X Y : D} {n m : ℕ} {A : Fin n → D} {B : Fin m → D}
     (e : X ≅ ⨁ A) (f : Y ≅ ⨁ B) : Module.finrank ℂ (X ⟶ Y) =
       ∑ i, ∑ j, Module.finrank ℂ (A i ⟶ B j) := by
-  rw [((Linear.homCongr ℂ e (Iso.refl _)).trans (homFromBiproductLinearEquiv ℂ A Y)).finrank_eq,
+  rw [((Linear.homCongr ℂ e (Iso.refl _)).trans (biproductHomLinearEquiv ℂ A Y)).finrank_eq,
     Module.finrank_pi_fintype]
   apply Finset.sum_congr rfl
   intro i _

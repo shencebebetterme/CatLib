@@ -27,29 +27,6 @@ universe s u v w
 variable {k : Type w} [Field k] {C : Type u} [Category.{v} C]
     [FusionCategory k C] [BraidedCategory C]
 
-section Representatives
-variable {Q T P : BraidedQuotient.{s} k C}
-
-/-- A compatible isomorphism of representatives suffices to identify
-the arrows. Its uniqueness follows from dominance. -/
-theorem Triangle.hom_eq_of (t p : Triangle Q T) (e : t.U ≅ p.U) [m : e.hom.IsMonoidal]
-    (h : ∀ X, e.hom.app (Q.F.obj X) ≫ p.i.hom.app X = t.i.hom.app X) : t.hom = p.hom := by
-  refine (t.hom_eq_iff p).mpr ⟨e,⟨inferInstance,NatTrans.ext (funext h)⟩,?_⟩
-  rintro j ⟨_,hj⟩
-  apply Iso.ext
-  apply (Q.dominant.generates (IsMultifusionCategory.semisimple k)).natTrans_ext
-  intro X
-  apply (cancel_mono (p.i.hom.app X)).mp
-  exact (congrArg (fun a => a.app X) hj).trans (h X).symm
-
-@[simp] theorem Triangle.comp_hom_app (t : Triangle Q T) (p : Triangle T P) (X : C) :
-    (t.comp p).i.hom.app X = p.U.map (t.i.hom.app X) ≫ p.i.hom.app X := by
-  change 𝟙 _ ≫ (_ ≫ _) = _
-  rw [Category.id_comp]
-  rfl
-
-end Representatives
-
 variable (T : BraidedQuotient.{s} k C)
     {P Q R : BraidedQuotient.{s} k T.D}
 
@@ -177,7 +154,7 @@ instance : T.underFunctor.Full where
     exact (Category.id_comp _).trans e.symm
 
 section
-variable [IsAlgClosed k] {P Q : BraidedQuotient.{s} k C}
+variable {P Q : BraidedQuotient.{s} k C}
 
 /-- The second quotient specified by a triangle over the source. -/
 def Triangle.tail (t : Triangle P Q) : BraidedQuotient.{s} k P.D :=
@@ -186,9 +163,7 @@ def Triangle.tail (t : Triangle P Q) : BraidedQuotient.{s} k P.D :=
 /-- Comparison of the associated tower with the original target quotient. -/
 def Triangle.towerEnd (t : Triangle P Q) : Triangle (P.tower t.tail) Q where
   U := 𝟭 Q.D
-  braided := inferInstanceAs (𝟭 Q.D).Braided
-  additive := inferInstanceAs (𝟭 Q.D).Additive
-  linear := inferInstanceAs ((𝟭 Q.D).Linear k)
+  tensor := inferInstanceAs (𝟭 Q.D).Monoidal
   i := (P.F ⋙ t.U).rightUnitor ≪≫ t.i
   monoidal := by
     have m : NatTrans.IsMonoidal ((P.F ⋙ t.U).rightUnitor.hom ≫ t.i.hom) := by infer_instance
@@ -204,27 +179,8 @@ theorem Triangle.towerEnd_comm (t : Triangle P Q) :
 
 /-- The tower of a given triangle is isomorphic to the triangle over P. -/
 def Triangle.underIso (t : Triangle P Q) : P.underFunctor.obj t.tail ≅ Under.mk t.hom := by
-  let r : Triangle Q (P.tower t.tail) := {
-    U := 𝟭 Q.D
-    braided := inferInstanceAs (𝟭 Q.D).Braided
-    additive := inferInstanceAs (𝟭 Q.D).Additive
-    linear := inferInstanceAs ((𝟭 Q.D).Linear k)
-    i := Q.F.rightUnitor ≪≫ t.i.symm
-    monoidal := inferInstanceAs (NatTrans.IsMonoidal (Q.F.rightUnitor.hom ≫ t.i.inv)) }
-  have mm : NatTrans.IsMonoidal (𝟭 Q.D).rightUnitor.hom := by infer_instance
-  have hl : t.towerEnd.hom ≫ r.hom = 𝟙 _ := by
-    apply (t.towerEnd.comp r).hom_eq_of (Triangle.id (P.tower t.tail)) (𝟭 Q.D).rightUnitor (m := mm)
-    intro X
-    rw [Triangle.comp_hom_app]
-    change 𝟙 _ ≫ 𝟙 _ = (𝟙 _ ≫ t.i.hom.app X) ≫ 𝟙 _ ≫ t.i.inv.app X
-    simp
-  have hr : r.hom ≫ t.towerEnd.hom = 𝟙 _ := by
-    apply (r.comp t.towerEnd).hom_eq_of (Triangle.id Q) (𝟭 Q.D).rightUnitor (m := mm)
-    intro X
-    rw [Triangle.comp_hom_app]
-    change 𝟙 _ ≫ 𝟙 _ = (𝟙 _ ≫ t.i.inv.app X) ≫ 𝟙 _ ≫ t.i.hom.app X
-    simp
-  exact Under.isoMk ⟨t.towerEnd.hom,r.hom,hl,hr⟩ t.towerEnd_comm
+  let := t.towerEnd.isIso_iff.mpr (inferInstanceAs (𝟭 Q.D).IsEquivalence)
+  exact Under.isoMk (asIso t.towerEnd.hom) t.towerEnd_comm
 
 instance : T.underFunctor.EssSurj where
   mem_essImage A := by

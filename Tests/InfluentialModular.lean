@@ -217,7 +217,6 @@ end ComplexModular
 #print axioms trivialMuger_of_fullyFaithful
 #print axioms trivialMuger_of_factorizable
 #print axioms isFactorizable_iff_muger
-#print axioms RibbonStructure.isModular_iff_isMugerNondegenerate_over
 #print axioms casimir_mate
 #print axioms casimir_tensor
 #print axioms isOfFinOrder_of_log_eq_zero

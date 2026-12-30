@@ -74,8 +74,9 @@ example (k : Type t) [Field k] [IsAlgClosed k] [CharZero k]
       (_ : MonoidalCategory A) (_ : MonoidalPreadditive A) (_ : MonoidalLinear k A)
       (_ : AdmitsMultifusion k A) (E : Biequivalence B (SemisimpleModuleCat.{w,max v w} k A)),
       E.functor.IsLinear k ∧ ∀ {X Y : B} {f g : X ⟶ Y} (η θ : f ⟶ g) (c : k),
-        (E.functor.map₂ (η + c • θ)).1 =
-          (E.functor.map₂ η).1 + c • (E.functor.map₂ θ).1 := by
+        RightModuleFunctor.natTrans (E.functor.map₂ (η + c • θ)) =
+          RightModuleFunctor.natTrans (E.functor.map₂ η) +
+            c • RightModuleFunctor.natTrans (E.functor.map₂ θ) := by
   obtain ⟨A, cat, add, lin, mon, madd, mlin, mf, F, hmap, hlin, he⟩ :=
     exists_multifusion_equivalence_semisimpleModuleCat k B h
   exact ⟨A, cat, add, lin, mon, madd, mlin, mf, ⟨F, he⟩, hlin, hmap⟩

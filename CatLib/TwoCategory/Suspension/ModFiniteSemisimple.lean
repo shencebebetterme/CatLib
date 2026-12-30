@@ -91,12 +91,10 @@ theorem exists_hom_from_regular (b : SemisimpleModuleCat.{v, max u v} k A) (hb :
   have : (actionLeft A m).Linear k :=
     ⟨fun f r => IsLinearRightAction.actionHomRight_smul r m f⟩
   let F : CatLib.TensorCategory.Suspension.regular k A ⟶ b :=
-    { functor := actionLeft A m
-      rightLinear := lin
-      isRightExactLinear := ⟨inferInstance, inferInstance,
-        (AdmitsLocallyFinite.exact_of_semisimple k _).2⟩ }
+    letI := lin
+    ofLinear (actionLeft A m)
   refine ⟨F, fun h0 => hm ?_⟩
-  have h := congrArg (fun t : F ⟶ F => t.1.app (𝟙_ A)) ((IsZero.iff_id_eq_zero _).1 h0)
+  have h := congrArg (fun t : F ⟶ F => (RightModuleFunctor.natTrans t).app (𝟙_ A)) ((IsZero.iff_id_eq_zero _).1 h0)
   exact IsZero.of_iso ((IsZero.iff_id_eq_zero (m ⊙ᵣ 𝟙_ A)).2 h) (ρᵣ m).symm
 
 /-- Over an algebraically closed field of characteristic zero those module categories of a multifusion

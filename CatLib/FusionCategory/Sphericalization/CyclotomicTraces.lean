@@ -27,15 +27,6 @@ set_option backward.isDefEq.respectTransparency false
 
 variable (C : Type*) [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
 
-/-- Every virtual class lifts integrally, since every simple has a positive lift. -/
-theorem forgetGrothendieckRing_surjective : Function.Surjective (forgetGrothendieckRing C) := by
-  intro x
-  let b := simpleBasis (C := C) ℂ
-  refine ⟨∑ i : SimpleClass C, b.repr x i • GrothendieckRing.of (positive C i), ?_⟩
-  simp only [map_sum,map_zsmul,forgetGrothendieckRing_of]
-  exact (show ∑ i, b.repr x i • GrothendieckRing.of i.rep = x by
-    simpa only [b,simpleBasis_apply] using b.sum_repr x)
-
 /-- EGNO 9.3.11 over the complex numbers. This applies to every
 finite-dimensional representation and every virtual class. -/
 theorem representation_traces_cyclotomic {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]

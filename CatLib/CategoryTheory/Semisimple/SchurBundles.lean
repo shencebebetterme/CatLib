@@ -78,7 +78,7 @@ theorem bundle_sum (W : I → FGModuleCat.{v} k) (n : I → ℕ)
     let S := fun t : Σ i, Fin (n i) => d.obj t.1
     have (j : Σ i, Fin (n i)) : Module.Finite k (d.obj i ⟶ S j) := d.hom_finite_pair _ _
     change finrank k (d.obj i ⟶ ⨁ S) = _
-    rw [(Semisimple.homBiproductEquiv (k := k) S _).finrank_eq, finrank_pi_fintype, Fintype.sum_sigma]
+    rw [(homBiproductLinearEquiv k _ S).finrank_eq, finrank_pi_fintype, Fintype.sum_sigma]
     simp [S, d.finrank_hom, hn]
   exact ⟨CategoryTheory.Pi.isoMk fun i => (LinearEquiv.ofFinrankEq _ _ (h i)).toFGModuleCatIso⟩
 

@@ -20,8 +20,8 @@ variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type*} [Category.{v} C]
     [FusionCategory k C] [BraidedCategory C]
 
 section Dominant
-variable [CharZero k] {D : Type*} [Category.{v} D] [FusionCategory k D] [BraidedCategory D]
-    {F : C ⥤ D} [F.Braided] [F.Additive] [F.Linear k]
+variable [CharZero k] {D : Type*} [Category* D] [FusionCategory k D] [BraidedCategory D]
+    {F : C ⥤ D} [F.Braided] [F.Linear k]
     {R : D ⥤ C} [R.LaxMonoidal] (a : F ⊣ R) [a.IsMonoidal]
     (dom : IsDominant F)
 
@@ -29,10 +29,30 @@ include dom a
 
 -- Test maximality of the induced algebra entirely on carriers in the source.
 example : IsMax (of (TensorFunctor.induced_condensable (k := k) a)) ↔
-    ∀ (A : C) [MonObj A], IsConnectedEtaleAlgebraObject k A → tensorKernel F A :=
-  (dom.isMax_induced_iff a).trans dom.completelyAnisotropic_iff
+    ∀ (A : C) [MonObj A], IsConnectedEtaleAlgebraObject k A → tensorKernel F A := by
+  let := (adjunction_additive a).1
+  exact (dom.isMax_induced_iff a).trans dom.completelyAnisotropic_iff
 
 end Dominant
+
+section Comparisons
+universe s
+variable [CharZero k] (P Q T : BraidedQuotient.{s} k C)
+
+-- Counting extensions along a quotient map recovers the step index
+-- of the induced connected étale algebras.
+example (h : Maximal Transparent (of (TensorFunctor.induced_condensable (k := k) T.adj)))
+    (f : P ⟶ Q) (g : P ⟶ T) :
+    (Nat.card {u : Q ⟶ T // f ≫ u = g} : ℝ) =
+      fpIndex (of (TensorFunctor.induced_condensable (k := k) P.adj))
+        (of (TensorFunctor.induced_condensable (k := k) Q.adj)) := by
+  have w := (T.dominant.weaklyTerminal_iff_maximal_induced T.adj).mpr h
+  have pos := lt_of_lt_of_le zero_lt_one (one_le_fusionGlobalFPDim k C)
+  rw [BraidedQuotient.card_fiber w f g, fpIndex, fpDim_of, fpDim_of]
+  change _ = fusionFPDim k Q.algebra.X / fusionFPDim k P.algebra.X
+  rw [P.fpDim_algebra, Q.fpDim_algebra, div_div_div_cancel_left' _ _ pos.ne']
+
+end Comparisons
 
 section Equivariance
 open CategoricalGroupAction CatLib.EquivariantObject

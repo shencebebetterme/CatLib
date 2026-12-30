@@ -6,6 +6,7 @@ Created: 2026-12-09 23:01:19 +08:00
 module
 
 public import CatLib.CategoryTheory.Abelian.Finite
+public import CatLib.CategoryTheory.Linear.Biproduct
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 
@@ -40,17 +41,6 @@ theorem IsFiniteSemisimple.exists_rep_decomposition {X : C} (hX : IsFiniteSemisi
     ⟨e ≪≫ biproduct.mapIso (fun j => (SimpleClass.repOfIso (V j)).symm)⟩⟩
 
 variable (k : Type*) [Field k] [Linear k C]
-
-/-- Projection onto the summands gives the linear equivalence
-`Hom(Z, ⨁ᵢ Vᵢ) ≃ₗ[k] ∏ᵢ Hom(Z, Vᵢ)` sending `f` to the family `(πᵢ ∘ f)ᵢ`. -/
-def homBiproductLinearEquiv {n : ℕ} (Z : C) (V : Fin n → C) :
-    (Z ⟶ ⨁ V) ≃ₗ[k] ((i : Fin n) → Z ⟶ V i) where
-  toFun f i := f ≫ biproduct.π V i
-  invFun f := biproduct.lift f
-  left_inv f := by ext i; simp
-  right_inv f := by funext i; simp
-  map_add' f g := by funext i; simp
-  map_smul' r f := by funext i; simp
 
 /-- If `e` decomposes `A` as a biproduct of `V`, additivity of `F` decomposes
 its image. Taking Hom out of `Z` and counting dimensions therefore adds the summand dimensions. -/

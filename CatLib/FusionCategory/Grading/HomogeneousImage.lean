@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Grading.LiftDegreeProjectors
 public import CatLib.FusionCategory.Grading.LiftKernel
 import CatLib.FusionCategory.Dimension.Dominant
+import CatLib.FusionCategory.Grading.ObjectDegrees
 
 /-!
 # Homogeneous images and the adjoint subcategory
@@ -36,21 +37,10 @@ the first factor from any simple constituent of the second. -/
 theorem component_of_tensor_rightDual {g : G} {X Y : C} {i : SimpleClass C}
     (h : γ.component k C g (X ⊗ Yᘁ)) (hi : ∃ f : i.rep ⟶ Y, f ≠ 0) :
     γ.component k C (g * γ.degree i) X := by
-  obtain ⟨f,hf⟩ := hi
-  let E := tensorLeftHomLinearEquiv k i.rep Y (Yᘁ : C) (𝟙_ C)
-  let p := E.symm (f ≫ (ρ_ Y).inv)
-  have np : p ≠ 0 := by
-    intro hp
-    have t := congrArg E hp
-    simp [p] at t
-    exact hf t
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
-  let : Epi p := epi_of_nonzero_to_simple np
-  let := (tensorLeftAdjunction (ᘁX : C) X).isLeftAdjoint
-  let : Epi (X ◁ p) := (tensorLeft X).map_epi p
-  exact (γ.component k C _).prop_of_epi
-    ((α_ X (Yᘁ : C) i.rep).hom ≫ X ◁ p ≫ (ρ_ X).hom)
-    (γ.tensor_support h ((γ.component_simple_rep _ i).mpr rfl))
+  have occ : (γ.degree i)⁻¹ ∈ γ.objectDegrees (Yᘁ : C) := by
+    rw [γ.objectDegrees_rightDual,Set.mem_inv,inv_inv]
+    exact ⟨i,hi,rfl⟩
+  simpa only [inv_inv] using γ.component_of_tensor_mem_right h occ
 
 /-- An object is homogeneous exactly when its tensor product with its
 right dual is neutral. The zero object satisfies both conditions. -/

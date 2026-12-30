@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Grothendieck.FusionRing
 public import CatLib.TensorCategory.Semisimple.SemisimpleDuality
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import CatLib.CategoryTheory.Linear.Biproduct
 
 /-! # Duality of the simple-object basis -/
 
@@ -21,17 +22,6 @@ namespace CatLib
 variable (k : Type*) [Field k] {C : Type*} [Category* C] [Abelian C] [Linear k C]
 
 attribute [local instance] Abelian.hasFiniteBiproducts
-
-/-- A map out of a finite biproduct is determined linearly by its restrictions to
-the individual summands `V i`. -/
-def homFromBiproductLinearEquiv {n : ℕ} (V : Fin n → C) (Z : C) :
-    (⨁ V ⟶ Z) ≃ₗ[k] ((i : Fin n) → V i ⟶ Z) where
-  toFun f i := biproduct.ι V i ≫ f
-  invFun f := biproduct.desc f
-  left_inv f := by ext i; simp
-  right_inv f := by funext i; simp
-  map_add' f g := by funext i; simp
-  map_smul' r f := by funext i; simp
 
 variable [MonoidalCategory C] [RigidCategory C] [MonoidalPreadditive C]
 
@@ -68,7 +58,7 @@ theorem simple_hom_finrank_swap (Z A : C) [Simple Z] :
   obtain ⟨n, V, hV, ⟨e⟩⟩ := IsMultifusionCategory.semisimple (k := k) A
   let (j : Fin n) : Simple (V j) := hV j
   refine (hom_finrank_map_of_decomposition k e (𝟭 C) Z).trans ?_
-  rw [((Linear.homCongr k e (Iso.refl Z)).trans (homFromBiproductLinearEquiv k V Z)).finrank_eq,
+  rw [((Linear.homCongr k e (Iso.refl Z)).trans (biproductHomLinearEquiv k V Z)).finrank_eq,
     Module.finrank_pi_fintype]
   apply Finset.sum_congr rfl
   intro i _

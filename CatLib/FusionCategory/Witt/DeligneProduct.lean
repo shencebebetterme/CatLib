@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.Witt.Presentation
 public import CatLib.CategoryTheory.Abelian.DeligneProduct.Variables
 public import CatLib.FusionCategory.Deligne.CenterCriterion
-public import CatLib.FusionCategory.Witt.DeligneFPdim
+public import CatLib.TensorCategory.Deligne.FPDimension
 public import CatLib.FusionCategory.Witt.FullyFaithful
 public import CatLib.TensorCategory.Presentable.CentralFunctor
 

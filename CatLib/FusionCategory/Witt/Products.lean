@@ -11,7 +11,7 @@ public import CatLib.TensorCategory.Presentable.CentralFunctor
 public import CatLib.TensorCategory.Condensation.CenterFactorization
 public import CatLib.TensorCategory.EssSurjFPdim
 public import CatLib.TensorCategory.StrongFrobenius.Core
-public import CatLib.FusionCategory.Witt.DeligneFPdim
+public import CatLib.TensorCategory.Deligne.FPDimension
 public import CatLib.FusionCategory.Witt.FullyFaithful
 
 @[expose] public section

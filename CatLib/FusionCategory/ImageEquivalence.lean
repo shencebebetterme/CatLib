@@ -29,6 +29,7 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {A C : Type*} [Category* A] [Cate
     (F : A ⥤ C) [F.Additive] [F.Linear k] (ff : F.FullyFaithful)
     (S : ClosedSimpleClasses k C) (h : ∀ X, S.property X ↔ F.essImage X)
 
+omit [F.Linear k] in
 include ff in
 /-- Matching the simple representatives suffices to determine the full image. -/
 theorem property_of_labels [F.Monoidal] {I : Type*}

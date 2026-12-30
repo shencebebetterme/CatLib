@@ -49,7 +49,7 @@ center of C.
 -- double braiding on each pair of simple representatives. It is invertible
 -- exactly when the category is nondegenerate.
 #check CatLib.RibbonStructure.sMatrix
-#check CatLib.RibbonStructure.isModular_iff_isMugerNondegenerate_over
+#check CatLib.RibbonStructure.isModular_iff_trivialMuger
 
 /-! ## The Drinfeld center -/
 

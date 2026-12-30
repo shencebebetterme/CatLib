@@ -59,7 +59,7 @@ theorem full_object (X Y : C) :
   refine (full_unit_object (χ ∘ e) (inj.comp e.injective) (X ⊗ (Yᘁ : C))).trans ?_
   apply congrArg Nat.cast
   exact (finrank_hom_congr (fusionUnitClassRepIso ℂ) (Iso.refl _)).trans
-    ((tensorRightLinearEquiv ℂ (𝟙_ C) Y (Yᘁ : C) X).finrank_eq.symm.trans
+    ((tensorRightHomLinearEquiv ℂ (𝟙_ C) Y (Yᘁ : C) X).finrank_eq.symm.trans
       (finrank_hom_congr (λ_ Y) (Iso.refl X)))
 
 theorem full_pair (i j : I) :

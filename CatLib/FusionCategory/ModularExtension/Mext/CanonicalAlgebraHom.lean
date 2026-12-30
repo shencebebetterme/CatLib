@@ -99,36 +99,6 @@ variable {k : Type w} [Field k]
   {P : Type u₃} [Category.{v} P] [Preadditive P] [Linear k P]
   {T : M × M' ⥤ P}
 
-omit [MonoidalCategory M] in
-/-- The first variable of a functor exhibiting a Deligne product is full when the endomorphisms
-of the unit object of the second factor are the scalars. -/
-theorem IsDeligneProduct.full_fstFunctor (hT : IsDeligneProduct k T)
-    (h : ∀ g : 𝟙_ M' ⟶ 𝟙_ M', ∃ a : k, g = a • 𝟙 (𝟙_ M')) : (fstFunctor T).Full :=
-  hT.full_prod'_const_comp (𝟭 M) (𝟙_ M') h
-
-omit [MonoidalCategory M] in
-/-- The first variable of a functor exhibiting a Deligne product is faithful when the unit
-object of the second factor is not zero. -/
-theorem IsDeligneProduct.faithful_fstFunctor (hT : IsDeligneProduct k T)
-    (h0 : 𝟙 (𝟙_ M') ≠ 0) : (fstFunctor T).Faithful :=
-  hT.faithful_prod'_const_comp (𝟭 M) (𝟙_ M') h0
-
-omit [MonoidalCategory M'] in
-/-- The second variable of a functor exhibiting a Deligne product is full when the
-endomorphisms of the unit object of the first factor are the scalars. -/
-theorem IsDeligneProduct.full_sndFunctor (hT : IsDeligneProduct k T)
-    (h : ∀ f : 𝟙_ M ⟶ 𝟙_ M, ∃ a : k, f = a • 𝟙 (𝟙_ M)) : (sndFunctor T).Full := by
-  refine ⟨fun {y y'} q => ?_⟩
-  obtain ⟨g, hg⟩ := hT.exists_eq_map_of_forall_eq_smul_left (Y := y) (Y' := y') (𝟙 (𝟙_ M)) h q
-  exact ⟨g, hg.symm⟩
-
-omit [MonoidalCategory M'] in
-/-- The second variable of a functor exhibiting a Deligne product is faithful when the unit
-object of the first factor is not zero. -/
-theorem IsDeligneProduct.faithful_sndFunctor (hT : IsDeligneProduct k T)
-    (h0 : 𝟙 (𝟙_ M) ≠ 0) : (sndFunctor T).Faithful :=
-  ⟨fun {_ _} _ _ hgg => hT.eq_of_map_eq_left (X := 𝟙_ M) (X' := 𝟙_ M) h0 hgg⟩
-
 variable [MonoidalCategory P] [T.Monoidal]
 
 /-- In a Deligne product of monoidal categories there is no non-zero morphism

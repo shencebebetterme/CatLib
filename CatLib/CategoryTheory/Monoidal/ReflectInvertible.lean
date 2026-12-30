@@ -5,8 +5,7 @@ Created: 2026-12-30 10:39:14 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Monoidal.Duality.Invertible
-public import CatLib.CategoryTheory.Monoidal.Duality.MapPairing
+public import CatLib.CategoryTheory.Monoidal.InvertibleReflection
 public import CatLib.CategoryTheory.Monoidal.SkeletonUnits
 public import CatLib.CategoryTheory.Monoidal.InvertibleEquivalence
 
@@ -25,17 +24,12 @@ variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [Monoida
     (F : C ⥤ D) [F.Monoidal] [F.ReflectsIsomorphisms]
 
 theorem isTensorInvertible_map_iff_of_pairing (X Y : C) [ExactPairing X Y] :
-    IsTensorInvertible (F.obj X) ↔ IsTensorInvertible X := by
-  let := mapExactPairing F X Y
-  rw [isTensorInvertible_iff_pairing_isIso (F.obj X) (F.obj Y),
-    isTensorInvertible_iff_pairing_isIso X Y]
-  change IsIso (μ F Y X ≫ F.map (ε_ X Y) ≫ η F) ∧
-    IsIso (ε F ≫ F.map (η_ X Y) ≫ δ F X Y) ↔ _
-  simp only [isIso_comp_left_iff, isIso_comp_right_iff, isIso_iff_of_reflects_iso]
+    IsTensorInvertible (F.obj X) ↔ IsTensorInvertible X :=
+  ⟨IsTensorInvertible.of_map_of_pairing F Y, fun h => h.map F⟩
 
 theorem isTensorInvertible_map_iff_of_conservative (X : C) [HasRightDual X] :
     IsTensorInvertible (F.obj X) ↔ IsTensorInvertible X :=
-  isTensorInvertible_map_iff_of_pairing F X (Xᘁ)
+  (isTensorInvertible_iff_map F X).symm
 
 /-- On the group of invertible classes the image is cut out by the
 essential image on objects. -/

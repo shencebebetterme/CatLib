@@ -6,7 +6,7 @@ Created: 2026-12-30 02:52:40 +08:00
 module
 
 public import CatLib.FusionCategory.Dimension.GaloisRibbon
-public import CatLib.FusionCategory.Finiteness.BraidedClasses
+public import CatLib.TensorCategory.Ribbon.LinearEquivalence
 
 /-! # Simultaneous conjugation of equivalences
 

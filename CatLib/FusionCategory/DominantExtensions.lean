@@ -85,9 +85,8 @@ theorem lift_algebraMap {B : D} [MonObj B] [IsCommMonObj B] {Y : C} [MonObj Y]
 
 end
 
-universe v
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
-    {C D : Type*} [Category.{v} C] [Category.{v} D]
+    {C D : Type*} [Category* C] [Category* D]
     [FusionCategory k C] [FusionCategory k D] [BraidedCategory C] [BraidedCategory D]
     {F : C ⥤ D} [F.Braided] [F.Linear k]
     {R : D ⥤ C} [R.LaxMonoidal] (a : F ⊣ R) [a.IsMonoidal]

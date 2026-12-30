@@ -26,14 +26,7 @@ variable {ι : Type w} [Fintype ι] (S : ι → C) [HasBiproduct S]
 dimensions of the spaces of morphisms out of the summands. -/
 theorem finrank_biproduct_hom_eq_sum (W : C) [∀ i, Module.Finite k (S i ⟶ W)] :
     finrank k (⨁ S ⟶ W) = ∑ i, finrank k (S i ⟶ W) := by
-  let e : (⨁ S ⟶ W) ≃ₗ[k] (∀ i, S i ⟶ W) :=
-    { toFun := fun f i => biproduct.ι S i ≫ f
-      invFun := fun g => biproduct.desc g
-      map_add' := fun f g => by ext i; simp
-      map_smul' := fun r f => by ext i; simp
-      left_inv := fun f => by ext; simp
-      right_inv := fun g => by ext i; simp }
-  rw [e.finrank_eq, finrank_pi_fintype]
+  rw [(CatLib.biproductHomLinearEquiv k S W).finrank_eq, finrank_pi_fintype]
 
 end Biproduct
 

@@ -6,8 +6,7 @@ Created: 2026-12-30 11:38:07 +08:00
 module
 
 public import CatLib.GroupTheory.PreMetricRadical
-public import Mathlib.GroupTheory.Perm.Cycle.Type
-public import Mathlib.Algebra.CharP.Frobenius
+public import CatLib.GroupTheory.PrimeToCharacteristic
 
 /-! # Orders of finite groups separated by characters
 
@@ -23,21 +22,17 @@ variable {k G : Type*} [Field k] [Group G] [Finite G]
 theorem card_ne_zero_of_separating_characters {ι : Type*} (χ : ι → G →* kˣ)
     (sep : ∀ g : G, (∀ i, χ i g = 1) → g = 1) : (Nat.card G : k) ≠ 0 := by
   intro h
-  have d := (CharP.cast_eq_zero_iff k (ringChar k) _).mp h
-  rcases CharP.char_is_prime_or_zero k (ringChar k) with hp | hp
-  · let : Fact (ringChar k).Prime := ⟨hp⟩
-    obtain ⟨x,hx⟩ := exists_prime_orderOf_dvd_card' (G := G) (ringChar k) d
-    apply hp.ne_one
-    rw [← hx, orderOf_eq_one_iff]
-    apply sep
-    intro i
-    apply Units.ext
-    apply sub_eq_zero.mp
-    apply eq_zero_of_pow_eq_zero (n := ringChar k)
-    rw [sub_pow_char, ← Units.val_pow_eq_pow_val, ← map_pow, ← hx,
-      pow_orderOf_eq_one, map_one, Units.val_one, one_pow, sub_self]
-  · rw [hp, zero_dvd_iff] at d
-    exact Nat.card_pos.ne' d
+  obtain ⟨hp,x,hx⟩ := exists_orderOf_eq_char_of_card_eq_zero h
+  let : Fact (ringChar k).Prime := ⟨hp⟩
+  apply hp.ne_one
+  rw [← hx, orderOf_eq_one_iff]
+  apply sep
+  intro i
+  apply Units.ext
+  apply sub_eq_zero.mp
+  apply eq_zero_of_pow_eq_zero (n := ringChar k)
+  rw [sub_pow_char, ← Units.val_pow_eq_pow_val, ← map_pow, ← hx,
+    pow_orderOf_eq_one, map_one, Units.val_one, one_pow, sub_self]
 
 namespace PreMetricForm
 open AbelianThreeCocycle

@@ -40,6 +40,14 @@ def forgetGrothendieckRing : GrothendieckRing (Cover C) →+* GrothendieckRing C
   unfold forgetGrothendieckRing
   exact GrothendieckRing.lift_of ..
 
+/-- Every downstairs class lifts to an integral linear combination of positive lifts. -/
+theorem forgetGrothendieckRing_surjective : Function.Surjective (forgetGrothendieckRing C) := by
+  intro x
+  let B := simpleBasis (C:=C) ℂ
+  refine ⟨∑ i, B.repr x i • GrothendieckRing.of (positive C i),?_⟩
+  simpa only [map_sum,map_zsmul,forgetGrothendieckRing_of,B,simpleBasis_apply,positive] using
+    (show ∑ i, B.repr x i • B i = x from B.sum_repr x)
+
 end
 
 /-- The dual trace pairing doubles for a row with fixed sector signs on the two lifts. -/

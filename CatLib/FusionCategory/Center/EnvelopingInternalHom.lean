@@ -30,16 +30,6 @@ variable (k : Type u) [Field k] [IsAlgClosed k] {C E : Type (u+1)}
 attribute [local instance] Abelian.hasFiniteBiproducts FiniteAbelianCategory.finite_simples Fintype.ofFinite
 local notation "J" => T.tensor.obj
 
-private def homToSum {B : Type*} [Category.{u} B] [Abelian B] [Linear k B]
-    {I : Type*} [Finite I] (U : B) (L : I → B) :
-    (U ⟶ ⨁ L) ≃ₗ[k] (∀ i, U ⟶ L i) where
-  toFun f i := f ≫ biproduct.π L i
-  invFun := biproduct.lift
-  left_inv f := by apply biproduct.hom_ext; simp
-  right_inv f := by funext i; simp
-  map_add' f g := by funext i; simp
-  map_smul' a f := by funext i; simp
-
 /-- The exterior summands of the internal Hom from V to W. The prefix duals
 are the left adjoints for tensoring on the left. -/
 abbrev internalHomSummand (V W : C) (i : SimpleClass C) : E :=
@@ -50,7 +40,7 @@ theorem pureHom_finrank (V W : C) (i : SimpleClass C) (s : SimpleClass Cᴹᵒ�
     finrank k ((J).obj (i.rep,s.rep) ⟶ ⨁ internalHomSummand k T V W) =
       finrank k (unmop s.rep ⟶ (ᘁV : C) ⊗ ((ᘁi.rep : C) ⊗ W)) := by
   classical
-  rw [(homToSum k _ _).finrank_eq, Module.finrank_pi_fintype]
+  rw [(homBiproductLinearEquiv k _ _).finrank_eq, Module.finrank_pi_fintype]
   let Z (t : SimpleClass C) := (ᘁV : C) ⊗ ((ᘁt.rep : C) ⊗ W)
   have eq (t : SimpleClass C) :
       finrank k ((J).obj (i.rep,s.rep) ⟶ internalHomSummand k T V W t) =

@@ -74,8 +74,9 @@ theorem homogeneousPart_fpDim (g : G) (X : C) :
       (Module.finrank k (i.rep ⟶ X) : ℝ) * fusionFPDim k i.rep else 0 :=
   SupportedPart.fpDim_eq_sum (S := {i | γ.degree i = g}) (γ.homogeneousPart g X)
 
-variable {D : Type*} [Category* D] [FusionCategory k D] [Fintype (SimpleClass D)]
-    (δ : FusionGrading k D G) (F : D ⥤ C) [F.Additive]
+variable {l : Type*} [Field l] [IsAlgClosed l]
+    {D : Type*} [Category* D] [FusionCategory l D] [Fintype (SimpleClass D)]
+    (δ : FusionGrading l D G) (F : D ⥤ C) [F.Additive]
     (h : ∀ i : SimpleClass D, γ.component k C (δ.degree i) (F.obj i.rep))
 
 /-- Any graded additive functor preserves the actual homogeneous parts,
@@ -84,7 +85,7 @@ def homogeneousPartIso (g : G) :
     SupportedPart.projection (δ.homogeneousPart g) ⋙ F ≅
       F ⋙ SupportedPart.projection (γ.homogeneousPart g) :=
   SupportedPart.projectionIso
-    (fun X => IsMultifusionCategory.semisimple (k := k) X)
+    (fun X => IsMultifusionCategory.semisimple (k := l) X)
     (fun Y => IsMultifusionCategory.semisimple (k := k) Y)
     (S := {i | δ.degree i = g}) (T := {j | γ.degree j = g})
     F ((γ.degreeProjector_map_iff δ F).mpr h g) (δ.homogeneousPart g) (γ.homogeneousPart g)
@@ -100,9 +101,9 @@ include h in
 /-- A graded tensor functor preserves the dimension in every degree. -/
 theorem homogeneousPart_fpDim_map [F.Monoidal] (g : G) (X : D) :
     fusionFPDim k (γ.homogeneousPart g (F.obj X)).obj =
-      fusionFPDim k (δ.homogeneousPart g X).obj :=
+      fusionFPDim l (δ.homogeneousPart g X).obj :=
   (fusionFPDim_iso k ((γ.homogeneousPartIso δ F h g).app X).symm).trans
-    (fusionFPDim_monoidal k F _)
+    (fusionFPDim_monoidal_between l k F _)
 
 end FusionGrading
 end CatLib

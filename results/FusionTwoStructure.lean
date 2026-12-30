@@ -5,11 +5,33 @@ Created: 2026-12-16 20:01:19 +08:00
 -/
 module
 
+public import CatLib.TwoCategory.BiequivalenceCancellation
+public import CatLib.TwoCategory.Diagram.Biequivalence
 public import CatLib.TwoCategory.Structural
 
 /-! # Components, dimensions and rigidity of fusion 2-categories -/
 
 open CategoryTheory CatLib CatLib.TwoCategory
+
+/-! ## Biequivalences and change of target -/
+
+-- For arbitrary bicategories the local test needs only representatives
+-- of objects up to equivalence. A local equivalence cancels on the target.
+#check TwoCategory.local_equivalence_of_representatives
+#check IsBiequivalence.of_comp_local
+#check IsBiequivalence.iff_of_equivalence
+#check IsBiequivalence.two_of_six
+
+-- Postcomposition with a local equivalence detects equivalence of diagrams.
+-- A biequivalence induces a biequivalence for every indexing bicategory.
+#check Diagram.equivalent_iff
+#check Diagram.post_isBiequivalence
+
+-- In a Gray monoid, equivalent objects give the same test for left
+-- translation to be a biequivalence. Tensor invertibility suffices.
+#check Gray.leftTensor_isBiequivalence_iff
+#check Gray.leftTensor_comp_iff
+#check Gray.leftTensor_isBiequivalence
 
 /-! ## Marked multifusion and fusion 2-categories -/
 

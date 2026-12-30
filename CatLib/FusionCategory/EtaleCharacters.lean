@@ -5,6 +5,7 @@ Created: 2026-12-30 12:48:53 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.AdditiveAdjunction
 public import CatLib.FusionCategory.AnisotropicQuotient
 public import CatLib.FusionCategory.Dimension.ModuleCategory
 public import CatLib.FusionCategory.EtaleComponents
@@ -151,9 +152,7 @@ private theorem induced_bound :
     (Nat.card (A ⟶ R.mapMon.obj (Mon.trivial D)) : ℝ) ≤ fusionFPDim k A.X ∧
     ((Nat.card (A ⟶ R.mapMon.obj (Mon.trivial D)) : ℝ) = fusionFPDim k A.X ↔
       tensorKernel F A.X) := by
-  let := a.isLeftAdjoint
-  let := preservesBinaryBiproducts_of_preservesBinaryCoproducts F
-  let := F.additive_of_preservesBinaryBiproducts
+  let := (adjunction_additive a).1
   let := F.monObjObj A.X
   rw [Nat.card_congr (a.mapMon.homEquiv A (Mon.trivial D)).symm,
     ← fusionFPDim_map k F (fun X Y => (Functor.Monoidal.μIso F X Y).symm)

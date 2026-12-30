@@ -82,6 +82,6 @@ theorem normalizedRibbonMatrix_isUnit_iff_muger (k : Type*) [Field k] [IsAlgClos
     [CharZero k] {C : Type*} [Category* C] [BraidedFusionCategory k C]
     [Fintype (SimpleClass C)] (r : RibbonStructure C) :
     IsUnit (normalizedRibbonMatrix k r) ↔ IsMugerNondegenerate C :=
-  (normalizedRibbonMatrix_isUnit_iff k r).trans (r.isModular_iff_isMugerNondegenerate_over k)
+  (normalizedRibbonMatrix_isUnit_iff k r).trans (r.isModular_iff_trivialMuger k)
 
 end CatLib.FusionCenter

@@ -69,11 +69,7 @@ past an arbitrary tensor factor. -/
 def inductionEndEquiv (A V : C) :
     (A ⟶ inductionEnd V) ≃ (tensorLeft A ⟶ tensorRight V) := by
   let W (i : SimpleClass C) := (i.rep ⊗ V) ⊗ i.repᘁ
-  let e : (A ⟶ ⨁ W) ≃ (∀ i : SimpleClass C, A ⟶ W i) := {
-    toFun := fun f i => f ≫ biproduct.π W i
-    invFun := fun g => biproduct.lift g
-    left_inv := fun _ => by ext; simp
-    right_inv := fun _ => by funext; simp }
+  let e := (homBiproductLinearEquiv k A W).toEquiv
   exact e.trans ((Equiv.piCongrRight (fun (i : SimpleClass C) => (tensorRightHomEquiv A i.rep (i.repᘁ) (i.rep ⊗ V)).symm)).trans
     (natTransSimpleEquiv k (tensorLeft A) (tensorRight V)).symm)
 

@@ -9,6 +9,7 @@ public import CatLib.CategoryTheory.Monoidal.InverseComparison
 public import CatLib.CategoryTheory.Monoidal.Isomorphic
 public import CatLib.CategoryTheory.Monoidal.MapAugmentation
 public import CatLib.FusionCategory.DominantComparison
+public import CatLib.FusionCategory.DominantTriangle
 
 /-! # Comparing dominant braided tensor functors by an augmentation
 
@@ -26,11 +27,43 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1300000
 set_option synthInstance.maxSize 4096
 
-universe v
+/-- A monoidal factor of two dominant additive linear functors is
+an equivalence precisely for targets of equal dimension. Only an
+ordinary natural isomorphism over the common source is needed. -/
+theorem isEquivalence_factor_iff_globalFPDim (k : Type*) [Field k] [IsAlgClosed k]
+    {C D B : Type*} [Category* C] [Category* D] [Category* B]
+    [Preadditive C] [Linear k C] [Limits.HasBinaryBiproducts C]
+    [FusionCategory k D] [FusionCategory k B]
+    {F : C ⥤ D} [F.Additive] [F.Linear k] {T : C ⥤ B} [T.Additive] [T.Linear k]
+    {U : D ⥤ B} [U.Monoidal] (dom : IsDominant F) (q : IsDominant T) (i : F ⋙ U ≅ T) :
+    U.IsEquivalence ↔ fusionGlobalFPDim (C := D) k = fusionGlobalFPDim (C := B) k := by
+  let := Functor.additive_of_iso i.symm
+  let := Functor.linear_of_iso k i.symm
+  let := dom.additive_of_comp (U := U) (IsMultifusionCategory.semisimple k)
+  let := dom.linear_of_comp k (U := U) (IsMultifusionCategory.semisimple k)
+  exact isEquivalence_iff_globalFPDim_of_dominant k U (q.of_comp_iso i)
+
+/-- Two dominant linear tensor functors from one fusion category have
+targets of equal dimension exactly when the right adjoints have
+equidimensional images of the tensor units. -/
+theorem globalFPDim_eq_iff_induced (k : Type*) [Field k] [IsAlgClosed k]
+    {C D P : Type*} [Category* C] [Category* D] [Category* P]
+    [FusionCategory k C] [FusionCategory k D] [FusionCategory k P]
+    {F : C ⥤ D} [F.Monoidal] [F.Linear k] {R : D ⥤ C}
+    {T : C ⥤ P} [T.Monoidal] [T.Linear k] {S : P ⥤ C}
+    (dom : IsDominant F) (a : F ⊣ R) (q : IsDominant T) (b : T ⊣ S) :
+    fusionGlobalFPDim (C := D) k = fusionGlobalFPDim (C := P) k ↔
+      fusionFPDim k (R.obj (𝟙_ D)) = fusionFPDim k (S.obj (𝟙_ P)) := by
+  let := (adjunction_additive a).1
+  let := (adjunction_additive b).1
+  have pos := lt_of_lt_of_le zero_lt_one (one_le_fusionGlobalFPDim k C)
+  rw [← dom.fusionGlobalFPDim_div_induced k a, ← q.fusionGlobalFPDim_div_induced k b,
+    div_eq_mul_inv, div_eq_mul_inv, mul_right_inj' pos.ne', inv_inj]
+
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
-    {C D : Type*} [Category.{v} C] [Category.{v} D]
+    {C D : Type*} [Category* C] [Category* D]
     [FusionCategory k C] [FusionCategory k D] [BraidedCategory C] [BraidedCategory D]
-    {F : C ⥤ D} [F.Braided] [F.Additive] [F.Linear k]
+    {F : C ⥤ D} [F.Braided] [F.Linear k]
     {R : D ⥤ C} [R.LaxMonoidal]
     {B : Type*} [Category* B] [FusionCategory k B] [BraidedCategory B]
 
@@ -74,7 +107,7 @@ theorem factor_of_character (dom : IsDominant F) (a : F ⊣ R) [a.IsMonoidal]
   refine ⟨H.symm.equiv.functor ⋙ K,inferInstance,inferInstance,inferInstance,i,mi,?_⟩
   let m := (rightModuleMonad A.X).adj.counit.app (𝟙_ (RightModules A.X))
   have hu : u.inv.app A.X ≫ H.equiv.functor.map m = a.counit.app (𝟙_ D) ≫ ε H.equiv.functor := by
-    let := (Semisimple.exact_of_semisimple (IsMultifusionCategory.semisimple k) F).2
+    let := a.isLeftAdjoint
     let c := a.mapMon.counit.app (Mon.trivial D)
     have hc : c.hom = a.counit.app (𝟙_ D) := by
       change 𝟙 _ ≫ a.counit.app (𝟙_ D) ≫ 𝟙 _ = _
@@ -114,8 +147,8 @@ theorem factor_iff_augmentation (dom : IsDominant F) (a : F ⊣ R) [a.IsMonoidal
   exact ⟨U,bu,au,lu,i,mi⟩
 
 /-- When the two targets have equal global dimension, one obtains an
-equivalence that realizes the specified character. The last target may
-have an independent Hom universe. -/
+equivalence that realizes the specified character. The three categories
+may have independent Hom universes. -/
 theorem equivalence_of_character (dom : IsDominant F) (a : F ⊣ R) [a.IsMonoidal]
     (T : C ⥤ B) [T.Braided] [T.Additive] [T.Linear k] (q : IsDominant T)
     (χ : T.mapMon.obj (R.mapMon.obj (Mon.trivial D)) ⟶ Mon.trivial B)
@@ -154,8 +187,8 @@ theorem equivalence_iff_augmentation (dom : IsDominant F) (a : F ⊣ R) [a.IsMon
 
 section Order
 open CondensableAlgebraClass
-variable {P : Type*} [Category.{v} P] [FusionCategory k P] [BraidedCategory P]
-    {T : C ⥤ P} [T.Braided] [T.Additive] [T.Linear k]
+variable {P : Type*} [Category* P] [FusionCategory k P] [BraidedCategory P]
+    {T : C ⥤ P} [T.Braided] [T.Linear k]
     {S : P ⥤ C} [S.LaxMonoidal]
 
 /-- Factorization of braided quotients is exactly the embedding order on
@@ -165,6 +198,7 @@ theorem factor_iff_induced_le (dom : IsDominant F) (a : F ⊣ R) [a.IsMonoidal]
     (∃ (U : D ⥤ P) (_ : U.Braided) (_ : U.Additive) (_ : U.Linear k),
       MonoidallyIsomorphic (F ⋙ U) T) ↔
       of (induced_condensable (k := k) a) ≤ of (induced_condensable (k := k) b) := by
+  let := (adjunction_additive b).1
   rw [dom.factor_iff_augmentation a T q,
     (b.mapMon.homEquiv (R.mapMon.obj (Mon.trivial D)) (Mon.trivial P)).nonempty_congr]
   exact ⟨fun ⟨f⟩ => ⟨ObjectProperty.homMk f⟩, fun ⟨f⟩ => ⟨f.hom⟩⟩
@@ -175,16 +209,9 @@ theorem equivalence_iff_induced_iso (dom : IsDominant F) (a : F ⊣ R) [a.IsMono
     (q : IsDominant T) (b : T ⊣ S) [b.IsMonoidal] :
     (∃ E : LinearBraidedEquivalence k D P, MonoidallyIsomorphic (F ⋙ E.equiv.functor) T) ↔
       Nonempty (R.mapMon.obj (Mon.trivial D) ≅ S.mapMon.obj (Mon.trivial P)) := by
-  let x := of (induced_condensable (k := k) a)
-  let y := of (induced_condensable (k := k) b)
-  have eq : fusionGlobalFPDim (C := D) k = fusionGlobalFPDim (C := P) k ↔
-      x.fpDim = y.fpDim := by
-    have pos := lt_of_lt_of_le zero_lt_one (one_le_fusionGlobalFPDim k C)
-    rw [← dom.fusionGlobalFPDim_div_induced k a, ← q.fusionGlobalFPDim_div_induced k b,
-      div_eq_mul_inv,div_eq_mul_inv,mul_right_inj' pos.ne',inv_inj]
-    rfl
+  let := (adjunction_additive b).1
   rw [dom.equivalence_iff_augmentation a T q, ← dom.factor_iff_augmentation a T q,
-    dom.factor_iff_induced_le a q b,eq]
+    dom.factor_iff_induced_le a q b,dom.globalFPDim_eq_iff_induced k a q b]
   apply Iff.trans _ (of_eq_of_iff (induced_condensable (k := k) a)
     (induced_condensable (k := k) b))
   exact ⟨fun h => h.1.eq_or_lt.resolve_right fun l => (strictMono_fpDim l).ne h.2,

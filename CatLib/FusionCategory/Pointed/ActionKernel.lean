@@ -29,10 +29,7 @@ local notation "T" => TwistedGradedVec ω h
 local notation "M" => RightModules (Mon.X P.alg)
 local notation "D" => DualModuleCategory T M k
 local notation "J" => centerAction T M k ⋙ Center.forget D
-local instance linearModule : LinearModuleCategory (TwistedGradedVec ω h) (RightModules P.alg.X) k :=
-  RightModules.linearModuleCategory k P.alg.X
-attribute [local instance] actionLeft_preservesFiniteColimits
-local instance : FiniteAbelianCategory k (M) := RightModules.finiteAbelian k P.alg
+attribute [local instance] linearModule actionLeft_preservesFiniteColimits RightModules.finiteAbelian
 local instance : Nonempty (SimpleClass (M)) := by
   let := P.regular_simple
   exact ⟨SimpleClass.of (RightModules.regular P.alg.X)⟩

@@ -85,8 +85,9 @@ theorem LiftsDegrees.homogeneous [Preadditive D] [HasKernels D]
 end
 
 section
-variable {D : Type*} [Category* D] [FusionCategory k D] [Fintype (SimpleClass D)]
-    (δ : FusionGrading k D G) (F : D ⥤ C) [F.Additive]
+variable {l : Type*} [Field l] [IsAlgClosed l]
+    {D : Type*} [Category* D] [FusionCategory l D] [Fintype (SimpleClass D)]
+    (δ : FusionGrading l D G) (F : D ⥤ C) [F.Additive]
 
 /-- A functor preserves homogeneous simple images if and only if it
 commutes with every degree projector. -/
@@ -99,14 +100,14 @@ theorem degreeProjector_map_iff :
       (δ.degreeProjector_eq_id_iff _ _).mpr ((δ.component_simple_rep _ i).mpr rfl)]
     exact F.map_id _
   · intro h g
-    apply (simpleSupportProjector_map_iff _ _ F).mpr
+    apply (simpleSupportProjector_map_iff (k := l) (l := k) _ _ F).mpr
     intro i j occ
     exact iff_of_eq (congrArg (· = g) (h i j occ).symm)
 
 /-- A faithful graded additive functor detects homogeneity on all objects. -/
 theorem component_iff_map [F.Faithful]
     (h : ∀ i : SimpleClass D, γ.component k C (δ.degree i) (F.obj i.rep))
-    (g : G) (X : D) : δ.component k D g X ↔ γ.component k C g (F.obj X) := by
+    (g : G) (X : D) : δ.component l D g X ↔ γ.component k C g (F.obj X) := by
   rw [← δ.degreeProjector_eq_id_iff, ← γ.degreeProjector_eq_id_iff,
     (γ.degreeProjector_map_iff δ F).mpr h, ← F.map_id]
   exact F.map_injective.eq_iff.symm
@@ -114,7 +115,7 @@ theorem component_iff_map [F.Faithful]
 /-- An additive functor is graded if and only if its additive right adjoint is. -/
 theorem component_iff_of_adjunction {U : C ⥤ D} [U.Additive] (a : F ⊣ U) :
     (∀ i : SimpleClass D, γ.component k C (δ.degree i) (F.obj i.rep)) ↔
-      ∀ j : SimpleClass C, δ.component k D (γ.degree j) (U.obj j.rep) := by
+      ∀ j : SimpleClass C, δ.component l D (γ.degree j) (U.obj j.rep) := by
   rw [← γ.degreeProjector_map_iff, ← δ.degreeProjector_map_iff]
   exact forall_congr' (fun g => a.map_end_iff (δ.degreeProjector g) (γ.degreeProjector g))
 

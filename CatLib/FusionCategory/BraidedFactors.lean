@@ -7,7 +7,6 @@ module
 
 public import CatLib.CategoryTheory.Monoidal.FactorAlgebra
 public import CatLib.FusionCategory.DominantAugmentation
-public import CatLib.FusionCategory.DominantRetracts
 public import CatLib.TensorCategory.Module.TransformationDescent
 
 /-! # Prescribing the comparison between dominant braided quotients
@@ -56,49 +55,44 @@ theorem factorAlgebraMap_eq_iff_unique (dom : IsDominant F) (ss : ∀ Y : D, IsF
 
 end Descent
 
-universe v
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
-    {C D : Type*} [Category.{v} C] [Category.{v} D]
+    {C D : Type*} [Category* C] [Category* D]
     [FusionCategory k C] [FusionCategory k D] [BraidedCategory C] [BraidedCategory D]
-    {F : C ⥤ D} [F.Braided] [F.Additive] [F.Linear k]
+    {F : C ⥤ D} [F.Braided] [F.Linear k]
     {R : D ⥤ C} [R.LaxMonoidal]
 
 /-- Realize a prescribed algebra homomorphism by a comparison functor. -/
 theorem factor_of_algebraMap {B : Type*} [Category* B] [FusionCategory k B] [BraidedCategory B]
-    {T : C ⥤ B} [T.Braided] [T.Additive] [T.Linear k] {S : B ⥤ C} [S.LaxMonoidal]
+    {T : C ⥤ B} [T.Braided] [T.Linear k] {S : B ⥤ C} [S.LaxMonoidal]
     (dom : IsDominant F) (a : F ⊣ R) [a.IsMonoidal] (q : IsDominant T)
     (b : T ⊣ S) [b.IsMonoidal] (f : R.mapMon.obj (Mon.trivial D) ⟶ S.mapMon.obj (Mon.trivial B)) :
     ∃ (U : D ⥤ B) (_ : U.Braided) (_ : U.Additive) (_ : U.Linear k)
       (i : F ⋙ U ≅ T) (_ : i.hom.IsMonoidal), factorAlgebraMap a b i = f := by
+  let := (adjunction_additive b).1
   let e := b.mapMon.homEquiv (R.mapMon.obj (Mon.trivial D)) (Mon.trivial B)
   obtain ⟨U,bu,au,lu,i,mi,h⟩ := dom.factor_of_character a T q (e.symm f)
   exact ⟨U,bu,au,lu,i,mi,(congrArg e h).trans (e.apply_symm_apply f)⟩
 
-variable {B : Type*} [Category.{v} B] [FusionCategory k B] [BraidedCategory B]
-    {T : C ⥤ B} [T.Braided] [T.Additive] [T.Linear k] {S : B ⥤ C} [S.LaxMonoidal]
+variable {B : Type*} [Category* B] [FusionCategory k B] [BraidedCategory B]
+    {T : C ⥤ B} [T.Braided] [T.Linear k] {S : B ⥤ C} [S.LaxMonoidal]
 
-/-- A comparison functor is an equivalence exactly when its algebra map
-is invertible. -/
+/-- A monoidal comparison functor is an equivalence exactly when
+its algebra map is invertible. -/
 theorem isEquivalence_iff_isIso_factorAlgebraMap (dom : IsDominant F) (a : F ⊣ R) [a.IsMonoidal]
     (q : IsDominant T) (b : T ⊣ S) [b.IsMonoidal]
-    {U : D ⥤ B} [U.Braided] [U.Additive] [U.Linear k]
-    (i : F ⋙ U ≅ T) [i.hom.IsMonoidal] :
+    {U : D ⥤ B} [U.Monoidal] (i : F ⋙ U ≅ T) [i.hom.IsMonoidal] :
     U.IsEquivalence ↔ IsIso (factorAlgebraMap a b i) := by
+  let := (adjunction_additive a).1
+  let := (adjunction_additive b).1
   let f := factorAlgebraMap a b i
-  have e := dom.equivalence_iff_induced_iso (k := k) (P := B) (T := T) (S := S) a q b
+  rw [dom.isEquivalence_factor_iff_globalFPDim k q i, dom.globalFPDim_eq_iff_induced k a q b]
   constructor
   · intro h
-    let E : LinearBraidedEquivalence k D B :=
-      { equiv := U.asEquivalence, braided := inferInstanceAs U.Braided,
-        additive := inferInstanceAs U.Additive, linear := inferInstanceAs (U.Linear k) }
-    obtain ⟨g⟩ := e.mp ⟨E,i,inferInstance⟩
-    have : IsIso ((Mon.forget C).map f) := (induced_condensable (k := k) a).isIso_of_both_ways
-      (induced_condensable (k := k) b) f.hom g.inv.hom
+    have : IsIso ((Mon.forget C).map f) := (induced_condensable (k := k) a).isIso_of_fpDim
+      (induced_condensable (k := k) b) f.hom h
     exact isIso_of_reflects_iso f (Mon.forget C)
   intro h
-  obtain ⟨E,_⟩ := e.mpr ⟨asIso f⟩
-  exact (isEquivalence_iff_globalFPDim_of_dominant k U (q.of_comp_iso i)).mpr
-    (fusionGlobalFPDim_equivalence k E.equiv)
+  exact fusionFPDim_iso k ((Mon.forget C).mapIso (asIso f))
 
 /-- An isomorphism of induced algebras lifts to a linear braided
 equivalence over the source inducing the specified isomorphism. -/

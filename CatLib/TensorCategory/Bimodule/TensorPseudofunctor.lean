@@ -13,6 +13,7 @@ public import CatLib.TensorCategory.Bimodule.TensorFunctorExists
 public import CatLib.TensorCategory.Bimodule.TensorFunctorHom
 
 @[expose] public section
+attribute [local instance] CategoryTheory.MonoidalCategory.MonoidalLeftAction.monoidalOppositeLeftAction
 open CatLib
 /-!
 # Tensoring with bimodules as a pseudofunctor to `Mod(A)`
@@ -33,6 +34,7 @@ open CategoryTheory Limits MonoidalCategory MonoidalOpposite
 open scoped MonObj
 
 namespace CategoryTheory.Bicategory.SeparableMonad
+set_option backward.isDefEq.respectTransparency false
 
 variable (k : Type w) [Field k] {A : Type u} [Category.{v} A] [Preadditive A] [Linear k A]
   [MonoidalCategory A] [MonoidalPreadditive A] [MonoidalLinear k A]
@@ -61,33 +63,30 @@ noncomputable def tensorData (M : P ⟶ Q) :
 
 /-- Tensoring with the bimodule of a 1-morphism, as a linear module functor. -/
 @[reducible]
-noncomputable def leftModMap (M : P ⟶ Q) : leftModObj k P ⟶ leftModObj k Q where
-  functor := Bimod.leftModTensor (bimod M)
-  isRightExactLinear :=
-    have := (tensorData M).additive
-    have := (Bimod.isFiniteAbelian_leftMod k (isSeparableAlgebra_algebra P))
-    have := (Bimod.isFiniteAbelian_leftMod k (isSeparableAlgebra_algebra Q))
-    have := Bimod.isSemisimple_leftMod k (isSeparableAlgebra_algebra P)
-    ⟨(tensorData M).additive, (tensorData M).linear k,
-      (AdmitsLocallyFinite.exact_of_semisimple k (Bimod.leftModTensor (bimod M))).2⟩
+noncomputable def leftModMap (M : P ⟶ Q) : leftModObj k P ⟶ leftModObj k Q :=
+  have := (tensorData M).additive
+  have := (tensorData M).linear k
+  SemisimpleModuleCat.ofLinear (M := leftModObj k P) (N := leftModObj k Q)
+    (Bimod.leftModTensor (bimod M))
 
 /-- The transformation induced by a 2-morphism. -/
 noncomputable def leftModMap₂ {M N : P ⟶ Q} (φ : M ⟶ N) : leftModMap k M ⟶ leftModMap k N :=
-  ⟨(tensorData M).map (tensorData N) (bimodHom φ),
-    (tensorData M).isRightLinear_map (tensorData N) (bimodHom φ)⟩
+  let t := (tensorData M).map (tensorData N) (bimodHom φ)
+  have h := (tensorData M).isRightLinear_map (tensorData N) (bimodHom φ)
+  RightModuleFunctor.homMk t h
 
 /-- Under the projections a 2-morphism acts on the first factor. -/
-theorem π_leftModMap₂ {M N : P ⟶ Q} (φ : M ⟶ N) (X : Mod A P.algebra.X) :
-    (tensorData M).π X ≫ ((leftModMap₂ k φ).1.app X).hom =
+@[reassoc] theorem π_leftModMap₂ {M N : P ⟶ Q} (φ : M ⟶ N) (X : Mod A P.algebra.X) :
+    (tensorData M).π X ≫ ((leftModMap₂ k φ).hom.hom.app X).hom =
       (bimodHom φ).hom ▷ X.X ≫ (tensorData N).π X :=
   (tensorData M).π_map_app (tensorData N) (bimodHom φ) X
 
 /-- Two transformations out of a tensor functor that agree after the projections are equal. -/
 theorem leftModMap_hom_ext {M : P ⟶ Q} {F : leftModObj k P ⟶ leftModObj k Q}
     {α β : leftModMap k M ⟶ F}
-    (h : ∀ X, (tensorData M).π X ≫ (α.1.app X).hom = (tensorData M).π X ≫ (β.1.app X).hom) :
+    (h : ∀ X, (tensorData M).π X ≫ (α.hom.hom.app X).hom = (tensorData M).π X ≫ (β.hom.hom.app X).hom) :
     α = β :=
-  Subtype.ext ((tensorData M).natTrans_ext h)
+  RightModuleFunctor.hom_ext ((tensorData M).natTrans_ext h)
 
 /-- The projections of a composite of tensor functors. -/
 noncomputable def tensorCompData (M : P ⟶ Q) (N : Q ⟶ R) :
@@ -106,10 +105,10 @@ noncomputable def leftModMapComp (M : P ⟶ Q) (N : Q ⟶ R) :
 @[reassoc]
 theorem π_leftModMapComp (M : P ⟶ Q) (N : Q ⟶ R) (X : Mod A P.algebra.X) :
     bimodCompπ M N ▷ X.X ≫ (tensorData (M ≫ N)).π X ≫
-        ((leftModMapComp k M N).hom.1.app X).hom =
+        ((leftModMapComp k M N).hom.hom.hom.app X).hom =
       (α_ (bimod N).X (bimod M).X X.X).hom ≫ (bimod N).X ◁ (tensorData M).π X ≫
         (tensorData N).π ((Bimod.leftModTensor (bimod M)).obj X) := by
-  have h : (tensorData (M ≫ N)).π X ≫ ((leftModMapComp k M N).hom.1.app X).hom =
+  have h : (tensorData (M ≫ N)).π X ≫ ((leftModMapComp k M N).hom.hom.hom.app X).hom =
       (tensorCompData M N).π X :=
     ((tensorData (M ≫ N)).π_map_app (tensorCompData M N) (𝟙 _) X).trans (by
       change 𝟙 (bimod (M ≫ N)).X ▷ X.X ≫ _ = _
@@ -122,8 +121,8 @@ theorem π_leftModMapComp (M : P ⟶ Q) (N : Q ⟶ R) (X : Mod A P.algebra.X) :
 projections are equal. -/
 theorem leftModMap_comp_hom_ext {M : P ⟶ Q} {N : Q ⟶ R}
     {F : leftModObj k P ⟶ leftModObj k R} {α β : leftModMap k (M ≫ N) ⟶ F}
-    (h : ∀ X, bimodCompπ M N ▷ X.X ≫ (tensorData (M ≫ N)).π X ≫ (α.1.app X).hom =
-      bimodCompπ M N ▷ X.X ≫ (tensorData (M ≫ N)).π X ≫ (β.1.app X).hom) :
+    (h : ∀ X, bimodCompπ M N ▷ X.X ≫ (tensorData (M ≫ N)).π X ≫ (α.hom.hom.app X).hom =
+      bimodCompπ M N ▷ X.X ≫ (tensorData (M ≫ N)).π X ≫ (β.hom.hom.app X).hom) :
     α = β := by
   refine leftModMap_hom_ext k fun X => ?_
   have := Bimod.TensorFunctorData.epi_whiskerRight_proj (bimodCompIsColimit M N) X.X
@@ -162,11 +161,11 @@ theorem leftModMap₂_whiskerLeft (M : P ⟶ Q) {N N' : Q ⟶ R} (φ : N ⟶ N')
       (leftModMapComp k M N).hom ≫ leftModMap k M ◁ leftModMap₂ k φ := by
   refine leftModMap_comp_hom_ext k fun X => ?_
   change bimodCompπ M N ▷ X.X ≫ (tensorData (M ≫ N)).π X ≫
-      ((leftModMap₂ k (M ◁ φ)).1.app X).hom ≫ ((leftModMapComp k M N').hom.1.app X).hom =
+      ((leftModMap₂ k (M ◁ φ)).hom.hom.app X).hom ≫ ((leftModMapComp k M N').hom.hom.hom.app X).hom =
     bimodCompπ M N ▷ X.X ≫ (tensorData (M ≫ N)).π X ≫
-      ((leftModMapComp k M N).hom.1.app X).hom ≫
-        ((leftModMap₂ k φ).1.app ((Bimod.leftModTensor (bimod M)).obj X)).hom
-  rw [reassoc_of% π_leftModMap₂ k (M ◁ φ) X, π_leftModMapComp_assoc]
+      ((leftModMapComp k M N).hom.hom.hom.app X).hom ≫
+        ((leftModMap₂ k φ).hom.hom.app ((Bimod.leftModTensor (bimod M)).obj X)).hom
+  erw [π_leftModMap₂_assoc k (M ◁ φ) X, π_leftModMapComp_assoc]
   erw [← MonoidalCategory.comp_whiskerRight_assoc, bimodCompπ_whiskerLeft, MonoidalCategory.comp_whiskerRight_assoc,
     π_leftModMapComp, π_leftModMap₂, MonoidalCategory.whisker_exchange_assoc, MonoidalCategory.associator_naturality_left_assoc]
 
@@ -175,14 +174,15 @@ theorem leftModMap₂_whiskerRight {M M' : P ⟶ Q} (φ : M ⟶ M') (N : Q ⟶ R
       (leftModMapComp k M N).hom ≫ leftModMap₂ k φ ▷ leftModMap k N := by
   refine leftModMap_comp_hom_ext k fun X => ?_
   change bimodCompπ M N ▷ X.X ≫ (tensorData (M ≫ N)).π X ≫
-      ((leftModMap₂ k (φ ▷ N)).1.app X).hom ≫ ((leftModMapComp k M' N).hom.1.app X).hom =
+      ((leftModMap₂ k (φ ▷ N)).hom.hom.app X).hom ≫ ((leftModMapComp k M' N).hom.hom.hom.app X).hom =
     bimodCompπ M N ▷ X.X ≫ (tensorData (M ≫ N)).π X ≫
-      ((leftModMapComp k M N).hom.1.app X).hom ≫
-        ((Bimod.leftModTensor (bimod N)).map ((leftModMap₂ k φ).1.app X)).hom
-  rw [reassoc_of% π_leftModMap₂ k (φ ▷ N) X, π_leftModMapComp_assoc]
+      ((leftModMapComp k M N).hom.hom.hom.app X).hom ≫
+        ((Bimod.leftModTensor (bimod N)).map ((leftModMap₂ k φ).hom.hom.app X)).hom
+  erw [π_leftModMap₂_assoc k (φ ▷ N) X, π_leftModMapComp_assoc]
   erw [← MonoidalCategory.comp_whiskerRight_assoc, bimodCompπ_whiskerRight, MonoidalCategory.comp_whiskerRight_assoc,
     π_leftModMapComp, ← (tensorData N).naturality, ← MonoidalCategory.whiskerLeft_comp_assoc, π_leftModMap₂,
     MonoidalCategory.whiskerLeft_comp_assoc, MonoidalCategory.associator_naturality_middle_assoc]
+  rfl
 
 theorem leftModMap₂_associator (M : P ⟶ Q) (N : Q ⟶ R) (O : R ⟶ S) :
     leftModMap₂ k (α_ M N O).hom ≫ (leftModMapComp k M (N ≫ O)).hom ≫
@@ -197,13 +197,13 @@ theorem leftModMap₂_associator (M : P ⟶ Q) (N : Q ⟶ R) (O : R ⟶ S) :
     exact (tensorRight X.X).map_epi ((bimod O).X ◁ bimodCompπ M N)
   rw [← cancel_epi (((bimod O).X ◁ bimodCompπ M N) ▷ X.X)]
   change ((bimod O).X ◁ bimodCompπ M N) ▷ X.X ≫ bimodCompπ (M ≫ N) O ▷ X.X ≫
-      (tensorData ((M ≫ N) ≫ O)).π X ≫ ((leftModMap₂ k (α_ M N O).hom).1.app X).hom ≫
-        ((leftModMapComp k M (N ≫ O)).hom.1.app X).hom ≫
-          ((leftModMapComp k N O).hom.1.app ((Bimod.leftModTensor (bimod M)).obj X)).hom =
+      (tensorData ((M ≫ N) ≫ O)).π X ≫ ((leftModMap₂ k (α_ M N O).hom).hom.hom.app X).hom ≫
+        ((leftModMapComp k M (N ≫ O)).hom.hom.hom.app X).hom ≫
+          ((leftModMapComp k N O).hom.hom.hom.app ((Bimod.leftModTensor (bimod M)).obj X)).hom =
     ((bimod O).X ◁ bimodCompπ M N) ▷ X.X ≫ bimodCompπ (M ≫ N) O ▷ X.X ≫
-      (tensorData ((M ≫ N) ≫ O)).π X ≫ ((leftModMapComp k (M ≫ N) O).hom.1.app X).hom ≫
-        ((Bimod.leftModTensor (bimod O)).map ((leftModMapComp k M N).hom.1.app X)).hom ≫ 𝟙 _
-  rw [reassoc_of% π_leftModMap₂ k (α_ M N O).hom X, π_leftModMapComp_assoc, Category.comp_id]
+      (tensorData ((M ≫ N) ≫ O)).π X ≫ ((leftModMapComp k (M ≫ N) O).hom.hom.hom.app X).hom ≫
+        ((Bimod.leftModTensor (bimod O)).map ((leftModMapComp k M N).hom.hom.hom.app X)).hom ≫ 𝟙 _
+  erw [π_leftModMap₂_assoc k (α_ M N O).hom X, π_leftModMapComp_assoc, Category.comp_id]
   erw [← MonoidalCategory.comp_whiskerRight_assoc, ← MonoidalCategory.comp_whiskerRight_assoc, Category.assoc,
     bimodCompπ_associator, MonoidalCategory.comp_whiskerRight_assoc, MonoidalCategory.comp_whiskerRight_assoc,
     π_leftModMapComp_assoc, ← (tensorData O).naturality]
@@ -211,7 +211,7 @@ theorem leftModMap₂_associator (M : P ⟶ Q) (N : Q ⟶ R) (O : R ⟶ S) :
         (α_ ((bimod O).X ⊗ (bimod N).X) (bimod M).X X.X).hom ≫
           (bimodCompπ N O ▷ ((bimod M).X ⊗ X.X) ≫ (bimod (N ≫ O)).X ◁ (tensorData M).π X) ≫
           (tensorData (N ≫ O)).π ((Bimod.leftModTensor (bimod M)).obj X) ≫
-            ((leftModMapComp k N O).hom.1.app ((Bimod.leftModTensor (bimod M)).obj X)).hom := by
+            ((leftModMapComp k N O).hom.hom.hom.app ((Bimod.leftModTensor (bimod M)).obj X)).hom := by
         monoidal
     _ = (α_ (bimod O).X (bimod N).X (bimod M).X).inv ▷ X.X ≫
         (α_ ((bimod O).X ⊗ (bimod N).X) (bimod M).X X.X).hom ≫
@@ -237,7 +237,7 @@ noncomputable def leftModMapId (P : SeparableMonad (MonoidalDelooping A)) :
 /-- Under the projections the constraint at an identity is the action. -/
 @[reassoc]
 theorem π_leftModMapId (P : SeparableMonad (MonoidalDelooping A)) (X : Mod A P.algebra.X) :
-    (tensorData (𝟙 P)).π X ≫ ((leftModMapId k P).hom.1.app X).hom =
+    (tensorData (𝟙 P)).π X ≫ ((leftModMapId k P).hom.hom.hom.app X).hom =
       ModObj.smul (M := P.algebra.X) (X := X.X) :=
   ((tensorData (𝟙 P)).π_map_app (Bimod.tensorFunctorDataId P.algebra) (𝟙 _) X).trans (by
     erw [MonoidalCategory.id_whiskerRight, Category.id_comp]
@@ -251,11 +251,11 @@ theorem leftModMap₂_leftUnitor (M : P ⟶ Q) :
   have hu : bimodCompπ (𝟙 P) M ≫ (bimodHom (Bicategory.leftUnitor M).hom).hom = (bimod M).actRight :=
     congrArg Quiver.Hom.unmop (IdempotentCompletion.π_leftUnitorHom M)
   change bimodCompπ (𝟙 P) M ▷ X.X ≫ (tensorData (𝟙 P ≫ M)).π X ≫
-      ((leftModMap₂ k (Bicategory.leftUnitor M).hom).1.app X).hom =
+      ((leftModMap₂ k (Bicategory.leftUnitor M).hom).hom.hom.app X).hom =
     bimodCompπ (𝟙 P) M ▷ X.X ≫ (tensorData (𝟙 P ≫ M)).π X ≫
-      ((leftModMapComp k (𝟙 P) M).hom.1.app X).hom ≫
-        ((Bimod.leftModTensor (bimod M)).map ((leftModMapId k P).hom.1.app X)).hom ≫ 𝟙 _
-  rw [π_leftModMap₂, ← MonoidalCategory.comp_whiskerRight_assoc, hu, π_leftModMapComp_assoc,
+      ((leftModMapComp k (𝟙 P) M).hom.hom.hom.app X).hom ≫
+        ((Bimod.leftModTensor (bimod M)).map ((leftModMapId k P).hom.hom.hom.app X)).hom ≫ 𝟙 _
+  erw [π_leftModMap₂, ← MonoidalCategory.comp_whiskerRight_assoc, hu, π_leftModMapComp_assoc,
     Category.comp_id]
   rw [← (tensorData M).naturality, ← MonoidalCategory.whiskerLeft_comp_assoc, π_leftModMapId]
   exact ((tensorData M).balanced X).trans (Category.assoc _ _ _)
@@ -268,11 +268,11 @@ theorem leftModMap₂_rightUnitor (M : P ⟶ Q) :
   have hu : bimodCompπ M (𝟙 Q) ≫ (bimodHom (Bicategory.rightUnitor M).hom).hom = (bimod M).actLeft :=
     congrArg Quiver.Hom.unmop (IdempotentCompletion.π_rightUnitorHom M)
   change bimodCompπ M (𝟙 Q) ▷ X.X ≫ (tensorData (M ≫ 𝟙 Q)).π X ≫
-      ((leftModMap₂ k (Bicategory.rightUnitor M).hom).1.app X).hom =
+      ((leftModMap₂ k (Bicategory.rightUnitor M).hom).hom.hom.app X).hom =
     bimodCompπ M (𝟙 Q) ▷ X.X ≫ (tensorData (M ≫ 𝟙 Q)).π X ≫
-      ((leftModMapComp k M (𝟙 Q)).hom.1.app X).hom ≫
-        ((leftModMapId k Q).hom.1.app ((Bimod.leftModTensor (bimod M)).obj X)).hom ≫ 𝟙 _
-  rw [π_leftModMap₂, ← MonoidalCategory.comp_whiskerRight_assoc, hu, π_leftModMapComp_assoc, Category.comp_id,
+      ((leftModMapComp k M (𝟙 Q)).hom.hom.hom.app X).hom ≫
+        ((leftModMapId k Q).hom.hom.hom.app ((Bimod.leftModTensor (bimod M)).obj X)).hom ≫ 𝟙 _
+  erw [π_leftModMap₂, ← MonoidalCategory.comp_whiskerRight_assoc, hu, π_leftModMapComp_assoc, Category.comp_id,
     π_leftModMapId]
   erw [(tensorData M).π_smul X]
   exact (Iso.hom_inv_id_assoc (α_ Q.algebra.X (bimod M).X X.X) _).symm
@@ -285,9 +285,9 @@ noncomputable def leftModPseudofunctor :
   obj P := leftModObj k P
   map M := leftModMap k M
   map₂ φ := leftModMap₂ k φ
-  map₂_id M := Subtype.ext ((congrArg ((tensorData M).map (tensorData M))
+  map₂_id M := RightModuleFunctor.hom_ext ((congrArg ((tensorData M).map (tensorData M))
     ((bimodFunctor _ _).map_id M)).trans (tensorData M).map_id)
-  map₂_comp φ ψ := Subtype.ext ((congrArg ((tensorData _).map (tensorData _))
+  map₂_comp φ ψ := RightModuleFunctor.hom_ext ((congrArg ((tensorData _).map (tensorData _))
     ((bimodFunctor _ _).map_comp φ ψ)).trans
       ((tensorData _).map_comp (tensorData _) (tensorData _) _ _))
   mapId P := leftModMapId k P
@@ -312,12 +312,13 @@ theorem leftModPseudofunctor_mapFunctor_isEquivalence
     ((leftModPseudofunctor k A).mapFunctor P Q).IsEquivalence where
   faithful := ⟨fun {M N φ φ'} h =>
     (bimodFunctor_isEquivalence (P := P) (Q := Q)).faithful.map_injective
-      ((tensorData M).map_injective (tensorData N) (congrArg Subtype.val h))⟩
+      ((tensorData M).map_injective (tensorData N) (congrArg RightModuleFunctor.natTrans h))⟩
   full := ⟨fun {M N} α => by
-    obtain ⟨f, hf⟩ := (tensorData M).exists_map_eq (tensorData N) α.1 α.2
+    obtain ⟨f, hf⟩ := (tensorData M).exists_map_eq (tensorData N) α.hom.hom
+      (RightModuleFunctor.isRightLinear α)
     obtain ⟨φ, rfl⟩ := (bimodFunctor_isEquivalence (P := P) (Q := Q)).full.map_surjective
       (X := M) (Y := N) f
-    exact ⟨φ, Subtype.ext hf⟩⟩
+    exact ⟨φ, RightModuleFunctor.hom_ext hf⟩⟩
   essSurj := ⟨fun F => by
     have := bimodFunctor_isEquivalence (P := P) (Q := Q)
     let G : RightModuleFunctor k A (Mod A P.algebra.X) (Mod A Q.algebra.X) := F

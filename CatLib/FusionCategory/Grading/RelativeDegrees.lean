@@ -6,6 +6,7 @@ Created: 2026-12-24 17:28:14 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.LiftDegreeProjectors
+public import CatLib.FusionCategory.Grading.TensorProjector
 public import CatLib.FusionCategory.Grading.RelativeTests
 
 /-!
@@ -35,14 +36,11 @@ local notation "U" => RelativeCenter.forget (ObjectProperty.ι (γ.component k C
 def relativeProjector (g : G) (Y : R) : Y ⟶ Y where
   f := (γ.degreeProjector g).app Y.1
   comm X := by
-    have l (i : SimpleClass C) : γ.component k C (γ.degree i) (X.obj ⊗ i.rep) := by
-      simpa using γ.tensor_support X.property ((γ.component_simple_rep _ i).mpr rfl)
-    have r (i : SimpleClass C) : γ.component k C (γ.degree i) (i.rep ⊗ X.obj) := by
-      simpa using γ.tensor_support ((γ.component_simple_rep _ i).mpr rfl) X.property
     have e := (γ.degreeProjector g).naturality (Y.2.β X).hom
-    change (Y.2.β X).hom ≫ (γ.degreeProjector g).app ((tensorLeft X.obj).obj Y.1) =
-      (γ.degreeProjector g).app ((tensorRight X.obj).obj Y.1) ≫ _ at e
-    rw [γ.degreeProjector_map (tensorLeft X.obj) l, γ.degreeProjector_map (tensorRight X.obj) r] at e
+    change (Y.2.β X).hom ≫ (γ.degreeProjector g).app (X.obj ⊗ Y.1) =
+      (γ.degreeProjector g).app (Y.1 ⊗ X.obj) ≫ _ at e
+    rw [γ.degreeProjector_tensor_left X.property, γ.degreeProjector_tensor_right X.property,
+      inv_one, one_mul, mul_one] at e
     exact e.symm
 
 variable [CharZero k]

@@ -5,6 +5,7 @@ Created: 2026-12-30 09:24:23 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Monoidal.CommMonTransport
 public import CatLib.TensorCategory.Condensation.BraidedModules
 public import CatLib.TensorCategory.Module.AlgebraQuotient
 public import CatLib.TensorCategory.Module.AlgebraTensor
@@ -55,12 +56,9 @@ theorem etale_of_regular_retract (a : IsEtaleAlgebraObject A) (r : Retract M (re
   let : Epi q.hom := inferInstanceAs (Epi p)
   let : MonObj M.A := Bimodule.AlgebraQuotient.monObj q
   let hp : IsMonHom p := Bimodule.AlgebraQuotient.isMonHom q
-  refine ⟨_, ⟨⟨?_⟩, a.2.of_split_epi p⟩, hp⟩
   have : IsSplitEpi (p ⊗ₘ p) :=
     IsSplitEpi.mk' ⟨r.i.f ⊗ₘ r.i.f,
       by rw [tensorHom_comp_tensorHom, ip, tensorHom_id, id_whiskerRight]⟩
-  apply (cancel_epi (p ⊗ₘ p)).mp
-  rw [braiding_naturality_assoc, ← IsMonHom.mul_hom p, ← Category.assoc,
-    IsCommMonObj.mul_comm]
+  exact ⟨_, ⟨IsCommMonObj.of_epi_tensor p, a.2.of_split_epi p⟩, hp⟩
 
 end CatLib.RightModules

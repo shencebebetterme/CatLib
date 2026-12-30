@@ -141,10 +141,10 @@ theorem finrank_map_hom_le (F : P ⥤ M) [F.Monoidal]
     Module.finrank k (F.obj V ⟶ F.obj W) ≤ Module.finrank k (V ⟶ W ⊗ A) := by
   let _ : RigidCategory P := AdmitsMultitensor.rigidCategory k P
   let _ := CatLib.mapExactPairing F W (Wᘁ : P)
-  rw [← (Semisimple.tensorLeftHomLinearEquiv (k := k) V W (Wᘁ : P) A).finrank_eq]
+  rw [← (CatLib.tensorLeftHomLinearEquiv k V W (Wᘁ : P) A).finrank_eq]
   refine (Eq.trans ?_ (Linear.homCongr k (Functor.Monoidal.μIso F (Wᘁ : P) V)
     (Iso.refl (𝟙_ M))).finrank_eq).trans_le (h _)
-  rw [(Semisimple.tensorLeftHomLinearEquiv (k := k) (F.obj V) (F.obj W) (F.obj (Wᘁ : P))
+  rw [(CatLib.tensorLeftHomLinearEquiv k (F.obj V) (F.obj W) (F.obj (Wᘁ : P))
     (𝟙_ M)).finrank_eq]
   exact (Linear.homCongr k (Iso.refl _) (ρ_ (F.obj W)).symm).finrank_eq
 

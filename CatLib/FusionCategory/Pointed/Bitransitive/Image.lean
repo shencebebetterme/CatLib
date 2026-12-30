@@ -23,7 +23,6 @@ set_option maxHeartbeats 1700000
 set_option maxRecDepth 5200
 set_option synthInstance.maxSize 4096
 variable {k G : Type} [Field k] [Group G] [Fintype G] [IsAlgClosed k] [CharZero k]
-local instance : Finite Gᵐᵒᵖ := Finite.of_injective MulOpposite.unop MulOpposite.unop_injective
 variable (P : SubgroupDatum (trivialTwist k (G × Gᵐᵒᵖ)))
   (h : Bitransitive.Admissible P.H P.ψ (left G).range (right G).range)
 local notation "V" => Untwisted k G
@@ -37,7 +36,7 @@ local notation "Triples" => DoubleTriple (fun _ _ _ : G => (1 : kˣ))
 
 open scoped MonoidalRightAction
 local notation "L" => homogeneousLine _ (trivialTwist k G)
-local instance : Simple (RightModules.regular P.alg.X) := P.regular_simple
+attribute [local instance] SubgroupDatum.regular_simple
 
 theorem image_flux (Z : Center (V)) (hz : (S₀).property Z) {a : G}
     (ha : HasFlux ((model P h).transport.equiv.functor.obj Z) a) :

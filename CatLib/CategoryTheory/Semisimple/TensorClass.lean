@@ -24,14 +24,7 @@ variable {ι : Type w} [Fintype ι] (S : ι → C) [HasBiproduct S]
 dimensions of the spaces of morphisms into the summands. -/
 theorem finrank_hom_biproduct_eq_sum (W : C) [∀ i, Module.Finite k (W ⟶ S i)] :
     finrank k (W ⟶ ⨁ S) = ∑ i, finrank k (W ⟶ S i) := by
-  let e : (W ⟶ ⨁ S) ≃ₗ[k] (∀ i, W ⟶ S i) :=
-    { toFun := fun f i => f ≫ biproduct.π S i
-      invFun := fun g => biproduct.lift g
-      map_add' := fun f g => by ext i; simp
-      map_smul' := fun r f => by ext i; simp
-      left_inv := fun f => by ext; simp
-      right_inv := fun g => by ext i; simp }
-  rw [e.finrank_eq, finrank_pi_fintype]
+  rw [(CatLib.homBiproductLinearEquiv k W S).finrank_eq, finrank_pi_fintype]
 
 end Biproduct
 
@@ -51,10 +44,10 @@ theorem finrank_hom_tensor_eq_sum
     finrank k (V j ⟶ X ⊗ Y)
       = ∑ a, ∑ b, finrank k (V a ⟶ X) * finrank k (V b ⟶ Y) * finrank k (V j ⟶ V a ⊗ V b) := by
   have h1 : ∀ Z : C, finrank k (Xᘁ ⊗ V j ⟶ Z) = finrank k (V j ⟶ X ⊗ Z) := fun Z =>
-    (tensorLeftHomLinearEquiv (k := k) (V j) X Xᘁ Z).finrank_eq
+    (CatLib.tensorLeftHomLinearEquiv k (V j) X Xᘁ Z).finrank_eq
   have h2 : ∀ (b : I) (Z : C),
       finrank k (V j ⊗ (ᘁ(V b) : C) ⟶ Z) = finrank k (V j ⟶ Z ⊗ V b) := fun b Z =>
-    (tensorRightHomLinearEquiv (k := k) (V j) (ᘁ(V b)) (V b) Z).finrank_eq
+    (CatLib.tensorRightHomLinearEquiv k (V j) (ᘁ(V b)) (V b) Z).finrank_eq
   rw [← h1 Y, hH (Xᘁ ⊗ V j) Y, Finset.sum_comm]
   refine Finset.sum_congr rfl fun b _ => ?_
   rw [h1 (V b), ← h2 b X, hH (V j ⊗ (ᘁ(V b) : C)) X, Finset.sum_mul]

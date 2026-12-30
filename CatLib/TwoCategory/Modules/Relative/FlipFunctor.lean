@@ -30,43 +30,6 @@ variable {C D M N : Type*} [Category* C] [Category* D] [Category* M] [Category* 
   [MonoidalCategory C] [MonoidalCategory D] [MonoidalLeftAction C M]
   [MonoidalLeftAction C N]
 
-namespace ModuleFunctor
-/-- Change the acting tensor category by reversing its tensor twice. -/
-def mopMop (F : ModuleFunctor C M N) : ModuleFunctor Cᴹᵒᵖᴹᵒᵖ M N where
-  toFunctor := F.toFunctor
-  linear := {
-    μₗ X m := μₗ F.toFunctor X.unmop.unmop m
-    δₗ X m := δₗ F.toFunctor X.unmop.unmop m
-    μₗ_naturality_left f m := μₗ_naturality_left F.toFunctor f.unmop.unmop m
-    μₗ_naturality_right X {_ _} f := μₗ_naturality_right F.toFunctor X.unmop.unmop f
-    μₗ_associativity X Y m := μₗ_associativity F.toFunctor X.unmop.unmop Y.unmop.unmop m
-    μₗ_unitality m := μₗ_unitality (C := C) F.toFunctor m
-    δₗ_naturality_left f m := δₗ_naturality_left F.toFunctor f.unmop.unmop m
-    δₗ_naturality_right X {_ _} f := δₗ_naturality_right F.toFunctor X.unmop.unmop f
-    δₗ_associativity X Y m := δₗ_associativity F.toFunctor X.unmop.unmop Y.unmop.unmop m
-    δₗ_unitality_inv m := δₗ_unitality_inv (C := C) F.toFunctor m
-    μₗ_comp_δₗ X m := μₗ_comp_δₗ F.toFunctor X.unmop.unmop m
-    δₗ_comp_μₗ X m := δₗ_comp_μₗ F.toFunctor X.unmop.unmop m }
-
-/-- Change the action back from the twice reversed tensor category. -/
-def unmopMop (F : ModuleFunctor Cᴹᵒᵖᴹᵒᵖ M N) : ModuleFunctor C M N where
-  toFunctor := F.toFunctor
-  linear := {
-    μₗ X m := μₗ F.toFunctor (mop (mop X)) m
-    δₗ X m := δₗ F.toFunctor (mop (mop X)) m
-    μₗ_naturality_left f m := μₗ_naturality_left F.toFunctor f.mop.mop m
-    μₗ_naturality_right X {_ _} f := μₗ_naturality_right F.toFunctor (mop (mop X)) f
-    μₗ_associativity X Y m := μₗ_associativity F.toFunctor (mop (mop X)) (mop (mop Y)) m
-    μₗ_unitality m := μₗ_unitality (C := Cᴹᵒᵖᴹᵒᵖ) F.toFunctor m
-    δₗ_naturality_left f m := δₗ_naturality_left F.toFunctor f.mop.mop m
-    δₗ_naturality_right X {_ _} f := δₗ_naturality_right F.toFunctor (mop (mop X)) f
-    δₗ_associativity X Y m := δₗ_associativity F.toFunctor (mop (mop X)) (mop (mop Y)) m
-    δₗ_unitality_inv m := δₗ_unitality_inv (C := Cᴹᵒᵖᴹᵒᵖ) F.toFunctor m
-    μₗ_comp_δₗ X m := μₗ_comp_δₗ F.toFunctor (mop (mop X)) m
-    δₗ_comp_μₗ X m := δₗ_comp_μₗ F.toFunctor (mop (mop X)) m }
-
-end ModuleFunctor
-
 variable [MonoidalRightAction D M] [MonoidalRightAction D N]
   [BimoduleCategory C D M] [BimoduleCategory C D N]
 

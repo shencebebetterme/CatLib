@@ -44,11 +44,7 @@ local instance additive_action {P : Type*} [Category* P] [Abelian P] [Linear ℂ
 
 def equiv (m : M) (n : N) :
     (n ⟶ obj C F m) ≃ (actionRight C n ⟶ actionRight C m ⋙ F) := by
-  let e : (n ⟶ obj C F m) ≃ (∀ i, n ⟶ term C F m i) := {
-    toFun := fun f i => f ≫ biproduct.π (term C F m) i
-    invFun := fun f => biproduct.lift f
-    left_inv := fun _ => by ext; simp
-    right_inv := fun _ => by funext; simp }
+  let e := (homBiproductLinearEquiv ℂ n (term C F m)).toEquiv
   exact e.trans ((Equiv.piCongrRight (fun i : SimpleClass C =>
     ((actionDualAdjunction N (ᘁi.rep) i.rep).homEquiv n (F.obj (i.rep ⊙ₗ m))).symm)).trans
       (FusionCenter.natTransSimpleEquiv ℂ (actionRight C n) (actionRight C m ⋙ F)).symm)

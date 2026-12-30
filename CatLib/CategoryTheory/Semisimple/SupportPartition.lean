@@ -64,35 +64,27 @@ theorem Semisimple.supportProjector_partition (X : C) :
 namespace SupportedPart
 attribute [local instance] Abelian.hasFiniteBiproducts
 
+/-- A finite orthogonal family of split projections adding up to the
+support projector realizes the supported part as a biproduct. No
+disjointness of the simple supports of the summands is required. -/
+def ofOrthogonal {X : C} (V : I → C) (a : ∀ i, V i ⟶ X) (b : ∀ i, X ⟶ V i)
+    (split : ∀ i, a i ≫ b i = 𝟙 _)
+    (off : ∀ i j, i ≠ j → (b i ≫ a i) ≫ b j ≫ a j = 0)
+    (total : ∑ i, b i ≫ a i = (supportProjector T ss).app X) :
+    SupportedPart (simpleSupport T) X :=
+  ofSplitting ss T (biproduct.desc a) (biproduct.lift b)
+    (biproduct_desc_lift_of_orthogonal a b split off)
+    (by rw [biproduct.lift_desc,total])
+
 /-- Take the actual biproduct of the parts belonging to the blocks.
 The universal inclusion is the cotuple of their inclusions. -/
 def partition {X : C} (p : ∀ i, SupportedPart (simpleSupport (U i)) X) :
-    SupportedPart (simpleSupport T) X where
-  obj := ⨁ fun i => (p i).obj
-  supported := by
-    apply (supportProjector_eq_id_iff ss T _).mp
-    apply biproduct.hom_ext'
-    intro i
-    refine ((supportProjector T ss).naturality (biproduct.ι _ i)).trans ?_
-    have s : simpleSupport T (p i).obj :=
-      fun j hj => (cover j).mpr ⟨i,(p i).supported j hj⟩
-    rw [(supportProjector_eq_id_iff ss T _).mpr s]
-    simp
-  ι := biproduct.desc fun i => (p i).ι
-  mono := by
-    apply mono_of_mono_fac (biproduct_desc_lift_of_orthogonal _ (fun i => (p i).retraction ss)
-      (fun _ => ι_retraction ..) ?_)
-    intro i j ne
-    rw [retraction_ι, retraction_ι]
-    exact supportProjector_disjoint ss (disj ne) X
-  factors {Y} hY f := by
-    refine ⟨f ≫ biproduct.lift fun i => (p i).retraction ss, ?_⟩
-    rw [Category.assoc, biproduct.lift_desc]
-    simp only [retraction_ι]
-    rw [← supportProjector_partition ss U disj cover]
-    refine ((supportProjector T ss).naturality f).trans ?_
-    rw [(supportProjector_eq_id_iff ss T _).mpr hY]
-    exact Category.id_comp _
+    SupportedPart (simpleSupport T) X :=
+  ofOrthogonal ss (fun i => (p i).obj) (fun i => (p i).ι) (fun i => (p i).retraction ss)
+    (fun _ => ι_retraction ..) (fun i j ne => by
+      rw [retraction_ι, retraction_ι]
+      exact supportProjector_disjoint ss (disj ne) X)
+    (by simp only [retraction_ι]; exact (supportProjector_partition ss U disj cover X).symm)
 
 /-- Under a partition the projection functor acts blockwise on maps. -/
 theorem partition_map (p : ∀ i X, SupportedPart (simpleSupport (U i)) X)

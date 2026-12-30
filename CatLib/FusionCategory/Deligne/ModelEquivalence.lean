@@ -5,16 +5,13 @@ Created: 2026-12-30 01:05:35 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Abelian.DeligneTransport
-public import CatLib.FusionCategory.Deligne.BraidedLift
-public import CatLib.FusionCategory.Deligne.TensorExtension
-public import CatLib.TensorCategory.Functor.Equivalence.Laws
+public import CatLib.FusionCategory.Deligne.Factors
+public import CatLib.TensorCategory.Deligne.Map
 
 /-! # Equivalences of Deligne products
 
-Transport the target exterior functor along the two linear equivalences.
-The comparison of the abelian universal properties is then a tensor
-equivalence, braided whenever the two input equivalences are braided.
+The explicit componentwise map of matrices preserves the universal
+exterior bifunctors by monoidal natural isomorphisms.
 -/
 
 @[expose] public section
@@ -27,35 +24,25 @@ set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1300000
 universe u
 
-/-- Braiding preservation for a componentwise functor. -/
-@[instance_reducible] def prodBraided {A B C D : Type*} [Category* A] [Category* B]
-    [Category* C] [Category* D] [MonoidalCategory A] [MonoidalCategory B]
-    [MonoidalCategory C] [MonoidalCategory D] [BraidedCategory A] [BraidedCategory B]
-    [BraidedCategory C] [BraidedCategory D] (F : A ⥤ C) (G : B ⥤ D)
-    [F.Braided] [G.Braided] : (F.prod G).Braided where
-  braided X Y := by
-    apply Prod.ext
-    · exact Functor.LaxBraided.braided (F := F) X.1 Y.1
-    · exact Functor.LaxBraided.braided (F := G) X.2 Y.2
-
 variable {k : Type u} [Field k] [IsAlgClosed k] {A B C D : Type (u+1)}
   [Category.{u} A] [Category.{u} B] [Category.{u} C] [Category.{u} D]
   [FusionCategory k A] [FusionCategory k B] [FusionCategory k C] [FusionCategory k D]
 
-/-- Replacing both factors by tensor-equivalent models preserves the product. -/
-theorem tensorCongr (h : TensorCategory.IsTensorEquivalent k A C)
-    (g : TensorCategory.IsTensorEquivalent k B D) :
-    TensorCategory.IsTensorEquivalent k (FusionProduct k A B) (FusionProduct k C D) := by
-  obtain ⟨e,m,a,l⟩ := (TensorCategory.isTensorEquivalent_iff k A C).mp h
-  obtain ⟨f,n,b,r⟩ := (TensorCategory.isTensorEquivalent_iff k B D).mp g
-  let P := ofFusion k A B
-  let Q := (ofFusion k C D).ofEquivalences e f
-  let : ((ofFusion k C D).ofEquivalences e f).tensor.obj.Monoidal :=
-    inferInstanceAs (e.functor.prod f.functor ⋙ (ofFusion k C D).tensor.obj).Monoidal
-  exact (TensorCategory.isTensorEquivalent_iff k _ _).mpr
-    ⟨P.comparison Q, monoidalLift Q.tensor,
-      rightExactFunctor_le_additiveFunctor _ _ _ (P.lift Q.tensor).property.1,
-      (P.lift Q.tensor).property.2⟩
+/-- The matrix functor intertwines the universal exterior products. -/
+def ofFusionMapIso (F : A ⥤ C) (G : B ⥤ D) [F.Additive] [G.Additive]
+    [F.Linear k] [G.Linear k] [F.Monoidal] [G.Monoidal] :
+    (ofFusion k A B).tensor.obj ⋙ matrixMap k F G ≅
+      F.prod G ⋙ (ofFusion k C D).tensor.obj :=
+  Functor.isoWhiskerRight (ofFusionExteriorIso k A B) (matrixMap k F G) ≪≫
+    matrixMapIso k F G ≪≫
+    Functor.isoWhiskerLeft (F.prod G) (ofFusionExteriorIso k C D).symm
+
+instance (F : A ⥤ C) (G : B ⥤ D) [F.Additive] [G.Additive]
+    [F.Linear k] [G.Linear k] [F.Monoidal] [G.Monoidal] :
+    (ofFusionMapIso (k := k) F G).hom.IsMonoidal := by
+  simp only [ofFusionMapIso,Iso.trans_hom,Functor.isoWhiskerRight_hom,Functor.isoWhiskerLeft_hom,
+    Iso.symm_hom]
+  infer_instance
 
 variable [BraidedCategory A] [BraidedCategory B] [BraidedCategory C] [BraidedCategory D]
 
@@ -66,23 +53,8 @@ theorem braidedCongr_exterior (e : A ≌ C) (f : B ≌ D)
     ∃ E : LinearBraidedEquivalence k (FusionProduct k A B) (FusionProduct k C D),
       Nonempty ((ofFusion k A B).tensor.obj ⋙ E.equiv.functor ≅
         e.functor.prod f.functor ⋙ (ofFusion k C D).tensor.obj) := by
-  let P := ofFusion k A B
-  let Q := (ofFusion k C D).ofEquivalences e f
-  let := prodBraided e.functor f.functor
-  let : ((ofFusion k C D).ofEquivalences e f).tensor.obj.Braided :=
-    inferInstanceAs (e.functor.prod f.functor ⋙ (ofFusion k C D).tensor.obj).Braided
-  exact ⟨{ equiv := P.comparison Q
-           braided := braidedLift Q.tensor
-           additive := rightExactFunctor_le_additiveFunctor _ _ _ (P.lift Q.tensor).property.1
-           linear := (P.lift Q.tensor).property.2 }, ⟨P.comparisonTensorIso Q⟩⟩
-
-/-- Replacing both factors by braided-equivalent models preserves the braided product. -/
-theorem braidedCongr (h : TensorCategory.IsBraidedEquivalent k A C)
-    (g : TensorCategory.IsBraidedEquivalent k B D) :
-    TensorCategory.IsBraidedEquivalent k (FusionProduct k A B) (FusionProduct k C D) := by
-  obtain ⟨e,m,a,l⟩ := (TensorCategory.isBraidedEquivalent_iff k A C).mp h
-  obtain ⟨f,n,b,r⟩ := (TensorCategory.isBraidedEquivalent_iff k B D).mp g
-  obtain ⟨E,_⟩ := braidedCongr_exterior (k := k) e f
-  exact (TensorCategory.isBraidedEquivalent_iff_nonempty k _ _).mpr ⟨E⟩
+  let p : LinearBraidedEquivalence k A C := { equiv := e }
+  let q : LinearBraidedEquivalence k B D := { equiv := f }
+  exact ⟨braidedProduct p q, ⟨ofFusionMapIso (k := k) e.functor f.functor⟩⟩
 
 end CatLib.DeligneTensorProduct

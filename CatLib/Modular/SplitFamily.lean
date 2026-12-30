@@ -47,6 +47,26 @@ theorem isSplittingFamily_simpleRep :
     obtain ⟨e⟩ := SimpleClass.rep_iso (f i)
     exact ⟨SimpleClass.of (f i), p i ≫ e.inv, e.hom ≫ q i, by simp⟩
 
+/-- A chosen simple object occurs among a finite splitting family. -/
+theorem exists_fin_splittingFamily_of_simple [Finite (SimpleClass C)] (X : C) [Simple X] :
+    ∃ (n : ℕ) (s : Fin n → C) (i : Fin n), IsSplittingFamily k s ∧ Nonempty (s i ≅ X) := by
+  obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin (SimpleClass C)
+  obtain ⟨i⟩ := SimpleClass.rep_iso X
+  exact ⟨n, _, e (SimpleClass.of X),
+    (isSplittingFamily_simpleRep k (C := C)).reindex e.symm,
+    ⟨eqToIso (congrArg SimpleClass.rep (e.symm_apply_apply _)) ≪≫ i⟩⟩
+
+/-- A fusion category over an algebraically closed field has a finite splitting family
+containing a representative of the tensor unit. -/
+theorem IsFusionCategory.exists_fin_splittingFamily (k : Type*) [Field k] [IsAlgClosed k]
+    (C : Type*) [Category* C] [Abelian C] [Linear k C] [MonoidalCategory C]
+    [MonoidalPreadditive C] [RigidCategory C] [IsFusionCategory k C] :
+    ∃ (n : ℕ) (s : Fin n → C) (i : Fin n), IsSplittingFamily k s ∧ Nonempty (s i ≅ 𝟙_ C) := by
+  have : Finite (SimpleClass C) := FiniteAbelianCategory.finite_simples (k := k)
+  have := RingCategory.simpleUnit k (C := C)
+  have := IsMultifusionCategory.schur k (C := C)
+  exact exists_fin_splittingFamily_of_simple k (𝟙_ C)
+
 omit [∀ s : SimpleClass C, HasScalarEnd k s.rep] in
 /-- In a semisimple category an object with scalar endomorphisms is simple. -/
 theorem simple_of_hasScalarEnd (X : C) [HasScalarEnd k X] : Simple X := by

@@ -4,6 +4,7 @@ Adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
+public import CatLib.CategoryTheory.FullImageLift
 public import CatLib.TensorCategory.Equivalence.Tensor
 public import CatLib.CategoryTheory.Semisimple.Dominance
 public import CatLib.TwoCategory.Classification.Centre.Dominant
@@ -175,26 +176,19 @@ variable {S : Type*} [Category* S] [MonoidalCategory S] {T : Type*} [Category* T
 /-- The lift of a monoidal functor to a full subcategory is monoidal. -/
 @[instance_reducible]
 def liftMonoidal [F.Monoidal] : (P.lift F h).Monoidal :=
-  Functor.CoreMonoidal.toMonoidal
-    { εIso := P.isoMk (Functor.Monoidal.εIso F)
-      μIso := fun X Y => P.isoMk (Functor.Monoidal.μIso F X Y)
-      μIso_hom_natural_left := fun f Z => P.hom_ext (by simp)
-      μIso_hom_natural_right := fun Z f => P.hom_ext (by simp)
-      associativity := fun X Y Z => P.hom_ext (by simp)
-      left_unitality := fun X => P.hom_ext (by simp)
-      right_unitality := fun X => P.hom_ext (by simp) }
+  CatLib.monoidalLift P F h
 
 attribute [local instance] liftMonoidal
 
 /-- The lift of a braided functor to a full subcategory is braided. -/
 @[instance_reducible]
-def liftBraided [BraidedCategory S] [BraidedCategory T] [F.Braided] : (P.lift F h).Braided where
-  braided X Y := P.hom_ext (Functor.LaxBraided.braided X Y)
+def liftBraided [BraidedCategory S] [BraidedCategory T] [F.Braided] : (P.lift F h).Braided :=
+  P.braidedLift F h
 
 /-- The lift of a linear functor to a full subcategory is linear. -/
 instance {R : Type*} [Semiring R] [Preadditive S] [Preadditive T] [Linear R S] [Linear R T]
-    [F.Linear R] : (P.lift F h).Linear R where
-  map_smul f r := P.hom_ext (F.map_smul r f)
+    [F.Linear R] : (P.lift F h).Linear R :=
+  P.lift_linear F h R
 
 end Lift
 

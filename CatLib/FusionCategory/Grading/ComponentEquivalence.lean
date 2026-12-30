@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Grading.TaggedModels
 public import CatLib.CategoryTheory.Semisimple.EssentialImage
+public import CatLib.CategoryTheory.FullImageLift
 
 /-! # Recognizing homogeneous components on simple objects
 
@@ -56,10 +57,10 @@ def componentFunctor (g : G) :
     (f : X ⟶ Y) : ((γ.componentFunctor d J h g).map f).hom = J.map f.hom := rfl
 
 /-- Full faithfulness of `J` restricts to every component. -/
-def componentFunctorFullyFaithful (g : G) : (γ.componentFunctor d J h g).FullyFaithful where
-  preimage f := ObjectProperty.homMk (ff.preimage f.hom)
-  map_preimage f := ObjectProperty.hom_ext _ (ff.map_preimage f.hom)
-  preimage_map f := ObjectProperty.hom_ext _ (ff.preimage_map f.hom)
+def componentFunctorFullyFaithful (g : G) : (γ.componentFunctor d J h g).FullyFaithful := by
+  unfold componentFunctor
+  exact (γ.component k C g).fullyFaithfulLift _ _
+    ((GradedAdjoints.fiber d g).fullyFaithfulι.comp ff)
 
 include h in
 /-- The degree of a lift of a simple object is forced by its image. -/
@@ -69,11 +70,13 @@ theorem degree_of_simple_lift {X : H} {i : SimpleClass C} (e : i.rep ≅ J.obj X
 
 variable [Preadditive H] [J.Additive]
 
-instance (g : G) : (γ.componentFunctor d J h g).Additive :=
-  ⟨fun {_ _ _ _} => ObjectProperty.hom_ext _ J.map_add⟩
+instance (g : G) : (γ.componentFunctor d J h g).Additive := by
+  unfold componentFunctor
+  infer_instance
 
-instance [Linear k H] [J.Linear k] (g : G) : (γ.componentFunctor d J h g).Linear k :=
-  ⟨fun f c => ObjectProperty.hom_ext _ (J.map_smul c f.hom)⟩
+instance [Linear k H] [J.Linear k] (g : G) : (γ.componentFunctor d J h g).Linear k := by
+  unfold componentFunctor
+  apply ObjectProperty.lift_linear
 
 variable [Linear k H]
   (models : ∀ g, GradedAdjoints.FiniteModel k (GradedAdjoints.fiber d g).FullSubcategory)

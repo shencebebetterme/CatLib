@@ -76,17 +76,8 @@ theorem total : ∑ i, π k T i ≫ ι k T i = 𝟙 (obj k T) :=
   biproduct.total
 
 def project (W : E) :
-    (W ⟶ obj k T) ≃ₗ[k] (∀ i : SimpleClass C, W ⟶ pair k T i.rep) where
-  toFun f i := f ≫ π k T i
-  invFun f := biproduct.lift (f := summand k T) f
-  left_inv f := by
-    apply biproduct.hom_ext
-    intro i
-    rw [biproduct.lift_π]
-    rfl
-  right_inv f := by funext i; exact biproduct.lift_π _ _
-  map_add' f g := by funext i; simp
-  map_smul' r f := by funext i; simp
+    (W ⟶ obj k T) ≃ₗ[k] (∀ i : SimpleClass C, W ⟶ pair k T i.rep) :=
+  homBiproductLinearEquiv k W (summand k T)
 
 def channel (X Y : C) (i : SimpleClass C) :
     ((J).obj (X, mop Y) ⟶ pair k T i.rep) ≃ₗ[k]

@@ -6,6 +6,7 @@ Created: 2026-12-11 13:31:20 +08:00
 module
 
 public import CatLib.CategoryTheory.Linear.SymmetrizerTrace
+public import CatLib.TensorCategory.QuantumTrace.Drinfeld
 public import CatLib.CategoryTheory.Monoidal.TensorSymmetrizer
 public import CatLib.FusionCategory.Center.TransferMonodromy
 public import CatLib.FusionCategory.Center.Trace
@@ -42,11 +43,7 @@ theorem pivotalPartialRight_symmetry (X : C) :
       (β_ X Y).hom ≫ ε_ X Y := by
     change (𝟙 X ≫ (drinfeldIso X).hom) ▷ Y ≫ ε_ Y _ = _
     rw [Category.id_comp, drinfeldIso_evaluation]
-  have hex := braiding_tensor_right_hom_assoc X X Y ((α_ X Y X).hom ≫ X ◁ ε_ X Y ≫ (ρ_ X).hom)
-  simp only [Iso.inv_hom_id_assoc] at hex
-  rw [pivotalPartialRight, e, whiskerLeft_comp, Category.assoc (X ◁ (β_ X Y).hom), ← hex,
-    braiding_naturality_right_assoc, braiding_tensorUnit_right, ExactPairing.evaluation_coevaluation_assoc]
-  simp
+  rw [pivotalPartialRight, e, drinfeld_trace_crossing, Iso.inv_hom_id]
 
 variable (k : Type*) [Field k] [Abelian C] [Linear k C] [MonoidalPreadditive C] [IsFusionCategory k C]
 

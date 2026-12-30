@@ -83,7 +83,7 @@ theorem multiplicity_rotate (Y Z W : SimpleClass C) :
   rw [HomFinrank.finrank_hom_congr b.symm (Iso.refl _),
     ← HomFinrank.finrank_hom_unit_tensor Y.rep (Y.repᘁ),
     HomFinrank.finrank_hom_congr (λ_ W.rep).symm (Iso.refl _),
-    (HomFinrank.tensorRightLinearEquiv k (𝟙_ C) W.rep (W.repᘁ) _).finrank_eq]
+    (tensorRightHomLinearEquiv k (𝟙_ C) W.rep (W.repᘁ) _).finrank_eq]
   exact HomFinrank.finrank_hom_congr (Iso.refl _)
     ((Iso.refl _ ⊗ᵢ a) ≪≫ (β_ Z.rep Y.rep ⊗ᵢ Iso.refl _) ≪≫ α_ _ _ _)
 

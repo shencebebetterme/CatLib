@@ -29,8 +29,6 @@ set_option maxHeartbeats 900000
 universe u
 variable {k G H : Type u} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Finite G]
   [Group H] [Finite H]
-local instance {A : Type u} [Group A] [Finite A] : NeZero (Nat.card A : k) :=
-  ⟨Nat.cast_ne_zero.mpr Nat.card_pos.ne'⟩
 variable (e : FusionRulesEquiv k (FDRep k G) (FDRep k H))
 include e
 

@@ -71,7 +71,7 @@ theorem multiplicity_dualClass_tensor (Y Z W : SimpleClass C) :
   rw [IsMultifusionCategory.multiplicity_eq_finrank_hom, IsMultifusionCategory.multiplicity_eq_finrank_hom,
       GrothendieckRing.finrank_hom_comm k W.rep,
     HomFinrank.finrank_hom_congr (a.symm ⊗ᵢ Iso.refl Z.rep) (Iso.refl W.rep),
-    (HomFinrank.tensorLeftLinearEquiv k Z.rep Y.rep (Y.repᘁ) W.rep).finrank_eq]
+    (tensorLeftHomLinearEquiv k Z.rep Y.rep (Y.repᘁ) W.rep).finrank_eq]
 
 variable [Finite (SimpleClass C)]
 

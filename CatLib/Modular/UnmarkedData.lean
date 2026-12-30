@@ -9,7 +9,7 @@ public import CatLib.Modular.VacuumSquare
 public import CatLib.Modular.RibbonTranslation
 public import CatLib.Modular.MugerCriterion
 public import CatLib.Modular.RibbonEquiv
-public import CatLib.FusionCategory.Finiteness.BraidedClasses
+public import CatLib.TensorCategory.Ribbon.LinearEquivalence
 
 /-! # Unmarked data and translation of the vacuum
 

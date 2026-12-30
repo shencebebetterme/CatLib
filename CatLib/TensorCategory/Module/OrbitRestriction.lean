@@ -5,6 +5,7 @@ Created: 2026-12-30 13:09:58 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.ChosenPreimages
 public import CatLib.TensorCategory.Module.OrbitProduct
 public import CatLib.TensorCategory.Module.RestrictTransformations
 public import Mathlib.CategoryTheory.InducedCategory
@@ -99,20 +100,42 @@ def restrictionFullyFaithful :
     map_preimage := fun {E F} f => (a E F).apply_symm_apply f
     preimage_map := fun {E F} f => (a E F).symm_apply_apply f }
 
-/-- The product of the categories of equivalences on matched components recovers
-the category of equivalences with this orbit map. The empty product is allowed. -/
+/-- The product of the categories of equivalences on matched components
+recovers the category of equivalences with this orbit map. The inverse
+is the explicit gluing construction, including for the empty product. -/
+def restrictionEquivalence [Finite (ActionOrbit k hM)] :
+    letI := fun i => fullSubcategoryAction _ (p i)
+    letI := fun i => fullSubcategoryAction _ (q i)
+    OverOrbit k hM hN e ≌
+      (∀ i, AsCategory C (P i).FullSubcategory (Q i).FullSubcategory) := by
+  letI := fun i => fullSubcategoryAction _ (p i)
+  letI := fun i => fullSubcategoryAction _ (q i)
+  exact equivalenceOfLifts (restrictionFunctor k hM hN e) (restrictionFullyFaithful k hM hN e)
+    (fun A => ⟨glueComponents k hM hN e A, orbitEquiv_glueComponents k hM hN e A⟩)
+    (fun A => Pi.isoMk fun i => InducedCategory.isoMk (restrict_glueIso k hM hN e A i))
+
+@[simp] theorem restrictionEquivalence_inverse_obj [Finite (ActionOrbit k hM)]
+    (A : ComponentFamily k hM hN e) :
+    letI := fun i => fullSubcategoryAction _ (p i)
+    letI := fun i => fullSubcategoryAction _ (q i)
+    ((restrictionEquivalence k hM hN e).inverse.obj A).val = glueComponents k hM hN e A := rfl
+
+/-- The counit restricts on each orbit to the chosen comparison of the glued
+functor with that component. -/
+theorem restrictionEquivalence_counit [Finite (ActionOrbit k hM)]
+    (A : ComponentFamily k hM hN e) (i : ActionOrbit k hM) :
+    letI := fun j => fullSubcategoryAction _ (p j)
+    letI := fun j => fullSubcategoryAction _ (q j)
+    ((restrictionEquivalence k hM hN e).counitIso.hom.app A i).hom =
+      (restrict_glueIso k hM hN e A i).hom := rfl
+
 instance restriction_isEquivalence [Finite (ActionOrbit k hM)] :
     letI := fun i => fullSubcategoryAction _ (p i)
     letI := fun i => fullSubcategoryAction _ (q i)
     (restrictionFunctor k hM hN e).IsEquivalence := by
   let := fun i => fullSubcategoryAction _ (p i)
   let := fun i => fullSubcategoryAction _ (q i)
-  let ff := restrictionFullyFaithful k hM hN e
-  refine { full := ff.full, faithful := ff.faithful, essSurj := ⟨?_⟩ }
-  intro A
-  let E := glueComponents k hM hN e A
-  let X : OverOrbit k hM hN e := ⟨E, orbitEquiv_glueComponents k hM hN e A⟩
-  exact ⟨X, ⟨Pi.isoMk fun i => InducedCategory.isoMk (restrict_glueIso k hM hN e A i)⟩⟩
+  exact (restrictionEquivalence k hM hN e).isEquivalence_functor
 
 variable (E F : ModuleEquivalence C M N)
     (u : E.orbitEquiv k hM hN = e) (v : F.orbitEquiv k hM hN = e)

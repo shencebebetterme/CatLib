@@ -7,6 +7,7 @@ module
 Right module functors as left module functors over the monoidal opposite.
 -/
 public import CatLib.TensorCategory.ModuleEquivalenceInverse
+public import CatLib.TensorCategory.Module.RightLinearOpposite
 public import Mathlib.CategoryTheory.Monoidal.Action.Opposites
 
 @[expose] public section
@@ -39,36 +40,14 @@ attribute [local instance] monoidalOppositeLeftAction
 /-- A functor commuting with the left actions of `Aᴹᵒᵖ` commutes with the right actions of
 `A`. -/
 @[instance_reducible]
-def rightLinearOfMop (F : M ⥤ N) [F.LeftLinear Aᴹᵒᵖ] : F.RightLinear A where
-  μᵣ m c := μₗ F (mop c) m
-  δᵣ m c := δₗ F (mop c) m
-  μᵣ_naturality_right m _ _ f := μₗ_naturality_left F f.mop m
-  μᵣ_naturality_left f c := μₗ_naturality_right F (mop c) f
-  μᵣ_associativity m c c' := μₗ_associativity F (mop c') (mop c) m
-  μᵣ_unitality m := μₗ_unitality (C := Aᴹᵒᵖ) F m
-  δᵣ_naturality_right m _ _ f := δₗ_naturality_left F f.mop m
-  δᵣ_naturality_left f c := δₗ_naturality_right F (mop c) f
-  δᵣ_associativity m c c' := δₗ_associativity F (mop c') (mop c) m
-  δᵣ_unitality_inv m := δₗ_unitality_inv (C := Aᴹᵒᵖ) F m
-  μᵣ_comp_δᵣ m c := Functor.LeftLinear.μₗ_comp_δₗ F (mop c) m
-  δᵣ_comp_μᵣ m c := Functor.LeftLinear.δₗ_comp_μₗ F (mop c) m
+def rightLinearOfMop (F : M ⥤ N) [F.LeftLinear Aᴹᵒᵖ] : F.RightLinear A :=
+  ModuleFunctor.toRightLinear { toFunctor := F }
 
 /-- A functor commuting with the right actions of `A` commutes with the left actions of
 `Aᴹᵒᵖ`. -/
 @[instance_reducible]
-def leftLinearMop (F : M ⥤ N) [F.RightLinear A] : F.LeftLinear Aᴹᵒᵖ where
-  μₗ c m := μᵣ F m (unmop c)
-  δₗ c m := δᵣ F m (unmop c)
-  μₗ_naturality_left f m := μᵣ_naturality_right F m f.unmop
-  μₗ_naturality_right c _ _ f := μᵣ_naturality_left F f (unmop c)
-  μₗ_associativity c c' m := μᵣ_associativity F m (unmop c') (unmop c)
-  μₗ_unitality m := μᵣ_unitality (C := A) F m
-  δₗ_naturality_left f m := δᵣ_naturality_right F m f.unmop
-  δₗ_naturality_right c _ _ f := δᵣ_naturality_left F f (unmop c)
-  δₗ_associativity c c' m := δᵣ_associativity F m (unmop c') (unmop c)
-  δₗ_unitality_inv m := δᵣ_unitality_inv (C := A) F m
-  μₗ_comp_δₗ c m := Functor.RightLinear.μᵣ_comp_δᵣ F m (unmop c)
-  δₗ_comp_μₗ c m := Functor.RightLinear.δᵣ_comp_μᵣ F m (unmop c)
+def leftLinearMop (F : M ⥤ N) [F.RightLinear A] : F.LeftLinear Aᴹᵒᵖ :=
+  (ModuleFunctor.ofRightLinear A F).linear
 
 variable (e : N ≌ M) [e.functor.RightLinear A]
 

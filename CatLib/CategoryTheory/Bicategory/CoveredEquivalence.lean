@@ -6,6 +6,7 @@ module
 /-
 Pseudofunctors that are equivalences on 1-morphisms between covering objects.
 -/
+public import CatLib.TwoCategory.CompositionComparison
 public import CatLib.TwoCategory.Linear
 public import CatLib.CategoryTheory.Idempotents.SummandEquivalence
 public import Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor
@@ -133,13 +134,9 @@ theorem isEquivalence_mapFunctor_left [∀ i, (F.mapFunctor (a i) y).IsEquivalen
     (G := fun i => precomp y (g i)) (K := fun i => precomp y (f i))
     (G' := fun i => precomp (F.obj y) (F.map (g i)))
     (K' := fun i => precomp (F.obj y) (F.map (f i)))
-    (fun i => NatIso.ofComponents (fun u => F.mapComp (g i) u) fun {u v} θ => ?_)
-    (fun i => NatIso.ofComponents (fun u => F.mapComp (f i) u) fun {u v} θ => ?_)
+    (fun i => CatLib.TwoCategory.mapPrecomp F (g i) _)
+    (fun i => CatLib.TwoCategory.mapPrecomp F (f i) _)
     (sum_precompUnit h y) (sum_precompUnit (F.sum_mapUnit h) _) (fun i u => ?_) (fun i u => ?_)
-  · change F.map₂ (g i ◁ θ) ≫ _ = _ ≫ F.map (g i) ◁ F.map₂ θ
-    simp [Pseudofunctor.map₂_whisker_left]
-  · change F.map₂ (f i ◁ θ) ≫ _ = _ ≫ F.map (f i) ◁ F.map₂ θ
-    simp [Pseudofunctor.map₂_whisker_left]
   · change F.map₂ ((λ_ u).inv ≫ s i ▷ u ≫ (α_ _ _ _).hom) ≫ (F.mapComp (f i) (g i ≫ u)).hom =
       ((λ_ (F.map u)).inv ≫ F.mapUnit (s i) ▷ F.map u ≫ (α_ _ _ _).hom) ≫
         F.map (f i) ◁ (F.mapComp (g i) u).inv
@@ -163,13 +160,9 @@ theorem isEquivalence_mapFunctor_right [∀ i, (F.mapFunctor y (a i)).IsEquivale
     (G := fun i => postcomp y (f i)) (K := fun i => postcomp y (g i))
     (G' := fun i => postcomp (F.obj y) (F.map (f i)))
     (K' := fun i => postcomp (F.obj y) (F.map (g i)))
-    (fun i => NatIso.ofComponents (fun u => F.mapComp u (f i)) fun {u v} θ => ?_)
-    (fun i => NatIso.ofComponents (fun u => F.mapComp u (g i)) fun {u v} θ => ?_)
+    (fun i => CatLib.TwoCategory.mapPostcomp F _ (f i))
+    (fun i => CatLib.TwoCategory.mapPostcomp F _ (g i))
     (sum_postcompUnit h y) (sum_postcompUnit (F.sum_mapUnit h) _) (fun i u => ?_) (fun i u => ?_)
-  · change F.map₂ (θ ▷ f i) ≫ _ = _ ≫ F.map₂ θ ▷ F.map (f i)
-    simp [Pseudofunctor.map₂_whisker_right]
-  · change F.map₂ (θ ▷ g i) ≫ _ = _ ≫ F.map₂ θ ▷ F.map (g i)
-    simp [Pseudofunctor.map₂_whisker_right]
   · change F.map₂ ((ρ_ u).inv ≫ u ◁ s i ≫ (α_ _ _ _).inv) ≫ (F.mapComp (u ≫ f i) (g i)).hom =
       ((ρ_ (F.map u)).inv ≫ F.map u ◁ F.mapUnit (s i) ≫ (α_ _ _ _).inv) ≫
         (F.mapComp u (f i)).inv ▷ F.map (g i)

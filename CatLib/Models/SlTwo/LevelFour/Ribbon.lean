@@ -8,7 +8,7 @@ module
 public import CatLib.Models.SlTwo.LevelFour.Recognition
 public import CatLib.FusionCategory.Braid.RibbonComparison
 public import CatLib.FusionCategory.Dimension.GaloisRibbon
-public import CatLib.FusionCategory.Finiteness.BraidedClasses
+public import CatLib.TensorCategory.Ribbon.LinearEquivalence
 public import CatLib.FusionCategory.Frobenius.ModularPullback
 public import CatLib.FusionCategory.MugerRank
 

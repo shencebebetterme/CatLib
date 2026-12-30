@@ -35,10 +35,14 @@ example (np : ¬ pointedSubcategory A) :
     (Nat.card a.invertibleSupport : ℝ) < fusionFPDim k A :=
   lt_of_le_of_ne a.card_invertibleSupport_le (fun eq => np (a.card_invertibleSupport_eq_iff.mp eq))
 
+omit [CharZero k] in
 example {B : C} [MonObj B] (b : IsConnectedEtaleAlgebraObject k B)
     (pt : pointedSubcategory B) :
-    of b ≤ of a ↔ b.invertibleSupport ≤ a.invertibleSupport := by
-  let := finiteUnits k C
-  let H := support (of b)
-  rw [← (ofIsotropic_eq_of_iff H b).mpr ⟨pt,rfl⟩]
-  exact ofIsotropic_le_of_iff H a
+    of b ≤ of a ↔ b.invertibleSupport ≤ a.invertibleSupport :=
+  b.le_iff_of_pointed a pt
+
+omit [CharZero k] in
+example {B : C} [MonObj B] (b : IsConnectedEtaleAlgebraObject k B)
+    (pt : pointedSubcategory B) :
+    (∃ f : B ⟶ A, IsMonHom f ∧ Mono f) ↔ b.invertibleSupport ≤ a.invertibleSupport :=
+  b.embedding_iff_of_pointed a pt

@@ -8,6 +8,8 @@ module
 public import CatLib.FusionCategory.Center.InductionProjection
 public import CatLib.TensorCategory.Module.DualCenterAction
 public import CatLib.TensorCategory.Module.ActionDualAdjunction
+public import CatLib.CategoryTheory.Linear.ImageBiproduct
+public import CatLib.CategoryTheory.FiniteBiproduct
 
 /-! # Evaluating the induced unit on a module category
 
@@ -24,6 +26,7 @@ open CategoryTheory MonoidalCategory MonoidalLeftAction Limits
 open scoped MonoidalLeftAction Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
+attribute [local instance] preservesLargeFiniteBiproduct
 
 section Mate
 variable {C : Type*} [Category* C] [MonoidalCategory C]
@@ -149,21 +152,7 @@ def components (m n : M) :
     (m ⟶ (U).1 ⊙ₗ n) ≃ (∀ i : SimpleClass C, (i.repᘁ : C) ⊙ₗ m ⟶ (i.repᘁ : C) ⊙ₗ n) := by
   let F := actionRight C n
   let : F.Additive := Functor.additive_of_preserves_binary_products _
-  let e : (m ⟶ (U).1 ⊙ₗ n) ≃ (∀ i, m ⟶ F.obj (W i)) := {
-    toFun f i := f ≫ F.map (biproduct.π W i)
-    invFun f := ∑ i, f i ≫ F.map (biproduct.ι W i)
-    left_inv f := by
-      dsimp only
-      simp only [Category.assoc, ← F.map_comp, ← Preadditive.comp_sum, ← F.map_sum]
-      erw [biproduct.total (f := W), F.map_id, Category.comp_id]
-    right_inv f := by
-      funext i
-      dsimp only
-      erw [Preadditive.sum_comp, Finset.sum_eq_single i]
-      · rw [Category.assoc, ← F.map_comp, biproduct.ι_π_self, F.map_id, Category.comp_id]
-      · intro j _ h
-        rw [Category.assoc, ← F.map_comp, biproduct.ι_π_ne _ h, F.map_zero, comp_zero]
-      · simp }
+  let e := (homToImageBiproduct k F W m).toEquiv
   exact e.trans (Equiv.piCongrRight fun i =>
     ((Iso.refl m).homCongr (F.mapIso (whiskerRightIso (ρ_ i.rep) (i.repᘁ : C)) ≪≫
       αₗ i.rep (i.repᘁ) n)).trans
@@ -181,8 +170,8 @@ theorem components_apply {m n : M} (f : m ⟶ (U).1 ⊙ₗ n) (i : SimpleClass C
   rw [A.homEquiv_naturality_left, mate_action]
   change A.homEquiv m (i.repᘁ ⊙ₗ n) ((A.homEquiv m (i.repᘁ ⊙ₗ n)).symm
     ((Iso.refl m).homCongr (F.mapIso (whiskerRightIso (ρ_ i.rep) (i.repᘁ : C)) ≪≫
-      αₗ i.rep (i.repᘁ) n) (f ≫ F.map (biproduct.π W i)))) = _
-  rw [Equiv.apply_symm_apply, ← projected_mate]
+      αₗ i.rep (i.repᘁ) n) (homToImageBiproduct k F W m f i))) = _
+  rw [Equiv.apply_symm_apply, homToImageBiproduct_apply, ← projected_mate]
   simp [Iso.homCongr, F, Category.assoc]
 
 end CatLib.FusionCenter.ModuleProjection

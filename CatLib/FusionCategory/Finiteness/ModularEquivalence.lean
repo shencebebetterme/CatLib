@@ -8,7 +8,7 @@ module
 public import CatLib.Classification.FiniteRepresentatives
 public import CatLib.FusionCategory.Finiteness.PointedRank
 public import CatLib.FusionCategory.Grothendieck.EquivalentTables
-public import CatLib.FusionCategory.Finiteness.BraidedClasses
+public import CatLib.TensorCategory.Ribbon.LinearEquivalence
 
 /-! # From tensor representatives to ribbon representatives
 

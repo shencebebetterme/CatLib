@@ -44,6 +44,10 @@ local notation "S" => RightModules.regular (Mon.X Q.alg)
 local notation "M" => RightModules (Mon.X P.alg)
 local notation "N" => RightModules (Mon.X Q.alg)
 
+/-- The module structure on the category of right modules for subgroup data. -/
+theorem linearModule : LinearModuleCategory (TwistedGradedVec ω hω) (RightModules P.alg.X) k :=
+  RightModules.linearModuleCategory k P.alg.X
+
 theorem regular_simple : Simple R := simple_regular P.H _ P.ψ hω P.law
 
 /-- Translation by x must match the stabilizers and permit the left

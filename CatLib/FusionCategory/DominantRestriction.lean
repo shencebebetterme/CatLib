@@ -6,7 +6,7 @@ Created: 2026-12-30 11:27:05 +08:00
 module
 
 public import CatLib.CategoryTheory.Semisimple.RightAdjoint
-public import CatLib.FusionCategory.BraidedHomResize
+public import CatLib.FusionCategory.AnisotropicQuotient
 public import CatLib.TensorCategory.Deequivariantization.EtaleQuotient
 public import CatLib.TensorCategory.Equivariantization.Dominance
 public import CatLib.TensorCategory.Equivariantization.RestrictionCriterion
@@ -41,23 +41,18 @@ does so in the source. Even a disconnected algebra can be tested.
 The second functor preserves the epimorphic counit because it splits. -/
 theorem IsDominant.trivializes_transparent_etale
     {k : Type w} [Field k] [IsAlgClosed k] [CharZero k]
-    {C D : Type*} [Category.{v} C] [Category.{v} D]
+    {C D : Type*} [Category* C] [Category* D]
     [FusionCategory k C] [BraidedCategory C] [FusionCategory k D] [BraidedCategory D]
-    {F : C ⥤ D} [F.Braided] [F.Additive] [F.Linear k] (dom : IsDominant F)
+    {F : C ⥤ D} [F.Braided] (dom : IsDominant F)
     {R : D ⥤ C} [R.LaxMonoidal] (a : F ⊣ R) [a.IsMonoidal]
-    {B : Type*} [Category* B] [FusionCategory k B] (T : D ⥤ B)
+    {B : Type*} [Category* B] [TensorCategory k B] (T : D ⥤ B)
     (ker : ∀ (A : C) [MonObj A], IsEtaleAlgebraObject A → (∀ X, Centralizes X A) →
       IsSumOfTensorUnits ((F ⋙ T).obj A))
     (A : D) [MonObj A] (et : IsEtaleAlgebraObject A) (tr : ∀ X, Centralizes X A) :
     IsSumOfTensorUnits (T.obj A) := by
   have q := ker (R.mapMon.obj (Mon.mk A)).X (et.rightAdjoint a)
     (fun X => centralizes_rightAdjoint a X A (tr _))
-  let := FusionCategory.projective k A
-  let := injective_of_projective A
-  have := dom.epi_counit a A
-  have : IsSplitEpi (a.counit.app A) := IsSplitEpi.mk'
-    ⟨Projective.factorThru (𝟙 A) _, Projective.factorThru_comp _ _⟩
-  exact q.quotient k (T.map (a.counit.app A))
+  exact dom.isSumOfTensorUnits_of_counit k a T A q
 
 section Stages
 variable {k G : Type w} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Fintype G]
@@ -82,30 +77,16 @@ theorem IsDominant.restriction_in_stages
       fusionGlobalFPDim (C := C) k / fusionGlobalFPDim (C := D) k = H.index ∧
       ∀ (A : D) [MonObj A], IsEtaleAlgebraObject A → (∀ X, Centralizes X A) →
         IsSumOfTensorUnits (J.equiv.functor.obj A).obj := by
-  let := TensorCategory.small_field k C
-  obtain ⟨Q,catQ,fusQ,⟨N⟩⟩ := BraidedFusionCategory.exists_model_with_homs.{v} k D
-  let T := F ⋙ N.equiv.functor
-  have td : IsDominant T := dom.comp_equivalence_iso (G := N.equiv.functor) (Iso.refl _)
   let := SimpleClass.fintype k C
-  obtain ⟨R,⟨a⟩⟩ := SemisimpleAdjoint.exists_rightAdjoint k T
+  obtain ⟨R,⟨a⟩⟩ := SemisimpleAdjoint.exists_rightAdjoint k F
   let := a.rightAdjointLaxMonoidal
-  let A := R.mapMon.obj (Mon.trivial Q)
+  let A := R.mapMon.obj (Mon.trivial D)
   have t := kernel A.X (induced_condensable (k := k) a).1 (induced_transparent a)
-  obtain ⟨H,J,i,mi,_,h⟩ := td.restriction_of_isSum E a t
-  rw [td.fusionFPDim_rightAdjoint k a, fusionFPDim_unit, mul_one] at h
-  let j := (Functor.associator F N.equiv.functor J.equiv.functor).symm ≪≫ i
-  have mj : j.hom.IsMonoidal := by
-    simp only [j,Iso.trans_hom,Iso.symm_hom]
-    infer_instance
-  refine ⟨H,N.trans J,j,mj,by rw [fusionGlobalFPDim_equivalence k N.equiv, h],?_⟩
-  intro A m et tr
-  refine td.trivializes_transparent_etale a (J.equiv.functor ⋙ forget H B) ?_
-    (N.equiv.functor.mapMon.obj (Mon.mk A)).X (et.map N.equiv.functor) ?_
-  · intro X u q c
-    exact (kernel X q c).iso ((forget H B).mapIso (i.app X).symm)
-  · intro X
-    exact ((tr (N.equiv.inverse.obj X)).map N.equiv.functor).of_iso_left
-      (N.equiv.counitIso.app X)
+  obtain ⟨H,J,i,mi,_,h⟩ := dom.restriction_of_isSum E a t
+  rw [dom.fusionFPDim_rightAdjoint k a, fusionFPDim_unit, mul_one] at h
+  refine ⟨H,J,i,mi,h,?_⟩
+  exact dom.trivializes_transparent_etale a (J.equiv.functor ⋙ forget H B)
+    (fun X _ q c => (kernel X q c).iso ((forget H B).mapIso (i.app X).symm))
 
 /-- Form a subgroup inclusion inside the original group at each step of
 a chain. The monoidal comparison uses restriction along this inclusion,

@@ -3,6 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 13:36:38 +08:00
 -/
+import CatLib.FusionCategory.Deligne.BraidedLift
 import CatLib.TensorCategory.Deligne.BraidedPairs
 import CatLib.CategoryTheory.Abelian.DeligneProduct.LinearLift
 import CatLib.CategoryTheory.Linear.TensorLift
@@ -34,7 +35,7 @@ variable [MonoidalCategory C] [MonoidalCategory D] [MonoidalCategory E]
     [MonoidalPreadditive C] [MonoidalPreadditive D] [MonoidalPreadditive E]
     [MonoidalLinear R C] [MonoidalLinear R D]
 
-example [F.Monoidal] : h.lift.Monoidal := by unfold LinearTensorProduct.IsBilinear.lift; infer_instance
+example [F.Monoidal] : h.lift.Monoidal := inferInstance
 
 example [BraidedCategory C] [BraidedCategory D] :
     TensorCategory.IsProdBraided (purePairs R C D) := isProdBraided_purePairs R C D
@@ -52,6 +53,25 @@ example (p q : LinearTensorProduct k C D) :
 
 end Deligne
 
+section BraidedExtension
+attribute [local instance] Abelian.hasFiniteBiproducts fusionProductCategory productBraiding
+universe u
+variable {k : Type u} [Field k] [IsAlgClosed k] {C D E : Type (u + 1)}
+    [Category.{u} C] [Category.{u} D] [Category.{u} E]
+    [FusionCategory k C] [FusionCategory k D] [FusionCategory k E]
+    [BraidedCategory C] [BraidedCategory D] [BraidedCategory E]
+    (H : RightExactBilinearFunctor k C D E)
+
+example : Mat_.lift H.isBilinear.lift ≅ ((ofFusion k C D).lift H).obj := matrixLiftIso H
+
+example [H.obj.Braided] : H.isBilinear.lift.Braided := inferInstance
+
+-- Forgetting the braiding recovers exactly the original tensor lift.
+example [H.obj.Braided] : (braidedLift H).toMonoidal = monoidalLift H := rfl
+
+end BraidedExtension
+
+#print axioms matrixLiftIso
 #print axioms LinearTensorProduct.IsBilinear.of_separate
 #print axioms LinearTensorProduct.IsBilinear.iff_tmul
 #print axioms LinearTensorProduct.IsBilinear.exteriorIso

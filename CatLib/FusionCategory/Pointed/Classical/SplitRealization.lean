@@ -28,7 +28,6 @@ local notation "A" => BraidedAutEquivClass k (Center (Untwisted k G))
 local notation "S₀" => Subtype.val (canonicalCopy (𝕜 := k) G)
 local notation "h₀" => trivialTwist k G
 local notation "w" => (fun _ _ _ : G => (1 : kˣ))
-local instance : Finite Gᵐᵒᵖ := Finite.of_injective MulOpposite.unop MulOpposite.unop_injective
 
 namespace Projection
 variable (d : Projection H) (j : scalarCocycles G kˣ)

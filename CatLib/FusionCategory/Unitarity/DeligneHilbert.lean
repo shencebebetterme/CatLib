@@ -16,6 +16,7 @@ public import CatLib.FusionCategory.Unitarity.HilbertEquivalence
 @[expose] public section
 namespace CatLib.GradedHilbert.UnitaryModel
 open CategoryTheory DeligneTensorProduct
+universe v
 attribute [local instance] Abelian.hasFiniteBiproducts fusionProductCategory
 set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 4096
@@ -23,7 +24,7 @@ set_option maxHeartbeats 1100000
 
 /-- An arbitrary pair of Hilbert presentations yields one for the
 Deligne product, by tensoring the two comparison equivalences. -/
-theorem deligneProduct {C D : Type 1} [CategoryTheory.Category.{0} C] [CategoryTheory.Category.{0} D]
+theorem deligneProduct {C D : Type*} [CategoryTheory.Category.{v} C] [CategoryTheory.Category.{v} D]
     [FusionCategory ℂ C] [FusionCategory ℂ D]
     (c : Nonempty (UnitaryModel C)) (d : Nonempty (UnitaryModel D)) :
     Nonempty (UnitaryModel (FusionProduct ℂ C D)) := by
@@ -34,7 +35,7 @@ theorem deligneProduct {C D : Type 1} [CategoryTheory.Category.{0} C] [CategoryT
     (tensorCongr U.tensorEquivalent V.tensorEquivalent)
 
 /-- Both factors inherit unitarizability along their canonical embeddings. -/
-theorem deligneProduct_iff {C D : Type 1} [CategoryTheory.Category.{0} C] [CategoryTheory.Category.{0} D]
+theorem deligneProduct_iff {C D : Type*} [CategoryTheory.Category.{v} C] [CategoryTheory.Category.{v} D]
     [FusionCategory ℂ C] [FusionCategory ℂ D] :
     Nonempty (UnitaryModel (FusionProduct ℂ C D)) ↔
       Nonempty (UnitaryModel C) ∧ Nonempty (UnitaryModel D) :=

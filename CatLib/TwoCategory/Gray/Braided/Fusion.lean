@@ -81,7 +81,7 @@ theorem IsFusion.omega_modular_iff_of_symmetry [CharZero k] (h : IsFusion k G)
   let := G.braided
   let := h.braidedLoops
   intro r
-  exact (r.isModular_iff_isMugerNondegenerate_over k).trans
+  exact (r.isModular_iff_trivialMuger k).trans
     ((h.omega_muger_iff_of_symmetry symm).trans h.stronglyFusion_iff_rank_one)
 
 open FusionCenter

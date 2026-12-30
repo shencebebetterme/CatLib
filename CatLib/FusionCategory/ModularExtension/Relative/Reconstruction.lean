@@ -12,7 +12,7 @@ public import CatLib.FusionCategory.ModularExtension.Relative.CentralPairs
 public import CatLib.FusionCategory.ModularExtension.Relative.Character
 public import CatLib.FusionCategory.ModularExtension.Relative.Extension
 public import CatLib.TensorCategory.StrongFrobenius.Core
-public import CatLib.FusionCategory.Witt.DeligneFPdim
+public import CatLib.TensorCategory.Deligne.FPDimension
 
 @[expose] public section
 attribute [local instance] CatLib.FusionCenter.centerRigid

@@ -33,7 +33,7 @@ private theorem swap {Z : C} [Simple Z] {X : C} (ss : IsFiniteSemisimple X) :
   obtain ⟨n, V, hV, ⟨e⟩⟩ := ss
   let (j : Fin n) : Simple (V j) := hV j
   refine (hom_finrank_map_of_decomposition k e (𝟭 C) Z).trans ?_
-  rw [((Linear.homCongr k e (Iso.refl Z)).trans (homFromBiproductLinearEquiv k V Z)).finrank_eq,
+  rw [((Linear.homCongr k e (Iso.refl Z)).trans (biproductHomLinearEquiv k V Z)).finrank_eq,
     Module.finrank_pi_fintype]
   refine Finset.sum_congr rfl fun i _ => ?_
   change Module.finrank k (Z ⟶ V i) = _
@@ -53,7 +53,7 @@ private theorem mass {X : C} (ss : IsFiniteSemisimple X) (s : Finset (SimpleClas
     rw [sq, a, ← Finset.sum_filter, Finset.sum_const, Fintype.card_subtype, smul_eq_mul]
   have d : Module.finrank k (X ⟶ X) = ∑ j, m (v j) :=
     ((Linear.homCongr k e (Iso.refl X)).trans
-      (homFromBiproductLinearEquiv k _ X)).finrank_eq.trans (Module.finrank_pi_fintype k)
+      (biproductHomLinearEquiv k _ X)).finrank_eq.trans (Module.finrank_pi_fintype k)
   have a : ∑ i ∈ s, m i ^ 2 = ∑ j, if v j ∈ s then m (v j) else 0 := by
     simp_rw [count]
     rw [Finset.sum_comm]

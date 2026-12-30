@@ -76,7 +76,7 @@ theorem finrank_unit_hom_tensor_family [DecidableEq I] (o : HomOrthogonal X)
     (σ : I → I) (hσ : ∀ i, Nonempty (X' i ≅ X (σ i))) (i j : I) :
     Module.finrank k (𝟙_ C ⟶ X i ⊗ X j) = if j = σ i then 1 else 0 := by
   obtain ⟨e⟩ := hσ i
-  rw [← (tensorLeftHomLinearEquiv (k := k) (𝟙_ C) (X i) (X' i) (X j)).finrank_eq,
+  rw [← (CatLib.tensorLeftHomLinearEquiv k (𝟙_ C) (X i) (X' i) (X j)).finrank_eq,
     (Linear.homCongr k (ρ_ (X' i)).symm (Iso.refl (X j))).finrank_eq.symm,
     (Linear.homCongr k e.symm (Iso.refl (X j))).finrank_eq.symm, finrank_hom_family o hs h0]
   exact if_congr eq_comm rfl rfl

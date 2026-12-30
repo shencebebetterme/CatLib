@@ -26,35 +26,6 @@ variable {C D : Type (v+1)} [Category.{v} C] [Category.{v} D] [Preadditive C]
     [Preadditive D] [MonoidalCategory C] [MonoidalCategory D] [MonoidalPreadditive C]
     [MonoidalPreadditive D] (F : C ⥤ D) [F.Additive] [F.Monoidal]
 
-/-- The square of singleton embeddings and the entrywise functor commutes. -/
-def singletonSquare : Mat_.embedding C ⋙ F.mapMat_ ≅ F ⋙ Mat_.embedding D :=
-  Iso.refl _
-
-instance : (singletonSquare F).hom.IsMonoidal where
-  unit := by
-    rw [show (singletonSquare F).hom.app _ = 𝟙 _ from rfl, Category.comp_id]
-    rw [comp_ε, comp_ε]
-    change ε F.mapMat_ ≫ F.mapMat_.map (𝟙 _) = 𝟙 _ ≫ (Mat_.embedding D).map (ε F)
-    erw [F.mapMat_.map_id, Category.comp_id,Category.id_comp]
-    funext ⟨⟩ ⟨⟩
-    exact reindexMap_apply (M := 𝟙_ (Mat_ D)) (N := F.mapMat_.obj (𝟙_ (Mat_ C)))
-      (Equiv.refl PUnit) (fun _ => ε F) _
-  tensor X Y := by
-    change μ (Mat_.embedding C ⋙ F.mapMat_) X Y ≫ 𝟙 _ =
-      (𝟙 _ ⊗ₘ 𝟙 _) ≫ μ (F ⋙ Mat_.embedding D) X Y
-    rw [Category.comp_id,id_tensorHom_id,Category.id_comp,comp_μ,comp_μ]
-    funext ⟨⟨⟩,⟨⟩⟩ ⟨⟩
-    let : Unique (F.mapMat_.obj ((Mat_.embedding C).obj X ⊗ (Mat_.embedding C).obj Y)).ι :=
-      ⟨⟨(PUnit.unit,PUnit.unit)⟩,fun _ => rfl⟩
-    let : Unique ((Mat_.embedding D).obj (F.obj X ⊗ F.obj Y)).ι := inferInstanceAs (Unique PUnit)
-    rw [Mat_.comp_apply, Mat_.comp_apply, Fintype.sum_unique, Fintype.sum_unique]
-    have h := reindexMap_apply (M := F.mapMat_.obj ((Mat_.embedding C).obj X) ⊗
-        F.mapMat_.obj ((Mat_.embedding C).obj Y))
-      (N := F.mapMat_.obj ((Mat_.embedding C).obj X ⊗ (Mat_.embedding C).obj Y))
-      (Equiv.refl (PUnit × PUnit)) (fun _ => μ F X Y) (PUnit.unit,PUnit.unit)
-    exact (congrArg (· ≫ F.map (𝟙 (X ⊗ Y))) h).trans
-      (by rw [F.map_id, Category.comp_id]; exact (Category.id_comp _).symm)
-
 variable [HasFiniteBiproducts D]
 
 /-- The monoidal structure on the sum functor is adjoint to the singleton inclusion. -/

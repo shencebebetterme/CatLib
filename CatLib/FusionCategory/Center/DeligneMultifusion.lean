@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.Center.Indecomposable
 public import CatLib.FusionCategory.Center.FPDimension
 public import CatLib.FusionCategory.Morita.DeligneBlock
-public import CatLib.FusionCategory.Witt.DeligneFPdim
+public import CatLib.TensorCategory.Deligne.FPDimension
 public import CatLib.TensorCategory.FPdimCatEquivalence
 public import CatLib.TensorCategory.Center.RegularFactorization
 

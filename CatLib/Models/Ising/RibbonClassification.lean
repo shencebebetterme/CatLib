@@ -7,7 +7,7 @@ module
 
 public import CatLib.Models.Ising.BraidedClassification
 public import CatLib.Models.Ising.ChargeRibbon
-public import CatLib.FusionCategory.Finiteness.BraidedClasses
+public import CatLib.TensorCategory.Ribbon.LinearEquivalence
 
 /-! # Ribbon equivalence of arbitrary Ising categories
 

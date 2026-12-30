@@ -24,27 +24,36 @@ set_option backward.isDefEq.respectTransparency false
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
     (ss : ∀ X : C, IsFiniteSemisimple X) (S : Set (SimpleClass C))
 
+/-- Any specified splitting of the natural support projector realizes
+the supported subobject, with the chosen inclusion. -/
+def ofSplitting {X V : C} (a : V ⟶ X) (b : X ⟶ V) (split : a ≫ b = 𝟙 V)
+    (proj : b ≫ a = (supportProjector S ss).app X) : SupportedPart (simpleSupport S) X where
+  obj := V
+  ι := a
+  mono := mono_of_mono_fac split
+  supported := by
+    have : Mono a := mono_of_mono_fac split
+    apply (supportProjector_eq_id_iff ss S V).mp
+    apply (cancel_mono a).mp
+    refine ((supportProjector S ss).naturality a).symm.trans ?_
+    change a ≫ _ = _
+    rw [← proj, ← Category.assoc, split]
+  factors {Y} hY f := by
+    refine ⟨f ≫ b,?_⟩
+    rw [Category.assoc,proj]
+    refine ((supportProjector S ss).naturality f).trans ?_
+    rw [(supportProjector_eq_id_iff ss S _).mpr hY]
+    exact Category.id_comp _
+
 /-- The image of the support projector represents the supported part. -/
 def ofProjector (X : C) : SupportedPart (simpleSupport S) X := by
   let e : X ⟶ X := (supportProjector S ss).app X
-  have fixed : image.ι e ≫ e = image.ι e := by
-    apply (cancel_epi (factorThruImage e)).mp
-    rw [← Category.assoc,image.fac]
-    exact NatTrans.congr_app (supportProjector_idempotent ss S) X
-  refine ⟨image e,?_,image.ι e,inferInstance,?_⟩
-  · rintro i ⟨f,hf⟩
-    by_contra h
-    apply hf
-    apply (cancel_mono (image.ι e)).mp
-    rw [zero_comp,← fixed,← Category.assoc]
-    exact (comp_supportProjector ss S i (f ≫ image.ι e)).trans (ite_eq_right h)
-  · intro A h f
-    refine ⟨f ≫ factorThruImage e,?_⟩
-    rw [Category.assoc,image.fac]
-    change f ≫ (supportProjector S ss).app X = _
-    refine ((supportProjector S ss).naturality f).trans ?_
-    rw [(supportProjector_eq_id_iff ss S _).mpr h]
-    exact Category.id_comp _
+  refine ofSplitting ss S (image.ι e) (factorThruImage e) ?_ (image.fac e)
+  apply (cancel_mono (image.ι e)).mp
+  rw [Category.assoc,image.fac,Category.id_comp]
+  apply (cancel_epi (factorThruImage e)).mp
+  rw [← Category.assoc,image.fac]
+  exact NatTrans.congr_app (supportProjector_idempotent ss S) X
 
 variable {S} {X : C} (p : SupportedPart (simpleSupport S) X)
 
@@ -138,22 +147,10 @@ variable (tt : ∀ Y : D, IsFiniteSemisimple Y) {T : Set (SimpleClass D)}
 
 /-- An additive functor commuting with the idempotents carries the
 universal supported subobject to the universal supported subobject. -/
-def mapPart : SupportedPart (simpleSupport T) (F.obj X) where
-  obj := F.obj p.obj
-  supported := (supportProjector_eq_id_iff tt T _).mp (by
-    rw [h,(supportProjector_eq_id_iff ss S _).mpr p.supported]
-    exact F.map_id _)
-  ι := F.map p.ι
-  mono := by
-    have t : F.map p.ι ≫ F.map (p.retraction ss) = 𝟙 _ := by
-      rw [← F.map_comp,ι_retraction,F.map_id]
-    exact mono_of_mono_fac t
-  factors {A} ha f := by
-    refine ⟨f ≫ F.map (p.retraction ss),?_⟩
-    rw [Category.assoc,← F.map_comp,retraction_ι,← h]
-    refine ((supportProjector T tt).naturality f).trans ?_
-    rw [(supportProjector_eq_id_iff tt T _).mpr ha]
-    exact Category.id_comp _
+def mapPart : SupportedPart (simpleSupport T) (F.obj X) :=
+  ofSplitting tt T (F.map p.ι) (F.map (p.retraction ss))
+    (by rw [← F.map_comp, ι_retraction, F.map_id])
+    (by rw [← F.map_comp, retraction_ι, h])
 
 /-- The canonical comparison with a chosen target supported subobject. -/
 def mapIso (q : SupportedPart (simpleSupport T) (F.obj X)) : F.obj p.obj ≅ q.obj :=

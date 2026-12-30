@@ -21,7 +21,7 @@ namespace CatLib.FusionTable.DiagonalSupport
 open CategoryTheory MonoidalCategory ClosedSimpleClasses FusionCenter
 open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts ClosedSimpleClasses.fusionCategory
-  centerRigid fusionCategory_center FusionCategory.center
+  centerRigid fusionOfCenter
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096
@@ -48,7 +48,7 @@ theorem lift_injective {i j : SimpleClass (Center C)}
   SimpleClass.eq_of_nonempty_rep_iso
     (reflect_invertible_iso (a.forgetUnits_injective h) hi hj f)
 
-variable [CharZero k] [Fintype (SimpleClass (Center C))]
+variable [IsFusionCategory k (Center C)] [Fintype (SimpleClass (Center C))]
 local notation "S" => invertibles k (Center C)
 
 theorem pointed_forget_full : ((S).property.ι ⋙ Center.forget C).Full :=

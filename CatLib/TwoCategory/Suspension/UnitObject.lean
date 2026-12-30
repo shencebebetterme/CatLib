@@ -41,7 +41,7 @@ variable (k A) in
 @[reducible]
 def regular : SemisimpleModuleCat.{v, u} k A where
   carrier := A
-  action := selRightfAction A
+  action := selfRightAction A
   isLinearRightAction :=
     { add_actionHomLeft := fun f g a =>
         MonoidalPreadditive.add_whiskerRight (f := f) (g := g) (X := a)

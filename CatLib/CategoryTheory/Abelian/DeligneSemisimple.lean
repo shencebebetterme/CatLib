@@ -7,7 +7,7 @@ module
 
 public import CatLib.CategoryTheory.Abelian.Deligne
 public import CatLib.CategoryTheory.Linear.AdditiveEnvelope
-public import CatLib.CategoryTheory.Linear.TensorProduct
+public import CatLib.CategoryTheory.Linear.BilinearLift
 public import CatLib.CategoryTheory.Semisimple.Projective
 
 /-! # Recognizing a semisimple Deligne product by its exterior products
@@ -21,6 +21,30 @@ objects suffice to establish the right-exact universal property.
 noncomputable section
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
 namespace CatLib
+
+namespace RightExactBilinearFunctor
+
+variable {k : Type*} [Field k] {C D E : Type*} [Category* C] [Category* D] [Category* E]
+    [Abelian C] [Abelian D] [Abelian E] [Linear k C] [Linear k D] [Linear k E]
+    (J : RightExactBilinearFunctor k C D E)
+
+/-- Right exactness makes each first-variable slice additive. -/
+theorem additiveLeft (X : D) : (Prod.sectL C X ⋙ J.obj).Additive :=
+  rightExactFunctor_le_additiveFunctor _ _ _ (J.property.1 X).1
+
+/-- Right exactness makes each second-variable slice additive. -/
+theorem additiveRight (P : C) : (Prod.sectR P D ⋙ J.obj).Additive :=
+  rightExactFunctor_le_additiveFunctor _ _ _ (J.property.2 P).1
+
+/-- Separate right exactness and linearity give bilinearity on pairs of arrows. -/
+theorem isBilinear : LinearTensorProduct.IsBilinear J.obj k := by
+  let := J.additiveLeft
+  let := J.additiveRight
+  let (X : D) : (Prod.sectL C X ⋙ J.obj).Linear k := (J.property.1 X).2
+  let (P : C) : (Prod.sectR P D ⋙ J.obj).Linear k := (J.property.2 P).2
+  exact LinearTensorProduct.IsBilinear.of_separate J.obj
+
+end RightExactBilinearFunctor
 
 namespace DeligneTensorProduct
 universe v u
@@ -83,18 +107,12 @@ def ofSemisimpleGenerators (hJ : J.FullyFaithful)
       apply h.1
       exact congrArg (fun a : R.obj F ⟶ R.obj G => a.hom) eq
     refine { faithful := ⟨fun h => (bij _ _).1 h⟩, full := ⟨(bij _ _).2⟩, essSurj := ⟨fun H => ?_⟩ }
-    let (Y : D) : (Prod.sectL C Y ⋙ H.obj).Additive :=
-      rightExactFunctor_le_additiveFunctor _ _ _ (H.property.1 Y).1
-    let (Y : D) : (Prod.sectL C Y ⋙ H.obj).Linear k := (H.property.1 Y).2
-    let (X : C) : (Prod.sectR X D ⋙ H.obj).Additive :=
-      rightExactFunctor_le_additiveFunctor _ _ _ (H.property.2 X).1
-    let (X : C) : (Prod.sectR X D ⋙ H.obj).Linear k := (H.property.2 X).2
-    let U := LinearTensorProduct.lift k H.obj
+    let U := H.isBilinear.lift
     let V := Mat_.lift U
     let W := e.inverse ⋙ V
     refine ⟨⟨W, (exact_of_all_projective W).2, inferInstanceAs (W.Linear k)⟩, ⟨ObjectProperty.isoMk _ ?_⟩⟩
     exact isoWhiskerLeft E (isoWhiskerLeft B (e.funInvIdAssoc V) ≪≫ Mat_.embeddingLiftIso U) ≪≫
-      LinearTensorProduct.exteriorLiftIso k H.obj
+      H.isBilinear.exteriorIso
 
 end DeligneTensorProduct
 end CatLib

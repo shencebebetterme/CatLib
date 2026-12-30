@@ -6,7 +6,6 @@ module
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Image
 public import CatLib.FusionCategory.ModularExtension
 public import CatLib.TensorCategory.ReverseBraided
-public import CatLib.TensorCategory.DeligneProduct.Existence
 public import CatLib.TensorCategory.Embedding
 public import CatLib.Modular.FermionCentralizer
 public import CatLib.TensorCategory.Ribbon.Balanced.FunctorDim

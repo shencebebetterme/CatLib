@@ -6,13 +6,13 @@ Created: 2026-12-30 09:51:10 +08:00
 module
 
 public import CatLib.FusionCategory.CondensableAdjunction
-public import CatLib.FusionCategory.Pointed.InvertibleEtale
+public import CatLib.FusionCategory.Pointed.PointedCore
 public import CatLib.FusionCategory.Pointed.InducedSupport
 
 /-! # The largest pointed subalgebra of a connected étale algebra
 
-A braided functor pulls back the support of an algebra by its right
-adjoint. In particular restriction to the pointed part retains every
+In characteristic zero a braided functor pulls back the support of an
+algebra by its right adjoint. In particular restriction to the pointed part retains every
 invertible summand and realizes the isotropic subgroup given by the
 support. The resulting subalgebra is universal among the connected
 étale subalgebras supported on invertible simples.
@@ -72,28 +72,11 @@ theorem ofIsotropic_gc :
     GaloisConnection (ofIsotropic k C) support := by
   let := SimpleClass.fintype k C
   let S := invertibles k C
-  let := SimpleClass.fintype k S.Category
-  let F := S.property.ι
-  let ff := S.property.fullyFaithfulι
-  obtain ⟨R,⟨a⟩⟩ := SemisimpleAdjoint.exists_rightAdjoint k F
-  let := a.rightAdjointLaxMonoidal
   let e := pointedIsotropicEquiv k C
   intro H x
-  have r : e (support x) = rightAdjoint a x := by
-    let q := invertibleUnitsEquiv k C
-    apply e.symm.injective
-    rw [e.symm_apply_apply]
-    rw [← support_ofIsotropic (e.symm (rightAdjoint a x))]
-    apply Subtype.ext
-    apply Subgroup.comap_injective (f := q.toMonoidHom) q.surjective
-    refine (support_rightAdjoint a x).symm.trans ?_
-    change (support (rightAdjoint a x)).val =
-      (support (mapEmbedding F ff (e (e.symm (rightAdjoint a x))))).val.comap
-        (Units.map (Skeleton.monoidHom F))
-    rw [e.apply_symm_apply]
-    exact (support_mapEmbedding_comap F ff (rightAdjoint a x)).symm
-  change mapEmbedding F ff (e H) ≤ x ↔ _
-  rw [mapEmbedding_gc a ff, ← r, e.le_iff_le]
+  change mapEmbedding S.property.ι S.property.fullyFaithfulι (e H) ≤ x ↔ _
+  rw [pointedCore_gc, pointedCore_eq_pointedIsotropicEquiv]
+  exact e.le_iff_le
 
 /-- Taking support is a retraction of the isotropic subgroup realization. -/
 def ofIsotropic_coinsertion : GaloisCoinsertion (ofIsotropic k C) support :=

@@ -32,7 +32,7 @@ variable [BraidedFusionCategory k C] (r : RibbonStructure C)
 theorem muger [CharZero k] : r.IsModular k ↔ ∀ X : C,
     (∀ Y : C, (β_ X Y).hom ≫ (β_ Y X).hom = 𝟙 (X ⊗ Y)) ↔
       ∃ n : ℕ, Nonempty (X ≅ ⨁ fun _ : Fin n => 𝟙_ C) := by
-  rw [r.isModular_iff_isMugerNondegenerate_over k]
+  rw [r.isModular_iff_trivialMuger k]
   have center (X : C) : braidedCentralizer (⊤ : ObjectProperty C) X ↔
       ∀ Y : C, (β_ X Y).hom ≫ (β_ Y X).hom = 𝟙 (X ⊗ Y) :=
     ⟨fun h Y => h Y trivial, fun h Y _ => h Y⟩
