@@ -25,6 +25,9 @@ inductive CurveTower (p ℓ : ℕ) : {A : ProfiniteGrp} → Set A → Prop where
       CurveTower p ℓ (A := ProfiniteGrp.of ProInt) D
   | curve {A : ProfiniteGrp} {D : Set A}
       (pres : Presentation (P := A) D p ℓ) : CurveTower p ℓ D
+  | cover {A B : ProfiniteGrp.{0}} {D : Set A}
+      (f : B →* A) (c : Continuous f) (o : IsOpenMap f)
+      (tower : CurveTower p ℓ (f ⁻¹' D)) : CurveTower p ℓ D
   | step {A B F : ProfiniteGrp.{0}} {Γ : Type} [Group Γ] [Group.FG Γ]
       {D : Set A} {T : Set B}
       (s : Γ →* F) (d : DenseRange s)
@@ -56,6 +59,8 @@ theorem CurveTower.lifts (th : CurveTheorems) (d : DenseRange s)
   | curve pres =>
     obtain ⟨τ,t,e⟩ := pres.lift th.langlands th.tensor th.factors d c cf u pur
     exact .start τ t e
+  | cover g cg o _ ih =>
+    exact .cover g o (ih (f.comp g) (cf.comp cg) (fun x hx => u _ hx) (fun x hx => pur _ hx))
   | step b db π cp tests σ cs st coord one fibers _ ih =>
     refine .step b db π cp tests σ st coord one ?_
       (ih (f.comp σ) (cf.comp cs) (fun x hx => u _ (st hx)) (fun x hx => pur _ (st hx)))

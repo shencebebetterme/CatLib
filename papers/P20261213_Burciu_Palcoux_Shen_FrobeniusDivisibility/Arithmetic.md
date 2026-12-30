@@ -421,6 +421,18 @@ congruences it suffices to exhibit a
 [tower of curves](../../integrations/gln/CurveTower.lean) with the specified
 inertia and maps between point tests.
 
+For t greater than the number of strands we can build this tower on
+the fully [ordered cover](../../integrations/gln/Ordering.lean). The
+[action on labels](../../integrations/gln/BraidLabels.lean) commutes with
+Frobenius. The group of label permutations has order prime to t.
+The [meridian powers](../../CatLib/FusionCategory/Frobenius/PowerCover.lean),
+[completion and prime-to-t quotient](../../integrations/gln/PrimeSubgroup.lean)
+preserve the inclusion of the pure group as the kernel. Thus its
+[arithmetic group](../../CatLib/FusionCategory/Frobenius/ArithmeticCover.lean)
+embeds as an open subgroup. Pulling back the tests to this subgroup
+suffices because the congruences only concern Frobenius elements
+in a neighborhood of the identity.
+
 Indeed, [each test root is a unit](../../CatLib/FusionCategory/Frobenius/AdicUnitRoots.lean)
 at the new prime by compactness on a surjective curve. A single such
 test gives a [continuous system over the finite field](../../CatLib/FusionCategory/Frobenius/ProcyclicCompanion.lean).
@@ -442,8 +454,9 @@ of controlled genus and ramification through each fixed point and
 every sufficiently high degree point, a tower for congruences, a
 tower before imposing powers, the point
 classes at the boundary and a [detecting sphere](../../integrations/gln/RigidityGeometry.lean).
-In particular a tower for a colored quotient needs justification beyond
-the forgetful fibrations for ordered configurations.
+The ordered cover handles the descent of the congruences. For H¹
+comparison on the colored group we still need to control which classes
+on the ordered group descend.
 [`Gln.theorem11_of_fibrations`](../../integrations/gln/Fibrations.lean)
 also permits other geometric models satisfying comparison on covers.
 The [alternative reduction](../../integrations/gln/Geometry.lean)

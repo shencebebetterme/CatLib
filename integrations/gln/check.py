@@ -50,7 +50,8 @@ STAGES = {
         "FiberTrace", "FiberWeights", "MixedBounds", "MixedFiber", "CurveWeights",
         "PointCurves", "VerticalFamily", "CohomologyTower",
         "SphereWeights", "RigidityGeometry", "Fibrations", *BRAID_CLIENTS,
-        "LocalFrobenius", "LocalModels", "MarkedTests",
+        "LocalFrobenius", "LocalModels", "BraidLabels", "PrimeSubgroup", "Ordering",
+        "MarkedTests",
     ]),
 }
 FLAGS = [

@@ -5,7 +5,7 @@ Created: 2026-12-31 00:01:21 +08:00
 -/
 import integrations.gln.Fibrations
 import integrations.gln.Slicing
-import integrations.gln.LocalModels
+import integrations.gln.Ordering
 
 /-! # Reduction to geometric tests on specified braid groups
 
@@ -40,6 +40,7 @@ structure MarkedTests (M : MarkedFrobenius S r t) (A : M.OpenAction e)
     ((U.embed (M.projection b))⁻¹ * U.lift)⁻¹ ∈ X.forward
   sphere : DetectingSphere U.embed X.forward t (t^e) U.lift
 
+/-- The tower field can also be supplied by `LocalPair.ordered_tower`. -/
 theorem MarkedTests.fibrations [Fact ℓ.Prime] (h : MarkedTests M A U X p ℓ) (ht : t.Prime) (he : 0 < e) :
     Fibrations U X p ℓ t := by
   obtain ⟨E,tower,pts⟩ := h.vertical

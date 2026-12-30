@@ -98,6 +98,13 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   reducible systems. They use [bounds on zeros](MixedBounds.lean),
   [the leading zeta pole](CurveZeta.lean) and the
   [geometric invariant subspace](FiberTrace.lean).
+* [Ordering](Ordering.lean) proves that the curve tower used for
+  congruences can be built on the fully ordered space when the residue
+  characteristic exceeds the number of strands. Frobenius respects the
+  [permutation of labels](BraidLabels.lean). The [ordered subgroup](PrimeSubgroup.lean)
+  stays open in the arithmetic group after imposing powers and taking
+  the prime-to-characteristic completion. Apply `CurveTower.cover` to
+  the preimage of the tests. This reduction concerns the congruences.
 * [CohomologyTower](CohomologyTower.lean) proves the leading H¹ comparison
   up a tower of split geometric extensions. It requires arithmetic
   actions on the same fibers, [vertical curves](VerticalFamily.lean)
@@ -142,6 +149,8 @@ lake build papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main \
   CatLib.FusionCategory.Frobenius.SimpleAdjoint \
   CatLib.FusionCategory.Frobenius.CocycleDescent \
   CatLib.FusionCategory.Frobenius.VectorPlace \
+  CatLib.FusionCategory.Frobenius.ArithmeticCover \
+  CatLib.FusionCategory.Frobenius.PrimeToInclusion \
   CatLib.FusionCategory.Frobenius.PointClasses \
   CatLib.FusionCategory.Frobenius.RegularTwist \
   CatLib.FusionCategory.Frobenius.TorsionCover \
