@@ -31,6 +31,9 @@ public import CatLib.Modular.WZW.TwistOrder
 public import CatLib.Modular.WZW.Multiplicity
 public import CatLib.Modular.WZW.FromBalancing
 public import CatLib.Modular.WZW.Fusion
+public import CatLib.Modular.WZW.AffineRacah
+public import CatLib.Modular.WZW.TiltingSpecialization
+public import CatLib.Modular.WZW.WeylFiltration
 public import CatLib.TensorCategory.Ribbon.GeneratorResolution
 
 /-! # WZW data and the quantum-group construction

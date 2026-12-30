@@ -6,6 +6,8 @@ Created: 2026-12-09 00:10:56 +08:00
 module
 
 public import CatLib.FusionCategory.Unitarity.StrictModular
+public import CatLib.FusionCategory.Unitarity.LeftStrict
+public import CatLib.FusionCategory.Unitarity.AssociatorGram
 
 -- Module categories, Morita theory and condensation
 public import CatLib.FusionCategory.AlgebraBlocks

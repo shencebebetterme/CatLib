@@ -7,10 +7,11 @@ module
 
 public import CatLib.Modular.WZW.ProbeValue
 public import CatLib.Modular.WZW.BoundedAbove
+public import CatLib.CategoryTheory.Linear.LiftRetracts
 
 /-! # Character evaluation at rotations of the shifted vacuum
 
-All integral weights of a simple type-one module have the same class
+All integral weights of an indecomposable type-one module have the same class
 modulo the root lattice. Translating any Weyl image of the shifted vacuum
 by the period times a coweight consequently multiplies the pivotal
 dimension by the central character of the top degree.
@@ -42,12 +43,10 @@ private theorem invariant_displacement (f : (I → ℤ) → ℂ)
       rw [← hf _ i, add_assoc, show displacement (D) .neg i (n+1) + t.cartan i =
         displacement (D) .neg i n by ext j; simp [displacement_neg, add_mul], ih]
 
-/-- A function on degrees invariant under simple-root translations is
-constant on the support of any simple type-one module. -/
-theorem degree_invariant (X : t.TypeOneModules k) [Simple X] (f : (I → ℤ) → ℂ)
-    (hf : ∀ b i, f (b + t.cartan i) = f b) (a : I → ℤ) {x : X.obj.obj.V}
-    (hx : X.obj.p.proj a x = x) (hn : x ≠ 0) (j : X.obj.Index) :
-    f (X.obj.p.degree j) = f a := by
+private theorem invariant_endomorphism (X : t.TypeOneModules k) (f : (I → ℤ) → ℂ)
+    (hf : ∀ b i, f (b + t.cartan i) = f b) :
+    ∃ u : X ⟶ X, ∀ i, u.hom.val.hom.hom (X.obj.p.basis i) =
+      f (X.obj.p.degree i) • X.obj.p.basis i := by
   let Y := X.obj
   let T : Module.End ℂ Y.obj.V :=
     Y.p.basis.constr ℂ fun i => f (Y.p.degree i) • Y.p.basis i
@@ -81,13 +80,59 @@ theorem degree_invariant (X : t.TypeOneModules k) [Simple X] (f : (I → ℤ) �
     | inv i r hr =>
       rw [map_mul]
       exact (aux _ fun l => ⟨_,(Y.p.toral l).torusInv_apply i⟩).mul_right hr
-  have : Simple Y := simple_underlying X
+  let v : Y.obj ⟶ Y.obj := ⟨ModuleCat.ofHom T,fun r x => LinearMap.congr_fun (comm r).eq x⟩
+  refine ⟨⟨⟨v,?_⟩⟩,diag⟩
+  intro a
+  apply ModuleCat.hom_ext
+  apply Y.p.basis.ext
+  intro i
+  change Y.p.proj a (T (Y.p.basis i)) = T (Y.p.proj a (Y.p.basis i))
+  rw [diag,map_smul,WeightBasis.proj_basis]
+  split
+  · exact (diag i).symm
+  · rw [smul_zero,map_zero]
+
+attribute [local instance] Abelian.hasFiniteBiproducts
+
+/-- The projector onto a fixed value of a root-invariant function splits.
+Indecomposability forces all basis weights to have that same value. -/
+theorem degree_invariant_of_indecomposable {α : Type*} (X : t.TypeOneModules k) (d : Indecomposable X)
+    (f : (I → ℤ) → α) (hf : ∀ b i, f (b + t.cartan i) = f b) (i j : X.obj.Index) :
+    f (X.obj.p.degree j) = f (X.obj.p.degree i) := by
+  let g := fun a => if f a = f (X.obj.p.degree i) then (1 : ℂ) else 0
+  obtain ⟨u, hu⟩ := t.invariant_endomorphism k X g (by intro b l; simp [g,hf])
+  have hp : u ≫ u = u := by
+    apply (typeOne (D)).ι.map_injective
+    apply WeightModule.hom_ext
+    apply FiniteModuleRep.hom_ext
+    apply ModuleCat.hom_ext
+    apply X.obj.p.basis.ext
+    intro l
+    change u.hom.val.hom.hom (u.hom.val.hom.hom (X.obj.p.basis l)) = _
+    rw [hu,map_smul,hu]
+    change _ = u.hom.val.hom.hom (X.obj.p.basis l)
+    rw [hu]
+    unfold g
+    split <;> simp
+  rcases idempotent_trivial d u hp with h | h
+  · have e := hu i
+    rw [h] at e
+    change (0 : X.obj.obj.V) = _ at e
+    exact (X.obj.p.basis.ne_zero i (by simpa [g] using e.symm)).elim
+  · by_contra hn
+    have e := hu j
+    rw [h] at e
+    change X.obj.p.basis j = _ at e
+    exact X.obj.p.basis.ne_zero j (by simpa [g,hn] using e)
+
+/-- A function on degrees invariant under simple-root translations is
+constant on the support of any simple type-one module. -/
+theorem degree_invariant {α : Type*} (X : t.TypeOneModules k) [Simple X] (f : (I → ℤ) → α)
+    (hf : ∀ b i, f (b + t.cartan i) = f b) (a : I → ℤ) {x : X.obj.obj.V}
+    (hx : X.obj.p.proj a x = x) (hn : x ≠ 0) (j : X.obj.Index) :
+    f (X.obj.p.degree j) = f a := by
   obtain ⟨i,hi⟩ := degree_of_proj X hx hn
-  obtain ⟨r,hr⟩ := Y.cyclic (a := Y.p.degree i) (by simp) (Y.p.basis.ne_zero i) (Y.p.basis j)
-  have e := LinearMap.congr_fun (comm r).eq (Y.p.basis i)
-  rw [Module.End.mul_apply, Module.End.mul_apply, hr, diag, diag, map_smul, hr,
-    show Y.p.degree i = a from hi] at e
-  exact smul_left_injective ℂ (Y.p.basis.ne_zero j) e
+  rw [t.degree_invariant_of_indecomposable k X (indecomposable_of_simple _) f hf i j, hi]
 
 /-- The central phase of an integral weight at a coweight. -/
 def centralPhase (u : t.levelForm.lattice) (b : I → ℤ) : ℂ :=

@@ -26,31 +26,8 @@ local notation "A" => Weight t (k+2)
 
 theorem shiftedRow_shiftWeight (a : Fin t.rank → ℕ) :
     t.shiftedRow k (t.shiftWeight a) = t.character k a := by
-  let P := t.rootPairing ℝ
-  let F := t.levelForm
-  let κ := t.shiftedLevel k
-  let := F.action
-  let := F.quotientAction κ
-  let q : F.lattice → t.LevelGroup k := Submodule.Quotient.mk
-  let B := levelBicharacter F.form F.symmetric F.lattice κ
-  have hi (w : Weyl P) : sign P w⁻¹ = sign P w := by
-    apply mul_right_cancel₀ (show sign P w ≠ 0 from (Group.isUnit w).map (sign P) |>.ne_zero)
-    rw [← map_mul, inv_mul_cancel, map_one, sign_sq]
-  have inv := levelBicharacter_invariant F.form F.symmetric F.lattice κ
-    (fun (_ : t.WeylGroup) _ => rfl) (fun w x y => F.invariant w x y)
   funext b
-  let z := t.shiftWeight a
-  have e : evalWeight F.form κ b.shifted (t.translatedSum 0 z) =
-      kernel B (sign P) (q z) (q b.shifted) := by
-    rw [translatedSum, map_sum, kernel]
-    refine Finset.sum_congr rfl fun w _ => ?_
-    rw [evalWeight, Finsupp.linearCombination_single, zero_add, smul_eq_mul]
-    change _ * Complex.exp ((F.form b.shifted (w.val z) / κ : ℝ) *
-      (2 * (Real.pi : ℂ) * Complex.I)) = _
-    rw [F.symmetric.eq]
-    rfl
-  rw [shiftedRow, e, kernel_symmetric B (sign P) inv
-    (levelBicharacter_symmetric F.form F.symmetric F.lattice κ) hi]
+  rw [shiftedRow_kernel]
   rfl
 
 /-- The non-singular outer label in a linked pair has the negative of

@@ -96,7 +96,7 @@ theorem top_index [Simple X] (h : GradedHighest a.val X x) :
       Finsupp.smul_apply, smul_eq_mul] at e
     exact mul_ne_zero hn hi e.symm
 
-private theorem bound_orbit [Simple X] (h : GradedHighest a.val X x)
+theorem bound_orbit [Simple X] (h : GradedHighest a.val X x)
     (hX : X.HasIntegralWeights) (i : X.Index) (w : t.WeylGroup) :
     let b := t.dynkinCoordinates
       (t.onLattice w (t.dynkinCoordinates.symm (X.p.degree i)))

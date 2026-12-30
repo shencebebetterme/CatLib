@@ -8,6 +8,9 @@ module
 public import CatLib.Modular.WZW
 public import CatLib.Models.WZW.A1QuantumModel
 public import CatLib.Models.WZW.ADE
+public import CatLib.Models.WZW.AlcoveFusion
+public import CatLib.Models.WZW.TracePairing
+public import CatLib.Models.WZW.WeylLift
 public import CatLib.Models.WZW.QuantumSingleton
 public import CatLib.Models.WZW.Metaplectic.Anyons
 public import CatLib.Models.WZW.OddOrthogonal.Ising

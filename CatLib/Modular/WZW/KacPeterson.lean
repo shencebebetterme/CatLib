@@ -56,15 +56,12 @@ theorem normalizedS_symmetric (a b : Weight t k) :
   let P := t.rootPairing ℝ
   let := F.action
   let := F.quotientAction (t.shiftedLevel k)
-  have hi (w : Weyl P) : sign P w⁻¹ = sign P w := by
-    apply mul_right_cancel₀ (show sign P w ≠ 0 from (Group.isUnit w).map (sign P) |>.ne_zero)
-    rw [← map_mul, inv_mul_cancel, map_one, sign_sq]
   exact congrArg (weylScale (t.LevelGroup k) t.positiveCount * ·)
     (kernel_symmetric (levelBicharacter F.form F.symmetric F.lattice (t.shiftedLevel k))
       (sign P) (levelBicharacter_invariant F.form F.symmetric F.lattice (t.shiftedLevel k)
         (fun _ _ => rfl) (fun w x y => F.invariant w x y))
       (levelBicharacter_symmetric F.form F.symmetric F.lattice (t.shiftedLevel k))
-      hi (Submodule.Quotient.mk a.shifted) (Submodule.Quotient.mk b.shifted))
+      (weylSign_inv P) (Submodule.Quotient.mk a.shifted) (Submodule.Quotient.mk b.shifted))
 
 theorem normalizedS_unitary : t.normalizedS k ∈ Matrix.unitaryGroup _ ℂ := by
   let e := t.shiftedEquiv k

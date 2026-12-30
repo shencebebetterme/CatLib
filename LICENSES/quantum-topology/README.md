@@ -41,6 +41,14 @@ and finite generation predicate as in the cocommutative case. For diagrams
 with edges the [positive part](../../CatLib/HopfAlgebra/Cohomology/SkewFamily/PositivePart.lean)
 still requires root vector bases and power identities.
 
+R260–264 and R1205–1207 were compared with the tilting and unitarity
+statements. The [generated category](../../CatLib/Modular/WZW/TiltingClosure.lean),
+[quotient comparison](../../CatLib/Models/WZW/TiltingQuotient.lean),
+[Kac–Walton formula](../../CatLib/Models/WZW/KacWalton.lean) and
+[positive pairings](../../CatLib/Models/WZW/TracePairing.lean) use the
+CatLib WZW model at the standard parameter. The [WZW guide](../../CatLib/Modular/WZW/README.md)
+records the scope of the filtration, root-order and unitarity results.
+
 ## CatLib adaptations
 
 The 41 CatLib files consolidated into the subject modules below carried

@@ -244,6 +244,18 @@ theorem kacWalton (a b c : Weight t k)
   · funext y
     simpa only [Pi.mul_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using h y
 
+/-- The determinant of a Weyl element as an integer. -/
+def weylSign (w : t.WeylGroup) : ℤ :=
+  if sign (t.rootPairing ℝ) w = 1 then 1 else -1
+
+@[simp] theorem cast_weylSign (w : t.WeylGroup) :
+    (t.weylSign w : ℂ) = sign (t.rootPairing ℝ) w := by
+  have hw := sign_sq (t.rootPairing ℝ) w
+  rw [← sq, sq_eq_one_iff] at hw
+  rcases hw with hp | hn
+  · simp [weylSign, hp]
+  · norm_num [weylSign, hn]
+
 /-- Integrality follows from a decomposition with classical multiplicities.
 The signed sum alone makes no assertion of nonnegativity. -/
 theorem kacWalton_integral (a b c : Weight t k)
@@ -251,17 +263,10 @@ theorem kacWalton_integral (a b c : Weight t k)
     (h : ∀ y, t.character k a.val y * t.character k b.val y =
       ∑ x ∈ s, (m x : ℂ) * t.character k x y) :
     ∃ z : ℤ, t.verlinde k a b c = (z : ℂ) := by
-  let ε (w : t.WeylGroup) : ℤ := if sign (t.rootPairing ℝ) w = 1 then 1 else -1
-  have cast (w : t.WeylGroup) : (ε w : ℂ) = sign (t.rootPairing ℝ) w := by
-    have hw := sign_sq (t.rootPairing ℝ) w
-    rw [← sq, sq_eq_one_iff] at hw
-    rcases hw with hp | hn
-    · simp [ε, hp]
-    · norm_num [ε, hn]
   refine ⟨∑ x ∈ s, (m x : ℤ) *
-    ∑ w : t.WeylGroup, if t.affineRelated k w x c.val then ε w else 0, ?_⟩
+    ∑ w : t.WeylGroup, if t.affineRelated k w x c.val then t.weylSign w else 0, ?_⟩
   rw [t.kacWalton k a b c s m h]
-  simp only [Int.cast_sum, Int.cast_mul, Int.cast_natCast, apply_ite Int.cast, cast,
+  simp only [Int.cast_sum, Int.cast_mul, Int.cast_natCast, apply_ite Int.cast, cast_weylSign,
     Int.cast_zero]
 
 end CatLib.WZW.DynkinType

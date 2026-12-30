@@ -61,6 +61,11 @@ open LieTheory.Affine AlternatingFourier
 variable {ι M V : Type*} [AddCommGroup M] [Module ℝ M] [AddCommGroup V] [Module ℝ V]
   (P : RootPairing ι ℝ M V)
 
+/-- Inverting the linear part leaves the sign in a Weyl sum unchanged. -/
+theorem weylSign_inv [FiniteDimensional ℝ V] (w : Weyl P) : sign P w⁻¹ = sign P w := by
+  apply mul_right_cancel₀ ((Group.isUnit w).map (sign P)).ne_zero
+  rw [← map_mul, inv_mul_cancel, map_one, sign_sq]
+
 /-- A symmetric nondegenerate Weyl-invariant form integral on coroots.
 For the basic form the short coroots have squared length two. -/
 structure LevelForm extends P.flip.InvariantForm where
@@ -182,14 +187,11 @@ theorem matrix_unitary [Fintype (Weyl P)] [Fintype (F.GroupAt κ)]
   let e := chart P b F.lattice κ q (F.period b κ) F.stable (fun _ _ => rfl) nz
   have hs := stabilizer P b F.lattice κ q (F.period b κ) F.stable (fun _ _ => rfl)
     (F.translations κ) (Submodule.Quotient.mk_surjective _) nz
-  have hi (w : Weyl P) : sign P w⁻¹ = sign P w := by
-    apply mul_right_cancel₀ (show sign P w ≠ 0 from (Group.isUnit w).map (sign P) |>.ne_zero)
-    rw [← map_mul, inv_mul_cancel, map_one, sign_sq]
   refine normalizedMatrix_unitary (levelBicharacter F.form F.symmetric F.lattice κ)
     (sign P) (fun x : Interior P b F.lattice κ => q x.val) e (fun _ _ => rfl) hs
     (levelBicharacter_invariant F.form F.symmetric F.lattice κ (fun _ _ => rfl)
       (fun w x y => F.invariant w x y)) ?_
-    (levelBicharacter_symmetric F.form F.symmetric F.lattice κ) _ hi ?_ (weylScale_norm _ m)
+    (levelBicharacter_symmetric F.form F.symmetric F.lattice κ) _ (weylSign_inv P) ?_ (weylScale_norm _ m)
   · refine levelBicharacter_injective _ _ _ _ b.toCoweightBasis F.nondegenerate ?_
     rw [← corootSpan_eq b]
   · intro w

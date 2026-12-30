@@ -27,21 +27,8 @@ local notation "K" => le_trans (by decide : 1 ≤ 2) hk
 local notation "T" => a.integrableModule ⊗ Weight.integrableModule (adjoint hk)
 
 theorem exists_projection_ne {u : (T).obj.obj.V} (hu : u ≠ 0) :
-    ∃ i, (r.iso.hom ≫ biproduct.π r.obj i).hom.val.hom.hom u ≠ 0 := by
-  by_contra! h
-  let F := TypeOne.forget (E₈.quantumDatum k) ⋙ FiniteModuleRep.forget ℂ (E₈.restricted k)
-  have eq : ∑ j, (r.iso.hom ≫ biproduct.π r.obj j) ≫
-      (biproduct.ι r.obj j ≫ r.iso.inv) = 𝟙 (T) := by
-    simp only [Category.assoc, ← Preadditive.comp_sum]
-    simp_rw [← Category.assoc (biproduct.π r.obj _) (biproduct.ι r.obj _) r.iso.inv]
-    rw [← Preadditive.sum_comp,biproduct.total,Category.id_comp,r.iso.hom_inv_id]
-  have q := congrArg (fun g : (T) ⟶ (T) => (F.map g).hom u) eq
-  rw [F.map_sum,ModuleCat.hom_sum,LinearMap.sum_apply,F.map_id] at q
-  apply hu
-  refine q.symm.trans (Finset.sum_eq_zero fun j _ => ?_)
-  change (biproduct.ι r.obj j ≫ r.iso.inv).hom.val.hom.hom
-    ((r.iso.hom ≫ biproduct.π r.obj j).hom.val.hom.hom u) = 0
-  rw [h,map_zero]
+    ∃ i, (r.iso.hom ≫ biproduct.π r.obj i).hom.val.hom.hom u ≠ 0 :=
+  Weight.exists_projection_ne hu r.obj r.iso
 
 private theorem ordinary_highest (i : Fin r.n) (e : r.obj i ≅ (r.label i).closedModule (K))
     (x : Weight E₈ (k+2)) {u : (r.obj i).obj.obj.V}

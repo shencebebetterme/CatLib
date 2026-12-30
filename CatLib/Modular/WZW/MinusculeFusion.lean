@@ -38,6 +38,39 @@ theorem shiftedRow_shifted (a : Weight t k) :
   funext b
   rw [shiftedRow, eval_translatedSum, phase_zero, one_mul, characterBasis_apply, character_alcove]
 
+/-- The alternating Fourier kernel for any shifted lattice point,
+including a point on a wall or outside the dominant chamber. -/
+theorem shiftedRow_kernel (z : t.levelForm.lattice) (b : Weight t k) :
+    let F := t.levelForm
+    let κ := t.shiftedLevel k
+    letI := F.quotientAction κ
+    let q : F.lattice → t.LevelGroup k := Submodule.Quotient.mk
+    let B := levelBicharacter F.form F.symmetric F.lattice κ
+    t.shiftedRow k z b = weylScale (t.LevelGroup k) t.positiveCount *
+      kernel B (sign (t.rootPairing ℝ)) (q b.shifted) (q z) /
+        t.normalizedS k (Weight.vacuum t k) b := by
+  let P := t.rootPairing ℝ
+  let F := t.levelForm
+  let κ := t.shiftedLevel k
+  let := F.action
+  let := F.quotientAction κ
+  let q : F.lattice → t.LevelGroup k := Submodule.Quotient.mk
+  let B := levelBicharacter F.form F.symmetric F.lattice κ
+  have inv := levelBicharacter_invariant F.form F.symmetric F.lattice κ
+    (fun (_ : t.WeylGroup) _ => rfl) (fun w x y => F.invariant w x y)
+  have e : evalWeight F.form κ b.shifted (t.translatedSum 0 z) =
+      kernel B (sign P) (q z) (q b.shifted) := by
+    rw [translatedSum, map_sum, kernel]
+    apply Finset.sum_congr rfl
+    intro w _
+    rw [evalWeight, Finsupp.linearCombination_single, zero_add, smul_eq_mul]
+    change _ * Complex.exp ((F.form b.shifted (w.val z) / κ : ℝ) *
+      (2 * (Real.pi : ℂ) * Complex.I)) = _
+    rw [F.symmetric.eq]
+    rfl
+  rw [shiftedRow, e, kernel_symmetric B (sign P) inv
+    (levelBicharacter_symmetric F.form F.symmetric F.lattice κ) (weylSign_inv P)]
+
 theorem shiftedRow_upper_wall (z : t.levelForm.lattice)
     (hz : (t.rootPairing ℝ).root' (t.base ℝ).highestRoot z = (t.shiftedLevel k : ℝ)) :
     t.shiftedRow k z = 0 := by
@@ -57,24 +90,10 @@ theorem shiftedRow_upper_wall (z : t.levelForm.lattice)
     rw [P.coreflection_apply, sub_sub_cancel, show P.root' θ z = (κ : ℝ) from hz,
       inv_smul_smul₀ (show (κ : ℝ) ≠ 0 by exact_mod_cast (t.shiftedLevel_pos k).ne')]
     exact Submodule.subset_span (Set.mem_range_self _)
-  have hi (w : Weyl P) : sign P w⁻¹ = sign P w := by
-    apply mul_right_cancel₀ (show sign P w ≠ 0 from (Group.isUnit w).map (sign P) |>.ne_zero)
-    rw [← map_mul, inv_mul_cancel, map_one, sign_sq]
   have inv := levelBicharacter_invariant F.form F.symmetric F.lattice κ
     (fun (_ : t.WeylGroup) _ => rfl) (fun w x y => F.invariant w x y)
   funext b
-  have e : evalWeight F.form κ b.shifted (t.translatedSum 0 z) =
-      kernel B (sign P) (q z) (q b.shifted) := by
-    rw [translatedSum, map_sum, kernel]
-    apply Finset.sum_congr rfl
-    intro w _
-    rw [evalWeight, Finsupp.linearCombination_single, zero_add, smul_eq_mul]
-    change _ * Complex.exp ((F.form b.shifted (w.val z) / κ : ℝ) *
-      (2 * (Real.pi : ℂ) * Complex.I)) = _
-    rw [F.symmetric.eq]
-    rfl
-  rw [shiftedRow, e, kernel_symmetric B (sign P) inv
-    (levelBicharacter_symmetric F.form F.symmetric F.lattice κ) hi,
+  rw [shiftedRow_kernel,
     kernel_eq_zero_of_stabilizer B (sign P) inv fixed (sign_reflection P θ),
     mul_zero, zero_div, Pi.zero_apply]
 

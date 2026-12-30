@@ -6,6 +6,7 @@ Created: 2026-12-14 20:18:43 +08:00
 module
 
 public import CatLib.Modular.WZW.CharacterEvaluation
+public import CatLib.Modular.WZW.ProbeRotation
 
 /-! # Root-lattice grading of the character expansion
 
@@ -22,7 +23,6 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 600000
 variable {t : DynkinType} {k : ℕ} {G : Type} [AddCommGroup G]
   (p : (Fin t.rank → ℤ) →+ G) (hp : ∀ i, p (t.cartan i) = 0)
-local notation "D" => t.quantumDatum k
 include hp
 
 theorem DynkinType.grading_onLattice (w : t.WeylGroup) (x : t.levelForm.lattice) :
@@ -44,36 +44,9 @@ namespace Weight
 variable (a : Weight t k)
 local notation "X" => a.alcoveModule
 
-private theorem proj_grading {f : t.restricted k} (hf : f ∈ rootPart (D) .neg) (b : Fin t.rank → ℤ)
-    (hb : p a.degree ≠ p b) :
-    (X).p.proj b ((X).obj.ρ f a.alcoveVector) = 0 := by
-  revert b
-  refine rootPart_induction (D) .neg (P := fun g => ∀ b, p a.degree ≠ p b →
-    (X).p.proj b ((X).obj.ρ g a.alcoveVector) = 0) hf ?_ ?_ ?_ ?_
-  · intro b hb
-    rw [map_one, Module.End.one_apply]
-    have e := (X).p.projectors.apply_of_mem (b := a.degree) ⟨_,a.alcoveVector_highest.proj⟩ b
-    rw [ite_eq_right (fun h => hb (congrArg p h))] at e
-    exact e
-  · intro r g ih b hb
-    rw [map_smul, LinearMap.smul_apply, map_smul, ih b hb, smul_zero]
-  · intro f g ih ig b hb
-    rw [map_add, LinearMap.add_apply, map_add, ih b hb, ig b hb, add_zero]
-  · intro i n f ih b hb
-    rw [map_mul, Module.End.mul_apply, WeightModule.proj_dp, ih, map_zero]
-    have e : displacement (D) .neg i n = -(n • t.cartan i) := by
-      ext j
-      simp [DynkinType.displacement_neg]
-    rwa [e, sub_neg_eq_add, map_add, map_nsmul, hp, smul_zero, add_zero]
-
-theorem basis_grading (i : a.alcoveModule.Index) : p ((X).p.degree i) = p a.degree := by
-  by_contra hn
-  obtain ⟨r,hr⟩ := (X).cyclic a.alcoveVector_highest.proj a.alcoveVector_highest.ne_zero
-    ((X).p.basis i)
-  obtain ⟨f,hf,e⟩ := a.negative_action a.alcoveVector_highest.toBoundedHighest r
-  have h := a.proj_grading p hp hf _ (Ne.symm hn)
-  rw [e, hr, WeightBasis.proj_basis, ite_eq_left rfl] at h
-  exact (X).p.basis.ne_zero i h
+theorem basis_grading (i : a.alcoveModule.Index) : p ((X).p.degree i) = p a.degree :=
+  t.degree_invariant k a.integrableModule p (by intro b j; rw [map_add,hp,add_zero])
+    _ a.alcoveVector_highest.proj a.alcoveVector_highest.ne_zero i
 
 theorem characterCoefficient_grading (b : Weight t k) (h : p a.degree ≠ p b.degree) :
     a.characterCoefficient b = 0 := by

@@ -30,7 +30,8 @@ local notation "D" => t.quantumDatum k
 
 namespace Weight
 
-private theorem exists_projection_ne {X : t.TypeOneModules k} {x : X.obj.obj.V} (hx : x ≠ 0)
+/-- At least one summand detects any nonzero vector. -/
+theorem exists_projection_ne {X : t.TypeOneModules k} {x : X.obj.obj.V} (hx : x ≠ 0)
     {n : ℕ} (V : Fin n → t.TypeOneModules k) (e : X ≅ ⨁ V) :
     ∃ j, (e.hom ≫ biproduct.π V j).hom.val.hom.hom x ≠ 0 := by
   by_contra! h

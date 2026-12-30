@@ -6,6 +6,7 @@ Created: 2026-12-14 17:18:21 +08:00
 module
 
 public import CatLib.Models.WZW
+public import CatLib.FusionCategory.Unitarity.AssociatorGram
 
 /-! # WZW categories and modular data
 
@@ -125,8 +126,9 @@ in small cases. Both models have `.C`, `.labels`, `.line` and `.twist`.
 /-! ## Verlinde algebra and a multiplicity beyond rank one
 
 Complex structure constants come from the normalized character basis.
-The Kac–Walton result takes a classical character decomposition. In the
-concrete example the value two follows from the adjoint spectrum alone.
+The finite Weyl numerator determines the classical multiplicities.
+Folding them by the affine action computes intertwiner dimensions in
+both realizations. The formula with a supplied decomposition is retained.
 -/
 
 #check DynkinType.foldWeightsEquiv
@@ -136,8 +138,58 @@ concrete example the value two follows from the adjoint spectrum alone.
 #check DynkinType.verlinde_assoc
 #check DynkinType.verlinde_nat
 #check DynkinType.kacWalton
+#check Weight.tensorNumerator_expansion
+#check Weight.classicalMultiplicity_eq
+#check classicalMultiplicity_finrank
+#check Weight.affineRacah_finite
+#check Weight.rootRacah_coefficient
+#check Weight.kacWalton_finsum
+#check quantumModel_kacWalton
+#check AlcoveQuotient.kacWalton
+#check AlcoveQuotient.verlinde
 #check DynkinType.balancing
 #check A2Adjoint.multiplicity
+
+/-! ## Tensor summands before quotienting
+
+At the standard parameter take sums, duals, tensor products and summands
+of alcove modules. The negligible quotient is equivalent to the supported
+subcategory of the ambient quotient. Highest-weight existence here uses
+the fundamental weights occurring in the given weight.
+-/
+
+#check DynkinType.LongestAction.alcoveRibbon
+#check DynkinType.LongestAction.alcoveTensor_indecomposable_iff
+#check DynkinType.LongestAction.alcoveTensor_dim_ne_zero_iff
+#check DynkinType.LongestAction.alcoveTensor_negligible_iff
+#check DynkinType.LongestAction.exists_indecomposable_at_order
+#check DynkinType.LevelBound.bothFiltrations
+#check DynkinType.LongestAction.survivor_bothFiltrations
+#check exists_weyl_retract
+#check filteredComparison_equivalence
+#check alcoveQuotient_modular
+#check alcoveComparison
+#check alcoveComparison_twist
+#check alcoveQuotientLabels
+#check AlcoveQuotient.normalizedS
+
+/-! ## Positive forms and tensor products
+
+The comparison preserves the chosen adjoints and the original ribbon
+traces. On an object presentation the dagger respects binary tensor
+products and the braiding, twist and unit constraints are unitary.
+Associator unitarity is a separate condition.
+-/
+
+#check quantumModel_exists_dagger_forms_positive
+#check alcoveComparison_exists_dagger
+#check quantumModel_hasBinaryDagger
+#check alcoveQuotient_hasBinaryDagger
+#check quantumModel_hasStrictLeftDagger
+#check alcoveQuotient_hasStrictLeftDagger
+#check CatLib.DaggerCategory.gramDet_associator_of_unitary
+#check CatLib.Strictification.gramDet_append_letter
+#check CatLib.Strictification.tensor_powers_letter_adj
 
 /-! ## Quantum groups and highest vectors -/
 

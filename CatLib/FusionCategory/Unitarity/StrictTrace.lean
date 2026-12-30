@@ -36,7 +36,9 @@ def HasStrictModel (p : PivotalStructure C) : Prop :=
     E.functor.Additive ∧ E.functor.Linear ℂ ∧
     TensorCategory.IsUnitaryMonoidalEquivalence E.inverse ∧ p.PositivePairing E.inverse
 
-theorem rightTrace_id_of_positive (p : PivotalStructure C) (hs : p.IsSpherical)
+/-- Positivity identifies the scalar right trace independently of any adjoints. -/
+theorem rightTrace_id_of_positive {C : Type u} [Category.{v} C] [FusionCategory ℂ C]
+    (p : PivotalStructure C) (hs : p.IsSpherical)
     (hp : ∀ i : SimpleClass C, pivotalDimension ℂ p i.rep = (fusionFPDim ℂ i.rep : ℂ))
     (i : SimpleClass C) :
     p.rightTrace (𝟙 i.rep) = (fusionFPDim ℂ i.rep : ℂ) • 𝟙 (𝟙_ C) := by
@@ -44,6 +46,16 @@ theorem rightTrace_id_of_positive (p : PivotalStructure C) (hs : p.IsSpherical)
   exact congrArg End.asHom ((TensorCategory.unitEndEquiv C ℂ).apply_symm_apply (p.dim i.rep)).symm
 
 end PivotalStructure
+
+/-- Every C*-structure on the underlying linear category gives positive
+Hermitian forms for the positive ribbon. Tensor compatibility is not needed. -/
+theorem FusionCenter.PositiveRibbon.positivePairing {C : Type u} [Category.{v} C]
+    [BraidedFusionCategory ℂ C] [CStarCategory C] {r : RibbonStructure C}
+    (h : PositiveRibbon r) : r.toBraidingTwist.toPivotal.PositivePairing (𝟭 C) :=
+  r.toBraidingTwist.toPivotal.positivePairing_of_simple (fun i =>
+    ⟨_, fusionFPDim_rep_pos ℂ i,
+      r.toBraidingTwist.toPivotal.rightTrace_id_of_positive r.isTraceSpherical.isSpherical h i⟩)
+    (𝟭 C) (fun _ => rfl)
 
 namespace Strictification
 
