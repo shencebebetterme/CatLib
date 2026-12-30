@@ -148,6 +148,18 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   both local tests using the tame Frobenius relation in gln.
   `theorem11_of_open_tests` is conditional on this geometry and the
   three categorical inputs.
+* [ColoredTests](ColoredTests.lean) specializes this reduction to
+  [monic polynomials indexed by color](../../CatLib/FusionCategory/Frobenius/ColoredCoordinates.lean).
+  Given the classes of Frobenius on the chart and their
+  [pullbacks to polynomial curves](PolynomialLines.lean), the Chinese
+  remainder theorem supplies the interpolating curves. The
+  [bound on their punctures](PolynomialCuts.lean) includes infinity.
+  [GaloisDegree](GaloisDegree.lean) determines the degree at omitted
+  points. For [a rational branch](BranchTests.lean) it suffices to find
+  a conjugate of the mark in the inertia image. The theorem
+  `theorem11_of_colored_tests` still requires the geometric realization
+  of these maps, the two towers, the detecting sphere and the three
+  categorical inputs.
 * [`theorem11_of_marked`](MarkedTests.lean) **remains conditional**.
   The arithmetic input `ConfigurationTests` asks for compatible point
   lists, curves of bounded complexity mapping onto prescribed finite
@@ -181,6 +193,7 @@ lake build papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main \
   CatLib.FusionCategory.Frobenius.PrimeToInclusion \
   CatLib.FusionCategory.Frobenius.FiniteCurveGluing \
   CatLib.FusionCategory.Frobenius.FiniteConjugacy \
+  CatLib.FusionCategory.Frobenius.ColoredCoordinates \
   CatLib.FusionCategory.Frobenius.InertiaWeights \
   CatLib.FusionCategory.Frobenius.TorsionCover \
   CatLib.FusionCategory.Frobenius.CurveExpansion \

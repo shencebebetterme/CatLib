@@ -8,9 +8,9 @@ It proves the same universally quantified divisibility statement as
 [`Sphere.PeriodicFiniteFields`](../../CatLib/FusionCategory/Frobenius/FiniteFieldReduction.lean).
 The three other hypotheses on center braid blocks, the pentagon and
 higher boundary restrictions are unchanged. The general theorem remains conditional. The optional
-[`Gln.theorem11_of_marked`](../../integrations/gln/MarkedTests.lean)
-replaces the arithmetic input by geometric tests on specified profinite
-groups. No representations occur in those tests.
+[`Gln.theorem11_of_colored_tests`](../../integrations/gln/ColoredTests.lean)
+replaces the arithmetic input by geometric tests on a specific affine
+chart and profinite braid groups. No representations occur in those tests.
 
 ## From configurations to disk words
 
@@ -223,6 +223,40 @@ Hence [interpolation](../../integrations/gln/Interpolation.lean) of
 one point in each of finitely many distinct degrees suffices. A cost
 linear in the sum of these degrees suffices for the Rankin estimate
 because the extra points are fixed as the last degree tends to infinity.
+
+### The colored chart over a finite field
+
+The coordinates are the nonleading coefficients of one monic polynomial
+per color. Its degree is the multiplicity of that color. The excluded
+polynomial D is the resultant of the product and its derivative.
+[The chart](../../CatLib/FusionCategory/Frobenius/ColoredCoordinates.lean)
+has n coordinates. A tuple maps into the open exactly when the entries
+are distinct. The fibers on tuples are the orbits of color-preserving
+permutations. Over an algebraically closed field every point lifts.
+Over a finite field we include all separable products, including factors
+which do not split there.
+
+Given compatible [point classes](../../CatLib/FusionCategory/Frobenius/AffinePoints.lean)
+on the chart, take all rational points over each finite extension.
+Choose a primitive element of each prescribed extension. Their minimal
+polynomials have pairwise different degrees. [Chinese remaindering](../../CatLib/FusionCategory/Frobenius/AffineInterpolation.lean)
+gives a polynomial vector f of degree below the sum of the degrees.
+Evaluation at any prescribed point shows D(f) is nonzero. Its degree
+is bounded by the total degree of D times this sum. On the rational
+function field [the punctures](../../integrations/gln/PolynomialCuts.lean)
+consist of infinity and the prime divisors of D(f). Their degree sum
+minus two is at most the degree of D(f). This proves the required
+complexity bound for [polynomial maps](../../integrations/gln/PolynomialLines.lean).
+The geometric input for such a map consists of a continuous action of
+the absolute Galois group of the rational function field, unramified
+off the punctures, with the specified Frobenius classes there and finite
+tame inertia in the power quotient.
+
+At a rational branch, it suffices that inertia contain a conjugate of
+the prescribed meridian. [Chebotarev and finite constant extensions](../../integrations/gln/GaloisDegree.lean)
+determine the projection to the profinite integers at *every* place
+from the degrees on the open. We can therefore [supply the Frobenius
+lift](../../integrations/gln/BranchTests.lean) even at an omitted place.
 
 ### Imposing the meridian powers
 
@@ -539,16 +573,16 @@ within inertia groups leaving bounded inertia at the punctures. In
 this step the bound may also involve the residue characteristic.
 This constructs the lifts used in the induction.
 
-The [integrated statement](../../integrations/gln/MarkedTests.lean)
-`Gln.theorem11_of_marked` checks the axioms of the result.
-The missing arithmetic step is to realize geometric tests on the groups
-above. These include finite lists of point classes, a family of curves
-of controlled genus and ramification through each fixed point and
-every sufficiently high degree point, with a prescribed finite quotient
-in the image, and a tower for congruences. If these are constructed
-before imposing powers we also need the inertia tests for descent.
-For rigidity it remains to exhibit the open tower, the boundary
-specializations and a [detecting sphere](../../integrations/gln/RigidityGeometry.lean).
+The [integrated statement](../../integrations/gln/ColoredTests.lean)
+`Gln.theorem11_of_colored_tests` checks the axioms of the result.
+The missing step is to realize the Frobenius classes and pullbacks
+on the colored chart in the constructed Galois action. This includes
+identifying the meridians in inertia at rational branches, constructing
+the towers for congruences and cohomological comparison, and providing
+a [detecting sphere](../../integrations/gln/RigidityGeometry.lean).
+The classes and pullbacks can be chosen before both coefficient primes.
+The more general [marked tests](../../integrations/gln/MarkedTests.lean)
+also allow other choices of point classes and curves.
 [OpenConfigurationTests](../../integrations/gln/OpenBraidTests.lean)
 is a sufficient condition using interpolation and rational branches.
 The ordered cover handles the descent of the congruences. For H¹
@@ -577,5 +611,6 @@ operators and the cancellation of scalar endomorphisms. The
 [inertia client](../../Tests/FrobeniusInertia.lean) checks the cup pairing,
 weights and rigidity criterion. The [models client](../../Tests/FrobeniusModels.lean)
 checks prime-to-t quotients, cyclotomic powers and arithmetic squares.
-These clients
+The [affine client](../../Tests/FrobeniusAffine.lean) includes a nonsplit
+quadratic configuration over the field with three elements. These clients
 reject axioms outside the usual Lean foundations.
