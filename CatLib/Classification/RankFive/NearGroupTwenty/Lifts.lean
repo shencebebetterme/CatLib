@@ -5,7 +5,7 @@ Created: 2026-12-30 06:01:55 +08:00
 -/
 module
 
-public import CatLib.Classification.RankFive.KleinTwenty.Profile
+public import CatLib.Classification.RankFive.NearGroupTwenty.Profile
 public import CatLib.FusionCategory.Center.RelativeInductionWeight
 public import CatLib.FusionCategory.Grothendieck.SimpleMultiplicity
 public import CatLib.FusionCategory.Sphericalization.PositivePivot
@@ -20,7 +20,7 @@ some summand lies over just the prescribed line, with multiplicity one.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.RankFive.KleinTwenty
+namespace CatLib.RankFive.NearGroupTwenty
 open CategoryTheory MonoidalCategory ClosedSimpleClasses FusionCenter
 open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts centerRigid fusionCategory_center
@@ -30,9 +30,8 @@ set_option maxHeartbeats 1100000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 5000
 
-local notation "T" => Integral.Residual.klein20.record.rule
 variable {C : Type*} [Category* C] [FusionCategory ℂ C]
-    {e : Fin 5 ≃ SimpleClass C} (h : categoryTable ℂ e = T)
+    {e : Fin 5 ≃ SimpleClass C} (h : IsRule (categoryTable ℂ e))
 
 local notation "I" => SimpleClass C
 local notation "u" => fusionUnitClass (C := C) ℂ
@@ -143,4 +142,4 @@ theorem lift (zero : coeff b (X) = 0) (g : I) (hg : g ≠ X) :
   obtain ⟨w⟩ := iso
   rw [← fpDim_center_underlying,fusionFPDim_iso ℂ w,dimension_one h _ hg,one_pow]
 
-end CatLib.RankFive.KleinTwenty
+end CatLib.RankFive.NearGroupTwenty

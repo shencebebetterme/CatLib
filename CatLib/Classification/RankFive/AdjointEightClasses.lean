@@ -33,17 +33,16 @@ abbrev braidedRel : Setoid BraidedModel := BraidedRealization.braidedSetoid ℂ 
 abbrev ribbonRel : Setoid RibbonModel := RibbonRealization.ribbonSetoid ℂ _
 
 @[instance_reducible] def canonicalRibbon (M : BraidedModel) : RibbonStructure M.C :=
-  (LowRankModular.ribbon_of_rank_le_five
-    ((Nat.card_congr M.labels.symm).trans (Nat.card_fin 5)).le).some
+  (ribbon M.table_eq).some
 
 def braidedInvariant (M : BraidedModel) : ℂ := twistScalar ℂ (canonicalRibbon M) (M.labels 2)
 def ribbonInvariant (M : RibbonModel) : ℂ := twistScalar ℂ M.ribbon (M.labels 2)
 
 theorem braidedInvariant_forget (M : RibbonModel) :
     braidedInvariant M.toBraidedRealization = ribbonInvariant M := by
-  let := unique_pivot M.table_eq
+  let := (unique_ribbon M.table_eq).some
   exact congrArg (fun t => twistScalar ℂ t (M.labels 2))
-    ((RibbonStructure.subsingleton_of_unique_pivot M.C).elim _ _)
+    (Subsingleton.elim _ _)
 
 def model (σ : ℂ ≃+* ℂ) : RibbonModel := adjointEight.conjugate σ
 

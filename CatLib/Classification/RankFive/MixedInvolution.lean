@@ -207,7 +207,7 @@ theorem of_not_fixed (rank : Fintype.card I = 5) (unitOrder : Nat.card (Skeleton
   push Not at nf
   obtain ⟨i,hi,move⟩ := nf
   apply of_move rank _ i hi move
-  rw [HasTambaraYamagamiRules.pointed_dimension,unitOrder]
+  rw [ClosedSimpleClasses.fpDim_invertibles,unitOrder]
   norm_num
 
 end InvolutionOrbit

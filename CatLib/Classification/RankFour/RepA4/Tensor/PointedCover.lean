@@ -7,10 +7,8 @@ module
 
 public import CatLib.Classification.RankFour.RepA4.Tensor.Restriction
 public import CatLib.Classification.RankFour.RepA4.Rigidity
-public import CatLib.FusionCategory.Center.TransverseSimples
-public import CatLib.FusionCategory.Center.UnitHalfBraiding
+public import CatLib.FusionCategory.Grading.CentralPointed
 import CatLib.FusionCategory.NearIntegral.Complement
-import CatLib.FusionCategory.Finiteness.Pivotal
 
 /-! # The forgetful functor on invertibles of the center of an A₄ realization
 
@@ -35,37 +33,24 @@ variable {C : Type*} [Category* C] [FusionCategory ℂ C]
     {e : Fin 4 ≃ SimpleClass C} (h : categoryTable ℂ e = T)
 local notation "I" => SimpleClass C
 local notation "L" => SimpleClass (Center C)
-open ClosedSimpleClasses TensorIdentityAut
+open ClosedSimpleClasses
 attribute [local instance] ClosedSimpleClasses.fusionCategory
+
+theorem diagonal_support : (T).DiagonalSupport :=
+  fun i => ⟨1,(by decide : ∀ j, (T) j 1 1 ≠ 0) i⟩
 
 include h
 
 theorem central_unit {Z : Center C} (j : Z.1 ≅ 𝟙_ C) : Nonempty (Z ≅ 𝟙_ (Center C)) := by
   let := SimpleClass.fintype ℂ C
-  obtain ⟨s,⟨a⟩⟩ := exists_centralUnit Z j
-  obtain ⟨p,_⟩ := BalancedCover.spherical_of_weaklyIntegral C
-    (IsIntegralFusion.isWeaklyIntegral ℂ (integral h))
-  obtain rfl : s = 1 := p.parameterize.injective ((unique_pivot h).elim _ _)
-  exact ⟨a ≪≫ centralUnitOneIso⟩
+  exact diagonal_support.unit_lift h Z j
 
 variable [Fintype (SimpleClass C)] [Fintype (SimpleClass (Center C))]
 set_option quotPrecheck false
 local notation "P" => invertibles ℂ (Center C)
 local notation "F" => (P).property.ι ⋙ Center.forget C
 
-theorem pointed_forget_full : (F).Full := by
-  apply fullOn_iff.mp
-  apply (transversal_iff_fullOn ℂ (P).isTensor).mp
-  apply (transversal_iff_simple ℂ (P)).mpr
-  intro i hi ne
-  by_contra nz
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit ℂ
-  have inv : IsTensorInvertible i.rep := hi
-  let : Simple i.rep.1 := (inv.map (Center.forget C)).simple
-  obtain ⟨f,hf⟩ := Module.finrank_pos_iff_exists_ne_zero.mp (Nat.pos_of_ne_zero nz)
-  let := isIso_of_hom_simple hf
-  obtain ⟨a⟩ := central_unit h (Z := i.rep) (asIso f)
-  exact ne (SimpleClass.eq_of_iso (a ≪≫ (fusionUnitClassRepIso ℂ).symm))
+theorem pointed_forget_full : (F).Full := diagonal_support.pointed_forget_full h
 
 theorem pointed_forget_image (ff : (F).FullyFaithful) :
     FusionImage.classes ℂ (F) ff = invertibles ℂ C := by

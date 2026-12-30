@@ -6,6 +6,7 @@ Created: 2026-12-17 20:22:29 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.SimpleStabilizer
+public import CatLib.FusionCategory.Pointed.InvertibleLabels
 public import CatLib.FusionCategory.Dimension.NondegenerateCentralizer
 public import CatLib.FusionCategory.Dimension.Commuting
 public import CatLib.TensorCategory.Crossed.Faithful
@@ -31,17 +32,6 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Fusion
 local notation "B" => fusionBasedRingData (C := C) k
 local notation "γ" => fusionUniversalGrading k C
 local notation "P" => ClosedSimpleClasses.invertibles k C
-
-/-- The dimension of a subcategory supported on invertibles is its rank. -/
-theorem ClosedSimpleClasses.fpDim_eq_card_of_invertible (S : ClosedSimpleClasses k C)
-    (inv : ∀ i, S.mem i → IsTensorInvertible i.rep) :
-    S.fpDim = ((Finset.univ.filter S.mem).card : ℝ) := by
-  rw [S.fpDim_eq_sum]
-  have e : ∀ i ∈ Finset.univ.filter S.mem, fusionFPDim k i.rep ^ 2 = 1 := by
-    intro i hi
-    rw [fusionFPDim_rep_of_invertible k i (inv i (Finset.mem_filter.mp hi).2), one_pow]
-  rw [Finset.sum_congr rfl e]
-  simp
 
 namespace HasGeneralizedTambaraYamagamiRules
 

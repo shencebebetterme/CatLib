@@ -122,7 +122,7 @@ open HasGeneralizedTambaraYamagamiRules
 #check HasTambaraYamagamiRules.near_integral
 #check HasTambaraYamagamiRules.tannakian_center
 #check HasTambaraYamagamiRules.transparent_iff_self_braiding
-#check HasTambaraYamagamiRules.pointed_dimension
+#check ClosedSimpleClasses.fpDim_invertibles
 #check HasTambaraYamagamiRules.unit_kernel
 #check HasTambaraYamagamiRules.unit_surjective
 #check HasTambaraYamagamiRules.card_target_units

@@ -5,6 +5,7 @@ Created: 2026-12-30 04:10:36 +08:00
 -/
 module
 
+public import CatLib.Modular.TrivialTwist
 public import CatLib.FusionCategory.Grothendieck.IntegralCharacter
 public import CatLib.Models.RankFive.Lpr24.Dimension
 public import CatLib.FusionCategory.Braid.DualCrossing
@@ -117,9 +118,7 @@ private theorem cen (i : Fin 5) (p : 0 < table .lpr24 3 4 i) :
 
 include h in
 private theorem tg (r : RibbonStructure C) : twistScalar ℂ r (e 1) = 1 :=
-  DegreeTwo.twist_one r
-    (line e h)
-    (cen e h 2 (by decide)) (tensor_line e h 2 2 (by decide)).some
+  DegreeTwo.twist_one r (cen e h 2 (by decide)) (tensor_line e h 2 2 (by decide)).some
 
 include h in
 private theorem scalar (r : RibbonStructure C) (pos : PositiveRibbon r) :
@@ -180,27 +179,17 @@ include h in
 theorem impossible : False := by
   obtain ⟨r,pos⟩ := positive e h
   obtain ⟨tw,neg⟩ := scalar e h r pos
-  have trivial (A : C) : r.θ.hom.app A = 𝟙 _ := by
-    change r.θ.hom.app A = 𝟙 A
-    apply hom_ext_from_simple ℂ
-    intro i u
-    have ni : u ≫ r.θ.hom.app A = r.θ.hom.app i.rep ≫ u := r.θ.hom.naturality _
-    rw [ni,← twistScalar_smul_id ℂ r i,tw i,one_smul]
-    simp only [Functor.id_obj,Category.id_comp,Category.comp_id]
+  have trivial := twist_one_of_simples ℂ r tw
   let sym : SymmetricCategory C :=
     { toBraidedCategory := inferInstance
-      symmetry := by
-        intro A B
-        have eq := r.tensor A B
-        simp only [trivial,Functor.id_obj,id_tensorHom,whiskerLeft_id,Category.comp_id] at eq
-        exact eq.symm }
+      symmetry := symmetric_of_twist_one ℂ r tw }
   have pos' : IsPositiveSymmetricOver ℂ C := by
     intro i
     obtain ⟨j,rfl⟩ := e.surjective i
     refine ⟨Lpr24.dimension j,?_⟩
     have q := pos (e j)
     change quantumDimension ℂ (r.θ.hom.app (e j).rep ≫ (drinfeldIso (e j).rep).hom) = _ at q
-    rw [trivial,Category.id_comp,dim e h] at q
+    erw [trivial,Category.id_comp,dim e h] at q
     rw [symmetricDimension_eq_drinfeldDimension]
     exact q.trans (by simp)
   let : HasSchurDecomposition C := IsMultifusionCategory.schur ℂ

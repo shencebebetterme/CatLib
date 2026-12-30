@@ -5,7 +5,7 @@ Created: 2026-12-29 12:41:34 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.FusionChannels.GeneratorRecognition
+public import CatLib.FusionCategory.FusionChannels.FamilyRecognition
 public import CatLib.FusionCategory.Frobenius.ActionTower
 
 /-! # Strong monoidality detected on powers of a self-dual generator
@@ -55,26 +55,11 @@ theorem Dual.monoidal_of_powers [CharZero k] [Simple X] [ExactPairing X X] [Exac
     (apart : ∀ n, ∀ f : tower X n ⟶ tower X (n+1), f = 0)
     (cover : ∀ i : SimpleClass C, ∃ n, Nonempty (Retract i.rep (tower X n))) :
     Nonempty F.Monoidal := by
-  obtain ⟨u,t⟩ := extend_family e P.power cover (d.full_pair step apart)
-  have tensor (A : C) (n m : ℕ) :
-      (u.hom.app A).app (tower X n ⊗ tower X m) =
-        (((P.power n).mul (P.power m)).μ e A).hom := by
-    obtain ⟨v,w,p⟩ := P.concat n m
-    have hl : ((P.power n).mul (P.power m)).Lifts (P.power (n+m)) v.hom := ⟨_,p⟩
-    apply (cancel_mono (F.map (A ◁ v.hom))).mp
-    erw [← ChannelComparison.Labels.natR F u A v.hom]
-    change _ ≫ (u.hom.app A).app (tower X (n+m)) = _
-    rw [t]
-    exact hl.natural e A
-  have a := association_of_family u (tower X) cover (by
-    intro A n m
-    change (u.hom.app A).app _ ▷ _ ≫ (u.hom.app _).app _ ≫ _ =
-      _ ≫ F.obj A ◁ (u.hom.app _).app _ ≫ (u.hom.app _).app _
-    rw [t,t,t]
-    erw [tensor]
-    exact ((P.power n).μ_mul e (P.power m) A).symm)
-  exact ⟨(coreMonoidalOfAssociativity F e (fun A B => (u.app A).app B)
-    (ChannelComparison.Labels.natural F u) a).toMonoidal⟩
+  have gen (n : ℕ) : Spanned P.power (P.power n) := fun i => d.full_pair step apart i n
+  apply monoidal_of_spanned e P.power cover gen
+  intro n m
+  obtain ⟨v,w,p⟩ := P.concat n m
+  exact (gen (n+m)).of_iso p
 
 /-- The equivalent criterion for the right-parenthesized fusion graph. -/
 theorem Dual.monoidal_of_levels [CharZero k] [Simple X] [ExactPairing X X] [ExactPairing Y Y]

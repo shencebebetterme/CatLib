@@ -85,7 +85,7 @@ private theorem dual_pair (p : Equiv.Perm Label)
     ∀ i, ¬ allows (RankFive.table .lpr24) i i 0 → i = 3 ∨ i = 4) _ h
 
 /-- The phase classification for the non-self-dual dimension-24 rule. -/
-def invariant : BinaryPhase (table_laws .lpr24) where
+def invariant : BinaryPhase (table_laws .lpr24) (-1) where
   free := by decide +kernel
   phase F := diagonal F 3
   square := diagonal_sq

@@ -7,7 +7,7 @@ module
 
 public import CatLib.TensorCategory.Deequivariantization.Modularization
 public import CatLib.FusionCategory.Grading.TambaraYamagamiModularization
-public import CatLib.CategoryTheory.Monoidal.InvertibleClasses
+public import CatLib.FusionCategory.Pointed.InvertibleLabels
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 /-! # Invertible classes in dominant Tambara–Yamagami images -/
@@ -22,38 +22,6 @@ set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1100000
 set_option maxRecDepth 4000
 open ClosedSimpleClasses
-section
-variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
-local notation "U" => (Skeleton C)ˣ
-set_option backward.isDefEq.respectTransparency false
-include k
-
-/-- Invertible simple labels are exactly the units of the skeleton. -/
-def _root_.CatLib.ClosedSimpleClasses.invertibleLabelsEquiv [Fintype (SimpleClass C)] :
-    (invertibles k C).Label ≃ (U) := by
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
-  let f (i : (invertibles k C).Label) :=
-    ((isTensorInvertible_iff_isUnit i.val.rep).mp i.property).unit
-  refine Equiv.ofBijective f ⟨?_,?_⟩
-  · intro i j e
-    have w : toSkeleton i.val.rep = toSkeleton j.val.rep := congrArg Units.val e
-    exact Subtype.ext (SimpleClass.eq_of_nonempty_rep_iso (toSkeleton_eq_toSkeleton_iff.mp w))
-  intro u
-  let X := (fromSkeleton C).obj u.val
-  have hx : toSkeleton X = u := toSkeleton_fromSkeleton_obj _
-  have inv := (isTensorInvertible_iff_isUnit X).mpr (hx ▸ u.isUnit)
-  let := inv.simple
-  refine ⟨⟨.of X,inv.of_iso (SimpleClass.repOfIso X).symm⟩,?_⟩
-  exact Units.ext ((toSkeleton_eq_toSkeleton_iff.mpr ⟨SimpleClass.repOfIso X⟩).trans hx)
-
-theorem pointed_dimension [Fintype (SimpleClass C)] :
-    (invertibles k C).fpDim = (Nat.card (U) : ℝ) := by
-  rw [fpDim_eq_card_of_invertible k _ (fun _ a => a),
-    ← Nat.card_congr (invertibleLabelsEquiv k (C := C)),
-    Nat.card_eq_fintype_card,Fintype.card_subtype]
-
-end
-
 variable (k : Type*) [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Category* D]
   [BraidedFusionCategory k C] [BraidedFusionCategory k D]
 local notation "U" => (Skeleton C)ˣ
@@ -116,7 +84,7 @@ theorem card_target_units : Nat.card (V) = 2 := by
   have ni := mt (h.integral_iff_pointed k J dom nd).mp np
   have dim := (h.ising_of_not_integral k J dom nd ni).1
   have g := h.of_dominant k J dom np
-  rw [g.global_eq_twice_pointed k,pointed_dimension] at dim
+  rw [g.global_eq_twice_pointed k,fpDim_invertibles] at dim
   have eq : (Nat.card (V) : ℝ) = 2 := by linarith
   exact_mod_cast eq
 

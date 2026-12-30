@@ -5,6 +5,7 @@ Created: 2026-12-18 21:15:41 +08:00
 -/
 module
 
+public import CatLib.Modular.TrivialTwist
 public import CatLib.FusionCategory.Braid.Dichotomy
 public import CatLib.FusionCategory.Grading.TambaraYamagamiFermion
 public import CatLib.FusionCategory.Dimension.RegularHom
@@ -87,24 +88,12 @@ section Complex
 variable {D : Type*} [Category* D] [BraidedFusionCategory ℂ D]
 
 theorem twist_one (r : RibbonStructure D) {g a : SimpleClass D}
-    (hg : IsTensorInvertible g.rep) (c : Centralizes g.rep a.rep)
-    (u : g.rep ⊗ a.rep ≅ a.rep) : twistScalar ℂ r g = 1 := by
-  let := hg.isEquivalence_tensorLeft
-  let : Simple (g.rep ⊗ a.rep) := simple_obj (tensorLeft g.rep) a.rep
-  have eq : r.θ.hom.app (g.rep ⊗ a.rep) = g.rep ◁ r.θ.hom.app a.rep := by
-    apply (cancel_mono u.hom).mp
-    erw [← show u.hom ≫ r.θ.hom.app a.rep =
-        r.θ.hom.app (g.rep ⊗ a.rep) ≫ u.hom from r.θ.hom.naturality u.hom,
-      ← twistScalar_smul_id ℂ r a, MonoidalLinear.whiskerLeft_smul,whiskerLeft_id,
-      Linear.smul_comp, Linear.comp_smul, Category.id_comp, Category.comp_id]
-  change (doubleBraiding g.rep a.rep).hom = 𝟙 _ at c
-  rw [r.tensor,c,Category.id_comp,← twistScalar_smul_id ℂ r g,MonoidalCategory.tensorHom_def,
-    MonoidalLinear.smul_whiskerRight,id_whiskerRight,Linear.smul_comp,Category.id_comp] at eq
-  have ne : g.rep ◁ r.θ.hom.app a.rep ≠ 0 := by
-    intro z
-    exact id_nonzero (g.rep ⊗ a.rep) ((IsIso.hom_inv_id (g.rep ◁ r.θ.hom.app a.rep)).symm.trans
-      ((congrArg (· ≫ inv (g.rep ◁ r.θ.hom.app a.rep)) z).trans Limits.zero_comp))
-  exact smul_left_injective ℂ ne (eq.trans (one_smul ℂ _).symm)
+    (c : Centralizes g.rep a.rep) (u : g.rep ⊗ a.rep ≅ a.rep) :
+    twistScalar ℂ r g = 1 := by
+  apply FusionCenter.twist_one_of_fixed_channel ℂ r c (u := u.inv)
+  intro z
+  apply id_nonzero a.rep
+  rw [← u.inv_hom_id,z,Limits.zero_comp]
 
 /-- No self-duality assumption is needed. Outside the nilpotent case a
 transparent boson of order two fixes every simple of dimension two. -/
@@ -119,7 +108,7 @@ theorem common_boson (s : Small ℂ D) (hn : ¬ IsNilpotentFusion D) :
     (invertible_occurs_dual_iff ℂ hg j).mp (fix j hj)
   obtain ⟨r,pos⟩ := pseudoUnitary_iff_positiveRibbon.mp
     (IntrinsicSphericalization.pseudoUnitary_of_weaklyIntegral (s.integral.isWeaklyIntegral ℂ))
-  have t := twist_one r hg (centralizes_entry hg aX) (f a ha).some
+  have t := twist_one r (centralizes_entry hg aX) (f a ha).some
   refine ⟨g,hg,ng,square_unit s ha aX hg ng gX,?_,?_,f⟩
   · rw [pos.self_braiding_eq_twist g (fusionFPDim_rep_of_invertible ℂ g hg),t,one_smul]
   · apply (transparent_iff_simple ℂ _).mpr

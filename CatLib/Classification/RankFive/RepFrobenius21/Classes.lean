@@ -6,6 +6,7 @@ Created: 2026-12-30 05:02:17 +08:00
 module
 
 public import CatLib.Classification.RankFive.Integral.SymmetricRecognition
+public import CatLib.Classification.BraidedModelResize
 public import CatLib.Models.RankFive.CenterlessAffine
 public import CatLib.FusionCategory.Braid.ConstantTwist
 
@@ -70,24 +71,26 @@ end
 theorem models : BraidedModels (R).symmetricModel :=
   (R).symmetric_models support (fun P => symmetric P.table_eq) recognized
 
+universe u v
+
 def braidedClasses :
-    Quotient (BraidedRealization.braidedSetoid.{1,0} ℂ (table_laws .repFrobenius21)) ≃ Unit :=
-  models.braidedClasses
+    Quotient (BraidedRealization.braidedSetoid.{u,v} ℂ (table_laws .repFrobenius21)) ≃ Unit :=
+  (BraidedModels.resize.{u,v} models).braidedClasses
 
 def ribbonClasses :
-    Quotient (RibbonRealization.ribbonSetoid.{1,0} ℂ (table_laws .repFrobenius21)) ≃ Unit :=
-  models.ribbonClasses support
+    Quotient (RibbonRealization.ribbonSetoid.{u,v} ℂ (table_laws .repFrobenius21)) ≃ Unit :=
+  (BraidedModels.resize.{u,v} models).ribbonClasses support
 
 theorem card_braided :
-    Nat.card (Quotient (BraidedRealization.braidedSetoid.{1,0} ℂ (table_laws .repFrobenius21))) = 1 :=
-  models.card_braided.trans (by simp)
+    Nat.card (Quotient (BraidedRealization.braidedSetoid.{u,v} ℂ (table_laws .repFrobenius21))) = 1 :=
+  (BraidedModels.resize.{u,v} models).card_braided.trans (by simp)
 
 theorem card_ribbon :
-    Nat.card (Quotient (RibbonRealization.ribbonSetoid.{1,0} ℂ (table_laws .repFrobenius21))) = 1 :=
-  (models.card_ribbon support).trans (by simp)
+    Nat.card (Quotient (RibbonRealization.ribbonSetoid.{u,v} ℂ (table_laws .repFrobenius21))) = 1 :=
+  ((BraidedModels.resize.{u,v} models).card_ribbon support).trans (by simp)
 
 theorem forgetRibbon_bijective :
-    Function.Bijective (RibbonRealization.forgetRibbon.{1,0} ℂ (table_laws .repFrobenius21)) :=
-  models.forget_bijective support
+    Function.Bijective (RibbonRealization.forgetRibbon.{u,v} ℂ (table_laws .repFrobenius21)) :=
+  (BraidedModels.resize.{u,v} models).forget_bijective support
 
 end CatLib.RankFive.RepFrobenius21

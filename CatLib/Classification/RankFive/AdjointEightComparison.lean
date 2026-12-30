@@ -38,35 +38,64 @@ variable {A B : Type*} [Category* A] [Category* B] [FusionCategory ℂ A]
     {f : Fin 5 ≃ SimpleClass B} (g : categoryTable ℂ f = R)
 
 include h in
-theorem unique_pivot : Subsingleton (PivotalStructure A) := by
-  apply subsingleton_pivotal_of_full_square ℂ (e 2)
-  intro i
+/-- The middle simple is a tensor generator and its square contains
+each simple with multiplicity one. -/
+theorem full_square (i : SimpleClass A) :
+    Module.finrank ℂ (i.rep ⟶ (e 2).rep ⊗ (e 2).rep) = 1 := by
   obtain ⟨j,rfl⟩ := e.surjective i
-  exact Module.finrank_pos_iff_exists_ne_zero.mp
-    (show 0 < categoryTable ℂ e 2 2 j by
-      rw [h]
-      exact (by decide : ∀ j, 0 < R 2 2 j) j)
+  change categoryTable ℂ e 2 2 j = 1
+  rw [h]
+  exact (by decide +kernel : ∀ j, R 2 2 j = 1) j
+
+include h in
+theorem unique_pivot : Subsingleton (PivotalStructure A) :=
+  subsingleton_pivotal_of_full_square ℂ (e 2) fun i =>
+    Module.finrank_pos_iff_exists_ne_zero.mp (by rw [full_square h i]; decide)
+
+private theorem rigid_table (v w : Fin 5 ≃ SimpleClass B)
+    (a : categoryTable ℂ v = R) (b : categoryTable ℂ w = R) (i : Fin 5) : v i = w i := by
+  let p := v.trans w.symm
+  have eq (x y z : Fin 5) : R (p x) (p y) (p z) = R x y z := by
+    calc
+      _ = categoryTable ℂ w (p x) (p y) (p z) := by rw [b]
+      _ = categoryTable ℂ v x y z := by
+        simp only [categoryTable,p,Equiv.trans_apply,Equiv.apply_symm_apply]
+      _ = R x y z := by rw [a]
+  have sum : ∑ j, R (p i) (p i) j = ∑ j, R i i j := by
+    rw [← Equiv.sum_comp p (fun j => R (p i) (p i) j)]
+    exact Finset.sum_congr rfl fun j _ => eq i i j
+  have fixed : p i = i :=
+    (by decide +kernel : ∀ x y, R x x x = R y y y →
+      (∑ j, R x x j) = (∑ j, R y y j) → x = y) _ _ (eq i i i) sum
+  exact (show v i = w (p i) by simp [p]).trans (congrArg w fixed)
+
+include h g in
+/-- Self-multiplicity and the length of the square distinguish all five simples. -/
+theorem map_labels (E : A ≌ B) [E.functor.Additive] [E.functor.Linear ℂ]
+    [E.functor.Monoidal] (i : Fin 5) :
+    SimpleClass.mapEquivalence E.functor (e i) = f i :=
+  rigid_table (e.trans (SimpleClass.equivOfEquivalence E)) f
+    ((categoryTable_of_equivalence E e).trans h) g i
 
 include h g in
 /-- Label two is preserved even by a tensor equivalence with no specified braiding. -/
 theorem map_fixed (E : A ≌ B) [E.functor.Additive] [E.functor.Linear ℂ] [E.functor.Monoidal] :
-    SimpleClass.mapEquivalence E.functor (e 2) = f 2 := by
-  let v := e.trans (SimpleClass.equivOfEquivalence E)
-  have r : categoryTable ℂ v = R := (categoryTable_of_equivalence E e).trans h
-  obtain ⟨i,p⟩ := f.surjective (v 2)
-  have all (j : Fin 5) : 0 < R i i j := by
-    obtain ⟨k,hk⟩ := v.surjective (f j)
-    rw [← g]
-    change 0 < fusionMultiplicity ℂ (f i).rep (f i).rep (f j).rep
-    rw [p,← hk]
-    change 0 < categoryTable ℂ v 2 2 k
-    rw [r]
-    exact (by decide : ∀ k, 0 < R 2 2 k) k
-  have eq := (by decide : ∀ i, (∀ j, 0 < R i i j) → i = 2) i all
-  subst i
-  exact p.symm
+    SimpleClass.mapEquivalence E.functor (e 2) = f 2 :=
+  map_labels h g E 2
 
 variable [BraidedCategory A] [BraidedCategory B] (r : RibbonStructure A) (s : RibbonStructure B)
+
+include h in
+/-- Every braiding on a realization admits a unique compatible ribbon structure. -/
+theorem unique_ribbon : Nonempty (Unique (RibbonStructure A)) := by
+  let := BraidedFusionCategory.ofExisting ℂ A
+  let := unique_pivot h
+  obtain ⟨r⟩ := LowRankModular.ribbon_of_rank_le_five (C := A)
+    ((Nat.card_congr e.symm).trans (Nat.card_fin 5)).le
+  exact ⟨@uniqueOfSubsingleton _ (RibbonStructure.subsingleton_of_unique_pivot A) r⟩
+
+include h in
+theorem ribbon : Nonempty (RibbonStructure A) := ⟨(unique_ribbon h).some.default⟩
 
 /-- The twist on the full square is the common generator twist of a
 Fibonacci square whose order-two equivariantization recovers the category. -/

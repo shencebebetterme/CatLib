@@ -89,6 +89,32 @@ theorem central_fibonacci :
     exact ⟨w.symm⟩
   · rwa [GrothendieckRing.of_biprod,GrothendieckRing.of_unit]
 
+attribute [local instance] FusionCategory.center
+
+/-- An eigenvalue on the central splitting detects the intrinsic monodromy
+because the underlying trivalent Hom space is a line. -/
+theorem trivalent_monodromy (j : SimpleClass (Center C)) (w : j.rep.1 ≅ (e 1).rep)
+    (S : Fibonacci.Split j.rep) {t : ℂ}
+    (ev : S.tr ≫ (doubleBraiding j.rep j.rep).hom = t • S.tr) :
+    HasCentralMonodromy (e 1).rep t := by
+  refine HasCentralMonodromy.of_iso ?_ w.symm
+  let f : j.rep.1 ⟶ j.rep.1 ⊗ j.rep.1 := S.tr.f
+  have nz : f ≠ 0 := by
+    let := Simple.of_iso w
+    intro h0
+    have split : f ≫ S.mul.f = 𝟙 j.rep.1 := congrArg Center.Hom.f S.tr_mul
+    exact id_nonzero j.rep.1 (by simpa [h0] using split.symm)
+  have one : Module.finrank ℂ (j.rep.1 ⟶ j.rep.1 ⊗ j.rep.1) = 1 := by
+    rw [(Linear.homCongr ℂ w (w ⊗ᵢ w)).finrank_eq]
+    change categoryTable ℂ e 1 1 1 = 1
+    rw [h]
+    decide +kernel
+  refine ⟨j.rep.2,fun g => ?_⟩
+  obtain ⟨a,rfl⟩ := (finrank_eq_one_iff_of_nonzero' f nz).mp one g
+  have ef : f ≫ (j.rep.2.β j.rep.1).hom ≫ (j.rep.2.β j.rep.1).hom = t • f :=
+    congrArg Center.Hom.f ev
+  rw [Linear.smul_comp,ef,smul_comm]
+
 /-- The trivalent self-monodromy on the lift is a primitive fifth root.
 Its inverse sum reads off the spherical dimension of the Fibonacci label. -/
 theorem phase_relation (p : PivotalStructure C) (hs : p.IsSpherical) :
@@ -103,24 +129,8 @@ theorem phase_relation (p : PivotalStructure C) (hs : p.IsSpherical) :
   let r := ribbonCenterOfSpherical ℂ p hs
   have ht : CenterTwistInducedBy p r.toBraidingTwist := centerBraidingTwist_induced p
   obtain ⟨t,prim,eq,ev⟩ := Fibonacci.Split.trivalent_phase r j dim u
-  refine ⟨t,prim,HasCentralMonodromy.of_iso ?_ w.symm,?_⟩
-  · let S := Fibonacci.Split.ofIso u
-    let f : j.rep.1 ⟶ j.rep.1 ⊗ j.rep.1 := S.tr.f
-    have nz : f ≠ 0 := by
-      let := Simple.of_iso w
-      intro h0
-      have split : f ≫ S.mul.f = 𝟙 j.rep.1 := congrArg Center.Hom.f S.tr_mul
-      exact id_nonzero j.rep.1 (by simpa [h0] using split.symm)
-    have one : Module.finrank ℂ (j.rep.1 ⟶ j.rep.1 ⊗ j.rep.1) = 1 := by
-      rw [(Linear.homCongr ℂ w (w ⊗ᵢ w)).finrank_eq]
-      change categoryTable ℂ e 1 1 1 = 1
-      rw [h]
-      decide +kernel
-    refine ⟨j.rep.2,fun g => ?_⟩
-    obtain ⟨a,rfl⟩ := (finrank_eq_one_iff_of_nonzero' f nz).mp one g
-    have ef : f ≫ (j.rep.2.β j.rep.1).hom ≫ (j.rep.2.β j.rep.1).hom = t • f :=
-      congrArg Center.Hom.f ev
-    rw [Linear.smul_comp,ef,smul_comm]
+  refine ⟨t,prim,?_,?_⟩
+  · exact trivalent_monodromy h j w (Fibonacci.Split.ofIso u) ev
   · rw [centerDimension_eq_pivotalDimension p r ht] at eq
     have eq' : pivotalDimension ℂ p j.rep.1 = pivotalDimension ℂ p (e 1).rep :=
       congrArg (TensorCategory.unitEndEquiv (k := ℂ) (C := C)).symm (pivotalDimension_iso p w)

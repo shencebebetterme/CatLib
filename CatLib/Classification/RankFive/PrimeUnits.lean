@@ -7,7 +7,7 @@ module
 
 public import CatLib.Classification.RankFive.IntegralSubcategory
 public import CatLib.FusionCategory.Grading.SmallOrbits
-public import CatLib.FusionCategory.Grading.TambaraYamagamiUnits
+public import CatLib.FusionCategory.Pointed.InvertibleLabels
 public import CatLib.FusionCategory.NearIntegral.Divisibility
 
 /-! # The actions of three and four invertibles at rank five
@@ -42,7 +42,7 @@ include rank
 theorem fixed_three (unitOrder : Nat.card (Skeleton C)ˣ = 3) :
     ∀ i : I, ¬ IsTensorInvertible i.rep → (P) ≤ leftStabilizer ℂ i.rep :=
   fixes_of_small_complement Nat.prime_three
-    ((HasTambaraYamagamiRules.pointed_dimension ℂ).trans (by rw [unitOrder])) (by omega)
+    ((ClosedSimpleClasses.fpDim_invertibles ℂ).trans (by rw [unitOrder])) (by omega)
 
 theorem four_mass {x : I} (mem : ∀ i, i ≠ x → fusionFPDim ℂ i.rep = 1) :
     ∑ i ∈ Finset.univ.erase x, fusionFPDim ℂ i.rep ^ 2 = 4 := by

@@ -5,13 +5,13 @@ Created: 2026-12-30 06:06:52 +08:00
 -/
 module
 
-public import CatLib.Classification.RankFive.KleinTwenty.Lifts
+public import CatLib.Classification.RankFive.NearGroupTwenty.Lifts
 public import CatLib.FusionCategory.Codegree.PositivePivot
 public import CatLib.FusionCategory.Core.Nondegenerate
 public import CatLib.FusionCategory.Dimension.RowCentralizer
 public import CatLib.FusionCategory.Grading.SimpleStabilizer
 
-/-! # The central Tannakian subcategory in the Klein case
+/-! # The central Tannakian subcategory for maximal near groups of dimension twenty
 
 Every invertible fixes the negative-character summand by the overlap
 formula and centralizes it by the transferred character. The stabilizer
@@ -20,7 +20,7 @@ therefore lies in its own centralizer, with positive symmetry.
 
 @[expose] public section
 noncomputable section
-namespace CatLib.RankFive.KleinTwenty
+namespace CatLib.RankFive.NearGroupTwenty
 open CategoryTheory MonoidalCategory ClosedSimpleClasses FusionCenter
 open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts centerRigid fusionCategory_center
@@ -30,9 +30,8 @@ set_option maxHeartbeats 1100000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 5000
 
-local notation "T" => Integral.Residual.klein20.record.rule
 variable {C : Type*} [Category* C] [FusionCategory ℂ C]
-    {e : Fin 5 ≃ SimpleClass C} (h : categoryTable ℂ e = T)
+    {e : Fin 5 ≃ SimpleClass C} (h : IsRule (categoryTable ℂ e))
 
 local notation "I" => SimpleClass C
 local notation "u" => fusionUnitClass (C := C) ℂ
@@ -108,4 +107,4 @@ theorem tannakian : (Z).Tannakian := by
   exact (Z).tannakian_of_stabilizer sym b
     (fun j hj => (z j.rep (((Z).simple_rep j).mpr hj)).symm) (stabilizer h hb)
 
-end CatLib.RankFive.KleinTwenty
+end CatLib.RankFive.NearGroupTwenty

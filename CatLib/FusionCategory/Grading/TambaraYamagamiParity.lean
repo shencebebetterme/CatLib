@@ -36,7 +36,7 @@ theorem exceptional_sq (i : SimpleClass C) (hi : ¬ IsTensorInvertible i.rep) :
     have eq : (leftStabilizer k i.rep).property = (invertibles k C).property := by
       rw [← h.adjoint_eq_stabilizer k hi,h.adjoint_eq_pointed k,invertibles_property]
     exact le_antisymm ((property_le_iff ..).mp eq.le) ((property_le_iff ..).mp eq.ge)
-  rw [h.fpDim_sq_eq_neutral k hi,e,p,pointed_dimension]
+  rw [h.fpDim_sq_eq_neutral k hi,e,p,fpDim_invertibles]
 
 theorem integral_iff_square :
     IsIntegralFusion (C := C) k ↔ IsSquare (Nat.card (U)) := by

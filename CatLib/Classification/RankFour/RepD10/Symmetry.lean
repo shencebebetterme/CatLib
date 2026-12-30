@@ -5,6 +5,7 @@ Created: 2026-12-30 03:49:59 +08:00
 -/
 module
 
+public import CatLib.Modular.TrivialTwist
 public import CatLib.Classification.RankFour.RepD10.Twist
 
 /-! # Symmetry and the Müger center of the three dihedral models
@@ -65,17 +66,8 @@ theorem symmetric_iff (r : RibbonStructure C) :
     exact twistScalar_of_iso _ _ (Iso.refl _) (by rw [one_smul]; rfl)
   · intro one
     have z := (has_phase h r).one_iff.mp one
-    have triv : r.θ.hom = 𝟙 _ := by
-      apply Semisimple.additive_natTrans_ext (IsMultifusionCategory.semisimple (k := ℂ))
-      intro i
-      rw [← twistScalar_smul_id ℂ r i,twist_trivial h r z,one_smul]
-      rfl
-    intro X Y
-    have eq := r.tensor X Y
-    rw [triv] at eq
-    change 𝟙 (X ⊗ Y) = (doubleBraiding X Y).hom ≫ (𝟙 X ⊗ₘ 𝟙 Y) at eq
-    simp at eq
-    exact eq.symm
+    let := BraidedFusionCategory.ofExisting ℂ C
+    exact symmetric_of_twist_one ℂ r (twist_trivial h r z)
 
 theorem symmetric_iff_zero : (∀ X Y : C, Centralizes X Y) ↔ parameter h = 0 := by
   obtain ⟨r⟩ := exists_ribbon h

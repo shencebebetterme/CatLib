@@ -43,8 +43,7 @@ theorem central_line (X : C) : Centralizes (e 1).rep X := by
   exact tr X trivial
 
 theorem line_twist (r : RibbonStructure C) : twistScalar ℂ r (e 1) = 1 :=
-  DegreeTwo.twist_one r (((R).invertible_iff h 1).mpr (by decide))
-    (central_line h _) ((R).tensor_line h 1 2 2 (by decide) (by decide)).some
+  DegreeTwo.twist_one r (central_line h _) ((R).tensor_line h 1 2 2 (by decide) (by decide)).some
 
 theorem triplet_twists (r : RibbonStructure C) :
     twistScalar ℂ r (e 4) = twistScalar ℂ r (e 3) := by

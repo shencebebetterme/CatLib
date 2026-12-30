@@ -99,7 +99,7 @@ example {C D : Type*} [CategoryTheory.Category.{v} C] [CategoryTheory.Category.{
 #print axioms HasTambaraYamagamiRules.near_integral
 #print axioms HasTambaraYamagamiRules.tannakian_center
 #print axioms HasTambaraYamagamiRules.transparent_iff_self_braiding
-#print axioms HasTambaraYamagamiRules.pointed_dimension
+#print axioms ClosedSimpleClasses.fpDim_invertibles
 #print axioms HasTambaraYamagamiRules.unit_kernel
 #print axioms HasTambaraYamagamiRules.unit_surjective
 #print axioms HasTambaraYamagamiRules.card_target_units

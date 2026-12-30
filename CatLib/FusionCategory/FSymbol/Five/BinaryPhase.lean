@@ -13,13 +13,14 @@ public import CatLib.NumberTheory.PrimitiveRootCount
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# Recognition by a square root of minus one
+# Recognition by a binary associator phase
 
 A gauge invariant of associators which is insensitive to admissible
 relabelings detects ordinary tensor equivalence. Its completeness for
 unital gauges gives a stronger converse with every label prescribed.
-If the invariant commutes with conjugation and squares to minus one,
-one realization produces both tensor classes.
+The invariant commutes with conjugation. Opposite phases certify the
+entire list of tensor classes. When the square is minus one the second
+model is obtained by complex conjugation.
 -/
 
 @[expose] public section
@@ -30,10 +31,10 @@ set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1200000
 
-structure BinaryPhase {t : FusionTable 5} {d : Label → Label} (law : t.Laws 0 d) where
+structure BinaryPhase {t : FusionTable 5} {d : Label → Label} (law : t.Laws 0 d) (δ : ℂ := -1) where
   free : ∀ a b c, t a b c ≤ 1
   phase : Symbol → ℂ
-  square : ∀ P : Solution t, phase P.F ^ 2 = -1
+  square : ∀ P : Solution t, phase P.F ^ 2 = δ
   gauge_iff : ∀ P Q : Solution t, phase P.F = phase Q.F ↔
     ∃ g h : Gauge, UnitalGauge 0 g ∧ UnitalGauge 0 h ∧ gauge g P.F = gauge h Q.F
   relabel : ∀ (P Q : Solution t) (p : Equiv.Perm Label) (g : Gauge),
@@ -44,7 +45,11 @@ structure BinaryPhase {t : FusionTable 5} {d : Label → Label} (law : t.Laws 0 
     phase (fun a b c d x y => σ (F a b c d x y)) = σ (phase F)
 
 namespace BinaryPhase
-variable {t : FusionTable 5} {d : Label → Label} {law : t.Laws 0 d} (B : BinaryPhase law)
+universe u v
+variable {t : FusionTable 5} {d : Label → Label} {law : t.Laws 0 d}
+
+section
+variable {δ : ℂ} (B : BinaryPhase law δ)
 
 section Recognition
 variable {X Y : Type*} [Category* X] [FusionCategory ℂ X] [Category* Y] [FusionCategory ℂ Y]
@@ -75,7 +80,7 @@ def vertices : Vertices t e :=
 /-- Read the invariant using any choice of normalized trivalent bases. -/
 def parameter := B.phase (B.vertices e he).solution.F
 
-theorem parameter_sq : B.parameter e he ^ 2 = -1 :=
+theorem parameter_sq : B.parameter e he ^ 2 = δ :=
   B.square (B.vertices e he).solution
 
 theorem parameter_eq (P : Vertices t e) :
@@ -122,7 +127,6 @@ theorem parameter_conjugate (σ : ℂ ≃+* ℂ) :
 
 end Recognition
 
-universe u v
 variable (P Q : FusionTable.Realization.{u,v,0} ℂ law)
 
 def tensorInvariant := B.parameter P.labels P.table_eq
@@ -131,14 +135,8 @@ theorem tensorInvariant_conjugate (σ : ℂ ≃+* ℂ) :
     B.tensorInvariant (P.conjugate σ) = σ (B.tensorInvariant P) :=
   B.parameter_conjugate P.labels P.table_eq σ
 
-theorem tensorInvariant_sq : B.tensorInvariant P ^ 2 = -1 :=
+theorem tensorInvariant_sq : B.tensorInvariant P ^ 2 = δ :=
   B.parameter_sq P.labels P.table_eq
-
-theorem tensorInvariant_star :
-    B.tensorInvariant (P.conjugate starRingAut) = - B.tensorInvariant P := by
-  rw [B.tensorInvariant_conjugate]
-  rcases eq_or_eq_neg_of_sq_eq_sq _ Complex.I ((B.tensorInvariant_sq P).trans Complex.I_sq.symm)
-    with e|e <;> simp [e]
 
 theorem tensor_rel_iff :
     (FusionTable.Realization.tensorSetoid ℂ law).r P Q ↔
@@ -151,6 +149,33 @@ include B
 theorem tensor_iff_based : (FusionTable.Realization.tensorSetoid ℂ law).r P Q ↔
     P.identification.BasedEquivalent Q.identification :=
   (B.tensor_rel_iff P Q).trans (B.tensor_marked_iff P.labels P.table_eq Q.labels Q.table_eq).symm
+
+/-- Opposite phases exhaust the two roots with the prescribed square. -/
+theorem classification_of_opposite (hQ : B.tensorInvariant Q = - B.tensorInvariant P) :
+    ClassifiedBy (FusionTable.Realization.tensorSetoid.{u,v,0} ℂ law) B.tensorInvariant
+      (fun a => a ^ 2 = δ) where
+  exists_iff a := by
+    constructor
+    · intro h
+      rcases eq_or_eq_neg_of_sq_eq_sq _ _ ((B.tensorInvariant_sq P).trans h.symm) with e|e
+      · exact ⟨P,e⟩
+      · exact ⟨Q,by rw [hQ,e,neg_neg]⟩
+    · rintro ⟨Q,rfl⟩
+      exact B.tensorInvariant_sq Q
+  equiv_iff := B.tensor_rel_iff
+
+end
+
+variable (B : BinaryPhase law)
+variable (P Q : FusionTable.Realization.{u,v,0} ℂ law)
+
+theorem tensorInvariant_star :
+    B.tensorInvariant (P.conjugate starRingAut) = - B.tensorInvariant P := by
+  rw [B.tensorInvariant_conjugate]
+  rcases eq_or_eq_neg_of_sq_eq_sq _ Complex.I ((B.tensorInvariant_sq P).trans Complex.I_sq.symm)
+    with e|e <;> simp [e]
+
+include B
 
 theorem not_equivalent_conjugate : ¬ (FusionTable.Realization.tensorSetoid ℂ law).r P
     (P.conjugate starRingAut) := by
@@ -171,16 +196,8 @@ include P
 
 theorem tensor_classification :
     ClassifiedBy (FusionTable.Realization.tensorSetoid.{u,v,0} ℂ law) B.tensorInvariant
-      (fun a => a ^ 2 = -1) where
-  exists_iff a := by
-    constructor
-    · intro h
-      rcases eq_or_eq_neg_of_sq_eq_sq _ _ ((B.tensorInvariant_sq P).trans h.symm) with e|e
-      · exact ⟨P,e⟩
-      · exact ⟨P.conjugate starRingAut,by rw [B.tensorInvariant_star,e,neg_neg]⟩
-    · rintro ⟨Q,rfl⟩
-      exact B.tensorInvariant_sq Q
-  equiv_iff := B.tensor_rel_iff
+      (fun a => a ^ 2 = -1) :=
+  B.classification_of_opposite P (P.conjugate starRingAut) (B.tensorInvariant_star P)
 
 theorem card_tensor :
     Nat.card (Quotient (FusionTable.Realization.tensorSetoid.{u,v,0} ℂ law)) = 2 :=

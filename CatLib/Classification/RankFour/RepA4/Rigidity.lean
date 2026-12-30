@@ -5,6 +5,7 @@ Created: 2026-12-30 03:35:41 +08:00
 -/
 module
 
+public import CatLib.Modular.TrivialTwist
 public import CatLib.Classification.RankFour.RepA4.Central
 public import CatLib.Modular.TwistTransport
 public import CatLib.TensorCategory.Ribbon.UniquePivot
@@ -75,12 +76,7 @@ theorem symmetric_iff (r : RibbonStructure C) :
   · intro c
     let i := e 1
     obtain ⟨u,hu⟩ := full_square h i
-    have t := (twistScalar_smul_id ℂ r i).symm
-    have n : u ≫ r.θ.hom.app (i.rep ⊗ i.rep) = r.θ.hom.app i.rep ≫ u := r.θ.hom.naturality u
-    erw [scalarTwist_tensor r (c i.rep i.rep) t t,t,Linear.comp_smul,Linear.smul_comp,
-      Category.comp_id,Category.id_comp] at n
-    exact mul_left_cancel₀ (Vafa.twistUnit ℂ r i).ne_zero
-      ((smul_left_injective ℂ hu n).trans (mul_one _).symm)
+    exact twist_one_of_fixed_channel ℂ r (c i.rep i.rep) hu
   · intro t
     apply (near h).exceptional_transparent_iff.mp
     exact (near h).central_of_twist_square r (fun i hi =>

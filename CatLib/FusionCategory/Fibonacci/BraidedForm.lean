@@ -56,40 +56,6 @@ def crossings (z : ℂ) (i j a : Bool) : ℂ :=
 namespace MatrixData
 variable {S : Split A} (D : MatrixData S) [Simple A]
 
-/-- Scale just the vacuum splitting so that the upper off-diagonal
-coefficient is one, without taking a square root. -/
-def scale : Split A where
-  cup := D.c • S.cup
-  cap := D.c⁻¹ • S.cap
-  tr := S.tr
-  mul := S.mul
-  cup_cap := by simp [Linear.smul_comp,Linear.comp_smul,smul_smul,D.solve.2.2.2.2,S.cup_cap]
-  tr_mul := S.tr_mul
-  cup_mul := by simp [Linear.smul_comp,S.cup_mul]
-  tr_cap := by simp [Linear.comp_smul,S.tr_cap]
-  total := by simp [Linear.smul_comp,Linear.comp_smul,smul_smul,D.solve.2.2.2.2,S.total]
-
-def scaled : MatrixData D.scale where
-  u := 1
-  a := D.a
-  b := D.a
-  c := 1
-  d := -D.a
-  unit := by
-    simp only [scale,Linear.smul_comp,D.unit,D.solve.1,one_smul]
-  move := by
-    unfold r l ll
-    simp only [scale,MonoidalLinear.whiskerLeft_smul,MonoidalLinear.smul_whiskerRight,
-      Linear.smul_comp,Linear.comp_smul]
-    change D.c • S.r = D.a • (D.c • S.l) + D.a • S.ll
-    rw [D.move,smul_add,smul_smul,smul_smul,smul_smul,mul_comm D.c D.a,mul_comm D.c D.b,
-      D.solve.2.2.1]
-  stay := by
-    unfold rr l ll
-    simp only [scale,MonoidalLinear.smul_whiskerRight,Linear.comp_smul,one_smul]
-    change S.rr = D.c • S.l + (-D.a) • S.ll
-    rw [D.stay,D.solve.2.1]
-
 theorem recouples : D.scale.basis.Recouples (entries D.a) := by
   intro i j l w y
   have e : D.scaled.weight = entries D.a := by

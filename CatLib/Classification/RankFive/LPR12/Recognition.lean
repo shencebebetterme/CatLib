@@ -54,7 +54,7 @@ theorem permutation (p : Equiv.Perm Label)
       ∀ i, ¬ allows (table .lpr12) i i 0 → i = 2 ∨ i = 3) _ h
 
 /-- Recognition of arbitrary realizations by the phase at label 2. -/
-def binary : BinaryPhase (table_laws .lpr12) where
+def binary : BinaryPhase (table_laws .lpr12) (-1) where
   free := free
   phase F := phase F 2
   square := phase_sq

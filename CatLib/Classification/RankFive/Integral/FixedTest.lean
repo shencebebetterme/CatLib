@@ -45,14 +45,12 @@ local notation "P" => invertibles ℂ C
 theorem Numbered.line_iff (i : Fin 5) : IsTensorInvertible (w.e i).rep ↔ q.profile.dims i = 1 :=
   tensorInvertible_iff_of_fpDim_nat ℂ _ (w.dims i)
 
-variable [Fintype (SimpleClass C)]
 include w in
 theorem Numbered.card_units :
-    Nat.card (Skeleton C)ˣ = Fintype.card {i : Fin 5 // q.profile.dims i = 1} := by
-  let e : {i : Fin 5 // q.profile.dims i = 1} ≃ (P).Label :=
-    w.e.subtypeEquiv (fun i => (w.line_iff i).symm)
-  exact (pointed_order (C := C)).symm.trans (Fintype.card_congr e.symm)
+    Nat.card (Skeleton C)ˣ = Fintype.card {i : Fin 5 // q.profile.dims i = 1} :=
+  card_units_of_marking ℂ w.e _ w.line_iff
 
+variable [Fintype (SimpleClass C)]
 include w in
 theorem Numbered.fixed_violation {p : ℕ} (h : q.FixedTest p) :
     Nat.card (Skeleton C)ˣ = p ∧

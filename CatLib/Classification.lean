@@ -97,7 +97,7 @@ public import CatLib.Classification.Modular.WittFieldCoordinates
 public import CatLib.Classification.Modular.WittFieldClasses
 public import CatLib.Classification.RankFive.Lpr24.Classification
 public import CatLib.Classification.RankFive.LPR12
-public import CatLib.Classification.RankFour.AdjointE8.ParameterClasses
+public import CatLib.Classification.RankFour.AdjointE8.Classification
 public import CatLib.Classification.RankFive.RepD14.Classes
 public import CatLib.Classification.RankFive.RepAffine20.Classes
 public import CatLib.Classification.RankFive.RepFrobenius21.Classes
@@ -111,5 +111,10 @@ public import CatLib.Classification.RankFive.Classification
 public import CatLib.Classification.RankFive.Integral.Realized
 
 public import CatLib.Classification.RankFive.BraidedSphericality
+public import CatLib.Classification.RankFive.AdjointEightBraidings
+public import CatLib.Classification.RankFive.AdjointEightTensorClasses
+public import CatLib.Classification.RankFive.RepS4.TensorClasses
+public import CatLib.Classification.RankFive.RepFrobenius21.TensorClasses
+public import CatLib.Classification.RankFive.RepAffine20.TensorClasses
 
 /-! # Classification theorems by rank -/
