@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-30 19:31:15 +08:00
 -/
 import CatLib.FusionCategory.Frobenius.FiniteFieldReduction
+import CatLib.FusionCategory.Frobenius.RigidFiber
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for descent and gluing of curve companions. -/
@@ -65,6 +66,9 @@ run_cmd do
       ``ArithmeticAction.curve_coefficients, ``adicMatrices.span, ``Curve.FunctionField.lift,
       ``PlaceBounded.unitsAt, ``PlaceContinuous.unitsAt, ``Curve.FunctionField.polynomials,
       ``EnoughCurves.unitsAt,
+      ``nonzero_on_coset, ``ArithmeticAction.geometric_irreducible, ``adicMatrices.irreducible,
+      ``irreducible_on_tests, ``OnCovers.admissible, ``RigidTests.matches, ``RigidInput.bound,
+      ``CatLib.Frobenius.Sphere.configuration_of_rigid,
       ``EnoughCurves.companion, ``EnoughCurves.pure,
       ``trace_samples, ``trace_quotients, ``uniform_fiber_traces,
       ``NearIdentity.of_trace_field, ``UnitsAt.inv, ``UnitsAt.pow, ``UnitsAt.procyclic,
