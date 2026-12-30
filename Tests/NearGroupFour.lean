@@ -11,10 +11,10 @@ open CategoryTheory CatLib CatLib.NearGroupFour
 
 noncomputable section
 
-example : FusionTable.Realization.{1,0} ℂ (RankFive.table_laws .nearGroupKlein) :=
+example : FusionTable.UnitaryRealization.{1,0} (RankFive.table_laws .nearGroupKlein) :=
   unitaryRealization .klein
 
-example : FusionTable.Realization.{1,0} ℂ (RankFive.table_laws .nearGroupC4) :=
+example : FusionTable.UnitaryRealization.{1,0} (RankFive.table_laws .nearGroupC4) :=
   unitaryRealization .cyclic
 
 example (s : Shape) : UnitaryFusionCategory (unitaryModel s).Category := inferInstance
@@ -25,10 +25,10 @@ example (s : Shape) :
   cases s <;> decide +kernel
 
 example (s : Shape) : fusionGlobalFPDim (C := (unitaryRealization s).C) ℂ =
-    16 + 8 * Real.sqrt 2 := global_fp (unitaryRealization s)
+    16 + 8 * Real.sqrt 2 := global_fp (unitaryRealization s).toRealization
 
 example (s : Shape) : fusionFPDim ℂ ((unitaryRealization s).identification.indices 4).rep =
-    2 + 2 * Real.sqrt 2 := fp (unitaryRealization s) 4
+    2 + 2 * Real.sqrt 2 := fp (unitaryRealization s).toRealization 4
 
 example (P : FusionTable.Realization ℂ (RankFive.table_laws .nearGroupKlein))
     (Q : FusionTable.Realization ℂ (RankFive.table_laws .nearGroupC4)) :

@@ -11,7 +11,7 @@ public import CatLib.FusionCategory.Dimension.LocalModules
 public import CatLib.FusionCategory.Dimension.LocalGlobal
 public import CatLib.FusionCategory.Dimension.LagrangianCriterion
 public import CatLib.FusionCategory.Center.NegativeCondensation
-public import CatLib.TensorCategory.Condensation.DaggerRetracts
+public import CatLib.TensorCategory.Condensation.CoisometricAction
 public import CatLib.TensorCategory.Condensation.OrthogonalTensor
 public import CatLib.FusionCategory.UnitaryCondensation
 public import CatLib.FusionCategory.LocalModuleData

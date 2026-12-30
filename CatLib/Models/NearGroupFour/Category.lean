@@ -78,11 +78,9 @@ theorem adjoint (a b c d : Label) (p q : Path Label (Fin 4)) :
   split <;> simp [h.star_value,h.star_den,Arithmetic.symbols,h.evaluation.zero]
 
 def unitaryModel : GradedHilbert.UnitaryModel h.Space :=
-  Hilbert.ofWeightedRecoupling (fun _ _ _ => 1) h.recoupling
-    (fun _ => rfl) (fun _ => rfl)
-    (fun a b c d p q => by simpa [Hilbert.pathRatio] using h.adjoint a b c d p q)
+  Hilbert.ofOrthonormalRecoupling h.recoupling h.adjoint
 
-def unitaryRealization : FusionTable.Realization.{1,0} ℂ (RankFive.table_laws (row s)) :=
+def unitaryRealization : FusionTable.UnitaryRealization.{1,0} (RankFive.table_laws (row s)) :=
   (RankFive.table_laws (row s)).unitaryRealization h.realization.identification h.unitaryModel
 
 end CatLib.NearGroupFour.Certificate

@@ -26,12 +26,10 @@ theorem adjoint (a b c d : Label) (p q : Path Label (Fin 1)) :
 
 /-- Each admissible trivalent basis is already orthonormal. -/
 def unitaryModel : GradedHilbert.UnitaryModel Category :=
-  Hilbert.ofWeightedRecoupling (fun _ _ _ => 1) recoupling
-    (fun _ => rfl) (fun _ => rfl)
-    (fun a b c d p q => by simpa [Hilbert.pathRatio] using adjoint a b c d p q)
+  Hilbert.ofOrthonormalRecoupling recoupling adjoint
 
 /-- The graded Hilbert space model with its transported identification. -/
-def unitaryRealization : FusionTable.Realization.{1, 0} ℂ (table_laws .lpr24) :=
+def unitaryRealization : FusionTable.UnitaryRealization.{1,0} (table_laws .lpr24) :=
   (table_laws .lpr24).unitaryRealization realization.identification unitaryModel
 
 theorem unitary_table :

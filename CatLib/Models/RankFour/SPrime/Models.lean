@@ -32,10 +32,10 @@ variable (z : Phase)
 
 instance category : Category.{0} (TensorModel z) := FusionMat.category
 
-private def zigzag (a : Label) : ℂ :=
+def zigzag (a : Label) : ℂ :=
   ![1,-1,1 - z.val^2 - z.val^3,1 + z.val + z.val^2] a
 
-private theorem vacuum (a : Label) : zigzag z a *
+theorem vacuum (a : Label) : zigzag z a *
     symbol z a (Model.evenPartSPrime.dual a) a a 0 0 = 1 := by
   have e : ∀ i : Label, entry false i (Model.evenPartSPrime.dual i) i i 0 0 =
       ![⟨2,0,0,0⟩,⟨-2,0,0,0⟩,⟨2,-2,2,0⟩,⟨2,0,-2,2⟩] i := by decide
@@ -49,19 +49,23 @@ theorem admissible : Admissible (symbol z) := by
   exact right_ne_zero_of_mul (show zigzag z 2 * symbol z 2 3 2 2 0 0 ≠ 0 from
     (vacuum z 2).trans_ne one_ne_zero)
 
+theorem inverse_vacuum (i : Label) :
+    zigzag z i * inverse z (Model.evenPartSPrime.dual i) i (Model.evenPartSPrime.dual i)
+      (Model.evenPartSPrime.dual i) 0 0 = 1 := by
+  let d := Model.evenPartSPrime.dual
+  have e : ∀ i, entry true (d i) i (d i) (d i) 0 0 = entry false i (d i) i i 0 0 :=
+    by decide
+  rw [inverse,e]
+  exact vacuum z i
+
 section
 local instance : MonoidalCategory (TensorModel z) :=
   FusionMat.monoidalCategory _ _ _ _ (coherent z.property)
 
 theorem rigid : Nonempty (RigidCategory (TensorModel z)) := by
   let d := Model.evenPartSPrime.dual
-  refine (coherent z.property).rigid d (by intro i; fin_cases i <;> rfl)
-    (by decide) (zigzag z) (vacuum z) ?_
-  have e : ∀ i, entry true (d i) i (d i) (d i) 0 0 = entry false i (d i) i i 0 0 :=
-    by decide
-  intro i
-  rw [inverse,e]
-  exact vacuum z i
+  exact (coherent z.property).rigid d (by intro i; fin_cases i <;> rfl)
+    (by decide) (zigzag z) (vacuum z) (inverse_vacuum z)
 
 instance fusion : FusionCategory ℂ (TensorModel z) :=
   (coherent z.property).fusion (rigid z)

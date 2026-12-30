@@ -6,6 +6,7 @@ Created: 2026-12-30 01:12:55 +08:00
 module
 
 public import CatLib.Classification.Modular.RuleClasses
+public import CatLib.FusionCategory.Grothendieck.RealizationRelabel
 
 /-! # Reindexing structural classifications of a fusion rule
 
@@ -22,27 +23,6 @@ set_option backward.isDefEq.respectTransparency false
 universe u v w
 
 variable {n m : ℕ} {t : FusionTable n} {s : FusionTable m} {a b c d}
-
-section
-variable {k : Type w} [Field k] [IsAlgClosed k] {h : t.Laws a b}
-
-/-- Reindex the simple objects while keeping the entire underlying category. -/
-def Realization.relabel (P : Realization.{u,v,w} k h) (g : s.Laws c d)
-    (e : Relabels t s) : Realization.{u,v,w} k g :=
-  .ofTable k g P.C (e.symm.choose.trans P.labels) (by
-    funext i j l
-    change categoryTable k P.labels _ _ _ = _
-    rw [P.table_eq]
-    exact (e.symm.choose_spec i j l).symm)
-
-def BraidedRealization.relabel (P : BraidedRealization.{u,v,w} k h) (g : s.Laws c d)
-    (e : Relabels t s) : BraidedRealization.{u,v,w} k g :=
-  .mk (P.toRealization.relabel g e) (braiding := P.braiding)
-
-def RibbonRealization.relabel (P : RibbonRealization.{u,v,w} k h) (g : s.Laws c d)
-    (e : Relabels t s) : RibbonRealization.{u,v,w} k g :=
-  .mk (P.toBraidedRealization.relabel g e) P.ribbon
-end
 
 variable (h : t.Laws a b) (g : s.Laws c d) (e : Relabels t s)
 

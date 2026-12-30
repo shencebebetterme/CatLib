@@ -7,6 +7,7 @@ module
 
 public import CatLib.Models.GradedHilbert.UnitaryFusion
 public import CatLib.FusionCategory.Grothendieck.MarkedTable
+public import CatLib.FusionCategory.Grothendieck.UnitaryRealization
 
 /-! # Transporting a based-ring identification to a unitary model
 
@@ -41,7 +42,8 @@ theorem unitary_indices :
 theorem unitary_table : categoryTable ℂ (h.unitaryMarking Q V).indices = t :=
   h.marking_table _
 
-def unitaryRealization : Realization.{1, 0} ℂ h :=
-  ⟨V.Category, h.unitaryMarking Q V⟩
+def unitaryRealization : UnitaryRealization.{1, 0} h :=
+  @UnitaryRealization.mk _ _ _ _ h ⟨V.Category, h.unitaryMarking Q V⟩
+    (inferInstanceAs (CStarCategory V.Category)) (inferInstanceAs (UnitaryMonoidalCategory V.Category))
 
 end CatLib.FusionTable.Laws

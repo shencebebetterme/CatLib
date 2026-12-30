@@ -5,6 +5,7 @@ Created: 2026-12-12 21:01:23 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.Unitary.TensorRepresentatives
 public import CatLib.TwoCategory.StateSum.Unitary.Functors
 public import CatLib.TwoCategory.StateSum.Unitary.Deloop
 public import CatLib.TwoCategory.Gray.Braided.Loops
@@ -23,12 +24,6 @@ namespace CatLib
 open CategoryTheory
 open scoped Bicategory MonoidalCategory
 set_option backward.isDefEq.respectTransparency false
-
-theorem IsUnitaryIso.tensor {C : Type*} [Category* C] [MonoidalCategory C] [DaggerCategory C]
-    [UnitaryMonoidalCategory C] {X Y P Q : C} {a : X ≅ Y} {b : P ≅ Q}
-    (h : IsUnitaryIso a) (k : IsUnitaryIso b) : IsUnitaryIso (a ⊗ᵢ b) := by
-  change dagger (a.hom ⊗ₘ b.hom) = a.inv ⊗ₘ b.inv
-  rw [UnitaryMonoidalCategory.tensor_dagger,h,k]
 
 namespace TwoCategory.Gray
 open RelativeHalfBraiding

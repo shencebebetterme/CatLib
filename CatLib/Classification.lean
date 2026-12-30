@@ -114,7 +114,12 @@ public import CatLib.Classification.RankFive.BraidedSphericality
 public import CatLib.Classification.RankFive.AdjointEightBraidings
 public import CatLib.Classification.RankFive.AdjointEightTensorClasses
 public import CatLib.Classification.RankFive.RepS4.TensorClasses
-public import CatLib.Classification.RankFive.RepFrobenius21.TensorClasses
+public import CatLib.Classification.RankFive.RepFrobenius21.Rigidity
 public import CatLib.Classification.RankFive.RepAffine20.TensorClasses
+
+public import CatLib.Classification.GroupUnitary
+public import CatLib.Models.RankFour.SPrime.Unitary
+public import CatLib.Models.SlTwo.UnitaryCatalog
+public import CatLib.Models.TambaraYamagami.Unitary
 
 /-! # Classification theorems by rank -/

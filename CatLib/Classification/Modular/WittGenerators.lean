@@ -51,9 +51,7 @@ private theorem fibonacci_label (r : Nat.card (SimpleClass X.C) = 2)
   obtain ⟨N⟩ := (RankTwo.nonpointed_iff_fibonacci r).mp p
   have t : FusionTable.Relabels (categoryRule ℂ X.C) (SlTwo.evenTable 3) := by
     apply FusionTable.relabels_iff_exists_categoryTable.mpr
-    refine ⟨N.label,N.table.trans ?_⟩
-    funext i j k
-    exact (by decide : ∀ i j k, RankTwo.table 1 i j k = SlTwo.evenTable 3 i j k) i j k
+    exact ⟨N.label,N.table.trans SlTwo.fibonacci_even_table⟩
   obtain ⟨z,hz⟩ := even_label (X:=X) 0 t
   rw [hz]
   exact FibLetter.of_root z

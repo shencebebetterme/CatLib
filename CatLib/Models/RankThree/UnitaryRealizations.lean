@@ -6,7 +6,7 @@ Created: 2026-12-07 16:55:53 +08:00
 module
 
 public import CatLib.Models.RankThree.Realizations
-public import CatLib.Models.GradedHilbert.UnitaryFusion
+public import CatLib.Models.GradedHilbert.MarkedTable
 public import CatLib.Models.Ising.Unitary
 public import CatLib.Models.EvenE6.Unitary
 public import CatLib.Models.GradedVec.CyclicThreeFusion
@@ -44,9 +44,18 @@ def unitaryRealization : (a : Model) → UnitaryRealization a
   | .evenSU2Five => .ofTable _ _ EvenSU2Five.category_table
       (GradedHilbert.ofRealRecoupling EvenSU2Five.recoupling (fun _ _ _ _ _ _ => Complex.conj_ofReal _))
 
+/-- Transport the specified based-ring identification to the Hilbert model. -/
+def UnitaryRealization.marked {a : Model} (P : UnitaryRealization a) :
+    FusionTable.UnitaryRealization.{1,0} (table_laws a) :=
+  (table_laws a).unitaryRealization P.identification P.unitary
+
 /-- The intrinsic unitary fusion category presenting the selected rank-three row.
 The grading and Hilbert tensor product are those of the corresponding recoupling model. -/
 abbrev UnitaryCategory (a : Model) := (unitaryRealization a).unitary.Category
+
+theorem marked_indices (a : Model) :
+    (unitaryRealization a).marked.labels = (unitaryRealization a).identification.indices.trans
+      (SimpleClass.equivOfEquivalence (unitaryRealization a).unitary.tensorEquivalence.symm) := rfl
 
 /-- The linear strong monoidal equivalence to the category whose numbered simples
 realize the selected row of the rank-three table. -/

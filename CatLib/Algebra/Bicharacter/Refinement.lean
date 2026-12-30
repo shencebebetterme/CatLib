@@ -5,7 +5,7 @@ Created: 2026-12-18 20:28:40 +08:00
 -/
 module
 
-public import CatLib.Algebra.Bicharacter
+public import CatLib.Algebra.Bicharacter.Values
 public import CatLib.GroupTheory.SymmetricMultiplier
 public import CatLib.GroupTheory.RootableUnits
 public import Mathlib.Analysis.Complex.Polynomial.Basic
@@ -78,7 +78,8 @@ theorem Refines.pow_odd (e : Refines χ q) {n : ℕ} (hn : Odd n) {a : A} (u : n
 variable [Fintype A]
 
 theorem pow_card (a b : A) : χ a b ^ Fintype.card A = 1 := by
-  rw [← nsmul_left,card_nsmul_eq_zero,map_zero_left (χ := χ)]
+  apply Units.ext
+  simpa using IsSymmetricBicharacter.pow_card χ a b
 
 omit [Fintype A] in
 theorem Refines.pow_twice (e : Refines χ q) {n : ℕ} {a : A} (u : n • a = 0) :

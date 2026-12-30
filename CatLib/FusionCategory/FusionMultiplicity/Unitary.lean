@@ -220,4 +220,11 @@ def ofWeightedRecoupling
   leftUnitor_dagger := dagger_leftUnitor w N hl
   rightUnitor_dagger := dagger_rightUnitor w N hr
 
+/-- When the channel bases are orthonormal, the inverse coefficients are
+exactly the conjugates of the forward coefficients in the same slots. -/
+def ofOrthonormalRecoupling (adj : ∀ a b c d (p q : Path I M),
+    star (A.F a b c d p q) = A.G a b c d p q) : UnitaryModel A.Space :=
+  ofWeightedRecoupling (fun _ _ _ => 1) A (fun _ => rfl) (fun _ => rfl)
+    (fun a b c d p q => by simpa [pathRatio] using adj a b c d p q)
+
 end CatLib.FusionMultiplicity.Hilbert

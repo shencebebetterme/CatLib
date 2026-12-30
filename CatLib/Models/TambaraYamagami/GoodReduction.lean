@@ -6,6 +6,7 @@ Created: 2026-12-11 03:48:22 +08:00
 module
 
 public import CatLib.Models.TambaraYamagami.CategoricalDimension
+public import CatLib.Algebra.Bicharacter.Values
 public import CatLib.FusionCategory.GoodReduction.Dimension
 public import CatLib.FusionCategory.GoodReduction.Away
 
@@ -25,13 +26,6 @@ Self-Duality for Finite Abelian Groups* and Etingof and Gelaki,
 noncomputable section
 namespace CatLib
 open CategoryTheory
-
-/-- A bicharacter value has order dividing `|A|`. -/
-theorem IsSymmetricBicharacter.pow_card {A k : Type*} [AddCommGroup A] [Fintype A]
-    [CommMonoid k] (χ : A → A → kˣ) [IsSymmetricBicharacter χ] (a b : A) :
-    (χ a b : k) ^ Fintype.card A = 1 := by
-  change (character χ a b) ^ Fintype.card A = 1
-  rw [← AddChar.map_nsmul_eq_pow,card_nsmul_eq_zero,AddChar.map_zero_eq_one]
 
 namespace TambaraYamagami
 open Label

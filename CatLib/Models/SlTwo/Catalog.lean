@@ -6,6 +6,7 @@ Created: 2026-12-09 09:47:27 +08:00
 module
 
 public import CatLib.Models.SlTwo.EvenFusion
+public import CatLib.Models.RankTwo.Tables
 public import CatLib.Models.RankThree.Tables
 public import CatLib.Models.RankFour.Catalog
 public import CatLib.Models.RankFive.Tables
@@ -20,18 +21,24 @@ identify based rings; the spin twists at level two are compared in SlTwo.LowLeve
 @[expose] public section
 namespace CatLib.SlTwo
 
+theorem fibonacci_even_table : RankTwo.table 1 = evenTable 3 := by decide +kernel
+
 theorem ising_table : RankThree.table .ising = table 2 := by decide +kernel
 
 theorem repS3_table : RankThree.table .repS3 = evenTable 4 := by decide +kernel
 
 theorem evenSU2Five_table : RankThree.table .evenSU2Five = evenTable 5 := by decide +kernel
 
-/-- Catalog labels as indices of the even-weight table at level 6. -/
+/-- The full level-three and even level-six tables use the same permutation of weights. -/
 def levelSixEvenLabels : Equiv.Perm (Fin 4) where
   toFun := ![0, 3, 1, 2]
   invFun := ![0, 2, 3, 1]
   left_inv := by decide +kernel
   right_inv := by decide +kernel
+
+theorem levelThree_table :
+    RankFour.Model.fibonacciTimesC2.table = (table 3).restrict levelSixEvenLabels.toEmbedding :=
+  by decide +kernel
 
 theorem levelSixEven_table : RankFour.Model.adjointSU2Level6.table = (evenTable 6).restrict levelSixEvenLabels.toEmbedding := by decide +kernel
 

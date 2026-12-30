@@ -55,7 +55,7 @@ def unitaryModel : GradedHilbert.UnitaryModel (realization s).C :=
   (certificate s).unitaryModel
 
 /-- The same based-ring identification transported to graded Hilbert spaces. -/
-def unitaryRealization : FusionTable.Realization.{1,0} ℂ (RankFive.table_laws (row s)) :=
+def unitaryRealization : FusionTable.UnitaryRealization.{1,0} (RankFive.table_laws (row s)) :=
   (certificate s).unitaryRealization
 
 theorem unitary_indices :
@@ -69,7 +69,8 @@ theorem unitary_table : categoryTable ℂ (unitaryRealization s).identification.
 theorem inequivalent : ¬ TensorCategory.IsTensorEquivalent ℂ
     (unitaryRealization .klein).C (unitaryRealization .cyclic).C := by
   intro h
-  cases shape_of_equivalent (unitaryRealization .klein) (unitaryRealization .cyclic) h
+  cases shape_of_equivalent (unitaryRealization .klein).toRealization
+    (unitaryRealization .cyclic).toRealization h
 
 /-- A unitary model for every entry attaining the sharp multiplicity
 bound in the published rank-five registry. -/

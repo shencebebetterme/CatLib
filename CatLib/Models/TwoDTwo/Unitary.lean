@@ -28,9 +28,7 @@ theorem adjoint (a b c d : Label) (p q : Path Label (Fin 2)) :
 
 /-- The original slot bases are already orthonormal. -/
 def unitaryModel : GradedHilbert.UnitaryModel Category :=
-  Hilbert.ofWeightedRecoupling (fun _ _ _ => 1) recoupling
-    (fun _ => rfl) (fun _ => rfl)
-    (fun a b c d p q => by simpa [Hilbert.pathRatio] using adjoint a b c d p q)
+  Hilbert.ofOrthonormalRecoupling recoupling adjoint
 
 theorem unitary_represents : RankFour.Model.evenPart2D2.Represents unitaryModel.Category :=
   @RankFour.Model.Represents.unitary Category _ fusionStructure .evenPart2D2

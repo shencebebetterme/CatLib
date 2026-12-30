@@ -6,6 +6,7 @@ Created: 2026-12-30 05:13:32 +08:00
 module
 
 public import CatLib.Models.RankFive.LPR12
+public import CatLib.FusionCategory.Grothendieck.UnitaryRealization
 public import CatLib.FusionCategory.Fermionic.Zesting.Unitary
 public import CatLib.FusionCategory.Grading.FaithfulDeequivariantization
 
@@ -69,6 +70,10 @@ def labels : Fin 5 ≃ SimpleClass Space := registryLabels.trans weights
 theorem categoryTable_eq : categoryTable ℂ labels = table .lpr12 := by
   change (categoryTable ℂ weights).restrict registryLabels.toEmbedding = _
   rw [weights_eq,registry]
+
+def realization : FusionTable.UnitaryRealization.{1,0} (table_laws .lpr12) := by
+  let := unitary
+  exact .ofTable _ labels categoryTable_eq
 
 end RankFive.LPR12.Hilbert
 end CatLib

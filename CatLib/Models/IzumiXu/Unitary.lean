@@ -40,8 +40,6 @@ theorem adjoint (a b c d : Label) (p q : Path Label (Fin s.mult)) :
   split <;> simp [star_value,symbols,inverseNumerator]
 
 def unitaryModel : GradedHilbert.UnitaryModel (Category s) :=
-  Hilbert.ofWeightedRecoupling (fun _ _ _ => 1) (recoupling s)
-    (fun _ => rfl) (fun _ => rfl)
-    (fun a b c d p q => by simpa [Hilbert.pathRatio] using adjoint s a b c d p q)
+  Hilbert.ofOrthonormalRecoupling (recoupling s) (adjoint s)
 
 end CatLib.IzumiXu
