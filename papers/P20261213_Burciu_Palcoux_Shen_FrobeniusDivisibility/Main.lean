@@ -1690,6 +1690,7 @@ finite collections of lattices in §5.4 and simultaneous norms in §5.5.
 #check External.Companion.Comparison.arithmetic
 #check External.Companion.OnCovers.h1Equiv
 #check External.Companion.CurveData.glue
+#check External.Companion.FiberTests.of_towers
 #check External.Companion.EnoughCurves.companion
 #check External.Companion.FiniteFieldInput.specialization
 #check External.Companion.integral_of_finite_fields

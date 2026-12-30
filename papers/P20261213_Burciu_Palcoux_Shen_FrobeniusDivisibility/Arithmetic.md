@@ -125,6 +125,19 @@ on the entire set of tests. Agreement of all positive power traces gives
 and hence inverse traces and finite determinant. The restriction to the
 geometric group is [semisimple](../../CatLib/FusionCategory/Frobenius/GeometricRestriction.lean).
 
+The congruence near the identity also follows from a
+[tower of projections](../../CatLib/FusionCategory/Frobenius/FiberTower.lean).
+Assume a companion at the base, lifts on each curve fiber comparing a
+point to the section, and a number field containing the forward traces.
+[Each fiber](../../CatLib/FusionCategory/Frobenius/FiberCongruence.lean)
+gives a bound on its traces. The number field puts them in one compact
+ball. At most the square of the rank many translates suffice to
+[test a trace congruence](../../CatLib/FusionCategory/Frobenius/TraceNeighborhood.lean).
+The resulting bound on the index and finite generation of the geometric
+fiber yield one neighborhood valid on all fibers. Induction along the
+sections gives the required congruence. Constructing these lifts and
+proving the common number field assertion remain separate tasks.
+
 ## From weights to integrality
 
 The [weight input](../../CatLib/FusionCategory/Frobenius/ArithmeticWeights.lean)

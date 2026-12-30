@@ -5,8 +5,7 @@ Created: 2026-12-30 19:18:11 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Frobenius.PlaceOperators
-public import Mathlib.LinearAlgebra.Determinant
+public import CatLib.FusionCategory.Frobenius.MaximalBasis
 
 /-! # Integral coordinates for compact monodromy
 
@@ -29,45 +28,18 @@ theorem invariant_basis (h : PlaceContinuous κ ρ) :
   let I := Fin (finrank ℂ V)
   let e := Module.finBasis ℂ V
   let v (y : P × I) := ρ y.1 (e y.2)
-  let F (u : I → P × I) := v ∘ u
-  let w (u : I → P × I) := ‖κ (e.det (F u))‖
-  have cw : Continuous w := by
-    apply Continuous.norm
-    simp_rw [Basis.det_apply,RingHom.map_det]
-    apply Continuous.matrix_det
-    apply continuous_matrix
-    intro i j
-    have c : Continuous (fun y : P × I => κ (e.coord i (v y))) := by
-      refine continuous_prod_of_discrete_right.mpr fun k => ?_
-      exact h ((e.coord i).comp (LinearMap.applyₗ (e k)))
-    exact c.comp (continuous_apply j)
+  have c : PlaceContinuous κ v := by
+    intro f
+    refine continuous_prod_of_discrete_right.mpr fun k => ?_
+    exact h (f.comp (LinearMap.applyₗ (e k)))
   let a (i : I) := ((1 : P),i)
-  obtain ⟨u,_,maximal⟩ := isCompact_univ.exists_isMaxOn ⟨a,mem_univ _⟩ cw.continuousOn
-  have pos : 0 < w u := by
-    apply lt_of_lt_of_le _ (maximal (mem_univ a))
-    have id : F a = e := funext fun i => show ρ 1 (e i) = e i by rw [map_one,End.one_apply]
-    unfold w
-    rw [id,Basis.det_self,map_one,norm_one]
-    exact zero_lt_one
-  obtain ⟨li,sp⟩ := e.is_basis_iff_det.mpr (isUnit_iff_ne_zero.mpr
-    (show e.det (F u) ≠ 0 from fun eq => by simp [w,eq] at pos))
-  let b := Basis.mk li sp.ge
+  have id : v ∘ a = e := funext fun i => show ρ 1 (e i) = e i by rw [map_one,End.one_apply]
+  obtain ⟨b,u,hu,bd⟩ := c.maximal_basis e a id
   refine ⟨b,fun x i j => ?_⟩
-  let t := Function.update u i (x * (u j).1,(u j).2)
-  have up : F t = Function.update (F u) i (ρ x (b j)) := by
-    funext k
-    by_cases e' : k = i
-    · subst k
-      simp only [F,t,Function.comp_apply,Function.update_self,v,map_mul,End.mul_apply,b,Basis.mk_apply]
-    simp [F,t,e']
-  have eq : e.det (F u) * b.repr (ρ x (b j)) i = e.det (F t) := by
-    rw [up]
-    exact LinearMap.congr_fun (e.det_smul_mk_coord_eq_det_update li sp.ge i) _
-  apply (mul_le_mul_iff_right₀ pos).mp
-  rw [mul_one]
-  change ‖κ (e.det (F u))‖ * ‖κ (b.repr (ρ x (b j)) i)‖ ≤ _
-  rw [← norm_mul,← map_mul,eq]
-  exact maximal (mem_univ _)
+  rw [← congrFun hu j]
+  have eq : ρ x (v (u j)) = v (x * (u j).1,(u j).2) := by
+    simp only [v,map_mul,End.mul_apply]
+  exact eq.symm ▸ bd (x * (u j).1,(u j).2) i
 
 /-- Write the action in integral matrices and retain its character. -/
 theorem integral_matrices (h : PlaceContinuous κ ρ) :

@@ -42,12 +42,21 @@ open CatLib.Frobenius.Sphere in
 example : PeriodicFiniteFields → ConfigurationIntegrality :=
   configuration_of_finite_fields
 
+example {B : ProfiniteGrp} {T : Set B} {π : Representation ℂ B V}
+    {ℓ : ℕ} [Fact ℓ.Prime] {e : ℂ ≃+* PadicAlgCl ℓ}
+    (tower : FiberTower e.toRingHom T π)
+    (E : IntermediateField ℚ ℂ) [FiniteDimensional ℚ E]
+    (field : ∀ x ∈ T, character π x ∈ E) : NearIdentity e.toRingHom T π :=
+  tower.near E field
+
 open Lean in
 run_cmd do
   for name in [``invariant_basis, ``linear_semisimplification, ``trace_on_coset,
       ``boundedSequences.residue, ``uniform_coset_trace, ``Curve.descend, ``CurveData.glue,
       ``ArithmeticAction.curve_coefficients, ``adicMatrices.span, ``Curve.FunctionField.lift,
       ``EnoughCurves.companion, ``EnoughCurves.pure,
+      ``trace_samples, ``trace_quotients, ``uniform_fiber_traces,
+      ``NearIdentity.of_trace_field, ``FiberTower.near, ``FiberTests.of_towers,
       ``FrobeniusPoints.Weights.formula, ``FiberTests.transfer,
       ``FiniteFieldInput.specialization, ``integral_of_finite_fields,
       ``CatLib.Frobenius.Sphere.configuration_of_finite_fields] do

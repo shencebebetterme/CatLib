@@ -5,7 +5,7 @@ Created: 2026-12-30 19:49:51 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Frobenius.ArithmeticWeights
+public import CatLib.FusionCategory.Frobenius.FiberTower
 
 /-! # Reduction to special fibers in unbounded characteristics
 
