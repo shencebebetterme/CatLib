@@ -1,0 +1,37 @@
+/-
+Copyright (c) 2026 shence.
+Authors: shence
+Created: 2026-12-30 21:51:13 +08:00
+-/
+import CatLib.FusionCategory.Frobenius.CohomologyAction
+import CatLib.FusionCategory.Frobenius.CocycleDescent
+import CatLib.FusionCategory.Frobenius.VectorPlace
+import Lean.Util.CollectAxioms
+
+/-! Continuous H¹ on a normal subgroup and semilinear transport of traces. -/
+
+open CatLib.Frobenius.External.Companion Module LinearMap
+
+variable {A B G V K : Type} [Group A] [TopologicalSpace A] [T2Space A] [IsTopologicalGroup A]
+  [Group B] [TopologicalSpace B] [CompactSpace B] [Group G] [Group.FG G]
+  [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+  [NormedField K] {κ : ℂ →+* K} {i : B →* A} {s : G →* B}
+  {ρ : Representation ℂ A V}
+
+example (N : NormalInclusion i) (d : DenseRange s) (c : PlaceContinuous κ ρ) (a : A) :
+    trace ℂ V (ρ a) - trace ℂ _ ((N.coefficients ρ).z1 κ a) =
+      trace ℂ _ ((N.coefficients ρ).h0 a) - trace ℂ _ ((N.coefficients ρ).h1
+        (κ := κ) (c.comp N.continuous) a) := by
+  have := adicCocycles.finite_of_dense (κ := κ) (α := pull ρ i) d
+  exact (N.coefficients ρ).alternating_trace _ a
+
+open Lean in
+run_cmd do
+  for name in [``adicCocycles.exact_class, ``adicCocycles.finite_of_dense,
+      ``adicCocycles.vanish_of_generators, ``adicCocycles.descend, ``trace_exact_four,
+      ``CoefficientAction.alternating_trace, ``CoefficientAction.continuous_h0,
+      ``CoefficientAction.continuous_h1, ``NormalInclusion.coefficients,
+      ``vectorPlace_apply, ``continuous_vectorPlace, ``trace_semilinear] do
+    for ax in ← collectAxioms name do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{name} depends on {ax}"
