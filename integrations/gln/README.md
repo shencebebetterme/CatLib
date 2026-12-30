@@ -51,6 +51,12 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   [InertiaTransfer](InertiaTransfer.lean) shows that bounded inertia
   relations survive a change of coefficients. [FiniteTame](FiniteTame.lean)
   applies this to all ranks, including at the original coefficient prime.
+* [Slicing](Slicing.lean) supplies the curves for gluing from the same
+  family used for the degree bound. Finite lists of [point classes](../../CatLib/FusionCategory/Frobenius/PointClasses.lean)
+  must be compatible with powers under extension of the constant field.
+  Two curves can meet at an auxiliary test of arbitrarily high degree
+  in a prescribed coset. A separate family through pairs of low-degree
+  points is unnecessary.
 * `tests_of_curves` combines this with a tower of curve lifts. It supplies
   the congruence condition in `Tests`. A direct proof of that condition
   can also be used.
@@ -109,8 +115,9 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   combines this bound with the parabolic cup product and the exclusion of
   middle-weight roots.
 * [`theorem11_of_marked`](MarkedTests.lean) **remains conditional**.
-  The arithmetic input `ConfigurationTests` asks for point sets, curves
-  through pairs, degree bounds, a tower for congruences, and the open
+  The arithmetic input `ConfigurationTests` asks for compatible point
+  lists, curves of bounded complexity through each fixed point and every
+  sufficiently high degree point, a tower for congruences, and the open
   and sphere tests for rigidity on the constructed groups. Realizing
   these tests for colored configurations remains open. The other inputs
   are `RemainingCenterBraids`, `PentagonTests` and `RemainingBoundary`.
@@ -135,6 +142,7 @@ lake build papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main \
   CatLib.FusionCategory.Frobenius.SimpleAdjoint \
   CatLib.FusionCategory.Frobenius.CocycleDescent \
   CatLib.FusionCategory.Frobenius.VectorPlace \
+  CatLib.FusionCategory.Frobenius.PointClasses \
   CatLib.FusionCategory.Frobenius.RegularTwist \
   CatLib.FusionCategory.Frobenius.TorsionCover \
   CatLib.FusionCategory.Frobenius.CurveExpansion \

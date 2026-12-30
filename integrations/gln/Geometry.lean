@@ -42,7 +42,7 @@ theorem Geometry.tests [Group.FG G] [IsTopologicalGroup B] [CompactSpace B]
     obtain ⟨E,fin,tr⟩ := trace_field d h.curves h.cover h.bounded c ir det ι
     exact lifts.near E tr
   obtain ⟨x,hx⟩ := h.curves.nonempty
-  obtain ⟨C,_⟩ := h.curves.through x hx x hx
+  obtain ⟨_,C,_⟩ := h.curves.through.one x hx
   exact fun _ _ c ir det t poly => C.irreducible curveTheorems.langlands d c ir det t poly
 
 variable (V ι) in

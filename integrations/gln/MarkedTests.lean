@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-31 00:01:21 +08:00
 -/
 import integrations.gln.Fibrations
+import integrations.gln.Slicing
 import integrations.gln.LocalModels
 
 /-! # Reduction to geometric tests on specified braid groups
@@ -28,9 +29,8 @@ variable {G : Type} [Group G] {S : Set G} {r e t p ℓ : ℕ} [Fact p.Prime]
 quotient. Only its image in the quotient is used. -/
 structure MarkedTests (M : MarkedFrobenius S r t) (A : M.OpenAction e)
     (U : M.QuotientAction e) (X : FrobeniusPoints U.Total) (p ℓ : ℕ) [Fact p.Prime] : Prop where
-  curves : ThroughCurves X.forward p ℓ
-  cover : X.Exhaustive
-  bounded : DegreeCurves X p
+  listed : Listed X
+  slicing : Slicing X p ℓ
   tower : CurveTower (A := ProfiniteGrp.of U.Total) p ℓ X.forward
   vertical : ∃ E : Set (A.Total × ℕ), CohomologyTower (B := primeCompletion G t)
     (A := ProfiniteGrp.of A.Total) t (t^e) A.embed E A.lift ∧
@@ -40,11 +40,12 @@ structure MarkedTests (M : MarkedFrobenius S r t) (A : M.OpenAction e)
     ((U.embed (M.projection b))⁻¹ * U.lift)⁻¹ ∈ X.forward
   sphere : DetectingSphere U.embed X.forward t (t^e) U.lift
 
-theorem MarkedTests.fibrations (h : MarkedTests M A U X p ℓ) (ht : t.Prime) (he : 0 < e) :
+theorem MarkedTests.fibrations [Fact ℓ.Prime] (h : MarkedTests M A U X p ℓ) (ht : t.Prime) (he : 0 < e) :
     Fibrations U X p ℓ t := by
   obtain ⟨E,tower,pts⟩ := h.vertical
   have F := M.square A U
-  refine ⟨h.curves,h.cover,h.bounded,h.tower,t^e,Nat.one_lt_pow he.ne' ht.one_lt,
+  obtain ⟨curves,cover,bounded⟩ := h.slicing.curves h.listed
+  refine ⟨curves,cover,bounded,h.tower,t^e,Nat.one_lt_pow he.ne' ht.one_lt,
     primeCompletion G t,ProfiniteGrp.of A.Total,A.embed,M.projection,M.push A U,F,
     mark G t '' S,r,E,A.lift,M.kernel,pts,?_,tower,?_⟩
   · intro x hx
@@ -61,7 +62,7 @@ def Tested (S : Set G) (r e ℓ : ℕ) : Prop :=
       (A : M.OpenAction e) (U : M.QuotientAction e) (X : FrobeniusPoints U.Total),
       MarkedTests M A U X p ℓ
 
-theorem Tested.models (h : Tested S r e ℓ) (he : 0 < e) : Models S r e ℓ := by
+theorem Tested.models [Fact ℓ.Prime] (h : Tested S r e ℓ) (he : 0 < e) : Models S r e ℓ := by
   refine h.mono fun p ⟨hp,tests⟩ => ⟨hp,tests.mono ?_⟩
   rintro t ⟨ht,M,A,U,X,g⟩
   refine ⟨primePowerGroup S r t,primeToMap _ t,M.quotientAction,ht,primeToMap_continuous,
@@ -81,6 +82,7 @@ def ConfigurationTests : Prop :=
 
 theorem ConfigurationTests.models (h : ConfigurationTests) : ConfigurationModels := by
   intro I n hn w r e ℓ hr he prime
+  have : Fact ℓ.Prime := ⟨prime⟩
   apply Tested.models _ he
   refine (h hn w r e ℓ hr he prime).mono fun p ⟨hp,f⟩ => ⟨hp,f.mono ?_⟩
   rintro t ⟨ht,ι,L,A,U,X,test⟩
@@ -93,7 +95,8 @@ theorem theorem11_of_marked (arithmetic : ConfigurationTests) (three : Remaining
 
 open Lean in
 run_cmd do
-  for name in [``MarkedTests.fibrations, ``Tested.models, ``ConfigurationTests.models,
+  for name in [``PointClasses.high, ``PointClasses.common, ``Slicing.through,
+      ``Slicing.curves, ``MarkedTests.fibrations, ``Tested.models, ``ConfigurationTests.models,
       ``theorem11_of_marked] do
     let axioms ← collectAxioms name
     for ax in axioms do

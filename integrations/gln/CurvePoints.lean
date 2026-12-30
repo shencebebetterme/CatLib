@@ -69,10 +69,13 @@ def ClosedCurve.Through {t : ℕ} (L : ClosedCurve X p q t) (n : ℕ) (a : H) : 
 
 /-- Curves with linear growth through two points of prescribed degrees.
 There is no coefficient system in this condition. -/
-def DegreeCurves (X : FrobeniusPoints H) (p : ℕ) [Fact p.Prime] : Prop :=
-  ∃ q : ℕ, 1 < q ∧ ∀ b : ℕ, 0 < b → ∀ w ∈ X.points b,
+def DegreeCurvesOver (X : FrobeniusPoints H) (p q : ℕ) [Fact p.Prime] : Prop :=
+  ∀ b : ℕ, 0 < b → ∀ w ∈ X.points b,
     ∃ C : ℕ, ∀ᶠ m : ℕ in Filter.atTop, ∀ a ∈ X.points (m+b),
       ∃ L : ClosedCurve X p q (C*m), L.Through b w ∧ L.Through (m+b) a
+
+def DegreeCurves (X : FrobeniusPoints H) (p : ℕ) [Fact p.Prime] : Prop :=
+  ∃ q : ℕ, 1 < q ∧ DegreeCurvesOver X p q
 
 variable {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
   {κ : ℂ ≃+* PadicAlgCl p} {ρ : Representation ℂ H V}

@@ -65,11 +65,17 @@ theorem ramified : ((places C.k C.K).ramified C.map).Finite :=
 
 end TestCurve
 
-/-- Curves through every pair of tests, with no representation in the data. -/
+/-- Join two tests by curves with a common auxiliary test. -/
 structure ThroughCurves (D : Set A) (p ℓ : ℕ) : Prop where
   nonempty : D.Nonempty
-  through : ∀ x ∈ D, ∀ y ∈ D, ∃ C : TestCurve D p ℓ,
+  through : CommonTests D fun x y => ∃ C : TestCurve D p ℓ,
     x ∈ C.map '' C.points ∧ y ∈ C.map '' C.points
+
+/-- The earlier condition, one curve through each pair, suffices. -/
+theorem ThroughCurves.of_pairs (ne : D.Nonempty)
+    (pairs : ∀ x ∈ D, ∀ y ∈ D, ∃ C : TestCurve D p ℓ,
+      x ∈ C.map '' C.points ∧ y ∈ C.map '' C.points) : ThroughCurves D p ℓ :=
+  ⟨ne,CommonTests.of_pairs pairs⟩
 
 variable {S : Set G} {r : ℕ} [Fact p.Prime] [Fact ℓ.Prime]
   {κ : ℂ ≃+* PadicAlgCl p} {ι : ℂ ≃+* PadicAlgCl ℓ}

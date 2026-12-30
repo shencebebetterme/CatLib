@@ -30,8 +30,8 @@ theorem TestCurve.dense (C : TestCurve D p ℓ) : Dense C.points := by
 
 theorem ThroughCurves.enough (lc : LC) (h : ThroughCurves D p ℓ)
     (pow : ∀ x ∈ D, ∀ n : ℕ, 0 < n → x^n ∈ D) : EnoughCurves D p ℓ := by
-  refine ⟨h.nonempty,fun x hx y hy => ?_⟩
-  obtain ⟨C,a,b⟩ := h.through x hx y hy
+  refine ⟨h.nonempty,h.through.mono ?_⟩
+  rintro x y ⟨C,a,b⟩
   have : CompactSpace (GK C.K) := absoluteGaloisCompact_holds C.K
   let curve : Curve D := ⟨ProfiniteGrp.of (GK C.K),C.map,C.cont,C.points,C.dense,C.test pow⟩
   refine ⟨curve,C.onto,a,b,⟨⟨places C.k C.K,C.ramified,?_,

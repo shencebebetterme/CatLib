@@ -142,9 +142,9 @@ existence at every prime for all ranks and colorings.
 
 ## From curves to a companion
 
-Suppose curves through each pair of forward Frobenius tests surject on
-the arithmetic group, and traces at the target place are uniformly close
-to the rank on tests sufficiently near the identity. On each curve use
+Suppose we have surjective test curves and traces at the target place
+are uniformly close to the rank on tests sufficiently near the identity.
+On each curve use
 the [function-field statement](../../CatLib/FusionCategory/Frobenius/CurvePlaces.lean)
 for Frobenius roots and purity. The [matrix conversion](../../CatLib/FusionCategory/Frobenius/AdicMatrices.lean)
 and [common coefficient field](../../CatLib/FusionCategory/Frobenius/ArithmeticCoefficients.lean)
@@ -154,7 +154,18 @@ the arithmetic Frobenius element and covers every positive power.
 [Drinfeld's gluing argument, §§3–4](https://arxiv.org/pdf/1007.4004)
 uses two kinds of control. The congruences force the semisimplification
 on one curve to kill the kernel. A [uniform trace estimate](../../CatLib/FusionCategory/Frobenius/UniformCosetTrace.lean)
-then compares different lifts of two nearby tests. CatLib proves
+then compares different lifts of two nearby tests. It suffices to join
+each of them to the same auxiliary test in the same open coset. Each
+comparison costs at most half the desired tolerance.
+
+The [finite lists of classes](../../CatLib/FusionCategory/Frobenius/PointClasses.lean)
+are compatible with raising Frobenius to powers under extension of the
+constant field. Choose a large exponent congruent to one modulo the
+order of the finite quotient. This places the auxiliary test in the
+specified coset and above both degree thresholds. The
+[same curves](../../integrations/gln/Slicing.lean) as in the trace-field
+argument below now supply both comparisons. Conjugate representatives
+lift along the surjective map of each curve. CatLib proves
 [descent and agreement](../../CatLib/FusionCategory/Frobenius/CurveCompanions.lean)
 on the entire set of tests. Agreement of all positive power traces gives
 [equal characteristic polynomials](../../CatLib/FusionCategory/Frobenius/PowerCharacters.lean)
@@ -426,8 +437,10 @@ This constructs the lifts used in the induction.
 The [integrated statement](../../integrations/gln/MarkedTests.lean)
 `Gln.theorem11_of_marked` checks the axioms of the result.
 The missing arithmetic step is to realize geometric tests on the groups
-above. These include point sets, curves through pairs, degree bounds,
-a tower for congruences, a tower before imposing powers, the point
+above. These include finite lists of point classes, a family of curves
+of controlled genus and ramification through each fixed point and
+every sufficiently high degree point, a tower for congruences, a
+tower before imposing powers, the point
 classes at the boundary and a [detecting sphere](../../integrations/gln/RigidityGeometry.lean).
 In particular a tower for a colored quotient needs justification beyond
 the forgetful fibrations for ordered configurations.
