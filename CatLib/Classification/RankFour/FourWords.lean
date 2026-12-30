@@ -5,6 +5,7 @@ Created: 2026-12-30 07:25:54 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Linear.ActionSchur
 public import CatLib.FusionCategory.FusionChannels.ActionGenerators
 public import CatLib.FusionCategory.FusionChannels.GeneratorFamily
 
@@ -42,16 +43,6 @@ variable (d : SchurGenerators k (Fin 4) C) (h : d.obj = words A Y X)
     [F.Additive] [F.Linear k] {U : C ⥤ C} {W : D ⥤ D}
     [U.Additive] [U.Linear k] [W.Additive] [W.Linear k]
 
-omit [Preadditive C] [Preadditive D] [Linear k C] [Linear k D]
-    [F.Additive] [F.Linear k] [U.Additive] [U.Linear k] [W.Additive] [W.Linear k] in
-private theorem assign_step (p : F ⋙ W ≅ U ⋙ F) (a : X' ≅ F.obj X)
-    (b : W.obj X' ≅ F.obj (U.obj X))
-    (eq : p.hom.app X = ((W.mapIso a).symm ≪≫ b).hom) : a ⊙ p = b := by
-  apply Iso.ext
-  change W.map a.hom ≫ p.hom.app X = _
-  rw [eq]
-  simp
-
 include d h in
 theorem extend_steps
     (x : X' ≅ F.obj X) (a : B.obj X' ≅ F.obj (A.obj X))
@@ -60,16 +51,18 @@ theorem extend_steps
     (m₁ : W.obj (V.obj (B.obj X')) ≅ F.obj (U.obj (Y.obj (A.obj X))))
     (y₁ : W.obj (V.obj X') ≅ F.obj (U.obj (Y.obj X))) :
     ∃ p : F ⋙ W ≅ U ⋙ F, x ⊙ p = x₁ ∧ a ⊙ p = a₁ ∧ m ⊙ p = m₁ ∧ y ⊙ p = y₁ := by
-  have ext := d.exists_natIso (F ⋙ W) (U ⋙ F)
-  rw [h] at ext
-  let v : ∀ i, (F ⋙ W).obj (words A Y X i) ≅ (U ⋙ F).obj (words A Y X i)
-    | 0 => (W.mapIso x).symm ≪≫ x₁
-    | 1 => (W.mapIso a).symm ≪≫ a₁
-    | 2 => (W.mapIso m).symm ≪≫ m₁
-    | 3 => (W.mapIso y).symm ≪≫ y₁
-  obtain ⟨p,t⟩ := ext v
-  exact ⟨p,assign_step p x x₁ (t 0),assign_step p a a₁ (t 1),
-    assign_step p m m₁ (t 2),assign_step p y y₁ (t 3)⟩
+  let w : ∀ i, words B V X' i ≅ F.obj (words A Y X i)
+    | 0 => x
+    | 1 => a
+    | 2 => m
+    | 3 => y
+  let v : ∀ i, W.obj (words B V X' i) ≅ F.obj (U.obj (words A Y X i))
+    | 0 => x₁
+    | 1 => a₁
+    | 2 => m₁
+    | 3 => y₁
+  obtain ⟨p,t⟩ := d.intertwiner (F := F) (U := U) (V := W) h w v
+  exact ⟨p,t 0,t 1,t 2,t 3⟩
 
 end
 

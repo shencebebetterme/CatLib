@@ -45,6 +45,19 @@ theorem of_iso (h : Spanned L Q) {e : X ≅ Y} {e' : X' ≅ Y'}
 variable [Preadditive C] [Preadditive D] [MonoidalPreadditive C] [MonoidalPreadditive D]
   [F.Additive]
 
+/-- Descend through any finite direct sum. The indices need not label
+distinct objects, so the same lemma applies to higher multiplicities. -/
+theorem of_splitting {J : Type*} [Fintype J] {A : J → C} {B : J → D}
+    (a : ∀ j, TensorLink F (A j) (B j))
+    (h : ∀ j, Spanned L (a j)) {i : ∀ j, A j ⟶ X} {r : ∀ j, X ⟶ A j}
+    (p : ∀ j, (a j).Lifts P (i j)) (total : ∑ j, r j ≫ i j = 𝟙 _) :
+    Spanned L P := by
+  intro n f
+  have t : ∑ j, (f ≫ r j) ≫ i j = f := by
+    simp only [assoc,← Preadditive.comp_sum,total,comp_id]
+  rw [← t]
+  exact lift_sum _ _ (fun j => (h j n (f ≫ r j)).comp (p j))
+
 theorem two (h : Spanned L P) (k : Spanned L Q)
     {i : X ⟶ Z} {j : Y ⟶ Z} {r : Z ⟶ X} {s : Z ⟶ Y} {i' : X' ⟶ Z'} {j' : Y' ⟶ Z'}
     (p : P.Pairs S i i') (q : Q.Pairs S j j') (t : r ≫ i + s ≫ j = 𝟙 Z) :

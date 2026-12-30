@@ -7,6 +7,7 @@ module
 
 public import CatLib.TensorCategory.Deequivariantization.Map
 public import CatLib.TensorCategory.Deequivariantization.RepRecovery
+public import CatLib.TensorCategory.Equivariantization.TensorEquivalence
 public import CatLib.TensorCategory.Functor.Equivalence.Properties
 
 /-!
@@ -33,20 +34,29 @@ variable {k G : Type u} [Field k] [Group G] [Fintype G]
     [Abelian C] [MonoidalPreadditive C] [RigidCategory C] [Linear k C] [MonoidalLinear k C]
     [Abelian D] [MonoidalPreadditive D] [RigidCategory D] [Linear k D] [MonoidalLinear k D]
 
-/-- Equivalent central embeddings yield tensor-equivalent categories of
+/-- Equivalent central embeddings yield equivariantly tensor-equivalent categories of
 modules for the canonical function algebras. -/
-theorem CentralSquare.tensor_equivalent {J : FDRep k G ⥤ Center C} {K : FDRep k G ⥤ Center D}
+theorem CentralSquare.equivariantly_equivalent {J : FDRep k G ⥤ Center C} {K : FDRep k G ⥤ Center D}
     {F : C ⥤ D} [J.Braided] [K.Braided] [F.Monoidal] [F.IsEquivalence]
     [F.Additive] [F.Linear k] (s : CentralSquare J K F) :
     letI := moduleTensor J
     letI := moduleTensor K
-    IsTensorEquivalent k (Modules (J ⋙ Center.forget C)) (Modules (K ⋙ Center.forget D)) := by
+    letI := Deequivariantization.action (J ⋙ Center.forget C)
+    letI := Deequivariantization.action (K ⋙ Center.forget D)
+    letI := Deequivariantization.tensorAction J
+    letI := Deequivariantization.tensorAction K
+    IsEquivariantlyEquivalent k G (Modules (J ⋙ Center.forget C)) (Modules (K ⋙ Center.forget D)) := by
   let := moduleTensor J
   let := moduleTensor K
   let := centralStructure J
   let := centralStructure K
-  exact ⟨s.deequivariantize, s.deequivariantizeMonoidal,
-    IsFaithfulExactLinear.of_isEquivalence _, inferInstance⟩
+  let := Deequivariantization.action (J ⋙ Center.forget C)
+  let := Deequivariantization.action (K ⋙ Center.forget D)
+  let := Deequivariantization.tensorAction J
+  let := Deequivariantization.tensorAction K
+  let H := s.deequivariantizeEquivalence
+  exact ⟨H, s.deequivariantizeMonoidal, inferInstanceAs s.deequivariantize.Additive,
+    inferInstanceAs (s.deequivariantize.Linear k), s.deequivariantize_lineator_monoidal⟩
 
 namespace EquivariantObject.RepFrame
 variable [CategoricalGroupAction G C] [TensorGroupAction k G C]
@@ -56,25 +66,31 @@ variable [CategoricalGroupAction G C] [TensorGroupAction k G C]
 
 /-- The original tensor category is recovered from the framed copy of
 the representation category inside the center. -/
-theorem tensor_recovery (a : RepFrame J) :
+theorem equivariant_tensor_recovery (a : RepFrame J) :
     letI := moduleTensor J
-    IsTensorEquivalent k C (Modules (J ⋙ Center.forget (EquivariantObject G C))) := by
+    letI := Deequivariantization.action (J ⋙ Center.forget (EquivariantObject G C))
+    letI := Deequivariantization.tensorAction J
+    IsEquivariantlyEquivalent k G C (Modules (J ⋙ Center.forget (EquivariantObject G C))) := by
   let := moduleTensor J
   let := Deequivariantization.action (J ⋙ Center.forget (EquivariantObject G C))
-  let := a.recovery_linear
-  let : a.equivariantRecovery.toFunctor.Additive := Functor.additive_of_preserves_binary_products _
-  exact ⟨a.equivariantRecovery.toFunctor, a.recoveryMonoidal,
-    IsFaithfulExactLinear.of_isEquivalence _, inferInstance⟩
+  let := Deequivariantization.tensorAction J
+  exact ⟨a.equivariantRecovery, a.recoveryMonoidal, Functor.additive_of_preserves_binary_products _,
+    a.recovery_linear, a.recovery_lineator_monoidal⟩
 
 /-- A tensor equivalence over the central representations recovers
-a tensor equivalence of the underlying categories. -/
-theorem tensor_equivalent (a : RepFrame J) (b : RepFrame K)
+an equivariant tensor equivalence of the underlying categories. -/
+theorem equivariantly_equivalent (a : RepFrame J) (b : RepFrame K)
     {F : EquivariantObject G C ⥤ EquivariantObject G D} [F.Monoidal] [F.IsEquivalence]
     [F.Additive] [F.Linear k] (s : CentralSquare J K F) :
-    IsTensorEquivalent k C D := by
+    IsEquivariantlyEquivalent k G C D := by
   let := moduleTensor J
   let := moduleTensor K
-  exact a.tensor_recovery.trans (s.tensor_equivalent.trans b.tensor_recovery.symm)
+  let := Deequivariantization.action (J ⋙ Center.forget (EquivariantObject G C))
+  let := Deequivariantization.action (K ⋙ Center.forget (EquivariantObject G D))
+  let := Deequivariantization.tensorAction J
+  let := Deequivariantization.tensorAction K
+  exact a.equivariant_tensor_recovery.trans
+    (s.equivariantly_equivalent.trans b.equivariant_tensor_recovery.symm)
 
 end EquivariantObject.RepFrame
 end CatLib

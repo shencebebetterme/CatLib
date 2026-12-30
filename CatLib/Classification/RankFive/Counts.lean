@@ -24,6 +24,8 @@ and contributes just one row to the full list.
 -/
 
 @[expose] public section
+universe u v
+
 noncomputable section
 namespace CatLib.RankFive
 open CategoryTheory FusionTable
@@ -33,7 +35,7 @@ set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1100000
 
 theorem braided_counts_eq_sum :
-    (FusionModel.rankCounts 5).2 = ∑ m, (entry m).counts.2 := by
+    (FusionModel.rankCounts.{u,v} 5).2 = ∑ m, (entry m).counts.2 := by
   apply Entry.braided_counts_eq_sum entry entries_separated
   intro P b
   refine ⟨fun rank => ?_,Entry.rank_of_supported entry (fun _ => rfl)⟩
@@ -81,7 +83,7 @@ theorem braidedCounts_of_rule (m : Model) :
   all_goals exact excluded (by decide +kernel)
 
 /-- Full rank-five counts, with no nondegeneracy condition. -/
-theorem braided_ribbon_counts : (FusionModel.rankCounts 5).2 = (55,79) := by
+theorem braided_ribbon_counts : (FusionModel.rankCounts.{u,v} 5).2 = (55,79) := by
   rw [braided_counts_eq_sum]
   simp_rw [braidedCounts_of_rule]
   decide +kernel

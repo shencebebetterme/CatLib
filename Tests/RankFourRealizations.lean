@@ -10,6 +10,8 @@ public import CatLib.Classification.RankFour.Counts
 
 /-! # Realizations, separation and categorical counts in rank four -/
 
+universe u v
+
 open CategoryTheory CatLib CatLib.RankFour
 
 example (m : Model) : Nat.card (SimpleClass m.realization.C) = 4 ∧
@@ -29,7 +31,7 @@ example (m : RankThree.Model) :
     Nonempty (FusionTable.BraidedRealization.{1,0} ℂ (RankThree.table_laws m)) ↔ m ≠ .evenE6 :=
   RankThree.braided_realization_iff m
 
-example : (FusionModel.rankCounts 4).2 = (57,101) :=
+example : (FusionModel.rankCounts.{u,v} 4).2 = (57,101) :=
   braided_ribbon_counts
 
 #print axioms CatLib.RankFour.Model.represents_realization_iff

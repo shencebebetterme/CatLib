@@ -65,7 +65,7 @@ theorem entry_counts : (entry ()).counts = (1,1,1) := by
   exact Prod.ext t (Prod.ext b
     ((Nat.card_congr (evenForgetRibbon (by decide : 1 % 2 = 1))).trans b))
 
-theorem counts : FusionModel.rankCounts 1 = (1,1,1) := by
+theorem counts : FusionModel.rankCounts.{u,v} 1 = (1,1,1) := by
   refine (Entry.counts_eq_sum entry entries_separated rank_iff_supported).trans ?_
   simpa using entry_counts
 

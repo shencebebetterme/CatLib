@@ -6,8 +6,7 @@ Created: 2026-12-30 04:21:46 +08:00
 module
 
 public import CatLib.TensorCategory.Equivariantization.LineatorCocycle
-public import CatLib.TensorCategory.Functor.Equivalence.Laws
-public import CatLib.TensorCategory.Equivariantization.TensorComparisons
+public import CatLib.TensorCategory.Equivariantization.TensorEquivalence
 import CatLib.TensorCategory.Module.InternalHomModuleFunctor
 
 /-! # Equivalences of equivariantizations from the multiplication square
@@ -79,16 +78,17 @@ variable (k : Type*) [Field k] [Abelian C] [Abelian D] [Linear k C] [Linear k D]
   [MonoidalCategory C] [MonoidalCategory D] [TensorGroupAction k G C] [TensorGroupAction k G D]
   [F.Linear k] [F.Monoidal]
 
-theorem tensor_equivalence (m : ∀ g, (u g).hom.IsMonoidal) :
-    TensorCategory.IsTensorEquivalent k (EquivariantObject G C) (EquivariantObject G D) := by
+/-- A family of monoidal lineators satisfying the multiplication square
+gives an equivariant tensor equivalence. -/
+theorem equivariantly_equivalent (m : ∀ g, (u g).hom.IsMonoidal) :
+    TensorCategory.IsEquivariantlyEquivalent k G C D := by
   let J := moduleEquivalence u p
   let : J.toFunctor.Monoidal := (inferInstance : F.Monoidal)
   let : J.toFunctor.Linear k := (inferInstance : F.Linear k)
-  let K := mapFunctor J.toModuleFunctor
-  let : K.Monoidal := mapFunctorMonoidal J.toModuleFunctor m
-  let : K.IsEquivalence := inferInstanceAs (mapEquivalence J).functor.IsEquivalence
-  let : K.Linear k := inferInstanceAs ((mapFunctor J.toModuleFunctor).Linear k)
-  let : K.Additive := Functor.additive_of_preserves_binary_products _
-  exact ⟨K,inferInstance,IsFaithfulExactLinear.of_isEquivalence _,inferInstance⟩
+  exact ⟨J,inferInstance,Functor.additive_of_preserves_binary_products _,inferInstance,m⟩
+
+theorem tensor_equivalence (m : ∀ g, (u g).hom.IsMonoidal) :
+    TensorCategory.IsTensorEquivalent k (EquivariantObject G C) (EquivariantObject G D) :=
+  (equivariantly_equivalent u p k m).equivariantization
 
 end CatLib.CategoricalGroupAction.Lineator

@@ -30,8 +30,7 @@ universe u v
 namespace RankFour
 
 theorem perron_count : FusionModel.pseudoUnitaryRankCount.{u,v} 4 =
-    26 + perronCount .evenPart2D2 + perronCount .haagerupH1 +
-      perronCount .nearGroupC3Three + perronCount .nearGroupC3Six := by
+    31 + perronCount .evenPart2D2 := by
   rw [FusionModel.pseudoUnitaryRankCount,
     Entry.pseudoUnitaryCount_eq_sum entry entries_separated rank_iff_supported]
   change (∑ m, perronCount m) = _
@@ -44,15 +43,13 @@ end RankFour
 
 namespace RankFive
 
-theorem perron_count : FusionModel.pseudoUnitaryRankCount.{u,v} 5 =
-    31 + perronCount .izumiEquivariantization := by
+theorem perron_count : FusionModel.pseudoUnitaryRankCount.{u,v} 5 = 33 := by
   rw [FusionModel.pseudoUnitaryRankCount,
     Entry.pseudoUnitaryCount_eq_sum entry entries_separated rank_iff_supported]
   change (∑ m, perronCount m) = _
   conv_lhs => simp only [perronCount_eq]
   rw [univ_models]
   norm_num [tensorCounts,perronDegree]
-  ring
 
 end RankFive
 
@@ -74,17 +71,22 @@ theorem perron_counts_by_rank : FusionModel.pseudoUnitaryCount.{u,v} family =
       Entry.pseudoUnitaryCount_eq_sum RankFive.entry RankFive.entries_separated
         RankFive.rank_iff_supported]
 
+/-- Pseudo-unitary classes in the 39 rows, including the 2D2 fiber. -/
+theorem perron_total : FusionModel.pseudoUnitaryCount.{u,v} family =
+    78 + RankFour.perronCount .evenPart2D2 := by
+  rw [perron_counts_by_rank,RankTwo.perron_count,RankThree.perron_count,
+    RankFour.perron_count,RankFive.perron_count]
+  ring
+
 /-- Accounting for each Galois orbit compares the pseudo-unitary and
-unrestricted counts independently of the remaining quadratic rows. -/
+unrestricted counts independently of the size of the 2D2 fiber. -/
 theorem perron_count :
     2 * FusionModel.pseudoUnitaryCount.{u,v} family =
       41 + (FusionModel.counts.{u,v} family).1 := by
-  rw [perron_counts_by_rank,RankTwo.perron_count,RankThree.perron_count,
-    RankFour.perron_count,RankFive.perron_count,counts]
-  simp only [RankFour.tensor_count,RankFive.tensor_count]
+  rw [perron_total,counts]
   ring
 
-theorem perron_count_lower : 76 ≤ FusionModel.pseudoUnitaryCount.{u,v} family := by
+theorem perron_count_lower : 79 ≤ FusionModel.pseudoUnitaryCount.{u,v} family := by
   have t := tensor_count_lower.{u,v}
   have e := perron_count.{u,v}
   omega

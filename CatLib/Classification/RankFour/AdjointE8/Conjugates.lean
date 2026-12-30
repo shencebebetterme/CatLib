@@ -6,6 +6,7 @@ Created: 2026-12-30 04:37:22 +08:00
 module
 
 public import CatLib.Classification.RankFour.AdjointE8.Dimension
+public import CatLib.FusionCategory.Grothendieck.ComplexConjugate
 public import CatLib.Classification.RankFour.AdjointE8.Centrality
 public import CatLib.Classification.RankFour.AdjointE8.CentralLift
 public import CatLib.NumberTheory.PrimitiveRootPairs
@@ -57,12 +58,8 @@ theorem not_equivalent_conjugate_model :
   not_equivalent_conjugate realization central_phase primitive_phase
 
 theorem pseudoUnitary_star (P : Realization ℂ L) (h : IsPseudoUnitary P.C) :
-    IsPseudoUnitary (P.conjugate starRingAut).C := by
-  have a := (pseudoUnitary_iff (C := P.C) ⟨P.identification⟩).mp h
-  apply (pseudoUnitary_iff (C := (P.conjugate starRingAut).C)
-    ⟨(P.conjugate starRingAut).identification⟩).mpr
-  exact (conjugate_globalDim (C := P.C) (starRingAut (R := ℂ))).trans
-    ((congrArg (starRingAut (R := ℂ)) a).trans (Complex.conj_ofReal _))
+    IsPseudoUnitary (P.conjugate starRingAut).C :=
+  P.pseudoUnitary_star_iff.mpr h
 
 theorem not_equivalent_scalar_star (P : Realization ℂ L) {z : ℂ}
     (p : HasCentralMonodromy (P.labels 1).rep z) (hz : IsPrimitiveRoot z 5)

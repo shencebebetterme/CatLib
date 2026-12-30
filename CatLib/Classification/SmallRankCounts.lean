@@ -20,6 +20,8 @@ categories as well as the two tensor twists of Rep(S₃) without a braiding.
 -/
 
 @[expose] public section
+universe u v
+
 noncomputable section
 namespace CatLib
 open CategoryTheory FusionTable
@@ -30,7 +32,7 @@ set_option maxHeartbeats 800000
 
 /-- Count tensor, braided and ribbon equivalence classes at fixed rank. -/
 def FusionModel.rankCounts (n : ℕ) : ℕ × ℕ × ℕ :=
-  counts.{1,0} (fun P => Nat.card (SimpleClass P.carrier) = n)
+  counts.{u,v} (fun P => Nat.card (SimpleClass P.carrier) = n)
 
 namespace RankTwo
 open LowRankModular
@@ -49,7 +51,7 @@ theorem rank_iff_supported (P : FusionModel ℂ) :
   exact ⟨(1 : Fin 2), ⟨(Realization.ofTable ℂ (table_laws 1) P.carrier A.numbering
     (A.numbering_table.trans (congrArg table e))).identification⟩⟩
 
-theorem counts : FusionModel.rankCounts 2 = (4,8,12) :=
+theorem counts : FusionModel.rankCounts.{u,v} 2 = (4,8,12) :=
   (Entry.counts_eq_sum (rows 2) (separated (by decide) (by decide)) rank_iff_supported).trans
     ((categorificationCounts_eq_sum (by decide) (by decide)).symm.trans
       exact_categorification_counts.1)
@@ -91,7 +93,7 @@ theorem counts_of_rule (a : Model) : (entry a).counts = realizationCounts a := b
     exact Prod.ext EvenE6.tensor_card (Prod.ext Nat.card_of_isEmpty Nat.card_of_isEmpty)
   · exact LowRankModular.counts_of_prime_rule .adjointFive
 
-theorem counts : FusionModel.rankCounts 3 = (15,20,28) := by
+theorem counts : FusionModel.rankCounts.{u,v} 3 = (15,20,28) := by
   rw [FusionModel.rankCounts, Entry.counts_eq_sum entry entries_separated rank_iff_supported]
   simp_rw [counts_of_rule]
   decide +kernel

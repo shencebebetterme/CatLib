@@ -47,7 +47,7 @@ end FusionModel
 
 /-- Sum both counts over a separated set of rows with braided coverage. -/
 theorem FusionTable.Entry.braided_counts_eq_sum {ι : Type*} [Fintype ι] (rows : ι → Entry)
-    (s : Entry.Separated rows) {V : FusionModel.{1,0,0} ℂ → Prop}
+    (s : Entry.Separated rows) {V : FusionModel.{u,v,0} ℂ → Prop}
     (h : ∀ P, BraidedCategory P.carrier → (V P ↔ Entry.Supported rows P)) :
     (FusionModel.counts V).2 = ∑ i, (rows i).counts.2 := by
   rw [FusionModel.braided_counts_congr h,Entry.counts_eq_sum rows s (fun _ => Iff.rfl),

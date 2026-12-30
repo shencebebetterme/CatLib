@@ -10,6 +10,8 @@ import CatLib.Classification.RankFour.Counts
 
 /-! # Total braided and ribbon counts without nondegeneracy -/
 
+universe u v
+
 noncomputable section
 open CatLib
 
@@ -19,12 +21,12 @@ example : (RankFive.entry .repS4).counts.2 = (2,2) :=
 example : (RankFive.entry .nearGroupC4).counts.2 = (0,0) :=
   RankFive.braidedCounts_of_rule .nearGroupC4
 
-example : (FusionModel.rankCounts 5).2 = (55,79) :=
+example : (FusionModel.rankCounts.{u,v} 5).2 = (55,79) :=
   RankFive.braided_ribbon_counts
 
 example :
-    (FusionModel.rankCounts 2).2 + (FusionModel.rankCounts 3).2 +
-      (FusionModel.rankCounts 4).2 + (FusionModel.rankCounts 5).2 = (140,220) := by
+    (FusionModel.rankCounts.{u,v} 2).2 + (FusionModel.rankCounts.{u,v} 3).2 +
+      (FusionModel.rankCounts.{u,v} 4).2 + (FusionModel.rankCounts.{u,v} 5).2 = (140,220) := by
   rw [RankTwo.counts,RankThree.counts,RankFour.braided_ribbon_counts,RankFive.braided_ribbon_counts]
   rfl
 

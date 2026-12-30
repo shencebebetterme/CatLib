@@ -73,14 +73,7 @@ theorem parameter_star (P : Realization ℂ L) :
     parameter (P.conjugate starRingAut) = (parameter P).inverse := by
   obtain ⟨d,s⟩ := parameter_conjugate P starRingAut
   refine Parameter.ext (d.trans ?_) (s.trans ?_)
-  · obtain ⟨p,hs,_⟩ := spherical (C := P.C) ⟨P.identification⟩
-    let := Fintype.ofEquiv _ P.labels
-    change starRingAut (TensorCategory.globalDim ℂ P.C) = TensorCategory.globalDim ℂ P.C
-    rw [FusionCategory.intrinsicDim_eq ℂ P.C (fun i => p.iso.app i.rep),
-      spherical_dimension_sum ℂ p hs,map_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [map_pow]
-    exact congrArg (· ^ 2) (sphericalDimension_real p hs _)
+  · exact FusionCategory.star_globalDim P.C
   · exact (Complex.inv_eq_conj ((parameter P).primitive.norm'_eq_one (by decide))).symm
 
 /-- The global dimension is a complete invariant up to complex conjugation. -/

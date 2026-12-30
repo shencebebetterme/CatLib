@@ -119,6 +119,15 @@ def counts (a : Entry) : ℕ × ℕ × ℕ :=
    Nat.card (Quotient (BraidedRealization.braidedSetoid.{1,0,0} ℂ a.laws)),
    Nat.card (Quotient (RibbonRealization.ribbonSetoid.{1,0,0} ℂ a.laws)))
 
+/-- The three counts of one rule apply to realizations in any object and morphism universes. -/
+theorem counts_eq_card (a : Entry) : a.counts =
+    (Nat.card (Quotient (Realization.tensorSetoid.{u,v,0} ℂ a.laws)),
+     Nat.card (Quotient (BraidedRealization.braidedSetoid.{u,v,0} ℂ a.laws)),
+     Nat.card (Quotient (RibbonRealization.ribbonSetoid.{u,v,0} ℂ a.laws))) :=
+  Prod.ext (Nat.card_congr (Realization.tensorClassesResize.{1,0,u,v} ℂ a.laws))
+    (Prod.ext (Nat.card_congr (BraidedRealization.braidedClassesResize.{1,0,u,v} ℂ a.laws))
+      (Nat.card_congr (RibbonRealization.ribbonClassesResize.{1,0,u,v} ℂ a.laws)))
+
 theorem finite_tensor (a : Entry) :
     Finite (Quotient (Realization.tensorSetoid.{u,v,0} ℂ a.laws)) :=
   Realization.finite_tensor ℂ a.laws
@@ -134,21 +143,16 @@ theorem finite_ribbon (a : Entry) :
 theorem counts_eq_sum [Fintype ι] (s : Separated rows) {V : FusionModel.{u,v,0} ℂ → Prop}
     (h : ∀ P, V P ↔ Supported rows P) :
     FusionModel.counts V = ∑ i, (rows i).counts := by
-  let : ∀ i, Finite (Quotient (Realization.tensorSetoid.{1,0,0} ℂ (rows i).laws)) :=
+  let : ∀ i, Finite (Quotient (Realization.tensorSetoid.{u,v,0} ℂ (rows i).laws)) :=
     fun i => (rows i).finite_tensor
-  let : ∀ i, Finite (Quotient (BraidedRealization.braidedSetoid.{1,0,0} ℂ (rows i).laws)) :=
+  let : ∀ i, Finite (Quotient (BraidedRealization.braidedSetoid.{u,v,0} ℂ (rows i).laws)) :=
     fun i => (rows i).finite_braided
-  let : ∀ i, Finite (Quotient (RibbonRealization.ribbonSetoid.{1,0,0} ℂ (rows i).laws)) :=
+  let : ∀ i, Finite (Quotient (RibbonRealization.ribbonSetoid.{u,v,0} ℂ (rows i).laws)) :=
     fun i => (rows i).finite_ribbon
-  let T := (tensorClasses rows s h).trans (Equiv.sigmaCongrRight
-    (fun i => Realization.tensorClassesResize.{u,v,1,0} ℂ (rows i).laws))
-  let B := (braidedClasses rows s h).trans (Equiv.sigmaCongrRight
-    (fun i => BraidedRealization.braidedClassesResize.{u,v,1,0} ℂ (rows i).laws))
-  let R := (ribbonClasses rows s h).trans (Equiv.sigmaCongrRight
-    (fun i => RibbonRealization.ribbonClassesResize.{u,v,1,0} ℂ (rows i).laws))
-  unfold FusionModel.counts counts
-  rw [Nat.card_congr T,Nat.card_congr B,Nat.card_congr R,
-    Nat.card_sigma,Nat.card_sigma,Nat.card_sigma]
+  refine Eq.trans ?_ (Finset.sum_congr rfl (fun i _ => (counts_eq_card.{u,v} (rows i)).symm))
+  unfold FusionModel.counts
+  rw [Nat.card_congr (tensorClasses rows s h), Nat.card_congr (braidedClasses rows s h),
+    Nat.card_congr (ribbonClasses rows s h), Nat.card_sigma,Nat.card_sigma,Nat.card_sigma]
   refine Prod.ext ?_ (Prod.ext ?_ ?_) <;> simp only [Prod.fst_sum,Prod.snd_sum]
 
 /-- Combine separated catalogues whose rank ranges are disjoint. -/

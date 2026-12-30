@@ -20,6 +20,8 @@ on the other seven rings.
 -/
 
 @[expose] public section
+universe u v
+
 noncomputable section
 namespace CatLib.RankFour
 open CategoryTheory FusionTable
@@ -38,7 +40,7 @@ theorem rank_iff_supported (P : FusionModel ℂ) :
   refine ⟨fun h => ?_, Entry.rank_of_supported entry (n := 4) (P := P) (fun _ => rfl)⟩
   exact (classification_of_rank_four (C := P.carrier) h).exists
 
-theorem counts_eq_sum : FusionModel.rankCounts 4 = ∑ m, (entry m).counts :=
+theorem counts_eq_sum : FusionModel.rankCounts.{u,v} 4 = ∑ m, (entry m).counts :=
   Entry.counts_eq_sum entry entries_separated rank_iff_supported
 
 /-- The two counts forget the chosen numbering, retaining respectively
@@ -72,7 +74,7 @@ theorem braidedCounts_of_rule (m : Model) : (entry m).counts.2 = braidedCounts m
   case repA4 => exact Prod.ext RepA4.card_braided RepA4.card_ribbon
   all_goals exact excluded rfl
 
-theorem braided_ribbon_counts : (FusionModel.rankCounts 4).2 = (57,101) := by
+theorem braided_ribbon_counts : (FusionModel.rankCounts.{u,v} 4).2 = (57,101) := by
   rw [counts_eq_sum,Prod.snd_sum]
   simp_rw [braidedCounts_of_rule]
   decide +kernel

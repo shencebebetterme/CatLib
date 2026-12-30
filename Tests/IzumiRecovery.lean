@@ -31,11 +31,24 @@ example {e : Fin 4 ≃ SimpleClass D}
     (h : MonoidallyIsomorphic (E.functor ⋙ act _ flip) (act _ flip ⋙ E.functor)) :
     IsTensorEquivalent ℂ (EquivariantObject Two D) IzumiXu.Reflection.Fixed := by
   let := SimpleClass.fintype ℂ D
-  have d : RankFour.Model.nearGroupC3Six.table.DiagonalSupport := by
-    unfold FusionTable.DiagonalSupport
-    decide +kernel
-  let := d.universal_trivial r
+  let := RankFive.Izumi.near_group_support.universal_trivial r
   exact tensor_equivalent_of_flip E h
 
+/-- The half-braiding on the order-two object recovers the entire
+action along with the underlying near-group category. -/
+example :
+    IsTensorEquivalent ℂ (EquivariantObject Two D) IzumiXu.Reflection.Fixed ↔
+      IsEquivariantlyEquivalent ℂ Two D (IzumiXu.Category .six) :=
+  RankFive.Izumi.equivariant_iff IzumiXu.Reflection.catalog
+
+/-- No assumption on the fusion table of the comparison target. -/
+example :
+    IsTensorEquivalent ℂ IzumiXu.Reflection.Fixed (EquivariantObject Two D) ↔
+      ∃ (E : IzumiXu.Category .six ≌ D) (_ : E.functor.Monoidal), E.functor.Linear ℂ ∧
+        MonoidallyIsomorphic (E.functor ⋙ act D flip) (act _ flip ⋙ E.functor) :=
+  RankFive.Izumi.tensor_equivalent_iff_flip IzumiXu.Reflection.catalog
+
+#print axioms CatLib.RankFive.Izumi.equivariant_iff
+#print axioms CatLib.RankFive.Izumi.tensor_equivalent_iff_flip
 #print axioms CatLib.RankFive.Izumi.recover_equivalence
 #print axioms CatLib.CyclicTwo.tensor_equivalent_of_flip

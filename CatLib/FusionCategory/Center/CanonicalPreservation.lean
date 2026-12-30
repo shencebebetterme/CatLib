@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.Center.LagrangianTransport
 public import CatLib.FusionCategory.LagrangianMorphisms
 public import CatLib.TensorCategory.Module.MoritaTensorEquivalence
-public import CatLib.CategoryTheory.Monoidal.Isomorphic
+public import CatLib.CategoryTheory.Monoidal.CenterForget
 
 /-! # The canonical algebra is preserved by induced equivalences -/
 
@@ -20,18 +20,6 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 4096
 variable {C : Type*} [Category* C] [MonoidalCategory C] (F : C ⥤ C) [F.Monoidal] [F.IsEquivalence]
-local notation "U" => Center.forget C
-local notation "E" => mapEquivalence F
-
-theorem mapEquivalence_forget : MonoidallyIsomorphic ((E) ⋙ U) ((U) ⋙ F) := by
-  let i : (E) ⋙ (U) ≅ (U) ⋙ F :=
-    NatIso.ofComponents (fun X => Iso.refl (F.obj X.1)) (fun f =>
-      (Category.comp_id (F.map f.f)).trans (Category.id_comp _).symm)
-  refine ⟨i,⟨?_,fun X Y => ?_⟩⟩
-  · change (𝟙 _ ≫ 𝟙 _ ≫ ε F) ≫ 𝟙 _ = ε F ≫ F.map (𝟙 _)
-    simp
-  · change (𝟙 _ ≫ 𝟙 _ ≫ μ F X.1 Y.1) ≫ 𝟙 _ = (𝟙 _ ⊗ₘ 𝟙 _) ≫ μ F _ _ ≫ F.map (𝟙 _)
-    simp
 
 omit [F.IsEquivalence] in
 theorem map_tensorUnit_mul :

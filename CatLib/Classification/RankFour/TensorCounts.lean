@@ -8,6 +8,8 @@ module
 public import CatLib.FusionCategory.Grothendieck.UnitaryRecognition
 public import CatLib.Classification.RankFour.Realizations
 public import CatLib.Classification.RankFour.AdjointE8.Classification
+public import CatLib.Classification.RankFour.HaagerupH1.Classification
+public import CatLib.Classification.RankFour.IzumiXu.Classes
 public import CatLib.Classification.RankFour.RepA4.Tensor.Classes
 public import CatLib.Classification.RankFour.RepD10.TensorClasses
 public import CatLib.Classification.RankFour.FibonacciSquarePerron
@@ -22,6 +24,8 @@ number of Galois conjugate dimensions.
 -/
 
 @[expose] public section
+universe u v
+
 noncomputable section
 namespace CatLib.RankFour
 open CategoryTheory FusionTable
@@ -55,10 +59,13 @@ def tensorCounts : Model → ℕ
   | .evenPartSPrime => 4
   | .repA4 => 2
   | .adjointE8 => 8
-  | m => ModelDimension.principalDegree m * perronCount m
+  | .haagerupH1 => 2
+  | .nearGroupC3Three | .nearGroupC3Six => 4
+  | .evenPart2D2 => 2 * perronCount .evenPart2D2
 
 theorem tensorCounts_of_rule (m : Model) :
-    Nat.card (Quotient (Realization.tensorSetoid.{1,0} ℂ m.table_laws)) = tensorCounts m := by
+    Nat.card (Quotient (Realization.tensorSetoid.{u,v} ℂ m.table_laws)) = tensorCounts m := by
+  rw [Nat.card_congr (Realization.tensorClassesResize.{u,v,1,0} ℂ m.table_laws)]
   cases m
   case kleinFour => exact congrArg Prod.fst (LowRankModular.counts_of_four_rule 1)
   case fibonacciTimesC2 => exact congrArg Prod.fst (LowRankModular.counts_of_four_rule 3)
@@ -71,27 +78,31 @@ theorem tensorCounts_of_rule (m : Model) :
   case evenPartSPrime => exact SPrime.tensor_count
   case repA4 => exact RepA4.card_tensor
   case adjointE8 => exact AdjointE8.tensorCount
-  all_goals exact Model.tensor_count_perron (by decide)
+  case haagerupH1 => exact HaagerupH1.tensorCount
+  case nearGroupC3Three => exact IzumiXu.Classification.tensor_card .three
+  case nearGroupC3Six => exact IzumiXu.Classification.tensor_card .six
+  case evenPart2D2 => exact Model.tensor_count_perron (by decide)
 
 theorem counts_of_rule (m : Model) : (entry m).counts = (tensorCounts m, braidedCounts m) :=
-  Prod.ext (tensorCounts_of_rule m) (braidedCounts_of_rule m)
+  Prod.ext (tensorCounts_of_rule.{1,0} m) (braidedCounts_of_rule m)
 
 /-- Cardinality of the quotient of all rank-four tensor categories. -/
-theorem tensor_count : (FusionModel.rankCounts 4).1 =
-    41 + 2 * (perronCount .evenPart2D2 + perronCount .haagerupH1 +
-      perronCount .nearGroupC3Three + perronCount .nearGroupC3Six) := by
+theorem tensor_count : (FusionModel.rankCounts.{u,v} 4).1 =
+    51 + 2 * perronCount .evenPart2D2 := by
   rw [counts_eq_sum,Prod.fst_sum]
   simp_rw [counts_of_rule]
   rw [← tableOneIndex.sum_comp]
   norm_num [Fin.sum_univ_succ,tableOneIndex,tensorCounts,ModelDimension.principalDegree]
   ring
 
+/-- Simultaneous tensor, braided and ribbon counts in any pair of universes. -/
+theorem counts : FusionModel.rankCounts.{u,v} 4 =
+    (51 + 2 * perronCount .evenPart2D2,57,101) :=
+  Prod.ext tensor_count braided_ribbon_counts
+
 /-- The known representatives and their conjugates give the lower bound. -/
-theorem tensor_count_lower : 49 ≤ (FusionModel.rankCounts 4).1 := by
+theorem tensor_count_lower : 53 ≤ (FusionModel.rankCounts.{u,v} 4).1 := by
   have a := perronCount_pos .evenPart2D2
-  have b := perronCount_pos .haagerupH1
-  have c := perronCount_pos .nearGroupC3Three
-  have d := perronCount_pos .nearGroupC3Six
   rw [tensor_count]
   omega
 
@@ -104,7 +115,7 @@ theorem tensorCounts_factor (m : Model) :
   · subst m
     rw [perronCount_square]
     rfl
-  rw [ite_eq_right eq,Nat.add_zero,← tensorCounts_of_rule]
+  rw [ite_eq_right eq,Nat.add_zero,← tensorCounts_of_rule.{1,0}]
   exact Model.tensor_count_perron eq
 
 /-- Integer division also handles the one exceptional class of dimension five. -/

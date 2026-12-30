@@ -5,7 +5,8 @@ Created: 2026-12-30 08:41:15 +08:00
 -/
 module
 
-public import CatLib.Classification.RankFive.Izumi.Embedding
+public import CatLib.Classification.RankFive.Izumi.Reduction
+public import CatLib.TensorCategory.Equivariantization.InvolutionEquivalence
 public import CatLib.TensorCategory.Deequivariantization.PointedRecovery
 
 /-!
@@ -19,7 +20,7 @@ before equivariantization.
 
 @[expose] public section
 namespace CatLib.RankFive.Izumi
-open CategoryTheory MonoidalCategory FusionCenter CyclicTwo TensorCategory
+open CategoryTheory MonoidalCategory FusionCenter CyclicTwo CategoricalGroupAction TensorCategory
 attribute [local instance] Abelian.hasFiniteBiproducts centerRigid fusionCategory_center
   FusionCategory.center
 set_option backward.isDefEq.respectTransparency false
@@ -47,16 +48,56 @@ theorem central_uniqueness {C : Type*} [Category* C] [FusionCategory ℂ C]
   let := j.simple
   exact SimpleClass.of_eq_iff.mp ((eq X i a).trans (eq Y j b).symm)
 
+variable {D D' : Type*} [Category* D] [FusionCategory ℂ D]
+    [Category* D'] [FusionCategory ℂ D'] [CategoricalGroupAction Two D]
+    [TensorGroupAction ℂ Two D] [CategoricalGroupAction Two D'] [TensorGroupAction ℂ Two D']
+    {e : Fin 5 ≃ SimpleClass (EquivariantObject Two D)}
+    {e' : Fin 5 ≃ SimpleClass (EquivariantObject Two D')}
+
+local notation "T" => table Model.izumiEquivariantization
+local notation "R" => RankFour.Model.nearGroupC3Six.table
+
+/-- A single Izumi fusion table guarantees that the equivariantizations
+determine the action up to equivariant tensor equivalence. -/
+theorem equivariant_iff (h' : categoryTable ℂ e' = T) :
+    IsTensorEquivalent ℂ (EquivariantObject Two D) (EquivariantObject Two D') ↔
+      IsEquivariantlyEquivalent ℂ Two D D' :=
+  EquivariantObject.tensor_equivalent_iff_of_central_uniqueness (central_uniqueness h')
+
 /-- Any tensor equivalence of the equivariantizations recovers a tensor
 equivalence of their underlying categories. Only one fusion table must
 be specified. -/
-theorem recover_equivalence {D D' : Type*} [Category* D] [FusionCategory ℂ D]
-    [Category* D'] [FusionCategory ℂ D'] [CategoricalGroupAction Two D]
-    [TensorGroupAction ℂ Two D] [CategoricalGroupAction Two D'] [TensorGroupAction ℂ Two D']
-    {e' : Fin 5 ≃ SimpleClass (EquivariantObject Two D')}
-    (h' : categoryTable ℂ e' = table Model.izumiEquivariantization)
+theorem recover_equivalence (h' : categoryTable ℂ e' = T)
     (t : IsTensorEquivalent ℂ (EquivariantObject Two D) (EquivariantObject Two D')) :
     IsTensorEquivalent ℂ D D' :=
-  EquivariantObject.tensor_equivalent_of_central_uniqueness (central_uniqueness h') t
+  ((equivariant_iff h').mp t).forget
+
+/-- The underlying fusion table and the permutation of simples are forced
+for every presentation as a two-element equivariantization. -/
+theorem recovered (h : categoryTable ℂ e' = T) :
+    ∃ f : Fin 4 ≃ SimpleClass D', categoryTable ℂ f = R ∧
+      ∀ i : SimpleClass D', SimpleClass.mapEquivalence (act D' flip) i = fusionDualClass ℂ i := by
+  obtain ⟨M,c,b,z,t,f,hf,_,r⟩ := tensor_reduction h
+  obtain ⟨E,m,a,l⟩ := (isTensorEquivalent_iff ℂ _ _).mp (recover_equivalence h r.symm)
+  have p := (categoryTable_of_equivalence (k := ℂ) E f).trans hf
+  exact ⟨_,p,acts_by_dual p ((Nat.card_congr e').symm.trans (Nat.card_fin _))⟩
+
+/-- Each simple of the multiplicity-six quotient fixes a summand. -/
+theorem near_group_support : (R).DiagonalSupport := by
+  unfold FusionTable.DiagonalSupport
+  decide +kernel
+
+/-- The full comparison criterion uses only a tensor equivalence and
+a monoidal comparison of the two generators. No coherence data or
+fusion table on the other side is required. -/
+theorem tensor_equivalent_iff_flip (h : categoryTable ℂ e = T) :
+    IsTensorEquivalent ℂ (EquivariantObject Two D) (EquivariantObject Two D') ↔
+      ∃ (E : D ≌ D') (_ : E.functor.Monoidal), E.functor.Linear ℂ ∧
+        MonoidallyIsomorphic (E.functor ⋙ act D' flip) (act D flip ⋙ E.functor) := by
+  let := SimpleClass.fintype ℂ D
+  obtain ⟨f,hf,_⟩ := recovered h
+  let := near_group_support.universal_trivial hf
+  rw [← equivariantly_equivalent_iff_flip]
+  exact ⟨fun t => ((equivariant_iff h).mp t.symm).symm, fun q => q.equivariantization⟩
 
 end CatLib.RankFive.Izumi

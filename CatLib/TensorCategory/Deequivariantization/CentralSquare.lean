@@ -5,7 +5,7 @@ Created: 2026-12-11 13:49:52 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Monoidal.RelativeCenterTransport
+public import CatLib.CategoryTheory.Monoidal.CenterForget
 public import CatLib.TensorCategory.Deequivariantization.CentralTransport
 public import CatLib.TensorCategory.Deequivariantization.EquivariantBaseChange
 
@@ -89,32 +89,48 @@ theorem intertwines {G : Type*} [Group G] (ρ : G →* End A) :
   exact s.iso.hom.naturality (actHom A ρ g)
 
 section Equivalence
-variable [F.IsEquivalence] (e : K ≅ J ⋙ FusionCenter.mapEquivalence F) [e.hom.IsMonoidal]
+variable [F.IsEquivalence] (e : K ≅ J ⋙ FusionCenter.mapEquivalence F)
 
 /-- Forget a comparison in the centers, preserving its underlying components. -/
 def underlyingIso : (V) ≅ (U) ⋙ F :=
   NatIso.ofComponents (fun X => (Center.forget D).mapIso (e.app X))
     (fun f => congrArg Center.Hom.f (e.hom.naturality f))
 
+/-- Central monoidality can be checked after forgetting to the base.
+The canonical comparison for transport identifies the two tensorators. -/
+theorem underlyingIso_monoidal_iff :
+    (underlyingIso e).hom.IsMonoidal ↔ e.hom.IsMonoidal := by
+  let a := Functor.associator J (FusionCenter.mapEquivalence F) (Center.forget D)
+  let b := Functor.isoWhiskerLeft J (FusionCenter.mapEquivalenceForgetIso F)
+  let c := Functor.associator J (Center.forget C) F
+  let t := a ≪≫ b ≪≫ c.symm
+  let : t.hom.IsMonoidal := (inferInstance : NatTrans.IsMonoidal
+    ((Functor.associator J (FusionCenter.mapEquivalence F) (Center.forget D)).hom ≫
+      Functor.whiskerLeft J (FusionCenter.mapEquivalenceForgetIso F).hom ≫
+      (Functor.associator J (Center.forget C) F).inv))
+  have p : (underlyingIso e).hom = Functor.whiskerRight e.hom (Center.forget D) ≫ t.hom := by
+    apply NatTrans.ext
+    funext X
+    change (e.hom.app X).f = (e.hom.app X).f ≫ 𝟙 _ ≫ 𝟙 _ ≫ 𝟙 _
+    simp only [Category.comp_id]
+  rw [p]
+  constructor
+  · intro h
+    let : (Functor.whiskerRight e.hom (Center.forget D)).IsMonoidal := by
+      have d : ((Functor.whiskerRight e.hom (Center.forget D) ≫ t.hom) ≫ t.inv).IsMonoidal :=
+        inferInstance
+      simpa only [Category.assoc, Iso.hom_inv_id, Category.comp_id] using d
+    exact isMonoidal_of_whiskerRight (Center.forget D) _
+  · intro h
+    infer_instance
+
+variable [e.hom.IsMonoidal]
+
 /-- A monoidal identification of the central functors after transporting
 along a tensor equivalence exhibits it as a tensor functor over `R`. -/
 def ofEquivalence : CentralSquare J K F where
   iso := underlyingIso e
-  monoidal := by
-    constructor
-    · have eq := congrArg Center.Hom.f (NatTrans.IsMonoidal.unit (τ := e.hom))
-      change (𝟙 _ ≫ (ε K).f) ≫ (e.hom.app _).f = ε F ≫ F.map (𝟙 _ ≫ (ε J).f)
-      change (ε K).f ≫ (e.hom.app _).f = (𝟙 _ ≫ ε F) ≫ F.map (ε J).f at eq
-      simpa only [Category.id_comp] using eq
-    · intro X Y
-      have eq := congrArg Center.Hom.f (NatTrans.IsMonoidal.tensor (τ := e.hom) X Y)
-      change (𝟙 _ ≫ (μ K X Y).f) ≫ (e.hom.app _).f =
-        ((e.hom.app X).f ⊗ₘ (e.hom.app Y).f) ≫
-          μ F (J.obj X).1 (J.obj Y).1 ≫ F.map (𝟙 _ ≫ (μ J X Y).f)
-      change (μ K X Y).f ≫ (e.hom.app _).f =
-        ((e.hom.app X).f ⊗ₘ (e.hom.app Y).f) ≫
-          (𝟙 _ ≫ μ F (J.obj X).1 (J.obj Y).1) ≫ F.map (μ J X Y).f at eq
-      simpa only [Category.id_comp] using eq
+  monoidal := (underlyingIso_monoidal_iff e).mpr inferInstance
   central W X := by
     have eq := (e.hom.app W).comm (F.obj X)
     change _ ≫ (RelativeCenter.extendedCrossing F

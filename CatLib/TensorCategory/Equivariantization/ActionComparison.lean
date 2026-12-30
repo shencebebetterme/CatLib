@@ -7,7 +7,6 @@ module
 
 public import CatLib.TensorCategory.Equivariantization.LineatorEquivalence
 public import CatLib.TensorCategory.Extension.UniqueComparison
-public import CatLib.CategoryTheory.Monoidal.Isomorphic
 
 /-!
 # Equivariantization and objectwise comparison of tensor actions
@@ -43,15 +42,24 @@ theorem coherence_of_subsingleton (u : ∀ g : G, F ⋙ act D g ≅ act C g ⋙ 
 
 end CategoricalGroupAction.Lineator
 
-/-- A pointwise intertwining tensor equivalence induces a tensor equivalence
-of equivariantizations when the source has trivial tensor identity group. -/
-theorem EquivariantObject.tensor_equivalent_of_actions (k : Type*) [Field k]
-    [Abelian C] [Abelian D] [Linear k C] [Linear k D]
+variable (k : Type*) [Field k] [Abelian C] [Abelian D] [Linear k C] [Linear k D]
     [TensorGroupAction k G C] [TensorGroupAction k G D]
+
+/-- Pointwise monoidal isomorphisms suffice when the source has trivial
+tensor identity group. -/
+theorem TensorCategory.IsEquivariantlyEquivalent.of_actions
     (E : C ≌ D) [E.functor.Monoidal] [E.functor.Linear k]
     (h : ∀ g : G, MonoidallyIsomorphic (E.functor ⋙ act D g) (act C g ⋙ E.functor)) :
-    TensorCategory.IsTensorEquivalent k (EquivariantObject G C) (EquivariantObject G D) := by
+    IsEquivariantlyEquivalent k G C D := by
   choose u m using h
-  exact Lineator.tensor_equivalence u (Lineator.coherence_of_subsingleton u m) k m
+  exact Lineator.equivariantly_equivalent u (Lineator.coherence_of_subsingleton u m) k m
+
+/-- A pointwise intertwining tensor equivalence induces a tensor equivalence
+of equivariantizations when the source has trivial tensor identity group. -/
+theorem EquivariantObject.tensor_equivalent_of_actions
+    (E : C ≌ D) [E.functor.Monoidal] [E.functor.Linear k]
+    (h : ∀ g : G, MonoidallyIsomorphic (E.functor ⋙ act D g) (act C g ⋙ E.functor)) :
+    TensorCategory.IsTensorEquivalent k (EquivariantObject G C) (EquivariantObject G D) :=
+  (TensorCategory.IsEquivariantlyEquivalent.of_actions k E h).equivariantization
 
 end CatLib

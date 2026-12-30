@@ -5,6 +5,7 @@ Created: 2026-12-12 14:57:32 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Monoidal.CenterForget
 public import CatLib.TensorCategory.Center.RegularCentralSections
 public import CatLib.TensorCategory.Center.FactorizationOrder
 public import CatLib.TensorCategory.Center.DeligneEquivalence
@@ -28,15 +29,9 @@ set_option maxHeartbeats 800000
 
 section Linear
 variable {k : Type*} [Field k]
-    {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
+    {C : Type*} [Category* C] [MonoidalCategory C]
     [Preadditive C] [MonoidalPreadditive C] [Linear k C] [MonoidalLinear k C]
-    [Preadditive D] [MonoidalPreadditive D] [Linear k D] [MonoidalLinear k D]
 
-instance FusionCenter.mapEquivalence_linear (F : C ⥤ D)
-    [F.Monoidal] [F.IsEquivalence] [F.Linear k] : (mapEquivalence F).Linear k where
-  map_smul _ _ := Center.ext _ _ (F.map_smul _ _)
-
-omit [Preadditive D] [MonoidalPreadditive D] [Linear k D] [MonoidalLinear k D] in
 instance CenterOpposite.functor_linear : (CenterOpposite.functor C).Linear k where
   map_smul _ _ := Center.ext _ _ rfl
 

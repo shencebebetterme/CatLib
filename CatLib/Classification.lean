@@ -150,5 +150,7 @@ public import CatLib.Classification.RankFive.Unitarity
 public import CatLib.Classification.RankFour.FibonacciTimesC2Unitary
 public import CatLib.Classification.RankFour.UnitaryPairs
 public import CatLib.Classification.UnitaryFusionModels
+public import CatLib.Classification.RankFour.TwoDTwo.Recognition
+public import CatLib.Classification.RankFive.Izumi.ComplexConjugate
 
 /-! # Classification theorems by rank -/

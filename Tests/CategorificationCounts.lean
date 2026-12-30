@@ -7,12 +7,14 @@ import CatLib.Classification.SmallRankCounts
 
 /-! # Actual equivalence classes of unnumbered fusion categories -/
 
+universe u v
+
 open CatLib LowRankModular CategoryTheory FusionTable
 
 example : Fintype.card Row = 14 := row_card
 
-example : FusionModel.rankCounts 2 = (4,8,12) := RankTwo.counts
-example : FusionModel.rankCounts 3 = (15,20,28) := RankThree.counts
+example : FusionModel.rankCounts.{u,v} 2 = (4,8,12) := RankTwo.counts
+example : FusionModel.rankCounts.{u,v} 3 = (15,20,28) := RankThree.counts
 
 example (M : FusionModel ℂ) (h : Nat.card (SimpleClass M.carrier) = 3) :
     ∃ a : RankThree.Model, Nonempty (Categorification
