@@ -8,6 +8,8 @@ import CatLib.FusionCategory.Frobenius.CocycleDescent
 import CatLib.FusionCategory.Frobenius.VectorPlace
 import CatLib.FusionCategory.Frobenius.CurveExpansion
 import CatLib.FusionCategory.Frobenius.GeometricQuotient
+import CatLib.FusionCategory.Frobenius.FiberSpectra
+import CatLib.FusionCategory.Frobenius.CompactCoefficients
 import Lean.Util.CollectAxioms
 
 /-! Continuous H¹ on a normal subgroup and semilinear transport of traces. -/
@@ -42,6 +44,11 @@ run_cmd do
       ``CurveExpansion.cohomology_bound, ``NormalInclusion.character,
       ``NormalInclusion.quotient_continuous, ``PureAt.of_pow, ``NormalInclusion.h0_trivial,
       ``roots_of_character_sum, ``PureAt.split,
+      ``finite_coefficients_compact, ``trace_separates_commutant, ``adjoint_projections, ``FiberGroup.extend,
+      ``NormalInclusion.inner_trivial, ``CoefficientMap.natural, ``CoefficientMap.surjection,
+      ``FiberGroup.base_projections, ``FiberGroup.inflate_injective, ``FiberGroup.restriction_onto,
+      ``FiberGroup.exact_first, ``FiberSequence.continuous_zero, ``FiberSequence.continuous_one,
+      ``FiberSequence.finite_total, ``FiberSequence.split_character, ``FiberSequence.split_roots,
       ``ArithmeticAction.inclusion, ``vectorPlace_apply, ``continuous_vectorPlace, ``trace_semilinear] do
     for ax in ← collectAxioms name do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
