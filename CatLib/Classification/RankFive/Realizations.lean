@@ -7,10 +7,9 @@ module
 
 public import CatLib.Classification.LowRankRules
 public import CatLib.Classification.RankFive.RuleRecognition
-public import CatLib.Models.IzumiXu.Equivariantization
-public import CatLib.Models.RankFive.LPR12
-public import CatLib.Models.RankFive.Lpr24.Unitary
-public import CatLib.Models.NearGroupFour.Realization
+public import CatLib.Classification.RankFive.UnitaryRealizations
+public import CatLib.Models.RankThree.UnitaryRealizations
+public import CatLib.FusionCategory.Grothendieck.UnitaryResize
 public import CatLib.Classification.RankFive.CategoricalBounds
 
 /-! # Complex realizations of the seventeen rank-five rules
@@ -35,16 +34,8 @@ universe u v
 namespace RankFive
 
 /-- A category and an identification of its based Grothendieck ring. -/
-def realization (m : Model) : Realization.{1,0} ℂ (table_laws m) := by
-  by_cases h : m ∈ braidedModels ∨ m = .tyC4
-  · exact (realized_of_braided_or_ty h).some
-  cases m
-  case lpr12 => exact LPR12.realization
-  case lpr24 => exact Lpr24.realization
-  case izumiEquivariantization => exact IzumiXu.Reflection.realization
-  case nearGroupKlein => exact NearGroupFour.realization .klein
-  case nearGroupC4 => exact NearGroupFour.realization .cyclic
-  all_goals exact (h (by decide +kernel)).elim
+def realization (m : Model) : Realization.{1,0} ℂ (table_laws m) :=
+  (unitaryRealization m).toRealization
 
 theorem realized (m : Model) : Nonempty (Realization.{1,0} ℂ (table_laws m)) :=
   ⟨realization m⟩
@@ -76,13 +67,17 @@ end RankFive
 
 namespace LowRankRules
 
+/-- Every row admits an intrinsic unitary realization in the specified order. -/
+def unitaryRealization : ∀ a : Row, UnitaryRealization.{1,0} (entry a).laws
+  | .two 0 => RankTwo.parity_unitary
+  | .two 1 => SlTwo.fibonacciUnitary
+  | .three i => (RankThree.unitaryRealization i).marked
+  | .four i => i.unitaryRealization
+  | .five i => RankFive.unitaryRealization i
+
 /-- All thirty-nine entries in ranks two through five are realized. -/
-def realization : ∀ a : Row, Realization.{1,0} ℂ (entry a).laws
-  | .two i =>
-    (LowRankModular.realized (by decide : 2 ≤ 2) (by decide) i).some.val.toRealization
-  | .three i => RankThree.realization i
-  | .four i => i.realization
-  | .five i => RankFive.realization i
+def realization (a : Row) : Realization.{1,0} ℂ (entry a).laws :=
+  (unitaryRealization a).toRealization
 
 /-- All thirty-nine rules, without a prior membership hypothesis. -/
 def ruleClasses : Quotient (FusionModel.ruleRelation family.{u,v}) ≃ Row :=
@@ -107,6 +102,21 @@ include lo hi in
 theorem candidates_iff :
     (Entry.candidates entry t).Nonempty ↔ Nonempty (Realization.{u,v} ℂ h) :=
   Entry.candidates_iff h entry separated realization fun P r => cover_at P r lo hi
+
+include lo hi in
+/-- Testing for categorifiability as a complex fusion category and as a
+unitary one gives the same answer in these ranks. This statement concerns
+the table. It does not prescribe a dagger on each categorification. -/
+theorem unitary_realization_iff :
+    Nonempty (UnitaryRealization.{u,v} h) ↔ Nonempty (Realization.{u,v} ℂ h) := by
+  refine ⟨fun ⟨P⟩ => ⟨P.toRealization⟩,fun r => ?_⟩
+  obtain ⟨i,e,_⟩ := (realization_iff h lo hi).mp r
+  exact ⟨((unitaryRealization i).relabel h e.symm).resize.{u,v}⟩
+
+include lo hi in
+theorem unitary_candidates_iff :
+    (Entry.candidates entry t).Nonempty ↔ Nonempty (UnitaryRealization.{u,v} h) :=
+  (candidates_iff h lo hi).trans (unitary_realization_iff h lo hi).symm
 
 end LowRankRules
 end CatLib

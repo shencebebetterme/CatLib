@@ -7,17 +7,13 @@ module
 
 public import CatLib.Classification.RankFour.Counts
 public import CatLib.Classification.RankFour.SPrimeClasses
-public import CatLib.Models.RankFour.AdjointE8
-public import CatLib.Models.Haagerup.FusionRules
-public import CatLib.Models.TambaraYamagami.CyclicClasses
-public import CatLib.Models.TwoDTwo.Unitary
-public import CatLib.Models.IzumiXu.Catalog
+public import CatLib.Classification.RankFour.UnitaryRealizations
 
 /-! # Existence and separation of all fifteen rank-four rings
 
 A representative is a complex fusion category together with an isomorphism
-of its based Grothendieck ring. The ribbon examples supply eight rows.
-The remaining seven include the multiplicity-six model on C₃, so the
+of its based Grothendieck ring. All rows use unitary representatives.
+These include the multiplicity-six model on C₃, so the
 bounds on global dimension and on multiplicity are both attained.
 -/
 
@@ -32,19 +28,8 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 
 namespace Model
 /-- A fixed actual categorification of every row of Table 1. -/
-def realization (m : Model) : Realization.{1,0,0} ℂ m.table_laws := by
-  by_cases h : m.braidAllowed = true
-  · exact (m.ribbonExample h).toRealization
-  cases m
-  case tambaraYamagamiC3 =>
-    exact TambaraYamagami.cyclicThreeRow.tensorModel (TambaraYamagami.Cyclic.data (1,1))
-  case evenPartSPrime => exact SPrime.standard
-  case evenPart2D2 => exact TwoDTwo.realization
-  case haagerupH1 => exact Haagerup.h1Realization
-  case adjointE8 => exact AdjointE8.realization
-  case nearGroupC3Three => exact IzumiXu.realization .three
-  case nearGroupC3Six => exact IzumiXu.realization .six
-  all_goals exact (h rfl).elim
+def realization (m : Model) : Realization.{1,0,0} ℂ m.table_laws :=
+  m.unitaryRealization.toRealization
 
 theorem realizes (m : Model) : m.Represents m.realization.C :=
   ⟨m.realization.identification⟩

@@ -43,14 +43,9 @@ section
 local instance : MonoidalCategory (TensorModel z) :=
   FusionMat.monoidalCategory _ _ _ _ (coherent z.property)
 
-theorem rigid : Nonempty (RigidCategory (TensorModel z)) := by
-  refine (coherent z.property).rigid id (fun _ => rfl) (by decide)
-    (fun x => if x = 2 then 2 else 1) ?_ ?_
-  · intro s
-    fin_cases s <;> norm_num [symbol,numerator,plane,Orthogonal.paths,Orthogonal.allows,Term.eval]
-  · intro s
-    fin_cases s <;>
-      norm_num [inverse, numerator, plane, Orthogonal.paths, Orthogonal.allows, Term.bar, Term.eval]
+theorem rigid : Nonempty (RigidCategory (TensorModel z)) :=
+  Dihedral.Symbols.rigid (A := numerator) (B := invNumerator)
+    (coherent z.property) (by decide) (by decide) (by decide)
 
 instance fusion : FusionCategory ℂ (TensorModel z) :=
   (coherent z.property).fusion (rigid z)

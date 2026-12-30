@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.Frobenius.LocalAdjointClasses
 public import CatLib.FusionCategory.Frobenius.IntrinsicStatement
 public import CatLib.FusionCategory.Frobenius.BraidedGrading
-public import CatLib.FusionCategory.Dimension.CategoricalCentralizer
+public import CatLib.FusionCategory.Dimension.PseudoUnitarySubcategory
 
 /-! # The universal grading and divisibility by the adjoint dimension (Proposition 9.1) -/
 
@@ -40,13 +40,7 @@ theorem neutral_categoricalDim {G : Type*} [Group G] (γ : FusionGrading ℂ C G
     Finset.sum_subtype (p := fun i => γ.degree i = 1) _ (fun i => by simp)]
   rfl
 
-theorem subcategory_categoricalDim (pu : IsPseudoUnitary C) (S : ClosedSimpleClasses ℂ C) :
-    S.categoricalDim = (S.fpDim : ℂ) := by
-  rw [S.categoricalDim_eq_sum (simpleDoubleDualIso ℂ),S.fpDim_eq_sum,
-    Finset.sum_subtype _ (by simp : ∀ i, i ∈ Finset.univ.filter S.mem ↔ S.mem i),
-    Complex.ofReal_sum]
-  exact Finset.sum_congr rfl fun i _ =>
-    (squaredNorm_eq_fpDim_sq pu _).trans (Complex.ofReal_pow _ _).symm
+export ClosedSimpleClasses (subcategory_categoricalDim)
 
 /-- The positive-root quotient and its Frobenius–Perron specialization. -/
 def SubcategoryDivisibility (S : ClosedSimpleClasses ℂ C) (X : C) [Simple X] : Prop :=

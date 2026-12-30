@@ -6,6 +6,7 @@ Created: 2026-12-07 16:55:53 +08:00
 module
 
 public import CatLib.FusionCategory.FusionMultiplicity.Unitary
+public import CatLib.FusionCategory.FusionMultiplicity.Specialization
 public import CatLib.Models.EvenE6.Category
 public import CatLib.Models.EvenE6.Orthogonality
 
@@ -70,11 +71,29 @@ theorem normalized_adjoint (a b c d : Label) (p q : ChannelPath) :
   apply (div_eq_iff NL).mpr
   simpa [L, T, mul_comm] using (weighted a b c d p q).symm
 
+/-- A recoupling of the even E₆ rules with the indicated metric yields a Hilbert model. -/
+def ofAdjoint (A : rules.Recoupling ℂ)
+    (adj : ∀ (a b c d : Label) (p q : ChannelPath),
+      let R := Hilbert.pathRatio vertexScale a b c d p.1 a b c q.1
+      star (R * A.F a b c d p q) = R⁻¹ * A.G a b c d p q) :
+    GradedHilbert.UnitaryModel A.Space :=
+  Hilbert.ofWeightedRecoupling vertexScale A
+    (fun a => by apply Units.ext; simp [vertexScale, vertexWeight, rules])
+    (fun a => by apply Units.ext; simp [vertexScale, vertexWeight, rules])
+    adj
+
 /-- The actual even E₆ category admits a finite C*-tensor realization. -/
 def unitaryModel : GradedHilbert.UnitaryModel Category :=
-  Hilbert.ofWeightedRecoupling vertexScale recoupling
-    (fun a => by apply Units.ext; simp [vertexScale, vertexWeight, rules])
-    (fun a => by apply Units.ext; simp [vertexScale, vertexWeight, rules])
-    normalized_adjoint
+  ofAdjoint recoupling normalized_adjoint
+
+/-- Complex conjugation gives a second Hilbert model with the same
+positive vertex lengths and the opposite imaginary phase. -/
+def conjugateUnitaryModel :
+    GradedHilbert.UnitaryModel (recoupling.map starRingAut.toRingHom).Space :=
+  ofAdjoint _ fun a b c d p q => by
+    change star (_ * star (recoupling.F a b c d p q)) =
+      _ * star (recoupling.G a b c d p q)
+    have h := congrArg star (normalized_adjoint a b c d p q)
+    simpa only [star_mul',star_inv₀,Hilbert.pathRatio,star_div₀,vertexScale_star] using h
 
 end CatLib.EvenE6

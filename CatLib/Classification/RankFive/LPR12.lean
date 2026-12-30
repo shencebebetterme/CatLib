@@ -32,13 +32,8 @@ include h
 /-- Model recognition also holds outside the universe of the two representatives. -/
 theorem models :
     TensorCategory.IsTensorEquivalent ℂ X Category ∨
-      TensorCategory.IsTensorEquivalent ℂ X (realization.conjugate starRingAut).C := by
-  let Q := realization.conjugate starRingAut
-  have eq := binary.tensorInvariant_star realization
-  rcases eq_or_eq_neg_of_sq_eq_sq _ _
-    ((binary.parameter_sq e h).trans (binary.tensorInvariant_sq realization).symm) with p|p
-  · exact .inl ((binary.tensor_iff e h realization.labels realization.table_eq).mpr p)
-  · exact .inr ((binary.tensor_iff e h Q.labels Q.table_eq).mpr (p.trans eq.symm))
+      TensorCategory.IsTensorEquivalent ℂ X (realization.conjugate starRingAut).C :=
+  binary.tensor_models realization e h
 
 theorem unitarizable :
     ∃ (U : Type 1) (_ : CategoryTheory.Category.{0} U) (_ : UnitaryFusionCategory U)

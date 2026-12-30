@@ -142,5 +142,13 @@ public import CatLib.Classification.RankFour.IzumiXu.BothRows
 public import CatLib.Classification.RankFour.IzumiXu.Invariants
 public import CatLib.Classification.RankFour.RepA4.Unitary
 public import CatLib.Classification.RankFour.SPrimeConjugate
+public import CatLib.Classification.RankFive.Izumi.Action.MatrixReversal
+public import CatLib.Classification.RankFive.Izumi.Recovery
+public import CatLib.Classification.RankFive.Izumi.Galois
+public import CatLib.Classification.RankFive.Izumi.UnitaryForms
+public import CatLib.Classification.RankFive.Unitarity
+public import CatLib.Classification.RankFour.FibonacciTimesC2Unitary
+public import CatLib.Classification.RankFour.UnitaryPairs
+public import CatLib.Classification.UnitaryFusionModels
 
 /-! # Classification theorems by rank -/

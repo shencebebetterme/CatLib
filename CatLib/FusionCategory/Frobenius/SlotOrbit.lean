@@ -54,13 +54,20 @@ theorem gauge_of_transport (hu : j N.unit = (Functor.Monoidal.εIso F).symm) :
     rw [Linear.smul_comp,right_orthogonal Q B a b c d t y y.property,ite_eq_right ht,smul_zero]
   · simp
 
-/-- Recover a normalized gauge from an equivalence respecting simple lines. -/
-theorem exists_gauge_of_lines (h : ∀ a, Nonempty (F.obj (P.line a) ≅ Q.line a)) :
-    ∃ u : N.VertexGauge k, u • Q.data = P.data := by
+omit [IsAlgClosed k] [F.Full] [F.Faithful] [F.Additive] [F.Linear k] in
+/-- Fix the component at the unit before reading off the gauge matrices. -/
+theorem unit_lines (h : ∀ a, Nonempty (F.obj (P.line a) ≅ Q.line a)) :
+    ∃ j : ∀ a, F.obj (P.line a) ≅ Q.line a, j N.unit = (Functor.Monoidal.εIso F).symm := by
   classical
   let j : ∀ a, F.obj (P.line a) ≅ Q.line a :=
     fun a => if ha : a = N.unit then by subst a; exact (Functor.Monoidal.εIso F).symm
              else (h a).some
-  exact ⟨_,gauge_of_transport P Q F j (by simp [j])⟩
+  exact ⟨j,by simp [j]⟩
+
+/-- Recover a normalized gauge from an equivalence respecting simple lines. -/
+theorem exists_gauge_of_lines (h : ∀ a, Nonempty (F.obj (P.line a) ≅ Q.line a)) :
+    ∃ u : N.VertexGauge k, u • Q.data = P.data := by
+  obtain ⟨j,unit⟩ := unit_lines P Q F h
+  exact ⟨_,gauge_of_transport P Q F j unit⟩
 
 end CatLib.Frobenius.BraidCoordinates

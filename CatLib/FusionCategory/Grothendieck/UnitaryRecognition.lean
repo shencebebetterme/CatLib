@@ -55,29 +55,61 @@ def conjugate (Q : UnitaryRealization h) : UnitaryRealization h :=
     (inferInstanceAs (CStarCategory (Unitary.Conjugate Q.C)))
     (inferInstanceAs (UnitaryMonoidalCategory (Unitary.Conjugate Q.C)))
 
+/-- A family of mutually inequivalent models with the right cardinality
+represents each pseudo-unitary class once. The input category can live
+in different object and morphism universes from the models. -/
+theorem pseudoUnitary_iff_models {I : Type*} (U : I → UnitaryRealization.{1,0} h)
+    (distinct : ∀ i j, IsTensorEquivalent ℂ (U i).C (U j).C → i = j)
+    (card : Realization.pseudoUnitaryCount h = Nat.card I) (P : Realization ℂ h) :
+    IsPseudoUnitary P.C ↔ ∃! i, IsTensorEquivalent ℂ (U i).C P.C := by
+  constructor
+  · intro p
+    let := Realization.finite_tensor.{1,0} ℂ h
+    let e := Realization.resize_equivalent.{1,0} P
+    let f (S : Realization.{1,0} ℂ h) (u : IsPseudoUnitary S.C) :
+        Realization.DimensionFiber h (t.globalFPDim : ℂ) :=
+      ⟨Quotient.mk _ S,S.pseudoUnitary_iff.mp u⟩
+    let g := fun i => f (U i).toRealization (Unitary.pseudoUnitary _)
+    have b : Function.Bijective g := by
+      apply (Nat.bijective_iff_injective_and_card g).mpr
+      refine ⟨fun i j eq => distinct i j ?_,card.symm⟩
+      exact (Realization.tensorSetoid_iff (U i).toRealization (U j).toRealization).mp
+        (Quotient.exact (congrArg Subtype.val eq))
+    obtain ⟨i,hi⟩ := b.surjective (f (Realization.resize.{1,0} P) (e.pseudoUnitary_iff.mpr p))
+    have u := (Realization.tensorSetoid_iff (U i).toRealization (Realization.resize.{1,0} P)).mp
+      (Quotient.exact (congrArg Subtype.val hi))
+    exact ⟨i,u.trans e,fun j v => distinct j i (v.trans (u.trans e).symm)⟩
+  · rintro ⟨i,t,_⟩
+    exact t.pseudoUnitary_iff.mp (Unitary.pseudoUnitary _)
+
+def pair (Q R : UnitaryRealization.{1,0} h) : Bool → UnitaryRealization.{1,0} h
+  | false => Q
+  | true => R
+
+theorem pseudoUnitary_iff_pair (Q R : UnitaryRealization.{1,0} h)
+    (ne : ¬ IsTensorEquivalent ℂ Q.C R.C) (two : Realization.pseudoUnitaryCount h = 2)
+    (P : Realization ℂ h) :
+    IsPseudoUnitary P.C ↔ ∃! i, IsTensorEquivalent ℂ (pair Q R i).C P.C := by
+  refine pseudoUnitary_iff_models (pair Q R) ?_ (by simp [two]) P
+  rintro (_|_) (_|_) t
+  · rfl
+  · exact (ne t).elim
+  · exact (ne t.symm).elim
+  · rfl
+
 /-- Two inequivalent unitary models exhaust a Perron fiber of size two. -/
 theorem of_perronCount_two (Q R : UnitaryRealization.{1,0} h)
     (ne : ¬ IsTensorEquivalent ℂ Q.C R.C) (two : Realization.pseudoUnitaryCount h = 2)
     (P : Realization ℂ h) (p : IsPseudoUnitary P.C) :
     Nonempty (UnitaryModel P.C) := by
-  let e := Realization.resize_equivalent.{1,0} P
-  let f (S : Realization.{1,0} ℂ h) (u : IsPseudoUnitary S.C) :
-      Realization.DimensionFiber h (t.globalFPDim : ℂ) :=
-    ⟨Quotient.mk _ S,S.pseudoUnitary_iff.mp u⟩
-  let x := f (Realization.resize.{1,0} P) (e.pseudoUnitary_iff.mpr p)
-  let y := f Q.toRealization (Unitary.pseudoUnitary Q.C)
-  let z := f R.toRealization (Unitary.pseudoUnitary R.C)
-  have lift (U : UnitaryRealization.{1,0} h)
-      (eq : x = f U.toRealization (Unitary.pseudoUnitary U.C)) :
-      Nonempty (UnitaryModel P.C) := by
-    have b := (Realization.tensorSetoid_iff _ U.toRealization).mp
-      (Quotient.exact (congrArg Subtype.val eq))
-    exact UnitaryModel.of_tensor_equivalence (E := U.C) (b.symm.trans e)
-  have zy : z ≠ y := fun eq => ne ((Realization.tensorSetoid_iff Q.toRealization
-    R.toRealization).mp (Quotient.exact (congrArg Subtype.val eq.symm)))
-  by_cases xy : x = y
-  · exact lift Q xy
-  · exact lift R (((Nat.card_eq_two_iff' y).mp two).unique xy zy)
+  obtain ⟨_,e,_⟩ := (pseudoUnitary_iff_pair Q R ne two P).mp p
+  exact UnitaryModel.of_tensor_equivalence e
+
+theorem pseudoUnitaryCount_pos (U : UnitaryRealization.{1,0} h) :
+    0 < Realization.pseudoUnitaryCount h :=
+  Realization.pseudoUnitaryCount_pos U.toRealization ⟨AlgEquiv.refl,
+    (Realization.pseudoUnitary_conjugate_iff U.toRealization _).mpr
+      (U.toRealization.pseudoUnitary_iff.mp (Unitary.pseudoUnitary U.C))⟩
 
 end UnitaryRealization
 end CatLib.FusionTable

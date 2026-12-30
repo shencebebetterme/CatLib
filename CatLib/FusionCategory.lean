@@ -147,5 +147,9 @@ public import CatLib.FusionCategory.SuperWitt.FieldComparison
 public import CatLib.FusionCategory.Witt.PrimitiveRelations
 public import CatLib.FusionCategory.Center.IndicatorColumn
 public import CatLib.FusionCategory.Indicators.PerronWeight
+public import CatLib.FusionCategory.FusionMultiplicity.GaugeFunctor
+public import CatLib.FusionCategory.FusionMultiplicity.LineComparison
+public import CatLib.FusionCategory.FusionMultiplicity.LineScalar
+public import CatLib.FusionCategory.FusionMultiplicity.RelabelVertices
 
 /-! # Fusion categories, indicators and intrinsic dimensions -/

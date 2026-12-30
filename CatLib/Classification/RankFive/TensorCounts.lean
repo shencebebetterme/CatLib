@@ -5,6 +5,7 @@ Created: 2026-12-30 07:09:28 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grothendieck.UnitaryRecognition
 public import CatLib.Classification.RankFive.Classification
 public import CatLib.Classification.RankFive.Counts
 public import CatLib.Classification.RankFive.PseudoUnitary
@@ -40,7 +41,7 @@ set_option synthInstance.maxSize 4096
 abbrev perronCount (m : Model) := Realization.pseudoUnitaryCount (table_laws m)
 
 theorem perronCount_pos (m : Model) : 0 < perronCount m :=
-  Realization.pseudoUnitaryCount_pos (realization m) (pseudoUnitary_conjugate (realization m))
+  (unitaryRealization m).pseudoUnitaryCount_pos
 
 /-- Tensor classes include the categories that carry no braiding. -/
 def tensorCounts : Model → ℕ

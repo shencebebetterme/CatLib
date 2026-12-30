@@ -6,7 +6,7 @@ Created: 2026-12-30 05:12:49 +08:00
 module
 
 public import CatLib.FusionCategory.FSymbol.Five.BinaryPhase
-public import CatLib.FusionCategory.Unitarity.Conjugate
+public import CatLib.FusionCategory.Grothendieck.UnitaryRecognition
 
 /-!
 # Unitary representatives for both phases
@@ -39,14 +39,18 @@ theorem unitarizable :
       (l : Label ≃ SimpleClass U), categoryTable ℂ l = t ∧
       ∃ E : X ≌ U, E.functor.Linear ℂ ∧ Nonempty E.functor.Monoidal ∧
         ∀ i, Nonempty (E.functor.obj (e i).rep ≅ (l i).rep) := by
-  rcases eq_or_eq_neg_of_sq_eq_sq _ _ ((B.parameter_sq e he).trans
-    (B.parameter_sq f hf).symm) with h|h
+  let R := FusionTable.Realization.ofTable ℂ law Y f hf
+  rcases B.parameter_or_conjugate R e he with h|h
   · exact ⟨Y,_,_,f,hf,(B.tensor_marked_iff e he f hf).mpr h⟩
-  · let R := FusionTable.Realization.ofTable ℂ law Y f hf
-    have m := B.tensorInvariant_star R
-    let l : Label ≃ SimpleClass (Unitary.Conjugate Y) := f
+  · let l : Label ≃ SimpleClass (Unitary.Conjugate Y) := f
     have ht : categoryTable ℂ l = t := (R.conjugate starRingAut).table_eq
-    refine ⟨Unitary.Conjugate Y,_,_,l,ht,(B.tensor_marked_iff e he l ht).mpr ?_⟩
-    exact h.trans m.symm
+    exact ⟨Unitary.Conjugate Y,_,_,l,ht,(B.tensor_marked_iff e he l ht).mpr h⟩
+
+omit he hf in
+theorem unitaryModel (Q : FusionTable.UnitaryRealization law)
+    (P : FusionTable.Realization ℂ law) : Nonempty (GradedHilbert.UnitaryModel P.C) := by
+  rcases B.tensor_models Q.toRealization P.labels P.table_eq with a|a
+  · exact GradedHilbert.UnitaryModel.of_tensor_equivalence (E := Q.C) a.symm
+  · exact GradedHilbert.UnitaryModel.of_tensor_equivalence (E := Q.conjugate.C) a.symm
 
 end FSymbol.Five.BinaryPhase

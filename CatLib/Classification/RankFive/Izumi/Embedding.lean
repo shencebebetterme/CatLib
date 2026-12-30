@@ -69,10 +69,17 @@ theorem pointed_image (ff : ((P).property.ι ⋙ Center.forget C).FullyFaithful)
     exact S.unit
   · exact ⟨⟨z.rep,((P).simple_rep _).mpr inv⟩,⟨j⟩⟩
 
-private theorem generated_le {z : L} (inv : IsTensorInvertible z.rep)
-    (j : z.rep.1 ≅ (e 1).rep) {S : ClosedSimpleClasses ℂ (Center C)} (mem : S.mem z) :
-    (P) ≤ S := by
-  intro i hi
+/-- The only invertible simple classes of the center are the tensor unit
+and the unique lift of the nontrivial invertible simple. -/
+theorem central_invertible_iff {z : L} (inv : IsTensorInvertible z.rep)
+    (j : z.rep.1 ≅ (e 1).rep) (i : L) :
+    IsTensorInvertible i.rep ↔ i = fusionUnitClass ℂ ∨ i = z := by
+  constructor
+  case mpr =>
+    rintro (rfl|rfl)
+    · exact (P).unit
+    · exact inv
+  intro hi
   let a : IsTensorInvertible i.rep.1 := IsTensorInvertible.map hi (Center.forget C)
   let : Simple (𝟙_ C) := FusionCategory.simpleUnit ℂ
   let := a.simple
@@ -82,18 +89,20 @@ private theorem generated_le {z : L} (inv : IsTensorInvertible z.rep)
   · have f := (SimpleClass.repOfIso i.rep.1).symm ≪≫
       eqToIso (congrArg SimpleClass.rep (eq.trans (unit_label h))) ≪≫ fusionUnitClassRepIso ℂ
     obtain ⟨g⟩ := diagonal.unit_lift h i.rep f
-    rw [SimpleClass.eq_of_iso (g ≪≫ (fusionUnitClassRepIso ℂ).symm)]
-    exact S.unit
+    exact Or.inl (SimpleClass.eq_of_iso (g ≪≫ (fusionUnitClassRepIso ℂ).symm))
   · have iso := (SimpleClass.repOfIso i.rep.1).symm ≪≫
       eqToIso (congrArg SimpleClass.rep eq) ≪≫ j.symm
-    rw [diagonal.lift_injective h hi inv iso]
-    exact mem
+    exact Or.inr (diagonal.lift_injective h hi inv iso)
 
 theorem central_tannakian : (P).Tannakian := by
   obtain ⟨z,⟨j⟩,⟨sq⟩,self⟩ := central_involution h
   have inv : IsTensorInvertible z.rep := ⟨_,⟨sq⟩,⟨sq⟩⟩
   obtain ⟨S,tan,mem⟩ := tannakian_boson z sq self
-  exact tan.of_le (generated_le h inv j mem)
+  apply tan.of_le
+  intro i hi
+  rcases (central_invertible_iff h inv j i).mp hi with rfl|rfl
+  · exact S.unit
+  · exact mem
 
 omit [Fintype (SimpleClass C)] [Fintype (SimpleClass (Center C))] in
 theorem central_representation :

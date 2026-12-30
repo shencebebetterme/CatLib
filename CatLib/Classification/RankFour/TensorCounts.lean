@@ -5,6 +5,7 @@ Created: 2026-12-30 07:08:23 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Grothendieck.UnitaryRecognition
 public import CatLib.Classification.RankFour.Realizations
 public import CatLib.Classification.RankFour.AdjointE8.Classification
 public import CatLib.Classification.RankFour.RepA4.Tensor.Classes
@@ -38,12 +39,8 @@ theorem perronCount_square : perronCount .fibonacciSquared = 1 := by
   let := Fibonacci.Square.classFintype P.C
   exact (Fibonacci.Square.factors P).pseudoUnitary_iff
 
-theorem perronCount_pos (m : Model) : 0 < perronCount m := by
-  by_cases ne : m = .fibonacciSquared
-  · rw [ne,perronCount_square]
-    decide
-  exact Realization.pseudoUnitaryCount_pos m.realization
-    (Model.pseudoUnitary_conjugate ne m.realization)
+theorem perronCount_pos (m : Model) : 0 < perronCount m :=
+  m.unitaryRealization.pseudoUnitaryCount_pos
 
 /-- Tensor counts independent of the existence of a braiding. -/
 def tensorCounts : Model → ℕ

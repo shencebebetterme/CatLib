@@ -66,5 +66,6 @@ public import CatLib.TensorCategory.Ribbon.Quotient
 public import CatLib.TensorCategory.Ribbon.BraidClosure
 public import CatLib.TensorCategory.Ribbon.DiagramEvaluation
 public import CatLib.TensorCategory.Ribbon.SkeinCoefficients
+public import CatLib.TensorCategory.Equivariantization.InvolutionEquivalence
 
 /-! # Tensor categories, module categories and ribbon structures -/

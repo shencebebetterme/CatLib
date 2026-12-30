@@ -7,12 +7,13 @@ module
 
 public import CatLib.Classification.RankFive.Modular.AdjointCalibration
 public import CatLib.Classification.RankFive.Modular.AdjointConjugation
-public import CatLib.FusionCategory.Unitarity.HilbertPresentation
+public import CatLib.Classification.RankFive.Modular.AdjointUnitaryPhases
+public import CatLib.FusionCategory.Unitarity.HilbertEquivalence
 public import CatLib.Models.GradedHilbert.MarkedTable
 
 /-! # A marked unitary realization of the adjoint SU(3) level-four rule
 
-Choose the right-half-plane orientation of the seventh-root parameter.
+Use the integral sector of the original quantum group model.
 The calibrated dagger and its induced C*-norm give a unitary tensor
 presentation of that very model. Passing to a finite Hilbert grading
 keeps all five marked simple classes.
@@ -53,21 +54,25 @@ theorem unitaryOfPhase_labels (i : Fin 5) :
       ((unitaryOfPhase M h).labels i) = M.labels i :=
   (SimpleClass.equivOfEquivalence (hilbertModel M h).tensorEquivalence).apply_symm_apply _
 
-/-- The positive phase is realized by a field conjugate of the integral
-sector of the existing quantum group model. -/
-theorem positive_conjugate :
-    ∃ σ : ℂ ≃ₐ[ℚ] ℂ, 0 < (ribbonInvariant (model σ.toRingEquiv)).re := by
-  obtain ⟨q,root,pos⟩ := exists_positive_phase
-  obtain ⟨σ,eq⟩ := realizes root
-  exact ⟨σ,by rw [eq]; exact pos⟩
-
-def positiveModel : RibbonModel := model positive_conjugate.choose.toRingEquiv
-
-theorem positiveModel_phase : 0 < (ribbonInvariant positiveModel).re :=
-  positive_conjugate.choose_spec
-
 /-- The five labeled simple classes of the unitary adjoint SU(3) model. -/
 def unitaryRealization : UnitaryRealization.{1,0} laws :=
   unitaryOfPhase positiveModel positiveModel_phase
+
+variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
+    {e : Fin 5 ≃ SimpleClass C} (he : categoryTable ℂ e = rule) (r : RibbonStructure C)
+include he
+
+open GradedHilbert in
+/-- Unitarizability holds exactly in those two orientations, even if
+the original category has large object or morphism universes. -/
+theorem unitary_model_iff_phase :
+    Nonempty (UnitaryModel C) ↔ 0 < (twistScalar ℂ r (e 3)).re := by
+  let := BraidedFusionCategory.ofExisting ℂ positiveModel.C
+  constructor
+  · exact fun hU => (pseudoUnitary_iff_phase he r).mp hU.some.pseudoUnitary
+  intro pos
+  have e := (tensor_iff_twist he positiveModel.table_eq r positiveModel.ribbon).mpr
+    ((positive_phases he r).mp pos)
+  exact e.symm.unitaryModel ⟨hilbertModel positiveModel positiveModel_phase⟩
 
 end CatLib.AdjointThreeFour

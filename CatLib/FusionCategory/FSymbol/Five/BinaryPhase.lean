@@ -185,12 +185,28 @@ theorem not_equivalent_conjugate : ¬ (FusionTable.Realization.tensorSetoid ℂ 
   have h := B.tensorInvariant_sq P
   norm_num [z] at h
 
+/-- Compare the phase in arbitrary object and morphism universes. -/
+theorem parameter_or_conjugate {X : Type*} [Category* X] [FusionCategory ℂ X]
+    (e : Label ≃ SimpleClass X) (he : categoryTable ℂ e = t) :
+    B.parameter e he = B.tensorInvariant P ∨
+    B.parameter e he = B.tensorInvariant (P.conjugate starRingAut) := by
+  rw [B.tensorInvariant_star]
+  exact eq_or_eq_neg_of_sq_eq_sq _ _ ((B.parameter_sq e he).trans (B.tensorInvariant_sq P).symm)
+
+theorem tensor_models {X : Type*} [Category* X] [FusionCategory ℂ X]
+    (e : Label ≃ SimpleClass X) (he : categoryTable ℂ e = t) :
+    TensorCategory.IsTensorEquivalent ℂ X P.C ∨
+    TensorCategory.IsTensorEquivalent ℂ X (P.conjugate starRingAut).C := by
+  rw [B.tensor_iff e he P.labels P.table_eq,
+    B.tensor_iff e he (P.conjugate starRingAut).labels (P.conjugate starRingAut).table_eq]
+  exact B.parameter_or_conjugate P e he
+
 /-- Any realization and its complex conjugate give the entire list. -/
 theorem equivalent_or_conjugate :
     (FusionTable.Realization.tensorSetoid ℂ law).r Q P ∨
     (FusionTable.Realization.tensorSetoid ℂ law).r Q (P.conjugate starRingAut) := by
-  rw [B.tensor_rel_iff,B.tensor_rel_iff,B.tensorInvariant_star]
-  exact eq_or_eq_neg_of_sq_eq_sq _ _ ((B.tensorInvariant_sq Q).trans (B.tensorInvariant_sq P).symm)
+  rw [FusionTable.Realization.tensorSetoid_iff,FusionTable.Realization.tensorSetoid_iff]
+  exact B.tensor_models P Q.labels Q.table_eq
 
 include P
 

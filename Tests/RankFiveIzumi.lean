@@ -6,6 +6,8 @@ Created: 2026-12-30 08:09:24 +08:00
 module
 
 import CatLib.Classification.RankFive.Izumi.Reduction
+import CatLib.Classification.RankFive.Izumi.Action.MatrixReversal
+import CatLib.FusionCategory.FusionMultiplicity.GaugeFunctor
 import CatLib.Models.IzumiXu.Equivariantization
 import CatLib.FusionCategory.Grothendieck.RealizationClasses
 
@@ -30,3 +32,14 @@ example : ∃ z : SimpleClass (Center IzumiXu.Reflection.Fixed),
     Nonempty (z.rep ⊗ z.rep ≅ 𝟙_ (Center IzumiXu.Reflection.Fixed)) ∧
     (β_ z.rep z.rep).hom = 𝟙 _ :=
   Izumi.central_involution IzumiXu.Reflection.catalog
+
+open CatLib.IzumiXu CatLib.IzumiXu.Action CatLib.IzumiXu.Galois
+
+example (σ : ℂ ≃+* ℂ) (U : Harmonic.Mat) (h : Harmonic.Symmetry U) :
+    ∃ (u : Gauge) (E : Space .six σ ≌ Space .six σ)
+      (_ : E.functor.Monoidal) (_ : E.functor.Linear ℂ),
+      SingleBlock u (block (U.map σ)) ∧
+      (coefficients .six σ).Carries E.functor id (vertex u) := by
+  obtain ⟨u,p,q⟩ := transport_from_symmetry σ h
+  obtain ⟨E,m,l,c⟩ := (coefficients .six σ).carries_of_fixed u p
+  exact ⟨u,E,m,l,q,c⟩

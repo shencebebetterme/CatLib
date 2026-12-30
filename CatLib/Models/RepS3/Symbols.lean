@@ -6,7 +6,7 @@ Created: 2026-12-30 01:44:26 +08:00
 module
 
 public import CatLib.Models.RepS3.Recoupling
-public import CatLib.FusionCategory.FSymbol.RootTerm
+public import CatLib.Models.Dihedral.Symbols
 public import CatLib.FusionCategory.FSymbol.Normalized
 public import CatLib.FusionCategory.FSymbol.Hexagon
 
@@ -100,8 +100,9 @@ noncomputable def symbol (z : ℂ) : Table :=
 
 /-- Inverting the associator reverses the three input labels and conjugates
 the cube root. -/
-noncomputable def inverse (z : ℂ) : Table :=
-  fun a b c t y x => Term.eval z (numerator c b a t y x).bar / 2
+def invNumerator (a b c t y x : Fin 3) : Term := (numerator c b a t y x).bar
+
+noncomputable def inverse (z : ℂ) : Table := Dihedral.Symbols.evaluate invNumerator z
 
 /-- The scalar on an admissible crossing. -/
 def crossing (a b c : Fin 3) : Term :=
@@ -122,10 +123,8 @@ theorem supported (z : ℂ) : Supported N (symbol z) := by
     simpa only [N,Orthogonal.paths,Bool.eq_false_iff,ne_eq,Bool.and_eq_true,and_assoc] using hn
   simp [symbol, numerator, hn', Term.eval] at h
 
-theorem normalized (z : ℂ) : Normalized N 0 (symbol z) := by
-  have h : ∀ a c t, N a c t → numerator a 0 c t a c = ⟨2,0⟩ := by decide
-  intro a c t ht
-  norm_num [symbol, h a c t ht, Term.eval]
+theorem normalized (z : ℂ) : Normalized N 0 (symbol z) :=
+  Dihedral.Symbols.normalized (A := numerator) (by decide) z
 
 theorem symbol_phase (z : ℂ) : symbol z 2 2 2 0 2 2 = z := by
   change Term.eval z ⟨2,1⟩ / 2 = z

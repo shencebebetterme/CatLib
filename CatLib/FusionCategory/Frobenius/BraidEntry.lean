@@ -70,7 +70,7 @@ theorem vertex_coeff (g : N.VertexGauge k) (a d c : I)
   change (slotBasis N k a d c).repr
     (slotBasis N k a d c i ≫ tensorator g (GradedVec.line k a) (GradedVec.line k d)) j = _
   rw [tensorator_slot]
-  simp [Finsupp.finsetSum_apply,Basis.repr_self,Finsupp.single_apply]
+  simp [-slotBasis_apply,Finsupp.finsetSum_apply,Basis.repr_self,Finsupp.single_apply]
 
 theorem vertex_forward (b : Bases N k) (hb : Normalized b) (a d c : I)
     (i j : Active N a d c) :
