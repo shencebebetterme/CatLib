@@ -6,6 +6,7 @@ Created: 2026-12-31 02:05:01 +08:00
 import CatLib.FusionCategory.Frobenius.ColoredCoordinates
 import CatLib.FusionCategory.Frobenius.AffineDegree
 import CatLib.FusionCategory.Frobenius.FrobeniusExtension
+import CatLib.FusionCategory.Frobenius.GenericSpecialization
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for colored configurations and point interpolation. -/
@@ -68,6 +69,8 @@ run_cmd do
       ``Affine.extend_to_integral, ``Affine.conjugate_lifts, ``Affine.lifts_conjugate,
       ``Affine.NormalExtension.generic, ``Affine.NormalExtension.unramified,
       ``Affine.NormalExtension.Unramified.factor, ``Affine.NormalExtension.Unramified.specialize,
+      ``Affine.normal_open, ``Affine.NormalExtension.Unramified.generic_surjection,
+      ``Affine.NormalExtension.conjugate_generic, ``Affine.NormalExtension.Specialization.surjective,
       ``Affine.NormalExtension.Unramified.frob_class, ``Affine.NormalExtension.Unramified.classes,
       ``Affine.NormalExtension.Unramified.class_at, ``Affine.NormalExtension.Specialization.inertia,
       ``Affine.NormalExtension.Specialization.frob_reduce, ``Affine.NormalExtension.bounded,

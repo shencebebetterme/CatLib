@@ -60,7 +60,7 @@ STAGES = {
         "MarkedTests", "DiskCurves", "Interpolation", "TowerDensity", "OpenBraidTests",
         "PolynomialCuts", "PolynomialLines", "BranchTests", "FinitePlaces", "LocalKummer",
         "Transverse", "CollisionBranches", "LineDetection", "ColoredTests", "GeometricCharts",
-        "GeometricTests",
+        "GeometricTests", "AffineChebotarev", "AffineSystems",
     ]),
 }
 FLAGS = [

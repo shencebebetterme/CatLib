@@ -213,6 +213,15 @@ closure of the images of the vertical points contains the entire
 fiber by Chebotarev on that curve. Openness of the projection gives
 density on the total space.
 
+There is also a [direct proof on affine charts](../../integrations/gln/AffineChebotarev.lean)
+using the higher-dimensional Chebotarev theorem in gln. A nonzero
+defining polynomial suffices to get a point over some finite extension.
+Two lifts of the generic point are [conjugate by a field automorphism](../../CatLib/FusionCategory/Frobenius/GenericSpecialization.lean),
+so the generic Galois group maps onto every unramified quotient.
+Restricting the residue map to the normalization gives the Frobenius
+equation used in the point lists. Thus the forward tests are dense
+on every such quotient, independently of both towers.
+
 By density, choose a test in every conjugacy class of a given finite
 quotient, and raise each to a power preserving its class so that the
 degrees are pairwise distinct and larger than the degree of the first
@@ -222,6 +231,14 @@ Hence [interpolation](../../integrations/gln/Interpolation.lean) of
 one point in each of finitely many distinct degrees suffices. A cost
 linear in the sum of these degrees suffices for the Rankin estimate
 because the extra points are fixed as the last degree tends to infinity.
+
+In particular, [`Gln.affine_system`](../../integrations/gln/AffineSystems.lean)
+works for any continuous irreducible system with finite determinant
+and bounded prime-to-characteristic inertia on such a quotient.
+The forward traces lie in one number field, and the roots are
+absolutely pure of weight zero and units at each other coefficient
+place away from the characteristic. For a companion on this group
+`Gln.affine_glue` needs just the additional trace congruence near one.
 
 ### The colored chart over a finite field
 

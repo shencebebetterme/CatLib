@@ -35,6 +35,12 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
 * `TestCurve.dense` applies [Chebotarev](Density.lean) outside the finite
   exceptional set of a test curve. The images of Frobenius elements in
   the ambient group are specified by [FunctionFields](FunctionFields.lean).
+* [AffineChebotarev](AffineChebotarev.lean) applies higher-dimensional
+  Chebotarev on a principal open of affine space and proves density
+  on any continuous unramified quotient. [AffineSystems](AffineSystems.lean)
+  gives the common trace field, purity and units for irreducible systems
+  with finite determinant and bounded tame ramification. Gluing on
+  this group still requires the congruence near the identity.
 * `trace_field` gives one number field for all the forward traces if the
   point lists are exhaustive and the curves satisfy the conditions in
   [CurvePoints](CurvePoints.lean). Maps may have finite tame inertia
