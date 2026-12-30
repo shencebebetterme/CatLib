@@ -4,7 +4,7 @@ Adapted for CatLib from quantum-topology cc485809, Lean 4.35.
 -/
 module
 
-public import CatLib.CategoryTheory.Homological.CentralQuotient.Reduce
+public import CatLib.CategoryTheory.Homological.CyclicCover
 
 @[expose] public section
 /-!
@@ -36,24 +36,23 @@ variable {X : ModuleCat.{u} B} (g : ModuleCat.of B B ⟶ X)
 /-- The map `A → X`. -/
 abbrev cover (_ : IsCentralQuotient π f) :
     ModuleCat.of A A ⟶ (ModuleCat.restrictScalars π).obj X :=
-  ModuleCat.ringMap π ≫ (ModuleCat.restrictScalars π).map g
+  ModuleCat.cyclicCover π g
 
 /-- The kernel `m` of `A → X`. -/
-abbrev coverKer : ModuleCat.{u} A :=
-  ModuleCat.of A (LinearMap.ker (h.cover g).hom)
+abbrev coverKer (_ : IsCentralQuotient π f) : ModuleCat.{u} A :=
+  ModuleCat.cyclicCoverKer π g
 
 /-- The kernel `L` of `B → X`. -/
 abbrev baseKer (_ : IsCentralQuotient π f) : ModuleCat.{u} B :=
-  ModuleCat.of B (LinearMap.ker g.hom)
+  ModuleCat.cyclicBaseKer g
 
 /-- The element lies in `m`. -/
-theorem mem_coverKer : f ∈ LinearMap.ker (h.cover g).hom := by
-  show g (π f) = 0
-  rw [h.map_eq_zero, map_zero]
+theorem mem_coverKer : f ∈ LinearMap.ker (h.cover g).hom :=
+  ModuleCat.mem_cyclicCoverKer π g h.map_eq_zero
 
 /-- `f` is injective on `m`. -/
 theorem coverKer_torsionFree (x : h.coverKer g) (hx : f • x = 0) : x = 0 :=
-  Subtype.ext (h.regular _ (congrArg Subtype.val hx))
+  ModuleCat.cyclicCoverKer_regular π g h.regular x hx
 
 /-- The map `B → m/fm` sending `1` to the class of `f`. -/
 def mulClass : B →ₗ[B] h.reduce.obj (h.coverKer g) :=
@@ -89,11 +88,8 @@ theorem inflate_apply (b : B) : h.inflate g (g b) = h.mulClass g b := by
   rfl
 
 /-- The map `m → L`. -/
-def toBaseKer : h.coverKer g ⟶ (ModuleCat.restrictScalars π).obj (h.baseKer g) :=
-  ModuleCat.ofHom (Y := (ModuleCat.restrictScalars π).obj (h.baseKer g))
-    { toFun := fun x => (⟨π x.1, x.2⟩ : LinearMap.ker g.hom)
-      map_add' := fun _ _ => Subtype.ext (map_add π _ _)
-      map_smul' := fun a x => Subtype.ext (map_mul π a x.1) }
+abbrev toBaseKer : h.coverKer g ⟶ (ModuleCat.restrictScalars π).obj (h.baseKer g) :=
+  ModuleCat.cyclicKernelMap π g
 
 /-- The map `m/fm → L`. -/
 def project : h.reduce.obj (h.coverKer g) ⟶ h.baseKer g :=

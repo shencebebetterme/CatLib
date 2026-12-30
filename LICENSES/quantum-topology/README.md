@@ -53,6 +53,9 @@ For R1292 the [boundary blocks](../../CatLib/ModularFunctor/BoundaryBlocks.lean)
 [framed spheres](../../CatLib/ModularFunctor/SphereBraids.lean) and
 [weighted torus](../../CatLib/ModularFunctor/TorusProbes.lean) use CatLib's
 finite coend, free braided category and torus normalization conventions.
+The [puncture convention](../../CatLib/ModularFunctor/LoopConvention.lean)
+adapts the two-crossing word from `TensorCat/TensorWord` and the cup
+slide from `Lemmas/BordismPresentation/ModularFunctor/LinkedArcs`.
 The comparison concerns algebraic sewing, local moves and torus criteria.
 Descent to all parameterized surfaces remains open.
 

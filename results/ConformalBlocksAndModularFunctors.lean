@@ -36,6 +36,7 @@ public import CatLib.LieTheory.AffineCurrents
 public import CatLib.ModularFunctor.HandleBlocks
 public import CatLib.ModularFunctor.SphereBraids
 public import CatLib.ModularFunctor.TorusProbes
+public import CatLib.ModularFunctor.LoopConvention
 public import CatLib.ModularFunctor.HandleExchange
 public import CatLib.ModularFunctor.LevelThreeLinking
 public import CatLib.ModularFunctor.GradedBlowup
@@ -152,6 +153,11 @@ or lift data as explicit inputs.
 -- Modular nondegeneracy is equivalent to existence of a handle exchange.
 #check CatLib.ModularFunctor.isModular_iff_handleExchange
 #check CatLib.ModularFunctor.puncturedExchange_vacuum
+#check CatLib.ModularFunctor.loopBend_pairing
+#check CatLib.ModularFunctor.punctureS_apply
+#check CatLib.ModularFunctor.wordS_single
+#check CatLib.ModularFunctor.wordS_natural
+#check CatLib.ModularFunctor.exists_wordS
 #check CatLib.ModularFunctor.closedExchange_representation
 #check CatLib.ModularFunctor.closedExchange_relations
 #check CatLib.ModularFunctor.closedExchange_weighted

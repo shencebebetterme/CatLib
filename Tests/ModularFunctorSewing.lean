@@ -5,6 +5,7 @@ Created: 2026-12-30 22:57:11 +08:00
 -/
 import CatLib.ModularFunctor.SphereBraids
 import CatLib.ModularFunctor.TorusProbes
+import CatLib.ModularFunctor.LoopConvention
 
 /-! Regression tests for cutting, the nondegeneracy test and the weighted torus action. -/
 
@@ -91,3 +92,20 @@ example {I : Type*} (c : I → C) (a : StringDiagram.Boundary I) (x : 𝟙_ C �
 #print axioms CatLib.ModularFunctor.framedSphere_outerTwist
 
 #print axioms CatLib.ModularFunctor.sphereNormalization
+
+-- The outgoing coefficient uses the chosen label, with the old boundary fixed.
+example (hm : r.IsModular k) (δ : kˣ) (X : C) (i j : SimpleClass C)
+    (x : 𝟙_ C ⟶ X ⊗ (i.rep ⊗ ((i.repᘁ : C) ⊗ 𝟙_ C))) :
+    wordS k r hm δ X (DirectSum.lof k _ (fun a : SimpleClass C => loopWordSpace k X a.rep) i x) j =
+      (ribbonSimpleDimensionOver k r j / (δ : k)) •
+        (x ≫ X ◁ (i.rep ◁ (ρ_ (i.repᘁ : C)).hom ≫
+          loopArc (r.θ.hom.app i.rep) (ε_ i.rep (i.repᘁ)) (η_ j.rep (j.repᘁ)) ≫
+          j.rep ◁ (ρ_ (j.repᘁ : C)).inv)) :=
+  by rw [wordS_single]
+     rfl
+
+#print axioms CatLib.ModularFunctor.loopBend_pairing
+#print axioms CatLib.ModularFunctor.punctureS_apply
+#print axioms CatLib.ModularFunctor.wordS_single
+#print axioms CatLib.ModularFunctor.wordS_natural
+#print axioms CatLib.ModularFunctor.exists_wordS

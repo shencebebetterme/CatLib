@@ -95,8 +95,12 @@ are multilinear in labels at every genus, with separating and
 nonseparating sewing. [Channels](../CatLib/ModularFunctor/ChannelMoves.lean)
 recover the pentagon, hexagons and twist. The construction includes
 [framed spheres](../CatLib/ModularFunctor/SphereBraids.lean),
-[punctured exchange](../CatLib/ModularFunctor/PuncturedExchange.lean)
+[punctured exchange](../CatLib/ModularFunctor/PuncturedExchange.lean),
+the [S-move on three-boundary words](../CatLib/ModularFunctor/LoopConvention.lean)
 and the [weighted torus criterion](../CatLib/ModularFunctor/TorusProbes.lean)
-for modularity. The all-genus extension to parameterized surfaces and
-weighted mapping classes, the full sewing relations and the comparison
-of punctured exchange conventions remain open.
+for modularity. On the direct sum of the cut blocks, `exists_wordS` gives
+the two-crossing loop between the original representatives, multiplied by
+the outgoing quantum dimension divided by the chosen rank. It commutes
+with every morphism of the remaining boundary label. The all-genus
+extension to parameterized surfaces and weighted mapping classes and
+the full sewing relations remain open.

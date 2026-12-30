@@ -25,7 +25,8 @@ set_option maxHeartbeats 500000
 attribute [local instance] Abelian.hasFiniteBiproducts
 variable {t : DynkinType} {k : ℕ}
 
-private theorem exists_component {X : t.TypeOneModules k} {x : X.obj.obj.V} (hx : x ≠ 0)
+/-- At least one summand detects any nonzero vector. -/
+theorem exists_projection_ne {X : t.TypeOneModules k} {x : X.obj.obj.V} (hx : x ≠ 0)
     {n : ℕ} (V : Fin n → t.TypeOneModules k) (e : X ≅ ⨁ V) :
     ∃ j, (e.hom ≫ biproduct.π V j).hom.val.hom.hom x ≠ 0 := by
   by_contra! h
@@ -48,7 +49,7 @@ theorem retract_of_highest {X : t.TypeOneModules k} {x : X.obj.obj.V} (a : Weigh
     {n : ℕ} (v : Fin n → Weight t k) (e : X ≅ ⨁ fun j => (v j).integrableModule) :
     Nonempty (Retract a.integrableModule X) := by
   let V := fun j => (v j).integrableModule
-  obtain ⟨j,hj⟩ := exists_component hx.ne_zero V e
+  obtain ⟨j,hj⟩ := exists_projection_ne hx.ne_zero V e
   have hi : GradedHighest a.val (v j).alcoveModule
       ((e.hom ≫ biproduct.π V j).hom.val.hom.hom x) :=
     hx.map (e.hom ≫ biproduct.π V j).hom hj

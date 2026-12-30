@@ -5,6 +5,7 @@ Created: 2026-12-14 21:41:18 +08:00
 -/
 module
 
+public import CatLib.Modular.WZW.AlcoveSummand
 public import CatLib.Modular.WZW.ProductTop
 public import CatLib.Modular.WZW.TypeE8Linkage
 public import CatLib.CategoryTheory.Linear.SurvivingIndecomposables
@@ -29,25 +30,6 @@ variable {t : DynkinType} {k : ℕ}
 local notation "D" => t.quantumDatum k
 
 namespace Weight
-
-/-- At least one summand detects any nonzero vector. -/
-theorem exists_projection_ne {X : t.TypeOneModules k} {x : X.obj.obj.V} (hx : x ≠ 0)
-    {n : ℕ} (V : Fin n → t.TypeOneModules k) (e : X ≅ ⨁ V) :
-    ∃ j, (e.hom ≫ biproduct.π V j).hom.val.hom.hom x ≠ 0 := by
-  by_contra! h
-  let F := TypeOne.forget (t.quantumDatum k) ⋙
-    FiniteModuleRep.forget ℂ (Specialized (t.quantumDatum k))
-  have eq : ∑ j, (e.hom ≫ biproduct.π V j) ≫ (biproduct.ι V j ≫ e.inv) = 𝟙 X := by
-    simp only [Category.assoc, ← Preadditive.comp_sum]
-    simp_rw [← Category.assoc (biproduct.π V _) (biproduct.ι V _) e.inv]
-    rw [← Preadditive.sum_comp, biproduct.total, Category.id_comp, e.hom_inv_id]
-  have q := congrArg (fun f : X ⟶ X => (F.map f).hom x) eq
-  rw [F.map_sum, ModuleCat.hom_sum, LinearMap.sum_apply, F.map_id] at q
-  apply hx
-  refine q.symm.trans (Finset.sum_eq_zero fun j _ => ?_)
-  change (biproduct.ι V j ≫ e.inv).hom.val.hom.hom
-    ((e.hom ≫ biproduct.π V j).hom.val.hom.hom x) = 0
-  rw [h, map_zero]
 
 theorem second_subquotient_of_highest (a : Weight t (k+2)) (hk : 1 ≤ k)
     (hd : 2 < t.dualCoxeter) {X : t.TypeOneModules k} {x : X.obj.obj.V}
