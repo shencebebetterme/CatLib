@@ -31,6 +31,9 @@ inductive FiberTower (ι : ℂ →+* K) :
   | start {A : ProfiniteGrp} {D : Set A} {ρ : Representation ℂ A V}
       (τ : Representation ℂ A V) (c : PlaceContinuous ι τ)
       (matchAt : ∀ x ∈ D, character τ x = character ρ x) : FiberTower ι D ρ
+  | cover {A B : ProfiniteGrp} {D : Set A} {ρ : Representation ℂ A V}
+      (f : B →* A) (o : IsOpenMap f)
+      (tower : FiberTower ι (f ⁻¹' D) (pull ρ f)) : FiberTower ι D ρ
   | step {A B F : ProfiniteGrp} {Γ : Type} [Group Γ] [Group.FG Γ]
       {D : Set A} {T : Set B} {ρ : Representation ℂ A V}
       (s : Γ →* F) (d : DenseRange s)
@@ -59,6 +62,8 @@ theorem FiberTower.near {A : ProfiniteGrp} {D : Set A} {ρ : Representation ℂ 
     (field : ∀ x ∈ D, character ρ x ∈ E) : NearIdentity ι.toRingHom D ρ := by
   induction h with
   | start τ c eq => exact NearIdentity.of_character c eq
+  | cover f o _ ih =>
+    exact NearIdentity.of_open f o (ih fun _ hx => field _ hx)
   | step s d π c tests σ t coord one lifts _ ih =>
     exact NearIdentity.of_trace_field d π c tests σ
       (ih fun x hx => field _ (t hx)) coord one lifts E field

@@ -86,7 +86,7 @@ run_cmd do
       ``EnoughCurves.companion, ``EnoughCurves.pure,
       ``trace_samples, ``trace_quotients, ``uniform_fiber_traces,
       ``NearIdentity.of_trace_field, ``UnitsAt.inv, ``UnitsAt.pow, ``UnitsAt.procyclic,
-      ``FiberTower.of_procyclic, ``FiberTower.near, ``FiberTests.of_towers,
+      ``NearIdentity.of_open, ``FiberTower.of_procyclic, ``FiberTower.near, ``FiberTests.of_towers,
       ``EnoughCurves.absolute, ``AbsolutelyPureAt.algebraic, ``FrobeniusPoints.trace_field,
       ``PolarSum.detects, ``RankinComparison.fixed, ``FrobeniusPoints.RankinTests.determined,
       ``FiberTests.of_estimates,

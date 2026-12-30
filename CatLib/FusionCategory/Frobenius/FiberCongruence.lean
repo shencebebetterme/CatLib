@@ -48,6 +48,22 @@ theorem NearIdentity.of_eventually
   rw [← dist_eq_norm]
   exact sub (inc hx) hd
 
+/-- It suffices to control the traces on a cover whose image is open.
+In particular this can be the subgroup preserving an ordering of the
+strands. No irreducibility assumption on the restriction is used. -/
+theorem NearIdentity.of_open (f : B →* A) (o : IsOpenMap f)
+    (h : NearIdentity ι (f ⁻¹' D) (pull ρ f)) : NearIdentity ι D ρ := by
+  apply of_eventually
+  intro ε pos
+  obtain ⟨N,e⟩ := h ε pos
+  have one : (1 : A) ∈ f '' (N : Set B) := ⟨1,N.one_mem,map_one f⟩
+  filter_upwards [(o _ N.isOpen).mem_nhds one] with x hx hd
+  obtain ⟨y,hy,rfl⟩ := hx
+  rw [dist_eq_norm]
+  have u := e y hd hy
+  change ‖ι (character ρ (f y)) - ι (character ρ (f 1))‖ ≤ ε at u
+  rwa [map_one f] at u
+
 /-- Start the induction with a single continuous system. -/
 theorem NearIdentity.of_character {τ : Representation ℂ A V}
     (c : PlaceContinuous ι τ) (eq : ∀ x ∈ D, character τ x = character ρ x) :

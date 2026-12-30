@@ -4,6 +4,8 @@ Authors: shence
 Created: 2026-12-30 23:40:06 +08:00
 -/
 import CatLib.FusionCategory.Frobenius.MarkedFrobenius
+import CatLib.FusionCategory.Frobenius.ArithmeticCover
+import CatLib.FusionCategory.Frobenius.PrimeToInclusion
 import CatLib.FusionCategory.Frobenius.CompletedPlace
 import CatLib.FusionCategory.Frobenius.CyclotomicFrobenius
 import Lean.Util.CollectAxioms
@@ -37,6 +39,11 @@ example [Group.FG G] (M : MarkedFrobenius S n p) (e : ℕ) :
   obtain ⟨⟨A⟩,⟨U⟩⟩ := M.actions e
   exact ⟨A,U,M.square A U,M.boundary A,M.push_lift A U⟩
 
+example {F : Type} [Group F] {e : ℕ} {f : G →* F}
+    {M : MarkedFrobenius S n p} {U : M.QuotientAction e} (R : MarkedFrobenius.Labels U f) :
+    IsOpenMap R.includeOrdered ∧ Continuous R.includeOrdered ∧ DenseRange R.point :=
+  ⟨R.isOpenMap,R.continuous,R.dense⟩
+
 open Lean in
 run_cmd do
   for name in [``TameKernel.vanish, ``onCovers_iff, ``Primary.lift, ``TameKernel.postcompose,
@@ -46,7 +53,10 @@ run_cmd do
       ``ArithmeticAction.peripheral, ``cyclotomic_frobenius, ``completed_place,
       ``MarkedFrobenius.exists_of_action, ``MarkedFrobenius.actions, ``MarkedFrobenius.quotient_disks,
       ``MarkedFrobenius.square, ``MarkedFrobenius.boundary, ``MarkedFrobenius.boundary_action,
-      ``ArithmeticAction.unique] do
+      ``ArithmeticAction.unique, ``ArithmeticAction.fixed, ``MarkedFrobenius.labels,
+      ``MarkedFrobenius.Labels.dense, ``MarkedFrobenius.Labels.contains,
+      ``primeTo_inclusion, ``MarkedCover.quotient, ``ArithmeticCover.isOpenMap,
+      ``ArithmeticCover.exists_of_inclusion] do
     for ax in ← collectAxioms name do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name} depends on {ax}"
