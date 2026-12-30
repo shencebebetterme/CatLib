@@ -4,7 +4,7 @@ Authors: shence
 Created: 2026-12-31 02:05:01 +08:00
 -/
 import CatLib.FusionCategory.Frobenius.ColoredCoordinates
-import CatLib.FusionCategory.Frobenius.AffineResidues
+import CatLib.FusionCategory.Frobenius.AffineRamification
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for colored configurations and point interpolation. -/
@@ -59,7 +59,9 @@ run_cmd do
       ``Affine.NormalExtension.Unramified.factor, ``Affine.NormalExtension.Unramified.specialize,
       ``Affine.NormalExtension.Unramified.frob_class, ``Affine.NormalExtension.Unramified.classes,
       ``Affine.NormalExtension.Unramified.class_at, ``Affine.NormalExtension.Specialization.inertia,
-      ``Affine.NormalExtension.Specialization.frob_reduce, ``has_point] do
+      ``Affine.NormalExtension.Specialization.frob_reduce, ``Affine.NormalExtension.bounded,
+      ``Affine.NormalExtension.Specialization.orders, ``Affine.NormalExtension.Orders.factor,
+      ``has_point] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

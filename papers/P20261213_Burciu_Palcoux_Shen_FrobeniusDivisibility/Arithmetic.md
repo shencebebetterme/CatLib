@@ -235,8 +235,22 @@ permutations. Over an algebraically closed field every point lifts.
 Over a finite field we include all separable products, including factors
 which do not split there.
 
-Given compatible [point classes](../../CatLib/FusionCategory/Frobenius/AffinePoints.lean)
-on the chart, take all rational points over each finite extension.
+For the [arithmetic group of this open](../../CatLib/FusionCategory/Frobenius/NormalExtension.lean),
+start with the Galois group of the fraction field and the integral
+closure of the coordinate ring in a separable closure. Kill the
+stabilizers of all geometric points above the open. The group acts
+transitively on lifts of a point. To see this, adjoin variables indexed
+by the elements of the integral closure. Fix their values to be the
+images under one lift. [Conjugacy of kernels](../../CatLib/FusionCategory/Frobenius/GeometricLifts.lean)
+then gives simultaneous equality on the whole ring.
+
+At a [field-valued point](../../CatLib/FusionCategory/Frobenius/AffineSpecialization.lean)
+the action on the lift gives a continuous homomorphism from the
+absolute Galois group. For a finite field, the inverse of a lift of
+the cardinality power gives [geometric Frobenius](../../CatLib/FusionCategory/Frobenius/AffineFrobenius.lean).
+Enlarging the field raises its class to the extension degree. Use
+[one entry per rational point](../../CatLib/FusionCategory/Frobenius/AffinePoints.lean)
+over each finite extension.
 Choose a primitive element of each prescribed extension. Their minimal
 polynomials have pairwise different degrees. [Chinese remaindering](../../CatLib/FusionCategory/Frobenius/AffineInterpolation.lean)
 gives a polynomial vector f of degree below the sum of the degrees.
@@ -246,10 +260,16 @@ function field [the punctures](../../integrations/gln/PolynomialCuts.lean)
 consist of infinity and the prime divisors of D(f). Their degree sum
 minus two is at most the degree of D(f). This proves the required
 complexity bound for [polynomial maps](../../integrations/gln/PolynomialLines.lean).
-The geometric input for such a map consists of a continuous action of
-the absolute Galois group of the rational function field, unramified
-off the punctures, with the specified Frobenius classes there and finite
-tame inertia in the power quotient.
+For this arithmetic group [the pullbacks exist](../../integrations/gln/FinitePlaces.lean).
+Apply the field construction to the generic point of the polynomial
+curve. At a good finite place, [integrality](../../CatLib/FusionCategory/Frobenius/AffineResidues.lean)
+lets us reduce the lift. Inertia acts trivially and the reduced
+Frobenius agrees with the class at the interpolated point. In the
+[quotient imposing r-th powers](../../CatLib/FusionCategory/Frobenius/AffineRamification.lean)
+of valuation inertia, the orders divide r at every omitted place,
+including infinity. This gives finite tame inertia for r prime to the
+characteristic. Identifying these maps on the marked braid groups is
+a separate step.
 
 At a rational branch, it suffices that inertia contain a conjugate of
 the prescribed meridian. [Chebotarev and finite constant extensions](../../integrations/gln/GaloisDegree.lean)

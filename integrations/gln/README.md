@@ -183,9 +183,12 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   three categorical inputs.
 * [ColoredTests](ColoredTests.lean) specializes this reduction to
   [monic polynomials indexed by color](../../CatLib/FusionCategory/Frobenius/ColoredCoordinates.lean).
-  Given the classes of Frobenius on the chart and their
-  [pullbacks to polynomial curves](PolynomialLines.lean), the Chinese
-  remainder theorem supplies the interpolating curves. The
+  [FinitePlaces](FinitePlaces.lean) constructs the Frobenius classes
+  and [polynomial pullbacks](PolynomialLines.lean) on the arithmetic
+  [quotient by geometric point stabilizers](../../CatLib/FusionCategory/Frobenius/NormalExtension.lean).
+  Inertia in the quotient by r-th powers of valuation inertia has
+  order dividing r. The Chinese remainder theorem supplies the
+  interpolating curves. The
   [bound on their punctures](PolynomialCuts.lean) includes infinity.
   [GaloisDegree](GaloisDegree.lean) determines the degree at omitted
   points. For [a rational branch](BranchTests.lean) it suffices to find
@@ -227,6 +230,7 @@ lake build papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main \
   CatLib.FusionCategory.Frobenius.FiniteCurveGluing \
   CatLib.FusionCategory.Frobenius.FiniteConjugacy \
   CatLib.FusionCategory.Frobenius.ColoredCoordinates \
+  CatLib.FusionCategory.Frobenius.AffineRamification \
   CatLib.FusionCategory.Frobenius.InertiaWeights \
   CatLib.FusionCategory.Frobenius.TorsionCover \
   CatLib.FusionCategory.Frobenius.CurveExpansion \
