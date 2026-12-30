@@ -15,6 +15,24 @@ Grothendieck rings, pivotal structures and Gray monoids. They update
 the declarations and imports for Lean and Mathlib 4.35. The build does
 not require a checkout of quantum-topology.
 
+## Further adaptations from cc485809
+
+The following entries refer to the [cc485809 revision](https://github.com/formal-math-library/quantum-topology/tree/cc485809f807bea82f0257f8a2a760ba5eb57f79/library)
+of quantum-topology, copyright 2026 Anthropic PBC, Apache-2.0.
+Its NOTICE is unchanged. The original numbering is in
+[results.csv](https://github.com/formal-math-library/quantum-topology/blob/cc485809f807bea82f0257f8a2a760ba5eb57f79/pinnacles/results.csv).
+
+For R1535 the [Friedlander–Suslin proof](../../CatLib/HopfAlgebra/Cohomology/Cocommutative.lean)
+uses the finite generation arguments for general linear Frobenius kernels,
+norm classes, coinduction and descent. The proof uses CatLib’s diagonal
+module category, Yoneda algebra, graded interchange and Nichols–Zoeller
+freeness. The auxiliary proofs include [central quotients](../../CatLib/CategoryTheory/Homological/CentralQuotient/Class.lean),
+[regular quotients](../../CatLib/CategoryTheory/Homological/RegularQuotient/Iterate.lean),
+[leading Koszul complexes](../../CatLib/CategoryTheory/Homological/LeadingKoszul/Complex.lean)
+and [enveloping algebra powers](../../CatLib/LieTheory/EnvelopingPowerSpan.lean).
+The result uses the original [finite generation predicate](../../CatLib/HopfAlgebra/Cohomology/Algebra.lean)
+and its action on self-extensions.
+
 ## CatLib adaptations
 
 The 41 CatLib files consolidated into the subject modules below carried

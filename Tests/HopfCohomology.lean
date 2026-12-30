@@ -6,6 +6,7 @@ Created: 2026-12-27 15:47:21 +08:00
 module
 
 import CatLib.HopfAlgebra.Cohomology.Taft
+import CatLib.HopfAlgebra.Cohomology.Cocommutative
 import CatLib.HopfAlgebra.Cohomology.TensorProduct
 import CatLib.HopfAlgebra.Cohomology.AbelianGroup
 import Mathlib.GroupTheory.SpecificGroups.Alternating
@@ -25,6 +26,18 @@ example [Bialgebra k H] (M : ModuleCat.{u} H) (i j : ℕ)
     extAction k M (YonedaAlgebra.of i a) * YonedaAlgebra.of j v =
       (-1 : k) ^ (i*j) • (YonedaAlgebra.of j v * extAction k M (YonedaAlgebra.of i a)) :=
   extAction_mul_of k M a v
+
+/-- Friedlander–Suslin has no characteristic or dimension invertibility hypothesis. -/
+example [HopfAlgebra k H] [FiniteDimensional k H] [Coalgebra.IsCocomm k H]
+    (M : ModuleCat.{u} H) [FiniteDimensional k M] :
+    Algebra.FiniteType k (CohomologyAlgebra k H) ∧
+    ∃ (m : ℕ) (g : Fin m → YonedaAlgebra M), ∀ x : YonedaAlgebra M,
+      ∃ a : Fin m → CohomologyAlgebra k H, x = ∑ i, extAction k M (a i) * g i :=
+  ⟨(of_isCocomm k H).finiteType, (of_isCocomm k H).exists_generators M⟩
+
+/-- Characteristic three divides both the group order and its commutator order. -/
+example : FiniteGeneration (ZMod 3) (MonoidAlgebra (ZMod 3) (Equiv.Perm (Fin 3))) :=
+  of_isCocomm _ _
 
 example [CharZero k] [HopfAlgebra k H] [FiniteDimensional k H] [Coalgebra.IsCocomm k H] :
     Algebra.FiniteType k (CohomologyAlgebra k H) :=
@@ -73,6 +86,7 @@ example [HopfAlgebra k H] [FiniteDimensional k H] (x : H) (hx : Algebra.adjoin k
 #print axioms CatLib.YonedaAlgebra.interchange
 #print axioms CatLib.HopfCohomology.extAction_mul_of
 #print axioms CatLib.HopfCohomology.graded_commutative
+#print axioms CatLib.HopfCohomology.of_isCocomm
 #print axioms CatLib.HopfCohomology.of_cocomm_charZero
 #print axioms CatLib.HopfCohomology.of_cyclic
 #print axioms CatLib.HopfCohomology.of_taft

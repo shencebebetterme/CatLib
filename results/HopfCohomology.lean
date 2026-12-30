@@ -6,6 +6,7 @@ Created: 2026-12-27 15:47:21 +08:00
 module
 
 public import CatLib.HopfAlgebra.Cohomology.Taft
+public import CatLib.HopfAlgebra.Cohomology.Cocommutative
 public import CatLib.HopfAlgebra.Cohomology.TensorProduct
 public import CatLib.HopfAlgebra.Cohomology.AbelianGroup
 
@@ -18,7 +19,8 @@ among its self-extensions. We use the full module category in all degrees.
 The finite generation statements give both finite type for the cohomology
 algebra and a finite family of generators of self-extensions over it, for
 every finite-dimensional coefficient module. They apply to semisimple
-algebras, the indicated cocommutative case, and Hopf algebras admitting
+algebras, all finite-dimensional cocommutative Hopf algebras over any
+field, and Hopf algebras admitting
 a two-step periodic projective resolution as below. Examples include
 Taft algebras and the group algebras below.
 
@@ -43,6 +45,9 @@ open CatLib
 #check HopfCohomology.FiniteGeneration.exists_generators
 #check HopfCohomology.of_semisimple
 #check HopfCohomology.of_cocomm
+#check HopfCohomology.hasFiniteCohomology_of_isCocomm
+#check HopfCohomology.HasFiniteCohomology.finiteGeneration
+#check HopfCohomology.of_isCocomm
 #check HopfCohomology.of_cocomm_charZero
 #check YonedaAlgebra.TwoStep.divide
 #check HopfCohomology.of_periodic

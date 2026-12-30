@@ -87,12 +87,17 @@ theorem of_semisimple [Bialgebra k H] [IsSemisimpleRing H] : FiniteGeneration k 
     simp only [Algebra.algebraMap_eq_smul_one, map_smul, map_one, smul_mul_assoc, one_mul]
     exact (b.sum_repr x).symm
 
-theorem of_cocomm [HopfAlgebra k H] [FiniteDimensional k H] [Coalgebra.IsCocomm k H]
-    (hd : (Module.finrank k H : k) ≠ 0) : FiniteGeneration k H := by
+omit [Small.{u} H] in
+theorem semisimple_of_cocomm [HopfAlgebra k H] [FiniteDimensional k H] [Coalgebra.IsCocomm k H]
+    (hd : (Module.finrank k H : k) ≠ 0) : IsSemisimpleRing H := by
   have s : ∀ x : H, HopfAlgebra.antipode k (HopfAlgebra.antipode k x) = x := by
     intro x
     simpa [pow_two] using LinearMap.congr_fun (antipode_sq_of_cocomm k H) x
-  let := Hopf.isSemisimpleRing_of_involutive (k := k) s hd
+  exact Hopf.isSemisimpleRing_of_involutive (k := k) s hd
+
+theorem of_cocomm [HopfAlgebra k H] [FiniteDimensional k H] [Coalgebra.IsCocomm k H]
+    (hd : (Module.finrank k H : k) ≠ 0) : FiniteGeneration k H := by
+  let := semisimple_of_cocomm k H hd
   exact of_semisimple k H
 
 theorem of_cocomm_charZero [HopfAlgebra k H] [FiniteDimensional k H] [Coalgebra.IsCocomm k H]

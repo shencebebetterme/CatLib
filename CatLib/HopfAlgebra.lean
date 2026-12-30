@@ -12,6 +12,7 @@ public import CatLib.HopfAlgebra.Quantum.Cartan.RootPairing
 public import CatLib.HopfAlgebra.Quantum.Yangian.Classification
 
 public import CatLib.HopfAlgebra.Cohomology.AbelianGroup
+public import CatLib.HopfAlgebra.Cohomology.Cocommutative
 public import CatLib.HopfAlgebra.Cohomology.TensorProduct
 
 public import CatLib.HopfAlgebra.Cohomology.Taft

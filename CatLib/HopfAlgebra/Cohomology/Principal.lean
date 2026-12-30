@@ -6,6 +6,7 @@ Created: 2026-12-27 15:39:36 +08:00
 module
 
 public import CatLib.HopfAlgebra.Cohomology.Families
+public import CatLib.CategoryTheory.Homological.AugmentationModule
 public import Mathlib.RingTheory.HopfAlgebra.MonoidAlgebra
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 
@@ -30,10 +31,8 @@ variable (k H : Type u) [Field k] [Ring H] [HopfAlgebra k H] [FiniteDimensional 
 local notation "ε" => Bialgebra.counitAlgHom k H
 
 /-- The regular module surjects onto the tensor unit via the counit. -/
-def augmentation : H →ₗ[H] trivial k H where
-  toFun x := ε x
-  map_add' := map_add ε
-  map_smul' x y := map_mul ε x y
+def augmentation : H →ₗ[H] trivial k H :=
+  (ε).augmentationLinearMap
 
 private theorem finite_of_module_finite (M : ModuleCat.{u} H) [Module.Finite H M] :
     FiniteDimensional k M := Module.Finite.trans H M
