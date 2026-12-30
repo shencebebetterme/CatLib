@@ -3,7 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 17:58:15 +08:00
 -/
-import CatLib.FusionCategory.Frobenius.FiniteRigidCharacters
+import CatLib.FusionCategory.Frobenius.CompanionReduction
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for the arithmetic part of §4. -/
@@ -23,10 +23,14 @@ example {V T : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     (Set.range fun t g => LinearMap.trace ℂ V (ρ t g)).Finite :=
   CharacterFamily.finite_range ρ h (by simp)
 
+example (h : Sphere.PeriodicCompanions) : Sphere.ConfigurationIntegrality :=
+  Sphere.configuration_of_companions h
+
 open Lean in
 run_cmd do
   for name in [``rigidCharacters_finite, ``constant_of_derivations, ``Variation.inner,
-      ``transcendental_derivation] do
+      ``transcendental_derivation, ``Companion.PointTests.transport, ``Companion.exhaustive,
+      ``Sphere.configuration_of_companions] do
     for ax in ← collectAxioms name do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name} depends on {ax}"

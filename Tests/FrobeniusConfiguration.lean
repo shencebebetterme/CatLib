@@ -4,8 +4,7 @@ Authors: shence
 Created: 2026-12-30 17:33:00 +08:00
 -/
 import CatLib.FusionCategory.Frobenius.ColoredConfiguration
-import CatLib.FusionCategory.Frobenius.ClusterBraids
-import CatLib.FusionCategory.Frobenius.IntervalGarside
+import CatLib.FusionCategory.Frobenius.ConfigurationTwists
 import Lean.Util.CollectAxioms
 
 /-! Checks for the configuration-space comparison in §4. -/
@@ -35,11 +34,16 @@ example {k d : ℕ} (h : k + d < n) :
     loop (projectPath (turn (block_separated n k d))) = artinLoops n (blockHalf n k d ^ 2) :=
   block_turn h
 
+example (g : stabilizer w) :
+    g ∈ Sphere.twists (stabilizer w) ↔ Motion.Round g.val :=
+  Motion.disk_iff_round g.val
+
 open Lean in
 run_cmd do
   for name in [``configuration_classifies, ``monodromyBraids, ``forget_configuration,
       ``Intermediate.covering_mark, ``Intermediate.covering_erase, ``block_turn,
-      ``Motion.turn_block, ``Disk.Intervals.twist_eq_square] do
+      ``Motion.turn_block, ``Disk.Intervals.twist_eq_square, ``Motion.disk_iff_round,
+      ``External.uniform_twist_period] do
     for ax in ← collectAxioms name do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name} depends on {ax}"
