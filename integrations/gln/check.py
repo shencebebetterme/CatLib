@@ -49,6 +49,7 @@ STAGES = {
         "ConstantField", "CurveSeries", "OpenWeights", "CurveZeta", "BlockFields",
         "FiberTrace", "FiberWeights", "MixedBounds", "MixedFiber", "CurveWeights",
         "PointCurves", "VerticalFamily", "CohomologyTower",
+        "SliceCompanions", "FiniteSlicing",
         "SphereWeights", "BoundaryWeights", "RigidityGeometry", "Fibrations", *BRAID_CLIENTS,
         "LocalFrobenius", "LocalModels", "BraidLabels", "PrimeSubgroup", "Ordering",
         "MarkedTests",

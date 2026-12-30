@@ -46,7 +46,8 @@ theorem frobenius_class {u : GK K →* A} (un : (places ka K).Unramified u v)
 variable [TopologicalSpace A] {p q t n ℓ : ℕ} [Fact p.Prime]
   {L : PointClasses A} {a b : ℝ} {ha : 0 < a} {hb : a < b}
 
-theorem ClosedCurve.image (C : ClosedCurve (L.tests a b ha hb) p q t)
+theorem Slice.image (C : Slice (L.tests a b ha hb) p q t)
+    (un : ∀ v ∉ C.omitPlaces, (places C.k C.K).Unramified C.map v)
     (v : P C.k C.K) (hv : v ∉ C.omitPlaces)
     (g : GK C.K) (hg : g ∈ (places C.k C.K).frobenius v) :
     C.map g ∈ L.forward := by
@@ -57,7 +58,7 @@ theorem ClosedCurve.image (C : ClosedCurve (L.tests a b ha hb) p q t)
   obtain ⟨z,hz,h,hh,k⟩ := C.images v.deg pos x
   change IsConj (C.map h ^ (v.deg / v.deg)) z at k
   rw [Nat.div_self pos,pow_one] at k
-  exact ⟨_,pos,z,hz,k.symm.trans (frobenius_class (C.tame.outside _ hv) hh hg)⟩
+  exact ⟨_,pos,z,hz,k.symm.trans (frobenius_class (un _ hv) hh hg)⟩
 
 abbrev ClosedCurve.test (C : ClosedCurve (L.tests a b ha hb) p q t) (hl : (ℓ : C.k) ≠ 0) :
     TestCurve L.forward p ℓ where
@@ -72,7 +73,7 @@ abbrev ClosedCurve.test (C : ClosedCurve (L.tests a b ha hb) p q t) (hl : (ℓ :
   omitPlaces := C.omitPlaces
   few := C.omitPlaces.finite_toSet
   unramified := C.tame.outside
-  images := C.image
+  images := C.toSlice.image C.tame.outside
 
 theorem ClosedCurve.lift (C : ClosedCurve (L.tests a b ha hb) p q t) (hl : (ℓ : C.k) ≠ 0)
     {x w : A} (hn : 0 < n) (hx : C.Through n w) (e : IsConj w x) :
@@ -99,7 +100,7 @@ theorem Slicing.degree {X : FrobeniusPoints A} (h : Slicing X p ℓ) : DegreeCur
 
 variable [Fact ℓ.Prime]
 
-theorem ClosedCurve.away {X : FrobeniusPoints A} (C : ClosedCurve X p q t)
+theorem Slice.away {X : FrobeniusPoints A} (C : Slice X p q t)
     (hq : ¬ ℓ ∣ q) : (ℓ : C.k) ≠ 0 := by
   obtain ⟨s,f,hB,e⟩ := exists_bs_and_card_eq_pow C.global C.hp
   have := hB.2.2.2.1
@@ -123,7 +124,7 @@ theorem Slicing.through [IsTopologicalGroup A] [CompactSpace A]
   obtain ⟨m,rfl⟩ := Nat.exists_eq_add_of_le' (show d ≤ u by omega)
   intro z hz y e
   obtain ⟨C,a,b⟩ := hn m (by omega) z hz
-  have hl := C.away away
+  have hl := C.toSlice.away away
   exact ⟨C.test hl,C.lift hl hd a c,C.lift hl (by omega) b e⟩
 
 /-- The list contains all forward tests up to conjugacy and records

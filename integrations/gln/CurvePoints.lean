@@ -41,7 +41,7 @@ variable [TopologicalSpace H] {X : FrobeniusPoints H}
 
 /-- A curve in characteristic prime to the source coefficient prime.
 The finite field has q elements, independently of m. -/
-structure ClosedCurve (X : FrobeniusPoints H) (p q t : ℕ) [Fact p.Prime] where
+structure Slice (X : FrobeniusPoints H) (p q t : ℕ) [Fact p.Prime] where
   k : Type
   K : Type
   [baseField : Field k]
@@ -53,16 +53,22 @@ structure ClosedCurve (X : FrobeniusPoints H) (p q t : ℕ) [Fact p.Prime] where
   card : Nat.card k = q
   map : GK K →* H
   cont : Continuous map
-  onto : Function.Surjective map
   omitPlaces : Finset (P k K)
-  tame : FiniteTame omitPlaces map
   nonempty : omitPlaces.Nonempty
   complexity : ∀ g : ℤ, PadicSections.B.IsGenus k K g →
     2*g - 2 + (∑ v ∈ omitPlaces, (v.deg : ℤ)) ≤ t
   images : ∀ i, 0 < i → ∀ y : Point k K (B2.sS omitPlaces) i,
     ∃ a ∈ X.points i, y.Represents map a
 
-attribute [instance] ClosedCurve.baseField ClosedCurve.finite ClosedCurve.field ClosedCurve.alg
+attribute [instance] Slice.baseField Slice.finite Slice.field Slice.alg
+
+def Slice.Through {t : ℕ} (L : Slice X p q t) (n : ℕ) (a : H) : Prop :=
+  ∃ x : Point L.k L.K (B2.sS L.omitPlaces) n, x.Represents L.map a
+
+structure ClosedCurve (X : FrobeniusPoints H) (p q t : ℕ) [Fact p.Prime]
+    extends Slice X p q t where
+  onto : Function.Surjective map
+  tame : FiniteTame omitPlaces map
 
 def ClosedCurve.Through {t : ℕ} (L : ClosedCurve X p q t) (n : ℕ) (a : H) : Prop :=
   ∃ x : Point L.k L.K (B2.sS L.omitPlaces) n, x.Represents L.map a
@@ -94,32 +100,30 @@ theorem Rankin.Point.trace {f : GK K →* H} {x : Point ka K S n} {a : H}
   change κ.symm (((matrixPlace V κ (ρ (f g⁻¹))) ^ (n / x.v.deg)).trace) = _
   rw [← map_pow,matrixPlace.trace,RingEquiv.symm_apply_apply,character,map_pow ρ]
 
-variable {G B : Type} [Group G] [Group.FG G] [Group B] [TopologicalSpace B]
-  {φ : B ≃ₜ* B} {A : ArithmeticAction φ} {s : G →* B}
-  {Y : FrobeniusPoints A.Total} {π : Representation ℂ A.Total V}
-
-/-- A surjective curve gives an irreducible Galois system with finite
-tame inertia at the omitted places. -/
-theorem ClosedCurve.system (L : ClosedCurve Y p q C) (d : DenseRange s)
-    (c : PlaceContinuous κ.toRingHom π) (ir : π.IsIrreducible) (det : determinantFinite π) :
+/-- System on a slice. Only the restriction of this representation
+needs to be irreducible, and only its inertia has to be finite tame. -/
+theorem Slice.system (L : Slice X p q C) (c : PlaceContinuous κ.toRingHom ρ)
+    (ir : (pull ρ L.map).IsIrreducible) (det : determinantFinite ρ)
+    (ram : FiniteTame L.omitPlaces (adicMatrices κ (pull ρ L.map))) :
     ∃ σ : Gal L.K p (finrank ℂ V), σ.IsIrreducibleFiniteOrderDet L.k ∧
-      FiniteTame L.omitPlaces σ.ρ ∧ σ.ρ = adicMatrices κ (pull π L.map) := by
-  have : Nontrivial V := IsSimpleModule.nontrivial (MonoidAlgebra ℂ A.Total) π.asModule
-  let M := adicMatrices κ (pull π L.map)
-  let σ : Gal L.K p (finrank ℂ V) := ⟨M,
-    adicMatrices.cont (κ := κ) (ρ := pull π L.map) (c.comp L.cont),
-    A.curve_coefficients d c L.map⟩
-  have un : FiniteTame L.omitPlaces σ.ρ := by
-    apply L.tame.of_inertia
-    intro v g _ hg
-    apply Units.ext
-    change matrixPlace V κ (π (L.map g)) = 1
-    rw [hg,map_one π,map_one]
-  refine ⟨σ,⟨finrank_pos,?_,adicMatrices.span κ (irreducible_pull_dense c L.onto.denseRange ir),
-    adicMatrices.det_order κ (det.pull L.map)⟩,un,rfl⟩
+      FiniteTame L.omitPlaces σ.ρ ∧ σ.ρ = adicMatrices κ (pull ρ L.map) := by
+  have : Nontrivial V := IsSimpleModule.nontrivial (MonoidAlgebra ℂ (GK L.K))
+    (pull ρ L.map).asModule
+  refine ⟨localSystem (κ := κ) (ρ := pull ρ L.map) (c.comp L.cont),
+    ⟨finrank_pos,?_,adicMatrices.span κ ir,adicMatrices.det_order κ (det.pull L.map)⟩,ram,rfl⟩
   apply (L.omitPlaces.finite_toSet.image (fun v => v.1)).subset
   rintro _ ⟨v,rfl,hv⟩
-  exact ⟨v,Classical.byContradiction fun e => hv (un.unr v e),rfl⟩
+  exact ⟨v,Classical.byContradiction fun e => hv
+    (ram.unr (σ := localSystem (κ := κ) (ρ := pull ρ L.map) (c.comp L.cont)) v e),rfl⟩
+
+theorem Slice.tame {U : Type} [Group U] (L : Slice X p q C) {j : H →* U}
+    (t : FiniteTame L.omitPlaces (j.comp L.map)) (π : Representation ℂ U V) (κ : ℂ ≃+* PadicAlgCl p) :
+    FiniteTame L.omitPlaces (adicMatrices κ (pull (pull π j) L.map)) := by
+  apply t.of_inertia
+  intro v g _ hg
+  apply Units.ext
+  change matrixPlace V κ (π ((j.comp L.map) g)) = 1
+  rw [hg,map_one π,map_one]
 
 theorem nonzero_point (dense : Dense X.forward) (cover : X.Exhaustive)
     (c : PlaceContinuous κ.toRingHom ρ) (ir : ρ.IsIrreducible) :

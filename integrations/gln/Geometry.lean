@@ -73,7 +73,7 @@ theorem GeometricInput.input [Group.FG G] (h : GeometricInput V ι S r) :
   have a : Comparison q s := ⟨hq,c,surj,covers.retains⟩
   refine ⟨P,s,φ,hq,c,surj,covers,fun A => ?_⟩
   obtain ⟨X,g⟩ := t A
-  exact ⟨X,g.tests a.dense⟩
+  exact ⟨X,(g.tests a.dense).realized a.dense⟩
 
 theorem PeriodicGeometry.input (h : PeriodicGeometry) : Sphere.PeriodicRigid := by
   intro I n hn w V _ _ _ ρ d test r hr adm words F v hv ℓ _ m ι a

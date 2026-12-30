@@ -63,7 +63,12 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   Two curves can meet at an auxiliary test of arbitrarily high degree
   in a prescribed coset. A separate family through pairs of low-degree
   points is unnecessary.
-* `tests_of_curves` combines this with a tower of curve lifts. It supplies
+* [FiniteSlicing](FiniteSlicing.lean) only asks that the curves map
+  onto a prescribed finite quotient. Both degree bounds may depend on
+  this quotient. [SliceCompanions](SliceCompanions.lean) transfers the
+  restrictions which stay irreducible. This suffices for the trace field,
+  purity, units and [gluing](../../CatLib/FusionCategory/Frobenius/FiniteCurveGluing.lean).
+* `tests_of_curves` combines the surjective case with a tower of curve lifts. It supplies
   the congruence condition in `Tests`. A direct proof of that condition
   can also be used.
 * [Reducible](Reducible.lean) transfers arbitrary restrictions to vertical
@@ -157,6 +162,7 @@ lake build papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main \
   CatLib.FusionCategory.Frobenius.VectorPlace \
   CatLib.FusionCategory.Frobenius.ArithmeticCover \
   CatLib.FusionCategory.Frobenius.PrimeToInclusion \
+  CatLib.FusionCategory.Frobenius.FiniteCurveGluing \
   CatLib.FusionCategory.Frobenius.PointClasses \
   CatLib.FusionCategory.Frobenius.InertiaWeights \
   CatLib.FusionCategory.Frobenius.TorsionCover \

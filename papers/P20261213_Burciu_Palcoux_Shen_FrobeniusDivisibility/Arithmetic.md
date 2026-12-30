@@ -172,6 +172,37 @@ on the entire set of tests. Agreement of all positive power traces gives
 and hence inverse traces and finite determinant. The restriction to the
 geometric group is [semisimple](../../CatLib/FusionCategory/Frobenius/GeometricRestriction.lean).
 
+### Curves chosen for each finite quotient
+
+The [finite version](../../integrations/gln/FiniteSlicing.lean) drops
+surjectivity. Prescribe an open normal subgroup N before choosing
+a curve. Require surjectivity only modulo N. The threshold on the
+degree of the second point and the constant in the linear bound on
+complexity may now depend on N. The inertia bound is needed only
+after projection to the group carrying the source.
+
+Choose one [finite quotient](../../CatLib/FusionCategory/Frobenius/QuotientTests.lean)
+on which approximating a basis of the matrix algebra preserves
+nondegeneracy of the trace pairing. Intersect its kernel with each
+new N to keep the source irreducible on every curve used for the
+argument. This gives both Rankin estimates, purity and the unit
+condition. For the uniform estimate lift the conjugators only modulo N.
+
+The resulting function on the dense set of Frobenius classes
+[extends continuously](../../CatLib/FusionCategory/Frobenius/TraceExtension.lean)
+using the completion of a single number field at the target place.
+For any two finite tuples of group elements the matrix of traces of
+their pairwise products has rank at most the square of the dimension.
+Indeed this holds on each curve and passes to the limit over N. On
+one curve the pairing has full rank by irreducibility of the companion.
+Using the corresponding basis and adjoining one row and one column
+[recovers a multiplicative representation](../../CatLib/FusionCategory/Frobenius/TraceReconstruction.lean)
+on the whole group. This proves
+[gluing](../../CatLib/FusionCategory/Frobenius/FiniteCurveGluing.lean)
+without a curve mapping onto the fundamental group.
+
+### Congruences on fibers
+
 The congruence near the identity also follows from a
 [tower of projections](../../CatLib/FusionCategory/Frobenius/FiberTower.lean).
 Assume a companion at the base, lifts on each curve fiber comparing a
@@ -446,7 +477,7 @@ suffices because the congruences only concern Frobenius elements
 in a neighborhood of the identity.
 
 Indeed, [each test root is a unit](../../CatLib/FusionCategory/Frobenius/AdicUnitRoots.lean)
-at the new prime by compactness on a surjective curve. A single such
+at the new prime by compactness on a curve preserving irreducibility. A single such
 test gives a [continuous system over the finite field](../../CatLib/FusionCategory/Frobenius/ProcyclicCompanion.lean).
 On a vertical curve a restriction may be reducible. Apply the decomposition
 from gln and take determinants of the twisted summands at one point.

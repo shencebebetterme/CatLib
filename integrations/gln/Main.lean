@@ -50,7 +50,7 @@ theorem trace_field (d : DenseRange s) (curves : ThroughCurves X.forward p ℓ)
       ∀ x ∈ X.forward, character π x ∈ E := by
   have cc := curves.enough purityMain_LC X.powers
   exact FrobeniusPoints.trace_field cover (cc.absolute d c ir det ι)
-    (bounded.estimates curveTheorems d cc.dense cover c ir det).determined
+    (bounded.estimates curveTheorems cc.dense cover c ir det).determined
 
 /-- In the tests for a special fiber, replace the congruence condition
 by a tower of curve lifts and a linear bound on genus and punctures. -/
