@@ -45,18 +45,11 @@ theorem rootOrder_pos (i : Fin t.rank) : 0 < t.rootOrder k i :=
 
 theorem quantumFactorial_eq_zero_iff (i : Fin t.rank) (n : ℕ) :
     quantumFactorial ((t.quantumDatum k).param i) n = 0 ↔ t.rootOrder k i ≤ n := by
-  induction n with
-  | zero => simp [not_le.mpr (t.rootOrder_pos k i)]
-  | succ n ih =>
-    rw [quantumFactorial_succ, mul_eq_zero, ih, quantumInteger_eq_zero_iff]
-    constructor
-    · rintro (h|h)
-      · exact h.trans (Nat.le_succ n)
-      · exact Nat.le_of_dvd (Nat.succ_pos _) h
-    · intro h
-      rcases h.eq_or_lt with he | hl
-      · exact Or.inr (dvd_of_eq he)
-      · exact Or.inl (Nat.le_of_lt_succ hl)
+  have e : orderOf ((((t.quantumDatum k).param i : ℂˣ) : ℂ) ^ 2) = t.rootOrder k i :=
+    t.orderOf_param_sq k i
+  rw [← e]
+  exact QuantumGroup.quantumFactorial_eq_zero_iff _ (t.admissible k i)
+    (by rw [t.orderOf_param_sq]; exact t.rootOrder_pos k i) n
 
 /-- The usual formula is valid strictly below the first vanishing factorial. -/
 theorem dp_eq_quotient (s : Half) (i : Fin t.rank) (n : ℕ) (hn : n < t.rootOrder k i) :

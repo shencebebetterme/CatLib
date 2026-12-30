@@ -6,7 +6,7 @@ Created: 2026-12-14 16:28:04 +08:00
 module
 
 public import CatLib.Modular.WZW.Dynkin
-public import CatLib.HopfAlgebra.Coalgebra
+public import CatLib.HopfAlgebra.Quantum.QuantumOrder
 public import CatLib.HopfAlgebra.Quantum.DrinfeldJimbo
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 
@@ -144,13 +144,8 @@ The denominator of the first vanishing divided power depends on root length. -/
 theorem quantumInteger_eq_zero_iff (t : DynkinType) (k : ℕ) (i : Fin t.rank) (n : ℕ) :
     quantumInteger ℂ ((t.quantumDatum k).param i) n = 0 ↔
       t.lacing / t.d i * (k + t.dualCoxeter) ∣ n := by
-  let x := ((t.quantumDatum k).param i : ℂ)
-  have hx : x ≠ x⁻¹ := t.admissible k i
-  have hn : x ^ n ≠ 0 := pow_ne_zero _ ((t.quantumDatum k).param i).ne_zero
   rw [← t.orderOf_param_sq k i]
-  change (x ^ (n : ℤ) - x ^ (-(n : ℤ))) / (x - x⁻¹) = 0 ↔ orderOf (x ^ 2) ∣ n
-  rw [div_eq_zero_iff, or_iff_left (sub_ne_zero.mpr hx), sub_eq_zero, zpow_neg,
-    zpow_natCast, orderOf_dvd_iff_pow_eq_one, pow_right_comm, pow_two, ← one_div, eq_div_iff hn]
+  exact CatLib.quantumInteger_eq_zero_iff _ (t.admissible k i) n
 
 end
 end CatLib.WZW.DynkinType
