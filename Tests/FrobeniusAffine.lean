@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-31 02:05:01 +08:00
 -/
 import CatLib.FusionCategory.Frobenius.ColoredCoordinates
+import CatLib.FusionCategory.Frobenius.AffineResidues
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for colored configurations and point interpolation. -/
@@ -43,12 +44,22 @@ local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
 example : ∃ d : ℕ+, Nonempty (Affine.Point (divisor (fun i : Fin 4 => i) (ZMod 5)) 5 d) :=
   has_point _ (by rw [Nat.card_zmod]; decide)
 
+example {J k : Type} [Field k] [Finite k] (t : ℕ) [Fact t.Prime] [CharP k t]
+    (D : MvPolynomial J k) :
+    Nonempty (Affine.Classes D t ((Affine.NormalExtension.generic _).Fundamental D)) :=
+  ⟨((Affine.NormalExtension.generic _).unramified D).classes t⟩
+
 open Lean in
 run_cmd do
   for name in [``Affine.interpolate, ``Affine.pullback_degree, ``Affine.through_open,
       ``Affine.Classes.lists, ``Affine.Classes.interpolate_points, ``evaluate,
       ``distinct, ``ColoredCoordinates.geometric, ``orbit,
-      ``has_point] do
+      ``Affine.extend_to_integral, ``Affine.conjugate_lifts, ``Affine.lifts_conjugate,
+      ``Affine.NormalExtension.generic, ``Affine.NormalExtension.unramified,
+      ``Affine.NormalExtension.Unramified.factor, ``Affine.NormalExtension.Unramified.specialize,
+      ``Affine.NormalExtension.Unramified.frob_class, ``Affine.NormalExtension.Unramified.classes,
+      ``Affine.NormalExtension.Unramified.class_at, ``Affine.NormalExtension.Specialization.inertia,
+      ``Affine.NormalExtension.Specialization.frob_reduce, ``has_point] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
