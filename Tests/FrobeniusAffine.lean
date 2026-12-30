@@ -4,7 +4,8 @@ Authors: shence
 Created: 2026-12-31 02:05:01 +08:00
 -/
 import CatLib.FusionCategory.Frobenius.ColoredCoordinates
-import CatLib.FusionCategory.Frobenius.AffineRamification
+import CatLib.FusionCategory.Frobenius.AffineDegree
+import CatLib.FusionCategory.Frobenius.FrobeniusExtension
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for colored configurations and point interpolation. -/
@@ -49,6 +50,16 @@ example {J k : Type} [Field k] [Finite k] (t : ℕ) [Fact t.Prime] [CharP k t]
     Nonempty (Affine.Classes D t ((Affine.NormalExtension.generic _).Fundamental D)) :=
   ⟨((Affine.NormalExtension.generic _).unramified D).classes t⟩
 
+/-- The arithmetic degree on the canonical quotient of the configuration chart. -/
+example {J k : Type} [Field k] [Finite k] (D : MvPolynomial J k) (r : ℕ) :
+    let P := Affine.NormalExtension.generic (MvPolynomial J k)
+    ∃ d : P.Bounded D r →* ProInt, Continuous d ∧ Function.Surjective d := by
+  let C := Affine.NormalExtension.constants (algebraMap k (MvPolynomial J k))
+  obtain ⟨d,c,h⟩ := C.on_bounded D r
+  refine ⟨d,c,fun z => ?_⟩
+  obtain ⟨g,rfl⟩ := C.surjective (MvPolynomial.aeval fun _ => (0 : k)).toRingHom z
+  exact ⟨_,h g⟩
+
 open Lean in
 run_cmd do
   for name in [``Affine.interpolate, ``Affine.pullback_degree, ``Affine.through_open,
@@ -61,6 +72,10 @@ run_cmd do
       ``Affine.NormalExtension.Unramified.class_at, ``Affine.NormalExtension.Specialization.inertia,
       ``Affine.NormalExtension.Specialization.frob_reduce, ``Affine.NormalExtension.bounded,
       ``Affine.NormalExtension.Specialization.orders, ``Affine.NormalExtension.Orders.factor,
+      ``Affine.absolute_equiv, ``Affine.NormalExtension.constants,
+      ``Affine.NormalExtension.Constants.at_point, ``Affine.NormalExtension.Constants.classes,
+      ``Affine.NormalExtension.Constants.surjective, ``Affine.NormalExtension.Constants.on_open,
+      ``Affine.NormalExtension.Constants.on_bounded, ``FrobeniusExtension.arithmetic,
       ``has_point] do
     let axioms ← collectAxioms name
     for ax in axioms do

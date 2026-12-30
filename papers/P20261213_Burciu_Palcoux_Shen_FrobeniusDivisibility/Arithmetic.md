@@ -271,6 +271,18 @@ including infinity. This gives finite tame inertia for r prime to the
 characteristic. Identifying these maps on the marked braid groups is
 a separate step.
 
+The [absolute Galois group of the finite field](../../CatLib/FusionCategory/Frobenius/FiniteFieldDegree.lean)
+is identified with the profinite integers by sending the generator to
+arithmetic Frobenius. Its fixed field proves surjectivity and the finite
+extensions of all degrees prove injectivity. The action on constants
+[defines the degree on both quotients](../../CatLib/FusionCategory/Frobenius/AffineDegree.lean).
+It kills valuation inertia and gives degree −d on the geometric
+Frobenius class of a point listed over the degree-d extension.
+A continuous map on the geometric kernel
+[extends over the field of constants](../../CatLib/FusionCategory/Frobenius/FrobeniusExtension.lean)
+once conjugation by a single lift of Frobenius agrees with the target
+action up to an inner automorphism.
+
 At a rational branch, it suffices that inertia contain a conjugate of
 the prescribed meridian. [Chebotarev and finite constant extensions](../../integrations/gln/GaloisDegree.lean)
 determine the projection to the profinite integers at *every* place
