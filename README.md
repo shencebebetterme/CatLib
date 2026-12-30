@@ -69,7 +69,11 @@ from the equations. For raw matrices alone the multiplicities must also be chose
 A symmetry of the matrices can have several inequivalent categorical lifts. CatLib
 first tests individual permutations by polynomial equations, then tests multiplication
 by splitting a group extension. It compares the coherence obstructions of **all**
-splittings in a common group $H^3(G,\operatorname{Aut}_\otimes(\mathrm{Id}_{\mathcal C}))$.
+splittings in the same cohomology group
+
+```math
+H^3\!\left(G,\operatorname{Aut}_{\otimes}(\mathrm{Id}_{\mathcal C})\right).
+```
 
 For a finite group whose order is coprime to the orders of the label-fixing kernel
 and the tensor automorphism group of the identity, [individual lifts already suffice](CatLib/Modular/ActionCoprime.lean)

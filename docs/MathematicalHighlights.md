@@ -84,7 +84,12 @@ lifting a symmetry of $S,T$.
 
 Fix a ribbon fusion category $\mathcal C$ over an algebraically closed field. Let $p$
 send a ribbon autoequivalence class to its permutation of simple labels. Set
-$K=\ker p$ and $A=\operatorname{Aut}_\otimes(\operatorname{Id}_{\mathcal C})$.
+$K=\ker p$ and write $A$ for the tensor automorphism group of the identity functor.
+
+```math
+A=\operatorname{Aut}_{\otimes}(\mathrm{Id}_{\mathcal C}).
+```
+
 Given a group action $\rho$ on the numerical data, CatLib separates three tests.
 
 1. **Individual lifts.** A label permutation determines a linear equivalence up to
