@@ -52,7 +52,7 @@ STAGES = {
         "SliceCompanions", "FiniteSlicing", "InertiaDescent", "OpenCompanions",
         "SphereWeights", "BoundaryWeights", "RigidityGeometry", "Fibrations", *BRAID_CLIENTS,
         "LocalFrobenius", "LocalModels", "BraidLabels", "PrimeSubgroup", "Ordering",
-        "MarkedTests",
+        "MarkedTests", "DiskCurves", "Interpolation", "TowerDensity", "OpenBraidTests",
     ]),
 }
 FLAGS = [

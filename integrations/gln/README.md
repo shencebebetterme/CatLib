@@ -139,6 +139,15 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   [PowerRigidity](../../CatLib/FusionCategory/Frobenius/PowerRigidity.lean)
   combines this bound with the parabolic cup product and the exclusion of
   middle-weight roots.
+* In [OpenBraidTests](OpenBraidTests.lean) the same curves give
+  [density](TowerDensity.lean) for the companion and comparison of
+  cohomology for rigidity. [Interpolation](Interpolation.lean) only
+  requires a curve through one point in each of finitely many distinct
+  degrees, with cost at most linear in their sum. A
+  [rational branch](DiskCurves.lean) over each marked divisor supplies
+  both local tests using the tame Frobenius relation in gln.
+  `theorem11_of_open_tests` is conditional on this geometry and the
+  three categorical inputs.
 * [`theorem11_of_marked`](MarkedTests.lean) **remains conditional**.
   The arithmetic input `ConfigurationTests` asks for compatible point
   lists, curves of bounded complexity mapping onto prescribed finite
@@ -171,7 +180,7 @@ lake build papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main \
   CatLib.FusionCategory.Frobenius.ArithmeticCover \
   CatLib.FusionCategory.Frobenius.PrimeToInclusion \
   CatLib.FusionCategory.Frobenius.FiniteCurveGluing \
-  CatLib.FusionCategory.Frobenius.PointClasses \
+  CatLib.FusionCategory.Frobenius.FiniteConjugacy \
   CatLib.FusionCategory.Frobenius.InertiaWeights \
   CatLib.FusionCategory.Frobenius.TorsionCover \
   CatLib.FusionCategory.Frobenius.CurveExpansion \
@@ -179,7 +188,8 @@ lake build papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main \
   CatLib.FusionCategory.Frobenius.CompactCoefficients \
   CatLib.FusionCategory.Frobenius.FrobeniusLifts \
   CatLib.FusionCategory.Frobenius.PowerRigidity \
-  CatLib.FusionCategory.Frobenius.ArithmeticKernel \
+  CatLib.FusionCategory.Frobenius.BraidQuotient \
+  Mathlib.Topology.Algebra.Group.OpenMapping \
   CatLib.FusionCategory.Frobenius.CompletedPlace \
   CatLib.FusionCategory.Frobenius.CyclotomicFrobenius
 work=$(mktemp -d)
