@@ -5,7 +5,7 @@ Created: 2026-12-30 19:31:15 +08:00
 -/
 import CatLib.FusionCategory.Frobenius.FiniteFieldReduction
 import CatLib.FusionCategory.Frobenius.SimpleWeights
-import CatLib.FusionCategory.Frobenius.PointClasses
+import CatLib.FusionCategory.Frobenius.FiniteConjugacy
 import CatLib.FusionCategory.Frobenius.FiniteCurveGluing
 import Lean.Util.CollectAxioms
 
@@ -23,6 +23,14 @@ example [CompactSpace A] (L : PointClasses A) (R : A → A → Prop)
     (h : ∀ x ∈ L.forward, ∀ᶠ n : ℕ in Filter.atTop,
       ∀ z ∈ L.points n, ∀ y, IsConj z y → R x y) :
     CommonTests L.forward R := L.common h
+
+example [CompactSpace A] (L : PointClasses A) (dense : Dense L.forward)
+    (N : OpenNormalSubgroup A) {b : ℕ} (hb : 0 < b) {z : A} (hz : z ∈ L.points b) :
+    ∃ (S : Finset ℕ) (w : ℕ → A), b ∈ S ∧ w b = z ∧
+      (∀ n ∈ S, 0 < n ∧ w n ∈ L.points n) ∧
+      ∀ {G : Type} [Group G] (f : G →* A),
+        (∀ n ∈ S, ∃ g, IsConj (f g) (w n)) → FullMod N f :=
+  L.force_quotient dense N hb hz
 
 example (near : NearIdentity ι D ρ)
     (onto : ∃ C : Curve D, Function.Surjective C.map ∧ C.Lift ι ρ)
@@ -88,6 +96,7 @@ run_cmd do
       ``PlaceBounded.unitsAt, ``PlaceContinuous.unitsAt, ``Curve.FunctionField.polynomials,
       ``EnoughCurves.unitsAt,
       ``nonzero_on_coset, ``ArithmeticAction.geometric_irreducible, ``adicMatrices.irreducible,
+      ``one_coset, ``onto_of_classes, ``PointClasses.high_class, ``PointClasses.force_quotient,
       ``TraceRankBound.reconstruct, ``traceRankBound_of_quotients, ``irreducible_mod,
       ``CosetUniform.adic, ``FullMod.conj, ``FiniteCurveData.uniform, ``FiniteCurveData.glue,
       ``FiniteCurveData.companion, ``RigidTests.realized, ``RealizedTests.matches,

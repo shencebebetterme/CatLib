@@ -3,7 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 23:40:06 +08:00
 -/
-import CatLib.FusionCategory.Frobenius.ArithmeticKernel
+import CatLib.FusionCategory.Frobenius.BraidQuotient
 import CatLib.FusionCategory.Frobenius.ArithmeticCover
 import CatLib.FusionCategory.Frobenius.PrimeToInclusion
 import CatLib.FusionCategory.Frobenius.CompletedPlace
@@ -54,7 +54,7 @@ run_cmd do
       ``MeridianAction.iterate, ``ArithmeticAction.square, ``ArithmeticAction.induced_lift,
       ``ArithmeticAction.peripheral, ``cyclotomic_frobenius, ``completed_place,
       ``MarkedFrobenius.exists_of_action, ``MarkedFrobenius.actions, ``MarkedFrobenius.quotient_disks,
-      ``MarkedFrobenius.push_onto, ``MarkedFrobenius.push_kernel,
+      ``mark_square_ne_one, ``prime_braid_nontrivial, ``MarkedFrobenius.push_onto, ``MarkedFrobenius.push_kernel,
       ``MarkedFrobenius.square, ``MarkedFrobenius.boundary, ``MarkedFrobenius.boundary_action,
       ``ArithmeticAction.unique, ``ArithmeticAction.fixed, ``MarkedFrobenius.labels,
       ``MarkedFrobenius.Labels.dense, ``MarkedFrobenius.Labels.contains,
