@@ -11,7 +11,7 @@ import CatLib.FusionCategory.Frobenius.GeometricQuotient
 import CatLib.FusionCategory.Frobenius.FiberSpectra
 import CatLib.FusionCategory.Frobenius.CompactCoefficients
 import CatLib.FusionCategory.Frobenius.FrobeniusLifts
-import CatLib.FusionCategory.Frobenius.MomentFormula
+import CatLib.FusionCategory.Frobenius.ShrinkComparison
 import Lean.Util.CollectAxioms
 
 /-! Continuous H¹ on a normal subgroup and semilinear transport of traces. -/
@@ -55,6 +55,9 @@ run_cmd do
       ``NormalInclusion.ComparesFirst.lift, ``NormalInclusion.ComparesInvariants.lift,
       ``LeadingTerms.sub, ``LeadingTerms.compare, ``FiberSequence.fixed_roots,
       ``NormalInclusion.Recovers.compares, ``FiberSequence.recover_step,
+      ``power_mod_range, ``leading_of_injection, ``FrobeniusMap.mem_range_of_residues,
+      ``FrobeniusMap.residue_eigenvector, ``FrobeniusMap.shrink_roots,
+      ``FrobeniusMap.recover_of_open, ``FrobeniusMap.compare_of_open,
       ``ArithmeticAction.inclusion, ``vectorPlace_apply, ``continuous_vectorPlace, ``trace_semilinear] do
     for ax in ← collectAxioms name do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
